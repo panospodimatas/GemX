@@ -350,6 +350,17 @@ def build_mke2fs():
     print('hostw: mke2fs.exe')
 
 
+def build_pkgconfig():
+    """host\\bin\\pkg-config.exe: Python running tools/pkgconf.py (copied to host\\bin)."""
+    script = os.path.join(BIN, 'pkgconf.py')
+    shutil.copyfile(os.path.join(HERE, 'pkgconf.py'), script)
+    esc = lambda s: s.replace('\\', '\\\\')
+    run([CC, '-O2', '-Wall', '-municode', '-DREAL_EXE=L"%s"' % esc(sys.executable),
+         '-DEXTRA_ARG=L"%s"' % script.replace('\\', '/'),
+         os.path.join(WINHOST, 'wrap', 'gxwrap.c'), '-o', os.path.join(BIN, 'pkg-config.exe')])
+    print('hostw: pkg-config.exe')
+
+
 def kbuild_flags():
     """HOSTCFLAGS and HOSTLDFLAGS for make, with forward slashes."""
     fw = lambda p: p.replace('\\', '/')
@@ -384,6 +395,8 @@ if __name__ == '__main__':
         build_perl()
     if what in ('python3', 'all'):
         build_python3()
+    if what in ('pkgconfig', 'all'):
+        build_pkgconfig()
     if what in ('libelf', 'all'):
         build_libelf()
     if what in ('openssl', 'all'):

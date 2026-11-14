@@ -40,3 +40,10 @@ llvm https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.4/llvm-
 pkg/fortify-headers https://github.com/jvoisin/fortify-headers/archive/fa01a693ae41beda27dbf0948bd30bc8b57d90fc.tar.gz sha256:3479b38ed29ca917cb61050fde60d2096b7a63cf911bdb92e31745cbf51dd48e
 pkg/zlib-ng https://github.com/zlib-ng/zlib-ng/archive/refs/tags/2.3.3.tar.gz sha256:f9c65aa9c852eb8255b636fd9f07ce1c406f061ec19a2e7d508b318ca0c907d1
 pkg/xz https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.gz sha256:0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9
+pkg/bzip2 https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz sha256:ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269
+pkg/ncurses https://mirrors.kernel.org/gnu/ncurses/ncurses-6.6.tar.gz sha256:355b4cbbed880b0381a04c46617b7656e362585d52e9cf84a67e2009b749ff11
+pkg/libedit https://github.com/chimera-linux/libedit-chimera/archive/b280b361724a60fa8b740150950a59c4f4edcf15.tar.gz sha256:aa0fcba24403e002b3f7f6e9cf41616d8f637ce5a5708a36450f1127887f412c
+pkg/libxo https://github.com/Juniper/libxo/releases/download/1.7.5/libxo-1.7.5.tar.gz sha256:d12249ffad3ef04b160e6419adf1bbe7e593a60bb23f0a0a077fa780b214934a
+pkg/attr https://mirror.csclub.uwaterloo.ca/nongnu/attr/attr-2.5.2.tar.gz sha256:39bf67452fa41d0948c2197601053f48b3d78a029389734332a6309a680c6c87
+pkg/acl https://mirror.csclub.uwaterloo.ca/nongnu/acl/acl-2.4.0.tar.gz sha256:73c853c3d44e1f693e5a96a986f1bd19d3d0dac2c7d453e796177774bc4e5f6a
+pkg/chimerautils https://github.com/chimera-linux/chimerautils/archive/refs/tags/v15.1.2.tar.gz sha256:b03e279e0e291968852094ec2946329ac450c863eda909bed0b8a2e1baf884fe
