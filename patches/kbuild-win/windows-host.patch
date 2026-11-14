@@ -1,0 +1,78 @@
+# windows-host.patch - what Kbuild needs to run on the Windows host (tools/kernel.py diff)
+# Nothing here changes the kernel that is built.
+--- a/Makefile
++++ b/Makefile
+@@ -213,7 +213,7 @@
+ $(if $(abs_output),,$(error failed to create output directory "$(output)"))
+ endif
+ 
+-ifneq ($(words $(subst :, ,$(abs_srctree))), 1)
++ifneq ($(words $(subst :, ,$(if $(filter Windows_NT,$(OS)),$(subst :/,/,$(abs_srctree)),$(abs_srctree)))), 1)
+ $(error source directory cannot contain spaces or colons)
+ endif
+ 
+@@ -1445,7 +1445,11 @@
+ # Tools
+ 
+ ifdef CONFIG_OBJTOOL
++# On a Windows host objtool is built before make runs (Gem-X tools/kernel.py):
++# the tools/ build system's partial links (ld -r) have no COFF equivalent.
++ifneq ($(OS),Windows_NT)
+ prepare: tools/objtool
++endif
+ endif
+ 
+ ifdef CONFIG_BPF
+--- a/scripts/basic/fixdep.c
++++ b/scripts/basic/fixdep.c
+@@ -234,9 +234,29 @@
+ 	}
+ 	buf[st.st_size] = '\0';
+ 	close(fd);
++#ifdef _WIN32
++	/* clang on Windows writes dependency files with CRLF line ends */
++	{
++		char *r = buf, *w = buf;
++
++		for (; *r; r++)
++			if (*r != '\r')
++				*w++ = *r;
++		*w = '\0';
++	}
++#endif
+ 
+ 	return buf;
+ }
++
++#ifdef _WIN32
++/* the colon of a drive letter (D:/...) at the start of a token is part of the path */
++#define IS_DRIVE_COLON(p, q) \
++	((q) == (p) + 1 && ((*(p) | 0x20) >= 'a' && (*(p) | 0x20) <= 'z') && \
++	 ((q)[1] == '/' || (q)[1] == '\\'))
++#else
++#define IS_DRIVE_COLON(p, q) 0
++#endif
+ 
+ /* Ignore certain dependencies */
+ static int is_ignored_file(const char *s, int len)
+@@ -322,7 +342,8 @@
+ 
+ 		/* find the end of the token */
+ 		q = p;
+-		while (*q != ' ' && *q != '\t' && *q != '\n' && *q != '#' && *q != ':') {
++		while (*q != ' ' && *q != '\t' && *q != '\n' && *q != '#' &&
++		       (*q != ':' || IS_DRIVE_COLON(p, q))) {
+ 			if (*q == '\\') {
+ 				/*
+ 				 * backslash/newline combinations work like as
+--- a/scripts/orc_hash.sh
++++ b/scripts/orc_hash.sh
+@@ -8,7 +8,7 @@
+ 
+ awk '
+ /^#define ORC_(REG|TYPE)_/ { print }
+-/^struct orc_entry {$/ { p=1 }
++/^struct orc_entry \{$/ { p=1 }
+ p { print }
+ /^}/ { p=0 }' |
+ 	sha1sum |

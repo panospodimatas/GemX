@@ -20,3 +20,10 @@ host https://frippery.org/files/busybox/busybox-w64u-FRP-6354-g5f09fb446.exe sha
 # musl 1.2.5 (D2; GPG-checked against musl.libc.org/musl.pub); also gives the Windows host
 # programs elf.h and regex
 musl https://musl.libc.org/releases/musl-1.2.5.tar.gz sha512:7bb7f7833923cd69c7a1a9b8a5f1784bfd5289663eb6061dcd43d583e45987df8a68a1be05d75cc1c88a3f5b610653d1a70f4a9cff4d8f7fd41ae73ee058c17c
+#
+# win_flex_bison 2.5.25 (flex + bison for Windows): Kconfig's lexer and parser are generated at
+# build time; sum recorded by GemBSD
+host https://github.com/lexxmark/winflexbison/releases/download/v2.5.25/win_flex_bison-2.5.25.zip sha512:2a829eb05003178c89f891dd0a67add360c112e74821ff28e38feb61dac5b66e9d3d5636ff9eef055616aaf282ee8d6be9f14c6ae4577f60bdcec96cec9f364e
+#
+# elfutils 0.193 (its libelf for objtool on the Windows host); sum from cports 8ffd6bc main/elfutils
+host https://sourceware.org/elfutils/ftp/0.193/elfutils-0.193.tar.bz2 sha256:7857f44b624f4d8d421df851aaae7b1402cfe6bcdd2d8049f15fc07d3dde7635

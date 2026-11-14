@@ -1,45 +1,249 @@
-# kernel.py - build a Gem-X kernel in the build VM (D1, X0)
+# kernel.py - build a Gem-X kernel on the Windows host (D1, D5; X0w)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-#   py -I tools\kernel.py MACHINE [CMDLINE]
+#   py -I tools\kernel.py MACHINE [CMDLINE]     configure, check and build kernel\MACHINE.config
+#   py -I tools\kernel.py config MACHINE [CMDLINE]   only configure and check
+#   py -I tools\kernel.py diff FILE...          write patches\kbuild-win\windows-host.patch from
+#                                               the unpacked tree's FILEs against the tarball
 #
-# MACHINE names kernel\MACHINE.config (qemu, later macmini2014, pi4).  The VM must be running
-# (py -I tools\vm.py start).  The pinned source goes to /work/dl once; tools/vm/kernel.sh does
-# the rest there; the kernel image and its .config come back to
-# claudelocal\gemx\out\kernel\MACHINE.  The command line is built into the kernel
-# (CMDLINE_OVERRIDE); the default is the X0 test disk's.
-import os, sys
+# The pinned source is unpacked once into D:\claudelocal\gemx\src\linux-VER, a folder with
+# Windows' per-folder case sensitivity on (the tree has names that differ only in case).
+# patches\linux\*.patch (the kernel's own Gem-X patches) and patches\kbuild-win\*.patch (what
+# Kbuild needs to run on Windows; nothing in them changes the kernel that is built) are applied
+# whenever they change.  The configuration is allnoconfig + kernel\gemx.config +
+# kernel\MACHINE.config + the built-in command line; every symbol the fragments set must keep its
+# value.  The build runs in D:\claudelocal\gemx\obj\kernel\MACHINE (O=) with GNU make, busybox's
+# sh and the llvm-mingw tools through tools/hostw.py's environment; the image and its .config
+# land in D:\claudelocal\gemx\out\kernel\MACHINE.
+import difflib, hashlib, io, os, re, shutil, subprocess, sys, tarfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import fetch, vm
+import fetch, hostw  # noqa: E402
 
+GEMX = hostw.GEMX
+SRCROOT = os.path.join(GEMX, 'src')
 DEFAULT_CMDLINE = 'root=PARTLABEL=Gem-X-A rootfstype=erofs ro rootwait console=ttyS0,115200 init=/sbin/init'
+WINPATCH = os.path.join(REPO, 'patches', 'kbuild-win', 'windows-host.patch')
+
+
+def die(msg):
+    sys.exit('kernel: ' + msg)
+
+
+def tarball():
+    return [fetch.path_of(f, u) for f, u, a, h in fetch.pins() if f == 'linux'][0]
+
+
+def version():
+    return os.path.basename(tarball())[:-len('.tar.xz')]
+
+
+def srcdir():
+    return os.path.join(SRCROOT, version())
+
+
+def patches():
+    out = []
+    for sub in ('linux', 'kbuild-win'):
+        d = os.path.join(REPO, 'patches', sub)
+        if os.path.isdir(d):
+            out += [os.path.join(d, n) for n in sorted(os.listdir(d)) if n.endswith('.patch')]
+    return out
+
+
+def case_sensitive(path):
+    os.makedirs(path, exist_ok=True)
+    r = subprocess.run(['fsutil', 'file', 'setCaseSensitiveInfo', path, 'enable'], capture_output=True, text=True)
+    if r.returncode:
+        die('could not make %s case-sensitive: %s' % (path, r.stdout.strip() or r.stderr.strip()))
+
+
+def unpack():
+    """The source tree with our patches; redone when the patches change."""
+    h = hashlib.sha256()
+    for p in patches():
+        h.update(open(p, 'rb').read())
+    stamp = '.gemx-' + h.hexdigest()[:16]
+    src = srcdir()
+    if os.path.exists(os.path.join(src, stamp)):
+        return src
+    if os.path.isdir(src):
+        print('kernel: removing the old tree')
+        shutil.rmtree(src)
+    case_sensitive(SRCROOT)
+    print('kernel: unpacking %s (a few minutes)' % version())
+    with tarfile.open(tarball()) as t:
+        t.extractall(SRCROOT, filter='tar')
+    for p in patches():
+        print('kernel: patch %s' % os.path.relpath(p, REPO))
+        r = subprocess.run([os.path.join(hostw.BIN, 'busybox.exe'), 'patch', '-p1', '-i', p], cwd=src, env=hostw.env())
+        if r.returncode:
+            die('patch failed: ' + p)
+    open(os.path.join(src, stamp), 'w').close()
+    return src
+
+
+def make(src, args, log=None):
+    cflags, ldflags = hostw.kbuild_flags()
+    cmd = ['make.exe', 'ARCH=x86_64', 'LLVM=1', 'HOSTCFLAGS=' + cflags, 'HOSTLDFLAGS=' + ldflags] + args
+    env = hostw.env()
+    exe = shutil.which('make.exe', path=env['PATH'])
+    if log:
+        with open(log, 'w', encoding='utf-8', errors='replace') as f:
+            return subprocess.run([exe] + cmd[1:], cwd=src, env=env, stdout=f, stderr=subprocess.STDOUT).returncode
+    return subprocess.run([exe] + cmd[1:], cwd=src, env=env).returncode
+
+
+def fragments(machine, out, cmdline):
+    os.makedirs(out, exist_ok=True)
+    cl = os.path.join(out, 'cmdline.config')
+    with open(cl, 'w', newline='\n') as f:
+        f.write('CONFIG_CMDLINE="%s"\n' % cmdline)
+    frags = [os.path.join(REPO, 'kernel', 'gemx.config'), os.path.join(REPO, 'kernel', machine + '.config'), cl]
+    for f in frags:
+        if not os.path.exists(f):
+            die('no ' + f)
+    return frags
+
+
+def configure(machine, cmdline):
+    src = unpack()
+    obj = os.path.join(GEMX, 'obj', 'kernel', machine)
+    out = os.path.join(GEMX, 'out', 'kernel', machine)
+    frags = fragments(machine, out, cmdline)
+    allc = os.path.join(out, 'allconfig')
+    with open(allc, 'w', newline='\n') as f:
+        for fr in frags:
+            f.write(open(fr, encoding='utf-8').read())
+    os.makedirs(obj, exist_ok=True)
+    fw = lambda p: p.replace('\\', '/')
+    if make(src, ['O=' + fw(obj), 'KCONFIG_ALLCONFIG=' + fw(allc), 'allnoconfig'], os.path.join(out, 'config.log')):
+        print(open(os.path.join(out, 'config.log'), encoding='utf-8', errors='replace').read()[-3000:])
+        die('configuration failed')
+    cfg = {}
+    for line in open(os.path.join(obj, '.config'), encoding='utf-8'):
+        m = re.match(r'(CONFIG_\w+)=(.*)', line)
+        if m:
+            cfg[m.group(1)] = m.group(2)
+    bad = []
+    for fr in frags:
+        for line in open(fr, encoding='utf-8'):
+            m = re.match(r'(CONFIG_\w+)=(.*)', line.strip())
+            if not m:
+                continue
+            sym, val = m.groups()
+            got = cfg.get(sym)
+            if val == 'n':
+                if got in ('y', 'm'):
+                    bad.append('%s should be off but is %s' % (sym, got))
+            elif got != val:
+                bad.append('%s=%s wanted, got %s' % (sym, val, got or '(not set)'))
+    for b in bad:
+        print('kernel: ' + b)
+    if bad:
+        die('configuration check FAILED')
+    ny = sum(1 for v in cfg.values() if v == 'y')
+    nm = sum(1 for v in cfg.values() if v == 'm')
+    print('kernel: configuration checked (%d built in, %d modules)' % (ny, nm))
+    shutil.copyfile(os.path.join(obj, '.config'), os.path.join(out, 'config'))
+    return src, obj, out, nm
+
+
+def objtool(src, obj):
+    """objtool for the Windows host, straight from the kernel tree's sources (tools/objtool/Build,
+    tools/objtool/arch/x86/Build, tools/lib/subcmd/Build) with llvm-mingw, libelf and winhost.
+    Kbuild's own way (tools/build) partially links with ld -r, which COFF can't do."""
+    t = os.path.join(src, 'tools')
+    out = os.path.join(obj, 'tools', 'objtool')
+    o_dir = os.path.join(out, 'win')
+    inc = os.path.join(o_dir, 'include')
+    os.makedirs(os.path.join(inc, 'subcmd'), exist_ok=True)
+    os.makedirs(os.path.join(o_dir, 'arch', 'x86', 'lib'), exist_ok=True)
+    for h in os.listdir(os.path.join(t, 'lib', 'subcmd')):
+        if h.endswith('.h'):
+            shutil.copyfile(os.path.join(t, 'lib', 'subcmd', h), os.path.join(inc, 'subcmd', h))
+    # the instruction attribute tables, as arch/x86/Build makes them
+    inat = os.path.join(o_dir, 'arch', 'x86', 'lib', 'inat-tables.c')
+    with open(inat, 'wb') as f:
+        r = subprocess.run([os.path.join(hostw.BIN, 'busybox.exe'), 'awk', '-f', os.path.join(t, 'arch', 'x86', 'tools', 'gen-insn-attr-x86.awk'),
+                            os.path.join(t, 'arch', 'x86', 'lib', 'x86-opcode-map.txt')], stdout=f, env=hostw.env())
+    if r.returncode:
+        die('inat-tables.c failed')
+    sources = [os.path.join(t, 'objtool', s) for s in (
+        'weak.c', 'check.c', 'special.c', 'builtin-check.c', 'elf.c', 'objtool.c', 'orc_gen.c', 'orc_dump.c',
+        'arch/x86/special.c', 'arch/x86/decode.c', 'arch/x86/orc.c')]
+    sources += [os.path.join(t, 'lib', s) for s in ('string.c', 'ctype.c', 'str_error_r.c', 'rbtree.c')]
+    sources += [os.path.join(t, 'lib', 'subcmd', s + '.c') for s in (
+        'exec-cmd', 'help', 'pager', 'parse-options', 'run-command', 'sigchain', 'subcmd-config')]
+    flags = ['-O2', '-g0', '-std=gnu11', '-D_GNU_SOURCE', '-DBUILD_ORC', '-D__ILP32__', '-Wshorten-64-to-32', '-Wno-everything' if os.environ.get('GX_QUIET') else '-Wshorten-64-to-32',
+             '-isystem', hostw.HINC, '-include', 'winhost.h',
+             '-I' + os.path.join(t, 'include'), '-I' + os.path.join(t, 'include', 'uapi'),
+             '-I' + os.path.join(t, 'arch', 'x86', 'include', 'uapi'), '-I' + os.path.join(t, 'arch', 'x86', 'include'),
+             '-I' + os.path.join(t, 'objtool', 'include'), '-I' + os.path.join(t, 'objtool', 'arch', 'x86', 'include'),
+             '-I' + inc, '-I' + os.path.dirname(inat)]
+    objs = []
+    for s in sources:
+        o = os.path.join(o_dir, os.path.relpath(s, t).replace('\\', '_').replace('/', '_')[:-2] + '.o')
+        if not os.path.exists(o) or os.path.getmtime(o) < os.path.getmtime(s):
+            r = subprocess.run([hostw.CC] + flags + ['-c', s, '-o', o])
+            if r.returncode:
+                die('objtool: %s failed' % os.path.relpath(s, src))
+        objs.append(o)
+    exe = os.path.join(out, 'objtool.exe')
+    r = subprocess.run([hostw.CC, '-o', exe] + objs + [
+        os.path.join(hostw.LIB, 'binmode.o'), os.path.join(hostw.LIB, 'libelf.a'), os.path.join(hostw.LIB, 'libwinhost.a')])
+    if r.returncode:
+        die('objtool: link failed')
+    print('kernel: objtool built for Windows')
+
+
+def build(machine, cmdline):
+    src, obj, out, nm = configure(machine, cmdline)
+    objtool(src, obj)
+    fw = lambda p: p.replace('\\', '/')
+    jobs = str(os.cpu_count() or 4)
+    targets = ['bzImage'] + (['modules'] if nm else [])
+    start = time.time()
+    if make(src, ['-s', 'O=' + fw(obj), '-j' + jobs] + targets):
+        die('the build failed')
+    took = time.time() - start
+    shutil.copyfile(os.path.join(obj, 'arch', 'x86', 'boot', 'bzImage'), os.path.join(out, 'bzImage'))
+    print('kernel: built in %d s: %s (%d bytes)' % (took, os.path.join(out, 'bzImage'),
+                                                  os.path.getsize(os.path.join(out, 'bzImage'))))
+
+
+def diff(files):
+    """windows-host.patch: the named files of the unpacked tree against the pristine tarball."""
+    src = srcdir()
+    ver = version()
+    chunks = []
+    with tarfile.open(tarball()) as t:
+        for rel in sorted(set(f.replace('\\', '/') for f in files)):
+            old = t.extractfile(ver + '/' + rel).read().decode('utf-8').splitlines(keepends=True)
+            new = open(os.path.join(src, rel), encoding='utf-8', newline='').read().splitlines(keepends=True)
+            d = list(difflib.unified_diff(old, new, 'a/' + rel, 'b/' + rel))
+            if d:
+                chunks.append(''.join(d))
+    os.makedirs(os.path.dirname(WINPATCH), exist_ok=True)
+    head = ('# windows-host.patch - what Kbuild needs to run on the Windows host (tools/kernel.py diff)\n'
+            '# Nothing here changes the kernel that is built.\n')
+    with open(WINPATCH, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(head + ''.join(chunks))
+    print('kernel: %s (%d files)' % (os.path.relpath(WINPATCH, REPO), len(chunks)))
 
 
 def main(argv):
     if not argv:
-        vm.die('usage: kernel.py MACHINE [CMDLINE]')
-    machine = argv[0]
-    cmdline = argv[1] if len(argv) > 1 else DEFAULT_CMDLINE
-    if not vm.running():
-        vm.die('the build VM is not running (py -I tools\\vm.py start)')
-    tarball = [fetch.path_of(f, u) for f, u, a, h in fetch.pins() if f == 'linux'][0]
-    name = os.path.basename(tarball)
-    if vm.ssh('test -f /work/dl/%s' % name) != 0:
-        vm.ssh('mkdir -p /work/dl && rm -f /work/dl/linux-*.tar.xz')
-        print('kernel: copying %s to the VM' % name)
-        if vm.put(tarball, '/work/dl/%s' % name):
-            vm.die('copy failed')
-    if vm.run_script('tools/vm/kernel.sh', machine, cmdline):
-        vm.die('the kernel build failed')
-    out = os.path.join(vm.LOCAL, 'out', 'kernel', machine)
-    os.makedirs(out, exist_ok=True)
-    for remote, local in (('arch/x86/boot/bzImage', 'bzImage'), ('.config', 'config')):
-        if vm.get('/work/out/kernel/%s/%s' % (machine, remote), os.path.join(out, local)):
-            vm.die('could not copy %s' % remote)
-    print('kernel: %s (%d bytes)' % (os.path.join(out, 'bzImage'), os.path.getsize(os.path.join(out, 'bzImage'))))
+        die('usage: kernel.py [config] MACHINE [CMDLINE] | diff FILE...')
+    if argv[0] == 'diff':
+        diff(argv[1:])
+    elif argv[0] == 'config':
+        configure(argv[1], argv[2] if len(argv) > 2 else DEFAULT_CMDLINE)
+    else:
+        build(argv[0], argv[1] if len(argv) > 1 else DEFAULT_CMDLINE)
 
 
 if __name__ == '__main__':
