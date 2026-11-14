@@ -1,0 +1,11 @@
+* text=auto
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf
+# Linux Kconfig fragments, patches and recipes run inside the Linux build VM: LF only
+*.config text eol=lf
+*.patch text eol=lf
+*.diff text eol=lf
+recipes/** text eol=lf
+patches/** text eol=lf

@@ -1,0 +1,17 @@
+# Builds go to %USERPROFILE%\claudelocal\gemx, never here
+/out/
+/build/
+*.o
+*.obj
+*.exe
+*.dll
+*.a
+*.so
+*.img
+*.qcow2
+*.log
+__pycache__/
+*.pyc
+# keys are never committed
+*.pem
+*.key
