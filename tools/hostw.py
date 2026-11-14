@@ -209,7 +209,7 @@ def build_libelf():
 
 
 LLVMW = os.path.join(HOST, 'llvmw')
-WRAPPED = ('clang', 'ld.lld', 'llvm-ar', 'llvm-nm', 'llvm-objcopy', 'llvm-objdump', 'llvm-readelf',
+WRAPPED = ('clang', 'clang++', 'ld.lld', 'llvm-ar', 'llvm-nm', 'llvm-objcopy', 'llvm-objdump', 'llvm-readelf',
            'llvm-strip', 'llvm-ranlib')
 
 

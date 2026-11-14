@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-#   py -I tools\sysroot.py [headers|builtins|musl|musl-static|all]
+#   py -I tools\sysroot.py [headers|musl-static|builtins|musl|cxx|all]
 #
 # D:\claudelocal\gemx\sysroot\x86_64 gets the kernel's user headers (make headers_install from
 # the tree tools/kernel.py built) and musl (its own configure and Makefile, run with busybox's
@@ -150,11 +150,12 @@ def llvm_src():
     """llvm-project's runtimes (compiler-rt, libunwind, libc++abi, libc++) and the CMake parts
     they need, unpacked once from the pinned whole tree."""
     top = os.path.join(GEMX, 'src', 'llvm-project-%s.src' % LLVM_VER)
-    stamp = os.path.join(top, '.gemx-runtimes')
+    stamp = os.path.join(top, '.gemx-runtimes2')
     if not os.path.exists(stamp):
         pre = 'llvm-project-%s.src/' % LLVM_VER
         keep = tuple(pre + d for d in ('compiler-rt/', 'cmake/', 'libunwind/', 'libcxx/', 'libcxxabi/', 'runtimes/',
-                                       'llvm/cmake/', 'llvm/utils/llvm-lit', 'third-party/'))
+                                       'llvm/cmake/', 'llvm/utils/llvm-lit', 'third-party/',
+                                       'libc/'))      # libc++ uses llvm-libc's shared/ headers
         print('sysroot: unpacking the LLVM runtimes (a few minutes)')
         with tarfile.open(llvm_tarball()) as t:
             for m in t:
@@ -196,6 +197,32 @@ def builtins():
     print('sysroot: compiler-rt builtins in ' + RESOURCE)
 
 
+def cxx():
+    """libunwind, libc++abi and libc++ (LLVM's runtimes build) for musl, on compiler-rt, into
+    <sysroot>/usr; C++ programs then link with --rtlib=compiler-rt --unwindlib=libunwind
+    -stdlib=libc++ (D3: LLVM only)."""
+    top = llvm_src()
+    fw = lambda p: p.replace('\\', '/')
+    rt = '-resource-dir=%s --rtlib=compiler-rt' % fw(RESOURCE)
+    cmake_cross(os.path.join(top, 'runtimes'), os.path.join(GEMX, 'obj', 'cxx'), [
+        '-DLLVM_ENABLE_RUNTIMES=libunwind;libcxxabi;libcxx', '-DCMAKE_INSTALL_PREFIX=' + fw(os.path.join(SYSROOT, 'usr')),
+        '-DCMAKE_C_FLAGS=' + rt, '-DCMAKE_CXX_FLAGS=' + rt, '-DCMAKE_ASM_FLAGS=' + rt,
+        '-DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld --unwindlib=none',
+        '-DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld --unwindlib=none',
+        # musl and compiler-rt are in the sysroot by now: let CMake's checks link test programs
+        # (compile-only checks found -latomic and __cxa_thread_atexit_impl that musl hasn't)
+        '-DCMAKE_TRY_COMPILE_TARGET_TYPE=EXECUTABLE',
+        '-DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=OFF', '-DLIBCXX_HAS_MUSL_LIBC=ON',
+        '-DLIBUNWIND_USE_COMPILER_RT=ON', '-DLIBCXXABI_USE_COMPILER_RT=ON', '-DLIBCXX_USE_COMPILER_RT=ON',
+        '-DLIBCXXABI_USE_LLVM_UNWINDER=ON', '-DLIBCXXABI_ENABLE_STATIC_UNWINDER=OFF',
+        # CMake's checks only compile in a cross build; musl has no __cxa_thread_atexit_impl
+        '-DLIBCXXABI_HAS_CXA_THREAD_ATEXIT_IMPL=OFF',
+        '-DLIBCXX_INCLUDE_TESTS=OFF', '-DLIBCXX_INCLUDE_BENCHMARKS=OFF', '-DLIBCXXABI_INCLUDE_TESTS=OFF',
+        '-DLIBUNWIND_INCLUDE_TESTS=OFF', '-DLIBCXX_ENABLE_LOCALIZATION=ON',
+        '-DLIBCXX_INSTALL_MODULES=OFF', '-DLLVM_INCLUDE_TESTS=OFF', '-DLLVM_INCLUDE_DOCS=OFF'])
+    print('sysroot: libunwind, libc++abi, libc++ in ' + os.path.join(SYSROOT, 'usr'))
+
+
 def diff_musl():
     src = musl_src()
     name = os.path.basename(src)
@@ -223,3 +250,5 @@ if __name__ == '__main__':
         builtins()
     if what in ('musl', 'all'):
         musl()
+    if what in ('cxx', 'all'):
+        cxx()
