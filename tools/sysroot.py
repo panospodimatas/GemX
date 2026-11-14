@@ -37,8 +37,9 @@ def musl_src():
     return os.path.join(GEMX, 'src', os.path.basename(musl_tarball())[:-len('.tar.gz')])
 
 
-def run(cmd, cwd, log=None):
+def run(cmd, cwd, log=None, extra_env=None):
     env = hostw.env()
+    env.update(extra_env or {})
     exe = cmd[0] if os.path.isabs(cmd[0]) else shutil.which(cmd[0], path=env['PATH'])
     if log:
         with open(log, 'w', encoding='utf-8', errors='replace') as f:
@@ -165,7 +166,7 @@ def llvm_src():
     return top
 
 
-def cmake_cross(src, obj, extra):
+def cmake_cross(src, obj, extra, destdir=None):
     """A CMake build for x86_64-linux-musl with llvm-mingw's clang through gxwrap."""
     if os.path.isdir(obj):
         shutil.rmtree(obj)
@@ -181,7 +182,8 @@ def cmake_cross(src, obj, extra):
             '-DCMAKE_AR=' + w('llvm-ar'), '-DCMAKE_RANLIB=' + w('llvm-ranlib'), '-DCMAKE_NM=' + w('llvm-nm')] + extra
     run(args, obj, os.path.join(obj, 'configure.log'))
     run([NINJA], obj, os.path.join(obj, 'build.log'))
-    run([CMAKE, '--install', '.'], obj, os.path.join(obj, 'install.log'))
+    run([CMAKE, '--install', '.'], obj, os.path.join(obj, 'install.log'),
+        {'DESTDIR': destdir.replace('\\', '/')} if destdir else None)
 
 
 def builtins():

@@ -35,3 +35,8 @@ host https://mirrors.edge.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v1.
 # compiler-rt's builtins (musl's libc.so needs __mulxc3 and friends), later libunwind, libc++abi,
 # libc++.  The release ships only the whole tree (179 MB); sum from the release asset's digest.
 llvm https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.4/llvm-project-23.1.4.src.tar.xz sha256:819ecf7351f1a66f76b2d701d8942faaf5faeb324cb90c9d5b090de142434bb2
+#
+# X2 packages (tools/pkg.py), sums from cports 8ffd6bc
+pkg/fortify-headers https://github.com/jvoisin/fortify-headers/archive/fa01a693ae41beda27dbf0948bd30bc8b57d90fc.tar.gz sha256:3479b38ed29ca917cb61050fde60d2096b7a63cf911bdb92e31745cbf51dd48e
+pkg/zlib-ng https://github.com/zlib-ng/zlib-ng/archive/refs/tags/2.3.3.tar.gz sha256:f9c65aa9c852eb8255b636fd9f07ce1c406f061ec19a2e7d508b318ca0c907d1
+pkg/xz https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.gz sha256:0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9
