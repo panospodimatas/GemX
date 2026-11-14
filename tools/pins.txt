@@ -36,6 +36,7 @@ host https://github.com/openssl/openssl/releases/download/openssl-3.6.5/openssl-
 # cports 8ffd6bc main/e2fsprogs
 host https://mirrors.edge.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v1.47.4/e2fsprogs-1.47.4.tar.xz sha256:fd5bf388cbdbe006a3d3b318d983b2948382440acc85a87f1e7d108653e8db0b
 #
-# LLVM 23.1.4 runtimes, the same release as llvm-mingw's clang (D3): compiler-rt's builtins for
-# the sysroot (musl's libc.so needs __mulxc3 and friends); sum recorded by us on first use
-llvm https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.4/compiler-rt-23.1.4.src.tar.xz sha512:PENDING
+# LLVM 23.1.4 sources, the same release as llvm-mingw's clang (D3), for the sysroot's runtimes:
+# compiler-rt's builtins (musl's libc.so needs __mulxc3 and friends), later libunwind, libc++abi,
+# libc++.  The release ships only the whole tree (179 MB); not downloaded yet (needs a yes).
+llvm https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.4/llvm-project-23.1.4.src.tar.xz sha512:PENDING
