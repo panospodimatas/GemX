@@ -74,7 +74,7 @@
  
  out:
  	free(file_info.path);
-@@ -1258,6 +1294,61 @@
+@@ -1258,6 +1294,108 @@
  	return retval;
  }
  
@@ -83,8 +83,51 @@
 + * Windows source tree can't hold:
 + *   l PATH TARGET          a symlink PATH -> TARGET
 + *   m PATH MODE UID GID    PATH's permission bits (octal) and owner
++ *   r PATH                 remove the empty directory PATH (lost+found on a
++ *                          read-only system slot)
 + * PATH is absolute in the new file system; '#' starts a comment.
 + */
++static errcode_t gemx_rmdir(ext2_filsys fs, ext2_ino_t root, char *path)
++{
++	struct ext2_inode inode, pinode;
++	ext2_ino_t ino, parent = root;
++	char *base = strrchr(path, '/');
++	errcode_t retval;
++
++	if (base) {
++		*base++ = 0;
++		retval = ext2fs_namei(fs, root, root, path, &parent);
++		if (retval)
++			return retval;
++	} else {
++		base = path;
++	}
++	retval = ext2fs_lookup(fs, parent, base, strlen(base), NULL, &ino);
++	if (!retval)
++		retval = ext2fs_read_inode(fs, ino, &inode);
++	if (!retval && !LINUX_S_ISDIR(inode.i_mode))
++		retval = EXT2_ET_NO_DIRECTORY;
++	if (!retval)
++		retval = ext2fs_unlink(fs, parent, base, ino, 0);
++	if (!retval)
++		retval = ext2fs_punch(fs, ino, &inode, NULL, 0, ~0ULL);
++	if (!retval) {
++		inode.i_links_count = 0;
++		inode.i_dtime = fs->now ? fs->now : time(NULL);
++		retval = ext2fs_write_inode(fs, ino, &inode);
++	}
++	if (!retval) {
++		ext2fs_inode_alloc_stats2(fs, ino, -1, 1);
++		retval = ext2fs_read_inode(fs, parent, &pinode);
++	}
++	if (!retval) {
++		if (pinode.i_links_count > 2)
++			pinode.i_links_count--;
++		retval = ext2fs_write_inode(fs, parent, &pinode);
++	}
++	return retval;
++}
++
 +static errcode_t gemx_apply_spec(ext2_filsys fs, ext2_ino_t root)
 +{
 +	const char *spec = getenv("E2FS_SPEC");
@@ -124,6 +167,10 @@
 +			}
 +			if (retval)
 +				com_err(__func__, retval, "while setting %s", a);
++		} else if (kind == 'r' && sscanf(line + 1, "%2047s", a) == 1) {
++			retval = gemx_rmdir(fs, root, a[0] == '/' ? a + 1 : a);
++			if (retval)
++				com_err(__func__, retval, "while removing %s", a);
 +		} else {
 +			com_err(__func__, 0, "bad line in %s: %s", spec, line);
 +			retval = EXT2_ET_INVALID_ARGUMENT;

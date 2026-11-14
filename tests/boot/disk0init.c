@@ -161,17 +161,37 @@ static void root_mount(void)
 	FILE *f = fopen("/proc/self/mountinfo", "re");
 	char line[1024];
 
+	/* "ID PARENT MAJ:MIN ROOT MOUNTPOINT OPTS [optional...] - FSTYPE SOURCE SUPEROPTS" */
 	while (f && fgets(line, sizeof(line), f)) {
-		char root[256], mp[256], opts[256], fstype[64], src[256];
+		char majmin[32], root[256], mp[256], opts[256], fstype[64];
+		char *dash = strstr(line, " - ");
 
-		if (sscanf(line, "%*d %*d %*s %255s %255s %255s %*[^-]- %63s %255s", root, mp, opts, fstype, src) == 5 &&
-		    strcmp(mp, "/") == 0) {
-			say("root-mount", "%s %s %s", fstype, src, opts);
+		if (!dash || sscanf(line, "%*d %*d %31s %255s %255s %255s", majmin, root, mp, opts) != 4 ||
+		    sscanf(dash + 3, "%63s", fstype) != 1)
+			continue;
+		if (strcmp(mp, "/") == 0) {
+			say("root-mount", "%s %s %s", fstype, majmin, opts);
 			break;
 		}
 	}
 	if (f)
 		fclose(f);
+}
+
+/* make the root of a fresh case-folding tmpfs fold (chattr +F on the empty directory) */
+static int fold_dir(const char *path)
+{
+	int fd = open(path, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+	int flags = 0, r = -1;
+
+	if (fd < 0)
+		return -1;
+	if (ioctl(fd, FS_IOC_GETFLAGS, &flags) == 0) {
+		flags |= FS_CASEFOLD_FL;
+		r = ioctl(fd, FS_IOC_SETFLAGS, &flags);
+	}
+	close(fd);
+	return r;
 }
 
 /* read the whole verity device: a block whose hash doesn't match gives EIO */
@@ -199,11 +219,14 @@ int main(void)
 
 	mount("proc", "/proc", "proc", MS_NOSUID | MS_NODEV | MS_NOEXEC, NULL);
 	mount("sysfs", "/sys", "sysfs", MS_NOSUID | MS_NODEV | MS_NOEXEC, NULL);
+	/* keep the kernel's messages off the console: they cut into our lines */
+	write_file("/proc/sys/kernel/printk", "1");
 	say("hello", "pid %d", getpid());
 
 	/* the slot: ext4 under dm-verity, read-only */
 	root_mount();
 	say("dm-name", "%s", read_file("/sys/block/dm-0/dm/name", buf, sizeof(buf)) ? "(none)" : buf);
+	say("dm-dev", "%s", read_file("/sys/block/dm-0/dev", buf, sizeof(buf)) ? "(none)" : buf);
 	verity_read();
 	r = mkdir("/probe", 0755);
 	say("root-writable", "%s", yes(r == 0 || errno != EROFS));
@@ -261,11 +284,15 @@ int main(void)
 	if (!r)
 		r = mount(NULL, "/home", NULL, MS_REMOUNT | MS_BIND | MS_NOSUID | MS_NODEV, NULL);
 	say("home-bind", "%s", yes(r == 0 && access("/home/ann.TXT", F_OK) == 0));
-	r = mount("tmpfs", "/tmp", "tmpfs", MS_NOSUID | MS_NODEV | MS_NOEXEC, "mode=1777,casefold=utf8");
+	r = mount("tmpfs", "/tmp", "tmpfs", MS_NOSUID | MS_NODEV | MS_NOEXEC, "mode=1777,casefold");
+	if (!r)
+		r = fold_dir("/tmp");
 	say("tmp-mount", "%s", r ? strerror(errno) : "ok");
 	r = write_file("/tmp/Foo.txt", "x");
 	say("tmp-fold", "%s", yes(r == 0 && access("/tmp/FOO.TXT", F_OK) == 0));
-	r = mount("tmpfs", "/Media", "tmpfs", MS_NOSUID | MS_NODEV | MS_NOEXEC, "mode=0755,casefold=utf8");
+	r = mount("tmpfs", "/Media", "tmpfs", MS_NOSUID | MS_NODEV | MS_NOEXEC, "mode=0755,casefold");
+	if (!r)
+		r = fold_dir("/Media");
 	say("media-mount", "%s", r ? strerror(errno) : "ok");
 	r = mkdir("/Media/Stick", 0755);
 	say("media-fold", "%s", yes(r == 0 && access("/media/STICK", F_OK) == 0));

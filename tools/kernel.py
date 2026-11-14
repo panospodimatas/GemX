@@ -158,7 +158,8 @@ def fragments(machine, out, cmdline):
     os.makedirs(out, exist_ok=True)
     cl = os.path.join(out, 'cmdline.config')
     with open(cl, 'w', newline='\n') as f:
-        f.write('CONFIG_CMDLINE="%s"\n' % cmdline)
+        # a Kconfig string: backslashes and quotes escaped (dm-mod.create="..." has quotes)
+        f.write('CONFIG_CMDLINE="%s"\n' % cmdline.replace('\\', '\\\\').replace('"', '\\"'))
     frags = [os.path.join(REPO, 'kernel', 'gemx.config'), os.path.join(REPO, 'kernel', machine + '.config'), cl]
     for f in frags:
         if not os.path.exists(f):

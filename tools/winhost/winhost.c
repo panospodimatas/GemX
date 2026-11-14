@@ -550,7 +550,7 @@ char *strsep(char **sp, const char *delim)
 		return NULL;
 	e = s + strcspn(s, delim);
 	if (*e)
-		*e++ = ' ';
+		*e++ = '\0';
 	else
 		e = NULL;
 	*sp = e;
@@ -562,6 +562,15 @@ char *strchrnul(const char *s, int c)
 	while (*s && *s != (char)c)
 		s++;
 	return (char *)s;
+}
+
+#undef rename
+int gemx_rename(const char *from, const char *to)
+{
+	if (MoveFileExA(from, to, MOVEFILE_REPLACE_EXISTING | MOVEFILE_COPY_ALLOWED))
+		return 0;
+	errno = GetLastError() == ERROR_FILE_NOT_FOUND ? ENOENT : EACCES;
+	return -1;
 }
 
 int mprotect(void *addr, size_t len, int prot)

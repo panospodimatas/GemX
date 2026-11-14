@@ -84,6 +84,10 @@ size_t strlcat(char *dst, const char *src, size_t size);
 #define PATH_MAX 4096
 
 char *strcasestr(const char *hay, const char *needle);
+
+/* rename replaces an existing file on Unix; Windows' refuses */
+int gemx_rename(const char *from, const char *to);
+#define rename(a, b) gemx_rename(a, b)
 int strerror_r(int errnum, char *buf, size_t len);
 char *strsep(char **sp, const char *delim);
 char *strchrnul(const char *s, int c);
