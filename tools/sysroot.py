@@ -51,17 +51,37 @@ def run(cmd, cwd, log=None):
         die('failed: ' + ' '.join(cmd[:4]))
 
 
+def sysroot_dir():
+    """The sysroot is a case-sensitive folder: the kernel's headers have names that differ only in
+    case (linux/netfilter/xt_MARK.h, xt_mark.h)."""
+    if not os.path.isdir(SYSROOT):
+        kernel.case_sensitive(os.path.dirname(SYSROOT))
+        os.makedirs(SYSROOT)
+    return SYSROOT
+
+
 def headers():
-    """The kernel's user headers (6.18.63), from the tree tools/kernel.py prepared."""
+    """The kernel's user headers (6.18.63): Kbuild's headers target, copied by us (headers_install
+    copies with rsync)."""
     src = kernel.unpack()
     obj = os.path.join(GEMX, 'obj', 'kernel', 'headers')
-    os.makedirs(obj, exist_ok=True)
+    if not os.path.isdir(obj):
+        kernel.case_sensitive(obj)
     fw = lambda p: p.replace('\\', '/')
-    if kernel.make(src, ['O=' + fw(obj), 'INSTALL_HDR_PATH=' + fw(os.path.join(SYSROOT, 'usr')), 'headers_install'],
-                   os.path.join(obj, 'headers.log')):
+    if kernel.make(src, ['O=' + fw(obj), 'headers'], os.path.join(obj, 'headers.log')):
         print(open(os.path.join(obj, 'headers.log'), encoding='utf-8', errors='replace').read()[-3000:])
-        die('headers_install failed')
-    print('sysroot: kernel headers in ' + os.path.join(SYSROOT, 'usr', 'include'))
+        die('make headers failed')
+    top = os.path.join(obj, 'usr', 'include')
+    dst = os.path.join(sysroot_dir(), 'usr', 'include')
+    n = 0
+    for root, dirs, files in os.walk(top):
+        for f in files:
+            if f.endswith('.h'):
+                d = os.path.join(dst, os.path.relpath(root, top))
+                os.makedirs(d, exist_ok=True)
+                shutil.copyfile(os.path.join(root, f), os.path.join(d, f))
+                n += 1
+    print('sysroot: %d kernel headers in %s' % (n, dst))
 
 
 def musl(static_only=False):
@@ -194,11 +214,12 @@ if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else 'all'
     if what == 'diff-musl':
         diff_musl()
+    # the order matters: compiler-rt needs musl's headers, musl's libc.so needs compiler-rt
     if what in ('headers', 'all'):
         headers()
+    if what in ('musl-static', 'all'):
+        musl(static_only=True)
     if what in ('builtins', 'all'):
         builtins()
     if what in ('musl', 'all'):
         musl()
-    if what == 'musl-static':
-        musl(static_only=True)

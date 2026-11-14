@@ -1,6 +1,7 @@
 # windows-host.patch - mke2fs on the Windows host (tools/hostw.py diff-e2fs)
 # MinGW readdir has no d_reclen; E2FS_CASEFOLD_ROOT / E2FS_CASEFOLD_EXACT give the
-# directories the casefold flag (D27), which Windows can't carry in the source tree.
+# directories the casefold flag (D27); E2FS_SPEC adds symlinks, modes and owners.
+# All of it is what a Windows source tree can't carry.
 --- a/misc/create_inode.c
 +++ b/misc/create_inode.c
 @@ -907,10 +907,12 @@
@@ -18,7 +19,7 @@
  		num_dent++;
  	}
  	closedir(dir);
-@@ -936,6 +938,34 @@
+@@ -936,6 +938,36 @@
  #endif
  
  /* Copy files from source_dir to fs in alphabetical order */
@@ -50,10 +51,12 @@
 +	return 1;
 +}
 +
++static errcode_t gemx_apply_spec(ext2_filsys fs, ext2_ino_t root);
++
  static errcode_t __populate_fs(ext2_filsys fs, ext2_ino_t parent_ino,
  			       const char *source_dir, ext2_ino_t root,
  			       struct hdlinks_s *hdlinks,
-@@ -1088,6 +1118,8 @@
+@@ -1088,6 +1120,8 @@
  			if (parent_ino == EXT2_ROOT_INO &&
  			    strcmp(name, "lost+found") == 0)
  				goto find_lnf;
@@ -62,6 +65,77 @@
  			retval = do_mkdir_internal(fs, parent_ino, name,
  						   fl, root);
  			if (retval) {
+@@ -1250,6 +1284,8 @@
+ 
+ 	retval = __populate_fs(fs, parent_ino, source, root, &hdlinks,
+ 			       &file_info, flags, fs_callbacks);
++	if (!retval)
++		retval = gemx_apply_spec(fs, root);
+ 
+ out:
+ 	free(file_info.path);
+@@ -1258,6 +1294,61 @@
+ 	return retval;
+ }
+ 
++/*
++ * Gem-X: E2FS_SPEC names a file of lines applied after populating, for what a
++ * Windows source tree can't hold:
++ *   l PATH TARGET          a symlink PATH -> TARGET
++ *   m PATH MODE UID GID    PATH's permission bits (octal) and owner
++ * PATH is absolute in the new file system; '#' starts a comment.
++ */
++static errcode_t gemx_apply_spec(ext2_filsys fs, ext2_ino_t root)
++{
++	const char *spec = getenv("E2FS_SPEC");
++	char line[4096], a[2048], b[2048];
++	unsigned int mode, uid, gid;
++	errcode_t retval = 0;
++	FILE *f;
++
++	if (!spec)
++		return 0;
++	f = fopen(spec, "r");
++	if (!f) {
++		com_err(__func__, errno, "while opening %s", spec);
++		return errno;
++	}
++	while (!retval && fgets(line, sizeof(line), f)) {
++		struct ext2_inode inode;
++		ext2_ino_t ino;
++		char kind;
++
++		if (line[0] == '#' || line[0] == '\n' || line[0] == '\r')
++			continue;
++		kind = line[0];
++		if (kind == 'l' && sscanf(line + 1, "%2047s %2047s", a, b) == 2) {
++			retval = do_symlink_internal(fs, root, a[0] == '/' ? a + 1 : a, b, root);
++		} else if (kind == 'm' && sscanf(line + 1, "%2047s %o %u %u", a, &mode, &uid, &gid) == 4) {
++			retval = ext2fs_namei(fs, root, root, a[0] == '/' ? a + 1 : a, &ino);
++			if (!retval)
++				retval = ext2fs_read_inode(fs, ino, &inode);
++			if (!retval) {
++				inode.i_mode = (inode.i_mode & LINUX_S_IFMT) | (mode & 07777);
++				inode.i_uid = uid;
++				ext2fs_set_i_uid_high(inode, uid >> 16);
++				inode.i_gid = gid;
++				ext2fs_set_i_gid_high(inode, gid >> 16);
++				retval = ext2fs_write_inode(fs, ino, &inode);
++			}
++			if (retval)
++				com_err(__func__, retval, "while setting %s", a);
++		} else {
++			com_err(__func__, 0, "bad line in %s: %s", spec, line);
++			retval = EXT2_ET_INVALID_ARGUMENT;
++		}
++	}
++	fclose(f);
++	return retval;
++}
++
+ errcode_t populate_fs2(ext2_filsys fs, ext2_ino_t parent_ino,
+ 		       const char *source, ext2_ino_t root,
+ 		       struct fs_ops_callbacks *fs_callbacks)
 --- a/misc/mke2fs.c
 +++ b/misc/mke2fs.c
 @@ -487,6 +487,10 @@

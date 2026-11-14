@@ -175,7 +175,8 @@ def configure(machine, cmdline):
     with open(allc, 'w', newline='\n') as f:
         for fr in frags:
             f.write(open(fr, encoding='utf-8').read())
-    os.makedirs(obj, exist_ok=True)
+    if not os.path.isdir(obj):
+        case_sensitive(obj)                 # output files may differ only in case too
     fw = lambda p: p.replace('\\', '/')
     if make(src, ['O=' + fw(obj), 'KCONFIG_ALLCONFIG=' + fw(allc), 'allnoconfig'], os.path.join(out, 'config.log')):
         print(open(os.path.join(out, 'config.log'), encoding='utf-8', errors='replace').read()[-3000:])

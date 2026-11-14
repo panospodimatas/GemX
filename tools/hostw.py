@@ -2,7 +2,8 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-#   py -I tools\hostw.py [make|busybox|bison|all]
+#   py -I tools\hostw.py [make|busybox|bison|winhost|wrap|perl|python3|libelf|openssl|mke2fs|all]
+#   py -I tools\hostw.py diff-e2fs      write patches\e2fsprogs-win\windows-host.patch
 #
 # Everything lands in D:\claudelocal\gemx\host\bin, which tools/kernel.py puts first on PATH:
 #   make.exe        GNU make 4.4.1, built here with llvm-mingw's clang (make's own Windows port)
@@ -303,7 +304,8 @@ def diff_e2fs():
     with open(E2FS_PATCH, 'w', encoding='utf-8', newline='\n') as f:
         f.write('# windows-host.patch - mke2fs on the Windows host (tools/hostw.py diff-e2fs)\n'
                 '# MinGW readdir has no d_reclen; E2FS_CASEFOLD_ROOT / E2FS_CASEFOLD_EXACT give the\n'
-                '# directories the casefold flag (D27), which Windows can\'t carry in the source tree.\n' + ''.join(out))
+                '# directories the casefold flag (D27); E2FS_SPEC adds symlinks, modes and owners.\n'
+                '# All of it is what a Windows source tree can\'t carry.\n' + ''.join(out))
     print('hostw: ' + E2FS_PATCH)
 
 
