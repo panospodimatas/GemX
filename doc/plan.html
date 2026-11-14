@@ -95,7 +95,7 @@ pre.tree .c { color: var(--muted); }
 }
 </style>
 <main>
-  <div class="eyebrow">Gem-X · plan · version 2 · X0 done · D1–D7 decided, D8 open, D9–D13 proposed</div>
+  <div class="eyebrow">Gem-X · plan · version 3 · X0 done · D1–D7 and D25 decided, D8 open, D9–D13 proposed</div>
   <h1>Gem-X: GemBSD on the Linux kernel</h1>
   <div class="meta">
     <span>Date <b>2026-11-14</b></span>
@@ -148,7 +148,8 @@ pre.tree .c { color: var(--muted); }
       <tr><td>audio(4), <code>&lt;sound.h&gt;</code></td><td>ALSA under the same <code>&lt;sound.h&gt;</code></td></tr>
       <tr><td>NPF, curtain, securelevel 1</td><td>nftables, Yama, lockdown, Landlock</td></tr>
       <tr><td>PaX MPROTECT, JIT dual-mapped</td><td>JIT dual-mapping kept; WebKit's bubblewrap sandbox now available</td></tr>
-      <tr><td>Unchanged</td><td>GEM as a native display service, 64-bit only (D16); ST address model (D17); theme pairs (D18); one look, one language (D19); WPE and two browsers (D20); the layout (D21, with <code>/usr</code> merged); several people (D22); Rust librsvg (D23); <code>.gbx</code> bundles (D24); paths (D7); shells (D12); TOS4 icons and the bee</td></tr>
+      <tr><td>NetBSD's layout (D21)</td><td>A clean root: four visible names, the system in <code>/System</code>, the Unix names hidden (D25)</td></tr>
+      <tr><td>Unchanged</td><td>GEM as a native display service, 64-bit only (D16); ST address model (D17); theme pairs (D18); one look, one language (D19); WPE and two browsers (D20); several people (D22); Rust librsvg (D23); <code>.gbx</code> bundles (D24); paths (D7); shells (D12); TOS4 icons and the bee</td></tr>
     </tbody>
   </table></div>
 
@@ -192,17 +193,39 @@ pre.tree .c { color: var(--muted); }
 ├─ Gem-X-A            <span class="c">EROFS (lz4hc) + dm-verity, read-only, the system</span>
 ├─ Gem-X-B            <span class="c">the other slot, written by updates</span>
 ├─ Gem-X-Swap         <span class="c">dm-crypt with a random key at each boot; min(RAM, disk/8)</span>
-└─ Gem-X-Data         <span class="c">ext4, mounted at /var; optional dm-crypt at setup</span>
+└─ Gem-X-Data         <span class="c">ext4, mounted at /var; optional dm-crypt at setup</span></pre>
+  <p><b>The layout (D25).</b> Four names are visible at the root; the slot keeps everything else in <code>/System</code>. Capitalised names are the GEM world, for people; lowercase names are Unix internals.</p>
+  <pre class="tree">/                        <span class="c">the slot (EROFS + dm-verity)</span>
+├─ Applications          <span class="c">installed apps (.gbx), writable: bind mount of /var/Applications, nosuid,nodev</span>
+├─ System                <span class="c">the sealed system</span>
+│  ├─ Applications       <span class="c">the apps that come with the system, sealed</span>
+│  ├─ bin                <span class="c">the BSD-derived tools and the Linux-specific ones (sbin merged in)</span>
+│  ├─ lib                <span class="c">musl, libc++, the base libraries; lib/modules, lib/firmware</span>
+│  ├─ libexec            <span class="c">helper programs</span>
+│  ├─ share              <span class="c">terminfo, zoneinfo, man, locale</span>
+│  ├─ include            <span class="c">SDK headers (Developer)</span>
+│  ├─ Settings           <span class="c">was /etc: read-only defaults; passwd, resolv.conf, localtime, ssh keys link into /var/db</span>
+│  └─ GEM
+│     ├─ bin             <span class="c">GEM.PRG, Desktop, Console …</span>
+│     ├─ lib             <span class="c">libtos, libaes, libvdi, libgem</span>
+│     ├─ libexec         <span class="c">the GEM servers (sessiond …)</span>
+│     └─ share           <span class="c">fonts, themes, .KBD keymaps, icons, locale</span>
+├─ home/&lt;user&gt;           <span class="c">bind mount of /var/home, nosuid,nodev; homes 0700</span>
+└─ Media                 <span class="c">tmpfs; mediad makes a folder per volume (was /media and /mnt)</span>
 
-/                     <span class="c">the slot: /usr merged (/bin, /lib link into /usr)</span>
-/Applications         <span class="c">system bundles (.gbx), sealed</span>
-/usr/gem              <span class="c">GEM's own parts: libexec (servers), share (fonts, themes, keymaps)</span>
-/etc                  <span class="c">read-only; resolv.conf, localtime, ssh link into /var/db</span>
-/var                  <span class="c">Data</span>
-/home -> /var/home    <span class="c">bind mount, nosuid,nodev; homes 0700</span>
-/usr/local -> /var/local  <span class="c">user-installed apps, Developer</span>
-/tmp                  <span class="c">tmpfs, noexec</span>
-/media                <span class="c">tmpfs, removable volumes</span></pre>
+hidden at the root:
+  dev proc sys run       <span class="c">the kernel's file systems</span>
+  tmp                    <span class="c">tmpfs, noexec</span>
+  var                    <span class="c">Data: home, Applications, db, log, cache, root (the admin's home), tmp</span>
+  bin, sbin -&gt; System/bin   lib -&gt; System/lib   usr -&gt; System   etc -&gt; System/Settings</pre>
+  <ul>
+    <li><b>Why the hidden names stay:</b> programs open <code>/dev</code>, <code>/proc</code>, <code>/tmp</code> and <code>/etc/passwd</code> by name, scripts start with <code>#!/bin/sh</code> or <code>#!/usr/bin/env</code>, and every musl program names <code>/lib/ld-musl-x86_64.so.1</code> as its loader. The links keep all of that working without patching recipes.</li>
+    <li><b><code>/usr</code> is <code>/System</code>:</b> recipes keep building with <code>--prefix=/usr</code> and <code>--sysconfdir=/etc</code>; <code>mkdisk.py</code> puts the packages' <code>usr</code> tree into <code>/System</code> and their <code>etc</code> into <code>/System/Settings</code>.</li>
+    <li><b>Applications:</b> the sealed slot can't take installs, so the bundled apps are in <code>/System/Applications</code> and installed ones in <code>/Applications</code>; the Desktop shows both in one Applications window.</li>
+    <li><b>Hiding:</b> the Desktop and the file selector show only the four visible names at the root, with a "Show system files" option. No kernel patch (D6 stands); in a shell <code>ls /</code> shows 15 names.</li>
+    <li><b>Not at the root:</b> no <code>/usr/local</code> (installs only through the installer, Developer builds in the home folder), no <code>/boot</code> (the updater mounts the ESP under <code>/run</code> while it writes a kernel), no <code>/root</code>, <code>/opt</code>, <code>/srv</code>, <code>/mnt</code>; ext4's <code>lost+found</code> stays inside Data.</li>
+    <li><b>Later, one link at a time:</b> <code>/sbin</code> goes with <code>CONFIG_MODPROBE_PATH=/System/bin/modprobe</code>; <code>/lib</code> goes when the toolchain names <code>/System/lib/ld-musl-x86_64.so.1</code> as the loader and the built-in command line sets <code>firmware_class.path=/System/lib/firmware</code>; <code>/etc</code> last, since it needs musl's fixed paths and many recipes patched. The floor is the four visible names plus six mount points.</li>
+  </ul>
   <p><b>Booting the slots:</b> on the PC each slot is a UEFI boot entry; an update writes the other slot, sets <code>BootNext</code> for one trial boot, and INIT makes it permanent in <code>BootOrder</code> once the system is up. On the Pi, the firmware's <code>tryboot</code>, as GemBSD planned. Secure Boot with our own keys comes later and needs nothing more than signing the two images.</p>
 
   <h2>7. Userland, INIT and devices</h2>
@@ -270,7 +293,7 @@ pre.tree .c { color: var(--muted); }
     <thead><tr><th>#</th><th>Phase</th><th>What it delivers</th><th>Gate</th><th>Size</th></tr></thead>
     <tbody>
       <tr><td class="n">X0</td><td>Build VM, first boot</td><td><b>Done 2026-11-14.</b> <code>tools/fetch.py</code> + <code>pins.txt</code> (Chimera 20261103 live image and full root file system, Linux 6.18.63, cports 8ffd6bc, all checksummed). <code>tools/vm.py</code>: the build VM installed from the pinned root file system (live kernel booted directly with the console on the serial line, our key and the live system's SSH set up by a few short serial commands, the rest over SSH; Chimera's own kernel 6.18.62 boots the VM directly, no boot loader), <code>/work</code> 96 GB, clang/lld 22.1.8. <code>tools/kernel.py</code> + <code>tools/vm/kernel.sh</code>: allnoconfig + <code>gemx.config</code> + <code>qemu.config</code> + the built-in command line, every listed symbol checked after Kconfig; <code>LLVM=1</code>, ThinLTO, kCFI; 785 options built in, no modules, a 5.3 MB image; a build from scratch takes 1522 s in the VM (ThinLTO, 4 vCPUs). The whole of X0 was run a second time from a fresh VM (setup, kernel, disk, gate) and passed. <code>tools/mkdisk.py boot0</code>: GPT with the ESP (the kernel as <code>BOOTX64.EFI</code>) and Gem-X-A as EROFS holding a static-PIE musl process 1 (<code>tests/boot/boot0init.c</code>). Boots in about 2.5 s to process 1.</td><td>boot0 (23 checks: process 1, 4 CPUs each running a thread, root read-only on EROFS, tmpfs, lockdown integrity, Landlock and Yama, no warnings, the configuration)</td><td><span class="pill size">M</span></td></tr>
-      <tr><td class="n">X1</td><td>Disk, slots, layout</td><td><code>mkdisk.py</code>: GPT, EROFS slots with dm-verity, signed kernel images with the root hash built in, encrypted swap, ext4 Data at <code>/var</code>, the bind mounts; A/B through <code>BootNext</code></td><td>disk0</td><td><span class="pill size">M</span></td></tr>
+      <tr><td class="n">X1</td><td>Disk, slots, layout</td><td><code>mkdisk.py</code>: GPT, EROFS slots with dm-verity, signed kernel images with the root hash built in, encrypted swap, ext4 Data at <code>/var</code>; the D25 tree (<code>/System</code>, the hidden links and mount points, the <code>/home</code> and <code>/Applications</code> bind mounts); A/B through <code>BootNext</code></td><td>disk0 (checks the root listing too)</td><td><span class="pill size">M</span></td></tr>
       <tr><td class="n">X2</td><td>Userland, INIT, accounts</td><td>The listed userland and its checker; INIT as process 1; accounts on Data with the account tool, homes 0700; SSH keys-only; dhcpcd</td><td>base0</td><td><span class="pill size">M</span></td></tr>
       <tr><td class="n">X3</td><td>The TOS layer</td><td><code>libtos</code>: GEMDOS, BIOS, XBIOS over Linux; the ST-mode kernel patch; global memory per session; NetCon</td><td>tos0</td><td><span class="pill size">L</span></td></tr>
       <tr><td class="n">X4</td><td>Libraries</td><td>From the imported recipes: pixman, FreeType, HarfBuzz, FriBidi, fontconfig, cairo, GLib, curl, SDL3, bash</td><td>lib0</td><td><span class="pill size">M</span></td></tr>
@@ -311,7 +334,8 @@ pre.tree .c { color: var(--muted); }
   <div class="decision"><div class="n">D12</div><div><p><b>Devices and input.</b></p><p class="prop">Proposed: devtmpfs and kernel uevents read by our servers, libudev-zero for programs that want libudev; evdev directly in the GEM server, libinput later.</p></div></div>
   <div class="decision"><div class="n">D13</div><div><p><b>The repository.</b> A fork of GemBSD's history or a fresh one.</p><p class="prop">Proposed: fresh history; GemBSD's code imported per phase from a named commit.</p></div></div>
   <div class="decision"><div class="n">D14</div><div><p><b>Machines.</b></p><p class="rec">Decided: the PC first (QEMU, Mac mini 2014), then the Raspberry Pi 4; later editions as listed in section 11.</p></div></div>
-  <div class="decision"><div class="n">D15</div><div><p><b>GemBSD's decisions.</b></p><p class="rec">Decided: carried over unchanged where section 2 doesn't replace them (GemBSD D7, D12, D13, D16–D24).</p></div></div>
+  <div class="decision"><div class="n">D15</div><div><p><b>GemBSD's decisions.</b></p><p class="rec">Decided: carried over unchanged where section 2 doesn't replace them (GemBSD D7, D12, D13, D16–D20, D22–D24; D21 replaced by D25).</p></div></div>
+  <div class="decision"><div class="n">D25</div><div><p><b>The layout.</b> GemBSD's NetBSD layout (D21) or a clean root.</p><p class="rec">Decided 2026-11-14: a clean root with four visible names (<code>/Applications</code>, <code>/System</code>, <code>/home</code>, <code>/Media</code>); the system in <code>/System</code> with GEM's parts in <code>/System/GEM</code>; <code>/usr</code>, <code>/etc</code>, <code>/bin</code>, <code>/sbin</code>, <code>/lib</code> as hidden links into <code>/System</code>, the kernel's mount points and <code>/var</code> (Data) hidden; section 6.</p></div></div>
 
   <h2>Sources</h2>
   <ul>
