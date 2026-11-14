@@ -27,3 +27,15 @@ host https://github.com/lexxmark/winflexbison/releases/download/v2.5.25/win_flex
 #
 # elfutils 0.193 (its libelf for objtool on the Windows host); sum from cports 8ffd6bc main/elfutils
 host https://sourceware.org/elfutils/ftp/0.193/elfutils-0.193.tar.bz2 sha256:7857f44b624f4d8d421df851aaae7b1402cfe6bcdd2d8049f15fc07d3dde7635
+#
+# OpenSSL 3.6.5 (libcrypto + the openssl program for the kernel's module signing on the Windows
+# host: sign-file, extract-cert, the signing key); sum from cports 8ffd6bc main/openssl3
+host https://github.com/openssl/openssl/releases/download/openssl-3.6.5/openssl-3.6.5.tar.gz sha256:a2157c2830efdec3788939b00c9b0638306d3f0bbb76dc4832ee503bb397df98
+#
+# e2fsprogs 1.47.4 (mke2fs for the Windows host: ext4 slots with case folding, X0w/X1); sum from
+# cports 8ffd6bc main/e2fsprogs
+host https://mirrors.edge.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v1.47.4/e2fsprogs-1.47.4.tar.xz sha256:fd5bf388cbdbe006a3d3b318d983b2948382440acc85a87f1e7d108653e8db0b
+#
+# LLVM 23.1.4 runtimes, the same release as llvm-mingw's clang (D3): compiler-rt's builtins for
+# the sysroot (musl's libc.so needs __mulxc3 and friends); sum recorded by us on first use
+llvm https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.4/compiler-rt-23.1.4.src.tar.xz sha512:PENDING

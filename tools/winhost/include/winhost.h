@@ -8,6 +8,11 @@
 #ifndef GEMX_WINHOST_H
 #define GEMX_WINHOST_H
 
+/* asprintf and friends are declared only for GNU code; spelled as most sources spell it */
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -79,6 +84,9 @@ size_t strlcat(char *dst, const char *src, size_t size);
 #define PATH_MAX 4096
 
 char *strcasestr(const char *hay, const char *needle);
+int strerror_r(int errnum, char *buf, size_t len);
+char *strsep(char **sp, const char *delim);
+char *strchrnul(const char *s, int c);
 
 /* mkdir takes a mode on Unix */
 #define mkdir(path, mode) _mkdir(path)

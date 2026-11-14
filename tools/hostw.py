@@ -155,7 +155,8 @@ def build_regex():
     open(os.path.join(shim, 'locale_impl.h'), 'w', newline='\n').write(
         '/* stand-in for musl\'s internal locale_impl.h (tools/hostw.py) */\n#define LCTRANS_CUR(s) (s)\n')
     objs = []
-    for name in ('regcomp', 'regexec', 'regerror', 'tre-mem'):
+    shutil.copyfile(os.path.join(top, 'include', 'fnmatch.h'), os.path.join(HINC, 'fnmatch.h'))
+    for name in ('regcomp', 'regexec', 'regerror', 'tre-mem', 'fnmatch'):
         o = os.path.join(LIB, 'musl-' + name + '.o')
         run([CC, '-O2', '-w', '-Dhidden=', '-DCHARCLASS_NAME_MAX=14', '-DRE_DUP_MAX=255', '-I' + shim, '-isystem', HINC, '-c',
              os.path.join(top, 'src', 'regex', name + '.c'), '-o', o])
@@ -180,8 +181,9 @@ def build_libelf():
     os.makedirs(obj, exist_ok=True)
     os.makedirs(HINC, exist_ok=True)
     objs = []
-    for s in sources + ['libelf_nozlib.c']:
-        path = os.path.join(here if s == 'libelf_nozlib.c' else os.path.join(top, 'libelf'), s)
+    extra = {'libelf_nozlib.c': here, 'eu-search.c': os.path.join(top, 'lib')}
+    for s in sources + list(extra):
+        path = os.path.join(extra.get(s, os.path.join(top, 'libelf')), s)
         o = os.path.join(obj, s[:-2] + '.o')
         run([CC, '-O2', '-w', '-std=gnu11', '-DHAVE_CONFIG_H', '-I' + here, '-I' + os.path.join(top, 'libelf'),
              '-I' + os.path.join(top, 'lib'), '-isystem', HINC, '-c', path, '-o', o])
@@ -215,18 +217,76 @@ def build_wrap():
     print('hostw: gxwrap as %d LLVM tools' % len(WRAPPED))
 
 
+GIT_PERL = os.path.join(os.environ.get('ProgramFiles', r'C:\Program Files'), 'Git', 'usr', 'bin', 'perl.exe')
+PERL5 = os.path.join(HOST, 'perl5')
+
+
+def build_perl():
+    """host\\bin\\perl.exe: Git for Windows' perl with -I host\\perl5 (modules Git's perl lacks)."""
+    if not os.path.exists(GIT_PERL):
+        sys.exit('hostw: no perl at ' + GIT_PERL + ' (Git for Windows)')
+    shutil.copytree(os.path.join(WINHOST, 'perl5'), PERL5, dirs_exist_ok=True)
+    esc = lambda s: s.replace('\\', '\\\\')
+    run([CC, '-O2', '-Wall', '-municode', '-DREAL_EXE=L"%s"' % esc(GIT_PERL),
+         '-DEXTRA_ARG=L"-I%s"' % PERL5.replace('\\', '/'),
+         os.path.join(WINHOST, 'wrap', 'gxwrap.c'), '-o', os.path.join(BIN, 'perl.exe')])
+    print("hostw: perl.exe (Git for Windows' perl + host\\perl5)")
+
+
+OPENSSL = os.path.join(HOST, 'openssl')
+OPENSSL_OPTS = ['no-shared', 'no-asm', 'no-tests', 'no-docs', 'no-module', 'no-legacy', 'no-engine',
+                'no-ssl3', 'no-quic']
+
+
+def build_openssl():
+    """OpenSSL 3.6.5's libcrypto and openssl program for the host (module signing): its own
+    Configure (mingw64) and Makefile, run with perl.exe, make.exe and busybox's sh."""
+    tgz = dl('openssl-3.6.5')
+    top = os.path.join(SRC, 'openssl-3.6.5')
+    if not os.path.isdir(top):
+        os.makedirs(SRC, exist_ok=True)
+        with tarfile.open(tgz) as t:
+            t.extractall(SRC, filter='data')
+    obj = os.path.join(HOST, 'obj', 'openssl')
+    os.makedirs(obj, exist_ok=True)
+    e = env()
+    e['PERL'] = os.path.join(BIN, 'perl.exe').replace('\\', '/')
+    fw = lambda p: p.replace('\\', '/')
+    perl = os.path.join(BIN, 'perl.exe')
+    make = os.path.join(BIN, 'make.exe')
+    run([perl, fw(os.path.join(top, 'Configure')), 'mingw64'] + OPENSSL_OPTS +
+        ['--prefix=' + fw(OPENSSL), '--openssldir=' + fw(os.path.join(OPENSSL, 'ssl')),
+         'CC=clang', 'AR=llvm-ar', 'RANLIB=llvm-ranlib', 'RC=llvm-windres'], cwd=obj, env=e)
+    # one step at a time: install_sw with -j compiles some files twice at once
+    for target, jobs in (('build_libs', '-j4'), ('build_programs', '-j4'), ('install_sw', '-j1')):
+        run([make, jobs, target], cwd=obj, env=e)
+    print('hostw: OpenSSL in ' + OPENSSL)
+
+
+def build_python3():
+    """host\\bin\\python3.exe: the Python running this script, under the name Kbuild calls."""
+    esc = lambda s: s.replace('\\', '\\\\')
+    run([CC, '-O2', '-Wall', '-municode', '-DREAL_EXE=L"%s"' % esc(sys.executable),
+         os.path.join(WINHOST, 'wrap', 'gxwrap.c'), '-o', os.path.join(BIN, 'python3.exe')])
+    print('hostw: python3.exe -> ' + sys.executable)
+
+
 def kbuild_flags():
     """HOSTCFLAGS and HOSTLDFLAGS for make, with forward slashes."""
     fw = lambda p: p.replace('\\', '/')
-    return ('-isystem ' + fw(HINC) + ' -include winhost.h',
-            '-L' + fw(LIB) + ' ' + fw(os.path.join(LIB, 'binmode.o')) + ' ' + fw(os.path.join(LIB, 'libwinhost.a')))
+    return ('-isystem ' + fw(HINC) + ' -isystem ' + fw(os.path.join(OPENSSL, 'include')) + ' -include winhost.h',
+            '-L' + fw(LIB) + ' -L' + fw(os.path.join(OPENSSL, 'lib64')) + ' ' + fw(os.path.join(LIB, 'binmode.o')) + ' ' + fw(os.path.join(LIB, 'libwinhost.a')))
 
 
 def env():
     """The environment the kernel's make runs in."""
     e = dict(os.environ)
-    e['PATH'] = os.pathsep.join([LLVMW, BIN, LLVM_MINGW, os.path.join(os.environ['SystemRoot'], 'System32')])
+    e['PATH'] = os.pathsep.join([LLVMW, BIN, os.path.join(OPENSSL, 'bin'), LLVM_MINGW,
+                                 os.path.join(os.environ['SystemRoot'], 'System32')])
+    # what a static libcrypto needs from Windows, after Kbuild's -lcrypto
+    e['HOSTLDLIBS'] = '-lws2_32 -lcrypt32 -lgdi32 -luser32 -ladvapi32'
     e['BB_OVERRIDE_APPLETS'] = 'make'      # busybox's sh would run its own make
+    e['BB_GLOBBING'] = '0'                 # busybox-w32 would expand * in a command line itself
     for k in ('MAKEFLAGS', 'MFLAGS', 'MAKELEVEL', 'SHELL', 'CC', 'CFLAGS', 'LDFLAGS'):
         e.pop(k, None)
     return e
@@ -238,8 +298,14 @@ if __name__ == '__main__':
         build_winhost()
     if what in ('wrap', 'all'):
         build_wrap()
+    if what in ('perl', 'all'):
+        build_perl()
+    if what in ('python3', 'all'):
+        build_python3()
     if what in ('libelf', 'all'):
         build_libelf()
+    if what in ('openssl', 'all'):
+        build_openssl()
     if what in ('make', 'all'):
         build_make()
     if what in ('busybox', 'all'):

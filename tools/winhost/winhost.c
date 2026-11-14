@@ -536,6 +536,34 @@ char *strcasestr(const char *hay, const char *needle)
 	return n ? NULL : (char *)hay;
 }
 
+/* the XSI form: an int result */
+int strerror_r(int errnum, char *buf, size_t len)
+{
+	return strerror_s(buf, len, errnum) ? ERANGE : 0;
+}
+
+char *strsep(char **sp, const char *delim)
+{
+	char *s = *sp, *e;
+
+	if (!s)
+		return NULL;
+	e = s + strcspn(s, delim);
+	if (*e)
+		*e++ = ' ';
+	else
+		e = NULL;
+	*sp = e;
+	return s;
+}
+
+char *strchrnul(const char *s, int c)
+{
+	while (*s && *s != (char)c)
+		s++;
+	return (char *)s;
+}
+
 int mprotect(void *addr, size_t len, int prot)
 {
 	DWORD old;

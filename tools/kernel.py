@@ -21,7 +21,7 @@ import difflib, hashlib, io, os, re, shutil, subprocess, sys, tarfile, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import fetch, hostw  # noqa: E402
+import fetch, hostw, lp64  # noqa: E402
 
 GEMX = hostw.GEMX
 SRCROOT = os.path.join(GEMX, 'src')
@@ -61,11 +61,61 @@ def case_sensitive(path):
         die('could not make %s case-sensitive: %s' % (path, r.stdout.strip() or r.stderr.strip()))
 
 
+# Kbuild's host programs whose output ends up in the kernel image (or checks it): built for the
+# Windows host they get lp64.py's rewrite in the unpacked tree, as objtool does in its copy.
+# Only host-side files: nothing here is compiled for the target.
+LP64_HOST = [
+    'scripts/mod/modpost.c', 'scripts/mod/modpost.h', 'scripts/mod/file2alias.c', 'scripts/mod/sumversion.c',
+    'scripts/mod/symsearch.c', 'scripts/mod/mk_elfconfig.c', 'scripts/kallsyms.c', 'scripts/sorttable.c',
+    'scripts/include/*.h', 'scripts/insert-sys-cert.c', 'arch/x86/tools/relocs*.[ch]',
+    'arch/x86/boot/tools/build.c', 'arch/x86/boot/compressed/mkpiggy.c', 'arch/x86/entry/vdso/vdso2c.[ch]',
+    'usr/gen_init_cpio.c',
+]
+
+
+def lp64_tree(src):
+    import glob
+    n = 0
+    for pat in LP64_HOST:
+        for p in sorted(glob.glob(os.path.join(src, *pat.split('/')))):
+            text = open(p, encoding='utf-8', errors='surrogateescape', newline='').read()
+            new = lp64.rewrite(text)
+            if new != text:
+                with open(p, 'w', encoding='utf-8', errors='surrogateescape', newline='') as f:
+                    f.write(new)
+                n += 1
+    return n
+
+
+def links_as_copies(top):
+    """The tarball's symlinks have forward-slash targets that native Windows programs can't
+    follow; replace each with a copy of what it points to."""
+    links = []
+    for root, dirs, files in os.walk(top):
+        for n in dirs + files:
+            p = os.path.join(root, n)
+            if os.path.islink(p):
+                links.append(p)
+    done = 0
+    for p in links:
+        target = os.path.normpath(os.path.join(os.path.dirname(p), os.readlink(p).replace('/', os.sep)))
+        if not os.path.exists(target):
+            continue
+        os.unlink(p) if not os.path.isdir(p) else os.rmdir(p)
+        if os.path.isdir(target):
+            shutil.copytree(target, p, symlinks=False)
+        else:
+            shutil.copyfile(target, p)
+        done += 1
+    return done
+
+
 def unpack():
     """The source tree with our patches; redone when the patches change."""
     h = hashlib.sha256()
-    for p in patches():
+    for p in patches() + [os.path.join(HERE, 'lp64.py')]:
         h.update(open(p, 'rb').read())
+    h.update(repr(LP64_HOST).encode())
     stamp = '.gemx-' + h.hexdigest()[:16]
     src = srcdir()
     if os.path.exists(os.path.join(src, stamp)):
@@ -77,11 +127,13 @@ def unpack():
     print('kernel: unpacking %s (a few minutes)' % version())
     with tarfile.open(tarball()) as t:
         t.extractall(SRCROOT, filter='tar')
+    print('kernel: %d symlinks replaced by copies' % links_as_copies(src))
     for p in patches():
         print('kernel: patch %s' % os.path.relpath(p, REPO))
         r = subprocess.run([os.path.join(hostw.BIN, 'busybox.exe'), 'patch', '-p1', '-i', p], cwd=src, env=hostw.env())
         if r.returncode:
             die('patch failed: ' + p)
+    print('kernel: %d host-program sources rewritten for LP64' % lp64_tree(src))
     open(os.path.join(src, stamp), 'w').close()
     return src
 
@@ -156,9 +208,26 @@ def objtool(src, obj):
     """objtool for the Windows host, straight from the kernel tree's sources (tools/objtool/Build,
     tools/objtool/arch/x86/Build, tools/lib/subcmd/Build) with llvm-mingw, libelf and winhost.
     Kbuild's own way (tools/build) partially links with ld -r, which COFF can't do."""
-    t = os.path.join(src, 'tools')
     out = os.path.join(obj, 'tools', 'objtool')
     o_dir = os.path.join(out, 'win')
+    # objtool assumes LP64 (long = 64 bits); Windows is LLP64.  Compile a copy of its sources
+    # rewritten by lp64.py; system headers stay as they are.
+    t = os.path.join(o_dir, 'tools')
+    for sub in ('objtool', 'include', 'lib', os.path.join('arch', 'x86')):
+        for root, dirs, files in os.walk(os.path.join(src, 'tools', sub)):
+            rel = os.path.relpath(root, os.path.join(src, 'tools'))
+            dst = os.path.join(t, rel)
+            os.makedirs(dst, exist_ok=True)
+            for n in files:
+                a, b = os.path.join(root, n), os.path.join(dst, n)
+                if os.path.exists(b) and os.path.getmtime(b) >= os.path.getmtime(a):
+                    continue
+                if n.endswith(('.c', '.h')):
+                    text = open(a, encoding='utf-8', errors='surrogateescape', newline='').read()
+                    with open(b, 'w', encoding='utf-8', errors='surrogateescape', newline='') as f:
+                        f.write(lp64.rewrite(text))
+                else:
+                    shutil.copyfile(a, b)
     inc = os.path.join(o_dir, 'include')
     os.makedirs(os.path.join(inc, 'subcmd'), exist_ok=True)
     os.makedirs(os.path.join(o_dir, 'arch', 'x86', 'lib'), exist_ok=True)
@@ -178,7 +247,8 @@ def objtool(src, obj):
     sources += [os.path.join(t, 'lib', s) for s in ('string.c', 'ctype.c', 'str_error_r.c', 'rbtree.c')]
     sources += [os.path.join(t, 'lib', 'subcmd', s + '.c') for s in (
         'exec-cmd', 'help', 'pager', 'parse-options', 'run-command', 'sigchain', 'subcmd-config')]
-    flags = ['-O2', '-g0', '-std=gnu11', '-D_GNU_SOURCE', '-DBUILD_ORC', '-D__ILP32__', '-Wshorten-64-to-32', '-Wno-everything' if os.environ.get('GX_QUIET') else '-Wshorten-64-to-32',
+    flags = ['-O2', '-g0', '-std=gnu11', '-D_GNU_SOURCE', '-DBUILD_ORC', '-Wshorten-64-to-32',
+             '-Wno-format', '-Wno-pointer-sign',
              '-isystem', hostw.HINC, '-include', 'winhost.h',
              '-I' + os.path.join(t, 'include'), '-I' + os.path.join(t, 'include', 'uapi'),
              '-I' + os.path.join(t, 'arch', 'x86', 'include', 'uapi'), '-I' + os.path.join(t, 'arch', 'x86', 'include'),
@@ -197,6 +267,10 @@ def objtool(src, obj):
         os.path.join(hostw.LIB, 'binmode.o'), os.path.join(hostw.LIB, 'libelf.a'), os.path.join(hostw.LIB, 'libwinhost.a')])
     if r.returncode:
         die('objtool: link failed')
+    alias = os.path.join(out, 'objtool')           # the name Kbuild runs
+    if os.path.exists(alias):
+        os.remove(alias)
+    os.link(exe, alias)
     print('kernel: objtool built for Windows')
 
 

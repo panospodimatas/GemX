@@ -1,0 +1,21 @@
+# windows-host.patch - musl's build on the Windows host (tools/sysroot.py diff-musl)
+# Response files for the two long command lines; nothing here changes musl.
+--- a/Makefile
++++ b/Makefile
+@@ -159,12 +159,14 @@
+ 	$(CC_CMD)
+ 
+ lib/libc.so: $(LOBJS) $(LDSO_OBJS)
++	$(file >$@.rsp,$(LOBJS) $(LDSO_OBJS))
+ 	$(CC) $(CFLAGS_ALL) $(LDFLAGS_ALL) -nostdlib -shared \
+-	-Wl,-e,_dlstart -o $@ $(LOBJS) $(LDSO_OBJS) $(LIBCC)
++	-Wl,-e,_dlstart -o $@ @$@.rsp $(LIBCC)
+ 
+ lib/libc.a: $(AOBJS)
+ 	rm -f $@
+-	$(AR) rc $@ $(AOBJS)
++	$(file >$@.rsp,$(AOBJS))
++	$(AR) rc $@ @$@.rsp
+ 	$(RANLIB) $@
+ 
+ $(EMPTY_LIBS):
