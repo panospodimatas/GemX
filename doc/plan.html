@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one reading column (~72ch), wide tables scroll in place; a layer diagram after the verdict. Same family as the GemBSD plan, recoloured: the TOS4 desktop's muted ST green, amber for warnings. */
+/* Layout: one reading column (~72ch), wide tables scroll in place; a layer diagram after the verdict; the layout tree is the centrepiece of section 6. Same family as the GemBSD plan: the TOS4 desktop's muted ST green, amber for warnings and open decisions. */
 :root {
   --bg: #f5f7f5;
   --surface: #ffffff;
@@ -95,29 +95,31 @@ pre.tree .c { color: var(--muted); }
 }
 </style>
 <main>
-  <div class="eyebrow">Gem-X · plan · version 3 · X0 done · D1–D7 and D25 decided, D8 open, D9–D13 proposed</div>
+  <div class="eyebrow">Gem-X · plan · version 4 · D1–D7, D10, D15, D26, D27 decided · D5, D9 revised · D8 open · D11–D13, D28 proposed</div>
   <h1>Gem-X: GemBSD on the Linux kernel</h1>
   <div class="meta">
     <span>Date <b>2026-11-14</b></span>
     <span>Repo <b class="mono">ClaudeSpace\Gem-X</b> (private GitHub)</span>
     <span>Builds <b class="mono">D:\claudelocal\gemx</b></span>
-    <span>Status <b>X0 done 2026-11-14: the Chimera build VM, the first Gem-X kernel (6.18.63, 5.3 MB) and gate boot0 (23 checks); X1 (disk, slots, layout) next</b></span>
+    <span>Status <b>v4: builds move to the Windows host (D5), the new layout (D26), case-insensitive names everywhere (D27); GemBSD frozen. X0 passed in a build VM; X0w redoes it on Windows and is next.</b></span>
   </div>
 
   <div class="verdict">
     <p><b>Verdict: feasible, and on Linux most of GemBSD's hard parts get easier.</b> Gem-X keeps everything GemBSD is: GEMDOS, the BIOS and the XBIOS for TOS programs, GEM as a native display service with libraries and a server, the Desktop, GTK 3 over the AES, NAppGUI over GTK, the two browsers and the applications. It puts all of that on the Linux kernel with musl, built only with LLVM, from pinned sources, as a sealed image-based system.</p>
-    <p><b>Decided on 2026-11-14:</b></p>
+    <p><b>Decided:</b></p>
     <ul>
       <li>The Linux kernel, mainline LTS, with our own small configuration per machine.</li>
-      <li>musl as the C library, with the mimalloc allocator for speed and fortify-headers for <code>_FORTIFY_SOURCE</code>. Not newlib.</li>
-      <li>An LLVM-only toolchain: clang, lld, compiler-rt, libunwind, libc++.</li>
-      <li>No binary base distribution. Recipes and musl patches come from Chimera Linux's cports first, Alpine's aports second.</li>
-      <li>All builds run in a Linux build VM under QEMU; Windows tools drive it and write the disk images.</li>
-      <li>The TOS layer moves into user space (<code>libtos</code>); the only kernel patch is ST mode's 2 GB address cap.</li>
-      <li>x86-64-v2 as the PC's minimum CPU.</li>
-      <li>Hardened by default, several users and preemptive SMP from the first phase, not added later.</li>
+      <li>musl as the C library, with mimalloc and fortify-headers. LLVM only: clang, lld, compiler-rt, libunwind, libc++.</li>
+      <li>No binary base distribution. Chimera Linux's cports is the reference for build flags and musl patches, Alpine's aports the second.</li>
+      <li><b>New in v4:</b> everything builds on the Windows host, as GemBSD does (D5). No build VM.</li>
+      <li><b>New in v4:</b> the layout people asked for: <code>/Applications</code>, <code>/System</code>, <code>/home</code>, <code>/Media</code>, with <code>/System/Settings</code>, <code>Fonts</code>, <code>bin</code>, <code>lib</code>, <code>Drivers</code>, <code>Modules</code> and <code>GEM</code> (D26).</li>
+      <li><b>New in v4:</b> file names are case-insensitive and keep their case, as on Windows, for every program, done by the kernel's own file systems (D27). GEM names are no longer uppercased.</li>
+      <li>The TOS layer in user space (<code>libtos</code>); the only kernel patch is ST mode's 2 GB address cap.</li>
+      <li>Chimera's BSD-derived core tools (D10). GPU 3D and accelerated video on every supported machine.</li>
+      <li>Hardened by default, several users and preemptive SMP from the first phase. x86-64-v2 as the PC's minimum CPU.</li>
+      <li>GemBSD is frozen: its code is the source Gem-X imports from, with no new GemBSD work.</li>
     </ul>
-    <p><b>What gets easier than on GemBSD:</b> GPU drivers (Mesa's full set, Vulkan, the Pi 4's v3d), WebKit's sandbox, upstream support for every library and app, and a kernel that is fast on SMP. <b>What gets harder:</b> GemBSD's "build on Windows alone" can't hold, because the kernel needs a Linux host, and the TOS layer has to be rewritten for user space.</p>
+    <p><b>What gets easier than on GemBSD:</b> GPU drivers (Mesa's full set, Vulkan, the Pi 4's v3d), WebKit's sandbox, upstream support for every library and app, and a kernel that is fast on SMP. <b>What gets harder:</b> the kernel's Kbuild has to run on Windows (section 10), and the TOS layer is rewritten for user space.</p>
   </div>
 
   <h2>1. The layers</h2>
@@ -126,30 +128,31 @@ pre.tree .c { color: var(--muted); }
     <div class="layer ours"><div class="who">Applications</div><div class="what">Desktop, Console, Notepad, Calc and accessories, mc, Geany, NetSurf and NetsurfWPE, Numbers (Gnumeric), Pages (AbiWord), Mail (Claws Mail), Calendar, Contacts, Reminders, Notes, Preview, Movies, GEM68</div></div>
     <div class="layer up"><div class="who">Toolkits</div><div class="what">GTK 3 through <code>gdk/gemx</code> (GemBSD's <code>gdk/gembsd</code>), NAppGUI over GTK, SDL3 with a GEM driver, WPE WebKit with a GEM platform, GStreamer, FFmpeg, cairo, Pango</div></div>
     <div class="seam">AES / VDI calls, unchanged for ST source compatibility</div>
-    <div class="layer ours"><div class="who">GEM</div><div class="what"><code>libaes</code>, <code>libvdi</code>, <code>libgem</code>; GEM.PRG the server: one socket per program, shared memory by fd, the display on DRM/KMS, input from evdev with the .KBD layouts, sound through ALSA</div></div>
-    <div class="layer ours"><div class="who">TOS layer</div><div class="what"><code>libtos</code>: GEMDOS, BIOS, XBIOS over Linux calls; case-insensitive lookups, the basepage, global memory per session; NetCon</div></div>
+    <div class="layer ours"><div class="who">GEM</div><div class="what"><code>libaes</code>, <code>libvdi</code>, <code>libgem</code>; GEM.PRG the server: one socket per program, shared memory by fd, the display on DRM/KMS and later on the GPU (D28), input from evdev with the .KBD layouts, sound through ALSA</div></div>
+    <div class="layer ours"><div class="who">TOS layer</div><div class="what"><code>libtos</code>: GEMDOS, BIOS, XBIOS over Linux calls; names as stored, case-insensitive through the kernel; the basepage, global memory per session; NetCon</div></div>
     <div class="layer up"><div class="who">C library</div><div class="what">musl with mimalloc, fortify-headers; Mesa (GL, GLES, Vulkan), libdrm, VA-API</div></div>
     <div class="seam">Linux system calls</div>
-    <div class="layer up"><div class="who">Kernel</div><div class="what">Linux LTS, own configs, built with <code>LLVM=1</code>, ThinLTO, kCFI; one Gem-X patch (ST mode); dm-verity, IPE, Landlock, lockdown; i915/xe, amdgpu, nouveau, v3d/vc4</div></div>
+    <div class="layer up"><div class="who">Kernel</div><div class="what">Linux LTS, own configs, built on Windows with <code>LLVM=1</code>, ThinLTO, kCFI; one Gem-X patch (ST mode); ext4, tmpfs and overlayfs case folding; dm-verity, IPE, Landlock, lockdown; i915/xe, amdgpu, nouveau, v3d/vc4</div></div>
   </div>
 
   <h2>2. What carries over from GemBSD</h2>
-  <p>Gem-X starts from GemBSD's code as of 2026-11-14 (plan v77, through N17b2). Its decisions carry over unless this table says otherwise.</p>
+  <p>Gem-X starts from GemBSD's code as of 2026-11-14 (plan v77, through N17b2). GemBSD is frozen there. Its decisions carry over unless this table says otherwise.</p>
   <div class="scroll"><table>
     <thead><tr><th>GemBSD</th><th>Gem-X</th></tr></thead>
     <tbody>
       <tr><td><code>sys/tos</code> in the kernel, three system calls (D1)</td><td><code>libtos</code> in user space over Linux calls; one small kernel patch for ST mode (D6)</td></tr>
-      <tr><td>NetBSD libc, <code>ld.elf_so</code></td><td>musl and its loader, mimalloc (D2)</td></tr>
-      <tr><td>Build on Windows alone (GemBSD D15)</td><td>Build in a Linux VM driven from Windows (D5)</td></tr>
-      <tr><td>FFSv2 slots, WAPBL Data, veriexec fingerprints</td><td>EROFS slots with dm-verity, ext4 Data, the IPE security module (D9)</td></tr>
+      <tr><td>NetBSD libc, <code>ld.elf_so</code></td><td>musl and its loader at <code>/System/lib</code>, mimalloc (D2)</td></tr>
+      <tr><td>Build on Windows alone (GemBSD D15)</td><td>The same: build on Windows; Kbuild runs there too (D5, v4)</td></tr>
+      <tr><td>FFSv2 slots, WAPBL Data, veriexec fingerprints</td><td>ext4 slots with case folding and dm-verity, ext4 Data, the IPE security module (D9, v4)</td></tr>
+      <tr><td>Case-insensitive lookups inside the TOS layer only (GemBSD D7)</td><td>Case-insensitive for every program, in the kernel's file systems (D27)</td></tr>
       <tr><td>NetBSD's listed userland</td><td>A listed userland: Chimera's BSD-derived tools, bash, OpenSSH (D10)</td></tr>
-      <tr><td>NetBSD init + <code>/etc/rc</code> + INIT</td><td>INIT as process 1 (D11)</td></tr>
-      <tr><td>GEM server on DRM/KMS or wscons, wskbd/wsmouse, kqueue</td><td>Same server on DRM/KMS (atomic), evdev, epoll with timerfd and pidfd (D12)</td></tr>
+      <tr><td>NetBSD init + <code>/etc/rc</code> + INIT</td><td>INIT as process 1, also the module loader (D11)</td></tr>
+      <tr><td>GEM server on DRM/KMS or wscons, wskbd/wsmouse, kqueue</td><td>Same server on DRM/KMS (atomic), evdev, epoll with timerfd and pidfd (D12); a GPU compositor later (D28)</td></tr>
       <tr><td>audio(4), <code>&lt;sound.h&gt;</code></td><td>ALSA under the same <code>&lt;sound.h&gt;</code></td></tr>
       <tr><td>NPF, curtain, securelevel 1</td><td>nftables, Yama, lockdown, Landlock</td></tr>
       <tr><td>PaX MPROTECT, JIT dual-mapped</td><td>JIT dual-mapping kept; WebKit's bubblewrap sandbox now available</td></tr>
-      <tr><td>NetBSD's layout (D21)</td><td>A clean root: four visible names, the system in <code>/System</code>, the Unix names hidden (D25)</td></tr>
-      <tr><td>Unchanged</td><td>GEM as a native display service, 64-bit only (D16); ST address model (D17); theme pairs (D18); one look, one language (D19); WPE and two browsers (D20); several people (D22); Rust librsvg (D23); <code>.gbx</code> bundles (D24); paths (D7); shells (D12); TOS4 icons and the bee</td></tr>
+      <tr><td>NetBSD's layout (D21)</td><td>The <code>/System</code> layout (D26; it replaces v3's D25)</td></tr>
+      <tr><td>Unchanged</td><td>GEM as a native display service, 64-bit only (D16); ST address model (D17); theme pairs (D18); one look, one language (D19); WPE and two browsers (D20); several people (D22); Rust librsvg (D23); <code>.gbx</code> bundles (D24); <code>/</code> as the separator (D7); shells (D12); TOS4 icons and the bee</td></tr>
     </tbody>
   </table></div>
 
@@ -159,9 +162,9 @@ pre.tree .c { color: var(--muted); }
     <tbody>
       <tr><td>Debian</td><td><span class="pill no">no</span></td><td>glibc only, large, systemd by default. A place to look up patches at most.</td></tr>
       <tr><td>Alpine</td><td><span class="pill size">patches</span></td><td>The most mature musl distribution, with recipes for almost everything Gem-X needs. GCC, BusyBox, ordinary hardening. The second patch source.</td></tr>
-      <tr><td>Chimera Linux</td><td><span class="pill yes">recipes</span></td><td>musl with mimalloc, LLVM only, BSD-derived tools, ThinLTO, CFI and UBSan hardening by default, a Python build system. The closest match. Rolling releases, so we pin a cports commit and own the recipes we import.</td></tr>
+      <tr><td>Chimera Linux</td><td><span class="pill yes">reference</span></td><td>musl with mimalloc, LLVM only, BSD-derived tools, ThinLTO, CFI and UBSan hardening by default. The closest match. Its build system (cbuild) runs only on Linux, so we read its recipes at a pinned cports commit (configure flags, musl patches) and build them with our own Windows tools.</td></tr>
       <tr><td>Linux From Scratch</td><td><span class="pill no">no</span></td><td>A book with no update feed. We would write every recipe that cports already has.</td></tr>
-      <tr><td>Buildroot, Yocto</td><td><span class="pill no">no</span></td><td>The image model fits, but both are built around GCC; Yocto is heavy.</td></tr>
+      <tr><td>Buildroot, Yocto</td><td><span class="pill no">no</span></td><td>The image model fits, but both are built around GCC and a Linux host; Yocto is heavy.</td></tr>
     </tbody>
   </table></div>
   <p><b>musl, not newlib.</b> newlib is for bare-metal systems: no real shared libraries on Linux, weak threads, no dynamic loader suited to a multiuser desktop. musl's slow allocator under threads (WebKit, GTK) is replaced by mimalloc, as Chimera does.</p>
@@ -169,18 +172,20 @@ pre.tree .c { color: var(--muted); }
 
   <h2>4. The kernel</h2>
   <ul>
-    <li><b>Version:</b> 6.18 LTS now, the 2026 LTS when it comes out at the end of the year. Our tree is upstream plus <code>patches/linux/</code>, nothing else.</li>
-    <li><b>Configuration:</b> one fragment per machine in <code>kernel/</code> (<code>qemu.config</code>, <code>macmini2014.config</code>, later <code>pi4.config</code>) over a shared <code>gemx.config</code>. Only the drivers each machine needs are built in; GPU and Wi-Fi drivers are signed modules. Target: a kernel near 10 MB instead of a distribution's 100+ MB of modules.</li>
-    <li><b>Build:</b> <code>LLVM=1</code>, ThinLTO, kCFI, signed modules with enforced signatures.</li>
+    <li><b>Version:</b> 6.18 LTS now, the 2026 LTS when it comes out at the end of the year. 6.18 is also the first release with every case-folding piece D27 needs (overlayfs over case-folded layers). Our tree is upstream plus <code>patches/linux/</code>, nothing else.</li>
+    <li><b>Configuration:</b> one fragment per machine in <code>kernel/</code> (<code>qemu.config</code>, <code>macmini2014.config</code>, later <code>pi4.config</code>) over a shared <code>gemx.config</code>. Only the drivers each machine needs are built in; GPU and Wi-Fi drivers are signed modules in <code>/System/Modules</code>. Target: a kernel near 10 MB instead of a distribution's 100+ MB of modules.</li>
+    <li><b>Build:</b> on Windows (section 10), <code>LLVM=1</code>, ThinLTO, kCFI, signed modules with enforced signatures.</li>
     <li><b>Scheduling:</b> SMP, full preemption (<code>PREEMPT</code> or <code>PREEMPT_LAZY</code>), EEVDF, <code>NO_HZ_IDLE</code>, schedutil.</li>
-    <li><b>No initramfs:</b> <code>dm-mod.create=</code> sets up the verified root from the kernel command line, and the command line is built into the kernel image (<code>CMDLINE_FORCE</code>), so the slot's root hash is inside the signed image.</li>
+    <li><b>No initramfs:</b> <code>dm-mod.create=</code> sets up the verified root from the kernel command line, and the command line is built into the kernel image (<code>CMDLINE_FORCE</code>), so the slot's root hash is inside the signed image. The same command line sets <code>firmware_class.path=/System/Drivers/Firmware</code>.</li>
+    <li><b>Modules:</b> INIT loads them itself (<code>finit_module</code>), matching each device's <code>MODALIAS</code> against <code>/System/Modules/modules.alias</code>. No kmod on the system; <code>CONFIG_MODPROBE_PATH</code> is empty, so the kernel never starts a helper program on its own.</li>
     <li><b>The one Gem-X patch:</b> an ELF note marks an ST-mode program; at exec the kernel caps its address space at 2 GB (the per-process task size and mmap base), as GemBSD's <code>exec_elf.c</code> hook does. Kept small so kernel upgrades stay cheap.</li>
   </ul>
 
   <h2>5. The TOS layer in user space</h2>
   <p><code>libtos</code> answers GEMDOS, the BIOS and the XBIOS inside each program, on top of Linux system calls. GemBSD's <code>sys/tos</code> is the specification and its <code>tos0</code> checks are the test.</p>
   <ul>
-    <li><b>Files:</b> paths with <code>\</code> turned into <code>/</code>; lookups case-insensitive and case-preserving (exact match first, then a directory scan with Unicode simple folding, EACCDN when ambiguous), as GemBSD's D7. POSIX and bash stay exact.</li>
+    <li><b>Files:</b> paths with <code>\</code> turned into <code>/</code>. The kernel does the case folding (D27), so <code>libtos</code> passes names through. GemBSD's own folding scan (exact match first, Unicode simple folding, EACCDN when ambiguous) stays only as the fallback for volumes that don't fold: ext4 disks from other machines and network shares.</li>
+    <li><b>Names (D27):</b> GEMDOS never uppercases. <code>Fsfirst</code>/<code>Fsnext</code> return names as stored and match patterns in either case (<code>*.PRG</code> finds <code>calc.prg</code>); <code>Dpathconf(DP_CASE)</code> answers 2 (insensitive, case kept), names up to 255 bytes. Bundles and programs use their natural case (<code>Notepad.gbx/Notepad.prg</code>); the Desktop, the installer and <code>Pexec</code> compare extensions without case. The one exception: GEM68's 68000 programs in <code>C:</code> see the classic uppercase 8.3 view, because old programs compare <code>".PRG"</code> byte for byte.</li>
     <li><b>Processes:</b> Pexec over <code>posix_spawn</code>, the basepage built by <code>libtos</code>'s start code, Ptermres, Fforce, Pwaitpid.</li>
     <li><b>Global memory:</b> one memfd per session, handed out by sessiond, mapped by <code>libtos</code> at the same address in every GEM process (<code>MAP_FIXED_NOREPLACE</code>), blocks from an allocator in the shared region. Mxalloc's global mode works as on GemBSD.</li>
     <li><b>BIOS and XBIOS:</b> the console on the tty, keyboard tables and the screen shim through the GEM server, as GemBSD's D16 already did; cookies and Ssystem in <code>libtos</code>.</li>
@@ -190,56 +195,75 @@ pre.tree .c { color: var(--muted); }
   <h2>6. Disk, slots and the layout</h2>
   <pre class="tree">GPT
 ├─ ESP (FAT)          <span class="c">EFI/GEMX/A.EFI, B.EFI: signed kernels, root hash built in</span>
-├─ Gem-X-A            <span class="c">EROFS (lz4hc) + dm-verity, read-only, the system</span>
+├─ Gem-X-A            <span class="c">ext4 with case folding, read-only, dm-verity: the system</span>
 ├─ Gem-X-B            <span class="c">the other slot, written by updates</span>
 ├─ Gem-X-Swap         <span class="c">dm-crypt with a random key at each boot; min(RAM, disk/8)</span>
-└─ Gem-X-Data         <span class="c">ext4, mounted at /var; optional dm-crypt at setup</span></pre>
-  <p><b>The layout (D25).</b> Four names are visible at the root; the slot keeps everything else in <code>/System</code>. Capitalised names are the GEM world, for people; lowercase names are Unix internals.</p>
-  <pre class="tree">/                        <span class="c">the slot (EROFS + dm-verity)</span>
-├─ Applications          <span class="c">installed apps (.gbx), writable: bind mount of /var/Applications, nosuid,nodev</span>
+└─ Gem-X-Data         <span class="c">ext4 with case folding, mounted at /var; optional dm-crypt at setup</span></pre>
+  <p><b>The layout (D26).</b> Four names are visible at the root. The system lives in <code>/System</code>, GEM's own parts in <code>/System/GEM</code>.</p>
+  <pre class="tree">/                        <span class="c">the slot (ext4 + case folding, read-only, dm-verity)</span>
+├─ Applications          <span class="c">every GEM application: an overlay of the sealed system apps</span>
+│                        <span class="c">(/System/GEM/Applications) and the installed ones (/var/Applications);</span>
+│                        <span class="c">only the installer (admind) writes; nosuid,nodev</span>
 ├─ System                <span class="c">the sealed system</span>
-│  ├─ Applications       <span class="c">the apps that come with the system, sealed</span>
-│  ├─ bin                <span class="c">the BSD-derived tools and the Linux-specific ones (sbin merged in)</span>
-│  ├─ lib                <span class="c">musl, libc++, the base libraries; lib/modules, lib/firmware</span>
+│  ├─ Settings           <span class="c">was /etc: an overlay of the sealed defaults and the changes</span>
+│  │                     <span class="c">on Data (/var/Settings); only admind writes</span>
+│  ├─ Fonts              <span class="c">every font: VDI, fontconfig, GTK; fontconfig's only folder</span>
+│  ├─ bin                <span class="c">system programs: Chimera's BSD-derived tools and the Linux ones (sbin merged)</span>
+│  ├─ lib                <span class="c">musl (the loader is /System/lib/ld-musl-x86_64.so.1), libc++, every library</span>
 │  ├─ libexec            <span class="c">helper programs</span>
-│  ├─ share              <span class="c">terminfo, zoneinfo, man, locale</span>
-│  ├─ include            <span class="c">SDK headers (Developer)</span>
-│  ├─ Settings           <span class="c">was /etc: read-only defaults; passwd, resolv.conf, localtime, ssh keys link into /var/db</span>
+│  ├─ share              <span class="c">terminfo, zoneinfo, locale, man</span>
+│  ├─ include            <span class="c">SDK headers (Developer); exact names, no folding</span>
+│  ├─ Drivers            <span class="c">the user-space drivers: Mesa's GL and Vulkan drivers, VA-API drivers,</span>
+│  │  │                  <span class="c">printer filters</span>
+│  │  └─ Firmware        <span class="c">firmware the kernel loads (D8 lists which)</span>
+│  ├─ Modules            <span class="c">signed kernel modules (.ko) and modules.alias; INIT loads them</span>
 │  └─ GEM
-│     ├─ bin             <span class="c">GEM.PRG, Desktop, Console …</span>
+│     ├─ Applications    <span class="c">the apps that come with the system (the sealed half of /Applications)</span>
+│     ├─ bin             <span class="c">GEM.PRG, Desktop, Console, NetCon, accessories</span>
 │     ├─ lib             <span class="c">libtos, libaes, libvdi, libgem</span>
-│     ├─ libexec         <span class="c">the GEM servers (sessiond …)</span>
-│     └─ share           <span class="c">fonts, themes, .KBD keymaps, icons, locale</span>
-├─ home/&lt;user&gt;           <span class="c">bind mount of /var/home, nosuid,nodev; homes 0700</span>
-└─ Media                 <span class="c">tmpfs; mediad makes a folder per volume (was /media and /mnt)</span>
+│     ├─ libexec         <span class="c">sessiond, admind, mediad, PRINTD</span>
+│     └─ share           <span class="c">themes, icons, .KBD keymaps, translations</span>
+├─ home/&lt;user&gt;           <span class="c">/var/home: nosuid,nodev, 0700; Desktop, Documents, Downloads, Music,</span>
+│                        <span class="c">Pictures, Videos; per-person settings in a hidden ~/.config</span>
+└─ Media                 <span class="c">tmpfs with case folding; mediad makes one folder per volume</span>
 
 hidden at the root:
   dev proc sys run       <span class="c">the kernel's file systems</span>
-  tmp                    <span class="c">tmpfs, noexec</span>
-  var                    <span class="c">Data: home, Applications, db, log, cache, root (the admin's home), tmp</span>
-  bin, sbin -&gt; System/bin   lib -&gt; System/lib   usr -&gt; System   etc -&gt; System/Settings</pre>
+  tmp                    <span class="c">tmpfs with case folding, noexec</span>
+  var                    <span class="c">Data: home, Applications, Settings, db, log, cache, root (the admin's home)</span>
+  bin -&gt; System/bin   usr -&gt; System   etc -&gt; System/Settings</pre>
   <ul>
-    <li><b>Why the hidden names stay:</b> programs open <code>/dev</code>, <code>/proc</code>, <code>/tmp</code> and <code>/etc/passwd</code> by name, scripts start with <code>#!/bin/sh</code> or <code>#!/usr/bin/env</code>, and every musl program names <code>/lib/ld-musl-x86_64.so.1</code> as its loader. The links keep all of that working without patching recipes.</li>
-    <li><b><code>/usr</code> is <code>/System</code>:</b> recipes keep building with <code>--prefix=/usr</code> and <code>--sysconfdir=/etc</code>; <code>mkdisk.py</code> puts the packages' <code>usr</code> tree into <code>/System</code> and their <code>etc</code> into <code>/System/Settings</code>.</li>
-    <li><b>Applications:</b> the sealed slot can't take installs, so the bundled apps are in <code>/System/Applications</code> and installed ones in <code>/Applications</code>; the Desktop shows both in one Applications window.</li>
-    <li><b>Hiding:</b> the Desktop and the file selector show only the four visible names at the root, with a "Show system files" option. No kernel patch (D6 stands); in a shell <code>ls /</code> shows 15 names.</li>
+    <li><b>The two overlays:</b> <code>/Applications</code> and <code>/System/Settings</code> are overlayfs mounts made by INIT once Data is up. The lower layer is sealed in the slot, the upper layer is on Data. People see one folder each. What an admin changed is exactly the contents of <code>/var/Settings</code>, and emptying it is a factory reset; an update brings new defaults without touching those changes. The installer refuses to remove a system app.</li>
+    <li><b>Drivers and Modules:</b> on Linux, kernel drivers are modules, so <code>Modules</code> holds every <code>.ko</code> and <code>Drivers</code> holds what runs in user space or is loaded as data: Mesa (<code>dri/</code>, Vulkan ICD files), VA-API drivers, printer filters, ALSA's device profiles and <code>Firmware/</code>. Mesa, libva and the Vulkan loader are built with their driver paths pointing here.</li>
+    <li><b>Why three links stay:</b> scripts start with <code>#!/bin/sh</code> and <code>#!/usr/bin/env</code>, and musl and many programs open <code>/etc/passwd</code>, <code>/etc/resolv.conf</code> and <code>/etc/ssl</code> by name. <code>/lib</code> and <code>/sbin</code> are gone from the start: we build every program, so the loader path is ours, and nothing needs <code>/sbin/modprobe</code>.</li>
+    <li><b><code>/usr</code> is <code>/System</code>:</b> recipes keep building with <code>--prefix=/usr</code> and <code>--sysconfdir=/etc</code>; <code>mkdisk.py</code> puts the packages' <code>usr</code> tree into <code>/System</code>, their <code>etc</code> into <code>/System/Settings</code> and their fonts into <code>/System/Fonts</code>.</li>
+    <li><b>Hiding:</b> the Desktop and the file selector show only the four names at the root, with a "Show system files" option. In a shell, <code>ls /</code> shows 13 names.</li>
     <li><b>Not at the root:</b> no <code>/usr/local</code> (installs only through the installer, Developer builds in the home folder), no <code>/boot</code> (the updater mounts the ESP under <code>/run</code> while it writes a kernel), no <code>/root</code>, <code>/opt</code>, <code>/srv</code>, <code>/mnt</code>; ext4's <code>lost+found</code> stays inside Data.</li>
-    <li><b>Later, one link at a time:</b> <code>/sbin</code> goes with <code>CONFIG_MODPROBE_PATH=/System/bin/modprobe</code>; <code>/lib</code> goes when the toolchain names <code>/System/lib/ld-musl-x86_64.so.1</code> as the loader and the built-in command line sets <code>firmware_class.path=/System/lib/firmware</code>; <code>/etc</code> last, since it needs musl's fixed paths and many recipes patched. The floor is the four visible names plus six mount points.</li>
+  </ul>
+  <h3>Case-insensitive names (D27)</h3>
+  <ul>
+    <li><b>How:</b> ext4's case folding on the slots and on Data, tmpfs case folding (Linux 6.13 and later) for <code>/tmp</code> and <code>/Media</code>, and overlayfs over case-folded layers (6.18 and later) for the two overlays. Names are case-insensitive and keep the case they were created with, as on NTFS. Because the kernel does it, GEM, GTK, bash, SSH and SFTP all agree.</li>
+    <li><b>Unicode:</b> names are UTF-8, folded and normalised with the kernel's Unicode tables, in strict mode (a name that isn't valid UTF-8 is refused). Greek works: <code>Έγγραφα</code> and <code>ΈΓΓΡΑΦΑ</code> are one name, final ς matches σ, and é typed as one character or as e plus an accent is the same name.</li>
+    <li><b>Per folder:</b> folding is a flag on each folder that new folders inherit, and it can only change on an empty folder. <code>mkdisk.py</code> sets it everywhere except where exact names are needed: <code>/System/include</code> (the Linux headers have pairs such as <code>xt_MARK.h</code> and <code>xt_mark.h</code>) and <code>~/Developer/Exact</code>, made empty at account creation, for git repositories with case-only clashes such as the Linux source.</li>
+    <li><b>Checks:</b> <code>mkdisk.py</code> refuses an image where two names in one folder fold together (this catches terminfo, so ncurses is built with <code>--disable-mixed-case</code>). git defaults to <code>core.ignorecase=true</code> with its NTFS and HFS path protections on.</li>
+    <li><b>Why ext4, not EROFS, for the slots:</b> EROFS has no case folding. ext4 has no compression, so the system is larger; X1 measures it against the 3 GB slots. f2fs, which has both compression and case folding, is the alternative if it doesn't fit.</li>
+    <li><b>Removable volumes:</b> FAT and exFAT already ignore case. ext4 disks from other systems keep exact names, and <code>libtos</code>'s fallback scan covers GEM programs there.</li>
   </ul>
   <p><b>Booting the slots:</b> on the PC each slot is a UEFI boot entry; an update writes the other slot, sets <code>BootNext</code> for one trial boot, and INIT makes it permanent in <code>BootOrder</code> once the system is up. On the Pi, the firmware's <code>tryboot</code>, as GemBSD planned. Secure Boot with our own keys comes later and needs nothing more than signing the two images.</p>
 
   <h2>7. Userland, INIT and devices</h2>
   <ul>
-    <li><b>Listed userland:</b> <code>tools/userland.list</code> and a checker (GemBSD's <code>nbcheck.py</code>): Chimera's BSD-derived core tools, bash (the user's shell), OpenSSH keys-only, OpenSSL 3, dhcpcd, wpa_supplicant, nftables, e2fsprogs, dosfstools, the module loader. Nothing that isn't listed reaches the slot.</li>
-    <li><b>INIT as process 1:</b> GemBSD's INIT grows the duties of <code>init</code> and <code>rc</code>: mounts, swap, the firewall, the servers (sessiond, admind, mediad, PRINTD, sshd when enabled, dhcpcd), restarting them, reaping, shutdown. No general service manager.</li>
-    <li><b>Devices:</b> devtmpfs creates the nodes; mediad and the GEM server listen to kernel uevents themselves. libudev-zero stands in for programs that want libudev. The GEM server reads evdev directly (GemBSD's key code moved from wskbd); libinput comes later for touchpads.</li>
+    <li><b>Listed userland (D10):</b> <code>tools/userland.list</code> and a checker (GemBSD's <code>nbcheck.py</code>): Chimera's BSD-derived core tools (chimerautils), bash (the user's shell), OpenSSH keys-only, OpenSSL 3, dhcpcd, wpa_supplicant, nftables, e2fsprogs, dosfstools. Nothing that isn't listed reaches the slot.</li>
+    <li><b>INIT as process 1:</b> GemBSD's INIT grows the duties of <code>init</code> and <code>rc</code>: mounts and the two overlays, swap, loading modules, the firewall, the servers (sessiond, admind, mediad, PRINTD, sshd when enabled, dhcpcd), restarting them, reaping, shutdown. No general service manager.</li>
+    <li><b>Devices:</b> devtmpfs creates the nodes; INIT, mediad and the GEM server listen to kernel uevents themselves. libudev-zero stands in for programs that want libudev. The GEM server reads evdev directly (GemBSD's key code moved from wskbd); libinput comes later for touchpads.</li>
   </ul>
 
   <h2>8. Graphics, video, input, sound</h2>
   <ul>
-    <li><b>Display:</b> GemBSD's DRM/KMS code moves to atomic modesetting. A GPU compositor (GBM, EGL, per-window buffers) is now a realistic later step.</li>
-    <li><b>3D:</b> Mesa crocus (Haswell, the Mac mini), iris, radeonsi, nouveau/NVK; Vulkan through ANV, RADV, NVK; v3d and v3dv on the Pi 4. GemBSD's gembsd EGL platform becomes the gemx platform.</li>
-    <li><b>Video:</b> VA-API through the i965 and intel-media drivers and radeonsi, FFmpeg and GStreamer's VA plugins; WPE renders on the GPU through dma-buf.</li>
+    <li><b>Display:</b> GemBSD's DRM/KMS code moves to atomic modesetting.</li>
+    <li><b>3D:</b> Mesa crocus (Haswell, the Mac mini), iris, radeonsi, nouveau/NVK; Vulkan through ANV, RADV, NVK; v3d and v3dv on the Pi 4. GemBSD's gembsd EGL platform becomes the gemx platform, plus a Vulkan surface for GEM windows.</li>
+    <li><b>Video:</b> VA-API through the i965 and intel-media drivers and radeonsi, FFmpeg and GStreamer's VA plugins; NVIDIA through NVK's Vulkan video as it matures. Hardware decoding on the Pi 4 is still open.</li>
+    <li><b>The GPU compositor (D28, proposed):</b> the step that makes the whole desktop accelerated. Each window becomes a GPU buffer (dma-buf), and the server combines them with GL ES. Video frames and WPE pages reach the server without a copy; full-screen video and the mouse pointer use KMS planes. The VDI keeps drawing on the CPU at first (cairo, pixman), while moving windows and scrolling go to the GPU.</li>
     <li><b>Sound:</b> ALSA with mixing by alsa-lib's dmix under <code>&lt;sound.h&gt;</code>.</li>
   </ul>
 
@@ -248,9 +272,9 @@ hidden at the root:
     <thead><tr><th>Area</th><th>Gem-X by default</th></tr></thead>
     <tbody>
       <tr><td>Sealed system</td><td>dm-verity slots, signed kernel images with the root hash inside; IPE lets programs run only from verified volumes, plus the Developer setting for the person's own signed programs</td></tr>
-      <tr><td>Kernel</td><td>lockdown (integrity), the KSPP recommended settings (memory zeroed on allocation, stack offset randomised, usercopy checks, no <code>/dev/mem</code>), kCFI, signed modules, Yama ptrace scope</td></tr>
+      <tr><td>Kernel</td><td>lockdown (integrity), the KSPP recommended settings (memory zeroed on allocation, stack offset randomised, usercopy checks, no <code>/dev/mem</code>), kCFI, signed modules, Yama ptrace scope, no kernel-started helper programs</td></tr>
       <tr><td>Programs</td><td>PIE, strong stack protector, stack-clash protection, <code>-ftrivial-auto-var-init=zero</code>, full RELRO, <code>_FORTIFY_SOURCE</code>, CFI where it builds; JIT code dual-mapped, never writable and executable at once</td></tr>
-      <tr><td>Privilege</td><td>No setuid programs; admind checks the caller and an admin's password (GemBSD D22)</td></tr>
+      <tr><td>Privilege</td><td>No setuid programs; admind checks the caller and an admin's password (GemBSD D22); admind is the only writer of <code>/Applications</code> and <code>/System/Settings</code></td></tr>
       <tr><td>Sandbox</td><td>Landlock and seccomp for apps; WebKit's own bubblewrap sandbox</td></tr>
       <tr><td>Network</td><td>nftables: outgoing stateful, incoming only DHCP and ICMP; SSH and VNC off until an admin turns them on</td></tr>
       <tr><td>Updates</td><td>Signed A/B updates, no downgrades, a trial boot before a slot becomes permanent</td></tr>
@@ -258,89 +282,111 @@ hidden at the root:
   </table></div>
   <div class="warn"><b>Mainline has no PaX MPROTECT.</b> W^X for every program needs either a policy of our own (a small LSM or IPE rules) or trust in the compiler flags and JIT dual-mapping. Proposed for X8: decide after measuring what breaks.</div>
 
-  <h2>10. Building and the repository</h2>
+  <h2>10. Building on Windows</h2>
+  <p>Everything is compiled and every disk image written on the Windows host, as GemBSD does (its D15). There is no build VM. QEMU only runs the gates.</p>
+  <h3>The kernel</h3>
   <ul>
-    <li><b>The build VM:</b> a Chimera Linux VM under QEMU with WHPX, in <code>claudelocal\gemx\vm</code>, driven by <code>tools/vm.py</code> as GemBSD's build VM was. It builds the kernel, the recipes and our code; its outputs come back to <code>claudelocal\gemx\out</code>.</li>
-    <li><b>Found in X0:</b> Chimera's <code>make</code>, <code>sed</code>, <code>find</code> and <code>tar</code> are BSD tools; Kbuild gets the GNU ones (<code>gmake</code>, <code>gsed</code>, <code>gfind</code>, <code>gtar</code> from <code>base-kernel-devel</code>) under the plain names, as Chimera's own kernel tool does. Chimera's clang already defines <code>_FORTIFY_SOURCE=3</code>. The live system's serial input loses bytes on long lines under WHPX, so only short commands go there. Chimera keeps <code>sshd_config</code> in <code>/usr/share/ssh</code> (drop-ins in <code>/etc/ssh/sshd_config.d</code>) and its services in <code>/usr/lib/dinit.d</code>. Builds and the VM live on D: (37 GB free on C:).</li>
-    <li><b>Why not Windows alone:</b> the kernel's source tree has files whose names differ only in case, and Kbuild needs Unix host tools. Building natively in Linux also removes GemBSD's recorders (mesongen, cmakegen, autogen) for configure systems.</li>
-    <li><b>Recipes:</b> <code>recipes/NAME/</code> imported from a pinned cports commit (or Alpine's aports when cports lacks a musl fix), every source archive pinned by SHA-512 in <code>pins.txt</code>.</li>
-    <li><b>Images:</b> <code>tools/mkdisk.py</code> assembles the slot from the listed packages, makes the EROFS image and its verity tree, signs the kernel images and writes the GPT disk.</li>
-    <li><b>Gates:</b> GemBSD's QEMU harness (<code>tests/qemu/machine.py</code>, QMP input, screendumps) moved over; every phase ends with its gates and a commit.</li>
-    <li><b>Repository:</b> fresh history; GemBSD's code imported phase by phase from a named GemBSD commit. GemBSD itself continues separately.</li>
+    <li><b>Case-only names:</b> the source tree is unpacked into an NTFS folder with Windows' per-folder case sensitivity turned on (<code>fsutil file setCaseSensitiveInfo</code>), which new folders inherit. Checked on this machine on 2026-11-14: it works without WSL. This removes the reason plan v3 gave for the VM.</li>
+    <li><b>Make and shell:</b> GNU make 4.4.1 built with llvm-mingw and busybox-w32 for <code>sh</code>, <code>sed</code>, <code>awk</code> and the rest, both pinned. Developer Mode is on, so Kbuild's symlinks are real symlinks.</li>
+    <li><b>Host programs:</b> Kbuild's small C tools (fixdep, Kconfig's conf, modpost, kallsyms, sorttable, relocs, vdso2c, mkpiggy, gen_init_cpio) built with llvm-mingw over a small compatibility layer (musl's <code>elf.h</code>, <code>mmap</code> on Windows file mappings), as GemBSD did for NetBSD's host tools.</li>
+    <li><b>objtool:</b> the largest piece. x86-64's hardening (retpolines, return thunks, IBT, static calls, the ORC unwinder) needs it, and it needs a libelf, so it gets a Windows port with the part of libelf it uses.</li>
+    <li><b>Long command lines:</b> Windows caps a command at 32 KB, so long link and archive steps go through response files (<code>@file</code>, which lld and llvm-ar accept).</li>
+    <li><b>Fallback:</b> if Kbuild itself won't run well on Windows, <code>kernel.py</code> records the compile commands once and replays them, as GemBSD's kernel build does. The kernel's own configuration step still runs.</li>
   </ul>
-  <pre class="tree">ClaudeSpace\Gem-X
-├─ doc/          <span class="c">plan.html, design notes</span>
-├─ kernel/       <span class="c">config fragments per machine</span>
-├─ patches/linux <span class="c">the ST-mode patch</span>
-├─ recipes/      <span class="c">imported cports/aports recipes, pinned</span>
-├─ lib/tos       <span class="c">libtos</span>
-├─ gem/          <span class="c">server, libaes, libvdi, desktop, gdk, gtk bridge, wpe platform</span>
-├─ init/         <span class="c">INIT, sessiond, admind, mediad</span>
+  <h3>The system and the applications</h3>
+  <ul>
+    <li><b>Compiler:</b> llvm-mingw's clang 23 with <code>--target=x86_64-linux-musl</code>, <code>--sysroot</code> and <code>-fuse-ld=lld</code>, with Gem-X's hardening flags added by one wrapper.</li>
+    <li><b>Sysroot from source:</b> the kernel's user headers, then musl, compiler-rt, libunwind, libc++abi and libc++, built on Windows into <code>D:\claudelocal\gemx\sysroot</code>. No binary packages.</li>
+    <li><b>Configure systems:</b> GemBSD's tools move over: <code>mesongen</code>, <code>cmakegen</code>, <code>acgen</code>, <code>autogen</code>, <code>mkpatch</code>, <code>libs.py</code>. When a configure step must run a test program, the program runs on a Gem-X test machine in QEMU over SSH (<code>tools/gxrun.py</code>, from X2 on), not on a separate Linux VM. Until X2 nothing needs it: the kernel, musl, the LLVM libraries and chimerautils configure without running target programs.</li>
+    <li><b>Recipes:</b> <code>recipes/NAME/</code> hold the flags and patches taken from cports at the pinned commit (or Alpine's aports when cports lacks a musl fix); every source archive is pinned by SHA-512 in <code>pins.txt</code>.</li>
+    <li><b>Images:</b> <code>tools/mkdisk.py</code> assembles the slot from the listed packages. It writes ext4 with case folding through e2fsprogs' <code>mke2fs</code> built for Windows (it builds there: Android's SDK ships it), with GemBSD-style own code as the fallback. It also computes the dm-verity tree in Python, signs the kernel images, and writes the FAT ESP and the GPT disk.</li>
+    <li><b>Gates:</b> GemBSD's QEMU harness (<code>tests/qemu/machine.py</code>, QMP input, screendumps) moved over; every phase ends with its gates and a commit.</li>
+    <li><b>Repository:</b> fresh history; GemBSD's code imported phase by phase from a named GemBSD commit. GemBSD is frozen and gets no new work.</li>
+  </ul>
+  <pre class="tree">ClaudeSpace\Gem-X                    D:\claudelocal\gemx
+├─ doc/          <span class="c">plan, design notes</span>       ├─ dl/       <span class="c">pinned downloads</span>
+├─ kernel/       <span class="c">config fragments</span>         ├─ host/     <span class="c">make, busybox-w32, host programs, objtool</span>
+├─ patches/linux <span class="c">the ST-mode patch</span>        ├─ src/      <span class="c">unpacked sources (case-sensitive folders)</span>
+├─ recipes/      <span class="c">flags + patches</span>          ├─ sysroot/  <span class="c">musl, LLVM libraries, headers</span>
+├─ lib/tos       <span class="c">libtos</span>                   ├─ obj/      <span class="c">objects</span>
+├─ gem/          <span class="c">server, libraries,</span>       └─ out/      <span class="c">the system tree and disk images</span>
+│                <span class="c">desktop, gdk, wpe</span>
+├─ init/         <span class="c">INIT, sessiond, admind,</span>
+│                <span class="c">mediad</span>
 ├─ apps/         <span class="c">NAppGUI apps</span>
-├─ tools/        <span class="c">vm.py, mkdisk.py, userland checker</span>
+├─ tools/        <span class="c">fetch, kernel, libs,</span>
+│                <span class="c">mkdisk, userland checker</span>
 └─ tests/        <span class="c">QEMU gates</span></pre>
 
   <h2>11. Machines and later editions</h2>
   <ul>
-    <li><b>First:</b> the PC. QEMU q35 with OVMF, then the Mac mini 2014 (Haswell HD 5000, BCM57766, HDA) as the test machine.</li>
+    <li><b>First:</b> the PC. QEMU q35 with OVMF, then the Mac mini 2014 (Haswell HD 5000, BCM57766, HDA) as the test machine. Its BCM4360 Wi-Fi has only Broadcom's closed driver on Linux, so that machine uses Ethernet or a USB Wi-Fi adapter.</li>
     <li><b>Then:</b> the Raspberry Pi 4, with v3d and vc4 working from the start (GL ES 3.1, Vulkan 1.3). The Pi 5 is an option.</li>
     <li><b>Later editions</b>, each its own native build: i386 and the 32-bit Pis; the m68k classic edition (Linux/m68k runs on the Falcon, TT and Amiga, and musl supports m68k); PowerPC 32-bit (G3, G4); RISC-V 64 (VisionFive 2). PiStorm as GemBSD planned it.</li>
   </ul>
 
   <h2>12. Phases</h2>
-  <p>Each phase ends with its gates and a commit. Sizes are relative: S, M, L. GemBSD's lesson is built in: the final layout and several users come in X1 and X2, so no phase has to move every path later.</p>
+  <p>Each phase ends with its gates and a commit. Sizes are relative: S, M, L. GemBSD's lesson is built in: the final layout, case folding and several users come in X1 and X2, so no phase has to move every path later.</p>
   <div class="scroll"><table>
     <thead><tr><th>#</th><th>Phase</th><th>What it delivers</th><th>Gate</th><th>Size</th></tr></thead>
     <tbody>
-      <tr><td class="n">X0</td><td>Build VM, first boot</td><td><b>Done 2026-11-14.</b> <code>tools/fetch.py</code> + <code>pins.txt</code> (Chimera 20261103 live image and full root file system, Linux 6.18.63, cports 8ffd6bc, all checksummed). <code>tools/vm.py</code>: the build VM installed from the pinned root file system (live kernel booted directly with the console on the serial line, our key and the live system's SSH set up by a few short serial commands, the rest over SSH; Chimera's own kernel 6.18.62 boots the VM directly, no boot loader), <code>/work</code> 96 GB, clang/lld 22.1.8. <code>tools/kernel.py</code> + <code>tools/vm/kernel.sh</code>: allnoconfig + <code>gemx.config</code> + <code>qemu.config</code> + the built-in command line, every listed symbol checked after Kconfig; <code>LLVM=1</code>, ThinLTO, kCFI; 785 options built in, no modules, a 5.3 MB image; a build from scratch takes 1522 s in the VM (ThinLTO, 4 vCPUs). The whole of X0 was run a second time from a fresh VM (setup, kernel, disk, gate) and passed. <code>tools/mkdisk.py boot0</code>: GPT with the ESP (the kernel as <code>BOOTX64.EFI</code>) and Gem-X-A as EROFS holding a static-PIE musl process 1 (<code>tests/boot/boot0init.c</code>). Boots in about 2.5 s to process 1.</td><td>boot0 (23 checks: process 1, 4 CPUs each running a thread, root read-only on EROFS, tmpfs, lockdown integrity, Landlock and Yama, no warnings, the configuration)</td><td><span class="pill size">M</span></td></tr>
-      <tr><td class="n">X1</td><td>Disk, slots, layout</td><td><code>mkdisk.py</code>: GPT, EROFS slots with dm-verity, signed kernel images with the root hash built in, encrypted swap, ext4 Data at <code>/var</code>; the D25 tree (<code>/System</code>, the hidden links and mount points, the <code>/home</code> and <code>/Applications</code> bind mounts); A/B through <code>BootNext</code></td><td>disk0 (checks the root listing too)</td><td><span class="pill size">M</span></td></tr>
-      <tr><td class="n">X2</td><td>Userland, INIT, accounts</td><td>The listed userland and its checker; INIT as process 1; accounts on Data with the account tool, homes 0700; SSH keys-only; dhcpcd</td><td>base0</td><td><span class="pill size">M</span></td></tr>
-      <tr><td class="n">X3</td><td>The TOS layer</td><td><code>libtos</code>: GEMDOS, BIOS, XBIOS over Linux; the ST-mode kernel patch; global memory per session; NetCon</td><td>tos0</td><td><span class="pill size">L</span></td></tr>
-      <tr><td class="n">X4</td><td>Libraries</td><td>From the imported recipes: pixman, FreeType, HarfBuzz, FriBidi, fontconfig, cairo, GLib, curl, SDL3, bash</td><td>lib0</td><td><span class="pill size">M</span></td></tr>
-      <tr><td class="n">X5</td><td>GEM</td><td>GemBSD's server on Linux: atomic KMS, evdev with the .KBD layouts, epoll/timerfd/pidfd, ALSA; libaes, libvdi, libgem; Desktop, Console, Calc, accessories, TOS4 icons and themes, sessiond's login form</td><td>gem0a–n, usr0</td><td><span class="pill size">L</span></td></tr>
+      <tr><td class="n">X0</td><td>Build VM, first boot</td><td><b>Done 2026-11-14, now replaced by X0w.</b> In a Chimera build VM: Linux 6.18.63 from <code>allnoconfig</code> + <code>gemx.config</code> + <code>qemu.config</code> (785 options built in, a 5.3 MB image, 1522 s with ThinLTO on 4 vCPUs), an EROFS slot with a static-PIE musl process 1, boot in about 2.5 s. Kept from it: the kernel configs, <code>fetch.py</code> and the pins, the boot0 checks. The VM and its outputs were deleted on 2026-11-14.</td><td>boot0 (23 checks)</td><td><span class="pill size">M</span></td></tr>
+      <tr><td class="n">X0w</td><td>Windows host build, first boot</td><td>Case-sensitive source folders; make + busybox-w32; Kbuild's host programs and objtool on Windows; the same 6.18.63 kernel built on Windows (its <code>.config</code> compared with X0's); the sysroot from source (user headers, musl, compiler-rt, libunwind, libc++); <code>mkdisk.py boot0</code> written on Windows. Times recorded against X0's.</td><td>boot0 (the same 23 checks)</td><td><span class="pill size">L</span></td></tr>
+      <tr><td class="n">X1</td><td>Disk, slots, layout, names</td><td><code>mke2fs</code> for Windows; ext4 slots with case folding and dm-verity, signed kernel images with the root hash built in, encrypted swap, case-folded ext4 Data at <code>/var</code>; the D26 tree, the two overlays, the exact-name folders and the fold-clash check; slot size measured (f2fs if ext4 doesn't fit); A/B through <code>BootNext</code></td><td>disk0 (root listing, folding on slot, Data, tmpfs and overlays, exact folders)</td><td><span class="pill size">M</span></td></tr>
+      <tr><td class="n">X2</td><td>Userland, INIT, accounts</td><td>chimerautils, bash, OpenSSH and the rest of the list with its checker; INIT as process 1 with the module loader; accounts on Data with the account tool, homes 0700 with their folders; SSH keys-only; dhcpcd; <code>gxrun.py</code></td><td>base0</td><td><span class="pill size">M</span></td></tr>
+      <tr><td class="n">X3</td><td>The TOS layer</td><td><code>libtos</code>: GEMDOS, BIOS, XBIOS over Linux; names as stored, <code>DP_CASE</code> 2, the fallback scan; the ST-mode kernel patch; global memory per session; NetCon</td><td>tos0</td><td><span class="pill size">L</span></td></tr>
+      <tr><td class="n">X4</td><td>Libraries</td><td>Built on Windows with the recorders: pixman, FreeType, HarfBuzz, FriBidi, fontconfig (<code>/System/Fonts</code>), cairo, GLib, curl, SDL3</td><td>lib0</td><td><span class="pill size">M</span></td></tr>
+      <tr><td class="n">X5</td><td>GEM</td><td>GemBSD's server on Linux: atomic KMS, evdev with the .KBD layouts, epoll/timerfd/pidfd, ALSA; libaes, libvdi, libgem; Desktop (four root names, natural-case bundles), Console, Calc, accessories, TOS4 icons and themes, sessiond's login form</td><td>gem0a–n, usr0</td><td><span class="pill size">L</span></td></tr>
       <tr><td class="n">X6</td><td>GTK 3, NAppGUI, first apps</td><td><code>gdk/gemx</code>, the menu, clipboard, theme and slider bridges; NAppGUI; Geany, Notepad, mc, NetSurf; one language</td><td>gtk0, nap0</td><td><span class="pill size">M</span></td></tr>
-      <tr><td class="n">X7</td><td>GPU and video</td><td>Mesa (crocus, iris, radeonsi; ANV, RADV), the gemx EGL platform, VA-API, FFmpeg; the Mac mini</td><td>gl0, vid0, mac0</td><td><span class="pill size">M</span></td></tr>
+      <tr><td class="n">X7</td><td>GPU and video</td><td>Mesa (crocus, iris, radeonsi; ANV, RADV) with drivers in <code>/System/Drivers</code>, the gemx EGL platform and Vulkan surface, VA-API, FFmpeg; the GPU compositor if D28 is approved; the Mac mini</td><td>gl0, vid0, mac0</td><td><span class="pill size">L</span></td></tr>
       <tr><td class="n">X8</td><td>Admin and hardening</td><td>admind, nftables, IPE policy, lockdown, Landlock sandbox, signed A/B updater, signed <code>.gbx</code> installer; the W^X decision</td><td>upd0, app0, app1, sec0</td><td><span class="pill size">L</span></td></tr>
       <tr><td class="n">X9</td><td>Network, media, printing</td><td>NETWORK.INF and Wi-Fi, mediad on uevents, PRINTD, VNCSRV, the Developer component (clang and musl SDK)</td><td>net0, usb0, prt0, vnc0, dev0</td><td><span class="pill size">M</span></td></tr>
       <tr><td class="n">X10</td><td>WPE and the two browsers</td><td>WPE WebKit on the GPU through dma-buf, JIT dual-mapped, bubblewrap sandbox, GStreamer with VA; NetsurfWPE, the default browser, printing and clipboard</td><td>web0–web4</td><td><span class="pill size">L</span></td></tr>
       <tr><td class="n">X11</td><td>Applications</td><td>Numbers, Pages, Mail, Calendar, Contacts, Reminders, Notes, Preview, Movies, Activity, Screenshot, archives</td><td>app2+</td><td><span class="pill size">L</span></td></tr>
-      <tr><td class="n">X12</td><td>GEM68 and C:</td><td>Hatari's CPU core, <code>C:</code> as a folder for 68000 programs</td><td>gem68</td><td><span class="pill size">M</span></td></tr>
+      <tr><td class="n">X12</td><td>GEM68 and C:</td><td>Hatari's CPU core, <code>C:</code> as a folder for 68000 programs with the uppercase 8.3 view</td><td>gem68</td><td><span class="pill size">M</span></td></tr>
       <tr><td class="n">X13</td><td>Raspberry Pi 4</td><td>arm64 build, firmware boot with tryboot, vc4 KMS and v3d, genet, audio</td><td>on the board</td><td><span class="pill size">M</span></td></tr>
     </tbody>
   </table></div>
 
   <h2>13. Risks</h2>
   <ul>
+    <li><b>Kbuild on Windows.</b> No one ships this, so expect porting work: objtool and its libelf, host programs that assume Linux, process start-up on Windows being slow. The recorded-command fallback keeps the kernel buildable if Kbuild itself is too slow or too brittle.</li>
+    <li><b>Configure systems without Linux.</b> GemBSD's recorders already handled meson, CMake and autoconf for about 60 packages; WebKit and GStreamer were the hardest and worked. Test programs run on Gem-X itself through <code>gxrun.py</code>.</li>
+    <li><b>Case folding.</b> Software that expects exact names in its own folders (terminfo, some test suites, git repositories with case-only clashes) needs the build-time check or an exact-name folder. The slots grow without compression.</li>
     <li><b>Programs that assume glibc.</b> Alpine and Chimera already ship every app on the list on musl, so their patches cover most of it. musl's collation is simple; sorting in other languages may differ.</li>
-    <li><b>Building in a VM on a 4-core host.</b> WebKit and the kernel are long builds. ccache and incremental builds in the VM; the VM gets most of the host's cores during builds.</li>
+    <li><b>A 4-core host.</b> WebKit and the kernel are long builds; incremental builds and object caching on D:.</li>
     <li><b>Chimera is rolling.</b> We pin a cports commit and own every recipe after import.</li>
     <li><b>Kernel upgrades.</b> One patch only; the configs move with each LTS.</li>
     <li><b>Firmware.</b> AMD graphics and NVK need closed firmware files (D8).</li>
-    <li><b>Two systems at once.</b> GemBSD continues (N17c is next there); work on both splits the time.</li>
   </ul>
 
   <h2>14. Decisions</h2>
   <div class="decision"><div class="n">D1</div><div><p><b>The kernel.</b></p><p class="rec">Decided: Linux mainline LTS (6.18, then the 2026 LTS), own configs per machine, <code>LLVM=1</code>, ThinLTO, kCFI, signed modules.</p></div></div>
   <div class="decision"><div class="n">D2</div><div><p><b>The C library.</b> musl or newlib.</p><p class="rec">Decided: musl with mimalloc and fortify-headers.</p></div></div>
   <div class="decision"><div class="n">D3</div><div><p><b>The toolchain.</b></p><p class="rec">Decided: LLVM only (clang, lld, compiler-rt, libunwind, libc++).</p></div></div>
-  <div class="decision"><div class="n">D4</div><div><p><b>The base.</b> Debian, Alpine, Linux From Scratch or something else.</p><p class="rec">Decided: no binary base; Chimera's cports recipes at a pinned commit, Alpine's aports as the second patch source.</p></div></div>
-  <div class="decision"><div class="n">D5</div><div><p><b>Where it builds.</b></p><p class="rec">Decided: a Chimera build VM in QEMU (WHPX), driven from Windows; outputs in <code>claudelocal\gemx</code>.</p></div></div>
+  <div class="decision"><div class="n">D4</div><div><p><b>The base.</b> Debian, Alpine, Linux From Scratch or something else.</p><p class="rec">Decided: no binary base; Chimera's cports at a pinned commit as the reference for flags and musl patches, Alpine's aports second.</p></div></div>
+  <div class="decision"><div class="n">D5</div><div><p><b>Where it builds.</b> v3 had a Chimera build VM.</p><p class="rec">Decided 2026-11-14 (v4): on the Windows host, as GemBSD does: the kernel through Kbuild in case-sensitive NTFS folders, everything else with llvm-mingw's clang and GemBSD's recorders, configure-time test programs on a Gem-X test machine. No build VM. Section 10.</p></div></div>
   <div class="decision"><div class="n">D6</div><div><p><b>Where the TOS layer runs.</b></p><p class="rec">Decided: in user space (<code>libtos</code>); the only kernel patch caps ST-mode programs at 2 GB.</p></div></div>
   <div class="decision"><div class="n">D7</div><div><p><b>The PC's minimum CPU.</b></p><p class="rec">Decided: x86-64-v2, with run-time AVX2 paths in the libraries that have them.</p></div></div>
-  <div class="decision"><div class="n">D8</div><div><p><b>Firmware files.</b> AMD graphics, NVK and many Wi-Fi chips need closed, redistributable firmware that the kernel loads. Haswell's Intel graphics needs none.</p><p class="open">Open. Recommended: allow only the files the supported machines need, listed and checksummed like the userland, loaded by the kernel; still no closed drivers.</p></div></div>
-  <div class="decision"><div class="n">D9</div><div><p><b>File systems.</b></p><p class="prop">Proposed: EROFS (lz4hc) with dm-verity for the slots, ext4 for Data, dm-crypt swap with a random key; removable FAT, exFAT, ext4, ISO 9660, UDF.</p></div></div>
-  <div class="decision"><div class="n">D10</div><div><p><b>The core tools.</b> Chimera's BSD-derived tools, toybox (smaller, 0BSD) or BusyBox (GPL-2.0).</p><p class="prop">Proposed: Chimera's BSD-derived tools, closest to GemBSD's NetBSD tools.</p></div></div>
-  <div class="decision"><div class="n">D11</div><div><p><b>Process 1.</b> Our INIT or a service manager such as dinit.</p><p class="prop">Proposed: our INIT as process 1; the set of servers is fixed.</p></div></div>
+  <div class="decision"><div class="n">D8</div><div><p><b>Firmware files.</b> AMD graphics, NVK and many Wi-Fi chips need closed, redistributable firmware that the kernel loads. Haswell's Intel graphics needs none.</p><p class="open">Open. Recommended: allow only the files the supported machines need, listed and checksummed like the userland, in <code>/System/Drivers/Firmware</code>; still no closed drivers.</p></div></div>
+  <div class="decision"><div class="n">D9</div><div><p><b>File systems.</b></p><p class="prop">Proposed (v4): ext4 with case folding, read-only, with dm-verity for the slots (f2fs if the size doesn't fit); ext4 with case folding for Data; tmpfs with case folding; dm-crypt swap with a random key; removable FAT, exFAT, ext4, ISO 9660, UDF.</p></div></div>
+  <div class="decision"><div class="n">D10</div><div><p><b>The core tools.</b> Chimera's BSD-derived tools, GNU tools, toybox or BusyBox.</p><p class="rec">Decided 2026-11-14: Chimera's BSD-derived tools (chimerautils), closest to GemBSD's NetBSD tools.</p></div></div>
+  <div class="decision"><div class="n">D11</div><div><p><b>Process 1.</b> Our INIT or a service manager such as dinit.</p><p class="prop">Proposed: our INIT as process 1, also loading modules; the set of servers is fixed.</p></div></div>
   <div class="decision"><div class="n">D12</div><div><p><b>Devices and input.</b></p><p class="prop">Proposed: devtmpfs and kernel uevents read by our servers, libudev-zero for programs that want libudev; evdev directly in the GEM server, libinput later.</p></div></div>
   <div class="decision"><div class="n">D13</div><div><p><b>The repository.</b> A fork of GemBSD's history or a fresh one.</p><p class="prop">Proposed: fresh history; GemBSD's code imported per phase from a named commit.</p></div></div>
   <div class="decision"><div class="n">D14</div><div><p><b>Machines.</b></p><p class="rec">Decided: the PC first (QEMU, Mac mini 2014), then the Raspberry Pi 4; later editions as listed in section 11.</p></div></div>
-  <div class="decision"><div class="n">D15</div><div><p><b>GemBSD's decisions.</b></p><p class="rec">Decided: carried over unchanged where section 2 doesn't replace them (GemBSD D7, D12, D13, D16–D20, D22–D24; D21 replaced by D25).</p></div></div>
-  <div class="decision"><div class="n">D25</div><div><p><b>The layout.</b> GemBSD's NetBSD layout (D21) or a clean root.</p><p class="rec">Decided 2026-11-14: a clean root with four visible names (<code>/Applications</code>, <code>/System</code>, <code>/home</code>, <code>/Media</code>); the system in <code>/System</code> with GEM's parts in <code>/System/GEM</code>; <code>/usr</code>, <code>/etc</code>, <code>/bin</code>, <code>/sbin</code>, <code>/lib</code> as hidden links into <code>/System</code>, the kernel's mount points and <code>/var</code> (Data) hidden; section 6.</p></div></div>
+  <div class="decision"><div class="n">D15</div><div><p><b>GemBSD.</b></p><p class="rec">Decided: its decisions carry over where section 2 doesn't replace them (GemBSD D12, D13, D16–D20, D22–D24; D7's folding replaced by D27, D21 by D26). Since 2026-11-14 GemBSD is frozen: its code is imported from, and it gets no new work.</p></div></div>
+  <div class="decision"><div class="n">D26</div><div><p><b>The layout.</b> Replaces v3's D25.</p><p class="rec">Decided 2026-11-14: <code>/Applications</code>, <code>/System</code>, <code>/home/&lt;user&gt;</code>, <code>/Media</code> visible; <code>/System/{Settings, Fonts, bin, lib, libexec, share, include, Drivers, Modules}</code> and <code>/System/GEM/{Applications, bin, lib, libexec, share}</code>; <code>/Applications</code> and <code>/System/Settings</code> as overlays of sealed and changeable layers; hidden links <code>bin</code>, <code>usr</code>, <code>etc</code> only; section 6.</p></div></div>
+  <div class="decision"><div class="n">D27</div><div><p><b>Names.</b></p><p class="rec">Decided 2026-11-14: file names are case-insensitive and keep their case, as on Windows, for every program, through ext4, tmpfs and overlayfs case folding (UTF-8, strict); exact-name folders only where needed. GEM names keep their natural case; GEMDOS never uppercases; GEM68's <code>C:</code> keeps the classic 8.3 view. Sections 5 and 6.</p></div></div>
+  <div class="decision"><div class="n">D28</div><div><p><b>The GPU compositor.</b></p><p class="prop">Proposed: in X7, the GEM server composites windows on the GPU (dma-buf buffers, GL ES, KMS planes for video and the pointer), with zero-copy video and WPE frames; the VDI stays on the CPU at first. Section 8.</p></div></div>
 
   <h2>Sources</h2>
   <ul>
     <li><a href="https://chimera-linux.org/about">Chimera Linux: about</a> and <a href="https://chimera-linux.org/docs/configuration/musl">its musl notes</a> (mimalloc, LLVM, hardening)</li>
     <li><a href="https://phoronix.com/news/linux-6.18-lts-6.12-6.6-extend">Phoronix: 6.18 LTS support periods</a></li>
+    <li><a href="https://phoronix.com/news/Case-Insensitive-Overlay-6.18">Phoronix: case-insensitive OverlayFS merged for Linux 6.18</a></li>
+    <li><a href="https://lkml.rescloud.iu.edu/2411.1/09695.html">vfs tmpfs pull request: tmpfs case folding (6.13)</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fsutil-file">Microsoft: fsutil file (setCaseSensitiveInfo)</a></li>
     <li><a href="https://docs.kernel.org/admin-guide/device-mapper/dm-init.html">Kernel docs: dm-init (<code>dm-mod.create=</code>)</a></li>
     <li><a href="https://docs.kernel.org/admin-guide/LSM/ipe.html">Kernel docs: Integrity Policy Enforcement (IPE)</a></li>
     <li>GemBSD plan v77 (private), the starting point for every carried-over decision</li>

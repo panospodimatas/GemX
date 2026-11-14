@@ -10,12 +10,18 @@ The plan is `doc/plan.html` (also published as the "Gem-X Plan" artifact).
 
 - Sources live here (`ClaudeSpace\Gem-X`, synced). Nothing generated is
   committed or written here.
-- Builds, the build VM, toolchains, downloads and caches live outside the
-  synced tree, in `D:\claudelocal\gemx\`:
-  - `vm\` — the Linux build VM (QEMU, WHPX)
-  - `out\` — build output and disk images
+- Everything builds on the Windows host (plan D5, v4); there is no build VM.
+  QEMU only runs the gates.
+- Builds, toolchains, downloads and caches live outside the synced tree, in
+  `D:\claudelocal\gemx\`:
   - `dl\` — downloaded archives, pinned by checksum
-  - `host\` — host tools
+  - `host\` — host tools: GNU make, busybox-w32, Kbuild's host programs, objtool
+  - `src\` — unpacked sources, in case-sensitive NTFS folders
+  - `sysroot\` — musl, the LLVM libraries and headers
+  - `obj\` — objects
+  - `out\` — the system tree and disk images
+- `tools/vm.py` and `tools/vm/` are X0's build VM, kept until X0w replaces
+  them.
 
 ## Licence
 
