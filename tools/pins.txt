@@ -1,0 +1,22 @@
+# pins.txt - every download Gem-X's build uses: folder under claudelocal\gemx\dl, URL, checksum
+# The checksum is sha256:HEX (as the upstream publishes it) or sha512:HEX (recorded by us).
+#
+# The build VM (D5): Chimera Linux live image (for its kernel and installer) and the full root
+# file system, release 20261103; sums from repo.chimera-linux.org/live/latest/sha256sums.txt
+chimera-20261103 https://repo.chimera-linux.org/live/latest/chimera-linux-x86_64-LIVE-20261103-base.iso sha256:869abe5ac1f2384fe14f06b16673e85ff020a92f8e9d6ec9694d33f4707b2a11
+chimera-20261103 https://repo.chimera-linux.org/live/latest/chimera-linux-x86_64-ROOTFS-20261103-full.tar.gz sha256:c023b6cc0f779d310d16be23ce466f0d346c715b3abb96cbfe8f90bd636e8128
+#
+# The kernel (D1): 6.18 LTS; sum from cdn.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc
+linux https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.63.tar.xz sha256:81764a545072d160748beff4d9de2e7d95aa9f16e8261110288f067a2cc61d71
+#
+# Recipes (D4): cports at commit 8ffd6bcff0a22f340e0eeb47cd744b9d6071ab49 (2026-11-13)
+cports https://github.com/chimera-linux/cports/archive/8ffd6bcff0a22f340e0eeb47cd744b9d6071ab49.tar.gz sha512:1263bd93a623fe7af4a2ac8adba1ab69efa97a1c0644a2b0a47cbd09c51b6ec0d44f2f30f2ef4dbd3be141c75b2d825ce864b09a6513062efc0345ef6645e408
+#
+# Windows host tools (D16 proposal, X0b): GNU make 4.4.1 (GPG-checked against gnu-keyring.gpg),
+# busybox-w32 FRP-6354 (Unicode build; sum from frippery.org/files/busybox/SHA256SUM)
+host https://mirrors.kernel.org/gnu/make/make-4.4.1.tar.gz sha512:145260cbd6a8226cef3dfef0c8baba31847beaebc7e6b65d39d02715fd4f4cab9b139b6c3772e550088d4f9ae80c6d3ed20b9a7664c693644dfb96b4cb60e67c
+host https://frippery.org/files/busybox/busybox-w64u-FRP-6354-g5f09fb446.exe sha256:36b266923fc5765b42f5f981319f39568498fba60b53ccf26e8fc1e575e2a9a9
+#
+# musl 1.2.5 (D2; GPG-checked against musl.libc.org/musl.pub); also gives the Windows host
+# programs elf.h and regex
+musl https://musl.libc.org/releases/musl-1.2.5.tar.gz sha512:7bb7f7833923cd69c7a1a9b8a5f1784bfd5289663eb6061dcd43d583e45987df8a68a1be05d75cc1c88a3f5b610653d1a70f4a9cff4d8f7fd41ae73ee058c17c

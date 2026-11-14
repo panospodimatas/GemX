@@ -11,7 +11,7 @@ The plan is `doc/plan.html` (also published as the "Gem-X Plan" artifact).
 - Sources live here (`ClaudeSpace\Gem-X`, synced). Nothing generated is
   committed or written here.
 - Builds, the build VM, toolchains, downloads and caches live outside the
-  synced tree, in `%USERPROFILE%\claudelocal\gemx\`:
+  synced tree, in `D:\claudelocal\gemx\`:
   - `vm\` — the Linux build VM (QEMU, WHPX)
   - `out\` — build output and disk images
   - `dl\` — downloaded archives, pinned by checksum

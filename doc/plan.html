@@ -95,13 +95,13 @@ pre.tree .c { color: var(--muted); }
 }
 </style>
 <main>
-  <div class="eyebrow">Gem-X · plan · version 1 · D1–D7 decided, D8 open, D9–D13 proposed</div>
+  <div class="eyebrow">Gem-X · plan · version 2 · X0 done · D1–D7 decided, D8 open, D9–D13 proposed</div>
   <h1>Gem-X: GemBSD on the Linux kernel</h1>
   <div class="meta">
     <span>Date <b>2026-11-14</b></span>
     <span>Repo <b class="mono">ClaudeSpace\Gem-X</b> (private GitHub)</span>
-    <span>Builds <b class="mono">claudelocal\gemx</b></span>
-    <span>Status <b>Set up; X0 (build VM and first boot) next, its downloads waiting for a yes</b></span>
+    <span>Builds <b class="mono">D:\claudelocal\gemx</b></span>
+    <span>Status <b>X0 done 2026-11-14: the Chimera build VM, the first Gem-X kernel (6.18.63, 5.3 MB) and gate boot0 (23 checks); X1 (disk, slots, layout) next</b></span>
   </div>
 
   <div class="verdict">
@@ -238,6 +238,7 @@ pre.tree .c { color: var(--muted); }
   <h2>10. Building and the repository</h2>
   <ul>
     <li><b>The build VM:</b> a Chimera Linux VM under QEMU with WHPX, in <code>claudelocal\gemx\vm</code>, driven by <code>tools/vm.py</code> as GemBSD's build VM was. It builds the kernel, the recipes and our code; its outputs come back to <code>claudelocal\gemx\out</code>.</li>
+    <li><b>Found in X0:</b> Chimera's <code>make</code>, <code>sed</code>, <code>find</code> and <code>tar</code> are BSD tools; Kbuild gets the GNU ones (<code>gmake</code>, <code>gsed</code>, <code>gfind</code>, <code>gtar</code> from <code>base-kernel-devel</code>) under the plain names, as Chimera's own kernel tool does. Chimera's clang already defines <code>_FORTIFY_SOURCE=3</code>. The live system's serial input loses bytes on long lines under WHPX, so only short commands go there. Chimera keeps <code>sshd_config</code> in <code>/usr/share/ssh</code> (drop-ins in <code>/etc/ssh/sshd_config.d</code>) and its services in <code>/usr/lib/dinit.d</code>. Builds and the VM live on D: (37 GB free on C:).</li>
     <li><b>Why not Windows alone:</b> the kernel's source tree has files whose names differ only in case, and Kbuild needs Unix host tools. Building natively in Linux also removes GemBSD's recorders (mesongen, cmakegen, autogen) for configure systems.</li>
     <li><b>Recipes:</b> <code>recipes/NAME/</code> imported from a pinned cports commit (or Alpine's aports when cports lacks a musl fix), every source archive pinned by SHA-512 in <code>pins.txt</code>.</li>
     <li><b>Images:</b> <code>tools/mkdisk.py</code> assembles the slot from the listed packages, makes the EROFS image and its verity tree, signs the kernel images and writes the GPT disk.</li>
@@ -268,7 +269,7 @@ pre.tree .c { color: var(--muted); }
   <div class="scroll"><table>
     <thead><tr><th>#</th><th>Phase</th><th>What it delivers</th><th>Gate</th><th>Size</th></tr></thead>
     <tbody>
-      <tr><td class="n">X0</td><td>Build VM, first boot</td><td>The Chimera build VM in QEMU (WHPX), <code>tools/vm.py</code>; pinned 6.18.y sources; <code>gemx.config</code> + <code>qemu.config</code>; the kernel built with <code>LLVM=1</code>, ThinLTO, kCFI; boots on q35 with OVMF to a musl test program on the serial line</td><td>boot0</td><td><span class="pill size">M</span></td></tr>
+      <tr><td class="n">X0</td><td>Build VM, first boot</td><td><b>Done 2026-11-14.</b> <code>tools/fetch.py</code> + <code>pins.txt</code> (Chimera 20261103 live image and full root file system, Linux 6.18.63, cports 8ffd6bc, all checksummed). <code>tools/vm.py</code>: the build VM installed from the pinned root file system (live kernel booted directly with the console on the serial line, our key and the live system's SSH set up by a few short serial commands, the rest over SSH; Chimera's own kernel 6.18.62 boots the VM directly, no boot loader), <code>/work</code> 96 GB, clang/lld 22.1.8. <code>tools/kernel.py</code> + <code>tools/vm/kernel.sh</code>: allnoconfig + <code>gemx.config</code> + <code>qemu.config</code> + the built-in command line, every listed symbol checked after Kconfig; <code>LLVM=1</code>, ThinLTO, kCFI; 785 options built in, no modules, a 5.3 MB image; a build from scratch takes 1522 s in the VM (ThinLTO, 4 vCPUs). The whole of X0 was run a second time from a fresh VM (setup, kernel, disk, gate) and passed. <code>tools/mkdisk.py boot0</code>: GPT with the ESP (the kernel as <code>BOOTX64.EFI</code>) and Gem-X-A as EROFS holding a static-PIE musl process 1 (<code>tests/boot/boot0init.c</code>). Boots in about 2.5 s to process 1.</td><td>boot0 (23 checks: process 1, 4 CPUs each running a thread, root read-only on EROFS, tmpfs, lockdown integrity, Landlock and Yama, no warnings, the configuration)</td><td><span class="pill size">M</span></td></tr>
       <tr><td class="n">X1</td><td>Disk, slots, layout</td><td><code>mkdisk.py</code>: GPT, EROFS slots with dm-verity, signed kernel images with the root hash built in, encrypted swap, ext4 Data at <code>/var</code>, the bind mounts; A/B through <code>BootNext</code></td><td>disk0</td><td><span class="pill size">M</span></td></tr>
       <tr><td class="n">X2</td><td>Userland, INIT, accounts</td><td>The listed userland and its checker; INIT as process 1; accounts on Data with the account tool, homes 0700; SSH keys-only; dhcpcd</td><td>base0</td><td><span class="pill size">M</span></td></tr>
       <tr><td class="n">X3</td><td>The TOS layer</td><td><code>libtos</code>: GEMDOS, BIOS, XBIOS over Linux; the ST-mode kernel patch; global memory per session; NetCon</td><td>tos0</td><td><span class="pill size">L</span></td></tr>

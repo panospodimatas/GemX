@@ -1,4 +1,4 @@
-# Builds go to %USERPROFILE%\claudelocal\gemx, never here
+# Builds go to D:\claudelocal\gemx, never here
 /out/
 /build/
 *.o

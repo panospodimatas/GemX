@@ -1,0 +1,96 @@
+# boot0.py - gate boot0 (X0): the first Gem-X kernel boots on q35 with OVMF and runs process 1
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+#   py -I tests\qemu\boot0.py [DISK]
+#
+# Boots claudelocal\gemx\out\boot0\disk.img (tools\mkdisk.py boot0) under QEMU (WHPX, 4 CPUs,
+# UEFI from OVMF with a fresh variable store, the disk on virtio), reads the serial line until
+# QEMU ends (process 1 powers the machine off), and checks what boot0init printed and the
+# kernel's configuration (claudelocal\gemx\out\kernel\qemu\config).
+import os, re, shutil, subprocess, sys, time
+
+QEMU_DIR = r'C:\Program Files\qemu'
+QEMU = os.path.join(QEMU_DIR, 'qemu-system-x86_64.exe')
+LOCAL = os.path.join('D:\\claudelocal', 'gemx')
+OUT = os.path.join(LOCAL, 'out', 'boot0')
+CPUS = 4
+
+checks = []
+
+
+def check(name, ok, detail=''):
+    checks.append(ok)
+    print('boot0: %-38s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail) if detail else ''))
+
+
+def main(argv):
+    disk = argv[0] if argv else os.path.join(OUT, 'disk.img')
+    if not os.path.exists(disk):
+        sys.exit('boot0: no %s (py -I tools\\mkdisk.py boot0)' % disk)
+    log = os.path.join(OUT, 'serial.log')
+    vars_ = os.path.join(OUT, 'efivars.fd')
+    shutil.copy(os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd'), vars_)
+    if os.path.exists(log):
+        os.remove(log)
+    f = lambda p: p.replace(os.sep, '/')
+    args = [QEMU, '-name', 'gemx-boot0', '-M', 'q35', '-accel', 'whpx,kernel-irqchip=off', '-accel', 'tcg',
+            '-cpu', 'host', '-smp', str(CPUS), '-m', '1G',
+            '-drive', 'if=pflash,format=raw,readonly=on,file=%s' % f(os.path.join(QEMU_DIR, 'share', 'edk2-x86_64-code.fd')),
+            '-drive', 'if=pflash,format=raw,file=%s' % f(vars_),
+            '-drive', 'file=%s,format=raw,if=virtio,snapshot=on' % f(disk),
+            '-chardev', 'file,id=s0,path=%s' % f(log), '-serial', 'chardev:s0',
+            '-display', 'none', '-vga', 'std', '-net', 'none', '-no-reboot']
+    t0 = time.time()
+    try:
+        r = subprocess.run(args, capture_output=True, text=True, timeout=180)
+        ended = True
+    except subprocess.TimeoutExpired:
+        ended = False
+    secs = time.time() - t0
+    text = open(log, 'rb').read().decode('utf-8', 'replace').replace('\r', '') if os.path.exists(log) else ''
+    said = [l[6:] for l in text.splitlines() if l.startswith('BOOT0 ')]
+
+    def v(key):
+        """the rest of the BOOT0 line whose text starts with key (keys may share first words)"""
+        for l in said:
+            if l.startswith(key + ' '):
+                return l[len(key) + 1:]
+        return ''
+    lines = {k: v(k) for k in ('hello from process 1',) if v(k)}
+
+    check('QEMU ended (process 1 powered off)', ended and 'done, powering off' in text, '%.1f s' % secs)
+    check('kernel 6.18', v('kernel').startswith('6.18.'), v('kernel'))
+    check('process 1 is boot0init', 'hello from process 1' in lines and v('hello from process 1') == '(pid 1)')
+    check('preemptive SMP kernel', 'SMP' in v('version') and 'PREEMPT' in v('version'), v('version'))
+    check('x86_64', v('machine') == 'x86_64')
+    check('root on Gem-X-A, EROFS, read-only', ' / ' in v('root') and 'erofs' in v('root') and ' ro' in v('root'), v('root'))
+    check('root not writable', v('root read-only') == 'yes')
+    check('tmpfs works', v('tmpfs') == 'ok')
+    check('all %d CPUs up' % CPUS, v('cpus') == str(CPUS), v('cpus'))
+    check('a thread ran on every CPU', v('threads ran on cpus') == '%d/%d' % (CPUS, CPUS), v('threads ran on cpus'))
+    check('lockdown integrity', '[integrity]' in v('lockdown'), v('lockdown'))
+    check('LSMs: lockdown, yama, landlock', all(x in v('lsm') for x in ('lockdown', 'yama', 'landlock')), v('lsm'))
+    check('no kernel warnings or oopses', not re.search(r'WARNING:|Oops|BUG:|Call Trace', text))
+
+    cfg_path = os.path.join(LOCAL, 'out', 'kernel', 'qemu', 'config')
+    cfg = open(cfg_path).read() if os.path.exists(cfg_path) else ''
+    for sym in ('CONFIG_LTO_CLANG_THIN=y', 'CONFIG_CFI=y', 'CONFIG_PREEMPT=y', 'CONFIG_SMP=y',
+                'CONFIG_MODULE_SIG_FORCE=y', 'CONFIG_EFI_STUB=y', 'CONFIG_DM_VERITY=y', 'CONFIG_EROFS_FS=y'):
+        check('config ' + sym, re.search('^%s$' % re.escape(sym), cfg, re.M) is not None)
+    check('config: no initramfs', '# CONFIG_BLK_DEV_INITRD is not set' in cfg)
+    m = re.search(r'^CONFIG_CC_VERSION_TEXT="(.*)"$', cfg, re.M)
+    check('built with clang', bool(m) and 'clang' in m.group(1), m.group(1) if m else '')
+    size = os.path.getsize(os.path.join(LOCAL, 'out', 'kernel', 'qemu', 'bzImage'))
+    print('boot0: kernel image %.1f MB' % (size / 1e6))
+
+    print('boot0: %d of %d checks passed' % (sum(checks), len(checks)))
+    if not all(checks):
+        print('--- serial log tail ---')
+        print('\n'.join(text.splitlines()[-40:]))
+        sys.exit(1)
+    print('boot0: PASSED')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
