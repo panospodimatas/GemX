@@ -183,7 +183,10 @@ def build_openssl(src, obj, dest, env, runner):
     e = dict(env)
     e['PERL'] = perl.replace('\\', '/')
     # flags as VAR=value: loose words like '-isystem DIR' read as a second target
-    cfg = [perl, src.replace('\\', '/') + '/Configure', 'linux-x86_64', '--prefix=/usr', '--openssldir=/etc/ssl',
+    # recipes/openssl/gemx.conf: linux-x86_64 with response files (libcrypto.so's link is > 32 KB)
+    conf = os.path.join(REPO, 'recipes', 'openssl', 'gemx.conf').replace('\\', '/')
+    cfg = [perl, src.replace('\\', '/') + '/Configure', '--config=' + conf, 'gemx-x86_64', '--prefix=/usr',
+           '--openssldir=/etc/ssl',
            '--libdir=lib', 'shared', 'no-tests', 'no-docs', 'enable-ec_nistp_64_gcc_128', 'no-zstd', 'no-brotli',
            'CC=' + env['CC'], 'AR=llvm-ar', 'RANLIB=llvm-ranlib', 'CFLAGS=' + env['CFLAGS'],
            'LDFLAGS=' + env['LDFLAGS']]
@@ -216,6 +219,7 @@ def tool_env():
         'BUILD_CC': 'clang', 'CC_FOR_BUILD': 'clang',
         # (NCURSES_STATIC: ncurses' headers would use DLL imports on Windows)
         'BUILD_CPPFLAGS': '-DNCURSES_STATIC -isystem ' + fw(hostw.HINC), 'CPPFLAGS_FOR_BUILD': '-isystem ' + fw(hostw.HINC),
+        'NINJA': fw(sysroot.NINJA),                     # meson looks for it on PATH otherwise
         'PKG_CONFIG': fw(os.path.join(hostw.BIN, 'pkg-config.exe')),
         'PKG_CONFIG_LIBDIR': ';'.join(fw(os.path.join(S, 'usr', d, 'pkgconfig')) for d in ('lib', 'share')),
         'PKG_CONFIG_SYSROOT_DIR': fw(S),
