@@ -1,0 +1,87 @@
+# windows-host.patch - mke2fs on the Windows host (tools/hostw.py diff-e2fs)
+# MinGW readdir has no d_reclen; E2FS_CASEFOLD_ROOT / E2FS_CASEFOLD_EXACT give the
+# directories the casefold flag (D27), which Windows can't carry in the source tree.
+--- a/misc/create_inode.c
++++ b/misc/create_inode.c
+@@ -907,10 +907,12 @@
+ 			temp_list = new_list;
+ 		}
+ 		// add the copy of dirent to the list
+-		temp_list[num_dent] = (struct dirent*)malloc((dent->d_reclen + 3) & ~3);
++		/* MinGW's readdir leaves d_reclen 0; its struct dirent has a
++		 * fixed-size d_name, so copy the whole structure */
++		temp_list[num_dent] = (struct dirent*)malloc(sizeof(struct dirent));
+ 		if (!temp_list[num_dent])
+ 			goto out_err;
+-		memcpy(temp_list[num_dent], dent, dent->d_reclen);
++		memcpy(temp_list[num_dent], dent, sizeof(struct dirent));
+ 		num_dent++;
+ 	}
+ 	closedir(dir);
+@@ -936,6 +938,34 @@
+ #endif
+ 
+ /* Copy files from source_dir to fs in alphabetical order */
++/*
++ * Gem-X: on a host without the casefold flag (Windows) nothing can be copied,
++ * so a new directory takes EXT4_CASEFOLD_FL from its parent, as the kernel's
++ * mkdir does, unless E2FS_CASEFOLD_EXACT names it: colon-separated paths
++ * relative to the source folder, e.g. /System/include.
++ */
++static int casefold_dir(ext2_filsys fs, ext2_ino_t parent, const char *path)
++{
++	struct ext2_inode inode;
++	const char *ex = getenv("E2FS_CASEFOLD_EXACT");
++	size_t n = strlen(path);
++
++	if (!ext2fs_has_feature_casefold(fs->super))
++		return 0;
++	if (ext2fs_read_inode(fs, parent, &inode) ||
++	    !(inode.i_flags & EXT4_CASEFOLD_FL))
++		return 0;
++	while (ex && *ex) {
++		const char *e = strchr(ex, ':');
++		size_t k = e ? (size_t)(e - ex) : strlen(ex);
++
++		if (k == n && strncmp(ex, path, n) == 0)
++			return 0;
++		ex = e ? e + 1 : NULL;
++	}
++	return 1;
++}
++
+ static errcode_t __populate_fs(ext2_filsys fs, ext2_ino_t parent_ino,
+ 			       const char *source_dir, ext2_ino_t root,
+ 			       struct hdlinks_s *hdlinks,
+@@ -1088,6 +1118,8 @@
+ 			if (parent_ino == EXT2_ROOT_INO &&
+ 			    strcmp(name, "lost+found") == 0)
+ 				goto find_lnf;
++			if (casefold_dir(fs, parent_ino, target->path))
++				fl |= EXT4_CASEFOLD_FL;
+ 			retval = do_mkdir_internal(fs, parent_ino, name,
+ 						   fl, root);
+ 			if (retval) {
+--- a/misc/mke2fs.c
++++ b/misc/mke2fs.c
+@@ -487,6 +487,10 @@
+ 	}
+ 
+ 	need_inode_change = (int)(root_uid != 0 || root_gid != 0 || root_perms != (mode_t)-1);
++	/* Gem-X: E2FS_CASEFOLD_ROOT sets the root's casefold flag (chattr +F on
++	 * the empty root); create_inode.c's populate passes it on */
++	if (getenv("E2FS_CASEFOLD_ROOT") && ext2fs_has_feature_casefold(fs->super))
++		need_inode_change = 1;
+ 
+ 	if (need_inode_change) {
+ 		retval = ext2fs_read_inode(fs, EXT2_ROOT_INO, &inode);
+@@ -507,6 +511,9 @@
+ 	if (root_perms != (mode_t)-1) {
+ 		inode.i_mode = LINUX_S_IFDIR | root_perms;
+ 	}
++
++	if (getenv("E2FS_CASEFOLD_ROOT") && ext2fs_has_feature_casefold(fs->super))
++		inode.i_flags |= EXT4_CASEFOLD_FL;
+ 
+ 	if (need_inode_change) {
+ 		retval = ext2fs_write_new_inode(fs, EXT2_ROOT_INO, &inode);

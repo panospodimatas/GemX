@@ -9,7 +9,7 @@
 #   busybox.exe     busybox-w32, plus one hard link per applet (sh.exe, sed.exe, awk.exe ...)
 #   flex.exe, bison.exe   win_flex_bison 2.5.25 (its data folder beside them)
 # The downloads come from tools/fetch.py (pins.txt, folder "host").
-import os, re, shutil, subprocess, sys, tarfile, zipfile
+import hashlib, os, re, shutil, subprocess, sys, tarfile, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -28,6 +28,16 @@ def dl(name):
         if folder == 'host' and name in url:
             return fetch.path_of(folder, url)
     sys.exit('hostw: no pin for ' + name)
+
+
+def rmtree(path):
+    """shutil.rmtree that also removes read-only files (e2fsprogs marks generated ones so)."""
+    import stat
+
+    def fix(func, p, exc):
+        os.chmod(p, stat.S_IWRITE)
+        func(p)
+    shutil.rmtree(path, onexc=fix)
 
 
 def run(cmd, **kw):
@@ -271,6 +281,73 @@ def build_python3():
     print('hostw: python3.exe -> ' + sys.executable)
 
 
+E2FS_PATCH = os.path.join(os.path.dirname(HERE), 'patches', 'e2fsprogs-win', 'windows-host.patch')
+E2FS_FILES = ('misc/create_inode.c', 'misc/mke2fs.c')
+
+
+def e2fs_top():
+    return os.path.join(SRC, 'e2fsprogs-1.47.4')
+
+
+def diff_e2fs():
+    """windows-host.patch from the unpacked e2fsprogs' changed files against the tarball."""
+    import difflib
+    top = e2fs_top()
+    out = []
+    with tarfile.open(dl('e2fsprogs-1.47.4')) as t:
+        for rel in E2FS_FILES:
+            old = t.extractfile('e2fsprogs-1.47.4/' + rel).read().decode('utf-8').splitlines(keepends=True)
+            new = open(os.path.join(top, rel), encoding='utf-8', newline='').read().splitlines(keepends=True)
+            out.append(''.join(difflib.unified_diff(old, new, 'a/' + rel, 'b/' + rel)))
+    os.makedirs(os.path.dirname(E2FS_PATCH), exist_ok=True)
+    with open(E2FS_PATCH, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('# windows-host.patch - mke2fs on the Windows host (tools/hostw.py diff-e2fs)\n'
+                '# MinGW readdir has no d_reclen; E2FS_CASEFOLD_ROOT / E2FS_CASEFOLD_EXACT give the\n'
+                '# directories the casefold flag (D27), which Windows can\'t carry in the source tree.\n' + ''.join(out))
+    print('hostw: ' + E2FS_PATCH)
+
+
+def build_mke2fs():
+    """e2fsprogs 1.47.4's mke2fs.exe (ext4 images, casefold, -d) with its own configure/Makefiles.
+    -D_FILE_OFFSET_BITS=64 for everything: windows_io.c includes windows.h before defining it,
+    and then a 48-byte struct stat met a 56-byte fstat64 (stack overwrite)."""
+    top = e2fs_top()
+    h = hashlib.sha256(open(E2FS_PATCH, 'rb').read()).hexdigest()[:16]
+    stamp = os.path.join(top, '.gemx-' + h)
+    if not os.path.exists(stamp):
+        if os.path.isdir(top):
+            rmtree(top)
+        with tarfile.open(dl('e2fsprogs-1.47.4')) as t:
+            t.extractall(SRC, filter='data')
+        run([os.path.join(BIN, 'busybox.exe'), 'patch', '-p1', '-i', E2FS_PATCH], cwd=top, env=env())
+        open(stamp, 'w').close()
+    obj = os.path.join(HOST, 'obj', 'e2fsprogs')
+    if os.path.isdir(obj):
+        rmtree(obj)
+    os.makedirs(obj)
+    e = env()
+    e['TMPDIR'] = os.path.join(GEMX, 'tmp')
+    os.makedirs(e['TMPDIR'], exist_ok=True)
+    sh = os.path.join(BIN, 'busybox.exe')
+    cfg = ('CC=clang CFLAGS="-O2 -D_FILE_OFFSET_BITS=64" AR=llvm-ar RANLIB=llvm-ranlib SED=sed GREP=grep '
+           'EGREP="grep -E" FGREP="grep -F" AWK=awk MKDIR_P="mkdir -p" ac_cv_path_EGREP_TRADITIONAL="grep -E" '
+           'ac_cv_path_SED=sed ac_cv_path_GREP=grep ac_cv_path_EGREP="grep -E" ac_cv_path_FGREP="grep -F" '
+           '%s/configure --build=x86_64-w64-mingw32 --host=x86_64-w64-mingw32 --disable-nls --disable-fuse2fs '
+           '--disable-e2initrd-helper --disable-uuidd --disable-debugfs --disable-imager --disable-resizer '
+           '--disable-defrag --disable-tdb --disable-tls --without-libarchive --disable-fsck'
+           % os.path.relpath(top, obj).replace('\\', '/'))
+    run([sh, 'sh', '-c', cfg], cwd=obj, env=e)
+    make = os.path.join(BIN, 'make.exe')
+    run([make, '-C', 'lib/et', '-j4'], cwd=obj, env=e)            # compile_et first
+    run([make, '-C', 'lib/ext2fs', 'ext2_types.h', 'ext2_err.h'], cwd=obj, env=e)
+    for d in ('lib/uuid', 'lib/blkid', 'lib/e2p', 'lib/ext2fs', 'lib/support'):
+        run([make, '-C', d, '-j4'], cwd=obj, env=e)
+    run([make, '-C', 'misc', 'mke2fs'], cwd=obj, env=e)
+    shutil.copyfile(os.path.join(obj, 'misc', 'mke2fs.exe'), os.path.join(BIN, 'mke2fs.exe'))
+    shutil.copyfile(os.path.join(obj, 'misc', 'mke2fs.conf'), os.path.join(HOST, 'mke2fs.conf'))
+    print('hostw: mke2fs.exe')
+
+
 def kbuild_flags():
     """HOSTCFLAGS and HOSTLDFLAGS for make, with forward slashes."""
     fw = lambda p: p.replace('\\', '/')
@@ -309,6 +386,10 @@ if __name__ == '__main__':
         build_libelf()
     if what in ('openssl', 'all'):
         build_openssl()
+    if what in ('mke2fs', 'all'):
+        build_mke2fs()
+    if what == 'diff-e2fs':
+        diff_e2fs()
     if what in ('make', 'all'):
         build_make()
     if what in ('busybox', 'all'):
