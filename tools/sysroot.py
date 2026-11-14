@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-#   py -I tools\sysroot.py [headers|musl|all]
+#   py -I tools\sysroot.py [headers|builtins|musl|musl-static|all]
 #
 # D:\claudelocal\gemx\sysroot\x86_64 gets the kernel's user headers (make headers_install from
 # the tree tools/kernel.py built) and musl (its own configure and Makefile, run with busybox's
@@ -83,8 +83,12 @@ def musl(static_only=False):
     fw = lambda p: p.replace('\\', '/')
     cc = 'clang --target=%s -fuse-ld=lld' % TARGET
     sh = os.path.join(hostw.BIN, 'busybox.exe')
-    run([sh, 'sh', '-c', 'CC="%s" AR=llvm-ar RANLIB=llvm-ranlib LIBCC=" " %s/configure --target=%s '
-         '--prefix=/usr --syslibdir=/System/lib --disable-wrapper' % (cc, fw(src), TARGET)], obj,
+    libcc = os.path.join(RESOURCE, 'lib', 'x86_64-unknown-linux-musl', 'libclang_rt.builtins.a')
+    if not static_only and not os.path.exists(libcc):
+        die('no compiler-rt builtins (py -I tools\\sysroot.py builtins)')
+    run([sh, 'sh', '-c', 'CC="%s" AR=llvm-ar RANLIB=llvm-ranlib LIBCC="%s" %s/configure --target=%s '
+         '--prefix=/usr --syslibdir=/System/lib --disable-wrapper' % (cc, fw(libcc) if not static_only else ' ',
+                                                                       fw(src), TARGET)], obj,
         os.path.join(obj, 'configure.log'))
     if static_only:
         # libc.so needs compiler-rt's builtins (__mulxc3 ...): until they are built, the
@@ -102,7 +106,74 @@ def musl(static_only=False):
         return
     run(['make.exe', '-j4'], obj, os.path.join(obj, 'make.log'))
     run(['make.exe', 'install', 'DESTDIR=' + fw(SYSROOT)], obj, os.path.join(obj, 'install.log'))
+    # musl's install links the loader to /usr/lib/libc.so with an absolute symlink, which
+    # busybox makes into a Windows path; in the sysroot the loader is a copy (D26: /usr is
+    # /System, so on the disk both names are one file)
+    ld = os.path.join(SYSROOT, 'System', 'lib', 'ld-musl-x86_64.so.1')
+    if os.path.lexists(ld):
+        os.remove(ld)
+    shutil.copyfile(os.path.join(SYSROOT, 'usr', 'lib', 'libc.so'), ld)
     print('sysroot: musl in ' + SYSROOT)
+
+
+LLVM_VER = '23.1.4'
+RESOURCE = os.path.join(SYSROOT, 'usr', 'lib', 'clang', LLVM_VER.split('.')[0])
+CMAKE = shutil.which('cmake') or 'cmake'
+NINJA = os.path.join('D:\\claudelocal', 'tools-venv', 'mesa', 'Scripts', 'ninja.exe')
+
+
+def llvm_tarball():
+    return [fetch.path_of(f, u) for f, u, a, h in fetch.pins() if f == 'llvm'][0]
+
+
+def llvm_src():
+    """llvm-project's runtimes (compiler-rt, libunwind, libc++abi, libc++) and the CMake parts
+    they need, unpacked once from the pinned whole tree."""
+    top = os.path.join(GEMX, 'src', 'llvm-project-%s.src' % LLVM_VER)
+    stamp = os.path.join(top, '.gemx-runtimes')
+    if not os.path.exists(stamp):
+        pre = 'llvm-project-%s.src/' % LLVM_VER
+        keep = tuple(pre + d for d in ('compiler-rt/', 'cmake/', 'libunwind/', 'libcxx/', 'libcxxabi/', 'runtimes/',
+                                       'llvm/cmake/', 'llvm/utils/llvm-lit', 'third-party/'))
+        print('sysroot: unpacking the LLVM runtimes (a few minutes)')
+        with tarfile.open(llvm_tarball()) as t:
+            for m in t:
+                if m.name.startswith(keep):
+                    t.extract(m, os.path.dirname(top), filter='data')
+        open(stamp, 'w').close()
+    return top
+
+
+def cmake_cross(src, obj, extra):
+    """A CMake build for x86_64-linux-musl with llvm-mingw's clang through gxwrap."""
+    if os.path.isdir(obj):
+        shutil.rmtree(obj)
+    os.makedirs(obj)
+    fw = lambda p: p.replace('\\', '/')
+    w = lambda n: fw(os.path.join(hostw.LLVMW, n + '.exe'))
+    args = [CMAKE, '-G', 'Ninja', '-S', fw(src), '-B', fw(obj), '-DCMAKE_MAKE_PROGRAM=' + fw(NINJA),
+            '-DCMAKE_SYSTEM_NAME=Linux', '-DCMAKE_SYSTEM_PROCESSOR=x86_64', '-DCMAKE_BUILD_TYPE=Release',
+            '-DCMAKE_C_COMPILER=' + w('clang'), '-DCMAKE_CXX_COMPILER=' + w('clang'),
+            '-DCMAKE_ASM_COMPILER=' + w('clang'), '-DCMAKE_C_COMPILER_TARGET=' + TARGET,
+            '-DCMAKE_CXX_COMPILER_TARGET=' + TARGET, '-DCMAKE_ASM_COMPILER_TARGET=' + TARGET,
+            '-DCMAKE_SYSROOT=' + fw(SYSROOT), '-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY',
+            '-DCMAKE_AR=' + w('llvm-ar'), '-DCMAKE_RANLIB=' + w('llvm-ranlib'), '-DCMAKE_NM=' + w('llvm-nm')] + extra
+    run(args, obj, os.path.join(obj, 'configure.log'))
+    run([NINJA], obj, os.path.join(obj, 'build.log'))
+    run([CMAKE, '--install', '.'], obj, os.path.join(obj, 'install.log'))
+
+
+def builtins():
+    """compiler-rt's builtins and crtbegin/crtend, in a clang resource directory inside the
+    sysroot (clang -resource-dir=<sysroot>/usr/lib/clang/23 --rtlib=compiler-rt)."""
+    top = llvm_src()
+    cmake_cross(os.path.join(top, 'compiler-rt', 'lib', 'builtins'), os.path.join(GEMX, 'obj', 'builtins'),
+                ['-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON', '-DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=ON',
+                 '-DCMAKE_INSTALL_PREFIX=' + RESOURCE.replace('\\', '/')])
+    # the compiler's own headers (stddef.h, stdarg.h, the intrinsics) beside them
+    inc = os.path.join(os.path.dirname(hostw.LLVM_MINGW), 'lib', 'clang', LLVM_VER.split('.')[0], 'include')
+    shutil.copytree(inc, os.path.join(RESOURCE, 'include'), dirs_exist_ok=True)
+    print('sysroot: compiler-rt builtins in ' + RESOURCE)
 
 
 def diff_musl():
@@ -125,6 +196,8 @@ if __name__ == '__main__':
         diff_musl()
     if what in ('headers', 'all'):
         headers()
+    if what in ('builtins', 'all'):
+        builtins()
     if what in ('musl', 'all'):
         musl()
     if what == 'musl-static':

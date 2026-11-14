@@ -20,8 +20,6 @@ The plan is `doc/plan.html` (also published as the "Gem-X Plan" artifact).
   - `sysroot\` — musl, the LLVM libraries and headers
   - `obj\` — objects
   - `out\` — the system tree and disk images
-- `tools/vm.py` and `tools/vm/` are X0's build VM, kept until X0w replaces
-  them.
 
 ## Licence
 

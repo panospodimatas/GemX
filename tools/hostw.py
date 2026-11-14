@@ -274,7 +274,10 @@ def build_python3():
 def kbuild_flags():
     """HOSTCFLAGS and HOSTLDFLAGS for make, with forward slashes."""
     fw = lambda p: p.replace('\\', '/')
-    return ('-isystem ' + fw(HINC) + ' -isystem ' + fw(os.path.join(OPENSSL, 'include')) + ' -include winhost.h',
+    # -mno-ms-bitfields: GCC's bitfield layout, as on Linux; MinGW's default (Microsoft's) makes
+    # objtool's packed struct orc_entry 8 bytes instead of 6
+    return ('-mno-ms-bitfields -isystem ' + fw(HINC) + ' -isystem ' + fw(os.path.join(OPENSSL, 'include')) +
+            ' -include winhost.h',
             '-L' + fw(LIB) + ' -L' + fw(os.path.join(OPENSSL, 'lib64')) + ' ' + fw(os.path.join(LIB, 'binmode.o')) + ' ' + fw(os.path.join(LIB, 'libwinhost.a')))
 
 

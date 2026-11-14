@@ -95,13 +95,13 @@ pre.tree .c { color: var(--muted); }
 }
 </style>
 <main>
-  <div class="eyebrow">Gem-X · plan · version 4 · D1–D7, D10, D15, D26, D27 decided · D5, D9 revised · D8 open · D11–D13, D28 proposed</div>
+  <div class="eyebrow">Gem-X · plan · version 5 · X0w done · D1–D7, D10, D15, D26, D27 decided · D5, D9 revised · D8 open · D11–D13, D28 proposed</div>
   <h1>Gem-X: GemBSD on the Linux kernel</h1>
   <div class="meta">
     <span>Date <b>2026-11-14</b></span>
     <span>Repo <b class="mono">ClaudeSpace\Gem-X</b> (private GitHub)</span>
     <span>Builds <b class="mono">D:\claudelocal\gemx</b></span>
-    <span>Status <b>v4: builds move to the Windows host (D5), the new layout (D26), case-insensitive names everywhere (D27); GemBSD frozen. X0 passed in a build VM; X0w redoes it on Windows and is next.</b></span>
+    <span>Status <b>X0w done 2026-11-14: the kernel, objtool and the boot0 disk are built on Windows alone, and boot0 passes 23 of 23. X1 (ext4 slots with case folding, the D26 tree, the overlays) is next.</b></span>
   </div>
 
   <div class="verdict">
@@ -293,6 +293,16 @@ hidden at the root:
     <li><b>Long command lines:</b> Windows caps a command at 32 KB, so long link and archive steps go through response files (<code>@file</code>, which lld and llvm-ar accept).</li>
     <li><b>Fallback:</b> if Kbuild itself won't run well on Windows, <code>kernel.py</code> records the compile commands once and replays them, as GemBSD's kernel build does. The kernel's own configuration step still runs.</li>
   </ul>
+  <h3>Found in X0w</h3>
+  <ul>
+    <li><b>LP64 vs LLP64:</b> objtool and several host programs keep addresses and offsets in <code>long</code>, 32 bits on Windows. <code>tools/lp64.py</code> rewrites a copy of their sources (<code>long</code> to <code>long long</code>, <code>UL</code> literals, <code>%lx</code> conversions, the <code>l</code> builtins, the <code>LONG</code> limits); system headers are untouched.</li>
+    <li><b>Bitfields:</b> MinGW lays bitfields out the Microsoft way, which made objtool's packed <code>struct orc_entry</code> 8 bytes instead of 6; the kernel then refused its ORC table. <code>-mno-ms-bitfields</code> for every host program.</li>
+    <li><b>busybox-w32</b> expands <code>*</code> in a command line itself (an empty <code>LINUX_VERSION_CODE</code>) and runs its own <code>make</code>: <code>BB_GLOBBING=0</code>, <code>BB_OVERRIDE_APPLETS=make</code>.</li>
+    <li><b>/dev/null</b> as a file name reaches native programs: gxwrap turns inputs into <code>NUL</code> and outputs into a temporary file (lld can't write <code>NUL</code>).</li>
+    <li><b>.exe:</b> a host link of <code>scripts/kallsyms</code> writes <code>kallsyms.exe</code>; gxwrap adds a hard link under the name make expects.</li>
+    <li><b>fixdep</b> reads clang's CRLF dependency files and <code>D:/</code> paths (in windows-host.patch); the tree's symlinks have forward-slash targets native programs can't follow, so they become copies; 32 KB command lines need response files (musl's library rules).</li>
+    <li><b>COFF has no <code>ld -r</code></b>, which the <code>tools/</code> build system relies on; objtool is compiled directly by <code>kernel.py</code>.</li>
+  </ul>
   <h3>The system and the applications</h3>
   <ul>
     <li><b>Compiler:</b> llvm-mingw's clang 23 with <code>--target=x86_64-linux-musl</code>, <code>--sysroot</code> and <code>-fuse-ld=lld</code>, with Gem-X's hardening flags added by one wrapper.</li>
@@ -331,9 +341,9 @@ hidden at the root:
     <thead><tr><th>#</th><th>Phase</th><th>What it delivers</th><th>Gate</th><th>Size</th></tr></thead>
     <tbody>
       <tr><td class="n">X0</td><td>Build VM, first boot</td><td><b>Done 2026-11-14, now replaced by X0w.</b> In a Chimera build VM: Linux 6.18.63 from <code>allnoconfig</code> + <code>gemx.config</code> + <code>qemu.config</code> (785 options built in, a 5.3 MB image, 1522 s with ThinLTO on 4 vCPUs), an EROFS slot with a static-PIE musl process 1, boot in about 2.5 s. Kept from it: the kernel configs, <code>fetch.py</code> and the pins, the boot0 checks. The VM and its outputs were deleted on 2026-11-14.</td><td>boot0 (23 checks)</td><td><span class="pill size">M</span></td></tr>
-      <tr><td class="n">X0w</td><td>Windows host build, first boot</td><td>Case-sensitive source folders; make + busybox-w32; Kbuild's host programs and objtool on Windows; the same 6.18.63 kernel built on Windows (its <code>.config</code> compared with X0's); the sysroot from source (user headers, musl, compiler-rt, libunwind, libc++); <code>mkdisk.py boot0</code> written on Windows. Times recorded against X0's.</td><td>boot0 (the same 23 checks)</td><td><span class="pill size">L</span></td></tr>
-      <tr><td class="n">X1</td><td>Disk, slots, layout, names</td><td><code>mke2fs</code> for Windows; ext4 slots with case folding and dm-verity, signed kernel images with the root hash built in, encrypted swap, case-folded ext4 Data at <code>/var</code>; the D26 tree, the two overlays, the exact-name folders and the fold-clash check; slot size measured (f2fs if ext4 doesn't fit); A/B through <code>BootNext</code></td><td>disk0 (root listing, folding on slot, Data, tmpfs and overlays, exact folders)</td><td><span class="pill size">M</span></td></tr>
-      <tr><td class="n">X2</td><td>Userland, INIT, accounts</td><td>chimerautils, bash, OpenSSH and the rest of the list with its checker; INIT as process 1 with the module loader; accounts on Data with the account tool, homes 0700 with their folders; SSH keys-only; dhcpcd; <code>gxrun.py</code></td><td>base0</td><td><span class="pill size">M</span></td></tr>
+      <tr><td class="n">X0w</td><td>Windows host build, first boot</td><td><b>Done 2026-11-14.</b> <code>tools/hostw.py</code>: GNU make 4.4.1 (llvm-mingw), busybox-w32 with applet links, win_flex_bison, elfutils 0.193's libelf (no zlib), OpenSSL 3.6.5 (its own Configure and Makefile, run with Git for Windows' perl plus three stand-in modules), <code>libwinhost.a</code> (mmap, popen/system through sh, pread/pwrite, err/warn, sendfile, musl's regex and fnmatch ...), the gxwrap stand-ins for the LLVM tools, perl and python3. <code>tools/kernel.py</code>: the tree unpacked into a case-sensitive folder, symlinks as copies, <code>patches/kbuild-win/windows-host.patch</code> (4 files, nothing that changes the kernel), allnoconfig + fragments with <code>O=</code> (784 built in, every fragment value kept; X0 had 785 with clang 22), objtool built straight from the tree, Kbuild for the rest. <code>tools/lp64.py</code> gives objtool and the host programs whose output reaches the kernel LP64 semantics. <code>tools/sysroot.py</code>: kernel headers, compiler-rt 23.1.4's builtins and crtbegin/crtend (CMake cross build, a clang resource directory inside the sysroot), musl 1.2.5 with <code>libc.so</code> and the loader <code>/System/lib/ld-musl-x86_64.so.1</code>. <code>tools/fat.py</code>, <code>tools/erofs.py</code>, <code>tools/mkdisk.py boot0</code>: the disk written in Python. bzImage 5.35 MB. A build from nothing (unpack, configure, objtool, kernel) takes 1687 s, the compile 1300 s (X0 in the VM: 1522 s), and passed boot0 again. Not in X0w: libunwind, libc++abi, libc++ (X2); mke2fs builds but crashes (X1).</td><td>boot0 (the same 23 checks): <b>23/23</b></td><td><span class="pill size">L</span></td></tr>
+      <tr><td class="n">X1</td><td>Disk, slots, layout, names</td><td><code>mke2fs</code> for Windows (it builds; a truncated pointer crashes it, to fix first); ext4 slots with case folding and dm-verity, signed kernel images with the root hash built in, encrypted swap, case-folded ext4 Data at <code>/var</code>; the D26 tree, the two overlays, the exact-name folders and the fold-clash check; slot size measured (f2fs if ext4 doesn't fit); A/B through <code>BootNext</code></td><td>disk0 (root listing, folding on slot, Data, tmpfs and overlays, exact folders)</td><td><span class="pill size">M</span></td></tr>
+      <tr><td class="n">X2</td><td>Userland, INIT, accounts</td><td>chimerautils, bash, OpenSSH and the rest of the list with its checker; INIT as process 1 with the module loader; accounts on Data with the account tool, homes 0700 with their folders; SSH keys-only; dhcpcd; <code>gxrun.py</code>; libunwind, libc++abi and libc++ in the sysroot; fortify-headers; the objtool equivalence check (section 13)</td><td>base0, objtool0</td><td><span class="pill size">M</span></td></tr>
       <tr><td class="n">X3</td><td>The TOS layer</td><td><code>libtos</code>: GEMDOS, BIOS, XBIOS over Linux; names as stored, <code>DP_CASE</code> 2, the fallback scan; the ST-mode kernel patch; global memory per session; NetCon</td><td>tos0</td><td><span class="pill size">L</span></td></tr>
       <tr><td class="n">X4</td><td>Libraries</td><td>Built on Windows with the recorders: pixman, FreeType, HarfBuzz, FriBidi, fontconfig (<code>/System/Fonts</code>), cairo, GLib, curl, SDL3</td><td>lib0</td><td><span class="pill size">M</span></td></tr>
       <tr><td class="n">X5</td><td>GEM</td><td>GemBSD's server on Linux: atomic KMS, evdev with the .KBD layouts, epoll/timerfd/pidfd, ALSA; libaes, libvdi, libgem; Desktop (four root names, natural-case bundles), Console, Calc, accessories, TOS4 icons and themes, sessiond's login form</td><td>gem0a–n, usr0</td><td><span class="pill size">L</span></td></tr>
@@ -350,7 +360,7 @@ hidden at the root:
 
   <h2>13. Risks</h2>
   <ul>
-    <li><b>Kbuild on Windows.</b> No one ships this, so expect porting work: objtool and its libelf, host programs that assume Linux, process start-up on Windows being slow. The recorded-command fallback keeps the kernel buildable if Kbuild itself is too slow or too brittle.</li>
+    <li><b>Kbuild on Windows.</b> Works since X0w. What's left is proof that the Windows objtool and host programs give exactly what Linux's give: from X2, a gate builds the same <code>vmlinux.o</code> step on Gem-X itself with Linux's objtool and compares the objtool sections (ORC, return/call sites, static calls, IBT seals) byte for byte.</li>
     <li><b>Configure systems without Linux.</b> GemBSD's recorders already handled meson, CMake and autoconf for about 60 packages; WebKit and GStreamer were the hardest and worked. Test programs run on Gem-X itself through <code>gxrun.py</code>.</li>
     <li><b>Case folding.</b> Software that expects exact names in its own folders (terminfo, some test suites, git repositories with case-only clashes) needs the build-time check or an exact-name folder. The slots grow without compression.</li>
     <li><b>Programs that assume glibc.</b> Alpine and Chimera already ship every app on the list on musl, so their patches cover most of it. musl's collation is simple; sorting in other languages may differ.</li>

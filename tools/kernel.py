@@ -142,6 +142,11 @@ def make(src, args, log=None):
     cflags, ldflags = hostw.kbuild_flags()
     cmd = ['make.exe', 'ARCH=x86_64', 'LLVM=1', 'HOSTCFLAGS=' + cflags, 'HOSTLDFLAGS=' + ldflags] + args
     env = hostw.env()
+    # the banner: no Windows user or machine name, an English UTC time (busybox's date would
+    # print Windows' localized time zone)
+    env['KBUILD_BUILD_USER'] = 'gemx'
+    env['KBUILD_BUILD_HOST'] = 'windows'
+    env.setdefault('KBUILD_BUILD_TIMESTAMP', time.strftime('%a %b %d %H:%M:%S UTC %Y', time.gmtime()))
     exe = shutil.which('make.exe', path=env['PATH'])
     if log:
         with open(log, 'w', encoding='utf-8', errors='replace') as f:
@@ -247,7 +252,9 @@ def objtool(src, obj):
     sources += [os.path.join(t, 'lib', s) for s in ('string.c', 'ctype.c', 'str_error_r.c', 'rbtree.c')]
     sources += [os.path.join(t, 'lib', 'subcmd', s + '.c') for s in (
         'exec-cmd', 'help', 'pager', 'parse-options', 'run-command', 'sigchain', 'subcmd-config')]
-    flags = ['-O2', '-g0', '-std=gnu11', '-D_GNU_SOURCE', '-DBUILD_ORC', '-Wshorten-64-to-32',
+    # -mno-ms-bitfields: GCC's (Linux's) bitfield layout; MinGW's default makes the packed
+    # struct orc_entry 8 bytes instead of 6 and the kernel rejects the ORC table
+    flags = ['-O2', '-g0', '-std=gnu11', '-D_GNU_SOURCE', '-DBUILD_ORC', '-mno-ms-bitfields', '-Wshorten-64-to-32',
              '-Wno-format', '-Wno-pointer-sign',
              '-isystem', hostw.HINC, '-include', 'winhost.h',
              '-I' + os.path.join(t, 'include'), '-I' + os.path.join(t, 'include', 'uapi'),
@@ -255,13 +262,16 @@ def objtool(src, obj):
              '-I' + os.path.join(t, 'objtool', 'include'), '-I' + os.path.join(t, 'objtool', 'arch', 'x86', 'include'),
              '-I' + inc, '-I' + os.path.dirname(inat)]
     objs = []
+    fstamp = os.path.join(o_dir, 'flags.txt')       # new flags: compile everything again
+    same_flags = os.path.exists(fstamp) and open(fstamp).read() == repr(flags)
     for s in sources:
         o = os.path.join(o_dir, os.path.relpath(s, t).replace('\\', '_').replace('/', '_')[:-2] + '.o')
-        if not os.path.exists(o) or os.path.getmtime(o) < os.path.getmtime(s):
+        if not same_flags or not os.path.exists(o) or os.path.getmtime(o) < os.path.getmtime(s):
             r = subprocess.run([hostw.CC] + flags + ['-c', s, '-o', o])
             if r.returncode:
                 die('objtool: %s failed' % os.path.relpath(s, src))
         objs.append(o)
+    open(fstamp, 'w').write(repr(flags))
     exe = os.path.join(out, 'objtool.exe')
     r = subprocess.run([hostw.CC, '-o', exe] + objs + [
         os.path.join(hostw.LIB, 'binmode.o'), os.path.join(hostw.LIB, 'libelf.a'), os.path.join(hostw.LIB, 'libwinhost.a')])
