@@ -8,7 +8,8 @@
  * vdi_mouse_buttons), which keeps the position, draws the cursor and calls the vectors GEM.PRG
  * set.  An absolute device's position is scaled to the screen (mouse_screen) and given as the
  * move from the last one; at its first, the cursor is first moved against the top left corner, so
- * that the moves start from a place both know.  A move before a button's change is given first, so a click lands
+ * that the moves start from a place both know, then to where the device is (both axes, EVIOCGABS:
+ * evdev repeats no value that did not change).  A move before a button's change is given first, so a click lands
  * where it was made.
  */
 #include <errno.h>
@@ -119,10 +120,18 @@ void mouse_read(void (*moved)(int dx, int dy), void (*buttons)(int b))
 					break;
 				case EV_ABS:
 					if (m->x < 0 && (ev[i].code == ABS_X || ev[i].code == ABS_Y)) {
+						struct input_absinfo cx, cy;
 						moved(dx, dy);
 						moved(-2 * (int)scr_w, -2 * (int)scr_h);   /* to the corner: (0, 0) */
 						dx = dy = 0;
 						m->x = m->y = 0;
+						/* Gem-X: then where the device is now, both axes -- the kernel sends only
+						 * an axis that changed, so the other may never come (a GEM.PRG started
+						 * after the pointer moved: after a log out, a gate's second GEM.PRG) */
+						if (ioctl(m->fd, EVIOCGABS(ABS_X), &cx) == 0 && ioctl(m->fd, EVIOCGABS(ABS_Y), &cy) == 0) {
+							m->x = dx = scale(cx.value, &m->ax, scr_w);
+							m->y = dy = scale(cy.value, &m->ay, scr_h);
+						}
 					}
 					if (ev[i].code == ABS_X) {
 						int x = scale(ev[i].value, &m->ax, scr_w);

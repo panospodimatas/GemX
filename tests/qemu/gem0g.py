@@ -1,0 +1,257 @@
+# gem0g.py - gate gem0g (X5g): the Console window, the person's shell on a terminal (GemBSD's N6g
+# gate)
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+#   py -I tests\qemu\gem0g.py [DISK]
+#
+# A copy of the base0 disk boots with a display, QEMU's virtio keyboard, mouse and tablet; as the
+# first person over SSH, under GEM.PRG /X, Console.prg /T (/Applications/Console.gbx) starts their
+# shell, bash, as a login shell on a pseudo-terminal (openpty).  Typed over QMP:
+#   - a command, its output drawn in the window (echo hi$((6*7)): hi42);
+#   - the up arrow (ESC [ A): bash's history gives the command back;
+#   - the terminal's size and TERM as bash sees them;
+# then File > New NetCon Window from the Console's menu bar opens a second window with NetCon,
+# whose prompt is drawn; `exit` in each ends its program and closes its window, the last one GEM.PRG
+# /X.  Then under the Desktop: the Console started from Applications' window and from the dock, five
+# times, typed into (the command reaches bash), ended by exit or by its closer (GemBSD's freeze of
+# 2026-11-11).  A screenshot of the two windows is kept in out\gem0g.  (GemBSD's Midnight Commander
+# part comes with the applications, X6; root's prompt with an admin's shell.)
+import os, re, shutil, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(REPO, 'tools'))
+import base0  # noqa: E402
+
+OUT = os.path.join(os.path.dirname(base0.OUT), 'gem0g')
+GEM = '/System/GEM/libexec/GEM.PRG'
+CONSOLE = '/Applications/Console.gbx/Console.prg'
+DESKTOP = '/System/GEM/libexec/Desktop.gbx/Desktop.prg'
+NETCON = '/System/GEM/bin/NetCon'
+BASH = '/System/bin/bash'
+# the person's processes whose program ends so: their pids (no ps on the disks: /proc)
+PIDS = 'for p in /proc/[0-9]*; do case $(readlink $p/exe 2>/dev/null) in *%s) echo ${p#/proc/};; esac; done'
+KEYS = {' ': 'spc', '\r': 'ret', '.': 'dot', ',': 'comma', '-': 'minus', '=': 'equal', '/': 'slash',
+        ';': 'semicolon', "'": 'apostrophe', '[': 'bracket_left', ']': 'bracket_right'}
+SHIFTED = {':': 'semicolon', '_': 'minus', '+': 'equal', '?': 'slash', '|': 'backslash', '"': 'apostrophe',
+           '!': '1', '@': '2', '#': '3', '$': '4', '%': '5', '^': '6', '&': '7', '*': '8', '(': '9', ')': '0',
+           '<': 'comma', '>': 'dot', '{': 'bracket_left', '}': 'bracket_right'}
+
+checks = []
+
+
+def check(name, ok, detail=''):
+    ok = bool(ok)
+    checks.append(ok)
+    print('gem0g: %-80s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail) if detail and not ok else ''))
+    sys.stdout.flush()
+
+
+def start(cmd, out):            # "cd /tmp;" not "cd /tmp &&" (gem0e.py says why)
+    base0.ssh('cd /tmp; (%s > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (cmd, out), timeout=30)
+
+
+def wait_for(out, pattern, secs=60, count=1):
+    text = ''
+    for _ in range(secs):
+        r, text = base0.ssh('cat %s' % out, timeout=30)
+        if len(re.findall(pattern, text, re.M)) >= count:
+            break
+        time.sleep(1)
+    open(os.path.join(OUT, os.path.basename(out) + '.log'), 'w', encoding='utf-8').write(text)   # kept
+    return text
+
+
+def main(argv):
+    src = argv[0] if argv else os.path.join(base0.OUT, 'disk.img')
+    if not os.path.exists(src):
+        sys.exit('gem0g: no %s (py -I tools\\mkdisk.py base0)' % src)
+    os.makedirs(OUT, exist_ok=True)
+    disk = os.path.join(base0.OUT, 'run.img')
+    shutil.copyfile(src, disk)
+    shutil.copy(os.path.join(base0.QEMU_DIR, 'share', 'edk2-i386-vars.fd'), os.path.join(base0.OUT, 'efivars.fd'))
+    kh = os.path.join(base0.OUT, 'known_hosts')
+    if os.path.exists(kh):
+        os.remove(kh)
+    m = base0.Machine(disk, 13, gem=True)
+
+    def dclick(x, y):
+        m.pointer(x, y)
+        time.sleep(0.2)                 # the move taken before the presses
+        for _ in range(2):
+            for down in (True, False):
+                m.qmp('input-send-event', events=[{'type': 'btn', 'data': {'down': down, 'button': 'left'}}])
+                time.sleep(0.03)
+
+    def type_text(text):
+        for ch in text:
+            if ch.isalpha():
+                keys = ['shift', ch.lower()] if ch.isupper() else [ch]
+            elif ch.isdigit():
+                keys = [ch]
+            elif ch in KEYS:
+                keys = [KEYS[ch]]
+            else:
+                keys = ['shift', SHIFTED[ch]]
+            m.qmp('send-key', keys=[{'type': 'qcode', 'data': k} for k in keys], **{'hold-time': 40})
+            time.sleep(0.12)
+
+    def consoles():
+        r, o = base0.ssh(PIDS % 'Console.prg', timeout=30)
+        return len(o.split()) if r == 0 else -1
+
+    try:
+        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('SSH', base0.ssh_ready())
+        m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
+
+        # bash's prompt, person@host:dir$ (/etc/profile's, a login shell's): the machine's own name
+        r, host = base0.ssh('uname -n', timeout=30)
+        host = host.strip().split('.')[0]
+        r, login = base0.ssh('cd; bash -li -c \'printf "<%s>\\n" "${PS1@P}"\' 2>/dev/null', timeout=30)
+        got = login.strip().split('\n')[-1]
+        check("bash's prompt for a login shell: gate@%s:~$ (/etc/profile's)" % host,
+              host and host != 'localhost' and got == '<gate@%s:~$ >' % host, got)
+
+        out = '/tmp/con.out'
+        start('%s /X %s +/T' % (GEM, CONSOLE), out)
+        prompt = r'^CONSOLE: row \d+: gate@%s:\S*\$' % re.escape(host or 'gemx')
+        text = wait_for(out, prompt)
+        cells = re.search(r'^CONSOLE: cells at (\d+),(\d+), (\d+) by (\d+)', text, re.M)
+        check("Console.prg: the person's shell, bash, its prompt drawn (gate@%s)" % host,
+              re.search(prompt, text, re.M), text[-400:])
+        time.sleep(1)
+        m.pointer(int(cells.group(1)) + 100 if cells else 300, int(cells.group(2)) + 100 if cells else 200)
+        type_text('echo hi$((6*7))\r')
+        text = wait_for(out, r'^CONSOLE: row \d+: hi42$')
+        check('a command typed, its output drawn (hi42)', re.search(r'^CONSOLE: row \d+: hi42$', text, re.M), text[-300:])
+        m.keys('up')
+        time.sleep(0.5)
+        type_text('\r')
+        text = wait_for(out, r'^CONSOLE: row \d+: hi42$', count=2)
+        check("the up arrow: bash's history gave the command back",
+              len(re.findall(r'^CONSOLE: row \d+: hi42$', text, re.M)) >= 2, text[-300:])
+        type_text('echo $TERM $COLUMNS $LINES\r')
+        size = '%s %s' % (cells.group(3), cells.group(4)) if cells else '80 24'
+        text = wait_for(out, r'^CONSOLE: row \d+: xterm %s$' % size)
+        check("TERM and the window's size as bash sees them (xterm %s)" % size,
+              re.search(r'^CONSOLE: row \d+: xterm %s$' % size, text, re.M), text[-300:])
+
+        # File > New NetCon Window
+        menu = dict((n, (int(x), int(y))) for n, x, y in re.findall(r'^CONSOLE: menu (\w+) at (\d+),(\d+)$', text, re.M))
+        if 'file' in menu and 'netcon' in menu:
+            m.pointer(*menu['file'])            # GEM's menus open under the mouse: no click on the title
+            time.sleep(0.8)
+            m.pointer(menu['file'][0], menu['netcon'][1])   # straight down the menu, then across
+            time.sleep(0.3)
+            m.pointer(*menu['netcon'])
+            time.sleep(0.5)
+            m.screendump(os.path.join(OUT, 'menu.ppm'))
+            base0.png_from_ppm(os.path.join(OUT, 'menu.ppm'), os.path.join(OUT, 'menu.png'))
+            m.pointer(*menu['netcon'], click='left')
+        text = wait_for(out, r'^CONSOLE: row \d+: /\S*>')
+        check("File > New NetCon Window: a second window, NetCon's prompt drawn",
+              'CONSOLE: another window, ' + NETCON in text and re.search(r'^CONSOLE: row \d+: /\S*>', text, re.M),
+              text[-400:])
+        time.sleep(1)
+        m.screendump(os.path.join(OUT, 'console.ppm'))
+        base0.png_from_ppm(os.path.join(OUT, 'console.ppm'), os.path.join(OUT, 'console.png'))
+        type_text('exit\r')
+        text = wait_for(out, r'^CONSOLE: ended, %s' % NETCON)
+        check('exit in NetCon: its window closed', re.search(r'^CONSOLE: ended, %s' % NETCON, text, re.M), text[-300:])
+        time.sleep(1)
+        type_text('exit\r')
+        text = wait_for(out, r'^GEM: ended')
+        check('exit in bash: its window closed, GEM.PRG /X ended',
+              re.search(r'^CONSOLE: ended, %s, 0' % BASH, text, re.M) and re.search(r'^GEM: ended$', text, re.M),
+              text[-400:])
+
+        # the Console from the Desktop: from the Applications window and from the dock, typed into,
+        # ended by exit and by its closer, again and again (GemBSD's closer froze it once)
+        desk = '/tmp/desk.out'
+        start('%s /X %s +/T' % (GEM, DESKTOP), desk)
+        text = wait_for(desk, r'^DESKTOP: \d+ icons, the dock', secs=90)
+        time.sleep(2)
+        icons = dict((n, (int(x), int(y))) for n, x, y in re.findall(r'^DESKTOP: icon (.+) at (\d+),(\d+)$', text, re.M))
+        docks = re.findall(r'^DESKTOP: the dock at y (\d+):(.*)$', text, re.M)
+        dock = (int(dict(re.findall(r'(\w+) (\d+)', docks[-1][1])).get('Console', 0)), int(docks[-1][0])) if docks else None
+        con = None
+        if 'Applications' in icons:
+            dclick(*icons['Applications'])
+            text = wait_for(desk, r'^DESKTOP: window \d+ opened: /Applications', secs=20)
+            after = re.split(r'^DESKTOP: window \d+ opened: /Applications.*$', text, flags=re.M)[-1]
+            items = re.findall(r'^DESKTOP: window \d+ item (.+) at (\d+),(\d+)$', after, re.M)
+            con = next(((int(x), int(y)) for n, x, y in items if re.match('console', n, re.I)), None)
+        check("the Desktop: Console.gbx in Applications' window, the Console on the dock",
+              con is not None and dock is not None and dock[0] > 0, text[-300:])
+        closer = [None]
+
+        def round_(k, how, where, end):
+            if where is None:
+                check('round %d: nowhere to start the Console' % k, False)
+                return
+            time.sleep(1.5)                     # the screen settled after the window before (a person's pace)
+            if how == 'window':
+                dclick(*where)
+            else:
+                m.pointer(*where)
+                time.sleep(0.2)
+                m.pointer(*where, click='left')
+            up = False
+            for _ in range(30):
+                if consoles() == 1:
+                    up = True
+                    break
+                time.sleep(0.5)
+            if not closer[0]:
+                w = re.findall(r'^CONSOLE: window at (\d+),(\d+)', wait_for(desk, r'^CONSOLE: window at', secs=10), re.M)
+                closer[0] = (int(w[-1][0]) + 9, int(w[-1][1]) + 9) if w else None
+            time.sleep(1.5)
+            type_text('echo r%d > /tmp/r%d\r' % (k, k))
+            got = False
+            for _ in range(20):
+                if base0.ssh('test -f /tmp/r%d && echo y' % k, timeout=20)[1].strip() == 'y':
+                    got = True
+                    break
+                time.sleep(0.5)
+            if end == 'closer' and closer[0]:
+                m.pointer(*closer[0])
+                time.sleep(0.2)
+                m.pointer(*closer[0], click='left')
+            else:
+                type_text('exit\r')
+            gone = False
+            for _ in range(20):
+                if consoles() == 0:
+                    gone = True
+                    break
+                time.sleep(0.5)
+            if not gone:
+                for p in base0.ssh(PIDS % 'Console.prg', timeout=30)[1].split():
+                    base0.ssh('cat /proc/%s/wchan; echo; kill -9 %s' % (p, p), timeout=20)
+                time.sleep(2)
+            check("the Console from %s: started, typed into, ended by %s (round %d)" % (
+                "Applications' window" if how == 'window' else 'the dock', 'its closer' if end == 'closer' else 'exit', k),
+                up and got and gone, 'started %s, the keys %s, ended %s' % (up, 'reached bash' if got else 'lost', gone))
+
+        round_(1, 'dock', dock, 'exit')
+        round_(2, 'window', con, 'closer')
+        round_(3, 'window', con, 'exit')
+        round_(4, 'window', con, 'closer')
+        round_(5, 'dock', dock, 'closer')
+        base0.ssh('for p in $(%s); do kill $p; done' % (PIDS % 'Desktop.prg'), timeout=30)
+        wait_for(desk, r'^GEM: ended', secs=30)
+        base0.ssh('poweroff')
+        m.ended(60)
+    finally:
+        m.kill()
+    print('gem0g: %d of %d checks passed' % (sum(checks), len(checks)))
+    if not all(checks):
+        sys.exit(1)
+    print('gem0g: PASSED')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
