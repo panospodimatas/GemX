@@ -95,7 +95,7 @@ pre.tree .c { color: var(--muted); }
 }
 </style>
 <main>
-  <div class="eyebrow">Gem-X · plan · version 10 · X0w to X5 done · D1–D7, D10, D11, D15, D26, D27 decided · D5, D9 revised · D8 open · D12, D13, D28 proposed</div>
+  <div class="eyebrow">Gem-X · plan · version 11 · X0w to X6 done · D1–D7, D10, D11, D15, D26, D27 decided · D5, D9 revised · D8 open · D12, D13, D28 proposed</div>
   <h1>Gem-X: GemBSD on the Linux kernel</h1>
   <div class="meta">
     <span>Date <b>2026-11-14</b></span>
@@ -104,7 +104,9 @@ pre.tree .c { color: var(--muted); }
     <span>Status <b>X0w to X4 done (2026-11-14 and 15): a base system built on Windows alone boots under INIT and takes SSH logins by key (base0 33/33); the Windows objtool matches Linux's byte for byte (objtool0); the TOS layer runs in user space, ST mode and global memory work (tos0 23/23); the libraries -- pixman, FreeType, HarfBuzz, FriBidi, fontconfig, cairo, GLib, curl, SDL3 -- work on the machine, an HTTPS request verified (lib0 8/8). X5 done the same day: GEM runs on Linux -- the server on KMS
     and evdev, OpenTOS's G5 suite (117 checks), gemlib, the XBIOS screen, the Desktop, the Console, SDL 3 in
     GEM windows, sessiond's login form with several people and admind, sound mixed by dmix (gem0a-h, usr0,
-    snd0). X6, GTK 3 and NAppGUI, is next.</b></span>
+    snd0). X6 the same day: GTK 3 draws in GEM windows through a GDK backend of its own, its menus in GEM's
+    bar, its theme GEM's pair, one keyboard path and one language for GEM, GTK and NAppGUI; Geany, Notepad,
+    Midnight Commander and NetSurf run (gem0i-n, gtk0, nap0). X7, the GPU and video, is next.</b></span>
   </div>
 
   <div class="verdict">
@@ -369,7 +371,23 @@ hidden at the root:
     GTK gates gem0i-n to X6, atomic KMS to X7.</td><td>gem0a <b>10/10</b>, gem0b <b>11/11</b>, gem0c <b>6/6</b>,
     gem0d <b>12/12</b> (OpenTOS's G5 suite, 117 checks), gem0e <b>9/9</b>, gem0f <b>21/21</b>, gem0g <b>16/16</b>,
     gem0h <b>12/12</b>, usr0 <b>23/23</b>, snd0 <b>10/10</b>; base0, tos0, lib0 still pass</td><td><span class="pill size">L</span></td></tr>
-      <tr><td class="n">X6</td><td>GTK 3, NAppGUI, first apps</td><td><code>gdk/gemx</code>, the menu, clipboard, theme and slider bridges; NAppGUI; Geany, Notepad, mc, NetSurf; one language</td><td>gem0i–n (from X5), gtk0, nap0</td><td><span class="pill size">M</span></td></tr>
+      <tr><td class="n">X6</td><td>GTK 3, NAppGUI, first apps</td><td><b>Done 2026-11-15.</b> GTK 3.24.52 built by
+    meson with a real <code>gemx_backend</code> option (GemBSD's GDK backend and GTK bridges in <code>gem/gdk</code> and
+    <code>gem/gtk</code>, three small GTK patches): GtkWindows are GEM windows, their menu bars in GEM's, the clipboard
+    GEM's scrap folder, the main scrolled part on the window's sliders, the GTK theme the GEM theme's pair (TOS-X4,
+    Mac-OS-9) switched live. pango, gdk-pixbuf, ATK and libepoxy cross-built; GLib's build-time tools on Windows
+    (gdbus-codegen, glib-mkenums and glib-genmarshal as Python, glib-compile-resources and -schemas and msgfmt as
+    GemBSD's Python stand-ins) in meson's cross and native files. NAppGUI 1.6.3 (<code>tools/nappgui.py</code>, nrc
+    built for Windows) as <code>libnappgui.so.1</code> in <code>/System/GEM/lib</code>, its web view on NetSurf's engine;
+    Notepad (Scintilla), Geany 2.1, Midnight Commander 4.8.33 on S-Lang (in a Console window), NetSurf 3.11
+    (<code>tools/netsurf.py</code>). One language: GEM programs set their messages' locale (musl's gettext follows the
+    locale, not <code>LANG</code>), every program relabelled on AP_LANG; the slot keeps the catalogues of the 19
+    languages Gem-X speaks. Not carried over: Greek number and date formats (musl has no locale data for them;
+    messages translate, formats stay C's). Found: busybox's patch skipping a hunk whose counts are wrong (GTK's patch
+    is made by difflib), libtool's <code>.la</code> files sending a cross link to the build machine, names with a
+    space on the slot (the mke2fs spec takes <code>\040</code>).</td><td>gem0i <b>10/10</b>, gem0j <b>11/11</b>,
+    gem0k <b>12/12</b>, gem0l <b>20/20</b>, gem0m <b>19/19</b>, gem0n <b>15/15</b>, gtk0 <b>6/6</b>, nap0
+    <b>24/24</b>, gem0g with mc <b>21/21</b></td><td><span class="pill size">M</span></td></tr>
       <tr><td class="n">X7</td><td>GPU and video</td><td>atomic KMS (from X5) and its planes; Mesa (crocus, iris, radeonsi; ANV, RADV) with drivers in <code>/System/Drivers</code>, the gemx EGL platform and Vulkan surface, VA-API, FFmpeg; the GPU compositor if D28 is approved; the Mac mini</td><td>gl0, vid0, mac0</td><td><span class="pill size">L</span></td></tr>
       <tr><td class="n">X8</td><td>Admin and hardening</td><td>admind's last actions (it runs since X5), nftables, IPE policy, lockdown, Landlock sandbox, signed A/B updater, signed <code>.gbx</code> installer; the W^X decision</td><td>upd0, app0, app1, sec0</td><td><span class="pill size">L</span></td></tr>
       <tr><td class="n">X9</td><td>Network, media, printing</td><td>NETWORK.INF and Wi-Fi, mediad on uevents, PRINTD, VNCSRV, the Developer component (clang and musl SDK)</td><td>net0, usb0, prt0, vnc0, dev0</td><td><span class="pill size">M</span></td></tr>
