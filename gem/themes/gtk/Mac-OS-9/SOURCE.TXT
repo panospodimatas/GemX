@@ -1,0 +1,8 @@
+Mac-OS-9 GTK theme, B00merang Project (https://github.com/B00merang-Project/Mac-OS-9),
+commit ca8a5d2a3fb1976cf904133574a3d0022ac2cf71 (2023-06-21), GPL-3.0 (LICENSE.GPL).
+Its archive (github.com/B00merang-Project/Mac-OS-9/archive/<commit>.tar.gz), SHA512
+af55270f071c83498667ca701d79fdfc09dc9fd0891617998c2936e96e88eaa10fdd4b5f5d32282a167c3bcd078ab62dd9bb064d971d38f9e5535869dbe55d71.
+
+Kept unchanged, GemBSD's GTK half of the Platinum pair (D18, D19, N7i): index.theme and gtk-3.0
+alone (gtk-2.0, gtk-4.0 and gnome-shell left out); its symbolic links (the unfocused check and
+radio images) made copies of the files they name.

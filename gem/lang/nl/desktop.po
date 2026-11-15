@@ -1,0 +1,822 @@
+# OpenTOS (C9b5c) -- the desktop domain in Dutch: OpenTOS's strings and OpenTOS's, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Desktop"
+msgstr "Bureaublad"
+
+msgid "Console"
+msgstr "Console"
+
+msgid "Trash"
+msgstr "Prullenbak"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d item"
+msgstr[1] " %d items"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][Geen vensters meer: sluit|er eerst een.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Een map kan niet in zichzelf|worden geplaatst.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Daar staat al een item|met die naam.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][Het kon daar niet worden|verplaatst of gekopieerd.][ OK ]"
+
+msgid "Install %s?"
+msgstr "%s installeren?"
+
+msgid "Replace %s with this version?"
+msgstr "%s vervangen door deze versie?"
+
+msgid "Remove %s?"
+msgstr "%s verwijderen?"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Remove"
+msgstr "Verwijderen"
+
+msgid "Install"
+msgstr "Installeren"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Toepassingen worden op het|apparaat zelf geïnstalleerd|en verwijderd.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Een toepassing is een map:|een bestand wordt niet|geïnstalleerd.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][De map van een toepassing|bevat het programma, met|dezelfde naam als de map|(NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][Het kon niet worden|geïnstalleerd.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][%.30s verwijderen?|De instellingen en bestanden|in C:\\USER\\APPS\\ blijven,|tenzij u alles verwijdert.][Annuleren|Verwijderen|Alles]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][Het kon niet worden|verwijderd.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][De prullenbak is leeg.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Prullenbak legen?|Het %d item wordt|verwijderd.][Annuleren|Verwijderen]"
+msgstr[1] "[2][Prullenbak legen?|De %d items worden|verwijderd.][Annuleren|Verwijderen]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Een Atari ST GEM-programma|draait onder GEM68, dat in|een latere versie komt.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][Het programma kon niet|worden gestart.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][Het consolevenster kon niet|worden gestart.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Geen toepassing opent|dit document.][ OK ]"
+
+msgid "Appearance"
+msgstr "Weergave"
+
+msgid "Theme"
+msgstr "Thema"
+
+msgid "Light or dark"
+msgstr "Licht of donker"
+
+msgid "Light"
+msgstr "Licht"
+
+msgid "Dark"
+msgstr "Donker"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Default"
+msgstr "Standaard"
+
+msgid "Blue"
+msgstr "Blauw"
+
+msgid "Teal"
+msgstr "Blauwgroen"
+
+msgid "Green"
+msgstr "Groen"
+
+msgid "Yellow"
+msgstr "Geel"
+
+msgid "Orange"
+msgstr "Oranje"
+
+msgid "Red"
+msgstr "Rood"
+
+msgid "Pink"
+msgstr "Roze"
+
+msgid "Purple"
+msgstr "Paars"
+
+msgid "Slate"
+msgstr "Leisteen"
+
+msgid "Accent"
+msgstr "Accentkleur"
+
+msgid "Greek"
+msgstr "Grieks"
+
+msgid "Russian"
+msgstr "Russisch"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Turks"
+
+msgid "Number:"
+msgstr "Getal:"
+
+msgid "Money:"
+msgstr "Geld:"
+
+msgid "Date and time:"
+msgstr "Datum en tijd:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "Het adres via DHCP, bij het starten."
+
+msgid "Its details are shown in a later version."
+msgstr "Details volgen in een latere versie."
+
+msgid "32-bit colour"
+msgstr "32-bits kleur"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Zoals ASSIGN.SYS van GEM het aangeeft"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Nog niet beschikbaar: de geluidsserver komt in een latere versie."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Nog niet beschikbaar: afdrukken komt in een latere versie."
+
+msgid "Network"
+msgstr "Netwerk"
+
+msgid "Screen"
+msgstr "Scherm"
+
+msgid "Sound"
+msgstr "Geluid"
+
+msgid "Locale"
+msgstr "Regio en taal"
+
+msgid "Keyboard"
+msgstr "Toetsenbord"
+
+msgid "Printers"
+msgstr "Printers"
+
+msgid "Connection"
+msgstr "Verbinding"
+
+msgid "The machine's name"
+msgstr "De naam van het apparaat"
+
+msgid "Set"
+msgstr "Instellen"
+
+msgid "Now"
+msgstr "Nu"
+
+msgid "At GEM's next start"
+msgstr "Bij de volgende start van GEM"
+
+msgid "The firmware's framebuffer, OpenTOS's GEM screen."
+msgstr "De framebuffer van de firmware, het GEM-scherm van OpenTOS."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG stelt dit in als GEM opnieuw start."
+
+msgid "The sound server"
+msgstr "De geluidsserver"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "Het thema, licht of donker, en de accentkleur."
+
+msgid "Appearance…"
+msgstr "Weergave…"
+
+msgid "Language and region"
+msgstr "Taal en regio"
+
+msgid "Formats"
+msgstr "Formaten"
+
+msgid "The Atari ST programs' character set"
+msgstr "Tekenset van de Atari ST-programma's"
+
+msgid "Programs started from now on use these."
+msgstr "Programma's die vanaf nu starten, gebruiken deze."
+
+msgid "Keyboards"
+msgstr "Toetsenborden"
+
+msgid "Add…"
+msgstr "Toevoegen…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "De gekozen geldt meteen, voor elk programma."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Shift: het volgende toetsenbord."
+
+msgid "Try it:"
+msgstr "Probeer het:"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "File"
+msgstr "Bestand"
+
+msgid "View"
+msgstr "Beeld"
+
+msgid "Options"
+msgstr "Opties"
+
+msgid "Information…"
+msgstr "Informatie…"
+
+msgid "Open"
+msgstr "Openen"
+
+msgid "Info/Rename…"
+msgstr "Info/Hernoemen…"
+
+msgid "New Folder…"
+msgstr "Nieuwe map…"
+
+msgid "Close window"
+msgstr "Venster sluiten"
+
+msgid "Format…"
+msgstr "Formatteren…"
+
+msgid "To Output"
+msgstr "Naar uitvoer"
+
+msgid "Quit"
+msgstr "Afsluiten"
+
+msgid "Show contents"
+msgstr "Inhoud tonen"
+
+msgid "Empty trash"
+msgstr "Prullenbak legen"
+
+msgid "Show as Icons"
+msgstr "Als pictogrammen tonen"
+
+msgid "Show as Text"
+msgstr "Als tekst tonen"
+
+msgid "Sort by Name"
+msgstr "Sorteren op naam"
+
+msgid "Sort by Date"
+msgstr "Sorteren op datum"
+
+msgid "Sort by Size"
+msgstr "Sorteren op grootte"
+
+msgid "Sort by Type"
+msgstr "Sorteren op type"
+
+msgid "Settings…"
+msgstr "Instellingen…"
+
+msgid "Print queue…"
+msgstr "Afdrukwachtrij…"
+
+msgid "Enter Commands"
+msgstr "Opdrachten invoeren"
+
+msgid "[0][OpenTOS|the GEM Desktop||OpenTOS and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][OpenTOS|het GEM-bureaublad||OpenTOS en GEM, 64-bits,|voor de Raspberry Pi][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][Er is geen uitvoer om te tonen:|er is geen console open.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Bureaublad afsluiten?|Alle programma's worden|beëindigd.][Afsluiten|Annuleren]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Kies eerst een bestand of|een map.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][Een station en de prullenbak|hebben geen naam om te|wijzigen.][ OK ]"
+
+msgid "Type:"
+msgstr "Type:"
+
+msgid "Application"
+msgstr "Toepassing"
+
+msgid "Folder"
+msgstr "Map"
+
+msgid "Program"
+msgstr "Programma"
+
+msgid "In:"
+msgstr "In:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Bevat %d item"
+msgstr[1] "Bevat %d items"
+
+msgid "Size:"
+msgstr "Grootte:"
+
+msgid "bytes"
+msgstr "bytes"
+
+msgid "Changed:"
+msgstr "Gewijzigd:"
+
+msgid "Info/Rename"
+msgstr "Info/Hernoemen"
+
+msgid "Name:"
+msgstr "Naam:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][Dat is geen geldige|bestandsnaam.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][Het kon niet worden|hernoemd.][ OK ]"
+
+msgid "New Folder"
+msgstr "Nieuwe map"
+
+msgid "Name of the new folder:"
+msgstr "Naam van de nieuwe map:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][Dat is geen geldige|mapnaam.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][De map kon niet worden|aangemaakt.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "Desktop info…"
+
+msgid "Search…"
+msgstr "Zoeken…"
+
+msgid "New folder…"
+msgstr "Nieuwe map…"
+
+msgid "Close folder"
+msgstr "Sluit map"
+
+msgid "Close top window"
+msgstr "Sluit top venster"
+
+msgid "Cycle windows"
+msgstr "Roteer vensters"
+
+msgid "Select all items"
+msgstr "Selecteer alle items"
+
+msgid "Set file mask…"
+msgstr "Filter…"
+
+msgid "Delete…"
+msgstr "Verwijderen…"
+
+msgid "Shut down"
+msgstr "Afsluiten"
+
+msgid "Show as icons"
+msgstr "Weergeven als icoon"
+
+msgid "Show as text"
+msgstr "Weergeven als tekst"
+
+msgid "Sort by name"
+msgstr "Sorteren op naam"
+
+msgid "Sort by type"
+msgstr "Sorteren op type"
+
+msgid "Sort by size"
+msgstr "Sorteren op grootte"
+
+msgid "Sort by date"
+msgstr "Sorteren op datum"
+
+msgid "No sort"
+msgstr "Niet sorteren"
+
+msgid "Size to fit"
+msgstr "Maak passend"
+
+msgid "Set background…"
+msgstr "Stel achtergrond in…"
+
+msgid "Install icon…"
+msgstr "Installeer icoon…"
+
+msgid "Install application…"
+msgstr "Installeer applicatie…"
+
+msgid "Install devices"
+msgstr "Installeer apparaten"
+
+msgid "Remove desktop icon"
+msgstr "Verwijder desktop icoon"
+
+msgid "Set preferences…"
+msgstr "Stel voorkeuren in…"
+
+msgid "Desktop configuration…"
+msgstr "Desktop configuratie…"
+
+msgid "Change resolution…"
+msgstr "Wijzig resolutie…"
+
+msgid "Read .INF file…"
+msgstr "Lees .INF bestand…"
+
+msgid "Save desktop…"
+msgstr "Sla desktop op…"
+
+msgid "Confirm copies:"
+msgstr "Bevestig copies:"
+
+msgid "Confirm deletes:"
+msgstr "Bevestig verwijderen:"
+
+msgid "Confirm overwrites:"
+msgstr "Bevestig overschrijven:"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nee"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Naam van de bestanden (* en ? staan voor willekeurige tekens):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Geen bestand heet %.40s|in %.40s.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Open eerst het venster|van een map.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Getoonde bestanden (* en ? staan voor willekeurige tekens):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Afsluiten?|Alle programma's worden beëindigd|en de Pi start opnieuw.][Annuleren|Afsluiten]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][%d item kopiëren?][Annuleren|Kopiëren]"
+msgstr[1] "[2][%d items kopiëren?][Annuleren|Kopiëren]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][%d item in de prullenbak|leggen?][Annuleren|Verwijderen]"
+msgstr[1] "[2][%d items in de prullenbak|leggen?][Annuleren|Verwijderen]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s bestaat hier al.|Vervangen?][Overslaan|Vervangen]"
+
+msgid "Printer"
+msgstr "Printer"
+
+msgid "Icon:"
+msgstr "Icoon:"
+
+msgid "Window"
+msgstr "Venster"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Normal"
+msgstr "Normaal"
+
+msgid "Boot status:"
+msgstr "Boot status:"
+
+msgid "Default dir:"
+msgstr "Standaard dir:"
+
+msgid "Parameter:"
+msgstr "Parameter:"
+
+msgid "Full path"
+msgstr "Vol pad"
+
+msgid "File name"
+msgstr "Naam"
+
+msgid "Arguments: ___________"
+msgstr "Argumenten: ___________"
+
+msgid "Document type: ___"
+msgstr "Bestands type: ___"
+
+msgid "Install as: F__"
+msgstr "Installeren als: F__"
+
+msgid "Hard disk"
+msgstr "Harde schijf"
+
+msgid "Floppy disk"
+msgstr "Diskette"
+
+msgid "Removable disk"
+msgstr "Verwisselbare schijf"
+
+msgid "Document"
+msgstr "Document"
+
+msgid "RAM disk"
+msgstr "RAM-schijf"
+
+msgid "System"
+msgstr "Systeem"
+
+msgid "CD-ROM"
+msgstr "cd-rom"
+
+msgid "Icon label:"
+msgstr "Naam van het pictogram:"
+
+msgid "Files named:"
+msgstr "Bestanden met de naam:"
+
+msgid "Default viewer"
+msgstr "Standaardviewer"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][Afdrukken komt in een|latere versie.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Selecteer eerst een|programma.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Selecteer eerst een|pictogram.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Het bureaublad kon niet|worden bewaard.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][Het bestand kon niet|worden gelezen.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s bestaat niet|meer. Pictogram verwijderen?][Annuleren|Verwijderen]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (standaard)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Nog geen: zoek er een of typ hieronder het adres."
+
+msgid "The queue: %d jobs"
+msgstr "De wachtrij: %d taken"
+
+msgid "The queue: empty"
+msgstr "De wachtrij: leeg"
+
+msgid "Make default"
+msgstr "Als standaard"
+
+msgid "Test page"
+msgstr "Testpagina"
+
+msgid "Find…"
+msgstr "Zoeken…"
+
+msgid "Address:"
+msgstr "Adres:"
+
+msgid "Add"
+msgstr "Toevoegen"
+
+msgid "Nine printers already."
+msgstr "Al negen printers."
+
+msgid "Added %.40s: %.60s"
+msgstr "Toegevoegd %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "Een testpagina in de wachtrij voor %.60s."
+
+msgid "No printers answered on the network."
+msgstr "Geen printer heeft op het netwerk geantwoord."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Typ een adres: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Taak"
+
+msgid "State"
+msgstr "Status"
+
+msgid "Pages"
+msgstr "Pagina's"
+
+msgid "printing"
+msgstr "wordt afgedrukt"
+
+msgid "held"
+msgstr "vastgehouden"
+
+msgid "failed"
+msgstr "mislukt"
+
+msgid "queued"
+msgstr "in wachtrij"
+
+msgid "Nothing to print."
+msgstr "Niets af te drukken."
+
+msgid "More jobs wait after these."
+msgstr "Er wachten meer taken na deze."
+
+msgid "Cancel job"
+msgstr "Taak annuleren"
+
+msgid "Retry"
+msgstr "Opnieuw"
+
+msgid "Print queue"
+msgstr "Afdrukwachtrij"
+
+msgid "channels"
+msgstr "kanalen"
+
+msgid "of"
+msgstr "van"
+
+msgid "streams playing"
+msgstr "streams spelen"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Actief: SOUND.PRG mengt het geluid van de programma's."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Niet actief: het eerste programma dat geluid speelt start het."
+
+msgid "Output: the headphone jack."
+msgstr "Uitvoer: de koptelefoonaansluiting."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Uitvoer: geen (geen koptelefoonaansluiting hier)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Tonen"
+
+msgid "Edit"
+msgstr "Bewerken"
+
+msgid "Run"
+msgstr "Uitvoeren"
+
+msgid "Previous"
+msgstr "Vorige"
+
+msgid "Next"
+msgstr "Volgende"
+
+msgid "Page %d of %d"
+msgstr "Pagina %d van %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Een shellscript: tonen, bewerken of uitvoeren?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Een batchbestand: tonen, bewerken of uitvoeren?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s is niet geïnstalleerd:|het voert dit script uit.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad is niet|geïnstalleerd.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Een programma hoort in een eigen|map: C:\\APPS\\%.30s.|Als toepassing installeren?][Annuleren|Installeren]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s is al geïnstalleerd.|Vervangen?][Annuleren|Vervangen]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|is geïnstalleerd.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s is geen toepassing:|dat is een map NAME.gbx met|NAME.PRG, een map met het|programma, of een programma.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s is een toepassing.|Installeren in Toepassingen,|of openen waar het staat?][Annuleren|Openen|Installeren]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s kan niet de naam|van een toepassing zijn.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][%.30s kon niet in|C:\\APPS worden geïnstalleerd.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s is niet ondertekend:|niets zegt wie het maakte, of|dat het is zoals het gemaakt is.|Toch installeren?][Annuleren|Installeren]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s is ondertekend met een|sleutel die deze computer niet|vertrouwt. Toch installeren?][Annuleren|Installeren]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s past niet bij zijn|handtekening: het is na het|ondertekenen veranderd. Het is|niet geïnstalleerd.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"
+msgstr "[1][%.30s heeft een nieuwere|GemBSD nodig: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][OpenTOS ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][OpenTOS ver. π (%s),|revisie %s||Het GEM-bureaublad, 64 bit,|voor de Raspberry Pi 3][ OK |Credits]"
+
+msgid "Credits"
+msgstr "Credits"
+
+msgid "Keep in Dock"
+msgstr "Houd in Dock"
+
+msgid "Remove from Dock"
+msgstr "Verwijder uit Dock"
+
+msgid "Desktop colour"
+msgstr "Bureaubladkleur"
+
+msgid "Theme's default"
+msgstr "Standaard van het thema"
+
+msgid "Muted ST green"
+msgstr "Gedempt ST-groen"
+
+msgid "Slate blue"
+msgstr "Leiblauw"
+
+msgid "Steel grey"
+msgstr "Staalgrijs"
+
+msgid "Midnight navy"
+msgstr "Middernachtblauw"
+
+msgid "Classic ST green"
+msgstr "Klassiek ST-groen"
+
+msgid "Version %s, revision %s"
+msgstr "Versie %s, revisie %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "Het GEM-bureaublad, 64-bits, op NetBSD"
+
+msgid "Remote login (SSH)"
+msgstr "Inloggen op afstand (SSH)"
+
+msgid "On"
+msgstr "Aan"
+
+msgid "Off"
+msgstr "Uit"

@@ -1,0 +1,5 @@
+[Default Applications]
+x-scheme-handler/http=gembsd-web.desktop
+x-scheme-handler/https=gembsd-web.desktop
+text/html=gembsd-web.desktop
+application/xhtml+xml=gembsd-web.desktop

@@ -1,0 +1,161 @@
+# OpenTOS (C9b4c) -- the aes domain in Norwegian: OpenTOS's strings, translated for OpenTOS.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: no\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "This file was not found."
+msgstr "Finner ikke denne filen."
+
+msgid "This folder was not found."
+msgstr "Finner ikke denne mappen."
+
+msgid "Too many files are open."
+msgstr "For mange filer er|åpne."
+
+msgid "The file may not be|written or reached."
+msgstr "Filen kan ikke skrives|eller nås."
+
+msgid "There is not enough|memory for this."
+msgstr "Det er ikke nok minne|til dette."
+
+msgid "The environment is wrong."
+msgstr "Miljøet er feil."
+
+msgid "This is not a program|this system can run."
+msgstr "Dette er ikke et program|dette systemet kan kjøre."
+
+msgid "There is no such drive."
+msgstr "Det finnes ingen slik|stasjon."
+
+msgid "The current folder|cannot be removed."
+msgstr "Gjeldende mappe kan|ikke fjernes."
+
+msgid "There are no more files."
+msgstr "Det er ingen flere filer."
+
+msgid "An error happened|in GEMDOS."
+msgstr "Det oppstod en feil|i GEMDOS."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(GEMDOS-feil %d)][Avbryt]"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Directory:"
+msgstr "Mappe:"
+
+msgid "Selection:"
+msgstr "Utvalg:"
+
+msgid "Select a file"
+msgstr "Velg en fil"
+
+msgid "Font"
+msgstr "Skrift"
+
+msgid "Set"
+msgstr "Bruk"
+
+msgid "Fonts"
+msgstr "Skrifter"
+
+msgid "Printer:"
+msgstr "Skriver:"
+
+msgid "File:"
+msgstr "Fil:"
+
+msgid "Choose..."
+msgstr "Velg..."
+
+msgid "Pages:"
+msgstr "Sider:"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "From"
+msgstr "Fra"
+
+msgid "to"
+msgstr "til"
+
+msgid "Copies:"
+msgstr "Kopier:"
+
+msgid "Paper:"
+msgstr "Papir:"
+
+msgid "Orientation:"
+msgstr "Retning:"
+
+msgid "Portrait"
+msgstr "Stående"
+
+msgid "Landscape"
+msgstr "Liggende"
+
+msgid "Colour:"
+msgstr "Farge:"
+
+msgid "Colour"
+msgstr "Farge"
+
+msgid "Grey"
+msgstr "Gråtoner"
+
+msgid "Quality:"
+msgstr "Kvalitet:"
+
+msgid "Sides:"
+msgstr "Tosidig:"
+
+msgid "One side"
+msgstr "Én side"
+
+msgid "Both, long edge"
+msgstr "Begge, langside"
+
+msgid "Both, short edge"
+msgstr "Begge, kortside"
+
+msgid "Print"
+msgstr "Skriv ut"
+
+msgid "Page setup"
+msgstr "Utskriftsformat"
+
+msgid "PDF file"
+msgstr "PDF-fil"
+
+msgid "No printer"
+msgstr "Ingen skriver"
+
+msgid "Print to a PDF file"
+msgstr "Skriv ut til en PDF-fil"
+
+msgid "Calculator"
+msgstr "Kalkulator"
+
+msgid " Calculator "
+msgstr " Kalkulator "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "Om %s..."
+
+msgid "Console"
+msgstr "Konsoll"
+
+msgid "File"
+msgstr "Fil"
+
+msgid "Exit"
+msgstr "Avslutt"

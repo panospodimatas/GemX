@@ -1,0 +1,822 @@
+# OpenTOS (C9b5c) -- the desktop domain in Finnish: OpenTOS's strings and OpenTOS's, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fi\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Desktop"
+msgstr "Työpöytä"
+
+msgid "Console"
+msgstr "Konsoli"
+
+msgid "Trash"
+msgstr "Roskakori"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d kohde"
+msgstr[1] " %d kohdetta"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][Ikkunoita ei ole enempää:|sulje ensin jokin.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Kansiota ei voi siirtää|itsensä sisään.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Siellä on jo samanniminen|kohde.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][Sitä ei voitu siirtää tai|kopioida sinne.][ OK ]"
+
+msgid "Install %s?"
+msgstr "Asennetaanko %s?"
+
+msgid "Replace %s with this version?"
+msgstr "Korvataanko %s tällä versiolla?"
+
+msgid "Remove %s?"
+msgstr "Poistetaanko %s?"
+
+msgid "Cancel"
+msgstr "Peru"
+
+msgid "Remove"
+msgstr "Poista"
+
+msgid "Install"
+msgstr "Asenna"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Sovellukset asennetaan ja|poistetaan itse laitteella.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Sovellus on kansio:|tiedostoa ei asenneta.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][Sovelluksen kansiossa on sen|ohjelma, jolla on kansion|nimi (NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][Asennus ei onnistunut.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][Poistetaanko %.30s?|Sen asetukset ja tiedostot|kansiossa C:\\USER\\APPS\\|säilyvät, ellet poista|kaikkea.][Peru|Poista|Poista kaikki]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][Poisto ei onnistunut.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][Roskakori on tyhjä.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Tyhjennetäänkö roskakori?|Sen %d kohde poistetaan.][Peru|Poista]"
+msgstr[1] "[2][Tyhjennetäänkö roskakori?|Sen %d kohdetta poistetaan.][Peru|Poista]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Atari ST:n GEM-ohjelma toimii|GEM68:ssa, joka tulee|myöhemmässä versiossa.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][Ohjelmaa ei voitu|käynnistää.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][Konsoli-ikkunaa ei voitu|käynnistää.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Mikään sovellus ei avaa|tätä asiakirjaa.][ OK ]"
+
+msgid "Appearance"
+msgstr "Ulkoasu"
+
+msgid "Theme"
+msgstr "Teema"
+
+msgid "Light or dark"
+msgstr "Vaalea tai tumma"
+
+msgid "Light"
+msgstr "Vaalea"
+
+msgid "Dark"
+msgstr "Tumma"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Default"
+msgstr "Oletus"
+
+msgid "Blue"
+msgstr "Sininen"
+
+msgid "Teal"
+msgstr "Sinivihreä"
+
+msgid "Green"
+msgstr "Vihreä"
+
+msgid "Yellow"
+msgstr "Keltainen"
+
+msgid "Orange"
+msgstr "Oranssi"
+
+msgid "Red"
+msgstr "Punainen"
+
+msgid "Pink"
+msgstr "Vaaleanpunainen"
+
+msgid "Purple"
+msgstr "Violetti"
+
+msgid "Slate"
+msgstr "Siniharmaa"
+
+msgid "Accent"
+msgstr "Korostusväri"
+
+msgid "Greek"
+msgstr "Kreikka"
+
+msgid "Russian"
+msgstr "Venäjä"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Turkki"
+
+msgid "Number:"
+msgstr "Luku:"
+
+msgid "Money:"
+msgstr "Raha:"
+
+msgid "Date and time:"
+msgstr "Päivämäärä ja aika:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "Osoite haetaan DHCP:llä käynnistettäessä."
+
+msgid "Its details are shown in a later version."
+msgstr "Tiedot näytetään myöhemmässä versiossa."
+
+msgid "32-bit colour"
+msgstr "32-bittinen väri"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Kuten GEMin ASSIGN.SYS määrää"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Ei vielä käytössä: äänipalvelin tulee myöhemmässä versiossa."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Ei vielä käytössä: tulostus tulee myöhemmässä versiossa."
+
+msgid "Network"
+msgstr "Verkko"
+
+msgid "Screen"
+msgstr "Näyttö"
+
+msgid "Sound"
+msgstr "Ääni"
+
+msgid "Locale"
+msgstr "Alue ja kieli"
+
+msgid "Keyboard"
+msgstr "Näppäimistö"
+
+msgid "Printers"
+msgstr "Tulostimet"
+
+msgid "Connection"
+msgstr "Yhteys"
+
+msgid "The machine's name"
+msgstr "Laitteen nimi"
+
+msgid "Set"
+msgstr "Aseta"
+
+msgid "Now"
+msgstr "Nyt"
+
+msgid "At GEM's next start"
+msgstr "GEMin seuraavassa käynnistyksessä"
+
+msgid "The firmware's framebuffer, OpenTOS's GEM screen."
+msgstr "Laiteohjelmiston kehyspuskuri, OpenTOS:n GEM-näyttö."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG asettaa sen, kun GEM käynnistyy uudelleen."
+
+msgid "The sound server"
+msgstr "Äänipalvelin"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "Teema, vaalea tai tumma, ja korostusväri."
+
+msgid "Appearance…"
+msgstr "Ulkoasu…"
+
+msgid "Language and region"
+msgstr "Kieli ja alue"
+
+msgid "Formats"
+msgstr "Muodot"
+
+msgid "The Atari ST programs' character set"
+msgstr "Atari ST -ohjelmien merkistö"
+
+msgid "Programs started from now on use these."
+msgstr "Tästä lähtien käynnistetyt ohjelmat käyttävät näitä."
+
+msgid "Keyboards"
+msgstr "Näppäimistöt"
+
+msgid "Add…"
+msgstr "Lisää…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "Valittu on heti käytössä kaikissa ohjelmissa."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Vaihto: seuraava näppäimistö."
+
+msgid "Try it:"
+msgstr "Kokeile:"
+
+msgid "Close"
+msgstr "Sulje"
+
+msgid "Settings"
+msgstr "Asetukset"
+
+msgid "File"
+msgstr "Tiedosto"
+
+msgid "View"
+msgstr "Näytä"
+
+msgid "Options"
+msgstr "Valinnat"
+
+msgid "Information…"
+msgstr "Tietoja…"
+
+msgid "Open"
+msgstr "Avaa"
+
+msgid "Info/Rename…"
+msgstr "Tiedot/nimeä uudelleen…"
+
+msgid "New Folder…"
+msgstr "Uusi kansio…"
+
+msgid "Close window"
+msgstr "Sulje ikkuna"
+
+msgid "Format…"
+msgstr "Alusta…"
+
+msgid "To Output"
+msgstr "Siirry tulosteeseen"
+
+msgid "Quit"
+msgstr "Lopeta"
+
+msgid "Show contents"
+msgstr "Näytä sisältö"
+
+msgid "Empty trash"
+msgstr "Tyhjennä roskakori"
+
+msgid "Show as Icons"
+msgstr "Näytä kuvakkeina"
+
+msgid "Show as Text"
+msgstr "Näytä tekstinä"
+
+msgid "Sort by Name"
+msgstr "Lajittele nimen mukaan"
+
+msgid "Sort by Date"
+msgstr "Lajittele päivämäärän mukaan"
+
+msgid "Sort by Size"
+msgstr "Lajittele koon mukaan"
+
+msgid "Sort by Type"
+msgstr "Lajittele tyypin mukaan"
+
+msgid "Settings…"
+msgstr "Asetukset…"
+
+msgid "Print queue…"
+msgstr "Tulostusjono…"
+
+msgid "Enter Commands"
+msgstr "Syötä komentoja"
+
+msgid "[0][OpenTOS|the GEM Desktop||OpenTOS and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][OpenTOS|GEM-työpöytä||OpenTOS ja GEM, 64-bittinen,|Raspberry Pi -tietokoneelle][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][Ei näytettävää tulostetta:|konsolia ei ole auki.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Lopetetaanko Työpöytä?|Kaikki ohjelmat lopetetaan.][Lopeta|Peru]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Valitse ensin tiedosto|tai kansio.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][Asemalla ja roskakorilla ei|ole muutettavaa nimeä.][ OK ]"
+
+msgid "Type:"
+msgstr "Tyyppi:"
+
+msgid "Application"
+msgstr "Sovellus"
+
+msgid "Folder"
+msgstr "Kansio"
+
+msgid "Program"
+msgstr "Ohjelma"
+
+msgid "In:"
+msgstr "Sijainti:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Sisältää %d kohteen"
+msgstr[1] "Sisältää %d kohdetta"
+
+msgid "Size:"
+msgstr "Koko:"
+
+msgid "bytes"
+msgstr "tavua"
+
+msgid "Changed:"
+msgstr "Muutettu:"
+
+msgid "Info/Rename"
+msgstr "Tiedot/nimeä uudelleen"
+
+msgid "Name:"
+msgstr "Nimi:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][Tiedostolla ei voi olla|tällaista nimeä.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][Nimen muuttaminen ei|onnistunut.][ OK ]"
+
+msgid "New Folder"
+msgstr "Uusi kansio"
+
+msgid "Name of the new folder:"
+msgstr "Uuden kansion nimi:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][Kansiolla ei voi olla|tällaista nimeä.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][Kansiota ei voitu luoda.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "Ohjelmasta…"
+
+msgid "Search…"
+msgstr "Hae…"
+
+msgid "New folder…"
+msgstr "Uusi kansio…"
+
+msgid "Close folder"
+msgstr "Sulje kansio"
+
+msgid "Close top window"
+msgstr "Sulje ylin ikkuna"
+
+msgid "Cycle windows"
+msgstr "Vaihda ikkunaa"
+
+msgid "Select all items"
+msgstr "Valitse kaikki"
+
+msgid "Set file mask…"
+msgstr "Aseta tiedostomaski…"
+
+msgid "Delete…"
+msgstr "Poista…"
+
+msgid "Shut down"
+msgstr "Pysäytä systeemi"
+
+msgid "Show as icons"
+msgstr "Ikoneina"
+
+msgid "Show as text"
+msgstr "Tekstinä"
+
+msgid "Sort by name"
+msgstr "Nimi"
+
+msgid "Sort by type"
+msgstr "Tyyppi"
+
+msgid "Sort by size"
+msgstr "Koko"
+
+msgid "Sort by date"
+msgstr "Päiväys"
+
+msgid "No sort"
+msgstr "Järjestämätön"
+
+msgid "Size to fit"
+msgstr "Koko sopivaksi"
+
+msgid "Set background…"
+msgstr "Aseta tausta…"
+
+msgid "Install icon…"
+msgstr "Asenna ikoni…"
+
+msgid "Install application…"
+msgstr "Asenna sovellus…"
+
+msgid "Install devices"
+msgstr "Asenna laitteet"
+
+msgid "Remove desktop icon"
+msgstr "Poista ikoni"
+
+msgid "Set preferences…"
+msgstr "Määritä asetukset…"
+
+msgid "Desktop configuration…"
+msgstr "Työpöytäasetukset…"
+
+msgid "Change resolution…"
+msgstr "Vaihda tarkkuutta…"
+
+msgid "Read .INF file…"
+msgstr "Lue .INF tiedosto…"
+
+msgid "Save desktop…"
+msgstr "Tallenna työpöytä…"
+
+msgid "Confirm copies:"
+msgstr "Vahvista kopiointi:"
+
+msgid "Confirm deletes:"
+msgstr "Vahvista poistot:"
+
+msgid "Confirm overwrites:"
+msgstr "Vahvista ylikirjoitus:"
+
+msgid "Yes"
+msgstr "Kyllä"
+
+msgid "No"
+msgstr "Ei"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Tiedostojen nimi (* ja ? tarkoittavat mitä tahansa):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Mikään tiedosto ei ole|%.40s kansiossa %.40s.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Avaa ensin kansion|ikkuna.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Näytettävät tiedostot (* ja ? tarkoittavat mitä tahansa):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Sammutetaanko?|Kaikki ohjelmat lopetetaan|ja Pi käynnistyy uudelleen.][Peru|Sammuta]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][Kopioidaanko %d kohde?][Peru|Kopioi]"
+msgstr[1] "[2][Kopioidaanko %d kohdetta?][Peru|Kopioi]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][Siirretäänkö %d kohde|roskakoriin?][Peru|Poista]"
+msgstr[1] "[2][Siirretäänkö %d kohdetta|roskakoriin?][Peru|Poista]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s on jo täällä.|Korvataanko se?][Ohita|Korvaa]"
+
+msgid "Printer"
+msgstr "Tulostin"
+
+msgid "Icon:"
+msgstr "Ikoni:"
+
+msgid "Window"
+msgstr "Ikkuna"
+
+msgid "Auto"
+msgstr "Bootissa"
+
+msgid "Normal"
+msgstr "Käyttäjä"
+
+msgid "Boot status:"
+msgstr "Käynnistys:"
+
+msgid "Default dir:"
+msgstr "Oletuskansio:"
+
+msgid "Parameter:"
+msgstr "Syöte:"
+
+msgid "Full path"
+msgstr "Koko polku"
+
+msgid "File name"
+msgstr "Vain nimi"
+
+msgid "Arguments: ___________"
+msgstr "Argumentit: ___________"
+
+msgid "Document type: ___"
+msgstr "Tiedostotyyppi: ___"
+
+msgid "Install as: F__"
+msgstr "Asenna: F__"
+
+msgid "Hard disk"
+msgstr "Kiintolevy"
+
+msgid "Floppy disk"
+msgstr "Levyke"
+
+msgid "Removable disk"
+msgstr "Siirrettävä levy"
+
+msgid "Document"
+msgstr "Asiakirja"
+
+msgid "RAM disk"
+msgstr "RAM-levy"
+
+msgid "System"
+msgstr "Järjestelmä"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Kuvakkeen nimi:"
+
+msgid "Files named:"
+msgstr "Tiedostot nimeltä:"
+
+msgid "Default viewer"
+msgstr "Oletuskatselin"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][Tulostus tulee|myöhemmässä versiossa.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Valitse ensin ohjelma.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Valitse ensin kuvake.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Työpöytää ei voitu|tallentaa.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][Tiedostoa ei voitu lukea.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s ei ole enää|olemassa. Poistetaanko kuvake?][Peru|Poista]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (oletus)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Ei vielä yhtään: etsi tulostin tai kirjoita sen osoite alle."
+
+msgid "The queue: %d jobs"
+msgstr "Jono: %d työtä"
+
+msgid "The queue: empty"
+msgstr "Jono: tyhjä"
+
+msgid "Make default"
+msgstr "Tee oletukseksi"
+
+msgid "Test page"
+msgstr "Testisivu"
+
+msgid "Find…"
+msgstr "Etsi…"
+
+msgid "Address:"
+msgstr "Osoite:"
+
+msgid "Add"
+msgstr "Lisää"
+
+msgid "Nine printers already."
+msgstr "Jo yhdeksän tulostinta."
+
+msgid "Added %.40s: %.60s"
+msgstr "Lisätty %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "Testisivu jonossa tulostimelle %.60s."
+
+msgid "No printers answered on the network."
+msgstr "Mikään tulostin ei vastannut verkossa."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Kirjoita osoite: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Työ"
+
+msgid "State"
+msgstr "Tila"
+
+msgid "Pages"
+msgstr "Sivuja"
+
+msgid "printing"
+msgstr "tulostuu"
+
+msgid "held"
+msgstr "pidossa"
+
+msgid "failed"
+msgstr "epäonnistui"
+
+msgid "queued"
+msgstr "jonossa"
+
+msgid "Nothing to print."
+msgstr "Ei tulostettavaa."
+
+msgid "More jobs wait after these."
+msgstr "Lisää töitä odottaa näiden jälkeen."
+
+msgid "Cancel job"
+msgstr "Peru työ"
+
+msgid "Retry"
+msgstr "Yritä uudelleen"
+
+msgid "Print queue"
+msgstr "Tulostusjono"
+
+msgid "channels"
+msgstr "kanavaa"
+
+msgid "of"
+msgstr "/"
+
+msgid "streams playing"
+msgstr "virtaa soi"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Käynnissä: SOUND.PRG miksaa ohjelmien äänet."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Ei käynnissä: ensimmäinen ääntä soittava ohjelma käynnistää sen."
+
+msgid "Output: the headphone jack."
+msgstr "Lähtö: kuulokeliitäntä."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Lähtö: ei mitään (ei kuulokeliitäntää täällä)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Näytä"
+
+msgid "Edit"
+msgstr "Muokkaa"
+
+msgid "Run"
+msgstr "Suorita"
+
+msgid "Previous"
+msgstr "Edellinen"
+
+msgid "Next"
+msgstr "Seuraava"
+
+msgid "Page %d of %d"
+msgstr "Sivu %d / %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Komentotulkin skripti: näytä, muokkaa vai suorita?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Komentojonotiedosto: näytä, muokkaa vai suorita?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s ei ole asennettu:|se suorittaa tämän skriptin.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad ei ole|asennettu.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Ohjelma kuuluu omaan|kansioonsa: C:\\APPS\\%.30s.|Asennetaanko se sovelluksena?][Peru|Asenna]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s on jo asennettu.|Korvataanko se?][Peru|Korvaa]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|on asennettu.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s ei ole sovellus:|sovellus on kansio NAME.gbx,|jossa on NAME.PRG, sen sisältävä|kansio tai ohjelma.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s on sovellus.|Asennetaanko se Sovelluksiin,|vai avataanko se paikallaan?][Peru|Avaa|Asenna]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s ei voi olla|sovelluksen nimi.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][Kohdetta %.30s ei voitu|asentaa kansioon C:\\APPS.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s ei ole allekirjoitettu:|mikään ei kerro, kuka sen teki,|eikä että se on tekijänsä tekemä.|Asennetaanko silti?][Peru|Asenna]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s on allekirjoitettu|avaimella, johon tämä tietokone|ei luota. Asennetaanko silti?][Peru|Asenna]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s ei vastaa|allekirjoitustaan: sitä on muutettu|allekirjoituksen jälkeen. Sitä|ei asennettu.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"
+msgstr "[1][%.30s tarvitsee uudemman|GemBSD:n: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][OpenTOS ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][OpenTOS ver. π (%s),|versio %s||GEM-työpöytä, 64-bittinen,|Raspberry Pi 3:lle][ OK |Kiitokset]"
+
+msgid "Credits"
+msgstr "Kiitokset"
+
+msgid "Keep in Dock"
+msgstr "Pidä Dockissa"
+
+msgid "Remove from Dock"
+msgstr "Poista Dockista"
+
+msgid "Desktop colour"
+msgstr "Työpöydän väri"
+
+msgid "Theme's default"
+msgstr "Teeman oletus"
+
+msgid "Muted ST green"
+msgstr "Hillitty ST-vihreä"
+
+msgid "Slate blue"
+msgstr "Liuskeensininen"
+
+msgid "Steel grey"
+msgstr "Teräksenharmaa"
+
+msgid "Midnight navy"
+msgstr "Keskiyönsininen"
+
+msgid "Classic ST green"
+msgstr "Klassinen ST-vihreä"
+
+msgid "Version %s, revision %s"
+msgstr "Versio %s, revisio %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "GEM-työpöytä, 64-bittinen, NetBSD:llä"
+
+msgid "Remote login (SSH)"
+msgstr "Etäkirjautuminen (SSH)"
+
+msgid "On"
+msgstr "Päällä"
+
+msgid "Off"
+msgstr "Pois"

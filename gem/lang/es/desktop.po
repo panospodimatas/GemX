@@ -1,0 +1,822 @@
+# OpenTOS (C9b5c) -- the desktop domain in Spanish: OpenTOS's strings and OpenTOS's, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Desktop"
+msgstr "Escritorio"
+
+msgid "Console"
+msgstr "Consola"
+
+msgid "Trash"
+msgstr "Papelera"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d elemento"
+msgstr[1] " %d elementos"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][No hay más ventanas:|cierre una primero.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Una carpeta no se puede|meter dentro de sí misma.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Ya hay allí un elemento|con ese nombre.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][No se pudo mover|ni copiar allí.][ OK ]"
+
+msgid "Install %s?"
+msgstr "¿Instalar %s?"
+
+msgid "Replace %s with this version?"
+msgstr "¿Sustituir %s por esta versión?"
+
+msgid "Remove %s?"
+msgstr "¿Eliminar %s?"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Remove"
+msgstr "Eliminar"
+
+msgid "Install"
+msgstr "Instalar"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Las aplicaciones se instalan|y se eliminan en el propio|equipo.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Una aplicación es una carpeta:|un archivo no se instala.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][La carpeta de una aplicación|contiene su programa, con el|mismo nombre que la carpeta|(NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][No se pudo instalar.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][¿Eliminar %.30s?|Su configuración y archivos en|C:\\USER\\APPS\\ se conservan,|salvo que lo elimine todo.][Cancelar|Eliminar|Eliminar todo]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][No se pudo eliminar.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][La papelera está vacía.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][¿Vaciar la papelera?|Se eliminará %d elemento.][Cancelar|Eliminar]"
+msgstr[1] "[2][¿Vaciar la papelera?|Se eliminarán %d elementos.][Cancelar|Eliminar]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Un programa GEM de Atari ST|se ejecuta en GEM68, que|llegará en una versión|posterior.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][No se pudo iniciar|el programa.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][No se pudo iniciar la|ventana de consola.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Ninguna aplicación abre|este documento.][ OK ]"
+
+msgid "Appearance"
+msgstr "Apariencia"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Light or dark"
+msgstr "Claro u oscuro"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Dark"
+msgstr "Oscuro"
+
+msgid "OK"
+msgstr "Aceptar"
+
+msgid "Default"
+msgstr "Predeterminado"
+
+msgid "Blue"
+msgstr "Azul"
+
+msgid "Teal"
+msgstr "Verde azulado"
+
+msgid "Green"
+msgstr "Verde"
+
+msgid "Yellow"
+msgstr "Amarillo"
+
+msgid "Orange"
+msgstr "Naranja"
+
+msgid "Red"
+msgstr "Rojo"
+
+msgid "Pink"
+msgstr "Rosa"
+
+msgid "Purple"
+msgstr "Morado"
+
+msgid "Slate"
+msgstr "Pizarra"
+
+msgid "Accent"
+msgstr "Color de énfasis"
+
+msgid "Greek"
+msgstr "Griego"
+
+msgid "Russian"
+msgstr "Ruso"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Turco"
+
+msgid "Number:"
+msgstr "Número:"
+
+msgid "Money:"
+msgstr "Dinero:"
+
+msgid "Date and time:"
+msgstr "Fecha y hora:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "Su dirección por DHCP, al iniciarse."
+
+msgid "Its details are shown in a later version."
+msgstr "Sus detalles se mostrarán en una versión posterior."
+
+msgid "32-bit colour"
+msgstr "Color de 32 bits"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Según el ASSIGN.SYS de GEM"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Aún no disponible: el servidor de sonido llegará en una versión posterior."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Aún no disponible: la impresión llegará en una versión posterior."
+
+msgid "Network"
+msgstr "Red"
+
+msgid "Screen"
+msgstr "Pantalla"
+
+msgid "Sound"
+msgstr "Sonido"
+
+msgid "Locale"
+msgstr "Región e idioma"
+
+msgid "Keyboard"
+msgstr "Teclado"
+
+msgid "Printers"
+msgstr "Impresoras"
+
+msgid "Connection"
+msgstr "Conexión"
+
+msgid "The machine's name"
+msgstr "El nombre del equipo"
+
+msgid "Set"
+msgstr "Fijar"
+
+msgid "Now"
+msgstr "Ahora"
+
+msgid "At GEM's next start"
+msgstr "En el próximo inicio de GEM"
+
+msgid "The firmware's framebuffer, OpenTOS's GEM screen."
+msgstr "El framebuffer del firmware, la pantalla GEM de OpenTOS."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG lo aplica cuando GEM vuelva a iniciarse."
+
+msgid "The sound server"
+msgstr "El servidor de sonido"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "El tema, claro u oscuro, y el color de énfasis."
+
+msgid "Appearance…"
+msgstr "Apariencia…"
+
+msgid "Language and region"
+msgstr "Idioma y región"
+
+msgid "Formats"
+msgstr "Formatos"
+
+msgid "The Atari ST programs' character set"
+msgstr "Juego de caracteres de los programas de Atari ST"
+
+msgid "Programs started from now on use these."
+msgstr "Los programas que se inicien a partir de ahora los usarán."
+
+msgid "Keyboards"
+msgstr "Teclados"
+
+msgid "Add…"
+msgstr "Añadir…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "El elegido se aplica en el acto, a todos los programas."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Mayús: el teclado siguiente."
+
+msgid "Try it:"
+msgstr "Pruébelo:"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Settings"
+msgstr "Configuración"
+
+msgid "File"
+msgstr "Archivo"
+
+msgid "View"
+msgstr "Ver"
+
+msgid "Options"
+msgstr "Opciones"
+
+msgid "Information…"
+msgstr "Información…"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Info/Rename…"
+msgstr "Info/Cambiar nombre…"
+
+msgid "New Folder…"
+msgstr "Nueva carpeta…"
+
+msgid "Close window"
+msgstr "Cerrar ventana"
+
+msgid "Format…"
+msgstr "Formatear…"
+
+msgid "To Output"
+msgstr "Ir a la salida"
+
+msgid "Quit"
+msgstr "Salir"
+
+msgid "Show contents"
+msgstr "Mostrar contenido"
+
+msgid "Empty trash"
+msgstr "Vaciar papelera"
+
+msgid "Show as Icons"
+msgstr "Mostrar como iconos"
+
+msgid "Show as Text"
+msgstr "Mostrar como texto"
+
+msgid "Sort by Name"
+msgstr "Ordenar por nombre"
+
+msgid "Sort by Date"
+msgstr "Ordenar por fecha"
+
+msgid "Sort by Size"
+msgstr "Ordenar por tamaño"
+
+msgid "Sort by Type"
+msgstr "Ordenar por tipo"
+
+msgid "Settings…"
+msgstr "Configuración…"
+
+msgid "Print queue…"
+msgstr "Cola de impresión…"
+
+msgid "Enter Commands"
+msgstr "Introducir comandos"
+
+msgid "[0][OpenTOS|the GEM Desktop||OpenTOS and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][OpenTOS|el Escritorio GEM||OpenTOS y GEM, 64 bits,|para la Raspberry Pi][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][No hay salida que mostrar:|no hay ninguna consola abierta.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][¿Salir del Escritorio?|Se cerrarán todos|los programas.][Salir|Cancelar]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Seleccione primero un|archivo o una carpeta.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][Las unidades y la papelera|no tienen un nombre que|cambiar.][ OK ]"
+
+msgid "Type:"
+msgstr "Tipo:"
+
+msgid "Application"
+msgstr "Aplicación"
+
+msgid "Folder"
+msgstr "Carpeta"
+
+msgid "Program"
+msgstr "Programa"
+
+msgid "In:"
+msgstr "En:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Contiene %d elemento"
+msgstr[1] "Contiene %d elementos"
+
+msgid "Size:"
+msgstr "Tamaño:"
+
+msgid "bytes"
+msgstr "bytes"
+
+msgid "Changed:"
+msgstr "Modificado:"
+
+msgid "Info/Rename"
+msgstr "Info/Cambiar nombre"
+
+msgid "Name:"
+msgstr "Nombre:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][Ese no es un nombre válido|para un archivo.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][No se pudo cambiar el nombre.][ OK ]"
+
+msgid "New Folder"
+msgstr "Nueva carpeta"
+
+msgid "Name of the new folder:"
+msgstr "Nombre de la nueva carpeta:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][Ese no es un nombre válido|para una carpeta.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][No se pudo crear la carpeta.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "Información del escritorio…"
+
+msgid "Search…"
+msgstr "Buscar…"
+
+msgid "New folder…"
+msgstr "Nueva carpeta…"
+
+msgid "Close folder"
+msgstr "Cerrar carpeta"
+
+msgid "Close top window"
+msgstr "Cerrar ventana principal"
+
+msgid "Cycle windows"
+msgstr "Circulación entre ventanas"
+
+msgid "Select all items"
+msgstr "Seleccionar todo"
+
+msgid "Set file mask…"
+msgstr "Fijar máscara archivo…"
+
+msgid "Delete…"
+msgstr "Borrar…"
+
+msgid "Shut down"
+msgstr "Cerrar sistema"
+
+msgid "Show as icons"
+msgstr "Mostrar como iconos"
+
+msgid "Show as text"
+msgstr "Mostrar como texto"
+
+msgid "Sort by name"
+msgstr "Ordenar por nombre"
+
+msgid "Sort by type"
+msgstr "Ordenar por tipo"
+
+msgid "Sort by size"
+msgstr "Ordenar por tamaño"
+
+msgid "Sort by date"
+msgstr "Ordenar por fecha"
+
+msgid "No sort"
+msgstr "Sin orden"
+
+msgid "Size to fit"
+msgstr "Ampliar al màximo"
+
+msgid "Set background…"
+msgstr "Fijar fondo…"
+
+msgid "Install icon…"
+msgstr "Instalar icono…"
+
+msgid "Install application…"
+msgstr "Instalar aplicación…"
+
+msgid "Install devices"
+msgstr "Instalar unidades"
+
+msgid "Remove desktop icon"
+msgstr "Eliminar icono del escritorio"
+
+msgid "Set preferences…"
+msgstr "Establecer preferencias…"
+
+msgid "Desktop configuration…"
+msgstr "Configuración de escritorio…"
+
+msgid "Change resolution…"
+msgstr "Cambiar resolución…"
+
+msgid "Read .INF file…"
+msgstr "Leer fichero .INF…"
+
+msgid "Save desktop…"
+msgstr "Grabar escritorio…"
+
+msgid "Confirm copies:"
+msgstr "Confirmar copia:"
+
+msgid "Confirm deletes:"
+msgstr "Confirmar borrado:"
+
+msgid "Confirm overwrites:"
+msgstr "Confirmar sobreescritura:"
+
+msgid "Yes"
+msgstr "Sí"
+
+msgid "No"
+msgstr "No"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Nombre de los archivos (* y ? equivalen a cualquier carácter):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Ningún archivo se llama|%.40s en %.40s.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Abra primero la ventana|de una carpeta.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Archivos que se muestran (* y ? equivalen a cualquier carácter):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][¿Apagar?|Se cierran todos los programas|y el Pi se reinicia.][Cancelar|Apagar]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][¿Copiar %d elemento?][Cancelar|Copiar]"
+msgstr[1] "[2][¿Copiar %d elementos?][Cancelar|Copiar]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][¿Poner %d elemento|en la papelera?][Cancelar|Eliminar]"
+msgstr[1] "[2][¿Poner %d elementos|en la papelera?][Cancelar|Eliminar]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s ya está aquí.|¿Reemplazarlo?][Omitir|Reemplazar]"
+
+msgid "Printer"
+msgstr "Impresora"
+
+msgid "Icon:"
+msgstr "Icono:"
+
+msgid "Window"
+msgstr "Ventana"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Boot status:"
+msgstr "Arranque:"
+
+msgid "Default dir:"
+msgstr "Directorio:"
+
+msgid "Parameter:"
+msgstr "Parámetro:"
+
+msgid "Full path"
+msgstr "Ruta"
+
+msgid "File name"
+msgstr "Nombre"
+
+msgid "Arguments: ___________"
+msgstr "Argumentos: ___________"
+
+msgid "Document type: ___"
+msgstr "Tipo de documento: ___"
+
+msgid "Install as: F__"
+msgstr "Instalar como: F__"
+
+msgid "Hard disk"
+msgstr "Disco duro"
+
+msgid "Floppy disk"
+msgstr "Disquete"
+
+msgid "Removable disk"
+msgstr "Disco extraíble"
+
+msgid "Document"
+msgstr "Documento"
+
+msgid "RAM disk"
+msgstr "Disco RAM"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Etiqueta del icono:"
+
+msgid "Files named:"
+msgstr "Archivos llamados:"
+
+msgid "Default viewer"
+msgstr "Visor predeterminado"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][La impresión llega en una|versión posterior.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Seleccione primero|un programa.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Seleccione primero|un icono.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][No se pudo guardar|el escritorio.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][No se pudo leer|ese archivo.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s ya no existe.|¿Quitar su icono?][Cancelar|Eliminar]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (predeterminada)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Ninguna aún: busque una o escriba su dirección abajo."
+
+msgid "The queue: %d jobs"
+msgstr "La cola: %d trabajos"
+
+msgid "The queue: empty"
+msgstr "La cola: vacía"
+
+msgid "Make default"
+msgstr "Predeterminar"
+
+msgid "Test page"
+msgstr "Página de prueba"
+
+msgid "Find…"
+msgstr "Buscar…"
+
+msgid "Address:"
+msgstr "Dirección:"
+
+msgid "Add"
+msgstr "Añadir"
+
+msgid "Nine printers already."
+msgstr "Ya hay nueve impresoras."
+
+msgid "Added %.40s: %.60s"
+msgstr "Añadida %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "Una página de prueba en cola para %.60s."
+
+msgid "No printers answered on the network."
+msgstr "Ninguna impresora respondió en la red."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Escriba una dirección: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Trabajo"
+
+msgid "State"
+msgstr "Estado"
+
+msgid "Pages"
+msgstr "Páginas"
+
+msgid "printing"
+msgstr "imprimiendo"
+
+msgid "held"
+msgstr "retenido"
+
+msgid "failed"
+msgstr "fallido"
+
+msgid "queued"
+msgstr "en cola"
+
+msgid "Nothing to print."
+msgstr "Nada que imprimir."
+
+msgid "More jobs wait after these."
+msgstr "Hay más trabajos después de estos."
+
+msgid "Cancel job"
+msgstr "Cancelar trabajo"
+
+msgid "Retry"
+msgstr "Reintentar"
+
+msgid "Print queue"
+msgstr "Cola de impresión"
+
+msgid "channels"
+msgstr "canales"
+
+msgid "of"
+msgstr "de"
+
+msgid "streams playing"
+msgstr "flujos sonando"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "En marcha: SOUND.PRG mezcla el sonido de los programas."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Detenido: lo inicia el primer programa que reproduce sonido."
+
+msgid "Output: the headphone jack."
+msgstr "Salida: la toma de auriculares."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Salida: ninguna (no hay toma de auriculares aquí)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Mostrar"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Run"
+msgstr "Ejecutar"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "Page %d of %d"
+msgstr "Página %d de %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Un script de shell: ¿mostrarlo, editarlo o ejecutarlo?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Un archivo por lotes: ¿mostrarlo, editarlo o ejecutarlo?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s no está instalado:|es el que ejecuta este script.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad no está|instalado.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Un programa va en una carpeta|propia: C:\\APPS\\%.30s.|¿Instalarlo como aplicación?][Cancelar|Instalar]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s ya está instalado.|¿Reemplazarlo?][Cancelar|Reemplazar]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|está instalado.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s no es una aplicación:|eso es una carpeta NAME.gbx|con NAME.PRG, una carpeta|que lo tiene, o un programa.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s es una aplicación.|¿Instalarla en Aplicaciones|o abrirla donde está?][Cancelar|Abrir|Instalar]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s no puede ser|el nombre de una aplicación.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][%.30s no se pudo|instalar en C:\\APPS.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s no está firmado:|nada dice quién lo hizo, ni|que esté como lo hicieron.|¿Instalarlo de todos modos?][Cancelar|Instalar]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s está firmado con una|clave en la que este equipo|no confía. ¿Instalarlo igualmente?][Cancelar|Instalar]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s no coincide con|su firma: se cambió después|de firmarlo. No se ha|instalado.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"
+msgstr "[1][%.30s necesita un GemBSD|más nuevo: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][OpenTOS ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][OpenTOS ver. π (%s),|revisión %s||El escritorio GEM, 64 bits,|para la Raspberry Pi 3][ OK |Créditos]"
+
+msgid "Credits"
+msgstr "Créditos"
+
+msgid "Keep in Dock"
+msgstr "Mantener en el Dock"
+
+msgid "Remove from Dock"
+msgstr "Quitar del Dock"
+
+msgid "Desktop colour"
+msgstr "Color del escritorio"
+
+msgid "Theme's default"
+msgstr "Predeterminado del tema"
+
+msgid "Muted ST green"
+msgstr "Verde ST apagado"
+
+msgid "Slate blue"
+msgstr "Azul pizarra"
+
+msgid "Steel grey"
+msgstr "Gris acero"
+
+msgid "Midnight navy"
+msgstr "Azul marino oscuro"
+
+msgid "Classic ST green"
+msgstr "Verde ST clásico"
+
+msgid "Version %s, revision %s"
+msgstr "Versión %s, revisión %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "El escritorio GEM, de 64 bits, sobre NetBSD"
+
+msgid "Remote login (SSH)"
+msgstr "Inicio de sesión remoto (SSH)"
+
+msgid "On"
+msgstr "Activado"
+
+msgid "Off"
+msgstr "Desactivado"

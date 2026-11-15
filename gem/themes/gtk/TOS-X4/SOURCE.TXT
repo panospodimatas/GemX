@@ -1,0 +1,10 @@
+TOS-X4, the "Atari TOS 4 GEM Theme" by ShifterC025914 (2022), GPL-2 (LICENSE.GPL):
+https://www.pling.com/p/1679327 -- its file TOS-X4.tar.gz (98259 bytes, pling's MD5
+86dfa2ac430fa0c4375c6532cf6f28f9, SHA512 8727445f8655474994aadab96fd51e3a9a613a137057d65b983e5f088943eb14d7fb1b0e13c03f8af3f7f55072079317358eddc39766ca51948fd68790dd8850),
+fetched 2026-11-08 through pling's API (api.pling.com/ocs/v1/content/data/1679327).
+
+Kept here unchanged: its GTK 3 theme (gtk-3.0/) with index.theme and LICENSE.GPL.  Its
+GTK 2, xfwm4, xfpanel, plank and xfce-notify parts are left out.  Its 18 symbolic links
+(gtk-3.0/assets/titlebutton-*-backdrop*) are copies of their targets.  GemBSD's GTK
+uses it for the TOS4 look (plan D18); OpenTOS's TOS4 AES theme (../../tos4.theme) was
+made after it.

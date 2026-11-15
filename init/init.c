@@ -710,6 +710,31 @@ static void first_person(void)
 	say("first person: %s%s", name, yes(admin) ? ", an admin" : "");
 }
 
+/* ---- the session's folder: GEM's socket (D16) -------------------------------------------------- */
+
+/* /run/gem, the session's person's alone (0700): GEM.PRG's socket.  Until sessiond chooses whose
+ * session it is (X5, usr0), the first person's: the lowest uid from 1000 */
+static void session_folder(void)
+{
+	struct passwd *pw, *first = NULL;
+	uid_t uid = (uid_t)-1;
+
+	setpwent();
+	while ((pw = getpwent()))
+		if (pw->pw_uid >= 1000 && pw->pw_uid < 30000 && pw->pw_uid < uid) {
+			uid = pw->pw_uid;
+			first = pw;
+		}
+	gid_t gid = first ? first->pw_gid : 0;
+	endpwent();
+	if (uid == (uid_t)-1)
+		return;
+	if ((mkdir("/run/gem", 0700) && errno != EEXIST) || chown("/run/gem", uid, gid) || chmod("/run/gem", 0700))
+		step("/run/gem", 0);
+	else
+		say("/run/gem for uid %u", (unsigned)uid);
+}
+
 /* ---- the control socket, the shutdown --------------------------------------------------------- */
 
 static int admin(uid_t uid)
@@ -932,6 +957,9 @@ int main(int argc, char **argv)
 
 	/* 6. the first person */
 	first_person();
+
+	/* the session's folder (GEM's socket) */
+	session_folder();
 
 	/* 7. SSH when an admin turned it on */
 	servers[1].on = yes(ssh) && access(servers[1].argv[0], X_OK) == 0;

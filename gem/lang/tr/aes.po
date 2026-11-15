@@ -1,0 +1,161 @@
+# OpenTOS (C9b4c) -- the aes domain in Turkish: OpenTOS's strings, translated for OpenTOS.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "This file was not found."
+msgstr "Bu dosya bulunamadı."
+
+msgid "This folder was not found."
+msgstr "Bu klasör bulunamadı."
+
+msgid "Too many files are open."
+msgstr "Çok fazla dosya açık."
+
+msgid "The file may not be|written or reached."
+msgstr "Dosyaya yazılamıyor|veya erişilemiyor."
+
+msgid "There is not enough|memory for this."
+msgstr "Bunun için yeterli|bellek yok."
+
+msgid "The environment is wrong."
+msgstr "Ortam hatalı."
+
+msgid "This is not a program|this system can run."
+msgstr "Bu sistem bu programı|çalıştıramaz."
+
+msgid "There is no such drive."
+msgstr "Böyle bir sürücü yok."
+
+msgid "The current folder|cannot be removed."
+msgstr "Geçerli klasör|silinemez."
+
+msgid "There are no more files."
+msgstr "Başka dosya yok."
+
+msgid "An error happened|in GEMDOS."
+msgstr "GEMDOS'ta bir hata|oluştu."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(GEMDOS hatası %d)][İptal]"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "OK"
+msgstr "Tamam"
+
+msgid "Directory:"
+msgstr "Klasör:"
+
+msgid "Selection:"
+msgstr "Seçim:"
+
+msgid "Select a file"
+msgstr "Bir dosya seçin"
+
+msgid "Font"
+msgstr "Yazı tipi"
+
+msgid "Set"
+msgstr "Ayarla"
+
+msgid "Fonts"
+msgstr "Yazı tipleri"
+
+msgid "Printer:"
+msgstr "Yazıcı:"
+
+msgid "File:"
+msgstr "Dosya:"
+
+msgid "Choose..."
+msgstr "Seç..."
+
+msgid "Pages:"
+msgstr "Sayfalar:"
+
+msgid "All"
+msgstr "Tümü"
+
+msgid "From"
+msgstr "Başlangıç"
+
+msgid "to"
+msgstr "bitiş"
+
+msgid "Copies:"
+msgstr "Kopya:"
+
+msgid "Paper:"
+msgstr "Kağıt:"
+
+msgid "Orientation:"
+msgstr "Yön:"
+
+msgid "Portrait"
+msgstr "Dikey"
+
+msgid "Landscape"
+msgstr "Yatay"
+
+msgid "Colour:"
+msgstr "Renk:"
+
+msgid "Colour"
+msgstr "Renkli"
+
+msgid "Grey"
+msgstr "Gri"
+
+msgid "Quality:"
+msgstr "Kalite:"
+
+msgid "Sides:"
+msgstr "Yüzler:"
+
+msgid "One side"
+msgstr "Tek yüz"
+
+msgid "Both, long edge"
+msgstr "Çift yüz, uzun kenar"
+
+msgid "Both, short edge"
+msgstr "Çift yüz, kısa kenar"
+
+msgid "Print"
+msgstr "Yazdır"
+
+msgid "Page setup"
+msgstr "Sayfa yapısı"
+
+msgid "PDF file"
+msgstr "PDF dosyası"
+
+msgid "No printer"
+msgstr "Yazıcı yok"
+
+msgid "Print to a PDF file"
+msgstr "PDF dosyasına yazdır"
+
+msgid "Calculator"
+msgstr "Hesap makinesi"
+
+msgid " Calculator "
+msgstr " Hesap makinesi "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "%s hakkında..."
+
+msgid "Console"
+msgstr "Konsol"
+
+msgid "File"
+msgstr "Dosya"
+
+msgid "Exit"
+msgstr "Çıkış"

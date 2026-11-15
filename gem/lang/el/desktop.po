@@ -1,0 +1,834 @@
+# OpenTOS (C9b5c) -- the desktop domain in Greek: OpenTOS's strings and OpenTOS's, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Desktop"
+msgstr "Επιφάνεια εργασίας"
+
+msgid "Console"
+msgstr "Κονσόλα"
+
+msgid "Trash"
+msgstr "Κάδος"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d στοιχείο"
+msgstr[1] " %d στοιχεία"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][Δεν υπάρχουν άλλα|παράθυρα: κλείστε ένα|πρώτα.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Ένας φάκελος δεν μπαίνει|μέσα στον εαυτό του.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Υπάρχει ήδη στοιχείο|με αυτό το όνομα εκεί.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][Δεν ήταν δυνατή η|μετακίνηση ή η αντιγραφή|εκεί.][ OK ]"
+
+msgid "Install %s?"
+msgstr "Εγκατάσταση του %s;"
+
+msgid "Replace %s with this version?"
+msgstr "Αντικατάσταση του %s με αυτή την έκδοση;"
+
+msgid "Remove %s?"
+msgstr "Αφαίρεση του %s;"
+
+msgid "Cancel"
+msgstr "Άκυρο"
+
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+msgid "Install"
+msgstr "Εγκατάσταση"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Οι εφαρμογές|εγκαθίστανται και|αφαιρούνται μόνο στο|ίδιο το μηχάνημα.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Μια εφαρμογή είναι|φάκελος: ένα αρχείο|δεν εγκαθίσταται.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][Ο φάκελος μιας εφαρμογής|περιέχει το πρόγραμμά της,|με το όνομα του φακέλου|(NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][Δεν ήταν δυνατή|η εγκατάσταση.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][Αφαίρεση του %.30s;|Οι ρυθμίσεις και αρχεία|του στο C:\\USER\\APPS\\|μένουν, εκτός αν|τα αφαιρέσετε όλα.][Άκυρο|Αφαίρεση|Όλα]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][Δεν ήταν δυνατή|η αφαίρεση.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][Ο κάδος είναι άδειος.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Άδειασμα του κάδου;|Το %d στοιχείο του θα|διαγραφεί.][Άκυρο|Διαγραφή]"
+msgstr[1] "[2][Άδειασμα του κάδου;|Τα %d στοιχεία του θα|διαγραφούν.][Άκυρο|Διαγραφή]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Ένα πρόγραμμα GEM του Atari|ST τρέχει στο GEM68, που|έρχεται σε επόμενη έκδοση.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][Το πρόγραμμα δεν|ξεκίνησε.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][Το παράθυρο κονσόλας|δεν ξεκίνησε.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Καμία εφαρμογή δεν|ανοίγει αυτό το έγγραφο.][ OK ]"
+
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+msgid "Theme"
+msgstr "Θέμα"
+
+msgid "Light or dark"
+msgstr "Φωτεινό ή σκοτεινό"
+
+msgid "Light"
+msgstr "Φωτεινό"
+
+msgid "Dark"
+msgstr "Σκοτεινό"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Default"
+msgstr "Του θέματος"
+
+msgid "Blue"
+msgstr "Μπλε"
+
+msgid "Teal"
+msgstr "Κυανό"
+
+msgid "Green"
+msgstr "Πράσινο"
+
+msgid "Yellow"
+msgstr "Κίτρινο"
+
+msgid "Orange"
+msgstr "Πορτοκαλί"
+
+msgid "Red"
+msgstr "Κόκκινο"
+
+msgid "Pink"
+msgstr "Ροζ"
+
+msgid "Purple"
+msgstr "Μωβ"
+
+msgid "Slate"
+msgstr "Γκρι"
+
+msgid "Accent"
+msgstr "Χρώμα έμφασης"
+
+msgid "Greek"
+msgstr "Ελληνικά"
+
+msgid "Russian"
+msgstr "Ρωσικά"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Τουρκικά"
+
+msgid "Number:"
+msgstr "Αριθμός:"
+
+msgid "Money:"
+msgstr "Χρήματα:"
+
+msgid "Date and time:"
+msgstr "Ημερομηνία και ώρα:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "Η διεύθυνσή του μέσω DHCP, κατά την εκκίνηση."
+
+msgid "Its details are shown in a later version."
+msgstr "Οι λεπτομέρειες θα φαίνονται σε επόμενη έκδοση."
+
+msgid "32-bit colour"
+msgstr "χρώμα 32 bit"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Όπως ορίζει το ASSIGN.SYS του GEM"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Όχι ακόμη: ο διακομιστής ήχου έρχεται σε επόμενη έκδοση."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Όχι ακόμη: η εκτύπωση έρχεται σε επόμενη έκδοση."
+
+msgid "Network"
+msgstr "Δίκτυο"
+
+msgid "Screen"
+msgstr "Οθόνη"
+
+msgid "Sound"
+msgstr "Ήχος"
+
+msgid "Locale"
+msgstr "Τοπικές ρυθμίσεις"
+
+msgid "Keyboard"
+msgstr "Πληκτρολόγιο"
+
+msgid "Printers"
+msgstr "Εκτυπωτές"
+
+msgid "Connection"
+msgstr "Σύνδεση"
+
+msgid "The machine's name"
+msgstr "Το όνομα του μηχανήματος"
+
+msgid "Set"
+msgstr "Ορισμός"
+
+msgid "Now"
+msgstr "Τώρα"
+
+msgid "At GEM's next start"
+msgstr "Στην επόμενη εκκίνηση του GEM"
+
+msgid "The firmware's framebuffer, OpenTOS's GEM screen."
+msgstr "Η μνήμη οθόνης του υλικολογισμικού, η οθόνη GEM του OpenTOS."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "Το GEMVDI.PRG το ορίζει όταν ξεκινήσει ξανά το GEM."
+
+msgid "The sound server"
+msgstr "Ο διακομιστής ήχου"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "Το θέμα, φωτεινό ή σκοτεινό, και το χρώμα έμφασης."
+
+msgid "Appearance…"
+msgstr "Εμφάνιση…"
+
+msgid "Language and region"
+msgstr "Γλώσσα και περιοχή"
+
+msgid "Formats"
+msgstr "Μορφές"
+
+msgid "The Atari ST programs' character set"
+msgstr "Το σύνολο χαρακτήρων των προγραμμάτων Atari ST"
+
+msgid "Programs started from now on use these."
+msgstr "Τα προγράμματα που ξεκινούν από τώρα τις χρησιμοποιούν."
+
+msgid "Keyboards"
+msgstr "Πληκτρολόγια"
+
+msgid "Add…"
+msgstr "Προσθήκη…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "Αυτό που επιλέγεται ισχύει αμέσως, για κάθε πρόγραμμα."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Shift: το επόμενο πληκτρολόγιο."
+
+msgid "Try it:"
+msgstr "Δοκιμάστε:"
+
+msgid "Close"
+msgstr "Κλείσιμο"
+
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+msgid "File"
+msgstr "Αρχείο"
+
+msgid "View"
+msgstr "Προβολή"
+
+msgid "Options"
+msgstr "Επιλογές"
+
+msgid "Information…"
+msgstr "Πληροφορίες…"
+
+msgid "Open"
+msgstr "Άνοιγμα"
+
+msgid "Info/Rename…"
+msgstr "Πληροφορίες/Μετονομασία…"
+
+msgid "New Folder…"
+msgstr "Νέος φάκελος…"
+
+msgid "Close window"
+msgstr "Κλείσιμο παραθύρου"
+
+msgid "Format…"
+msgstr "Μορφοποίηση…"
+
+msgid "To Output"
+msgstr "Στην έξοδο"
+
+msgid "Quit"
+msgstr "Έξοδος"
+
+msgid "Show contents"
+msgstr "Εμφάνιση περιεχομένων"
+
+msgid "Empty trash"
+msgstr "Άδειασμα κάδου"
+
+msgid "Show as Icons"
+msgstr "Εμφάνιση ως εικονίδια"
+
+msgid "Show as Text"
+msgstr "Εμφάνιση ως κείμενο"
+
+msgid "Sort by Name"
+msgstr "Ταξινόμηση κατά όνομα"
+
+msgid "Sort by Date"
+msgstr "Ταξινόμηση κατά ημερομηνία"
+
+msgid "Sort by Size"
+msgstr "Ταξινόμηση κατά μέγεθος"
+
+msgid "Sort by Type"
+msgstr "Ταξινόμηση κατά τύπο"
+
+msgid "Settings…"
+msgstr "Ρυθμίσεις…"
+
+msgid "Print queue…"
+msgstr "Ουρά εκτύπωσης…"
+
+msgid "Enter Commands"
+msgstr "Εισαγωγή εντολών"
+
+msgid "[0][OpenTOS|the GEM Desktop||OpenTOS and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][OpenTOS|το GEM Desktop||OpenTOS και GEM 64-bit|για το Raspberry Pi][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][Δεν υπάρχει έξοδος:|κανένα τερματικό δεν είναι ανοιχτό.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Έξοδος από την επιφάνεια εργασίας;|Όλα τα προγράμματα τερματίζονται.][Έξοδος|Άκυρο]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Επιλέξτε πρώτα ένα αρχείο|ή φάκελο.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][Οι μονάδες και ο κάδος|δεν έχουν όνομα προς αλλαγή.][ OK ]"
+
+msgid "Type:"
+msgstr "Τύπος:"
+
+msgid "Application"
+msgstr "Εφαρμογή"
+
+msgid "Folder"
+msgstr "Φάκελος"
+
+msgid "Program"
+msgstr "Πρόγραμμα"
+
+msgid "In:"
+msgstr "Σε:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Περιέχει %d στοιχείο"
+msgstr[1] "Περιέχει %d στοιχεία"
+
+msgid "Size:"
+msgstr "Μέγεθος:"
+
+msgid "bytes"
+msgstr "byte"
+
+msgid "Changed:"
+msgstr "Τροποποιήθηκε:"
+
+msgid "Info/Rename"
+msgstr "Πληροφορίες/Μετονομασία"
+
+msgid "Name:"
+msgstr "Όνομα:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][Αυτό δεν είναι έγκυρο|όνομα αρχείου.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][Δεν ήταν δυνατή η|μετονομασία.][ OK ]"
+
+msgid "New Folder"
+msgstr "Νέος φάκελος"
+
+msgid "Name of the new folder:"
+msgstr "Όνομα του νέου φακέλου:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][Αυτό δεν είναι έγκυρο|όνομα φακέλου.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][Δεν ήταν δυνατή η|δημιουργία του φακέλου.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "Πληροφορίες Επιφάνειας εργασίας…"
+
+msgid "Search…"
+msgstr "Αναζήτηση…"
+
+msgid "New folder…"
+msgstr "Νέος φάκελος…"
+
+msgid "Close folder"
+msgstr "Κλείσιμο φακέλου"
+
+msgid "Close top window"
+msgstr "Κλείσιμο παραθύρου"
+
+msgid "Cycle windows"
+msgstr "Επόμενο παράθυρο"
+
+msgid "Select all items"
+msgstr "Επιλογή όλων"
+
+msgid "Set file mask…"
+msgstr "Ορισμός μάσκας αρχείου…"
+
+msgid "Delete…"
+msgstr "Διαγραφή…"
+
+msgid "Shut down"
+msgstr "Τερματισμός"
+
+msgid "Show as icons"
+msgstr "Εμφάνιση ως εικονίδια"
+
+msgid "Show as text"
+msgstr "Εμφάνιση ως κείμενο"
+
+msgid "Sort by name"
+msgstr "Ταξινόμηση κατά όνομα"
+
+msgid "Sort by type"
+msgstr "Ταξινόμηση κατά τύπο"
+
+msgid "Sort by size"
+msgstr "Ταξινόμηση κατά μέγεθος"
+
+msgid "Sort by date"
+msgstr "Ταξινόμηση κατά ημερομηνία"
+
+msgid "No sort"
+msgstr "Χωρίς ταξινόμηση"
+
+msgid "Size to fit"
+msgstr "Αυτόματο μέγεθος"
+
+msgid "Set background…"
+msgstr "Ορισμός φόντου…"
+
+msgid "Install icon…"
+msgstr "Εγκατάσταση εικονιδίου…"
+
+msgid "Install application…"
+msgstr "Εγκατάσταση εφαρμογής…"
+
+msgid "Install devices"
+msgstr "Εγκατάσταση συσκευών"
+
+msgid "Remove desktop icon"
+msgstr "Διαγραφή εικονιδίου"
+
+msgid "Set preferences…"
+msgstr "Προτιμήσεις…"
+
+msgid "Desktop configuration…"
+msgstr "Διαμόρφωση επιφάνειας εργασίας…"
+
+msgid "Change resolution…"
+msgstr "Αλλαγή ανάλυσης…"
+
+msgid "Read .INF file…"
+msgstr "Ανάγνωση αρχείου .INF…"
+
+msgid "Save desktop…"
+msgstr "Αποθήκευση επιφάνειας εργασίας…"
+
+msgid "Confirm copies:"
+msgstr "Επιβεβαίωση αντιγραφών:"
+
+msgid "Confirm deletes:"
+msgstr "Επιβεβαίωση διαγραφών:"
+
+msgid "Confirm overwrites:"
+msgstr "Επιβεβαίωση αντικαταστάσεων:"
+
+msgid "Yes"
+msgstr "Ναι"
+
+msgid "No"
+msgstr "Όχι"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Τα ονόματα των αρχείων (τα * και ? σημαίνουν οτιδήποτε):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Κανένα αρχείο δεν λέγεται|%.40s στο %.40s.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Ανοίξτε πρώτα το παράθυρο|ενός φακέλου.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Τα αρχεία που φαίνονται (τα * και ? σημαίνουν οτιδήποτε):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Τερματισμός;|Όλα τα προγράμματα κλείνουν|και το Pi ξεκινά ξανά.][Άκυρο|Τερματισμός]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][Αντιγραφή %d στοιχείου;][Άκυρο|Αντιγραφή]"
+msgstr[1] "[2][Αντιγραφή %d στοιχείων;][Άκυρο|Αντιγραφή]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][Να μπει %d στοιχείο|στον κάδο;][Άκυρο|Διαγραφή]"
+msgstr[1] "[2][Να μπουν %d στοιχεία|στον κάδο;][Άκυρο|Διαγραφή]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][Το %.30s υπάρχει ήδη.|Αντικατάσταση;][Παράλειψη|Αντικατάσταση]"
+
+msgid "Printer"
+msgstr "Εκτυπωτής"
+
+msgid "Icon:"
+msgstr "Εικονίδιο:"
+
+msgid "Window"
+msgstr "Παράθυρο"
+
+msgid "Auto"
+msgstr "Αυτόματη"
+
+msgid "Normal"
+msgstr "Κανονική"
+
+msgid "Boot status:"
+msgstr "Εκκίνηση:"
+
+msgid "Default dir:"
+msgstr "Κατάλογος:"
+
+msgid "Parameter:"
+msgstr "Παράμετρος:"
+
+msgid "Full path"
+msgstr "Διαδρομή"
+
+msgid "File name"
+msgstr "Αρχείο"
+
+msgid "Arguments: ___________"
+msgstr "Παράμετροι: ___________"
+
+msgid "Document type: ___"
+msgstr "Τύπος εγγράφου: ___"
+
+msgid "Install as: F__"
+msgstr "Εγκατάσταση ως: F__"
+
+msgid "Hard disk"
+msgstr "Σκληρός δίσκος"
+
+msgid "Floppy disk"
+msgstr "Δισκέτα"
+
+msgid "Removable disk"
+msgstr "Αφαιρούμενος δίσκος"
+
+msgid "Document"
+msgstr "Έγγραφο"
+
+msgid "RAM disk"
+msgstr "Δίσκος RAM"
+
+msgid "System"
+msgstr "Σύστημα"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Όνομα εικονιδίου:"
+
+msgid "Files named:"
+msgstr "Αρχεία με όνομα:"
+
+msgid "Default viewer"
+msgstr "Προεπιλεγμένο πρόγραμμα προβολής"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][Η εκτύπωση έρχεται σε|επόμενη έκδοση.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Επιλέξτε πρώτα ένα|πρόγραμμα.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Επιλέξτε πρώτα ένα|εικονίδιο.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Η επιφάνεια εργασίας δεν|αποθηκεύτηκε.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][Το αρχείο δεν μπόρεσε|να διαβαστεί.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][Το %.30s δεν υπάρχει πια.|Αφαίρεση του εικονιδίου;][Άκυρο|Αφαίρεση]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (προεπιλογή)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Κανένας ακόμη: βρείτε έναν ή γράψτε τη διεύθυνση."
+
+msgid "The queue: %d jobs"
+msgstr "Η ουρά: %d εργασίες"
+
+msgid "The queue: empty"
+msgstr "Η ουρά: κενή"
+
+msgid "Make default"
+msgstr "Προεπιλογή"
+
+msgid "Test page"
+msgstr "Δοκιμαστική σελίδα"
+
+msgid "Find…"
+msgstr "Εύρεση…"
+
+msgid "Address:"
+msgstr "Διεύθυνση:"
+
+msgid "Add"
+msgstr "Προσθήκη"
+
+msgid "Nine printers already."
+msgstr "Υπάρχουν ήδη εννέα εκτυπωτές."
+
+msgid "Added %.40s: %.60s"
+msgstr "Προστέθηκε ο %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "Δοκιμαστική σελίδα στην ουρά για τον %.60s."
+
+msgid "No printers answered on the network."
+msgstr "Κανένας εκτυπωτής δεν απάντησε στο δίκτυο."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Γράψτε μια διεύθυνση: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Εργασία"
+
+msgid "State"
+msgstr "Κατάσταση"
+
+msgid "Pages"
+msgstr "Σελίδες"
+
+msgid "printing"
+msgstr "εκτυπώνεται"
+
+msgid "held"
+msgstr "σε αναμονή"
+
+msgid "failed"
+msgstr "απέτυχε"
+
+msgid "queued"
+msgstr "στην ουρά"
+
+msgid "Nothing to print."
+msgstr "Τίποτα για εκτύπωση."
+
+msgid "More jobs wait after these."
+msgstr "Περισσότερες εργασίες περιμένουν μετά από αυτές."
+
+msgid "Cancel job"
+msgstr "Ακύρωση εργασίας"
+
+msgid "Retry"
+msgstr "Ξανά"
+
+msgid "Print queue"
+msgstr "Ουρά εκτύπωσης"
+
+msgid "channels"
+msgstr "κανάλια"
+
+msgid "of"
+msgstr "από"
+
+msgid "streams playing"
+msgstr "ροές παίζουν"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Σε λειτουργία: το SOUND.PRG μιξάρει τον ήχο των προγραμμάτων."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Δεν τρέχει: το ξεκινά το πρώτο πρόγραμμα που παίζει ήχο."
+
+msgid "Output: the headphone jack."
+msgstr "Έξοδος: η υποδοχή ακουστικών."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Έξοδος: καμία (δεν υπάρχει υποδοχή ακουστικών εδώ)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Προβολή"
+
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+msgid "Run"
+msgstr "Εκτέλεση"
+
+msgid "Previous"
+msgstr "Προηγούμενη"
+
+msgid "Next"
+msgstr "Επόμενη"
+
+msgid "Page %d of %d"
+msgstr "Σελίδα %d από %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Σενάριο κελύφους: προβολή, επεξεργασία ή εκτέλεση;"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Αρχείο δέσμης: προβολή, επεξεργασία ή εκτέλεση;"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][Το %s δεν είναι εγκατεστημένο:|αυτό εκτελεί το σενάριο.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Το Notepad δεν είναι|εγκατεστημένο.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Ένα πρόγραμμα μπαίνει σε δικό|του φάκελο: C:\\APPS\\%.30s.|Εγκατάσταση ως εφαρμογή;][Άκυρο|Εγκατάσταση]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][Το %.30s είναι ήδη|εγκατεστημένο. Αντικατάσταση;][Άκυρο|Αντικατάσταση]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][Το C:\\APPS\\%.30s|εγκαταστάθηκε.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][Το %.30s δεν είναι εφαρμογή:|εφαρμογή είναι ένας φάκελος|NAME.gbx με το NAME.PRG, ένας|φάκελος με αυτό, ή ένα πρόγραμμα.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][Το %.30s είναι εφαρμογή.|Εγκατάσταση στις Εφαρμογές,|ή άνοιγμα εκεί που βρίσκεται;][Άκυρο|Άνοιγμα|Εγκατάσταση]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][Το %.30s δεν μπορεί να είναι|όνομα εφαρμογής.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][Το %.30s δεν μπόρεσε να|εγκατασταθεί στο C:\\APPS.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][Το %.30s δεν είναι υπογεγραμμένο:|τίποτα δεν λέει ποιος το έφτιαξε,|ούτε ότι είναι όπως το έφτιαξε.|Εγκατάσταση παρ' όλα αυτά;][Άκυρο|Εγκατάσταση]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][Το %.30s έχει υπογραφεί με κλειδί|που αυτός ο υπολογιστής|δεν εμπιστεύεται.|Εγκατάσταση παρ' όλα αυτά;][Άκυρο|Εγκατάσταση]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][Το %.30s δεν ταιριάζει με|την υπογραφή του: άλλαξε|μετά την υπογραφή. Δεν|εγκαταστάθηκε.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"
+msgstr "[1][Το %.30s χρειάζεται νεότερο|GemBSD: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][OpenTOS ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][OpenTOS έκδ. π (%s),|αναθεώρηση %s||Η επιφάνεια εργασίας GEM, 64 bit,|για το Raspberry Pi 3][ OK |Ευχαριστίες]"
+
+msgid "Credits"
+msgstr "Ευχαριστίες"
+
+msgid "Keep in Dock"
+msgstr "Διατήρηση στο Dock"
+
+msgid "Remove from Dock"
+msgstr "Αφαίρεση από το Dock"
+
+msgid "[2][A program goes in a folder of|its own: /usr/local/apps/%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Ένα πρόγραμμα μπαίνει σε δικό|του φάκελο: /usr/local/apps/%.30s.|Να εγκατασταθεί ως εφαρμογή;][Άκυρο|Εγκατάσταση]"
+
+msgid "[1][/usr/local/apps/%.30s|is installed.][ OK ]"
+msgstr "[1][Το /usr/local/apps/%.30s|εγκαταστάθηκε.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in /usr/local/apps.][ OK ]"
+msgstr "[1][Το %.30s δεν μπόρεσε|να εγκατασταθεί στο /usr/local/apps.][ OK ]"
+
+msgid "Text size"
+msgstr "Μέγεθος κειμένου"
+
+msgid "Desktop colour"
+msgstr "Χρώμα επιφάνειας εργασίας"
+
+msgid "Theme's default"
+msgstr "Προεπιλογή του θέματος"
+
+msgid "Muted ST green"
+msgstr "Απαλό πράσινο ST"
+
+msgid "Slate blue"
+msgstr "Μπλε σχιστόλιθου"
+
+msgid "Steel grey"
+msgstr "Γκρι ατσαλιού"
+
+msgid "Midnight navy"
+msgstr "Μπλε του μεσονυχτίου"
+
+msgid "Classic ST green"
+msgstr "Κλασικό πράσινο ST"
+
+msgid "Version %s, revision %s"
+msgstr "Έκδοση %s, αναθεώρηση %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "Η επιφάνεια εργασίας GEM, 64 bit, στο NetBSD"
+
+msgid "Remote login (SSH)"
+msgstr "Απομακρυσμένη σύνδεση (SSH)"
+
+msgid "On"
+msgstr "Ενεργή"
+
+msgid "Off"
+msgstr "Ανενεργή"

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=TOS-X4
+Comment=Atari TOS 4 inspired Theme
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=TOS-X4
+IconTheme=Hedera
+CursorTheme=TOS
+ButtonLayout=close:menu,minimize,maximize

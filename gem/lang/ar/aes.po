@@ -1,0 +1,161 @@
+# OpenTOS (C9b4c) -- the aes domain in Arabic: OpenTOS's strings, translated for OpenTOS.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "This file was not found."
+msgstr "لم يُعثر على هذا الملف."
+
+msgid "This folder was not found."
+msgstr "لم يُعثر على هذا المجلد."
+
+msgid "Too many files are open."
+msgstr "الملفات المفتوحة|كثيرة جدًا."
+
+msgid "The file may not be|written or reached."
+msgstr "لا يمكن الكتابة في الملف|أو الوصول إليه."
+
+msgid "There is not enough|memory for this."
+msgstr "لا تكفي الذاكرة|لهذا."
+
+msgid "The environment is wrong."
+msgstr "البيئة غير صحيحة."
+
+msgid "This is not a program|this system can run."
+msgstr "ليس هذا برنامجًا|يستطيع هذا النظام تشغيله."
+
+msgid "There is no such drive."
+msgstr "لا يوجد مثل هذا المحرك."
+
+msgid "The current folder|cannot be removed."
+msgstr "لا يمكن حذف|المجلد الحالي."
+
+msgid "There are no more files."
+msgstr "لا توجد ملفات أخرى."
+
+msgid "An error happened|in GEMDOS."
+msgstr "حدث خطأ|في GEMDOS."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(خطأ GEMDOS %d)][إلغاء]"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "OK"
+msgstr "موافق"
+
+msgid "Directory:"
+msgstr "المجلد:"
+
+msgid "Selection:"
+msgstr "الاختيار:"
+
+msgid "Select a file"
+msgstr "اختر ملفًا"
+
+msgid "Font"
+msgstr "الخط"
+
+msgid "Set"
+msgstr "تعيين"
+
+msgid "Fonts"
+msgstr "الخطوط"
+
+msgid "Printer:"
+msgstr "الطابعة:"
+
+msgid "File:"
+msgstr "الملف:"
+
+msgid "Choose..."
+msgstr "اختر..."
+
+msgid "Pages:"
+msgstr "الصفحات:"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "From"
+msgstr "من"
+
+msgid "to"
+msgstr "إلى"
+
+msgid "Copies:"
+msgstr "النسخ:"
+
+msgid "Paper:"
+msgstr "الورق:"
+
+msgid "Orientation:"
+msgstr "الاتجاه:"
+
+msgid "Portrait"
+msgstr "طولي"
+
+msgid "Landscape"
+msgstr "عرضي"
+
+msgid "Colour:"
+msgstr "اللون:"
+
+msgid "Colour"
+msgstr "ملون"
+
+msgid "Grey"
+msgstr "رمادي"
+
+msgid "Quality:"
+msgstr "الجودة:"
+
+msgid "Sides:"
+msgstr "الوجهان:"
+
+msgid "One side"
+msgstr "وجه واحد"
+
+msgid "Both, long edge"
+msgstr "وجهان، الحافة الطويلة"
+
+msgid "Both, short edge"
+msgstr "وجهان، الحافة القصيرة"
+
+msgid "Print"
+msgstr "طباعة"
+
+msgid "Page setup"
+msgstr "إعداد الصفحة"
+
+msgid "PDF file"
+msgstr "ملف PDF"
+
+msgid "No printer"
+msgstr "لا توجد طابعة"
+
+msgid "Print to a PDF file"
+msgstr "طباعة إلى ملف PDF"
+
+msgid "Calculator"
+msgstr "الآلة الحاسبة"
+
+msgid " Calculator "
+msgstr " الآلة الحاسبة "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "حول %s..."
+
+msgid "Console"
+msgstr "وحدة التحكم"
+
+msgid "File"
+msgstr "ملف"
+
+msgid "Exit"
+msgstr "خروج"

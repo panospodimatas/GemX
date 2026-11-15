@@ -1,0 +1,161 @@
+# OpenTOS (C9b4c) -- the aes domain in Russian: OpenTOS's strings, translated for OpenTOS.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "This file was not found."
+msgstr "Этот файл не найден."
+
+msgid "This folder was not found."
+msgstr "Эта папка не найдена."
+
+msgid "Too many files are open."
+msgstr "Открыто слишком много|файлов."
+
+msgid "The file may not be|written or reached."
+msgstr "Файл нельзя записать|или открыть."
+
+msgid "There is not enough|memory for this."
+msgstr "Для этого не хватает|памяти."
+
+msgid "The environment is wrong."
+msgstr "Окружение неверно."
+
+msgid "This is not a program|this system can run."
+msgstr "Это не программа, которую|запускает эта система."
+
+msgid "There is no such drive."
+msgstr "Такого диска нет."
+
+msgid "The current folder|cannot be removed."
+msgstr "Текущую папку нельзя|удалить."
+
+msgid "There are no more files."
+msgstr "Больше нет файлов."
+
+msgid "An error happened|in GEMDOS."
+msgstr "Произошла ошибка|в GEMDOS."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(ошибка GEMDOS %d)][Отмена]"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Directory:"
+msgstr "Папка:"
+
+msgid "Selection:"
+msgstr "Выбор:"
+
+msgid "Select a file"
+msgstr "Выберите файл"
+
+msgid "Font"
+msgstr "Шрифт"
+
+msgid "Set"
+msgstr "Задать"
+
+msgid "Fonts"
+msgstr "Шрифты"
+
+msgid "Printer:"
+msgstr "Принтер:"
+
+msgid "File:"
+msgstr "Файл:"
+
+msgid "Choose..."
+msgstr "Выбрать..."
+
+msgid "Pages:"
+msgstr "Страницы:"
+
+msgid "All"
+msgstr "Все"
+
+msgid "From"
+msgstr "С"
+
+msgid "to"
+msgstr "по"
+
+msgid "Copies:"
+msgstr "Копии:"
+
+msgid "Paper:"
+msgstr "Бумага:"
+
+msgid "Orientation:"
+msgstr "Ориентация:"
+
+msgid "Portrait"
+msgstr "Книжная"
+
+msgid "Landscape"
+msgstr "Альбомная"
+
+msgid "Colour:"
+msgstr "Цвет:"
+
+msgid "Colour"
+msgstr "Цветная"
+
+msgid "Grey"
+msgstr "Оттенки серого"
+
+msgid "Quality:"
+msgstr "Качество:"
+
+msgid "Sides:"
+msgstr "Стороны:"
+
+msgid "One side"
+msgstr "Одна сторона"
+
+msgid "Both, long edge"
+msgstr "Обе, по длинному краю"
+
+msgid "Both, short edge"
+msgstr "Обе, по короткому краю"
+
+msgid "Print"
+msgstr "Печать"
+
+msgid "Page setup"
+msgstr "Параметры страницы"
+
+msgid "PDF file"
+msgstr "Файл PDF"
+
+msgid "No printer"
+msgstr "Нет принтера"
+
+msgid "Print to a PDF file"
+msgstr "Печать в файл PDF"
+
+msgid "Calculator"
+msgstr "Калькулятор"
+
+msgid " Calculator "
+msgstr " Калькулятор "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "О программе %s..."
+
+msgid "Console"
+msgstr "Консоль"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Exit"
+msgstr "Выход"

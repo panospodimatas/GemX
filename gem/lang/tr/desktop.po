@@ -1,0 +1,822 @@
+# OpenTOS (C9b5c) -- the desktop domain in Turkish: OpenTOS's strings and OpenTOS's, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Desktop"
+msgstr "Masaüstü"
+
+msgid "Console"
+msgstr "Konsol"
+
+msgid "Trash"
+msgstr "Çöp Kutusu"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d öğe"
+msgstr[1] " %d öğe"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][Başka pencere açılamaz:|önce birini kapatın.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Bir klasör kendi içine|konulamaz.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Orada bu adda bir öğe|zaten var.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][Oraya taşınamadı|veya kopyalanamadı.][ OK ]"
+
+msgid "Install %s?"
+msgstr "%s yüklensin mi?"
+
+msgid "Replace %s with this version?"
+msgstr "%s bu sürümle değiştirilsin mi?"
+
+msgid "Remove %s?"
+msgstr "%s kaldırılsın mı?"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Remove"
+msgstr "Kaldır"
+
+msgid "Install"
+msgstr "Yükle"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Uygulamalar yalnızca|makinenin kendisinde|yüklenir ve kaldırılır.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Uygulama bir klasördür:|dosya yüklenmez.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][Uygulama klasöründe,|klasörle aynı adı taşıyan|programı bulunur|(NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][Yüklenemedi.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][%.30s kaldırılsın mı?|Ayarları ve C:\\USER\\APPS\\|içindeki dosyaları, tümünü|kaldırmadıkça korunur.][İptal|Kaldır|Tümünü kaldır]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][Kaldırılamadı.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][Çöp kutusu boş.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Çöp kutusu boşaltılsın mı?|İçindeki %d öğe silinecek.][İptal|Sil]"
+msgstr[1] "[2][Çöp kutusu boşaltılsın mı?|İçindeki %d öğe silinecek.][İptal|Sil]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Bir Atari ST GEM programı,|sonraki bir sürümde gelecek|olan GEM68 altında çalışır.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][Program başlatılamadı.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][Konsol penceresi|başlatılamadı.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Bu belgeyi açan bir|uygulama yok.][ OK ]"
+
+msgid "Appearance"
+msgstr "Görünüş"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Light or dark"
+msgstr "Açık veya koyu"
+
+msgid "Light"
+msgstr "Açık"
+
+msgid "Dark"
+msgstr "Koyu"
+
+msgid "OK"
+msgstr "Tamam"
+
+msgid "Default"
+msgstr "Varsayılan"
+
+msgid "Blue"
+msgstr "Mavi"
+
+msgid "Teal"
+msgstr "Turkuaz"
+
+msgid "Green"
+msgstr "Yeşil"
+
+msgid "Yellow"
+msgstr "Sarı"
+
+msgid "Orange"
+msgstr "Turuncu"
+
+msgid "Red"
+msgstr "Kırmızı"
+
+msgid "Pink"
+msgstr "Pembe"
+
+msgid "Purple"
+msgstr "Mor"
+
+msgid "Slate"
+msgstr "Arduvaz"
+
+msgid "Accent"
+msgstr "Vurgu rengi"
+
+msgid "Greek"
+msgstr "Yunanca"
+
+msgid "Russian"
+msgstr "Rusça"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Türkçe"
+
+msgid "Number:"
+msgstr "Sayı:"
+
+msgid "Money:"
+msgstr "Para:"
+
+msgid "Date and time:"
+msgstr "Tarih ve saat:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "Adresini açılışta DHCP ile alır."
+
+msgid "Its details are shown in a later version."
+msgstr "Ayrıntıları sonraki bir sürümde gösterilecek."
+
+msgid "32-bit colour"
+msgstr "32 bit renk"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "GEM'in ASSIGN.SYS dosyasına göre"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Henüz yok: ses sunucusu sonraki bir sürümde gelecek."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Henüz yok: yazdırma sonraki bir sürümde gelecek."
+
+msgid "Network"
+msgstr "Ağ"
+
+msgid "Screen"
+msgstr "Ekran"
+
+msgid "Sound"
+msgstr "Ses"
+
+msgid "Locale"
+msgstr "Bölge ve dil"
+
+msgid "Keyboard"
+msgstr "Klavye"
+
+msgid "Printers"
+msgstr "Yazıcılar"
+
+msgid "Connection"
+msgstr "Bağlantı"
+
+msgid "The machine's name"
+msgstr "Bilgisayarın adı"
+
+msgid "Set"
+msgstr "Ayarla"
+
+msgid "Now"
+msgstr "Şimdi"
+
+msgid "At GEM's next start"
+msgstr "GEM bir sonraki başladığında"
+
+msgid "The firmware's framebuffer, OpenTOS's GEM screen."
+msgstr "Donanım yazılımının çerçeve arabelleği, OpenTOS'un GEM ekranı."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG bunu GEM yeniden başladığında ayarlar."
+
+msgid "The sound server"
+msgstr "Ses sunucusu"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "Açık veya koyu tema ve vurgu rengi."
+
+msgid "Appearance…"
+msgstr "Görünüş…"
+
+msgid "Language and region"
+msgstr "Dil ve bölge"
+
+msgid "Formats"
+msgstr "Biçimler"
+
+msgid "The Atari ST programs' character set"
+msgstr "Atari ST programlarının karakter kümesi"
+
+msgid "Programs started from now on use these."
+msgstr "Bundan sonra başlatılan programlar bunları kullanır."
+
+msgid "Keyboards"
+msgstr "Klavyeler"
+
+msgid "Add…"
+msgstr "Ekle…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "Seçilen hemen, tüm programlar için geçerli olur."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Shift: sonraki klavye."
+
+msgid "Try it:"
+msgstr "Deneyin:"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "File"
+msgstr "Dosya"
+
+msgid "View"
+msgstr "Görünüm"
+
+msgid "Options"
+msgstr "Seçenekler"
+
+msgid "Information…"
+msgstr "Bilgi…"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Info/Rename…"
+msgstr "Bilgi/Yeniden adlandır…"
+
+msgid "New Folder…"
+msgstr "Yeni klasör…"
+
+msgid "Close window"
+msgstr "Pencereyi kapat"
+
+msgid "Format…"
+msgstr "Biçimlendir…"
+
+msgid "To Output"
+msgstr "Çıktıya git"
+
+msgid "Quit"
+msgstr "Çıkış"
+
+msgid "Show contents"
+msgstr "İçeriği göster"
+
+msgid "Empty trash"
+msgstr "Çöp kutusunu boşalt"
+
+msgid "Show as Icons"
+msgstr "Simge olarak göster"
+
+msgid "Show as Text"
+msgstr "Metin olarak göster"
+
+msgid "Sort by Name"
+msgstr "Ada göre sırala"
+
+msgid "Sort by Date"
+msgstr "Tarihe göre sırala"
+
+msgid "Sort by Size"
+msgstr "Boyuta göre sırala"
+
+msgid "Sort by Type"
+msgstr "Türe göre sırala"
+
+msgid "Settings…"
+msgstr "Ayarlar…"
+
+msgid "Print queue…"
+msgstr "Yazdırma kuyruğu…"
+
+msgid "Enter Commands"
+msgstr "Komut gir"
+
+msgid "[0][OpenTOS|the GEM Desktop||OpenTOS and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][OpenTOS|GEM Masaüstü||Raspberry Pi için|64 bit OpenTOS ve GEM][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][Gösterilecek çıktı yok:|açık konsol yok.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Masaüstünden çıkılsın mı?|Tüm programlar kapatılır.][Çıkış|İptal]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Önce bir dosya veya|klasör seçin.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][Sürücülerin ve çöp kutusunun|değiştirilecek adı yoktur.][ OK ]"
+
+msgid "Type:"
+msgstr "Tür:"
+
+msgid "Application"
+msgstr "Uygulama"
+
+msgid "Folder"
+msgstr "Klasör"
+
+msgid "Program"
+msgstr "Program"
+
+msgid "In:"
+msgstr "Konum:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "%d öğe içerir"
+msgstr[1] "%d öğe içerir"
+
+msgid "Size:"
+msgstr "Boyut:"
+
+msgid "bytes"
+msgstr "bayt"
+
+msgid "Changed:"
+msgstr "Değiştirildi:"
+
+msgid "Info/Rename"
+msgstr "Bilgi/Yeniden adlandır"
+
+msgid "Name:"
+msgstr "Ad:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][Bu geçerli bir dosya adı|değil.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][Yeniden adlandırılamadı.][ OK ]"
+
+msgid "New Folder"
+msgstr "Yeni klasör"
+
+msgid "Name of the new folder:"
+msgstr "Yeni klasörün adı:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][Bu geçerli bir klasör adı|değil.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][Klasör oluşturulamadı.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "Masaüstü bilgisi…"
+
+msgid "Search…"
+msgstr "Arama…"
+
+msgid "New folder…"
+msgstr "Yeni klasör…"
+
+msgid "Close folder"
+msgstr "Klasörü kapat"
+
+msgid "Close top window"
+msgstr "Pencereyi kapat"
+
+msgid "Cycle windows"
+msgstr "Pencereleri değiştir"
+
+msgid "Select all items"
+msgstr "Her şeyi seçin"
+
+msgid "Set file mask…"
+msgstr "Dosya maskesini ayarla …"
+
+msgid "Delete…"
+msgstr "Sil …"
+
+msgid "Shut down"
+msgstr "Kapat"
+
+msgid "Show as icons"
+msgstr "Simge olarak"
+
+msgid "Show as text"
+msgstr "Metin olarak"
+
+msgid "Sort by name"
+msgstr "İsme göre sırala"
+
+msgid "Sort by type"
+msgstr "Türe göre sırala"
+
+msgid "Sort by size"
+msgstr "Boyuta göre sırala"
+
+msgid "Sort by date"
+msgstr "Tarihe göre sırala"
+
+msgid "No sort"
+msgstr "Sıralama"
+
+msgid "Size to fit"
+msgstr "Sığdır"
+
+msgid "Set background…"
+msgstr "Arka fon belirle…"
+
+msgid "Install icon…"
+msgstr "Simge yükle…"
+
+msgid "Install application…"
+msgstr "Uygulama kur…"
+
+msgid "Install devices"
+msgstr "Cihaz kur"
+
+msgid "Remove desktop icon"
+msgstr "Masaüstü simgesini kaldır"
+
+msgid "Set preferences…"
+msgstr "Tercihler…"
+
+msgid "Desktop configuration…"
+msgstr "Masaüstünü ayarla…"
+
+msgid "Change resolution…"
+msgstr "Çözünürlüğü değiştir…"
+
+msgid "Read .INF file…"
+msgstr ".INF dosyasını okuyun…"
+
+msgid "Save desktop…"
+msgstr "Masaüstünü kaydet…"
+
+msgid "Confirm copies:"
+msgstr "Kopyalama onayı:"
+
+msgid "Confirm deletes:"
+msgstr "Silme onayı:"
+
+msgid "Confirm overwrites:"
+msgstr "Üzerine yazma onayı:"
+
+msgid "Yes"
+msgstr "Evet"
+
+msgid "No"
+msgstr "Hayır"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Dosyaların adı (* ve ? her şeyin yerine geçer):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][%.40s adlı dosya yok|(%.40s).][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Önce bir klasörün|penceresini açın.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Gösterilen dosyalar (* ve ? her şeyin yerine geçer):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Kapatılsın mı?|Tüm programlar kapanır,|sonra Pi yeniden başlar.][İptal|Kapat]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][%d öğe kopyalansın mı?][İptal|Kopyala]"
+msgstr[1] "[2][%d öğe kopyalansın mı?][İptal|Kopyala]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][%d öğe çöp kutusuna|taşınsın mı?][İptal|Sil]"
+msgstr[1] "[2][%d öğe çöp kutusuna|taşınsın mı?][İptal|Sil]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s zaten burada.|Değiştirilsin mi?][Atla|Değiştir]"
+
+msgid "Printer"
+msgstr "Yazıcı"
+
+msgid "Icon:"
+msgstr "Simge:"
+
+msgid "Window"
+msgstr "Pencere"
+
+msgid "Auto"
+msgstr "Otomatik"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Boot status:"
+msgstr "Önyükleme:"
+
+msgid "Default dir:"
+msgstr "Vars. dizin:"
+
+msgid "Parameter:"
+msgstr "Parametre:"
+
+msgid "Full path"
+msgstr "Tam yol"
+
+msgid "File name"
+msgstr "Dosya adı"
+
+msgid "Arguments: ___________"
+msgstr "Argümanlar: ___________"
+
+msgid "Document type: ___"
+msgstr "Döküman türü: ___"
+
+msgid "Install as: F__"
+msgstr "Olarak yükle: F__"
+
+msgid "Hard disk"
+msgstr "Sabit disk"
+
+msgid "Floppy disk"
+msgstr "Disket"
+
+msgid "Removable disk"
+msgstr "Çıkarılabilir disk"
+
+msgid "Document"
+msgstr "Belge"
+
+msgid "RAM disk"
+msgstr "RAM disk"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Simge etiketi:"
+
+msgid "Files named:"
+msgstr "Şu adlı dosyalar:"
+
+msgid "Default viewer"
+msgstr "Varsayılan görüntüleyici"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][Yazdırma daha sonraki|bir sürümde gelecek.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Önce bir program seçin.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Önce bir simge seçin.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Masaüstü kaydedilemedi.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][Bu dosya okunamadı.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s artık yok.|Simgesi kaldırılsın mı?][İptal|Kaldır]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (varsayılan)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Henüz yok: bir tane bulun ya da adresini aşağıya yazın."
+
+msgid "The queue: %d jobs"
+msgstr "Kuyruk: %d iş"
+
+msgid "The queue: empty"
+msgstr "Kuyruk: boş"
+
+msgid "Make default"
+msgstr "Varsayılan yap"
+
+msgid "Test page"
+msgstr "Deneme sayfası"
+
+msgid "Find…"
+msgstr "Bul…"
+
+msgid "Address:"
+msgstr "Adres:"
+
+msgid "Add"
+msgstr "Ekle"
+
+msgid "Nine printers already."
+msgstr "Zaten dokuz yazıcı var."
+
+msgid "Added %.40s: %.60s"
+msgstr "Eklendi %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "%.60s için bir deneme sayfası kuyrukta."
+
+msgid "No printers answered on the network."
+msgstr "Ağda hiçbir yazıcı yanıt vermedi."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Bir adres yazın: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "İş"
+
+msgid "State"
+msgstr "Durum"
+
+msgid "Pages"
+msgstr "Sayfa"
+
+msgid "printing"
+msgstr "yazdırılıyor"
+
+msgid "held"
+msgstr "bekletiliyor"
+
+msgid "failed"
+msgstr "başarısız"
+
+msgid "queued"
+msgstr "kuyrukta"
+
+msgid "Nothing to print."
+msgstr "Yazdırılacak bir şey yok."
+
+msgid "More jobs wait after these."
+msgstr "Bunlardan sonra başka işler bekliyor."
+
+msgid "Cancel job"
+msgstr "İşi iptal et"
+
+msgid "Retry"
+msgstr "Yeniden dene"
+
+msgid "Print queue"
+msgstr "Yazdırma kuyruğu"
+
+msgid "channels"
+msgstr "kanal"
+
+msgid "of"
+msgstr "/"
+
+msgid "streams playing"
+msgstr "akış çalıyor"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Çalışıyor: SOUND.PRG programların sesini karıştırır."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Çalışmıyor: ses çalan ilk program onu başlatır."
+
+msgid "Output: the headphone jack."
+msgstr "Çıkış: kulaklık girişi."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Çıkış: yok (burada kulaklık girişi yok)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Göster"
+
+msgid "Edit"
+msgstr "Düzenle"
+
+msgid "Run"
+msgstr "Çalıştır"
+
+msgid "Previous"
+msgstr "Önceki"
+
+msgid "Next"
+msgstr "Sonraki"
+
+msgid "Page %d of %d"
+msgstr "Sayfa %d / %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Bir kabuk betiği: gösterilsin mi, düzenlensin mi, çalıştırılsın mı?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Bir toplu iş dosyası: gösterilsin mi, düzenlensin mi, çalıştırılsın mı?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s kurulu değil:|bu betiği o çalıştırır.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad kurulu|değil.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Bir program kendi klasöründe|durur: C:\\APPS\\%.30s.|Uygulama olarak yüklensin mi?][İptal|Yükle]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s zaten yüklü.|Değiştirilsin mi?][İptal|Değiştir]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|yüklendi.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s bir uygulama değil:|uygulama, NAME.PRG içeren bir|NAME.gbx klasörü, onu içeren|bir klasör ya da bir programdır.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s bir uygulama.|Uygulamalar'a yüklensin mi,|yoksa olduğu yerde mi açılsın?][İptal|Aç|Yükle]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s bir uygulamanın|adı olamaz.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][%.30s, C:\\APPS içine|yüklenemedi.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s imzalı değil:|onu kimin yaptığını ya da|yapıldığı gibi olduğunu|hiçbir şey söylemiyor. Yine de yüklensin mi?][İptal|Yükle]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s bu bilgisayarın|güvenmediği bir anahtarla|imzalanmış. Yine de yüklensin mi?][İptal|Yükle]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s imzasıyla|eşleşmiyor: imzalandıktan|sonra değiştirilmiş.|Yüklenmedi.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"
+msgstr "[1][%.30s daha yeni bir|GemBSD gerektiriyor: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][OpenTOS ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][OpenTOS sür. π (%s),|revizyon %s||GEM masaüstü, 64 bit,|Raspberry Pi 3 için][ OK |Emeği geçenler]"
+
+msgid "Credits"
+msgstr "Emeği geçenler"
+
+msgid "Keep in Dock"
+msgstr "Dock'ta Tut"
+
+msgid "Remove from Dock"
+msgstr "Dock'tan Kaldır"
+
+msgid "Desktop colour"
+msgstr "Masaüstü rengi"
+
+msgid "Theme's default"
+msgstr "Temanın varsayılanı"
+
+msgid "Muted ST green"
+msgstr "Soluk ST yeşili"
+
+msgid "Slate blue"
+msgstr "Arduvaz mavisi"
+
+msgid "Steel grey"
+msgstr "Çelik grisi"
+
+msgid "Midnight navy"
+msgstr "Gece mavisi"
+
+msgid "Classic ST green"
+msgstr "Klasik ST yeşili"
+
+msgid "Version %s, revision %s"
+msgstr "Sürüm %s, revizyon %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "GEM masaüstü, 64 bit, NetBSD üzerinde"
+
+msgid "Remote login (SSH)"
+msgstr "Uzaktan oturum açma (SSH)"
+
+msgid "On"
+msgstr "Açık"
+
+msgid "Off"
+msgstr "Kapalı"

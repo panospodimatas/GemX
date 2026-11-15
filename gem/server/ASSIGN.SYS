@@ -1,0 +1,8 @@
+; GemBSD's ASSIGN.SYS: what GEMVDI.PRG gives every program's VDI (N6e;
+; OpenTOS's D41).  PATH: vst_load_fonts' folders; then a device's id and
+; its driver: SCREEN and PRINTER are libvdi's own, an .SLB a library in
+; this folder (META.SLB: libmeta.so).
+PATH = /System/Fonts/
+01 SCREEN            ; the display (GEM.PRG's)
+21 PRINTER           ; the printers, 21-30 (D117; N9)
+31 META.SLB          ; GEM metafiles

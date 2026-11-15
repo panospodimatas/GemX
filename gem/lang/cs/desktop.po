@@ -1,0 +1,822 @@
+# OpenTOS (C9b5c) -- the desktop domain in Czech: OpenTOS's strings and OpenTOS's, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Desktop"
+msgstr "Plocha"
+
+msgid "Console"
+msgstr "Konzole"
+
+msgid "Trash"
+msgstr "Koš"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " Položky: %d"
+msgstr[1] " Položky: %d"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][Další okna nelze otevřít:|nejprve jedno zavřete.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Složku nelze vložit|do ní samotné.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Položka s tímto názvem|tam již existuje.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][Nelze to tam přesunout|ani zkopírovat.][ OK ]"
+
+msgid "Install %s?"
+msgstr "Nainstalovat %s?"
+
+msgid "Replace %s with this version?"
+msgstr "Nahradit %s touto verzí?"
+
+msgid "Remove %s?"
+msgstr "Odebrat %s?"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Remove"
+msgstr "Odebrat"
+
+msgid "Install"
+msgstr "Instalovat"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Aplikace se instalují|a odebírají přímo na|zařízení.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Aplikace je složka:|soubor se neinstaluje.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][Složka aplikace obsahuje|její program pojmenovaný|stejně jako složka|(NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][Instalace se nezdařila.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][Odebrat %.30s?|Její nastavení a soubory v|C:\\USER\\APPS\\ zůstanou,|pokud neodeberete vše.][Zrušit|Odebrat|Odebrat vše]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][Odebrání se nezdařilo.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][Koš je prázdný.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Vysypat koš?|Položky ke smazání: %d.][Zrušit|Smazat]"
+msgstr[1] "[2][Vysypat koš?|Položky ke smazání: %d.][Zrušit|Smazat]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Program GEM pro Atari ST|běží pod GEM68, který přijde|v pozdější verzi.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][Program se nepodařilo|spustit.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][Okno konzole se nepodařilo|spustit.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Tento dokument neotevírá|žádná aplikace.][ OK ]"
+
+msgid "Appearance"
+msgstr "Vzhled"
+
+msgid "Theme"
+msgstr "Motiv"
+
+msgid "Light or dark"
+msgstr "Světlý nebo tmavý"
+
+msgid "Light"
+msgstr "Světlý"
+
+msgid "Dark"
+msgstr "Tmavý"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Default"
+msgstr "Výchozí"
+
+msgid "Blue"
+msgstr "Modrá"
+
+msgid "Teal"
+msgstr "Modrozelená"
+
+msgid "Green"
+msgstr "Zelená"
+
+msgid "Yellow"
+msgstr "Žlutá"
+
+msgid "Orange"
+msgstr "Oranžová"
+
+msgid "Red"
+msgstr "Červená"
+
+msgid "Pink"
+msgstr "Růžová"
+
+msgid "Purple"
+msgstr "Fialová"
+
+msgid "Slate"
+msgstr "Břidlicová"
+
+msgid "Accent"
+msgstr "Barva zvýraznění"
+
+msgid "Greek"
+msgstr "Řečtina"
+
+msgid "Russian"
+msgstr "Ruština"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Turečtina"
+
+msgid "Number:"
+msgstr "Číslo:"
+
+msgid "Money:"
+msgstr "Peníze:"
+
+msgid "Date and time:"
+msgstr "Datum a čas:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "Adresa z DHCP při spuštění."
+
+msgid "Its details are shown in a later version."
+msgstr "Podrobnosti zobrazí pozdější verze."
+
+msgid "32-bit colour"
+msgstr "32bitové barvy"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Podle souboru ASSIGN.SYS systému GEM"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Zatím není k dispozici: zvukový server přijde v pozdější verzi."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Zatím není k dispozici: tisk přijde v pozdější verzi."
+
+msgid "Network"
+msgstr "Síť"
+
+msgid "Screen"
+msgstr "Obrazovka"
+
+msgid "Sound"
+msgstr "Zvuk"
+
+msgid "Locale"
+msgstr "Oblast a jazyk"
+
+msgid "Keyboard"
+msgstr "Klávesnice"
+
+msgid "Printers"
+msgstr "Tiskárny"
+
+msgid "Connection"
+msgstr "Připojení"
+
+msgid "The machine's name"
+msgstr "Název počítače"
+
+msgid "Set"
+msgstr "Nastavit"
+
+msgid "Now"
+msgstr "Nyní"
+
+msgid "At GEM's next start"
+msgstr "Při příštím spuštění GEM"
+
+msgid "The firmware's framebuffer, OpenTOS's GEM screen."
+msgstr "Framebuffer firmwaru, obrazovka GEM systému OpenTOS."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG to nastaví při dalším spuštění GEM."
+
+msgid "The sound server"
+msgstr "Zvukový server"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "Motiv, světlý nebo tmavý, a barva zvýraznění."
+
+msgid "Appearance…"
+msgstr "Vzhled…"
+
+msgid "Language and region"
+msgstr "Jazyk a oblast"
+
+msgid "Formats"
+msgstr "Formáty"
+
+msgid "The Atari ST programs' character set"
+msgstr "Znaková sada programů pro Atari ST"
+
+msgid "Programs started from now on use these."
+msgstr "Programy spuštěné od této chvíle je použijí."
+
+msgid "Keyboards"
+msgstr "Klávesnice"
+
+msgid "Add…"
+msgstr "Přidat…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "Vybraná platí ihned, pro všechny programy."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Shift: další klávesnice."
+
+msgid "Try it:"
+msgstr "Vyzkoušejte:"
+
+msgid "Close"
+msgstr "Zavřít"
+
+msgid "Settings"
+msgstr "Nastavení"
+
+msgid "File"
+msgstr "Soubor"
+
+msgid "View"
+msgstr "Zobrazit"
+
+msgid "Options"
+msgstr "Možnosti"
+
+msgid "Information…"
+msgstr "Informace…"
+
+msgid "Open"
+msgstr "Otevřít"
+
+msgid "Info/Rename…"
+msgstr "Info/přejmenovat…"
+
+msgid "New Folder…"
+msgstr "Nová složka…"
+
+msgid "Close window"
+msgstr "Zavřít okno"
+
+msgid "Format…"
+msgstr "Formátovat…"
+
+msgid "To Output"
+msgstr "Přejít na výstup"
+
+msgid "Quit"
+msgstr "Ukončit"
+
+msgid "Show contents"
+msgstr "Zobrazit obsah"
+
+msgid "Empty trash"
+msgstr "Vysypat koš"
+
+msgid "Show as Icons"
+msgstr "Zobrazit jako ikony"
+
+msgid "Show as Text"
+msgstr "Zobrazit jako text"
+
+msgid "Sort by Name"
+msgstr "Řadit podle názvu"
+
+msgid "Sort by Date"
+msgstr "Řadit podle data"
+
+msgid "Sort by Size"
+msgstr "Řadit podle velikosti"
+
+msgid "Sort by Type"
+msgstr "Řadit podle typu"
+
+msgid "Settings…"
+msgstr "Nastavení…"
+
+msgid "Print queue…"
+msgstr "Tisková fronta…"
+
+msgid "Enter Commands"
+msgstr "Zadat příkazy"
+
+msgid "[0][OpenTOS|the GEM Desktop||OpenTOS and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][OpenTOS|Plocha GEM||OpenTOS a GEM, 64bitové,|pro Raspberry Pi][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][Není co zobrazit: žádná|konzole není otevřená.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Ukončit Plochu?|Všechny programy budou|ukončeny.][Ukončit|Zrušit]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Nejprve vyberte soubor|nebo složku.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][Jednotka ani koš nemají|název, který lze změnit.][ OK ]"
+
+msgid "Type:"
+msgstr "Typ:"
+
+msgid "Application"
+msgstr "Aplikace"
+
+msgid "Folder"
+msgstr "Složka"
+
+msgid "Program"
+msgstr "Program"
+
+msgid "In:"
+msgstr "Umístění:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Počet položek: %d"
+msgstr[1] "Počet položek: %d"
+
+msgid "Size:"
+msgstr "Velikost:"
+
+msgid "bytes"
+msgstr "B"
+
+msgid "Changed:"
+msgstr "Změněno:"
+
+msgid "Info/Rename"
+msgstr "Info/přejmenovat"
+
+msgid "Name:"
+msgstr "Název:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][Soubor nemůže mít takový|název.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][Přejmenování se nezdařilo.][ OK ]"
+
+msgid "New Folder"
+msgstr "Nová složka"
+
+msgid "Name of the new folder:"
+msgstr "Název nové složky:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][Složka nemůže mít takový|název.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][Složku se nepodařilo|vytvořit.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "O desktopu…"
+
+msgid "Search…"
+msgstr "Hledat…"
+
+msgid "New folder…"
+msgstr "Nový adresář…"
+
+msgid "Close folder"
+msgstr "Zavřít adresář"
+
+msgid "Close top window"
+msgstr "Zavřít horní okno"
+
+msgid "Cycle windows"
+msgstr "Další okno"
+
+msgid "Select all items"
+msgstr "Vybrat vše"
+
+msgid "Set file mask…"
+msgstr "Nastavit masku…"
+
+msgid "Delete…"
+msgstr "Smazat…"
+
+msgid "Shut down"
+msgstr "Vypnout"
+
+msgid "Show as icons"
+msgstr "Jako ikony"
+
+msgid "Show as text"
+msgstr "Jako text"
+
+msgid "Sort by name"
+msgstr "Podle jména"
+
+msgid "Sort by type"
+msgstr "Podle typu"
+
+msgid "Sort by size"
+msgstr "Podle velikosti"
+
+msgid "Sort by date"
+msgstr "Podle data"
+
+msgid "No sort"
+msgstr "Netříděně"
+
+msgid "Size to fit"
+msgstr "Zarovnat na rozměr"
+
+msgid "Set background…"
+msgstr "Nastavit pozadí…"
+
+msgid "Install icon…"
+msgstr "Instalovat ikonu…"
+
+msgid "Install application…"
+msgstr "Instalovat aplikaci…"
+
+msgid "Install devices"
+msgstr "Instalovat zařízení"
+
+msgid "Remove desktop icon"
+msgstr "Odstranit ikonu z plochy"
+
+msgid "Set preferences…"
+msgstr "Nastavení…"
+
+msgid "Desktop configuration…"
+msgstr "Konfigurace desktopu…"
+
+msgid "Change resolution…"
+msgstr "Změnit rozlišení…"
+
+msgid "Read .INF file…"
+msgstr "Načíst .INF soubor…"
+
+msgid "Save desktop…"
+msgstr "Uložit desktop…"
+
+msgid "Confirm copies:"
+msgstr "Potvrzovat kopírování:"
+
+msgid "Confirm deletes:"
+msgstr "Potvrzovat mazání:"
+
+msgid "Confirm overwrites:"
+msgstr "Potvrzovat přepsání:"
+
+msgid "Yes"
+msgstr "Ano"
+
+msgid "No"
+msgstr "Ne"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Názvy souborů (* a ? zastupují libovolné znaky):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Žádný soubor se nejmenuje|%.40s v %.40s.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Nejprve otevřete okno|složky.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Zobrazené soubory (* a ? zastupují libovolné znaky):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Vypnout?|Všechny programy se ukončí|a Pi se restartuje.][Zrušit|Vypnout]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][Kopírovat položky?|Počet: %d][Zrušit|Kopírovat]"
+msgstr[1] "[2][Kopírovat položky?|Počet: %d][Zrušit|Kopírovat]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][Přesunout položky do koše?|Počet: %d][Zrušit|Smazat]"
+msgstr[1] "[2][Přesunout položky do koše?|Počet: %d][Zrušit|Smazat]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s už tu je.|Nahradit?][Přeskočit|Nahradit]"
+
+msgid "Printer"
+msgstr "Tiskárna"
+
+msgid "Icon:"
+msgstr "Ikona:"
+
+msgid "Window"
+msgstr "Okno"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Boot status:"
+msgstr "Boot status:"
+
+msgid "Default dir:"
+msgstr "Adresář:"
+
+msgid "Parameter:"
+msgstr "Parametr:"
+
+msgid "Full path"
+msgstr "Plná cesta"
+
+msgid "File name"
+msgstr "Jen jméno"
+
+msgid "Arguments: ___________"
+msgstr "Argumenty: ___________"
+
+msgid "Document type: ___"
+msgstr "Typ dokumentu: ___"
+
+msgid "Install as: F__"
+msgstr "Instalovat jako: F__"
+
+msgid "Hard disk"
+msgstr "Pevný disk"
+
+msgid "Floppy disk"
+msgstr "Disketa"
+
+msgid "Removable disk"
+msgstr "Vyměnitelný disk"
+
+msgid "Document"
+msgstr "Dokument"
+
+msgid "RAM disk"
+msgstr "RAM disk"
+
+msgid "System"
+msgstr "Systém"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Popisek ikony:"
+
+msgid "Files named:"
+msgstr "Soubory s názvem:"
+
+msgid "Default viewer"
+msgstr "Výchozí prohlížeč"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][Tisk přijde v pozdější|verzi.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Nejprve vyberte program.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Nejprve vyberte ikonu.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Plochu nelze uložit.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][Tento soubor nelze přečíst.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s už neexistuje.|Odebrat jeho ikonu?][Zrušit|Odebrat]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (výchozí)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Zatím žádná: vyhledejte ji nebo zadejte níže její adresu."
+
+msgid "The queue: %d jobs"
+msgstr "Fronta: %d úloh"
+
+msgid "The queue: empty"
+msgstr "Fronta: prázdná"
+
+msgid "Make default"
+msgstr "Nastavit výchozí"
+
+msgid "Test page"
+msgstr "Zkušební stránka"
+
+msgid "Find…"
+msgstr "Hledat…"
+
+msgid "Address:"
+msgstr "Adresa:"
+
+msgid "Add"
+msgstr "Přidat"
+
+msgid "Nine printers already."
+msgstr "Už devět tiskáren."
+
+msgid "Added %.40s: %.60s"
+msgstr "Přidána %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "Zkušební stránka ve frontě pro %.60s."
+
+msgid "No printers answered on the network."
+msgstr "Žádná tiskárna v síti neodpověděla."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Zadejte adresu: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Úloha"
+
+msgid "State"
+msgstr "Stav"
+
+msgid "Pages"
+msgstr "Stránky"
+
+msgid "printing"
+msgstr "tiskne se"
+
+msgid "held"
+msgstr "pozastaveno"
+
+msgid "failed"
+msgstr "selhalo"
+
+msgid "queued"
+msgstr "ve frontě"
+
+msgid "Nothing to print."
+msgstr "Nic k tisku."
+
+msgid "More jobs wait after these."
+msgstr "Po nich čekají další úlohy."
+
+msgid "Cancel job"
+msgstr "Zrušit úlohu"
+
+msgid "Retry"
+msgstr "Znovu"
+
+msgid "Print queue"
+msgstr "Tisková fronta"
+
+msgid "channels"
+msgstr "kanály"
+
+msgid "of"
+msgstr "z"
+
+msgid "streams playing"
+msgstr "proudů hraje"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Běží: SOUND.PRG míchá zvuk programů."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Neběží: spustí ho první program, který přehrává zvuk."
+
+msgid "Output: the headphone jack."
+msgstr "Výstup: konektor sluchátek."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Výstup: žádný (zde není konektor sluchátek)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Zobrazit"
+
+msgid "Edit"
+msgstr "Upravit"
+
+msgid "Run"
+msgstr "Spustit"
+
+msgid "Previous"
+msgstr "Předchozí"
+
+msgid "Next"
+msgstr "Další"
+
+msgid "Page %d of %d"
+msgstr "Strana %d z %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Skript shellu: zobrazit, upravit, nebo spustit?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Dávkový soubor: zobrazit, upravit, nebo spustit?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s není nainstalován:|právě on spouští tento skript.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad není|nainstalován.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Program patří do vlastní|složky: C:\\APPS\\%.30s.|Nainstalovat jako aplikaci?][Zrušit|Instalovat]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s už je nainstalován.|Nahradit?][Zrušit|Nahradit]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|je nainstalován.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s není aplikace:|tou je složka NAME.gbx|se souborem NAME.PRG, složka|s ním, nebo program.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s je aplikace.|Nainstalovat do Aplikací,|nebo otevřít tam, kde je?][Zrušit|Otevřít|Instalovat]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s nemůže být|názvem aplikace.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][%.30s nelze|nainstalovat do C:\\APPS.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s není podepsán:|nic neříká, kdo ho vytvořil,|ani že je takový, jak ho udělal.|Přesto nainstalovat?][Zrušit|Instalovat]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s je podepsán klíčem,|kterému tento počítač nevěří.|Přesto nainstalovat?][Zrušit|Instalovat]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s neodpovídá svému|podpisu: po podepsání byl|změněn. Nebyl nainstalován.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"
+msgstr "[1][%.30s potřebuje novější|GemBSD: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][OpenTOS ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][OpenTOS ver. π (%s),|revize %s||Plocha GEM, 64bitová,|pro Raspberry Pi 3][ OK |Poděkování]"
+
+msgid "Credits"
+msgstr "Poděkování"
+
+msgid "Keep in Dock"
+msgstr "Ponechat v Docku"
+
+msgid "Remove from Dock"
+msgstr "Odstranit z Docku"
+
+msgid "Desktop colour"
+msgstr "Barva plochy"
+
+msgid "Theme's default"
+msgstr "Výchozí podle motivu"
+
+msgid "Muted ST green"
+msgstr "Tlumená zelená ST"
+
+msgid "Slate blue"
+msgstr "Břidlicově modrá"
+
+msgid "Steel grey"
+msgstr "Ocelově šedá"
+
+msgid "Midnight navy"
+msgstr "Půlnoční modrá"
+
+msgid "Classic ST green"
+msgstr "Klasická zelená ST"
+
+msgid "Version %s, revision %s"
+msgstr "Verze %s, revize %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "Pracovní plocha GEM, 64bitová, na NetBSD"
+
+msgid "Remote login (SSH)"
+msgstr "Vzdálené přihlášení (SSH)"
+
+msgid "On"
+msgstr "Zapnuto"
+
+msgid "Off"
+msgstr "Vypnuto"

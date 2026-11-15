@@ -1,0 +1,822 @@
+# OpenTOS (C9b5c) -- the desktop domain in Romanian: OpenTOS's strings and OpenTOS's, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Console"
+msgstr "Consolă"
+
+msgid "Trash"
+msgstr "Coș"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d element"
+msgstr[1] " Elemente: %d"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][Nu se mai pot deschide|ferestre: închideți|mai întâi una.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Un dosar nu poate fi pus|în el însuși.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Acolo există deja un|element cu acest nume.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][Nu a putut fi mutat|sau copiat acolo.][ OK ]"
+
+msgid "Install %s?"
+msgstr "Instalați %s?"
+
+msgid "Replace %s with this version?"
+msgstr "Înlocuiți %s cu această versiune?"
+
+msgid "Remove %s?"
+msgstr "Eliminați %s?"
+
+msgid "Cancel"
+msgstr "Anulare"
+
+msgid "Remove"
+msgstr "Elimină"
+
+msgid "Install"
+msgstr "Instalează"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Aplicațiile se instalează|și se elimină doar|pe calculatorul însuși.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][O aplicație este un dosar:|un fișier nu se instalează.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][Dosarul unei aplicații|conține programul ei, cu|același nume ca dosarul|(NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][Nu a putut fi instalat.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][Eliminați %.30s?|Setările și fișierele sale|din C:\\USER\\APPS\\ rămân,|dacă nu eliminați tot.][Anulare|Elimină|Elimină tot]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][Nu a putut fi eliminat.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][Coșul este gol.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Goliți coșul?|%d element va fi șters.][Anulare|Șterge]"
+msgstr[1] "[2][Goliți coșul?|Elementele din el (%d)|vor fi șterse.][Anulare|Șterge]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Un program GEM pentru Atari ST|rulează sub GEM68, care|vine într-o versiune|ulterioară.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][Programul nu a putut fi|pornit.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][Fereastra consolei nu a|putut fi pornită.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Nicio aplicație nu|deschide acest document.][ OK ]"
+
+msgid "Appearance"
+msgstr "Aspect"
+
+msgid "Theme"
+msgstr "Temă"
+
+msgid "Light or dark"
+msgstr "Luminoasă sau întunecată"
+
+msgid "Light"
+msgstr "Luminoasă"
+
+msgid "Dark"
+msgstr "Întunecată"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Default"
+msgstr "Implicit"
+
+msgid "Blue"
+msgstr "Albastru"
+
+msgid "Teal"
+msgstr "Turcoaz"
+
+msgid "Green"
+msgstr "Verde"
+
+msgid "Yellow"
+msgstr "Galben"
+
+msgid "Orange"
+msgstr "Portocaliu"
+
+msgid "Red"
+msgstr "Roșu"
+
+msgid "Pink"
+msgstr "Roz"
+
+msgid "Purple"
+msgstr "Violet"
+
+msgid "Slate"
+msgstr "Ardezie"
+
+msgid "Accent"
+msgstr "Culoare de accent"
+
+msgid "Greek"
+msgstr "Greacă"
+
+msgid "Russian"
+msgstr "Rusă"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Turcă"
+
+msgid "Number:"
+msgstr "Număr:"
+
+msgid "Money:"
+msgstr "Bani:"
+
+msgid "Date and time:"
+msgstr "Data și ora:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "Adresa prin DHCP, la pornire."
+
+msgid "Its details are shown in a later version."
+msgstr "Detaliile vor fi afișate într-o versiune ulterioară."
+
+msgid "32-bit colour"
+msgstr "Culoare pe 32 de biți"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Conform ASSIGN.SYS al GEM"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Încă nu există: serverul de sunet vine într-o versiune ulterioară."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Încă nu există: tipărirea vine într-o versiune ulterioară."
+
+msgid "Network"
+msgstr "Rețea"
+
+msgid "Screen"
+msgstr "Ecran"
+
+msgid "Sound"
+msgstr "Sunet"
+
+msgid "Locale"
+msgstr "Regiune și limbă"
+
+msgid "Keyboard"
+msgstr "Tastatură"
+
+msgid "Printers"
+msgstr "Imprimante"
+
+msgid "Connection"
+msgstr "Conexiune"
+
+msgid "The machine's name"
+msgstr "Numele calculatorului"
+
+msgid "Set"
+msgstr "Setează"
+
+msgid "Now"
+msgstr "Acum"
+
+msgid "At GEM's next start"
+msgstr "La următoarea pornire a GEM"
+
+msgid "The firmware's framebuffer, OpenTOS's GEM screen."
+msgstr "Framebuffer-ul firmware-ului, ecranul GEM al OpenTOS."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG îl setează când GEM pornește din nou."
+
+msgid "The sound server"
+msgstr "Serverul de sunet"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "Tema, luminoasă sau întunecată, și culoarea de accent."
+
+msgid "Appearance…"
+msgstr "Aspect…"
+
+msgid "Language and region"
+msgstr "Limbă și regiune"
+
+msgid "Formats"
+msgstr "Formate"
+
+msgid "The Atari ST programs' character set"
+msgstr "Setul de caractere al programelor Atari ST"
+
+msgid "Programs started from now on use these."
+msgstr "Programele pornite de acum înainte le folosesc."
+
+msgid "Keyboards"
+msgstr "Tastaturi"
+
+msgid "Add…"
+msgstr "Adaugă…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "Cea aleasă se aplică imediat, pentru toate programele."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Shift: tastatura următoare."
+
+msgid "Try it:"
+msgstr "Încercați:"
+
+msgid "Close"
+msgstr "Închide"
+
+msgid "Settings"
+msgstr "Setări"
+
+msgid "File"
+msgstr "Fișier"
+
+msgid "View"
+msgstr "Vizualizare"
+
+msgid "Options"
+msgstr "Opțiuni"
+
+msgid "Information…"
+msgstr "Informații…"
+
+msgid "Open"
+msgstr "Deschide"
+
+msgid "Info/Rename…"
+msgstr "Informații/Redenumire…"
+
+msgid "New Folder…"
+msgstr "Dosar nou…"
+
+msgid "Close window"
+msgstr "Închide fereastra"
+
+msgid "Format…"
+msgstr "Formatare…"
+
+msgid "To Output"
+msgstr "La ieșire"
+
+msgid "Quit"
+msgstr "Ieșire"
+
+msgid "Show contents"
+msgstr "Afișează conținutul"
+
+msgid "Empty trash"
+msgstr "Golește coșul"
+
+msgid "Show as Icons"
+msgstr "Afișează ca pictograme"
+
+msgid "Show as Text"
+msgstr "Afișează ca text"
+
+msgid "Sort by Name"
+msgstr "Sortează după nume"
+
+msgid "Sort by Date"
+msgstr "Sortează după dată"
+
+msgid "Sort by Size"
+msgstr "Sortează după mărime"
+
+msgid "Sort by Type"
+msgstr "Sortează după tip"
+
+msgid "Settings…"
+msgstr "Setări…"
+
+msgid "Print queue…"
+msgstr "Coadă de tipărire…"
+
+msgid "Enter Commands"
+msgstr "Introducere comenzi"
+
+msgid "[0][OpenTOS|the GEM Desktop||OpenTOS and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][OpenTOS|Desktopul GEM||OpenTOS și GEM, pe 64 de biți,|pentru Raspberry Pi][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][Nu există ieșire de afișat:|nicio consolă nu e deschisă.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Ieșiți din Desktop?|Toate programele vor fi|închise.][Ieșire|Anulare]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Mai întâi alegeți un fișier|sau un dosar.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][O unitate și coșul nu au|un nume de schimbat.][ OK ]"
+
+msgid "Type:"
+msgstr "Tip:"
+
+msgid "Application"
+msgstr "Aplicație"
+
+msgid "Folder"
+msgstr "Dosar"
+
+msgid "Program"
+msgstr "Program"
+
+msgid "In:"
+msgstr "În:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Conține %d element"
+msgstr[1] "Conține elemente: %d"
+
+msgid "Size:"
+msgstr "Mărime:"
+
+msgid "bytes"
+msgstr "octeți"
+
+msgid "Changed:"
+msgstr "Modificat:"
+
+msgid "Info/Rename"
+msgstr "Informații/Redenumire"
+
+msgid "Name:"
+msgstr "Nume:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][Acesta nu este un nume|valid de fișier.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][Nu a putut fi redenumit.][ OK ]"
+
+msgid "New Folder"
+msgstr "Dosar nou"
+
+msgid "Name of the new folder:"
+msgstr "Numele dosarului nou:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][Acesta nu este un nume|valid de dosar.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][Dosarul nu a putut fi|creat.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "Info despre birou…"
+
+msgid "Search…"
+msgstr "Căutaţi…"
+
+msgid "New folder…"
+msgstr "Dosar nou…"
+
+msgid "Close folder"
+msgstr "Închideţi dosarul"
+
+msgid "Close top window"
+msgstr "Înch. fereastra de sus"
+
+msgid "Cycle windows"
+msgstr "Ciclul ferestrelor"
+
+msgid "Select all items"
+msgstr "Selectaţi toate"
+
+msgid "Set file mask…"
+msgstr "Setaţi masca de fişier…"
+
+msgid "Delete…"
+msgstr "Ştergeţi…"
+
+msgid "Shut down"
+msgstr "Opriţi"
+
+msgid "Show as icons"
+msgstr "Afişaţi ca icoane"
+
+msgid "Show as text"
+msgstr "Afişaţi ca text"
+
+msgid "Sort by name"
+msgstr "Sortaţi după nume"
+
+msgid "Sort by type"
+msgstr "Sortaţi după tip"
+
+msgid "Sort by size"
+msgstr "Sortaţi după mărime"
+
+msgid "Sort by date"
+msgstr "Sortaţi după dată"
+
+msgid "No sort"
+msgstr "Nu sortaţi"
+
+msgid "Size to fit"
+msgstr "Fereastra ideală"
+
+msgid "Set background…"
+msgstr "Setaţi fundalul…"
+
+msgid "Install icon…"
+msgstr "Instalaţi icoana…"
+
+msgid "Install application…"
+msgstr "Instalaţi aplicaţia…"
+
+msgid "Install devices"
+msgstr "Instalaţi dispozitive"
+
+msgid "Remove desktop icon"
+msgstr "Eliminaţi icoana de pe birou"
+
+msgid "Set preferences…"
+msgstr "Setaţi preferinţele…"
+
+msgid "Desktop configuration…"
+msgstr "Configuraţie de birou…"
+
+msgid "Change resolution…"
+msgstr "Schimbaţi rezoluţia…"
+
+msgid "Read .INF file…"
+msgstr "Citiţi fişierul .INF…"
+
+msgid "Save desktop…"
+msgstr "Salvare birou…"
+
+msgid "Confirm copies:"
+msgstr "Confirmaţi ştergerile:"
+
+msgid "Confirm deletes:"
+msgstr "Confirmer effacement:"
+
+msgid "Confirm overwrites:"
+msgstr "Confirmaţi suprascrierile:"
+
+msgid "Yes"
+msgstr "Da"
+
+msgid "No"
+msgstr "Nu"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Numele fișierelor (* și ? înlocuiesc orice):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Niciun fișier nu se numește|%.40s în %.40s.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Deschideți întâi fereastra|unui dosar.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Fișierele afișate (* și ? înlocuiesc orice):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Oprire?|Toate programele se închid,|apoi Pi-ul repornește.][Anulare|Oprire]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][Copiați %d element?][Anulare|Copiere]"
+msgstr[1] "[2][Copiați elementele (%d)?][Anulare|Copiere]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][Mutați %d element în coș?][Anulare|Șterge]"
+msgstr[1] "[2][Mutați elementele (%d)|în coș?][Anulare|Șterge]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s există deja aici.|Îl înlocuiți?][Omitere|Înlocuire]"
+
+msgid "Printer"
+msgstr "Imprimantă"
+
+msgid "Icon:"
+msgstr "Icoana:"
+
+msgid "Window"
+msgstr "Fereastra"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Normal"
+msgstr "Normală"
+
+msgid "Boot status:"
+msgstr "Starea de boot:"
+
+msgid "Default dir:"
+msgstr "Dir implicit:"
+
+msgid "Parameter:"
+msgstr "Parametru:"
+
+msgid "Full path"
+msgstr "Calea"
+
+msgid "File name"
+msgstr "Nume"
+
+msgid "Arguments: ___________"
+msgstr "Argumente: ___________"
+
+msgid "Document type: ___"
+msgstr "Tipul de document: ___"
+
+msgid "Install as: F__"
+msgstr "Instalaţi ca: F__"
+
+msgid "Hard disk"
+msgstr "Disc dur"
+
+msgid "Floppy disk"
+msgstr "Dischetă"
+
+msgid "Removable disk"
+msgstr "Disc amovibil"
+
+msgid "Document"
+msgstr "Document"
+
+msgid "RAM disk"
+msgstr "Disc RAM"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Eticheta pictogramei:"
+
+msgid "Files named:"
+msgstr "Fișierele numite:"
+
+msgid "Default viewer"
+msgstr "Vizualizator implicit"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][Tipărirea vine într-o|versiune ulterioară.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Selectați întâi|un program.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Selectați întâi|o pictogramă.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Desktopul nu a putut|fi salvat.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][Fișierul nu a putut|fi citit.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s nu mai există.|Eliminați pictograma?][Anulare|Elimină]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (implicită)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Niciuna încă: căutați una sau scrieți adresa ei mai jos."
+
+msgid "The queue: %d jobs"
+msgstr "Coada: %d lucrări"
+
+msgid "The queue: empty"
+msgstr "Coada: goală"
+
+msgid "Make default"
+msgstr "Fă implicită"
+
+msgid "Test page"
+msgstr "Pagină de test"
+
+msgid "Find…"
+msgstr "Caută…"
+
+msgid "Address:"
+msgstr "Adresă:"
+
+msgid "Add"
+msgstr "Adaugă"
+
+msgid "Nine printers already."
+msgstr "Deja nouă imprimante."
+
+msgid "Added %.40s: %.60s"
+msgstr "Adăugată %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "O pagină de test în coadă pentru %.60s."
+
+msgid "No printers answered on the network."
+msgstr "Nicio imprimantă nu a răspuns în rețea."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Scrieți o adresă: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Lucrare"
+
+msgid "State"
+msgstr "Stare"
+
+msgid "Pages"
+msgstr "Pagini"
+
+msgid "printing"
+msgstr "se tipărește"
+
+msgid "held"
+msgstr "reținută"
+
+msgid "failed"
+msgstr "eșuată"
+
+msgid "queued"
+msgstr "în coadă"
+
+msgid "Nothing to print."
+msgstr "Nimic de tipărit."
+
+msgid "More jobs wait after these."
+msgstr "Mai multe lucrări așteaptă după acestea."
+
+msgid "Cancel job"
+msgstr "Anulează lucrarea"
+
+msgid "Retry"
+msgstr "Reîncearcă"
+
+msgid "Print queue"
+msgstr "Coadă de tipărire"
+
+msgid "channels"
+msgstr "canale"
+
+msgid "of"
+msgstr "din"
+
+msgid "streams playing"
+msgstr "fluxuri redate"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Pornit: SOUND.PRG mixează sunetul programelor."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Oprit: îl pornește primul program care redă sunet."
+
+msgid "Output: the headphone jack."
+msgstr "Ieșire: mufa de căști."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Ieșire: niciuna (nu există mufă de căști aici)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Afișează"
+
+msgid "Edit"
+msgstr "Editează"
+
+msgid "Run"
+msgstr "Rulează"
+
+msgid "Previous"
+msgstr "Anterioara"
+
+msgid "Next"
+msgstr "Următoarea"
+
+msgid "Page %d of %d"
+msgstr "Pagina %d din %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Un script shell: îl afișați, îl editați sau îl rulați?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Un fișier batch: îl afișați, îl editați sau îl rulați?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s nu este instalat:|el rulează acest script.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad nu este|instalat.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Un program stă într-un dosar|al lui: C:\\APPS\\%.30s.|Îl instalați ca aplicație?][Anulare|Instalează]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s este deja instalat.|Îl înlocuiți?][Anulare|Înlocuire]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|este instalat.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s nu este o aplicație:|aceasta e un dosar NAME.gbx|cu NAME.PRG, un dosar care|îl conține, sau un program.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s este o aplicație.|O instalați în Aplicații,|sau o deschideți acolo unde e?][Anulare|Deschide|Instalează]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s nu poate fi|numele unei aplicații.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][%.30s nu a putut fi|instalat în C:\\APPS.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s nu este semnat:|nimic nu spune cine l-a făcut,|nici că e așa cum a fost făcut.|Îl instalați totuși?][Anulare|Instalează]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s este semnat cu o cheie|în care acest calculator nu|are încredere. Îl instalați totuși?][Anulare|Instalează]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s nu se potrivește cu|semnătura sa: a fost schimbat|după semnare. Nu a fost|instalat.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"
+msgstr "[1][%.30s are nevoie de un|GemBSD mai nou: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][OpenTOS ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][OpenTOS ver. π (%s),|revizia %s||Desktopul GEM, pe 64 de biți,|pentru Raspberry Pi 3][ OK |Mulțumiri]"
+
+msgid "Credits"
+msgstr "Mulțumiri"
+
+msgid "Keep in Dock"
+msgstr "Păstrează în Dock"
+
+msgid "Remove from Dock"
+msgstr "Elimină din Dock"
+
+msgid "Desktop colour"
+msgstr "Culoarea biroului"
+
+msgid "Theme's default"
+msgstr "Implicit temei"
+
+msgid "Muted ST green"
+msgstr "Verde ST estompat"
+
+msgid "Slate blue"
+msgstr "Albastru ardezie"
+
+msgid "Steel grey"
+msgstr "Gri oțel"
+
+msgid "Midnight navy"
+msgstr "Bleumarin"
+
+msgid "Classic ST green"
+msgstr "Verde ST clasic"
+
+msgid "Version %s, revision %s"
+msgstr "Versiunea %s, revizia %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "Biroul GEM, pe 64 de biți, pe NetBSD"
+
+msgid "Remote login (SSH)"
+msgstr "Autentificare la distanță (SSH)"
+
+msgid "On"
+msgstr "Pornit"
+
+msgid "Off"
+msgstr "Oprit"

@@ -1,0 +1,822 @@
+# OpenTOS (C9b5c) -- the desktop domain in Hungarian: OpenTOS's strings and OpenTOS's, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Desktop"
+msgstr "Asztal"
+
+msgid "Console"
+msgstr "Konzol"
+
+msgid "Trash"
+msgstr "Lomtár"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d elem"
+msgstr[1] " %d elem"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][Nincs több ablak: előbb|zárjon be egyet.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Egy mappa nem helyezhető|önmagába.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Ott már van egy ilyen|nevű elem.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][Nem sikerült oda áthelyezni|vagy másolni.][ OK ]"
+
+msgid "Install %s?"
+msgstr "%s telepítése?"
+
+msgid "Replace %s with this version?"
+msgstr "%s cseréje erre a verzióra?"
+
+msgid "Remove %s?"
+msgstr "%s eltávolítása?"
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Remove"
+msgstr "Eltávolítás"
+
+msgid "Install"
+msgstr "Telepítés"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Alkalmazásokat csak magán|a gépen lehet telepíteni|és eltávolítani.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Az alkalmazás egy mappa:|fájl nem telepíthető.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][Az alkalmazás mappája|tartalmazza a programját,|amely a mappa nevét viseli|(NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][Nem sikerült telepíteni.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][%.30s eltávolítása?|Beállításai és fájljai a|C:\\USER\\APPS\\ mappában|megmaradnak, hacsak nem|távolít el mindent.][Mégse|Eltávolítás|Mindent]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][Nem sikerült eltávolítani.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][A Lomtár üres.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Kiüríti a Lomtárt?|Benne %d elem törlődik.][Mégse|Törlés]"
+msgstr[1] "[2][Kiüríti a Lomtárt?|Benne %d elem törlődik.][Mégse|Törlés]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Egy Atari ST GEM-program|a GEM68 alatt fut, amely egy|későbbi verzióban érkezik.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][A programot nem sikerült|elindítani.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][A konzolablakot nem|sikerült elindítani.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Egyik alkalmazás sem nyitja|meg ezt a dokumentumot.][ OK ]"
+
+msgid "Appearance"
+msgstr "Megjelenés"
+
+msgid "Theme"
+msgstr "Téma"
+
+msgid "Light or dark"
+msgstr "Világos vagy sötét"
+
+msgid "Light"
+msgstr "Világos"
+
+msgid "Dark"
+msgstr "Sötét"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Default"
+msgstr "Alapértelmezett"
+
+msgid "Blue"
+msgstr "Kék"
+
+msgid "Teal"
+msgstr "Kékeszöld"
+
+msgid "Green"
+msgstr "Zöld"
+
+msgid "Yellow"
+msgstr "Sárga"
+
+msgid "Orange"
+msgstr "Narancs"
+
+msgid "Red"
+msgstr "Piros"
+
+msgid "Pink"
+msgstr "Rózsaszín"
+
+msgid "Purple"
+msgstr "Lila"
+
+msgid "Slate"
+msgstr "Palaszürke"
+
+msgid "Accent"
+msgstr "Kiemelőszín"
+
+msgid "Greek"
+msgstr "Görög"
+
+msgid "Russian"
+msgstr "Orosz"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Török"
+
+msgid "Number:"
+msgstr "Szám:"
+
+msgid "Money:"
+msgstr "Pénz:"
+
+msgid "Date and time:"
+msgstr "Dátum és idő:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "A címét DHCP-n kapja, induláskor."
+
+msgid "Its details are shown in a later version."
+msgstr "A részleteket egy későbbi verzió mutatja."
+
+msgid "32-bit colour"
+msgstr "32 bites szín"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Ahogy a GEM ASSIGN.SYS fájlja megadja"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Még nincs kész: a hangkiszolgáló egy későbbi verzióban érkezik."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Még nincs kész: a nyomtatás egy későbbi verzióban érkezik."
+
+msgid "Network"
+msgstr "Hálózat"
+
+msgid "Screen"
+msgstr "Képernyő"
+
+msgid "Sound"
+msgstr "Hang"
+
+msgid "Locale"
+msgstr "Terület és nyelv"
+
+msgid "Keyboard"
+msgstr "Billentyűzet"
+
+msgid "Printers"
+msgstr "Nyomtatók"
+
+msgid "Connection"
+msgstr "Kapcsolat"
+
+msgid "The machine's name"
+msgstr "A gép neve"
+
+msgid "Set"
+msgstr "Beállít"
+
+msgid "Now"
+msgstr "Most"
+
+msgid "At GEM's next start"
+msgstr "A GEM következő indításakor"
+
+msgid "The firmware's framebuffer, OpenTOS's GEM screen."
+msgstr "A firmware képpuffere, az OpenTOS GEM-képernyője."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "A GEMVDI.PRG állítja be, amikor a GEM újraindul."
+
+msgid "The sound server"
+msgstr "A hangkiszolgáló"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "A téma, világos vagy sötét, és a kiemelőszín."
+
+msgid "Appearance…"
+msgstr "Megjelenés…"
+
+msgid "Language and region"
+msgstr "Nyelv és terület"
+
+msgid "Formats"
+msgstr "Formátumok"
+
+msgid "The Atari ST programs' character set"
+msgstr "Az Atari ST programok karakterkészlete"
+
+msgid "Programs started from now on use these."
+msgstr "Az ezután indított programok ezeket használják."
+
+msgid "Keyboards"
+msgstr "Billentyűzetek"
+
+msgid "Add…"
+msgstr "Hozzáadás…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "A kiválasztott azonnal érvényes, minden programban."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Shift: a következő billentyűzet."
+
+msgid "Try it:"
+msgstr "Próbálja ki:"
+
+msgid "Close"
+msgstr "Bezárás"
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "File"
+msgstr "Fájl"
+
+msgid "View"
+msgstr "Nézet"
+
+msgid "Options"
+msgstr "Opciók"
+
+msgid "Information…"
+msgstr "Információ…"
+
+msgid "Open"
+msgstr "Megnyitás"
+
+msgid "Info/Rename…"
+msgstr "Infó/átnevezés…"
+
+msgid "New Folder…"
+msgstr "Új mappa…"
+
+msgid "Close window"
+msgstr "Ablak bezárása"
+
+msgid "Format…"
+msgstr "Formázás…"
+
+msgid "To Output"
+msgstr "Ugrás a kimenetre"
+
+msgid "Quit"
+msgstr "Kilépés"
+
+msgid "Show contents"
+msgstr "Tartalom megjelenítése"
+
+msgid "Empty trash"
+msgstr "Lomtár ürítése"
+
+msgid "Show as Icons"
+msgstr "Megjelenítés ikonként"
+
+msgid "Show as Text"
+msgstr "Megjelenítés szövegként"
+
+msgid "Sort by Name"
+msgstr "Rendezés név szerint"
+
+msgid "Sort by Date"
+msgstr "Rendezés dátum szerint"
+
+msgid "Sort by Size"
+msgstr "Rendezés méret szerint"
+
+msgid "Sort by Type"
+msgstr "Rendezés típus szerint"
+
+msgid "Settings…"
+msgstr "Beállítások…"
+
+msgid "Print queue…"
+msgstr "Nyomtatási sor…"
+
+msgid "Enter Commands"
+msgstr "Parancsok bevitele"
+
+msgid "[0][OpenTOS|the GEM Desktop||OpenTOS and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][OpenTOS|a GEM Asztal||OpenTOS és GEM, 64 bites,|a Raspberry Pi számára][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][Nincs megjeleníthető kimenet:|nincs nyitott konzol.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Kilép az Asztalból?|Minden program leáll.][Kilépés|Mégse]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Előbb jelöljön ki egy fájlt|vagy mappát.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][A meghajtók és a Lomtár|neve nem módosítható.][ OK ]"
+
+msgid "Type:"
+msgstr "Típus:"
+
+msgid "Application"
+msgstr "Alkalmazás"
+
+msgid "Folder"
+msgstr "Mappa"
+
+msgid "Program"
+msgstr "Program"
+
+msgid "In:"
+msgstr "Hely:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "%d elemet tartalmaz"
+msgstr[1] "%d elemet tartalmaz"
+
+msgid "Size:"
+msgstr "Méret:"
+
+msgid "bytes"
+msgstr "bájt"
+
+msgid "Changed:"
+msgstr "Módosítva:"
+
+msgid "Info/Rename"
+msgstr "Infó/átnevezés"
+
+msgid "Name:"
+msgstr "Név:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][Ez nem érvényes fájlnév.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][Nem sikerült átnevezni.][ OK ]"
+
+msgid "New Folder"
+msgstr "Új mappa"
+
+msgid "Name of the new folder:"
+msgstr "Az új mappa neve:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][Ez nem érvényes mappanév.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][Nem sikerült létrehozni|a mappát.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "Névjegy…"
+
+msgid "Search…"
+msgstr "Keresés…"
+
+msgid "New folder…"
+msgstr "Új mappa…"
+
+msgid "Close folder"
+msgstr "Mappa bezárása"
+
+msgid "Close top window"
+msgstr "Ablak bezárása"
+
+msgid "Cycle windows"
+msgstr "Ablakváltás"
+
+msgid "Select all items"
+msgstr "Összes kijelölése"
+
+msgid "Set file mask…"
+msgstr "Fájl maszk beállítás"
+
+msgid "Delete…"
+msgstr "Törlés…"
+
+msgid "Shut down"
+msgstr "Leállítás"
+
+msgid "Show as icons"
+msgstr "Ikonként mutat"
+
+msgid "Show as text"
+msgstr "Szövegként mutat"
+
+msgid "Sort by name"
+msgstr "Rendezés: Név"
+
+msgid "Sort by type"
+msgstr "Rendezés: Típus"
+
+msgid "Sort by size"
+msgstr "Rendezés: Méret"
+
+msgid "Sort by date"
+msgstr "Rendezés: Dátum"
+
+msgid "No sort"
+msgstr "Nincs rendezés"
+
+msgid "Size to fit"
+msgstr "Átméretezés"
+
+msgid "Set background…"
+msgstr "Háttér beállítása…"
+
+msgid "Install icon…"
+msgstr "Ikon telepítése…"
+
+msgid "Install application…"
+msgstr "Program telepítése…"
+
+msgid "Install devices"
+msgstr "Eszköz telepítése.."
+
+msgid "Remove desktop icon"
+msgstr "Ikon eltávolítása…"
+
+msgid "Set preferences…"
+msgstr "Beállítások…"
+
+msgid "Desktop configuration…"
+msgstr "Asztal beállítása…"
+
+msgid "Change resolution…"
+msgstr "Képernyő beállítása…"
+
+msgid "Read .INF file…"
+msgstr ".INF fájl olvasása…"
+
+msgid "Save desktop…"
+msgstr "Asztal mentése…"
+
+msgid "Confirm copies:"
+msgstr "Másolás megerősítése:"
+
+msgid "Confirm deletes:"
+msgstr "Törlés megerősítése:"
+
+msgid "Confirm overwrites:"
+msgstr "Felülírás megerősítése:"
+
+msgid "Yes"
+msgstr "Igen"
+
+msgid "No"
+msgstr "Nem"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "A fájlok neve (a * és a ? bármit helyettesít):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Nincs %.40s nevű fájl|itt: %.40s.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Előbb nyisson meg egy|mappaablakot.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "A megjelenített fájlok (a * és a ? bármit helyettesít):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Leállítás?|Minden program bezárul,|majd a Pi újraindul.][Mégse|Leállítás]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][Átmásol %d elemet?][Mégse|Másolás]"
+msgstr[1] "[2][Átmásol %d elemet?][Mégse|Másolás]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][Áthelyez %d elemet|ide: Lomtár?][Mégse|Törlés]"
+msgstr[1] "[2][Áthelyez %d elemet|ide: Lomtár?][Mégse|Törlés]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s már létezik itt.|Lecseréli?][Kihagyás|Csere]"
+
+msgid "Printer"
+msgstr "Nyomtató"
+
+msgid "Icon:"
+msgstr "Ikon:"
+
+msgid "Window"
+msgstr "Ablak"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Normal"
+msgstr "Normál"
+
+msgid "Boot status:"
+msgstr "Indítás:"
+
+msgid "Default dir:"
+msgstr "Mappa:"
+
+msgid "Parameter:"
+msgstr "Paraméter:"
+
+msgid "Full path"
+msgstr "Útvonal"
+
+msgid "File name"
+msgstr "Fájlnév"
+
+msgid "Arguments: ___________"
+msgstr "Paraméterek: ___________"
+
+msgid "Document type: ___"
+msgstr "Dokumentum típusa: ___"
+
+msgid "Install as: F__"
+msgstr "Telepítés, mint: F__"
+
+msgid "Hard disk"
+msgstr "Merevlemez"
+
+msgid "Floppy disk"
+msgstr "Hajlékonylemez"
+
+msgid "Removable disk"
+msgstr "Cserélhető lemez"
+
+msgid "Document"
+msgstr "Dokumentum"
+
+msgid "RAM disk"
+msgstr "RAM-lemez"
+
+msgid "System"
+msgstr "Rendszer"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Ikon felirata:"
+
+msgid "Files named:"
+msgstr "Fájlok neve:"
+
+msgid "Default viewer"
+msgstr "Alapértelmezett megjelenítő"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][A nyomtatás egy későbbi|verzióban érkezik.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Előbb válasszon ki|egy programot.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Előbb válasszon ki|egy ikont.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Az asztal nem menthető.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][A fájl nem olvasható.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s már nem létezik.|Eltávolítja az ikonját?][Mégse|Eltávolítás]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (alapértelmezett)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Még nincs: keress egyet, vagy írd be lent a címét."
+
+msgid "The queue: %d jobs"
+msgstr "A sor: %d feladat"
+
+msgid "The queue: empty"
+msgstr "A sor: üres"
+
+msgid "Make default"
+msgstr "Alapértelmezett"
+
+msgid "Test page"
+msgstr "Tesztoldal"
+
+msgid "Find…"
+msgstr "Keresés…"
+
+msgid "Address:"
+msgstr "Cím:"
+
+msgid "Add"
+msgstr "Hozzáadás"
+
+msgid "Nine printers already."
+msgstr "Már kilenc nyomtató van."
+
+msgid "Added %.40s: %.60s"
+msgstr "Hozzáadva %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "Tesztoldal a sorban: %.60s."
+
+msgid "No printers answered on the network."
+msgstr "Egy nyomtató sem válaszolt a hálózaton."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Írj be egy címet: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Feladat"
+
+msgid "State"
+msgstr "Állapot"
+
+msgid "Pages"
+msgstr "Oldalak"
+
+msgid "printing"
+msgstr "nyomtat"
+
+msgid "held"
+msgstr "visszatartva"
+
+msgid "failed"
+msgstr "sikertelen"
+
+msgid "queued"
+msgstr "sorban"
+
+msgid "Nothing to print."
+msgstr "Nincs mit nyomtatni."
+
+msgid "More jobs wait after these."
+msgstr "Ezek után további feladatok várnak."
+
+msgid "Cancel job"
+msgstr "Feladat törlése"
+
+msgid "Retry"
+msgstr "Újra"
+
+msgid "Print queue"
+msgstr "Nyomtatási sor"
+
+msgid "channels"
+msgstr "csatorna"
+
+msgid "of"
+msgstr "/"
+
+msgid "streams playing"
+msgstr "folyam szól"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Fut: a SOUND.PRG keveri a programok hangját."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Nem fut: az első hangot lejátszó program indítja el."
+
+msgid "Output: the headphone jack."
+msgstr "Kimenet: a fejhallgató-csatlakozó."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Kimenet: nincs (itt nincs fejhallgató-csatlakozó)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Megjelenítés"
+
+msgid "Edit"
+msgstr "Szerkesztés"
+
+msgid "Run"
+msgstr "Futtatás"
+
+msgid "Previous"
+msgstr "Előző"
+
+msgid "Next"
+msgstr "Következő"
+
+msgid "Page %d of %d"
+msgstr "%d. oldal / %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Héjszkript: megjelenítés, szerkesztés vagy futtatás?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Kötegfájl: megjelenítés, szerkesztés vagy futtatás?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][A(z) %s nincs telepítve:|ez futtatja ezt a szkriptet.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][A Notepad nincs|telepítve.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Egy program saját mappába|kerül: C:\\APPS\\%.30s.|Telepíti alkalmazásként?][Mégse|Telepítés]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s már telepítve van.|Lecseréli?][Mégse|Csere]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|telepítve.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s nem alkalmazás:|az egy NAME.gbx mappa a|NAME.PRG fájllal, egy mappa|vele, vagy egy program.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s egy alkalmazás.|Telepíti az Alkalmazásokba,|vagy megnyitja ott, ahol van?][Mégse|Megnyitás|Telepítés]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s nem lehet|egy alkalmazás neve.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][%.30s nem telepíthető|ide: C:\\APPS.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s nincs aláírva:|semmi sem mondja meg, ki készítette,|sem azt, hogy olyan, amilyennek készült.|Mégis telepíti?][Mégse|Telepítés]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s olyan kulccsal van|aláírva, amelyben ez a gép|nem bízik. Mégis telepíti?][Mégse|Telepítés]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s nem egyezik az|aláírásával: aláírás után|megváltoztatták. Nincs|telepítve.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"
+msgstr "[1][%.30s újabb GemBSD-t|igényel: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][OpenTOS ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][OpenTOS ver. π (%s),|%s. kiadás||A GEM asztal, 64 bites,|a Raspberry Pi 3-hoz][ OK |Köszönet]"
+
+msgid "Credits"
+msgstr "Köszönet"
+
+msgid "Keep in Dock"
+msgstr "Megtartás a Dockban"
+
+msgid "Remove from Dock"
+msgstr "Eltávolítás a Dockból"
+
+msgid "Desktop colour"
+msgstr "Asztal színe"
+
+msgid "Theme's default"
+msgstr "A téma alapértelmezése"
+
+msgid "Muted ST green"
+msgstr "Tompa ST-zöld"
+
+msgid "Slate blue"
+msgstr "Palakék"
+
+msgid "Steel grey"
+msgstr "Acélszürke"
+
+msgid "Midnight navy"
+msgstr "Éjkék"
+
+msgid "Classic ST green"
+msgstr "Klasszikus ST-zöld"
+
+msgid "Version %s, revision %s"
+msgstr "%s verzió, %s revízió"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "A GEM asztal, 64 bites, NetBSD-n"
+
+msgid "Remote login (SSH)"
+msgstr "Távoli bejelentkezés (SSH)"
+
+msgid "On"
+msgstr "Be"
+
+msgid "Off"
+msgstr "Ki"

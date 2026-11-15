@@ -1,0 +1,25 @@
+GemBSD -- the TOS4 theme's icons (2026-11-11)
+
+GemBSD's own icon set, in the style of Atari's TOS 4 desktop: 32x32 pixel
+art in the VDI's sixteen standard pens, no anti-aliasing, a one-pixel
+black outline, white top-left and dark grey bottom-right edges like TOS 4's
+3D objects, see-through outside the shape.  Drawn new for GemBSD: no
+picture of Atari's (or anyone's) was copied or traced.
+
+The sources are the text maps in src/, one per icon: 32 rows of 32 letters,
+one letter a pixel (W K R G B C Y M: white, black and the six colours;
+l d: light and dark grey; r g b c y m: the light colours; '.': see-through).
+tools/mkicons.py makes each an .ICO when the Desktop is built.
+
+The names are the Desktop's: CARD CDROM DISK FILE FLOPPY FOLDER PROGRAM RAM
+SYSTEM TERMINAL TRASH TRASHFUL as the other sets have them, and HOME (the
+person's folder), APPS (the Applications volume), USB (a removable disk)
+and PRINTER -- which a set without them replaces with DISK, CARD and FILE
+-- and BEE, GemBSD's mark: a busy bee, in the spirit of GEM's busy-bee
+pointer, drawn for GemBSD and approved by the user (nothing of Atari's or EmuTOS's pixels), the dock's
+Desktop and the About box's picture in every icon set (a set without one
+takes TOS4's; its 16x16 image is BEE16.txt).  The system applications' own icons (the Console, Notepad,
+Midnight Commander) are beside their sources, icon.txt (mc's in
+pkgsrc/mc), in the same style.
+
+Copyright (C) 2026 the GemBSD project.  GPL-2.0-or-later, as GemBSD.

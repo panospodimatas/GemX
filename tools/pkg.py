@@ -168,6 +168,11 @@ RECIPES = {
         '-DSDL_OPENGLES=OFF', '-DSDL_VULKAN=OFF', '-DSDL_DBUS=OFF', '-DSDL_IBUS=OFF', '-DSDL_LIBUDEV=OFF',
         '-DSDL_HIDAPI_LIBUSB=OFF', '-DSDL_LIBURING=OFF', '-DSDL_RPATH=OFF', '-DSDL_TESTS=OFF',
         '-DSDL_TEST_LIBRARY=OFF', '-DSDL_STATIC=OFF', '-DSDL_UNIX_CONSOLE_BUILD=ON']},
+    # ---- X5: GEM ----
+    # libdrm's core and KMS for GEM's server (the GPU drivers' parts with Mesa, X7); no udev
+    'libdrm': {'style': 'meson', 'meson': ['-Dudev=false', '-Dvalgrind=disabled', '-Dtests=false', '-Dintel=disabled',
+                                           '-Dradeon=disabled', '-Damdgpu=disabled', '-Dnouveau=disabled',
+                                           '-Dvmwgfx=disabled', '-Dman-pages=disabled', '-Dcairo-tests=disabled']},
     # the system's OpenSSL 3 (D9 of GemBSD carried over); the host tools pin its source
     'openssl': {'style': 'custom', 'pin': ('host', 'openssl-3.6.5'), 'deps': ['zlib-ng']},
 }

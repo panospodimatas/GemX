@@ -1,0 +1,822 @@
+# OpenTOS (C9b5c) -- the desktop domain in Norwegian: OpenTOS's strings and OpenTOS's, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: no\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Desktop"
+msgstr "Skrivebord"
+
+msgid "Console"
+msgstr "Konsoll"
+
+msgid "Trash"
+msgstr "Papirkurv"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d element"
+msgstr[1] " %d elementer"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][Ikke flere vinduer: lukk|ett først.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][En mappe kan ikke legges|i seg selv.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Det finnes allerede et|element med det navnet der.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][Det kunne ikke flyttes|eller kopieres dit.][ OK ]"
+
+msgid "Install %s?"
+msgstr "Installere %s?"
+
+msgid "Replace %s with this version?"
+msgstr "Erstatte %s med denne versjonen?"
+
+msgid "Remove %s?"
+msgstr "Fjerne %s?"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Remove"
+msgstr "Fjern"
+
+msgid "Install"
+msgstr "Installer"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Applikasjoner installeres|og fjernes på selve|maskinen.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][En applikasjon er en mappe:|en fil installeres ikke.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][Mappen til en applikasjon|inneholder programmet, med|samme navn som mappen|(NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][Det kunne ikke installeres.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][Fjerne %.30s?|Dens innstillinger og filer i|C:\\USER\\APPS\\ beholdes,|med mindre du fjerner alt.][Avbryt|Fjern|Fjern alt]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][Det kunne ikke fjernes.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][Papirkurven er tom.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Tømme papirkurven?|Dens %d element vil|bli slettet.][Avbryt|Slett]"
+msgstr[1] "[2][Tømme papirkurven?|Dens %d elementer vil|bli slettet.][Avbryt|Slett]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Et Atari ST GEM-program|kjører under GEM68, som|kommer i en senere versjon.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][Programmet kunne ikke|startes.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][Konsollvinduet kunne ikke|startes.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Ingen applikasjon åpner|dette dokumentet.][ OK ]"
+
+msgid "Appearance"
+msgstr "Utseende"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Light or dark"
+msgstr "Lyst eller mørkt"
+
+msgid "Light"
+msgstr "Lyst"
+
+msgid "Dark"
+msgstr "Mørkt"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Blue"
+msgstr "Blå"
+
+msgid "Teal"
+msgstr "Blågrønn"
+
+msgid "Green"
+msgstr "Grønn"
+
+msgid "Yellow"
+msgstr "Gul"
+
+msgid "Orange"
+msgstr "Oransje"
+
+msgid "Red"
+msgstr "Rød"
+
+msgid "Pink"
+msgstr "Rosa"
+
+msgid "Purple"
+msgstr "Lilla"
+
+msgid "Slate"
+msgstr "Skifer"
+
+msgid "Accent"
+msgstr "Aksentfarge"
+
+msgid "Greek"
+msgstr "Gresk"
+
+msgid "Russian"
+msgstr "Russisk"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Tyrkisk"
+
+msgid "Number:"
+msgstr "Tall:"
+
+msgid "Money:"
+msgstr "Beløp:"
+
+msgid "Date and time:"
+msgstr "Dato og klokkeslett:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "Adressen via DHCP ved oppstart."
+
+msgid "Its details are shown in a later version."
+msgstr "Detaljene vises i en senere versjon."
+
+msgid "32-bit colour"
+msgstr "32-biters farge"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Slik GEMs ASSIGN.SYS angir"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Ikke klart ennå: lydserveren kommer i en senere versjon."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Ikke klart ennå: utskrift kommer i en senere versjon."
+
+msgid "Network"
+msgstr "Nettverk"
+
+msgid "Screen"
+msgstr "Skjerm"
+
+msgid "Sound"
+msgstr "Lyd"
+
+msgid "Locale"
+msgstr "Region og språk"
+
+msgid "Keyboard"
+msgstr "Tastatur"
+
+msgid "Printers"
+msgstr "Skrivere"
+
+msgid "Connection"
+msgstr "Tilkobling"
+
+msgid "The machine's name"
+msgstr "Maskinens navn"
+
+msgid "Set"
+msgstr "Bruk"
+
+msgid "Now"
+msgstr "Nå"
+
+msgid "At GEM's next start"
+msgstr "Ved neste oppstart av GEM"
+
+msgid "The firmware's framebuffer, OpenTOS's GEM screen."
+msgstr "Fastvarens rammebuffer, GEM-skjermen i OpenTOS."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG stiller den inn når GEM starter igjen."
+
+msgid "The sound server"
+msgstr "Lydserveren"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "Temaet, lyst eller mørkt, og aksentfargen."
+
+msgid "Appearance…"
+msgstr "Utseende…"
+
+msgid "Language and region"
+msgstr "Språk og region"
+
+msgid "Formats"
+msgstr "Formater"
+
+msgid "The Atari ST programs' character set"
+msgstr "Tegnsettet for Atari ST-programmene"
+
+msgid "Programs started from now on use these."
+msgstr "Programmer som startes fra nå av, bruker disse."
+
+msgid "Keyboards"
+msgstr "Tastaturer"
+
+msgid "Add…"
+msgstr "Legg til…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "Den valgte gjelder straks, for alle programmer."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Skift: neste tastatur."
+
+msgid "Try it:"
+msgstr "Prøv det:"
+
+msgid "Close"
+msgstr "Lukk"
+
+msgid "Settings"
+msgstr "Innstillinger"
+
+msgid "File"
+msgstr "Fil"
+
+msgid "View"
+msgstr "Vis"
+
+msgid "Options"
+msgstr "Alternativer"
+
+msgid "Information…"
+msgstr "Informasjon…"
+
+msgid "Open"
+msgstr "Åpne"
+
+msgid "Info/Rename…"
+msgstr "Info/Endre navn…"
+
+msgid "New Folder…"
+msgstr "Ny mappe…"
+
+msgid "Close window"
+msgstr "Lukk vindu"
+
+msgid "Format…"
+msgstr "Formater…"
+
+msgid "To Output"
+msgstr "Til utdata"
+
+msgid "Quit"
+msgstr "Avslutt"
+
+msgid "Show contents"
+msgstr "Vis innhold"
+
+msgid "Empty trash"
+msgstr "Tøm papirkurven"
+
+msgid "Show as Icons"
+msgstr "Vis som ikoner"
+
+msgid "Show as Text"
+msgstr "Vis som tekst"
+
+msgid "Sort by Name"
+msgstr "Sorter etter navn"
+
+msgid "Sort by Date"
+msgstr "Sorter etter dato"
+
+msgid "Sort by Size"
+msgstr "Sorter etter størrelse"
+
+msgid "Sort by Type"
+msgstr "Sorter etter type"
+
+msgid "Settings…"
+msgstr "Innstillinger…"
+
+msgid "Print queue…"
+msgstr "Utskriftskø…"
+
+msgid "Enter Commands"
+msgstr "Skriv inn kommandoer"
+
+msgid "[0][OpenTOS|the GEM Desktop||OpenTOS and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][OpenTOS|GEM-skrivebordet||OpenTOS og GEM, 64-biters,|for Raspberry Pi][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][Det er ingen utdata å vise:|ingen konsoll er åpen.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Avslutte skrivebordet?|Alle programmer avsluttes.][Avslutt|Avbryt]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Velg først en fil eller|en mappe.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][En stasjon og papirkurven|har ikke noe navn å endre.][ OK ]"
+
+msgid "Type:"
+msgstr "Type:"
+
+msgid "Application"
+msgstr "Applikasjon"
+
+msgid "Folder"
+msgstr "Mappe"
+
+msgid "Program"
+msgstr "Program"
+
+msgid "In:"
+msgstr "I:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Inneholder %d element"
+msgstr[1] "Inneholder %d elementer"
+
+msgid "Size:"
+msgstr "Størrelse:"
+
+msgid "bytes"
+msgstr "byte"
+
+msgid "Changed:"
+msgstr "Endret:"
+
+msgid "Info/Rename"
+msgstr "Info/Endre navn"
+
+msgid "Name:"
+msgstr "Navn:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][Det er ikke et gyldig|filnavn.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][Navnet kunne ikke endres.][ OK ]"
+
+msgid "New Folder"
+msgstr "Ny mappe"
+
+msgid "Name of the new folder:"
+msgstr "Navn på den nye mappen:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][Det er ikke et gyldig|mappenavn.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][Mappen kunne ikke opprettes.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "Om skrivebordet…"
+
+msgid "Search…"
+msgstr "Søk…"
+
+msgid "New folder…"
+msgstr "Ny mappe…"
+
+msgid "Close folder"
+msgstr "Lukk mappe"
+
+msgid "Close top window"
+msgstr "Lukk øverste vindu"
+
+msgid "Cycle windows"
+msgstr "Bytt vindu"
+
+msgid "Select all items"
+msgstr "Merk alle"
+
+msgid "Set file mask…"
+msgstr "Angi filmaske…"
+
+msgid "Delete…"
+msgstr "Slett…"
+
+msgid "Show as icons"
+msgstr "Vis som ikoner"
+
+msgid "Show as text"
+msgstr "Vis som tekst"
+
+msgid "Sort by name"
+msgstr "Sorter på navn"
+
+msgid "Sort by type"
+msgstr "Sorter på type"
+
+msgid "Sort by size"
+msgstr "Sorter på størrelse"
+
+msgid "Sort by date"
+msgstr "Sorter på dato"
+
+msgid "No sort"
+msgstr "Usortert"
+
+msgid "Size to fit"
+msgstr "Tilpass størrelse"
+
+msgid "Set background…"
+msgstr "Bakgrunn…"
+
+msgid "Install icon…"
+msgstr "Installer ikon…"
+
+msgid "Install application…"
+msgstr "Installer program…"
+
+msgid "Install devices"
+msgstr "Installer enheter"
+
+msgid "Remove desktop icon"
+msgstr "Fjern skrivebordsikon"
+
+msgid "Set preferences…"
+msgstr "Innstillinger…"
+
+msgid "Desktop configuration…"
+msgstr "Konfigurer skrivebordet…"
+
+msgid "Change resolution…"
+msgstr "Endre oppløsning…"
+
+msgid "Read .INF file…"
+msgstr "Les .INF-fil…"
+
+msgid "Save desktop…"
+msgstr "Lagre skrivebordet…"
+
+msgid "Confirm copies:"
+msgstr "Bekreft kopiering:"
+
+msgid "Confirm deletes:"
+msgstr "Bekreft sletting:"
+
+msgid "Confirm overwrites:"
+msgstr "Bekreft overskriving:"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nei"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Filenes navn (* og ? står for hva som helst):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Ingen fil heter %.40s|i %.40s.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Åpne først en mappes|vindu.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Viste filer (* og ? står for hva som helst):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Slå av?|Alle programmer avsluttes,|og Pi-en starter på nytt.][Avbryt|Slå av]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][Kopiere %d element?][Avbryt|Kopier]"
+msgstr[1] "[2][Kopiere %d elementer?][Avbryt|Kopier]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][Legge %d element|i papirkurven?][Avbryt|Slett]"
+msgstr[1] "[2][Legge %d elementer|i papirkurven?][Avbryt|Slett]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s finnes allerede.|Erstatte det?][Hopp over|Erstatt]"
+
+msgid "Shut down"
+msgstr "Slå av"
+
+msgid "Printer"
+msgstr "Skriver"
+
+msgid "Icon:"
+msgstr "Ikon:"
+
+msgid "Window"
+msgstr "Vindu"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Boot status:"
+msgstr "Oppstartsstatus:"
+
+msgid "Default dir:"
+msgstr "Startkatalog:"
+
+msgid "Parameter:"
+msgstr "Parameter:"
+
+msgid "Full path"
+msgstr "Full sti"
+
+msgid "File name"
+msgstr "Filnavn"
+
+msgid "Arguments: ___________"
+msgstr "Argumenter: ___________"
+
+msgid "Document type: ___"
+msgstr "Dokumenttype: ___"
+
+msgid "Install as: F__"
+msgstr "Installer som: F__"
+
+msgid "Hard disk"
+msgstr "Harddisk"
+
+msgid "Floppy disk"
+msgstr "Diskett"
+
+msgid "Removable disk"
+msgstr "Flyttbar disk"
+
+msgid "Document"
+msgstr "Dokument"
+
+msgid "RAM disk"
+msgstr "RAM-disk"
+
+msgid "System"
+msgstr "System"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Ikonets navn:"
+
+msgid "Files named:"
+msgstr "Filer med navnet:"
+
+msgid "Default viewer"
+msgstr "Standardviser"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][Utskrift kommer i en|senere versjon.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Velg et program først.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Velg et ikon først.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Skrivebordet kunne ikke|lagres.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][Filen kunne ikke leses.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s finnes ikke|lenger. Fjerne ikonet?][Avbryt|Fjern]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (standard)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Ingen ennå: finn en, eller skriv adressen nedenfor."
+
+msgid "The queue: %d jobs"
+msgstr "Køen: %d jobber"
+
+msgid "The queue: empty"
+msgstr "Køen: tom"
+
+msgid "Make default"
+msgstr "Gjør til standard"
+
+msgid "Test page"
+msgstr "Testside"
+
+msgid "Find…"
+msgstr "Finn…"
+
+msgid "Address:"
+msgstr "Adresse:"
+
+msgid "Add"
+msgstr "Legg til"
+
+msgid "Nine printers already."
+msgstr "Allerede ni skrivere."
+
+msgid "Added %.40s: %.60s"
+msgstr "La til %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "En testside satt i kø for %.60s."
+
+msgid "No printers answered on the network."
+msgstr "Ingen skriver svarte på nettverket."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Skriv en adresse: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Jobb"
+
+msgid "State"
+msgstr "Status"
+
+msgid "Pages"
+msgstr "Sider"
+
+msgid "printing"
+msgstr "skriver ut"
+
+msgid "held"
+msgstr "holdt tilbake"
+
+msgid "failed"
+msgstr "mislyktes"
+
+msgid "queued"
+msgstr "i kø"
+
+msgid "Nothing to print."
+msgstr "Ingenting å skrive ut."
+
+msgid "More jobs wait after these."
+msgstr "Flere jobber venter etter disse."
+
+msgid "Cancel job"
+msgstr "Avbryt jobb"
+
+msgid "Retry"
+msgstr "Prøv igjen"
+
+msgid "Print queue"
+msgstr "Utskriftskø"
+
+msgid "channels"
+msgstr "kanaler"
+
+msgid "of"
+msgstr "av"
+
+msgid "streams playing"
+msgstr "strømmer spiller"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Kjører: SOUND.PRG blander programmenes lyd."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Kjører ikke: det første programmet som spiller lyd starter den."
+
+msgid "Output: the headphone jack."
+msgstr "Utgang: hodetelefonkontakten."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Utgang: ingen (ingen hodetelefonkontakt her)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Vis"
+
+msgid "Edit"
+msgstr "Rediger"
+
+msgid "Run"
+msgstr "Kjør"
+
+msgid "Previous"
+msgstr "Forrige"
+
+msgid "Next"
+msgstr "Neste"
+
+msgid "Page %d of %d"
+msgstr "Side %d av %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Et skallskript: vise, redigere eller kjøre det?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "En batchfil: vise, redigere eller kjøre den?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s er ikke installert:|den kjører dette skriptet.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad er ikke|installert.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Et program hører hjemme i sin egen|mappe: C:\\APPS\\%.30s.|Installere det som program?][Avbryt|Installer]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s er allerede installert.|Erstatte det?][Avbryt|Erstatt]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|er installert.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s er ikke et program:|det er en mappe NAME.gbx|med NAME.PRG, en mappe med|den, eller et program.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s er et program.|Installere det i Programmer,|eller åpne det der det er?][Avbryt|Åpne|Installer]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s kan ikke være|navnet på et program.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][%.30s kunne ikke|installeres i C:\\APPS.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s er ikke signert:|ingenting sier hvem som laget det,|eller at det er slik de laget det.|Installere likevel?][Avbryt|Installer]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s er signert med en nøkkel|som denne datamaskinen ikke|stoler på. Installere likevel?][Avbryt|Installer]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s stemmer ikke med sin|signatur: det er endret etter|signeringen. Det er ikke|installert.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"
+msgstr "[1][%.30s trenger et nyere|GemBSD: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][OpenTOS ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][OpenTOS ver. π (%s),|revisjon %s||GEM-skrivebordet, 64 bit,|for Raspberry Pi 3][ OK |Takk til]"
+
+msgid "Credits"
+msgstr "Takk til"
+
+msgid "Keep in Dock"
+msgstr "Behold i Dock"
+
+msgid "Remove from Dock"
+msgstr "Fjern fra Dock"
+
+msgid "Desktop colour"
+msgstr "Skrivebordsfarge"
+
+msgid "Theme's default"
+msgstr "Temaets standard"
+
+msgid "Muted ST green"
+msgstr "Dempet ST-grønn"
+
+msgid "Slate blue"
+msgstr "Skiferblå"
+
+msgid "Steel grey"
+msgstr "Stålgrå"
+
+msgid "Midnight navy"
+msgstr "Midnattsblå"
+
+msgid "Classic ST green"
+msgstr "Klassisk ST-grønn"
+
+msgid "Version %s, revision %s"
+msgstr "Versjon %s, revisjon %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "GEM-skrivebordet, 64-bit, på NetBSD"
+
+msgid "Remote login (SSH)"
+msgstr "Ekstern pålogging (SSH)"
+
+msgid "On"
+msgstr "På"
+
+msgid "Off"
+msgstr "Av"

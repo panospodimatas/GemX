@@ -1,0 +1,822 @@
+# OpenTOS (C9b5c) -- the desktop domain in Russian: OpenTOS's strings and OpenTOS's, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Desktop"
+msgstr "Рабочий стол"
+
+msgid "Console"
+msgstr "Консоль"
+
+msgid "Trash"
+msgstr "Корзина"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " Объекты: %d"
+msgstr[1] " Объекты: %d"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][Окон больше открыть нельзя:|сначала закройте одно.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Папку нельзя поместить|в саму себя.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Там уже есть объект|с таким именем.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][Не удалось переместить|или скопировать туда.][ OK ]"
+
+msgid "Install %s?"
+msgstr "Установить %s?"
+
+msgid "Replace %s with this version?"
+msgstr "Заменить %s этой версией?"
+
+msgid "Remove %s?"
+msgstr "Удалить %s?"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Install"
+msgstr "Установить"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Приложения устанавливаются|и удаляются только на|самом компьютере.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Приложение — это папка:|файл не устанавливается.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][Папка приложения содержит|его программу с тем же|именем, что у папки|(NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][Не удалось установить.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][Удалить %.30s?|Его настройки и файлы в|C:\\USER\\APPS\\ сохранятся,|если не удалить всё.][Отмена|Удалить|Удалить всё]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][Не удалось удалить.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][Корзина пуста.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Очистить корзину?|Будет удалён %d объект.][Отмена|Удалить]"
+msgstr[1] "[2][Очистить корзину?|Все объекты в ней (%d)|будут удалены.][Отмена|Удалить]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Программа GEM для Atari ST|работает под GEM68, который|появится в одной из|следующих версий.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][Не удалось запустить|программу.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][Не удалось открыть окно|консоли.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Нет приложения, которое|открывает этот документ.][ OK ]"
+
+msgid "Appearance"
+msgstr "Оформление"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Light or dark"
+msgstr "Светлая или тёмная"
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Dark"
+msgstr "Тёмная"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Default"
+msgstr "По умолчанию"
+
+msgid "Blue"
+msgstr "Синий"
+
+msgid "Teal"
+msgstr "Бирюзовый"
+
+msgid "Green"
+msgstr "Зелёный"
+
+msgid "Yellow"
+msgstr "Жёлтый"
+
+msgid "Orange"
+msgstr "Оранжевый"
+
+msgid "Red"
+msgstr "Красный"
+
+msgid "Pink"
+msgstr "Розовый"
+
+msgid "Purple"
+msgstr "Фиолетовый"
+
+msgid "Slate"
+msgstr "Грифельный"
+
+msgid "Accent"
+msgstr "Акцентный цвет"
+
+msgid "Greek"
+msgstr "Греческий"
+
+msgid "Russian"
+msgstr "Русский"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Турецкий"
+
+msgid "Number:"
+msgstr "Число:"
+
+msgid "Money:"
+msgstr "Деньги:"
+
+msgid "Date and time:"
+msgstr "Дата и время:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "Адрес по DHCP при запуске."
+
+msgid "Its details are shown in a later version."
+msgstr "Подробности появятся в более поздней версии."
+
+msgid "32-bit colour"
+msgstr "32-битный цвет"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Согласно ASSIGN.SYS GEM"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Пока нет: звуковой сервер появится в более поздней версии."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Пока нет: печать появится в более поздней версии."
+
+msgid "Network"
+msgstr "Сеть"
+
+msgid "Screen"
+msgstr "Экран"
+
+msgid "Sound"
+msgstr "Звук"
+
+msgid "Locale"
+msgstr "Регион и язык"
+
+msgid "Keyboard"
+msgstr "Клавиатура"
+
+msgid "Printers"
+msgstr "Принтеры"
+
+msgid "Connection"
+msgstr "Подключение"
+
+msgid "The machine's name"
+msgstr "Имя компьютера"
+
+msgid "Set"
+msgstr "Задать"
+
+msgid "Now"
+msgstr "Сейчас"
+
+msgid "At GEM's next start"
+msgstr "При следующем запуске GEM"
+
+msgid "The firmware's framebuffer, OpenTOS's GEM screen."
+msgstr "Кадровый буфер прошивки, экран GEM в OpenTOS."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG задаст его при следующем запуске GEM."
+
+msgid "The sound server"
+msgstr "Звуковой сервер"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "Тема, светлая или тёмная, и акцентный цвет."
+
+msgid "Appearance…"
+msgstr "Оформление…"
+
+msgid "Language and region"
+msgstr "Язык и регион"
+
+msgid "Formats"
+msgstr "Форматы"
+
+msgid "The Atari ST programs' character set"
+msgstr "Набор символов программ Atari ST"
+
+msgid "Programs started from now on use these."
+msgstr "Их используют программы, запущенные после этого."
+
+msgid "Keyboards"
+msgstr "Клавиатуры"
+
+msgid "Add…"
+msgstr "Добавить…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "Выбранная действует сразу, во всех программах."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Shift: следующая клавиатура."
+
+msgid "Try it:"
+msgstr "Попробуйте:"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "View"
+msgstr "Вид"
+
+msgid "Options"
+msgstr "Параметры"
+
+msgid "Information…"
+msgstr "Сведения…"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Info/Rename…"
+msgstr "Сведения/Переименовать…"
+
+msgid "New Folder…"
+msgstr "Новая папка…"
+
+msgid "Close window"
+msgstr "Закрыть окно"
+
+msgid "Format…"
+msgstr "Форматировать…"
+
+msgid "To Output"
+msgstr "К выводу"
+
+msgid "Quit"
+msgstr "Выход"
+
+msgid "Show contents"
+msgstr "Показать содержимое"
+
+msgid "Empty trash"
+msgstr "Очистить корзину"
+
+msgid "Show as Icons"
+msgstr "Показать значками"
+
+msgid "Show as Text"
+msgstr "Показать текстом"
+
+msgid "Sort by Name"
+msgstr "Сортировать по имени"
+
+msgid "Sort by Date"
+msgstr "Сортировать по дате"
+
+msgid "Sort by Size"
+msgstr "Сортировать по размеру"
+
+msgid "Sort by Type"
+msgstr "Сортировать по типу"
+
+msgid "Settings…"
+msgstr "Настройки…"
+
+msgid "Print queue…"
+msgstr "Очередь печати…"
+
+msgid "Enter Commands"
+msgstr "Ввод команд"
+
+msgid "[0][OpenTOS|the GEM Desktop||OpenTOS and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][OpenTOS|рабочий стол GEM||OpenTOS и GEM, 64 бита,|для Raspberry Pi][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][Нечего показать:|ни одна консоль не открыта.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Выйти из рабочего стола?|Все программы будут|завершены.][Выход|Отмена]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Сначала выберите файл|или папку.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][У диска и корзины нет|имени, которое можно|изменить.][ OK ]"
+
+msgid "Type:"
+msgstr "Тип:"
+
+msgid "Application"
+msgstr "Приложение"
+
+msgid "Folder"
+msgstr "Папка"
+
+msgid "Program"
+msgstr "Программа"
+
+msgid "In:"
+msgstr "Где:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Содержит %d объект"
+msgstr[1] "Содержит объекты: %d"
+
+msgid "Size:"
+msgstr "Размер:"
+
+msgid "bytes"
+msgstr "байт"
+
+msgid "Changed:"
+msgstr "Изменено:"
+
+msgid "Info/Rename"
+msgstr "Сведения/Переименовать"
+
+msgid "Name:"
+msgstr "Имя:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][Недопустимое имя файла.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][Не удалось переименовать.][ OK ]"
+
+msgid "New Folder"
+msgstr "Новая папка"
+
+msgid "Name of the new folder:"
+msgstr "Имя новой папки:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][Недопустимое имя папки.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][Не удалось создать папку.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "Информация о десктопе…"
+
+msgid "Search…"
+msgstr "Поиск…"
+
+msgid "New folder…"
+msgstr "Новая папка…"
+
+msgid "Close folder"
+msgstr "Закрыть папку"
+
+msgid "Close top window"
+msgstr "Закрыть активное окно"
+
+msgid "Cycle windows"
+msgstr "Переключить окна"
+
+msgid "Select all items"
+msgstr "Выбрать все"
+
+msgid "Set file mask…"
+msgstr "Маска файлов…"
+
+msgid "Delete…"
+msgstr "Удалить…"
+
+msgid "Shut down"
+msgstr "Выключить"
+
+msgid "Show as icons"
+msgstr "Показать как иконки"
+
+msgid "Show as text"
+msgstr "Показать как текст"
+
+msgid "Sort by name"
+msgstr "Сортировать по имени"
+
+msgid "Sort by type"
+msgstr "Сортировать по типу"
+
+msgid "Sort by size"
+msgstr "Сортировать по размеру"
+
+msgid "Sort by date"
+msgstr "Сортировать по дате"
+
+msgid "No sort"
+msgstr "Не сортировать"
+
+msgid "Size to fit"
+msgstr "Расставить"
+
+msgid "Set background…"
+msgstr "Установить фон…"
+
+msgid "Install icon…"
+msgstr "Установить иконку…"
+
+msgid "Install application…"
+msgstr "Установить программу…"
+
+msgid "Install devices"
+msgstr "Установить устройства"
+
+msgid "Remove desktop icon"
+msgstr "Удалить иконку десктопа"
+
+msgid "Set preferences…"
+msgstr "Настройки…"
+
+msgid "Desktop configuration…"
+msgstr "Конфигурация десктопа…"
+
+msgid "Change resolution…"
+msgstr "Изменить разрешение…"
+
+msgid "Read .INF file…"
+msgstr "Прочитать .INF-файл…"
+
+msgid "Save desktop…"
+msgstr "Сохранить настройки…"
+
+msgid "Confirm copies:"
+msgstr "Подтверждать копирование:"
+
+msgid "Confirm deletes:"
+msgstr "Подтверждать удаление:"
+
+msgid "Confirm overwrites:"
+msgstr "Подтверждать перезапись:"
+
+msgid "Yes"
+msgstr "Да"
+
+msgid "No"
+msgstr "Нет"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Имена файлов (* и ? — любые символы):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Нет файла с именем %.40s|в %.40s.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Сначала откройте окно|папки.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Показываемые файлы (* и ? — любые символы):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Завершить работу?|Все программы будут закрыты,|затем Pi перезапустится.][Отмена|Завершить]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][Копировать %d объект?][Отмена|Копировать]"
+msgstr[1] "[2][Копировать объекты (%d)?][Отмена|Копировать]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][Переместить %d объект|в корзину?][Отмена|Удалить]"
+msgstr[1] "[2][Переместить объекты (%d)|в корзину?][Отмена|Удалить]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s уже есть здесь.|Заменить?][Пропустить|Заменить]"
+
+msgid "Printer"
+msgstr "Принтер"
+
+msgid "Icon:"
+msgstr "Рисунок:"
+
+msgid "Window"
+msgstr "Текущая"
+
+msgid "Auto"
+msgstr "Авто"
+
+msgid "Normal"
+msgstr "Нормальный"
+
+msgid "Boot status:"
+msgstr "Статус загрузки:"
+
+msgid "Default dir:"
+msgstr "Папка запуска:"
+
+msgid "Parameter:"
+msgstr "Параметр:"
+
+msgid "Full path"
+msgstr "ПолныйПуть"
+
+msgid "File name"
+msgstr "Имя файла"
+
+msgid "Arguments: ___________"
+msgstr "Аргументы: ___________"
+
+msgid "Document type: ___"
+msgstr "Тип документа: ___"
+
+msgid "Install as: F__"
+msgstr "Установить как: F__"
+
+msgid "Hard disk"
+msgstr "Жёсткий диск"
+
+msgid "Floppy disk"
+msgstr "Дискета"
+
+msgid "Removable disk"
+msgstr "Съёмный диск"
+
+msgid "Document"
+msgstr "Документ"
+
+msgid "RAM disk"
+msgstr "RAM-диск"
+
+msgid "System"
+msgstr "Система"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Подпись значка:"
+
+msgid "Files named:"
+msgstr "Файлы с именем:"
+
+msgid "Default viewer"
+msgstr "Просмотрщик по умолчанию"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][Печать появится в одной|из следующих версий.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Сначала выберите|программу.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Сначала выберите|значок.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Не удалось сохранить|рабочий стол.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][Не удалось прочитать|этот файл.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s больше нет.|Удалить значок?][Отмена|Удалить]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (по умолчанию)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Пока нет: найдите принтер или введите его адрес ниже."
+
+msgid "The queue: %d jobs"
+msgstr "Очередь: заданий %d"
+
+msgid "The queue: empty"
+msgstr "Очередь: пуста"
+
+msgid "Make default"
+msgstr "По умолчанию"
+
+msgid "Test page"
+msgstr "Пробная страница"
+
+msgid "Find…"
+msgstr "Найти…"
+
+msgid "Address:"
+msgstr "Адрес:"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Nine printers already."
+msgstr "Уже девять принтеров."
+
+msgid "Added %.40s: %.60s"
+msgstr "Добавлен %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "Пробная страница в очереди для %.60s."
+
+msgid "No printers answered on the network."
+msgstr "Ни один принтер не ответил в сети."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Введите адрес: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Задание"
+
+msgid "State"
+msgstr "Состояние"
+
+msgid "Pages"
+msgstr "Страниц"
+
+msgid "printing"
+msgstr "печатается"
+
+msgid "held"
+msgstr "задержано"
+
+msgid "failed"
+msgstr "ошибка"
+
+msgid "queued"
+msgstr "в очереди"
+
+msgid "Nothing to print."
+msgstr "Нечего печатать."
+
+msgid "More jobs wait after these."
+msgstr "После них ждут другие задания."
+
+msgid "Cancel job"
+msgstr "Отменить задание"
+
+msgid "Retry"
+msgstr "Повторить"
+
+msgid "Print queue"
+msgstr "Очередь печати"
+
+msgid "channels"
+msgstr "каналов"
+
+msgid "of"
+msgstr "из"
+
+msgid "streams playing"
+msgstr "потоков звучит"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Работает: SOUND.PRG смешивает звук программ."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Не запущен: его запускает первая программа, играющая звук."
+
+msgid "Output: the headphone jack."
+msgstr "Выход: гнездо наушников."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Выход: нет (гнезда наушников здесь нет)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Показать"
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "Run"
+msgstr "Выполнить"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "Page %d of %d"
+msgstr "Страница %d из %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Сценарий оболочки: показать, изменить или выполнить?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Пакетный файл: показать, изменить или выполнить?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s не установлен:|именно он выполняет сценарий.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad не|установлен.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Программа должна лежать в своей|папке: C:\\APPS\\%.30s.|Установить как приложение?][Отмена|Установить]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s уже установлено.|Заменить?][Отмена|Заменить]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|установлено.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s не приложение:|приложение — это папка|NAME.gbx с NAME.PRG, папка|с ним или программа.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s — приложение.|Установить в Приложения|или открыть там, где оно?][Отмена|Открыть|Установить]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s не может быть|именем приложения.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][Не удалось установить|%.30s в C:\\APPS.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s не подписан:|ничто не говорит, кто его сделал|и что он таков, каким его сделали.|Всё равно установить?][Отмена|Установить]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s подписан ключом,|которому этот компьютер|не доверяет. Всё равно установить?][Отмена|Установить]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s не совпадает со|своей подписью: его изменили|после подписи. Он не|установлен.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"
+msgstr "[1][%.30s нужна более новая|GemBSD: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][OpenTOS ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][OpenTOS вер. π (%s),|редакция %s||Рабочий стол GEM, 64 бита,|для Raspberry Pi 3][ OK |Благодарности]"
+
+msgid "Credits"
+msgstr "Благодарности"
+
+msgid "Keep in Dock"
+msgstr "Оставить в Dock"
+
+msgid "Remove from Dock"
+msgstr "Удалить из Dock"
+
+msgid "Desktop colour"
+msgstr "Цвет рабочего стола"
+
+msgid "Theme's default"
+msgstr "Как в теме"
+
+msgid "Muted ST green"
+msgstr "Приглушённый зелёный ST"
+
+msgid "Slate blue"
+msgstr "Сланцево-синий"
+
+msgid "Steel grey"
+msgstr "Стальной серый"
+
+msgid "Midnight navy"
+msgstr "Полуночный синий"
+
+msgid "Classic ST green"
+msgstr "Классический зелёный ST"
+
+msgid "Version %s, revision %s"
+msgstr "Версия %s, ревизия %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "Рабочий стол GEM, 64-битный, на NetBSD"
+
+msgid "Remote login (SSH)"
+msgstr "Удалённый вход (SSH)"
+
+msgid "On"
+msgstr "Вкл."
+
+msgid "Off"
+msgstr "Выкл."

@@ -1,0 +1,1398 @@
+/* OpenTOS -- the Desktop: the appearance, the language and the keyboard, Settings (from desktop.c)
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+#include "desktop_i.h"
+#include <ifaddrs.h>
+#include <net/if.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
+
+OBJECT dlg[48];
+int ndlg;
+
+/* an object put in the dialog, the last of its parent's children */
+short dl_add(short parent, unsigned short type, unsigned short flags, unsigned short state, OBSPEC spec,
+                    short x, short y, short w, short h)
+{
+    short i = (short)ndlg++;
+    dlg[i] = (OBJECT){ -1, -1, -1, type, flags, state, spec, x, y, w, h };
+    if (parent >= 0) {
+        if (dlg[parent].ob_head < 0)
+            dlg[parent].ob_head = i;
+        else
+            dlg[dlg[parent].ob_tail].ob_next = i;
+        dlg[parent].ob_tail = i;
+        dlg[i].ob_next = parent;
+    }
+    return i;
+}
+
+/* the desktop's colours (the user's, 2026-11-11): the theme's own, or one of these, each with its labels' colour so
+ * they stay readable -- muted ST green TOS4's own */
+#define DESK_COLS       7
+static const struct { const char *name, *bg, *fg; } desk_cols[DESK_COLS] = {
+    { N_("Theme's default"), "", "" },
+    { N_("Muted ST green"), "#3c7d4e", "#ffffff" },
+    { N_("Teal"), "#00737e", "#000000" },
+    { N_("Slate blue"), "#3a5a8c", "#ffffff" },
+    { N_("Steel grey"), "#5f6f7a", "#ffffff" },
+    { N_("Midnight navy"), "#2f3e5c", "#ffffff" },
+    { N_("Classic ST green"), "#20a020", "#000000" },
+};
+
+/* Options/Appearance: the themes (theme_list's, a variant chosen through
+ * its theme), light or dark; OK saves the choice in ~/.config/gembsd/THEME.INF and
+ * asks GEM.PRG to read it again -- every program is told (AP_THEME) and
+ * the screen drawn again */
+void appearance(void)
+{
+    static struct theme_entry list[APPEAR_MAX];
+    char *title = _("Appearance"), *s_theme = _("Theme"), *s_scheme = _("Light or dark"), *s_light = _("Light"),
+         *s_dark = _("Dark"), *s_cancel = _("Cancel"), *s_ok = _("OK");
+    int n = theme_list(theme_dir(), list, APPEAR_MAX);
+    char cur[64], sch[64], acc[64];
+    theme_chosen(cur, sch, acc, sizeof(cur));
+    /* the accents (G7d): the theme's own, or one of GNOME's */
+    static const char *const accents[10] = { "", "blue", "teal", "green", "yellow", "orange", "red", "pink",
+                                             "purple", "slate" };
+    const char *accent_words[10] = { _("Default"), _("Blue"), _("Teal"), _("Green"), _("Yellow"), _("Orange"),
+                                     _("Red"), _("Pink"), _("Purple"), _("Slate") };
+    /* the text size of GTK's programs, NAppGUI's among them (D19, N8d): THEME.INF's font, Noto Sans at it */
+    static const char *const sizes[4] = { "9", "10", "11", "12" };
+    char fnow[128];
+    theme_chosen_font(fnow, sizeof(fnow));
+    const char *fpt = strrchr(fnow, ' ');
+    fpt = fpt ? fpt + 1 : "10";
+    char dbg[32], dfg[32];
+    theme_desktop_from(theme_user_file(), dbg, dfg, sizeof(dbg));
+    int dnow = 0;                                   /* the theme's own unless one of them was chosen */
+    for (int k = 1; k < DESK_COLS; k++)
+        if (*dbg && !strcasecmp(dbg, desk_cols[k].bg))
+            dnow = k;
+    short w = 340, h = (short)(150 + n * 26 + 22 + 3 * 26 + 8 + 52 + 22 + 4 * 26 + 6), x, y, bw, bh;
+    ndlg = 0;
+    short root = dl_add(-1, G_BOX, 0, OS_OUTLINED, (OBSPEC){ .index = (1L << 16) | 0x1100 }, 0, 0, w, h);
+    dl_add(root, G_STRING, 0, 0, (OBSPEC){ .free_string = title }, 16, 10, 120, 18);
+    dl_add(root, G_STRING, 0, 0, (OBSPEC){ .free_string = s_theme }, 16, 36, 120, 18);
+    short themes = dl_add(root, G_IBOX, 0, 0, (OBSPEC){ .index = 0 }, 24, 58, 200, (short)(n * 26));
+    short tb[APPEAR_MAX];
+    for (int k = 0; k < n; k++)
+        tb[k] = dl_add(themes, G_BUTTON, OF_SELECTABLE | OF_RBUTTON,
+                       !strcasecmp(list[k].name, cur) ? OS_SELECTED : 0,
+                       (OBSPEC){ .free_string = list[k].label }, 0, (short)(k * 26), 160, 22);
+    short sy = (short)(62 + n * 26);
+    dl_add(root, G_STRING, 0, 0, (OBSPEC){ .free_string = s_scheme }, 16, sy, 160, 18);
+    int dark = !strcasecmp(sch, "dark");
+    short schemes = dl_add(root, G_IBOX, 0, 0, (OBSPEC){ .index = 0 }, 24, (short)(sy + 22), 200, 24);
+    short bl = dl_add(schemes, G_BUTTON, OF_SELECTABLE | OF_RBUTTON, dark ? 0 : OS_SELECTED,
+                      (OBSPEC){ .free_string = s_light }, 0, 0, 76, 22);
+    short bd = dl_add(schemes, G_BUTTON, OF_SELECTABLE | OF_RBUTTON, dark ? OS_SELECTED : 0,
+                      (OBSPEC){ .free_string = s_dark }, 88, 0, 76, 22);
+    short ay = (short)(sy + 52);
+    dl_add(root, G_STRING, 0, 0, (OBSPEC){ .free_string = _("Accent") }, 16, ay, 160, 18);
+    short ag = dl_add(root, G_IBOX, 0, 0, (OBSPEC){ .index = 0 }, 24, (short)(ay + 22), 300, 3 * 26);
+    short ab[10];
+    for (int k = 0; k < 10; k++)
+        ab[k] = dl_add(ag, G_BUTTON, OF_SELECTABLE | OF_RBUTTON, !strcasecmp(acc, accents[k]) ? OS_SELECTED : 0,
+                       (OBSPEC){ .free_string = (char *)accent_words[k] }, (short)((k % 4) * 76),
+                       (short)((k / 4) * 26), 72, 22);
+    short fy = (short)(ay + 22 + 3 * 26 + 6);
+    dl_add(root, G_STRING, 0, 0, (OBSPEC){ .free_string = _("Text size") }, 16, fy, 160, 18);
+    short fg = dl_add(root, G_IBOX, 0, 0, (OBSPEC){ .index = 0 }, 24, (short)(fy + 22), 300, 24);
+    short fb[4];
+    for (int k = 0; k < 4; k++)
+        fb[k] = dl_add(fg, G_BUTTON, OF_SELECTABLE | OF_RBUTTON, !strcmp(fpt, sizes[k]) ? OS_SELECTED : 0,
+                       (OBSPEC){ .free_string = (char *)sizes[k] }, (short)(k * 76), 0, 72, 22);
+    short dy = (short)(fy + 22 + 24 + 6);
+    dl_add(root, G_STRING, 0, 0, (OBSPEC){ .free_string = _("Desktop colour") }, 16, dy, 160, 18);
+    short dg = dl_add(root, G_IBOX, 0, 0, (OBSPEC){ .index = 0 }, 24, (short)(dy + 22), 300, 4 * 26);
+    short db[DESK_COLS];
+    for (int k = 0; k < DESK_COLS; k++)
+        db[k] = dl_add(dg, G_BUTTON, OF_SELECTABLE | OF_RBUTTON, k == dnow ? OS_SELECTED : 0,
+                       (OBSPEC){ .free_string = _(desk_cols[k].name) }, (short)((k % 2) * 152), (short)((k / 2) * 26),
+                       148, 22);
+    short bc = dl_add(root, G_BUTTON, OF_SELECTABLE | OF_EXIT, 0, (OBSPEC){ .free_string = s_cancel },
+                      (short)(w - 200), (short)(h - 38), 80, 24);
+    short bo = dl_add(root, G_BUTTON, OF_SELECTABLE | OF_EXIT | OF_DEFAULT | OF_LASTOB, 0,
+                      (OBSPEC){ .free_string = s_ok }, (short)(w - 104), (short)(h - 38), 88, 24);
+    (void)bc;
+    form_center(dlg, &x, &y, &bw, &bh);
+    form_dial(FMD_START, 0, 0, 0, 0, x, y, bw, bh);
+    objc_draw(dlg, 0, 8, x, y, bw, bh);
+    if (T) {                                        /* where they are, for its gate's viewer */
+        short ox, oy;
+        T->appear_n = n < 8 ? n : 8;
+        for (int k = 0; k < T->appear_n; k++) {
+            objc_offset(dlg, tb[k], &ox, &oy);
+            T->appear_btn[k] = (struct desk_rect){ ox, oy, 160, 22 };
+            snprintf(T->appear_name[k], sizeof(T->appear_name[k]), "%s", list[k].label);
+        }
+        objc_offset(dlg, bl, &ox, &oy);
+        T->appear_light = (struct desk_rect){ ox, oy, 76, 22 };
+        objc_offset(dlg, bd, &ox, &oy);
+        T->appear_dark = (struct desk_rect){ ox, oy, 76, 22 };
+        objc_offset(dlg, bo, &ox, &oy);
+        T->appear_ok = (struct desk_rect){ ox, oy, 88, 24 };
+        for (int k = 0; k < 10; k++) {
+            objc_offset(dlg, ab[k], &ox, &oy);
+            T->accent_btn[k] = (struct desk_rect){ ox, oy, 72, 22 };
+            snprintf(T->accent_name[k], sizeof(T->accent_name[k]), "%s", accents[k]);
+        }
+        T->appearance++;
+    }
+    short exit = (short)(form_do(dlg, 0) & 0x7FFF);
+    form_dial(FMD_FINISH, 0, 0, 0, 0, x, y, bw, bh);
+    if (exit != bo)
+        return;
+    int k = 0;
+    while (k < n && !(dlg[tb[k]].ob_state & OS_SELECTED))
+        k++;
+    if (k == n)
+        return;
+    int want_dark = (dlg[bd].ob_state & OS_SELECTED) != 0, a = 0;
+    while (a < 10 && !(dlg[ab[a]].ob_state & OS_SELECTED))
+        a++;
+    const char *acc_new = a < 10 ? accents[a] : acc;
+    int z = 0;
+    while (z < 4 && !(dlg[fb[z]].ob_state & OS_SELECTED))
+        z++;
+    char font[64];
+    snprintf(font, sizeof(font), "Noto Sans %s", z < 4 ? sizes[z] : fpt);
+    int dc = 0;
+    while (dc < DESK_COLS && !(dlg[db[dc]].ob_state & OS_SELECTED))
+        dc++;
+    if (dc == DESK_COLS)
+        dc = dnow;
+    if (theme_save_choice(list[k].name, want_dark ? "dark" : "light", acc_new) == 0 && theme_save_font(font) == 0 &&
+        theme_save_desktop(desk_cols[dc].bg, desk_cols[dc].fg) == 0)
+        ot_theme_changed();
+    printf("DESKTOP: appearance %s, %s%s%s, %s, desktop %s\n", list[k].name, want_dark ? "dark" : "light",
+           acc_new[0] ? ", " : "", acc_new, font, dc ? desk_cols[dc].bg : "the theme's");
+    fflush(stdout);
+    if (T)
+        T->appear_done++;
+}
+
+/* ---- the language and the keyboard (G7d, D75) ------------------------------------ */
+
+#define LANGS_MAX       8
+#define KBDS_MAX        24                  /* the layouts there are: OpenTOS's 22 */
+#define KBD_ROWS        7                   /* the person's, at most (C9b5c) */
+
+/* the languages the system speaks: English, and each with a catalogue,
+ * named in itself */
+static const struct { const char *ll, *name, *lang; } langs_known[] = {
+    { "en", "English", "en_GB.UTF-8" }, { "el", "\xCE\x95\xCE\xBB\xCE\xBB\xCE\xB7\xCE\xBD\xCE\xB9\xCE\xBA\xCE\xAC",
+                                          "el_GR.UTF-8" },
+    { "de", "Deutsch", "de_DE.UTF-8" }, { "fr", "Fran\xC3\xA7" "ais", "fr_FR.UTF-8" },
+};
+
+static int lang_present(const char *ll)
+{
+    char p[64];
+    if (!strcmp(ll, "en"))
+        return 1;
+    snprintf(p, sizeof(p), "/System/GEM/libexec/Desktop.gbx/LOCALE/%s/LC_MESSAGES/desktop.mo", ll);  /* N8d */
+    return !access(p, F_OK);
+}
+
+/* the layouts there are: OpenTOS's own, by its names (bios/keyb_LL.h, gemsys.c's; OpenTOS read
+ * /System/GEM/share/keymaps/'s .KBD files) -- the person adds theirs from them (C9b5c) */
+static int keyboards(char names[][9], int max)
+{
+    static const char *const opentos[] = { "US", "UK", "DE", "SG", "FR", "SF", "GR", "ES", "IT", "PT", "NL",
+                                          "SE", "NO", "DK", "FI", "PL", "CZ", "HU", "RO", "RU", "TR", "SA" };
+    int n = 0;
+    for (size_t k = 0; k < sizeof(opentos) / sizeof(opentos[0]) && n < max; k++)
+        snprintf(names[n++], 9, "%s", opentos[k]);
+    return n;
+}
+#define SET_W           680                 /* 576 before: a 32-character field is drawn as wide as its template */
+#define SET_H           410                 /* N11d: 330 before, the Network page's Wi-Fi rows and SSH */
+#define SET_LIST_W      150
+
+OBJECT st[SET_OBJS];
+static int nst;
+DIALOG *set_dlg;
+static short set_x = -1, set_y = -1;            /* where it was: opened there again */
+static int set_cur = SC_LOCALE;                 /* the category shown */
+static short st_cat[SC_N], st_page[SC_N], st_head, st_locale, st_sample[3], st_cps[3], st_try, st_close,
+             st_appear;
+static short st_dyes[3], st_dno[3];             /* Desktop (C9b5d): the Desktop's confirmations, Yes and No */
+static short st_dck[5], st_byes, st_bno;        /* N7j: the double-click speed 0-4, the cursor's blink */
+static short st_web[2] = { -1, -1 };            /* N12b3 (D20): the web browser, NetsurfWPE or NetSurf */
+/* Keyboard (D104, C9b5c): the person's layouts, the one chosen in force; Add... (a popup of the others),
+ * Remove, arrows to order them */
+static short st_mine[KBD_ROWS], st_kadd, st_krm, st_kup, st_kdn;
+static TEDINFO st_mine_ted[KBD_ROWS];
+static char st_mine_s[KBD_ROWS][44];
+static int kmine[KBD_ROWS], nkmine;             /* indices of st_kn */
+static TEDINFO st_cat_ted[SC_N], st_pop_ted[1], st_try_ted;
+static char st_locale_s[96], st_sample_s[3][128], st_cps_s[3][96], st_head_s[96];
+char st_try_text[33], st_try_tmpl[33], st_try_valid[33];
+static char st_kn[KBDS_MAX][9], st_kname[KBDS_MAX][40];
+static int st_nk, st_nl, st_li[LANGS_MAX];
+/* Network, Screen, Sound, Printers (D108): what the system has, and the few choices it takes */
+static short st_name, st_nameset, st_scrmode;
+static TEDINFO st_name_ted, st_scr_ted;
+static char st_name_text[16], st_name_tmpl[16], st_name_valid[16];
+static short st_wifi, st_wkey, st_wifiset;        /* N10: the Wi-Fi network and its password */
+static short st_sshon, st_sshoff;               /* N11d: SSH, on or off (NETWORK.INF's ssh, INIT's at the start) */
+static TEDINFO st_wifi_ted, st_wkey_ted;
+static char st_wifi_text[33], st_wifi_tmpl[33], st_wifi_valid[33], st_wkey_text[33], st_wkey_tmpl[33],
+    st_wkey_valid[33];
+static char st_net_s[5][96], st_srv_s[3][128], st_scr_now_s[96], st_scr_mode_s[96], st_snd_s[3][160];
+static const char *const scr_modes[] = { NULL, "640 x 480", "800 x 600", "1024 x 768", "1280 x 720", "1280 x 1024",
+                                         "1920 x 1080" };
+#define NSCR_MODES      (int)(sizeof(scr_modes) / sizeof(scr_modes[0]))
+#define NETWORK_INF     "/var/db/gem/NETWORK.INF"   /* GemBSD (N10): the machine's, INIT reads it */
+#define SCREEN_INF      pref_path("SCREEN.INF")
+#define WEB_INF         pref_path("WEB.INF")       /* N12b3 (D20): the web browser, openurl's */
+#define WEB_WPE         "/System/bin/netsurf-wpe"
+#define WEB_NS          "/System/bin/netsurf-gtk3"
+
+/* The locales, as a phone lists them: each language with its region, in its own words -- the UTF-8 locale
+ * (LANG, "el_GR.UTF-8"); C9b5c: the region's formats -- the date's and time's as OpenTOS's _IDT has them
+ * (include/biosdefs.h: 1000h 24 hours, 100h the day first, 200h the year first, the low byte the
+ * separator), a number's decimal mark and thousands' separator, money's sign and where it goes (0 before,
+ * 1 before with a blank, 2 after with a blank) -- its usual keyboard, OpenTOS's name for it; and the Atari
+ * ST's character set (OpenTOS's) */
+static const struct locale locales[] = {
+    { "en_US", "English (United States)", 0x002F, ".", ",", "$", 0, "US", "ST" },
+    { "en_GB", "English (United Kingdom)", 0x112F, ".", ",", "\xC2\xA3", 0, "UK", "ST" },
+    { "en_AU", "English (Australia)", 0x012F, ".", ",", "$", 0, "US", "ST" },
+    { "el_GR", "\xCE\x95\xCE\xBB\xCE\xBB\xCE\xB7\xCE\xBD\xCE\xB9\xCE\xBA\xCE\xAC (\xCE\x95\xCE\xBB\xCE\xBB\xCE\xAC\xCE\xB4\xCE\xB1)",
+      0x112F, ",", ".", "\xE2\x82\xAC", 2, "GR", "GR" },
+    { "de_DE", "Deutsch (Deutschland)", 0x112E, ",", ".", "\xE2\x82\xAC", 2, "DE", "ST" },
+    { "de_CH", "Deutsch (Schweiz)", 0x112E, ".", "\xE2\x80\x99", "CHF", 1, "SG", "ST" },
+    { "fr_FR", "Fran\xC3\xA7" "ais (France)", 0x112F, ",", " ", "\xE2\x82\xAC", 2, "FR", "ST" },
+    { "fr_BE", "Fran\xC3\xA7" "ais (Belgique)", 0x112F, ",", " ", "\xE2\x82\xAC", 2, "FR", "ST" },
+    { "fr_CA", "Fran\xC3\xA7" "ais (Canada)", 0x122D, ",", " ", "$", 2, "US", "ST" },
+    { "nl_NL", "Nederlands (Nederland)", 0x112D, ",", ".", "\xE2\x82\xAC", 1, "NL", "ST" },
+    { "es_ES", "Espa\xC3\xB1ol (Espa\xC3\xB1" "a)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "ES", "ST" },
+    { "es_MX", "Espa\xC3\xB1ol (M\xC3\xA9xico)", 0x112F, ".", ",", "$", 0, "ES", "ST" },
+    { "it_IT", "Italiano (Italia)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "IT", "ST" },
+    { "pt_PT", "Portugu\xC3\xAAs (Portugal)", 0x112F, ",", " ", "\xE2\x82\xAC", 2, "PT", "ST" },
+    { "pt_BR", "Portugu\xC3\xAAs (Brasil)", 0x112F, ",", ".", "R$", 1, "PT", "ST" },
+    { "da_DK", "Dansk (Danmark)", 0x112E, ",", ".", "kr.", 2, "DK", "ST" },
+    { "sv_SE", "Svenska (Sverige)", 0x122D, ",", " ", "kr", 2, "SE", "ST" },
+    { "no_NO", "Norsk bokm\xC3\xA5l (Norge)", 0x112E, ",", " ", "kr", 1, "NO", "ST" },  /* "no": OpenTOS's, its catalogues' */
+    { "fi_FI", "Suomi (Suomi)", 0x112E, ",", " ", "\xE2\x82\xAC", 2, "FI", "ST" },
+    { "ca_ES", "Catal\xC3\xA0 (Espanya)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "ES", "ST" },
+    { "cs_CZ", "\xC4\x8C" "e\xC5\xA1tina (\xC4\x8C" "esko)", 0x112E, ",", " ", "K\xC4\x8D", 2, "CZ", "L2" },
+    { "ro_RO", "Rom\xC3\xA2n\xC4\x83 (Rom\xC3\xA2nia)", 0x112E, ",", ".", "lei", 2, "RO", "L2" },
+    { "pl_PL", "Polski (Polska)", 0x112E, ",", " ", "z\xC5\x82", 2, "PL", "L2" },
+    { "hu_HU", "Magyar (Magyarorsz\xC3\xA1g)", 0x122E, ",", " ", "Ft", 2, "HU", "L2" },
+    { "tr_TR", "T\xC3\xBCrk\xC3\xA7" "e (T\xC3\xBCrkiye)", 0x112E, ",", ".", "\xE2\x82\xBA", 0, "TR", "TR" },
+    { "ru_RU", "\xD0\xA0\xD1\x83\xD1\x81\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB9 (\xD0\xA0\xD0\xBE\xD1\x81\xD1\x81\xD0\xB8\xD1\x8F)",
+      0x112E, ",", " ", "\xE2\x82\xBD", 2, "RU", "RU" },
+    { "ar_SA", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD8\xA7\xD9\x84\xD8\xB3\xD8\xB9\xD9\x88\xD8\xAF\xD9\x8A\xD8\xA9)",
+      0x112F, ".", ",", "\xD8\xB1.\xD8\xB3", 2, "SA", "ST" },
+};
+#define NLOCALES        (int)(sizeof(locales) / sizeof(locales[0]))
+
+/* OpenTOS's sets, by name */
+static const char *atari_set_name(const char *a)
+{
+    static const struct { const char *n, *name; } sets[] = {
+        { "ST", "Atari ST" }, { "GR", N_("Greek") }, { "RU", N_("Russian") }, { "L2", N_("Latin 2") },
+        { "TR", N_("Turkish") },
+        { "KM", "Kamenick\xC3\xBD" },
+    };
+    for (size_t k = 0; k < sizeof(sets) / sizeof(sets[0]); k++)
+        if (!strcmp(sets[k].n, a))
+            return sets[k].name;
+    return a;
+}
+
+const struct locale *locale_of(const char *loc)
+{
+    for (int k = 0; k < NLOCALES; k++)
+        if (!strncmp(locales[k].loc, loc, 5))
+            return &locales[k];
+    return NULL;
+}
+
+/* ~/.config/gembsd/LANG.INF's choices: read, and written whole */
+struct desk_choice
+    choice;                                     /* country, codepage: OpenTOS's, read and kept, not used */
+
+static int choice_entry(void *c, const char *section, const char *k, const char *v, int line)
+{
+    (void)c;
+    (void)section;
+    (void)line;
+    if (!k)
+        return 0;
+    if (!strcmp(k, "language"))
+        snprintf(choice.language, sizeof(choice.language), "%.3s", v);
+    else if (!strcmp(k, "locale"))
+        snprintf(choice.locale, sizeof(choice.locale), "%.5s", v);
+    else if (!strcmp(k, "ataricp"))
+        snprintf(choice.ataricp, sizeof(choice.ataricp), "%.2s", v);
+    else if (!strcmp(k, "keyboards"))
+        snprintf(choice.keyboards, sizeof(choice.keyboards), "%.79s", v);
+    else if (!strcmp(k, "keyboard"))
+        snprintf(choice.keyboard, sizeof(choice.keyboard), "%.8s", v);
+    else if (!strcmp(k, "country"))
+        choice.country = (unsigned)atoi(v);
+    else if (!strcmp(k, "codepage"))
+        choice.codepage = (unsigned)atoi(v);
+    return 0;
+}
+
+void choice_read(void)
+{
+    memset(&choice, 0, sizeof(choice));
+    ot_inf_load(pref_path("LANG.INF"), choice_entry, NULL);
+}
+
+static void choice_write(void)
+{
+    FILE *f = fopen(pref_path("LANG.INF"), "w");
+    if (!f)
+        return;
+    fprintf(f, "# the language and locale, keyboard, region and code pages chosen in the Desktop (D75, D103)\n");
+    if (choice.language[0])
+        fprintf(f, "language = %s\n", choice.language);
+    if (choice.locale[0])
+        fprintf(f, "locale = %s\n", choice.locale);
+    if (choice.keyboards[0])
+        fprintf(f, "keyboards = %s\n", choice.keyboards);
+    if (choice.keyboard[0])
+        fprintf(f, "keyboard = %s\n", choice.keyboard);
+    if (choice.country)
+        fprintf(f, "country = %u\n", choice.country);
+    if (choice.codepage)
+        fprintf(f, "codepage = %u\n", choice.codepage);
+    if (choice.ataricp[0])
+        fprintf(f, "ataricp = %s\n", choice.ataricp);
+    fclose(f);
+}
+
+/* an object put in the settings' tree, the last of its parent's children */
+static short st_add(short parent, unsigned short type, unsigned short flags, unsigned short state, OBSPEC spec,
+                    short x, short y, short w, short h)
+{
+    short i = (short)nst++;
+    st[i] = (OBJECT){ -1, -1, -1, type, flags, state, spec, x, y, w, h };
+    if (parent >= 0) {
+        if (st[parent].ob_head < 0)
+            st[parent].ob_head = i;
+        else
+            st[st[parent].ob_tail].ob_next = i;
+        st[parent].ob_tail = i;
+        st[i].ob_next = parent;
+    }
+    return i;
+}
+
+void ted(TEDINFO *t, char *s, short color, short just)
+{
+    *t = (TEDINFO){ s, (char *)"", (char *)"", 3, 0, just, color, 0, 0, (short)(strlen(s) + 1), 1 };
+}
+
+/* the region's formats: a date and a time as OpenTOS's _IDT has them (C9b5a: OpenTOS's were DOS's 38h), a
+ * number and a sum of money as the locale writes them (C9b5c) */
+static void sample(unsigned code)
+{
+    (void)code;
+    long v = 0;
+    const struct locale *l = locale_of(choice.locale);
+    st_sample_s[0][0] = st_sample_s[1][0] = st_sample_s[2][0] = 0;
+    if (l) {
+        char num[32];
+        snprintf(num, sizeof(num), "1%s234%s56", l->grp, l->dec);
+        snprintf(st_sample_s[1], sizeof(st_sample_s[1]), "%s  %s", _("Number:"), num);
+        if (l->curpos >= 2)
+            snprintf(st_sample_s[2], sizeof(st_sample_s[2]), "%s  %s %s", _("Money:"), num, l->cur);
+        else
+            snprintf(st_sample_s[2], sizeof(st_sample_s[2]), "%s  %s%s%s", _("Money:"), l->cur, l->curpos ? " " : "",
+                     num);
+    }
+    if (Ssystem(S_GETCOOKIE, 0x5F494454L, &v))      /* '_IDT' */
+        return;
+    char ds = (char)(v & 0xFF) ? (char)(v & 0xFF) : '/';
+    int date = (int)(v >> 8) & 3, clock24 = (v >> 12) & 1;      /* 0 MDY, 1 DMY, 2 YMD, 3 YDM */
+    int d = 14, m = 10, y = 2026;
+    char dt[24], tm[24];
+    if (date == 0)
+        snprintf(dt, sizeof(dt), "%02d%c%02d%c%04d", m, ds, d, ds, y);
+    else if (date == 2)
+        snprintf(dt, sizeof(dt), "%04d%c%02d%c%02d", y, ds, m, ds, d);
+    else if (date == 3)
+        snprintf(dt, sizeof(dt), "%04d%c%02d%c%02d", y, ds, d, ds, m);
+    else
+        snprintf(dt, sizeof(dt), "%02d%c%02d%c%04d", d, ds, m, ds, y);
+    snprintf(tm, sizeof(tm), clock24 ? "16:42" : "4:42 pm");
+    snprintf(st_sample_s[0], sizeof(st_sample_s[0]), "%s  %s   %s", _("Date and time:"), dt, tm);
+}
+
+/* a layout's name, in its own language as a phone shows it ("Deutsch (QWERTZ)"); one not known: its short
+ * name (C9b5c: all of OpenTOS's; the table gemsys's, GEM.PRG's keyboard menu shares it) */
+static void kbd_name(const char *kn, char *out, size_t n)
+{
+    snprintf(out, n, "%.39s", gemsys_keyb_long_name(kn));
+}
+
+/* the locale now: its name and formats, the emulated programs' code pages */
+static void locale_texts(void)
+{
+    const struct locale *l = locale_of(choice.locale);
+    snprintf(st_locale_s, sizeof(st_locale_s), "%s", l ? l->name : choice.locale);
+    snprintf(st_cps_s[0], sizeof(st_cps_s[0]), "%-10s %s  %s", "ATARI", choice.ataricp, _(atari_set_name(choice.ataricp)));
+    st_cps_s[1][0] = st_cps_s[2][0] = 0;            /* no DOS86, GEM86 (C9b5a) */
+    sample(choice.country);
+}
+
+/* obj's area drawn again from the root: the paper under it first -- a page is an invisible box, its strings
+ * drawn without their ground, so what they said before would show through */
+static void set_redraw(short obj)
+{
+    GRECT r, w;
+    wind_get(wdlg_get_handle(set_dlg), WF_WORKXYWH, &w.g_x, &w.g_y, &w.g_w, &w.g_h);
+    objc_offset(st, obj, &r.g_x, &r.g_y);
+    r.g_w = st[obj].ob_width, r.g_h = st[obj].ob_height;
+    if (obj == ROOT || !isect(w, r, &r))
+        r = w;
+    wdlg_redraw(set_dlg, &r, ROOT, 8);
+}
+
+/* the category k's page shown, the others hidden */
+static void set_show(int k)
+{
+    set_cur = k;
+    for (int j = 0; j < SC_N; j++) {
+        if (j == k)
+            st[st_page[j]].ob_flags &= (unsigned short)~OF_HIDETREE;
+        else
+            st[st_page[j]].ob_flags |= OF_HIDETREE;
+        if (j == k)
+            st[st_cat[j]].ob_state |= OS_SELECTED;
+        else
+            st[st_cat[j]].ob_state &= (unsigned short)~OS_SELECTED;
+    }
+    snprintf(st_head_s, sizeof(st_head_s), "%s", st_cat_ted[k].te_ptext);
+}
+
+/* the gate's view (G7's LANGTEST): where each control is, what is chosen */
+static void set_note(void)
+{
+    if (!T)
+        return;
+    short ox, oy;
+    for (int k = 0; k < SC_N; k++) {
+        objc_offset(st, st_cat[k], &ox, &oy);
+        T->set_cat[k] = (struct desk_rect){ ox, oy, st[st_cat[k]].ob_width, st[st_cat[k]].ob_height };
+    }
+    objc_offset(st, st_locale, &ox, &oy);
+    T->set_locale = (struct desk_rect){ ox, oy, st[st_locale].ob_width, st[st_locale].ob_height };
+    T->set_avail_n = 0;                             /* C9b5c: Add's popup in their place */
+    T->set_mine_n = nkmine < 12 ? nkmine : 12;
+    for (int k = 0; k < T->set_mine_n; k++) {
+        objc_offset(st, st_mine[k], &ox, &oy);
+        T->set_mine[k] = (struct desk_rect){ ox, oy, st[st_mine[k]].ob_width, st[st_mine[k]].ob_height };
+        snprintf(T->set_mine_name[k], sizeof(T->set_mine_name[k]), "%.8s", st_kn[kmine[k]]);
+    }
+    const short kb[4] = { st_kadd, st_krm, st_kup, st_kdn };
+    for (int k = 0; k < 4; k++) {
+        objc_offset(st, kb[k], &ox, &oy);
+        T->set_kbtn[k] = (struct desk_rect){ ox, oy, st[kb[k]].ob_width, st[kb[k]].ob_height };
+    }
+    size_t at = 0;                                  /* the person's list as the window shows it */
+    T->set_keyboards[0] = 0;
+    for (int j = 0; j < nkmine && at + 10 < sizeof(T->set_keyboards); j++)
+        at += (size_t)snprintf(T->set_keyboards + at, sizeof(T->set_keyboards) - at, "%s%s", j ? "," : "",
+                               st_kn[kmine[j]]);
+    objc_offset(st, st_try, &ox, &oy);
+    T->set_try = (struct desk_rect){ ox, oy, st[st_try].ob_width, st[st_try].ob_height };
+    objc_offset(st, st_close, &ox, &oy);
+    T->set_close = (struct desk_rect){ ox, oy, st[st_close].ob_width, st[st_close].ob_height };
+    const short d108[3] = { st_name, st_nameset, st_scrmode };
+    struct desk_rect *r108[3] = { &T->set_name, &T->set_nameset, &T->set_scrmode };
+    for (int k = 0; k < 3; k++) {
+        objc_offset(st, d108[k], &ox, &oy);
+        *r108[k] = (struct desk_rect){ ox, oy, st[d108[k]].ob_width, st[d108[k]].ob_height };
+    }
+    T->set_page = set_cur;
+    snprintf(T->set_sample, sizeof(T->set_sample), "%.128s|%.128s|%.128s", st_sample_s[0], st_sample_s[1], st_sample_s[2]);
+    snprintf(T->set_cps, sizeof(T->set_cps), "%.60s|%.60s|%.60s", st_cps_s[0], st_cps_s[1], st_cps_s[2]);
+    snprintf(T->set_try_text, sizeof(T->set_try_text), "%s", st_try_text);
+}
+
+/* a popup of n names under the object o: the one chosen, or -1 */
+static int set_popup(short o, const char *const *names, int n, int cur)
+{
+    static OBJECT pop[40];
+    if (n > 38)
+        n = 38;
+    short w = st[o].ob_width, ih = 16;
+    pop[0] = (OBJECT){ -1, 1, (short)n, G_BOX, 0, 0, { .index = 0xFF1100L }, 0, 0, w, (short)(n * ih) };
+    static char lines[38][52];
+    for (int k = 0; k < n; k++) {
+        snprintf(lines[k], sizeof(lines[k]), "  %s", names[k]);
+        pop[1 + k] = (OBJECT){ (short)(k + 1 < n ? k + 2 : 0), -1, -1, G_STRING,
+                               (unsigned short)(OF_SELECTABLE | (k + 1 == n ? OF_LASTOB : 0)),
+                               (unsigned short)(k == cur ? OS_CHECKED : 0), { .free_string = lines[k] }, 0,
+                               (short)(k * ih), w, ih };
+    }
+    short ox, oy;
+    objc_offset(st, o, &ox, &oy);
+    short py = (short)(oy + st[o].ob_height), ph = (short)(n * ih);      /* under the button, on the screen */
+    if (py + ph > sh - 4)
+        py = (short)(sh - 4 - ph);
+    if (py < 20)
+        py = 20;
+    if (T) {                                    /* where its names are, for the gate's viewer */
+        T->set_pop = (struct desk_rect){ ox, py, w, ph };
+        T->set_pop_n = n;
+        T->set_pop_shown++;
+        printf("DESKTOP: popup at %d,%d %dx%d, %d rows of %d\n", ox, py, w, ph, n, ih);   /* desk64.py's */
+        fflush(stdout);
+    }
+    short r = form_popup(pop, ox, py);
+    return r >= 1 && r <= n ? r - 1 : -1;
+}
+
+/* the list's rows from kmine[]: the person's layouts, the one in force selected (C9b5c) */
+static void kbd_lists(void)
+{
+    for (int r = 0; r < KBD_ROWS; r++) {
+        snprintf(st_mine_s[r], sizeof(st_mine_s[r]), " %s", r < nkmine ? st_kname[kmine[r]] : "");
+        st_mine_ted[r].te_txtlen = (short)(strlen(st_mine_s[r]) + 1);
+        if (r < nkmine)
+            st[st_mine[r]].ob_flags &= (unsigned short)~OF_HIDETREE;
+        else
+            st[st_mine[r]].ob_flags |= OF_HIDETREE;
+        if (r < nkmine && !strcmp(st_kn[kmine[r]], choice.keyboard))
+            st[st_mine[r]].ob_state |= OS_SELECTED;
+        else
+            st[st_mine[r]].ob_state &= (unsigned short)~OS_SELECTED;
+    }
+}
+
+/* the person's row obj is, -1 none */
+static int kbd_row(short obj)
+{
+    for (int r = 0; r < nkmine; r++)
+        if (obj == st_mine[r])
+            return r;
+    return -1;
+}
+
+/* the person's list into LANG.INF, and the one chosen (choice.keyboard) in force at once: OpenTOS's _AKP,
+ * every program's keys (C9b5c) */
+static void kbd_apply(void)
+{
+    char list[80] = "";
+    size_t at = 0;
+    for (int j = 0; j < nkmine && at + 10 < sizeof(list); j++)
+        at += (size_t)snprintf(list + at, sizeof(list) - at, "%s%s", j ? "," : "", st_kn[kmine[j]]);
+    long rc = gemsys_keyb_set(choice.keyboard);
+    snprintf(choice.keyboards, sizeof(choice.keyboards), "%s", list);
+    choice_write();
+    char now[9] = "";
+    gemsys_keyb_name(now);                      /* read back: what every program now sees */
+    printf("DESKTOP: settings: keyboards %s, in force %s (%ld), _AKP says %s\n", list, choice.keyboard, rc, now);
+    fflush(stdout);
+}
+
+static void tell_programs(const char *name, const char *value)
+{
+    char env[64];
+    snprintf(env, sizeof(env), "%s=%s", name, value);
+    shel_write(SWM_ENVIRON, ENVIRON_CHANGE, 0, env, NULL);
+    setenv(name, value, 1);
+}
+
+/* a "key = value" of a little file of the person's: value into out, "" if none */
+struct inf_want {
+    const char *key;
+    char *out;
+    size_t n;
+};
+
+static int inf_found(void *c, const char *section, const char *k, const char *v, int line)
+{
+    struct inf_want *w = c;
+
+    (void)section;
+    (void)line;
+    if (!k || strcasecmp(k, w->key))
+        return 0;
+    snprintf(w->out, w->n, "%s", v);
+    return 1;                           /* the first is the one */
+}
+
+static void inf_get(const char *path, const char *key, char *out, size_t n)
+{
+    struct inf_want w = { key, out, n };
+
+    out[0] = 0;
+    ot_inf_load(path, inf_found, &w);
+}
+
+/* Network: OpenTOS's kernel has its address by DHCP; the interface's details, the servers, are C9d's */
+/* GemBSD (N10): a key of a "key = value" file set (value "" takes it out), the other lines kept */
+static void inf_set(const char *path, const char *key, const char *value, const char *head)
+{
+    char lines[48][200];
+    int n = 0, done = 0;
+    FILE *f = fopen(path, "r");
+    while (f && n < 48 && fgets(lines[n], sizeof(lines[0]), f)) {
+        const char *k = lines[n];
+        while (*k == ' ' || *k == '\t')
+            k++;
+        size_t kl = strlen(key);
+        if (!strncasecmp(k, key, kl) && (k[kl] == ' ' || k[kl] == '\t' || k[kl] == '=')) {
+            if (done || !*value)
+                continue;                           /* its old line gone */
+            snprintf(lines[n], sizeof(lines[0]), "%s = %s\n", key, value);
+            done = 1;
+        }
+        n++;
+    }
+    if (f)
+        fclose(f);
+    if (!n && head)
+        snprintf(lines[n++], sizeof(lines[0]), "%s\n", head);
+    if (!done && *value && n < 48)
+        snprintf(lines[n++], sizeof(lines[0]), "%s = %s\n", key, value);
+    f = fopen(path, "w");
+    if (!f) {
+        /* N11c (D22): the machine's, root's -- written by admind, asked of an admin */
+        char text[48 * 200], action[64];
+        size_t tl = 0;
+        for (int k = 0; k < n; k++) {
+            size_t l = strlen(lines[k]);
+            memcpy(text + tl, lines[k], l);
+            tl += l;
+        }
+        const char *base = strrchr(path, '/');
+        snprintf(action, sizeof(action), "WRITE %s", base ? base + 1 : path);
+        admin_do(_("to change the machine's network settings"), action, text, tl, NULL, 0);
+        return;
+    }
+    for (int k = 0; k < n; k++)
+        fputs(lines[k], f);
+    fclose(f);
+    chmod(path, 0600);                              /* a Wi-Fi password in it: INIT's (root's) alone */
+}
+
+/* the network now (N10): each interface's IPv4 address, how it came (NETWORK.INF's), the Wi-Fi network */
+static void net_texts(void)
+{
+    char how[64] = "", wifi[64] = "";
+    for (int k = 0; k < 5; k++)
+        st_net_s[k][0] = 0;
+    for (int k = 0; k < 3; k++)
+        st_srv_s[k][0] = 0;
+    inf_get(NETWORK_INF, "address", how, sizeof(how));
+    inf_get(NETWORK_INF, "wifi", wifi, sizeof(wifi));
+    struct ifaddrs *ia;
+    int line = 0;
+    if (getifaddrs(&ia) == 0) {
+        for (struct ifaddrs *a = ia; a && line < 3; a = a->ifa_next) {
+            if (!a->ifa_addr || a->ifa_addr->sa_family != AF_INET || (a->ifa_flags & IFF_LOOPBACK))
+                continue;
+            char ip[INET_ADDRSTRLEN] = "", mask[INET_ADDRSTRLEN] = "";
+            inet_ntop(AF_INET, &((struct sockaddr_in *)(void *)a->ifa_addr)->sin_addr, ip, sizeof(ip));
+            if (a->ifa_netmask)
+                inet_ntop(AF_INET, &((struct sockaddr_in *)(void *)a->ifa_netmask)->sin_addr, mask, sizeof(mask));
+            snprintf(st_net_s[line++], sizeof(st_net_s[0]), "%s: %s, %s %s", a->ifa_name, ip, _("mask"), mask);
+        }
+        freeifaddrs(ia);
+    }
+    if (!line)
+        snprintf(st_net_s[line++], sizeof(st_net_s[0]), "%s", _("No address: no network connected."));
+    snprintf(st_net_s[line++], sizeof(st_net_s[0]), "%s", !how[0] || !strcasecmp(how, "dhcp") ?
+             _("The address by DHCP, when it starts.") : _("A fixed address (NETWORK.INF), when it starts."));
+    if (wifi[0])
+        snprintf(st_net_s[line++], sizeof(st_net_s[0]), "%s %s", _("Wi-Fi network:"), wifi);
+}
+
+/* Screen: the mode now (the VDI's), the one chosen for GEM's next start (SCREEN.INF) */
+static int scr_choice(void)
+{
+    char m[32];
+    unsigned w = 0, h = 0;
+    inf_get(SCREEN_INF, "mode", m, sizeof(m));
+    if (sscanf(m, "%ux%u", &w, &h) == 2)
+        for (int k = 1; k < NSCR_MODES; k++) {
+            unsigned a = 0, b = 0;
+            sscanf(scr_modes[k], "%u x %u", &a, &b);
+            if (a == w && b == h)
+                return k;
+        }
+    return 0;
+}
+
+static void screen_texts(void)
+{
+    snprintf(st_scr_now_s, sizeof(st_scr_now_s), "%d x %d, %s", sw, sh, _("32-bit colour"));
+    int k = scr_choice();
+    snprintf(st_scr_mode_s, sizeof(st_scr_mode_s), "%s", k ? scr_modes[k] : _("As GEM's ASSIGN.SYS says"));
+}
+
+/* Sound (D108; GemBSD N9c): the device NetBSD's kernel plays on, which mixes every program's sound itself
+ * (audio(4)) -- OpenTOS's SOUND.PRG is not GemBSD's */
+static void sound_texts(void)
+{
+    char dev[64];
+    unsigned rate = 0, ch = 0;
+    st_snd_s[1][0] = st_snd_s[2][0] = 0;
+    if (snd_output(dev, sizeof(dev), &rate, &ch) != 0) {
+        snprintf(st_snd_s[0], sizeof(st_snd_s[0]), "%s", _("No sound device on this machine."));
+        return;
+    }
+    snprintf(st_snd_s[0], sizeof(st_snd_s[0]), "%s", _("The system mixes every program's sound."));
+    snprintf(st_snd_s[1], sizeof(st_snd_s[1]), "%s: %s", _("Output"), dev);
+    snprintf(st_snd_s[2], sizeof(st_snd_s[2]), "%u Hz, %u %s", rate, ch, _("channels"));
+}
+      /* lib/aes: the system font's, Noto Sans 10pt */
+#include "printers.inc"
+#include "queue.inc"
+#include "users.inc"         /* N11c: the people of the machine */
+
+static void sys_texts(void)
+{
+    net_texts();
+    screen_texts();
+    sound_texts();
+    prn_texts();
+}
+
+/* the machine's name: HOSTNAME for the programs started from now on (gethostname's), and NETWORK.INF for
+ * GEM's next start (C9b5a: no DOS call) */
+/* N10: the Wi-Fi network and its password, for INIT at the next start */
+static void wifi_apply(void)
+{
+    char ssid[33], key[33];
+    snprintf(ssid, sizeof(ssid), "%s", st_wifi_text);
+    snprintf(key, sizeof(key), "%s", st_wkey_text);
+    for (size_t n = strlen(ssid); n && ssid[n - 1] == ' ';)
+        ssid[--n] = 0;
+    for (size_t n = strlen(key); n && key[n - 1] == ' ';)
+        key[--n] = 0;
+    const char *head = "# the network, chosen in the Desktop's Settings: INIT reads it at the start (N10)";
+    inf_set(NETWORK_INF, "wifi", ssid, head);
+    inf_set(NETWORK_INF, "wifi_key", ssid[0] ? key : "", head);
+    printf("DESKTOP: settings: Wi-Fi \"%s\"%s\n", ssid, key[0] ? ", a password" : "");
+    fflush(stdout);
+    net_texts();
+}
+
+static void name_apply(void)
+{
+    char name[16];
+    snprintf(name, sizeof(name), "%s", st_name_text);
+    size_t n = strlen(name);
+    while (n && name[n - 1] == ' ')
+        name[--n] = 0;
+    if (n)
+        tell_programs("HOSTNAME", name);
+    inf_set(NETWORK_INF, "name", name, "# the network, chosen in the Desktop's Settings: INIT reads it at the start (N10)");
+    printf("DESKTOP: settings: machine name \"%s\"\n", name);
+    fflush(stdout);
+}
+
+static short settings_handler(DIALOG *d, EVNT *e, short obj, short clicks, void *data)
+{
+    (void)d, (void)e, (void)clicks, (void)data;
+    if (obj == HNDL_CLSD)
+        return 0;
+    if (obj < 0)
+        return 1;
+    for (int k = 0; k < SC_N; k++)
+        if (obj == st_cat[k]) {
+            sys_texts();                        /* the network, the sound: as they are now */
+            set_show(k);
+            set_note();
+            set_redraw(ROOT);
+            printf("DESKTOP: settings: %d shown\n", k);     /* as settings_page says (desk64.py, C9f3) */
+            fflush(stdout);
+            return 1;
+        }
+    if (obj == st_close)
+        return 0;
+    if (prn_click(obj))
+        return 1;
+    if (usr_click(obj))
+        return 1;
+    for (int r = 0; r < 3; r++)
+        if (obj == st_dyes[r] || obj == st_dno[r]) {        /* Desktop: a confirmation, kept at once (C9b5d) */
+            int on = obj == st_dyes[r];
+            *(r == 0 ? &prefs.confcpy : r == 1 ? &prefs.confdel : &prefs.confovwr) = on;
+            deskinf_write();
+            printf("DESKTOP: settings: confirm copies %s, deletes %s, overwrites %s\n", prefs.confcpy ? "yes" : "no",
+                   prefs.confdel ? "yes" : "no", prefs.confovwr ? "yes" : "no");
+            fflush(stdout);
+            if (T)
+                T->set_done++;
+            return 1;
+        }
+    for (int k = 0; k < 5; k++)
+        if (obj == st_dck[k] || (k == 0 && (obj == st_byes || obj == st_bno))) {   /* N7j: the mouse, the cursor */
+            int sp = 0, blink = obj == st_byes || (obj != st_bno && (st[st_byes].ob_state & OS_SELECTED));
+            while (sp < 5 && !(st[st_dck[sp]].ob_state & OS_SELECTED))
+                sp++;
+            if (obj == st_dck[k])
+                sp = k;
+            theme_save_input(sp < 5 ? sp : 3, blink);
+            evnt_dclick((short)(sp < 5 ? sp : 3), 1);        /* GEM's at once: GEM.PRG's, shared */
+            short msg[8] = { AP_INPUT, (short)gl_apid, 0, 0, 0, 0, 0, 0 };
+            shel_write(SHW_BROADCAST, 0, 0, (char *)msg, NULL);     /* every program told: GTK's follow */
+            printf("DESKTOP: settings: double click speed %d (%d ms), cursor blink %s\n", sp, THEME_DCLICK_MS(sp),
+                   blink ? "on" : "off");
+            fflush(stdout);
+            if (T)
+                T->set_done++;
+            return 1;
+        }
+    if (obj >= 0 && (obj == st_web[0] || obj == st_web[1])) {   /* N12b3 (D20): the browser links open in */
+        const char *b = obj == st_web[0] ? "netsurfwpe" : "netsurf";
+        inf_set(WEB_INF, "browser", b,
+                "# the web browser, chosen in the Desktop's Settings: links open in it (/System/GEM/libexec/openurl)");
+        printf("DESKTOP: settings: web browser %s\n", b);
+        fflush(stdout);
+        if (T)
+            T->set_done++;
+        return 1;
+    }
+    if (obj == st_sshon || obj == st_sshoff) {      /* N11d: SSH on or off, admind's write, INIT's at the start */
+        int on = obj == st_sshon;
+        inf_set(NETWORK_INF, "ssh", on ? "on" : "off",
+                "# the network, chosen in the Desktop's Settings: INIT reads it at the start (N10)");
+        printf("DESKTOP: settings: SSH %s\n", on ? "on" : "off");
+        fflush(stdout);
+        set_redraw(st_page[SC_NETWORK]);
+        return 1;
+    }
+    if (obj == st_wifiset) {                        /* N10 */
+        st[st_wifiset].ob_state &= (unsigned short)~OS_SELECTED;
+        wifi_apply();
+        set_redraw(st_page[SC_NETWORK]);
+        return 1;
+    }
+    if (obj == st_nameset) {
+        st[st_nameset].ob_state &= (unsigned short)~OS_SELECTED;
+        name_apply();
+        set_redraw(st_page[SC_NETWORK]);
+        if (T)
+            T->set_done++;
+        return 1;
+    }
+    if (obj == st_scrmode) {
+        const char *names[NSCR_MODES];
+        names[0] = _("As GEM's ASSIGN.SYS says");
+        for (int k = 1; k < NSCR_MODES; k++)
+            names[k] = scr_modes[k];
+        int k = set_popup(st_scrmode, names, NSCR_MODES, scr_choice());
+        if (k >= 0) {
+            FILE *f = fopen(SCREEN_INF, "w");
+            unsigned w = 0, h = 0;
+            if (k)
+                sscanf(scr_modes[k], "%u x %u", &w, &h);
+            if (f) {
+                fprintf(f, "# the screen's mode at GEM's next start, chosen in the Desktop's Settings (D108)\n");
+                if (k)
+                    fprintf(f, "mode = %ux%u\n", w, h);
+                fclose(f);
+            }
+            printf("DESKTOP: settings: screen %s at GEM's next start\n", k ? scr_modes[k] : "as ASSIGN.SYS says");
+            fflush(stdout);
+            screen_texts();
+            set_redraw(st_page[SC_SCREEN]);
+            if (T)
+                T->set_done++;
+        }
+        return 1;
+    }
+    if (obj == st_appear) {
+        st[st_appear].ob_state &= (unsigned short)~OS_SELECTED;
+        set_redraw(st_appear);
+        appearance();
+        return 1;
+    }
+    if (obj == st_locale) {
+        const char *names[NLOCALES];
+        int cur = 0;
+        for (int k = 0; k < NLOCALES; k++) {
+            names[k] = locales[k].name;
+            if (!strncmp(locales[k].loc, choice.locale, 5))
+                cur = k;
+        }
+        int k = set_popup(st_locale, names, NLOCALES, cur);
+        if (k >= 0) {
+            const struct locale *l = &locales[k];
+            char lang[16];
+            snprintf(choice.locale, sizeof(choice.locale), "%s", l->loc);
+            snprintf(choice.language, sizeof(choice.language), "%.2s", l->loc);
+            snprintf(choice.ataricp, sizeof(choice.ataricp), "%s", l->atari);
+            if (!strstr(choice.keyboards, l->kbd) && strlen(choice.keyboards) + 4 < sizeof(choice.keyboards)) {
+                size_t kl = strlen(choice.keyboards);  /* its keyboard among the person's, not in force (C9b5c) */
+                snprintf(choice.keyboards + kl, sizeof(choice.keyboards) - kl, "%s%s", kl ? "," : "", l->kbd);
+            }
+            choice_write();
+            gemsys_idt_set(l->idt);                 /* its date and time format: OpenTOS's _IDT (C9b5c) */
+            snprintf(lang, sizeof(lang), "%s.UTF-8", l->loc);            /* always UTF-8 (D20) */
+            tell_programs("LANG", lang);
+            tell_programs("ATARICP", l->atari);                         /* the Atari ST's */
+            ot_lang_changed();                  /* every program told, this one too: AP_LANG (D105) */
+            printf("DESKTOP: settings: locale %s, the ST's set %s\n", lang, l->atari);
+            fflush(stdout);
+        }
+    } else if (obj == st_kadd || obj == st_krm || obj == st_kup || obj == st_kdn || kbd_row(obj) >= 0) {
+        int m = -1;                                 /* the one in force: the selected row */
+        for (int r = 0; r < nkmine; r++)
+            if (!strcmp(st_kn[kmine[r]], choice.keyboard))
+                m = r;
+        int row = kbd_row(obj);
+        if (row >= 0) {                             /* a row chosen: in force (C9b5c) */
+            snprintf(choice.keyboard, sizeof(choice.keyboard), "%s", st_kn[kmine[row]]);
+        } else if (obj == st_kadd) {                /* Add...: a popup of the others there are */
+            st[st_kadd].ob_state &= (unsigned short)~OS_SELECTED;
+            const char *names[KBDS_MAX];
+            int which[KBDS_MAX], n = 0;
+            for (int k = 0; k < st_nk; k++) {
+                int in = 0;
+                for (int j = 0; j < nkmine; j++)
+                    in |= kmine[j] == k;
+                if (!in)
+                    which[n] = k, names[n++] = st_kname[k];
+            }
+            int a = nkmine < KBD_ROWS && n ? set_popup(st_kadd, names, n, -1) : -1;
+            if (a < 0) {
+                set_redraw(st_page[SC_KEYBOARD]);
+                return 1;
+            }
+            kmine[nkmine++] = which[a];
+        } else if (obj == st_krm && m >= 0 && nkmine > 0) {     /* Remove: the one in force; the first then */
+            st[st_krm].ob_state &= (unsigned short)~OS_SELECTED;
+            for (int j = m; j + 1 < nkmine; j++)
+                kmine[j] = kmine[j + 1];
+            nkmine--;
+            if (!nkmine) {                          /* none left: US back, at the top, in force */
+                for (int k = 0; k < st_nk && !nkmine; k++)
+                    if (!strcmp(st_kn[k], "US"))
+                        kmine[nkmine++] = k;
+                printf("DESKTOP: no keyboard left: US again\n");
+                fflush(stdout);
+            }
+            if (nkmine)
+                snprintf(choice.keyboard, sizeof(choice.keyboard), "%s", st_kn[kmine[0]]);
+        } else if (obj == st_kup && m > 0) {
+            int t = kmine[m];
+            kmine[m] = kmine[m - 1], kmine[m - 1] = t;
+        } else if (obj == st_kdn && m >= 0 && m + 1 < nkmine) {
+            int t = kmine[m];
+            kmine[m] = kmine[m + 1], kmine[m + 1] = t;
+        } else {
+            st[obj].ob_state &= (unsigned short)~OS_SELECTED;
+            set_redraw(st_page[SC_KEYBOARD]);
+            return 1;
+        }
+        kbd_lists();
+        kbd_apply();
+        set_note();
+        set_redraw(st_page[SC_KEYBOARD]);
+        if (T)
+            T->set_done++;
+        return 1;
+    } else {
+        return 1;                               /* a row chosen in a list */
+    }
+    locale_texts();
+    set_note();
+    set_redraw(st_page[SC_LOCALE]);
+    if (T)
+        T->set_done++;
+    return 1;
+}
+
+void settings_close(void)
+{
+    short x, y;
+    if (!set_dlg)
+        return;
+    wdlg_close(set_dlg, &x, &y);
+    set_x = x, set_y = y;
+    wdlg_delete(set_dlg);
+    set_dlg = NULL;
+    if (T)
+        T->set_open = 0;
+    admin_forget();                                 /* N11c: the admin's password asked for this Settings alone */
+    printf("DESKTOP: settings closed\n");
+    fflush(stdout);
+}
+
+/* Settings' window topped, if it is open (the dock's Desktop) */
+void settings_top(void)
+{
+    if (set_dlg)
+        wind_set(wdlg_get_handle(set_dlg), WF_TOP, 0, 0, 0, 0);
+}
+
+/* GEM/Settings, Options/Settings: the window opened (topped if it is) */
+void settings(void)
+{
+    if (set_dlg) {
+        wind_set(wdlg_get_handle(set_dlg), WF_TOP, 0, 0, 0, 0);
+        return;
+    }
+    static const char *const cat_words[SC_N] = { N_("Network"), N_("Screen"), N_("Sound"), N_("Appearance"),
+                                                 N_("Locale"), N_("Keyboard"), N_("Printers"), N_("Desktop"),
+                                                 N_("Users") };
+    static char cat_s[SC_N][96];             /* UTF-8: Greek's two bytes a letter */
+    choice_read();
+    if (!choice.language[0]) {
+        const char *l = getenv("LANG");
+        snprintf(choice.language, sizeof(choice.language), "%.2s", l && l[0] && strcmp(l, "C") ? l : "en");
+    }
+    if (!choice.keyboard[0])
+        gemsys_keyb_name(choice.keyboard);          /* OpenTOS's, its _AKP cookie's */
+    if (!choice.locale[0]) {
+        const char *l = getenv("LANG");
+        snprintf(choice.locale, sizeof(choice.locale), "%.5s", l && strlen(l) >= 5 && l[2] == '_' ? l : "en_GB");
+        if (!locale_of(choice.locale))
+            for (int k = 0; k < NLOCALES; k++)
+                if (!strncmp(locales[k].loc, choice.language, 2)) {
+                    snprintf(choice.locale, sizeof(choice.locale), "%s", locales[k].loc);
+                    break;
+                }
+    }
+    if (!choice.ataricp[0]) {
+        const char *a = getenv("ATARICP");
+        snprintf(choice.ataricp, sizeof(choice.ataricp), "%.2s", a && a[0] ? a : "ST");
+    }
+    st_nl = 0;
+    for (size_t k = 0; k < sizeof(langs_known) / sizeof(langs_known[0]) && st_nl < LANGS_MAX; k++)
+        if (lang_present(langs_known[k].ll))
+            st_li[st_nl++] = (int)k;
+    st_nk = keyboards(st_kn, KBDS_MAX);
+    locale_texts();
+
+    nst = 0;
+    short root = st_add(-1, G_BOX, 0, 0, (OBSPEC){ .index = 0x1100 }, 0, 0, SET_W, SET_H);     /* the paper */
+    /* the categories: a white list at the left */
+    short list = st_add(root, G_BOX, 0, 0, (OBSPEC){ .index = (1L << 16) | 0x1170 }, 8, 8, SET_LIST_W,
+                        (short)(SET_H - 16));                   /* white in a black frame */
+    for (int k = 0; k < SC_N; k++) {
+        snprintf(cat_s[k], sizeof(cat_s[k]), " %s", _(cat_words[k]));
+        ted(&st_cat_ted[k], cat_s[k], 0x01F0, 0);
+        st_cat[k] = st_add(list, G_BOXTEXT, OF_SELECTABLE | OF_RBUTTON | OF_TOUCHEXIT, 0,
+                           (OBSPEC){ .tedinfo = &st_cat_ted[k] }, 1, (short)(1 + k * 24), SET_LIST_W - 2, 24);
+    }
+    /* the pages, at the right, one shown */
+    short px = SET_LIST_W + 24, pw = SET_W - px - 12;
+    st_head = st_add(root, G_STRING, 0, 0, (OBSPEC){ .free_string = st_head_s }, px, 10, pw, 18);
+    for (int k = 0; k < SC_N; k++)
+        st_page[k] = st_add(root, G_IBOX, OF_HIDETREE, 0, (OBSPEC){ .index = 0 }, px, 36, pw, SET_H - 84);
+    sys_texts();
+    /* Network (D108): the connection, the machine's name (C9b5a: the details and the servers are C9d's) */
+    static char s_conn[96], s_name[96], s_set[48], s_srv[160];
+    snprintf(s_conn, sizeof(s_conn), "%s", _("Connection"));
+    snprintf(s_name, sizeof(s_name), "%s", _("The machine's name"));
+    snprintf(s_set, sizeof(s_set), "%s", _("Set"));
+    s_srv[0] = 0;
+    short np = st_page[SC_NETWORK];
+    st_add(np, G_STRING, 0, 0, (OBSPEC){ .free_string = s_conn }, 0, 2, pw, 18);
+    for (int k = 0; k < 5; k++)
+        st_add(np, G_STRING, 0, 0, (OBSPEC){ .free_string = st_net_s[k] }, 16, (short)(22 + k * 18), (short)(pw - 16), 18);
+    st_add(np, G_STRING, 0, 0, (OBSPEC){ .free_string = s_name }, 0, 118, pw, 18);
+    {
+        char cur[16] = "";
+        if (getenv("HOSTNAME"))
+            snprintf(cur, sizeof(cur), "%s", getenv("HOSTNAME"));
+        size_t n = strlen(cur);
+        while (n && cur[n - 1] == ' ')
+            cur[--n] = 0;
+        if (!n)
+            inf_get(NETWORK_INF, "name", cur, sizeof(cur));
+        memset(st_name_text, 0, sizeof(st_name_text));
+        snprintf(st_name_text, sizeof(st_name_text), "%.15s", cur);
+        memset(st_name_tmpl, '_', 15);
+        st_name_tmpl[15] = 0;
+        memset(st_name_valid, 'X', 15);
+        st_name_valid[15] = 0;
+        st_name_ted = (TEDINFO){ st_name_text, st_name_tmpl, st_name_valid, 3, 0, 0, 0x1180, 0, 1, 16, 16 };
+    }
+    st_name = st_add(np, G_FTEXT, OF_EDITABLE, 0, (OBSPEC){ .tedinfo = &st_name_ted }, 16, 140, 160, 20);
+    st_nameset = st_add(np, G_BUTTON, OF_SELECTABLE | OF_EXIT, 0, (OBSPEC){ .free_string = s_set }, 188, 138, 72, 24);
+    /* N10: the Wi-Fi network and its password, INIT's at the next start (NETWORK.INF) */
+    static char s_wifi[128], s_wnote[128];
+    snprintf(s_wifi, sizeof(s_wifi), "%s", _("Wi-Fi: the network and its password"));
+    snprintf(s_wnote, sizeof(s_wnote), "%s", _("Used when the machine starts again."));
+    (void)s_srv;
+    st_add(np, G_STRING, 0, 0, (OBSPEC){ .free_string = s_wifi }, 0, 172, pw, 18);
+    {
+        char cur[33] = "", key[33] = "";
+        inf_get(NETWORK_INF, "wifi", cur, sizeof(cur));
+        inf_get(NETWORK_INF, "wifi_key", key, sizeof(key));
+        memset(st_wifi_text, 0, sizeof(st_wifi_text));
+        memset(st_wkey_text, 0, sizeof(st_wkey_text));
+        snprintf(st_wifi_text, sizeof(st_wifi_text), "%.32s", cur);
+        snprintf(st_wkey_text, sizeof(st_wkey_text), "%.32s", key);
+        memset(st_wifi_tmpl, '_', 32);
+        st_wifi_tmpl[32] = 0;
+        memset(st_wifi_valid, 'X', 32);
+        st_wifi_valid[32] = 0;
+        memcpy(st_wkey_tmpl, st_wifi_tmpl, sizeof(st_wkey_tmpl));
+        memcpy(st_wkey_valid, st_wifi_valid, sizeof(st_wkey_valid));
+        st_wifi_ted = (TEDINFO){ st_wifi_text, st_wifi_tmpl, st_wifi_valid, 3, 0, 0, 0x1180, 0, 1, 33, 33 };
+        st_wkey_ted = (TEDINFO){ st_wkey_text, st_wkey_tmpl, st_wkey_valid, 3, 0, 0, 0x1180, 0, 1, 33, 33 };
+    }
+    /* each on a row of its own: a field is drawn as wide as its 32 characters' template, not its object */
+    st_wifi = st_add(np, G_FTEXT, OF_EDITABLE, 0, (OBSPEC){ .tedinfo = &st_wifi_ted }, 16, 194, 370, 20);
+    st_wkey = st_add(np, G_FTEXT, OF_EDITABLE, 0, (OBSPEC){ .tedinfo = &st_wkey_ted }, 16, 218, 370, 20);
+    st_wifiset = st_add(np, G_BUTTON, OF_SELECTABLE | OF_EXIT, 0, (OBSPEC){ .free_string = s_set }, 400, 216, 72, 24);
+    st_add(np, G_STRING, 0, 0, (OBSPEC){ .free_string = s_wnote }, 16, 246, (short)(pw - 16), 18);
+    /* N11d: remote login, SSH -- off unless an admin turns it on (admind writes NETWORK.INF; INIT starts sshd and
+     * opens the firewall's port at the next start) */
+    static char s_ssh[96], s_on[32], s_off[32];
+    snprintf(s_ssh, sizeof(s_ssh), "%s", _("Remote login (SSH)"));
+    snprintf(s_on, sizeof(s_on), "%s", _("On"));
+    snprintf(s_off, sizeof(s_off), "%s", _("Off"));
+    {
+        char cur[8] = "";
+        inf_get(NETWORK_INF, "ssh", cur, sizeof(cur));
+        int on = !strcasecmp(cur, "on") || !strcasecmp(cur, "yes");
+        st_add(np, G_STRING, 0, 0, (OBSPEC){ .free_string = s_ssh }, 0, 280, 190, 18);
+        short sg = st_add(np, G_IBOX, 0, 0, (OBSPEC){ .index = 0 }, 196, 276, 176, 26);
+        st_sshon = st_add(sg, G_BUTTON, OF_SELECTABLE | OF_RBUTTON | OF_TOUCHEXIT, on ? OS_SELECTED : 0,
+                          (OBSPEC){ .free_string = s_on }, 0, 2, 80, 22);
+        st_sshoff = st_add(sg, G_BUTTON, OF_SELECTABLE | OF_RBUTTON | OF_TOUCHEXIT, on ? 0 : OS_SELECTED,
+                           (OBSPEC){ .free_string = s_off }, 92, 2, 80, 22);
+    }
+    st_add(np, G_STRING, 0, 0, (OBSPEC){ .free_string = s_wnote }, 16, 306, (short)(pw - 16), 18);
+    /* Screen (D108): the mode now, the one for GEM's next start (~/.config/gembsd/SCREEN.INF, GEMVDI.PRG's) */
+    static char s_now[64], s_next[96], s_scr_note[192], s_scr_drv[192];
+    snprintf(s_now, sizeof(s_now), "%s", _("Now"));
+    snprintf(s_next, sizeof(s_next), "%s", _("At GEM's next start"));
+    snprintf(s_scr_drv, sizeof(s_scr_drv), "%s", _("The firmware's framebuffer, OpenTOS's GEM screen."));
+    snprintf(s_scr_note, sizeof(s_scr_note), "%s", _("GEMVDI.PRG sets it when GEM starts again."));
+    short sp = st_page[SC_SCREEN];
+    st_add(sp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_now }, 0, 2, pw, 18);
+    st_add(sp, G_STRING, 0, 0, (OBSPEC){ .free_string = st_scr_now_s }, 16, 22, (short)(pw - 16), 18);
+    st_add(sp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_scr_drv }, 16, 40, (short)(pw - 16), 18);
+    st_add(sp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_next }, 0, 72, pw, 18);
+    ted(&st_scr_ted, st_scr_mode_s, 0x1180, 0);
+    st_scrmode = st_add(sp, G_BOXTEXT, OF_TOUCHEXIT, OS_SHADOWED, (OBSPEC){ .tedinfo = &st_scr_ted }, 16, 94,
+                        (short)(pw - 32), 22);
+    st_add(sp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_scr_note }, 16, 126, (short)(pw - 16), 18);
+    /* Sound (D108): the server and its output, as its shared block says */
+    static char s_server[96];
+    snprintf(s_server, sizeof(s_server), "%s", _("The sound server"));
+    short dp = st_page[SC_SOUND];
+    st_add(dp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_server }, 0, 2, pw, 18);
+    for (int k = 0; k < 3; k++)
+        st_add(dp, G_STRING, 0, 0, (OBSPEC){ .free_string = st_snd_s[k] }, 16, (short)(22 + k * 18), (short)(pw - 16), 18);
+    /* Printers (D117): the printers, finding and adding one, the queue (printers.inc) */
+    prn_page(st_page[SC_PRINTERS], pw);
+    /* Users (N11c, D22): the people, an admin's changes (users.inc) */
+    usr_page(st_page[SC_USERS], pw);
+    /* Appearance: the dialog there is, for now */
+    static char appear_txt[192], appear_btn[96];
+    snprintf(appear_txt, sizeof(appear_txt), "%s", _("The theme, light or dark, and the accent."));
+    snprintf(appear_btn, sizeof(appear_btn), "%s", _("Appearance\xE2\x80\xA6"));
+    st_add(st_page[SC_APPEAR], G_STRING, 0, 0, (OBSPEC){ .free_string = appear_txt }, 0, 8, pw, 18);
+    st_appear = st_add(st_page[SC_APPEAR], G_BUTTON, OF_SELECTABLE | OF_EXIT, 0,
+                       (OBSPEC){ .free_string = appear_btn }, 0, 40, 160, 24);
+    /* Locale: the language and region, as a phone lists them; what follows from it */
+    static char s_locale[128], s_formats[96], s_cps[160], s_note[192];
+    snprintf(s_locale, sizeof(s_locale), "%s", _("Language and region"));
+    snprintf(s_formats, sizeof(s_formats), "%s", _("Formats"));
+    snprintf(s_cps, sizeof(s_cps), "%s", _("The Atari ST programs' character set"));
+    snprintf(s_note, sizeof(s_note), "%s", _("Programs started from now on use these."));
+    short lp = st_page[SC_LOCALE];
+    st_add(lp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_locale }, 0, 2, pw, 18);
+    ted(&st_pop_ted[0], st_locale_s, 0x1180, 0);
+    st_locale = st_add(lp, G_BOXTEXT, OF_TOUCHEXIT, OS_SHADOWED, (OBSPEC){ .tedinfo = &st_pop_ted[0] }, 16, 24,
+                       (short)(pw - 32), 22);
+    st_add(lp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_formats }, 0, 58, pw, 18);
+    for (int k = 0; k < 3; k++)
+        st_sample[k] = st_add(lp, G_STRING, 0, 0, (OBSPEC){ .free_string = st_sample_s[k] }, 16,
+                              (short)(78 + k * 18), (short)(pw - 16), 18);
+    st_add(lp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_cps }, 0, 140, pw, 18);
+    for (int k = 0; k < 3; k++)
+        st_cps[k] = st_add(lp, G_STRING, 0, 0, (OBSPEC){ .free_string = st_cps_s[k] }, 16, (short)(160 + k * 18),
+                           (short)(pw - 16), 18);
+    st_add(lp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_note }, 0, 222, pw, 18);
+    /* Keyboard (D104, C9b5c): the person's layouts, the one chosen in force; Add..., Remove, arrows */
+    static char s_have[96], s_add[64], s_rm[64], s_force[192], s_dual[192], s_try[96];
+    snprintf(s_have, sizeof(s_have), "%s", _("Keyboards"));
+    snprintf(s_add, sizeof(s_add), "%s", _("Add\xE2\x80\xA6"));
+    snprintf(s_rm, sizeof(s_rm), "%s", _("Remove"));
+    snprintf(s_force, sizeof(s_force), "%s", _("The one chosen is in force, for every program."));
+    /* Ctrl+Shift (bios/ikbd.c, GEM.PRG): the person's next layout; with one, a two-alphabet layout's other half */
+    snprintf(s_dual, sizeof(s_dual), "%s", _("Ctrl+Shift: the next keyboard."));
+    snprintf(s_try, sizeof(s_try), "%s", _("Try it:"));
+    for (int k = 0; k < st_nk; k++)
+        kbd_name(st_kn[k], st_kname[k], sizeof(st_kname[k]));
+    {                                               /* the person's: LANG.INF's, and the one in force */
+        char now[9] = "", list[96] = "";
+        gemsys_keyb_name(now);                      /* as Ctrl+Shift or the bar's menu left it */
+        if (now[0])
+            snprintf(choice.keyboard, sizeof(choice.keyboard), "%s", now);
+        snprintf(list, sizeof(list), "%s,%s", choice.keyboards, choice.keyboard);
+        nkmine = 0;
+        for (char *s = list; *s && nkmine < KBD_ROWS;) {
+            char nm[16];
+            size_t m = 0;
+            while (*s && *s != ',' && m + 1 < sizeof(nm))
+                nm[m++] = *s++;
+            nm[m] = 0;
+            if (*s == ',')
+                s++;
+            int seen = 0;
+            for (int j = 0; j < nkmine; j++)
+                seen |= !strcasecmp(st_kn[kmine[j]], nm);
+            for (int k = 0; k < st_nk && !seen && nkmine < KBD_ROWS; k++)
+                if (!strcasecmp(st_kn[k], nm))
+                    kmine[nkmine++] = k;
+        }
+        if (!nkmine)
+            kmine[nkmine++] = 0;                    /* US */
+    }
+    short kp = st_page[SC_KEYBOARD], lw = 220, rows = (short)(KBD_ROWS * 20 + 2);
+    st_add(kp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_have }, 16, 2, lw, 18);
+    short lm = st_add(kp, G_BOX, 0, 0, (OBSPEC){ .index = (1L << 16) | 0x1170 }, 16, 22, lw, rows);
+    for (int r = 0; r < KBD_ROWS; r++) {
+        ted(&st_mine_ted[r], st_mine_s[r], 0x01F0, 0);
+        st_mine[r] = st_add(lm, G_BOXTEXT, OF_SELECTABLE | OF_RBUTTON | OF_TOUCHEXIT, 0,
+                            (OBSPEC){ .tedinfo = &st_mine_ted[r] }, 1, (short)(1 + r * 20), (short)(lw - 2), 20);
+    }
+    short bx = (short)(16 + lw + 12), bw = (short)(pw - bx - 8);
+    st_kadd = st_add(kp, G_BUTTON, OF_SELECTABLE | OF_TOUCHEXIT, 0, (OBSPEC){ .free_string = s_add }, bx, 22, bw, 24);
+    st_krm = st_add(kp, G_BUTTON, OF_SELECTABLE | OF_TOUCHEXIT, 0, (OBSPEC){ .free_string = s_rm }, bx, 52, bw, 24);
+    /* GEM's arrows (G_BOXCHAR 01h, 02h: up, down), the theme's way -- TOS4's hollow ones: the chosen one moved */
+    st_kup = st_add(kp, G_BOXCHAR, OF_TOUCHEXIT | OF_FL3DACT, 0, (OBSPEC){ .index = (0x01L << 24) | (1L << 16) | 0x1100 },
+                    bx, 86, 32, 22);
+    st_kdn = st_add(kp, G_BOXCHAR, OF_TOUCHEXIT | OF_FL3DACT, 0, (OBSPEC){ .index = (0x02L << 24) | (1L << 16) | 0x1100 },
+                    (short)(bx + 40), 86, 32, 22);
+    kbd_lists();
+    short ty = (short)(22 + rows + 6);
+    st_add(kp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_force }, 0, ty, pw, 18);
+    st_add(kp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_dual }, 0, (short)(ty + 18), pw, 18);
+    ty = (short)(ty + 10);
+    st_add(kp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_try }, 0, (short)(ty + 32), 80, 18);
+    memset(st_try_text, 0, sizeof(st_try_text));
+    memset(st_try_tmpl, '_', 32);
+    st_try_tmpl[32] = 0;
+    memset(st_try_valid, 'X', 32);
+    st_try_valid[32] = 0;
+    st_try_ted = (TEDINFO){ st_try_text, st_try_tmpl, st_try_valid, 3, 0, 0, 0x1180, 0, 1, 33, 33 };
+    st_try = st_add(kp, G_FTEXT, OF_EDITABLE, 0, (OBSPEC){ .tedinfo = &st_try_ted }, 88, (short)(ty + 30),
+                    (short)(pw - 96), 20);
+    /* Desktop (C9b5d): the Desktop's preferences -- confirm copies, deletes, overwrites (DESKTOP.INF's #E) */
+    static char s_conf[3][96], s_yes[32], s_no[32];
+    static const char *const conf_words[3] = { N_("Confirm copies:"), N_("Confirm deletes:"), N_("Confirm overwrites:") };
+    snprintf(s_yes, sizeof(s_yes), "%s", _("Yes"));
+    snprintf(s_no, sizeof(s_no), "%s", _("No"));
+    short dkp = st_page[SC_DESKTOP];
+    for (int r = 0; r < 3; r++) {
+        const int on = r == 0 ? prefs.confcpy : r == 1 ? prefs.confdel : prefs.confovwr;
+        snprintf(s_conf[r], sizeof(s_conf[r]), "%s", _(conf_words[r]));
+        st_add(dkp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_conf[r] }, 0, (short)(6 + r * 34), 200, 18);
+        short grp = st_add(dkp, G_IBOX, 0, 0, (OBSPEC){ .index = 0 }, 200, (short)(r * 34), 176, 26);
+        st_dyes[r] = st_add(grp, G_BUTTON, OF_SELECTABLE | OF_RBUTTON | OF_TOUCHEXIT, on ? OS_SELECTED : 0,
+                            (OBSPEC){ .free_string = s_yes }, 0, 2, 80, 22);
+        st_dno[r] = st_add(grp, G_BUTTON, OF_SELECTABLE | OF_RBUTTON | OF_TOUCHEXIT, on ? 0 : OS_SELECTED,
+                           (OBSPEC){ .free_string = s_no }, 92, 2, 80, 22);
+    }
+    /* N7j (D19): the double-click speed (evnt_dclick's 0-4, slow to fast) and the text cursor's blink */
+    static char s_dck[96], s_blink[96];
+    static const char *const speeds[5] = { "1", "2", "3", "4", "5" };
+    int dnow = theme_input_choice("dclick", 3), bnow = theme_input_choice("blink", 1);
+    snprintf(s_dck, sizeof(s_dck), "%s", _("Double-click speed:"));
+    snprintf(s_blink, sizeof(s_blink), "%s", _("Cursor blinks:"));
+    st_add(dkp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_dck }, 0, (short)(6 + 3 * 34 + 10), 200, 18);
+    short dg = st_add(dkp, G_IBOX, 0, 0, (OBSPEC){ .index = 0 }, 200, (short)(3 * 34 + 10), 240, 26);
+    for (int k = 0; k < 5; k++)
+        st_dck[k] = st_add(dg, G_BUTTON, OF_SELECTABLE | OF_RBUTTON | OF_TOUCHEXIT, k == dnow ? OS_SELECTED : 0,
+                           (OBSPEC){ .free_string = (char *)speeds[k] }, (short)(k * 46), 2, 40, 22);
+    st_add(dkp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_blink }, 0, (short)(6 + 4 * 34 + 10), 200, 18);
+    short bg = st_add(dkp, G_IBOX, 0, 0, (OBSPEC){ .index = 0 }, 200, (short)(4 * 34 + 10), 176, 26);
+    st_byes = st_add(bg, G_BUTTON, OF_SELECTABLE | OF_RBUTTON | OF_TOUCHEXIT, bnow ? OS_SELECTED : 0,
+                     (OBSPEC){ .free_string = s_yes }, 0, 2, 80, 22);
+    st_bno = st_add(bg, G_BUTTON, OF_SELECTABLE | OF_RBUTTON | OF_TOUCHEXIT, bnow ? 0 : OS_SELECTED,
+                    (OBSPEC){ .free_string = s_no }, 92, 2, 80, 22);
+    /* N12b3 (D20): the web browser links open in -- NetsurfWPE (WPE WebKit) or NetSurf (its own engine), the ones
+     * installed; WEB.INF's, /System/GEM/libexec/openurl's (GTK's and NAppGUI's links go there) */
+    static char s_web[96], s_wpe[] = "NetsurfWPE", s_ns[] = "NetSurf";
+    int have[2] = { !access(WEB_WPE, X_OK), !access(WEB_NS, X_OK) };
+    st_web[0] = st_web[1] = -1;
+    if (have[0] || have[1]) {
+        char cur[32] = "";
+        inf_get(WEB_INF, "browser", cur, sizeof(cur));
+        int pick = !strcmp(cur, "netsurf") && have[1] ? 1 : !strcmp(cur, "netsurfwpe") && have[0] ? 0 : have[0] ? 0 : 1;
+        snprintf(s_web, sizeof(s_web), "%s", _("Web browser:"));
+        st_add(dkp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_web }, 0, (short)(6 + 5 * 34 + 10), 200, 18);
+        short wg = st_add(dkp, G_IBOX, 0, 0, (OBSPEC){ .index = 0 }, 200, (short)(5 * 34 + 10), 240, 26);
+        for (int k = 0, x = 0; k < 2; k++)
+            if (have[k]) {
+                st_web[k] = st_add(wg, G_BUTTON, OF_SELECTABLE | OF_RBUTTON | OF_TOUCHEXIT, k == pick ? OS_SELECTED : 0,
+                                   (OBSPEC){ .free_string = k ? s_ns : s_wpe }, (short)x, 2, 110, 22);
+                x += 118;
+            }
+    }
+    /* Close */
+    static char s_close[64];
+    snprintf(s_close, sizeof(s_close), "%s", _("Close"));
+    st_close = st_add(root, G_BUTTON, OF_SELECTABLE | OF_EXIT | OF_DEFAULT | OF_LASTOB, 0,
+                      (OBSPEC){ .free_string = s_close }, (short)(SET_W - 104), (short)(SET_H - 36), 88, 24);
+    set_show(set_cur);
+    set_dlg = wdlg_create(settings_handler, st, NULL, 0, NULL, 0);
+    static char title[48];
+    snprintf(title, sizeof(title), " %s ", _("Settings"));
+    if (!set_dlg || !wdlg_open(set_dlg, title, NAME | CLOSER | MOVER, set_x, set_y, 0, NULL)) {
+        if (set_dlg)
+            wdlg_delete(set_dlg);
+        set_dlg = NULL;
+        return;
+    }
+    set_note();
+    if (T) {
+        T->set_open = 1;
+        T->set_shown++;
+        printf("DESKTOP: settings: the locale box at %d,%d %dx%d\n", T->set_locale.x, T->set_locale.y,
+               T->set_locale.w, T->set_locale.h);  /* desk64.py's (C9b5b) */
+        printf("DESKTOP: settings: the categories at %d,%d %dx%d, Close at %d,%d\n", T->set_cat[0].x,
+               T->set_cat[0].y, T->set_cat[0].w, T->set_cat[0].h, T->set_close.x, T->set_close.y);
+        printf("DESKTOP: settings: the keyboards' first row at %d,%d %dx%d, Add at %d,%d, the field at %d,%d\n",
+               T->set_mine[0].x, T->set_mine[0].y, T->set_mine[0].w, T->set_mine[0].h, T->set_kbtn[0].x,
+               T->set_kbtn[0].y, T->set_try.x, T->set_try.y);   /* C9b5c */
+        printf("DESKTOP: settings: the keyboards' Remove at %d,%d %dx%d\n", T->set_kbtn[1].x, T->set_kbtn[1].y,
+               T->set_kbtn[1].w, T->set_kbtn[1].h);     /* desk64.py's: every layout removed, US back */
+        for (int r = 0; r < 3; r++) {               /* C9b5d: the Desktop page's Yes and No */
+            short yx, yy, nx, ny;
+            objc_offset(st, st_dyes[r], &yx, &yy);
+            objc_offset(st, st_dno[r], &nx, &ny);
+            printf("DESKTOP: settings: confirm %d's Yes at %d,%d, No at %d,%d\n", r, yx, yy, nx, ny);
+        }
+        short qx, qy;                               /* C9f3: the Printers page's Print queue... */
+        objc_offset(st, st_prn_queue, &qx, &qy);
+        printf("DESKTOP: settings: Print queue at %d,%d %dx%d\n", qx, qy, st[st_prn_queue].ob_width,
+               st[st_prn_queue].ob_height);
+        fflush(stdout);
+    }
+    printf("DESKTOP: settings: %s, %s, the ST's set %s, keyboard %s\n", cat_words[set_cur], choice.locale,
+           choice.ataricp, choice.keyboard);
+    fflush(stdout);
+}
+
+/* Options > Set preferences, Change resolution: Settings at its Desktop or Screen page (C9b5d) */
+void settings_page(int k)
+{
+    set_cur = k;
+    if (!set_dlg) {
+        settings();
+        return;
+    }
+    set_show(k);
+    set_note();
+    set_redraw(ROOT);
+    wind_set(wdlg_get_handle(set_dlg), WF_TOP, 0, 0, 0, 0);
+    printf("DESKTOP: settings: %d shown\n", k);
+    fflush(stdout);
+}

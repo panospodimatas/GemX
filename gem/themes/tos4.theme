@@ -1,0 +1,102 @@
+# OpenTOS -- TOS4, the system's default look (D100, D102): Atari's TOS 4 for everything, as the "Atari TOS 4 GEM
+# Theme" (TOS-X4, pling.com project
+# 1679327, GPL-2) draws it -- windows (window-style 2: their frames, title bars, closers, fullers, sizers and
+# scroll bars, GEM's hollow arrows) and every widget inside them (box-style 2, lib/theme/tosbox.h): TOS 4's flat
+# grey buttons in a black outline with a white and #616161 ring, TOS-X4's white check boxes and radios framed in
+# #202020, white fields, GEM's popups (white, a black shadow two pixels wide), tabs framed in #101010 (the chosen
+# one the face, the others #9e9e9e), #b3b3b3 troughs, a black progress, a slider green up to its knob, list headers
+# with a #808080 line.  The selection is TOS-X4's #101010.  Its colours and sizes are TOS-X4's gtk-3.0 gtk.css's;
+# what TOS-X4 has no rule for is drawn in the same style.  Its icons are GemBSD's own TOS4 set (gem/icons/TOS4,
+# GPL-2.0-or-later, 2026-11-11; Hedera's before).  Installed as C:\GEM\THEMES\tos4.theme, and chosen in the Desktop's Appearance; see
+# gem/lib/theme/theme.c (color_names, metric_names) for the keys.
+
+label        = TOS4
+scheme       = light
+accent       = #101010
+icons        = TOS4
+gtk-theme    = TOS-X4   # GemBSD (D18): GTK's programs draw with TOS-X4 itself (themes/gtk/TOS-X4)
+
+font.ui        = Noto Sans 10
+font.mono      = Fira Code 10
+font.hinting   = fontconfig
+font.antialias = fontconfig
+
+# ------------------------------------------------------ the display server
+color.screen            = #3c7d4e   # muted ST green, the user's 2026-11-11 (TOS-X4's teal before)
+color.selection         = #101010   # TOS-X4: row:selected, menuitem:selected
+color.selection-text    = #ffffff
+color.bar               = #ffffff
+color.bar-text          = #000000
+color.bar-rule          = #000000
+color.menu              = #ffffff   # TOS-X4: menu, white in a black frame
+color.menu-text         = #000000
+color.menu-disabled     = #858585   # insensitive_fg_color
+color.menu-separator    = #909090   # menu separator
+color.menu-frame        = #000000
+color.shadow            = #000000
+color.title-active      = #cfcfcf   # theme_bg_color: the face
+color.title-inactive    = #cfcfcf
+color.title-text        = #000000
+color.window            = #ffffff   # GEM's white (TOS-X4's base #fcfcfc)
+color.window-frame      = #000000
+color.dock              = #cfcfcf
+color.dock-frame        = #000000
+color.dock-tile         = #cfcfcf
+color.dock-tile-focus   = #ffffff
+color.dock-mark         = #000000
+color.accent            = #101010
+color.click             = #000000
+
+# The widgets' sizes: TOS-X4's gtk.css
+metric.slider-thumb          = 16    # scale slider: min 16
+metric.tab-pad-x             = 12    # notebook tab: padding 3px 12px
+metric.arrow-w               = 18    # combobox arrow: 16, and its frame
+metric.tree-indent           = 16    # the expander's 16
+metric.header-pad            = 6     # treeview header button: padding 0 6px
+metric.progress-thick        = 8     # progressbar trough: min 6, and its frame
+
+metric.window-radius         = 0
+metric.menu-radius           = 0
+metric.title-lines           = 1
+metric.desktop-pattern       = 0    # TOS-X4: solid teal
+metric.trough-pattern        = 0
+
+# ---------------------------------------------------------------- the AES (TOS 4)
+color.paper                = #cfcfcf   # the face
+color.ink                  = #000000
+color.button               = #cfcfcf
+color.button-text          = #000000
+color.button-frame         = #000000
+color.button-selected      = #616161   # pressed: the face the shade
+color.button-selected-text = #ffffff
+color.button-default       = #cfcfcf
+color.button-default-text  = #000000
+color.button-default-frame = #000000
+color.selected             = #101010
+color.selected-text        = #ffffff
+color.scroll-trough        = #616161   # TOS-X4: scrollbar trough
+color.scroll-button        = #cfcfcf
+color.scroll-thumb         = #cfcfcf
+color.scroll-line          = #202020
+color.dialog-frame         = #000000
+color.light                = #ffffff
+color.dark                 = #616161
+
+metric.button-radius         = 0
+metric.button-frame          = 1
+metric.button-default-frame  = 2
+metric.dialog-frame          = 1
+metric.bevel                 = 1
+metric.box-style             = 2    # TOS-X4's boxes (lib/theme/tosbox.h)
+metric.window-style          = 2    # and its windows
+
+# ------------------------------------------------------------ the Desktop
+color.desktop       = #3c7d4e   # muted ST green, the user's 2026-11-11
+color.desktop-text  = #ffffff   # white labels on it, the user's 2026-11-11
+color.fm-selection  = #101010
+color.fm-side       = #cfcfcf
+color.fm-bar        = #cfcfcf
+color.fm-plate      = #ffffff
+color.fm-line       = #828282
+color.fm-head       = #cfcfcf
+color.fm-dim        = #858585

@@ -1,0 +1,822 @@
+# OpenTOS (C9b5c) -- the desktop domain in Arabic: OpenTOS's strings and OpenTOS's, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Desktop"
+msgstr "سطح المكتب"
+
+msgid "Console"
+msgstr "وحدة التحكم"
+
+msgid "Trash"
+msgstr "سلة المهملات"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d عنصر"
+msgstr[1] " العناصر: %d"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][لا يمكن فتح نوافذ أخرى:|أغلق واحدة أولًا.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][لا يمكن وضع مجلد|داخل نفسه.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][يوجد هناك عنصر|بهذا الاسم بالفعل.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][تعذّر نقله|أو نسخه إلى هناك.][ OK ]"
+
+msgid "Install %s?"
+msgstr "تثبيت %s؟"
+
+msgid "Replace %s with this version?"
+msgstr "استبدال %s بهذا الإصدار؟"
+
+msgid "Remove %s?"
+msgstr "إزالة %s؟"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "Install"
+msgstr "تثبيت"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][تُثبَّت التطبيقات وتُزال|على الجهاز نفسه فقط.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][التطبيق مجلد:|الملف لا يُثبَّت.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][يحتوي مجلد التطبيق على|برنامجه، باسم المجلد نفسه|(NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][تعذّر التثبيت.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][إزالة %.30s؟|تُحفظ إعداداته وملفاته في|C:\\USER\\APPS\\|ما لم تُزل الكل.][إلغاء|إزالة|إزالة الكل]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][تعذّرت الإزالة.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][سلة المهملات فارغة.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][إفراغ سلة المهملات؟|عدد العناصر التي ستُحذف: %d][إلغاء|حذف]"
+msgstr[1] "[2][إفراغ سلة المهملات؟|عدد العناصر التي ستُحذف: %d][إلغاء|حذف]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][يعمل برنامج GEM لجهاز Atari ST|تحت GEM68، الذي سيأتي|في إصدار لاحق.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][تعذّر تشغيل البرنامج.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][تعذّر تشغيل نافذة|وحدة التحكم.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][لا يوجد تطبيق يفتح|هذا المستند.][ OK ]"
+
+msgid "Appearance"
+msgstr "المظهر"
+
+msgid "Theme"
+msgstr "السمة"
+
+msgid "Light or dark"
+msgstr "فاتحة أو داكنة"
+
+msgid "Light"
+msgstr "فاتحة"
+
+msgid "Dark"
+msgstr "داكنة"
+
+msgid "OK"
+msgstr "موافق"
+
+msgid "Default"
+msgstr "الافتراضي"
+
+msgid "Blue"
+msgstr "أزرق"
+
+msgid "Teal"
+msgstr "أزرق مخضر"
+
+msgid "Green"
+msgstr "أخضر"
+
+msgid "Yellow"
+msgstr "أصفر"
+
+msgid "Orange"
+msgstr "برتقالي"
+
+msgid "Red"
+msgstr "أحمر"
+
+msgid "Pink"
+msgstr "وردي"
+
+msgid "Purple"
+msgstr "بنفسجي"
+
+msgid "Slate"
+msgstr "أردوازي"
+
+msgid "Accent"
+msgstr "لون التمييز"
+
+msgid "Greek"
+msgstr "اليونانية"
+
+msgid "Russian"
+msgstr "الروسية"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "التركية"
+
+msgid "Number:"
+msgstr "رقم:"
+
+msgid "Money:"
+msgstr "مبلغ:"
+
+msgid "Date and time:"
+msgstr "التاريخ والوقت:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "عنوانه عبر DHCP عند بدء التشغيل."
+
+msgid "Its details are shown in a later version."
+msgstr "ستُعرض تفاصيله في إصدار لاحق."
+
+msgid "32-bit colour"
+msgstr "ألوان 32 بت"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "حسب ملف ASSIGN.SYS الخاص بـ GEM"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "غير متوفر بعد: يأتي خادم الصوت في إصدار لاحق."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "غير متوفر بعد: تأتي الطباعة في إصدار لاحق."
+
+msgid "Network"
+msgstr "الشبكة"
+
+msgid "Screen"
+msgstr "الشاشة"
+
+msgid "Sound"
+msgstr "الصوت"
+
+msgid "Locale"
+msgstr "المنطقة واللغة"
+
+msgid "Keyboard"
+msgstr "لوحة المفاتيح"
+
+msgid "Printers"
+msgstr "الطابعات"
+
+msgid "Connection"
+msgstr "الاتصال"
+
+msgid "The machine's name"
+msgstr "اسم الجهاز"
+
+msgid "Set"
+msgstr "تعيين"
+
+msgid "Now"
+msgstr "الآن"
+
+msgid "At GEM's next start"
+msgstr "عند تشغيل GEM في المرة القادمة"
+
+msgid "The firmware's framebuffer, OpenTOS's GEM screen."
+msgstr "مخزن الإطارات في البرنامج الثابت، شاشة GEM في OpenTOS."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "يعيّنه GEMVDI.PRG عند بدء GEM من جديد."
+
+msgid "The sound server"
+msgstr "خادم الصوت"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "السمة، فاتحة أو داكنة، ولون التمييز."
+
+msgid "Appearance…"
+msgstr "المظهر…"
+
+msgid "Language and region"
+msgstr "اللغة والمنطقة"
+
+msgid "Formats"
+msgstr "التنسيقات"
+
+msgid "The Atari ST programs' character set"
+msgstr "مجموعة محارف برامج Atari ST"
+
+msgid "Programs started from now on use these."
+msgstr "تستخدمها البرامج التي تُشغَّل من الآن فصاعدًا."
+
+msgid "Keyboards"
+msgstr "لوحات المفاتيح"
+
+msgid "Add…"
+msgstr "إضافة…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "المختار يُطبَّق فورًا على كل البرامج."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Shift: لوحة المفاتيح التالية."
+
+msgid "Try it:"
+msgstr "جرّب:"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "File"
+msgstr "ملف"
+
+msgid "View"
+msgstr "عرض"
+
+msgid "Options"
+msgstr "خيارات"
+
+msgid "Information…"
+msgstr "معلومات…"
+
+msgid "Open"
+msgstr "فتح"
+
+msgid "Info/Rename…"
+msgstr "معلومات/إعادة تسمية…"
+
+msgid "New Folder…"
+msgstr "مجلد جديد…"
+
+msgid "Close window"
+msgstr "إغلاق النافذة"
+
+msgid "Format…"
+msgstr "تهيئة…"
+
+msgid "To Output"
+msgstr "إلى المخرجات"
+
+msgid "Quit"
+msgstr "خروج"
+
+msgid "Show contents"
+msgstr "عرض المحتويات"
+
+msgid "Empty trash"
+msgstr "إفراغ سلة المهملات"
+
+msgid "Show as Icons"
+msgstr "عرض كأيقونات"
+
+msgid "Show as Text"
+msgstr "عرض كنص"
+
+msgid "Sort by Name"
+msgstr "فرز حسب الاسم"
+
+msgid "Sort by Date"
+msgstr "فرز حسب التاريخ"
+
+msgid "Sort by Size"
+msgstr "فرز حسب الحجم"
+
+msgid "Sort by Type"
+msgstr "فرز حسب النوع"
+
+msgid "Settings…"
+msgstr "الإعدادات…"
+
+msgid "Print queue…"
+msgstr "قائمة انتظار الطباعة…"
+
+msgid "Enter Commands"
+msgstr "إدخال الأوامر"
+
+msgid "[0][OpenTOS|the GEM Desktop||OpenTOS and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][OpenTOS|سطح مكتب GEM||OpenTOS و GEM، 64 بت،|لجهاز Raspberry Pi][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][لا توجد مخرجات لعرضها:|لا توجد وحدة تحكم مفتوحة.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][الخروج من سطح المكتب؟|ستُنهى كل البرامج.][خروج|إلغاء]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][اختر ملفًا أو مجلدًا|أولًا.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][ليس للمحرك وسلة المهملات|اسم يمكن تغييره.][ OK ]"
+
+msgid "Type:"
+msgstr "النوع:"
+
+msgid "Application"
+msgstr "تطبيق"
+
+msgid "Folder"
+msgstr "مجلد"
+
+msgid "Program"
+msgstr "برنامج"
+
+msgid "In:"
+msgstr "الموقع:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "يحتوي على %d عنصر"
+msgstr[1] "عدد العناصر فيه: %d"
+
+msgid "Size:"
+msgstr "الحجم:"
+
+msgid "bytes"
+msgstr "بايت"
+
+msgid "Changed:"
+msgstr "آخر تعديل:"
+
+msgid "Info/Rename"
+msgstr "معلومات/إعادة تسمية"
+
+msgid "Name:"
+msgstr "الاسم:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][هذا ليس اسمًا صالحًا|لملف.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][تعذّرت إعادة التسمية.][ OK ]"
+
+msgid "New Folder"
+msgstr "مجلد جديد"
+
+msgid "Name of the new folder:"
+msgstr "اسم المجلد الجديد:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][هذا ليس اسمًا صالحًا|لمجلد.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][تعذّر إنشاء المجلد.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "معلومات المكتب…"
+
+msgid "Search…"
+msgstr "بحث…"
+
+msgid "New folder…"
+msgstr "مجلد جديد…"
+
+msgid "Close folder"
+msgstr "إغلاق المجلد"
+
+msgid "Close top window"
+msgstr "إغلاق النافذة العليا"
+
+msgid "Cycle windows"
+msgstr "تبديل النوافذ"
+
+msgid "Select all items"
+msgstr "تحديد كل العناصر"
+
+msgid "Set file mask…"
+msgstr "تعيين قناع الملفات…"
+
+msgid "Delete…"
+msgstr "حذف…"
+
+msgid "Show as icons"
+msgstr "عرض كأيقونات"
+
+msgid "Show as text"
+msgstr "عرض كنص"
+
+msgid "Sort by name"
+msgstr "ترتيب حسب الاسم"
+
+msgid "Sort by type"
+msgstr "ترتيب حسب النوع"
+
+msgid "Sort by size"
+msgstr "ترتيب حسب الحجم"
+
+msgid "Sort by date"
+msgstr "ترتيب حسب التاريخ"
+
+msgid "No sort"
+msgstr "بدون ترتيب"
+
+msgid "Size to fit"
+msgstr "ملاءمة الحجم"
+
+msgid "Set background…"
+msgstr "تعيين الخلفية…"
+
+msgid "Install icon…"
+msgstr "تثبيت أيقونة…"
+
+msgid "Install application…"
+msgstr "تثبيت تطبيق…"
+
+msgid "Install devices"
+msgstr "تثبيت الأجهزة"
+
+msgid "Remove desktop icon"
+msgstr "إزالة أيقونة المكتب"
+
+msgid "Set preferences…"
+msgstr "التفضيلات…"
+
+msgid "Desktop configuration…"
+msgstr "إعداد المكتب…"
+
+msgid "Change resolution…"
+msgstr "تغيير الدقة…"
+
+msgid "Read .INF file…"
+msgstr "قراءة ملف .INF…"
+
+msgid "Save desktop…"
+msgstr "حفظ المكتب…"
+
+msgid "Confirm copies:"
+msgstr "تأكيد النسخ:"
+
+msgid "Confirm deletes:"
+msgstr "تأكيد الحذف:"
+
+msgid "Confirm overwrites:"
+msgstr "تأكيد الاستبدال:"
+
+msgid "Yes"
+msgstr "نعم"
+
+msgid "No"
+msgstr "لا"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "أسماء الملفات المطلوبة (* و ? تعنيان أي حرف):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][لا يوجد ملف باسم %.40s|في %.40s.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][افتح نافذة مجلد|أولاً.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "الملفات المعروضة (* و ? تعنيان أي حرف):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][إيقاف التشغيل؟|ستُغلق جميع البرامج،|ثم يُعاد تشغيل Pi.][إلغاء|إيقاف]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][نسخ العناصر؟|عددها: %d][إلغاء|نسخ]"
+msgstr[1] "[2][نسخ العناصر؟|عددها: %d][إلغاء|نسخ]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][نقل العناصر إلى سلة المهملات؟|عددها: %d][إلغاء|حذف]"
+msgstr[1] "[2][نقل العناصر إلى سلة المهملات؟|عددها: %d][إلغاء|حذف]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s موجود هنا مسبقاً.|استبداله؟][تخطٍّ|استبدال]"
+
+msgid "Shut down"
+msgstr "إيقاف التشغيل"
+
+msgid "Printer"
+msgstr "طابعة"
+
+msgid "Icon:"
+msgstr "الأيقونة:"
+
+msgid "Window"
+msgstr "النافذة"
+
+msgid "Auto"
+msgstr "تلقائي"
+
+msgid "Normal"
+msgstr "عادي"
+
+msgid "Boot status:"
+msgstr "عند الإقلاع:"
+
+msgid "Default dir:"
+msgstr "المجلد الافتراضي:"
+
+msgid "Parameter:"
+msgstr "المعامل:"
+
+msgid "Full path"
+msgstr "المسار كاملاً"
+
+msgid "File name"
+msgstr "اسم الملف"
+
+msgid "Arguments: ___________"
+msgstr "الوسائط: ___________"
+
+msgid "Document type: ___"
+msgstr "نوع المستند: ___"
+
+msgid "Install as: F__"
+msgstr "تثبيت كـ: F__"
+
+msgid "Hard disk"
+msgstr "قرص صلب"
+
+msgid "Floppy disk"
+msgstr "قرص مرن"
+
+msgid "Removable disk"
+msgstr "قرص قابل للإزالة"
+
+msgid "Document"
+msgstr "مستند"
+
+msgid "RAM disk"
+msgstr "قرص ذاكرة"
+
+msgid "System"
+msgstr "النظام"
+
+msgid "CD-ROM"
+msgstr "قرص مضغوط"
+
+msgid "Icon label:"
+msgstr "تسمية الأيقونة:"
+
+msgid "Files named:"
+msgstr "الملفات المسماة:"
+
+msgid "Default viewer"
+msgstr "العارض الافتراضي"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][تأتي الطباعة في إصدار|لاحق.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][اختر برنامجاً أولاً.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][اختر أيقونة أولاً.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][تعذّر حفظ سطح المكتب.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][تعذّرت قراءة هذا الملف.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s لم يعد موجوداً.|إزالة أيقونته؟][إلغاء|إزالة]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (الافتراضية)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "لا شيء بعد: ابحث عن طابعة أو اكتب عنوانها أدناه."
+
+msgid "The queue: %d jobs"
+msgstr "قائمة الانتظار: %d مهام"
+
+msgid "The queue: empty"
+msgstr "قائمة الانتظار: فارغة"
+
+msgid "Make default"
+msgstr "اجعلها افتراضية"
+
+msgid "Test page"
+msgstr "صفحة اختبار"
+
+msgid "Find…"
+msgstr "بحث…"
+
+msgid "Address:"
+msgstr "العنوان:"
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "Nine printers already."
+msgstr "توجد تسع طابعات بالفعل."
+
+msgid "Added %.40s: %.60s"
+msgstr "أُضيفت %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "صفحة اختبار في قائمة الانتظار لـ %.60s."
+
+msgid "No printers answered on the network."
+msgstr "لم تستجب أي طابعة على الشبكة."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "اكتب عنوانًا: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "المهمة"
+
+msgid "State"
+msgstr "الحالة"
+
+msgid "Pages"
+msgstr "الصفحات"
+
+msgid "printing"
+msgstr "تُطبع"
+
+msgid "held"
+msgstr "معلّقة"
+
+msgid "failed"
+msgstr "فشلت"
+
+msgid "queued"
+msgstr "في الانتظار"
+
+msgid "Nothing to print."
+msgstr "لا شيء للطباعة."
+
+msgid "More jobs wait after these."
+msgstr "مهام أخرى تنتظر بعد هذه."
+
+msgid "Cancel job"
+msgstr "إلغاء المهمة"
+
+msgid "Retry"
+msgstr "إعادة المحاولة"
+
+msgid "Print queue"
+msgstr "قائمة انتظار الطباعة"
+
+msgid "channels"
+msgstr "قنوات"
+
+msgid "of"
+msgstr "من"
+
+msgid "streams playing"
+msgstr "تدفقات تعمل"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "يعمل: يمزج SOUND.PRG صوت البرامج."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "لا يعمل: يشغّله أول برنامج يُصدر صوتًا."
+
+msgid "Output: the headphone jack."
+msgstr "المخرج: مقبس سماعة الرأس."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "المخرج: لا شيء (لا يوجد مقبس سماعة رأس هنا)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "عرض"
+
+msgid "Edit"
+msgstr "تحرير"
+
+msgid "Run"
+msgstr "تشغيل"
+
+msgid "Previous"
+msgstr "السابقة"
+
+msgid "Next"
+msgstr "التالية"
+
+msgid "Page %d of %d"
+msgstr "الصفحة %d من %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "نص برمجي للصدفة: عرضه أم تحريره أم تشغيله؟"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "ملف دفعي: عرضه أم تحريره أم تشغيله؟"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s غير مثبّت:|هو الذي يشغّل هذا النص.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad غير|مثبّت.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][يوضع البرنامج في مجلد خاص به:|C:\\APPS\\%.30s.|تثبيته كتطبيق؟][إلغاء|تثبيت]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s مثبت مسبقاً.|استبداله؟][إلغاء|استبدال]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][تم تثبيت|C:\\APPS\\%.30s.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s ليس تطبيقاً:|التطبيق مجلد NAME.gbx فيه|NAME.PRG، أو مجلد فيه،|أو برنامج.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s تطبيق.|تثبيته في التطبيقات،|أو فتحه حيث هو؟][إلغاء|فتح|تثبيت]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][لا يمكن أن يكون %.30s|اسماً لتطبيق.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][تعذر تثبيت %.30s|في C:\\APPS.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s غير موقَّع:|لا شيء يبيّن من صنعه، ولا|أنه كما صنعه.|أتثبّته رغم ذلك؟][إلغاء|تثبيت]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s موقَّع بمفتاح|لا يثق به هذا الحاسوب.|أتثبّته رغم ذلك؟][إلغاء|تثبيت]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s لا يطابق توقيعه:|غُيّر بعد توقيعه.|لم يُثبَّت.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"
+msgstr "[1][%.30s يحتاج إلى GemBSD|أحدث: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][OpenTOS ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][OpenTOS الإصدار π (%s)،|المراجعة %s||سطح مكتب GEM، 64 بت،|لـ Raspberry Pi 3][ OK |شكر وتقدير]"
+
+msgid "Credits"
+msgstr "شكر وتقدير"
+
+msgid "Keep in Dock"
+msgstr "إبقاء في Dock"
+
+msgid "Remove from Dock"
+msgstr "إزالة من Dock"
+
+msgid "Desktop colour"
+msgstr "لون سطح المكتب"
+
+msgid "Theme's default"
+msgstr "افتراضي السمة"
+
+msgid "Muted ST green"
+msgstr "أخضر ST هادئ"
+
+msgid "Slate blue"
+msgstr "أزرق أردوازي"
+
+msgid "Steel grey"
+msgstr "رمادي فولاذي"
+
+msgid "Midnight navy"
+msgstr "كحلي داكن"
+
+msgid "Classic ST green"
+msgstr "أخضر ST الكلاسيكي"
+
+msgid "Version %s, revision %s"
+msgstr "الإصدار %s، المراجعة %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "سطح مكتب GEM، ‏64 بت، على NetBSD"
+
+msgid "Remote login (SSH)"
+msgstr "تسجيل الدخول عن بعد (SSH)"
+
+msgid "On"
+msgstr "تشغيل"
+
+msgid "Off"
+msgstr "إيقاف"

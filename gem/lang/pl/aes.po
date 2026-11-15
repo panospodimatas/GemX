@@ -1,0 +1,161 @@
+# OpenTOS (C9b4c) -- the aes domain in Polish: OpenTOS's strings, translated for OpenTOS.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "This file was not found."
+msgstr "Nie znaleziono tego|pliku."
+
+msgid "This folder was not found."
+msgstr "Nie znaleziono tego|folderu."
+
+msgid "Too many files are open."
+msgstr "Otwartych jest zbyt wiele|plików."
+
+msgid "The file may not be|written or reached."
+msgstr "Pliku nie można zapisać|ani otworzyć."
+
+msgid "There is not enough|memory for this."
+msgstr "Za mało pamięci|na to."
+
+msgid "The environment is wrong."
+msgstr "Środowisko jest błędne."
+
+msgid "This is not a program|this system can run."
+msgstr "To nie jest program, który|ten system uruchomi."
+
+msgid "There is no such drive."
+msgstr "Nie ma takiego napędu."
+
+msgid "The current folder|cannot be removed."
+msgstr "Bieżącego folderu|nie można usunąć."
+
+msgid "There are no more files."
+msgstr "Nie ma więcej plików."
+
+msgid "An error happened|in GEMDOS."
+msgstr "Wystąpił błąd|w GEMDOS."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(błąd GEMDOS %d)][Anuluj]"
+
+msgid "Cancel"
+msgstr "Anuluj"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Directory:"
+msgstr "Folder:"
+
+msgid "Selection:"
+msgstr "Wybór:"
+
+msgid "Select a file"
+msgstr "Wybierz plik"
+
+msgid "Font"
+msgstr "Czcionka"
+
+msgid "Set"
+msgstr "Ustaw"
+
+msgid "Fonts"
+msgstr "Czcionki"
+
+msgid "Printer:"
+msgstr "Drukarka:"
+
+msgid "File:"
+msgstr "Plik:"
+
+msgid "Choose..."
+msgstr "Wybierz..."
+
+msgid "Pages:"
+msgstr "Strony:"
+
+msgid "All"
+msgstr "Wszystkie"
+
+msgid "From"
+msgstr "Od"
+
+msgid "to"
+msgstr "do"
+
+msgid "Copies:"
+msgstr "Kopie:"
+
+msgid "Paper:"
+msgstr "Papier:"
+
+msgid "Orientation:"
+msgstr "Orientacja:"
+
+msgid "Portrait"
+msgstr "Pionowa"
+
+msgid "Landscape"
+msgstr "Pozioma"
+
+msgid "Colour:"
+msgstr "Kolor:"
+
+msgid "Colour"
+msgstr "Kolor"
+
+msgid "Grey"
+msgstr "Odcienie szarości"
+
+msgid "Quality:"
+msgstr "Jakość:"
+
+msgid "Sides:"
+msgstr "Strony arkusza:"
+
+msgid "One side"
+msgstr "Jednostronnie"
+
+msgid "Both, long edge"
+msgstr "Dwustronnie, długa krawędź"
+
+msgid "Both, short edge"
+msgstr "Dwustronnie, krótka krawędź"
+
+msgid "Print"
+msgstr "Drukuj"
+
+msgid "Page setup"
+msgstr "Ustawienia strony"
+
+msgid "PDF file"
+msgstr "Plik PDF"
+
+msgid "No printer"
+msgstr "Brak drukarki"
+
+msgid "Print to a PDF file"
+msgstr "Drukuj do pliku PDF"
+
+msgid "Calculator"
+msgstr "Kalkulator"
+
+msgid " Calculator "
+msgstr " Kalkulator "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "O programie %s..."
+
+msgid "Console"
+msgstr "Konsola"
+
+msgid "File"
+msgstr "Plik"
+
+msgid "Exit"
+msgstr "Zakończ"

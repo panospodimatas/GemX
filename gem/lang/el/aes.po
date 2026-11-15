@@ -1,0 +1,190 @@
+# OpenTOS -- the aes domain (OpenTOS: GEMDOS for its DOS) in Greek (G7b, design.md D75).
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "This file was not found."
+msgstr "Το αρχείο δεν βρέθηκε."
+
+msgid "This folder was not found."
+msgstr "Ο φάκελος δεν βρέθηκε."
+
+msgid "Too many files are open."
+msgstr "Πάρα πολλά αρχεία|είναι ανοιχτά."
+
+msgid "The file may not be|written or reached."
+msgstr "Το αρχείο δεν μπορεί|να γραφτεί ή να βρεθεί."
+
+msgid "There is not enough|memory for this."
+msgstr "Δεν υπάρχει αρκετή|μνήμη γι' αυτό."
+
+msgid "The environment is wrong."
+msgstr "Λάθος περιβάλλον."
+
+msgid "This is not a program|this system can run."
+msgstr "Δεν είναι πρόγραμμα που|τρέχει αυτό το σύστημα."
+
+msgid "There is no such drive."
+msgstr "Η μονάδα δεν υπάρχει."
+
+msgid "The current folder|cannot be removed."
+msgstr "Ο τρέχων φάκελος δεν|μπορεί να αφαιρεθεί."
+
+msgid "There are no more files."
+msgstr "Δεν υπάρχουν άλλα αρχεία."
+
+msgid "An error happened|in GEMDOS."
+msgstr "Συνέβη σφάλμα|στο GEMDOS."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(σφάλμα GEMDOS %d)][Άκυρο]"
+
+msgid "Cancel"
+msgstr "Άκυρο"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Directory:"
+msgstr "Κατάλογος:"
+
+msgid "Selection:"
+msgstr "Επιλογή:"
+
+msgid "Select a file"
+msgstr "Επιλέξτε αρχείο"
+
+msgid "Font"
+msgstr "Γραμματοσειρά"
+
+msgid "Set"
+msgstr "Ορισμός"
+
+msgid "Fonts"
+msgstr "Γραμματοσειρές"
+
+# the print dialog (pdlg.c, D117)
+msgid "Printer:"
+msgstr "Εκτυπωτής:"
+
+msgid "File:"
+msgstr "Αρχείο:"
+
+msgid "Choose..."
+msgstr "Επιλογή..."
+
+msgid "Pages:"
+msgstr "Σελίδες:"
+
+msgid "All"
+msgstr "Όλες"
+
+msgid "From"
+msgstr "Από"
+
+msgid "to"
+msgstr "έως"
+
+msgid "Copies:"
+msgstr "Αντίγραφα:"
+
+msgid "Paper:"
+msgstr "Χαρτί:"
+
+msgid "Orientation:"
+msgstr "Προσανατολισμός:"
+
+msgid "Portrait"
+msgstr "Κατακόρυφα"
+
+msgid "Landscape"
+msgstr "Οριζόντια"
+
+msgid "Colour:"
+msgstr "Χρώμα:"
+
+msgid "Colour"
+msgstr "Έγχρωμα"
+
+msgid "Grey"
+msgstr "Ασπρόμαυρα"
+
+msgid "Quality:"
+msgstr "Ποιότητα:"
+
+msgid "Sides:"
+msgstr "Όψεις:"
+
+msgid "One side"
+msgstr "Μία όψη"
+
+msgid "Both, long edge"
+msgstr "Δύο όψεις, μακριά πλευρά"
+
+msgid "Both, short edge"
+msgstr "Δύο όψεις, κοντή πλευρά"
+
+msgid "Print"
+msgstr "Εκτύπωση"
+
+msgid "Page setup"
+msgstr "Διαμόρφωση σελίδας"
+
+msgid "PDF file"
+msgstr "Αρχείο PDF"
+
+msgid "No printer"
+msgstr "Χωρίς εκτυπωτή"
+
+msgid "Print to a PDF file"
+msgstr "Εκτύπωση σε αρχείο PDF"
+
+msgid "Calculator"
+msgstr "Αριθμομηχανή"
+
+msgid " Calculator "
+msgstr " Αριθμομηχανή "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "Σχετικά με το %s..."
+
+msgid "Console"
+msgstr "Κονσόλα"
+
+msgid "File"
+msgstr "Αρχείο"
+
+msgid "Exit"
+msgstr "Έξοδος"
+
+# a NAppGUI program's name menu (nappgui/src/osgui/opentos/osmenu.c)
+msgid "About this program…"
+msgstr "Σχετικά με το πρόγραμμα…"
+
+msgid "Quit"
+msgstr "Τερματισμός"
+
+msgid "This program"
+msgstr "Αυτό το πρόγραμμα"
+
+msgid "No colour"
+msgstr "Χωρίς χρώμα"
+
+msgid "Style"
+msgstr "Στυλ"
+
+msgid "Size"
+msgstr "Μέγεθος"
+
+msgid "New Window"
+msgstr "Νέο παράθυρο"
+
+msgid "New NetCon Window"
+msgstr "Νέο παράθυρο NetCon"
+
+msgid "Close"
+msgstr "Κλείσιμο"

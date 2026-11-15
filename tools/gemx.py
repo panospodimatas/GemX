@@ -5,6 +5,7 @@
 #   py -I tools\gemx.py libtos       lib/tos -> D:\claudelocal\gemx\out\gemx\tos:
 #                                    libtos.so.0 (and libtos.so for links), include\ (osbind.h ...)
 #   py -I tools\gemx.py netcon       cli/ -> out\gemx\netcon\NetCon (/System/GEM/bin)
+#   py -I tools\gemx.py gem          gem/ -> out\gemx\gem: libvdi, libaes, libgem, GEM.PRG
 #
 # The flags are every Gem-X program's (plan section 9, tools/pkg.py's environment), with
 # -Wall -Wextra -Werror.  libtos goes in /System/GEM/lib (D26), where musl's loader looks
@@ -89,10 +90,81 @@ def netcon():
                           '-Wno-sign-compare', '-Wno-unused-but-set-variable'])
 
 
+# ---- GEM (X5): OpenTOS's VDI, AES and GEM.PRG on GemBSD's transport (gem/lib/sys/gemsys.c), on Linux ----
+GEM = os.path.join(REPO, 'gem')
+VDI_SRC = ['lib/vdi/%s.c' % f for f in ('vdi', 'vditext', 'vdiraster', 'vdiinput', 'vdivirt', 'vdiprint')] + \
+    ['lib/sys/gemsys.c']
+AES_SRC = ['lib/aes/%s.c' % f for f in ('aes', 'xlate', 'objc', 'rsrc', 'form', 'menu', 'graf', 'shel', 'fsel', 'wdlg',
+                                        'fnts', 'edit', 'editdraw', 'look', 'colorsel', 'pdlg', 'egl')] + \
+    ['lib/theme/theme.c']
+SERVER_SRC = ['server/%s.c' % f for f in ('gem', 'wind', 'menu', 'shel', 'display', 'display_kms', 'keyb', 'mouse')] + \
+    ['lib/aes/%s.c' % f for f in ('objc', 'editdraw', 'look')] + ['lib/theme/theme.c']
+GEM_CFLAGS = ['-std=gnu11', '-D_GNU_SOURCE', '-D__GEMX__', '-Wno-sign-compare', '-Wno-unused-function',
+              '-Wno-unused-but-set-variable', '-Wno-missing-field-initializers', '-Wno-unused-variable',
+              '-Wno-unused-parameter']
+
+
+def gem_flags():
+    import sysroot
+    inc = os.path.join(sysroot.SYSROOT, 'usr', 'include')
+    return GEM_CFLAGS + ['-I' + os.path.join(GEM, *d.split('/')) for d in
+                         ('lib/aes', 'lib/vdi', 'lib/theme', 'lib/sys', 'lib/gemlib')] + \
+        ['-I' + os.path.join(REPO, 'lib', 'tos', 'include')] + \
+        ['-I' + os.path.join(inc, s) for s in ('cairo', 'freetype2', 'fribidi', 'pixman-1', 'libdrm')]
+
+
+def compile_all(env, srcs, obj, flags):
+    os.makedirs(obj, exist_ok=True)
+    objs = []
+    for s in srcs:
+        o = os.path.join(obj, os.path.relpath(s, GEM).replace(os.sep, '_').replace('/', '_')[:-2] + '.o')
+        cc(env, env['CFLAGS'].split() + flags + ['-c', s, '-o', o], os.path.relpath(s, REPO))
+        objs.append(o)
+    return objs
+
+
+def gem():
+    """libvdi.so.0, libaes.so.0, libgem.so.0 (/System/GEM/lib) and GEM.PRG, the server
+    (/System/GEM/libexec), into out/gemx/gem (tools/userland.py puts them in the slot)."""
+    env = pkg.tool_env()
+    out = os.path.join(OUT, 'gem')
+    obj = os.path.join(OBJ, 'gem')
+    for d in (out, obj):
+        if os.path.isdir(d):
+            hostw.rmtree(d)
+        os.makedirs(d)
+    tos = os.path.join(OUT, 'tos')
+    if not os.path.exists(os.path.join(tos, 'libtos.so')):
+        libtos()
+    link = ['-L' + out, '-L' + tos]
+
+    def shared(name, srcs, libs, flags):
+        objs = compile_all(env, [os.path.join(GEM, *s.split('/')) for s in srcs], os.path.join(obj, 'lib' + name),
+                           ['-fPIC'] + flags)
+        so = os.path.join(out, 'lib%s.so.0' % name)
+        cc(env, ['-shared', '-Wl,-soname,lib%s.so.0' % name, '-Wl,-z,relro,-z,now', '-Wl,--no-undefined'] + objs +
+           link + ['-l' + l for l in libs] + ['-o', so], 'linking lib%s.so.0' % name)
+        shutil.copyfile(so, os.path.join(out, 'lib%s.so' % name))
+        print('gemx: lib%s.so.0 (%d bytes)' % (name, os.path.getsize(so)))
+
+    shared('vdi', VDI_SRC, ('tos', 'cairo', 'freetype', 'fribidi', 'm'), gem_flags())
+    shared('aes', AES_SRC, ('vdi', 'tos', 'cairo', 'm'), gem_flags())
+    # gemlib's interface (<gem.h>, its mt_ calls): libgem.so.0 over libaes and libvdi
+    shared('gem', ['lib/gemlib/gemlib.c', 'lib/gemlib/mt.c'], ('aes', 'vdi', 'tos'),
+           ['-D__GEMLIB_SLB', '-I' + os.path.join(GEM, 'lib', 'gemlib')] + gem_flags())
+    objs = compile_all(env, [os.path.join(GEM, *s.split('/')) for s in SERVER_SRC], os.path.join(obj, 'server'),
+                       ['-fPIE'] + gem_flags())
+    exe = os.path.join(out, 'GEM.PRG')
+    cc(env, ['-fPIE', '-pie'] + env['LDFLAGS'].split() + objs + link + ['-lvdi', '-ltos', '-lcairo', '-ldrm', '-lm', '-o', exe],
+       'linking GEM.PRG')
+    print('gemx: GEM.PRG (%d bytes)' % os.path.getsize(exe))
+    return out
+
+
 def main(argv):
-    if not argv or argv[0] not in ('libtos', 'netcon'):
-        die('usage: gemx.py libtos|netcon')
-    {'libtos': libtos, 'netcon': netcon}[argv[0]]()
+    if not argv or argv[0] not in ('libtos', 'netcon', 'gem'):
+        die('usage: gemx.py libtos|netcon|gem')
+    {'libtos': libtos, 'netcon': netcon, 'gem': gem}[argv[0]]()
 
 
 if __name__ == '__main__':

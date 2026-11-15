@@ -1,0 +1,822 @@
+# OpenTOS (C9b5c) -- the desktop domain in Catalan: OpenTOS's strings and OpenTOS's, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ca\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Desktop"
+msgstr "Escriptori"
+
+msgid "Console"
+msgstr "Consola"
+
+msgid "Trash"
+msgstr "Paperera"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d element"
+msgstr[1] " %d elements"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][No hi ha més finestres:|tanqueu-ne una primer.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Una carpeta no es pot|posar dins de si mateixa.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Allà ja hi ha un element|amb aquest nom.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][No s'ha pogut moure|ni copiar allà.][ OK ]"
+
+msgid "Install %s?"
+msgstr "Voleu instal·lar %s?"
+
+msgid "Replace %s with this version?"
+msgstr "Voleu substituir %s per aquesta versió?"
+
+msgid "Remove %s?"
+msgstr "Voleu eliminar %s?"
+
+msgid "Cancel"
+msgstr "Cancel·la"
+
+msgid "Remove"
+msgstr "Elimina"
+
+msgid "Install"
+msgstr "Instal·la"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Les aplicacions s'instal·len|i s'eliminen al mateix|equip.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Una aplicació és una carpeta:|un fitxer no s'instal·la.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][La carpeta d'una aplicació|conté el seu programa, amb el|mateix nom que la carpeta|(NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][No s'ha pogut instal·lar.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][Voleu eliminar %.30s?|La seva configuració i fitxers|a C:\\USER\\APPS\\ es conserven,|tret que ho elimineu tot.][Cancel·la|Elimina|Elimina-ho tot]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][No s'ha pogut eliminar.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][La paperera està buida.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Voleu buidar la paperera?|S'eliminarà %d element.][Cancel·la|Elimina]"
+msgstr[1] "[2][Voleu buidar la paperera?|S'eliminaran %d elements.][Cancel·la|Elimina]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Un programa GEM d'Atari ST|s'executa amb GEM68, que|arribarà en una versió|posterior.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][No s'ha pogut iniciar|el programa.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][No s'ha pogut iniciar la|finestra de consola.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Cap aplicació no obre|aquest document.][ OK ]"
+
+msgid "Appearance"
+msgstr "Aparença"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Light or dark"
+msgstr "Clar o fosc"
+
+msgid "Light"
+msgstr "Clar"
+
+msgid "Dark"
+msgstr "Fosc"
+
+msgid "OK"
+msgstr "D'acord"
+
+msgid "Default"
+msgstr "Per defecte"
+
+msgid "Blue"
+msgstr "Blau"
+
+msgid "Teal"
+msgstr "Verd blavós"
+
+msgid "Green"
+msgstr "Verd"
+
+msgid "Yellow"
+msgstr "Groc"
+
+msgid "Orange"
+msgstr "Taronja"
+
+msgid "Red"
+msgstr "Vermell"
+
+msgid "Pink"
+msgstr "Rosa"
+
+msgid "Purple"
+msgstr "Morat"
+
+msgid "Slate"
+msgstr "Pissarra"
+
+msgid "Accent"
+msgstr "Color d'èmfasi"
+
+msgid "Greek"
+msgstr "Grec"
+
+msgid "Russian"
+msgstr "Rus"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Turc"
+
+msgid "Number:"
+msgstr "Nombre:"
+
+msgid "Money:"
+msgstr "Diners:"
+
+msgid "Date and time:"
+msgstr "Data i hora:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "La seva adreça per DHCP, en iniciar-se."
+
+msgid "Its details are shown in a later version."
+msgstr "Els detalls es mostraran en una versió posterior."
+
+msgid "32-bit colour"
+msgstr "Color de 32 bits"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Segons l'ASSIGN.SYS de GEM"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Encara no disponible: el servidor de so arribarà en una versió posterior."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Encara no disponible: la impressió arribarà en una versió posterior."
+
+msgid "Network"
+msgstr "Xarxa"
+
+msgid "Screen"
+msgstr "Pantalla"
+
+msgid "Sound"
+msgstr "So"
+
+msgid "Locale"
+msgstr "Regió i idioma"
+
+msgid "Keyboard"
+msgstr "Teclat"
+
+msgid "Printers"
+msgstr "Impressores"
+
+msgid "Connection"
+msgstr "Connexió"
+
+msgid "The machine's name"
+msgstr "El nom de l'equip"
+
+msgid "Set"
+msgstr "Estableix"
+
+msgid "Now"
+msgstr "Ara"
+
+msgid "At GEM's next start"
+msgstr "En el proper inici de GEM"
+
+msgid "The firmware's framebuffer, OpenTOS's GEM screen."
+msgstr "El framebuffer del firmware, la pantalla GEM d'OpenTOS."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG l'aplica quan GEM torni a iniciar-se."
+
+msgid "The sound server"
+msgstr "El servidor de so"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "El tema, clar o fosc, i el color d'èmfasi."
+
+msgid "Appearance…"
+msgstr "Aparença…"
+
+msgid "Language and region"
+msgstr "Idioma i regió"
+
+msgid "Formats"
+msgstr "Formats"
+
+msgid "The Atari ST programs' character set"
+msgstr "Joc de caràcters dels programes d'Atari ST"
+
+msgid "Programs started from now on use these."
+msgstr "Els programes que s'iniciïn a partir d'ara els faran servir."
+
+msgid "Keyboards"
+msgstr "Teclats"
+
+msgid "Add…"
+msgstr "Afegeix…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "El triat s’aplica de seguida, a tots els programes."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Maj: el teclat següent."
+
+msgid "Try it:"
+msgstr "Proveu-ho:"
+
+msgid "Close"
+msgstr "Tanca"
+
+msgid "Settings"
+msgstr "Configuració"
+
+msgid "File"
+msgstr "Fitxer"
+
+msgid "View"
+msgstr "Visualitza"
+
+msgid "Options"
+msgstr "Opcions"
+
+msgid "Information…"
+msgstr "Informació…"
+
+msgid "Open"
+msgstr "Obre"
+
+msgid "Info/Rename…"
+msgstr "Info/Canvia el nom…"
+
+msgid "New Folder…"
+msgstr "Carpeta nova…"
+
+msgid "Close window"
+msgstr "Tanca la finestra"
+
+msgid "Format…"
+msgstr "Formata…"
+
+msgid "To Output"
+msgstr "Vés a la sortida"
+
+msgid "Quit"
+msgstr "Surt"
+
+msgid "Show contents"
+msgstr "Mostra el contingut"
+
+msgid "Empty trash"
+msgstr "Buida la paperera"
+
+msgid "Show as Icons"
+msgstr "Mostra com a icones"
+
+msgid "Show as Text"
+msgstr "Mostra com a text"
+
+msgid "Sort by Name"
+msgstr "Ordena per nom"
+
+msgid "Sort by Date"
+msgstr "Ordena per data"
+
+msgid "Sort by Size"
+msgstr "Ordena per mida"
+
+msgid "Sort by Type"
+msgstr "Ordena per tipus"
+
+msgid "Settings…"
+msgstr "Configuració…"
+
+msgid "Print queue…"
+msgstr "Cua d'impressió…"
+
+msgid "Enter Commands"
+msgstr "Introdueix ordres"
+
+msgid "[0][OpenTOS|the GEM Desktop||OpenTOS and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][OpenTOS|l'Escriptori GEM||OpenTOS i GEM, 64 bits,|per a la Raspberry Pi][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][No hi ha cap sortida per|mostrar: no hi ha cap consola|oberta.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Voleu sortir de l'Escriptori?|Es tancaran tots els programes.][Surt|Cancel·la]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Seleccioneu primer un|fitxer o una carpeta.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][Les unitats i la paperera|no tenen cap nom per canviar.][ OK ]"
+
+msgid "Type:"
+msgstr "Tipus:"
+
+msgid "Application"
+msgstr "Aplicació"
+
+msgid "Folder"
+msgstr "Carpeta"
+
+msgid "Program"
+msgstr "Programa"
+
+msgid "In:"
+msgstr "A:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Conté %d element"
+msgstr[1] "Conté %d elements"
+
+msgid "Size:"
+msgstr "Mida:"
+
+msgid "bytes"
+msgstr "bytes"
+
+msgid "Changed:"
+msgstr "Modificat:"
+
+msgid "Info/Rename"
+msgstr "Info/Canvia el nom"
+
+msgid "Name:"
+msgstr "Nom:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][Aquest no és un nom vàlid|per a un fitxer.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][No s'ha pogut canviar el nom.][ OK ]"
+
+msgid "New Folder"
+msgstr "Carpeta nova"
+
+msgid "Name of the new folder:"
+msgstr "Nom de la carpeta nova:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][Aquest no és un nom vàlid|per a una carpeta.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][No s'ha pogut crear la|carpeta.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "Info d'esciptori…"
+
+msgid "Search…"
+msgstr "Cerca…"
+
+msgid "New folder…"
+msgstr "Carpeta nova…"
+
+msgid "Close folder"
+msgstr "Tanca carpeta"
+
+msgid "Close top window"
+msgstr "Tanca finestra superior"
+
+msgid "Cycle windows"
+msgstr "Cicla finestres"
+
+msgid "Select all items"
+msgstr "Selecciona tots elements"
+
+msgid "Set file mask…"
+msgstr "Màscara de fitxer…"
+
+msgid "Delete…"
+msgstr "Suprimeix…"
+
+msgid "Shut down"
+msgstr "Apaga"
+
+msgid "Show as icons"
+msgstr "Mostra com a icones"
+
+msgid "Show as text"
+msgstr "Mostra com a text"
+
+msgid "Sort by name"
+msgstr "Ordena per nom"
+
+msgid "Sort by type"
+msgstr "Ordena per tipus"
+
+msgid "Sort by size"
+msgstr "Ordena per mida"
+
+msgid "Sort by date"
+msgstr "Ordena per data"
+
+msgid "No sort"
+msgstr "No ordena"
+
+msgid "Size to fit"
+msgstr "Adapta mida"
+
+msgid "Set background…"
+msgstr "Estableix fons…"
+
+msgid "Install icon…"
+msgstr "Instal·la icona…"
+
+msgid "Install application…"
+msgstr "Instal·la aplicació…"
+
+msgid "Install devices"
+msgstr "Instal·la dispositius"
+
+msgid "Remove desktop icon"
+msgstr "Elimina icona d'escriptori"
+
+msgid "Set preferences…"
+msgstr "Estableix preferències…"
+
+msgid "Desktop configuration…"
+msgstr "Configuració d'escriptori…"
+
+msgid "Change resolution…"
+msgstr "Canvia resolució…"
+
+msgid "Read .INF file…"
+msgstr "Llegeix fitxer .INF…"
+
+msgid "Save desktop…"
+msgstr "Desa escriptori…"
+
+msgid "Confirm copies:"
+msgstr "Confirma còpies:"
+
+msgid "Confirm deletes:"
+msgstr "Confirma supressions:"
+
+msgid "Confirm overwrites:"
+msgstr "Confirma sobreescritures:"
+
+msgid "Yes"
+msgstr "Sí"
+
+msgid "No"
+msgstr "No"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Nom dels fitxers (* i ? valen per qualsevol caràcter):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Cap fitxer no es diu|%.40s a %.40s.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Obriu primer la finestra|d'una carpeta.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Fitxers que es mostren (* i ? valen per qualsevol caràcter):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Aturar?|Tots els programes s'acaben|i el Pi es reinicia.][Cancel·la|Atura]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][Copiar %d element?][Cancel·la|Copia]"
+msgstr[1] "[2][Copiar %d elements?][Cancel·la|Copia]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][Posar %d element|a la paperera?][Cancel·la|Elimina]"
+msgstr[1] "[2][Posar %d elements|a la paperera?][Cancel·la|Elimina]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s ja hi és.|El voleu substituir?][Omet|Substitueix]"
+
+msgid "Printer"
+msgstr "Impressora"
+
+msgid "Icon:"
+msgstr "Icona:"
+
+msgid "Window"
+msgstr "Finestra"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Boot status:"
+msgstr "Estat d'arrenc.:"
+
+msgid "Default dir:"
+msgstr "Dir predeterm.:"
+
+msgid "Parameter:"
+msgstr "Paràmetre:"
+
+msgid "Full path"
+msgstr "Camí compl."
+
+msgid "File name"
+msgstr "Nom fitxer"
+
+msgid "Arguments: ___________"
+msgstr "Arguments: ___________"
+
+msgid "Document type: ___"
+msgstr "Tipus de document: ___"
+
+msgid "Install as: F__"
+msgstr "Instal·la com: F__"
+
+msgid "Hard disk"
+msgstr "Disc dur"
+
+msgid "Floppy disk"
+msgstr "Disquet"
+
+msgid "Removable disk"
+msgstr "Disc extraïble"
+
+msgid "Document"
+msgstr "Document"
+
+msgid "RAM disk"
+msgstr "Disc RAM"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Etiqueta de la icona:"
+
+msgid "Files named:"
+msgstr "Fitxers anomenats:"
+
+msgid "Default viewer"
+msgstr "Visor per defecte"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][La impressió arriba en una|versió posterior.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Seleccioneu primer|un programa.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Seleccioneu primer|una icona.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][No s'ha pogut desar|l'escriptori.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][No s'ha pogut llegir|aquest fitxer.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s ja no hi és.|Voleu treure la icona?][Cancel·la|Elimina]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (predeterminada)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Encara cap: cerqueu-ne una o escriviu la seva adreça a sota."
+
+msgid "The queue: %d jobs"
+msgstr "La cua: %d treballs"
+
+msgid "The queue: empty"
+msgstr "La cua: buida"
+
+msgid "Make default"
+msgstr "Predeterminar"
+
+msgid "Test page"
+msgstr "Pàgina de prova"
+
+msgid "Find…"
+msgstr "Cerca…"
+
+msgid "Address:"
+msgstr "Adreça:"
+
+msgid "Add"
+msgstr "Afegeix"
+
+msgid "Nine printers already."
+msgstr "Ja hi ha nou impressores."
+
+msgid "Added %.40s: %.60s"
+msgstr "Afegida %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "Una pàgina de prova a la cua per a %.60s."
+
+msgid "No printers answered on the network."
+msgstr "Cap impressora no ha respost a la xarxa."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Escriviu una adreça: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Treball"
+
+msgid "State"
+msgstr "Estat"
+
+msgid "Pages"
+msgstr "Pàgines"
+
+msgid "printing"
+msgstr "imprimint"
+
+msgid "held"
+msgstr "retingut"
+
+msgid "failed"
+msgstr "fallit"
+
+msgid "queued"
+msgstr "a la cua"
+
+msgid "Nothing to print."
+msgstr "Res per imprimir."
+
+msgid "More jobs wait after these."
+msgstr "Hi ha més treballs després d'aquests."
+
+msgid "Cancel job"
+msgstr "Cancel·la el treball"
+
+msgid "Retry"
+msgstr "Torna-ho a provar"
+
+msgid "Print queue"
+msgstr "Cua d'impressió"
+
+msgid "channels"
+msgstr "canals"
+
+msgid "of"
+msgstr "de"
+
+msgid "streams playing"
+msgstr "fluxos sonant"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "En marxa: SOUND.PRG mescla el so dels programes."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Aturat: l'engega el primer programa que fa so."
+
+msgid "Output: the headphone jack."
+msgstr "Sortida: la presa d'auriculars."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Sortida: cap (no hi ha presa d'auriculars aquí)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Mostra"
+
+msgid "Edit"
+msgstr "Edita"
+
+msgid "Run"
+msgstr "Executa"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Següent"
+
+msgid "Page %d of %d"
+msgstr "Pàgina %d de %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Un script de shell: mostrar-lo, editar-lo o executar-lo?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Un fitxer per lots: mostrar-lo, editar-lo o executar-lo?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s no està instal·lat:|és el que executa aquest script.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad no està|instal·lat.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Un programa va en una carpeta|pròpia: C:\\APPS\\%.30s.|El voleu instal·lar com a aplicació?][Cancel·la|Instal·la]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s ja està instal·lat.|El voleu substituir?][Cancel·la|Substitueix]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|està instal·lat.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s no és una aplicació:|això és una carpeta NAME.gbx|amb NAME.PRG, una carpeta|que el conté, o un programa.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s és una aplicació.|La voleu instal·lar a Aplicacions|o obrir-la on és?][Cancel·la|Obre|Instal·la]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s no pot ser|el nom d'una aplicació.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][No s'ha pogut instal·lar|%.30s a C:\\APPS.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s no està signat:|res no diu qui l'ha fet, ni|que sigui tal com el van fer.|Voleu instal·lar-lo igualment?][Cancel·la|Instal·la]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s està signat amb una|clau en què aquest ordinador|no confia. Voleu instal·lar-lo?][Cancel·la|Instal·la]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s no coincideix amb|la seva signatura: s'ha canviat|després de signar-lo. No|s'ha instal·lat.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"
+msgstr "[1][%.30s necessita un GemBSD|més nou: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][OpenTOS ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][OpenTOS ver. π (%s),|revisió %s||L'escriptori GEM, 64 bits,|per al Raspberry Pi 3][ OK |Crèdits]"
+
+msgid "Credits"
+msgstr "Crèdits"
+
+msgid "Keep in Dock"
+msgstr "Mantén al Dock"
+
+msgid "Remove from Dock"
+msgstr "Treu del Dock"
+
+msgid "Desktop colour"
+msgstr "Color de l'escriptori"
+
+msgid "Theme's default"
+msgstr "Per defecte del tema"
+
+msgid "Muted ST green"
+msgstr "Verd ST apagat"
+
+msgid "Slate blue"
+msgstr "Blau pissarra"
+
+msgid "Steel grey"
+msgstr "Gris acer"
+
+msgid "Midnight navy"
+msgstr "Blau marí fosc"
+
+msgid "Classic ST green"
+msgstr "Verd ST clàssic"
+
+msgid "Version %s, revision %s"
+msgstr "Versió %s, revisió %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "L'escriptori GEM, de 64 bits, sobre NetBSD"
+
+msgid "Remote login (SSH)"
+msgstr "Inici de sessió remot (SSH)"
+
+msgid "On"
+msgstr "Activat"
+
+msgid "Off"
+msgstr "Desactivat"

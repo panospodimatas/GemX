@@ -1,0 +1,88 @@
+# OpenTOS -- GEM: GEM's own look, as OpenTOS drew it before its themes
+# (G5, G6a, G6b) -- black on white, the window's name bar lined when it is
+# on top, the scroll troughs dotted, the desktop GEM's green pattern.
+# G5's alone (D94): installed as C:\G5\GEM.THEME, not among the themes the
+# Desktop offers -- G5's checks measure GEM's own pixels, so its GEM.PRG is
+# started with /THEME:C:\G5\GEM.THEME.  See flatlaf-light.theme for the keys.
+#
+# The colours are GEM's pens as the VDI's cairo draws them (0-1000 to 0-255):
+# WHITE #ffffff, BLACK #000000, GREEN #00ff00, LWHITE #c0c0c0.
+
+label        = GEM
+scheme       = light
+accent       = #000000
+
+font.ui        = Noto Sans 10
+font.mono      = Unifont 12
+font.hinting   = fontconfig
+font.antialias = fontconfig
+
+# ------------------------------------------------------ the display server
+color.screen            = #00ff00
+color.selection         = #000000
+color.selection-text    = #ffffff
+color.bar               = #ffffff
+color.bar-text          = #000000
+color.bar-rule          = #000000
+color.menu              = #ffffff
+color.menu-text         = #000000
+color.menu-disabled     = #c0c0c0
+color.menu-separator    = #000000
+color.menu-frame        = #000000
+color.shadow            = #000000
+color.title-active      = #ffffff
+color.title-inactive    = #ffffff
+color.title-text        = #000000
+color.window            = #ffffff
+color.window-frame      = #000000
+color.dock              = #c0c0c0
+color.dock-frame        = #000000
+color.dock-tile         = #ffffff
+color.dock-tile-focus   = #ffffff
+color.dock-mark         = #000000
+color.accent            = #000000
+color.click             = #000000
+
+metric.window-radius         = 0
+metric.menu-radius           = 0
+metric.title-lines           = 1
+metric.desktop-pattern       = 4
+metric.trough-pattern        = 1
+
+# ---------------------------------------------------------------- the AES
+color.paper                = #ffffff
+color.ink                  = #000000
+color.button               = #ffffff
+color.button-text          = #000000
+color.button-frame         = #000000
+color.button-selected      = #000000
+color.button-selected-text = #ffffff
+color.button-default       = #ffffff
+color.button-default-text  = #000000
+color.button-default-frame = #000000
+color.selected             = #000000
+color.selected-text        = #ffffff
+color.scroll-trough        = #000000
+color.scroll-button        = #ffffff
+color.scroll-thumb         = #ffffff
+color.scroll-line          = #000000
+color.dialog-frame         = #000000
+color.light                = #ffffff
+color.dark                 = #808080
+
+metric.button-radius         = 0
+metric.button-frame          = 0
+metric.button-default-frame  = 0
+metric.dialog-frame          = 0
+metric.bevel                 = 0
+
+# ------------------------------------------------------------ the Desktop
+color.desktop       = #00ff00
+color.desktop-text  = #000000
+color.fm-selection  = #000000
+color.fm-side       = #ffffff
+color.fm-bar        = #ffffff
+color.fm-plate      = #ffffff
+color.fm-line       = #000000
+color.fm-head       = #ffffff
+color.fm-dim        = #000000

@@ -165,6 +165,16 @@ def add_gemx_tos(st):
     st.put_file(gemx.netcon(), 'System/GEM/bin/NetCon', 'gemx-tos')
 
 
+def add_gemx_gem(st):
+    """GEM (gem/, tools/gemx.py): libvdi, libaes, libgem in /System/GEM/lib, GEM.PRG, the server, in
+    /System/GEM/libexec (X5)."""
+    import gemx
+    out = gemx.gem()
+    for n in ('libvdi', 'libaes', 'libgem'):
+        st.put_file(os.path.join(out, n + '.so.0'), 'System/GEM/lib/%s.so.0' % n, 'gemx-gem')
+    st.put_file(os.path.join(out, 'GEM.PRG'), 'System/GEM/libexec/GEM.PRG', 'gemx-gem')
+
+
 def add_gemx_fonts(st):
     """fonts/ (each family a folder, its OFL beside it) as /System/Fonts/FAMILY (D26)."""
     top = os.path.join(REPO, 'fonts')
@@ -250,6 +260,8 @@ def assemble(stage):
             add_gemx_tos(st)
         elif name == 'gemx-fonts':
             add_gemx_fonts(st)
+        elif name == 'gemx-gem':
+            add_gemx_gem(st)
         elif name not in ('gemx-init', 'llvm-runtime'):
             add_package(st, name)
     if any(n == 'gemx-init' for n, _ in names):

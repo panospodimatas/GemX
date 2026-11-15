@@ -1,0 +1,161 @@
+# OpenTOS (C9b4c) -- the aes domain in Spanish: OpenTOS's strings, translated for OpenTOS.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "This file was not found."
+msgstr "No se encontró este archivo."
+
+msgid "This folder was not found."
+msgstr "No se encontró esta carpeta."
+
+msgid "Too many files are open."
+msgstr "Hay demasiados archivos|abiertos."
+
+msgid "The file may not be|written or reached."
+msgstr "No se puede escribir|o acceder al archivo."
+
+msgid "There is not enough|memory for this."
+msgstr "No hay memoria|suficiente para esto."
+
+msgid "The environment is wrong."
+msgstr "El entorno es incorrecto."
+
+msgid "This is not a program|this system can run."
+msgstr "Esto no es un programa|que este sistema ejecute."
+
+msgid "There is no such drive."
+msgstr "Esa unidad no existe."
+
+msgid "The current folder|cannot be removed."
+msgstr "La carpeta actual|no se puede eliminar."
+
+msgid "There are no more files."
+msgstr "No hay más archivos."
+
+msgid "An error happened|in GEMDOS."
+msgstr "Se produjo un error|en GEMDOS."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(error de GEMDOS %d)][Cancelar]"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "OK"
+msgstr "Aceptar"
+
+msgid "Directory:"
+msgstr "Carpeta:"
+
+msgid "Selection:"
+msgstr "Selección:"
+
+msgid "Select a file"
+msgstr "Elija un archivo"
+
+msgid "Font"
+msgstr "Fuente"
+
+msgid "Set"
+msgstr "Fijar"
+
+msgid "Fonts"
+msgstr "Fuentes"
+
+msgid "Printer:"
+msgstr "Impresora:"
+
+msgid "File:"
+msgstr "Archivo:"
+
+msgid "Choose..."
+msgstr "Elegir..."
+
+msgid "Pages:"
+msgstr "Páginas:"
+
+msgid "All"
+msgstr "Todas"
+
+msgid "From"
+msgstr "Desde"
+
+msgid "to"
+msgstr "hasta"
+
+msgid "Copies:"
+msgstr "Copias:"
+
+msgid "Paper:"
+msgstr "Papel:"
+
+msgid "Orientation:"
+msgstr "Orientación:"
+
+msgid "Portrait"
+msgstr "Vertical"
+
+msgid "Landscape"
+msgstr "Horizontal"
+
+msgid "Colour:"
+msgstr "Color:"
+
+msgid "Colour"
+msgstr "Color"
+
+msgid "Grey"
+msgstr "Grises"
+
+msgid "Quality:"
+msgstr "Calidad:"
+
+msgid "Sides:"
+msgstr "Caras:"
+
+msgid "One side"
+msgstr "Una cara"
+
+msgid "Both, long edge"
+msgstr "Dos caras, borde largo"
+
+msgid "Both, short edge"
+msgstr "Dos caras, borde corto"
+
+msgid "Print"
+msgstr "Imprimir"
+
+msgid "Page setup"
+msgstr "Configurar página"
+
+msgid "PDF file"
+msgstr "Archivo PDF"
+
+msgid "No printer"
+msgstr "Sin impresora"
+
+msgid "Print to a PDF file"
+msgstr "Imprimir en un archivo PDF"
+
+msgid "Calculator"
+msgstr "Calculadora"
+
+msgid " Calculator "
+msgstr " Calculadora "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "Acerca de %s..."
+
+msgid "Console"
+msgstr "Consola"
+
+msgid "File"
+msgstr "Archivo"
+
+msgid "Exit"
+msgstr "Salir"

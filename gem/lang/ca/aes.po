@@ -1,0 +1,161 @@
+# OpenTOS (C9b4c) -- the aes domain in Catalan: OpenTOS's strings, translated for OpenTOS.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ca\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "This file was not found."
+msgstr "No s'ha trobat aquest|fitxer."
+
+msgid "This folder was not found."
+msgstr "No s'ha trobat aquesta|carpeta."
+
+msgid "Too many files are open."
+msgstr "Hi ha massa fitxers|oberts."
+
+msgid "The file may not be|written or reached."
+msgstr "No es pot escriure|ni accedir al fitxer."
+
+msgid "There is not enough|memory for this."
+msgstr "No hi ha prou memòria|per a això."
+
+msgid "The environment is wrong."
+msgstr "L'entorn no és correcte."
+
+msgid "This is not a program|this system can run."
+msgstr "Això no és un programa|que aquest sistema executi."
+
+msgid "There is no such drive."
+msgstr "Aquesta unitat no existeix."
+
+msgid "The current folder|cannot be removed."
+msgstr "La carpeta actual|no es pot eliminar."
+
+msgid "There are no more files."
+msgstr "No hi ha més fitxers."
+
+msgid "An error happened|in GEMDOS."
+msgstr "S'ha produït un error|al GEMDOS."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(error del GEMDOS %d)][Cancel·la]"
+
+msgid "Cancel"
+msgstr "Cancel·la"
+
+msgid "OK"
+msgstr "D'acord"
+
+msgid "Directory:"
+msgstr "Carpeta:"
+
+msgid "Selection:"
+msgstr "Selecció:"
+
+msgid "Select a file"
+msgstr "Trieu un fitxer"
+
+msgid "Font"
+msgstr "Tipus de lletra"
+
+msgid "Set"
+msgstr "Estableix"
+
+msgid "Fonts"
+msgstr "Tipus de lletra"
+
+msgid "Printer:"
+msgstr "Impressora:"
+
+msgid "File:"
+msgstr "Fitxer:"
+
+msgid "Choose..."
+msgstr "Tria..."
+
+msgid "Pages:"
+msgstr "Pàgines:"
+
+msgid "All"
+msgstr "Totes"
+
+msgid "From"
+msgstr "De"
+
+msgid "to"
+msgstr "a"
+
+msgid "Copies:"
+msgstr "Còpies:"
+
+msgid "Paper:"
+msgstr "Paper:"
+
+msgid "Orientation:"
+msgstr "Orientació:"
+
+msgid "Portrait"
+msgstr "Vertical"
+
+msgid "Landscape"
+msgstr "Horitzontal"
+
+msgid "Colour:"
+msgstr "Color:"
+
+msgid "Colour"
+msgstr "Color"
+
+msgid "Grey"
+msgstr "Grisos"
+
+msgid "Quality:"
+msgstr "Qualitat:"
+
+msgid "Sides:"
+msgstr "Cares:"
+
+msgid "One side"
+msgstr "Una cara"
+
+msgid "Both, long edge"
+msgstr "Dues cares, vora llarga"
+
+msgid "Both, short edge"
+msgstr "Dues cares, vora curta"
+
+msgid "Print"
+msgstr "Imprimeix"
+
+msgid "Page setup"
+msgstr "Configuració de pàgina"
+
+msgid "PDF file"
+msgstr "Fitxer PDF"
+
+msgid "No printer"
+msgstr "Cap impressora"
+
+msgid "Print to a PDF file"
+msgstr "Imprimeix a un fitxer PDF"
+
+msgid "Calculator"
+msgstr "Calculadora"
+
+msgid " Calculator "
+msgstr " Calculadora "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "Quant a %s..."
+
+msgid "Console"
+msgstr "Consola"
+
+msgid "File"
+msgstr "Fitxer"
+
+msgid "Exit"
+msgstr "Surt"

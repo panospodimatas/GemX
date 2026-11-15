@@ -1,0 +1,69 @@
+# GemBSD -- Platinum (D18, D19, N7i): the second pair, the AES half of B00merang's Mac-OS-9 GTK 3 theme
+# (themes/gtk/Mac-OS-9, GPL-3.0; github.com/B00merang-Project/Mac-OS-9).  The classic Platinum look: a light grey
+# face, white fields, the lavender selection, the active window's title bar pinstriped, 3D bevelled buttons,
+# lavender sliders in a grey trough.
+#
+# One theme (D19): the colours GTK names -- the face, the text, the fields, the selection, insensitive text,
+# borders -- are left to its gtk.css's @define-color lines (theme_bg_color #DCDCDC, theme_fg_color #000000,
+# theme_base_color #FFFFFF, theme_selected_bg_color #9999FF, insensitive_fg_color #6e6e6e, borders #b0b0b0),
+# read when the theme is: the two halves cannot drift apart.  Only what GEM draws and GTK has no name for is
+# here: the bevels, the troughs and sliders, the title's pinstripes, the desktop, the frames' style.
+
+label        = Platinum
+scheme       = light
+accent       = #9999ff
+icons        = HEDERA
+gtk-theme    = Mac-OS-9   # GTK's programs draw with the GTK theme itself (themes/gtk/Mac-OS-9)
+
+font.ui        = Noto Sans 10
+font.mono      = Fira Code 10
+font.hinting   = fontconfig
+font.antialias = fontconfig
+
+# ------------------------------------------------------ the display server
+color.screen            = #6666cc   # Platinum's desktop
+color.bar               = #dcdcdc   # the menu bar: the face, a black rule under it
+color.bar-text          = #000000
+color.bar-rule          = #000000
+color.menu-frame        = #000000
+color.shadow            = #848484
+color.title-active      = #ffffff   # the pinstripes' ground: titlebar.png's white and #737373
+color.title-lines       = #737373
+color.window-frame      = #000000
+color.dock-frame        = #000000
+color.dock-tile         = #dcdcdc
+color.dock-tile-focus   = #ffffff
+color.dock-mark         = #000000
+color.accent            = #9999ff
+color.click             = #000000
+
+metric.window-radius         = 0
+metric.menu-radius           = 0
+metric.title-lines           = 1    # the active window's pinstripes
+metric.desktop-pattern       = 0
+metric.trough-pattern        = 0
+
+# ---------------------------------------------------------------- the AES
+color.button-frame         = #000000
+color.button-selected      = #848484   # pressed: the shade
+color.button-selected-text = #ffffff
+color.button-default-frame = #000000
+color.scroll-trough        = #b0b0b0   # gtk.css: scrollbar background-color
+color.scroll-thumb         = #9999ff   # gtk.css: scrollbar slider, the lavender
+color.scroll-line          = #000000
+color.dialog-frame         = #000000
+color.light                = #f2f2f2   # a bevel's lit edge
+color.dark                 = #848484   # and its shade (gtk.css's inset #848484)
+
+metric.slider-thumb          = 16
+metric.button-radius         = 0
+metric.button-frame          = 1
+metric.button-default-frame  = 2
+metric.dialog-frame          = 1
+metric.bevel                 = 1    # every part raised
+metric.box-style             = 0    # GEM's boxes with the bevels above
+metric.window-style          = 0    # and its frames: bevelled parts, filled arrows
+
+# ------------------------------------------------------------ the Desktop
+color.desktop       = #6666cc
+color.desktop-text  = #ffffff

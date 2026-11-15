@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Web browser
+Comment=The web browser chosen in the Desktop's Settings: NetsurfWPE or NetSurf (GemBSD, D20)
+Exec=/System/GEM/libexec/openurl %U
+NoDisplay=true
+Terminal=false
+MimeType=x-scheme-handler/http;x-scheme-handler/https;text/html;application/xhtml+xml;
