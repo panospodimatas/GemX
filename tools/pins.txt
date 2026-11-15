@@ -82,3 +82,5 @@ pkg/gdk-pixbuf https://cdn.netbsd.org/pub/pkgsrc/distfiles/gdk-pixbuf-2.44.8.tar
 pkg/at-spi2-core https://cdn.netbsd.org/pub/pkgsrc/distfiles/at-spi2-core-2.60.6.tar.xz sha512:ed69347a002b805358f05875edff2e2a8ac7b8a64219c820f22ecc3ea7c59f47bf6b6440045bfc9771219223c527c78c0edbdf11fe62083abd3cada96f0f4769
 pkg/pango https://cdn.netbsd.org/pub/pkgsrc/distfiles/pango-1.58.2.tar.xz sha512:19c88d07c547312bde647cb5d43c300d1750c5b21904c4c066c0ddba30fcfddc9cad463c40bddbe1df228eb33475ff5396ce9921df5347e8187fe3ede8d075a8
 pkg/gtk3 https://cdn.netbsd.org/pub/pkgsrc/distfiles/gtk-3.24.52.tar.xz sha512:20c119cf1a8c390c9d572729f36215fe034731d9e741a0a30c96671f4606ef8b7cdbe5d5ebe986f6f6c9ac03b3ba5cddd8d63da0ebfc5341d179ec9dea5e82eb
+# X6: Geany 2.1, the first GTK application (gtk0); GemBSD's pin
+pkg/geany https://cdn.netbsd.org/pub/pkgsrc/distfiles/geany-2.1.tar.bz2 sha512:778e6322e0f3a684c3345fe7558b637999d8903a568ed55fa24016443ace6c9d755a988fc19e8b26ad3e5df205c7a8bd3aa01b0b24036fac7cee867e8ba199e7

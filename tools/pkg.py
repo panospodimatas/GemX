@@ -203,6 +203,12 @@ RECIPES = {
         '-Ddemos=false', '-Dexamples=false', '-Dtests=false', '-Dinstalled_tests=false', '-Dgtk_doc=false', '-Dman=false',
         '-Dxinerama=no'],
         'deps': ['glib', 'pango', 'gdk-pixbuf', 'at-spi2-core', 'libepoxy', 'cairo', 'fribidi', 'harfbuzz']},
+    # Geany 2.1, the first GTK application (gtk0): Scintilla inside; no VTE, docs or translations yet
+    'geany': {'style': 'autoconf', 'configure': [
+        '--disable-vte', '--disable-api-docs', '--disable-html-docs', '--disable-pdf-docs',
+        '--disable-gtkdoc-header', '--disable-binreloc', '--disable-nls', '--disable-static'],
+        'install': ['desktop_DATA='],       # (its .desktop is msgfmt's, which the host lacks; GEM has bundles)
+        'deps': ['gtk3']},
     # the system's OpenSSL 3 (D9 of GemBSD carried over); the host tools pin its source
     'openssl': {'style': 'custom', 'pin': ('host', 'openssl-3.6.5'), 'deps': ['zlib-ng']},
 }
@@ -662,6 +668,10 @@ def build(name, done=None):
         p = os.path.join(dest, *rel.split('/'))
         if os.path.islink(p) or os.path.isfile(p):
             os.remove(p)
+    for rt, _, fs in os.walk(dest):         # libtool's .la files, as cports drops them: their /usr/lib paths
+        for f in fs:                        # point a cross link at the build machine (Geany's libpng16.la)
+            if f.endswith('.la'):
+                os.remove(os.path.join(rt, f))
     n = sum(drop_runpath(os.path.join(rt, f)) for rt, _, fs in os.walk(dest) for f in fs
             if not os.path.islink(os.path.join(rt, f)))
     if n:
