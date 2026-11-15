@@ -233,6 +233,10 @@ RECIPES = {
         '-Dintel-elk=true', '-Dzlib=disabled', '-Dspirv-tools=disabled', '-Dexecmem=false', '-Dselinux=false',
         '-Dvideo-codecs=', '-Dperfetto=false', '-Ddisplay-info=disabled'],
         'deps': ['libdrm']},
+    # video (cports' options, no X11, GLX or Wayland): VA-API's library and FFmpeg on it (tools/pkg.py's build_ffmpeg)
+    'libva': {'style': 'meson', 'meson': ['-Dwith_x11=no', '-Dwith_glx=no', '-Dwith_wayland=no', '-Denable_docs=false'],
+              'ldflags': ['-Wl,--undefined-version'], 'deps': ['libdrm']},
+    'ffmpeg': {'style': 'custom', 'deps': ['libva', 'libdrm', 'zlib-ng']},
     # the system's OpenSSL 3 (D9 of GemBSD carried over); the host tools pin its source
     'openssl': {'style': 'custom', 'pin': ('host', 'openssl-3.6.5'), 'deps': ['zlib-ng']},
 }
@@ -397,7 +401,29 @@ def build_ca(src, obj, dest, env, runner):
     link(dest, 'etc/ssl/cert.pem', 'certs/ca-certificates.crt')
 
 
-CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-certificates': build_ca}
+def build_ffmpeg(src, obj, dest, env, runner):
+    """FFmpeg (X7, vid0): its own configure run by busybox's sh, cross-compiling for Gem-X -- VA-API (the
+    GPU's decoders and encoders, libva), libdrm, zlib, the native codecs; no assembly (FFmpeg's x86 asm wants
+    nasm, which the Windows host lacks), no autodetection (what is there is named); the ffmpeg and ffprobe
+    programs"""
+    fw = lambda p: p.replace('\\', '/')
+    rel = os.path.relpath(src, obj).replace('\\', '/')
+    args = ['--prefix=/usr', '--enable-cross-compile', '--target-os=linux', '--arch=x86_64',
+            '--cc=%s' % env['CC'], '--cxx=%s' % env['CXX'], '--ar=llvm-ar', '--nm=llvm-nm', '--ranlib=llvm-ranlib',
+            '--strip=llvm-strip', '--pkg-config=%s' % fw(env['PKG_CONFIG']),
+            '--host-cc=%s' % fw(hostw.CC), '--extra-cflags=%s' % env['CFLAGS'], '--extra-ldflags=%s' % env['LDFLAGS'],
+            '--enable-shared', '--disable-static', '--disable-debug', '--disable-stripping', '--disable-doc',
+            '--disable-x86asm', '--disable-autodetect', '--enable-vaapi', '--enable-libdrm', '--enable-zlib',
+            '--enable-pthreads', '--disable-ffplay']
+    runner([os.path.join(hostw.BIN, 'busybox.exe'), 'sh', '-c', '%s/configure %s' % (rel, ' '.join(
+        "'%s'" % a for a in args))], obj)
+    make = os.path.join(hostw.BIN, 'make.exe')
+    runner([make, '-j4'], obj)
+    runner([make, 'install', 'DESTDIR=' + fw(dest)], obj)
+
+
+CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-certificates': build_ca,
+          'ffmpeg': build_ffmpeg}
 
 
 def die(msg):

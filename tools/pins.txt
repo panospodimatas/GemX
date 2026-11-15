@@ -98,3 +98,6 @@ pkg/netsurf https://download.netsurf-browser.org/netsurf/releases/source-full/ne
 # X7: Mesa 26.2.5 (cports 8ffd6bc's version and sum): crocus (Intel Gen4-Gen8: the Mac mini's HD 5000) and
 # softpipe (the CPU: QEMU's gates), EGL, GLES 2/3, GBM; the gemx EGL platform (recipes/mesa)
 pkg/mesa https://archive.mesa3d.org/mesa-26.2.5.tar.xz sha256:794b3d1729075dae7ebd47c7283b7ca0cdb5dec668f7f11cc0a5d82f6138a0a5
+# X7: video -- libva 2.24.1 and FFmpeg 8.1.3 (cports 8ffd6bc's versions and sums)
+pkg/libva https://github.com/intel/libva/archive/2.24.1.tar.gz sha256:0b4a3649ee8d683b9cce2ef094df4fb039d276c0cef7e49337c43d3b297b9f42
+pkg/ffmpeg https://ffmpeg.org/releases/ffmpeg-8.1.3.tar.xz sha256:7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3ecd3178a3

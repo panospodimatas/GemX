@@ -75,4 +75,6 @@ gemx-netsurf    /System/bin/netsurf-gtk3 /System/lib/libnetsurf.so.0 /System/lib
 
 # X7: the GPU
 mesa            /System/lib/libEGL.so.1 /System/lib/libGLESv2.so.2 /System/lib/libgbm.so.1 /System/lib/gbm/dri_gbm.so
+libva           /System/lib/libva.so.2
+ffmpeg          ffmpeg ffprobe /System/lib/libavcodec.so.62
 gemx-gem        /System/GEM/share/keymaps/DE.KBD /System/GEM/libexec/GEM.PRG /System/GEM/lib/libvdi.so.0 /System/GEM/lib/libaes.so.0 /System/GEM/lib/libgem.so.0
