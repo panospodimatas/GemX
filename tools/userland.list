@@ -58,4 +58,11 @@ gemx-fonts      /System/Fonts/NOTOSANS.TTF /System/Fonts/UNIFONT.OTF /System/Fon
 # X5: GEM
 libdrm
 alsa-lib        /System/lib/libasound.so.2 /System/share/alsa/alsa.conf /System/share/alsa/cards/HDA-Intel.conf
+
+# X6: GTK 3 on GEM
+libepoxy
+gdk-pixbuf
+at-spi2-core
+pango
+gtk3            /System/lib/libgtk-3.so.0 /System/lib/libgdk-3.so.0 /System/share/glib-2.0/schemas/gschemas.compiled
 gemx-gem        /System/GEM/share/keymaps/DE.KBD /System/GEM/libexec/GEM.PRG /System/GEM/lib/libvdi.so.0 /System/GEM/lib/libaes.so.0 /System/GEM/lib/libgem.so.0

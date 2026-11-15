@@ -305,6 +305,13 @@ def assemble(stage):
             add_package(st, name)
     if any(n == 'gemx-init' for n, _ in names):
         add_gemx_init(st)                   # last: its settings replace the packages' files
+    # X6: every package's GSettings schemas compiled into one gschemas.compiled (tools/gschemas.py: GLib's
+    # glib-compile-schemas, which a cross build doesn't run)
+    sdir = os.path.join(stage, 'System', 'share', 'glib-2.0', 'schemas')
+    if os.path.isdir(sdir) and any(f.endswith('.gschema.xml') for f in os.listdir(sdir)):
+        import subprocess
+        subprocess.run([sys.executable, '-I', os.path.join(HERE, 'gschemas.py'), '--targetdir', sdir, sdir], check=True)
+        st.origin['System/share/glib-2.0/schemas/gschemas.compiled'] = 'gemx-init'
     needed = set()
     for rel in walk_files(stage):
         info = elf_info(os.path.join(stage, *rel.split('/')))

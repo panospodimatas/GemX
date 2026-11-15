@@ -194,6 +194,15 @@ RECIPES = {
         '-Dintrospection=disabled', '-Dbuild-testsuite=false', '-Dbuild-examples=false', '-Dfontconfig=enabled',
         '-Dfreetype=enabled', '-Dcairo=enabled', '-Dlibthai=disabled', '-Dxft=disabled', '-Dsysprof=disabled'],
         'deps': ['glib', 'harfbuzz', 'fribidi', 'cairo', 'fontconfig', 'freetype']},
+    # GTK 3 on GEM alone (gemx_backend: recipes/gtk3, gem/gdk, gem/gtk); no X11, Wayland, Broadway, print
+    # backends (GEM's own dialog), colord, cloud providers, tracker, introspection
+    'gtk3': {'style': 'meson', 'pre': 'gtk3_gem', 'meson': [
+        '-Dgemx_backend=true', '-Dx11_backend=false', '-Dwayland_backend=false', '-Dbroadway_backend=false',
+        '-Dwin32_backend=false', '-Dquartz_backend=false',
+        '-Dprint_backends=file', '-Dcolord=no', '-Dcloudproviders=false', '-Dtracker3=false', '-Dintrospection=false',
+        '-Ddemos=false', '-Dexamples=false', '-Dtests=false', '-Dinstalled_tests=false', '-Dgtk_doc=false', '-Dman=false',
+        '-Dxinerama=no'],
+        'deps': ['glib', 'pango', 'gdk-pixbuf', 'at-spi2-core', 'libepoxy', 'cairo', 'fribidi', 'harfbuzz']},
     # the system's OpenSSL 3 (D9 of GemBSD carried over); the host tools pin its source
     'openssl': {'style': 'custom', 'pin': ('host', 'openssl-3.6.5'), 'deps': ['zlib-ng']},
 }
@@ -273,15 +282,22 @@ def glib_tools(src, obj, dest, env):
     os.makedirs(HOST_GLIB, exist_ok=True)
     for f in ('glib-mkenums', 'glib-genmarshal'):
         shutil.copyfile(os.path.join(obj, 'build', 'gobject', f), os.path.join(HOST_GLIB, f))
+    # gdbus-codegen: its script and the codegen package beside it (the script puts its parent on the path)
+    cg = os.path.join(HOST_GLIB, 'codegen')
+    if os.path.isdir(cg):
+        hostw.rmtree(cg)
+    shutil.copytree(os.path.join(obj, 'build', 'gio', 'gdbus-2.0', 'codegen'), cg)
 
 
 def glib_binaries():
     """the cross file's [binaries] lines for GLib's build-time tools, those there are"""
     py = sys.executable.replace('\\', '/')
-    tools = {'glib-compile-resources': os.path.join(HERE, 'gresources.py')}
-    for f in ('glib-mkenums', 'glib-genmarshal'):
-        if os.path.exists(os.path.join(HOST_GLIB, f)):
-            tools[f] = os.path.join(HOST_GLIB, f)
+    tools = {'glib-compile-resources': os.path.join(HERE, 'gresources.py'),
+             'glib-compile-schemas': os.path.join(HERE, 'gschemas.py')}
+    for f, rel in (('glib-mkenums', 'glib-mkenums'), ('glib-genmarshal', 'glib-genmarshal'),
+                   ('gdbus-codegen', os.path.join('codegen', 'gdbus-codegen'))):
+        if os.path.exists(os.path.join(HOST_GLIB, rel)):
+            tools[f] = os.path.join(HOST_GLIB, rel)
     return ''.join("%s = ['%s', '-I', '%s']\n" % (k, py, v.replace('\\', '/')) for k, v in sorted(tools.items()))
 
 
@@ -306,7 +322,41 @@ def sdl3_gem(src, env):
     return {'cflags': inc, 'ldflags': libs, 'cmake': ['-DSDL_VIDEO_DRIVER_PRIVATE=ON']}
 
 
-PRE = {'sdl3_gem': sdl3_gem}
+def gtk3_gem(src, env):
+    """X6: GDK's GEM backend (gem/gdk, GemBSD's) as gdk/gemx and GTK's side of GEM (gem/gtk) as gtk/gemx,
+    each with a meson.build of its own; recipes/gtk3/gemx-backend.patch wires them in (gemx_backend).
+    GEM's libraries are found by the backend's meson.build (tools/gemx.py's, built first)."""
+    import gemx
+    gout, tout = os.path.join(gemx.OUT, 'gem'), os.path.join(gemx.OUT, 'tos')
+    if not os.path.exists(os.path.join(gout, 'libaes.so')):
+        gemx.gem()
+    fw = lambda p: p.replace('\\', '/')
+    for side in ('gdk', 'gtk'):
+        d = os.path.join(src, side, 'gemx')
+        if os.path.isdir(d):
+            hostw.rmtree(d)
+        shutil.copytree(os.path.join(REPO, 'gem', side), d)
+    cs = lambda side: ', '.join("'%s'" % f for f in sorted(os.listdir(os.path.join(src, side, 'gemx'))) if f.endswith('.c'))
+    open(os.path.join(src, 'gdk', 'gemx', 'meson.build'), 'w', newline='\n').write(
+        "# Gem-X (X6): GDK's GEM backend, written by tools/pkg.py's gtk3_gem\n"
+        "gdk_gemx_sources = files(%s)\n"
+        "gdk_gemx_deps = [cc.find_library('aes', dirs: ['%s']), cc.find_library('vdi', dirs: ['%s']),\n"
+        "                 cc.find_library('tos', dirs: ['%s'])]\n"
+        "libgdk_gemx = static_library('gdk-gemx', gdk_gemx_sources, gdkconfig, gdkenum_h,\n"
+        "  include_directories: [confinc, gdkinc],\n"
+        "  c_args: ['-DGDK_COMPILATION', '-DG_LOG_DOMAIN=\"Gdk\"'] + common_cflags,\n"
+        "  link_args: common_ldflags,\n"
+        "  dependencies: [gdk_deps, gdk_gemx_deps])\n" % (cs('gdk'), fw(gout), fw(gout), fw(tout)))
+    open(os.path.join(src, 'gtk', 'gemx', 'meson.build'), 'w', newline='\n').write(
+        "# Gem-X (X6): GTK's side of GEM, written by tools/pkg.py's gtk3_gem\n"
+        "gtk_gemx_sources = files(%s)\n"
+        "gtk_deps += gdk_gemx_deps\n" % cs('gtk'))
+    inc = ['-I' + fw(os.path.join(REPO, *d.split('/'))) for d in ('gem/lib/aes', 'gem/lib/vdi', 'gem/lib/sys',
+                                                                   'gem/lib/theme', 'lib/tos/include')]
+    return {'cflags': ['-D__GEMX__', '-I' + fw(os.path.join(src, 'gdk', 'gemx'))] + inc}
+
+
+PRE = {'sdl3_gem': sdl3_gem, 'gtk3_gem': gtk3_gem}
 def build_ca(src, obj, dest, env, runner):
     put(dest, 'etc/ssl/certs/ca-certificates.crt', open(pin('ca-certificates'), 'rb').read())
     link(dest, 'etc/ssl/cert.pem', 'certs/ca-certificates.crt')
@@ -587,6 +637,11 @@ def build(name, done=None):
     elif style == 'custom':
         CUSTOM[name](src, obj, dest, env, lambda cmd, cwd, e=env: run(cmd, cwd, e, log))
     elif style == 'meson':
+        if r.get('pre'):                        # sources put in, flags added (gtk3_gem)
+            pre = PRE[r['pre']](src, env)
+            env = dict(env)
+            env['CFLAGS'] = ' '.join([env['CFLAGS']] + pre.get('cflags', []))
+            env['LDFLAGS'] = ' '.join([env['LDFLAGS']] + pre.get('ldflags', []))
         cross = meson_cross(env, os.path.join(obj, 'cross.ini'), r.get('cross_props'))
         build_dir = os.path.join(obj, 'build')
         run(MESON + ['setup', fw(build_dir), fw(src), '--cross-file', fw(cross), '--prefix=/usr', '--libdir=lib',
