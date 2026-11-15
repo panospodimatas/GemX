@@ -245,7 +245,7 @@ static char st_net_s[5][96], st_srv_s[3][128], st_scr_now_s[96], st_scr_mode_s[9
 static const char *const scr_modes[] = { NULL, "640 x 480", "800 x 600", "1024 x 768", "1280 x 720", "1280 x 1024",
                                          "1920 x 1080" };
 #define NSCR_MODES      (int)(sizeof(scr_modes) / sizeof(scr_modes[0]))
-#define NETWORK_INF     "/var/db/gem/NETWORK.INF"   /* GemBSD (N10): the machine's, INIT reads it */
+#define NETWORK_INF     "/etc/network.inf"          /* Gem-X: the machine's (the Settings overlay), INIT reads it */
 #define SCREEN_INF      pref_path("SCREEN.INF")
 #define WEB_INF         pref_path("WEB.INF")       /* N12b3 (D20): the web browser, openurl's */
 #define WEB_WPE         "/System/bin/netsurf-wpe"

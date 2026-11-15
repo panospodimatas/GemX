@@ -280,6 +280,10 @@ def gate_key(out):
     return open(key + '.pub', encoding='utf-8').read().strip()
 
 
+# the gate person's password on the gate disks (a test value: admind's and the login form's checks, usr0)
+GATE_PASSWORD = 'gate-Admin-7'
+
+
 def base0(machine='qemu'):
     """X2's test disk: the listed userland in slot A (and B), INIT as process 1, the modules,
     Data with SSH on and the gate's first person."""
@@ -321,7 +325,7 @@ def base0(machine='qemu'):
     open(os.path.join(dstage, 'Settings', 'network.inf'), 'w', newline='\n').write(
         '; base0: the gate machine\nname = gemx-base0\naddress = dhcp\nssh = on\n')
     open(os.path.join(dstage, 'db', 'gem', 'first-person'), 'w', newline='\n').write(
-        'name = gate\nadmin = yes\nkey = %s\n' % gate_key(out))
+        'name = gate\nadmin = yes\nkey = %s\npassword = %s\n' % (gate_key(out), GATE_PASSWORD))
     # GEM: off (the gates start GEM.PRG over SSH; gem0f takes GEM.OFF away), and when on, the gate's
     # session started without the login form
     open(os.path.join(dstage, 'db', 'gem', 'GEM.OFF'), 'w', newline='\n').write(

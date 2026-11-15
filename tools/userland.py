@@ -137,7 +137,7 @@ def add_llvm_runtime(st, needed):
 
 
 def gemx_programs():
-    """INIT, the account tool and sessiond, built for Gem-X from init/ (plan section 9's flags)."""
+    """INIT, the account tool, sessiond and admind, built for Gem-X from init/ (plan section 9's flags)."""
     import pkg
     env = pkg.tool_env()
     out = os.path.join(GEMX, 'obj', 'gemx-init')
@@ -145,7 +145,7 @@ def gemx_programs():
     cc = env['CC'].split()
     exe = shutil.which(cc[0], path=env['PATH'])
     built = {}
-    for name in ('init', 'account', 'sessiond'):
+    for name in ('init', 'account', 'sessiond', 'admind'):
         o = os.path.join(out, name)
         cmd = ([exe] + cc[1:] + env['CFLAGS'].split() + ['-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter',
                '-fPIE', '-pie'] + env['LDFLAGS'].split() + [os.path.join(REPO, 'init', name + '.c'), '-o', o])
@@ -175,6 +175,7 @@ def add_gemx_gem(st):
     st.put_file(os.path.join(out, 'GEM.PRG'), 'System/GEM/libexec/GEM.PRG', 'gemx-gem')
     st.put_file(os.path.join(out, 'CALC.PRG'), 'System/GEM/share/accessories/CALC.PRG', 'gemx-gem')
     st.put_file(os.path.join(out, 'GEMVDI.PRG'), 'System/GEM/libexec/GEMVDI.PRG', 'gemx-gem')
+    st.put_file(os.path.join(out, 'LOGIN.PRG'), 'System/GEM/libexec/LOGIN.PRG', 'gemx-gem')
     for f in ('ASSIGN.SYS', 'libmeta.so'):          # the VDI's drivers: GEMVDI's table, META.SLB
         st.put_file(os.path.join(out, f), 'System/GEM/share/vdi/' + f, 'gemx-gem')
     # the keyboards' layouts but US (built in), from EmuTOS's tables (gem/kbd, tools/mkkbd.py)
@@ -224,6 +225,7 @@ def add_gemx_init(st):
     st.put_file(built['init'], 'System/libexec/init', 'gemx-init')
     st.put_file(built['account'], 'System/libexec/account', 'gemx-init')
     st.put_file(built['sessiond'], 'System/libexec/sessiond', 'gemx-init')
+    st.put_file(built['admind'], 'System/libexec/admind', 'gemx-init')
     st.put_link('System/bin/poweroff', '../libexec/init', 'gemx-init')
     st.put_link('System/bin/reboot', '../libexec/init', 'gemx-init')
     for sub, to in (('settings', 'System/Settings/'), ('share', 'System/share/')):

@@ -1,4 +1,4 @@
-/* login.c - GemBSD's login form, LOGIN.PRG (N11c, D22)
+/* login.c - Gem-X's login form, LOGIN.PRG (X5; GemBSD's N11c, D22)
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Run by sessiond as GEM.PRG /X LOGIN.PRG, as _gem (no rights of its own): the people of the machine
@@ -27,7 +27,7 @@ enum { O_ROOT, O_TITLE, O_HINT, O_P0 };     /* then the people, the field's labe
                                              * Log in, Restart, Shut down */
 static OBJECT tree[O_P0 + MAXP + 6];
 static TEDINFO te_title, te_field, te_msg;
-static char names[MAXP][32], labels[MAXP][64], stars[40], msg[80], title[] = "GemBSD";
+static char names[MAXP][32], labels[MAXP][64], stars[40], msg[80], title[] = "Gem-X";
 static char pw[128];
 static int npeople, chosen, o_label, o_field, o_msg, o_login, o_restart, o_shut, last;
 

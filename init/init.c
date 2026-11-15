@@ -21,7 +21,9 @@
  *      once on Data (/var/db/ssh)
  *   8. GEM: sessiond (/System/libexec/sessiond: the login form, the person's GEM.PRG), unless
  *      /var/db/gem/GEM.OFF is there -- then the display and /run/gem are the first person's, for
- *      a GEM.PRG they start themselves (the gates, over SSH)
+ *      a GEM.PRG they start themselves (the gates, over SSH); admind (/System/libexec/admind: an
+ *      admin's changes to the machine's settings, applications and accounts, asked with their
+ *      password on /run/admin.sock -- no setuid programs, no root login)
  * and says "ready".  Then it reaps orphans, restarts a server that ends (at most 5 times a
  * minute), and listens on /run/init.ctl: "status" for anyone; "poweroff", "reboot",
  * "settime SECONDS" (libtos's Shutdown, Tsetdate, Tsettime) and "gem on|off" (GEM.OFF away or
@@ -605,6 +607,7 @@ static struct server servers[] = {
 	{ "dhcpcd", { "/System/bin/dhcpcd", "-B", "-q", "-j", "/var/log/dhcpcd.log", NULL }, 0, 0, { 0 }, 0, 0 },
 	{ "sshd", { "/System/bin/sshd", "-D", "-e", NULL }, 0, 0, { 0 }, 0, 0 },
 	{ "sessiond", { "/System/libexec/sessiond", NULL }, 0, 0, { 0 }, 0, 0 },
+	{ "admind", { "/System/libexec/admind", NULL }, 0, 0, { 0 }, 0, 0 },
 };
 #define NSERVERS (int)(sizeof(servers) / sizeof(servers[0]))
 
@@ -677,42 +680,54 @@ static void sshd_setup(void)
 
 /* ---- 6. the first person (a headless install) ------------------------------------------------- */
 
-/* first-person: "name = ann", "admin = yes", "key = ssh-ed25519 AAAA..." */
-static void first_person(void)
+/* the account tool with line as its input's first line: 0 when it did it */
+static int account_with(char *const argv[], const char *line)
 {
-	char name[64], admin[8], key[1024];
-	int p[2], st;
+	int p[2], st, r = -1;
 	pid_t pid;
 	posix_spawn_file_actions_t fa;
+
+	if (pipe2(p, O_CLOEXEC))
+		return -1;
+	posix_spawn_file_actions_init(&fa);
+	posix_spawn_file_actions_adddup2(&fa, p[0], 0);
+	if (posix_spawn(&pid, ACCOUNT, &fa, NULL, argv, environ) == 0) {
+		close(p[0]);
+		dprintf(p[1], "%s\n", line);
+		close(p[1]);
+		r = waitpid(pid, &st, 0) == pid && WIFEXITED(st) && !WEXITSTATUS(st) ? 0 : -1;
+	} else {
+		close(p[0]);
+		close(p[1]);
+	}
+	posix_spawn_file_actions_destroy(&fa);
+	return r;
+}
+
+/* first-person: "name = ann", "admin = yes", "key = ssh-ed25519 AAAA...", "password = ..." (none: keys
+ * only); the file is root's (0600) and gone once read */
+static void first_person(void)
+{
+	char name[64], admin[8], key[1024], pw[256];
 
 	if (access(FIRST_PERSON, R_OK))
 		return;
 	setting(FIRST_PERSON, "name", name, sizeof(name), "");
 	setting(FIRST_PERSON, "admin", admin, sizeof(admin), "no");
 	setting(FIRST_PERSON, "key", key, sizeof(key), "");
+	setting(FIRST_PERSON, "password", pw, sizeof(pw), "");
+	unlink(FIRST_PERSON);
 	if (!name[0]) {
 		step("first person: no name", 0);
 		return;
 	}
-	step("first person: account add",
-	     yes(admin) ? run(ACCOUNT, "add", name, "-a", NULL) == 0 : run(ACCOUNT, "add", name, NULL) == 0);
-	if (key[0] && pipe2(p, O_CLOEXEC) == 0) {
+	char *add[] = { ACCOUNT, "add", name, yes(admin) ? "-a" : NULL, NULL };
+	step("first person: account add", account_with(add, pw) == 0);	/* (an empty line: keys only) */
+	explicit_bzero(pw, sizeof(pw));
+	if (key[0]) {
 		char *argv[] = { ACCOUNT, "key", name, NULL };
-
-		posix_spawn_file_actions_init(&fa);
-		posix_spawn_file_actions_adddup2(&fa, p[0], 0);
-		if (posix_spawn(&pid, ACCOUNT, &fa, NULL, argv, environ) == 0) {
-			close(p[0]);
-			dprintf(p[1], "%s\n", key);
-			close(p[1]);
-			step("first person: their key", waitpid(pid, &st, 0) == pid && WIFEXITED(st) && !WEXITSTATUS(st));
-		} else {
-			close(p[0]);
-			close(p[1]);
-		}
-		posix_spawn_file_actions_destroy(&fa);
+		step("first person: their key", account_with(argv, key) == 0);
 	}
-	unlink(FIRST_PERSON);
 	say("first person: %s%s", name, yes(admin) ? ", an admin" : "");
 }
 
@@ -1010,6 +1025,8 @@ int main(int argc, char **argv)
 	servers[2].on = access(GEM_OFF, F_OK) != 0 && access(servers[2].argv[0], X_OK) == 0;
 	if (!servers[2].on)
 		session_folder();
+	/* admind: the admins' changes to what is root's (settings, installs, accounts) */
+	servers[3].on = access(servers[3].argv[0], X_OK) == 0;
 
 	/* 7. SSH when an admin turned it on */
 	servers[1].on = yes(ssh) && access(servers[1].argv[0], X_OK) == 0;

@@ -169,6 +169,9 @@ def gem():
     shutil.copyfile(os.path.join(GEM, 'server', 'ASSIGN.SYS'), os.path.join(out, 'ASSIGN.SYS'))
     program([os.path.join(GEM, 'server', 'gemvdi.c')], os.path.join(out, 'GEMVDI.PRG'), ['-L' + out, '-lvdi', '-ltos'],
             flags=gem_flags())
+    # the login form (sessiond's, as _gem): LOGIN.PRG
+    program([os.path.join(GEM, 'login', 'login.c')], os.path.join(out, 'LOGIN.PRG'),
+            ['-L' + out, '-laes', '-lvdi', '-ltos'], flags=gem_flags())
     return out
 
 
