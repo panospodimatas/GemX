@@ -1,0 +1,30 @@
+GemBSD (N12): Mesa without LLVM -- no mesa_clc, crocus's one OpenCL helper hand-written
+(src/intel/blorp/gemx, OpenTOS's); win_flex's Windows compatibility only for programs for
+Windows; no -mtls-dialect=gnu2 on NetBSD, whose loader has no TLSDESC relocations.  And the
+gemx EGL platform (src/egl/drivers/dri2/platform_gemx.c): GL in GEM windows, a window
+surface's native window a GEM window's handle, its frames put on the window by the program's AES
+library (GemBSD's gem/lib/aes/egl.c, found with dlsym); the GPU's render node, or softpipe.
+
+--- a/src/egl/drivers/dri2/egl_dri2.h
++++ b/src/egl/drivers/dri2/egl_dri2.h
+@@ -338,6 +338,10 @@
+    bool received_dmabuf_feedback;
+ #endif
+ 
++#ifdef HAVE_GEMX_PLATFORM
++   struct dri_image *gb_back;   /* GemBSD: a window's linear back image */
++#endif
++
+ #ifdef HAVE_DRM_PLATFORM
+    struct gbm_dri_surface *gbm_surf;
+    unsigned excess_bo_frames;
+@@ -574,6 +578,9 @@
+ dri2_initialize_surfaceless(_EGLDisplay *disp);
+ 
+ EGLBoolean
++dri2_initialize_gemx(_EGLDisplay *disp);
++
++EGLBoolean
+ dri2_initialize_device(_EGLDisplay *disp);
+ static inline void
+ dri2_teardown_device(struct dri2_egl_display *dri2_dpy)

@@ -1,0 +1,46 @@
+GemBSD (N12): blorp's OpenCL helpers as NIR builder code, for a build without mesa_clc (OpenTOS's).
+
+--- /dev/null
++++ b/src/intel/blorp/gemx/blorp_shaders.c
+@@ -0,0 +1,41 @@
++/* Copyright © 2026 The OpenTOS authors
++ * SPDX-License-Identifier: MIT
++ *
++ * blorp_shaders.cl's functions as NIR builder code (blorp_shaders.h says why).
++ */
++#include "blorp_shaders.h"
++#include "util/macros.h"
++
++/* pos inside [x0, x1) x [y0, y1), bounds_rect's four channels x0, x1, y0, y1 */
++nir_def *
++blorp_check_in_bounds(nir_builder *b, nir_def *bounds_rect, nir_def *pos)
++{
++   nir_def *x = nir_channel(b, pos, 0), *y = nir_channel(b, pos, 1);
++   nir_def *x0 = nir_channel(b, bounds_rect, 0), *x1 = nir_channel(b, bounds_rect, 1);
++   nir_def *y0 = nir_channel(b, bounds_rect, 2), *y1 = nir_channel(b, bounds_rect, 3);
++
++   return nir_iand(b, nir_iand(b, nir_uge(b, x, x0), nir_ult(b, x, x1)),
++                      nir_iand(b, nir_uge(b, y, y0), nir_ult(b, y, y1)));
++}
++
++void
++blorp_copy_memory_indirect_shader(nir_builder *b, nir_def *indirect_buf, nir_def *copy_count,
++                                  nir_def *stride_bytes, nir_def *global_id)
++{
++   (void)b; (void)indirect_buf; (void)copy_count; (void)stride_bytes; (void)global_id;
++   UNREACHABLE("vkCmdCopyMemoryIndirectKHR's: not in a build without mesa_clc");
++}
++
++void
++blorp_copy_memory_to_image_indirect_shader(nir_builder *b, nir_def *indirect_buf, nir_def *stride_bytes,
++                                           nir_def *copy_idx, nir_def *max_layer,
++                                           nir_def *dest_coord_offsets, nir_def *global_id,
++                                           nir_def *dimensions, nir_def *forced_layer_or_z,
++                                           nir_def *format_Bpb, nir_def *format_block_size,
++                                           nir_def *is_block_compressed)
++{
++   (void)b; (void)indirect_buf; (void)stride_bytes; (void)copy_idx; (void)max_layer;
++   (void)dest_coord_offsets; (void)global_id; (void)dimensions; (void)forced_layer_or_z;
++   (void)format_Bpb; (void)format_block_size; (void)is_block_compressed;
++   UNREACHABLE("vkCmdCopyMemoryToImageIndirectKHR's: not in a build without mesa_clc");
++}

@@ -1,0 +1,38 @@
+GemBSD (N12): blorp's OpenCL helpers as NIR builder code, for a build without mesa_clc (OpenTOS's).
+
+--- /dev/null
++++ b/src/intel/blorp/gemx/blorp_shaders.h
+@@ -0,0 +1,33 @@
++/* Copyright © 2026 The OpenTOS authors
++ * SPDX-License-Identifier: MIT
++ *
++ * blorp's OpenCL helpers (blorp_shaders.cl) as NIR builder code, for a build without Mesa's OpenCL
++ * compiler (mesa_clc needs LLVM): OpenTOS's, GemBSD's too.  The bounds check crocus's blits and clears use, written as
++ * vtn_bindgen2 would make it; the two indirect copies are Vulkan's (Gen9+) and not built here.
++ */
++#ifndef BLORP_SHADERS_GEMX_H
++#define BLORP_SHADERS_GEMX_H
++
++#include "compiler/nir/nir_builder.h"
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++nir_def *blorp_check_in_bounds(nir_builder *b, nir_def *bounds_rect, nir_def *pos);
++
++void blorp_copy_memory_indirect_shader(nir_builder *b, nir_def *indirect_buf, nir_def *copy_count,
++                                       nir_def *stride_bytes, nir_def *global_id);
++
++void blorp_copy_memory_to_image_indirect_shader(nir_builder *b, nir_def *indirect_buf, nir_def *stride_bytes,
++                                                nir_def *copy_idx, nir_def *max_layer,
++                                                nir_def *dest_coord_offsets, nir_def *global_id,
++                                                nir_def *dimensions, nir_def *forced_layer_or_z,
++                                                nir_def *format_Bpb, nir_def *format_block_size,
++                                                nir_def *is_block_compressed);
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif

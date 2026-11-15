@@ -220,6 +220,19 @@ RECIPES = {
     'mc': {'style': 'autoconf', 'configure': ['--with-screen=slang', '--without-x', '--without-gpm-mouse',
                                             '--disable-static'],
            'deps': ['glib', 'slang', 'libssh2', 'e2fsprogs']},
+    # ---- X7: the GPU ----
+    # Mesa without LLVM (GemBSD's options, N12): crocus and softpipe, EGL with the gemx platform (GL in GEM
+    # windows: recipes/mesa, GemBSD's patches -- crocus's OpenCL helper hand-written, no mesa_clc), GLES, GBM
+    'mesa': {'style': 'meson', 'meson': [
+        '-Db_ndebug=true', '-Dgallium-drivers=crocus,softpipe', '-Dvulkan-drivers=', '-Dplatforms=gemx',
+        '-Degl-native-platform=gemx', '-Degl=enabled', '-Dgles1=disabled', '-Dgles2=enabled', '-Dopengl=true',
+        '-Dglx=disabled', '-Dgbm=enabled', '-Dglvnd=disabled', '-Dllvm=disabled', '-Dshader-cache=disabled',
+        '-Dzstd=disabled', '-Dxmlconfig=disabled', '-Dexpat=disabled', '-Dvalgrind=disabled',
+        '-Dlibunwind=disabled', '-Dlmsensors=disabled', '-Dbuild-tests=false', '-Dtools=', '-Dgallium-va=disabled',
+        '-Dgallium-extra-hud=false', '-Dmicrosoft-clc=disabled', '-Dmesa-clc=auto', '-Dintel-rt=disabled',
+        '-Dintel-elk=true', '-Dzlib=disabled', '-Dspirv-tools=disabled', '-Dexecmem=false', '-Dselinux=false',
+        '-Dvideo-codecs=', '-Dperfetto=false', '-Ddisplay-info=disabled'],
+        'deps': ['libdrm']},
     # the system's OpenSSL 3 (D9 of GemBSD carried over); the host tools pin its source
     'openssl': {'style': 'custom', 'pin': ('host', 'openssl-3.6.5'), 'deps': ['zlib-ng']},
 }
@@ -316,7 +329,11 @@ def glib_binaries():
                    ('gdbus-codegen', os.path.join('codegen', 'gdbus-codegen'))):
         if os.path.exists(os.path.join(HOST_GLIB, rel)):
             tools[f] = os.path.join(HOST_GLIB, rel)
-    return ''.join("%s = ['%s', '-I', '%s']\n" % (k, py, v.replace('\\', '/')) for k, v in sorted(tools.items()))
+    # meson's own Python (its venv: mako and yaml) for a setup that asks for python3.N itself (Mesa's
+    # generators) -- in the cross file too: a find_program without native: looks there
+    venv = MESON[0].replace('\\', '/')
+    pys = ''.join("%s = '%s'\n" % (n, venv) for n in ['python', 'python3'] + ['python3.%d' % v for v in range(10, 17)])
+    return ''.join("%s = ['%s', '-I', '%s']\n" % (k, py, v.replace('\\', '/')) for k, v in sorted(tools.items())) + pys
 
 
 HOOKS = {'ncurses_post': ncurses_post, 'libedit_post': libedit_post, 'glib_tools': glib_tools}

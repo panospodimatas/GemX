@@ -1,0 +1,17 @@
+GemBSD (N12): Mesa without LLVM -- no mesa_clc, crocus's one OpenCL helper hand-written
+(src/intel/blorp/gemx, OpenTOS's); win_flex's Windows compatibility only for programs for
+Windows; no -mtls-dialect=gnu2 on NetBSD, whose loader has no TLSDESC relocations.  And the
+gemx EGL platform (src/egl/drivers/dri2/platform_gemx.c): GL in GEM windows, a window
+surface's native window a GEM window's handle, its frames put on the window by the program's AES
+library (GemBSD's gem/lib/aes/egl.c, found with dlsym); the GPU's render node, or softpipe.
+
+--- a/src/egl/main/egldisplay.c
++++ b/src/egl/main/egldisplay.c
+@@ -84,6 +84,7 @@
+    {_EGL_PLATFORM_SURFACELESS, "surfaceless"},
+    {_EGL_PLATFORM_DEVICE, "device"},
+    {_EGL_PLATFORM_WINDOWS, "windows"},
++   {_EGL_PLATFORM_GEMX, "gemx"},
+ };
+ 
+ /**

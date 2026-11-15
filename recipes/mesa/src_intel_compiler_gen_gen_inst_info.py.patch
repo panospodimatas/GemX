@@ -1,0 +1,13 @@
+GemBSD (N12): the generator imports fcntl, which it does not use and Windows (the build machine) has not.
+
+--- a/src/intel/compiler/gen/gen_inst_info.py
++++ b/src/intel/compiler/gen/gen_inst_info.py
+@@ -6,7 +6,7 @@
+ import copy
+ import ctypes
+ import enum
+-import fcntl
++# GemBSD: "import fcntl" -- not used, and Windows (the build machine) has none
+ import json
+ import pathlib
+ import os

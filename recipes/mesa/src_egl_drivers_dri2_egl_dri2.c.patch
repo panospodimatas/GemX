@@ -1,0 +1,30 @@
+GemBSD (N12): Mesa without LLVM -- no mesa_clc, crocus's one OpenCL helper hand-written
+(src/intel/blorp/gemx, OpenTOS's); win_flex's Windows compatibility only for programs for
+Windows; no -mtls-dialect=gnu2 on NetBSD, whose loader has no TLSDESC relocations.  And the
+gemx EGL platform (src/egl/drivers/dri2/platform_gemx.c): GL in GEM windows, a window
+surface's native window a GEM window's handle, its frames put on the window by the program's AES
+library (GemBSD's gem/lib/aes/egl.c, found with dlsym); the GPU's render node, or softpipe.
+
+--- a/src/egl/drivers/dri2/egl_dri2.c
++++ b/src/egl/drivers/dri2/egl_dri2.c
+@@ -913,6 +913,11 @@
+    case _EGL_PLATFORM_ANDROID:
+       ret = dri2_initialize_android(disp);
+       break;
++#ifdef HAVE_GEMX_PLATFORM
++   case _EGL_PLATFORM_GEMX:
++      ret = dri2_initialize_gemx(disp);
++      break;
++#endif
+    default:
+       UNREACHABLE("Callers ensure we cannot get here.");
+       return EGL_FALSE;
+@@ -1005,6 +1010,8 @@
+    case _EGL_PLATFORM_SURFACELESS:
+       break;
+    case _EGL_PLATFORM_DEVICE:
++      break;
++   case _EGL_PLATFORM_GEMX:
+       break;
+    default:
+       UNREACHABLE("Platform teardown is not properly hooked.");

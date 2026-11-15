@@ -1,0 +1,439 @@
+GemBSD (N12): the gemx EGL platform (src/egl/drivers/dri2/platform_gemx.c): GL in GEM
+windows, a window surface's native window a GEM window's handle, its frames put on the window by
+the program's AES library (GemBSD's gem/lib/aes/egl.c, found with dlsym); the GPU's render node,
+or softpipe.
+
+--- /dev/null
++++ b/src/egl/drivers/dri2/platform_gemx.c
+@@ -0,0 +1,431 @@
++/*
++ * Mesa 3-D graphics library: GemBSD's EGL platform
++ *
++ * Copyright (c) 2026 the GemBSD authors
++ * After OpenTOS's platform (Copyright (c) 2026 the OpenTOS authors) and platform_surfaceless.c,
++ * Copyright (c) 2014 The Chromium OS Authors, Copyright (c) 2011 Intel Corporation.
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining a
++ * copy of this software and associated documentation files (the "Software"),
++ * to deal in the Software without restriction, including without limitation
++ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
++ * and/or sell copies of the Software, and to permit persons to whom the
++ * Software is furnished to do so, subject to the following conditions:
++ *
++ * The above copyright notice and this permission notice shall be included
++ * in all copies or substantial portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
++ * THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
++ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
++ * DEALINGS IN THE SOFTWARE.
++ */
++
++/*
++ * EGL on GemBSD: GL in GEM windows.  The display is EGL_DEFAULT_DISPLAY: the GPU's render node (the
++ * machine's DRM driver: crocus on the Mac mini's Haswell), or Mesa's software renderer where there is
++ * none (QEMU) or EGL_FORCE_SOFTWARE / LIBGL_ALWAYS_SOFTWARE ask.  A window surface's native window is a
++ * GEM window's handle, (EGLNativeWindowType)handle; the surface is the window's work area and follows it
++ * when the window is sized.  GL draws into a linear back image; eglSwapBuffers maps it and puts it on the
++ * window's visible rectangles as any GEM program's pixels go -- the VDI's copy, clipped to each, the screen
++ * held meanwhile (wind_update, the mouse off) -- which the program's AES library does:
++ * ot_egl_window_size() and ot_egl_window_present() (GemBSD's libaes, found with dlsym, so that Mesa needs
++ * none of GemBSD's headers or libraries to build).  Pbuffers are as on the surfaceless platform.
++ */
++
++#include <dlfcn.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++#include "util/libdrm.h"
++
++#include "egl_dri2.h"
++#include "eglglobals.h"
++#include "loader.h"
++#include "dri_util.h"
++#include "dri_screen.h"
++
++/* the program's AES library's side (GemBSD's gem/lib/aes/egl.c) */
++static int (*gem_size)(long win, int *w, int *h);
++static void (*gem_present)(long win, const void *pixels, int stride, int w, int h);
++
++static bool
++gemx_gem_found(void)
++{
++   if (!gem_size) {
++      gem_size = (int (*)(long, int *, int *))dlsym(RTLD_DEFAULT, "ot_egl_window_size");
++      gem_present = (void (*)(long, const void *, int, int, int))dlsym(RTLD_DEFAULT, "ot_egl_window_present");
++      if (!gem_size || !gem_present) {
++         gem_size = NULL;
++         _eglLog(_EGL_WARNING, "GemBSD: no GEM in this program (libaes's ot_egl_window_*): pbuffers only");
++      }
++   }
++   return gem_size != NULL;
++}
++
++static long
++gemx_window(struct dri2_egl_surface *dri2_surf)
++{
++   return (long)(uintptr_t)dri2_surf->base.NativeSurface;
++}
++
++static void
++gemx_free_images(struct dri2_egl_surface *dri2_surf)
++{
++   if (dri2_surf->front) {
++      dri2_destroy_image(dri2_surf->front);
++      dri2_surf->front = NULL;
++   }
++   if (dri2_surf->gb_back) {
++      dri2_destroy_image(dri2_surf->gb_back);
++      dri2_surf->gb_back = NULL;
++   }
++}
++
++/* the window's work area now; the surface takes its size, its old back image let go if the size changed */
++static bool
++gemx_follow_window(struct dri2_egl_surface *dri2_surf)
++{
++   int w, h;
++
++   if (!gemx_gem_found() || gem_size(gemx_window(dri2_surf), &w, &h) != 0)
++      return false;
++   if (w < 1)
++      w = 1;
++   if (h < 1)
++      h = 1;
++   if (w == dri2_surf->base.Width && h == dri2_surf->base.Height)
++      return false;
++   dri2_surf->base.Width = w;
++   dri2_surf->base.Height = h;
++   if (dri2_surf->gb_back) {
++      dri2_destroy_image(dri2_surf->gb_back);
++      dri2_surf->gb_back = NULL;
++   }
++   return true;
++}
++
++static int
++gemx_image_get_buffers(struct dri_drawable *driDrawable, unsigned int format,
++                         uint32_t *stamp, void *loaderPrivate,
++                         uint32_t buffer_mask, struct __DRIimageList *buffers)
++{
++   struct dri2_egl_surface *dri2_surf = loaderPrivate;
++   struct dri2_egl_display *dri2_dpy =
++      dri2_egl_display(dri2_surf->base.Resource.Display);
++
++   buffers->image_mask = 0;
++   buffers->front = NULL;
++   buffers->back = NULL;
++
++   if (dri2_surf->base.Type == EGL_WINDOW_BIT) {
++      gemx_follow_window(dri2_surf);
++      if (!dri2_surf->gb_back) {
++         /* linear, so that the CPU maps it for the VDI's copy */
++         dri2_surf->gb_back = dri_create_image(
++            dri2_dpy->dri_screen_render_gpu, dri2_surf->base.Width,
++            dri2_surf->base.Height, dri2_surf->visual, NULL, 0,
++            __DRI_IMAGE_USE_BACKBUFFER | __DRI_IMAGE_USE_LINEAR, NULL);
++         if (!dri2_surf->gb_back)
++            return 0;
++      }
++      buffers->image_mask = __DRI_IMAGE_BUFFER_BACK;
++      buffers->back = dri2_surf->gb_back;
++      return 1;
++   }
++
++   /* pbuffers: a front buffer, as platform_surfaceless.c explains */
++   if (buffer_mask & __DRI_IMAGE_BUFFER_FRONT) {
++      if (!dri2_surf->front) {
++         dri2_surf->front = dri_create_image(
++            dri2_dpy->dri_screen_render_gpu, dri2_surf->base.Width,
++            dri2_surf->base.Height, dri2_surf->visual, NULL, 0, 0, NULL);
++         if (!dri2_surf->front)
++            return 0;
++      }
++      buffers->image_mask |= __DRI_IMAGE_BUFFER_FRONT;
++      buffers->front = dri2_surf->front;
++   }
++   return 1;
++}
++
++static _EGLSurface *
++gemx_create_surface(_EGLDisplay *disp, EGLint type, _EGLConfig *conf,
++                      void *native_window, const EGLint *attrib_list)
++{
++   struct dri2_egl_display *dri2_dpy = dri2_egl_display(disp);
++   struct dri2_egl_config *dri2_conf = dri2_egl_config(conf);
++   struct dri2_egl_surface *dri2_surf;
++   const struct dri_config *config;
++
++   dri2_surf = calloc(1, sizeof *dri2_surf);
++   if (!dri2_surf) {
++      _eglError(EGL_BAD_ALLOC, type == EGL_WINDOW_BIT ? "eglCreateWindowSurface"
++                                                      : "eglCreatePbufferSurface");
++      return NULL;
++   }
++
++   if (!dri2_init_surface(&dri2_surf->base, disp, type, conf, attrib_list,
++                          false, native_window))
++      goto cleanup_surface;
++
++   if (type == EGL_WINDOW_BIT) {
++      int w, h;
++      if (!gemx_gem_found() || gem_size(gemx_window(dri2_surf), &w, &h) != 0) {
++         _eglError(EGL_BAD_NATIVE_WINDOW, "eglCreateWindowSurface");
++         goto cleanup_surface;
++      }
++      dri2_surf->base.Width = w > 0 ? w : 1;
++      dri2_surf->base.Height = h > 0 ? h : 1;
++   }
++
++   config = dri2_get_dri_config(dri2_conf, type, dri2_surf->base.GLColorspace);
++   if (!config) {
++      _eglError(EGL_BAD_MATCH, "Unsupported surfacetype/colorspace configuration");
++      goto cleanup_surface;
++   }
++
++   dri2_surf->visual = dri2_image_format_for_pbuffer_config(dri2_dpy, config);
++   if (dri2_surf->visual == PIPE_FORMAT_NONE)
++      goto cleanup_surface;
++
++   if (!dri2_create_drawable(dri2_dpy, config, dri2_surf, dri2_surf))
++      goto cleanup_surface;
++
++   return &dri2_surf->base;
++
++cleanup_surface:
++   free(dri2_surf);
++   return NULL;
++}
++
++static _EGLSurface *
++gemx_create_window_surface(_EGLDisplay *disp, _EGLConfig *conf,
++                             void *native_window, const EGLint *attrib_list)
++{
++   return gemx_create_surface(disp, EGL_WINDOW_BIT, conf, native_window,
++                                attrib_list);
++}
++
++static _EGLSurface *
++gemx_create_pbuffer_surface(_EGLDisplay *disp, _EGLConfig *conf,
++                              const EGLint *attrib_list)
++{
++   return gemx_create_surface(disp, EGL_PBUFFER_BIT, conf, NULL, attrib_list);
++}
++
++static EGLBoolean
++gemx_destroy_surface(_EGLDisplay *disp, _EGLSurface *surf)
++{
++   struct dri2_egl_surface *dri2_surf = dri2_egl_surface(surf);
++
++   gemx_free_images(dri2_surf);
++   driDestroyDrawable(dri2_surf->dri_drawable);
++   dri2_fini_surface(surf);
++   free(dri2_surf);
++   return EGL_TRUE;
++}
++
++static EGLBoolean
++gemx_swap_buffers(_EGLDisplay *disp, _EGLSurface *draw)
++{
++   struct dri2_egl_surface *dri2_surf = dri2_egl_surface(draw);
++   _EGLContext *ctx = _eglGetCurrentContext();
++   void *map = NULL, *data;
++   int stride = 0;
++
++   if (draw->Type != EGL_WINDOW_BIT)
++      return EGL_TRUE;
++
++   dri2_flush_drawable_for_swapbuffers(disp, draw);
++
++   if (ctx && dri2_surf->gb_back && gemx_gem_found()) {
++      struct dri_context *dri_ctx = dri2_egl_context(ctx)->dri_context;
++      data = dri2_map_image(dri_ctx, dri2_surf->gb_back, 0, 0,
++                            dri2_surf->base.Width, dri2_surf->base.Height,
++                            __DRI_IMAGE_TRANSFER_READ, &stride, &map);
++      if (data) {
++         gem_present(gemx_window(dri2_surf), data, stride,
++                     dri2_surf->base.Width, dri2_surf->base.Height);
++         dri2_unmap_image(dri_ctx, dri2_surf->gb_back, map);
++      }
++   }
++
++   /* sized since the frame began: the next frame asks for buffers again */
++   if (gemx_follow_window(dri2_surf))
++      dri_invalidate_drawable(dri2_surf->dri_drawable);
++   return EGL_TRUE;
++}
++
++static EGLBoolean
++gemx_swap_interval(_EGLDisplay *disp, _EGLSurface *surf, EGLint interval)
++{
++   /* GEM.PRG shows the screen at the display's vertical blank (N12's KMS page flips): the frame is copied
++    * onto the screen, no swap of its own to wait for */
++   return EGL_TRUE;
++}
++
++static const struct dri2_egl_display_vtbl dri2_gemx_display_vtbl = {
++   .create_window_surface = gemx_create_window_surface,
++   .create_pbuffer_surface = gemx_create_pbuffer_surface,
++   .destroy_surface = gemx_destroy_surface,
++   .swap_interval = gemx_swap_interval,
++   .create_image = dri2_create_image_khr,
++   .swap_buffers = gemx_swap_buffers,
++   .get_dri_drawable = dri2_surface_get_dri_drawable,
++};
++
++static void
++gemx_flush_front_buffer(struct dri_drawable *driDrawable, void *loaderPrivate)
++{
++}
++
++static unsigned
++gemx_get_capability(void *loaderPrivate, enum dri_loader_cap cap)
++{
++   switch (cap) {
++   case DRI_LOADER_CAP_FP16:
++      return 1;
++   case DRI_LOADER_CAP_RGBA_ORDERING:
++      return 1;
++   default:
++      return 0;
++   }
++}
++
++static const __DRIimageLoaderExtension image_loader_extension = {
++   .base = {__DRI_IMAGE_LOADER, 2},
++   .getBuffers = gemx_image_get_buffers,
++   .flushFrontBuffer = gemx_flush_front_buffer,
++   .getCapability = gemx_get_capability,
++};
++
++static const __DRIextension *image_loader_extensions[] = {
++   &image_loader_extension.base, &image_lookup_extension.base, NULL,
++};
++
++static const __DRIextension *swrast_loader_extensions[] = {
++   &swrast_pbuffer_loader_extension.base, &image_loader_extension.base,
++   &image_lookup_extension.base, NULL,
++};
++
++/* the GPU's render node: the first DRM device whose driver Mesa has */
++static bool
++gemx_probe_device(_EGLDisplay *disp)
++{
++   struct dri2_egl_display *dri2_dpy = dri2_egl_display(disp);
++   _EGLDevice *dev_list;
++
++   for (dev_list = _eglGlobal.DeviceList; dev_list;
++        dev_list = _eglDeviceNext(dev_list)) {
++      drmDevicePtr device;
++
++      if (!_eglDeviceSupports(dev_list, _EGL_DEVICE_DRM))
++         continue;
++      if (_eglHasAttrib(disp, EGL_DEVICE_EXT) && dev_list != disp->Device)
++         continue;
++      device = _eglDeviceDrm(dev_list);
++      if (!(device->available_nodes & (1 << DRM_NODE_RENDER)))
++         continue;
++
++      dri2_dpy->fd_render_gpu = loader_open_device(device->nodes[DRM_NODE_RENDER]);
++      if (dri2_dpy->fd_render_gpu < 0)
++         continue;
++      dri2_dpy->fd_display_gpu = dri2_dpy->fd_render_gpu;
++      dri2_dpy->driver_name = loader_get_driver_for_fd(dri2_dpy->fd_render_gpu);
++      disp->Device = dev_list;
++
++      if (dri2_dpy->driver_name) {
++         dri2_detect_swrast_kopper(disp);
++         dri2_dpy->loader_extensions = image_loader_extensions;
++         if (dri2_create_screen(disp))
++            return true;
++         _eglLog(_EGL_WARNING, "DRI2: failed to create screen");
++      }
++
++      free(dri2_dpy->driver_name);
++      dri2_dpy->driver_name = NULL;
++      close(dri2_dpy->fd_render_gpu);
++      dri2_dpy->fd_render_gpu = dri2_dpy->fd_display_gpu = -1;
++   }
++   return false;
++}
++
++/* no GPU Mesa drives (QEMU's VGA), or software asked for: softpipe, on the CPU */
++static bool
++gemx_probe_software(_EGLDisplay *disp)
++{
++   struct dri2_egl_display *dri2_dpy = dri2_egl_display(disp);
++   struct _egl_device *device = _eglFindDevice(-1, true);
++
++   if (_eglHasAttrib(disp, EGL_DEVICE_EXT) && disp->Device != device)
++      return false;
++   disp->Device = device;
++   dri2_dpy->fd_render_gpu = dri2_dpy->fd_display_gpu = -1;
++   dri2_dpy->driver_name = strdup("swrast");
++   if (!dri2_dpy->driver_name)
++      return false;
++   dri2_detect_swrast_kopper(disp);   /* swrast, not KMS: the screen without a device */
++   dri2_dpy->loader_extensions = swrast_loader_extensions;
++   if (!dri2_create_screen(disp)) {
++      _eglLog(_EGL_WARNING, "DRI2: failed to create the software screen");
++      free(dri2_dpy->driver_name);
++      dri2_dpy->driver_name = NULL;
++      return false;
++   }
++   return true;
++}
++
++/* the 8-bit BGRX and BGRA configs draw windows (the VDI's 32-plane screen is XRGB8888); all make pbuffers */
++static void
++gemx_add_configs(_EGLDisplay *disp)
++{
++   struct dri2_egl_display *dri2_dpy = dri2_egl_display(disp);
++
++   for (unsigned i = 0; dri2_dpy->driver_configs[i] != NULL; i++) {
++      struct gl_config *gl_config = (struct gl_config *)dri2_dpy->driver_configs[i];
++      enum pipe_format f = gl_config->color_format;
++      EGLint types = EGL_PBUFFER_BIT;
++      EGLint group = 0;
++
++      if (f == PIPE_FORMAT_BGRX8888_UNORM || f == PIPE_FORMAT_BGRA8888_UNORM)
++         types |= EGL_WINDOW_BIT;
++      else if (f != PIPE_FORMAT_R16G16B16A16_FLOAT && f != PIPE_FORMAT_R16G16B16X16_FLOAT &&
++               f != PIPE_FORMAT_B10G10R10A2_UNORM && f != PIPE_FORMAT_B10G10R10X2_UNORM &&
++               f != PIPE_FORMAT_B5G6R5_UNORM)
++         continue;
++      else
++         group = 1;     /* chosen after the 8-bit ones */
++
++      const EGLint attr_list[] = {
++         EGL_CONFIG_SELECT_GROUP_EXT, group,
++         EGL_NONE,
++      };
++      dri2_add_config(disp, dri2_dpy->driver_configs[i], types, attr_list);
++   }
++}
++
++EGLBoolean
++dri2_initialize_gemx(_EGLDisplay *disp)
++{
++   struct dri2_egl_display *dri2_dpy = dri2_egl_display(disp);
++   bool loaded = false;
++
++   if (!disp->Options.ForceSoftware)
++      loaded = gemx_probe_device(disp);
++   if (!loaded)
++      loaded = gemx_probe_software(disp);
++   if (!loaded)
++      return _eglError(EGL_NOT_INITIALIZED, "DRI2: failed to load driver");
++
++   dri2_setup_screen(disp);
++   gemx_add_configs(disp);
++
++   /* the vtbl last, so nothing calls it while the display is set up */
++   dri2_dpy->vtbl = &dri2_gemx_display_vtbl;
++   return EGL_TRUE;
++}
