@@ -72,6 +72,8 @@ def main(argv):
             if l.startswith(('GEM:', 'DRAW', 'theme')):
                 print('  ' + l)
         check('GEM.PRG on the display (KMS); DRAW drew', 'DRAW: drawn' in o and 'GEM: display' in o, o[-300:])
+        check('GEM.PRG: atomic modesetting on the primary plane (X7)', 'GEM: atomic modesetting, primary plane' in o,
+              o[-300:])
         time.sleep(1.0)                             # the copier's next pass
         w, h, px = m.screendump(os.path.join(OUT, 'screen.ppm'))
         base0.png_from_ppm(os.path.join(OUT, 'screen.ppm'), os.path.join(OUT, 'screen.png'))

@@ -9,6 +9,11 @@
  * flip's end comes back as an event on the DRM descriptor, which GEM.PRG's loop waits on with its
  * other descriptors (display_fd, display_event); a copy waits for it.  When GEM.PRG ends, the
  * CRTC is given back as it was and the master dropped: the console comes back.
+ *
+ * X7: atomic modesetting where the driver has it (every current one): the CRTC's primary plane
+ * (universal planes), the mode set by one commit with a mode blob, each frame a non-blocking commit
+ * of the plane's framebuffer; the legacy calls when not (GEM_KMS_ATOMIC=0 asks for them).  The
+ * CRTC's cursor and overlay planes are counted: the GPU compositor's (D28) and a hardware cursor's.
  */
 #include <errno.h>
 #include <fcntl.h>
@@ -79,6 +84,107 @@ static void free_buffer(struct kbuf *b)
 }
 
 /* the output: the first connected connector with modes, its preferred mode, a CRTC that can drive it */
+/* ---- atomic modesetting (X7): the CRTC's primary plane and the properties a commit sets ---------------- */
+
+static int atomic;                      /* commits are atomic (else the legacy calls: SetCrtc, PageFlip) */
+static uint32_t plane_id, mode_blob;
+static struct { uint32_t conn_crtc, crtc_mode, crtc_active, fb, crtc, sx, sy, sw, sh, cx, cy, cw, ch; } prop;
+static int planes_n[3];                 /* overlay, primary, cursor planes the CRTC may use */
+
+/* the id of the property name of the object id (its type t); 0 when it has none */
+static uint32_t prop_id(uint32_t id, uint32_t t, const char *name)
+{
+    drmModeObjectPropertiesPtr ps = drmModeObjectGetProperties(fd, id, t);
+    uint32_t r = 0;
+    for (uint32_t i = 0; ps && i < ps->count_props && !r; i++) {
+        drmModePropertyPtr p = drmModeGetProperty(fd, ps->props[i]);
+        if (p && !strcmp(p->name, name))
+            r = p->prop_id;
+        drmModeFreeProperty(p);
+    }
+    drmModeFreeObjectProperties(ps);
+    return r;
+}
+
+/* the plane's type (DRM_PLANE_TYPE_*), -1 when not said */
+static int plane_type(uint32_t id)
+{
+    drmModeObjectPropertiesPtr ps = drmModeObjectGetProperties(fd, id, DRM_MODE_OBJECT_PLANE);
+    int r = -1;
+    for (uint32_t i = 0; ps && i < ps->count_props && r < 0; i++) {
+        drmModePropertyPtr p = drmModeGetProperty(fd, ps->props[i]);
+        if (p && !strcmp(p->name, "type"))
+            r = (int)ps->prop_values[i];
+        drmModeFreeProperty(p);
+    }
+    drmModeFreeObjectProperties(ps);
+    return r;
+}
+
+/* atomic commits possible: the client's caps, the CRTC's primary plane, every property found */
+static int atomic_setup(drmModeResPtr res)
+{
+    int idx = -1;
+    char *v = getenv("GEM_KMS_ATOMIC");
+    if ((v && *v == '0') || drmSetClientCap(fd, DRM_CLIENT_CAP_UNIVERSAL_PLANES, 1) ||
+        drmSetClientCap(fd, DRM_CLIENT_CAP_ATOMIC, 1))
+        return 0;
+    for (int j = 0; j < res->count_crtcs; j++)
+        if (res->crtcs[j] == crtc_id)
+            idx = j;
+    drmModePlaneResPtr pr = drmModeGetPlaneResources(fd);
+    for (uint32_t i = 0; pr && idx >= 0 && i < pr->count_planes; i++) {
+        drmModePlanePtr p = drmModeGetPlane(fd, pr->planes[i]);
+        if (p && (p->possible_crtcs & (1u << idx))) {
+            int t = plane_type(p->plane_id);
+            if (t >= 0 && t < 3)
+                planes_n[t]++;
+            if (t == DRM_PLANE_TYPE_PRIMARY && !plane_id)
+                plane_id = p->plane_id;
+        }
+        drmModeFreePlane(p);
+    }
+    drmModeFreePlaneResources(pr);
+    if (!plane_id)
+        return 0;
+    prop.conn_crtc = prop_id(conn_id, DRM_MODE_OBJECT_CONNECTOR, "CRTC_ID");
+    prop.crtc_mode = prop_id(crtc_id, DRM_MODE_OBJECT_CRTC, "MODE_ID");
+    prop.crtc_active = prop_id(crtc_id, DRM_MODE_OBJECT_CRTC, "ACTIVE");
+    const char *names[] = { "FB_ID", "CRTC_ID", "SRC_X", "SRC_Y", "SRC_W", "SRC_H", "CRTC_X", "CRTC_Y", "CRTC_W", "CRTC_H" };
+    uint32_t *ids[] = { &prop.fb, &prop.crtc, &prop.sx, &prop.sy, &prop.sw, &prop.sh, &prop.cx, &prop.cy, &prop.cw, &prop.ch };
+    for (int k = 0; k < 10; k++)
+        if (!(*ids[k] = prop_id(plane_id, DRM_MODE_OBJECT_PLANE, names[k])))
+            return 0;
+    return prop.conn_crtc && prop.crtc_mode && prop.crtc_active;
+}
+
+/* the plane shows fb: with the mode set (modeset) or a flip at the next vertical blank, its event asked */
+static int atomic_commit(uint32_t fb, int modeset)
+{
+    drmModeAtomicReqPtr r = drmModeAtomicAlloc();
+    if (!r)
+        return -1;
+    if (modeset) {
+        drmModeAtomicAddProperty(r, conn_id, prop.conn_crtc, crtc_id);
+        drmModeAtomicAddProperty(r, crtc_id, prop.crtc_mode, mode_blob);
+        drmModeAtomicAddProperty(r, crtc_id, prop.crtc_active, 1);
+        drmModeAtomicAddProperty(r, plane_id, prop.crtc, crtc_id);
+        drmModeAtomicAddProperty(r, plane_id, prop.sx, 0);
+        drmModeAtomicAddProperty(r, plane_id, prop.sy, 0);
+        drmModeAtomicAddProperty(r, plane_id, prop.sw, (uint64_t)mode.hdisplay << 16);
+        drmModeAtomicAddProperty(r, plane_id, prop.sh, (uint64_t)mode.vdisplay << 16);
+        drmModeAtomicAddProperty(r, plane_id, prop.cx, 0);
+        drmModeAtomicAddProperty(r, plane_id, prop.cy, 0);
+        drmModeAtomicAddProperty(r, plane_id, prop.cw, mode.hdisplay);
+        drmModeAtomicAddProperty(r, plane_id, prop.ch, mode.vdisplay);
+    }
+    drmModeAtomicAddProperty(r, plane_id, prop.fb, fb);
+    int ret = drmModeAtomicCommit(fd, r, modeset ? DRM_MODE_ATOMIC_ALLOW_MODESET :
+                                  DRM_MODE_PAGE_FLIP_EVENT | DRM_MODE_ATOMIC_NONBLOCK, NULL);
+    drmModeAtomicFree(r);
+    return ret;
+}
+
 static int choose(drmModeResPtr res)
 {
     for (int i = 0; i < res->count_connectors; i++) {
@@ -138,6 +244,7 @@ int kms_open(const char *dev, unsigned *w, unsigned *h)
             drmModeFreeResources(res);
         goto fail;
     }
+    atomic = atomic_setup(res);
     drmModeFreeResources(res);
     *w = mode.hdisplay;
     *h = mode.vdisplay;
@@ -146,7 +253,11 @@ int kms_open(const char *dev, unsigned *w, unsigned *h)
         goto fail;
     }
     saved = drmModeGetCrtc(fd, crtc_id);
-    if (drmModeSetCrtc(fd, crtc_id, buf[0].fb, 0, 0, &conn_id, 1, &mode) < 0) {
+    if (atomic && (drmModeCreatePropertyBlob(fd, &mode, sizeof(mode), &mode_blob) || atomic_commit(buf[0].fb, 1))) {
+        printf("GEM: %s: the atomic mode set refused (%s): the legacy calls\n", dev, strerror(errno));
+        atomic = 0;
+    }
+    if (!atomic && drmModeSetCrtc(fd, crtc_id, buf[0].fb, 0, 0, &conn_id, 1, &mode) < 0) {
         printf("GEM: %s: the mode not set (%s)\n", dev, strerror(errno));
         goto fail;
     }
@@ -155,6 +266,10 @@ int kms_open(const char *dev, unsigned *w, unsigned *h)
     flips = !(v && *v == '0');
     printf("GEM: display %s (DRM/KMS), %ux%u %uHz, connector %u, CRTC %u, %s\n", dev, *w, *h, mode.vrefresh,
            conn_id, crtc_id, flips ? "page flips" : "one buffer");
+    if (atomic)
+        printf("GEM: atomic modesetting, primary plane %u; the CRTC's planes: %d primary, %d overlay, %d cursor\n",
+               plane_id, planes_n[DRM_PLANE_TYPE_PRIMARY], planes_n[DRM_PLANE_TYPE_OVERLAY],
+               planes_n[DRM_PLANE_TYPE_CURSOR]);
     return 0;
 fail:
     kms_close();
@@ -173,6 +288,11 @@ void kms_close(void)
     }
     free_buffer(&buf[0]);
     free_buffer(&buf[1]);
+    if (mode_blob)
+        drmModeDestroyPropertyBlob(fd, mode_blob);
+    mode_blob = plane_id = 0;
+    atomic = 0;
+    memset(planes_n, 0, sizeof(planes_n));
     drmDropMaster(fd);
     close(fd);
     fd = -1;
@@ -261,7 +381,7 @@ int kms_copy(const uint8_t *src, unsigned w, unsigned h, unsigned pitch, struct 
         }
     }
     if (flips) {
-        if (drmModePageFlip(fd, crtc_id, b->fb, DRM_MODE_PAGE_FLIP_EVENT, NULL) == 0) {
+        if ((atomic ? atomic_commit(b->fb, 0) : drmModePageFlip(fd, crtc_id, b->fb, DRM_MODE_PAGE_FLIP_EVENT, NULL)) == 0) {
             pending = 1;
             front = !front;
         } else {
