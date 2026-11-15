@@ -712,8 +712,33 @@ static void first_person(void)
 
 /* ---- the session's folder: GEM's socket (D16) -------------------------------------------------- */
 
-/* /run/gem, the session's person's alone (0700): GEM.PRG's socket.  Until sessiond chooses whose
- * session it is (X5, usr0), the first person's: the lowest uid from 1000 */
+/* the display and the input devices the person's (0600): GEM.PRG runs as them and opens the DRM
+ * device and evdev's devices itself (D16) */
+static void session_devices(uid_t uid, gid_t gid)
+{
+	static const char *const dirs[] = { "/dev/dri", "/dev/input" };
+	int n = 0;
+
+	for (size_t i = 0; i < sizeof(dirs) / sizeof(dirs[0]); i++) {
+		DIR *d = opendir(dirs[i]);
+		struct dirent *e;
+		char path[300];
+
+		while (d && (e = readdir(d))) {
+			if (strncmp(e->d_name, "card", 4) && strncmp(e->d_name, "renderD", 7) && strncmp(e->d_name, "event", 5))
+				continue;
+			snprintf(path, sizeof(path), "%s/%s", dirs[i], e->d_name);
+			if (chown(path, uid, gid) == 0 && chmod(path, 0600) == 0)
+				n++;
+		}
+		if (d)
+			closedir(d);
+	}
+	say("%d display and input devices for uid %u", n, (unsigned)uid);
+}
+
+/* /run/gem, the session's person's alone (0700): GEM.PRG's socket; the devices theirs.  Until
+ * sessiond chooses whose session it is (X5, usr0), the first person's: the lowest uid from 1000 */
 static void session_folder(void)
 {
 	struct passwd *pw, *first = NULL;
@@ -733,6 +758,7 @@ static void session_folder(void)
 		step("/run/gem", 0);
 	else
 		say("/run/gem for uid %u", (unsigned)uid);
+	session_devices(uid, gid);
 }
 
 /* ---- the control socket, the shutdown --------------------------------------------------------- */

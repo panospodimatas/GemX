@@ -175,12 +175,24 @@ def add_gemx_gem(st):
     st.put_file(os.path.join(out, 'GEM.PRG'), 'System/GEM/libexec/GEM.PRG', 'gemx-gem')
 
 
+# fonts/ in /System/Fonts (D26) under the names GEM's VDI and AES know (GemBSD's: 8.3, OpenTOS's); fontconfig
+# finds them by what they hold
+FONTS = [('noto/NotoSans-Regular.ttf', 'NOTOSANS.TTF'), ('noto/NotoSans-Bold.ttf', 'NOTOSANB.TTF'),
+         ('noto/OFL.txt', 'OFL-NOTO.TXT'), ('unifont/unifont-18.0.01.otf', 'UNIFONT.OTF'),
+         ('unifont/OFL.txt', 'OFL-UNIFONT.TXT'), ('fira/FiraCode-Regular.ttf', 'FIRACODE.TTF'),
+         ('fira/FiraCode-Bold.ttf', 'FIRACODB.TTF'), ('fira/FiraCode-Light.ttf', 'FIRACODL.TTF'),
+         ('fira/FiraCode-Medium.ttf', 'FIRACODM.TTF'), ('fira/FiraCode-SemiBold.ttf', 'FIRACODS.TTF'),
+         ('fira/FiraCode-Retina.ttf', 'FIRACODR.TTF'), ('fira/OFL.txt', 'OFL-FIRA.TXT')]
+
+
 def add_gemx_fonts(st):
-    """fonts/ (each family a folder, its OFL beside it) as /System/Fonts/FAMILY (D26)."""
-    top = os.path.join(REPO, 'fonts')
-    for fam in sorted(os.listdir(top)):
-        for f in sorted(os.listdir(os.path.join(top, fam))):
-            st.put_file(os.path.join(top, fam, f), 'System/Fonts/%s/%s' % (fam.capitalize(), f), 'gemx-fonts')
+    """the fonts (FONTS) in /System/Fonts; GEM's themes (gem/themes/*.theme) in /System/GEM/share/themes."""
+    for src, name in FONTS:
+        st.put_file(os.path.join(REPO, 'fonts', *src.split('/')), 'System/Fonts/' + name, 'gemx-fonts')
+    themes = os.path.join(REPO, 'gem', 'themes')
+    for f in sorted(os.listdir(themes)):
+        if f.endswith('.theme'):
+            st.put_file(os.path.join(themes, f), 'System/GEM/share/themes/' + f, 'gemx-fonts')
 
 
 def add_gemx_init(st):

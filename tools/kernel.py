@@ -286,6 +286,19 @@ def objtool(src, obj):
     print('kernel: objtool built for Windows')
 
 
+def modules(machine):
+    """MACHINE's modules built (make modules, incremental) and installed for the slot, before the
+    image: the configuration's command line is the default one until build() sets the slot's."""
+    src, obj, out, nm = configure(machine, DEFAULT_CMDLINE)
+    if not nm:
+        return
+    objtool(src, obj)
+    fw = lambda p: p.replace('\\', '/')
+    if make(src, ['-s', 'O=' + fw(obj), '-j' + str(os.cpu_count() or 4), 'modules']):
+        die('the modules failed')
+    modules_install(src, obj, out)
+
+
 def build(machine, cmdline):
     src, obj, out, nm = configure(machine, cmdline)
     objtool(src, obj)

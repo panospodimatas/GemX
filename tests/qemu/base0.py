@@ -12,7 +12,7 @@
 # the home but not in ~/Developer/Exact, swap and the network, the listed programs running, the
 # read-only slot, INIT's status; "poweroff" through INIT's socket.  Boot 2: the same host key,
 # the account and its files kept, Data clean, the first person not made again; "reboot".
-import os, re, shutil, subprocess, sys, time
+import json, os, re, shutil, socket, struct, subprocess, sys, time, zlib
 
 QEMU_DIR = r'C:\Program Files\qemu'
 QEMU = os.path.join(QEMU_DIR, 'qemu-system-x86_64.exe')
@@ -30,7 +30,10 @@ def check(name, ok, detail=''):
 
 
 class Machine:
-    def __init__(self, disk, n):
+    """a QEMU machine from a disk; gem: a display (virtio-gpu), a virtio keyboard and tablet and QEMU's monitor
+    (QMP) for the GEM gates' screendumps, keys and pointer (GemBSD's tests/qemu/machine.py)"""
+
+    def __init__(self, disk, n, gem=False):
         self.log = os.path.join(OUT, 'serial%d.log' % n)
         if os.path.exists(self.log):
             os.remove(self.log)
@@ -43,9 +46,67 @@ class Machine:
                 '-netdev', 'user,id=n0,hostfwd=tcp:127.0.0.1:%d-:22' % PORT, '-device', 'virtio-net-pci,netdev=n0',
                 '-device', 'virtio-rng-pci',
                 '-chardev', 'file,id=s0,path=%s' % f(self.log), '-serial', 'chardev:s0',
-                '-display', 'none', '-vga', 'std', '-no-reboot']
+                '-display', 'none', '-no-reboot']
+        self.qmp_sock = self.qmp_file = None
+        if gem:
+            with socket.socket() as s:
+                s.bind(('127.0.0.1', 0))
+                self.qmp_port = s.getsockname()[1]
+            args += ['-vga', 'none', '-device', 'virtio-gpu-pci,xres=1024,yres=768', '-device', 'virtio-keyboard-pci',
+                     '-device', 'virtio-tablet-pci', '-qmp', 'tcp:127.0.0.1:%d,server=on,wait=off' % self.qmp_port]
+        else:
+            args += ['-vga', 'std']
         self.p = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         self.t0 = time.time()
+
+    # ---- QEMU's monitor (QMP): the screen, keys, the pointer ----
+
+    def qmp(self, cmd, **args):
+        if self.qmp_sock is None:
+            self.qmp_sock = socket.create_connection(('127.0.0.1', self.qmp_port), 10)
+            self.qmp_file = self.qmp_sock.makefile('rw', encoding='utf-8', newline='\n')
+            json.loads(self.qmp_file.readline())        # the greeting
+            self._qmp_send('qmp_capabilities', {})
+        return self._qmp_send(cmd, args)
+
+    def _qmp_send(self, cmd, args):
+        self.qmp_file.write(json.dumps({'execute': cmd, 'arguments': args}) + '\n')
+        self.qmp_file.flush()
+        while True:
+            r = json.loads(self.qmp_file.readline())
+            if 'return' in r:
+                return r['return']
+            if 'error' in r:
+                raise RuntimeError('qmp %s: %s' % (cmd, r['error']))
+
+    def keys(self, *combo, hold=0.1):
+        """a key or a chord pressed and let go, by QEMU's qcodes ('a', 'shift', 'up', 'f1' ...)"""
+        ev = lambda k, down: {'type': 'key', 'data': {'down': down, 'key': {'type': 'qcode', 'data': k}}}
+        self.qmp('input-send-event', events=[ev(k, True) for k in combo])
+        time.sleep(hold)
+        self.qmp('input-send-event', events=[ev(k, False) for k in reversed(combo)])
+        time.sleep(0.2)
+
+    def pointer(self, x, y, screen=(1024, 768), click=None):
+        """the tablet's pointer to the screen's (x, y); click: 'left' or 'right' pressed and let go there"""
+        self.qmp('input-send-event', events=[{'type': 'abs', 'data': {'axis': 'x', 'value': x * 32767 // (screen[0] - 1)}},
+                                             {'type': 'abs', 'data': {'axis': 'y', 'value': y * 32767 // (screen[1] - 1)}}])
+        time.sleep(0.2)
+        if click:
+            for down in (True, False):
+                self.qmp('input-send-event', events=[{'type': 'btn', 'data': {'down': down, 'button': click}}])
+                time.sleep(0.15)
+
+    def screendump(self, path):
+        """the screen as a PPM file; (width, height, px(x, y) -> (r, g, b))"""
+        if os.path.exists(path):
+            os.remove(path)
+        self.qmp('screendump', filename=path.replace(os.sep, '/'))
+        for _ in range(50):
+            if os.path.exists(path) and os.path.getsize(path) > 0:
+                break
+            time.sleep(0.1)
+        return ppm(path)
 
     def text(self):
         return open(self.log, 'rb').read().decode('utf-8', 'replace').replace('\r', '') if os.path.exists(self.log) else ''
@@ -68,9 +129,44 @@ class Machine:
             return False
 
     def kill(self):
+        if self.qmp_sock:
+            self.qmp_sock.close()
+            self.qmp_sock = None
         if self.p.poll() is None:
             self.p.kill()
             self.p.wait()
+
+
+def ppm(path):
+    """a binary PPM (P6): width, height and px(x, y) -> (r, g, b)"""
+    data = open(path, 'rb').read()
+    fields, pos = [], 0
+    while len(fields) < 4:
+        while data[pos:pos + 1].isspace():
+            pos += 1
+        if data[pos:pos + 1] == b'#':
+            pos = data.index(b'\n', pos) + 1
+            continue
+        end = pos
+        while not data[end:end + 1].isspace():
+            end += 1
+        fields.append(data[pos:end])
+        pos = end
+    w, h = int(fields[1]), int(fields[2])
+    pix = data[pos + 1:]
+    return w, h, (lambda x, y: tuple(pix[(y * w + x) * 3:(y * w + x) * 3 + 3]))
+
+
+def png_from_ppm(src, dst):
+    """the PPM as a PNG (for people to look at)"""
+    data = open(src, 'rb').read()
+    w, h, px = ppm(src)
+    start = len(data) - w * h * 3
+    raw = b''.join(b'\0' + data[start + y * w * 3:start + (y + 1) * w * 3] for y in range(h))
+    chunk = lambda kind, body: struct.pack('>I', len(body)) + kind + body + struct.pack('>I', zlib.crc32(kind + body) & 0xffffffff)
+    open(dst, 'wb').write(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) +
+                          chunk(b'IDAT', zlib.compress(raw, 6)) + chunk(b'IEND', b''))
+    return dst
 
 
 def ssh(cmd, user='gate', extra=(), timeout=60):

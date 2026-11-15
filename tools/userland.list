@@ -7,7 +7,7 @@
 #   llvm-runtime  from the sysroot: libunwind, libc++abi, libc++ (only what a program needs)
 #   gemx-init     init/: INIT, the account tool, the settings' defaults (init/settings, init/share)
 #   gemx-tos      lib/tos: libtos, GEMDOS, the BIOS and the XBIOS in user space; cli: NetCon (tools/gemx.py)
-#   gemx-fonts    fonts/: Noto Sans, Fira Code, GNU Unifont (OFL) in /System/Fonts
+#   gemx-fonts    fonts/: Noto Sans, Fira Code, GNU Unifont (OFL) in /System/Fonts; GEM's themes
 #   gemx-gem      gem/: GEM's libraries and its server, GEM.PRG (tools/gemx.py)
 # Later phases add: nftables (X8), wpa_supplicant (X9).
 
@@ -53,7 +53,7 @@ cairo
 nghttp2
 curl            curl
 sdl3
-gemx-fonts      /System/Fonts/Noto/NotoSans-Regular.ttf /System/Fonts/Fira/FiraCode-Regular.ttf
+gemx-fonts      /System/Fonts/NOTOSANS.TTF /System/Fonts/UNIFONT.OTF /System/Fonts/FIRACODE.TTF /System/GEM/share/themes/tos4.theme
 
 # X5: GEM
 libdrm

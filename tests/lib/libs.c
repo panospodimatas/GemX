@@ -30,7 +30,7 @@
 #include <openssl/x509.h>
 #include <openssl/x509_vfy.h>
 
-#define FONT "/System/Fonts/Noto/NotoSans-Regular.ttf"
+#define FONT "/System/Fonts/NOTOSANS.TTF"
 
 static int failures;
 

@@ -89,7 +89,7 @@ def main(argv):
                 print('  ' + l)
             summary = next((l for l in reversed(lines) if re.search(r'done|every check|failed', l)), lines[-2:-1])
             check('%s: every check, %d' % (name, code), ('exit %d' % code) in lines and not bad, summary)
-        r, o = base0.ssh('fc-list 2>/dev/null | wc -l; ls /System/Fonts')
+        r, o = base0.ssh('fc-list 2>/dev/null | wc -l; ls /System/Fonts | tr "\\n" " "')
         print('  fonts: ' + ' '.join(o.split('\n')))
         base0.ssh('poweroff')
         check('poweroff', m.ended(60))

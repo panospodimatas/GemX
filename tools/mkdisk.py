@@ -292,8 +292,7 @@ def base0(machine='qemu'):
     # the kernel's modules: built (and signed) with any command line; the slot's own kernel is
     # relinked below with its verity table, the modules and their signing key stay the same
     mods = os.path.join(OUT, 'kernel', machine, 'modules')
-    if not os.path.exists(os.path.join(mods, 'modules.alias')):
-        kernel.build(machine, kernel.DEFAULT_CMDLINE)
+    kernel.modules(machine)                 # this configuration's modules, fresh
     stage = os.path.join(work, 'slot')
     spec = d26_tree(stage)
     st, wanted = userland.assemble(stage)
