@@ -85,6 +85,11 @@ class Stage:
         self.origin[rel] = pkg
 
 
+def spec_path(p):
+    """a path in mke2fs's spec (patches/e2fsprogs-win): a space as fstab's \\040 ("Midnight Commander.gbx")"""
+    return p.replace(' ', '\\040')
+
+
 def foreign_locale(rel):
     """a catalogue for a language Gem-X doesn't speak (D19: gem/lang's, GEM's own words; English is none)"""
     if not rel.startswith('System/share/locale/') or rel.count('/') < 4:
@@ -250,6 +255,30 @@ def add_gemx_nappgui(st):
             st.put_file(os.path.join(root, f), 'System/GEM/Applications/%s/%s' % (rel, f), 'gemx-nappgui')
 
 
+# the system's applications whose program is a package's (X6): NAME.gbx in /System/GEM/Applications, NAME.prg a
+# link to the program, its NAME.inf and a TOS4 icon (recipes/PKG/icon.txt, GemBSD's) -- kind = console: the
+# Desktop opens it in a Console window, which closes when it ends
+LINK_BUNDLES = [('Midnight Commander', 'System/bin/mc', 'org.midnight-commander.mc', 'mc', 'console',
+                 'Midnight Commander, GNU mc (GPL-3.0-or-later), in a Console window')]
+
+
+def add_link_bundles(st):
+    import mkicons
+    for nat, prog, ident, pkg, kind, note in LINK_BUNDLES:
+        if not os.path.exists(os.path.join(st.root, *prog.split('/'))):
+            continue
+        b = 'System/GEM/Applications/%s.gbx/' % nat
+        st.put_link(b + nat + '.prg', '/' + prog, pkg)
+        inf = os.path.join(GEMX, 'obj', 'bundles', nat + '.inf')
+        os.makedirs(os.path.dirname(inf), exist_ok=True)
+        open(inf, 'w', encoding='utf-8', newline='\n').write(
+            '# %s\nid = %s\nname = %s\nicon = %s.ico\n%s' % (note, ident, nat, pkg, 'kind = %s\n' % kind if kind else ''))
+        st.put_file(inf, b + nat + '.inf', pkg)
+        ico = os.path.join(GEMX, 'obj', 'bundles', pkg + '.ico')
+        mkicons.make(os.path.join(REPO, 'recipes', pkg, 'icon.txt'), ico)
+        st.put_file(ico, b + 'RESOURCE/%s.ico' % pkg, pkg)
+
+
 def add_gemx_init(st):
     built = gemx_programs()
     st.put_file(built['init'], 'System/libexec/init', 'gemx-init')
@@ -337,6 +366,7 @@ def assemble(stage):
             add_package(st, name)
     if any(n == 'gemx-init' for n, _ in names):
         add_gemx_init(st)                   # last: its settings replace the packages' files
+    add_link_bundles(st)
     # X6: every package's GSettings schemas compiled into one gschemas.compiled (tools/gschemas.py: GLib's
     # glib-compile-schemas, which a cross build doesn't run)
     sdir = os.path.join(stage, 'System', 'share', 'glib-2.0', 'schemas')
@@ -360,9 +390,9 @@ def assemble(stage):
             mode = '0755'
         if rel == 'System/Settings/shadow':
             mode = '0600'
-        spec.append('m /%s %s 0 0' % (rel, mode))
+        spec.append('m /%s %s 0 0' % (spec_path(rel), mode))
     for rel, target in sorted(st.links.items()):
-        spec.append('l /%s %s' % (rel, target))
+        spec.append('l /%s %s' % (spec_path(rel), spec_path(target)))
     st.spec = spec
     return st, wanted
 

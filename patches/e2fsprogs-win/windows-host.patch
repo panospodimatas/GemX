@@ -74,7 +74,7 @@
  
  out:
  	free(file_info.path);
-@@ -1258,6 +1294,108 @@
+@@ -1258,6 +1294,116 @@
  	return retval;
  }
  
@@ -151,9 +151,16 @@
 +		if (line[0] == '#' || line[0] == '\n' || line[0] == '\r')
 +			continue;
 +		kind = line[0];
++		for (char *s = line; (s = strstr(s, "\\040")) != NULL; s++) {	/* fstab's escape: a space in a path */
++			*s = '\001';
++			memmove(s + 1, s + 4, strlen(s + 4) + 1);
++		}
++#define GEMX_SPACES(p) do { for (char *q_ = (p); *q_; q_++) if (*q_ == '\001') *q_ = ' '; } while (0)
 +		if (kind == 'l' && sscanf(line + 1, "%2047s %2047s", a, b) == 2) {
++			GEMX_SPACES(a); GEMX_SPACES(b);
 +			retval = do_symlink_internal(fs, root, a[0] == '/' ? a + 1 : a, b, root);
 +		} else if (kind == 'm' && sscanf(line + 1, "%2047s %o %u %u", a, &mode, &uid, &gid) == 4) {
++			GEMX_SPACES(a);
 +			retval = ext2fs_namei(fs, root, root, a[0] == '/' ? a + 1 : a, &ino);
 +			if (!retval)
 +				retval = ext2fs_read_inode(fs, ino, &inode);
@@ -168,6 +175,7 @@
 +			if (retval)
 +				com_err(__func__, retval, "while setting %s", a);
 +		} else if (kind == 'r' && sscanf(line + 1, "%2047s", a) == 1) {
++			GEMX_SPACES(a);
 +			retval = gemx_rmdir(fs, root, a[0] == '/' ? a + 1 : a);
 +			if (retval)
 +				com_err(__func__, retval, "while removing %s", a);

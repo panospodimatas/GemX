@@ -209,6 +209,17 @@ RECIPES = {
         '--disable-gtkdoc-header', '--disable-binreloc', '--disable-static'],
         'install': ['desktop_DATA='],       # (its .desktop is msgfmt's, which the host lacks; GEM has bundles)
         'deps': ['gtk3']},
+    # Midnight Commander (cports' options but S-Lang for its screen, as GemBSD: it knows xterm without a
+    # terminfo database; no gpm)
+    'slang': {'style': 'autoconf', 'in_tree': True, 'configure': ['--without-x', '--without-png', '--without-pcre',
+                                                               '--without-onig', '--without-iconv', '--without-z',
+                                                               ],
+              'ldflags': ['-Wl,--undefined-version']},
+    'libssh2': {'style': 'autoconf', 'configure': ['--disable-docker-tests', '--disable-static', '--with-crypto=openssl'],
+                'deps': ['openssl', 'zlib-ng']},
+    'mc': {'style': 'autoconf', 'configure': ['--with-screen=slang', '--without-x', '--without-gpm-mouse',
+                                            '--disable-static'],
+           'deps': ['glib', 'slang', 'libssh2', 'e2fsprogs']},
     # the system's OpenSSL 3 (D9 of GemBSD carried over); the host tools pin its source
     'openssl': {'style': 'custom', 'pin': ('host', 'openssl-3.6.5'), 'deps': ['zlib-ng']},
 }
@@ -611,6 +622,8 @@ def build(name, done=None):
     if os.path.exists(log):
         os.remove(log)
     env = tool_env()
+    if r.get('ldflags'):                    # a recipe's own link flags (cports' linkundefver: S-Lang)
+        env['LDFLAGS'] = ' '.join([env['LDFLAGS']] + r['ldflags'])
     fw = lambda p: p.replace('\\', '/')
     make = os.path.join(hostw.BIN, 'make.exe')
     style = r['style']

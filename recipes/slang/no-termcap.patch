@@ -1,0 +1,14 @@
+Gem-X (X6): no termcap.  The build machine (Windows) has no terminfo folder, so configure chose
+-ltermcap; Gem-X has none either: S-Lang reads terminfo folders, else its own xterm (GemBSD's way).
+
+--- a/configure
++++ b/configure
+@@ -6983,7 +6983,7 @@
+                   /usr/share/lib/terminfo \
+ 		  /usr/local/lib/terminfo \
+                   /etc/terminfo /lib/terminfo"
+-TERMCAP=-ltermcap
++TERMCAP=""
+ 
+ for terminfo_dir in $JD_Terminfo_Dirs
+ do

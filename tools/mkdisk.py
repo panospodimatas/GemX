@@ -167,7 +167,9 @@ def mke2fs(image, stage, size_mb, label, uuid_, journal=False, exact=(), spec=No
     for root, dirs, files in os.walk(stage):
         rel = os.path.relpath(root, stage).replace(os.sep, '/')
         rel = '' if rel == '.' else '/' + rel
-        defaults += ['m %s/%s 0755 0 0' % (rel, d) for d in dirs] + ['m %s/%s 0644 0 0' % (rel, f) for f in files]
+        esc = lambda s: s.replace(' ', '\\040')     # (a space as fstab's escape: patches/e2fsprogs-win)
+        defaults += ['m %s/%s 0755 0 0' % (esc(rel), esc(d)) for d in dirs] + \
+            ['m %s/%s 0644 0 0' % (esc(rel), esc(f)) for f in files]
     full = image + '.spec'
     with open(full, 'w', newline='\n') as f:
         f.write('\n'.join(defaults) + '\n')

@@ -15,8 +15,9 @@
 # whose prompt is drawn; `exit` in each ends its program and closes its window, the last one GEM.PRG
 # /X.  Then under the Desktop: the Console started from Applications' window and from the dock, five
 # times, typed into (the command reaches bash), ended by exit or by its closer (GemBSD's freeze of
-# 2026-11-11).  A screenshot of the two windows is kept in out\gem0g.  (GemBSD's Midnight Commander
-# part comes with the applications, X6; root's prompt with an admin's shell.)
+# 2026-11-11).  Then Midnight Commander from Applications in a Console window: its panels, a double
+# click entering a folder, F10.  A screenshot of the two windows is kept in out\gem0g.  (Root's prompt
+# comes with an admin's shell.)
 import os, re, shutil, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -177,7 +178,7 @@ def main(argv):
         icons = dict((n, (int(x), int(y))) for n, x, y in re.findall(r'^DESKTOP: icon (.+) at (\d+),(\d+)$', text, re.M))
         docks = re.findall(r'^DESKTOP: the dock at y (\d+):(.*)$', text, re.M)
         dock = (int(dict(re.findall(r'(\w+) (\d+)', docks[-1][1])).get('Console', 0)), int(docks[-1][0])) if docks else None
-        con = None
+        con, items = None, []
         if 'Applications' in icons:
             dclick(*icons['Applications'])
             text = wait_for(desk, r'^DESKTOP: window \d+ opened: /Applications', secs=20)
@@ -241,6 +242,58 @@ def main(argv):
         round_(3, 'window', con, 'exit')
         round_(4, 'window', con, 'closer')
         round_(5, 'dock', dock, 'closer')
+
+        # Midnight Commander from Applications ("Midnight Commander.gbx", kind = console): in a Console window,
+        # its two panels drawn (UTF-8's lines), xterm's mouse reporting on, a double click entering a folder,
+        # F10 ending it and the window closing (GemBSD's gem0g, X6)
+        mcx = next(((int(x), int(y)) for n, x, y in items if n == 'Midnight Commander.gbx'), None)
+        check("Applications: \"Midnight Commander.gbx\"", mcx, ', '.join(n for n, x, y in items))
+
+        def mc_text():
+            t = wait_for(desk, r'^CONSOLE: window at', secs=5)
+            return re.split(r'^CONSOLE: window at.*$', t, flags=re.M)[-1]
+        if mcx:
+            time.sleep(1.5)
+            dclick(*mcx)
+            up = any(consoles() == 1 or time.sleep(0.5) for _ in range(30))
+            text = ''
+            for _ in range(30):
+                text = mc_text()
+                if re.search(r'^CONSOLE: row \d+: .*Left.*File.*Command.*Options.*Right', text, re.M) and \
+                        len(re.findall(r'┌', text)) >= 2:
+                    break
+                time.sleep(1)
+            check("Midnight Commander from Applications: its menu bar and both panels drawn, UTF-8's lines",
+                  up and re.search(r'Left.*File.*Command.*Options.*Right', text) and len(re.findall(r'┌', text)) >= 2
+                  and 'Documents' in text, text[-500:])
+            check("mc: xterm's mouse reporting on", re.search(r'^CONSOLE: mouse on', text, re.M), text[-300:])
+            time.sleep(1)
+            m.screendump(os.path.join(OUT, 'mc.ppm'))
+            base0.png_from_ppm(os.path.join(OUT, 'mc.ppm'), os.path.join(OUT, 'mc.png'))
+            cells = re.findall(r'^CONSOLE: cells at (\d+),(\d+), \d+ by \d+, each (\d+)x(\d+)',
+                               wait_for(desk, 'x', secs=1), re.M)
+            rows = dict((int(r), s) for r, s in re.findall(r'^CONSOLE: row (\d+): (.*)$', text, re.M))
+            at = next(((r, s.index('Documents')) for r, s in sorted(rows.items()) if 'Documents' in s), None)
+            entered = False
+            if cells and at:
+                cx, cy, cw, chh = (int(v) for v in cells[-1])
+                dclick(cx + (at[1] + 2) * cw + cw // 2, cy + at[0] * chh + chh // 2)
+                for _ in range(15):
+                    if re.search(r'^CONSOLE: row \d+: .*(~/Documents|/home/gate/Documents)', mc_text(), re.M):
+                        entered = True
+                        break
+                    time.sleep(1)
+            check('mc: a double click on Documents in the left panel entered it', entered, mc_text()[-400:])
+            m.keys('f10')
+            gone = False
+            for k in range(20):
+                if consoles() == 0:
+                    gone = True
+                    break
+                if k == 6:
+                    m.keys('ret')               # mc's "Do you really want to quit?", if it asks
+                time.sleep(0.5)
+            check('mc: F10 ended it, its window closed (kind = console)', gone, mc_text()[-300:])
         base0.ssh('for p in $(%s); do kill $p; done' % (PIDS % 'Desktop.prg'), timeout=30)
         wait_for(desk, r'^GEM: ended', secs=30)
         base0.ssh('poweroff')

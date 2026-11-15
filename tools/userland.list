@@ -68,4 +68,7 @@ pango
 gtk3            /System/lib/libgtk-3.so.0 /System/lib/libgdk-3.so.0 /System/share/glib-2.0/schemas/gschemas.compiled
 geany           geany /System/lib/libgeany.so.0
 gemx-nappgui    /System/GEM/lib/libnappgui.so.1 /System/GEM/Applications/Notepad.gbx/Notepad.prg
+slang
+libssh2
+mc              mc
 gemx-gem        /System/GEM/share/keymaps/DE.KBD /System/GEM/libexec/GEM.PRG /System/GEM/lib/libvdi.so.0 /System/GEM/lib/libaes.so.0 /System/GEM/lib/libgem.so.0
