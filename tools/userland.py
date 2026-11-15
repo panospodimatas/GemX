@@ -211,13 +211,19 @@ FONTS = [('noto/NotoSans-Regular.ttf', 'NOTOSANS.TTF'), ('noto/NotoSans-Bold.ttf
 
 
 def add_gemx_fonts(st):
-    """the fonts (FONTS) in /System/Fonts; GEM's themes (gem/themes/*.theme) in /System/GEM/share/themes."""
+    """the fonts (FONTS) in /System/Fonts; GEM's themes (gem/themes/*.theme) in /System/GEM/share/themes, and
+    their GTK pairs (D18: gem/themes/gtk/TOS-X4, Mac-OS-9) in /System/share/themes (X6)."""
     for src, name in FONTS:
         st.put_file(os.path.join(REPO, 'fonts', *src.split('/')), 'System/Fonts/' + name, 'gemx-fonts')
     themes = os.path.join(REPO, 'gem', 'themes')
     for f in sorted(os.listdir(themes)):
         if f.endswith('.theme'):
             st.put_file(os.path.join(themes, f), 'System/GEM/share/themes/' + f, 'gemx-fonts')
+    gtk = os.path.join(themes, 'gtk')
+    for root, dirs, files in os.walk(gtk):
+        rel = os.path.relpath(root, gtk).replace(os.sep, '/')
+        for f in files:
+            st.put_file(os.path.join(root, f), 'System/share/themes/%s/%s' % (rel, f), 'gemx-fonts')
 
 
 def add_gemx_init(st):
