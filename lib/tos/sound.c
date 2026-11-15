@@ -1,73 +1,198 @@
-/* sound.c - <sound.h> for Gem-X's programs (X5f: the device's name; the streams on ALSA in a later X5
- * step, GemBSD's N9c on audio(4) its model)
+/* sound.c - <sound.h> for Gem-X's programs on ALSA (X5j; GemBSD's on NetBSD's audio(4), N9c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * snd_output names the first card ALSA has (/proc/asound/cards: " 0 [Intel  ]: HDA-Intel - HDA Intel
- * PCH" gives "HDA Intel PCH"), 48000 Hz and 2 channels -- the rate and channels a mixing server will
- * play at; -1 with no card.  Until the streams are written every snd_open is refused (-1), as on a
- * machine without a sound device, so a program falls back to silence.
+ * Each stream is a PCM of alsa-lib's own, the "default" device: on a card of its own kind (HD Audio,
+ * virtio-snd ...) that is dmix, which mixes every program's streams in shared memory and resamples
+ * each to the device's rate -- what NetBSD's kernel did for GemBSD and OpenTOS's SOUND.PRG before it,
+ * so Gem-X has no sound server either.  libasound.so.2 is loaded when a program first asks for
+ * sound (dlopen): a program that never plays doesn't load it, and a machine without it plays
+ * nothing (-1, as with no sound device).
+ *
+ * A stream's volume is applied here, to its samples on their way (the device's mixer is every
+ * program's at once).  The streams are the program's: 16 at most, as OpenTOS's server had.
+ * snd_output names the first card (ALSA's long name) and dmix's format, 48000 Hz and 2 channels.
  */
+#include <dlfcn.h>
+#include <errno.h>
+#include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "sound.h"
 
+#define STREAMS		16
+#define LATENCY		100000		/* microseconds the device may hold (alsa-lib's set_params) */
+
+/* alsa-lib's, as <alsa/pcm.h> has them (declared here: libtos is built before alsa-lib) */
+enum { PCM_PLAYBACK = 0, FMT_U8 = 1, FMT_S16_LE = 2, ACCESS_RW_INTERLEAVED = 3 };
+typedef long sframes_t;
+
+static struct alsa {
+	int (*pcm_open)(void **, const char *, int, int);
+	int (*pcm_set_params)(void *, int, int, unsigned, unsigned, int, unsigned);
+	sframes_t (*pcm_writei)(void *, const void *, unsigned long);
+	int (*pcm_recover)(void *, int, int);
+	int (*pcm_drain)(void *);
+	int (*pcm_close)(void *);
+	int (*pcm_delay)(void *, sframes_t *);
+	int (*card_next)(int *);
+	int (*card_get_longname)(int, char **);
+} A;
+static int loaded;			/* 1 there, -1 not */
+
+static struct stream {
+	void *pcm;			/* NULL: free */
+	unsigned frame, bits, volume;	/* a frame's bytes */
+} streams[STREAMS];
+
+static int load(void)
+{
+	void *h;
+
+	if (loaded)
+		return loaded > 0;
+	loaded = -1;
+	if (!(h = dlopen("libasound.so.2", RTLD_NOW | RTLD_LOCAL)))
+		return 0;
+#define SYM(f, n) if (!(*(void **)&A.f = dlsym(h, n))) return 0
+	SYM(pcm_open, "snd_pcm_open");
+	SYM(pcm_set_params, "snd_pcm_set_params");
+	SYM(pcm_writei, "snd_pcm_writei");
+	SYM(pcm_recover, "snd_pcm_recover");
+	SYM(pcm_drain, "snd_pcm_drain");
+	SYM(pcm_close, "snd_pcm_close");
+	SYM(pcm_delay, "snd_pcm_delay");
+	SYM(card_next, "snd_card_next");
+	SYM(card_get_longname, "snd_card_get_longname");
+#undef SYM
+	loaded = 1;
+	return 1;
+}
+
+static struct stream *get(int s)
+{
+	return s >= 0 && s < STREAMS && streams[s].pcm ? &streams[s] : NULL;
+}
+
 int snd_open(unsigned rate, unsigned channels, unsigned bits)
 {
-	(void)rate, (void)channels, (void)bits;
-	return -1;
+	int s = 0;
+	void *pcm;
+
+	if (rate < 8000 || rate > SND_RATE_MAX || (channels != 1 && channels != 2) || (bits != 8 && bits != 16) ||
+	    !load())
+		return -1;
+	while (s < STREAMS && streams[s].pcm)
+		s++;
+	if (s == STREAMS || A.pcm_open(&pcm, "default", PCM_PLAYBACK, 0) < 0)
+		return -1;
+	if (A.pcm_set_params(pcm, bits == 8 ? FMT_U8 : FMT_S16_LE, ACCESS_RW_INTERLEAVED, channels, rate, 1,
+			     LATENCY) < 0) {
+		A.pcm_close(pcm);
+		return -1;
+	}
+	streams[s] = (struct stream){ pcm, channels * bits / 8, bits, 256 };
+	return s;
 }
 
 long snd_write(int s, const void *data, unsigned long bytes)
 {
-	(void)s, (void)data, (void)bytes;
-	return -1;
+	struct stream *st = get(s);
+	const uint8_t *p = data;
+	unsigned long done = 0;
+	uint8_t buf[8192];
+
+	if (!st)
+		return -1;
+	bytes -= bytes % st->frame;		/* whole frames */
+	while (done < bytes) {
+		unsigned long n = bytes - done;
+		const void *out = p + done;
+
+		if (st->volume != 256) {	/* its volume: its samples scaled, 8 bits about 128 */
+			n = n > sizeof(buf) ? sizeof(buf) - sizeof(buf) % st->frame : n;
+			if (st->bits == 16)
+				for (unsigned long k = 0; k < n; k += 2) {
+					int16_t v;
+
+					memcpy(&v, p + done + k, 2);
+					v = (int16_t)((int32_t)v * (int32_t)st->volume / 256);
+					memcpy(buf + k, &v, 2);
+				}
+			else
+				for (unsigned long k = 0; k < n; k++)
+					buf[k] = (uint8_t)(128 + ((int)p[done + k] - 128) * (int)st->volume / 256);
+			out = buf;
+		}
+		sframes_t w = A.pcm_writei(st->pcm, out, n / st->frame);
+		if (w < 0) {
+			if (A.pcm_recover(st->pcm, (int)w, 1) == 0)	/* an underrun, a signal: again */
+				continue;
+			return done ? (long)done : -1;
+		}
+		done += (unsigned long)w * st->frame;
+	}
+	return (long)done;
 }
 
 void snd_drain(int s)
 {
-	(void)s;
+	struct stream *st = get(s);
+
+	if (st)
+		A.pcm_drain(st->pcm);
 }
 
 void snd_close(int s)
 {
-	(void)s;
+	struct stream *st = get(s);
+
+	if (!st)
+		return;
+	A.pcm_drain(st->pcm);
+	A.pcm_close(st->pcm);
+	st->pcm = NULL;
 }
 
 int snd_volume(int s, unsigned v)
 {
-	(void)s, (void)v;
-	return -1;
+	struct stream *st = get(s);
+
+	if (!st)
+		return -1;
+	st->volume = v > 256 ? 256 : v;
+	return 0;
 }
 
 long snd_queued(int s)
 {
-	(void)s;
-	return 0;
+	struct stream *st = get(s);
+	sframes_t d = 0;
+
+	if (!st || A.pcm_delay(st->pcm, &d) < 0)
+		return -1;
+	return d > 0 ? (long)d * st->frame : 0;
 }
 
 int snd_output(char *name, unsigned long n, unsigned *rate, unsigned *channels)
 {
-	FILE *f = fopen("/proc/asound/cards", "r");
-	char line[256];
-	int found = -1;
+	int card = -1;
+	char *ln = NULL;
 
-	if (!f)
+	if (!load() || A.card_next(&card) < 0 || card < 0)
 		return -1;
-	while (fgets(line, sizeof(line), f)) {
-		const char *p = strstr(line, " - ");
-		int k;
-
-		if (sscanf(line, " %d [", &k) != 1 || !p)
-			continue;
-		p += 3;
-		snprintf(name, n, "%.*s", (int)strcspn(p, "\r\n"), p);
-		*rate = 48000;
-		*channels = 2;
-		found = 0;
-		break;
+	if (name && n) {
+		if (A.card_get_longname(card, &ln) == 0 && ln) {
+			snprintf(name, n, "%s", ln);
+			free(ln);
+		} else
+			snprintf(name, n, "card %d", card);
 	}
-	fclose(f);
-	return found;
+	if (rate)
+		*rate = 48000;			/* dmix's */
+	if (channels)
+		*channels = 2;
+	return 0;
 }

@@ -57,4 +57,5 @@ gemx-fonts      /System/Fonts/NOTOSANS.TTF /System/Fonts/UNIFONT.OTF /System/Fon
 
 # X5: GEM
 libdrm
+alsa-lib        /System/lib/libasound.so.2 /System/share/alsa/alsa.conf /System/share/alsa/cards/HDA-Intel.conf
 gemx-gem        /System/GEM/share/keymaps/DE.KBD /System/GEM/libexec/GEM.PRG /System/GEM/lib/libvdi.so.0 /System/GEM/lib/libaes.so.0 /System/GEM/lib/libgem.so.0

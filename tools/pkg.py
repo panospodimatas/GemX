@@ -162,14 +162,18 @@ RECIPES = {
         '--with-nghttp2', '--without-libpsl', '--without-libidn2', '--without-libssh2', '--without-zstd',
         'ac_cv_sizeof_off_t=8'], 'deps': ['openssl', 'zlib-ng', 'brotli', 'nghttp2']},
     # cports' options; no audio or video servers yet: GEM's video driver (X5h, the pre step), dummy and
-    # offscreen (KMS: X7); audio on ALSA later in X5
-    'sdl3': {'style': 'cmake', 'pre': 'sdl3_gem', 'deps': ['cairo', 'freetype', 'fribidi', 'libdrm'], 'cmake': [
-        '-DCMAKE_BUILD_TYPE=Release', '-DSDL_ALSA=OFF', '-DSDL_PULSEAUDIO=OFF', '-DSDL_PIPEWIRE=OFF', '-DSDL_JACK=OFF',
+    # offscreen (KMS: X7); ALSA (X5j: dlopen'd, the default device, dmix)
+    'sdl3': {'style': 'cmake', 'pre': 'sdl3_gem', 'deps': ['cairo', 'freetype', 'fribidi', 'libdrm', 'alsa-lib'],
+        'cmake': ['-DCMAKE_BUILD_TYPE=Release', '-DSDL_ALSA=ON', '-DSDL_ALSA_SHARED=ON', '-DSDL_PULSEAUDIO=OFF', '-DSDL_PIPEWIRE=OFF', '-DSDL_JACK=OFF',
         '-DSDL_SNDIO=OFF', '-DSDL_X11=OFF', '-DSDL_WAYLAND=OFF', '-DSDL_KMSDRM=OFF', '-DSDL_OPENGL=OFF',
         '-DSDL_OPENGLES=OFF', '-DSDL_VULKAN=OFF', '-DSDL_DBUS=OFF', '-DSDL_IBUS=OFF', '-DSDL_LIBUDEV=OFF',
         '-DSDL_HIDAPI_LIBUSB=OFF', '-DSDL_LIBURING=OFF', '-DSDL_RPATH=OFF', '-DSDL_TESTS=OFF',
         '-DSDL_TEST_LIBRARY=OFF', '-DSDL_STATIC=OFF', '-DSDL_UNIX_CONSOLE_BUILD=ON']},
     # ---- X5: GEM ----
+    # sound (cports' options): every program's streams mixed by the default device, dmix (shared memory,
+    # no server); libtos's <sound.h> and SDL's ALSA driver dlopen libasound.so.2
+    'alsa-lib': {'style': 'autoconf', 'configure': [
+        '--disable-alisp', '--disable-old-symbols', '--disable-python', '--with-versioned=no']},
     # libdrm's core and KMS for GEM's server (the GPU drivers' parts with Mesa, X7); no udev
     'libdrm': {'style': 'meson', 'meson': ['-Dudev=false', '-Dvalgrind=disabled', '-Dtests=false', '-Dintel=disabled',
                                            '-Dradeon=disabled', '-Damdgpu=disabled', '-Dnouveau=disabled',

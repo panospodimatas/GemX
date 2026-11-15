@@ -1,11 +1,11 @@
-/* Gem-X -- sound, for C programs: OpenTOS's <sound.h> (C9f1; its D34), GemBSD's (N9c); on ALSA in a
- * later X5 step (lib/tos/sound.c: until then the device's name alone, the streams refused).
+/* Gem-X -- sound, for C programs: OpenTOS's <sound.h> (C9f1; its D34), GemBSD's (N9c); on ALSA (X5j:
+ * lib/tos/sound.c, alsa-lib's default device, dmix mixing every program's streams).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * A stream has its own rate (8000-50066 Hz), 1 or 2 channels, and 8 (unsigned, as the STe's DMA sound)
- * or 16 bits (signed, the machine's order).  Each is a descriptor of /dev/audio of its own: NetBSD's
- * kernel mixes every program's streams and resamples each to the device's format (audio(4), since
- * NetBSD 9) -- what OpenTOS's sound server, SOUND.PRG, did, so GemBSD has none.
+ * or 16 bits (signed, the machine's order).  Each is a PCM of alsa-lib's default device of its own:
+ * dmix mixes every program's streams and resamples each to the device's format -- what OpenTOS's
+ * sound server, SOUND.PRG, did and NetBSD's kernel did for GemBSD, so Gem-X has no server either.
  *
  *   int  snd_open(unsigned rate, unsigned channels, unsigned bits);
  *        a stream, >= 0; -1 if there is no sound device, no free stream,
@@ -18,7 +18,7 @@
  *   long snd_queued(int s);     the bytes written and not yet played
  *
  *   int  snd_output(char *name, unsigned long n, unsigned *rate, unsigned *channels);
- *        GemBSD: the device the kernel plays on -- its name ("HD Audio") and its rate and channels;
+ *        the card played on -- its name (ALSA's long name) and dmix's rate and channels;
  *        0, or -1 when the machine has none
  */
 #ifndef _SOUND_H

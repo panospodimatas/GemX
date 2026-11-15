@@ -68,6 +68,7 @@
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
+#include <sound/asound.h>
 
 #ifndef FS_CASEFOLD_FL
 #define FS_CASEFOLD_FL 0x40000000
@@ -491,6 +492,60 @@ static int dm(int ctl, unsigned long cmd, struct dm_ioctl *io, size_t size, cons
 	return ioctl(ctl, cmd, io);
 }
 
+/* ---- the sound cards' mixers (X5j) ---------------------------------------------------------------- */
+
+/* every card's playback switches on and its playback volumes at their top (0 dB on HD Audio: the samples
+ * as the programs wrote them) -- a codec starts muted, and Gem-X has no alsactl to restore a level.  A
+ * program's own volume is its stream's (<sound.h>'s snd_volume), the person's the Desktop's later. */
+static void sound_defaults(void)
+{
+	int cards = 0, set = 0;
+
+	for (int c = 0; c < 8; c++) {
+		char path[32];
+		struct snd_ctl_elem_list list;
+		struct snd_ctl_elem_id *ids = NULL;
+		int fd;
+
+		snprintf(path, sizeof(path), "/dev/snd/controlC%d", c);
+		if ((fd = open(path, O_RDWR | O_CLOEXEC)) < 0)
+			continue;
+		cards++;
+		memset(&list, 0, sizeof(list));
+		if (ioctl(fd, SNDRV_CTL_IOCTL_ELEM_LIST, &list) == 0 && list.count &&
+		    (ids = calloc(list.count, sizeof(*ids)))) {
+			list.space = list.count;
+			list.pids = ids;
+			if (ioctl(fd, SNDRV_CTL_IOCTL_ELEM_LIST, &list) == 0)
+				for (unsigned k = 0; k < list.used; k++) {
+					struct snd_ctl_elem_info info = { .id = ids[k] };
+					struct snd_ctl_elem_value v = { .id = ids[k] };
+					const char *n = (const char *)ids[k].name;
+
+					if (ids[k].iface != SNDRV_CTL_ELEM_IFACE_MIXER ||
+					    (!strstr(n, "Playback Switch") && !strstr(n, "Playback Volume")) ||
+					    ioctl(fd, SNDRV_CTL_IOCTL_ELEM_INFO, &info) ||
+					    !(info.access & SNDRV_CTL_ELEM_ACCESS_WRITE) || info.count > 128)
+						continue;
+					if (info.type == SNDRV_CTL_ELEM_TYPE_BOOLEAN)
+						for (unsigned i = 0; i < info.count; i++)
+							v.value.integer.value[i] = 1;
+					else if (info.type == SNDRV_CTL_ELEM_TYPE_INTEGER)
+						for (unsigned i = 0; i < info.count; i++)
+							v.value.integer.value[i] = info.value.integer.max;
+					else
+						continue;
+					if (ioctl(fd, SNDRV_CTL_IOCTL_ELEM_WRITE, &v) == 0)
+						set++;
+				}
+		}
+		free(ids);
+		close(fd);
+	}
+	if (cards)
+		say("sound: %d card%s, %d playback controls on and up", cards, cards == 1 ? "" : "s", set);
+}
+
 static char swapdev[32];
 
 static void swap(void)
@@ -733,11 +788,11 @@ static void first_person(void)
 
 /* ---- the session's folder: GEM's socket (D16) -------------------------------------------------- */
 
-/* the display and the input devices the person's (0600): GEM.PRG runs as them and opens the DRM
+/* the display, the input and the sound devices the person's (0600): GEM.PRG runs as them and opens the DRM
  * device and evdev's devices itself (D16) */
 static void session_devices(uid_t uid, gid_t gid)
 {
-	static const char *const dirs[] = { "/dev/dri", "/dev/input" };
+	static const char *const dirs[] = { "/dev/dri", "/dev/input", "/dev/snd" };
 	int n = 0;
 
 	for (size_t i = 0; i < sizeof(dirs) / sizeof(dirs[0]); i++) {
@@ -746,7 +801,10 @@ static void session_devices(uid_t uid, gid_t gid)
 		char path[300];
 
 		while (d && (e = readdir(d))) {
-			if (strncmp(e->d_name, "card", 4) && strncmp(e->d_name, "renderD", 7) && strncmp(e->d_name, "event", 5))
+			if (e->d_name[0] == '.' || e->d_type == DT_DIR)
+				continue;
+			if (i < 2 && strncmp(e->d_name, "card", 4) && strncmp(e->d_name, "renderD", 7) &&
+			    strncmp(e->d_name, "event", 5))
 				continue;
 			snprintf(path, sizeof(path), "%s/%s", dirs[i], e->d_name);
 			if (chown(path, uid, gid) == 0 && chmod(path, 0600) == 0)
@@ -755,7 +813,7 @@ static void session_devices(uid_t uid, gid_t gid)
 		if (d)
 			closedir(d);
 	}
-	say("%d display and input devices for uid %u", n, (unsigned)uid);
+	say("%d display, input and sound devices for uid %u", n, (unsigned)uid);
 }
 
 /* /run/gem, the session's person's alone (0700): GEM.PRG's socket; the devices theirs.  Until
@@ -1010,6 +1068,9 @@ int main(int argc, char **argv)
 
 	/* 4. swap */
 	swap();
+
+	/* the sound cards' mixers up (the cards were found with the modules) */
+	sound_defaults();
 
 	/* 5. the name, the network */
 	network();

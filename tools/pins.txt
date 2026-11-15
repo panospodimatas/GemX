@@ -73,3 +73,5 @@ pkg/libdrm https://gitlab.freedesktop.org/mesa/drm/-/archive/libdrm-2.4.134/drm-
 # Mozilla's certificates as curl.se publishes them (its .sha256 file)
 pkg/ca-certificates https://curl.se/ca/cacert-2026-11-05.pem sha256:427c064216761a1e72a8b30f0d954d08cb6e4435a82091fb865afd20c8497285
 pkg/sdl3 https://github.com/libsdl-org/SDL/releases/download/release-3.4.18/SDL3-3.4.18.zip sha256:9cd42377704398796071b8597cd7e21da254a43bad98c4199739647adc13fa6f
+# X5: sound -- alsa-lib (dmix mixes every program's sound, no server); sum from cports 8ffd6bc main/alsa-lib
+pkg/alsa-lib https://www.alsa-project.org/files/pub/lib/alsa-lib-1.2.16.1.tar.bz2 sha256:f740db7f488255944ffd4428416ee3390a96742856916433df468c281436480e
