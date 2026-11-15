@@ -226,6 +226,20 @@ def add_gemx_fonts(st):
             st.put_file(os.path.join(root, f), 'System/share/themes/%s/%s' % (rel, f), 'gemx-fonts')
 
 
+def add_gemx_nappgui(st):
+    """NAppGUI (tools/nappgui.py, X6): libnappgui.so.1, GEM's C toolkit, in /System/GEM/lib; its applications
+    (apps/: Notepad.gbx) among the system's, /System/GEM/Applications."""
+    import nappgui
+    if not os.path.exists(os.path.join(nappgui.OUT, 'lib', 'libnappgui.so.1')):
+        nappgui.lib()
+    st.put_file(os.path.join(nappgui.OUT, 'lib', 'libnappgui.so.1'), 'System/GEM/lib/libnappgui.so.1', 'gemx-nappgui')
+    apps = nappgui.apps()
+    for root, dirs, files in os.walk(apps):
+        rel = os.path.relpath(root, apps).replace(os.sep, '/')
+        for f in files:
+            st.put_file(os.path.join(root, f), 'System/GEM/Applications/%s/%s' % (rel, f), 'gemx-nappgui')
+
+
 def add_gemx_init(st):
     built = gemx_programs()
     st.put_file(built['init'], 'System/libexec/init', 'gemx-init')
@@ -307,6 +321,8 @@ def assemble(stage):
             add_gemx_fonts(st)
         elif name == 'gemx-gem':
             add_gemx_gem(st)
+        elif name == 'gemx-nappgui':
+            add_gemx_nappgui(st)
         elif name not in ('gemx-init', 'llvm-runtime'):
             add_package(st, name)
     if any(n == 'gemx-init' for n, _ in names):

@@ -9,6 +9,7 @@
 #   gemx-tos      lib/tos: libtos, GEMDOS, the BIOS and the XBIOS in user space; cli: NetCon (tools/gemx.py)
 #   gemx-fonts    fonts/: Noto Sans, Fira Code, GNU Unifont (OFL) in /System/Fonts; GEM's themes
 #   gemx-gem      gem/: GEM's libraries and its server, GEM.PRG (tools/gemx.py)
+#   gemx-nappgui  NAppGUI over GTK (tools/nappgui.py): libnappgui.so.1, the NAppGUI applications (apps/)
 # Later phases add: nftables (X8), wpa_supplicant (X9).
 
 musl            /System/lib/libc.so /System/lib/ld-musl-x86_64.so.1
@@ -66,4 +67,5 @@ at-spi2-core
 pango
 gtk3            /System/lib/libgtk-3.so.0 /System/lib/libgdk-3.so.0 /System/share/glib-2.0/schemas/gschemas.compiled
 geany           geany /System/lib/libgeany.so.0
+gemx-nappgui    /System/GEM/lib/libnappgui.so.1 /System/GEM/Applications/Notepad.gbx/Notepad.prg
 gemx-gem        /System/GEM/share/keymaps/DE.KBD /System/GEM/libexec/GEM.PRG /System/GEM/lib/libvdi.so.0 /System/GEM/lib/libaes.so.0 /System/GEM/lib/libgem.so.0

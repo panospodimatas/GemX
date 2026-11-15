@@ -1,0 +1,206 @@
+# res_notepad, el: its words (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+
+#. Notepad
+msgid "TXT_NOTEPAD"
+msgstr "Σημειωματάριο"
+
+#. %s - Notepad
+msgid "TXT_TITLE"
+msgstr "%s - Σημειωματάριο"
+
+#. File
+msgid "TXT_FILE"
+msgstr "Αρχείο"
+
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Επεξεργασία"
+
+#. View
+msgid "TXT_VIEW"
+msgstr "Προβολή"
+
+#. New
+msgid "TXT_NEW"
+msgstr "Νέο"
+
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr "Άνοιγμα..."
+
+#. Save
+msgid "TXT_SAVE"
+msgstr "Αποθήκευση"
+
+#. Save as...
+msgid "TXT_SAVE_AS_DOTS"
+msgstr "Αποθήκευση ως..."
+
+#. Close
+msgid "TXT_CLOSE"
+msgstr "Κλείσιμο"
+
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Τερματισμός"
+
+#. Undo
+msgid "TXT_UNDO"
+msgstr "Αναίρεση"
+
+#. Redo
+msgid "TXT_REDO"
+msgstr "Ακύρωση αναίρεσης"
+
+#. Cut
+msgid "TXT_CUT"
+msgstr "Αποκοπή"
+
+#. Copy
+msgid "TXT_COPY"
+msgstr "Αντιγραφή"
+
+#. Paste
+msgid "TXT_PASTE"
+msgstr "Επικόλληση"
+
+#. Select all
+msgid "TXT_SELECT_ALL"
+msgstr "Επιλογή όλων"
+
+#. Find...
+msgid "TXT_FIND_DOTS"
+msgstr "Εύρεση..."
+
+#. Find next
+msgid "TXT_FIND_NEXT"
+msgstr "Εύρεση επόμενου"
+
+#. Replace...
+msgid "TXT_REPLACE_DOTS"
+msgstr "Αντικατάσταση..."
+
+#. Go to line...
+msgid "TXT_GOTO_DOTS"
+msgstr "Μετάβαση σε γραμμή..."
+
+#. Line numbers
+msgid "TXT_LINE_NUMBERS"
+msgstr "Αριθμοί γραμμών"
+
+#. Word wrap
+msgid "TXT_WORD_WRAP"
+msgstr "Αναδίπλωση λέξεων"
+
+#. Next document
+msgid "TXT_NEXT_DOC"
+msgstr "Επόμενο έγγραφο"
+
+#. OK
+msgid "TXT_OK"
+msgstr "OK"
+
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Άκυρο"
+
+#. Find
+msgid "TXT_FIND"
+msgstr "Εύρεση"
+
+#. Find:
+msgid "TXT_FIND_LABEL"
+msgstr "Εύρεση:"
+
+#. Replace
+msgid "TXT_REPLACE"
+msgstr "Αντικατάσταση"
+
+#. Replace all
+msgid "TXT_REPLACE_ALL"
+msgstr "Αντικατάσταση όλων"
+
+#. Replace with:
+msgid "TXT_REPLACE_WITH"
+msgstr "Αντικατάσταση με:"
+
+#. Match case
+msgid "TXT_MATCH_CASE"
+msgstr "Διάκριση πεζών-κεφαλαίων"
+
+#. Whole words
+msgid "TXT_WHOLE_WORDS"
+msgstr "Ολόκληρες λέξεις"
+
+#. Go
+msgid "TXT_GO"
+msgstr "Μετάβαση"
+
+#. Go to line
+msgid "TXT_GOTO"
+msgstr "Μετάβαση σε γραμμή"
+
+#. Line (1 to %ld):
+msgid "TXT_LINE_PROMPT"
+msgstr "Γραμμή (1 έως %ld):"
+
+#. Open
+msgid "TXT_OPEN"
+msgstr "Άνοιγμα"
+
+#. Save as
+msgid "TXT_SAVE_AS"
+msgstr "Αποθήκευση ως"
+
+#. Don't save
+msgid "TXT_DONT_SAVE"
+msgstr "Χωρίς αποθήκευση"
+
+#. Save the changes to %s?
+msgid "TXT_SAVE_CHANGES"
+msgstr "Αποθήκευση των αλλαγών στο %s;"
+
+#. %s could not be read.
+msgid "TXT_NOT_READ"
+msgstr "Δεν ήταν δυνατή η ανάγνωση του %s."
+
+#. %s could not be written.
+msgid "TXT_NOT_WRITTEN"
+msgstr "Δεν ήταν δυνατή η εγγραφή του %s."
+
+#. "%s" is not there.
+msgid "TXT_NOT_THERE"
+msgstr "Το «%s» δεν βρέθηκε."
+
+#. %ld replaced.
+msgid "TXT_REPLACED"
+msgstr "Αντικαταστάθηκαν: %ld."
+
+#. Untitled %u
+msgid "TXT_UNTITLED"
+msgstr "Χωρίς τίτλο %u"
+
+#. Line %ld, column %ld    %s    %s    %s
+msgid "TXT_STATUS"
+msgstr "Γραμμή %ld, στήλη %ld    %s    %s    %s"
+
+#. UTF-8
+msgid "TXT_UTF8"
+msgstr "UTF-8"
+
+#. UTF-8 with BOM
+msgid "TXT_UTF8_BOM"
+msgstr "UTF-8 με BOM"
+
+#. UTF-8 (was eight-bit)
+msgid "TXT_UTF8_WAS"
+msgstr "UTF-8 (ήταν οκτάμπιτο)"
+
+#. Text
+msgid "TXT_TEXT"
+msgstr "Κείμενο"

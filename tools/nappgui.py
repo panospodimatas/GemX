@@ -1,0 +1,238 @@
+# nappgui.py - NAppGUI 1.6.3 over GTK 3 for Gem-X (X6; GemBSD's N8, tools\libs.py's build_nappgui)
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+#   py -I tools\nappgui.py [lib|nrc|demos|apps|all]
+#
+# NAppGUI (D13 of GemBSD: THE modern C toolkit, over GTK on GEM) is built as GemBSD built it, its libraries
+# compiled here rather than by its CMake (whose resource compiler, nrc, would have to run on the build
+# machine):
+#   - nrc for Windows: NAppGUI's own sources (sewer, osbs, core, tools/nrc) with llvm-mingw, as its CMake
+#     builds it for its host (host\bin\nrc.exe);
+#   - libnappgui.so.1: its ten libraries and its GTK 3 backend in one library, each library's API exported
+#     (NAPPGUI_SHARED, NAPPGUI_BUILD_<LIB>_LIB), the rest hidden; GemBSD's patches for key characters and
+#     GEM's menu bar in recipes/nappgui; no web view yet (osweb.c without NAPPGUI_WEB_SUPPORT is its stub);
+#     its headers in include/nappgui;
+#   - its demos hello and guihello (gate nap0);
+#   - the applications in apps/ (Notepad: Scintilla 5.6.7 and Lexilla 5.5.4 on its own NAppGUI platform),
+#     each a bundle Name.gbx with Name.prg, its NAME.inf and icon -- tools/userland.py puts them in
+#     /System/GEM/Applications.
+# Everything goes to out\gemx\nappgui: lib, include, demos, apps.
+import concurrent.futures, glob, os, shutil, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import gemx, hostw, pkg  # noqa: E402
+
+LIBS = ['sewer', 'osbs', 'core', 'geom2d', 'draw2d', 'osgui', 'gui', 'inet', 'osapp', 'encode']
+OUT = os.path.join(gemx.OUT, 'nappgui')
+OBJ = os.path.join(gemx.OBJ, 'nappgui')
+NRC = os.path.join(hostw.HOST, 'bin', 'nrc.exe')
+APPS = ['notepad']                          # apps/NAME -> Name.gbx/Name.prg
+NOTEPAD_LEXERS = ['LexCPP', 'LexMarkdown', 'LexPython', 'LexMake', 'LexProps', 'LexBash', 'LexBatch', 'LexDiff',
+                  'LexAsm', 'LexNull']
+
+
+def die(msg):
+    sys.exit('nappgui: ' + msg)
+
+
+def src():
+    return os.path.join(pkg.unpack('nappgui'), 'src')
+
+
+def gtk(what):
+    env = pkg.tool_env()
+    r = subprocess.run([env['PKG_CONFIG'], what, 'gtk+-3.0'], env=env, capture_output=True, text=True)
+    if r.returncode:
+        die('pkg-config gtk+-3.0: ' + r.stderr)
+    return r.stdout.split()
+
+
+def compile_all(items, objdir):
+    """items: (source, flags); C++ by its extension.  Each object once, newer than its source."""
+    env = pkg.tool_env()
+    os.makedirs(objdir, exist_ok=True)
+
+    def one(it):
+        s, fl = it
+        o = os.path.join(objdir, os.path.basename(os.path.dirname(s)) + '_' + os.path.basename(s).rsplit('.', 1)[0] + '.o')
+        cxx = s.endswith(('.cpp', '.cxx'))
+        if os.path.exists(o) and os.path.getmtime(o) > os.path.getmtime(s):
+            return o, ''
+        if cxx:                             # (a C standard in shared flags: GEM's gem_flags)
+            fl = [f for f in fl if not f.startswith(('-std=gnu1', '-std=c1', '-std=gnu9', '-std=c9'))]
+        cmd = env['CXX' if cxx else 'CC'].split() + env['CXXFLAGS' if cxx else 'CFLAGS'].split() + \
+            (['-std=c++17'] if cxx else ['-std=gnu11']) + fl + ['-c', s, '-o', o]
+        exe = shutil.which(cmd[0], path=env['PATH']) or cmd[0]
+        r = subprocess.run([exe] + cmd[1:], env=env, capture_output=True, text=True)
+        return (o, '') if r.returncode == 0 else (s, r.stderr)
+    objs = []
+    with concurrent.futures.ThreadPoolExecutor(8) as ex:
+        for o, err in ex.map(one, items):
+            if err:
+                die('%s:\n%s' % (o, err[-2500:]))
+            objs.append(o)
+    return objs
+
+
+def link(args, what):
+    env = pkg.tool_env()
+    cmd = env['CXX'].split()
+    exe = shutil.which(cmd[0], path=env['PATH']) or cmd[0]
+    r = subprocess.run([exe] + cmd[1:] + env['LDFLAGS'].split() + args, env=env, capture_output=True, text=True)
+    if r.returncode:
+        die('%s: the link failed:\n%s' % (what, r.stderr[-3000:]))
+
+
+def nrc():
+    """nrc.exe for the build machine (NAppGUI's Windows sources, llvm-mingw)"""
+    d = src()
+    od = os.path.join(hostw.HOST, 'obj', 'nrc')
+    os.makedirs(od, exist_ok=True)
+    fl = ['-I' + d, '-D_WINDOWS', '-DUNICODE', '-D_UNICODE', '-D_M_AMD64', '-DNDEBUG', '-O2', '-w']
+    items = []
+    for lib in ('sewer', 'osbs', 'core'):
+        for sub in ('', 'win'):
+            items += [(f, lib, sub) for f in sorted(glob.glob(os.path.join(d, lib, sub, '*.c')) +
+                                                    glob.glob(os.path.join(d, lib, sub, '*.cpp')))]
+    items += [(f, 'nrc', '') for f in sorted(glob.glob(os.path.join(os.path.dirname(d), 'tools', 'nrc', '*.c')))]
+
+    def one(t):
+        f, lib, sub = t
+        o = os.path.join(od, lib + ('_' + sub if sub else '') + '_' + os.path.basename(f).rsplit('.', 1)[0] + '.o')
+        cc = os.path.join(hostw.LLVM_MINGW, 'clang++.exe' if f.endswith('.cpp') else 'clang.exe')
+        if not (os.path.exists(o) and os.path.getmtime(o) > os.path.getmtime(f)):
+            r = subprocess.run([cc] + fl + ['-I' + os.path.join(d, lib), '-c', f, '-o', o], capture_output=True, text=True)
+            if r.returncode:
+                return f, r.stderr
+        return o, ''
+    objs = []
+    with concurrent.futures.ThreadPoolExecutor(8) as ex:
+        for o, err in ex.map(one, items):
+            if err:
+                die('nrc: %s:\n%s' % (o, err[-2000:]))
+            objs.append(o)
+    os.makedirs(os.path.dirname(NRC), exist_ok=True)
+    r = subprocess.run([os.path.join(hostw.LLVM_MINGW, 'clang++.exe'), '-o', NRC] + objs +
+                       ['-static', '-lws2_32', '-lshlwapi', '-lshell32', '-lole32', '-luuid', '-ladvapi32', '-luser32',
+                        '-lwinmm'], capture_output=True, text=True)
+    if r.returncode:
+        die('nrc: the link failed:\n' + r.stderr[-3000:])
+    print('nappgui: %s' % NRC)
+
+
+def lib():
+    """libnappgui.so.1 and its headers"""
+    d = src()
+    base = ['-I' + d] + gtk('--cflags') + ['-D__GTK3_TOOLKIT__', '-DNAPPGUI_SHARED', '-DNDEBUG', '-fvisibility=hidden',
+                                           '-Wno-deprecated-declarations', '-w'] + \
+        ['-DNAPPGUI_BUILD_%s_LIB' % l.upper() for l in LIBS]
+    items = []
+    for l in LIBS:
+        for sub in ('', 'unix', 'linux', 'gtk'):
+            for f in sorted(glob.glob(os.path.join(d, l, sub, '*.c')) + glob.glob(os.path.join(d, l, sub, '*.cpp'))):
+                items.append((f, base + ['-I' + os.path.join(d, l)] + (['-fno-exceptions'] if f.endswith('.cpp') else [])))
+    objs = compile_all(items, os.path.join(OBJ, 'lib'))
+    ld = os.path.join(OUT, 'lib')
+    os.makedirs(ld, exist_ok=True)
+    so = os.path.join(ld, 'libnappgui.so.1')
+    link(['-shared', '-Wl,-soname,libnappgui.so.1', '-o', so] + objs + gtk('--libs') + ['-lcurl', '-lm', '-pthread'],
+         'libnappgui.so.1')
+    shutil.copyfile(so, os.path.join(ld, 'libnappgui.so'))
+    inc = os.path.join(OUT, 'include', 'nappgui')
+    if os.path.isdir(inc):
+        hostw.rmtree(inc)
+    for l in LIBS + ['']:
+        for f in glob.glob(os.path.join(d, l, '*.h')) + glob.glob(os.path.join(d, l, '*.h[a-z]*')):
+            t = os.path.join(inc, l, os.path.basename(f)) if l else os.path.join(inc, os.path.basename(f))
+            os.makedirs(os.path.dirname(t), exist_ok=True)
+            shutil.copyfile(f, t)
+    print('nappgui: libnappgui.so.1 (%d objects, %d bytes)' % (len(objs), os.path.getsize(so)))
+
+
+def program(name, srcs, exe, extra_inc=(), libs=(), packs_from=None):
+    """a NAppGUI program: srcs ((path, extra flags) or paths) and its res/res_* folders made into C by nrc --
+    packs_from (an app's folder with po/): its language packs first (tools/msgpo.py, D19)"""
+    import msgpo
+    if not os.path.exists(NRC):
+        nrc()
+    src_dir = os.path.dirname(srcs[0] if isinstance(srcs[0], str) else srcs[0][0])
+    gen = os.path.join(OBJ, name, 'res')
+    os.makedirs(gen, exist_ok=True)
+    items = [(s, []) if isinstance(s, str) else s for s in srcs]
+    for rd in sorted(glob.glob(os.path.join(src_dir, 'res', 'res_*'))):
+        if not os.path.isdir(rd):
+            continue
+        c = os.path.join(gen, os.path.basename(rd) + '.c')
+        if os.path.exists(c):
+            os.remove(c)                    # (nrc fails a C file it finds up to date)
+        what = msgpo.packs(rd, os.path.join(packs_from, 'po'), os.path.join(gen, 'src')) if packs_from else rd
+        r = subprocess.run([NRC, '-dc', what, c], capture_output=True, text=True)
+        if r.returncode or not os.path.exists(c):
+            die('%s: nrc %s:\n%s' % (name, os.path.basename(rd), (r.stdout + r.stderr)[-1500:]))
+        items.append((c, []))
+    fl = ['-I' + os.path.join(OUT, 'include', 'nappgui'), '-I' + src_dir, '-I' + gen, '-D__GTK3_TOOLKIT__',
+          '-DNAPPGUI_SHARED', '-DNDEBUG', '-Wno-deprecated-declarations'] + gtk('--cflags') + list(extra_inc)
+    objs = compile_all([(s, fl + e) for s, e in items], os.path.join(OBJ, name))
+    os.makedirs(os.path.dirname(exe), exist_ok=True)
+    link(['-fPIE', '-pie', '-o', exe] + objs + ['-L' + os.path.join(OUT, 'lib'), '-lnappgui'] + list(libs) +
+         gtk('--libs') + ['-lm'], name)
+    print('nappgui: %s (%d bytes)' % (os.path.relpath(exe, OUT), os.path.getsize(exe)))
+    return exe
+
+
+def demos():
+    """NAppGUI's own demos, for gate nap0"""
+    d = os.path.join(os.path.dirname(src()), 'demo')
+    for demo in ('hello', 'guihello'):
+        program(demo, sorted(glob.glob(os.path.join(d, demo, '*.c'))), os.path.join(OUT, 'demos', demo))
+
+
+def apps():
+    """the NAppGUI applications, apps/NAME as Name.gbx (Notepad: Scintilla and Lexilla beside it)"""
+    gout = os.path.join(gemx.OUT, 'gem')
+    if not os.path.exists(os.path.join(gout, 'libaes.so')):
+        gemx.gem()
+    out = os.path.join(OUT, 'apps')
+    for name in APPS:
+        d = os.path.join(REPO, 'apps', name)
+        srcs = [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith(('.c', '.cxx'))]
+        extra_inc, libs = [], ['-L' + gout, '-L' + os.path.join(gemx.OUT, 'tos'), '-laes', '-lvdi', '-ltos']
+        if name == 'notepad':
+            sci, lex = pkg.unpack('scintilla'), pkg.unpack('lexilla')
+            srcs += [(os.path.join(sci, 'src', f), ['-w']) for f in sorted(os.listdir(os.path.join(sci, 'src')))
+                     if f.endswith('.cxx')]
+            srcs += [(os.path.join(lex, 'lexlib', f), ['-w']) for f in sorted(os.listdir(os.path.join(lex, 'lexlib')))
+                     if f.endswith('.cxx')]
+            srcs += [(os.path.join(lex, 'lexers', l + '.cxx'), ['-w']) for l in NOTEPAD_LEXERS]
+            extra_inc = ['-I' + os.path.join(sci, 'include'), '-I' + os.path.join(sci, 'src'),
+                         '-I' + os.path.join(lex, 'include'), '-I' + os.path.join(lex, 'lexlib')]
+            libs += ['-lcairo', '-lfreetype', '-lfontconfig']
+        nat = name.capitalize()             # natural names (GemBSD's user decision, 2026-11-13)
+        b = os.path.join(out, nat + '.gbx')
+        program(name, srcs, os.path.join(b, nat + '.prg'),
+                extra_inc=gemx.gem_flags() + extra_inc + ['-I' + d, '-I' + os.path.join(gemx.GEM, 'desktop'),
+                                                          '-Wno-format-truncation', '-Wno-implicit-fallthrough',
+                                                          '-Wno-char-subscripts'],
+                libs=libs, packs_from=d)
+        if os.path.exists(os.path.join(d, 'icon.txt')):
+            gemx.system_bundle(b, 'org.gemx.' + name, nat, os.path.join(d, 'icon.txt'))
+    return out
+
+
+def main(argv):
+    what = argv[0] if argv else 'all'
+    steps = {'nrc': nrc, 'lib': lib, 'demos': demos, 'apps': apps}
+    if what == 'all':
+        for s in ('lib', 'demos', 'apps'):
+            steps[s]()
+    elif what in steps:
+        steps[what]()
+    else:
+        die('usage: nappgui.py [lib|nrc|demos|apps|all]')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

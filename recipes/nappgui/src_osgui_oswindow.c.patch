@@ -1,0 +1,12 @@
+GemBSD (N8b): a hot key's event has no character (EvKey's ch).
+
+--- a/src/osgui/oswindow.c
++++ b/src/osgui/oswindow.c
+@@ -122,6 +122,7 @@
+                 cassert_no_null(hotkey->listener);
+                 params.key = hotkey->key;
+                 params.modifiers = hotkey->modifiers;
++                params.ch = 0;
+                 listener_event(hotkey->listener, ekGUI_EVENT_KEYDOWN, window, &params, NULL, OSWindow, EvKey, void);
+                 return TRUE;
+             }

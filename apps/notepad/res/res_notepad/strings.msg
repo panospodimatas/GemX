@@ -1,0 +1,60 @@
+/* NOTEPAD.PRG's words, English (the default pack); nrc makes them C.  Each other language is a .po,
+ * po/LL.po (msgid the key below), made into its pack by the build (tools/msgpo.py, D19).  The ones
+ * with % are formats. */
+
+TXT_NOTEPAD         Notepad
+TXT_TITLE           %s - Notepad
+
+/* the menus */
+TXT_FILE            File
+TXT_EDIT            Edit
+TXT_VIEW            View
+TXT_NEW             New
+TXT_OPEN_DOTS       Open...
+TXT_SAVE            Save
+TXT_SAVE_AS_DOTS    Save as...
+TXT_CLOSE           Close
+TXT_QUIT            Quit
+TXT_UNDO            Undo
+TXT_REDO            Redo
+TXT_CUT             Cut
+TXT_COPY            Copy
+TXT_PASTE           Paste
+TXT_SELECT_ALL      Select all
+TXT_FIND_DOTS       Find...
+TXT_FIND_NEXT       Find next
+TXT_REPLACE_DOTS    Replace...
+TXT_GOTO_DOTS       Go to line...
+TXT_LINE_NUMBERS    Line numbers
+TXT_WORD_WRAP       Word wrap
+TXT_NEXT_DOC        Next document
+
+/* the dialogs */
+TXT_OK              OK
+TXT_CANCEL          Cancel
+TXT_FIND            Find
+TXT_FIND_LABEL      Find:
+TXT_REPLACE         Replace
+TXT_REPLACE_ALL     Replace all
+TXT_REPLACE_WITH    Replace with:
+TXT_MATCH_CASE      Match case
+TXT_WHOLE_WORDS     Whole words
+TXT_GO              Go
+TXT_GOTO            Go to line
+TXT_LINE_PROMPT     Line (1 to %ld):
+TXT_OPEN            Open
+TXT_SAVE_AS         Save as
+TXT_DONT_SAVE       Don't save
+TXT_SAVE_CHANGES    Save the changes to %s?
+TXT_NOT_READ        %s could not be read.
+TXT_NOT_WRITTEN     %s could not be written.
+TXT_NOT_THERE       "%s" is not there.
+TXT_REPLACED        %ld replaced.
+
+/* the tabs and the status line */
+TXT_UNTITLED        Untitled %u
+TXT_STATUS          Line %ld, column %ld    %s    %s    %s
+TXT_UTF8            UTF-8
+TXT_UTF8_BOM        UTF-8 with BOM
+TXT_UTF8_WAS        UTF-8 (was eight-bit)
+TXT_TEXT            Text

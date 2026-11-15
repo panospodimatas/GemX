@@ -370,7 +370,8 @@ app_name (void)
     n = prg;
   if (!n || !*n)
     {
-      const gchar *file = g_get_prgname ();         /* Gem-X: GLib's (was BSD's getprogname) */
+      extern char *program_invocation_short_name;  /* Gem-X: musl's getprogname, argv[0]'s last part */
+      const gchar *file = program_invocation_short_name;
       gchar *dot;
 
       if (!file || !*file)

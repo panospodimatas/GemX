@@ -1,0 +1,15 @@
+GemBSD (N8b): a menu bar's height only while it is shown -- GEM's menu bar
+shows a GTK window's (gem/gtk), which hides the window's own, and the
+window is not to keep its room.
+
+--- a/src/osgui/gtk/osmenu.c
++++ b/src/osgui/gtk/osmenu.c
+@@ -432,7 +432,7 @@
+ uint32_t _osmenu_menubar_height(const OSMenu *menu)
+ {
+     cassert_no_null(menu);
+-    if (menu->menubar != NULL)
++    if (menu->menubar != NULL && gtk_widget_get_visible(menu->menubar))
+     {
+         GtkRequisition bsize;
+         gtk_widget_get_preferred_size(menu->menubar, &bsize, NULL);
