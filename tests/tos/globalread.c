@@ -1,8 +1,8 @@
-/*	globalread.c - the tos0 gate's native receiver of global memory (D17)
+/*	globalread.c - the tos0 gate's native receiver of global memory (D17; X3, GemBSD's test)
  *
  *	SPDX-License-Identifier: GPL-2.0-or-later
  *
- *	A native program (no ST mode: its addresses where NetBSD puts them,
+ *	A native program (no ST mode: its addresses where Linux puts them,
  *	randomised, several libraries loaded -- libm, libz besides libc and
  *	libtos), started by stmode with the address of a global block: it reads
  *	"ST says hello" there, at the same address, writes "native replies" 64
@@ -30,6 +30,9 @@ main(int argc, char **argv)
 	    (void *)main, (void *)sqrt, zlibVersion(), (void *)g);
 	if (sqrt(x) < 1.4)
 		return 3;
+	/* native even though an ST-mode program started it: its libraries far above 2 GB */
+	if ((unsigned long)(void *)sqrt < 0x100000000UL)
+		return 7;
 	if (strcmp(g, "ST says hello") != 0)
 		return 4;
 	strcpy(g + 64, "native replies");

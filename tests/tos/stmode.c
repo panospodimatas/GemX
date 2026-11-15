@@ -1,5 +1,5 @@
-/*	stmode.c - the tos0 gate's ST-mode program (D17): built in ST mode, its
- *	note asking for plain Malloc from global memory too (flags 3)
+/*	stmode.c - the tos0 gate's ST-mode program (D17; X3, GemBSD's test): built in ST mode, its
+ *	note (lib/st/stnote.S) asking for plain Malloc from global memory too (flags 3)
  *
  *	SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -15,6 +15,7 @@
  *	One line a check; it ends with 42 when all passed.
  */
 #include <sys/mman.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -63,10 +64,15 @@ main(int argc, char **argv)
 	int local = 0;
 	void *m = malloc(100000);
 	void *mm = mmap(NULL, 65536, PROT_READ | PROT_WRITE, MAP_ANON | MAP_PRIVATE, -1, 0);
-	char *g, *g2, cmd[32];
+	char *g, *g2, cmd[32], reader[PATH_MAX], *slash;
 	long rc;
 
 	printf("stmode: an ST-mode program\n");
+	/* globalread, beside this program */
+	if (!realpath(argv[0], reader))
+		snprintf(reader, sizeof(reader), "%s", argv[0]);
+	slash = strrchr(reader, '/');
+	snprintf(slash ? slash + 1 : reader, sizeof(reader) - (size_t)(slash ? slash + 1 - reader : 0), "globalread");
 	low("its code", (void *)main);
 	low("its data", data_var);
 	low("its stack", &local);
@@ -83,7 +89,7 @@ main(int argc, char **argv)
 		strcpy(g, "ST says hello");
 		snprintf(cmd + 1, sizeof(cmd) - 1, "%lx", (unsigned long)g);
 		cmd[0] = (char)strlen(cmd + 1);
-		rc = Pexec(0, "/usr/gem/tests/tos/globalread", cmd, NULL);
+		rc = Pexec(0, reader, cmd, NULL);
 		check("a native program read it at the same address", rc, 0);
 		check("and wrote back", strcmp(g + 64, "native replies"), 0);
 	}

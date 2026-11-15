@@ -4,6 +4,7 @@
 #
 #   py -I tools\gemx.py libtos       lib/tos -> D:\claudelocal\gemx\out\gemx\tos:
 #                                    libtos.so.0 (and libtos.so for links), include\ (osbind.h ...)
+#   py -I tools\gemx.py netcon       cli/ -> out\gemx\netcon\NetCon (/System/GEM/bin)
 #
 # The flags are every Gem-X program's (plan section 9, tools/pkg.py's environment), with
 # -Wall -Wextra -Werror.  libtos goes in /System/GEM/lib (D26), where musl's loader looks
@@ -56,19 +57,42 @@ def libtos():
     return out
 
 
-def program(srcs, exe, libs=()):
-    """A Gem-X program from C files, linked with libtos (the tests, the TOS programs)."""
+# an ST-mode program's C: old sources keep pointers in LONGs and WORDs (D17); clang takes them
+ST_CFLAGS = ['-Wno-int-conversion', '-Wno-pointer-to-int-cast', '-Wno-int-to-pointer-cast',
+             '-Wno-incompatible-pointer-types']
+
+
+def program(srcs, exe, libs=(), st=0, flags=()):
+    """A Gem-X program from C files, linked with libtos (the tests, the TOS programs); st: an
+    ST-mode program, its note's flags (lib/st/stnote.S: 1 below 2 GB, 3 plain Malloc global too)."""
     env = pkg.tool_env()
     tos = os.path.join(OUT, 'tos')
+    extra = []
+    if st:
+        note = os.path.join(OBJ, 'stnote-%d.o' % st)
+        os.makedirs(OBJ, exist_ok=True)
+        cc(env, ['-DST_FLAGS=%d' % st, '-c', os.path.join(REPO, 'lib', 'st', 'stnote.S'), '-o', note], 'stnote.S')
+        extra = ST_CFLAGS + [note]
     cc(env, env['CFLAGS'].split() + ['-fPIE', '-pie', '-I' + os.path.join(tos, 'include')] + env['LDFLAGS'].split() +
-       list(srcs) + ['-L' + tos] + list(libs) + ['-o', exe], os.path.basename(exe))
+       extra + list(flags) + list(srcs) + ['-L' + tos] + list(libs) + ['-o', exe], os.path.basename(exe))
     return exe
 
 
+def netcon():
+    """NetCon (cli/): OpenCon, EmuCON2's descendant, as a Gem-X program on libtos (X3)."""
+    d = os.path.join(REPO, 'cli')
+    out = os.path.join(OUT, 'netcon')
+    os.makedirs(out, exist_ok=True)
+    srcs = [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith('.c')]
+    return program(srcs, os.path.join(out, 'NetCon'), ['-ltos'],
+                   flags=['-D__GEMX__', '-DSTANDALONE_CONSOLE', '-I' + d, '-Wno-unused-function',
+                          '-Wno-sign-compare', '-Wno-unused-but-set-variable'])
+
+
 def main(argv):
-    if argv != ['libtos']:
-        die('usage: gemx.py libtos')
-    libtos()
+    if not argv or argv[0] not in ('libtos', 'netcon'):
+        die('usage: gemx.py libtos|netcon')
+    {'libtos': libtos, 'netcon': netcon}[argv[0]]()
 
 
 if __name__ == '__main__':

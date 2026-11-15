@@ -150,10 +150,12 @@ def gemx_programs():
 
 
 def add_gemx_tos(st):
-    """libtos (lib/tos, tools/gemx.py) in /System/GEM/lib: GEMDOS, the BIOS and the XBIOS (X3)."""
+    """libtos (lib/tos, tools/gemx.py) in /System/GEM/lib: GEMDOS, the BIOS and the XBIOS (X3);
+    NetCon (cli/), its console, in /System/GEM/bin."""
     import gemx
     out = gemx.libtos()
     st.put_file(os.path.join(out, 'libtos.so.0'), 'System/GEM/lib/libtos.so.0', 'gemx-tos')
+    st.put_file(gemx.netcon(), 'System/GEM/bin/NetCon', 'gemx-tos')
 
 
 def add_gemx_init(st):

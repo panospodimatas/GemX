@@ -6,12 +6,12 @@
 #   musl          from the sysroot: libc.so and the loader
 #   llvm-runtime  from the sysroot: libunwind, libc++abi, libc++ (only what a program needs)
 #   gemx-init     init/: INIT, the account tool, the settings' defaults (init/settings, init/share)
-#   gemx-tos      lib/tos: libtos, GEMDOS, the BIOS and the XBIOS in user space (tools/gemx.py)
+#   gemx-tos      lib/tos: libtos, GEMDOS, the BIOS and the XBIOS in user space; cli: NetCon (tools/gemx.py)
 # Later phases add: nftables (X8), wpa_supplicant (X9).
 
 musl            /System/lib/libc.so /System/lib/ld-musl-x86_64.so.1
 llvm-runtime
-gemx-tos        /System/GEM/lib/libtos.so.0
+gemx-tos        /System/GEM/lib/libtos.so.0 /System/GEM/bin/NetCon
 gemx-init       /System/libexec/init /System/libexec/account poweroff reboot /System/Settings/passwd /System/share/ssh/sshd_config
 
 # libraries

@@ -1,0 +1,160 @@
+# gemx-st-mode.patch - Gem-X's one kernel patch (plan section 4, D6): an ST-mode program
+# (ELF note "Gem-X", type 1, flag 1) lives below 2 GB, as GemBSD's exec_elf.c hook did.
+--- a/include/linux/mm_types.h
++++ b/include/linux/mm_types.h
+@@ -1837,9 +1837,24 @@
+ #define MMF_TOPDOWN		31	/* mm searches top down by default */
+ #define MMF_TOPDOWN_MASK	BIT(MMF_TOPDOWN)
+ 
++/*
++ * Gem-X: an ST-mode program (its ELF note "Gem-X", type 1, flag 1) lives below 2 GB, so that a
++ * pointer kept in 32 bits comes back whole: the program at GEMX_ST_BASE, mappings bottom-up from
++ * GEMX_ST_MMAP to GEMX_ST_MMAP_END, the stack's top at GEMX_ST_STACK, under the TOS layer's
++ * global memory (0x70000000..0x80000000).  The flag is in the bits fork copies; exec sets or
++ * clears it by the new program's note.
++ */
++#define MMF_GEMX_ST		15
++#define MMF_GEMX_ST_MASK	BIT(MMF_GEMX_ST)
++#define GEMX_ST_BASE		0x00400000UL
++#define GEMX_ST_MMAP		0x40000000UL
++#define GEMX_ST_STACK		0x6fff0000UL
++#define GEMX_ST_MMAP_END	(GEMX_ST_STACK - 0x04000000UL)	/* 64 MB for the stack */
++
+ #define MMF_INIT_LEGACY_MASK	(MMF_DUMPABLE_MASK | MMF_DUMP_FILTER_MASK |\
+ 				 MMF_DISABLE_THP_MASK | MMF_HAS_MDWE_MASK |\
+-				 MMF_VM_MERGE_ANY_MASK | MMF_TOPDOWN_MASK)
++				 MMF_VM_MERGE_ANY_MASK | MMF_TOPDOWN_MASK |\
++				 MMF_GEMX_ST_MASK)
+ 
+ /* Legacy flags must fit within 32 bits. */
+ static_assert((u64)MMF_INIT_LEGACY_MASK <= (u64)UINT_MAX);
+--- a/fs/binfmt_elf.c
++++ b/fs/binfmt_elf.c
+@@ -829,6 +829,37 @@
+ 	return ret == -ENOENT ? 0 : ret;
+ }
+ 
++/*
++ * Gem-X: the flags of the program's ST note (a PT_NOTE with name "Gem-X", type 1, a word of
++ * flags), 0 when it has none.
++ */
++#define GEMX_ST_NOTE_NAME	"Gem-X"
++#define GEMX_ST_LOW		0x01
++
++static u32 gemx_st_note(struct file *file, const struct elf_phdr *ph)
++{
++	char buf[256];
++	size_t len = ph->p_filesz, off = 0;
++	u32 flags = 0;
++
++	if (len < sizeof(struct elf_note) || len > sizeof(buf) || elf_read(file, buf, len, ph->p_offset))
++		return 0;
++	while (off + sizeof(struct elf_note) <= len) {
++		const struct elf_note *n = (const struct elf_note *)(buf + off);
++		size_t name = off + sizeof(*n), desc = name + ALIGN(n->n_namesz, 4);
++
++		if (desc + ALIGN(n->n_descsz, 4) > len)
++			break;
++		if (n->n_type == 1 && n->n_namesz == sizeof(GEMX_ST_NOTE_NAME) && n->n_descsz >= 4 &&
++		    !memcmp(buf + name, GEMX_ST_NOTE_NAME, sizeof(GEMX_ST_NOTE_NAME))) {
++			memcpy(&flags, buf + desc, 4);
++			break;
++		}
++		off = desc + ALIGN(n->n_descsz, 4);
++	}
++	return flags;
++}
++
+ static int load_elf_binary(struct linux_binprm *bprm)
+ {
+ 	struct file *interpreter = NULL; /* to shut gcc up */
+@@ -845,6 +876,7 @@
+ 	unsigned long interp_load_addr = 0;
+ 	unsigned long start_code, end_code, start_data, end_data;
+ 	unsigned long reloc_func_desc __maybe_unused = 0;
++	u32 gemx_st = 0;
+ 	int executable_stack = EXSTACK_DEFAULT;
+ 	struct elfhdr *elf_ex = (struct elfhdr *)bprm->buf;
+ 	struct elfhdr *interp_elf_ex = NULL;
+@@ -869,6 +901,11 @@
+ 	elf_phdata = load_elf_phdrs(elf_ex, bprm->file);
+ 	if (!elf_phdata)
+ 		goto out;
++
++	/* Gem-X: the ST note, in a loop of its own (the next one ends at PT_INTERP) */
++	for (i = 0, elf_ppnt = elf_phdata; i < elf_ex->e_phnum && !gemx_st; i++, elf_ppnt++)
++		if (elf_ppnt->p_type == PT_NOTE)
++			gemx_st = gemx_st_note(bprm->file, elf_ppnt);
+ 
+ 	elf_ppnt = elf_phdata;
+ 	for (i = 0; i < elf_ex->e_phnum; i++, elf_ppnt++) {
+@@ -1018,15 +1055,22 @@
+ 		current->personality |= READ_IMPLIES_EXEC;
+ 
+ 	const int snapshot_randomize_va_space = READ_ONCE(randomize_va_space);
+-	if (!(current->personality & ADDR_NO_RANDOMIZE) && snapshot_randomize_va_space)
+-		current->flags |= PF_RANDOMIZE;
++	/* Gem-X: an ST-mode program below 2 GB, without randomisation (the space is small); any
++	 * other not, even when an ST-mode program started it (the new mm took the old one's flags) */
++	if (gemx_st & GEMX_ST_LOW) {
++		mm_flags_set(MMF_GEMX_ST, current->mm);
++	} else {
++		mm_flags_clear(MMF_GEMX_ST, current->mm);
++		if (!(current->personality & ADDR_NO_RANDOMIZE) && snapshot_randomize_va_space)
++			current->flags |= PF_RANDOMIZE;
++	}
+ 
+ 	setup_new_exec(bprm);
+ 
+ 	/* Do this so that we can load the interpreter, if need be.  We will
+ 	   change some of these later */
+-	retval = setup_arg_pages(bprm, randomize_stack_top(STACK_TOP),
+-				 executable_stack);
++	retval = setup_arg_pages(bprm, (gemx_st & GEMX_ST_LOW) ? GEMX_ST_STACK :
++				 randomize_stack_top(STACK_TOP), executable_stack);
+ 	if (retval < 0)
+ 		goto out_free_dentry;
+ 
+@@ -1137,7 +1181,7 @@
+ 			 */
+ 			if (interpreter) {
+ 				/* On ET_DYN with PT_INTERP, we do the ASLR. */
+-				load_bias = ELF_ET_DYN_BASE;
++				load_bias = (gemx_st & GEMX_ST_LOW) ? GEMX_ST_BASE : ELF_ET_DYN_BASE;
+ 				if (current->flags & PF_RANDOMIZE)
+ 					load_bias += arch_mmap_rnd();
+ 				/* Adjust alignment as requested. */
+@@ -1322,7 +1366,7 @@
+ 	 */
+ 	if (!IS_ENABLED(CONFIG_COMPAT_BRK) &&
+ 	    IS_ENABLED(CONFIG_ARCH_HAS_ELF_RANDOMIZE) &&
+-	    elf_ex->e_type == ET_DYN && !interpreter) {
++	    elf_ex->e_type == ET_DYN && !interpreter && !(gemx_st & GEMX_ST_LOW)) {
+ 		elf_brk = ELF_ET_DYN_BASE;
+ 		/* This counts as moving the brk, so let brk(2) know. */
+ 		brk_moved = true;
+--- a/arch/x86/kernel/sys_x86_64.c
++++ b/arch/x86/kernel/sys_x86_64.c
+@@ -99,6 +99,12 @@
+ static void find_start_end(unsigned long addr, unsigned long flags,
+ 		unsigned long *begin, unsigned long *end)
+ {
++	if (current->mm && mm_flags_test(MMF_GEMX_ST, current->mm)) {
++		/* Gem-X: an ST-mode process's mappings stay below its stack, below 2 GB */
++		*begin = GEMX_ST_MMAP;
++		*end = GEMX_ST_MMAP_END;
++		return;
++	}
+ 	if (!in_32bit_syscall() && (flags & MAP_32BIT)) {
+ 		/* This is usually used needed to map code in small
+ 		   model, so it needs to be in the first 31bit. Limit
+@@ -191,6 +197,9 @@
+ 	/* for MAP_32BIT mappings we force the legacy mmap base */
+ 	if (!in_32bit_syscall() && (flags & MAP_32BIT))
+ 		goto bottomup;
++	/* Gem-X: so for an ST-mode process's (find_start_end gives its window) */
++	if (mm_flags_test(MMF_GEMX_ST, mm))
++		goto bottomup;
+ 
+ 	/* requesting a specific address */
+ 	if (addr) {

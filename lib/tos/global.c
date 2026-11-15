@@ -1,31 +1,270 @@
-/* global.c - global memory: Mxalloc's global blocks, at the same address in every process of the
- * session (X3; the plan's D17 model, section 5)
+/* global.c - global memory and the ST note (X3; the plan's D17 model, section 5; GemBSD's
+ * sys/tos/tos_mem.c global half and tos_st.c, in user space)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * One memfd per session, handed out by sessiond, mapped by libtos at TOS_GLOBAL in every GEM
- * process (MAP_FIXED_NOREPLACE), its blocks from an allocator whose table lives in the region
- * itself.  Until the session's memfd is there (X3c, then sessiond in X5) a process has no global
- * memory: Mxalloc's global mode gives no block, as GemBSD did for a process outside the session.
+ * Global memory, MiNT's: one shared region at TOS_GLOBAL, the same address in every process of
+ * the session, so a pointer into it means the same in every one of them.  Mxalloc with the global
+ * flag (FreeMiNT's 0x28) gives a block of it, as plain Malloc does for an ST-mode program whose
+ * note asks.  The region is the session's memfd, handed out by sessiond (GEMX_GLOBAL_FD, X5);
+ * until sessiond runs, the person's own /dev/shm/.gemx-global-UID (theirs, 0600: no one reads
+ * another's global memory).  libtos maps it when it loads (MAP_FIXED_NOREPLACE): an ST-mode
+ * program's stack and mappings end under it (patches/linux/gemx-st-mode.patch), a native
+ * program's are far above.
+ *
+ * The blocks: a table at the region's start (its first 64 KB), under a process-shared, robust
+ * mutex (a process that dies holding it doesn't stop the others), first fit over the rest.  A
+ * block is its taker's: Mfree gives it back, and so does the taker's exit (atexit), or, for one
+ * that died, the next taker's look at the table (its pid gone).  A freed block's pages are
+ * removed from the memfd (MADV_REMOVE): whoever has them mapped reads zero there again.
+ *
+ * The ST note ("Gem-X", type 1: 1 below 2 GB, 2 plain Malloc global as well) is read from the
+ * program's own headers, as the kernel read it at exec.
  */
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <link.h>
+#include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/file.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
 #include "tos.h"
+
+#define G_MAGIC		0x474c4f42u		/* "GLOB" */
+#define G_HEADER	0x10000UL		/* the table's 64 KB */
+#define G_NBLOCKS	1024
+
+struct g_block {
+	uint64_t addr, size;
+	int32_t owner;
+	int32_t pad;
+};
+
+struct g_header {
+	uint32_t magic, version;
+	pthread_mutex_t lock;
+	uint32_t n;				/* blocks in use, sorted by address */
+	struct g_block b[G_NBLOCKS];
+};
+
+_Static_assert(sizeof(struct g_header) <= G_HEADER, "the table fits its 64 KB");
+
+#define G	((struct g_header *)TOS_GLOBAL)
+
+static size_t page_round(size_t n)
+{
+	return (n + 4095) & ~(size_t)4095;
+}
+
+static void g_lock(void)
+{
+	if (pthread_mutex_lock(&G->lock) == EOWNERDEAD)	/* its holder died: the table is whole
+							 * (each change is one move) */
+		pthread_mutex_consistent(&G->lock);
+}
+
+static void g_unlock(void)
+{
+	pthread_mutex_unlock(&G->lock);
+}
+
+static void g_drop(unsigned i)
+{
+	madvise((void *)G->b[i].addr, G->b[i].size, MADV_REMOVE);
+	memmove(&G->b[i], &G->b[i + 1], (G->n - i - 1) * sizeof(G->b[0]));
+	G->n--;
+}
+
+/* blocks whose taker has ended (kill(pid, 0): no such process) */
+static void g_reclaim(void)
+{
+	for (unsigned i = 0; i < G->n;)
+		if (kill(G->b[i].owner, 0) && errno == ESRCH)
+			g_drop(i);
+		else
+			i++;
+}
 
 long tos_global_alloc(long n)
 {
+	uint64_t at = TOS_GLOBAL + G_HEADER, size;
+	unsigned i;
+
+	if (!TP->tp_global)
+		return 0;
 	if (n == -1)
-		return TP->tp_global ? (long)TOS_GLOBAL_SIZE : 0;
-	return 0;
+		return (long)(TOS_GLOBAL_SIZE - G_HEADER);
+	if (n <= 0 || (unsigned long)n > TOS_GLOBAL_SIZE - G_HEADER)
+		return 0;
+	size = page_round((size_t)n);
+	g_lock();
+	g_reclaim();
+	for (i = 0; i < G->n; i++) {		/* the first gap that holds it */
+		if (G->b[i].addr - at >= size)
+			break;
+		at = G->b[i].addr + G->b[i].size;
+	}
+	if (G->n == G_NBLOCKS || at + size > TOS_GLOBAL + TOS_GLOBAL_SIZE) {
+		g_unlock();
+		return 0;
+	}
+	memmove(&G->b[i + 1], &G->b[i], (G->n - i) * sizeof(G->b[0]));
+	G->b[i].addr = at;
+	G->b[i].size = size;
+	G->b[i].owner = getpid();
+	G->n++;
+	g_unlock();
+	return (long)at;
 }
 
 long tos_global_free(uintptr_t addr)
 {
-	(void)addr;
-	return EIMBA;
+	long r = EIMBA;
+
+	if (!TP->tp_global)
+		return EIMBA;
+	g_lock();
+	for (unsigned i = 0; i < G->n; i++)
+		if (G->b[i].addr == addr && G->b[i].owner == getpid()) {
+			g_drop(i);
+			r = 0;
+			break;
+		}
+	g_unlock();
+	return r;
 }
 
+/* a global block shrinks in place; it cannot grow past what it has */
 long tos_global_shrink(uintptr_t addr, long size)
 {
-	(void)addr;
+	long r = EIMBA;
+
+	if (!TP->tp_global)
+		return EIMBA;
+	g_lock();
+	for (unsigned i = 0; i < G->n; i++)
+		if (G->b[i].addr == addr && G->b[i].owner == getpid()) {
+			r = (uint64_t)size > G->b[i].size ? EGSBF : 0;
+			break;
+		}
+	g_unlock();
+	return r;
+}
+
+/* at exit: the process's blocks given back */
+static void g_exit(void)
+{
+	if (!TP->tp_global)
+		return;
+	g_lock();
+	for (unsigned i = 0; i < G->n;)
+		if (G->b[i].owner == getpid())
+			g_drop(i);
+		else
+			i++;
+	g_unlock();
+}
+
+/* the session's region: sessiond's descriptor, else the person's own file; -1 if none */
+static int g_open(void)
+{
+	const char *e = getenv("GEMX_GLOBAL_FD");
+	char path[64];
+	struct stat st;
+	int fd;
+
+	if (e && *e)
+		return fcntl(atoi(e), F_DUPFD_CLOEXEC, 3);
+	snprintf(path, sizeof(path), "/dev/shm/.gemx-global-%u", (unsigned)getuid());
+	fd = open(path, O_RDWR | O_CREAT | O_NOFOLLOW | O_CLOEXEC, 0600);
+	if (fd < 0)
+		return -1;
+	if (fstat(fd, &st) || !S_ISREG(st.st_mode) || st.st_uid != getuid() || (st.st_mode & 077)) {
+		close(fd);			/* not the person's own: not used */
+		return -1;
+	}
+	return fd;
+}
+
+static void g_map(void)
+{
+	struct stat st;
+	void *p;
+	int fd = g_open();
+
+	if (fd < 0)
+		return;
+	if (fstat(fd, &st) || (st.st_size < (off_t)TOS_GLOBAL_SIZE && ftruncate(fd, (off_t)TOS_GLOBAL_SIZE))) {
+		close(fd);
+		return;
+	}
+	p = mmap((void *)TOS_GLOBAL, TOS_GLOBAL_SIZE, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_FIXED_NOREPLACE, fd, 0);
+	if (p != (void *)TOS_GLOBAL) {		/* the range is taken in this process: no global memory */
+		if (p != MAP_FAILED)
+			munmap(p, TOS_GLOBAL_SIZE);
+		close(fd);
+		return;
+	}
+	flock(fd, LOCK_EX);			/* the first process makes the table */
+	if (G->magic != G_MAGIC) {
+		pthread_mutexattr_t a;
+
+		memset(G, 0, sizeof(*G));
+		pthread_mutexattr_init(&a);
+		pthread_mutexattr_setpshared(&a, PTHREAD_PROCESS_SHARED);
+		pthread_mutexattr_setrobust(&a, PTHREAD_MUTEX_ROBUST);
+		pthread_mutex_init(&G->lock, &a);
+		pthread_mutexattr_destroy(&a);
+		G->version = 1;
+		G->magic = G_MAGIC;
+	}
+	flock(fd, LOCK_UN);
+	close(fd);
+	TP->tp_global = true;
+	atexit(g_exit);
+}
+
+/* ---- the ST note ----------------------------------------------------------------------------------- */
+
+static int st_note(struct dl_phdr_info *info, size_t size, void *arg)
+{
+	uint32_t *flags = arg;
+
 	(void)size;
-	return EIMBA;
+	for (int i = 0; i < info->dlpi_phnum; i++) {
+		const ElfW(Phdr) *ph = &info->dlpi_phdr[i];
+		const char *p = (const char *)(info->dlpi_addr + ph->p_vaddr), *end = p + ph->p_filesz;
+
+		if (ph->p_type != PT_NOTE)
+			continue;
+		while (p + sizeof(ElfW(Nhdr)) <= end) {
+			const ElfW(Nhdr) *n = (const ElfW(Nhdr) *)p;
+			const char *name = p + sizeof(*n), *desc = name + ((n->n_namesz + 3) & ~3u);
+
+			if (desc + ((n->n_descsz + 3) & ~3u) > end)
+				break;
+			if (n->n_type == 1 && n->n_namesz == 6 && !memcmp(name, "Gem-X", 6) && n->n_descsz >= 4) {
+				memcpy(flags, desc, 4);
+				return 1;
+			}
+			p = desc + ((n->n_descsz + 3) & ~3u);
+		}
+	}
+	return 1;			/* the first object is the program: enough */
+}
+
+__attribute__((constructor(102)))
+static void tos_global_init(void)
+{
+	uint32_t flags = 0;
+
+	dl_iterate_phdr(st_note, &flags);
+	TP->tp_stflags = flags & (TOS_ST_LOW | TOS_ST_GLOBAL);
+	g_map();
 }
