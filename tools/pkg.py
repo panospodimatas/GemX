@@ -108,6 +108,66 @@ RECIPES = {
         'install': ['-j1', 'install-libs']},
     'dosfstools': {'style': 'autoconf', 'configure': ['--enable-compat-symlinks', '--without-udev',
                                                       '--sbindir=/usr/bin']},
+    # ---- X4: the libraries (cports' options; no X11, Wayland, ICU, graphite2, introspection, docs) ----
+    'libpng': {'style': 'autoconf', 'configure': ['--disable-static'], 'deps': ['zlib-ng']},
+    'expat': {'style': 'autoconf', 'configure': ['--without-examples', '--without-tests', '--without-docbook',
+                                                 '--disable-static']},
+    'libffi': {'style': 'autoconf', 'configure': ['--includedir=/usr/include', '--disable-multi-os-directory',
+                                                  '--with-pic', '--disable-exec-static-tramp', '--disable-static']},
+    'pcre2': {'style': 'autoconf', 'configure': [
+        '--with-pic', '--enable-pcre2-16', '--enable-pcre2-32', '--enable-pcre2test-libedit',
+        '--enable-pcre2grep-libz', '--enable-pcre2grep-libbz2', '--enable-newline-is-anycrlf', '--enable-jit',
+        '--disable-static', '--disable-symvers'], 'deps': ['zlib-ng', 'bzip2', 'libedit']},
+    'brotli': {'style': 'cmake', 'cmake': ['-DBROTLI_DISABLE_TESTS=ON']},
+    'pixman': {'style': 'meson', 'meson': ['-Dgnu-inline-asm=enabled', '-Dlibpng=enabled', '-Dgtk=disabled',
+                                           '-Dopenmp=disabled', '-Dtests=disabled', '-Ddemos=disabled'],
+               'deps': ['libpng']},
+    # (without HarfBuzz: cports' two-stage bootstrap avoided; HarfBuzz uses FreeType)
+    'freetype': {'style': 'meson', 'meson': ['-Dbrotli=enabled', '-Dbzip2=enabled', '-Dharfbuzz=disabled',
+                                             '-Dmmap=enabled', '-Dpng=enabled', '-Dtests=disabled', '-Dzlib=enabled'],
+                 'deps': ['brotli', 'bzip2', 'libpng', 'zlib-ng']},
+    'fribidi': {'style': 'meson', 'meson': ['-Ddocs=false', '-Dtests=false'], 'deps': []},
+    # GLib's run-time checks answered for musl on x86-64 (its meson.build's cross properties)
+    'glib': {'style': 'meson', 'meson': ['-Ddocumentation=false', '-Dintrospection=disabled', '-Dman-pages=disabled',
+                                         '-Dselinux=disabled', '-Dsysprof=disabled', '-Dlibmount=disabled',
+                                         '-Dtests=false', '-Dnls=disabled', '-Dlibelf=disabled'],
+             'cross_props': {'have_c99_vsnprintf': 'true', 'have_c99_snprintf': 'true',
+                             'have_unix98_printf': 'true', 'growing_stack': 'false',
+                             'have_strlcpy': 'true'},
+             'deps': ['libffi', 'pcre2', 'zlib-ng']},
+    'harfbuzz': {'style': 'meson', 'meson': ['-Db_ndebug=true', '-Dcpp_std=c++17', '-Dcairo=disabled', '-Ddocs=disabled',
+                                             '-Dfreetype=enabled', '-Dglib=enabled', '-Dgobject=disabled',
+                                             '-Dgraphite2=disabled', '-Dicu=disabled', '-Dintrospection=disabled',
+                                             '-Dtests=disabled', '-Dutilities=disabled'],
+                 'deps': ['freetype', 'glib']},
+    # the fonts in /System/Fonts (D26); its cache on Data; gperf on the host (tools/hostw.py gperf)
+    'fontconfig': {'style': 'autoconf', 'configure': [
+        '--disable-static', '--disable-docs', '--disable-cache-build', '--with-cache-dir=/var/cache/fontconfig',
+        '--with-default-fonts=/System/Fonts', '--with-add-fonts=no', '--sysconfdir=/etc', 'ac_cv_prog_GPERF=gperf',
+        # its run-time checks, answered for musl
+        'ac_cv_va_copy=C99', 'fc_cv_c99_vsnprintf=yes'],
+        'deps': ['freetype', 'expat']},
+    'cairo': {'style': 'meson', 'meson': ['-Dtee=enabled', '-Dspectre=disabled', '-Dtests=disabled',
+                                          '-Ddefault_library=shared', '-Dxlib=disabled', '-Dxcb=disabled',
+                                          '-Dfreetype=enabled', '-Dfontconfig=enabled', '-Dpng=enabled',
+                                          '-Dzlib=enabled', '-Dglib=enabled', '-Dlzo=disabled', '-Dgtk_doc=false'],
+              'deps': ['pixman', 'freetype', 'fontconfig', 'libpng', 'glib']},
+    # Mozilla's certificate bundle (curl.se's): curl's path, and OpenSSL's default file linked to it
+    'ca-certificates': {'style': 'custom'},
+    'nghttp2': {'style': 'autoconf', 'configure': ['--enable-lib-only', '--disable-static']},
+    # cports' options without c-ares (the threaded resolver), libpsl, libidn2, libssh2, HTTP/3, zstd
+    'curl': {'style': 'autoconf', 'configure': [
+        '--enable-ipv6', '--enable-threaded-resolver', '--enable-websockets', '--disable-ldap', '--disable-static',
+        '--with-ca-bundle=/etc/ssl/certs/ca-certificates.crt', '--with-openssl', '--with-zlib', '--with-brotli',
+        '--with-nghttp2', '--without-libpsl', '--without-libidn2', '--without-libssh2', '--without-zstd',
+        'ac_cv_sizeof_off_t=8'], 'deps': ['openssl', 'zlib-ng', 'brotli', 'nghttp2']},
+    # cports' options; no audio or video servers yet: dummy and offscreen (GEM's backend: X5, KMS: X7)
+    'sdl3': {'style': 'cmake', 'cmake': [
+        '-DCMAKE_BUILD_TYPE=Release', '-DSDL_ALSA=OFF', '-DSDL_PULSEAUDIO=OFF', '-DSDL_PIPEWIRE=OFF', '-DSDL_JACK=OFF',
+        '-DSDL_SNDIO=OFF', '-DSDL_X11=OFF', '-DSDL_WAYLAND=OFF', '-DSDL_KMSDRM=OFF', '-DSDL_OPENGL=OFF',
+        '-DSDL_OPENGLES=OFF', '-DSDL_VULKAN=OFF', '-DSDL_DBUS=OFF', '-DSDL_IBUS=OFF', '-DSDL_LIBUDEV=OFF',
+        '-DSDL_HIDAPI_LIBUSB=OFF', '-DSDL_LIBURING=OFF', '-DSDL_RPATH=OFF', '-DSDL_TESTS=OFF',
+        '-DSDL_TEST_LIBRARY=OFF', '-DSDL_STATIC=OFF', '-DSDL_UNIX_CONSOLE_BUILD=ON']},
     # the system's OpenSSL 3 (D9 of GemBSD carried over); the host tools pin its source
     'openssl': {'style': 'custom', 'pin': ('host', 'openssl-3.6.5'), 'deps': ['zlib-ng']},
 }
@@ -178,7 +238,12 @@ def libedit_post(src, obj, dest, env):
 
 
 HOOKS = {'ncurses_post': ncurses_post, 'libedit_post': libedit_post}
-CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a)}   # defined further down
+def build_ca(src, obj, dest, env, runner):
+    put(dest, 'etc/ssl/certs/ca-certificates.crt', open(pin('ca-certificates'), 'rb').read())
+    link(dest, 'etc/ssl/cert.pem', 'certs/ca-certificates.crt')
+
+
+CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-certificates': build_ca}
 
 
 def die(msg):
@@ -195,20 +260,24 @@ def pin(name):
     die('no pin for %s (pins.txt, folder %s)' % (name, want[0]))
 
 
-MESON = os.path.join('D:\\claudelocal', 'tools-venv', 'mesa', 'Scripts', 'meson.exe')
+# meson through tools/mesonw.py (one fix for Python 3.13+ on Windows), with the venv's Python
+MESON = [os.path.join('D:\\claudelocal', 'tools-venv', 'mesa', 'Scripts', 'python.exe'),
+         os.path.join(HERE, 'mesonw.py')]
 
 
-def meson_cross(env, path):
-    """A meson cross file for x86_64-linux-musl from the same compilers and flags."""
+def meson_cross(env, path, props=None):
+    """A meson cross file for x86_64-linux-musl from the same compilers and flags; props: a recipe's
+    answers to run-time checks (GLib's), as [properties]."""
     q = lambda words: '[' + ', '.join("'%s'" % w for w in words) + ']'
     cc, cxx = env['CC'].split(), env['CXX'].split()
     text = ('[binaries]\nc = %s\ncpp = %s\nar = \'llvm-ar\'\nstrip = \'llvm-strip\'\nnm = \'llvm-nm\'\n'
             'pkg-config = \'%s\'\n\n[properties]\nneeds_exe_wrapper = true\n'
-            'pkg_config_libdir = %s\nsys_root = \'%s\'\n\n'
+            'pkg_config_libdir = %s\nsys_root = \'%s\'\n%s\n'
             '[built-in options]\nc_args = %s\ncpp_args = %s\nc_link_args = %s\ncpp_link_args = %s\n\n'
             '[host_machine]\nsystem = \'linux\'\ncpu_family = \'x86_64\'\ncpu = \'x86_64\'\nendian = \'little\'\n'
             % (q(cc), q(cxx), env['PKG_CONFIG'], q(env['PKG_CONFIG_LIBDIR'].split(';')),
-               env['PKG_CONFIG_SYSROOT_DIR'], q(env['CFLAGS'].split()), q(env['CXXFLAGS'].split()),
+               env['PKG_CONFIG_SYSROOT_DIR'], ''.join('%s = %s\n' % kv for kv in (props or {}).items()),
+               q(env['CFLAGS'].split()), q(env['CXXFLAGS'].split()),
                q(env['LDFLAGS'].split()), q(env['LDFLAGS'].split())))
     open(path, 'w', newline='\n').write(text)
     return path
@@ -313,8 +382,13 @@ def unpack(name):
     tmp = top + '.unpack'
     if os.path.isdir(tmp):
         hostw.rmtree(tmp)
-    with tarfile.open(tarball) as t:
-        t.extractall(tmp, filter='tar')
+    if tarball.endswith('.zip'):                # (SDL3's release is a zip in cports)
+        import zipfile
+        with zipfile.ZipFile(tarball) as z:
+            z.extractall(tmp)
+    else:
+        with tarfile.open(tarball) as t:
+            t.extractall(tmp, filter='tar')
     inner = os.listdir(tmp)
     os.rename(os.path.join(tmp, inner[0]) if len(inner) == 1 else tmp, top)
     if os.path.isdir(tmp):
@@ -399,7 +473,7 @@ def build(name, done=None):
     for d in r.get('deps', []):
         if not built(d):
             build(d, done)
-    src = unpack(name) if r['style'] != 'cports-files' else None
+    src = unpack(name) if r['style'] != 'cports-files' and name != 'ca-certificates' else None
     obj = os.path.join(OBJ, name)
     dest = os.path.join(DEST, name)
     for p in (obj, dest):
@@ -441,15 +515,15 @@ def build(name, done=None):
     elif style == 'custom':
         CUSTOM[name](src, obj, dest, env, lambda cmd, cwd, e=env: run(cmd, cwd, e, log))
     elif style == 'meson':
-        cross = meson_cross(env, os.path.join(obj, 'cross.ini'))
+        cross = meson_cross(env, os.path.join(obj, 'cross.ini'), r.get('cross_props'))
         build_dir = os.path.join(obj, 'build')
-        run([MESON, 'setup', fw(build_dir), fw(src), '--cross-file', fw(cross), '--prefix=/usr', '--libdir=lib',
+        run(MESON + ['setup', fw(build_dir), fw(src), '--cross-file', fw(cross), '--prefix=/usr', '--libdir=lib',
              '--sysconfdir=/etc', '--localstatedir=/var', '--buildtype=release', '--wrap-mode=nodownload']
             + r.get('meson', []), obj, env, log)
-        run([MESON, 'compile', '-C', fw(build_dir)], obj, env, log)
+        run(MESON + ['compile', '-C', fw(build_dir)], obj, env, log)
         e = dict(env)
         e['DESTDIR'] = fw(dest)
-        run([MESON, 'install', '-C', fw(build_dir), '--no-rebuild'], obj, e, log)
+        run(MESON + ['install', '-C', fw(build_dir), '--no-rebuild'], obj, e, log)
     else:
         die('unknown style ' + style)
     if r.get('hook'):

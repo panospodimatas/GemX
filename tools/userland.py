@@ -109,6 +109,13 @@ def add_package(st, name):
             continue                        # the unversioned development link
         if target.startswith('/'):
             target = '/' + (slot_path(target.lstrip('/')) or target.lstrip('/'))
+        else:
+            # a relative link whose folder moved (etc -> System/Settings is a level deeper): its
+            # target found in the package's own tree, mapped, and reached again from the new place
+            pkg_target = posixpath.normpath(posixpath.join(posixpath.dirname(path.lstrip('/')), target))
+            mapped = slot_path(pkg_target)
+            if mapped:
+                target = posixpath.relpath(mapped, posixpath.dirname(rel))
         st.put_link(rel, target, name)
 
 
@@ -156,6 +163,14 @@ def add_gemx_tos(st):
     out = gemx.libtos()
     st.put_file(os.path.join(out, 'libtos.so.0'), 'System/GEM/lib/libtos.so.0', 'gemx-tos')
     st.put_file(gemx.netcon(), 'System/GEM/bin/NetCon', 'gemx-tos')
+
+
+def add_gemx_fonts(st):
+    """fonts/ (each family a folder, its OFL beside it) as /System/Fonts/FAMILY (D26)."""
+    top = os.path.join(REPO, 'fonts')
+    for fam in sorted(os.listdir(top)):
+        for f in sorted(os.listdir(os.path.join(top, fam))):
+            st.put_file(os.path.join(top, fam, f), 'System/Fonts/%s/%s' % (fam.capitalize(), f), 'gemx-fonts')
 
 
 def add_gemx_init(st):
@@ -233,6 +248,8 @@ def assemble(stage):
             add_musl(st)
         elif name == 'gemx-tos':
             add_gemx_tos(st)
+        elif name == 'gemx-fonts':
+            add_gemx_fonts(st)
         elif name not in ('gemx-init', 'llvm-runtime'):
             add_package(st, name)
     if any(n == 'gemx-init' for n, _ in names):

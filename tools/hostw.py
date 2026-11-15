@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-#   py -I tools\hostw.py [make|busybox|bison|winhost|wrap|perl|python3|libelf|openssl|mke2fs|all]
+#   py -I tools\hostw.py [make|busybox|bison|winhost|wrap|perl|python3|libelf|openssl|mke2fs|gperf|all]
 #   py -I tools\hostw.py diff-e2fs      write patches\e2fsprogs-win\windows-host.patch
 #
 # Everything lands in D:\claudelocal\gemx\host\bin, which tools/kernel.py puts first on PATH:
@@ -39,6 +39,35 @@ def rmtree(path):
         os.chmod(p, stat.S_IWRITE)
         func(p)
     shutil.rmtree(path, onexc=fix)
+
+
+def build_gperf():
+    """GNU gperf 3.3 for the host (fontconfig's object names; from GemBSD's tools/hosttools.py): its
+    sources compiled directly with tools/winhost/gperf/config.h, gnulib's fread_file replaced by
+    tools/winhost/gperf/readfile.c, mingw-w64's getopt_long; host\\bin\\gperf.exe."""
+    tgz = [fetch.path_of(f, u) for f, u, a, h in fetch.pins() if f == 'pkg/gperf'][0]
+    top = os.path.join(SRC, 'gperf-3.3')
+    if not os.path.isdir(top):
+        os.makedirs(SRC, exist_ok=True)
+        with tarfile.open(tgz) as t:
+            t.extractall(SRC, filter='data')
+    own = os.path.join(WINHOST, 'gperf')
+    obj = os.path.join(HOST, 'obj', 'gperf')
+    os.makedirs(obj, exist_ok=True)
+    srcs = [os.path.join(top, 'src', f + '.cc') for f in ('arraylist bool-array hash-table input keyword-list keyword '
+                                                          'main options output positions search version').split()]
+    srcs += [os.path.join(top, 'lib', f) for f in ('hash.cc', 'gl_map.c', 'gl_hash_map.c', 'xsize.c')]
+    srcs += [os.path.join(own, 'readfile.c')]
+    cxx = os.path.join(LLVM_MINGW, 'clang++.exe')
+    objs = []
+    for s in srcs:
+        o = os.path.join(obj, os.path.splitext(os.path.basename(s))[0] + '.o')
+        run([CC if s.endswith('.c') else cxx, '-O2', '-w', '-I' + own, '-I' + os.path.join(top, 'lib'),
+             '-I' + os.path.join(top, 'src'), '-include', os.path.join(own, 'config.h'), '-c', s, '-o', o])
+        objs.append(o)
+    exe = os.path.join(BIN, 'gperf.exe')
+    run([cxx, '-static', '-o', exe] + objs + [os.path.join(LIB, 'binmode.o')])
+    print('hostw: gperf.exe')
 
 
 def run(cmd, **kw):
@@ -414,5 +443,7 @@ if __name__ == '__main__':
         build_make()
     if what in ('busybox', 'all'):
         install_busybox()
+    if what in ('gperf', 'all'):
+        build_gperf()
     if what in ('bison', 'all'):
         install_bison()
