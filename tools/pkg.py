@@ -161,8 +161,9 @@ RECIPES = {
         '--with-ca-bundle=/etc/ssl/certs/ca-certificates.crt', '--with-openssl', '--with-zlib', '--with-brotli',
         '--with-nghttp2', '--without-libpsl', '--without-libidn2', '--without-libssh2', '--without-zstd',
         'ac_cv_sizeof_off_t=8'], 'deps': ['openssl', 'zlib-ng', 'brotli', 'nghttp2']},
-    # cports' options; no audio or video servers yet: dummy and offscreen (GEM's backend: X5, KMS: X7)
-    'sdl3': {'style': 'cmake', 'cmake': [
+    # cports' options; no audio or video servers yet: GEM's video driver (X5h, the pre step), dummy and
+    # offscreen (KMS: X7); audio on ALSA later in X5
+    'sdl3': {'style': 'cmake', 'pre': 'sdl3_gem', 'deps': ['cairo', 'freetype', 'fribidi', 'libdrm'], 'cmake': [
         '-DCMAKE_BUILD_TYPE=Release', '-DSDL_ALSA=OFF', '-DSDL_PULSEAUDIO=OFF', '-DSDL_PIPEWIRE=OFF', '-DSDL_JACK=OFF',
         '-DSDL_SNDIO=OFF', '-DSDL_X11=OFF', '-DSDL_WAYLAND=OFF', '-DSDL_KMSDRM=OFF', '-DSDL_OPENGL=OFF',
         '-DSDL_OPENGLES=OFF', '-DSDL_VULKAN=OFF', '-DSDL_DBUS=OFF', '-DSDL_IBUS=OFF', '-DSDL_LIBUDEV=OFF',
@@ -243,6 +244,27 @@ def libedit_post(src, obj, dest, env):
 
 
 HOOKS = {'ncurses_post': ncurses_post, 'libedit_post': libedit_post}
+
+
+def sdl3_gem(src, env):
+    """X5h: SDL's GEM video driver (gem/sdl3/SDL_gemvideo.c, OpenTOS's and GemBSD's) as SDL's private one
+    (SDL_VIDEO_DRIVER_PRIVATE, PRIVATE_bootstrap, the first SDL tries): put beside the dummy driver,
+    whose folder SDL's CMake takes whole; libSDL3 then needs libaes, libvdi and libtos (tools/gemx.py's,
+    built first)."""
+    import gemx
+    gout = os.path.join(gemx.OUT, 'gem')
+    if not os.path.exists(os.path.join(gout, 'libaes.so')):
+        gemx.gem()
+    shutil.copyfile(os.path.join(REPO, 'gem', 'sdl3', 'SDL_gemvideo.c'),
+                    os.path.join(src, 'src', 'video', 'dummy', 'SDL_gemvideo.c'))
+    fw = lambda p: p.replace('\\', '/')
+    inc = ['-I' + fw(os.path.join(REPO, *d.split('/'))) for d in ('gem/lib/aes', 'gem/lib/vdi', 'gem/lib/sys',
+                                                                   'lib/tos/include')]
+    libs = ['-L' + fw(gout), '-L' + fw(os.path.join(gemx.OUT, 'tos')), '-laes', '-lvdi', '-ltos']
+    return {'cflags': inc, 'ldflags': libs, 'cmake': ['-DSDL_VIDEO_DRIVER_PRIVATE=ON']}
+
+
+PRE = {'sdl3_gem': sdl3_gem}
 def build_ca(src, obj, dest, env, runner):
     put(dest, 'etc/ssl/certs/ca-certificates.crt', open(pin('ca-certificates'), 'rb').read())
     link(dest, 'etc/ssl/cert.pem', 'certs/ca-certificates.crt')
@@ -509,10 +531,13 @@ def build(name, done=None):
             obj, env, log)
     elif style == 'cmake':
         rt = '-resource-dir=%s --rtlib=compiler-rt --unwindlib=libunwind -Qunused-arguments' % fw(sysroot.RESOURCE)
+        pre = PRE[r['pre']](src, env) if r.get('pre') else {}     # sources put in, flags added (sdl3_gem)
+        cf = ' '.join([env['CFLAGS'], rt] + pre.get('cflags', []))
+        lf = ' '.join([env['LDFLAGS']] + pre.get('ldflags', []))
         extra = ['-DCMAKE_INSTALL_PREFIX=/usr', '-DCMAKE_TRY_COMPILE_TARGET_TYPE=EXECUTABLE',
-                 '-DCMAKE_C_FLAGS=%s %s' % (env['CFLAGS'], rt), '-DCMAKE_CXX_FLAGS=%s %s' % (env['CXXFLAGS'], rt),
-                 '-DCMAKE_EXE_LINKER_FLAGS=' + env['LDFLAGS'], '-DCMAKE_SHARED_LINKER_FLAGS=' + env['LDFLAGS'],
-                 '-DCMAKE_INSTALL_LIBDIR=lib'] + r.get('cmake', [])
+                 '-DCMAKE_C_FLAGS=' + cf, '-DCMAKE_CXX_FLAGS=%s %s' % (env['CXXFLAGS'], rt),
+                 '-DCMAKE_EXE_LINKER_FLAGS=' + env['LDFLAGS'], '-DCMAKE_SHARED_LINKER_FLAGS=' + lf,
+                 '-DCMAKE_INSTALL_LIBDIR=lib'] + r.get('cmake', []) + pre.get('cmake', [])
         sysroot.cmake_cross(src, obj, extra, destdir=dest)
     elif style == 'cports-files':
         for f, rel in r['files'].items():
