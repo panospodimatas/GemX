@@ -49,7 +49,7 @@
  *
  * C9b5d: the menu bar is the Desktop's (desk/desk_rsc.c), its preferences
  * and View's choices kept as the Desktop keeps them, in the #E line of
- * ~/.config/gembsd/DESKTOP.INF -- the ST's own name for the file (the user's); Settings' Desktop page is its Set preferences.  File > Shut
+ * ~/.config/gemx/DESKTOP.INF -- the ST's own name for the file (the user's); Settings' Desktop page is its Set preferences.  File > Shut
  * down ends GEM and restarts the Pi (shel_write's complete shutdown).
  *
  * /H:folder is the user's folder (else HOME, else /); /T keeps

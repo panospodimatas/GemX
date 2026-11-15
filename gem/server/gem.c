@@ -1163,7 +1163,7 @@ const char *gem_lang_inf(void)
 {
     static char path[512];
     const char *home = getenv("HOME");
-    snprintf(path, sizeof(path), "%s/.config/gembsd/LANG.INF", home && *home ? home : "");
+    snprintf(path, sizeof(path), "%s/.config/gemx/LANG.INF", home && *home ? home : "");
     return path;
 }
 
@@ -1233,7 +1233,7 @@ int main(int argc, char **argv)
     gs->dclick = (int16_t)theme_input_choice("dclick", 3);    /* N7j: the person's (INPUT.INF) */
     if (gs->dclick < 0 || gs->dclick > 4)
         gs->dclick = 3;
-    /* the appearance theme (D73): THEMES\current, ~/.config/gembsd/THEME.INF and
+    /* the appearance theme (D73): THEMES\current, ~/.config/gemx/THEME.INF and
      * OT_THEME, as theme_get reads them; or /THEME:'s */
     static struct theme chosen;
     if (theme_name)

@@ -103,6 +103,7 @@ def main(argv):
     stmode = gemx.program([os.path.join(REPO, 'tests', 'tos', 'stmode.c')], os.path.join(OUT, 'stmode'), ['-ltos'], st=3)
     reader = gemx.program([os.path.join(REPO, 'tests', 'tos', 'globalread.c')], os.path.join(OUT, 'globalread'),
                           ['-ltos', '-lm', '-lz'])
+    linger = gemx.program([os.path.join(REPO, 'tests', 'tos', 'linger.c')], os.path.join(OUT, 'linger'), ['-ltos'])
     disk = os.path.join(base0.OUT, 'run.img')
     shutil.copyfile(src, disk)
     shutil.copy(os.path.join(base0.QEMU_DIR, 'share', 'edk2-i386-vars.fd'), os.path.join(base0.OUT, 'efivars.fd'))
@@ -115,7 +116,7 @@ def main(argv):
         check('SSH', base0.ssh_ready())
         base0.ssh('mkdir -p ~/tos')
         check('the test programs copied to ~/tos', put(calls, 'tos/calls') and put(child, 'tos/child') and
-              put(stmode, 'tos/stmode') and put(reader, 'tos/globalread'))
+              put(stmode, 'tos/stmode') and put(reader, 'tos/globalread') and put(linger, 'tos/linger'))
         r, o = base0.ssh('cd /tmp && GEMX=TOS0 ~/tos/calls boot; echo "exit $?"', timeout=180)
         lines = o.split('\n')
         failed = [l for l in lines if 'FAIL' in l]
@@ -133,6 +134,9 @@ def main(argv):
                 print('  ' + l)
         check('ST mode: below 2 GB, global memory shared', 'exit 42' in lines and not any('FAIL' in l for l in lines),
               next((l for l in lines if re.match(r'stmode: \d+ passed', l)), ''))
+        # X5: a block asked to linger outlives its taker (a message's data from a sender that ended)
+        r, o = base0.ssh('a=$(~/tos/linger write) && ~/tos/linger read $a; echo "exit $?"', timeout=60)
+        check('global memory: a lingering block outlives its taker, another is given back', o.endswith('exit 0'), o)
         netcon_checks()
         r, o = base0.ssh('cd /tmp && GEMX=TOS0 ~/tos/calls boot shutdown', timeout=60)
         ended = m.ended(60)

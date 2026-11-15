@@ -5,7 +5,7 @@
  *   /System/GEM/libexec/openurl URL ...
  *
  * Opens the URLs in the web browser the person chose in the Desktop's Settings (its Desktop page, D20):
- * ~/.config/gembsd/WEB.INF's "browser = netsurfwpe" (NetsurfWPE, WPE WebKit) or "browser = netsurf" (NetSurf,
+ * ~/.config/gemx/WEB.INF's "browser = netsurfwpe" (NetsurfWPE, WPE WebKit) or "browser = netsurf" (NetSurf,
  * its own engine); with no choice, NetsurfWPE where it is installed, else NetSurf.  The browser replaces this
  * program (exec), as a GEM client of the session it was started from.  GTK's programs reach it through GIO
  * (/usr/share/applications: gembsd-web.desktop, the default for http, https and HTML in mimeapps.list),
@@ -32,7 +32,7 @@ static int chosen(void)
 
     if (!home)
         return -1;
-    snprintf(path, sizeof(path), "%s/.config/gembsd/WEB.INF", home);
+    snprintf(path, sizeof(path), "%s/.config/gemx/WEB.INF", home);
     if (!(f = fopen(path, "r")))
         return -1;
     while (fgets(line, sizeof(line), f)) {

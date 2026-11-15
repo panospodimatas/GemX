@@ -7,7 +7,7 @@
  *   settheme --desktop BG FG       ("" ""  the theme's own)
  *   settheme --show
  *
- * Writes the person's choice (~/.config/gembsd/THEME.INF, light, the
+ * Writes the person's choice (~/.config/gemx/THEME.INF, light, the
  * theme's own accent; FONT, "Noto Sans 12", the text font of GTK's
  * programs, N8d) and asks GEM.PRG to read it again (ot_theme_changed):
  * every program is told (AP_THEME) and the screen drawn again.  Prints

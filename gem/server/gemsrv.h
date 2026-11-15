@@ -43,7 +43,7 @@ void wind_redraw_screen(void);              /* everything drawn again (a new the
 
 /* menu.c: the menu bar */
 void menu_init(void);
-const char *gem_lang_inf(void);            /* GemBSD: the person's LANG.INF, $HOME/.config/gembsd's (N8d) */
+const char *gem_lang_inf(void);            /* GemBSD: the person's LANG.INF, $HOME/.config/gemx's (N8d) */
 int menu_call(int i);                       /* menu_bar, menu_register: 1 answered */
 void menu_motion(int16_t x, int16_t y);
 extern int gem_quit;                        /* shel_write(SHW_SHUTDOWN) asked (D128) */

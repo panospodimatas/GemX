@@ -16,7 +16,9 @@
  * mutex (a process that dies holding it doesn't stop the others), first fit over the rest.  A
  * block is its taker's: Mfree gives it back, and so does the taker's exit (atexit), or, for one
  * that died, the next taker's look at the table (its pid gone).  A freed block's pages are
- * removed from the memfd (MADV_REMOVE): whoever has them mapped reads zero there again.
+ * removed from the memfd (MADV_REMOVE): whoever has them mapped reads zero there again.  A block its
+ * taker asked to linger (ot_global_linger: libaes's copies of a message's data) outlives its taker by
+ * that many seconds, so a receiver still reads what a sender that ended at once sent.
  *
  * The session's cookies that the system acts on, _AKP (the keyboard) and _IDT (the date's form),
  * live in the table's header too: Ssystem's S_SETCOOKIE in one program is what GEM.PRG and every
@@ -36,7 +38,10 @@
 #include <sys/file.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
+#include <time.h>
 #include <unistd.h>
+
+#include "opentos.h"
 
 #include "tos.h"
 
@@ -46,11 +51,11 @@
 
 struct g_block {
 	uint64_t addr, size;
-	int32_t owner;
-	int32_t pad;
+	int32_t owner;			/* its taker's pid; 0 after it ended, lingering */
+	int32_t linger;			/* seconds to linger (owner alive), or until when (CLOCK_MONOTONIC) */
 };
 
-#define G_VERSION	2
+#define G_VERSION	3
 
 struct g_header {
 	uint32_t magic, version;
@@ -89,12 +94,34 @@ static void g_drop(unsigned i)
 	G->n--;
 }
 
-/* blocks whose taker has ended (kill(pid, 0): no such process) */
+static int32_t g_now(void)
+{
+	struct timespec ts;
+
+	clock_gettime(CLOCK_MONOTONIC, &ts);
+	return (int32_t)ts.tv_sec;
+}
+
+/* a block whose taker has ended: kept while it lingers, else dropped; 1 dropped */
+static int g_ended(unsigned i)
+{
+	if (G->b[i].owner && G->b[i].linger > 0) {	/* it lingers from now */
+		G->b[i].owner = 0;
+		G->b[i].linger = g_now() + G->b[i].linger;
+		return 0;
+	}
+	if (!G->b[i].owner && g_now() < G->b[i].linger)
+		return 0;
+	g_drop(i);
+	return 1;
+}
+
+/* blocks whose taker has ended (kill(pid, 0): no such process), and lingering ones whose time is up */
 static void g_reclaim(void)
 {
 	for (unsigned i = 0; i < G->n;)
-		if (kill(G->b[i].owner, 0) && errno == ESRCH)
-			g_drop(i);
+		if ((!G->b[i].owner || (kill(G->b[i].owner, 0) && errno == ESRCH)) && g_ended(i))
+			;
 		else
 			i++;
 }
@@ -126,6 +153,7 @@ long tos_global_alloc(long n)
 	G->b[i].addr = at;
 	G->b[i].size = size;
 	G->b[i].owner = getpid();
+	G->b[i].linger = 0;
 	G->n++;
 	g_unlock();
 	return (long)at;
@@ -165,15 +193,33 @@ long tos_global_shrink(uintptr_t addr, long size)
 	return r;
 }
 
-/* at exit: the process's blocks given back */
+/* the block at addr, the caller's, kept seconds after the caller ends */
+int ot_global_linger(void *addr, int seconds)
+{
+	int r = -1;
+
+	if (!TP->tp_global || seconds < 0)
+		return -1;
+	g_lock();
+	for (unsigned i = 0; i < G->n; i++)
+		if (G->b[i].addr == (uintptr_t)addr && G->b[i].owner == getpid()) {
+			G->b[i].linger = seconds;
+			r = 0;
+			break;
+		}
+	g_unlock();
+	return r;
+}
+
+/* at exit: the process's blocks given back, or left to linger */
 static void g_exit(void)
 {
 	if (!TP->tp_global)
 		return;
 	g_lock();
 	for (unsigned i = 0; i < G->n;)
-		if (G->b[i].owner == getpid())
-			g_drop(i);
+		if (G->b[i].owner == getpid() && g_ended(i))
+			;
 		else
 			i++;
 	g_unlock();

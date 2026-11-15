@@ -82,7 +82,7 @@ static void dock_entry(int k, const char *prog, int kept)
     dock[k].kept = kept;
 }
 
-/* the dock: the π (the Desktop), the console, the kept applications (~/.config/gembsd/DESKTOP.INF's DOCK= lines, D59,
+/* the dock: the π (the Desktop), the console, the kept applications (~/.config/gemx/DESKTOP.INF's DOCK= lines, D59,
  * D116), then the others running (dock_marks), as many as the screen holds */
 void dock_layout(void)
 {

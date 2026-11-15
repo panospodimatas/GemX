@@ -87,7 +87,7 @@ int main(void)
     GRECT want = { (short)(desk.g_x + 40), (short)(desk.g_y + 40), 360, 220 };
     short kind = NAME | CLOSER | MOVER;
     short h = mt_wind_create(kind, desk.g_x, desk.g_y, desk.g_w, desk.g_h, my_global);
-    wind_set_str(h, WF_NAME, " gemlib on GemBSD ");
+    wind_set_str(h, WF_NAME, " gemlib on Gem-X ");
     short opened = wind_open_grect(h, &want);
     wind_get_grect(h, WF_WORKXYWH, &work);
     wind_calc_grect(WC_BORDER, kind, &work, &out);

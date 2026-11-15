@@ -11,7 +11,7 @@
  * and every file is in MANIFEST with its hash, and nothing listed is missing
  * (names compared without case, as GEMDOS does).  It is trusted when
  * SIGNER.PEM's key is one of the .PEM files in /System/GEM/share/keys (the
- * system's, on its read-only slot) or ~/.config/gembsd/keys (the person's), compared as DER.
+ * system's, on its read-only slot) or ~/.config/gemx/keys (the person's), compared as DER.
  */
 #include <dirent.h>
 #include <limits.h>
@@ -29,7 +29,7 @@
 #define MAX_MANIFEST (1024 * 1024)
 
 #define SYSTEM_KEYS "/System/GEM/share/keys"
-#define USER_KEYS   ".config/gembsd/keys"          /* in HOME (N11b) */
+#define USER_KEYS   ".config/gemx/keys"          /* in HOME (N11b) */
 
 struct entry {
     unsigned char hash[32];

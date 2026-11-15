@@ -25,7 +25,9 @@
  * Echoes -- BUBBLEGEM_ACK, OLGA_NOTIFIED give the sender its pointer
  * back, to free -- are made good on the way in: the copy's address
  * becomes the sender's own pointer again.  The copies are a ring, the
- * oldest reused first; the block is the program's, given back at its end.
+ * oldest reused first; the block is the program's, given back 30 seconds after its end (Gem-X:
+ * ot_global_linger), so that a sender that ends right after appl_write -- a launcher's VA_START --
+ * leaves its message's data for the receiver.
  * OLGA's embedding messages (an OLGAObjectInfo with pointers in it) are
  * left as they are.
  */
@@ -34,6 +36,7 @@
 #include <unistd.h>
 #include <sys/mman.h>
 #include <osbind.h>
+#include <opentos.h>
 #include "aes_int.h"
 
 #define GLOBAL_LO   0x70000000UL
@@ -109,6 +112,7 @@ static void block_get(void)
     void *b = Mxalloc((long)BLOCK, 0x28);       /* global (FreeMiNT's flag): in every process */
     if (!b || (long)b < 0)
         return;
+    ot_global_linger(b, 30);                    /* read by the receiver after the sender ended */
     block = b;
     uintptr_t a = (uintptr_t)b, end = a + BLOCK;
     for (uintptr_t h = a >> 16; nslots < SLOTS; h++) {

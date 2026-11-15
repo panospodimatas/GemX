@@ -41,7 +41,7 @@ static const struct { const char *name, *bg, *fg; } desk_cols[DESK_COLS] = {
 };
 
 /* Options/Appearance: the themes (theme_list's, a variant chosen through
- * its theme), light or dark; OK saves the choice in ~/.config/gembsd/THEME.INF and
+ * its theme), light or dark; OK saves the choice in ~/.config/gemx/THEME.INF and
  * asks GEM.PRG to read it again -- every program is told (AP_THEME) and
  * the screen drawn again */
 void appearance(void)
@@ -313,7 +313,7 @@ const struct locale *locale_of(const char *loc)
     return NULL;
 }
 
-/* ~/.config/gembsd/LANG.INF's choices: read, and written whole */
+/* ~/.config/gemx/LANG.INF's choices: read, and written whole */
 struct desk_choice
     choice;                                     /* country, codepage: OpenTOS's, read and kept, not used */
 
@@ -1165,7 +1165,7 @@ void settings(void)
                            (OBSPEC){ .free_string = s_off }, 92, 2, 80, 22);
     }
     st_add(np, G_STRING, 0, 0, (OBSPEC){ .free_string = s_wnote }, 16, 306, (short)(pw - 16), 18);
-    /* Screen (D108): the mode now, the one for GEM's next start (~/.config/gembsd/SCREEN.INF, GEMVDI.PRG's) */
+    /* Screen (D108): the mode now, the one for GEM's next start (~/.config/gemx/SCREEN.INF, GEMVDI.PRG's) */
     static char s_now[64], s_next[96], s_scr_note[192], s_scr_drv[192];
     snprintf(s_now, sizeof(s_now), "%s", _("Now"));
     snprintf(s_next, sizeof(s_next), "%s", _("At GEM's next start"));

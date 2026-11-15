@@ -100,9 +100,9 @@ struct fwin {
 enum { SORT_NAME, SORT_TYPE, SORT_SIZE, SORT_DATE };
 
 /* C9b5d: the Desktop's preferences (Options > Set preferences, Settings' Desktop page) and View's No sort and Size
- * to fit, kept as the Desktop keeps them: the #E line (desk/deskapp.c's INF_E*) of ~/.config/gembsd/DESKTOP.INF -- an
+ * to fit, kept as the Desktop keeps them: the #E line (desk/deskapp.c's INF_E*) of ~/.config/gemx/DESKTOP.INF -- an
  * ST's name for it, TOS 1's (TOS 2-4 read it too), as the user asked; OpenTOS's own is DESKTOP.INF */
-#define DESK_INF     pref_path("DESKTOP.INF")    /* GemBSD: ~/.config/gembsd/DESKTOP.INF */
+#define DESK_INF     pref_path("DESKTOP.INF")    /* GemBSD: ~/.config/gemx/DESKTOP.INF */
 #define DESK_SPOOL   PRINT_QUEUE                 /* GemBSD: the print jobs, /var/spool/gem (N9d) */
 struct desk_prefs {
     int confcpy, confdel, confovwr;         /* ask before copying, deleting, replacing */
@@ -172,7 +172,7 @@ enum { PUT_AS_DRIVES, PUT_COPY, PUT_MOVE };
  * started after), the region's formats (C9b5c: the date's and time's OpenTOS's _IDT, the numbers' and
  * money's the locale's) and the ST programs' character set (ATARICP); Keyboard: the person's layouts,
  * the one chosen in force at once (C9b5c: OpenTOS's _AKP, Ssystem S_SETCOOKIE), and a field to try it.
- * Each kept in ~/.config/gembsd/LANG.INF: the Desktop puts its layout and formats in force at its start, and
+ * Each kept in ~/.config/gemx/LANG.INF: the Desktop puts its layout and formats in force at its start, and
  * the boot takes LANG from it (bios/rpi64_ui.c).  The others wait for their parts of the system. */
 
 enum { SC_NETWORK, SC_SCREEN, SC_SOUND, SC_APPEAR, SC_LOCALE, SC_KEYBOARD, SC_PRINTERS, SC_DESKTOP, SC_USERS, SC_N };

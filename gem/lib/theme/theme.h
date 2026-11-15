@@ -11,7 +11,7 @@
  *
  *   /System/GEM/share/themes/<name>.theme   a theme (OpenTOS: OpenTOS's C:\GEM\THEMES)
  *   /System/GEM/share/themes/current        the machine's choice
- *   ~/.config/gembsd/THEME.INF             the person's, written by the settings
+ *   ~/.config/gemx/THEME.INF             the person's, written by the settings
  *   OT_THEME=<name or path>        a theme outright; neither is read
  *   OT_SCHEME=light|dark           and these two apply over whichever
  *   OT_ACCENT=<name or #rrggbb>    theme was chosen
@@ -44,7 +44,7 @@
 
 #define THEME_DIR       "/System/GEM/share/themes"  /* GemBSD: the system's themes (plan, section 5) */
 #define THEME_DIR_ROM   "/System/GEM/share/themes"
-#define THEME_USER_FILE ".config/gembsd/THEME.INF"   /* GemBSD: the person's choice (D58), in $HOME */
+#define THEME_USER_FILE ".config/gemx/THEME.INF"   /* GemBSD: the person's choice (D58), in $HOME */
 #define THEME_DPI      96
 
 enum theme_color {
@@ -187,7 +187,7 @@ const struct theme *theme_reload(void);
  * directory, the person's choice file (or NULL for none), and a theme
  * name (or /path), scheme and accent, each NULL or "" for "what the
  * choice files say".  theme_get is theme_choose(THEME_DIR,
- * ~/.config/gembsd/THEME.INF, %OT_THEME%, %OT_SCHEME%, %OT_ACCENT%, ...); the
+ * ~/.config/gemx/THEME.INF, %OT_THEME%, %OT_SCHEME%, %OT_ACCENT%, ...); the
  * gates' tools/themedump is the same call on the tree's assets/themes
  * with no person.  Returns the keys the theme file set, or -1 when it
  * could not be opened (and *t is the defaults, with the accent still
@@ -196,7 +196,7 @@ const struct theme *theme_reload(void);
 int theme_choose(const char *dir, const char *user, const char *name,
                  const char *scheme, const char *accent, struct theme *t);
 
-/* The person's choice file: ~/.config/gembsd/THEME.INF. */
+/* The person's choice file: ~/.config/gemx/THEME.INF. */
 const char *theme_user_file(void);
 
 /* GemBSD (D19, N7i): where the GTK themes are -- <dir>/<gtk_theme>/gtk-3.0/gtk.css */
@@ -238,7 +238,7 @@ int theme_save_desktop(const char *bg, const char *fg);
 void theme_person_desktop(struct theme *t, const char *user);
 
 /*
- * GemBSD (D19, N7j): the mouse's and keyboard's settings, ~/.config/gembsd/INPUT.INF -- "dclick"
+ * GemBSD (D19, N7j): the mouse's and keyboard's settings, ~/.config/gemx/INPUT.INF -- "dclick"
  * (evnt_dclick's speed 0-4, GEM.PRG's at its start; GTK's gtk-double-click-time 150 + (4 - speed) * 80 ms)
  * and "blink" (the text cursor's, 1 or 0: the Console's and GTK's gtk-cursor-blink).  A change is told to
  * every program with AP_INPUT.

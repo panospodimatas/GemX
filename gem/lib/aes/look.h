@@ -2,7 +2,7 @@
  * and every program's AES draw it (G6c).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * GEM.PRG chooses the theme (theme_get: THEMES\current, ~/.config/gembsd/THEME.INF,
+ * GEM.PRG chooses the theme (theme_get: THEMES\current, ~/.config/gemx/THEME.INF,
  * OT_THEME; or its own /THEME:name) and names it in its shared memory,
  * the file and the accent; each program's AES reads the same file, so the
  * server's frames and menus and a program's dialogs cannot disagree.  The

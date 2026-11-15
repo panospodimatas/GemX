@@ -21,14 +21,14 @@
 #include <aes.h>
 #include "gemsrv.h"
 
-static char scrap[128];                    /* GemBSD: ~/.local/share/gembsd/clipboard/, until scrp_write (MagiC's C:\CLIPBRD\) */
+static char scrap[128];                    /* GemBSD: ~/.local/share/gemx/clipboard/, until scrp_write (MagiC's C:\CLIPBRD\) */
 
 static void scrap_default(void)
 {
     const char *home = getenv("HOME");
     if (scrap[0] || !home || !*home)
         return;
-    snprintf(scrap, sizeof(scrap), "%s/.local/share/gembsd/clipboard/", home);
+    snprintf(scrap, sizeof(scrap), "%s/.local/share/gemx/clipboard/", home);
     for (char *p = scrap + strlen(home) + 1; *p; p++)  /* made the first time, its parents too (N11b) */
         if (*p == '/') {
             *p = 0;

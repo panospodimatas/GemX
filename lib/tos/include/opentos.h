@@ -41,4 +41,9 @@ int ot_inf_parse(const char *text, size_t len, ot_inf_fn fn, void *ctx);
 /* the file at path read the same way (up to 64 KiB): ot_inf_parse's answer, or -1 if it is not there */
 int ot_inf_load(const char *path, ot_inf_fn fn, void *ctx);
 
+/* Gem-X (X5): a block of global memory of this program's (Mxalloc's global flag) kept for seconds after
+ * the program ends, so that a message's data it points to outlives a sender that ends at once (libaes's
+ * copies, D17); 0, or -1 when addr is no such block */
+int ot_global_linger(void *addr, int seconds);
+
 #endif

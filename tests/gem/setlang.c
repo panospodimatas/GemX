@@ -5,7 +5,7 @@
  *
  *   setlang LOCALE          (el_GR)
  *
- * Writes the person's choice (~/.config/gembsd/LANG.INF: locale and
+ * Writes the person's choice (~/.config/gemx/LANG.INF: locale and
  * language, what GEM.PRG reads at its start), gives GEM.PRG the new LANG
  * for the programs started from now on (SWM_ENVIRON) and has every program
  * told (ot_lang_changed: AP_LANG) -- the Desktop's Settings' steps.
@@ -27,7 +27,7 @@ int main(int argc, char **argv)
     }
     char path[512], lang[32], env[48];
     const char *home = getenv("HOME");
-    snprintf(path, sizeof(path), "%s/.config/gembsd/LANG.INF", home ? home : "");
+    snprintf(path, sizeof(path), "%s/.config/gemx/LANG.INF", home ? home : "");
     FILE *f = fopen(path, "w");
     if (!f) {
         printf("SETLANG: cannot write %s\n", path);

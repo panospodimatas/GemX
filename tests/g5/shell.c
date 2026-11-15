@@ -18,7 +18,7 @@
  * Gem-X (X5d; GemBSD N6f): its folder G5DIR, where the gate copies the programs (without .PRG), the
  * folders it makes in /tmp (the system is read-only), PATH ':' between
  * folders and NetCon (/System/GEM/bin/NetCon, PATH's) on it, the scrap's first folder the
- * user's ~/.local/share/gembsd/clipboard/.
+ * user's ~/.local/share/gemx/clipboard/.
  */
 #ifndef G5DIR
 #define G5DIR "/home/gate/g5"     /* where tests/qemu/gem0d.py copies the programs */
@@ -141,9 +141,9 @@ int main(void)
     short sw1 = scrp_write("/tmp/g5scrap/");
     char dir2[128] = "", clip[160];
     scrp_read(dir2);
-    snprintf(clip, sizeof(clip), "%s/.local/share/gembsd/clipboard/", getenv("HOME") ? getenv("HOME") : "");
+    snprintf(clip, sizeof(clip), "%s/.local/share/gemx/clipboard/", getenv("HOME") ? getenv("HOME") : "");
     check(sr == 1 && !strcmp(dir, clip) && sw1 == 1 && !strcmp(dir2, "/tmp/g5scrap/"),
-          "scrp_read: the user's ~/.local/share/gembsd/clipboard/ first; scrp_write's directory after");
+          "scrp_read: the user's ~/.local/share/gemx/clipboard/ first; scrp_write's directory after");
     touch("/tmp/g5scrap/SCRAP.TXT");
     touch("/tmp/g5scrap/SCRAP.IMG");
     touch("/tmp/g5scrap/OTHER.TXT");

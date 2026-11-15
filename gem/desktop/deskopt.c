@@ -503,7 +503,7 @@ static void read_inf(void)
 {
     char path[PBUF], file[NAME_MAX + 1] = "DESKTOP.INF", title[96];
     short button = 0;
-    snprintf(path, sizeof(path), "%s", pref_path("*.INF"));     /* GemBSD: ~/.config/gembsd */
+    snprintf(path, sizeof(path), "%s", pref_path("*.INF"));     /* GemBSD: ~/.config/gemx */
     title_of(I_READINF, title, sizeof(title));
     if (!fsel_exinput(path, file, &button, title) || !button)
         return;

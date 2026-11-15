@@ -10,7 +10,7 @@
  * field, as the ST kept a drive's, and its path in the second, where the
  * ST kept nothing; the letter's place holds a blank.
  *
- * The user's settings files are in ~/.config/gembsd (pref_path, N11b),
+ * The user's settings files are in ~/.config/gemx (pref_path, N11b),
  * where OpenTOS kept them in C:\USER.  The system's disk shows D26's four
  * root names alone (Applications, home, Media, System), Linux's folders
  * hidden; Applications is one folder, the system's bundles and those
@@ -34,7 +34,7 @@ const char *pref_path(const char *name)
     char dir[PBUF];
     snprintf(dir, sizeof(dir), "%s/.config", h && *h ? h : "/tmp");     /* N11b: XDG's place */
     mkdir(dir, 0755);
-    snprintf(dir + strlen(dir), sizeof(dir) - strlen(dir), "/gembsd");
+    snprintf(dir + strlen(dir), sizeof(dir) - strlen(dir), "/gemx");
     mkdir(dir, 0755);
     snprintf(p, PBUF, "%s/%s", dir, name);
     return p;

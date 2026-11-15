@@ -4,7 +4,7 @@
  *
  * GEM-NT's theme engine ("ArmedBee OpenTOS GL", the same author's, MIT),
  * made OpenTOS's: its files read by stdio and its folder by opendir, the
- * person's choice a key = value file in ~/.config/gembsd (D58).  Compiled into
+ * person's choice a key = value file in ~/.config/gemx (D58).  Compiled into
  * GEM.PRG, AES.SLB and NAPPAES.SLB, so that the menu bar, a dialog and a
  * widget are coloured by the same parser reading the same file -- and
  * into a host tool, so that a gate expecting a colour asks this code
@@ -825,7 +825,7 @@ static void read_choice(const char *path, char *name, char *scheme, char *accent
 }
 
 /*
- * The person's choice: ~/.config/gembsd/THEME.INF (D58), written as `current`
+ * The person's choice: ~/.config/gemx/THEME.INF (D58), written as `current`
  * is -- `theme = `, `scheme = `, `accent = `.  Fills only what is still
  * empty.
  */
@@ -950,7 +950,7 @@ static int loaded;
 
 const char *theme_user_file(void)
 {
-    static char path[512];                      /* GemBSD: $HOME/.config/gembsd/THEME.INF */
+    static char path[512];                      /* GemBSD: $HOME/.config/gemx/THEME.INF */
     const char *home = getenv("HOME");
     if (!home || !*home)
         return "";
@@ -1022,7 +1022,7 @@ const struct theme *theme_reload(void)
     return &current;
 }
 
-/* GemBSD (N11b): the person's settings folder, ~/.config/gembsd, made if missing */
+/* GemBSD (N11b): the person's settings folder, ~/.config/gemx, made if missing */
 static void settings_dir(void)
 {
     const char *home = getenv("HOME");
@@ -1031,7 +1031,7 @@ static void settings_dir(void)
         return;
     snprintf(d, sizeof(d), "%s/.config", home);
     mkdir(d, 0755);
-    snprintf(d, sizeof(d), "%s/.config/gembsd", home);
+    snprintf(d, sizeof(d), "%s/.config/gemx", home);
     mkdir(d, 0755);
 }
 
@@ -1103,13 +1103,13 @@ int theme_save_font(const char *font)
     return write_choice(t, sc, a, font, NULL, NULL);
 }
 
-/* GemBSD (N7j, D19): the person's input settings, ~/.config/gembsd/INPUT.INF -- `dclick = 0..4`
+/* GemBSD (N7j, D19): the person's input settings, ~/.config/gemx/INPUT.INF -- `dclick = 0..4`
  * (evnt_dclick's speed), `blink = yes|no` (the text cursor's) */
 static const char *input_file(void)
 {
     static char path[512];
     const char *home = getenv("HOME");
-    snprintf(path, sizeof(path), "%s/.config/gembsd/INPUT.INF", home && *home ? home : "");
+    snprintf(path, sizeof(path), "%s/.config/gemx/INPUT.INF", home && *home ? home : "");
     return path;
 }
 
