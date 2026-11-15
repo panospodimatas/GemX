@@ -134,7 +134,7 @@ RECIPES = {
              'cross_props': {'have_c99_vsnprintf': 'true', 'have_c99_snprintf': 'true',
                              'have_unix98_printf': 'true', 'growing_stack': 'false',
                              'have_strlcpy': 'true'},
-             'deps': ['libffi', 'pcre2', 'zlib-ng']},
+             'hook': 'glib_tools', 'deps': ['libffi', 'pcre2', 'zlib-ng']},
     'harfbuzz': {'style': 'meson', 'meson': ['-Db_ndebug=true', '-Dcpp_std=c++17', '-Dcairo=disabled', '-Ddocs=disabled',
                                              '-Dfreetype=enabled', '-Dglib=enabled', '-Dgobject=disabled',
                                              '-Dgraphite2=disabled', '-Dicu=disabled', '-Dintrospection=disabled',
@@ -178,6 +178,22 @@ RECIPES = {
     'libdrm': {'style': 'meson', 'meson': ['-Dudev=false', '-Dvalgrind=disabled', '-Dtests=false', '-Dintel=disabled',
                                            '-Dradeon=disabled', '-Damdgpu=disabled', '-Dnouveau=disabled',
                                            '-Dvmwgfx=disabled', '-Dman-pages=disabled', '-Dcairo-tests=disabled']},
+    # ---- X6: GTK 3 and what it needs (no X11, Wayland, GL, introspection or D-Bus) ----
+    'libepoxy': {'style': 'meson', 'meson': ['-Ddocs=false', '-Dglx=no', '-Degl=no', '-Dx11=false', '-Dtests=false']},
+    # the loaders built in (no loaders.cache to make on the machine): PNG and GIF; JPEG and TIFF later
+    'gdk-pixbuf': {'style': 'meson', 'meson': [
+        '-Dpng=enabled', '-Dgif=enabled', '-Djpeg=disabled', '-Dtiff=disabled', '-Dglycin=disabled',
+        '-Dandroid=disabled', '-Dothers=disabled', '-Dbuiltin_loaders=all', '-Dintrospection=disabled', '-Dman=false',
+        '-Dtests=false', '-Dinstalled_tests=false', '-Dgio_sniffing=false', '-Dthumbnailer=disabled'],
+        'deps': ['glib', 'libpng']},
+    # ATK alone (atk_only): GTK 3's accessibility interfaces without the D-Bus bridge
+    'at-spi2-core': {'style': 'meson', 'meson': ['-Datk_only=true', '-Dintrospection=disabled', '-Ddocs=false',
+                                                 '-Dx11=disabled', '-Duse_systemd=false', '-Dgtk2_atk_adaptor=false'],
+                     'deps': ['glib']},
+    'pango': {'style': 'meson', 'meson': [
+        '-Dintrospection=disabled', '-Dbuild-testsuite=false', '-Dbuild-examples=false', '-Dfontconfig=enabled',
+        '-Dfreetype=enabled', '-Dcairo=enabled', '-Dlibthai=disabled', '-Dxft=disabled', '-Dsysprof=disabled'],
+        'deps': ['glib', 'harfbuzz', 'fribidi', 'cairo', 'fontconfig', 'freetype']},
     # the system's OpenSSL 3 (D9 of GemBSD carried over); the host tools pin its source
     'openssl': {'style': 'custom', 'pin': ('host', 'openssl-3.6.5'), 'deps': ['zlib-ng']},
 }
@@ -247,7 +263,29 @@ def libedit_post(src, obj, dest, env):
     link(dest, 'usr/lib/pkgconfig/readline.pc', 'libedit.pc')
 
 
-HOOKS = {'ncurses_post': ncurses_post, 'libedit_post': libedit_post}
+# GLib's tools that GTK's setups run on the build machine (X6): glib-mkenums and glib-genmarshal are Python
+# scripts GLib's build makes, kept in host\glib; glib-compile-resources is tools/gresources.py (GemBSD's).  The
+# cross file names them ([binaries]: meson's gnome module looks there first).
+HOST_GLIB = os.path.join(hostw.HOST, 'glib')
+
+
+def glib_tools(src, obj, dest, env):
+    os.makedirs(HOST_GLIB, exist_ok=True)
+    for f in ('glib-mkenums', 'glib-genmarshal'):
+        shutil.copyfile(os.path.join(obj, 'build', 'gobject', f), os.path.join(HOST_GLIB, f))
+
+
+def glib_binaries():
+    """the cross file's [binaries] lines for GLib's build-time tools, those there are"""
+    py = sys.executable.replace('\\', '/')
+    tools = {'glib-compile-resources': os.path.join(HERE, 'gresources.py')}
+    for f in ('glib-mkenums', 'glib-genmarshal'):
+        if os.path.exists(os.path.join(HOST_GLIB, f)):
+            tools[f] = os.path.join(HOST_GLIB, f)
+    return ''.join("%s = ['%s', '-I', '%s']\n" % (k, py, v.replace('\\', '/')) for k, v in sorted(tools.items()))
+
+
+HOOKS = {'ncurses_post': ncurses_post, 'libedit_post': libedit_post, 'glib_tools': glib_tools}
 
 
 def sdl3_gem(src, env):
@@ -302,11 +340,11 @@ def meson_cross(env, path, props=None):
     q = lambda words: '[' + ', '.join("'%s'" % w for w in words) + ']'
     cc, cxx = env['CC'].split(), env['CXX'].split()
     text = ('[binaries]\nc = %s\ncpp = %s\nar = \'llvm-ar\'\nstrip = \'llvm-strip\'\nnm = \'llvm-nm\'\n'
-            'pkg-config = \'%s\'\n\n[properties]\nneeds_exe_wrapper = true\n'
+            'pkg-config = \'%s\'\n%s\n[properties]\nneeds_exe_wrapper = true\n'
             'pkg_config_libdir = %s\nsys_root = \'%s\'\n%s\n'
             '[built-in options]\nc_args = %s\ncpp_args = %s\nc_link_args = %s\ncpp_link_args = %s\n\n'
             '[host_machine]\nsystem = \'linux\'\ncpu_family = \'x86_64\'\ncpu = \'x86_64\'\nendian = \'little\'\n'
-            % (q(cc), q(cxx), env['PKG_CONFIG'], q(env['PKG_CONFIG_LIBDIR'].split(';')),
+            % (q(cc), q(cxx), env['PKG_CONFIG'], glib_binaries(), q(env['PKG_CONFIG_LIBDIR'].split(';')),
                env['PKG_CONFIG_SYSROOT_DIR'], ''.join('%s = %s\n' % kv for kv in (props or {}).items()),
                q(env['CFLAGS'].split()), q(env['CXXFLAGS'].split()),
                q(env['LDFLAGS'].split()), q(env['LDFLAGS'].split())))

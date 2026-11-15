@@ -1,0 +1,12 @@
+Gem-X (X6): ATK alone (atk_only) uses no libxml2; only the bus and registry daemons do
+
+--- a/meson.build
++++ b/meson.build
+@@ -152,6 +152,6 @@
+ endif
+ gmodule_dep = dependency('gmodule-2.0', version: gmodule_req_version)
+-libxml_dep = dependency('libxml-2.0', version: libxml_req_version)
++libxml_dep = dependency('libxml-2.0', version: libxml_req_version, required: not get_option('atk_only'))
+ 
+ x11_deps = []
+ x11_dep = dependency('x11', required: get_option('x11'))

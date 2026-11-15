@@ -75,3 +75,10 @@ pkg/ca-certificates https://curl.se/ca/cacert-2026-11-05.pem sha256:427c06421676
 pkg/sdl3 https://github.com/libsdl-org/SDL/releases/download/release-3.4.18/SDL3-3.4.18.zip sha256:9cd42377704398796071b8597cd7e21da254a43bad98c4199739647adc13fa6f
 # X5: sound -- alsa-lib (dmix mixes every program's sound, no server); sum from cports 8ffd6bc main/alsa-lib
 pkg/alsa-lib https://www.alsa-project.org/files/pub/lib/alsa-lib-1.2.16.1.tar.bz2 sha256:f740db7f488255944ffd4428416ee3390a96742856916433df468c281436480e
+# X6: GTK 3 and what it needs; GemBSD's versions and sums (pkgsrc 2026Q3's distfiles; pango, gdk-pixbuf and
+# libepoxy are cports 8ffd6bc's versions too; GTK 3.24.52 and at-spi2-core 2.60.6 are what GemBSD's GDK backend runs on)
+pkg/libepoxy https://cdn.netbsd.org/pub/pkgsrc/distfiles/libepoxy-1.5.10.tar.gz sha512:6786f31c6e2865e68a90eb912900a86bf56fd3df4d78a477356886ac3b6ef52ac887b9c7a77aa027525f868ae9e88b12e5927ba56069c2e115acd631fca3abee
+pkg/gdk-pixbuf https://cdn.netbsd.org/pub/pkgsrc/distfiles/gdk-pixbuf-2.44.8.tar.xz sha512:5fa8066abbfc29d7d9f07d95af2cfa2668e90381ecf1055ea449d35661b997d55e84e64ae1dedc14cf13d66912d05b1398075c560ce1aeeea7ae60a7d73c873a
+pkg/at-spi2-core https://cdn.netbsd.org/pub/pkgsrc/distfiles/at-spi2-core-2.60.6.tar.xz sha512:ed69347a002b805358f05875edff2e2a8ac7b8a64219c820f22ecc3ea7c59f47bf6b6440045bfc9771219223c527c78c0edbdf11fe62083abd3cada96f0f4769
+pkg/pango https://cdn.netbsd.org/pub/pkgsrc/distfiles/pango-1.58.2.tar.xz sha512:19c88d07c547312bde647cb5d43c300d1750c5b21904c4c066c0ddba30fcfddc9cad463c40bddbe1df228eb33475ff5396ce9921df5347e8187fe3ede8d075a8
+pkg/gtk3 https://cdn.netbsd.org/pub/pkgsrc/distfiles/gtk-3.24.52.tar.xz sha512:20c119cf1a8c390c9d572729f36215fe034731d9e741a0a30c96671f4606ef8b7cdbe5d5ebe986f6f6c9ac03b3ba5cddd8d63da0ebfc5341d179ec9dea5e82eb
