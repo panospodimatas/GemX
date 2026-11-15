@@ -157,7 +157,11 @@ long tos_xbios(const long *a)
 	uint32_t rnd;
 
 	switch (a[0]) {
-	case 4:				/* Getrez: a text console, ST high (the screen: X5) */
+	case 2:				/* Physbase, Logbase, Vsetscreen: GEM's screen (screen.c) */
+	case 3:
+	case 5:
+		return tos_xbios_screen(a);
+	case 4:				/* Getrez: a text console, ST high */
 		return 2;
 	case 7:				/* Setcolor(n, c): the terminal keeps its colours */
 		return 0;
@@ -180,5 +184,5 @@ long tos_xbios(const long *a)
 	case 37:			/* Vsync */
 		return 0;
 	}
-	return EINVFN;			/* Supexec and the screen's calls until X5 */
+	return EINVFN;			/* Supexec, Setscreen and the rest */
 }

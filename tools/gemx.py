@@ -161,6 +161,14 @@ def gem():
     # the desk accessories (D123): the Calculator, CALC.PRG
     program([os.path.join(GEM, 'acc', 'calc.c')], os.path.join(out, 'CALC.PRG'), ['-L' + out, '-laes', '-lvdi', '-ltos'],
             flags=gem_flags())
+    # the VDI's drivers (X5e; GemBSD N6e): GEMVDI.PRG reads ASSIGN.SYS and starts GEM.PRG; the metafile
+    # driver META.SLB is libmeta.so beside ASSIGN.SYS (/System/GEM/share/vdi)
+    objs = compile_all(env, [os.path.join(GEM, 'lib', 'vdi', 'meta.c')], os.path.join(obj, 'libmeta'), ['-fPIC'] + gem_flags())
+    cc(env, ['-shared', '-Wl,-soname,libmeta.so', '-Wl,-z,relro,-z,now', '-Wl,--no-undefined'] + objs +
+       ['-o', os.path.join(out, 'libmeta.so')], 'linking libmeta.so')
+    shutil.copyfile(os.path.join(GEM, 'server', 'ASSIGN.SYS'), os.path.join(out, 'ASSIGN.SYS'))
+    program([os.path.join(GEM, 'server', 'gemvdi.c')], os.path.join(out, 'GEMVDI.PRG'), ['-L' + out, '-lvdi', '-ltos'],
+            flags=gem_flags())
     return out
 
 

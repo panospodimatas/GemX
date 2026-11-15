@@ -174,6 +174,9 @@ def add_gemx_gem(st):
         st.put_file(os.path.join(out, n + '.so.0'), 'System/GEM/lib/%s.so.0' % n, 'gemx-gem')
     st.put_file(os.path.join(out, 'GEM.PRG'), 'System/GEM/libexec/GEM.PRG', 'gemx-gem')
     st.put_file(os.path.join(out, 'CALC.PRG'), 'System/GEM/share/accessories/CALC.PRG', 'gemx-gem')
+    st.put_file(os.path.join(out, 'GEMVDI.PRG'), 'System/GEM/libexec/GEMVDI.PRG', 'gemx-gem')
+    for f in ('ASSIGN.SYS', 'libmeta.so'):          # the VDI's drivers: GEMVDI's table, META.SLB
+        st.put_file(os.path.join(out, f), 'System/GEM/share/vdi/' + f, 'gemx-gem')
     # the keyboards' layouts but US (built in), from EmuTOS's tables (gem/kbd, tools/mkkbd.py)
     import subprocess
     kbd = os.path.join(out, 'keymaps')

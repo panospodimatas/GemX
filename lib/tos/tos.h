@@ -140,6 +140,7 @@ long	tos_settime(time_t);
 long	tos_gemdos(const long *);
 long	tos_bios(const long *);
 long	tos_xbios(const long *);
+long	tos_xbios_screen(const long *);	/* screen.c: Physbase, Logbase, Vsetscreen */
 long	tos_file(const long *);
 long	tos_mem(const long *);
 long	tos_procs(const long *);
