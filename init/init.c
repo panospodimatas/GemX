@@ -19,9 +19,13 @@
  *      gates, a server): the account made by /System/libexec/account, their SSH key added
  *   7. sshd when network.inf says ssh = on: keys only (/System/share/ssh/sshd_config), the host key made
  *      once on Data (/var/db/ssh)
+ *   8. GEM: sessiond (/System/libexec/sessiond: the login form, the person's GEM.PRG), unless
+ *      /var/db/gem/GEM.OFF is there -- then the display and /run/gem are the first person's, for
+ *      a GEM.PRG they start themselves (the gates, over SSH)
  * and says "ready".  Then it reaps orphans, restarts a server that ends (at most 5 times a
- * minute), and listens on /run/init.ctl: "status" for anyone; "poweroff", "reboot" and
- * "settime SECONDS" (libtos's Shutdown, Tsetdate, Tsettime) for root and the admins (group
+ * minute), and listens on /run/init.ctl: "status" for anyone; "poweroff", "reboot",
+ * "settime SECONDS" (libtos's Shutdown, Tsetdate, Tsettime) and "gem on|off" (GEM.OFF away or
+ * made: GEM at the next start or not) for root and the admins (group
  * wheel), checked by the socket's peer credentials.  SIGTERM reboots,
  * SIGUSR2 powers off, Ctrl-Alt-Del (SIGINT) reboots.  The shutdown: the servers stopped, then
  * every process, swap off and its dm-crypt device removed, the file systems unmounted (Data
@@ -71,6 +75,7 @@
 #define MODULES		"/System/Modules"
 #define NETWORK_INF	"/etc/network.inf"
 #define FIRST_PERSON	"/var/db/gem/first-person"
+#define GEM_OFF		"/var/db/gem/GEM.OFF"
 #define ACCOUNT		"/System/libexec/account"
 #define PATH		"/System/bin:/System/GEM/bin"
 
@@ -599,6 +604,7 @@ struct server {
 static struct server servers[] = {
 	{ "dhcpcd", { "/System/bin/dhcpcd", "-B", "-q", "-j", "/var/log/dhcpcd.log", NULL }, 0, 0, { 0 }, 0, 0 },
 	{ "sshd", { "/System/bin/sshd", "-D", "-e", NULL }, 0, 0, { 0 }, 0, 0 },
+	{ "sessiond", { "/System/libexec/sessiond", NULL }, 0, 0, { 0 }, 0, 0 },
 };
 #define NSERVERS (int)(sizeof(servers) / sizeof(servers[0]))
 
@@ -901,6 +907,20 @@ static void serve_client(int fd, int sfd)
 			dprintf(fd, "failed: %s\n", strerror(errno));
 		else
 			dprintf(fd, "ok\n");
+	} else if (strcmp(cmd, "gem on") == 0 || strcmp(cmd, "gem off") == 0) {
+		/* GEM at the next start: sessiond's (GEM.OFF away) or none (GEM.OFF), for the admins */
+		int on = cmd[5] == 'n', f;
+
+		if (!admin(cr.uid))
+			dprintf(fd, "refused: not an admin\n");
+		else if (on ? unlink(GEM_OFF) && errno != ENOENT :
+			 (f = open(GEM_OFF, O_WRONLY | O_CREAT | O_CLOEXEC, 0644)) < 0 || close(f))
+			dprintf(fd, "failed: %s\n", strerror(errno));
+		else {
+			sync();
+			say("GEM %s at the next start, asked by uid %d", on ? "on" : "off", (int)cr.uid);
+			dprintf(fd, "ok\n");
+		}
 	} else {
 		dprintf(fd, "unknown: %s\n", cmd);
 	}
@@ -942,7 +962,9 @@ int main(int argc, char **argv)
 			return client(me);
 		if (argc == 2 && (!strcmp(argv[1], "status") || !strcmp(argv[1], "poweroff") || !strcmp(argv[1], "reboot")))
 			return client(argv[1]);
-		fprintf(stderr, "usage: init status|poweroff|reboot\n");
+		if (argc == 3 && !strcmp(argv[1], "gem") && (!strcmp(argv[2], "on") || !strcmp(argv[2], "off")))
+			return client(!strcmp(argv[2], "on") ? "gem on" : "gem off");
+		fprintf(stderr, "usage: init status|poweroff|reboot|gem on|gem off\n");
 		return 2;
 	}
 
@@ -984,8 +1006,10 @@ int main(int argc, char **argv)
 	/* 6. the first person */
 	first_person();
 
-	/* the session's folder (GEM's socket) */
-	session_folder();
+	/* 8. GEM: sessiond's, or (GEM.OFF) the session's folder the first person's */
+	servers[2].on = access(GEM_OFF, F_OK) != 0 && access(servers[2].argv[0], X_OK) == 0;
+	if (!servers[2].on)
+		session_folder();
 
 	/* 7. SSH when an admin turned it on */
 	servers[1].on = yes(ssh) && access(servers[1].argv[0], X_OK) == 0;
@@ -994,7 +1018,8 @@ int main(int argc, char **argv)
 	for (int i = 0; i < NSERVERS; i++)
 		if (servers[i].on)
 			start(&servers[i]);
-	say("%s%s; SSH %s", servers[0].on ? "dhcpcd" : "no DHCP", "", servers[1].on ? "on" : "off");
+	say("%s; SSH %s; GEM %s", servers[0].on ? "dhcpcd" : "no DHCP", servers[1].on ? "on" : "off",
+	    servers[2].on ? "by sessiond" : "off (GEM.OFF)");
 
 	ctl = control_socket();
 	if (problems)

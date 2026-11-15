@@ -37,7 +37,7 @@ int admin_request(const char *name, const char *pw, const char *action, const vo
         hl += snprintf(head + hl, sizeof(head) - (size_t)hl, "LEN %zu\n", len);
     int ok = hl > 0 && hl < (int)sizeof(head) && write(s, head, (size_t)hl) == hl &&
              (!data || !len || write(s, data, len) == (ssize_t)len);
-    explicit_memset(head, 0, sizeof(head));
+    explicit_bzero(head, sizeof(head));
     char buf[16384];
     size_t got = 0;
     ssize_t n;

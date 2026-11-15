@@ -172,10 +172,100 @@ def gem():
     return out
 
 
+# ---- the Desktop (X5f): OpenTOS's, GemBSD's N6f, a bundle as OpenTOS's C12 ---------------------------------
+DESK_SRC = ['desktop/%s.c' % f for f in ('desktop', 'deskicon', 'deskinf', 'deskwin', 'deskfile', 'deskopt', 'deskscr',
+                                         'deskset', 'deskvol', 'deskadm')] + \
+    ['desktop/appinst/%s.c' % f for f in ('appinf', 'appcore', 'appsign', 'adminreq')] + \
+    ['desktop/print/%s.c' % f for f in ('ipp', 'job', 'link', 'mdns', 'raster')]
+
+
+def desktop():
+    """Desktop.gbx (/System/GEM/libexec: GEM's own, GEM.PRG starts it, nobody chooses it): Desktop.prg, its
+    icons in RESOURCE/ICONS (TOS4's made from their text maps, tools/mkicons.py), its words in
+    LOCALE/LL/LC_MESSAGES/desktop.mo; and libaes's words, aes.mo, for /System/share/locale."""
+    import mkicons, mkmo
+    gout = os.path.join(OUT, 'gem')
+    if not os.path.exists(os.path.join(gout, 'GEM.PRG')):
+        gem()
+    out = os.path.join(OUT, 'desktop')
+    if os.path.isdir(out):
+        hostw.rmtree(out)
+    bundle = os.path.join(out, 'Desktop.gbx')
+    os.makedirs(bundle)
+    d = os.path.join(GEM, 'desktop')
+    program([os.path.join(GEM, *s.split('/')) for s in DESK_SRC], os.path.join(bundle, 'Desktop.prg'),
+            ['-L' + gout, '-Wl,-rpath-link,' + gout, '-laes', '-lvdi', '-ltos', '-lcairo', '-lssl', '-lcrypto', '-lz', '-lm'],
+            flags=gem_flags() + ['-I' + d, '-I' + os.path.join(d, 'appinst'), '-I' + os.path.join(d, 'print'),
+                                 '-Wno-implicit-fallthrough', '-Wno-format-truncation', '-Wno-char-subscripts'])
+    icons = os.path.join(bundle, 'RESOURCE', 'ICONS')
+    shutil.copytree(os.path.join(GEM, 'icons'), icons, ignore=shutil.ignore_patterns('src'))
+    src = os.path.join(GEM, 'icons', 'TOS4', 'src')
+    for f in sorted(os.listdir(src)):
+        # (NAME16.txt: NAME.ICO's 16x16 image, mkicons's)
+        if f.endswith('.txt') and not (f[:-4].endswith('16') and os.path.exists(os.path.join(src, f[:-6] + '.txt'))):
+            mkicons.make(os.path.join(src, f), os.path.join(icons, 'TOS4', f[:-4].upper() + '.ICO'))
+    langs = sorted(l for l in os.listdir(os.path.join(GEM, 'lang')) if os.path.isdir(os.path.join(GEM, 'lang', l)))
+    for ll in langs:
+        for dom, top in (('aes', os.path.join(out, 'locale')), ('desktop', os.path.join(bundle, 'LOCALE'))):
+            po = os.path.join(GEM, 'lang', ll, dom + '.po')
+            if os.path.exists(po):
+                dd = os.path.join(top, ll, 'LC_MESSAGES')
+                os.makedirs(dd, exist_ok=True)
+                mkmo.write(mkmo.parse(po), os.path.join(dd, dom + '.mo'))
+    print('gemx: Desktop.gbx (Desktop.prg %d bytes; icons %s; %d languages)' %
+          (os.path.getsize(os.path.join(bundle, 'Desktop.prg')), ', '.join(sorted(os.listdir(icons))), len(langs)))
+    return out
+
+
+def po_word(po, word):
+    """word's translation in the catalogue po, '' none"""
+    import re
+    if not os.path.exists(po):
+        return ''
+    m = re.search(r'^msgid "%s"\nmsgstr "(.*)"$' % re.escape(word), open(po, encoding='utf-8').read(), re.M)
+    return m.group(1) if m else ''
+
+
+def system_bundle(bundle, ident, name, icon_src):
+    """a system bundle's NAME.inf and its icon (RESOURCE/NAME.ico, from its text map, tools/mkicons.py): its
+    name in English and in each language whose desktop.po has it.  NAME.gbx holds NAME.prg and NAME.inf
+    (natural names, GemBSD's user decision of 2026-11-13)"""
+    import mkicons
+    stem = os.path.basename(bundle)[:-4]
+    mkicons.make(icon_src, os.path.join(bundle, 'RESOURCE', stem + '.ico'))
+    lines = ['# %s, a Gem-X system application' % name, 'id = ' + ident, 'name = ' + name]
+    for ll in sorted(os.listdir(os.path.join(GEM, 'lang'))):
+        w = po_word(os.path.join(GEM, 'lang', ll, 'desktop.po'), name)
+        if w:
+            lines.append('name.%s = %s' % (ll, w))
+    lines += ['icon = %s.ico' % stem, 'kind = gem']
+    open(os.path.join(bundle, stem + '.inf'), 'w', encoding='utf-8', newline='\n').write('\n'.join(lines) + '\n')
+
+
+def apps():
+    """the system's applications, /System/GEM/Applications (the lower half of /Applications): Console.gbx,
+    the person's shell on a terminal (X5g; GemBSD's N6g)"""
+    gout = os.path.join(OUT, 'gem')
+    if not os.path.exists(os.path.join(gout, 'GEM.PRG')):
+        gem()
+    out = os.path.join(OUT, 'apps')
+    if os.path.isdir(out):
+        hostw.rmtree(out)
+    b = os.path.join(out, 'Console.gbx')
+    os.makedirs(b)
+    program([os.path.join(GEM, 'console', 'console.c')], os.path.join(b, 'Console.prg'),
+            ['-L' + gout, '-Wl,-rpath-link,' + gout, '-laes', '-lvdi', '-ltos'],
+            flags=gem_flags() + ['-Wno-format-truncation'])
+    system_bundle(b, 'org.gemx.console', 'Console', os.path.join(GEM, 'console', 'icon.txt'))
+    print('gemx: Applications: %s' % ', '.join(sorted(os.listdir(out))))
+    return out
+
+
 def main(argv):
-    if not argv or argv[0] not in ('libtos', 'netcon', 'gem'):
-        die('usage: gemx.py libtos|netcon|gem')
-    {'libtos': libtos, 'netcon': netcon, 'gem': gem}[argv[0]]()
+    steps = {'libtos': libtos, 'netcon': netcon, 'gem': gem, 'desktop': desktop, 'apps': apps}
+    if not argv or argv[0] not in steps:
+        die('usage: gemx.py ' + '|'.join(steps))
+    steps[argv[0]]()
 
 
 if __name__ == '__main__':

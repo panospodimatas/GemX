@@ -80,7 +80,7 @@ static int by_admin(const char *admin, int rm, int yes, int quiet, const char *a
         snprintf(action, sizeof(action), "INSTALL %s%s", abs, yes ? " -y" : "");
     }
     int rc = admin_request(name, pw, action, NULL, 0, out, sizeof(out));
-    explicit_memset(pw, 0, sizeof(pw));
+    explicit_bzero(pw, sizeof(pw));
     if (rc < 0) {
         printf("appinst: %s: %s\n", arg, out);
         return AI_E_WRITE;

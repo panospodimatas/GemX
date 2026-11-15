@@ -172,7 +172,7 @@ short aes_rsrc_rcfix(const void *rc);
  * catalogue, whatever the program's own -- GemBSD (N8d): gem/lang's aes.po as
  * AES_LOCALEDIR/<language>/LC_MESSAGES/aes.mo, bound at appl_init */
 #include <libintl.h>
-#define AES_LOCALEDIR "/usr/share/locale"
+#define AES_LOCALEDIR "/System/share/locale"   /* Gem-X (D26) */
 #define A_(s)   dgettext("aes", s)
 
 /* xlate.c (GemBSD, D17): a message's pointers into global memory on its way out; an echo of one, the

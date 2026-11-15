@@ -167,8 +167,8 @@ static int log_in(void)
     say("Checking ...");
     snprintf(req, sizeof(req), "LOGIN %s\n%s\n", names[chosen], pw);
     int r = ask(req, ans, sizeof(ans));
-    explicit_memset(req, 0, sizeof(req));
-    explicit_memset(pw, 0, sizeof(pw));
+    explicit_bzero(req, sizeof(req));
+    explicit_bzero(pw, sizeof(pw));
     field_show();
     if (r == 0 && !strcmp(ans, "OK")) {
         printf("LOGIN: accepted %s\n", names[chosen]);
@@ -219,7 +219,7 @@ int main(void)
                 pw[strlen(pw) - 1] = 0;
                 field_show();
             } else if (ascii == 27) {
-                explicit_memset(pw, 0, sizeof(pw));
+                explicit_bzero(pw, sizeof(pw));
                 field_show();
             } else if (ascii == '\t' || scan == 0x50)
                 choose((chosen + 1) % (npeople ? npeople : 1));

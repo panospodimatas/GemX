@@ -24,7 +24,7 @@
 
 #include <stddef.h>
 
-#define AI_APPS     "/usr/local/apps"            /* GemBSD (plan, section 5) */
+#define AI_APPS     "/Applications"              /* Gem-X (D26): the overlay's upper half, /var/Applications */
 #define AI_APPDATA  ".local/share"     /* GemBSD: in HOME; an application's own data, NAME in it */
 #define AI_TYPE     ".gbx"             /* a bundle's type, "GemBSD bundle" (any case when read) */
 

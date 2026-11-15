@@ -109,9 +109,10 @@ void fw_load(struct fwin *w, const char *path)
     size_t l = strlen(dir);
     if (l > 1 && dir[l - 1] == '/')
         dir[l - 1] = 0;                             /* opendir's: no trailing \ but a root's */
-    /* GemBSD (N11b, D21): the system's disk shows the person's places alone, NetBSD's folders hidden, and the
-     * Applications volume the system's bundles (/Applications) and those installed (/usr/local/apps) together */
-    int top = !strcmp(dir, "/"), apps = !strcmp(dir, "/Applications");
+    /* Gem-X (D26): the system's disk shows the four root names alone, Linux's folders hidden; Applications is
+     * one folder (an overlay: the system's bundles and those installed), AI_APPS itself -- a second folder
+     * only were AI_APPS elsewhere (GemBSD's /usr/local/apps) */
+    int top = !strcmp(dir, "/"), apps = strcmp(AI_APPS, "/Applications") && !strcmp(dir, "/Applications");
     for (int pass = 0; pass < (apps ? 2 : 1); pass++) {
         const char *from = pass ? AI_APPS : dir;
         char base[PBUF];
@@ -121,7 +122,8 @@ void fw_load(struct fwin *w, const char *path)
         while (d && (e = readdir(d)) && w->n < MAXITEMS) {
             if (!strcmp(e->d_name, ".") || !strcmp(e->d_name, ".."))
                 continue;
-            if (top && strcmp(e->d_name, "Applications") && strcmp(e->d_name, "home"))
+            if (top && strcmp(e->d_name, "Applications") && strcmp(e->d_name, "home") &&
+                strcmp(e->d_name, "Media") && strcmp(e->d_name, "System"))
                 continue;
             if (e->d_type != DT_DIR && w->mask[0] && !wild(w->mask, e->d_name))
                 continue;                           /* not the mask's (C9b5d) */
@@ -901,7 +903,7 @@ int drag(struct fwin *w, short mx, short my, short ks)
         }
         if (!w && (dicons[on].kind == ICON_TRASH || dicons[on].kind == ICON_TRASHFUL)) {
             for (int k = 0; k < nd; k++)        /* N10: a /media volume onto the trash: ejected, as a Mac's */
-                if (dicons[k].sel && IS_VOL(&dicons[k]) && !strncmp(dicons[k].path, "/media/", 7))
+                if (dicons[k].sel && IS_VOL(&dicons[k]) && !strncmp(dicons[k].path, "/Media/", 7))
                     media_eject(dicons[k].path, dicons[k].name);
             remove_shortcuts();
             return 1;

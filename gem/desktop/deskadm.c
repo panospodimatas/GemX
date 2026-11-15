@@ -18,7 +18,7 @@ static int a_known;
 
 void admin_forget(void)
 {
-    explicit_memset(a_pw, 0, sizeof(a_pw));
+    explicit_bzero(a_pw, sizeof(a_pw));
     a_known = 0;
 }
 
@@ -101,7 +101,7 @@ static int dialog(const char *title, const char *why, char *name, size_t nn, cha
     }
     form_dial(FMD_FINISH, 0, 0, 0, 0, x, y, ww, hh);
     if (done < 0)
-        explicit_memset(pw, 0, pn);
+        explicit_bzero(pw, pn);
     return done > 0;
 }
 
@@ -122,7 +122,7 @@ int admin_do(const char *why, const char *action, const void *data, size_t len, 
             return -1;
         snprintf(a_name, sizeof(a_name), "%s", name);
         snprintf(a_pw, sizeof(a_pw), "%s", pw);
-        explicit_memset(pw, 0, sizeof(pw));
+        explicit_bzero(pw, sizeof(pw));
         a_known = 1;
     }
     int r = admin_request(a_name, a_pw, action, data, len, out ? out : reason, out ? on : sizeof(reason));

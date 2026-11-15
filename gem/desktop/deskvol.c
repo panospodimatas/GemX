@@ -1,21 +1,22 @@
-/* deskvol.c - the Desktop's volumes and the user's files' places, on GemBSD (N6f)
+/* deskvol.c - the Desktop's volumes and the user's files' places, on Gem-X (X5f; GemBSD's N6f)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * OpenTOS's Desktop showed a drive's icon for each letter Dsetdrv's map
- * had.  GemBSD has one tree (plan, section 5), so the desktop shows its
- * volumes instead: the system's disk "/", the user's Home, Applications,
- * and each file system mounted under /media (a USB stick, a card).  A
+ * had.  Gem-X has one tree (plan, D26), so the desktop shows its volumes
+ * instead: the system's disk "/" (Gem-X), the user's Home, Applications,
+ * and each file system mounted under /Media (a USB stick, a card).  A
  * volume's DESKTOP.INF line (#M) keeps its label in the line's first
  * field, as the ST kept a drive's, and its path in the second, where the
  * ST kept nothing; the letter's place holds a blank.
  *
  * The user's settings files are in ~/.config/gembsd (pref_path, N11b),
- * where OpenTOS kept them in C:\USER.  The system's disk shows the
- * person's places alone (Applications, home), NetBSD's folders hidden; the
- * Applications volume shows the system's bundles and those installed
- * (/usr/local/apps) together (deskwin.c's fw_load).
+ * where OpenTOS kept them in C:\USER.  The system's disk shows D26's four
+ * root names alone (Applications, home, Media, System), Linux's folders
+ * hidden; Applications is one folder, the system's bundles and those
+ * installed together (an overlay, INIT's).
  */
+#include <mntent.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -56,7 +57,7 @@ int volumes(struct volume *v, int max)
     int n = 0;
     const char *h = getenv("HOME");
     if (n < max)
-        v[n++] = (struct volume){ "/", "GemBSD", IG_SYSTEM, ICON_DISK };
+        v[n++] = (struct volume){ "/", "Gem-X", IG_SYSTEM, ICON_DISK };
     if (h && *h && strcmp(h, "/") && n < max) {
         snprintf(v[n].path, sizeof(v[n].path), "%s/", h);
         snprintf(v[n].label, sizeof(v[n].label), "Home");
@@ -64,20 +65,22 @@ int volumes(struct volume *v, int max)
         n++;
     }
     if (n < max) {
-        v[n++] = (struct volume){ "/Applications/", "Applications", IG_APPS, ICON_DISK };   /* + AI_APPS's (N11b) */
+        v[n++] = (struct volume){ "/Applications/", "Applications", IG_APPS, ICON_DISK };
     }
-    struct statvfs *m;
-    int nm = getmntinfo(&m, MNT_NOWAIT);
-    for (int k = 0; k < nm && n < max; k++) {
-        if (strncmp(m[k].f_mntonname, "/media/", 7))
+    /* Gem-X: what is mounted under /Media, from the kernel's table */
+    FILE *mf = setmntent("/proc/self/mounts", "r");
+    struct mntent *me;
+    while (mf && (me = getmntent(mf)) && n < max) {
+        if (strncmp(me->mnt_dir, "/Media/", 7) || strchr(me->mnt_dir + 7, '/'))
             continue;
-        const char *name = m[k].f_mntonname + 7;
-        snprintf(v[n].path, sizeof(v[n].path), "%s/", m[k].f_mntonname);
-        snprintf(v[n].label, sizeof(v[n].label), "%s", name);
-        int ram = !strcmp(m[k].f_fstypename, "tmpfs");
+        snprintf(v[n].path, sizeof(v[n].path), "%s/", me->mnt_dir);
+        snprintf(v[n].label, sizeof(v[n].label), "%s", me->mnt_dir + 7);
+        int ram = !strcmp(me->mnt_type, "tmpfs");
         v[n].icon = ram ? IG_RAM : IG_REMOV, v[n].kind = ram ? ICON_RAM : ICON_CARD;
         n++;
     }
+    if (mf)
+        endmntent(mf);
     return n;
 }
 

@@ -203,7 +203,7 @@ def console_checks(t):
     check('overlays, /home, /tmp, /Media', bool(said(r'^Gem-X INIT: overlays /Applications, /System/Settings')))
     m = said(r'^Gem-X INIT: swap: (/dev/dm-\d+) through dm-crypt on /dev/vda4, (\d+) MB$')
     check('swap through dm-crypt', bool(m), m.group(0)[12:] if m else '')
-    check('dhcpcd; SSH on (network.inf on Data)', bool(said(r'^Gem-X INIT: dhcpcd; SSH on$')))
+    check('dhcpcd; SSH on (network.inf on Data); GEM off (GEM.OFF)', bool(said(r'^Gem-X INIT: dhcpcd; SSH on; GEM off \(GEM\.OFF\)$')))
     check('INIT ready, no step failed', bool(said(r'^Gem-X INIT: ready$')),
           (said(r'^Gem-X INIT: ready.*$') or [''])[0])
 

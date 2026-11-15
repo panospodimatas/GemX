@@ -137,7 +137,7 @@ def add_llvm_runtime(st, needed):
 
 
 def gemx_programs():
-    """INIT and the account tool, built for Gem-X from init/ (plan section 9's flags)."""
+    """INIT, the account tool and sessiond, built for Gem-X from init/ (plan section 9's flags)."""
     import pkg
     env = pkg.tool_env()
     out = os.path.join(GEMX, 'obj', 'gemx-init')
@@ -145,7 +145,7 @@ def gemx_programs():
     cc = env['CC'].split()
     exe = shutil.which(cc[0], path=env['PATH'])
     built = {}
-    for name in ('init', 'account'):
+    for name in ('init', 'account', 'sessiond'):
         o = os.path.join(out, name)
         cmd = ([exe] + cc[1:] + env['CFLAGS'].split() + ['-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter',
                '-fPIE', '-pie'] + env['LDFLAGS'].split() + [os.path.join(REPO, 'init', name + '.c'), '-o', o])
@@ -184,6 +184,20 @@ def add_gemx_gem(st):
     for f in sorted(os.listdir(kbd)):
         st.put_file(os.path.join(kbd, f), 'System/GEM/share/keymaps/' + f, 'gemx-gem')
 
+    def put_tree(src, rel):
+        for root, dirs, files in os.walk(src):
+            sub = os.path.relpath(root, src).replace(os.sep, '/')
+            for f in files:
+                st.put_file(os.path.join(root, f), rel + ('' if sub == '.' else '/' + sub) + '/' + f, 'gemx-gem')
+
+    # the Desktop (X5f): GEM's own bundle; libaes's words; the system's applications (/Applications' lower half)
+    desk = gemx.desktop()
+    put_tree(os.path.join(desk, 'Desktop.gbx'), 'System/GEM/libexec/Desktop.gbx')
+    put_tree(os.path.join(desk, 'locale'), 'System/share/locale')
+    apps = gemx.apps()
+    for b in sorted(os.listdir(apps)):
+        put_tree(os.path.join(apps, b), 'System/GEM/Applications/' + b)
+
 
 # fonts/ in /System/Fonts (D26) under the names GEM's VDI and AES know (GemBSD's: 8.3, OpenTOS's); fontconfig
 # finds them by what they hold
@@ -209,6 +223,7 @@ def add_gemx_init(st):
     built = gemx_programs()
     st.put_file(built['init'], 'System/libexec/init', 'gemx-init')
     st.put_file(built['account'], 'System/libexec/account', 'gemx-init')
+    st.put_file(built['sessiond'], 'System/libexec/sessiond', 'gemx-init')
     st.put_link('System/bin/poweroff', '../libexec/init', 'gemx-init')
     st.put_link('System/bin/reboot', '../libexec/init', 'gemx-init')
     for sub, to in (('settings', 'System/Settings/'), ('share', 'System/share/')):

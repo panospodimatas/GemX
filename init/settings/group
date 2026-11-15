@@ -6,5 +6,6 @@ video:x:44:
 audio:x:63:
 input:x:97:
 _dhcpcd:x:90:
+_gem:x:92:
 users:x:100:
 nobody:x:65534:

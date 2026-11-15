@@ -1,0 +1,412 @@
+/* sessiond.c - Gem-X's sessions: the login form, a person's GEM, logging out (X5f; GemBSD's N11c, D22)
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * /System/libexec/sessiond, one of INIT's servers (root), unless /var/db/gem/GEM.OFF is there (the
+ * gates' disks: their programs run GEM.PRG over SSH; INIT then gives the display to the first
+ * person itself).  Over and over: the login form, then the person's session.
+ *
+ * The login form is GEM.PRG /X LOGIN.PRG run as _gem, an account of the system's own with no
+ * rights: the console's devices (DRM, evdev, ALSA) are _gem's while it shows.  LOGIN.PRG lists the
+ * people (the accounts from uid 1000) and asks for a password; it asks this server on
+ * /run/session.sock (root's, _gem's group's to connect to: the peer's uid checked, SO_PEERCRED) --
+ * "LOGIN name", then the password, a line each, answered "OK" or "NO" (a wrong one after a second's
+ * wait); "SHUTDOWN" and "RESTART" end the machine (INIT's control socket).  When LOGIN.PRG ends with
+ * a person accepted, the person's session starts: the devices and /run/gem theirs, a new global
+ * memory (a memfd, GEMX_GLOBAL_FD: libtos maps it in every process of the session), GEM.PRG as them
+ * in their home, its output in /var/log/gem.log.  When their GEM.PRG ends (the Desktop's Log out,
+ * or Shut down), every process of theirs is ended, the devices go back to root, and the login form
+ * shows again.
+ *
+ * /var/db/gem/LOGIN.INF, the machine's: "autologin = NAME" starts NAME's session without the form at
+ * the machine's start (once: after a log out the form shows).  Three GEM.PRGs that end at once
+ * (within ten seconds) end the server too: INIT says so (its restarts stop after five a minute).
+ */
+#define _GNU_SOURCE
+#include <crypt.h>
+#include <dirent.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <grp.h>
+#include <poll.h>
+#include <pwd.h>
+#include <shadow.h>
+#include <signal.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/un.h>
+#include <sys/wait.h>
+#include <time.h>
+#include <unistd.h>
+
+#define SOCK		"/run/session.sock"
+#define INIT_CTL	"/run/init.ctl"
+#define LOGIN_INF	"/var/db/gem/LOGIN.INF"
+#define GEM		"/System/GEM/libexec/GEM.PRG"
+#define LOGIN		"/System/GEM/libexec/LOGIN.PRG"
+#define RUNDIR		"/run/gem"
+#define LOGIN_USER	"_gem"
+#define GLOBAL_FD	9		/* the session's global memory in GEM.PRG and all it starts */
+#define GLOBAL_SIZE	(256UL << 20)	/* lib/tos's TOS_GLOBAL_SIZE: the region, made sparse */
+
+static void say(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
+
+static void say(const char *fmt, ...)
+{
+	va_list ap;
+	char buf[512];
+	int fd = open("/dev/console", O_WRONLY | O_NOCTTY | O_CLOEXEC);
+
+	va_start(ap, fmt);
+	vsnprintf(buf, sizeof(buf), fmt, ap);
+	va_end(ap);
+	printf("Gem-X SESSION: %s\n", buf);
+	fflush(stdout);
+	if (fd >= 0) {
+		dprintf(fd, "Gem-X SESSION: %s\n", buf);
+		close(fd);
+	}
+}
+
+/* the console's devices uid's (0600; root's: 0660): the display (DRM), the keyboards and mice (evdev),
+ * the sound (ALSA); /run/gem, GEM.PRG's socket's folder, the session's alone */
+static void console_to(uid_t uid, gid_t gid)
+{
+	static const char *const dirs[] = { "/dev/dri", "/dev/input", "/dev/snd" };
+
+	for (size_t i = 0; i < sizeof(dirs) / sizeof(dirs[0]); i++) {
+		DIR *d = opendir(dirs[i]);
+		struct dirent *e;
+		char path[300];
+
+		while (d && (e = readdir(d))) {
+			if (e->d_name[0] == '.' || e->d_type == DT_DIR)
+				continue;
+			if (!strcmp(dirs[i], "/dev/input") && strncmp(e->d_name, "event", 5))
+				continue;	/* (mice and js: the old interfaces, no one's) */
+			snprintf(path, sizeof(path), "%s/%s", dirs[i], e->d_name);
+			if (chown(path, uid, gid) == 0)
+				chmod(path, uid ? 0600 : 0660);
+		}
+		if (d)
+			closedir(d);
+	}
+	if (mkdir(RUNDIR, 0700) == 0 || errno == EEXIST) {
+		unlink(RUNDIR "/socket");
+		if (chown(RUNDIR, uid, gid) || chmod(RUNDIR, 0700))
+			say("%s: %s", RUNDIR, strerror(errno));
+	}
+}
+
+/* every process of uid ended: SIGTERM, then SIGKILL to what is left after three seconds -- kill(-1)
+ * from a child that is uid: Linux sends it to every process that uid may signal, its own */
+static void end_processes(uid_t uid)
+{
+	for (int round = 0; round < 2; round++) {
+		pid_t pid = fork();
+		int st;
+
+		if (pid == 0) {
+			if (setgroups(0, NULL) || setgid(65534) || setuid(uid))
+				_exit(2);
+			_exit(kill(-1, round ? SIGKILL : SIGTERM) == 0 ? 0 : 1);	/* 1: none left */
+		}
+		if (pid < 0 || waitpid(pid, &st, 0) != pid || !WIFEXITED(st) || WEXITSTATUS(st))
+			return;
+		for (int t = 0; t < 30 && round == 0; t++)	/* up to three seconds for them to go */
+			usleep(100000);
+	}
+}
+
+/* a new global memory for the session: a memfd (unlinked memory, gone with its last user) */
+static int global_memory(void)
+{
+	int fd = memfd_create("gemx-global", MFD_CLOEXEC);
+
+	if (fd >= 0 && ftruncate(fd, (off_t)GLOBAL_SIZE)) {
+		close(fd);
+		fd = -1;
+	}
+	return fd;
+}
+
+/* GEM.PRG as pw, with extra's programs after it: its pid, -1 */
+static pid_t start_gem(const struct passwd *pw, char *const extra[], int global)
+{
+	char *argv[8] = { "GEM.PRG" };
+	int n = 1, out;
+	pid_t pid;
+
+	for (int k = 0; extra && extra[k] && n < 7; k++)
+		argv[n++] = extra[k];
+	argv[n] = NULL;
+	out = open("/var/log/gem.log", O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
+	if (out >= 0 && fchown(out, pw->pw_uid, (gid_t)-1))
+		say("/var/log/gem.log: %s", strerror(errno));
+	pid = fork();
+	if (pid == 0) {
+		int null = open("/dev/null", O_RDONLY);
+		char fdv[16];
+		sigset_t none;
+
+		sigemptyset(&none);
+		sigprocmask(SIG_SETMASK, &none, NULL);
+		signal(SIGPIPE, SIG_DFL);
+		setsid();
+		if (null >= 0)
+			dup2(null, 0);
+		if (out >= 0) {
+			dup2(out, 1);
+			dup2(out, 2);
+		}
+		unsetenv("GEMX_GLOBAL_FD");
+		if (global >= 0 && dup2(global, GLOBAL_FD) == GLOBAL_FD) {	/* (dup2 clears CLOEXEC) */
+			snprintf(fdv, sizeof(fdv), "%d", GLOBAL_FD);
+			setenv("GEMX_GLOBAL_FD", fdv, 1);
+		}
+		if (initgroups(pw->pw_name, pw->pw_gid) || setgid(pw->pw_gid) || setuid(pw->pw_uid))
+			_exit(126);
+		if (chdir(pw->pw_dir) != 0 && chdir("/") != 0)
+			_exit(126);
+		setenv("HOME", pw->pw_dir, 1);
+		setenv("USER", pw->pw_name, 1);
+		setenv("LOGNAME", pw->pw_name, 1);
+		setenv("SHELL", pw->pw_shell, 1);
+		setenv("PATH", "/System/bin:/System/GEM/bin", 1);
+		setenv("XDG_DATA_DIRS", "/System/share", 1);
+		setenv("LANG", "C.UTF-8", 0);
+		execv(GEM, argv);
+		_exit(127);
+	}
+	if (out >= 0)
+		close(out);
+	return pid;
+}
+
+/* LOGIN.INF's autologin, once */
+static int autologin(char *name, size_t n)
+{
+	FILE *f = fopen(LOGIN_INF, "re");
+	char line[256], k[64], v[128];
+
+	name[0] = 0;
+	if (!f)
+		return 0;
+	while (fgets(line, sizeof(line), f))
+		if (line[0] != '#' && line[0] != ';' && sscanf(line, " %63[^= ] = %127s", k, v) == 2 && !strcmp(k, "autologin"))
+			snprintf(name, n, "%s", v);
+	fclose(f);
+	return name[0] != 0;
+}
+
+/* the person's password right: shadow's hash compared */
+static int password_ok(const char *name, const char *pw)
+{
+	struct passwd *p = getpwnam(name);
+	struct spwd *s = getspnam(name);
+	const char *hash = s ? s->sp_pwdp : NULL;
+
+	if (!p || p->pw_uid < 1000 || !hash || hash[0] == '*' || hash[0] == '!' || !pw[0])
+		return 0;
+	char *h = crypt(pw, hash);
+	return h && !strcmp(h, hash);
+}
+
+static int listen_sock(gid_t login_gid)
+{
+	struct sockaddr_un sa = { .sun_family = AF_UNIX };
+	int s = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
+
+	snprintf(sa.sun_path, sizeof(sa.sun_path), "%s", SOCK);
+	unlink(SOCK);
+	if (s < 0 || bind(s, (struct sockaddr *)&sa, sizeof(sa)) != 0 || listen(s, 4) != 0) {
+		say("%s: %s", SOCK, strerror(errno));
+		if (s >= 0)
+			close(s);
+		return -1;
+	}
+	if (chown(SOCK, 0, login_gid) || chmod(SOCK, 0660))	/* _gem's group: the login form alone */
+		say("%s: %s", SOCK, strerror(errno));
+	return s;
+}
+
+/* a line from fd, its newline gone: its length, -1 */
+static int get_line(int fd, char *buf, size_t n)
+{
+	size_t k = 0;
+	char c;
+
+	while (k + 1 < n) {
+		struct pollfd p = { fd, POLLIN, 0 };
+
+		if (poll(&p, 1, 30000) <= 0 || read(fd, &c, 1) != 1)
+			return -1;
+		if (c == '\n')
+			break;
+		buf[k++] = c;
+	}
+	buf[k] = 0;
+	return (int)k;
+}
+
+/* poweroff or reboot: INIT's control socket */
+static void init_says(const char *cmd)
+{
+	struct sockaddr_un sa = { .sun_family = AF_UNIX };
+	int s = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
+	char r[64];
+
+	snprintf(sa.sun_path, sizeof(sa.sun_path), "%s", INIT_CTL);
+	if (s >= 0 && connect(s, (struct sockaddr *)&sa, sizeof(sa)) == 0 && dprintf(s, "%s\n", cmd) > 0 &&
+	    read(s, r, sizeof(r)) >= 0)
+		;
+	if (s >= 0)
+		close(s);
+}
+
+static void put(int c, const char *s)
+{
+	if (write(c, s, strlen(s)) < 0)
+		;			/* the form went: nothing to tell */
+}
+
+/* one request of the login form's; the name accepted into who */
+static void request(int c, uid_t login_uid, char *who, size_t n)
+{
+	struct ucred cr;
+	socklen_t cl = sizeof(cr);
+	char line[128], pw[256];
+
+	if (getsockopt(c, SOL_SOCKET, SO_PEERCRED, &cr, &cl) != 0 || cr.uid != login_uid ||
+	    get_line(c, line, sizeof(line)) < 0) {
+		close(c);
+		return;
+	}
+	if (!strncmp(line, "LOGIN ", 6)) {
+		if (get_line(c, pw, sizeof(pw)) >= 0 && password_ok(line + 6, pw)) {
+			snprintf(who, n, "%s", line + 6);
+			say("%s logged in", who);
+			put(c, "OK\n");
+		} else {
+			sleep(1);
+			say("%s: the password refused", line + 6);
+			put(c, "NO\n");
+		}
+		explicit_bzero(pw, sizeof(pw));
+	} else if (!strcmp(line, "SHUTDOWN") || !strcmp(line, "RESTART")) {
+		put(c, "OK\n");
+		say("%s from the login form", line);
+		init_says(line[0] == 'S' ? "poweroff" : "reboot");
+	}
+	close(c);
+}
+
+/* three ends within ten seconds: GEM does not start */
+static int too_fast(time_t *ends, int *nend)
+{
+	time_t now = time(NULL);
+
+	ends[(*nend)++ % 3] = now;
+	return *nend >= 3 && now - ends[*nend % 3] < 10;
+}
+
+int main(void)
+{
+	char who[64];
+	time_t ends[3] = { 0, 0, 0 };
+	int nend = 0, st;
+	struct passwd *lp;
+
+	signal(SIGPIPE, SIG_IGN);
+	setenv("PATH", "/System/bin", 1);
+	if (!(lp = getpwnam(LOGIN_USER))) {
+		say("no %s account: no login form", LOGIN_USER);
+		return 1;
+	}
+	struct passwd login_pw = *lp;
+	login_pw.pw_name = strdup(lp->pw_name);
+	login_pw.pw_dir = strdup(lp->pw_dir);
+	login_pw.pw_shell = strdup(lp->pw_shell);
+	int s = listen_sock(lp->pw_gid);
+	int first = autologin(who, sizeof(who));
+
+	for (;;) {
+		if (!first) {
+			/* the login form */
+			who[0] = 0;
+			console_to(login_pw.pw_uid, login_pw.pw_gid);
+			char *args[] = { "/X", LOGIN, NULL };
+			pid_t gp = start_gem(&login_pw, args, -1);
+
+			if (gp < 0) {
+				say("the login form not started: %s", strerror(errno));
+				sleep(5);
+				continue;
+			}
+			say("the login form shown");
+			for (;;) {
+				struct pollfd p = { s, POLLIN, 0 };
+
+				if (waitpid(gp, &st, WNOHANG) == gp)
+					break;
+				if (s >= 0 && poll(&p, 1, 250) > 0) {
+					int c = accept4(s, NULL, NULL, SOCK_CLOEXEC);
+
+					if (c >= 0)
+						request(c, login_pw.pw_uid, who, sizeof(who));
+				} else if (s < 0)
+					usleep(250000);
+			}
+			end_processes(login_pw.pw_uid);
+			if (!who[0]) {
+				if (too_fast(ends, &nend)) {
+					say("the login form ended three times at once: GEM does not start");
+					return 2;
+				}
+				continue;
+			}
+		}
+		first = 0;
+		/* the person's session */
+		struct passwd *pw = getpwnam(who);
+		if (!pw || pw->pw_uid < 1000) {
+			say("%s: no such person", who);
+			if (too_fast(ends, &nend))
+				return 2;
+			continue;
+		}
+		struct passwd me = *pw;
+		me.pw_name = strdup(pw->pw_name);
+		me.pw_dir = strdup(pw->pw_dir);
+		me.pw_shell = strdup(pw->pw_shell);
+		console_to(me.pw_uid, me.pw_gid);
+		int global = global_memory();
+		if (global < 0)
+			say("no global memory for %s: %s", who, strerror(errno));
+		time_t t0 = time(NULL);
+		pid_t gp = start_gem(&me, NULL, global);
+		if (global >= 0)
+			close(global);		/* the session's processes hold it */
+		if (gp < 0) {
+			say("GEM for %s not started", who);
+			continue;
+		}
+		say("GEM started as %s", who);
+		while (waitpid(gp, &st, 0) < 0 && errno == EINTR)
+			;
+		say("%s's session ended (%s %d)", who, WIFEXITED(st) ? "exit" : "signal",
+		    WIFEXITED(st) ? WEXITSTATUS(st) : WTERMSIG(st));
+		end_processes(me.pw_uid);
+		console_to(0, 0);
+		free(me.pw_name), free(me.pw_dir), free(me.pw_shell);
+		if (time(NULL) - t0 < 10 && too_fast(ends, &nend)) {
+			say("GEM ended three times at once: it does not start");
+			return 2;
+		}
+	}
+}

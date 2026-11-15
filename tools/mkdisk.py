@@ -322,6 +322,12 @@ def base0(machine='qemu'):
         '; base0: the gate machine\nname = gemx-base0\naddress = dhcp\nssh = on\n')
     open(os.path.join(dstage, 'db', 'gem', 'first-person'), 'w', newline='\n').write(
         'name = gate\nadmin = yes\nkey = %s\n' % gate_key(out))
+    # GEM: off (the gates start GEM.PRG over SSH; gem0f takes GEM.OFF away), and when on, the gate's
+    # session started without the login form
+    open(os.path.join(dstage, 'db', 'gem', 'GEM.OFF'), 'w', newline='\n').write(
+        '; base0: GEM.PRG is the gates\' own (INIT starts no sessiond)\n')
+    open(os.path.join(dstage, 'db', 'gem', 'LOGIN.INF'), 'w', newline='\n').write(
+        '; base0: the gate person\'s session at the start, no login form\nautologin = gate\n')
     dspec = os.path.join(work, 'data.spec')
     open(dspec, 'w', newline='\n').write('m /tmp 1777 0 0\nm /root 0700 0 0\nm /db/gem/first-person 0600 0 0\n')
     data = mke2fs(os.path.join(work, 'data.ext4'), dstage, 128, 'Gem-X-Data',

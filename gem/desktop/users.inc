@@ -105,7 +105,7 @@ static int usr_account(const char *why, const char *args, const char *pw)
     char line[130];
     snprintf(line, sizeof(line), "%s\n", pw ? pw : "");           /* the password: the tool's input's first line */
     int r = admin_do(why, action, line, strlen(line), out, sizeof(out));
-    explicit_memset(line, 0, sizeof(line));
+    explicit_bzero(line, sizeof(line));
     if (r == 0)
         snprintf(st_usr_note, sizeof(st_usr_note), "%.150s", out);
     else if (r > 0)
@@ -141,7 +141,7 @@ static int usr_click(short obj)
             snprintf(args, sizeof(args), "add %s", name);
             if (usr_account(_("to add a person"), args, pw))
                 memset(st_usr_text, 0, sizeof(st_usr_text));
-            explicit_memset(pw, 0, sizeof(pw));
+            explicit_bzero(pw, sizeof(pw));
         }
     } else if (obj == st_usr_rm && who[0]) {
         st[obj].ob_state &= (unsigned short)~OS_SELECTED;
@@ -155,7 +155,7 @@ static int usr_click(short obj)
         if (password_ask(_("the new password"), pw, sizeof(pw))) {
             snprintf(args, sizeof(args), "password %s", who);
             usr_account(_("to set a password"), args, pw);
-            explicit_memset(pw, 0, sizeof(pw));
+            explicit_bzero(pw, sizeof(pw));
         }
     } else if ((obj == st_usr_adm || obj == st_usr_noadm) && who[0]) {
         st[obj].ob_state &= (unsigned short)~OS_SELECTED;

@@ -48,10 +48,10 @@
 #include <poll.h>
 #include <signal.h>
 #include <sys/ioctl.h>
-#include <sys/sysctl.h>
 #include <sys/wait.h>
 #include <termios.h>
-#include <util.h>          /* openpty, login_tty (libutil) */
+#include <pty.h>           /* Gem-X: openpty (musl's libc) */
+#include <utmp.h>          /* login_tty */
 #include <unistd.h>
 #include <time.h>
 #include <stdio.h>
@@ -105,7 +105,7 @@ static int login_shell;                         /* GemBSD: the program a login s
 static int shm_private;                     /* T our own, not shared: another console has "*CONSOLE" */
 static char self_path[256];                 /* this program's path, for New Window */
 #define DEFAULT_SHELL   "/System/bin/bash"
-#define NETCON          "/bin/netcon"
+#define NETCON          "/System/GEM/bin/NetCon"     /* Gem-X */
 
 /* The PC's colours and xterm's 256 (D136), as pens 16 to 255: the PC's sixteen, in ANSI's order (0 black, 1 red,
  * 2 green, 3 yellow -- the PC's brown --, 4 blue, 5 magenta, 6 cyan, 7 white, 8 to 15 their bright ones), at pens
@@ -1133,9 +1133,10 @@ int main(int argc, char **argv)
     signal(SIGPIPE, SIG_IGN);
 
     {
-        int mib[4] = { CTL_KERN, KERN_PROC_ARGS, -1, KERN_PROC_PATHNAME };
-        size_t len = sizeof(self_path) - 1;
-        if (sysctl(mib, 4, self_path, &len, NULL, 0) < 0)
+        ssize_t len = readlink("/proc/self/exe", self_path, sizeof(self_path) - 1);    /* Gem-X: Linux's own */
+        if (len > 0)
+            self_path[len] = 0;
+        else
             snprintf(self_path, sizeof(self_path), "%s", argv[0]);
     }
     ap = appl_init();
