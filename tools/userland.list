@@ -1,0 +1,33 @@
+# userland.list - what reaches Gem-X's slot (D10, plan section 7); tools/userland.py assembles
+# and checks it, tools/mkdisk.py calls it.  Nothing that isn't listed reaches the slot.
+#
+# One package a line: its name (a recipe in tools/pkg.py, or one of the three below), then what
+# the checker wants to find in the slot: a bare name is /System/bin/NAME, a path is itself.
+#   musl          from the sysroot: libc.so and the loader
+#   llvm-runtime  from the sysroot: libunwind, libc++abi, libc++ (only what a program needs)
+#   gemx-init     init/: INIT, the account tool, the settings' defaults (init/settings, init/share)
+# Later phases add: nftables (X8), wpa_supplicant (X9).
+
+musl            /System/lib/libc.so /System/lib/ld-musl-x86_64.so.1
+llvm-runtime
+gemx-init       /System/libexec/init /System/libexec/account poweroff reboot /System/Settings/passwd /System/share/ssh/sshd_config
+
+# libraries
+zlib-ng
+xz              xz
+bzip2           bzip2
+ncurses
+readline
+libedit
+libxo
+attr
+acl
+openssl         openssl
+e2fsprogs       e2fsck mke2fs tune2fs chattr lsattr
+dosfstools      mkfs.fat fsck.fat
+
+# Chimera's BSD-derived core tools (D10)
+chimerautils    sh ls cp mv rm mkdir cat sed awk grep find xargs sort head tail wc tr cut date env install ln chmod chown id stat touch df du dd diff patch vi gzip
+bash            bash
+openssh         ssh ssh-keygen scp sftp sshd /System/libexec/sshd-session /System/libexec/sshd-auth /System/libexec/sftp-server
+dhcpcd          dhcpcd

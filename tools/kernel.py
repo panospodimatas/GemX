@@ -16,7 +16,7 @@
 # value.  The build runs in D:\claudelocal\gemx\obj\kernel\MACHINE (O=) with GNU make, busybox's
 # sh and the llvm-mingw tools through tools/hostw.py's environment; the image and its .config
 # land in D:\claudelocal\gemx\out\kernel\MACHINE.
-import difflib, hashlib, io, os, re, shutil, subprocess, sys, tarfile, time
+import difflib, hashlib, io, os, re, shutil, struct, subprocess, sys, tarfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -297,8 +297,59 @@ def build(machine, cmdline):
         die('the build failed')
     took = time.time() - start
     shutil.copyfile(os.path.join(obj, 'arch', 'x86', 'boot', 'bzImage'), os.path.join(out, 'bzImage'))
+    if nm:
+        modules_install(src, obj, out)
     print('kernel: built in %d s: %s (%d bytes)' % (took, os.path.join(out, 'bzImage'),
                                                   os.path.getsize(os.path.join(out, 'bzImage'))))
+
+
+def modinfo(ko):
+    """A module's .modinfo section: (key, value) pairs, in order."""
+    data = open(ko, 'rb').read()
+    shoff = struct.unpack_from('<Q', data, 0x28)[0]
+    shentsize, shnum, shstrndx = struct.unpack_from('<HHH', data, 0x3a)
+    secs = [struct.unpack_from('<IIQQQQIIQQ', data, shoff + i * shentsize) for i in range(shnum)]
+    strtab = secs[shstrndx]
+    name = lambda s: data[strtab[4] + s[0]:data.index(b'\0', strtab[4] + s[0])].decode()
+    for s in secs:
+        if name(s) == '.modinfo':
+            raw = data[s[4]:s[4] + s[5]]
+            return [tuple(e.decode('utf-8', 'replace').split('=', 1)) for e in raw.split(b'\0') if b'=' in e]
+    return []
+
+
+def modules_install(src, obj, out):
+    """The modules of modules.order, each signed with Kbuild's own sign-file and key (what
+    modules_install does with MODULE_SIG_ALL; modules_install itself refuses a path with a drive
+    colon, and there is no depmod on Windows), put flat into out/MACHINE/modules for
+    /System/Modules with the two files INIT reads (no kmod): modules.alias ("alias PATTERN NAME")
+    and modules.dep ("NAME: DEP ...")."""
+    dest = os.path.join(out, 'modules')
+    if os.path.isdir(dest):
+        hostw.rmtree(dest)
+    os.makedirs(dest)
+    sign = os.path.join(obj, 'scripts', 'sign-file.exe')
+    key = os.path.join(obj, 'certs', 'signing_key.pem')
+    cert = os.path.join(obj, 'certs', 'signing_key.x509')
+    aliases, deps = [], []
+    for line in open(os.path.join(obj, 'modules.order'), encoding='utf-8'):
+        rel = line.strip()
+        if not rel:
+            continue
+        ko = os.path.join(obj, *rel[:-2].split('/')) + '.ko'
+        info = modinfo(ko)
+        name = dict(info).get('name', os.path.basename(ko)[:-3]).replace('-', '_')
+        signed = os.path.join(dest, name + '.ko')
+        r = subprocess.run([sign, 'sha512', key, cert, ko, signed], env=hostw.env(), capture_output=True, text=True)
+        if r.returncode or not open(signed, 'rb').read().endswith(b'~Module signature appended~\n'):
+            die('signing %s failed: %s' % (rel, r.stdout + r.stderr))
+        aliases += ['alias %s %s' % (v, name) for k, v in info if k == 'alias']
+        dep = [d.replace('-', '_') for d in dict(info).get('depends', '').split(',') if d]
+        deps.append('%s:%s' % (name, ''.join(' ' + d for d in dep)))
+    open(os.path.join(dest, 'modules.alias'), 'w', newline='\n').write('\n'.join(aliases) + '\n')
+    open(os.path.join(dest, 'modules.dep'), 'w', newline='\n').write('\n'.join(deps) + '\n')
+    print('kernel: %d modules signed and installed (%s), %d aliases' % (len(deps), ' '.join(
+        d.split(':')[0] for d in deps), len(aliases)))
 
 
 def diff(files):

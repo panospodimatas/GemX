@@ -38,13 +38,21 @@ def load(name):
     return var, field
 
 
+SYSTEM_DIRS = ('-I/usr/include', '-L/usr/lib', '-L/lib')
+
+
 def sysrooted(flags):
-    """-I/usr/include -> -I<sysroot>/usr/include, the same for -L (pkg-config's sysroot rule)."""
+    """-I/usr/include -> -I<sysroot>/usr/include, the same for -L (pkg-config's sysroot rule);
+    the system's own folders left out first, as pkg-config does (else meson and CMake take the
+    sysroot's lib folder for an RPATH)."""
     root = os.environ.get('PKG_CONFIG_SYSROOT_DIR', '').replace('\\', '/')
-    if not root:
-        return flags
     out = []
     for w in flags.split():
+        if w.rstrip('/') in SYSTEM_DIRS:
+            continue
+        if not root:
+            out.append(w)
+            continue
         for p in ('-I/', '-L/'):
             if w.startswith(p) and not w[2:].startswith(root):
                 w = w[:2] + root + w[2:]

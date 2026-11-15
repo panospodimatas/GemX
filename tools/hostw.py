@@ -130,7 +130,12 @@ def build_winhost():
     if os.path.exists(lib):
         os.remove(lib)
     run([os.path.join(LLVM_MINGW, 'llvm-ar.exe'), 'rcs', lib] + [o for o in objs if not o.endswith('binmode.o')])
-    print('hostw: binmode.o, libwinhost.a')
+    # an empty libdl.a: build-machine helpers link -ldl (bash's man2html) and need none of it
+    dl_a = os.path.join(LIB, 'libdl.a')
+    if os.path.exists(dl_a):
+        os.remove(dl_a)
+    run([os.path.join(LLVM_MINGW, 'llvm-ar.exe'), 'rcs', dl_a])
+    print('hostw: binmode.o, libwinhost.a, libdl.a')
 
 
 HINC = os.path.join(HOST, 'include')

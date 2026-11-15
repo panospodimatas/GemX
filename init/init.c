@@ -1,0 +1,974 @@
+/* init.c - Gem-X's INIT: process 1 (X2; from GemBSD's init/init.c, D11)
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * /System/libexec/init, started by the kernel (init= in its built-in command line).  It does the
+ * start-up, each step a line on the console ("Gem-X INIT: ..."), in this order:
+ *   1. the kernel's file systems: /proc, /sys, /dev (devtmpfs), /dev/pts, /dev/shm, /run
+ *   2. the modules: every device's MODALIAS matched against /System/Modules/modules.alias, the
+ *      module and what it depends on (modules.dep) loaded with finit_module; again while new
+ *      devices appear.  No kmod, no helper the kernel starts (CONFIG_MODPROBE_PATH is empty).
+ *   3. Data (the partition labelled Gem-X-Data): e2fsck -p, then /var; its folders; the two
+ *      overlays, /Applications (/System/GEM/Applications + /var/Applications) and
+ *      /System/Settings (the slot's defaults + /var/Settings); /home from /var/home; /tmp and
+ *      /Media as case-folded tmpfs (D26, D27; what disk0init proved in X1)
+ *   4. swap: the partition Gem-X-Swap through dm-crypt (AES-XTS, a random key made at each
+ *      boot and never stored), a fresh swap header, swapon
+ *   5. the machine's name and the network: lo up, dhcpcd (network.inf: address = dhcp)
+ *   6. the first person, when Data holds /var/db/gem/first-person (a headless install: the
+ *      gates, a server): the account made by /System/libexec/account, their SSH key added
+ *   7. sshd when network.inf says ssh = on: keys only (/etc/ssh/sshd_config), the host key made
+ *      once on Data (/var/db/ssh)
+ * and says "ready".  Then it reaps orphans, restarts a server that ends (at most 5 times a
+ * minute), and listens on /run/init.ctl: "status" for anyone; "poweroff" and "reboot" for root
+ * and the admins (group wheel), checked by the socket's peer credentials.  SIGTERM reboots,
+ * SIGUSR2 powers off, Ctrl-Alt-Del (SIGINT) reboots.  The shutdown: the servers stopped, then
+ * every process, swap off and its dm-crypt device removed, the file systems unmounted (Data
+ * read-only if still busy), then the machine off or restarted.
+ *
+ * Run by any other name, or not as process 1, it is the client: poweroff, reboot, "init status".
+ */
+#define _GNU_SOURCE
+#include <dirent.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <fnmatch.h>
+#include <ftw.h>
+#include <grp.h>
+#include <linux/dm-ioctl.h>
+#include <linux/fs.h>
+#include <net/if.h>
+#include <poll.h>
+#include <pwd.h>
+#include <signal.h>
+#include <spawn.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include <sys/ioctl.h>
+#include <sys/mount.h>
+#include <sys/random.h>
+#include <sys/reboot.h>
+#include <sys/signalfd.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/swap.h>
+#include <sys/syscall.h>
+#include <sys/sysmacros.h>
+#include <sys/un.h>
+#include <sys/wait.h>
+#include <time.h>
+#include <unistd.h>
+
+#ifndef FS_CASEFOLD_FL
+#define FS_CASEFOLD_FL 0x40000000
+#endif
+
+#define CTL		"/run/init.ctl"
+#define MODULES		"/System/Modules"
+#define NETWORK_INF	"/etc/network.inf"
+#define FIRST_PERSON	"/var/db/gem/first-person"
+#define ACCOUNT		"/System/libexec/account"
+#define PATH		"/System/bin:/System/GEM/bin"
+
+extern char **environ;
+
+static int problems;
+
+static void say(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
+
+static void say(const char *fmt, ...)
+{
+	va_list ap;
+
+	printf("Gem-X INIT: ");
+	va_start(ap, fmt);
+	vprintf(fmt, ap);
+	va_end(ap);
+	printf("\n");
+	fflush(stdout);
+}
+
+static void step(const char *what, int ok)
+{
+	if (!ok) {
+		problems++;
+		say("%s: FAILED", what);
+	}
+}
+
+static int read_file(const char *path, char *buf, size_t len)
+{
+	int fd = open(path, O_RDONLY | O_CLOEXEC);
+	ssize_t n;
+
+	if (fd < 0)
+		return -1;
+	n = read(fd, buf, len - 1);
+	close(fd);
+	if (n < 0)
+		return -1;
+	buf[n] = 0;
+	while (n > 0 && (buf[n - 1] == '\n' || buf[n - 1] == ' '))
+		buf[--n] = 0;
+	return 0;
+}
+
+static int write_file(const char *path, const char *text)
+{
+	int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
+	ssize_t n;
+
+	if (fd < 0)
+		return -1;
+	n = write(fd, text, strlen(text));
+	close(fd);
+	return n == (ssize_t)strlen(text) ? 0 : -1;
+}
+
+/* a program and its arguments, waited for: its exit code, -1 if it didn't start or was killed.
+ * Its input is /dev/null (the account tool reads a password from its input: never the
+ * console's), its signals INIT's blocked ones unblocked. */
+static int run(const char *path, ...)
+{
+	char *argv[16];
+	va_list ap;
+	pid_t pid;
+	int n = 0, status, err;
+	posix_spawn_file_actions_t fa;
+	posix_spawnattr_t at;
+	sigset_t none;
+
+	argv[n++] = (char *)path;
+	va_start(ap, path);
+	while (n < 15 && (argv[n] = va_arg(ap, char *)) != NULL)
+		n++;
+	va_end(ap);
+	argv[n] = NULL;
+	posix_spawn_file_actions_init(&fa);
+	posix_spawn_file_actions_addopen(&fa, 0, "/dev/null", O_RDONLY, 0);
+	posix_spawnattr_init(&at);
+	sigemptyset(&none);
+	posix_spawnattr_setsigmask(&at, &none);
+	posix_spawnattr_setflags(&at, POSIX_SPAWN_SETSIGMASK);
+	err = posix_spawn(&pid, path, &fa, &at, argv, environ);
+	posix_spawn_file_actions_destroy(&fa);
+	posix_spawnattr_destroy(&at);
+	if (err) {
+		say("%s: %s", path, strerror(err));
+		return -1;
+	}
+	while (waitpid(pid, &status, 0) < 0)
+		if (errno != EINTR)
+			return -1;
+	return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
+}
+
+/* a settings file's "key = value" (network.inf); DEF when it isn't there */
+static void setting(const char *path, const char *key, char *out, size_t len, const char *def)
+{
+	FILE *f = fopen(path, "re");
+	char line[512];
+
+	snprintf(out, len, "%s", def);
+	while (f && fgets(line, sizeof(line), f)) {
+		char *eq = strchr(line, '='), *k = line, *v;
+
+		if (!eq || line[0] == '#' || line[0] == ';')
+			continue;
+		*eq = 0;
+		v = eq + 1;
+		while (*k == ' ' || *k == '\t')
+			k++;
+		for (char *e = eq - 1; e >= k && (*e == ' ' || *e == '\t'); e--)
+			*e = 0;
+		while (*v == ' ' || *v == '\t')
+			v++;
+		v[strcspn(v, "\r\n")] = 0;
+		for (char *e = v + strlen(v) - 1; e >= v && (*e == ' ' || *e == '\t'); e--)
+			*e = 0;
+		if (strcasecmp(k, key) == 0) {
+			snprintf(out, len, "%s", v);
+			break;
+		}
+	}
+	if (f)
+		fclose(f);
+}
+
+static int yes(const char *v)
+{
+	return !strcasecmp(v, "on") || !strcasecmp(v, "yes") || !strcmp(v, "1");
+}
+
+/* ---- 1. the kernel's file systems ------------------------------------------------------------- */
+
+/* make the root of a fresh case-folding tmpfs fold (the +F flag on the empty folder, D27) */
+static int fold_dir(const char *path)
+{
+	int fd = open(path, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+	int flags = 0, r = -1;
+
+	if (fd < 0)
+		return -1;
+	if (ioctl(fd, FS_IOC_GETFLAGS, &flags) == 0) {
+		flags |= FS_CASEFOLD_FL;
+		r = ioctl(fd, FS_IOC_SETFLAGS, &flags);
+	}
+	close(fd);
+	return r;
+}
+
+static int mounted(const char *what, const char *where, const char *type, unsigned long flags, const char *opts)
+{
+	if (mount(what, where, type, flags, opts) == 0 || errno == EBUSY)
+		return 1;
+	say("mount %s on %s: %s", type ? type : what, where, strerror(errno));
+	return 0;
+}
+
+static void kernel_fs(void)
+{
+	int ok = mounted("proc", "/proc", "proc", MS_NOSUID | MS_NODEV | MS_NOEXEC, "hidepid=invisible") &
+		 mounted("sysfs", "/sys", "sysfs", MS_NOSUID | MS_NODEV | MS_NOEXEC, NULL) &
+		 mounted("devtmpfs", "/dev", "devtmpfs", MS_NOSUID | MS_NOEXEC, "mode=0755");
+
+	mkdir("/dev/pts", 0755);
+	mkdir("/dev/shm", 01777);
+	ok &= mounted("devpts", "/dev/pts", "devpts", MS_NOSUID | MS_NOEXEC, "mode=0620,ptmxmode=0666,gid=5");
+	ok &= mounted("tmpfs", "/dev/shm", "tmpfs", MS_NOSUID | MS_NODEV, "mode=1777");
+	ok &= mounted("tmpfs", "/run", "tmpfs", MS_NOSUID | MS_NODEV, "mode=0755");
+	step("kernel file systems", ok);
+}
+
+/* ---- 2. the modules --------------------------------------------------------------------------- */
+
+struct alias {
+	char *pattern, *module;
+};
+
+static struct alias *aliases;
+static int naliases, nloaded;
+static char modaliases[512][160];
+static int nmodaliases;
+
+static void load_aliases(void)
+{
+	FILE *f = fopen(MODULES "/modules.alias", "re");
+	char line[512], pat[300], mod[100];
+	int cap = 0;
+
+	while (f && fgets(line, sizeof(line), f)) {
+		if (sscanf(line, "alias %299s %99s", pat, mod) != 2)
+			continue;
+		if (naliases == cap) {
+			cap = cap ? cap * 2 : 256;
+			aliases = realloc(aliases, cap * sizeof(*aliases));
+		}
+		aliases[naliases].pattern = strdup(pat);
+		aliases[naliases].module = strdup(mod);
+		naliases++;
+	}
+	if (f)
+		fclose(f);
+}
+
+/* "virtio-net" and "virtio_net" are one module (the kernel's rule) */
+static void module_name(char *s)
+{
+	for (; *s; s++)
+		if (*s == '-')
+			*s = '_';
+}
+
+static int module_live(const char *name)
+{
+	char path[160];
+	struct stat st;
+
+	snprintf(path, sizeof(path), "/sys/module/%s", name);
+	return stat(path, &st) == 0;
+}
+
+static int load_module(const char *name, int depth);
+
+/* modules.dep: "name: dep1 dep2" (names without .ko, made by tools/kernel.py) */
+static void load_deps(const char *name, int depth)
+{
+	FILE *f = fopen(MODULES "/modules.dep", "re");
+	char line[1024];
+	size_t n = strlen(name);
+
+	while (f && fgets(line, sizeof(line), f)) {
+		if (strncmp(line, name, n) || line[n] != ':')
+			continue;
+		char *save;
+
+		/* strtok_r: load_module comes back here for the dependency's own dependencies */
+		for (char *t = strtok_r(line + n + 1, " \t\r\n", &save); t; t = strtok_r(NULL, " \t\r\n", &save)) {
+			char dep[100];
+
+			snprintf(dep, sizeof(dep), "%s", t);
+			load_module(dep, depth + 1);
+		}
+		break;
+	}
+	if (f)
+		fclose(f);
+}
+
+static int load_module(const char *mod, int depth)
+{
+	char name[100], path[200];
+	int fd, r;
+
+	snprintf(name, sizeof(name), "%s", mod);
+	module_name(name);
+	if (depth > 8 || module_live(name))
+		return 0;
+	load_deps(name, depth);
+	snprintf(path, sizeof(path), MODULES "/%s.ko", name);
+	if ((fd = open(path, O_RDONLY | O_CLOEXEC)) < 0) {
+		say("module %s: %s", name, strerror(errno));
+		return -1;
+	}
+	r = syscall(SYS_finit_module, fd, "", 0);
+	close(fd);
+	if (r && errno != EEXIST) {
+		say("module %s: %s", name, strerror(errno));
+		problems++;
+		return -1;
+	}
+	say("module %s", name);
+	nloaded++;
+	return 0;
+}
+
+static int collect_modalias(const char *path, const struct stat *st, int type, struct FTW *ftw)
+{
+	(void)st;
+	if (type == FTW_F && strcmp(path + ftw->base, "modalias") == 0 && nmodaliases < 512 &&
+	    read_file(path, modaliases[nmodaliases], sizeof(modaliases[0])) == 0 && modaliases[nmodaliases][0])
+		nmodaliases++;
+	return 0;
+}
+
+static void modules(void)
+{
+	int before, round = 0;
+
+	load_aliases();
+	if (!naliases) {
+		say("modules: none in " MODULES);
+		return;
+	}
+	do {
+		before = nloaded;
+		nmodaliases = 0;
+		nftw("/sys/devices", collect_modalias, 32, FTW_PHYS);
+		for (int i = 0; i < nmodaliases; i++)
+			for (int a = 0; a < naliases; a++)
+				if (fnmatch(aliases[a].pattern, modaliases[i], 0) == 0)
+					load_module(aliases[a].module, 0);
+	} while (nloaded > before && ++round < 4);	/* a driver may bring new devices */
+	say("modules: %d loaded for %d devices", nloaded, nmodaliases);
+}
+
+/* ---- 3. Data, the overlays, /home, /tmp, /Media ----------------------------------------------- */
+
+/* the block device whose GPT partition name is NAME, as /dev/vdaN */
+static int find_partition(const char *name, char *dev, size_t len)
+{
+	DIR *d = opendir("/sys/class/block");
+	struct dirent *e;
+	char path[512], buf[1024], want[128];
+
+	if (!d)
+		return -1;
+	snprintf(want, sizeof(want), "PARTNAME=%s\n", name);
+	while ((e = readdir(d))) {
+		snprintf(path, sizeof(path), "/sys/class/block/%s/uevent", e->d_name);
+		if (read_file(path, buf, sizeof(buf) - 1))
+			continue;
+		strcat(buf, "\n");
+		if (strstr(buf, want)) {
+			snprintf(dev, len, "/dev/%s", e->d_name);
+			closedir(d);
+			return 0;
+		}
+	}
+	closedir(d);
+	return -1;
+}
+
+static void folder(const char *path, mode_t mode, uid_t uid)
+{
+	if (mkdir(path, mode) == 0 || errno == EEXIST) {
+		chmod(path, mode);
+		chown(path, uid, 0);
+	}
+}
+
+static int data(void)
+{
+	char dev[64];
+	int r;
+
+	if (find_partition("Gem-X-Data", dev, sizeof(dev))) {
+		step("Data: no partition Gem-X-Data", 0);
+		return 0;
+	}
+	if (access("/System/bin/e2fsck", X_OK) == 0) {
+		r = run("/System/bin/e2fsck", "-p", dev, NULL);
+		say("Data: e2fsck -p %s: %d", dev, r);
+		if (r >= 4 || r < 0)
+			problems++;
+	}
+	if (mount(dev, "/var", "ext4", MS_NOSUID | MS_NODEV | MS_NOATIME, NULL)) {
+		say("Data: mount %s on /var: %s", dev, strerror(errno));
+		problems++;
+		return 0;
+	}
+	/* Data's folders (D26): what an older Data lacks is made, never removed */
+	static const struct { const char *path; mode_t mode; } dirs[] = {
+		{ "/var/home", 0755 }, { "/var/Applications", 0755 }, { "/var/Settings", 0755 },
+		{ "/var/.overlay", 0700 }, { "/var/.overlay/Applications", 0700 }, { "/var/.overlay/Settings", 0700 },
+		{ "/var/db", 0755 }, { "/var/db/gem", 0755 }, { "/var/db/ssh", 0755 }, { "/var/log", 0755 },
+		{ "/var/cache", 0755 }, { "/var/tmp", 01777 }, { "/var/root", 0700 }, { "/var/empty", 0755 },
+		{ "/var/chroot", 0755 }, { "/var/chroot/ssh", 0755 }, { "/var/chroot/dhcpcd", 0755 },
+		{ "/var/lib", 0755 }, { "/var/lib/dhcpcd", 0755 },
+	};
+	for (size_t i = 0; i < sizeof(dirs) / sizeof(dirs[0]); i++)
+		folder(dirs[i].path, dirs[i].mode, 0);
+	say("Data: %s on /var", dev);
+	return 1;
+}
+
+static void overlays(void)
+{
+	int ok = mounted("overlay", "/Applications", "overlay", MS_NOSUID | MS_NODEV,
+			 "lowerdir=/System/GEM/Applications,upperdir=/var/Applications,workdir=/var/.overlay/Applications");
+
+	ok &= mounted("overlay", "/System/Settings", "overlay", MS_NOSUID | MS_NODEV | MS_NOEXEC,
+		      "lowerdir=/System/Settings,upperdir=/var/Settings,workdir=/var/.overlay/Settings");
+	step("overlays", ok);
+	if (mount("/var/home", "/home", NULL, MS_BIND, NULL) == 0)
+		ok = mount(NULL, "/home", NULL, MS_REMOUNT | MS_BIND | MS_NOSUID | MS_NODEV, NULL) == 0;
+	else
+		ok = 0;
+	step("/home", ok);
+	ok = mounted("tmpfs", "/tmp", "tmpfs", MS_NOSUID | MS_NODEV, "mode=1777,casefold") && fold_dir("/tmp") == 0;
+	ok &= mounted("tmpfs", "/Media", "tmpfs", MS_NOSUID | MS_NODEV | MS_NOEXEC, "mode=0755,casefold") &&
+	      fold_dir("/Media") == 0;
+	step("/tmp, /Media", ok);
+	if (ok)
+		say("overlays /Applications, /System/Settings; /home, /tmp, /Media");
+}
+
+/* ---- 4. swap through dm-crypt ----------------------------------------------------------------- */
+
+static int dm(int ctl, unsigned long cmd, struct dm_ioctl *io, size_t size, const char *name)
+{
+	io->version[0] = DM_VERSION_MAJOR;
+	io->version[1] = 0;
+	io->version[2] = 0;
+	io->data_size = size;
+	io->data_start = sizeof(*io);
+	snprintf(io->name, sizeof(io->name), "%s", name);
+	return ioctl(ctl, cmd, io);
+}
+
+static char swapdev[32];
+
+static void swap(void)
+{
+	char dev[64], params[256], hex[129];
+	unsigned char key[64], page[4096];
+	unsigned long long bytes;
+	union { struct dm_ioctl io; char buf[4096]; } u;
+	struct dm_target_spec *t;
+	struct stat st;
+	int fd, ctl;
+
+	if (find_partition("Gem-X-Swap", dev, sizeof(dev))) {
+		say("swap: no partition Gem-X-Swap");
+		return;
+	}
+	if ((fd = open(dev, O_RDONLY | O_CLOEXEC)) < 0 || ioctl(fd, BLKGETSIZE64, &bytes) || fstat(fd, &st)) {
+		step("swap: its partition", 0);
+		if (fd >= 0)
+			close(fd);
+		return;
+	}
+	close(fd);
+	if (getrandom(key, sizeof(key), 0) != sizeof(key)) {
+		step("swap: a random key", 0);
+		return;
+	}
+	for (int i = 0; i < 64; i++)
+		sprintf(hex + 2 * i, "%02x", key[i]);
+	explicit_bzero(key, sizeof(key));
+	if ((ctl = open("/dev/mapper/control", O_RDWR | O_CLOEXEC)) < 0) {
+		step("swap: /dev/mapper/control", 0);
+		return;
+	}
+	memset(&u, 0, sizeof(u));
+	if (dm(ctl, DM_DEV_CREATE, &u.io, sizeof(u), "swap")) {
+		step("swap: dm create", 0);
+		close(ctl);
+		return;
+	}
+	memset(&u, 0, sizeof(u));
+	u.io.target_count = 1;
+	t = (struct dm_target_spec *)(u.buf + sizeof(u.io));
+	t->sector_start = 0;
+	t->length = bytes / 512;
+	snprintf(t->target_type, sizeof(t->target_type), "crypt");
+	snprintf(params, sizeof(params), "aes-xts-plain64 %s 0 %u:%u 0", hex, major(st.st_rdev), minor(st.st_rdev));
+	explicit_bzero(hex, sizeof(hex));
+	snprintf((char *)(t + 1), sizeof(u.buf) - sizeof(u.io) - sizeof(*t), "%s", params);
+	explicit_bzero(params, sizeof(params));
+	t->next = 0;
+	int ok = dm(ctl, DM_TABLE_LOAD, &u.io, sizeof(u), "swap") == 0;
+	explicit_bzero(&u, sizeof(u));
+	ok = ok && dm(ctl, DM_DEV_SUSPEND, &u.io, sizeof(u), "swap") == 0;	/* no suspend flag: resume */
+	if (!ok) {
+		step("swap: dm-crypt table", 0);
+		close(ctl);
+		return;
+	}
+	snprintf(swapdev, sizeof(swapdev), "/dev/dm-%u", minor(u.io.dev));
+	close(ctl);
+
+	/* the swap header (mkswap's): version 1, the last page, no bad pages, the magic at the end */
+	memset(page, 0, sizeof(page));
+	unsigned int hdr[3] = { 1, (unsigned int)(bytes / sizeof(page) - 1), 0 };
+	memcpy(page + 1024, hdr, sizeof(hdr));
+	getrandom(page + 1024 + 12, 16, 0);
+	memcpy(page + 1024 + 28, "gemx-swap", 9);
+	memcpy(page + sizeof(page) - 10, "SWAPSPACE2", 10);
+	ok = (fd = open(swapdev, O_WRONLY | O_CLOEXEC)) >= 0 && write(fd, page, sizeof(page)) == sizeof(page) &&
+	     fsync(fd) == 0;
+	if (fd >= 0)
+		close(fd);
+	ok = ok && swapon(swapdev, 0) == 0;
+	step("swap", ok);
+	if (ok)
+		say("swap: %s through dm-crypt on %s, %llu MB", swapdev, dev, bytes >> 20);
+}
+
+/* ---- 5. the name, the network ----------------------------------------------------------------- */
+
+static void network(void)
+{
+	char name[64], buf[64];
+	struct ifreq ifr;
+	int s;
+
+	if (read_file("/etc/hostname", buf, sizeof(buf)) || !buf[0])
+		snprintf(buf, sizeof(buf), "gemx");
+	setting(NETWORK_INF, "name", name, sizeof(name), buf);
+	step("hostname", sethostname(name, strlen(name)) == 0);
+	s = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
+	memset(&ifr, 0, sizeof(ifr));
+	snprintf(ifr.ifr_name, sizeof(ifr.ifr_name), "lo");
+	step("lo", s >= 0 && ioctl(s, SIOCGIFFLAGS, &ifr) == 0 && (ifr.ifr_flags |= IFF_UP, ioctl(s, SIOCSIFFLAGS, &ifr) == 0));
+	if (s >= 0)
+		close(s);
+	say("name %s; lo up", name);
+}
+
+/* ---- the servers: started, restarted when they end -------------------------------------------- */
+
+struct server {
+	const char *name;
+	char *argv[12];
+	int on;
+	pid_t pid;
+	time_t starts[5];		/* the last five starts: more in a minute and it stays off */
+	int nstarts;
+	time_t again;			/* restart at */
+};
+
+static struct server servers[] = {
+	{ "dhcpcd", { "/System/bin/dhcpcd", "-B", "-q", "-j", "/var/log/dhcpcd.log", NULL }, 0, 0, { 0 }, 0, 0 },
+	{ "sshd", { "/System/bin/sshd", "-D", "-e", NULL }, 0, 0, { 0 }, 0, 0 },
+};
+#define NSERVERS (int)(sizeof(servers) / sizeof(servers[0]))
+
+static void start(struct server *s)
+{
+	posix_spawn_file_actions_t fa;
+	posix_spawnattr_t at;
+	sigset_t none;
+	char log[64];
+	time_t now = time(NULL);
+
+	if (s->nstarts == 5 && now - s->starts[0] < 60) {
+		say("%s ended 5 times in a minute: left off", s->name);
+		problems++;
+		s->on = 0;
+		return;
+	}
+	if (s->nstarts == 5)
+		memmove(s->starts, s->starts + 1, 4 * sizeof(time_t)), s->nstarts = 4;
+	s->starts[s->nstarts++] = now;
+	snprintf(log, sizeof(log), "/var/log/%s.log", s->name);
+	posix_spawn_file_actions_init(&fa);
+	posix_spawn_file_actions_addopen(&fa, 0, "/dev/null", O_RDONLY, 0);
+	posix_spawn_file_actions_addopen(&fa, 1, log, O_WRONLY | O_CREAT | O_APPEND, 0640);
+	posix_spawn_file_actions_adddup2(&fa, 1, 2);
+	posix_spawnattr_init(&at);
+	sigemptyset(&none);
+	posix_spawnattr_setsigmask(&at, &none);
+	posix_spawnattr_setflags(&at, POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSID);
+	int err = posix_spawn(&s->pid, s->argv[0], &fa, &at, s->argv, environ);
+	posix_spawn_file_actions_destroy(&fa);
+	posix_spawnattr_destroy(&at);
+	if (err) {
+		say("%s: %s", s->name, strerror(err));
+		s->pid = 0;
+		s->again = now + 2;
+	}
+}
+
+/* the last line of /var/log/NAME.log: why a server ended, on the console */
+static const char *last_line(const char *name)
+{
+	static char buf[4096];
+	char path[64], *nl;
+	ssize_t n;
+	int fd;
+
+	snprintf(path, sizeof(path), "/var/log/%s.log", name);
+	if ((fd = open(path, O_RDONLY | O_CLOEXEC)) < 0)
+		return "(none)";
+	off_t end = lseek(fd, 0, SEEK_END);
+	n = pread(fd, buf, sizeof(buf) - 1, end > (off_t)sizeof(buf) - 1 ? end - (off_t)sizeof(buf) + 1 : 0);
+	close(fd);
+	if (n <= 0)
+		return "(empty)";
+	buf[n] = 0;
+	while (n > 0 && buf[n - 1] == '\n')
+		buf[--n] = 0;
+	return (nl = strrchr(buf, '\n')) ? nl + 1 : buf;
+}
+
+static void sshd_setup(void)
+{
+	struct stat st;
+
+	if (stat("/var/db/ssh/ssh_host_ed25519_key", &st) != 0)
+		step("ssh-keygen", run("/System/bin/ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-C", "",
+				       "-f", "/var/db/ssh/ssh_host_ed25519_key", NULL) == 0);
+}
+
+/* ---- 6. the first person (a headless install) ------------------------------------------------- */
+
+/* first-person: "name = ann", "admin = yes", "key = ssh-ed25519 AAAA..." */
+static void first_person(void)
+{
+	char name[64], admin[8], key[1024];
+	int p[2], st;
+	pid_t pid;
+	posix_spawn_file_actions_t fa;
+
+	if (access(FIRST_PERSON, R_OK))
+		return;
+	setting(FIRST_PERSON, "name", name, sizeof(name), "");
+	setting(FIRST_PERSON, "admin", admin, sizeof(admin), "no");
+	setting(FIRST_PERSON, "key", key, sizeof(key), "");
+	if (!name[0]) {
+		step("first person: no name", 0);
+		return;
+	}
+	step("first person: account add",
+	     yes(admin) ? run(ACCOUNT, "add", name, "-a", NULL) == 0 : run(ACCOUNT, "add", name, NULL) == 0);
+	if (key[0] && pipe2(p, O_CLOEXEC) == 0) {
+		char *argv[] = { ACCOUNT, "key", name, NULL };
+
+		posix_spawn_file_actions_init(&fa);
+		posix_spawn_file_actions_adddup2(&fa, p[0], 0);
+		if (posix_spawn(&pid, ACCOUNT, &fa, NULL, argv, environ) == 0) {
+			close(p[0]);
+			dprintf(p[1], "%s\n", key);
+			close(p[1]);
+			step("first person: their key", waitpid(pid, &st, 0) == pid && WIFEXITED(st) && !WEXITSTATUS(st));
+		} else {
+			close(p[0]);
+			close(p[1]);
+		}
+		posix_spawn_file_actions_destroy(&fa);
+	}
+	unlink(FIRST_PERSON);
+	say("first person: %s%s", name, yes(admin) ? ", an admin" : "");
+}
+
+/* ---- the control socket, the shutdown --------------------------------------------------------- */
+
+static int admin(uid_t uid)
+{
+	struct passwd *pw;
+	struct group *gr;
+
+	if (uid == 0)
+		return 1;
+	if (!(pw = getpwuid(uid)) || !(gr = getgrnam("wheel")))
+		return 0;
+	if (pw->pw_gid == gr->gr_gid)
+		return 1;
+	for (char **m = gr->gr_mem; *m; m++)
+		if (strcmp(*m, pw->pw_name) == 0)
+			return 1;
+	return 0;
+}
+
+static int control_socket(void)
+{
+	struct sockaddr_un a = { .sun_family = AF_UNIX };
+	int s = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC | SOCK_NONBLOCK, 0);
+
+	snprintf(a.sun_path, sizeof(a.sun_path), CTL);
+	unlink(CTL);
+	if (s < 0 || bind(s, (struct sockaddr *)&a, sizeof(a)) || chmod(CTL, 0666) || listen(s, 4)) {
+		step("control socket", 0);
+		if (s >= 0)
+			close(s);
+		return -1;
+	}
+	return s;
+}
+
+static void reap_until(int sfd, time_t until)
+{
+	struct pollfd p = { sfd, POLLIN, 0 };
+	struct signalfd_siginfo si;
+
+	while (time(NULL) < until) {
+		while (waitpid(-1, NULL, WNOHANG) > 0)
+			;
+		if (kill(-1, 0) && errno == ESRCH)
+			return;			/* nothing left but us */
+		if (poll(&p, 1, 200) > 0)
+			while (read(sfd, &si, sizeof(si)) == sizeof(si))
+				;
+	}
+}
+
+static void unmount_all(void)
+{
+	static const char *const mp[] = { "/home", "/Media", "/tmp", "/System/Settings", "/Applications" };
+
+	for (size_t i = 0; i < sizeof(mp) / sizeof(mp[0]); i++)
+		if (umount2(mp[i], 0))
+			umount2(mp[i], MNT_DETACH);
+	if (umount2("/var", 0) == 0)
+		say("Data unmounted");
+	else if (mount(NULL, "/var", NULL, MS_REMOUNT | MS_RDONLY, NULL) == 0)
+		say("Data read-only (still busy)");
+	else
+		say("Data: %s", strerror(errno));
+}
+
+static void stop_all(int sfd, int how)
+{
+	say("%s", how == RB_POWER_OFF ? "power off" : "restart");
+	for (int i = 0; i < NSERVERS; i++) {
+		servers[i].on = 0;
+		if (servers[i].pid > 0)
+			kill(servers[i].pid, SIGTERM);
+	}
+	reap_until(sfd, time(NULL) + 5);
+	kill(-1, SIGTERM);
+	reap_until(sfd, time(NULL) + 3);
+	kill(-1, SIGKILL);
+	reap_until(sfd, time(NULL) + 1);
+	if (swapdev[0]) {
+		union { struct dm_ioctl io; char buf[1024]; } u;
+		int ctl;
+
+		swapoff(swapdev);
+		memset(&u, 0, sizeof(u));
+		if ((ctl = open("/dev/mapper/control", O_RDWR | O_CLOEXEC)) >= 0) {
+			dm(ctl, DM_DEV_REMOVE, &u.io, sizeof(u), "swap");
+			close(ctl);
+		}
+	}
+	sync();
+	unmount_all();
+	sync();
+	reboot(how);
+	_exit(1);
+}
+
+static void serve_client(int fd, int sfd)
+{
+	struct ucred cr;
+	socklen_t len = sizeof(cr);
+	char cmd[32] = "";
+	ssize_t n;
+	struct pollfd p = { fd, POLLIN, 0 };
+
+	if (poll(&p, 1, 1000) <= 0 || (n = read(fd, cmd, sizeof(cmd) - 1)) <= 0 ||
+	    getsockopt(fd, SOL_SOCKET, SO_PEERCRED, &cr, &len)) {
+		close(fd);
+		return;
+	}
+	cmd[n] = 0;
+	cmd[strcspn(cmd, "\r\n")] = 0;
+	if (strcmp(cmd, "status") == 0) {
+		dprintf(fd, "problems %d\n", problems);
+		for (int i = 0; i < NSERVERS; i++)
+			dprintf(fd, "%s %s %d %d\n", servers[i].name, servers[i].on ? "on" : "off", (int)servers[i].pid,
+				servers[i].nstarts);
+	} else if (strcmp(cmd, "poweroff") == 0 || strcmp(cmd, "reboot") == 0) {
+		if (!admin(cr.uid)) {
+			dprintf(fd, "refused: not an admin\n");
+		} else {
+			dprintf(fd, "ok\n");
+			close(fd);
+			say("%s asked by uid %d", cmd, (int)cr.uid);
+			stop_all(sfd, cmd[0] == 'p' ? RB_POWER_OFF : RB_AUTOBOOT);
+		}
+	} else {
+		dprintf(fd, "unknown: %s\n", cmd);
+	}
+	close(fd);
+}
+
+/* ---- the client (poweroff, reboot, init status) ----------------------------------------------- */
+
+static int client(const char *cmd)
+{
+	struct sockaddr_un a = { .sun_family = AF_UNIX };
+	char buf[512];
+	ssize_t n;
+	int s = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0), refused = 0;
+
+	snprintf(a.sun_path, sizeof(a.sun_path), CTL);
+	if (s < 0 || connect(s, (struct sockaddr *)&a, sizeof(a))) {
+		fprintf(stderr, "init: %s: %s\n", CTL, strerror(errno));
+		return 1;
+	}
+	dprintf(s, "%s\n", cmd);
+	while ((n = read(s, buf, sizeof(buf))) > 0) {
+		fwrite(buf, 1, n, stdout);
+		if (n >= 7 && memcmp(buf, "refused", 7) == 0)
+			refused = 1;
+	}
+	close(s);
+	return refused;
+}
+
+int main(int argc, char **argv)
+{
+	const char *me = strrchr(argv[0], '/') ? strrchr(argv[0], '/') + 1 : argv[0];
+	sigset_t sigs;
+	int sfd, ctl;
+
+	if (getpid() != 1) {
+		if (!strcmp(me, "poweroff") || !strcmp(me, "reboot"))
+			return client(me);
+		if (argc == 2 && (!strcmp(argv[1], "status") || !strcmp(argv[1], "poweroff") || !strcmp(argv[1], "reboot")))
+			return client(argv[1]);
+		fprintf(stderr, "usage: init status|poweroff|reboot\n");
+		return 2;
+	}
+
+	setenv("PATH", PATH, 1);
+	setenv("HOME", "/var/root", 1);
+	umask(022);
+	reboot(RB_DISABLE_CAD);			/* Ctrl-Alt-Del becomes SIGINT */
+	sigemptyset(&sigs);
+	sigaddset(&sigs, SIGCHLD);
+	sigaddset(&sigs, SIGTERM);
+	sigaddset(&sigs, SIGINT);
+	sigaddset(&sigs, SIGUSR2);
+	sigaddset(&sigs, SIGPIPE);
+	sigprocmask(SIG_BLOCK, &sigs, NULL);
+	sfd = signalfd(-1, &sigs, SFD_CLOEXEC | SFD_NONBLOCK);
+
+	/* 1. the kernel's file systems; the console's messages kept to errors */
+	kernel_fs();
+	write_file("/proc/sys/kernel/printk", "3");
+	say("start");
+
+	/* 2. the modules */
+	modules();
+
+	/* 3. Data, the overlays */
+	if (data())
+		overlays();
+
+	/* 4. swap */
+	swap();
+
+	/* 5. the name, the network */
+	network();
+	char addr[16], ssh[8];
+	setting(NETWORK_INF, "address", addr, sizeof(addr), "dhcp");
+	setting(NETWORK_INF, "ssh", ssh, sizeof(ssh), "off");
+	servers[0].on = strcasecmp(addr, "dhcp") == 0 && access(servers[0].argv[0], X_OK) == 0;
+
+	/* 6. the first person */
+	first_person();
+
+	/* 7. SSH when an admin turned it on */
+	servers[1].on = yes(ssh) && access(servers[1].argv[0], X_OK) == 0;
+	if (servers[1].on)
+		sshd_setup();
+	for (int i = 0; i < NSERVERS; i++)
+		if (servers[i].on)
+			start(&servers[i]);
+	say("%s%s; SSH %s", servers[0].on ? "dhcpcd" : "no DHCP", "", servers[1].on ? "on" : "off");
+
+	ctl = control_socket();
+	if (problems)
+		say("ready, %d steps failed", problems);
+	else
+		say("ready");
+
+	/* reap, restart, answer */
+	for (;;) {
+		struct pollfd p[2] = { { sfd, POLLIN, 0 }, { ctl, POLLIN, 0 } };
+		struct signalfd_siginfo si;
+		time_t now = time(NULL), next = 0;
+		int status;
+		pid_t pid;
+
+		for (int i = 0; i < NSERVERS; i++)
+			if (servers[i].on && !servers[i].pid && servers[i].again && (!next || servers[i].again < next))
+				next = servers[i].again;
+		poll(p, ctl >= 0 ? 2 : 1, next ? (next > now ? (int)(next - now) * 1000 : 0) : -1);
+		while (read(sfd, &si, sizeof(si)) == sizeof(si)) {
+			if (si.ssi_signo == SIGTERM || si.ssi_signo == SIGINT)
+				stop_all(sfd, RB_AUTOBOOT);
+			if (si.ssi_signo == SIGUSR2)
+				stop_all(sfd, RB_POWER_OFF);
+		}
+		while ((pid = waitpid(-1, &status, WNOHANG)) > 0)
+			for (int i = 0; i < NSERVERS; i++)
+				if (servers[i].pid == pid) {
+					servers[i].pid = 0;
+					servers[i].again = time(NULL) + 1;
+					if (servers[i].on)
+						say("%s ended (%d): restarting; its log: %s", servers[i].name,
+						    WIFEXITED(status) ? WEXITSTATUS(status) : -WTERMSIG(status),
+						    last_line(servers[i].name));
+				}
+		now = time(NULL);
+		for (int i = 0; i < NSERVERS; i++)
+			if (servers[i].on && !servers[i].pid && servers[i].again && servers[i].again <= now) {
+				servers[i].again = 0;
+				start(&servers[i]);
+			}
+		if (ctl >= 0 && (p[1].revents & POLLIN)) {
+			int fd = accept4(ctl, NULL, NULL, SOCK_CLOEXEC);
+
+			if (fd >= 0)
+				serve_client(fd, sfd);
+		}
+	}
+}

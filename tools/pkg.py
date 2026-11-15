@@ -14,11 +14,13 @@
 #   meson     a meson cross build (a cross file, no target programs)
 #   make      the package's Makefile with the variables given
 #   custom    a function of its own (bzip2, OpenSSL's Configure)
+# Other keys: deps, pin, in_tree, install (more install targets), move (cports' rename), remove
+# (cports' uninstall), hook.
 # Every package is installed with DESTDIR into D:\claudelocal\gemx\out\pkg\NAME, then merged
 # into the sysroot (so later packages build against it) and into out\root, the system tree
 # mkdisk.py puts in the slots (/usr there is /System, D26).  Symlinks in an install go to
 # out\root.spec as spec lines (patches/e2fsprogs-win), copies into the sysroot.
-import hashlib, json, os, shutil, subprocess, sys, tarfile
+import hashlib, json, os, shutil, struct, subprocess, sys, tarfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -44,8 +46,11 @@ RECIPES = {
     # zlib with zlib-ng's speed; the zlib API (cports zlib-ng-compat)
     'zlib-ng': {'style': 'cmake', 'cmake': ['-DZLIB_COMPAT=ON', '-DZLIB_ENABLE_TESTS=OFF', '-DWITH_GTEST=OFF',
                                             '-DBUILD_TESTING=OFF'], 'deps': ['fortify-headers']},
+    # (cports removes the grep/diff/less wrappers: chimerautils has its own)
     'xz': {'style': 'autoconf', 'configure': ['--disable-nls', '--disable-doc', '--disable-static'],
-           'deps': ['fortify-headers']},
+           'deps': ['fortify-headers'],
+           'remove': ['usr/bin/' + n for n in ('xzgrep', 'xzfgrep', 'xzegrep', 'lzgrep', 'lzfgrep', 'lzegrep', 'xzdiff',
+                                                'lzdiff', 'xzcmp', 'lzcmp', 'xzless', 'xzmore', 'lzless', 'lzmore')]},
     'bzip2': {'style': 'custom', 'deps': ['fortify-headers']},
     # sys/cdefs.h, queue.h, tree.h, error.h: files in cports itself
     'musl-bsd-headers': {'style': 'cports-files', 'files': {
@@ -70,6 +75,39 @@ RECIPES = {
         '--libexecdir=/usr/libexec/chimerautils', '-Dchimera_realpath=enabled', '-Dtiny=enabled',
         '-Dzstd=disabled', '-Dpam=disabled', '-Dselinux=disabled'],
         'deps': ['acl', 'libedit', 'libxo', 'openssl', 'zlib-ng', 'xz', 'bzip2', 'ncurses', 'musl-bsd-headers']},
+    # bash needs GNU readline's own API (cports: libedit can't stand in for it here)
+    'readline': {'style': 'autoconf', 'configure': [
+        '--disable-static', '--enable-multibyte', '--with-curses', 'bash_cv_termcap_lib=libncursesw'],
+        'deps': ['ncurses']},
+    # the person's shell (GemBSD D12): cports' options
+    'bash': {'style': 'autoconf', 'configure': [
+        '--without-bash-malloc', '--with-curses', '--with-installed-readline', '--disable-nls',
+        'gl_cv_func_working_acl_get_file=yes', 'ac_cv_lib_error_at_line=no', 'ac_cv_header_sys_cdefs_h=no'],
+        'deps': ['ncurses', 'readline']},
+    # keys-only SSH (GemBSD D9): cports' options without PAM, Kerberos, security keys, X11
+    'openssh': {'style': 'autoconf', 'configure': [
+        '--datadir=/usr/share/ssh', '--sysconfdir=/etc/ssh', '--disable-wtmp', '--disable-utmp',
+        '--without-selinux', '--without-rpath', '--without-zlib-version-check', '--with-mantype=doc',
+        '--with-libedit', '--with-pid-dir=/run', '--with-privsep-user=nobody',
+        '--with-privsep-path=/var/chroot/ssh', '--disable-strip', '--without-pam',
+        'ac_cv_header_sys_cdefs_h=false'],
+        # cports: the defaults in /usr/share/ssh (confd.patch), an admin's changes in /etc/ssh
+        'move': [('etc/ssh', 'usr/share/ssh')],
+        'deps': ['openssl', 'zlib-ng', 'libedit']},
+    'dhcpcd': {'style': 'autoconf', 'configure': [
+        '--sbindir=/usr/bin', '--libexecdir=/usr/libexec', '--rundir=/run/dhcpcd', '--dbdir=/var/lib/dhcpcd',
+        '--privsepuser=_dhcpcd', '--enable-privsep', '--without-libpcap'], 'in_tree': True,
+        'deps': ['fortify-headers']},
+    # cports' options, but e2fsprogs' own libuuid and libblkid (no util-linux in the base) and no
+    # FUSE; the host tools pin the same source (mke2fs.exe)
+    'e2fsprogs': {'style': 'autoconf', 'pin': ('host', 'e2fsprogs-1.47.4'), 'configure': [
+        '--enable-elf-shlibs', '--enable-symlink-install', '--enable-relative-symlinks', '--disable-rpath',
+        '--disable-fsck', '--disable-uuidd', '--disable-fuse2fs', '--disable-nls', '--with-root-prefix=/usr',
+        '--sbindir=/usr/bin', '--without-udev-rules-dir', '--without-crond-dir', '--without-systemd-unit-dir',
+        'e2fsprogs_cv_struct_st_flags=no'],
+        'install': ['-j1', 'install-libs']},
+    'dosfstools': {'style': 'autoconf', 'configure': ['--enable-compat-symlinks', '--without-udev',
+                                                      '--sbindir=/usr/bin']},
     # the system's OpenSSL 3 (D9 of GemBSD carried over); the host tools pin its source
     'openssl': {'style': 'custom', 'pin': ('host', 'openssl-3.6.5'), 'deps': ['zlib-ng']},
 }
@@ -200,9 +238,10 @@ def tool_env():
     e = hostw.env()
     fw = lambda p: p.replace('\\', '/')
     # the runtime and linker choice live in CC (libtool drops --rtlib and -fuse-ld from link lines);
-    # -Qunused-arguments keeps the link-only flags quiet on compiles, else -Werror checks fail
+    # -Qunused-arguments keeps the link-only flags quiet on compiles, else -Werror checks fail;
+    # Gem-X's loader too (a link line without LDFLAGS got clang's /lib/ld-musl-x86_64.so.1: libxo's xo)
     base = ('--target=%s --sysroot=%s -resource-dir=%s --rtlib=compiler-rt --unwindlib=libunwind '
-            '-fuse-ld=lld -Qunused-arguments' % (TARGET, fw(S), fw(sysroot.RESOURCE)))
+            '-fuse-ld=lld -Qunused-arguments -Wl,--dynamic-linker=%s' % (TARGET, fw(S), fw(sysroot.RESOURCE), LOADER))
     fortify = os.path.join(S, 'usr', 'include', 'fortify')
     cflags = HARDEN + (' -isystem %s -D_FORTIFY_SOURCE=3' % fw(fortify) if os.path.isdir(fortify) else '')
     e.update({
@@ -218,7 +257,17 @@ def tool_env():
         # programs some packages build to run during the build (ncurses' make_hash ...)
         'BUILD_CC': 'clang', 'CC_FOR_BUILD': 'clang',
         # (NCURSES_STATIC: ncurses' headers would use DLL imports on Windows)
-        'BUILD_CPPFLAGS': '-DNCURSES_STATIC -isystem ' + fw(hostw.HINC), 'CPPFLAGS_FOR_BUILD': '-isystem ' + fw(hostw.HINC),
+        'BUILD_CPPFLAGS': '-DNCURSES_STATIC -isystem ' + fw(hostw.HINC),
+        # (bash's mkbuiltins calls mkdir with a mode: the compat header and library)
+        'CPPFLAGS_FOR_BUILD': '-isystem %s -include winhost.h' % fw(hostw.HINC),
+        'LDFLAGS_FOR_BUILD': '-L%s %s %s' % (fw(hostw.LIB), fw(os.path.join(hostw.LIB, 'binmode.o')),
+                                             fw(os.path.join(hostw.LIB, 'libwinhost.a'))),
+        # (e2fsprogs' names for the same: its table generators and subst)
+        'BUILD_CFLAGS': '-isystem %s -include winhost.h' % fw(hostw.HINC),
+        'BUILD_LDFLAGS': '-L%s %s %s' % (fw(hostw.LIB), fw(os.path.join(hostw.LIB, 'binmode.o')),
+                                         fw(os.path.join(hostw.LIB, 'libwinhost.a'))),
+        # OpenSSH's configure finds no sh (no .exe) and takes SH only as an absolute path
+        'SH': fw(os.path.join(hostw.BIN, 'sh.exe')),
         'NINJA': fw(sysroot.NINJA),                     # meson looks for it on PATH otherwise
         'PKG_CONFIG': fw(os.path.join(hostw.BIN, 'pkg-config.exe')),
         'PKG_CONFIG_LIBDIR': ';'.join(fw(os.path.join(S, 'usr', d, 'pkgconfig')) for d in ('lib', 'share')),
@@ -275,6 +324,38 @@ def unpack(name):
             os.path.join(GEMX, 'tmp', name + '-patch.log'))
     open(stamp, 'w').close()
     return top
+
+
+def drop_runpath(path):
+    """An ELF file's DT_RPATH/DT_RUNPATH entries removed, the rest of .dynamic moved up (what
+    patchelf --remove-rpath does): Gem-X's libraries are all in /System/lib, and meson keeps the
+    sysroot's lib folder as an install RUNPATH for libraries it found by their full path.
+    True if the file changed."""
+    with open(path, 'rb') as f:
+        data = bytearray(f.read())
+    if data[:4] != b'\x7fELF' or data[4] != 2:
+        return False
+    phoff = struct.unpack_from('<Q', data, 32)[0]
+    phentsize, phnum = struct.unpack_from('<HH', data, 54)
+    for i in range(phnum):
+        p_type, _, off, _, _, size, _, _ = struct.unpack_from('<IIQQQQQQ', data, phoff + i * phentsize)
+        if p_type != 2:
+            continue
+        entries = []
+        for k in range(0, size, 16):
+            tag, val = struct.unpack_from('<qQ', data, off + k)
+            if tag == 0:
+                break
+            entries.append((tag, val))
+        keep = [e for e in entries if e[0] not in (15, 29)]
+        if len(keep) == len(entries):
+            return False
+        body = b''.join(struct.pack('<qQ', a, b) for a, b in keep)
+        data[off:off + size] = body + bytes(size - len(body))      # zeros: DT_NULL entries
+        with open(path, 'wb') as f:
+            f.write(data)
+        return True
+    return False
 
 
 def merge(name):
@@ -336,11 +417,13 @@ def build(name, done=None):
     if style == 'autoconf':
         args = ['--host=' + TARGET, '--build=x86_64-w64-mingw32', '--prefix=/usr', '--sysconfdir=/etc',
                 '--localstatedir=/var', '--libdir=/usr/lib'] + r.get('configure', [])
+        if r.get('in_tree'):                    # configure writes into the source tree (dhcpcd)
+            obj = src
         rel = os.path.relpath(src, obj).replace('\\', '/')
         run([os.path.join(hostw.BIN, 'busybox.exe'), 'sh', '-c', '%s/configure %s' % (rel, ' '.join(
             "'%s'" % a for a in args))], obj, env, log)
         run([make, '-j4'], obj, env, log)
-        run([make, 'install', 'DESTDIR=' + fw(dest)], obj, env, log)
+        run([make, 'install', 'DESTDIR=' + fw(dest)] + r.get('install', []), obj, env, log)
     elif style == 'make':
         run([make, '-C', fw(src)] + r.get('make', []), obj, env, log)
         run([make, '-C', fw(src)] + r.get('make', []) + ['DESTDIR=' + fw(dest)] + r.get('install', ['install']),
@@ -371,6 +454,17 @@ def build(name, done=None):
         die('unknown style ' + style)
     if r.get('hook'):
         HOOKS[r['hook']](src, obj, dest, env)
+    for a, b in r.get('move', []):          # cports' rename()
+        os.makedirs(os.path.dirname(os.path.join(dest, *b.split('/'))), exist_ok=True)
+        os.rename(os.path.join(dest, *a.split('/')), os.path.join(dest, *b.split('/')))
+    for rel in r.get('remove', []):         # cports' uninstall()
+        p = os.path.join(dest, *rel.split('/'))
+        if os.path.islink(p) or os.path.isfile(p):
+            os.remove(p)
+    n = sum(drop_runpath(os.path.join(rt, f)) for rt, _, fs in os.walk(dest) for f in fs
+            if not os.path.islink(os.path.join(rt, f)))
+    if n:
+        print('pkg: %s: RUNPATH removed from %d files' % (name, n))
     merge(name)
     done.add(name)
     print('pkg: %s built' % name)

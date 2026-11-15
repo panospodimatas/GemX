@@ -1,0 +1,12 @@
+# Gem-X: built on Windows, the test program is a Linux binary busybox never calls executable
+--- a/configure
++++ b/configure
+@@ -643,7 +643,7 @@
+ EOF
+ _CC=false
+ if $XCC _test.c -o _test >/dev/null 2>&3; then
+-	[ -x _test ] && _CC=true
++	[ -f _test ] && _CC=true
+ fi
+ rm -rf _test.* _test
+ if ! $_CC; then

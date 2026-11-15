@@ -13,6 +13,11 @@
 #       Gem-X-Data (ext4 with case folding and a journal); the kernel gets slot A's verity table in
 #       its built-in command line (dm-mod.create=).  ext4 images come from mke2fs.exe
 #       (tools\hostw.py) with patches/e2fsprogs-win's case folding and spec lines.
+#   py -I tools\mkdisk.py base0 [MACHINE]
+#       X2's test disk: disk0's partitions, the slot holding the listed userland
+#       (tools/userland.list, assembled and checked by tools/userland.py), INIT as
+#       /System/libexec/init and the kernel's modules in /System/Modules; Data holds network.inf
+#       with ssh = on and the gate's first person (gate, an admin, out\base0\gate_key.pub).
 import hashlib, os, shutil, struct, subprocess, sys, uuid, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -156,8 +161,19 @@ def mke2fs(image, stage, size_mb, label, uuid_, journal=False, exact=(), spec=No
     env['E2FS_CASEFOLD_ROOT'] = '1'
     env['E2FS_CASEFOLD_EXACT'] = ':'.join(exact)
     env['E2FSPROGS_FAKE_TIME'] = str(EPOCH)
-    if spec:
-        env['E2FS_SPEC'] = spec
+    # modes and owners: Windows' stat gives folders 0777 and files 0666, so every staged folder
+    # gets 0755 and every file 0644, root's, before SPEC's own lines (which win: applied later)
+    defaults = ['m / 0755 0 0']
+    for root, dirs, files in os.walk(stage):
+        rel = os.path.relpath(root, stage).replace(os.sep, '/')
+        rel = '' if rel == '.' else '/' + rel
+        defaults += ['m %s/%s 0755 0 0' % (rel, d) for d in dirs] + ['m %s/%s 0644 0 0' % (rel, f) for f in files]
+    full = image + '.spec'
+    with open(full, 'w', newline='\n') as f:
+        f.write('\n'.join(defaults) + '\n')
+        if spec:
+            f.write(open(spec, encoding='utf-8').read())
+    env['E2FS_SPEC'] = full
     clashes = fold_clashes(stage, exact)
     if clashes:
         die('%s: names that fold together (D27):\n  %s' % (label, '\n  '.join(clashes)))
@@ -179,19 +195,21 @@ def mke2fs(image, stage, size_mb, label, uuid_, journal=False, exact=(), spec=No
     return image
 
 
-def d26_tree(stage, init):
-    """The slot's tree (D26) with INIT as /System/bin/init; returns the spec lines."""
+def d26_tree(stage, init=None):
+    """The slot's tree (D26), with INIT as /System/bin/init when given; returns the spec lines."""
     kernel.case_sensitive(stage)            # exact folders may hold names differing in case
     for d in ('Applications', 'Media', 'home', 'dev', 'proc', 'sys', 'run', 'tmp', 'var',
               'System/Settings', 'System/Fonts', 'System/bin', 'System/lib', 'System/libexec', 'System/share',
               'System/include/linux', 'System/Drivers/Firmware', 'System/Modules',
               'System/GEM/Applications', 'System/GEM/bin', 'System/GEM/lib', 'System/GEM/libexec', 'System/GEM/share'):
         os.makedirs(os.path.join(stage, *d.split('/')), exist_ok=True)
-    shutil.copyfile(init, os.path.join(stage, 'System', 'bin', 'init'))
-    open(os.path.join(stage, 'System', 'Settings', 'hostname'), 'w', newline='\n').write('gemx\n')
-    return ['l /bin System/bin', 'l /usr System', 'l /etc System/Settings',
-            'm /System/bin/init 0755 0 0', 'm /tmp 1777 0 0',
+    spec = ['l /bin System/bin', 'l /usr System', 'l /etc System/Settings', 'm /tmp 1777 0 0',
             'r /lost+found']                # the read-only slot needs none (Data keeps its own)
+    if init:
+        shutil.copyfile(init, os.path.join(stage, 'System', 'bin', 'init'))
+        spec.append('m /System/bin/init 0755 0 0')
+    open(os.path.join(stage, 'System', 'Settings', 'hostname'), 'w', newline='\n').write('gemx\n')
+    return spec
 
 
 def disk0(machine='qemu'):
@@ -245,10 +263,91 @@ def disk0(machine='qemu'):
                (LINUX_FS_TYPE, 'Gem-X-Data', data, 64 * MB)], (1 + 64 + 48 + 48 + 16 + 64 + 1) * MB)
 
 
+# ---- X2: the listed userland, INIT, modules, the first person ----------------------------------
+def tree_size(root):
+    return sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(root) for f in fs)
+
+
+def gate_key(out):
+    """The gates' SSH key (a test key, made once; not a secret: it opens only the gate machines)."""
+    key = os.path.join(out, 'gate_key')
+    if not os.path.exists(key):
+        os.makedirs(out, exist_ok=True)
+        r = subprocess.run([shutil.which('ssh-keygen') or 'ssh-keygen', '-q', '-t', 'ed25519', '-N', '', '-C', 'gemx-gate',
+                            '-f', key])
+        if r.returncode:
+            die('ssh-keygen failed')
+    return open(key + '.pub', encoding='utf-8').read().strip()
+
+
+def base0(machine='qemu'):
+    """X2's test disk: the listed userland in slot A (and B), INIT as process 1, the modules,
+    Data with SSH on and the gate's first person."""
+    import userland, verity
+    work = os.path.join(OUT, 'disk', 'base0')
+    out = os.path.join(OUT, 'base0')
+    if os.path.isdir(work):
+        hostw.rmtree(work)
+    os.makedirs(work)
+    # the kernel's modules: built (and signed) with any command line; the slot's own kernel is
+    # relinked below with its verity table, the modules and their signing key stay the same
+    mods = os.path.join(OUT, 'kernel', machine, 'modules')
+    if not os.path.exists(os.path.join(mods, 'modules.alias')):
+        kernel.build(machine, kernel.DEFAULT_CMDLINE)
+    stage = os.path.join(work, 'slot')
+    spec = d26_tree(stage)
+    st, wanted = userland.assemble(stage)
+    problems, elves = userland.check(st, wanted)
+    for p in problems:
+        print('mkdisk: userland: ' + p)
+    if problems:
+        die('the userland check failed')
+    for f in os.listdir(mods):
+        shutil.copyfile(os.path.join(mods, f), os.path.join(stage, 'System', 'Modules', f))
+        spec.append('m /System/Modules/%s 0644 0 0' % f)
+    spec += st.spec
+    specf = os.path.join(work, 'slot.spec')
+    open(specf, 'w', newline='\n').write('\n'.join(spec) + '\n')
+    size_mb = (tree_size(stage) * 13 // 10 // MB + 16 + 7) // 8 * 8
+    slot = mke2fs(os.path.join(work, 'slot.ext4'), stage, size_mb, 'Gem-X-A',
+                  str(uuid.uuid5(uuid.NAMESPACE_URL, 'gemx:base0:slot')), exact=['/System/include'], spec=specf)
+    v = verity.make(slot, salt=hashlib.sha256(b'gemx:base0:Gem-X-A').digest())
+    print('mkdisk: slot %d MB, %d ELF files checked, %d blocks, root hash %s' % (size_mb, elves, v['data_blocks'],
+                                                                                v['root']))
+    # Data: disk0's folders, network.inf (an admin's change: SSH on), the first person
+    dstage = os.path.join(work, 'data')
+    for d in ('home', 'Applications', 'Settings', '.overlay/Applications', '.overlay/Settings', 'db/gem', 'log',
+              'tmp', 'root'):
+        os.makedirs(os.path.join(dstage, *d.split('/')))
+    open(os.path.join(dstage, 'Settings', 'network.inf'), 'w', newline='\n').write(
+        '; base0: the gate machine\nname = gemx-base0\naddress = dhcp\nssh = on\n')
+    open(os.path.join(dstage, 'db', 'gem', 'first-person'), 'w', newline='\n').write(
+        'name = gate\nadmin = yes\nkey = %s\n' % gate_key(out))
+    dspec = os.path.join(work, 'data.spec')
+    open(dspec, 'w', newline='\n').write('m /tmp 1777 0 0\nm /root 0700 0 0\nm /db/gem/first-person 0600 0 0\n')
+    data = mke2fs(os.path.join(work, 'data.ext4'), dstage, 128, 'Gem-X-Data',
+                  str(uuid.uuid5(uuid.NAMESPACE_URL, 'gemx:base0:data')), journal=True, spec=dspec)
+    swap = os.path.join(work, 'swap.img')
+    with open(swap, 'wb') as f:
+        f.truncate(64 * MB)
+    cmdline = ('dm-mod.create="%s" dm-mod.waitfor=PARTLABEL=Gem-X-A root=/dev/dm-0 rootfstype=ext4 ro rootwait '
+               'console=ttyS0,115200 init=/System/libexec/init' % verity.table('gemx-a', 'PARTLABEL=Gem-X-A', v))
+    kernel.build(machine, cmdline)
+    bz = os.path.join(OUT, 'kernel', machine, 'bzImage')
+    esp = os.path.join(work, 'esp.img')
+    fat.make(esp, 64, 'EFI', {'EFI/BOOT/BOOTX64.EFI': bz, 'EFI/GEMX/A.EFI': bz, 'EFI/GEMX/B.EFI': bz})
+    os.makedirs(out, exist_ok=True)
+    part = os.path.getsize(slot) // MB + 8
+    write_gpt(os.path.join(out, 'disk.img'),
+              [(ESP_TYPE, 'EFI', esp, 64 * MB), (LINUX_FS_TYPE, 'Gem-X-A', slot, part * MB),
+               (LINUX_FS_TYPE, 'Gem-X-B', slot, part * MB), (SWAP_TYPE, 'Gem-X-Swap', swap, 64 * MB),
+               (LINUX_FS_TYPE, 'Gem-X-Data', data, 128 * MB)], (1 + 64 + 2 * part + 64 + 128 + 1) * MB)
+
+
 def main(argv):
-    if not argv or argv[0] not in ('boot0', 'disk0'):
-        die('usage: mkdisk.py boot0|disk0 [MACHINE]')
-    {'boot0': boot0, 'disk0': disk0}[argv[0]](*argv[1:])
+    if not argv or argv[0] not in ('boot0', 'disk0', 'base0'):
+        die('usage: mkdisk.py boot0|disk0|base0 [MACHINE]')
+    {'boot0': boot0, 'disk0': disk0, 'base0': base0}[argv[0]](*argv[1:])
 
 
 if __name__ == '__main__':

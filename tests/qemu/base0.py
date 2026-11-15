@@ -1,0 +1,247 @@
+# base0.py - gate base0 (X2): INIT as process 1, the listed userland, accounts, SSH keys only
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+#   py -I tests\qemu\base0.py [DISK]
+#
+# Boots a copy of D:\claudelocal\gemx\out\base0\disk.img (tools\mkdisk.py base0) twice under
+# QEMU (WHPX, q35, OVMF, virtio, user networking with the guest's port 22 at 127.0.0.1:2231).
+# Boot 1: INIT's steps on the console (the modules by their aliases, Data, the overlays, swap
+# through dm-crypt, the first person, dhcpcd, sshd, "ready"); then over SSH as the first person
+# (gate, an admin, out\base0\gate_key): keys only, the home and its folders, names folding in
+# the home but not in ~/Developer/Exact, swap and the network, the listed programs running, the
+# read-only slot, INIT's status; "poweroff" through INIT's socket.  Boot 2: the same host key,
+# the account and its files kept, Data clean, the first person not made again; "reboot".
+import os, re, shutil, subprocess, sys, time
+
+QEMU_DIR = r'C:\Program Files\qemu'
+QEMU = os.path.join(QEMU_DIR, 'qemu-system-x86_64.exe')
+OUT = os.path.join('D:\\claudelocal', 'gemx', 'out', 'base0')
+PORT = 2231
+SSH = shutil.which('ssh') or r'C:\Program Files\Git\usr\bin\ssh.exe'
+
+checks = []
+
+
+def check(name, ok, detail=''):
+    checks.append(ok)
+    print('base0: %-46s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail) if detail else ''))
+    sys.stdout.flush()
+
+
+class Machine:
+    def __init__(self, disk, n):
+        self.log = os.path.join(OUT, 'serial%d.log' % n)
+        if os.path.exists(self.log):
+            os.remove(self.log)
+        f = lambda p: p.replace(os.sep, '/')
+        args = [QEMU, '-name', 'gemx-base0', '-M', 'q35', '-accel', 'whpx,kernel-irqchip=off', '-accel', 'tcg',
+                '-cpu', 'host', '-smp', '4', '-m', '1G',
+                '-drive', 'if=pflash,format=raw,readonly=on,file=%s' % f(os.path.join(QEMU_DIR, 'share', 'edk2-x86_64-code.fd')),
+                '-drive', 'if=pflash,format=raw,file=%s' % f(os.path.join(OUT, 'efivars.fd')),
+                '-drive', 'file=%s,format=raw,if=virtio' % f(disk),
+                '-netdev', 'user,id=n0,hostfwd=tcp:127.0.0.1:%d-:22' % PORT, '-device', 'virtio-net-pci,netdev=n0',
+                '-device', 'virtio-rng-pci',
+                '-chardev', 'file,id=s0,path=%s' % f(self.log), '-serial', 'chardev:s0',
+                '-display', 'none', '-vga', 'std', '-no-reboot']
+        self.p = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.t0 = time.time()
+
+    def text(self):
+        return open(self.log, 'rb').read().decode('utf-8', 'replace').replace('\r', '') if os.path.exists(self.log) else ''
+
+    def wait_for(self, pattern, secs):
+        end = time.time() + secs
+        while time.time() < end:
+            if re.search(pattern, self.text(), re.M):
+                return True
+            if self.p.poll() is not None:
+                return bool(re.search(pattern, self.text(), re.M))
+            time.sleep(0.5)
+        return False
+
+    def ended(self, secs):
+        try:
+            self.p.wait(secs)
+            return True
+        except subprocess.TimeoutExpired:
+            return False
+
+    def kill(self):
+        if self.p.poll() is None:
+            self.p.kill()
+            self.p.wait()
+
+
+def ssh(cmd, user='gate', extra=(), timeout=60):
+    """(exit code, output) of CMD run over SSH with the gate's key; the host key checked against
+    out\\base0\\known_hosts (made at the first connection)."""
+    args = [SSH, '-p', str(PORT), '-i', os.path.join(OUT, 'gate_key'), '-o', 'IdentitiesOnly=yes',
+            '-o', 'UserKnownHostsFile=' + os.path.join(OUT, 'known_hosts').replace(os.sep, '/'),
+            '-o', 'StrictHostKeyChecking=accept-new', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10',
+            '-o', 'LogLevel=ERROR'] + list(extra) + ['%s@127.0.0.1' % user, cmd]
+    try:
+        r = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return -1, 'timeout'
+    return r.returncode, (r.stdout + r.stderr).replace('\r', '').strip()
+
+
+def ssh_ready(secs=60):
+    end = time.time() + secs
+    while time.time() < end:
+        if ssh('true', timeout=15)[0] == 0:
+            return True
+        time.sleep(1)
+    return False
+
+
+def console_checks(t):
+    said = lambda pat: re.search(pat, t, re.M)
+    check('process 1 is INIT, started', bool(said(r'^Gem-X INIT: start$')))
+    check('modules loaded by their aliases', bool(said(r'^Gem-X INIT: module virtio_net$')) and
+          bool(said(r'^Gem-X INIT: modules: \d+ loaded')), (said(r'^Gem-X INIT: modules: .*$') or [''])[0])
+    check('modules signed (no taint)', not said(r'module verification failed|tainting kernel'))
+    check('Data checked and on /var', bool(said(r'^Gem-X INIT: Data: e2fsck -p /dev/vda5: [01]$')) and
+          bool(said(r'^Gem-X INIT: Data: /dev/vda5 on /var$')))
+    check('overlays, /home, /tmp, /Media', bool(said(r'^Gem-X INIT: overlays /Applications, /System/Settings')))
+    m = said(r'^Gem-X INIT: swap: (/dev/dm-\d+) through dm-crypt on /dev/vda4, (\d+) MB$')
+    check('swap through dm-crypt', bool(m), m.group(0)[12:] if m else '')
+    check('dhcpcd; SSH on (network.inf on Data)', bool(said(r'^Gem-X INIT: dhcpcd; SSH on$')))
+    check('INIT ready, no step failed', bool(said(r'^Gem-X INIT: ready$')),
+          (said(r'^Gem-X INIT: ready.*$') or [''])[0])
+
+
+def boot1(disk):
+    m = Machine(disk, 1)
+    try:
+        ok = m.wait_for(r'^Gem-X INIT: ready', 120)
+        check('boot 1: INIT ready', ok, '%.1f s' % (time.time() - m.t0))
+        t = m.text()
+        console_checks(t)
+        check('the first person made (gate, an admin)', bool(re.search(r'^Gem-X INIT: first person: gate, an admin$', t, re.M)))
+        up = ssh_ready()
+        check('SSH: the key logs in', up)
+        if not up:
+            return m
+        r, o = ssh('id')
+        check('gate is uid 1000, in wheel', r == 0 and o.startswith('uid=1000(gate) gid=1000(gate)') and '10(wheel)' in o, o)
+        r, o = ssh('true', extra=['-o', 'PubkeyAuthentication=no', '-o', 'PreferredAuthentications=password,keyboard-interactive'])
+        check('SSH: no passwords', r != 0 and 'publickey' in o, o.splitlines()[-1] if o else '')
+        r, o = ssh('true', user='root')
+        check('SSH: no root', r != 0, o.splitlines()[-1] if o else '')
+        r, o = ssh('echo $SHELL; stat -f "%Lp %Su" ~; ls ~; ls -d ~/.config')
+        check('home 0700 with its folders, bash', o.split('\n') == ['/System/bin/bash', '700 gate',
+              'Desktop', 'Developer', 'Documents', 'Downloads', 'Music', 'Pictures', 'Videos', '/home/gate/.config'], o)
+        r, o = ssh('echo hi > ~/Hello.txt && cat ~/HELLO.TXT && ls ~ | grep -i hello')
+        check('names fold in the home, case kept', o == 'hi\nHello.txt', o)
+        r, o = ssh('cd ~/Developer/Exact && touch a A && ls | tr "\\n" " "; echo; lsattr -d ~ ~/Developer/Exact')
+        lines = o.split('\n')
+        check('~/Developer/Exact keeps exact names', len(lines) == 3 and lines[0].split() == ['A', 'a'] and
+              'F' in lines[1].split()[0] and 'F' not in lines[2].split()[0], o)
+        r, o = ssh('cat /proc/swaps | tail -1; d=$(basename $(tail -1 /proc/swaps | cut -d" " -f1)); '
+                   'cat /sys/block/$d/dm/name; ls /sys/block/$d/slaves')
+        check('swap on the dm-crypt device', len(o.split('\n')) == 3 and o.split('\n')[1:] == ['swap', 'vda4'], o)
+        r, o = ssh('uname -n; grep -c "10.0.2.15" /proc/net/fib_trie; grep nameserver /etc/resolv.conf')
+        check('name from network.inf, address by DHCP', o.split('\n')[:2] == ['gemx-base0', '2'] and '10.0.2.3' in o, o)
+        r, o = ssh('bash --version | head -1; ssh -V 2>&1; openssl version; dhcpcd --version | head -1; '
+                   'e2fsck -V 2>&1 | head -1; sh -c "echo \\$((6*7))"; awk "BEGIN{print 6*7}"; '
+                   'printf "b\\na\\n" | sort | head -1; echo abc | sed s/b/x/; '
+                   'echo gem | xz | xz -d; echo gem | bzip2 | bzip2 -d; echo gem | gzip | gzip -d; '
+                   'find /System/bin -name ls')
+        want = [r'GNU bash, version 5\.3', r'OpenSSH_10\.6p2', r'OpenSSL 3\.6\.5', r'dhcpcd 10\.5\.2', r'e2fsck 1\.47\.4',
+                '^42$', '^42$', '^a$', '^axc$', '^gem$', '^gem$', '^gem$', '^/System/bin/ls$']
+        lines = o.split('\n')
+        bad = [w for i, w in enumerate(want) if i >= len(lines) or not re.search(w, lines[i])]
+        check('the listed programs run', r == 0 and not bad, ('missing ' + ', '.join(bad)) if bad else '%d programs' % 13)
+        r, o = ssh('stat -f "%Lp %Su" / /System /System/bin /System/bin/ls /System/Settings/passwd /System/Settings/shadow '
+                   '/home /var /var/db | tr "\\n" ","')
+        check('modes and owners (not Windows\' 0777)', o == '755 root,755 root,755 root,755 root,644 root,600 root,'
+              '755 root,755 root,755 root,', o)
+        r, o = ssh('touch /System/x 2>&1; echo x >> /etc/passwd 2>&1; ls /System/Modules | tr "\\n" " "')
+        check('slot read-only; /etc root\'s alone', 'Read-only file system' in o and 'Permission denied' in o, o)
+        r, o = ssh('/System/libexec/init status; /System/libexec/account list')
+        check('INIT status: no problems, servers up', re.search(r'^problems 0$', o, re.M) is not None and
+              re.search(r'^dhcpcd on [1-9]\d* 1$', o, re.M) is not None and re.search(r'^sshd on [1-9]\d* 1$', o, re.M) is not None,
+              ' / '.join(o.split('\n')))
+        check('account list: gate, admin', re.search(r'^gate 1000 admin /home/gate gate$', o, re.M) is not None)
+        r, o = ssh('poweroff')
+        check('poweroff through INIT\'s socket', 'ok' in o, o)
+        ended = m.ended(60)
+        t = m.text()
+        check('QEMU ended; Data unmounted', ended and re.search(r'^Gem-X INIT: power off$', t, re.M) is not None and
+              re.search(r'^Gem-X INIT: Data unmounted$', t, re.M) is not None)
+    finally:
+        m.kill()
+    return m
+
+
+def gxrun_probe():
+    """tests/boot/gxprobe.c built for Gem-X, run on this machine through tools/gxrun.py."""
+    repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    sys.path.insert(0, os.path.join(repo, 'tools'))
+    import pkg
+    env = pkg.tool_env()
+    cc = env['CC'].split()
+    exe = os.path.join(OUT, 'gxprobe')
+    r = subprocess.run([shutil.which(cc[0], path=env['PATH'])] + cc[1:] + env['CFLAGS'].split() + ['-fPIE', '-pie'] +
+                       env['LDFLAGS'].split() + [os.path.join(repo, 'tests', 'boot', 'gxprobe.c'), '-o', exe], env=env)
+    if r.returncode:
+        return -1, 'gxprobe.c did not build'
+    e = dict(os.environ, GXRUN_PORT=str(PORT))
+    stale = os.path.join(os.path.dirname(OUT), 'gxrun', 'known_hosts_%d' % PORT)     # a new Data, a new host key
+    if os.path.exists(stale):
+        os.remove(stale)
+    r = subprocess.run([sys.executable, '-I', os.path.join(repo, 'tools', 'gxrun.py'), exe, 'a', 'b c'],
+                       capture_output=True, text=True, env=e, timeout=60)
+    return r.returncode, (r.stdout + r.stderr).replace('\r', '').strip()
+
+
+def boot2(disk):
+    m = Machine(disk, 2)
+    try:
+        ok = m.wait_for(r'^Gem-X INIT: ready', 120)
+        t = m.text()
+        check('boot 2: INIT ready, no step failed', ok and re.search(r'^Gem-X INIT: ready$', t, re.M) is not None,
+              '%.1f s' % (time.time() - m.t0))
+        check('Data clean (e2fsck -p: 0)', re.search(r'^Gem-X INIT: Data: e2fsck -p /dev/vda5: 0$', t, re.M) is not None)
+        check('the first person not made again', 'first person' not in t)
+        up = ssh_ready()
+        r, o = ssh('cat ~/hello.txt; id -un') if up else (1, '')
+        check('same host key; the account and its file kept', up and o == 'hi\ngate', o)
+        r, o = gxrun_probe()
+        check('gxrun.py runs a program there', r == 3 and o == 'gxprobe on Linux gemx-base0: [a] [b c]', '%d: %s' % (r, o))
+        r, o = ssh('reboot')
+        ended = m.ended(60)
+        check('reboot through INIT\'s socket', 'ok' in o and ended and
+              re.search(r'^Gem-X INIT: restart$', m.text(), re.M) is not None, o)
+        t = m.text()
+    finally:
+        m.kill()
+    return t
+
+
+def main(argv):
+    src = argv[0] if argv else os.path.join(OUT, 'disk.img')
+    if not os.path.exists(src):
+        sys.exit('base0: no %s (py -I tools\\mkdisk.py base0)' % src)
+    disk = os.path.join(OUT, 'run.img')
+    shutil.copyfile(src, disk)
+    shutil.copy(os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd'), os.path.join(OUT, 'efivars.fd'))
+    kh = os.path.join(OUT, 'known_hosts')
+    if os.path.exists(kh):
+        os.remove(kh)
+    m1 = boot1(disk)
+    t1 = m1.text()
+    t2 = boot2(disk)
+    check('no kernel warnings or oopses', not re.search(r'WARNING:|Oops|BUG:|Call Trace', t1 + t2))
+    print('base0: %d of %d checks passed' % (sum(checks), len(checks)))
+    if not all(checks):
+        print('--- serial log tail (boot 1) ---')
+        print('\n'.join(t1.splitlines()[-40:]))
+        sys.exit(1)
+    print('base0: PASSED')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

@@ -68,6 +68,8 @@ long sysconf(int name);
 #ifndef SIGCHLD
 #define SIGCHLD 17
 #endif
+/* POSIX's name for MinGW's signal set (bash's sig.h, in its build helpers) */
+typedef _sigset_t sigset_t;
 
 /* processes: no fork on Windows; libsubcmd's pager and run-command paths fail cleanly */
 #include <process.h>

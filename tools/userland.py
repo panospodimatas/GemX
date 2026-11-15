@@ -1,0 +1,314 @@
+# userland.py - the listed userland: the slot's tree assembled from tools/userland.list and
+# checked (D10, plan section 7; from GemBSD's nbcheck.py)
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+#   py -I tools\userland.py check     assemble into D:\claudelocal\gemx\out\disk\userland and check
+#
+# assemble(stage) puts every listed package's install tree (D:\claudelocal\gemx\out\pkg\NAME,
+# from tools/pkg.py) into STAGE the D26 way: usr/bin, usr/sbin, bin and sbin into /System/bin,
+# usr/lib into /System/lib, usr/libexec into /System/libexec, usr/share into /System/share, etc
+# into /System/Settings.  Left out: headers, static and libtool archives, pkg-config and CMake
+# files, manuals, info and docs (the Developer component's, X9), var (INIT makes Data's
+# folders), the unversioned lib*.so links.  gemx-init adds INIT, the account tool, init/settings
+# (into /System/Settings) and init/share (into /System/share), which replace a package's file of
+# the same name.  It returns the spec lines for
+# mke2fs (links, modes: programs and libraries 0755, files 0644, shadow 0600).
+#
+# check(stage, wanted) then fails on: a listed file missing; a link whose target isn't in the
+# slot; an ELF program whose loader isn't /System/lib/ld-musl-x86_64.so.1, that has an RPATH or
+# RUNPATH, that isn't position-independent, or that needs a library the slot lacks (DT_NEEDED
+# by soname, in /System/lib); a set-uid or set-gid mode (none on Gem-X, plan section 8).
+import os, posixpath, shutil, struct, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import hostw, sysroot  # noqa: E402
+
+GEMX = hostw.GEMX
+PKG = os.path.join(GEMX, 'out', 'pkg')
+LIST = os.path.join(HERE, 'userland.list')
+LOADER = '/System/lib/ld-musl-x86_64.so.1'
+MAP = [('usr/bin/', 'System/bin/'), ('usr/sbin/', 'System/bin/'), ('bin/', 'System/bin/'), ('sbin/', 'System/bin/'),
+       ('usr/libexec/', 'System/libexec/'), ('usr/lib/', 'System/lib/'), ('lib/', 'System/lib/'),
+       ('usr/share/', 'System/share/'), ('etc/', 'System/Settings/')]
+DROP_DIRS = ('usr/include/', 'usr/lib/pkgconfig/', 'usr/lib/cmake/', 'usr/share/man/', 'usr/share/info/',
+             'usr/share/doc/', 'usr/share/aclocal/', 'usr/share/pkgconfig/', 'usr/share/gtk-doc/', 'var/')
+
+
+def die(msg):
+    sys.exit('userland: ' + msg)
+
+
+def read_list():
+    """[(package, [wanted paths])] in the list's order."""
+    out = []
+    for line in open(LIST, encoding='utf-8'):
+        w = line.split('#', 1)[0].split()
+        if w:
+            out.append((w[0], [x if x.startswith('/') else '/System/bin/' + x for x in w[1:]]))
+    return out
+
+
+def slot_path(rel):
+    """A package's path (usr/bin/ls) as the slot's (System/bin/ls), or None when it's left out."""
+    rel = rel.replace('\\', '/')
+    if any(rel.startswith(d) for d in DROP_DIRS) or rel.endswith(('.a', '.la')):
+        return None
+    for a, b in MAP:
+        if rel.startswith(a):
+            return b + rel[len(a):]
+    return None
+
+
+class Stage:
+    def __init__(self, root):
+        self.root = root
+        self.links = {}                     # slot path -> target
+        self.origin = {}                    # slot path -> package
+
+    def put_file(self, src, rel, pkg):
+        d = os.path.join(self.root, *rel.split('/'))
+        os.makedirs(os.path.dirname(d), exist_ok=True)
+        if rel in self.origin and self.origin[rel] != pkg and pkg != 'gemx-init':
+            die('%s comes from %s and %s' % (rel, self.origin[rel], pkg))
+        self.links.pop(rel, None)
+        shutil.copyfile(src, d)
+        self.origin[rel] = pkg
+
+    def put_link(self, rel, target, pkg):
+        if rel in self.origin and self.origin[rel] != pkg:
+            die('%s comes from %s and %s' % (rel, self.origin[rel], pkg))
+        self.links[rel] = target
+        self.origin[rel] = pkg
+
+
+def add_package(st, name):
+    import json
+    dest = os.path.join(PKG, name)
+    meta = os.path.join(PKG, name + '.json')
+    if not os.path.exists(meta):
+        die('%s is not built (py -I tools\\pkg.py %s)' % (name, name))
+    for root, dirs, files in os.walk(dest):
+        for f in files:
+            p = os.path.join(root, f)
+            if os.path.islink(p):
+                continue
+            rel = slot_path(os.path.relpath(p, dest))
+            if rel:
+                st.put_file(p, rel, name)
+    for line in json.load(open(meta))['links']:
+        _, path, target = line.split(' ', 2)
+        rel = slot_path(path.lstrip('/'))
+        if not rel:
+            continue
+        base = posixpath.basename(rel)
+        if rel.startswith('System/lib/') and base.startswith('lib') and base.endswith('.so'):
+            continue                        # the unversioned development link
+        if target.startswith('/'):
+            target = '/' + (slot_path(target.lstrip('/')) or target.lstrip('/'))
+        st.put_link(rel, target, name)
+
+
+def add_musl(st):
+    lib = os.path.join(sysroot.SYSROOT, 'usr', 'lib', 'libc.so')
+    st.put_file(lib, 'System/lib/libc.so', 'musl')
+    st.put_link('System/lib/ld-musl-x86_64.so.1', 'libc.so', 'musl')
+
+
+def add_llvm_runtime(st, needed):
+    """libunwind, libc++abi, libc++: each only when a program in the slot needs it."""
+    lib = os.path.join(sysroot.SYSROOT, 'usr', 'lib')
+    for so in ('libunwind.so.1', 'libc++abi.so.1', 'libc++.so.1'):
+        if so in needed:
+            real = os.path.realpath(os.path.join(lib, so))
+            st.put_file(real, 'System/lib/' + os.path.basename(real), 'llvm-runtime')
+            if os.path.basename(real) != so:
+                st.put_link('System/lib/' + so, os.path.basename(real), 'llvm-runtime')
+
+
+def gemx_programs():
+    """INIT and the account tool, built for Gem-X from init/ (plan section 9's flags)."""
+    import pkg
+    env = pkg.tool_env()
+    out = os.path.join(GEMX, 'obj', 'gemx-init')
+    os.makedirs(out, exist_ok=True)
+    cc = env['CC'].split()
+    exe = shutil.which(cc[0], path=env['PATH'])
+    built = {}
+    for name in ('init', 'account'):
+        o = os.path.join(out, name)
+        cmd = ([exe] + cc[1:] + env['CFLAGS'].split() + ['-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter',
+               '-fPIE', '-pie'] + env['LDFLAGS'].split() + [os.path.join(REPO, 'init', name + '.c'), '-o', o])
+        import subprocess
+        if subprocess.run(cmd, env=env).returncode:
+            die('building init/%s.c failed' % name)
+        built[name] = o
+    return built
+
+
+def add_gemx_init(st):
+    built = gemx_programs()
+    st.put_file(built['init'], 'System/libexec/init', 'gemx-init')
+    st.put_file(built['account'], 'System/libexec/account', 'gemx-init')
+    st.put_link('System/bin/poweroff', '../libexec/init', 'gemx-init')
+    st.put_link('System/bin/reboot', '../libexec/init', 'gemx-init')
+    for sub, to in (('settings', 'System/Settings/'), ('share', 'System/share/')):
+        top = os.path.join(REPO, 'init', sub)
+        for root, dirs, files in os.walk(top):
+            for f in files:
+                rel = os.path.relpath(os.path.join(root, f), top).replace(os.sep, '/')
+                st.put_file(os.path.join(root, f), to + rel, 'gemx-init')
+
+
+# ---- ELF ----------------------------------------------------------------------------------------
+def elf_info(path):
+    """None for a file that isn't a 64-bit ELF; else {type, interp, needed, soname, rpath}."""
+    with open(path, 'rb') as f:
+        data = f.read()
+    if data[:4] != b'\x7fELF' or data[4] != 2:
+        return None
+    e_type = struct.unpack_from('<H', data, 16)[0]
+    phoff = struct.unpack_from('<Q', data, 32)[0]
+    phentsize, phnum = struct.unpack_from('<HH', data, 54)
+    info = {'type': e_type, 'interp': None, 'needed': [], 'soname': None, 'rpath': False}
+    loads, dyn = [], None
+    for i in range(phnum):
+        p_type, _, p_offset, p_vaddr, _, p_filesz, _, _ = struct.unpack_from('<IIQQQQQQ', data, phoff + i * phentsize)
+        if p_type == 3:
+            info['interp'] = data[p_offset:p_offset + p_filesz].rstrip(b'\0').decode()
+        elif p_type == 1:
+            loads.append((p_vaddr, p_offset, p_filesz))
+        elif p_type == 2:
+            dyn = (p_offset, p_filesz)
+    if not dyn:
+        return info
+    entries, strtab = [], None
+    for k in range(0, dyn[1], 16):
+        tag, val = struct.unpack_from('<qQ', data, dyn[0] + k)
+        if tag == 0:
+            break
+        entries.append((tag, val))
+        if tag == 5:
+            strtab = val
+    off = next((o + strtab - v for v, o, s in loads if v <= strtab < v + s), None)
+    s = lambda v: data[off + v:data.index(b'\0', off + v)].decode()
+    for tag, val in entries:
+        if tag == 1:
+            info['needed'].append(s(val))
+        elif tag == 14:
+            info['soname'] = s(val)
+        elif tag in (15, 29):
+            info['rpath'] = True
+    return info
+
+
+# ---- assembling, checking -----------------------------------------------------------------------
+def walk_files(root):
+    for r, dirs, files in os.walk(root):
+        for f in files:
+            yield os.path.relpath(os.path.join(r, f), root).replace(os.sep, '/')
+
+
+def assemble(stage):
+    """The slot's userland into STAGE (which the caller made with the D26 folders); returns
+    (spec lines, wanted paths)."""
+    st = Stage(stage)
+    wanted = []
+    names = read_list()
+    for name, want in names:
+        wanted += want
+        if name == 'musl':
+            add_musl(st)
+        elif name not in ('gemx-init', 'llvm-runtime'):
+            add_package(st, name)
+    if any(n == 'gemx-init' for n, _ in names):
+        add_gemx_init(st)                   # last: its settings replace the packages' files
+    needed = set()
+    for rel in walk_files(stage):
+        info = elf_info(os.path.join(stage, *rel.split('/')))
+        if info:
+            needed.update(info['needed'])
+    if any(n == 'llvm-runtime' for n, _ in names):
+        add_llvm_runtime(st, needed)
+    spec = []
+    for rel in sorted(walk_files(stage)):
+        p = os.path.join(stage, *rel.split('/'))
+        mode = '0644'
+        if rel.startswith(('System/bin/', 'System/libexec/', 'System/GEM/bin/', 'System/GEM/libexec/')) or \
+                elf_info(p) is not None or open(p, 'rb').read(2) == b'#!':
+            mode = '0755'
+        if rel == 'System/Settings/shadow':
+            mode = '0600'
+        spec.append('m /%s %s 0 0' % (rel, mode))
+    for rel, target in sorted(st.links.items()):
+        spec.append('l /%s %s' % (rel, target))
+    st.spec = spec
+    return st, wanted
+
+
+def check(st, wanted):
+    stage = st.root
+    files = set(walk_files(stage))
+    links = st.links
+    problems = []
+
+    def exists(rel, depth=0):
+        if rel in files:
+            return True
+        if rel in links and depth < 16:
+            t = links[rel]
+            nxt = t.lstrip('/') if t.startswith('/') else posixpath.normpath(posixpath.join(posixpath.dirname(rel), t))
+            for a, b in (('usr/', 'System/'), ('bin/', 'System/bin/'), ('etc/', 'System/Settings/')):
+                if nxt.startswith(a):
+                    nxt = b + nxt[len(a):]
+            return exists(nxt, depth + 1)
+        return os.path.isdir(os.path.join(stage, *rel.split('/')))
+
+    for w in wanted:
+        if not exists(w.lstrip('/')):
+            problems.append('listed but missing: ' + w)
+    for rel in links:
+        if not exists(rel):
+            problems.append('link to nothing: /%s -> %s' % (rel, links[rel]))
+    libs = {posixpath.basename(r) for r in files | set(links) if r.startswith('System/lib/')}
+    elves = 0
+    for rel in sorted(files):
+        info = elf_info(os.path.join(stage, *rel.split('/')))
+        if not info:
+            continue
+        elves += 1
+        if info['interp'] and info['interp'] != LOADER:
+            problems.append('/%s: loader %s' % (rel, info['interp']))
+        if info['type'] != 3:
+            problems.append('/%s: not position-independent (ELF type %d)' % (rel, info['type']))
+        if info['rpath']:
+            problems.append('/%s: has an RPATH/RUNPATH' % rel)
+        for n in info['needed']:
+            if n not in libs:
+                problems.append('/%s needs %s, not in the slot' % (rel, n))
+    for line in st.spec:
+        if line.startswith('m ') and int(line.split()[2], 8) & 0o6000:
+            problems.append('set-uid/set-gid: ' + line)
+    return problems, elves
+
+
+def main(argv):
+    if argv != ['check']:
+        die('usage: userland.py check')
+    stage = os.path.join(GEMX, 'out', 'disk', 'userland')
+    if os.path.isdir(stage):
+        hostw.rmtree(stage)
+    os.makedirs(stage)
+    st, wanted = assemble(stage)
+    problems, elves = check(st, wanted)
+    for p in problems:
+        print('userland: ' + p)
+    print('userland: %d files, %d links, %d ELF files; %s' % (len(set(walk_files(stage))), len(st.links), elves,
+                                                           'FAILED' if problems else 'checked'))
+    sys.exit(1 if problems else 0)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

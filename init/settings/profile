@@ -1,0 +1,7 @@
+# /etc/profile - login shells (bash, sh)
+PATH=/System/bin:/System/GEM/bin
+export PATH
+umask 022
+if [ -n "$BASH_VERSION" ]; then
+	PS1='\u@\h:\w\$ '
+fi

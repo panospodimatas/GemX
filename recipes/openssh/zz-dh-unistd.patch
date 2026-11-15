@@ -1,0 +1,11 @@
+# Gem-X: confd.patch calls access(); nothing here declares it (after confd.patch)
+--- a/dh.c
++++ b/dh.c
+@@ -34,6 +34,7 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <limits.h>
++#include <unistd.h>
+ 
+ #include <openssl/bn.h>
+ #include <openssl/dh.h>
