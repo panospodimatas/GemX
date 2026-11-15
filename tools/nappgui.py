@@ -126,7 +126,7 @@ def nrc():
 def lib():
     """libnappgui.so.1 and its headers"""
     d = src()
-    base = ['-I' + d] + gtk('--cflags') + ['-D__GTK3_TOOLKIT__', '-DNAPPGUI_SHARED', '-DNDEBUG', '-fvisibility=hidden',
+    base = ['-I' + d] + gtk('--cflags') + ['-D__GTK3_TOOLKIT__', '-D__GEMX__', '-DNAPPGUI_SHARED', '-DNDEBUG', '-fvisibility=hidden',
                                            '-Wno-deprecated-declarations', '-w'] + \
         ['-DNAPPGUI_BUILD_%s_LIB' % l.upper() for l in LIBS]
     items = []

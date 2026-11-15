@@ -85,6 +85,16 @@ class Stage:
         self.origin[rel] = pkg
 
 
+def foreign_locale(rel):
+    """a catalogue for a language Gem-X doesn't speak (D19: gem/lang's, GEM's own words; English is none)"""
+    if not rel.startswith('System/share/locale/') or rel.count('/') < 4:
+        return False                        # (a file of the folder itself: locale.alias)
+    ll = rel.split('/')[3].split('_')[0].split('@')[0].split('.')[0]
+    if not hasattr(foreign_locale, 'langs'):
+        foreign_locale.langs = set(os.listdir(os.path.join(REPO, 'gem', 'lang')))
+    return ll not in foreign_locale.langs
+
+
 def add_package(st, name):
     import json
     dest = os.path.join(PKG, name)
@@ -97,7 +107,7 @@ def add_package(st, name):
             if os.path.islink(p):
                 continue
             rel = slot_path(os.path.relpath(p, dest))
-            if rel:
+            if rel and not foreign_locale(rel):
                 st.put_file(p, rel, name)
     for line in json.load(open(meta))['links']:
         _, path, target = line.split(' ', 2)

@@ -12,7 +12,7 @@ person chose (/usr/gem/libexec/openurl), the URL one argument, not through a she
  #include <stdlib.h>
  #include <locale.h>
  #include <sys/stat.h>
-+#if defined(__NETBSD__)
++#if defined(__GEMX__)
 +#include <dlfcn.h>
 +#include <gui/gui.h>
 +#endif
@@ -23,7 +23,7 @@ person chose (/usr/gem/libexec/openurl), the URL one argument, not through a she
  
  /*---------------------------------------------------------------------------*/
  
-+#if defined(__NETBSD__)
++#if defined(__GEMX__)
 +/* GemBSD: AP_LANG, LANG the new one -- NAppGUI's language its language alone, English the default pack */
 +static void i_OnGemLanguage(const char *l, void *data)
 +{
@@ -48,7 +48,7 @@ person chose (/usr/gem/libexec/openurl), the URL one argument, not through a she
      setlocale(LC_NUMERIC, "C");
  
      osgui_initialize();
-+#if defined(__NETBSD__)
++#if defined(__GEMX__)
 +    {
 +        typedef void (*FPtr_gem_lang)(const char *, void *);
 +        void (*connect)(FPtr_gem_lang, void *) = (void (*)(FPtr_gem_lang, void *))dlsym(RTLD_DEFAULT, "gtk_gemx_language_connect");

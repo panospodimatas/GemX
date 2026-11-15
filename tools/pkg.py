@@ -203,10 +203,10 @@ RECIPES = {
         '-Ddemos=false', '-Dexamples=false', '-Dtests=false', '-Dinstalled_tests=false', '-Dgtk_doc=false', '-Dman=false',
         '-Dxinerama=no'],
         'deps': ['glib', 'pango', 'gdk-pixbuf', 'at-spi2-core', 'libepoxy', 'cairo', 'fribidi', 'harfbuzz']},
-    # Geany 2.1, the first GTK application (gtk0): Scintilla inside; no VTE, docs or translations yet
+    # Geany 2.1, the first GTK application (gtk0): Scintilla inside; no VTE or docs; its catalogues by tools/msgfmt.py
     'geany': {'style': 'autoconf', 'configure': [
         '--disable-vte', '--disable-api-docs', '--disable-html-docs', '--disable-pdf-docs',
-        '--disable-gtkdoc-header', '--disable-binreloc', '--disable-nls', '--disable-static'],
+        '--disable-gtkdoc-header', '--disable-binreloc', '--disable-static'],
         'install': ['desktop_DATA='],       # (its .desktop is msgfmt's, which the host lacks; GEM has bundles)
         'deps': ['gtk3']},
     # the system's OpenSSL 3 (D9 of GemBSD carried over); the host tools pin its source
@@ -299,7 +299,8 @@ def glib_binaries():
     """the cross file's [binaries] lines for GLib's build-time tools, those there are"""
     py = sys.executable.replace('\\', '/')
     tools = {'glib-compile-resources': os.path.join(HERE, 'gresources.py'),
-             'glib-compile-schemas': os.path.join(HERE, 'gschemas.py')}
+             'glib-compile-schemas': os.path.join(HERE, 'gschemas.py'),
+             'msgfmt': os.path.join(HERE, 'msgfmt.py')}          # (meson's i18n: the catalogues)
     for f, rel in (('glib-mkenums', 'glib-mkenums'), ('glib-genmarshal', 'glib-genmarshal'),
                    ('gdbus-codegen', os.path.join('codegen', 'gdbus-codegen'))):
         if os.path.exists(os.path.join(HOST_GLIB, rel)):
@@ -614,6 +615,10 @@ def build(name, done=None):
     make = os.path.join(hostw.BIN, 'make.exe')
     style = r['style']
     if style == 'autoconf':
+        # gettext's po/Makefile runs msgfmt: a shell script on the host's path that runs tools/msgfmt.py
+        msgfmt = os.path.join(hostw.HOST, 'bin', 'msgfmt')
+        open(msgfmt, 'w', newline='\n').write('#!/bin/sh\nexec "%s" -I "%s" "$@"\n' % (
+            fw(sys.executable), fw(os.path.join(HERE, 'msgfmt.py'))))
         args = ['--host=' + TARGET, '--build=x86_64-w64-mingw32', '--prefix=/usr', '--sysconfdir=/etc',
                 '--localstatedir=/var', '--libdir=/usr/lib'] + r.get('configure', [])
         if r.get('in_tree'):                    # configure writes into the source tree (dhcpcd)
@@ -649,8 +654,11 @@ def build(name, done=None):
             env['CFLAGS'] = ' '.join([env['CFLAGS']] + pre.get('cflags', []))
             env['LDFLAGS'] = ' '.join([env['LDFLAGS']] + pre.get('ldflags', []))
         cross = meson_cross(env, os.path.join(obj, 'cross.ini'), r.get('cross_props'))
+        native = os.path.join(obj, 'native.ini')    # the build machine's tools too (meson's i18n looks there)
+        open(native, 'w', newline='\n').write('[binaries]\n' + glib_binaries())
         build_dir = os.path.join(obj, 'build')
-        run(MESON + ['setup', fw(build_dir), fw(src), '--cross-file', fw(cross), '--prefix=/usr', '--libdir=lib',
+        run(MESON + ['setup', fw(build_dir), fw(src), '--cross-file', fw(cross), '--native-file', fw(native),
+                     '--prefix=/usr', '--libdir=lib',
              '--sysconfdir=/etc', '--localstatedir=/var', '--buildtype=release', '--wrap-mode=nodownload']
             + r.get('meson', []), obj, env, log)
         run(MESON + ['compile', '-C', fw(build_dir)], obj, env, log)

@@ -43,6 +43,7 @@
  * taken (G5's typing: QEMU's USB keyboard keeps 16 changes, a guest that
  * polls late takes one a poll, and typing ahead of it lost keys).
  */
+#include <locale.h>
 #include <basepage.h>
 #include <ctype.h>
 #include <osbind.h>
@@ -280,6 +281,7 @@ static short multi(const short *in16, short *out7, void *buf)
         if (loc[0]) {
             snprintf(lang, sizeof(lang), "%s.UTF-8", loc);
             setenv("LANG", lang, 1);
+            setlocale(LC_MESSAGES, lang);   /* Gem-X: musl's gettext follows the locale, not LANG itself */
         }
     }
     return out[0];
@@ -1248,6 +1250,10 @@ short appl_init(void)
     short o[1];
     static int bound;
     if (!bound) {           /* GemBSD (N8d): the AES's words, gem/lang's aes.po, in /usr/share/locale */
+        /* Gem-X: the messages in the language LANG names -- musl's gettext follows the program's locale, which
+         * stays "C" until set (NetBSD's libintl read LANG itself); the other categories as they are */
+        if (!strcmp(setlocale(LC_MESSAGES, NULL), "C"))
+            setlocale(LC_MESSAGES, "");
         bindtextdomain("aes", AES_LOCALEDIR);
         bind_textdomain_codeset("aes", "UTF-8");    /* GEM's text is UTF-8 whatever LC_CTYPE says (C: '?') */
         bound = 1;
