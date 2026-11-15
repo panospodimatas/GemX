@@ -183,6 +183,8 @@ def main(argv):
     finally:
         gxrun.stop()
     a, b = open(win, 'rb').read(), open(lin, 'rb').read()
+    check('objtool changed the object', a != open(pre, 'rb').read() and '.orc_unwind' not in sections(pre),
+          '%d bytes before, %d after' % (os.path.getsize(pre), len(a)))
     same = a == b
     check('the two objects are identical', same, 'sha256 %s' % hashlib.sha256(a).hexdigest()[:16] if same else
           '%d and %d bytes' % (len(a), len(b)))
