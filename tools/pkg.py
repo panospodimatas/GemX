@@ -525,7 +525,9 @@ def unpack(name):
             z.extractall(tmp)
     else:
         with tarfile.open(tarball) as t:
-            t.extractall(tmp, filter='tar')
+            # names Windows cannot hold (NetSurf's fuzzing samples, "id:000023,src:...") left out
+            ok = [mb for mb in t.getmembers() if not any(c in mb.name for c in ':*?"<>|')]
+            t.extractall(tmp, members=ok, filter='tar')
     inner = os.listdir(tmp)
     os.rename(os.path.join(tmp, inner[0]) if len(inner) == 1 else tmp, top)
     if os.path.isdir(tmp):

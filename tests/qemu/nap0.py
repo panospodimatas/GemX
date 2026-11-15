@@ -13,19 +13,27 @@
 #   - Notepad (/Applications/Notepad.gbx, Scintilla 5.6.7 on its own NAppGUI platform): a file named on
 #     its command line opened, its menus in GEM's bar, Ctrl+End and words typed, Ctrl+S saved (read over
 #     SSH), Ctrl+Q ends it.
-# (GemBSD's NetSurf and web-view parts come with NetSurf.)  Screenshots are kept in out\nap0.
+#   - NetSurf (its GTK 3 front end, /System/bin/netsurf-gtk3): a page with a magenta box and a JPEG drawn,
+#     its menus in GEM's bar under its name, Ctrl+Q;
+#   - NAppGUI's web view on NetSurf's engine (libnsembed, tests/nappgui/webt): the same page, its title.
+# Screenshots are kept in out\nap0.
 import os, re, shutil, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, 'tools'))
-import base0, gem0a, nappgui  # noqa: E402
+import base0, gem0a, nappgui, pkg  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'nap0')
 GEM = '/System/GEM/libexec/GEM.PRG'
 DEMO = '/home/gate/nappgui'
 NOTEPAD = '/Applications/Notepad.gbx/Notepad.prg'
+NETSURF = '/System/bin/netsurf-gtk3'
+PAGE = ('<html><head><title>Gem-X nap0</title></head><body style="margin:0">'
+        '<div style="position:absolute;left:0;top:0;width:300px;height:100px;background:#ff00ff"></div>'
+        '<img style="position:absolute;left:0;top:120px" width="128" height="128" src="nap0.jpg">'
+        '</body></html>')
 
 checks = []
 
@@ -99,7 +107,7 @@ def main(argv):
         m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
         base0.ssh('mkdir -p ~/nappgui')
         check('the demos copied to ~/nappgui', all(gem0a.put(os.path.join(nappgui.OUT, 'demos', d), 'nappgui/' + d)
-                                                   for d in ('hello', 'guihello')))
+                                                   for d in ('hello', 'guihello', 'webt')))
 
         # hello: a label, a button, a text view (demo/hello/main.c)
         start(DEMO + '/hello', 'hello.out')
@@ -165,6 +173,44 @@ def main(argv):
         m.keys('ctrl', 'q')
         text = wait_log('notepad.out', r'^GEM: ended', 30)
         check('Notepad: Ctrl+Q ends it', re.search(r'^GEM: ended', text, re.M), text[-300:])
+
+        # NetSurf: its GTK front end over GEM, a page with a box and a JPEG (cairo's test picture)
+        page = os.path.join(OUT, 'nap0.html')
+        open(page, 'w', encoding='utf-8').write(PAGE)
+        jpeg = os.path.join(pkg.SRC, 'cairo', 'test', 'jpeg.jpg')
+        check('NetSurf: the page and its JPEG copied', gem0a.put(page, '/tmp/nap0.html') and
+              gem0a.put(jpeg, '/tmp/nap0.jpg'))
+        start(NETSURF + ' +file:///tmp/nap0.html', 'netsurf.out')
+        text = wait_log('netsurf.out', r'^GTKGEM: menu Help at', 90)
+        titles = re.findall(r'^GTKGEM: menu (\w+) at', text, re.M)
+        check("NetSurf: its menus in GEM's bar under its name (%s)" % ', '.join(titles),
+              all(t in titles for t in ('NetSurf', 'File', 'Edit', 'View', 'Navigate', 'Help')), text[-500:])
+        time.sleep(6)
+        img = shot('netsurf')
+        w, h, px = img
+        box = [(x, y) for y in range(0, h, 2) for x in range(0, w, 2) if px(x, y) == (255, 0, 255)]
+        check("NetSurf: the page's magenta box drawn (%d points)" % len(box), len(box) > 5000)
+        if box:
+            x0, y0 = min(b[0] for b in box), min(b[1] for b in box)
+            pic = set(px(x, y) for y in range(y0 + 122, min(h, y0 + 246), 2) for x in range(x0 + 2, x0 + 126, 2))
+            check('NetSurf: the JPEG drawn under it (%d colours; stb_image)' % len(pic), len(pic) > 30)
+        m.keys('ctrl', 'q')
+        text = wait_log('netsurf.out', r'^GEM: ended', 30)
+        check('NetSurf: Ctrl+Q ends it', re.search(r'^GEM: ended', text, re.M), text[-300:])
+
+        # NAppGUI's web view on NetSurf's engine
+        start(DEMO + '/webt +file:///tmp/nap0.html', 'webt.out')
+        text = wait_log('webt.out', r'^NAPPGUI: web view shown file:///tmp/nap0.html', 90)
+        check("web view: NetSurf's engine loaded (libnsembed)", 'NAPPGUI: web views by libnsembed' in text, text[-500:])
+        check('web view: the page shown, its title read',
+              re.search(r'^NAPPGUI: web view shown file:///tmp/nap0.html "Gem-X nap0"$', text, re.M), text[-500:])
+        time.sleep(3)
+        img = shot('webt')
+        w, h, px = img
+        box = [(x, y) for y in range(0, h, 2) for x in range(0, w, 2) if px(x, y) == (255, 0, 255)]
+        check("web view: the page's magenta box drawn (%d points)" % len(box), len(box) > 5000)
+        text = end((68, 50), 'webt.out')    # its closer: the work area at window_origin(60, 60), its title above
+        check("web view: its window's closer ends it", re.search(r'^GEM: ended', text, re.M), text[-300:])
         base0.ssh('poweroff')
         m.ended(60)
     finally:

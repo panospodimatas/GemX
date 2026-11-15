@@ -259,7 +259,9 @@ def add_gemx_nappgui(st):
 # link to the program, its NAME.inf and a TOS4 icon (recipes/PKG/icon.txt, GemBSD's) -- kind = console: the
 # Desktop opens it in a Console window, which closes when it ends
 LINK_BUNDLES = [('Midnight Commander', 'System/bin/mc', 'org.midnight-commander.mc', 'mc', 'console',
-                 'Midnight Commander, GNU mc (GPL-3.0-or-later), in a Console window')]
+                 'Midnight Commander, GNU mc (GPL-3.0-or-later), in a Console window'),
+                ('NetSurf', 'System/bin/netsurf-gtk3', 'org.netsurf-browser.netsurf', 'netsurf', None,
+                 'NetSurf 3.11, its GTK 3 front end and its own engine (GPL-2.0)')]
 
 
 def add_link_bundles(st):
@@ -277,6 +279,24 @@ def add_link_bundles(st):
         ico = os.path.join(GEMX, 'obj', 'bundles', pkg + '.ico')
         mkicons.make(os.path.join(REPO, 'recipes', pkg, 'icon.txt'), ico)
         st.put_file(ico, b + 'RESOURCE/%s.ico' % pkg, pkg)
+
+
+def add_gemx_netsurf(st):
+    """NetSurf (tools/netsurf.py, X6): libnetsurf.so.0 and libnsembed.so.0 (NAppGUI's web view loads it) in
+    /System/lib, netsurf-gtk3 in /System/bin, its resources in /System/share/netsurf; NetSurf.gbx a link bundle"""
+    import netsurf
+    out = netsurf.OUT
+    if not os.path.exists(os.path.join(out, 'bin', 'netsurf-gtk3')):
+        netsurf.build()
+    for f in ('libnetsurf.so.0', 'libnsembed.so.0'):
+        st.put_file(os.path.join(out, 'lib', f), 'System/lib/' + f, 'gemx-netsurf')
+    st.put_file(os.path.join(out, 'bin', 'netsurf-gtk3'), 'System/bin/netsurf-gtk3', 'gemx-netsurf')
+    share = os.path.join(out, 'share', 'netsurf')
+    for root, dirs, files in os.walk(share):
+        rel = os.path.relpath(root, share).replace(os.sep, '/')
+        for f in files:
+            st.put_file(os.path.join(root, f), 'System/share/netsurf/' + ('' if rel == '.' else rel + '/') + f,
+                        'gemx-netsurf')
 
 
 def add_gemx_init(st):
@@ -362,6 +382,8 @@ def assemble(stage):
             add_gemx_gem(st)
         elif name == 'gemx-nappgui':
             add_gemx_nappgui(st)
+        elif name == 'gemx-netsurf':
+            add_gemx_netsurf(st)
         elif name not in ('gemx-init', 'llvm-runtime'):
             add_package(st, name)
     if any(n == 'gemx-init' for n, _ in names):

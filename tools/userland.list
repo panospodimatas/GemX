@@ -71,4 +71,5 @@ gemx-nappgui    /System/GEM/lib/libnappgui.so.1 /System/GEM/Applications/Notepad
 slang
 libssh2
 mc              mc
+gemx-netsurf    /System/bin/netsurf-gtk3 /System/lib/libnetsurf.so.0 /System/lib/libnsembed.so.0
 gemx-gem        /System/GEM/share/keymaps/DE.KBD /System/GEM/libexec/GEM.PRG /System/GEM/lib/libvdi.so.0 /System/GEM/lib/libaes.so.0 /System/GEM/lib/libgem.so.0

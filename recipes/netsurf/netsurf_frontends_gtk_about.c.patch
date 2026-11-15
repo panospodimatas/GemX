@@ -1,0 +1,62 @@
+GemBSD (N12b3, D20): NetsurfWPE, NetSurf's GTK 3 front end with WPE WebKit as its engine
+(pkgsrc/netsurf/wpe), built from the same sources with NETSURF_WPE: the layout's input goes to WebKit,
+view source, save complete, save as text and print ask WebKit, the window's title and About box name
+NetsurfWPE (NetSurf's interface with the WPE WebKit engine, not an official NetSurf release).  Without
+NETSURF_WPE, netsurf-gtk3 is as it was.
+
+--- a/netsurf/frontends/gtk/about.c
++++ b/netsurf/frontends/gtk/about.c
+@@ -34,6 +34,9 @@
+ #include "gtk/warn.h"
+ #include "gtk/compat.h"
+ #include "gtk/about.h"
++#ifdef NETSURF_WPE
++#include <wpe/webkit.h>
++#endif
+ 
+ #define ABOUT_RESPONSE_ID_LICENCE 1
+ #define ABOUT_RESPONSE_ID_CREDITS 2
+@@ -99,7 +102,12 @@
+ 	GList *pixbufs;
+ 
+ 	/* Create the dialog */
+-	dialog = gtk_dialog_new_with_buttons("About NetSurf",
++	dialog = gtk_dialog_new_with_buttons(
++#ifdef NETSURF_WPE
++					     "About NetsurfWPE",
++#else
++					     "About NetSurf",
++#endif
+ 					     parent,
+ 					     GTK_DIALOG_DESTROY_WITH_PARENT,
+ 					     "Licence", ABOUT_RESPONSE_ID_LICENCE,
+@@ -125,14 +133,29 @@
+ 
+ 	/* version string */
+ 	label = gtk_label_new (NULL);
++#ifdef NETSURF_WPE
++	name_string = g_markup_printf_escaped("<span size=\"xx-large\" weight=\"bold\">NetsurfWPE</span>");
++#else
+ 	name_string = g_markup_printf_escaped("<span size=\"xx-large\" weight=\"bold\">NetSurf %s</span>", netsurf_version);
++#endif
+ 	gtk_label_set_markup (GTK_LABEL (label), name_string);
+ 	g_free(name_string);
+ 	gtk_label_set_selectable (GTK_LABEL (label), TRUE);
+ 	gtk_label_set_justify (GTK_LABEL (label), GTK_JUSTIFY_CENTER);
+ 	gtk_box_pack_start (GTK_BOX (vbox), label, FALSE, FALSE, 0);
+ 
++#ifdef NETSURF_WPE
++	{
++		gchar *desc = g_strdup_printf("NetSurf %s's interface with the WPE WebKit %u.%u.%u engine, "
++					      "built for GemBSD. Not an official NetSurf release.",
++					      netsurf_version, webkit_get_major_version(),
++					      webkit_get_minor_version(), webkit_get_micro_version());
++		label = gtk_label_new(desc);
++		g_free(desc);
++	}
++#else
+ 	label = gtk_label_new(messages_get("AboutDesc"));
++#endif
+ 	gtk_label_set_selectable(GTK_LABEL (label), TRUE);
+ 	gtk_label_set_justify (GTK_LABEL (label), GTK_JUSTIFY_CENTER);
+ 	gtk_label_set_line_wrap (GTK_LABEL (label), TRUE);

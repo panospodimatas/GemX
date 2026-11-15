@@ -93,3 +93,5 @@ pkg/lexilla https://www.scintilla.org/lexilla554.tgz sha512:5485b71c7c3b59600f50
 pkg/slang https://www.jedsoft.org/releases/slang/slang-2.3.3.tar.bz2 sha256:f9145054ae131973c61208ea82486d5dd10e3c5cdad23b7c4a0617743c8f5a18
 pkg/libssh2 https://www.libssh2.org/download/libssh2-1.11.1.tar.gz sha256:d9ec76cbe34db98eec3539fe2c899d26b0c837cb3eb466a56b0f109cabf658f7
 pkg/mc https://ftp.osuosl.org/pub/midnightcommander/mc-4.8.33.tar.xz sha256:cae149d42f844e5185d8c81d7db3913a8fa214c65f852200a9d896b468af164c
+# X6: NetSurf 3.11 (netsurf-all: its libraries, core and GTK front end; libnsembed for NAppGUI's web view); GemBSD's pin
+pkg/netsurf https://download.netsurf-browser.org/netsurf/releases/source-full/netsurf-all-3.11.tar.gz sha512:f931687e08976ca336762587cc1ac75e45518be62b19d1d31aac3063b92b9666f8a022ff3a183e80c89404ba8ff33458b26521130e96943043085a42291ee283

@@ -11,7 +11,7 @@
 #     builds it for its host (host\bin\nrc.exe);
 #   - libnappgui.so.1: its ten libraries and its GTK 3 backend in one library, each library's API exported
 #     (NAPPGUI_SHARED, NAPPGUI_BUILD_<LIB>_LIB), the rest hidden; GemBSD's patches for key characters and
-#     GEM's menu bar in recipes/nappgui; no web view yet (osweb.c without NAPPGUI_WEB_SUPPORT is its stub);
+#     GEM's menu bar in recipes/nappgui; its web view GemBSD's, on NetSurf's engine (recipes/nappgui/osweb.c);
 #     its headers in include/nappgui;
 #   - its demos hello and guihello (gate nap0);
 #   - the applications in apps/ (Notepad: Scintilla 5.6.7 and Lexilla 5.5.4 on its own NAppGUI platform),
@@ -57,7 +57,12 @@ def compile_all(items, objdir):
 
     def one(it):
         s, fl = it
-        o = os.path.join(objdir, os.path.basename(os.path.dirname(s)) + '_' + os.path.basename(s).rsplit('.', 1)[0] + '.o')
+        # its folder and name, and a short hash of its whole path: the same name in two libraries
+        # (NetSurf's utils/errors.c) two objects
+        import hashlib
+        tag = hashlib.sha1(os.path.abspath(s).encode()).hexdigest()[:6]
+        o = os.path.join(objdir, os.path.basename(os.path.dirname(s)) + '_' + os.path.basename(s).rsplit('.', 1)[0] +
+                         '_' + tag + '.o')
         cxx = s.endswith(('.cpp', '.cxx'))
         if os.path.exists(o) and os.path.getmtime(o) > os.path.getmtime(s):
             return o, ''
@@ -133,7 +138,12 @@ def lib():
     for l in LIBS:
         for sub in ('', 'unix', 'linux', 'gtk'):
             for f in sorted(glob.glob(os.path.join(d, l, sub, '*.c')) + glob.glob(os.path.join(d, l, sub, '*.cpp'))):
+                if l == 'osgui' and sub == 'gtk' and os.path.basename(f) == 'osweb.c':
+                    continue                # WebKitGTK's: GemBSD's web view on NetSurf's engine instead (below)
                 items.append((f, base + ['-I' + os.path.join(d, l)] + (['-fno-exceptions'] if f.endswith('.cpp') else [])))
+    # the web view (GemBSD's N8c): NetSurf's engine, libnsembed.so.0, loaded when a program shows one
+    items.append((os.path.join(REPO, 'recipes', 'nappgui', 'osweb.c'),
+                  base + ['-I' + os.path.join(d, 'osgui'), '-I' + os.path.join(REPO, 'recipes', 'netsurf', 'embed')]))
     objs = compile_all(items, os.path.join(OBJ, 'lib'))
     ld = os.path.join(OUT, 'lib')
     os.makedirs(ld, exist_ok=True)
@@ -184,10 +194,12 @@ def program(name, srcs, exe, extra_inc=(), libs=(), packs_from=None):
 
 
 def demos():
-    """NAppGUI's own demos, for gate nap0"""
+    """NAppGUI's own demos and GemBSD's web-view test (tests/nappgui/webt), for gate nap0"""
     d = os.path.join(os.path.dirname(src()), 'demo')
     for demo in ('hello', 'guihello'):
         program(demo, sorted(glob.glob(os.path.join(d, demo, '*.c'))), os.path.join(OUT, 'demos', demo))
+    t = os.path.join(REPO, 'tests', 'nappgui', 'webt')
+    program('webt', sorted(glob.glob(os.path.join(t, '*.c'))), os.path.join(OUT, 'demos', 'webt'))
 
 
 def apps():

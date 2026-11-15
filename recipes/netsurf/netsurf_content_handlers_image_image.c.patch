@@ -1,0 +1,29 @@
+GemBSD (N8c): PNG and JPEG by stb_image (pkgsrc/netsurf/stbimage.c, OpenTOS's),
+not libpng and libjpeg: its handler registered with the others.
+
+--- a/netsurf/content/handlers/image/image.c
++++ b/netsurf/content/handlers/image/image.c
+@@ -40,6 +40,10 @@
+ #include "image/webp.h"
+ #include "image/image.h"
+ 
++#ifdef WITH_STBIMAGE
++nserror stbimage_init(void);            /* GemBSD's: pkgsrc/netsurf/stbimage.c */
++#endif
++
+ /**
+  * Initialise image content handlers
+  *
+@@ -69,6 +73,12 @@
+ 
+ #ifdef WITH_JPEG
+ 	error = nsjpeg_init();
++	if (error != NSERROR_OK)
++		return error;
++#endif
++
++#ifdef WITH_STBIMAGE
++	error = stbimage_init();
+ 	if (error != NSERROR_OK)
+ 		return error;
+ #endif

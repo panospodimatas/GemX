@@ -1,0 +1,27 @@
+GemBSD (N8c): its name "NetSurf" for GEM's menu bar; the menu bar shown by default with the toolbar -- on GEM a
+program's menus are in GEM's menu bar (the bridge, gem/gtk), not behind a
+button; Choices still say otherwise.  N12b3: NetsurfWPE (NETSURF_WPE) names itself NetsurfWPE.
+
+--- a/netsurf/frontends/gtk/gui.c
++++ b/netsurf/frontends/gtk/gui.c
+@@ -579,7 +579,7 @@
+ 			   strdup("back/history/forward/reloadstop/url_bar/websearch/openmenu"));
+ 
+ 	/* set default for menu and tool bar visibility */
+-	nsoption_set_charp(bar_show, strdup("tool"));
++	nsoption_set_charp(bar_show, strdup("menu/tool"));
+ 
+ 	return NSERROR_OK;
+ }
+@@ -778,6 +778,11 @@
+ 
+ 	/* Initialise gtk */
+ 	gtk_init(pargc, pargv);
++#ifdef NETSURF_WPE
++	g_set_application_name("NetsurfWPE");  /* GemBSD: its name in GEM's menu bar, not its file's */
++#else
++	g_set_application_name("NetSurf");     /* GemBSD: its name in GEM's menu bar, not its file's */
++#endif
+ 
+ 	/* initialise logging. Not fatal if it fails but not much we
+ 	 * can do about it either.

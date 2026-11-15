@@ -1,0 +1,53 @@
+GemBSD (N12b3, D20): NetsurfWPE, NetSurf's GTK 3 front end with WPE WebKit as its engine
+(pkgsrc/netsurf/wpe), built from the same sources with NETSURF_WPE: the layout's input goes to WebKit,
+view source, save complete, save as text and print ask WebKit, the window's title and About box name
+NetsurfWPE (NetSurf's interface with the WPE WebKit engine, not an official NetSurf release).  Without
+NETSURF_WPE, netsurf-gtk3 is as it was.
+
+--- a/netsurf/frontends/gtk/toolbar.c
++++ b/netsurf/frontends/gtk/toolbar.c
+@@ -71,6 +71,9 @@
+ #include "gtk/bitmap.h"
+ #include "gtk/page_info.h"
+ #include "gtk/toolbar.h"
++#ifdef NETSURF_WPE
++#include "nswpe.h"
++#endif
+ 
+ /**
+  * button location indicating button is not to be shown
+@@ -2238,7 +2241,11 @@
+ 	}
+ 	closedir(d);
+ 
++#ifdef NETSURF_WPE
++	nswpe_save_complete(bw, path);		/* NetsurfWPE: WebKit's whole page, one MHTML file */
++#else
+ 	save_complete(browser_window_get_content(bw), path, NULL);
++#endif
+ 	g_free(path);
+ 
+ 	return TRUE;
+@@ -2327,7 +2334,11 @@
+ 	}
+ 
+ 
++#ifdef NETSURF_WPE
++	nswpe_save_text(bw, filename);		/* NetsurfWPE: the page's text, from WebKit */
++#else
+ 	save_as_text(browser_window_get_content(bw), filename);
++#endif
+ 	g_free(filename);
+ 
+ 	return TRUE;
+@@ -2358,6 +2369,10 @@
+ 
+ 	toplevel = gtk_widget_get_ancestor(widget, GTK_TYPE_WINDOW);
+ 
++#ifdef NETSURF_WPE
++	nswpe_print(bw, GTK_WINDOW(toplevel));	/* NetsurfWPE: WebKit's print layout (N12b6) */
++	return TRUE;
++#endif
+ 	print_op = gtk_print_operation_new();
+ 	if (print_op == NULL) {
+ 		nsgtk_warning(messages_get("NoMemory"), 0);

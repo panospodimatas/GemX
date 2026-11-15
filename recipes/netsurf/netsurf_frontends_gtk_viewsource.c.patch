@@ -1,0 +1,28 @@
+GemBSD (N12b3, D20): NetsurfWPE, NetSurf's GTK 3 front end with WPE WebKit as its engine
+(pkgsrc/netsurf/wpe), built from the same sources with NETSURF_WPE: the layout's input goes to WebKit,
+view source, save complete, save as text and print ask WebKit, the window's title and About box name
+NetsurfWPE (NetSurf's interface with the WPE WebKit engine, not an official NetSurf release).  Without
+NETSURF_WPE, netsurf-gtk3 is as it was.
+
+--- a/netsurf/frontends/gtk/viewsource.c
++++ b/netsurf/frontends/gtk/viewsource.c
+@@ -29,6 +29,9 @@
+ 
+ #include "gtk/viewdata.h"
+ #include "gtk/viewsource.h"
++#ifdef NETSURF_WPE
++#include "nswpe.h"
++#endif
+ 
+ nserror nsgtk_viewsource(GtkWindow *parent, struct browser_window *bw)
+ {
+@@ -41,6 +44,9 @@
+ 	char *filename;
+ 	char *title;
+ 
++#ifdef NETSURF_WPE
++	return nswpe_viewsource(parent, bw);	/* NetsurfWPE: WebKit's page */
++#endif
+ 	hlcontent = browser_window_get_content(bw);
+ 	if (hlcontent == NULL) {
+ 		return NSERROR_BAD_PARAMETER;

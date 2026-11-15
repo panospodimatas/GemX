@@ -1,0 +1,35 @@
+GemBSD (N12b3, D20): NetsurfWPE, NetSurf's GTK 3 front end with WPE WebKit as its engine
+(pkgsrc/netsurf/wpe), built from the same sources with NETSURF_WPE: the layout's input goes to WebKit,
+view source, save complete, save as text and print ask WebKit, the window's title and About box name
+NetsurfWPE (NetSurf's interface with the WPE WebKit engine, not an official NetSurf release).  Without
+NETSURF_WPE, netsurf-gtk3 is as it was.
+
+--- a/netsurf/frontends/gtk/scaffolding.c
++++ b/netsurf/frontends/gtk/scaffolding.c
+@@ -1247,18 +1247,23 @@
+ 		return;
+ 	}
+ 
++#ifdef NETSURF_WPE
++#define NSGTK_TITLE_NAME "NetsurfWPE"
++#else
++#define NSGTK_TITLE_NAME "NetSurf"
++#endif
+ 	if (title == NULL || title[0] == '\0') {
+-		gtk_window_set_title(gs->window, "NetSurf");
++		gtk_window_set_title(gs->window, NSGTK_TITLE_NAME);
+ 		return;
+ 	}
+ 
+-	title_len = strlen(title) + SLEN(" - NetSurf") + 1;
++	title_len = strlen(title) + SLEN(" - " NSGTK_TITLE_NAME) + 1;
+ 	newtitle = malloc(title_len);
+ 	if (newtitle == NULL) {
+ 		return;
+ 	}
+ 
+-	snprintf(newtitle, title_len, "%s - NetSurf", title);
++	snprintf(newtitle, title_len, "%s - " NSGTK_TITLE_NAME, title);
+ 
+ 	gtk_window_set_title(gs->window, newtitle);
+ 
