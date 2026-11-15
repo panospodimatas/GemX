@@ -16,3 +16,5 @@ PermitUserEnvironment no
 LoginGraceTime 30
 MaxAuthTries 3
 Subsystem sftp /System/libexec/sftp-server
+# the system's programs and GEM's (OpenTOS's own) for a session's commands, not OpenSSH's /usr/bin:/bin
+SetEnv PATH=/System/bin:/System/GEM/bin

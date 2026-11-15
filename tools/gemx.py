@@ -158,6 +158,9 @@ def gem():
     cc(env, ['-fPIE', '-pie'] + env['LDFLAGS'].split() + objs + link + ['-lvdi', '-ltos', '-lcairo', '-ldrm', '-lm', '-o', exe],
        'linking GEM.PRG')
     print('gemx: GEM.PRG (%d bytes)' % os.path.getsize(exe))
+    # the desk accessories (D123): the Calculator, CALC.PRG
+    program([os.path.join(GEM, 'acc', 'calc.c')], os.path.join(out, 'CALC.PRG'), ['-L' + out, '-laes', '-lvdi', '-ltos'],
+            flags=gem_flags())
     return out
 
 

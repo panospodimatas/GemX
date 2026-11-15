@@ -7,6 +7,9 @@
  * right, and its window); then SHELL's broadcast waited for (0x5A02) and
  * answered (0x5A03), and it ends.
  */
+#ifndef G5DIR
+#define G5DIR "/home/gate/g5"     /* where tests/qemu/gem0d.py copies the programs */
+#endif
 #include <stdio.h>
 #include <string.h>
 #include <aes.h>
@@ -16,7 +19,7 @@ int main(void)
     short me = appl_init();
     char cmd[128] = "", tail[128] = "";
     shel_read(cmd, tail);
-    int ok = (strstr(cmd, "CHILD.PRG") != NULL || strstr(cmd, "/child") != NULL) && tail[0] == 6 && !memcmp(tail + 1, " hello", 6);   /* GemBSD: /System/GEM/tests/g5/child */
+    int ok = (strstr(cmd, "CHILD.PRG") != NULL || strstr(cmd, "/child") != NULL) && tail[0] == 6 && !memcmp(tail + 1, " hello", 6);   /* Gem-X: G5DIR/child */
     printf("CHILD: %s, tail %d \"%.*s\"\n", cmd, tail[0], tail[0] > 0 && tail[0] < 120 ? tail[0] : 0, tail + 1);
     short w = wind_create(NAME, 0, 19, 640, 461);
     wind_set_str(w, WF_NAME, "Child");

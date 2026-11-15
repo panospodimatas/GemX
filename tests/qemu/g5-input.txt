@@ -1,0 +1,145 @@
+wait ^G5B: press g$
+type g
+wait ^G5B: type x$
+type x
+wait ^G5B: click$
+button left down
+button left up
+wait ^G5B: early click$
+button left down
+button left up
+wait ^G5B: double click$
+button left down
+button left up
+button left down
+button left up
+wait ^G5B: into the box$
+move 60 60
+wait ^G5B: record$
+move 10 0
+button left down
+button left up
+move 10 0
+wait ^G5D: Return for the alert$
+type \r
+wait ^G5D: Return for the error$
+type \r
+wait ^G5D: type ab, then click$
+typed ab
+click left
+wait ^G5D: popup click$
+click left
+wait ^G5D: Return for xerr$
+type \r
+wait ^G5E: click h2$
+click left
+wait ^G5E: click closer$
+click left
+wait ^G5E: click fuller$
+click left
+wait ^G5E: click down arrow$
+click left
+wait ^G5E: click track$
+click left
+wait ^G5E: drag$
+button left down
+move 0 0
+move 0 0
+move 30 20
+move 0 0
+move 0 0
+button left up
+wait ^G5E: type j$
+type j
+wait ^G5E: type k$
+type k
+wait ^G5F: click open$
+click left
+wait ^G5F: click disabled$
+click left
+wait ^G5F: click checked$
+click left
+wait ^G5F: click submenu$
+click left
+wait ^G5F: click accessory$
+click left
+wait ^G5F: click calculator$
+click left
+wait ^G5F: type a sum$
+type 7x6\r
+wait ^G5F: click popup$
+click left
+wait ^G5F: press for rubberbox$
+button left down
+wait ^G5F: rubbering$
+wait ^AES: evnt_multi asked: MU_M1 out of 100 300 1 1$
+move 50 30
+wait ^AES: evnt_multi asked: MU_M1 out of 150 330 1 1$
+button left up
+wait ^G5F: press for dragbox$
+button left down
+wait ^G5F: dragging$
+wait ^AES: evnt_multi asked: MU_M1 out of 150 350 1 1$
+move 40 10
+wait ^AES: evnt_multi asked: MU_M1 out of 190 360 1 1$
+button left up
+wait ^G5F: press for watchbox$
+button left down
+wait ^G5F: watching$
+wait ^AES: evnt_multi asked: MU_M1 out of 450 330 1 1$
+move 100 0
+wait ^AES: evnt_multi asked: MU_M1 out of 550 330 1 1$
+move -100 0
+wait ^AES: evnt_multi asked: MU_M1 out of 450 330 1 1$
+button left up
+wait ^G5F: press for slidebox$
+button left down
+wait ^G5F: sliding$
+wait ^AES: evnt_multi asked: MU_M1 out of 305 425 1 1$
+move 90 0
+wait ^AES: evnt_multi asked: MU_M1 out of 395 425 1 1$
+button left up
+wait ^G5G: type a name$
+typed menus\r
+wait ^G5G: click a name$
+click left
+wait ^AES: evnt_multi MU_BUTTON: clicks 1,
+click left
+wait ^AES: evnt_multi MU_BUTTON: clicks 1,
+type \r
+wait ^G5W: click an item$
+click left
+wait ^G5W: click down$
+click left
+wait ^G5W: type a name$
+typed ABC
+wait ^G5W: click OK$
+click left
+wait ^G5X: pick a font$
+click left
+wait ^AES: evnt_multi MU_BUTTON: clicks 1,
+type \r
+wait ^G5X: click a font$
+click left
+wait ^G5X: click a size$
+click left
+wait ^G5X: click OK$
+click left
+wait ^G5X: mark two$
+click left
+wait ^AES: evnt_multi MU_BUTTON: clicks 1,
+move 0 16
+click left
+wait ^AES: evnt_multi MU_BUTTON: clicks 1,
+type \r
+wait ^G5X: click a name$
+click left
+wait ^G5X: click OK$
+click left
+wait ^G5E4: type$
+typed \rcb
+keydown backspace
+keyup backspace
+wait ^G5E4: click$
+click left
+typed X

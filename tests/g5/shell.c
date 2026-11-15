@@ -15,11 +15,14 @@
  * appl_control topping, hiding and showing windows; appl_bvset;
  * objc_xfind.  Each check prints "G5G ok: ..." or "G5G FAIL: ...".
  *
- * GemBSD (N6f): its folder /System/GEM/tests/g5 (programs without .PRG), the
+ * Gem-X (X5d; GemBSD N6f): its folder G5DIR, where the gate copies the programs (without .PRG), the
  * folders it makes in /tmp (the system is read-only), PATH ':' between
- * folders and NetCon (/bin/netcon) on it, the scrap's first folder the
+ * folders and NetCon (/System/GEM/bin/NetCon, PATH's) on it, the scrap's first folder the
  * user's ~/.local/share/gembsd/clipboard/.
  */
+#ifndef G5DIR
+#define G5DIR "/home/gate/g5"     /* where tests/qemu/gem0d.py copies the programs */
+#endif
 #include "g5screen.h"     /* OpenTOS: the screen, sleeping */
 #include <stdint.h>
 #include <stdio.h>
@@ -102,12 +105,12 @@ int main(void)
     short m[8];
 
     /* the file selector: a name typed */
-    char path[200] = "/System/GEM/tests/g5/*", file[64] = "";
+    char path[200] = G5DIR "/*", file[64] = "";
     short button = -1;
     printf("G5G: type a name\n");
     short ret = fsel_exinput(path, file, &button, "Pick a program");
     printf("G5G = typed: %d, button %d, \"%s\" \"%s\"\n", ret, button, path, file);
-    check(ret == 1 && button == 1 && !strcmp(file, "menus") && !strcmp(path, "/System/GEM/tests/g5/*"),
+    check(ret == 1 && button == 1 && !strcmp(file, "menus") && !strcmp(path, G5DIR "/*"),
           "fsel_exinput: a name typed and Return: OK, the name, the directory as it was");
 
     /* the file selector: names clicked, on the card, where the DOS lists
@@ -153,11 +156,11 @@ int main(void)
 
     /* the shell's own; a PATH of its own (G5's programs start with none):
      * OpenTOS's, OpenCon's folder in it (OpenTOS's C:\DOS and C:\G1) */
-    setenv("PATH", "/System/GEM/libexec:/bin", 1);     /* GemBSD: NetCon in /bin */
+    setenv("PATH", "/System/GEM/libexec:/System/GEM/bin", 1);  /* Gem-X: NetCon in /System/GEM/bin */
     char cmd[128] = "", tail[128] = "";
     shel_read(cmd, tail);
     printf("G5G = shel_read: \"%s\", tail %d\n", cmd, tail[0]);
-    check(!strcmp(cmd, "/System/GEM/tests/g5/shell") && tail[0] == 0, "shel_read: its own path, its empty tail");
+    check(!strcmp(cmd, G5DIR "/shell") && tail[0] == 0, "shel_read: its own path, its empty tail");
     char buf[300], back[300];
     for (int k = 0; k < 300; k++)
         buf[k] = (char)('A' + k % 26);
@@ -170,17 +173,17 @@ int main(void)
     char f1[128] = "menus", f2[128] = "netcon", f3[128] = "nosuch";
     short fa = shel_find(f1), fb2 = shel_find(f2), fc = shel_find(f3);
     printf("G5G = shel_find: %d \"%s\", %d \"%s\", %d\n", fa, f1, fb2, f2, fc);
-    check(fa == 1 && !strcmp(f1, "/System/GEM/tests/g5/menus") && fb2 == 1 && !strcmp(f2, "/bin/netcon") && fc == 0,
+    check(fa == 1 && !strcmp(f1, G5DIR "/menus") && fb2 == 1 && !strcmp(f2, "/System/GEM/bin/netcon") && fc == 0,
           "shel_find: in the program's folder, on PATH, and none");
     char *v1 = NULL, *v2 = (char *)1;
     shel_envrn(&v1, "PATH=");
     shel_envrn(&v2, "NOSUCHVAR=");
     const char *path_env = getenv("PATH");
     check(v1 && path_env && !strcmp(v1, path_env) && v2 == NULL, "shel_envrn: PATH='s value, none for another");
-    shel_wdef("/System/GEM/tests/g5/menus", "/System/GEM/tests/g5/");
+    shel_wdef(G5DIR "/menus", G5DIR "/");
     char dc[128] = "", dd[128] = "";
     shel_rdef(dc, dd);
-    check(!strcmp(dc, "/System/GEM/tests/g5/menus") && !strcmp(dd, "/System/GEM/tests/g5/"), "shel_wdef, shel_rdef: the default shell");
+    check(!strcmp(dc, G5DIR "/menus") && !strcmp(dd, G5DIR "/"), "shel_wdef, shel_rdef: the default shell");
 
     /* a window of its own, then CHILD.PRG started with a tail */
     uint32_t desk_px = px(100, 100);
@@ -189,7 +192,7 @@ int main(void)
     wind_open(w, 100, 100, 200, 120);
     evnt_timer(200);
     char ctail[128] = { 6, ' ', 'h', 'e', 'l', 'l', 'o', '\r' };
-    short st = shel_write(SHW_EXEC, 1, 0, "/System/GEM/tests/g5/child", ctail);
+    short st = shel_write(SHW_EXEC, 1, 0, G5DIR "/child", ctail);
     int got = wait_msg(0x5A01, m, 10000);
     short child = m[1], cw = m[4];
     printf("G5G = child: started %d, message %d, from %d, its shel_read %d, its window %d\n", st, got, child,
