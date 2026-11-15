@@ -18,7 +18,8 @@
 # check(stage, wanted) then fails on: a listed file missing; a link whose target isn't in the
 # slot; an ELF program whose loader isn't /System/lib/ld-musl-x86_64.so.1, that has an RPATH or
 # RUNPATH, that isn't position-independent, or that needs a library the slot lacks (DT_NEEDED
-# by soname, in /System/lib); a set-uid or set-gid mode (none on Gem-X, plan section 8).
+# by soname, in /System/lib or /System/GEM/lib, the loader's two folders); a set-uid or set-gid
+# mode (none on Gem-X, plan section 8).
 import os, posixpath, shutil, struct, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -148,6 +149,13 @@ def gemx_programs():
     return built
 
 
+def add_gemx_tos(st):
+    """libtos (lib/tos, tools/gemx.py) in /System/GEM/lib: GEMDOS, the BIOS and the XBIOS (X3)."""
+    import gemx
+    out = gemx.libtos()
+    st.put_file(os.path.join(out, 'libtos.so.0'), 'System/GEM/lib/libtos.so.0', 'gemx-tos')
+
+
 def add_gemx_init(st):
     built = gemx_programs()
     st.put_file(built['init'], 'System/libexec/init', 'gemx-init')
@@ -221,6 +229,8 @@ def assemble(stage):
         wanted += want
         if name == 'musl':
             add_musl(st)
+        elif name == 'gemx-tos':
+            add_gemx_tos(st)
         elif name not in ('gemx-init', 'llvm-runtime'):
             add_package(st, name)
     if any(n == 'gemx-init' for n, _ in names):
@@ -272,7 +282,7 @@ def check(st, wanted):
     for rel in links:
         if not exists(rel):
             problems.append('link to nothing: /%s -> %s' % (rel, links[rel]))
-    libs = {posixpath.basename(r) for r in files | set(links) if r.startswith('System/lib/')}
+    libs = {posixpath.basename(r) for r in files | set(links) if r.startswith(('System/lib/', 'System/GEM/lib/'))}
     elves = 0
     for rel in sorted(files):
         info = elf_info(os.path.join(stage, *rel.split('/')))

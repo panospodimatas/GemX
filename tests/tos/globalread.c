@@ -1,0 +1,42 @@
+/*	globalread.c - the tos0 gate's native receiver of global memory (D17)
+ *
+ *	SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ *	A native program (no ST mode: its addresses where NetBSD puts them,
+ *	randomised, several libraries loaded -- libm, libz besides libc and
+ *	libtos), started by stmode with the address of a global block: it reads
+ *	"ST says hello" there, at the same address, writes "native replies" 64
+ *	bytes on, and takes and gives back a global block of its own.  0 when
+ *	all of that worked, else what failed.
+ */
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <zlib.h>
+
+#include <osbind.h>
+
+int
+main(int argc, char **argv)
+{
+	char *g, *mine;
+	volatile double x = 2.0;
+
+	if (argc != 2)
+		return 2;
+	g = (char *)strtoul(argv[1], NULL, 16);
+	printf("globalread: native, its code at %p, libm's sqrt at %p, zlib %s; the block at %p\n",
+	    (void *)main, (void *)sqrt, zlibVersion(), (void *)g);
+	if (sqrt(x) < 1.4)
+		return 3;
+	if (strcmp(g, "ST says hello") != 0)
+		return 4;
+	strcpy(g + 64, "native replies");
+	mine = Mxalloc(4096, 0x28);
+	if (mine == NULL || (unsigned long)mine < 0x70000000UL || (unsigned long)mine >= 0x80000000UL)
+		return 5;
+	if (Mfree(mine) != 0)
+		return 6;
+	return 0;
+}

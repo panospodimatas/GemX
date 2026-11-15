@@ -1,0 +1,14 @@
+Gem-X: the loader's default library path is the system's (D26): /System/lib, then GEM's
+libraries in /System/GEM/lib (libtos, later libaes, libvdi, libgem).  Without it musl
+looks in /lib, /usr/local/lib and /usr/lib, or in a path file under /System/etc, a folder
+Gem-X does not have.  No RPATH is needed in any program (tools/userland.py checks).
+--- a/ldso/dynlink.c
++++ b/ldso/dynlink.c
+@@ -1160,6 +1160,6 @@
+ 				}
+ 			}
+-			if (!sys_path) sys_path = "/lib:/usr/local/lib:/usr/lib";
++			if (!sys_path) sys_path = "/System/lib:/System/GEM/lib";
+ 			fd = path_open(name, sys_path, buf, sizeof buf);
+ 		}
+ 		pathname = buf;

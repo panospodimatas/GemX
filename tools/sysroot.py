@@ -87,15 +87,19 @@ def headers():
 
 def musl(static_only=False):
     src = musl_src()
-    h = hashlib.sha256(open(MUSL_PATCH, 'rb').read()).hexdigest()[:16] if os.path.exists(MUSL_PATCH) else 'none'
+    # the Windows host build's patch, then Gem-X's own (patches/musl: the loader's default path)
+    own = os.path.join(REPO, 'patches', 'musl')
+    patches = ([MUSL_PATCH] if os.path.exists(MUSL_PATCH) else []) + sorted(
+        os.path.join(own, p) for p in (os.listdir(own) if os.path.isdir(own) else []) if p.endswith('.patch'))
+    h = hashlib.sha256(b''.join(open(p, 'rb').read() for p in patches)).hexdigest()[:16]
     stamp = os.path.join(src, '.gemx-' + h)
     if not os.path.exists(stamp):
         if os.path.isdir(src):
             shutil.rmtree(src)
         with tarfile.open(musl_tarball()) as t:
             t.extractall(os.path.dirname(src), filter='data')
-        if os.path.exists(MUSL_PATCH):
-            run([os.path.join(hostw.BIN, 'busybox.exe'), 'patch', '-p1', '-i', MUSL_PATCH], src)
+        for p in patches:
+            run([os.path.join(hostw.BIN, 'busybox.exe'), 'patch', '-p1', '-i', p], src)
         open(stamp, 'w').close()
     obj = os.path.join(GEMX, 'obj', 'musl')
     if os.path.isdir(obj):

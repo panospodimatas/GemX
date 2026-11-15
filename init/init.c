@@ -17,11 +17,12 @@
  *   5. the machine's name and the network: lo up, dhcpcd (network.inf: address = dhcp)
  *   6. the first person, when Data holds /var/db/gem/first-person (a headless install: the
  *      gates, a server): the account made by /System/libexec/account, their SSH key added
- *   7. sshd when network.inf says ssh = on: keys only (/etc/ssh/sshd_config), the host key made
+ *   7. sshd when network.inf says ssh = on: keys only (/System/share/ssh/sshd_config), the host key made
  *      once on Data (/var/db/ssh)
  * and says "ready".  Then it reaps orphans, restarts a server that ends (at most 5 times a
- * minute), and listens on /run/init.ctl: "status" for anyone; "poweroff" and "reboot" for root
- * and the admins (group wheel), checked by the socket's peer credentials.  SIGTERM reboots,
+ * minute), and listens on /run/init.ctl: "status" for anyone; "poweroff", "reboot" and
+ * "settime SECONDS" (libtos's Shutdown, Tsetdate, Tsettime) for root and the admins (group
+ * wheel), checked by the socket's peer credentials.  SIGTERM reboots,
  * SIGUSR2 powers off, Ctrl-Alt-Del (SIGINT) reboots.  The shutdown: the servers stopped, then
  * every process, swap off and its dm-crypt device removed, the file systems unmounted (Data
  * read-only if still busy), then the machine off or restarted.
@@ -240,6 +241,9 @@ static void kernel_fs(void)
 	ok &= mounted("devpts", "/dev/pts", "devpts", MS_NOSUID | MS_NOEXEC, "mode=0620,ptmxmode=0666,gid=5");
 	ok &= mounted("tmpfs", "/dev/shm", "tmpfs", MS_NOSUID | MS_NODEV, "mode=1777");
 	ok &= mounted("tmpfs", "/run", "tmpfs", MS_NOSUID | MS_NODEV, "mode=0755");
+	/* the TOS layer's PIPE:name (FIFOs) and SHM:name (/dev/shm): everyone's, sticky */
+	if (mkdir("/run/pipe", 01777) == 0 || errno == EEXIST)
+		chmod("/run/pipe", 01777);
 	step("kernel file systems", ok);
 }
 
@@ -832,6 +836,20 @@ static void serve_client(int fd, int sfd)
 			say("%s asked by uid %d", cmd, (int)cr.uid);
 			stop_all(sfd, cmd[0] == 'p' ? RB_POWER_OFF : RB_AUTOBOOT);
 		}
+	} else if (strncmp(cmd, "settime ", 8) == 0) {
+		/* the clock, for root and the admins (TOS's Tsetdate and Tsettime through libtos) */
+		char *end;
+		long long t = strtoll(cmd + 8, &end, 10);
+		struct timespec ts = { (time_t)t, 0 };
+
+		if (!admin(cr.uid))
+			dprintf(fd, "refused: not an admin\n");
+		else if (*end || t < 315532800)
+			dprintf(fd, "bad time\n");
+		else if (clock_settime(CLOCK_REALTIME, &ts))
+			dprintf(fd, "failed: %s\n", strerror(errno));
+		else
+			dprintf(fd, "ok\n");
 	} else {
 		dprintf(fd, "unknown: %s\n", cmd);
 	}

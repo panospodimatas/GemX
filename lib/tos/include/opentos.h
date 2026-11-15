@@ -1,0 +1,44 @@
+/* opentos.h - OpenTOS's own calls for programs, on Gem-X (libtos; X3)
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * OpenTOS's <opentos.h> (its C12): the system's version, the running
+ * program's path, name and data folder, and the one .INF reader.  GemBSD
+ * keeps the interface so that OpenTOS's programs build unchanged (plan,
+ * section 2), with Gem-X's answers: paths are the system's, an
+ * application's data folder is ~/.local/share/NAME.
+ */
+#ifndef OPENTOS_H
+#define OPENTOS_H
+
+#include <stddef.h>
+
+#define GEMX_VERSION    "0.3"       /* Gem-X's: its phase (X3) */
+#define GEMX_REVISION   "X3"
+
+/* the system's version ("0.6"), as a bundle's NAME.INF's min_os is compared with it, and revision */
+const char *ot_version(void);
+const char *ot_revision(void);
+
+/* the running program's path, "/Applications/Notepad.gbx/Notepad.prg"; "" when not known */
+const char *ot_progpath(void);
+
+/* the running program's NAME (its bundle's, NAME.gbx, else its file's without its type) into buf */
+int ot_appname(char *buf, size_t n);
+
+/* its settings and data folder, ~/.local/share/NAME, into buf, made if missing: 0, -1 */
+int ot_appdata(char *buf, size_t n);
+
+/* ---- .INF files: the system's one reader ----
+ * one entry: its section ("" before the first), key and value, and its line -- or, with key and
+ * value NULL, a section's start; non-zero stops the reading */
+typedef int (*ot_inf_fn)(void *ctx, const char *section, const char *key, const char *value, int line);
+
+/* text (len bytes) read through fn: 0; fn's answer if it stopped; or, if a line is neither an entry,
+ * a section, a comment nor blank, minus the first such line's number */
+int ot_inf_parse(const char *text, size_t len, ot_inf_fn fn, void *ctx);
+
+/* the file at path read the same way (up to 64 KiB): ot_inf_parse's answer, or -1 if it is not there */
+int ot_inf_load(const char *path, ot_inf_fn fn, void *ctx);
+
+#endif
