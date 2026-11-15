@@ -7,7 +7,8 @@
  * buttons -- the left GEM's bit 0, the right bit 1 -- go to the screen's VDI (vdi_mouse_moved,
  * vdi_mouse_buttons), which keeps the position, draws the cursor and calls the vectors GEM.PRG
  * set.  An absolute device's position is scaled to the screen (mouse_screen) and given as the
- * move from the last one.  A move before a button's change is given first, so a click lands
+ * move from the last one; at its first, the cursor is first moved against the top left corner, so
+ * that the moves start from a place both know.  A move before a button's change is given first, so a click lands
  * where it was made.
  */
 #include <errno.h>
@@ -25,7 +26,7 @@ static struct mouse {
 	int fd;
 	int abs;                    /* absolute axes */
 	struct input_absinfo ax, ay;
-	int x, y;                   /* an absolute device's last position, on the screen */
+	int x, y;                   /* an absolute device's last position, on the screen; -1: none yet */
 } mice[MICE];
 static int nmice, btn;
 static unsigned scr_w = 640, scr_h = 480;
@@ -54,6 +55,7 @@ static void open_one(const char *dev, int must)
 	memset(m, 0, sizeof(*m));
 	m->fd = fd;
 	m->abs = !rel && abs;
+	m->x = m->y = -1;
 	if (m->abs && (ioctl(fd, EVIOCGABS(ABS_X), &m->ax) < 0 || ioctl(fd, EVIOCGABS(ABS_Y), &m->ay) < 0 ||
 		       m->ax.maximum <= m->ax.minimum || m->ay.maximum <= m->ay.minimum)) {
 		close(fd);
@@ -116,6 +118,12 @@ void mouse_read(void (*moved)(int dx, int dy), void (*buttons)(int b))
 						dy += ev[i].value;          /* down on the screen, as evdev's */
 					break;
 				case EV_ABS:
+					if (m->x < 0 && (ev[i].code == ABS_X || ev[i].code == ABS_Y)) {
+						moved(dx, dy);
+						moved(-2 * (int)scr_w, -2 * (int)scr_h);   /* to the corner: (0, 0) */
+						dx = dy = 0;
+						m->x = m->y = 0;
+					}
 					if (ev[i].code == ABS_X) {
 						int x = scale(ev[i].value, &m->ax, scr_w);
 						dx += x - m->x;

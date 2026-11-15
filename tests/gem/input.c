@@ -1,10 +1,10 @@
-/* input.c - the gem0c gate's program: the keys and the mouse (N6c)
+/* input.c - the gem0c gate's program: the keys and the mouse (X5c; GemBSD's N6c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * Under GEM.PRG, which reads wskbd and wsmouse.  It says what it waits
+ * Under GEM.PRG, which reads evdev's keyboard and pointer.  It says what it waits
  * for ("INPUT: want ..."), the gate (tests/qemu/gem0c.py) types or moves
- * QEMU's PS/2 keyboard and mouse over QMP, and it checks what came:
+ * QEMU's virtio keyboard and tablet over QMP, and it checks what came:
  * GEM's key words in the US layout (a letter, Shift, Control, F1, an
  * arrow, the keypad), the German layout after it puts DE in force (_AKP,
  * the Y key a z), the mouse's position after moves and a click there.

@@ -18,6 +18,10 @@
  * that died, the next taker's look at the table (its pid gone).  A freed block's pages are
  * removed from the memfd (MADV_REMOVE): whoever has them mapped reads zero there again.
  *
+ * The session's cookies that the system acts on, _AKP (the keyboard) and _IDT (the date's form),
+ * live in the table's header too: Ssystem's S_SETCOOKIE in one program is what GEM.PRG and every
+ * other program read (GemBSD's jar was the kernel's, one for everyone).
+ *
  * The ST note ("Gem-X", type 1: 1 below 2 GB, 2 plain Malloc global as well) is read from the
  * program's own headers, as the kernel read it at exec.
  */
@@ -46,10 +50,14 @@ struct g_block {
 	int32_t pad;
 };
 
+#define G_VERSION	2
+
 struct g_header {
 	uint32_t magic, version;
 	pthread_mutex_t lock;
 	uint32_t n;				/* blocks in use, sorted by address */
+	uint32_t cookies_set;			/* bit 0 _AKP, bit 1 _IDT: set by a program */
+	int32_t akp, idt;			/* the session's _AKP and _IDT */
 	struct g_block b[G_NBLOCKS];
 };
 
@@ -212,7 +220,7 @@ static void g_map(void)
 		return;
 	}
 	flock(fd, LOCK_EX);			/* the first process makes the table */
-	if (G->magic != G_MAGIC) {
+	if (G->magic != G_MAGIC || G->version != G_VERSION) {
 		pthread_mutexattr_t a;
 
 		memset(G, 0, sizeof(*G));
@@ -221,13 +229,45 @@ static void g_map(void)
 		pthread_mutexattr_setrobust(&a, PTHREAD_MUTEX_ROBUST);
 		pthread_mutex_init(&G->lock, &a);
 		pthread_mutexattr_destroy(&a);
-		G->version = 1;
+		G->version = G_VERSION;
 		G->magic = G_MAGIC;
 	}
 	flock(fd, LOCK_UN);
 	close(fd);
 	TP->tp_global = true;
 	atexit(g_exit);
+}
+
+/* the session's _AKP (which 0) or _IDT (which 1): 1 and *v when a program set it, 0 when not (the
+ * process's own default then) */
+int tos_global_cookie(int which, long *v)
+{
+	int set = 0;
+
+	if (!TP->tp_global)
+		return 0;
+	g_lock();
+	if (G->cookies_set & (1u << which)) {
+		*v = which ? G->idt : G->akp;
+		set = 1;
+	}
+	g_unlock();
+	return set;
+}
+
+/* the session's _AKP or _IDT set: 1, or 0 when there is no global region (the process's own then) */
+int tos_global_setcookie(int which, long v)
+{
+	if (!TP->tp_global)
+		return 0;
+	g_lock();
+	if (which)
+		G->idt = (int32_t)v;
+	else
+		G->akp = (int32_t)v;
+	G->cookies_set |= 1u << which;
+	g_unlock();
+	return 1;
 }
 
 /* ---- the ST note ----------------------------------------------------------------------------------- */

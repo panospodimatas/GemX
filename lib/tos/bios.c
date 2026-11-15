@@ -11,8 +11,9 @@
  *
  * The cookie jar is OpenTOS's for a machine with no ST hardware: _CPU and _FPU 0, _MCH and _VDO
  * 0xffffffff, _SND 0, _AKP (the country and keyboard), _IDT (the date and time format).
- * Ssystem (FreeMiNT's) reads any cookie and sets _AKP and _IDT, the two the system acts on.  The
- * jar is the process's in user space; the session's values come with sessiond (X5).
+ * Ssystem (FreeMiNT's) reads any cookie and sets _AKP and _IDT, the two the system acts on: those
+ * two are the session's, in the global region's header (global.c), so a layout one program puts in
+ * force is GEM.PRG's; the rest of the jar is fixed.
  */
 #define _GNU_SOURCE
 #include <errno.h>
@@ -47,8 +48,13 @@ static struct {
 
 const struct keytbl *tos_keytbl = &keytbl_us;
 
+int tos_global_cookie(int which, long *v);
+int tos_global_setcookie(int which, long v);
+
 static bool tos_cookie(uint32_t tag, long *v)
 {
+	if ((tag == C_AKP || tag == C_IDT) && tos_global_cookie(tag == C_IDT, v))
+		return true;			/* the session's */
 	for (size_t i = 0; i < sizeof(tos_jar) / sizeof(tos_jar[0]); i++)
 		if (tos_jar[i].tag == tag) {
 			*v = tos_jar[i].value;
@@ -77,6 +83,8 @@ long tos_ssystem(const long *a)
 	case 9:				/* S_SETCOOKIE(tag, value): _AKP and _IDT */
 		if (tag != C_AKP && tag != C_IDT)
 			return EACCDN;
+		if (tos_global_setcookie(tag == C_IDT, a[3]))
+			return 0;		/* the session's */
 		for (size_t i = 0; i < sizeof(tos_jar) / sizeof(tos_jar[0]); i++)
 			if (tos_jar[i].tag == tag)
 				tos_jar[i].value = a[3];
