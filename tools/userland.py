@@ -35,7 +35,8 @@ MAP = [('usr/bin/', 'System/bin/'), ('usr/sbin/', 'System/bin/'), ('bin/', 'Syst
        ('usr/libexec/', 'System/libexec/'), ('usr/lib/', 'System/lib/'), ('lib/', 'System/lib/'),
        ('usr/share/', 'System/share/'), ('etc/', 'System/Settings/')]
 DROP_DIRS = ('usr/include/', 'usr/lib/pkgconfig/', 'usr/lib/cmake/', 'usr/share/man/', 'usr/share/info/',
-             'usr/share/doc/', 'usr/share/aclocal/', 'usr/share/pkgconfig/', 'usr/share/gtk-doc/', 'var/')
+             'usr/share/doc/', 'usr/share/aclocal/', 'usr/share/pkgconfig/', 'usr/share/gtk-doc/', 'var/',
+             'usr/lib/icu/')                     # (ICU's build files for programs built against it, X10)
 
 
 def die(msg):
@@ -268,7 +269,9 @@ def add_gemx_nappgui(st):
 LINK_BUNDLES = [('Midnight Commander', 'System/bin/mc', 'org.midnight-commander.mc', 'mc', 'console',
                  'Midnight Commander, GNU mc (GPL-3.0-or-later), in a Console window'),
                 ('NetSurf', 'System/bin/netsurf-gtk3', 'org.netsurf-browser.netsurf', 'netsurf', None,
-                 'NetSurf 3.11, its GTK 3 front end and its own engine (GPL-2.0)')]
+                 'NetSurf 3.11, its GTK 3 front end and its own engine (GPL-2.0)'),
+                ('NetsurfWPE', 'System/bin/netsurf-wpe', 'org.gemx.netsurf-wpe', 'netsurf-wpe', None,
+                 "NetsurfWPE: NetSurf 3.11's GTK 3 front end with WPE WebKit 2.54 as its engine (D20; GPL-2.0, LGPL-2.1)")]
 
 
 def add_link_bundles(st):
@@ -304,6 +307,18 @@ def add_gemx_netsurf(st):
         for f in files:
             st.put_file(os.path.join(root, f), 'System/share/netsurf/' + ('' if rel == '.' else rel + '/') + f,
                         'gemx-netsurf')
+
+
+def add_gemx_wpe(st):
+    """WPE WebKit on GEM (tools/wpegem.py, X10d): the "gemx" WPEPlatform module in
+    /System/lib/wpe-platform-2.0/modules, NetsurfWPE in /System/bin (NetsurfWPE.gbx a link bundle)"""
+    import wpegem
+    out = wpegem.OUT
+    if not os.path.exists(os.path.join(out, 'bin', 'netsurf-wpe')):
+        wpegem.build()
+    st.put_file(os.path.join(out, 'lib', 'wpe-platform-2.0', 'modules', 'libwpe-platform-gemx.so'),
+                'System/lib/wpe-platform-2.0/modules/libwpe-platform-gemx.so', 'gemx-wpe')
+    st.put_file(os.path.join(out, 'bin', 'netsurf-wpe'), 'System/bin/netsurf-wpe', 'gemx-wpe')
 
 
 def add_gemx_init(st):
@@ -400,6 +415,8 @@ def assemble(stage):
             add_gemx_nappgui(st)
         elif name == 'gemx-netsurf':
             add_gemx_netsurf(st)
+        elif name == 'gemx-wpe':
+            add_gemx_wpe(st)
         elif name not in ('gemx-init', 'llvm-runtime'):
             add_package(st, name)
     if any(n == 'gemx-init' for n, _ in names):

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- web4's page (N12b6): printing and the clipboard in NetsurfWPE.  Three sheets, each starting a printed
+     page; a block only the screen shows (blue) and one only print shows (red, its background printed); a
+     text the gate copies (selected at each click outside the field) and a field it pastes into, whose text
+     becomes the page's title. -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Print test</title>
+<style>
+body { font: 16px sans-serif; margin: 8px; background: #fff; color: #000 }
+.sheet { height: 260px }
+.sheet + .sheet { break-before: page }
+#screen { background: #0000ff; color: #fff; height: 60px }
+#print { display: none }
+#field { font-size: 18px; width: 320px; background: #ffd700; border: 1px solid #000 }
+@media print {
+  #screen { display: none }
+  #print { display: block; background: #ff0000; color: #fff; height: 60px;
+           -webkit-print-color-adjust: exact; print-color-adjust: exact }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>Gem-X print test</h1>
+<div id="screen">on the screen only</div>
+<div id="print">printed only</div>
+<p>Copy this: <span id="copy">Hello from WebKit 7</span></p>
+<input id="field" type="text" value="">
+</div>
+<div class="sheet"><h2>Page two</h2></div>
+<div class="sheet"><h2>Page three</h2></div>
+<script>
+document.addEventListener('click', function (e) {
+    if (e.target.id !== 'field')
+        window.getSelection().selectAllChildren(document.getElementById('copy'));
+});
+document.getElementById('field').addEventListener('input', function (e) {
+    document.title = 'PASTED:' + e.target.value;
+});
+</script>
+</body>
+</html>

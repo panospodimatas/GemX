@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- media.html - N12b5's page (the web3 gate): video and audio in WPE WebKit through GStreamer
+     SPDX-License-Identifier: GPL-2.0-or-later
+     The gate makes /tmp/clip.mp4 first with Gem-X's ffmpeg: 3 s of testsrc2 at 320x240 (MPEG-4 part 2) and an
+     880 Hz tone (AAC).  check() plays it to the end, then stops on its first second's frame, and plays a 660 Hz
+     tone through Web Audio for a second; the gate hears both tones in QEMU's sound output.  The gate copies this
+     page next to the clip, in /tmp: a file: page loads only files of its own folder (WebKit's file URLs, without
+     allow-file-access-from-file-urls). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Video and audio</title>
+<style>
+  body { font-family: "Noto Sans", sans-serif; margin: 16px; background: #f3f1ec; color: #222; }
+  h1 { font-size: 20px; margin: 0 0 10px; }
+  video { width: 320px; height: 240px; background: #000; display: block; }
+  #out { font-size: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1>Video and audio on Gem-X</h1>
+<video id="v" src="clip.mp4" preload="auto"></video>
+<div id="out">loading</div>
+<script>
+const TYPES = ['video/mp4; codecs="avc1.42E01E, mp4a.40.2"', 'video/webm; codecs="vp9, opus"',
+               'video/webm; codecs="vp8, vorbis"', 'audio/ogg; codecs="vorbis"', 'audio/flac'];
+
+function event(el, name, ms) {
+  return new Promise((ok, fail) => {
+    const t = setTimeout(() => fail(new Error('no ' + name)), ms);
+    el.addEventListener(name, () => { clearTimeout(t); ok(); }, { once: true });
+    el.addEventListener('error', () => { clearTimeout(t); fail(new Error('media error ' + (el.error && el.error.code))); },
+                        { once: true });
+  });
+}
+
+async function check() {
+  const v = document.getElementById('v'), r = [];
+  try {
+    r.push('can ' + TYPES.map(t => v.canPlayType(t) || 'no').join(','));
+    r.push('mse ' + (window.MediaSource ? MediaSource.isTypeSupported('video/webm; codecs="vp9"') : 'none'));
+    if (v.readyState < 1)
+      await event(v, 'loadedmetadata', 15000);
+    r.push('meta ' + v.videoWidth + 'x' + v.videoHeight + ' ' + v.duration.toFixed(1));
+    const ended = event(v, 'ended', 20000);
+    // frames painted, counted by requestVideoFrameCallback: WebKit's CPU path (no GStreamer GL) leaves
+    // getVideoPlaybackQuality()'s count at 0
+    let painted = 0;
+    const onFrame = () => { painted++; if (!v.ended) v.requestVideoFrameCallback(onFrame); };
+    if (v.requestVideoFrameCallback)
+      v.requestVideoFrameCallback(onFrame);
+    await v.play();
+    await ended;
+    const q = v.getVideoPlaybackQuality ? v.getVideoPlaybackQuality() : null;
+    r.push('played ' + v.currentTime.toFixed(1) + ' frames ' + (v.requestVideoFrameCallback ? painted : -1) +
+           ' quality ' + (q ? q.totalVideoFrames : -1));
+    const seeked = event(v, 'seeked', 10000);
+    v.currentTime = 1.0;
+    await seeked;
+    r.push('seek ' + v.currentTime.toFixed(1));
+    const ac = new AudioContext(), o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = 660;
+    g.gain.value = 0.5;
+    o.connect(g).connect(ac.destination);
+    o.start();
+    await new Promise(ok => setTimeout(ok, 1500));
+    o.stop();
+    r.push('audio ' + ac.state + ' ' + ac.sampleRate);
+  } catch (e) {
+    r.push('failed ' + e.message);
+  }
+  document.getElementById('out').textContent = r.join(' | ');
+  return r.join(' | ');
+}
+</script>
+</body>
+</html>

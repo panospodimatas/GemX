@@ -86,4 +86,29 @@ nftables        nft
 # X9: network, media, printing
 libnl           /System/lib/libnl-3.so.200 /System/lib/libnl-genl-3.so.200
 wpa_supplicant  wpa_supplicant wpa_cli
+
+# X10: WPE WebKit, its libraries, GStreamer, NetsurfWPE
+icu             /System/lib/libicuuc.so.78 /System/share/icu/78.3/icudt78l.dat
+libjpeg-turbo
+libwebp
+lcms2
+woff2
+libxml2
+libxslt
+libtasn1
+libgpg-error
+libgcrypt
+sqlite          /System/lib/libsqlite3.so.0
+libpsl
+glib-networking /System/lib/gio/modules/libgioopenssl.so
+libsoup         /System/lib/libsoup-3.0.so.0
+libxkbcommon
+shared-mime-info /System/share/mime/globs2
+gstreamer       /System/lib/libgstreamer-1.0.so.0
+gst-plugins-base /System/lib/gstreamer-1.0/libgstplayback.so
+gst-plugins-good
+gst-plugins-bad /System/lib/gstreamer-1.0/libgstva.so
+gst-libav       /System/lib/gstreamer-1.0/libgstlibav.so
+wpe             /System/lib/libWPEWebKit-2.0.so.1 /System/libexec/wpe-webkit-2.0/WPEWebProcess /System/libexec/wpe-webkit-2.0/WPENetworkProcess
+gemx-wpe        /System/lib/wpe-platform-2.0/modules/libwpe-platform-gemx.so /System/bin/netsurf-wpe
 gemx-gem        /System/GEM/share/keymaps/DE.KBD /System/GEM/libexec/GEM.PRG /System/GEM/lib/libvdi.so.0 /System/GEM/lib/libaes.so.0 /System/GEM/lib/libgem.so.0

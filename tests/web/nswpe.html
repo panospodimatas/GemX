@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- nswpe.html - the web1 gate's page (N12b3): NetsurfWPE showing a page with JavaScript, and a link the gate
+     clicks (a large block, easy to find on the screen)
+     SPDX-License-Identifier: GPL-2.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NetsurfWPE test</title>
+<style>
+  body { font-family: "Noto Sans", sans-serif; margin: 16px; background: #f4f1ea; color: #1d2a33; }
+  #go { display: block; width: 300px; height: 120px; background: #0b6e4f; color: #fff; text-decoration: none;
+        font-size: 24px; line-height: 120px; text-align: center; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>NetsurfWPE</h1>
+<p>NetSurf's interface, WPE WebKit's engine.</p>
+<a id="go" href="page2.html">Next page</a>
+<script>
+  function fib(n) { return n < 2 ? n : fib(n - 1) + fib(n - 2); }
+  document.title = "NetsurfWPE test " + fib(20) + " " + "καλημέρα".toLocaleUpperCase("el");
+</script>
+</body>
+</html>
