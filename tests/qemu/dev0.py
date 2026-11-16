@@ -1,0 +1,97 @@
+# dev0.py - gate dev0 (X9e): the Developer component -- clang, lld and GNU make on Gem-X, the SDK
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+#   py -I tests\qemu\dev0.py [DISK]
+#
+# GemBSD's dev0 on Linux.  DISK (default out\dev0\disk.img, tools\mkdisk.py dev0: base0's with the
+# Developer component in the slots) boots under QEMU with a display; as the gate person, over SSH, tests/dev's
+# sources put in ~/dev (/tmp runs nothing: noexec):
+#   - cc: hello.c compiled, linked (Gem-X's loader, compiler-rt, the crt files from /System/lib) and run;
+#   - c++: hello.cc -- iostream, map, vector, an exception thrown and caught (libc++, libc++abi, libunwind);
+#   - make: GNU make's rule builds it again ($(CC) is cc);
+#   - the tools: clang's version (x86_64-linux-musl, Gem-X's defaults), ld.lld, llvm-ar making an archive;
+#   - a GEM program: gemhello.c built with -lgem -laes -lvdi -ltos (GEM's SDK, /System/GEM/include and
+#     /System/GEM/lib) and run under GEM.PRG /X: its window on the screen (a screenshot kept).
+import os, re, shutil, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+import base0  # noqa: E402
+import gem0a  # noqa: E402
+
+OUT = os.path.join(os.path.dirname(base0.OUT), 'dev0')
+GEM = '/System/GEM/libexec/GEM.PRG'
+
+res = []
+
+
+def check(ok, what, detail=''):
+    ok = bool(ok)
+    res.append(ok)
+    print('dev0: %-96s %s%s' % (what, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-900:]) if detail and not ok else ''))
+    sys.stdout.flush()
+
+
+def main(argv):
+    src = argv[0] if argv else os.path.join(OUT, 'disk.img')
+    if not os.path.exists(src):
+        sys.exit('dev0: no %s (py -I tools\\mkdisk.py dev0)' % src)
+    disk = os.path.join(base0.OUT, 'run.img')
+    shutil.copyfile(src, disk)
+    shutil.copy(os.path.join(base0.QEMU_DIR, 'share', 'edk2-i386-vars.fd'), os.path.join(base0.OUT, 'efivars.fd'))
+    kh = os.path.join(base0.OUT, 'known_hosts')
+    if os.path.exists(kh):
+        os.remove(kh)
+    m = base0.Machine(disk, 95, gem=True)
+    try:
+        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        base0.ssh('mkdir -p ~/dev', timeout=30)
+        ok = all(gem0a.put(os.path.join(REPO, 'tests', 'dev', f), 'dev/' + f)
+                 for f in ('hello.c', 'hello.cc', 'gemhello.c', 'Makefile'))
+        check(up and ok, 'INIT ready, SSH; tests/dev in ~/dev')
+        r, out = base0.ssh('cd ~/dev && cc -O2 -Wall -o hello hello.c && ./hello gate', timeout=120)
+        check('HELLO: built on Gem-X, sum(100) = 5050, gate' in out, 'cc: hello.c compiled, linked and run', out)
+        r, out = base0.ssh('cd ~/dev && readelf -l hello | grep interpreter; readelf -d hello | grep NEEDED', timeout=60)
+        check('/System/lib/ld-musl-x86_64.so.1' in out and 'libc.so' in out,
+              "its loader Gem-X's (/System/lib/ld-musl-x86_64.so.1), musl its library", out)
+        r, out = base0.ssh('cd ~/dev && c++ -O2 -std=c++17 -o hellopp hello.cc && ./hellopp', timeout=300)
+        check('HELLOPP: gem 2, bsd 1, 3 numbers, caught 1' in out,
+              'c++: hello.cc -- the standard library, an exception caught (libc++)', out)
+        r, out = base0.ssh('cd ~/dev && make CC=cc && ./hello-made made', timeout=120)
+        check('HELLO: built on Gem-X, sum(100) = 5050, made' in out, 'make: GNU make\'s rule, $(CC) cc', out)
+        r, out = base0.ssh('cd ~/dev && clang --version; ld.lld --version; cc -c hello.c -o h.o && '
+                           'llvm-ar rcs libh.a h.o && llvm-nm libh.a | grep " T main"', timeout=120)
+        check(re.search(r'clang version 23\.', out) and 'Target: x86_64-unknown-linux-musl' in out and 'LLD' in out
+              and ' T main' in out, 'the tools: clang 23 for x86_64-linux-musl, ld.lld, llvm-ar and llvm-nm', out)
+        r, out = base0.ssh('cd ~/dev && cc -O2 -o gemhello gemhello.c -lgem -laes -lvdi -ltos && echo built', timeout=120)
+        check('built' in out, "a GEM program built with GEM's SDK (-lgem -laes -lvdi -ltos)", out)
+        base0.ssh('rm -f /tmp/gemhello.done; cd /tmp; (%s /X ~/dev/gemhello > /tmp/gemhello.out 2>&1) '
+                  '</dev/null >/dev/null 2>&1 &' % GEM, timeout=30)
+        text = ''
+        for _ in range(60):
+            text = base0.ssh('cat /tmp/gemhello.out', timeout=30)[1]
+            if 'GEMHELLO: shown' in text:
+                break
+            time.sleep(1)
+        time.sleep(1)
+        os.makedirs(OUT, exist_ok=True)
+        ppm = os.path.join(OUT, 'gemhello.ppm')
+        m.screendump(ppm)
+        base0.png_from_ppm(ppm, os.path.join(OUT, 'gemhello.png'))
+        check('GEMHELLO: shown' in text, 'it runs under GEM.PRG: its window on the screen (gemhello.png)', text)
+        base0.ssh('touch /tmp/gemhello.done', timeout=30)
+        time.sleep(2)
+        base0.ssh('poweroff')
+        m.ended(60)
+    finally:
+        m.kill()
+    print('dev0: %d of %d checks passed' % (sum(res), len(res)))
+    if not all(res):
+        sys.exit(1)
+    print('dev0: PASSED (a screenshot in %s)' % OUT)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

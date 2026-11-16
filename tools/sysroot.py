@@ -170,11 +170,12 @@ def llvm_src():
     return top
 
 
-def cmake_cross(src, obj, extra, destdir=None):
-    """A CMake build for x86_64-linux-musl with llvm-mingw's clang through gxwrap."""
-    if os.path.isdir(obj):
+def cmake_cross(src, obj, extra, destdir=None, keep=False):
+    """A CMake build for x86_64-linux-musl with llvm-mingw's clang through gxwrap; keep: the build folder
+    kept, so that a long build (devkit's LLVM) goes on where it stopped."""
+    if os.path.isdir(obj) and not keep:
         shutil.rmtree(obj)
-    os.makedirs(obj)
+    os.makedirs(obj, exist_ok=True)
     fw = lambda p: p.replace('\\', '/')
     w = lambda n: fw(os.path.join(hostw.LLVMW, n + '.exe'))
     args = [CMAKE, '-G', 'Ninja', '-S', fw(src), '-B', fw(obj), '-DCMAKE_MAKE_PROGRAM=' + fw(NINJA),
