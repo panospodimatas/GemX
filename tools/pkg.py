@@ -137,9 +137,9 @@ RECIPES = {
              'hook': 'glib_tools', 'deps': ['libffi', 'pcre2', 'zlib-ng']},
     'harfbuzz': {'style': 'meson', 'meson': ['-Db_ndebug=true', '-Dcpp_std=c++17', '-Dcairo=disabled', '-Ddocs=disabled',
                                              '-Dfreetype=enabled', '-Dglib=enabled', '-Dgobject=disabled',
-                                             '-Dgraphite2=disabled', '-Dicu=disabled', '-Dintrospection=disabled',
+                                             '-Dgraphite2=disabled', '-Dicu=enabled', '-Dintrospection=disabled',
                                              '-Dtests=disabled', '-Dutilities=disabled'],
-                 'deps': ['freetype', 'glib']},
+                 'deps': ['freetype', 'glib', 'icu']},   # (ICU: WebKit's harfbuzz-icu, X10a),
     # the fonts in /System/Fonts (D26); its cache on Data; gperf on the host (tools/hostw.py gperf)
     'fontconfig': {'style': 'autoconf', 'configure': [
         '--disable-static', '--disable-docs', '--disable-cache-build', '--with-cache-dir=/var/cache/fontconfig',
@@ -256,6 +256,66 @@ RECIPES = {
     # X9e: the Developer component's make (tools/devkit.py): GNU make, the source the host's make is built from
     'make': {'style': 'autoconf', 'pin': ('host', 'make-4.4.1'), 'configure': ['--without-guile', '--disable-nls'],
              'deps': ['fortify-headers']},
+    # ---- X10a: WPE WebKit's libraries (GemBSD N12b's versions; cports' options) ----
+    'libjpeg-turbo': {'style': 'cmake', 'cmake': ['-DENABLE_STATIC=OFF', '-DWITH_JAVA=OFF',
+                                                  '-DWITH_SIMD=OFF']},     # (SIMD needs nasm)
+    'libwebp': {'style': 'cmake', 'cmake': ['-DBUILD_SHARED_LIBS=ON', '-DWEBP_BUILD_ANIM_UTILS=OFF',
+                                            '-DWEBP_BUILD_CWEBP=OFF', '-DWEBP_BUILD_DWEBP=OFF',
+                                            '-DWEBP_BUILD_GIF2WEBP=OFF', '-DWEBP_BUILD_IMG2WEBP=OFF',
+                                            '-DWEBP_BUILD_VWEBP=OFF', '-DWEBP_BUILD_WEBPINFO=OFF',
+                                            '-DWEBP_BUILD_WEBPMUX=OFF', '-DWEBP_BUILD_EXTRAS=OFF']},
+    'lcms2': {'style': 'autoconf', 'configure': ['--disable-static']},
+    'woff2': {'style': 'cmake', 'cmake': ['-DBUILD_SHARED_LIBS=ON', '-DCMAKE_POLICY_VERSION_MINIMUM=3.5'],
+              'deps': ['brotli']},
+    'libxml2': {'style': 'autoconf', 'configure': ['--disable-static', '--without-python', '--with-threads',
+                                                   '--without-icu'], 'deps': ['zlib-ng', 'xz']},
+    'libxslt': {'style': 'autoconf', 'configure': ['--disable-static', '--without-python', '--without-crypto'],
+                'deps': ['libxml2']},
+    'libtasn1': {'style': 'autoconf', 'configure': ['--disable-static', '--disable-doc']},
+    'libgpg-error': {'style': 'autoconf', 'configure': ['--disable-static', '--disable-doc', '--disable-tests',
+                                                        '--disable-nls', '--enable-install-gpg-error-config']},
+    # (gpgrt-config found in the sysroot, libgpg-error's: configure looks in PREFIX/bin)
+    'libgcrypt': {'style': 'autoconf', 'configure': ['--disable-static', '--disable-doc', '--disable-padlock-support',
+                                                     '--with-libgpg-error-prefix=' + S.replace('\\', '/') + '/usr'],
+                  'deps': ['libgpg-error']},
+    'sqlite': {'style': 'custom'},
+    'icu': {'style': 'custom'},
+    'libpsl': {'style': 'meson', 'meson': ['-Druntime=no', '-Dbuiltin=true', '-Dtests=false', '-Ddocs=false']},
+    'glib-networking': {'style': 'meson', 'meson': ['-Dgnutls=disabled', '-Dopenssl=enabled', '-Dlibproxy=disabled',
+                                                    '-Dgnome_proxy=disabled', '-Dinstalled_tests=false'],
+                        'deps': ['glib', 'openssl']},
+    'libsoup': {'style': 'meson', 'meson': ['-Dtests=false', '-Dautobahn=disabled', '-Dsysprof=disabled',
+                                            '-Dvapi=disabled', '-Dintrospection=disabled', '-Ddocs=disabled',
+                                            '-Dgssapi=disabled', '-Dntlm=disabled', '-Dbrotli=enabled',
+                                            '-Dpkcs11_tests=disabled', '-Dtls_check=false'],
+                'deps': ['glib', 'glib-networking', 'libpsl', 'nghttp2', 'sqlite', 'brotli']},
+    # ---- X10b: GStreamer 1.28.6 (GemBSD N12b5's choices; ALSA in place of OSS, VA-API's decoders, gst-libav's
+    #      FFmpeg for the rest) ----
+    'gstreamer': {'style': 'meson', 'meson': [
+        '-Dtests=disabled', '-Dexamples=disabled', '-Dbenchmarks=disabled', '-Dintrospection=disabled',
+        '-Dnls=disabled', '-Ddoc=disabled', '-Dlibunwind=disabled', '-Dlibdw=disabled', '-Dptp-helper=disabled',
+        '-Dbash-completion=disabled', '-Dcheck=disabled', '-Dtools=enabled'], 'deps': ['glib']},
+    'gst-plugins-base': {'style': 'meson', 'meson': [
+        '-Dauto_features=disabled', '-Dapp=enabled', '-Daudioconvert=enabled', '-Daudiomixer=enabled',
+        '-Daudioresample=enabled', '-Daudiotestsrc=enabled', '-Dcompositor=enabled', '-Dencoding=enabled',
+        '-Dgio=enabled', '-Dgio-typefinder=enabled', '-Doverlaycomposition=enabled', '-Dpbtypes=enabled',
+        '-Dplayback=enabled', '-Drawparse=enabled', '-Dtypefind=enabled', '-Dvideoconvertscale=enabled',
+        '-Dvideorate=enabled', '-Dvideotestsrc=enabled', '-Dvolume=enabled', '-Dalsa=enabled', '-Dgl=enabled',
+        '-Dgl_api=gles2', '-Dgl_platform=egl', '-Dgl_winsys=egl', '-Dtools=enabled', '-Dexamples=disabled',
+        '-Dtests=disabled', '-Dintrospection=disabled', '-Dnls=disabled', '-Ddoc=disabled', '-Dorc=disabled'],
+        'deps': ['gstreamer', 'alsa-lib', 'mesa']},
+    'gst-plugins-good': {'style': 'meson', 'meson': [
+        '-Dauto_features=disabled', '-Dautodetect=enabled', '-Disomp4=enabled', '-Dmatroska=enabled',
+        '-Daudioparsers=enabled', '-Dwavparse=enabled', '-Did3demux=enabled', '-Dapetag=enabled', '-Daudiofx=enabled',
+        '-Dexamples=disabled', '-Dtests=disabled', '-Dnls=disabled', '-Ddoc=disabled', '-Dorc=disabled'],
+        'deps': ['gst-plugins-base']},
+    'gst-plugins-bad': {'style': 'meson', 'meson': [
+        '-Dauto_features=disabled', '-Dvideoparsers=enabled', '-Ddebugutils=enabled', '-Dsubenc=enabled',
+        '-Dva=enabled', '-Dexamples=disabled', '-Dtests=disabled', '-Dnls=disabled', '-Ddoc=disabled',
+        '-Dorc=disabled', '-Dintrospection=disabled', '-Dtools=disabled'],
+        'deps': ['gst-plugins-base', 'libva', 'libdrm']},
+    'gst-libav': {'style': 'meson', 'meson': ['-Ddoc=disabled', '-Dtests=disabled'],
+                  'deps': ['gst-plugins-base', 'ffmpeg']},
     # the system's OpenSSL 3 (D9 of GemBSD carried over); the host tools pin its source
     'openssl': {'style': 'custom', 'pin': ('host', 'openssl-3.6.5'), 'deps': ['zlib-ng']},
 }
@@ -347,7 +407,8 @@ def glib_binaries():
     py = sys.executable.replace('\\', '/')
     tools = {'glib-compile-resources': os.path.join(HERE, 'gresources.py'),
              'glib-compile-schemas': os.path.join(HERE, 'gschemas.py'),
-             'msgfmt': os.path.join(HERE, 'msgfmt.py')}          # (meson's i18n: the catalogues)
+             'msgfmt': os.path.join(HERE, 'msgfmt.py'),          # (meson's i18n: the catalogues)
+             'gio-querymodules': os.path.join(HERE, 'gioquery.py')}  # (gnome.post_install: no cache needed)
     for f, rel in (('glib-mkenums', 'glib-mkenums'), ('glib-genmarshal', 'glib-genmarshal'),
                    ('gdbus-codegen', os.path.join('codegen', 'gdbus-codegen'))):
         if os.path.exists(os.path.join(HOST_GLIB, rel)):
@@ -441,6 +502,75 @@ def build_ffmpeg(src, obj, dest, env, runner):
     runner([make, 'install', 'DESTDIR=' + fw(dest)], obj)
 
 
+SQLITE_OPTS = ['-DSQLITE_ENABLE_COLUMN_METADATA', '-DSQLITE_ENABLE_DBSTAT_VTAB', '-DSQLITE_ENABLE_FTS3',
+               '-DSQLITE_ENABLE_FTS3_PARENTHESIS', '-DSQLITE_ENABLE_FTS4', '-DSQLITE_ENABLE_FTS5',
+               '-DSQLITE_ENABLE_JSON1', '-DSQLITE_ENABLE_MATH_FUNCTIONS', '-DSQLITE_ENABLE_RTREE',
+               '-DSQLITE_ENABLE_UNLOCK_NOTIFY', '-DSQLITE_SECURE_DELETE', '-DSQLITE_THREADSAFE=1',
+               '-DSQLITE_USE_URI=1', '-DHAVE_USLEEP=1', '-DHAVE_FDATASYNC=1', '-DHAVE_MALLOC_USABLE_SIZE=1']
+
+
+def build_sqlite(src, obj, dest, env, runner):
+    """libsqlite3.so.0 from the amalgamation (sqlite3.c, its SHA3-256 the release log's), its header and .pc."""
+    cc = env['CC'].split()
+    exe = shutil.which(cc[0], path=env['PATH'])
+    so = os.path.join(obj, 'libsqlite3.so.0.8.6')
+    runner([exe] + cc[1:] + env['CFLAGS'].split() + SQLITE_OPTS + ['-fPIC', '-shared', '-Wl,-soname,libsqlite3.so.0'] +
+           env['LDFLAGS'].split() + [os.path.join(src, 'sqlite3.c'), '-o', so, '-lm'], obj)
+    put(dest, 'usr/lib/libsqlite3.so.0.8.6', open(so, 'rb').read())
+    link(dest, 'usr/lib/libsqlite3.so.0', 'libsqlite3.so.0.8.6')
+    link(dest, 'usr/lib/libsqlite3.so', 'libsqlite3.so.0.8.6')
+    for h in ('sqlite3.h', 'sqlite3ext.h'):
+        put(dest, 'usr/include/' + h, open(os.path.join(src, h), 'rb').read())
+    put(dest, 'usr/lib/pkgconfig/sqlite3.pc', b'prefix=/usr\nlibdir=${prefix}/lib\nincludedir=${prefix}/include\n\n'
+        b'Name: SQLite\nDescription: SQL database engine\nVersion: 3.50.4\nLibs: -L${libdir} -lsqlite3\n'
+        b'Libs.private: -lm\nCflags: -I${includedir}\n')
+
+
+def build_icu(src, obj, dest, env, runner):
+    """ICU 78 (X10a, WebKit's): first a build for Windows (its tools: icupkg, pkgdata, genrb ... the cross build
+    runs them), then Gem-X's with --with-cross-build; the data as one archive, icudt78l.dat in
+    /usr/share/icu/78.3 (ICU's prebuilt data, source/data/in), not a library made from generated assembly."""
+    fw = lambda p: p.replace('\\', '/')
+    bb = os.path.join(hostw.BIN, 'busybox.exe')
+    make = os.path.join(hostw.BIN, 'make.exe')
+    host = os.path.join(OBJ, 'icu-host')
+    if not os.path.exists(os.path.join(host, 'bin', 'icupkg.exe')):
+        if os.path.isdir(host):
+            hostw.rmtree(host)
+        os.makedirs(host)
+        # the cross builds' environment (busybox's sed and the rest on the path), Windows' compilers
+        he = dict(env)
+        he.update({'CC': fw(os.path.join(hostw.LLVM_MINGW, 'x86_64-w64-mingw32-clang.exe')),
+                   'CXX': fw(os.path.join(hostw.LLVM_MINGW, 'x86_64-w64-mingw32-clang++.exe')),
+                   'CFLAGS': '-O2', 'CXXFLAGS': '-O2', 'CPPFLAGS': '', 'LDFLAGS': '-static', 'LD': 'ld.lld'})
+        for k in ('PKG_CONFIG', 'PKG_CONFIG_LIBDIR', 'PKG_CONFIG_SYSROOT_DIR', 'PKG_CONFIG_PATH'):
+            he.pop(k, None)
+        rel = os.path.relpath(os.path.join(src, 'source'), host).replace('\\', '/')
+        runner([bb, 'sh', '-c', '%s/configure --build=x86_64-w64-mingw32 --host=x86_64-w64-mingw32 --enable-static '
+                '--disable-shared --disable-tests --disable-samples --disable-extras --disable-icuio '
+                '--disable-layoutex --with-data-packaging=archive' % rel], host, he)
+        # static on Windows the libraries are libsicu*.a, but the tools link -licu*: the libraries first, the plain
+        # names beside them, then the rest
+        for d in ('lib', 'bin'):                    # (the top Makefile makes them; the parts alone do not)
+            os.makedirs(os.path.join(host, d), exist_ok=True)
+        for d in ('stubdata', 'common', 'i18n', 'tools/toolutil'):
+            runner([make, '-j4', '-C', d], host, he)
+        for n, d in (('uc', 'lib'), ('in', 'lib'), ('tu', 'lib'), ('dt', 'stubdata')):     # (the stub data stays put)
+            shutil.copyfile(os.path.join(host, d, 'libsicu%s.a' % n), os.path.join(host, 'lib', 'libicu%s.a' % n))
+        runner([make, '-j4'], host, he)
+    rel = os.path.relpath(os.path.join(src, 'source'), obj).replace('\\', '/')
+    args = ['--host=' + TARGET, '--build=x86_64-w64-mingw32', '--prefix=/usr', '--libdir=/usr/lib',
+            '--with-cross-build=' + fw(host), '--disable-static', '--enable-shared', '--disable-tests',
+            '--disable-samples', '--disable-extras', '--disable-layoutex', '--with-data-packaging=archive',
+            # (its install-sh is run by make itself, which on Windows cannot start a shell script)
+            'INSTALL=%s install -c' % fw(bb)]
+    runner([bb, 'sh', '-c', '%s/configure %s' % (rel, ' '.join("'%s'" % a for a in args))], obj, env)
+    for d in ('out/tmp', 'out/build'):               # (the data's folders: made by a rule that busybox's sh skips)
+        os.makedirs(os.path.join(obj, 'data', *d.split('/')), exist_ok=True)
+    runner([make, '-j4'], obj, env)
+    runner([make, 'install', 'DESTDIR=' + fw(dest)], obj, env)
+
+
 WPA_CONFIG = '''# Gem-X's wpa_supplicant (X9a): tools/pkg.py writes this as wpa_supplicant/.config
 CONFIG_DRIVER_NL80211=y
 CONFIG_LIBNL32=y
@@ -493,7 +623,8 @@ def build_wpa_supplicant(src, obj, dest, env, runner):
 
 
 CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-certificates': build_ca,
-          'ffmpeg': build_ffmpeg, 'wpa_supplicant': build_wpa_supplicant}
+          'ffmpeg': build_ffmpeg, 'wpa_supplicant': build_wpa_supplicant, 'sqlite': build_sqlite,
+          'icu': build_icu}
 
 
 def die(msg):
@@ -766,7 +897,9 @@ def build(name, done=None):
         cf = ' '.join([env['CFLAGS'], rt] + pre.get('cflags', []))
         lf = ' '.join([env['LDFLAGS']] + pre.get('ldflags', []))
         extra = ['-DCMAKE_INSTALL_PREFIX=/usr', '-DCMAKE_TRY_COMPILE_TARGET_TYPE=EXECUTABLE',
-                 '-DCMAKE_C_FLAGS=' + cf, '-DCMAKE_CXX_FLAGS=%s %s' % (env['CXXFLAGS'], rt),
+                 '-DCMAKE_C_FLAGS=' + cf, '-DCMAKE_CXX_FLAGS=%s %s -stdlib=libc++ -nostdinc++ -isystem %s' % (
+                     env['CXXFLAGS'], rt, fw(os.path.join(S, 'usr', 'include', 'c++', 'v1'))),
+                 '-DCMAKE_CXX_STANDARD_LIBRARIES=-lc++',
                  '-DCMAKE_EXE_LINKER_FLAGS=' + env['LDFLAGS'], '-DCMAKE_SHARED_LINKER_FLAGS=' + lf,
                  '-DCMAKE_INSTALL_LIBDIR=lib'] + r.get('cmake', []) + pre.get('cmake', [])
         sysroot.cmake_cross(src, obj, extra, destdir=dest)

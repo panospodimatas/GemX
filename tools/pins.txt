@@ -107,3 +107,28 @@ pkg/libnftnl https://netfilter.org/projects/libnftnl/files/libnftnl-1.3.2.tar.xz
 pkg/nftables https://netfilter.org/projects/nftables/files/nftables-1.1.7.tar.xz sha256:a6fbf060d8d4fff001517a2b94f356bb4366bfbf0ba366366f9d27cc38caa58f
 pkg/libnl https://github.com/thom311/libnl/releases/download/libnl3_12_0/libnl-3.12.0.tar.gz sha256:fc51ca7196f1a3f5fdf6ffd3864b50f4f9c02333be28be4eeca057e103c0dd18
 pkg/wpa_supplicant https://w1.fi/releases/wpa_supplicant-2.12.tar.gz sha256:08e23937e16d0155e55cab2b51f51fbe10d80a1aa91c4e15442645059b737ef6
+# X10a: WPE WebKit's libraries (GemBSD N12b's tarballs, the same hashes; pkgsrc's distfiles mirror)
+pkg/libjpeg-turbo https://cdn.netbsd.org/pub/pkgsrc/distfiles/libjpeg-turbo-3.2.0.tar.gz sha512:1ce063e9e126d55019385da3a6ff4521a9a3958edeab15e2465ae3435026dac6e598277eea066173ada47da37159d0f7812b2227869c10dd141dcfe2ddeab720
+pkg/libwebp https://cdn.netbsd.org/pub/pkgsrc/distfiles/libwebp-1.6.0.tar.gz sha512:5c159d9760efcb92749092536daada22c0a73c20926c76097a5f0448ddbf874cf761324ca97925ca5f578b30477564b2b072b47667e504673797128b31cafcbf
+pkg/lcms2 https://cdn.netbsd.org/pub/pkgsrc/distfiles/lcms2-2.19.1.tar.gz sha512:0c476a0c2ed7a4eabd149767c6e6fb372090dfd582b93ae738c9bd3dda94a2fc1c0b7da4b400422a3bc3650c9b98c9956ba9181b29f9b7c57f08763e20b7c8ac
+pkg/woff2 https://cdn.netbsd.org/pub/pkgsrc/distfiles/woff2-1.0.2.tar.gz sha512:c788bba1530aec463e755e901f9342f4b599e3a07f54645fef1dc388ab5d5c30625535e5dd38e9e792e04a640574baa50eeefb6b7338ab403755f4a4e0c3044d
+pkg/libxml2 https://cdn.netbsd.org/pub/pkgsrc/distfiles/libxml2-2.15.4.tar.xz sha512:e162ed16ad6fb6c6ef1c40c6bed66a5f76db177fc24410cc261c9ddc6b19e9b003315db67f67cbcadaf08e546f0672de87bf6f297014af50fe544a781647f584
+pkg/libxslt https://cdn.netbsd.org/pub/pkgsrc/distfiles/libxslt-1.1.45.tar.xz sha512:8f0608aad7250ccfe62808169d464a1641535b41a73b4fbbc1eeec9c9e785bbd8f4860d571eb567ee1e7abbd89ac3d707a5f3e3a9e836ecaf38155793ce47d78
+pkg/libtasn1 https://cdn.netbsd.org/pub/pkgsrc/distfiles/libtasn1-4.21.0.tar.gz sha512:6a581c4c072b168bf29a0dec7e59a9329a798e392b7d1033791d0e3166a5d1164e2a7065373a84018d500a01563657900c318b1fd437c227c3174b754f9998d3
+pkg/libgpg-error https://cdn.netbsd.org/pub/pkgsrc/distfiles/libgpg-error-1.61.tar.bz2 sha512:3e59eb52d061709fd8dfe56a4b36d2d5b49dd5e0c90c283899669d6a355286cb3a3f851631f8456c78c48b652bb31a4c1f8b081ccdf87e5db64b313d141a7670
+pkg/libgcrypt https://cdn.netbsd.org/pub/pkgsrc/distfiles/libgcrypt-1.12.4.tar.bz2 sha512:632bac4146ba6b3d5e4672e28b1a8b276fcc8bf17961021240b080c6ea4470e46016968a39ee943d3dcd496bda5c9617bf7704bdec75be55847b738809053d8d
+pkg/libpsl https://github.com/rockdaboot/libpsl/releases/download/0.23.3/libpsl-0.23.3.tar.gz sha512:536abf5c713e879daf49a78813d39637c78de1cebb93be841adc0a733fc3fd708dad03acac4a5cf8d3bfd06ab2b6bf3e9b0cb7881367de1c471c4c49dab28465
+pkg/glib-networking https://cdn.netbsd.org/pub/pkgsrc/distfiles/glib-networking-2.80.1.tar.xz sha512:0f1b3807635fcae143ad1a89731a8f7e1b6f4b8f6cc2dd1b7b5eea3d77c796ee5a55ea330901bfd22927d07795f39450d30f0f1029595761e659f96a8415c263
+pkg/libsoup https://cdn.netbsd.org/pub/pkgsrc/distfiles/libsoup-3.6.6.tar.xz sha512:4018dc6f9823fd82cde0fecbb50cd1b5dd0ff4963f92f7ea465e67faf81e71580709eec59914ddbdff317963a88e4a8024e60e44087041175bc21e04022857d2
+pkg/icu https://cdn.netbsd.org/pub/pkgsrc/distfiles/icu4c-78.3-sources.tgz sha512:04a49455e1489030c520a4bfd2664fa2171e7938d08f2acdbbcb1fda976639fd8b1f0704f2eec89ba59a7b6d118ceaab6ec5a096e40d9085a0895d91ce225245
+pkg/unifdef https://cdn.netbsd.org/pub/pkgsrc/distfiles/unifdef-2.12.tar.xz sha512:df78cf931989b5e604e68e0bf00490782d385a575b51584e4be44535b6bde5f9e2abff14510f8f426670d9f6f1abfb5768da5e108bdefd6c9d0c8356a05164b5
+pkg/sqlite https://www.sqlite.org/2025/sqlite-autoconf-3500400.tar.gz sha512:5862fc81fc087fd7280d9c7a701f972c35288d9f1fee4863443c35201e8db43a642a5f0d6eb81f8d0637859303a38301b459ffd1c39cd8283e18cbc4ae413aa1
+# X10b: GStreamer 1.28.6 (GemBSD N12b5's tarballs and hashes)
+pkg/gstreamer https://cdn.netbsd.org/pub/pkgsrc/distfiles/gstreamer-1.28.6.tar.xz sha512:66ce778b7beed3d5f96d866a8866184c20380b1be4b0088fa5d5627bf9dc06a67f974ec78a6f0077333b7905be7658d00f4a716483957a90fd498e532b4846ea
+pkg/gst-plugins-base https://cdn.netbsd.org/pub/pkgsrc/distfiles/gst-plugins-base-1.28.6.tar.xz sha512:0dc9fb8d6b6ca5b8437110c1a165fefb70516368dd22f70ab8344265f9adaf39cd66b5bfc6bbc370e238775837dd7f9619d284b007497d8077c521758df85ee1
+pkg/gst-plugins-good https://cdn.netbsd.org/pub/pkgsrc/distfiles/gst-plugins-good-1.28.6.tar.xz sha512:49a691f00f5b0c6010551b0affa272df3b74854b84d2342c9a6f874cd0032215142ca4f60ee89cb34dc54e10423ba6b6a7fd7b31eb0d48d26ece49f64b6d5494
+pkg/gst-plugins-bad https://cdn.netbsd.org/pub/pkgsrc/distfiles/gst-plugins-bad-1.28.6.tar.xz sha512:233c88e50af78204f1a707eba67350df1140d4293ae1bfe7a6f64ee9ce423968c4d9a515aed397cc88f302f69c86e11f3d6a7d43c406dbd30e34febc934b83d8
+pkg/gst-libav https://cdn.netbsd.org/pub/pkgsrc/distfiles/gst-libav-1.28.6.tar.xz sha512:6c11b4149945a5cf557a7ddfe2fef6a70ce504b49e126f2a19ccd9ec601d5867da31527a669c77aa3e22fe20015503f4190ab11e20554999b02ba652690785b6
+# X10c: WPE WebKit 2.54.2 and the Ruby its build runs (RubyInstaller, Windows; GemBSD N12b's)
+wpe https://wpewebkit.org/releases/wpewebkit-2.54.2.tar.xz sha512:9af0718a7306c8051a9751802c434c8d66441abc515d839b53b736752f7a9e711f24188f61933ec90bbb486c5fad0f73a35f8c67669c626c4cff6d7f87165cd1
+host https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-3.4.12-1/rubyinstaller-3.4.12-1-x64.7z sha512:da486296573a336c822b2fcd7bd2a63c923ac92ffa7f20d9aac355e0c8972b2d4e76a899562377d8dbbbfd112829e7f4eabac6f5f38d19fcf9e1f4c91ceaca26
