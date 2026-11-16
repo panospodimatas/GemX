@@ -282,6 +282,36 @@ RECIPES = {
     'icu': {'style': 'custom'},
     # the MIME types by name (GIO's, WebKit's: a file: page's type), the database's text files
     'shared-mime-info': {'style': 'custom'},
+    # ---- X11a: the applications' libraries ----
+    'librsvg': {'style': 'custom', 'deps': ['cairo', 'pango', 'gdk-pixbuf', 'libxml2', 'glib', 'harfbuzz', 'freetype', 'fontconfig']},
+    # structured files for AbiWord and Gnumeric: zip, OLE2, ODF and OOXML packages
+    'libgsf': {'style': 'autoconf', 'configure': ['--disable-static', '--without-gdk-pixbuf', '--disable-introspection',
+                                                  '--disable-nls'], 'deps': ['glib', 'libxml2', 'zlib-ng', 'bzip2']},
+    # spelling: the library (its tools beside it), Enchant over it; the dictionaries are LibreOffice's (dicts)
+    'hunspell': {'style': 'custom'},
+    'dicts': {'style': 'custom', 'pin': ('libreoffice-26.8.3', 'dictionaries')},
+    'enchant': {'style': 'autoconf', 'configure': ['--disable-static', '--with-hunspell', '--without-aspell',
+                                                   '--without-nuspell', '--without-hspell', '--without-voikko',
+                                                   '--without-zemberek', '--without-applespell', '--disable-relocatable'],
+                'make_args': ['nodist_doc_DATA='],          # (its HTML manual is groff's, which the host has not)
+                'deps': ['glib', 'hunspell']},
+    # iCalendar (Calendar, Reminders): the C library alone; the zones the system's
+    'libical': {'style': 'cmake', 'cmake': ['-DSHARED_ONLY=ON', '-DWITH_CXX_BINDINGS=OFF', '-DICAL_GLIB=OFF',
+                                            '-DICAL_BUILD_DOCS=OFF', '-DGOBJECT_INTROSPECTION=OFF',
+                                            '-DLIBICAL_BUILD_TESTING=OFF', '-DUSE_BUILTIN_TZDATA=OFF',
+                                            '-DCMAKE_DISABLE_FIND_PACKAGE_ICU=ON', '-DCMAKE_DISABLE_FIND_PACKAGE_BDB=ON',
+                                            '-DPERL_EXECUTABLE=C:/Program Files/Git/usr/bin/perl.exe']},
+    'openjpeg': {'style': 'cmake', 'cmake': ['-DBUILD_CODEC=OFF', '-DBUILD_STATIC_LIBS=OFF', '-DBUILD_TESTING=OFF',
+                                             '-DBUILD_DOC=OFF']},
+    # PDF for Preview (poppler-glib, cairo) and the office programs' import: no utilities, C++ or Qt wrappers,
+    # Boost, NSS, GPGME, TIFF or curl; fonts through fontconfig, JPEG libjpeg-turbo's, JPEG 2000 OpenJPEG's
+    'poppler': {'style': 'cmake', 'pre': 'poppler_mkenums', 'cmake': [
+        '-DENABLE_UTILS=OFF', '-DENABLE_CPP=OFF', '-DENABLE_QT5=OFF', '-DENABLE_QT6=OFF', '-DENABLE_BOOST=OFF',
+        '-DENABLE_NSS3=OFF', '-DENABLE_GPGME=OFF', '-DENABLE_LIBTIFF=OFF', '-DENABLE_LIBCURL=OFF', '-DENABLE_GLIB=ON',
+        '-DENABLE_GOBJECT_INTROSPECTION=OFF', '-DENABLE_LCMS=ON', '-DENABLE_LIBOPENJPEG=openjpeg2',
+        '-DENABLE_DCTDECODER=libjpeg', '-DENABLE_GTK_DOC=OFF', '-DBUILD_GTK_TESTS=OFF', '-DBUILD_MANUAL_TESTS=OFF',
+        '-DBUILD_CPP_TESTS=OFF', '-DBUILD_QT5_TESTS=OFF', '-DBUILD_QT6_TESTS=OFF', '-DENABLE_ZLIB=ON'],
+        'deps': ['cairo', 'glib', 'fontconfig', 'freetype', 'libjpeg-turbo', 'openjpeg', 'lcms2', 'libpng']},
     # WPE's keyboard: its keymaps compiled from XKB's rules (WPE platform API); no X11, Wayland, tools or registry
     'libxkbcommon': {'style': 'meson', 'meson': ['-Denable-x11=false', '-Denable-wayland=false', '-Denable-docs=false',
                                                  '-Denable-tools=false', '-Denable-xkbregistry=false',
@@ -488,7 +518,13 @@ def gtk3_gem(src, env):
     return {'cflags': ['-D__GEMX__', '-I' + fw(os.path.join(src, 'gdk', 'gemx'))] + inc}
 
 
-PRE = {'sdl3_gem': sdl3_gem, 'gtk3_gem': gtk3_gem}
+def poppler_mkenums(src, env):
+    """X11a: poppler-glib's enum types by GLib's glib-mkenums, a Windows launcher (glib_launchers, X10c)"""
+    # (Poppler runs it with Python itself: the script, not a launcher)
+    return {'cmake': ['-DGLIB2_MKENUMS=' + os.path.join(HOST_GLIB, 'glib-mkenums').replace('\\', '/')]}
+
+
+PRE = {'sdl3_gem': sdl3_gem, 'gtk3_gem': gtk3_gem, 'poppler_mkenums': poppler_mkenums}
 def build_ca(src, obj, dest, env, runner):
     put(dest, 'etc/ssl/certs/ca-certificates.crt', open(pin('ca-certificates'), 'rb').read())
     link(dest, 'etc/ssl/cert.pem', 'certs/ca-certificates.crt')
@@ -708,6 +744,156 @@ def build_mime(src, obj, dest, env, runner):
     write('generic-icons', sorted(icons), header=False)
 
 
+# ---- X11a: librsvg 2.62, the Rust one (D23; GemBSD's N17a) ----
+PIXBUF_LOADERS = '/usr/lib/gdk-pixbuf-2.0/2.10.0'
+# the SVG loader's lines in loaders.cache, as gdk-pixbuf-query-loaders writes them from the loader's fill_info
+SVG_LOADER = '''"%s/loaders/libpixbufloader_svg.so"
+"svg" 6 "gdk-pixbuf" "Scalable Vector Graphics" "LGPL"
+"image/svg+xml" "image/svg" "image/svg-xml" "image/vnd.adobe.svg+xml" "text/xml-svg" "image/svg+xml-compressed" ""
+"svg" "svgz" "svg.gz" ""
+" <svg" "*    " 100
+" <!DOCTYPE svg" "*             " 100
+
+''' % PIXBUF_LOADERS
+
+
+def build_rsvg(src, obj, dest, env, runner):
+    """librsvg 2.62.3: Rust 1.96.1 on the build host only (tools/rust.py), the 352 pinned crates vendored, cargo
+    --offline --frozen; librsvg-c as a static library linked by our clang into librsvg-2.so.2 (Rust's std inside,
+    upstream's export lists, full RELRO), its headers and .pc; and gdk-pixbuf's SVG loader (a cdylib on it, in
+    loaders.cache) -- GTK's icons and every GdkPixbuf program read SVG through it.  A loader has no base file:
+    the document's own references only (data: and fragments); librsvg caps elements and nesting."""
+    import re
+    import rust
+    rust.install()
+    work = os.path.join(OBJ, 'rsvg-build')            # kept: cargo's target folder goes on where it stopped
+    os.makedirs(work, exist_ok=True)
+    vend = os.path.join(work, 'vendor')
+    if not os.path.isdir(vend):
+        rust.vendor(vend)
+    e = rust.cargo_env(vend)
+    target = os.path.join(work, 'target')
+
+    def cargo(args, what):
+        rargs = args[args.index('--'):] if '--' in args else []
+        args = args[:len(args) - len(rargs)]
+        cmd = [rust.cargo()] + args + ['--release', '--frozen', '--offline', '--target', rust.TARGET,
+                                       '--manifest-path', os.path.join(src, 'Cargo.toml'), '--target-dir', target] + rargs
+        r = subprocess.run(cmd, env=e, cwd=src, capture_output=True, text=True, encoding='utf-8', errors='replace')
+        out = r.stdout + r.stderr
+        open(os.path.join(work, what + '.log'), 'w', encoding='utf-8').write(out)
+        if r.returncode:
+            die('librsvg: cargo (%s) failed:\n%s' % (what, out[-4000:]))
+        return out
+
+    out = cargo(['rustc', '-p', 'librsvg-c', '--lib', '--features', 'capi,pixbuf', '--crate-type', 'staticlib',
+                 '--', '--print', 'native-static-libs'], 'librsvg-c')
+    m = re.findall(r'native-static-libs: (.*)', out)
+    keep = os.path.join(work, 'native-static-libs.txt')
+    if m:
+        open(keep, 'w').write(m[-1])
+    native = (m[-1] if m else (open(keep).read() if os.path.exists(keep) else '')).split()
+    a = os.path.join(target, rust.TARGET, 'release', 'liblibrsvg_c.a')
+    # upstream's exports (win32/librsvg*.symbols), as its meson's makedef.py writes the version script
+    ver = os.path.join(work, 'librsvg-2.0.def')
+    r = subprocess.run([sys.executable, '-I', os.path.join(src, 'meson', 'makedef.py'), '--regex', '^rsvg_.', '--os',
+                        'linux', '--prefix', '', '--list', os.path.join(src, 'win32', 'librsvg.symbols'),
+                        os.path.join(src, 'win32', 'librsvg-pixbuf.symbols')], capture_output=True, text=True)
+    if r.returncode:
+        die('librsvg: makedef: ' + r.stderr)
+    open(ver, 'w', encoding='utf-8', newline='\n').write(r.stdout)
+    libs = ['-lcairo-gobject', '-lcairo', '-lpangocairo-1.0', '-lpangoft2-1.0', '-lpango-1.0', '-lharfbuzz',
+            '-lgdk_pixbuf-2.0', '-lgio-2.0', '-lgobject-2.0', '-lgmodule-2.0', '-lglib-2.0', '-lxml2', '-lfreetype',
+            '-lfontconfig'] + [n for n in native if n.startswith('-l') and n not in ('-lgcc_s', '-lc', '-lgcc')]
+    so = os.path.join(work, 'librsvg-2.so.2')
+    cc = env['CC'].split()
+    exe = shutil.which(cc[0], path=env['PATH'])
+    runner([exe] + cc[1:] + env['LDFLAGS'].split() + ['-shared', '-Wl,-soname,librsvg-2.so.2', '-o', so,
+           '-Wl,--whole-archive', a, '-Wl,--no-whole-archive', '-Wl,--gc-sections', '-Wl,-Bsymbolic-functions',
+           '-Wl,--version-script=' + ver.replace('\\', '/')] + list(dict.fromkeys(libs)), work)
+    put(dest, 'usr/lib/librsvg-2.so.2', open(so, 'rb').read())
+    link(dest, 'usr/lib/librsvg-2.so', 'librsvg-2.so.2')
+    # the headers, rsvg-features.h and rsvg-version.h as its meson writes them, and the .pc
+    inc = os.path.join(src, 'include', 'librsvg')
+    for h in ('rsvg.h', 'rsvg-cairo.h', 'rsvg-pixbuf.h'):
+        put(dest, 'usr/include/librsvg-2.0/librsvg/' + h, open(os.path.join(inc, h), 'rb').read())
+    vals = {'LIBRSVG_HAVE_PIXBUF': '1', 'LIBRSVG_MAJOR_VERSION': '2', 'LIBRSVG_MINOR_VERSION': '62',
+            'LIBRSVG_MICRO_VERSION': '3', 'PACKAGE_VERSION': '2.62.3'}
+    for h in ('rsvg-features.h', 'rsvg-version.h'):
+        t = open(os.path.join(inc, h + '.in'), encoding='utf-8').read()
+        for k, v in vals.items():
+            t = t.replace('@%s@' % k, v)
+        put(dest, 'usr/include/librsvg-2.0/librsvg/' + h, t.encode())
+    put(dest, 'usr/lib/pkgconfig/librsvg-2.0.pc', (
+        'prefix=/usr\nlibdir=${prefix}/lib\nincludedir=${prefix}/include\n\nName: librsvg\n'
+        'Description: library that renders svg files\nVersion: 2.62.3\n'
+        'Requires: glib-2.0 gio-2.0 gdk-pixbuf-2.0 cairo\nLibs: -L${libdir} -lrsvg-2\n'
+        'Cflags: -I${includedir}/librsvg-2.0\n').encode())
+    merge('librsvg')                                  # (the loader's -sys crate finds librsvg-2.0 through pkg-config)
+    cargo(['rustc', '-p', 'pixbufloader-svg', '--lib'], 'pixbufloader-svg')
+    loader = os.path.join(target, rust.TARGET, 'release', 'libpixbufloader_svg.so')
+    put(dest, PIXBUF_LOADERS[1:] + '/loaders/libpixbufloader_svg.so', open(loader, 'rb').read())
+    put(dest, PIXBUF_LOADERS[1:] + '/loaders.cache',
+        ("# Gem-X: gdk-pixbuf's modules (tools/pkg.py build_rsvg)\n\n" + SVG_LOADER).encode())
+
+
+def build_hunspell(src, obj, dest, env, runner):
+    """Hunspell 1.7.3 (X11a; GemBSD's way): the release tarball has no configure, and the library needs no
+    configuration header -- its sources (Makefile.am's list) compiled as libhunspell-1.7.so.0, hunvisapi.h written
+    with its symbols' visibility on; the headers and .pc"""
+    import re
+    h = os.path.join(src, 'src', 'hunspell')
+    am = open(os.path.join(h, 'Makefile.am'), encoding='utf-8').read().replace('\\\n', ' ')
+    srcs = [f for f in re.search(r'^libhunspell_1_7_la_SOURCES\s*=(.*)$', am, re.M).group(1).split() if f.endswith('.cxx')]
+    gen = os.path.join(obj, 'gen')
+    os.makedirs(gen, exist_ok=True)
+    vis = open(os.path.join(h, 'hunvisapi.h.in'), encoding='utf-8').read().replace('@HAVE_VISIBILITY@', '1')
+    open(os.path.join(gen, 'hunvisapi.h'), 'w', encoding='utf-8', newline='\n').write(vis)
+    cxx = env['CXX'].split()
+    exe = shutil.which(cxx[0], path=env['PATH'])
+    so = os.path.join(obj, 'libhunspell-1.7.so.0')
+    runner([exe] + cxx[1:] + env['CXXFLAGS'].split() + ['-std=c++11', '-fvisibility=hidden', '-DBUILDING_LIBHUNSPELL',
+           '-I' + gen, '-I' + h, '-shared', '-Wl,-soname,libhunspell-1.7.so.0'] + env['LDFLAGS'].split() +
+           [os.path.join(h, f) for f in srcs] + ['-o', so], obj)
+    put(dest, 'usr/lib/libhunspell-1.7.so.0', open(so, 'rb').read())
+    link(dest, 'usr/lib/libhunspell-1.7.so', 'libhunspell-1.7.so.0')
+    for f in ('hunspell.hxx', 'hunspell.h', 'w_char.hxx', 'atypes.hxx'):
+        put(dest, 'usr/include/hunspell/' + f, open(os.path.join(h, f), 'rb').read())
+    put(dest, 'usr/include/hunspell/hunvisapi.h', vis.encode())
+    put(dest, 'usr/lib/pkgconfig/hunspell.pc', b'prefix=/usr\nlibdir=${prefix}/lib\nincludedir=${prefix}/include\n\n'
+        b'Name: hunspell\nDescription: Hunspell spellchecking library\nVersion: 1.7.3\n'
+        b'Libs: -L${libdir} -lhunspell-1.7\nCflags: -I${includedir}/hunspell\n')
+
+
+# LibreOffice's Hunspell dictionaries for Gem-X's languages (GemBSD's N17a list): (folder, stem, the name installed)
+DICTS = [('ar', 'ar', 'ar'), ('ca', 'dictionaries/ca', 'ca'), ('cs_CZ', 'cs_CZ', 'cs_CZ'), ('da_DK', 'da_DK', 'da_DK'),
+         ('de', 'de_DE_frami', 'de_DE'), ('de', 'de_AT_frami', 'de_AT'), ('de', 'de_CH_frami', 'de_CH'),
+         ('el_GR', 'el_GR', 'el_GR'), ('en', 'en_US', 'en_US'), ('en', 'en_GB', 'en_GB'), ('es', 'es_ES', 'es_ES'),
+         ('fr_FR', 'dictionaries/fr', 'fr_FR'), ('hu_HU', 'hu_HU', 'hu_HU'), ('it_IT', 'it_IT', 'it_IT'),
+         ('nl_NL', 'nl_NL', 'nl_NL'), ('no', 'nb_NO', 'nb_NO'), ('no', 'nn_NO', 'nn_NO'), ('pl_PL', 'pl_PL', 'pl_PL'),
+         ('pt_PT', 'pt_PT', 'pt_PT'), ('pt_BR', 'pt_BR', 'pt_BR'), ('ro', 'ro_RO', 'ro_RO'), ('ru_RU', 'ru_RU', 'ru_RU'),
+         ('sv_SE', 'dictionaries/sv_SE', 'sv_SE'), ('tr_TR', 'tr_TR', 'tr_TR')]
+
+
+def build_dicts(src, obj, dest, env, runner):
+    """LibreOffice 26.8.3's Hunspell dictionaries in /usr/share/hunspell, where Enchant's Hunspell provider looks
+    ($XDG_DATA_DIRS/hunspell): NAME.dic and NAME.aff each; each folder's licence and readme files in
+    /usr/share/hunspell/LICENSES/FOLDER (the dictionaries' licences are their own: GPL, LGPL, MPL, BSD ...)"""
+    import re
+    lic_file = re.compile(r'^(README|LICEN|LLICEN|COPYING|AUTHORS)', re.I)
+    src = os.path.join(src, 'dictionaries')             # (the tarball's folders, one level down)
+    for folder, stem, name in DICTS:
+        for ext in ('.dic', '.aff'):
+            put(dest, 'usr/share/hunspell/' + name + ext, open(os.path.join(src, folder, *(stem + ext).split('/')), 'rb').read())
+    for folder in sorted({f for f, _, _ in DICTS}):
+        for sub in ('', 'dictionaries'):
+            p = os.path.join(src, folder, sub)
+            if os.path.isdir(p):
+                for f in sorted(os.listdir(p)):
+                    if lic_file.match(f) and os.path.isfile(os.path.join(p, f)):
+                        put(dest, 'usr/share/hunspell/LICENSES/%s/%s' % (folder, f), open(os.path.join(p, f), 'rb').read())
+
+
 WPA_CONFIG = '''# Gem-X's wpa_supplicant (X9a): tools/pkg.py writes this as wpa_supplicant/.config
 CONFIG_DRIVER_NL80211=y
 CONFIG_LIBNL32=y
@@ -761,7 +947,8 @@ def build_wpa_supplicant(src, obj, dest, env, runner):
 
 CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-certificates': build_ca,
           'ffmpeg': build_ffmpeg, 'wpa_supplicant': build_wpa_supplicant, 'sqlite': build_sqlite,
-          'icu': build_icu, 'wpe': build_wpe, 'shared-mime-info': build_mime}
+          'icu': build_icu, 'wpe': build_wpe, 'shared-mime-info': build_mime,
+          'librsvg': build_rsvg, 'hunspell': build_hunspell, 'dicts': build_dicts}
 
 
 def die(msg):
@@ -1022,8 +1209,8 @@ def build(name, done=None):
         rel = os.path.relpath(src, obj).replace('\\', '/')
         run([os.path.join(hostw.BIN, 'busybox.exe'), 'sh', '-c', '%s/configure %s' % (rel, ' '.join(
             "'%s'" % a for a in args))], obj, env, log)
-        run([make, '-j4'], obj, env, log)
-        run([make, 'install', 'DESTDIR=' + fw(dest)] + r.get('install', []), obj, env, log)
+        run([make, '-j4'] + r.get('make_args', []), obj, env, log)            # (make_args: Enchant's no-groff)
+        run([make, 'install', 'DESTDIR=' + fw(dest)] + r.get('make_args', []) + r.get('install', []), obj, env, log)
     elif style == 'make':
         run([make, '-C', fw(src)] + r.get('make', []), obj, env, log)
         run([make, '-C', fw(src)] + r.get('make', []) + ['DESTDIR=' + fw(dest)] + r.get('install', ['install']),
@@ -1039,7 +1226,8 @@ def build(name, done=None):
                  '-DCMAKE_CXX_STANDARD_LIBRARIES=-lc++',
                  '-DCMAKE_EXE_LINKER_FLAGS=' + env['LDFLAGS'], '-DCMAKE_SHARED_LINKER_FLAGS=' + lf,
                  '-DCMAKE_INSTALL_LIBDIR=lib'] + r.get('cmake', []) + pre.get('cmake', [])
-        sysroot.cmake_cross(src, obj, extra, destdir=dest)
+        sysroot.cmake_cross(src, obj, extra, destdir=dest,
+                            env={k: env[k] for k in ('PKG_CONFIG', 'PKG_CONFIG_LIBDIR', 'PKG_CONFIG_SYSROOT_DIR')})
     elif style == 'cports-files':
         for f, rel in r['files'].items():
             put(dest, rel, cports_file('main/%s/files/%s' % (name, f)))

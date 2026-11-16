@@ -170,7 +170,7 @@ def llvm_src():
     return top
 
 
-def cmake_cross(src, obj, extra, destdir=None, keep=False):
+def cmake_cross(src, obj, extra, destdir=None, keep=False, env=None):
     """A CMake build for x86_64-linux-musl with llvm-mingw's clang through gxwrap; keep: the build folder
     kept, so that a long build (devkit's LLVM) goes on where it stopped."""
     if os.path.isdir(obj) and not keep:
@@ -184,9 +184,11 @@ def cmake_cross(src, obj, extra, destdir=None, keep=False):
             '-DCMAKE_ASM_COMPILER=' + w('clang'), '-DCMAKE_C_COMPILER_TARGET=' + TARGET,
             '-DCMAKE_CXX_COMPILER_TARGET=' + TARGET, '-DCMAKE_ASM_COMPILER_TARGET=' + TARGET,
             '-DCMAKE_SYSROOT=' + fw(SYSROOT), '-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY',
-            '-DCMAKE_AR=' + w('llvm-ar'), '-DCMAKE_RANLIB=' + w('llvm-ranlib'), '-DCMAKE_NM=' + w('llvm-nm')] + extra
-    run(args, obj, os.path.join(obj, 'configure.log'))
-    run([NINJA], obj, os.path.join(obj, 'build.log'))
+            '-DCMAKE_AR=' + w('llvm-ar'), '-DCMAKE_RANLIB=' + w('llvm-ranlib'), '-DCMAKE_NM=' + w('llvm-nm'),
+            # programs the build runs are the host's, never the sysroot's (Poppler found its Linux sed, X11a)
+            '-DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER'] + extra
+    run(args, obj, os.path.join(obj, 'configure.log'), env)        # (env: pkg-config's for the sysroot, X11a)
+    run([NINJA], obj, os.path.join(obj, 'build.log'), env)
     run([CMAKE, '--install', '.'], obj, os.path.join(obj, 'install.log'),
         {'DESTDIR': destdir.replace('\\', '/')} if destdir else None)
 
