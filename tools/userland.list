@@ -123,4 +123,6 @@ openjpeg
 poppler
 goffice
 gnumeric        gnumeric ssconvert
+wv              /System/lib/libwv-1.2.so.4
+abiword         abiword /System/lib/libabiword-3.0.so
 gemx-gem        /System/GEM/share/keymaps/DE.KBD /System/GEM/libexec/GEM.PRG /System/GEM/lib/libvdi.so.0 /System/GEM/lib/libaes.so.0 /System/GEM/lib/libgem.so.0

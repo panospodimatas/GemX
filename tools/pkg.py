@@ -314,6 +314,44 @@ RECIPES = {
                                'PERL=' + os.path.join(hostw.HOST, 'bin', 'intltool-perl').replace(chr(92), '/'),
                                'HELP_LINGUAS='],     # (GNOME Help's translations: no itstool, no Yelp)
                  'deps': ['goffice']},
+    # ---- X11b2: Pages -- wv and AbiWord without configure (tools/abiword.py; GemBSD's N17b2) ----
+    'wv': {'style': 'custom', 'deps': ['libgsf', 'libxml2', 'glib']},
+    'abiword': {'style': 'custom', 'deps': ['wv', 'goffice', 'enchant', 'librsvg', 'libxslt', 'fribidi', 'gtk3',
+                                            'libjpeg-turbo', 'libpng']},
+    # ---- X11c: Mail -- Claws Mail 4.3.1 on GnuTLS (nettle, GMP) and libetpan; GemBSD's N17c ----
+    # GMP's C alone (pkgsrc's generic MPN_PATH, as GemBSD's); its table generators built for the host and run
+    'gmp': {'style': 'autoconf', 'pre': 'm4', 'configure': ['--disable-static', '--disable-assembly', '--disable-cxx',
+                                                           '--without-readline']},
+    # nettle's x86-64 assembly kept (m4), chosen at run time; no OpenSSL glue, no manual
+    'nettle': {'style': 'autoconf', 'pre': 'm4', 'configure': ['--disable-static', '--disable-openssl',
+                                                              '--disable-documentation', '--enable-fat'],
+               'deps': ['gmp']},
+    # Claws' TLS: no p11-kit, TPM, IDN, DANE, compression, tools, C++ or Guile; its own libunistring; the
+    # system's certificates
+    'gnutls': {'style': 'autoconf', 'configure': [
+        '--disable-static', '--disable-openssl-compatibility', '--without-idn', '--without-tpm', '--without-tpm2',
+        '--without-p11-kit', '--disable-libdane', '--without-brotli', '--without-zstd', '--with-included-unistring',
+        '--disable-tools', '--disable-cxx', '--disable-doc', '--disable-tests', '--disable-manpages',
+        '--disable-guile', '--disable-nls', '--disable-full-test-suite', '--disable-valgrind-tests',
+        '--with-default-trust-store-file=/System/Settings/ssl/cert.pem'],
+        'deps': ['nettle', 'libtasn1', 'zlib-ng']},
+    # the HTML5 parser of Claws' litehtml viewer
+    'gumbo': {'style': 'meson', 'meson': ['-Dtests=false']},
+    # IMAP, POP3, NNTP and SMTP: a git tag without configure, built from its Makefile.am files (tools/mail.py)
+    'libetpan': {'style': 'custom', 'deps': ['openssl', 'zlib-ng']},
+    # Mail: GTK 3, GnuTLS, libetpan, Enchant, OAuth2, librsvg; of the plugins the litehtml viewer alone (HTML mail)
+    'claws': {'style': 'autoconf', 'configure': [
+        '--disable-static', '--enable-gnutls', '--enable-libetpan', '--enable-enchant', '--enable-ipv6',
+        '--enable-oauth2', '--enable-svg', '--disable-compface', '--disable-libsm', '--disable-startup-notification',
+        '--disable-dbus', '--disable-ldap', '--disable-jpilot', '--disable-networkmanager', '--disable-manual',
+        '--disable-valgrind', '--disable-tests', '--disable-alternate-addressbook', '--disable-crash-dialog',
+        '--enable-litehtml_viewer-plugin', 'ac_cv_path_GPGME_CONFIG=no', 'ac_cv_path_GNOME_CONFIG=no'] +
+        ['--disable-%s-plugin' % p for p in (
+            'acpi_notifier address_keeper archive att_remover attachwarner bogofilter bsfilter clamd dillo fancy '
+            'fetchinfo keyword_warner libravatar mailmbox managesieve newmail notification pdf_viewer perl python '
+            'pgpcore pgpmime pgpinline rssyl smime spamassassin spam_report tnef_parse vcalendar demo').split()] +
+        INTLTOOL,
+        'deps': ['gtk3', 'gnutls', 'libetpan', 'enchant', 'librsvg', 'gumbo', 'libxml2']},
     'enchant': {'style': 'autoconf', 'configure': ['--disable-static', '--with-hunspell', '--without-aspell',
                                                    '--without-nuspell', '--without-hspell', '--without-voikko',
                                                    '--without-zemberek', '--without-applespell', '--disable-relocatable'],
@@ -548,7 +586,15 @@ def poppler_mkenums(src, env):
     return {'cmake': ['-DGLIB2_MKENUMS=' + os.path.join(HOST_GLIB, 'glib-mkenums').replace('\\', '/')]}
 
 
-PRE = {'sdl3_gem': sdl3_gem, 'gtk3_gem': gtk3_gem, 'poppler_mkenums': poppler_mkenums}
+def m4_build(src, env):
+    """X11c: GMP's and nettle's configure -- GNU m4 (host_m4) and a compiler for the programs they build and run on
+    the host (GMP's tables, nettle's eccdata)"""
+    fw = lambda p: p.replace(chr(92), '/')
+    return {'configure': ['M4=' + fw(host_m4()),
+                          'CC_FOR_BUILD=' + fw(os.path.join(hostw.LLVM_MINGW, 'x86_64-w64-mingw32-clang.exe'))]}
+
+
+PRE = {'sdl3_gem': sdl3_gem, 'gtk3_gem': gtk3_gem, 'poppler_mkenums': poppler_mkenums, 'm4': m4_build}
 def build_ca(src, obj, dest, env, runner):
     put(dest, 'etc/ssl/certs/ca-certificates.crt', open(pin('ca-certificates'), 'rb').read())
     link(dest, 'etc/ssl/cert.pem', 'certs/ca-certificates.crt')
@@ -675,6 +721,27 @@ def host_unifdef():
                         os.path.join('..', 'FreeBSD', 'err.c')], cwd=w)
     if r.returncode:
         die('unifdef for Windows failed')
+    return exe
+
+
+def host_m4():
+    """GNU m4 for GMP's and nettle's configure (X11c): MSYS2's m4.exe (pins: msys2) beside the two DLLs it needs from
+    Git's own usr\\bin (msys-2.0.dll, the runtime it was built for, and msys-iconv-2.dll).  Its path, M4= for
+    configure."""
+    out = os.path.join(hostw.HOST, 'm4')
+    exe = os.path.join(out, 'm4.exe')
+    git = os.path.join(os.environ.get('ProgramFiles', r'C:\Program Files'), 'Git', 'usr', 'bin')
+    dlls = ('msys-2.0.dll', 'msys-iconv-2.dll')
+    if os.path.exists(exe) and all(os.path.exists(os.path.join(out, d)) for d in dlls):
+        return exe
+    import tarfile
+    os.makedirs(out, exist_ok=True)
+    pkg = [fetch.path_of(f, u) for f, u, a, h in fetch.pins() if f == 'msys2' and '/m4-' in u][0]
+    with tarfile.open(pkg, 'r:zst') as t:
+        with t.extractfile('usr/bin/m4.exe') as f, open(exe, 'wb') as o:
+            shutil.copyfileobj(f, o)
+    for d in dlls:
+        shutil.copyfile(os.path.join(git, d), os.path.join(out, d))
     return exe
 
 
@@ -972,7 +1039,10 @@ def build_wpa_supplicant(src, obj, dest, env, runner):
 CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-certificates': build_ca,
           'ffmpeg': build_ffmpeg, 'wpa_supplicant': build_wpa_supplicant, 'sqlite': build_sqlite,
           'icu': build_icu, 'wpe': build_wpe, 'shared-mime-info': build_mime,
-          'librsvg': build_rsvg, 'hunspell': build_hunspell, 'dicts': build_dicts}
+          'librsvg': build_rsvg, 'hunspell': build_hunspell, 'dicts': build_dicts,
+          'wv': lambda *a: __import__('abiword').build_wv(*a),
+          'abiword': lambda *a: __import__('abiword').build_abiword(*a),
+          'libetpan': lambda *a: __import__('mail').build_etpan(*a)}
 
 
 def die(msg):
@@ -1243,6 +1313,8 @@ def build(name, done=None):
             'exec "C:/Program Files/Git/usr/bin/perl.exe" "$@"\n')
         args = ['--host=' + TARGET, '--build=x86_64-w64-mingw32', '--prefix=/usr', '--sysconfdir=/etc',
                 '--localstatedir=/var', '--libdir=/usr/lib'] + r.get('configure', [])
+        if r.get('pre'):                        # configure's tools from the host (m4_build)
+            args += PRE[r['pre']](src, env).get('configure', [])
         if r.get('in_tree'):                    # configure writes into the source tree (dhcpcd)
             obj = src
         rel = os.path.relpath(src, obj).replace('\\', '/')

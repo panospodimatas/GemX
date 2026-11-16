@@ -1,0 +1,44 @@
+GemBSD: no X11 -- GTK draws on GEM (gdk/gembsd).  Xlib.h's one use, XParseGeometry for --geometry, is a
+parser of X's geometry strings written here: [=][WIDTHxHEIGHT][{+-}X{+-}Y], an absent part left as it was.
+
+--- a/src/wp/ap/gtk/ap_UnixApp.cpp
++++ b/src/wp/ap/gtk/ap_UnixApp.cpp
+@@ -43,7 +43,6 @@
+ #include <sys/types.h>
+ #include <sys/stat.h>
+ #include <signal.h>
+-#include <X11/Xlib.h>
+ #include <glib.h>
+ #include <gsf/gsf-output-memory.h>
+
+@@ -1446,7 +1445,29 @@
+ 		guint width = 0;
+ 		guint height = 0;
+ 		
+-		XParseGeometry(Args->m_sGeometry, &x, &y, &width, &height);
++		{
++			const char *s = Args->m_sGeometry;
++			char *end;
++			if (*s == '=')
++				s++;
++			if (*s >= '0' && *s <= '9') {
++				unsigned long w = strtoul(s, &end, 10);
++				if (*end == 'x' || *end == 'X') {
++					unsigned long h = strtoul(end + 1, &end, 10);
++					width = w;
++					height = h;
++				}
++				s = end;
++			}
++			if (*s == '+' || *s == '-') {
++				long px = strtol(s, &end, 10);
++				if (*end == '+' || *end == '-') {
++					long py = strtol(end, &end, 10);
++					x = px;
++					y = py;
++				}
++			}
++		}
+ 		
+ 		// use both by default
+ 		UT_uint32 f = (XAP_UnixApp::GEOMETRY_FLAG_SIZE

@@ -1,0 +1,67 @@
+GemBSD: ODi_StreamListener bound m_fontFaceDecls to *pElementStack before testing pElementStack for NULL
+(the importer's own listener passes NULL).  The dereference is undefined behaviour; clang takes it to mean
+the pointer is not NULL, drops the "new ODi_ElementStack", and every .odt import ends in a NULL stack.  The
+stack is made first now (its members moved before m_fontFaceDecls), then the declarations bound to it.
+
+--- a/plugins/opendocument/imp/xp/ODi_StreamListener.cpp
++++ b/plugins/opendocument/imp/xp/ODi_StreamListener.cpp
+@@ -50,26 +50,17 @@
+       m_pGsfInfile(pGsfInfile),
+       m_pStyles(pStyles),
+       m_rAbiData(rAbiData),
+-      m_fontFaceDecls(*pElementStack),
++      m_pElementStack(pElementStack ? pElementStack : new ODi_ElementStack),
++      m_ownStack(pElementStack == NULL),
++      m_fontFaceDecls(*m_pElementStack),
+       m_currentAction(ODI_NONE),
+       m_pCurrentState(NULL),
+-      m_deleteCurrentWhenPop(false),
+-      m_ownStack(false)
++      m_deleteCurrentWhenPop(false)
+ {
+     UT_ASSERT_HARMLESS(m_pAbiDocument);
+     UT_ASSERT_HARMLESS(m_pGsfInfile);
+     UT_ASSERT_HARMLESS(m_pStyles);
+ 
+-
+-    // This is done for supporting nested StreamListeners, used when we are
+-    // resuming postponed elements.    
+-    if (pElementStack == NULL) {
+-        m_pElementStack = new ODi_ElementStack;
+-        m_ownStack = true;
+-    } 
+-    else {
+-        m_pElementStack = pElementStack;
+-    }
+ }
+ 
+ 
+--- a/plugins/opendocument/imp/xp/ODi_StreamListener.h
++++ b/plugins/opendocument/imp/xp/ODi_StreamListener.h
+@@ -98,12 +98,16 @@
+     GsfInfile* m_pGsfInfile;
+     ODi_Office_Styles* m_pStyles;
+     ODi_Abi_Data& m_rAbiData;
++
++    // GemBSD: the element stack before m_fontFaceDecls, which is bound to it (members are initialised
++    // in this order)
++    ODi_ElementStack* m_pElementStack;
++    bool m_ownStack;
++
+     ODi_FontFaceDecls m_fontFaceDecls;
+ 
+     // Used by the current listener state to signal state changes, etc.
+     ODi_ListenerStateAction m_stateAction;
+-
+-    ODi_ElementStack* m_pElementStack;
+ 
+     enum ODi_StreamListenerAction {
+         ODI_NONE,
+@@ -143,7 +147,6 @@
+ 
+     ODi_ListenerState* m_pCurrentState;
+     bool m_deleteCurrentWhenPop;
+-    bool m_ownStack;
+ 
+     UT_GenericVector <ODi_StreamListener::StackCell> m_stateStack;
+     UT_GenericVector <ODi_Postpone_ListenerState*> m_postponedParsing;

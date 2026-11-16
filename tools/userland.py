@@ -133,6 +133,10 @@ def add_package(st, name):
             mapped = slot_path(pkg_target)
             if mapped:
                 target = posixpath.relpath(mapped, posixpath.dirname(rel))
+                # a link in /System/Settings to outside it: absolute -- /etc is a link to it, and fontconfig
+                # resolves its conf.d's links as text from /etc (../../../share became /share, X11b2)
+                if rel.startswith('System/Settings/') and not mapped.startswith('System/Settings/'):
+                    target = '/' + mapped
         st.put_link(rel, target, name)
 
 
@@ -277,6 +281,10 @@ LINK_BUNDLES = [('Midnight Commander', 'System/bin/mc', 'org.midnight-commander.
                  'NetSurf 3.11, its GTK 3 front end and its own engine (GPL-2.0)'),
                 ('Numbers', 'System/bin/gnumeric', 'org.gnome.gnumeric', 'gnumeric', None,
                  'Numbers: Gnumeric 1.12.61 on goffice 0.10.61 (GPL-2.0-or-later); xlsx, ods, csv (D23)'),
+                ('Mail', 'System/bin/claws-mail', 'org.claws-mail.claws-mail', 'claws', None,
+                 'Mail: Claws Mail 4.3.1 (GPL-3.0-or-later) on GnuTLS and libetpan; IMAP, POP3, SMTP, HTML (D23)'),
+                ('Pages', 'System/bin/abiword', 'com.abisource.abiword', 'abiword', None,
+                 'Pages: AbiWord 3.0.8 with wv 1.2.9 (GPL-2.0-or-later); docx, odt, rtf, doc (D23)'),
                 ('NetsurfWPE', 'System/bin/netsurf-wpe', 'org.gemx.netsurf-wpe', 'netsurf-wpe', None,
                  "NetsurfWPE: NetSurf 3.11's GTK 3 front end with WPE WebKit 2.54 as its engine (D20; GPL-2.0, LGPL-2.1)")]
 

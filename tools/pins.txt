@@ -512,3 +512,12 @@ pkg/gnumeric https://cdn.netbsd.org/pub/pkgsrc/distfiles/gnumeric-1.12.61.tar.xz
 pkg/wv https://cdn.netbsd.org/pub/pkgsrc/distfiles/wv-1.2.9.tar.gz sha512:ae5c762012595ce8922bfda8749ad3e9cb055edab30152c3a5feaaf3ca6601f357d1e301b179e9a5860cd99452dd6e63e5f44f5bcc12f8db148bdd334e0200a5
 pkg/boost https://cdn.netbsd.org/pub/pkgsrc/distfiles/boost_1_92_0.tar.bz2 sha512:408d1d96996e576d74dabfa43b01c94d46c1eff7452015c4c4eb75e89b70502bb29fea0c08b54a64dd24cc14ffe50cf30f423279524f4a820e864f5da9a8331c
 pkg/abiword https://cdn.netbsd.org/pub/pkgsrc/distfiles/AbiWord-release-3.0.8.tar.gz sha512:11520c5a9413eea2c792eabb4416fa5598dfad7dd271d07d067cbc1819207153121656292849db9e4dd96fcd8fcbb3e1f5664dd9051598870d9681f3d98b0bdb
+# X11c: GMP 6.3.0, nettle 4.0, GnuTLS 3.8.13, gumbo-parser 0.14.0, libetpan 1.9.4 and Claws Mail 4.3.1 (Mail); GemBSD N17c's
+pkg/gmp https://cdn.netbsd.org/pub/pkgsrc/distfiles/gmp-6.3.0.tar.bz2 sha512:3b684c9bcb9ede2b7e54d0ba4c9764bfa17c20d4f3000017c553b6f1e135b536949580ff37341680c25dc236cfe0ba1db8cfdfe619ce013656189ef0871b89f8
+pkg/nettle https://cdn.netbsd.org/pub/pkgsrc/distfiles/nettle-4.0.tar.gz sha512:833303d94f5a67094011ad4dd931fffdb9adf679b4df241a544a08194a66e6e449398b704ba5b29d52c1c3b5ada6f6dc18b24d1adb3382a68470a11645bf13cd
+pkg/gnutls https://cdn.netbsd.org/pub/pkgsrc/distfiles/gnutls-3.8.13.tar.xz sha512:71bf189a836fd18d58b9e995d4bfcecdb0aae6129dfd44247b98422b2f127dd868f9905d28fad2ca05afd919a0e6b3c8eebb6b95804067d3a8dab31ebdc72453
+pkg/gumbo https://cdn.netbsd.org/pub/pkgsrc/distfiles/gumbo-parser/0.14.0.tar.gz sha512:612b570bfa4029272bc4b8d4ff43f6023e03a2a2ac6ba299fa6d0818dc112df84ef98908ef9102801dbf847e93cc6e1f8c976e2f9f782199d6785cb28db8dbb5
+pkg/libetpan https://cdn.netbsd.org/pub/pkgsrc/distfiles/libetpan-1.9.4.tar.gz sha512:7b7047d084fb4ce0c91821c2ad78e921d6d009106851afb7f5b068713c84ebe6926f6bf7a7423f263eeebef617511e44f6b65448d892bbc058c447235fd55c0f
+pkg/claws https://cdn.netbsd.org/pub/pkgsrc/distfiles/claws-mail-4.3.1.tar.xz sha512:1ecd34c9d4b529dbad42febdd873a1cb06c965fbfd9c0677b20b13ccfed7dae23602bdcf63285ff267a55c4b07a5565d9e8c60622b849e1ece1b9e3046995fa9
+# GNU m4 1.4.21 (GPL-3.0-or-later), MSYS2's build on Git's msys-2.0.dll: GMP's and nettle's configure, X11c
+msys2 https://repo.msys2.org/msys/x86_64/m4-1.4.21-1-x86_64.pkg.tar.zst sha512:fcb1254c5df1b4760ca5af3ad109f06b659a51e43eef6a498c2af70dc3ce5150d8f1938cad47fa7be0eac97e447ac5a38ac63ee16383fce445dcf7cc766ad76f

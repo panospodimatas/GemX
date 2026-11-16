@@ -1,0 +1,14 @@
+GemBSD: a paragraph without a style (a table cell's, an imported .docx's) was opened <text:p> and closed
+</text:h>: content.xml was not well-formed and AbiWord's own import stopped there.
+
+--- a/plugins/opendocument/exp/xp/ODe_Text_Listener.cpp
++++ b/plugins/opendocument/exp/xp/ODe_Text_Listener.cpp
+@@ -1541,7 +1541,7 @@
+     
+     if (styleName.empty()) {
+         output += "<text:p>";
+-        ODe_writeUTF8String(m_pParagraphContent, "</text:h>\n");
++        ODe_writeUTF8String(m_pParagraphContent, "</text:p>\n");
+     } else {
+         UT_uint8 outlineLevel = 0;
+         
