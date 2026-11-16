@@ -95,7 +95,7 @@ pre.tree .c { color: var(--muted); }
 }
 </style>
 <main>
-  <div class="eyebrow">Gem-X · plan · version 11 · X0w to X6 done · D1–D7, D10, D11, D15, D26, D27 decided · D5, D9 revised · D8 open · D12, D13, D28 proposed</div>
+  <div class="eyebrow">Gem-X · plan · version 12 · X0w to X7 done (X7 in QEMU) · D1–D7, D10, D11, D15, D26, D27 decided · D5, D9 revised · D8 open · D12, D13, D28 proposed</div>
   <h1>Gem-X: GemBSD on the Linux kernel</h1>
   <div class="meta">
     <span>Date <b>2026-11-14</b></span>
@@ -106,7 +106,7 @@ pre.tree .c { color: var(--muted); }
     GEM windows, sessiond's login form with several people and admind, sound mixed by dmix (gem0a-h, usr0,
     snd0). X6 the same day: GTK 3 draws in GEM windows through a GDK backend of its own, its menus in GEM's
     bar, its theme GEM's pair, one keyboard path and one language for GEM, GTK and NAppGUI; Geany, Notepad,
-    Midnight Commander and NetSurf run (gem0i-n, gtk0, nap0). X7, the GPU and video, is next.</b></span>
+    Midnight Commander and NetSurf run (gem0i-n, gtk0, nap0). X7 on 2026-11-16 as far as QEMU goes: Mesa with GL in GEM windows, FFmpeg on VA-API's library, atomic modesetting (gl0, vid0, gem0b); its hardware half waits for the Mac mini. X8, admin and hardening, is next.</b></span>
   </div>
 
   <div class="verdict">
@@ -388,7 +388,17 @@ hidden at the root:
     space on the slot (the mke2fs spec takes <code>\040</code>).</td><td>gem0i <b>10/10</b>, gem0j <b>11/11</b>,
     gem0k <b>12/12</b>, gem0l <b>20/20</b>, gem0m <b>19/19</b>, gem0n <b>15/15</b>, gtk0 <b>6/6</b>, nap0
     <b>24/24</b>, gem0g with mc <b>21/21</b></td><td><span class="pill size">M</span></td></tr>
-      <tr><td class="n">X7</td><td>GPU and video</td><td>atomic KMS (from X5) and its planes; Mesa (crocus, iris, radeonsi; ANV, RADV) with drivers in <code>/System/Drivers</code>, the gemx EGL platform and Vulkan surface, VA-API, FFmpeg; the GPU compositor if D28 is approved; the Mac mini</td><td>gl0, vid0, mac0</td><td><span class="pill size">L</span></td></tr>
+      <tr><td class="n">X7</td><td>GPU and video</td><td><b>Done in QEMU 2026-11-16; the hardware half owed.</b>
+    Mesa 26.2.5 cross-built by meson on Windows (GemBSD's options and patches, renamed: crocus for the Mac mini's
+    Haswell and softpipe for QEMU, EGL, GLES 2/3, GBM; no LLVM): the gemx EGL platform puts GL in GEM windows
+    (a window surface on a GEM window, its frames given to libaes's <code>ot_egl_window_present</code>). libva 2.24.1
+    and FFmpeg 8.1.3 (its own configure under busybox, no assembly: no nasm on the host). GEM.PRG's display
+    modeset atomically on the CRTC's primary plane, the legacy calls kept as the fallback; the planes counted for
+    D28. QEMU on Windows has no virgl and its GPU no video engine, so <b>owed until the Mac mini is back</b>:
+    mac0 (crocus drawing, the GPU's copy, VA-API decoding with Intel's driver -- libdrm's Intel part and
+    libpciaccess with it); iris, radeonsi and the Vulkan drivers and surface wait for hardware to test them;
+    D28 stays proposed.</td><td>gl0 <b>9/9</b> (egltri on softpipe, a lit cube in a GEM window, 11.5 ms a
+    frame), vid0 <b>4/4</b>, gem0b <b>12/12</b> (atomic); mac0 owed</td><td><span class="pill size">L</span></td></tr>
       <tr><td class="n">X8</td><td>Admin and hardening</td><td>admind's last actions (it runs since X5), nftables, IPE policy, lockdown, Landlock sandbox, signed A/B updater, signed <code>.gbx</code> installer; the W^X decision</td><td>upd0, app0, app1, sec0</td><td><span class="pill size">L</span></td></tr>
       <tr><td class="n">X9</td><td>Network, media, printing</td><td>NETWORK.INF and Wi-Fi, mediad on uevents, PRINTD, VNCSRV, the Developer component (clang and musl SDK)</td><td>net0, usb0, prt0, vnc0, dev0</td><td><span class="pill size">M</span></td></tr>
       <tr><td class="n">X10</td><td>WPE and the two browsers</td><td>WPE WebKit on the GPU through dma-buf, JIT dual-mapped, bubblewrap sandbox, GStreamer with VA; NetsurfWPE, the default browser, printing and clipboard</td><td>web0–web4</td><td><span class="pill size">L</span></td></tr>
