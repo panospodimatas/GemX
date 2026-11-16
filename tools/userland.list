@@ -111,4 +111,16 @@ gst-plugins-bad /System/lib/gstreamer-1.0/libgstva.so
 gst-libav       /System/lib/gstreamer-1.0/libgstlibav.so
 wpe             /System/lib/libWPEWebKit-2.0.so.1 /System/libexec/wpe-webkit-2.0/WPEWebProcess /System/libexec/wpe-webkit-2.0/WPENetworkProcess
 gemx-wpe        /System/lib/wpe-platform-2.0/modules/libwpe-platform-gemx.so /System/bin/netsurf-wpe
+
+# X11: the applications (D23) and their libraries
+librsvg         /System/lib/librsvg-2.so.2 /System/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader_svg.so
+libgsf
+hunspell        /System/lib/libhunspell-1.7.so.0
+enchant
+dicts           /System/share/hunspell/en_US.dic /System/share/hunspell/el_GR.dic
+libical
+openjpeg
+poppler
+goffice
+gnumeric        gnumeric ssconvert
 gemx-gem        /System/GEM/share/keymaps/DE.KBD /System/GEM/libexec/GEM.PRG /System/GEM/lib/libvdi.so.0 /System/GEM/lib/libaes.so.0 /System/GEM/lib/libgem.so.0

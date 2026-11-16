@@ -36,7 +36,8 @@ MAP = [('usr/bin/', 'System/bin/'), ('usr/sbin/', 'System/bin/'), ('bin/', 'Syst
        ('usr/share/', 'System/share/'), ('etc/', 'System/Settings/')]
 DROP_DIRS = ('usr/include/', 'usr/lib/pkgconfig/', 'usr/lib/cmake/', 'usr/share/man/', 'usr/share/info/',
              'usr/share/doc/', 'usr/share/aclocal/', 'usr/share/pkgconfig/', 'usr/share/gtk-doc/', 'var/',
-             'usr/lib/icu/')                     # (ICU's build files for programs built against it, X10)
+             'usr/lib/icu/',                     # (ICU's build files for programs built against it, X10)
+             'usr/share/help/')                  # (GNOME Help's pages: no Yelp on Gem-X, X11b)
 
 
 def die(msg):
@@ -274,6 +275,8 @@ LINK_BUNDLES = [('Midnight Commander', 'System/bin/mc', 'org.midnight-commander.
                  'Midnight Commander, GNU mc (GPL-3.0-or-later), in a Console window'),
                 ('NetSurf', 'System/bin/netsurf-gtk3', 'org.netsurf-browser.netsurf', 'netsurf', None,
                  'NetSurf 3.11, its GTK 3 front end and its own engine (GPL-2.0)'),
+                ('Numbers', 'System/bin/gnumeric', 'org.gnome.gnumeric', 'gnumeric', None,
+                 'Numbers: Gnumeric 1.12.61 on goffice 0.10.61 (GPL-2.0-or-later); xlsx, ods, csv (D23)'),
                 ('NetsurfWPE', 'System/bin/netsurf-wpe', 'org.gemx.netsurf-wpe', 'netsurf-wpe', None,
                  "NetsurfWPE: NetSurf 3.11's GTK 3 front end with WPE WebKit 2.54 as its engine (D20; GPL-2.0, LGPL-2.1)")]
 
@@ -281,7 +284,8 @@ LINK_BUNDLES = [('Midnight Commander', 'System/bin/mc', 'org.midnight-commander.
 def add_link_bundles(st):
     import mkicons
     for nat, prog, ident, pkg, kind, note in LINK_BUNDLES:
-        if not os.path.exists(os.path.join(st.root, *prog.split('/'))):
+        # (the program a file or a link: links are spec lines, not in the stage -- gnumeric is one, X11b)
+        if not os.path.exists(os.path.join(st.root, *prog.split('/'))) and prog not in st.links:
             continue
         b = 'System/GEM/Applications/%s.gbx/' % nat
         st.put_link(b + nat + '.prg', '/' + prog, pkg)

@@ -174,12 +174,20 @@ def compile_schemas(files):
 
 
 def main(argv):
-    target, files = '.', []
+    target, files, dry = '.', [], False
     i = 0
     while i < len(argv):
         if argv[i] == '--version':                  # (Gem-X: meson's checks) the GLib it stands for
             print('2.90.1')
             return
+        if argv[i] in ('--strict', '--dry-run'):    # (X11b: GLib's gsettings.m4 checks each schema: compiled, not
+            dry |= argv[i] == '--dry-run'           # written)
+            i += 1
+            continue
+        if argv[i].startswith('--schema-file='):
+            files.append(argv[i].split('=', 1)[1])
+            i += 1
+            continue
         if argv[i].startswith('--targetdir='):      # (Gem-X: meson's compile_schemas writes it so)
             target = argv[i].split('=', 1)[1]
             i += 1
@@ -194,8 +202,11 @@ def main(argv):
         else:
             files.append(a)
         i += 1
+    data = compile_schemas(files)
+    if dry:
+        return
     os.makedirs(target, exist_ok=True)
-    open(os.path.join(target, 'gschemas.compiled'), 'wb').write(compile_schemas(files))
+    open(os.path.join(target, 'gschemas.compiled'), 'wb').write(data)
 
 
 if __name__ == '__main__':

@@ -40,6 +40,13 @@ LOADER = '/System/lib/ld-musl-x86_64.so.1'
 # every Gem-X program (plan section 9); _FORTIFY_SOURCE through fortify-headers once installed
 HARDEN = ('-O2 -fstack-protector-strong -fstack-clash-protection -ftrivial-auto-var-init=zero -fPIC')
 
+# intltool's scripts named to configure (its AC_PATH_PROG does not see extension-less scripts on Windows), X11b
+INTLTOOL = ['INTLTOOL_%s=%s' % (v.upper(), os.path.join(hostw.HOST, 'bin', 'intltool-' + v).replace(chr(92), '/'))
+            for v in ('update', 'merge', 'extract', 'perl')] + \
+    ['%s=%s' % (v.upper(), os.path.join(hostw.HOST, 'bin', v).replace(chr(92), '/')) for v in ('xgettext', 'msgmerge', 'msgfmt', 'itstool', 'xmllint')] + \
+    ['%s=%s' % (v.upper().replace('-', '_'), os.path.join(hostw.HOST, 'bin', v).replace(chr(92), '/'))
+     for v in ('glib-genmarshal', 'glib-mkenums', 'glib-compile-schemas', 'glib-compile-resources')]
+
 RECIPES = {
     # headers only: _FORTIFY_SOURCE for musl (Chimera's choice)
     'fortify-headers': {'style': 'make', 'make': ['PREFIX=/usr'], 'install': ['install'], 'deps': []},
@@ -290,6 +297,23 @@ RECIPES = {
     # spelling: the library (its tools beside it), Enchant over it; the dictionaries are LibreOffice's (dicts)
     'hunspell': {'style': 'custom'},
     'dicts': {'style': 'custom', 'pin': ('libreoffice-26.8.3', 'dictionaries')},
+    # ---- X11b: Numbers -- goffice and Gnumeric (D23; GemBSD's N17b1): GTK 3, no Python, Perl or databases ----
+    'goffice': {'style': 'autoconf', 'configure': ['--disable-static', '--disable-introspection', '--with-gtk',
+                                                  '--without-lasem', '--with-config-backend=keyfile',
+                                                  ] + INTLTOOL,
+                'deps': ['gtk3', 'libgsf', 'librsvg', 'libxslt', 'libxml2']},
+    'gnumeric': {'style': 'autoconf', 'configure': ['--disable-static', '--disable-introspection', '--with-gtk',
+                                                   '--without-python', '--without-perl', '--without-gda',
+                                                   '--without-psiconv', '--without-paradox', '--disable-schemas-compile',
+                                                   'PERL=' + os.path.join(hostw.HOST, 'bin', 'intltool-perl').replace(chr(92), '/'),
+                                                   'YACC=' + os.path.join(hostw.BIN, 'win_bison.exe').replace(chr(92), '/') + ' -y',
+                                                   ] + INTLTOOL,
+                 # (configure takes pkg-config's /usr/bin path for it: the host's wrapper given to make)
+                 # (and its plugins' version put in by Perl: the wrapper that runs Git's, a path without spaces)
+                 'make_args': ['GLIB_COMPILE_RESOURCES=' + os.path.join(hostw.HOST, 'bin', 'glib-compile-resources').replace(chr(92), '/'),
+                               'PERL=' + os.path.join(hostw.HOST, 'bin', 'intltool-perl').replace(chr(92), '/'),
+                               'HELP_LINGUAS='],     # (GNOME Help's translations: no itstool, no Yelp)
+                 'deps': ['goffice']},
     'enchant': {'style': 'autoconf', 'configure': ['--disable-static', '--with-hunspell', '--without-aspell',
                                                    '--without-nuspell', '--without-hspell', '--without-voikko',
                                                    '--without-zemberek', '--without-applespell', '--disable-relocatable'],
@@ -1202,6 +1226,21 @@ def build(name, done=None):
         msgfmt = os.path.join(hostw.HOST, 'bin', 'msgfmt')
         open(msgfmt, 'w', newline='\n').write('#!/bin/sh\nexec "%s" -I "%s" "$@"\n' % (
             fw(sys.executable), fw(os.path.join(HERE, 'msgfmt.py'))))
+        # intltool (X11b): tools/intltool.py for its three scripts; its Perl Git's, told XML::Parser is there
+        # GLib's generators for autoconf's builds (goffice's marshalers, X11b): the scripts GLib's build made
+        for tool in ('glib-genmarshal', 'glib-mkenums'):
+            open(os.path.join(hostw.HOST, 'bin', tool), 'w', newline='\n').write('#!/bin/sh\nexec "%s" -I "%s" "$@"\n' % (
+                fw(sys.executable), fw(os.path.join(HOST_GLIB, tool))))
+        for tool, script in (('glib-compile-schemas', 'gschemas.py'), ('glib-compile-resources', 'gresources.py')):
+            open(os.path.join(hostw.HOST, 'bin', tool), 'w', newline='\n').write(
+                '#!/bin/sh\nexec "%s" -I "%s" "$@"\n' % (fw(sys.executable), fw(os.path.join(HERE, script))))
+        for mode in ('update', 'merge', 'extract', 'xgettext', 'msgmerge', 'itstool', 'xmllint'):
+            wrapper = ('intltool-' if mode in ('update', 'merge', 'extract') else '') + mode
+            open(os.path.join(hostw.HOST, 'bin', wrapper), 'w', newline='\n').write(
+                '#!/bin/sh\nexec "%s" -I "%s" %s "$@"\n' % (fw(sys.executable), fw(os.path.join(HERE, 'intltool.py')), mode))
+        open(os.path.join(hostw.HOST, 'bin', 'intltool-perl'), 'w', newline='\n').write(
+            '#!/bin/sh\n[ "$1" = "-e" ] && [ "$2" = "require XML::Parser" ] && exit 0\n'
+            'exec "C:/Program Files/Git/usr/bin/perl.exe" "$@"\n')
         args = ['--host=' + TARGET, '--build=x86_64-w64-mingw32', '--prefix=/usr', '--sysconfdir=/etc',
                 '--localstatedir=/var', '--libdir=/usr/lib'] + r.get('configure', [])
         if r.get('in_tree'):                    # configure writes into the source tree (dhcpcd)
