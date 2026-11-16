@@ -162,7 +162,7 @@ def gemx_programs():
     built = {}
     # the updater (X8c) with the system's signatures (sysseal.c) on OpenSSL and zlib
     extra = {'update': (['sysseal.c'], ['-lcrypto', '-lz'])}
-    for name in ('init', 'account', 'sessiond', 'admind', 'update', 'sandbox'):
+    for name in ('init', 'account', 'sessiond', 'admind', 'update', 'sandbox', 'mediad'):
         o = os.path.join(out, name)
         more, libs = extra.get(name, ([], []))
         cmd = ([exe] + cc[1:] + env['CFLAGS'].split() + ['-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter',
@@ -195,6 +195,7 @@ def add_gemx_gem(st):
     st.put_file(os.path.join(out, 'CALC.PRG'), 'System/GEM/share/accessories/CALC.PRG', 'gemx-gem')
     st.put_file(os.path.join(out, 'GEMVDI.PRG'), 'System/GEM/libexec/GEMVDI.PRG', 'gemx-gem')
     st.put_file(os.path.join(out, 'LOGIN.PRG'), 'System/GEM/libexec/LOGIN.PRG', 'gemx-gem')
+    st.put_file(os.path.join(out, 'VNCSRV.PRG'), 'System/GEM/libexec/VNCSRV.PRG', 'gemx-gem')
     for f in ('ASSIGN.SYS', 'libmeta.so'):          # the VDI's drivers: GEMVDI's table, META.SLB
         st.put_file(os.path.join(out, f), 'System/GEM/share/vdi/' + f, 'gemx-gem')
     # the keyboards' layouts but US (built in), from EmuTOS's tables (gem/kbd, tools/mkkbd.py)
@@ -215,6 +216,7 @@ def add_gemx_gem(st):
     put_tree(os.path.join(desk, 'Desktop.gbx'), 'System/GEM/libexec/Desktop.gbx')
     put_tree(os.path.join(desk, 'locale'), 'System/share/locale')
     st.put_file(os.path.join(desk, 'appinst'), 'System/bin/appinst', 'gemx-gem')
+    st.put_file(os.path.join(desk, 'PRINTD.PRG'), 'System/GEM/libexec/PRINTD.PRG', 'gemx-gem')
     apps = gemx.apps()
     for b in sorted(os.listdir(apps)):
         put_tree(os.path.join(apps, b), 'System/GEM/Applications/' + b)
@@ -312,6 +314,7 @@ def add_gemx_init(st):
     st.put_file(built['admind'], 'System/libexec/admind', 'gemx-init')
     st.put_file(built['update'], 'System/libexec/update', 'gemx-init')
     st.put_file(built['sandbox'], 'System/libexec/sandbox', 'gemx-init')
+    st.put_file(built['mediad'], 'System/libexec/mediad', 'gemx-init')
     st.put_link('System/bin/poweroff', '../libexec/init', 'gemx-init')
     st.put_link('System/bin/reboot', '../libexec/init', 'gemx-init')
     for sub, to in (('settings', 'System/Settings/'), ('share', 'System/share/')):

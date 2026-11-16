@@ -75,6 +75,8 @@ static void say(const char *fmt, ...)
 
 /* the console's devices uid's (0600; root's: 0660): the display (DRM), the keyboards and mice (evdev),
  * the sound (ALSA); /run/gem, GEM.PRG's socket's folder, the session's alone */
+static void spool_to(uid_t uid, gid_t gid);
+
 static void console_to(uid_t uid, gid_t gid)
 {
 	static const char *const dirs[] = { "/dev/dri", "/dev/input", "/dev/snd" };
@@ -101,6 +103,57 @@ static void console_to(uid_t uid, gid_t gid)
 		if (chown(RUNDIR, uid, gid) || chmod(RUNDIR, 0700))
 			say("%s: %s", RUNDIR, strerror(errno));
 	}
+	if (uid)
+		spool_to(uid, gid);
+}
+
+/* the print queue (/var/spool/gem, X9c) the session's person's: the jobs the last owner left kept aside for
+ * their next session (/var/spool/gem.held/UID, root's), the person's own kept ones put back -- no one sees
+ * another's jobs (GemBSD's N11c) */
+#define SPOOL		"/var/spool/gem"
+#define HELD		"/var/spool/gem.held"
+
+static void move_all(const char *from, const char *to, uid_t uid, gid_t gid)
+{
+	DIR *d = opendir(from);
+	struct dirent *e;
+
+	while (d && (e = readdir(d))) {
+		char a[512], b[512];
+
+		if (e->d_name[0] == '.' || !strcmp(e->d_name, "PRINTD.FIFO") || !strcmp(e->d_name, "PRINTD.LOCK"))
+			continue;
+		snprintf(a, sizeof(a), "%s/%s", from, e->d_name);
+		snprintf(b, sizeof(b), "%s/%s", to, e->d_name);
+		if (rename(a, b) == 0 && lchown(b, uid, gid))
+			say("%s: %s", b, strerror(errno));
+	}
+	if (d)
+		closedir(d);
+}
+
+static void spool_to(uid_t uid, gid_t gid)
+{
+	struct stat st;
+	char held[128];
+
+	if (lstat(SPOOL, &st) != 0 || !S_ISDIR(st.st_mode))
+		mkdir(SPOOL, 0700), st.st_uid = 0;
+	else if (st.st_uid == uid)
+		return;
+	if (st.st_uid != 0) {
+		mkdir(HELD, 0700);
+		snprintf(held, sizeof(held), HELD "/%u", (unsigned)st.st_uid);
+		mkdir(held, 0700);
+		move_all(SPOOL, held, 0, 0);
+	}
+	unlink(SPOOL "/PRINTD.FIFO");		/* the last owner's: PRINTD makes its own */
+	unlink(SPOOL "/PRINTD.LOCK");
+	snprintf(held, sizeof(held), HELD "/%u", (unsigned)uid);
+	move_all(held, SPOOL, uid, gid);
+	rmdir(held);
+	if (chown(SPOOL, uid, gid) || chmod(SPOOL, 0700))
+		say("%s: %s", SPOOL, strerror(errno));
 }
 
 /* every process of uid ended: SIGTERM, then SIGKILL to what is left after three seconds -- kill(-1)

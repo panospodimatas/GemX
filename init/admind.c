@@ -15,7 +15,8 @@
  *   LEN n                 (WRITE, ACCOUNT) n bytes of data follow
  *
  *   WRITE NAME            the setting NAME written whole with the data: NETWORK.INF (/etc/network.inf,
- *                         INIT's), DEVELOPER.INF, LOGIN.INF, GEM.OFF (/var/db/gem), PRINTERS.INF
+ *                         INIT's), MODULES.INF (/etc/modules.inf: drivers INIT loads with no device
+ *                         asking), DEVELOPER.INF, LOGIN.INF, GEM.OFF (/var/db/gem), PRINTERS.INF
  *                         (/var/db/gem/printers)
  *   DELETE NAME           one of those removed
  *   INSTALL PATH [-y]     appinst's install into /Applications of what PATH is (a bundle NAME.gbx, a
@@ -67,6 +68,7 @@ static const struct setting {
 	const char *name, *path;
 } settings[] = {
 	{ "NETWORK.INF", "/etc/network.inf" },
+	{ "MODULES.INF", "/etc/modules.inf" },
 	{ "DEVELOPER.INF", "/var/db/gem/DEVELOPER.INF" },
 	{ "LOGIN.INF", "/var/db/gem/LOGIN.INF" },
 	{ "GEM.OFF", "/var/db/gem/GEM.OFF" },

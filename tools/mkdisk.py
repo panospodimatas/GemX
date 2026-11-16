@@ -18,6 +18,9 @@
 #       (tools/userland.list, assembled and checked by tools/userland.py), INIT as
 #       /System/libexec/init and the kernel's modules in /System/Modules; Data holds network.inf
 #       with ssh = on and the gate's first person (gate, an admin, out\base0\gate_key.pub).
+#   py -I tools\mkdisk.py dev0 [MACHINE]
+#       base0's disk with the Developer component in the slots (X9e, tools\devkit.py: clang, lld, make,
+#       the SDK) -- dev0's, out\dev0\disk.img.
 #   py -I tools\mkdisk.py update OUT.UPD [MACHINE]
 #       X8c's update file: the same slot as base0's, Gem-X UPDATE_VERSION, and a kernel for each
 #       slot, signed (tools\mkupdate.py, the gates' system key) -- upd0's.
@@ -294,9 +297,10 @@ SYSTEM_VERSION = '0.8.0'
 UPDATE_VERSION = '0.8.1'
 
 
-def slot_image(machine, work, version):
+def slot_image(machine, work, version, developer=False):
     """The listed userland as a slot (X2), INIT as process 1, the modules, the system's version and key
-    (X8c): (the ext4 image with its hash tree after it, the verity values)."""
+    (X8c), with developer the Developer component (X9e, tools/devkit.py): (the ext4 image with its hash
+    tree after it, the verity values)."""
     import mkupdate, userland, verity
     # the kernel's modules: built (and signed) with any command line; each slot's own kernel is
     # relinked with its verity table (slot_kernel), the modules and their signing key stay the same
@@ -319,6 +323,9 @@ def slot_image(machine, work, version):
     open(os.path.join(share, 'keys', 'GEMX.PEM'), 'w', newline='\n').write(mkupdate.public_pem())
     spec += ['m /System/GEM/share/SystemVersion 0444 0 0', 'm /System/GEM/share/keys/GEMX.PEM 0444 0 0']
     spec += st.spec
+    if developer:
+        import devkit, gemx
+        devkit.add(stage, spec, os.path.join(gemx.OUT, 'gem'))
     specf = os.path.join(work, 'slot.spec')
     open(specf, 'w', newline='\n').write('\n'.join(spec) + '\n')
     size_mb = (tree_size(stage) * 13 // 10 // MB + 16 + 7) // 8 * 8
@@ -368,15 +375,16 @@ def update(path, machine='qemu'):
     return mkupdate.make(slot, ka, kb, path, UPDATE_VERSION)
 
 
-def base0(machine='qemu'):
+def base0(machine='qemu', name='base0', developer=False):
     """X2's test disk: the listed userland in slot A (and B), INIT as process 1, the modules,
-    Data with SSH on and the gate's first person."""
-    work = os.path.join(OUT, 'disk', 'base0')
-    out = os.path.join(OUT, 'base0')
+    Data with SSH on and the gate's first person (base0's key).  dev0 (X9e): the same with the Developer
+    component in the slots."""
+    work = os.path.join(OUT, 'disk', name)
+    out = os.path.join(OUT, name)
     if os.path.isdir(work):
         hostw.rmtree(work)
     os.makedirs(work)
-    slot, v = slot_image(machine, work, SYSTEM_VERSION)
+    slot, v = slot_image(machine, work, SYSTEM_VERSION, developer)
     # Data: disk0's folders, network.inf (an admin's change: SSH on), the first person
     dstage = os.path.join(work, 'data')
     for d in ('home', 'Applications', 'Settings', '.overlay/Applications', '.overlay/Settings', 'db/gem', 'log',
@@ -385,7 +393,7 @@ def base0(machine='qemu'):
     open(os.path.join(dstage, 'Settings', 'network.inf'), 'w', newline='\n').write(
         '; base0: the gate machine\nname = gemx-base0\naddress = dhcp\nssh = on\n')
     open(os.path.join(dstage, 'db', 'gem', 'first-person'), 'w', newline='\n').write(
-        'name = gate\nadmin = yes\nkey = %s\npassword = %s\n' % (gate_key(out), GATE_PASSWORD))
+        'name = gate\nadmin = yes\nkey = %s\npassword = %s\n' % (gate_key(os.path.join(OUT, 'base0')), GATE_PASSWORD))
     # GEM: off (the gates start GEM.PRG over SSH; gem0f takes GEM.OFF away), and when on, the gate's
     # session started without the login form
     open(os.path.join(dstage, 'db', 'gem', 'GEM.OFF'), 'w', newline='\n').write(
@@ -414,9 +422,10 @@ def base0(machine='qemu'):
 
 
 def main(argv):
-    if not argv or argv[0] not in ('boot0', 'disk0', 'base0', 'update') or (argv[0] == 'update' and len(argv) < 2):
+    if not argv or argv[0] not in ('boot0', 'disk0', 'base0', 'dev0', 'update') or (argv[0] == 'update' and len(argv) < 2):
         die('usage: mkdisk.py boot0|disk0|base0 [MACHINE] | update OUT.UPD [MACHINE]')
-    {'boot0': boot0, 'disk0': disk0, 'base0': base0, 'update': update}[argv[0]](*argv[1:])
+    {'boot0': boot0, 'disk0': disk0, 'base0': base0, 'update': update,
+     'dev0': lambda *a: base0(*a, name='dev0', developer=True)}[argv[0]](*argv[1:])
 
 
 if __name__ == '__main__':

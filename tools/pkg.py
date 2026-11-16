@@ -244,6 +244,18 @@ RECIPES = {
     'nftables': {'style': 'autoconf', 'configure': ['--with-cli=editline', '--without-json', '--with-mini-gmp',
                                                   '--disable-man-doc', '--disable-python', '--disable-static'],
                  'deps': ['libnftnl', 'libedit']},
+    # ---- X9: network, media, printing ----
+    # Wi-Fi: netlink's library and wpa_supplicant (cports' versions; the build's .config Gem-X's own:
+    # nl80211, WPA2/WPA3, enterprise EAP, the control socket and AP mode; no D-Bus, smart cards, P2P, WPS)
+    # (configure looks for flex and bison without .exe: named whole)
+    'libnl': {'style': 'autoconf', 'configure': [
+        '--disable-static', '--disable-cli',
+        'FLEX=' + os.path.join(hostw.HOST, 'bin', 'win_flex.exe').replace('\\', '/'),
+        'YACC=' + os.path.join(hostw.HOST, 'bin', 'win_bison.exe').replace('\\', '/')], 'deps': ['fortify-headers']},
+    'wpa_supplicant': {'style': 'custom', 'deps': ['libnl', 'openssl']},
+    # X9e: the Developer component's make (tools/devkit.py): GNU make, the source the host's make is built from
+    'make': {'style': 'autoconf', 'pin': ('host', 'make-4.4.1'), 'configure': ['--without-guile', '--disable-nls'],
+             'deps': ['fortify-headers']},
     # the system's OpenSSL 3 (D9 of GemBSD carried over); the host tools pin its source
     'openssl': {'style': 'custom', 'pin': ('host', 'openssl-3.6.5'), 'deps': ['zlib-ng']},
 }
@@ -429,8 +441,59 @@ def build_ffmpeg(src, obj, dest, env, runner):
     runner([make, 'install', 'DESTDIR=' + fw(dest)], obj)
 
 
+WPA_CONFIG = '''# Gem-X's wpa_supplicant (X9a): tools/pkg.py writes this as wpa_supplicant/.config
+CONFIG_DRIVER_NL80211=y
+CONFIG_LIBNL32=y
+CONFIG_DRIVER_WIRED=y
+CONFIG_IEEE8021X_EAPOL=y
+CONFIG_EAP_MD5=y
+CONFIG_EAP_MSCHAPV2=y
+CONFIG_EAP_TLS=y
+CONFIG_EAP_TLSV1_3=y
+CONFIG_EAP_PEAP=y
+CONFIG_EAP_TTLS=y
+CONFIG_EAP_GTC=y
+CONFIG_EAP_PWD=y
+CONFIG_TLS=openssl
+CONFIG_TLSV11=y
+CONFIG_TLSV12=y
+CONFIG_PKCS12=y
+CONFIG_IPV6=y
+CONFIG_CTRL_IFACE=y
+CONFIG_WPA_CLI_EDIT=y
+CONFIG_SAE=y
+CONFIG_OWE=y
+CONFIG_OCV=y
+CONFIG_IEEE80211R=y
+CONFIG_IEEE80211AC=y
+CONFIG_IEEE80211AX=y
+CONFIG_BACKEND=file
+CONFIG_DEBUG_FILE=y
+CONFIG_NO_RANDOM_POOL=y
+CONFIG_GETRANDOM=y
+CONFIG_BGSCAN_SIMPLE=y
+CONFIG_AP=y
+'''
+
+
+def build_wpa_supplicant(src, obj, dest, env, runner):
+    """wpa_supplicant and wpa_cli: its Makefile with Gem-X's .config (cports builds it the same way)."""
+    make = os.path.join(hostw.BIN, 'make.exe')
+    fw = lambda p: p.replace('\\', '/')
+    w = os.path.join(src, 'wpa_supplicant')
+    open(os.path.join(w, '.config'), 'w', newline='\n').write(WPA_CONFIG)
+    nl = fw(os.path.join(S, 'usr', 'include', 'libnl3'))
+    # the flags from the environment (cports' make_use_env): on the command line they would override the
+    # Makefile's own CFLAGS += -I../src
+    e = dict(env)
+    e.update({'CFLAGS': '%s -MMD -O2 -Wall -I%s' % (env['CFLAGS'], nl), 'V': '1', 'BINDIR': '/usr/bin'})
+    runner([make, '-j4', 'wpa_supplicant', 'wpa_cli'], w, e)
+    for p in ('wpa_supplicant', 'wpa_cli'):
+        put(dest, 'usr/bin/' + p, open(os.path.join(w, p), 'rb').read())
+
+
 CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-certificates': build_ca,
-          'ffmpeg': build_ffmpeg}
+          'ffmpeg': build_ffmpeg, 'wpa_supplicant': build_wpa_supplicant}
 
 
 def die(msg):

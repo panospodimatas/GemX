@@ -339,7 +339,7 @@ static void install_devices(void)
     refresh_all();
 }
 
-/* GemBSD (N10): /media's volumes followed, every two seconds -- one MEDIAD mounted: its icon on the desktop; one
+/* GemBSD (N10), Gem-X: /Media's volumes followed, every two seconds -- one MEDIAD mounted: its icon on the desktop; one
  * gone (taken out, ejected): its icon gone */
 static char media_seen[1024];
 static int media_first = 1;
@@ -353,7 +353,7 @@ void media_tick(void)
     struct volume v[16];
     int nv = volumes(v, 16);
     for (int k = 0; k < nv; k++)
-        if (!strncmp(v[k].path, "/media/", 7) && strlen(now) + strlen(v[k].path) + 2 < sizeof(now)) {
+        if (!strncmp(v[k].path, "/Media/", 7) && strlen(now) + strlen(v[k].path) + 2 < sizeof(now)) {
             strcat(now, v[k].path);
             strcat(now, "|");
         }
@@ -363,13 +363,13 @@ void media_tick(void)
     snprintf(media_seen, sizeof(media_seen), "%s", now);
     int changed = 0;
     for (int k = nnodes - 1; k >= 0; k--)
-        if (nodes[k].type == 'M' && !strncmp(nodes[k].data, "/media/", 7) && !is_volume_path(nodes[k].data)) {
+        if (nodes[k].type == 'M' && !strncmp(nodes[k].data, "/Media/", 7) && !is_volume_path(nodes[k].data)) {
             printf("DESKTOP: volume %s gone\n", nodes[k].appl);
             node_free(k);
             changed++;
         }
     for (int d = 0; d < nv; d++) {
-        if (strncmp(v[d].path, "/media/", 7))
+        if (strncmp(v[d].path, "/Media/", 7))
             continue;
         int have = 0;
         for (int k = 0; k < nnodes; k++)
@@ -394,7 +394,7 @@ void media_tick(void)
         refresh_all();
 }
 
-/* N10: a /media volume ejected -- MEDIAD asked (/run/mediad.sock); 1 done, else said why not */
+/* N10: a /Media volume ejected -- MEDIAD asked (/run/mediad.sock); 1 done, else said why not */
 int media_eject(const char *path, const char *label)
 {
     struct sockaddr_un sa;

@@ -169,6 +169,9 @@ def gem():
     shutil.copyfile(os.path.join(GEM, 'server', 'ASSIGN.SYS'), os.path.join(out, 'ASSIGN.SYS'))
     program([os.path.join(GEM, 'server', 'gemvdi.c')], os.path.join(out, 'GEMVDI.PRG'), ['-L' + out, '-lvdi', '-ltos'],
             flags=gem_flags())
+    # VNCSRV.PRG (X9d): GEM's screen over VNC on the loopback (GemBSD's N9e), its viewers' input given to GEM.PRG
+    program([os.path.join(GEM, 'server', 'vncsrv.c')], os.path.join(out, 'VNCSRV.PRG'),
+            ['-L' + out, '-laes', '-lvdi', '-ltos', '-lpthread'], flags=gem_flags())
     # the login form (sessiond's, as _gem): LOGIN.PRG
     program([os.path.join(GEM, 'login', 'login.c')], os.path.join(out, 'LOGIN.PRG'),
             ['-L' + out, '-laes', '-lvdi', '-ltos'], flags=gem_flags())
@@ -204,7 +207,13 @@ def desktop():
     ad = os.path.join(d, 'appinst')
     program([os.path.join(ad, f + '.c') for f in ('appinst', 'appcore', 'appsign', 'appinf', 'adminreq')],
             os.path.join(out, 'appinst'), ['-L' + gout, '-ltos', '-lcrypto', '-lz'], flags=gem_flags() + ['-I' + ad])
-    icons = os.path.join(bundle, 'RESOURCE', 'ICONS')
+    # PRINTD.PRG (X9c): the print queue's server, /System/GEM/libexec -- the Desktop's printing code (GemBSD's N9d)
+    pd = os.path.join(d, 'print')
+    program([os.path.join(pd, f + '.c') for f in ('printd', 'ipp', 'job', 'link', 'mdns', 'raster')],
+            os.path.join(out, 'PRINTD.PRG'), ['-L' + gout, '-Wl,-rpath-link,' + gout, '-lvdi', '-ltos', '-lcairo', '-lssl',
+                                              '-lcrypto', '-lz', '-lm'],
+            flags=gem_flags() + ['-I' + pd, '-Wno-implicit-fallthrough', '-Wno-format-truncation'])
+    icons =os.path.join(bundle, 'RESOURCE', 'ICONS')
     shutil.copytree(os.path.join(GEM, 'icons'), icons, ignore=shutil.ignore_patterns('src'))
     src = os.path.join(GEM, 'icons', 'TOS4', 'src')
     for f in sorted(os.listdir(src)):

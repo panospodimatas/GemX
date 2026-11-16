@@ -33,7 +33,7 @@ class Machine:
     """a QEMU machine from a disk; gem: a display (virtio-gpu), a virtio keyboard and tablet and QEMU's monitor
     (QMP) for the GEM gates' screendumps, keys and pointer (GemBSD's tests/qemu/machine.py)"""
 
-    def __init__(self, disk, n, gem=False, wav=None, fwd=(), vga='std'):
+    def __init__(self, disk, n, gem=False, wav=None, fwd=(), vga='std', extra=()):
         self.log = os.path.join(OUT, 'serial%d.log' % n)
         if os.path.exists(self.log):
             os.remove(self.log)
@@ -59,6 +59,7 @@ class Machine:
         if wav:                                 # X5j: HD Audio, its output written to a WAV file
             args += ['-audiodev', 'wav,id=snd0,path=%s' % f(wav), '-device', 'intel-hda',
                      '-device', 'hda-output,audiodev=snd0']
+        args += list(extra)                     # X9b: usb0's USB controller and CD drive
         self.p = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         self.t0 = time.time()
 

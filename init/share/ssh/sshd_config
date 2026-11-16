@@ -9,7 +9,10 @@ AuthorizedKeysFile .ssh/authorized_keys
 PasswordAuthentication no
 KbdInteractiveAuthentication no
 PermitEmptyPasswords no
-AllowTcpForwarding no
+# local forwarding alone (X9d): a VNC viewer reaches VNCSRV.PRG on the machine's loopback through SSH
+# (ssh -L 5900:localhost:5900); nothing the machine opens towards the person (no remote forwarding)
+AllowTcpForwarding local
+AllowStreamLocalForwarding no
 AllowAgentForwarding no
 X11Forwarding no
 PermitUserEnvironment no

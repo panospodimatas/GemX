@@ -14,7 +14,9 @@
  *      /Media as case-folded tmpfs (D26, D27; what disk0init proved in X1)
  *   4. swap: the partition Gem-X-Swap through dm-crypt (AES-XTS, a random key made at each
  *      boot and never stored), a fresh swap header, swapon
- *   5. the machine's name and the network: lo up, dhcpcd (network.inf: address = dhcp)
+ *   5. the machine's name and the network (network.inf, the Desktop's Settings): lo up; the modules
+ *      modules.inf names; address = dhcp: dhcpcd, or A.B.C.D/N: that address on the wired interface,
+ *      router and dns; wifi and wifi_key: wpa_supplicant on each wireless interface (X9a)
  *   6. the first person, when Data holds /var/db/gem/first-person (a headless install: the
  *      gates, a server): the account made by /System/libexec/account, their SSH key added
  *      then the firewall (nftables): in, only replies, DHCP, ICMP and SSH when it is on; out, everything
@@ -46,7 +48,10 @@
 #include <linux/dm-ioctl.h>
 #include <linux/fs.h>
 #include <linux/landlock.h>
+#include <arpa/inet.h>
 #include <net/if.h>
+#include <net/route.h>
+#include <netinet/in.h>
 #include <poll.h>
 #include <pwd.h>
 #include <signal.h>
@@ -79,6 +84,9 @@
 #define CTL		"/run/init.ctl"
 #define MODULES		"/System/Modules"
 #define NETWORK_INF	"/etc/network.inf"
+#define MODULES_INF	"/etc/modules.inf"
+#define WPA_CONF	"/run/wpa_supplicant.conf"
+#define WPA_DIR		"/run/wpa_supplicant"
 #define FIRST_PERSON	"/var/db/gem/first-person"
 #define GEM_OFF		"/var/db/gem/GEM.OFF"
 #define NFT		"/System/bin/nft"
@@ -633,10 +641,21 @@ static void swap(void)
 
 /* ---- 5. the name, the network ----------------------------------------------------------------- */
 
+static int if_up(int s, const char *name)
+{
+	struct ifreq ifr;
+
+	memset(&ifr, 0, sizeof(ifr));
+	snprintf(ifr.ifr_name, sizeof(ifr.ifr_name), "%s", name);
+	if (ioctl(s, SIOCGIFFLAGS, &ifr) != 0)
+		return -1;
+	ifr.ifr_flags |= IFF_UP;
+	return ioctl(s, SIOCSIFFLAGS, &ifr);
+}
+
 static void network(void)
 {
 	char name[64], buf[64];
-	struct ifreq ifr;
 	int s;
 
 	if (read_file("/etc/hostname", buf, sizeof(buf)) || !buf[0])
@@ -644,19 +663,175 @@ static void network(void)
 	setting(NETWORK_INF, "name", name, sizeof(name), buf);
 	step("hostname", sethostname(name, strlen(name)) == 0);
 	s = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
-	memset(&ifr, 0, sizeof(ifr));
-	snprintf(ifr.ifr_name, sizeof(ifr.ifr_name), "lo");
-	step("lo", s >= 0 && ioctl(s, SIOCGIFFLAGS, &ifr) == 0 && (ifr.ifr_flags |= IFF_UP, ioctl(s, SIOCSIFFLAGS, &ifr) == 0));
+	step("lo", s >= 0 && if_up(s, "lo") == 0);
 	if (s >= 0)
 		close(s);
 	say("name %s; lo up", name);
+}
+
+/* modules.inf's "modules = a b": drivers no device asks for (X9a: QEMU's simulated radios) */
+static void named_modules(void)
+{
+	char list[256], *save;
+
+	setting(MODULES_INF, "modules", list, sizeof(list), "");
+	/* strtok_r: load_module's own strtok_r runs between */
+	for (char *t = strtok_r(list, " ,\t", &save); t; t = strtok_r(NULL, " ,\t", &save))
+		load_module(t, 0);
+}
+
+/* the interfaces: the first wired one (Ethernet, not a radio) by name, every wireless one */
+static char wired[IFNAMSIZ], wireless[3][IFNAMSIZ];
+static int nwireless;
+
+static void interfaces(void)
+{
+	DIR *d = opendir("/sys/class/net");
+	struct dirent *e;
+	char path[300], type[16];
+
+	while (d && (e = readdir(d))) {
+		if (e->d_name[0] == '.' || strcmp(e->d_name, "lo") == 0 || strlen(e->d_name) >= IFNAMSIZ)
+			continue;
+		snprintf(path, sizeof(path), "/sys/class/net/%s/wireless", e->d_name);
+		if (access(path, F_OK) == 0) {
+			if (nwireless < 3)
+				snprintf(wireless[nwireless++], IFNAMSIZ, "%s", e->d_name);
+			continue;
+		}
+		snprintf(path, sizeof(path), "/sys/class/net/%s/type", e->d_name);
+		if (read_file(path, type, sizeof(type)) == 0 && atoi(type) == 1 /* ARPHRD_ETHER */ &&
+		    (!wired[0] || strcmp(e->d_name, wired) < 0))
+			snprintf(wired, sizeof(wired), "%s", e->d_name);
+	}
+	if (d)
+		closedir(d);
+	/* by name: the same order at every start (readdir's is not) */
+	for (int i = 1; i < nwireless; i++)
+		for (int k = i; k > 0 && strcmp(wireless[k - 1], wireless[k]) > 0; k--) {
+			char t[IFNAMSIZ];
+
+			memcpy(t, wireless[k], IFNAMSIZ);
+			memcpy(wireless[k], wireless[k - 1], IFNAMSIZ);
+			memcpy(wireless[k - 1], t, IFNAMSIZ);
+		}
+}
+
+/* network.inf's fixed address (address = A.B.C.D/N): on the wired interface, the router as the default
+ * route, the name servers (dns = a b) in /etc/resolv.conf -- no DHCP there */
+static void fixed_address(const char *addr)
+{
+	char a[40], router[40], dns[160], *slash, *save;
+	struct in_addr ip, mask, gw;
+	struct sockaddr_in *sin;
+	struct ifreq ifr;
+	struct rtentry rt;
+	int prefix = 24, s, ok;
+
+	setting(NETWORK_INF, "router", router, sizeof(router), "");
+	setting(NETWORK_INF, "dns", dns, sizeof(dns), "");
+	snprintf(a, sizeof(a), "%s", addr);
+	if ((slash = strchr(a, '/')))
+		*slash = 0, prefix = atoi(slash + 1);
+	if (!wired[0] || inet_pton(AF_INET, a, &ip) != 1 || prefix < 1 || prefix > 32 ||
+	    (router[0] && inet_pton(AF_INET, router, &gw) != 1)) {
+		say("address %s: %s", addr, wired[0] ? "not an address (A.B.C.D/N), or the router's not" :
+		    "no wired interface");
+		problems++;
+		return;
+	}
+	mask.s_addr = htonl(prefix == 32 ? 0xffffffffu : ~(0xffffffffu >> prefix));
+	s = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
+	memset(&ifr, 0, sizeof(ifr));
+	snprintf(ifr.ifr_name, sizeof(ifr.ifr_name), "%s", wired);
+	sin = (struct sockaddr_in *)&ifr.ifr_addr;
+	sin->sin_family = AF_INET;
+	sin->sin_addr = ip;
+	ok = s >= 0 && ioctl(s, SIOCSIFADDR, &ifr) == 0;
+	sin->sin_addr = mask;
+	ok = ok && ioctl(s, SIOCSIFNETMASK, &ifr) == 0 && if_up(s, wired) == 0;
+	step("the address", ok);
+	if (ok && router[0]) {
+		memset(&rt, 0, sizeof(rt));
+		((struct sockaddr_in *)&rt.rt_dst)->sin_family = AF_INET;
+		((struct sockaddr_in *)&rt.rt_genmask)->sin_family = AF_INET;
+		sin = (struct sockaddr_in *)&rt.rt_gateway;
+		sin->sin_family = AF_INET;
+		sin->sin_addr = gw;
+		rt.rt_flags = RTF_UP | RTF_GATEWAY;
+		step("the router", ioctl(s, SIOCADDRT, &rt) == 0);
+	}
+	if (s >= 0)
+		close(s);
+	if (dns[0]) {
+		FILE *f = fopen("/etc/resolv.conf", "we");
+
+		if (f) {
+			fprintf(f, "# Gem-X INIT, from network.inf\n");
+			for (char *t = strtok_r(dns, " ,\t", &save); t; t = strtok_r(NULL, " ,\t", &save))
+				fprintf(f, "nameserver %s\n", t);
+			fclose(f);
+		}
+		step("resolv.conf", f != NULL);
+	}
+	say("address %s/%d on %s, router %s", a, prefix, wired, router[0] ? router : "none");
+}
+
+/* network.inf's Wi-Fi network (wifi, wifi_key): wpa_supplicant on each wireless interface; its
+ * configuration made at each start, root's alone; its control socket the admins' (wheel: wpa_cli) */
+static int wifi(char **argv)
+{
+	char ssid[64], key[128];
+	int fd, n = 1;
+	FILE *f;
+
+	setting(NETWORK_INF, "wifi", ssid, sizeof(ssid), "");
+	setting(NETWORK_INF, "wifi_key", key, sizeof(key), "");
+	if (!ssid[0])
+		return 0;
+	if (!nwireless) {
+		say("Wi-Fi %s: no wireless interface", ssid);
+		return 0;
+	}
+	if (strpbrk(ssid, "\"\\") || strpbrk(key, "\"\\") || (key[0] && (strlen(key) < 8 || strlen(key) > 63))) {
+		say("Wi-Fi %s: the name or the password cannot be used (a password is 8 to 63 characters)", ssid);
+		problems++;
+		return 0;
+	}
+	unlink(WPA_CONF);
+	fd = open(WPA_CONF, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC | O_NOFOLLOW, 0600);
+	f = fd >= 0 ? fdopen(fd, "w") : NULL;
+	if (!f) {
+		step("wpa_supplicant.conf", 0);
+		return 0;
+	}
+	fprintf(f, "# Gem-X INIT, from network.inf at each start (X9a)\nctrl_interface=DIR=" WPA_DIR " GROUP=wheel\n"
+	    "update_config=0\n\nnetwork={\n\tssid=\"%s\"\n", ssid);
+	if (key[0])
+		fprintf(f, "\tpsk=\"%s\"\n\tkey_mgmt=WPA-PSK WPA-PSK-SHA256 SAE\n\tieee80211w=1\n", key);
+	else
+		fprintf(f, "\tkey_mgmt=NONE\n");
+	fprintf(f, "}\n");
+	fclose(f);
+	/* wpa_supplicant -i A -c CONF [-N -i B -c CONF ...] */
+	for (int i = 0; i < nwireless; i++) {
+		if (i)
+			argv[n++] = "-N";
+		argv[n++] = "-i";
+		argv[n++] = wireless[i];
+		argv[n++] = "-c";
+		argv[n++] = WPA_CONF;
+	}
+	argv[n] = NULL;
+	say("Wi-Fi %s on %s%s%s", ssid, wireless[0], nwireless > 1 ? " and " : "", nwireless > 1 ? wireless[1] : "");
+	return 1;
 }
 
 /* ---- the servers: started, restarted when they end -------------------------------------------- */
 
 struct server {
 	const char *name;
-	char *argv[12];
+	char *argv[16];
 	int on;
 	pid_t pid;
 	time_t starts[5];		/* the last five starts: more in a minute and it stays off */
@@ -669,6 +844,10 @@ static struct server servers[] = {
 	{ "sshd", { "/System/bin/sshd", "-D", "-e", NULL }, 0, 0, { 0 }, 0, 0 },
 	{ "sessiond", { "/System/libexec/sessiond", NULL }, 0, 0, { 0 }, 0, 0 },
 	{ "admind", { "/System/libexec/admind", NULL }, 0, 0, { 0 }, 0, 0 },
+	/* its interfaces put in by wifi() */
+	{ "wpa_supplicant", { "/System/bin/wpa_supplicant", NULL }, 0, 0, { 0 }, 0, 0 },
+	/* X9b: USB sticks, cards and discs in /Media */
+	{ "mediad", { "/System/libexec/mediad", NULL }, 0, 0, { 0 }, 0, 0 },
 };
 #define NSERVERS (int)(sizeof(servers) / sizeof(servers[0]))
 
@@ -945,6 +1124,8 @@ static void session_folder(void)
 		step("/run/gem", 0);
 	else
 		say("/run/gem for uid %u", (unsigned)uid);
+	/* the print queue too (X9c; sessiond's spool_to with GEM on) */
+	step("/var/spool/gem", chown("/var/spool/gem", uid, gid) == 0);
 	session_devices(uid, gid);
 }
 
@@ -1182,13 +1363,36 @@ int main(int argc, char **argv)
 
 	/* 5. the name, the network */
 	network();
-	char addr[16], ssh[8];
+	named_modules();
+	interfaces();
+	char addr[40], ssh[8];
 	setting(NETWORK_INF, "address", addr, sizeof(addr), "dhcp");
 	setting(NETWORK_INF, "ssh", ssh, sizeof(ssh), "off");
-	servers[0].on = strcasecmp(addr, "dhcp") == 0 && access(servers[0].argv[0], X_OK) == 0;
+	int fixed = strcasecmp(addr, "dhcp") != 0;
+	if (fixed)
+		fixed_address(addr);
+	servers[4].on = access(servers[4].argv[0], X_OK) == 0 && wifi(servers[4].argv);
+	/* DHCP everywhere; with a fixed address, only on the radios */
+	servers[0].on = (!fixed || servers[4].on) && access(servers[0].argv[0], X_OK) == 0;
+	if (fixed && servers[0].on && wired[0]) {
+		servers[0].argv[5] = "-Z";		/* --denyinterfaces */
+		servers[0].argv[6] = wired;
+		servers[0].argv[7] = "-C";		/* --nohook: network.inf's name servers stay */
+		servers[0].argv[8] = "resolv.conf";
+		servers[0].argv[9] = NULL;
+		say("DHCP on the radios alone: not on %s, resolv.conf network.inf's", wired);
+	}
 
 	/* 6. the first person */
 	first_person();
+
+	/* X9c: printing -- the machine's printers the admins' to set (wheel's, VDI and PRINTD write them; the
+	 * others through admind), the print queue the person at the screen's (session_folder, sessiond) */
+	struct group *wheel = getgrnam("wheel");
+	folder("/var/spool", 0755, 0);
+	step("/var/spool/gem", mkdir("/var/spool/gem", 0700) == 0 || errno == EEXIST);
+	folder("/var/db/gem/printers", 02775, 0);
+	step("/var/db/gem/printers", wheel && chown("/var/db/gem/printers", 0, wheel->gr_gid) == 0);
 
 	/* 8. GEM: sessiond's, or (GEM.OFF) the session's folder the first person's */
 	servers[2].on = access(GEM_OFF, F_OK) != 0 && access(servers[2].argv[0], X_OK) == 0;
@@ -1196,6 +1400,7 @@ int main(int argc, char **argv)
 		session_folder();
 	/* admind: the admins' changes to what is root's (settings, installs, accounts) */
 	servers[3].on = access(servers[3].argv[0], X_OK) == 0;
+	servers[5].on = access(servers[5].argv[0], X_OK) == 0;
 
 	/* the firewall, before any server listens; the kernel's guards said */
 	firewall(yes(ssh));

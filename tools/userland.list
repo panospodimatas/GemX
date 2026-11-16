@@ -10,7 +10,7 @@
 #   gemx-fonts    fonts/: Noto Sans, Fira Code, GNU Unifont (OFL) in /System/Fonts; GEM's themes
 #   gemx-gem      gem/: GEM's libraries and its server, GEM.PRG (tools/gemx.py)
 #   gemx-nappgui  NAppGUI over GTK (tools/nappgui.py): libnappgui.so.1, the NAppGUI applications (apps/)
-# Later phases add: nftables (X8), wpa_supplicant (X9).
+# Each phase adds its own below (nftables X8; libnl, wpa_supplicant X9).
 
 musl            /System/lib/libc.so /System/lib/ld-musl-x86_64.so.1
 llvm-runtime
@@ -82,4 +82,8 @@ ffmpeg          ffmpeg ffprobe /System/lib/libavcodec.so.62
 libmnl
 libnftnl
 nftables        nft
+
+# X9: network, media, printing
+libnl           /System/lib/libnl-3.so.200 /System/lib/libnl-genl-3.so.200
+wpa_supplicant  wpa_supplicant wpa_cli
 gemx-gem        /System/GEM/share/keymaps/DE.KBD /System/GEM/libexec/GEM.PRG /System/GEM/lib/libvdi.so.0 /System/GEM/lib/libaes.so.0 /System/GEM/lib/libgem.so.0
