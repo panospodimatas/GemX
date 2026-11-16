@@ -1,4 +1,4 @@
-/* openurl - GemBSD's web browser for links (N12b3, D20)
+/* openurl - Gem-X's web browser for links (N12b3, D20)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -8,7 +8,7 @@
  * ~/.config/gemx/WEB.INF's "browser = netsurfwpe" (NetsurfWPE, WPE WebKit) or "browser = netsurf" (NetSurf,
  * its own engine); with no choice, NetsurfWPE where it is installed, else NetSurf.  The browser replaces this
  * program (exec), as a GEM client of the session it was started from.  GTK's programs reach it through GIO
- * (/usr/share/applications: gembsd-web.desktop, the default for http, https and HTML in mimeapps.list),
+ * (/usr/share/applications: gemx-web.desktop, the default for http, https and HTML in mimeapps.list),
  * NAppGUI's through osapp_open_url (pkgsrc/nappgui's patch).  Exit 2 if no browser is installed.
  */
 #include <stdio.h>

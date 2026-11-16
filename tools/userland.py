@@ -196,6 +196,10 @@ def add_gemx_gem(st):
     st.put_file(os.path.join(out, 'CALC.PRG'), 'System/GEM/share/accessories/CALC.PRG', 'gemx-gem')
     st.put_file(os.path.join(out, 'GEMVDI.PRG'), 'System/GEM/libexec/GEMVDI.PRG', 'gemx-gem')
     st.put_file(os.path.join(out, 'LOGIN.PRG'), 'System/GEM/libexec/LOGIN.PRG', 'gemx-gem')
+    # openurl and GIO's handler for http, https and HTML that runs it (X10e, D20)
+    st.put_file(os.path.join(out, 'openurl'), 'System/GEM/libexec/openurl', 'gemx-gem')
+    for f in ('gemx-web.desktop', 'mimeapps.list'):
+        st.put_file(os.path.join(REPO, 'gem', 'openurl', f), 'System/share/applications/' + f, 'gemx-gem')
     st.put_file(os.path.join(out, 'VNCSRV.PRG'), 'System/GEM/libexec/VNCSRV.PRG', 'gemx-gem')
     for f in ('ASSIGN.SYS', 'libmeta.so'):          # the VDI's drivers: GEMVDI's table, META.SLB
         st.put_file(os.path.join(out, f), 'System/GEM/share/vdi/' + f, 'gemx-gem')

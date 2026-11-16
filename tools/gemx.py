@@ -172,6 +172,8 @@ def gem():
     # VNCSRV.PRG (X9d): GEM's screen over VNC on the loopback (GemBSD's N9e), its viewers' input given to GEM.PRG
     program([os.path.join(GEM, 'server', 'vncsrv.c')], os.path.join(out, 'VNCSRV.PRG'),
             ['-L' + out, '-laes', '-lvdi', '-ltos', '-lpthread'], flags=gem_flags())
+    # openurl (X10e, D20): a link opened in the web browser the person chose (~/.config/gemx/WEB.INF)
+    program([os.path.join(GEM, 'openurl', 'openurl.c')], os.path.join(out, 'openurl'))
     # the login form (sessiond's, as _gem): LOGIN.PRG
     program([os.path.join(GEM, 'login', 'login.c')], os.path.join(out, 'LOGIN.PRG'),
             ['-L' + out, '-laes', '-lvdi', '-ltos'], flags=gem_flags())
