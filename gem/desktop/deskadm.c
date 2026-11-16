@@ -2,7 +2,7 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * The machine's settings (/var/db/gem), applications (/usr/local/apps) and accounts are root's: the
+ * The machine's settings (/var/db/gem), applications (/Applications) and accounts are root's: the
  * Desktop's Settings pages, its installs and its Users page ask an admin's name and password here -- a
  * small dialog, the person's own name first, the password shown as stars -- and send the change to
  * admind (gem/desktop/appinst/adminreq.c).  What was typed is kept until admin_forget() (the Settings

@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * desktop.c: the start, the menu bar, the messages, the small things;
- * deskinf.c: the icon theme, DESKTOP.INF, the bundles in /usr/local/apps;
+ * deskinf.c: the icon theme, DESKTOP.INF, the bundles in /Applications;
  * deskicon.c: an icon drawn, the dock, the desktop's icons;
  * deskwin.c: folder windows, selecting and opening, dragging;
  * deskfile.c: files moved and copied, the trash, installing applications;

@@ -1,4 +1,4 @@
-/* OpenTOS -- the Desktop: the icon theme, DESKTOP.INF, the bundles in /usr/local/apps (from desktop.c)
+/* OpenTOS -- the Desktop: the icon theme, DESKTOP.INF, the bundles in /Applications (from desktop.c)
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #include "desktop_i.h"
@@ -400,7 +400,7 @@ const uint32_t *bee_px(void)
     return state > 0 ? px : NULL;
 }
 
-/* ---- application bundles, /usr/local/apps/NAME.gbx (C12) ------------------------------------------------ */
+/* ---- application bundles, /Applications/NAME.gbx (C12) ------------------------------------------------ */
 
 /* a bundle's picture, its NAME.INF's icon (RESOURCE\ICON, the Desktop's .ICO), read once */
 #define BUNDLE_ICONS    32
@@ -455,7 +455,7 @@ void bundle_dress(struct item *it, const char *path)
     it->img = a && a->aicon >= 0 && a->aicon < NINF_ICONS ? a->aicon : -1;
 }
 
-/* a bundle's program, "/usr/local/apps/My big application.gbx/My big application.prg", for its item; 0 not one */
+/* a bundle's program, "/Applications/My big application.gbx/My big application.prg", for its item; 0 not one */
 int bundle_prog(const struct item *it, char *prg, size_t n)
 {
     char b[PBUF];
@@ -466,7 +466,7 @@ int bundle_prog(const struct item *it, char *prg, size_t n)
     return it->bundle && ai_is_bundle(b, prg, n);
 }
 
-/* every bundle in /usr/local/apps whose NAME.INF names the documents it opens (types): a #G line for its
+/* every bundle in /Applications whose NAME.INF names the documents it opens (types): a #G line for its
  * program (#F a console one), as Install application writes it, unless it has one -- each start, and
  * after an install */
 void bundle_types(void)

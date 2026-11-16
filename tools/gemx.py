@@ -200,6 +200,10 @@ def desktop():
             ['-L' + gout, '-Wl,-rpath-link,' + gout, '-laes', '-lvdi', '-ltos', '-lcairo', '-lssl', '-lcrypto', '-lz', '-lm'],
             flags=gem_flags() + ['-I' + d, '-I' + os.path.join(d, 'appinst'), '-I' + os.path.join(d, 'print'),
                                  '-Wno-implicit-fallthrough', '-Wno-format-truncation', '-Wno-char-subscripts'])
+    # appinst (X8b): the installer's command, /System/bin/appinst -- the Desktop's own code (GemBSD's N9b)
+    ad = os.path.join(d, 'appinst')
+    program([os.path.join(ad, f + '.c') for f in ('appinst', 'appcore', 'appsign', 'appinf', 'adminreq')],
+            os.path.join(out, 'appinst'), ['-L' + gout, '-ltos', '-lcrypto', '-lz'], flags=gem_flags() + ['-I' + ad])
     icons = os.path.join(bundle, 'RESOURCE', 'ICONS')
     shutil.copytree(os.path.join(GEM, 'icons'), icons, ignore=shutil.ignore_patterns('src'))
     src = os.path.join(GEM, 'icons', 'TOS4', 'src')

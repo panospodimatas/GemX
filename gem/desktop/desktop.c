@@ -6,7 +6,7 @@
  * (C12: its bundle /System/GEM/libexec/Desktop.gbx, its icons in RESOURCE\ICONS, its
  * words in LOCALE; the console window's Console.gbx in /Applications), its test block the shared
  * memory DESKTOP (gemsys.h), a program's kind read from its file (an ELF
- * that needs AES.SLB runs under GEM; the ST's, /usr/local/apps68K's, in the
+ * that needs AES.SLB runs under GEM; the ST's, /Applications68K's, in the
  * console window), names and paths as long as GEMDOS's (NAME_MAX,
  * PATH_MAX), a long command line as MagiC's shel_write takes it (0xFF, then
  * the line).  An application is installed or removed when the person says

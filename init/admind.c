@@ -25,6 +25,11 @@
  *   UNINSTALL NAME        appinst -r NAME (the rest of the line)
  *   ACCOUNT ARGS ...      the account tool (add, remove, password, admin, key); the data its input
  *   PRINTER NAME URI      PRINTD's /ADD: a printer asked for its attributes, into PRINTERS.INF
+ *   UPDATE status         the updater's (/System/libexec/update, X8c): the slots, a trial
+ *   UPDATE rollback       the other slot first again
+ *   UPDATE verify PATH    an update file checked
+ *   UPDATE install PATH   an update file written into the other slot, tried at the next start; PATH (the rest
+ *                         of the line) opened with the asker's rights, the updater reading it from its input
  *
  * The answer: "OK code" and the action's output, or "NO why".  The asker must be a person (uid
  * from 1000) or root (SO_PEERCRED); a wrong password is answered after a second.
@@ -42,6 +47,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/fsuid.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/un.h>
@@ -53,6 +59,7 @@
 #define APPINST		"/System/bin/appinst"
 #define ACCOUNT		"/System/libexec/account"
 #define PRINTD		"/System/GEM/libexec/PRINTD.PRG"
+#define UPDATE		"/System/libexec/update"
 #define MAXDATA		(256 * 1024)
 
 /* the settings an admin may write, and where each lives */
@@ -147,8 +154,8 @@ static int become(uid_t as)
 	return initgroups(p->pw_name, p->pw_gid) || setgid(p->pw_gid) || setuid(as) ? -1 : 0;
 }
 
-/* a program run, its input data, its output and errors to the asker after "OK code" */
-static void run_to(int c, char *const argv[], const char *in, size_t inlen, uid_t as, const char *home)
+/* a program run, its input data (or, in >= 0, that file), its output and errors to the asker after "OK code" */
+static void run_fd(int c, char *const argv[], const char *in, size_t inlen, int infd, uid_t as, const char *home)
 {
 	int out[2], inp[2];
 
@@ -158,7 +165,7 @@ static void run_to(int c, char *const argv[], const char *in, size_t inlen, uid_
 	}
 	pid_t pid = fork();
 	if (pid == 0) {
-		dup2(inp[0], 0);
+		dup2(infd >= 0 ? infd : inp[0], 0);
 		dup2(out[1], 1);
 		dup2(out[1], 2);
 		if (become(as))
@@ -187,6 +194,35 @@ static void run_to(int c, char *const argv[], const char *in, size_t inlen, uid_
 		;
 	answer(c, "OK %d\n", WIFEXITED(st) ? WEXITSTATUS(st) : 128);
 	put(c, text, tl);
+}
+
+static void run_to(int c, char *const argv[], const char *in, size_t inlen, uid_t as, const char *home)
+{
+	run_fd(c, argv, in, inlen, -1, as, home);
+}
+
+/* UPDATE install PATH: the file opened with the asker's rights (root reads nothing the asker could not), the
+ * updater given it as its input */
+static void update_install(int c, const char *path, uid_t asker)
+{
+	struct passwd *p = getpwuid(asker);
+	int fd;
+
+	if (asker && p) {
+		setfsgid(p->pw_gid);
+		setfsuid(asker);
+	}
+	fd = open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
+	int err = errno;
+	setfsuid(0);
+	setfsgid(0);
+	if (fd < 0) {
+		answer(c, "NO %s: %s\n", path, strerror(err));
+		return;
+	}
+	char *a[] = { UPDATE, "install", "-", NULL };
+	run_fd(c, a, NULL, 0, fd, 0, NULL);
+	close(fd);
 }
 
 static const char *setting_path(const char *name)
@@ -328,6 +364,11 @@ static void request(int c)
 	struct passwd *ap = getpwnam(who + 6);
 	char admin_home[256];
 	snprintf(admin_home, sizeof(admin_home), "%s", ap ? ap->pw_dir : "/var/root");
+	if (!strncmp(act, "UPDATE install ", 15) && act[15]) {
+		update_install(c, act + 15, cr.uid);
+		free(data);
+		return;
+	}
 	if (!strncmp(act, "INSTALL ", 8) || !strncmp(act, "UNINSTALL ", 10)) {
 		/* the path or the NAME is the rest of the line: a long name has spaces ("My big program.prg") */
 		int un = act[0] == 'U';
@@ -366,6 +407,12 @@ static void request(int c)
 			a[k] = argv[k];
 		a[n < 15 ? n : 14] = NULL;
 		run_to(c, a, data, len, 0, NULL);
+	} else if (n == 2 && !strcmp(argv[0], "UPDATE") && (!strcmp(argv[1], "status") || !strcmp(argv[1], "rollback"))) {
+		char *a[] = { UPDATE, argv[1], NULL };
+		run_to(c, a, NULL, 0, 0, NULL);
+	} else if (n == 3 && !strcmp(argv[0], "UPDATE") && !strcmp(argv[1], "verify")) {
+		char *a[] = { UPDATE, "verify", argv[2], NULL };
+		run_to(c, a, NULL, 0, cr.uid, NULL);	/* verify needs no root: as its asker */
 	} else if (n == 3 && !strcmp(argv[0], "PRINTER")) {
 		char *a[] = { PRINTD, "/ADD", argv[1], argv[2], NULL };
 		run_to(c, a, NULL, 0, 0, NULL);

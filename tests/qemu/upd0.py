@@ -1,0 +1,292 @@
+# upd0.py - gate upd0 (X8c): signed A/B updates -- a system written into the other slot, tried once
+# (BootNext), confirmed (BootOrder) or rolled back; tampered and older files refused (GemBSD's N11 gate)
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+#   py -I tests\qemu\upd0.py [DISK]
+#
+# DISK (default the base0 disk, Gem-X 0.8.0 in both slots) and V2.UPD, made here by tools\mkdisk.py update
+# (the same system as Gem-X 0.8.1, signed with the gates' system key, claudelocal\gemx\keys\system-gate.pem,
+# whose public half every slot has as /System/GEM/share/keys/GEMX.PEM).  From V2.UPD's header four small
+# files are made: OTHER.UPD (signed by a key the machine does not trust), SIGNED.UPD (its version changed
+# after signing), SAME.UPD (signed, but Gem-X 0.8.0: not newer), BIG.UPD (signed, a system larger than the
+# slot).  They go to /tmp over SSH; the gate person (an admin) asks admind's UPDATE, which runs
+# /System/libexec/update as root.  The machine is started seven times (QEMU ends at each restart; the
+# firmware's variables, efivars.fd, are kept between them):
+#   1. slot A, Gem-X 0.8.0: the updater made the boot entries Boot0A00 and Boot0B00 and put A first; the
+#      refusals -- OTHER.UPD not trusted (13), SIGNED.UPD's signature (14), SAME.UPD not newer (19),
+#      BIG.UPD larger than the slot (16), V2.UPD with a byte of its packed system changed (15) -- nothing
+#      on trial; V2.UPD installed into B, BootNext B, a trial
+#   2. slot B (the kernel's command line), Gem-X 0.8.1, the trial confirmed at once (GEM off): B first in
+#      BootOrder; update rollback puts A first
+#   3. slot A, Gem-X 0.8.0 again; GEM on (GEM.OFF away through admind) and V2.UPD installed into B again
+#   4. slot B on trial with GEM on: confirmed once GEM.PRG takes connections; update rollback, A first
+#   5. slot A: V2.UPD into B a third time; after it, a byte of B's first block changed in the disk image
+#   6. slot B on trial cannot start: dm-verity refuses the damaged block, the root cannot be mounted, the
+#      kernel panics and restarts the machine (panic=10)
+#   7. slot A (BootNext spent, A still first): the updater says B's trial failed, marks B failed; a
+#      rollback onto it refused (18).  (GEM.PRG never taking connections ends a trial the same way, by
+#      the updater's restart after 120 s: GEM.PRG comes up even with no display, so no gate makes it.)
+import base64, os, re, shutil, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(REPO, 'tools'))
+import base0  # noqa: E402
+import gemx  # noqa: E402
+import mkdisk  # noqa: E402
+import mkupdate  # noqa: E402
+import p256  # noqa: E402
+
+OUT = os.path.join(os.path.dirname(base0.OUT), 'upd0')
+PW = mkdisk.GATE_PASSWORD
+OLD, NEW = mkdisk.SYSTEM_VERSION, mkdisk.UPDATE_VERSION
+
+checks = []
+
+
+def check(name, ok, detail=''):
+    ok = bool(ok)
+    checks.append(ok)
+    print('upd0: %-100s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-600:]) if detail and not ok else ''))
+    sys.stdout.flush()
+
+
+def header_fields(path):
+    """an update file's header lines, unsigned, as (name, value) pairs, and where its stream starts"""
+    data = open(path, 'rb').read(8192)
+    end = data.index(b'\n\n')
+    lines = data[:end].decode().split('\n')
+    return [tuple(l.split(' = ', 1)) for l in lines[1:]], end + 2
+
+
+def resigned(fields, key_pem, change=None):
+    """the header of fields (without signer and signature) signed with key_pem; change: (name, value) put in
+    after signing"""
+    head = 'Gem-X update 1\n' + ''.join('%s = %s\n' % (n, v) for n, v in fields if n not in ('signer', 'signature'))
+    key = p256.load_private(key_pem)
+    head += 'signer = %s\n' % base64.b64encode(p256.public_der(p256.public_pem(key))).decode()
+    sig = p256.sign(key, head.encode())
+    if change:
+        head = re.sub(r'^%s = .*$' % change[0], '%s = %s' % change, head, flags=re.M)
+    return (head + 'signature = %s\n\n' % base64.b64encode(sig).decode()).encode()
+
+
+def small_files(v2):
+    """OTHER.UPD, SIGNED.UPD, SAME.UPD, BIG.UPD: headers alone (each refused before its stream is read)"""
+    fields, _ = header_fields(v2)
+    gate = open(mkupdate.system_key()).read()
+    other = p256.generate_pem()
+    big = [(n, str((int(v) + 64 * mkdisk.MB * 32) // 4096 * 4096) if n == 'size' else v) for n, v in fields]
+    old = [(n, OLD if n == 'version' else v) for n, v in fields]
+    return {'OTHER.UPD': resigned(fields, other), 'SIGNED.UPD': resigned(fields, gate, ('version', '9.9.9')),
+            'SAME.UPD': resigned(old, gate), 'BIG.UPD': resigned(big, gate)}
+
+
+def damage(disk, label):
+    """a byte of partition label's first block (ext4's superblock) changed in the disk image: where, or 0"""
+    with open(disk, 'r+b') as f:
+        f.seek(512)
+        hdr = f.read(92)
+        if hdr[:8] != b'EFI PART':
+            return 0
+        lba, count, size = (int.from_bytes(hdr[72:80], 'little'), int.from_bytes(hdr[80:84], 'little'),
+                            int.from_bytes(hdr[84:88], 'little'))
+        for i in range(count):
+            f.seek(lba * 512 + i * size)
+            e = f.read(size)
+            if e[56:128].decode('utf-16-le').rstrip('\0') == label:
+                where = int.from_bytes(e[32:40], 'little') * 512 + 1024 + 56   # the superblock's magic
+                f.seek(where)
+                b = f.read(1)
+                f.seek(where)
+                f.write(bytes([b[0] ^ 0xff]))
+                return where
+    return 0
+
+
+def put_file(local, remote):
+    import subprocess
+    with open(local, 'rb') as f:
+        r = subprocess.run([base0.SSH, '-p', str(base0.PORT), '-i', os.path.join(base0.OUT, 'gate_key'),
+                            '-o', 'IdentitiesOnly=yes', '-o', 'UserKnownHostsFile=' + os.path.join(base0.OUT, 'known_hosts'),
+                            '-o', 'StrictHostKeyChecking=accept-new', '-o', 'BatchMode=yes', '-o', 'LogLevel=ERROR',
+                            'gate@127.0.0.1', 'cat > %s' % remote], stdin=f, capture_output=True)
+    return r.returncode == 0
+
+
+def admin(action, timeout=600):
+    """one request to admind as the gate person: (admind's code, its answer)"""
+    r, out = base0.ssh("echo '%s' | ~/admintest gate %s; echo \"rc=$?\"" % (PW, action), timeout=timeout)
+    code = int(out.strip().rsplit('rc=', 1)[1]) if 'rc=' in out else -1
+    return code, out
+
+
+def boot(disk, n, gem_display=True):
+    m = base0.Machine(disk, 40 + n, vga='std' if gem_display else 'none')
+    up = m.wait_for(r'^Gem-X INIT: ready$', 180) and base0.ssh_ready()
+    return m, up
+
+
+def said(m, pat):
+    return re.search(pat, m.text(), re.M)
+
+
+def main(argv):
+    src = argv[0] if argv else os.path.join(base0.OUT, 'disk.img')
+    if not os.path.exists(src):
+        sys.exit('upd0: no %s (py -I tools\\mkdisk.py base0)' % src)
+    os.makedirs(OUT, exist_ok=True)
+    v2 = os.path.join(OUT, 'V2.UPD')
+    if not os.path.exists(v2) or os.path.getmtime(v2) < os.path.getmtime(src):
+        mkdisk.update(v2)
+    small = small_files(v2)
+    for name, data in small.items():
+        open(os.path.join(OUT, name), 'wb').write(data)
+    _, stream = header_fields(v2)
+    flip_at = stream + (os.path.getsize(v2) - stream) // 2
+    ai = os.path.join(gemx.GEM, 'desktop', 'appinst')
+    admintest = gemx.program([os.path.join(REPO, 'tests', 'gem', 'admintest.c'), os.path.join(ai, 'adminreq.c')],
+                             os.path.join(OUT, 'admintest'), ['-ltos'], flags=gemx.gem_flags() + ['-I' + ai])
+    disk = os.path.join(base0.OUT, 'run.img')
+    shutil.copyfile(src, disk)
+    shutil.copy(os.path.join(base0.QEMU_DIR, 'share', 'edk2-i386-vars.fd'), os.path.join(base0.OUT, 'efivars.fd'))
+    kh = os.path.join(base0.OUT, 'known_hosts')
+    if os.path.exists(kh):
+        os.remove(kh)
+    m = None
+    try:
+        # ---- 1. slot A ----
+        m, up = boot(disk, 1)
+        check('1: INIT ready, SSH', up, m.text()[-300:])
+        check('1: slot A, Gem-X %s; the updater made the boot entries and put A first' % OLD,
+              said(m, r'^Gem-X UPDATE: running Gem-X-A, Gem-X %s$' % re.escape(OLD)) and
+              said(m, r'^Gem-X UPDATE: boot entry Boot0A00: Gem-X A') and said(m, r'^Gem-X UPDATE: boot entry Boot0B00'),
+              '\n'.join(re.findall(r'^Gem-X UPDATE: .*$', m.text(), re.M)))
+        ok = put_file(admintest, 'admintest') and base0.ssh('chmod 755 ~/admintest')[0] == 0
+        for name in small:
+            ok &= put_file(os.path.join(OUT, name), '/tmp/' + name)
+        ok &= put_file(v2, '/tmp/V2.UPD')
+        check('1: admintest and the update files in /tmp (V2.UPD %d MB)' % (os.path.getsize(v2) >> 20), ok)
+        code, out = admin('UPDATE status')
+        check('1: update status: running Gem-X-A, the firmware starts Gem-X-A',
+              code == 0 and 'running: Gem-X-A' in out and 'the firmware starts: Gem-X-A' in out, out)
+        for name, want, what in (('OTHER.UPD', 13, 'signed by a key that is not trusted'),
+                                 ('SIGNED.UPD', 14, 'its signature does not match'),
+                                 ('SAME.UPD', 19, 'is not newer than the running'),
+                                 ('BIG.UPD', 16, 'does not fit Gem-X-B')):
+            code, out = admin('UPDATE install /tmp/' + name)
+            check('1: %s refused (%d): %s' % (name, want, what), code == want and what in out, out)
+        flip = "dd if=/tmp/V2.UPD bs=1 skip=%d count=1 2>/dev/null | od -An -tu1" % flip_at
+        r, b = base0.ssh(flip, timeout=30)
+        byte = int(b.split()[0]) if b.split() else 0
+        base0.ssh("printf \"$(printf '\\\\%%03o' %d)\" | dd of=/tmp/V2.UPD bs=1 seek=%d count=1 conv=notrunc 2>/dev/null"
+                  % (byte ^ 0x55, flip_at), timeout=30)
+        code, out = admin('UPDATE install /tmp/V2.UPD')
+        check('1: V2.UPD with a byte of its packed system changed: refused (15), nothing written',
+              code == 15 and 'does not match the signed checksums' in out and 'writing' not in out, out)
+        base0.ssh("printf \"$(printf '\\\\%%03o' %d)\" | dd of=/tmp/V2.UPD bs=1 seek=%d count=1 conv=notrunc 2>/dev/null"
+                  % (byte, flip_at), timeout=30)
+        code, out = admin('UPDATE install /tmp/V2.UPD')
+        check('1: V2.UPD installed into Gem-X-B, tried at the next start',
+              code == 0 and 'Gem-X %s is in Gem-X-B: it is tried at the next start' % NEW in out, out)
+        code, out = admin('UPDATE status')
+        check('1: update status: next start only Gem-X-B, a trial', 'next start only: Gem-X-B' in out and
+              'trial: Gem-X-B, Gem-X %s, from Gem-X-A' % NEW in out, out)
+        base0.ssh('poweroff')
+        m.ended(90)
+        m.kill()
+
+        # ---- 2. slot B on trial: confirmed ----
+        m, up = boot(disk, 2)
+        r, out = base0.ssh('cat /proc/cmdline; cat /System/GEM/share/SystemVersion', timeout=30)
+        check('2: slot B started (its kernel, its verity table), Gem-X %s' % NEW,
+              up and 'PARTLABEL=Gem-X-B' in out and NEW in out, out)
+        check('2: the trial confirmed at once (GEM off)',
+              said(m, r'^Gem-X UPDATE: Gem-X-B confirmed: Gem-X %s$' % re.escape(NEW)),
+              '\n'.join(re.findall(r'^Gem-X UPDATE: .*$', m.text(), re.M)))
+        code, out = admin('UPDATE status')
+        check('2: update status: running Gem-X-B, the firmware starts Gem-X-B, no trial',
+              'running: Gem-X-B' in out and 'the firmware starts: Gem-X-B' in out and 'trial:' not in out, out)
+        code, out = admin('UPDATE rollback')
+        check('2: update rollback: Gem-X-A first again', code == 0 and 'Gem-X-A is started from now on' in out, out)
+        base0.ssh('poweroff')
+        m.ended(90)
+        m.kill()
+
+        # ---- 3. slot A again; GEM on; V2.UPD into B again ----
+        m, up = boot(disk, 3)
+        r, out = base0.ssh('cat /proc/cmdline; cat /System/GEM/share/SystemVersion', timeout=30)
+        check('3: slot A again, Gem-X %s' % OLD, up and 'PARTLABEL=Gem-X-A' in out and OLD in out, out)
+        code, out = admin('DELETE GEM.OFF')
+        code2, out2 = admin('UPDATE install /tmp/V2.UPD') if base0.ssh('test -f /tmp/V2.UPD')[0] == 0 else (-1, '')
+        if code2 != 0:
+            put_file(v2, '/tmp/V2.UPD')
+            code2, out2 = admin('UPDATE install /tmp/V2.UPD')
+        check('3: GEM on (GEM.OFF away); V2.UPD into Gem-X-B again, a trial', code == 0 and code2 == 0, out + out2)
+        base0.ssh('poweroff')
+        m.ended(90)
+        m.kill()
+
+        # ---- 4. slot B on trial, GEM on: confirmed when GEM.PRG takes connections; rollback ----
+        m, up = boot(disk, 4)
+        waited = m.wait_for(r'^Gem-X UPDATE: Gem-X-B confirmed: Gem-X %s$' % re.escape(NEW), 180)
+        check('4: slot B on trial with GEM on: confirmed once GEM.PRG took connections',
+              up and said(m, r'^Gem-X UPDATE: Gem-X-B on trial: confirmed once GEM\.PRG takes connections$') and waited,
+              '\n'.join(re.findall(r'^Gem-X (?:UPDATE|SESSION): .*$', m.text(), re.M)))
+        code, out = admin('UPDATE rollback')
+        check('4: update rollback: Gem-X-A first again', code == 0 and 'Gem-X-A is started from now on' in out, out)
+        base0.ssh('poweroff')
+        m.ended(90)
+        m.kill()
+
+        # ---- 5. slot A: V2.UPD into B a third time; then B's system damaged on the disk ----
+        m, up = boot(disk, 5)
+        r, out = base0.ssh('cat /proc/cmdline', timeout=30)
+        code, out2 = admin('UPDATE install /tmp/V2.UPD') if base0.ssh('test -f /tmp/V2.UPD')[0] == 0 else (-1, '')
+        if code != 0:
+            put_file(v2, '/tmp/V2.UPD')
+            code, out2 = admin('UPDATE install /tmp/V2.UPD')
+        check('5: slot A; V2.UPD into Gem-X-B again, a trial', up and 'PARTLABEL=Gem-X-A' in out and code == 0,
+              out + out2)
+        base0.ssh('poweroff')
+        m.ended(90)
+        m.kill()
+        where = damage(disk, 'Gem-X-B')
+        check("5: Gem-X-B's first block damaged on the disk (byte %d): its verity hash no longer matches" % where,
+              where > 0)
+
+        # ---- 6. slot B on trial cannot start: its root unreadable, the kernel restarts the machine ----
+        m = base0.Machine(disk, 46)
+        tried = m.wait_for(r'Boot0B00 "Gem-X B"', 60)
+        panicked = m.wait_for(r'Kernel panic', 120)
+        check('6: the firmware started Gem-X-B (BootNext); its root unreadable (verity), the kernel panicked',
+              tried and panicked and 'PARTLABEL=Gem-X-B' in m.text(), m.text()[-800:])
+        check('6: the machine restarted by itself (panic=10; QEMU ended)', m.ended(60))
+        m.kill()
+
+        # ---- 7. slot A: B's trial failed, no rollback onto it ----
+        m, up = boot(disk, 7)
+        r, out = base0.ssh('cat /proc/cmdline', timeout=30)
+        check('7: slot A started (BootNext spent; A first in BootOrder)', up and 'PARTLABEL=Gem-X-A' in out, out)
+        check("7: the updater said B's trial failed",
+              said(m, r"^Gem-X UPDATE: Gem-X-B's trial failed: Gem-X-A was started instead$"),
+              '\n'.join(re.findall(r'^Gem-X UPDATE: .*$', m.text(), re.M)))
+        code, out = admin('UPDATE status')
+        check('7: update status: Gem-X-B marked failed', "its trial failed" in out, out)
+        code, out = admin('UPDATE rollback')
+        check("7: a rollback onto Gem-X-B refused (18)", code == 18 and "failed its trial" in out, out)
+        base0.ssh('poweroff')
+        m.ended(90)
+    finally:
+        if m:
+            m.kill()
+    print('upd0: %d of %d checks passed' % (sum(checks), len(checks)))
+    if not all(checks):
+        sys.exit(1)
+    print('upd0: PASSED')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

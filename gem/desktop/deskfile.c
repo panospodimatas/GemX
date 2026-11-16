@@ -263,28 +263,28 @@ void empty_trash(void)
     refresh_all();
 }
 
-/* ---- installing applications in /usr/local/apps (the user's, 2026-10-24) ------------------------- */
+/* ---- installing applications in /Applications (the user's, 2026-10-24) ------------------------- */
 
-/* dir (a folder, its '\' last or not) is /usr/local/apps */
+/* dir (a folder, its '\' last or not) is /Applications */
 int is_apps_dir(const char *dir)
 {
     size_t n = strlen(dir);
     while (n > 1 && dir[n - 1] == '/')
         n--;
-    /* N11b: the Applications volume's window (/Applications, which shows /usr/local/apps too) installs there */
+    /* N11b: the Applications volume's window (/Applications: AI_APPS, Gem-X D26) installs there */
     return (n == strlen(AI_APPS) && !strncasecmp(dir, AI_APPS, n)) || (n == 13 && !strncmp(dir, "/Applications", 13));
 }
 
-/* what is installed, rather than copied, when it is dropped on /usr/local/apps: a bundle or a folder, a program */
+/* what is installed, rather than copied, when it is dropped on /Applications: a bundle or a folder, a program */
 int installable(const struct item *it)
 {
     return it->folder || ai_is_program(it->name);
 }
 
-/* path installed as /usr/local/apps/NAME.gbx, as appinst installs it (gem/desktop/appinst): asked first when it
+/* path installed as /Applications/NAME.gbx, as appinst installs it (gem/desktop/appinst): asked first when it
  * is a program on its own, when NAME.gbx is there already, when it is not signed or signed by a key not
  * trusted; refused when its files do not match its signature.  1 done, 0 not, -1 failed (said) */
-/* N11c (D22): /usr/local/apps root's -- installed by admind (appinst as root), asked of an admin; appinst's code */
+/* N11c (D22): /Applications root's -- installed by admind (appinst as root), asked of an admin; appinst's code */
 static int install_by_admin(const char *path, int yes)
 {
     char action[PBUF + 32], out[4096];
@@ -323,7 +323,7 @@ int install_into_apps(const char *path, const char *shown)
         return 1;
     }
     if (rc == AI_OK && ai_is_program(path)) {
-        snprintf(a, sizeof(a), _("[2][A program goes in a folder of|its own: /usr/local/apps/%.30s.|Install it as an application?][Cancel|Install]"),
+        snprintf(a, sizeof(a), _("[2][A program goes in a folder of|its own: /Applications/%.30s.|Install it as an application?][Cancel|Install]"),
                  name);
         if (form_alert(2, a) != 2)
             return 0;
@@ -362,7 +362,7 @@ int install_into_apps(const char *path, const char *shown)
     case AI_OK:
         nbicon = 0;                                 /* its icon read again, if it had one before */
         bundle_types();
-        snprintf(a, sizeof(a), _("[1][/usr/local/apps/%.30s|is installed.][ OK ]"), name);
+        snprintf(a, sizeof(a), _("[1][/Applications/%.30s|is installed.][ OK ]"), name);
         form_alert(1, a);
         return 1;
     case AI_E_SAME:
@@ -380,7 +380,7 @@ int install_into_apps(const char *path, const char *shown)
         snprintf(a, sizeof(a), _("[1][%.30s cannot be|an application's name.][ OK ]"), shown);
         break;
     default:
-        snprintf(a, sizeof(a), _("[1][%.30s could not be|installed in /usr/local/apps.][ OK ]"), shown);
+        snprintf(a, sizeof(a), _("[1][%.30s could not be|installed in /Applications.][ OK ]"), shown);
         break;
     }
     form_alert(1, a);

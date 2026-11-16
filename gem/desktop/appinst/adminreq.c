@@ -1,4 +1,4 @@
-/* GemBSD -- a request to admind, the admin helper (N11c, D22): the Desktop's and appinst's way to change the
+/* Gem-X (GemBSD's) -- a request to admind, the admin helper (N11c, D22): the Desktop's and appinst's way to change the
  * machine's settings and applications, which are root's.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -43,7 +43,7 @@ int admin_request(const char *name, const char *pw, const char *action, const vo
     ssize_t n;
     while (ok && got + 1 < sizeof(buf)) {
         struct pollfd p = { s, POLLIN, 0 };
-        if (poll(&p, 1, 120000) <= 0 || (n = read(s, buf + got, sizeof(buf) - 1 - got)) <= 0)
+        if (poll(&p, 1, 900000) <= 0 || (n = read(s, buf + got, sizeof(buf) - 1 - got)) <= 0)
             break;
         got += (size_t)n;
     }

@@ -95,10 +95,10 @@ pre.tree .c { color: var(--muted); }
 }
 </style>
 <main>
-  <div class="eyebrow">Gem-X · plan · version 12 · X0w to X7 done (X7 in QEMU) · D1–D7, D10, D11, D15, D26, D27 decided · D5, D9 revised · D8 open · D12, D13, D28 proposed</div>
+  <div class="eyebrow">Gem-X · plan · version 13 · X0w to X8 done (X7 in QEMU) · D1–D7, D10, D11, D15, D26, D27 decided · D5, D9 revised · D8 open · D12, D13, D28 proposed</div>
   <h1>Gem-X: GemBSD on the Linux kernel</h1>
   <div class="meta">
-    <span>Date <b>2026-11-14</b></span>
+    <span>Date <b>2026-11-16</b></span>
     <span>Repo <b class="mono">ClaudeSpace\Gem-X</b> (private GitHub)</span>
     <span>Builds <b class="mono">D:\claudelocal\gemx</b></span>
     <span>Status <b>X0w to X4 done (2026-11-14 and 15): a base system built on Windows alone boots under INIT and takes SSH logins by key (base0 33/33); the Windows objtool matches Linux's byte for byte (objtool0); the TOS layer runs in user space, ST mode and global memory work (tos0 23/23); the libraries -- pixman, FreeType, HarfBuzz, FriBidi, fontconfig, cairo, GLib, curl, SDL3 -- work on the machine, an HTTPS request verified (lib0 8/8). X5 done the same day: GEM runs on Linux -- the server on KMS
@@ -106,7 +106,7 @@ pre.tree .c { color: var(--muted); }
     GEM windows, sessiond's login form with several people and admind, sound mixed by dmix (gem0a-h, usr0,
     snd0). X6 the same day: GTK 3 draws in GEM windows through a GDK backend of its own, its menus in GEM's
     bar, its theme GEM's pair, one keyboard path and one language for GEM, GTK and NAppGUI; Geany, Notepad,
-    Midnight Commander and NetSurf run (gem0i-n, gtk0, nap0). X7 on 2026-11-16 as far as QEMU goes: Mesa with GL in GEM windows, FFmpeg on VA-API's library, atomic modesetting (gl0, vid0, gem0b); its hardware half waits for the Mac mini. X8, admin and hardening, is next.</b></span>
+    Midnight Commander and NetSurf run (gem0i-n, gtk0, nap0). X7 on 2026-11-16 as far as QEMU goes: Mesa with GL in GEM windows, FFmpeg on VA-API's library, atomic modesetting (gl0, vid0, gem0b); its hardware half waits for the Mac mini. X8 the same day: the firewall, signed <code>.gbx</code> installs into /Applications from the Desktop or <code>appinst</code>, signed A/B updates with a trial start and rollback, IPE and lockdown, and Landlock with seccomp for apps that ask for rights (sec0, app0, app1, upd0). X9, network, media and printing, is next.</b></span>
   </div>
 
   <div class="verdict">
@@ -277,16 +277,16 @@ hidden at the root:
   <div class="scroll"><table>
     <thead><tr><th>Area</th><th>Gem-X by default</th></tr></thead>
     <tbody>
-      <tr><td>Sealed system</td><td>dm-verity slots, signed kernel images with the root hash inside; IPE lets programs run only from verified volumes, plus the Developer setting for the person's own signed programs</td></tr>
+      <tr><td>Sealed system</td><td>dm-verity slots, kernel images with the slot's root hash and IPE boot policy inside, written only by the signed updater; IPE lets modules and firmware come only from the running slot's root hash. Programs are not limited by IPE (installed applications live on Data): a bundle is checked by its signature when it is installed, and limited by its sandbox when it runs</td></tr>
       <tr><td>Kernel</td><td>lockdown (integrity), the KSPP recommended settings (memory zeroed on allocation, stack offset randomised, usercopy checks, no <code>/dev/mem</code>), kCFI, signed modules, Yama ptrace scope, no kernel-started helper programs</td></tr>
       <tr><td>Programs</td><td>PIE, strong stack protector, stack-clash protection, <code>-ftrivial-auto-var-init=zero</code>, full RELRO, <code>_FORTIFY_SOURCE</code>, CFI where it builds; JIT code dual-mapped, never writable and executable at once</td></tr>
       <tr><td>Privilege</td><td>No setuid programs; admind checks the caller and an admin's password (GemBSD D22); admind is the only writer of <code>/Applications</code> and <code>/System/Settings</code></td></tr>
-      <tr><td>Sandbox</td><td>Landlock and seccomp for apps; WebKit's own bubblewrap sandbox</td></tr>
+      <tr><td>Sandbox</td><td>A bundle whose <code>NAME.INF</code> names its <code>rights</code> (none, <code>files.user</code>, <code>files.media</code>, <code>net.client</code>, <code>net.server</code>) runs through <code>/System/libexec/sandbox</code>: Landlock (files, TCP, signals and abstract sockets), a seccomp deny list and no new privileges; writable folders are never executable. libtos's Pexec, and so GEM.PRG and the Desktop, start such bundles that way. WebKit keeps its own bubblewrap sandbox</td></tr>
       <tr><td>Network</td><td>nftables: outgoing stateful, incoming only DHCP and ICMP; SSH and VNC off until an admin turns them on</td></tr>
       <tr><td>Updates</td><td>Signed A/B updates, no downgrades, a trial boot before a slot becomes permanent</td></tr>
     </tbody>
   </table></div>
-  <div class="warn"><b>Mainline has no PaX MPROTECT.</b> W^X for every program needs either a policy of our own (a small LSM or IPE rules) or trust in the compiler flags and JIT dual-mapping. Proposed for X8: decide after measuring what breaks.</div>
+  <div class="warn"><b>W^X, decided in X8 after measuring.</b> Mainline has no PaX MPROTECT. Of the system's 447 programs and libraries, none has a segment both writable and executable or an executable stack, so the rule is kept at build time: <code>userland.py check</code> refuses any such file, and a slot cannot be made with one. No kernel policy of our own: at run time a program can still ask <code>mprotect</code> for such memory (JITs such as Mesa's llvmpipe switch pages from writable to executable, never both).</div>
 
   <h2>10. Building on Windows</h2>
   <p>Everything is compiled and every disk image written on the Windows host, as GemBSD does (its D15). There is no build VM. QEMU only runs the gates.</p>
@@ -399,7 +399,7 @@ hidden at the root:
     libpciaccess with it); iris, radeonsi and the Vulkan drivers and surface wait for hardware to test them;
     D28 stays proposed.</td><td>gl0 <b>9/9</b> (egltri on softpipe, a lit cube in a GEM window, 11.5 ms a
     frame), vid0 <b>4/4</b>, gem0b <b>12/12</b> (atomic); mac0 owed</td><td><span class="pill size">L</span></td></tr>
-      <tr><td class="n">X8</td><td>Admin and hardening</td><td>admind's last actions (it runs since X5), nftables, IPE policy, lockdown, Landlock sandbox, signed A/B updater, signed <code>.gbx</code> installer; the W^X decision</td><td>upd0, app0, app1, sec0</td><td><span class="pill size">L</span></td></tr>
+      <tr><td class="n">X8</td><td>Admin and hardening</td><td><b>Done 2026-11-16.</b> X8a: nftables (connection tracking, reject, limit built in); INIT loads the ruleset: in, only replies, DHCP, ICMP and SSH when <code>network.inf</code> turns it on; out, everything. X8b: GemBSD's signed bundles (<code>mkgbx.py</code>, <code>p256.py</code>, <code>sysseal</code>), <code>appinst</code> and the Desktop install into <code>/Applications</code> through admind, which opens the file as the asker; a long name, a lone program made a bundle, replace, remove to the Trash. X8c: <code>/System/libexec/update</code>: a signed file (ECDSA P-256 over its header: version, size, the SHA-256 of the system and both kernels) written into the other slot, its kernel onto the ESP, a trial through <code>BootNext</code>, confirmed into <code>BootOrder</code> once GEM.PRG takes connections (at once with GEM off), otherwise back to the old slot; older, unsigned, untrusted or damaged files refused; rollback, never onto a slot that failed its trial; each slot kernel restarts the machine on a panic (<code>panic=10</code>). X8d: lockdown (integrity), IPE's boot policy in each slot kernel (modules and firmware only from that slot's dm-verity root hash; it needs the kernel's audit), INIT's guards line, the Landlock and seccomp sandbox for bundles with <code>rights</code> (section 9); W^X kept at build time (section 9).</td><td>sec0 <b>13/13</b>, app0 <b>17/17</b>, app1 <b>15/15</b>, upd0 <b>27/27</b> (seven starts: refusals, trial, confirm with GEM off and on, rollback, a damaged slot falling back), base0 <b>33/33</b></td><td><span class="pill size">L</span></td></tr>
       <tr><td class="n">X9</td><td>Network, media, printing</td><td>NETWORK.INF and Wi-Fi, mediad on uevents, PRINTD, VNCSRV, the Developer component (clang and musl SDK)</td><td>net0, usb0, prt0, vnc0, dev0</td><td><span class="pill size">M</span></td></tr>
       <tr><td class="n">X10</td><td>WPE and the two browsers</td><td>WPE WebKit on the GPU through dma-buf, JIT dual-mapped, bubblewrap sandbox, GStreamer with VA; NetsurfWPE, the default browser, printing and clipboard</td><td>web0–web4</td><td><span class="pill size">L</span></td></tr>
       <tr><td class="n">X11</td><td>Applications</td><td>Numbers, Pages, Mail, Calendar, Contacts, Reminders, Notes, Preview, Movies, Activity, Screenshot, archives</td><td>app2+</td><td><span class="pill size">L</span></td></tr>

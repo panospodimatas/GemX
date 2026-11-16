@@ -785,14 +785,14 @@ msgstr "Διατήρηση στο Dock"
 msgid "Remove from Dock"
 msgstr "Αφαίρεση από το Dock"
 
-msgid "[2][A program goes in a folder of|its own: /usr/local/apps/%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Ένα πρόγραμμα μπαίνει σε δικό|του φάκελο: /usr/local/apps/%.30s.|Να εγκατασταθεί ως εφαρμογή;][Άκυρο|Εγκατάσταση]"
+msgid "[2][A program goes in a folder of|its own: /Applications/%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Ένα πρόγραμμα μπαίνει σε δικό|του φάκελο: /Applications/%.30s.|Να εγκατασταθεί ως εφαρμογή;][Άκυρο|Εγκατάσταση]"
 
-msgid "[1][/usr/local/apps/%.30s|is installed.][ OK ]"
-msgstr "[1][Το /usr/local/apps/%.30s|εγκαταστάθηκε.][ OK ]"
+msgid "[1][/Applications/%.30s|is installed.][ OK ]"
+msgstr "[1][Το /Applications/%.30s|εγκαταστάθηκε.][ OK ]"
 
-msgid "[1][%.30s could not be|installed in /usr/local/apps.][ OK ]"
-msgstr "[1][Το %.30s δεν μπόρεσε|να εγκατασταθεί στο /usr/local/apps.][ OK ]"
+msgid "[1][%.30s could not be|installed in /Applications.][ OK ]"
+msgstr "[1][Το %.30s δεν μπόρεσε|να εγκατασταθεί στο /Applications.][ OK ]"
 
 msgid "Text size"
 msgstr "Μέγεθος κειμένου"

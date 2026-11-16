@@ -1,4 +1,4 @@
-/* GemBSD -- a request to admind, the admin helper (adminreq.c, N11c).
+/* Gem-X (GemBSD's) -- a request to admind, the admin helper (adminreq.c, N11c).
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #ifndef GEMBSD_ADMINREQ_H

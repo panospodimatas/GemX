@@ -13,6 +13,7 @@
  */
 #define _GNU_SOURCE
 #include <errno.h>
+#include <limits.h>
 #include <fcntl.h>
 #include <sched.h>
 #include <signal.h>
@@ -20,6 +21,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -123,6 +125,35 @@ static int tos_cmdline(const uint8_t *cmd, struct tos_strs *argv)
 	return 0;
 }
 
+/* ---- the sandbox (X8d): a bundle whose NAME.INF has a rights line starts through /System/libexec/sandbox -- */
+
+#define TOS_SANDBOX	"/System/libexec/sandbox"
+
+/* path is a bundle's program (NAME.gbx/...) and NAME.INF asks for rights */
+static bool tos_sandboxed(const char *path)
+{
+	char dir[PATH_MAX], inf[PATH_MAX + 16], line[256];
+	const char *slash = strrchr(path, '/');
+	bool yes = false;
+
+	if (!slash || (size_t)(slash - path) >= sizeof(dir))
+		return false;
+	memcpy(dir, path, (size_t)(slash - path));
+	dir[slash - path] = 0;
+	size_t l = strlen(dir);
+	const char *base = strrchr(dir, '/');
+	base = base ? base + 1 : dir;
+	if (l < 4 || strcasecmp(dir + l - 4, ".gbx"))
+		return false;
+	snprintf(inf, sizeof(inf), "%s/%.*s.INF", dir, (int)(strlen(base) - 4), base);	/* folded: .inf too */
+	FILE *f = fopen(inf, "re");
+	while (f && !yes && fgets(line, sizeof(line), f))
+		yes = !strncasecmp(line, "rights", 6) && line[6] && strchr(" \t=", line[6]);
+	if (f)
+		fclose(f);
+	return yes;
+}
+
 /* a child's end as TOS's code: its exit code, or 128 + the signal */
 static long tos_code(int status)
 {
@@ -175,6 +206,20 @@ static long tos_pexec(int mode, long uname, long ucmd, long uenv)
 	if (error) {
 		r = error == EFAULT ? EIMBA : tos_err(error);
 		goto out;
+	}
+	/* X8d: the sandbox's program first, the bundle's program its argument */
+	if (tos_sandboxed(path)) {
+		if ((error = tos_strs_add(&argv, "", 0)) != 0) {
+			r = tos_err(error);
+			goto out;
+		}
+		free(argv.v[argv.n - 1]);
+		memmove(argv.v + 1, argv.v, (argv.n - 1) * sizeof(char *));
+		if (!(argv.v[0] = strdup(TOS_SANDBOX))) {
+			r = ENSMEM;
+			goto out;
+		}
+		snprintf(path, sizeof(path), "%s", TOS_SANDBOX);
 	}
 	if (mode == 200) {			/* replace this program */
 		execve(path, argv.v, env.v);

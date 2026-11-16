@@ -847,8 +847,8 @@ void desk_key(short key, short ks)
         }
 }
 
-/* the program of a running application whose AES name is aes: a bundle's in /usr/local/apps or /Applications, or
- * /usr/local/apps/NAME/NAME.PRG; "" none */
+/* the program of a running application whose AES name is aes: a bundle's in /Applications, or
+ * /Applications/NAME/NAME.PRG; "" none */
 static void prog_of_aes(const char *aes, char *out, size_t n)
 {
     static const char *const tops[] = { AI_APPS, "/Applications" };

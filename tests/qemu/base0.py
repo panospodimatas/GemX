@@ -33,7 +33,7 @@ class Machine:
     """a QEMU machine from a disk; gem: a display (virtio-gpu), a virtio keyboard and tablet and QEMU's monitor
     (QMP) for the GEM gates' screendumps, keys and pointer (GemBSD's tests/qemu/machine.py)"""
 
-    def __init__(self, disk, n, gem=False, wav=None):
+    def __init__(self, disk, n, gem=False, wav=None, fwd=(), vga='std'):
         self.log = os.path.join(OUT, 'serial%d.log' % n)
         if os.path.exists(self.log):
             os.remove(self.log)
@@ -43,7 +43,7 @@ class Machine:
                 '-drive', 'if=pflash,format=raw,readonly=on,file=%s' % f(os.path.join(QEMU_DIR, 'share', 'edk2-x86_64-code.fd')),
                 '-drive', 'if=pflash,format=raw,file=%s' % f(os.path.join(OUT, 'efivars.fd')),
                 '-drive', 'file=%s,format=raw,if=virtio' % f(disk),
-                '-netdev', 'user,id=n0,hostfwd=tcp:127.0.0.1:%d-:22' % PORT, '-device', 'virtio-net-pci,netdev=n0',
+                '-netdev', 'user,id=n0,hostfwd=tcp:127.0.0.1:%d-:22' % PORT + ''.join(',hostfwd=tcp:127.0.0.1:%d-:%d' % f for f in fwd), '-device', 'virtio-net-pci,netdev=n0',
                 '-device', 'virtio-rng-pci',
                 '-chardev', 'file,id=s0,path=%s' % f(self.log), '-serial', 'chardev:s0',
                 '-display', 'none', '-no-reboot']
@@ -55,7 +55,7 @@ class Machine:
             args += ['-vga', 'none', '-device', 'virtio-gpu-pci,xres=1024,yres=768', '-device', 'virtio-keyboard-pci',
                      '-device', 'virtio-mouse-pci', '-device', 'virtio-tablet-pci', '-qmp', 'tcp:127.0.0.1:%d,server=on,wait=off' % self.qmp_port]
         else:
-            args += ['-vga', 'std']
+            args += ['-vga', vga]          # upd0: 'none', a machine with no display
         if wav:                                 # X5j: HD Audio, its output written to a WAV file
             args += ['-audiodev', 'wav,id=snd0,path=%s' % f(wav), '-device', 'intel-hda',
                      '-device', 'hda-output,audiodev=snd0']

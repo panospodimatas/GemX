@@ -1,4 +1,4 @@
-/* GemBSD -- installing applications in /usr/local/apps: application bundles, NAME.gbx
+/* Gem-X (GemBSD's) -- installing applications in /Applications: application bundles, NAME.gbx
  *
  * The interface, the bundles' recognition and NAME.INF's reader (appinf.c), shared by appinst (appinst.c)
  * and the Desktop.  Bundles came from OpenTOS (its C12); GemBSD's own since (the user, 2026-11-13: the type
@@ -16,7 +16,7 @@
  * Its signature is checked (SIGN/: tools/mkgbx.py says what is in it): one signed by a trusted key
  * (/System/GEM/share/keys, the developer setting's own) is installed; an unsigned one, or one signed well by a
  * key not trusted, only when AI_UNSIGNED_OK says the user agreed; one whose files do not match its
- * signature never.  It is put together in /usr/local/apps/NAME.NEW.gbx, and only when that is whole and
+ * signature never.  It is put together in /Applications/NAME.NEW.gbx, and only when that is whole and
  * checked does it take NAME.gbx's place, so a failed install leaves the old one.
  */
 #ifndef APPINST_H
@@ -30,13 +30,13 @@
 
 enum ai_result {
     AI_OK = 0,          /* installed (or removed) */
-    AI_EXISTS,          /* /usr/local/apps/NAME.gbx is there, and replace was not asked: nothing done */
+    AI_EXISTS,          /* /Applications/NAME.gbx is there, and replace was not asked: nothing done */
     AI_E_NOSRC,         /* the source is not there */
     AI_E_KIND,          /* neither a bundle, a folder nor a program */
     AI_E_SHAPE,         /* no NAME.PRG at its top */
     AI_E_NAME,          /* a name that cannot be an application's */
     AI_E_SAME,          /* the source is the installed bundle itself */
-    AI_E_WRITE,         /* /usr/local/apps could not be written: no room, a file in use ... */
+    AI_E_WRITE,         /* /Applications could not be written: no room, a file in use ... */
     AI_E_NOTINST,       /* (removing) no such application */
     AI_E_MEM,
     AI_UNSIGNED,        /* not signed, and AI_UNSIGNED_OK not given: nothing done */
@@ -54,10 +54,10 @@ enum ai_result {
  * name (n bytes); AI_OK or why not. */
 int ai_check(const char *src, char *name, size_t n);
 
-/* src installed as /usr/local/apps/NAME.gbx, as flags allow; the bundle's folder name into name. */
+/* src installed as /Applications/NAME.gbx, as flags allow; the bundle's folder name into name. */
 int ai_install(const char *src, int flags, char *name, size_t n);
 
-/* /usr/local/apps/NAME.gbx (name with or without .gbx, any case) into the user's Trash (HOME's Trash
+/* /Applications/NAME.gbx (name with or without .gbx, any case) into the user's Trash (HOME's Trash
  * folder), as the Desktop's trash keeps things; with data, ~/.local/share/NAME after it, else that stays. */
 int ai_remove(const char *name, int data);
 

@@ -54,7 +54,7 @@ struct desk_shm {
     char question[96];
     struct desk_rect ask_box;
     int32_t installed, removed, data_removed, declined, refused, not_app;
-    int32_t closed_after;                   /* /usr/local/apps/ closed again after: 1 yes, 2 no */
+    int32_t closed_after;                   /* /Applications/ closed again after: 1 yes, 2 no */
     /* G6c2's: Options/Appearance (D73) */
     struct desk_rect options, appear_item, appear_ok, appear_light, appear_dark;
     struct desk_rect file;              /* File's title, after Desk (D83, D123) */

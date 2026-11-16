@@ -1017,7 +1017,7 @@ static int st_program(const char *path)
     return r == 2 && m[0] == 0x60 && m[1] == 0x1A;
 }
 
-/* An ST's program (D126; OpenTOS: GEM68's, C9c -- no DOS, no x86), by its file (C9c2; it was by /usr/local/apps68K, where
+/* An ST's program (D126; OpenTOS: GEM68's, C9c -- no DOS, no x86), by its file (C9c2; it was by /Applications68K, where
  * it is): the machine it is run for, "68K", and its name in capitals with it, no extension, "CALC (68K)" for the
  * menu bar's first title; 0 not one (D130) */
 static int emulated(const char *prog, char *out, size_t n)

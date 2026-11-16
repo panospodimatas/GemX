@@ -17,6 +17,7 @@
  *   5. the machine's name and the network: lo up, dhcpcd (network.inf: address = dhcp)
  *   6. the first person, when Data holds /var/db/gem/first-person (a headless install: the
  *      gates, a server): the account made by /System/libexec/account, their SSH key added
+ *      then the firewall (nftables): in, only replies, DHCP, ICMP and SSH when it is on; out, everything
  *   7. sshd when network.inf says ssh = on: keys only (/System/share/ssh/sshd_config), the host key made
  *      once on Data (/var/db/ssh)
  *   8. GEM: sessiond (/System/libexec/sessiond: the login form, the person's GEM.PRG), unless
@@ -44,6 +45,7 @@
 #include <grp.h>
 #include <linux/dm-ioctl.h>
 #include <linux/fs.h>
+#include <linux/landlock.h>
 #include <net/if.h>
 #include <poll.h>
 #include <pwd.h>
@@ -79,6 +81,8 @@
 #define NETWORK_INF	"/etc/network.inf"
 #define FIRST_PERSON	"/var/db/gem/first-person"
 #define GEM_OFF		"/var/db/gem/GEM.OFF"
+#define NFT		"/System/bin/nft"
+#define UPDATE		"/System/libexec/update"
 #define ACCOUNT		"/System/libexec/account"
 #define PATH		"/System/bin:/System/GEM/bin"
 
@@ -249,6 +253,8 @@ static void kernel_fs(void)
 	ok &= mounted("devpts", "/dev/pts", "devpts", MS_NOSUID | MS_NOEXEC, "mode=0620,ptmxmode=0666,gid=5");
 	ok &= mounted("tmpfs", "/dev/shm", "tmpfs", MS_NOSUID | MS_NODEV, "mode=1777");
 	ok &= mounted("tmpfs", "/run", "tmpfs", MS_NOSUID | MS_NODEV, "mode=0755");
+	/* the LSMs' files: lockdown's state, IPE's policies (X8d) */
+	ok &= mounted("securityfs", "/sys/kernel/security", "securityfs", MS_NOSUID | MS_NODEV | MS_NOEXEC, NULL);
 	/* the TOS layer's PIPE:name (FIFOs) and SHM:name (/dev/shm): everyone's, sticky */
 	if (mkdir("/run/pipe", 01777) == 0 || errno == EEXIST)
 		chmod("/run/pipe", 01777);
@@ -735,8 +741,8 @@ static void sshd_setup(void)
 
 /* ---- 6. the first person (a headless install) ------------------------------------------------- */
 
-/* the account tool with line as its input's first line: 0 when it did it */
-static int account_with(char *const argv[], const char *line)
+/* prog with text as its input: 0 when it ended well */
+static int run_input(const char *prog, char *const argv[], const char *text)
 {
 	int p[2], st, r = -1;
 	pid_t pid;
@@ -746,9 +752,9 @@ static int account_with(char *const argv[], const char *line)
 		return -1;
 	posix_spawn_file_actions_init(&fa);
 	posix_spawn_file_actions_adddup2(&fa, p[0], 0);
-	if (posix_spawn(&pid, ACCOUNT, &fa, NULL, argv, environ) == 0) {
+	if (posix_spawn(&pid, prog, &fa, NULL, argv, environ) == 0) {
 		close(p[0]);
-		dprintf(p[1], "%s\n", line);
+		dprintf(p[1], "%s", text);
 		close(p[1]);
 		r = waitpid(pid, &st, 0) == pid && WIFEXITED(st) && !WEXITSTATUS(st) ? 0 : -1;
 	} else {
@@ -757,6 +763,108 @@ static int account_with(char *const argv[], const char *line)
 	}
 	posix_spawn_file_actions_destroy(&fa);
 	return r;
+}
+
+/* the account tool with line as its input's first line: 0 when it did it */
+static int account_with(char *const argv[], const char *line)
+{
+	char buf[1100];
+
+	snprintf(buf, sizeof(buf), "%s\n", line);
+	return run_input(ACCOUNT, argv, buf);
+}
+
+/* ---- the firewall (X8, plan section 9) --------------------------------------------------------- */
+
+/* nftables' rules, loaded before any server starts: in, only replies to what the machine asked
+ * (stateful), DHCP's and DHCPv6's answers, ICMP, and SSH when an admin turned it on; nothing routed
+ * through; out, everything */
+static void firewall(int ssh)
+{
+	char rules[1200];
+	char *argv[] = { NFT, "-f", "-", NULL };
+
+	snprintf(rules, sizeof(rules),
+		 "flush ruleset\n"
+		 "table inet gemx {\n"
+		 "  chain input {\n"
+		 "    type filter hook input priority 0; policy drop;\n"
+		 "    iif lo accept\n"
+		 "    ct state established,related accept\n"
+		 "    ct state invalid drop\n"
+		 "    meta l4proto icmp accept\n"
+		 "    meta l4proto ipv6-icmp accept\n"
+		 "    udp dport 68 accept\n"
+		 "    udp dport 546 accept\n"
+		 "%s"
+		 "  }\n"
+		 "  chain forward {\n"
+		 "    type filter hook forward priority 0; policy drop;\n"
+		 "  }\n"
+		 "  chain output {\n"
+		 "    type filter hook output priority 0; policy accept;\n"
+		 "  }\n"
+		 "}\n", ssh ? "    tcp dport 22 accept\n" : "");
+	if (access(NFT, X_OK)) {
+		say("firewall: no nft");
+		problems++;
+		return;
+	}
+	step("firewall", run_input(NFT, argv, rules) == 0);
+	say("firewall: in, replies, DHCP, ICMP%s; out, everything", ssh ? ", SSH" : "");
+}
+
+/* ---- the kernel's guards (X8d): what the kernel enforces, said once ---------------------------- */
+
+/* a small file's first line, its newline away; "" if it is not there */
+static char *first_line(const char *path, char *buf, size_t n)
+{
+	FILE *f = fopen(path, "re");
+
+	buf[0] = 0;
+	if (f) {
+		if (!fgets(buf, (int)n, f))
+			buf[0] = 0;
+		fclose(f);
+	}
+	buf[strcspn(buf, "\n")] = 0;
+	return buf;
+}
+
+/* lockdown's mode (the one in brackets), IPE's active policy and whether it is enforced, Landlock's
+ * ABI, Yama's ptrace scope */
+static void guards(void)
+{
+	char lock[128], mode[32] = "?", ipe[96] = "none", path[512], v[64], yama[16];
+	DIR *d;
+	struct dirent *e;
+
+	first_line("/sys/kernel/security/lockdown", lock, sizeof(lock));
+	char *b = strchr(lock, '['), *c = b ? strchr(b, ']') : NULL;
+	if (b && c && c - b - 1 < (long)sizeof(mode)) {
+		memcpy(mode, b + 1, (size_t)(c - b - 1));
+		mode[c - b - 1] = 0;
+	}
+	if ((d = opendir("/sys/kernel/security/ipe/policies")) != NULL) {
+		while ((e = readdir(d)) != NULL) {
+			if (e->d_name[0] == '.')
+				continue;
+			snprintf(path, sizeof(path), "/sys/kernel/security/ipe/policies/%s/active", e->d_name);
+			if (!strcmp(first_line(path, v, sizeof(v)), "1")) {
+				char ver[32];
+				snprintf(path, sizeof(path), "/sys/kernel/security/ipe/policies/%s/version", e->d_name);
+				snprintf(ipe, sizeof(ipe), "%.40s %.20s", e->d_name, first_line(path, ver, sizeof(ver)));
+			}
+		}
+		closedir(d);
+		strncat(ipe, strcmp(first_line("/sys/kernel/security/ipe/enforce", v, sizeof(v)), "1") ? ", permissive" :
+			", enforcing", sizeof(ipe) - strlen(ipe) - 1);
+	}
+	long abi = syscall(SYS_landlock_create_ruleset, NULL, 0, LANDLOCK_CREATE_RULESET_VERSION);
+	first_line("/proc/sys/kernel/yama/ptrace_scope", yama, sizeof(yama));
+	say("guards: lockdown %s; IPE %s; Landlock ABI %ld; Yama ptrace %s", mode, ipe, abi, yama[0] ? yama : "?");
+	if (strcmp(mode, "integrity") && strcmp(mode, "confidentiality"))
+		step("lockdown", 0);
 }
 
 /* first-person: "name = ann", "admin = yes", "key = ssh-ed25519 AAAA...", "password = ..." (none: keys
@@ -1089,6 +1197,10 @@ int main(int argc, char **argv)
 	/* admind: the admins' changes to what is root's (settings, installs, accounts) */
 	servers[3].on = access(servers[3].argv[0], X_OK) == 0;
 
+	/* the firewall, before any server listens; the kernel's guards said */
+	firewall(yes(ssh));
+	guards();
+
 	/* 7. SSH when an admin turned it on */
 	servers[1].on = yes(ssh) && access(servers[1].argv[0], X_OK) == 0;
 	if (servers[1].on)
@@ -1100,6 +1212,11 @@ int main(int argc, char **argv)
 	    servers[2].on ? "by sessiond" : "off (GEM.OFF)");
 
 	ctl = control_socket();
+	/* 9. a new system on trial (X8c): the updater confirms it -- at once with GEM off, else once GEM.PRG
+	 * takes connections -- or puts the old slot first again and restarts the machine; it also makes the
+	 * firmware's boot entries for the two slots */
+	if (access(UPDATE, X_OK) == 0)
+		run(UPDATE, "boot", NULL);
 	if (problems)
 		say("ready, %d steps failed", problems);
 	else

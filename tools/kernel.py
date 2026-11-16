@@ -154,12 +154,14 @@ def make(src, args, log=None):
     return subprocess.run([exe] + cmd[1:], cwd=src, env=env).returncode
 
 
-def fragments(machine, out, cmdline):
+def fragments(machine, out, cmdline, extra=()):
     os.makedirs(out, exist_ok=True)
     cl = os.path.join(out, 'cmdline.config')
     with open(cl, 'w', newline='\n') as f:
         # a Kconfig string: backslashes and quotes escaped (dm-mod.create="..." has quotes)
         f.write('CONFIG_CMDLINE="%s"\n' % cmdline.replace('\\', '\\\\').replace('"', '\\"'))
+        for line in extra:                  # a slot's own settings (X8d: its IPE boot policy)
+            f.write(line + '\n')
     frags = [os.path.join(REPO, 'kernel', 'gemx.config'), os.path.join(REPO, 'kernel', machine + '.config'), cl]
     for f in frags:
         if not os.path.exists(f):
@@ -167,11 +169,11 @@ def fragments(machine, out, cmdline):
     return frags
 
 
-def configure(machine, cmdline):
+def configure(machine, cmdline, extra=()):
     src = unpack()
     obj = os.path.join(GEMX, 'obj', 'kernel', machine)
     out = os.path.join(GEMX, 'out', 'kernel', machine)
-    frags = fragments(machine, out, cmdline)
+    frags = fragments(machine, out, cmdline, extra)
     allc = os.path.join(out, 'allconfig')
     with open(allc, 'w', newline='\n') as f:
         for fr in frags:
@@ -294,13 +296,24 @@ def modules(machine):
         return
     objtool(src, obj)
     fw = lambda p: p.replace('\\', '/')
-    if make(src, ['-s', 'O=' + fw(obj), '-j' + str(os.cpu_count() or 4), 'modules']):
+    # vmlinux first: modpost checks the modules against vmlinux's exports (vmlinux.symvers), which a
+    # `make modules` alone leaves as the last build had them -- an option newly built in (the sound core,
+    # nf_conntrack) was then "undefined" for its modules
+    if make(src, ['-s', 'O=' + fw(obj), '-j' + str(os.cpu_count() or 4), 'vmlinux', 'modules']):
         die('the modules failed')
     modules_install(src, obj, out)
 
 
-def build(machine, cmdline):
-    src, obj, out, nm = configure(machine, cmdline)
+def build(machine, cmdline, ipe_policy=None):
+    """bzImage with cmdline built in; ipe_policy: IPE's boot policy's text, built in too (X8d: a slot's)"""
+    extra = []
+    if ipe_policy:
+        pobj = os.path.join(GEMX, 'obj', 'kernel', machine)
+        os.makedirs(pobj, exist_ok=True)
+        # beside the build's objects, named relatively: a D: in a make target would read as a rule
+        open(os.path.join(pobj, 'gemx-ipe.pol'), 'w', newline='\n').write(ipe_policy)
+        extra.append('CONFIG_IPE_BOOT_POLICY="gemx-ipe.pol"')
+    src, obj, out, nm = configure(machine, cmdline, extra)
     objtool(src, obj)
     fw = lambda p: p.replace('\\', '/')
     jobs = str(os.cpu_count() or 4)

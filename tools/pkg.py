@@ -237,6 +237,13 @@ RECIPES = {
     'libva': {'style': 'meson', 'meson': ['-Dwith_x11=no', '-Dwith_glx=no', '-Dwith_wayland=no', '-Denable_docs=false'],
               'ldflags': ['-Wl,--undefined-version'], 'deps': ['libdrm']},
     'ffmpeg': {'style': 'custom', 'deps': ['libva', 'libdrm', 'zlib-ng']},
+    # ---- X8: admin and hardening ----
+    # the firewall (cports' options, but no JSON, mini-gmp in place of GMP, no man pages or Python)
+    'libmnl': {'style': 'autoconf', 'configure': ['--disable-static']},
+    'libnftnl': {'style': 'autoconf', 'configure': ['--disable-static'], 'deps': ['libmnl']},
+    'nftables': {'style': 'autoconf', 'configure': ['--with-cli=editline', '--without-json', '--with-mini-gmp',
+                                                  '--disable-man-doc', '--disable-python', '--disable-static'],
+                 'deps': ['libnftnl', 'libedit']},
     # the system's OpenSSL 3 (D9 of GemBSD carried over); the host tools pin its source
     'openssl': {'style': 'custom', 'pin': ('host', 'openssl-3.6.5'), 'deps': ['zlib-ng']},
 }

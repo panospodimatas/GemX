@@ -1,4 +1,4 @@
-/* GemBSD -- installing applications in /usr/local/apps: what APPINST (appinst.c) and the Desktop share
+/* Gem-X (GemBSD's) -- installing applications in /Applications: what APPINST (appinst.c) and the Desktop share
  * (appinst.h says what an application is).  First written for OpenTOS (its C12); GemBSD's paths (N9b).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -7,7 +7,7 @@
  * swap's).  There are no packages (the user, 2026-11-13: .OTZ dropped): an application arrives as a bundle,
  * a folder or a program -- from a stick, or unpacked from an ordinary archive.
  *
- * GemBSD: /usr/local/apps is the Data volume's (admind installs into it); the bundle's program is made
+ * GemBSD: /Applications is the Data volume's (admind installs into it); the bundle's program is made
  * executable, as a NetBSD program must be; a NetBSD executable (ELF) is a program whatever its name; the
  * Trash is the Desktop's, ~/.local/share/Trash; an application's data is ~/.local/share/NAME.
  */
@@ -345,7 +345,7 @@ static int check_bundle(const char *tmp, const char *st, int flags)
     return AI_OK;
 }
 
-/* /usr/local/apps holds NAME st's bundle (st.gbx, the name and its type in any case): its path into out */
+/* /Applications holds NAME st's bundle (st.gbx, the name and its type in any case): its path into out */
 static int installed(const char *st, char *out, size_t n)
 {
     DIR *d = opendir(AI_APPS);
@@ -384,7 +384,7 @@ static int ai_install_do(const char *src, int flags, char *name, size_t n)
     while (fl > 1 && full[fl - 1] == '/')
         full[--fl] = 0;
     if (!strcasecmp(full, dest) || (!strncasecmp(dest, full, fl) && dest[fl] == '/'))
-        return AI_E_SAME;                           /* itself, or a folder /usr/local/apps is in */
+        return AI_E_SAME;                           /* itself, or a folder /Applications is in */
     int there = is_dir(dest);
     if (there && !(flags & AI_REPLACE))
         return AI_EXISTS;
@@ -467,7 +467,7 @@ static int ai_remove_do(const char *name, int data)
     if (!good_name(st))
         return AI_E_NAME;
     if (!installed(st, dest, sizeof(dest))) {
-        join(dest, sizeof(dest), AI_APPS, st);              /* one installed before C12: /usr/local/apps/NAME */
+        join(dest, sizeof(dest), AI_APPS, st);              /* one installed before C12: /Applications/NAME */
         if (!is_dir(dest))
             return AI_E_NOTINST;
     }
@@ -512,8 +512,8 @@ const char *ai_text(int result)
     case AI_E_SHAPE:    return "no NAME.PRG at its top: an application is a bundle NAME.gbx holding NAME.PRG";
     case AI_E_NAME:     return "not a name an application can have";
     case AI_E_SAME:     return "that is the installed application itself";
-    case AI_E_WRITE:    return "/usr/local/apps could not be written";
-    case AI_E_NOTINST:  return "no such application in /usr/local/apps";
+    case AI_E_WRITE:    return "/Applications could not be written";
+    case AI_E_NOTINST:  return "no such application in /Applications";
     case AI_E_MEM:      return "out of memory";
     case AI_UNSIGNED:   return "it is not signed (-y installs it all the same)";
     case AI_UNTRUSTED:  return "it is signed by a key that is not trusted (-y installs it all the same)";

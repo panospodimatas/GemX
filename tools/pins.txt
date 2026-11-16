@@ -101,3 +101,7 @@ pkg/mesa https://archive.mesa3d.org/mesa-26.2.5.tar.xz sha256:794b3d1729075dae7e
 # X7: video -- libva 2.24.1 and FFmpeg 8.1.3 (cports 8ffd6bc's versions and sums)
 pkg/libva https://github.com/intel/libva/archive/2.24.1.tar.gz sha256:0b4a3649ee8d683b9cce2ef094df4fb039d276c0cef7e49337c43d3b297b9f42
 pkg/ffmpeg https://ffmpeg.org/releases/ffmpeg-8.1.3.tar.xz sha256:7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3ecd3178a3
+# X8: the firewall -- libmnl 1.0.5, libnftnl 1.3.2, nftables 1.1.7 (cports 8ffd6bc's versions and sums)
+pkg/libmnl https://netfilter.org/projects/libmnl/files/libmnl-1.0.5.tar.bz2 sha256:274b9b919ef3152bfb3da3a13c950dd60d6e2bcd54230ffeca298d03b40d0525
+pkg/libnftnl https://netfilter.org/projects/libnftnl/files/libnftnl-1.3.2.tar.xz sha256:c97abc3409f8fa396b4462b2bb7f147a3a47a4ddc97cfa0b2f18890c9cfde8b0
+pkg/nftables https://netfilter.org/projects/nftables/files/nftables-1.1.7.tar.xz sha256:a6fbf060d8d4fff001517a2b94f356bb4366bfbf0ba366366f9d27cc38caa58f

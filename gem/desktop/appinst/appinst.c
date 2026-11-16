@@ -1,12 +1,12 @@
-/* GemBSD -- appinst: installs an application in /usr/local/apps, as a bundle NAME.gbx (first written for
+/* Gem-X (GemBSD's) -- appinst: installs an application in /Applications, as a bundle NAME.gbx (first written for
  * OpenTOS as APPINST.PRG; GemBSD's paths, N9b).  /bin/appinst, a command (D10: no extension).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  *   appinst [-y] [-q] SOURCE   SOURCE: a bundle NAME.gbx, a folder NAME holding NAME.PRG, or a
  *                              program NAME.PRG (or a NetBSD program) (appinst.h); into
- *                              /usr/local/apps/NAME.gbx, its signature checked.  NAME may be long,
+ *                              /Applications/NAME.gbx, its signature checked.  NAME may be long,
  *                              with spaces: "My big program.prg"
- *   appinst -r [-d] [-q] NAME  /usr/local/apps/NAME.gbx into the Trash (~/.local/share/Trash); -d its data,
+ *   appinst -r [-d] [-q] NAME  /Applications/NAME.gbx into the Trash (~/.local/share/Trash); -d its data,
  *                              ~/.local/share/NAME, too (else they stay)
  *
  * On a terminal it asks before replacing an installed one, and before
@@ -17,13 +17,14 @@
  * number (appinst.h's enum ai_result).  -s (inbound services, as OpenTOS
  * had them) is not GemBSD's.
  *
- * N11c (D22): /usr/local/apps is root's.  Run by anyone else, appinst asks
+ * N11c (D22): /Applications is root's.  Run by anyone else, appinst asks
  * for an admin's password -- -A NAME the admin (else the one running it),
  * the password from the terminal, or the input's first line -- and passes
  * the install or the removal to admind, the admin helper, which runs appinst
  * as root (the source copied as its asker first).
  */
 #include <pwd.h>
+#include <termios.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -35,10 +36,32 @@
 static void usage(void)
 {
     puts("usage: appinst [-y] [-q] SOURCE     install a bundle NAME.gbx, a folder NAME holding\n"
-         "                                    NAME.PRG, or a program, as /usr/local/apps/NAME.gbx\n"
-         "       appinst -r [-d] [-q] NAME    move /usr/local/apps/NAME.gbx into the Trash (-d: and\n"
+         "                                    NAME.PRG, or a program, as /Applications/NAME.gbx\n"
+         "       appinst -r [-d] [-q] NAME    move /Applications/NAME.gbx into the Trash (-d: and\n"
          "                                    ~/.local/share/NAME)\n"
          "       -A ADMIN                     not root: the admin whose password allows it (asked)");
+}
+
+/* a password from the terminal, not echoed (NetBSD's getpass_r, which musl has not): buf, or NULL */
+static char *read_secret(const char *prompt, char *buf, size_t n)
+{
+    struct termios t, quiet;
+    int got = tcgetattr(0, &t) == 0;
+
+    fputs(prompt, stdout);
+    fflush(stdout);
+    if (got) {
+        quiet = t;
+        quiet.c_lflag &= ~(tcflag_t)(ECHO | ECHONL);
+        tcsetattr(0, TCSAFLUSH, &quiet);
+    }
+    char *r = fgets(buf, (int)n, stdin);
+    if (got)
+        tcsetattr(0, TCSAFLUSH, &t);
+    putchar('\n');
+    if (r)
+        buf[strcspn(buf, "\r\n")] = 0;
+    return r;
 }
 
 /* a yes from the terminal */
@@ -63,7 +86,7 @@ static int by_admin(const char *admin, int rm, int yes, int quiet, const char *a
     if (isatty(0)) {
         char prompt[128];
         snprintf(prompt, sizeof(prompt), "appinst: %s's password (an admin's): ", name);
-        if (!getpass_r(prompt, pw, sizeof(pw)))
+        if (!read_secret(prompt, pw, sizeof(pw)))
             return AI_E_WRITE;
     } else {
         if (!fgets(pw, sizeof(pw), stdin))
@@ -138,7 +161,7 @@ int main(int argc, char **argv)
     if (!quiet) {
         rc = ai_check(arg, name, sizeof(name));
         if (rc == AI_OK)
-            printf("appinst: installing %s as /usr/local/apps/%s\n", arg, name);
+            printf("appinst: installing %s as /Applications/%s\n", arg, name);
     }
     int flags = yes ? AI_REPLACE | AI_UNSIGNED_OK : 0;
     for (;;) {
@@ -146,7 +169,7 @@ int main(int argc, char **argv)
         if (quiet || yes)
             break;
         if (rc == AI_EXISTS && !(flags & AI_REPLACE)) {
-            snprintf(q, sizeof(q), "/usr/local/apps/%s is installed already. Replace it?", name);
+            snprintf(q, sizeof(q), "/Applications/%s is installed already. Replace it?", name);
             if (!ask(q))
                 break;
             flags |= AI_REPLACE;
@@ -160,7 +183,7 @@ int main(int argc, char **argv)
             break;
     }
     if (rc == AI_OK)
-        printf("appinst: /usr/local/apps/%s installed\n", name);
+        printf("appinst: /Applications/%s installed\n", name);
     else if (ai_detail()[0])
         printf("appinst: %s: %s (%s)\n", arg, ai_text(rc), ai_detail());
     else

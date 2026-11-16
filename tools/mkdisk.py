@@ -18,6 +18,9 @@
 #       (tools/userland.list, assembled and checked by tools/userland.py), INIT as
 #       /System/libexec/init and the kernel's modules in /System/Modules; Data holds network.inf
 #       with ssh = on and the gate's first person (gate, an admin, out\base0\gate_key.pub).
+#   py -I tools\mkdisk.py update OUT.UPD [MACHINE]
+#       X8c's update file: the same slot as base0's, Gem-X UPDATE_VERSION, and a kernel for each
+#       slot, signed (tools\mkupdate.py, the gates' system key) -- upd0's.
 import hashlib, os, shutil, struct, subprocess, sys, uuid, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -285,18 +288,18 @@ def gate_key(out):
 # the gate person's password on the gate disks (a test value: admind's and the login form's checks, usr0)
 GATE_PASSWORD = 'gate-Admin-7'
 
+# the system's version on the disks made here (/System/GEM/share/SystemVersion, the updater's: X8c), and
+# the one upd0's update file says -- the same system, newer
+SYSTEM_VERSION = '0.8.0'
+UPDATE_VERSION = '0.8.1'
 
-def base0(machine='qemu'):
-    """X2's test disk: the listed userland in slot A (and B), INIT as process 1, the modules,
-    Data with SSH on and the gate's first person."""
-    import userland, verity
-    work = os.path.join(OUT, 'disk', 'base0')
-    out = os.path.join(OUT, 'base0')
-    if os.path.isdir(work):
-        hostw.rmtree(work)
-    os.makedirs(work)
-    # the kernel's modules: built (and signed) with any command line; the slot's own kernel is
-    # relinked below with its verity table, the modules and their signing key stay the same
+
+def slot_image(machine, work, version):
+    """The listed userland as a slot (X2), INIT as process 1, the modules, the system's version and key
+    (X8c): (the ext4 image with its hash tree after it, the verity values)."""
+    import mkupdate, userland, verity
+    # the kernel's modules: built (and signed) with any command line; each slot's own kernel is
+    # relinked with its verity table (slot_kernel), the modules and their signing key stay the same
     mods = os.path.join(OUT, 'kernel', machine, 'modules')
     kernel.modules(machine)                 # this configuration's modules, fresh
     stage = os.path.join(work, 'slot')
@@ -310,15 +313,70 @@ def base0(machine='qemu'):
     for f in os.listdir(mods):
         shutil.copyfile(os.path.join(mods, f), os.path.join(stage, 'System', 'Modules', f))
         spec.append('m /System/Modules/%s 0644 0 0' % f)
+    share = os.path.join(stage, 'System', 'GEM', 'share')
+    os.makedirs(os.path.join(share, 'keys'), exist_ok=True)
+    open(os.path.join(share, 'SystemVersion'), 'w', newline='\n').write(version + '\n')
+    open(os.path.join(share, 'keys', 'GEMX.PEM'), 'w', newline='\n').write(mkupdate.public_pem())
+    spec += ['m /System/GEM/share/SystemVersion 0444 0 0', 'm /System/GEM/share/keys/GEMX.PEM 0444 0 0']
     spec += st.spec
     specf = os.path.join(work, 'slot.spec')
     open(specf, 'w', newline='\n').write('\n'.join(spec) + '\n')
     size_mb = (tree_size(stage) * 13 // 10 // MB + 16 + 7) // 8 * 8
     slot = mke2fs(os.path.join(work, 'slot.ext4'), stage, size_mb, 'Gem-X-A',
-                  str(uuid.uuid5(uuid.NAMESPACE_URL, 'gemx:base0:slot')), exact=['/System/include'], spec=specf)
-    v = verity.make(slot, salt=hashlib.sha256(b'gemx:base0:Gem-X-A').digest())
-    print('mkdisk: slot %d MB, %d ELF files checked, %d blocks, root hash %s' % (size_mb, elves, v['data_blocks'],
-                                                                                v['root']))
+                  str(uuid.uuid5(uuid.NAMESPACE_URL, 'gemx:slot:' + version)), exact=['/System/include'], spec=specf)
+    v = verity.make(slot, salt=hashlib.sha256(b'gemx:slot:' + version.encode()).digest())
+    print('mkdisk: slot %d MB, Gem-X %s, %d ELF files checked, %d blocks, root hash %s' % (
+        size_mb, version, elves, v['data_blocks'], v['root']))
+    return slot, v
+
+
+def slot_kernel(machine, v, k, out):
+    """Slot k's kernel (0 Gem-X-A, 1 Gem-X-B): the slot's verity table in its built-in command line
+    (CMDLINE_OVERRIDE: the firmware's options are not read); copied to out.  panic=10: a slot that cannot
+    start (its root unreadable, INIT gone) restarts the machine by itself, and the firmware -- BootNext
+    spent -- starts the other slot (X8c's trial)."""
+    import verity
+    name = 'Gem-X-' + 'AB'[k]
+    cmdline = ('dm-mod.create="%s" dm-mod.waitfor=PARTLABEL=%s root=/dev/dm-0 rootfstype=ext4 ro rootwait panic=10 '
+               'console=ttyS0,115200 init=/System/libexec/init' % (verity.table('gemx-' + 'ab'[k], 'PARTLABEL=' + name, v),
+                                                                   name))
+    # IPE's boot policy (X8d): modules and the kernel's file reads (firmware) only from this slot's
+    # dm-verity root hash -- so not from Data, /tmp or a stick; programs are not limited (installed
+    # applications are on Data), their sandbox is Landlock's
+    policy = ('policy_name=Gem-X policy_version=0.8.0\n'
+              'DEFAULT action=ALLOW\n'
+              'DEFAULT op=KMODULE action=DENY\n'
+              'op=KMODULE dmverity_roothash=sha256:%s action=ALLOW\n'
+              'DEFAULT op=FIRMWARE action=DENY\n'
+              'op=FIRMWARE dmverity_roothash=sha256:%s action=ALLOW\n' % (v['root'], v['root']))
+    kernel.build(machine, cmdline, ipe_policy=policy)
+    shutil.copyfile(os.path.join(OUT, 'kernel', machine, 'bzImage'), out)
+    return out
+
+
+def update(path, machine='qemu'):
+    """X8c's update file at path: base0's slot as Gem-X UPDATE_VERSION, its two kernels, signed."""
+    import mkupdate
+    work = os.path.join(OUT, 'disk', 'update')
+    if os.path.isdir(work):
+        hostw.rmtree(work)
+    os.makedirs(work)
+    slot, v = slot_image(machine, work, UPDATE_VERSION)
+    ka = slot_kernel(machine, v, 0, os.path.join(work, 'A.EFI'))
+    kb = slot_kernel(machine, v, 1, os.path.join(work, 'B.EFI'))
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    return mkupdate.make(slot, ka, kb, path, UPDATE_VERSION)
+
+
+def base0(machine='qemu'):
+    """X2's test disk: the listed userland in slot A (and B), INIT as process 1, the modules,
+    Data with SSH on and the gate's first person."""
+    work = os.path.join(OUT, 'disk', 'base0')
+    out = os.path.join(OUT, 'base0')
+    if os.path.isdir(work):
+        hostw.rmtree(work)
+    os.makedirs(work)
+    slot, v = slot_image(machine, work, SYSTEM_VERSION)
     # Data: disk0's folders, network.inf (an admin's change: SSH on), the first person
     dstage = os.path.join(work, 'data')
     for d in ('home', 'Applications', 'Settings', '.overlay/Applications', '.overlay/Settings', 'db/gem', 'log',
@@ -341,14 +399,14 @@ def base0(machine='qemu'):
     swap = os.path.join(work, 'swap.img')
     with open(swap, 'wb') as f:
         f.truncate(64 * MB)
-    cmdline = ('dm-mod.create="%s" dm-mod.waitfor=PARTLABEL=Gem-X-A root=/dev/dm-0 rootfstype=ext4 ro rootwait '
-               'console=ttyS0,115200 init=/System/libexec/init' % verity.table('gemx-a', 'PARTLABEL=Gem-X-A', v))
-    kernel.build(machine, cmdline)
-    bz = os.path.join(OUT, 'kernel', machine, 'bzImage')
+    # each slot's kernel with its own verity table (the same image in both; X8c); A's the fallback path's
+    ka = slot_kernel(machine, v, 0, os.path.join(work, 'A.EFI'))
+    kb = slot_kernel(machine, v, 1, os.path.join(work, 'B.EFI'))
     esp = os.path.join(work, 'esp.img')
-    fat.make(esp, 64, 'EFI', {'EFI/BOOT/BOOTX64.EFI': bz, 'EFI/GEMX/A.EFI': bz, 'EFI/GEMX/B.EFI': bz})
+    fat.make(esp, 64, 'EFI', {'EFI/BOOT/BOOTX64.EFI': ka, 'EFI/GEMX/A.EFI': ka, 'EFI/GEMX/B.EFI': kb})
     os.makedirs(out, exist_ok=True)
-    part = os.path.getsize(slot) // MB + 8
+    # the slots' room: the image and a quarter more (an update may grow), whole MB
+    part = os.path.getsize(slot) * 5 // 4 // MB + 8
     write_gpt(os.path.join(out, 'disk.img'),
               [(ESP_TYPE, 'EFI', esp, 64 * MB), (LINUX_FS_TYPE, 'Gem-X-A', slot, part * MB),
                (LINUX_FS_TYPE, 'Gem-X-B', slot, part * MB), (SWAP_TYPE, 'Gem-X-Swap', swap, 64 * MB),
@@ -356,9 +414,9 @@ def base0(machine='qemu'):
 
 
 def main(argv):
-    if not argv or argv[0] not in ('boot0', 'disk0', 'base0'):
-        die('usage: mkdisk.py boot0|disk0|base0 [MACHINE]')
-    {'boot0': boot0, 'disk0': disk0, 'base0': base0}[argv[0]](*argv[1:])
+    if not argv or argv[0] not in ('boot0', 'disk0', 'base0', 'update') or (argv[0] == 'update' and len(argv) < 2):
+        die('usage: mkdisk.py boot0|disk0|base0 [MACHINE] | update OUT.UPD [MACHINE]')
+    {'boot0': boot0, 'disk0': disk0, 'base0': base0, 'update': update}[argv[0]](*argv[1:])
 
 
 if __name__ == '__main__':

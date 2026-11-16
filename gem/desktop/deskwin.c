@@ -111,7 +111,7 @@ void fw_load(struct fwin *w, const char *path)
         dir[l - 1] = 0;                             /* opendir's: no trailing \ but a root's */
     /* Gem-X (D26): the system's disk shows the four root names alone, Linux's folders hidden; Applications is
      * one folder (an overlay: the system's bundles and those installed), AI_APPS itself -- a second folder
-     * only were AI_APPS elsewhere (GemBSD's /usr/local/apps) */
+     * only were AI_APPS elsewhere (GemBSD's /Applications) */
     int top = !strcmp(dir, "/"), apps = strcmp(AI_APPS, "/Applications") && !strcmp(dir, "/Applications");
     for (int pass = 0; pass < (apps ? 2 : 1); pass++) {
         const char *from = pass ? AI_APPS : dir;
@@ -481,7 +481,7 @@ static int app_for(const char *ext, char *prog, size_t n)
     return 0;
 }
 
-/* bundle it is in Applications (/Applications, /usr/local/apps), or GEM's own (/System/GEM/libexec) */
+/* bundle it is in Applications (/Applications), or GEM's own (/System/GEM/libexec) */
 static int bundle_installed(const struct item *it)
 {
     char dir[PBUF];
@@ -915,7 +915,7 @@ int drag(struct fwin *w, short mx, short my, short ks)
         return 1;
     int how = into_trash ? PUT_MOVE : (ks & 4) ? PUT_COPY : PUT_AS_DRIVES;     /* Control: a copy, always */
     int n = w ? w->n : nd, done = 0, copies = 0, moving = 0;
-    int apps = !into_trash && is_apps_dir(dir);     /* onto /usr/local/apps: installed, not copied (2026-10-24) */
+    int apps = !into_trash && is_apps_dir(dir);     /* onto /Applications: installed, not copied (2026-10-24) */
     for (int k = 0; k < n; k++) {                   /* the Desktop's confirmations, as the preferences say (C9b5d) */
         struct item *it = w ? &w->it[k] : &dicons[k];
         if (!it->sel || it->kind == ICON_TRASH || it->kind == ICON_TRASHFUL || !it->path[0] ||

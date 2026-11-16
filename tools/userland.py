@@ -160,10 +160,14 @@ def gemx_programs():
     cc = env['CC'].split()
     exe = shutil.which(cc[0], path=env['PATH'])
     built = {}
-    for name in ('init', 'account', 'sessiond', 'admind'):
+    # the updater (X8c) with the system's signatures (sysseal.c) on OpenSSL and zlib
+    extra = {'update': (['sysseal.c'], ['-lcrypto', '-lz'])}
+    for name in ('init', 'account', 'sessiond', 'admind', 'update', 'sandbox'):
         o = os.path.join(out, name)
+        more, libs = extra.get(name, ([], []))
         cmd = ([exe] + cc[1:] + env['CFLAGS'].split() + ['-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter',
-               '-fPIE', '-pie'] + env['LDFLAGS'].split() + [os.path.join(REPO, 'init', name + '.c'), '-o', o])
+               '-fPIE', '-pie'] + env['LDFLAGS'].split() + [os.path.join(REPO, 'init', s) for s in [name + '.c'] + more] +
+               libs + ['-o', o])
         import subprocess
         if subprocess.run(cmd, env=env).returncode:
             die('building init/%s.c failed' % name)
@@ -210,6 +214,7 @@ def add_gemx_gem(st):
     desk = gemx.desktop()
     put_tree(os.path.join(desk, 'Desktop.gbx'), 'System/GEM/libexec/Desktop.gbx')
     put_tree(os.path.join(desk, 'locale'), 'System/share/locale')
+    st.put_file(os.path.join(desk, 'appinst'), 'System/bin/appinst', 'gemx-gem')
     apps = gemx.apps()
     for b in sorted(os.listdir(apps)):
         put_tree(os.path.join(apps, b), 'System/GEM/Applications/' + b)
@@ -305,6 +310,8 @@ def add_gemx_init(st):
     st.put_file(built['account'], 'System/libexec/account', 'gemx-init')
     st.put_file(built['sessiond'], 'System/libexec/sessiond', 'gemx-init')
     st.put_file(built['admind'], 'System/libexec/admind', 'gemx-init')
+    st.put_file(built['update'], 'System/libexec/update', 'gemx-init')
+    st.put_file(built['sandbox'], 'System/libexec/sandbox', 'gemx-init')
     st.put_link('System/bin/poweroff', '../libexec/init', 'gemx-init')
     st.put_link('System/bin/reboot', '../libexec/init', 'gemx-init')
     for sub, to in (('settings', 'System/Settings/'), ('share', 'System/share/')):
@@ -325,10 +332,16 @@ def elf_info(path):
     e_type = struct.unpack_from('<H', data, 16)[0]
     phoff = struct.unpack_from('<Q', data, 32)[0]
     phentsize, phnum = struct.unpack_from('<HH', data, 54)
-    info = {'type': e_type, 'interp': None, 'needed': [], 'soname': None, 'rpath': False}
+    info = {'type': e_type, 'interp': None, 'needed': [], 'soname': None, 'rpath': False, 'wx': False,
+            'execstack': False}
     loads, dyn = [], None
     for i in range(phnum):
-        p_type, _, p_offset, p_vaddr, _, p_filesz, _, _ = struct.unpack_from('<IIQQQQQQ', data, phoff + i * phentsize)
+        p_type, p_flags, p_offset, p_vaddr, _, p_filesz, _, _ = struct.unpack_from('<IIQQQQQQ', data,
+                                                                                 phoff + i * phentsize)
+        if p_type == 1 and (p_flags & 3) == 3:         # X8d's W^X: a segment both writable and executable
+            info['wx'] = True
+        if p_type == 0x6474e551 and p_flags & 1:        # PT_GNU_STACK asking for an executable stack
+            info['execstack'] = True
         if p_type == 3:
             info['interp'] = data[p_offset:p_offset + p_filesz].rstrip(b'\0').decode()
         elif p_type == 1:
@@ -456,6 +469,12 @@ def check(st, wanted):
             problems.append('/%s: not position-independent (ELF type %d)' % (rel, info['type']))
         if info['rpath']:
             problems.append('/%s: has an RPATH/RUNPATH' % rel)
+        # W^X (X8d, measured 2026-11-16: none of the slot's 445 programs and libraries needed either):
+        # held at the build, since mainline has no PaX MPROTECT; JITs map their code twice (X10)
+        if info['wx']:
+            problems.append('/%s: a segment both writable and executable' % rel)
+        if info['execstack']:
+            problems.append('/%s: asks for an executable stack' % rel)
         for n in info['needed']:
             if n not in libs:
                 problems.append('/%s needs %s, not in the slot' % (rel, n))

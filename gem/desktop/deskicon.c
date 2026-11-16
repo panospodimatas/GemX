@@ -113,7 +113,7 @@ void dock_layout(void)
     for (int j = 0; j < nrun && ndock < most; j++) {
         if (run[j].prog[0])
             dock_entry(ndock, run[j].prog, 0);
-        else {                                      /* a program not in /usr/local/apps: its AES name */
+        else {                                      /* a program not in /Applications: its AES name */
             int n = 8;
             while (n > 0 && run[j].aes[n - 1] == ' ')
                 n--;
