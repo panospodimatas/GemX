@@ -345,7 +345,9 @@ RECIPES = {
         '--enable-oauth2', '--enable-svg', '--disable-compface', '--disable-libsm', '--disable-startup-notification',
         '--disable-dbus', '--disable-ldap', '--disable-jpilot', '--disable-networkmanager', '--disable-manual',
         '--disable-valgrind', '--disable-tests', '--disable-alternate-addressbook', '--disable-crash-dialog',
-        '--enable-litehtml_viewer-plugin', 'ac_cv_path_GPGME_CONFIG=no', 'ac_cv_path_GNOME_CONFIG=no'] +
+        '--enable-litehtml_viewer-plugin', 'ac_cv_path_GPGME_CONFIG=no', 'ac_cv_path_GNOME_CONFIG=no',
+        # (REAL_CXX: AC_PATH_PROG of $CXX, which carries its options here -- the compiler is there)
+        'ac_cv_path_REAL_CXX=clang++'] +
         ['--disable-%s-plugin' % p for p in (
             'acpi_notifier address_keeper archive att_remover attachwarner bogofilter bsfilter clamd dillo fancy '
             'fetchinfo keyword_warner libravatar mailmbox managesieve newmail notification pdf_viewer perl python '

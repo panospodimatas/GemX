@@ -1,0 +1,18 @@
+Gem-X (GemBSD N17c): with no LANG, or LANG C or POSIX, the spelling dictionary is en_US, not "en": Gem-X's dictionaries are
+LibreOffice's, named by language and country (en_US, en_GB ...), and Enchant has no "en" (the compose window
+said "Couldn't initialize en dictionary").
+
+--- a/src/prefs_spelling.c
++++ b/src/prefs_spelling.c
+@@ -321,9 +321,9 @@
+ 	
+ 	language = g_getenv("LANG");
+ 	if (language == NULL)
+-		language = "en";
++		language = "en_US";
+ 	else if (!strcmp(language, "POSIX") || !strcmp(language, "C"))
+-		language = "en";
++		language = "en_US";
+ 	
+ 	if (!prefs_common.dictionary)
+ 		prefs_common.dictionary = g_strdup_printf("%s",

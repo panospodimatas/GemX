@@ -1,0 +1,12 @@
+Gem-X (GemBSD N17c): an HTML message is shown by the HTML viewer plugin (the litehtml viewer, D23) from the start, not as
+Claws' own text rendering of it; Preferences > Message View > Text Options still turns it off.
+
+--- a/src/prefs_common.c
++++ b/src/prefs_common.c
+@@ -776,5 +776,5 @@
+ 	{"render_html", "TRUE", &prefs_common.render_html, P_BOOL,
+ 	 NULL, NULL, NULL},
+-	{"invoke_plugin_on_html", "FALSE", &prefs_common.invoke_plugin_on_html, P_BOOL,
++	{"invoke_plugin_on_html", "TRUE", &prefs_common.invoke_plugin_on_html, P_BOOL,
+ 	 NULL, NULL, NULL},
+ 	{"promote_html_part", "FALSE", &prefs_common.promote_html_part, P_BOOL,
