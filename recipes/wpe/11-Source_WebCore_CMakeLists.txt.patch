@@ -1,0 +1,22 @@
+Gem-X (X10c): ModernMediaControls.js joined by a CMake script from a list file: on a Windows build host the
+cat's command line (every script's path) is longer than cmd.exe takes.
+
+--- a/Source/WebCore/CMakeLists.txt
++++ b/Source/WebCore/CMakeLists.txt
+@@ -2758,10 +2758,15 @@ set(MODERN_MEDIA_CONTROLS_SCRIPTS
+     "${WEBCORE_DIR}/Modules/modern-media-controls/media/media-controller.js"
+ )
+ 
++# Gem-X: the scripts' list in a file, joined by a CMake script -- on a Windows build host the cat's command line
++# is longer than cmd.exe takes (8191 characters)
++file(WRITE ${WebCore_DERIVED_SOURCES_DIR}/ModernMediaControls.list "${MODERN_MEDIA_CONTROLS_SCRIPTS}")
++file(WRITE ${WebCore_DERIVED_SOURCES_DIR}/cat-list.cmake
++    "file(READ \${LIST} files)\nfile(WRITE \${OUT} \"\")\nforeach(f IN LISTS files)\n    file(READ \${f} c)\n    file(APPEND \${OUT} \"\${c}\")\nendforeach()\n")
+ add_custom_command(
+     OUTPUT ${WebCore_DERIVED_SOURCES_DIR}/ModernMediaControls.js
+     DEPENDS ${MODERN_MEDIA_CONTROLS_SCRIPTS}
+-    COMMAND ${CMAKE_COMMAND} -E cat ${MODERN_MEDIA_CONTROLS_SCRIPTS} > ${WebCore_DERIVED_SOURCES_DIR}/ModernMediaControls.js
++    COMMAND ${CMAKE_COMMAND} -DLIST=${WebCore_DERIVED_SOURCES_DIR}/ModernMediaControls.list -DOUT=${WebCore_DERIVED_SOURCES_DIR}/ModernMediaControls.js -P ${WebCore_DERIVED_SOURCES_DIR}/cat-list.cmake
+     VERBATIM)
+ 
+ # Generate process sync data files

@@ -1,0 +1,20 @@
+GemBSD (N12b): Skia's SkStrikeRef.cpp and SkPathDump.cpp, missing from WebKit's list though SkFont.cpp and SkPathOpsDebug.cpp call into them (a link without --gc-sections finds them undefined).
+
+--- a/Source/ThirdParty/skia/CMakeLists.txt
++++ b/Source/ThirdParty/skia/CMakeLists.txt
+@@ -183,6 +183,7 @@
+     src/core/SkPathPriv.cpp
+     src/core/SkPathRaw.cpp
+     src/core/SkPathRawShapes.cpp
++    src/core/SkPathDump.cpp
+     src/core/SkPathUtils.cpp
+     src/core/SkPath_serial.cpp
+     src/core/SkPicture.cpp
+@@ -238,6 +239,7 @@
+     src/core/SkStream.cpp
+     src/core/SkStrike.cpp
+     src/core/SkStrikeCache.cpp
++    src/core/SkStrikeRef.cpp
+     src/core/SkStrikeSpec.cpp
+     src/core/SkString.cpp
+     src/core/SkStringUtils.cpp

@@ -1,0 +1,119 @@
+GemBSD (N12b6): printing in WPE, which has no WebKitPrintOperation -- webkit_web_view_get_print_page_count and webkit_web_view_get_print_page: the document laid out for print (CSS's print media, page breaks, WebCore's PrintContext) on pages of a size in CSS pixels, one page drawn at a time at a scale (the printer's resolution), through the snapshot message with SnapshotOption::Printing; NetsurfWPE prints with them through GTK's print operation (GEM's print dialog and printers).
+
+--- a/Source/WebKit/UIProcess/API/glib/WebKitWebView.cpp
++++ b/Source/WebKit/UIProcess/API/glib/WebKitWebView.cpp
+@@ -5402,6 +5402,114 @@
+ }
+ #endif // PLATFORM(GTK) || ENABLE(2022_GLIB_API)
+ 
++#if PLATFORM(WPE)
++/* GemBSD: printing (WPE has no WebKitPrintOperation).  The web process lays the document out for print (CSS's
++ * print media, page breaks) on pages of width x height CSS pixels, as WebCore's PrintContext does for a print
++ * operation, and draws one of them (WebPage::takeSnapshot, SnapshotOption::Printing) */
++static void printSnapshot(WebKitWebView* webView, IntRect rect, IntSize bitmapSize, GTask* task, Function<void(GTask*, ShareableBitmap&)>&& done)
++{
++    getPage(webView).takeSnapshotLegacy(rect, bitmapSize, { SnapshotOption::Printing }, [task = GRefPtr<GTask>(task), done = WTF::move(done)](std::optional<ShareableBitmap::Handle>&& handle) {
++        if (handle) {
++            if (auto bitmap = ShareableBitmap::create(WTF::move(*handle), SharedMemory::Protection::ReadOnly)) {
++                done(task.get(), *bitmap);
++                return;
++            }
++        }
++        g_task_return_new_error(task.get(), WEBKIT_SNAPSHOT_ERROR, WEBKIT_SNAPSHOT_ERROR_FAILED_TO_CREATE, _("There was an error creating the snapshot"));
++    });
++}
++
++/**
++ * webkit_web_view_get_print_page_count:
++ * @web_view: a #WebKitWebView
++ * @width: a page's printable width, in CSS pixels
++ * @height: a page's printable height, in CSS pixels
++ * @cancellable: (nullable): a #GCancellable or %NULL to ignore
++ * @callback: (scope async): a #GAsyncReadyCallback to call when the request is satisfied
++ * @user_data: the data to pass to callback function
++ *
++ * Asks how many pages @web_view's document takes when printed on pages of @width x @height
++ * (GemBSD's: WPE has no print operation).  Finish with webkit_web_view_get_print_page_count_finish().
++ */
++void webkit_web_view_get_print_page_count(WebKitWebView* webView, int width, int height, GCancellable* cancellable, GAsyncReadyCallback callback, gpointer userData)
++{
++    g_return_if_fail(WEBKIT_IS_WEB_VIEW(webView));
++    g_return_if_fail(width > 0 && height > 0);
++
++    GRefPtr<GTask> task = adoptGRef(g_task_new(webView, cancellable, callback, userData));
++    printSnapshot(webView, IntRect(-1, 0, width, height), IntSize(1, 1), task.get(), [](GTask* task, ShareableBitmap& bitmap) {
++        g_task_return_int(task, bitmap.size().width() - 1);
++    });
++}
++
++/**
++ * webkit_web_view_get_print_page_count_finish:
++ * @web_view: a #WebKitWebView
++ * @result: a #GAsyncResult
++ * @error: return location for error or %NULL to ignore
++ *
++ * Returns: the number of pages, or -1 with @error set
++ */
++int webkit_web_view_get_print_page_count_finish(WebKitWebView* webView, GAsyncResult* result, GError** error)
++{
++    g_return_val_if_fail(WEBKIT_IS_WEB_VIEW(webView), -1);
++    g_return_val_if_fail(g_task_is_valid(result, webView), -1);
++
++    return g_task_propagate_int(G_TASK(result), error);
++}
++
++/**
++ * webkit_web_view_get_print_page:
++ * @web_view: a #WebKitWebView
++ * @page: the page, from 0
++ * @width: a page's printable width, in CSS pixels
++ * @height: a page's printable height, in CSS pixels
++ * @scale: the image's pixels for a CSS pixel (the printer's dots per inch over 96)
++ * @cancellable: (nullable): a #GCancellable or %NULL to ignore
++ * @callback: (scope async): a #GAsyncReadyCallback to call when the request is satisfied
++ * @user_data: the data to pass to callback function
++ *
++ * Draws @page of @web_view's document as printed on pages of @width x @height, white under it
++ * (GemBSD's).  Finish with webkit_web_view_get_print_page_finish().
++ */
++void webkit_web_view_get_print_page(WebKitWebView* webView, int page, int width, int height, double scale, GCancellable* cancellable, GAsyncReadyCallback callback, gpointer userData)
++{
++    g_return_if_fail(WEBKIT_IS_WEB_VIEW(webView));
++    g_return_if_fail(page >= 0 && width > 0 && height > 0 && scale > 0);
++
++    GRefPtr<GTask> task = adoptGRef(g_task_new(webView, cancellable, callback, userData));
++    IntSize bitmapSize(std::max(1, static_cast<int>(std::ceil(width * scale))), std::max(1, static_cast<int>(std::ceil(height * scale))));
++    printSnapshot(webView, IntRect(0, page, width, height), bitmapSize, task.get(), [](GTask* task, ShareableBitmap& bitmap) {
++        RELEASE_ASSERT(bitmap.bytesPerRow() <= std::numeric_limits<guint>::max());
++        bitmap.ref();
++        auto imageBytes = adoptGRef(g_bytes_new_with_free_func(bitmap.span().data(), bitmap.span().size(), [](void* data) {
++            static_cast<ShareableBitmap*>(data)->deref();
++        }, &bitmap));
++        GRefPtr<WebKitImage> image = adoptGRef(webkitImageNew(bitmap.size().width(), bitmap.size().height(), bitmap.bytesPerRow(), WTF::move(imageBytes)));
++        if (image)
++            g_task_return_pointer(task, image.leakRef(), g_object_unref);
++        else
++            g_task_return_new_error(task, WEBKIT_SNAPSHOT_ERROR, WEBKIT_SNAPSHOT_ERROR_FAILED_TO_CREATE, _("There was an error creating the snapshot"));
++    });
++}
++
++/**
++ * webkit_web_view_get_print_page_finish:
++ * @web_view: a #WebKitWebView
++ * @result: a #GAsyncResult
++ * @error: return location for error or %NULL to ignore
++ *
++ * Returns: (transfer full): the page, BGRA8888 as a snapshot's, or %NULL with @error set
++ */
++WebKitImage* webkit_web_view_get_print_page_finish(WebKitWebView* webView, GAsyncResult* result, GError** error)
++{
++    g_return_val_if_fail(WEBKIT_IS_WEB_VIEW(webView), nullptr);
++    g_return_val_if_fail(g_task_is_valid(result, webView), nullptr);
++
++    return static_cast<WebKitImage*>(g_task_propagate_pointer(G_TASK(result), error));
++}
++#endif // PLATFORM(WPE)
++
+ void webkitWebViewWebProcessTerminated(WebKitWebView* webView, WebKitWebProcessTerminationReason reason)
+ {
+ #if PLATFORM(GTK) && !USE(GTK4)

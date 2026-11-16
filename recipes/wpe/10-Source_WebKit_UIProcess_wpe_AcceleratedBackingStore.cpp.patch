@@ -1,0 +1,15 @@
+GemBSD (N12b): without libdrm (USE_LIBDRM off for now, the CPU path) drm_fourcc.h is not included, but a DMA-BUF buffer's format is still compared with DRM_FORMAT_XRGB8888: its fourcc defined here.
+
+--- a/Source/WebKit/UIProcess/wpe/AcceleratedBackingStore.cpp
++++ b/Source/WebKit/UIProcess/wpe/AcceleratedBackingStore.cpp
+@@ -42,6 +42,10 @@
+ #elif USE(LIBDRM)
+ #include <drm_fourcc.h>
+ #endif
++#ifndef DRM_FORMAT_XRGB8888
++// GemBSD: built without libdrm (USE_LIBDRM off, the CPU path), so no drm_fourcc.h: its 'XR24' fourcc here
++#define DRM_FORMAT_XRGB8888 ((uint32_t)'X' | ((uint32_t)'R' << 8) | ((uint32_t)'2' << 16) | ((uint32_t)'4' << 24))
++#endif
+ 
+ WTF_IGNORE_WARNINGS_IN_THIRD_PARTY_CODE_BEGIN
+ #include <skia/core/SkColorSpace.h>

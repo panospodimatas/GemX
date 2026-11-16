@@ -179,7 +179,7 @@ RECIPES = {
                                            '-Dradeon=disabled', '-Damdgpu=disabled', '-Dnouveau=disabled',
                                            '-Dvmwgfx=disabled', '-Dman-pages=disabled', '-Dcairo-tests=disabled']},
     # ---- X6: GTK 3 and what it needs (no X11, Wayland, GL, introspection or D-Bus) ----
-    'libepoxy': {'style': 'meson', 'meson': ['-Ddocs=false', '-Dglx=no', '-Degl=no', '-Dx11=false', '-Dtests=false']},
+    'libepoxy': {'style': 'meson', 'meson': ['-Ddocs=false', '-Dglx=no', '-Degl=yes', '-Dx11=false', '-Dtests=false']},   # (EGL: WPE's platform, X10c)
     # the loaders built in (no loaders.cache to make on the machine): PNG and GIF; JPEG and TIFF later
     'gdk-pixbuf': {'style': 'meson', 'meson': [
         '-Dpng=enabled', '-Dgif=enabled', '-Djpeg=disabled', '-Dtiff=disabled', '-Dglycin=disabled',
@@ -280,6 +280,14 @@ RECIPES = {
                   'deps': ['libgpg-error']},
     'sqlite': {'style': 'custom'},
     'icu': {'style': 'custom'},
+    # WPE's keyboard: its keymaps compiled from XKB's rules (WPE platform API); no X11, Wayland, tools or registry
+    'libxkbcommon': {'style': 'meson', 'meson': ['-Denable-x11=false', '-Denable-wayland=false', '-Denable-docs=false',
+                                                 '-Denable-tools=false', '-Denable-xkbregistry=false',
+                                                 '-Denable-bash-completion=false']},
+    'wpe': {'style': 'custom', 'pin': ('wpe', 'wpewebkit-2.54.2'),
+            'deps': ['icu', 'harfbuzz', 'libsoup', 'libxml2', 'libxslt', 'sqlite', 'libjpeg-turbo', 'libwebp', 'lcms2',
+                     'woff2', 'libgcrypt', 'libtasn1', 'gstreamer', 'gst-plugins-base', 'gst-plugins-good',
+                     'gst-plugins-bad', 'gst-libav', 'libepoxy', 'mesa', 'libxkbcommon']},
     'libpsl': {'style': 'meson', 'meson': ['-Druntime=no', '-Dbuiltin=true', '-Dtests=false', '-Ddocs=false']},
     'glib-networking': {'style': 'meson', 'meson': ['-Dgnutls=disabled', '-Dopenssl=enabled', '-Dlibproxy=disabled',
                                                     '-Dgnome_proxy=disabled', '-Dinstalled_tests=false'],
@@ -417,7 +425,10 @@ def glib_binaries():
     # generators) -- in the cross file too: a find_program without native: looks there
     venv = MESON[0].replace('\\', '/')
     pys = ''.join("%s = '%s'\n" % (n, venv) for n in ['python', 'python3'] + ['python3.%d' % v for v in range(10, 17)])
-    return ''.join("%s = ['%s', '-I', '%s']\n" % (k, py, v.replace('\\', '/')) for k, v in sorted(tools.items())) + pys
+    # bison: winflexbison's (the host's bison.exe breaks on some grammars: libnl's, X10a)
+    bison = "bison = '%s'\n" % os.path.join(hostw.BIN, 'win_bison.exe').replace('\\', '/')
+    return ''.join("%s = ['%s', '-I', '%s']\n" % (k, py, v.replace('\\', '/')) for k, v in sorted(tools.items())) + \
+        pys + bison
 
 
 HOOKS = {'ncurses_post': ncurses_post, 'libedit_post': libedit_post, 'glib_tools': glib_tools}
@@ -571,6 +582,100 @@ def build_icu(src, obj, dest, env, runner):
     runner([make, 'install', 'DESTDIR=' + fw(dest)], obj, env)
 
 
+# ---- X10c: WPE WebKit 2.54.2 (GemBSD N12b's options; recipes/wpe: its patches kept for the Windows host,
+#      the JIT build's includes, Skia's sources, printing) ----
+WPE_OPTS = '''-DPORT=WPE -DENABLE_WPE_PLATFORM=ON -DENABLE_WPE_PLATFORM_DRM=OFF -DENABLE_WPE_PLATFORM_HEADLESS=ON
+-DENABLE_WPE_PLATFORM_WAYLAND=OFF -DENABLE_WPE_LEGACY_API=OFF -DENABLE_WPE_QT_API=OFF -DUSE_ATK=OFF -DUSE_FLITE=OFF
+-DUSE_LIBBACKTRACE=OFF -DUSE_LIBHYPHEN=OFF -DENABLE_DOCUMENTATION=OFF -DENABLE_INTROSPECTION=OFF
+-DENABLE_JOURNALD_LOG=OFF -DUSE_SYSPROF_CAPTURE=OFF -DENABLE_BUBBLEWRAP_SANDBOX=OFF -DENABLE_VIDEO=ON
+-DENABLE_WEB_AUDIO=ON -DENABLE_MEDIA_STREAM=OFF -DENABLE_WEB_RTC=OFF -DENABLE_JIT=ON -DENABLE_FTL_JIT=ON
+-DENABLE_DFG_JIT=ON -DENABLE_WEBASSEMBLY=ON -DENABLE_WEBASSEMBLY_BBQJIT=ON -DENABLE_WEBASSEMBLY_OMGJIT=ON
+-DENABLE_C_LOOP=OFF -DUSE_AVIF=OFF -DUSE_JPEGXL=OFF -DUSE_LCMS=ON -DUSE_WOFF2=ON -DENABLE_SPEECH_SYNTHESIS=OFF
+-DENABLE_GAMEPAD=OFF -DUSE_GBM=OFF -DUSE_LIBDRM=OFF -DENABLE_WEBDRIVER=OFF -DENABLE_MINIBROWSER=OFF
+-DENABLE_API_TESTS=OFF -DENABLE_WEBXR=OFF -DUSE_SPIEL=OFF -DENABLE_XSLT=ON -DUSE_SYSTEM_UNIFDEF=ON
+-DENABLE_SPELLCHECK=OFF -DUSE_SYSTEM_SYSPROF_CAPTURE=OFF -DUSE_GSTREAMER=ON -DUSE_GSTREAMER_GL=OFF
+-DUSE_GSTREAMER_WEBRTC=OFF -DENABLE_MEDIA_SOURCE=ON -DENABLE_MEDIA_RECORDER=OFF -DENABLE_ENCRYPTED_MEDIA=OFF
+-DCMAKE_POSITION_INDEPENDENT_CODE=ON -DUSE_SYSTEM_MALLOC=ON -DENABLE_WEBGL=OFF -DCMAKE_NINJA_FORCE_RESPONSE_FILE=ON
+-DCMAKE_CXX_USE_RESPONSE_FILE_FOR_INCLUDES=ON -DCMAKE_C_USE_RESPONSE_FILE_FOR_INCLUDES=ON'''.split()
+
+
+def host_unifdef():
+    """unifdef for Windows (WebKit's build runs it): its MinGW recipe, llvm-mingw's clang, static."""
+    exe = os.path.join(hostw.BIN, 'unifdef.exe')
+    if os.path.exists(exe):
+        return exe
+    src = unpack('unifdef')
+    w = os.path.join(src, 'win32')
+    for f in ('unifdef.c', 'version.h'):
+        shutil.copyfile(os.path.join(src, f), os.path.join(w, f))
+    r = subprocess.run([os.path.join(hostw.LLVM_MINGW, 'x86_64-w64-mingw32-clang.exe'), '-O2', '-static', '-I.', '-o', exe,
+                        'unifdef.c', 'win32.c', os.path.join('..', 'FreeBSD', 'getopt.c'),
+                        os.path.join('..', 'FreeBSD', 'err.c')], cwd=w)
+    if r.returncode:
+        die('unifdef for Windows failed')
+    return exe
+
+
+def glib_launchers():
+    """GLib's tools for CMake's custom commands, run by name through cmd.exe (WebKit's enum types, resources):
+    tools/winhost/launch.c's program copied as NAME.exe beside NAME.cmdline (Python, -I, the script) -- a .bat
+    would cut its arguments at a newline, and a .bat run from CMake's own .bat without "call" never comes back
+    (GemBSD N12b).  The folder, for the front of the PATH."""
+    out = os.path.join(OBJ, 'glib-launchers')
+    os.makedirs(out, exist_ok=True)
+    launch = os.path.join(hostw.BIN, 'launch.exe')
+    if not os.path.exists(launch):
+        r = subprocess.run([os.path.join(hostw.LLVM_MINGW, 'x86_64-w64-mingw32-clang.exe'), '-O2', '-static', '-municode',
+                            os.path.join(HERE, 'winhost', 'launch.c'), '-o', launch])
+        if r.returncode:
+            die('launch.exe failed')
+    tools = {'glib-compile-resources': os.path.join(HERE, 'gresources.py'),
+             'glib-mkenums': os.path.join(HOST_GLIB, 'glib-mkenums'),
+             'glib-genmarshal': os.path.join(HOST_GLIB, 'glib-genmarshal'),
+             'gdbus-codegen': os.path.join(HOST_GLIB, 'codegen', 'gdbus-codegen')}
+    for name, script in tools.items():
+        shutil.copyfile(launch, os.path.join(out, name + '.exe'))
+        open(os.path.join(out, name + '.cmdline'), 'w', encoding='utf-8').write('"%s" -I "%s"' % (sys.executable, script))
+    return out
+
+
+def build_wpe(src, obj, dest, env, runner):
+    """WPE WebKit by its own CMake and ninja, cross: the sysroot, pkg-config's (the env's), Ruby (RubyInstaller),
+    Git's Perl (WebKit's generators want its whole library), meson's venv Python, gperf and unifdef for Windows.
+    Its build folder is kept (obj\\pkg\\wpe-build): a long build goes on where it stopped."""
+    fw = lambda p: p.replace('\\', '/')
+    w = lambda n: fw(os.path.join(hostw.LLVMW, n + '.exe'))
+    host_unifdef()
+    build = os.path.join(OBJ, 'wpe-build')
+    os.makedirs(build, exist_ok=True)
+    e = dict(env)
+    ruby = os.path.join(hostw.HOST, 'rubyinstaller-3.4.12-1-x64', 'bin')
+    launchers = glib_launchers()
+    e['PATH'] = os.pathsep.join([launchers, ruby, hostw.BIN, e['PATH']])
+    rt = '-resource-dir=%s --rtlib=compiler-rt -Qunused-arguments' % fw(sysroot.RESOURCE)
+    cxx = '%s -stdlib=libc++ -nostdinc++ -isystem %s' % (rt, fw(os.path.join(S, 'usr', 'include', 'c++', 'v1')))
+    ld = '-fuse-ld=lld --unwindlib=libunwind -stdlib=libc++ -Wl,-z,relro,-z,now -Wl,--dynamic-linker=' + LOADER
+    flags = '-O2 -fstack-protector-strong -fstack-clash-protection'
+    args = [sysroot.CMAKE, '-G', 'Ninja', '-S', fw(src), '-B', fw(build), '-DCMAKE_MAKE_PROGRAM=' + fw(sysroot.NINJA),
+            '-DCMAKE_SYSTEM_NAME=Linux', '-DCMAKE_SYSTEM_PROCESSOR=x86_64', '-DCMAKE_BUILD_TYPE=Release',
+            '-DCMAKE_C_COMPILER=' + w('clang'), '-DCMAKE_CXX_COMPILER=' + w('clang'), '-DCMAKE_ASM_COMPILER=' + w('clang'),
+            '-DCMAKE_C_COMPILER_TARGET=' + TARGET, '-DCMAKE_CXX_COMPILER_TARGET=' + TARGET,
+            '-DCMAKE_ASM_COMPILER_TARGET=' + TARGET, '-DCMAKE_SYSROOT=' + fw(S), '-DCMAKE_TRY_COMPILE_TARGET_TYPE=EXECUTABLE',
+            '-DCMAKE_AR=' + w('llvm-ar'), '-DCMAKE_RANLIB=' + w('llvm-ranlib'), '-DCMAKE_NM=' + w('llvm-nm'),
+            '-DCMAKE_C_FLAGS=%s %s' % (flags, rt), '-DCMAKE_CXX_FLAGS=%s %s' % (flags, cxx),
+            '-DCMAKE_EXE_LINKER_FLAGS=' + ld, '-DCMAKE_SHARED_LINKER_FLAGS=' + ld, '-DCMAKE_MODULE_LINKER_FLAGS=' + ld,
+            '-DCMAKE_CXX_STANDARD_LIBRARIES=-lc++', '-DCMAKE_INSTALL_PREFIX=/usr', '-DCMAKE_INSTALL_LIBDIR=lib',
+            '-DPERL_EXECUTABLE=' + fw(r'C:\Program Files\Git\usr\bin\perl.exe'),
+            '-DPython_EXECUTABLE=' + fw(MESON[0]), '-DRUBY_EXECUTABLE=' + fw(os.path.join(ruby, 'ruby.exe')),
+            '-DGPERF_EXECUTABLE=' + fw(os.path.join(hostw.BIN, 'gperf.exe')),
+            '-DUNIFDEF_EXECUTABLE=' + fw(os.path.join(hostw.BIN, 'unifdef.exe')),
+            # (pkg-config's glib_compile_resources is the sysroot's, a Linux program)
+            '-DGLIB_COMPILE_RESOURCES_EXECUTABLE=' + fw(os.path.join(launchers, 'glib-compile-resources.exe'))] + WPE_OPTS
+    runner(args, build, e)
+    runner([sysroot.NINJA, '-C', fw(build), '-k', '0'], build, e)       # (every failure in one run)
+    runner([sysroot.CMAKE, '--install', fw(build)], build, dict(e, DESTDIR=fw(dest)))
+
+
 WPA_CONFIG = '''# Gem-X's wpa_supplicant (X9a): tools/pkg.py writes this as wpa_supplicant/.config
 CONFIG_DRIVER_NL80211=y
 CONFIG_LIBNL32=y
@@ -624,7 +729,7 @@ def build_wpa_supplicant(src, obj, dest, env, runner):
 
 CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-certificates': build_ca,
           'ffmpeg': build_ffmpeg, 'wpa_supplicant': build_wpa_supplicant, 'sqlite': build_sqlite,
-          'icu': build_icu}
+          'icu': build_icu, 'wpe': build_wpe}
 
 
 def die(msg):

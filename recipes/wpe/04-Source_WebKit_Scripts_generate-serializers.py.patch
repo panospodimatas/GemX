@@ -1,0 +1,13 @@
+GemBSD (N12b): WebKit's IPC serializers' inputs passed in a file (argparse's @file): on a Windows build host their command line (38,000 characters) is longer than CreateProcess takes.
+
+--- a/Source/WebKit/Scripts/generate-serializers.py
++++ b/Source/WebKit/Scripts/generate-serializers.py
+@@ -2133,7 +2133,7 @@
+ 
+ 
+ def main(argv):
+-    parser = argparse.ArgumentParser(description='Generate serializers from input files')
++    parser = argparse.ArgumentParser(description='Generate serializers from input files', fromfile_prefix_chars='@')
+     parser.add_argument('file_extension', help='File extension for output files')
+     parser.add_argument('input_files', nargs='+', help='Input files to process')
+     parser.add_argument('--output-dir', help='Directory for output files')

@@ -1,0 +1,12 @@
+N12b4: two includes the JIT build needs (with the JIT on, unified sources group these files so that nothing before them declares Wasm::toB3Type or CompilationResult in full).
+
+--- a/Source/JavaScriptCore/runtime/ScriptExecutable.cpp
++++ b/Source/JavaScriptCore/runtime/ScriptExecutable.cpp
+@@ -26,6 +26,7 @@
+ #include "config.h"
+ 
+ #include "CodeBlock.h"
++#include "CompilationResult.h"
+ #include "Debugger.h"
+ #include "EvalCodeBlock.h"
+ #include "FunctionCodeBlock.h"

@@ -1,0 +1,11 @@
+Gem-X (X10c): std::vector named without <vector>: libc++ brings it in through none of the other headers.
+
+--- a/Source/WebKit/WPEPlatform/wpe/WPESettings.cpp
++++ b/Source/WebKit/WPEPlatform/wpe/WPESettings.cpp
+@@ -29,6 +29,7 @@
+ #include <glib.h>
+ #include <wpe/WPEDisplay.h>
++#include <vector>
+ #include <wtf/HashMap.h>
+ #include <wtf/glib/GRefPtr.h>
+ #include <wtf/glib/GUniquePtr.h>

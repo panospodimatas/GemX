@@ -1,0 +1,46 @@
+GemBSD (N12b6): printing in WPE, which has no WebKitPrintOperation -- webkit_web_view_get_print_page_count and webkit_web_view_get_print_page: the document laid out for print (CSS's print media, page breaks, WebCore's PrintContext) on pages of a size in CSS pixels, one page drawn at a time at a scale (the printer's resolution), through the snapshot message with SnapshotOption::Printing; NetsurfWPE prints with them through GTK's print operation (GEM's print dialog and printers).
+
+--- a/Source/WebKit/WebProcess/WebPage/WebPage.cpp
++++ b/Source/WebKit/WebProcess/WebPage/WebPage.cpp
+@@ -3543,6 +3543,41 @@
+         return;
+     }
+ 
++#if PLATFORM(WPE)
++    // GemBSD: printing a page at a time (webkit_web_view_get_print_page, WPE has no print operation): the
++    // document laid out for print on pages of snapshotRect's size in CSS pixels; snapshotRect's y the page
++    // drawn, at bitmapSize; its x -1 asks how many pages there are, the answer an image that many plus one wide
++    if (snapshotOptions.contains(SnapshotOption::Printing)) {
++        RefPtr document = coreFrame->document();
++        FloatSize pageSize = snapshotRect.size();
++        if (document && document->renderView() && !pageSize.isEmpty()) {
++            Ref printContext = PrintContext::create(coreFrame.get());
++            document->updateLayout();
++            printContext->begin(pageSize.width(), pageSize.height());
++            FloatSize scaledPageSize = pageSize;
++            scaledPageSize.scale(frameView->contentsSize().width() / pageSize.width());   // shrink to fit
++            printContext->computePageRectsWithPageSize(scaledPageSize, false);
++            int count = printContext->pageCount(), index = snapshotRect.y();
++            bool counting = snapshotRect.x() < 0;
++            IntSize size = counting ? IntSize(count + 1, 1) : bitmapSize;
++            if ((counting || (index >= 0 && index < count)) && !size.isEmpty()) {
++                Ref image = WebImage::create(size, ImageOption::Shareable, DestinationColorSpace::SRGB(), &m_page->chrome().client());
++                if (auto* context = image->context()) {
++                    context->fillRect(IntRect(IntPoint(), size), Color::white);
++                    if (!counting) {
++                        context->scale(static_cast<float>(size.width()) / pageSize.width());
++                        printContext->spoolPage(*context, index, pageSize.width());
++                    }
++                    handle = image->createImageBufferBackendHandle(SharedMemory::Protection::ReadOnly);
++                }
++            }
++            printContext->end();
++        }
++        completionHandler(WTF::move(handle), Headroom::None);
++        return;
++    }
++#endif
++
+     auto originalLayoutViewportOverrideRect = frameView->layoutViewportOverrideRect();
+ 
+     auto originalPaintBehavior = frameView->paintBehavior();

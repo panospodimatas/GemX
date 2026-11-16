@@ -1,0 +1,13 @@
+GemBSD (N12b): on a Windows build host CMake writes the IDL file lists with CRLF; the bindings generator drops the CR after chomp, or no IDL file is found by its name.
+
+--- a/Source/WebCore/bindings/scripts/generate-bindings-all.pl
++++ b/Source/WebCore/bindings/scripts/generate-bindings-all.pl
+@@ -253,7 +253,7 @@
+ {
+     open my $fh, "<", $idlFileNamesList or die "cannot open $idlFileNamesList for reading";
+     while (<$fh>) {
+-        chomp $_;
++        chomp $_; s/\r$//;
+         my $name = fileparse($_);
+         $directoryCache{$name} = $_;
+     }

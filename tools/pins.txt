@@ -132,3 +132,4 @@ pkg/gst-libav https://cdn.netbsd.org/pub/pkgsrc/distfiles/gst-libav-1.28.6.tar.x
 # X10c: WPE WebKit 2.54.2 and the Ruby its build runs (RubyInstaller, Windows; GemBSD N12b's)
 wpe https://wpewebkit.org/releases/wpewebkit-2.54.2.tar.xz sha512:9af0718a7306c8051a9751802c434c8d66441abc515d839b53b736752f7a9e711f24188f61933ec90bbb486c5fad0f73a35f8c67669c626c4cff6d7f87165cd1
 host https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-3.4.12-1/rubyinstaller-3.4.12-1-x64.7z sha512:da486296573a336c822b2fcd7bd2a63c923ac92ffa7f20d9aac355e0c8972b2d4e76a899562377d8dbbbfd112829e7f4eabac6f5f38d19fcf9e1f4c91ceaca26
+pkg/libxkbcommon https://cdn.netbsd.org/pub/pkgsrc/distfiles/xkbcommon-1.13.2.tar.gz sha512:261af9e02ad533bb6560e2711171812c7d92094db8b54eaa19b477ab68270e6d62b315e18d42527ca9c944e87f36f063d003d74aeb4829b21ecb96ab1b0c1ce7
