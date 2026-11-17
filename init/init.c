@@ -250,6 +250,8 @@ static int mounted(const char *what, const char *where, const char *type, unsign
 	return 0;
 }
 
+static void gem68_format(void);
+
 static void kernel_fs(void)
 {
 	int ok = mounted("proc", "/proc", "proc", MS_NOSUID | MS_NODEV | MS_NOEXEC, "hidepid=invisible") &
@@ -267,6 +269,23 @@ static void kernel_fs(void)
 	if (mkdir("/run/pipe", 01777) == 0 || errno == EEXIST)
 		chmod("/run/pipe", 01777);
 	step("kernel file systems", ok);
+	gem68_format();
+}
+
+/* X12: an Atari program (a TOS executable, 601Ah) is GEM68's to run, whoever starts it -- the Desktop, a
+ * GEMDOS Pexec, a shell: the kernel's binfmt_misc gives it GEM68.PRG (its path its first argument).  F: the
+ * interpreter opened now, root's, so no later change of the name reaches it */
+static void gem68_format(void)
+{
+	static const char rule[] = ":GEM68:M::\\x60\\x1a::/System/GEM/libexec/GEM68.PRG:F";
+	int ok = mounted("binfmt_misc", "/proc/sys/fs/binfmt_misc", "binfmt_misc", MS_NOSUID | MS_NODEV | MS_NOEXEC, NULL);
+	if (ok && access("/proc/sys/fs/binfmt_misc/GEM68", F_OK) != 0) {
+		int fd = open("/proc/sys/fs/binfmt_misc/register", O_WRONLY | O_CLOEXEC);
+		ok = fd >= 0 && write(fd, rule, sizeof(rule) - 1) == (ssize_t)(sizeof(rule) - 1);
+		if (fd >= 0)
+			close(fd);
+	}
+	step("Atari programs given to GEM68 (binfmt_misc)", ok);
 }
 
 /* ---- 2. the modules --------------------------------------------------------------------------- */

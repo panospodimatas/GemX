@@ -1,0 +1,561 @@
+/* OpenTOS -- GEM68.PRG: an Atari ST program, run (G11, design.md D40, D77).
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * GEM68 PROGRAM [ARGUMENTS] -- what EXEC starts in an Atari program's place
+ * (a TOS executable, 601Ah, below C:\LEGACY\GEM68\, D40, D123; OpenTOS's
+ * Pexec starts C:\SYSTEM\GEM68.PRG for one anywhere, C9c).  Only the
+ * processor is emulated (D77): Musashi's 68000 runs the program in an ST's
+ * address space of this process's -- the vectors and TOS's system
+ * variables at the bottom, the program and its memory from 10000h, a 4 MiB
+ * ST's screen at its top, TOS's ROM header at E00000h, the hardware's page
+ * at FF8000h answering FFh -- and every call it makes is the system's:
+ * TRAP #1 GEMDOS (gemdos.c), #13 BIOS and #14 XBIOS (bios.c), #2 the AES
+ * and the VDI (aes68.c), taken by Musashi's trap callback before any
+ * exception frame.  A program that hooks a trap's vector gets its own
+ * handler; one that chains to the old vector reaches a stub of GEM68's
+ * (ILLEGAL, answered by the illegal-instruction callback), as does every
+ * other exception: Line-A's is Line-A (aes68.c), the rest end the program,
+ * its bombs said on the console.  Text is the Atari's character set
+ * (ATARICP's, ST by default) at the boundary.
+ */
+#include <aes.h>
+#include <osbind.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include <sys/time.h>
+#include "codepages.h"                  /* OpenTOS's bios/codepages.h, as Gem-X carries it */
+#include "gem68.h"
+#include "m68k.h"
+
+struct g68 G;
+
+uint64_t g68_now_us(void)
+{
+    struct timeval tv;
+    gettimeofday(&tv, NULL);
+    return (uint64_t)tv.tv_sec * 1000000u + (uint64_t)tv.tv_usec;
+}
+
+/* _hz_200 (4BAh) and _frclock (466h): the 200 Hz and 50 Hz counters, from the clock */
+void g68_tick(void)
+{
+    uint64_t us = g68_now_us() - G.start_us;
+    wl(SYSVARS + 0xBA, (uint32_t)(us / 5000));
+    wl(SYSVARS + 0x66, (uint32_t)(us / 20000));
+    wl(SYSVARS + 0x62, (uint32_t)(us / 20000));     /* _vbclock */
+}
+
+/* ---- memory, as Musashi reads and writes it ------------------------------------- */
+
+/* the 68030's addresses are 32 bits: RAM below RAMTOP (the unused 2 MiB between ROM and Fast RAM
+ * read and write as memory), the hardware's page at FF8000h and FFFFF8000h answering FFh, nothing
+ * else there */
+static int is_ram(uint32_t a)
+{
+    return a < RAMTOP && !(a >= IO_BASE && a < FASTRAM);
+}
+
+unsigned int m68k_read_memory_8(unsigned int a)
+{
+    return is_ram(a) ? G.mem[a] : 0xFF;
+}
+
+unsigned int m68k_read_memory_16(unsigned int a)
+{
+    return is_ram(a) ? rw(a) : 0xFFFF;
+}
+
+unsigned int m68k_read_memory_32(unsigned int a)
+{
+    return is_ram(a) ? rl(a) : 0xFFFFFFFFu;
+}
+
+void m68k_write_memory_8(unsigned int a, unsigned int v)
+{
+    if (is_ram(a))
+        G.mem[a] = (uint8_t)v;
+}
+
+void m68k_write_memory_16(unsigned int a, unsigned int v)
+{
+    if (is_ram(a))
+        ww(a, (uint16_t)v);
+}
+
+void m68k_write_memory_32(unsigned int a, unsigned int v)
+{
+    if (is_ram(a))
+        wl(a, v);
+}
+
+unsigned int m68k_read_disassembler_8(unsigned int a) { return m68k_read_memory_8(a); }
+unsigned int m68k_read_disassembler_16(unsigned int a) { return m68k_read_memory_16(a); }
+unsigned int m68k_read_disassembler_32(unsigned int a) { return m68k_read_memory_32(a); }
+
+/* ---- Malloc's memory: ST-RAM from the TPA's top, down; Fast RAM from its top, down ------- */
+
+#define BLOCKS 256
+static struct { uint32_t at, size; } blocks[BLOCKS];
+
+static uint32_t take_st(uint32_t bytes)
+{
+    if (!bytes || bytes > G.heap_end - G.heap_next)
+        return 0;
+    for (int i = 0; i < BLOCKS; i++)
+        if (!blocks[i].at) {
+            G.heap_end -= bytes;
+            blocks[i].at = G.heap_end, blocks[i].size = bytes;
+            memset(G.mem + G.heap_end, 0, bytes);
+            return G.heap_end;
+        }
+    return 0;
+}
+
+static uint32_t take_fast(uint32_t bytes)
+{
+    if (!bytes || bytes > G.fast_end - FASTRAM)
+        return 0;
+    for (int i = 0; i < BLOCKS; i++)
+        if (!blocks[i].at) {
+            G.fast_end -= bytes;
+            blocks[i].at = G.fast_end, blocks[i].size = bytes;
+            memset(G.mem + G.fast_end, 0, bytes);
+            return G.fast_end;
+        }
+    return 0;
+}
+
+/* Mxalloc's modes: 0 ST-RAM only, 1 Fast RAM only, 2 ST-RAM preferred, 3 Fast RAM preferred */
+uint32_t g68_alloc_mode(uint32_t bytes, int mode)
+{
+    uint32_t a = 0;
+    bytes = (bytes + 15) & ~15u;
+    switch (mode & 3) {
+    case 0: return take_st(bytes);
+    case 1: return take_fast(bytes);
+    case 2: a = take_st(bytes); return a ? a : take_fast(bytes);
+    default: a = take_fast(bytes); return a ? a : take_st(bytes);
+    }
+}
+
+uint32_t g68_alloc(uint32_t bytes)
+{
+    return g68_alloc_mode(bytes, 0);
+}
+
+int g68_free(uint32_t addr)
+{
+    for (int i = 0; i < BLOCKS; i++)
+        if (blocks[i].at == addr) {
+            if (addr == G.heap_end)         /* the lowest: the room back */
+                G.heap_end += blocks[i].size;
+            else if (addr == G.fast_end)
+                G.fast_end += blocks[i].size;
+            blocks[i].at = 0;
+            return 0;
+        }
+    return -40;                             /* EIMBA */
+}
+
+static uint32_t largest_st(void)
+{
+    return G.heap_end > G.heap_next ? (G.heap_end - G.heap_next) & ~15u : 0;
+}
+
+static uint32_t largest_fast(void)
+{
+    return (G.fast_end - FASTRAM) & ~15u;
+}
+
+uint32_t g68_largest_mode(int mode)
+{
+    uint32_t st = largest_st(), fast = largest_fast();
+    switch (mode & 3) {
+    case 0: return st;
+    case 1: return fast;
+    default: return st > fast ? st : fast;
+    }
+}
+
+uint32_t g68_largest(void)
+{
+    return largest_st();
+}
+
+/* ---- the traps ------------------------------------------------------------------- */
+
+/* a trap's vector still GEM68's own: answered here */
+static int ours(int n)
+{
+    return rl(4u * (32 + n)) == STUB_TRAP + 4u * (32 + n);
+}
+
+void gem68_menu_title(const char *prog)
+{
+    const char *b = prog;
+    for (const char *p = prog; *p; p++)
+        if (*p == '\\' || *p == '/' || *p == ':')
+            b = p + 1;
+    char t[48];
+    size_t k = 0, len = strlen(b);
+    const char *dot = strrchr(b, '.');
+    if (dot && dot > b)
+        len = (size_t)(dot - b);     /* no .COM, .EXE, .PRG, .TOS ... (D135) */
+    for (; k < len && k + 8 < sizeof(t); k++)
+        t[k] = (char)(b[k] >= 'a' && b[k] <= 'z' ? b[k] - 32 : b[k]);
+    snprintf(t + k, sizeof(t) - k, " (68K)");
+    ot_menu_title(t);
+}
+
+static void answer_trap(int n, uint32_t sp)
+{
+    uint32_t d0 = m68k_get_reg(NULL, M68K_REG_D0);
+    switch (n) {
+    case 1:
+        d0 = gemdos68(sp);
+        break;
+    case 2:
+        if ((uint16_t)d0 == 0xC8 || (uint16_t)d0 == 0xC9)
+            aes68(m68k_get_reg(NULL, M68K_REG_D1));
+        else if ((uint16_t)d0 == 0x73)
+            vdi68(m68k_get_reg(NULL, M68K_REG_D1));
+        else if ((int16_t)d0 == -2)
+            d0 = 0;                         /* "is GDOS here": no */
+        return;                             /* D0 kept */
+    case 13:
+        d0 = bios68(sp);
+        if (getenv("GEM68TRACE"))
+            fprintf(stderr, "GEM68: BIOS %d (%04X %04X) -> %d\n", rw(sp), rw(sp + 2), rw(sp + 4), (int)d0);
+        break;
+    case 14:
+        d0 = xbios68(sp);
+        if (getenv("GEM68TRACE"))
+            fprintf(stderr, "GEM68: XBIOS %d (%04X %04X) -> %d\n", rw(sp), rw(sp + 2), rw(sp + 4), (int)d0);
+        break;
+    default:
+        return;
+    }
+    m68k_set_reg(M68K_REG_D0, d0);
+}
+
+/* Musashi's TRAP callback: 1 answered, 0 the exception as the program set it */
+static int trap_cb(int n)
+{
+    if (!ours(n))
+        return 0;
+    g68_tick();
+    answer_trap(n, m68k_get_reg(NULL, M68K_REG_A7));
+    return 1;
+}
+
+/* the 68030's exception frame: SR, PC, then the format and the vector offset; its length by its format */
+static uint32_t frame_size(uint32_t ssp)
+{
+    switch (rw(ssp + 6) >> 12) {
+    case 0x2: return 12;
+    case 0x9: return 20;
+    case 0xA: return 32;
+    case 0xB: return 92;
+    default: return 8;
+    }
+}
+
+/* RTE, as GEM68's stubs end */
+static void rte(void)
+{
+    uint32_t ssp = m68k_get_reg(NULL, M68K_REG_A7);
+    uint16_t sr = rw(ssp);
+    uint32_t pc = rl(ssp + 2);
+    uint32_t usp = m68k_get_reg(NULL, M68K_REG_USP);        /* the user's, kept when the exception began */
+    uint32_t after = ssp + frame_size(ssp);
+    m68k_set_reg(M68K_REG_SR, sr);          /* Musashi's sets the flags and leaves the stacks as they are */
+    if (sr & 0x2000) {
+        m68k_set_reg(M68K_REG_A7, after);
+    } else {                                /* back to user mode: the supervisor stack kept, the user's the SP */
+        m68k_set_reg(M68K_REG_ISP, after);
+        m68k_set_reg(M68K_REG_A7, usp);
+    }
+    m68k_set_reg(M68K_REG_PC, pc);
+}
+
+static int calling;                         /* g68_call's: the routine has returned */
+#define CALL_RETURN (ROM_BASE + 0x80)       /* where a routine called from here returns: ILLEGAL */
+
+static const char *const exc_name[] = {
+    [2] = "bus error", [3] = "address error", [4] = "illegal instruction", [5] = "division by zero",
+    [6] = "CHK", [7] = "TRAPV", [8] = "privilege violation", [9] = "trace", [11] = "line F",
+};
+
+/* Musashi's illegal-instruction callback: GEM68's stubs (an exception's
+ * vector, a routine's return), or the program's own ILLEGAL */
+static int illegal_cb(int opcode)
+{
+    (void)opcode;
+    uint32_t pc = m68k_get_reg(NULL, M68K_REG_PPC);
+    if (pc == CALL_RETURN) {
+        calling = 0;
+        m68k_end_timeslice();
+        return 1;
+    }
+    if (pc >= STUB_TRAP && pc < STUB_TRAP + 4 * 256) {
+        int n = (int)((pc - STUB_TRAP) / 4);
+        uint32_t ssp = m68k_get_reg(NULL, M68K_REG_A7);
+        if (n >= 32 && n < 48) {            /* a trap a program's handler chained to */
+            uint16_t sr = rw(ssp);
+            uint32_t args = sr & 0x2000 ? ssp + 8 : m68k_get_reg(NULL, M68K_REG_USP);
+            answer_trap(n - 32, args);
+            rte();
+            return 1;
+        }
+        if (n == 10) {                      /* Line-A: its opcode where the frame's PC points */
+            uint32_t at = rl(ssp + 2);
+            if (getenv("GEM68TRACE"))
+                fprintf(stderr, "GEM68: Line-A %04X at %06X (ssp %06X)\n", rw(at), (unsigned)at, (unsigned)ssp);
+            linea(rw(at));
+            wl(ssp + 2, at + 2);
+            rte();
+            return 1;
+        }
+        if (n >= 24 && n < 32) {            /* an interrupt nothing of the program's takes */
+            rte();
+            return 1;
+        }
+        uint32_t at = rl(ssp + 2);
+        char msg[96];
+        int len = snprintf(msg, sizeof(msg), "GEM68: %s (%d bombs) at %06X\r\n",
+                           n < 12 && exc_name[n] ? exc_name[n] : "exception", n, (unsigned)at);
+        Fwrite(2, len, msg);
+        G.exit_code = -n & 0xFF;
+        G.ended = 1;
+        m68k_end_timeslice();
+        return 1;
+    }
+    return 0;                               /* the program's ILLEGAL: its vector (ours: the bombs) */
+}
+
+/* a routine of the program's called now, from a native call (a USERDEF's
+ * drawing): its registers kept, arg pushed, run until it returns */
+uint32_t g68_call(uint32_t addr, uint32_t arg)
+{
+    static uint8_t saved[8192];
+    unsigned size = m68k_context_size();
+    if (size > sizeof(saved))
+        return 0;
+    m68k_get_context(saved);
+    uint32_t sp = m68k_get_reg(NULL, M68K_REG_A7) - 64;
+    sp -= 4, wl(sp, arg);
+    sp -= 4, wl(sp, CALL_RETURN);
+    m68k_set_reg(M68K_REG_A7, sp);
+    m68k_set_reg(M68K_REG_PC, addr);
+    calling = 1;
+    for (int k = 0; calling && !G.ended && k < 100000; k++)
+        m68k_execute(10000);
+    uint32_t d0 = m68k_get_reg(NULL, M68K_REG_D0);
+    m68k_set_context(saved);
+    return d0;
+}
+
+/* ---- the program ----------------------------------------------------------------- */
+
+static uint32_t rd32(const uint8_t *p) { return (uint32_t)p[0] << 24 | p[1] << 16 | p[2] << 8 | p[3]; }
+
+/* the OS header at E00000h, the system variables, the vectors, the cookie jar */
+static void setup_os(void)
+{
+    for (int n = 0; n < 256; n++) {         /* every vector a stub: ILLEGAL */
+        wl(4u * n, STUB_TRAP + 4u * n);
+        ww(STUB_TRAP + 4u * n, 0x4AFC);
+    }
+    wl(0, SSP_TOP);                         /* the reset vector's: the supervisor stack, the ROM */
+    wl(4, ROM_BASE);
+    ww(CALL_RETURN, 0x4AFC);
+    /* the OS header: TOS 2.06's version, the date, the run pointer */
+    uint32_t h = ROM_BASE;
+    ww(h, 0x602E);                          /* BRA: os_entry */
+    ww(h + 2, 0x0404);                      /* os_version: TOS 4.04, the Falcon's */
+    wl(h + 4, ROM_BASE);                    /* reseth */
+    wl(h + 8, ROM_BASE);                    /* os_beg */
+    wl(h + 12, TPA_START);                  /* os_end */
+    wl(h + 16, ROM_BASE);                   /* os_rsv1 */
+    wl(h + 20, 0);                          /* os_magic */
+    wl(h + 24, 0x10102026);                 /* os_date: 2026-10-10 */
+    ww(h + 28, 3);                          /* os_conf: PAL, the US's */
+    ww(h + 30, (uint16_t)((2026 - 1980) << 9 | 10 << 5 | 10));     /* os_dosdate */
+    wl(h + 32, OSAREA);                     /* p_root */
+    wl(h + 36, OSAREA + 0x10);              /* pkbshift */
+    wl(h + 40, OSAREA + 0x20);              /* p_run: the current basepage's pointer */
+    /* where a program's RTS from main returns: Pterm0 */
+    ww(ROM_BASE + 0x40, 0x4267);            /* clr.w -(sp) */
+    ww(ROM_BASE + 0x42, 0x4E41);            /* trap #1 */
+    /* the system variables */
+    wl(SYSVARS + 0x2E, PHYSTOP);            /* phystop: 14 MiB of ST-RAM */
+    wl(SYSVARS + 0x20, 0x752019F3);         /* memvalid, memval2 and ramvalid: the memory configuration is valid */
+    wl(SYSVARS + 0x3A, 0x237698AA);
+    ww(SYSVARS + 0x24, 0x0A0A);             /* memcntlr: 4 MiB banks */
+    wl(SYSVARS + 0x1A4, RAMTOP);            /* ramtop: the end of Fast RAM */
+    wl(SYSVARS + 0x1A8, 0x1357BD13);        /* ramvalid */
+    wl(SYSVARS + 0x32, TPA_START);          /* _membot */
+    wl(SYSVARS + 0x36, SCREEN);             /* _memtop */
+    ww(SYSVARS + 0x46, 2);                  /* _bootdev: C: */
+    wl(SYSVARS + 0x4E, SCREEN);             /* _v_bas_ad */
+    ww(SYSVARS + 0x52, 1);                  /* vblsem */
+    wb(SYSVARS + 0x4C, 2);                  /* sshiftmd: high resolution */
+    wl(SYSVARS + 0xC2, 0x0004);             /* _drvbits: C: */
+    wl(SYSVARS + 0xF2, ROM_BASE);           /* _sysbase */
+    wb(SYSVARS + 0x84, 0x07);               /* conterm */
+    /* the cookie jar: a Falcon030 -- _CPU 30, _MCH, _VDO 3, _FPU a 68881, _SND the YM2149, the DMA's two ways
+     * and the matrix (OpenTOS, C9c: answered, unheard until C9f); no DSP */
+    uint32_t jar = OSAREA + 0x100;
+    wl(SYSVARS + 0x1A0, jar);
+    static const struct { const char *id; uint32_t v; } cookies[] = {
+        { "_CPU", 30 }, { "_MCH", 0x00030000 }, { "_VDO", 0x00030000 }, { "_SND", 0x17 }, { "_AKP", 0 },
+        { "_FDC", 0x01415443 }, { "_FPU", 0x00040000 },
+    };
+    for (size_t k = 0; k < sizeof(cookies) / sizeof(cookies[0]); k++, jar += 8) {
+        memcpy(G.mem + jar, cookies[k].id, 4);
+        wl(jar + 4, cookies[k].v);
+    }
+    wl(jar, 0), wl(jar + 4, 16);            /* the end: room for 16 */
+}
+
+/* the program loaded at TPA_START + 256, its basepage before it -> 0, or an error to say */
+static const char *load(const char *path, const char *tail)
+{
+    FILE *f = fopen(path, "rb");
+    if (!f)
+        return "not found";
+    fseek(f, 0, SEEK_END);
+    long size = ftell(f);
+    fseek(f, 0, SEEK_SET);
+    uint8_t *img = size > 28 && size < 0x300000 ? malloc((size_t)size) : NULL;
+    if (!img || fread(img, 1, (size_t)size, f) != (size_t)size) {
+        fclose(f);
+        free(img);
+        return "unreadable";
+    }
+    fclose(f);
+    if (img[0] != 0x60 || img[1] != 0x1A) {
+        free(img);
+        return "not a TOS program (601Ah)";
+    }
+    uint32_t tlen = rd32(img + 2), dlen = rd32(img + 6), blen = rd32(img + 10), slen = rd32(img + 14);
+    uint32_t prgflags = rd32(img + 22);
+    G.prgflags = prgflags;
+    G.fast_end = RAMTOP;
+    if (28 + tlen + dlen > (uint32_t)size || TPA_START + 256 + tlen + dlen + blen > SCREEN - 0x10000) {
+        free(img);
+        return "too big";
+    }
+    uint32_t bp = TPA_START, tb = bp + 256;
+    memcpy(G.mem + tb, img + 28, tlen + dlen);
+    memset(G.mem + tb + tlen + dlen, 0, blen);
+    /* the relocations: a long's offset, then bytes -- 0 the end, 1 254 on, else that many and fix */
+    uint32_t r = 28 + tlen + dlen + slen;
+    int absflag = img[26] << 8 | img[27];
+    if (!absflag && r + 4 <= (uint32_t)size) {
+        uint32_t off = rd32(img + r);
+        r += 4;
+        if (off) {
+            uint32_t at = tb + off;
+            wl(at, rl(at) + tb);
+            while (r < (uint32_t)size) {
+                uint8_t b = img[r++];
+                if (!b)
+                    break;
+                if (b == 1) {
+                    at += 254;
+                    continue;
+                }
+                at += b;
+                wl(at, rl(at) + tb);
+            }
+        }
+    }
+    free(img);
+    /* the basepage */
+    memset(G.mem + bp, 0, 256);
+    wl(bp + 0x00, bp);                      /* p_lowtpa */
+    wl(bp + 0x04, SCREEN);                  /* p_hitpa */
+    wl(bp + 0x08, tb);                      /* p_tbase */
+    wl(bp + 0x0C, tlen);
+    wl(bp + 0x10, tb + tlen);               /* p_dbase */
+    wl(bp + 0x14, dlen);
+    wl(bp + 0x18, tb + tlen + dlen);        /* p_bbase */
+    wl(bp + 0x1C, blen);
+    wl(bp + 0x20, bp + 0x80);               /* p_dta */
+    wl(bp + 0x24, 0);                       /* p_parent: none (the desktop's) */
+    /* the environment: the system's, in the Atari's set */
+    extern char **environ;
+    uint32_t env = OSAREA + 0x200, e = env;
+    for (char **v = environ; v && *v && e < OSAREA + 0x1E00; v++)
+        e += (uint32_t)from_utf8(*v, e, OSAREA + 0x1E00 - e) + 1;
+    wb(e, 0), wb(e + 1, 0);
+    wl(bp + 0x2C, env);                     /* p_env */
+    wb(bp + 0x37, 2);                       /* p_defdrv: C: */
+    size_t n = from_utf8(tail, bp + 0x81, 126);
+    wb(bp + 0x80, (uint8_t)n);
+    wl(OSAREA + 0x20, bp);                  /* p_run's: the current process */
+    G.basepage = bp;
+    G.heap_next = tb + tlen + dlen + blen;
+    G.heap_end = SCREEN - 0x10000;          /* Malloc's from here down; the 64 KiB above the first stack */
+    return NULL;
+}
+
+int main(int argc, char **argv)
+{
+    if (argc < 2) {
+        fprintf(stderr, "GEM68: no program\n");
+        return 1;
+    }
+    G.mem = calloc(1, MEM_SIZE);
+    if (!G.mem) {
+        fprintf(stderr, "GEM68: no memory\n");
+        return 1;
+    }
+    const char *pl = getenv("GEM68");
+    G.plain = pl && !strcasecmp(pl, "plain");
+    const char *set = getenv("ATARICP");
+    G.cs = atari_set_high(set ? set : "ST");
+    if (!G.cs)
+        G.cs = atari_set_high("ST");
+    G.start_us = g68_now_us();
+    snprintf(G.prog, sizeof(G.prog), "%s", argv[1]);
+    snprintf(G.dir, sizeof(G.dir), "%s", G.prog);
+    char *b = strrchr(G.dir, '/') ? strrchr(G.dir, '/') : strrchr(G.dir, '\\');   /* (Gem-X: a Linux path) */
+    if (b)
+        *b = 0;
+    setup_os();
+    gem68_drive(argv[1]);                   /* (Gem-X: C:, its folder) */
+    char tail[256] = "";
+    for (int i = 2; i < argc; i++) {
+        size_t l = strlen(tail);
+        snprintf(tail + l, sizeof(tail) - l, "%s%s", i > 2 ? " " : "", argv[i]);
+    }
+    const char *err = load(argv[1], tail);
+    if (err) {
+        fprintf(stderr, "GEM68: %s: %s\n", argv[1], err);
+        return 1;
+    }
+    m68k_init();
+    m68k_set_cpu_type(M68K_CPU_TYPE_68030);
+    m68k_set_trap_instr_callback(trap_cb);
+    m68k_set_illg_instr_callback(illegal_cb);
+    m68k_pulse_reset();
+    /* the program in user mode, its basepage at 4(sp), Pterm0 where main's RTS goes */
+    uint32_t usp = SCREEN - 8;
+    wl(usp + 4, G.basepage);
+    wl(usp, ROM_BASE + 0x40);
+    m68k_set_reg(M68K_REG_SR, 0x0300);
+    m68k_set_reg(M68K_REG_USP, usp);
+    m68k_set_reg(M68K_REG_A7, usp);
+    m68k_set_reg(M68K_REG_ISP, SSP_TOP);    /* the supervisor stack an exception takes: not left to the reset's (OpenCon's Line-A, D126) */
+    m68k_set_reg(M68K_REG_PC, G.basepage + 256);
+    m68k_set_reg(M68K_REG_A0, 0);           /* not an accessory */
+    while (!G.ended) {
+        m68k_execute(20000);
+        g68_tick();
+    }
+    return G.exit_code & 0xFF;
+}

@@ -206,6 +206,7 @@ def add_gemx_gem(st):
     for f in ('gemx-web.desktop', 'mimeapps.list'):
         st.put_file(os.path.join(REPO, 'gem', 'openurl', f), 'System/share/applications/' + f, 'gemx-gem')
     st.put_file(os.path.join(out, 'VNCSRV.PRG'), 'System/GEM/libexec/VNCSRV.PRG', 'gemx-gem')
+    st.put_file(os.path.join(out, 'GEM68.PRG'), 'System/GEM/libexec/GEM68.PRG', 'gemx-gem')   # (X12)
     for f in ('ASSIGN.SYS', 'libmeta.so'):          # the VDI's drivers: GEMVDI's table, META.SLB
         st.put_file(os.path.join(out, f), 'System/GEM/share/vdi/' + f, 'gemx-gem')
     # the keyboards' layouts but US (built in), from EmuTOS's tables (gem/kbd, tools/mkkbd.py)

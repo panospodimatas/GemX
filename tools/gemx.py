@@ -172,6 +172,27 @@ def gem():
     # VNCSRV.PRG (X9d): GEM's screen over VNC on the loopback (GemBSD's N9e), its viewers' input given to GEM.PRG
     program([os.path.join(GEM, 'server', 'vncsrv.c')], os.path.join(out, 'VNCSRV.PRG'),
             ['-L' + out, '-laes', '-lvdi', '-ltos', '-lpthread'], flags=gem_flags())
+    # GEM68.PRG (X12, OpenTOS's C9c): an Atari program (601Ah) run in Musashi's 68030 (MIT, third_party/musashi),
+    # its calls the system's -- GEMDOS, the BIOS and the XBIOS libtos's, the AES and the VDI GEM's; Musashi's
+    # opcode handlers made by tools/m68kmake.py (OpenTOS's Python port of m68kmake.c)
+    mus = os.path.join(REPO, 'third_party', 'musashi')
+    gen = os.path.join(OBJ, 'musashi')
+    os.makedirs(gen, exist_ok=True)
+    ops = os.path.join(gen, 'm68kops.c')
+    if not os.path.exists(ops) or os.path.getmtime(ops) < os.path.getmtime(os.path.join(mus, 'm68k_in.c')):
+        r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'm68kmake.py'), gen, os.path.join(mus, 'm68k_in.c')],
+                           capture_output=True, text=True)
+        if r.returncode:
+            sys.exit('gemx: m68kmake: ' + r.stderr[-1500:])
+    m68k_defs = ['-DM68K_EMULATE_010=1', '-DM68K_EMULATE_EC020=1', '-DM68K_EMULATE_020=1', '-DM68K_EMULATE_030=1',
+                 '-DM68K_EMULATE_040=0', '-DM68K_EMULATE_PMMU=0', '-DM68K_TRAP_HAS_CALLBACK=1',
+                 '-DM68K_ILLG_HAS_CALLBACK=1']
+    program([os.path.join(mus, 'm68kcpu.c'), ops, os.path.join(mus, 'softfloat', 'softfloat.c')] +
+            [os.path.join(GEM, 'gem68', n + '.c') for n in ('gem68', 'gemdos', 'bios', 'aes68', 'sound68')],
+            os.path.join(out, 'GEM68.PRG'), ['-L' + out, '-Wl,-rpath-link,' + out, '-laes', '-lvdi', '-ltos', '-lm',
+                                              '-lpthread', '-lasound'],
+            flags=gem_flags() + m68k_defs + ['-I' + mus, '-I' + gen, '-I' + os.path.join(GEM, 'gem68'),
+                                             '-fno-strict-aliasing', '-std=gnu11', '-w'])
     # openurl (X10e, D20): a link opened in the web browser the person chose (~/.config/gemx/WEB.INF)
     program([os.path.join(GEM, 'openurl', 'openurl.c')], os.path.join(out, 'openurl'))
     # the login form (sessiond's, as _gem): LOGIN.PRG

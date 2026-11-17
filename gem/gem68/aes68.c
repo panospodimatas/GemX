@@ -1,0 +1,850 @@
+/* OpenTOS -- GEM68's TRAP #2: an Atari program's AES and VDI on OpenTOS's GEM
+ * (G11, design.md D77, D78).
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * GEM86's way (D78) for the 68000's programs: the process is a native GEM
+ * program, each call AES.SLB's or VDI.SLB's, translated at the boundary --
+ * here from big-endian words and 32-bit pointers into the ST's memory.
+ *   - arrays of words (int_in, a message, a mouse form, VDI's arrays) are
+ *     copied and their bytes turned;
+ *   - a string goes over in UTF-8 and comes back in the Atari's set;
+ *   - a tree is shadowed: a native copy made for the call -- its strings in
+ *     UTF-8, its images' words turned into buffers of the shadow's own --
+ *     and what the AES changed written back after;
+ *   - a resource file is the ST's, loaded into the program's memory as TOS
+ *     loads it (its offsets made addresses, its places from characters to
+ *     pixels), so the program finds its trees where it looks;
+ *   - a G_USERDEF's routine is the program's, called in the 68000 with its
+ *     PARMBLK's address on the stack, as TOS's AES calls it.
+ * The VDI's memory forms of the program's are turned into native words for
+ * the call and back; one the screen was copied into is kept natively, as
+ * GEM86 keeps it.  Line-A is not here (its init answers with a block of
+ * zeros; its drawing draws nothing).
+ */
+#include <aes.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include <vdi.h>
+#include "gem68.h"
+#include "m68k.h"
+
+#define MAX_OBJS    2048
+#define MAX_TREES   64
+#define TXT         256
+#define PARMBLK_AT  (OSAREA + 0x1C00)       /* a G_USERDEF's PARMBLK, in the ST's memory */
+
+/* FreeGEM's and MagiC's shortcut marks ("_X", "[X") are not drawn here */
+static void unmark(char *s)
+{
+    char *d = s;
+    for (; *s; s++) {
+        if (*s == '_' && s[1] && s[1] != ' ' && s[1] != ']')
+            s++;
+        *d++ = *s;
+    }
+    *d = 0;
+}
+
+/* words of the program's turned into a native buffer: n of them at addr */
+static short *words_in(uint32_t addr, size_t n)
+{
+    if (!addr || !n)
+        return NULL;
+    short *w = malloc(n * 2);
+    if (w)
+        for (size_t i = 0; i < n; i++)
+            w[i] = (short)rw(addr + 2 * i);
+    return w;
+}
+
+static void words_out(const short *w, uint32_t addr, size_t n)
+{
+    for (size_t i = 0; w && addr && i < n; i++)
+        ww(addr + 2 * i, (uint16_t)w[i]);
+}
+
+static short cell_w = 8, cell_h = 16, scr_w = 640, scr_h = 480;
+
+static void screen_facts(void)
+{
+    short wc, hc, wb, hb, x, y, w, h;
+    graf_handle(&wc, &hc, &wb, &hb);
+    if (wc > 0)
+        cell_w = wc, cell_h = hc;
+    if (wind_get(0, WF_CURRXYWH, &x, &y, &w, &h) && w > 0)
+        scr_w = (short)(x + w), scr_h = (short)(y + h);
+}
+
+/* ---- trees ------------------------------------------------------------------------- */
+
+struct spec {
+    TEDINFO ted;
+    ICONBLK ib;
+    BITBLK bb;
+    USERBLK ub;
+    char text[TXT], tmplt[TXT], valid[TXT];
+    short *img[2];                          /* an icon's mask and data, a BITBLK's data: turned */
+    uint32_t spec, code, parm;
+};
+
+struct shadow {
+    uint32_t at;
+    int n, cap;
+    OBJECT *o;
+    struct spec *s;
+};
+
+static struct shadow trees[MAX_TREES];
+static struct shadow *menu_tree;
+
+static short userdef(PARMBLK *pb);
+
+static void free_images(struct shadow *t)
+{
+    for (int i = 0; t->s && i < t->cap; i++) {
+        free(t->s[i].img[0]);
+        free(t->s[i].img[1]);
+        t->s[i].img[0] = t->s[i].img[1] = NULL;
+    }
+}
+
+static struct shadow *shadow_of(uint32_t at)
+{
+    struct shadow *free_one = NULL;
+    for (int i = 0; i < MAX_TREES; i++) {
+        if (trees[i].o && trees[i].at == at)
+            return &trees[i];
+        if (!trees[i].o && !free_one)
+            free_one = &trees[i];
+    }
+    if (!free_one) {
+        free_one = &trees[menu_tree == &trees[0] ? 1 : 0];
+        free_images(free_one);
+        free(free_one->o);
+        free(free_one->s);
+        memset(free_one, 0, sizeof(*free_one));
+    }
+    free_one->at = at;
+    return free_one;
+}
+
+static OBJECT *shadow(uint32_t at)
+{
+    at = A(at);
+    if (!at)
+        return NULL;
+    int n = 0;
+    while (n < MAX_OBJS && !(rw(at + 24u * n + 8) & 0x20))
+        n++;
+    n++;
+    struct shadow *t = shadow_of(at);
+    if (t->cap < n) {
+        free_images(t);
+        OBJECT *o = realloc(t->o, (size_t)n * sizeof(OBJECT));
+        struct spec *s = realloc(t->s, (size_t)n * sizeof(struct spec));
+        if (!o || !s) {
+            free(o ? o : t->o);
+            free(s ? s : t->s);
+            memset(t, 0, sizeof(*t));
+            return NULL;
+        }
+        memset(s + t->cap, 0, (size_t)(n - t->cap) * sizeof(struct spec));
+        t->o = o, t->s = s, t->cap = n;
+    }
+    t->n = n;
+    for (int i = 0; i < n; i++) {
+        uint32_t a = at + 24u * i;
+        OBJECT *o = &t->o[i];
+        struct spec *s = &t->s[i];
+        o->ob_next = (short)rw(a), o->ob_head = (short)rw(a + 2), o->ob_tail = (short)rw(a + 4);
+        o->ob_type = rw(a + 6), o->ob_flags = rw(a + 8), o->ob_state = rw(a + 10);
+        o->ob_x = (short)rw(a + 16), o->ob_y = (short)rw(a + 18);
+        o->ob_width = (short)rw(a + 20), o->ob_height = (short)rw(a + 22);
+        uint32_t spec = rl(a + 12);
+        if (o->ob_flags & 0x100)
+            spec = spec ? rl(spec) : 0;
+        o->ob_flags &= (unsigned short)~0x100;
+        s->spec = spec;
+        o->ob_spec.index = 0;
+        switch (o->ob_type & 0xFF) {
+        case G_TEXT: case G_BOXTEXT: case G_FTEXT: case G_FBOXTEXT:
+            if (!spec)
+                break;
+            to_utf8(rl(spec), s->text, TXT);
+            to_utf8(rl(spec + 4), s->tmplt, TXT);
+            to_utf8(rl(spec + 8), s->valid, TXT);
+            s->ted = (TEDINFO){ s->text, s->tmplt, s->valid, (short)rw(spec + 12), (short)rw(spec + 14),
+                                (short)rw(spec + 16), (short)rw(spec + 18), (short)rw(spec + 20),
+                                (short)rw(spec + 22), (short)rw(spec + 24), (short)rw(spec + 26) };
+            o->ob_spec.tedinfo = &s->ted;
+            break;
+        case G_IMAGE: {
+            if (!spec)
+                break;
+            short wb = (short)rw(spec + 4), hl = (short)rw(spec + 6);
+            free(s->img[0]);
+            s->img[0] = words_in(rl(spec), (size_t)(wb > 0 ? wb : 0) / 2 * (size_t)(hl > 0 ? hl : 0));
+            s->bb = (BITBLK){ s->img[0], wb, hl, (short)rw(spec + 8), (short)rw(spec + 10), (short)rw(spec + 12) };
+            o->ob_spec.bitblk = &s->bb;
+            break;
+        }
+        case G_ICON: case G_CICON: {
+            if (!spec)
+                break;
+            short wi = (short)rw(spec + 22), hi = (short)rw(spec + 24);
+            size_t words = (size_t)((wi + 15) / 16) * (size_t)(hi > 0 ? hi : 0);
+            free(s->img[0]);
+            free(s->img[1]);
+            s->img[0] = words_in(rl(spec), words);
+            s->img[1] = words_in(rl(spec + 4), words);
+            to_utf8(rl(spec + 8), s->text, TXT);
+            s->ib = (ICONBLK){ s->img[0], s->img[1], s->text, (short)rw(spec + 12), (short)rw(spec + 14),
+                               (short)rw(spec + 16), (short)rw(spec + 18), (short)rw(spec + 20), wi, hi,
+                               (short)rw(spec + 26), (short)rw(spec + 28), (short)rw(spec + 30), (short)rw(spec + 32) };
+            o->ob_type = (unsigned short)((o->ob_type & 0xFF00) | G_ICON);
+            o->ob_spec.iconblk = &s->ib;
+            break;
+        }
+        case G_USERDEF:
+            if (!spec)
+                break;
+            s->code = rl(spec), s->parm = rl(spec + 4);
+            s->ub = (USERBLK){ userdef, (long)i };
+            o->ob_spec.userblk = &s->ub;
+            break;
+        case G_STRING: case G_BUTTON: case G_TITLE:
+            to_utf8(spec, s->text, TXT);
+            unmark(s->text);
+            o->ob_spec.free_string = s->text;
+            break;
+        default:
+            o->ob_spec.index = (long)spec;
+            break;
+        }
+    }
+    return t->o;
+}
+
+static struct shadow *shadow_native(const OBJECT *o)
+{
+    for (int i = 0; i < MAX_TREES; i++)
+        if (trees[i].o == o)
+            return &trees[i];
+    return NULL;
+}
+
+static void unshadow(const OBJECT *native)
+{
+    struct shadow *t = native ? shadow_native(native) : NULL;
+    if (!t)
+        return;
+    for (int i = 0; i < t->n; i++) {
+        uint32_t a = t->at + 24u * i;
+        const OBJECT *o = &t->o[i];
+        ww(a, (uint16_t)o->ob_next), ww(a + 2, (uint16_t)o->ob_head), ww(a + 4, (uint16_t)o->ob_tail);
+        ww(a + 8, (uint16_t)((o->ob_flags & ~0x100u) | (rw(a + 8) & 0x100u)));
+        ww(a + 10, o->ob_state);
+        ww(a + 16, (uint16_t)o->ob_x), ww(a + 18, (uint16_t)o->ob_y);
+        ww(a + 20, (uint16_t)o->ob_width), ww(a + 22, (uint16_t)o->ob_height);
+        unsigned type = rw(a + 6) & 0xFF;
+        if ((type == G_FTEXT || type == G_FBOXTEXT) && t->s[i].spec) {
+            uint32_t td = t->s[i].spec;
+            uint16_t room = rw(td + 24);
+            from_utf8(t->s[i].text, rl(td), room ? room : 1);
+        }
+    }
+}
+
+/* a G_USERDEF drawn: the program's routine, its PARMBLK's address on the stack */
+static short userdef(PARMBLK *pb)
+{
+    struct shadow *t = shadow_native(pb->pb_tree);
+    if (!t || pb->pb_obj < 0 || pb->pb_obj >= t->n || !t->s[pb->pb_obj].code)
+        return 0;
+    uint32_t b = PARMBLK_AT;
+    wl(b, t->at);
+    ww(b + 4, (uint16_t)pb->pb_obj);
+    ww(b + 6, (uint16_t)pb->pb_prevstate), ww(b + 8, (uint16_t)pb->pb_currstate);
+    ww(b + 10, (uint16_t)pb->pb_x), ww(b + 12, (uint16_t)pb->pb_y);
+    ww(b + 14, (uint16_t)pb->pb_w), ww(b + 16, (uint16_t)pb->pb_h);
+    ww(b + 18, (uint16_t)pb->pb_xc), ww(b + 20, (uint16_t)pb->pb_yc);
+    ww(b + 22, (uint16_t)pb->pb_wc), ww(b + 24, (uint16_t)pb->pb_hc);
+    wl(b + 26, t->s[pb->pb_obj].parm);
+    return (short)g68_call(t->s[pb->pb_obj].code, b);
+}
+
+/* ---- resources: the ST's, in the program's memory ------------------------------------- */
+
+enum { RT_OB = 1, RT_TEDINFO, RT_ICONBLK, RT_BITBLK, RT_FREESTR, RT_STRING, RT_IMAGEDATA, RT_FREEIMG,
+       RT_TRINDEX, R_NOBS, R_NTREE, R_NTED, R_NICON, R_NBITBLK, R_NSTRING, R_IMAGES, RS_SIZE };
+
+static uint32_t rsc;                        /* the loaded resource's address, 0 none */
+static uint32_t global_at;
+
+static uint16_t hdr(int k) { return rw(rsc + 2u * k); }
+static uint32_t at_of(int rt, int i, int size) { return rsc + hdr(rt) + (uint32_t)(size * i); }
+
+static uint32_t fix_long(uint32_t a)
+{
+    uint32_t v = rl(a);
+    if (v == 0xFFFFFFFFu || (!v && 0))
+        return 0;
+    v += rsc;
+    wl(a, v);
+    return v;
+}
+
+static void fix_chpos(uint32_t a, int k)
+{
+    uint16_t v = rw(a);
+    int off = (v >> 8) & 0xFF, pos = v & 0xFF;
+    switch (k) {
+    case 0: pos *= cell_w; break;
+    case 1: pos *= cell_h; break;
+    case 2: pos = pos == 80 ? scr_w : pos * cell_w; break;
+    case 3: pos = pos == 25 ? scr_h : pos * cell_h; break;
+    }
+    pos += off > 128 ? off - 256 : off;
+    ww(a, (uint16_t)pos);
+}
+
+static void obfix(uint32_t obj)
+{
+    for (int k = 0; k < 4; k++)
+        fix_chpos(obj + 16 + 2u * k, k);
+}
+
+static void set_global_rsc(void)
+{
+    if (!global_at)
+        return;
+    wl(global_at + 10, rsc ? rsc + hdr(RT_TRINDEX) : 0);
+    wl(global_at + 14, rsc);
+    ww(global_at + 18, rsc ? hdr(RS_SIZE) : 0);
+}
+
+static int find_file(uint32_t name, char *path, size_t cap)
+{
+    char u[TXT];
+    to_utf8(name, u, sizeof(u));
+    FILE *f = fopen(u, "rb");
+    if (f) {
+        fclose(f);
+        snprintf(path, cap, "%s", u);
+        return 0;
+    }
+    const char *b = u;
+    for (const char *p = u; *p; p++)
+        if (*p == '\\' || *p == '/' || *p == ':')
+            b = p + 1;
+    snprintf(path, cap, "%s/%s", G.dir, b);         /* (Gem-X: beside the program, a Linux path) */
+    f = fopen(path, "rb");
+    if (f) {
+        fclose(f);
+        return 0;
+    }
+    return -1;
+}
+
+static short rsrc68_load(uint32_t name)
+{
+    char path[512];
+    if (find_file(name, path, sizeof(path)))
+        return 0;
+    FILE *f = fopen(path, "rb");
+    uint8_t h[36];
+    if (!f || fread(h, 1, 36, f) != 36) {
+        if (f)
+            fclose(f);
+        return 0;
+    }
+    uint32_t size = (uint32_t)(h[2 * RS_SIZE] << 8 | h[2 * RS_SIZE + 1]);
+    if (rsc)
+        g68_free(rsc);
+    rsc = g68_alloc(size + 16);
+    if (!rsc || fseek(f, 0, SEEK_SET) || fread(G.mem + rsc, 1, size, f) != size) {
+        fclose(f);
+        rsc = 0;
+        return 0;
+    }
+    fclose(f);
+    for (int i = hdr(R_NTREE) - 1; i >= 0; i--)
+        fix_long(at_of(RT_TRINDEX, i, 4));
+    for (int i = hdr(R_NTED) - 1; i >= 0; i--) {
+        uint32_t t = at_of(RT_TEDINFO, i, 28);
+        fix_long(t), fix_long(t + 4), fix_long(t + 8);
+    }
+    for (int i = hdr(R_NICON) - 1; i >= 0; i--) {
+        uint32_t ib = at_of(RT_ICONBLK, i, 34);
+        fix_long(ib), fix_long(ib + 4), fix_long(ib + 8);
+    }
+    for (int i = hdr(R_NBITBLK) - 1; i >= 0; i--)
+        fix_long(at_of(RT_BITBLK, i, 14));
+    for (int i = hdr(R_NSTRING) - 1; i >= 0; i--)
+        fix_long(at_of(RT_FREESTR, i, 4));
+    for (int i = hdr(R_IMAGES) - 1; i >= 0; i--)
+        fix_long(at_of(RT_FREEIMG, i, 4));
+    for (int i = hdr(R_NOBS) - 1; i >= 0; i--) {
+        uint32_t o = at_of(RT_OB, i, 24);
+        obfix(o);
+        unsigned type = rw(o + 6) & 0xFF;
+        if (type != G_BOX && type != G_IBOX && type != G_BOXCHAR)
+            fix_long(o + 12);
+    }
+    set_global_rsc();
+    return 1;
+}
+
+static uint32_t get_addr(int type, int index)
+{
+    if (!rsc)
+        return 0;
+    switch (type) {
+    case R_TREE: return rl(at_of(RT_TRINDEX, index, 4));
+    case R_OBJECT: return at_of(RT_OB, index, 24);
+    case R_TEDINFO: case R_TEPTEXT: return at_of(RT_TEDINFO, index, 28);
+    case R_ICONBLK: case R_IBPMASK: return at_of(RT_ICONBLK, index, 34);
+    case R_BITBLK: case R_BIPDATA: return at_of(RT_BITBLK, index, 14);
+    case R_OBSPEC: return at_of(RT_OB, index, 24) + 12;
+    case R_TEPTMPLT: return at_of(RT_TEDINFO, index, 28) + 4;
+    case R_TEPVALID: return at_of(RT_TEDINFO, index, 28) + 8;
+    case R_IBPDATA: return at_of(RT_ICONBLK, index, 34) + 4;
+    case R_IBPTEXT: return at_of(RT_ICONBLK, index, 34) + 8;
+    case R_STRING: return rl(at_of(RT_FREESTR, index, 4));
+    case R_IMAGEDATA: return rl(at_of(RT_FREEIMG, index, 4));
+    case R_FRSTR: return at_of(RT_FREESTR, index, 4);
+    case R_FRIMG: return at_of(RT_FREEIMG, index, 4);
+    default: return 0;
+    }
+}
+
+/* ---- the AES -------------------------------------------------------------------------- */
+
+static void put_ptr(short *in, const void *p)
+{
+    uint64_t a = (uint64_t)(uintptr_t)p;
+    for (int k = 0; k < 4; k++)
+        in[k] = (short)(a >> (16 * k));
+}
+
+/* a key as the program's set has it (UTF-8's bytes come a key each, D75) */
+static short key_set(short key)
+{
+    uint8_t b = (uint8_t)key;
+    if (b < 0xC0 || (key & 0xFF00))
+        return key;
+    char u[5] = { (char)b };
+    int need = b >= 0xF0 ? 3 : b >= 0xE0 ? 2 : 1, n = 1;
+    while (n <= need) {
+        short m[8], mx, my, mb, ks, k, cl;
+        short ev = evnt_multi(MU_KEYBD | MU_TIMER, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, m, 0, &mx, &my, &mb, &ks,
+                              &k, &cl);
+        if (!(ev & MU_KEYBD))
+            return 0;
+        u[n++] = (char)k;
+    }
+    u[n] = 0;
+    uint32_t tmp = OSAREA + 0x1F00;
+    from_utf8(u, tmp, 2);
+    return rb(tmp);
+}
+
+void aes68(uint32_t pb)
+{
+    uint32_t a_c = rl(pb), a_g = rl(pb + 4), a_in = rl(pb + 8), a_out = rl(pb + 12), a_ai = rl(pb + 16),
+             a_ao = rl(pb + 20);
+    if (!a_c)
+        return;
+    global_at = A(a_g);
+    short op = (short)rw(a_c);
+    short in[40] = { 0 }, io[40] = { 0 };
+    uint32_t ai68[8] = { 0 };
+    void *ai[8] = { NULL }, *ao[4] = { NULL };
+    for (int k = 0; k < 16 && a_in; k++)
+        in[k] = (short)rw(a_in + 2u * k);
+    for (int k = 0; k < 4 && a_ai; k++) {
+        ai68[k] = rl(a_ai + 4u * k);
+        ai[k] = P(ai68[k]);
+    }
+    if (menu_tree)
+        shadow(menu_tree->at);
+    char s1[1024] = "", s2[1024] = "", s3[TXT] = "";
+    short msg[8] = { 0 }, form[37];
+    OBJECT *tree = NULL;
+    int done = 0, aes_out = 1;
+    uint32_t ret = 0;
+    switch (op) {
+    case 30: case 31: case 32: case 33:
+    case 40: case 41: case 42: case 43: case 44: case 45: case 46: case 47:
+    case 50: case 54: case 55: case 56: case 75: case 76:
+        tree = shadow(ai68[0]);
+        ai[0] = tree;
+        if (op == 30)
+            menu_tree = in[0] && tree ? shadow_native(tree) : NULL;
+        break;
+    case 34:
+        tree = shadow(ai68[0]);
+        ai[0] = tree;
+        to_utf8(ai68[1], s1, sizeof(s1));
+        ai[1] = s1;
+        break;
+    case 35: case 52: case 13: case 81: case 121:
+        to_utf8(ai68[0], s1, sizeof(s1));
+        if (op == 52)
+            unmark(s1);
+        ai[0] = s1;
+        break;
+    case 11: case 12: {                     /* appl_read, appl_write: words, turned */
+        int n = in[1] < 0 ? 0 : in[1] > 1024 ? 1024 : in[1];
+        static short buf[512];
+        if (op == 12)
+            for (int k = 0; k < n / 2; k++)
+                buf[k] = (short)rw(ai68[0] + 2u * k);
+        ai[0] = buf;
+        break;
+    }
+    case 23: case 25:                       /* evnt_mesag, evnt_multi: the message in words */
+        ai[0] = msg;
+        break;
+    case 78:                                /* graf_mouse: a form of the program's */
+        if (in[0] == 255 && ai68[0]) {
+            for (int k = 0; k < 37; k++)
+                form[k] = (short)rw(ai68[0] + 2u * k);
+            ai[0] = form;
+        }
+        break;
+    case 80:
+        ai[0] = s1;
+        break;
+    case 90: case 91:
+        to_utf8(ai68[0], s1, sizeof(s1));
+        to_utf8(ai68[1], s2, sizeof(s2));
+        ai[0] = s1, ai[1] = s2;
+        if (op == 91) {
+            to_utf8(ai68[2], s3, sizeof(s3));
+            ai[2] = s3;
+        }
+        break;
+    case 105:
+        if (in[1] == WF_NAME || in[1] == WF_INFO) {
+            to_utf8((uint32_t)(uint16_t)in[2] << 16 | (uint16_t)in[3], s1, 128);
+            put_ptr(in + 2, s1);
+        } else if (in[1] == WF_NEWDESK) {
+            io[0] = 1;
+            done = 1;
+        }
+        break;
+    case 110:
+        to_utf8(ai68[0], s1, sizeof(s1));
+        io[0] = rsrc68_load(ai68[0]);
+        done = 1;
+        break;
+    case 111:
+        if (rsc)
+            g68_free(rsc);
+        io[0] = rsc != 0;
+        rsc = 0;
+        set_global_rsc();
+        done = 1;
+        break;
+    case 112:
+        ret = get_addr(in[0], in[1]);
+        io[0] = ret != 0;
+        done = 1;
+        break;
+    case 113: {
+        uint32_t a = get_addr(in[0], in[1]);
+        if (a && in[0] != R_TREE && in[0] != R_STRING && in[0] != R_IMAGEDATA)
+            wl(a, ai68[0]);
+        io[0] = a != 0;
+        done = 1;
+        break;
+    }
+    case 114:
+        if (ai68[0])
+            obfix(A(ai68[0]) + 24u * (uint16_t)in[0]);
+        io[0] = 1;
+        done = 1;
+        break;
+    case 124: {                             /* shel_find */
+        char path[512];
+        io[0] = !find_file(ai68[0], path, sizeof(path));
+        if (io[0])
+            from_utf8(path, ai68[0], 128);
+        done = 1;
+        break;
+    }
+    case 125: {                             /* shel_envrn(where, name) */
+        char name[64];
+        to_utf8(ai68[1], name, sizeof(name));
+        size_t nl = strlen(name);
+        uint32_t e = rl(G.basepage + 0x2C), found = 0;
+        for (int g = 0; nl && g < 512 && rb(e); g++) {
+            uint32_t l = 0;
+            while (rb(e + l))
+                l++;
+            int same = 1;
+            for (size_t k = 0; k < nl; k++)
+                same &= (rb(e + k) | 0x20) == ((uint8_t)name[k] | 0x20);
+            if (same) {
+                found = e + (uint32_t)nl;
+                break;
+            }
+            e += l + 1;
+        }
+        if (ai68[0])
+            wl(ai68[0], found);
+        io[0] = 1;
+        done = 1;
+        break;
+    }
+    case 120:                               /* shel_read */
+        if (ai68[0])
+            from_utf8(G.prog, ai68[0], 128);
+        if (ai68[1])
+            memcpy(G.mem + A(ai68[1]), G.mem + G.basepage + 0x80, 128);
+        io[0] = 1;
+        done = 1;
+        break;
+    case 19:                                /* appl_exit: what it drew on the desktop redrawn */
+        form_dial(FMD_FINISH, 0, 0, 0, 0, 0, 0, scr_w, scr_h);
+        break;
+    default:
+        break;
+    }
+    if (!done) {
+        short ctl[5] = { op, 16, (short)rw(a_c + 4), 4, (short)rw(a_c + 8) };
+        AESPB apb = { ctl, NULL, in, io, ai, ao };
+        aes(&apb);
+        aes_out = ctl[2];
+        if (op == 20)
+            io[0] = key_set(io[0]);
+        else if (op == 25 && (io[0] & MU_KEYBD))
+            io[5] = key_set(io[5]);
+        if (tree)
+            unshadow(tree);
+        if (menu_tree && menu_tree->o != tree)
+            unshadow(menu_tree->o);
+        if ((op == 23 || (op == 25 && (io[0] & MU_MESAG))) && ai68[0])
+            words_out(msg, ai68[0], 8);
+        if (op == 11 && ai68[0]) {
+            short *buf = ai[0];
+            int n = in[1] < 0 ? 0 : in[1] > 1024 ? 1024 : in[1];
+            for (int k = 0; k < n / 2; k++)
+                ww(ai68[0] + 2u * k, (uint16_t)buf[k]);
+        }
+        if (op == 80 && io[0])
+            from_utf8(s1, ai68[0], strlen(s1) + 1);
+        if ((op == 90 || op == 91) && io[0]) {
+            from_utf8(s1, ai68[0], strlen(s1) + 1 < 128 ? strlen(s1) + 1 : 128);
+            from_utf8(s2, ai68[1], 13);
+        }
+        if (op == 10 && io[0] >= 0)
+            gem68_menu_title(G.prog);       /* the menu bar's first title: its name, and (68K) (D130) */
+        if (op == 10 && a_g && io[0] >= 0) {
+            ww(a_g, (uint16_t)gl_apversion);
+            ww(a_g + 2, 1);
+            ww(a_g + 4, (uint16_t)gl_apid);
+            ww(a_g + 20, 4);
+            screen_facts();
+            set_global_rsc();
+            G.gem = 1;
+        }
+    }
+    int nout = (int)rw(a_c + 4);
+    if (nout < aes_out)
+        nout = aes_out > 7 ? 7 : aes_out;
+    if (nout > 16)
+        nout = 16;
+    for (int k = 0; k < nout && a_out; k++)
+        ww(a_out + 2u * k, (uint16_t)io[k]);
+    if (op == 112 && a_ao)
+        wl(a_ao, ret);
+}
+
+/* ---- the VDI --------------------------------------------------------------------------- */
+
+#define FORMS 8
+static struct form {
+    uint32_t at;
+    short w, h;
+    MFDB m;
+} forms[FORMS];
+
+static struct form *form_of(uint32_t at, short w, short h, int make)
+{
+    struct form *free_one = NULL;
+    for (int i = 0; i < FORMS; i++) {
+        if (forms[i].at == at && forms[i].w == w && forms[i].h == h)
+            return &forms[i];
+        if (!forms[i].at && !free_one)
+            free_one = &forms[i];
+    }
+    if (!make)
+        return NULL;
+    if (!free_one) {
+        free_one = &forms[0];
+        free(forms[0].m.fd_addr);
+    }
+    short wd = (short)((w + 15) / 16);
+    void *px = calloc((size_t)wd * 16 * (size_t)(h > 0 ? h : 1), 4);
+    if (!px) {
+        free_one->at = 0;
+        return NULL;
+    }
+    *free_one = (struct form){ at, w, h, { px, w, h, wd, 0, 32, 0, 0, 0 } };
+    return free_one;
+}
+
+static void form_drop(uint32_t at, short w, short h)
+{
+    struct form *k = form_of(at, w, h, 0);
+    if (k) {
+        free(k->m.fd_addr);
+        k->at = 0;
+    }
+}
+
+static short point_of(uint8_t c)
+{
+    unsigned u = c < 0x80 ? c : G.cs[c - 0x80];
+    return (short)(u ? u : '?');
+}
+
+void vdi68(uint32_t pb)
+{
+    uint32_t a_c = rl(pb), a_in = rl(pb + 4), a_pt = rl(pb + 8), a_io = rl(pb + 12), a_po = rl(pb + 16);
+    if (!a_c)
+        return;
+    short c[16] = { 0 };
+    for (int k = 0; k < 11; k++)
+        c[k] = (short)rw(a_c + 2u * k);
+    short op = c[0];
+    int npt = c[1] < 0 ? 0 : c[1] > 512 ? 512 : c[1], nin = c[3] < 0 ? 0 : c[3] > 1024 ? 1024 : c[3];
+    static short in[1024], pt[1024], io[1024], po[1024];
+    for (int k = 0; k < nin && a_in; k++)
+        in[k] = (short)rw(a_in + 2u * k);
+    for (int k = 0; k < 2 * npt && a_pt; k++)
+        pt[k] = (short)rw(a_pt + 2u * k);
+    MFDB src, dst;
+    short *turned[2] = { NULL, NULL };
+    uint32_t form_at[2] = { 0, 0 };
+    size_t form_words[2] = { 0, 0 };
+    switch (op) {
+    case 8: case 116:
+        for (int k = 0; k < nin; k++)
+            in[k] = point_of((uint8_t)in[k]);
+        break;
+    case 11:
+        if (c[5] == 10)
+            for (int k = 2; k < nin; k++)
+                in[k] = point_of((uint8_t)in[k]);
+        break;
+    case 117:
+        in[0] = point_of((uint8_t)in[0]);
+        break;
+    case 109: case 110: case 121: {         /* two MFDBs: the program's forms' words turned */
+        MFDB *m[2] = { &src, &dst };
+        for (int j = 0; j < 2; j++) {
+            uint32_t f = (uint32_t)(uint16_t)c[7 + 2 * j] << 16 | (uint16_t)c[8 + 2 * j];
+            memset(m[j], 0, sizeof(MFDB));
+            if (f) {
+                uint32_t addr = rl(f);
+                m[j]->fd_w = (short)rw(f + 4), m[j]->fd_h = (short)rw(f + 6);
+                m[j]->fd_wdwidth = (short)rw(f + 8), m[j]->fd_stand = (short)rw(f + 10);
+                m[j]->fd_nplanes = (short)rw(f + 12);
+                if (addr) {
+                    form_at[j] = A(addr);
+                    form_words[j] = (size_t)(m[j]->fd_wdwidth > 0 ? m[j]->fd_wdwidth : 0) *
+                                    (size_t)(m[j]->fd_h > 0 ? m[j]->fd_h : 0) *
+                                    (size_t)(m[j]->fd_nplanes > 0 && m[j]->fd_nplanes <= 8 ? m[j]->fd_nplanes : 1);
+                }
+            }
+        }
+        MFDB *ps = &src, *pd = &dst;
+        if (op == 109 && !form_at[0] && form_at[1] && dst.fd_nplanes != 32) {
+            struct form *k = form_of(form_at[1], dst.fd_w, dst.fd_h, 1);
+            if (k)
+                pd = &k->m;
+        } else if (op == 109 && form_at[0] && !form_at[1] && form_of(form_at[0], src.fd_w, src.fd_h, 0)) {
+            ps = &form_of(form_at[0], src.fd_w, src.fd_h, 0)->m;
+        } else {
+            if (form_at[1])
+                form_drop(form_at[1], dst.fd_w, dst.fd_h);
+            for (int j = 0; j < 2; j++)
+                if (form_at[j]) {
+                    turned[j] = words_in(form_at[j], form_words[j]);
+                    m[j]->fd_addr = turned[j];
+                }
+        }
+        uint64_t a = (uint64_t)(uintptr_t)ps, b = (uint64_t)(uintptr_t)pd;
+        for (int k = 0; k < 4; k++)
+            c[7 + k] = (short)(a >> (16 * k)), c[11 + k] = (short)(b >> (16 * k));
+        break;
+    }
+    case 118: case 125: case 126: case 127: {   /* vex_*: kept, given back, never called */
+        static uint32_t vec[4];
+        int w = op == 118 ? 0 : op - 124;
+        uint32_t old = vec[w];
+        vec[w] = (uint32_t)(uint16_t)c[7] << 16 | (uint16_t)c[8];
+        ww(a_c + 18, (uint16_t)(old >> 16)), ww(a_c + 20, (uint16_t)old);
+        if (op == 118 && a_io) {
+            ww(a_io, 20);
+            ww(a_c + 8, 1);
+        }
+        return;
+    }
+    default:
+        break;
+    }
+    VDIPB vpb = { c, in, pt, io, po };
+    vdi(&vpb);
+    for (int j = 0; j < 2; j++) {
+        if (turned[j] && j == 1)
+            words_out(turned[j], form_at[j], form_words[j]);
+        free(turned[j]);
+    }
+    int nio = c[4] < 0 ? 0 : c[4] > 1024 ? 1024 : c[4], npo = c[2] < 0 ? 0 : c[2] > 512 ? 512 : c[2];
+    if (op == 130)
+        for (int k = 1; k < nio; k++) {
+            unsigned cp = (unsigned short)io[k];
+            uint8_t b = '?';
+            if (cp < 0x80)
+                b = (uint8_t)cp;
+            else
+                for (int i = 0; i < 128; i++)
+                    if (G.cs[i] == cp)
+                        b = (uint8_t)(0x80 + i);
+            io[k] = b;
+        }
+    for (int k = 0; k < nio && a_io; k++)
+        ww(a_io + 2u * k, (uint16_t)io[k]);
+    for (int k = 0; k < 2 * npo && a_po; k++)
+        ww(a_po + 2u * k, (uint16_t)po[k]);
+    ww(a_c + 4, (uint16_t)npo), ww(a_c + 8, (uint16_t)nio);
+    if (op == 1 || op == 100)
+        ww(a_c + 12, (uint16_t)c[6]);
+    if ((op == 1 || op == 100) && nio > 13 && a_io)
+        ww(a_io + 2u * 13, 16);
+    if (op == 102 && in[0] == 1 && nio > 4 && a_io)
+        ww(a_io + 2u * 4, 4);
+}
+
+/* ---- Line-A: its variables a block of zeros -------------------------------------------- */
+
+void linea(uint16_t op)
+{
+    if ((op & 0x0F) == 0) {                 /* $A000 init: A0 D0 the variables, A1 the fonts, A2 the routines */
+        m68k_set_reg(M68K_REG_D0, LINEA_VARS);
+        m68k_set_reg(M68K_REG_A0, LINEA_VARS);
+        m68k_set_reg(M68K_REG_A1, LINEA_VARS + 0x100);
+        m68k_set_reg(M68K_REG_A2, LINEA_VARS + 0x200);
+        ww(LINEA_VARS, 1);                  /* v_planes */
+        ww(LINEA_VARS + 2, 80);             /* v_lin_wr */
+        ww(LINEA_VARS - 46, 16);            /* v_cel_ht: the text cell, 8 by 16 */
+        ww(LINEA_VARS - 44, 79);            /* v_cel_mx: 80 columns (what a console asks: OpenCon's width) */
+        ww(LINEA_VARS - 42, 24);            /* v_cel_my: 25 rows */
+    }
+}

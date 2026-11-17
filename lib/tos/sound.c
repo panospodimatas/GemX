@@ -26,7 +26,7 @@
 #define LATENCY		100000		/* microseconds the device may hold (alsa-lib's set_params) */
 
 /* alsa-lib's, as <alsa/pcm.h> has them (declared here: libtos is built before alsa-lib) */
-enum { PCM_PLAYBACK = 0, FMT_U8 = 1, FMT_S16_LE = 2, ACCESS_RW_INTERLEAVED = 3 };
+enum { PCM_PLAYBACK = 0, FMT_U8 = 1, FMT_S16_LE = 2, ACCESS_RW_INTERLEAVED = 3, STATE_PREPARED = 2 };
 typedef long sframes_t;
 
 static struct alsa {
@@ -37,6 +37,8 @@ static struct alsa {
 	int (*pcm_drain)(void *);
 	int (*pcm_close)(void *);
 	int (*pcm_delay)(void *, sframes_t *);
+	int (*pcm_state)(void *);
+	int (*pcm_start)(void *);
 	int (*card_next)(int *);
 	int (*card_get_longname)(int, char **);
 } A;
@@ -64,6 +66,8 @@ static int load(void)
 	SYM(pcm_drain, "snd_pcm_drain");
 	SYM(pcm_close, "snd_pcm_close");
 	SYM(pcm_delay, "snd_pcm_delay");
+	SYM(pcm_state, "snd_pcm_state");
+	SYM(pcm_start, "snd_pcm_start");
 	SYM(card_next, "snd_card_next");
 	SYM(card_get_longname, "snd_card_get_longname");
 #undef SYM
@@ -134,6 +138,10 @@ long snd_write(int s, const void *data, unsigned long bytes)
 		}
 		done += (unsigned long)w * st->frame;
 	}
+	/* playing from its first samples, as OpenTOS's server did: alsa-lib waits for a full buffer
+	 * (LATENCY), which a program keeping less queued (GEM68's YM, 40 ms) never reaches */
+	if (done && A.pcm_state(st->pcm) == STATE_PREPARED)
+		A.pcm_start(st->pcm);
 	return (long)done;
 }
 

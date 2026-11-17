@@ -1,0 +1,482 @@
+/* OpenTOS -- GEM68's TRAP #1: GEMDOS, an Atari program's, over the system's
+ * (G11, design.md D13, D77); OpenTOS's (C9c): over OpenTOS's own GEMDOS.
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * The arguments are on the program's stack, big-endian, the function's
+ * number first; D0 the answer, TOS's error codes, as OpenTOS's GEMDOS
+ * gives them.  Names are the Atari's character set, UTF-8 to the system;
+ * a DTA is TOS's 44 bytes, big-endian, its name 8.3 in the set; buffers
+ * are the program's memory, bytes as they are.  Memory is the ST's:
+ * Malloc and Mxalloc from the TPA's top (gem68.c).  The drives are the
+ * system's own (C9b2: no T:).
+ */
+#include <ctype.h>
+#include <osbind.h>
+#include <sys/stat.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include "gem68.h"
+#include "m68k.h"
+
+/* a string of the program's, the Atari's set, as UTF-8 */
+void to_utf8(uint32_t addr, char *out, size_t cap)
+{
+    size_t k = 0;
+    for (uint32_t a = addr; addr && k + 4 < cap; a++) {
+        uint8_t c = rb(a);
+        if (!c)
+            break;
+        unsigned u = c < 0x80 ? c : G.cs[c - 0x80];
+        if (!u)
+            u = '?';
+        if (u < 0x80)
+            out[k++] = (char)u;
+        else if (u < 0x800)
+            out[k++] = (char)(0xC0 | u >> 6), out[k++] = (char)(0x80 | (u & 0x3F));
+        else
+            out[k++] = (char)(0xE0 | u >> 12), out[k++] = (char)(0x80 | ((u >> 6) & 0x3F)),
+            out[k++] = (char)(0x80 | (u & 0x3F));
+    }
+    out[k] = 0;
+}
+
+/* UTF-8 into the program's memory in its set, at most room bytes with the NUL -> its length */
+size_t from_utf8(const char *in, uint32_t addr, size_t room)
+{
+    size_t k = 0;
+    const unsigned char *p = (const unsigned char *)in;
+    while (*p && k + 1 < room) {
+        unsigned u = *p++;
+        if (u >= 0xC0 && *p) {
+            int more = u >= 0xF0 ? 3 : u >= 0xE0 ? 2 : 1;
+            u &= 0x3F >> more;
+            for (; more && *p; more--)
+                u = u << 6 | (*p++ & 0x3F);
+        }
+        uint8_t b = '?';
+        if (u < 0x80)
+            b = (uint8_t)u;
+        else
+            for (int i = 0; i < 128; i++)
+                if (G.cs[i] == u)
+                    b = (uint8_t)(0x80 + i);
+        wb(addr + k++, b);
+    }
+    wb(addr + k, 0);
+    return k;
+}
+
+/* ---- Gem-X (X12): drive C:, the program's only one ----
+ * C: is a folder: ~/Atari when the program is inside it (C:'s root ~/Atari, the program's folder its path), else
+ * the program's own folder (so the files beside it are its C:\).  A program's names -- "C:\GAMES\HI.DAT",
+ * "\DATA", "SCORES.DAT", with or without a drive, \ or / -- are taken from C:'s root or its current path, "." and
+ * ".." resolved (never above the root), then given to libtos as the folder's Linux path; the kernel's case folding
+ * makes HI.DAT the hi.dat there.  Fsfirst's names come back the old way: upper case, 8.3. */
+static char croot[1024];                    /* C:'s root, a Linux path, no / at its end */
+static char cpath[256];                     /* its current path, "\GAMES" ("" its root) */
+
+void gem68_drive(const char *program)
+{
+    char prog[1024], atari[1024];
+    const char *home = getenv("HOME");
+    snprintf(atari, sizeof(atari), "%s/Atari", home && home[0] == '/' ? home : "/tmp");
+    mkdir(atari, 0755);
+    if (!realpath(program, prog))
+        snprintf(prog, sizeof(prog), "%s", program);
+    char *sl = strrchr(prog, '/');
+    if (sl)
+        *sl = 0;                            /* (its folder) */
+    size_t l = strlen(atari);
+    if (!strncmp(prog, atari, l) && (prog[l] == '/' || prog[l] == 0)) {
+        snprintf(croot, sizeof(croot), "%s", atari);
+        snprintf(cpath, sizeof(cpath), "%s", prog + l);
+    } else {
+        snprintf(croot, sizeof(croot), "%s", prog[0] ? prog : "/");
+        cpath[0] = 0;
+    }
+    for (char *c = cpath; *c; c++)
+        if (*c == '/')
+            *c = '\\';
+}
+
+/* TOS's NAME on C: as its path from C:'s root, "\A\B" ("" the root): "." and ".." resolved */
+static void tos_abs(const char *name, char *out, size_t cap)
+{
+    char t[600], *seg[64];
+    int n = 0;
+    const char *p = name;
+    if (((p[0] >= 'A' && p[0] <= 'Z') || (p[0] >= 'a' && p[0] <= 'z')) && p[1] == ':')
+        p += 2;                             /* (a drive: C:'s, the only one) */
+    if (*p == '\\' || *p == '/')
+        snprintf(t, sizeof(t), "%s", p);
+    else
+        snprintf(t, sizeof(t), "%s\\%s", cpath, p);
+    for (char *s = strtok(t, "\\/"); s && n < 64; s = strtok(NULL, "\\/")) {
+        if (!strcmp(s, "."))
+            continue;
+        if (!strcmp(s, "..")) {
+            if (n)
+                n--;
+            continue;
+        }
+        seg[n++] = s;
+    }
+    out[0] = 0;
+    for (int k = 0; k < n; k++)
+        snprintf(out + strlen(out), cap - strlen(out), "\\%s", seg[k]);
+}
+
+/* a name of the program's (the Atari's set) as the Linux path of its file in C:'s folder */
+static void name_of(uint32_t addr, char *out, size_t cap)
+{
+    char t[512], rel[600];
+    to_utf8(addr, t, sizeof(t));
+    tos_abs(t, rel, sizeof(rel));
+    snprintf(out, cap, "%s%s", croot, rel);
+    for (char *c = out + strlen(croot); *c; c++)
+        if (*c == '\\')
+            *c = '/';
+}
+
+/* a long name as TOS's 8.3, upper case ("Report 2026.txt": "REPORT 2.TXT"; a name with no dot as it is, cut) */
+static void name83(const char *in, char *out, size_t cap)
+{
+    const char *dot = strrchr(in, '.');
+    size_t base = dot && dot != in ? (size_t)(dot - in) : strlen(in), k = 0;
+    for (size_t i = 0; i < base && i < 8 && k + 1 < cap; i++)
+        out[k++] = (char)toupper((unsigned char)in[i]);
+    if (dot && dot != in && dot[1])
+        for (size_t i = 0; dot[i] && i < 4 && k + 1 < cap; i++)
+            out[k++] = (char)toupper((unsigned char)dot[i]);
+    out[k] = 0;
+}
+
+static uint32_t dta;                        /* Fsetdta's: TOS's DTA in the program's memory */
+static _DTA native_dta;                     /* OpenTOS's, where its GEMDOS writes */
+
+/* OpenTOS's DTA into TOS's: the reserved bytes as they are (the search's
+ * own), the attribute, time, date, size big-endian, the name in the set
+ * in its 14 bytes (a long name cut: TOS's are 8.3) */
+static void dta_out(void)
+{
+    if (!dta)
+        return;
+    memcpy(G.mem + A(dta), native_dta.dta_reserved, 21);
+    wb(dta + 21, native_dta.dta_attribute);
+    ww(dta + 22, native_dta.dta_time);
+    ww(dta + 24, native_dta.dta_date);
+    wl(dta + 26, native_dta.dta_size);
+    char n83[16];
+    if (!strcmp(native_dta.dta_name, ".") || !strcmp(native_dta.dta_name, ".."))
+        snprintf(n83, sizeof(n83), "%s", native_dta.dta_name);
+    else
+        name83(native_dta.dta_name, n83, sizeof(n83));  /* (Gem-X, X12: the old view of C:) */
+    from_utf8(n83, dta + 30, 14);
+}
+
+static uint32_t gemdos_do(uint32_t sp);
+
+/* GEM68TRACE: each GEMDOS call and its answer */
+uint32_t gemdos68(uint32_t sp)
+{
+    static int tracing = -1;
+    if (tracing < 0)
+        tracing = getenv("GEM68TRACE") != NULL;
+    uint32_t r = gemdos_do(sp);
+    if (tracing)
+        fprintf(stderr, "GEM68: GEMDOS %02Xh (%04X %04X %04X %04X %04X) -> %d\n", rw(sp), rw(sp + 2), rw(sp + 4),
+                rw(sp + 6), rw(sp + 8), rw(sp + 10), (int)r);
+    return r;
+}
+
+/* a native answer as the program's D0 */
+static uint32_t ans(long r)
+{
+    return (uint32_t)r;
+}
+
+static uint32_t gemdos_do(uint32_t sp)
+{
+    uint16_t fn = rw(sp);
+    char n1[512], n2[512];
+    long r;
+    switch (fn) {
+    case 0x00:                              /* Pterm0 */
+        G.exit_code = 0;
+        G.ended = 1;
+        m68k_end_timeslice();
+        return 0;
+    case 0x4C:                              /* Pterm(code) */
+        G.exit_code = (int16_t)rw(sp + 2);
+        G.ended = 1;
+        m68k_end_timeslice();
+        return 0;
+    case 0x31:                              /* Ptermres: no resident programs here */
+        G.exit_code = (int16_t)rw(sp + 6);
+        G.ended = 1;
+        m68k_end_timeslice();
+        return 0;
+    case 0x01: {                            /* Cconin */
+        int k = con_in(1);
+        con_out((const uint8_t *)&(uint8_t){ (uint8_t)k }, 1);
+        return (uint32_t)k;
+    }
+    case 0x02: {                            /* Cconout(c) */
+        uint8_t c = (uint8_t)rw(sp + 2);
+        con_out(&c, 1);
+        return 0;
+    }
+    case 0x03:                              /* Cauxin */
+        return (uint32_t)(Cauxin() & 0xFF);
+    case 0x04:                              /* Cauxout */
+        Cauxout(rw(sp + 2) & 0xFF);
+        return 0;
+    case 0x05:                              /* Cprnout */
+        return ans(Cprnout(rw(sp + 2) & 0xFF));
+    case 0x06: {                            /* Crawio(c): FFh reads */
+        uint16_t c = rw(sp + 2);
+        if ((c & 0xFF) == 0xFF) {
+            int k = con_in(0);
+            return k < 0 ? 0 : (uint32_t)k;
+        }
+        uint8_t b = (uint8_t)c;
+        con_out(&b, 1);
+        return 0;
+    }
+    case 0x07:                              /* Crawcin */
+    case 0x08:                              /* Cnecin */
+        return (uint32_t)con_in(1);
+    case 0x09: {                            /* Cconws(string) */
+        uint32_t s = rl(sp + 2);
+        size_t len = 0;
+        while (s && rb(s + len) && len < 65536)
+            len++;
+        con_out(G.mem + A(s), len);
+        return (uint32_t)len;
+    }
+    case 0x0A: {                            /* Cconrs(buffer): room, count, the line */
+        uint32_t b = rl(sp + 2);
+        int room = rb(b), k = 0;
+        for (;;) {
+            int c = con_in(1) & 0xFF;
+            if (c == '\r' || c == '\n')
+                break;
+            if (c == 8) {
+                if (k) {
+                    k--;
+                    con_out((const uint8_t *)"\b \b", 3);
+                }
+                continue;
+            }
+            if (k < room) {
+                wb(b + 2 + k++, (uint8_t)c);
+                con_out((const uint8_t *)&(uint8_t){ (uint8_t)c }, 1);
+            }
+        }
+        wb(b + 1, (uint8_t)k);
+        con_out((const uint8_t *)"\r\n", 2);
+        return (uint32_t)k;
+    }
+    case 0x0B:                              /* Cconis */
+        return con_in(-1) > 0 ? 0xFFFFFFFFu : 0;
+    case 0x0E:                              /* Dsetdrv(drive) -> the drives: C: alone (Gem-X, X12) */
+        return 1u << 2;
+    case 0x10: case 0x11: case 0x12: case 0x13:     /* Cconos, Cprnos, Cauxis, Cauxos */
+        return 0xFFFFFFFFu;
+    case 0x19:                              /* Dgetdrv: C: */
+        return 2;
+    case 0x1A:                              /* Fsetdta(dta) */
+        dta = rl(sp + 2);
+        return 0;
+    case 0x2F:                              /* Fgetdta */
+        return dta ? dta : G.basepage + 0x80;
+    case 0x20: {                            /* Super(stack): the supervisor mode, its stack */
+        uint32_t s = rl(sp + 2);
+        uint32_t sr = m68k_get_reg(NULL, M68K_REG_SR);
+        if (s == 1)
+            return sr & 0x2000 ? 0xFFFFFFFFu : 0;
+        if (!(sr & 0x2000)) {               /* user -> supervisor: SSP the user's, or s */
+            uint32_t usp = m68k_get_reg(NULL, M68K_REG_A7);
+            uint32_t old_ssp = m68k_get_reg(NULL, M68K_REG_ISP);
+            m68k_set_reg(M68K_REG_USP, usp);
+            m68k_set_reg(M68K_REG_SR, sr | 0x2000);
+            m68k_set_reg(M68K_REG_A7, s ? s : usp);
+            return old_ssp;
+        }
+        uint32_t cur = m68k_get_reg(NULL, M68K_REG_A7);   /* back to user mode: the stack goes on as */
+        m68k_set_reg(M68K_REG_SR, sr & ~0x2000u);           /* it was (USP the SP now, TOS's way), SSP */
+        m68k_set_reg(M68K_REG_A7, cur);                     /* the one given */
+        m68k_set_reg(M68K_REG_ISP, s);
+        return 0;
+    }
+    case 0x2A: {                            /* Tgetdate: DOS's packed date */
+        time_t t = time(NULL);
+        struct tm *tm = localtime(&t);
+        return (uint32_t)((tm->tm_year - 80) << 9 | (tm->tm_mon + 1) << 5 | tm->tm_mday);
+    }
+    case 0x2C: {                            /* Tgettime */
+        time_t t = time(NULL);
+        struct tm *tm = localtime(&t);
+        return (uint32_t)(tm->tm_hour << 11 | tm->tm_min << 5 | tm->tm_sec / 2);
+    }
+    case 0x2B: case 0x2D:                   /* Tsetdate, Tsettime: the system's clock is the system's */
+        return 0;
+    case 0x30:                              /* Sversion: GEMDOS 0.30 (TOS 2.06's), bytes swapped */
+        return 0x3000;
+    case 0x36: {                            /* Dfree(buf, drive): free clusters, all, sector size, per cluster */
+        _DISKINFO di;
+        uint32_t b = rl(sp + 2);
+        r = Dfree(&di, rw(sp + 6));
+        if (r < 0)
+            return ans(r);
+        wl(b, (uint32_t)di.b_free), wl(b + 4, (uint32_t)di.b_total), wl(b + 8, (uint32_t)di.b_secsiz),
+        wl(b + 12, (uint32_t)di.b_clsiz);
+        return 0;
+    }
+    case 0x39:                              /* Dcreate */
+        name_of(rl(sp + 2), n1, sizeof(n1));
+        return ans(Dcreate(n1));
+    case 0x3A:                              /* Ddelete */
+        name_of(rl(sp + 2), n1, sizeof(n1));
+        return ans(Ddelete(n1));
+    case 0x3B: {                            /* Dsetpath: C:'s current path, a folder there */
+        char t[512], rel[600];
+        struct stat st;
+        to_utf8(rl(sp + 2), t, sizeof(t));
+        tos_abs(t, rel, sizeof(rel));
+        name_of(rl(sp + 2), n1, sizeof(n1));
+        if (stat(n1, &st) != 0 || !S_ISDIR(st.st_mode) || strlen(rel) >= sizeof(cpath))
+            return (uint32_t)-34;           /* EPTHNF */
+        snprintf(cpath, sizeof(cpath), "%s", rel);
+        return 0;
+    }
+    case 0x3C:                              /* Fcreate(name, attr) */
+        name_of(rl(sp + 2), n1, sizeof(n1));
+        return ans(Fcreate(n1, rw(sp + 6)));
+    case 0x3D:                              /* Fopen(name, mode) */
+        name_of(rl(sp + 2), n1, sizeof(n1));
+        return ans(Fopen(n1, rw(sp + 6) & 0xFF));
+    case 0x3E:                              /* Fclose(handle): the standard ones stay */
+        if ((int16_t)rw(sp + 2) < 6)
+            return 0;
+        return ans(Fclose((int16_t)rw(sp + 2)));
+    case 0x3F: {                            /* Fread(handle, count, buf) */
+        int h = (int16_t)rw(sp + 2);
+        uint32_t n = rl(sp + 4), b = rl(sp + 8);
+        if (A(b) + n > MEM_SIZE)
+            return (uint32_t)-40;
+        if (h == 0) {                       /* the console's: a line, as GEMDOS reads one */
+            uint32_t k = 0;
+            while (k < n) {
+                int c = con_in(1) & 0xFF;
+                con_out((const uint8_t *)&(uint8_t){ (uint8_t)c }, 1);
+                wb(b + k++, (uint8_t)c);
+                if (c == '\r') {
+                    if (k < n)
+                        wb(b + k++, '\n');
+                    con_out((const uint8_t *)"\n", 1);
+                    break;
+                }
+            }
+            return k;
+        }
+        return ans(Fread(h, n, G.mem + A(b)));
+    }
+    case 0x40: {                            /* Fwrite(handle, count, buf) */
+        int h = (int16_t)rw(sp + 2);
+        uint32_t n = rl(sp + 4), b = rl(sp + 8);
+        if (A(b) + n > MEM_SIZE)
+            return (uint32_t)-40;
+        if (h == 1 || h == 2 || h == -1) {  /* the console's: VT52, the Atari's set */
+            con_out(G.mem + A(b), n);
+            return n;
+        }
+        return ans(Fwrite(h, n, G.mem + A(b)));
+    }
+    case 0x41:                              /* Fdelete */
+        name_of(rl(sp + 2), n1, sizeof(n1));
+        return ans(Fdelete(n1));
+    case 0x42:                              /* Fseek(offset, handle, mode) */
+        return ans(Fseek((int32_t)rl(sp + 2), (int16_t)rw(sp + 6), rw(sp + 8)));
+    case 0x43:                              /* Fattrib(name, set, attr) */
+        name_of(rl(sp + 2), n1, sizeof(n1));
+        return ans(Fattrib(n1, rw(sp + 6), rw(sp + 8)));
+    case 0x44:                              /* Mxalloc(amount, mode): ST-RAM, Fast RAM, or either */
+    case 0x48: {                            /* Malloc(amount): -1 the largest; Fast RAM first if the program's flags say so */
+        int32_t n = (int32_t)rl(sp + 2);
+        int mode = fn == 0x44 ? rw(sp + 6) & 3 : (G.prgflags & 4 ? 3 : 0);
+        if (n == -1)
+            return g68_largest_mode(mode);
+        return g68_alloc_mode((uint32_t)n, mode);
+    }
+    case 0x49:                              /* Mfree(block) */
+        return (uint32_t)g68_free(rl(sp + 2));
+    case 0x4A: {                            /* Mshrink(0, block, size): the program's own block */
+        uint32_t blk = rl(sp + 4), n = rl(sp + 8);
+        if (blk == G.basepage)
+            G.heap_next = blk + n;
+        return 0;
+    }
+    case 0x45:                              /* Fdup */
+        return ans(Fdup((int16_t)rw(sp + 2)));
+    case 0x46:                              /* Fforce(std, handle) */
+        return ans(Fforce((int16_t)rw(sp + 2), (int16_t)rw(sp + 4)));
+    case 0x47: {                            /* Dgetpath(buf, drive): C:'s current path */
+        uint16_t d = rw(sp + 6);
+        if (d != 0 && d != 3)               /* (0 the current drive, 3 C:) */
+            return (uint32_t)-46;           /* EDRIVE */
+        from_utf8(cpath, rl(sp + 2), 128);
+        return 0;
+    }
+    case 0x4B: {                            /* Pexec(mode, name, tail, env): 0 load and go */
+        uint16_t mode = rw(sp + 2);
+        if (mode != 0)
+            return (uint32_t)-32;           /* EINVFN: no other mode here yet */
+        name_of(rl(sp + 4), n1, sizeof(n1));
+        uint32_t t = rl(sp + 8);
+        char tail[130];
+        int len = t ? rb(t) : 0;
+        if (len > 125)
+            len = 125;
+        tail[0] = (char)len;
+        for (int i = 0; i < len; i++)
+            tail[1 + i] = (char)rb(t + 1 + i);
+        tail[1 + len] = 0;
+        return ans(Pexec(0, n1, tail, NULL)); /* an Atari program GEM68 again, in a process of its own */
+    }
+    case 0x4E: {                            /* Fsfirst(pattern, attr) */
+        name_of(rl(sp + 2), n1, sizeof(n1));
+        Fsetdta(&native_dta);
+        if (!dta)
+            dta = G.basepage + 0x80;
+        r = Fsfirst(n1, rw(sp + 6));
+        if (r >= 0)
+            dta_out();
+        return ans(r);
+    }
+    case 0x4F:                              /* Fsnext */
+        Fsetdta(&native_dta);
+        r = Fsnext();
+        if (r >= 0)
+            dta_out();
+        return ans(r);
+    case 0x56:                              /* Frename(0, old, new) */
+        name_of(rl(sp + 4), n1, sizeof(n1));
+        name_of(rl(sp + 8), n2, sizeof(n2));
+        return ans(Frename(0, n1, n2));
+    case 0x57: {                            /* Fdatime(timeptr, handle, set): time, date words */
+        uint32_t p = rl(sp + 2);
+        unsigned short td[2] = { rw(p), rw(p + 2) };
+        r = Fdatime(td, (int16_t)rw(sp + 6), rw(sp + 8));
+        if (r < 0)
+            return ans(r);
+        if (!rw(sp + 8))
+            ww(p, td[0]), ww(p + 2, td[1]);
+        return 0;
+    }
+    default:
+        return (uint32_t)-32;               /* EINVFN */
+    }
+}
