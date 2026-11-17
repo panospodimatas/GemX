@@ -1,0 +1,62 @@
+# res_screenshot, el: its words (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+
+#. Screenshot
+msgid "TXT_SCREENSHOT"
+msgstr "Στιγμιότυπο"
+
+#. File
+msgid "TXT_FILE"
+msgstr "Αρχείο"
+
+#. Take screenshot
+msgid "TXT_TAKE_MENU"
+msgstr "Λήψη στιγμιότυπου"
+
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Έξοδος"
+
+#. Take:
+msgid "TXT_WHAT"
+msgstr "Λήψη:"
+
+#. The whole screen
+msgid "TXT_WHOLE"
+msgstr "Ολόκληρη η οθόνη"
+
+#. The front window
+msgid "TXT_WINDOW"
+msgstr "Το μπροστινό παράθυρο"
+
+#. Wait 5 seconds first
+msgid "TXT_WAIT"
+msgstr "Αναμονή 5 δευτερολέπτων πρώτα"
+
+#. Take
+msgid "TXT_TAKE"
+msgstr "Λήψη"
+
+#. Open in Preview
+msgid "TXT_SHOW"
+msgstr "Άνοιγμα στην Προεπισκόπηση"
+
+#. Pictures are kept in %s.
+msgid "TXT_WHERE"
+msgstr "Οι εικόνες φυλάσσονται στο %s."
+
+#. Saved: %s (%dx%d)
+msgid "TXT_SAVED"
+msgstr "Αποθηκεύτηκε: %s (%dx%d)"
+
+#. Not saved: %s
+msgid "TXT_NOT_SAVED"
+msgstr "Δεν αποθηκεύτηκε: %s"
+
+#. Screenshot %s.png
+msgid "TXT_NAME"
+msgstr "Στιγμιότυπο %s.png"

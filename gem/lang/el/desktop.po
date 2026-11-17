@@ -27,6 +27,12 @@ msgstr "Σημειώσεις"
 msgid "Preview"
 msgstr "Προεπισκόπηση"
 
+msgid "Activity"
+msgstr "Δραστηριότητα"
+
+msgid "Screenshot"
+msgstr "Στιγμιότυπο"
+
 msgid "Trash"
 msgstr "Κάδος"
 

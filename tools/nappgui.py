@@ -30,7 +30,8 @@ LIBS = ['sewer', 'osbs', 'core', 'geom2d', 'draw2d', 'osgui', 'gui', 'inet', 'os
 OUT = os.path.join(gemx.OUT, 'nappgui')
 OBJ = os.path.join(gemx.OBJ, 'nappgui')
 NRC = os.path.join(hostw.HOST, 'bin', 'nrc.exe')
-APPS = ['notepad', 'calendar', 'contacts', 'reminders', 'notes', 'preview']  # apps/NAME -> Name.gbx/Name.prg
+APPS = ['notepad', 'calendar', 'contacts', 'reminders', 'notes', 'preview', 'activity',
+        'screenshot']  # apps/NAME -> Name.gbx/Name.prg
 # the documents each opens, its NAME.inf's types: the Desktop opens them with it (X11f0)
 TYPES = {'notepad': '*.txt,*.md,*.c,*.h,*.cc,*.cpp,*.py,*.sh,*.inf,*.ini,*.conf,*.log,*.json,*.xml,*.css,*.js',
          'calendar': '*.ics', 'contacts': '*.vcf,*.vcard',
