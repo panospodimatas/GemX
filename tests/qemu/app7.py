@@ -64,7 +64,7 @@ def main(argv):
     os.makedirs(OUT, exist_ok=True)
     disk = os.path.join(base0.OUT, 'run.img')
     shutil.copyfile(src, disk)
-    shutil.copy(os.path.join(base0.QEMU_DIR, 'share', 'edk2-i386-vars.fd'), os.path.join(base0.OUT, 'efivars.fd'))
+    shutil.copy(base0.VARS, os.path.join(base0.OUT, 'efivars.fd'))
     kh = os.path.join(base0.OUT, 'known_hosts')
     if os.path.exists(kh):
         os.remove(kh)

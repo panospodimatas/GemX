@@ -51,6 +51,10 @@ def phases():
     return set(v.upper().split(',')) if v else None
 
 
+# packages whose line sits outside their phase's section (gemx-gem last in the list: GEM's files after the others')
+PLACED = {'gemx-gem': 'X5'}
+
+
 def read_list():
     """[(package, [wanted paths])] in the list's order, of the phases taken (phases())."""
     out = []
@@ -59,7 +63,7 @@ def read_list():
         m = re.match(r'#\s*(X\d+):', line)
         if m:
             phase = m.group(1)
-        if take is not None and phase not in take and not line.startswith(('musl', 'llvm-runtime', 'gemx-init')):
+        if take is not None and PLACED.get(line.split(' ', 1)[0], phase) not in take and                 not line.startswith(('musl', 'llvm-runtime', 'gemx-init')):
             continue
         w = line.split('#', 1)[0].split()
         if w:

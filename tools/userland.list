@@ -48,6 +48,7 @@ pixman
 freetype
 fribidi
 glib
+icu             /System/lib/libicuuc.so.78 /System/share/icu/78.3/icudt78l.dat
 harfbuzz
 fontconfig      /System/Settings/fonts/fonts.conf
 cairo
@@ -90,7 +91,6 @@ libnl           /System/lib/libnl-3.so.200 /System/lib/libnl-genl-3.so.200
 wpa_supplicant  wpa_supplicant wpa_cli
 
 # X10: WPE WebKit, its libraries, GStreamer, NetsurfWPE
-icu             /System/lib/libicuuc.so.78 /System/share/icu/78.3/icudt78l.dat
 libjpeg-turbo
 libwebp
 lcms2

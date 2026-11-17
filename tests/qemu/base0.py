@@ -18,6 +18,7 @@ QEMU_DIR = r'C:\Program Files\qemu'
 ARCH = os.environ.get('GEMX_ARCH', 'x86_64')     # (X13b: aarch64 on QEMU's virt machine, under TCG)
 QEMU = os.path.join(QEMU_DIR, 'qemu-system-%s.exe' % ARCH)
 SLOW = 1 if ARCH == 'x86_64' else 6               # (TCG emulating arm64: the waits that much longer)
+VARS = os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if ARCH == 'x86_64' else 'edk2-arm-vars.fd')  # (the firmware's variables, copied per run)
 OUT = os.path.join('D:\\claudelocal', 'gemx', 'out' if ARCH == 'x86_64' else 'out-' + ARCH, 'base0')
 PORT = 2231 if ARCH == "x86_64" else 2241     # (arm64 beside an x86 gate: its own port)
 SSH = shutil.which('ssh') or r'C:\Program Files\Git\usr\bin\ssh.exe'
@@ -57,7 +58,7 @@ class Machine:
             with socket.socket() as s:
                 s.bind(('127.0.0.1', 0))
                 self.qmp_port = s.getsockname()[1]
-            args += ['-vga', 'none', '-device', 'virtio-gpu-pci,xres=1024,yres=768', '-device', 'virtio-keyboard-pci',
+            args += (['-vga', 'none'] if ARCH == 'x86_64' else []) + ['-device', 'virtio-gpu-pci,xres=1024,yres=768', '-device', 'virtio-keyboard-pci',
                      '-device', 'virtio-mouse-pci', '-device', 'virtio-tablet-pci', '-qmp', 'tcp:127.0.0.1:%d,server=on,wait=off' % self.qmp_port]
         else:
             args += ['-vga', vga] if ARCH == 'x86_64' else []     # upd0: 'none', a machine with no display (virt: none)
@@ -332,8 +333,7 @@ def main(argv):
         sys.exit('base0: no %s (py -I tools\\mkdisk.py base0)' % src)
     disk = os.path.join(OUT, 'run.img')
     shutil.copyfile(src, disk)
-    shutil.copy(os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if ARCH == 'x86_64' else 'edk2-arm-vars.fd'),
-                os.path.join(OUT, 'efivars.fd'))
+    shutil.copy(VARS, os.path.join(OUT, 'efivars.fd'))
     kh = os.path.join(OUT, 'known_hosts')
     if os.path.exists(kh):
         os.remove(kh)

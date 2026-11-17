@@ -45,14 +45,14 @@ def main(argv):
                         ['-L' + os.path.join(gemx.OUT, 'gem'), '-laes', '-lvdi', '-ltos'], flags=gemx.gem_flags())
     disk = os.path.join(base0.OUT, 'run.img')
     shutil.copyfile(src, disk)
-    shutil.copy(os.path.join(base0.QEMU_DIR, 'share', 'edk2-i386-vars.fd'), os.path.join(base0.OUT, 'efivars.fd'))
+    shutil.copy(base0.VARS, os.path.join(base0.OUT, 'efivars.fd'))
     kh = os.path.join(base0.OUT, 'known_hosts')
     if os.path.exists(kh):
         os.remove(kh)
     m = base0.Machine(disk, 6, gem=True)
     ssh = base0.ssh
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120 * base0.SLOW), '%.1f s' % (time.time() - m.t0))
         check('virtio-gpu loaded by its alias', re.search(r'^Gem-X INIT: module virtio_gpu$', m.text(), re.M) is not None)
         check('SSH', base0.ssh_ready())
         r, o = ssh('stat -f "%Su %Sp" /dev/dri/card0; ls /System/Fonts/UNIFONT.OTF /System/GEM/share/themes/tos4.theme')
@@ -63,7 +63,7 @@ def main(argv):
         ssh('cd /tmp; rm -f /tmp/draw.done; (%s /X ~/gemt/draw > /tmp/gem.out 2>&1; echo "GEM.PRG ended with $?" >> '
             '/tmp/gem.out) </dev/null >/dev/null 2>&1 &' % GEM)
         o = ''
-        for _ in range(60):
+        for _ in range(60 * base0.SLOW):
             time.sleep(1)
             r, o = ssh('cat /tmp/gem.out')
             if 'DRAW: drawn' in o or 'ended with' in o:
@@ -74,7 +74,7 @@ def main(argv):
         check('GEM.PRG on the display (KMS); DRAW drew', 'DRAW: drawn' in o and 'GEM: display' in o, o[-300:])
         check('GEM.PRG: atomic modesetting on the primary plane (X7)', 'GEM: atomic modesetting, primary plane' in o,
               o[-300:])
-        time.sleep(1.0)                             # the copier's next pass
+        time.sleep(1.0 * base0.SLOW)                # the copier's next pass
         w, h, px = m.screendump(os.path.join(OUT, 'screen.ppm'))
         base0.png_from_ppm(os.path.join(OUT, 'screen.ppm'), os.path.join(OUT, 'screen.png'))
         print('  screendump %dx%d: %s' % (w, h, os.path.join(OUT, 'screen.png')))
@@ -86,7 +86,7 @@ def main(argv):
         bg = px(w - 20, h - 20)
         check('the desktop around them, drawn by GEM.PRG', bg != (0, 0, 0) and not near(bg, red), str(bg))
         ssh(': > /tmp/draw.done')
-        for _ in range(30):
+        for _ in range(30 * base0.SLOW):
             r, o = ssh('cat /tmp/gem.out')
             if 'ended with' in o:
                 break
@@ -96,7 +96,7 @@ def main(argv):
         w2, h2, px2 = m.screendump(os.path.join(OUT, 'after.ppm'))
         check('the console back after GEM.PRG', not near(px2(200, 150), (255, 0, 0)), str(px2(200, 150)))
         ssh('poweroff')
-        m.ended(60)
+        m.ended(60 * base0.SLOW)
     finally:
         m.kill()
     print('gem0b: %d of %d checks passed' % (sum(checks), len(checks)))
