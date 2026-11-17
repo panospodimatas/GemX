@@ -1,0 +1,90 @@
+# res_preview, el: its words (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+
+#. Preview
+msgid "TXT_PREVIEW"
+msgstr "Προεπισκόπηση"
+
+#. File
+msgid "TXT_FILE"
+msgstr "Αρχείο"
+
+#. View
+msgid "TXT_VIEW"
+msgstr "Προβολή"
+
+#. Go
+msgid "TXT_GO"
+msgstr "Μετάβαση"
+
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr "Άνοιγμα..."
+
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Έξοδος"
+
+#. Zoom in
+msgid "TXT_ZOOM_IN"
+msgstr "Μεγέθυνση"
+
+#. Zoom out
+msgid "TXT_ZOOM_OUT"
+msgstr "Σμίκρυνση"
+
+#. Actual size
+msgid "TXT_ACTUAL"
+msgstr "Πραγματικό μέγεθος"
+
+#. Fit
+msgid "TXT_FIT"
+msgstr "Προσαρμογή"
+
+#. Next page
+msgid "TXT_NEXT"
+msgstr "Επόμενη σελίδα"
+
+#. Previous page
+msgid "TXT_PREV"
+msgstr "Προηγούμενη σελίδα"
+
+#. First page
+msgid "TXT_FIRST"
+msgstr "Πρώτη σελίδα"
+
+#. Last page
+msgid "TXT_LAST"
+msgstr "Τελευταία σελίδα"
+
+#. Open
+msgid "TXT_OPEN"
+msgstr "Άνοιγμα"
+
+#. Page %d of %d
+msgid "TXT_PAGE_OF"
+msgstr "Σελίδα %d από %d"
+
+#. %s - Preview
+msgid "TXT_TITLE"
+msgstr "%s - Προεπισκόπηση"
+
+#. Open a PDF or a picture: File > Open, or a document given to Preview.
+msgid "TXT_NOTHING"
+msgstr "Ανοίξτε ένα PDF ή μια εικόνα: Αρχείο > Άνοιγμα, ή ένα έγγραφο που δίνεται στην Προεπισκόπηση."
+
+#. OK
+msgid "TXT_OK"
+msgstr "Εντάξει"
+
+#. %s could not be read: %s
+msgid "TXT_NOT_READ"
+msgstr "Το %s δεν διαβάστηκε: %s"
+
+#. %s is locked with a password.
+msgid "TXT_LOCKED"
+msgstr "Το %s κλειδώνεται με κωδικό."

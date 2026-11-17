@@ -244,7 +244,7 @@ def po_word(po, word):
     return m.group(1) if m else ''
 
 
-def system_bundle(bundle, ident, name, icon_src):
+def system_bundle(bundle, ident, name, icon_src, types=''):
     """a system bundle's NAME.inf and its icon (RESOURCE/NAME.ico, from its text map, tools/mkicons.py): its
     name in English and in each language whose desktop.po has it.  NAME.gbx holds NAME.prg and NAME.inf
     (natural names, GemBSD's user decision of 2026-11-13)"""
@@ -256,7 +256,7 @@ def system_bundle(bundle, ident, name, icon_src):
         w = po_word(os.path.join(GEM, 'lang', ll, 'desktop.po'), name)
         if w:
             lines.append('name.%s = %s' % (ll, w))
-    lines += ['icon = %s.ico' % stem, 'kind = gem']
+    lines += ['icon = %s.ico' % stem, 'kind = gem'] + (['types = ' + types] if types else [])   # (the documents it opens)
     open(os.path.join(bundle, stem + '.inf'), 'w', encoding='utf-8', newline='\n').write('\n'.join(lines) + '\n')
 
 

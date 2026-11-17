@@ -30,7 +30,11 @@ LIBS = ['sewer', 'osbs', 'core', 'geom2d', 'draw2d', 'osgui', 'gui', 'inet', 'os
 OUT = os.path.join(gemx.OUT, 'nappgui')
 OBJ = os.path.join(gemx.OBJ, 'nappgui')
 NRC = os.path.join(hostw.HOST, 'bin', 'nrc.exe')
-APPS = ['notepad', 'calendar', 'contacts', 'reminders', 'notes']  # apps/NAME -> Name.gbx/Name.prg
+APPS = ['notepad', 'calendar', 'contacts', 'reminders', 'notes', 'preview']  # apps/NAME -> Name.gbx/Name.prg
+# the documents each opens, its NAME.inf's types: the Desktop opens them with it (X11f0)
+TYPES = {'notepad': '*.txt,*.md,*.c,*.h,*.cc,*.cpp,*.py,*.sh,*.inf,*.ini,*.conf,*.log,*.json,*.xml,*.css,*.js',
+         'calendar': '*.ics', 'contacts': '*.vcf,*.vcard',
+         'preview': '*.pdf,*.png,*.jpg,*.jpeg,*.gif,*.bmp,*.ico,*.tif,*.tiff,*.svg'}
 PIM_APPS = {'calendar', 'contacts', 'reminders'}  # (on libpim, X11d-e)
 NOTEPAD_LEXERS = ['LexCPP', 'LexMarkdown', 'LexPython', 'LexMake', 'LexProps', 'LexBash', 'LexBatch', 'LexDiff',
                   'LexAsm', 'LexNull']
@@ -250,6 +254,15 @@ def apps():
                          '-I' + os.path.join(lex, 'include'), '-I' + os.path.join(lex, 'lexlib')]
             libs += ['-lcairo', '-lfreetype', '-lfontconfig']
         res_from = ()
+        if name == 'preview':               # (Poppler's GLib side, X11f1)
+            env = pkg.tool_env()
+            r = subprocess.run([env['PKG_CONFIG'], '--cflags', '--libs', 'poppler-glib'], env=env, capture_output=True,
+                               text=True)
+            if r.returncode:
+                die('preview: pkg-config poppler-glib: ' + r.stderr)
+            flags = r.stdout.split()
+            extra_inc += [f for f in flags if f.startswith('-I')]
+            libs += [f for f in flags if f.startswith(('-L', '-l'))]
         if name in PIM_APPS:
             if not os.path.exists(os.path.join(OUT, 'lib', 'libpim.so.0')):
                 pim()
@@ -266,7 +279,7 @@ def apps():
                                                           '-Wno-char-subscripts'],
                 libs=libs, packs_from=d, res_from=res_from)
         if os.path.exists(os.path.join(d, 'icon.txt')):
-            gemx.system_bundle(b, 'org.gemx.' + name, nat, os.path.join(d, 'icon.txt'))
+            gemx.system_bundle(b, 'org.gemx.' + name, nat, os.path.join(d, 'icon.txt'), TYPES.get(name, ''))
     return out
 
 

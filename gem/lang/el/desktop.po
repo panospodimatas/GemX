@@ -24,6 +24,9 @@ msgstr "Υπενθυμίσεις"
 msgid "Notes"
 msgstr "Σημειώσεις"
 
+msgid "Preview"
+msgstr "Προεπισκόπηση"
+
 msgid "Trash"
 msgstr "Κάδος"
 

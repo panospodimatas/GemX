@@ -1,0 +1,189 @@
+# app8.py - gate app8 (X11f0, X11f1): Preview, and the documents each application opens (NAME.inf's types)
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+#   py -I tests\qemu\app8.py [DISK]
+#
+# A copy of the base0 disk boots with a display.  As the gate person, over SSH and at the keyboard and mouse:
+#   - /Applications/Preview.gbx: Preview.prg, its .inf (its types: PDF and pictures) and icon; Pages', Numbers',
+#     Calendar's, Contacts' and Notepad's .inf files their types too;
+#   - Preview under GEM.PRG /X with a PDF of several pages (AbiWord's, made here): opened fitted to the window's
+#     width (screenshot), Page Down: page 2, Ctrl+0: 100%; a PNG: fitted into the window (screenshot); an SVG
+#     (librsvg's loader): opened; Ctrl+Q each time;
+#   - the Desktop (GEM.PRG /X, GEMTRACE): each bundle with types said to open them (Preview's PDF, Calendar's
+#     .ics ...); a PDF in Home's window double-clicked: Preview opens it.
+# Screenshots in out\app8.
+import os, re, shutil, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import base0  # noqa: E402
+import pim0  # noqa: E402
+
+OUT = os.path.join(os.path.dirname(base0.OUT), 'app8')
+GEM = '/System/GEM/libexec/GEM.PRG'
+PREVIEW = '/Applications/Preview.gbx/Preview.prg'
+DESKTOP = '/System/GEM/libexec/Desktop.gbx/Desktop.prg'
+HOME = '/home/gate'
+LF = chr(10)
+SVG = ('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">'
+       '<rect width="300" height="200" fill="#dfe8f5"/><circle cx="150" cy="100" r="70" fill="#c03030"/>'
+       '<text x="150" y="190" font-size="18" text-anchor="middle">Gem-X</text></svg>' + LF)
+
+checks = []
+
+
+def check(name, ok, detail=''):
+    ok = bool(ok)
+    checks.append(ok)
+    print('app8: %-96s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-700:]) if detail and not ok else ''))
+    sys.stdout.flush()
+
+
+def wait_log(log, pattern, secs=60, since=0):
+    text = ''
+    for _ in range(secs):
+        r, text = base0.ssh('cat %s' % log, timeout=30)
+        if re.search(pattern, text[since:], re.M):
+            break
+        time.sleep(1)
+    open(os.path.join(OUT, os.path.basename(log) + '.log'), 'w', encoding='utf-8').write(text)
+    return text
+
+
+def main(argv):
+    src = argv[0] if argv else os.path.join(base0.OUT, 'disk.img')
+    if not os.path.exists(src):
+        sys.exit('app8: no %s (py -I tools\\mkdisk.py base0)' % src)
+    os.makedirs(OUT, exist_ok=True)
+    disk = os.path.join(base0.OUT, 'run.img')
+    shutil.copyfile(src, disk)
+    shutil.copy(os.path.join(base0.QEMU_DIR, 'share', 'edk2-i386-vars.fd'), os.path.join(base0.OUT, 'efivars.fd'))
+    kh = os.path.join(base0.OUT, 'known_hosts')
+    if os.path.exists(kh):
+        os.remove(kh)
+    png = os.path.join(os.path.dirname(base0.OUT), 'app5', 'calendar-month.png')
+    m = base0.Machine(disk, 119, gem=True)
+
+    def shot(name):
+        m.pointer(1000, 740)
+        time.sleep(0.5)
+        p = os.path.join(OUT, name + '.ppm')
+        m.screendump(p)
+        base0.png_from_ppm(p, os.path.join(OUT, name + '.png'))
+        w, h, px = base0.ppm(p)
+        return len(set(px(x, y) for x in range(0, w, 4) for y in range(0, h, 4)))
+
+    def key(k, n=1):
+        for _ in range(n):
+            m.keys(*(k if isinstance(k, tuple) else (k,)))
+            time.sleep(0.3)
+
+    def preview(arg, log):
+        base0.ssh('cd /tmp; (NAPPGUI_TRACE=1 %s /X %s +%s > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, PREVIEW, arg, log),
+                  timeout=30)
+        return wait_log(log, r'^PREVIEW: (opened|not opened)', 60)
+
+    def quit_preview(log):
+        n0 = len(wait_log(log, r'.', 1))
+        key(('ctrl', 'q'))
+        return wait_log(log, r'^GEM: ended', 30, n0)
+
+    try:
+        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        check('INIT ready, SSH', up)
+        r, out = base0.ssh('B=/Applications; ls $B/Preview.gbx $B/Preview.gbx/RESOURCE; '
+                           'grep -h "^types" $B/Preview.gbx/Preview.inf $B/Pages.gbx/Pages.inf $B/Numbers.gbx/Numbers.inf '
+                           '$B/Calendar.gbx/Calendar.inf $B/Contacts.gbx/Contacts.inf $B/Notepad.gbx/Notepad.inf', timeout=30)
+        check('/Applications/Preview.gbx (its types PDF and pictures); Pages, Numbers, Calendar, Contacts, Notepad typed too',
+              r == 0 and 'Preview.prg' in out and 'Preview.ico' in out and 'types = *.pdf,*.png' in out
+              and '*.docx' in out and '*.xlsx' in out and 'types = *.ics' in out and 'types = *.vcf' in out
+              and '*.txt' in out, out)
+
+        # a PDF of several pages, AbiWord's; a PNG; an SVG
+        r, out = base0.ssh("awk 'BEGIN { for (i = 1; i <= 160; i++) print \"Line \" i \" of the Gem-X Preview gate, a "
+                           "paragraph long enough to fill its line.\" }' > /tmp/long.txt && "
+                           "abiword --to=pdf -o /tmp/long.pdf /tmp/long.txt && head -c 5 /tmp/long.pdf && "
+                           "cp /tmp/long.pdf %s/report.pdf" % HOME, timeout=180)
+        ok = out.startswith('%PDF') and pim0.put(open(png, 'rb').read(), '/tmp/cal.png') and pim0.put(SVG.encode(), '/tmp/star.svg')
+        check('a PDF of several pages made (AbiWord), a PNG and an SVG put', ok, out)
+
+        text = preview('/tmp/long.pdf', '/tmp/pv1.out')
+        op = re.search(r'^PREVIEW: opened /tmp/long.pdf: a PDF of (\d+) pages, (\d+)x(\d+) points, zoom (\d+)%$', text, re.M)
+        time.sleep(1.5)
+        n = shot('preview-pdf')
+        check('Preview: the PDF opened, %s pages, fitted to the window (%s%%; %d colours)'
+              % (op.group(1) if op else '?', op.group(4) if op else '?', n),
+              op and int(op.group(1)) >= 2 and 50 <= int(op.group(4)) <= 200 and n > 4, text[-500:])
+        n0 = len(text)
+        m.pointer(400, 400, click='left')           # (the view: its keys)
+        key('pgdn')
+        text = wait_log('/tmp/pv1.out', r'^PREVIEW: page 2 of', 15, n0)
+        key(('ctrl', '0'))
+        text = wait_log('/tmp/pv1.out', r'^PREVIEW: zoom 100%$', 15, n0)
+        check('Page Down: page 2; Ctrl+0: actual size (100%)',
+              re.search(r'^PREVIEW: page 2 of \d+$', text[n0:], re.M) and re.search(r'^PREVIEW: zoom 100%$', text[n0:], re.M),
+              text[-400:])
+        text = quit_preview('/tmp/pv1.out')
+        check('Ctrl+Q: Preview ended', re.search(r'^PREVIEW: ended$', text, re.M), text[-300:])
+
+        text = preview('/tmp/cal.png', '/tmp/pv2.out')
+        op = re.search(r'^PREVIEW: opened /tmp/cal.png: a picture of 1024x768, zoom (\d+)%$', text, re.M)
+        time.sleep(1.5)
+        n = shot('preview-png')
+        check('a PNG (1024x768) fitted into the window (%s%%; %d colours)' % (op.group(1) if op else '?', n),
+              op and int(op.group(1)) < 100 and n > 30, text[-400:])
+        quit_preview('/tmp/pv2.out')
+        text = preview('/tmp/star.svg', '/tmp/pv3.out')
+        check('an SVG (librsvg\'s loader) opened, 300x200 at 100%',
+              re.search(r'^PREVIEW: opened /tmp/star.svg: a picture of 300x200, zoom 100%$', text, re.M), text[-400:])
+        quit_preview('/tmp/pv3.out')
+
+        # the Desktop: the bundles' types; a PDF double-clicked opens in Preview
+        log = '/tmp/desk.out'
+        base0.ssh('cd /tmp; (NAPPGUI_TRACE=1 GEMTRACE=1 %s /X %s +/T > %s 2>&1) </dev/null >/dev/null 2>&1 &'
+                  % (GEM, DESKTOP, log), timeout=30)
+        text = wait_log(log, r'^DESKTOP: icon Applications at', 90)
+        opens = dict(re.findall(r'^DESKTOP: bundle (\S+) opens (.+)$', text, re.M))
+        check('the Desktop: each bundle with types said to open them (Preview: PDF; Calendar: .ics; Pages: .docx)',
+              '*.pdf' in opens.get('/Applications/Preview.gbx/Preview.prg', '') and
+              opens.get('/Applications/Calendar.gbx/Calendar.prg') == '*.ics' and
+              '*.docx' in opens.get('/Applications/Pages.gbx/Pages.prg', ''), '\n'.join('%s: %s' % kv for kv in opens.items()))
+        icons = dict((nm, (int(x), int(y))) for nm, x, y in re.findall(r'^DESKTOP: icon (.+) at (\d+),(\d+)$', text, re.M))
+        found = None
+        if 'Home' in icons:
+            x, y = icons['Home']
+            m.pointer(x, y)
+            time.sleep(0.2)
+            for _ in range(2):
+                for down in (True, False):
+                    m.qmp('input-send-event', events=[{'type': 'btn', 'data': {'down': down, 'button': 'left'}}])
+                    time.sleep(0.03)
+            text = wait_log(log, r'^DESKTOP: window \d+ item report\.pdf at', 20)
+            found = re.search(r'^DESKTOP: window \d+ item report\.pdf at (\d+),(\d+)$', text, re.M)
+        if found:
+            n0 = len(text)
+            x, y = int(found.group(1)), int(found.group(2))
+            m.pointer(x, y)
+            time.sleep(0.2)
+            for _ in range(2):
+                for down in (True, False):
+                    m.qmp('input-send-event', events=[{'type': 'btn', 'data': {'down': down, 'button': 'left'}}])
+                    time.sleep(0.03)
+            text = wait_log(log, r'^PREVIEW: opened', 40, n0)
+            time.sleep(1.5)
+            shot('desktop-pdf')
+        check("report.pdf double-clicked in Home's window: Preview opens it",
+              found and re.search(r'^PREVIEW: opened %s/report\.pdf: a PDF of' % HOME, text, re.M), text[-600:])
+        base0.ssh('poweroff')
+        m.ended(60)
+    finally:
+        m.kill()
+    print('app8: %d of %d checks passed' % (sum(checks), len(checks)))
+    if not all(checks):
+        sys.exit(1)
+    print('app8: PASSED (screenshots in %s)' % OUT)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

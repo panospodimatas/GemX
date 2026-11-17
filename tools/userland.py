@@ -291,6 +291,11 @@ LINK_BUNDLES = [('Midnight Commander', 'System/bin/mc', 'org.midnight-commander.
                  "NetsurfWPE: NetSurf 3.11's GTK 3 front end with WPE WebKit 2.54 as its engine (D20; GPL-2.0, LGPL-2.1)")]
 
 
+# the documents each opens (its NAME.inf's types: the Desktop opens them with it, X11f0)
+LINK_TYPES = {'Pages': '*.doc,*.docx,*.odt,*.rtf,*.abw,*.wpd', 'Numbers': '*.xls,*.xlsx,*.ods,*.csv,*.gnumeric',
+              'Mail': '*.eml'}
+
+
 def add_link_bundles(st):
     import mkicons
     for nat, prog, ident, pkg, kind, note in LINK_BUNDLES:
@@ -302,7 +307,8 @@ def add_link_bundles(st):
         inf = os.path.join(GEMX, 'obj', 'bundles', nat + '.inf')
         os.makedirs(os.path.dirname(inf), exist_ok=True)
         open(inf, 'w', encoding='utf-8', newline='\n').write(
-            '# %s\nid = %s\nname = %s\nicon = %s.ico\n%s' % (note, ident, nat, pkg, 'kind = %s\n' % kind if kind else ''))
+            '# %s\nid = %s\nname = %s\nicon = %s.ico\n%s%s' % (note, ident, nat, pkg, 'kind = %s\n' % kind if kind else '',
+                                                             'types = %s\n' % LINK_TYPES[nat] if nat in LINK_TYPES else ''))
         st.put_file(inf, b + nat + '.inf', pkg)
         ico = os.path.join(GEMX, 'obj', 'bundles', pkg + '.ico')
         mkicons.make(os.path.join(REPO, 'recipes', pkg, 'icon.txt'), ico)
