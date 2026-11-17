@@ -29,8 +29,9 @@ PRG = '/Applications/Contacts.gbx/Contacts.prg'
 DIR = '/home/gate/.local/share/gemx/pim/contacts'
 LOG = 'contacts.out'
 KEYS = {' ': 'spc', '@': ('shift', '2'), '.': 'dot', '-': 'minus'}
-# the Job title field in Contacts' window as GEM places it (1024x768)
-TITLE_AT = tuple(int(v) for v in os.environ.get('APP6_TITLE', '550,167').split(','))
+# the Job title field in Contacts' window as GEM places it (1024x768; NAppGUI over the AES since 2026-11-17, its
+# fields NappAES's: 182 where GTK's were at 167)
+TITLE_AT = tuple(int(v) for v in os.environ.get('APP6_TITLE', '550,182').split(','))
 
 checks = []
 

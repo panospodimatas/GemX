@@ -169,7 +169,7 @@ def main(argv):
         click(251 + dx, 291 + dy)           # "Buttons"
         time.sleep(2)
         after = shot('guihello-buttons')
-        check('guihello: "Buttons" chosen, its page shown (the window at %d,%d)' % frame[:2],
+        check('guihello: "Buttons" chosen, its page shown (the window at %d,%d)' % tuple(frame[:2]),
               area(before, *page) != area(after, *page))
         text = end(closer(frame), 'guihello.out')
         check('guihello: its closer ends it', re.search(r'^GEM: ended', text, re.M), text[-300:])

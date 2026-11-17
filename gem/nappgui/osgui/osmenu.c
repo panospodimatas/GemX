@@ -45,6 +45,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <unistd.h>
 
 typedef struct _mtree_t MTree;
 typedef struct _pending_t Pending;
@@ -724,7 +725,15 @@ static void i_show_bar(OSMenu *menu, const short how)
 
     if (getenv("NAPPGUI_TRACE") != NULL)    /* OpenTOS: its titles, for a gate (tests/qemu/note64.py) */
     {
-        printf("NAPPGUI: menu bar");
+        /* Gem-X: the first title GEM.PRG's, the program's name -- its file's without its type, as libaes gives
+         * it (own_title: "NetSurf" of NetSurf.prg) -- then NAppGUI's */
+        char self[512], *b, *dot;
+        ssize_t n = readlink("/proc/self/exe", self, sizeof(self) - 1);
+        self[n > 0 ? n : 0] = '\0';
+        b = strrchr(self, '/') != NULL ? strrchr(self, '/') + 1 : self;
+        if ((dot = strchr(b, '.')) != NULL)
+            *dot = '\0';
+        printf("NAPPGUI: menu bar \"%s\"", b);
         arrpt_foreach_const(item, menu->items, OSMenuItem)
             if (_osmenuitem_get_visible(item) == TRUE && i_submenu(item) != NULL)
                 printf(" \"%s\"", _osmenuitem_get_text(item));
