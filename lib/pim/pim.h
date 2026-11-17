@@ -121,6 +121,35 @@ int pim_vcf_import(const char *path);
 /* every contact in one .vcf: their number, or -1 */
 int pim_vcf_export(const char *path);
 
+/* ---- sync: CalDAV (RFC 4791) and CardDAV (RFC 6352) over libcurl (X11d4) ----
+ *
+ * An account a kind, ~/.config/gemx/pim/KIND.inf (0600, $XDG_CONFIG_HOME's when set): url, user, password --
+ * the server's address (https://caldav.icloud.com, a .well-known one, a principal's or a collection's itself:
+ * the calendar or address book found from it, RFC 6764 and the home sets) and an app-specific password.  A sync
+ * is both ways, by the server's ETags and the files' contents (the folder's .sync file remembers both): what
+ * changed on one side goes to the other, what was deleted on one is deleted on the other; changed on both, the
+ * server's wins (the person's kept beside it as NAME.ics.conflict or NAME.vcf.conflict, counted as a conflict).
+ * Writes are If-Match/If-None-Match: one refused (412, changed meanwhile) is taken up by the next sync. */
+
+typedef struct {
+    char url[512];
+    char user[128];
+    char password[256];
+} PimAccount;
+
+typedef struct {
+    int got, sent, deleted_here, deleted_there, conflicts;
+    char collection[512];           /* the calendar's or address book's address */
+    char error[256];                /* "" when it went through */
+} PimSyncResult;
+
+/* KIND's account: 0, or -1 when there is none */
+int pim_account_load(const char *kind, PimAccount *a);
+int pim_account_save(const char *kind, const PimAccount *a);
+int pim_account_delete(const char *kind);
+/* KIND's folder synced with its account's collection: 0, or -1 (R->error says why) */
+int pim_sync(const char *kind, PimSyncResult *r);
+
 #pragma GCC visibility pop
 #ifdef __cplusplus
 }

@@ -266,6 +266,7 @@ def add_gemx_nappgui(st):
         nappgui.lib()
     st.put_file(os.path.join(nappgui.OUT, 'lib', 'libnappgui.so.1'), 'System/GEM/lib/libnappgui.so.1', 'gemx-nappgui')
     st.put_file(nappgui.pim(), 'System/GEM/lib/libpim.so.0', 'gemx-nappgui')     # (X11d: Calendar, Contacts)
+    st.put_file(os.path.join(nappgui.OUT, 'lib', 'pimsync'), 'System/bin/pimsync', 'gemx-nappgui')
     apps = nappgui.apps()
     for root, dirs, files in os.walk(apps):
         rel = os.path.relpath(root, apps).replace(os.sep, '/')

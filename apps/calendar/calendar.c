@@ -15,14 +15,13 @@
  * (a sync, another program).
  *
  * The menus (GEM's bar, under the program's name):
- *   File: New event... ^N, Import..., Export..., Quit ^Q
+ *   File: New event... ^N, Import..., Export..., Sync now ^R, Account..., Quit ^Q
  *   Edit: Edit event... ^E, Delete event
  *   View: Today ^T, Previous month, Next month
  *
  * Its words are NAppGUI's resources (res/res_calendar: English, the default, and el), in the person's language.
  * With NAPPGUI_TRACE in the environment (the gates') it says on its standard output what it did ("CALENDAR: ...").
  */
-#define _GNU_SOURCE
 #include <nappgui.h>
 #include <osapp/osmain.h>
 #include <ctype.h>
@@ -37,6 +36,8 @@
 #include <sys/stat.h>
 #include <time.h>
 #include "pim.h"
+#include "pimui.h"
+#include "res_pimui.h"
 #include "res_calendar.h"
 
 #define TAG0 1000
@@ -60,6 +61,8 @@ typedef struct _app_t {
     time_t from;                        /* the grid's first day's midnight */
     size_t day_occ[DAY_MAX];            /* the list's rows: their occurrences */
     uint32_t nday;
+    PimUI *sync;                        /* the account and its sync (apps/pimui) */
+    char sync_shown[300];
     bool_t trace, args_due;
     int due;                            /* a dialog the grid asked for, opened at the next round (DUE_...) */
     time_t dir_mtime;
@@ -68,6 +71,7 @@ typedef struct _app_t {
 } App;
 
 static App *i_APP;
+static void i_zone_line(App *app);
 
 /* the language: LANG's (D19), as Notepad's */
 static void i_ui_language(void)
@@ -266,10 +270,21 @@ static void i_reload(App *app)
     app->dir_mtime = i_dir_mtime();
     snprintf(text, sizeof(text), gui_text(TXT_MONTH_YEAR), i_month_name(app->month), app->year);
     label_text(app->title, text);
-    snprintf(text, sizeof(text), gui_text(TXT_ZONE), pim_zone());
-    label_text(app->zone, text);
+    i_zone_line(app);
     i_fill_day(app);
     view_update(app->grid);
+}
+
+/* the line under the list: the zone, and the sync's state */
+static void i_zone_line(App *app)
+{
+    char text[500];
+    const char *st = app->sync ? pimui_status(app->sync) : "";
+    snprintf(text, sizeof(text), gui_text(TXT_ZONE), pim_zone());
+    if (st[0])
+        snprintf(text + strlen(text), sizeof(text) - strlen(text), "\n%s", st);
+    label_text(app->zone, text);
+    snprintf(app->sync_shown, sizeof(app->sync_shown), "%s", st);
 }
 
 static void i_show_month(App *app, int y, int m)
@@ -631,6 +646,8 @@ static void i_mNew(App *app, Event *e) { unref(e); i_new_event(app); }
 static void i_mEdit(App *app, Event *e) { unref(e); i_edit_event(app); }
 static void i_mDelete(App *app, Event *e) { unref(e); i_delete_event(app); }
 static void i_mQuit(App *app, Event *e) { unref(e); unref(app); osapp_finish(); }
+static void i_mSync(App *app, Event *e) { unref(e); pimui_sync(app->sync, app->window); }
+static void i_mAccount(App *app, Event *e) { unref(e); pimui_account(app->sync, app->window); }
 static void i_mPrev(App *app, Event *e) { unref(e); i_show_month(app, app->year, app->month - 1); }
 static void i_mNext(App *app, Event *e) { unref(e); i_show_month(app, app->year, app->month + 1); }
 
@@ -831,6 +848,9 @@ static Menu *i_menubar(App *app)
     i_item(file, TXT_IMPORT_DOTS, L(i_mImport), ekKEY_UNDEF, 0);
     i_item(file, TXT_EXPORT_DOTS, L(i_mExport), ekKEY_UNDEF, 0);
     menu_add_item(file, menuitem_separator());
+    i_item(file, TXT_PIM_SYNC_NOW, L(i_mSync), ekKEY_R, CTRL);
+    i_item(file, TXT_PIM_ACCOUNT_DOTS, L(i_mAccount), ekKEY_UNDEF, 0);
+    menu_add_item(file, menuitem_separator());
     i_item(file, TXT_QUIT, L(i_mQuit), ekKEY_Q, CTRL);
     i_item(edit, TXT_EDIT_EVENT_DOTS, L(i_mEdit), ekKEY_E, CTRL);
     i_item(edit, TXT_DELETE_EVENT, L(i_mDelete), ekKEY_UNDEF, 0);
@@ -886,6 +906,7 @@ static App *i_create(void)
         sigaction(SIGABRT, &sa, NULL);
         sigaction(SIGILL, &sa, NULL);
     }
+    app->sync = pimui_create(PIM_CALENDAR, app->trace, "CALENDAR");
     app->font = font_system(font_regular_size(), 0);
     app->small = font_system(font_small_size(), 0);
     app->bold = font_system(font_regular_size(), ekFBOLD);
@@ -992,6 +1013,10 @@ static void i_update(App *app, const real64_t prtime, const real64_t ctime)
                 i_import(app, arg);
         }
     }
+    if (pimui_update(app->sync, app->window, ctime))
+        i_reload(app);                          /* (a sync ended: the folder read again) */
+    if (strcmp(pimui_status(app->sync), app->sync_shown) != 0)
+        i_zone_line(app);
     if (ctime - app->checked > 2) {             /* the folder changed (a sync, another program): read again */
         app->checked = ctime;
         if (i_dir_mtime() != app->dir_mtime) {
@@ -1010,6 +1035,7 @@ static void i_destroy(App **app)
 {
     App *a = *app;
     i_trace(a, "ended");
+    pimui_destroy(&a->sync);
     free(a->occ);
     pim_events_free(&a->events);
     font_destroy(&a->font);

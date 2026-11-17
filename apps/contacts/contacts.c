@@ -15,13 +15,12 @@
  * read again when it changes (a sync, another program).
  *
  * The menus (GEM's bar, under the program's name):
- *   File: New contact ^N, Import..., Export..., Quit ^Q
+ *   File: New contact ^N, Import..., Export..., Sync now ^R, Account..., Quit ^Q
  *   Edit: Save ^S, Delete contact ^D, Find ^F
  *
  * Its words are NAppGUI's resources (res/res_contacts: English, the default, and el), in the person's language.
  * With NAPPGUI_TRACE in the environment (the gates') it says on its standard output what it did ("CONTACTS: ...").
  */
-#define _GNU_SOURCE
 #include <nappgui.h>
 #include <osapp/osmain.h>
 #include <ctype.h>
@@ -32,6 +31,8 @@
 #include <strings.h>
 #include <sys/stat.h>
 #include "pim.h"
+#include "pimui.h"
+#include "res_pimui.h"
 #include "res_contacts.h"
 
 #define TAG0 1000
@@ -48,6 +49,8 @@ typedef struct _app_t {
     size_t shown[SHOWN_MAX];            /* the list's rows: their contacts */
     uint32_t nshown;
     char current[160];                  /* the UID shown in the form, "" none */
+    PimUI *sync;                        /* the account and its sync (apps/pimui) */
+    char sync_shown[300];
     bool_t trace, args_due, list_due;
     time_t dir_mtime;
     real64_t checked;
@@ -219,7 +222,7 @@ static void i_form(App *app, const PimContact *c)
 /* the list again (the search's), the one shown kept selected when it is still there */
 static void i_fill_list(App *app)
 {
-    char name[400], text[64];
+    char name[400], text[400];
     const char *q = edit_get_text(app->search);
     uint32_t sel = UINT32_MAX;
     listbox_clear(app->list);
@@ -235,6 +238,9 @@ static void i_fill_list(App *app)
         app->shown[app->nshown++] = k;
     }
     snprintf(text, sizeof(text), gui_text(TXT_COUNT), (int)app->nshown);
+    if (app->sync && pimui_status(app->sync)[0])
+        snprintf(text + strlen(text), sizeof(text) - strlen(text), "\n%s", pimui_status(app->sync));
+    snprintf(app->sync_shown, sizeof(app->sync_shown), "%s", app->sync ? pimui_status(app->sync) : "");
     label_text(app->count, text);
     if (sel == UINT32_MAX && app->nshown)
         sel = 0;
@@ -388,6 +394,8 @@ static void i_mNew(App *app, Event *e) { unref(e); i_new(app); }
 static void i_mSave(App *app, Event *e) { unref(e); i_save(app); }
 static void i_mDelete(App *app, Event *e) { unref(e); i_delete(app); }
 static void i_mQuit(App *app, Event *e) { unref(e); unref(app); osapp_finish(); }
+static void i_mSync(App *app, Event *e) { unref(e); pimui_sync(app->sync, app->window); }
+static void i_mAccount(App *app, Event *e) { unref(e); pimui_account(app->sync, app->window); }
 
 static void i_mFind(App *app, Event *e)
 {
@@ -481,6 +489,9 @@ static Menu *i_menubar(App *app)
     i_item(file, TXT_IMPORT_DOTS, L(i_mImport), ekKEY_UNDEF, 0);
     i_item(file, TXT_EXPORT_DOTS, L(i_mExport), ekKEY_UNDEF, 0);
     menu_add_item(file, menuitem_separator());
+    i_item(file, TXT_PIM_SYNC_NOW, L(i_mSync), ekKEY_R, CTRL);
+    i_item(file, TXT_PIM_ACCOUNT_DOTS, L(i_mAccount), ekKEY_UNDEF, 0);
+    menu_add_item(file, menuitem_separator());
     i_item(file, TXT_QUIT, L(i_mQuit), ekKEY_Q, CTRL);
     i_item(edit, TXT_SAVE, L(i_mSave), ekKEY_S, CTRL);
     i_item(edit, TXT_DELETE_CONTACT, L(i_mDelete), ekKEY_D, CTRL);
@@ -515,6 +526,7 @@ static App *i_create(void)
     gui_respack(res_contacts_respack);
     i_ui_language();
     app->trace = getenv("NAPPGUI_TRACE") != NULL;
+    app->sync = pimui_create(PIM_CONTACTS, app->trace, "CONTACTS");
 
     app->search = edit_create();
     edit_OnFilter(app->search, L(i_OnSearch));      /* (each key: the list narrowed at the next round) */
@@ -615,6 +627,10 @@ static void i_update(App *app, const real64_t prtime, const real64_t ctime)
         i_fill_list(app);
         i_trace(app, "search \"%s\": %u shown", edit_get_text(app->search), (unsigned)app->nshown);
     }
+    if (pimui_update(app->sync, app->window, ctime))
+        i_reload(app);                  /* (a sync ended: the folder read again) */
+    else if (strcmp(pimui_status(app->sync), app->sync_shown) != 0)
+        i_fill_list(app);
     if (ctime - app->checked > 2) {     /* the folder changed (a sync, another program): read again */
         app->checked = ctime;
         if (i_dir_mtime() != app->dir_mtime) {
@@ -633,6 +649,7 @@ static void i_destroy(App **app)
 {
     App *a = *app;
     i_trace(a, "ended");
+    pimui_destroy(&a->sync);
     pim_contacts_free(&a->people);
     menu_destroy(&a->menu);
     window_destroy(&a->window);

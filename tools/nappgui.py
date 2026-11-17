@@ -165,23 +165,29 @@ def lib():
 
 
 def pim():
-    """libpim.so.0 (lib/pim, X11d1): the calendar's and the contacts' items as files, on libical; its API alone
-    exported (pim.h)"""
+    """libpim.so.0 (lib/pim, X11d1): the calendar's and the contacts' items as files, on libical; their
+    CalDAV/CardDAV sync on libcurl and libxml2 (X11d4); its API alone exported (pim.h); pimsync beside it"""
     d = os.path.join(REPO, 'lib', 'pim')
     fl = ['-I' + d, '-fvisibility=hidden', '-O2', '-Wall', '-Wextra', '-Wno-unused-parameter', '-Wno-format-truncation']
-    objs = compile_all([(os.path.join(d, f), fl) for f in ('pim.c', 'vcard.c')], os.path.join(OBJ, 'pim'))
+    fl += ['-I' + os.path.join(pkg.sysroot.SYSROOT, 'usr', 'include', 'libxml2')]
+    objs = compile_all([(os.path.join(d, f), fl) for f in ('pim.c', 'vcard.c', 'sync.c')], os.path.join(OBJ, 'pim'))
     ld = os.path.join(OUT, 'lib')
     os.makedirs(ld, exist_ok=True)
     so = os.path.join(ld, 'libpim.so.0')
-    link(['-shared', '-Wl,-soname,libpim.so.0', '-Wl,--no-undefined', '-o', so] + objs + ['-lical'], 'libpim.so.0')
+    link(['-shared', '-Wl,-soname,libpim.so.0', '-Wl,--no-undefined', '-o', so] + objs + ['-lical', '-lcurl', '-lxml2'],
+         'libpim.so.0')
     shutil.copyfile(so, os.path.join(ld, 'libpim.so'))
-    print('nappgui: libpim.so.0 (%d bytes)' % os.path.getsize(so))
+    # pimsync (X11d4): the sync from the command line, /System/bin/pimsync
+    tool = compile_all([(os.path.join(d, 'pimsync.c'), ['-I' + d, '-O2', '-Wall'])], os.path.join(OBJ, 'pimsync'))
+    link(['-fPIE', '-pie', '-o', os.path.join(ld, 'pimsync')] + tool + ['-L' + ld, '-lpim'], 'pimsync')
+    print('nappgui: libpim.so.0 (%d bytes), pimsync' % os.path.getsize(so))
     return so
 
 
-def program(name, srcs, exe, extra_inc=(), libs=(), packs_from=None):
+def program(name, srcs, exe, extra_inc=(), libs=(), packs_from=None, res_from=()):
     """a NAppGUI program: srcs ((path, extra flags) or paths) and its res/res_* folders made into C by nrc --
-    packs_from (an app's folder with po/): its language packs first (tools/msgpo.py, D19)"""
+    packs_from (an app's folder with po/): its language packs first (tools/msgpo.py, D19); res_from: other
+    folders whose res/res_* and po/ come with it (a module shared by programs: apps/pimui)"""
     import msgpo
     if not os.path.exists(NRC):
         nrc()
@@ -189,13 +195,16 @@ def program(name, srcs, exe, extra_inc=(), libs=(), packs_from=None):
     gen = os.path.join(OBJ, name, 'res')
     os.makedirs(gen, exist_ok=True)
     items = [(s, []) if isinstance(s, str) else s for s in srcs]
-    for rd in sorted(glob.glob(os.path.join(src_dir, 'res', 'res_*'))):
+    res = [(rd, packs_from) for rd in sorted(glob.glob(os.path.join(src_dir, 'res', 'res_*')))]
+    for d in res_from:
+        res += [(rd, d) for rd in sorted(glob.glob(os.path.join(d, 'res', 'res_*')))]
+    for rd, pf in res:
         if not os.path.isdir(rd):
             continue
         c = os.path.join(gen, os.path.basename(rd) + '.c')
         if os.path.exists(c):
             os.remove(c)                    # (nrc fails a C file it finds up to date)
-        what = msgpo.packs(rd, os.path.join(packs_from, 'po'), os.path.join(gen, 'src')) if packs_from else rd
+        what = msgpo.packs(rd, os.path.join(pf, 'po'), os.path.join(gen, 'src')) if pf else rd
         r = subprocess.run([NRC, '-dc', what, c], capture_output=True, text=True)
         if r.returncode or not os.path.exists(c):
             die('%s: nrc %s:\n%s' % (name, os.path.basename(rd), (r.stdout + r.stderr)[-1500:]))
@@ -239,18 +248,22 @@ def apps():
             extra_inc = ['-I' + os.path.join(sci, 'include'), '-I' + os.path.join(sci, 'src'),
                          '-I' + os.path.join(lex, 'include'), '-I' + os.path.join(lex, 'lexlib')]
             libs += ['-lcairo', '-lfreetype', '-lfontconfig']
+        res_from = ()
         if name in PIM_APPS:
             if not os.path.exists(os.path.join(OUT, 'lib', 'libpim.so.0')):
                 pim()
-            extra_inc = ['-I' + os.path.join(REPO, 'lib', 'pim')]
-            libs += ['-lpim']
+            ui = os.path.join(REPO, 'apps', 'pimui')     # (the accounts and the sync: shared, X11d4)
+            srcs += [os.path.join(ui, 'pimui.c')]
+            extra_inc = ['-I' + os.path.join(REPO, 'lib', 'pim'), '-I' + ui]
+            libs += ['-lpim', '-pthread']
+            res_from = (ui,)
         nat = name.capitalize()             # natural names (GemBSD's user decision, 2026-11-13)
         b = os.path.join(out, nat + '.gbx')
         program(name, srcs, os.path.join(b, nat + '.prg'),
                 extra_inc=gemx.gem_flags() + extra_inc + ['-I' + d, '-I' + os.path.join(gemx.GEM, 'desktop'),
                                                           '-Wno-format-truncation', '-Wno-implicit-fallthrough',
                                                           '-Wno-char-subscripts'],
-                libs=libs, packs_from=d)
+                libs=libs, packs_from=d, res_from=res_from)
         if os.path.exists(os.path.join(d, 'icon.txt')):
             gemx.system_bundle(b, 'org.gemx.' + name, nat, os.path.join(d, 'icon.txt'))
     return out

@@ -1,0 +1,169 @@
+# pim1.py - gate pim1 (X11d4): libpim's CalDAV and CardDAV sync (pimsync) against tests/qemu/davsim.py
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+#   py -I tests\qemu\pim1.py [DISK]          (PIM1_LOCAL=1: this build's libpim and pimsync put in /tmp and used)
+#
+# A copy of the base0 disk boots (no display).  On the host a CalDAV/CardDAV server (davsim: Basic
+# authentication, a well-known redirect, a principal, the home sets, a calendar home with an inbox beside the
+# calendar) holds two events and two cards.  As the gate person, over SSH (pimsync, and tests/pim/pimt to look):
+#   - the accounts, the server named by its host alone: the collections found (.well-known, principal, home set);
+#     the first sync gets both events and both cards;
+#   - an event and a card added here, a card deleted here: sent (If-None-Match *), deleted there (If-Match);
+#   - an event changed on the server, one deleted there: got, deleted here;
+#   - a card changed on both sides: the server's kept, the person's beside it (.conflict);
+#   - a sync with nothing changed changes nothing (the cards' ETags, which PUT did not answer, read again);
+#   - a wrong password: refused, nothing touched.
+import os, re, shutil, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(REPO, 'tools'))
+import base0  # noqa: E402
+import davsim  # noqa: E402
+import pim0  # noqa: E402
+import gemx, nappgui  # noqa: E402
+
+OUT = os.path.join(os.path.dirname(base0.OUT), 'pim1')
+USER, PASSWORD = 'gemx', 'app-specific-2026'
+CAL_DIR = '/home/gate/.local/share/gemx/pim/calendar'
+CARD_DIR = '/home/gate/.local/share/gemx/pim/contacts'
+
+
+def ics(uid, summary, start, end, extra=''):
+    return ('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//davsim//EN\r\nBEGIN:VEVENT\r\nUID:%s\r\nSUMMARY:%s\r\n'
+            'DTSTART:%s\r\nDTEND:%s\r\nDTSTAMP:20261101T000000Z\r\n%sEND:VEVENT\r\nEND:VCALENDAR\r\n'
+            % (uid, summary, start, end, extra)).encode()
+
+
+def vcf(uid, given, family, email, note=''):
+    return ('BEGIN:VCARD\r\nVERSION:3.0\r\nUID:%s\r\nFN:%s %s\r\nN:%s;%s;;;\r\nEMAIL;TYPE=INTERNET:%s\r\n%s'
+            'END:VCARD\r\n' % (uid, given, family, family, given, email, ('NOTE:%s\r\n' % note) if note else '')).encode()
+
+
+checks = []
+
+
+def check(name, ok, detail=''):
+    ok = bool(ok)
+    checks.append(ok)
+    print('pim1: %-96s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-900:]) if detail and not ok else ''))
+    sys.stdout.flush()
+
+
+def main(argv):
+    src = argv[0] if argv else os.path.join(base0.OUT, 'disk.img')
+    if not os.path.exists(src):
+        sys.exit('pim1: no %s (py -I tools\\mkdisk.py base0)' % src)
+    os.makedirs(OUT, exist_ok=True)
+    nappgui.pim()
+    pimt = gemx.program([os.path.join(REPO, 'tests', 'pim', 'pimt.c')], os.path.join(OUT, 'pimt'),
+                        ['-L' + os.path.join(nappgui.OUT, 'lib'), '-lpim'], flags=['-I' + os.path.join(REPO, 'lib', 'pim')])
+    local = os.environ.get('PIM1_LOCAL')
+    sim = davsim.Sim(USER, PASSWORD).start()
+    sim.items[davsim.CAL]['team.ics'] = ics('team@davsim', 'Team meeting', '20261118T080000Z', '20261118T090000Z')
+    sim.items[davsim.CAL]['holiday.ics'] = ics('holiday@davsim', 'Holiday', '20261124', '20261125').replace(
+        b'DTSTART:20261124', b'DTSTART;VALUE=DATE:20261124').replace(b'DTEND:20261125', b'DTEND;VALUE=DATE:20261125')
+    sim.items[davsim.BOOK]['alice.vcf'] = vcf('alice@davsim', 'Alice', 'Archer', 'alice@example.org')
+    sim.items[davsim.BOOK]['bob.vcf'] = vcf('bob@davsim', 'Bob', 'Baker', 'bob@example.org')
+    host = 'http://%s:%d' % (davsim.GUEST_HOST, sim.port)
+    disk = os.path.join(base0.OUT, 'run.img')
+    shutil.copyfile(src, disk)
+    shutil.copy(os.path.join(base0.QEMU_DIR, 'share', 'edk2-i386-vars.fd'), os.path.join(base0.OUT, 'efivars.fd'))
+    kh = os.path.join(base0.OUT, 'known_hosts')
+    if os.path.exists(kh):
+        os.remove(kh)
+    m = base0.Machine(disk, 117)
+    env = 'export TZ=UTC; '
+    sync = 'pimsync'
+    try:
+        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        check('INIT ready, SSH', up)
+        ok = pim0.put(open(pimt, 'rb').read(), 'pimt', '755')
+        if local:
+            base0.ssh('mkdir -p /tmp/lib', timeout=30)
+            ok = ok and pim0.put(open(os.path.join(nappgui.OUT, 'lib', 'libpim.so.0'), 'rb').read(), '/tmp/lib/libpim.so.0')
+            ok = ok and pim0.put(open(os.path.join(nappgui.OUT, 'lib', 'pimsync'), 'rb').read(), '/tmp/pimsync', '755')
+            env += 'export LD_LIBRARY_PATH=/tmp/lib; '
+            sync = '/tmp/pimsync'
+        r, out = base0.ssh('%s%s account calendar 2>&1; ls -l /System/bin/pimsync' % (env, sync), timeout=30)
+        check('pimt (and pimsync) there; no account yet', ok and 'no calendar account' in out, out)
+
+        def run(cmd, timeout=120):
+            return base0.ssh(env + cmd, timeout=timeout)
+
+        r, out = run("printf '%%s\\n' '%s' | %s account calendar %s %s && printf '%%s\\n' '%s' | %s account contacts %s %s && "
+                     "ls -l ~/.config/gemx/pim/*.inf" % (PASSWORD, sync, host, USER, PASSWORD, sync, host, USER))
+        check('the accounts written (0600), the server named by its host alone',
+              r == 0 and out.count('-rw------- ') == 2, out)
+
+        r, out = run('%s; ~/pimt events 2026-11-01 2026-12-01; ~/pimt contacts' % sync)
+        log = sim.text()
+        check('the first sync: the collections found (.well-known, principal, home set), 2 events and 2 cards got',
+              re.search(r'calendar: got 2, sent 0, deleted here 0, there 0, conflicts 0 \(http://\S+/dav/calendars/gemx/home/\)', out)
+              and re.search(r'contacts: got 2, sent 0, deleted here 0, there 0, conflicts 0 \(http://\S+/dav/addressbooks/gemx/main/\)', out)
+              and '2026-11-18 08:00-09:00 Team meeting' in out and '2026-11-24 all-day Holiday' in out
+              and 'Alice Archer|' in out and 'Bob Baker|' in out
+              and 'PROPFIND /.well-known/caldav 301' in log and 'PROPFIND /dav/principals/gemx/ 0' in log
+              and 'PROPFIND /dav/calendars/gemx/ 1' in log, out + '\n' + log[-600:])
+
+        r, out = run('~/pimt add-event Lunch "2026-11-19 12:00" "2026-11-19 13:00" > /dev/null && '
+                     '~/pimt add-contact Carol Cooper carol@example.org "+30 210 000 0000" > /dev/null && '
+                     'rm %s/bob@davsim.vcf && %s' % (CARD_DIR, sync))
+        cal_new = [n for n in sim.items[davsim.CAL] if n not in ('team.ics', 'holiday.ics')]
+        card_new = [n for n in sim.items[davsim.BOOK] if n != 'alice.vcf']
+        check('an event and a card added here, a card deleted here: sent, deleted there',
+              'calendar: got 0, sent 1, deleted here 0, there 0' in out and 'contacts: got 0, sent 1, deleted here 0, there 1' in out
+              and len(cal_new) == 1 and b'SUMMARY:Lunch' in sim.items[davsim.CAL][cal_new[0]]
+              and 'bob.vcf' not in sim.items[davsim.BOOK] and len(card_new) == 1
+              and b'FN:Carol Cooper' in sim.items[davsim.BOOK][card_new[0]]
+              and re.search(r'PUT /dav/calendars/gemx/home/\S+\.ics 201 if-none-match', sim.text())
+              and 'DELETE /dav/addressbooks/gemx/main/bob.vcf 204' in sim.text(), out + '\n' + sim.text()[-500:])
+
+        sim.items[davsim.CAL]['team.ics'] = ics('team@davsim', 'Team meeting (room 2)', '20261118T080000Z', '20261118T090000Z')
+        del sim.items[davsim.CAL]['holiday.ics']
+        r, out = run('%s calendar; ~/pimt events 2026-11-01 2026-12-01' % sync)
+        check('an event changed on the server, one deleted there: got, deleted here',
+              'calendar: got 1, sent 0, deleted here 1, there 0, conflicts 0' in out and 'Team meeting (room 2)' in out
+              and 'Holiday' not in out and 'Lunch' in out, out)
+
+        sim.items[davsim.BOOK]['alice.vcf'] = vcf('alice@davsim', 'Alice', 'Archer', 'alice@example.org', 'from the server')
+        r, card = run('cat %s/alice@davsim.vcf' % CARD_DIR)
+        CR, LF = chr(13), chr(10)
+        card = card.replace(CR, '').replace('END:VCARD', 'NOTE:from here' + LF + 'END:VCARD')
+        pim0.put(card.replace(LF, CR + LF).encode(), CARD_DIR + '/alice@davsim.vcf', '600')
+        r, out = run("%s contacts; ls %s; grep -c 'from here' %s/alice@davsim.vcf.conflict; "
+                     "grep -c 'from the server' %s/alice@davsim.vcf" % (sync, CARD_DIR, CARD_DIR, CARD_DIR))
+        check("a card changed on both sides: the server's kept, the person's beside it (.conflict)",
+              'contacts: got 1, sent 0, deleted here 0, there 0, conflicts 1' in out and 'alice@davsim.vcf.conflict' in out
+              and re.findall(r'^\s*(\d+)\s*$', out, re.M)[-2:] == ['1', '1'], out)
+
+        n0 = len(sim.log)
+        r, out = run(sync)
+        writes = [l for l in sim.log[n0:] if l.split()[0] in ('PUT', 'DELETE', 'GET')]
+        check('a sync with nothing changed changes nothing (the ETags PUT did not say, read again)',
+              'calendar: got 0, sent 0, deleted here 0, there 0, conflicts 0' in out and
+              'contacts: got 0, sent 0, deleted here 0, there 0, conflicts 0' in out and not writes,
+              out + '\n' + '\n'.join(writes))
+
+        r, out = run("ls %s | wc -l; printf 'wrong\\n' | %s account calendar %s %s >/dev/null && %s calendar; echo rc=$?; "
+                     "ls %s | wc -l" % (CAL_DIR, sync, host, USER, sync, CAL_DIR))
+        counts = re.findall(r'^\s*(\d+)\s*$', out, re.M)
+        check('a wrong password: refused (exit 1), nothing touched',
+              'refused the name or password (401)' in out and 'rc=1' in out and len(counts) == 2 and counts[0] == counts[1],
+              out)
+        open(os.path.join(OUT, 'davsim.log'), 'w', encoding='utf-8').write(sim.text())
+        base0.ssh('poweroff')
+        m.ended(60)
+    finally:
+        m.kill()
+        sim.stop()
+    print('pim1: %d of %d checks passed' % (sum(checks), len(checks)))
+    if not all(checks):
+        sys.exit(1)
+    print('pim1: PASSED')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

@@ -12,7 +12,10 @@
 #     Page Down from the month it opens on), the 17th selected: New York's meeting at 16:00 (screenshot);
 #   - the 19th: Ctrl+N, a title typed, Return: the event saved in the person's zone (its file's TZID);
 #   - the 17th: Return edits its event, a new title, Return: saved in the file's own zone (Outlook's VTIMEZONE);
-#   - the 19th: Delete, Return: the event gone; Ctrl+Q ends it and GEM.PRG /X with it.
+#   - the 19th: Delete, Return: the event gone; Ctrl+Q ends it and GEM.PRG /X with it;
+#   - its sync (X11d4) with a CalDAV server on the host (tests/qemu/davsim.py, the account set by
+#     /System/bin/pimsync): at its start the server's event got and the five imported sent; Ctrl+R after
+#     the 19th's event was made sends it, after it was deleted deletes it there.
 # Screenshots in out\app5.
 import os, re, shutil, sys, time
 
@@ -22,6 +25,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, 'tools'))
 import base0  # noqa: E402
 import pim0  # noqa: E402
+import davsim  # noqa: E402
 import gemx  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app5')
@@ -68,6 +72,12 @@ def main(argv):
     kh = os.path.join(base0.OUT, 'known_hosts')
     if os.path.exists(kh):
         os.remove(kh)
+    sim = davsim.Sim('gemx', 'cal-2026').start()
+    CRLF = chr(13) + chr(10)
+    sim.items[davsim.CAL]['board.ics'] = CRLF.join([
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//davsim//EN', 'BEGIN:VEVENT', 'UID:board@davsim',
+        'SUMMARY:Board meeting', 'DTSTART:20261120T100000Z', 'DTEND:20261120T110000Z', 'DTSTAMP:20261101T000000Z',
+        'END:VEVENT', 'END:VCALENDAR', '']).encode()
     m = base0.Machine(disk, 115, gem=True)
 
     def shot(name):
@@ -100,6 +110,9 @@ def main(argv):
         c, o = pim0.admin('WRITE TIMEZONE', 'Europe/Athens\n')
         check("the machine's zone Europe/Athens (admind)", ok and c == 0, o)
         pim0.put(pim0.ICS.encode(), '/tmp/cal.ics')
+        r, out = base0.ssh("printf 'cal-2026\n' | /System/bin/pimsync account calendar http://%s:%d gemx"
+                           % (davsim.GUEST_HOST, sim.port), timeout=30)
+        check('the calendar account set (pimsync), a CalDAV server on the host', r == 0 and 'as gemx' in out, out)
         cal = CAL
         if os.environ.get('APP5_PRG'):            # (a build of Calendar.prg tried without a new disk)
             pim0.put(open(os.environ['APP5_PRG'], 'rb').read(), '/tmp/Calendar.prg', '755')
@@ -128,6 +141,17 @@ def main(argv):
                 titles.append(t)
         check("its menus in GEM's bar under its name (%s)" % ', '.join(titles),
               titles[:1] == ['Calendar'] and all(t in titles for t in ('File', 'Edit', 'View')), text[-400:])
+
+        # its sync at its start (maybe before the import: then Ctrl+R sends the imported)
+        text = wait_log(r'^CALENDAR: synced', 60)
+        if len(sim.items[davsim.CAL]) < 6:
+            n0 = len(text)
+            key(('ctrl', 'r'))
+            text = wait_log(r'^CALENDAR: synced', 60, n0)
+        r, out = base0.ssh('ls %s' % DIR, timeout=30)
+        check("its sync at its start: the server's event got, the five imported sent",
+              re.search(r'^CALENDAR: synced: got 1', text, re.M) and len(sim.items[davsim.CAL]) == 6
+              and 'board@davsim.ics' in out, text[-500:] + out + ' '.join(sorted(sim.items[davsim.CAL])))
 
         # November 2026: Page Up / Page Down from the month it opened on; the 17th
         if rd:
@@ -165,6 +189,12 @@ def main(argv):
         check("the 19th: Ctrl+N, 'Dentist' typed, Return: saved at 09:00 in the person's zone",
               sv and 'SUMMARY:Dentist' in out and 'DTSTART;TZID=Europe/Athens:20261119T090000' in out,
               text[-400:] + out[-400:])
+        n0 = len(text)
+        key(('ctrl', 'r'))
+        text = wait_log(r'^CALENDAR: synced', 60, n0)
+        there = [n for n, d in sim.items[davsim.CAL].items() if b'SUMMARY:Dentist' in d]
+        check('Ctrl+R: the event sent to the server', re.search(r'^CALENDAR: synced: got 0, sent 1,', text[n0:], re.M)
+              and len(there) == 1, text[-300:])
 
         # the 17th: Return edits its event
         n0 = len(text)
@@ -190,9 +220,14 @@ def main(argv):
         key('ret')
         text = wait_log(r'^CALENDAR: deleted', 20, n0)
         r, out = base0.ssh('ls %s | wc -l; grep -l Dentist %s/*.ics | wc -l' % (DIR, DIR), timeout=30)
-        check('the 19th: Delete, Return: the event deleted (five files left)',
+        check('the 19th: Delete, Return: the event deleted (six files left: five imported, one synced)',
               re.search(r'^CALENDAR: deleted ' + re.escape(sv.group(1) if sv else '-'), text, re.M) and
-              re.findall(r'^\s*(\d+)\s*$', out, re.M) == ['5', '0'], text[-300:] + out)
+              re.findall(r'^\s*(\d+)\s*$', out, re.M) == ['6', '0'], text[-300:] + out)
+        n0 = len(text)
+        key(('ctrl', 'r'))
+        text = wait_log(r'^CALENDAR: synced', 60, n0)
+        there = [n for n, d in sim.items[davsim.CAL].items() if b'SUMMARY:Dentist' in d]
+        check('Ctrl+R: deleted on the server too', re.search(r'there 1,', text[n0:]) and not there, text[-300:])
 
         n0 = len(text)
         key(('ctrl', 'q'))
@@ -203,6 +238,8 @@ def main(argv):
         m.ended(60)
     finally:
         m.kill()
+        sim.stop()
+        open(os.path.join(OUT, 'davsim.log'), 'w', encoding='utf-8').write(sim.text())
     print('app5: %d of %d checks passed' % (sum(checks), len(checks)))
     if not all(checks):
         sys.exit(1)
