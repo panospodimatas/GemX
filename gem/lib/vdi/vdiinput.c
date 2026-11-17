@@ -644,8 +644,10 @@ void vdi_escape(struct ws *w, short sub, short *c, short *in, short *pt, short *
         mtx_unlock(&mo.lock);
         return;
     }
-    if (sub < 4 || sub > 14)
-        return;                                     /* the printers' (G4f) */
+    if (sub < 4 || sub > 14) {                      /* the printers' and the other dialects' (vdix.c) */
+        vdix_escape(w, sub, c, in, pt, io, po);
+        return;
+    }
     alpha_hide(w);
     switch (sub) {
     case 4: if (al.row > 0) al.row--; break;        /* v_curup */

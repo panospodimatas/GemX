@@ -4,8 +4,9 @@
  *
  *	SPDX-License-Identifier: GPL-2.0-or-later
  *
- *	Run under GEM.PRG /X; one line a check; draws in the screen's top left, keeps it five seconds for the
- *	gate's screenshot; ends with 42 when every check passed.
+ *	Run under GEM.PRG /X beside a GEM program with a window (alone, a windowless program gets no frame of
+ *	GEM.PRG's shown: GEM.PRG's follow-up); one line a check; draws in the screen's top left, keeps it five
+ *	seconds for the gate's screenshot; ends with 42 when every check passed.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -37,6 +38,7 @@ int main(void)
 	short d, h, wi[11] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2 }, wo[57], r, g, b;
 
 	appl_init();
+	evnt_timer(1000);			/* the program beside it (the gate's TUT11) up first: drawn over its window */
 	h = graf_handle(&d, &d, &d, &d);
 	v_opnvwk(wi, &h, wo);
 	check("v_opnvwk", h > 0, h);
@@ -123,6 +125,7 @@ int main(void)
 
 	/* NVDI's and SpeedoGDOS's fonts */
 	char name[64];
+	vst_load_fonts(h, 0);			/* NVDI's vst_name looks among the loaded fonts */
 	short id = vst_name(h, 4, "Noto Sans", name);
 	check("vst_name: Noto Sans", id > 1, id);
 	short cw, ch, cellw, cellh;

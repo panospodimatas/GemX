@@ -367,8 +367,8 @@ void vdix_escape(struct ws *w, short sub, short *c, short *in, short *pt, short 
 		if (name)
 			strcpy(name, pages[k].name);
 		io[0] = (short)k;
-		long_put(io + 1, pages[k].w * 1000 / 72 * 254 / 100);	/* micrometres */
-		long_put(io + 3, pages[k].h * 1000 / 72 * 254 / 100);
+		long_put(io + 1, pages[k].w * 1000 / 72 * 254 / 10);	/* micrometres: points are 1/72 inch */
+		long_put(io + 3, pages[k].h * 1000 / 72 * 254 / 10);
 		c[4] = 5;
 		break;
 	}

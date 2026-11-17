@@ -196,13 +196,16 @@ def main(argv):
         # tos.hyp coverage, natively: Line-A on GEM's screen; the AES's other dialects
         for name, tag in (('lineatest', 'LINEA'), ('aesxtest', 'AESX'), ('vdixtest', 'VDIX')):
             # the last GEM.PRG gives the display back to the console after its "ended": not over the next one's
-            base0.ssh('for i in $(seq 50); do pidof GEM.PRG >/dev/null || break; sleep 0.2; done', timeout=30)
+            # (no pidof on the system: the processes' command lines; GEM[.]PRG not this shell's own)
+            base0.ssh('for i in $(seq 50); do grep -qs "libexec/GEM[.]PRG" /proc/[0-9]*/cmdline || break; sleep 0.2; done',
+                      timeout=30)
             time.sleep(2)
             pim0.put(open(os.path.join(OUT, name), 'rb').read(), '%s/%s' % (T, name), '755')
             log = '/tmp/%s.out' % name
-            # Line-A draws on a screen that is up: with a GEM program beside it (TUT11's window), as with the
-            # Desktop.  (Alone under /X, a program that only writes the screen gets no frame shown: GEM.PRG's)
-            beside = './TUT11.PRG ' if name == 'lineatest' else ''
+            # Line-A and the VDI draw on a screen that is up: with a GEM program beside it (TUT11's window), as
+            # with the Desktop.  (Alone under /X, a program without a window gets no frame of GEM.PRG's shown, not
+            # even the desktop wind_init draws: GEM.PRG's follow-up)
+            beside = './TUT11.PRG ' if name in ('lineatest', 'vdixtest') else ''
             base0.ssh('cd %s && (%s /X %s./%s > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (T, GEM, beside, name, log),
                       timeout=30)
             text = wait_log(log, r'^%s: (every check ok|FAILED)' % tag, 90)
@@ -210,6 +213,14 @@ def main(argv):
             if name == 'vdixtest':
                 time.sleep(1)
                 shot(m, 'vdix')
+                p = os.path.join(OUT, 'vdix.ppm')
+                m.screendump(p)
+                w, h, px = base0.ppm(p)
+                os.remove(p)
+                # on the screen itself: the orange bar (NVDI's RGB fill), the red EdDI bitmap copied over
+                o, r = px(70, 60), px(270, 55)
+                seen = o[0] > 200 and 100 < o[1] < 160 and o[2] < 60 and r[0] > 200 and r[1] < 60 and r[2] < 60
+                check('vdixtest: its orange bar and red bitmap on the screen (%s, %s)' % (o, r), seen)
             if name == 'lineatest':
                 time.sleep(1)
                 shot(m, 'linea')
@@ -221,7 +232,8 @@ def main(argv):
                 r, b = px(160, 60), px(160, 110)
                 seen = r[0] > 150 and r[1] < 80 and r[2] < 80 and b[2] > 150 and b[0] < 80 and b[1] < 80
                 check('lineatest: its red line and blue rectangle on the screen (%s, %s)' % (r, b), seen)
-                time.sleep(6)                       # lineatest's own end; then TUT11's closer and its alert
+            if beside:
+                time.sleep(6)                       # the test's own end; then TUT11's closer and its alert
                 for y in (27, 30, 24, 34):
                     m.pointer(9, y, click='left')
                     time.sleep(3)
