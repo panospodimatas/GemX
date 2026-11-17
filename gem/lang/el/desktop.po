@@ -33,6 +33,9 @@ msgstr "Δραστηριότητα"
 msgid "Screenshot"
 msgstr "Στιγμιότυπο"
 
+msgid "Archives"
+msgstr "Αρχειοθήκες"
+
 msgid "Trash"
 msgstr "Κάδος"
 

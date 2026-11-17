@@ -320,6 +320,13 @@ RECIPES = {
     'wv': {'style': 'custom', 'deps': ['libgsf', 'libxml2', 'glib']},
     'abiword': {'style': 'custom', 'deps': ['wv', 'goffice', 'enchant', 'librsvg', 'libxslt', 'fribidi', 'gtk3',
                                             'libjpeg-turbo', 'libpng']},
+    # ---- X11f4: archives -- libarchive (the Desktop's through Archives) and bsdtar ----
+    'libarchive': {'style': 'autoconf', 'configure': [
+        '--disable-static', '--enable-bsdtar=shared', '--disable-bsdcpio', '--disable-bsdcat', '--disable-bsdunzip',
+        '--with-zlib', '--with-bz2lib', '--with-lzma', '--with-openssl', '--without-xml2', '--without-expat',
+        '--without-lz4', '--without-zstd', '--without-lzo2', '--without-libb2', '--without-nettle',
+        '--without-mbedtls', '--without-cng', '--enable-acl', '--enable-xattr'],
+        'deps': ['zlib-ng', 'bzip2', 'xz', 'openssl', 'acl', 'attr']},
     # ---- X11c: Mail -- Claws Mail 4.3.1 on GnuTLS (nettle, GMP) and libetpan; GemBSD's N17c ----
     # GMP's C alone (pkgsrc's generic MPN_PATH, as GemBSD's); its table generators built for the host and run
     'gmp': {'style': 'autoconf', 'pre': 'm4', 'configure': ['--disable-static', '--disable-assembly', '--disable-cxx',
