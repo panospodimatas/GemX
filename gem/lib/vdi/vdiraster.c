@@ -25,12 +25,15 @@
 /* fd_wdwidth is a row's 16-bit words a plane, as GEM's: a row is
  * fd_wdwidth * 2 * planes bytes, a 32-plane form's too -- but the
  * screen's, which is DISPLAY$'s pitch. */
-static MFDB screen_form(void)
+static MFDB screen_form_of(const struct ws *w)
 {
+    if (w && w->bm_surf)                    /* EdDI: a bitmap's workstation's "screen" is its bitmap */
+        return w->bm;
     MFDB m = { vdi_scr.fb, (short)vdi_scr.w, (short)vdi_scr.h, (short)((vdi_scr.w + 15) / 16),
                0, 32, 0, 0, 0 };
     return m;
 }
+#define screen_form() screen_form_of(w)
 
 static size_t row_bytes(const MFDB *m)
 {

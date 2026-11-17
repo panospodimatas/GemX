@@ -201,6 +201,7 @@ def add_gemx_tos(st):
     import gemx
     out = gemx.libtos()
     st.put_file(os.path.join(out, 'libtos.so.0'), 'System/GEM/lib/libtos.so.0', 'gemx-tos')
+    st.put_file(os.path.join(out, 'libdsp56k.so.0'), 'System/GEM/lib/libdsp56k.so.0', 'gemx-tos')    # the Falcon's DSP (Hatari's)
     st.put_file(gemx.netcon(), 'System/GEM/bin/NetCon', 'gemx-tos')
 
 

@@ -451,6 +451,75 @@ static short key_set(short key)
     return rb(tmp);
 }
 
+/* Geneva's x_sprintf and x_sscanf for an Atari program: its arguments (args: their address on its stack)
+ * as Geneva took them -- %d %u %x %c a word, %ld %lu %lx a long, %s a string's address */
+static short geneva_format(int print, uint32_t buf, uint32_t fmt, uint32_t args)
+{
+    char f[512], out[1024], in[1024];
+    size_t k = 0;
+    to_utf8(fmt, f, sizeof(f));
+    if (!print)
+        to_utf8(buf, in, sizeof(in));
+    const char *s = in;
+    for (const char *p = f; *p && k + 64 < sizeof(out); p++) {
+        if (*p != '%') {
+            if (print)
+                out[k++] = *p;
+            else if (*s == *p)
+                s++;
+            continue;
+        }
+        int lng = 0;
+        if (*++p == 'l')
+            lng = 1, p++;
+        if (*p == '%') {
+            if (print)
+                out[k++] = '%';
+            continue;
+        }
+        if (print) {
+            long v = lng ? (int32_t)rl(args) : (int16_t)rw(args);
+            char t[512];
+            if (*p == 's') {
+                to_utf8(rl(args), t, sizeof(t));
+                args += 4;
+            } else {
+                snprintf(t, sizeof(t), *p == 'x' ? "%lx" : *p == 'u' ? "%lu" : *p == 'c' ? "%c" : "%ld",
+                         *p == 'u' || *p == 'x' ? (lng ? (unsigned long)(uint32_t)v : (unsigned long)(uint16_t)v) : v);
+                args += lng || *p == 's' ? 4 : 2;
+            }
+            k += (size_t)snprintf(out + k, sizeof(out) - k, "%s", t);
+        } else {
+            uint32_t to = rl(args);
+            args += 4;
+            while (*s == ' ')
+                s++;
+            if (*p == 's') {
+                size_t n = strcspn(s, " ");
+                char w[512];
+                snprintf(w, sizeof(w), "%.*s", (int)n, s);
+                from_utf8(w, to, 256);
+                s += n;
+            } else {
+                char *e;
+                long v = strtol(s, &e, *p == 'x' ? 16 : 10);
+                if (e == s)
+                    break;
+                s = e;
+                if (lng)
+                    wl(to, (uint32_t)v);
+                else
+                    ww(to, (uint16_t)v);
+            }
+        }
+    }
+    if (print) {
+        out[k] = 0;
+        from_utf8(out, buf, sizeof(out));
+    }
+    return 1;
+}
+
 void aes68(uint32_t pb)
 {
     uint32_t a_c = rl(pb), a_g = rl(pb + 4), a_in = rl(pb + 8), a_out = rl(pb + 12), a_ai = rl(pb + 16),
@@ -611,6 +680,39 @@ void aes68(uint32_t pb)
     case 19:                                /* appl_exit: what it drew on the desktop redrawn */
         form_dial(FMD_FINISH, 0, 0, 0, 0, 0, 0, scr_w, scr_h);
         break;
+    case 0x7183: case 0x7184:               /* Geneva's x_sprintf, x_sscanf(; buf, fmt, args): the 68000's */
+        io[0] = geneva_format(op == 0x7183, ai68[0], ai68[1], ai68[2]);
+        done = 1;
+        break;
+    case 0x7186: {                          /* x_malloc(size (long); &addr): the 68000's memory */
+        uint32_t a = g68_alloc_mode((uint32_t)((uint16_t)in[0] << 16 | (uint16_t)in[1]), 3);
+        if (ai68[0])
+            wl(ai68[0], a);
+        io[0] = a ? 0 : -39;
+        done = 1;
+        break;
+    }
+    case 0x7187:                            /* x_mfree(; addr) */
+        io[0] = (short)(g68_free(ai68[0]) ? 0 : -40);
+        done = 1;
+        break;
+    case 0x7188:                            /* x_mshrink(size; addr): its block keeps its room */
+        io[0] = 0;
+        done = 1;
+        break;
+    case 0x7189: {                          /* x_realloc(size; &addr): a new block, the old one's bytes */
+        uint32_t size = (uint32_t)((uint16_t)in[0] << 16 | (uint16_t)in[1]), old = ai68[0] ? rl(ai68[0]) : 0;
+        uint32_t a = g68_alloc_mode(size, 3);
+        if (a && old) {
+            memmove(G.mem + A(a), G.mem + A(old), size);
+            g68_free(old);
+        }
+        if (a && ai68[0])
+            wl(ai68[0], a);
+        io[0] = a ? 0 : -39;
+        done = 1;
+        break;
+    }
     default:
         break;
     }
@@ -832,19 +934,4 @@ void vdi68(uint32_t pb)
         ww(a_io + 2u * 4, 4);
 }
 
-/* ---- Line-A: its variables a block of zeros -------------------------------------------- */
-
-void linea(uint16_t op)
-{
-    if ((op & 0x0F) == 0) {                 /* $A000 init: A0 D0 the variables, A1 the fonts, A2 the routines */
-        m68k_set_reg(M68K_REG_D0, LINEA_VARS);
-        m68k_set_reg(M68K_REG_A0, LINEA_VARS);
-        m68k_set_reg(M68K_REG_A1, LINEA_VARS + 0x100);
-        m68k_set_reg(M68K_REG_A2, LINEA_VARS + 0x200);
-        ww(LINEA_VARS, 1);                  /* v_planes */
-        ww(LINEA_VARS + 2, 80);             /* v_lin_wr */
-        ww(LINEA_VARS - 46, 16);            /* v_cel_ht: the text cell, 8 by 16 */
-        ww(LINEA_VARS - 44, 79);            /* v_cel_mx: 80 columns (what a console asks: OpenCon's width) */
-        ww(LINEA_VARS - 42, 24);            /* v_cel_my: 25 rows */
-    }
-}
+/* ---- Line-A: linea68.c ------------------------------------------------------------------- */

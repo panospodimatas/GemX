@@ -153,6 +153,7 @@ int	tos_mintsig(int);		/* mint.c: Linux's as FreeMiNT's, -1 none */
 long	tos_mint(const long *);		/* mint.c: FreeMiNT's calls beyond X3's */
 long	tos_biosx(const long *);	/* xbiosx.c: the BIOS's beyond bios.c's */
 long	tos_xbiosx(const long *);	/* xbiosx.c: the XBIOS's beyond bios.c's */
+long	tos_dsp(const long *);		/* dsp.c: the Falcon's DSP56001, XBIOS 96-127 */
 unsigned tos_st_rgb(int);		/* xbiosx.c: an ST colour index as 0x00RRGGBB */
 int	tos_screen(void **, unsigned *, unsigned *, unsigned *, size_t *);	/* screen.c: GEM's, direct */
 

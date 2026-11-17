@@ -669,6 +669,9 @@ void vdi_escape(struct ws *w, short sub, short *c, short *in, short *pt, short *
     }
     case 13: al.rev = 1; break;                     /* v_rvon */
     case 14: al.rev = 0; break;                     /* v_rvoff */
+    default:                                        /* the other dialects' escapes (vdix.c) */
+        vdix_escape(w, sub, c, in, pt, io, po);
+        return;
     }
     alpha_show(w);
 }

@@ -29,6 +29,7 @@
 #include <stdlib.h>
 #include <fribidi.h>
 #include <string.h>
+#include <strings.h>
 #include "gemvdi.h"
 #include "vdi_int.h"
 #include "codepages.h"     /* OpenTOS's, as OpenTOS carries it */
@@ -825,7 +826,7 @@ static void draw(struct ws *w, short x, short y, const char *s, double stretch, 
     }
     vdi_source_pen(w, w->t_color);
     if ((w->t_effects & 2) && w->wrmode != MD_XOR && !vdi_indexed(w)) {    /* light: half the pen */
-        const short *p = w->pens[vdi_clamp_pen(w->t_color)];
+        const short *p = vdi_ws_rgb(w, w->t_color);
         cairo_set_source_rgb(cr, (p[0] + 1000) / 2000.0, (p[1] + 1000) / 2000.0, (p[2] + 1000) / 2000.0);
     }
     /* the glyphs, the stretch spread over the gaps */
@@ -879,6 +880,39 @@ void vdi_text_init(struct ws *w, short font_id, short color)
     w->t_effects = 0;
     w->t_halign = w->t_valign = 0;
     w->t_size = 16;                 /* Unifont at 16 px, 12pt (D53, D97) */
+}
+
+/* ---- tos.hyp coverage (vdix.c): the workstation's font for NVDI's and SpeedoGDOS's calls ------------------ */
+
+/* its FreeType face (NULL: a GDOS bitmap font), its em's pixels, its id */
+FT_Face vdi_ws_face(struct ws *w)
+{
+    struct font *f = font_of(w);
+    return f ? f->face : NULL;
+}
+
+double vdi_ws_em(struct ws *w)
+{
+    return w->t_size > 0 ? w->t_size : 16;
+}
+
+short vdi_ws_font_id(struct ws *w)
+{
+    struct font *f = font_of(w);
+    return f ? f->id : 1;
+}
+
+/* vst_name: the font of that name (its family, or its whole name), its id; 0 none */
+short vdi_font_by_name(struct ws *w, const char *name)
+{
+    if (system_font() || !name)
+        return 0;
+    for (int i = 0; i < nfonts; i++)
+        if (!strcasecmp(fonts[i].name, name) || !strcasecmp(fonts[i].family, name)) {
+            w->t_font = i;
+            return fonts[i].id;
+        }
+    return 0;
 }
 
 static short set_font(struct ws *w, short id)

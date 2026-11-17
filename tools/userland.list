@@ -14,7 +14,7 @@
 
 musl            /System/lib/libc.so /System/lib/ld-musl-ARCH.so.1
 llvm-runtime
-gemx-tos        /System/GEM/lib/libtos.so.0 /System/GEM/bin/NetCon
+gemx-tos        /System/GEM/lib/libtos.so.0 /System/GEM/lib/libdsp56k.so.0 /System/GEM/bin/NetCon
 gemx-init       /System/libexec/init /System/libexec/account poweroff reboot /System/Settings/passwd /System/share/ssh/sshd_config
 
 # libraries

@@ -276,6 +276,46 @@ int main(void)
 	long bp[4];
 	check("Buffptr", buffptr(bp) == 0, 0);
 
+	/* the Falcon's DSP56001: a program that answers each word with the word + 1 (P:$40: move #1,x0; wait for
+	 * HRDF; movep x:$ffeb,a; add x0,a; wait for HTDE; movep a,x:$ffeb; jmp) */
+	static const unsigned long echo[] = { 0x44F400, 0x000001, 0x0AA980, 0x000042, 0x084E2B, 0x200040,
+					      0x0AA981, 0x000046, 0x08CE2B, 0x0C0042 };
+	unsigned char bin[3 * 13];
+	unsigned long head[3] = { 0, 0x40, 10 };	/* P:, $40, ten words */
+	for (int k = 0; k < 13; k++) {
+		unsigned long w = k < 3 ? head[k] : echo[k - 3];
+		bin[3 * k] = (unsigned char)(w >> 16), bin[3 * k + 1] = (unsigned char)(w >> 8), bin[3 * k + 2] = (unsigned char)w;
+	}
+	check("Dsp_GetWordSize: 3", Dsp_GetWordSize() == 3, Dsp_GetWordSize());
+	check("Dsp_Lock, again refused, Dsp_Unlock", Dsp_Lock() == 0 && Dsp_Lock() == -1 && Dsp_Unlock() == 0, 0);
+	long xa = 0, ya = 0;
+	check("Dsp_Reserve, Dsp_Available", Dsp_Reserve(0x100, 0x200) == 0 && Dsp_Available(&xa, &ya) == 0 &&
+	      xa == 0x3f00 - 0x100 && ya == 0x4000 - 0x200, xa);
+	short ab = (short)Dsp_RequestUniqueAbility();
+	check("Dsp_ExecProg: the echo program", Dsp_ExecProg(bin, 13, ab) == 0 && Dsp_GetProgAbility() == ab, 0);
+	unsigned char in3[6] = { 0x12, 0x34, 0x56, 0x00, 0x00, 0x09 }, out3[6] = { 0 };
+	check("Dsp_DoBlock: two words, each + 1", Dsp_DoBlock(in3, 2, out3, 0) == 0 && Dsp_DoBlock(NULL, 0, out3, 2) == 0 &&
+	      out3[2] == 0x57 && out3[5] == 0x0a, out3[2]);
+	long lin[2] = { 1000, -5 }, lout[2] = { 0, 0 };
+	check("Dsp_BlkUnpacked: longs", Dsp_BlkUnpacked(lin, 2, NULL, 0) == 0 && Dsp_BlkUnpacked(NULL, 0, lout, 2) == 0 &&
+	      lout[0] == 1001 && lout[1] == -4, lout[1]);
+	short win[1] = { 41 }, wout[1] = { 0 };
+	check("Dsp_BlkWords: 41 + 1", Dsp_BlkWords(win, 1, NULL, 0) == 0 && Dsp_BlkWords(NULL, 0, wout, 1) == 0 && wout[0] == 42, wout[0]);
+	check("Dsp_Hf0 set, read; Dsp_HStat", (Dsp_Hf0(1), Dsp_Hf0(-1) == 1) && (Dsp_HStat() & 2), Dsp_HStat());
+	FILE *lod = fopen("echo.lod", "w");
+	if (lod) {
+		fprintf(lod, "_START ECHO 0000 0000 0000\n_DATA P 0040\n");
+		for (int k = 0; k < 10; k++)
+			fprintf(lod, "%06lX%s", echo[k], k % 5 == 4 ? "\n" : " ");
+		fprintf(lod, "_END 0040\n");
+		fclose(lod);
+	}
+	unsigned char lb[3 * 64];
+	check("Dsp_LodToBinary: 13 words", Dsp_LodToBinary("echo.lod", lb) == 13 && !memcmp(lb, bin, sizeof(bin)), 0);
+	check("Dsp_LoadProg: the same program, then a word", Dsp_LoadProg("echo.lod", ab, lb) == 0 &&
+	      Dsp_DoBlock(in3, 1, NULL, 0) == 0 && Dsp_DoBlock(NULL, 0, out3, 1) == 0 && out3[2] == 0x57, out3[2]);
+	Fdelete("echo.lod");
+
 	long ck;
 	check("Getcookie _MCH", Getcookie(C__MCH, &ck) == C_FOUND, 0);
 	Fdelete("hyptest.dat");

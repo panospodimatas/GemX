@@ -460,6 +460,11 @@ long tos_xbiosx(const long *a)
 			rgb[i] = V.falcon_pal[first + i];
 		return tos_copyout(a[3], rgb, sizeof(long) * (size_t)n) ? EIMBA : 0;
 	}
+	case 96: case 97: case 98: case 99: case 100: case 101: case 102: case 103:	/* the DSP (dsp.c) */
+	case 104: case 105: case 106: case 107: case 108: case 109: case 110: case 111:
+	case 112: case 113: case 114: case 115: case 116: case 117: case 118: case 119:
+	case 120: case 121: case 122: case 123: case 124: case 125: case 126: case 127:
+		return tos_dsp(a);
 	case 95:			/* ValidMode / VcheckMode(mode): the mode, made one the monitor shows */
 		return (short)a[1] | 0x10;	/* VGA */
 	}

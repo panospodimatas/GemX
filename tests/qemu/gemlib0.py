@@ -84,7 +84,7 @@ def main(argv):
         sys.exit('gemlib0: no %s (py -I tools\\gemlibs.py demos)' % PROGS)
     os.makedirs(OUT, exist_ok=True)
     gout = os.path.join(gemx.OUT, 'gem')
-    for name in ('lineatest', 'aesxtest'):
+    for name in ('lineatest', 'aesxtest', 'vdixtest'):
         gemx.program([os.path.join(REPO, 'tests', 'tos', name + '.c')], os.path.join(OUT, name),
                      ['-L' + gout, '-laes', '-lvdi', '-ltos'], flags=gemx.gem_flags())
     disk = os.path.join(base0.OUT, 'run.img')
@@ -194,7 +194,7 @@ def main(argv):
               e and re.search(r'^BGITEST: .*16 colours$', text, re.M) and 'BGITEST: key 32, done' in text and lit > 40,
               text[-500:])
         # tos.hyp coverage, natively: Line-A on GEM's screen; the AES's other dialects
-        for name, tag in (('lineatest', 'LINEA'), ('aesxtest', 'AESX')):
+        for name, tag in (('lineatest', 'LINEA'), ('aesxtest', 'AESX'), ('vdixtest', 'VDIX')):
             # the last GEM.PRG gives the display back to the console after its "ended": not over the next one's
             base0.ssh('for i in $(seq 50); do pidof GEM.PRG >/dev/null || break; sleep 0.2; done', timeout=30)
             time.sleep(2)
@@ -207,6 +207,9 @@ def main(argv):
                       timeout=30)
             text = wait_log(log, r'^%s: (every check ok|FAILED)' % tag, 90)
             seen = True
+            if name == 'vdixtest':
+                time.sleep(1)
+                shot(m, 'vdix')
             if name == 'lineatest':
                 time.sleep(1)
                 shot(m, 'linea')

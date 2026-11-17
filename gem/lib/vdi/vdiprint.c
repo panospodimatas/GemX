@@ -975,6 +975,9 @@ int vdi_prn_call(struct ws *w, short op, short *c, short *in, short *pt, short *
             memset(io, 0, 5 * sizeof(short));
             c[4] = 5;
             break;
+        default:                            /* the other dialects' (vdix.c): orientation, copies, trays ... */
+            vdix_escape(w, c[5], c, in, pt, io, po);
+            break;
         }
         return 1;
     case 102:                               /* vq_extnd */

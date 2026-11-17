@@ -24,6 +24,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
+#include <sys/mman.h>
 #include <sys/time.h>
 #include "codepages.h"                  /* OpenTOS's bios/codepages.h, as Gem-X carries it */
 #include "gem68.h"
@@ -221,8 +222,8 @@ static void answer_trap(int n, uint32_t sp)
             aes68(m68k_get_reg(NULL, M68K_REG_D1));
         else if ((uint16_t)d0 == 0x73)
             vdi68(m68k_get_reg(NULL, M68K_REG_D1));
-        else if ((int16_t)d0 == -2)
-            d0 = 0;                         /* "is GDOS here": no */
+        else if ((int16_t)d0 == -2)         /* vq_gdos: FSM-GDOS's, the VDI's fonts are vector ones (tos.hyp coverage) */
+            m68k_set_reg(M68K_REG_D0, 0x5F46534Du);    /* '_FSM' */
         return;                             /* D0 kept */
     case 13:
         d0 = bios68(sp);
@@ -509,7 +510,12 @@ int main(int argc, char **argv)
         fprintf(stderr, "GEM68: no program\n");
         return 1;
     }
-    G.mem = calloc(1, MEM_SIZE);
+    /* the 68000's memory at the same address in every GEM68 (MEM_BASE): a 68000 debugger's Ptrace reads
+     * another program's there (mint68.c); anywhere, if that address is taken */
+    G.mem = mmap((void *)MEM_BASE, MEM_SIZE, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE,
+                 -1, 0);
+    if (G.mem == MAP_FAILED || G.mem != (uint8_t *)MEM_BASE)
+        G.mem = calloc(1, MEM_SIZE);
     if (!G.mem) {
         fprintf(stderr, "GEM68: no memory\n");
         return 1;
@@ -556,6 +562,7 @@ int main(int argc, char **argv)
     while (!G.ended) {
         m68k_execute(20000);
         g68_tick();
+        g68_signals();                      /* the program's signal handlers (mint68.c) */
     }
     return G.exit_code & 0xFF;
 }

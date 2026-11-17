@@ -250,7 +250,7 @@ short vdi_clamp_pen(short c)
  * difference -- each pixel drawn, inverted, whatever the pen. */
 void vdi_source_pen(struct ws *w, short pen)
 {
-    const short *p = w->pens[vdi_clamp_pen(pen)];
+    const short *p = vdi_ws_rgb(w, pen);
     if (w->wrmode == MD_XOR) {
         cairo_set_operator(w->cr, CAIRO_OPERATOR_DIFFERENCE);
         uint32_t x = vdi_invert(w);
@@ -280,7 +280,7 @@ uint32_t vdi_ws_pen_pixel(struct ws *w, short pen)
 {
     if (vdi_indexed(w))
         return vdi_virt_index(vdi_clamp_pen(pen));
-    const short *p = w->pens[vdi_clamp_pen(pen)];
+    const short *p = vdi_ws_rgb(w, pen);
     return vdi_level_byte(p[0]) << 16 | vdi_level_byte(p[1]) << 8 | vdi_level_byte(p[2]);
 }
 
@@ -288,6 +288,10 @@ uint32_t vdi_ws_pen_pixel(struct ws *w, short pen)
  * printer's page is not the screen's). */
 void vdi_flush(struct ws *w)
 {
+    if (w && w->bm_surf) {                  /* an off-screen bitmap's (EdDI): its own memory */
+        cairo_surface_flush(w->bm_surf);
+        return;
+    }
     if (!w || !w->prn)
         cairo_surface_flush(vdi_scr.surf);
 }
@@ -374,8 +378,73 @@ void vdi_ws_defaults(struct ws *w, const short *in)
 static void ws_close(struct ws *w)
 {
     cairo_destroy(w->cr);
+    if (w->bm_surf)                         /* EdDI's bitmap: its surface, its memory if the VDI's */
+        cairo_surface_destroy(w->bm_surf);
+    free(w->bm_own);
+    w->bm_surf = NULL, w->bm_own = NULL;
     w->used = 0;
     screen_close();
+}
+
+static void work_out_fill(short *o);
+
+/* EdDI (tos.hyp coverage): an off-screen bitmap's workstation -- cairo draws into its memory, the
+ * program's (bm->fd_addr) or the VDI's; 32 planes, the screen's pixels; width a multiple of 16 */
+short vdi_open_bitmap(short *in, short *io, MFDB *bm, int width, int height)
+{
+    short h;
+    int i;
+    for (i = 0; i < MAX_WS && wss[i].used; i++)
+        ;
+    if (i == MAX_WS || width < 1 || height < 1 || screen_open())
+        return 0;
+    int wd = (width + 15) / 16, stride = wd * 64;
+    void *mem = bm && bm->fd_addr ? bm->fd_addr : calloc((size_t)stride, (size_t)height);
+    if (!mem) {
+        screen_close();
+        return 0;
+    }
+    struct ws *w = vdi_ws_alloc(&h);
+    w->pens = vdi_scr.pen;
+    w->dpi = 96;
+    w->bm_own = bm && bm->fd_addr ? NULL : mem;
+    w->bm_surf = cairo_image_surface_create_for_data(mem, CAIRO_FORMAT_RGB24, wd * 16, height, stride);
+    w->cr = cairo_create(w->bm_surf);
+    cairo_set_antialias(w->cr, CAIRO_ANTIALIAS_NONE);
+    vdi_ws_defaults(w, in);
+    w->bm = (MFDB){ mem, (short)(wd * 16), (short)height, (short)wd, 0, 32, 0, 0, 0 };
+    if (bm)
+        *bm = w->bm;
+    if (w->bm_own) {                        /* the VDI's memory: white, as a new page */
+        cairo_set_source_rgb(w->cr, 1, 1, 1);
+        cairo_paint(w->cr);
+    }
+    if (io) {
+        work_out_fill(io);
+        io[0] = (short)(width - 1), io[1] = (short)(height - 1);
+    }
+    return h;
+}
+
+/* v_resize_bm: the bitmap's size, its memory the program's (addr) or the VDI's again */
+int vdi_resize_bitmap(struct ws *w, int width, int height, void *addr)
+{
+    if (!w || !w->bm_surf || width < 1 || height < 1)
+        return 0;
+    int wd = (width + 15) / 16, stride = wd * 64;
+    void *mem = addr ? addr : calloc((size_t)stride, (size_t)height);
+    if (!mem)
+        return 0;
+    cairo_destroy(w->cr);
+    cairo_surface_destroy(w->bm_surf);
+    free(w->bm_own);
+    w->bm_own = addr ? NULL : mem;
+    w->bm_surf = cairo_image_surface_create_for_data(mem, CAIRO_FORMAT_RGB24, wd * 16, height, stride);
+    w->cr = cairo_create(w->bm_surf);
+    cairo_set_antialias(w->cr, CAIRO_ANTIALIAS_NONE);
+    w->bm = (MFDB){ mem, (short)(wd * 16), (short)height, (short)wd, 0, 32, 0, 0, 0 };
+    vdi_clip_set(w);
+    return 1;
 }
 
 /* GEM's 57 words of a workstation's facts. */
@@ -938,6 +1007,10 @@ static void vdi_call(VDIPB *pb)
         return;                             /* no such workstation: nothing */
     if (w && w->prn && vdi_prn_call(w, op, c, in, pt, io, po))
         return;                             /* a printer's own (D117) */
+    if (c[5] == 13 && (op == 6 || op == 9 || op == 11)) {     /* NVDI's Bezier curves (vdix.c) */
+        vdix(w, pb);
+        return;
+    }
     switch (op) {
     case 1:                                 /* v_opnwk: the device's driver */
         drv = device_driver(in ? in[0] : 1);
@@ -965,6 +1038,10 @@ static void vdi_call(VDIPB *pb)
         }
         __attribute__((fallthrough));      /* the screen */
     case 100:                               /* v_opnvwk */
+        if (c[5] != 0) {                    /* EdDI's v_opnbm, v_resize_bm, v_open_bm (vdix.c) */
+            vdix(w, pb);
+            break;
+        }
         c[6] = ws_open(in, op == 1);
         if (c[6]) {
             work_out_fill(io);
@@ -1203,6 +1280,9 @@ static void vdi_call(VDIPB *pb)
             w->cy2 = pt[3];
         }
         vdi_clip_set(w);
+        break;
+    default:                                /* the other dialects' (vdix.c) */
+        vdix(w, pb);
         break;
     }
 }

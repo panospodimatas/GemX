@@ -104,6 +104,10 @@ def main(argv):
               'REPORT F.TXT' in out and 'Report' not in out and 'TEMP' in names and 'DIR.TOS' in names
               and 'rc=0' in out, out)
 
+        r, out = base0.ssh('cd /tmp && ~/Atari/MINT68.TOS; echo "rc=$?"', timeout=120)
+        check("MINT68.TOS (tos.hyp's calls through GEM68): Fpipe, Tgettimeofday, a handler of Psignal's, the DSP's "
+              "echo program, Line-A", 'MINT68 ok' in out and 'rc=0' in out, out)
+
         r, out = base0.ssh('~/Atari/TONE68.TOS; echo "rc=$?"', timeout=60)
         check('TONE68.TOS: the Falcon\'s DMA sound and the YM2149 played', 'TONE68 done' in out and 'rc=0' in out, out)
 

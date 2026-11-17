@@ -14,6 +14,10 @@ FALCON.TOS  a Falcon030: the cookie jar (_CPU 30, _MCH, _VDO, _FPU), ramtop and
 DIR.TOS     Fsfirst/Fsnext over C:'s root, a name a line (Gem-X: its old view, 8.3)
 SPEED.TOS   9 million instructions of a loop; its exit code the 200 Hz ticks they
             took (up to 255): how fast Musashi is against a Falcon's ~5 MIPS
+MINT68.TOS  tos.hyp coverage through GEM68's traps: Pgetpid; Fpipe, Fwrite, Fread; Tgettimeofday;
+            Psignal's handler of the program's, called after Pkill; the Falcon's DSP: Dsp_ExecProg of a
+            program answering each word + 1, Dsp_DoBlock both ways; Line-A: $A000, $A001 a pixel,
+            $A002 it read back; says "MINT68 ok" or "MINT68 bad n"
 GEMWIN.PRG  appl_init; form_alert; graf_handle, v_opnvwk; a window, its work
             area filled white, "Atari on OpenTOS" by v_gtext; evnt_keybd;
             closed, appl_exit
@@ -602,11 +606,160 @@ def tone68():
     return p.tos()
 
 
+def mint68():
+    p = Program()
+    # 1: Pgetpid > 0, kept in d6
+    p.move_w_imm_push(0x10B)
+    p.trap(1)
+    p.addq_l_sp(2)
+    p.moveq(1, 7)
+    p.tst_l_d0()
+    p.b('le', 'bad')
+    p.move_l_d0_dn(6)
+    # 2: Fpipe(fds); Fwrite(fds[1], 4, wbuf); Fread(fds[0], 4, rbuf); the same four bytes
+    p.move_l_imm_push('fds')
+    p.move_w_imm_push(0x100)
+    p.trap(1)
+    p.addq_l_sp(6)
+    p.moveq(2, 7)
+    p.tst_l_d0()
+    p.b('ne', 'bad')
+    p.move_l_imm_push('wbuf')
+    p.move_l_imm_push(4)
+    p.raw(0x3F39)                           # move.w fds+2,-(sp)
+    p.abs32('fds+2')
+    p.move_w_imm_push(0x40)
+    p.trap(1)
+    p.lea_sp(12)
+    p.cmp_l_imm_d0(4)
+    p.b('ne', 'bad')
+    p.move_l_imm_push('rbuf')
+    p.move_l_imm_push(4)
+    p.raw(0x3F39)                           # move.w fds,-(sp)
+    p.abs32('fds')
+    p.move_w_imm_push(0x3F)
+    p.trap(1)
+    p.lea_sp(12)
+    p.moveq(3, 7)
+    p.raw(0x2039)                           # move.l rbuf,d0
+    p.abs32('rbuf')
+    p.cmp_l_imm_d0(0x47454D58)              # 'GEMX'
+    p.b('ne', 'bad')
+    # 4: Tgettimeofday(tv, 0): after 2023
+    p.move_l_imm_push(0)
+    p.move_l_imm_push('tv')
+    p.move_w_imm_push(0x155)
+    p.trap(1)
+    p.lea_sp(10)
+    p.moveq(4, 7)
+    p.tst_l_d0()
+    p.b('ne', 'bad')
+    p.raw(0x2039)                           # move.l tv,d0
+    p.abs32('tv')
+    p.cmp_l_imm_d0(1700000000)
+    p.b('ls', 'bad')
+    # 5: Psignal(29, handler); Pkill(self, 29); the handler sets flag
+    p.move_l_imm_push('handler')
+    p.move_w_imm_push(29)
+    p.move_w_imm_push(0x112)
+    p.trap(1)
+    p.addq_l_sp(8)
+    p.move_w_imm_push(29)
+    p.move_w_dn_push(6)
+    p.move_w_imm_push(0x111)
+    p.trap(1)
+    p.addq_l_sp(6)
+    p.move_l_imm_dn(2000000, 1)
+    p.label('wait')
+    p.raw(0x4A79)                           # tst.w flag
+    p.abs32('flag')
+    p.b('ne', 'caught')
+    p.raw(0x5381)                           # subq.l #1,d1
+    p.b('ne', 'wait')
+    p.moveq(5, 7)
+    p.b('ra', 'bad')
+    p.label('caught')
+    # 6: Dsp_ExecProg(dspbin, 13, 1); Dsp_DoBlock(dspin, 1, 0, 0); Dsp_DoBlock(0, 0, dspout, 1): $123457
+    p.move_w_imm_push(1)
+    p.move_l_imm_push(13)
+    p.move_l_imm_push('dspbin')
+    p.move_w_imm_push(109)
+    p.trap(14)
+    p.lea_sp(12)
+    p.moveq(6, 7)
+    p.tst_l_d0()
+    p.b('ne', 'bad')
+    for args in ((0, 0, 1, 'dspin'), (1, 'dspout', 0, 0)):
+        for a in args:
+            p.move_l_imm_push(a)
+        p.move_w_imm_push(96)
+        p.trap(14)
+        p.lea_sp(18)
+    p.moveq(7, 7)
+    p.raw(0x1039)                           # move.b dspout+2,d0
+    p.abs32('dspout+2')
+    p.raw(0x0C00, 0x0057)                   # cmp.b #$57,d0
+    p.b('ne', 'bad')
+    # 8: Line-A: $A000; INTIN[0] 1, PTSIN 100, 100; $A001; $A002 reads colour 1
+    p.raw(0xA000)
+    p.raw(0x2448)                           # movea.l a0,a2
+    p.raw(0x226A, 0x0008)                   # movea.l 8(a2),a1: INTIN
+    p.raw(0x32BC, 0x0001)                   # move.w #1,(a1)
+    p.raw(0x226A, 0x000C)                   # movea.l 12(a2),a1: PTSIN
+    p.raw(0x32FC, 0x0064)                   # move.w #100,(a1)+
+    p.raw(0x32BC, 0x0064)                   # move.w #100,(a1)
+    p.raw(0xA001)
+    p.raw(0xA002)
+    p.moveq(8, 7)
+    p.cmp_w_imm_d0(1)
+    p.b('ne', 'bad')
+    gemdos_print(p, 'ok')
+    pterm(p, 0)
+    p.label('handler')                      # the signal's handler: flag set
+    p.move_w_imm_abs(1, 'flag')
+    p.rts()
+    p.label('bad')
+    p.raw(0x0607, ord('0'))
+    p.raw(0x13C7)
+    p.abs32('digit')
+    gemdos_print(p, 'badmsg')
+    pterm(p, 1)
+    p.label('ok')
+    p.asciz('MINT68 ok\r\n')
+    p.label('badmsg')
+    p.dc_b(b'MINT68 bad ')
+    p.label('digit')
+    p.asciz(b'?\r\n')
+    p.even()
+    p.label('fds')
+    p.dc_w(0, 0)
+    p.label('wbuf')
+    p.dc_b(b'GEMX')
+    p.label('rbuf')
+    p.dc_l(0)
+    p.label('tv')
+    p.dc_l(0, 0)
+    p.label('flag')
+    p.dc_w(0)
+    # the DSP's echo program, Dsp_LodToBinary's form: P:, $40, ten words, then its words, three bytes each
+    words = (0, 0x40, 10, 0x44F400, 0x000001, 0x0AA980, 0x000042, 0x084E2B, 0x200040, 0x0AA981, 0x000046,
+             0x08CE2B, 0x0C0042)
+    p.label('dspbin')
+    p.dc_b(b''.join(w.to_bytes(3, 'big') for w in words))
+    p.label('dspin')
+    p.dc_b(bytes((0x12, 0x34, 0x56)))
+    p.label('dspout')
+    p.dc_b(bytes(3))
+    p.even()
+    return p.tos()
+
+
 if __name__ == '__main__':
     out = pathlib.Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     progs = (('HELLO.TOS', hello), ('FILES.TOS', files), ('SYS.TOS', sys_tos), ('FALCON.TOS', falcon),
-             ('SPEED.TOS', speed), ('GEMWIN.PRG', gemwin), ('TONE68.TOS', tone68), ('DIR.TOS', dir_tos))
+             ('SPEED.TOS', speed), ('GEMWIN.PRG', gemwin), ('TONE68.TOS', tone68), ('DIR.TOS', dir_tos),
+             ('MINT68.TOS', mint68))
     for name, make in progs:
         (out / name).write_bytes(make())
     print(f'mkprogs: {len(progs)} programs in {out}')

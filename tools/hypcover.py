@@ -86,7 +86,7 @@ def _src(*parts):
 def _cases(text):
     """the numbers of a C text's case labels"""
     out = set()
-    for m in re.finditer(r'\bcase\s+(0x[0-9A-Fa-f]+|\d+)\s*:', text):
+    for m in re.finditer(r'\bcase\s+(-?0x[0-9A-Fa-f]+|-?\d+)\s*:', text):
         out.add(int(m.group(1), 0))
     return out
 
@@ -114,15 +114,28 @@ def implemented():
         for f in os.listdir(dd):
             if f.endswith('.c'):
                 defined.update(re.findall(r'^[A-Za-z_][\w \t\*]*?\b(\w+)\s*\([^;{]*\)\s*\{', _src(d, f), re.M))
+                # functions a macro makes: SETCOLOR(vst_fg_color, 200, 0) and the like
+                defined.update(re.findall(r'\b[A-Z][A-Z0-9_]*\((\w+),\s*-?\d', _src(d, f)))
     aes_ops = _cases(_split(_src('gem', 'lib', 'aes', 'aes.c'), 'long aes(AESPB')[1]) | \
         _cases(_split(_src('gem', 'lib', 'aes', 'aesx.c'), 'void aesx(AESPB')[1])
-    vdi_ops = _cases(_split(_src('gem', 'lib', 'vdi', 'vdi.c'), 'void vdi(VDIPB')[1])
-    linea68 = _cases(_split(_src('gem', 'gem68', 'aes68.c'), 'void linea(uint16_t op)')[1])
+    vdi_ops = _cases(_split(_src('gem', 'lib', 'vdi', 'vdi.c'), 'void vdi(VDIPB')[1]) | \
+        _cases(_split(_split(_src('gem', 'lib', 'vdi', 'vdix.c'), 'void vdix(struct ws')[1], '/* ---- the C bindings')[0]) | \
+        {n for n in range(190, 256)} & _cases(_split(_src('gem', 'lib', 'vdi', 'vdix.c'), 'static void font_call(')[1])
+    linea68 = {0} | _cases(_src('gem', 'gem68', 'linea68.c'))
+    # GEM68's beyond its own switch: mint68.c's table of plain calls and its cases, its XBIOS and DSP
+    m68 = _src('gem', 'gem68', 'mint68.c')
+    g68_gemdos = {int(x, 16) for x in re.findall(r'\{\s*(0x[0-9A-Fa-f]+),\s*"[wlns]*"\s*\}', m68)} | \
+        _cases(_split(_split(m68, 'uint32_t mint68(uint32_t sp')[1], 'uint32_t xbiosx68(')[0])
+    g68_xbios = _cases(_split(_split(m68, 'uint32_t xbiosx68(')[1], 'uint32_t dsp68(')[0])
+    if 'dsp68(sp)' in _src('gem', 'gem68', 'bios.c'):
+        g68_xbios |= set(range(96, 128))
+    aes68_ops = _cases(_split(_src('gem', 'gem68', 'aes68.c'), 'void aes68(uint32_t pb)')[1])
     return {
         'native': {'GEMDOS': gemdos, 'BIOS': _cases(bios), 'XBIOS': _cases(xbios), 'defined': defined},
         'linea68': {n & 0xf for n in linea68 if (n & 0xfff0) in (0, 0xa000)},
-        'trap': {'GEMDOS': _cases(_src('gem', 'gem68', 'gemdos.c')), 'BIOS': _cases(g68b),
-                 'XBIOS': _cases(_split(g68x, 'void ')[0] if False else g68x), 'AES': aes_ops, 'VDI': vdi_ops},
+        'trap': {'GEMDOS': _cases(_src('gem', 'gem68', 'gemdos.c')) | g68_gemdos, 'BIOS': _cases(g68b),
+                 'XBIOS': _cases(g68x) | g68_xbios, 'AES': aes_ops | {o for o in aes68_ops if o >= 0x7100},
+                 'VDI': vdi_ops},
     }
 
 
@@ -146,6 +159,8 @@ def state(r, imp):
         return 'yes' if 'linea%x' % i in d else 'no', 'yes' if i in imp['linea68'] else 'no'
     name = ALIASES.get(name, name)
     native = 'yes' if name in d or 'mt_' + name in d else 'no'
+    if api == 'VDI' and n == -2:            # vq_gdos: TRAP #2 with D0 -2, GEM68's own answer
+        return native, 'yes' if '0x5F46534D' in _src('gem', 'gem68', 'gem68.c') else 'no'
     return native, 'yes' if n in imp['trap'][api] else 'no'
 
 

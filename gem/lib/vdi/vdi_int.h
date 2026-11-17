@@ -72,7 +72,25 @@ struct ws {
     double   dpi;
     /* a printer's (vdiprint.c, D117): its job, the page cr draws on */
     struct prn_job *prn;
+    /* tos.hyp coverage (vdix.c): NVDI 5's and MATRIX's direct colours -- an attribute's pen PENS + k is
+     * xpen[k], 0-1000 a gun: k 0-4 the foreground of text, fill, line, marker, raster, 5-9 their
+     * background; EdDI's off-screen bitmap (v_open_bm), the workstation's own surface and form */
+    short    xpen[10][3];
+    short    x_hilite[3], x_min[3], x_max[3], x_weight[3];
+    cairo_surface_t *bm_surf;
+    void    *bm_own;
+    MFDB     bm;
 };
+
+#define VDI_XPEN(k)     (PENS + (k))        /* an attribute's direct colour (vdix.c) */
+
+/* a pen's three levels: an attribute's direct colour, or the workstation's pen */
+static inline const short *vdi_ws_rgb(const struct ws *w, short pen)
+{
+    if (pen >= PENS && pen < PENS + 10)
+        return w->xpen[pen - PENS];
+    return w->pens[pen < 0 || pen >= PENS ? 1 : pen];
+}
 
 extern struct vdi_screen vdi_scr;
 
@@ -89,6 +107,11 @@ static inline uint32_t vdi_invert(const struct ws *w)
 void vdi_flush(struct ws *w);               /* what was drawn, onto the screen */
 void vdi_mark(int x1, int y1, int x2, int y2);  /* X11e S1: pixels drawn, for the copier */
 uint32_t vdi_ws_pen_pixel(struct ws *w, short pen);
+/* vdix.c: the opcodes vdi_call does not answer itself; an escape vdi_escape does not; EdDI's bitmaps */
+void vdix(struct ws *w, VDIPB *pb);
+void vdix_escape(struct ws *w, short sub, short *c, short *in, short *pt, short *io, short *po);
+short vdi_open_bitmap(short *in, short *io, MFDB *bm, int width, int height);
+int vdi_resize_bitmap(struct ws *w, int width, int height, void *addr);
 
 /* vdi.c: the workstations, for vdiprint.c */
 struct ws *vdi_ws_alloc(short *handle);     /* a free one, zeroed and used */
@@ -116,6 +139,13 @@ void vdi_fill_path(struct ws *w, int perimeter);
 
 /* vditext.c */
 void vdi_text_init(struct ws *w, short font_id, short color);
+/* vditext.c, for vdix.c: the workstation's font -- its FreeType face (NULL a bitmap font's), its em's pixels,
+ * its id; a font chosen by its name */
+struct FT_FaceRec_;
+struct FT_FaceRec_ *vdi_ws_face(struct ws *w);
+double vdi_ws_em(struct ws *w);
+short vdi_ws_font_id(struct ws *w);
+short vdi_font_by_name(struct ws *w, const char *name);
 void vdi_text(struct ws *w, short op, short sub, short *c, short *in, short *pt, short *io, short *po);
 void vdi_alpha_cell(struct ws *w, int *cw, int *ch);
 void vdi_alpha_text(struct ws *w, int x, int y, const short *cp, int n, int reverse);

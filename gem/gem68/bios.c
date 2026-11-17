@@ -12,7 +12,8 @@
  * nothing attached would, the screen a 32000-byte block of the ST's memory
  * no one shows (a GEM program draws through the VDI).  OpenTOS (C9c):
  * the console and the BIOS on OpenTOS's own GEMDOS and BIOS; the
- * Falcon's DMA sound answered but not heard until OpenTOS's sound (C9f).
+ * Falcon's DMA sound answered but not heard until OpenTOS's sound (C9f).  Gem-X (tos.hyp coverage):
+ * the Falcon's DSP56001 emulated (libtos's dsp.c, Hatari's core), the rest of the XBIOS libtos's.
  */
 #include <osbind.h>
 #include <stdio.h>
@@ -371,13 +372,15 @@ uint32_t xbios68(uint32_t sp)
     case 0x80: case 0x81: case 0x82: case 0x83: case 0x84: case 0x85: case 0x86: case 0x87: case 0x88:
     case 0x89: case 0x8A: case 0x8B: case 0x8C: case 0x8D:
         return falcon_sound68(sp);
-    case 0x6A:                              /* Dsp_Available(&xavail, &yavail): no DSP56001 here */
-        if (rl(sp + 2))
-            wl(rl(sp + 2), 0);
-        if (rl(sp + 6))
-            wl(rl(sp + 6), 0);
-        return 0;
-    default:
-        return (uint32_t)-32;
+    case 0x60: case 0x61: case 0x62: case 0x63: case 0x64: case 0x65: case 0x66: case 0x67:
+    case 0x68: case 0x69: case 0x6A: case 0x6B: case 0x6C: case 0x6D: case 0x6E: case 0x6F:
+    case 0x70: case 0x71: case 0x72: case 0x73: case 0x74: case 0x75: case 0x76: case 0x77:
+    case 0x78: case 0x79: case 0x7A: case 0x7B: case 0x7C: case 0x7D: case 0x7E: case 0x7F:
+        return dsp68(sp);                   /* the Falcon's DSP56001 (mint68.c: libtos's, emulated) */
+    default: {                              /* the rest: libtos's (mint68.c) */
+        int done;
+        uint32_t x = xbiosx68(sp, &done);
+        return done ? x : (uint32_t)-32;
+    }
     }
 }

@@ -414,6 +414,204 @@ long vs_printers_text(const VDI_PRINTER *list, short n, short deflt, char *buf, 
 #define LYELLOW     14
 #define LMAGENTA    15
 
+/* ---- the VDI's other dialects (vdix.c, tos.hyp coverage) ---------------------------------------------------- */
+
+/* NVDI 5's colours: a colour space's entry; RGB's guns 0-65535 */
+typedef struct { unsigned short reserved, red, green, blue; } COLOR_RGB;
+typedef struct { unsigned short cyan, magenta, yellow, black; } COLOR_CMYK;
+typedef union { COLOR_RGB rgb; COLOR_CMYK cmyk; } COLOR_ENTRY;
+#define CSPACE_RGB      0x0001
+#define CSPACE_ARGB     0x0002
+#define CSPACE_CMYK     0x0004
+
+/* a colour table: its entries after its header */
+typedef struct {
+    long magic, length, format, reserved;
+    long map_id, color_space, flags, no_colors;
+    long reserved1, reserved2, reserved3, reserved4;
+    COLOR_ENTRY colors[];
+} COLOR_TAB;
+typedef COLOR_TAB *CTAB_PTR, *CTAB_REF;
+typedef void *ITAB_REF;
+
+/* a bitmap NVDI's vr_transfer_bits copies between: 1, 8 or 32 bits a pixel */
+typedef struct {
+    long magic, length, format, reserved;
+    unsigned char *addr;
+    long width, bits, px_format;
+    long xmin, ymin, xmax, ymax;
+    CTAB_REF ctab;
+    ITAB_REF itab;
+    long reserved0, reserved1;
+} GCBITMAP;
+
+typedef struct { short x1, y1, x2, y2; } RECT16;
+typedef struct { long x1, y1, x2, y2; } RECT32;
+#define PX_PREF32_GEMX  0x03420820L         /* Gem-X's screen: xRGB, 32 bits (gem.h's PX_PREF32) */
+
+/* NVDI 5's colours by attribute: fg/bg, the queries; values, tables, inverse tables */
+short vst_fg_color(short h, long color_space, COLOR_ENTRY *fg);
+short vsf_fg_color(short h, long color_space, COLOR_ENTRY *fg);
+short vsl_fg_color(short h, long color_space, COLOR_ENTRY *fg);
+short vsm_fg_color(short h, long color_space, COLOR_ENTRY *fg);
+short vsr_fg_color(short h, long color_space, COLOR_ENTRY *fg);
+short vst_bg_color(short h, long color_space, COLOR_ENTRY *bg);
+short vsf_bg_color(short h, long color_space, COLOR_ENTRY *bg);
+short vsl_bg_color(short h, long color_space, COLOR_ENTRY *bg);
+short vsm_bg_color(short h, long color_space, COLOR_ENTRY *bg);
+short vsr_bg_color(short h, long color_space, COLOR_ENTRY *bg);
+long vqt_fg_color(short h, COLOR_ENTRY *fg);
+long vqf_fg_color(short h, COLOR_ENTRY *fg);
+long vql_fg_color(short h, COLOR_ENTRY *fg);
+long vqm_fg_color(short h, COLOR_ENTRY *fg);
+long vqr_fg_color(short h, COLOR_ENTRY *fg);
+long vqt_bg_color(short h, COLOR_ENTRY *bg);
+long vqf_bg_color(short h, COLOR_ENTRY *bg);
+long vql_bg_color(short h, COLOR_ENTRY *bg);
+long vqm_bg_color(short h, COLOR_ENTRY *bg);
+long vqr_bg_color(short h, COLOR_ENTRY *bg);
+unsigned long v_color2value(short h, long color_space, COLOR_ENTRY *color);
+long v_value2color(short h, unsigned long value, COLOR_ENTRY *color);
+long v_color2nearest(short h, long color_space, COLOR_ENTRY *color, COLOR_ENTRY *nearest);
+long vq_px_format(short h, unsigned long *px_format);
+short vs_ctab(short h, COLOR_TAB *ctab);
+short vs_ctab_entry(short h, short index, long color_space, COLOR_ENTRY *color);
+short vs_dflt_ctab(short h);
+short vq_ctab(short h, long ctab_length, COLOR_TAB *ctab);
+long vq_ctab_entry(short h, short index, COLOR_ENTRY *color);
+long vq_ctab_id(short h);
+short v_ctab_idx2vdi(short h, short index);
+short v_ctab_vdi2idx(short h, short vdi_index);
+unsigned long v_ctab_idx2value(short h, short index);
+long v_get_ctab_id(short h);
+short vq_dflt_ctab(short h, long ctab_length, COLOR_TAB *ctab);
+COLOR_TAB *v_create_ctab(short h, long color_space, unsigned long px_format);
+short v_delete_ctab(short h, COLOR_TAB *ctab);
+short vs_hilite_color(short h, long color_space, COLOR_ENTRY *c);
+short vs_min_color(short h, long color_space, COLOR_ENTRY *c);
+short vs_max_color(short h, long color_space, COLOR_ENTRY *c);
+short vs_weight_color(short h, long color_space, COLOR_ENTRY *c);
+long vq_hilite_color(short h, COLOR_ENTRY *c);
+long vq_min_color(short h, COLOR_ENTRY *c);
+long vq_max_color(short h, COLOR_ENTRY *c);
+long vq_weight_color(short h, COLOR_ENTRY *c);
+ITAB_REF v_create_itab(short h, COLOR_TAB *ctab, short bits);
+short v_delete_itab(short h, ITAB_REF itab);
+void v_setrgb(short h, short type, short r, short g, short b);
+void vr_transfer_bits(short h, GCBITMAP *src_bm, GCBITMAP *dst_bm, short *src_rect, short *dst_rect, short mode);
+short vr_clip_rects_by_dst(short h, RECT16 *dst_clip, RECT16 *src_rect, RECT16 *dst_rect, RECT16 *clipped_src,
+                           RECT16 *clipped_dst);
+short vr_clip_rects_by_src(short h, RECT16 *src_clip, RECT16 *src_rect, RECT16 *dst_rect, RECT16 *clipped_src,
+                           RECT16 *clipped_dst);
+short vr_clip_rects32_by_dst(short h, RECT32 *dst_clip, RECT32 *src_rect, RECT32 *dst_rect, RECT32 *clipped_src,
+                             RECT32 *clipped_dst);
+short vr_clip_rects32_by_src(short h, RECT32 *src_clip, RECT32 *src_rect, RECT32 *dst_rect, RECT32 *clipped_src,
+                             RECT32 *clipped_dst);
+/* MATRIX's true colour (guns 0-1000) */
+void vsf_rgb(short h, short r, short g, short b);
+void vst_rgb(short h, short r, short g, short b);
+void vsl_rgb(short h, short r, short g, short b);
+void vrf_rgb(short h, short r, short g, short b);
+void vrt_rgb(short h, short r, short g, short b);
+void vrl_rgb(short h, short r, short g, short b);
+void vs_pixcol(short h, short x, short y, short color);
+short vq_pixcol(short h, short x, short y);
+void vs_pixrgb(short h, short x, short y, short r, short g, short b);
+void vq_pixrgb(short h, short x, short y, short *r, short *g, short *b);
+void vrun_rect(short h, short *pxy);
+void vrun_parallel(short h, short *pxy);
+void vrun_triangle(short h, short *pxy);
+void vs_colors(short h, short first, short count, const short *rgb);
+void vq_colors(short h, short first, short count, short *rgb);
+/* EdDI's off-screen bitmaps */
+void v_opnbm(short *work_in, MFDB *bitmap, short *handle, short *work_out);
+short v_resize_bm(short h, short width, short height, long byte_width, unsigned char *addr);
+short v_open_bm(short base_handle, GCBITMAP *bitmap, short zero, short flags, short pixel_width, short pixel_height);
+void v_clsbm(short h);
+/* NVDI's Bezier curves: bezarr's bytes, bit 0 a curve starts (the point, two controls, its end), bit 1 a jump */
+void v_bez(short h, short count, short *xyarr, char *bezarr, short *extent, short *totpts, short *totmoves);
+void v_bez_fill(short h, short count, short *xyarr, char *bezarr, short *extent, short *totpts, short *totmoves);
+short v_bez_on(short h);
+void v_bez_off(short h);
+short v_bez_qual(short h, short percent, short *actual);
+/* GEM/3's, PC-GEM's, TOS's and GDOS's escapes */
+void v_output_window(short h, short *pxy);
+void v_bit_image(short h, const char *filename, short aspect, short x_scale, short y_scale, short h_align,
+                 short v_align, short *pxy);
+void vq_scan(short h, short *g_slice, short *g_page, short *a_slice, short *a_page, short *div_fac);
+void v_alpha_text(short h, const char *string);
+short v_orient(short h, short orientation);
+short v_copies(short h, short copies);
+short v_tray(short h, short input, short output, short *set_input, short *set_output);
+short v_ps_halftone(short h, short index, short angle, short frequency);
+short vq_tray_names(short h, char *input_name, char *output_name, short *input, short *output);
+short v_page_size(short h, short page_id);
+short vq_page_name(short h, short page_id, char *page_name, long *page_width, long *page_height);
+long vq_prn_scaling(short h);
+void vs_palette(short h, short palette);
+void v_sound(short h, short frequency, short duration);
+short vs_mute(short h, short action);
+void vs_calibrate(short h, short flag, short *rgb);
+short vq_calibrate(short h, short *flag);
+void vt_resolution(short h, short xres, short yres, short *xset, short *yset);
+void v_offset(short h, short offset);
+void v_xbit_image(short h, const char *filename, short aspect, short x_scale, short y_scale, short h_align,
+                  short v_align, short rotate, short background, short foreground, short *xy);
+void v_fontinit(short h, const void *font_header);
+void vs_bkcolor(short h, short color);
+void vs_document_info(short h, short type, const char *s, short wchar);
+void v_setrgbi(short h, short primtype, short r, short g, short b, short i);
+void v_topbot(short h, short height, short *char_width, short *char_height, short *cell_width, short *cell_height);
+void v_etext(short h, short x, short y, const char *string, short *offsets);
+void vsf_xperimeter(short h, short on, short style);
+short vst_ex_load_fonts(short h, short select, short font_max, short font_free);
+short vqt_justified(short h, short x, short y, const char *string, short length, short word_space,
+                    short char_space, short *offsets);
+short vs_grayoverride(short h, short grayval);
+void vex_wheelv(short h, void *new_vec, void **old_vec);
+short v_pat_rotate(short h, short angle);
+short v_set_app_buff(short h, void *address, short nparagraphs);
+short v_get_driver_info(short device_id, short info_select, char *info_string);
+/* NVDI's and SpeedoGDOS's fonts */
+short vqt_char_index(short h, short src_index, short src_mode, short dst_mode);
+short vs_backmap(short h, short mode);
+short vs_outmode(short h, short mode);
+short vs_use_fonts(short h, short mode);
+short vqt_drv_avail(short h);
+short v_set_cachedir(short h, const char *path);
+short v_get_cachedir(short h, char *path);
+short v_def_cachedir(short h);
+short v_clr_cachedir(short h);
+short v_delete_cache(short h);
+short v_save_cache(short h, const char *file);
+short v_load_cache(short h, const char *file, short mode);
+short vst_name(short h, short font_format, const char *font_name, char *ret_name);
+short vst_width(short h, short width, short *char_width, short *char_height, short *cell_width, short *cell_height);
+void v_mono_ftext(short h, short x, short y, const char *string);
+void vqt_trackkern(short h, long *x, long *y);
+void vqt_pairkern(short h, short ch1, short ch2, long *x, long *y);
+short vst_charmap(short h, short mode);
+short vst_map_mode(short h, short mode);
+void vst_kern(short h, short tmode, short pmode, short *tracks, short *pairs);
+void vst_track_offset(short h, long offset, short pairmode, short *tracks, short *pairs);
+void v_getbitmap_info(short h, short ch, long *advx, long *advy, long *xoff, long *yoff, short *width, short *height,
+                      short **bitmap);
+void vqt_real_extent_unicode(short h, short x, short y, const short *string, short n, short *extent);
+void v_killoutline(short h, void *component);
+short v_getoutline(short h, short ch, short *xyarray, char *bezarray, short maxverts, short *numverts);
+short v_get_outline(short h, short index, short x_offset, short y_offset, short *pts, char *flags, short max_pts);
+short v_fgetoutline(short h, short ch, short x_offset, short y_offset, short *pts, char *flags, short max_pts);
+short vst_error(short h, short mode, short *errorvar);
+void vqt_advance(short h, short ch, short *advx, short *advy, short *xrem, short *yrem);
+void vqt_advance32(short h, short ch, long *advx, long *advy);
+short vq_devinfo(short h, short device, short *dev_exists, char *file_name, char *device_name);
+short vq_ext_devinfo(short h, short device, short *dev_exists, char *file_path, char *file_name, char *name);
+void v_flushcache(short h);
+short vst_skew(short h, short skew);
+void vqt_get_table(short h, short **map);
+void vqt_cachesize(short h, short which_cache, long *size);
+short vqt_cacheinfo(short h, short which_cache, long *size, long *used, long *free_, long *largest);
+
 #ifdef __cplusplus
 }
 #endif

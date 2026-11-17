@@ -153,6 +153,12 @@ static void name83(const char *in, char *out, size_t cap)
     out[k] = 0;
 }
 
+/* mint68.c's: the name as gemdos.c makes it */
+void gem68_name(uint32_t addr, char *out, size_t cap)
+{
+    name_of(addr, out, cap);
+}
+
 static uint32_t dta;                        /* Fsetdta's: TOS's DTA in the program's memory */
 static _DTA native_dta;                     /* OpenTOS's, where its GEMDOS writes */
 
@@ -476,7 +482,10 @@ static uint32_t gemdos_do(uint32_t sp)
             ww(p, td[0]), ww(p + 2, td[1]);
         return 0;
     }
-    default:
-        return (uint32_t)-32;               /* EINVFN */
+    default: {                              /* FreeMiNT's and the rest (mint68.c) */
+        int done;
+        uint32_t x = mint68(sp, &done);
+        return done ? x : (uint32_t)-32;    /* EINVFN */
+    }
     }
 }

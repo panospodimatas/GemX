@@ -59,6 +59,19 @@ def libtos():
     shutil.copyfile(so, os.path.join(out, 'libtos.so'))      # for -ltos (no links on the host)
     shutil.copytree(os.path.join(src, 'include'), os.path.join(out, 'include'))
     print('gemx: libtos.so.0 (%d objects, %d bytes)' % (len(objs), os.path.getsize(so)))
+    # the Falcon's DSP56001 (tos.hyp coverage): Hatari's core, libdsp56k.so.0, which libtos's dsp.c loads
+    dsp = os.path.join(REPO, 'third_party', 'hatari-dsp')
+    dobjs = []
+    for f in ('dsp_core.c', 'dsp_cpu.c', 'gemx_shim.c'):
+        o = os.path.join(obj, 'dsp56k_' + f[:-2] + '.o')
+        cc(env, env['CFLAGS'].split() + ['-fPIC', '-w', '-DHAVE_CONFIG_H', '-I' + dsp, '-c', os.path.join(dsp, f),
+                                         '-o', o], 'third_party/hatari-dsp/' + f)
+        dobjs.append(o)
+    dso = os.path.join(out, 'libdsp56k.so.0')
+    cc(env, ['-shared', '-Wl,-soname,libdsp56k.so.0', '-Wl,-z,relro,-z,now', '-Wl,--no-undefined'] + dobjs +
+       ['-lm', '-o', dso],
+       'linking libdsp56k.so.0')
+    print('gemx: libdsp56k.so.0 (%d bytes)' % os.path.getsize(dso))
     return out
 
 
@@ -96,7 +109,7 @@ def netcon():
 
 # ---- GEM (X5): OpenTOS's VDI, AES and GEM.PRG on GemBSD's transport (gem/lib/sys/gemsys.c), on Linux ----
 GEM = os.path.join(REPO, 'gem')
-VDI_SRC = ['lib/vdi/%s.c' % f for f in ('vdi', 'vditext', 'vdiraster', 'vdiinput', 'vdivirt', 'vdiprint')] + \
+VDI_SRC = ['lib/vdi/%s.c' % f for f in ('vdi', 'vditext', 'vdiraster', 'vdiinput', 'vdivirt', 'vdiprint', 'vdix')] + \
     ['lib/sys/gemsys.c']
 AES_SRC = ['lib/aes/%s.c' % f for f in ('aes', 'xlate', 'objc', 'rsrc', 'form', 'menu', 'graf', 'shel', 'fsel', 'wdlg',
                                         'fnts', 'edit', 'editdraw', 'look', 'colorsel', 'pdlg', 'egl', 'aesx')] + \
@@ -192,7 +205,7 @@ def gem():
                  '-DM68K_EMULATE_040=0', '-DM68K_EMULATE_PMMU=0', '-DM68K_TRAP_HAS_CALLBACK=1',
                  '-DM68K_ILLG_HAS_CALLBACK=1']
     program([os.path.join(mus, 'm68kcpu.c'), ops, os.path.join(mus, 'softfloat', 'softfloat.c')] +
-            [os.path.join(GEM, 'gem68', n + '.c') for n in ('gem68', 'gemdos', 'bios', 'aes68', 'sound68')],
+            [os.path.join(GEM, 'gem68', n + '.c') for n in ('gem68', 'gemdos', 'bios', 'aes68', 'sound68', 'mint68', 'linea68')],
             os.path.join(out, 'GEM68.PRG'), ['-L' + out, '-Wl,-rpath-link,' + out, '-laes', '-lvdi', '-ltos', '-lm',
                                               '-lpthread', '-lasound'],
             flags=gem_flags() + m68k_defs + ['-I' + mus, '-I' + gen, '-I' + os.path.join(GEM, 'gem68'),

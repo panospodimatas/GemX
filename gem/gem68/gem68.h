@@ -13,6 +13,7 @@
  * MiB holds it, the 2 MiB between ROM and Fast RAM unused (D79, D87). */
 #define MEM_SIZE    0x2000000u
 #define MEM_MASK    0x01FFFFFFu
+#define MEM_BASE    0x3A0000000000ull       /* where the 68000's memory is in each GEM68 (Ptrace's) */
 #define FASTRAM     0x1000000u              /* Fast RAM (the "alternative" RAM), 16 MiB */
 #define RAMTOP      0x2000000u
 #define SYSVARS     0x000400u               /* the system variables, TOS's */
@@ -68,6 +69,11 @@ void gem68_menu_title(const char *prog);
 
 /* gemdos.c, bios.c: TRAP #1, #13, #14 -> D0 */
 uint32_t gemdos68(uint32_t sp);
+/* mint68.c: FreeMiNT's calls (done: 0 none of them); the program's signal handlers, called between instructions */
+uint32_t mint68(uint32_t sp, int *done);
+uint32_t xbiosx68(uint32_t sp, int *done);
+uint32_t dsp68(uint32_t sp);                /* XBIOS 96-127, the DSP */
+void g68_signals(void);
 /* Gem-X (X12): C:, the program's drive: its folder (~/Atari, or the program's own) and current path */
 void gem68_drive(const char *program);
 uint32_t bios68(uint32_t sp);
