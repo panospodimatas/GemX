@@ -43,12 +43,16 @@ def libtos():
             hostw.rmtree(d)
         os.makedirs(d)
     objs = []
-    for f in sorted(os.listdir(src)):
-        if f.endswith('.c'):
-            o = os.path.join(obj, f[:-2] + '.o')
-            cc(env, env['CFLAGS'].split() + WARN + ['-fPIC', '-I' + src, '-I' + os.path.join(src, 'include'),
-                                                     '-c', os.path.join(src, f), '-o', o], 'lib/tos/' + f)
-            objs.append(o)
+    # Line-A's fonts (linea.c): EmuTOS's ST system fonts (third_party/emutos-fonts, GPL-2.0-or-later)
+    fonts = os.path.join(REPO, 'third_party', 'emutos-fonts')
+    srcs = [os.path.join(src, f) for f in sorted(os.listdir(src)) if f.endswith('.c')] + \
+        [os.path.join(fonts, f) for f in sorted(os.listdir(fonts)) if f.endswith('.c')]
+    for s in srcs:
+        f = os.path.basename(s)
+        o = os.path.join(obj, f[:-2] + '.o')
+        cc(env, env['CFLAGS'].split() + WARN + ['-fPIC', '-I' + src, '-I' + os.path.join(src, 'include'), '-I' + fonts,
+                                                 '-c', s, '-o', o], os.path.relpath(s, REPO))
+        objs.append(o)
     so = os.path.join(out, 'libtos.so.0')
     cc(env, ['-shared', '-Wl,-soname,libtos.so.0', '-Wl,-z,relro,-z,now', '-Wl,--no-undefined'] + objs + ['-o', so],
        'linking libtos.so.0')
@@ -95,7 +99,7 @@ GEM = os.path.join(REPO, 'gem')
 VDI_SRC = ['lib/vdi/%s.c' % f for f in ('vdi', 'vditext', 'vdiraster', 'vdiinput', 'vdivirt', 'vdiprint')] + \
     ['lib/sys/gemsys.c']
 AES_SRC = ['lib/aes/%s.c' % f for f in ('aes', 'xlate', 'objc', 'rsrc', 'form', 'menu', 'graf', 'shel', 'fsel', 'wdlg',
-                                        'fnts', 'edit', 'editdraw', 'look', 'colorsel', 'pdlg', 'egl')] + \
+                                        'fnts', 'edit', 'editdraw', 'look', 'colorsel', 'pdlg', 'egl', 'aesx')] + \
     ['lib/theme/theme.c']
 SERVER_SRC = ['server/%s.c' % f for f in ('gem', 'wind', 'menu', 'shel', 'display', 'display_kms', 'keyb', 'mouse')] + \
     ['lib/aes/%s.c' % f for f in ('objc', 'editdraw', 'look')] + ['lib/theme/theme.c']

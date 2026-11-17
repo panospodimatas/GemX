@@ -1,0 +1,26 @@
+CF-Lib on OpenTOS (C9b6c)
+=======================
+
+CF-Lib, Christian Felsch's GEM library as FreeMiNT keeps it (LGPL-2.1:
+COPYING.LIB), built as CFLIB.SLB over GEMLIB.SLB.
+
+Where it comes from: FreeMiNT's cflib, commit ce57817, OpenTOS's pinned
+archive (cflib-ce57817.zip).  Kept: the sources SRCFILES's COBJS lists,
+every header, the embedded resource (inline.rsh), SRCFILES, the licence,
+and the demo (demo/: demo.c, pdlg.c, their headers, demo.rsc).
+
+OpenTOS's (lib/cflib/opentos.h, its D86): opentos.h, forced into each file:
+ltoa, ultoa, unx2dos and DTA, which MiNT's library's <support.h> gave.
+
+OpenTOS's patches (tools/build.py cflib()), applied once each by running
+that function over the unpacked archive; the ones guarded by __OPENTOS__
+are built in (tools/build.py: -D__OPENTOS__, OpenTOS's patches under its
+name):
+
+- cookie.c: a cookie's name as the number Getcookie takes;
+- ts2ol.c, ol2ts.c: two words as a long and back, the high word first;
+- fontsel.c: xFSL's register calls only on a 68000;
+- colorpop.c: do_colorpop is the AES's colour selector (ot_color_do).
+
+What OpenTOS gives it: Getcookie (libopentos, <mint/cookie.h>, on Ssystem),
+Keytbl (the kernel's, a KEYTAB in the program's memory), <portab.h>.

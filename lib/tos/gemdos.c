@@ -39,7 +39,7 @@ static long tos_sysconf(int n)
 
 long tos_gemdos(const long *a)
 {
-	static long (*const parts[])(const long *) = { tos_con, tos_file, tos_mem, tos_procs, tos_clock };
+	static long (*const parts[])(const long *) = { tos_con, tos_file, tos_mem, tos_procs, tos_clock, tos_mint };
 	long r;
 
 	switch (a[0]) {

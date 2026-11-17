@@ -366,4 +366,29 @@ static inline in_addr_t ot_ipv4(unsigned a, unsigned b, unsigned c, unsigned d)
 #define Pmsgsnd(id, p, sz, flg)     gemdos(0x17A, (long)(id), (void *)(p), (long)(sz), (short)(flg))
 #define Pmsgrcv(id, p, sz, t, flg)  gemdos6(0x17B, (long)(id), (void *)(p), (long)(sz), (long)(t), (short)(flg))
 
+/* tos.hyp coverage: the rest of FreeMiNT's GEMDOS (libtos's mint.c) */
+#define Ffchown(f, u, g)        gemdos(0x101, (short)(f), (short)(u), (short)(g), 0)
+#define Ffchmod(f, m)           gemdos(0x102, (short)(f), (short)(m), 0, 0)
+#define Fchown(n, u, g)         gemdos(0x131, (const char *)(n), (short)(u), (short)(g), 0)
+#define Fchmod(n, m)            gemdos(0x132, (const char *)(n), (short)(m), 0, 0)
+#define Fchown16(n, u, g, f)    gemdos(0x180, (const char *)(n), (short)(u), (short)(g), (short)(f))
+#define Dcntl(c, n, a)          gemdos(0x130, (short)(c), (const char *)(n), (long)(a), 0)
+#define Dchroot(n)              gemdos(0x14A, (const char *)(n), 0, 0, 0)
+#define Dsetkey(h, l, k, c)     gemdos(0x14D, (long)(h), (long)(l), (const char *)(k), (short)(c))
+#define Pmsg(m, b, p)           gemdos(0x125, (short)(m), (long)(b), (void *)(p), 0)
+#define Fmidipipe(p, i, o)      gemdos(0x126, (short)(p), (short)(i), (short)(o), 0)
+#define Psigintr(v, s)          gemdos(0x13E, (short)(v), (short)(s), 0, 0)
+#define Pemulation(w, o, a)     gemdos(0x15F, (short)(w), (short)(o), (long)(a), 0)
+#define Fsocketpair(d, t, p, f) gemdos(0x161, (long)(d), (long)(t), (long)(p), (short *)(f))
+#define Frecvmsg(f, m, fl)      gemdos(0x166, (short)(f), (void *)(m), (long)(fl), 0)
+#define Fsendmsg(f, m, fl)      gemdos(0x167, (short)(f), (const void *)(m), (long)(fl), 0)
+#define Mmap(a, n, p, fl, f, o) gemdos7(0x17E, (void *)(a), (unsigned long)(n), (long)(p), (long)(fl), (short)(f), (long)(o))
+#define Munmap(a, n)            gemdos(0x17F, (void *)(a), (unsigned long)(n), 0, 0)
+
+/* Pmsg's message */
+typedef struct {
+    long    msg1, msg2;
+    short   pid;
+} PMSG;
+
 #endif

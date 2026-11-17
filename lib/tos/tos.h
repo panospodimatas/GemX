@@ -148,5 +148,12 @@ long	tos_con(const long *);
 long	tos_conbios(int, int, int);
 long	tos_clock(const long *);
 long	tos_ssystem(const long *);
+int	tos_signal(int);		/* proc.c: FreeMiNT's (BSD's) signal number as Linux's, -1 none */
+int	tos_mintsig(int);		/* mint.c: Linux's as FreeMiNT's, -1 none */
+long	tos_mint(const long *);		/* mint.c: FreeMiNT's calls beyond X3's */
+long	tos_biosx(const long *);	/* xbiosx.c: the BIOS's beyond bios.c's */
+long	tos_xbiosx(const long *);	/* xbiosx.c: the XBIOS's beyond bios.c's */
+unsigned tos_st_rgb(int);		/* xbiosx.c: an ST colour index as 0x00RRGGBB */
+int	tos_screen(void **, unsigned *, unsigned *, unsigned *, size_t *);	/* screen.c: GEM's, direct */
 
 #endif

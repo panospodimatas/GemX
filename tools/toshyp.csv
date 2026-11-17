@@ -1,0 +1,1232 @@
+api,number,name,present,page
+GEMDOS,0,Pterm0,TOS,gemdos_functions.html
+GEMDOS,1,Cconin,TOS,gemdos_functions.html
+GEMDOS,2,Cconout,TOS,gemdos_functions.html
+GEMDOS,3,Cauxin,TOS,gemdos_functions.html
+GEMDOS,4,Cauxout,TOS,gemdos_functions.html
+GEMDOS,5,Cprnout,TOS,gemdos_functions.html
+GEMDOS,6,Crawio,TOS,gemdos_functions.html
+GEMDOS,7,Crawcin,TOS,gemdos_functions.html
+GEMDOS,8,Cnecin,TOS,gemdos_functions.html
+GEMDOS,9,Cconws,TOS,gemdos_functions.html
+GEMDOS,10,Cconrs,TOS,gemdos_functions.html
+GEMDOS,11,Cconis,TOS,gemdos_functions.html
+GEMDOS,14,Dsetdrv,TOS,gemdos_functions.html
+GEMDOS,16,Cconos,TOS,gemdos_functions.html
+GEMDOS,17,Cprnos,TOS,gemdos_functions.html
+GEMDOS,18,Cauxis,TOS,gemdos_functions.html
+GEMDOS,19,Cauxos,TOS,gemdos_functions.html
+GEMDOS,20,Maddalt,TOS,gemdos_functions.html
+GEMDOS,21,Srealloc,TOS 4,gemdos_functions.html
+GEMDOS,22,Slbopen,MagiC,gemdos_functions.html
+GEMDOS,23,Slbclose,MagiC,gemdos_functions.html
+GEMDOS,25,Dgetdrv,TOS,gemdos_functions.html
+GEMDOS,26,Fsetdta,TOS,gemdos_functions.html
+GEMDOS,32,Super,TOS,gemdos_functions.html
+GEMDOS,42,Tgetdate,TOS,gemdos_functions.html
+GEMDOS,43,Tsetdate,TOS,gemdos_functions.html
+GEMDOS,44,Tgettime,TOS,gemdos_functions.html
+GEMDOS,45,Tsettime,TOS,gemdos_functions.html
+GEMDOS,47,Fgetdta,TOS,gemdos_functions.html
+GEMDOS,48,Sversion,TOS,gemdos_functions.html
+GEMDOS,49,Ptermres,TOS,gemdos_functions.html
+GEMDOS,51,Sconfig,MagiC,gemdos_functions.html
+GEMDOS,54,Dfree,TOS,gemdos_functions.html
+GEMDOS,57,Dcreate,TOS,gemdos_functions.html
+GEMDOS,58,Ddelete,TOS,gemdos_functions.html
+GEMDOS,59,Dsetpath,TOS,gemdos_functions.html
+GEMDOS,60,Fcreate,TOS,gemdos_functions.html
+GEMDOS,61,Fopen,TOS,gemdos_functions.html
+GEMDOS,62,Fclose,TOS,gemdos_functions.html
+GEMDOS,63,Fread,TOS,gemdos_functions.html
+GEMDOS,64,Fwrite,TOS,gemdos_functions.html
+GEMDOS,65,Fdelete,TOS,gemdos_functions.html
+GEMDOS,66,Fseek,TOS,gemdos_functions.html
+GEMDOS,67,Fattrib,TOS,gemdos_functions.html
+GEMDOS,68,Mxalloc,TOS,gemdos_functions.html
+GEMDOS,69,Fdup,TOS,gemdos_functions.html
+GEMDOS,70,Fforce,TOS,gemdos_functions.html
+GEMDOS,71,Dgetpath,TOS,gemdos_functions.html
+GEMDOS,72,Malloc,TOS,gemdos_functions.html
+GEMDOS,73,Mfree,TOS,gemdos_functions.html
+GEMDOS,74,Mshrink,TOS,gemdos_functions.html
+GEMDOS,75,Pexec,TOS,gemdos_functions.html
+GEMDOS,76,Pterm,TOS,gemdos_functions.html
+GEMDOS,78,Fsfirst,TOS,gemdos_functions.html
+GEMDOS,79,Fsnext,TOS,gemdos_functions.html
+GEMDOS,86,Frename,TOS,gemdos_functions.html
+GEMDOS,87,Fdatime,TOS,gemdos_functions.html
+GEMDOS,91,nap_io,NAP BioNet100,gemdos_functions.html
+GEMDOS,92,Flock,,gemdos_functions.html
+GEMDOS,96,Nversion,,gemdos_functions.html
+GEMDOS,96,Init_Process,C'Task Royal,gemdos_functions.html
+GEMDOS,97,Load_Process,C'Task Royal,gemdos_functions.html
+GEMDOS,98,Frlock,,gemdos_functions.html
+GEMDOS,99,End_Process,C'Task Royal,gemdos_functions.html
+GEMDOS,99,Frunlock,,gemdos_functions.html
+GEMDOS,99,Stop_Process,C'Task Royal,gemdos_functions.html
+GEMDOS,100,Cont_Process,C'Task Royal,gemdos_functions.html
+GEMDOS,100,SetLinkAdr,TekBios,gemdos_functions.html
+GEMDOS,101,Funlock,,gemdos_functions.html
+GEMDOS,101,Find_Process,C'Task Royal,gemdos_functions.html
+GEMDOS,101,ByteToLink,TekBios,gemdos_functions.html
+GEMDOS,102,Fflush,,gemdos_functions.html
+GEMDOS,102,Stop_All,C'Task Royal,gemdos_functions.html
+GEMDOS,102,ByteFromLink,TekBios,gemdos_functions.html
+GEMDOS,103,Cont_All,C'Task Royal,gemdos_functions.html
+GEMDOS,103,LongWordToLink,TekBios,gemdos_functions.html
+GEMDOS,103,Creat_Queue,C'Task Royal,gemdos_functions.html
+GEMDOS,104,LongWordFromLink,TekBios,gemdos_functions.html
+GEMDOS,105,Delete_Queue,C'Task Royal,gemdos_functions.html
+GEMDOS,105,SliceToLink,TekBios,gemdos_functions.html
+GEMDOS,106,Write_Queue,C'Task Royal,gemdos_functions.html
+GEMDOS,106,SliceFromLink,TekBios,gemdos_functions.html
+GEMDOS,107,Read_Queue,C'Task Royal,gemdos_functions.html
+GEMDOS,108,Queue_Info,C'Task Royal,gemdos_functions.html
+GEMDOS,109,Find_Queue,C'Task Royal,gemdos_functions.html
+GEMDOS,110,Evnt_Signal,C'Task Royal,gemdos_functions.html
+GEMDOS,111,Evnt_Wait,C'Task Royal,gemdos_functions.html
+GEMDOS,111,TestError,TekBios,gemdos_functions.html
+GEMDOS,111,trap111,"MIDI_COM, since version 3.7",gemdos_functions.html
+GEMDOS,112,Attach,C'Task Royal,gemdos_functions.html
+GEMDOS,112,SetReset,TekBios,gemdos_functions.html
+GEMDOS,112,Mfork,MultiGEM,gemdos_functions.html
+GEMDOS,113,Pr_Assign,C'Task Royal,gemdos_functions.html
+GEMDOS,113,SetAnalyse,TekBios,gemdos_functions.html
+GEMDOS,114,Creat_Screen,C'Task Royal,gemdos_functions.html
+GEMDOS,114,BootRoot,TekBios,gemdos_functions.html
+GEMDOS,115,Nenable,PAMs Net,gemdos_functions.html
+GEMDOS,115,Del_Screen,C'Task Royal,gemdos_functions.html
+GEMDOS,116,Ndisable,PAMs Net,gemdos_functions.html
+GEMDOS,116,Install,C'Task Royal,gemdos_functions.html
+GEMDOS,117,Nremote,PAMs Net,gemdos_functions.html
+GEMDOS,117,Mvars,C'Task Royal,gemdos_functions.html
+GEMDOS,118,Nmsg,PAMs Net,gemdos_functions.html
+GEMDOS,118,Alloc,C'Task Royal,gemdos_functions.html
+GEMDOS,119,Nrecord,PAMs Net,gemdos_functions.html
+GEMDOS,119,Free,C'Task Royal,gemdos_functions.html
+GEMDOS,120,Nreset,PAMs Net,gemdos_functions.html
+GEMDOS,121,Nprinter,PAMs Net,gemdos_functions.html
+GEMDOS,122,Nlocked,PAMs Net,gemdos_functions.html
+GEMDOS,123,Nunlock,PAMs Net,gemdos_functions.html
+GEMDOS,124,Nlock,PAMs Net,gemdos_functions.html
+GEMDOS,125,Nlogged,PAMs Net,gemdos_functions.html
+GEMDOS,126,Nnodeid,PAMs Net,gemdos_functions.html
+GEMDOS,127,Nactive,PAMs Net,gemdos_functions.html
+GEMDOS,128,Puserid,PowerDOS,gemdos_functions.html
+GEMDOS,129,Ppriority,PowerDOS,gemdos_functions.html
+GEMDOS,130,Pgetpid,PowerDOS,gemdos_functions.html
+GEMDOS,130,nap_in_s,NAP BioNet100,gemdos_functions.html
+GEMDOS,131,Pgetppid,PowerDOS,gemdos_functions.html
+GEMDOS,131,nap_out_s,NAP BioNet100,gemdos_functions.html
+GEMDOS,132,Pgetpd,PowerDOS,gemdos_functions.html
+GEMDOS,133,Pfindpid,PowerDOS,gemdos_functions.html
+GEMDOS,134,Pprocinf,PowerDOS,gemdos_functions.html
+GEMDOS,135,Pnice,PowerDOS,gemdos_functions.html
+GEMDOS,136,Smalloc,PowerDOS,gemdos_functions.html
+GEMDOS,137,Massign,PowerDOS,gemdos_functions.html
+GEMDOS,139,Fstatus,PowerDOS,gemdos_functions.html
+GEMDOS,140,Fsfirstidx,PowerDOS,gemdos_functions.html
+GEMDOS,141,Wake_parent,PowerDOS,gemdos_functions.html
+GEMDOS,142,Wait,PowerDOS,gemdos_functions.html
+GEMDOS,143,Sleep,PowerDOS,gemdos_functions.html
+GEMDOS,144,Ioqueue,PowerDOS,gemdos_functions.html
+GEMDOS,145,Wait_dt,PowerDOS,gemdos_functions.html
+GEMDOS,146,Dev_create,PowerDOS,gemdos_functions.html
+GEMDOS,147,Fm_add,PowerDOS,gemdos_functions.html
+GEMDOS,148,Drv_add,PowerDOS,gemdos_functions.html
+GEMDOS,149,Devinfo,PowerDOS,gemdos_functions.html
+GEMDOS,150,Send,PowerDOS,gemdos_functions.html
+GEMDOS,151,Sig_intercept,PowerDOS,gemdos_functions.html
+GEMDOS,152,Suspend,PowerDOS,gemdos_functions.html
+GEMDOS,153,Q_message,PowerDOS,gemdos_functions.html
+GEMDOS,154,Semaphore,PowerDOS,gemdos_functions.html
+GEMDOS,155,Mem_share,PowerDOS,gemdos_functions.html
+GEMDOS,158,Chgvector,PowerDOS,gemdos_functions.html
+GEMDOS,159,Chgsysvar,PowerDOS,gemdos_functions.html
+GEMDOS,160,Pname,PowerDOS,gemdos_functions.html
+GEMDOS,161,Pvector,PowerDOS,gemdos_functions.html
+GEMDOS,162,Pattrib,PowerDOS,gemdos_functions.html
+GEMDOS,163,Pmaxmem,PowerDOS,gemdos_functions.html
+GEMDOS,255,Syield,MiNT,gemdos_functions.html
+GEMDOS,256,Fpipe,MiNT,gemdos_functions.html
+GEMDOS,257,Ffchown,MiNT,gemdos_functions.html
+GEMDOS,258,Ffchmod,MiNT,gemdos_functions.html
+GEMDOS,259,Fsync,MiNT,gemdos_functions.html
+GEMDOS,260,Fcntl,MiNT,gemdos_functions.html
+GEMDOS,261,Finstat,MiNT,gemdos_functions.html
+GEMDOS,262,Foutstat,MiNT,gemdos_functions.html
+GEMDOS,263,Fgetchar,MiNT,gemdos_functions.html
+GEMDOS,264,Fputchar,MiNT,gemdos_functions.html
+GEMDOS,265,Pwait,MiNT,gemdos_functions.html
+GEMDOS,269,Pgetpgrp,MiNT,gemdos_functions.html
+GEMDOS,270,Psetpgrp,MiNT,gemdos_functions.html
+GEMDOS,271,Pgetuid,MiNT,gemdos_functions.html
+GEMDOS,272,Psetuid,MiNT,gemdos_functions.html
+GEMDOS,273,Pkill,MiNT,gemdos_functions.html
+GEMDOS,274,Psignal,MiNT,gemdos_functions.html
+GEMDOS,275,Pvfork,MiNT,gemdos_functions.html
+GEMDOS,276,Pgetgid,MiNT,gemdos_functions.html
+GEMDOS,277,Psetgid,MiNT,gemdos_functions.html
+GEMDOS,278,Psigblock,MiNT,gemdos_functions.html
+GEMDOS,279,Psigsetmask,MiNT,gemdos_functions.html
+GEMDOS,280,Pusrval,MiNT,gemdos_functions.html
+GEMDOS,281,Pdomain,MiNT,gemdos_functions.html
+GEMDOS,282,Psigreturn,MiNT,gemdos_functions.html
+GEMDOS,283,Pfork,MiNT,gemdos_functions.html
+GEMDOS,284,Pwait3,MiNT,gemdos_functions.html
+GEMDOS,285,Fselect,MiNT,gemdos_functions.html
+GEMDOS,286,Prusage,MiNT,gemdos_functions.html
+GEMDOS,287,Psetlimit,MiNT,gemdos_functions.html
+GEMDOS,288,Talarm,MiNT,gemdos_functions.html
+GEMDOS,289,Pause,MiNT,gemdos_functions.html
+GEMDOS,290,Sysconf,MiNT,gemdos_functions.html
+GEMDOS,291,Psigpending,MiNT,gemdos_functions.html
+GEMDOS,292,Dpathconf,MiNT,gemdos_functions.html
+GEMDOS,293,Pmsg,MiNT,gemdos_functions.html
+GEMDOS,294,Fmidipipe,MiNT,gemdos_functions.html
+GEMDOS,295,Prenice,MiNT,gemdos_functions.html
+GEMDOS,296,Dopendir,MiNT,gemdos_functions.html
+GEMDOS,297,Dreaddir,MiNT,gemdos_functions.html
+GEMDOS,298,Drewinddir,MiNT,gemdos_functions.html
+GEMDOS,299,Dclosedir,MiNT,gemdos_functions.html
+GEMDOS,300,Fxattr,MiNT,gemdos_functions.html
+GEMDOS,301,Flink,MiNT,gemdos_functions.html
+GEMDOS,302,Fsymlink,MiNT,gemdos_functions.html
+GEMDOS,303,Freadlink,MiNT,gemdos_functions.html
+GEMDOS,304,Dcntl,MiNT,gemdos_functions.html
+GEMDOS,305,Fchown,MiNT,gemdos_functions.html
+GEMDOS,306,Fchmod,MiNT,gemdos_functions.html
+GEMDOS,307,Pumask,MiNT,gemdos_functions.html
+GEMDOS,308,Psemaphore,MiNT,gemdos_functions.html
+GEMDOS,309,Dlock,MiNT,gemdos_functions.html
+GEMDOS,310,Psigpause,MiNT,gemdos_functions.html
+GEMDOS,311,Psigaction,MiNT,gemdos_functions.html
+GEMDOS,312,Pgeteuid,MiNT,gemdos_functions.html
+GEMDOS,313,Pgetegid,MiNT,gemdos_functions.html
+GEMDOS,314,Pwaitpid,MiNT,gemdos_functions.html
+GEMDOS,315,Dgetcwd,MiNT,gemdos_functions.html
+GEMDOS,316,Salert,MiNT,gemdos_functions.html
+GEMDOS,317,Tmalarm,MiNT 1.10,gemdos_functions.html
+GEMDOS,318,Psigintr,MiNT 1.11 until FreeMiNT 1.15.12 inclusive,gemdos_functions.html
+GEMDOS,319,Suptime,MiNT 1.11,gemdos_functions.html
+GEMDOS,320,Ptrace,MiNT,gemdos_functions.html
+GEMDOS,321,Mvalidate,FreeMiNT 1.15.12,gemdos_functions.html
+GEMDOS,322,Dxreaddir,MiNT 1.11,gemdos_functions.html
+GEMDOS,323,Pseteuid,MiNT 1.11,gemdos_functions.html
+GEMDOS,324,Psetegid,MiNT 1.11,gemdos_functions.html
+GEMDOS,325,Pgetauid,MiNT 1.11,gemdos_functions.html
+GEMDOS,326,Psetauid,MiNT 1.11,gemdos_functions.html
+GEMDOS,327,Pgetgroups,MiNT 1.11,gemdos_functions.html
+GEMDOS,328,Psetgroups,MiNT 1.11,gemdos_functions.html
+GEMDOS,329,Tsetitimer,MiNT 1.11,gemdos_functions.html
+GEMDOS,330,Scookie,MiNT (obsolete),gemdos_functions.html
+GEMDOS,330,Dchroot,MiNT ^^^^,gemdos_functions.html
+GEMDOS,331,Fstat64,MiNT 1.15.4,gemdos_functions.html
+GEMDOS,332,Fseek64,MiNT,gemdos_functions.html
+GEMDOS,333,Dsetkey,MiNT,gemdos_functions.html
+GEMDOS,334,Psetreuid,MiNT 1.12,gemdos_functions.html
+GEMDOS,335,Psetregid,MiNT 1.12,gemdos_functions.html
+GEMDOS,336,Sync,"MiNT, MagiC",gemdos_functions.html
+GEMDOS,337,Shutdown,MiNT,gemdos_functions.html
+GEMDOS,338,Dreadlabel,MiNT 1.12,gemdos_functions.html
+GEMDOS,339,Dwritelabel,MiNT 1.12,gemdos_functions.html
+GEMDOS,340,Ssystem,MiNT 1.15.0,gemdos_functions.html
+GEMDOS,341,Tgettimeofday,MiNT 1.15.0,gemdos_functions.html
+GEMDOS,342,Tsettimeofday,MiNT 1.15.0,gemdos_functions.html
+GEMDOS,343,Tadjtime,MiNT 1.16,gemdos_functions.html
+GEMDOS,344,Pgetpriority,MiNT 1.15.0,gemdos_functions.html
+GEMDOS,345,Psetpriority,MiNT 1.15.0,gemdos_functions.html
+GEMDOS,346,Fpoll,FreeMiNT 1.15.12,gemdos_functions.html
+GEMDOS,347,Fwritev,MiNTNet,gemdos_functions.html
+GEMDOS,348,Freadv,MiNTNet,gemdos_functions.html
+GEMDOS,349,Ffstat64,FreeMint 1.16,gemdos_functions.html
+GEMDOS,350,Psysctl,MiNT,gemdos_functions.html
+GEMDOS,351,Pemulation,MiNT,gemdos_functions.html
+GEMDOS,352,Fsocket,MiNTNet,gemdos_functions.html
+GEMDOS,353,Fsocketpair,MiNTNet,gemdos_functions.html
+GEMDOS,354,Faccept,MiNTNet,gemdos_functions.html
+GEMDOS,355,Fconnect,MiNTNet,gemdos_functions.html
+GEMDOS,356,Fbind,MiNTNet,gemdos_functions.html
+GEMDOS,357,Flisten,MiNTNet,gemdos_functions.html
+GEMDOS,358,Frecvmsg,MiNTNet,gemdos_functions.html
+GEMDOS,359,Fsendmsg,MiNTNet,gemdos_functions.html
+GEMDOS,360,Frecvfrom,MiNTNet,gemdos_functions.html
+GEMDOS,361,Fsendto,MiNTNet,gemdos_functions.html
+GEMDOS,362,Fsetsockopt,MiNTNet,gemdos_functions.html
+GEMDOS,363,Fgetsockopt,MiNTNet,gemdos_functions.html
+GEMDOS,364,Fgetpeername,MiNTNet,gemdos_functions.html
+GEMDOS,365,Fgetsockname,MiNTNet,gemdos_functions.html
+GEMDOS,366,Fshutdown,MiNTNet,gemdos_functions.html
+GEMDOS,368,Pshmget,MiNT,gemdos_functions.html
+GEMDOS,369,Pshmctl,MiNT,gemdos_functions.html
+GEMDOS,370,Pshmat,MiNT,gemdos_functions.html
+GEMDOS,371,Pshmdt,MiNT,gemdos_functions.html
+GEMDOS,372,Psemget,MiNT,gemdos_functions.html
+GEMDOS,373,Psemctl,MiNT,gemdos_functions.html
+GEMDOS,374,Psemop,MiNT,gemdos_functions.html
+GEMDOS,375,Psemconfig,MiNT,gemdos_functions.html
+GEMDOS,376,Pmsgget,MiNT,gemdos_functions.html
+GEMDOS,377,Pmsgctl,MiNT,gemdos_functions.html
+GEMDOS,378,Pmsgsnd,MiNT,gemdos_functions.html
+GEMDOS,379,Pmsgrcv,MiNT,gemdos_functions.html
+GEMDOS,381,Maccess,MiNT,gemdos_functions.html
+GEMDOS,382,Mmap,Reserved for FreeMiNT,gemdos_functions.html
+GEMDOS,383,Munmap,Reserved for FreeMiNT,gemdos_functions.html
+GEMDOS,384,Fchown16,FreeMiNT 1.16.0,gemdos_functions.html
+GEMDOS,385,Fchdir,FreeMiNT 1.17,gemdos_functions.html
+GEMDOS,386,Ffdopendir,FreeMiNT 1.17,gemdos_functions.html
+GEMDOS,387,Fdirfd,FreeMiNT 1.17,gemdos_functions.html
+GEMDOS,503,getprt,Atari Network Service,gemdos_functions.html
+GEMDOS,504,dflush,Atari Network Service,gemdos_functions.html
+GEMDOS,505,chpw,Atari Network Service,gemdos_functions.html
+GEMDOS,601,Disable,Atari Network Service,gemdos_functions.html
+GEMDOS,602,Enable,Atari Network Service,gemdos_functions.html
+GEMDOS,603,GetTask,Atari Network Service,gemdos_functions.html
+GEMDOS,604,OpenPort,Atari Network Service,gemdos_functions.html
+GEMDOS,605,GetMsg,Atari Network Service,gemdos_functions.html
+GEMDOS,606,AskMsg,Atari Network Service,gemdos_functions.html
+GEMDOS,607,AskPort,Atari Network Service,gemdos_functions.html
+GEMDOS,608,SendMsg,Atari Network Service,gemdos_functions.html
+GEMDOS,609,ReplyMsg,Atari Network Service,gemdos_functions.html
+GEMDOS,610,ClosePort,Atari Network Service,gemdos_functions.html
+GEMDOS,612,GetIPAddr,Atari Network Service,gemdos_functions.html
+GEMDOS,613,PGetMsg,Atari Network Service,gemdos_functions.html
+GEMDOS,614,mytime,Atari Network Service,gemdos_functions.html
+GEMDOS,615,IamBack,Atari Network Service,gemdos_functions.html
+GEMDOS,620,udp_open,Atari Network Service,gemdos_functions.html
+GEMDOS,621,udp_close,Atari Network Service,gemdos_functions.html
+GEMDOS,622,udp_read,Atari Network Service,gemdos_functions.html
+GEMDOS,623,udp_write,Atari Network Service,gemdos_functions.html
+GEMDOS,630,tcp_open,Atari Network Service,gemdos_functions.html
+GEMDOS,631,tcp_write,Atari Network Service,gemdos_functions.html
+GEMDOS,632,tcp_read,Atari Network Service,gemdos_functions.html
+GEMDOS,633,tcp_close,Atari Network Service,gemdos_functions.html
+GEMDOS,634,tcp_abort,Atari Network Service,gemdos_functions.html
+GEMDOS,635,tcp_stat,Atari Network Service,gemdos_functions.html
+GEMDOS,1296,Dxopendir,Dir_Lwr,gemdos_functions.html
+GEMDOS,4200,Sys_Break,SysMon,gemdos_functions.html
+GEMDOS,4201,Sys_Printf,SysMon,gemdos_functions.html
+GEMDOS,24000,STEFcntrl,STEmulator,gemdos_functions.html
+BIOS,0,Getmpb,TOS,bios_functions.html
+BIOS,1,Bconstat,TOS,bios_functions.html
+BIOS,2,Bconin,TOS,bios_functions.html
+BIOS,3,Bconout,TOS,bios_functions.html
+BIOS,4,Rwabs,TOS,bios_functions.html
+BIOS,5,Setexc,TOS,bios_functions.html
+BIOS,6,Tickcal,TOS,bios_functions.html
+BIOS,7,Getbpb,TOS,bios_functions.html
+BIOS,8,Bcostat,TOS,bios_functions.html
+BIOS,9,Mediach,TOS,bios_functions.html
+BIOS,10,Drvmap,TOS,bios_functions.html
+BIOS,11,Kbshift,TOS,bios_functions.html
+BIOS,12,Message,Lantech LAN from Lantech Systems,bios_functions.html
+BIOS,12,Write_ASC,xVT52; ST-Computer 1988-04,bios_functions.html
+BIOS,12,Lrwabs,"?, no information",bios_functions.html
+BIOS,16,ScReset,"DOLMEN, SCSI function",bios_functions.html
+BIOS,17,date_time,"PC GEMDOS, internal BIOS function",bios_functions.html
+BIOS,17,ScGet,"DOLMEN, SCSI function",bios_functions.html
+BIOS,18,ScSelect,"DOLMEN, SCSI function",bios_functions.html
+BIOS,19,ScCmd,"DOLMEN, SCSI function",bios_functions.html
+BIOS,20,ScComplete,"DOLMEN, SCSI function",bios_functions.html
+BIOS,21,ScRead,"DOLMEN, SCSI function",bios_functions.html
+BIOS,22,ScWrite,"DOLMEN, SCSI function",bios_functions.html
+BIOS,23,ScReadDma,"DOLMEN, SCSI function",bios_functions.html
+BIOS,24,ScWriteDma,"DOLMEN, SCSI function",bios_functions.html
+BIOS,25,ScReadBack,"DOLMEN, SCSI function",bios_functions.html
+BIOS,26,ScWriteBack,"DOLMEN, SCSI function",bios_functions.html
+BIOS,27,ScStat,"DOLMEN, SCSI function",bios_functions.html
+BIOS,28,ScSelAtn,"DOLMEN, SCSI function",bios_functions.html
+BIOS,29,ScMsgIn,"DOLMEN, SCSI function",bios_functions.html
+BIOS,30,scMsgOut,"DOLMEN, SCSI function",bios_functions.html
+BIOS,32,AtaReset,"DOLMEN, IDE function",bios_functions.html
+BIOS,121,VT_DRV,Videotext-Decoder (Print-Technik),bios_functions.html
+BIOS,132,Bforce,"ST-Computer 1991-07, Page 78 ff.",bios_functions.html
+BIOS,300,bsim_id,Drive B Simulator,bios_functions.html
+BIOS,301,load_disk,Drive B Simulator,bios_functions.html
+BIOS,302,kill_disk,Drive B Simulator,bios_functions.html
+BIOS,303,save_disk,Drive B Simulator,bios_functions.html
+BIOS,304,drv_change,Drive B Simulator,bios_functions.html
+BIOS,305,drvprotec,Drive B Simulator,bios_functions.html
+BIOS,306,dstate,Drive B Simulator,bios_functions.html
+XBIOS,0,Initmouse,TOS,xbios_functions.html
+XBIOS,1,Ssbrk,TOS,xbios_functions.html
+XBIOS,2,Physbase,TOS,xbios_functions.html
+XBIOS,3,Logbase,TOS,xbios_functions.html
+XBIOS,4,Getrez,TOS,xbios_functions.html
+XBIOS,5,Setscreen,TOS,xbios_functions.html
+XBIOS,5,VsetScreen,Falcon-TOS,xbios_functions.html
+XBIOS,6,Setpalette,TOS,xbios_functions.html
+XBIOS,7,Setcolor,TOS,xbios_functions.html
+XBIOS,8,Floprd,TOS,xbios_functions.html
+XBIOS,9,Flopwr,TOS,xbios_functions.html
+XBIOS,10,Flopfmt,TOS,xbios_functions.html
+XBIOS,11,Dbmsg,Atari Debugger,xbios_functions.html
+XBIOS,12,Midiws,TOS,xbios_functions.html
+XBIOS,13,Mfpint,TOS,xbios_functions.html
+XBIOS,14,Iorec,TOS,xbios_functions.html
+XBIOS,15,Rsconf,TOS,xbios_functions.html
+XBIOS,16,Keytbl,TOS,xbios_functions.html
+XBIOS,17,Random,TOS,xbios_functions.html
+XBIOS,18,Protobt,TOS,xbios_functions.html
+XBIOS,19,Flopver,TOS,xbios_functions.html
+XBIOS,20,Scrdmp,TOS,xbios_functions.html
+XBIOS,21,Cursconf,TOS,xbios_functions.html
+XBIOS,22,Settime,TOS,xbios_functions.html
+XBIOS,23,Gettime,TOS,xbios_functions.html
+XBIOS,24,Bioskeys,TOS,xbios_functions.html
+XBIOS,25,Ikbdws,TOS,xbios_functions.html
+XBIOS,26,Jdisint,TOS,xbios_functions.html
+XBIOS,27,Jenabint,TOS,xbios_functions.html
+XBIOS,28,Giaccess,TOS,xbios_functions.html
+XBIOS,29,Offgibit,TOS,xbios_functions.html
+XBIOS,30,Ongibit,TOS,xbios_functions.html
+XBIOS,31,Xbtimer,TOS,xbios_functions.html
+XBIOS,32,Dosound,TOS,xbios_functions.html
+XBIOS,33,Setprt,TOS,xbios_functions.html
+XBIOS,34,Kbdvbase,TOS,xbios_functions.html
+XBIOS,35,Kbrate,TOS,xbios_functions.html
+XBIOS,36,Prtblk,TOS,xbios_functions.html
+XBIOS,37,Vsync,TOS,xbios_functions.html
+XBIOS,38,Supexec,TOS,xbios_functions.html
+XBIOS,39,Puntaes,TOS,xbios_functions.html
+XBIOS,41,Floprate,TOS 1.04,xbios_functions.html
+XBIOS,42,DMAread,TOS,xbios_functions.html
+XBIOS,43,DMAwrite,TOS,xbios_functions.html
+XBIOS,43,Janus,Janus,xbios_functions.html
+XBIOS,44,Bconmap,TOS 2,xbios_functions.html
+XBIOS,46,NVMaccess,TOS 3,xbios_functions.html
+XBIOS,47,Waketime,"TOS 2.06, ST-Book",xbios_functions.html
+XBIOS,48,Metainit,MetaDOS,xbios_functions.html
+XBIOS,49,Metaopen,MetaDOS,xbios_functions.html
+XBIOS,50,Metaclose,MetaDOS,xbios_functions.html
+XBIOS,51,Metaread,MetaDOS,xbios_functions.html
+XBIOS,52,Metawrite,MetaDOS,xbios_functions.html
+XBIOS,53,Metaseek,MetaDOS,xbios_functions.html
+XBIOS,54,Metastatus,MetaDOS,xbios_functions.html
+XBIOS,55,Metaioctl,MetaDOS,xbios_functions.html
+XBIOS,59,Metastartaudio,MetaDOS,xbios_functions.html
+XBIOS,60,Metastopaudio,MetaDOS,xbios_functions.html
+XBIOS,61,Metasetsongtime,MetaDOS,xbios_functions.html
+XBIOS,62,Metagettoc,MetaDOS,xbios_functions.html
+XBIOS,63,Metadiscinfo,MetaDOS,xbios_functions.html
+XBIOS,64,Blitmode,TOS,xbios_functions.html
+XBIOS,65,Vread,CENTScreen,xbios_functions.html
+XBIOS,66,Vwrite,CENTScreen,xbios_functions.html
+XBIOS,67,Vattrib,CENTScreen,xbios_functions.html
+XBIOS,68,Vcreate,CENTScreen,xbios_functions.html
+XBIOS,69,Vdelete,CENTScreen,xbios_functions.html
+XBIOS,70,Vfirst,CENTScreen,xbios_functions.html
+XBIOS,71,Vnext,CENTScreen,xbios_functions.html
+XBIOS,72,Vvalid,CENTScreen,xbios_functions.html
+XBIOS,73,Vload,CENTScreen,xbios_functions.html
+XBIOS,74,Vsave,CENTScreen,xbios_functions.html
+XBIOS,75,Vopen,CENTScreen,xbios_functions.html
+XBIOS,76,Vclose,CENTScreen,xbios_functions.html
+XBIOS,77,Vscroll,CENTScreen,xbios_functions.html
+XBIOS,78,Voffset,CENTScreen,xbios_functions.html
+XBIOS,79,Vseek,CENTScreen,xbios_functions.html
+XBIOS,80,EsetShift,TOS,xbios_functions.html
+XBIOS,80,Vlock,CENTScreen,xbios_functions.html
+XBIOS,81,EgetShift,TOS,xbios_functions.html
+XBIOS,81,SetMon,CENTScreen,xbios_functions.html
+XBIOS,82,EsetBank,TOS,xbios_functions.html
+XBIOS,82,MultiMon,CENTScreen,xbios_functions.html
+XBIOS,83,EsetColor,TOS,xbios_functions.html
+XBIOS,83,SizeComp,CENTScreen,xbios_functions.html
+XBIOS,84,EsetPalette,TOS,xbios_functions.html
+XBIOS,84,Vsize,CENTScreen,xbios_functions.html
+XBIOS,84,Oscanis,OverScan (old; new 0x1068),xbios_functions.html
+XBIOS,85,EgetPalette,TOS,xbios_functions.html
+XBIOS,85,Oscantab,OverScan (old; new 0x1069),xbios_functions.html
+XBIOS,86,EsetGray,TOS,xbios_functions.html
+XBIOS,86,Oscanphy,OverScan (old; new 0x106A),xbios_functions.html
+XBIOS,87,EsetSmear,TOS,xbios_functions.html
+XBIOS,87,Oscanscr,OverScan (old; new 0x106B),xbios_functions.html
+XBIOS,88,VsetMode,Falcon-TOS,xbios_functions.html
+XBIOS,88,Oscanvb,OverScan (old; new 0x106C),xbios_functions.html
+XBIOS,89,mon_type,Falcon-TOS,xbios_functions.html
+XBIOS,89,VgetMonitor,Falcon-TOS,xbios_functions.html
+XBIOS,89,Oscanpatch,OverScan (old; new 0x106D),xbios_functions.html
+XBIOS,90,VsetSync,Falcon-TOS,xbios_functions.html
+XBIOS,90,Oscanswitch,OverScan (old; new 0x106E),xbios_functions.html
+XBIOS,91,VgetSize,Falcon-TOS,xbios_functions.html
+XBIOS,92,VsetVars,Falcon-TOS,xbios_functions.html
+XBIOS,93,VsetRGB,Falcon-TOS,xbios_functions.html
+XBIOS,94,VgetRGB,Falcon-TOS,xbios_functions.html
+XBIOS,95,ValidMode,"Falcon-TOS, MilanTOS",xbios_functions.html
+XBIOS,95,VcheckMode,"Falcon-TOS, MilanTOS",xbios_functions.html
+XBIOS,96,Dsp_DoBlock,Falcon-TOS,xbios_functions.html
+XBIOS,97,Dsp_BlkHandShake,Falcon-TOS,xbios_functions.html
+XBIOS,98,Dsp_BlkUnpacked,Falcon-TOS,xbios_functions.html
+XBIOS,99,Dsp_InStream,Falcon-TOS,xbios_functions.html
+XBIOS,100,Init_Screen,xVT52; ST-Computer 1988-04,xbios_functions.html
+XBIOS,100,Dsp_OutStream,Falcon-TOS,xbios_functions.html
+XBIOS,101,Dsp_IOStream,Falcon-TOS,xbios_functions.html
+XBIOS,102,Dsp_RemoveInterrupts,Falcon-TOS,xbios_functions.html
+XBIOS,103,Dsp_GetWordSize,Falcon-TOS,xbios_functions.html
+XBIOS,104,Dsp_Lock,Falcon-TOS,xbios_functions.html
+XBIOS,105,Dsp_Unlock,Falcon-TOS,xbios_functions.html
+XBIOS,106,Dsp_Available,Falcon-TOS,xbios_functions.html
+XBIOS,107,Dsp_Reserve,Falcon-TOS,xbios_functions.html
+XBIOS,108,Dsp_LoadProg,Falcon-TOS,xbios_functions.html
+XBIOS,109,Dsp_ExecProg,Falcon-TOS,xbios_functions.html
+XBIOS,110,Dsp_ExecBoot,Falcon-TOS,xbios_functions.html
+XBIOS,111,Dsp_LodToBinary,Falcon-TOS,xbios_functions.html
+XBIOS,112,Dsp_TriggerHC,Falcon-TOS,xbios_functions.html
+XBIOS,113,Dsp_RequestUniqueAbility,Falcon-TOS,xbios_functions.html
+XBIOS,114,Dsp_GetProgAbility,Falcon-TOS,xbios_functions.html
+XBIOS,115,Dsp_FlushSubroutines,Falcon-TOS,xbios_functions.html
+XBIOS,116,Dsp_LoadSubroutine,Falcon-TOS,xbios_functions.html
+XBIOS,117,Dsp_InqSubrAbility,Falcon-TOS,xbios_functions.html
+XBIOS,118,Dsp_RunSubroutine,Falcon-TOS,xbios_functions.html
+XBIOS,119,Dsp_Hf0,Falcon-TOS,xbios_functions.html
+XBIOS,120,Dsp_Hf1,Falcon-TOS,xbios_functions.html
+XBIOS,121,Dsp_Hf2,Falcon-TOS,xbios_functions.html
+XBIOS,122,Dsp_Hf3,Falcon-TOS,xbios_functions.html
+XBIOS,123,Dsp_BlkWords,Falcon-TOS,xbios_functions.html
+XBIOS,124,Dsp_BlkBytes,Falcon-TOS,xbios_functions.html
+XBIOS,125,Dsp_HStat,Falcon-TOS,xbios_functions.html
+XBIOS,126,Dsp_SetVectors,Falcon-TOS,xbios_functions.html
+XBIOS,127,Dsp_MultBlocks,Falcon-TOS,xbios_functions.html
+XBIOS,128,locksnd,Falcon-TOS,xbios_functions.html
+XBIOS,129,unlocksnd,Falcon-TOS,xbios_functions.html
+XBIOS,130,soundcmd,Falcon-TOS,xbios_functions.html
+XBIOS,130,NSoundcmd,MilanBlaster,xbios_functions.html
+XBIOS,131,setbuffer,Falcon-TOS,xbios_functions.html
+XBIOS,132,setmode,Falcon-TOS,xbios_functions.html
+XBIOS,133,settracks,Falcon-TOS,xbios_functions.html
+XBIOS,134,setmontracks,Falcon-TOS,xbios_functions.html
+XBIOS,135,setinterrupt,Falcon-TOS,xbios_functions.html
+XBIOS,136,buffoper,Falcon-TOS,xbios_functions.html
+XBIOS,137,dsptristate,Falcon-TOS,xbios_functions.html
+XBIOS,138,gpio,Falcon-TOS,xbios_functions.html
+XBIOS,139,devconnect,Falcon-TOS,xbios_functions.html
+XBIOS,140,sndstatus,Falcon-TOS,xbios_functions.html
+XBIOS,141,buffptr,Falcon-TOS,xbios_functions.html
+XBIOS,150,VsetMask,TOS,xbios_functions.html
+XBIOS,159,VideoCtrl,Milan,xbios_functions.html
+XBIOS,160,CacheCtrl,Milan,xbios_functions.html
+XBIOS,161,WdgCtrl,Milan,xbios_functions.html
+XBIOS,162,ExtRsConf,Milan,xbios_functions.html
+XBIOS,165,WavePlay,SAM,xbios_functions.html
+XBIOS,194,GetScreenDescriptor,Crazy-Dots,xbios_functions.html
+XBIOS,195,ResetScreen,Crazy-Dots,xbios_functions.html
+XBIOS,196,GetNumberofPModes,Crazy-Dots,xbios_functions.html
+XBIOS,197,GetPMode,Crazy-Dots,xbios_functions.html
+XBIOS,198,ReadMode,Crazy-Dots,xbios_functions.html
+XBIOS,199,CopyModeToActiveMode,Crazy-Dots,xbios_functions.html
+XBIOS,200,ActiveModeNumber,Crazy-Dots,xbios_functions.html
+XBIOS,201,GetActiveModeDesc,Crazy-Dots,xbios_functions.html
+XBIOS,202,GetRegisterbase,Crazy-Dots,xbios_functions.html
+XBIOS,203,GetFeatures,Crazy-Dots,xbios_functions.html
+XBIOS,204,GetActiveFeatures,Crazy-Dots,xbios_functions.html
+XBIOS,249,CPUFreq,Hatari DHS version only,xbios_functions.html
+XBIOS,250,Registers,Hatari DHS version only,xbios_functions.html
+XBIOS,251,DebugUI,Hatari DHS version only,xbios_functions.html
+XBIOS,252,CounterRead,Hatari DHS version only,xbios_functions.html
+XBIOS,253,CounterStart,Hatari DHS version only,xbios_functions.html
+XBIOS,254,Debug,Hatari DHS version only,xbios_functions.html
+XBIOS,255,HatariOption,Hatari DHS version only,xbios_functions.html
+XBIOS,299,Install,ct60,xbios_functions.html
+XBIOS,299,PCI,ct60,xbios_functions.html
+XBIOS,299,Bios,ct60,xbios_functions.html
+XBIOS,300,find_pci_device,PCI-BIOS V2.00,xbios_functions.html
+XBIOS,301,find_pci_classcode,PCI-BIOS V2.00,xbios_functions.html
+XBIOS,302,read_config_byte,PCI-BIOS,xbios_functions.html
+XBIOS,303,read_config_word,PCI-BIOS,xbios_functions.html
+XBIOS,304,read_config_longword,PCI-BIOS,xbios_functions.html
+XBIOS,305,fast_read_config_byte,PCI-BIOS,xbios_functions.html
+XBIOS,306,fast_read_config_word,PCI-BIOS,xbios_functions.html
+XBIOS,307,fast_read_config_longword,PCI-BIOS,xbios_functions.html
+XBIOS,308,write_config_byte,PCI-BIOS,xbios_functions.html
+XBIOS,309,write_config_word,PCI-BIOS,xbios_functions.html
+XBIOS,310,write_config_longword,PCI-BIOS,xbios_functions.html
+XBIOS,311,hook_interrupt,PCI-BIOS,xbios_functions.html
+XBIOS,312,unhook_interrupt,PCI-BIOS,xbios_functions.html
+XBIOS,313,special_cycle,PCI-BIOS,xbios_functions.html
+XBIOS,314,get_routing,PCI-BIOS,xbios_functions.html
+XBIOS,315,set_interrupt,PCI-BIOS,xbios_functions.html
+XBIOS,316,get_resource,PCI-BIOS,xbios_functions.html
+XBIOS,317,get_card_used,PCI-BIOS,xbios_functions.html
+XBIOS,318,set_card_used,PCI-BIOS,xbios_functions.html
+XBIOS,319,read_mem_byte,PCI-BIOS,xbios_functions.html
+XBIOS,320,read_mem_word,PCI-BIOS,xbios_functions.html
+XBIOS,321,read_mem_longword,PCI-BIOS,xbios_functions.html
+XBIOS,322,fast_read_mem_byte,PCI-BIOS,xbios_functions.html
+XBIOS,323,fast_read_mem_word,PCI-BIOS,xbios_functions.html
+XBIOS,324,fast_read_mem_longword,PCI-BIOS,xbios_functions.html
+XBIOS,325,write_mem_byte,PCI-BIOS,xbios_functions.html
+XBIOS,326,write_mem_word,PCI-BIOS,xbios_functions.html
+XBIOS,327,write_mem_longword,PCI-BIOS,xbios_functions.html
+XBIOS,328,read_io_byte,PCI-BIOS,xbios_functions.html
+XBIOS,329,read_io_word,PCI-BIOS,xbios_functions.html
+XBIOS,330,read_io_longword,PCI-BIOS,xbios_functions.html
+XBIOS,331,fast_read_io_byte,PCI-BIOS,xbios_functions.html
+XBIOS,332,fast_read_io_word,PCI-BIOS,xbios_functions.html
+XBIOS,333,fast_read_io_longword,PCI-BIOS,xbios_functions.html
+XBIOS,334,write_io_byte,PCI-BIOS,xbios_functions.html
+XBIOS,335,write_io_word,PCI-BIOS,xbios_functions.html
+XBIOS,336,write_io_longword,PCI-BIOS,xbios_functions.html
+XBIOS,337,get_machine_id,PCI-BIOS,xbios_functions.html
+XBIOS,338,get_pagesize,PCI-BIOS,xbios_functions.html
+XBIOS,339,virt_to_bus,PCI-BIOS,xbios_functions.html
+XBIOS,340,bus_to_virt,PCI-BIOS,xbios_functions.html
+XBIOS,341,virt_to_phys,PCI-BIOS,xbios_functions.html
+XBIOS,342,phys_to_virt,PCI-BIOS,xbios_functions.html
+XBIOS,350,Dma_setbuffer,ct60,xbios_functions.html
+XBIOS,351,Dma_buffoper,ct60,xbios_functions.html
+XBIOS,352,Read_mailbox,ct60,xbios_functions.html
+XBIOS,353,Write_mailbox,ct60,xbios_functions.html
+XBIOS,400,vdxGetVersion,ct60,xbios_functions.html
+XBIOS,401,vdxProbe,ct60,xbios_functions.html
+XBIOS,402,vdxInit,ct60,xbios_functions.html
+XBIOS,403,vdxDestroy,ct60,xbios_functions.html
+XBIOS,404,vdxGetCapability,ct60,xbios_functions.html
+XBIOS,405,vdxQueryFourcc,ct60,xbios_functions.html
+XBIOS,406,vdxConfigPlayback,ct60,xbios_functions.html
+XBIOS,407,vdxPlaybackOn,ct60,xbios_functions.html
+XBIOS,408,vdxPlaybackOff,ct60,xbios_functions.html
+XBIOS,409,vdxPlaybackFrameSelect,ct60,xbios_functions.html
+XBIOS,410,vdxGetGrKeys,ct60,xbios_functions.html
+XBIOS,411,vdxSetGrKeys,ct60,xbios_functions.html
+XBIOS,412,vdxPlaybackGetEq,ct60,xbios_functions.html
+XBIOS,413,vdxPlaybackSetEq,ct60,xbios_functions.html
+XBIOS,414,vdxPlaybackGetDeint,ct60,xbios_functions.html
+XBIOS,415,vdxPlaybackSetDeint,ct60,xbios_functions.html
+XBIOS,416,vdxPlaybackCopyFrame,ct60,xbios_functions.html
+XBIOS,417,vdxQueryDMAStatus,ct60,xbios_functions.html
+XBIOS,420,InitVideo,ct60,xbios_functions.html
+XBIOS,500,StarTrack,SWE,xbios_functions.html
+XBIOS,555,Trapper,Trapper,xbios_functions.html
+XBIOS,1000,TetratMaskOn,Manhatten TETRA,xbios_functions.html
+XBIOS,1001,TetratMaskOff,Manhatten TETRA,xbios_functions.html
+XBIOS,1002,TetratGetMask,Manhatten TETRA,xbios_functions.html
+XBIOS,3178,ct60_read_core_temperature,ct60,xbios_functions.html
+XBIOS,3179,ct60_rw_parameter,ct60,xbios_functions.html
+XBIOS,3180,ct60_cache,ct60,xbios_functions.html
+XBIOS,3181,ct60_flush_cache,ct60,xbios_functions.html
+XBIOS,3182,ct60_vmalloc,ct60,xbios_functions.html
+XBIOS,17226,CJar,Cookie Jar Manager,xbios_functions.html
+XBIOS,31000,CHECKinst,MATRIX MatGraph - TCxx,xbios_functions.html
+XBIOS,31001,GETscreen,MATRIX MatGraph - TCxx,xbios_functions.html
+XBIOS,31002,GETboard,MATRIX MatGraph - TCxx,xbios_functions.html
+AES,"0,0",sys_set_getdisp,MagiC,aes_functions.html
+AES,"0,1",sys_set_getfn,MagiC,aes_functions.html
+AES,"0,2",sys_set_setfn,MagiC,aes_functions.html
+AES,"0,3",sys_set_appl_getinfo,MagiC,aes_functions.html
+AES,"0,4",sys_set_editob,MagiC,aes_functions.html
+AES,"0,5",sys_recalc_cicon_colours,MagiC,aes_functions.html
+AES,"0,6",sys_set_winframe_manager,MagiC 6,aes_functions.html
+AES,10,appl_init,TOS,aes_functions.html
+AES,11,appl_read,TOS,aes_functions.html
+AES,12,appl_write,TOS,aes_functions.html
+AES,13,appl_find,TOS,aes_functions.html
+AES,14,appl_tplay,TOS,aes_functions.html
+AES,15,appl_trecord,TOS,aes_functions.html
+AES,16,appl_bvset,???,aes_functions.html
+AES,17,appl_yield,"MagiC, N.AES",aes_functions.html
+AES,18,appl_search,TOS,aes_functions.html
+AES,18,appl_xbvget,GEM/4,aes_functions.html
+AES,18,appl_xbvset,GEM/4,aes_functions.html
+AES,19,appl_exit,TOS,aes_functions.html
+AES,20,evnt_keybd,TOS,aes_functions.html
+AES,21,evnt_button,TOS,aes_functions.html
+AES,22,evnt_mouse,TOS,aes_functions.html
+AES,23,evnt_mesag,TOS,aes_functions.html
+AES,24,evnt_timer,TOS,aes_functions.html
+AES,25,evnt_multi,TOS,aes_functions.html
+AES,26,evnt_dclick,TOS,aes_functions.html
+AES,30,menu_bar,TOS,aes_functions.html
+AES,31,menu_icheck,TOS,aes_functions.html
+AES,32,menu_ienable,TOS,aes_functions.html
+AES,33,menu_tnormal,TOS,aes_functions.html
+AES,34,menu_text,TOS,aes_functions.html
+AES,35,menu_register,TOS,aes_functions.html
+AES,36,menu_unregister,MagiC,aes_functions.html
+AES,36,menu_popup,TOS,aes_functions.html
+AES,37,menu_click,MagiC,aes_functions.html
+AES,37,menu_attach,TOS,aes_functions.html
+AES,38,menu_istart,TOS,aes_functions.html
+AES,39,menu_settings,TOS,aes_functions.html
+AES,40,objc_add,TOS,aes_functions.html
+AES,41,objc_delete,TOS,aes_functions.html
+AES,42,objc_draw,TOS,aes_functions.html
+AES,43,objc_find,TOS,aes_functions.html
+AES,44,objc_offset,TOS,aes_functions.html
+AES,45,objc_order,TOS,aes_functions.html
+AES,46,objc_edit,TOS,aes_functions.html
+AES,46,objc_xedit,MagiC,aes_functions.html
+AES,47,objc_change,TOS,aes_functions.html
+AES,48,objc_sysvar,TOS,aes_functions.html
+AES,49,objc_xfind,N.AES,aes_functions.html
+AES,50,form_do,TOS,aes_functions.html
+AES,50,form_xdo,MagiC,aes_functions.html
+AES,51,form_dial,TOS,aes_functions.html
+AES,51,form_xdial,MagiC,aes_functions.html
+AES,52,form_alert,TOS,aes_functions.html
+AES,53,form_error,TOS,aes_functions.html
+AES,54,form_center,TOS,aes_functions.html
+AES,55,form_keybd,TOS,aes_functions.html
+AES,56,form_button,TOS,aes_functions.html
+AES,60,objc_wdraw,MagiC V5.10 (11.12.96) +,aes_functions.html
+AES,60,proc_create,GEM/XM,aes_functions.html
+AES,61,objc_wchange,MagiC V5.10 (11.12.96) +,aes_functions.html
+AES,61,proc_run,GEM/XM,aes_functions.html
+AES,62,graf_wwatchbox,MagiC V5.10 (11.12.96) +,aes_functions.html
+AES,62,proc_delete,GEM/XM,aes_functions.html
+AES,63,form_wbutton,MagiC V5.10 (11.12.96) +,aes_functions.html
+AES,63,proc_info,GEM/XM,aes_functions.html
+AES,64,form_wkeybd,MagiC V5.10 (11.12.96) +,aes_functions.html
+AES,64,proc_malloc,GEM/XM,aes_functions.html
+AES,65,objc_wedit,MagiC V5.10 (11.12.96) +,aes_functions.html
+AES,65,proc_mfree,GEM/XM,aes_functions.html
+AES,66,proc_switch,GEM/XM,aes_functions.html
+AES,67,proc_setblock,GEM/XM,aes_functions.html
+AES,68,proc_shrink,GEM/XM,aes_functions.html
+AES,68,graf_vmem,MyAES 0.97 (10.12.2017),aes_functions.html
+AES,69,graf_multirubber,N.AES,aes_functions.html
+AES,70,graf_rubberbox,TOS,aes_functions.html
+AES,71,graf_dragbox,TOS,aes_functions.html
+AES,72,graf_movebox,TOS,aes_functions.html
+AES,73,graf_growbox,TOS,aes_functions.html
+AES,74,graf_shrinkbox,TOS,aes_functions.html
+AES,75,graf_watchbox,TOS,aes_functions.html
+AES,76,graf_slidebox,TOS,aes_functions.html
+AES,77,graf_handle,TOS,aes_functions.html
+AES,77,graf_xhandle,KAOS 1.4,aes_functions.html
+AES,78,graf_mouse,TOS,aes_functions.html
+AES,79,graf_mkstate,TOS,aes_functions.html
+AES,80,scrp_read,TOS,aes_functions.html
+AES,81,scrp_write,TOS,aes_functions.html
+AES,82,scrp_clear,MagiC,aes_functions.html
+AES,90,fsel_input,TOS,aes_functions.html
+AES,91,fsel_exinput,TOS,aes_functions.html
+AES,91,fsel_boxinput,As of  BoxKite 1.71,aes_functions.html
+AES,99,wind_draw,N.AES,aes_functions.html
+AES,100,wind_create,TOS,aes_functions.html
+AES,101,wind_open,TOS,aes_functions.html
+AES,102,wind_close,TOS,aes_functions.html
+AES,103,wind_delete,TOS,aes_functions.html
+AES,104,wind_get,TOS,aes_functions.html
+AES,105,wind_set,TOS,aes_functions.html
+AES,106,wind_find,TOS,aes_functions.html
+AES,107,wind_update,TOS,aes_functions.html
+AES,108,wind_calc,TOS,aes_functions.html
+AES,109,wind_new,TOS,aes_functions.html
+AES,110,rsrc_load,TOS,aes_functions.html
+AES,111,rsrc_free,TOS,aes_functions.html
+AES,112,rsrc_gaddr,TOS,aes_functions.html
+AES,113,rsrc_saddr,TOS,aes_functions.html
+AES,114,rsrc_obfix,TOS,aes_functions.html
+AES,115,rsrc_rcfix,MTOS,aes_functions.html
+AES,119,wind_apfind,MultiGEM2,aes_functions.html
+AES,120,shel_read,TOS,aes_functions.html
+AES,121,shel_write,TOS,aes_functions.html
+AES,122,shel_get,TOS,aes_functions.html
+AES,123,shel_put,TOS,aes_functions.html
+AES,124,shel_find,TOS,aes_functions.html
+AES,125,shel_envrn,TOS,aes_functions.html
+AES,126,shel_rdef,"PC-GEM, N.AES",aes_functions.html
+AES,127,shel_wdef,"PC-GEM, N.AES",aes_functions.html
+AES,128,shel_help,N.AES,aes_functions.html
+AES,129,appl_control,N.AES,aes_functions.html
+AES,130,appl_getinfo,TOS,aes_functions.html
+AES,130,xgrf_stepcalc,GEM/3,aes_functions.html
+AES,131,appl_getcicon,MyAES,aes_functions.html
+AES,131,xgrf_2box,GEM/3,aes_functions.html
+AES,132,xgrf_color,ViewMAX,aes_functions.html
+AES,133,xgrf_dtimage,ViewMAX Panther,aes_functions.html
+AES,135,form_popup,MagiC,aes_functions.html
+AES,135,xfrm_popup,MagiC 5.03,aes_functions.html
+AES,136,form_xerr,MagiC,aes_functions.html
+AES,137,appl_options,XaAES,aes_functions.html
+AES,140,objc_data,XaAES,aes_functions.html
+AES,160,wdlg_create,WDialog,aes_functions.html
+AES,161,wdlg_open,WDialog,aes_functions.html
+AES,162,wdlg_close,WDialog,aes_functions.html
+AES,163,wdlg_delete,WDialog,aes_functions.html
+AES,"164,0",wdlg_get_tree,WDialog,aes_functions.html
+AES,"164,1",wdlg_get_edit,WDialog,aes_functions.html
+AES,"164,2",wdlg_get_udata,WDialog,aes_functions.html
+AES,"164,3",wdlg_get_handle,WDialog,aes_functions.html
+AES,"165,0",wdlg_set_edit,WDialog,aes_functions.html
+AES,"165,1",wdlg_set_tree,WDialog,aes_functions.html
+AES,"165,2",wdlg_set_size,WDialog,aes_functions.html
+AES,"165,3",wdlg_set_iconify,WDialog,aes_functions.html
+AES,"165,4",wdlg_set_uniconify,WDialog,aes_functions.html
+AES,166,wdlg_evnt,WDialog,aes_functions.html
+AES,167,wdlg_redraw,WDialog,aes_functions.html
+AES,170,lbox_create,WDialog,aes_functions.html
+AES,171,lbox_update,WDialog,aes_functions.html
+AES,172,lbox_do,WDialog,aes_functions.html
+AES,173,lbox_delete,WDialog,aes_functions.html
+AES,"174,0",lbox_cnt_items,WDialog,aes_functions.html
+AES,"174,1",lbox_get_tree,WDialog,aes_functions.html
+AES,"174,2",lbox_get_avis,WDialog,aes_functions.html
+AES,"174,3",lbox_get_udata,WDialog,aes_functions.html
+AES,"174,4",lbox_get_afirst,WDialog,aes_functions.html
+AES,"174,5",lbox_get_slct_idx,WDialog,aes_functions.html
+AES,"174,6",lbox_get_items,WDialog,aes_functions.html
+AES,"174,7",lbox_get_item,WDialog,aes_functions.html
+AES,"174,8",lbox_get_slct_item,WDialog,aes_functions.html
+AES,"174,9",lbox_get_idx,WDialog,aes_functions.html
+AES,"174,10",lbox_get_bvis,WDialog,aes_functions.html
+AES,"174,11",lbox_get_bentries,WDialog,aes_functions.html
+AES,"174,12",lbox_get_bfirst,WDialog,aes_functions.html
+AES,"175,0",lbox_set_asldr,WDialog,aes_functions.html
+AES,"175,1",lbox_set_items,WDialog,aes_functions.html
+AES,"175,2",lbox_free_items,WDialog,aes_functions.html
+AES,"175,3",lbox_free_list,WDialog,aes_functions.html
+AES,"175,4",lbox_ascroll_to,WDialog,aes_functions.html
+AES,"175,5",lbox_set_bsldr,WDialog,aes_functions.html
+AES,"175,6",lbox_set_bentries,WDialog,aes_functions.html
+AES,"175,7",lbox_bscroll_to,WDialog,aes_functions.html
+AES,180,fnts_create,WDialog,aes_functions.html
+AES,181,fnts_delete,WDialog,aes_functions.html
+AES,182,fnts_open,WDialog,aes_functions.html
+AES,183,fnts_close,WDialog,aes_functions.html
+AES,"184,0",fnts_get_no_styles,WDialog,aes_functions.html
+AES,"184,1",fnts_get_style,WDialog,aes_functions.html
+AES,"184,2",fnts_get_name,WDialog,aes_functions.html
+AES,"184,3",fnts_get_info,WDialog,aes_functions.html
+AES,"185,0",fnts_add,WDialog,aes_functions.html
+AES,"185,1",fnts_remove,WDialog,aes_functions.html
+AES,"185,2",fnts_update,WDialog,aes_functions.html
+AES,186,fnts_evnt,WDialog,aes_functions.html
+AES,187,fnts_do,WDialog,aes_functions.html
+AES,190,fslx_open,MagiC,aes_functions.html
+AES,191,fslx_close,MagiC,aes_functions.html
+AES,192,fslx_getnxtfile,MagiC,aes_functions.html
+AES,193,fslx_evnt,MagiC,aes_functions.html
+AES,194,fslx_do,MagiC,aes_functions.html
+AES,195,fslx_set_flags,MagiC,aes_functions.html
+AES,200,pdlg_create,WDialog,aes_functions.html
+AES,201,pdlg_delete,WDialog,aes_functions.html
+AES,202,pdlg_open,WDialog,aes_functions.html
+AES,203,pdlg_close,WDialog,aes_functions.html
+AES,"204,0",pdlg_get_setsize,WDialog,aes_functions.html
+AES,"205,0",pdlg_add_printers,WDialog,aes_functions.html
+AES,"205,1",pdlg_remove_printers,WDialog,aes_functions.html
+AES,"205,2",pdlg_update,WDialog,aes_functions.html
+AES,"205,3",pdlg_add_sub_dialogs,WDialog,aes_functions.html
+AES,"205,4",pdlg_remove_sub_dialogs,WDialog,aes_functions.html
+AES,"205,5",pdlg_new_settings,WDialog,aes_functions.html
+AES,"205,6",pdlg_free_settings,WDialog,aes_functions.html
+AES,"205,7",pdlg_dflt_settings,WDialog,aes_functions.html
+AES,"205,8",pdlg_validate_settings,WDialog,aes_functions.html
+AES,"205,9",pdlg_use_settings,WDialog,aes_functions.html
+AES,"205,10",pdlg_save_default_settings,WDialog,aes_functions.html
+AES,206,pdlg_evnt,WDialog,aes_functions.html
+AES,207,pdlg_do,WDialog,aes_functions.html
+AES,210,edit_create,MagiC 5.20,aes_functions.html
+AES,211,edit_open,MagiC 5.20,aes_functions.html
+AES,212,edit_close,MagiC 5.20,aes_functions.html
+AES,213,edit_delete,MagiC 5.20,aes_functions.html
+AES,214,edit_cursor,MagiC 5.20,aes_functions.html
+AES,215,edit_evnt,MagiC 5.20,aes_functions.html
+AES,"216,0",edit_get_buf,MagiC 5.20,aes_functions.html
+AES,"216,1",edit_get_format,MagiC 5.20,aes_functions.html
+AES,"216,2",edit_get_colour,MagiC 5.20,aes_functions.html
+AES,"216,3",edit_get_font,MagiC 5.20,aes_functions.html
+AES,"216,4",edit_get_cursor,MagiC 5.20,aes_functions.html
+AES,"216,5",edit_get_pos,MagiC 5.20,aes_functions.html
+AES,"216,7",edit_get_dirty,MagiC 5.20,aes_functions.html
+AES,"216,8",edit_get_sel,MagiC 5.20,aes_functions.html
+AES,"216,9",edit_get_scrollinfo,MagiC 5.20,aes_functions.html
+AES,"217,0",edit_set_buf,MagiC 5.20,aes_functions.html
+AES,"217,1",edit_set_format,MagiC 5.20,aes_functions.html
+AES,"217,2",edit_set_colour,MagiC 5.20,aes_functions.html
+AES,"217,3",edit_set_font,MagiC 5.20,aes_functions.html
+AES,"217,4",edit_set_cursor,MagiC 5.20,aes_functions.html
+AES,"217,5",edit_set_pos,MagiC 5.20,aes_functions.html
+AES,"217,6",edit_resized,MagiC 5.20,aes_functions.html
+AES,"217,7",edit_set_dirty,MagiC 5.20,aes_functions.html
+AES,"217,9",edit_scroll,MagiC 5.20,aes_functions.html
+AES,250,button_click,Up to XaAES v0.963,aes_functions.html
+AES,251,new_client,Up to XaAES v0.963,aes_functions.html
+AES,252,client_exit,Up to XaAES v0.963,aes_functions.html
+AES,253,shutdown,Up to XaAES v0.963,aes_functions.html
+AES,254,objc_setscroll,Up to XaAES v0.963,aes_functions.html
+AES,255,rregen,Up to XaAES v0.920,aes_functions.html
+AES,256,wredraw,Up to XaAES v0.920,aes_functions.html
+AES,260,appl_pipe,Up to XaAES v0.963,aes_functions.html
+AES,1010,prop_get,"FreeGEM, 25.7.1999",aes_functions.html
+AES,1011,prop_put,"FreeGEM, 25.7.1999",aes_functions.html
+AES,1012,prop_del,"FreeGEM, 25.7.1999",aes_functions.html
+AES,1013,prop_gui_get,"FreeGEM, 22.3.2000",aes_functions.html
+AES,1014,prop_gui_set,"FreeGEM, 22.3.2000",aes_functions.html
+AES,1020,xapp_getinfo,"FreeGEM, 8.8.1999",aes_functions.html
+AES,1030,xshl_getshell,"FreeGEM, 3.12.1999",aes_functions.html
+AES,1031,xshl_setshell,"FreeGEM, 3.12.1999",aes_functions.html
+AES,28928,x_appl_flags,Geneva,aes_functions.html
+AES,28929,x_appl_font,Geneva,aes_functions.html
+AES,28930,x_appl_sleep,Geneva,aes_functions.html
+AES,28931,x_appl_term,Geneva,aes_functions.html
+AES,28944,x_form_center,Geneva,aes_functions.html
+AES,28945,x_form_error,Geneva,aes_functions.html
+AES,28946,x_form_filename,Geneva,aes_functions.html
+AES,28947,x_form_mouse,Geneva,aes_functions.html
+AES,28960,x_fsel_input,Geneva,aes_functions.html
+AES,28976,x_graf_blit,Geneva,aes_functions.html
+AES,28977,x_graf_rubberbox,Geneva,aes_functions.html
+AES,28978,x_graf_rast2rez,Geneva 004,aes_functions.html
+AES,28992,x_objc_edit,Geneva,aes_functions.html
+AES,29008,x_wdial_draw,Geneva,aes_functions.html
+AES,29009,x_wdial_change,Geneva,aes_functions.html
+AES,29010,x_wind_tree,Geneva,aes_functions.html
+AES,29011,x_wind_create,Geneva,aes_functions.html
+AES,29012,x_wind_calc,Geneva,aes_functions.html
+AES,29024,x_scrp_get,Geneva 004,aes_functions.html
+AES,29056,x_settings,Geneva,aes_functions.html
+AES,29057,x_shel_get,Geneva,aes_functions.html
+AES,29058,x_shel_put,Geneva,aes_functions.html
+AES,29059,x_sprintf,Geneva,aes_functions.html
+AES,29060,x_sscanf,Geneva,aes_functions.html
+AES,29061,x_help,Geneva,aes_functions.html
+AES,29062,x_malloc,Geneva 004,aes_functions.html
+AES,29063,x_mfree,Geneva 004,aes_functions.html
+AES,29064,x_mshrink,Geneva 004,aes_functions.html
+AES,29065,x_realloc,Geneva 004,aes_functions.html
+VDI,-2,vq_gdos,TOS,vdi_functions.html
+VDI,"-1,6",v_set_app_buff,SpeedoGDOS,vdi_functions.html
+VDI,"-1,4",v_get_driver_info,GEM/3,vdi_functions.html
+VDI,1,v_opnwk,TOS,vdi_functions.html
+VDI,1,v_opnprn,NVDI,vdi_functions.html
+VDI,2,v_clswk,TOS,vdi_functions.html
+VDI,3,v_clrwk,TOS,vdi_functions.html
+VDI,4,v_updwk,TOS,vdi_functions.html
+VDI,"5,1",vq_chcells,TOS,vdi_functions.html
+VDI,"5,2",v_exit_cur,TOS,vdi_functions.html
+VDI,"5,3",v_enter_cur,TOS,vdi_functions.html
+VDI,"5,4",v_curup,TOS,vdi_functions.html
+VDI,"5,5",v_curdown,TOS,vdi_functions.html
+VDI,"5,6",v_curright,TOS,vdi_functions.html
+VDI,"5,7",v_curleft,TOS,vdi_functions.html
+VDI,"5,8",v_curhome,TOS,vdi_functions.html
+VDI,"5,9",v_eeos,TOS,vdi_functions.html
+VDI,"5,10",v_eeol,TOS,vdi_functions.html
+VDI,"5,11",vs_curaddress,TOS,vdi_functions.html
+VDI,"5,12",v_curtext,TOS,vdi_functions.html
+VDI,"5,13",v_rvon,TOS,vdi_functions.html
+VDI,"5,14",v_rvoff,TOS,vdi_functions.html
+VDI,"5,15",vq_curaddress,TOS,vdi_functions.html
+VDI,"5,16",vq_tabstatus,TOS,vdi_functions.html
+VDI,"5,17",v_hardcopy,TOS,vdi_functions.html
+VDI,"5,18",v_dspcur,TOS,vdi_functions.html
+VDI,"5,19",v_rmcur,TOS,vdi_functions.html
+VDI,"5,20",v_form_adv,GDOS,vdi_functions.html
+VDI,"5,21",v_output_window,GDOS,vdi_functions.html
+VDI,"5,22",v_clear_disp_list,GDOS,vdi_functions.html
+VDI,"5,23",v_bit_image,GDOS,vdi_functions.html
+VDI,"5,24",vq_scan,GDOS,vdi_functions.html
+VDI,"5,25",v_alpha_text,TOS,vdi_functions.html
+VDI,"5,27",v_orient,NVDI,vdi_functions.html
+VDI,"5,28",v_copies,NVDI,vdi_functions.html
+VDI,"5,29",v_tray,NVDI,vdi_functions.html
+VDI,"5,32",v_ps_halftone,GEM/3,vdi_functions.html
+VDI,"5,36",vq_tray_names,NVDI,vdi_functions.html
+VDI,"5,37",v_page_size,NVDI,vdi_functions.html
+VDI,"5,38",vq_page_name,NVDI,vdi_functions.html
+VDI,"5,39",vq_prn_scaling,NVDI 5.00,vdi_functions.html
+VDI,"5,60",vs_palette,PC-GEM,vdi_functions.html
+VDI,"5,61",v_sound,PC-GEM,vdi_functions.html
+VDI,"5,62",vs_mute,PC-GEM,vdi_functions.html
+VDI,"5,76",vs_calibrate,"NVDI, MATRIX TC-VDI",vdi_functions.html
+VDI,"5,77",vq_calibrate,"NVDI, MATRIX TC-VDI",vdi_functions.html
+VDI,"5,81",vt_resolution,?,vdi_functions.html
+VDI,"5,82",vt_axis,,vdi_functions.html
+VDI,"5,83",vt_origin,,vdi_functions.html
+VDI,"5,84",vq_tdimensions,,vdi_functions.html
+VDI,"5,85",vt_alignment,,vdi_functions.html
+VDI,"5,91",vqp_films,,vdi_functions.html
+VDI,"5,92",vqp_state,,vdi_functions.html
+VDI,"5,93",vsp_state,,vdi_functions.html
+VDI,"5,94",vsp_save,,vdi_functions.html
+VDI,"5,95",vsp_message,,vdi_functions.html
+VDI,"5,96",vqp_error,,vdi_functions.html
+VDI,"5,98",v_meta_extents,,vdi_functions.html
+VDI,"5,99",v_write_meta,,vdi_functions.html
+VDI,"5,99,0",vm_pagesize,,vdi_functions.html
+VDI,"5,99,1",vm_coords,,vdi_functions.html
+VDI,"5,99,32,1",v_bez_qual,NVDI 2.10,vdi_functions.html
+VDI,"5,100",vm_filename,TOS,vdi_functions.html
+VDI,"5,101",v_offset,TOS,vdi_functions.html
+VDI,"5,101",v_xbit_image,GEM/3,vdi_functions.html
+VDI,"5,102",v_fontinit,TOS,vdi_functions.html
+VDI,"5,102",vs_bkcolor,GEM/3,vdi_functions.html
+VDI,"5,2000",v_escape2000,,vdi_functions.html
+VDI,"5,2100",vq_margins,,vdi_functions.html
+VDI,"5,2101",vq_driver_info,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,2102",vq_bit_image,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,2103",vs_document_info,NVDI 5.00,vdi_functions.html
+VDI,"5,2103",vs_page_info,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,2104",vs_crop,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,2105",vq_image_type,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,2106",vs_save_disp_list,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,2107",vs_load_disp_list,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,2108",vq_driver_name,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3000",vspl_play,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3001",vspl_load_sample,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3002",vspl_unload_sample,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3003",vspl_play_dma,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3004",vspl_stop_dma,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3005",vqspl_status_dma,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3006",vqspl_position_dma,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3007",vspl_pause_dma,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3011",vspl_load_d2d,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3012",vspl_unload_d2d,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3013",vspl_play_d2d,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3014",vspl_pause_d2d,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3015",vspl_stop_d2d,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3016",vqspl_status_d2d,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3017",vqspl_position_d2d,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3018",vqspl_time_left_d2d,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3020",vspl_make_d2d,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3030",vsspl_monitor_on,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,3031",vsspl_monitor_off,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,4000",vmid_load,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,4001",vmid_unload,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,4002",vmid_play,Driver from Thierry Rodolfo,vdi_functions.html
+VDI,"5,18500",v_setrgbi,GEM/3,vdi_functions.html
+VDI,"5,18501",v_topbot,GEM/3,vdi_functions.html
+VDI,"6,0",v_pline,TOS,vdi_functions.html
+VDI,"6,13",v_bez,NVDI 2.10,vdi_functions.html
+VDI,7,v_pmarker,TOS,vdi_functions.html
+VDI,8,v_gtext,TOS,vdi_functions.html
+VDI,8,v_gtext_unicode,,vdi_functions.html
+VDI,"9,0",v_fillarea,TOS,vdi_functions.html
+VDI,"9,13",v_bez_fill,NVDI 2.10,vdi_functions.html
+VDI,10,v_cellarray,TOS,vdi_functions.html
+VDI,"11,1",v_bar,TOS,vdi_functions.html
+VDI,"11,2",v_arc,TOS,vdi_functions.html
+VDI,"11,3",v_pieslice,TOS,vdi_functions.html
+VDI,"11,4",v_circle,TOS,vdi_functions.html
+VDI,"11,5",v_ellipse,TOS,vdi_functions.html
+VDI,"11,6",v_ellarc,TOS,vdi_functions.html
+VDI,"11,7",v_ellpie,TOS,vdi_functions.html
+VDI,"11,8",v_rbox,TOS,vdi_functions.html
+VDI,"11,9",v_rfbox,TOS,vdi_functions.html
+VDI,"11,10",v_justified,TOS,vdi_functions.html
+VDI,"11,11",v_etext,GEM/3,vdi_functions.html
+VDI,"11,13",v_bez_off,NVDI 2.10,vdi_functions.html
+VDI,"11,13",v_bez_on,NVDI 2.10,vdi_functions.html
+VDI,12,vst_height,TOS,vdi_functions.html
+VDI,13,vst_rotation,TOS,vdi_functions.html
+VDI,14,vs_color,TOS,vdi_functions.html
+VDI,15,vsl_type,TOS,vdi_functions.html
+VDI,16,vsl_width,TOS,vdi_functions.html
+VDI,17,vsl_color,TOS,vdi_functions.html
+VDI,18,vsm_type,TOS,vdi_functions.html
+VDI,19,vsm_height,TOS,vdi_functions.html
+VDI,20,vsm_color,TOS,vdi_functions.html
+VDI,21,vst_font,TOS,vdi_functions.html
+VDI,22,vst_color,TOS,vdi_functions.html
+VDI,23,vsf_interior,TOS,vdi_functions.html
+VDI,24,vsf_style,TOS,vdi_functions.html
+VDI,25,vsf_color,TOS,vdi_functions.html
+VDI,26,vq_color,TOS,vdi_functions.html
+VDI,27,vq_cellarray,TOS,vdi_functions.html
+VDI,28,vrq_locator,TOS,vdi_functions.html
+VDI,28,vsm_locator,TOS,vdi_functions.html
+VDI,29,vrq_valuator,TOS,vdi_functions.html
+VDI,29,vsm_valuator,TOS,vdi_functions.html
+VDI,30,vrq_choice,TOS,vdi_functions.html
+VDI,30,vsm_choice,TOS,vdi_functions.html
+VDI,31,vrq_string,TOS,vdi_functions.html
+VDI,31,vsm_string,TOS,vdi_functions.html
+VDI,32,vswr_mode,TOS,vdi_functions.html
+VDI,33,vsin_mode,TOS,vdi_functions.html
+VDI,35,vql_attributes,TOS,vdi_functions.html
+VDI,36,vqm_attributes,TOS,vdi_functions.html
+VDI,37,vqf_attributes,TOS,vdi_functions.html
+VDI,38,vqt_attributes,TOS,vdi_functions.html
+VDI,39,vst_alignment,TOS,vdi_functions.html
+VDI,51,vsf_rgb,MATRIX TC-VDI,vdi_functions.html
+VDI,52,vst_rgb,MATRIX TC-VDI,vdi_functions.html
+VDI,53,vsl_rgb,MATRIX TC-VDI,vdi_functions.html
+VDI,54,vrf_rgb,MATRIX TC-VDI,vdi_functions.html
+VDI,55,vrt_rgb,MATRIX TC-VDI,vdi_functions.html
+VDI,56,vrl_rgb,MATRIX TC-VDI,vdi_functions.html
+VDI,57,vs_pixcol,MATRIX TC-VDI,vdi_functions.html
+VDI,58,vq_pixcol,MATRIX TC-VDI,vdi_functions.html
+VDI,59,vs_pixrgb,MATRIX TC-VDI,vdi_functions.html
+VDI,60,vq_pixrgb,MATRIX TC-VDI,vdi_functions.html
+VDI,61,vrun_rect,MATRIX TC-VDI,vdi_functions.html
+VDI,62,vrun_parallel,MATRIX TC-VDI,vdi_functions.html
+VDI,63,vrun_triangle,MATRIX TC-VDI,vdi_functions.html
+VDI,64,vs_colors,MATRIX TC-VDI,vdi_functions.html
+VDI,65,vq_colors,MATRIX TC-VDI,vdi_functions.html
+VDI,"100,0",v_opnvwk,TOS,vdi_functions.html
+VDI,"100,1",v_opnbm,As of  EdDI 1.00,vdi_functions.html
+VDI,"100,2",v_resize_bm,As of  EdDI 1.20,vdi_functions.html
+VDI,"100,3",v_open_bm,As of  EdDI 1.20,vdi_functions.html
+VDI,"101,0",v_clsvwk,TOS,vdi_functions.html
+VDI,"101,1",v_clsbm,As of  EdDI 1.00,vdi_functions.html
+VDI,"102,0",vq_extnd,TOS,vdi_functions.html
+VDI,"102,1",vq_scrninfo,As of  EdDI 1.00,vdi_functions.html
+VDI,103,v_contourfill,TOS,vdi_functions.html
+VDI,104,vsf_perimeter,TOS,vdi_functions.html
+VDI,104,vsf_xperimeter,GEM/3 Relase 3.1,vdi_functions.html
+VDI,105,v_get_pixel,TOS,vdi_functions.html
+VDI,106,vst_effects,TOS,vdi_functions.html
+VDI,107,vst_point,TOS,vdi_functions.html
+VDI,108,vsl_ends,TOS,vdi_functions.html
+VDI,109,vro_cpyfm,TOS,vdi_functions.html
+VDI,110,vr_trnfm,TOS,vdi_functions.html
+VDI,111,vsc_form,TOS,vdi_functions.html
+VDI,112,vsf_udpat,TOS,vdi_functions.html
+VDI,113,vsl_udsty,TOS,vdi_functions.html
+VDI,114,vr_recfl,TOS,vdi_functions.html
+VDI,115,vqin_mode,TOS,vdi_functions.html
+VDI,116,vqt_extent,TOS,vdi_functions.html
+VDI,117,vqt_width,TOS,vdi_functions.html
+VDI,118,vex_timv,TOS,vdi_functions.html
+VDI,119,vst_load_fonts,GDOS,vdi_functions.html
+VDI,119,vst_ex_load_fonts,GEM/3,vdi_functions.html
+VDI,120,vst_unload_fonts,GDOS,vdi_functions.html
+VDI,121,vrt_cpyfm,TOS,vdi_functions.html
+VDI,122,v_show_c,TOS,vdi_functions.html
+VDI,123,v_hide_c,TOS,vdi_functions.html
+VDI,124,vq_mouse,TOS,vdi_functions.html
+VDI,125,vex_butv,TOS,vdi_functions.html
+VDI,126,vex_motv,TOS,vdi_functions.html
+VDI,127,vex_curv,TOS,vdi_functions.html
+VDI,128,vq_key_s,TOS,vdi_functions.html
+VDI,129,vs_clip,TOS,vdi_functions.html
+VDI,130,vqt_name,TOS,vdi_functions.html
+VDI,"130,1",vqt_ext_name,NVDI 3.00,vdi_functions.html
+VDI,131,vqt_fontinfo,TOS,vdi_functions.html
+VDI,132,vqt_justified,PC-GEM,vdi_functions.html
+VDI,133,vs_grayoverride,GEM/3,vdi_functions.html
+VDI,134,vex_wheelv,Milan,vdi_functions.html
+VDI,134,v_pat_rotate,GEM/3,vdi_functions.html
+VDI,138,v_setrgb,NVDI 5.00,vdi_functions.html
+VDI,170,vr_transfer_bits,NVDI 5.00,vdi_functions.html
+VDI,"171,0",vr_clip_rects_by_dst,NVDI 5.02,vdi_functions.html
+VDI,"171,1",vr_clip_rects_by_src,NVDI 5.02,vdi_functions.html
+VDI,"171,2",vr_clip_rects32_by_dst,NVDI 5.02,vdi_functions.html
+VDI,"171,3",vr_clip_rects32_by_src,NVDI 5.02,vdi_functions.html
+VDI,180,v_create_driver_info,NVDI 5.00,vdi_functions.html
+VDI,181,v_delete_driver_info,NVDI 5.00,vdi_functions.html
+VDI,"182,0",v_read_default_settings,NVDI 5.00,vdi_functions.html
+VDI,"182,1",v_write_default_settings,NVDI 5.00,vdi_functions.html
+VDI,190,vqt_char_index,NVDI 4.00,vdi_functions.html
+VDI,"200,0",vst_fg_color,NVDI 5.00,vdi_functions.html
+VDI,"200,1",vsf_fg_color,NVDI 5.00,vdi_functions.html
+VDI,"200,2",vsl_fg_color,NVDI 5.00,vdi_functions.html
+VDI,"200,3",vsm_fg_color,NVDI 5.00,vdi_functions.html
+VDI,"200,4",vsr_fg_color,NVDI 5.00,vdi_functions.html
+VDI,"201,0",vst_bg_color,NVDI 5.00,vdi_functions.html
+VDI,"201,1",vsf_bg_color,NVDI 5.00,vdi_functions.html
+VDI,"201,2",vsl_bg_color,NVDI 5.00,vdi_functions.html
+VDI,"201,3",vsm_bg_color,NVDI 5.00,vdi_functions.html
+VDI,"201,4",vsr_bg_color,NVDI 5.00,vdi_functions.html
+VDI,"202,0",vqt_fg_color,NVDI 5.00,vdi_functions.html
+VDI,"202,1",vqf_fg_color,NVDI 5.00,vdi_functions.html
+VDI,"202,2",vql_fg_color,NVDI 5.00,vdi_functions.html
+VDI,"202,3",vqm_fg_color,NVDI 5.00,vdi_functions.html
+VDI,"202,4",vqr_fg_color,NVDI 5.00,vdi_functions.html
+VDI,"203,0",vqt_bg_color,NVDI 5.00,vdi_functions.html
+VDI,"203,1",vqf_bg_color,NVDI 5.00,vdi_functions.html
+VDI,"203,2",vql_bg_color,NVDI 5.00,vdi_functions.html
+VDI,"203,3",vqm_bg_color,NVDI 5.00,vdi_functions.html
+VDI,"203,4",vqr_bg_color,NVDI 5.00,vdi_functions.html
+VDI,"204,0",v_color2value,NVDI 5.00,vdi_functions.html
+VDI,"204,1",v_value2color,NVDI 5.00,vdi_functions.html
+VDI,"204,2",v_color2nearest,NVDI 5.00,vdi_functions.html
+VDI,"204,3",vq_px_format,NVDI 5.00,vdi_functions.html
+VDI,"205,0",vs_ctab,NVDI 5.00,vdi_functions.html
+VDI,"205,1",vs_ctab_entry,NVDI 5.00,vdi_functions.html
+VDI,"205,2",vs_dflt_ctab,NVDI 5.00,vdi_functions.html
+VDI,"206,0",vq_ctab,NVDI 5.00,vdi_functions.html
+VDI,"206,1",vq_ctab_entry,NVDI 5.00,vdi_functions.html
+VDI,"206,2",vq_ctab_id,NVDI 5.00,vdi_functions.html
+VDI,"206,3",v_ctab_idx2vdi,NVDI 5.00,vdi_functions.html
+VDI,"206,4",v_ctab_vdi2idx,NVDI 5.00,vdi_functions.html
+VDI,"206,5",v_ctab_idx2value,NVDI 5.00,vdi_functions.html
+VDI,"206,6",v_get_ctab_id,NVDI 5.00,vdi_functions.html
+VDI,"206,7",vq_dflt_ctab,NVDI 5.00,vdi_functions.html
+VDI,"206,8",v_create_ctab,NVDI 5.00,vdi_functions.html
+VDI,"206,9",v_delete_ctab,NVDI 5.00,vdi_functions.html
+VDI,"207,0",vs_hilite_color,NVDI 5.00,vdi_functions.html
+VDI,"207,1",vs_min_color,NVDI 5.00,vdi_functions.html
+VDI,"207,2",vs_max_color,NVDI 5.00,vdi_functions.html
+VDI,"207,3",vs_weight_color,NVDI 5.00,vdi_functions.html
+VDI,"208,0",v_create_itab,NVDI 5.00,vdi_functions.html
+VDI,"208,1",v_delete_itab,NVDI 5.00,vdi_functions.html
+VDI,"209,0",vq_hilite_color,NVDI 5.00,vdi_functions.html
+VDI,"209,1",vq_min_color,NVDI 5.00,vdi_functions.html
+VDI,"209,2",vq_max_color,NVDI 5.00,vdi_functions.html
+VDI,"209,3",vq_weight_color,NVDI 5.00,vdi_functions.html
+VDI,"224,100",vs_backmap,SpeedoGDOS 5.1,vdi_functions.html
+VDI,"224,101",vs_outmode,SpeedoGDOS 5.1,vdi_functions.html
+VDI,"224,105",vs_use_fonts,SpeedoGDOS 5.1,vdi_functions.html
+VDI,225,vqt_drv_avail,SpeedoGDOS 5.1,vdi_functions.html
+VDI,"226,1",v_set_cachedir,SpeedoGDOS 5.1,vdi_functions.html
+VDI,"226,2",v_get_cachedir,SpeedoGDOS 5.1,vdi_functions.html
+VDI,"226,3",v_def_cachedir,SpeedoGDOS 5.1,vdi_functions.html
+VDI,"226,4",v_clr_cachedir,SpeedoGDOS 5.1,vdi_functions.html
+VDI,"226,5",v_delete_cache,SpeedoGDOS 5.1,vdi_functions.html
+VDI,"226,6",v_save_cache,SpeedoGDOS 5.1,vdi_functions.html
+VDI,"226,7",v_load_cache,SpeedoGDOS 5.1,vdi_functions.html
+VDI,229,vqt_xfntinfo,NVDI 3.02,vdi_functions.html
+VDI,"230,0",vst_name,NVDI 3.02,vdi_functions.html
+VDI,"230,100",vqt_name_and_id,NVDI 3.02,vdi_functions.html
+VDI,231,vst_width,NVDI 3.00,vdi_functions.html
+VDI,232,vqt_fontheader,NVDI 3.00,vdi_functions.html
+VDI,233,v_mono_ftext,SpeedoGDOS 5.1,vdi_functions.html
+VDI,234,vqt_trackkern,NVDI 3.00,vdi_functions.html
+VDI,235,vqt_pairkern,NVDI 3.00,vdi_functions.html
+VDI,236,vst_charmap,NVDI 3.00,vdi_functions.html
+VDI,236,vst_map_mode,NVDI 4.00,vdi_functions.html
+VDI,237,vst_kern,NVDI 3.00,vdi_functions.html
+VDI,237,vst_track_offset,NVDI 3.00,vdi_functions.html
+VDI,238,vq_ptsinsz,,vdi_functions.html
+VDI,239,v_getbitmap_info,NVDI 3.00,vdi_functions.html
+VDI,"240,0",vqt_f_extent,NVDI 3.00,vdi_functions.html
+VDI,"240,4200",vqt_real_extent,NVDI 3.00,vdi_functions.html
+VDI,"240,4200",vqt_real_extent_unicode,NVDI,vdi_functions.html
+VDI,240,vqt_f_extent16,,vdi_functions.html
+VDI,241,v_ftext,NVDI 3.00,vdi_functions.html
+VDI,241,v_ftext_offset,NVDI 3.00,vdi_functions.html
+VDI,241,v_ftext16,,vdi_functions.html
+VDI,241,v_ftext_offset16,,vdi_functions.html
+VDI,242,v_killoutline,FSM,vdi_functions.html
+VDI,243,v_getoutline,NVDI 3.00,vdi_functions.html
+VDI,"243,1",v_get_outline,NVDI 5.00,vdi_functions.html
+VDI,"243,31",v_fgetoutline,SpeedoGDOS 5.0d,vdi_functions.html
+VDI,244,vst_scratch,,vdi_functions.html
+VDI,245,vst_error,SpeedoGDOS 4.00,vdi_functions.html
+VDI,246,vst_arbpt,SpeedoGDOS 4.00,vdi_functions.html
+VDI,246,vst_arbpt32,NVDI 3.00,vdi_functions.html
+VDI,247,vqt_advance,SpeedoGDOS 4.00,vdi_functions.html
+VDI,247,vqt_advance32,NVDI 3.00,vdi_functions.html
+VDI,248,vqt_devinfo,SpeedoGDOS 4.00,vdi_functions.html
+VDI,"248,0",vq_devinfo,NVDI 3.00,vdi_functions.html
+VDI,"248,4242",vq_ext_devinfo,NVDI 3.00,vdi_functions.html
+VDI,249,v_savecache,,vdi_functions.html
+VDI,250,v_loadcache,,vdi_functions.html
+VDI,251,v_flushcache,NVDI,vdi_functions.html
+VDI,252,vst_setsize,SpeedoGDOS 4.00,vdi_functions.html
+VDI,252,vst_setsize32,NVDI 3.00,vdi_functions.html
+VDI,253,vst_skew,NVDI 3.00,vdi_functions.html
+VDI,254,vqt_get_table,SpeedoGDOS 4.00,vdi_functions.html
+VDI,255,vqt_cachesize,SpeedoGDOS 4.00,vdi_functions.html
+VDI,"255,100",vqt_cacheinfo,SpeedoGDOS 5.1,vdi_functions.html
+LINEA,0xA000,linea_init,TOS,linea_main.html
+LINEA,0xA001,linea_putpixel,TOS,linea_main.html
+LINEA,0xA002,linea_getpixel,TOS,linea_main.html
+LINEA,0xA003,linea_line,TOS,linea_main.html
+LINEA,0xA004,linea_hline,TOS,linea_main.html
+LINEA,0xA005,linea_fillrect,TOS,linea_main.html
+LINEA,0xA006,linea_fillpoly,TOS,linea_main.html
+LINEA,0xA007,linea_bitblt,TOS,linea_main.html
+LINEA,0xA008,linea_textblt,TOS,linea_main.html
+LINEA,0xA009,linea_showmouse,TOS,linea_main.html
+LINEA,0xA00A,linea_hidemouse,TOS,linea_main.html
+LINEA,0xA00B,linea_transform,TOS,linea_main.html
+LINEA,0xA00C,linea_undrawsprite,TOS,linea_main.html
+LINEA,0xA00D,linea_drawsprite,TOS,linea_main.html
+LINEA,0xA00E,linea_copyraster,TOS,linea_main.html
+LINEA,0xA00F,linea_seedfill,TOS,linea_main.html

@@ -631,6 +631,10 @@ long aes(AESPB *pb)
         io[0] = 1;
         break;
     case 18: {                              /* appl_search(mode; name) -> type, ap_id */
+        if (c[3] == 0) {                    /* GEM/4's appl_xbvget/xbvset: no name (aesx.c) */
+            aesx(pb);
+            break;
+        }
         char back[12] = { 0 };
         short out[16];
         short a[1] = { in[0] };
@@ -768,6 +772,10 @@ long aes(AESPB *pb)
         c[2] = 2;
         break;
     case 135:                               /* form_popup(tree; x, y) (MagiC) */
+        if (c[1] > 2) {                     /* xfrm_popup (aesx.c) */
+            aesx(pb);
+            break;
+        }
         io[0] = aes_form_popup(ai[0], in[0], in[1]);
         break;
     case 136:                               /* form_xerr(code (long); file) (MagiC) */
@@ -966,11 +974,11 @@ long aes(AESPB *pb)
         c[2] = 3;
         break;
     }
-    case 216:                               /* edit_get(sub, obj; tree, four pointers) */
-        io[0] = aes_edit_get(in[0], ai[0], in[1], ai[1], ai[2], ai[3], ai[4]);
+    case 216:                               /* edit_get(sub, obj; tree, six pointers) (MagiC's numbers) */
+        io[0] = aes_edit_get(in[0], ai[0], in[1], ai[1], ai[2], ai[3], ai[4], ai[5], ai[6]);
         break;
     case 217:                               /* edit_set(sub, obj, a, b, c, v (long); tree, pointer) */
-        io[0] = aes_edit_set(in[0], ai[0], in[1], LONG_AT(in, 5), ai[1], in[2], in[3], in[4]);
+        io[0] = aes_edit_set(in[0], ai[0], in[1], LONG_AT(in, 5), ai[1], ai[2], in[2], in[3], in[4]);
         break;
     case 180:                               /* fnts_create(vh, no_fonts, font_flags, dialog_flags; sample, opt) */
         pb->addrout[0] = aes_fnts_create(in[0], in[1], in[2], in[3], ai[0], ai[1]);
@@ -1200,6 +1208,10 @@ long aes(AESPB *pb)
         io[0] = aes_rsrc_rcfix(ai[0]);
         break;
     case 130:                               /* appl_getinfo(type) */
+        if (c[1] >= 6) {                    /* GEM/3's xgrf_stepcalc (aesx.c) */
+            aesx(pb);
+            break;
+        }
         getinfo(in[0], io);
         c[2] = 5;
         break;
@@ -1209,6 +1221,9 @@ long aes(AESPB *pb)
         c[2] = 5;
         break;
     }
+    default:                                /* the other dialects' (aesx.c) */
+        aesx(pb);
+        break;
     }
     if (pb->global && pb->global != _GemParBlk_global)
         memcpy(pb->global, _GemParBlk_global, 15 * sizeof(short));
@@ -2317,8 +2332,8 @@ short edit_evnt(OBJECT *tree, short obj, short whdl, EVNT *events, long *errcode
 static short edit_get(short sub, OBJECT *tree, short obj, void *a, void *b, void *c, void *d)
 {
     short in[2] = { sub, obj }, o[1];
-    void *ai[5] = { tree, a, b, c, d };
-    return call(216, 2, in, 1, o, 5, ai);
+    void *ai[7] = { tree, a, b, c, d, NULL, NULL };
+    return call(216, 2, in, 1, o, 7, ai);
 }
 
 short edit_get_buf(OBJECT *tree, short obj, char **buffer, long *buflen, long *txtlen)
@@ -2348,18 +2363,18 @@ short edit_get_cursor(OBJECT *tree, short obj, char **cursorpos)
 
 short edit_get_dirty(OBJECT *tree, short obj)
 {
-    return edit_get(5, tree, obj, NULL, NULL, NULL, NULL);
+    return edit_get(7, tree, obj, NULL, NULL, NULL, NULL);
 }
 
 void edit_get_sel(OBJECT *tree, short obj, char **bsel, char **esel)
 {
-    edit_get(6, tree, obj, bsel, esel, NULL, NULL);
+    edit_get(8, tree, obj, bsel, esel, NULL, NULL);
 }
 
 void edit_get_scrollinfo(OBJECT *tree, short obj, long *nlines, long *yscroll, short *yvis, short *yval,
                          short *ncols, short *xscroll, short *xvis)
 {
-    edit_get(7, tree, obj, nlines, yscroll, yvis, NULL);
+    edit_get(9, tree, obj, nlines, yscroll, yvis, NULL);
     if (yval)
         *yval = 0;
     if (ncols)
@@ -2374,8 +2389,8 @@ static void edit_set(short sub, OBJECT *tree, short obj, long v, void *p, short 
 {
     short in[7] = { sub, obj, a, b, c }, o[1];
     LONG_TO(in, 5, v);
-    void *ai[2] = { tree, p };
-    call(217, 7, in, 1, o, 2, ai);
+    void *ai[3] = { tree, p, NULL };
+    call(217, 7, in, 1, o, 3, ai);
 }
 
 void edit_set_buf(OBJECT *tree, short obj, char *buffer, long buflen) { edit_set(0, tree, obj, buflen, buffer, 0, 0, 0); }
@@ -2388,7 +2403,40 @@ void edit_set_font(OBJECT *tree, short obj, short fontID, short fontH, short fon
 }
 
 void edit_set_cursor(OBJECT *tree, short obj, char *cursorpos) { edit_set(4, tree, obj, 0, cursorpos, 0, 0, 0); }
-void edit_set_dirty(OBJECT *tree, short obj, short dirty) { edit_set(5, tree, obj, dirty, NULL, 0, 0, 0); }
+void edit_set_dirty(OBJECT *tree, short obj, short dirty) { edit_set(7, tree, obj, dirty, NULL, 0, 0, 0); }
+
+/* MagiC 5.20's: the scroll position and cursor, a resized object, scrolling */
+void edit_get_pos(OBJECT *tree, short obj, short *xscroll, long *yscroll, char **cyscroll, char **cursorpos,
+                  short *cx, short *cy)
+{
+    short in[2] = { 5, obj }, o[1];
+    void *ai[7] = { tree, xscroll, yscroll, cyscroll, cursorpos, cx, cy };
+    call(216, 2, in, 1, o, 7, ai);
+}
+
+void edit_set_pos(OBJECT *tree, short obj, short xscroll, long yscroll, char *cyscroll, char *cursorpos, short cx,
+                  short cy)
+{
+    short in[7] = { 5, obj, xscroll, cx, cy }, o[1];
+    LONG_TO(in, 5, yscroll);
+    void *ai[3] = { tree, cyscroll, cursorpos };
+    call(217, 7, in, 1, o, 3, ai);
+}
+
+short edit_resized(OBJECT *tree, short obj, short *oldrh, short *newrh)
+{
+    short in[2] = { 6, obj }, o[1];
+    void *ai[3] = { tree, oldrh, newrh };
+    return call(217, 2, in, 1, o, 3, ai);
+}
+
+short edit_scroll(OBJECT *tree, short obj, short whdl, long yscroll, short xscroll)
+{
+    short in[7] = { 9, obj, whdl, xscroll, 0 }, o[1];
+    LONG_TO(in, 5, yscroll);
+    void *ai[1] = { tree };
+    return call(217, 7, in, 1, o, 1, ai);
+}
 
 /* ---- the scrap, the file selector, the shell (G5g1) ---------------------------------- */
 

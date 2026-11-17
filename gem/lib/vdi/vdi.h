@@ -123,12 +123,15 @@ void v_get_pixel(short handle, short x, short y, short *pel, short *index);
  *   void motv(short *x, short *y) where the mouse goes: may change it
  *   void curv(short x, short y)  the cursor drawn there (the VDI's own draws it)
  *   void timv(void)              each tick (vex_timv's tim_conv: its ms) */
+#ifndef __MFORM                     /* <linea.h> has it too */
+#define __MFORM
 typedef struct {
     short mf_xhot, mf_yhot, mf_nplanes;
     short mf_fg;                    /* the mask's pen (GEM's intin[3]) */
     short mf_bg;                    /* the data's pen (intin[4]) */
     unsigned short mf_mask[16], mf_data[16];
 } MFORM;
+#endif
 
 short vsin_mode(short handle, short dev_type, short mode);
 void vqin_mode(short handle, short dev_type, short *input_mode);

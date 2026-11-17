@@ -209,7 +209,24 @@ def add(stage, spec, gem_out):
         for f in sorted(os.listdir(src)):
             if f.endswith('.h') and not os.path.exists(os.path.join(gi, f)):
                 copy(os.path.join(src, f), 'GEM/include/' + f)
-    for n in ('aes', 'vdi', 'gem', 'tos'):
+    for d in ('gem/lib/gemlib/mint', 'lib/tos/include/mint'):     # <mint/osbind.h>, <mint/cookie.h> ...
+        src = os.path.join(REPO, *d.split('/'))
+        for f in sorted(os.listdir(src)):
+            if f.endswith('.h'):
+                copy(os.path.join(src, f), 'GEM/include/mint/' + f)
+    # the GEM libraries beyond gemlib (tools/gemlibs.py): <cflib.h>, <windom.h>, <flydial/*.h>, <graphics.h>,
+    # <portab.h>, the Pure C and Turbo C profiles (compat/: -I/System/GEM/include/compat/purec -include
+    # compat/purec.h; -include compat/turboc.h)
+    import gemlibs
+    if not os.path.exists(os.path.join(gemlibs.INC, 'cflib.h')):
+        die('no GEM libraries (py -I tools\\gemlibs.py libs)')
+    for root, dirs, files in os.walk(gemlibs.INC):
+        sub = os.path.relpath(root, gemlibs.INC).replace(os.sep, '/')
+        for f in sorted(files):
+            rel = 'GEM/include/' + ('' if sub == '.' else sub + '/') + f
+            if not os.path.exists(os.path.join(sb, *rel.split('/'))):     # (<portab.h>: gemlib's, above)
+                copy(os.path.join(root, f), rel)
+    for n in ('aes', 'vdi', 'gem', 'tos') + gemlibs.LIBS:
         link('GEM/lib/lib%s.so' % n, 'lib%s.so.0' % n)
     # GNU make
     make = os.path.join(pkg.DEST, 'make', 'usr', 'bin', 'make')

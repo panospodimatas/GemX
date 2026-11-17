@@ -266,8 +266,8 @@ static long tos_pwaitpid(int pid, int flag, long urusage)
 	return (long)r << 16 | ((flag & 0x100) ? (status & 0xffff) : (tos_code(status) & 0xffff));
 }
 
-/* FreeMiNT's signal numbers as Linux's: FreeMiNT keeps BSD's numbers */
-static int tos_signal(int sig)
+/* FreeMiNT's signal numbers as Linux's: FreeMiNT keeps BSD's numbers (mint.c's too) */
+int tos_signal(int sig)
 {
 	static const int bsd[32] = {
 		0, SIGHUP, SIGINT, SIGQUIT, SIGILL, SIGTRAP, SIGABRT, -1 /* SIGPRIV */, SIGFPE, SIGKILL,

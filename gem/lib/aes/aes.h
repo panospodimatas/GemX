@@ -717,6 +717,13 @@ void edit_set_colour(OBJECT *tree, short obj, short tcolour, short bcolour);
 void edit_set_font(OBJECT *tree, short obj, short fontID, short fontH, short fontPix, short mono);
 void edit_set_cursor(OBJECT *tree, short obj, char *cursorpos);
 void edit_set_dirty(OBJECT *tree, short obj, short dirty);
+/* MagiC 5.20's (tos.hyp coverage): the scroll position and cursor, a resized object, scrolling */
+void edit_get_pos(OBJECT *tree, short obj, short *xscroll, long *yscroll, char **cyscroll, char **cursorpos,
+                  short *cx, short *cy);
+void edit_set_pos(OBJECT *tree, short obj, short xscroll, long yscroll, char *cyscroll, char *cursorpos, short cx,
+                  short cy);
+short edit_resized(OBJECT *tree, short obj, short *oldrh, short *newrh);
+short edit_scroll(OBJECT *tree, short obj, short whdl, long yscroll, short xscroll);
 
 /* MagiC's print dialog (D117): the printers VDI.SLB knows
  * (v_create_driver_info), "PDF file" always among them; the settings are
@@ -806,5 +813,102 @@ long ot_key_char(short key);
  * (a the key word, b the shift keys, uc its character's Unicode), kind 3 the pointer (a, b where, c the
  * buttons); 1 taken, 0 refused */
 short ot_remote(short kind, short a, short b, short c, long uc);
+
+/* ---- the AES's other dialects (aesx.c, tos.hyp coverage) ----------------------------------------------- */
+/* MagiC's system calls (opcode 0): what MagiC's kernel gave its extensions; here nothing is replaced */
+void sys_set_getdisp(void **disp_addr, void **disp_err);
+void *sys_set_getfn(short fn);
+short sys_set_setfn(short fn, void *f);
+void *sys_set_appl_getinfo(void *f);
+void *sys_set_editob(short (*editob)(PARMBLK *pb));
+void *sys_recalc_cicon_colours(unsigned short colour_values[3 * 256]);
+short sys_set_winframe_manager(void *old_wfh, void *new_wfh, void **set);
+/* GEM/4's drive bit vectors */
+short appl_xbvget(uint32_t *bvdisk, uint32_t *bvhard);
+short appl_xbvset(uint32_t bvdisk, uint32_t bvhard);
+/* GEM/XM's processes */
+short proc_create(void *address, int32_t size, short is_swap, short is_gem, short *num);
+short proc_run(short pid, short is_graphical, short options, char *command, char *tail);
+short proc_delete(short pid);
+short proc_info(short pid, short *is_swap, short *is_gem, void **address, int32_t *csize, void **endmem,
+                int32_t *ssize, void **intaddr);
+void *proc_malloc(int32_t size, int32_t *ret_size);
+short proc_mfree(short id);
+short proc_switch(short pid);
+short proc_setblock(short pid);
+short proc_shrink(short pid, short createswap, void *address, int32_t *size);
+/* MyAES's, N.AES's, MultiGEM's */
+short graf_vmem(short mode, void **addr, int32_t *size);
+short graf_multirubber(short x, short y, short minw, short minh, GRECT *rec, short *outw, short *outh);
+short wind_apfind(short x, short y);
+short wind_draw(short handle, short startob);
+short shel_help(short mode, const char *file, const char *key);
+short appl_getcicon(short type, char *name, short size, short *w, short *h, CICON **data);
+/* GEM/3's and ViewMAX's */
+short xgrf_stepcalc(short orgw, short orgh, short xc, short yc, short w, short h, short *pcx, short *pcy,
+                    short *pcnt, short *pxstep, short *pystep);
+short xgrf_2box(short cx, short cy, short w, short h, short corners, short cnt, short xstep, short ystep,
+                short doubled);
+short xgrf_color(short color, short fg, short bg, short style, short pattern);
+short xgrf_dtimage(MFDB *image);
+/* MagiC's scrolling popup */
+short xfrm_popup(OBJECT *tree, short x, short y, short firstscrlob, short lastscrlob, short nlines,
+                 void (*init)(OBJECT *, short, short, void *), void *param, short *lastscrlpos);
+/* XaAES's (its kernel's own calls answered; shutdown is xa_shutdown here: POSIX has shutdown) */
+short appl_options(short mode, short o0, short o1, short o2, short o3, short *out0, short *out1, short *out2,
+                   short *out3);
+short objc_data(OBJECT *tree, short obj, short mode, void *data);
+void button_click(void);
+void new_client(void);
+void client_exit(void);
+short xa_shutdown(void);
+short objc_setscroll(OBJECT *tree, short obj);
+void rregen(void *w);
+void wredraw(void *w);
+short appl_pipe(void);
+/* WDialog's list box */
+short lbox_get_avis(LIST_BOX *box);
+/* FreeGEM's properties and shell */
+short prop_get(char *program, char *section, char *buffer, short buflen, short options);
+short prop_put(char *program, char *section, char *buffer, short options);
+short prop_del(char *program, char *section, short options);
+short prop_gui_get(short option);
+short prop_gui_set(short option, short value);
+short xapp_getinfo(short type, short *o1, short *o2, short *o3, short *o4);
+short xshl_getshell(char *shell);
+short xshl_setshell(char *shell);
+/* Geneva's */
+short x_appl_flags(short getset, short index, void *flags);
+short x_appl_font(short getset, short zero, void *info);
+short x_appl_sleep(short id, short sleep);
+short x_appl_term(short apid, short retrn, short set_me);
+short x_form_center(OBJECT *tree, short *cx, short *cy, short *cw, short *ch);
+short x_form_error(char *fmt, short errnum);
+short x_form_filename(OBJECT *tree, short obj, short to_from, char *string);
+short x_form_mouse(OBJECT *tree, short mx, short my, short clicks, short *edit_obj, short *next_obj, short *edit_idx);
+short x_fsel_input(char *inpath, short pathlen, char *files, short sels, short *exbutton, char *label);
+short x_graf_blit(GRECT *source, GRECT *dest);
+short x_graf_rubberbox(GRECT *area, GRECT *outer, short minw, short minh, short maxw, short maxh, short snap,
+                       short lag);
+void x_graf_rast2rez(unsigned short *src, long plane_len, short old_planes, MFDB *mfdb, short devspef);
+short x_objc_edit(OBJECT *tree, short edit_obj, short key, short shift, short *edit_idx, short mode);
+short x_wdial_draw(short handle, short start, short depth);
+short x_wdial_change(short handle, short object, short newstate);
+short x_wind_tree(short mode, void *wtree);
+short x_wind_create(short kind, short xkind, short x, short y, short w, short h);
+short x_wind_calc(short type, short kind, short xkind, short x, short y, short w, short h, short *ox, short *oy,
+                  short *ow, short *oh);
+short x_scrp_get(char *path, short del);
+short x_settings(short getset, short length, void *user);
+short x_shel_get(short mode, short length, char *buf);
+short x_shel_put(short mode, char *buf);
+short x_help(char *topic, char *helpfile, short sensitive);
+void x_sprintf(char *buf, char *fmt, ...);
+void x_sscanf(char *buf, char *fmt, ...);
+void x_malloc(void **addr, int32_t size);
+short x_mfree(void *addr);
+short x_mshrink(void *addr, int32_t newsize);
+short x_realloc(void **addr, int32_t newsize);
+
 
 #endif

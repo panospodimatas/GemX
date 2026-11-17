@@ -211,6 +211,11 @@ def add_gemx_gem(st):
     out = gemx.gem()
     for n in ('libvdi', 'libaes', 'libgem'):
         st.put_file(os.path.join(out, n + '.so.0'), 'System/GEM/lib/%s.so.0' % n, 'gemx-gem')
+    # the GEM libraries beyond gemlib, OpenTOS's (tools/gemlibs.py): CF-Lib, WinDom, FlyDials, BGI
+    import gemlibs
+    gemlibs.libs()
+    for n in gemlibs.LIBS:
+        st.put_file(os.path.join(out, 'lib%s.so.0' % n), 'System/GEM/lib/lib%s.so.0' % n, 'gemx-gem')
     st.put_file(os.path.join(out, 'GEM.PRG'), 'System/GEM/libexec/GEM.PRG', 'gemx-gem')
     st.put_file(os.path.join(out, 'CALC.PRG'), 'System/GEM/share/accessories/CALC.PRG', 'gemx-gem')
     st.put_file(os.path.join(out, 'GEMVDI.PRG'), 'System/GEM/libexec/GEMVDI.PRG', 'gemx-gem')

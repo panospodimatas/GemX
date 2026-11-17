@@ -257,7 +257,7 @@ short aes_edit_evnt(OBJECT *t, short obj, short whdl, EVNT *ev, long *errc)
 
 /* ---- edit_get_*, edit_set_* -------------------------------------------------------------- */
 
-short aes_edit_get(short what, OBJECT *t, short obj, void *p1, void *p2, void *p3, void *p4)
+short aes_edit_get(short what, OBJECT *t, short obj, void *p1, void *p2, void *p3, void *p4, void *p5, void *p6)
 {
     XEDITINFO *e = info_of(t, obj);
     if (!e)
@@ -297,15 +297,31 @@ short aes_edit_get(short what, OBJECT *t, short obj, void *p1, void *p2, void *p
         if (p1)
             *(char **)p1 = e->buf + e->cursor;
         return 1;
-    case 5:                                 /* edit_get_dirty */
+    case 5: {                               /* edit_get_pos(xscroll, yscroll, cyscroll, cursor, cx, cy) */
+        long cl = line_of(e, e->cursor);
+        if (p1)
+            *(short *)p1 = e->xscroll;
+        if (p2)
+            *(long *)p2 = e->first;
+        if (p3)
+            *(char **)p3 = e->buf + line_start(e, e->first);
+        if (p4)
+            *(char **)p4 = e->buf + e->cursor;
+        if (p5)
+            *(short *)p5 = (short)((e->cursor - line_start(e, cl) - e->xscroll) * (cell_h(e) / 2));
+        if (p6)
+            *(short *)p6 = (short)((cl - e->first) * cell_h(e));
+        return 1;
+    }
+    case 7:                                 /* edit_get_dirty */
         return e->dirty;
-    case 6:                                 /* edit_get_sel(begin, end) */
+    case 8:                                 /* edit_get_sel(begin, end) */
         if (p1)
             *(char **)p1 = e->buf + e->bsel;
         if (p2)
             *(char **)p2 = e->buf + e->esel;
         return 1;
-    case 7: {                               /* edit_get_scrollinfo(lines, first, shown) */
+    case 9: {                               /* edit_get_scrollinfo(lines, first, shown) */
         GRECT r;
         ob_rect(t, obj, &r);
         if (p1)
@@ -321,7 +337,7 @@ short aes_edit_get(short what, OBJECT *t, short obj, void *p1, void *p2, void *p
     }
 }
 
-short aes_edit_set(short what, OBJECT *t, short obj, long v, void *p1, short a, short b, short c)
+short aes_edit_set(short what, OBJECT *t, short obj, long v, void *p1, void *p2, short a, short b, short c)
 {
     XEDITINFO *e = info_of(t, obj);
     if (!e)
@@ -349,7 +365,38 @@ short aes_edit_set(short what, OBJECT *t, short obj, long v, void *p1, short a, 
             e->cursor = (char *)p1 - e->buf;
         keep_in_view(t, obj, e);
         return 1;
-    case 5:                                 /* edit_set_dirty */
+    case 5: {                               /* edit_set_pos(xscroll a, yscroll v, cyscroll, cursor, cx b, cy c) */
+        long room = e->txtlen;
+        e->xscroll = a < 0 ? 0 : a;
+        e->first = v < 0 ? 0 : v;
+        if (p2 && (char *)p2 >= e->buf && (char *)p2 - e->buf <= room)
+            e->cursor = e->bsel = e->esel = (char *)p2 - e->buf;
+        (void)b, (void)c;
+        return 1;
+    }
+    case 6: {                               /* edit_resized(old height, new height): the lines shown */
+        GRECT r;
+        ob_rect(t, obj, &r);
+        if (p1)
+            *(short *)p1 = (short)(r.g_h / cell_h(e));
+        keep_in_view(t, obj, e);
+        if (p2)
+            *(short *)p2 = (short)(r.g_h / cell_h(e));
+        return 1;
+    }
+    case 9: {                               /* edit_scroll(whdl a, yscroll v, xscroll b): by lines and columns */
+        long lines = count_lines(e);
+        e->first += v;
+        if (e->first > lines - 1)
+            e->first = lines - 1;
+        if (e->first < 0)
+            e->first = 0;
+        e->xscroll = (short)(e->xscroll + b < 0 ? 0 : e->xscroll + b);
+        if (a > 0)
+            redraw(t, obj, a);
+        return 1;
+    }
+    case 7:                                 /* edit_set_dirty */
         e->dirty = (short)v;
         return 1;
     default:

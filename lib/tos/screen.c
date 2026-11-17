@@ -70,6 +70,12 @@ struct screeninfo {
 };
 
 /* XBIOS 2 Physbase, 3 Logbase, 5 Vsetscreen; anything else EINVFN */
+/* GEM's screen for Line-A (linea.c): written directly, so the copier shows it whole */
+int tos_screen(void **fb, unsigned *w, unsigned *h, unsigned *bits, size_t *pitch)
+{
+	return gem_screen(fb, w, h, bits, pitch, 1);
+}
+
 long tos_xbios_screen(const long *a)
 {
 	void *fb;

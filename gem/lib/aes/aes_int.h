@@ -156,8 +156,8 @@ short aes_edit_open(OBJECT *t, short obj);
 void aes_edit_close(OBJECT *t, short obj);
 short aes_edit_cursor(OBJECT *t, short obj, short whdl, short show);
 short aes_edit_evnt(OBJECT *t, short obj, short whdl, EVNT *ev, long *errc);
-short aes_edit_get(short what, OBJECT *t, short obj, void *p1, void *p2, void *p3, void *p4);
-short aes_edit_set(short what, OBJECT *t, short obj, long v, void *p1, short a, short b, short c);
+short aes_edit_get(short what, OBJECT *t, short obj, void *p1, void *p2, void *p3, void *p4, void *p5, void *p6);
+short aes_edit_set(short what, OBJECT *t, short obj, long v, void *p1, void *p2, short a, short b, short c);
 void aes_edit_draw(OBJECT *t, short obj, short x, short y, short w, short h);
 
 /* rsrc.c (G5c) */
@@ -179,5 +179,9 @@ short aes_rsrc_rcfix(const void *rc);
  * program's own pointer again on its way in */
 void aes_xlate_out(int16_t *msg);
 void aes_xlate_in(int16_t *msg);
+
+/* aesx.c: the other dialects' opcodes */
+void aesx(AESPB *pb);
+void aesx_geneva(AESPB *pb);
 
 #endif

@@ -41,4 +41,7 @@ Windows host build needs; `tools/` the build; `tests/` the gates.
 ## Licence
 
 GPL-2.0-or-later for Gem-X's own code. The Linux kernel is GPL-2.0-only;
-musl is MIT; LLVM is Apache-2.0 with LLVM exceptions.
+musl is MIT; LLVM is Apache-2.0 with LLVM exceptions. In `third_party/`:
+Musashi and FlyDials are MIT; CF-Lib is LGPL-2.1; WinDom is LGPL. Each one
+keeps its own licence file and its README.OpenTOS, which lists OpenTOS's
+patches to it.

@@ -63,6 +63,18 @@ static bool tos_cookie(uint32_t tag, long *v)
 	return false;
 }
 
+/* MiNTLib's Getcookie (<mint/cookie.h>; CF-Lib's, WinDom's, FlyDials'): C_FOUND (0) or C_NOTFOUND (-1) */
+int Getcookie(long cookie, long *p_value)
+{
+	long v;
+
+	if (!tos_cookie((uint32_t)cookie, &v))
+		return -1;
+	if (p_value)
+		*p_value = v;
+	return 0;
+}
+
 /* Ssystem(mode, arg1, arg2), FreeMiNT's */
 long tos_ssystem(const long *a)
 {
@@ -148,7 +160,7 @@ long tos_bios(const long *a)
 	case 11:			/* Kbshift(mode): the live keyboard's state is GEM's (X5) */
 		return 0;
 	}
-	return EINVFN;			/* Getmpb, Rwabs, Setexc and the rest */
+	return tos_biosx(a);		/* Getmpb, Rwabs, Setexc (xbiosx.c) */
 }
 
 long tos_xbios(const long *a)
@@ -163,8 +175,6 @@ long tos_xbios(const long *a)
 		return tos_xbios_screen(a);
 	case 4:				/* Getrez: a text console, ST high */
 		return 2;
-	case 7:				/* Setcolor(n, c): the terminal keeps its colours */
-		return 0;
 	case 16:			/* Keytbl(unshift, shift, caps): the layout in force; new ones
 					 * not taken (a layout is chosen with _AKP) */
 		return tos_keytab();
@@ -184,5 +194,5 @@ long tos_xbios(const long *a)
 	case 37:			/* Vsync */
 		return 0;
 	}
-	return EINVFN;			/* Supexec, Setscreen and the rest */
+	return tos_xbiosx(a);		/* the rest (xbiosx.c) */
 }

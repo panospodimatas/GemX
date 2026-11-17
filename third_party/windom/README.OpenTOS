@@ -1,0 +1,35 @@
+WinDom on OpenTOS (C9b6c)
+=======================
+
+WinDom 2.0.1 (Dominique Béréziat, Arnaud Bercegeay, Olivier Opichal;
+LGPL: COPYRIGHT), built as WINDOM.SLB over GEMLIB.SLB.
+
+Where it comes from: windom-2.0.1-1.zip (SourceForge), OpenTOS's pinned
+archive.  Kept: the sources src/files.mak's KERNEL lists, src's headers
+and embedded resources (*.rh, *.rsh), include/, the licence and README,
+the first tutorial (examples/tut-1-1.c) and the demo (demo/: its sources,
+demo.rsc, demo.bub, windom.cnf).
+
+OpenTOS's (its lib/windom, D86): opentos.h, forced into each file
+(stricmp, strnicmp); ldg.h, LDG's libraries answered "none" (WinDom's own
+loading of them is switched off).
+
+OpenTOS's patches (tools/build.py windom()), applied once each by running
+that function over the unpacked archive; the ones guarded by __OPENTOS__
+are built in (-D__OPENTOS__, OpenTOS's patches under its name):
+
+- globals.h: the extended resource header guarded (gemlib has it);
+- vqt_xname.c: its static vqt_xname renamed beside <vdi.h>'s;
+- toserror.h: each code only if <osbind.h> has none;
+- rsrc_load.c, rsrc_xload.c: resources read by the AES (its objects are
+  32 bytes, not the Atari's 24), the trees, strings and images from
+  rsrc_gaddr;
+- cicon.c: colour icons drawn by the AES;
+- form_wend.c: a form's window destroyed at once (a double free fixed);
+- font_sel.c: the font selector the AES's (fnts_do);
+- xobjc_draw.c: its own objects -- 3D buttons and boxes, check and radio
+  buttons, titled boxes, underlined text, tabs -- drawn by the AES in the
+  theme (ot_objc_styled).
+
+What OpenTOS gives it: Ssystem (its Getcookie asks it first, so Supexec,
+refused here, is never called), Keytbl (the kernel's).

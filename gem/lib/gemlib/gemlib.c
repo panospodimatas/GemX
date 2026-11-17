@@ -160,12 +160,6 @@ short wind_xset_grect(short handle, short field, const GRECT *s, GRECT *r)
 }
 
 /* MagiC's: the window's parts drawn again -- the AES draws them itself */
-short wind_draw(short handle, short start)
-{
-    (void)handle, (void)start;
-    return 1;
-}
-
 short evnt_multi_fast(const EVMULT_IN *in, short msg[], EVMULT_OUT *out)
 {
     unsigned long ms = (unsigned long)(uint16_t)in->emi_thigh << 16 | (uint16_t)in->emi_tlow;
@@ -261,12 +255,6 @@ short objc_xedit(OBJECT *tree, short obj, short key, short *idx, short kind, GRE
 {
     (void)r;
     return objc_edit(tree, obj, key, idx, kind);
-}
-
-short shel_help(short mode, const char *file, const char *key)
-{
-    (void)mode, (void)file, (void)key;
-    return 0;
 }
 
 /* MagiC's print dialog and NVDI's printers are AES.SLB's and VDI.SLB's (D117) */
