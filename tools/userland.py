@@ -352,6 +352,20 @@ def add_gemx_netsurf(st):
                         'gemx-netsurf')
 
 
+def add_gemx_tvision(st):
+    """Turbo Vision (tools/tvision.py): libtvision.so.0 in /System/lib, tvdemo, tvedit and tvhello in /System/bin
+    (programs for a terminal: the Console window, an SSH session), tvdemo's help file in /System/share/tvision"""
+    import tvision
+    out = tvision.OUT
+    if not os.path.exists(os.path.join(out, 'bin', 'tvdemo')):
+        tvision.main(['all'])
+    st.put_file(os.path.join(out, 'lib', 'libtvision.so.0'), 'System/lib/libtvision.so.0', 'gemx-tvision')
+    for n in tvision.DEMOS:
+        st.put_file(os.path.join(out, 'bin', n), 'System/bin/' + n, 'gemx-tvision')
+    st.put_file(os.path.join(out, 'share', 'tvision', 'demohelp.h32'), 'System/share/tvision/demohelp.h32',
+                'gemx-tvision')
+
+
 def add_gemx_wpe(st):
     """WPE WebKit on GEM (tools/wpegem.py, X10d): the "gemx" WPEPlatform module in
     /System/lib/wpe-platform-2.0/modules, NetsurfWPE in /System/bin (NetsurfWPE.gbx a link bundle)"""
@@ -462,6 +476,8 @@ def assemble(stage):
             add_gemx_netsurf(st)
         elif name == 'gemx-wpe':
             add_gemx_wpe(st)
+        elif name == 'gemx-tvision':
+            add_gemx_tvision(st)
         elif name not in ('gemx-init', 'llvm-runtime'):
             add_package(st, name)
     if any(n == 'gemx-init' for n, _ in names):

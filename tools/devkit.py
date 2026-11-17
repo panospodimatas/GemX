@@ -202,6 +202,13 @@ def add(stage, spec, gem_out):
                 link('lib/' + f, os.readlink(p).replace('\\', '/'))
             elif open(p, 'rb').read(4) != b'\x7fELF':
                 copy(p, 'lib/' + f)                 # a linker script (libc++.so: libc++.so.1 and libc++abi)
+    # Turbo Vision (tools/tvision.py): <tvision/tv.h>, -ltvision; a Borland program's own headers with
+    # -I/System/include/tvision/compat/borland
+    import tvision
+    if not os.path.exists(os.path.join(tvision.OUT, 'include', 'tvision', 'tv.h')):
+        die('no Turbo Vision (py -I tools\\tvision.py lib)')
+    tree(os.path.join(tvision.OUT, 'include', 'tvision'), 'include/tvision')
+    link('lib/libtvision.so', 'libtvision.so.0')
     # GEM's SDK
     gi = os.path.join(sb, 'GEM', 'include')
     for d in ('gem/lib/aes', 'gem/lib/vdi', 'gem/lib/theme', 'gem/lib/sys', 'gem/lib/gemlib', 'lib/tos/include',
