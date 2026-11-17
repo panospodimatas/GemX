@@ -14,7 +14,8 @@
 #   - drminfo: the HD 5000 through libdrm (i915);
 #   - egltri: GL ES on the GPU -- crocus, Mesa's Haswell driver -- drawn and read back, frames a second;
 #   - glwin: GL in a GEM window on the running Desktop (Mesa's gemx platform), its frames a second;
-#   - Screenshot -now: the Desktop with glwin's window, as a PNG copied back.
+#   - Screenshot -now: the Desktop with glwin's window, as a PNG copied back;
+#   - VA-API (i965): 1080p H.264 encoded by the GPU, then decoded by it, at their speeds.
 # The tests/gpu programs are built here (as gl0 builds them) and copied to ~/gpu.  Results in
 # claudelocal\gemx\out\mac0-check.
 import os, re, subprocess, sys, time
@@ -135,6 +136,27 @@ def main(argv):
     open(os.path.join(WORK, 'glwin.txt'), 'w', encoding='utf-8').write(out)
     check(fr, 'glwin: its 15000 frames drawn in the window (%s)' % (
         '%s ms a frame, %.0f a second' % (fr.group(3), 1000 / float(fr.group(3))) if fr else '-'), out)
+
+    # VA-API on the HD 5000 (intel-vaapi-driver's i965): H.264 made by the GPU's encoder, then decoded by its
+    # decoder into GPU surfaces; -v verbose names the driver libva loaded, and no software fallback
+    ff = '/System/bin/ffmpeg -hide_banner -nostdin -v verbose -y'
+    dev = '-vaapi_device /dev/dri/renderD128'
+    rc, out = ssh('cd /tmp; %s %s -f lavfi -i testsrc2=size=1920x1080:rate=30 -t 10 -vf format=nv12,hwupload '
+                  '-c:v h264_vaapi -b:v 8M va.mp4 > va.log 2>&1; grep "VAAPI driver:" va.log; tail -40 va.log'
+                  % (ff, dev), 180)
+    open(os.path.join(WORK, 'vaapi-encode.txt'), 'w', encoding='utf-8').write(out)
+    sp = re.findall(r'speed=\s*([\d.]+)x', out)
+    drv = re.search(r'VAAPI driver: (Intel i965 driver.*?)\.?\s*$', out, re.M)
+    check(drv and 'h264_vaapi' in out and re.search(r'frame=\s*300\b', out),
+          'VA-API: 10 s of 1080p H.264 encoded by the GPU (%s, %sx real time)' % (
+              drv.group(1) if drv else '-', sp[-1] if sp else '-'), out)
+    rc, out = ssh('cd /tmp; %s -hwaccel vaapi -hwaccel_device /dev/dri/renderD128 -hwaccel_output_format vaapi '
+                  '-i va.mp4 -f null - 2>&1 | tail -40' % ff, 180)
+    open(os.path.join(WORK, 'vaapi-decode.txt'), 'w', encoding='utf-8').write(out)
+    sp = re.findall(r'speed=\s*([\d.]+)x', out)
+    check(re.search(r'frame=\s*300\b', out) and 'Failed setup for format vaapi' not in out
+          and 'falling back' not in out.lower(),
+          'VA-API: decoded again by the GPU into its surfaces (%sx real time)' % (sp[-1] if sp else '-'), out)
     print('mac0: %d failed' % len(failed) if failed else 'mac0: PASSED')
     sys.exit(1 if failed else 0)
 

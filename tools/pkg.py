@@ -182,9 +182,12 @@ RECIPES = {
     'alsa-lib': {'style': 'autoconf', 'configure': [
         '--disable-alisp', '--disable-old-symbols', '--disable-python', '--with-versioned=no']},
     # libdrm's core and KMS for GEM's server (the GPU drivers' parts with Mesa, X7); no udev
-    'libdrm': {'style': 'meson', 'meson': ['-Dudev=false', '-Dvalgrind=disabled', '-Dtests=false', '-Dintel=disabled',
+    'libdrm': {'style': 'meson', 'meson': ['-Dudev=false', '-Dvalgrind=disabled', '-Dtests=false', '-Dintel=enabled',
                                            '-Dradeon=disabled', '-Damdgpu=disabled', '-Dnouveau=disabled',
-                                           '-Dvmwgfx=disabled', '-Dman-pages=disabled', '-Dcairo-tests=disabled']},
+                                           '-Dvmwgfx=disabled', '-Dman-pages=disabled', '-Dcairo-tests=disabled'],
+                'deps': ['libpciaccess']},
+    # the PCI ids libdrm_intel asks for (mac0's VA-API driver); no scanpci, no zlib'd pci.ids
+    'libpciaccess': {'style': 'meson', 'meson': ['-Dzlib=disabled']},
     # ---- X6: GTK 3 and what it needs (no X11, Wayland, GL, introspection or D-Bus) ----
     'libepoxy': {'style': 'meson', 'meson': ['-Ddocs=false', '-Dglx=no', '-Degl=yes', '-Dx11=false', '-Dtests=false']},   # (EGL: WPE's platform, X10c)
     # the loaders built in (no loaders.cache to make on the machine): PNG and GIF; JPEG and TIFF later
@@ -244,6 +247,10 @@ RECIPES = {
     'libva': {'style': 'meson', 'meson': ['-Dwith_x11=no', '-Dwith_glx=no', '-Dwith_wayland=no', '-Denable_docs=false'],
               'ldflags': ['-Wl,--undefined-version'], 'deps': ['libdrm']},
     'ffmpeg': {'style': 'custom', 'deps': ['libva', 'libdrm', 'zlib-ng']},
+    # Intel's VA-API driver for Gen4-Gen9 (i965_drv_video.so: the Mac mini's HD 5000 decodes and encodes H.264,
+    # MPEG-2, VC-1, JPEG); libva's driver folder /System/lib/dri; no X11 or Wayland
+    'intel-vaapi-driver': {'style': 'meson', 'meson': ['-Dwith_x11=no', '-Dwith_wayland=no', '-Denable_tests=false'],
+                           'deps': ['libva', 'libdrm']},
     # ---- X8: admin and hardening ----
     # the firewall (cports' options, but no JSON, mini-gmp in place of GMP, no man pages or Python)
     'libmnl': {'style': 'autoconf', 'configure': ['--disable-static']},
