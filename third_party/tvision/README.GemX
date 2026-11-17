@@ -1,0 +1,52 @@
+Turbo Vision on Gem-X
+=====================
+
+Turbo Vision is magiblot's port of Borland's text-mode application framework (https://github.com/magiblot/tvision,
+MIT: COPYRIGHT). On Gem-X it is libtvision.so.0, for programs in a terminal: the Console window
+(gem/console/console.c, TERM=xterm) or an SSH session. Programs use <tvision/tv.h> and link with -ltvision. The
+SDK has the headers in /System/include/tvision. It is built by tools/tvision.py and tested by tests/qemu/tvision0.py.
+
+Where it comes from
+-------------------
+
+This is OpenTOS's tvision/ (2026-10-31, OpenTOS commit a99bdc5), as OpenTOS vendored it:
+
+- Upstream: master b5fc1e50dcc2da062d72f43eb3662894d25aaf30. OpenTOS downloaded the archive on 2026-10-18,
+  SHA-256 13f46ebd7c0ba7e23784c32d0332cb0cdf28ffcd030a5394ecc74f4a5cf6111d.
+- Kept from upstream: COPYRIGHT, README.md, hello.cpp, include/, source/, and from examples/ tvdemo (with its
+  help file demohelp.h32) and tvedit. Their Borland .ide files are left out.
+- OpenTOS's own patches are guarded by __OPENTOS__, so they don't apply on Gem-X. They cover newlib's strupr
+  and itoa, no sigaction, DOS drives in getcurdir, and poll() for the event waiter. OpenTOS's platform layer,
+  opentos/, is not here: it is GEMDOS's.
+
+What Gem-X adds
+---------------
+
+gemx/gemx.cpp (GPL-2.0-or-later) is Gem-X's platform layer, OpenTOS's on Linux's calls. Upstream's Unix layer is
+ncurses', and ncurses needs a terminfo database, which Gem-X doesn't have (tools/pkg.py: tic is a build on the
+host). gemx.cpp works like this:
+
+- **The terminal:** raw (termios) while a program runs, and given back at its end. xterm's other screen (1049)
+  holds the program's screen, so the shell's comes back afterwards.
+- **The screen:** ANSI to handle 1 (upstream's AnsiScreenWriter), in 256 colours. COLORTERM=truecolor gives
+  24-bit colour, and TERM=linux, vt100, ansi or dumb gives 16 colours.
+- **The size:** TIOCGWINSZ's, looked at every quarter second.
+- **The keys:** xterm's escape sequences and UTF-8, parsed by upstream's TermIO. Plain SS3 keys (ESC O P..S for
+  F1-F4, ESC O A..D, H, F) are parsed by gemx.cpp: ncurses knows them from terminfo, TermIO only their modified
+  form. ESC followed by a key is Alt and that key; the Console sends Alt and a letter that way (xterm's
+  metaSendsEscape), and Alt and F1-F10 as xterm's modifier 3.
+- **The mouse:** xterm's (1000, 1002, 1006: SGR reports), which the Console window sends.
+
+Upstream's POSIX signal handler, source/platform/sighandl.cpp, is built: Ctrl+Z and a crash give the terminal back.
+
+These upstream platform files are not built: platform.cpp, conctl.cpp, ncurdisp.cpp, ncursinp.cpp, unixcon.cpp,
+linuxcon.cpp, gpminput.cpp, sigwinch.cpp, errredir.cpp, unixclip.cpp.
+
+One change to upstream, guarded by __GEMX__: examples/tvdemo/tvdemo1.cpp reads its help file from
+/System/share/tvision/demohelp.h32.
+
+What is installed (the gemx-tvision component, tools/userland.list):
+
+- /System/lib/libtvision.so.0;
+- tvdemo, tvedit and tvhello in /System/bin;
+- the help file in /System/share/tvision.

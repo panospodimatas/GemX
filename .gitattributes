@@ -9,3 +9,7 @@
 *.diff text eol=lf
 recipes/** text eol=lf
 patches/** text eol=lf
+# installed as they are into the system's /System/Settings (/etc) and /System/share: LF only, whatever the
+# checkout (a CRLF /etc/profile is a syntax error to bash)
+init/settings/** text eol=lf
+init/share/** text eol=lf
