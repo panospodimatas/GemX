@@ -31,12 +31,26 @@ int display_open(unsigned *w, unsigned *h)
     const char *dev = getenv("GEM_DISPLAY");
     if (dev && !strcmp(dev, "none"))
         return -1;
-    if (!dev || !*dev)
+    char name[32];
+    if (!dev || !*dev) {
+        /* the first card that modesets: the firmware's frame buffer (simpledrm) is card0 until a GPU's
+         * driver takes the screen over, and that driver's card then has the next number (the Mac mini's
+         * i915 is card1, mac0) */
         dev = "/dev/dri/card0";
+        for (int n = 0; n < 8; n++) {
+            snprintf(name, sizeof(name), "/dev/dri/card%d", n);
+            if (access(name, F_OK) == 0 && kms_open(name, w, h) == 0) {
+                dev = name;
+                goto opened;
+            }
+        }
+    }
     if (kms_open(dev, w, h) != 0) {
         printf("GEM: no display (%s): the screen is drawn, not shown\n", dev);
         return -1;
     }
+opened:
+    printf("GEM: display %s, %ux%u\n", dev, *w, *h);
     tty = open("/dev/tty", O_RDWR | O_CLOEXEC | O_NOCTTY);
     if (tty >= 0 && ioctl(tty, KDSETMODE, KD_GRAPHICS) < 0) {
         close(tty);                 /* not a virtual console (a pty, SSH): nothing to quiet */

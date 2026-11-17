@@ -96,7 +96,40 @@ static long sys_long(const char *disk, const char *dev, const char *file)
 	return read_line(path, buf, sizeof(buf)) == 0 ? atol(buf) : -1;
 }
 
-/* removable: the kernel says so, or it hangs off USB (a USB disk says "not removable"), or a CD */
+static int in_use(const char *dev);
+
+/* the disk Gem-X runs from: a partition of it named Gem-X-... and in use (Data on /var, a slot under
+ * dm-verity) -- a USB stick that is the system (mac0's) is not media */
+static int system_disk(const char *disk)
+{
+	char path[300], buf[1024];
+	struct dirent *e;
+	DIR *d;
+	int yes = 0;
+
+	snprintf(path, sizeof(path), "/sys/block/%s", disk);
+	if (!(d = opendir(path)))
+		return 0;
+	while (!yes && (e = readdir(d))) {
+		if (strncmp(e->d_name, disk, strlen(disk)))
+			continue;
+		snprintf(path, sizeof(path), "/sys/block/%s/%s/uevent", disk, e->d_name);
+		if (read_line(path, buf, sizeof(buf)) != 0)
+			continue;
+		FILE *f = fopen(path, "re");
+		if (!f)
+			continue;
+		while (fgets(buf, sizeof(buf), f))
+			if (!strncmp(buf, "PARTNAME=Gem-X-", 15) && in_use(e->d_name))
+				yes = 1;
+		fclose(f);
+	}
+	closedir(d);
+	return yes;
+}
+
+/* removable: the kernel says so, or it hangs off USB (a USB disk says "not removable"), or a CD; never the
+ * system's own disk */
 static int removable(const char *disk)
 {
 	char path[256], link[512];
@@ -105,6 +138,8 @@ static int removable(const char *disk)
 	if (!strncmp(disk, "sr", 2))
 		return 1;
 	if (strncmp(disk, "sd", 2) && strncmp(disk, "mmcblk", 6))
+		return 0;
+	if (system_disk(disk))
 		return 0;
 	if (sys_long(disk, NULL, "removable") == 1)
 		return 1;

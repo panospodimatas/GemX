@@ -21,6 +21,9 @@
 #   py -I tools\mkdisk.py dev0 [MACHINE]
 #       base0's disk with the Developer component in the slots (X9e, tools\devkit.py: clang, lld, make,
 #       the SDK) -- dev0's, out\dev0\disk.img.
+#   py -I tools\mkdisk.py mac0
+#       base0's disk for the Mac mini 2014's USB stick (mac0, X7's hardware half): its kernel, GEM on with the
+#       gate person's session, the console on the screen, Data and swap sized for the stick -- out\mac0\disk.img.
 #   py -I tools\mkdisk.py update OUT.UPD [MACHINE]
 #       X8c's update file: the same slot as base0's, Gem-X UPDATE_VERSION, and a kernel for each
 #       slot, signed (tools\mkupdate.py, the gates' system key) -- upd0's.
@@ -297,6 +300,13 @@ GATE_PASSWORD = 'gate-Admin-7'
 # the system's version on the disks made here (/System/GEM/share/SystemVersion, the updater's: X8c), and
 # the one upd0's update file says -- the same system, newer
 SYSTEM_VERSION = '0.8.0'
+
+# the console: the serial line on QEMU, the screen on a machine with none (the Mac mini)
+CONSOLES = {'macmini2014': 'tty0'}
+
+
+def console(machine):
+    return CONSOLES.get(machine, arch.A['console'])
 UPDATE_VERSION = '0.8.1'
 
 
@@ -348,8 +358,8 @@ def slot_kernel(machine, v, k, out):
     import verity
     name = 'Gem-X-' + 'AB'[k]
     cmdline = ('dm-mod.create="%s" dm-mod.waitfor=PARTLABEL=%s root=/dev/dm-0 rootfstype=ext4 ro rootwait panic=10 '
-               'console=ttyS0,115200 init=/System/libexec/init' % (verity.table('gemx-' + 'ab'[k], 'PARTLABEL=' + name, v),
-                                                                   name))
+               'console=%s init=/System/libexec/init' % (verity.table('gemx-' + 'ab'[k], 'PARTLABEL=' + name, v),
+                                                         name, console(machine)))
     # IPE's boot policy (X8d): modules and the kernel's file reads (firmware) only from this slot's
     # dm-verity root hash -- so not from Data, /tmp or a stick; programs are not limited (installed
     # applications are on Data), their sandbox is Landlock's
@@ -378,7 +388,7 @@ def update(path, machine='qemu'):
     return mkupdate.make(slot, ka, kb, path, UPDATE_VERSION)
 
 
-def base0(machine='qemu', name='base0', developer=False):
+def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_mb=128, swap_mb=64):
     """X2's test disk: the listed userland in slot A (and B), INIT as process 1, the modules,
     Data with SSH on and the gate's first person (base0's key).  dev0 (X9e): the same with the Developer
     component in the slots."""
@@ -394,22 +404,25 @@ def base0(machine='qemu', name='base0', developer=False):
               'tmp', 'root'):
         os.makedirs(os.path.join(dstage, *d.split('/')))
     open(os.path.join(dstage, 'Settings', 'network.inf'), 'w', newline='\n').write(
-        '; base0: the gate machine\nname = gemx-base0\naddress = dhcp\nssh = on\n')
+        '; %s: the gate machine\nname = gemx-%s\naddress = dhcp\nssh = on\n' % (name, name))
     open(os.path.join(dstage, 'db', 'gem', 'first-person'), 'w', newline='\n').write(
         'name = gate\nadmin = yes\nkey = %s\npassword = %s\n' % (gate_key(os.path.join(OUT, 'base0')), GATE_PASSWORD))
     # GEM: off (the gates start GEM.PRG over SSH; gem0f takes GEM.OFF away), and when on, the gate's
     # session started without the login form
-    open(os.path.join(dstage, 'db', 'gem', 'GEM.OFF'), 'w', newline='\n').write(
-        '; base0: GEM.PRG is the gates\' own (INIT starts no sessiond)\n')
+    if name == 'mac0':                      # INIT's boot log on the ESP (EFI\GEMX\BOOTLOG.TXT): no serial line
+        open(os.path.join(dstage, 'db', 'gem', 'BOOTLOG'), 'w', newline='\n').write('; mac0: the boot log on the ESP\n')
+    if not gem:                             # (mac0: GEM on, the session on the Mac's screen)
+        open(os.path.join(dstage, 'db', 'gem', 'GEM.OFF'), 'w', newline='\n').write(
+            '; base0: GEM.PRG is the gates\' own (INIT starts no sessiond)\n')
     open(os.path.join(dstage, 'db', 'gem', 'LOGIN.INF'), 'w', newline='\n').write(
         '; base0: the gate person\'s session at the start, no login form\nautologin = gate\n')
     dspec = os.path.join(work, 'data.spec')
     open(dspec, 'w', newline='\n').write('m /tmp 1777 0 0\nm /root 0700 0 0\nm /db/gem/first-person 0600 0 0\n')
-    data = mke2fs(os.path.join(work, 'data.ext4'), dstage, 128, 'Gem-X-Data',
-                  str(uuid.uuid5(uuid.NAMESPACE_URL, 'gemx:base0:data')), journal=True, spec=dspec)
+    data = mke2fs(os.path.join(work, 'data.ext4'), dstage, data_mb, 'Gem-X-Data',
+                  str(uuid.uuid5(uuid.NAMESPACE_URL, 'gemx:%s:data' % name)), journal=True, spec=dspec)
     swap = os.path.join(work, 'swap.img')
     with open(swap, 'wb') as f:
-        f.truncate(64 * MB)
+        f.truncate(swap_mb * MB)
     # each slot's kernel with its own verity table (the same image in both; X8c); A's the fallback path's
     ka = slot_kernel(machine, v, 0, os.path.join(work, 'A.EFI'))
     kb = slot_kernel(machine, v, 1, os.path.join(work, 'B.EFI'))
@@ -420,15 +433,16 @@ def base0(machine='qemu', name='base0', developer=False):
     part = os.path.getsize(slot) * 5 // 4 // MB + 8
     write_gpt(os.path.join(out, 'disk.img'),
               [(ESP_TYPE, 'EFI', esp, 64 * MB), (LINUX_FS_TYPE, 'Gem-X-A', slot, part * MB),
-               (LINUX_FS_TYPE, 'Gem-X-B', slot, part * MB), (SWAP_TYPE, 'Gem-X-Swap', swap, 64 * MB),
-               (LINUX_FS_TYPE, 'Gem-X-Data', data, 128 * MB)], (1 + 64 + 2 * part + 64 + 128 + 1) * MB)
+               (LINUX_FS_TYPE, 'Gem-X-B', slot, part * MB), (SWAP_TYPE, 'Gem-X-Swap', swap, swap_mb * MB),
+               (LINUX_FS_TYPE, 'Gem-X-Data', data, data_mb * MB)], (1 + 64 + 2 * part + swap_mb + data_mb + 1) * MB)
 
 
 def main(argv):
-    if not argv or argv[0] not in ('boot0', 'disk0', 'base0', 'dev0', 'update') or (argv[0] == 'update' and len(argv) < 2):
+    if not argv or argv[0] not in ('boot0', 'disk0', 'base0', 'dev0', 'mac0', 'update') or (argv[0] == 'update' and len(argv) < 2):
         die('usage: mkdisk.py boot0|disk0|base0 [MACHINE] | update OUT.UPD [MACHINE]')
     {'boot0': boot0, 'disk0': disk0, 'base0': base0, 'update': update,
-     'dev0': lambda *a: base0(*a, name='dev0', developer=True)}[argv[0]](*argv[1:])
+     'dev0': lambda *a: base0(*a, name='dev0', developer=True),
+     'mac0': lambda: base0('macmini2014', name='mac0', gem=True, data_mb=1024, swap_mb=512)}[argv[0]](*argv[1:])
 
 
 if __name__ == '__main__':

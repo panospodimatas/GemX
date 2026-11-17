@@ -66,6 +66,7 @@
 #include <sys/random.h>
 #include <sys/reboot.h>
 #include <sys/signalfd.h>
+#include <sys/klog.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/swap.h>
@@ -1332,6 +1333,92 @@ static int client(const char *cmd)
 	return refused;
 }
 
+/* ---- the boot log on the ESP (mac0): a machine with no serial line leaves its state where Windows reads it -- */
+
+#define BOOTLOG_ON	"/var/db/gem/BOOTLOG"
+
+/* a file's contents into out, under a heading */
+static void bootlog_file(FILE *out, const char *path)
+{
+	char buf[4096];
+	size_t n;
+	FILE *f = fopen(path, "re");
+
+	fprintf(out, "\n==== %s\n", path);
+	if (!f) {
+		fprintf(out, "(%s)\n", strerror(errno));
+		return;
+	}
+	while ((n = fread(buf, 1, sizeof(buf), f)) > 0)
+		fwrite(buf, 1, n, out);
+	fclose(f);
+}
+
+/* each file of a folder, by a pattern */
+static void bootlog_folder(FILE *out, const char *dir, const char *pattern, const char *leaf)
+{
+	DIR *d = opendir(dir);
+	struct dirent *e;
+	char path[512];
+
+	if (!d)
+		return;
+	while ((e = readdir(d)))
+		if (e->d_name[0] != '.' && !fnmatch(pattern, e->d_name, 0)) {
+			snprintf(path, sizeof(path), "%s/%s%s", dir, e->d_name, leaf);
+			bootlog_file(out, path);
+		}
+	closedir(d);
+}
+
+/* With Data's db/gem/BOOTLOG: a child mounts the ESP and writes EFI/GEMX/BOOTLOG.TXT every 5 seconds for
+ * 3 minutes -- the kernel's log, the modules, the network, DRM, the servers' logs -- each time synced, so a
+ * machine that hangs or is switched off still leaves its last state on the stick. */
+static void bootlog(void)
+{
+	char dev[64];
+
+	if (access(BOOTLOG_ON, F_OK) || find_partition("EFI", dev, sizeof(dev)))
+		return;
+	if (fork() != 0)
+		return;
+	sigset_t none;
+	sigemptyset(&none);
+	sigprocmask(SIG_SETMASK, &none, NULL);
+	mkdir("/run/esp", 0700);
+	if (mount(dev, "/run/esp", "vfat", MS_NOSUID | MS_NODEV | MS_NOEXEC, "utf8,umask=077")) {
+		say("boot log: %s not mounted: %s", dev, strerror(errno));
+		_exit(1);
+	}
+	mkdir("/run/esp/EFI/GEMX", 0700);
+	int size = klogctl(10, NULL, 0);	/* SYSLOG_ACTION_SIZE_BUFFER */
+	char *klog = malloc(size > 0 ? (size_t)size : 1 << 20);
+	for (int round = 0; round < 36; round++) {
+		FILE *out = fopen("/run/esp/EFI/GEMX/BOOTLOG.TXT", "we");
+		if (!out)
+			break;
+		fprintf(out, "Gem-X boot log, round %d (%d s after Data and swap)\n", round, round * 5);
+		int n = klog ? klogctl(3, klog, size > 0 ? size : 1 << 20) : -1;	/* SYSLOG_ACTION_READ_ALL */
+		fprintf(out, "\n==== the kernel's log\n");
+		if (n > 0)
+			fwrite(klog, 1, (size_t)n, out);
+		bootlog_file(out, "/proc/modules");
+		bootlog_file(out, "/proc/net/dev");
+		bootlog_folder(out, "/sys/class/net", "*", "/operstate");
+		bootlog_file(out, "/etc/resolv.conf");
+		bootlog_folder(out, "/sys/class/drm", "card*", "/status");
+		bootlog_folder(out, "/sys/class/drm", "card?", "/device/uevent");
+		bootlog_file(out, "/proc/asound/cards");
+		bootlog_folder(out, "/var/log", "*.log", "");
+		fflush(out);
+		fsync(fileno(out));
+		fclose(out);
+		sleep(5);
+	}
+	umount("/run/esp");
+	_exit(0);
+}
+
 int main(int argc, char **argv)
 {
 	const char *me = strrchr(argv[0], '/') ? strrchr(argv[0], '/') + 1 : argv[0];
@@ -1376,6 +1463,7 @@ int main(int argc, char **argv)
 
 	/* 4. swap */
 	swap();
+	bootlog();				/* (with Data's BOOTLOG: from here on, the state on the ESP) */
 
 	/* the sound cards' mixers up (the cards were found with the modules) */
 	sound_defaults();
