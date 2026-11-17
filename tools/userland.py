@@ -16,7 +16,7 @@
 # mke2fs (links, modes: programs and libraries 0755, files 0644, shadow 0600).
 #
 # check(stage, wanted) then fails on: a listed file missing; a link whose target isn't in the
-# slot; an ELF program whose loader isn't /System/lib/ld-musl-x86_64.so.1, that has an RPATH or
+# slot; an ELF program whose loader isn't /System/lib/ld-musl-ARCH.so.1, that has an RPATH or
 # RUNPATH, that isn't position-independent, or that needs a library the slot lacks (DT_NEEDED
 # by soname, in /System/lib or /System/GEM/lib, the loader's two folders); a set-uid or set-gid
 # mode (none on Gem-X, plan section 8).
@@ -25,12 +25,12 @@ import os, posixpath, shutil, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import hostw, sysroot  # noqa: E402
+import arch, hostw, sysroot  # noqa: E402
 
 GEMX = hostw.GEMX
-PKG = os.path.join(GEMX, 'out', 'pkg')
+PKG = os.path.join(arch.OUT, 'pkg')          # (GEMX_ARCH's, X13a)
 LIST = os.path.join(HERE, 'userland.list')
-LOADER = '/System/lib/ld-musl-x86_64.so.1'
+LOADER = '/System/lib/' + arch.LOADER
 MAP = [('usr/bin/', 'System/bin/'), ('usr/sbin/', 'System/bin/'), ('bin/', 'System/bin/'), ('sbin/', 'System/bin/'),
        ('usr/libexec/', 'System/libexec/'), ('usr/lib/', 'System/lib/'), ('lib/', 'System/lib/'),
        ('usr/share/', 'System/share/'), ('etc/', 'System/Settings/')]
@@ -50,7 +50,8 @@ def read_list():
     for line in open(LIST, encoding='utf-8'):
         w = line.split('#', 1)[0].split()
         if w:
-            out.append((w[0], [x if x.startswith('/') else '/System/bin/' + x for x in w[1:]]))
+            out.append((w[0], [(x if x.startswith('/') else '/System/bin/' + x).replace('-ARCH.', '-%s.' % arch.ARCH)
+                               for x in w[1:]]))      # (ld-musl-ARCH.so.1: GEMX_ARCH's loader)
     return out
 
 
@@ -143,7 +144,7 @@ def add_package(st, name):
 def add_musl(st):
     lib = os.path.join(sysroot.SYSROOT, 'usr', 'lib', 'libc.so')
     st.put_file(lib, 'System/lib/libc.so', 'musl')
-    st.put_link('System/lib/ld-musl-x86_64.so.1', 'libc.so', 'musl')
+    st.put_link('System/lib/' + arch.LOADER, 'libc.so', 'musl')
 
 
 def add_llvm_runtime(st, needed):
@@ -161,7 +162,7 @@ def gemx_programs():
     """INIT, the account tool, sessiond and admind, built for Gem-X from init/ (plan section 9's flags)."""
     import pkg
     env = pkg.tool_env()
-    out = os.path.join(GEMX, 'obj', 'gemx-init')
+    out = os.path.join(arch.OBJ, 'gemx-init')
     os.makedirs(out, exist_ok=True)
     cc = env['CC'].split()
     exe = shutil.which(cc[0], path=env['PATH'])
@@ -305,13 +306,13 @@ def add_link_bundles(st):
             continue
         b = 'System/GEM/Applications/%s.gbx/' % nat
         st.put_link(b + nat + '.prg', '/' + prog, pkg)
-        inf = os.path.join(GEMX, 'obj', 'bundles', nat + '.inf')
+        inf = os.path.join(arch.OBJ, 'bundles', nat + '.inf')
         os.makedirs(os.path.dirname(inf), exist_ok=True)
         open(inf, 'w', encoding='utf-8', newline='\n').write(
             '# %s\nid = %s\nname = %s\nicon = %s.ico\n%s%s' % (note, ident, nat, pkg, 'kind = %s\n' % kind if kind else '',
                                                              'types = %s\n' % LINK_TYPES[nat] if nat in LINK_TYPES else ''))
         st.put_file(inf, b + nat + '.inf', pkg)
-        ico = os.path.join(GEMX, 'obj', 'bundles', pkg + '.ico')
+        ico = os.path.join(arch.OBJ, 'bundles', pkg + '.ico')
         mkicons.make(os.path.join(REPO, 'recipes', pkg, 'icon.txt'), ico)
         st.put_file(ico, b + 'RESOURCE/%s.ico' % pkg, pkg)
 
@@ -537,7 +538,7 @@ def check(st, wanted):
 def main(argv):
     if argv != ['check']:
         die('usage: userland.py check')
-    stage = os.path.join(GEMX, 'out', 'disk', 'userland')
+    stage = os.path.join(arch.OUT, 'disk', 'userland')
     if os.path.isdir(stage):
         hostw.rmtree(stage)
     os.makedirs(stage)

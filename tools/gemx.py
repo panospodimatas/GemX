@@ -15,10 +15,10 @@ import os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import hostw, pkg  # noqa: E402
+import arch, hostw, pkg  # noqa: E402
 
-OUT = os.path.join(hostw.GEMX, 'out', 'gemx')
-OBJ = os.path.join(hostw.GEMX, 'obj', 'gemx')
+OUT = os.path.join(arch.OUT, 'gemx')         # (GEMX_ARCH's, X13a)
+OBJ = os.path.join(arch.OBJ, 'gemx')
 WARN = ['-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter']
 
 

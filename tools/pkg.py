@@ -25,17 +25,17 @@ import hashlib, json, os, shutil, struct, subprocess, sys, tarfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import fetch, hostw, sysroot  # noqa: E402
+import arch, fetch, hostw, sysroot  # noqa: E402
 
 GEMX = hostw.GEMX
 SRC = os.path.join(GEMX, 'src', 'pkg')
-OBJ = os.path.join(GEMX, 'obj', 'pkg')
-DEST = os.path.join(GEMX, 'out', 'pkg')
-ROOT = os.path.join(GEMX, 'out', 'root')
-SPEC = os.path.join(GEMX, 'out', 'root.spec')
+OBJ = os.path.join(arch.OBJ, 'pkg')         # (GEMX_ARCH's folders, X13a)
+DEST = os.path.join(arch.OUT, 'pkg')
+ROOT = os.path.join(arch.OUT, 'root')
+SPEC = os.path.join(arch.OUT, 'root.spec')
 S = sysroot.SYSROOT
 TARGET = sysroot.TARGET
-LOADER = '/System/lib/ld-musl-x86_64.so.1'
+LOADER = '/System/lib/' + arch.LOADER
 
 # every Gem-X program (plan section 9); _FORTIFY_SOURCE through fortify-headers once installed
 HARDEN = ('-O2 -fstack-protector-strong -fstack-clash-protection -ftrivial-auto-var-init=zero -fPIC')
@@ -660,7 +660,7 @@ def build_ffmpeg(src, obj, dest, env, runner):
     programs"""
     fw = lambda p: p.replace('\\', '/')
     rel = os.path.relpath(src, obj).replace('\\', '/')
-    args = ['--prefix=/usr', '--enable-cross-compile', '--target-os=linux', '--arch=x86_64',
+    args = ['--prefix=/usr', '--enable-cross-compile', '--target-os=linux', '--arch=' + arch.ARCH,
             '--cc=%s' % env['CC'], '--cxx=%s' % env['CXX'], '--ar=llvm-ar', '--nm=llvm-nm', '--ranlib=llvm-ranlib',
             '--strip=llvm-strip', '--pkg-config=%s' % fw(env['PKG_CONFIG']),
             '--host-cc=%s' % fw(hostw.CC), '--extra-cflags=%s' % env['CFLAGS'], '--extra-ldflags=%s' % env['LDFLAGS'],
@@ -839,7 +839,7 @@ def build_wpe(src, obj, dest, env, runner):
     ld = '-fuse-ld=lld --unwindlib=libunwind -stdlib=libc++ -Wl,-z,relro,-z,now -Wl,--dynamic-linker=' + LOADER
     flags = '-O2 -fstack-protector-strong -fstack-clash-protection'
     args = [sysroot.CMAKE, '-G', 'Ninja', '-S', fw(src), '-B', fw(build), '-DCMAKE_MAKE_PROGRAM=' + fw(sysroot.NINJA),
-            '-DCMAKE_SYSTEM_NAME=Linux', '-DCMAKE_SYSTEM_PROCESSOR=x86_64', '-DCMAKE_BUILD_TYPE=Release',
+            '-DCMAKE_SYSTEM_NAME=Linux', '-DCMAKE_SYSTEM_PROCESSOR=' + arch.A['cmake'], '-DCMAKE_BUILD_TYPE=Release',
             '-DCMAKE_C_COMPILER=' + w('clang'), '-DCMAKE_CXX_COMPILER=' + w('clang'), '-DCMAKE_ASM_COMPILER=' + w('clang'),
             '-DCMAKE_C_COMPILER_TARGET=' + TARGET, '-DCMAKE_CXX_COMPILER_TARGET=' + TARGET,
             '-DCMAKE_ASM_COMPILER_TARGET=' + TARGET, '-DCMAKE_SYSROOT=' + fw(S), '-DCMAKE_TRY_COMPILE_TARGET_TYPE=EXECUTABLE',
@@ -1137,7 +1137,7 @@ MESON = [os.path.join('D:\\claudelocal', 'tools-venv', 'mesa', 'Scripts', 'pytho
 
 
 def meson_cross(env, path, props=None):
-    """A meson cross file for x86_64-linux-musl from the same compilers and flags; props: a recipe's
+    """A meson cross file for GEMX_ARCH's linux-musl from the same compilers and flags; props: a recipe's
     answers to run-time checks (GLib's), as [properties]."""
     q = lambda words: '[' + ', '.join("'%s'" % w for w in words) + ']'
     cc, cxx = env['CC'].split(), env['CXX'].split()
@@ -1145,11 +1145,11 @@ def meson_cross(env, path, props=None):
             'pkg-config = \'%s\'\n%s\n[properties]\nneeds_exe_wrapper = true\n'
             'pkg_config_libdir = %s\nsys_root = \'%s\'\n%s\n'
             '[built-in options]\nc_args = %s\ncpp_args = %s\nc_link_args = %s\ncpp_link_args = %s\n\n'
-            '[host_machine]\nsystem = \'linux\'\ncpu_family = \'x86_64\'\ncpu = \'x86_64\'\nendian = \'little\'\n'
+            '[host_machine]\nsystem = \'linux\'\ncpu_family = \'%s\'\ncpu = \'%s\'\nendian = \'little\'\n'
             % (q(cc), q(cxx), env['PKG_CONFIG'], glib_binaries(), q(env['PKG_CONFIG_LIBDIR'].split(';')),
                env['PKG_CONFIG_SYSROOT_DIR'], ''.join('%s = %s\n' % kv for kv in (props or {}).items()),
                q(env['CFLAGS'].split()), q(env['CXXFLAGS'].split()),
-               q(env['LDFLAGS'].split()), q(env['LDFLAGS'].split())))
+               q(env['LDFLAGS'].split()), q(env['LDFLAGS'].split()), arch.A['meson'], arch.A['meson']))
     open(path, 'w', newline='\n').write(text)
     return path
 
@@ -1163,7 +1163,7 @@ def build_openssl(src, obj, dest, env, runner):
     # flags as VAR=value: loose words like '-isystem DIR' read as a second target
     # recipes/openssl/gemx.conf: linux-x86_64 with response files (libcrypto.so's link is > 32 KB)
     conf = os.path.join(REPO, 'recipes', 'openssl', 'gemx.conf').replace('\\', '/')
-    cfg = [perl, src.replace('\\', '/') + '/Configure', '--config=' + conf, 'gemx-x86_64', '--prefix=/usr',
+    cfg = [perl, src.replace('\\', '/') + '/Configure', '--config=' + conf, 'gemx-' + arch.ARCH, '--prefix=/usr',
            '--openssldir=/etc/ssl',
            '--libdir=lib', 'shared', 'no-tests', 'no-docs', 'enable-ec_nistp_64_gcc_128', 'no-zstd', 'no-brotli',
            'CC=' + env['CC'], 'AR=llvm-ar', 'RANLIB=llvm-ranlib', 'CFLAGS=' + env['CFLAGS'],

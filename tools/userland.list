@@ -12,7 +12,7 @@
 #   gemx-nappgui  NAppGUI over GTK (tools/nappgui.py): libnappgui.so.1, the NAppGUI applications (apps/)
 # Each phase adds its own below (nftables X8; libnl, wpa_supplicant X9).
 
-musl            /System/lib/libc.so /System/lib/ld-musl-x86_64.so.1
+musl            /System/lib/libc.so /System/lib/ld-musl-ARCH.so.1
 llvm-runtime
 gemx-tos        /System/GEM/lib/libtos.so.0 /System/GEM/bin/NetCon
 gemx-init       /System/libexec/init /System/libexec/account poweroff reboot /System/Settings/passwd /System/share/ssh/sshd_config
