@@ -390,8 +390,40 @@ public:
         return r;
     }
 
+    // xterm's SS3 keys, ESC O and a letter: F1-F4, and the arrows, Home and End in its application mode.
+    // ncurses knows them from terminfo; upstream's TermIO only their modified form (ESC O 5 P)
+    static bool plainSS3(GetChBuf &buf, TEvent &ev) noexcept
+    {
+        if (buf.get() != 0x1B || buf.get() != 'O')
+            return false;
+        ushort code;
+        switch (buf.get())
+        {
+            case 'P': code = kbF1; break;
+            case 'Q': code = kbF2; break;
+            case 'R': code = kbF3; break;
+            case 'S': code = kbF4; break;
+            case 'A': code = kbUp; break;
+            case 'B': code = kbDown; break;
+            case 'C': code = kbRight; break;
+            case 'D': code = kbLeft; break;
+            case 'H': code = kbHome; break;
+            case 'F': code = kbEnd; break;
+            default: return false;
+        }
+        ev.what = evKeyDown;
+        ev.keyDown = {{code}};
+        return true;
+    }
+
     bool getEvent1(TEvent &ev) noexcept
     {
+        {
+            GetChBuf ss3(in);
+            if (plainSS3(ss3, ev))
+                return true;
+            ss3.reject();
+        }
         GetChBuf buf(in);
         switch (TermIO::parseEvent(buf, ev, state))
         {

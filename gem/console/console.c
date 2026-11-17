@@ -952,10 +952,42 @@ static void mouse_feed(short mx, short my, short mb, short ks)
     fed_x = col, fed_y = row, fed_b = b;
 }
 
+/* Gem-X: Alt and a key as xterm sends it (its metaSendsEscape): ESC and the key's character, the layout's
+ * unshifted one (Keytbl's) -- the AES gives Alt and a letter no character, Alt and a digit of the top row the
+ * scan code plus 76h (TOS's); Alt and F1-F10 as xterm's modifier 3.  1 sent */
+static int alt_key(uint8_t scan)
+{
+    static const struct { uint8_t scan; const char *seq; } fn[] = {
+        { 0x3B, "\033[1;3P" }, { 0x3C, "\033[1;3Q" }, { 0x3D, "\033[1;3R" }, { 0x3E, "\033[1;3S" },
+        { 0x3F, "\033[15;3~" }, { 0x40, "\033[17;3~" }, { 0x41, "\033[18;3~" }, { 0x42, "\033[19;3~" },
+        { 0x43, "\033[20;3~" }, { 0x44, "\033[21;3~" },
+    };
+    for (size_t i = 0; i < sizeof(fn) / sizeof(fn[0]); i++)
+        if (fn[i].scan == scan) {
+            con_send(fn[i].seq, (long)strlen(fn[i].seq));
+            return 1;
+        }
+    if (scan >= 0x78 && scan <= 0x83)
+        scan -= 0x76;                       /* the top row's 1..= */
+    /* the US layout's, where Keytbl has none */
+    static const char us[0x36] = "\0\0331234567890-=\b\tqwertyuiop[]\r\0asdfghjkl;'`\0\\zxcvbnm,./";
+    const unsigned char *const *t = Keytbl((void *)-1, (void *)-1, (void *)-1);
+    unsigned char c = scan < 128 && (long)t > 0 && t[0] ? t[0][scan] : 0;      /* an error is negative */
+    if (!c && scan < sizeof(us))
+        c = (unsigned char)us[scan];
+    if (c < 0x20 || c >= 0x7F)
+        return 0;
+    char o[2] = { '\033', (char)c };
+    con_send(o, 2);
+    return 1;
+}
+
 /* GemBSD: a key as xterm sends it -- its character in UTF-8, else the key's escape sequence */
-static void key(short k)
+static void key(short k, short ks)
 {
     uint8_t ascii = (uint8_t)(k & 0xFF), scan = (uint8_t)((k >> 8) & 0xFF);
+    if ((ks & 0x0008) && !ascii && alt_key(scan))      /* K_ALT */
+        return;
     long u = ot_key_char(k);                /* N7j: the server's character (a layout's, a dead key's, Compose's) */
     if (u >= 0x80) {
         char o[4];
@@ -1313,7 +1345,7 @@ int main(int argc, char **argv)
         }
         if (ev & MU_KEYBD) {
             if (running)
-                key(kk);
+                key(kk, ks);
             else
                 done = 1;                   /* /W: the key after the end */
         }
