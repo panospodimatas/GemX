@@ -279,6 +279,10 @@ static void kernel_fs(void)
 static void gem68_format(void)
 {
 	static const char rule[] = ":GEM68:M::\\x60\\x1a::/System/GEM/libexec/GEM68.PRG:F";
+	if (access("/System/GEM/libexec/GEM68.PRG", X_OK) != 0) {	/* a system without GEM (X13b's core slot) */
+		say("Atari programs: no GEM68 in this system");
+		return;
+	}
 	int ok = mounted("binfmt_misc", "/proc/sys/fs/binfmt_misc", "binfmt_misc", MS_NOSUID | MS_NODEV | MS_NOEXEC, NULL);
 	if (ok && access("/proc/sys/fs/binfmt_misc/GEM68", F_OK) != 0) {
 		int fd = open("/proc/sys/fs/binfmt_misc/register", O_WRONLY | O_CLOEXEC);

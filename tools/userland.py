@@ -20,7 +20,7 @@
 # RUNPATH, that isn't position-independent, or that needs a library the slot lacks (DT_NEEDED
 # by soname, in /System/lib or /System/GEM/lib, the loader's two folders); a set-uid or set-gid
 # mode (none on Gem-X, plan section 8).
-import os, posixpath, shutil, struct, sys
+import os, posixpath, re, shutil, struct, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -44,10 +44,23 @@ def die(msg):
     sys.exit('userland: ' + msg)
 
 
+def phases():
+    """The list's phases a slot takes: GEMX_PHASES (X3,X8: the core before the first "# Xn:" header is X3),
+    or all of them.  A new architecture (X13: arm64) grows phase by phase."""
+    v = os.environ.get('GEMX_PHASES', '').replace(' ', '')
+    return set(v.upper().split(',')) if v else None
+
+
 def read_list():
-    """[(package, [wanted paths])] in the list's order."""
+    """[(package, [wanted paths])] in the list's order, of the phases taken (phases())."""
     out = []
+    take, phase = phases(), 'X3'
     for line in open(LIST, encoding='utf-8'):
+        m = re.match(r'#\s*(X\d+):', line)
+        if m:
+            phase = m.group(1)
+        if take is not None and phase not in take and not line.startswith(('musl', 'llvm-runtime', 'gemx-init')):
+            continue
         w = line.split('#', 1)[0].split()
         if w:
             out.append((w[0], [(x if x.startswith('/') else '/System/bin/' + x).replace('-ARCH.', '-%s.' % arch.ARCH)

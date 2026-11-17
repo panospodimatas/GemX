@@ -17,8 +17,9 @@ import os, shutil, subprocess, sys, time, uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GEMX = os.path.join('D:\\claudelocal', 'gemx')
-BASE0 = os.path.join(GEMX, 'out', 'base0')
-WORK = os.path.join(GEMX, 'out', 'gxrun')
+_OUT = 'out' if os.environ.get('GEMX_ARCH', 'x86_64') == 'x86_64' else 'out-' + os.environ['GEMX_ARCH']   # (X13b)
+BASE0 = os.path.join(GEMX, _OUT, 'base0')
+WORK = os.path.join(GEMX, _OUT, 'gxrun')
 QEMU_DIR = r'C:\Program Files\qemu'
 SSH = shutil.which('ssh') or r'C:\Program Files\Git\usr\bin\ssh.exe'
 

@@ -15,9 +15,11 @@
 import json, os, re, shutil, socket, struct, subprocess, sys, time, zlib
 
 QEMU_DIR = r'C:\Program Files\qemu'
-QEMU = os.path.join(QEMU_DIR, 'qemu-system-x86_64.exe')
-OUT = os.path.join('D:\\claudelocal', 'gemx', 'out', 'base0')
-PORT = 2231
+ARCH = os.environ.get('GEMX_ARCH', 'x86_64')     # (X13b: aarch64 on QEMU's virt machine, under TCG)
+QEMU = os.path.join(QEMU_DIR, 'qemu-system-%s.exe' % ARCH)
+SLOW = 1 if ARCH == 'x86_64' else 6               # (TCG emulating arm64: the waits that much longer)
+OUT = os.path.join('D:\\claudelocal', 'gemx', 'out' if ARCH == 'x86_64' else 'out-' + ARCH, 'base0')
+PORT = 2231 if ARCH == "x86_64" else 2241     # (arm64 beside an x86 gate: its own port)
 SSH = shutil.which('ssh') or r'C:\Program Files\Git\usr\bin\ssh.exe'
 
 checks = []
@@ -38,9 +40,12 @@ class Machine:
         if os.path.exists(self.log):
             os.remove(self.log)
         f = lambda p: p.replace(os.sep, '/')
-        args = [QEMU, '-name', 'gemx-base0', '-M', 'q35', '-accel', 'whpx,kernel-irqchip=off', '-accel', 'tcg',
-                '-cpu', 'host', '-smp', '4', '-m', '1G',
-                '-drive', 'if=pflash,format=raw,readonly=on,file=%s' % f(os.path.join(QEMU_DIR, 'share', 'edk2-x86_64-code.fd')),
+        if ARCH == 'x86_64':
+            machine = ['-M', 'q35', '-accel', 'whpx,kernel-irqchip=off', '-accel', 'tcg', '-cpu', 'host']
+        else:
+            machine = ['-M', 'virt', '-accel', 'tcg,thread=multi', '-cpu', 'max,pauth-impdef=on']
+        args = [QEMU, '-name', 'gemx-base0'] + machine + ['-smp', '4', '-m', '1G',
+                '-drive', 'if=pflash,format=raw,readonly=on,file=%s' % f(os.path.join(QEMU_DIR, 'share', 'edk2-%s-code.fd' % ARCH)),
                 '-drive', 'if=pflash,format=raw,file=%s' % f(os.path.join(OUT, 'efivars.fd')),
                 '-drive', 'file=%s,format=raw,if=virtio' % f(disk),
                 '-netdev', 'user,id=n0,hostfwd=tcp:127.0.0.1:%d-:22' % PORT + ''.join(',hostfwd=tcp:127.0.0.1:%d-:%d' % f for f in fwd), '-device', 'virtio-net-pci,netdev=n0',
@@ -55,7 +60,7 @@ class Machine:
             args += ['-vga', 'none', '-device', 'virtio-gpu-pci,xres=1024,yres=768', '-device', 'virtio-keyboard-pci',
                      '-device', 'virtio-mouse-pci', '-device', 'virtio-tablet-pci', '-qmp', 'tcp:127.0.0.1:%d,server=on,wait=off' % self.qmp_port]
         else:
-            args += ['-vga', vga]          # upd0: 'none', a machine with no display
+            args += ['-vga', vga] if ARCH == 'x86_64' else []     # upd0: 'none', a machine with no display (virt: none)
         if wav:                                 # X5j: HD Audio, its output written to a WAV file
             args += ['-audiodev', 'wav,id=snd0,path=%s' % f(wav), '-device', 'intel-hda',
                      '-device', 'hda-output,audiodev=snd0']
@@ -173,7 +178,7 @@ def png_from_ppm(src, dst):
     return dst
 
 
-def ssh(cmd, user='gate', extra=(), timeout=60):
+def ssh(cmd, user='gate', extra=(), timeout=60 * SLOW):
     """(exit code, output) of CMD run over SSH with the gate's key; the host key checked against
     out\\base0\\known_hosts (made at the first connection)."""
     args = [SSH, '-p', str(PORT), '-i', os.path.join(OUT, 'gate_key'), '-o', 'IdentitiesOnly=yes',
@@ -187,7 +192,7 @@ def ssh(cmd, user='gate', extra=(), timeout=60):
     return r.returncode, (r.stdout + r.stderr).replace('\r', '').strip()
 
 
-def ssh_ready(secs=60):
+def ssh_ready(secs=60 * SLOW):
     end = time.time() + secs
     while time.time() < end:
         if ssh('true', timeout=15)[0] == 0:
@@ -215,7 +220,7 @@ def console_checks(t):
 def boot1(disk):
     m = Machine(disk, 1)
     try:
-        ok = m.wait_for(r'^Gem-X INIT: ready', 120)
+        ok = m.wait_for(r'^Gem-X INIT: ready', 120 * SLOW)
         check('boot 1: INIT ready', ok, '%.1f s' % (time.time() - m.t0))
         t = m.text()
         console_checks(t)
@@ -267,7 +272,7 @@ def boot1(disk):
         check('account list: gate, admin', re.search(r'^gate 1000 admin /home/gate gate$', o, re.M) is not None)
         r, o = ssh('poweroff')
         check('poweroff through INIT\'s socket', 'ok' in o, o)
-        ended = m.ended(60)
+        ended = m.ended(60 * SLOW)
         t = m.text()
         check('QEMU ended; Data unmounted', ended and re.search(r'^Gem-X INIT: power off$', t, re.M) is not None and
               re.search(r'^Gem-X INIT: Data unmounted$', t, re.M) is not None)
@@ -300,7 +305,7 @@ def gxrun_probe():
 def boot2(disk):
     m = Machine(disk, 2)
     try:
-        ok = m.wait_for(r'^Gem-X INIT: ready', 120)
+        ok = m.wait_for(r'^Gem-X INIT: ready', 120 * SLOW)
         t = m.text()
         check('boot 2: INIT ready, no step failed', ok and re.search(r'^Gem-X INIT: ready$', t, re.M) is not None,
               '%.1f s' % (time.time() - m.t0))
@@ -312,7 +317,7 @@ def boot2(disk):
         r, o = gxrun_probe()
         check('gxrun.py runs a program there', r == 3 and o == 'gxprobe on Linux gemx-base0: [a] [b c]', '%d: %s' % (r, o))
         r, o = ssh('reboot')
-        ended = m.ended(60)
+        ended = m.ended(60 * SLOW)
         check('reboot through INIT\'s socket', 'ok' in o and ended and
               re.search(r'^Gem-X INIT: restart$', m.text(), re.M) is not None, o)
         t = m.text()
@@ -327,7 +332,8 @@ def main(argv):
         sys.exit('base0: no %s (py -I tools\\mkdisk.py base0)' % src)
     disk = os.path.join(OUT, 'run.img')
     shutil.copyfile(src, disk)
-    shutil.copy(os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd'), os.path.join(OUT, 'efivars.fd'))
+    shutil.copy(os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if ARCH == 'x86_64' else 'edk2-arm-vars.fd'),
+                os.path.join(OUT, 'efivars.fd'))
     kh = os.path.join(OUT, 'known_hosts')
     if os.path.exists(kh):
         os.remove(kh)

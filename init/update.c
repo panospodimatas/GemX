@@ -994,12 +994,20 @@ static int gem_up(void)
 	return ok;
 }
 
-/* the running slot's kernel the fallback path's too (EFI/BOOT/BOOTX64.EFI) */
+/* the running slot's kernel the fallback path's too (UEFI's removable-media name for this machine) */
+#if defined(__x86_64__)
+#define FALLBACK_EFI	"EFI/BOOT/BOOTX64.EFI"
+#elif defined(__aarch64__)
+#define FALLBACK_EFI	"EFI/BOOT/BOOTAA64.EFI"
+#else
+#error "update: UEFI's fallback name for this architecture"
+#endif
+
 static void fallback_kernel(void)
 {
 	if (esp_mount(1) == 0) {
-		if (esp_copy(SLOT_KERNEL[running], "EFI/BOOT/BOOTX64.EFI") != 0)
-			say("EFI/BOOT/BOOTX64.EFI not replaced");
+		if (esp_copy(SLOT_KERNEL[running], FALLBACK_EFI) != 0)
+			say("%s not replaced", FALLBACK_EFI);
 		esp_mount(0);
 	}
 }

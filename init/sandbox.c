@@ -191,13 +191,24 @@ static void landlock(const char *bundle, const char *name, int rights)
 }
 
 /* seccomp: the calls no application needs answered EPERM; another architecture's calls end it */
+#if defined(__x86_64__)
+#define SANDBOX_ARCH	AUDIT_ARCH_X86_64
+#elif defined(__aarch64__)
+#define SANDBOX_ARCH	AUDIT_ARCH_AARCH64
+#else
+#error "sandbox: the seccomp filter's architecture"
+#endif
+
 static void seccomp(void)
 {
 	static const int deny[] = {
 		SYS_ptrace, SYS_process_vm_readv, SYS_process_vm_writev, SYS_kexec_load, SYS_kexec_file_load,
 		SYS_init_module, SYS_finit_module, SYS_delete_module, SYS_mount, SYS_umount2, SYS_pivot_root,
 		SYS_swapon, SYS_swapoff, SYS_reboot, SYS_bpf, SYS_perf_event_open, SYS_keyctl, SYS_add_key,
-		SYS_request_key, SYS_userfaultfd, SYS_iopl, SYS_ioperm, SYS_open_by_handle_at, SYS_name_to_handle_at,
+		SYS_request_key, SYS_userfaultfd, SYS_open_by_handle_at, SYS_name_to_handle_at,
+#ifdef SYS_iopl
+		SYS_iopl, SYS_ioperm,			/* (x86's port I/O; arm64 has none) */
+#endif
 		SYS_unshare, SYS_setns, SYS_open_tree, SYS_move_mount, SYS_fsopen, SYS_fsconfig, SYS_fsmount,
 		SYS_fspick, SYS_mount_setattr, SYS_acct, SYS_settimeofday, SYS_clock_settime, SYS_adjtimex,
 		SYS_sethostname, SYS_setdomainname, SYS_quotactl, SYS_lookup_dcookie, SYS_vhangup,
@@ -207,7 +218,7 @@ static void seccomp(void)
 	int k = 0;
 
 	f[k++] = (struct sock_filter)BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(struct seccomp_data, arch));
-	f[k++] = (struct sock_filter)BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, AUDIT_ARCH_X86_64, 1, 0);
+	f[k++] = (struct sock_filter)BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, SANDBOX_ARCH, 1, 0);
 	f[k++] = (struct sock_filter)BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_KILL_PROCESS);
 	f[k++] = (struct sock_filter)BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(struct seccomp_data, nr));
 	for (int i = 0; i < N; i++) {

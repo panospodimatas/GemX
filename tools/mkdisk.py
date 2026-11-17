@@ -370,11 +370,11 @@ def slot_kernel(machine, v, k, out):
               'DEFAULT op=FIRMWARE action=DENY\n'
               'op=FIRMWARE dmverity_roothash=sha256:%s action=ALLOW\n' % (v['root'], v['root']))
     kernel.build(machine, cmdline, ipe_policy=policy)
-    shutil.copyfile(os.path.join(OUT, 'kernel', machine, 'bzImage'), out)
+    shutil.copyfile(os.path.join(OUT, 'kernel', machine, arch.A['image_name']), out)
     return out
 
 
-def update(path, machine='qemu'):
+def update(path, machine=arch.MACHINE):
     """X8c's update file at path: base0's slot as Gem-X UPDATE_VERSION, its two kernels, signed."""
     import mkupdate
     work = os.path.join(OUT, 'disk', 'update')
@@ -427,7 +427,7 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
     ka = slot_kernel(machine, v, 0, os.path.join(work, 'A.EFI'))
     kb = slot_kernel(machine, v, 1, os.path.join(work, 'B.EFI'))
     esp = os.path.join(work, 'esp.img')
-    fat.make(esp, 64, 'EFI', {'EFI/BOOT/BOOTX64.EFI': ka, 'EFI/GEMX/A.EFI': ka, 'EFI/GEMX/B.EFI': kb})
+    fat.make(esp, 64, 'EFI', {'EFI/BOOT/' + arch.A['efi_boot']: ka, 'EFI/GEMX/A.EFI': ka, 'EFI/GEMX/B.EFI': kb})
     os.makedirs(out, exist_ok=True)
     # the slots' room: the image and a quarter more (an update may grow), whole MB
     part = os.path.getsize(slot) * 5 // 4 // MB + 8

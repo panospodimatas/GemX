@@ -28,7 +28,7 @@ sys.path.insert(0, HERE)
 import arch, fetch, hostw, sysroot  # noqa: E402
 
 GEMX = hostw.GEMX
-SRC = os.path.join(GEMX, 'src', 'pkg')
+SRC = os.path.join(GEMX, 'src', 'pkg' + arch.SUFFIX)   # (each arch its own: bzip2, dhcpcd, S-Lang build in the source)
 OBJ = os.path.join(arch.OBJ, 'pkg')         # (GEMX_ARCH's folders, X13a)
 DEST = os.path.join(arch.OUT, 'pkg')
 ROOT = os.path.join(arch.OUT, 'root')
@@ -72,6 +72,10 @@ RECIPES = {
         '--with-build-cc=clang', '--without-pkg-config'],      # it wants a /path; the libdir is given
         'hook': 'ncurses_post', 'deps': ['fortify-headers']},
     'libedit': {'style': 'make', 'make': ['PREFIX=/usr'], 'install': ['install'], 'hook': 'libedit_post',
+                # its readline stand-ins (a libreadline.so of INPUT(-ledit), readline.h, readline.pc) left out:
+                # GNU readline's own are the ones (bash), whichever of the two the sysroot took last (X13b)
+                'remove': ['usr/lib/libreadline.so', 'usr/include/readline/readline.h',
+                           'usr/include/readline/history.h', 'usr/lib/pkgconfig/readline.pc'],
                 'deps': ['ncurses']},
     'libxo': {'style': 'autoconf', 'configure': ['--disable-gettext', '--disable-static'],
               'deps': ['musl-bsd-headers']},
