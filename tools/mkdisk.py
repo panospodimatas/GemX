@@ -29,10 +29,10 @@ import hashlib, os, shutil, struct, subprocess, sys, uuid, zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import erofs, fat, hostw, kernel, sysroot  # noqa: E402
+import arch, erofs, fat, hostw, kernel, sysroot  # noqa: E402
 
 GEMX = hostw.GEMX
-OUT = os.path.join(GEMX, 'out')
+OUT = arch.OUT                              # (GEMX_ARCH's: out, out-aarch64)
 SECTOR = 512
 MB = 1024 * 1024
 ESP_TYPE = 'C12A7328-F81F-11D2-BA4B-00A0C93EC93B'
@@ -48,17 +48,20 @@ def die(msg):
 
 
 def static_pie(src, out):
-    """A static-PIE musl program from one C file, linked by hand: no compiler-rt yet (X0w)."""
+    """A static-PIE musl program from one C file, linked by hand (X0w, before compiler-rt)."""
     lib = os.path.join(sysroot.SYSROOT, 'usr', 'lib')
     cc = os.path.join(hostw.LLVMW, 'clang.exe')
     base = ['--target=' + sysroot.TARGET, '--sysroot=' + sysroot.SYSROOT]
     obj = out + '.o'
+    # compiler-rt's builtins when there are: aarch64's 128-bit long double needs its soft-float helpers
+    rt = os.path.join(sysroot.RESOURCE, 'lib', arch.TRIPLE_FULL, 'libclang_rt.builtins.a')
+    builtins = [rt] if os.path.exists(rt) else []
     r = subprocess.run([cc] + base + HARDEN + ['-fPIE', '-c', src, '-o', obj])
     if r.returncode:
         die('compiling %s failed' % src)
     r = subprocess.run([cc] + base + ['-fuse-ld=lld', '-static-pie', '-nostdlib', '-Wl,-z,relro,-z,now', '-Wl,--no-dynamic-linker',
                                       os.path.join(lib, 'rcrt1.o'), os.path.join(lib, 'crti.o'), obj,
-                                      os.path.join(lib, 'libc.a'), os.path.join(lib, 'crtn.o'), '-o', out])
+                                      os.path.join(lib, 'libc.a')] + builtins + [os.path.join(lib, 'crtn.o'), '-o', out])
     if r.returncode:
         die('linking %s failed' % out)
 
@@ -110,10 +113,10 @@ def write_gpt(disk, parts, total_size):
                                      ', '.join('%s at %d MB' % (n, s * SECTOR // MB) for _, n, _, s, _ in layout)))
 
 
-def boot0(machine='qemu'):
+def boot0(machine=arch.MACHINE):
     # the disks share one kernel build; boot0 needs X0w's command line built in
     kernel.build(machine, kernel.DEFAULT_CMDLINE)
-    kimg = os.path.join(OUT, 'kernel', machine, 'bzImage')
+    kimg = os.path.join(OUT, 'kernel', machine, arch.A['image_name'])
     if not os.path.exists(os.path.join(sysroot.SYSROOT, 'usr', 'lib', 'libc.a')):
         die('no sysroot (py -I tools\\sysroot.py musl-static)')
     work = os.path.join(OUT, 'disk', 'boot0')
@@ -126,7 +129,7 @@ def boot0(machine='qemu'):
     slot = os.path.join(work, 'root.erofs')
     erofs.make(slot, root, 'Gem-X-A')
     esp = os.path.join(work, 'esp.img')
-    fat.make(esp, 64, 'EFI', {'EFI/BOOT/BOOTX64.EFI': kimg})
+    fat.make(esp, 64, 'EFI', {'EFI/BOOT/' + arch.A['efi_boot']: kimg})
     os.makedirs(os.path.join(OUT, 'boot0'), exist_ok=True)
     disk = os.path.join(OUT, 'boot0', 'disk.img')
     # the slot's partition is 64 MiB, room for X1's verity tree

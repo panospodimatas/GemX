@@ -10,10 +10,15 @@
 # kernel's configuration (claudelocal\gemx\out\kernel\qemu\config).
 import os, re, shutil, subprocess, sys, time
 
+ARCH = os.environ.get('GEMX_ARCH', 'x86_64')     # (X13a: aarch64 boots QEMU's virt machine)
+
 QEMU_DIR = r'C:\Program Files\qemu'
-QEMU = os.path.join(QEMU_DIR, 'qemu-system-x86_64.exe')
+QEMU = os.path.join(QEMU_DIR, 'qemu-system-%s.exe' % ARCH)
 LOCAL = os.path.join('D:\\claudelocal', 'gemx')
-OUT = os.path.join(LOCAL, 'out', 'boot0')
+LOCAL_OUT = os.path.join(LOCAL, 'out' if ARCH == 'x86_64' else 'out-' + ARCH)
+OUT = os.path.join(LOCAL_OUT, 'boot0')
+MACHINE = 'qemu' if ARCH == 'x86_64' else 'virt'
+IMAGE = 'bzImage' if ARCH == 'x86_64' else 'Image'
 CPUS = 4
 
 checks = []
@@ -30,20 +35,23 @@ def main(argv):
         sys.exit('boot0: no %s (py -I tools\\mkdisk.py boot0)' % disk)
     log = os.path.join(OUT, 'serial.log')
     vars_ = os.path.join(OUT, 'efivars.fd')
-    shutil.copy(os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd'), vars_)
+    shutil.copy(os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if ARCH == 'x86_64' else 'edk2-arm-vars.fd'), vars_)
     if os.path.exists(log):
         os.remove(log)
     f = lambda p: p.replace(os.sep, '/')
-    args = [QEMU, '-name', 'gemx-boot0', '-M', 'q35', '-accel', 'whpx,kernel-irqchip=off', '-accel', 'tcg',
-            '-cpu', 'host', '-smp', str(CPUS), '-m', '1G',
-            '-drive', 'if=pflash,format=raw,readonly=on,file=%s' % f(os.path.join(QEMU_DIR, 'share', 'edk2-x86_64-code.fd')),
+    if ARCH == 'x86_64':
+        machine = ['-M', 'q35', '-accel', 'whpx,kernel-irqchip=off', '-accel', 'tcg', '-cpu', 'host']
+    else:                                   # (no WHPX for arm64: TCG, the CPU with every feature, its
+        machine = ['-M', 'virt', '-accel', 'tcg,thread=multi', '-cpu', 'max,pauth-impdef=on']  # cheap PAC)
+    args = [QEMU, '-name', 'gemx-boot0'] + machine + ['-smp', str(CPUS), '-m', '1G',
+            '-drive', 'if=pflash,format=raw,readonly=on,file=%s' % f(os.path.join(QEMU_DIR, 'share', 'edk2-%s-code.fd' % ARCH)),
             '-drive', 'if=pflash,format=raw,file=%s' % f(vars_),
             '-drive', 'file=%s,format=raw,if=virtio,snapshot=on' % f(disk),
             '-chardev', 'file,id=s0,path=%s' % f(log), '-serial', 'chardev:s0',
-            '-display', 'none', '-vga', 'std', '-net', 'none', '-no-reboot']
+            '-display', 'none', '-net', 'none', '-no-reboot'] + (['-vga', 'std'] if ARCH == 'x86_64' else [])
     t0 = time.time()
     try:
-        r = subprocess.run(args, capture_output=True, text=True, timeout=180)
+        r = subprocess.run(args, capture_output=True, text=True, timeout=180 if ARCH == 'x86_64' else 600)
         ended = True
     except subprocess.TimeoutExpired:
         ended = False
@@ -63,7 +71,7 @@ def main(argv):
     check('kernel 6.18', v('kernel').startswith('6.18.'), v('kernel'))
     check('process 1 is boot0init', 'hello from process 1' in lines and v('hello from process 1') == '(pid 1)')
     check('preemptive SMP kernel', 'SMP' in v('version') and 'PREEMPT' in v('version'), v('version'))
-    check('x86_64', v('machine') == 'x86_64')
+    check(ARCH, v('machine') == ARCH, v('machine'))
     check('root on Gem-X-A, EROFS, read-only', ' / ' in v('root') and 'erofs' in v('root') and ' ro' in v('root'), v('root'))
     check('root not writable', v('root read-only') == 'yes')
     check('tmpfs works', v('tmpfs') == 'ok')
@@ -73,7 +81,7 @@ def main(argv):
     check('LSMs: lockdown, yama, landlock', all(x in v('lsm') for x in ('lockdown', 'yama', 'landlock')), v('lsm'))
     check('no kernel warnings or oopses', not re.search(r'WARNING:|Oops|BUG:|Call Trace', text))
 
-    cfg_path = os.path.join(LOCAL, 'out', 'kernel', 'qemu', 'config')
+    cfg_path = os.path.join(LOCAL_OUT, 'kernel', MACHINE, 'config')
     cfg = open(cfg_path).read() if os.path.exists(cfg_path) else ''
     for sym in ('CONFIG_LTO_CLANG_THIN=y', 'CONFIG_CFI=y', 'CONFIG_PREEMPT=y', 'CONFIG_SMP=y',
                 'CONFIG_MODULE_SIG_FORCE=y', 'CONFIG_EFI_STUB=y', 'CONFIG_DM_VERITY=y', 'CONFIG_EROFS_FS=y'):
@@ -81,7 +89,7 @@ def main(argv):
     check('config: no initramfs', '# CONFIG_BLK_DEV_INITRD is not set' in cfg)
     m = re.search(r'^CONFIG_CC_VERSION_TEXT="(.*)"$', cfg, re.M)
     check('built with clang', bool(m) and 'clang' in m.group(1), m.group(1) if m else '')
-    size = os.path.getsize(os.path.join(LOCAL, 'out', 'kernel', 'qemu', 'bzImage'))
+    size = os.path.getsize(os.path.join(LOCAL_OUT, 'kernel', MACHINE, IMAGE))
     print('boot0: kernel image %.1f MB' % (size / 1e6))
 
     print('boot0: %d of %d checks passed' % (sum(checks), len(checks)))

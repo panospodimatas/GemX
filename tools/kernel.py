@@ -21,11 +21,11 @@ import difflib, hashlib, io, os, re, shutil, struct, subprocess, sys, tarfile, t
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import fetch, hostw, lp64  # noqa: E402
+import arch, fetch, hostw, lp64  # noqa: E402
 
 GEMX = hostw.GEMX
 SRCROOT = os.path.join(GEMX, 'src')
-DEFAULT_CMDLINE = 'root=PARTLABEL=Gem-X-A rootfstype=erofs ro rootwait console=ttyS0,115200 init=/sbin/init'
+DEFAULT_CMDLINE = 'root=PARTLABEL=Gem-X-A rootfstype=erofs ro rootwait console=%s init=/sbin/init' % arch.A['console']
 WINPATCH = os.path.join(REPO, 'patches', 'kbuild-win', 'windows-host.patch')
 
 
@@ -140,7 +140,7 @@ def unpack():
 
 def make(src, args, log=None):
     cflags, ldflags = hostw.kbuild_flags()
-    cmd = ['make.exe', 'ARCH=x86_64', 'LLVM=1', 'HOSTCFLAGS=' + cflags, 'HOSTLDFLAGS=' + ldflags] + args
+    cmd = ['make.exe', 'ARCH=' + arch.KARCH, 'LLVM=1', 'HOSTCFLAGS=' + cflags, 'HOSTLDFLAGS=' + ldflags] + args
     env = hostw.env()
     # the banner: no Windows user or machine name, an English UTC time (busybox's date would
     # print Windows' localized time zone)
@@ -162,7 +162,8 @@ def fragments(machine, out, cmdline, extra=()):
         f.write('CONFIG_CMDLINE="%s"\n' % cmdline.replace('\\', '\\\\').replace('"', '\\"'))
         for line in extra:                  # a slot's own settings (X8d: its IPE boot policy)
             f.write(line + '\n')
-    frags = [os.path.join(REPO, 'kernel', 'gemx.config'), os.path.join(REPO, 'kernel', machine + '.config'), cl]
+    frags = [os.path.join(REPO, 'kernel', 'gemx.config'), os.path.join(REPO, 'kernel', 'arch-%s.config' % arch.ARCH),
+             os.path.join(REPO, 'kernel', machine + '.config'), cl]
     for f in frags:
         if not os.path.exists(f):
             die('no ' + f)
@@ -171,8 +172,8 @@ def fragments(machine, out, cmdline, extra=()):
 
 def configure(machine, cmdline, extra=()):
     src = unpack()
-    obj = os.path.join(GEMX, 'obj', 'kernel', machine)
-    out = os.path.join(GEMX, 'out', 'kernel', machine)
+    obj = os.path.join(arch.OBJ, 'kernel', machine)
+    out = os.path.join(arch.OUT, 'kernel', machine)
     frags = fragments(machine, out, cmdline, extra)
     allc = os.path.join(out, 'allconfig')
     with open(allc, 'w', newline='\n') as f:
@@ -216,7 +217,10 @@ def configure(machine, cmdline, extra=()):
 def objtool(src, obj):
     """objtool for the Windows host, straight from the kernel tree's sources (tools/objtool/Build,
     tools/objtool/arch/x86/Build, tools/lib/subcmd/Build) with llvm-mingw, libelf and winhost.
-    Kbuild's own way (tools/build) partially links with ld -r, which COFF can't do."""
+    Kbuild's own way (tools/build) partially links with ld -r, which COFF can't do.  Only the PC's
+    kernel has it (arm64 has no objtool, X13a)."""
+    if not arch.A['objtool']:
+        return
     out = os.path.join(obj, 'tools', 'objtool')
     o_dir = os.path.join(out, 'win')
     # objtool assumes LP64 (long = 64 bits); Windows is LLP64.  Compile a copy of its sources
@@ -305,10 +309,10 @@ def modules(machine):
 
 
 def build(machine, cmdline, ipe_policy=None):
-    """bzImage with cmdline built in; ipe_policy: IPE's boot policy's text, built in too (X8d: a slot's)"""
+    """bzImage (arm64: Image) with cmdline built in; ipe_policy: IPE's boot policy's text, built in too (X8d: a slot's)"""
     extra = []
     if ipe_policy:
-        pobj = os.path.join(GEMX, 'obj', 'kernel', machine)
+        pobj = os.path.join(arch.OBJ, 'kernel', machine)
         os.makedirs(pobj, exist_ok=True)
         # beside the build's objects, named relatively: a D: in a make target would read as a rule
         open(os.path.join(pobj, 'gemx-ipe.pol'), 'w', newline='\n').write(ipe_policy)
@@ -317,16 +321,17 @@ def build(machine, cmdline, ipe_policy=None):
     objtool(src, obj)
     fw = lambda p: p.replace('\\', '/')
     jobs = str(os.cpu_count() or 4)
-    targets = ['bzImage'] + (['modules'] if nm else [])
+    image = arch.A['image_name']            # bzImage, arm64's Image (both UEFI programs: the EFI stub)
+    targets = [image] + (['modules'] if nm else [])
     start = time.time()
     if make(src, ['-s', 'O=' + fw(obj), '-j' + jobs] + targets):
         die('the build failed')
     took = time.time() - start
-    shutil.copyfile(os.path.join(obj, 'arch', 'x86', 'boot', 'bzImage'), os.path.join(out, 'bzImage'))
+    shutil.copyfile(os.path.join(obj, *arch.A['image'].split('/')), os.path.join(out, image))
     if nm:
         modules_install(src, obj, out)
-    print('kernel: built in %d s: %s (%d bytes)' % (took, os.path.join(out, 'bzImage'),
-                                                  os.path.getsize(os.path.join(out, 'bzImage'))))
+    print('kernel: built in %d s: %s (%d bytes)' % (took, os.path.join(out, image),
+                                                  os.path.getsize(os.path.join(out, image))))
 
 
 def modinfo(ko):

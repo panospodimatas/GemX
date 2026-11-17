@@ -17,11 +17,11 @@ import difflib, hashlib, os, shutil, subprocess, sys, tarfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import fetch, hostw, kernel  # noqa: E402
+import arch, fetch, hostw, kernel  # noqa: E402
 
 GEMX = hostw.GEMX
-SYSROOT = os.path.join(GEMX, 'sysroot', 'x86_64')
-TARGET = 'x86_64-linux-musl'
+SYSROOT = arch.SYSROOT                      # (GEMX_ARCH's: sysroot_64, sysrootarch64)
+TARGET = arch.TRIPLE
 MUSL_PATCH = os.path.join(REPO, 'patches', 'musl-win', 'windows-host.patch')
 
 
@@ -65,7 +65,7 @@ def headers():
     """The kernel's user headers (6.18.63): Kbuild's headers target, copied by us (headers_install
     copies with rsync)."""
     src = kernel.unpack()
-    obj = os.path.join(GEMX, 'obj', 'kernel', 'headers')
+    obj = os.path.join(arch.OBJ, 'kernel', 'headers')
     if not os.path.isdir(obj):
         kernel.case_sensitive(obj)
     fw = lambda p: p.replace('\\', '/')
@@ -101,14 +101,14 @@ def musl(static_only=False):
         for p in patches:
             run([os.path.join(hostw.BIN, 'busybox.exe'), 'patch', '-p1', '-i', p], src)
         open(stamp, 'w').close()
-    obj = os.path.join(GEMX, 'obj', 'musl')
+    obj = os.path.join(arch.OBJ, 'musl')
     if os.path.isdir(obj):
         shutil.rmtree(obj)
     os.makedirs(obj)
     fw = lambda p: p.replace('\\', '/')
     cc = 'clang --target=%s -fuse-ld=lld' % TARGET
     sh = os.path.join(hostw.BIN, 'busybox.exe')
-    libcc = os.path.join(RESOURCE, 'lib', 'x86_64-unknown-linux-musl', 'libclang_rt.builtins.a')
+    libcc = os.path.join(RESOURCE, 'lib', arch.TRIPLE_FULL, 'libclang_rt.builtins.a')
     if not static_only and not os.path.exists(libcc):
         die('no compiler-rt builtins (py -I tools\\sysroot.py builtins)')
     run([sh, 'sh', '-c', 'CC="%s" AR=llvm-ar RANLIB=llvm-ranlib LIBCC="%s" %s/configure --target=%s '
@@ -134,7 +134,7 @@ def musl(static_only=False):
     # musl's install links the loader to /usr/lib/libc.so with an absolute symlink, which
     # busybox makes into a Windows path; in the sysroot the loader is a copy (D26: /usr is
     # /System, so on the disk both names are one file)
-    ld = os.path.join(SYSROOT, 'System', 'lib', 'ld-musl-x86_64.so.1')
+    ld = os.path.join(SYSROOT, 'System', 'lib', arch.LOADER)
     if os.path.lexists(ld):
         os.remove(ld)
     shutil.copyfile(os.path.join(SYSROOT, 'usr', 'lib', 'libc.so'), ld)
@@ -171,7 +171,7 @@ def llvm_src():
 
 
 def cmake_cross(src, obj, extra, destdir=None, keep=False, env=None):
-    """A CMake build for x86_64-linux-musl with llvm-mingw's clang through gxwrap; keep: the build folder
+    """A CMake build for GEMX_ARCH's linux-musl with llvm-mingw's clang through gxwrap; keep: the build folder
     kept, so that a long build (devkit's LLVM) goes on where it stopped."""
     if os.path.isdir(obj) and not keep:
         shutil.rmtree(obj)
@@ -179,7 +179,7 @@ def cmake_cross(src, obj, extra, destdir=None, keep=False, env=None):
     fw = lambda p: p.replace('\\', '/')
     w = lambda n: fw(os.path.join(hostw.LLVMW, n + '.exe'))
     args = [CMAKE, '-G', 'Ninja', '-S', fw(src), '-B', fw(obj), '-DCMAKE_MAKE_PROGRAM=' + fw(NINJA),
-            '-DCMAKE_SYSTEM_NAME=Linux', '-DCMAKE_SYSTEM_PROCESSOR=x86_64', '-DCMAKE_BUILD_TYPE=Release',
+            '-DCMAKE_SYSTEM_NAME=Linux', '-DCMAKE_SYSTEM_PROCESSOR=' + arch.A['cmake'], '-DCMAKE_BUILD_TYPE=Release',
             '-DCMAKE_C_COMPILER=' + w('clang'), '-DCMAKE_CXX_COMPILER=' + w('clang'),
             '-DCMAKE_ASM_COMPILER=' + w('clang'), '-DCMAKE_C_COMPILER_TARGET=' + TARGET,
             '-DCMAKE_CXX_COMPILER_TARGET=' + TARGET, '-DCMAKE_ASM_COMPILER_TARGET=' + TARGET,
@@ -197,7 +197,7 @@ def builtins():
     """compiler-rt's builtins and crtbegin/crtend, in a clang resource directory inside the
     sysroot (clang -resource-dir=<sysroot>/usr/lib/clang/23 --rtlib=compiler-rt)."""
     top = llvm_src()
-    cmake_cross(os.path.join(top, 'compiler-rt', 'lib', 'builtins'), os.path.join(GEMX, 'obj', 'builtins'),
+    cmake_cross(os.path.join(top, 'compiler-rt', 'lib', 'builtins'), os.path.join(arch.OBJ, 'builtins'),
                 ['-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON', '-DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=ON',
                  '-DCMAKE_INSTALL_PREFIX=' + RESOURCE.replace('\\', '/')])
     # the compiler's own headers (stddef.h, stdarg.h, the intrinsics) beside them
@@ -213,7 +213,7 @@ def cxx():
     top = llvm_src()
     fw = lambda p: p.replace('\\', '/')
     rt = '-resource-dir=%s --rtlib=compiler-rt' % fw(RESOURCE)
-    cmake_cross(os.path.join(top, 'runtimes'), os.path.join(GEMX, 'obj', 'cxx'), [
+    cmake_cross(os.path.join(top, 'runtimes'), os.path.join(arch.OBJ, 'cxx'), [
         '-DLLVM_ENABLE_RUNTIMES=libunwind;libcxxabi;libcxx', '-DCMAKE_INSTALL_PREFIX=' + fw(os.path.join(SYSROOT, 'usr')),
         '-DCMAKE_C_FLAGS=' + rt, '-DCMAKE_CXX_FLAGS=' + rt, '-DCMAKE_ASM_FLAGS=' + rt,
         '-DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld --unwindlib=none',
