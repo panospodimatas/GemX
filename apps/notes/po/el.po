@@ -1,0 +1,74 @@
+# res_notes, el: its words (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+
+#. Notes
+msgid "TXT_NOTES"
+msgstr "Σημειώσεις"
+
+#. File
+msgid "TXT_FILE"
+msgstr "Αρχείο"
+
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Επεξεργασία"
+
+#. New note
+msgid "TXT_NEW_NOTE"
+msgstr "Νέα σημείωση"
+
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Έξοδος"
+
+#. Save
+msgid "TXT_SAVE"
+msgstr "Αποθήκευση"
+
+#. Delete note
+msgid "TXT_DELETE_NOTE"
+msgstr "Διαγραφή σημείωσης"
+
+#. Find
+msgid "TXT_FIND"
+msgstr "Αναζήτηση"
+
+#. Search:
+msgid "TXT_SEARCH"
+msgstr "Αναζήτηση:"
+
+#. New
+msgid "TXT_NEW"
+msgstr "Νέα"
+
+#. Delete
+msgid "TXT_DELETE"
+msgstr "Διαγραφή"
+
+#. New note
+msgid "TXT_UNTITLED"
+msgstr "Νέα σημείωση"
+
+#. %d notes in %s
+msgid "TXT_COUNT"
+msgstr "%d σημειώσεις στο %s"
+
+#. OK
+msgid "TXT_OK"
+msgstr "Εντάξει"
+
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Άκυρο"
+
+#. Delete "%s"?
+msgid "TXT_DELETE_ASK"
+msgstr "Διαγραφή του «%s»;"
+
+#. The note could not be saved.
+msgid "TXT_NOT_SAVED"
+msgstr "Η σημείωση δεν αποθηκεύτηκε."

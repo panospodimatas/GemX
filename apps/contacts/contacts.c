@@ -51,7 +51,7 @@ typedef struct _app_t {
     char current[160];                  /* the UID shown in the form, "" none */
     PimUI *sync;                        /* the account and its sync (apps/pimui) */
     char sync_shown[300];
-    bool_t trace, args_due, list_due;
+    bool_t trace, args_due, list_due, fresh;    /* (fresh: a new card in the form, not saved: kept there) */
     time_t dir_mtime;
     real64_t checked;
     const char_t *lang_mark;
@@ -242,6 +242,8 @@ static void i_fill_list(App *app)
         snprintf(text + strlen(text), sizeof(text) - strlen(text), "\n%s", pimui_status(app->sync));
     snprintf(app->sync_shown, sizeof(app->sync_shown), "%s", app->sync ? pimui_status(app->sync) : "");
     label_text(app->count, text);
+    if (app->fresh)
+        return;                         /* (a new card being written: the form left as it is) */
     if (sel == UINT32_MAX && app->nshown)
         sel = 0;
     if (sel != UINT32_MAX) {
@@ -347,6 +349,7 @@ static void i_save(App *app)
         return;
     }
     snprintf(app->current, sizeof(app->current), "%s", c->uid);
+    app->fresh = FALSE;
     i_trace(app, "saved %s \"%s\"", c->uid, c->fn);
     if (c == &fresh)
         pim_contact_clear(&fresh);
@@ -356,6 +359,7 @@ static void i_save(App *app)
 static void i_new(App *app)
 {
     app->current[0] = 0;
+    app->fresh = TRUE;
     listbox_select(app->list, listbox_get_selected(app->list), FALSE);
     i_form(app, NULL);
     window_focus(app->window, guicontrol(app->given));
@@ -435,8 +439,10 @@ static void i_OnSelect(App *app, Event *e)
 {
     uint32_t k = listbox_get_selected(app->list);
     unref(e);
-    if (k < app->nshown)
+    if (k < app->nshown) {
+        app->fresh = FALSE;
         i_form(app, &app->people.v[app->shown[k]]);
+    }
 }
 
 static void i_OnSearch(App *app, Event *e)
@@ -624,6 +630,7 @@ static void i_update(App *app, const real64_t prtime, const real64_t ctime)
     if (app->list_due) {
         app->list_due = FALSE;
         app->current[0] = 0;
+        app->fresh = FALSE;             /* (a search: the new card left unsaved) */
         i_fill_list(app);
         i_trace(app, "search \"%s\": %u shown", edit_get_text(app->search), (unsigned)app->nshown);
     }

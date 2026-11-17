@@ -452,13 +452,13 @@ static icalcomponent *new_calendar(void)
     return cal;
 }
 
-static int write_calendar(const char *uid, icalcomponent *cal)
+static int write_calendar(const char *kind, const char *uid, icalcomponent *cal)
 {
     char path[PATH_MAX];
     char *text = icalcomponent_as_ical_string_r(cal);
     if (!text)
         return -1;
-    pim_file_of(PIM_CALENDAR, uid, ".ics", path, sizeof(path));
+    pim_file_of(kind, uid, ".ics", path, sizeof(path));
     int r = pim_write_file(path, text, strlen(text));
     free(text);
     return r;
@@ -521,7 +521,7 @@ int pim_event_save(PimEvent *e)
             return -1;
         icalcomponent_add_property(ev, icalproperty_new_rrule(r));
     }
-    return write_calendar(e->uid, cal);
+    return write_calendar(PIM_CALENDAR, e->uid, cal);
 }
 
 int pim_event_delete(const char *uid)
@@ -639,7 +639,31 @@ int pim_ics_import(const char *path)
         for (icalcomponent *c = icalcomponent_get_first_component(src, ICAL_VEVENT_COMPONENT); c && c != ev;
              c = icalcomponent_get_next_component(src, ICAL_VEVENT_COMPONENT))
             ;
-        if (write_calendar(uid, cal) == 0)
+        if (write_calendar(PIM_CALENDAR, uid, cal) == 0)
+            count++;
+        icalcomponent_free(cal);
+    }
+    /* its to-dos, each a reminder (X11e) */
+    for (icalcomponent *td = icalcomponent_get_first_component(src, ICAL_VTODO_COMPONENT); td;
+         td = icalcomponent_get_next_component(src, ICAL_VTODO_COMPONENT)) {
+        char uid[160];
+        const char *u = icalcomponent_get_uid(td);
+        if (u && *u)
+            snprintf(uid, sizeof(uid), "%s", u);
+        else
+            pim_new_uid(uid, sizeof(uid));
+        icalcomponent *cal = new_calendar();
+        for (icalcomponent *tz = icalcomponent_get_first_component(src, ICAL_VTIMEZONE_COMPONENT); tz;
+             tz = icalcomponent_get_next_component(src, ICAL_VTIMEZONE_COMPONENT))
+            icalcomponent_add_component(cal, icalcomponent_new_clone(tz));
+        icalcomponent *copy = icalcomponent_new_clone(td);
+        if (!u || !*u)
+            icalcomponent_add_property(copy, icalproperty_new_uid(uid));
+        icalcomponent_add_component(cal, copy);
+        for (icalcomponent *c = icalcomponent_get_first_component(src, ICAL_VTODO_COMPONENT); c && c != td;
+             c = icalcomponent_get_next_component(src, ICAL_VTODO_COMPONENT))
+            ;
+        if (write_calendar(PIM_REMINDERS, uid, cal) == 0)
             count++;
         icalcomponent_free(cal);
     }

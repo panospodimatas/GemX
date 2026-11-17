@@ -1,0 +1,216 @@
+# app7.py - gate app7 (X11e): Reminders (libpim's to-dos) and Notes (Markdown in ~/Documents/Notes)
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+#   py -I tests\qemu\app7.py [DISK]
+#
+# A copy of the base0 disk boots with a display.  As the gate person, over SSH and at the keyboard:
+#   - /Applications/Reminders.gbx and Notes.gbx: their programs, .inf files and icons;
+#   - Reminders under GEM.PRG /X with three to-dos in its folder (one late, one done): the two to do listed, the
+#     late one first (screenshot); Ctrl+N, a title typed, Ctrl+S: a VTODO saved; Ctrl+K: done (STATUS:COMPLETED),
+#     gone from the list, the late one shown; Ctrl+D, Return: that one deleted; Ctrl+Q;
+#   - Notes under GEM.PRG /X with a note in ~/Documents/Notes and a .txt named: the .txt copied in under its
+#     first line's name; Ctrl+N, two lines typed: saved by itself once the typing rests, named after its first
+#     line (screenshot); Ctrl+F, a word in the other note searched: it alone shown; Ctrl+D, Return: deleted;
+#     Ctrl+Q.
+# Screenshots in out\app7.
+import os, re, shutil, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import base0  # noqa: E402
+import pim0  # noqa: E402
+
+OUT = os.path.join(os.path.dirname(base0.OUT), 'app7')
+GEM = '/System/GEM/libexec/GEM.PRG'
+TODO_DIR = '/home/gate/.local/share/gemx/pim/reminders'
+NOTE_DIR = '/home/gate/Documents/Notes'
+KEYS = {' ': 'spc', '-': 'minus', '.': 'dot'}
+CRLF = chr(13) + chr(10)
+LF = chr(10)
+
+
+def vtodo(uid, summary, extra):
+    return CRLF.join(['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//app7//EN', 'BEGIN:VTODO', 'UID:' + uid,
+                      'SUMMARY:' + summary, 'DTSTAMP:20261101T000000Z'] + extra + ['END:VTODO', 'END:VCALENDAR', '']).encode()
+
+
+checks = []
+
+
+def check(name, ok, detail=''):
+    ok = bool(ok)
+    checks.append(ok)
+    print('app7: %-96s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-700:]) if detail and not ok else ''))
+    sys.stdout.flush()
+
+
+def wait_log(log, pattern, secs=60, since=0):
+    text = ''
+    for _ in range(secs):
+        r, text = base0.ssh('cat /tmp/%s' % log, timeout=30)
+        if re.search(pattern, text[since:], re.M):
+            break
+        time.sleep(1)
+    open(os.path.join(OUT, log + '.log'), 'w', encoding='utf-8').write(text)
+    return text
+
+
+def main(argv):
+    src = argv[0] if argv else os.path.join(base0.OUT, 'disk.img')
+    if not os.path.exists(src):
+        sys.exit('app7: no %s (py -I tools\\mkdisk.py base0)' % src)
+    os.makedirs(OUT, exist_ok=True)
+    disk = os.path.join(base0.OUT, 'run.img')
+    shutil.copyfile(src, disk)
+    shutil.copy(os.path.join(base0.QEMU_DIR, 'share', 'edk2-i386-vars.fd'), os.path.join(base0.OUT, 'efivars.fd'))
+    kh = os.path.join(base0.OUT, 'known_hosts')
+    if os.path.exists(kh):
+        os.remove(kh)
+    m = base0.Machine(disk, 118, gem=True)
+
+    def shot(name):
+        m.pointer(1000, 740)
+        time.sleep(0.5)
+        p = os.path.join(OUT, name + '.ppm')
+        m.screendump(p)
+        base0.png_from_ppm(p, os.path.join(OUT, name + '.png'))
+        w, h, px = base0.ppm(p)
+        return len(set(px(x, y) for x in range(0, w, 4) for y in range(0, h, 4)))
+
+    def key(k, n=1):
+        for _ in range(n):
+            m.keys(*(k if isinstance(k, tuple) else (k,)))
+            time.sleep(0.25)
+
+    def typed(text):
+        for ch in text:
+            k = 'ret' if ch == LF else KEYS.get(ch, ('shift', ch.lower()) if ch.isupper() else ch)
+            m.keys(*(k if isinstance(k, tuple) else (k,)))
+            time.sleep(0.1)
+
+    def start(prg, log, args=''):
+        base0.ssh('cd /tmp; (GTK_GEMX_MENU_TRACE=1 NAPPGUI_TRACE=1 %s /X %s%s > /tmp/%s 2>&1) </dev/null >/dev/null 2>&1 &'
+                  % (GEM, prg, args, log), timeout=30)
+
+    try:
+        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        check('INIT ready, SSH', up)
+        r, out = base0.ssh('for a in Reminders Notes; do B=/Applications/$a.gbx; ls $B; cat $B/$a.inf; ls $B/RESOURCE; done',
+                           timeout=30)
+        check('/Applications/Reminders.gbx and Notes.gbx: their programs, .inf files and icons',
+              r == 0 and all(w in out for w in ('Reminders.prg', 'name = Reminders', 'Reminders.ico', 'Notes.prg',
+                                                 'name = Notes', 'Notes.ico')), out[-400:])
+
+        # ---- Reminders ----
+        base0.ssh('mkdir -p %s' % TODO_DIR, timeout=30)
+        pim0.put(vtodo('late@app7', 'Call the plumber', ['DUE;VALUE=DATE:20200101', 'STATUS:NEEDS-ACTION']),
+                 TODO_DIR + '/late@app7.ics', '600')
+        pim0.put(vtodo('paint@app7', 'Buy paint', ['PRIORITY:5']), TODO_DIR + '/paint@app7.ics', '600')
+        pim0.put(vtodo('taxes@app7', 'File taxes', ['STATUS:COMPLETED', 'COMPLETED:20261001T090000Z']),
+                 TODO_DIR + '/taxes@app7.ics', '600')
+        log = 'reminders.out'
+        start('/Applications/Reminders.gbx/Reminders.prg', log)
+        text = wait_log(log, r'^GTKGEM: item Edit/', 60)
+        titles = []
+        for t in re.findall(r'^GTKGEM: item ([^/\n]+)/', text, re.M):
+            if t not in titles:
+                titles.append(t)
+        time.sleep(1)
+        n = shot('reminders')
+        check("Reminders: three read, the late one shown first; its menus under its name (%s; %d colours)"
+              % (', '.join(titles), n),
+              re.search(r'^REMINDERS: ready, 3 reminders$', text, re.M) and
+              re.search(r'^REMINDERS: showing "Call the plumber"$', text, re.M) and titles[:1] == ['Reminders']
+              and n > 30, text[-500:])
+        n0 = len(text)
+        key(('ctrl', 'n'))
+        wait_log(log, r'^REMINDERS: new reminder$', 20, n0)
+        time.sleep(0.5)
+        typed('Water the plants')
+        key(('ctrl', 's'))
+        text = wait_log(log, r'^REMINDERS: saved \S+ "Water the plants"$', 20, n0)
+        sv = re.search(r'^REMINDERS: saved (\S+) "Water the plants"$', text[n0:], re.M)
+        r, out = base0.ssh('cat %s/%s.ics' % (TODO_DIR, sv.group(1)) if sv else 'false', timeout=30)
+        check('Ctrl+N, a title, Ctrl+S: a VTODO saved (to do)',
+              sv and 'BEGIN:VTODO' in out and 'SUMMARY:Water the plants' in out and 'STATUS:NEEDS-ACTION' in out,
+              text[-300:] + out[-300:])
+        n0 = len(text)
+        key(('ctrl', 'k'))
+        text = wait_log(log, r'^REMINDERS: done ', 20, n0)
+        r, out = base0.ssh('cat %s/%s.ics' % (TODO_DIR, sv.group(1)) if sv else 'false', timeout=30)
+        check('Ctrl+K: done (STATUS:COMPLETED, COMPLETED)', 'STATUS:COMPLETED' in out and 'COMPLETED:' in out,
+              text[-300:] + out[-300:])
+        n0 = len(text)
+        key(('ctrl', 'd'))
+        time.sleep(1.5)
+        key('ret')
+        text = wait_log(log, r'^REMINDERS: deleted', 20, n0)
+        r, out = base0.ssh('ls %s' % TODO_DIR, timeout=30)
+        check('done, it leaves the list (the done ones hidden): the late one shown; Ctrl+D, Return: deleted',
+              re.search(r'^REMINDERS: deleted late@app7$', text[n0:], re.M) and sorted(out.split()) ==
+              sorted(['paint@app7.ics', 'taxes@app7.ics', '%s.ics' % (sv.group(1) if sv else '-')]), text[-300:] + out)
+        n0 = len(text)
+        key(('ctrl', 'q'))
+        text = wait_log(log, r'^GEM: ended', 30, n0)
+        check('Ctrl+Q: Reminders ended', re.search(r'^REMINDERS: ended$', text, re.M) and
+              re.search(r'^GEM: ended$', text, re.M), text[-300:])
+
+        # ---- Notes ----
+        base0.ssh('mkdir -p %s' % NOTE_DIR, timeout=30)
+        pim0.put(('# Shopping' + LF + '- bread' + LF + '- olive oil' + LF).encode(), NOTE_DIR + '/Shopping.md')
+        pim0.put(('Ideas for 2027' + LF + 'A garden in Kifisia.' + LF).encode(), '/tmp/ideas.txt')
+        log = 'notes.out'
+        start('/Applications/Notes.gbx/Notes.prg', log, ' +/tmp/ideas.txt')
+        text = wait_log(log, r'^NOTES: copied', 60)
+        r, out = base0.ssh('ls %s' % NOTE_DIR, timeout=30)
+        check('Notes: the .txt named copied in under its first line, shown',
+              re.search(r'^NOTES: ready, 1 notes in /home/gate/Documents/Notes$', text, re.M) and
+              re.search(r'^NOTES: copied /tmp/ideas.txt as Ideas for 2027\.md$', text, re.M) and
+              re.search(r'^NOTES: showing "Ideas for 2027"$', text, re.M) and 'Ideas for 2027.md' in out, text[-500:] + out)
+        n0 = len(text)
+        key(('ctrl', 'n'))
+        wait_log(log, r'^NOTES: new note$', 20, n0)
+        time.sleep(0.5)
+        typed('Meeting notes' + LF + '- agenda')
+        text = wait_log(log, r'^NOTES: saved Meeting notes\.md$', 30, n0)
+        time.sleep(1)
+        shot('notes')
+        r, out = base0.ssh("cat '%s/Meeting notes.md'" % NOTE_DIR, timeout=30)
+        check('Ctrl+N, two lines typed: saved by itself, named after its first line',
+              re.search(r'^NOTES: saved Meeting notes\.md$', text[n0:], re.M) and out.startswith('Meeting notes')
+              and '- agenda' in out, text[-300:] + out)
+        n0 = len(text)
+        key(('ctrl', 'f'))
+        typed('bread')
+        text = wait_log(log, r'^NOTES: search "bread": \d+ shown$', 20, n0)
+        key('tab')
+        key('down')
+        text = wait_log(log, r'^NOTES: showing "Shopping"$', 10, n0)
+        check('Ctrl+F, "bread": the note with it alone shown',
+              re.search(r'^NOTES: search "bread": 1 shown$', text[n0:], re.M), text[-300:])
+        n0 = len(text)
+        key(('ctrl', 'd'))
+        time.sleep(1.5)
+        key('ret')
+        text = wait_log(log, r'^NOTES: deleted', 20, n0)
+        r, out = base0.ssh('ls %s' % NOTE_DIR, timeout=30)
+        check('Ctrl+D, Return: the note shown deleted',
+              re.search(r'^NOTES: deleted ', text[n0:], re.M) and len(out.split(LF)) == 2, text[-300:] + out)
+        n0 = len(text)
+        key(('ctrl', 'q'))
+        text = wait_log(log, r'^GEM: ended', 30, n0)
+        check('Ctrl+Q: Notes ended', re.search(r'^NOTES: ended$', text, re.M) and re.search(r'^GEM: ended$', text, re.M),
+              text[-300:])
+        base0.ssh('poweroff')
+        m.ended(60)
+    finally:
+        m.kill()
+    print('app7: %d of %d checks passed' % (sum(checks), len(checks)))
+    if not all(checks):
+        sys.exit(1)
+    print('app7: PASSED (screenshots in %s)' % OUT)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

@@ -75,6 +75,36 @@ int pim_ics_import(const char *path);
 /* the whole calendar as one .ics: the number of events, or -1 */
 int pim_ics_export(const char *path);
 
+/* ---- reminders: to-dos (VTODO, RFC 5545), a file each under .../pim/reminders (X11e) ---- */
+
+#define PIM_REMINDERS "reminders"
+
+typedef struct {
+    char uid[160];
+    char summary[256];
+    char *description;          /* malloc'd or NULL */
+    int has_due, due_allday;
+    time_t due;                 /* when it is due (the day's local midnight when all-day) */
+    int done;
+    time_t completed;           /* when it was done (0 not known) */
+    int priority;               /* RFC 5545's: 0 none, 1 the highest ... 9 the lowest */
+    void *ical;                 /* libpim's: the file's VCALENDAR, kept for what libpim does not edit */
+} PimTodo;
+
+typedef struct {
+    PimTodo *v;
+    size_t n, cap;
+} PimTodos;
+
+int pim_todos_load(PimTodos *list);
+void pim_todos_free(PimTodos *list);
+void pim_todo_clear(PimTodo *t);
+/* the open ones first, by when they are due (none last), priority, title; then the done ones, latest first */
+void pim_todos_sort(PimTodos *list);
+/* T written to its file (a new UID when T's is empty): 0, or -1 */
+int pim_todo_save(PimTodo *t);
+int pim_todo_delete(const char *uid);
+
 /* ---- contacts ---- */
 
 #define PIM_MAX_FIELDS 8

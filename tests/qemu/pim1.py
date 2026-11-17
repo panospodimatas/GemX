@@ -12,6 +12,9 @@
 #   - an event and a card added here, a card deleted here: sent (If-None-Match *), deleted there (If-Match);
 #   - an event changed on the server, one deleted there: got, deleted here;
 #   - a card changed on both sides: the server's kept, the person's beside it (.conflict);
+#   - reminders (X11e) in the calendar's collection, the calendar's account theirs: the server's to-do got
+#     (the events passed over, as the calendar passes over the to-do); one added here and the server's
+#     done here: both sent, its alarm kept;
 #   - a sync with nothing changed changes nothing (the cards' ETags, which PUT did not answer, read again);
 #   - a wrong password: refused, nothing touched.
 import os, re, shutil, sys
@@ -29,6 +32,8 @@ OUT = os.path.join(os.path.dirname(base0.OUT), 'pim1')
 USER, PASSWORD = 'gemx', 'app-specific-2026'
 CAL_DIR = '/home/gate/.local/share/gemx/pim/calendar'
 CARD_DIR = '/home/gate/.local/share/gemx/pim/contacts'
+TODO_DIR = '/home/gate/.local/share/gemx/pim/reminders'
+CRLF = chr(13) + chr(10)
 
 
 def ics(uid, summary, start, end, extra=''):
@@ -65,6 +70,11 @@ def main(argv):
     sim.items[davsim.CAL]['team.ics'] = ics('team@davsim', 'Team meeting', '20261118T080000Z', '20261118T090000Z')
     sim.items[davsim.CAL]['holiday.ics'] = ics('holiday@davsim', 'Holiday', '20261124', '20261125').replace(
         b'DTSTART:20261124', b'DTSTART;VALUE=DATE:20261124').replace(b'DTEND:20261125', b'DTEND;VALUE=DATE:20261125')
+    sim.items[davsim.CAL]['call.ics'] = CRLF.join([
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//davsim//EN', 'BEGIN:VTODO', 'UID:call@davsim',
+        'SUMMARY:Call the plumber', 'DUE;VALUE=DATE:20261120', 'STATUS:NEEDS-ACTION', 'DTSTAMP:20261101T000000Z',
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Plumber', 'TRIGGER:-PT1H', 'END:VALARM',
+        'END:VTODO', 'END:VCALENDAR', '']).encode()
     sim.items[davsim.BOOK]['alice.vcf'] = vcf('alice@davsim', 'Alice', 'Archer', 'alice@example.org')
     sim.items[davsim.BOOK]['bob.vcf'] = vcf('bob@davsim', 'Bob', 'Baker', 'bob@example.org')
     host = 'http://%s:%d' % (davsim.GUEST_HOST, sim.port)
@@ -98,20 +108,22 @@ def main(argv):
         check('the accounts written (0600), the server named by its host alone',
               r == 0 and out.count('-rw------- ') == 2, out)
 
-        r, out = run('%s; ~/pimt events 2026-11-01 2026-12-01; ~/pimt contacts' % sync)
+        r, out = run('%s; ~/pimt events 2026-11-01 2026-12-01; ~/pimt contacts; ~/pimt todos; ls %s' % (sync, CAL_DIR))
         log = sim.text()
         check('the first sync: the collections found (.well-known, principal, home set), 2 events and 2 cards got',
               re.search(r'calendar: got 2, sent 0, deleted here 0, there 0, conflicts 0 \(http://\S+/dav/calendars/gemx/home/\)', out)
               and re.search(r'contacts: got 2, sent 0, deleted here 0, there 0, conflicts 0 \(http://\S+/dav/addressbooks/gemx/main/\)', out)
               and '2026-11-18 08:00-09:00 Team meeting' in out and '2026-11-24 all-day Holiday' in out
               and 'Alice Archer|' in out and 'Bob Baker|' in out
+              and re.search(r'reminders: got 1, sent 0, deleted here 0, there 0, conflicts 0 \(http://\S+/dav/calendars/gemx/home/\)', out)
+              and '[ ] Call the plumber|2026-11-20|0' in out and 'call@davsim' not in out.split('[ ]')[-1]
               and 'PROPFIND /.well-known/caldav 301' in log and 'PROPFIND /dav/principals/gemx/ 0' in log
               and 'PROPFIND /dav/calendars/gemx/ 1' in log, out + '\n' + log[-600:])
 
         r, out = run('~/pimt add-event Lunch "2026-11-19 12:00" "2026-11-19 13:00" > /dev/null && '
                      '~/pimt add-contact Carol Cooper carol@example.org "+30 210 000 0000" > /dev/null && '
                      'rm %s/bob@davsim.vcf && %s' % (CARD_DIR, sync))
-        cal_new = [n for n in sim.items[davsim.CAL] if n not in ('team.ics', 'holiday.ics')]
+        cal_new = [n for n in sim.items[davsim.CAL] if n not in ('team.ics', 'holiday.ics', 'call.ics')]
         card_new = [n for n in sim.items[davsim.BOOK] if n != 'alice.vcf']
         check('an event and a card added here, a card deleted here: sent, deleted there',
               'calendar: got 0, sent 1, deleted here 0, there 0' in out and 'contacts: got 0, sent 1, deleted here 0, there 1' in out
@@ -139,12 +151,24 @@ def main(argv):
               'contacts: got 1, sent 0, deleted here 0, there 0, conflicts 1' in out and 'alice@davsim.vcf.conflict' in out
               and re.findall(r'^\s*(\d+)\s*$', out, re.M)[-2:] == ['1', '1'], out)
 
+        r, out = run('U=$(~/pimt add-todo "Buy paint" "2026-11-21 10:00" 1) && ~/pimt done-todo call@davsim && '
+                     '%s reminders; ~/pimt todos; ls %s' % (sync, CAL_DIR))
+        new = [d for n, d in sim.items[davsim.CAL].items() if b'SUMMARY:Buy paint' in d]
+        call = sim.items[davsim.CAL].get('call.ics', b'')
+        check('a reminder added here, the server\'s done here: both sent (its alarm kept), the calendar\'s folder without them',
+              'reminders: got 0, sent 2, deleted here 0, there 0, conflicts 0' in out and len(new) == 1
+              and b'BEGIN:VTODO' in new[0] and b'PRIORITY:1' in new[0] and b'STATUS:COMPLETED' in call
+              and b'BEGIN:VALARM' in call and '[ ] Buy paint|2026-11-21 10:00|1' in out
+              and '[x] Call the plumber' in out and 'call@davsim' not in out, out)
+
+        run(sync)                                   # (each kind's look at the others' last changes)
         n0 = len(sim.log)
         r, out = run(sync)
         writes = [l for l in sim.log[n0:] if l.split()[0] in ('PUT', 'DELETE', 'GET')]
         check('a sync with nothing changed changes nothing (the ETags PUT did not say, read again)',
               'calendar: got 0, sent 0, deleted here 0, there 0, conflicts 0' in out and
-              'contacts: got 0, sent 0, deleted here 0, there 0, conflicts 0' in out and not writes,
+              'contacts: got 0, sent 0, deleted here 0, there 0, conflicts 0' in out and
+              'reminders: got 0, sent 0, deleted here 0, there 0, conflicts 0' in out and not writes,
               out + '\n' + '\n'.join(writes))
 
         r, out = run("ls %s | wc -l; printf 'wrong\\n' | %s account calendar %s %s >/dev/null && %s calendar; echo rc=$?; "

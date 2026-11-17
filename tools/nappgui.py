@@ -30,8 +30,8 @@ LIBS = ['sewer', 'osbs', 'core', 'geom2d', 'draw2d', 'osgui', 'gui', 'inet', 'os
 OUT = os.path.join(gemx.OUT, 'nappgui')
 OBJ = os.path.join(gemx.OBJ, 'nappgui')
 NRC = os.path.join(hostw.HOST, 'bin', 'nrc.exe')
-APPS = ['notepad', 'calendar', 'contacts']  # apps/NAME -> Name.gbx/Name.prg
-PIM_APPS = {'calendar', 'contacts'}         # (on libpim, X11d)
+APPS = ['notepad', 'calendar', 'contacts', 'reminders', 'notes']  # apps/NAME -> Name.gbx/Name.prg
+PIM_APPS = {'calendar', 'contacts', 'reminders'}  # (on libpim, X11d-e)
 NOTEPAD_LEXERS = ['LexCPP', 'LexMarkdown', 'LexPython', 'LexMake', 'LexProps', 'LexBash', 'LexBatch', 'LexDiff',
                   'LexAsm', 'LexNull']
 
@@ -170,7 +170,8 @@ def pim():
     d = os.path.join(REPO, 'lib', 'pim')
     fl = ['-I' + d, '-fvisibility=hidden', '-O2', '-Wall', '-Wextra', '-Wno-unused-parameter', '-Wno-format-truncation']
     fl += ['-I' + os.path.join(pkg.sysroot.SYSROOT, 'usr', 'include', 'libxml2')]
-    objs = compile_all([(os.path.join(d, f), fl) for f in ('pim.c', 'vcard.c', 'sync.c')], os.path.join(OBJ, 'pim'))
+    objs = compile_all([(os.path.join(d, f), fl) for f in ('pim.c', 'vcard.c', 'todo.c', 'sync.c')],
+                       os.path.join(OBJ, 'pim'))
     ld = os.path.join(OUT, 'lib')
     os.makedirs(ld, exist_ok=True)
     so = os.path.join(ld, 'libpim.so.0')

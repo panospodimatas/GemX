@@ -18,6 +18,12 @@ msgstr "Ημερολόγιο"
 msgid "Contacts"
 msgstr "Επαφές"
 
+msgid "Reminders"
+msgstr "Υπενθυμίσεις"
+
+msgid "Notes"
+msgstr "Σημειώσεις"
+
 msgid "Trash"
 msgstr "Κάδος"
 

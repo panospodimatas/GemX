@@ -13,6 +13,9 @@
  *   pimt import-vcf FILE | export-vcf FILE
  *   pimt contacts                              FN|given|family|org|title|emails|tels|addresses|bday|note, sorted
  *   pimt add-contact GIVEN FAMILY EMAIL TEL
+ *   pimt todos                                 the reminders, sorted: "[ ] SUMMARY|DUE|PRIORITY" ("[x]" done)
+ *   pimt add-todo SUMMARY [DUE [PRIORITY]]     DUE "YYYY-MM-DD" (all-day) or "YYYY-MM-DD HH:MM"; prints its UID
+ *   pimt done-todo UID | undo-todo UID
  */
 #include "pim.h"
 #include <stdio.h>
@@ -114,6 +117,45 @@ int main(int argc, char **argv)
         return r;
     } else if (!strcmp(cmd, "delete-event") && argc == 3) {
         return pim_event_delete(argv[2]) != 0;
+    } else if (!strcmp(cmd, "todos")) {
+        PimTodos list = { 0 };
+        pim_todos_load(&list);
+        pim_todos_sort(&list);
+        for (size_t k = 0; k < list.n; k++) {
+            PimTodo *t = &list.v[k];
+            char due[32] = "";
+            if (t->has_due)
+                hm(t->due, due, sizeof(due), t->due_allday ? "%Y-%m-%d" : "%Y-%m-%d %H:%M");
+            printf("[%c] %s|%s|%d\n", t->done ? 'x' : ' ', t->summary, due, t->priority);
+        }
+        pim_todos_free(&list);
+    } else if (!strcmp(cmd, "add-todo") && argc >= 3) {
+        PimTodo t;
+        int date;
+        memset(&t, 0, sizeof(t));
+        snprintf(t.summary, sizeof(t.summary), "%s", argv[2]);
+        if (argc > 3) {
+            t.due = when(argv[3], &date);
+            t.has_due = 1;
+            t.due_allday = date;
+        }
+        if (argc > 4)
+            t.priority = atoi(argv[4]);
+        if (pim_todo_save(&t) != 0)
+            return 1;
+        printf("%s\n", t.uid);
+        pim_todo_clear(&t);
+    } else if ((!strcmp(cmd, "done-todo") || !strcmp(cmd, "undo-todo")) && argc == 3) {
+        PimTodos list = { 0 };
+        int r = 1;
+        pim_todos_load(&list);
+        for (size_t k = 0; k < list.n; k++)
+            if (!strcmp(list.v[k].uid, argv[2])) {
+                list.v[k].done = !strcmp(cmd, "done-todo");
+                r = pim_todo_save(&list.v[k]) != 0;
+            }
+        pim_todos_free(&list);
+        return r;
     } else if (!strcmp(cmd, "import-vcf") && argc == 3) {
         printf("imported %d\n", pim_vcf_import(argv[2]));
     } else if (!strcmp(cmd, "export-vcf") && argc == 3) {
@@ -153,7 +195,7 @@ int main(int argc, char **argv)
         printf("%s\n", c.uid);
     } else {
         fprintf(stderr, "usage: pimt zone|import-ics|export-ics|events|add-event|rename-event|delete-event|uid|"
-                        "import-vcf|export-vcf|contacts|add-contact ...\n");
+                        "import-vcf|export-vcf|contacts|add-contact|todos|add-todo|done-todo|undo-todo ...\n");
         return 2;
     }
     return 0;

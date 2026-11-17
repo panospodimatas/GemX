@@ -276,7 +276,7 @@ static int http(const PimAccount *a, const char *method, const char *url, int de
 typedef struct {
     char href[URL_MAX];             /* absolute */
     char etag[256];
-    int collection, calendar, addressbook, events, comps_known;
+    int collection, calendar, addressbook, events, todos, comps_known;
     char principal[URL_MAX], cal_home[URL_MAX], book_home[URL_MAX];
 } DavItem;
 
@@ -338,6 +338,8 @@ static void props(DavItem *it, const xmlNode *prop, const char *base)
                     xmlChar *nm = xmlGetProp(t, (const xmlChar *)"name");
                     if (nm && !strcasecmp((const char *)nm, "VEVENT"))
                         it->events = 1;
+                    if (nm && !strcasecmp((const char *)nm, "VTODO"))
+                        it->todos = 1;
                     xmlFree(nm);
                 }
         }
@@ -451,7 +453,7 @@ static int propfind(const PimAccount *a, const char *url, int depth, const char 
 #define PF_TAIL "</d:prop></d:propfind>"
 
 /* the collection of KIND from the account's address */
-static int discover(const PimAccount *a, int cal, char *coll, char *err, size_t errn)
+static int discover(const PimAccount *a, int cal, int todos, char *coll, char *err, size_t errn)
 {
     const char *home_prop = cal ? "<c:calendar-home-set/>" : "<a:addressbook-home-set/>";
     char body[512], start[URL_MAX], at[URL_MAX], home[URL_MAX] = "";
@@ -503,14 +505,20 @@ static int discover(const PimAccount *a, int cal, char *coll, char *err, size_t 
              cal ? "<c:supported-calendar-component-set/>" : "");
     if (propfind(a, home, 1, body, &l, NULL, err, errn) != 0)
         goto fail;
-    for (size_t k = 0; k < l.n; k++) {
-        DavItem *it = &l.v[k];
-        if (cal ? (it->calendar && (!it->comps_known || it->events)) : it->addressbook) {
-            snprintf(coll, URL_MAX, "%s", it->href);
-            goto done;
+    /* the calendar of events (of to-dos: one of them alone first, as iCloud's Reminders), the address book */
+    for (int pass = 0; pass < 2; pass++)
+        for (size_t k = 0; k < l.n; k++) {
+            DavItem *it = &l.v[k];
+            int fits = !cal ? it->addressbook
+                       : todos ? it->calendar && (!it->comps_known || (it->todos && (pass || !it->events)))
+                               : it->calendar && (!it->comps_known || it->events);
+            if (fits) {
+                snprintf(coll, URL_MAX, "%s", it->href);
+                goto done;
+            }
         }
-    }
-    snprintf(err, errn, "%s: the home holds no %s", home, cal ? "calendar of events" : "address book");
+    snprintf(err, errn, "%s: the home holds no %s", home,
+             !cal ? "address book" : todos ? "calendar of to-dos" : "calendar of events");
 fail:
     free(l.v);
     return -1;
@@ -679,15 +687,18 @@ int pim_sync(const char *kind, PimSyncResult *res)
     PimAccount a;
     State st = { 0 };
     DavList remote = { 0 };
-    const int cal = !strcmp(kind, PIM_CALENDAR);
+    const int todos = !strcmp(kind, PIM_REMINDERS), cal = todos || !strcmp(kind, PIM_CALENDAR);
     const char *ext = cal ? ".ics" : ".vcf", *ctype = cal ? "text/calendar; charset=utf-8" : "text/vcard; charset=utf-8";
+    /* an item of this kind's: a calendar's item holds its component (the other kind's are passed over: a
+     * collection of events and to-dos both is Calendar's and Reminders') */
+    const char *want = !cal ? "BEGIN:VCARD" : todos ? "BEGIN:VTODO" : "BEGIN:VEVENT";
     const char *dir = pim_dir(kind);
     char err[256] = "", lock[PATH_MAX];
     Resp r = { 0 };
     int fd, rc = -1;
 
     memset(res, 0, sizeof(*res));
-    if (pim_account_load(kind, &a) != 0) {
+    if (pim_account_load(kind, &a) != 0 && !(todos && pim_account_load(PIM_CALENDAR, &a) == 0)) {
         set_err(res, "no %s account", kind);
         return -1;
     }
@@ -711,7 +722,7 @@ int pim_sync(const char *kind, PimSyncResult *res)
             origin_of(a.url, o2, sizeof(o2));
         }
         if (!st.collection[0] || strcasecmp(o1, o2) != 0) {
-            if (discover(&a, cal, coll, err, sizeof(err)) != 0) {
+            if (discover(&a, cal, todos, coll, err, sizeof(err)) != 0) {
                 set_err(res, "%s", err);
                 goto out;
             }
@@ -747,10 +758,25 @@ int pim_sync(const char *kind, PimSyncResult *res)
                 rseen[j] = 1;
                 break;
             }
+        e->seen = 1;
+        if (!strcmp(e->file, "-")) {                    /* the other kind's: looked at again when it changed */
+            if (!rem) {
+                e->href[0] = 0;
+            } else if (strcmp(rem->etag, e->etag) != 0) {
+                if (http(&a, "GET", e->href, -1, NULL, NULL, NULL, 0, &r, err, sizeof(err)) == 0 && r.status == 200 &&
+                    r.body && strstr(r.body, want)) {
+                    file_for(kind, r.body, e->href, ext, e->file, sizeof(e->file));
+                    write_in(dir, e->file, r.body, r.n);
+                    e->hash = fnv(r.body, r.n);
+                    res->got++;
+                }
+                snprintf(e->etag, sizeof(e->etag), "%s", rem->etag);
+            }
+            continue;
+        }
         size_t llen = 0;
         char *local = read_in(dir, e->file, &llen);
         int lchanged = local && fnv(local, llen) != e->hash;
-        e->seen = 1;
         if (!rem) {                                     /* gone from the server */
             if (!local) {
                 e->href[0] = 0;
@@ -832,6 +858,16 @@ int pim_sync(const char *kind, PimSyncResult *res)
             continue;
         }
         char file[200];
+        if (!strstr(r.body, want)) {                    /* the other kind's: remembered, not fetched again */
+            Entry *e = add_entry(&st);
+            if (!e)
+                break;
+            snprintf(e->href, sizeof(e->href), "%s", remote.v[j].href);
+            snprintf(e->etag, sizeof(e->etag), "%s", r.etag[0] ? r.etag : remote.v[j].etag);
+            snprintf(e->file, sizeof(e->file), "-");
+            e->seen = 1;
+            continue;
+        }
         file_for(kind, r.body, remote.v[j].href, ext, file, sizeof(file));
         size_t llen = 0;
         char *local = read_in(dir, file, &llen);

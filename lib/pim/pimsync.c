@@ -2,7 +2,8 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- *   pimsync [calendar|contacts ...]          each named (both when none is) synced with its account
+ *   pimsync [calendar|contacts|reminders ...]  each named (all three when none is) synced with its account
+ *                                            (reminders: the calendar's account when they have none of their own)
  *   pimsync account KIND URL USER            KIND's account: the password the first line of the input
  *   pimsync account KIND --delete            KIND's account forgotten
  *   pimsync account KIND                     KIND's account shown (its password not)
@@ -16,13 +17,13 @@
 
 static int kind_ok(const char *k)
 {
-    return !strcmp(k, PIM_CALENDAR) || !strcmp(k, PIM_CONTACTS);
+    return !strcmp(k, PIM_CALENDAR) || !strcmp(k, PIM_CONTACTS) || !strcmp(k, PIM_REMINDERS);
 }
 
 static int usage(void)
 {
-    fprintf(stderr, "usage: pimsync [calendar|contacts ...]\n"
-                    "       pimsync account calendar|contacts [URL USER | --delete]\n");
+    fprintf(stderr, "usage: pimsync [calendar|contacts|reminders ...]\n"
+                    "       pimsync account calendar|contacts|reminders [URL USER | --delete]\n");
     return 2;
 }
 
@@ -56,8 +57,8 @@ int main(int argc, char **argv)
         printf("pimsync: %s: %s as %s\n", argv[2], a.url, a.user);
         return 0;
     }
-    const char *all[] = { PIM_CALENDAR, PIM_CONTACTS };
-    int n = argc > 1 ? argc - 1 : 2, bad = 0;
+    const char *all[] = { PIM_CALENDAR, PIM_CONTACTS, PIM_REMINDERS };
+    int n = argc > 1 ? argc - 1 : 3, bad = 0;
     for (int k = 0; k < n; k++) {
         const char *kind = argc > 1 ? argv[k + 1] : all[k];
         PimSyncResult r;
