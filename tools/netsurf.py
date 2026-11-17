@@ -4,13 +4,17 @@
 #
 #   py -I tools\netsurf.py
 #
-# NetSurf's libraries and its core as libnetsurf.so.0 -- what NetSurf's GTK 3 front end and NAppGUI's web view
-# share -- libnsembed.so.0 (OpenTOS's embedding, recipes/netsurf/embed: NetSurf drawing on a cairo context a
-# host gives it; NAppGUI's web view loads it), and the front end itself, netsurf-gtk3, its resources in
-# /System/share/netsurf.  The generated sources by tools/nsgen.py (OpenTOS's Python ports of NetSurf's Perl, C
-# and gperf generators); libnslog's filter without flex and bison, PNG and JPEG by stb_image (SDL3's copy):
-# recipes/netsurf, GemBSD's; GemBSD's patches there too (GEM's menu bar, its name).  Expat for libdom's XML,
-# musl's iconv, OpenSSL and libcurl.  Everything goes to out\gemx\netsurf: lib, bin, share, include.
+# NetSurf's libraries and its core as libnetsurf.so.0 -- what NetSurf.prg, NAppGUI's web view and NetsurfWPE's
+# GTK 3 front end share -- and libnsembed.so.0 (OpenTOS's embedding, recipes/netsurf/embed: NetSurf drawing on
+# a cairo context a host gives it): NetSurf.prg (apps/netsurf, OpenTOS's browser over NAppGUI on the AES) is
+# linked to it, NAppGUI's web view loads it.  NetSurf's own GTK 3 program, netsurf-gtk3, is no longer built
+# (2026-11-17: NetSurf.prg in its place); its front end's flags (flags, gtk) and its resources in
+# /System/share/netsurf -- the engine's Messages, CSS, certificates, and the GTK front end's files -- stay, for
+# the engine and for NetsurfWPE (tools/wpegem.py).  The generated sources by tools/nsgen.py (OpenTOS's Python
+# ports of NetSurf's Perl, C and gperf generators); libnslog's filter without flex and bison, PNG and JPEG by
+# stb_image (SDL3's copy): recipes/netsurf, GemBSD's; GemBSD's patches there too (GEM's menu bar, its name).
+# Expat for libdom's XML, musl's iconv, OpenSSL and libcurl.  Everything goes to out\gemx\netsurf: lib, share,
+# include.
 import glob, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -72,6 +76,16 @@ NS_GTK_LANGS = ['de', 'en', 'fr', 'it', 'ja', 'nl', 'zh_CN']
 RESPATH = '/System/share/netsurf/'
 
 
+def gtk(what):
+    """GTK 3's flags (pkg-config): NetSurf's GTK front end's, NetsurfWPE's (NAppGUI no longer has GTK)"""
+    import subprocess
+    env = pkg.tool_env()
+    r = subprocess.run([env['PKG_CONFIG'], what, 'gtk+-3.0'], env=env, capture_output=True, text=True)
+    if r.returncode:
+        sys.exit('netsurf: pkg-config gtk+-3.0: ' + r.stderr)
+    return r.stdout.split()
+
+
 def real(path):
     """path with the archive's relative links followed (their "/" is no Windows link's)"""
     for _ in range(8):
@@ -110,7 +124,7 @@ def flags(root, gen):
             '-w']
     nsfl = base + ['-I' + ns, '-I' + os.path.join(ns, 'include'), '-I' + os.path.join(ns, 'content', 'handlers'),
                    '-I' + os.path.join(ns, 'frontends'), '-I' + gen] + libinc + NS_DEFS + ['-Dnsgtk']
-    gfl = nsfl + nappgui.gtk('--cflags') + ['-Dgtk', '-D_BSD_SOURCE', '-D_XOPEN_SOURCE=700', '-D_POSIX_C_SOURCE=200809L',
+    gfl = nsfl + gtk('--cflags') + ['-Dgtk', '-D_BSD_SOURCE', '-D_XOPEN_SOURCE=700', '-D_POSIX_C_SOURCE=200809L',
                                             '-DGTK_RESPATH="%s"' % RESPATH, '-DNETSURF_GTK_MAJOR=3',
                                             '-DG_DISABLE_SINGLE_INCLUDES', '-DGTK_DISABLE_SINGLE_INCLUDES',
                                             '-DGTK_MULTIHEAD_SAFE']
@@ -168,9 +182,10 @@ def build():
                   '-lcurl', '-lssl', '-lcrypto', '-lexpat', '-lz', '-lm', '-pthread'], 'libnetsurf.so.0')
     shutil.copyfile(os.path.join(ld, 'libnetsurf.so.0'), os.path.join(ld, 'libnetsurf.so'))
 
-    # the embedding: NAppGUI's web view loads it (dlopen)
+    # the embedding: NetSurf.prg linked to it, NAppGUI's web view loads it (dlopen)
     emb = os.path.join(OWN, 'embed')
-    efl = nsfl + ['-I' + emb, '-fvisibility=hidden'] + nappgui.gtk('--cflags')
+    efl = nsfl + ['-I' + emb, '-fvisibility=hidden'] + \
+        [f for f in gemx.gem_flags() if 'cairo' in f or 'freetype2' in f or 'pixman' in f]
     eobjs = nappgui.compile_all([(f, efl) for f in sorted(glob.glob(os.path.join(emb, '*.c')))], os.path.join(OBJ, 'embed'))
     nappgui.link(['-shared', '-Wl,-soname,libnsembed.so.0', '-o', os.path.join(ld, 'libnsembed.so.0')] + eobjs +
                  ['-L' + ld, '-lnetsurf', '-lcairo', '-lfreetype', '-lfontconfig', '-lm'], 'libnsembed.so.0')
@@ -178,13 +193,8 @@ def build():
     os.makedirs(inc, exist_ok=True)
     shutil.copyfile(os.path.join(emb, 'nsembed.h'), os.path.join(inc, 'nsembed.h'))
 
-    # the GTK 3 front end: its files loaded from its resource folder (no GResource, no inline pixbufs)
-    fe = nappgui.compile_all([(os.path.join(ns, 'frontends', 'gtk', f + '.c'), gfl) for f in NS_GTK],
-                             os.path.join(OBJ, 'gtk'))
-    exe = os.path.join(OUT, 'bin', 'netsurf-gtk3')
-    os.makedirs(os.path.dirname(exe), exist_ok=True)
-    nappgui.link(['-fPIE', '-pie', '-o', exe] + fe + ['-L' + ld, '-lnetsurf'] + nappgui.gtk('--libs') + ['-lm'],
-                 'netsurf-gtk3')
+    # the resources: the engine's, and the GTK 3 front end's (NetsurfWPE's: its files loaded from its resource
+    # folder, no GResource, no inline pixbufs)
     share = os.path.join(OUT, 'share', 'netsurf')
     if os.path.isdir(share):
         shutil.rmtree(share)
@@ -201,8 +211,7 @@ def build():
     for lang in NS_GTK_LANGS:
         nsgen.messages(os.path.join(share, lang, 'Messages'), lang.split('_')[0], 'gtk')
     nsgen.messages(os.path.join(share, 'Messages'), 'en', 'gtk')
-    print('netsurf: libnetsurf.so.0 (%d objects), libnsembed.so.0, netsurf-gtk3 (%d bytes), share/netsurf'
-          % (len(objs), os.path.getsize(exe)))
+    print('netsurf: libnetsurf.so.0 (%d objects), libnsembed.so.0, share/netsurf' % len(objs))
     return OUT
 
 

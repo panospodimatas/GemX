@@ -1,6 +1,7 @@
 /*
  * notepad.c - NOTEPAD.PRG, OpenTOS's text editor: Scintilla in a NAppGUI window; GemBSD's (N8b):
- * /Applications/Notepad.gbx, NAppGUI over GTK over GEM, GemBSD's paths
+ * /Applications/Notepad.gbx, GemBSD's paths; NAppGUI over the AES again, as on OpenTOS (Gem-X, 2026-11-17:
+ * gem/nappgui, NAppGUI over GTK dropped)
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
@@ -58,7 +59,7 @@ static const char *i_home(void)
 
 /* GemBSD: NAppGUI's language from LANG, the settings' (D19) -- "el_GR.UTF-8" is its "el", the packs' language
  * alone, English the default; upstream's NAppGUI reads the resource packs only in gui_language, so it is called
- * whatever the language (AP_LANG: NAppGUI's GTK backend calls it again) */
+ * whatever the language (AP_LANG: NAppGUI's AES backend calls it again, gem/nappgui/osapp) */
 static void i_ui_language(void)
 {
     const char *l = getenv("LC_ALL");

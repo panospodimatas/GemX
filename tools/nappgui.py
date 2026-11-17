@@ -1,18 +1,21 @@
-# nappgui.py - NAppGUI 1.6.3 over GTK 3 for Gem-X (X6; GemBSD's N8, tools\libs.py's build_nappgui)
+# nappgui.py - NAppGUI 1.6.3 over GEM's AES for Gem-X (X6; OpenTOS's C9b6b backend, GemBSD's N8 build)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tools\nappgui.py [lib|nrc|demos|apps|all]
 #
-# NAppGUI (D13 of GemBSD: THE modern C toolkit, over GTK on GEM) is built as GemBSD built it, its libraries
+# NAppGUI (D13 of GemBSD: THE modern C toolkit) is drawn by GEM itself, as on OpenTOS: its windows the AES's,
+# its controls NappAES's (gem/lib/nappaes, libnappaes.so.0), its drawing cairo's on the VDI's screen.  GTK is
+# no part of it (2026-11-17: NAppGUI over GTK dropped; GTK stays for GTK's own programs).  Its libraries are
 # compiled here rather than by its CMake (whose resource compiler, nrc, would have to run on the build
 # machine):
 #   - nrc for Windows: NAppGUI's own sources (sewer, osbs, core, tools/nrc) with llvm-mingw, as its CMake
 #     builds it for its host (host\bin\nrc.exe);
-#   - libnappgui.so.1: its ten libraries and its GTK 3 backend in one library, each library's API exported
-#     (NAPPGUI_SHARED, NAPPGUI_BUILD_<LIB>_LIB), the rest hidden; GemBSD's patches for key characters and
-#     GEM's menu bar in recipes/nappgui; its web view GemBSD's, on NetSurf's engine (recipes/nappgui/osweb.c);
-#     its headers in include/nappgui;
+#   - libnappgui.so.1: its ten libraries and OpenTOS's AES backend (gem/nappgui: draw2d, osgui, osapp, put
+#     in the source tree as <lib>/opentos, the folders their includes name) in one library, each library's
+#     API exported (NAPPGUI_SHARED, NAPPGUI_BUILD_<LIB>_LIB), the rest hidden; sewer and osbs Linux's; the
+#     patches in recipes/nappgui; its web view the backend's, on NetSurf's engine (libnsembed.so.0); its
+#     headers in include/nappgui (draw2d/dprint.h, the backend's printing, among them);
 #   - libpim.so.0 (lib/pim, X11d): Calendar's, Contacts' and Reminders' items, on libical;
 #   - its demos hello and guihello (gate nap0);
 #   - the applications in apps/ (Notepad: Scintilla 5.6.7 and Lexilla 5.5.4 on its own NAppGUI platform),
@@ -31,10 +34,11 @@ OUT = os.path.join(gemx.OUT, 'nappgui')
 OBJ = os.path.join(gemx.OBJ, 'nappgui')
 NRC = os.path.join(hostw.HOST, 'bin', 'nrc.exe')
 APPS = ['notepad', 'calendar', 'contacts', 'reminders', 'notes', 'preview', 'activity',
-        'screenshot', 'archives', 'movies']  # apps/NAME -> Name.gbx/Name.prg
+        'screenshot', 'archives', 'movies', 'netsurf']  # apps/NAME -> Name.gbx/Name.prg
+NATURAL = {'netsurf': 'NetSurf'}            # (a name's own capitals)
 # the documents each opens, its NAME.inf's types: the Desktop opens them with it (X11f0)
 TYPES = {'notepad': '*.txt,*.md,*.c,*.h,*.cc,*.cpp,*.py,*.sh,*.inf,*.ini,*.conf,*.log,*.json,*.xml,*.css,*.js',
-         'calendar': '*.ics', 'contacts': '*.vcf,*.vcard',
+         'calendar': '*.ics', 'contacts': '*.vcf,*.vcard', 'netsurf': '*.html,*.htm,*.xhtml',
          'preview': '*.pdf,*.png,*.jpg,*.jpeg,*.gif,*.bmp,*.ico,*.tif,*.tiff,*.svg',
          'movies': '*.mp4,*.m4v,*.mkv,*.webm,*.mov,*.avi,*.mpg,*.mpeg,*.ogv,*.ts,*.mp3,*.ogg,*.oga,*.opus,*.flac,*.wav,'
                    '*.m4a,*.aac',
@@ -52,12 +56,34 @@ def src():
     return os.path.join(pkg.unpack('nappgui'), 'src')
 
 
-def gtk(what):
-    env = pkg.tool_env()
-    r = subprocess.run([env['PKG_CONFIG'], what, 'gtk+-3.0'], env=env, capture_output=True, text=True)
-    if r.returncode:
-        die('pkg-config gtk+-3.0: ' + r.stderr)
-    return r.stdout.split()
+BACKEND = os.path.join(REPO, 'gem', 'nappgui')     # OpenTOS's backend over the AES: draw2d, osgui, osapp
+BACKEND_LIBS = ('draw2d', 'osgui', 'osapp')
+
+
+def backend(d):
+    """the backend put in the source tree d as <lib>/opentos (its includes name those folders), dprint.h beside
+    draw2d's headers; again each build, a file of it changed or not"""
+    for l in BACKEND_LIBS:
+        to = os.path.join(d, l, 'opentos')
+        if os.path.isdir(to):
+            hostw.rmtree(to)
+        os.makedirs(to)
+        for f in os.listdir(os.path.join(BACKEND, l)):
+            if f == 'dprint.h':
+                continue
+            shutil.copy2(os.path.join(BACKEND, l, f), os.path.join(to, f))
+    shutil.copy2(os.path.join(BACKEND, 'draw2d', 'dprint.h'), os.path.join(d, 'draw2d', 'dprint.h'))
+
+
+def gem_cflags():
+    """GEM's headers and cairo's, for the backend and the programs (<aes.h>, <vdi.h>, <nappaes.h>, <look.h>)"""
+    return [f for f in gemx.gem_flags() if f.startswith('-I')] + ['-I' + os.path.join(REPO, 'gem', 'lib', 'nappaes')]
+
+
+def gem_libs():
+    gout = os.path.join(gemx.OUT, 'gem')
+    return ['-L' + gout, '-L' + os.path.join(gemx.OUT, 'tos'), '-Wl,-rpath-link,' + gout,
+            '-Wl,-rpath-link,' + os.path.join(gemx.OUT, 'tos')]
 
 
 def compile_all(items, objdir):
@@ -141,24 +167,27 @@ def nrc():
 def lib():
     """libnappgui.so.1 and its headers"""
     d = src()
-    base = ['-I' + d] + gtk('--cflags') + ['-D__GTK3_TOOLKIT__', '-D__GEMX__', '-DNAPPGUI_SHARED', '-DNDEBUG', '-fvisibility=hidden',
-                                           '-Wno-deprecated-declarations', '-w'] + \
+    backend(d)
+    gout = os.path.join(gemx.OUT, 'gem')
+    if not os.path.exists(os.path.join(gout, 'libnappaes.so')):
+        gemx.gem()
+    base = ['-I' + d, '-D__GEMX__', '-D_GNU_SOURCE', '-DNAPPGUI_SHARED', '-DNDEBUG', '-fvisibility=hidden', '-w'] + \
+        gem_cflags() + ['-I' + os.path.join(REPO, 'recipes', 'netsurf', 'embed')] + \
         ['-DNAPPGUI_BUILD_%s_LIB' % l.upper() for l in LIBS]
     items = []
     for l in LIBS:
-        for sub in ('', 'unix', 'linux', 'gtk'):
+        for sub in ('', 'unix', 'linux', 'opentos'):
             for f in sorted(glob.glob(os.path.join(d, l, sub, '*.c')) + glob.glob(os.path.join(d, l, sub, '*.cpp'))):
-                if l == 'osgui' and sub == 'gtk' and os.path.basename(f) == 'osweb.c':
-                    continue                # WebKitGTK's: GemBSD's web view on NetSurf's engine instead (below)
+                if l == 'osbs' and sub == 'opentos':
+                    continue                # (none: osbs is Linux's)
                 items.append((f, base + ['-I' + os.path.join(d, l)] + (['-fno-exceptions'] if f.endswith('.cpp') else [])))
-    # the web view (GemBSD's N8c): NetSurf's engine, libnsembed.so.0, loaded when a program shows one
-    items.append((os.path.join(REPO, 'recipes', 'nappgui', 'osweb.c'),
-                  base + ['-I' + os.path.join(d, 'osgui'), '-I' + os.path.join(REPO, 'recipes', 'netsurf', 'embed')]))
     objs = compile_all(items, os.path.join(OBJ, 'lib'))
     ld = os.path.join(OUT, 'lib')
     os.makedirs(ld, exist_ok=True)
     so = os.path.join(ld, 'libnappgui.so.1')
-    link(['-shared', '-Wl,-soname,libnappgui.so.1', '-o', so] + objs + gtk('--libs') + ['-lcurl', '-lm', '-pthread'],
+    # its web view's engine, libnsembed.so.0, loaded when a program shows one (dlopen: no link to it)
+    link(['-shared', '-Wl,-soname,libnappgui.so.1', '-Wl,--no-undefined', '-o', so] + objs + gem_libs() +
+         ['-lnappaes', '-laes', '-lvdi', '-ltos', '-lcairo', '-lfreetype', '-lcurl', '-lm', '-pthread', '-ldl'],
          'libnappgui.so.1')
     shutil.copyfile(so, os.path.join(ld, 'libnappgui.so'))
     inc = os.path.join(OUT, 'include', 'nappgui')
@@ -218,12 +247,12 @@ def program(name, srcs, exe, extra_inc=(), libs=(), packs_from=None, res_from=()
         if r.returncode or not os.path.exists(c):
             die('%s: nrc %s:\n%s' % (name, os.path.basename(rd), (r.stdout + r.stderr)[-1500:]))
         items.append((c, []))
-    fl = ['-I' + os.path.join(OUT, 'include', 'nappgui'), '-I' + src_dir, '-I' + gen, '-D__GTK3_TOOLKIT__',
-          '-DNAPPGUI_SHARED', '-DNDEBUG', '-Wno-deprecated-declarations'] + gtk('--cflags') + list(extra_inc)
+    fl = ['-I' + os.path.join(OUT, 'include', 'nappgui'), '-I' + src_dir, '-I' + gen, '-D__GEMX__',
+          '-DNAPPGUI_SHARED', '-DNDEBUG'] + gem_cflags() + list(extra_inc)
     objs = compile_all([(s, fl + e) for s, e in items], os.path.join(OBJ, name))
     os.makedirs(os.path.dirname(exe), exist_ok=True)
     link(['-fPIE', '-pie', '-o', exe] + objs + ['-L' + os.path.join(OUT, 'lib'), '-lnappgui'] + list(libs) +
-         gtk('--libs') + ['-lm'], name)
+         gem_libs() + ['-lm'], name)
     print('nappgui: %s (%d bytes)' % (os.path.relpath(exe, OUT), os.path.getsize(exe)))
     return exe
 
@@ -258,17 +287,19 @@ def apps():
                          '-I' + os.path.join(lex, 'include'), '-I' + os.path.join(lex, 'lexlib')]
             libs += ['-lcairo', '-lfreetype', '-lfontconfig']
         res_from = ()
-        if name == 'preview':               # (Poppler's GLib side, X11f1)
+        if name == 'preview':               # (Poppler's GLib side, X11f1; gdk-pixbuf's image loaders, no GTK)
             env = pkg.tool_env()
-            r = subprocess.run([env['PKG_CONFIG'], '--cflags', '--libs', 'poppler-glib'], env=env, capture_output=True,
-                               text=True)
+            r = subprocess.run([env['PKG_CONFIG'], '--cflags', '--libs', 'poppler-glib', 'gdk-pixbuf-2.0'], env=env,
+                               capture_output=True, text=True)
             if r.returncode:
-                die('preview: pkg-config poppler-glib: ' + r.stderr)
+                die('preview: pkg-config poppler-glib gdk-pixbuf-2.0: ' + r.stderr)
             flags = r.stdout.split()
             extra_inc += [f for f in flags if f.startswith('-I')]
             libs += [f for f in flags if f.startswith(('-L', '-l'))]
         if name == 'archives':              # (libarchive, X11f4)
             libs += ['-larchive']
+        if name == 'screenshot':            # (cairo's PNG files)
+            libs += ['-lcairo']
         if name == 'movies':                # (libmpv, X11g)
             libs += ['-lmpv']
         if name in PIM_APPS:
@@ -279,7 +310,15 @@ def apps():
             extra_inc = ['-I' + os.path.join(REPO, 'lib', 'pim'), '-I' + ui]
             libs += ['-lpim', '-pthread']
             res_from = (ui,)
-        nat = name.capitalize()             # natural names (GemBSD's user decision, 2026-11-13)
+        if name == 'netsurf':               # (NetSurf's engine, libnsembed.so.0: tools/netsurf.py, 2026-11-17)
+            import netsurf
+            if not os.path.exists(os.path.join(netsurf.OUT, 'lib', 'libnsembed.so.0')):
+                netsurf.build()
+            nl = os.path.join(netsurf.OUT, 'lib')
+            extra_inc += ['-I' + os.path.join(netsurf.OUT, 'include'),
+                          '-I' + os.path.join(REPO, 'recipes', 'netsurf', 'embed')]
+            libs += ['-L' + nl, '-Wl,-rpath-link,' + nl, '-l:libnsembed.so.0', '-lcairo']
+        nat = NATURAL.get(name, name.capitalize())      # natural names (GemBSD's user decision, 2026-11-13)
         b = os.path.join(out, nat + '.gbx')
         program(name, srcs, os.path.join(b, nat + '.prg'),
                 extra_inc=gemx.gem_flags() + extra_inc + ['-I' + d, '-I' + os.path.join(gemx.GEM, 'desktop'),

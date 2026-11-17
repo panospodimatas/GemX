@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import base0  # noqa: E402
+import nap0  # noqa: E402
 import pim0  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app6')
@@ -101,7 +102,7 @@ def main(argv):
             pim0.put(open(os.environ['APP6_LIB'], 'rb').read(), '/tmp/lib/libnappgui.so.1', '755')
             env = 'LD_LIBRARY_PATH=/tmp/lib '
 
-        base0.ssh('cd /tmp; (%sGTK_GEMX_MENU_TRACE=1 NAPPGUI_TRACE=1 %s /X %s +/tmp/cards.vcf > /tmp/%s 2>&1) '
+        base0.ssh('cd /tmp; (%sNAPPGUI_TRACE=1 %s /X %s +/tmp/cards.vcf > /tmp/%s 2>&1) '
                   '</dev/null >/dev/null 2>&1 &' % (env, GEM, prg, LOG), timeout=30)
         text = wait_log(r'^CONTACTS: imported', 90)
         check('Contacts ready; the .vcf named imported (3 cards)',
@@ -109,11 +110,8 @@ def main(argv):
               re.search(r'^CONTACTS: imported 3 from /tmp/cards.vcf$', text, re.M), text[-600:])
         time.sleep(2)
         key('ret')                                  # (the message: OK)
-        text = wait_log(r'^GTKGEM: item Edit/', 20)
-        titles = []
-        for t in re.findall(r'^GTKGEM: item ([^/\n]+)/', text, re.M):
-            if t not in titles:
-                titles.append(t)
+        text = wait_log(r'^NAPPGUI: menu bar .*"Edit"', 20)
+        titles = nap0.bar_titles(text)     # (NAppGUI over the AES: its bar's titles)
         check("its menus in GEM's bar under its name (%s)" % ', '.join(titles),
               titles[:1] == ['Contacts'] and all(t in titles for t in ('File', 'Edit')), text[-400:])
 

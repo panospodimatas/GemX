@@ -204,9 +204,12 @@ def add(stage, spec, gem_out):
                 copy(p, 'lib/' + f)                 # a linker script (libc++.so: libc++.so.1 and libc++abi)
     # GEM's SDK
     gi = os.path.join(sb, 'GEM', 'include')
-    for d in ('gem/lib/aes', 'gem/lib/vdi', 'gem/lib/theme', 'gem/lib/sys', 'gem/lib/gemlib', 'lib/tos/include'):
+    for d in ('gem/lib/aes', 'gem/lib/vdi', 'gem/lib/theme', 'gem/lib/sys', 'gem/lib/gemlib', 'lib/tos/include',
+              'gem/lib/nappaes'):
         src = os.path.join(REPO, *d.split('/'))
         for f in sorted(os.listdir(src)):
+            if d == 'gem/lib/nappaes' and f != 'nappaes.h':
+                continue                            # (NappAES's own: nappaes_int.h, gtkbox.h)
             if f.endswith('.h') and not os.path.exists(os.path.join(gi, f)):
                 copy(os.path.join(src, f), 'GEM/include/' + f)
     for d in ('gem/lib/gemlib/mint', 'lib/tos/include/mint'):     # <mint/osbind.h>, <mint/cookie.h> ...
@@ -226,7 +229,7 @@ def add(stage, spec, gem_out):
             rel = 'GEM/include/' + ('' if sub == '.' else sub + '/') + f
             if not os.path.exists(os.path.join(sb, *rel.split('/'))):     # (<portab.h>: gemlib's, above)
                 copy(os.path.join(root, f), rel)
-    for n in ('aes', 'vdi', 'gem', 'tos') + gemlibs.LIBS:
+    for n in ('aes', 'vdi', 'gem', 'tos', 'nappaes') + gemlibs.LIBS:
         link('GEM/lib/lib%s.so' % n, 'lib%s.so.0' % n)
     # GNU make
     make = os.path.join(pkg.DEST, 'make', 'usr', 'bin', 'make')

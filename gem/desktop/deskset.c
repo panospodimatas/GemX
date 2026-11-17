@@ -249,7 +249,7 @@ static const char *const scr_modes[] = { NULL, "640 x 480", "800 x 600", "1024 x
 #define SCREEN_INF      pref_path("SCREEN.INF")
 #define WEB_INF         pref_path("WEB.INF")       /* N12b3 (D20): the web browser, openurl's */
 #define WEB_WPE         "/System/bin/netsurf-wpe"
-#define WEB_NS          "/System/bin/netsurf-gtk3"
+#define WEB_NS          "/Applications/NetSurf.gbx/NetSurf.prg"     /* (NAppGUI's, apps/netsurf) */
 
 /* The locales, as a phone lists them: each language with its region, in its own words -- the UTF-8 locale
  * (LANG, "el_GR.UTF-8"); C9b5c: the region's formats -- the date's and time's as OpenTOS's _IDT has them

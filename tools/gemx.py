@@ -5,7 +5,7 @@
 #   py -I tools\gemx.py libtos       lib/tos -> D:\claudelocal\gemx\out\gemx\tos:
 #                                    libtos.so.0 (and libtos.so for links), include\ (osbind.h ...)
 #   py -I tools\gemx.py netcon       cli/ -> out\gemx\netcon\NetCon (/System/GEM/bin)
-#   py -I tools\gemx.py gem          gem/ -> out\gemx\gem: libvdi, libaes, libgem, GEM.PRG
+#   py -I tools\gemx.py gem          gem/ -> out\gemx\gem: libvdi, libaes, libgem, libnappaes, GEM.PRG
 #
 # The flags are every Gem-X program's (plan section 9, tools/pkg.py's environment), with
 # -Wall -Wextra -Werror.  libtos goes in /System/GEM/lib (D26), where musl's loader looks
@@ -114,6 +114,7 @@ VDI_SRC = ['lib/vdi/%s.c' % f for f in ('vdi', 'vditext', 'vdiraster', 'vdiinput
 AES_SRC = ['lib/aes/%s.c' % f for f in ('aes', 'xlate', 'objc', 'rsrc', 'form', 'menu', 'graf', 'shel', 'fsel', 'wdlg',
                                         'fnts', 'edit', 'editdraw', 'look', 'colorsel', 'pdlg', 'egl', 'aesx')] + \
     ['lib/theme/theme.c']
+NAPPAES_SRC = ('nappaes', 'edit', 'views', 'choose', 'buttons', 'scrollbar')     # gem/lib/nappaes (OpenTOS's)
 SERVER_SRC = ['server/%s.c' % f for f in ('gem', 'wind', 'menu', 'shel', 'display', 'display_kms', 'keyb', 'mouse')] + \
     ['lib/aes/%s.c' % f for f in ('objc', 'editdraw', 'look')] + ['lib/theme/theme.c']
 GEM_CFLAGS = ['-std=gnu11', '-D_GNU_SOURCE', '-D__GEMX__', '-Wno-sign-compare', '-Wno-unused-function',
@@ -169,6 +170,10 @@ def gem():
     # gemlib's interface (<gem.h>, its mt_ calls): libgem.so.0 over libaes and libvdi
     shared('gem', ['lib/gemlib/gemlib.c', 'lib/gemlib/mt.c'], ('aes', 'vdi', 'tos'),
            ['-D__GEMLIB_SLB', '-I' + os.path.join(GEM, 'lib', 'gemlib')] + gem_flags())
+    # NappAES (OpenTOS's D84): the widgets GEM's AES lacks -- edit fields, combo boxes, views, scroll bars --
+    # libnappaes.so.0 over libaes and libvdi, <nappaes.h>; NAppGUI's backend draws its controls with it
+    shared('nappaes', ['lib/nappaes/%s.c' % f for f in NAPPAES_SRC], ('aes', 'vdi', 'tos'),
+           ['-I' + os.path.join(GEM, 'lib', 'nappaes')] + gem_flags())
     objs = compile_all(env, [os.path.join(GEM, *s.split('/')) for s in SERVER_SRC], os.path.join(obj, 'server'),
                        ['-fPIE'] + gem_flags())
     exe = os.path.join(out, 'GEM.PRG')

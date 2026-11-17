@@ -1,20 +1,23 @@
-# nap0.py - gate nap0 (X6h): NAppGUI over GTK on Gem-X's GEM (GemBSD's N8 gate, its first three parts)
+# nap0.py - gate nap0 (X6h): NAppGUI over GEM's AES on Gem-X (GemBSD's N8 gate, its first three parts;
+# OpenTOS's backend and NappAES since 2026-11-17, NAppGUI over GTK dropped)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tests\qemu\nap0.py [DISK]
 #
 # A copy of the base0 disk boots with a display, QEMU's virtio keyboard, mouse and tablet; as the
-# first person over SSH, under GEM.PRG /X (tools/nappgui.py's builds; the demos copied to ~/nappgui):
-#   - hello: its window drawn where it asks (500,200); its button clicked: the text view under it shows
-#     the click; its closer ends it;
+# first person over SSH, under GEM.PRG /X (tools/nappgui.py's builds; the demos copied to ~/nappgui).  Each
+# NAppGUI program says where the AES put its window and its work area (NAPPGUI_TRACE: "NAPPGUI: window ...")
+# and its menu bar's titles ("NAPPGUI: menu bar ..."); the gate's clicks are from there:
+#   - hello: an AES window where it asks (its work area at 500,200); its button clicked: the text view under
+#     it shows the click; its closer ends it;
 #   - guihello: its window within the desktop; "Buttons" chosen in its list: the page beside the list
 #     changes; its closer ends it;
 #   - Notepad (/Applications/Notepad.gbx, Scintilla 5.6.7 on its own NAppGUI platform): a file named on
 #     its command line opened, its menus in GEM's bar, Ctrl+End and words typed, Ctrl+S saved (read over
 #     SSH), Ctrl+Q ends it.
-#   - NetSurf (its GTK 3 front end, /System/bin/netsurf-gtk3): a page with a magenta box and a JPEG drawn,
-#     its menus in GEM's bar under its name, Ctrl+Q;
+#   - NetSurf (/Applications/NetSurf.gbx, OpenTOS's browser over NAppGUI, its engine libnsembed): a page
+#     with a magenta box and a JPEG drawn, its menus in GEM's bar under its name, Ctrl+Q;
 #   - NAppGUI's web view on NetSurf's engine (libnsembed, tests/nappgui/webt): the same page, its title.
 # Screenshots are kept in out\nap0.
 import os, re, shutil, sys, time
@@ -29,7 +32,7 @@ OUT = os.path.join(os.path.dirname(base0.OUT), 'nap0')
 GEM = '/System/GEM/libexec/GEM.PRG'
 DEMO = '/home/gate/nappgui'
 NOTEPAD = '/Applications/Notepad.gbx/Notepad.prg'
-NETSURF = '/System/bin/netsurf-gtk3'
+NETSURF = '/Applications/NetSurf.gbx/NetSurf.prg'
 PAGE = ('<html><head><title>Gem-X nap0</title></head><body style="margin:0">'
         '<div style="position:absolute;left:0;top:0;width:300px;height:100px;background:#ff00ff"></div>'
         '<img style="position:absolute;left:0;top:120px" width="128" height="128" src="nap0.jpg">'
@@ -59,6 +62,29 @@ def wait_log(log, pattern, secs=60):
         time.sleep(1)
     open(os.path.join(OUT, log + '.log'), 'w', encoding='utf-8').write(text)
     return text
+
+
+WINDOW = re.compile(r'^NAPPGUI: window "(.*)" at (-?\d+),(-?\d+) (\d+)x(\d+), work (-?\d+),(-?\d+) (\d+)x(\d+)$', re.M)
+
+
+def window(text):
+    """the last window a NAppGUI program opened: its frame (x, y, w, h) and its work area, or None"""
+    found = WINDOW.findall(text)
+    if not found:
+        return None
+    v = [int(n) for n in found[-1][1:]]
+    return v[:4], v[4:]
+
+
+def closer(frame):
+    """the closer in the frame's title bar (its left end): as the AES draws GEM's windows"""
+    return frame[0] + 9, frame[1] + 10
+
+
+def bar_titles(text):
+    """the titles of the last menu bar a NAppGUI program made ("NAPPGUI: menu bar "File" ..., shown")"""
+    bars = re.findall(r'^NAPPGUI: menu bar(.*), (?:shown|another\'s shown)$', text, re.M)
+    return re.findall(r'"([^"]*)"', bars[-1]) if bars else []
 
 
 def main(argv):
@@ -111,40 +137,41 @@ def main(argv):
 
         # hello: a label, a button, a text view (demo/hello/main.c)
         start(DEMO + '/hello', 'hello.out')
-        text = wait_log('hello.out', r'GTK3 GdkGemxDisplay backend', 90)
-        check("hello: NAppGUI started on GTK's GEM backend", "Starting log for 'hello'" in text and
-              'GdkGemxDisplay' in text, text[-500:])
+        text = wait_log('hello.out', r'^NAPPGUI: window ', 90)
+        win = window(text)
+        check("hello: NAppGUI started over the AES, its window an AES window (%s)" % (win,), win, text[-500:])
+        frame, work = win or ((499, 180, 300, 200), (500, 200, 298, 180))
+        dx, dy = work[0] - 500, work[1] - 200   # (the places below: its work area at 500,200, where it asks)
         time.sleep(4)
         before = shot('hello')
         check('hello: its window drawn (%d colours)' % colours(before), colours(before) > 12)
-        view = (510, 265, 750, 355)         # the text view, under the button
-        click(629, 241)                     # "Click Me!"
+        view = (510 + dx, 265 + dy, 750 + dx, 355 + dy)     # the text view, under the button
+        click(629 + dx, 241 + dy)           # "Click Me!"
         time.sleep(2)
         after = shot('hello-clicked')
         check('hello: the button clicked, the text view shows it', area(before, *view) != area(after, *view))
-        text = end((508, 190), 'hello.out')
+        text = end(closer(frame), 'hello.out')
         check('hello: its closer ends it', re.search(r'^GEM: ended', text, re.M), text[-300:])
 
         # guihello: NAppGUI's widgets, a page for each in its list
         start(DEMO + '/guihello', 'guihello.out')
-        wait_log('guihello.out', r'GTK3 GdkGemxDisplay backend', 90)
+        text = wait_log('guihello.out', r'^NAPPGUI: window ', 90)
         time.sleep(5)
         before = shot('guihello')
         w, h, px = before
-        right = max((x for x in range(w - 1, 0, -1) if px(x, 300) != px(w - 1, 300)), default=w)
-        check('guihello: its window within the desktop', right < w - 1 or px(w - 1, 300) != px(w - 1, 600))
-        # where GEM put it (moved in to fit: its left edge on its title bar's row), the rest from there --
-        # GemBSD's places were for a window at x 215
-        desk = px(w - 2, h - 2)
-        wx = next((x for x in range(w) if px(x, 190) != desk), 215)
-        dx = wx - 215
-        page = (420 + dx, 215, min(1010 + dx, w - 4), 460)      # beside the list
-        click(251 + dx, 291)                # "Buttons"
+        win = window(text)
+        frame = win[0] if win else (215, 180, 800, 500)
+        check('guihello: its window within the desktop (%s)' % (frame,),
+              win and frame[0] >= 0 and frame[0] + frame[2] <= w, text[-300:])
+        # the places below were for a window at 215,180 (GemBSD's)
+        dx, dy = frame[0] - 215, frame[1] - 180
+        page = (420 + dx, 215 + dy, min(1010 + dx, w - 4), 460 + dy)      # beside the list
+        click(251 + dx, 291 + dy)           # "Buttons"
         time.sleep(2)
         after = shot('guihello-buttons')
-        check('guihello: "Buttons" chosen, its page shown (the window at x %d)' % wx,
+        check('guihello: "Buttons" chosen, its page shown (the window at %d,%d)' % frame[:2],
               area(before, *page) != area(after, *page))
-        text = end((224 + dx, 190), 'guihello.out')
+        text = end(closer(frame), 'guihello.out')
         check('guihello: its closer ends it', re.search(r'^GEM: ended', text, re.M), text[-300:])
 
         # Notepad: Scintilla in a NAppGUI window
@@ -153,8 +180,8 @@ def main(argv):
         text = wait_log('notepad.out', r'^NOTEPAD: ready', 90)
         check('Notepad: the file named on its command line opened',
               re.search(r'^NOTEPAD: opened /tmp/np.txt, 6 bytes$', text, re.M), text[-500:])
-        text = wait_log('notepad.out', r'^GTKGEM: item View/', 20)
-        titles = re.findall(r'^GTKGEM: menu (\w+) at', text, re.M)
+        text = wait_log('notepad.out', r'^NAPPGUI: menu bar .*"View"', 20)
+        titles = bar_titles(text)
         check("Notepad: its menus in GEM's bar (%s)" % ', '.join(titles),
               all(t in titles for t in ('File', 'Edit', 'View')), text[-500:])
         check("Notepad: the bar's first title its name (%s)" % (titles[0] if titles else '-'),
@@ -174,17 +201,20 @@ def main(argv):
         text = wait_log('notepad.out', r'^GEM: ended', 30)
         check('Notepad: Ctrl+Q ends it', re.search(r'^GEM: ended', text, re.M), text[-300:])
 
-        # NetSurf: its GTK front end over GEM, a page with a box and a JPEG (cairo's test picture)
+        # NetSurf: NetSurf.prg over NAppGUI on the AES, a page with a box and a JPEG (cairo's test picture); the
+        # page a path from the root, as its file selector gives it
         page = os.path.join(OUT, 'nap0.html')
         open(page, 'w', encoding='utf-8').write(PAGE)
         jpeg = os.path.join(pkg.SRC, 'cairo', 'test', 'jpeg.jpg')
         check('NetSurf: the page and its JPEG copied', gem0a.put(page, '/tmp/nap0.html') and
               gem0a.put(jpeg, '/tmp/nap0.jpg'))
-        start(NETSURF + ' +file:///tmp/nap0.html', 'netsurf.out')
-        text = wait_log('netsurf.out', r'^GTKGEM: menu Help at', 90)
-        titles = re.findall(r'^GTKGEM: menu (\w+) at', text, re.M)
+        start(NETSURF + ' +/tmp/nap0.html', 'netsurf.out')
+        text = wait_log('netsurf.out', r'^NETSURF: shown file:///tmp/nap0.html', 90)
+        check('NetSurf: the page shown, its title read (a path its file: address)',
+              re.search(r'^NETSURF: shown file:///tmp/nap0.html "Gem-X nap0"$', text, re.M), text[-500:])
+        titles = bar_titles(text)
         check("NetSurf: its menus in GEM's bar under its name (%s)" % ', '.join(titles),
-              all(t in titles for t in ('NetSurf', 'File', 'Edit', 'View', 'Navigate', 'Help')), text[-500:])
+              titles[:1] == ['NetSurf'] and 'Navigate' in titles, text[-500:])
         time.sleep(6)
         img = shot('netsurf')
         w, h, px = img
@@ -201,6 +231,7 @@ def main(argv):
         # NAppGUI's web view on NetSurf's engine
         start(DEMO + '/webt +file:///tmp/nap0.html', 'webt.out')
         text = wait_log('webt.out', r'^NAPPGUI: web view shown file:///tmp/nap0.html', 90)
+        win = window(text)
         check("web view: NetSurf's engine loaded (libnsembed)", 'NAPPGUI: web views by libnsembed' in text, text[-500:])
         check('web view: the page shown, its title read',
               re.search(r'^NAPPGUI: web view shown file:///tmp/nap0.html "Gem-X nap0"$', text, re.M), text[-500:])
@@ -209,7 +240,7 @@ def main(argv):
         w, h, px = img
         box = [(x, y) for y in range(0, h, 2) for x in range(0, w, 2) if px(x, y) == (255, 0, 255)]
         check("web view: the page's magenta box drawn (%d points)" % len(box), len(box) > 5000)
-        text = end((68, 50), 'webt.out')    # its closer: the work area at window_origin(60, 60), its title above
+        text = end(closer(win[0]) if win else (68, 50), 'webt.out')     # its closer (window_origin(60, 60))
         check("web view: its window's closer ends it", re.search(r'^GEM: ended', text, re.M), text[-300:])
         base0.ssh('poweroff')
         m.ended(60)

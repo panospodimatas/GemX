@@ -210,7 +210,7 @@ def add_gemx_gem(st):
     /System/GEM/libexec (X5)."""
     import gemx
     out = gemx.gem()
-    for n in ('libvdi', 'libaes', 'libgem'):
+    for n in ('libvdi', 'libaes', 'libgem', 'libnappaes'):
         st.put_file(os.path.join(out, n + '.so.0'), 'System/GEM/lib/%s.so.0' % n, 'gemx-gem')
     # the GEM libraries beyond gemlib, OpenTOS's (tools/gemlibs.py): CF-Lib, WinDom, FlyDials, BGI
     import gemlibs
@@ -300,8 +300,6 @@ def add_gemx_nappgui(st):
 # Desktop opens it in a Console window, which closes when it ends
 LINK_BUNDLES = [('Midnight Commander', 'System/bin/mc', 'org.midnight-commander.mc', 'mc', 'console',
                  'Midnight Commander, GNU mc (GPL-3.0-or-later), in a Console window'),
-                ('NetSurf', 'System/bin/netsurf-gtk3', 'org.netsurf-browser.netsurf', 'netsurf', None,
-                 'NetSurf 3.11, its GTK 3 front end and its own engine (GPL-2.0)'),
                 ('Numbers', 'System/bin/gnumeric', 'org.gnome.gnumeric', 'gnumeric', None,
                  'Numbers: Gnumeric 1.12.61 on goffice 0.10.61 (GPL-2.0-or-later); xlsx, ods, csv (D23)'),
                 ('Mail', 'System/bin/claws-mail', 'org.claws-mail.claws-mail', 'claws', None,
@@ -337,15 +335,15 @@ def add_link_bundles(st):
 
 
 def add_gemx_netsurf(st):
-    """NetSurf (tools/netsurf.py, X6): libnetsurf.so.0 and libnsembed.so.0 (NAppGUI's web view loads it) in
-    /System/lib, netsurf-gtk3 in /System/bin, its resources in /System/share/netsurf; NetSurf.gbx a link bundle"""
+    """NetSurf's engine (tools/netsurf.py, X6): libnetsurf.so.0 and libnsembed.so.0 in /System/lib, its resources
+    in /System/share/netsurf -- NetSurf.gbx is a NAppGUI application (apps/netsurf, gemx-nappgui) on it since
+    2026-11-17, in place of NetSurf's GTK 3 program; NAppGUI's web view loads it, NetsurfWPE shares the resources"""
     import netsurf
     out = netsurf.OUT
-    if not os.path.exists(os.path.join(out, 'bin', 'netsurf-gtk3')):
+    if not os.path.exists(os.path.join(out, 'lib', 'libnsembed.so.0')):
         netsurf.build()
     for f in ('libnetsurf.so.0', 'libnsembed.so.0'):
         st.put_file(os.path.join(out, 'lib', f), 'System/lib/' + f, 'gemx-netsurf')
-    st.put_file(os.path.join(out, 'bin', 'netsurf-gtk3'), 'System/bin/netsurf-gtk3', 'gemx-netsurf')
     share = os.path.join(out, 'share', 'netsurf')
     for root, dirs, files in os.walk(share):
         rel = os.path.relpath(root, share).replace(os.sep, '/')

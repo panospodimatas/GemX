@@ -38,7 +38,7 @@ def wpe_flags():
 
 def module():
     gout = os.path.join(gemx.OUT, 'gem')
-    fl = gemx.gem_flags() + wpe_flags() + nappgui.gtk('--cflags') + ['-std=gnu11', '-fPIC', '-fvisibility=hidden',
+    fl = gemx.gem_flags() + wpe_flags() + netsurf.gtk('--cflags') + ['-std=gnu11', '-fPIC', '-fvisibility=hidden',
                                                                      '-DG_LOG_DOMAIN="WPEPlatformGemX"']
     objs = nappgui.compile_all([(os.path.join(WPE, 'wpe-platform-gemx.c'), fl)], os.path.join(OBJ, 'module'))
     mods = os.path.join(OUT, 'lib', 'wpe-platform-2.0', 'modules')
@@ -82,7 +82,7 @@ def netsurf_wpe():
     os.makedirs(os.path.dirname(exe), exist_ok=True)
     nappgui.link(['-fPIE', '-pie', '-o', exe] + fe + mine + ['-Wl,--export-dynamic-symbol=' + p for p in NSWPE_EXPORTS] +
                  ['-L' + ld, '-L' + gout, '-Wl,-rpath-link,' + gout, '-Wl,-rpath-link,' + os.path.join(gemx.OUT, 'tos'), '-lnetsurf', '-lWPEWebKit-2.0', '-lsoup-3.0'] +
-                 nappgui.gtk('--libs') + ['-lm'], 'netsurf-wpe')
+                 netsurf.gtk('--libs') + ['-lm'], 'netsurf-wpe')
     dyn = subprocess.run([nm, '-D', '--defined-only', exe], capture_output=True, text=True).stdout
     if ' browser_window_create' not in dyn:
         die('netsurf-wpe: browser_window_create is not exported')

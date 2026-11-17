@@ -453,9 +453,10 @@ API void nsembed_fini(void)
 
 static nserror make_url(const char *text, struct nsurl **url)
 {
-	/* a GEMDOS name is a file: address, the rest NetSurf's own guess (search_web_omni) */
-	if (((text[0] >= 'A' && text[0] <= 'Z') || (text[0] >= 'a' && text[0] <= 'z')) && text[1] == ':' &&
-	    (text[2] == '\\' || text[2] == '/'))
+	/* a GEMDOS name -- Gem-X: or a path from the root, "/home/name/page.html" (NetSurf.prg's argument, its
+	 * file selector's choice) -- is a file: address, the rest NetSurf's own guess (search_web_omni) */
+	if ((((text[0] >= 'A' && text[0] <= 'Z') || (text[0] >= 'a' && text[0] <= 'z')) && text[1] == ':' &&
+	     (text[2] == '\\' || text[2] == '/')) || text[0] == '/')
 		return netsurf_path_to_nsurl(text, url);
 	if (nsurl_create(text, url) == NSERROR_OK && strchr(text, ':') != NULL)
 		return NSERROR_OK;

@@ -10,7 +10,8 @@
 #     the page loaded, its title as its JavaScript set it (fib(20), Greek upper case), the page drawn in
 #     NetSurf's window (its green link block on the screen);
 #   - the link clicked: the second page loaded (the window's input reaching WebKit);
-#   - NetSurf (/System/bin/netsurf-gtk3, its own engine) started beside it: both browsers on the screen;
+#   - NetSurf (/Applications/NetSurf.gbx: OpenTOS's browser over NAppGUI on the AES, NetSurf's own engine,
+#     since 2026-11-17) started beside it: its page shown, both browsers on the screen;
 #   - a GTK program's link (tests/gtk/openlink: GIO's default for http) opened in the browser the Desktop's
 #     Settings chose (~/.config/gemx/WEB.INF): NetSurf, then NetsurfWPE (gemx-web.desktop, openurl);
 #   - NetsurfWPE closed by its window's closer: GEM.PRG /X ends, and NetSurf's URL history (shared by both
@@ -25,9 +26,10 @@ sys.path.insert(0, os.path.join(REPO, 'tools'))
 import base0  # noqa: E402
 import gem0a  # noqa: E402
 import gemx  # noqa: E402
-import nappgui  # noqa: E402
+import netsurf  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'web1')
+NETSURF = '/Applications/NetSurf.gbx/NetSurf.prg'
 GEM = '/System/GEM/libexec/GEM.PRG'
 WEB = '/home/gate/web'
 LOG = '/tmp/nswpe.out'
@@ -50,7 +52,7 @@ def main(argv):
         sys.exit('web1: no %s (py -I tools\\mkdisk.py base0)' % src)
     os.makedirs(OUT, exist_ok=True)
     openlink = gemx.program([os.path.join(REPO, 'tests', 'gtk', 'openlink.c')], os.path.join(OUT, 'openlink'),
-                            ['-lgio-2.0', '-lgobject-2.0', '-lglib-2.0'], flags=nappgui.gtk('--cflags'))
+                            ['-lgio-2.0', '-lgobject-2.0', '-lglib-2.0'], flags=netsurf.gtk('--cflags'))
     disk = os.path.join(base0.OUT, 'run.img')
     shutil.copyfile(src, disk)
     shutil.copy(os.path.join(base0.QEMU_DIR, 'share', 'edk2-i386-vars.fd'), os.path.join(base0.OUT, 'efivars.fd'))
@@ -119,22 +121,25 @@ def main(argv):
               re.search(r'^NSWPE loaded file://%s/page2.html' % WEB, text, re.M) and
               re.search(r'^NSWPE title The second page$', text, re.M), text[-400:])
 
-        # NetSurf beside it, the right half
-        base0.ssh('cd /tmp; (/System/bin/netsurf-gtk3 --window_x=512 --window_y=40 --window_width=500 '
-                  '--window_height=560 file://%s/page.html > /tmp/netsurf.out 2>&1) </dev/null >/dev/null 2>&1 &' % WEB,
-                  timeout=30)
-        out = running(r'netsurf-gtk3 .*page\.html')
-        time.sleep(10)
+        # NetSurf beside it: NetSurf.prg, a GEM client of the session (its window where it asks, 30,40), its
+        # page a path from the root
+        base0.ssh('cd /tmp; (NAPPGUI_TRACE=1 %s %s/page.html > /tmp/netsurf.out 2>&1) </dev/null >/dev/null 2>&1 &'
+                  % (NETSURF, WEB), timeout=30)
+        out = running(r'NetSurf\.prg .*page\.html')
+        ns = wait_for(r'^NETSURF: shown file://%s/page.html' % WEB, secs=60, log='/tmp/netsurf.out')
+        check("NetSurf: its page shown (NetSurf.prg, NAppGUI over the AES)",
+              re.search(r'^NETSURF: shown file://%s/page.html' % WEB, ns, re.M), ns[-400:])
+        time.sleep(6)
         w, h, at = shot('side-by-side')
         left = len(set(at(x, y) for x in range(20, 480, 6) for y in range(120, 560, 6)))
         right = len(set(at(x, y) for x in range(540, 1000, 6) for y in range(120, 560, 6)))
-        check('both browsers on the screen, side by side (colours %d left, %d right)' % (left, right),
+        check('both browsers on the screen (colours %d left, %d right)' % (left, right),
               out and 'netsurf-wpe' in out and left > 8 and right > 8, out[-500:])
-        kill('netsurf-gtk3 .*page.html')
+        kill('NetSurf.prg .*page.html')
 
         # links from a GTK program (GIO): the browser the Desktop's Settings chose
         cfg = '/home/gate/.config/gemx'
-        for name, prog in (('netsurf', 'netsurf-gtk3'), ('netsurfwpe', 'netsurf-wpe')):
+        for name, prog in (('netsurf', 'NetSurf.prg'), ('netsurfwpe', 'netsurf-wpe')):
             base0.ssh('mkdir -p %s; printf "browser = %s\\n" > %s/WEB.INF' % (cfg, name, cfg), timeout=30)
             base0.ssh('cd /tmp; %s/openlink http://127.0.0.1:9/link-%s > /tmp/openlink.out 2>&1 </dev/null' % (WEB, name),
                       timeout=60)

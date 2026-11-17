@@ -1,41 +1,52 @@
 /*
- * NAppGUI's osgui on GemBSD's GTK backend: web views, by NetSurf's engine.
- * OpenTOS's (nappgui/src/osgui/opentos/osweb.c, MIT as NAppGUI's), GemBSD's (N8c):
- * built in place of upstream's src/osgui/gtk/osweb.c, which needs WebKitGTK.
+ * NAppGUI's osgui on OpenTOS: web views, by NetSurf's engine.
+ * OpenTOS port, MIT (as NAppGUI's); OpenTOS's NetSurf backend.
+ * Gem-X: the engine is libnsembed.so.0 (recipes/netsurf/embed), the scrap's
+ * paths Linux's -- in place of GemBSD's GTK web view (recipes/nappgui/osweb.c).
  *
  * File: osweb.c
  *
- * A web view is a custom view (osview) that libnsembed.so.0 -- NetSurf's
- * engine, pkgsrc/netsurf/embed's <netsurf/nsembed.h> -- draws in: the
- * view's OnDraw gives the engine its cairo context (dctx_native), its
- * mouse, wheel and keys go to the page, and the engine asks back for its
- * size, scroll and drawing.  The library is loaded at the first web view
- * (dlopen), so that a program without one never loads it; its timers and
- * fetches run in GLib's loop, every 20 ms while a page is there.  Without
- * libnsembed a web view is a box saying so, and the address it was asked
- * for.  The clipboard is GTK's, GEM's scrap folder on GemBSD (gem/gtk).
- * With NAPPGUI_TRACE in the environment: "NAPPGUI: web
- * view shown <address> "<title>"" each time a page is there, for gate nap0.
+ * A web view is a custom view (osview.c) that NETSURF.SLB -- NetSurf's
+ * engine, netsurf/netsurf/frontends/opentos/nsembed.h -- draws in: the
+ * view's OnDraw gives the engine its cairo context, its mouse, wheel and
+ * keys go to the page, and the engine asks back for its size, scroll
+ * and drawing.  The library is loaded at the first web view (dlopen),
+ * so that a program without one never loads it; its timers and fetches
+ * run in osgui's loop (_osweb_run, each round of evnt_multi).  Without
+ * NETSURF.SLB a web view is a framed box saying so, and the address it
+ * was asked for, as before.  The view being a view, its focus, scroll
+ * bars and tab stops are a view's; osview_destroy ends its page.  With
+ * NAPPGUI_TRACE in the environment: "NAPPGUI: web view shown <address>
+ * "<title>"" each time a page is there, for a gate (tests/qemu/ns64.py).
  *
- * libnsembed is GPL-2.0 (NetSurf's own licence): a program that shows a
+ * NETSURF.SLB is GPL-2.0 (NetSurf's own licence): a program that shows a
  * web view runs it, and is GPL-2.0 as a whole while it does.
  */
 
-#include <osgui/osweb.h>
-#include <osgui/osweb.inl>
-#include <osgui/osview.h>
-#include <osgui/osgui.inl>
+#include "oscontrol_opentos.inl"
+#include "osglobals_opentos.inl"
+#include "ospanel_opentos.inl"
+#include "oswindow_opentos.inl"
+#include "osgui_opentos.inl"
+#include "../osweb.h"
+#include "../osweb.inl"
+#include "../osview.h"
+#include "../osgui.inl"
 #include <draw2d/dctxh.h>
 #include <core/event.h>
 #include <core/heap.h>
 #include <sewer/cassert.h>
-#include <gtk/gtk.h>
 #include <cairo.h>
+#include <aes.h>
 #include <dlfcn.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "nsembed_nap.h"
+
+/* osview.c's: what a web view keeps in its view */
+void _osview_set_web(OSView *view, void *web, void (*end)(void *web));
+void *_osview_web(const OSView *view);
 
 typedef struct _osweb_page_t OSWebPage;
 
@@ -43,7 +54,7 @@ struct _osweb_page_t
 {
     OSView *view;
     nsembed *ns;
-    char *url;                          /* the address asked for (shown when there is no engine) */
+    char_t *url;                        /* the address asked for (shown when there is no engine) */
     Listener *OnFocus;
     OSWebPage *next;
     bool_t due;                         /* to be drawn again */
@@ -54,14 +65,13 @@ static const struct nsembed_api *i_API;
 static bool_t i_TRIED;
 static bool_t i_TRACE;
 static OSWebPage *i_PAGES;
-static guint i_TIMER;
 static const char_t *i_NO_WEB = "No web view: libnsembed.so.0 not loaded";
 
 #define i_LINE 40
 
 /*---------------------------------------------------------------------------*/
 
-/* libnsembed, loaded and started once: its calls, or NULL */
+/* NETSURF.SLB, loaded and started once: its calls, or NULL */
 static const struct nsembed_api *i_engine(void)
 {
     if (i_TRIED == FALSE)
@@ -94,7 +104,7 @@ static const struct nsembed_api *i_engine(void)
 static void i_redraw(void *data, int x0, int y0, int x1, int y1)
 {
     unref(x0), unref(y0), unref(x1), unref(y1);
-    ((OSWebPage *)data)->due = TRUE;    /* at the timer's next round: a view draws whole */
+    ((OSWebPage *)data)->due = TRUE;    /* at the loop's next round: a view draws whole */
 }
 
 static void i_extent(void *data, int width, int height)
@@ -145,30 +155,57 @@ static void i_busy(void *data, int busy)
     }
 }
 
-/* the clipboard: GTK's, which on GemBSD is GEM's scrap folder (gem/gtk, N7f) */
+/* the scrap: GEM's SCRAP.TXT, as NappAES's edit fields have it */
+static int i_scrap(char *path, size_t size)
+{
+    char dir[128];
+    size_t n;
+    dir[0] = '\0';
+    if (scrp_read(dir) == 0 || dir[0] == '\0')
+        return 0;
+    n = strlen(dir);
+    if (n + 12 >= size)
+        return 0;
+    memcpy(path, dir, n);
+    if (path[n - 1] != '\\' && path[n - 1] != '/')
+        path[n++] = '/';                /* Gem-X: the scrap folder a Linux path */
+    memcpy(path + n, "SCRAP.TXT", 10);
+    return 1;
+}
+
 static char *i_clip_get(void *data, size_t *len)
 {
-    gchar *text = gtk_clipboard_wait_for_text(gtk_clipboard_get(GDK_SELECTION_CLIPBOARD));
-    char *copy = NULL;
+    char path[160];
+    char *text = NULL;
+    FILE *f;
+    long n;
     unref(data);
     *len = 0;
-    if (text != NULL)
+    if (!i_scrap(path, sizeof(path)) || (f = fopen(path, "rb")) == NULL)
+        return NULL;
+    if (fseek(f, 0, SEEK_END) == 0 && (n = ftell(f)) > 0 && fseek(f, 0, SEEK_SET) == 0)
     {
-        *len = strlen(text);
-        copy = malloc(*len + 1);
-        if (copy != NULL)
-            memcpy(copy, text, *len + 1);
-        else
-            *len = 0;
-        g_free(text);
+        text = malloc((size_t)n + 1);
+        if (text != NULL)
+        {
+            *len = fread(text, 1, (size_t)n, f);
+            text[*len] = '\0';
+        }
     }
-    return copy;
+    fclose(f);
+    return text;
 }
 
 static void i_clip_put(void *data, const char *text, size_t len)
 {
+    char path[160];
+    FILE *f;
     unref(data);
-    gtk_clipboard_set_text(gtk_clipboard_get(GDK_SELECTION_CLIPBOARD), text, (gint)len);
+    if (i_scrap(path, sizeof(path)) && (f = fopen(path, "wb")) != NULL)
+    {
+        fwrite(text, 1, len, f);
+        fclose(f);
+    }
 }
 
 /*---------------------------------------------------------------------------*/
@@ -299,37 +336,10 @@ static void i_OnFocus(OSWebPage *page, Event *e)
 
 /*---------------------------------------------------------------------------*/
 
-/* NetSurf's timers and fetches, and the pages it asked to draw again: every 20 ms while there is a page */
-static gboolean i_run(gpointer data)
+/* the view's end: its page's */
+static void i_end(void *data)
 {
-    OSWebPage *page;
-    unref(data);
-    if (i_PAGES == NULL)
-    {
-        i_TIMER = 0;
-        return G_SOURCE_REMOVE;
-    }
-    if (i_API != NULL)
-        i_API->poll();
-    for (page = i_PAGES; page != NULL; page = page->next)
-    {
-        if (page->due == TRUE)
-        {
-            page->due = FALSE;
-            osview_set_need_display(page->view);
-        }
-    }
-    return G_SOURCE_CONTINUE;
-}
-
-/*---------------------------------------------------------------------------*/
-
-/* the view gone (osview_destroy, or its panel's end, which ends it as a custom view): its page's end -- OpenTOS
- * kept the page in its osview; GemBSD's ends with the view's widget (GTK's "destroy") */
-static void i_destroyed(GtkWidget *widget, OSWebPage *page)
-{
-    OSWebPage **p;
-    unref(widget);
+    OSWebPage *page = data, **p;
     for (p = &i_PAGES; *p != NULL; p = &(*p)->next)
     {
         if (*p == page)
@@ -341,21 +351,33 @@ static void i_destroyed(GtkWidget *widget, OSWebPage *page)
     if (page->ns != NULL)
         i_API->destroy(page->ns);
     listener_destroy(&page->OnFocus);
-    free(page->url);
+    _oscontrol_free_str(&page->url);
     heap_delete(&page, OSWebPage);
 }
 
 /*---------------------------------------------------------------------------*/
 
-/* the page of a web view (GemBSD: found in the list) */
-static OSWebPage *i_page(const OSWeb *web)
+void _osweb_run(void)
 {
     OSWebPage *page;
+    if (i_API == NULL)
+        return;
+    i_API->poll();
     for (page = i_PAGES; page != NULL; page = page->next)
-        if (page->view == (const OSView *)web)
-            return page;
-    cassert_msg(FALSE, "osweb: no page");
-    return NULL;
+    {
+        if (page->due == TRUE)
+        {
+            page->due = FALSE;
+            osview_set_need_display(page->view);
+        }
+    }
+}
+
+/*---------------------------------------------------------------------------*/
+
+static OSWebPage *i_page(const OSWeb *web)
+{
+    return (OSWebPage *)_osview_web((const OSView *)web);
 }
 
 /*---------------------------------------------------------------------------*/
@@ -367,6 +389,7 @@ OSWeb *osweb_create(const uint32_t flags)
     const struct nsembed_api *api = i_engine();
     unref(flags);
     page->view = view;
+    _osview_set_web(view, page, i_end);
     osview_OnDraw(view, listener(page, i_OnDraw, OSWebPage));
     osview_OnDown(view, listener(page, i_OnDown, OSWebPage));
     osview_OnUp(view, listener(page, i_OnUp, OSWebPage));
@@ -392,9 +415,6 @@ OSWeb *osweb_create(const uint32_t flags)
     }
     page->next = i_PAGES;
     i_PAGES = page;
-    g_signal_connect(GTK_WIDGET(osview_get_native_view(view)), "destroy", G_CALLBACK(i_destroyed), page);
-    if (i_TIMER == 0)
-        i_TIMER = g_timeout_add(20, i_run, NULL);
     return (OSWeb *)view;
 }
 
@@ -404,7 +424,7 @@ void osweb_destroy(OSWeb **view)
 {
     cassert_no_null(view);
     cassert_no_null(*view);
-    osview_destroy((OSView **)view);    /* its page with it (i_destroyed) */
+    osview_destroy((OSView **)view);    /* its page with it (i_end) */
 }
 
 /*---------------------------------------------------------------------------*/
@@ -424,8 +444,9 @@ void osweb_command(OSWeb *view, const gui_web_t cmd, const void *param, void *re
     switch (cmd)
     {
     case ekGUI_WEB_NAVIGATE:
-        free(page->url);
-        page->url = param != NULL ? strdup((const char *)param) : NULL;
+        _oscontrol_free_str(&page->url);
+        if (param != NULL)
+            page->url = _oscontrol_dup_str((const char_t *)param);
         if (page->ns != NULL && param != NULL)
             i_API->navigate(page->ns, (const char *)param);
         page->due = TRUE;
@@ -534,24 +555,4 @@ void osweb_frame(OSWeb *view, const real32_t x, const real32_t y, const real32_t
     osview_frame((OSView *)view, x, y, width, height);
     if (page->ns != NULL)
         i_API->resized(page->ns);
-}
-
-/*---------------------------------------------------------------------------*/
-
-/* upstream's GTK backend asks these of a web view (of a control whose type is a web view's; this one's is a
- * custom view's): its widget that takes the focus, a capture -- a view's own (osview) */
-GtkWidget *_osweb_focus_widget(OSWeb *view)
-{
-    return GTK_WIDGET(osview_get_native_view((OSView *)view));
-}
-
-void _osweb_set_capture(OSWeb *view, OSControl *control)
-{
-    unref(view);
-    unref(control);
-}
-
-void _osweb_release_capture(OSWeb *view)
-{
-    unref(view);
 }

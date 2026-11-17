@@ -9,7 +9,8 @@
  * its own engine); with no choice, NetsurfWPE where it is installed, else NetSurf.  The browser replaces this
  * program (exec), as a GEM client of the session it was started from.  GTK's programs reach it through GIO
  * (/usr/share/applications: gemx-web.desktop, the default for http, https and HTML in mimeapps.list),
- * NAppGUI's through osapp_open_url (pkgsrc/nappgui's patch).  Exit 2 if no browser is installed.
+ * NAppGUI's through osapp_open_url (gem/nappgui's osapp).  NetSurf is NetSurf.prg, OpenTOS's browser over
+ * NAppGUI on the AES (apps/netsurf), since 2026-11-17.  Exit 2 if no browser is installed.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -18,7 +19,7 @@
 
 static const struct { const char *name, *path; } browsers[] = {
     { "netsurfwpe", "/System/bin/netsurf-wpe" },
-    { "netsurf", "/System/bin/netsurf-gtk3" },
+    { "netsurf", "/Applications/NetSurf.gbx/NetSurf.prg" },      /* (NAppGUI's on the AES, apps/netsurf) */
 };
 #define NB (int)(sizeof(browsers) / sizeof(browsers[0]))
 

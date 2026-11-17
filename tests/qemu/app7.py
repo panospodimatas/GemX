@@ -19,6 +19,7 @@ import os, re, shutil, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import base0  # noqa: E402
+import nap0  # noqa: E402
 import pim0  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app7')
@@ -90,7 +91,7 @@ def main(argv):
             time.sleep(0.1)
 
     def start(prg, log, args=''):
-        base0.ssh('cd /tmp; (GTK_GEMX_MENU_TRACE=1 NAPPGUI_TRACE=1 %s /X %s%s > /tmp/%s 2>&1) </dev/null >/dev/null 2>&1 &'
+        base0.ssh('cd /tmp; (NAPPGUI_TRACE=1 %s /X %s%s > /tmp/%s 2>&1) </dev/null >/dev/null 2>&1 &'
                   % (GEM, prg, args, log), timeout=30)
 
     try:
@@ -111,11 +112,8 @@ def main(argv):
                  TODO_DIR + '/taxes@app7.ics', '600')
         log = 'reminders.out'
         start('/Applications/Reminders.gbx/Reminders.prg', log)
-        text = wait_log(log, r'^GTKGEM: item Edit/', 60)
-        titles = []
-        for t in re.findall(r'^GTKGEM: item ([^/\n]+)/', text, re.M):
-            if t not in titles:
-                titles.append(t)
+        text = wait_log(log, r'^NAPPGUI: menu bar .*"Edit"', 60)
+        titles = nap0.bar_titles(text)     # (NAppGUI over the AES: its bar's titles)
         time.sleep(1)
         n = shot('reminders')
         check("Reminders: three read, the late one shown first; its menus under its name (%s; %d colours)"
