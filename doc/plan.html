@@ -95,7 +95,7 @@ pre.tree .c { color: var(--muted); }
 }
 </style>
 <main>
-  <div class="eyebrow">Gem-X · plan · version 19 · X0w to X12 done (X7 on the Mac mini too; X10 and X11g on the CPU path) · X13a–b done · D1–D7, D10, D11, D15, D26, D27, D29 decided · D5, D9 revised · D8 open · D12, D13, D28 proposed</div>
+  <div class="eyebrow">Gem-X · plan · version 20 · X0w to X12 done (X7 on the Mac mini too; X10 and X11g on the CPU path) · X13a–c done · D1–D7, D10, D11, D15, D26, D27, D29 decided · D5, D9 revised · D8 open · D12, D13, D28 proposed</div>
   <h1>Gem-X: GemBSD on the Linux kernel</h1>
   <div class="meta">
     <span>Date <b>2026-11-17</b></span>
@@ -106,7 +106,7 @@ pre.tree .c { color: var(--muted); }
     GEM windows, sessiond's login form with several people and admind, sound mixed by dmix (gem0a-h, usr0,
     snd0). X6 the same day: GTK 3 draws in GEM windows through a GDK backend of its own, its menus in GEM's
     bar, its theme GEM's pair, one keyboard path and one language for GEM, GTK and NAppGUI; Geany, Notepad,
-    Midnight Commander and NetSurf run (gem0i-n, gtk0, nap0). X7 on 2026-11-16 as far as QEMU goes: Mesa with GL in GEM windows, FFmpeg on VA-API's library, atomic modesetting (gl0, vid0, gem0b); its hardware half waits for the Mac mini. X8 the same day: the firewall, signed <code>.gbx</code> installs into /Applications from the Desktop or <code>appinst</code>, signed A/B updates with a trial start and rollback, IPE and lockdown, and Landlock with seccomp for apps that ask for rights (sec0, app0, app1, upd0). X9 the same day: network settings and Wi-Fi, USB sticks and discs in /Media, printing, VNC, and the Developer component -- clang, lld and make on Gem-X itself (net0, usb0, prt0, vnc0, dev0). X10 the same day: WPE WebKit 2.54 built on Windows, its pages in GEM windows, NetsurfWPE beside NetSurf, video and audio through GStreamer, printing and the clipboard (web0–web4); on the CPU for now. X11 on 2026-11-16 and 17: the applications -- Numbers, Pages and Mail as GemBSD built them; Calendar, Contacts, Reminders, Notes, Preview, Activity, Screenshot, Archives and Movies our own on NAppGUI, with libpim, the machine's time zone and CalDAV/CardDAV sync (app2 to app11, pim0, pim1). X12 on 2026-11-17: GEM68, OpenTOS's Falcon030 on Musashi's core, with <code>C:</code> as <code>~/Atari</code> and Atari programs started from any shell through binfmt_misc (gem68). On 2026-11-17 X7's hardware half on the Mac mini 2014 (mac0: GL on crocus, VA-API on i965), and X13a began: every build tool follows <code>GEMX_ARCH</code>, and the arm64 kernel and sysroot boot on QEMU's virt machine (boot0); X13b the same day: Gem-X's core and firewall on arm64, base0 33/33 there. The rest of X13 --
+    Midnight Commander and NetSurf run (gem0i-n, gtk0, nap0). X7 on 2026-11-16 as far as QEMU goes: Mesa with GL in GEM windows, FFmpeg on VA-API's library, atomic modesetting (gl0, vid0, gem0b); its hardware half waits for the Mac mini. X8 the same day: the firewall, signed <code>.gbx</code> installs into /Applications from the Desktop or <code>appinst</code>, signed A/B updates with a trial start and rollback, IPE and lockdown, and Landlock with seccomp for apps that ask for rights (sec0, app0, app1, upd0). X9 the same day: network settings and Wi-Fi, USB sticks and discs in /Media, printing, VNC, and the Developer component -- clang, lld and make on Gem-X itself (net0, usb0, prt0, vnc0, dev0). X10 the same day: WPE WebKit 2.54 built on Windows, its pages in GEM windows, NetsurfWPE beside NetSurf, video and audio through GStreamer, printing and the clipboard (web0–web4); on the CPU for now. X11 on 2026-11-16 and 17: the applications -- Numbers, Pages and Mail as GemBSD built them; Calendar, Contacts, Reminders, Notes, Preview, Activity, Screenshot, Archives and Movies our own on NAppGUI, with libpim, the machine's time zone and CalDAV/CardDAV sync (app2 to app11, pim0, pim1). X12 on 2026-11-17: GEM68, OpenTOS's Falcon030 on Musashi's core, with <code>C:</code> as <code>~/Atari</code> and Atari programs started from any shell through binfmt_misc (gem68). On 2026-11-17 X7's hardware half on the Mac mini 2014 (mac0: GL on crocus, VA-API on i965), and X13a began: every build tool follows <code>GEMX_ARCH</code>, and the arm64 kernel and sysroot boot on QEMU's virt machine (boot0); X13b the same day: Gem-X's core and firewall on arm64, base0 33/33 there; X13c the same evening: the libraries (X4) and GEM (X5) on arm64 too, GEM.PRG on virt's virtio-gpu with atomic modesetting (gem0b 12/12). The same day OpenTOS's GEM libraries, NAppGUI over the AES and Turbo Vision joined main. The rest of X13 --
 the arm64 userland's later phases, then the Raspberry Pi 4 -- ends on the board.</b></span>
   </div>
 
@@ -414,9 +414,11 @@ hidden at the root:
     arm64's kernel and sysroot boot under TCG on QEMU's virt machine with edk2. <b>X13b done 2026-11-17:</b>
     the core userland (X3) and the firewall (X8) cross-built for arm64 in a 64 MB slot
     (<code>GEMX_PHASES=X3,X8</code>: the list taken phase by phase; each arch its own unpacked sources); INIT's
-    seccomp filter, the updater's UEFI fallback name and the disk's kernel per architecture. Next: the arm64
-    phases X4 onwards (GEM, GTK, the GPU on virt), then on the board: firmware boot with tryboot, vc4 KMS and
-    v3d, genet, audio</td><td>boot0 on virt (aarch64); base0 <b>33/33</b> on virt (ready in 15–18 s under TCG);
+    seccomp filter, the updater's UEFI fallback name and the disk's kernel per architecture. <b>X13c done
+    2026-11-17:</b> the libraries (X4) and GEM (X5) on arm64 in a 160 MB slot (<code>X3,X4,X5,X8</code>); a
+    package's phase can be set apart from its line's place (gemx-gem in X5), ICU beside HarfBuzz; the gates take
+    the firmware's variables per architecture. Next: the arm64 phases X6 onwards (GTK, the GPU on virt), then on the board: firmware boot with tryboot, vc4 KMS and
+    v3d, genet, audio</td><td>boot0 on virt (aarch64); base0 <b>33/33</b> on virt (ready in 15–18 s under TCG); gem0b <b>12/12</b> on virt;
     the board's gates owed</td><td><span class="pill size">M</span></td></tr>
     </tbody>
   </table></div>
