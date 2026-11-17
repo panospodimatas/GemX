@@ -525,3 +525,9 @@ msys2 https://repo.msys2.org/msys/x86_64/m4-1.4.21-1-x86_64.pkg.tar.zst sha512:f
 tzdata https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl sha512:dbfc966389185dd9341f7ddabe7d8b95e7a593357997060b1091419e7d95a02e926ffaec3906b909ea01a4ac0dd7d7e60091066a741eed792f97150e24cbb901
 # X11f4: libarchive 3.8.10 (BSD-2-Clause), the archives the Desktop opens (Archives) and bsdtar
 pkg/libarchive https://www.libarchive.org/downloads/libarchive-3.8.10.tar.xz sha512:ebf22fbfbf8d99a1cc06dd8dd29a76e2a0f7f6217b369aa1279be2a2e049ca240a0f62f59845f4e7caced54ddc289c105b3fc19755db85d339be5367317ccd75
+# X11g: Movies -- mpv 0.41.0 (libmpv) on libplacebo 7.360.1 (fast_float 8.0.2), libass 0.17.5 and libunibreak 6.1; cports' sums
+pkg/libunibreak https://github.com/adah1972/libunibreak/releases/download/libunibreak_6_1/libunibreak-6.1.tar.gz sha256:cc4de0099cf7ff05005ceabff4afed4c582a736abc38033e70fdac86335ce93f
+pkg/libass https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.gz sha256:caab4b993dd7be6187c55623b789ed75dddefea6e65938af134637c732fe094a
+pkg/libplacebo https://code.videolan.org/videolan/libplacebo/-/archive/v7.360.1/libplacebo-v7.360.1.tar.gz sha256:14c0a99f4b01557ec9826ce6b1d52f6de21be274ba03fd5aab7307f18766dc39
+pkg/fast_float https://github.com/fastfloat/fast_float/archive/v8.0.2.tar.gz sha256:e14a33089712b681d74d94e2a11362643bd7d769ae8f7e7caefe955f57f7eacd
+pkg/mpv https://github.com/mpv-player/mpv/archive/v0.41.0.tar.gz sha256:ee21092a5ee427353392360929dc64645c54479aefdb5babc5cfbb5fad626209

@@ -1,0 +1,74 @@
+# res_movies, el: its words (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+
+#. Movies
+msgid "TXT_MOVIES"
+msgstr "Ταινίες"
+
+#. File
+msgid "TXT_FILE"
+msgstr "Αρχείο"
+
+#. Playback
+msgid "TXT_PLAYBACK"
+msgstr "Αναπαραγωγή"
+
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr "Άνοιγμα..."
+
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Έξοδος"
+
+#. Play / Pause
+msgid "TXT_PLAY_PAUSE"
+msgstr "Αναπαραγωγή / Παύση"
+
+#. Forward 10 seconds
+msgid "TXT_FORWARD"
+msgstr "Μπροστά 10 δευτερόλεπτα"
+
+#. Back 10 seconds
+msgid "TXT_BACK"
+msgstr "Πίσω 10 δευτερόλεπτα"
+
+#. Louder
+msgid "TXT_LOUDER"
+msgstr "Δυνατότερα"
+
+#. Softer
+msgid "TXT_SOFTER"
+msgstr "Σιγανότερα"
+
+#. Open
+msgid "TXT_OPEN"
+msgstr "Άνοιγμα"
+
+#. Play
+msgid "TXT_PLAY"
+msgstr "Αναπαραγωγή"
+
+#. Pause
+msgid "TXT_PAUSE"
+msgstr "Παύση"
+
+#. %s - Movies
+msgid "TXT_TITLE"
+msgstr "%s - Ταινίες"
+
+#. Open a film or a song: File > Open, or a document given to Movies.
+msgid "TXT_NOTHING"
+msgstr "Ανοίξτε μια ταινία ή ένα τραγούδι: Αρχείο > Άνοιγμα, ή ένα έγγραφο που δίνεται στις Ταινίες."
+
+#. %s could not be played: %s
+msgid "TXT_NOT_PLAYED"
+msgstr "Το %s δεν παίχτηκε: %s"
+
+#. OK
+msgid "TXT_OK"
+msgstr "Εντάξει"

@@ -31,11 +31,13 @@ OUT = os.path.join(gemx.OUT, 'nappgui')
 OBJ = os.path.join(gemx.OBJ, 'nappgui')
 NRC = os.path.join(hostw.HOST, 'bin', 'nrc.exe')
 APPS = ['notepad', 'calendar', 'contacts', 'reminders', 'notes', 'preview', 'activity',
-        'screenshot', 'archives']  # apps/NAME -> Name.gbx/Name.prg
+        'screenshot', 'archives', 'movies']  # apps/NAME -> Name.gbx/Name.prg
 # the documents each opens, its NAME.inf's types: the Desktop opens them with it (X11f0)
 TYPES = {'notepad': '*.txt,*.md,*.c,*.h,*.cc,*.cpp,*.py,*.sh,*.inf,*.ini,*.conf,*.log,*.json,*.xml,*.css,*.js',
          'calendar': '*.ics', 'contacts': '*.vcf,*.vcard',
          'preview': '*.pdf,*.png,*.jpg,*.jpeg,*.gif,*.bmp,*.ico,*.tif,*.tiff,*.svg',
+         'movies': '*.mp4,*.m4v,*.mkv,*.webm,*.mov,*.avi,*.mpg,*.mpeg,*.ogv,*.ts,*.mp3,*.ogg,*.oga,*.opus,*.flac,*.wav,'
+                   '*.m4a,*.aac',
          'archives': '*.zip,*.tar,*.tgz,*.tbz2,*.txz,*.gz,*.bz2,*.xz,*.lzma,*.7z,*.rar,*.cpio,*.iso,*.cab,*.lha,*.lzh,*.ar,*.deb'}
 PIM_APPS = {'calendar', 'contacts', 'reminders'}  # (on libpim, X11d-e)
 NOTEPAD_LEXERS = ['LexCPP', 'LexMarkdown', 'LexPython', 'LexMake', 'LexProps', 'LexBash', 'LexBatch', 'LexDiff',
@@ -267,6 +269,8 @@ def apps():
             libs += [f for f in flags if f.startswith(('-L', '-l'))]
         if name == 'archives':              # (libarchive, X11f4)
             libs += ['-larchive']
+        if name == 'movies':                # (libmpv, X11g)
+            libs += ['-lmpv']
         if name in PIM_APPS:
             if not os.path.exists(os.path.join(OUT, 'lib', 'libpim.so.0')):
                 pim()

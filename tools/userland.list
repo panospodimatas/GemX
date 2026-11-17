@@ -133,4 +133,8 @@ libetpan        /System/lib/libetpan.so.20
 claws           claws-mail /System/lib/claws-mail/plugins/litehtml_viewer.so
 tzdata          /System/share/zoneinfo/Europe/Athens /System/share/zoneinfo/zone.tab
 libarchive      bsdtar /System/lib/libarchive.so.13
+libunibreak     /System/lib/libunibreak.so.6
+libass          /System/lib/libass.so.9
+libplacebo      /System/lib/libplacebo.so.360
+mpv             /System/lib/libmpv.so.2
 gemx-gem        /System/GEM/share/keymaps/DE.KBD /System/GEM/libexec/GEM.PRG /System/GEM/lib/libvdi.so.0 /System/GEM/lib/libaes.so.0 /System/GEM/lib/libgem.so.0

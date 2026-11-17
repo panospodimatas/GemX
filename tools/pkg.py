@@ -320,6 +320,34 @@ RECIPES = {
     'wv': {'style': 'custom', 'deps': ['libgsf', 'libxml2', 'glib']},
     'abiword': {'style': 'custom', 'deps': ['wv', 'goffice', 'enchant', 'librsvg', 'libxslt', 'fribidi', 'gtk3',
                                             'libjpeg-turbo', 'libpng']},
+    # ---- X11g: Movies -- libmpv on libplacebo, libass, libunibreak (cports' versions; no GPU APIs of mpv's own:
+    #      Movies draws libmpv's software render API's frames in its GEM window; decoding in software: mpv's VA-API
+    #      wants its drm feature, which wants libdisplay-info and hwdata -- owed with the GPU work) ----
+    'libunibreak': {'style': 'autoconf', 'configure': ['--disable-static']},
+    'libass': {'style': 'autoconf', 'configure': ['--disable-static', '--disable-asm', '--enable-fontconfig',
+                                                  '--disable-coretext', '--disable-directwrite', '--enable-libunibreak'],
+               'deps': ['freetype', 'fribidi', 'harfbuzz', 'fontconfig', 'libunibreak']},
+    # libplacebo: its CPU parts alone (mpv's core needs it): no Vulkan, OpenGL, D3D11 or shader compilers; fast_float
+    # in its 3rdparty folder (a git submodule, its archive's own)
+    'libplacebo': {'style': 'meson', 'pre': 'placebo_ff', 'meson': [
+        '-Dvulkan=disabled', '-Dopengl=disabled', '-Dd3d11=disabled', '-Dshaderc=disabled', '-Dglslang=disabled',
+        '-Dlcms=enabled', '-Dxxhash=disabled', '-Dlibdovi=disabled', '-Dunwind=disabled', '-Ddemos=false',
+        '-Dtests=false', '-Dbench=false', '-Dfuzz=false'],
+        'deps': ['lcms2']},
+    'mpv': {'style': 'meson', 'meson': [
+        '-Dlibmpv=true', '-Dcplayer=false', '-Dbuild-date=false', '-Dtests=false', '-Dmanpage-build=disabled',
+        '-Dhtml-build=disabled', '-Dpdf-build=disabled', '-Dlua=disabled', '-Djavascript=disabled',
+        '-Dcplugins=disabled', '-Dalsa=enabled', '-Dlibarchive=enabled', '-Dlcms2=enabled', '-Dzlib=enabled',
+        '-Diconv=enabled', '-Dvaapi=disabled', '-Dvaapi-drm=disabled', '-Ddrm=disabled', '-Dgl=disabled',
+        '-Degl=disabled', '-Dvulkan=disabled', '-Dx11=disabled', '-Dwayland=disabled', '-Dsdl2-audio=disabled',
+        '-Dsdl2-video=disabled', '-Dsdl2-gamepad=disabled', '-Dpulse=disabled', '-Dpipewire=disabled',
+        '-Djack=disabled', '-Dopenal=disabled', '-Doss-audio=disabled', '-Dcaca=disabled', '-Dsixel=disabled',
+        '-Dlibbluray=disabled', '-Ddvdnav=disabled', '-Dcdda=disabled', '-Duchardet=disabled',
+        '-Drubberband=disabled', '-Dvapoursynth=disabled', '-Dzimg=disabled', '-Dvdpau=disabled',
+        '-Ddvbin=disabled', '-Djpeg=enabled'],
+        'deps': ['ffmpeg', 'libass', 'libplacebo', 'alsa-lib', 'libarchive', 'lcms2', 'libva', 'libdrm',
+                 'libjpeg-turbo', 'zlib-ng']},
+
     # ---- X11f4: archives -- libarchive (the Desktop's through Archives) and bsdtar ----
     'libarchive': {'style': 'autoconf', 'configure': [
         '--disable-static', '--enable-bsdtar=shared', '--disable-bsdcpio', '--disable-bsdcat', '--disable-bsdunzip',
@@ -605,7 +633,21 @@ def m4_build(src, env):
                           'CC_FOR_BUILD=' + fw(os.path.join(hostw.LLVM_MINGW, 'x86_64-w64-mingw32-clang.exe'))]}
 
 
-PRE = {'sdl3_gem': sdl3_gem, 'gtk3_gem': gtk3_gem, 'poppler_mkenums': poppler_mkenums, 'm4': m4_build}
+def placebo_ff(src, env):
+    """X11g: libplacebo's 3rdparty/fast_float (a git submodule: its archive has the folder empty), fast_float 8.0.2's
+    archive put there"""
+    to = os.path.join(src, '3rdparty', 'fast_float')
+    if not os.path.exists(os.path.join(to, 'include', 'fast_float', 'fast_float.h')):
+        ff = unpack('fast_float')
+        if os.path.isdir(to):
+            hostw.rmtree(to)
+        shutil.copytree(ff, to)
+    # (its Vulkan stubs, built with Vulkan off, include <vulkan/vulkan.h>: Khronos' headers as Mesa carries them)
+    return {'cflags': ['-I' + os.path.join(unpack('mesa'), 'include').replace(chr(92), '/')]}
+
+
+PRE = {'sdl3_gem': sdl3_gem, 'gtk3_gem': gtk3_gem, 'poppler_mkenums': poppler_mkenums, 'm4': m4_build,
+       'placebo_ff': placebo_ff}
 def build_ca(src, obj, dest, env, runner):
     put(dest, 'etc/ssl/certs/ca-certificates.crt', open(pin('ca-certificates'), 'rb').read())
     link(dest, 'etc/ssl/cert.pem', 'certs/ca-certificates.crt')

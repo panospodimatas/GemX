@@ -36,6 +36,9 @@ msgstr "Στιγμιότυπο"
 msgid "Archives"
 msgstr "Αρχειοθήκες"
 
+msgid "Movies"
+msgstr "Ταινίες"
+
 msgid "Trash"
 msgstr "Κάδος"
 
