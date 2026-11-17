@@ -17,7 +17,9 @@
  *   WRITE NAME            the setting NAME written whole with the data: NETWORK.INF (/etc/network.inf,
  *                         INIT's), MODULES.INF (/etc/modules.inf: drivers INIT loads with no device
  *                         asking), DEVELOPER.INF, LOGIN.INF, GEM.OFF (/var/db/gem), PRINTERS.INF
- *                         (/var/db/gem/printers)
+ *                         (/var/db/gem/printers), TIMEZONE (the data a zone's name, Europe/Athens:
+ *                         /var/db/gem/localtime made a link to /System/share/zoneinfo/NAME, which
+ *                         /etc/localtime is; deleted, the machine's time is UTC)
  *   DELETE NAME           one of those removed
  *   INSTALL PATH [-y]     appinst's install into /Applications of what PATH is (a bundle NAME.gbx, a
  *                         folder, a program): copied first by a child running as the asker, so that
@@ -56,6 +58,8 @@
 #include <unistd.h>
 
 #define SOCK		"/run/admin.sock"
+#define LOCALTIME	"/var/db/gem/localtime"	/* /etc/localtime's target (X11d0) */
+#define ZONEINFO	"/System/share/zoneinfo/"
 #define WORK		"/var/tmp/admind"
 #define APPINST		"/System/bin/appinst"
 #define ACCOUNT		"/System/libexec/account"
@@ -73,6 +77,7 @@ static const struct setting {
 	{ "LOGIN.INF", "/var/db/gem/LOGIN.INF" },
 	{ "GEM.OFF", "/var/db/gem/GEM.OFF" },
 	{ "PRINTERS.INF", "/var/db/gem/printers/PRINTERS.INF" },
+	{ "TIMEZONE", LOCALTIME },
 };
 
 static void logit(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
@@ -235,11 +240,57 @@ static const char *setting_path(const char *name)
 	return NULL;
 }
 
+/* TIMEZONE: the machine's zone -- its name checked (letters, digits, _ + - and /, no "..") and its file a
+ * compiled zone (TZif), then LOCALTIME a link to it, replaced at once */
+static void set_timezone(int c, const char *data, size_t len)
+{
+	char name[80], zone[160], magic[4];
+	size_t n = len;
+	int fd, ok = 1;
+
+	while (n && (data[n - 1] == '\n' || data[n - 1] == '\r' || data[n - 1] == ' '))
+		n--;
+	if (!n || n >= sizeof(name) || data[0] == '/') {
+		answer(c, "NO no zone's name\n");
+		return;
+	}
+	memcpy(name, data, n);
+	name[n] = 0;
+	for (size_t k = 0; k < n; k++)
+		if (!((name[k] >= 'A' && name[k] <= 'Z') || (name[k] >= 'a' && name[k] <= 'z') ||
+		      (name[k] >= '0' && name[k] <= '9') || strchr("_+-/", name[k])))
+			ok = 0;
+	if (!ok || strstr(name, "..") || strstr(name, "//")) {
+		answer(c, "NO %s is no zone's name\n", name);
+		return;
+	}
+	snprintf(zone, sizeof(zone), ZONEINFO "%s", name);
+	fd = open(zone, O_RDONLY | O_CLOEXEC);
+	ok = fd >= 0 && read(fd, magic, 4) == 4 && !memcmp(magic, "TZif", 4);
+	if (fd >= 0)
+		close(fd);
+	if (!ok) {
+		answer(c, "NO %s is no time zone\n", name);
+		return;
+	}
+	unlink(LOCALTIME ".tmp");
+	if (symlink(zone, LOCALTIME ".tmp") != 0 || rename(LOCALTIME ".tmp", LOCALTIME) != 0) {
+		answer(c, "NO " LOCALTIME " not made (%s)\n", strerror(errno));
+		unlink(LOCALTIME ".tmp");
+		return;
+	}
+	answer(c, "OK 0\nthe time zone %s\n", name);
+}
+
 static void write_setting(int c, const char *name, const char *data, size_t len)
 {
 	const char *path = setting_path(name);
 	char tmp[300];
 
+	if (path && !strcmp(path, LOCALTIME)) {
+		set_timezone(c, data, len);
+		return;
+	}
 	if (!path) {
 		answer(c, "NO %s is no setting of the machine's\n", name);
 		return;

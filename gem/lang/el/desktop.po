@@ -12,6 +12,12 @@ msgstr "Επιφάνεια εργασίας"
 msgid "Console"
 msgstr "Κονσόλα"
 
+msgid "Calendar"
+msgstr "Ημερολόγιο"
+
+msgid "Contacts"
+msgstr "Επαφές"
+
 msgid "Trash"
 msgstr "Κάδος"
 

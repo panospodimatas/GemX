@@ -521,3 +521,5 @@ pkg/libetpan https://cdn.netbsd.org/pub/pkgsrc/distfiles/libetpan-1.9.4.tar.gz s
 pkg/claws https://cdn.netbsd.org/pub/pkgsrc/distfiles/claws-mail-4.3.1.tar.xz sha512:1ecd34c9d4b529dbad42febdd873a1cb06c965fbfd9c0677b20b13ccfed7dae23602bdcf63285ff267a55c4b07a5565d9e8c60622b849e1ece1b9e3046995fa9
 # GNU m4 1.4.21 (GPL-3.0-or-later), MSYS2's build on Git's msys-2.0.dll: GMP's and nettle's configure, X11c
 msys2 https://repo.msys2.org/msys/x86_64/m4-1.4.21-1-x86_64.pkg.tar.zst sha512:fcb1254c5df1b4760ca5af3ad109f06b659a51e43eef6a498c2af70dc3ce5150d8f1938cad47fa7be0eac97e447ac5a38ac63ee16383fce445dcf7cc766ad76f
+# X11d0: IANA's time zones (public domain), compiled (TZif) as Python's tzdata package carries them: /System/share/zoneinfo
+tzdata https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl sha512:dbfc966389185dd9341f7ddabe7d8b95e7a593357997060b1091419e7d95a02e926ffaec3906b909ea01a4ac0dd7d7e60091066a741eed792f97150e24cbb901

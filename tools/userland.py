@@ -265,6 +265,7 @@ def add_gemx_nappgui(st):
     if not os.path.exists(os.path.join(nappgui.OUT, 'lib', 'libnappgui.so.1')):
         nappgui.lib()
     st.put_file(os.path.join(nappgui.OUT, 'lib', 'libnappgui.so.1'), 'System/GEM/lib/libnappgui.so.1', 'gemx-nappgui')
+    st.put_file(nappgui.pim(), 'System/GEM/lib/libpim.so.0', 'gemx-nappgui')     # (X11d: Calendar, Contacts)
     apps = nappgui.apps()
     for root, dirs, files in os.walk(apps):
         rel = os.path.relpath(root, apps).replace(os.sep, '/')
@@ -348,6 +349,8 @@ def add_gemx_init(st):
     st.put_file(built['mediad'], 'System/libexec/mediad', 'gemx-init')
     st.put_link('System/bin/poweroff', '../libexec/init', 'gemx-init')
     st.put_link('System/bin/reboot', '../libexec/init', 'gemx-init')
+    # the machine's time zone (X11d0): /etc/localtime, a link to admind's TIMEZONE setting in Data; none: UTC
+    st.put_link('System/Settings/localtime', '/var/db/gem/localtime', 'gemx-init')
     for sub, to in (('settings', 'System/Settings/'), ('share', 'System/share/')):
         top = os.path.join(REPO, 'init', sub)
         for root, dirs, files in os.walk(top):
@@ -490,6 +493,9 @@ def check(st, wanted):
         if not exists(w.lstrip('/')):
             problems.append('listed but missing: ' + w)
     for rel in links:
+        # (a link into Data, /var: what it names is the machine's, made there -- /etc/localtime, X11d0)
+        if links[rel].startswith('/var/'):
+            continue
         if not exists(rel):
             problems.append('link to nothing: /%s -> %s' % (rel, links[rel]))
     libs = {posixpath.basename(r) for r in files | set(links) if r.startswith(('System/lib/', 'System/GEM/lib/'))}

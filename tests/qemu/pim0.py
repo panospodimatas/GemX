@@ -1,0 +1,284 @@
+# pim0.py - gate pim0 (X11d0, X11d1): time zones and libpim (Calendar's and Contacts' items)
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+#   py -I tests\qemu\pim0.py [DISK]
+#
+# A copy of the base0 disk boots (no display).  As the gate person, over SSH:
+#   - the zones: /System/share/zoneinfo (IANA's 2026f), /etc/localtime a link to admind's setting; none set, the
+#     time is UTC; admind's TIMEZONE (as the Desktop's Settings would send it) Europe/Athens: date says EET, a
+#     wrong name or a path refused; deleted, UTC again;
+#   - libpim through tests/pim/pimt (each libpim call): a .ics as Outlook and the like write them imported --
+#     a meeting in New York's time with its VTIMEZONE (16:00 in Athens), a weekly series across the end of
+#     summer time (18:00 each week, before and after), a two-day all-day event with an alarm, a UTC time, a
+#     daily series with an EXDATE; an event added in the person's zone, renamed (its alarm kept), deleted; the
+#     calendar exported and imported into another folder alike;
+#   - vCards: 2.1 (quoted-printable, Greek), 3.0 (folded lines, escaped commas, TYPE=WORK,VOICE, an address)
+#     and 4.0 (TYPE="work,voice", a PHOTO kept, a birthday without a year) read; a contact added; all exported
+#     as 4.0 and read back alike, the PHOTO line with them.
+import os, re, shutil, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(REPO, 'tools'))
+import base0  # noqa: E402
+import gemx, nappgui  # noqa: E402
+
+OUT = os.path.join(os.path.dirname(base0.OUT), 'pim0')
+PW = None
+
+ICS = '''BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Microsoft Corporation//Outlook 16.0 MIMEDIR//EN
+BEGIN:VTIMEZONE
+TZID:Eastern Standard Time
+BEGIN:STANDARD
+DTSTART:16011104T020000
+RRULE:FREQ=YEARLY;BYDAY=1SU;BYMONTH=11
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:16010311T020000
+RRULE:FREQ=YEARLY;BYDAY=2SU;BYMONTH=3
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ny-meeting@example.com
+SUMMARY:Budget call\\, New York
+LOCATION:Room 4
+DTSTART;TZID=Eastern Standard Time:20261117T090000
+DTEND;TZID=Eastern Standard Time:20261117T100000
+DTSTAMP:20261101T120000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:weekly@example.com
+SUMMARY:Choir
+DTSTART;TZID=Europe/Athens:20261015T180000
+DTEND;TZID=Europe/Athens:20261015T193000
+RRULE:FREQ=WEEKLY;COUNT=4
+DTSTAMP:20261001T120000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:conference@example.com
+SUMMARY:Conference
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261122
+DTSTAMP:20261001T120000Z
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Conference tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:utc@example.com
+SUMMARY:Server window
+DTSTART:20261118T120000Z
+DTEND:20261118T130000Z
+DTSTAMP:20261001T120000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:daily@example.com
+SUMMARY:Stand-up
+DTSTART;TZID=Europe/Athens:20261123T080000
+DTEND;TZID=Europe/Athens:20261123T081500
+RRULE:FREQ=DAILY;COUNT=5
+EXDATE;TZID=Europe/Athens:20261125T080000
+DTSTAMP:20261001T120000Z
+END:VEVENT
+END:VCALENDAR
+'''.replace('\n', '\r\n')
+
+# what pimt events 2026-10-01 2026-12-01 must say in Athens
+EXPECT_ATHENS = [
+    '2026-10-15 18:00-19:30 Choir', '2026-10-22 18:00-19:30 Choir', '2026-10-29 18:00-19:30 Choir',
+    '2026-11-05 18:00-19:30 Choir', '2026-11-17 16:00-17:00 Budget call, New York',
+    '2026-11-18 14:00-15:00 Server window', '2026-11-20 all-day Conference', '2026-11-23 08:00-08:15 Stand-up',
+    '2026-11-24 08:00-08:15 Stand-up', '2026-11-26 08:00-08:15 Stand-up', '2026-11-27 08:00-08:15 Stand-up']
+
+VCF = '''BEGIN:VCARD
+VERSION:2.1
+N;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:=CE=A0=CE=B1=CF=80=CE=B1=CE=B4=CF=8C=CF=80=CE=BF=CF=85=CE=BB=CE=BF=CF=82;=CE=93=CE=B9=CF=8E=CF=81=CE=B3=CE=BF=CF=82
+FN;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:=CE=93=CE=B9=CF=8E=CF=81=CE=B3=CE=BF=CF=82 =CE=A0=CE=B1=CF=80=CE=B1=
+=CE=B4=CF=8C=CF=80=CE=BF=CF=85=CE=BB=CE=BF=CF=82
+TEL;CELL;PREF:+30 690 000 0001
+EMAIL;INTERNET:giorgos@example.gr
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Lovelace;Ada;;;
+FN:Ada Lovelace
+ORG:Analytical Engines\\, Ltd.
+TITLE:Mathematician
+EMAIL;TYPE=INTERNET,WORK:ada@example.org
+TEL;TYPE=WORK,VOICE:+44 20 7946 0000
+ADR;TYPE=WORK:;;12 St James\\'s Square;London;;SW1Y 4JH;United Kingdom
+NOTE:Wrote the first program.\\nNotes on the engine
+ , 1843.
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:4fbe8971-0bc3-424c-9c26-36c3e1eff6b1
+FN:Grace Hopper
+N:Hopper;Grace;Brewster Murray;Rear Admiral;
+TEL;TYPE="work,voice";VALUE=uri:tel:+1-202-555-0100
+EMAIL;TYPE=work:grace@example.mil
+BDAY:--1209
+PHOTO:data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAwS2OUAAAAABJRU5ErkJggg==
+X-GEMX-TEST:kept
+END:VCARD
+'''.replace('\n', '\r\n')
+
+EXPECT_CONTACTS = [
+    'Γιώργος Παπαδόπουλος|Γιώργος|Παπαδόπουλος|||=giorgos@example.gr|cell=+30 690 000 0001|||',
+    'Grace Hopper|Grace|Hopper|||work=grace@example.mil|work,voice=+1-202-555-0100||--12-09|',
+    'Ada Lovelace|Ada|Lovelace|Analytical Engines, Ltd.|Mathematician|work=ada@example.org|work,voice=+44 20 7946 0000|'
+    "work=12 St James's Square/London//SW1Y 4JH/United Kingdom||Wrote the first program./Notes on the engine, 1843.",
+    'Linus Pauling|Linus|Pauling|||=linus@example.net|cell=+1 555 0199|||']
+
+checks = []
+
+
+def check(name, ok, detail=''):
+    ok = bool(ok)
+    checks.append(ok)
+    print('pim0: %-96s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-900:]) if detail and not ok else ''))
+    sys.stdout.flush()
+
+
+def put(data, remote, mode='644'):
+    args = [base0.SSH, '-p', str(base0.PORT), '-i', os.path.join(base0.OUT, 'gate_key'), '-o', 'IdentitiesOnly=yes',
+            '-o', 'UserKnownHostsFile=' + os.path.join(base0.OUT, 'known_hosts'), '-o', 'StrictHostKeyChecking=accept-new',
+            '-o', 'BatchMode=yes', '-o', 'LogLevel=ERROR', 'gate@127.0.0.1', "cat > '%s' && chmod %s '%s'" % (remote, mode, remote)]
+    return subprocess.run(args, input=data, capture_output=True).returncode == 0
+
+
+def admin(action, data=''):
+    """one request to admind as the gate person (the Desktop's way): (exit code, answer)"""
+    body = PW + '\n' + data
+    r, out = base0.ssh("printf '%%s' '%s' | ~/admintest gate %s; echo \"rc=$?\"" % (body.replace("'", "'\\''"), action),
+                       timeout=90)
+    code = int(out.strip().rsplit('rc=', 1)[1]) if 'rc=' in out else -1
+    return code, out
+
+
+def lines(out):
+    return [l for l in out.replace('\r', '').split('\n') if l.strip()]
+
+
+def main(argv):
+    global PW
+    import mkdisk
+    PW = mkdisk.GATE_PASSWORD
+    src = argv[0] if argv else os.path.join(base0.OUT, 'disk.img')
+    if not os.path.exists(src):
+        sys.exit('pim0: no %s (py -I tools\\mkdisk.py base0)' % src)
+    os.makedirs(OUT, exist_ok=True)
+    ai = os.path.join(gemx.GEM, 'desktop', 'appinst')
+    admintest = gemx.program([os.path.join(REPO, 'tests', 'gem', 'admintest.c'), os.path.join(ai, 'adminreq.c')],
+                             os.path.join(OUT, 'admintest'), ['-ltos'], flags=gemx.gem_flags() + ['-I' + ai])
+    nappgui.pim()
+    pimt = gemx.program([os.path.join(REPO, 'tests', 'pim', 'pimt.c')], os.path.join(OUT, 'pimt'),
+                        ['-L' + os.path.join(nappgui.OUT, 'lib'), '-lpim'],
+                        flags=['-I' + os.path.join(REPO, 'lib', 'pim')])
+    disk = os.path.join(base0.OUT, 'run.img')
+    shutil.copyfile(src, disk)
+    shutil.copy(os.path.join(base0.QEMU_DIR, 'share', 'edk2-i386-vars.fd'), os.path.join(base0.OUT, 'efivars.fd'))
+    kh = os.path.join(base0.OUT, 'known_hosts')
+    if os.path.exists(kh):
+        os.remove(kh)
+    m = base0.Machine(disk, 114)
+    try:
+        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        check('INIT ready, SSH', up)
+        ok = put(open(admintest, 'rb').read(), 'admintest', '755') and put(open(pimt, 'rb').read(), 'pimt', '755')
+        check('admintest and pimt put in the home', ok)
+
+        # ---- the zones ----
+        r, out = base0.ssh('head -1 /System/share/zoneinfo/tzdata.zi; ls /System/share/zoneinfo | wc -l; '
+                           'readlink /etc/localtime /System/Settings/localtime; date +%Z; ~/pimt zone', timeout=30)
+        check('zoneinfo 2026f; /etc/localtime -> /var/db/gem/localtime, unset: UTC',
+              '2026f' in out and '/var/db/gem/localtime' in out and re.search(r'^UTC$', out, re.M), out)
+        c1, o1 = admin('WRITE TIMEZONE', 'Europe/Athens\n')
+        r, out = base0.ssh('readlink /var/db/gem/localtime; date +%Z; ~/pimt zone', timeout=30)
+        check("admind's TIMEZONE Europe/Athens: date says EET, libpim's zone Europe/Athens",
+              c1 == 0 and re.search(r'^EET$', out, re.M) and re.search(r'^Europe/Athens$', out, re.M), o1 + out)
+        c2, o2 = admin('WRITE TIMEZONE', '../../etc/passwd\n')
+        c3, o3 = admin('WRITE TIMEZONE', 'Mars/Olympus_Mons\n')
+        check('a path or an unknown zone refused', c2 != 0 and c3 != 0 and "is no zone's name" in o2 and
+              'is no time zone' in o3, o2 + o3)
+
+        # ---- events ----
+        put(ICS.encode(), '/tmp/cal.ics')
+        r, out = base0.ssh('~/pimt import-ics /tmp/cal.ics; ls ~/.local/share/gemx/pim/calendar | wc -l', timeout=60)
+        check('a .ics of five events imported, one file each', 'imported 5' in out and re.search(r'^\s*5\s*$', out, re.M), out)
+        r, out = base0.ssh('~/pimt events 2026-10-01 2026-12-01', timeout=60)
+        got = lines(out)
+        check("the occurrences in Athens' time: New York's meeting at 16:00, the weekly series at 18:00 across "
+              "summer time's end, the EXDATE skipped", got == EXPECT_ATHENS, '\n'.join(got))
+        r, out = base0.ssh('~/pimt events 2026-11-21 2026-11-22', timeout=30)
+        check("the two-day event on its second day too", lines(out) == ['2026-11-20 all-day Conference'], out)
+
+        r, out = base0.ssh('U=$(~/pimt add-event Dentist "2026-11-19 10:30" "2026-11-19 11:15") && echo "uid $U" && '
+                           'grep -c "TZID=Europe/Athens" ~/.local/share/gemx/pim/calendar/$U.ics && '
+                           '~/pimt events 2026-11-19 2026-11-20', timeout=60)
+        check("an event added in the person's zone (TZID Europe/Athens, its VTIMEZONE)",
+              '2026-11-19 10:30-11:15 Dentist' in out and re.search(r'^uid [0-9a-f-]{36}$', out, re.M), out)
+        r, out = base0.ssh('U=$(~/pimt uid Conference) && ~/pimt rename-event $U "Conference (Athens)" && '
+                           'grep -c "BEGIN:VALARM" ~/.local/share/gemx/pim/calendar/$U.ics && '
+                           'grep "^SEQUENCE" ~/.local/share/gemx/pim/calendar/$U.ics; ~/pimt events 2026-11-20 2026-11-21',
+                           timeout=60)
+        check('an imported event renamed: its alarm kept, SEQUENCE 1',
+              re.search(r'^1$', out, re.M) and 'SEQUENCE:1' in out and 'all-day Conference (Athens)' in out, out)
+        r, out = base0.ssh('U=$(~/pimt uid Dentist) && ~/pimt delete-event $U && ~/pimt events 2026-11-19 2026-11-20 | '
+                           'grep -c Dentist', timeout=60)
+        check('the event deleted', re.search(r'^0$', out, re.M), out)
+
+        r, out = base0.ssh('~/pimt export-ics /tmp/all.ics && grep -c "^BEGIN:VEVENT" /tmp/all.ics && '
+                           'XDG_DATA_HOME=/tmp/other ~/pimt import-ics /tmp/all.ics && '
+                           'XDG_DATA_HOME=/tmp/other ~/pimt events 2026-10-01 2026-12-01 > /tmp/b.txt && '
+                           '~/pimt events 2026-10-01 2026-12-01 > /tmp/a.txt && cmp /tmp/a.txt /tmp/b.txt && echo same', timeout=90)
+        check('the calendar exported (one .ics) and imported elsewhere: the same occurrences',
+              'exported 5' in out and 'imported 5' in out and re.search(r'^same$', out, re.M), out)
+
+        # ---- contacts ----
+        put(VCF.encode('utf-8'), '/tmp/cards.vcf')
+        r, out = base0.ssh('~/pimt import-vcf /tmp/cards.vcf && ~/pimt add-contact Linus Pauling linus@example.net '
+                           '"+1 555 0199" > /dev/null && ~/pimt contacts', timeout=60)
+        got = [l for l in lines(out) if '|' in l]
+        check('vCards 2.1 (quoted-printable Greek), 3.0 (folded, escaped) and 4.0 read; one added; sorted by family name',
+              'imported 3' in out and sorted(got) == sorted(EXPECT_CONTACTS) and
+              [g.split('|')[2] for g in got] == ['Hopper', 'Lovelace', 'Pauling', 'Παπαδόπουλος'], chr(10).join(got))
+        r, out = base0.ssh('~/pimt export-vcf /tmp/out.vcf; echo "v4 $(grep -c "^VERSION:4.0" /tmp/out.vcf)"; '
+                           'echo "photo $(grep -c "^PHOTO:data:image/png" /tmp/out.vcf)"; '
+                           'echo "x $(grep -c "^X-GEMX-TEST:kept" /tmp/out.vcf)"; '
+                           'echo "long $(tr -d "\r" < /tmp/out.vcf | awk "length > 75" | wc -l)"; '
+                           'XDG_DATA_HOME=/tmp/other ~/pimt import-vcf /tmp/out.vcf && '
+                           'XDG_DATA_HOME=/tmp/other ~/pimt contacts > /tmp/d.txt && ~/pimt contacts > /tmp/c.txt && '
+                           'cmp /tmp/c.txt /tmp/d.txt && echo same', timeout=60)
+        check('exported as vCard 4.0 (folded at 75 octets), the PHOTO and X- lines kept; read back alike',
+              all(w in out for w in ('exported 4', 'v4 4', 'photo 1', 'x 1', 'imported 4')) and
+              re.search(r'^long\s+0$', out, re.M) and
+              re.search(r'^same$', out, re.M), out)
+
+        # ---- back to UTC ----
+        c4, o4 = admin('DELETE TIMEZONE')
+        r, out = base0.ssh('date +%Z; ~/pimt zone; ~/pimt events 2026-11-17 2026-11-18', timeout=30)
+        check('the zone deleted: UTC, the New York meeting at 14:00',
+              c4 == 0 and re.search(r'^UTC$', out, re.M) and '2026-11-17 14:00-15:00 Budget call, New York' in out, o4 + out)
+        base0.ssh('poweroff')
+        m.ended(60)
+    finally:
+        m.kill()
+    print('pim0: %d of %d checks passed' % (sum(checks), len(checks)))
+    if not all(checks):
+        sys.exit(1)
+    print('pim0: PASSED')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

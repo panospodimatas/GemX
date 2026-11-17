@@ -1,0 +1,154 @@
+# res_contacts, el: its words (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+
+#. Contacts
+msgid "TXT_CONTACTS"
+msgstr "Επαφές"
+
+#. File
+msgid "TXT_FILE"
+msgstr "Αρχείο"
+
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Επεξεργασία"
+
+#. New contact
+msgid "TXT_NEW_CONTACT"
+msgstr "Νέα επαφή"
+
+#. Import...
+msgid "TXT_IMPORT_DOTS"
+msgstr "Εισαγωγή..."
+
+#. Export...
+msgid "TXT_EXPORT_DOTS"
+msgstr "Εξαγωγή..."
+
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Έξοδος"
+
+#. Save
+msgid "TXT_SAVE"
+msgstr "Αποθήκευση"
+
+#. Delete contact
+msgid "TXT_DELETE_CONTACT"
+msgstr "Διαγραφή επαφής"
+
+#. Find
+msgid "TXT_FIND"
+msgstr "Αναζήτηση"
+
+#. Search:
+msgid "TXT_SEARCH"
+msgstr "Αναζήτηση:"
+
+#. New
+msgid "TXT_NEW"
+msgstr "Νέα"
+
+#. Delete
+msgid "TXT_DELETE"
+msgstr "Διαγραφή"
+
+#. Revert
+msgid "TXT_REVERT"
+msgstr "Επαναφορά"
+
+#. First name:
+msgid "TXT_GIVEN"
+msgstr "Όνομα:"
+
+#. Last name:
+msgid "TXT_FAMILY"
+msgstr "Επώνυμο:"
+
+#. Company:
+msgid "TXT_ORG"
+msgstr "Εταιρεία:"
+
+#. Job title:
+msgid "TXT_TITLE"
+msgstr "Θέση:"
+
+#. Email:
+msgid "TXT_EMAIL"
+msgstr "Email:"
+
+#. Phone:
+msgid "TXT_PHONE"
+msgstr "Τηλέφωνο:"
+
+#. Address:
+msgid "TXT_ADDRESS"
+msgstr "Διεύθυνση:"
+
+#. Birthday:
+msgid "TXT_BIRTHDAY"
+msgstr "Γενέθλια:"
+
+#. Notes:
+msgid "TXT_NOTES"
+msgstr "Σημειώσεις:"
+
+#. No name
+msgid "TXT_NO_NAME"
+msgstr "Χωρίς όνομα"
+
+#. %d contacts
+msgid "TXT_COUNT"
+msgstr "%d επαφές"
+
+#. Street, city, region, postal code, country: a line each
+msgid "TXT_ADDRESS_HINT"
+msgstr "Οδός, πόλη, περιοχή, ταχυδρομικός κώδικας, χώρα: μία γραμμή το καθένα"
+
+#. YYYY-MM-DD
+msgid "TXT_BIRTHDAY_HINT"
+msgstr "ΕΕΕΕ-ΜΜ-ΗΗ"
+
+#. OK
+msgid "TXT_OK"
+msgstr "Εντάξει"
+
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Άκυρο"
+
+#. Delete "%s"?
+msgid "TXT_DELETE_ASK"
+msgstr "Διαγραφή του/της «%s»;"
+
+#. Import
+msgid "TXT_IMPORT"
+msgstr "Εισαγωγή"
+
+#. Export
+msgid "TXT_EXPORT"
+msgstr "Εξαγωγή"
+
+#. %d contacts imported from %s.
+msgid "TXT_IMPORTED"
+msgstr "Εισήχθησαν %d επαφές από το %s."
+
+#. %d contacts exported to %s.
+msgid "TXT_EXPORTED"
+msgstr "Εξήχθησαν %d επαφές στο %s."
+
+#. %s could not be read as vCards.
+msgid "TXT_NOT_READ"
+msgstr "Το %s δεν διαβάστηκε ως vCard."
+
+#. The contact could not be saved.
+msgid "TXT_NOT_SAVED"
+msgstr "Η επαφή δεν αποθηκεύτηκε."
+
+#. A birthday is written YYYY-MM-DD (or --MM-DD without a year).
+msgid "TXT_BAD_BIRTHDAY"
+msgstr "Τα γενέθλια γράφονται ΕΕΕΕ-ΜΜ-ΗΗ (ή --ΜΜ-ΗΗ χωρίς έτος)."

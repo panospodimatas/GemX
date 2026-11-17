@@ -297,6 +297,8 @@ RECIPES = {
     # spelling: the library (its tools beside it), Enchant over it; the dictionaries are LibreOffice's (dicts)
     'hunspell': {'style': 'custom'},
     'dicts': {'style': 'custom', 'pin': ('libreoffice-26.8.3', 'dictionaries')},
+    # X11d0: IANA's time zones, compiled, in /usr/share/zoneinfo (musl's /etc/localtime, libical's zones)
+    'tzdata': {'style': 'custom', 'pin': ('tzdata', 'tzdata-')},
     # ---- X11b: Numbers -- goffice and Gnumeric (D23; GemBSD's N17b1): GTK 3, no Python, Perl or databases ----
     'goffice': {'style': 'autoconf', 'configure': ['--disable-static', '--disable-introspection', '--with-gtk',
                                                   '--without-lasem', '--with-config-backend=keyfile',
@@ -987,6 +989,25 @@ def build_dicts(src, obj, dest, env, runner):
                         put(dest, 'usr/share/hunspell/LICENSES/%s/%s' % (folder, f), open(os.path.join(p, f), 'rb').read())
 
 
+def build_tzdata(src, obj, dest, env, runner):
+    """IANA's tz database 2026f as Python's tzdata 2026.6 carries it, compiled (TZif): every zone, zone.tab,
+    zone1970.tab and iso3166.tab, in /usr/share/zoneinfo; the package's licence (Apache-2.0 for its Python, the
+    data public domain) beside them"""
+    zi = os.path.join(src, 'tzdata', 'zoneinfo')
+    n = 0
+    for root, dirs, files in os.walk(zi):
+        for f in files:
+            if f.endswith('.py') or f.startswith('__'):
+                continue
+            rel = os.path.relpath(os.path.join(root, f), zi).replace(os.sep, '/')
+            put(dest, 'usr/share/zoneinfo/' + rel, open(os.path.join(root, f), 'rb').read())
+            n += 1
+    lic = os.path.join(src, 'tzdata-2026.6.dist-info', 'licenses', 'LICENSE')
+    if os.path.exists(lic):
+        put(dest, 'usr/share/zoneinfo/LICENSE', open(lic, 'rb').read())
+    print('pkg: tzdata: %d files' % n)
+
+
 WPA_CONFIG = '''# Gem-X's wpa_supplicant (X9a): tools/pkg.py writes this as wpa_supplicant/.config
 CONFIG_DRIVER_NL80211=y
 CONFIG_LIBNL32=y
@@ -1044,7 +1065,7 @@ CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-cer
           'librsvg': build_rsvg, 'hunspell': build_hunspell, 'dicts': build_dicts,
           'wv': lambda *a: __import__('abiword').build_wv(*a),
           'abiword': lambda *a: __import__('abiword').build_abiword(*a),
-          'libetpan': lambda *a: __import__('mail').build_etpan(*a)}
+          'libetpan': lambda *a: __import__('mail').build_etpan(*a), 'tzdata': build_tzdata}
 
 
 def die(msg):
@@ -1183,7 +1204,7 @@ def unpack(name):
     tmp = top + '.unpack'
     if os.path.isdir(tmp):
         hostw.rmtree(tmp)
-    if tarball.endswith('.zip'):                # (SDL3's release is a zip in cports)
+    if tarball.endswith(('.zip', '.whl')):      # (SDL3's release is a zip in cports; tzdata's a wheel)
         import zipfile
         with zipfile.ZipFile(tarball) as z:
             z.extractall(tmp)

@@ -1,9 +1,23 @@
 GemBSD (N8b): a menu bar's height only while it is shown (GEM's menu bar
 shows a GTK window's, and hides the window's own).
+Gem-X (X11d2): a window destroyed takes its focus handlers with it (a
+focus-out sent to the GtkWindow later read the freed OSWindow).
 
 --- a/src/osgui/gtk/oswindow.c
 +++ b/src/osgui/gtk/oswindow.c
-@@ -1247,6 +1247,8 @@
+@@ -691,6 +691,11 @@ void oswindow_destroy(OSWindow **window)
+     _ostabstop_remove(&(*window)->tabstop);
+     cassert(i_num_children((*window)->control.widget) == 1);
+     cassert(i_num_children((*window)->content_box) == 0);
++    /* Gem-X (X11d2): _oscontrol_init's grab-focus and focus-out-event handlers too: the GtkWindow outlives
++     * this OSWindow (GTK's own reference), and a focus-out sent to it later read the OSWindow freed (a dialog
++     * closed: Calendar's) */
++    g_signal_handlers_disconnect_matched(G_OBJECT((*window)->control.widget), G_SIGNAL_MATCH_DATA, 0, 0, NULL, NULL,
++                                         *window);
+     g_object_unref((*window)->control.widget);
+     heap_delete(window, OSWindow);
+ }
+@@ -1247,6 +1252,8 @@ static void i_update_menu_size(OSWindow *window)
      {
          GtkWidget *wmenu = _osmenu_menubar(window->menu, window, i_menubar_required_width(window));
          gtk_widget_get_preferred_size(wmenu, &msize, NULL);

@@ -13,6 +13,7 @@
 #     (NAPPGUI_SHARED, NAPPGUI_BUILD_<LIB>_LIB), the rest hidden; GemBSD's patches for key characters and
 #     GEM's menu bar in recipes/nappgui; its web view GemBSD's, on NetSurf's engine (recipes/nappgui/osweb.c);
 #     its headers in include/nappgui;
+#   - libpim.so.0 (lib/pim, X11d): Calendar's, Contacts' and Reminders' items, on libical;
 #   - its demos hello and guihello (gate nap0);
 #   - the applications in apps/ (Notepad: Scintilla 5.6.7 and Lexilla 5.5.4 on its own NAppGUI platform),
 #     each a bundle Name.gbx with Name.prg, its NAME.inf and icon -- tools/userland.py puts them in
@@ -29,7 +30,8 @@ LIBS = ['sewer', 'osbs', 'core', 'geom2d', 'draw2d', 'osgui', 'gui', 'inet', 'os
 OUT = os.path.join(gemx.OUT, 'nappgui')
 OBJ = os.path.join(gemx.OBJ, 'nappgui')
 NRC = os.path.join(hostw.HOST, 'bin', 'nrc.exe')
-APPS = ['notepad']                          # apps/NAME -> Name.gbx/Name.prg
+APPS = ['notepad', 'calendar', 'contacts']  # apps/NAME -> Name.gbx/Name.prg
+PIM_APPS = {'calendar', 'contacts'}         # (on libpim, X11d)
 NOTEPAD_LEXERS = ['LexCPP', 'LexMarkdown', 'LexPython', 'LexMake', 'LexProps', 'LexBash', 'LexBatch', 'LexDiff',
                   'LexAsm', 'LexNull']
 
@@ -162,6 +164,21 @@ def lib():
     print('nappgui: libnappgui.so.1 (%d objects, %d bytes)' % (len(objs), os.path.getsize(so)))
 
 
+def pim():
+    """libpim.so.0 (lib/pim, X11d1): the calendar's and the contacts' items as files, on libical; its API alone
+    exported (pim.h)"""
+    d = os.path.join(REPO, 'lib', 'pim')
+    fl = ['-I' + d, '-fvisibility=hidden', '-O2', '-Wall', '-Wextra', '-Wno-unused-parameter', '-Wno-format-truncation']
+    objs = compile_all([(os.path.join(d, f), fl) for f in ('pim.c', 'vcard.c')], os.path.join(OBJ, 'pim'))
+    ld = os.path.join(OUT, 'lib')
+    os.makedirs(ld, exist_ok=True)
+    so = os.path.join(ld, 'libpim.so.0')
+    link(['-shared', '-Wl,-soname,libpim.so.0', '-Wl,--no-undefined', '-o', so] + objs + ['-lical'], 'libpim.so.0')
+    shutil.copyfile(so, os.path.join(ld, 'libpim.so'))
+    print('nappgui: libpim.so.0 (%d bytes)' % os.path.getsize(so))
+    return so
+
+
 def program(name, srcs, exe, extra_inc=(), libs=(), packs_from=None):
     """a NAppGUI program: srcs ((path, extra flags) or paths) and its res/res_* folders made into C by nrc --
     packs_from (an app's folder with po/): its language packs first (tools/msgpo.py, D19)"""
@@ -222,6 +239,11 @@ def apps():
             extra_inc = ['-I' + os.path.join(sci, 'include'), '-I' + os.path.join(sci, 'src'),
                          '-I' + os.path.join(lex, 'include'), '-I' + os.path.join(lex, 'lexlib')]
             libs += ['-lcairo', '-lfreetype', '-lfontconfig']
+        if name in PIM_APPS:
+            if not os.path.exists(os.path.join(OUT, 'lib', 'libpim.so.0')):
+                pim()
+            extra_inc = ['-I' + os.path.join(REPO, 'lib', 'pim')]
+            libs += ['-lpim']
         nat = name.capitalize()             # natural names (GemBSD's user decision, 2026-11-13)
         b = os.path.join(out, nat + '.gbx')
         program(name, srcs, os.path.join(b, nat + '.prg'),
@@ -236,14 +258,14 @@ def apps():
 
 def main(argv):
     what = argv[0] if argv else 'all'
-    steps = {'nrc': nrc, 'lib': lib, 'demos': demos, 'apps': apps}
+    steps = {'nrc': nrc, 'lib': lib, 'pim': pim, 'demos': demos, 'apps': apps}
     if what == 'all':
-        for s in ('lib', 'demos', 'apps'):
+        for s in ('lib', 'pim', 'demos', 'apps'):
             steps[s]()
     elif what in steps:
         steps[what]()
     else:
-        die('usage: nappgui.py [lib|nrc|demos|apps|all]')
+        die('usage: nappgui.py [lib|nrc|pim|demos|apps|all]')
 
 
 if __name__ == '__main__':

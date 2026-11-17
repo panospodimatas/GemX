@@ -1,0 +1,282 @@
+# res_calendar, el: its words (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+
+#. Calendar
+msgid "TXT_CALENDAR"
+msgstr "Ημερολόγιο"
+
+#. File
+msgid "TXT_FILE"
+msgstr "Αρχείο"
+
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Επεξεργασία"
+
+#. View
+msgid "TXT_VIEW"
+msgstr "Προβολή"
+
+#. New event...
+msgid "TXT_NEW_EVENT_DOTS"
+msgstr "Νέο γεγονός..."
+
+#. Import...
+msgid "TXT_IMPORT_DOTS"
+msgstr "Εισαγωγή..."
+
+#. Export...
+msgid "TXT_EXPORT_DOTS"
+msgstr "Εξαγωγή..."
+
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Έξοδος"
+
+#. Edit event...
+msgid "TXT_EDIT_EVENT_DOTS"
+msgstr "Επεξεργασία γεγονότος..."
+
+#. Delete event
+msgid "TXT_DELETE_EVENT"
+msgstr "Διαγραφή γεγονότος"
+
+#. Today
+msgid "TXT_TODAY"
+msgstr "Σήμερα"
+
+#. Previous month
+msgid "TXT_PREV_MONTH"
+msgstr "Προηγούμενος μήνας"
+
+#. Next month
+msgid "TXT_NEXT_MONTH"
+msgstr "Επόμενος μήνας"
+
+#. January
+msgid "TXT_M1"
+msgstr "Ιανουάριος"
+
+#. February
+msgid "TXT_M2"
+msgstr "Φεβρουάριος"
+
+#. March
+msgid "TXT_M3"
+msgstr "Μάρτιος"
+
+#. April
+msgid "TXT_M4"
+msgstr "Απρίλιος"
+
+#. May
+msgid "TXT_M5"
+msgstr "Μάιος"
+
+#. June
+msgid "TXT_M6"
+msgstr "Ιούνιος"
+
+#. July
+msgid "TXT_M7"
+msgstr "Ιούλιος"
+
+#. August
+msgid "TXT_M8"
+msgstr "Αύγουστος"
+
+#. September
+msgid "TXT_M9"
+msgstr "Σεπτέμβριος"
+
+#. October
+msgid "TXT_M10"
+msgstr "Οκτώβριος"
+
+#. November
+msgid "TXT_M11"
+msgstr "Νοέμβριος"
+
+#. December
+msgid "TXT_M12"
+msgstr "Δεκέμβριος"
+
+#. Mon
+msgid "TXT_D1"
+msgstr "Δευ"
+
+#. Tue
+msgid "TXT_D2"
+msgstr "Τρί"
+
+#. Wed
+msgid "TXT_D3"
+msgstr "Τετ"
+
+#. Thu
+msgid "TXT_D4"
+msgstr "Πέμ"
+
+#. Fri
+msgid "TXT_D5"
+msgstr "Παρ"
+
+#. Sat
+msgid "TXT_D6"
+msgstr "Σάβ"
+
+#. Sun
+msgid "TXT_D7"
+msgstr "Κυρ"
+
+#. %s %d
+msgid "TXT_MONTH_YEAR"
+msgstr "%s %d"
+
+#. No events
+msgid "TXT_NO_EVENTS"
+msgstr "Κανένα γεγονός"
+
+#. All day
+msgid "TXT_ALL_DAY"
+msgstr "Ολοήμερο"
+
+#. +%d more
+msgid "TXT_MORE"
+msgstr "+%d ακόμη"
+
+#. New
+msgid "TXT_NEW"
+msgstr "Νέο"
+
+#. Edit
+msgid "TXT_EDIT_BUTTON"
+msgstr "Αλλαγή"
+
+#. Delete
+msgid "TXT_DELETE"
+msgstr "Διαγραφή"
+
+#. Time zone: %s
+msgid "TXT_ZONE"
+msgstr "Ζώνη ώρας: %s"
+
+#. New event
+msgid "TXT_NEW_EVENT"
+msgstr "Νέο γεγονός"
+
+#. Event
+msgid "TXT_EVENT"
+msgstr "Γεγονός"
+
+#. Title:
+msgid "TXT_TITLE_LABEL"
+msgstr "Τίτλος:"
+
+#. Location:
+msgid "TXT_LOCATION_LABEL"
+msgstr "Τόπος:"
+
+#. All-day
+msgid "TXT_ALL_DAY_CHECK"
+msgstr "Ολοήμερο"
+
+#. Starts:
+msgid "TXT_STARTS_LABEL"
+msgstr "Αρχίζει:"
+
+#. Ends:
+msgid "TXT_ENDS_LABEL"
+msgstr "Τελειώνει:"
+
+#. Repeat:
+msgid "TXT_REPEAT_LABEL"
+msgstr "Επανάληψη:"
+
+#. Notes:
+msgid "TXT_NOTES_LABEL"
+msgstr "Σημειώσεις:"
+
+#. Never
+msgid "TXT_NEVER"
+msgstr "Ποτέ"
+
+#. Every day
+msgid "TXT_DAILY"
+msgstr "Κάθε μέρα"
+
+#. Every week
+msgid "TXT_WEEKLY"
+msgstr "Κάθε εβδομάδα"
+
+#. Every month
+msgid "TXT_MONTHLY"
+msgstr "Κάθε μήνα"
+
+#. Every year
+msgid "TXT_YEARLY"
+msgstr "Κάθε χρόνο"
+
+#. As it was (%s)
+msgid "TXT_CUSTOM"
+msgstr "Όπως ήταν (%s)"
+
+#. Save
+msgid "TXT_SAVE"
+msgstr "Αποθήκευση"
+
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Άκυρο"
+
+#. OK
+msgid "TXT_OK"
+msgstr "Εντάξει"
+
+#. New event
+msgid "TXT_UNTITLED_EVENT"
+msgstr "Νέο γεγονός"
+
+#. A date is written YYYY-MM-DD and a time HH:MM.
+msgid "TXT_BAD_DATE"
+msgstr "Η ημερομηνία γράφεται ΕΕΕΕ-ΜΜ-ΗΗ και η ώρα ΩΩ:ΛΛ."
+
+#. The event ends before it starts.
+msgid "TXT_BAD_END"
+msgstr "Το γεγονός τελειώνει πριν αρχίσει."
+
+#. Delete "%s"?
+msgid "TXT_DELETE_ASK"
+msgstr "Διαγραφή του «%s»;"
+
+#. Delete "%s" and every time it repeats?
+msgid "TXT_DELETE_SERIES"
+msgstr "Διαγραφή του «%s» και όλων των επαναλήψεών του;"
+
+#. Import
+msgid "TXT_IMPORT"
+msgstr "Εισαγωγή"
+
+#. Export
+msgid "TXT_EXPORT"
+msgstr "Εξαγωγή"
+
+#. %d events imported from %s.
+msgid "TXT_IMPORTED"
+msgstr "Εισήχθησαν %d γεγονότα από το %s."
+
+#. %d events exported to %s.
+msgid "TXT_EXPORTED"
+msgstr "Εξήχθησαν %d γεγονότα στο %s."
+
+#. %s could not be read as a calendar.
+msgid "TXT_NOT_READ"
+msgstr "Το %s δεν διαβάστηκε ως ημερολόγιο."
+
+#. The event could not be saved.
+msgid "TXT_NOT_SAVED"
+msgstr "Το γεγονός δεν αποθηκεύτηκε."
