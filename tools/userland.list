@@ -60,7 +60,7 @@ gemx-fonts      /System/Fonts/NOTOSANS.TTF /System/Fonts/UNIFONT.OTF /System/Fon
 
 # X5: GEM
 libpciaccess    /System/lib/libpciaccess.so.0
-libdrm          /System/lib/libdrm_intel.so.1
+libdrm          x86_64:/System/lib/libdrm_intel.so.1
 alsa-lib        /System/lib/libasound.so.2 /System/share/alsa/alsa.conf /System/share/alsa/cards/HDA-Intel.conf
 
 # X6: GTK 3 on GEM
@@ -81,7 +81,7 @@ gemx-tvision    /System/lib/libtvision.so.0 tvdemo tvedit tvhello /System/share/
 mesa            /System/lib/libEGL.so.1 /System/lib/libGLESv2.so.2 /System/lib/libgbm.so.1 /System/lib/gbm/dri_gbm.so
 libva           /System/lib/libva.so.2
 ffmpeg          ffmpeg ffprobe /System/lib/libavcodec.so.62
-intel-vaapi-driver /System/lib/dri/i965_drv_video.so
+x86_64:intel-vaapi-driver /System/lib/dri/i965_drv_video.so
 
 # X8: admin and hardening
 libmnl

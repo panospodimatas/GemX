@@ -39,7 +39,7 @@ def check(name, ok, detail=''):
 
 def wait_for(path, pattern, secs=60):
     text = ''
-    for _ in range(secs):
+    for _ in range(secs * base0.SLOW):
         r, text = base0.ssh('cat %s' % path, timeout=30)
         if re.search(pattern, text, re.M):
             break
@@ -79,7 +79,7 @@ def main(argv):
         r, out = base0.ssh('~/gpu/drminfo', timeout=30)
         check("drminfo: the DRM device, virtio_gpu's", r == 0 and 'driver virtio_gpu' in out, out[-300:])
 
-        r, out = base0.ssh('cd /tmp; ~/gpu/egltri 192 128', timeout=180)
+        r, out = base0.ssh('cd /tmp; ~/gpu/egltri 192 128', timeout=180 * base0.SLOW)
         open(os.path.join(OUT, 'egltri.log'), 'w', encoding='utf-8').write(out)
         check('egltri: GL ES on softpipe, a triangle drawn into a framebuffer object and read back',
               r == 0 and 'egltri: PASS' in out and re.search(r'GL_RENDERER softpipe', out), out[-400:])
@@ -92,7 +92,7 @@ def main(argv):
         text = wait_for(log, r'^glwin: EGL', 120)
         check("glwin: a window surface on a GEM window (Mesa's gemx platform, softpipe)",
               re.search(r'^glwin: EGL 1\.5, softpipe, window \d+', text, re.M), text[-400:])
-        time.sleep(4)
+        time.sleep(4 * base0.SLOW)
         m.pointer(1000, 740)
         w, h, at = m.screendump(os.path.join(OUT, 'glwin.ppm'))
         base0.png_from_ppm(os.path.join(OUT, 'glwin.ppm'), os.path.join(OUT, 'glwin.png'))

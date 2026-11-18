@@ -39,6 +39,10 @@ LOADER = '/System/lib/' + arch.LOADER
 
 # every Gem-X program (plan section 9); _FORTIFY_SOURCE through fortify-headers once installed
 HARDEN = ('-O2 -fstack-protector-strong -fstack-clash-protection -ftrivial-auto-var-init=zero -fPIC')
+# arm64: atomics inline, not compiler-rt's helpers (libtool links C++ libraries with -nostdlib, so a
+# helper is left to the program, where it is hidden: Geany); the Pi 4's A72 has no LSE to choose anyway
+if arch.ARCH == 'aarch64':
+    HARDEN += ' -mno-outline-atomics'
 
 # intltool's scripts named to configure (its AC_PATH_PROG does not see extension-less scripts on Windows), X11b
 INTLTOOL = ['INTLTOOL_%s=%s' % (v.upper(), os.path.join(hostw.HOST, 'bin', 'intltool-' + v).replace(chr(92), '/'))
@@ -186,14 +190,17 @@ RECIPES = {
     'alsa-lib': {'style': 'autoconf', 'configure': [
         '--disable-alisp', '--disable-old-symbols', '--disable-python', '--with-versioned=no']},
     # libdrm's core and KMS for GEM's server (the GPU drivers' parts with Mesa, X7); no udev
-    'libdrm': {'style': 'meson', 'meson': ['-Dudev=false', '-Dvalgrind=disabled', '-Dtests=false', '-Dintel=enabled',
+    'libdrm': {'style': 'meson', 'meson': ['-Dudev=false', '-Dvalgrind=disabled', '-Dtests=false',
                                            '-Dradeon=disabled', '-Damdgpu=disabled', '-Dnouveau=disabled',
                                            '-Dvmwgfx=disabled', '-Dman-pages=disabled', '-Dcairo-tests=disabled'],
+               'meson_x86_64': ['-Dintel=enabled'],                       # (the Mac mini's Intel GPU)
+               'meson_aarch64': ['-Dintel=disabled', '-Dvc4=enabled'],    # (the Pi 4's VideoCore)
                 'deps': ['libpciaccess']},
     # the PCI ids libdrm_intel asks for (mac0's VA-API driver); no scanpci, no zlib'd pci.ids
     'libpciaccess': {'style': 'meson', 'meson': ['-Dzlib=disabled']},
     # ---- X6: GTK 3 and what it needs (no X11, Wayland, GL, introspection or D-Bus) ----
-    'libepoxy': {'style': 'meson', 'meson': ['-Ddocs=false', '-Dglx=no', '-Degl=yes', '-Dx11=false', '-Dtests=false']},   # (EGL: WPE's platform, X10c)
+    'libepoxy': {'style': 'meson', 'meson': ['-Ddocs=false', '-Dglx=no', '-Degl=yes', '-Dx11=false', '-Dtests=false'],
+                 'deps': ['mesa']},   # (EGL: WPE's platform, X10c; Mesa's EGL headers)
     # the loaders built in (no loaders.cache to make on the machine): PNG and GIF; JPEG and TIFF later
     'gdk-pixbuf': {'style': 'meson', 'meson': [
         '-Dpng=enabled', '-Dgif=enabled', '-Djpeg=disabled', '-Dtiff=disabled', '-Dglycin=disabled',
@@ -238,14 +245,16 @@ RECIPES = {
     # Mesa without LLVM (GemBSD's options, N12): crocus and softpipe, EGL with the gemx platform (GL in GEM
     # windows: recipes/mesa, GemBSD's patches -- crocus's OpenCL helper hand-written, no mesa_clc), GLES, GBM
     'mesa': {'style': 'meson', 'meson': [
-        '-Db_ndebug=true', '-Dgallium-drivers=crocus,softpipe', '-Dvulkan-drivers=', '-Dplatforms=gemx',
+        '-Db_ndebug=true', '-Dvulkan-drivers=', '-Dplatforms=gemx',
         '-Degl-native-platform=gemx', '-Degl=enabled', '-Dgles1=disabled', '-Dgles2=enabled', '-Dopengl=true',
         '-Dglx=disabled', '-Dgbm=enabled', '-Dglvnd=disabled', '-Dllvm=disabled', '-Dshader-cache=disabled',
         '-Dzstd=disabled', '-Dxmlconfig=disabled', '-Dexpat=disabled', '-Dvalgrind=disabled',
         '-Dlibunwind=disabled', '-Dlmsensors=disabled', '-Dbuild-tests=false', '-Dtools=', '-Dgallium-va=disabled',
         '-Dgallium-extra-hud=false', '-Dmicrosoft-clc=disabled', '-Dmesa-clc=auto', '-Dintel-rt=disabled',
-        '-Dintel-elk=true', '-Dzlib=disabled', '-Dspirv-tools=disabled', '-Dexecmem=false', '-Dselinux=false',
+        '-Dzlib=disabled', '-Dspirv-tools=disabled', '-Dexecmem=false', '-Dselinux=false',
         '-Dvideo-codecs=', '-Dperfetto=false', '-Ddisplay-info=disabled'],
+        'meson_x86_64': ['-Dgallium-drivers=crocus,softpipe', '-Dintel-elk=true'],   # (Haswell's crocus)
+        'meson_aarch64': ['-Dgallium-drivers=v3d,vc4,softpipe'],                     # (the Pi 4's V3D and VC4)
         'deps': ['libdrm']},
     # video (cports' options, no X11, GLX or Wayland): VA-API's library and FFmpeg on it (tools/pkg.py's build_ffmpeg)
     'libva': {'style': 'meson', 'meson': ['-Dwith_x11=no', '-Dwith_glx=no', '-Dwith_wayland=no', '-Denable_docs=false'],
@@ -1440,7 +1449,7 @@ def build(name, done=None):
         run(MESON + ['setup', fw(build_dir), fw(src), '--cross-file', fw(cross), '--native-file', fw(native),
                      '--prefix=/usr', '--libdir=lib',
              '--sysconfdir=/etc', '--localstatedir=/var', '--buildtype=release', '--wrap-mode=nodownload']
-            + r.get('meson', []), obj, env, log)
+            + r.get('meson', []) + r.get('meson_' + arch.ARCH, []), obj, env, log)   # (meson_ARCH: one arch's)
         run(MESON + ['compile', '-C', fw(build_dir)], obj, env, log)
         e = dict(env)
         e['DESTDIR'] = fw(dest)

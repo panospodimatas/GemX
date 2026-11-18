@@ -122,7 +122,7 @@ class Machine:
         return open(self.log, 'rb').read().decode('utf-8', 'replace').replace('\r', '') if os.path.exists(self.log) else ''
 
     def wait_for(self, pattern, secs):
-        end = time.time() + secs
+        end = time.time() + secs * SLOW          # (every wait SLOW times longer on TCG)
         while time.time() < end:
             if re.search(pattern, self.text(), re.M):
                 return True
@@ -133,7 +133,7 @@ class Machine:
 
     def ended(self, secs):
         try:
-            self.p.wait(secs)
+            self.p.wait(secs * SLOW)
             return True
         except subprocess.TimeoutExpired:
             return False
@@ -179,7 +179,7 @@ def png_from_ppm(src, dst):
     return dst
 
 
-def ssh(cmd, user='gate', extra=(), timeout=60 * SLOW):
+def ssh(cmd, user='gate', extra=(), timeout=60):
     """(exit code, output) of CMD run over SSH with the gate's key; the host key checked against
     out\\base0\\known_hosts (made at the first connection)."""
     args = [SSH, '-p', str(PORT), '-i', os.path.join(OUT, 'gate_key'), '-o', 'IdentitiesOnly=yes',
@@ -187,14 +187,14 @@ def ssh(cmd, user='gate', extra=(), timeout=60 * SLOW):
             '-o', 'StrictHostKeyChecking=accept-new', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10',
             '-o', 'LogLevel=ERROR'] + list(extra) + ['%s@127.0.0.1' % user, cmd]
     try:
-        r = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+        r = subprocess.run(args, capture_output=True, text=True, timeout=timeout * SLOW)
     except subprocess.TimeoutExpired:
         return -1, 'timeout'
     return r.returncode, (r.stdout + r.stderr).replace('\r', '').strip()
 
 
-def ssh_ready(secs=60 * SLOW):
-    end = time.time() + secs
+def ssh_ready(secs=60):
+    end = time.time() + secs * SLOW
     while time.time() < end:
         if ssh('true', timeout=15)[0] == 0:
             return True
@@ -221,7 +221,7 @@ def console_checks(t):
 def boot1(disk):
     m = Machine(disk, 1)
     try:
-        ok = m.wait_for(r'^Gem-X INIT: ready', 120 * SLOW)
+        ok = m.wait_for(r'^Gem-X INIT: ready', 120)
         check('boot 1: INIT ready', ok, '%.1f s' % (time.time() - m.t0))
         t = m.text()
         console_checks(t)
@@ -273,7 +273,7 @@ def boot1(disk):
         check('account list: gate, admin', re.search(r'^gate 1000 admin /home/gate gate$', o, re.M) is not None)
         r, o = ssh('poweroff')
         check('poweroff through INIT\'s socket', 'ok' in o, o)
-        ended = m.ended(60 * SLOW)
+        ended = m.ended(60)
         t = m.text()
         check('QEMU ended; Data unmounted', ended and re.search(r'^Gem-X INIT: power off$', t, re.M) is not None and
               re.search(r'^Gem-X INIT: Data unmounted$', t, re.M) is not None)
@@ -306,7 +306,7 @@ def gxrun_probe():
 def boot2(disk):
     m = Machine(disk, 2)
     try:
-        ok = m.wait_for(r'^Gem-X INIT: ready', 120 * SLOW)
+        ok = m.wait_for(r'^Gem-X INIT: ready', 120)
         t = m.text()
         check('boot 2: INIT ready, no step failed', ok and re.search(r'^Gem-X INIT: ready$', t, re.M) is not None,
               '%.1f s' % (time.time() - m.t0))
@@ -318,7 +318,7 @@ def boot2(disk):
         r, o = gxrun_probe()
         check('gxrun.py runs a program there', r == 3 and o == 'gxprobe on Linux gemx-base0: [a] [b c]', '%d: %s' % (r, o))
         r, o = ssh('reboot')
-        ended = m.ended(60 * SLOW)
+        ended = m.ended(60)
         check('reboot through INIT\'s socket', 'ok' in o and ended and
               re.search(r'^Gem-X INIT: restart$', m.text(), re.M) is not None, o)
         t = m.text()

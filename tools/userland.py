@@ -56,19 +56,29 @@ PLACED = {'gemx-gem': 'X5'}
 
 
 def read_list():
-    """[(package, [wanted paths])] in the list's order, of the phases taken (phases())."""
+    """[(package, [wanted paths])] in the list's order, of the phases taken (phases()); a word "ARCH:x"
+    (x86_64:intel-vaapi-driver, x86_64:/System/lib/libdrm_intel.so.1) is that architecture's alone."""
     out = []
     take, phase = phases(), 'X3'
     for line in open(LIST, encoding='utf-8'):
         m = re.match(r'#\s*(X\d+):', line)
         if m:
             phase = m.group(1)
-        if take is not None and PLACED.get(line.split(' ', 1)[0], phase) not in take and                 not line.startswith(('musl', 'llvm-runtime', 'gemx-init')):
+        w = []
+        for x in line.split('#', 1)[0].split():
+            a = re.match(r'(x86_64|aarch64):(.*)', x)
+            if a and a.group(1) != arch.ARCH:
+                if not w:
+                    break                           # (the package itself another architecture's)
+                continue
+            w.append(a.group(2) if a else x)
+        if not w:
             continue
-        w = line.split('#', 1)[0].split()
-        if w:
-            out.append((w[0], [(x if x.startswith('/') else '/System/bin/' + x).replace('-ARCH.', '-%s.' % arch.ARCH)
-                               for x in w[1:]]))      # (ld-musl-ARCH.so.1: GEMX_ARCH's loader)
+        always = w[0] in ('musl', 'llvm-runtime', 'gemx-init')
+        if take is not None and PLACED.get(w[0], phase) not in take and not always:
+            continue
+        out.append((w[0], [(x if x.startswith('/') else '/System/bin/' + x).replace('-ARCH.', '-%s.' % arch.ARCH)
+                           for x in w[1:]]))          # (ld-musl-ARCH.so.1: GEMX_ARCH's loader)
     return out
 
 
@@ -290,11 +300,19 @@ def add_gemx_nappgui(st):
     if not os.path.exists(os.path.join(nappgui.OUT, 'lib', 'libnappgui.so.1')):
         nappgui.lib()
     st.put_file(os.path.join(nappgui.OUT, 'lib', 'libnappgui.so.1'), 'System/GEM/lib/libnappgui.so.1', 'gemx-nappgui')
-    st.put_file(nappgui.pim(), 'System/GEM/lib/libpim.so.0', 'gemx-nappgui')     # (X11d: Calendar, Contacts)
-    st.put_file(os.path.join(nappgui.OUT, 'lib', 'pimsync'), 'System/bin/pimsync', 'gemx-nappgui')
-    apps = nappgui.apps()
+    take = phases()
+    if take is None or 'X11' in take:       # (X11's apps and libpim on X11's libraries; X6 alone: Notepad, NetSurf)
+        st.put_file(nappgui.pim(), 'System/GEM/lib/libpim.so.0', 'gemx-nappgui')     # (X11d: Calendar, Contacts)
+        st.put_file(os.path.join(nappgui.OUT, 'lib', 'pimsync'), 'System/bin/pimsync', 'gemx-nappgui')
+        names = None
+    else:
+        names = nappgui.X6_APPS
+    apps = nappgui.apps(names)
+    bundles = None if names is None else {nappgui.NATURAL.get(n, n.capitalize()) + '.gbx' for n in names}
     for root, dirs, files in os.walk(apps):
         rel = os.path.relpath(root, apps).replace(os.sep, '/')
+        if bundles is not None and rel.split('/')[0] not in bundles:
+            continue
         for f in files:
             st.put_file(os.path.join(root, f), 'System/GEM/Applications/%s/%s' % (rel, f), 'gemx-nappgui')
 

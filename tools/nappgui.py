@@ -44,6 +44,7 @@ TYPES = {'notepad': '*.txt,*.md,*.c,*.h,*.cc,*.cpp,*.py,*.sh,*.inf,*.ini,*.conf,
                    '*.m4a,*.aac',
          'archives': '*.zip,*.tar,*.tgz,*.tbz2,*.txz,*.gz,*.bz2,*.xz,*.lzma,*.7z,*.rar,*.cpio,*.iso,*.cab,*.lha,*.lzh,*.ar,*.deb'}
 PIM_APPS = {'calendar', 'contacts', 'reminders'}  # (on libpim, X11d-e)
+X6_APPS = ['notepad', 'netsurf']             # (X6's; the rest X11's, on its libraries: GEMX_PHASES)
 NOTEPAD_LEXERS = ['LexCPP', 'LexMarkdown', 'LexPython', 'LexMake', 'LexProps', 'LexBash', 'LexBatch', 'LexDiff',
                   'LexAsm', 'LexNull']
 
@@ -266,13 +267,13 @@ def demos():
     program('webt', sorted(glob.glob(os.path.join(t, '*.c'))), os.path.join(OUT, 'demos', 'webt'))
 
 
-def apps():
-    """the NAppGUI applications, apps/NAME as Name.gbx (Notepad: Scintilla and Lexilla beside it)"""
+def apps(names=None):
+    """the NAppGUI applications (NAMES, or all), apps/NAME as Name.gbx (Notepad: Scintilla and Lexilla beside it)"""
     gout = os.path.join(gemx.OUT, 'gem')
     if not os.path.exists(os.path.join(gout, 'libaes.so')):
         gemx.gem()
     out = os.path.join(OUT, 'apps')
-    for name in APPS:
+    for name in names or APPS:
         d = os.path.join(REPO, 'apps', name)
         srcs = [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith(('.c', '.cxx'))]
         extra_inc, libs = [], ['-L' + gout, '-L' + os.path.join(gemx.OUT, 'tos'), '-laes', '-lvdi', '-ltos']

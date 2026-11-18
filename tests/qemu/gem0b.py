@@ -52,7 +52,7 @@ def main(argv):
     m = base0.Machine(disk, 6, gem=True)
     ssh = base0.ssh
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120 * base0.SLOW), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('virtio-gpu loaded by its alias', re.search(r'^Gem-X INIT: module virtio_gpu$', m.text(), re.M) is not None)
         check('SSH', base0.ssh_ready())
         r, o = ssh('stat -f "%Su %Sp" /dev/dri/card0; ls /System/Fonts/UNIFONT.OTF /System/GEM/share/themes/tos4.theme')
@@ -96,7 +96,7 @@ def main(argv):
         w2, h2, px2 = m.screendump(os.path.join(OUT, 'after.ppm'))
         check('the console back after GEM.PRG', not near(px2(200, 150), (255, 0, 0)), str(px2(200, 150)))
         ssh('poweroff')
-        m.ended(60 * base0.SLOW)
+        m.ended(60)
     finally:
         m.kill()
     print('gem0b: %d of %d checks passed' % (sum(checks), len(checks)))

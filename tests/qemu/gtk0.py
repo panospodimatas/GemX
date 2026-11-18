@@ -64,12 +64,12 @@ def main(argv):
         base0.ssh('cd /tmp; (%s /X /System/bin/geany +/tmp/gtk0.txt > %s 2>&1) </dev/null >/dev/null 2>&1 &'
                   % (GEM, out), timeout=30)
         n = 0
-        for _ in range(60):                 # Geany's window: GEM.PRG's slot for it, then its drawing settled
+        for _ in range(60 * base0.SLOW):    # Geany's window: GEM.PRG's slot for it, then its drawing settled
             time.sleep(2)
             n = shot('geany')
             if n > 40:
                 break
-        time.sleep(3)
+        time.sleep(3 * base0.SLOW)
         n = shot('geany')
         check("Geany's window drawn on the display (%d colours)" % n, n > 40)
         m.keys('ctrl', 'end')
@@ -78,7 +78,7 @@ def main(argv):
         time.sleep(0.5)
         m.keys('ctrl', 's')
         saved = ''
-        for _ in range(20):
+        for _ in range(20 * base0.SLOW):
             time.sleep(1)
             r, saved = base0.ssh('cat /tmp/gtk0.txt', timeout=30)
             if 'typed on GEM' in saved:
@@ -87,14 +87,14 @@ def main(argv):
               repr(saved[:80]))
         shot('geany-typed')
         m.keys('ctrl', 'f')
-        time.sleep(3)
+        time.sleep(3 * base0.SLOW)
         n = shot('geany-find')
         check("Ctrl+F: Geany's Find dialog (%d colours)" % n, n > 40)
         m.keys('esc')
         time.sleep(1)
         m.keys('ctrl', 'q')
         text = ''
-        for _ in range(40):
+        for _ in range(40 * base0.SLOW):
             time.sleep(1)
             r, text = base0.ssh('cat %s' % out, timeout=30)
             if re.search(r'^GEM: ended', text, re.M):
