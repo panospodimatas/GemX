@@ -43,7 +43,7 @@ def check(name, ok, detail=''):
 
 def wait_log(log, pattern, secs=60, since=0):
     text = ''
-    for _ in range(secs):
+    for _ in range(secs * base0.SLOW):
         r, text = base0.ssh('cat %s' % log, timeout=30)
         if re.search(pattern, text[since:], re.M):
             break
@@ -94,8 +94,10 @@ def main(argv):
         r, out = base0.ssh('~/Atari/SPEED.TOS; echo "rc=$?"', timeout=120)
         ticks = re.search(r'rc=(\d+)', out)
         mips = 9.0 / (int(ticks.group(1)) / 200.0) if ticks and int(ticks.group(1)) else 0
-        check("SPEED.TOS: 9 million instructions in %s ticks (%.0f MIPS; a Falcon's about 5)"
-              % (ticks.group(1) if ticks else '?', mips), ticks and 0 < int(ticks.group(1)) < 255, out)
+        # under TCG (base0.SLOW: an arm64 emulated) Musashi's speed is the emulator's: it ran and was timed, no limit
+        check("SPEED.TOS: 9 million instructions in %s ticks (%.0f MIPS; a Falcon's about 5)%s"
+              % (ticks.group(1) if ticks else '?', mips, ' -- under TCG, no limit' if base0.SLOW > 1 else ''),
+              ticks and 0 < int(ticks.group(1)) < (256 if base0.SLOW > 1 else 255), out)
 
         pim0.put(b'x', ATARI + '/Report for 2026.txt', '644')
         r, out = base0.ssh('cd /tmp && ~/Atari/DIR.TOS; echo "rc=$?"', timeout=60)
@@ -113,12 +115,12 @@ def main(argv):
 
         log = '/tmp/gemwin.out'
         base0.ssh('cd /tmp; (%s /X %s/GEMWIN.PRG > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, ATARI, log), timeout=30)
-        time.sleep(8)
+        time.sleep(8 * base0.SLOW)
         p = os.path.join(OUT, 'alert.ppm')
         m.screendump(p)
         base0.png_from_ppm(p, os.path.join(OUT, 'alert.png'))
         m.keys('ret')                               # (its alert: the default button)
-        time.sleep(4)
+        time.sleep(4 * base0.SLOW)
         m.pointer(1000, 740)
         p = os.path.join(OUT, 'gemwin.ppm')
         m.screendump(p)

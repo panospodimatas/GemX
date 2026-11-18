@@ -7,7 +7,7 @@
 # A copy of the base0 disk boots with a display and QEMU's HD Audio (its output a WAV file here).  As the gate
 # person, over SSH and at the keyboard:
 #   - /Applications/Movies.gbx: its program, .inf (its types: mp4, mkv, mp3 ...) and icon; libmpv there;
-#   - Gem-X's ffmpeg makes /tmp/film.mp4: 6 s of testsrc2 at 320x240 (MPEG-4 part 2) with a 440 Hz tone (AAC);
+#   - Gem-X's ffmpeg makes /tmp/film.mp4: 6 s (under TCG 6 s times base0.SLOW) of testsrc2 at 320x240 (MPEG-4 part 2) with a 440 Hz tone (AAC);
 #   - Movies under GEM.PRG /X with it: opened (its size, length and codecs), its frames drawn (screenshot:
 #     testsrc2's colours), its time passing; Space: paused, Space: playing again; Left: back to the start; it
 #     plays to its end; Ctrl+Q;
@@ -24,6 +24,9 @@ from web3 import saturated  # noqa: E402
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app11')
 GEM = '/System/GEM/libexec/GEM.PRG'
 PRG = '/Applications/Movies.gbx/Movies.prg'
+# the film's length: 6 s; under TCG (base0.SLOW) longer, so that its end (keep-open: paused there) does not come
+# before the keys' checks
+LEN = 6 * base0.SLOW
 
 checks = []
 
@@ -37,7 +40,7 @@ def check(name, ok, detail=''):
 
 def wait_log(log, pattern, secs=60, since=0):
     text = ''
-    for _ in range(secs):
+    for _ in range(secs * base0.SLOW):
         r, text = base0.ssh('cat %s' % log, timeout=30)
         if re.search(pattern, text[since:], re.M):
             break
@@ -70,9 +73,9 @@ def main(argv):
               r == 0 and 'Movies.prg' in out and 'Movies.ico' in out and '*.mp4,*.m4v,*.mkv' in out and 'libmpv.so.2' in out,
               out)
         r, out = base0.ssh('ffmpeg -v error -f lavfi -i testsrc2=size=320x240:rate=25 -f lavfi '
-                           '-i sine=frequency=440:sample_rate=48000 -t 6 -c:v mpeg4 -q:v 4 -c:a aac -b:a 96k -shortest '
-                           '-y /tmp/film.mp4 && ls -l /tmp/film.mp4', timeout=180)
-        check('ffmpeg: the film (MPEG-4 part 2 and AAC in MP4, 6 s)', r == 0 and 'film.mp4' in out, out[-600:])
+                           '-i sine=frequency=440:sample_rate=48000 -t %d -c:v mpeg4 -q:v 4 -c:a aac -b:a 96k -shortest '
+                           '-y /tmp/film.mp4 && ls -l /tmp/film.mp4' % LEN, timeout=180 * base0.SLOW)
+        check('ffmpeg: the film (MPEG-4 part 2 and AAC in MP4, %d s)' % LEN, r == 0 and 'film.mp4' in out, out[-600:])
 
         prg = PRG
         if os.environ.get('APP11_PRG'):           # (a build tried without a new disk)
@@ -93,11 +96,11 @@ def main(argv):
         check('Movies: the film opened (320x240, %s s, %s and %s), its frames drawn (%s by 2 s; %d coloured pixels)'
               % (op.group(1) if op else '?', op.group(2) if op else '?', op.group(3) if op else '?',
                  frames[-1][1] if frames else '?', sat),
-              op and 5.5 <= float(op.group(1)) <= 6.5 and frames and int(frames[-1][1]) >= 10 and sat > 3000,
+              op and LEN - 0.5 <= float(op.group(1)) <= LEN + 0.5 and frames and int(frames[-1][1]) >= 10 and sat > 3000,
               text[-600:])
-        n0 = len(text)
         m.pointer(400, 250, click='left')           # (the picture: its keys)
         time.sleep(0.3)
+        n0 = len(text)
         m.keys('spc')
         text = wait_log(log, r'^MOVIES: paused$', 15, n0)
         m.keys('spc')
@@ -109,7 +112,7 @@ def main(argv):
         text = wait_log(log, r'^MOVIES: playing from 0\.\d s$', 15, n0)
         check('Left: back to its start', re.search(r'^MOVIES: playing from 0\.\d s$', text[n0:], re.M), text[-300:])
         text = wait_log(log, r'^MOVIES: at 5 s', 20, n0)
-        time.sleep(2)
+        time.sleep(2 * base0.SLOW)
         n0 = len(text)
         m.keys('ctrl', 'q')
         text = wait_log(log, r'^GEM: ended', 30, n0)

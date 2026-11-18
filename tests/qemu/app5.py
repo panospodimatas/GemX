@@ -48,7 +48,7 @@ def check(name, ok, detail=''):
 
 def wait_log(pattern, secs=60, since=0):
     text = ''
-    for _ in range(secs):
+    for _ in range(secs * base0.SLOW):
         r, text = base0.ssh('cat /tmp/%s' % LOG, timeout=30)
         if re.search(pattern, text[since:], re.M):
             break
@@ -131,7 +131,7 @@ def main(argv):
         check("Calendar ready in the machine's zone; the .ics named imported (5 events)",
               rd and rd.group(1) == 'Europe/Athens' and re.search(r'^CALENDAR: imported 5 from /tmp/cal.ics$', text, re.M),
               text[-600:])
-        time.sleep(2)
+        time.sleep(2 * base0.SLOW)
         shot('calendar-imported')
         key('ret')                                  # (the message: OK)
         time.sleep(1)
@@ -175,7 +175,7 @@ def main(argv):
         key('right', 2)
         wait_log(r'^CALENDAR: day 2026-11-19, 0 events', 20, n0)
         key(('ctrl', 'n'))
-        time.sleep(2)
+        time.sleep(2 * base0.SLOW)
         key(('ctrl', 'a'))
         typed('Dentist')
         time.sleep(0.5)
@@ -199,7 +199,7 @@ def main(argv):
         key('left', 2)
         wait_log(r'^CALENDAR: day 2026-11-17, 1 events', 20, n0)
         key('ret')
-        time.sleep(2)
+        time.sleep(2 * base0.SLOW)
         key(('ctrl', 'a'))
         typed('Budget call (moved)')
         key('ret')

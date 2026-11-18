@@ -114,12 +114,12 @@ def main(argv):
         base0.ssh('cd /tmp; (%s /X /System/bin/gnumeric +%s/c.gnumeric > %s 2>&1) </dev/null >/dev/null 2>&1 &'
                   % (GEM, DIR, log), timeout=30)
         n = 0
-        for _ in range(60):
-            time.sleep(2)
+        for _ in range(60 * base0.SLOW):
+            time.sleep(2 * base0.SLOW)
             n = shot('numbers')
             if n > 40:
                 break
-        time.sleep(5)
+        time.sleep(5 * base0.SLOW)
         n = shot('numbers')
         check("Numbers' window drawn on the display (%d colours)" % n, n > 40)
         m.keys('ctrl', 'end')
@@ -134,7 +134,7 @@ def main(argv):
         shot('numbers-typed')
         m.keys('ctrl', 's')
         out = ''
-        for _ in range(30):
+        for _ in range(30 * base0.SLOW):
             time.sleep(1)
             r, out = base0.ssh('cd %s; ssconvert c.gnumeric d.csv 2>&1; cat d.csv' % DIR, timeout=60)
             if re.search(r'^,4000$', out, re.M):
@@ -143,7 +143,7 @@ def main(argv):
               out[-400:])
         m.keys('ctrl', 'q')
         text = ''
-        for _ in range(40):
+        for _ in range(40 * base0.SLOW):
             time.sleep(1)
             text = base0.ssh('cat %s' % log, timeout=30)[1]
             if re.search(r'^GEM: ended', text, re.M):

@@ -36,7 +36,7 @@ def check(name, ok, detail=''):
 
 def wait_log(log, pattern, secs=60, since=0):
     text = ''
-    for _ in range(secs):
+    for _ in range(secs * base0.SLOW):
         r, text = base0.ssh('cat %s' % log, timeout=30)
         if re.search(pattern, text[since:], re.M):
             break
@@ -150,7 +150,7 @@ def main(argv):
         time.sleep(1)
         check('Force quit: gone', re.search(r'^ACTIVITY: force quit %s sleep$' % pids.get('stubborn', '-'), text[n0:], re.M)
               and not alive(pids['stubborn']), text[-300:])
-        time.sleep(3)                                   # (the list looked at again: the plain one alone)
+        time.sleep(3 * base0.SLOW)                                   # (the list looked at again: the plain one alone)
         n0 = len(text)
         key(('ctrl', 'd'))
         time.sleep(1.5)
@@ -169,7 +169,7 @@ def main(argv):
         log = '/tmp/shot.out'
         start(SHOT, log)
         text = wait_log(log, r'^SCREENSHOT: ready', 40)
-        time.sleep(2)
+        time.sleep(2 * base0.SLOW)
         shot('screenshot-window')
         n0 = len(text)
         key('ret')                                      # (Take: the window's default button)

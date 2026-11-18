@@ -45,7 +45,7 @@ def check(name, ok, detail=''):
 
 def wait_log(pattern, secs=60, since=0):
     text = ''
-    for _ in range(secs):
+    for _ in range(secs * base0.SLOW):
         r, text = base0.ssh('cat /tmp/%s' % LOG, timeout=30)
         if re.search(pattern, text[since:], re.M):
             break
@@ -109,7 +109,7 @@ def main(argv):
         check('Contacts ready; the .vcf named imported (3 cards)',
               re.search(r'^CONTACTS: ready, 0 contacts$', text, re.M) and
               re.search(r'^CONTACTS: imported 3 from /tmp/cards.vcf$', text, re.M), text[-600:])
-        time.sleep(2)
+        time.sleep(2 * base0.SLOW)
         key('ret')                                  # (the message: OK)
         text = wait_log(r'^NAPPGUI: menu bar .*"Edit"', 20)
         titles = nap0.bar_titles(text)     # (NAppGUI over the AES: its bar's titles)
@@ -119,8 +119,10 @@ def main(argv):
         n0 = len(text)
         key(('ctrl', 'f'))
         typed('love')
+        # its last search (each letter one; "showing" already after the first): the list as it will stay
+        wait_log(r'^CONTACTS: search "love": 1 shown$', 20, n0)
         text = wait_log(r'^CONTACTS: showing Ada Lovelace$', 20, n0)
-        time.sleep(1)
+        time.sleep(1 * base0.SLOW)
         n = shot('contacts-search')
         check('Ctrl+F, "love": one shown, Ada Lovelace (%d colours)' % n,
               re.search(r'^CONTACTS: search "love": 1 shown$', text[n0:], re.M) and
@@ -149,8 +151,9 @@ def main(argv):
         key(('ctrl', 'f'))
         key(('ctrl', 'a'))
         typed('hopper')
+        wait_log(r'^CONTACTS: search "hopper": 1 shown$', 20, n0)
         text = wait_log(r'^CONTACTS: showing Grace Hopper$', 20, n0)
-        time.sleep(1)
+        time.sleep(1 * base0.SLOW)
         shot('contacts-grace')
         m.pointer(*TITLE_AT, click='left')
         time.sleep(0.5)
@@ -168,7 +171,9 @@ def main(argv):
         key(('ctrl', 'f'))
         key(('ctrl', 'a'))
         typed('love')
+        wait_log(r'^CONTACTS: search "love": 1 shown$', 20, n0)
         wait_log(r'^CONTACTS: showing Ada Lovelace$', 20, n0)
+        time.sleep(1 * base0.SLOW)
         key(('ctrl', 'd'))
         time.sleep(1.5)
         key('ret')

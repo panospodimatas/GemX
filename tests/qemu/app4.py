@@ -130,7 +130,7 @@ def main(argv):
         return len(set(px(x, y) for x in range(0, w, 4) for y in range(0, h, 4)))
 
     def wait_log(pattern, seconds):
-        for _ in range(seconds):
+        for _ in range(seconds * base0.SLOW):
             if re.search(pattern, sim.text(), re.M):
                 return True
             time.sleep(1)
@@ -167,13 +167,13 @@ def main(argv):
         check('Mail logged in over IMAP', ok, sim.text()[-600:])
         # INBOX opened from the folder list (the account's tree, under the local Mailbox's)
         wait_log(r'^imap SUBSCRIBE Drafts', 60)
-        time.sleep(3)
+        time.sleep(3 * base0.SLOW)
         shot('mail-start')
         m.pointer(*INBOX_AT, click='left')
         ok = wait_log(r'^imap UID FETCH .*HEADER', 90) or wait_log(r'^imap UID FETCH 1:\* ', 5)
         n = 0
-        for _ in range(30):
-            time.sleep(2)
+        for _ in range(30 * base0.SLOW):
+            time.sleep(2 * base0.SLOW)
             n = shot('mail-inbox')
             if n > 30:
                 break
@@ -187,7 +187,7 @@ def main(argv):
             ok = wait_log(r'^imap UID FETCH 2 ', 20)
             if ok:
                 break
-        time.sleep(4)
+        time.sleep(4 * base0.SLOW)
         shot('mail-html')
         check('the HTML message fetched and shown', ok, sim.text()[-600:])
         r, out = base0.ssh('grep -a "(from file .*litehtml_viewer.so) loaded" %s' % log, timeout=30)
@@ -198,7 +198,7 @@ def main(argv):
         # as a link elsewhere opens it) fills To, Subject and the body; sent (Ctrl+Enter)
         base0.ssh('claws-mail --compose "mailto:%s?subject=%s&body=%s"' % (
             ADDRESS, SUBJECT.replace(' ', '%20'), BODY.replace(' ', '%20')), timeout=30)
-        time.sleep(9)
+        time.sleep(9 * base0.SLOW)
         shot('mail-compose')
         m.keys('ctrl', 'ret')
         ok = wait_log(r'^smtp message from %s to %s,' % (re.escape(ADDRESS), re.escape(ADDRESS)), 60)
@@ -207,12 +207,12 @@ def main(argv):
               ok and SUBJECT.encode() in sent and BODY.encode() in sent, sim.text()[-600:])
 
         # Ctrl+Q once the compose window has gone (sent); again if the first came while it was closing
-        time.sleep(3)
+        time.sleep(3 * base0.SLOW)
         shot('mail-sent')
         text = ''
         for attempt in range(2):
             m.keys('ctrl', 'q')
-            for _ in range(20):
+            for _ in range(20 * base0.SLOW):
                 time.sleep(1)
                 text = base0.ssh('cat %s' % log, timeout=30)[1]
                 if re.search(r'^GEM: ended', text, re.M):

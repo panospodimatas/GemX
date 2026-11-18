@@ -114,9 +114,16 @@ static void i_where(const char *what, uintptr_t ip)
 static void i_crash(int sig, siginfo_t *si, void *ctx)
 {
     ucontext_t *uc = ctx;
+#if defined(__aarch64__)
+    uintptr_t *sp = (uintptr_t *)uc->uc_mcontext.sp;
+    fprintf(stderr, "CALENDAR: signal %d at %p\n", sig, si->si_addr);
+    i_where("faulted in", (uintptr_t)uc->uc_mcontext.pc);
+    i_where("called from", (uintptr_t)uc->uc_mcontext.regs[30]);
+#else
     uintptr_t *sp = (uintptr_t *)uc->uc_mcontext.gregs[REG_RSP];
     fprintf(stderr, "CALENDAR: signal %d at %p\n", sig, si->si_addr);
     i_where("faulted in", (uintptr_t)uc->uc_mcontext.gregs[REG_RIP]);
+#endif
     for (int k = 0; k < 400; k++) {
         Dl_info di;
         uintptr_t w = sp[k];

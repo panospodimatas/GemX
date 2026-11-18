@@ -123,12 +123,12 @@ def main(argv):
         base0.ssh('cd /tmp; (%s /X /System/bin/abiword +%s/c.abw > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, DIR, log),
                   timeout=30)
         n = 0
-        for _ in range(60):
-            time.sleep(2)
+        for _ in range(60 * base0.SLOW):
+            time.sleep(2 * base0.SLOW)
             n = shot('pages')
             if n > 30:
                 break
-        time.sleep(5)
+        time.sleep(5 * base0.SLOW)
         n = shot('pages')
         check("Pages' window drawn on the display (%d colours)" % n, n > 30)
         m.keys('ctrl', 'end')
@@ -141,7 +141,7 @@ def main(argv):
         shot('pages-typed')
         m.keys('ctrl', 's')
         out = ''
-        for _ in range(30):
+        for _ in range(30 * base0.SLOW):
             time.sleep(1)
             r, out = base0.ssh('cd %s; abiword --to=txt -o d.txt c.abw 2>&1; cat d.txt' % DIR, timeout=60)
             if TYPED in out:
@@ -149,7 +149,7 @@ def main(argv):
         check('words typed at the end, Ctrl+S saved: read back', TYPED in out, out[-400:])
         m.keys('ctrl', 'q')
         text = ''
-        for _ in range(40):
+        for _ in range(40 * base0.SLOW):
             time.sleep(1)
             text = base0.ssh('cat %s' % log, timeout=30)[1]
             if re.search(r'^GEM: ended', text, re.M):

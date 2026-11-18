@@ -42,7 +42,7 @@ def check(name, ok, detail=''):
 
 def wait_log(log, pattern, secs=60, since=0):
     text = ''
-    for _ in range(secs):
+    for _ in range(secs * base0.SLOW):
         r, text = base0.ssh('cat %s' % log, timeout=30)
         if re.search(pattern, text[since:], re.M):
             break

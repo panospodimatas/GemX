@@ -47,7 +47,7 @@ typedef struct _app_t {
     int bw, bh;
     double duration, at;
     int paused, playing, frames;
-    bool_t dragging;
+    bool_t dragging, open_due;              /* (its "opened" line waits for the video's size) */
     char path[1024];
     bool_t trace, args_due;
     const char_t *lang_mark;
@@ -191,18 +191,28 @@ static void i_events(App *app)
         if (ev->event_id == MPV_EVENT_NONE)
             break;
         switch (ev->event_id) {
-        case MPV_EVENT_FILE_LOADED: {
+        case MPV_EVENT_FILE_LOADED:
+        case MPV_EVENT_VIDEO_RECONFIG: {
+            /* the "opened" line once, with the video's size: on a slow machine (arm64 under TCG) that size
+             * comes with the first decoded frame (VIDEO_RECONFIG), after FILE_LOADED */
             int64_t w = 0, h = 0;
+            if (ev->event_id == MPV_EVENT_FILE_LOADED) {
+                app->playing = 1;
+                app->open_due = TRUE;
+            } else if (!app->open_due)
+                break;
+            mpv_get_property(app->mpv, "duration", MPV_FORMAT_DOUBLE, &app->duration);
             mpv_get_property(app->mpv, "width", MPV_FORMAT_INT64, &w);
             mpv_get_property(app->mpv, "height", MPV_FORMAT_INT64, &h);
-            mpv_get_property(app->mpv, "duration", MPV_FORMAT_DOUBLE, &app->duration);
             char *codec = mpv_get_property_string(app->mpv, "video-codec");
-            char *acodec = mpv_get_property_string(app->mpv, "audio-codec-name");
-            app->playing = 1;
-            i_trace(app, "opened %s: %dx%d, %.1f s, video %s, audio %s", app->path, (int)w, (int)h, app->duration,
-                    codec ? codec : "none", acodec ? acodec : "none");
+            if (!codec || (w && h)) {       /* (an audio file has no size; a film's may not be known yet) */
+                char *acodec = mpv_get_property_string(app->mpv, "audio-codec-name");
+                app->open_due = FALSE;
+                i_trace(app, "opened %s: %dx%d, %.1f s, video %s, audio %s", app->path, (int)w, (int)h,
+                        app->duration, codec ? codec : "none", acodec ? acodec : "none");
+                mpv_free(acodec);
+            }
             mpv_free(codec);
-            mpv_free(acodec);
             break;
         }
         case MPV_EVENT_END_FILE: {

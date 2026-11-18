@@ -48,7 +48,7 @@ def check(name, ok, detail=''):
 
 def wait_log(log, pattern, secs=60, since=0):
     text = ''
-    for _ in range(secs):
+    for _ in range(secs * base0.SLOW):
         r, text = base0.ssh('cat /tmp/%s' % log, timeout=30)
         if re.search(pattern, text[since:], re.M):
             break
@@ -160,7 +160,7 @@ def main(argv):
         pim0.put(('Ideas for 2027' + LF + 'A garden in Kifisia.' + LF).encode(), '/tmp/ideas.txt')
         log = 'notes.out'
         start('/Applications/Notes.gbx/Notes.prg', log, ' +/tmp/ideas.txt')
-        text = wait_log(log, r'^NOTES: copied', 60)
+        text = wait_log(log, r'^NOTES: showing "Ideas for 2027"$', 60)    # after its copy
         r, out = base0.ssh('ls %s' % NOTE_DIR, timeout=30)
         check('Notes: the .txt named copied in under its first line, shown',
               re.search(r'^NOTES: ready, 1 notes in /home/gate/Documents/Notes$', text, re.M) and

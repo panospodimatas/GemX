@@ -4,7 +4,8 @@
 #
 #   py -I tools\rust.py install
 #       Rust 1.96.1 from tools\pins.txt's components -- rustc, cargo and the host's std for x86_64-pc-windows-gnu
-#       (with rust-mingw, its linker for build scripts), and Gem-X's target's std, x86_64-unknown-linux-musl --
+#       (with rust-mingw, its linker for build scripts), and Gem-X's targets' std, x86_64- and
+#       aarch64-unknown-linux-musl (GEMX_ARCH's in use, X13e) --
 #       unpacked into D:\claudelocal\gemx\host\rust.  No rustup: each component is a pinned file, checked by its
 #       SHA-512 (the musl std's against static.rust-lang.org's published SHA-256 when it was pinned).
 #
@@ -17,11 +18,11 @@ import hashlib, json, os, shutil, subprocess, sys, tarfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import fetch, hostw, pkg, sysroot  # noqa: E402
+import arch, fetch, hostw, pkg, sysroot  # noqa: E402
 
 VERSION = '1.96.1'
 HOST = 'x86_64-pc-windows-gnu'
-TARGET = 'x86_64-unknown-linux-musl'
+TARGET = arch.A['rust']                     # (x86_64- or aarch64-unknown-linux-musl)
 PREFIX = os.path.join(hostw.HOST, 'rust')
 CARGO_HOME = os.path.join(hostw.HOST, 'cargo-home')
 CRATES = os.path.join(fetch.DL, 'crates')
@@ -29,7 +30,8 @@ fw = lambda p: p.replace('\\', '/')
 
 
 def install():
-    stamp = os.path.join(PREFIX, '.gemx-' + VERSION)
+    # (each target's stamp: a target pinned later unpacks the folder again, the PC's keeping its old name)
+    stamp = os.path.join(PREFIX, '.gemx-' + VERSION + ('' if arch.ARCH == 'x86_64' else '-' + TARGET))
     if os.path.exists(stamp):
         return
     fetch.fetch('rust-' + VERSION)
@@ -98,9 +100,10 @@ def cargo_env(vendor_dir):
             '-C', 'link-arg=--unwindlib=libunwind', '-C', 'link-arg=-fuse-ld=lld',
             '-C', 'link-arg=-Wl,--dynamic-linker=' + pkg.LOADER, '-C', 'link-arg=-Wl,-z,relro,-z,now',
             '-C', 'link-arg=-L' + fw(shim)]
+    T = TARGET.upper().replace('-', '_')
     env.update({'CARGO_HOME': CARGO_HOME, 'RUSTC': os.path.join(PREFIX, 'bin', 'rustc.exe'),
-                'CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER': os.path.join(hostw.LLVMW, 'clang.exe'),
-                'CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS': ' '.join(link),
+                'CARGO_TARGET_%s_LINKER' % T: os.path.join(hostw.LLVMW, 'clang.exe'),
+                'CARGO_TARGET_%s_RUSTFLAGS' % T: ' '.join(link),
                 # build scripts and proc macros run on Windows: rust-mingw's own linker and libgcc (llvm-mingw's
                 # x86_64-w64-mingw32-gcc, first on the path, has no libgcc or libgcc_eh)
                 'CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUSTFLAGS': '-C link-self-contained=yes',
@@ -109,9 +112,10 @@ def cargo_env(vendor_dir):
                 'PKG_CONFIG_ALLOW_CROSS': '1',
                 'PATH': os.pathsep.join([os.path.join(PREFIX, 'bin'), env['PATH']])})
     # the C parts of -sys crates (cc's): the target's clang with the sysroot
-    env['CC_x86_64_unknown_linux_musl'] = env['CC']
-    env['CFLAGS_x86_64_unknown_linux_musl'] = env['CFLAGS']
-    env['AR_x86_64_unknown_linux_musl'] = 'llvm-ar'
+    t = TARGET.replace('-', '_')
+    env['CC_' + t] = env['CC']
+    env['CFLAGS_' + t] = env['CFLAGS']
+    env['AR_' + t] = 'llvm-ar'
     return env
 
 

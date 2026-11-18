@@ -38,7 +38,7 @@ def check(name, ok, detail=''):
 
 def wait_log(log, pattern, secs=60, since=0):
     text = ''
-    for _ in range(secs):
+    for _ in range(secs * base0.SLOW):
         r, text = base0.ssh('cat %s' % log, timeout=30)
         if re.search(pattern, text[since:], re.M):
             break
@@ -96,7 +96,7 @@ def main(argv):
         base0.ssh('cd /tmp; (NAPPGUI_TRACE=1 %s /X %s +%s/proj.tar.gz +%s/pair.zip +%s/notes.txt.gz +%s/evil.tar > %s 2>&1) '
                   '</dev/null >/dev/null 2>&1 &' % (GEM, prg, HOME, HOME, HOME, HOME, log), timeout=30)
         text = wait_log(log, r'^ARCHIVES: (expanded|not expanded) %s/evil.tar' % HOME, 60)
-        time.sleep(2)
+        time.sleep(2 * base0.SLOW)
         m.keys('ret')                               # (the message: OK)
         text = wait_log(log, r'^GEM: ended', 30)
         r, out = base0.ssh("cd ~ && ls -1 && echo --- && cat 'proj 2/a.txt' 'proj 2/sub/b.txt' pair/one.txt pair/two.txt "
