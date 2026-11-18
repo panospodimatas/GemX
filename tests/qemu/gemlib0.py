@@ -14,6 +14,8 @@
 #   - FLYTEST.PRG and FLYSHOW.PRG (FlyDials' tests, Pure C programs built by the Pure C profile): FLYTEST's
 #     two alerts answered; FLYSHOW's alert, then its dialog of FlyDials' own objects, OK by Return;
 #   - BGITEST.PRG (a Turbo C program, -lgraphics): VGA's sixteen colours in a window, getch's key ends it.
+# Then tests/tos' lineatest, aesxtest and vdixtest, each alone and without a window: their checks, and Line-A's
+# and the VDI's drawing on GEM.PRG's desktop.
 # A screenshot of each in out\gemlib0.
 import os, re, shutil, sys, time
 
@@ -67,7 +69,9 @@ def start(prog):
     """prog (a path under ~/gemtests) under GEM.PRG /X, from its folder; its output and GEM.PRG's in a log"""
     d, f = os.path.split(prog)
     log = '/tmp/%s.out' % os.path.splitext(f)[0].lower()
-    base0.ssh('cd %s/%s && (%s /X ./%s > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (T, d or '.', GEM, f, log), timeout=30)
+    # the cd inside the redirected subshell: "cd X && (...) &" backgrounds the whole list, whose shell keeps
+    # SSH's pipes and so the call until GEM.PRG ends (the "windowless" screen that was the console's by then)
+    base0.ssh('(cd %s/%s && %s /X ./%s) </dev/null >%s 2>&1 &' % (T, d or '.', GEM, f, log), timeout=30)
     return log
 
 
@@ -201,45 +205,31 @@ def main(argv):
                       timeout=30)
             time.sleep(2)
             pim0.put(open(os.path.join(OUT, name), 'rb').read(), '%s/%s' % (T, name), '755')
-            log = '/tmp/%s.out' % name
-            # Line-A and the VDI draw on a screen that is up: with a GEM program beside it (TUT11's window), as
-            # with the Desktop.  (Alone under /X, a program without a window gets no frame of GEM.PRG's shown, not
-            # even the desktop wind_init draws: GEM.PRG's follow-up)
-            beside = './TUT11.PRG ' if name in ('lineatest', 'vdixtest') else ''
-            base0.ssh('cd %s && (%s /X %s./%s > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (T, GEM, beside, name, log),
-                      timeout=30)
+            # alone under /X, without a window: GEM.PRG's desktop and their drawing on the screen, looked at
+            # within the 5 s they stay after their last line, in the screendump that is kept
+            log = start(name)
             text = wait_log(log, r'^%s: (every check ok|FAILED)' % tag, 90)
-            seen = True
-            if name == 'vdixtest':
-                time.sleep(1)
-                shot(m, 'vdix')
-                p = os.path.join(OUT, 'vdix.ppm')
+            if name in ('vdixtest', 'lineatest'):
+                time.sleep(0.5)
+                short = 'vdix' if name == 'vdixtest' else 'linea'
+                p = os.path.join(OUT, short + '.ppm')
                 m.screendump(p)
                 w, h, px = base0.ppm(p)
+                base0.png_from_ppm(p, os.path.join(OUT, short + '.png'))
                 os.remove(p)
-                # on the screen itself: the orange bar (NVDI's RGB fill), the red EdDI bitmap copied over
-                o, r = px(70, 60), px(270, 55)
-                seen = o[0] > 200 and 100 < o[1] < 160 and o[2] < 60 and r[0] > 200 and r[1] < 60 and r[2] < 60
-                check('vdixtest: its orange bar and red bitmap on the screen (%s, %s)' % (o, r), seen)
-            if name == 'lineatest':
-                time.sleep(1)
-                shot(m, 'linea')
-                p = os.path.join(OUT, 'linea.ppm')
-                m.screendump(p)
-                w, h, px = base0.ppm(p)
-                os.remove(p)
-                # on the screen itself: the red line's middle, the blue rectangle's (the ST palette's 0x700, 0x007)
-                r, b = px(160, 60), px(160, 110)
-                seen = r[0] > 150 and r[1] < 80 and r[2] < 80 and b[2] > 150 and b[0] < 80 and b[1] < 80
-                check('lineatest: its red line and blue rectangle on the screen (%s, %s)' % (r, b), seen)
-            if beside:
-                time.sleep(6)                       # the test's own end; then TUT11's closer and its alert
-                for y in (27, 30, 24, 34):
-                    m.pointer(9, y, click='left')
-                    time.sleep(3)
-                    m.keys('ret')
-                    if ended(log, 6)[0]:
-                        break
+                desk = px(500, 600)
+                if name == 'vdixtest':
+                    # the orange bar (NVDI's RGB fill), the red EdDI bitmap copied over
+                    o, r = px(70, 60), px(270, 55)
+                    seen = o[0] > 200 and 100 < o[1] < 160 and o[2] < 60 and r[0] > 200 and r[1] < 60 and r[2] < 60
+                    what = 'its orange bar and red bitmap'
+                else:
+                    # the red line's middle, the blue rectangle's (the ST palette's 0x700, 0x007)
+                    o, r = px(160, 60), px(160, 110)
+                    seen = o[0] > 150 and o[1] < 80 and o[2] < 80 and r[2] > 150 and r[0] < 80 and r[1] < 80
+                    what = 'its red line and blue rectangle'
+                check("%s alone, no window: %s on GEM.PRG's desktop (%s, %s; the desktop %s)" % (name, what, o, r, desk),
+                      seen and desk != (0, 0, 0))
             e, text = ended(log)
             open(os.path.join(OUT, name + '.out'), 'w', encoding='utf-8').write(text)
             failed = [l for l in text.splitlines() if 'FAILED' in l]
