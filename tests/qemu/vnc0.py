@@ -130,7 +130,7 @@ def main(argv):
 
     def log(pattern, secs=60):
         text = ''
-        for _ in range(secs):
+        for _ in range(secs * base0.SLOW):
             text = base0.ssh('cat %s' % LOG, timeout=30)[1]
             if re.search(pattern, text, re.M):
                 break
@@ -154,7 +154,7 @@ def main(argv):
                                    '-N', '-L', '%d:127.0.0.1:5900' % lport, 'gate@127.0.0.1'],
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         v = None
-        for _ in range(20):
+        for _ in range(20 * base0.SLOW):
             try:
                 v = Viewer(lport)
                 break

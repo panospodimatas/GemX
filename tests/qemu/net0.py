@@ -156,7 +156,7 @@ def main(argv):
         check('2: wpa_cli as an admin: wlan1 an access point for %s (WPA2-PSK, CCMP)' % SSID,
               out.count('OK') >= 9 and 'FAIL' not in out, out)
         state = ''
-        for _ in range(30):
+        for _ in range(30 * base0.SLOW):
             r, state = base0.ssh('%s -i wlan0 status' % WPA, timeout=30)
             if 'wpa_state=COMPLETED' in state:
                 break

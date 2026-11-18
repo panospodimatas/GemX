@@ -48,7 +48,7 @@ def mounts(path):
 
 
 def until(cond, secs=30):
-    for _ in range(secs):
+    for _ in range(secs * base0.SLOW):
         v = cond()
         if v:
             return v
@@ -72,9 +72,10 @@ def main(argv):
     kh = os.path.join(base0.OUT, 'known_hosts')
     if os.path.exists(kh):
         os.remove(kh)
+    cd = (['-device', 'ide-cd,drive=cdd,bus=ide.2,id=cd0'] if base0.ARCH == 'x86_64' else   # (virt: no IDE;
+          ['-device', 'usb-bot,id=bot,bus=xhci.0', '-device', 'scsi-cd,drive=cdd,bus=bot.0,id=cd0'])  # a USB drive)
     m = base0.Machine(disk, 70, gem=True, extra=['-device', 'qemu-xhci,id=xhci',
-                                                 '-drive', 'if=none,id=cdd,media=cdrom',
-                                                 '-device', 'ide-cd,drive=cdd,bus=ide.2,id=cd0'])
+                                                 '-drive', 'if=none,id=cdd,media=cdrom'] + cd)
     f = lambda p: p.replace(os.sep, '/')
 
     def desk_log():
@@ -87,7 +88,7 @@ def main(argv):
 
     def unplug():
         m.qmp('device_del', id='stickdev')
-        for _ in range(20):
+        for _ in range(20 * base0.SLOW):
             if not any(d.get('qdev') == 'stickdev' or 'stickdev' in str(d) for d in m.qmp('query-block')):
                 break
             time.sleep(0.5)

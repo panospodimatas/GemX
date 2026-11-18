@@ -10,7 +10,7 @@
 #   - cc: hello.c compiled, linked (Gem-X's loader, compiler-rt, the crt files from /System/lib) and run;
 #   - c++: hello.cc -- iostream, map, vector, an exception thrown and caught (libc++, libc++abi, libunwind);
 #   - make: GNU make's rule builds it again ($(CC) is cc);
-#   - the tools: clang's version (x86_64-linux-musl, Gem-X's defaults), ld.lld, llvm-ar making an archive;
+#   - the tools: clang's version (ARCH-linux-musl, Gem-X's defaults), ld.lld, llvm-ar making an archive;
 #   - a GEM program: gemhello.c built with -lgem -laes -lvdi -ltos (GEM's SDK, /System/GEM/include and
 #     /System/GEM/lib) and run under GEM.PRG /X: its window on the screen (a screenshot kept).
 import os, re, shutil, sys, time
@@ -54,8 +54,8 @@ def main(argv):
         r, out = base0.ssh('cd ~/dev && cc -O2 -Wall -o hello hello.c && ./hello gate', timeout=120)
         check('HELLO: built on Gem-X, sum(100) = 5050, gate' in out, 'cc: hello.c compiled, linked and run', out)
         r, out = base0.ssh('cd ~/dev && readelf -l hello | grep interpreter; readelf -d hello | grep NEEDED', timeout=60)
-        check('/System/lib/ld-musl-x86_64.so.1' in out and 'libc.so' in out,
-              "its loader Gem-X's (/System/lib/ld-musl-x86_64.so.1), musl its library", out)
+        check('/System/lib/ld-musl-%s.so.1' % base0.ARCH in out and 'libc.so' in out,
+              "its loader Gem-X's (/System/lib/ld-musl-%s.so.1), musl its library" % base0.ARCH, out)
         r, out = base0.ssh('cd ~/dev && c++ -O2 -std=c++17 -o hellopp hello.cc && ./hellopp', timeout=300)
         check('HELLOPP: gem 2, bsd 1, 3 numbers, caught 1' in out,
               'c++: hello.cc -- the standard library, an exception caught (libc++)', out)
@@ -63,14 +63,14 @@ def main(argv):
         check('HELLO: built on Gem-X, sum(100) = 5050, made' in out, 'make: GNU make\'s rule, $(CC) cc', out)
         r, out = base0.ssh('cd ~/dev && clang --version; ld.lld --version; cc -c hello.c -o h.o && '
                            'llvm-ar rcs libh.a h.o && llvm-nm libh.a | grep " T main"', timeout=120)
-        check(re.search(r'clang version 23\.', out) and 'Target: x86_64-unknown-linux-musl' in out and 'LLD' in out
-              and ' T main' in out, 'the tools: clang 23 for x86_64-linux-musl, ld.lld, llvm-ar and llvm-nm', out)
+        check(re.search(r'clang version 23\.', out) and 'Target: %s-unknown-linux-musl' % base0.ARCH in out and 'LLD' in out
+              and ' T main' in out, 'the tools: clang 23 for %s-linux-musl, ld.lld, llvm-ar and llvm-nm' % base0.ARCH, out)
         r, out = base0.ssh('cd ~/dev && cc -O2 -o gemhello gemhello.c -lgem -laes -lvdi -ltos && echo built', timeout=120)
         check('built' in out, "a GEM program built with GEM's SDK (-lgem -laes -lvdi -ltos)", out)
         base0.ssh('rm -f /tmp/gemhello.done; cd /tmp; (%s /X ~/dev/gemhello > /tmp/gemhello.out 2>&1) '
                   '</dev/null >/dev/null 2>&1 &' % GEM, timeout=30)
         text = ''
-        for _ in range(60):
+        for _ in range(60 * base0.SLOW):
             text = base0.ssh('cat /tmp/gemhello.out', timeout=30)[1]
             if 'GEMHELLO: shown' in text:
                 break

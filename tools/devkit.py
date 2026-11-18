@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tools\devkit.py tblgen     LLVM's and clang's tablegen as Windows programs (llvm-mingw)
-#   py -I tools\devkit.py llvm       clang, lld and the LLVM tools cross-built for x86_64-linux-musl
+#   py -I tools\devkit.py llvm       clang, lld and the LLVM tools cross-built for GEMX_ARCH's linux-musl
 #   py -I tools\devkit.py            both, then GNU make (tools/pkg.py's recipe)
 #
 # D3 (LLVM only) for the machine itself: the same pinned llvm-project as the sysroot's runtimes, built on
@@ -13,7 +13,7 @@
 # (tools/mkdisk.py dev0):
 #   /System/bin            clang, clang++, clang-cpp, cc, c++, cpp, ld.lld, ld, llvm-ar, -nm, -objcopy, -objdump,
 #                          -ranlib, -readelf, -strip, -size, -strings, -addr2line, -symbolizer, make;
-#                          x86_64-unknown-linux-musl.cfg: Gem-X's loader, GEM's headers and libraries
+#                          ARCH-unknown-linux-musl.cfg: Gem-X's loader, GEM's headers and libraries
 #   /System/lib            libLLVM, libclang-cpp; the crt files, musl's archives, every library's link name
 #   /System/lib/clang/23   clang's own headers, compiler-rt's builtins and crtbegin/crtend
 #   /System/include        the SDK's headers: musl's, Linux's, libc++'s, every library's (exact names)
@@ -24,16 +24,18 @@ import os, shutil, subprocess, sys, tarfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import hostw, sysroot  # noqa: E402
+import arch, hostw, sysroot  # noqa: E402
 
 GEMX = hostw.GEMX
 VER = sysroot.LLVM_VER
 MAJOR = VER.split('.')[0]
 TOP = os.path.join(GEMX, 'src', 'llvm-project-%s.src' % VER)
-HOST_OBJ = os.path.join(GEMX, 'obj', 'llvm-host')
-CROSS_OBJ = os.path.join(GEMX, 'obj', 'llvm-gemx')
-DEST = os.path.join(GEMX, 'out', 'devkit')
-LOADER = '/System/lib/ld-musl-x86_64.so.1'
+HOST_OBJ = os.path.join(GEMX, 'obj', 'llvm-host')       # (the tablegen programs: Windows's, any target's)
+CROSS_OBJ = os.path.join(arch.OBJ, 'llvm-gemx')
+DEST = os.path.join(arch.OUT, 'devkit')
+LOADER = '/System/lib/' + arch.LOADER
+TARGET = {'x86_64': 'X86', 'aarch64': 'AArch64'}[arch.ARCH]   # LLVM's back end for the machine (X13e)
+CFG = arch.TRIPLE_FULL + '.cfg'
 fw = lambda p: p.replace('\\', '/')
 
 # what the component's /System/bin keeps of LLVM's install (LLVM_INSTALL_TOOLCHAIN_ONLY): one file a program
@@ -49,12 +51,12 @@ LINKS = {'clang++': 'clang', 'clang-cpp': 'clang', 'ld.lld': 'lld', 'llvm-ranlib
 # the libraries the tools need (NEEDED): the real files, no link names
 LIBS = ('libLLVM.so.%s.1' % MAJOR, 'libclang-cpp.so.%s.1' % MAJOR)
 CONFIG = '''# Gem-X's clang (X9e): the target's defaults, read by clang, clang++ and clang-cpp (their folder's
-# x86_64-unknown-linux-musl.cfg).  /usr is /System: musl's and the SDK's headers in /System/include, the libraries
+# %s).  /usr is /System: musl's and the SDK's headers in /System/include, the libraries
 # in /System/lib; the loader is Gem-X's own; GEM's headers and libraries beside them
 -Wl,--dynamic-linker=%s
 -isystem /System/GEM/include
 -L/System/GEM/lib
-''' % LOADER
+''' % (CFG, LOADER)
 
 
 def die(msg):
@@ -107,13 +109,15 @@ def tblgen():
 
 
 def llvm():
-    """LLVM, clang and lld for Gem-X (x86_64-linux-musl), installed into out\\devkit\\llvm."""
+    """LLVM, clang and lld for Gem-X (GEMX_ARCH's linux-musl), installed into out[-ARCH]\\devkit\\llvm."""
     full_src()
     hb = os.path.join(HOST_OBJ, 'bin')
     if not os.path.exists(os.path.join(hb, 'clang-tblgen.exe')):
         tblgen()
     S = sysroot.SYSROOT
     rt = '-resource-dir=%s --rtlib=compiler-rt -Qunused-arguments' % fw(sysroot.RESOURCE)
+    if arch.ARCH == 'aarch64':
+        rt += ' -mno-outline-atomics'               # (pkg.py's HARDEN: libLLVM.so links -nostdlib's way)
     cxx = '%s -stdlib=libc++ -nostdinc++ -isystem %s' % (rt, fw(os.path.join(S, 'usr', 'include', 'c++', 'v1')))
     ld = '-fuse-ld=lld --unwindlib=libunwind -stdlib=libc++ -Wl,-z,relro,-z,now -Wl,--dynamic-linker=' + LOADER
     out = os.path.join(DEST, 'llvm')
@@ -126,8 +130,8 @@ def llvm():
         '-DCMAKE_EXE_LINKER_FLAGS=' + ld, '-DCMAKE_SHARED_LINKER_FLAGS=' + ld, '-DCMAKE_MODULE_LINKER_FLAGS=' + ld,
         # (sysroot.cmake_cross drives clang, not clang++: libc++ named at each C++ link's end)
         '-DCMAKE_CXX_STANDARD_LIBRARIES=-lc++',
-        '-DLLVM_ENABLE_PROJECTS=clang;lld', '-DLLVM_TARGETS_TO_BUILD=X86',
-        '-DLLVM_HOST_TRIPLE=x86_64-linux-musl', '-DLLVM_DEFAULT_TARGET_TRIPLE=x86_64-linux-musl',
+        '-DLLVM_ENABLE_PROJECTS=clang;lld', '-DLLVM_TARGETS_TO_BUILD=' + TARGET,
+        '-DLLVM_HOST_TRIPLE=' + arch.TRIPLE, '-DLLVM_DEFAULT_TARGET_TRIPLE=' + arch.TRIPLE,
         '-DLLVM_TABLEGEN=' + fw(os.path.join(hb, 'llvm-tblgen.exe')),
         '-DLLVM_MIN_TABLEGEN=' + fw(os.path.join(hb, 'llvm-min-tblgen.exe')),
         '-DCLANG_TABLEGEN=' + fw(os.path.join(hb, 'clang-tblgen.exe')), '-DLLVM_NATIVE_TOOL_DIR=' + fw(hb),
@@ -180,9 +184,9 @@ def add(stage, spec, gem_out):
         copy(os.path.join(bindir, t), 'bin/' + t, 0o755)
     for a, b in LINKS.items():
         link('bin/' + a, b)
-    cfg = os.path.join(DEST, 'x86_64-unknown-linux-musl.cfg')
+    cfg = os.path.join(DEST, CFG)
     open(cfg, 'w', newline='\n').write(CONFIG)
-    copy(cfg, 'bin/x86_64-unknown-linux-musl.cfg')
+    copy(cfg, 'bin/' + CFG)
     for f in LIBS:
         copy(os.path.join(llvm_out, 'lib', f), 'lib/' + f)
     tree(os.path.join(llvm_out, 'lib', 'clang', MAJOR, 'include'), 'lib/clang/%s/include' % MAJOR)

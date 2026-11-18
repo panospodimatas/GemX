@@ -194,7 +194,7 @@ def main(argv):
         # the VDI starting PRINTD itself: no server, a page queued -- sent by the one it started
         before = len(list(Path(sim_dir).glob('ipp-*.txt')))
         out = user(PRNTEST + ' P4; sleep 1; ls /var/spool/gem', 'p4')
-        for _ in range(40):
+        for _ in range(40 * base0.SLOW):
             if len(list(Path(sim_dir).glob('ipp-*.txt'))) > before:
                 break
             time.sleep(1)
