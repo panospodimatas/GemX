@@ -122,7 +122,7 @@ def main(argv):
 
     def wait_for(pattern, secs=180):
         text = ''
-        for _ in range(secs):
+        for _ in range(secs * base0.SLOW):
             text = base0.ssh('cat %s' % log, timeout=30)[1]
             if re.search(pattern, text, re.M):
                 break
@@ -159,13 +159,13 @@ def main(argv):
                   '</dev/null >/dev/null 2>&1 &' % (SCRAP, DOCS, DOCS, GEM, WEB, log), timeout=30)
         text = wait_for(r'^NSWPE title Print test')
         check('NetsurfWPE: print.html loaded', re.search(r'^NSWPE title Print test$', text, re.M), text[-600:])
-        time.sleep(6)
+        time.sleep(6 * base0.SLOW)
         blue = find(BLUE, 'page')
         if blue:
             click(blue)                     # the view focused; the page selects its text at a click
         m.keys('ctrl', 'c')
         scrap = ''
-        for _ in range(20):
+        for _ in range(20 * base0.SLOW):
             scrap = base0.ssh('cat %s 2>/dev/null' % SCRAP, timeout=30)[1]
             if 'Hello' in scrap:
                 break
@@ -185,7 +185,7 @@ def main(argv):
             click(blue)
         m.keys('ctrl', 'p')
         wait_for(r'^GTKPRINT|^NSWPE print', secs=8)
-        time.sleep(4)
+        time.sleep(4 * base0.SLOW)
         shot('print-dialog')
         m.keys('ret')
         text = wait_for(r'^NSWPE print (done|cancelled|failed)', secs=120)

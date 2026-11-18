@@ -63,7 +63,7 @@ def main(argv):
 
     def wait_for(pattern, secs=180, log=LOG):
         text = ''
-        for _ in range(secs):
+        for _ in range(secs * base0.SLOW):
             text = base0.ssh('cat %s' % log, timeout=30)[1]
             if re.search(pattern, text, re.M):
                 break
@@ -80,7 +80,7 @@ def main(argv):
         return base0.ppm(p)
 
     def running(pattern, secs=60):
-        for _ in range(secs):
+        for _ in range(secs * base0.SLOW):
             out = base0.ssh(PS, timeout=30)[1]
             if re.search(pattern, out, re.M):
                 return out
@@ -103,11 +103,12 @@ def main(argv):
         base0.ssh('cd /tmp; (env NSWPE_TRACE=1 %s /X /System/bin/netsurf-wpe +--window_x=0 +--window_y=40 '
                   '+--window_width=500 +--window_height=560 +file://%s/nswpe.html > %s 2>&1) </dev/null >/dev/null 2>&1 &'
                   % (GEM, WEB, LOG), timeout=30)
-        text = wait_for(r'^NSWPE title NetsurfWPE test')
+        wait_for(r'^NSWPE title NetsurfWPE test')
+        text = wait_for(r'^NSWPE loaded file://%s/nswpe.html' % WEB)    # (the title may come first: arm64's TCG)
         check('NetsurfWPE: the page loaded, its title set by its JavaScript (fib, Greek upper case)',
               re.search(r'^NSWPE loaded file://%s/nswpe.html' % WEB, text, re.M) and
               re.search(r'^NSWPE title NetsurfWPE test 6765 ΚΑΛΗΜΕΡΑ$', text, re.M), text[-600:])
-        time.sleep(6)
+        time.sleep(6 * base0.SLOW)
         w, h, at = shot('nswpe')
         greens = [(x, y) for y in range(0, h, 2) for x in range(0, w // 2 + 100, 2)
                   if all(abs(a - b) < 12 for a, b in zip(at(x, y), GREEN))]
@@ -129,7 +130,7 @@ def main(argv):
         ns = wait_for(r'^NETSURF: shown file://%s/page.html' % WEB, secs=60, log='/tmp/netsurf.out')
         check("NetSurf: its page shown (NetSurf.prg, NAppGUI over the AES)",
               re.search(r'^NETSURF: shown file://%s/page.html' % WEB, ns, re.M), ns[-400:])
-        time.sleep(6)
+        time.sleep(6 * base0.SLOW)
         w, h, at = shot('side-by-side')
         left = len(set(at(x, y) for x in range(20, 480, 6) for y in range(120, 560, 6)))
         right = len(set(at(x, y) for x in range(540, 1000, 6) for y in range(120, 560, 6)))
@@ -149,7 +150,7 @@ def main(argv):
             check("a GTK program's link opened in the browser chosen, %s (GIO, openurl)" % prog,
                   'OPENLINK handler gemx-web.desktop' in out and got, out[-300:])
             kill('127.0.0.1:9/link-%s' % name)
-        time.sleep(3)
+        time.sleep(3 * base0.SLOW)
 
         # NetsurfWPE's closer: the frame found on the screen
         w, h, at = shot('before-close')

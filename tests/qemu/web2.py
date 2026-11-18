@@ -63,7 +63,7 @@ def main(argv):
 
     def wait_for(log, pattern, secs=180):
         text = ''
-        for _ in range(secs):
+        for _ in range(secs * base0.SLOW):
             text = base0.ssh('cat %s' % log, timeout=30)[1]
             if re.search(pattern, text, re.M):
                 break
@@ -73,8 +73,8 @@ def main(argv):
 
     def run(name, env):
         log = '/tmp/%s.out' % name
-        base0.ssh('cd /tmp; (env %s %s /X %s/webwin +file://%s/jit.html +12 +640 +420 > %s 2>&1) </dev/null >/dev/null 2>&1 &'
-                  % (env, GEM, WEB, WEB, log), timeout=30)
+        base0.ssh('cd /tmp; (env %s %s /X %s/webwin +file://%s/jit.html +%d +640 +420 > %s 2>&1) </dev/null >/dev/null 2>&1 &'
+                  % (env, GEM, WEB, WEB, 12 * base0.SLOW, log), timeout=30)   # (TCG: webwin's limit 60 s + that)
         text = wait_for(log, r'^WEBWIN (js|load failed)')
         maps = base0.ssh(ANON_X, timeout=30)[1]
         open(os.path.join(OUT, name + '-maps.log'), 'w', encoding='utf-8').write(maps)
@@ -96,7 +96,7 @@ def main(argv):
         jit_pool = pool_mb(maps)
         check("the web process has the JIT's pool (%d MB, anonymous and executable)" % jit_pool, jit_pool >= 512,
               maps[-500:])
-        time.sleep(3)
+        time.sleep(3 * base0.SLOW)
         m.pointer(1000, 740)
         ppm = os.path.join(OUT, 'jit.ppm')
         m.screendump(ppm)

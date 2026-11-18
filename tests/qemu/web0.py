@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.join(REPO, 'tools'))
 import base0  # noqa: E402
 import gem0a  # noqa: E402
 import gemx  # noqa: E402
-import nappgui  # noqa: E402
+import netsurf  # noqa: E402
 import sysroot  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'web0')
@@ -48,7 +48,7 @@ def webwin(out_dir):
     return gemx.program([os.path.join(REPO, 'tests', 'web', 'webwin.c')], os.path.join(out_dir, 'webwin'),
                         ['-lWPEWebKit-2.0', '-lgobject-2.0', '-lglib-2.0'],
                         flags=['-I' + os.path.join(inc, 'wpe-webkit-2.0'), '-I' + os.path.join(inc, 'wpe-webkit-2.0', 'wpe-platform'),
-                               '-I' + os.path.join(inc, 'libsoup-3.0')] + nappgui.gtk('--cflags'))
+                               '-I' + os.path.join(inc, 'libsoup-3.0')] + netsurf.gtk('--cflags'))   # (GLib's, GTK 3's flags)
 
 
 def main(argv):
@@ -67,7 +67,7 @@ def main(argv):
 
     def wait_for(pattern, secs=180):
         text = ''
-        for _ in range(secs):
+        for _ in range(secs * base0.SLOW):
             text = base0.ssh('cat %s' % LOG, timeout=30)[1]
             if re.search(pattern, text, re.M):
                 break
@@ -90,7 +90,7 @@ def main(argv):
               text[-600:])
         check('JavaScriptCore: fib(20), Greek upper case and words (ICU), JSON',
               re.search(r'^WEBWIN js 6765 ΚΑΛΗΜΕΡΑ 2 \{"ok":true\}$', text, re.M), text[-600:])
-        time.sleep(6)
+        time.sleep(6 * base0.SLOW)
         m.pointer(1000, 740)
         time.sleep(0.5)
         ppm = os.path.join(OUT, 'webwin.ppm')

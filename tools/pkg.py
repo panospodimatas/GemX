@@ -858,6 +858,8 @@ def build_wpe(src, obj, dest, env, runner):
     cxx = '%s -stdlib=libc++ -nostdinc++ -isystem %s' % (rt, fw(os.path.join(S, 'usr', 'include', 'c++', 'v1')))
     ld = '-fuse-ld=lld --unwindlib=libunwind -stdlib=libc++ -Wl,-z,relro,-z,now -Wl,--dynamic-linker=' + LOADER
     flags = '-O2 -fstack-protector-strong -fstack-clash-protection'
+    if arch.ARCH == 'aarch64':
+        flags += ' -mno-outline-atomics'           # (HARDEN's: atomics inline on arm64)
     args = [sysroot.CMAKE, '-G', 'Ninja', '-S', fw(src), '-B', fw(build), '-DCMAKE_MAKE_PROGRAM=' + fw(sysroot.NINJA),
             '-DCMAKE_SYSTEM_NAME=Linux', '-DCMAKE_SYSTEM_PROCESSOR=' + arch.A['cmake'], '-DCMAKE_BUILD_TYPE=Release',
             '-DCMAKE_C_COMPILER=' + w('clang'), '-DCMAKE_CXX_COMPILER=' + w('clang'), '-DCMAKE_ASM_COMPILER=' + w('clang'),

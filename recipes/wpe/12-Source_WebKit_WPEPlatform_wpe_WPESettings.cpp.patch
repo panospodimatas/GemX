@@ -2,7 +2,7 @@ Gem-X (X10c): std::vector named without <vector>: libc++ brings it in through no
 
 --- a/Source/WebKit/WPEPlatform/wpe/WPESettings.cpp
 +++ b/Source/WebKit/WPEPlatform/wpe/WPESettings.cpp
-@@ -29,6 +29,7 @@
+@@ -29,5 +29,6 @@
  #include <glib.h>
  #include <wpe/WPEDisplay.h>
 +#include <vector>

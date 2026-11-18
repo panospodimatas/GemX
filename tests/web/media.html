@@ -63,7 +63,8 @@ async function check() {
     g.gain.value = 0.5;
     o.connect(g).connect(ac.destination);
     o.start();
-    await new Promise(ok => setTimeout(ok, 1500));
+    // (?tone=MS: its length; an emulated machine's sink takes longer to start)
+    await new Promise(ok => setTimeout(ok, +(new URLSearchParams(location.search).get('tone') || 1500)));
     o.stop();
     r.push('audio ' + ac.state + ' ' + ac.sampleRate);
   } catch (e) {

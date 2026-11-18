@@ -75,7 +75,7 @@ def main(argv):
 
     def wait_for(log, pattern, secs=180):
         text = ''
-        for _ in range(secs):
+        for _ in range(secs * base0.SLOW):
             text = base0.ssh('cat %s' % log, timeout=30)[1]
             if re.search(pattern, text, re.M):
                 break
@@ -104,8 +104,8 @@ def main(argv):
         log = '/tmp/media.out'
         gem0a.put(os.path.join(REPO, 'tests', 'web', 'media.html'), 'web/media.html')
         base0.ssh('cp %s/media.html /tmp/media.html' % WEB, timeout=30)     # (beside the clip)
-        base0.ssh('cd /tmp; (%s /X %s/webwin +file:///tmp/media.html +15 +640 +420 > %s 2>&1) </dev/null >/dev/null 2>&1 &'
-                  % (GEM, WEB, log), timeout=30)
+        base0.ssh('cd /tmp; (%s /X %s/webwin +file:///tmp/media.html?tone=%d +%d +640 +420 > %s 2>&1) </dev/null >/dev/null 2>&1 &'
+                  % (GEM, WEB, 1500 * base0.SLOW, 15 * base0.SLOW, log), timeout=30)   # (TCG: a longer tone, limit)
         text = wait_for(log, r'^WEBWIN (js|load failed)')
         r = re.search(r'^WEBWIN js (.*)$', text, re.M)
         res = r.group(1) if r else ''
@@ -120,7 +120,7 @@ def main(argv):
               pl and float(pl.group(1)) >= 2.9 and int(pl.group(2)) > 0, res)
         check("a seek to 1 s, Web Audio's context running",
               re.search(r'seek 1\.0', res) and re.search(r'audio running \d+', res), res)
-        time.sleep(2)
+        time.sleep(2 * base0.SLOW)
         m.pointer(1000, 740)
         ppm = os.path.join(OUT, 'media.ppm')
         m.screendump(ppm)
