@@ -8,7 +8,8 @@
  * One window: the picture, under it Play/Pause, where it is (a bar to move through it), its time and its length,
  * and the volume.  The film is mpv's (libmpv: FFmpeg's decoders, libass's subtitles, ALSA's sound): its frames
  * drawn by libmpv's software render API (MPV_RENDER_API_TYPE_SW) at the picture's size, every frame mpv says is
- * new, into NAppGUI's view -- GEM's window; no GPU of its own (VA-API's decoding is owed: mpv's drm feature).
+ * new, into NAppGUI's view -- GEM's window.  The GPU decodes when it can (VA-API, its frames copied back:
+ * vaapi-copy, for the codecs mpv's hwdec-codecs names), else FFmpeg does.
  * mpv's own keys and screen controls are off: the window's are these.  A sound file plays the same, its picture
  * the window's ground.
  *
@@ -136,7 +137,10 @@ static void i_mpv(App *app)
     if (!app->mpv)
         return;
     mpv_set_option_string(app->mpv, "vo", "libmpv");
-    mpv_set_option_string(app->mpv, "hwdec", "no");
+    /* the GPU's decoder when it has one (VA-API: the Mac mini's i965), its frames copied back for the software
+     * renderer; else FFmpeg's own -- MOVIES_HWDEC (a gate's "no") overrides */
+    const char *hw = getenv("MOVIES_HWDEC");
+    mpv_set_option_string(app->mpv, "hwdec", hw && *hw ? hw : "vaapi-copy");
     mpv_set_option_string(app->mpv, "ao", "alsa");
     mpv_set_option_string(app->mpv, "keep-open", "yes");
     mpv_set_option_string(app->mpv, "idle", "yes");
@@ -207,9 +211,13 @@ static void i_events(App *app)
             char *codec = mpv_get_property_string(app->mpv, "video-codec");
             if (!codec || (w && h)) {       /* (an audio file has no size; a film's may not be known yet) */
                 char *acodec = mpv_get_property_string(app->mpv, "audio-codec-name");
+                char *hw = codec ? mpv_get_property_string(app->mpv, "hwdec-current") : NULL;
                 app->open_due = FALSE;
                 i_trace(app, "opened %s: %dx%d, %.1f s, video %s, audio %s", app->path, (int)w, (int)h,
                         app->duration, codec ? codec : "none", acodec ? acodec : "none");
+                if (codec)                  /* the decoder: VA-API's (vaapi-copy) or FFmpeg's own ("no") */
+                    i_trace(app, "decoding by %s", hw && *hw ? hw : "no");
+                mpv_free(hw);
                 mpv_free(acodec);
             }
             mpv_free(codec);

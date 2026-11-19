@@ -98,6 +98,9 @@ def main(argv):
                  frames[-1][1] if frames else '?', sat),
               op and LEN - 0.5 <= float(op.group(1)) <= LEN + 0.5 and frames and int(frames[-1][1]) >= 10 and sat > 3000,
               text[-600:])
+        hw = re.search(r'^MOVIES: decoding by (\S+)$', text, re.M)
+        check("its decoder said: %s (QEMU's GPU has no VA-API: FFmpeg's own, \"no\")" % (hw.group(1) if hw else '?'),
+              hw and hw.group(1) == 'no', text[-600:])
         m.pointer(400, 250, click='left')           # (the picture: its keys)
         time.sleep(0.3)
         n0 = len(text)

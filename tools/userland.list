@@ -140,5 +140,6 @@ libarchive      bsdtar /System/lib/libarchive.so.13
 libunibreak     /System/lib/libunibreak.so.6
 libass          /System/lib/libass.so.9
 libplacebo      /System/lib/libplacebo.so.360
+libdisplay-info /System/lib/libdisplay-info.so.3
 mpv             /System/lib/libmpv.so.2
 gemx-gem        /System/GEM/share/keymaps/DE.KBD /System/GEM/libexec/GEM.PRG /System/GEM/lib/libvdi.so.0 /System/GEM/lib/libaes.so.0 /System/GEM/lib/libgem.so.0 /System/GEM/lib/libnappaes.so.0 /System/GEM/lib/libcflib.so.0 /System/GEM/lib/libwindom.so.0 /System/GEM/lib/libflydial.so.0 /System/GEM/lib/libgraphics.so.0

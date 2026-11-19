@@ -25,7 +25,7 @@ from snd0 import goertzel, wav_samples  # noqa: E402
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app12')
 GEM = '/System/GEM/libexec/GEM.PRG'
 PRG = '/Applications/Music.gbx/Music.prg'
-LEN = 5 * base0.SLOW                    # each song's length: long enough for the keys under TCG
+LEN = 8 * base0.SLOW                    # each song's length: long enough for the keys (and SSH's polls) under TCG
 
 checks = []
 
@@ -125,7 +125,6 @@ def main(argv):
               re.search(r'^MUSIC: playing \S+02 high\.ogg: High by Ada, [\d.]+ s, vorbis$', text[n1:], re.M),
               text[-400:])
         text = wait_log(log, r'^MUSIC: at 1 s', 30, len(text) - 1)
-        time.sleep(1 * base0.SLOW)
         n2 = len(text)
         m.keys('ctrl', 'right')
         text = wait_log(log, r'^MUSIC: playing \S+middle\.m4a: Middle by Grace', 30, n2)

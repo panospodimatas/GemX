@@ -341,8 +341,9 @@ RECIPES = {
     'abiword': {'style': 'custom', 'deps': ['wv', 'goffice', 'enchant', 'librsvg', 'libxslt', 'fribidi', 'gtk3',
                                             'libjpeg-turbo', 'libpng']},
     # ---- X11g: Movies -- libmpv on libplacebo, libass, libunibreak (cports' versions; no GPU APIs of mpv's own:
-    #      Movies draws libmpv's software render API's frames in its GEM window; decoding in software: mpv's VA-API
-    #      wants its drm feature, which wants libdisplay-info and hwdata -- owed with the GPU work) ----
+    #      Movies draws libmpv's software render API's frames in its GEM window); VA-API's decoding with its frames
+    #      copied back (vaapi-copy): mpv's drm feature, on libdisplay-info (its PnP names hwdata's pnp.ids) ----
+    'libdisplay-info': {'style': 'meson', 'pre': 'hwdata_pnp'},
     'libunibreak': {'style': 'autoconf', 'configure': ['--disable-static']},
     'libass': {'style': 'autoconf', 'configure': ['--disable-static', '--disable-asm', '--enable-fontconfig',
                                                   '--disable-coretext', '--disable-directwrite', '--enable-libunibreak'],
@@ -358,7 +359,8 @@ RECIPES = {
         '-Dlibmpv=true', '-Dcplayer=false', '-Dbuild-date=false', '-Dtests=false', '-Dmanpage-build=disabled',
         '-Dhtml-build=disabled', '-Dpdf-build=disabled', '-Dlua=disabled', '-Djavascript=disabled',
         '-Dcplugins=disabled', '-Dalsa=enabled', '-Dlibarchive=enabled', '-Dlcms2=enabled', '-Dzlib=enabled',
-        '-Diconv=enabled', '-Dvaapi=disabled', '-Dvaapi-drm=disabled', '-Ddrm=disabled', '-Dgl=disabled',
+        '-Diconv=enabled', '-Dvaapi=enabled', '-Dvaapi-drm=enabled', '-Ddrm=enabled', '-Dgbm=disabled',
+        '-Dgl=disabled',
         '-Degl=disabled', '-Dvulkan=disabled', '-Dx11=disabled', '-Dwayland=disabled', '-Dsdl2-audio=disabled',
         '-Dsdl2-video=disabled', '-Dsdl2-gamepad=disabled', '-Dpulse=disabled', '-Dpipewire=disabled',
         '-Djack=disabled', '-Dopenal=disabled', '-Doss-audio=disabled', '-Dcaca=disabled', '-Dsixel=disabled',
@@ -366,7 +368,7 @@ RECIPES = {
         '-Drubberband=disabled', '-Dvapoursynth=disabled', '-Dzimg=disabled', '-Dvdpau=disabled',
         '-Ddvbin=disabled', '-Djpeg=enabled'],
         'deps': ['ffmpeg', 'libass', 'libplacebo', 'alsa-lib', 'libarchive', 'lcms2', 'libva', 'libdrm',
-                 'libjpeg-turbo', 'zlib-ng']},
+                 'libdisplay-info', 'libjpeg-turbo', 'zlib-ng']},
 
     # ---- X11f4: archives -- libarchive (the Desktop's through Archives) and bsdtar ----
     'libarchive': {'style': 'autoconf', 'configure': [
@@ -666,8 +668,20 @@ def placebo_ff(src, env):
     return {'cflags': ['-I' + os.path.join(unpack('mesa'), 'include').replace(chr(92), '/')]}
 
 
+def hwdata_pnp(src, env):
+    """libdisplay-info's PnP vendor table from hwdata's pnp.ids (a build input only: no hwdata on Gem-X), put beside
+    its meson.build in place of /usr/share/hwdata's"""
+    shutil.copyfile(os.path.join(unpack('hwdata'), 'pnp.ids'), os.path.join(src, 'pnp.ids'))
+    mb = os.path.join(src, 'meson.build')
+    text = open(mb, encoding='utf-8').read()
+    if "files('/usr/share/hwdata/pnp.ids')" in text:
+        open(mb, 'w', encoding='utf-8', newline='\n').write(
+            text.replace("files('/usr/share/hwdata/pnp.ids')", "files('pnp.ids')"))
+    return {}
+
+
 PRE = {'sdl3_gem': sdl3_gem, 'gtk3_gem': gtk3_gem, 'poppler_mkenums': poppler_mkenums, 'm4': m4_build,
-       'placebo_ff': placebo_ff}
+       'placebo_ff': placebo_ff, 'hwdata_pnp': hwdata_pnp}
 def build_ca(src, obj, dest, env, runner):
     put(dest, 'etc/ssl/certs/ca-certificates.crt', open(pin('ca-certificates'), 'rb').read())
     link(dest, 'etc/ssl/cert.pem', 'certs/ca-certificates.crt')
