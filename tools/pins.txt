@@ -539,3 +539,9 @@ pkg/mpv https://github.com/mpv-player/mpv/archive/v0.41.0.tar.gz sha256:ee21092a
 # for libdisplay-info's build); cports' sums
 pkg/libdisplay-info https://gitlab.freedesktop.org/emersion/libdisplay-info/-/archive/0.3.0/libdisplay-info-0.3.0.tar.gz sha256:2b467e3336aec63819d6aca28d7310d3dc7415b2b3a3c3a5aec9d3727053c078
 pkg/hwdata https://github.com/vcrhonek/hwdata/archive/refs/tags/v0.408.tar.gz sha256:ac7c34efc5941d5cbf739a8f7f6c84b1c2edea493fd3fca10906ef64d7afd690
+# WebKit's sandbox (X14): bubblewrap 0.13.1 (LGPL-2.1-or-later), libcap 2.78 (BSD-3-Clause or GPL-2.0-only; bwrap's
+# capability names), libseccomp 2.6.1 (LGPL-2.1-or-later; its release tarball, configure made: cports takes the
+# tag's archive and runs autoreconf); cports' sums, libseccomp's recorded
+pkg/bubblewrap https://github.com/containers/bubblewrap/releases/download/v0.13.1/bubblewrap-0.13.1.tar.xz sha256:0e85c8702248b8dd64144f594147553650cdd0e4c951690345faace79c217c4d
+pkg/libcap https://cdn.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.78.tar.xz sha256:0d621e562fd932ccf67b9660fb018e468a683d7b827541df27813228c996bb11
+pkg/libseccomp https://github.com/seccomp/libseccomp/releases/download/v2.6.1/libseccomp-2.6.1.tar.gz sha512:468404874ee013177f048611a4fefef87f4ee01b83d991f8bf9026c8fdb8506badd613e0355ad8222c5a7f51162b6829de6d72fc53222a56e0e123d5e85f73c4

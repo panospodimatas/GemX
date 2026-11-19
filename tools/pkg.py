@@ -442,7 +442,17 @@ RECIPES = {
     'wpe': {'style': 'custom', 'pin': ('wpe', 'wpewebkit-2.54.2'),
             'deps': ['icu', 'harfbuzz', 'libsoup', 'libxml2', 'libxslt', 'sqlite', 'libjpeg-turbo', 'libwebp', 'lcms2',
                      'woff2', 'libgcrypt', 'libtasn1', 'gstreamer', 'gst-plugins-base', 'gst-plugins-good',
-                     'gst-plugins-bad', 'gst-libav', 'libepoxy', 'mesa', 'libxkbcommon']},
+                     'gst-plugins-bad', 'gst-libav', 'libepoxy', 'mesa', 'libxkbcommon', 'libseccomp', 'bubblewrap']},
+    # ---- X14: WebKit's sandbox -- bubblewrap (bwrap) for the web processes, libseccomp for WebKit's filter;
+    #      libcap only as bwrap's static library (its capability calls and names), not installed on the disk ----
+    'libcap': {'style': 'custom'},
+    'libseccomp': {'style': 'autoconf', 'configure': ['--disable-static', '--disable-python',
+                                                      'GPERF=' + os.path.join(hostw.BIN, 'gperf.exe').replace('\\', '/')],
+                   'deps': ['fortify-headers']},
+    'bubblewrap': {'style': 'meson', 'meson': ['-Dman=disabled', '-Dselinux=disabled', '-Dtests=false',
+                                               '-Dbash_completion=disabled', '-Dzsh_completion=disabled', '-Dassume_kernel=6.18.0',
+                                               '-Dpython=' + sys.executable.replace('\\', '/')],
+                   'deps': ['libcap']},
     'libpsl': {'style': 'meson', 'meson': ['-Druntime=no', '-Dbuiltin=true', '-Dtests=false', '-Ddocs=false']},
     'glib-networking': {'style': 'meson', 'meson': ['-Dgnutls=disabled', '-Dopenssl=enabled', '-Dlibproxy=disabled',
                                                     '-Dgnome_proxy=disabled', '-Dinstalled_tests=false'],
@@ -523,6 +533,42 @@ def build_bzip2(src, obj, dest, env, runner):
         link(dest, 'usr/lib/' + a, 'libbz2.so.1.0.8')
     put(dest, 'usr/lib/libbz2.a', open(os.path.join(src, 'libbz2.a'), 'rb').read())
     put(dest, 'usr/include/bzlib.h', open(os.path.join(src, 'bzlib.h'), 'rb').read())
+
+
+def build_libcap(src, obj, dest, env, runner):
+    """libcap 2.78 as a static library only (X14: bubblewrap's capget/capset and capability names): its Makefile's
+    generated headers made here -- cap_names.list.h from its own uapi capability.h (the Makefile's egrep and sed),
+    cap_names.h as its _makenames writes it -- the library's files compiled as its Makefile does, without gperf
+    (cap_text.c's plain lookup) and without libpsx (_LIBPSX_PTHREAD_LINKAGE: its weak calls)."""
+    import re
+    d = os.path.join(src, 'libcap')
+    uapi = open(os.path.join(d, 'include', 'uapi', 'linux', 'capability.h'), encoding='utf-8').read()
+    caps = [(n.lower(), int(v)) for n, v in re.findall(r'^#define\s+CAP_(\S+)\s+([0-9]+)\s*$', uapi, re.M)]
+    open(os.path.join(d, 'cap_names.list.h'), 'w', newline='\n').write(''.join('{"%s",%d},\n' % c for c in caps))
+    bits = max(v for _, v in caps) + 1
+    names = dict((v, n) for n, v in caps)
+    h = ['/*\n * DO NOT EDIT: this file is generated automatically from\n *\n *     <uapi/linux/capability.h>\n */\n\n',
+         '#define __CAP_BITS       %d\n#define __CAP_NAME_SIZE  %d\n\n' % (bits, max(len(n) for n, _ in caps) + 1),
+         '#ifdef LIBCAP_PLEASE_INCLUDE_ARRAY\n#define LIBCAP_CAP_NAMES { \\\n']
+    h += ['      /* %d */\t"%s", \\\n' % (i, names[i]) if i in names else
+          '      /* %d */\tNULL,\t\t/* - presently unused */ \\\n' % i for i in range(bits)]
+    h.append('  }\n#endif /* LIBCAP_PLEASE_INCLUDE_ARRAY */\n\n/* END OF FILE */\n')
+    open(os.path.join(d, 'cap_names.h'), 'w', newline='\n').write(''.join(h))
+    cc = env['CC'].split() + env['CFLAGS'].split() + ['-fPIC', '-D_LIBPSX_PTHREAD_LINKAGE', '-D_LARGEFILE64_SOURCE',
+                                                      '-D_FILE_OFFSET_BITS=64', '-Iinclude', '-I.']
+    objs = []
+    for f in ('cap_alloc', 'cap_proc', 'cap_extint', 'cap_flag', 'cap_text', 'cap_file', 'cap_syscalls'):
+        o = os.path.join(obj, f + '.o')
+        runner(cc + ['-c', f + '.c', '-o', o], d)
+        objs.append(o)
+    a = os.path.join(obj, 'libcap.a')
+    runner(['llvm-ar', 'rcs', a] + objs, d)
+    put(dest, 'usr/lib/libcap.a', open(a, 'rb').read())
+    for hdr in ('capability.h', 'securebits.h'):
+        put(dest, 'usr/include/sys/' + hdr, open(os.path.join(d, 'include', 'sys', hdr), 'rb').read())
+    put(dest, 'usr/lib/pkgconfig/libcap.pc', b'prefix=/usr\nexec_prefix=/usr\nlibdir=/usr/lib\nincludedir=/usr/include\n\n'
+        b'Name: libcap\nDescription: libcap - linux capabilities library\nVersion: 2.78\nLibs: -L${libdir} -lcap\n'
+        b'Cflags: -I${includedir}\n')
 
 
 def ncurses_post(src, obj, dest, env):
@@ -782,7 +828,7 @@ def build_icu(src, obj, dest, env, runner):
 WPE_OPTS = '''-DPORT=WPE -DENABLE_WPE_PLATFORM=ON -DENABLE_WPE_PLATFORM_DRM=OFF -DENABLE_WPE_PLATFORM_HEADLESS=ON
 -DENABLE_WPE_PLATFORM_WAYLAND=OFF -DENABLE_WPE_LEGACY_API=OFF -DENABLE_WPE_QT_API=OFF -DUSE_ATK=OFF -DUSE_FLITE=OFF
 -DUSE_LIBBACKTRACE=OFF -DUSE_LIBHYPHEN=OFF -DENABLE_DOCUMENTATION=OFF -DENABLE_INTROSPECTION=OFF
--DENABLE_JOURNALD_LOG=OFF -DUSE_SYSPROF_CAPTURE=OFF -DENABLE_BUBBLEWRAP_SANDBOX=OFF -DENABLE_VIDEO=ON
+-DENABLE_JOURNALD_LOG=OFF -DUSE_SYSPROF_CAPTURE=OFF -DENABLE_BUBBLEWRAP_SANDBOX=ON -DENABLE_VIDEO=ON
 -DENABLE_WEB_AUDIO=ON -DENABLE_MEDIA_STREAM=OFF -DENABLE_WEB_RTC=OFF -DENABLE_JIT=ON -DENABLE_FTL_JIT=ON
 -DENABLE_DFG_JIT=ON -DENABLE_WEBASSEMBLY=ON -DENABLE_WEBASSEMBLY_BBQJIT=ON -DENABLE_WEBASSEMBLY_OMGJIT=ON
 -DENABLE_C_LOOP=OFF -DUSE_AVIF=OFF -DUSE_JPEGXL=OFF -DUSE_LCMS=ON -DUSE_WOFF2=ON -DENABLE_SPEECH_SYNTHESIS=OFF
@@ -790,8 +836,12 @@ WPE_OPTS = '''-DPORT=WPE -DENABLE_WPE_PLATFORM=ON -DENABLE_WPE_PLATFORM_DRM=OFF 
 -DENABLE_API_TESTS=OFF -DENABLE_WEBXR=OFF -DUSE_SPIEL=OFF -DENABLE_XSLT=ON -DUSE_SYSTEM_UNIFDEF=ON
 -DENABLE_SPELLCHECK=OFF -DUSE_SYSTEM_SYSPROF_CAPTURE=OFF -DUSE_GSTREAMER=ON -DUSE_GSTREAMER_GL=OFF
 -DUSE_GSTREAMER_WEBRTC=OFF -DENABLE_MEDIA_SOURCE=ON -DENABLE_MEDIA_RECORDER=OFF -DENABLE_ENCRYPTED_MEDIA=OFF
--DCMAKE_POSITION_INDEPENDENT_CODE=ON -DUSE_SYSTEM_MALLOC=ON -DENABLE_WEBGL=OFF -DCMAKE_NINJA_FORCE_RESPONSE_FILE=ON
--DCMAKE_CXX_USE_RESPONSE_FILE_FOR_INCLUDES=ON -DCMAKE_C_USE_RESPONSE_FILE_FOR_INCLUDES=ON'''.split()
+-DCMAKE_POSITION_INDEPENDENT_CODE=ON -DUSE_SYSTEM_MALLOC=OFF -DENABLE_WEBGL=OFF -DCMAKE_NINJA_FORCE_RESPONSE_FILE=ON
+-DCMAKE_CXX_USE_RESPONSE_FILE_FOR_INCLUDES=ON -DCMAKE_C_USE_RESPONSE_FILE_FOR_INCLUDES=ON
+-DBWRAP_EXECUTABLE=/System/bin/bwrap -DDBUS_PROXY_EXECUTABLE=/System/libexec/xdg-dbus-proxy'''.split()
+# X14: libpas (WebKit's own allocator, USE_SYSTEM_MALLOC off), the separated W^X heap (recipes/wpe 13-15), the
+# bubblewrap sandbox (16; bwrap and libseccomp).  xdg-dbus-proxy is not built: WebKit runs it only for a D-Bus
+# session bus or accessibility's, and Gem-X has neither.
 
 
 def host_unifdef():
@@ -1150,7 +1200,8 @@ CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-cer
           'librsvg': build_rsvg, 'hunspell': build_hunspell, 'dicts': build_dicts,
           'wv': lambda *a: __import__('abiword').build_wv(*a),
           'abiword': lambda *a: __import__('abiword').build_abiword(*a),
-          'libetpan': lambda *a: __import__('mail').build_etpan(*a), 'tzdata': build_tzdata}
+          'libetpan': lambda *a: __import__('mail').build_etpan(*a), 'tzdata': build_tzdata,
+          'libcap': build_libcap}
 
 
 def die(msg):

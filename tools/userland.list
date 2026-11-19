@@ -114,6 +114,9 @@ gst-plugins-good
 gst-plugins-bad /System/lib/gstreamer-1.0/libgstva.so
 gst-libav       /System/lib/gstreamer-1.0/libgstlibav.so
 wpe             /System/lib/libWPEWebKit-2.0.so.1 /System/libexec/wpe-webkit-2.0/WPEWebProcess /System/libexec/wpe-webkit-2.0/WPENetworkProcess
+# X14: WebKit's sandbox -- bwrap runs each web process in its own namespaces, WebKit's seccomp filter by libseccomp
+libseccomp      /System/lib/libseccomp.so.2
+bubblewrap      bwrap
 gemx-wpe        /System/lib/wpe-platform-2.0/modules/libwpe-platform-gemx.so /System/bin/netsurf-wpe
 
 # X11: the applications (D23) and their libraries

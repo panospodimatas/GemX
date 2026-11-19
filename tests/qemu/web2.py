@@ -8,11 +8,13 @@
 # tests/web/jit.html:
 #   - its hot loop and its WebAssembly module's calls give the right results; the loop compiled by the
 #     baseline JIT, DFG and FTL (JSC_reportCompileTimes);
-#   - the web process has the JIT's pool (1 GB, anonymous, writable and executable: Linux's way for it);
+#   - the web process's JIT pool is two views of one memfd (X14, JavaScriptCore's separated W^X heap): the code
+#     view read-execute (1 GB on x86-64), the second view read-write, as large; no mapping in the web process
+#     both writable and executable;
 #   - the same page with the JIT off (JSC_useJIT=false): the same results, the JIT's time well under the
 #     interpreter's (timed in a run without the compile reports), no JIT pool in the web process.
-# GemBSD's gate also checked PaX MPROTECT's two views of the pool; Gem-X has no kernel W^X for programs (X8's
-# decision: W^X kept at build time), so JavaScriptCore maps its pool as Linux lets it.  A screenshot in out\web2.
+# (GemBSD's gate checked the same two views under PaX MPROTECT.)  WebKit's own allocator, libpas, since X14: the
+# JIT about 1.8 times the interpreter's speed (1.6 on musl's malloc).  A screenshot in out\web2.
 import os, re, shutil, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -28,8 +30,10 @@ GEM = '/System/GEM/libexec/GEM.PRG'
 WEB = '/home/gate/web'
 RESULT = r'^WEBWIN js JIT 999718 ms (\d+) wasm 1783293664$'
 # the web process's anonymous executable mappings, in MB: "addr-addr perms off dev inode" with no path
-ANON_X = ("for p in /proc/[0-9]*; do grep -q WPEWebProcess $p/cmdline 2>/dev/null || continue; "
-          "awk '$2 ~ /x/ && NF == 5 {split($1, a, \"-\"); print \"ANONX\", $2, a[1], a[2]}' $p/maps; break; done")
+# the web process's executable mappings and the JIT's memfd views: "MAP perms start end path"
+MAPS = ("for p in /proc/[0-9]*; do grep -q WPEWebProcess $p/cmdline 2>/dev/null || continue; "
+        "awk '$2 ~ /x/ || $6 ~ /jsc-jit/ {split($1, a, \"-\"); print \"MAP\", $2, a[1], a[2], $6} {print \"ALL\", $0}' "
+        "$p/maps; break; done")
 
 checks = []
 
@@ -41,10 +45,15 @@ def check(name, ok, detail=''):
     sys.stdout.flush()
 
 
-def pool_mb(text):
-    """the largest anonymous executable mapping, in MB: JavaScriptCore's JIT pool (1 GB on x86-64)"""
-    return max([(int(b, 16) - int(a, 16)) >> 20 for _, a, b in re.findall(r'^ANONX (\S+) ([0-9a-f]+) ([0-9a-f]+)$', text, re.M)]
-               or [0])
+def views(text):
+    """the JIT's memfd views, in MB, by their permissions: {'r-xs': 1023, 'rw-s': 1023} (X14)"""
+    return dict((perms, (int(b, 16) - int(a, 16)) >> 20) for perms, a, b in
+                re.findall(r'^MAP (\S+) ([0-9a-f]+) ([0-9a-f]+) /memfd:jsc-jit', text, re.M))
+
+
+def wx(text):
+    """the web process's mappings both writable and executable"""
+    return [ln for ln in text.splitlines() if re.match(r'^MAP \S*w\S*x', ln)]
 
 
 def main(argv):
@@ -76,7 +85,7 @@ def main(argv):
         base0.ssh('cd /tmp; (env %s %s /X %s/webwin +file://%s/jit.html +%d +640 +420 > %s 2>&1) </dev/null >/dev/null 2>&1 &'
                   % (env, GEM, WEB, WEB, 12 * base0.SLOW, log), timeout=30)   # (TCG: webwin's limit 60 s + that)
         text = wait_for(log, r'^WEBWIN (js|load failed)')
-        maps = base0.ssh(ANON_X, timeout=30)[1]
+        maps = base0.ssh(MAPS, timeout=30)[1]
         open(os.path.join(OUT, name + '-maps.log'), 'w', encoding='utf-8').write(maps)
         r = re.search(RESULT, text, re.M)
         return log, text, maps, int(r.group(1)) if r else None
@@ -93,9 +102,11 @@ def main(argv):
         tiers = set(re.findall(r'^Optimized work#.*? using (\w+) with ', text, re.M))
         check('the loop compiled by the baseline JIT, DFG and FTL (%s)' % ', '.join(sorted(tiers)),
               'Baseline' in tiers and 'DFG' in tiers and any(t.startswith('FTL') for t in tiers), text[-800:])
-        jit_pool = pool_mb(maps)
-        check("the web process has the JIT's pool (%d MB, anonymous and executable)" % jit_pool, jit_pool >= 512,
-              maps[-500:])
+        v = views(maps)
+        check("the JIT's pool: two views of one memfd, read-execute (%s MB) and read-write (%s MB)"
+              % (v.get('r-xs'), v.get('rw-s')), v.get('r-xs', 0) >= 500 and v.get('rw-s') == v.get('r-xs'), maps[-500:])
+        check('no mapping in the web process both writable and executable (%d)' % len(wx(maps)), maps and not wx(maps),
+              '\n'.join(wx(maps))[-500:])
         time.sleep(3 * base0.SLOW)
         m.pointer(1000, 740)
         ppm = os.path.join(OUT, 'jit.ppm')
@@ -108,11 +119,11 @@ def main(argv):
 
         log, text, maps, int_ms = run('nojit', 'JSC_useJIT=false')
         check('the page with the JIT off: the same results (%s ms)' % int_ms, int_ms is not None, text[-600:])
-        # (GemBSD saw 3 times; Gem-X's WebKit runs on musl's malloc for now, USE_SYSTEM_MALLOC: libpas owed)
+        # (GemBSD saw 3 times; Gem-X's WebKit on musl's malloc 1.6 times, on libpas (X14) 1.8)
         check("the JIT well ahead of the interpreter (%s ms against %s ms)" % (jit_ms, int_ms),
-              jit_ms is not None and int_ms is not None and jit_ms * 1.4 <= int_ms)
-        check('with the JIT off, no JIT pool in the web process (largest executable mapping %d MB)' % pool_mb(maps),
-              pool_mb(maps) < 512, maps[-500:])
+              jit_ms is not None and int_ms is not None and jit_ms * 1.5 <= int_ms)
+        check("with the JIT off, no JIT pool in the web process (%s)" % (views(maps) or 'no views'),
+              not views(maps), maps[-500:])
         wait_for(log, r'^GEM: ended', secs=60)
         base0.ssh('poweroff')
         m.ended(60)

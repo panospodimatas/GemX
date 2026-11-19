@@ -6,11 +6,12 @@
 #
 # A copy of the base0 disk boots with a display and QEMU's HD Audio, its output written to a WAV (snd0's).
 # Over SSH, as the gate person:
-#   - Gem-X's ffmpeg makes /tmp/clip.mp4: 3 s of testsrc2 at 320x240 (MPEG-4 part 2), an 880 Hz tone (AAC);
+#   - Gem-X's ffmpeg makes ~/media/clip.mp4: 3 s of testsrc2 at 320x240 (MPEG-4 part 2), an 880 Hz tone (AAC);
 #   - GStreamer's registry has the demuxers, FFmpeg's decoders (gst-libav), the parsers, ALSA's sink and the
 #     elements WebKit's player asks for; gst-launch-1.0's playbin decodes the clip to its end;
 #   - GEM.PRG /X webwin with tests/web/media.html beside the clip (a file: page loads only files of its own
-#     folder), autoplay allowed (webwin's policy): canPlayType "probably" for H.264/AAC in MP4 and VP9/Opus in
+#     folder), ~/media in WebKit's sandbox read-only (WEBWIN_SANDBOX: the web process's GStreamer reads the
+#     clip itself, and the sandbox's /tmp is its own), autoplay allowed (webwin's policy): canPlayType "probably" for H.264/AAC in MP4 and VP9/Opus in
 #     WebM, the clip's metadata (320x240, 3 s), played to its end, a seek to its first second, a 660 Hz tone
 #     through Web Audio;
 #   - the screen: the clip's frame in the page (testsrc2's colours);
@@ -30,6 +31,7 @@ from snd0 import goertzel, wav_samples  # noqa: E402
 OUT = os.path.join(os.path.dirname(base0.OUT), 'web3')
 GEM = '/System/GEM/libexec/GEM.PRG'
 WEB = '/home/gate/web'
+MEDIA = '/home/gate/media'      # the page and the clip (X14: not /tmp)
 ELEMENTS = ('qtdemux', 'matroskademux', 'avdec_h264', 'avdec_vp9', 'avdec_vp8', 'avdec_opus', 'avdec_aac',
             'avdec_mpeg4', 'h264parse', 'vp9parse', 'playbin3', 'decodebin3', 'alsasink', 'appsink',
             'scaletempo', 'fakevideosink', 'webvttenc')       # the last three WebKit's player asks for
@@ -85,12 +87,12 @@ def main(argv):
 
     try:
         up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
-        base0.ssh('mkdir -p %s' % WEB, timeout=30)
+        base0.ssh('mkdir -p %s %s' % (WEB, MEDIA), timeout=30)
         ok = gem0a.put(exe, 'web/webwin')
         check('INIT ready, SSH; webwin in ~/web', up and ok)
         r, out = base0.ssh('ffmpeg -v error -f lavfi -i testsrc2=size=320x240:rate=25 -f lavfi '
                            '-i sine=frequency=880:sample_rate=48000 -t 3 -c:v mpeg4 -q:v 4 -c:a aac -b:a 96k -shortest '
-                           '-y /tmp/clip.mp4 && ls -l /tmp/clip.mp4', timeout=120)
+                           '-y %s/clip.mp4 && ls -l %s/clip.mp4' % (MEDIA, MEDIA), timeout=120)
         check('ffmpeg: the clip (MPEG-4 part 2 and AAC in MP4, 3 s)', r == 0 and 'clip.mp4' in out, out[-600:])
         r, out = base0.ssh('for e in %s; do gst-inspect-1.0 $e >/dev/null 2>&1 && echo "GST $e ok" || '
                            'echo "GST $e missing"; done' % ' '.join(ELEMENTS), timeout=240)
@@ -98,14 +100,15 @@ def main(argv):
         missing = re.findall(r'^GST (\S+) missing$', out, re.M)
         check("GStreamer's registry: demuxers, FFmpeg's decoders, parsers, ALSA's sink (%d elements)" % len(ELEMENTS),
               len(re.findall(r'^GST \S+ ok$', out, re.M)) == len(ELEMENTS), 'missing ' + ' '.join(missing))
-        r, out = base0.ssh('gst-launch-1.0 -q playbin uri=file:///tmp/clip.mp4 video-sink=fakesink audio-sink=fakesink '
-                           '&& echo GSTPLAY ok', timeout=120)
+        r, out = base0.ssh('gst-launch-1.0 -q playbin uri=file://%s/clip.mp4 video-sink=fakesink audio-sink=fakesink '
+                           '&& echo GSTPLAY ok' % MEDIA, timeout=120)
         check('gst-launch-1.0: playbin decodes the clip to its end', 'GSTPLAY ok' in out, out[-600:])
         log = '/tmp/media.out'
         gem0a.put(os.path.join(REPO, 'tests', 'web', 'media.html'), 'web/media.html')
-        base0.ssh('cp %s/media.html /tmp/media.html' % WEB, timeout=30)     # (beside the clip)
-        base0.ssh('cd /tmp; (%s /X %s/webwin +file:///tmp/media.html?tone=%d +%d +640 +420 > %s 2>&1) </dev/null >/dev/null 2>&1 &'
-                  % (GEM, WEB, 1500 * base0.SLOW, 15 * base0.SLOW, log), timeout=30)   # (TCG: a longer tone, limit)
+        base0.ssh('cp %s/media.html %s/media.html' % (WEB, MEDIA), timeout=30)     # (beside the clip)
+        base0.ssh('cd /tmp; (env WEBWIN_SANDBOX=%s %s /X %s/webwin +file://%s/media.html?tone=%d +%d +640 +420 > %s 2>&1) '
+                  '</dev/null >/dev/null 2>&1 &'
+                  % (MEDIA, GEM, WEB, MEDIA, 1500 * base0.SLOW, 15 * base0.SLOW, log), timeout=30)   # (TCG: a longer tone, limit)
         text = wait_for(log, r'^WEBWIN (js|load failed)')
         r = re.search(r'^WEBWIN js (.*)$', text, re.M)
         res = r.group(1) if r else ''

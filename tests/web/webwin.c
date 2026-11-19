@@ -4,6 +4,9 @@
  *
  *   webwin URL [SECONDS [W H]]
  *
+ * WEBWIN_SANDBOX=DIR[:DIR...] adds each folder to WebKit's sandbox, read-only (X14): the web process sees no
+ * folder of the person's but those -- a page's media, read by GStreamer in the web process, among them.
+ *
  * Loads URL in a WebKitWebView on the default display (Gem-X's platform, "gemx"), rendered on the CPU
  * (Skia into shared memory: the display offers no EGL), and prints, each on a line of its own:
  *   WEBWIN loaded URL                      the load finished
@@ -120,6 +123,13 @@ int main(int argc, char **argv)
     if (argc > 2)
         seconds = atoi(argv[2]);
     loop = g_main_loop_new(NULL, FALSE);
+    if (g_getenv("WEBWIN_SANDBOX")) {           /* before the first web process starts */
+        char **dirs = g_strsplit(g_getenv("WEBWIN_SANDBOX"), ":", -1);
+        for (char **d = dirs; *d; d++)
+            if (**d)
+                webkit_web_context_add_path_to_sandbox(webkit_web_context_get_default(), *d, TRUE);
+        g_strfreev(dirs);
+    }
     settings = webkit_settings_new();           /* the CPU's rendering: Gem-X's display offers no EGL (2.54 decides) */
     /* the gates' pages play media with nobody to click: autoplay with sound allowed (WPE's default lets
      * only muted media start on its own) */

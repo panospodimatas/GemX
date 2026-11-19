@@ -1,0 +1,19 @@
+Gem-X (X14): JavaScriptCore's separated W^X heap on Linux, x86-64 and arm64 (GemBSD's N12b4 under PaX on NetBSD;
+here two views of one memfd).  JavaScriptCore maps its JIT pool writable and executable at once on Linux; with
+this, the code view is read-execute, the writes go through a read-write view at the same offset.
+
+--- a/Source/WTF/wtf/PlatformEnable.h
++++ b/Source/WTF/wtf/PlatformEnable.h
+@@ -535,6 +535,12 @@
+ #endif
+ #endif
+ 
++#if !defined(ENABLE_SEPARATED_WX_HEAP) && OS(LINUX) && (CPU(X86_64) || CPU(ARM64))
++/* Gem-X (X14): the JIT's code memory is two views of one memfd, read-execute and read-write, so no page
++   is ever writable and executable at once (ExecutableAllocator.cpp). */
++#define ENABLE_SEPARATED_WX_HEAP 1
++#endif
++
+ #if !defined(ENABLE_SEPARATED_WX_HEAP)
+ #define ENABLE_SEPARATED_WX_HEAP 0
+ #endif

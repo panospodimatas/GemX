@@ -11,6 +11,10 @@
 #     (gem/wpe, "gemx": the default display, a GIO module in /System/lib/wpe-platform-2.0/modules);
 #   - the load finished, the page's title read back, its check() run by JavaScriptCore -- fib(20), Greek
 #     upper-cased by ICU, Intl.Segmenter's Greek words, JSON;
+#   - the web process in WebKit's sandbox (X14): started by bwrap, its own user, PID, network and UTS
+#     namespaces (IPC shared, as WebKit does for WPE: dmix's shared memory), WebKit's seccomp filter; its root
+#     holds /System and the links, no Applications, and of the home only WebKit's own folders (caches and
+#     data): not the gate's ~/web;
 #   - QEMU's screen: the window's work area holds the page (its gradient, the white card, the canvas's red),
 #     the desktop around it untouched;
 #   - the window closed by its closer: webwin ends, GEM.PRG /X with it.
@@ -31,6 +35,14 @@ OUT = os.path.join(os.path.dirname(base0.OUT), 'web0')
 GEM = '/System/GEM/libexec/GEM.PRG'
 WEB = '/home/gate/web'
 LOG = '/tmp/webwin.out'
+# the web process's sandbox: its parent's command, its seccomp mode, its namespaces against the shell's, its root
+SANDBOX = ("for p in /proc/[0-9]*; do grep -q WPEWebProcess $p/cmdline 2>/dev/null || continue; "
+           "pp=$(awk '/^PPid:/ {print $2}' $p/status); echo PARENT $(tr '\\0' ' ' < /proc/$pp/cmdline | cut -c1-80); "
+           "echo SECCOMP $(awk '/^Seccomp:/ {print $2}' $p/status); "
+           "for n in user pid net ipc uts; do echo NS $n $(readlink $p/ns/$n) $(readlink /proc/$$/ns/$n); done; "
+           "echo ROOT $(ls $p/root | tr '\\n' ' '); "
+           "echo HOME $(cd $p/root/home/gate 2>/dev/null && ls -A | tr '\\n' ' '); "
+           "ls -d $p/root/home/gate/web >/dev/null 2>&1 && echo WEBDIR seen || echo WEBDIR unseen; break; done")
 
 checks = []
 
@@ -90,6 +102,20 @@ def main(argv):
               text[-600:])
         check('JavaScriptCore: fib(20), Greek upper case and words (ICU), JSON',
               re.search(r'^WEBWIN js 6765 ΚΑΛΗΜΕΡΑ 2 \{"ok":true\}$', text, re.M), text[-600:])
+        r, sb = base0.ssh(SANDBOX, timeout=30)
+        open(os.path.join(OUT, 'sandbox.log'), 'w', encoding='utf-8').write(sb)
+        ns = re.findall(r'^NS (\w+) (\S+) (\S+)$', sb, re.M)
+        apart = sorted(n for n, theirs, ours in ns if theirs != ours)
+        check('the web process in the sandbox: started by bwrap, its own %s namespaces, seccomp mode %s'
+              % ('/'.join(apart) or 'no', (re.findall(r'^SECCOMP (\d+)', sb, re.M) or ['?'])[0]),
+              re.search(r'^PARENT \S*bwrap ', sb, re.M) and apart == ['net', 'pid', 'user', 'uts']
+              and re.search(r'^SECCOMP 2$', sb, re.M), sb[-600:])
+        root = (re.findall(r'^ROOT (.*)$', sb, re.M) or [''])[0].split()
+        home = (re.findall(r'^HOME ?(.*)$', sb, re.M) or [''])[0].split()
+        check("the sandbox's root: /System and the links, no Applications (%s); of the home only %s, ~/web unseen"
+              % (' '.join(root), ' '.join(home) or 'nothing'),
+              'System' in root and 'usr' in root and 'etc' in root and 'Applications' not in root
+              and set(home) <= {'.cache', '.local', '.config'} and re.search(r'^WEBDIR unseen$', sb, re.M), sb[-400:])
         time.sleep(6 * base0.SLOW)
         m.pointer(1000, 740)
         time.sleep(0.5)

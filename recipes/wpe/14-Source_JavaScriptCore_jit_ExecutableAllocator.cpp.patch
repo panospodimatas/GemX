@@ -1,0 +1,64 @@
+Gem-X (X14): JavaScriptCore's separated W^X heap on Linux: the JIT's code memory as two views of one memfd, the
+code view read-execute at the reservation's address, a read-write view elsewhere; performJITMemcpy writes through
+the second at the same offset.  Neither view reaches a child (MADV_DONTFORK).  GemBSD's N12b4 on NetBSD did the
+same with mremap(MAP_REMAPDUP).
+
+--- a/Source/JavaScriptCore/jit/ExecutableAllocator.cpp
++++ b/Source/JavaScriptCore/jit/ExecutableAllocator.cpp
+@@ -61,6 +61,14 @@
+ #include <wtf/cocoa/Entitlements.h>
+ #endif
+ 
++#if OS(LINUX) && ENABLE(SEPARATED_WX_HEAP)
++#include <sys/mman.h>
++#include <unistd.h>
++#ifndef MFD_EXEC
++#define MFD_EXEC 0x0010U
++#endif
++#endif
++
+ #if OS(DARWIN)
+ #include <fcntl.h>
+ #include <mach/mach.h>
+@@ -351,6 +359,41 @@
+ }
+ 
+ #endif // OS(DARWIN) && HAVE(REMAP_JIT)
++
++#if OS(LINUX) && ENABLE(SEPARATED_WX_HEAP)
++// Gem-X (X14): the JIT's code memory -- the reservation, read-write and executable as Linux has it -- is replaced
++// by two views of one memfd: the code view, at the reservation's own address, read-execute; a second view, at an
++// address of the kernel's choosing, read-write.  performJITMemcpy writes through the second view at the same
++// offset (Darwin's mach_vm_remap path, GemBSD's MAP_REMAPDUP).  Both views are shared mappings, so a write is
++// seen at once in the code view; neither reaches a child (MADV_DONTFORK: a fork's copy would hold the JIT's code
++// and a writable view of it).  The memfd itself is closed once mapped.
++static void genericWriteToJITRegion(off_t offset, const void* data, size_t dataSize)
++{
++WTF_ALLOW_UNSAFE_BUFFER_USAGE_BEGIN
++    memcpy(reinterpret_cast<void*>(g_jscConfig.startOfFixedWritableMemoryPool + offset), data, dataSize);
++WTF_ALLOW_UNSAFE_BUFFER_USAGE_END
++}
++
++static ALWAYS_INLINE void initializeSeparatedWXHeaps(void* stubBase, size_t stubSize, void* jitBase, size_t jitSize)
++{
++    // The reservation's first page holds Darwin's write thunk; here it is not used: no access at all.
++    RELEASE_ASSERT(!mprotect(stubBase, stubSize, PROT_NONE));
++
++    int fd = memfd_create("jsc-jit", MFD_CLOEXEC | MFD_EXEC);
++    RELEASE_ASSERT_WITH_MESSAGE(fd >= 0, "memfd_create for the JIT's code memory failed");
++    RELEASE_ASSERT_WITH_MESSAGE(!ftruncate(fd, jitSize), "the JIT's memfd cannot be sized");
++    void* code = mmap(jitBase, jitSize, PROT_READ | PROT_EXEC, MAP_SHARED | MAP_FIXED, fd, 0);
++    RELEASE_ASSERT_WITH_MESSAGE(code == jitBase, "the JIT's code view cannot be mapped read-execute");
++    void* writable = mmap(nullptr, jitSize, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
++    RELEASE_ASSERT_WITH_MESSAGE(writable != MAP_FAILED, "the JIT's writable view cannot be mapped");
++    close(fd);
++    RELEASE_ASSERT(!madvise(code, jitSize, MADV_DONTFORK));
++    RELEASE_ASSERT(!madvise(writable, jitSize, MADV_DONTFORK));
++
++    g_jscConfig.startOfFixedWritableMemoryPool = reinterpret_cast<uintptr_t>(writable);
++    g_jscConfig.jitWriteSeparateHeaps = reinterpret_cast<JITWriteSeparateHeapsFunction>(reinterpret_cast<void*>(&genericWriteToJITRegion));
++}
++#endif // OS(LINUX) && ENABLE(SEPARATED_WX_HEAP)
+ 
+ struct JITReservation {
+     PageReservation pageReservation;

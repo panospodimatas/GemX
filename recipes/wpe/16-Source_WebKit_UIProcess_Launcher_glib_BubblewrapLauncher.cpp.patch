@@ -1,0 +1,57 @@
+Gem-X (X14): the web process's sandbox on Gem-X's layout.  The system is /System, sealed and read-only; /usr, /bin
+and /etc are links into it (D26), and the dynamic loader and every library are found by their /System paths.  The
+sandbox binds /System whole, read-only, and makes the three links; the usual Linux binds of /usr/share, /lib,
+/usr/lib and WebKit's own folders (all under /usr) go.  The machine's time zone is a link on Data: bound too.
+
+--- a/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp
++++ b/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp
+@@ -802,9 +802,14 @@
+     Vector<CString> sandboxArgs = {
+         "--unshare-uts",
+ 
+-        // We assume /etc has safe permissions.
+-        // At a later point we can start masking privacy-concerning files.
+-        "--ro-bind", "/etc", "/etc",
++        // Gem-X (X14): the system is /System, sealed and read-only (dm-verity); /usr, /bin and /etc are links into
++        // it, as at Gem-X's root (/etc is /System/Settings, its overlay of the admin's changes included).
++        "--ro-bind", "/System", "/System",
++        "--symlink", "System", "/usr",
++        "--symlink", "System/bin", "/bin",
++        "--symlink", "System/Settings", "/etc",
++        // /etc/localtime's link goes on to the machine's time zone, on Data (admind's TIMEZONE)
++        "--ro-bind-try", "/var/db/gem/localtime", "/var/db/gem/localtime",
+         "--dev", "/dev",
+         "--proc", "/proc",
+         "--tmpfs", "/tmp",
+@@ -819,30 +824,7 @@
+         "--ro-bind", "/sys/dev", "/sys/dev",
+         "--ro-bind", "/sys/devices", "/sys/devices",
+ 
+-        "--ro-bind-try", "/usr/share", "/usr/share",
+-        "--ro-bind-try", "/usr/local/share", "/usr/local/share",
+-        "--ro-bind-try", DATADIR, DATADIR,
+-
+-        // We only grant access to the libdirs webkit is built with and
+-        // guess system libdirs. This will always have some edge cases.
+-        "--ro-bind-try", "/lib", "/lib",
+-        "--ro-bind-try", "/usr/lib", "/usr/lib",
+-        "--ro-bind-try", "/usr/local/lib", "/usr/local/lib",
+-        "--ro-bind-try", LIBDIR, LIBDIR,
+-#if defined(WEBKIT_SWIFT_STDLIB_LIBRARY_PATH)
+-        "--ro-bind-try", WEBKIT_SWIFT_STDLIB_LIBRARY_PATH, WEBKIT_SWIFT_STDLIB_LIBRARY_PATH,
+-#endif
+-#if CPU(ADDRESS64)
+-        "--ro-bind-try", "/lib64", "/lib64",
+-        "--ro-bind-try", "/usr/lib64", "/usr/lib64",
+-        "--ro-bind-try", "/usr/local/lib64", "/usr/local/lib64",
+-#else
+-        "--ro-bind-try", "/lib32", "/lib32",
+-        "--ro-bind-try", "/usr/lib32", "/usr/lib32",
+-        "--ro-bind-try", "/usr/local/lib32", "/usr/local/lib32",
+-#endif
+-
+-        "--ro-bind-try", PKGLIBEXECDIR, PKGLIBEXECDIR,
++        // Gem-X: the data, the libraries and WebKit's own programs are all in /System, bound above.
+     };
+ 
+     if (enableDebugPermissions()) {

@@ -1,0 +1,17 @@
+Gem-X (X14): WebKit's own allocator, libpas, on x86-64 with clang and no libatomic: its 16-byte atomics compiled
+inline (cmpxchg16b, -mcx16), as WebKit already does for MSVC.  Every x86-64 machine Gem-X runs on has the
+instruction (x86-64-v2 and later; QEMU's models too).
+
+--- a/Source/bmalloc/CMakeLists.txt
++++ b/Source/bmalloc/CMakeLists.txt
+@@ -702,6 +702,10 @@
+     if (WTF_CPU_X86_64)
+         add_compile_options(-mcx16)
+     endif ()
++elseif (WTF_CPU_X86_64 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
++    # Gem-X (X14): libpas's 16-byte compare-and-swap inline (cmpxchg16b), as for MSVC above; without it clang
++    # calls __atomic_*_16, which neither musl nor compiler-rt's builtins provide (and there is no libatomic).
++    add_compile_options(-mcx16)
+ endif ()
+ 
+ WEBKIT_FRAMEWORK_DECLARE(bmalloc)
