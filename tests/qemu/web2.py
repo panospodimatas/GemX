@@ -9,7 +9,7 @@
 #   - its hot loop and its WebAssembly module's calls give the right results; the loop compiled by the
 #     baseline JIT, DFG and FTL (JSC_reportCompileTimes);
 #   - the web process's JIT pool is two views of one memfd (X14, JavaScriptCore's separated W^X heap): the code
-#     view read-execute (1 GB on x86-64), the second view read-write, as large; no mapping in the web process
+#     view read-execute (1 GB on x86-64, 512 MB on arm64), the second view read-write, as large; no mapping in the web process
 #     both writable and executable;
 #   - the same page with the JIT off (JSC_useJIT=false): the same results, the JIT's time well under the
 #     interpreter's (timed in a run without the compile reports), no JIT pool in the web process.
