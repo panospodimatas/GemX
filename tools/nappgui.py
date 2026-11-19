@@ -34,14 +34,14 @@ OUT = os.path.join(gemx.OUT, 'nappgui')
 OBJ = os.path.join(gemx.OBJ, 'nappgui')
 NRC = os.path.join(hostw.HOST, 'bin', 'nrc.exe')
 APPS = ['notepad', 'calendar', 'contacts', 'reminders', 'notes', 'preview', 'activity',
-        'screenshot', 'archives', 'movies', 'netsurf']  # apps/NAME -> Name.gbx/Name.prg
+        'screenshot', 'archives', 'movies', 'music', 'netsurf']  # apps/NAME -> Name.gbx/Name.prg
 NATURAL = {'netsurf': 'NetSurf'}            # (a name's own capitals)
 # the documents each opens, its NAME.inf's types: the Desktop opens them with it (X11f0)
 TYPES = {'notepad': '*.txt,*.md,*.c,*.h,*.cc,*.cpp,*.py,*.sh,*.inf,*.ini,*.conf,*.log,*.json,*.xml,*.css,*.js',
          'calendar': '*.ics', 'contacts': '*.vcf,*.vcard', 'netsurf': '*.html,*.htm,*.xhtml',
          'preview': '*.pdf,*.png,*.jpg,*.jpeg,*.gif,*.bmp,*.ico,*.tif,*.tiff,*.svg',
-         'movies': '*.mp4,*.m4v,*.mkv,*.webm,*.mov,*.avi,*.mpg,*.mpeg,*.ogv,*.ts,*.mp3,*.ogg,*.oga,*.opus,*.flac,*.wav,'
-                   '*.m4a,*.aac',
+         'movies': '*.mp4,*.m4v,*.mkv,*.webm,*.mov,*.avi,*.mpg,*.mpeg,*.ogv,*.ts',     # (sound: Music's)
+         'music': '*.mp3,*.flac,*.ogg,*.oga,*.opus,*.m4a,*.aac,*.wav,*.wma,*.aiff,*.aif',
          'archives': '*.zip,*.tar,*.tgz,*.tbz2,*.txz,*.gz,*.bz2,*.xz,*.lzma,*.7z,*.rar,*.cpio,*.iso,*.cab,*.lha,*.lzh,*.ar,*.deb'}
 PIM_APPS = {'calendar', 'contacts', 'reminders'}  # (on libpim, X11d-e)
 X6_APPS = ['notepad', 'netsurf']             # (X6's; the rest X11's, on its libraries: GEMX_PHASES)
@@ -303,6 +303,8 @@ def apps(names=None):
             libs += ['-lcairo']
         if name == 'movies':                # (libmpv, X11g)
             libs += ['-lmpv']
+        if name == 'music':                 # (libmpv's sound; FFmpeg's libavformat for the songs' tags)
+            libs += ['-lmpv', '-lavformat', '-lavutil']
         if name in PIM_APPS:
             if not os.path.exists(os.path.join(OUT, 'lib', 'libpim.so.0')):
                 pim()

@@ -1,0 +1,106 @@
+# res_music, el: its words (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+
+#. Music
+msgid "TXT_MUSIC"
+msgstr "Μουσική"
+
+#. File
+msgid "TXT_FILE"
+msgstr "Αρχείο"
+
+#. Playback
+msgid "TXT_PLAYBACK"
+msgstr "Αναπαραγωγή"
+
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr "Άνοιγμα..."
+
+#. Reload the songs
+msgid "TXT_RELOAD"
+msgstr "Νέα ανάγνωση των τραγουδιών"
+
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Έξοδος"
+
+#. Play / Pause
+msgid "TXT_PLAY_PAUSE"
+msgstr "Αναπαραγωγή / Παύση"
+
+#. Next song
+msgid "TXT_NEXT"
+msgstr "Επόμενο τραγούδι"
+
+#. Previous song
+msgid "TXT_PREVIOUS"
+msgstr "Προηγούμενο τραγούδι"
+
+#. Forward 10 seconds
+msgid "TXT_FORWARD"
+msgstr "Μπροστά 10 δευτερόλεπτα"
+
+#. Back 10 seconds
+msgid "TXT_BACK"
+msgstr "Πίσω 10 δευτερόλεπτα"
+
+#. Louder
+msgid "TXT_LOUDER"
+msgstr "Δυνατότερα"
+
+#. Softer
+msgid "TXT_SOFTER"
+msgstr "Σιγανότερα"
+
+#. Title
+msgid "TXT_COL_TITLE"
+msgstr "Τίτλος"
+
+#. Artist
+msgid "TXT_COL_ARTIST"
+msgstr "Καλλιτέχνης"
+
+#. Album
+msgid "TXT_COL_ALBUM"
+msgstr "Άλμπουμ"
+
+#. Time
+msgid "TXT_COL_TIME"
+msgstr "Διάρκεια"
+
+#. Open
+msgid "TXT_OPEN"
+msgstr "Άνοιγμα"
+
+#. Play
+msgid "TXT_PLAY"
+msgstr "Αναπαραγωγή"
+
+#. Pause
+msgid "TXT_PAUSE"
+msgstr "Παύση"
+
+#. |<
+msgid "TXT_PREV_BTN"
+msgstr "|<"
+
+#. >|
+msgid "TXT_NEXT_BTN"
+msgstr ">|"
+
+#. %s - Music
+msgid "TXT_TITLE"
+msgstr "%s - Μουσική"
+
+#. %s, by %s
+msgid "TXT_NOW_BY"
+msgstr "%s, από %s"
+
+#. Your songs are those in Music, in your home folder. Double-click one to play it.
+msgid "TXT_NOTHING"
+msgstr "Τα τραγούδια σας είναι όσα βρίσκονται στον φάκελο Music του προσωπικού σας φακέλου. Κάντε διπλό κλικ σε ένα για να παίξει."

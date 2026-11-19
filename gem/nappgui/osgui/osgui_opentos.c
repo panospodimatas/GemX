@@ -410,6 +410,18 @@ vkey_t _osgui_vkey(const int16_t key)
     /* OpenTOS: a PC keyboard's End is the ST's Undo (bios/rpi64_usbad.c) */
     if (scan == 0x61)
         return ekKEY_END;
+    /* the ST's own codes for keys with Control (gem/server/keyb.c, as TOS has them): the key itself, Control in the
+     * modifiers -- Ctrl+Left 73h, Ctrl+Right 74h, Ctrl+End 75h, Ctrl+PgDn 76h, Ctrl+Home 77h, Ctrl+PgUp 84h */
+    switch (scan)
+    {
+    case 0x73: return ekKEY_LEFT;
+    case 0x74: return ekKEY_RIGHT;
+    case 0x75: return ekKEY_END;
+    case 0x76: return ekKEY_PAGEDOWN;
+    case 0x77: return ekKEY_HOME;
+    case 0x84: return ekKEY_PAGEUP;
+    default: break;
+    }
     if (scan < 0x60 && i_SCAN[scan] != ekKEY_UNDEF)
         return i_SCAN[scan];
     if (c >= 'a' && c <= 'z')
