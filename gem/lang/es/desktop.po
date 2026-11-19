@@ -820,3 +820,31 @@ msgstr "Activado"
 
 msgid "Off"
 msgstr "Desactivado"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Zona horaria"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "De la máquina, para todos: se pide la contraseña de un administrador."
+
+msgid "to change the machine's time zone"
+msgstr "para cambiar la zona horaria de la máquina"
+
+msgid "More…"
+msgstr "Más…"
+
+msgid "Compress"
+msgstr "Comprimir"
+
+msgid "Archive"
+msgstr "Archivo"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Seleccione primero archivos|o carpetas en una ventana.][ OK ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][No hay archivador (bsdtar)|en esta máquina.][ OK ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][No se creó el archivo.][ OK ]"

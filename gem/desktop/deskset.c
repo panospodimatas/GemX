@@ -221,6 +221,9 @@ static short st_cat[SC_N], st_page[SC_N], st_head, st_locale, st_sample[3], st_c
 static short st_dyes[3], st_dno[3];             /* Desktop (C9b5d): the Desktop's confirmations, Yes and No */
 static short st_dck[5], st_byes, st_bno;        /* N7j: the double-click speed 0-4, the cursor's blink */
 static short st_web[2] = { -1, -1 };            /* N12b3 (D20): the web browser, NetsurfWPE or NetSurf */
+static short st_tz;                             /* the machine's time zone (admind's TIMEZONE, X11d0) */
+static TEDINFO st_tz_ted;
+static char st_tz_s[128];
 /* Keyboard (D104, C9b5c): the person's layouts, the one chosen in force; Add... (a popup of the others),
  * Remove, arrows to order them */
 static short st_mine[KBD_ROWS], st_kadd, st_krm, st_kup, st_kdn;
@@ -548,6 +551,8 @@ static int set_popup(short o, const char *const *names, int n, int cur)
         T->set_pop_n = n;
         T->set_pop_shown++;
         printf("DESKTOP: popup at %d,%d %dx%d, %d rows of %d\n", ox, py, w, ph, n, ih);   /* desk64.py's */
+        for (int k = 0; k < n; k++)
+            printf("DESKTOP: popup row %d: %s\n", k, names[k]);
         fflush(stdout);
     }
     short r = form_popup(pop, ox, py);
@@ -749,6 +754,172 @@ static void sound_texts(void)
     snprintf(st_snd_s[1], sizeof(st_snd_s[1]), "%s: %s", _("Output"), dev);
     snprintf(st_snd_s[2], sizeof(st_snd_s[2]), "%u Hz, %u %s", rate, ch, _("channels"));
 }
+/* The machine's time zone: /etc/localtime is a link to admind's /var/db/gem/localtime, a link to a zone in
+ * /System/share/zoneinfo (none: UTC).  The zones offered are the tz database's own (zone.tab: one a region
+ * of a country, its links to older names left out), by region, then city */
+#define ZONEINFO        "/System/share/zoneinfo/"
+#define TZ_LINK         "/var/db/gem/localtime"
+#define TZ_MAX          480
+
+/* the zone now, "Europe/Athens"; "UTC" when none is set */
+static void tz_current(char *out, size_t n)
+{
+    char l[PBUF];
+    ssize_t r = readlink(TZ_LINK, l, sizeof(l) - 1);
+    if (r > 0) {
+        l[r] = 0;
+        if (!strncmp(l, ZONEINFO, strlen(ZONEINFO))) {
+            snprintf(out, n, "%s", l + strlen(ZONEINFO));
+            return;
+        }
+    }
+    snprintf(out, n, "UTC");
+}
+
+/* a zone's name as a person reads it: "America/Argentina/Buenos_Aires" -> "Buenos Aires (Argentina)" when
+ * region is given (its region's popup), else "America/Argentina/Buenos Aires" */
+static void tz_shown(char *out, size_t n, const char *zone, int region)
+{
+    const char *s = zone;
+    char mid[48] = "";
+    if (region && strchr(zone, '/')) {
+        s = strchr(zone, '/') + 1;
+        const char *sub = strchr(s, '/');
+        if (sub) {
+            snprintf(mid, sizeof(mid), "%.*s", (int)(sub - s), s);
+            s = sub + 1;
+        }
+    }
+    size_t k = 0;
+    for (; *s && k + 1 < n; s++)
+        out[k++] = *s == '_' ? ' ' : *s;
+    out[k] = 0;
+    for (char *p = mid; *p; p++)
+        if (*p == '_')
+            *p = ' ';
+    if (mid[0] && k + strlen(mid) + 4 < n)
+        snprintf(out + k, n - k, " (%s)", mid);
+}
+
+/* the box's words: the zone, its time now and its abbreviation ("Europe/Athens   16:42 EET, UTC+02:00") */
+static void tz_texts(void)
+{
+    char zone[96], shown[96], path[160], when[64] = "";
+    tz_current(zone, sizeof(zone));
+    tz_shown(shown, sizeof(shown), zone, 0);
+    snprintf(path, sizeof(path), ZONEINFO "%s", zone);
+    time_t now = time(NULL);
+    struct tm tm;
+    setenv("TZ", access(path, R_OK) ? "UTC0" : path, 1);    /* that zone's rules, read from its file */
+    tzset();
+    if (localtime_r(&now, &tm)) {
+        long off = tm.tm_gmtoff;
+        char sign = off < 0 ? '-' : '+';
+        off = off < 0 ? -off : off;
+        size_t l = strftime(when, sizeof(when), "%H:%M %Z", &tm);
+        snprintf(when + l, sizeof(when) - l, ", UTC%c%02ld:%02ld", sign, off / 3600, off / 60 % 60);
+    }
+    unsetenv("TZ");                                 /* the Desktop's own time /etc/localtime's again, read anew */
+    tzset();
+    snprintf(st_tz_s, sizeof(st_tz_s), "%s   %s", shown, when);
+}
+
+/* the zones of zone.tab, sorted; regions the parts before their first '/' */
+static int tz_cmp(const void *a, const void *b)
+{
+    return strcmp(*(char *const *)a, *(char *const *)b);
+}
+
+static int tz_zones(char *zones[], int max)
+{
+    FILE *f = fopen(ZONEINFO "zone.tab", "r");
+    char line[256];
+    int n = 0;
+    while (f && n < max && fgets(line, sizeof(line), f)) {
+        if (line[0] == '#')
+            continue;
+        char *cc = strtok(line, "\t\n"), *coord = strtok(NULL, "\t\n"), *z = strtok(NULL, "\t\n");
+        if (cc && coord && z && strchr(z, '/'))
+            zones[n++] = strdup(z);
+    }
+    if (f)
+        fclose(f);
+    qsort(zones, (size_t)n, sizeof(zones[0]), tz_cmp);
+    return n;
+}
+
+/* Region, then its zones (pages of 31 and "More..." when there are more): the zone chosen sent to admind, an
+ * admin's password asked; 1 changed */
+static int tz_choose(void)
+{
+    static char *zones[TZ_MAX];
+    static int nz;
+    if (!nz)
+        nz = tz_zones(zones, TZ_MAX);
+    const char *regions[24];
+    int nr = 0;
+    for (int k = 0; k < nz && nr < 23; k++) {
+        size_t l = (size_t)(strchr(zones[k], '/') - zones[k]);
+        if (!nr || strncmp(regions[nr - 1], zones[k], l) || regions[nr - 1][l])
+            regions[nr++] = strndup(zones[k], l);
+    }
+    regions[nr++] = "UTC";
+    char zone[96];
+    tz_current(zone, sizeof(zone));
+    int cur = nr - 1;
+    for (int k = 0; k < nr - 1; k++)
+        if (!strncmp(zone, regions[k], strlen(regions[k])) && zone[strlen(regions[k])] == '/')
+            cur = k;
+    int r = set_popup(st_tz, regions, nr, cur);
+    const char *chosen = NULL;
+    if (r == nr - 1)
+        chosen = "UTC";
+    else if (r >= 0) {
+        int first = 0, last = 0;                    /* the region's zones: [first, last) */
+        while (first < nz && !(strncmp(zones[first], regions[r], strlen(regions[r])) == 0 &&
+                               zones[first][strlen(regions[r])] == '/'))
+            first++;
+        for (last = first; last < nz && strncmp(zones[last], regions[r], strlen(regions[r])) == 0 &&
+                           zones[last][strlen(regions[r])] == '/'; last++)
+            ;
+        static char shown[32][48];
+        const char *names[32];
+        int at = first;
+        while (!chosen) {
+            int n = 0, more = last - at > 32;
+            int page = more ? 31 : last - at;
+            int pick = -1;
+            for (int k = 0; k < page; k++) {
+                tz_shown(shown[k], sizeof(shown[k]), zones[at + k], 1);
+                names[n] = shown[k];
+                if (!strcmp(zones[at + k], zone))
+                    pick = n;
+                n++;
+            }
+            if (more)
+                names[n++] = _("More\xE2\x80\xA6");
+            int c = set_popup(st_tz, names, n, pick);
+            if (c < 0)
+                break;
+            if (more && c == n - 1) {
+                at += page;                         /* the next page */
+                continue;
+            }
+            chosen = zones[at + c];
+        }
+    }
+    for (int k = 0; k < nr - 1; k++)
+        free((void *)regions[k]);
+    if (!chosen)
+        return 0;
+    char data[100];
+    snprintf(data, sizeof(data), "%s\n", chosen);
+    int rc = admin_do(_("to change the machine's time zone"), "WRITE TIMEZONE", data, strlen(data), NULL, 0);
+    printf("DESKTOP: settings: time zone %s (%d)\n", chosen, rc);
+    fflush(stdout);
+    return rc == 0;
+}
+
       /* lib/aes: the system font's, Noto Sans 10pt */
 #include "printers.inc"
 #include "queue.inc"
@@ -806,6 +977,8 @@ static short settings_handler(DIALOG *d, EVNT *e, short obj, short clicks, void 
     for (int k = 0; k < SC_N; k++)
         if (obj == st_cat[k]) {
             sys_texts();                        /* the network, the sound: as they are now */
+            tz_texts();                         /* the time now */
+            st_tz_ted.te_txtlen = (short)(strlen(st_tz_s) + 1);
             set_show(k);
             set_note();
             set_redraw(ROOT);
@@ -906,6 +1079,17 @@ static short settings_handler(DIALOG *d, EVNT *e, short obj, short clicks, void 
             if (T)
                 T->set_done++;
         }
+        return 1;
+    }
+    if (obj == st_tz) {
+        tz_choose();
+        tz_texts();
+        st_tz_ted.te_txtlen = (short)(strlen(st_tz_s) + 1);
+        printf("DESKTOP: settings: the time zone box: %s\n", st_tz_s);
+        fflush(stdout);
+        set_redraw(st_page[SC_LOCALE]);
+        if (T)
+            T->set_done++;
         return 1;
     }
     if (obj == st_appear) {
@@ -1218,6 +1402,16 @@ void settings(void)
         st_cps[k] = st_add(lp, G_STRING, 0, 0, (OBSPEC){ .free_string = st_cps_s[k] }, 16, (short)(160 + k * 18),
                            (short)(pw - 16), 18);
     st_add(lp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_note }, 0, 222, pw, 18);
+    /* the machine's time zone: an admin's (admind's TIMEZONE), every program's from its start */
+    static char s_tz[96], s_tznote[192];
+    snprintf(s_tz, sizeof(s_tz), "%s", _("Time zone"));
+    snprintf(s_tznote, sizeof(s_tznote), "%s", _("The machine's, for everyone: an admin's password is asked."));
+    tz_texts();
+    st_add(lp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_tz }, 0, 254, pw, 18);
+    ted(&st_tz_ted, st_tz_s, 0x1180, 0);
+    st_tz = st_add(lp, G_BOXTEXT, OF_TOUCHEXIT, OS_SHADOWED, (OBSPEC){ .tedinfo = &st_tz_ted }, 16, 276,
+                   (short)(pw - 32), 22);
+    st_add(lp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_tznote }, 16, 304, (short)(pw - 16), 18);
     /* Keyboard (D104, C9b5c): the person's layouts, the one chosen in force; Add..., Remove, arrows */
     static char s_have[96], s_add[64], s_rm[64], s_force[192], s_dual[192], s_try[96];
     snprintf(s_have, sizeof(s_have), "%s", _("Keyboards"));
@@ -1374,6 +1568,9 @@ void settings(void)
         objc_offset(st, st_prn_queue, &qx, &qy);
         printf("DESKTOP: settings: Print queue at %d,%d %dx%d\n", qx, qy, st[st_prn_queue].ob_width,
                st[st_prn_queue].ob_height);
+        objc_offset(st, st_tz, &qx, &qy);           /* the Locale page's time zone */
+        printf("DESKTOP: settings: the time zone at %d,%d %dx%d: %s (%d objects)\n", qx, qy, st[st_tz].ob_width,
+               st[st_tz].ob_height, st_tz_s, nst);
         fflush(stdout);
     }
     printf("DESKTOP: settings: %s, %s, the ST's set %s, keyboard %s\n", cat_words[set_cur], choice.locale,

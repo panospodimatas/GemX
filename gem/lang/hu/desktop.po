@@ -820,3 +820,31 @@ msgstr "Be"
 
 msgid "Off"
 msgstr "Ki"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Időzóna"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "A gépé, mindenkinek: egy rendszergazda jelszava szükséges."
+
+msgid "to change the machine's time zone"
+msgstr "a gép időzónájának módosításához"
+
+msgid "More…"
+msgstr "Több…"
+
+msgid "Compress"
+msgstr "Tömörítés"
+
+msgid "Archive"
+msgstr "Archívum"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Először jelöljön ki fájlokat|vagy mappákat egy ablakban.][ OK ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][Nincs archiváló (bsdtar)|ezen a gépen.][ OK ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][Az archívum nem készült el.][ OK ]"

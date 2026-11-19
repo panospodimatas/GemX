@@ -820,3 +820,31 @@ msgstr "På"
 
 msgid "Off"
 msgstr "Av"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Tidszon"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "Maskinens, för alla: en administratörs lösenord krävs."
+
+msgid "to change the machine's time zone"
+msgstr "för att ändra maskinens tidszon"
+
+msgid "More…"
+msgstr "Fler…"
+
+msgid "Compress"
+msgstr "Komprimera"
+
+msgid "Archive"
+msgstr "Arkiv"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Välj först filer eller|mappar i ett fönster.][ OK ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][Inget arkivprogram (bsdtar)|på den här maskinen.][ OK ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][Arkivet skapades inte.][ OK ]"

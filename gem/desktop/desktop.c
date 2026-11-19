@@ -372,6 +372,7 @@ static const struct mitem_def m_file[] = {
     { I_SHOWC, N_("Show contents"), NULL, "showcontents", 0 },     /* a bundle's folder (C12) */
     { I_INFO, N_("Info/Rename\xE2\x80\xA6"), "Alt+I", "info", 0 },
     { I_SEARCH, N_("Search\xE2\x80\xA6"), NULL, "search", 0 },
+    { I_COMPRESS, N_("Compress"), NULL, "compress", 0 },          /* the selected into a .zip beside them */
     { I_LINE1, NULL, NULL, NULL, 0 },
     { I_NEWF, N_("New folder\xE2\x80\xA6"), NULL, "newfolder", 0 },
     { I_CLOSE, N_("Close folder"), NULL, "closefolder", 0 },

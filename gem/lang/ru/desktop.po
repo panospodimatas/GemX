@@ -820,3 +820,31 @@ msgstr "Вкл."
 
 msgid "Off"
 msgstr "Выкл."
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Часовой пояс"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "Для всего компьютера и всех: нужен пароль администратора."
+
+msgid "to change the machine's time zone"
+msgstr "чтобы изменить часовой пояс компьютера"
+
+msgid "More…"
+msgstr "Ещё…"
+
+msgid "Compress"
+msgstr "Сжать"
+
+msgid "Archive"
+msgstr "Архив"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Сначала выберите файлы|или папки в окне.][ OK ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][На этом компьютере нет|архиватора (bsdtar).][ OK ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][Архив не создан.][ OK ]"

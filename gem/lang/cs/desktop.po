@@ -820,3 +820,31 @@ msgstr "Zapnuto"
 
 msgid "Off"
 msgstr "Vypnuto"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Časové pásmo"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "Pro celý počítač a všechny: je třeba heslo správce."
+
+msgid "to change the machine's time zone"
+msgstr "ke změně časového pásma počítače"
+
+msgid "More…"
+msgstr "Další…"
+
+msgid "Compress"
+msgstr "Komprimovat"
+
+msgid "Archive"
+msgstr "Archiv"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Nejprve vyberte soubory|nebo složky v okně.][ OK ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][Na tomto počítači není|archivátor (bsdtar).][ OK ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][Archiv nebyl vytvořen.][ OK ]"

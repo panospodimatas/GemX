@@ -4,6 +4,7 @@
 #include "desktop_i.h"
 #include <sys/socket.h>
 #include <sys/un.h>
+#include <sys/wait.h>
 
 /* a dialog of the Desktop's: shown system-modal, as the alerts are; the object it ended with */
 static short dialog_do(short edit)
@@ -628,6 +629,76 @@ static void delete_items(void)
         refresh_all();
 }
 
+/* File > Compress: the top window's selected items into a .zip in that folder -- NAME.zip for one, Archive.zip for
+ * several, " 2", " 3" ... before .zip when it is there -- by bsdtar (libarchive's, X11f4; Archives opens it) */
+#define BSDTAR          "/System/bin/bsdtar"
+
+static void compress_items(void)
+{
+    struct fwin *w = top_fw();
+    int want = 0, first = -1;
+    for (int k = 0; w && k < w->n; k++)
+        if (w->it[k].sel && w->it[k].kind != ICON_TRASH && w->it[k].kind != ICON_TRASHFUL && !IS_VOL(&w->it[k])) {
+            want++;
+            if (first < 0)
+                first = k;
+        }
+    if (!want) {
+        form_alert(1, _("[1][Select files or folders|in a window first.][ OK ]"));
+        return;
+    }
+    if (access(BSDTAR, X_OK)) {
+        form_alert(1, _("[1][No archiver (bsdtar)|on this machine.][ OK ]"));
+        return;
+    }
+    char dir[PBUF], stem[NAME_MAX + 1], zip[PBUF + NAME_MAX + 16];
+    bare(dir, sizeof(dir), w->path);
+    snprintf(stem, sizeof(stem), "%s", want == 1 ? w->it[first].name : _("Archive"));
+    snprintf(zip, sizeof(zip), "%s/%s.zip", dir, stem);
+    for (int n = 2; !access(zip, F_OK) && n < 1000; n++)
+        snprintf(zip, sizeof(zip), "%s/%s %d.zip", dir, stem, n);
+    const char **argv = calloc((size_t)want + 10, sizeof(*argv));
+    if (!argv)
+        return;
+    int a = 0;
+    argv[a++] = "bsdtar";
+    argv[a++] = "-a";                               /* the format the name says: zip */
+    argv[a++] = "-c";
+    argv[a++] = "-f";
+    argv[a++] = zip;
+    argv[a++] = "-C";
+    argv[a++] = dir;
+    argv[a++] = "--";
+    for (int k = 0; k < w->n; k++)
+        if (w->it[k].sel && w->it[k].kind != ICON_TRASH && w->it[k].kind != ICON_TRASHFUL && !IS_VOL(&w->it[k]))
+            argv[a++] = w->it[k].name;
+    argv[a] = NULL;
+    graf_mouse(BUSYBEE, NULL);
+    int st = -1;
+    pid_t pid = fork();
+    if (pid == 0) {
+        int fd = open("/dev/null", O_RDWR);
+        if (fd >= 0)
+            dup2(fd, 0);
+        execv(BSDTAR, (char *const *)argv);
+        _exit(127);
+    }
+    if (pid > 0)
+        while (waitpid(pid, &st, 0) < 0 && errno == EINTR)
+            ;
+    graf_mouse(ARROW, NULL);
+    free(argv);
+    int ok = pid > 0 && WIFEXITED(st) && WEXITSTATUS(st) == 0;
+    printf("DESKTOP: compressed %d into %s: %s\n", want, zip, ok ? "ok" : "failed");
+    fflush(stdout);
+    if (!ok) {
+        unlink(zip);
+        form_alert(1, _("[1][The archive was not made.][ OK ]"));
+        return;
+    }
+    refresh_all();
+}
+
 /* File > Shut down: every program ended by GEM.PRG, then the Pi restarted (MultiTOS's complete shutdown) */
 /* N11c (D22): File > Log out -- every program ended, GEM.PRG too (shel_write's partial shutdown); sessiond shows
  * the login form again */
@@ -718,6 +789,9 @@ static void menu_chosen(short title, short item)
         break;
     case I_SEARCH:
         search_files();
+        break;
+    case I_COMPRESS:
+        compress_items();
         break;
     case I_NEWF:
         new_folder();

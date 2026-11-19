@@ -39,6 +39,9 @@ msgstr "Αρχειοθήκες"
 msgid "Movies"
 msgstr "Ταινίες"
 
+msgid "Music"
+msgstr "Μουσική"
+
 msgid "Trash"
 msgstr "Κάδος"
 
@@ -859,3 +862,31 @@ msgstr "Ενεργή"
 
 msgid "Off"
 msgstr "Ανενεργή"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Ζώνη ώρας"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "Του μηχανήματος, για όλους: ζητείται ο κωδικός ενός διαχειριστή."
+
+msgid "to change the machine's time zone"
+msgstr "για να αλλάξει η ζώνη ώρας του μηχανήματος"
+
+msgid "More…"
+msgstr "Περισσότερα…"
+
+msgid "Compress"
+msgstr "Συμπίεση"
+
+msgid "Archive"
+msgstr "Αρχείο"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Επιλέξτε πρώτα αρχεία|ή φακέλους σε ένα παράθυρο.][ OK ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][Δεν υπάρχει πρόγραμμα|αρχειοθέτησης (bsdtar).][ OK ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][Το αρχείο δεν δημιουργήθηκε.][ OK ]"

@@ -820,3 +820,31 @@ msgstr "Päällä"
 
 msgid "Off"
 msgstr "Pois"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Aikavyöhyke"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "Koneen, kaikille: ylläpitäjän salasana kysytään."
+
+msgid "to change the machine's time zone"
+msgstr "koneen aikavyöhykkeen vaihtamiseen"
+
+msgid "More…"
+msgstr "Lisää…"
+
+msgid "Compress"
+msgstr "Pakkaa"
+
+msgid "Archive"
+msgstr "Arkisto"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Valitse ensin tiedostoja|tai kansioita ikkunasta.][ OK ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][Koneessa ei ole|arkistointiohjelmaa (bsdtar).][ OK ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][Arkistoa ei tehty.][ OK ]"

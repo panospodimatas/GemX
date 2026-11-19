@@ -820,3 +820,31 @@ msgstr "تشغيل"
 
 msgid "Off"
 msgstr "إيقاف"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "المنطقة الزمنية"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "للجهاز ولكل المستخدمين: تُطلب كلمة مرور المسؤول."
+
+msgid "to change the machine's time zone"
+msgstr "لتغيير المنطقة الزمنية للجهاز"
+
+msgid "More…"
+msgstr "المزيد…"
+
+msgid "Compress"
+msgstr "ضغط"
+
+msgid "Archive"
+msgstr "أرشيف"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][اختر ملفات أو مجلدات|في نافذة أولًا.][ OK ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][لا يوجد أرشيف (bsdtar)|على هذا الجهاز.][ OK ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][لم يُنشأ الأرشيف.][ OK ]"

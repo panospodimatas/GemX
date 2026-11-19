@@ -820,3 +820,31 @@ msgstr "Pornit"
 
 msgid "Off"
 msgstr "Oprit"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Fus orar"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "Al mașinii, pentru toți: se cere parola unui administrator."
+
+msgid "to change the machine's time zone"
+msgstr "pentru a schimba fusul orar al mașinii"
+
+msgid "More…"
+msgstr "Mai multe…"
+
+msgid "Compress"
+msgstr "Comprimă"
+
+msgid "Archive"
+msgstr "Arhivă"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Selectați întâi fișiere|sau dosare într-o fereastră.][ OK ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][Niciun arhivator (bsdtar)|pe această mașină.][ OK ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][Arhiva nu a fost creată.][ OK ]"

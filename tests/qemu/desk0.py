@@ -1,0 +1,272 @@
+# desk0.py - gate desk0: the Desktop's owed pieces -- File > Compress, and Settings' time zone
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+#   py -I tests\qemu\desk0.py [DISK]
+#
+# A copy of the base0 disk boots with a display, QEMU's virtio keyboard, mouse and tablet.  As the gate person,
+# over SSH and with the mouse and keys, GEM.PRG /X the Desktop (/T, GEMTRACE):
+#   - "Zip test" in Home with report.txt and notes.txt; its window: File > Select all items, File > Compress --
+#     "Archive.zip" in it, the window showing it, bsdtar listing both; report.txt alone, Compress again --
+#     "report.txt.zip";
+#   - Options > Set preferences, Settings' Locale page: the time zone UTC (none set); its box, Asia, then Tokyo
+#     (on a later page of Asia's zones, "More..." clicked), an admin's password typed: admind's TIMEZONE --
+#     /etc/localtime Asia/Tokyo, date's zone JST, the box showing Tokyo with JST and UTC+09:00; then UTC again
+#     (the password not asked twice): no zone, date's UTC.
+# Screenshots are kept in out\desk0.
+import os, re, shutil, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(REPO, 'tools'))
+import base0  # noqa: E402
+import app0  # noqa: E402
+
+OUT = os.path.join(os.path.dirname(base0.OUT), 'desk0')
+GEM = '/System/GEM/libexec/GEM.PRG'
+DESKTOP = '/System/GEM/libexec/Desktop.gbx/Desktop.prg'
+PW = app0.PW
+HOME = '/home/gate'
+DIR = HOME + '/Zip test'
+LOG = '/tmp/desk0.out'
+KEYS = {' ': 'spc', '-': 'minus'}
+
+checks = []
+
+
+def check(name, ok, detail=''):
+    ok = bool(ok)
+    checks.append(ok)
+    print('desk0: %-100s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-700:]) if detail and not ok else ''))
+    sys.stdout.flush()
+
+
+def main(argv):
+    src = argv[0] if argv else os.path.join(base0.OUT, 'disk.img')
+    if not os.path.exists(src):
+        sys.exit('desk0: no %s (py -I tools\\mkdisk.py base0)' % src)
+    os.makedirs(OUT, exist_ok=True)
+    disk = os.path.join(base0.OUT, 'run.img')
+    shutil.copyfile(src, disk)
+    shutil.copy(base0.VARS, os.path.join(base0.OUT, 'efivars.fd'))
+    kh = os.path.join(base0.OUT, 'known_hosts')
+    if os.path.exists(kh):
+        os.remove(kh)
+    m = base0.Machine(disk, 130, gem=True)
+
+    def log_text():
+        return base0.ssh('cat %s' % LOG, timeout=30)[1]
+
+    def wait_for(pattern, secs=60, after=0):
+        text = ''
+        for _ in range(secs * base0.SLOW):
+            text = log_text()
+            if re.search(pattern, text[after:], re.M):
+                break
+            time.sleep(1)
+        open(os.path.join(OUT, 'desk0.log'), 'w', encoding='utf-8').write(text)
+        return text
+
+    def shot(name):
+        m.pointer(1000, 740)
+        time.sleep(0.5 * base0.SLOW)
+        p = os.path.join(OUT, name + '.ppm')
+        m.screendump(p)
+        base0.png_from_ppm(p, os.path.join(OUT, name + '.png'))
+
+    def click(x, y):
+        m.pointer(x, y)
+        time.sleep(0.3)
+        m.pointer(x, y, click='left')
+
+    def dclick(x, y):
+        m.pointer(x, y)
+        time.sleep(0.2)
+        for _ in range(2):
+            for down in (True, False):
+                m.qmp('input-send-event', events=[{'type': 'btn', 'data': {'down': down, 'button': 'left'}}])
+                time.sleep(0.03)
+
+    def type_text(text):
+        for ch in text:
+            keys = (['shift', ch.lower()] if ch.isupper() else [ch]) if ch.isalnum() else [KEYS[ch]]
+            m.qmp('send-key', keys=[{'type': 'qcode', 'data': k} for k in keys], **{'hold-time': 40})
+            time.sleep(0.12)
+
+    def rect(text, name):
+        r = re.findall(r'^DESKTOP: menu %s at (\d+),(\d+) (\d+)x(\d+)$' % name, text, re.M)
+        x, y, w, h = map(int, r[-1]) if r else (0, 0, 0, 0)
+        return x + w // 2, y + h // 2
+
+    def choose(text, title, item):
+        """GEM's menus open under the mouse: onto the title, down to the item, a click"""
+        t, i = rect(text, title), rect(text, item)
+        m.pointer(*t)
+        time.sleep(1.5 * base0.SLOW)
+        m.pointer(t[0], i[1])
+        time.sleep(0.3)
+        click(*i)
+
+    def items(text, path):
+        parts = re.split(r'^DESKTOP: window \d+ opened: %s/?\b.*$' % re.escape(path), text, flags=re.M)
+        if len(parts) < 2:
+            return {}
+        return {n: (int(x), int(y)) for n, x, y in re.findall(r'^DESKTOP: window \d+ item (.+) at (\d+),(\d+)$',
+                                                               parts[-1], re.M)}
+
+    def items_since(text, after):
+        """the window's items as the log says after `after` (a folder opened in its window, or the window
+        read again): the last place of each"""
+        return {n: (int(x), int(y)) for n, x, y in re.findall(r'^DESKTOP: window \d+ item (.+) at (\d+),(\d+)$',
+                                                               text[after:], re.M)}
+
+    def popup(text, after):
+        """the last popup after `after`: its rows' names and where each is"""
+        p = re.findall(r'^DESKTOP: popup at (\d+),(\d+) (\d+)x(\d+), (\d+) rows of (\d+)$', text[after:], re.M)
+        if not p:
+            return {}
+        x, y, w, h, n, ih = map(int, p[-1])
+        last = text[after:].rsplit('DESKTOP: popup at', 1)[1]
+        rows = re.findall(r'^DESKTOP: popup row (\d+): (.*)$', last, re.M)
+        return {name: (x + 30, y + int(k) * ih + ih // 2) for k, name in rows}
+
+    try:
+        check('INIT ready, SSH', m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready())
+        m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
+        r, out = base0.ssh("mkdir -p '%s' && echo 'The quarterly report.' > '%s/report.txt' && "
+                           "echo 'Some notes.' > '%s/notes.txt' && date +%%Z && ls -l /etc/localtime" % (DIR, DIR, DIR),
+                           timeout=30)
+        check('"Zip test" with report.txt and notes.txt; the time zone none (date: UTC)',
+              r == 0 and out.splitlines()[0].strip() == 'UTC', out)
+        base0.ssh('cd /tmp; (GEMTRACE=1 %s /X %s +/T > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, DESKTOP, LOG),
+                  timeout=30)
+        text = wait_for(r'^DESKTOP: icon Applications at', 90)
+        time.sleep(1 * base0.SLOW)
+        icons = dict((n, (int(x), int(y))) for n, x, y in re.findall(r'^DESKTOP: icon (.+) at (\d+),(\d+)$', text, re.M))
+        check('the Desktop: Home on the desk, its menus', 'Home' in icons and rect(text, 'compress') != (0, 0),
+              text[-500:])
+        if 'Home' not in icons:
+            sys.exit('desk0: FAILED: no Home icon')
+
+        # ---- File > Compress ----
+        at = len(text)
+        dclick(*icons['Home'])
+        text = wait_for(r'^DESKTOP: window \d+ opened: %s' % HOME, 20, at)
+        it = items(text, HOME)
+        if 'Zip test' in it:                  # (opened in the same window: its items listed again)
+            at = len(text)
+            dclick(*it['Zip test'])
+            text = wait_for(r'^DESKTOP: window \d+ item report\.txt at', 20, at)
+            time.sleep(0.5 * base0.SLOW)
+            text = log_text()
+            it = items_since(text, at)
+        check('"Zip test"\'s window: report.txt and notes.txt', 'report.txt' in it and 'notes.txt' in it,
+              ', '.join(it) + ' | ' + text[-300:])
+        at = len(text)
+        choose(text, 'file', 'selectall')
+        text = wait_for(r'^DESKTOP: \d+ items selected', 15, at)
+        choose(text, 'file', 'compress')
+        text = wait_for(r'^DESKTOP: compressed ', 60, at)
+        time.sleep(1 * base0.SLOW)
+        text = log_text()
+        r, out = base0.ssh("bsdtar -tf '%s/Archive.zip'" % DIR, timeout=30)
+        names = sorted(out.split())
+        shot('compress')
+        check('Select all, Compress: Archive.zip made (%s), the window showing it, bsdtar lists %s'
+              % ('ok' if re.search(r'^DESKTOP: compressed 2 into %s/Archive\.zip: ok$' % re.escape(DIR), text[at:], re.M)
+                 else 'not ok', ' and '.join(names)),
+              re.search(r'^DESKTOP: compressed 2 into %s/Archive\.zip: ok$' % re.escape(DIR), text[at:], re.M) and
+              re.search(r'^DESKTOP: window \d+ item Archive\.zip at', text[at:], re.M) and
+              names == ['notes.txt', 'report.txt'], text[at:][-600:] + out)
+        it = items_since(text, text.rfind('DESKTOP: compressed '))      # (where each is now)
+        if 'report.txt' in it:
+            at = len(text)
+            click(*it['report.txt'])            # it alone selected
+            time.sleep(0.5 * base0.SLOW)
+            choose(text, 'file', 'compress')
+            text = wait_for(r'^DESKTOP: compressed ', 60, at)
+        r, out = base0.ssh("bsdtar -tf '%s/report.txt.zip'" % DIR, timeout=30)
+        check('report.txt alone, Compress: report.txt.zip, with it alone',
+              re.search(r'^DESKTOP: compressed 1 into %s/report\.txt\.zip: ok$' % re.escape(DIR), text[at:], re.M)
+              and out.split() == ['report.txt'], text[at:][-400:] + out)
+
+        # ---- Settings: the time zone ----
+        at = len(text)
+        choose(text, 'options', 'preferences')
+        text = wait_for(r'^DESKTOP: settings: the time zone at ', 30, at)
+        cat = re.search(r'^DESKTOP: settings: the categories at (\d+),(\d+) (\d+)x(\d+)', text[at:], re.M)
+        tz = re.search(r'^DESKTOP: settings: the time zone at (\d+),(\d+) (\d+)x(\d+): (.*) \(\d+ objects\)$',
+                       text[at:], re.M)
+        check('Settings: the time zone box (%s)' % (tz.group(5) if tz else '?'),
+              cat and tz and tz.group(5).startswith('UTC ') and 'UTC+00:00' in tz.group(5), text[at:][-500:])
+        if not (cat and tz):
+            sys.exit('desk0: FAILED: no Settings')
+        cx, cy, cw, ch = map(int, cat.groups())
+        at = len(text)
+        click(cx + cw // 2, cy + 4 * 24 + 12)       # Locale, the fifth category
+        text = wait_for(r'^DESKTOP: settings: 4 shown', 15, at)
+        tx, ty, tw, th = map(int, tz.groups()[:4])
+        at = len(text)
+        click(tx + tw // 2, ty + th // 2)
+        text = wait_for(r'^DESKTOP: popup row \d+: UTC$', 20, at)
+        rows = popup(text, at)
+        shot('regions')
+        check('the box: the regions (%s)' % ', '.join(rows), 'Asia' in rows and 'Europe' in rows and 'UTC' in rows,
+              text[at:][-400:])
+        pages = 0
+        if 'Asia' in rows:
+            at = len(text)
+            click(*rows['Asia'])
+            for _ in range(6):
+                text = wait_for(r'^DESKTOP: popup at ', 20, at)
+                time.sleep(0.5 * base0.SLOW)
+                text = log_text()
+                rows = popup(text, at)
+                pages += 1
+                if 'Tokyo' in rows or 'More…' not in rows:
+                    break
+                at = len(text)
+                click(*rows['More…'])
+            if 'Tokyo' in rows:
+                shot('asia')
+                at = len(text)
+                click(*rows['Tokyo'])
+                text = wait_for(r'^DESKTOP: password asked', 30, at)
+                if re.search(r'^DESKTOP: password asked', text[at:], re.M):
+                    time.sleep(0.5 * base0.SLOW)
+                    type_text(PW)
+                    m.keys('ret')
+                text = wait_for(r'^DESKTOP: settings: the time zone box: ', 60, at)
+        box = re.findall(r'^DESKTOP: settings: the time zone box: (.*)$', text, re.M)
+        r, out = base0.ssh('readlink /var/db/gem/localtime; date +%Z', timeout=30)
+        shot('tokyo')
+        check('Asia, then Tokyo (page %d of its zones), the password: /etc/localtime %s, the box "%s"'
+              % (pages, ' / '.join(out.split()), box[-1] if box else '?'),
+              pages >= 2 and re.search(r'^DESKTOP: settings: time zone Asia/Tokyo \(0\)$', text[at:], re.M) and
+              out.split() == ['/System/share/zoneinfo/Asia/Tokyo', 'JST'] and box and
+              box[-1].startswith('Asia/Tokyo ') and 'JST, UTC+09:00' in box[-1], text[at:][-500:] + out)
+        at = len(text)
+        click(tx + tw // 2, ty + th // 2)
+        text = wait_for(r'^DESKTOP: popup row \d+: UTC$', 20, at)
+        rows = popup(text, at)
+        if 'UTC' in rows:
+            click(*rows['UTC'])
+            text = wait_for(r'^DESKTOP: settings: the time zone box: ', 30, at)
+        r, out = base0.ssh('readlink /var/db/gem/localtime; date +%Z', timeout=30)
+        check('UTC again, the password not asked twice: date UTC',
+              re.search(r'^DESKTOP: settings: time zone UTC \(0\)$', text[at:], re.M) and
+              not re.search(r'^DESKTOP: password asked', text[at:], re.M) and out.split()[-1:] == ['UTC'],
+              text[at:][-400:] + out)
+        base0.ssh('poweroff')
+        m.ended(60)
+    finally:
+        m.kill()
+    print('desk0: %d of %d checks passed' % (sum(checks), len(checks)))
+    if not all(checks):
+        sys.exit(1)
+    print('desk0: PASSED (screenshots in %s)' % OUT)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

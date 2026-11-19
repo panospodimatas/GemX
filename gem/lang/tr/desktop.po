@@ -820,3 +820,31 @@ msgstr "Açık"
 
 msgid "Off"
 msgstr "Kapalı"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Saat dilimi"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "Makinenin, herkes için: bir yöneticinin parolası istenir."
+
+msgid "to change the machine's time zone"
+msgstr "makinenin saat dilimini değiştirmek için"
+
+msgid "More…"
+msgstr "Daha fazla…"
+
+msgid "Compress"
+msgstr "Sıkıştır"
+
+msgid "Archive"
+msgstr "Arşiv"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Önce bir pencerede dosya|veya klasör seçin.][ OK ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][Bu makinede arşivleyici|(bsdtar) yok.][ OK ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][Arşiv oluşturulamadı.][ OK ]"
