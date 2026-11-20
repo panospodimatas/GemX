@@ -10,7 +10,8 @@
  * SIGTERM at "ready" when GEM is off.  With GEM on, GEM.PRG takes the display from it: bootscreen gives
  * up DRM's master as soon as the image is up -- the image stays on the screen, and the next program to
  * open the card (GEM.PRG, the person's) becomes master -- and it ends by itself once the CRTC shows
- * another framebuffer, or after BOOTSCREEN_SECS.
+ * another framebuffer, or after BOOTSCREEN_SECS.  At INIT's start it also says on the console what GemX's
+ * boot program did before the kernel (boot/gemxboot.c's variable GemXBoot: the picture's screen, the kernel).
  *
  *   bootscreen [IMAGE]          (IMAGE: tools/bootimage.py's form; default the one in the slot)
  *
@@ -28,6 +29,7 @@
 #include <string.h>
 #include <sys/ioctl.h>
 #include <sys/mman.h>
+#include <sys/mount.h>
 #include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
@@ -38,6 +40,30 @@
 #define IMAGE		"/System/share/boot/boot.img"
 #define BOOTSCREEN_SECS	180		/* at most: GEM.PRG normally takes the screen well before */
 #define WAIT_SECS	30		/* for a card at start, and for the GPU's after the firmware's went */
+#define EFIVARS		"/sys/firmware/efi/efivars"
+#define BOOT_NOTE	EFIVARS "/GemXBoot-8a3c51e2-4d6b-4f0e-9b27-31c6e45a70d8"	/* boot/gemxboot.c's */
+
+/* the boot program's word (boot/gemxboot.c: the picture drawn before the kernel, the kernel it started)
+ * on the console; efivarfs mounted as the updater mounts it when it is not yet */
+static void boot_note(void)
+{
+	char buf[320];
+	int fd = open(BOOT_NOTE, O_RDONLY | O_CLOEXEC);
+
+	if (fd < 0 && errno == ENOENT &&
+	    mount("efivarfs", EFIVARS, "efivarfs", MS_NOSUID | MS_NODEV | MS_NOEXEC, NULL) == 0)
+		fd = open(BOOT_NOTE, O_RDONLY | O_CLOEXEC);
+	if (fd < 0) {
+		fprintf(stderr, "bootscreen: no word from GemX's boot program (%s)\n", strerror(errno));
+		return;
+	}
+	ssize_t n = read(fd, buf, sizeof(buf) - 1);
+	close(fd);
+	if (n > 4) {				/* (efivarfs: the attributes' 4 bytes, then the data) */
+		buf[n] = 0;
+		fprintf(stderr, "bootscreen: the boot program: %s\n", buf + 4);
+	}
+}
 
 static volatile sig_atomic_t stop;
 
@@ -224,7 +250,10 @@ static int show(const uint32_t *img, unsigned iw, unsigned ih, struct shown *sh)
 	sh->fb = fb.fb_id;
 	return 0;
 fail:
-	fprintf(stderr, "bootscreen: %s %ux%u refused: %s\n", sh->dev, w, h, strerror(errno));
+	if (errno == ENODEV)	/* unplugged while drawing: simpledrm gave way to the GPU's driver (the next card) */
+		fprintf(stderr, "bootscreen: %s gave way to the GPU's driver\n", sh->dev);
+	else
+		fprintf(stderr, "bootscreen: %s %ux%u refused: %s\n", sh->dev, w, h, strerror(errno));
 	close(fd);
 	return -1;
 }
@@ -244,6 +273,8 @@ int main(int argc, char **argv)
 	}
 	signal(SIGTERM, on_term);
 	signal(SIGINT, on_term);
+	if (argc < 2 && getuid() == 0)		/* INIT's start (a person's run: the picture alone) */
+		boot_note();
 	for (int n = 0; !stop && n < BOOTSCREEN_SECS * 10; n++) {
 		if (sh.fd < 0) {
 			/* no card yet, or the firmware's went (the GPU's driver taking over): the next one */

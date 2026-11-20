@@ -73,9 +73,18 @@ struct system_table {
 	struct text_out *con_out;
 	handle_t standard_error_handle;
 	void *std_err;
-	void *runtime_services;
+	struct runtime_services *runtime_services;
 	struct boot_services *boot_services;
 };
+
+struct runtime_services {
+	struct table_header hdr;
+	void *get_time, *set_time, *get_wakeup_time, *set_wakeup_time;
+	void *set_virtual_address_map, *convert_pointer;
+	void *get_variable, *get_next_variable_name;
+	status_t (EFIAPI *set_variable)(const char16 *name, const guid_t *g, u32 attrs, uintn size, void *data);
+};
+#define VAR_BOOT_RUNTIME	6		/* boot service and runtime access, not kept: gone at power-off */
 
 struct loaded_image {
 	u32 revision;
@@ -115,6 +124,8 @@ static const guid_t LOADED_IMAGE = { 0x5b1b31a1, 0x9562, 0x11d2, { 0x8e, 0x3f, 0
 static const guid_t SIMPLE_FS = { 0x964e5b22, 0x6459, 0x11d2, { 0x8e, 0x39, 0x00, 0xa0, 0xc9, 0x69, 0x72, 0x3b } };
 static const guid_t DEVICE_PATH = { 0x09576e91, 0x6d3f, 0x11d2, { 0x8e, 0x39, 0x00, 0xa0, 0xc9, 0x69, 0x72, 0x3b } };
 static const guid_t GOP = { 0x9042a9de, 0x23dc, 0x4a38, { 0x96, 0xfb, 0x7a, 0xde, 0xd0, 0x80, 0x51, 0x6a } };
+/* GemX's own variables: GemXBoot-8a3c51e2-4d6b-4f0e-9b27-31c6e45a70d8 (init/bootscreen.c reads it) */
+static const guid_t GEMX_VARS = { 0x8a3c51e2, 0x4d6b, 0x4f0e, { 0x9b, 0x27, 0x31, 0xc6, 0xe4, 0x5a, 0x70, 0xd8 } };
 
 #define LOADER_DATA	2
 #define FILE_READ	1ULL
@@ -384,6 +395,8 @@ static void *read_file(struct file *root, const char16 *path, uintn *size)
 	return buf;
 }
 
+static u32 shown_w, shown_h;		/* the screen the picture was drawn on; 0 when it was not */
+
 /* the picture fitted into the screen, as bootscreen fits it */
 static void picture(struct file *root)
 {
@@ -423,10 +436,43 @@ static void picture(struct file *root)
 		for (u32 x = 0; x < w; x++)
 			row[x] = x < ox || x >= ox + dw ? 0 : src[(u64)(x - ox) * iw / dw];
 	}
-	g->blt(g, scr, BLT_BUFFER_TO_VIDEO, 0, 0, 0, 0, w, h, 0);	/* (BLT pixels: B, G, R, 0 -- boot.img's) */
+	if (g->blt(g, scr, BLT_BUFFER_TO_VIDEO, 0, 0, 0, 0, w, h, 0) == 0) {	/* (BLT pixels: B, G, R, 0) */
+		shown_w = w;
+		shown_h = h;
+	}
 	bs->free_pool(scr);
 	bs->free_pool(px);
 	bs->free_pool(img);
+}
+
+/* what it did, for the running system (bootscreen's console line; the gates read it): the volatile
+ * variable GemXBoot, "picture WxH, kernel PATH" or "no picture, kernel PATH", in ASCII */
+static void note(const char16 *kernel)
+{
+	char s[300];
+	int n = 0;
+	const char *a = shown_w ? "picture " : "no picture, kernel ";
+
+	while (*a)
+		s[n++] = *a++;
+	if (shown_w) {
+		u32 v[2] = { shown_w, shown_h };
+		for (int k = 0; k < 2; k++) {
+			char d[10];
+			int m = 0;
+			do
+				d[m++] = (char)('0' + v[k] % 10);
+			while ((v[k] /= 10) && m < 10);
+			while (m)
+				s[n++] = d[--m];
+			s[n++] = k ? ',' : 'x';
+		}
+		for (a = " kernel "; *a; )
+			s[n++] = *a++;
+	}
+	while (*kernel && n < (int)sizeof(s) - 1)
+		s[n++] = (char)*kernel++;
+	st->runtime_services->set_variable(u"GemXBoot", &GEMX_VARS, VAR_BOOT_RUNTIME, (uintn)n, s);
 }
 
 /* ---- the kernel ---- */
@@ -546,5 +592,6 @@ status_t efi_main(handle_t image, struct system_table *systab)
 		return r;
 	}
 	bs->free_pool(k);
+	note(path);
 	return bs->start_image(kernel, 0, 0);
 }

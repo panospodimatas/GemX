@@ -33,10 +33,10 @@ def check(name, ok, detail=''):
 
 
 class Machine:
-    """a QEMU machine from a disk; gem: a display (virtio-gpu), a virtio keyboard and tablet and QEMU's monitor
+    """a QEMU machine from a disk; gem: a display (GPU, virtio-gpu), a virtio keyboard and tablet and QEMU's monitor
     (QMP) for the GEM gates' screendumps, keys and pointer (the NetBSD edition's tests/qemu/machine.py)"""
 
-    def __init__(self, disk, n, gem=False, wav=None, fwd=(), vga='std', extra=()):
+    def __init__(self, disk, n, gem=False, wav=None, fwd=(), vga='std', extra=(), gpu='virtio-gpu-pci'):
         self.log = os.path.join(OUT, 'serial%d.log' % n)
         if os.path.exists(self.log):
             os.remove(self.log)
@@ -58,7 +58,7 @@ class Machine:
             with socket.socket() as s:
                 s.bind(('127.0.0.1', 0))
                 self.qmp_port = s.getsockname()[1]
-            args += (['-vga', 'none'] if ARCH == 'x86_64' else []) + ['-device', 'virtio-gpu-pci,xres=1024,yres=768', '-device', 'virtio-keyboard-pci',
+            args += (['-vga', 'none'] if ARCH == 'x86_64' else []) + ['-device', gpu + ',xres=1024,yres=768', '-device', 'virtio-keyboard-pci',
                      '-device', 'virtio-mouse-pci', '-device', 'virtio-tablet-pci', '-qmp', 'tcp:127.0.0.1:%d,server=on,wait=off' % self.qmp_port]
         else:
             args += ['-vga', vga] if ARCH == 'x86_64' else []     # upd0: 'none', a machine with no display (virt: none)

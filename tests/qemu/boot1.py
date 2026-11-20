@@ -9,7 +9,8 @@
 # (boot1\seqN-*.png: the frames where the picture changed).
 #   Both boots: the picture already up before INIT starts -- drawn by GemX's boot program on the ESP
 #   (boot/gemxboot.c, in front of the kernel: the removable path's at boot 1, Boot0A00's at boot 2) and
-#   kept through the kernel's start.
+#   kept through the kernel's start (x86_64: virtio-vga, the firmware's framebuffer kept; arm64's virt
+#   turns virtio-gpu off at ExitBootServices: the picture again with bootscreen on virtio-gpu's card).
 #   Boot 1, GEM off (base0's GEM.OFF):
 #     - bootscreen at INIT's start on the firmware's framebuffer (simpledrm), again on virtio-gpu's card
 #       when its module took the display over; ended by INIT before "ready";
@@ -27,6 +28,14 @@ sys.path.insert(0, os.path.join(REPO, 'tools'))
 import base0, bootimage  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'boot1')
+# the PC's display as real firmware leaves it: virtio-vga, which the firmware drives as a VGA card, its
+# framebuffer kept past ExitBootServices (simpledrm's until virtio-gpu's module takes over).  The firmware's
+# virtio-gpu-pci driver resets the device there instead ("Display output is not active" until the module).
+GPU = 'virtio-vga' if base0.ARCH == 'x86_64' else 'virtio-gpu-pci'
+# virt (arm64) has no VGA card: its firmware's virtio-gpu turns the display off at ExitBootServices, the
+# boot program's picture up for under a second and no framebuffer for the kernel; bootscreen's picture
+# comes with virtio-gpu's module.  (The Pi 4's firmware keeps its framebuffer, as a PC's does.)
+FIRMWARE_FB = base0.ARCH == 'x86_64'
 BOOTSCREEN = '/System/libexec/bootscreen'
 
 checks = []
@@ -109,7 +118,7 @@ def main(argv):
     ssh = base0.ssh
 
     # ---- boot 1: GEM off ----
-    m = base0.Machine(disk, 21, gem=True)
+    m = base0.Machine(disk, 21, gem=True, gpu=GPU)
     try:
         frames = sequence(m, 'seq1', lambda t: re.search(r'INIT: ready', t), at, 150)
         t = m.text()
@@ -119,13 +128,26 @@ def main(argv):
               or len(shown) == 1, ', '.join('%s %sx%s' % s for s in shown) or 'none')
         st, rd = t.find('INIT: start'), t.find('INIT: ready')
         first = t.find('bootscreen: /dev/dri/')
-        check('bootscreen up before the modules were loaded', 0 <= st < first < t.find('INIT: module '), '')
+        gpu = t.find('INIT: module virtio_gpu')
+        if FIRMWARE_FB:
+            check("bootscreen up on the firmware's framebuffer before the GPU's module (started before the modules)",
+                  0 <= st < t.find('INIT: module ') and st < first < (gpu if gpu >= 0 else len(t)),
+                  'start %d, first card %d, virtio_gpu %d' % (st, first, gpu))
+        else:
+            check("bootscreen started before the modules, up on the GPU's card once its module was in (no "
+                  "firmware framebuffer on virt)", 0 <= st < t.find('INIT: module ') < first and 0 <= gpu < first,
+                  'start %d, first card %d, virtio_gpu %d' % (st, first, gpu))
         check('no bootscreen failure on the console', not re.search(r'^bootscreen: (no |.*refused)', t, re.M))
-        check('boot 1: the picture before INIT (the boot program on the removable path)',
-              any(k == 'picture' and not i for _, k, i in frames), ' '.join('%.1f:%s%s' % (a, k, '' if i else '*')
-                                                                             for a, k, i in frames[:30]))
+        note = re.search(r'^bootscreen: the boot program: picture (\d+)x(\d+), kernel (\S+)\s*$', t, re.M)
+        check('boot 1: the boot program drew the picture, then started the removable path\'s kernel (GemXBoot)',
+              note and note.group(3).upper() == r'\EFI\BOOT\KERNEL.EFI', note.group(0) if note else 'no word')
+        early1 = any(k == 'picture' and not i for _, k, i in frames)
+        seen = ' '.join('%.1f:%s%s' % (a, k, '' if i else '*') for a, k, i in frames[:30])
+        if FIRMWARE_FB:
+            check('boot 1: the picture before INIT (the boot program on the removable path)', early1, seen)
         kinds = [k for _, k, _i in frames]
-        pic = kinds.index('picture') if 'picture' in kinds else -1
+        # the first frame of the picture (virt: bootscreen's, the boot program's gone at ExitBootServices)
+        pic = next((n for n, (_a, k, i) in enumerate(frames) if k == 'picture' and (FIRMWARE_FB or i)), -1)
         check('GemX\'s picture on the screen during start-up', pic >= 0, ' '.join('%.1f:%s' % f[:2] for f in frames[:40]))
         after = kinds[pic:] if pic >= 0 else []
         gaps = [k for k in after if k != 'picture']
@@ -151,7 +173,7 @@ def main(argv):
         m.kill()
 
     # ---- boot 2: GEM on, the gate person logged in by LOGIN.INF ----
-    m = base0.Machine(disk, 22, gem=True)
+    m = base0.Machine(disk, 22, gem=True, gpu=GPU)
     try:
         frames = sequence(m, 'seq2', lambda t: False, at, 40)          # the first 40 s, then GEM.PRG's
         check('boot 2: INIT ready', m.wait_for(r'INIT: ready', 120), '')
@@ -176,10 +198,15 @@ def main(argv):
         w, h, px = m.screendump(os.path.join(OUT, 'desktop.ppm'))
         base0.png_from_ppm(os.path.join(OUT, 'desktop.ppm'), os.path.join(OUT, 'seq2-desktop.png'))
         kinds = [k for _, k, _i in frames]
-        check('boot 2: the picture before INIT (the boot program, Boot0A00\'s)',
-              any(k == 'picture' and not i for _, k, i in frames))
+        note = re.search(r'^bootscreen: the boot program: picture (\d+)x(\d+), kernel (\S+)\s*$', m.text(), re.M)
+        check('boot 2: the boot program drew the picture, then started its slot\'s kernel (Boot0A00, GemXBoot)',
+              note and re.fullmatch(r'\\EFI\\GEMX\\KERNEL[AB]\.EFI', note.group(3).upper()),
+              note.group(0) if note else 'no word')
+        if FIRMWARE_FB:                         # (virt: up for under a second, seldom in a half-second frame)
+            check('boot 2: the picture on the screen before INIT', any(k == 'picture' and not i for _, k, i in frames))
+        last = len(kinds) - 1 - kinds[::-1].index('picture') if 'picture' in kinds else -1
         check('boot 2: the picture, then the Desktop (no blank in between)',
-              'picture' in kinds and likeness(at, w, h, px) < 0.5 and not blank(w, h, px),
+              last >= 0 and 'blank' not in kinds[last:] and likeness(at, w, h, px) < 0.5 and not blank(w, h, px),
               ' '.join(kinds[:60]))
     finally:
         m.kill()

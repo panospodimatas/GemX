@@ -83,6 +83,34 @@ static void free_buffer(struct kbuf *b)
     memset(b, 0, sizeof(*b));
 }
 
+/* what the CRTC shows now (the boot screen, init/bootscreen.c) copied into both buffers: the screen
+ * stays as it was until GEM.PRG's first frame, no black one when the mode is set.  The master may
+ * read another client's framebuffer (GETFB's handle); a format not XRGB/ARGB8888 is left black. */
+static void keep_screen(unsigned w, unsigned h)
+{
+    if (!saved || !saved->buffer_id)
+        return;
+    drmModeFBPtr f = drmModeGetFB(fd, saved->buffer_id);
+    if (!f)
+        return;
+    if (f->handle && f->bpp == 32 && f->depth >= 24) {
+        struct drm_mode_map_dumb md = { .handle = f->handle };
+        size_t len = (size_t)f->pitch * f->height;
+        uint8_t *src = drmIoctl(fd, DRM_IOCTL_MODE_MAP_DUMB, &md) < 0 ? MAP_FAILED :
+                       mmap(NULL, len, PROT_READ, MAP_SHARED, fd, (off_t)md.offset);
+        if (src != MAP_FAILED) {
+            unsigned cw = f->width < w ? f->width : w, ch = f->height < h ? f->height : h;
+            for (int k = 0; k < 2; k++)
+                for (unsigned y = 0; y < ch; y++)
+                    memcpy(buf[k].map + (size_t)y * buf[k].pitch, src + (size_t)y * f->pitch, (size_t)cw * 4);
+            munmap(src, len);
+        }
+    }
+    if (f->handle)
+        drmCloseBufferHandle(fd, f->handle);
+    drmModeFreeFB(f);
+}
+
 /* the output: the first connected connector with modes, its preferred mode, a CRTC that can drive it */
 /* ---- atomic modesetting (X7): the CRTC's primary plane and the properties a commit sets ---------------- */
 
@@ -253,6 +281,7 @@ int kms_open(const char *dev, unsigned *w, unsigned *h)
         goto fail;
     }
     saved = drmModeGetCrtc(fd, crtc_id);
+    keep_screen(*w, *h);
     if (atomic && (drmModeCreatePropertyBlob(fd, &mode, sizeof(mode), &mode_blob) || atomic_commit(buf[0].fb, 1))) {
         printf("GEM: %s: the atomic mode set refused (%s): the legacy calls\n", dev, strerror(errno));
         atomic = 0;
