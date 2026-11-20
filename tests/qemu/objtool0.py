@@ -142,6 +142,13 @@ def sections(path):
     data = open(path, 'rb').read()
     shoff = struct.unpack_from('<Q', data, 0x28)[0]
     shentsize, shnum, shstrndx = struct.unpack_from('<HHH', data, 0x3a)
+    # extended numbering: past 0xff00 sections (vmlinux.o had 83,680 on 2026-11-20), e_shnum is 0 and e_shstrndx
+    # SHN_XINDEX, the real values in section 0's sh_size and sh_link
+    s0 = struct.unpack_from('<IIQQQQIIQQ', data, shoff)
+    if shnum == 0:
+        shnum = s0[5]
+    if shstrndx == 0xffff:
+        shstrndx = s0[6]
     secs = [struct.unpack_from('<IIQQQQIIQQ', data, shoff + i * shentsize) for i in range(shnum)]
     strtab = secs[shstrndx]
     out = {}
