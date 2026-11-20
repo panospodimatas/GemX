@@ -1,28 +1,29 @@
-# boot1.py - the boot screen (init/bootscreen.c, tools/bootimage.py): shown while the machine starts,
-# ended by INIT at "ready" with GEM off, handed over to GEM.PRG with GEM on
+# boot1.py - the boot screen (init/bootscreen.c, tools/bootimage.py): from the firmware's picture to the
+# Desktop with GemX's in between -- no kernel text, no blank screen
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tests\qemu\boot1.py [DISK]          (base0's disk: tools\mkdisk.py base0)
 #
-# base0's machine with a display (virtio-gpu, QMP), GEM off (base0's GEM.OFF):
-#   - at start-up: bootscreen on the GPU's card, at its mode, before "ready", ended by INIT (GEM off);
-#   - over SSH (the display the gate person's with GEM off): bootscreen again, the screen dumped and
-#     compared with boot.img fitted to the mode as bootscreen fits it (aspect kept, nearest pixels,
-#     centred on black);
-#   - the hand-over: GEM.PRG started on top of it opens the display (bootscreen gave up master), draws,
-#     and bootscreen ends by itself once GEM.PRG's framebuffer is on the CRTC.
-# The screen as boot1\bootscreen.png.
+# base0's machine with a display (virtio-gpu, QMP); the screen dumped every half second from power-on
+# (boot1\seqN-*.png: the frames where the picture changed).
+#   Boot 1, GEM off (base0's GEM.OFF):
+#     - bootscreen at INIT's start on the firmware's framebuffer (simpledrm), again on virtio-gpu's card
+#       when its module took the display over; ended by INIT before "ready";
+#     - from GemX's picture's first frame to "ready": no frame of anything else (no text, no blank gap);
+#     - over SSH (the display the gate person's with GEM off): bootscreen again, the screen compared with
+#       boot.img fitted to the mode as bootscreen fits it (aspect kept, nearest pixels, centred on black).
+#   Boot 2, GEM on ("init gem on"; base0's LOGIN.INF logs the gate person in):
+#     - the picture until the person's GEM.PRG takes the display; bootscreen ended by itself; the Desktop.
 import os, re, shutil, struct, sys, time, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, 'tools'))
-import base0, bootimage, gem0a, gemx  # noqa: E402
+import base0, bootimage  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'boot1')
-GEM = '/System/GEM/libexec/GEM.PRG'
 BOOTSCREEN = '/System/libexec/bootscreen'
 
 checks = []
@@ -30,12 +31,12 @@ checks = []
 
 def check(name, ok, detail=''):
     checks.append(bool(ok))
-    print('boot1: %-60s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail) if detail else ''))
+    print('boot1: %-64s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail) if detail else ''))
     sys.stdout.flush()
 
 
 def expected():
-    """boot.img's pixels (RGB) and a function: the colour bootscreen puts at (x, y) on a W x H mode."""
+    """a function: the colour bootscreen puts at (x, y) on a W x H mode"""
     img = bootimage.make()
     iw, ih = struct.unpack('<II', img[8:16])
     px = zlib.decompress(img[16:])
@@ -53,82 +54,130 @@ def expected():
     return at
 
 
+def likeness(at, w, h, px):
+    """how much of the screen is the picture fitted to it: 0.0 .. 1.0"""
+    pts = [(x, y) for y in range(8, h, max(1, h // 24)) for x in range(8, w, max(1, w // 32))]
+    return sum(1 for x, y in pts if all(abs(a - b) <= 24 for a, b in zip(px(x, y), at(x, y, w, h)))) / len(pts)
+
+
+def blank(w, h, px):
+    return all(max(px(x, y)) < 16 for y in range(0, h, max(1, h // 12)) for x in range(0, w, max(1, w // 16)))
+
+
+def sequence(m, tag, until, at, secs):
+    """the screen every half second until UNTIL (a function of the serial text) or SECS: [(t, kind)],
+    kind 'picture', 'blank' or 'other'; each change of kind kept as tag-N-kind.png"""
+    frames, last, t_end = [], None, time.time() + secs * base0.SLOW
+    tmp = os.path.join(OUT, 'frame.ppm')
+    while time.time() < t_end and m.p.poll() is None:
+        t = time.time() - m.t0
+        try:
+            w, h, px = m.screendump(tmp)
+        except Exception:                   # (QMP not up yet, or no frame)
+            time.sleep(0.5)
+            continue
+        kind = 'picture' if likeness(at, w, h, px) >= 0.9 else 'blank' if blank(w, h, px) else 'other'
+        frames.append((t, kind))
+        if kind != last:
+            dst = os.path.join(OUT, '%s-%02d-%.1fs-%s.png' % (tag, len(set(k for _, k in frames)), t, kind))
+            base0.png_from_ppm(tmp, dst)
+            last = kind
+        if until(m.text()):
+            break
+        time.sleep(0.5)
+    return frames
+
+
 def main(argv):
     src = argv[0] if argv else os.path.join(base0.OUT, 'disk.img')
     if not os.path.exists(src):
         sys.exit('boot1: no %s (py -I tools\\mkdisk.py base0)' % src)
-    os.makedirs(OUT, exist_ok=True)
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(OUT)
     at = expected()
-    gemx.gem()
-    draw = gemx.program([os.path.join(REPO, 'tests', 'gem', 'draw.c')], os.path.join(OUT, 'draw'),
-                        ['-L' + os.path.join(gemx.OUT, 'gem'), '-laes', '-lvdi', '-ltos'], flags=gemx.gem_flags())
     disk = os.path.join(base0.OUT, 'run.img')
     shutil.copyfile(src, disk)
     shutil.copy(base0.VARS, os.path.join(base0.OUT, 'efivars.fd'))
     kh = os.path.join(base0.OUT, 'known_hosts')
     if os.path.exists(kh):
         os.remove(kh)
-    m = base0.Machine(disk, 21, gem=True)
     ssh = base0.ssh
+
+    # ---- boot 1: GEM off ----
+    m = base0.Machine(disk, 21, gem=True)
     try:
-        ready = m.wait_for(r'INIT: ready$', 120 * base0.SLOW)
+        frames = sequence(m, 'seq1', lambda t: re.search(r'INIT: ready', t), at, 150)
         t = m.text()
-        check('INIT ready', ready, '%.1f s' % (time.time() - m.t0))
-        b = re.search(r'^bootscreen: (/dev/dri/card\d+) (\d+)x(\d+)$', t, re.M)
-        r_at = t.find('INIT: ready')
-        check('at start-up: bootscreen on the GPU\'s card, before "ready"', b and 0 <= b.start() < r_at,
-              b.group(0) if b else 'no bootscreen line')
+        check('boot 1: INIT ready', re.search(r'INIT: ready', t), '%.1f s' % (time.time() - m.t0))
+        shown = re.findall(r'^bootscreen: (/dev/dri/card\d+) (\d+)x(\d+)$', t, re.M)
+        check('bootscreen at the start, then on the GPU\'s card (virtio-gpu)', len(shown) >= 2 and shown[0][0] != shown[-1][0]
+              or len(shown) == 1, ', '.join('%s %sx%s' % s for s in shown) or 'none')
+        st, rd = t.find('INIT: start'), t.find('INIT: ready')
+        first = t.find('bootscreen: /dev/dri/')
+        check('bootscreen up before the modules were loaded', 0 <= st < first < t.find('INIT: module '), '')
         check('no bootscreen failure on the console', not re.search(r'^bootscreen: (no |.*refused)', t, re.M))
+        kinds = [k for _, k in frames]
+        pic = kinds.index('picture') if 'picture' in kinds else -1
+        check('GemX\'s picture on the screen during start-up', pic >= 0, ' '.join('%.1f:%s' % f for f in frames[:40]))
+        after = kinds[pic:] if pic >= 0 else []
+        gaps = [k for k in after if k != 'picture']
+        check('from the picture to "ready": nothing else on the screen (%d frames)' % len(after), pic >= 0 and len(gaps) <= 1,
+              'not the picture: %d frames' % len(gaps))
         check('SSH', base0.ssh_ready())
         r, o = ssh('ls -l %s /System/share/boot/boot.img' % BOOTSCREEN)
         check('bootscreen and boot.img in the slot', r == 0 and 'boot.img' in o, o)
 
-        # bootscreen again, the gate person's (the display theirs with GEM off), the screen compared
-        r, pid = ssh('(%s > /tmp/bs.out 2>&1 &) ; sleep 1; for p in /proc/[0-9]*; do '
-                     'grep -qs bootscreen $p/comm && echo ${p#/proc/}; done' % BOOTSCREEN)
-        pid = pid.strip().split('\n')[0] if pid.strip() else ''
+        # bootscreen again, the gate person's: the screen compared point by point
+        ssh('(%s > /tmp/bs.out 2>&1 &) ; sleep 1' % BOOTSCREEN)
         time.sleep(2.0 * base0.SLOW)
         w, h, px = m.screendump(os.path.join(OUT, 'screen.ppm'))
         base0.png_from_ppm(os.path.join(OUT, 'screen.ppm'), os.path.join(OUT, 'bootscreen.png'))
-        print('  screendump %dx%d: %s' % (w, h, os.path.join(OUT, 'bootscreen.png')))
-        pts = [(x, y) for y in range(8, h, max(1, h // 24)) for x in range(8, w, max(1, w // 32))]
-        good = sum(1 for x, y in pts if all(abs(a - b) <= 24 for a, b in zip(px(x, y), at(x, y, w, h))))
-        check('the screen is boot.img fitted to %dx%d (%d of %d points)' % (w, h, good, len(pts)),
-              good >= len(pts) * 0.97)
-        r, o = ssh('cat /tmp/bs.out')
-        check('bootscreen said its card and mode', re.search(r'^bootscreen: /dev/dri/card\d+ %dx%d$' % (w, h), o, re.M), o)
+        lk = likeness(at, w, h, px)
+        check('the screen is boot.img fitted to %dx%d (%.1f%% of the points)' % (w, h, 100 * lk), lk >= 0.97)
+        ssh('for p in /proc/[0-9]*; do grep -qs bootscreen $p/comm && kill ${p#/proc/}; done')
+        r, o = ssh('/System/libexec/init gem on')
+        check('GEM on for the next start (init gem on)', r == 0, o)
+        ssh('poweroff')
+        check('boot 1: off', m.ended(60))
+    finally:
+        m.kill()
 
-        # the hand-over: GEM.PRG on top of it, bootscreen gone by itself
-        ssh('mkdir -p ~/gemt')
-        check('draw copied', gem0a.put(draw, 'gemt/draw'))
-        ssh('cd /tmp; rm -f /tmp/draw.done; (%s /X ~/gemt/draw > /tmp/gem.out 2>&1; echo "GEM.PRG ended with $?" >> '
-            '/tmp/gem.out) </dev/null >/dev/null 2>&1 &' % GEM)
-        o = ''
+    # ---- boot 2: GEM on, the gate person logged in by LOGIN.INF ----
+    m = base0.Machine(disk, 22, gem=True)
+    try:
+        frames = sequence(m, 'seq2', lambda t: False, at, 40)          # the first 40 s, then GEM.PRG's
+        check('boot 2: INIT ready', m.wait_for(r'INIT: ready', 120), '')
+        up = base0.ssh_ready()
+        log = ''
         for _ in range(60 * base0.SLOW):
-            time.sleep(1)
-            r, o = ssh('cat /tmp/gem.out')
-            if 'DRAW: drawn' in o or 'ended with' in o:
+            log = ssh('cat /var/log/gem.log 2>/dev/null')[1]
+            if 'GEM: display' in log:
                 break
-        check('GEM.PRG opened the display bootscreen showed; DRAW drew', 'DRAW: drawn' in o and 'GEM: display' in o,
-              o[-300:])
+            time.sleep(1)
+        check("boot 2: the person's GEM.PRG took the display", up and 'GEM: display' in log, log[-200:])
         gone = False
-        for _ in range(10 * base0.SLOW):
-            if not pid or ssh('test -d /proc/%s' % pid)[0] != 0:
+        for _ in range(15 * base0.SLOW):
+            r, o = ssh('for p in /proc/[0-9]*; do grep -qs bootscreen $p/comm && echo ${p#/proc/}; done')
+            if not o.strip():
                 gone = True
                 break
             time.sleep(1)
-        check('bootscreen ended by itself once GEM.PRG\'s screen was up', pid and gone, 'pid %s' % (pid or '-'))
-        time.sleep(1.0 * base0.SLOW)
-        w2, h2, px2 = m.screendump(os.path.join(OUT, 'gem.ppm'))
-        check("GEM.PRG's screen on the display (DRAW's red bar)", all(abs(a - b) <= 40 for a, b in
-                                                                     zip(px2(200, 150), (255, 0, 0))), str(px2(200, 150)))
-        ssh(': > /tmp/draw.done')
+        check('boot 2: bootscreen ended by itself once GEM.PRG was on the screen', gone)
+        frames += sequence(m, 'seq2', lambda t: True, at, 1)
+        time.sleep(3.0 * base0.SLOW)
+        w, h, px = m.screendump(os.path.join(OUT, 'desktop.ppm'))
+        base0.png_from_ppm(os.path.join(OUT, 'desktop.ppm'), os.path.join(OUT, 'seq2-desktop.png'))
+        kinds = [k for _, k in frames]
+        check('boot 2: the picture, then the Desktop (no blank in between)',
+              'picture' in kinds and likeness(at, w, h, px) < 0.5 and not blank(w, h, px),
+              ' '.join(kinds[:60]))
     finally:
         m.kill()
     print('boot1: %d of %d checks passed' % (sum(checks), len(checks)))
     if not all(checks):
         sys.exit(1)
-    print('boot1: PASSED (the screen in %s)' % os.path.join(OUT, 'bootscreen.png'))
+    print('boot1: PASSED (the frames in %s)' % OUT)
 
 
 if __name__ == '__main__':

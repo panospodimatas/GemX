@@ -308,6 +308,17 @@ CONSOLES = {'macmini2014': 'tty0'}
 
 def console(machine):
     return CONSOLES.get(machine, arch.A['console'])
+
+
+def screen_options(machine):
+    """The command line's part for the boot screen (init/bootscreen.c): no cursor on the screen's console;
+    where the console is the screen (the Mac mini), the kernel quiet there too (errors only; the whole log
+    in dmesg and BOOTLOG) -- with fbcon's deferred takeover, nothing but the firmware's picture, then
+    GemX's, until the Desktop."""
+    o = 'vt.global_cursor_default=0'
+    if console(machine).startswith('tty0'):
+        o += ' quiet loglevel=3'
+    return o
 UPDATE_VERSION = '0.8.1'
 
 
@@ -359,8 +370,8 @@ def slot_kernel(machine, v, k, out):
     import verity
     name = 'GemX-' + 'AB'[k]
     cmdline = ('dm-mod.create="%s" dm-mod.waitfor=PARTLABEL=%s root=/dev/dm-0 rootfstype=ext4 ro rootwait panic=10 '
-               'console=%s init=/System/libexec/init' % (verity.table('gemx-' + 'ab'[k], 'PARTLABEL=' + name, v),
-                                                         name, console(machine)))
+               'console=%s %s init=/System/libexec/init' % (verity.table('gemx-' + 'ab'[k], 'PARTLABEL=' + name, v),
+                                                            name, console(machine), screen_options(machine)))
     # IPE's boot policy (X8d): modules and the kernel's file reads (firmware) only from this slot's
     # dm-verity root hash -- so not from Data, /tmp or a stick; programs are not limited (installed
     # applications are on Data), their sandbox is Landlock's

@@ -3,11 +3,14 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * INIT starts it once the modules are in (the GPU's driver loaded: i915's card1 on the Mac mini, after
- * simpledrm's card0 went) and ends it with SIGTERM at "ready" when GEM is off.  With GEM on, GEM.PRG
- * takes the display from it: bootscreen gives up DRM's master as soon as the image is up -- the image
- * stays on the screen, and the next program to open the card (GEM.PRG, the person's) becomes master --
- * and it ends by itself once the CRTC shows another framebuffer, or after BOOTSCREEN_SECS.
+ * INIT starts it first thing (its /dev and /proc up), on the firmware's framebuffer (simpledrm's card0);
+ * when the GPU's driver takes the display over (i915's card1 on the Mac mini, virtio-gpu on QEMU: simpledrm
+ * unplugged), bootscreen draws again on the new card.  With fbcon's deferred takeover and no text on the
+ * screen (mkdisk.screen_options), the firmware's picture stays until GemX's is up.  INIT ends it with
+ * SIGTERM at "ready" when GEM is off.  With GEM on, GEM.PRG takes the display from it: bootscreen gives
+ * up DRM's master as soon as the image is up -- the image stays on the screen, and the next program to
+ * open the card (GEM.PRG, the person's) becomes master -- and it ends by itself once the CRTC shows
+ * another framebuffer, or after BOOTSCREEN_SECS.
  *
  *   bootscreen [IMAGE]          (IMAGE: tools/bootimage.py's form; default the one in the slot)
  *
@@ -34,6 +37,7 @@
 
 #define IMAGE		"/System/share/boot/boot.img"
 #define BOOTSCREEN_SECS	180		/* at most: GEM.PRG normally takes the screen well before */
+#define WAIT_SECS	30		/* for a card at start, and for the GPU's after the firmware's went */
 
 static volatile sig_atomic_t stop;
 
@@ -172,14 +176,67 @@ static void draw(uint32_t *dst, unsigned pitch, unsigned w, unsigned h, const ui
 	}
 }
 
+struct shown {
+	int fd;
+	uint32_t crtc, fb;
+	char dev[32];
+};
+
+/* the image on the first card with a display: 0, or -1 (none now) */
+static int show(const uint32_t *img, unsigned iw, unsigned ih, struct shown *sh)
+{
+	struct output o;
+	int fd = -1;
+
+	for (int i = 0; i < 8 && fd < 0; i++) {
+		snprintf(sh->dev, sizeof(sh->dev), "/dev/dri/card%d", i);
+		fd = open(sh->dev, O_RDWR | O_CLOEXEC);
+		if (fd >= 0 && find_output(fd, &o) != 0) {
+			close(fd);
+			fd = -1;
+		}
+	}
+	if (fd < 0)
+		return -1;
+	unsigned w = o.mode.hdisplay, h = o.mode.vdisplay;
+	struct drm_mode_create_dumb cd = { .width = w, .height = h, .bpp = 32 };
+	struct drm_mode_fb_cmd fb = { .width = w, .height = h, .bpp = 32, .depth = 24 };
+	struct drm_mode_map_dumb md = { 0 };
+	void *map = MAP_FAILED;
+	if (drm(fd, DRM_IOCTL_MODE_CREATE_DUMB, &cd) < 0)
+		goto fail;
+	fb.pitch = cd.pitch;
+	fb.handle = md.handle = cd.handle;
+	if (drm(fd, DRM_IOCTL_MODE_ADDFB, &fb) < 0 || drm(fd, DRM_IOCTL_MODE_MAP_DUMB, &md) < 0 ||
+	    (map = mmap(NULL, cd.size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, (off_t)md.offset)) == MAP_FAILED)
+		goto fail;
+	draw(map, cd.pitch, w, h, img, iw, ih);
+	munmap(map, cd.size);
+	struct drm_mode_crtc sc = { .crtc_id = o.crtc, .fb_id = fb.fb_id, .set_connectors_ptr = (uintptr_t)&o.conn,
+				    .count_connectors = 1, .mode = o.mode, .mode_valid = 1 };
+	if (drm(fd, DRM_IOCTL_MODE_SETCRTC, &sc) < 0)
+		goto fail;
+	/* the image stays; the display is free for GEM.PRG (its open makes it master) */
+	int dropped = ioctl(fd, DRM_IOCTL_DROP_MASTER, 0) == 0;
+	fprintf(stderr, "bootscreen: %s %ux%u%s\n", sh->dev, w, h, dropped ? "" : " (master kept)");
+	sh->fd = fd;
+	sh->crtc = o.crtc;
+	sh->fb = fb.fb_id;
+	return 0;
+fail:
+	fprintf(stderr, "bootscreen: %s %ux%u refused: %s\n", sh->dev, w, h, strerror(errno));
+	close(fd);
+	return -1;
+}
+
 int main(int argc, char **argv)
 {
 	const char *path = argc > 1 ? argv[1] : IMAGE;
 	unsigned iw, ih;
 	uint32_t *img = load(path, &iw, &ih);
-	char dev[32];
-	int fd = -1;
-	struct output o;
+	struct shown sh = { .fd = -1 };
+	struct timespec tick = { 0, 100 * 1000 * 1000 };
+	int waited = 0;
 
 	if (!img) {
 		fprintf(stderr, "bootscreen: no image (%s)\n", path);
@@ -187,52 +244,31 @@ int main(int argc, char **argv)
 	}
 	signal(SIGTERM, on_term);
 	signal(SIGINT, on_term);
-	for (int i = 0; i < 8 && fd < 0; i++) {
-		snprintf(dev, sizeof(dev), "/dev/dri/card%d", i);
-		fd = open(dev, O_RDWR | O_CLOEXEC);
-		if (fd >= 0 && find_output(fd, &o) != 0) {
-			close(fd);
-			fd = -1;
+	for (int n = 0; !stop && n < BOOTSCREEN_SECS * 10; n++) {
+		if (sh.fd < 0) {
+			/* no card yet, or the firmware's went (the GPU's driver taking over): the next one */
+			if (show(img, iw, ih, &sh) != 0) {
+				if (++waited > WAIT_SECS * 10)
+					break;
+				nanosleep(&tick, NULL);
+				continue;
+			}
+			waited = 0;
 		}
+		struct drm_mode_crtc gc = { .crtc_id = sh.crtc };
+		if (drm(sh.fd, DRM_IOCTL_MODE_GETCRTC, &gc) < 0) {
+			if (errno == ENODEV) {		/* unplugged: simpledrm gave way to the GPU's driver */
+				close(sh.fd);
+				sh.fd = -1;
+				continue;
+			}
+		} else if (gc.fb_id != sh.fb) {
+			break;				/* GEM.PRG's (or the console's) on the screen now */
+		}
+		nanosleep(&tick, NULL);
 	}
-	if (fd < 0) {
+	if (sh.fd < 0 && !stop)
 		fprintf(stderr, "bootscreen: no display\n");
-		return 1;
-	}
-	unsigned w = o.mode.hdisplay, h = o.mode.vdisplay;
-	struct drm_mode_create_dumb cd = { .width = w, .height = h, .bpp = 32 };
-	if (drm(fd, DRM_IOCTL_MODE_CREATE_DUMB, &cd) < 0) {
-		fprintf(stderr, "bootscreen: %s: no buffer: %s\n", dev, strerror(errno));
-		return 1;
-	}
-	struct drm_mode_fb_cmd fb = { .width = w, .height = h, .pitch = cd.pitch, .bpp = 32, .depth = 24,
-				      .handle = cd.handle };
-	struct drm_mode_map_dumb md = { .handle = cd.handle };
-	void *map = MAP_FAILED;
-	if (drm(fd, DRM_IOCTL_MODE_ADDFB, &fb) < 0 || drm(fd, DRM_IOCTL_MODE_MAP_DUMB, &md) < 0 ||
-	    (map = mmap(NULL, cd.size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, (off_t)md.offset)) == MAP_FAILED) {
-		fprintf(stderr, "bootscreen: %s: no framebuffer: %s\n", dev, strerror(errno));
-		return 1;
-	}
-	draw(map, cd.pitch, w, h, img, iw, ih);
 	free(img);
-	struct drm_mode_crtc sc = { .crtc_id = o.crtc, .fb_id = fb.fb_id, .set_connectors_ptr = (uintptr_t)&o.conn,
-				    .count_connectors = 1, .mode = o.mode, .mode_valid = 1 };
-	if (drm(fd, DRM_IOCTL_MODE_SETCRTC, &sc) < 0) {
-		fprintf(stderr, "bootscreen: %s: the mode %ux%u refused: %s\n", dev, w, h, strerror(errno));
-		return 1;
-	}
-	/* the image stays; the display is free for GEM.PRG (its open makes it master) */
-	int dropped = ioctl(fd, DRM_IOCTL_DROP_MASTER, 0) == 0;
-	fprintf(stderr, "bootscreen: %s %ux%u%s\n", dev, w, h, dropped ? "" : " (master kept)");
-
-	/* until SIGTERM, another framebuffer on the CRTC (GEM.PRG's), or the time's up */
-	struct timespec t = { 0, 250 * 1000 * 1000 };
-	for (int n = 0; !stop && n < BOOTSCREEN_SECS * 4; n++) {
-		struct drm_mode_crtc gc = { .crtc_id = o.crtc };
-		if (drm(fd, DRM_IOCTL_MODE_GETCRTC, &gc) == 0 && gc.fb_id != fb.fb_id)
-			break;
-		nanosleep(&t, NULL);
-	}
 	return 0;				/* (the kernel frees the buffer; fbcon comes back if no one else is there) */
 }

@@ -5,11 +5,12 @@
  * /System/libexec/init, started by the kernel (init= in its built-in command line).  It does the
  * start-up, each step a line on the console ("GemX INIT: ..."), in this order:
  *   1. the kernel's file systems: /proc, /sys, /dev (devtmpfs), /dev/pts, /dev/shm, /run
+ *      Then the boot screen (/System/libexec/bootscreen): the firmware's framebuffer first, the GPU's card
+ *      once the modules bring its driver; GEM.PRG takes the screen from it, or, with GEM off, INIT ends
+ *      it before "ready".
  *   2. the modules: every device's MODALIAS matched against /System/Modules/modules.alias, the
  *      module and what it depends on (modules.dep) loaded with finit_module; again while new
  *      devices appear.  No kmod, no helper the kernel starts (CONFIG_MODPROBE_PATH is empty).
- *      Then the boot screen (/System/libexec/bootscreen) on the display the GPU's driver gave: GEM.PRG
- *      takes the screen from it, or, with GEM off, INIT ends it before "ready".
  *   3. Data (the partition labelled GemX-Data): e2fsck -p, then /var; its folders; the two
  *      overlays, /Applications (/System/GEM/Applications + /var/Applications) and
  *      /System/Settings (the slot's defaults + /var/Settings); /home from /var/home; /tmp and
@@ -1477,14 +1478,17 @@ int main(int argc, char **argv)
 	write_file("/proc/sys/kernel/printk", "3");
 	say("start");
 
-	/* 2. the modules; then the boot screen on the display their driver gave (bootscreen: GEM.PRG takes the
-	 * screen from it, or INIT ends it at "ready" with GEM off) */
-	modules();
+	/* the boot screen at once, on the firmware's framebuffer; it follows the display to the GPU's card
+	 * when the modules bring its driver (bootscreen: GEM.PRG takes the screen from it, or INIT ends it
+	 * at "ready" with GEM off) */
 	pid_t boot_pid = -1;
 	if (access(BOOTSCREEN, X_OK) == 0) {
 		char *bargv[] = { BOOTSCREEN, NULL };
 		boot_pid = spawn(bargv);
 	}
+
+	/* 2. the modules */
+	modules();
 
 	/* 3. Data, the overlays */
 	if (data())
