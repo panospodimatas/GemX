@@ -1,4 +1,4 @@
-GemBSD (N12b): on a Windows build host CMake writes the IDL file lists with CRLF; the bindings generator drops the CR after chomp, or no IDL file is found by its name.
+NetBSD edition (N12b): on a Windows build host CMake writes the IDL file lists with CRLF; the bindings generator drops the CR after chomp, or no IDL file is found by its name.
 
 --- a/Source/WebCore/bindings/scripts/CodeGenerator.pm
 +++ b/Source/WebCore/bindings/scripts/CodeGenerator.pm

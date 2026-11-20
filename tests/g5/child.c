@@ -1,4 +1,4 @@
-/* OpenTOS -- G5g1's started program (CHILD.PRG): SHELL.PRG's shel_write
+/* GemX -- G5g1's started program (CHILD.PRG): SHELL.PRG's shel_write
  * starts it with the tail " hello".
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -19,12 +19,12 @@ int main(void)
     short me = appl_init();
     char cmd[128] = "", tail[128] = "";
     shel_read(cmd, tail);
-    int ok = (strstr(cmd, "CHILD.PRG") != NULL || strstr(cmd, "/child") != NULL) && tail[0] == 6 && !memcmp(tail + 1, " hello", 6);   /* Gem-X: G5DIR/child */
+    int ok = (strstr(cmd, "CHILD.PRG") != NULL || strstr(cmd, "/child") != NULL) && tail[0] == 6 && !memcmp(tail + 1, " hello", 6);   /* GemX: G5DIR/child */
     printf("CHILD: %s, tail %d \"%.*s\"\n", cmd, tail[0], tail[0] > 0 && tail[0] < 120 ? tail[0] : 0, tail + 1);
     short w = wind_create(NAME, 0, 19, 640, 461);
     wind_set_str(w, WF_NAME, "Child");
     wind_open(w, 300, 150, 200, 120);
-    short shell = appl_find("SPAWN   ");     /* GemBSD: its parent, tests/g5/spawn.c */
+    short shell = appl_find("SPAWN   ");     /* its parent, tests/g5/spawn.c */
     if (shell < 0)
         shell = appl_find("SHELL   ");
     short m[8] = { 0x5A01, me, 0, (short)ok, w, 0, 0, 0 };
@@ -42,5 +42,5 @@ int main(void)
     wind_close(w);
     wind_delete(w);
     appl_exit();
-    return 3;                               /* GemBSD: the code its parent's CH_EXIT must say (spawn.c) */
+    return 3;                               /* the code its parent's CH_EXIT must say (spawn.c) */
 }

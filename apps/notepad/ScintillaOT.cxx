@@ -1,4 +1,4 @@
-// ScintillaOT.cxx - Scintilla's editor in a NAppGUI View, on OpenTOS
+// ScintillaOT.cxx - Scintilla's editor in a NAppGUI View, on GemX
 //
 // This file is distributed under the GPL, version 2 or at your
 // option any later version.  See doc/license.txt for details.
@@ -6,9 +6,9 @@
 // ScintillaBase, Scintilla's editor, with what it leaves to its platform
 // (as ScintillaGTK and ScintillaQt do theirs): a View with scroll bars
 // (view_custom) that it paints in OnDraw, through the cairo context
-// NAppGUI's view draws with (PlatOpenTOS.cxx's Surface); the left button
+// NAppGUI's view draws with (PlatGemX.cxx's Surface); the left button
 // pressed, dragged and let go; the wheel; the keys -- a character
-// (EvKey's ch, OpenTOS's, the keyboard's charset's byte made Unicode)
+// (EvKey's ch, the bare-metal edition's, the keyboard's charset's byte made Unicode)
 // typed as UTF-8, any other key Scintilla's (its key map: arrows, Home,
 // Ctrl+arrows, Backspace, ...); the scroll bars: Scintilla's top line and
 // x offset the view's scroll, a line the vertical bar's step.  The
@@ -152,7 +152,7 @@ public:
 
 	void Initialise() override {}
 
-	// NAppGUI's view draws at once when told to (osgui/opentos: _oswindow_redraw_rect), its scroll bars too:
+	// NAppGUI's view draws at once when told to (osgui/gemx: _oswindow_redraw_rect), its scroll bars too:
 	// what Scintilla asks of them while it works or paints is noted, and done once its work is over (Flush)
 	void SetVerticalScrollPos() override {
 		dueBars = true;

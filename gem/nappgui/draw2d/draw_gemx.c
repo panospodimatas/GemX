@@ -1,13 +1,13 @@
 /*
- * NAppGUI's draw2d on OpenTOS (G13, design.md D64): drawing with cairo.
- * OpenTOS port of NAppGUI's draw_gtk.c, MIT (as NAppGUI's): images are
+ * NAppGUI's draw2d on GEM (G13, design.md D64): drawing with cairo.
+ * The bare-metal edition's port of NAppGUI's draw_gtk.c, MIT (as NAppGUI's): images are
  * cairo surfaces (osimage.c), text is textlay.c's.
  *
- * File: draw_opentos.c
+ * File: draw_gemx.c
  *
  */
 
-#include "dctx_opentos.inl"
+#include "dctx_gemx.inl"
 #include "osimage.inl"
 #include "textlay.inl"
 #include "../draw.h"

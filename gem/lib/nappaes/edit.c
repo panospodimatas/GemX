@@ -1,4 +1,4 @@
-/* OpenTOS -- NAPPAES.SLB: the text editor of NAppGUI's edit boxes and text views (design.md D84).
+/* GemX -- NAPPAES.SLB: the text editor of NAppGUI's edit boxes and text views (design.md D84).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * An edit box is the AES's editor object (G_EDIT, MagiC's, an XEDITINFO
@@ -811,7 +811,7 @@ static int i_scrap_path(char *path, const uint32_t size)
         return 0;
     memcpy(path, dir, n);
     if (path[n - 1] != '\\' && path[n - 1] != '/')
-        path[n++] = '/';                    /* Gem-X: the scrap folder a Linux path */
+        path[n++] = '/';                    /* GemX: the scrap folder a Linux path */
     memcpy(path + n, "SCRAP.TXT", 10);
     return 1;
 }

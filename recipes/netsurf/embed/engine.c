@@ -1,5 +1,5 @@
 /*
- * engine.c - NetSurf on OpenTOS: NETSURF.SLB's calls (nsembed.h)
+ * engine.c - NetSurf's embedding: NETSURF.SLB's calls (nsembed.h)
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
@@ -80,7 +80,7 @@ static struct gui_window *ot_window_create(struct browser_window *bw, struct gui
 	(void)existing;
 	(void)flags;
 	if (creating == NULL) {
-		/* a window the page asks for (window.open, a target): not on OpenTOS */
+		/* a window the page asks for (window.open, a target): not here */
 		return NULL;
 	}
 	creating->bw = bw;
@@ -316,7 +316,7 @@ static nserror set_defaults(struct nsoption_s *defaults)
 	snprintf(path, sizeof(path), "%sCookies", ot_home);
 	nsoption_setnull_charp(cookie_file, strdup(path));
 	nsoption_setnull_charp(cookie_jar, strdup(path));
-	nsoption_setnull_charp(ca_bundle, strdup("/etc/openssl/cert.pem"));	/* GemBSD's (N8c) */
+	nsoption_setnull_charp(ca_bundle, strdup("/etc/openssl/cert.pem"));	/* the NetBSD edition's (N8c) */
 	nsoption_set_charp(font_sans, strdup("Noto Sans"));
 	nsoption_set_charp(font_serif, strdup("Noto Sans"));
 	nsoption_set_charp(font_mono, strdup("Fira Code"));
@@ -364,7 +364,7 @@ API int nsembed_init(const char *resources, const char *home)
 	if (started)
 		return 0;
 	{
-		/* GemBSD (N8c): NetSurf's files where netsurf-gtk3 has them, and what it keeps in the person's
+		/* NetBSD edition (N8c): NetSurf's files where netsurf-gtk3 has them, and what it keeps in the person's
 		 * ~/.config/netsurf, the GTK front end's too (its Choices, cookies, addresses) */
 		char dflt[256];
 		const char *h = getenv("HOME");
@@ -400,7 +400,7 @@ API int nsembed_init(const char *resources, const char *home)
 	if (getenv("NETSURF_LOG") != NULL)
 		nsoption_set_bool(suppress_curl_debug, false);	/* and curl's own words */
 	{
-		/* NetSurf's words in the language LANG names (de/Messages ..., GemBSD's folders), else English */
+		/* NetSurf's words in the language LANG names (de/Messages ..., the NetBSD edition's folders), else English */
 		const char *lang = getenv("LANG");
 		char ll[3] = { 0, 0, 0 };
 
@@ -418,7 +418,7 @@ API int nsembed_init(const char *resources, const char *home)
 	e = netsurf_init(NULL);
 	if (e != NSERROR_OK)
 		return (int)e;
-	/* PNG and JPEG: stb_image's handler, registered by the core's image_init (GemBSD's patch) */
+	/* PNG and JPEG: stb_image's handler, registered by the core's image_init (the NetBSD edition's patch) */
 	snprintf(path, sizeof(path), "%sURLs", ot_home);
 	netsurf_mkdir_all(path);	/* C:\USER\APPDATA\NETSURF, for the cookies */
 	urldb_load(path);
@@ -453,7 +453,7 @@ API void nsembed_fini(void)
 
 static nserror make_url(const char *text, struct nsurl **url)
 {
-	/* a GEMDOS name -- Gem-X: or a path from the root, "/home/name/page.html" (NetSurf.prg's argument, its
+	/* a GEMDOS name -- GemX: or a path from the root, "/home/name/page.html" (NetSurf.prg's argument, its
 	 * file selector's choice) -- is a file: address, the rest NetSurf's own guess (search_web_omni) */
 	if ((((text[0] >= 'A' && text[0] <= 'Z') || (text[0] >= 'a' && text[0] <= 'z')) && text[1] == ':' &&
 	     (text[2] == '\\' || text[2] == '/')) || text[0] == '/')

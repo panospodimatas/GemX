@@ -1,6 +1,6 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D57, D64): progress bars.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D57, D64): progress bars.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: osprogress.c
  *
@@ -13,9 +13,9 @@
  * keys, no focus.
  */
 
-#include "osgui_opentos.inl"
-#include "oscontrol_opentos.inl"
-#include "ospanel_opentos.inl"
+#include "osgui_gemx.inl"
+#include "oscontrol_gemx.inl"
+#include "ospanel_gemx.inl"
 #include "../osprogress.h"
 #include "../osprogress.inl"
 #include "../osglobals.h"

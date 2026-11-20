@@ -1,4 +1,4 @@
-# pins.txt - every download Gem-X's build uses: folder under claudelocal\gemx\dl, URL, checksum
+# pins.txt - every download GemX's build uses: folder under claudelocal\gemx\dl, URL, checksum
 # The checksum is sha256:HEX (as the upstream publishes it) or sha512:HEX (recorded by us).
 #
 # The kernel (D1): 6.18 LTS; sum from cdn.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc
@@ -17,7 +17,7 @@ host https://frippery.org/files/busybox/busybox-w64u-FRP-6354-g5f09fb446.exe sha
 musl https://musl.libc.org/releases/musl-1.2.5.tar.gz sha512:7bb7f7833923cd69c7a1a9b8a5f1784bfd5289663eb6061dcd43d583e45987df8a68a1be05d75cc1c88a3f5b610653d1a70f4a9cff4d8f7fd41ae73ee058c17c
 #
 # win_flex_bison 2.5.25 (flex + bison for Windows): Kconfig's lexer and parser are generated at
-# build time; sum recorded by GemBSD
+# build time; sum recorded by the NetBSD edition
 host https://github.com/lexxmark/winflexbison/releases/download/v2.5.25/win_flex_bison-2.5.25.zip sha512:2a829eb05003178c89f891dd0a67add360c112e74821ff28e38feb61dac5b66e9d3d5636ff9eef055616aaf282ee8d6be9f14c6ae4577f60bdcec96cec9f364e
 #
 # elfutils 0.193 (its libelf for objtool on the Windows host); sum from cports 8ffd6bc main/elfutils
@@ -75,16 +75,16 @@ pkg/ca-certificates https://curl.se/ca/cacert-2026-11-05.pem sha256:427c06421676
 pkg/sdl3 https://github.com/libsdl-org/SDL/releases/download/release-3.4.18/SDL3-3.4.18.zip sha256:9cd42377704398796071b8597cd7e21da254a43bad98c4199739647adc13fa6f
 # X5: sound -- alsa-lib (dmix mixes every program's sound, no server); sum from cports 8ffd6bc main/alsa-lib
 pkg/alsa-lib https://www.alsa-project.org/files/pub/lib/alsa-lib-1.2.16.1.tar.bz2 sha256:f740db7f488255944ffd4428416ee3390a96742856916433df468c281436480e
-# X6: GTK 3 and what it needs; GemBSD's versions and sums (pkgsrc 2026Q3's distfiles; pango, gdk-pixbuf and
-# libepoxy are cports 8ffd6bc's versions too; GTK 3.24.52 and at-spi2-core 2.60.6 are what GemBSD's GDK backend runs on)
+# X6: GTK 3 and what it needs; the NetBSD edition's versions and sums (pkgsrc 2026Q3's distfiles; pango, gdk-pixbuf and
+# libepoxy are cports 8ffd6bc's versions too; GTK 3.24.52 and at-spi2-core 2.60.6 are what the NetBSD edition's GDK backend runs on)
 pkg/libepoxy https://cdn.netbsd.org/pub/pkgsrc/distfiles/libepoxy-1.5.10.tar.gz sha512:6786f31c6e2865e68a90eb912900a86bf56fd3df4d78a477356886ac3b6ef52ac887b9c7a77aa027525f868ae9e88b12e5927ba56069c2e115acd631fca3abee
 pkg/gdk-pixbuf https://cdn.netbsd.org/pub/pkgsrc/distfiles/gdk-pixbuf-2.44.8.tar.xz sha512:5fa8066abbfc29d7d9f07d95af2cfa2668e90381ecf1055ea449d35661b997d55e84e64ae1dedc14cf13d66912d05b1398075c560ce1aeeea7ae60a7d73c873a
 pkg/at-spi2-core https://cdn.netbsd.org/pub/pkgsrc/distfiles/at-spi2-core-2.60.6.tar.xz sha512:ed69347a002b805358f05875edff2e2a8ac7b8a64219c820f22ecc3ea7c59f47bf6b6440045bfc9771219223c527c78c0edbdf11fe62083abd3cada96f0f4769
 pkg/pango https://cdn.netbsd.org/pub/pkgsrc/distfiles/pango-1.58.2.tar.xz sha512:19c88d07c547312bde647cb5d43c300d1750c5b21904c4c066c0ddba30fcfddc9cad463c40bddbe1df228eb33475ff5396ce9921df5347e8187fe3ede8d075a8
 pkg/gtk3 https://cdn.netbsd.org/pub/pkgsrc/distfiles/gtk-3.24.52.tar.xz sha512:20c119cf1a8c390c9d572729f36215fe034731d9e741a0a30c96671f4606ef8b7cdbe5d5ebe986f6f6c9ac03b3ba5cddd8d63da0ebfc5341d179ec9dea5e82eb
-# X6: Geany 2.1, the first GTK application (gtk0); GemBSD's pin
+# X6: Geany 2.1, the first GTK application (gtk0); the NetBSD edition's pin
 pkg/geany https://cdn.netbsd.org/pub/pkgsrc/distfiles/geany-2.1.tar.bz2 sha512:778e6322e0f3a684c3345fe7558b637999d8903a568ed55fa24016443ace6c9d755a988fc19e8b26ad3e5df205c7a8bd3aa01b0b24036fac7cee867e8ba199e7
-# X6: NAppGUI 1.6.3 over GTK 3, Scintilla 5.6.7 and Lexilla 5.5.4 for Notepad; GemBSD's pins
+# X6: NAppGUI 1.6.3 over GTK 3, Scintilla 5.6.7 and Lexilla 5.5.4 for Notepad; the NetBSD edition's pins
 pkg/nappgui https://github.com/frang75/nappgui_src/archive/refs/tags/v1.6.3.tar.gz sha512:930535f7299f35113f2ec8a23b9803654931c6350c6a4a30c10b2ec14f016afbe4cbdce3f5117b672e71871145abe9c81e04a7dc3a69f11793d1022467a7d795
 pkg/scintilla https://www.scintilla.org/scintilla567.tgz sha512:af678cdd94e246e55fbf8a6b92208741c0988e31c0988c4623131c2aed29e3d1589aabc48fa103dded8d302d06c036135a62cc654b5f2751c1f371cc6537482e
 pkg/lexilla https://www.scintilla.org/lexilla554.tgz sha512:5485b71c7c3b59600f5003749feffa92eeeeab6acf14f3de987a50730323ea5b925c768780fb8d8fd204b08c670d346a944295a19bde65c1a0ecda198bec4797
@@ -93,7 +93,7 @@ pkg/lexilla https://www.scintilla.org/lexilla554.tgz sha512:5485b71c7c3b59600f50
 pkg/slang https://www.jedsoft.org/releases/slang/slang-2.3.3.tar.bz2 sha256:f9145054ae131973c61208ea82486d5dd10e3c5cdad23b7c4a0617743c8f5a18
 pkg/libssh2 https://www.libssh2.org/download/libssh2-1.11.1.tar.gz sha256:d9ec76cbe34db98eec3539fe2c899d26b0c837cb3eb466a56b0f109cabf658f7
 pkg/mc https://ftp.osuosl.org/pub/midnightcommander/mc-4.8.33.tar.xz sha256:cae149d42f844e5185d8c81d7db3913a8fa214c65f852200a9d896b468af164c
-# X6: NetSurf 3.11 (netsurf-all: its libraries, core and GTK front end; libnsembed for NAppGUI's web view); GemBSD's pin
+# X6: NetSurf 3.11 (netsurf-all: its libraries, core and GTK front end; libnsembed for NAppGUI's web view); the NetBSD edition's pin
 pkg/netsurf https://download.netsurf-browser.org/netsurf/releases/source-full/netsurf-all-3.11.tar.gz sha512:f931687e08976ca336762587cc1ac75e45518be62b19d1d31aac3063b92b9666f8a022ff3a183e80c89404ba8ff33458b26521130e96943043085a42291ee283
 # X7: Mesa 26.2.5 (cports 8ffd6bc's version and sum): crocus (Intel Gen4-Gen8: the Mac mini's HD 5000) and
 # softpipe (the CPU: QEMU's gates), EGL, GLES 2/3, GBM; the gemx EGL platform (recipes/mesa)
@@ -110,7 +110,7 @@ pkg/libnftnl https://netfilter.org/projects/libnftnl/files/libnftnl-1.3.2.tar.xz
 pkg/nftables https://netfilter.org/projects/nftables/files/nftables-1.1.7.tar.xz sha256:a6fbf060d8d4fff001517a2b94f356bb4366bfbf0ba366366f9d27cc38caa58f
 pkg/libnl https://github.com/thom311/libnl/releases/download/libnl3_12_0/libnl-3.12.0.tar.gz sha256:fc51ca7196f1a3f5fdf6ffd3864b50f4f9c02333be28be4eeca057e103c0dd18
 pkg/wpa_supplicant https://w1.fi/releases/wpa_supplicant-2.12.tar.gz sha256:08e23937e16d0155e55cab2b51f51fbe10d80a1aa91c4e15442645059b737ef6
-# X10a: WPE WebKit's libraries (GemBSD N12b's tarballs, the same hashes; pkgsrc's distfiles mirror)
+# X10a: WPE WebKit's libraries (the NetBSD edition's N12b tarballs, the same hashes; pkgsrc's distfiles mirror)
 pkg/libjpeg-turbo https://cdn.netbsd.org/pub/pkgsrc/distfiles/libjpeg-turbo-3.2.0.tar.gz sha512:1ce063e9e126d55019385da3a6ff4521a9a3958edeab15e2465ae3435026dac6e598277eea066173ada47da37159d0f7812b2227869c10dd141dcfe2ddeab720
 pkg/libwebp https://cdn.netbsd.org/pub/pkgsrc/distfiles/libwebp-1.6.0.tar.gz sha512:5c159d9760efcb92749092536daada22c0a73c20926c76097a5f0448ddbf874cf761324ca97925ca5f578b30477564b2b072b47667e504673797128b31cafcbf
 pkg/lcms2 https://cdn.netbsd.org/pub/pkgsrc/distfiles/lcms2-2.19.1.tar.gz sha512:0c476a0c2ed7a4eabd149767c6e6fb372090dfd582b93ae738c9bd3dda94a2fc1c0b7da4b400422a3bc3650c9b98c9956ba9181b29f9b7c57f08763e20b7c8ac
@@ -126,19 +126,19 @@ pkg/libsoup https://cdn.netbsd.org/pub/pkgsrc/distfiles/libsoup-3.6.6.tar.xz sha
 pkg/icu https://cdn.netbsd.org/pub/pkgsrc/distfiles/icu4c-78.3-sources.tgz sha512:04a49455e1489030c520a4bfd2664fa2171e7938d08f2acdbbcb1fda976639fd8b1f0704f2eec89ba59a7b6d118ceaab6ec5a096e40d9085a0895d91ce225245
 pkg/unifdef https://cdn.netbsd.org/pub/pkgsrc/distfiles/unifdef-2.12.tar.xz sha512:df78cf931989b5e604e68e0bf00490782d385a575b51584e4be44535b6bde5f9e2abff14510f8f426670d9f6f1abfb5768da5e108bdefd6c9d0c8356a05164b5
 pkg/sqlite https://www.sqlite.org/2025/sqlite-autoconf-3500400.tar.gz sha512:5862fc81fc087fd7280d9c7a701f972c35288d9f1fee4863443c35201e8db43a642a5f0d6eb81f8d0637859303a38301b459ffd1c39cd8283e18cbc4ae413aa1
-# X10b: GStreamer 1.28.6 (GemBSD N12b5's tarballs and hashes)
+# X10b: GStreamer 1.28.6 (the NetBSD edition's N12b5 tarballs and hashes)
 pkg/gstreamer https://cdn.netbsd.org/pub/pkgsrc/distfiles/gstreamer-1.28.6.tar.xz sha512:66ce778b7beed3d5f96d866a8866184c20380b1be4b0088fa5d5627bf9dc06a67f974ec78a6f0077333b7905be7658d00f4a716483957a90fd498e532b4846ea
 pkg/gst-plugins-base https://cdn.netbsd.org/pub/pkgsrc/distfiles/gst-plugins-base-1.28.6.tar.xz sha512:0dc9fb8d6b6ca5b8437110c1a165fefb70516368dd22f70ab8344265f9adaf39cd66b5bfc6bbc370e238775837dd7f9619d284b007497d8077c521758df85ee1
 pkg/gst-plugins-good https://cdn.netbsd.org/pub/pkgsrc/distfiles/gst-plugins-good-1.28.6.tar.xz sha512:49a691f00f5b0c6010551b0affa272df3b74854b84d2342c9a6f874cd0032215142ca4f60ee89cb34dc54e10423ba6b6a7fd7b31eb0d48d26ece49f64b6d5494
 pkg/gst-plugins-bad https://cdn.netbsd.org/pub/pkgsrc/distfiles/gst-plugins-bad-1.28.6.tar.xz sha512:233c88e50af78204f1a707eba67350df1140d4293ae1bfe7a6f64ee9ce423968c4d9a515aed397cc88f302f69c86e11f3d6a7d43c406dbd30e34febc934b83d8
 pkg/gst-libav https://cdn.netbsd.org/pub/pkgsrc/distfiles/gst-libav-1.28.6.tar.xz sha512:6c11b4149945a5cf557a7ddfe2fef6a70ce504b49e126f2a19ccd9ec601d5867da31527a669c77aa3e22fe20015503f4190ab11e20554999b02ba652690785b6
-# X10c: WPE WebKit 2.54.2 and the Ruby its build runs (RubyInstaller, Windows; GemBSD N12b's)
+# X10c: WPE WebKit 2.54.2 and the Ruby its build runs (RubyInstaller, Windows; the NetBSD edition's N12b)
 wpe https://wpewebkit.org/releases/wpewebkit-2.54.2.tar.xz sha512:9af0718a7306c8051a9751802c434c8d66441abc515d839b53b736752f7a9e711f24188f61933ec90bbb486c5fad0f73a35f8c67669c626c4cff6d7f87165cd1
 host https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-3.4.12-1/rubyinstaller-3.4.12-1-x64.7z sha512:da486296573a336c822b2fcd7bd2a63c923ac92ffa7f20d9aac355e0c8972b2d4e76a899562377d8dbbbfd112829e7f4eabac6f5f38d19fcf9e1f4c91ceaca26
 pkg/libxkbcommon https://cdn.netbsd.org/pub/pkgsrc/distfiles/xkbcommon-1.13.2.tar.gz sha512:261af9e02ad533bb6560e2711171812c7d92094db8b54eaa19b477ab68270e6d62b315e18d42527ca9c944e87f36f063d003d74aeb4829b21ecb96ab1b0c1ce7
 pkg/shared-mime-info https://cdn.netbsd.org/pub/pkgsrc/distfiles/shared-mime-info-2.4.tar.bz2 sha512:712f414e80919bf2a0f5083ced44c54a350948a526850466a6e9f35365dcfd97fad8bcdbb29945de2715a8f9b70a108e931c8500209a4d6e3dddf97af02771cb
 
-# X11a: the applications' shared libraries (D23), GemBSD N17a's tarballs and hashes: libgsf, Hunspell,
+# X11a: the applications' shared libraries (D23), the NetBSD edition's N17a tarballs and hashes: libgsf, Hunspell,
 # Enchant, libical, OpenJPEG, Poppler, librsvg 2.62 with its 352 crates
 pkg/libgsf https://cdn.netbsd.org/pub/pkgsrc/distfiles/libgsf-1.14.58.tar.xz sha512:baebe93fc27c379af19757968ff788c4bcbd0e052a2ddc506794563dce28a0e8bcd24564987689e2e1bf727457d4f36144e3d139310b31c5c9d3aef5cf2f3623
 pkg/hunspell https://cdn.netbsd.org/pub/pkgsrc/distfiles/hunspell-1.7.3.tar.gz sha512:f279ae2c7cd71edc2a1a5977e27426205d58f6520011dfdce702073e4ca6ab439b4618dde4482cdb5b8176650d7b97c1275038b6c749134251094a59ef5a919a
@@ -500,7 +500,7 @@ crates https://static.crates.io/crates/zerovec-derive/zerovec-derive-0.11.2.crat
 crates https://static.crates.io/crates/zmij/zmij-1.0.17.crate sha512:8e2eea3e9ee7c6b8fad24f14482f248ace230fa0ed3fe00ed01de72ee0e60a9bab0d773de5bb5a0378c4aee10d47e4658fef9c167b634dffe00b61d98d25b09a
 crates https://static.crates.io/crates/zune-core/zune-core-0.5.1.crate sha512:688d5878370e259620bf0971daa5ccd5209bfc461a63fee33f50d16ad8bf9bdd0f2cf095f297e17845de21b76f97d3ac56a7952b53568337060557ee794202c9
 crates https://static.crates.io/crates/zune-jpeg/zune-jpeg-0.5.13.crate sha512:e5d4ba1657ee5bfca5a7b3625c55d9e8b59b0f4c56b9dcfb483f83bf89e6a5537c9927c1b1e7f8308524fa2ad8b528642ea978418155b4ab9d6de3d19e7aab0d
-# X11a: Rust 1.96.1 for librsvg's build only: the Windows host's rustc and cargo (GemBSD's hashes), and the
+# X11a: Rust 1.96.1 for librsvg's build only: the Windows host's rustc and cargo (the NetBSD edition's hashes), and the
 # musl target's std (its SHA-512 recorded at first use, checked against static.rust-lang.org's SHA-256)
 rust-1.96.1 https://static.rust-lang.org/dist/rustc-1.96.1-x86_64-pc-windows-gnu.tar.xz sha512:60c3c1f2be5500d5de10dc8e328a1c0426636bec0794d94414c3509c91ba849cd0ee56f7472baf619e28ffa0759df1477c7c659b68da68d95c821a517ab96e06
 rust-1.96.1 https://static.rust-lang.org/dist/cargo-1.96.1-x86_64-pc-windows-gnu.tar.xz sha512:7296362153dbda378199ccd13a81b835662082f244beabbffefece06eaa32bc881e91a5b0f080b8b9cce959c7db6f5819588f0bd307e3da101c8612c0371ba4f
@@ -510,13 +510,13 @@ rust-1.96.1 https://static.rust-lang.org/dist/rust-std-1.96.1-x86_64-unknown-lin
 rust-1.96.1 https://static.rust-lang.org/dist/rust-std-1.96.1-aarch64-unknown-linux-musl.tar.xz sha512:90f68858a75cd0024c0635f78d3271509ca5d44d6129af0b9567b2efdfa26457a355c38766888b450b37cd3652511d7cd0eaff47b3fcada53c7426c112751217
 # Hunspell's dictionaries, LibreOffice's (each dictionary's own licence beside it on the disk)
 libreoffice-26.8.3 https://download.documentfoundation.org/libreoffice/src/26.8.3/libreoffice-dictionaries-26.8.3.1.tar.xz sha512:8d41f3d0b8c65bdd43054f942c071e45de5f7568b4c1b7d6c367429582500eee34e1cbcc93ef528754dcfb0dbefaed24b418ae3e3a249d426d5597ac65601599
-# X11b: goffice 0.10.61 and Gnumeric 1.12.61 (Numbers), wv 1.2.9, Boost 1.92.0's headers, AbiWord 3.0.8 (Pages); GemBSD N17b's
+# X11b: goffice 0.10.61 and Gnumeric 1.12.61 (Numbers), wv 1.2.9, Boost 1.92.0's headers, AbiWord 3.0.8 (Pages); the NetBSD edition's N17b
 pkg/goffice https://cdn.netbsd.org/pub/pkgsrc/distfiles/goffice-0.10.61.tar.xz sha512:5e9f9aeb1c59199e64807b86438d03fc3aa31340e2a52d59066e2c7851d0786441ccce008c226ee1c62cfef3c080ae1ff654a71519a368343c0fe51076e0445b
 pkg/gnumeric https://cdn.netbsd.org/pub/pkgsrc/distfiles/gnumeric-1.12.61.tar.xz sha512:67a351fa850333743606ea77a2b4439b8932c51704c2d625a333a79ed1dcf40ac027259f76538136e3167dcadde59430552f7d455d3052cc420bbbe83ad001e3
 pkg/wv https://cdn.netbsd.org/pub/pkgsrc/distfiles/wv-1.2.9.tar.gz sha512:ae5c762012595ce8922bfda8749ad3e9cb055edab30152c3a5feaaf3ca6601f357d1e301b179e9a5860cd99452dd6e63e5f44f5bcc12f8db148bdd334e0200a5
 pkg/boost https://cdn.netbsd.org/pub/pkgsrc/distfiles/boost_1_92_0.tar.bz2 sha512:408d1d96996e576d74dabfa43b01c94d46c1eff7452015c4c4eb75e89b70502bb29fea0c08b54a64dd24cc14ffe50cf30f423279524f4a820e864f5da9a8331c
 pkg/abiword https://cdn.netbsd.org/pub/pkgsrc/distfiles/AbiWord-release-3.0.8.tar.gz sha512:11520c5a9413eea2c792eabb4416fa5598dfad7dd271d07d067cbc1819207153121656292849db9e4dd96fcd8fcbb3e1f5664dd9051598870d9681f3d98b0bdb
-# X11c: GMP 6.3.0, nettle 4.0, GnuTLS 3.8.13, gumbo-parser 0.14.0, libetpan 1.9.4 and Claws Mail 4.3.1 (Mail); GemBSD N17c's
+# X11c: GMP 6.3.0, nettle 4.0, GnuTLS 3.8.13, gumbo-parser 0.14.0, libetpan 1.9.4 and Claws Mail 4.3.1 (Mail); the NetBSD edition's N17c
 pkg/gmp https://cdn.netbsd.org/pub/pkgsrc/distfiles/gmp-6.3.0.tar.bz2 sha512:3b684c9bcb9ede2b7e54d0ba4c9764bfa17c20d4f3000017c553b6f1e135b536949580ff37341680c25dc236cfe0ba1db8cfdfe619ce013656189ef0871b89f8
 pkg/nettle https://cdn.netbsd.org/pub/pkgsrc/distfiles/nettle-4.0.tar.gz sha512:833303d94f5a67094011ad4dd931fffdb9adf679b4df241a544a08194a66e6e449398b704ba5b29d52c1c3b5ada6f6dc18b24d1adb3382a68470a11645bf13cd
 pkg/gnutls https://cdn.netbsd.org/pub/pkgsrc/distfiles/gnutls-3.8.13.tar.xz sha512:71bf189a836fd18d58b9e995d4bfcecdb0aae6129dfd44247b98422b2f127dd868f9905d28fad2ca05afd919a0e6b3c8eebb6b95804067d3a8dab31ebdc72453

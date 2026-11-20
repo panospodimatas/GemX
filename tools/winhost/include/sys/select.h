@@ -1,4 +1,4 @@
-/* sys/select.h - enough for libsubcmd's pager on Windows (Gem-X); select() waits for nothing */
+/* sys/select.h - enough for libsubcmd's pager on Windows (GemX); select() waits for nothing */
 #ifndef GEMX_SYS_SELECT_H
 #define GEMX_SYS_SELECT_H
 

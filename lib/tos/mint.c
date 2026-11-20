@@ -2,7 +2,7 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * A program written for TOS or FreeMiNT and recompiled for Gem-X calls these by their names
+ * A program written for TOS or FreeMiNT and recompiled for GemX calls these by their names
  * (<osbind.h>, <mintbind.h>), with FreeMiNT's numbers and arguments; each is Linux's own call:
  * permissions, errors and limits are Linux's (tos_err turns errno into TOS's and FreeMiNT's codes).
  * Handles are Linux's descriptors (file.c), 6 or more for new ones, as TOS's.  A pointer is the
@@ -443,7 +443,7 @@ static long dreadlabel(long up, long ulabel, int n)
 		pclose(f);
 	}
 	if (!label[0])
-		snprintf(label, sizeof(label), "GEM-X");
+		snprintf(label, sizeof(label), "GEMX");
 	if ((int)strlen(label) + 1 > n)
 		return ERANGE_TOS;
 	return tos_copyout(ulabel, label, strlen(label) + 1) ? EIMBA : 0;
@@ -519,10 +519,10 @@ static long psysctl(long uname_, unsigned nl, long uold, long uoldlen, long unew
 	s[0] = 0;
 	if (name[0] == 1) {				/* CTL_KERN */
 		switch (name[1]) {
-		case 1: snprintf(s, sizeof(s), "Gem-X"); break;
+		case 1: snprintf(s, sizeof(s), "GemX"); break;
 		case 2: snprintf(s, sizeof(s), "%s", u.release); break;
 		case 3: is_str = 0; v = 0x10000; break;
-		case 4: snprintf(s, sizeof(s), "Gem-X %s %s", u.release, u.version); break;
+		case 4: snprintf(s, sizeof(s), "GemX %s %s", u.release, u.version); break;
 		case 10: snprintf(s, sizeof(s), "%s", u.nodename); break;
 		default: return EFILNF;
 		}

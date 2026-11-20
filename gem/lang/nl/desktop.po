@@ -1,4 +1,4 @@
-# OpenTOS (C9b5c) -- the desktop domain in Dutch: OpenTOS's strings and OpenTOS's, translated.
+# GemX (C9b5c) -- the desktop domain in Dutch: the Desktop's strings (first the bare-metal edition's), translated.
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -211,8 +211,8 @@ msgstr "Nu"
 msgid "At GEM's next start"
 msgstr "Bij de volgende start van GEM"
 
-msgid "The firmware's framebuffer, OpenTOS's GEM screen."
-msgstr "De framebuffer van de firmware, het GEM-scherm van OpenTOS."
+msgid "The firmware's framebuffer, GemX's GEM screen."
+msgstr "De framebuffer van de firmware, het GEM-scherm van GemX."
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
 msgstr "GEMVDI.PRG stelt dit in als GEM opnieuw start."
@@ -325,8 +325,8 @@ msgstr "Afdrukwachtrij…"
 msgid "Enter Commands"
 msgstr "Opdrachten invoeren"
 
-msgid "[0][OpenTOS|the GEM Desktop||OpenTOS and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][OpenTOS|het GEM-bureaublad||OpenTOS en GEM, 64-bits,|voor de Raspberry Pi][ OK ]"
+msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][GemX|het GEM-bureaublad||GemX en GEM, 64-bits,|voor de Raspberry Pi][ OK ]"
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
 msgstr "[1][Er is geen uitvoer om te tonen:|er is geen console open.][ OK ]"
@@ -769,12 +769,12 @@ msgstr "[3][%.30s is ondertekend met een|sleutel die deze computer niet|vertrouw
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
 msgstr "[3][%.30s past niet bij zijn|handtekening: het is na het|ondertekenen veranderd. Het is|niet geïnstalleerd.][ OK ]"
 
-msgid "[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"
-msgstr "[1][%.30s heeft een nieuwere|GemBSD nodig: %.10s.][ OK ]"
+msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
+msgstr "[1][%.30s heeft een nieuwere|GemX nodig: %.10s.][ OK ]"
 
 # Desk > About: the version and the credits
-msgid "[0][OpenTOS ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][OpenTOS ver. π (%s),|revisie %s||Het GEM-bureaublad, 64 bit,|voor de Raspberry Pi 3][ OK |Credits]"
+msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][GemX ver. π (%s),|revisie %s||Het GEM-bureaublad, 64 bit,|voor de Raspberry Pi 3][ OK |Credits]"
 
 msgid "Credits"
 msgstr "Credits"

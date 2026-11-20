@@ -1,7 +1,7 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D53, D73): the system's
+ * NAppGUI's osgui on GEM (G13, design.md D53, D73): the system's
  * colours, the screen, the mouse and its forms.
- * OpenTOS port, MIT (as NAppGUI's).
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: osglobals.c
  *
@@ -11,8 +11,8 @@
  * An idle listener is called, once, after the loop's next round.
  */
 
-#include "osglobals_opentos.inl"
-#include "osgui_opentos.inl"
+#include "osglobals_gemx.inl"
+#include "osgui_gemx.inl"
 #include "../osglobals.h"
 #include "look.h"
 #include <draw2d/color.h>

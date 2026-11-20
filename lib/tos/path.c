@@ -1,16 +1,16 @@
-/* path.c - the path rules: TOS's \ as /, named objects, names as stored (X3; GemBSD's
+/* path.c - the path rules: TOS's \ as /, named objects, names as stored (X3; the NetBSD edition's
  * sys/tos/tos_path.c, plan section 5, D27)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Every path a GEMDOS call takes comes here first.  \ becomes /; a name such as CON: or
  * SHM:name becomes the file it stands for; "A:", the one drive, is dropped.  GEMDOS never
- * uppercases (D27).  Gem-X's own volumes fold case in the kernel, so a name is found as it is
+ * uppercases (D27).  GemX's own volumes fold case in the kernel, so a name is found as it is
  * written.  Only when the kernel doesn't find it (a volume that doesn't fold: an ext4 disk from
  * another machine, a share, ~/Developer/Exact) does the fallback scan look among the folder's
  * names with Unicode's simple case folding: notes.TXT finds Notes.txt.  Two names that differ
  * only in case are never guessed between: the exact one wins, otherwise EACCDN.  Names are
- * compared and matched as UTF-8 (the folding and the wildcards from OpenTOS's bios/ot_names.c).
+ * compared and matched as UTF-8 (the folding and the wildcards from the bare-metal edition's bios/ot_names.c).
  */
 #define _GNU_SOURCE
 #include <dirent.h>
@@ -22,7 +22,7 @@
 #include "tos.h"
 #include "casefold.h"
 
-/* ---- names: UTF-8, folding, wildcards (OpenTOS's bios/ot_names.c) ----------------------------------- */
+/* ---- names: UTF-8, folding, wildcards (the bare-metal edition's bios/ot_names.c) -------------------- */
 
 static uint32_t tos_fold(uint32_t cp)
 {

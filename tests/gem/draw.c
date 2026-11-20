@@ -1,10 +1,10 @@
-/* draw.c - the gem0b gate's program: drawing that reaches the display (X5b; GemBSD's N6b)
+/* draw.c - the gem0b gate's program: drawing that reaches the display (X5b; the NetBSD edition's N6b)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Under GEM.PRG: registers, opens a virtual workstation on the screen,
  * draws three bars (red, green, blue at y 100-199, x 100-299, 320-519,
- * 540-739) and "Gem-X" in the system font at 32 points, says "DRAW:
+ * 540-739) and "GemX" in the system font at 32 points, says "DRAW:
  * drawn" with the screen's size and the cell, then waits -- evnt_timer,
  * a tenth of a second at a time -- until /tmp/draw.done is there (the gate
  * makes it after its screendump; a minute at most) and ends.
@@ -40,7 +40,7 @@ int main(void)
     short cw, ch, bw, bh;
     vst_color(h, 1);                        /* black */
     vst_height(h, 32, &cw, &ch, &bw, &bh);
-    v_gtext(h, 100, 300, "Gem-X");
+    v_gtext(h, 100, 300, "GemX");
     printf("DRAW: drawn, screen %dx%d, cell %dx%d\n", wo[0] + 1, wo[1] + 1, wb, hb);
     fflush(stdout);
     for (int k = 0; k < 600 && access("/tmp/draw.done", F_OK) != 0; k++)

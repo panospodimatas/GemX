@@ -1,17 +1,17 @@
-# gem0d.py - gate gem0d (X5d): windows, menus, forms, objects, programs started -- OpenTOS's G5
-# suite (GemBSD's N6d gate)
+# gem0d.py - gate gem0d (X5d): windows, menus, forms, objects, programs started -- the bare-metal edition's G5
+# suite (the NetBSD edition's N6d gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tests\qemu\gem0d.py [DISK] [PART ...]
 #
 # A copy of the base0 disk boots with a display, QEMU's virtio keyboard, mouse and tablet.  The
-# G5 programs (tests/g5) are built for Gem-X and copied to the first person's ~/g5 (G5DIR).  Each
-# part runs as OpenTOS's G5 gate ran it: GEM.PRG /X with the theme the checks measure
+# G5 programs (tests/g5) are built for GemX and copied to the first person's ~/g5 (G5DIR).  Each
+# part runs as the bare-metal edition's G5 gate ran it: GEM.PRG /X with the theme the checks measure
 # (tests/g5/gem.theme) and the part's programs, over SSH on a pty, its lines streamed into
 # out\gem0d\PART.log; tests/qemu/qmpdrive.py follows that log and types, moves and clicks over
-# QMP when a program asks (tests/qemu/g5-input.txt, OpenTOS's script).  A part passes when
-# GEM.PRG ends with 0 and every check of its prints "ok" (OpenTOS's counts).  The parts: c
+# QMP when a program asks (tests/qemu/g5-input.txt, the bare-metal edition's script).  A part passes when
+# GEM.PRG ends with 0 and every check of its prints "ok" (the bare-metal edition's counts).  The parts: c
 # objects and resources, d forms and alerts, e windows and the screen manager (WINDOWS and WINB),
 # f menus and graf_* with the Calculator (/ACC), s shel_write and CH_EXIT, w window dialogs and
 # list boxes, x the editor object, g the scrap, the file selector and the shell's calls, y
@@ -125,7 +125,7 @@ def main(argv):
         os.remove(kh)
     m = base0.Machine(disk, 9, gem=True)
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         base0.ssh('mkdir -p ~/g5')
         ok = all(gem0a.put(p, 'g5/' + n) for n, p in progs.items())
@@ -134,7 +134,7 @@ def main(argv):
         for rsc in ('TEST.RSC', 'TESTPC.RSC'):     # tools/g5mkrsc.py's: an Atari's and a PC's
             ok &= gem0a.put(os.path.join(OUT, rsc), 'g5/' + rsc)
         check('the G5 programs, their theme and resources copied to ~/g5', ok)
-        r, o = base0.ssh('echo "$PATH"; ls -l /System/GEM/bin/netcon')
+        r, o = base0.ssh('echo "$PATH"; ls -l /System/GEM/bin/emucon')
         print('  a session: ' + ' | '.join(o.splitlines()))
         for name in names:
             oks, count, fails, ended, text = run_part(m, name)

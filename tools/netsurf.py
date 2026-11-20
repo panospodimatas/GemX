@@ -1,18 +1,18 @@
-# netsurf.py - NetSurf 3.11 for Gem-X (X6; GemBSD's N8c, tools\libs.py's build_netsurf)
+# netsurf.py - NetSurf 3.11 for GemX (X6; the NetBSD edition's N8c, tools\libs.py's build_netsurf)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tools\netsurf.py
 #
 # NetSurf's libraries and its core as libnetsurf.so.0 -- what NetSurf.prg, NAppGUI's web view and NetsurfWPE's
-# GTK 3 front end share -- and libnsembed.so.0 (OpenTOS's embedding, recipes/netsurf/embed: NetSurf drawing on
-# a cairo context a host gives it): NetSurf.prg (apps/netsurf, OpenTOS's browser over NAppGUI on the AES) is
+# GTK 3 front end share -- and libnsembed.so.0 (the bare-metal edition's embedding, recipes/netsurf/embed: NetSurf drawing on
+# a cairo context a host gives it): NetSurf.prg (apps/netsurf, the bare-metal edition's browser over NAppGUI on the AES) is
 # linked to it, NAppGUI's web view loads it.  NetSurf's own GTK 3 program, netsurf-gtk3, is no longer built
 # (2026-11-17: NetSurf.prg in its place); its front end's flags (flags, gtk) and its resources in
 # /System/share/netsurf -- the engine's Messages, CSS, certificates, and the GTK front end's files -- stay, for
-# the engine and for NetsurfWPE (tools/wpegem.py).  The generated sources by tools/nsgen.py (OpenTOS's Python
+# the engine and for NetsurfWPE (tools/wpegem.py).  The generated sources by tools/nsgen.py (the bare-metal edition's Python
 # ports of NetSurf's Perl, C and gperf generators); libnslog's filter without flex and bison, PNG and JPEG by
-# stb_image (SDL3's copy): recipes/netsurf, GemBSD's; GemBSD's patches there too (GEM's menu bar, its name).
+# stb_image (SDL3's copy): recipes/netsurf, the NetBSD edition's; its patches there too (GEM's menu bar, its name).
 # Expat for libdom's XML, musl's iconv, OpenSSL and libcurl.  Everything goes to out\gemx\netsurf: lib, share,
 # include.
 import glob, os, shutil, sys

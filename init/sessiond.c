@@ -1,4 +1,4 @@
-/* sessiond.c - Gem-X's sessions: the login form, a person's GEM, logging out (X5f; GemBSD's N11c, D22)
+/* sessiond.c - GemX's sessions: the login form, a person's GEM, logging out (X5f; the NetBSD edition's N11c, D22)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -65,10 +65,10 @@ static void say(const char *fmt, ...)
 	va_start(ap, fmt);
 	vsnprintf(buf, sizeof(buf), fmt, ap);
 	va_end(ap);
-	printf("Gem-X SESSION: %s\n", buf);
+	printf("GemX SESSION: %s\n", buf);
 	fflush(stdout);
 	if (fd >= 0) {
-		dprintf(fd, "Gem-X SESSION: %s\n", buf);
+		dprintf(fd, "GemX SESSION: %s\n", buf);
 		close(fd);
 	}
 }
@@ -109,7 +109,7 @@ static void console_to(uid_t uid, gid_t gid)
 
 /* the print queue (/var/spool/gem, X9c) the session's person's: the jobs the last owner left kept aside for
  * their next session (/var/spool/gem.held/UID, root's), the person's own kept ones put back -- no one sees
- * another's jobs (GemBSD's N11c) */
+ * another's jobs (the NetBSD edition's N11c) */
 #define SPOOL		"/var/spool/gem"
 #define HELD		"/var/spool/gem.held"
 

@@ -237,7 +237,7 @@ char *q = dest, *end = dest + MAXPATHLEN - 1;
      *  look for start of next component
      */
     for (p = *pp; *p; p++)
-        if ((*p != ';') && (*p != ',') && (*p != ':'))     /* Gem-X: Unix's ':' too */
+        if ((*p != ';') && (*p != ',') && (*p != ':'))     /* GemX: Unix's ':' too */
             break;
     if (!*p) {          /* end of buffer */
         *pp = p;
@@ -328,7 +328,7 @@ PRIVATE LONG getjar(void)
 WORD getcookie(LONG cookie,LONG *pvalue)
 {
 #ifdef __LP64__
-    /* OpenTOS: a program does not reach the system's variables */
+    /* a program does not reach the system's variables */
     (void)cookie;
     (void)pvalue;
     return 0;
@@ -351,7 +351,7 @@ COOKIE *jar, *c;
 #endif
 }
 
-#if defined(STANDALONE_CONSOLE) && !defined(__GEMX__)     /* Gem-X: Linux's libc (musl) */
+#if defined(STANDALONE_CONSOLE) && !defined(__GEMX__)     /* GemX: Linux's libc (musl) */
 
 /* Avoid bug: libc function implementation is optimized as a call to itself.
  * https://gcc.gnu.org/bugzilla/show_bug.cgi?id=56888 */

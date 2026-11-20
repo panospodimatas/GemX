@@ -1,4 +1,4 @@
-/* glwin - GemBSD N12: GL ES in a GEM window -- Mesa's gemx EGL platform, a window surface whose
+/* glwin - the NetBSD edition's N12: GL ES in a GEM window -- Mesa's gemx EGL platform, a window surface whose
  * native window is the window's handle; a lit cube turning, the window moved, sized and closed as
  * any.  The gl0 gate's program and the Mac mini's demonstration.
  * SPDX-License-Identifier: GPL-2.0-or-later

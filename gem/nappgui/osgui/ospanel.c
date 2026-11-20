@@ -1,6 +1,6 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D64): panels.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D64): panels.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: ospanel.c
  *
@@ -12,12 +12,12 @@
  * is on top: drawn last, found first.
  */
 
-#include "ospanel_opentos.inl"
-#include "oscontrol_opentos.inl"
-#include "osgui_opentos.inl"
-#include "osglobals_opentos.inl"
-#include "osscroll_opentos.inl"
-#include "oswindow_opentos.inl"
+#include "ospanel_gemx.inl"
+#include "oscontrol_gemx.inl"
+#include "osgui_gemx.inl"
+#include "osglobals_gemx.inl"
+#include "osscroll_gemx.inl"
+#include "oswindow_gemx.inl"
 #include "../ospanel.h"
 #include "../ospanel.inl"
 #include "../osscrolls.inl"
@@ -137,7 +137,7 @@ static void i_draw_area(const OSPanel *panel, const Area *area, const GRECT *cli
 
 /*---------------------------------------------------------------------------*/
 
-/* OpenTOS: the panel's paper in r, but under its visible views: a view paints all of its frame (osview.c: its
+/* Bare-metal edition: the panel's paper in r, but under its visible views: a view paints all of its frame (osview.c: its
  * paper, its scroll bars, its border), offscreen first, so a slow one showed the paper meanwhile -- a
  * Scintilla editor drawn again, grey for a second (tests/qemu/note64.py) */
 #define i_MAX_HOLES 32
@@ -638,7 +638,7 @@ OSControl *_ospanel_slider_candidate(OSPanel *panel)
     if (panel->scroll != NULL)
         return &panel->control;
     {
-        /* OpenTOS: the one control in it that scrolls, whatever else is around it (a tab bar, a
+        /* Bare-metal edition: the one control in it that scrolls, whatever else is around it (a tab bar, a
          * toolbar, a status line: NOTEPAD.PRG's editor, NETSURF.PRG's page) -- two that scroll
          * (COMMANDER.PRG's panels) keep their own bars, a GEM window having one pair of sliders */
         OSControl *found = NULL;

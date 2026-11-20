@@ -1,4 +1,4 @@
-/* GemBSD -- printing's discovery: DNS-SD over multicast DNS (OpenTOS's progs/print, C9f3; GemBSD N9d).
+/* GemX -- printing's discovery: DNS-SD over multicast DNS (the bare-metal edition's progs/print, C9f3; N9d).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * One question for _ipp._tcp.local, _ipps._tcp.local and

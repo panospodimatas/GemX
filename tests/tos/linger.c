@@ -11,7 +11,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include <opentos.h>
+#include <gemxsys.h>
 #include <osbind.h>
 
 int

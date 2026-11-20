@@ -1,5 +1,5 @@
 /*
- * contacts.c - CONTACTS.PRG, Gem-X's address book (X11d3; D23): libpim's vCards in a NAppGUI window
+ * contacts.c - CONTACTS.PRG, GemX's address book (X11d3; D23): libpim's vCards in a NAppGUI window
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

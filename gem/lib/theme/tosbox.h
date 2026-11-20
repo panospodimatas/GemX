@@ -1,10 +1,10 @@
-/* OpenTOS -- the TOS4 theme's box style (theme metric box-style = 2, D100): Atari's TOS 4 for everything, as the
+/* GemX -- the TOS4 theme's box style (theme metric box-style = 2, D100): Atari's TOS 4 for everything, as the
  * "Atari TOS 4 GEM Theme" (TOS-X4, GPL-2: its gtk-3.0 gtk.css, its GTK and XFWM pictures) draws it -- buttons,
  * check boxes and radios, fields, popups, tabs, progress bars and sliders, list headers, scroll bars and their
  * arrows, window frames and their gadgets (window-style 2).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * Only the look is taken, as pixel rules rewritten here; no file of the theme is part of OpenTOS.  The rules, read
+ * Only the look is taken, as pixel rules rewritten here; no file of the theme is part of GemX.  The rules, read
  * from TOS-X4's pictures (gtk-2.0/Buttons, assets, scrollbar; xfwm4) and its gtk.css:
  *
  *   a button     an outline in black (the caller's: GEM's frame), then one pixel of white along the top and the

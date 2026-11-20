@@ -1,4 +1,4 @@
-/* OpenTOS -- the Desktop: an icon drawn, the dock, the desktop's icons (from desktop.c)
+/* GemX -- the Desktop: an icon drawn, the dock, the desktop's icons (from desktop.c)
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #include "desktop_i.h"
@@ -90,7 +90,7 @@ void dock_layout(void)
     ndock = 0;
     snprintf(dock[ndock].name, sizeof(dock[ndock].name), "%s", _("Desktop"));
     dock[ndock].prog[0] = 0, dock[ndock].aes[0] = 0, dock[ndock].kept = 1;
-    const uint32_t *bee = bee_px();             /* the Desktop's: GemBSD's busy bee; the π drawn here the last resort */
+    const uint32_t *bee = bee_px();             /* the Desktop's: GemX's busy bee; the π drawn here the last resort */
     dock[ndock++].argb = bee ? bee : dock_pi;
     snprintf(dock[ndock].name, sizeof(dock[ndock].name), "%s", _("Console"));  /* the console window (C9b4b) */
     dock[ndock].prog[0] = 0, dock[ndock].kept = 1;
@@ -400,7 +400,7 @@ void desk_icons(void)
         it->img = a->aicon >= 0 && a->aicon < NINF_ICONS ? a->aicon : -1;
         const char *b = strrchr(a->appl, '/') ? strrchr(a->appl, '/') + 1 : a->appl;
         switch (a->type) {
-        case 'M': {                                 /* GemBSD: a volume, its path in data (deskvol.c) */
+        case 'M': {                                 /* a volume, its path in data (deskvol.c) */
             struct volume v;
             int there = volume_of(a->data, &v) >= 0;
             snprintf(it->name, sizeof(it->name), "%s", a->appl[0] ? a->appl : there ? v.label : a->data);

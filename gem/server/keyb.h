@@ -1,4 +1,4 @@
-/* Gem-X -- GEM.PRG's keyboard and mouse on evdev (keyb.c, mouse.c; X5, GemBSD's N6c).
+/* GemX -- GEM.PRG's keyboard and mouse on evdev (keyb.c, mouse.c; X5, the NetBSD edition's N6c).
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #ifndef GEM_KEYB_H

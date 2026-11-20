@@ -1,6 +1,6 @@
-/* egltri - GemBSD N12: GL ES on the machine's GPU without a window (EGL's surfaceless platform):
+/* egltri - the NetBSD edition's N12: GL ES on the machine's GPU without a window (EGL's surfaceless platform):
  * the renderer Mesa chose, a red triangle drawn into a framebuffer object and read back, and the
- * time of 100 frames.  What GPUINFO's rungs were on OpenTOS, as one program for the gates.
+ * time of 100 frames.  What GPUINFO's rungs were on the bare-metal edition, as one program for the gates.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  *   egltri [W H]        exit 0: drawn and read back as expected

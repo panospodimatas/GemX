@@ -1,4 +1,4 @@
-/* OpenTOS -- AES.SLB's file selectors: fsel_input, fsel_exinput (G5g1) and
+/* GemX -- AES.SLB's file selectors: fsel_input, fsel_exinput (G5g1) and
  * MagiC's fslx_* (G5g3), design.md D50.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -19,7 +19,7 @@
  * and a window of its own (fslx_open, fslx_evnt: a window dialog, wdlg.c,
  * in the program's loop) beside fslx_do's form_do.  One at a time.
  *
- * GemBSD (N6f): paths are the system's, '/' between folders, no drive
+ * Since the NetBSD edition (N6f): paths are the system's, '/' between folders, no drive
  * letters ("/home/name/" and a mask "*.TXT"); a folder in the list has a '/' after it;
  * with no path the current folder's.
  */
@@ -39,7 +39,7 @@
 #define DIRW            38                  /* the directory field's characters */
 #define SELW            30                  /* the selection field's */
 #define MAXNAMES        512
-#define SEP             '/'                 /* GemBSD: the folders' separator (OpenTOS's '\\') */
+#define SEP             '/'                 /* the folders' separator (the bare-metal edition's '\\') */
 
 enum {
     FS_BOX, FS_TITLE, FS_DIRL, FS_DIR, FS_SELL, FS_SEL, FS_PARENT, FS_LIST,

@@ -1,14 +1,14 @@
 /*
- * nsembed.h - NETSURF.SLB, NetSurf's engine on OpenTOS, for the programs that show pages
+ * nsembed.h - NETSURF.SLB, NetSurf's engine (first the bare-metal edition's), for the programs that show pages
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
  *
  * NETSURF.SLB is NetSurf's core with its libraries, libcurl (mbedTLS)
- * and OpenTOS's frontend (this folder): fetching, parsing, layout,
+ * and the bare-metal edition's frontend (this folder): fetching, parsing, layout,
  * and drawing on a cairo context a host gives it.  A host is whatever
  * shows a page in a window -- NETSURF.PRG (apps/netsurf), NAppGUI's
- * web view (nappgui/src/osgui/opentos/osweb.c) -- and it is asked
+ * web view (nappgui/src/osgui/gemx/osweb.c) -- and it is asked
  * through struct nsembed_host's calls: to redraw part of the page, to
  * learn its size (scroll bars), to scroll, and of its title, address,
  * status line and pointer.  The host gives back its window's events:
@@ -22,8 +22,8 @@
  * at run time (dlopen) takes nsembed_api(), a table of these calls.
  */
 
-#ifndef OPENTOS_NSEMBED_H
-#define OPENTOS_NSEMBED_H
+#ifndef GEMX_NSEMBED_H
+#define GEMX_NSEMBED_H
 
 #include <stddef.h>
 #include <stdint.h>

@@ -1,4 +1,4 @@
-/* OpenTOS -- VDI.SLB's text: the fonts and the text functions (G4c,
+/* GemX -- VDI.SLB's text: the fonts and the text functions (G4c,
  * design.md D23, D49).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -32,7 +32,7 @@
 #include <strings.h>
 #include "gemvdi.h"
 #include "vdi_int.h"
-#include "codepages.h"     /* OpenTOS's, as OpenTOS carries it */
+#include "codepages.h"     /* the bare-metal edition's, as GemX carries it */
 
 #define MAX_FONTS   1000            /* the table grows to it, 32 at a time (D118) */
 
@@ -56,7 +56,7 @@ static FT_Library ft;
 static struct font *fonts;
 static int nfonts, capacity;        /* fonts[0] the system font, once opened */
 
-static const char *const font_dirs[] = { "/System/Fonts/" };     /* GemBSD (plan, section 5) */
+static const char *const font_dirs[] = { "/System/Fonts/" };     /* plan, section 5 */
 
 /* A face's family, style, weight, width and slant, for the font selector (D99): the OS/2 table's for a face of
  * its own, its style's words for a variable font's named instance (whose OS/2 table is the default's). */
@@ -487,7 +487,7 @@ static int load_fonts(void)
     for (int d = 0; names && d < ndirs && !room(); d++) {
         /* the outline fonts, *.TTF and *.OTF, each style's file a font of its own (D99) -- but the system
          * font's, font 1 */
-        static _DTA dta;                /* OpenTOS (C9b3): GEMDOS's DTA, its name at dta_name */
+        static _DTA dta;                /* C9b3: GEMDOS's DTA, its name at dta_name */
         Fsetdta(&dta);
         char pat[80];
         int n = 0;
@@ -1059,7 +1059,7 @@ void vdi_text(struct ws *w, short op, short sub, short *c, short *in, short *pt,
         break;
     case 130: {                                     /* vqt_name(index) */
         int i = in[0] - 1;
-        if (sub == 0xAD) {                          /* OpenTOS's: its family, style, weight, width, slant (D99) */
+        if (sub == 0xAD) {                          /* GemX's: its family, style, weight, width, slant (D99) */
             memset(io, 0, 103 * sizeof(short));
             if (!system_font() && i >= 0 && i < nfonts) {
                 const struct font *f = &fonts[i];
@@ -1132,7 +1132,7 @@ static const uint16_t atari_low[32] = {
 
 /* a byte that is no part of UTF-8 -- an old program's own strings, in its
  * Atari's character set (CF-Lib's, WinDom's, FlyDials' umlauts): that
- * set's character (ATARICP, OpenTOS's names, ST by default; D75) */
+ * set's character (ATARICP, GemX's names, ST by default; D75) */
 static unsigned legacy(unsigned b)
 {
     if (b < 0x20)
@@ -1282,7 +1282,7 @@ short vqt_name(short h, short index, char *name)
     return io[0];
 }
 
-/* OpenTOS's: font `index`'s family and style (49 characters each, UTF-8), its weight (100-950), width (1-9, 5
+/* GemX's: font `index`'s family and style (49 characters each, UTF-8), its weight (100-950), width (1-9, 5
  * normal) and slant, whether it is monospaced (-1 not known); its id (D99) */
 short vqt_xname(short h, short index, char *family, char *style, short *weight, short *width, short *italic,
                 short *mono)

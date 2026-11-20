@@ -4,7 +4,7 @@
 #
 #   py -I tests\qemu\vnc0.py [DISK]
 #
-# GemBSD's vnc0 on Linux.  A copy of the base0 disk boots with a display; as the gate person, over SSH,
+# The NetBSD edition's vnc0 on Linux.  A copy of the base0 disk boots with a display; as the gate person, over SSH,
 # GEM.PRG /X starts VNCSRV.PRG (-n 1: one viewer) and tests/gem/fieldt.c's dialog.  A viewer of the gate's
 # own (RFB 3.8, here in Python) reaches VNCSRV through an SSH tunnel to the machine's loopback, as a person's
 # would (sshd lets local forwarding alone):
@@ -139,7 +139,7 @@ def main(argv):
         return text
 
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check(up and all(gem0a.put(p, n) for n, p in progs.items()), 'INIT ready, SSH; fieldt and remotet copied')
         base0.ssh('cd /tmp; (%s /X %s +-n +1 ~/fieldt > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, VNCSRV, LOG),
                   timeout=30)

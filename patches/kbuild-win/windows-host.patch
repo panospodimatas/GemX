@@ -15,7 +15,7 @@
  # Tools
  
  ifdef CONFIG_OBJTOOL
-+# On a Windows host objtool is built before make runs (Gem-X tools/kernel.py):
++# On a Windows host objtool is built before make runs (GemX tools/kernel.py):
 +# the tools/ build system's partial links (ld -r) have no COFF equivalent.
 +ifneq ($(OS),Windows_NT)
  prepare: tools/objtool

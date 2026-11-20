@@ -1,4 +1,4 @@
-# wpegem.py - WPE WebKit on GEM (X10d; GemBSD's N12b, N12b3): the platform module and NetsurfWPE
+# wpegem.py - WPE WebKit on GEM (X10d; the NetBSD edition's N12b, N12b3): the platform module and NetsurfWPE
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #

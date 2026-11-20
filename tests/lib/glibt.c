@@ -1,4 +1,4 @@
-/* glibt.c - GLib on Gem-X (X4; GemBSD's N7a test): the lib0 gate's checks of GLib 2.90
+/* glibt.c - GLib on GemX (X4; the NetBSD edition's N7a test): the lib0 gate's checks of GLib 2.90
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -87,9 +87,9 @@ int main(void)
     GError *err = NULL;
     GRegex *re = g_regex_new("^(\\w+)-(\\d+)$", G_REGEX_DEFAULT, G_REGEX_MATCH_DEFAULT, &err);
     GMatchInfo *mi = NULL;
-    gboolean m = re && g_regex_match(re, "gembsd-2026", 0, &mi);
+    gboolean m = re && g_regex_match(re, "gemx-2026", 0, &mi);
     char *g1 = m ? g_match_info_fetch(mi, 1) : NULL, *g2 = m ? g_match_info_fetch(mi, 2) : NULL;
-    check(m && g1 && g2 && !strcmp(g1, "gembsd") && !strcmp(g2, "2026"), "GRegex (PCRE2): a match and its two groups");
+    check(m && g1 && g2 && !strcmp(g1, "gemx") && !strcmp(g2, "2026"), "GRegex (PCRE2): a match and its two groups");
     g_free(g1), g_free(g2);
     if (mi)
         g_match_info_free(mi);
@@ -117,7 +117,7 @@ int main(void)
 
     char *path = g_build_filename(g_get_tmp_dir(), "glibt.txt", NULL);
     GFile *f = g_file_new_for_path(path);
-    const char text[] = "Gem-X's GLib\n";
+    const char text[] = "GemX's GLib\n";
     gboolean wrote = g_file_replace_contents(f, text, strlen(text), NULL, FALSE, G_FILE_CREATE_NONE, NULL, NULL, &err);
     char *back = NULL;
     gsize n = 0;

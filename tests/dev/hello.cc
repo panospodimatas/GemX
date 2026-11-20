@@ -1,4 +1,4 @@
-// hello.cc - the dev0 gate's C++ program: the standard library, exceptions (GemBSD N9f; Gem-X X9e)
+// hello.cc - the dev0 gate's C++ program: the standard library, exceptions (the NetBSD edition's N9f; GemX X9e)
 //
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include <iostream>

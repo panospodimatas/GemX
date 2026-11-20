@@ -1,4 +1,4 @@
-# gresources.py - glib-compile-resources for the build on Windows (GemBSD's N7; Gem-X X6: meson's, the cross file's)
+# gresources.py - glib-compile-resources for the build on Windows (the NetBSD edition's N7; GemX X6: meson's, the cross file's)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -88,7 +88,7 @@ def table_bytes(files):
 
 
 def constructor_code():
-    import pkg                                      # Gem-X: GLib's source as tools/pkg.py unpacked it (X4)
+    import pkg                                      # GemX: GLib's source as tools/pkg.py unpacked it (X4)
     return open(os.path.join(pkg.SRC, 'glib', 'glib', 'gconstructor.h'), encoding='utf-8').read()
 
 
@@ -115,7 +115,7 @@ def main(argv):
             src = a
         i += 1
     if 'version' in flags:
-        print('2.90.1')                            # Gem-X's GLib (X4)
+        print('2.90.1')                            # GemX's GLib (X4)
         return
     files = parse(src, opts['sourcedir'])
     if 'generate-dependencies' in flags:

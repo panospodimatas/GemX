@@ -1,5 +1,5 @@
 /*
- * portab.h - the Atari and PC GEM portable types: OpenTOS's (C9b6c)
+ * portab.h - the Atari and PC GEM portable types: the bare-metal edition's (C9b6c)
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
@@ -36,7 +36,7 @@ typedef void        VOID;
 #define EXTERN  extern
 #define REG     register
 
-/* NetCon (Gem-X): what OpenCon takes from EmuTOS's own portab.h */
+/* EmuCon (GemX): what OpenCon takes from EmuTOS's own portab.h */
 #define NORETURN    __attribute__ ((__noreturn__))
 #define UNUSED(x)   (void)(x)
 #define MAKE_UWORD(hi,lo) (((UWORD)(UBYTE)(hi) << 8) | (UBYTE)(lo))

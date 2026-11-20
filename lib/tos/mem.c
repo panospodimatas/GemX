@@ -1,11 +1,11 @@
-/* mem.c - GEMDOS's memory: Malloc, Mxalloc, Mfree, Mshrink (X3; GemBSD's sys/tos/tos_mem.c)
+/* mem.c - GEMDOS's memory: Malloc, Mxalloc, Mfree, Mshrink (X3; the NetBSD edition's sys/tos/tos_mem.c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * A block is an anonymous mapping of its own (mmap), zero-filled, kept in the process's block
  * table.  Mfree unmaps it.  Mshrink keeps the mapping and frees the pages past the new size
  * (MADV_DONTNEED), so a block shrunk and grown again within what it first had reads zeros there,
- * as on OpenTOS; past that it cannot grow (EGSBF).  Malloc(-1) is the memory free now (with what
+ * as on the bare-metal edition; past that it cannot grow (EGSBF).  Malloc(-1) is the memory free now (with what
  * the kernel can reclaim).  ST-RAM and TT-RAM are one memory: Mxalloc's mode is not looked at,
  * but for its global flag.  Global memory (Mxalloc's FreeMiNT flag 0x28, or plain Malloc for an
  * ST-mode program whose note asks) is global.c's.

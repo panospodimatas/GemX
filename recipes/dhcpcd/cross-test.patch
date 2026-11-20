@@ -1,4 +1,4 @@
-# Gem-X: built on Windows, the test program is a Linux binary busybox never calls executable
+# GemX: built on Windows, the test program is a Linux binary busybox never calls executable
 --- a/configure
 +++ b/configure
 @@ -643,7 +643,7 @@

@@ -1,4 +1,4 @@
-# gtk0.py - gate gtk0 (X6d): Geany, a GTK 3 program, on Gem-X's GEM (GemBSD's N7e gate)
+# gtk0.py - gate gtk0 (X6d): Geany, a GTK 3 program, on GemX's GEM (the NetBSD edition's N7e gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -56,10 +56,10 @@ def main(argv):
             time.sleep(0.12)
 
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
-        base0.ssh('printf "Gem-X\\n" > /tmp/gtk0.txt', timeout=30)
+        base0.ssh('printf "GemX\\n" > /tmp/gtk0.txt', timeout=30)
         out = '/tmp/geany.out'
         base0.ssh('cd /tmp; (%s /X /System/bin/geany +/tmp/gtk0.txt > %s 2>&1) </dev/null >/dev/null 2>&1 &'
                   % (GEM, out), timeout=30)
@@ -83,7 +83,7 @@ def main(argv):
             r, saved = base0.ssh('cat /tmp/gtk0.txt', timeout=30)
             if 'typed on GEM' in saved:
                 break
-        check('keys typed into Scintilla, Ctrl+S saved the file', 'typed on GEM' in saved and saved.startswith('Gem-X'),
+        check('keys typed into Scintilla, Ctrl+S saved the file', 'typed on GEM' in saved and saved.startswith('GemX'),
               repr(saved[:80]))
         shot('geany-typed')
         m.keys('ctrl', 'f')

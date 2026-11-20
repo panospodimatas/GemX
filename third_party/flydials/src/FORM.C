@@ -47,7 +47,7 @@ static char altKeys[128]=
 static long
 tosversion (void)
 {
-	return 0x0400;		/* OpenTOS: no TOS in memory; its AES is 4's */
+	return 0x0400;		/* GemX: no TOS in memory; its AES is 4's */
 }
 #endif
 

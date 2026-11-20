@@ -1,4 +1,4 @@
-/* boot0init.c - X0's test program: process 1 on the first Gem-X disk (gate boot0)
+/* boot0init.c - X0's test program: process 1 on the first GemX disk (gate boot0)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

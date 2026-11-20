@@ -1,4 +1,4 @@
-# Locale::Maketext::Simple stand-in (Gem-X): Git for Windows' perl lacks the module, and
+# Locale::Maketext::Simple stand-in (GemX): Git for Windows' perl lacks the module, and
 # OpenSSL's Configure reaches it through IPC::Cmd -> Params::Check.  Only loc() is needed:
 # it fills [_1], [_2] ... with the arguments, untranslated.
 package Locale::Maketext::Simple;

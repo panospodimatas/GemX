@@ -1,5 +1,5 @@
 /*
- * keyb_sa.h - Arabic keyboard layout definition (OpenTOS, C6)
+ * keyb_sa.h - Arabic keyboard layout definition (bare-metal edition, C6)
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.

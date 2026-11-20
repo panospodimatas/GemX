@@ -1,10 +1,10 @@
-/* gemx_shim.c - what Hatari's DSP core takes from the rest of Hatari, for libdsp56k on Gem-X (tos.hyp
+/* gemx_shim.c - what Hatari's DSP core takes from the rest of Hatari, for libdsp56k on GemX (tos.hyp
  * coverage: the Falcon's DSP for libtos's Dsp_ calls)
  *
  * This file is distributed under the GPL, version 2 or at your option any later version.
  *
- * No debugger and no disassembler here: the trace and disassembly hooks answer nothing.  Gem-X's
- * libtos (lib/tos/dsp.c) reaches the core through dsp_core_* and the two memory calls dsp_cpu.c's Gem-X
+ * No debugger and no disassembler here: the trace and disassembly hooks answer nothing.  GemX's
+ * libtos (lib/tos/dsp.c) reaches the core through dsp_core_* and the two memory calls dsp_cpu.c's GemX
  * end adds.
  */
 #include <stdarg.h>

@@ -24,7 +24,7 @@
  
  /* Copy files from source_dir to fs in alphabetical order */
 +/*
-+ * Gem-X: on a host without the casefold flag (Windows) nothing can be copied,
++ * GemX: on a host without the casefold flag (Windows) nothing can be copied,
 + * so a new directory takes EXT4_CASEFOLD_FL from its parent, as the kernel's
 + * mkdir does, unless E2FS_CASEFOLD_EXACT names it: colon-separated paths
 + * relative to the source folder, e.g. /System/include.
@@ -79,7 +79,7 @@
  }
  
 +/*
-+ * Gem-X: E2FS_SPEC names a file of lines applied after populating, for what a
++ * GemX: E2FS_SPEC names a file of lines applied after populating, for what a
 + * Windows source tree can't hold:
 + *   l PATH TARGET          a symlink PATH -> TARGET
 + *   m PATH MODE UID GID    PATH's permission bits (octal) and owner
@@ -197,7 +197,7 @@
  	}
  
  	need_inode_change = (int)(root_uid != 0 || root_gid != 0 || root_perms != (mode_t)-1);
-+	/* Gem-X: E2FS_CASEFOLD_ROOT sets the root's casefold flag (chattr +F on
++	/* GemX: E2FS_CASEFOLD_ROOT sets the root's casefold flag (chattr +F on
 +	 * the empty root); create_inode.c's populate passes it on */
 +	if (getenv("E2FS_CASEFOLD_ROOT") && ext2fs_has_feature_casefold(fs->super))
 +		need_inode_change = 1;

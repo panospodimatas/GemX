@@ -9,13 +9,8 @@ using std::chrono::steady_clock;
 #ifdef _TV_UNIX
 #include <unistd.h>
 #include <fcntl.h>
-#ifdef __OPENTOS__ // OpenTOS: poll(), Fselect
-#include <poll.h>
-#include <vector>
-#else
 #include <sys/ioctl.h>
 #include <sys/select.h>
-#endif
 #endif
 
 namespace tvision
@@ -129,31 +124,7 @@ bool WakeUpEventSource::getEvent(TEvent &ev) noexcept
 /////////////////////////////////////////////////////////////////////////
 // EventWaiter
 
-#ifdef __OPENTOS__
-
-// OpenTOS: poll(), FreeMiNT's Fselect: a handle ready to be read, or at its end
-static void pollHandles(PollData &pd, int ms) noexcept
-{
-    auto &fds = pd.handles;
-    auto &states = pd.states;
-    std::vector<struct pollfd> p(fds.size());
-    for (size_t i = 0; i < fds.size(); ++i)
-    {
-        p[i].fd = fds[i];
-        p[i].events = POLLIN;
-        p[i].revents = 0;
-    }
-    if (poll(p.data(), (nfds_t) p.size(), ms) > 0)
-        for (size_t i = 0; i < fds.size(); ++i)
-        {
-            if (p[i].revents & POLLIN)
-                states[i] = psReady;
-            else if (p[i].revents & (POLLHUP | POLLERR | POLLNVAL))
-                states[i] = psDisconnect;
-        }
-}
-
-#elif defined(_TV_UNIX)
+#if defined(_TV_UNIX)
 
 static bool fdEmpty(int fd) noexcept
 {

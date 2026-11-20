@@ -1,5 +1,5 @@
 /* openlink - a link opened as a GTK program opens one (N12b3, D20): GIO's default handler for the URL's scheme
- * (gtk_show_uri's way), on Gem-X /System/GEM/libexec/openurl and the browser chosen in the Desktop's Settings.
+ * (gtk_show_uri's way), on GemX /System/GEM/libexec/openurl and the browser chosen in the Desktop's Settings.
  * The web1 gate's program.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

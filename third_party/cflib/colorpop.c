@@ -485,7 +485,7 @@ _WORD do_colorpop(_WORD x, _WORD y, _WORD act_color, _WORD planes, _WORD show_no
 	GRECT r;
 
 	nocolor_sub = show_noncolor ? 1 : 0;
-#ifdef __OPENTOS__
+#ifdef __GEMX__
 	{
 		short (ot_color_do)(const char *title, short flags, short *pen, long *rgb, const long *extra, short nextra,
 		                    short npens);

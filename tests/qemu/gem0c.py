@@ -1,4 +1,4 @@
-# gem0c.py - gate gem0c (X5c): the keys and the mouse, GEM.PRG's own, from evdev (GemBSD's N6c gate)
+# gem0c.py - gate gem0c (X5c): the keys and the mouse, GEM.PRG's own, from evdev (the NetBSD edition's N6c gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -50,7 +50,7 @@ def main(argv):
     m = base0.Machine(disk, 8, gem=True)
     ssh = base0.ssh
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         r, o = ssh('ls /System/GEM/share/keymaps | wc -l; stat -f "%Su" /dev/input/event0 /dev/input/event1')
         lines = o.split('\n')

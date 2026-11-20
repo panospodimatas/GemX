@@ -2,7 +2,7 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * GemBSD's own: a stream read whole into a buffer of malloc's, its length in *length, NULL on
+ * The NetBSD edition's own: a stream read whole into a buffer of malloc's, its length in *length, NULL on
  * an error (errno set).  gperf reads its input with it; flags (gnulib's RF_BINARY,
  * RF_SENSITIVE) do not matter here: the stream is binary already (tools\host\binmode.c).
  */

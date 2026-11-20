@@ -1,5 +1,5 @@
 # usr0.py - gate usr0 (X5): several people (D22) -- logging in and out, each one's own, admins
-# (GemBSD's N11c gate)
+# (the NetBSD edition's N11c gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -85,7 +85,7 @@ def main(argv):
     # ---- GEM off: bob made, the login form asked for, all through admind ----
     m = base0.Machine(disk, 15, gem=True)
     try:
-        check('GEM.OFF: INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('GEM.OFF: INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('GEM.OFF: SSH', base0.ssh_ready())
         base0.ssh('mkdir -p ~/gemt')
         check('admintest and logout copied to ~/gemt', all(gem0a.put(p, 'gemt/' + n) for n, p in progs.items()))
@@ -152,10 +152,10 @@ def main(argv):
         return people, refused
 
     try:
-        check('GEM on: INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('GEM on: INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('GEM on: SSH', base0.ssh_ready())
         m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
-        check("INIT's sessiond: the login form shown", m.wait_for(r'^Gem-X SESSION: the login form shown$', 60))
+        check("INIT's sessiond: the login form shown", m.wait_for(r'^GemX SESSION: the login form shown$', 60))
         gem_log(r'^LOGIN: person bob at', 60)
         time.sleep(1)
         m.screendump(os.path.join(OUT, 'login.ppm'))
@@ -165,7 +165,7 @@ def main(argv):
         people, refused = log_in('gate', PW_GATE, wrong='wrong-one')
         check('the login form lists gate and bob (%s)' % ', '.join(people), 'gate' in people and 'bob' in people)
         check('a wrong password refused', refused)
-        check("the right password: the gate person's session", m.wait_for(r'^Gem-X SESSION: GEM started as gate$', 60))
+        check("the right password: the gate person's session", m.wait_for(r'^GemX SESSION: GEM started as gate$', 60))
         text = gem_log(r'^DESKTOP: icon', 60)
         check("the gate person's Desktop started", 'DESKTOP: icon' in text, text[-300:])
         o = owners()
@@ -182,15 +182,15 @@ def main(argv):
 
         # the gate person logs out (their ssh session ends with them)
         base0.ssh('~/gemt/logout', timeout=30)
-        check("the gate person logged out: the session ended", m.wait_for(r"^Gem-X SESSION: gate's session ended", 60))
-        check('the login form shown again', m.wait_for(r'^Gem-X SESSION: the login form shown$', 60))
+        check("the gate person logged out: the session ended", m.wait_for(r"^GemX SESSION: gate's session ended", 60))
+        check('the login form shown again', m.wait_for(r'^GemX SESSION: the login form shown$', 60))
         time.sleep(3)
         r, n = base0.ssh(GEMPROCS % 'gate', user='bob', timeout=30)
         check("the gate person's GEM programs ended (%s left)" % n.strip(), n.strip() == '0', n)
         o = owners()
         check("the devices _gem's again (%s)" % ', '.join(sorted(o)), o == {'92'})
         people, _ = log_in('bob', PW_BOB)
-        check('bob logged in: his session', m.wait_for(r'^Gem-X SESSION: GEM started as bob$', 60))
+        check('bob logged in: his session', m.wait_for(r'^GemX SESSION: GEM started as bob$', 60))
         time.sleep(2)
         o = owners()
         check("the devices bob's (%s)" % ', '.join(sorted(o)), o == {'1001'})

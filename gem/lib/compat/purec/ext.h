@@ -1,5 +1,5 @@
-/* OpenTOS -- Pure C's <ext.h>: its extras to the C library (C9b6d; OpenTOS's
- * without its DOS headers: OpenTOS has no DOS) -- max and min, the
+/* GemX -- Pure C's <ext.h>: its extras to the C library (C9b6d; the bare-metal edition's
+ * without its DOS headers: GemX has no DOS) -- max and min, the
  * case-blind compares, numbers to text, a file's length, delay and sleep.
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -48,7 +48,7 @@ static inline long filelength(int fd)
     return fstat(fd, &st) ? -1L : (long)st.st_size;
 }
 
-/* delay: milliseconds -- libopentos's, <conio.h>'s too (C9b6e) */
+/* delay: milliseconds -- libgemx's, <conio.h>'s too (C9b6e) */
 void delay(unsigned ms);
 
 #endif

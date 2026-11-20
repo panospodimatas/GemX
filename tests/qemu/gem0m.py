@@ -1,5 +1,5 @@
 # gem0m.py - gate gem0m (X6i): one look, one language (D19) -- theme, font and language changed once in
-# the settings; a GEM program, a NAppGUI program and Geany follow; one text stack (GemBSD's N8d gate)
+# the settings; a GEM program, a NAppGUI program and Geany follow; one text stack (the NetBSD edition's N8d gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -18,7 +18,7 @@
 #     next start: Geany started again by GEM.PRG (tests/gem/launch.c) comes up in Greek.
 #   - One text stack: a Greek line with an Arabic word in a GEM window (libvdi: FreeType, FriBidi) and a
 #     GTK window (Pango: HarfBuzz, FriBidi), the same faces by fontconfig -- the screenshot shows both.
-# (GemBSD's check of Greek number and date formats is left out: they are the C library's locale data,
+# (The NetBSD edition's check of Greek number and date formats is left out: they are the C library's locale data,
 # which NetBSD has and musl does not -- musl translates messages, its formats stay C's.)
 # Screenshots of each are kept in out\gem0m.
 import os, re, shutil, sys, time
@@ -87,13 +87,13 @@ def main(argv):
         base0.png_from_ppm(os.path.join(OUT, name + '.ppm'), os.path.join(OUT, name + '.png'))
 
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
         base0.ssh('mkdir -p ~/gemt')
         check('the test programs copied to ~/gemt', all(gem0a.put(p, 'gemt/' + n) for n, p in progs.items()))
         base0.ssh('rm -f ~/.config/gemx/THEME.INF ~/.config/gemx/LANG.INF; printf "One look, one language\\n" > '
-                  '/tmp/gem0m.txt; printf "Gem-X\\n" > /tmp/np.txt', timeout=30)
+                  '/tmp/gem0m.txt; printf "GemX\\n" > /tmp/np.txt', timeout=30)
         base0.ssh('cd /tmp; (GTK_GEMX_MENU_TRACE=1 NAPPGUI_TRACE=1 %s /X %s +/T %s +/tmp/np.txt %s +/tmp/gem0m.txt '
                   '> %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, DESKTOP, NOTEPAD, GEANY, LOG), timeout=30)
         log(r'^GTKGEM: theme TOS-X4$', 120)

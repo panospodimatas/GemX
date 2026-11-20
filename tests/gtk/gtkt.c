@@ -212,7 +212,7 @@ int main(int argc, char **argv)
     GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 8);
     gtk_container_set_border_width(GTK_CONTAINER(box), 12);
     label = gtk_label_new(NULL);
-    gtk_label_set_markup(GTK_LABEL(label), "<b>GTK 3</b> on Gem-X's GEM \xce\x93\xce\xb5\xce\xb9\xce\xb1");  /* "Γεια" */
+    gtk_label_set_markup(GTK_LABEL(label), "<b>GTK 3</b> on GemX's GEM \xce\x93\xce\xb5\xce\xb9\xce\xb1");  /* "Γεια" */
     entry = gtk_entry_new();
     check = gtk_check_button_new_with_label("A check button");
     button = gtk_button_new_with_label("Click me");

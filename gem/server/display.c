@@ -1,12 +1,12 @@
-/* Gem-X -- GEM.PRG's display: the screen every program draws in, shown through DRM/KMS (X5;
- * GemBSD's display.c, N6b, plan D16).
+/* GemX -- GEM.PRG's display: the screen every program draws in, shown through DRM/KMS (X5;
+ * the NetBSD edition's display.c, N6b, plan D16).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * The screen is a memfd of XRGB8888 (gemsys.c) with a page of dirty tiles after it: each
  * program's libvdi marks the tiles it draws in (vdi_mark), the cursor's too.  GEM.PRG copies the
  * marked tiles to the display (display_kms.c).  On Linux every display is a DRM device: a GPU's
  * driver, or simpledrm on the firmware's frame buffer (QEMU's, a machine before its GPU driver
- * loads) -- so there is one way, KMS, where GemBSD had wscons' frame buffer beside it.  While GEM
+ * loads) -- so there is one way, KMS, where the NetBSD edition had wscons' frame buffer beside it.  While GEM
  * runs, the Linux console of the terminal it runs on is in graphics mode (KD_GRAPHICS: fbcon
  * draws no text and no cursor over the screen) and gets text mode back when it ends.
  * $GEM_DISPLAY names a DRM device; none (a machine without one, the device not the person's, or

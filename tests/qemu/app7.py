@@ -95,7 +95,7 @@ def main(argv):
                   % (GEM, prg, args, log), timeout=30)
 
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
         r, out = base0.ssh('for a in Reminders Notes; do B=/Applications/$a.gbx; ls $B; cat $B/$a.inf; ls $B/RESOURCE; done',
                            timeout=30)

@@ -1,4 +1,4 @@
-/* sys/sendfile.h - copy between files for host programs on Windows (Gem-X); in winhost.c */
+/* sys/sendfile.h - copy between files for host programs on Windows (GemX); in winhost.c */
 #ifndef GEMX_SYS_SENDFILE_H
 #define GEMX_SYS_SENDFILE_H
 

@@ -1,4 +1,4 @@
-/* proc.c - GEMDOS's processes: Pexec, Pterm, the waits, the ids, Shutdown (X3; GemBSD's
+/* proc.c - GEMDOS's processes: Pexec, Pterm, the waits, the ids, Shutdown (X3; the NetBSD edition's
  * sys/tos/tos_proc.c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later

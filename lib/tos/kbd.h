@@ -7,7 +7,7 @@
  *	(scan code, character) pairs ended by a 0, or 128 entries with
  *	DUAL_KEYBOARD; the dead keys' tables.  The US layout is built in
  *	(tos_keyb_us.h, EmuTOS's bios/keyb_us.h); the others are files,
- *	OpenTOS's .KBD format (N4b).
+ *	the bare-metal edition's .KBD format (N4b).
  */
 #ifndef _TOS_TOS_KBD_H_
 #define _TOS_TOS_KBD_H_

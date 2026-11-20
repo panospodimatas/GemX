@@ -1,10 +1,10 @@
-# gem68.py - gate gem68 (X12): Atari programs on Gem-X -- GEM68 (Musashi's 68030), C:, binfmt_misc
+# gem68.py - gate gem68 (X12): Atari programs on GemX -- GEM68 (Musashi's 68030), C:, binfmt_misc
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tests\qemu\gem68.py [DISK]
 #
-# A copy of the base0 disk boots with a display and QEMU's HD Audio (its output a WAV file here).  OpenTOS's G11
+# A copy of the base0 disk boots with a display and QEMU's HD Audio (its output a WAV file here).  The bare-metal edition's G11
 # test programs (tests/68k/mkprogs.py, assembled here by tools/asm68.py) go to the gate person's ~/Atari, C:'s
 # folder.  As the gate person, over SSH and at the keyboard:
 #   - /System/GEM/libexec/GEM68.PRG there; the kernel's binfmt_misc has INIT's GEM68 rule (magic 601Ah, F);
@@ -13,7 +13,7 @@
 #     Falcon030 with its 68881), SPEED.TOS (Musashi's speed: its exit code the 200 Hz ticks of 9 million
 #     instructions), TONE68.TOS (the Falcon's DMA sound and the YM2149);
 #   - C:'s old view: DIR.TOS lists its root, a long name upper case 8.3;
-#   - GEMWIN.PRG under GEM.PRG /X: its alert answered, its window with "Atari on OpenTOS" (screenshot), a key
+#   - GEMWIN.PRG under GEM.PRG /X: its alert answered, its window with "Atari on GemX" (screenshot), a key
 #     closes it, GEM.PRG /X ends;
 #   - QEMU's WAV: TONE68's 1001 Hz and 440 Hz.
 # A screenshot in out\gem68.
@@ -72,7 +72,7 @@ def main(argv):
         os.remove(wav)
     m = base0.Machine(disk, 123, gem=True, wav=wav)
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
         r, out = base0.ssh('ls -l /System/GEM/libexec/GEM68.PRG; cat /proc/sys/fs/binfmt_misc/GEM68', timeout=30)
         check("GEM68.PRG there; binfmt_misc's GEM68 rule (magic 601a, F) INIT's",

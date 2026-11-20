@@ -1,15 +1,15 @@
 /*
- * OpenTOS -- the appearance theme: how the system looks, as data (G6c,
+ * GemX -- the appearance theme: how the system looks, as data (G6c,
  * design.md D73).
  * SPDX-License-Identifier: MIT
  *
- * GEM-NT's theme engine, the same author's, made OpenTOS's.  One file says
+ * GEM-NT's theme engine, the same author's, made GemX's.  One file says
  * what every part of the screen the SYSTEM draws looks like -- GEM.PRG's
  * menu bar and window frames, the AES's objects and dialogs, NAPPAES.SLB's
  * widgets, the Desktop's windows and dock -- and all of them read the
  * same file through this code, so they cannot disagree:
  *
- *   /System/GEM/share/themes/<name>.theme   a theme (OpenTOS: OpenTOS's C:\GEM\THEMES)
+ *   /System/GEM/share/themes/<name>.theme   a theme (the bare-metal edition: C:\GEM\THEMES)
  *   /System/GEM/share/themes/current        the machine's choice
  *   ~/.config/gemx/THEME.INF             the person's, written by the settings
  *   OT_THEME=<name or path>        a theme outright; neither is read
@@ -39,12 +39,12 @@
  * own colours are not the theme's business: what it gives the AES is
  * GEM's PAPER and INK, the selection and the buttons.
  */
-#ifndef OPENTOS_THEME_H
-#define OPENTOS_THEME_H
+#ifndef GEMX_THEME_H
+#define GEMX_THEME_H
 
-#define THEME_DIR       "/System/GEM/share/themes"  /* GemBSD: the system's themes (plan, section 5) */
+#define THEME_DIR       "/System/GEM/share/themes"  /* the system's themes (plan, section 5) */
 #define THEME_DIR_ROM   "/System/GEM/share/themes"
-#define THEME_USER_FILE ".config/gemx/THEME.INF"   /* GemBSD: the person's choice (D58), in $HOME */
+#define THEME_USER_FILE ".config/gemx/THEME.INF"   /* the person's choice (D58), in $HOME */
 #define THEME_DPI      96
 
 enum theme_color {
@@ -72,7 +72,7 @@ enum theme_color {
     TC_DESKTOP, TC_DESKTOP_TEXT,
     TC_FM_SELECTION, TC_FM_SIDE, TC_FM_BAR, TC_FM_PLATE, TC_FM_LINE,
     TC_FM_HEAD, TC_FM_DIM,
-    TC_TITLE_LINES,         /* GemBSD (N7i): the top window's title pinstripes; title-text's if not given */
+    TC_TITLE_LINES,         /* N7i: the top window's title pinstripes; title-text's if not given */
     TC_COUNT
 };
 
@@ -91,7 +91,7 @@ enum theme_metric {
      */
     TM_BUTTON_RADIUS, TM_BUTTON_FRAME, TM_BUTTON_DEFAULT_FRAME, TM_DIALOG_FRAME,
     /*
-     * OpenTOS's (D73): BEVEL, the depth in pixels of the 3D edges TOS 4
+     * GemX's (D73): BEVEL, the depth in pixels of the 3D edges TOS 4
      * drew (OF_FL3DIND, OF_FL3DACT, OF_FL3DBAK) -- 0 flat, 1 Classic's;
      * DESKTOP_PATTERN, GEM's fill pattern for the desktop's ground (0
      * solid, 4 GEM's own); TITLE_LINES, the top window's name bar lined
@@ -101,7 +101,7 @@ enum theme_metric {
     TM_BEVEL, TM_DESKTOP_PATTERN, TM_TITLE_LINES, TM_TROUGH_PATTERN,
     /* BOX_STYLE: how a bevel is drawn -- 0 TOS 4's one-pixel edges, 2 TOS4's:
      * TOS 4 as TOS-X4 draws it, everything (tosbox.h; TOS4, D100).  1, FLTK's
-     * gtk+ boxes, went with ClassicPlus (GemBSD) */
+     * gtk+ boxes, went with ClassicPlus (NetBSD edition) */
     TM_BOX_STYLE,
     /* The sizes of NappAES's widgets, in pixels, 0 for a widget's own (the
      * ones a theme does not set): Classic takes Windows 2000's (ReactOS's,
@@ -151,8 +151,8 @@ struct theme_font_spec {
 struct theme {
     char name[64];
     char label[64];         /* as a person reads it: "TOS4", or ""        */
-    char gtk_theme[64];     /* GemBSD (D18): the GTK theme it is paired with, "TOS-X4", or "" */
-    int  gtk_colors;        /* GemBSD (D19): the colours it left to that theme's @define-color names */
+    char gtk_theme[64];     /* D18: the GTK theme it is paired with, "TOS-X4", or "" */
+    int  gtk_colors;        /* D19: the colours it left to that theme's @define-color names */
     char path[256];         /* the file read, or "" for the defaults      */
     int  keys;              /* how many keys it set                       */
     int  unknown;           /* and how many it had that mean nothing      */
@@ -199,7 +199,7 @@ int theme_choose(const char *dir, const char *user, const char *name,
 /* The person's choice file: ~/.config/gemx/THEME.INF. */
 const char *theme_user_file(void);
 
-/* GemBSD (D19, N7i): where the GTK themes are -- <dir>/<gtk_theme>/gtk-3.0/gtk.css */
+/* D19, N7i: where the GTK themes are -- <dir>/<gtk_theme>/gtk-3.0/gtk.css */
 #define THEME_GTK_DIR "/System/share/themes"
 const char *theme_dir(void);              /* /System/GEM/share/themes, else THEME_DIR_ROM */
 
@@ -221,7 +221,7 @@ void theme_chosen(char *theme, char *scheme, char *accent, size_t n);
 int theme_save_choice(const char *theme, const char *scheme, const char *accent);
 
 /*
- * GemBSD (D19, N8d): the text font of GTK's programs (NAppGUI's among them), chosen in the settings beside the
+ * D19, N8d: the text font of GTK's programs (NAppGUI's among them), chosen in the settings beside the
  * theme -- THEME.INF's `font = Noto Sans 11`, Pango's way of naming one; "" when none was chosen.  GTK follows it
  * on AP_THEME (gtk-font-name).  The AES's own text stays its system font in its cell (D53).
  */
@@ -229,7 +229,7 @@ void theme_chosen_font(char *font, size_t n);
 int theme_save_font(const char *font);
 
 /*
- * GemBSD (2026-11-11): the person's desktop colour over any theme's -- THEME.INF's `desktop = #rrggbb` and
+ * 2026-11-11: the person's desktop colour over any theme's -- THEME.INF's `desktop = #rrggbb` and
  * `desktop-text = #rrggbb` (its labels'), Appearance's Desktop colour; none: the theme's own.  theme_desktop_from
  * reads a choice file's ("" each when it has none); theme_save_desktop writes the person's ("" both: the theme's).
  */
@@ -238,7 +238,7 @@ int theme_save_desktop(const char *bg, const char *fg);
 void theme_person_desktop(struct theme *t, const char *user);
 
 /*
- * GemBSD (D19, N7j): the mouse's and keyboard's settings, ~/.config/gemx/INPUT.INF -- "dclick"
+ * D19, N7j: the mouse's and keyboard's settings, ~/.config/gemx/INPUT.INF -- "dclick"
  * (evnt_dclick's speed 0-4, GEM.PRG's at its start; GTK's gtk-double-click-time 150 + (4 - speed) * 80 ms)
  * and "blink" (the text cursor's, 1 or 0: the Console's and GTK's gtk-cursor-blink).  A change is told to
  * every program with AP_INPUT.

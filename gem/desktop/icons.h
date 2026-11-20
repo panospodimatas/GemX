@@ -1,4 +1,4 @@
-/* OpenTOS -- the Desktop's icons, made by tools/mkicons.py: do not edit.
+/* GemX -- the Desktop's icons, made by tools/mkicons.py: do not edit.
  * SPDX-License-Identifier: GPL-2.0-or-later */
 #ifndef DESKTOP_ICONS_H
 #define DESKTOP_ICONS_H

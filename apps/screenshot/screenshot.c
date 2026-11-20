@@ -1,5 +1,5 @@
 /*
- * screenshot.c - SCREENSHOT.PRG, Gem-X's screenshots (X11f3; D23): GEM's screen, or its front window, as a PNG
+ * screenshot.c - SCREENSHOT.PRG, GemX's screenshots (X11f3; D23): GEM's screen, or its front window, as a PNG
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

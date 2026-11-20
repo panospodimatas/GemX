@@ -1,4 +1,4 @@
-/* OpenTOS -- G5g3's test: MagiC's file and font selectors (FSLX.PRG).
+/* GemX -- G5g3's test: MagiC's file and font selectors (FSLX.PRG).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Linked with -laes -lvdi; GEM.PRG starts it (GEMVDI /X FSLX.PRG).  The
@@ -14,7 +14,7 @@
  * fslx_evnt in a window, a name clicked and OK; fslx_set_flags.  Each
  * check prints "G5X ok: ..." or "G5X FAIL: ...".
  */
-#include "g5screen.h"     /* OpenTOS: the screen, sleeping */
+#include "g5screen.h"     /* the screen, sleeping */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>

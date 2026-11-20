@@ -3,11 +3,11 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * OpenTOS's, GemBSD's too (N8c): its build on Windows has no flex or bison either.
+ * The bare-metal edition's, the NetBSD edition's too (N8c): its build on Windows has no flex or bison either.
  *
  * libnslog reads a filter's text ("(level:WARNING || cat:jserrors)")
  * with a flex lexer and a bison parser (src/filter-lexer.l,
- * filter-parser.y) that OpenTOS's build cannot make.  This is the same
+ * filter-parser.y) that the bare-metal edition's build cannot make.  This is the same
  * language by recursive descent, behind the four calls src/filter.c's
  * nslog_filter_from_text makes (filter__scan_string,
  * filter_push_buffer_state, filter_parse, filter_lex_destroy), with

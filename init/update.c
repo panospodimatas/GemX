@@ -1,4 +1,4 @@
-/*	update.c - Gem-X's updater (X8c; GemBSD's N11): a signed system written
+/*	update.c - GemX's updater (X8c; the NetBSD edition's N11): a signed system written
  *	into the other slot, tried once at the next start, confirmed by INIT or
  *	rolled back
  *
@@ -27,17 +27,17 @@
  *	                           restarted on it
  *
  *	An update file, as tools/mkupdate.py writes it:
- *	  Gem-X update 1                 text lines, LF
+ *	  GemX update 1                 text lines, LF
  *	  version = 0.8.1                the system's (/System/GEM/share/SystemVersion)
  *	  size = N                       the slot's image, bytes (a multiple of 4096)
  *	  sha256 = HEX                   the image's
- *	  kernel.a = N HEX               the kernel for Gem-X-A, its size and SHA-256
- *	  kernel.b = N HEX               the kernel for Gem-X-B
+ *	  kernel.a = N HEX               the kernel for GemX-A, its size and SHA-256
+ *	  kernel.b = N HEX               the kernel for GemX-B
  *	  signer = BASE64                the signing key's DER (SubjectPublicKeyInfo)
  *	  signature = BASE64             ECDSA P-256 (SHA-256, DER) over the lines above it
  *	  (an empty line)
  *	  the image, kernel A, kernel B, gzip
- *	The signer must be trusted (sysseal.h: Gem-X's keys, and with the
+ *	The signer must be trusted (sysseal.h: GemX's keys, and with the
  *	developer setting the person's own).  Nothing is written before the whole
  *	stream has been read and its checksums found to be the signed ones; the
  *	slot is read back and checked once written.
@@ -45,9 +45,9 @@
  *	Each slot's kernel holds the slot's dm-verity table in its built-in
  *	command line (CMDLINE_OVERRIDE: the firmware's options are not read), so
  *	a kernel and its slot are one signed thing.  The slots are the GPT's
- *	Gem-X-A and Gem-X-B; the one running is the one /proc/cmdline names.  The
+ *	GemX-A and GemX-B; the one running is the one /proc/cmdline names.  The
  *	firmware starts EFI/GEMX/A.EFI or B.EFI through its boot entries Boot0A00
- *	("Gem-X A") and Boot0B00 ("Gem-X B"), which this program makes; a trial
+ *	("GemX A") and Boot0B00 ("GemX B"), which this program makes; a trial
  *	is one start through BootNext, and a confirmed slot goes first in
  *	BootOrder (its kernel also copied to EFI/BOOT/BOOTX64.EFI, the fallback
  *	path).  The EFI partition is mounted at /run/esp only while it changes.
@@ -106,9 +106,9 @@
 #define E_REFUSED	18	/* a rollback to a slot that failed, or none to roll back to */
 #define E_OLDER		19	/* a system not newer than the one running (no downgrade) */
 
-static const char *const SLOT_NAME[2] = { "Gem-X-A", "Gem-X-B" };
+static const char *const SLOT_NAME[2] = { "GemX-A", "GemX-B" };
 static const char *const SLOT_KERNEL[2] = { "EFI/GEMX/A.EFI", "EFI/GEMX/B.EFI" };
-static const char *const SLOT_LABEL[2] = { "Gem-X A", "Gem-X B" };
+static const char *const SLOT_LABEL[2] = { "GemX A", "GemX B" };
 static const uint16_t SLOT_ENTRY[2] = { 0x0A00, 0x0B00 };
 
 static int background;
@@ -129,11 +129,11 @@ static void say(const char *fmt, ...)
 	if (background) {
 		int c = open("/dev/console", O_WRONLY | O_NOCTTY | O_CLOEXEC);
 		if (c >= 0) {
-			dprintf(c, "Gem-X UPDATE: %s\n", msg);
+			dprintf(c, "GemX UPDATE: %s\n", msg);
 			close(c);
 		}
 	} else {
-		printf("Gem-X UPDATE: %s\n", msg);
+		printf("GemX UPDATE: %s\n", msg);
 		fflush(stdout);
 	}
 	if ((f = fopen(LOG, "a")) != NULL) {
@@ -241,11 +241,11 @@ static int find_parts(void)
 	}
 	closedir(d);
 	if (!esp.dev[0] || !slot[0].dev[0] || !slot[1].dev[0]) {
-		say("the partitions EFI, Gem-X-A and Gem-X-B: not all found");
+		say("the partitions EFI, GemX-A and GemX-B: not all found");
 		return -1;
 	}
 	if (read_text("/proc/cmdline", cmd, sizeof(cmd)) > 0)
-		running = strstr(cmd, "PARTLABEL=Gem-X-B") ? 1 : strstr(cmd, "PARTLABEL=Gem-X-A") ? 0 : -1;
+		running = strstr(cmd, "PARTLABEL=GemX-B") ? 1 : strstr(cmd, "PARTLABEL=GemX-A") ? 0 : -1;
 	if (running < 0) {
 		say("the slot running: not in /proc/cmdline");
 		return -1;
@@ -299,7 +299,7 @@ static int write_state(void)
 	mkdir(STATE_DIR, 0700);
 	if ((f = fopen(STATE ".new", "w")) == NULL)
 		return -1;
-	fprintf(f, "# Gem-X's updater (X8c): a trial of a new system, a slot whose trial failed\n");
+	fprintf(f, "# GemX's updater (X8c): a trial of a new system, a slot whose trial failed\n");
 	if (st.trial[0])
 		fprintf(f, "trial = %s\nfrom = %s\nversion = %s\n", st.trial, st.from, st.version);
 	if (st.failed[0])
@@ -639,7 +639,7 @@ static int read_header(int fd, struct header *h)
 
 	memset(h, 0, sizeof(*h));
 	n = pread(fd, h->text, sizeof(h->text) - 1, 0);
-	if (n <= 0 || strncmp(h->text, "Gem-X update 1\n", 15) != 0)
+	if (n <= 0 || strncmp(h->text, "GemX update 1\n", 14) != 0)
 		return -1;
 	h->text[n] = 0;
 	if ((end = strstr(h->text, "\n\n")) == NULL)
@@ -809,7 +809,7 @@ static int open_update(const char *path, struct header *h)
 		return -E_NOFILE;
 	}
 	if (read_header(fd, h) != 0) {
-		say("%s: not a Gem-X update file", path);
+		say("%s: not a GemX update file", path);
 		close(fd);
 		return -E_NOFILE;
 	}
@@ -820,7 +820,7 @@ static int open_update(const char *path, struct header *h)
 		close(fd);
 		return r == SEAL_UNTRUSTED ? -E_UNTRUSTED : -E_SIGNATURE;
 	}
-	say("%s: Gem-X %s, signed by %s", path, h->version, who);
+	say("%s: GemX %s, signed by %s", path, h->version, who);
 	return fd;
 }
 
@@ -861,7 +861,7 @@ static int cmd_install(const char *path)
 	 * bring back what a newer one fixed) */
 	version(now, sizeof(now));
 	if (isdigit((unsigned char)h.version[0]) && isdigit((unsigned char)now[0]) && version_cmp(h.version, now) <= 0) {
-		say("%s: refused: Gem-X %s is not newer than the running %s", path, h.version, now);
+		say("%s: refused: GemX %s is not newer than the running %s", path, h.version, now);
 		close(fd);
 		return E_OLDER;
 	}
@@ -889,7 +889,7 @@ static int cmd_install(const char *path)
 		close(fd);
 		return E_SLOT;
 	}
-	say("writing Gem-X %s into %s (%s)", h.version, SLOT_NAME[other], slot[other].dev);
+	say("writing GemX %s into %s (%s)", h.version, SLOT_NAME[other], slot[other].dev);
 	rc = inflate_all(fd, &h, to, other, &kernel);
 	close(fd);
 	if (rc == E_OK && (fsync(to) != 0 || read_back(to, &h) != 0)) {
@@ -929,7 +929,7 @@ static int cmd_install(const char *path)
 	if (strcmp(st.failed, SLOT_NAME[other]) == 0)
 		st.failed[0] = 0;
 	write_state();
-	say("Gem-X %s is in %s: it is tried at the next start", h.version, SLOT_NAME[other]);
+	say("GemX %s is in %s: it is tried at the next start", h.version, SLOT_NAME[other]);
 	return E_OK;
 }
 
@@ -965,7 +965,7 @@ static int cmd_status(void)
 	read_state();
 	efivars();
 	int b = order_slot();
-	printf("running: %s (%s), Gem-X %s\n", SLOT_NAME[running], slot[running].dev, version(v, sizeof(v)));
+	printf("running: %s (%s), GemX %s\n", SLOT_NAME[running], slot[running].dev, version(v, sizeof(v)));
 	printf("other: %s (%s), %llu MB%s\n", SLOT_NAME[!running], slot[!running].dev,
 	    (unsigned long long)(slot[!running].sectors >> 11),
 	    strcmp(st.failed, SLOT_NAME[!running]) == 0 ? ", its trial failed" : "");
@@ -974,7 +974,7 @@ static int cmd_status(void)
 		printf("next start only: %s\n", next == SLOT_ENTRY[0] ? SLOT_NAME[0] : next == SLOT_ENTRY[1] ?
 		    SLOT_NAME[1] : "another entry");
 	if (st.trial[0])
-		printf("trial: %s, Gem-X %s, from %s\n", st.trial, st.version, st.from);
+		printf("trial: %s, GemX %s, from %s\n", st.trial, st.version, st.from);
 	printf("developer setting (own keys): %s\n", seal_own_keys() ? "on" : "off");
 	return E_OK;
 }
@@ -1018,7 +1018,7 @@ static void confirm(void)
 		say("BootOrder could not be changed: %s stays a trial's", st.trial);
 	else {
 		fallback_kernel();
-		say("%s confirmed: Gem-X %s", st.trial, st.version);
+		say("%s confirmed: GemX %s", st.trial, st.version);
 		st.trial[0] = st.from[0] = st.version[0] = 0;
 		write_state();
 	}
@@ -1050,7 +1050,7 @@ static int cmd_boot(void)
 		say("the boot entries could not be made");
 	read_state();
 	if (!st.trial[0]) {
-		say("running %s, Gem-X %s", SLOT_NAME[running], version(v, sizeof(v)));
+		say("running %s, GemX %s", SLOT_NAME[running], version(v, sizeof(v)));
 		if (order_slot() < 0)	/* the first start: the firmware started its fallback path */
 			order_first(running);
 		return E_OK;

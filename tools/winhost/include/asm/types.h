@@ -1,4 +1,4 @@
-/* asm/types.h - the Linux UAPI integer types for host programs on Windows (Gem-X)
+/* asm/types.h - the Linux UAPI integer types for host programs on Windows (GemX)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

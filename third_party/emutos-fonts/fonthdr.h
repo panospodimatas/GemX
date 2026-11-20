@@ -1,12 +1,12 @@
 /*
- * fonthdr.h - EmuTOS's font header, for its ST system fonts in libtos (Gem-X's Line-A, tos.hyp coverage)
+ * fonthdr.h - EmuTOS's font header, for its ST system fonts in libtos (GemX's Line-A, tos.hyp coverage)
  *
  * Copyright (C) The EmuTOS development team
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
  *
- * Gem-X: EmuTOS's include/fonthdr.h (by way of OpenTOS), its types given here; the font files
+ * GemX: EmuTOS's include/fonthdr.h (by way of the bare-metal edition), its types given here; the font files
  * (fnt_st_*.c, fnt_off_*.c) are EmuTOS's unchanged.  The structure is Line-A's FONT_HDR (<linea.h>).
  */
 #ifndef FONTHDR_H

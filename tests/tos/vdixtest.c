@@ -1,6 +1,6 @@
 /*	vdixtest.c - gate gemlib0's VDI dialects program: NVDI 5's colours and tables, EdDI's off-screen bitmaps,
  *	NVDI's Bezier curves and font calls, MATRIX's true colour, vr_transfer_bits, the printers' escapes,
- *	from a program recompiled for Gem-X (libvdi's vdix.c)
+ *	from a program recompiled for GemX (libvdi's vdix.c)
  *
  *	SPDX-License-Identifier: GPL-2.0-or-later
  *

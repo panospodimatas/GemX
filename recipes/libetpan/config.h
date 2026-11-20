@@ -1,9 +1,9 @@
-/* config.h - libetpan 1.9.4's configuration for Gem-X (X11c; GemBSD's N17c)
+/* config.h - libetpan 1.9.4's configuration for GemX (X11c; the NetBSD edition's N17c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * libetpan's archive is a git tag without configure (and the Windows host has no autoreconf), so configure.ac's
- * answers are written here by hand, as its run would give them on Linux with musl and the options Gem-X takes:
+ * answers are written here by hand, as its run would give them on Linux with musl and the options GemX takes:
  * OpenSSL (the system's) for its streams' TLS, zlib (IMAP COMPRESS), IPv6, threads, iconv (musl's); no SASL,
  * Berkeley DB cache, curl or expat (the feed driver: Claws' RSS plugin is not built).
  * tools/mail.py build_etpan compiles with it and makes libetpan-config.h from it as libetpan's make does.

@@ -1,25 +1,25 @@
 # upd0.py - gate upd0 (X8c): signed A/B updates -- a system written into the other slot, tried once
-# (BootNext), confirmed (BootOrder) or rolled back; tampered and older files refused (GemBSD's N11 gate)
+# (BootNext), confirmed (BootOrder) or rolled back; tampered and older files refused (the NetBSD edition's N11 gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tests\qemu\upd0.py [DISK]
 #
-# DISK (default the base0 disk, Gem-X 0.8.0 in both slots) and V2.UPD, made here by tools\mkdisk.py update
-# (the same system as Gem-X 0.8.1, signed with the gates' system key, claudelocal\gemx\keys\system-gate.pem,
+# DISK (default the base0 disk, GemX 0.8.0 in both slots) and V2.UPD, made here by tools\mkdisk.py update
+# (the same system as GemX 0.8.1, signed with the gates' system key, claudelocal\gemx\keys\system-gate.pem,
 # whose public half every slot has as /System/GEM/share/keys/GEMX.PEM).  From V2.UPD's header four small
 # files are made: OTHER.UPD (signed by a key the machine does not trust), SIGNED.UPD (its version changed
-# after signing), SAME.UPD (signed, but Gem-X 0.8.0: not newer), BIG.UPD (signed, a system larger than the
+# after signing), SAME.UPD (signed, but GemX 0.8.0: not newer), BIG.UPD (signed, a system larger than the
 # slot).  They go to /tmp over SSH; the gate person (an admin) asks admind's UPDATE, which runs
 # /System/libexec/update as root.  The machine is started seven times (QEMU ends at each restart; the
 # firmware's variables, efivars.fd, are kept between them):
-#   1. slot A, Gem-X 0.8.0: the updater made the boot entries Boot0A00 and Boot0B00 and put A first; the
+#   1. slot A, GemX 0.8.0: the updater made the boot entries Boot0A00 and Boot0B00 and put A first; the
 #      refusals -- OTHER.UPD not trusted (13), SIGNED.UPD's signature (14), SAME.UPD not newer (19),
 #      BIG.UPD larger than the slot (16), V2.UPD with a byte of its packed system changed (15) -- nothing
 #      on trial; V2.UPD installed into B, BootNext B, a trial
-#   2. slot B (the kernel's command line), Gem-X 0.8.1, the trial confirmed at once (GEM off): B first in
+#   2. slot B (the kernel's command line), GemX 0.8.1, the trial confirmed at once (GEM off): B first in
 #      BootOrder; update rollback puts A first
-#   3. slot A, Gem-X 0.8.0 again; GEM on (GEM.OFF away through admind) and V2.UPD installed into B again
+#   3. slot A, GemX 0.8.0 again; GEM on (GEM.OFF away through admind) and V2.UPD installed into B again
 #   4. slot B on trial with GEM on: confirmed once GEM.PRG takes connections; update rollback, A first
 #   5. slot A: V2.UPD into B a third time; after it, a byte of B's first block changed in the disk image
 #   6. slot B on trial cannot start: dm-verity refuses the damaged block, the root cannot be mounted, the
@@ -64,7 +64,7 @@ def header_fields(path):
 def resigned(fields, key_pem, change=None):
     """the header of fields (without signer and signature) signed with key_pem; change: (name, value) put in
     after signing"""
-    head = 'Gem-X update 1\n' + ''.join('%s = %s\n' % (n, v) for n, v in fields if n not in ('signer', 'signature'))
+    head = 'GemX update 1\n' + ''.join('%s = %s\n' % (n, v) for n, v in fields if n not in ('signer', 'signature'))
     key = p256.load_private(key_pem)
     head += 'signer = %s\n' % base64.b64encode(p256.public_der(p256.public_pem(key))).decode()
     sig = p256.sign(key, head.encode())
@@ -125,7 +125,7 @@ def admin(action, timeout=600):
 
 def boot(disk, n, gem_display=True):
     m = base0.Machine(disk, 40 + n, vga='std' if gem_display else 'none')
-    up = m.wait_for(r'^Gem-X INIT: ready$', 180) and base0.ssh_ready()
+    up = m.wait_for(r'^GemX INIT: ready$', 180) and base0.ssh_ready()
     return m, up
 
 
@@ -160,22 +160,22 @@ def main(argv):
         # ---- 1. slot A ----
         m, up = boot(disk, 1)
         check('1: INIT ready, SSH', up, m.text()[-300:])
-        check('1: slot A, Gem-X %s; the updater made the boot entries and put A first' % OLD,
-              said(m, r'^Gem-X UPDATE: running Gem-X-A, Gem-X %s$' % re.escape(OLD)) and
-              said(m, r'^Gem-X UPDATE: boot entry Boot0A00: Gem-X A') and said(m, r'^Gem-X UPDATE: boot entry Boot0B00'),
-              '\n'.join(re.findall(r'^Gem-X UPDATE: .*$', m.text(), re.M)))
+        check('1: slot A, GemX %s; the updater made the boot entries and put A first' % OLD,
+              said(m, r'^GemX UPDATE: running GemX-A, GemX %s$' % re.escape(OLD)) and
+              said(m, r'^GemX UPDATE: boot entry Boot0A00: GemX A') and said(m, r'^GemX UPDATE: boot entry Boot0B00'),
+              '\n'.join(re.findall(r'^GemX UPDATE: .*$', m.text(), re.M)))
         ok = put_file(admintest, 'admintest') and base0.ssh('chmod 755 ~/admintest')[0] == 0
         for name in small:
             ok &= put_file(os.path.join(OUT, name), '/tmp/' + name)
         ok &= put_file(v2, '/tmp/V2.UPD')
         check('1: admintest and the update files in /tmp (V2.UPD %d MB)' % (os.path.getsize(v2) >> 20), ok)
         code, out = admin('UPDATE status')
-        check('1: update status: running Gem-X-A, the firmware starts Gem-X-A',
-              code == 0 and 'running: Gem-X-A' in out and 'the firmware starts: Gem-X-A' in out, out)
+        check('1: update status: running GemX-A, the firmware starts GemX-A',
+              code == 0 and 'running: GemX-A' in out and 'the firmware starts: GemX-A' in out, out)
         for name, want, what in (('OTHER.UPD', 13, 'signed by a key that is not trusted'),
                                  ('SIGNED.UPD', 14, 'its signature does not match'),
                                  ('SAME.UPD', 19, 'is not newer than the running'),
-                                 ('BIG.UPD', 16, 'does not fit Gem-X-B')):
+                                 ('BIG.UPD', 16, 'does not fit GemX-B')):
             code, out = admin('UPDATE install /tmp/' + name)
             check('1: %s refused (%d): %s' % (name, want, what), code == want and what in out, out)
         flip = "dd if=/tmp/V2.UPD bs=1 skip=%d count=1 2>/dev/null | od -An -tu1" % flip_at
@@ -189,11 +189,11 @@ def main(argv):
         base0.ssh("printf \"$(printf '\\\\%%03o' %d)\" | dd of=/tmp/V2.UPD bs=1 seek=%d count=1 conv=notrunc 2>/dev/null"
                   % (byte, flip_at), timeout=30)
         code, out = admin('UPDATE install /tmp/V2.UPD')
-        check('1: V2.UPD installed into Gem-X-B, tried at the next start',
-              code == 0 and 'Gem-X %s is in Gem-X-B: it is tried at the next start' % NEW in out, out)
+        check('1: V2.UPD installed into GemX-B, tried at the next start',
+              code == 0 and 'GemX %s is in GemX-B: it is tried at the next start' % NEW in out, out)
         code, out = admin('UPDATE status')
-        check('1: update status: next start only Gem-X-B, a trial', 'next start only: Gem-X-B' in out and
-              'trial: Gem-X-B, Gem-X %s, from Gem-X-A' % NEW in out, out)
+        check('1: update status: next start only GemX-B, a trial', 'next start only: GemX-B' in out and
+              'trial: GemX-B, GemX %s, from GemX-A' % NEW in out, out)
         base0.ssh('poweroff')
         m.ended(90)
         m.kill()
@@ -201,16 +201,16 @@ def main(argv):
         # ---- 2. slot B on trial: confirmed ----
         m, up = boot(disk, 2)
         r, out = base0.ssh('cat /proc/cmdline; cat /System/GEM/share/SystemVersion', timeout=30)
-        check('2: slot B started (its kernel, its verity table), Gem-X %s' % NEW,
-              up and 'PARTLABEL=Gem-X-B' in out and NEW in out, out)
+        check('2: slot B started (its kernel, its verity table), GemX %s' % NEW,
+              up and 'PARTLABEL=GemX-B' in out and NEW in out, out)
         check('2: the trial confirmed at once (GEM off)',
-              said(m, r'^Gem-X UPDATE: Gem-X-B confirmed: Gem-X %s$' % re.escape(NEW)),
-              '\n'.join(re.findall(r'^Gem-X UPDATE: .*$', m.text(), re.M)))
+              said(m, r'^GemX UPDATE: GemX-B confirmed: GemX %s$' % re.escape(NEW)),
+              '\n'.join(re.findall(r'^GemX UPDATE: .*$', m.text(), re.M)))
         code, out = admin('UPDATE status')
-        check('2: update status: running Gem-X-B, the firmware starts Gem-X-B, no trial',
-              'running: Gem-X-B' in out and 'the firmware starts: Gem-X-B' in out and 'trial:' not in out, out)
+        check('2: update status: running GemX-B, the firmware starts GemX-B, no trial',
+              'running: GemX-B' in out and 'the firmware starts: GemX-B' in out and 'trial:' not in out, out)
         code, out = admin('UPDATE rollback')
-        check('2: update rollback: Gem-X-A first again', code == 0 and 'Gem-X-A is started from now on' in out, out)
+        check('2: update rollback: GemX-A first again', code == 0 and 'GemX-A is started from now on' in out, out)
         base0.ssh('poweroff')
         m.ended(90)
         m.kill()
@@ -218,25 +218,25 @@ def main(argv):
         # ---- 3. slot A again; GEM on; V2.UPD into B again ----
         m, up = boot(disk, 3)
         r, out = base0.ssh('cat /proc/cmdline; cat /System/GEM/share/SystemVersion', timeout=30)
-        check('3: slot A again, Gem-X %s' % OLD, up and 'PARTLABEL=Gem-X-A' in out and OLD in out, out)
+        check('3: slot A again, GemX %s' % OLD, up and 'PARTLABEL=GemX-A' in out and OLD in out, out)
         code, out = admin('DELETE GEM.OFF')
         code2, out2 = admin('UPDATE install /tmp/V2.UPD') if base0.ssh('test -f /tmp/V2.UPD')[0] == 0 else (-1, '')
         if code2 != 0:
             put_file(v2, '/tmp/V2.UPD')
             code2, out2 = admin('UPDATE install /tmp/V2.UPD')
-        check('3: GEM on (GEM.OFF away); V2.UPD into Gem-X-B again, a trial', code == 0 and code2 == 0, out + out2)
+        check('3: GEM on (GEM.OFF away); V2.UPD into GemX-B again, a trial', code == 0 and code2 == 0, out + out2)
         base0.ssh('poweroff')
         m.ended(90)
         m.kill()
 
         # ---- 4. slot B on trial, GEM on: confirmed when GEM.PRG takes connections; rollback ----
         m, up = boot(disk, 4)
-        waited = m.wait_for(r'^Gem-X UPDATE: Gem-X-B confirmed: Gem-X %s$' % re.escape(NEW), 180)
+        waited = m.wait_for(r'^GemX UPDATE: GemX-B confirmed: GemX %s$' % re.escape(NEW), 180)
         check('4: slot B on trial with GEM on: confirmed once GEM.PRG took connections',
-              up and said(m, r'^Gem-X UPDATE: Gem-X-B on trial: confirmed once GEM\.PRG takes connections$') and waited,
-              '\n'.join(re.findall(r'^Gem-X (?:UPDATE|SESSION): .*$', m.text(), re.M)))
+              up and said(m, r'^GemX UPDATE: GemX-B on trial: confirmed once GEM\.PRG takes connections$') and waited,
+              '\n'.join(re.findall(r'^GemX (?:UPDATE|SESSION): .*$', m.text(), re.M)))
         code, out = admin('UPDATE rollback')
-        check('4: update rollback: Gem-X-A first again', code == 0 and 'Gem-X-A is started from now on' in out, out)
+        check('4: update rollback: GemX-A first again', code == 0 and 'GemX-A is started from now on' in out, out)
         base0.ssh('poweroff')
         m.ended(90)
         m.kill()
@@ -248,35 +248,35 @@ def main(argv):
         if code != 0:
             put_file(v2, '/tmp/V2.UPD')
             code, out2 = admin('UPDATE install /tmp/V2.UPD')
-        check('5: slot A; V2.UPD into Gem-X-B again, a trial', up and 'PARTLABEL=Gem-X-A' in out and code == 0,
+        check('5: slot A; V2.UPD into GemX-B again, a trial', up and 'PARTLABEL=GemX-A' in out and code == 0,
               out + out2)
         base0.ssh('poweroff')
         m.ended(90)
         m.kill()
-        where = damage(disk, 'Gem-X-B')
-        check("5: Gem-X-B's first block damaged on the disk (byte %d): its verity hash no longer matches" % where,
+        where = damage(disk, 'GemX-B')
+        check("5: GemX-B's first block damaged on the disk (byte %d): its verity hash no longer matches" % where,
               where > 0)
 
         # ---- 6. slot B on trial cannot start: its root unreadable, the kernel restarts the machine ----
         m = base0.Machine(disk, 46)
-        tried = m.wait_for(r'Boot0B00 "Gem-X B"', 60)
+        tried = m.wait_for(r'Boot0B00 "GemX B"', 60)
         panicked = m.wait_for(r'Kernel panic', 120)
-        check('6: the firmware started Gem-X-B (BootNext); its root unreadable (verity), the kernel panicked',
-              tried and panicked and 'PARTLABEL=Gem-X-B' in m.text(), m.text()[-800:])
+        check('6: the firmware started GemX-B (BootNext); its root unreadable (verity), the kernel panicked',
+              tried and panicked and 'PARTLABEL=GemX-B' in m.text(), m.text()[-800:])
         check('6: the machine restarted by itself (panic=10; QEMU ended)', m.ended(60))
         m.kill()
 
         # ---- 7. slot A: B's trial failed, no rollback onto it ----
         m, up = boot(disk, 7)
         r, out = base0.ssh('cat /proc/cmdline', timeout=30)
-        check('7: slot A started (BootNext spent; A first in BootOrder)', up and 'PARTLABEL=Gem-X-A' in out, out)
+        check('7: slot A started (BootNext spent; A first in BootOrder)', up and 'PARTLABEL=GemX-A' in out, out)
         check("7: the updater said B's trial failed",
-              said(m, r"^Gem-X UPDATE: Gem-X-B's trial failed: Gem-X-A was started instead$"),
-              '\n'.join(re.findall(r'^Gem-X UPDATE: .*$', m.text(), re.M)))
+              said(m, r"^GemX UPDATE: GemX-B's trial failed: GemX-A was started instead$"),
+              '\n'.join(re.findall(r'^GemX UPDATE: .*$', m.text(), re.M)))
         code, out = admin('UPDATE status')
-        check('7: update status: Gem-X-B marked failed', "its trial failed" in out, out)
+        check('7: update status: GemX-B marked failed', "its trial failed" in out, out)
         code, out = admin('UPDATE rollback')
-        check("7: a rollback onto Gem-X-B refused (18)", code == 18 and "failed its trial" in out, out)
+        check("7: a rollback onto GemX-B refused (18)", code == 18 and "failed its trial" in out, out)
         base0.ssh('poweroff')
         m.ended(90)
     finally:

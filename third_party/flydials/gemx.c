@@ -1,6 +1,6 @@
-/* OpenTOS -- what FlyDials took from Pure C's libraries and its own once
+/* GemX -- what FlyDials took from Pure C's libraries and its own once
  * (D86), in its Pure C ints: vqt_devinfo knows the screen; vq_gdos says
- * GDOS is there (the fonts at any size).  OpenTOS (C9b6g): vst_arbpt and
+ * GDOS is there (the fonts at any size).  The bare-metal edition (C9b6g): vst_arbpt and
  * stricmp are the Pure C profile's now (<vdi.h>, <string.h>).
  * SPDX-License-Identifier: GPL-2.0-or-later
  */

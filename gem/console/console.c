@@ -1,11 +1,11 @@
-/* OpenTOS -- the console window, CONSOLE.PRG (G6b2, design.md D59, D61,
+/* GemX -- the console window, CONSOLE.PRG (G6b2, design.md D59, D61,
  * D72).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * CONSOLE [/T] [/W] [program [arguments]]
  *
- * A DOS or TOS program -- OpenTOS: COMMAND.PRG when none is named (COMSPEC,
- * else C:\COMMAND.PRG); GemBSD: bash, below -- on a pseudo-console of its own (238h,
+ * A DOS or TOS program -- the bare-metal edition: COMMAND.PRG when none is named (COMSPEC,
+ * else C:\COMMAND.PRG); the NetBSD edition: bash, below -- on a pseudo-console of its own (238h,
  * D61), as SSHD.PRG runs a session's, in a GEM window: what it prints
  * drawn in cells of the system font (Unifont, 8x16, D97), the keys typed
  * in the window given to it as a keyboard gives them (a character, or 0
@@ -19,11 +19,11 @@
  * /T keeps its window, its cells' characters and what it did in
  * "*CONSOLE" (conshm.h) for the Desktop's gate.
  *
- * OpenTOS (C9b4b): the program is the OpenTOS console (COMSPEC; GemBSD: NetCon, /bin/netcon) when none is
+ * The bare-metal edition (C9b4b): the program is its console (COMSPEC; the NetBSD edition: EmuCon, /bin/emucon) when none is
  * named and COMSPEC says none, on a PTY: of its own (Fopen, its slave
  * Fcntl FPTYSLAVE, sized with FPTYSIZE), as SSHD.PRG runs a session's,
  * its size in COLUMNS and LINES too.  A key with no character goes to it
- * as 0 and the scan code, which OpenTOS's ptys take.
+ * as 0 and the scan code, which the bare-metal edition's ptys take.
  *
  * The mouse is a terminal's, xterm's: a program that asks for it (ESC [ ?
  * 1000 h, 1002 h, 1003 h; 1006 h for the SGR form -- tvision does) gets
@@ -32,7 +32,7 @@
  * sends them through SSHD.PRG.  Sequences of ANSI's that are not drawn
  * (xterm's modes, OSC strings ...) are skipped, not printed.
  *
- * GemBSD (N6g): the program is the user's shell (SHELL, else
+ * The NetBSD edition (N6g): the program is the user's shell (SHELL, else
  * /System/bin/bash, a login shell) when none is named, on a NetBSD
  * pseudo-terminal (openpty, as sshd): its own session, the terminal its
  * controlling one, TERM=xterm, in HOME; the window's size is the
@@ -40,8 +40,8 @@
  * xterm sends it: a character in UTF-8 (the layout's Atari character
  * set's, ATARICP), the arrows, Home, End, Insert, Delete, the page keys
  * and F1-F10 as their escape sequences.  Its menu bar: Console (About),
- * File with New Window (another of the user's shell), New NetCon Window
- * (/bin/netcon, OpenTOS's console on GemBSD's paths, D12) and Close.
+ * File with New Window (another of the user's shell), New EmuCon Window
+ * (/bin/emucon, the bare-metal edition's console on the system's paths, D12) and Close.
  */
 #include <errno.h>
 #include <fcntl.h>
@@ -50,7 +50,7 @@
 #include <sys/ioctl.h>
 #include <sys/wait.h>
 #include <termios.h>
-#include <pty.h>           /* Gem-X: openpty (musl's libc) */
+#include <pty.h>           /* GemX: openpty (musl's libc) */
 #include <utmp.h>          /* login_tty */
 #include <unistd.h>
 #include <time.h>
@@ -101,11 +101,11 @@ static struct con_shm *T;
 static void *shm_at;
 static char title[160];
 static int testing;                         /* /T */
-static int login_shell;                         /* GemBSD: the program a login shell (argv[0] "-bash") */
+static int login_shell;                         /* the program a login shell (argv[0] "-bash") */
 static int shm_private;                     /* T our own, not shared: another console has "*CONSOLE" */
 static char self_path[256];                 /* this program's path, for New Window */
 #define DEFAULT_SHELL   "/System/bin/bash"
-#define NETCON          "/System/GEM/bin/NetCon"     /* Gem-X */
+#define EMUCON          "/System/GEM/bin/EmuCon"     /* GemX */
 
 /* The PC's colours and xterm's 256 (D136), as pens 16 to 255: the PC's sixteen, in ANSI's order (0 black, 1 red,
  * 2 green, 3 yellow -- the PC's brown --, 4 blue, 5 magenta, 6 cyan, 7 white, 8 to 15 their bright ones), at pens
@@ -651,7 +651,7 @@ static void feed(uint8_t c)
 static void dump_rows(int r0, int r1)
 {
     static char last[MAXR][MAXC * 4 + 1];
-    if (!T)                                 /* GemBSD: the gates' (gem0g), always */
+    if (!T)                                 /* the gates' (gem0g), always */
         return;
     for (int r = r0; r <= r1 && r < rows; r++) {
         char s[MAXC * 4 + 1];
@@ -682,7 +682,7 @@ static void set_size(void)
     }
 }
 
-/* GemBSD: the program on a pseudo-terminal of its own -- its session, the terminal its controlling one,
+/* the program on a pseudo-terminal of its own -- its session, the terminal its controlling one,
  * in HOME, TERM=xterm and the size said; args its words, split at blanks */
 static int start(const char *path, const char *args)
 {
@@ -952,7 +952,7 @@ static void mouse_feed(short mx, short my, short mb, short ks)
     fed_x = col, fed_y = row, fed_b = b;
 }
 
-/* Gem-X: Alt and a key as xterm sends it (its metaSendsEscape): ESC and the key's character, the layout's
+/* GemX: Alt and a key as xterm sends it (its metaSendsEscape): ESC and the key's character, the layout's
  * unshifted one (Keytbl's) -- the AES gives Alt and a letter no character, Alt and a digit of the top row the
  * scan code plus 76h (TOS's); Alt and F1-F10 as xterm's modifier 3.  1 sent */
 static int alt_key(uint8_t scan)
@@ -982,7 +982,7 @@ static int alt_key(uint8_t scan)
     return 1;
 }
 
-/* GemBSD: a key as xterm sends it -- its character in UTF-8, else the key's escape sequence */
+/* a key as xterm sends it -- its character in UTF-8, else the key's escape sequence */
 static void key(short k, short ks)
 {
     uint8_t ascii = (uint8_t)(k & 0xFF), scan = (uint8_t)((k >> 8) & 0xFF);
@@ -1049,7 +1049,7 @@ static int st_program(const char *path)
     return r == 2 && m[0] == 0x60 && m[1] == 0x1A;
 }
 
-/* An ST's program (D126; OpenTOS: GEM68's, C9c -- no DOS, no x86), by its file (C9c2; it was by /Applications68K, where
+/* An ST's program (D126; the bare-metal edition: GEM68's, C9c -- no DOS, no x86), by its file (C9c2; it was by /Applications68K, where
  * it is): the machine it is run for, "68K", and its name in capitals with it, no extension, "CALC (68K)" for the
  * menu bar's first title; 0 not one (D130) */
 static int emulated(const char *prog, char *out, size_t n)
@@ -1071,14 +1071,14 @@ static int emulated(const char *prog, char *out, size_t n)
     return machine;
 }
 
-/* ---- the menu bar (GemBSD, N6g) --------------------------------------------------------- */
+/* ---- the menu bar (NetBSD edition, N6g) ------------------------------------------------- */
 
-/* Console: About, then the desk accessories; File: New Window, New NetCon Window, a line, Close */
+/* Console: About, then the desk accessories; File: New Window, New EmuCon Window, a line, Close */
 enum { CM_ROOT, CM_BAR, CM_ACTIVE, CM_TNAME, CM_TFILE, CM_SCREEN, CM_BNAME, CM_ABOUT, CM_LINE, CM_BFILE, CM_NEW,
-       CM_NETCON, CM_LINE2, CM_CLOSE, CM_N };
+       CM_EMUCON, CM_LINE2, CM_CLOSE, CM_N };
 static OBJECT con_bar[CM_N];
 static char cm_name[] = " Console ", cm_file[40], cm_about[64], cm_line[] = "-------------------------",
-            cm_new[48], cm_netcon[48], cm_close[48];
+            cm_new[48], cm_emucon[48], cm_close[48];
 
 static void cm_obj(int i, int next, int head, int tail, int type, int flags, int state, long spec, int x, int y, int w,
                    int h)
@@ -1096,7 +1096,7 @@ static void con_menu(const char *about)
     snprintf(cm_file, sizeof(cm_file), " %s ", _("File"));
     snprintf(cm_about, sizeof(cm_about), "  %s", about);
     snprintf(cm_new, sizeof(cm_new), "  %s", _("New Window"));
-    snprintf(cm_netcon, sizeof(cm_netcon), "  %s", _("New NetCon Window"));
+    snprintf(cm_emucon, sizeof(cm_emucon), "  %s", _("New EmuCon Window"));
     snprintf(cm_close, sizeof(cm_close), "  %s", _("Close"));
     cm_obj(CM_ROOT, -1, CM_BAR, CM_SCREEN, G_IBOX, 0, 0, 0, 0, 0, sw, sh);
     cm_obj(CM_BAR, CM_SCREEN, CM_ACTIVE, CM_ACTIVE, G_BOX, 0, 0, 0x1100L, 0, 0, sw, BAR);
@@ -1108,14 +1108,14 @@ static void con_menu(const char *about)
     cm_obj(CM_ABOUT, CM_LINE, -1, -1, G_STRING, 0, 0, (long)cm_about, 0, 0, IW, IH);
     cm_obj(CM_LINE, CM_BNAME, -1, -1, G_STRING, 0, OS_DISABLED, (long)cm_line, 0, IH, IW, IH);
     cm_obj(CM_BFILE, CM_SCREEN, CM_NEW, CM_CLOSE, G_BOX, 0, 0, 0xFF1100L, 8 + NW, 0, IW, 4 * IH);
-    cm_obj(CM_NEW, CM_NETCON, -1, -1, G_STRING, 0, 0, (long)cm_new, 0, 0, IW, IH);
-    cm_obj(CM_NETCON, CM_LINE2, -1, -1, G_STRING, 0, 0, (long)cm_netcon, 0, IH, IW, IH);
+    cm_obj(CM_NEW, CM_EMUCON, -1, -1, G_STRING, 0, 0, (long)cm_new, 0, 0, IW, IH);
+    cm_obj(CM_EMUCON, CM_LINE2, -1, -1, G_STRING, 0, 0, (long)cm_emucon, 0, IH, IW, IH);
     cm_obj(CM_LINE2, CM_CLOSE, -1, -1, G_STRING, 0, OS_DISABLED, (long)cm_line, 0, 2 * IH, IW, IH);
     cm_obj(CM_CLOSE, CM_BFILE, -1, -1, G_STRING, OF_LASTOB, 0, (long)cm_close, 0, 3 * IH, IW, IH);
     menu_bar(con_bar, 1);
     if (testing) {                          /* the gates': where the titles and items are */     /* the gates': where the titles and items are */
         static const struct { int o; const char *name; } at[] = {
-            { CM_TFILE, "file" }, { CM_NEW, "new" }, { CM_NETCON, "netcon" }, { CM_CLOSE, "close" } };
+            { CM_TFILE, "file" }, { CM_NEW, "new" }, { CM_EMUCON, "emucon" }, { CM_CLOSE, "close" } };
         for (size_t k = 0; k < sizeof(at) / sizeof(at[0]); k++) {
             short x, y;
             objc_offset(con_bar, (short)at[k].o, &x, &y);
@@ -1125,7 +1125,7 @@ static void con_menu(const char *about)
     }
 }
 
-/* File > New Window, New NetCon Window: another console window, with the user's shell or with prog */
+/* File > New Window, New EmuCon Window: another console window, with the user's shell or with prog */
 static void another(const char *prog)
 {
     char tail[160];
@@ -1142,7 +1142,7 @@ static void another(const char *prog)
 int main(int argc, char **argv)
 {
     int test = 0, wait_key = 0, k = 1;
-    /* GemBSD: its options are /T and /W alone -- a program's path starts with '/' too */
+    /* its options are /T and /W alone -- a program's path starts with '/' too */
     for (; k < argc && (!strcasecmp(argv[k], "/T") || !strcasecmp(argv[k], "/W")); k++) {
         if (!strcasecmp(argv[k], "/T"))
             test = 1;
@@ -1158,14 +1158,14 @@ int main(int argc, char **argv)
             snprintf(args + l, sizeof(args) - l, "%s%s", l ? " " : "", argv[k]);
         }
     } else {
-        const char *sh = getenv("SHELL");           /* GemBSD: the user's shell, a login shell (D12) */
+        const char *sh = getenv("SHELL");           /* the user's shell, a login shell (D12) */
         snprintf(prog, sizeof(prog), "%s", sh && *sh && !access(sh, X_OK) ? sh : DEFAULT_SHELL);
         login_shell = 1;
     }
     signal(SIGPIPE, SIG_IGN);
 
     {
-        ssize_t len = readlink("/proc/self/exe", self_path, sizeof(self_path) - 1);    /* Gem-X: Linux's own */
+        ssize_t len = readlink("/proc/self/exe", self_path, sizeof(self_path) - 1);    /* GemX: Linux's own */
         if (len > 0)
             self_path[len] = 0;
         else
@@ -1184,7 +1184,7 @@ int main(int argc, char **argv)
     con_menu(about);
     if (test) {
         shm_at = gemsys_shm_create(CON_SHM, sizeof(*T));
-        if (!shm_at)                        /* GemBSD: another console's (New Window): this one's own */
+        if (!shm_at)                        /* another console's (New Window): this one's own */
             shm_at = calloc(1, sizeof(*T)), shm_private = 1;
         if (shm_at) {
             T = (struct con_shm *)shm_at;
@@ -1289,13 +1289,13 @@ int main(int argc, char **argv)
         if ((ev & MU_MESAG) && m[0] == MN_SELECTED) {
             if (m[4] == CM_CLOSE) {
                 done = 1;                   /* File, Close: the program ended, the window closed */
-            } else if (m[4] == CM_NEW || m[4] == CM_NETCON) {
-                another(m[4] == CM_NETCON ? NETCON : NULL);
+            } else if (m[4] == CM_NEW || m[4] == CM_EMUCON) {
+                another(m[4] == CM_EMUCON ? EMUCON : NULL);
             } else if (m[4] == CM_ABOUT) {
                 char box[256];
                 snprintf(box, sizeof(box), "[1][%s|%s][ OK ]", emu ? ptitle : "Console",
                          emu ? "Run by GEM68: the 68000 is|emulated, all else is the system's."
-                             : "A console window of GemBSD:|your shell on a terminal.");
+                             : "A console window of GemX:|your shell on a terminal.");
                 form_alert(1, box);
             }
             menu_tnormal(con_bar, m[3], 1);

@@ -1,4 +1,4 @@
-/* sys/mman.h - mmap for the kernel build's host programs on Windows (Gem-X)
+/* sys/mman.h - mmap for the kernel build's host programs on Windows (GemX)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

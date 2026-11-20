@@ -1,4 +1,4 @@
-/* byteswap.h - bswap_16/32/64 for host programs on Windows (Gem-X)
+/* byteswap.h - bswap_16/32/64 for host programs on Windows (GemX)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  */

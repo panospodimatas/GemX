@@ -88,7 +88,7 @@ def main(argv):
     env = 'export TZ=UTC; '
     sync = 'pimsync'
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
         ok = pim0.put(open(pimt, 'rb').read(), 'pimt', '755')
         if local:

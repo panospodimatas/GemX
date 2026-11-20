@@ -1,5 +1,5 @@
 /* appb.c - the gem0a gate's second program: it answers APPA (N6a; from
- * OpenTOS's tests/g5/appb.c)
+ * the bare-metal edition's tests/g5/appb.c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

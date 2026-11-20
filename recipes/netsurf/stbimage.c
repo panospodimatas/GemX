@@ -1,12 +1,12 @@
 /*
- * stbimage.c - NetSurf on GemBSD (N8c, OpenTOS's): PNG and JPEG images, by stb_image
+ * stbimage.c - NetSurf (the NetBSD edition's N8c, the bare-metal edition's): PNG and JPEG images, by stb_image
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * NetSurf's own PNG and JPEG handlers want libpng and libjpeg; GemBSD
+ * NetSurf's own PNG and JPEG handlers want libpng and libjpeg; the NetBSD edition
  * builds no libjpeg, and stb_image (public domain or MIT, the copy in
  * SDL3's pinned sources, src/video/stb_image.h) decodes both.  The core's
- * image_init calls stbimage_init (GemBSD's patch to image.c).  The
+ * image_init calls stbimage_init (the NetBSD edition's patch to image.c).  The
  * handler is NetSurf's webp.c's shape: the size read at once, the
  * pixels decoded when the image cache wants them (and dropped when it
  * needs room), as RGBA bytes that the core turns into the bitmaps'
@@ -17,7 +17,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* GemBSD: SDL's copy names SDL's integer types and a few of its calls -- given here, without SDL: no SIMD
+/* NetBSD edition: SDL's copy names SDL's integer types and a few of its calls -- given here, without SDL: no SIMD
  * (SDL_SSE2_INTRINSICS not defined), errors not kept */
 #include <limits.h>
 #include <math.h>
@@ -98,7 +98,7 @@ static struct bitmap *stb_cache_convert(struct content *c)
 	return b;
 }
 
-/* GemBSD: an image's size from its header -- PNG's IHDR, JPEG's first frame (SOFn) marker -- as stbi_info would
+/* NetBSD edition: an image's size from its header -- PNG's IHDR, JPEG's first frame (SOFn) marker -- as stbi_info would
  * give it, which SDL's copy leaves out: 1, or 0 when not read */
 static int image_size(const uint8_t *d, size_t n, int *w, int *h)
 {

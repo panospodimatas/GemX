@@ -1,5 +1,5 @@
 /*
- * OpenCon: a command processor for OpenTOS
+ * OpenCon: a command processor for GemX
  *
  * Copyright (C) 2013-2021 The EmuTOS development team
  *
@@ -60,7 +60,7 @@ PRIVATE void getenv(char **ppath, const char *psrch);
 
 int cmdmain(void);      /* called only from cmdasm.S */
 #ifdef __LP64__
-extern char *ot_command;   /* OpenTOS (C9): -c's one command (cmda64.c) */
+extern char *ot_command;   /* the bare-metal edition (C9): -c's one command (cmda64.c) */
 PRIVATE LONG last_rc;       /* its code: a program's, or an error's */
 #endif
 
@@ -85,7 +85,7 @@ WORD argc, rc;
     original_color3 = Setcolor(3,-1);
 
 #ifdef __LP64__
-    nflops_copy = 0;                        /* OpenTOS: no floppies, no Supexec */
+    nflops_copy = 0;                        /* no floppies, no Supexec */
     (void)get_nflops;
 #else
     nflops_copy = Supexec(get_nflops);      /* number of floppy drives */
@@ -104,9 +104,9 @@ WORD argc, rc;
     clear_screen();
     enable_cursor();
 #if defined(__GEMX__)
-    message("Welcome to NetCon, Gem-X's console, version "); messagenl(version);
+    message("Welcome to EmuCon, GemX's console, version "); messagenl(version);
 #elif defined(__LP64__)
-    message("Welcome to the OpenTOS console, version "); messagenl(version);
+    message("Welcome to the GemX console, version "); messagenl(version);
 #else
     message(_("Welcome to OpenCon version ")); messagenl(version);
 #endif
@@ -116,7 +116,7 @@ WORD argc, rc;
 
     linewrap = 0;
 #ifdef __LP64__
-    dta = cli_dta();            /* OpenTOS: OpenCon's own (cmdfind.c) */
+    dta = cli_dta();            /* OpenCon's own (cmdfind.c) */
 #else
     dta = (DTA *)Fgetdta();
 #endif
@@ -142,7 +142,7 @@ WORD argc, rc;
     }
 
 #ifdef __LP64__
-    if (ot_command) {      /* OpenTOS (C9): OPENCON.PRG -c command: it, and the end */
+    if (ot_command) {      /* the bare-metal edition (C9): OPENCON.PRG -c command: it, and the end */
         init_screen();
         argc = parse_line(ot_command,arglist,redir_name);
         if (argc < 0)
@@ -207,7 +207,7 @@ LONG rc;
     }
     else {
 #ifdef __LP64__
-        strip_quotes(argc,argv);    /* OpenTOS: a "quoted name" a word, in ARGV */
+        strip_quotes(argc,argv);    /* a "quoted name" a word, in ARGV */
 #endif
         rc = exec_program(argc,argv,redir);
     }

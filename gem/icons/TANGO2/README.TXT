@@ -1,4 +1,4 @@
-OpenTOS -- the Desktop's default icon theme: Tango2's (design.md D72)
+GemX -- the Desktop's default icon theme: Tango2's (the bare-metal edition's design.md D72)
 
 Tango2, Dindin Hernawan's icon theme made from the Tango Desktop
 Project's tango-icon-theme 0.8.90 and tangoish-kde 0.4

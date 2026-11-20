@@ -1,7 +1,7 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D64, D73): the parts of
+ * NAppGUI's osgui on GEM (G13, design.md D64, D73): the parts of
  * controls drawn in views (list boxes', tables').
- * OpenTOS port, MIT (as NAppGUI's).
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: osdrawctrl.c
  *
@@ -13,7 +13,7 @@
  * check box a white square with a cross in it.
  */
 
-#include "osglobals_opentos.inl"
+#include "osglobals_gemx.inl"
 #include "../osdrawctrl.h"
 #include <draw2d/draw.h>
 #include <draw2d/dctxh.h>

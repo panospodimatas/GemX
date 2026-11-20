@@ -1,4 +1,4 @@
-"""OpenTOS -- the print gates' printers, on the host (design.md D117).
+"""GemX -- the print gates' printers, on the host (design.md D117).
 SPDX-License-Identifier: GPL-2.0-or-later
 
 Printers QEMU's guest reaches at 10.0.2.2 (its user network's host):
@@ -92,9 +92,9 @@ def answer(status, rid, groups):
 
 
 PRINTERS = {
-    '/ipp/print': {'make': 'OpenTOS Office Sim', 'formats': ['application/pdf', 'image/pwg-raster', 'image/urf'],
+    '/ipp/print': {'make': 'GemX Office Sim', 'formats': ['application/pdf', 'image/pwg-raster', 'image/urf'],
                    'res': [300, 600], 'color': True, 'duplex': True},
-    '/ipp/urf': {'make': 'OpenTOS Air Sim', 'formats': ['image/urf', 'image/jpeg'],
+    '/ipp/urf': {'make': 'GemX Air Sim', 'formats': ['image/urf', 'image/jpeg'],
                  'res': [300], 'color': True, 'duplex': False},
 }
 
@@ -242,13 +242,13 @@ class Sim:
         recs = [
             rr('_ipp._tcp.local', 12, name('Office Sim._ipp._tcp.local')),
             rr('Office Sim._ipp._tcp.local', 33, struct.pack('>HHH', 0, 0, IPP_PORT) + name('officesim.local')),
-            rr('Office Sim._ipp._tcp.local', 16, txt(['txtvers=1', 'rp=ipp/print', 'ty=OpenTOS Office Sim',
+            rr('Office Sim._ipp._tcp.local', 16, txt(['txtvers=1', 'rp=ipp/print', 'ty=GemX Office Sim',
                                                        'pdl=application/pdf,image/pwg-raster,image/urf',
                                                        'Color=T', 'Duplex=T', 'URF=V1.4,W8,SRGB24,RS300'])),
             rr('officesim.local', 1, a),
             rr('_pdl-datastream._tcp.local', 12, name('Old Laser._pdl-datastream._tcp.local')),
             rr('Old Laser._pdl-datastream._tcp.local', 33, struct.pack('>HHH', 0, 0, RAW_PORTS[0]) + name('oldlaser.local')),
-            rr('Old Laser._pdl-datastream._tcp.local', 16, txt(['txtvers=1', 'ty=OpenTOS Old Laser',
+            rr('Old Laser._pdl-datastream._tcp.local', 16, txt(['txtvers=1', 'ty=GemX Old Laser',
                                                                   'pdl=application/vnd.hp-PCL'])),
             rr('oldlaser.local', 1, a),
         ]

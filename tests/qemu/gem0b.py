@@ -1,4 +1,4 @@
-# gem0b.py - gate gem0b (X5b): GEM's screen on the display, through DRM/KMS (GemBSD's N6b gate)
+# gem0b.py - gate gem0b (X5b): GEM's screen on the display, through DRM/KMS (the NetBSD edition's N6b gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -7,7 +7,7 @@
 # A copy of the base0 disk boots with a display (virtio-gpu, its driver a signed module INIT
 # loads); over SSH, as the first person: INIT gave them the DRM device, the fonts and themes are
 # there; GEM.PRG /X ~/gemt/draw: GEM.PRG is the DRM master and makes the screen the display's
-# size; DRAW draws three bars and "Gem-X" through libvdi into the shared screen; GEM.PRG copies
+# size; DRAW draws three bars and "GemX" through libvdi into the shared screen; GEM.PRG copies
 # the drawn tiles to the display.  QEMU's screendump (QMP) must show the bars in their colours,
 # the text, and the desktop around them (out\gem0b\screen.png kept); when GEM.PRG ends, the
 # console is back.
@@ -52,8 +52,8 @@ def main(argv):
     m = base0.Machine(disk, 6, gem=True)
     ssh = base0.ssh
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
-        check('virtio-gpu loaded by its alias', re.search(r'^Gem-X INIT: module virtio_gpu$', m.text(), re.M) is not None)
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('virtio-gpu loaded by its alias', re.search(r'^GemX INIT: module virtio_gpu$', m.text(), re.M) is not None)
         check('SSH', base0.ssh_ready())
         r, o = ssh('stat -f "%Su %Sp" /dev/dri/card0; ls /System/Fonts/UNIFONT.OTF /System/GEM/share/themes/tos4.theme')
         check("INIT: the display the person's; the fonts and themes there",

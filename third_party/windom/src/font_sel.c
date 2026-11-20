@@ -121,7 +121,7 @@ int mt_FontSel( APPvar *app, char *winname, char *example, int flags,        /* 
 	short buff[8];
 
 	static int init_fontsel = 0;
-#ifdef __OPENTOS__
+#ifdef __GEMX__
 	{
 		FNT_DIALOG *fd = mt_fnts_create( app->graf.handle, 0, (flags & MONOSPACED) ? 0x0007 : 0x000F, 0,
 		                                 example ? example : "The quick brown fox, 0123", NULL, app->aes_global);

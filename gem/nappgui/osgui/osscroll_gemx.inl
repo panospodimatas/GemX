@@ -1,12 +1,12 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13): scroll bars, as panels and views use them.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13): scroll bars, as panels and views use them.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
- * File: osscroll_opentos.inl
+ * File: osscroll_gemx.inl
  *
  */
 
-#include "osgui_opentos.ixx"
+#include "osgui_gemx.ixx"
 
 __EXTERN_C
 

@@ -1,4 +1,4 @@
-/* OpenTOS -- an icon theme's .ICO files read (G6b, design.md D72).
+/* GemX -- an icon theme's .ICO files read (G6b, design.md D72).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * The Desktop's icons are files, a theme a folder of them

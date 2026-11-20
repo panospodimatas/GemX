@@ -1,4 +1,4 @@
-# mac0.py - mac0 (X7's hardware half): Gem-X on the Mac mini Late 2014 (Macmini7,1), checked as it runs
+# mac0.py - mac0 (X7's hardware half): GemX on the Mac mini Late 2014 (Macmini7,1), checked as it runs
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -7,7 +7,7 @@
 # The Mac boots the mac0 stick (tools\mkdisk.py mac0: base0's system, GEM started by INIT with the gate
 # person's session, the console on the screen) on the LAN; ADDRESS is its (default $MAC, else gemx-mac0's
 # DHCP address on the user's LAN, 192.168.1.197).  Over SSH as the gate person (base0's key):
-#   - the machine: Gem-X's kernel, the Mac's RAM, eth0 (tg3, the BCM57766) with a DHCP address;
+#   - the machine: GemX's kernel, the Mac's RAM, eth0 (tg3, the BCM57766) with a DHCP address;
 #   - the hardware the kernel found (the kernel's log): i915 on the HD 5000, tg3, the CS4208 and HDMI sound,
 #     the xHCI's keyboard and mouse; no tg3 DMA failure (ZONE_DMA), applesmc (DMI);
 #   - GEM.PRG on i915's card (card1: simpledrm's card0 gone), atomic modesetting, at the screen's mode;
@@ -56,7 +56,7 @@ def main(argv):
         sys.exit('mac0: FAILED: no SSH to %s (%s)' % (mac, out.strip()[-200:]))
     eth = re.search(r'eth0:\s*(\d+)\s+(\d+)', out)
     check('gemx-mac0' in out and 'Linux 6.18' in out and eth and int(eth.group(2)) > 0,
-          'reached at %s: Gem-X on Linux 6.18, eth0 receiving (%s packets)' % (mac, eth.group(2) if eth else '-'), out)
+          'reached at %s: GemX on Linux 6.18, eth0 receiving (%s packets)' % (mac, eth.group(2) if eth else '-'), out)
 
     rc, dm = ssh('dmesg 2>&1 || cat /proc/kmsg', 30)
     if 'Operation not permitted' in dm or rc:

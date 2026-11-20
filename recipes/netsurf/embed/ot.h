@@ -1,12 +1,12 @@
 /*
- * ot.h - NetSurf's embedding on GemBSD (N8c; OpenTOS's frontend): what its files share
+ * ot.h - NetSurf's embedding (the NetBSD edition's N8c; the bare-metal edition's frontend): what its files share
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
  */
 
-#ifndef NETSURF_OPENTOS_OT_H
-#define NETSURF_OPENTOS_OT_H
+#ifndef NETSURF_GEMX_OT_H
+#define NETSURF_GEMX_OT_H
 
 #include <stddef.h>
 #include <cairo.h>

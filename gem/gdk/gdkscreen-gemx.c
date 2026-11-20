@@ -1,10 +1,10 @@
-/* gdkscreen-gemx.c -- GemBSD's GdkScreen and its visuals.
+/* gdkscreen-gemx.c -- GemX's GdkScreen and its visuals.
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * GemBSD (N7d).  The one screen is the VDI's: its size is the virtual
+ * From the NetBSD edition (N7d).  The one screen is the VDI's: its size is the virtual
  * workstation's (v_opnvwk's work_out), its root window the whole of it
  * at (0, 0), so that root coordinates are the screen's own.  Its pixels
- * are XRGB8888, as GemBSD's 32-plane memory forms have them, so there is
+ * are XRGB8888, as GemX's 32-plane memory forms have them, so there is
  * one TrueColor visual of 24 bits -- cairo's RGB24, the system visual --
  * and one of 32 for windows that ask for alpha (cairo's ARGB32, the same
  * pixels; the alpha is not shown, as nothing is composited).  As

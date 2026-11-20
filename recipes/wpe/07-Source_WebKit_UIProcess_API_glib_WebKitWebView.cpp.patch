@@ -1,4 +1,4 @@
-GemBSD (N12b6): printing in WPE, which has no WebKitPrintOperation -- webkit_web_view_get_print_page_count and webkit_web_view_get_print_page: the document laid out for print (CSS's print media, page breaks, WebCore's PrintContext) on pages of a size in CSS pixels, one page drawn at a time at a scale (the printer's resolution), through the snapshot message with SnapshotOption::Printing; NetsurfWPE prints with them through GTK's print operation (GEM's print dialog and printers).
+NetBSD edition (N12b6): printing in WPE, which has no WebKitPrintOperation -- webkit_web_view_get_print_page_count and webkit_web_view_get_print_page: the document laid out for print (CSS's print media, page breaks, WebCore's PrintContext) on pages of a size in CSS pixels, one page drawn at a time at a scale (the printer's resolution), through the snapshot message with SnapshotOption::Printing; NetsurfWPE prints with them through GTK's print operation (GEM's print dialog and printers).
 
 --- a/Source/WebKit/UIProcess/API/glib/WebKitWebView.cpp
 +++ b/Source/WebKit/UIProcess/API/glib/WebKitWebView.cpp
@@ -7,7 +7,7 @@ GemBSD (N12b6): printing in WPE, which has no WebKitPrintOperation -- webkit_web
  #endif // PLATFORM(GTK) || ENABLE(2022_GLIB_API)
  
 +#if PLATFORM(WPE)
-+/* GemBSD: printing (WPE has no WebKitPrintOperation).  The web process lays the document out for print (CSS's
++/* NetBSD edition: printing (WPE has no WebKitPrintOperation).  The web process lays the document out for print (CSS's
 + * print media, page breaks) on pages of width x height CSS pixels, as WebCore's PrintContext does for a print
 + * operation, and draws one of them (WebPage::takeSnapshot, SnapshotOption::Printing) */
 +static void printSnapshot(WebKitWebView* webView, IntRect rect, IntSize bitmapSize, GTask* task, Function<void(GTask*, ShareableBitmap&)>&& done)
@@ -33,7 +33,7 @@ GemBSD (N12b6): printing in WPE, which has no WebKitPrintOperation -- webkit_web
 + * @user_data: the data to pass to callback function
 + *
 + * Asks how many pages @web_view's document takes when printed on pages of @width x @height
-+ * (GemBSD's: WPE has no print operation).  Finish with webkit_web_view_get_print_page_count_finish().
++ * (the NetBSD edition's: WPE has no print operation).  Finish with webkit_web_view_get_print_page_count_finish().
 + */
 +void webkit_web_view_get_print_page_count(WebKitWebView* webView, int width, int height, GCancellable* cancellable, GAsyncReadyCallback callback, gpointer userData)
 +{
@@ -74,7 +74,7 @@ GemBSD (N12b6): printing in WPE, which has no WebKitPrintOperation -- webkit_web
 + * @user_data: the data to pass to callback function
 + *
 + * Draws @page of @web_view's document as printed on pages of @width x @height, white under it
-+ * (GemBSD's).  Finish with webkit_web_view_get_print_page_finish().
++ * (the NetBSD edition's).  Finish with webkit_web_view_get_print_page_finish().
 + */
 +void webkit_web_view_get_print_page(WebKitWebView* webView, int page, int width, int height, double scale, GCancellable* cancellable, GAsyncReadyCallback callback, gpointer userData)
 +{

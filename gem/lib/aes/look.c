@@ -1,4 +1,4 @@
-/* OpenTOS -- the look: the appearance theme on the VDI's pens (G6c, D73).
+/* GemX -- the look: the appearance theme on the VDI's pens (G6c, D73).
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #include <string.h>
@@ -21,7 +21,7 @@ const struct theme *look(void)
         the = *theme_get();
     if (accent[0])
         theme_set_accent(&the, accent);
-    if (*theme_user_file())                         /* GemBSD: the person's desktop colour over it (2026-11-11) */
+    if (*theme_user_file())                         /* the person's desktop colour over it (2026-11-11) */
         theme_person_desktop(&the, theme_user_file());
     loaded = 1;
     return &the;
@@ -64,7 +64,7 @@ void look_pens(short vh)
         short rgb[3] = { gem_level(p.r), gem_level(p.g), gem_level(p.b) };
         vs_color(vh, 8, rgb);
     }
-    if (t->metric[TM_BOX_STYLE] == 2) {         /* the OpenTOS theme: GEM's dark grey (pen 9, LBLACK) its shade, so the 3D lines
+    if (t->metric[TM_BOX_STYLE] == 2) {         /* the TOS4 theme: GEM's dark grey (pen 9, LBLACK) its shade, so the 3D lines
                                                  * a library draws itself (WinDom's, FlyDials') are the theme's */
         struct theme_rgba d = t->color[TC_DARK];
         short rgb[3] = { gem_level(d.r), gem_level(d.g), gem_level(d.b) };

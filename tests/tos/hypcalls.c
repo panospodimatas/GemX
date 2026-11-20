@@ -1,5 +1,5 @@
 /*	hypcalls.c - gate tos1's program: tos.hyp's GEMDOS, BIOS and XBIOS calls from a program recompiled for
- *	Gem-X (libtos's mint.c, xbiosx.c, xbsound.c)
+ *	GemX (libtos's mint.c, xbiosx.c, xbsound.c)
  *
  *	SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -136,7 +136,7 @@ int main(void)
 	int name[2] = { 1, 1 };
 	unsigned long len = sizeof(buf);
 	r = Psysctl(name, 2, buf, &len, 0, 0);
-	check("Psysctl kern.ostype: Gem-X", r == 0 && !strcmp(buf, "Gem-X"), r);
+	check("Psysctl kern.ostype: GemX", r == 0 && !strcmp(buf, "GemX"), r);
 	int ncpu = 0;
 	name[0] = 6, name[1] = 3, len = sizeof(ncpu);
 	check("Psysctl hw.ncpu", Psysctl(name, 2, &ncpu, &len, 0, 0) == 0 && ncpu > 0, ncpu);

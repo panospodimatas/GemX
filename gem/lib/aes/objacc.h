@@ -1,8 +1,8 @@
-/* OpenTOS -- AES.SLB's accessors to a tree of objects (G5c, G5d).
+/* GemX -- AES.SLB's accessors to a tree of objects (G5c, G5d).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * The object library and the forms read and write a program's tree only
- * through these (design.md §7, D50): OpenTOS's native objects here; M11's
+ * through these (design.md §7, D50): GemX's native objects here; M11's
  * 16-bit trees in an emulated program's memory will have their own behind
  * the same names.  A tree the AES builds itself (an alert's) is native.
  */

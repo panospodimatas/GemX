@@ -1,16 +1,16 @@
 /*
- * linea.h - Line-A, the ST's graphics primitives, for programs recompiled for Gem-X (libtos's linea.c)
+ * linea.h - Line-A, the ST's graphics primitives, for programs recompiled for GemX (libtos's linea.c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * Line-A drew straight into the ST's video memory; on Gem-X it draws straight into GEM's screen, the
+ * Line-A drew straight into the ST's video memory; on GemX it draws straight into GEM's screen, the
  * framebuffer every GEM program shares (screen.c), as the ST's did: no window, no AES, the whole screen.
  * A colour is the ST's: an index 0-15 (COLBIT0..3, TEXTFG ...), shown in the palette Setpalette and
  * Setcolor keep.  The calls take their arguments from the Line-A variables, as the 68000's $A00x took
  * them, through MiNTLib's names (linea0 .. lineaf, __aline, __fonts, __funcs, the upper-case fields) and
  * Pure C's (linea_init, put_pixel .., Linea, Fonts, Vdiesc, the lower-case fields).
  *
- * Gem-X's: a pointer is 64 bits, so copy_raster (lineae) takes its two MFDBs' addresses from CONTRL[7..10]
+ * GemX's: a pointer is 64 bits, so copy_raster (lineae) takes its two MFDBs' addresses from CONTRL[7..10]
  * (the source) and CONTRL[11..14] (the destination), each a pointer's width there; an MFDB whose fd_addr
  * is NULL is the screen.  A form in memory is the ST's: planes of 16-bit words interleaved, the leftmost
  * pixel a word's bit 15.  The text blitter's fonts are EmuTOS's ST system fonts (6x6, 8x8, 8x16).
@@ -160,7 +160,7 @@ typedef struct {
 
 typedef struct {
     short   ssb_width, ssb_height;
-    long    ssb_addr;       /* Gem-X: the saved pixels are libtos's, this their key */
+    long    ssb_addr;       /* GemX: the saved pixels are libtos's, this their key */
     short   ssb_valid;
     short   save[256];
 } SSB, SFORM;

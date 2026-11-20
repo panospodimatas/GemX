@@ -1,4 +1,4 @@
-/* libelf_nozlib.c - elfutils' compression entry points without zlib (Gem-X, Windows host)
+/* libelf_nozlib.c - elfutils' compression entry points without zlib (GemX, Windows host)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

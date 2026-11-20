@@ -1,6 +1,6 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D64): split views.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D64): split views.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: ossplit.c
  *
@@ -15,11 +15,11 @@
  * mouse, as the window does to the controls of its panels.
  */
 
-#include "oscontrol_opentos.inl"
-#include "osgui_opentos.inl"
-#include "osglobals_opentos.inl"
-#include "ospanel_opentos.inl"
-#include "oswindow_opentos.inl"
+#include "oscontrol_gemx.inl"
+#include "osgui_gemx.inl"
+#include "osglobals_gemx.inl"
+#include "ospanel_gemx.inl"
+#include "oswindow_gemx.inl"
 #include "../ossplit.h"
 #include "../ossplit.inl"
 #include "../oscontrol.inl"

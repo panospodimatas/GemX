@@ -1,4 +1,4 @@
-/* OpenTOS -- the look: the appearance theme (lib/theme, D73) as GEM.PRG
+/* GemX -- the look: the appearance theme (lib/theme, D73) as GEM.PRG
  * and every program's AES draw it (G6c).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

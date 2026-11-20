@@ -40,7 +40,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#if defined(__GEMX__)                   // Gem-X: the help file where tools/tvision.py puts it
+#if defined(__GEMX__)                   // GemX: the help file where tools/tvision.py puts it
 #define HELP_FILENAME "/System/share/tvision/demohelp.h32"
 #elif defined(__FLAT__)
 #define HELP_FILENAME "demohelp.h32"

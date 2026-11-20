@@ -1,4 +1,4 @@
-# app1.py - gate app1 (X8b): applications installed and run from the Desktop (GemBSD's .gbx gate)
+# app1.py - gate app1 (X8b): applications installed and run from the Desktop (the NetBSD edition's .gbx gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -163,7 +163,7 @@ def main(argv):
                           re.findall(r'^DESKTOP: icon (.+) at (\d+),(\d+)$', text, re.M))
 
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         pub = open(os.path.splitext(mkgbx.gate_key())[0] + '.pub', 'rb').read()
         ok = app0.put(pub, HOME + '/.config/gemx/keys/GATE.PEM') and \

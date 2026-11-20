@@ -1,4 +1,4 @@
-/* asm/byteorder.h - Windows hosts are little-endian (Gem-X); as Linux's UAPI header says */
+/* asm/byteorder.h - Windows hosts are little-endian (GemX); as Linux's UAPI header says */
 #ifndef GEMX_ASM_BYTEORDER_H
 #define GEMX_ASM_BYTEORDER_H
 

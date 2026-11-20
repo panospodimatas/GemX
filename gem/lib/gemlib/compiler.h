@@ -1,4 +1,4 @@
-/* OpenTOS -- <compiler.h>, MiNT's library's compiler words, for programs
+/* GemX -- <compiler.h>, MiNT's library's compiler words, for programs
  * and libraries written for gemlib (D86): the C library's <sys/cdefs.h>
  * and the few names it does not give.
  * SPDX-License-Identifier: GPL-2.0-or-later

@@ -1,4 +1,4 @@
-/* OpenTOS -- VDI.SLB's own: the screen, a workstation, between its
+/* GemX -- VDI.SLB's own: the screen, a workstation, between its
  * files (lib/vdi).
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -22,7 +22,7 @@ struct vdi_dirty {
     uint32_t magic;
     uint16_t tile_w, tile_h, cols, rows;
     uint32_t hold;                  /* GEM.PRG's: a program holds the screen (wind_update) */
-    uint32_t direct;                /* GemBSD: a program writes the screen itself (Physbase): all shown */
+    uint32_t direct;                /* a program writes the screen itself (Physbase): all shown */
     uint8_t  tile[];
 };
 

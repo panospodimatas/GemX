@@ -1,4 +1,4 @@
-/* OpenTOS -- GEM.PRG's windows and screen manager (G5e, design.md D50).
+/* GemX -- GEM.PRG's windows and screen manager (the bare-metal edition's G5e, design.md D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * The window list is the server's: each window's owner, kind, place,

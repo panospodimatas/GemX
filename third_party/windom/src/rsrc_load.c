@@ -71,7 +71,7 @@ int mt_RsrcLoad( APPvar *app, const char *name) {
 		res = mt_rsrc_load( path, app->aes_global);
 	}
 	if( !res) return 0;
-	/* OpenTOS: the trees counted by the AES */
+	/* GemX: the trees counted by the AES */
 	{
 		OBJECT *tree;
 		(void)fd, (void)RSCheader;

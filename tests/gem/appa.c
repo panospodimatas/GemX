@@ -1,5 +1,5 @@
 /* appa.c - the gem0a gate's first program: GEM's programs, their messages,
- * events, and a program's end cleaned up (N6a; from OpenTOS's tests/g5/appa.c)
+ * events, and a program's end cleaned up (N6a; from the bare-metal edition's tests/g5/appa.c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

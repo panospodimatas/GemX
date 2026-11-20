@@ -1,5 +1,5 @@
 /*
- * calendar.c - CALENDAR.PRG, Gem-X's calendar (X11d2; D23): libpim's events in a NAppGUI window
+ * calendar.c - CALENDAR.PRG, GemX's calendar (X11d2; D23): libpim's events in a NAppGUI window
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

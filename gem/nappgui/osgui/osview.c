@@ -1,6 +1,6 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D64): custom views.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D64): custom views.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: osview.c
  *
@@ -17,11 +17,11 @@
  * OnKeyUp at once.  Coordinates are the content's, the scroll added.
  */
 
-#include "oscontrol_opentos.inl"
-#include "osgui_opentos.inl"
-#include "osglobals_opentos.inl"
-#include "osscroll_opentos.inl"
-#include "ospanel_opentos.inl"
+#include "oscontrol_gemx.inl"
+#include "osgui_gemx.inl"
+#include "osglobals_gemx.inl"
+#include "osscroll_gemx.inl"
+#include "ospanel_gemx.inl"
 #include "../osview.h"
 #include "../osview.inl"
 #include "../osscrolls.inl"
@@ -65,13 +65,13 @@ struct _osview_t
     Listener *OnFocus;
     Listener *OnResignFocus;
     Listener *OnAcceptFocus;
-    void *web;                          /* OpenTOS: a web view's (osweb.c), NULL for the rest */
+    void *web;                          /* Bare-metal edition: a web view's (osweb.c), NULL for the rest */
     void (*web_end)(void *web);
 };
 
 /*---------------------------------------------------------------------------*/
 
-/* OpenTOS: a web view is a view (osweb.c) that keeps its page here, ended with it */
+/* Bare-metal edition: a web view is a view (osweb.c) that keeps its page here, ended with it */
 void _osview_set_web(OSView *view, void *web, void (*end)(void *web))
 {
     cassert_no_null(view);

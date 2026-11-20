@@ -4,7 +4,7 @@
  *
  *   webt URL
  *
- * NAppGUI's WebView over GTK, on GemBSD's web view (pkgsrc/nappgui/osweb.c: NetSurf's engine, libnsembed).
+ * NAppGUI's WebView over GTK, on the NetBSD edition's web view (pkgsrc/nappgui/osweb.c: NetSurf's engine, libnsembed).
  * With NAPPGUI_TRACE the web view says which engine it has and each page shown ("NAPPGUI: web view shown ...").
  */
 #include <nappgui.h>

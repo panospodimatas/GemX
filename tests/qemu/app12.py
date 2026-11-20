@@ -7,9 +7,9 @@
 # A copy of the base0 disk boots with a display and QEMU's HD Audio (its output a WAV file here).  As the gate
 # person, over SSH and at the keyboard:
 #   - /Applications/Music.gbx: its program, .inf (its types: mp3, flac, ogg ...) and icon;
-#   - Gem-X's ffmpeg makes three songs in ~/Music, each LEN s (under TCG times base0.SLOW) of a tone, with tags:
+#   - GemX's ffmpeg makes three songs in ~/Music, each LEN s (under TCG times base0.SLOW) of a tone, with tags:
 #     "Low" (440 Hz, FLAC) and "High" (880 Hz, Ogg Vorbis) on Ada's "Tones" (tracks 1 and 2), and "Middle"
-#     (660 Hz, AAC in .m4a) of Grace's, with no album (FFmpeg's own encoders: Gem-X's has no LAME);
+#     (660 Hz, AAC in .m4a) of Grace's, with no album (FFmpeg's own encoders: GemX's has no LAME);
 #   - Music under GEM.PRG /X: the three listed by artist, album, track -- Low, High, Middle -- with their lengths,
 #     the first chosen; Return: Low plays; Space: paused, Space: resumed; at its end High follows by itself;
 #     Ctrl+Right: Middle; its end: the list's end; Ctrl+Q;
@@ -64,7 +64,7 @@ def main(argv):
         os.remove(wav)
     m = base0.Machine(disk, 131, gem=True, wav=wav)
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
         r, out = base0.ssh('B=/Applications/Music.gbx; ls $B $B/RESOURCE; grep ^types $B/Music.inf', timeout=30)
         check('/Applications/Music.gbx: its program, .inf (mp3, flac, ogg ...) and icon',

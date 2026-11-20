@@ -212,10 +212,6 @@ int getcurdir(int drive, char *direc) noexcept
         char buf[MAXDIR + prefix];
         if (getcwd(buf, MAXDIR + prefix))
         {
-#ifdef __OPENTOS__ // OpenTOS: getcwd says the drive, C:\..., which a Unix's path has not
-            if (isDriveLetter(buf[0]) && buf[1] == ':')
-                memmove(buf, buf + 2, strlen(buf + 2) + 1);
-#endif
             path_unix2dos(buf);
             strnzcpy(direc, buf + prefix, MAXDIR);
             return 0;

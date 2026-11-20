@@ -1,5 +1,5 @@
-Gem-X (X6): no termcap.  The build machine (Windows) has no terminfo folder, so configure chose
--ltermcap; Gem-X has none either: S-Lang reads terminfo folders, else its own xterm (GemBSD's way).
+GemX (X6): no termcap.  The build machine (Windows) has no terminfo folder, so configure chose
+-ltermcap; GemX has none either: S-Lang reads terminfo folders, else its own xterm (the NetBSD edition's way).
 
 --- a/configure
 +++ b/configure

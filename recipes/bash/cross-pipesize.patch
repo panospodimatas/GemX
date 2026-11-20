@@ -1,4 +1,4 @@
-Gem-X: bash is cross-built, so psize.sh would measure the build host's pipe (and on a
+GemX: bash is cross-built, so psize.sh would measure the build host's pipe (and on a
 Windows host its pipe test never ends).  Write the target's value: Linux's default pipe
 capacity, 16 pages of 4 KiB.
 --- a/builtins/Makefile.in

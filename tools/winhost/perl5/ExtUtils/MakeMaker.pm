@@ -1,4 +1,4 @@
-# ExtUtils::MakeMaker stand-in (Gem-X): Git for Windows' perl lacks it; IPC::Cmd's can_run (used
+# ExtUtils::MakeMaker stand-in (GemX): Git for Windows' perl lacks it; IPC::Cmd's can_run (used
 # by OpenSSL's Configure) only needs MM->maybe_command.
 package ExtUtils::MakeMaker;
 our $VERSION = '7.70';

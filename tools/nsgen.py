@@ -4,9 +4,9 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# OpenTOS's (its tools/nsgen.py), GemBSD's now: NetSurf's libraries make
+# The bare-metal edition's (its tools/nsgen.py), GemX's now: NetSurf's libraries make
 # some of their sources at build time with Perl scripts, a C program and
-# gperf; GemBSD's build on Windows has none of them, so these are their
+# gperf; GemX's build on Windows has none of them, so these are their
 # Python ports, each writing what the original writes.  NS is the
 # netsurf-all tree (tools/libs.py sets it to the unpacked archive's):
 #
@@ -360,7 +360,7 @@ def _gperf(src, out, struct, lookup, table, includes, nocase=False):
         rows.append((name.strip(), value.strip()))
     rows.sort(key=lambda r: r[0].lower() if nocase else r[0])
     cmp = 'strncasecmp' if nocase else 'strncmp'
-    text = ('/* Made by GemBSD\'s tools/nsgen.py from %s: gperf\'s %s()\n'
+    text = ('/* Made by GemX\'s tools/nsgen.py from %s: gperf\'s %s()\n'
             ' * as a sorted table and a binary search. */\n\n#include <string.h>\n#include <strings.h>\n'
             % (os.path.basename(src), lookup))
     text += ''.join('#include "%s"\n' % i for i in includes)
@@ -394,7 +394,7 @@ def element_types(out):
 
 def messages(out, lang, platform='gtk'):
     """split-messages.pl -l LANG -p PLATFORM: each key's value in LANG, else en's,
-    for 'all' and PLATFORM (GemBSD's GTK front end: GTK's wording)."""
+    for 'all' and PLATFORM (GemX's GTK front end: GTK's wording)."""
     vals, order = {}, []
     with open(os.path.join(NS, 'netsurf', 'resources', 'FatMessages'), 'r', encoding='utf-8') as f:
         for line in f:
@@ -411,7 +411,7 @@ def messages(out, lang, platform='gtk'):
                 vals[key] = {}
                 order.append(key)
             vals[key][l] = val
-    text = '# NetSurf\'s Messages (%s), made by GemBSD\'s tools/nsgen.py from resources/FatMessages\n' % lang
+    text = '# NetSurf\'s Messages (%s), made by GemX\'s tools/nsgen.py from resources/FatMessages\n' % lang
     for key in order:
         v = vals[key].get(lang, vals[key].get('en'))
         if v is not None:
@@ -420,9 +420,9 @@ def messages(out, lang, platform='gtk'):
 
 
 def testament(out, branch='gemx'):
-    text = ('/* NetSurf\'s testament, made by GemBSD\'s tools/nsgen.py (tools/git-testament.pl\'s) */\n'
-            '#define USERNAME "gembsd"\n#define GECOS "GemBSD"\n'
-            '#define WT_ROOT "netsurf"\n#define WT_HOSTNAME "gembsd"\n'
+    text = ('/* NetSurf\'s testament, made by GemX\'s tools/nsgen.py (tools/git-testament.pl\'s) */\n'
+            '#define USERNAME "gemx"\n#define GECOS "GemX"\n'
+            '#define WT_ROOT "netsurf"\n#define WT_HOSTNAME "gemx"\n'
             '#define WT_COMPILEDATE "%s"\n' % time.strftime('%d.%m.%Y') +
             '#define WT_BRANCHPATH "%s"\n#define WT_BRANCHISTAG 1\n#define WT_TAGIS "release/3.11"\n'
             '#define WT_REVID "3.11"\n#define WT_MODIFIED 0\n#define WT_MODIFICATIONS {{ "", "" }}\n' % branch)

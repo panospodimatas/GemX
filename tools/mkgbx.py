@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 """
-mkgbx.py - application bundles, NAME.gbx ("GemBSD bundle": Gem-X keeps the name; first OpenTOS's, its C12), and their signatures:
-Gem-X's installer's (X8b; GemBSD's N9b, gem/desktop/appinst).  No packages (the user, 2026-11-13): a bundle travels as a
+mkgbx.py - application bundles, NAME.gbx (the NetBSD edition's name for them, kept; first the bare-metal edition's, its C12), and their signatures:
+GemX's installer's (X8b; the NetBSD edition's N9b, gem/desktop/appinst).  No packages (the user, 2026-11-13): a bundle travels as a
 folder, or in an ordinary archive.
 
 A bundle is a folder NAME.gbx (the type in any case) holding NAME.INF (what it is), NAME.PRG, RESOURCE/ (its
@@ -22,7 +22,7 @@ appinst and the Desktop trust a bundle whose SIGNER.PEM is one of /System/GEM/sh
     py -I tools/mkgbx.py genkey KEY.pem                           a new key; its public half KEY.pub
     py -I tools/mkgbx.py pubkey KEY.pem                           the public half, as a PEM
 
---key is by default the gates' key, claudelocal\\gembsd\\keys\\gbx-gate.pem, made at its first use and never
+--key is by default the gates' key, claudelocal\\gemx\\keys\\gbx-gate.pem, made at its first use and never
 in the repository (as the gates' SSH key): only the gates' disks trust it (their user's ~/.config/gemx/keys).
 """
 import argparse
@@ -41,7 +41,7 @@ SIGN_FILES = ('SIGN/MANIFEST', 'SIGN/MANIFEST.SIG', 'SIGN/SIGNER.PEM')
 def inf(id, name, version, icon=None, types=None, kind='gem', min_os=None, names=None, rights=None):
     """NAME.INF's text: UTF-8 key = value lines; names: {'el': 'Σημειωματάριο', ...} as name.LL;
     rights: the sandbox rights it asks for (H4), a comma list like 'net.client, files.user'"""
-    lines = ['# %s, a Gem-X application bundle' % name, 'id = ' + id, 'name = ' + name]
+    lines = ['# %s, a GemX application bundle' % name, 'id = ' + id, 'name = ' + name]
     for ll, n in sorted((names or {}).items()):
         lines.append('name.%s = %s' % (ll.lower(), n))
     lines.append('version = ' + version)
@@ -157,7 +157,7 @@ def load_key(path):
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Gem-X application bundles, NAME.gbx')
+    ap = argparse.ArgumentParser(description='GemX application bundles, NAME.gbx')
     sub = ap.add_subparsers(dest='cmd', required=True)
     s = sub.add_parser('sign')
     s.add_argument('bundle')

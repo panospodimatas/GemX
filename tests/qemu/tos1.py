@@ -1,11 +1,11 @@
-# tos1.py - gate tos1: tos.hyp's GEMDOS, BIOS and XBIOS calls from a program recompiled for Gem-X (libtos's
+# tos1.py - gate tos1: tos.hyp's GEMDOS, BIOS and XBIOS calls from a program recompiled for GemX (libtos's
 # mint.c, xbiosx.c, xbsound.c)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tests\qemu\tos1.py [DISK]
 #
-# tests/tos/hypcalls.c is built for Gem-X against libtos (tools/gemx.py) and copied to a machine booted from a
+# tests/tos/hypcalls.c is built for GemX against libtos (tools/gemx.py) and copied to a machine booted from a
 # copy of the base0 disk, into the first person's ~/tos.  Over SSH, in /tmp, "hypcalls" must answer every
 # check and end with 42: FreeMiNT's files, pipes, links, 64-bit stat and seek, poll, scatter and gather, memory
 # maps; processes, ids, limits, sysctl, uptime; signals by FreeMiNT's numbers, alarms; Pfork and Pmsg between
@@ -46,7 +46,7 @@ def main(argv):
         os.remove(kh)
     m = base0.Machine(disk, 126, wav=os.path.join(OUT, 'out.wav'))
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
         base0.ssh('mkdir -p ~/tos', timeout=30)
         check('hypcalls copied to ~/tos', pim0.put(open(prog, 'rb').read(), '/home/gate/tos/hypcalls', '755'))

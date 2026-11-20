@@ -1,9 +1,9 @@
-/* ucs4_traits.h - std::char_traits<unsigned int> for AbiWord's UCS-4 strings (Gem-X, X11b2)
+/* ucs4_traits.h - std::char_traits<unsigned int> for AbiWord's UCS-4 strings (GemX, X11b2)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * AbiWord's UT_StringImpl<UT_UCS4Char> names std::basic_string<unsigned int>, and the compiler instantiates it
- * while resolving the class's constructors.  libstdc++ (GemBSD's) has a generic char_traits template; libc++ 19
+ * while resolving the class's constructors.  libstdc++ (the NetBSD edition's) has a generic char_traits template; libc++ 19
  * and later have traits for the standard character types alone.  This gives unsigned int the same traits as
  * char32_t, forced into every C++ file of AbiWord's (tools/abiword.py: -include).
  */

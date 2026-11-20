@@ -1,5 +1,5 @@
 /*
- * mint/cookie.h - the cookie jar, as MiNTLib's <mint/cookie.h> gives it (OpenTOS's C9b6c; Gem-X's gemlibs)
+ * mint/cookie.h - the cookie jar, as MiNTLib's <mint/cookie.h> gives it (the bare-metal edition's C9b6c; GemX's gemlibs)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

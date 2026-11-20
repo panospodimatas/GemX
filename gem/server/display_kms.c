@@ -1,4 +1,4 @@
-/* Gem-X -- GEM.PRG's display on DRM/KMS (GemBSD's N12; X5): every Linux display, a GPU's
+/* GemX -- GEM.PRG's display on DRM/KMS (the NetBSD edition's N12; X5): every Linux display, a GPU's
  * driver or simpledrm on the firmware's frame buffer.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

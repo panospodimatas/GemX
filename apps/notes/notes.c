@@ -1,5 +1,5 @@
 /*
- * notes.c - NOTES.PRG, Gem-X's notes (X11e; D23): Markdown files in ~/Documents/Notes in a NAppGUI window
+ * notes.c - NOTES.PRG, GemX's notes (X11e; D23): Markdown files in ~/Documents/Notes in a NAppGUI window
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

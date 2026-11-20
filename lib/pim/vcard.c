@@ -442,7 +442,7 @@ char *pim_vcard_write(const PimContact *c)
 {
     Buf out = { 0 }, l = { 0 };
     char uid[160];
-    puts_(&out, "BEGIN:VCARD\r\nVERSION:4.0\r\nPRODID:-//Gem-X//libpim 1.0//EN\r\n");
+    puts_(&out, "BEGIN:VCARD\r\nVERSION:4.0\r\nPRODID:-//GemX//libpim 1.0//EN\r\n");
     if (c->uid[0])
         snprintf(uid, sizeof(uid), "%s", c->uid);
     else

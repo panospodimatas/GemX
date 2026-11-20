@@ -7,7 +7,7 @@
 # A copy of the base0 disk boots with a display and QEMU's HD Audio (its output a WAV file here).  As the gate
 # person, over SSH and at the keyboard:
 #   - /Applications/Movies.gbx: its program, .inf (its types: mp4, mkv, webm ...) and icon; libmpv there;
-#   - Gem-X's ffmpeg makes /tmp/film.mp4: 6 s (under TCG 6 s times base0.SLOW) of testsrc2 at 320x240 (MPEG-4 part 2) with a 440 Hz tone (AAC);
+#   - GemX's ffmpeg makes /tmp/film.mp4: 6 s (under TCG 6 s times base0.SLOW) of testsrc2 at 320x240 (MPEG-4 part 2) with a 440 Hz tone (AAC);
 #   - Movies under GEM.PRG /X with it: opened (its size, length and codecs), its frames drawn (screenshot:
 #     testsrc2's colours), its time passing; Space: paused, Space: playing again; Left: back to the start; it
 #     plays to its end; Ctrl+Q;
@@ -65,7 +65,7 @@ def main(argv):
         os.remove(wav)
     m = base0.Machine(disk, 122, gem=True, wav=wav)
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
         r, out = base0.ssh('B=/Applications/Movies.gbx; ls $B $B/RESOURCE; grep ^types $B/Movies.inf; ls /System/lib/libmpv*',
                            timeout=30)

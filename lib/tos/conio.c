@@ -1,4 +1,4 @@
-/* OpenTOS -- <conio.h>, Turbo C's console (C9b6e), over OpenTOS's: VT52's
+/* GemX -- <conio.h>, Turbo C's console (C9b6e), over GemX's: VT52's
  * codes out by Cconout, the keys by Crawcin and Cconis.
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -97,7 +97,7 @@ void window(int left, int top, int right, int bottom)
     gotoxy(1, 1);
 }
 
-/* the PC's sixteen colours as VT52's pens: OpenTOS numbers its pens as the PC does its colours */
+/* the PC's sixteen colours as VT52's pens: GemX numbers its pens as the PC does its colours */
 void textcolor(int c)
 {
     C.attr = (C.attr & 0xF0) | (c & 0x0F);

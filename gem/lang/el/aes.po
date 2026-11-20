@@ -1,4 +1,4 @@
-# OpenTOS -- the aes domain (OpenTOS: GEMDOS for its DOS) in Greek (G7b, design.md D75).
+# GemX -- the aes domain (the bare-metal edition: GEMDOS for its DOS) in Greek (G7b, design.md D75).
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -161,7 +161,7 @@ msgstr "Αρχείο"
 msgid "Exit"
 msgstr "Έξοδος"
 
-# a NAppGUI program's name menu (nappgui/src/osgui/opentos/osmenu.c)
+# a NAppGUI program's name menu (nappgui/src/osgui/gemx/osmenu.c)
 msgid "About this program…"
 msgstr "Σχετικά με το πρόγραμμα…"
 
@@ -183,8 +183,8 @@ msgstr "Μέγεθος"
 msgid "New Window"
 msgstr "Νέο παράθυρο"
 
-msgid "New NetCon Window"
-msgstr "Νέο παράθυρο NetCon"
+msgid "New EmuCon Window"
+msgstr "Νέο παράθυρο EmuCon"
 
 msgid "Close"
 msgstr "Κλείσιμο"

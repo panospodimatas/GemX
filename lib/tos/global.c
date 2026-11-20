@@ -1,4 +1,4 @@
-/* global.c - global memory and the ST note (X3; the plan's D17 model, section 5; GemBSD's
+/* global.c - global memory and the ST note (X3; the plan's D17 model, section 5; the NetBSD edition's
  * sys/tos/tos_mem.c global half and tos_st.c, in user space)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
@@ -22,9 +22,9 @@
  *
  * The session's cookies that the system acts on, _AKP (the keyboard) and _IDT (the date's form),
  * live in the table's header too: Ssystem's S_SETCOOKIE in one program is what GEM.PRG and every
- * other program read (GemBSD's jar was the kernel's, one for everyone).
+ * other program read (the NetBSD edition's jar was the kernel's, one for everyone).
  *
- * The ST note ("Gem-X", type 1: 1 below 2 GB, 2 plain Malloc global as well) is read from the
+ * The ST note ("GemX", type 1: 1 below 2 GB, 2 plain Malloc global as well) is read from the
  * program's own headers, as the kernel read it at exec.
  */
 #define _GNU_SOURCE
@@ -41,7 +41,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#include "opentos.h"
+#include "gemxsys.h"
 
 #include "tos.h"
 
@@ -335,7 +335,7 @@ static int st_note(struct dl_phdr_info *info, size_t size, void *arg)
 
 			if (desc + ((n->n_descsz + 3) & ~3u) > end)
 				break;
-			if (n->n_type == 1 && n->n_namesz == 6 && !memcmp(name, "Gem-X", 6) && n->n_descsz >= 4) {
+			if (n->n_type == 1 && n->n_namesz == 5 && !memcmp(name, "GemX", 5) && n->n_descsz >= 4) {
 				memcpy(flags, desc, 4);
 				return 1;
 			}

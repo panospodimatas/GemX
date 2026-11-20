@@ -1,7 +1,7 @@
-/* gdkgemx.h -- GemBSD's GDK backend: what GTK's side of GEM calls in it.
+/* gdkgemx.h -- GemX's GDK backend: what GTK's side of GEM calls in it.
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * GemBSD (N7f).  GTK's side of GEM (gem/gtk, compiled into libgtk-3)
+ * From the NetBSD edition (N7f).  GTK's side of GEM (gem/gtk, compiled into libgtk-3)
  * shows a window's GtkMenuBar as the program's GEM menu bar and keeps
  * GEM's scrap folder in step with GTK's clipboard.  GDK hears what the
  * AES says and owns the selections, so it hands GTK's side two things
@@ -40,9 +40,9 @@ typedef void (*GdkGemxClipboardHook) (void);
 
 /* AP_THEME: GEM's theme chosen again (the AES has read it already) -- GTK's follows (D18, N7g) */
 typedef void (*GdkGemxThemeHook) (void);
-/* GemBSD (D19, N8d): the language chosen again (AP_LANG) -- libaes has set LANG */
+/* NetBSD edition (D19, N8d): the language chosen again (AP_LANG) -- libaes has set LANG */
 typedef void (*GdkGemxLangHook) (void);
-/* GemBSD (N7j): the double-click speed or the cursor's blink chosen again (AP_INPUT) */
+/* NetBSD edition (N7j): the double-click speed or the cursor's blink chosen again (AP_INPUT) */
 typedef void (*GdkGemxInputHook) (void);
 
 #ifdef __GDK_TYPES_H__

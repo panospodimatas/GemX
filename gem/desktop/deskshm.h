@@ -1,7 +1,7 @@
-/* OpenTOS -- the Desktop's test interface: OpenTOS's (G6b, design.md D72).
+/* GemX -- the Desktop's test interface: the bare-metal edition's (G6b, design.md D72).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * DESKTOP.PRG /T makes the shared memory DESKTOP (SHM:DESKTOP, C9b5a; OpenTOS's
+ * DESKTOP.PRG /T makes the shared memory DESKTOP (SHM:DESKTOP, C9b5a; the bare-metal edition's
  * "*DESKTOP", every session's name, D70) and keeps in it where it drew what, and what it did, for its gate's
  * viewer (tests/g6/desktest.c); HELLO.PRG, a program it starts, notes
  * itself there too.  The viewer sets quit to end them.
@@ -45,7 +45,7 @@ struct desk_shm {
     char path[128];
     struct desk_icon item[DESK_ITEMS];
     int32_t started;                        /* programs started */
-    int32_t about_shown;                    /* About OpenTOS: 1 shown, 2 closed */
+    int32_t about_shown;                    /* About GemX: 1 shown, 2 closed */
     int32_t shown;                          /* File/Show contents chosen (G6b3) */
     int32_t drops, moved, copied, trashed, emptied, trash_full;    /* G6b4's */
     int32_t dock_clicks, top_mine;          /* the π clicked; a window of its own on top after */

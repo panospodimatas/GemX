@@ -1,4 +1,4 @@
-/* OpenTOS -- a program's menu, flattened for GEM.PRG (G5f, design.md D50).
+/* GemX -- a program's menu, flattened for GEM.PRG (G5f, design.md D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * menu_bar puts the program's menu tree in a named shared memory of its

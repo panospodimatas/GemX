@@ -1,4 +1,4 @@
-/* dsp.c - the Falcon's DSP56001 for a program recompiled for Gem-X: XBIOS 96-127 (tos.hyp coverage)
+/* dsp.c - the Falcon's DSP56001 for a program recompiled for GemX: XBIOS 96-127 (tos.hyp coverage)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

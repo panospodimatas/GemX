@@ -17,7 +17,7 @@
 #include <strings.h>
 #include <unistd.h>
 
-#define PRODID "-//Gem-X//libpim 1.0//EN"
+#define PRODID "-//GemX//libpim 1.0//EN"
 
 static icalcomponent *main_todo(icalcomponent *cal)
 {

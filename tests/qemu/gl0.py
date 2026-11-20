@@ -1,4 +1,4 @@
-# gl0.py - gate gl0 (X7a): GL with Mesa -- without a window and in a GEM window (GemBSD's N12 gate)
+# gl0.py - gate gl0 (X7a): GL with Mesa -- without a window and in a GEM window (the NetBSD edition's N12 gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -15,7 +15,7 @@
 #     ot_egl_window_present): the window's work area on QEMU's screen holds the cube's blues and the
 #     clear colour, the desktop around it untouched;
 #   - the window closed by its closer: glwin ends, GEM.PRG /X with it.
-# (GemBSD's FFmpeg part comes with video, vid0.)  A screenshot of the window is kept in out\gl0.
+# (The NetBSD edition's FFmpeg part comes with video, vid0.)  A screenshot of the window is kept in out\gl0.
 import os, re, shutil, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -70,7 +70,7 @@ def main(argv):
         os.remove(kh)
     m = base0.Machine(disk, 26, gem=True)
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
         base0.ssh('mkdir -p ~/gpu')

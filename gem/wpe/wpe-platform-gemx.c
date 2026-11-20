@@ -1,4 +1,4 @@
-/* wpe-platform-gemx.c - Gem-X's WPEPlatform: WPE WebKit's views as GEM windows (N12b, D20)
+/* wpe-platform-gemx.c - GemX's WPEPlatform: WPE WebKit's views as GEM windows (N12b, D20)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -13,7 +13,7 @@
  *   a view        WebKit's frames as they come: buffers in shared memory, Skia's CPU rendering (no
  *                 DMA-BUF formats are offered, so WebKit renders into memory), each put on the window's
  *                 visible rectangles through libaes's present (ot_egl_window_present: the VDI's copy, as
- *                 Mesa's Gem-X EGL platform puts GL frames), and again on WM_REDRAW.
+ *                 Mesa's GemX EGL platform puts GL frames), and again on WM_REDRAW.
  *
  * The AES's events are asked for as GTK's GEM backend asks (gem/gdk/gdkeventsource-gemx.c): a GSource
  * on the main context, evnt_multi with a timer of 0 at most every 10 ms, then graf_mkstate for the mouse.
@@ -263,7 +263,7 @@ static gboolean view_render_buffer(WPEView *view, WPEBuffer *buffer, const WPERe
                 wpe_buffer_get_width(buffer), wpe_buffer_get_height(buffer), n_damage);
     if (!WPE_IS_BUFFER_SHM(buffer)) {
         g_set_error_literal(error, WPE_VIEW_ERROR, WPE_VIEW_ERROR_RENDER_FAILED,
-                            "Gem-X's platform shows buffers in shared memory only");
+                            "GemX's platform shows buffers in shared memory only");
         return FALSE;
     }
     v->shown = g_object_ref(buffer);
@@ -675,7 +675,7 @@ static gboolean display_connect(WPEDisplay *display, GError **error)
     d->keymap = g_object_new(wpe_keymap_gemx_get_type(), NULL);
     d->events = g_source_new(&source_funcs, sizeof(EventSource));
     ((EventSource *)d->events)->display = d;
-    g_source_set_name(d->events, "Gem-X's AES events");
+    g_source_set_name(d->events, "GemX's AES events");
     g_source_set_priority(d->events, G_PRIORITY_DEFAULT);
     g_source_attach(d->events, g_main_context_get_thread_default());
     return TRUE;
@@ -711,7 +711,7 @@ static gpointer display_get_egl_display(WPEDisplay *display, GError **error)
 {
     (void)display;
     g_set_error_literal(error, WPE_EGL_ERROR, WPE_EGL_ERROR_NOT_AVAILABLE,
-                        "Gem-X's platform renders on the CPU for now (buffers in shared memory)");
+                        "GemX's platform renders on the CPU for now (buffers in shared memory)");
     return NULL;
 }
 

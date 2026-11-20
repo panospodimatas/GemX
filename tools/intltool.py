@@ -55,9 +55,9 @@ def main(argv):
         return merge(args)
     if mode == 'extract':
         return 0
-    if mode == 'itstool':                           # GNOME Help's translated pages (Yelp: none on Gem-X): the English
+    if mode == 'itstool':                           # GNOME Help's translated pages (Yelp: none on GemX): the English
         if '--version' in args:                     # page copied as the "translation"
-            print('itstool 2.0.7 (Gem-X: tools/intltool.py)')
+            print('itstool 2.0.7 (GemX: tools/intltool.py)')
             return 0
         out = args[args.index('-o') + 1] if '-o' in args else '.'
         import os, shutil
@@ -69,7 +69,7 @@ def main(argv):
         return 0
     if mode in ('xgettext', 'msgmerge'):            # configure's GNU gettext check; the .po files' upkeep alone
         if '--version' in args:                     # uses them, never a build
-            print('%s (GNU gettext-tools) 0.22 (Gem-X: tools/intltool.py)' % mode)
+            print('%s (GNU gettext-tools) 0.22 (GemX: tools/intltool.py)' % mode)
         return 0
     sys.exit('intltool.py: no mode %s' % mode)
 

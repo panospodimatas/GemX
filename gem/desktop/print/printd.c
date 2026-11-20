@@ -1,4 +1,4 @@
-/* GemBSD -- PRINTD.PRG: the print queue's server (OpenTOS's progs/printd.c, C9f3, its D117; N9d).
+/* GemX -- PRINTD.PRG: the print queue's server (the bare-metal edition's progs/printd.c, C9f3, its D117; N9d).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  *   PRINTD                  the server: /System/GEM/libexec/PRINTD.PRG, started by the VDI when it has
@@ -24,7 +24,7 @@
  *               or ESC/P 2, PDF as it is for a printer that takes it.
  * Sent: its files deleted, a line in the queue's PRINTD.LOG.  Not: kept,
  * held, tried again later (30 s, then longer), failed after 20 tries.
- * OpenTOS's PRN: text (its kernel's PRNJOB:) is not GemBSD's: sys/tos has no PRN: yet.
+ * The bare-metal edition's PRN: text (its kernel's PRNJOB:) is not here: sys/tos has no PRN: yet.
  */
 #include <errno.h>
 #include <fcntl.h>
@@ -231,7 +231,7 @@ static int queue_once(void)
     return sent;
 }
 
-/* ---- the FIFO (GemBSD): a running server woken, or the one server's own ---------------------------------- */
+/* ---- the FIFO (N9d): a running server woken, or the one server's own ---------------------------------- */
 
 /* a running server told to look at the queue: 1, or 0 when none has the FIFO open */
 static int wake(void)

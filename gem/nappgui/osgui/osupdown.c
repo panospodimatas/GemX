@@ -1,6 +1,6 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D57, D64): up-down arrows.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D57, D64): up-down arrows.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: osupdown.c
  *
@@ -12,9 +12,9 @@
  * as GTK's and Windows's.  It is as tall as an edit box next to it.
  */
 
-#include "osgui_opentos.inl"
-#include "oscontrol_opentos.inl"
-#include "ospanel_opentos.inl"
+#include "osgui_gemx.inl"
+#include "oscontrol_gemx.inl"
+#include "ospanel_gemx.inl"
 #include "../osupdown.h"
 #include "../osupdown.inl"
 #include "../oscontrol.inl"

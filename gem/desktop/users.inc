@@ -1,4 +1,4 @@
-/* GemBSD -- the Desktop's Settings, Users (N11c, D22): included by deskset.c after printers.inc.
+/* GemX -- the Desktop's Settings, Users (N11c, D22): included by deskset.c after printers.inc.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * The machine's people (the accounts from uid 1000, as getpwent and /etc/group say), the admins

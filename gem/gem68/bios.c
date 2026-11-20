@@ -1,4 +1,4 @@
-/* OpenTOS -- GEM68's TRAP #13 and #14: an Atari program's BIOS and XBIOS,
+/* GemX -- GEM68's TRAP #13 and #14: an Atari program's BIOS and XBIOS,
  * and its console (G11, design.md D13, D77).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -10,9 +10,9 @@
  * hardware the BIOS and XBIOS front -- the screen's memory, the floppies,
  * the sound chip, the MFP -- is not here: the calls answer as an ST with
  * nothing attached would, the screen a 32000-byte block of the ST's memory
- * no one shows (a GEM program draws through the VDI).  OpenTOS (C9c):
- * the console and the BIOS on OpenTOS's own GEMDOS and BIOS; the
- * Falcon's DMA sound answered but not heard until OpenTOS's sound (C9f).  Gem-X (tos.hyp coverage):
+ * no one shows (a GEM program draws through the VDI).  The bare-metal edition (C9c):
+ * the console and the BIOS on its own GEMDOS and BIOS; the
+ * Falcon's DMA sound answered but not heard until its sound (C9f).  GemX (tos.hyp coverage):
  * the Falcon's DSP56001 emulated (libtos's dsp.c, Hatari's core), the rest of the XBIOS libtos's.
  */
 #include <osbind.h>
@@ -189,7 +189,7 @@ static uint32_t drives(void)
     return (uint32_t)Drvmap();
 }
 
-/* the shift keys, OpenTOS's: the ST's own bits */
+/* the shift keys, GemX's: the ST's own bits */
 static uint32_t kbshift(void)
 {
     return (uint32_t)(Kbshift(-1) & 0x1F);

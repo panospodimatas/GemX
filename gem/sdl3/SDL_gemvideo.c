@@ -1,10 +1,10 @@
-/* GemBSD -- SDL 3's video on GEM, libSDL3.so.0's "gem" driver (N6h).
+/* GemX -- SDL 3's video on GEM, libSDL3.so.0's "gem" driver (N6h).
  * SPDX-License-Identifier: Zlib (as SDL's)
  *
- * OpenTOS's driver (its sdl3/src/video/opentos, G12, D64), on GemBSD:
+ * The bare-metal edition's driver (its SDL video driver, G12, D64), on GemX:
  * SDL's own build, unpatched, takes it as its private driver
  * (SDL_VIDEO_DRIVER_PRIVATE, PRIVATE_bootstrap, the first SDL tries).  A
- * key past ASCII comes from GemBSD's AES in the layout's Atari character
+ * key past ASCII comes from GemX's AES in the layout's Atari character
  * set, a byte a key: its Unicode (ATARICP's set, ST by default) as text.
  *
  * The program is a GEM program of its own (AES.SLB, VDI.SLB).  An SDL
@@ -15,7 +15,7 @@
  * are evnt_multi's: the window's messages (redraw, topped, moved, sized,
  * fulled, closed), the keys (a key down and up each, its ST/PC scan code
  * as SDL's through the Linux table -- the same codes -- its text as UTF-8,
- * on GemBSD the layout's Atari character's), the shift keys as
+ * on GemX the layout's Atari character's), the shift keys as
  * SDL's modifier keys from GEM's shift state, and the mouse as
  * graf_mkstate sees it each time events are pumped.  A window larger
  * than the desktop is made as large as it.  Full screen is the program's
@@ -521,7 +521,7 @@ static SDL_VideoDevice *GEM_CreateDevice(void)
 }
 
 VideoBootStrap PRIVATE_bootstrap = {
-    GEM_NAME, "GemBSD's GEM: AES windows, the VDI's blits",
+    GEM_NAME, "GemX's GEM: AES windows, the VDI's blits",
     GEM_CreateDevice,
     NULL,
     false

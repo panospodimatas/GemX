@@ -1,4 +1,4 @@
-/*	sysseal.c - the system's signatures: what INIT and the updater trust (GemBSD's N11; Gem-X X8c)
+/*	sysseal.c - the system's signatures: what INIT and the updater trust (the NetBSD edition's N11; GemX X8c)
  *
  *	SPDX-License-Identifier: GPL-2.0-or-later
  *

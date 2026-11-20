@@ -1,18 +1,18 @@
 /*
- * netcon.c - NetCon's start: OpenCon (EmuCON2's descendant) as a Gem-X
+ * emucon.c - EmuCon's start: OpenCon (EmuCON2's descendant) as a GemX
  * program (X3)
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
  *
- * In place of OpenTOS's cmda64.c and EmuTOS's cmdasm.S.  NetCon is a
+ * In place of the bare-metal edition's cmda64.c and EmuTOS's cmdasm.S.  EmuCon is a
  * Linux program linked with libtos: everything it does to files, folders,
  * programs and the console goes through gemdos() and bios(), so it is
  * the TOS layer's first real user.  Its environment is libtos's basepage's
- * (TOS's block of strings); its paths are Gem-X's, / and no drives.
+ * (TOS's block of strings); its paths are GemX's, / and no drives.
  *
- *   netcon               the command line, on the terminal it was started on
- *   netcon -c COMMAND    that one command, then the end with its code, as a
+ *   emucon               the command line, on the terminal it was started on
+ *   emucon -c COMMAND    that one command, then the end with its code, as a
  *                        Unix shell's -c (what SSH asks of a login shell)
  *
  * The screen's size: the terminal's (TIOCGWINSZ), else COLUMNS and LINES,

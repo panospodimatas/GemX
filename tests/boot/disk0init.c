@@ -254,7 +254,7 @@ int main(void)
 	say("exact-no-fold", "%s", yes(access("/System/include/linux/XT_mark.h", F_OK) != 0 && errno == ENOENT));
 
 	/* Data at /var */
-	if (find_partition("Gem-X-Data", dev, sizeof(dev)) == 0) {
+	if (find_partition("GemX-Data", dev, sizeof(dev)) == 0) {
 		r = mount(dev, "/var", "ext4", MS_NOSUID | MS_NODEV, NULL);
 		say("data-mount", "%s %s", dev, r ? strerror(errno) : "ok");
 	} else {

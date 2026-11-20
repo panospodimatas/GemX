@@ -1,4 +1,4 @@
-# gemlibs.py - the GEM libraries beyond gemlib, from OpenTOS (its C9b6c-e, D86), built for Gem-X
+# gemlibs.py - the GEM libraries beyond gemlib, from the bare-metal edition (its C9b6c-e, D86), built for GemX
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -12,11 +12,11 @@
 #   - libflydial.so.0: FlyDials (Julian F. Reschke's, MIT; third_party/flydials) -- flying dialogs, list boxes,
 #     popups; Pure C sources, built by the Pure C profile (gem/lib/compat: <compat/purec.h>, Pure C's int
 #     bindings of <aes.h> and <vdi.h> made by tools/gen-purec.py);
-#   - libgraphics.so.0: Turbo C's BGI over GEM (OpenTOS's; gem/lib/bgi) -- <graphics.h> in a GEM window, its
+#   - libgraphics.so.0: Turbo C's BGI over GEM (the bare-metal edition's; gem/lib/bgi) -- <graphics.h> in a GEM window, its
 #     keys <conio.h>'s (libtos's conio.c).
 # The headers go to out\gemx\gem\include (tools/devkit.py's), the libraries' own demos, unchanged, to
-# out\gemx\gemtests (gate gemlib0).  The patches OpenTOS made to the libraries stay under its name
-# (__OPENTOS__, their README.OpenTOS); Gem-X's AES is OpenTOS's, so they hold here too.
+# out\gemx\gemtests (gate gemlib0).  The patches the bare-metal edition made to the libraries stay under its name
+# (__GEMX__, their README.GemX); GemX's AES is the bare-metal edition's, so they hold here too.
 import os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,7 +31,7 @@ INC = os.path.join(OUT, 'include')
 TESTS = os.path.join(gemx.OUT, 'gemtests')
 OBJ = os.path.join(gemx.OBJ, 'gemlibs')
 LIBS = ('cflib', 'windom', 'flydial', 'graphics')      # lib*.so.0 in /System/GEM/lib
-QUIET = ['-w']                    # the libraries' own warnings, not Gem-X's to mend
+QUIET = ['-w']                    # the libraries' own warnings, not GemX's to mend
 WINDOM_DEMO = ['global', 'win-divr', 'win-cust', 'evnt-av', 'win-fram', 'win-tool', 'win-form', 'setup', 'util',
                'evnt-fnc', 'load-bub', 'main']
 PUREC_FLAGS = ['-std=gnu89', '-Wno-implicit-int', '-Wno-implicit-function-declaration', '-Wno-int-conversion',
@@ -45,7 +45,7 @@ def say(s):
 
 def base_flags():
     """gemx.py's GEM flags, gemlib's headers ahead (<gem.h>, <mint/osbind.h>), the libraries' warnings off"""
-    return ['-std=gnu11', '-D__OPENTOS__', '-I' + os.path.join(GEM, 'lib', 'gemlib')] + gemx.gem_flags()[1:] + QUIET
+    return ['-std=gnu11', '-I' + os.path.join(GEM, 'lib', 'gemlib')] + gemx.gem_flags()[1:] + QUIET
 
 
 def compile_all(env, pairs):
@@ -102,7 +102,7 @@ def libs():
     sf = open(os.path.join(cf, 'SRCFILES'), encoding='latin-1').read()
     csrc = [os.path.join(cf, s + '.c') for s in re.findall(r'(\w+)\.c', sf[sf.index('COBJS'):sf.index('SOBJS')])]
     objs = compile_all(env, [(os.path.join(OBJ, 'cflib', os.path.basename(s)[:-2] + '.o'), s,
-                              base + ['-I' + cf, '-include', os.path.join(cf, 'opentos.h')]) for s in csrc])
+                              base + ['-I' + cf, '-include', os.path.join(cf, 'gemxlib.h')]) for s in csrc])
     shared(env, 'cflib', objs, ['gem', 'aes', 'vdi', 'tos'])
     install(os.path.join(cf, 'cflib.h'), os.path.join(INC, 'cflib.h'))
     # WinDom: files.mak's KERNEL
@@ -112,7 +112,7 @@ def libs():
             if s != 'windom']
     objs = compile_all(env, [(os.path.join(OBJ, 'windom', os.path.basename(s)[:-2] + '.o'), s,
                               base + ['-I' + os.path.join(wd, 'src'), '-I' + os.path.join(wd, 'include'), '-I' + wd,
-                                      '-include', os.path.join(wd, 'opentos.h')]) for s in wsrc])
+                                      '-include', os.path.join(wd, 'gemxlib.h')]) for s in wsrc])
     shared(env, 'windom', objs, ['gem', 'aes', 'vdi', 'tos'])
     for h in ('windom.h', 'mt_wndm.h', 'av.h', 'scancode.h', 'windom/list.h', 'windom/udlib.h'):
         install(os.path.join(wd, 'include', *h.split('/')), os.path.join(INC, *h.split('/')))
@@ -120,8 +120,8 @@ def libs():
     prof = purec()
     fd = os.path.join(TP, 'flydials')
     fsrc = [os.path.join(fd, 'src', s) for s in open(os.path.join(fd, 'SOURCES'), encoding='utf-8').read().split()]
-    fsrc.append(os.path.join(fd, 'opentos.c'))
-    fl = ['-x', 'c'] + prof + ['-I' + os.path.join(fd, 'include'), '-I' + os.path.join(fd, 'src'), '-D__OPENTOS__',
+    fsrc.append(os.path.join(fd, 'gemx.c'))
+    fl = ['-x', 'c'] + prof + ['-I' + os.path.join(fd, 'include'), '-I' + os.path.join(fd, 'src'),
                                '-DATARIGEM', '-D_BEHNELIB', '-D__GEMX__', '-I' + os.path.join(REPO, 'lib', 'tos', 'include')] + \
         ['-I' + os.path.join(GEM, 'lib', d) for d in ('aes', 'vdi')] + QUIET
     objs = compile_all(env, [(os.path.join(OBJ, 'flydials', os.path.basename(s)[:-2].lower() + '.o'), s, fl)

@@ -1,4 +1,4 @@
-# OpenTOS (C9b4c) -- the aes domain in Dutch: OpenTOS's strings, translated for OpenTOS.
+# GemX (C9b4c) -- the aes domain in Dutch: the AES's strings, translated (first for the bare-metal edition).
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""

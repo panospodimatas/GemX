@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- media.html - N12b5's page (the web3 gate): video and audio in WPE WebKit through GStreamer
      SPDX-License-Identifier: GPL-2.0-or-later
-     The gate makes ~/media/clip.mp4 first with Gem-X's ffmpeg: 3 s of testsrc2 at 320x240 (MPEG-4 part 2) and an
+     The gate makes ~/media/clip.mp4 first with GemX's ffmpeg: 3 s of testsrc2 at 320x240 (MPEG-4 part 2) and an
      880 Hz tone (AAC).  check() plays it to the end, then stops on its first second's frame, and plays a 660 Hz
      tone through Web Audio for a second; the gate hears both tones in QEMU's sound output.  The gate copies this
      page next to the clip, in ~/media: a file: page loads only files of its own folder (WebKit's file URLs, without
@@ -18,7 +18,7 @@
 </style>
 </head>
 <body>
-<h1>Video and audio on Gem-X</h1>
+<h1>Video and audio on GemX</h1>
 <video id="v" src="clip.mp4" preload="auto"></video>
 <div id="out">loading</div>
 <script>

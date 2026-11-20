@@ -42,7 +42,7 @@ def rmtree(path):
 
 
 def build_gperf():
-    """GNU gperf 3.3 for the host (fontconfig's object names; from GemBSD's tools/hosttools.py): its
+    """GNU gperf 3.3 for the host (fontconfig's object names; from the NetBSD edition's tools/hosttools.py): its
     sources compiled directly with tools/winhost/gperf/config.h, gnulib's fread_file replaced by
     tools/winhost/gperf/readfile.c, mingw-w64's getopt_long; host\\bin\\gperf.exe."""
     tgz = [fetch.path_of(f, u) for f, u, a, h in fetch.pins() if f == 'pkg/gperf'][0]

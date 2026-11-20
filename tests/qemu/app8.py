@@ -28,7 +28,7 @@ HOME = '/home/gate'
 LF = chr(10)
 SVG = ('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">'
        '<rect width="300" height="200" fill="#dfe8f5"/><circle cx="150" cy="100" r="70" fill="#c03030"/>'
-       '<text x="150" y="190" font-size="18" text-anchor="middle">Gem-X</text></svg>' + LF)
+       '<text x="150" y="190" font-size="18" text-anchor="middle">GemX</text></svg>' + LF)
 
 checks = []
 
@@ -90,7 +90,7 @@ def main(argv):
         return wait_log(log, r'^GEM: ended', 30, n0)
 
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
         r, out = base0.ssh('B=/Applications; ls $B/Preview.gbx $B/Preview.gbx/RESOURCE; '
                            'grep -h "^types" $B/Preview.gbx/Preview.inf $B/Pages.gbx/Pages.inf $B/Numbers.gbx/Numbers.inf '
@@ -101,7 +101,7 @@ def main(argv):
               and '*.txt' in out, out)
 
         # a PDF of several pages, AbiWord's; a PNG; an SVG
-        r, out = base0.ssh("awk 'BEGIN { for (i = 1; i <= 160; i++) print \"Line \" i \" of the Gem-X Preview gate, a "
+        r, out = base0.ssh("awk 'BEGIN { for (i = 1; i <= 160; i++) print \"Line \" i \" of the GemX Preview gate, a "
                            "paragraph long enough to fill its line.\" }' > /tmp/long.txt && "
                            "abiword --to=pdf -o /tmp/long.pdf /tmp/long.txt && head -c 5 /tmp/long.pdf && "
                            "cp /tmp/long.pdf %s/report.pdf" % HOME, timeout=180)

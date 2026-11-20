@@ -1,4 +1,4 @@
-# OpenTOS -- the aes domain (OpenTOS: GEMDOS for its DOS) in French (G7b, design.md D75).
+# GemX -- the aes domain (the bare-metal edition: GEMDOS for its DOS) in French (G7b, design.md D75).
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""

@@ -132,7 +132,7 @@ def main(argv):
         return {name: (x + 30, y + int(k) * ih + ih // 2) for k, name in rows}
 
     try:
-        check('INIT ready, SSH', m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready())
+        check('INIT ready, SSH', m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready())
         m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
         r, out = base0.ssh("mkdir -p '%s' && echo 'The quarterly report.' > '%s/report.txt' && "
                            "echo 'Some notes.' > '%s/notes.txt' && date +%%Z && ls -l /etc/localtime" % (DIR, DIR, DIR),

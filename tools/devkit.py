@@ -1,4 +1,4 @@
-# devkit.py - the Developer component (X9e): clang, lld and LLVM's tools for Gem-X, GNU make, the SDK
+# devkit.py - the Developer component (X9e): clang, lld and LLVM's tools for GemX, GNU make, the SDK
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -8,12 +8,12 @@
 #
 # D3 (LLVM only) for the machine itself: the same pinned llvm-project as the sysroot's runtimes, built on
 # the Windows host -- first the tablegen programs the build runs (Windows .exe files), then LLVM, clang
-# and lld for Gem-X with tools/sysroot.py's CMake cross build, one shared libLLVM, clang's defaults
-# Gem-X's: compiler-rt, libunwind, libc++, lld.  add(stage, spec) puts the component into a slot
+# and lld for GemX with tools/sysroot.py's CMake cross build, one shared libLLVM, clang's defaults
+# GemX's: compiler-rt, libunwind, libc++, lld.  add(stage, spec) puts the component into a slot
 # (tools/mkdisk.py dev0):
 #   /System/bin            clang, clang++, clang-cpp, cc, c++, cpp, ld.lld, ld, llvm-ar, -nm, -objcopy, -objdump,
 #                          -ranlib, -readelf, -strip, -size, -strings, -addr2line, -symbolizer, make;
-#                          ARCH-unknown-linux-musl.cfg: Gem-X's loader, GEM's headers and libraries
+#                          ARCH-unknown-linux-musl.cfg: GemX's loader, GEM's headers and libraries
 #   /System/lib            libLLVM, libclang-cpp; the crt files, musl's archives, every library's link name
 #   /System/lib/clang/23   clang's own headers, compiler-rt's builtins and crtbegin/crtend
 #   /System/include        the SDK's headers: musl's, Linux's, libc++'s, every library's (exact names)
@@ -50,9 +50,9 @@ LINKS = {'clang++': 'clang', 'clang-cpp': 'clang', 'ld.lld': 'lld', 'llvm-ranlib
          'readelf': 'llvm-readelf', 'size': 'llvm-size', 'strings': 'llvm-strings', 'addr2line': 'llvm-addr2line'}
 # the libraries the tools need (NEEDED): the real files, no link names
 LIBS = ('libLLVM.so.%s.1' % MAJOR, 'libclang-cpp.so.%s.1' % MAJOR)
-CONFIG = '''# Gem-X's clang (X9e): the target's defaults, read by clang, clang++ and clang-cpp (their folder's
+CONFIG = '''# GemX's clang (X9e): the target's defaults, read by clang, clang++ and clang-cpp (their folder's
 # %s).  /usr is /System: musl's and the SDK's headers in /System/include, the libraries
-# in /System/lib; the loader is Gem-X's own; GEM's headers and libraries beside them
+# in /System/lib; the loader is GemX's own; GEM's headers and libraries beside them
 -Wl,--dynamic-linker=%s
 -isystem /System/GEM/include
 -L/System/GEM/lib
@@ -109,7 +109,7 @@ def tblgen():
 
 
 def llvm():
-    """LLVM, clang and lld for Gem-X (GEMX_ARCH's linux-musl), installed into out[-ARCH]\\devkit\\llvm."""
+    """LLVM, clang and lld for GemX (GEMX_ARCH's linux-musl), installed into out[-ARCH]\\devkit\\llvm."""
     full_src()
     hb = os.path.join(HOST_OBJ, 'bin')
     if not os.path.exists(os.path.join(hb, 'clang-tblgen.exe')):

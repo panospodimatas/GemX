@@ -1,4 +1,4 @@
-GemBSD: no X11 -- GTK draws on GEM (gdk/gembsd).  Xlib.h's one use, XParseGeometry for --geometry, is a
+NetBSD edition: no X11 -- GTK draws on GEM (gdk/gemx).  Xlib.h's one use, XParseGeometry for --geometry, is a
 parser of X's geometry strings written here: [=][WIDTHxHEIGHT][{+-}X{+-}Y], an absent part left as it was.
 
 --- a/src/wp/ap/gtk/ap_UnixApp.cpp

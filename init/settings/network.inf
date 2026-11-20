@@ -1,4 +1,4 @@
-; Gem-X's network (from GemBSD's NETWORK.INF): the Desktop's Settings change it (X9)
+; GemX's network (from the NetBSD edition's NETWORK.INF): the Desktop's Settings change it (X9)
 ; name     the machine's name (default: /etc/hostname)
 ; address  dhcp, or later a fixed address
 ; ssh      on: sshd, keys only; off by default

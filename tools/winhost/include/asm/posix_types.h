@@ -1,4 +1,4 @@
-/* asm/posix_types.h - the Linux UAPI __kernel_* types for host programs on Windows (Gem-X) */
+/* asm/posix_types.h - the Linux UAPI __kernel_* types for host programs on Windows (GemX) */
 #ifndef GEMX_ASM_POSIX_TYPES_H
 #define GEMX_ASM_POSIX_TYPES_H
 

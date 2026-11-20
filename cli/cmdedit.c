@@ -9,7 +9,7 @@
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
  *
- * OpenTOS: a line may be longer than the window is wide (MAX_LINE_SIZE):
+ * Here a line may be longer than the window is wide (MAX_LINE_SIZE):
  * it scrolls sideways, the part around the cursor shown after the prompt
  * (a long prompt shown by its end).  Each change redraws that part, the
  * cursor moving by characters of UTF-8, not bytes.  Tab completion
@@ -449,7 +449,7 @@ PRIVATE char *insertion_point(char *start)
 char *p, *ins = NULL;
 
     for (p = ins = start; *p; p++) {
-        if ((*p == DRIVESEP) || (*p == PATHSEP) || (*p == '\\'))     /* Gem-X: \ as / */
+        if ((*p == DRIVESEP) || (*p == PATHSEP) || (*p == '\\'))     /* GemX: \ as / */
             ins = p+1;
     }
 

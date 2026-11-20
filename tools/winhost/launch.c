@@ -1,4 +1,4 @@
-/* launch.c - a Windows program that runs a script: GLib's tools for CMake's and meson's custom commands (GemBSD N12b; Gem-X X10c)
+/* launch.c - a Windows program that runs a script: GLib's tools for CMake's and meson's custom commands (the NetBSD edition's N12b; GemX X10c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

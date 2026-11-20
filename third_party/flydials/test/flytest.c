@@ -1,4 +1,4 @@
-/* OpenTOS's G10d (OpenTOS C9b6d): a program written for FlyDials, as a Pure C program of the 1990s
+/* The bare-metal edition's G10d (its C9b6d): a program written for FlyDials, as a Pure C program of the 1990s
  * used it (otcc -mcompat=purec -lflydial): FLYDIAL.SLB.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -20,7 +20,7 @@ int main(void)
 	graf_mouse(ARROW, NULL);
 	DialInit(malloc, free);
 
-	first = DialAlert(ImInfo(), "FlyDials on OpenTOS|an alert with its image|and two buttons", 1,
+	first = DialAlert(ImInfo(), "FlyDials on GemX|an alert with its image|and two buttons", 1,
 		"[Cancel|[OK");
 	printf("FLYTEST: first alert %d\n", first);
 	second = DialAlertf(ImQuestionMark(), "[Yes|[No", 0, "Alert %d of %d", 2, 2);

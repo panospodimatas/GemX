@@ -1,14 +1,14 @@
 /*
- * gemsys.h - what GEM asks of the system: GemBSD's, on NetBSD (N6a; from
- * OpenTOS's, C9b3)
+ * gemsys.h - what GEM asks of the system, on NetBSD (N6a; from
+ * the bare-metal edition's, C9b3)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * GEM.PRG is a display service (plan, D16): a socket per program, the
  * shared state and the screen passed as file descriptors (gemsys.c).  The
  * rest -- shared memory by name (POSIX shm), the program's own path, the
- * keyboard's cookies -- is what OpenTOS's VDI.SLB, AES.SLB and GEM.PRG
- * asked of OpenTOS's kernel, now NetBSD's.
+ * keyboard's cookies -- is what the bare-metal edition's VDI.SLB, AES.SLB and GEM.PRG
+ * asked of its kernel, now NetBSD's.
  */
 
 #ifndef GEMSYS_H
@@ -23,7 +23,7 @@ struct gem_state;
 /* The screen's dirty tiles (N6b), a byte each, after its pixels in its
  * memfd: libvdi marks what it draws (vdi_mark), GEM.PRG copies the marked
  * tiles to the display; hold: a program holds the screen (wind_update),
- * the copier waits.  The layout is OpenTOS's struct ot_dirty (X11e). */
+ * the copier waits.  The layout is the bare-metal edition's struct ot_dirty (X11e). */
 #define GEM_DIRTY_MAGIC 0x44495254u     /* 'DIRT' */
 #define GEM_TILE_W      64
 #define GEM_TILE_H      32
@@ -84,12 +84,12 @@ int   gemsys_event_wait(const long *h, int n, long ms, int drain);
 void  gemsys_event_close(long h);
 
 /* C9b4: the program's own file, whole ("/dir/NAME.PRG"): the last of
- * its basepage's images (OpenTOS read it after the environment, MS-DOS's
+ * its basepage's images (the bare-metal edition read it after the environment, MS-DOS's
  * way); "" if it has none. */
 const char *gemsys_own_path(void);
 
 /* C9b4: the keyboard's layout, two capitals ("US", "DE", "GR" ...,
- * OpenTOS's _AKP cookie's, as its keyb_LL.h files are named); "" when there
+ * the bare-metal edition's _AKP cookie's, as its keyb_LL.h files are named); "" when there
  * is none.  n: 9 bytes.  C9b5c: one put in force (Ssystem S_SETCOOKIE,
  * the keyboard half of _AKP): 0, or a negative GEMDOS error (ERANGE: no
  * such layout); the date and time format, _IDT's, likewise. */

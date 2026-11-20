@@ -1,12 +1,12 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13): panels, as the other controls see them.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13): panels, as the other controls see them.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
- * File: ospanel_opentos.inl
+ * File: ospanel_gemx.inl
  *
  */
 
-#include "osgui_opentos.ixx"
+#include "osgui_gemx.ixx"
 
 __EXTERN_C
 

@@ -1,4 +1,4 @@
-GemBSD (N8b): a hot key's event has no character (EvKey's ch).
+NetBSD edition (N8b): a hot key's event has no character (EvKey's ch).
 
 --- a/src/osgui/oswindow.c
 +++ b/src/osgui/oswindow.c

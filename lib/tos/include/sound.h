@@ -1,11 +1,11 @@
-/* Gem-X -- sound, for C programs: OpenTOS's <sound.h> (C9f1; its D34), GemBSD's (N9c); on ALSA (X5j:
+/* GemX -- sound, for C programs: the bare-metal edition's <sound.h> (C9f1; its D34), the NetBSD edition's (N9c); on ALSA (X5j:
  * lib/tos/sound.c, alsa-lib's default device, dmix mixing every program's streams).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * A stream has its own rate (8000-50066 Hz), 1 or 2 channels, and 8 (unsigned, as the STe's DMA sound)
  * or 16 bits (signed, the machine's order).  Each is a PCM of alsa-lib's default device of its own:
- * dmix mixes every program's streams and resamples each to the device's format -- what OpenTOS's
- * sound server, SOUND.PRG, did and NetBSD's kernel did for GemBSD, so Gem-X has no server either.
+ * dmix mixes every program's streams and resamples each to the device's format -- what the bare-metal edition's
+ * sound server, SOUND.PRG, did and NetBSD's kernel did for the NetBSD edition, so GemX has no server either.
  *
  *   int  snd_open(unsigned rate, unsigned channels, unsigned bits);
  *        a stream, >= 0; -1 if there is no sound device, no free stream,

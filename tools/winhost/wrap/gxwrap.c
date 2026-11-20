@@ -1,4 +1,4 @@
-/* gxwrap.c - stand-in for clang and the LLVM tools in the kernel build on Windows (Gem-X)
+/* gxwrap.c - stand-in for clang and the LLVM tools in the kernel build on Windows (GemX)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

@@ -1,15 +1,15 @@
-/* xbiosx.c - the BIOS's and XBIOS's calls beyond X3's, for a program recompiled for Gem-X (tos.hyp
+/* xbiosx.c - the BIOS's and XBIOS's calls beyond X3's, for a program recompiled for GemX (tos.hyp
  * coverage)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * An ST, STE, TT or Falcon program's calls, natively: what has a meaning on Gem-X does it -- the YM2149
+ * An ST, STE, TT or Falcon program's calls, natively: what has a meaning on GemX does it -- the YM2149
  * and the Falcon's DMA sound (xbsound.c), the MFP's timers (Xbtimer: POSIX timers whose thread calls the
  * program's routine, as the MFP's interrupt called it -- its sleeps not cut short, as an interrupt's were
  * not), the BIOS's etv_timer (50 Hz) and etv_term (at
  * the end) vectors, Supexec (the routine called: a program runs as a user's, but runs it), the NVRAM
  * (TT and Falcon: 50 bytes kept in ~/.config/gemx/NVRAM), Protobt's boot sector, the palettes and video
- * modes of the ST, STE, TT and Falcon (kept: the program's screen is GEM's, screen.c); the hardware Gem-X
+ * modes of the ST, STE, TT and Falcon (kept: the program's screen is GEM's, screen.c); the hardware GemX
  * has not -- floppies, ACSI, the MIDI port, the printer port, the blitter -- answers as a machine
  * without it would.
  */

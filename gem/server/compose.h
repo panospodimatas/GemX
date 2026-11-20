@@ -1,4 +1,4 @@
-/* GemBSD -- GEM.PRG's Compose key: two characters typed after it, one
+/* GemX -- GEM.PRG's Compose key: two characters typed after it, one
  * made of them (N7j, D19's one keyboard path).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

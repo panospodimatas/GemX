@@ -11,7 +11,7 @@ FALCON.TOS  a Falcon030: the cookie jar (_CPU 30, _MCH, _VDO, _FPU), ramtop and
             phystop, Mxalloc in ST-RAM and in Fast RAM, a 68020 instruction
             (EXTB.L), the 68881 and the Falcon's video calls (FMOVE.L, FMUL.X); says "FALCON ok" or
             "FALCON bad n"
-DIR.TOS     Fsfirst/Fsnext over C:'s root, a name a line (Gem-X: its old view, 8.3)
+DIR.TOS     Fsfirst/Fsnext over C:'s root, a name a line (GemX: its old view, 8.3)
 SPEED.TOS   9 million instructions of a loop; its exit code the 200 Hz ticks they
             took (up to 255): how fast Musashi is against a Falcon's ~5 MIPS
 MINT68.TOS  tos.hyp coverage through GEM68's traps: Pgetpid; Fpipe, Fwrite, Fread; Tgettimeofday;
@@ -19,7 +19,7 @@ MINT68.TOS  tos.hyp coverage through GEM68's traps: Pgetpid; Fpipe, Fwrite, Frea
             program answering each word + 1, Dsp_DoBlock both ways; Line-A: $A000, $A001 a pixel,
             $A002 it read back; says "MINT68 ok" or "MINT68 bad n"
 GEMWIN.PRG  appl_init; form_alert; graf_handle, v_opnvwk; a window, its work
-            area filled white, "Atari on OpenTOS" by v_gtext; evnt_keybd;
+            area filled white, "Atari on GemX" by v_gtext; evnt_keybd;
             closed, appl_exit
 """
 import pathlib
@@ -392,7 +392,7 @@ def falcon():
 
 
 def dir_tos():
-    """DIR.TOS (Gem-X X12): Fsfirst/Fsnext over C:'s root, each name the DTA gives on a line -- C:'s old view,
+    """DIR.TOS (GemX X12): Fsfirst/Fsnext over C:'s root, each name the DTA gives on a line -- C:'s old view,
     upper case 8.3"""
     p = Program()
     p.move_w_imm_push(0x2F)                 # Fgetdta -> a3
@@ -501,13 +501,13 @@ def gemwin():
     p.addi_w_d0(60)
     p.move_w_d0_abs('ptsin+6')
     vdi(114, 2, 0)
-    p.move_w_abs_d0('intout+2')             # v_gtext(x + 8, y + 24, "Atari on OpenTOS")
+    p.move_w_abs_d0('intout+2')             # v_gtext(x + 8, y + 24, "Atari on GemX")
     p.addi_w_d0(8)
     p.move_w_d0_abs('ptsin')
     p.move_w_abs_d0('intout+4')
     p.addi_w_d0(24)
     p.move_w_d0_abs('ptsin+2')
-    text = 'Atari on OpenTOS'
+    text = 'Atari on GemX'
     for k, ch in enumerate(text):
         p.move_w_imm_abs(ord(ch), f'vintin+{2 * k}')
     vdi(8, 1, len(text))
@@ -551,7 +551,7 @@ def gemwin():
     p.label('whandle')
     p.dc_w(0)
     p.label('alert')
-    p.asciz('[1][An Atari ST program|on OpenTOS][ OK ]')
+    p.asciz('[1][An Atari ST program|on GemX][ OK ]')
     p.label('title')
     p.asciz(' GEMWIN ')
     p.even()

@@ -1,13 +1,13 @@
-GemBSD (N12): blorp's OpenCL helpers as NIR builder code, for a build without mesa_clc (OpenTOS's).
+NetBSD edition (N12): blorp's OpenCL helpers as NIR builder code, for a build without mesa_clc (the bare-metal edition's).
 
 --- /dev/null
 +++ b/src/intel/blorp/gemx/blorp_shaders.h
 @@ -0,0 +1,33 @@
-+/* Copyright © 2026 The OpenTOS authors
++/* Copyright © 2026 The GemX authors
 + * SPDX-License-Identifier: MIT
 + *
 + * blorp's OpenCL helpers (blorp_shaders.cl) as NIR builder code, for a build without Mesa's OpenCL
-+ * compiler (mesa_clc needs LLVM): OpenTOS's, GemBSD's too.  The bounds check crocus's blits and clears use, written as
++ * compiler (mesa_clc needs LLVM): the bare-metal edition's, the NetBSD edition's too.  The bounds check crocus's blits and clears use, written as
 + * vtn_bindgen2 would make it; the two indirect copies are Vulkan's (Gen9+) and not built here.
 + */
 +#ifndef BLORP_SHADERS_GEMX_H

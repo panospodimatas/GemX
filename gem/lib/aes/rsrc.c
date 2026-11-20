@@ -1,4 +1,4 @@
-/* OpenTOS -- AES.SLB's resources: a .RSC made native (G5c, design.md
+/* GemX -- AES.SLB's resources: a .RSC made native (G5c, design.md
  * D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -19,7 +19,7 @@
 #include <string.h>
 #include <aes.h>
 #include "aes_int.h"
-#include "codepages.h"     /* OpenTOS's, as OpenTOS carries it */
+#include "codepages.h"     /* the bare-metal edition's, as GemX carries it */
 
 struct rsc {
     uint8_t  *file;                         /* the file's copy: strings, images */
@@ -83,7 +83,7 @@ static void *at(unsigned long off)
 }
 
 /* the file's character set (D75): an ST's file the Atari's (ATARICP,
- * OpenTOS's names, ST by default), a PC's the DOS code page (CODEPAGE,
+ * GemX's names, ST by default), a PC's the DOS code page (CODEPAGE,
  * 437 by default) */
 static const uint16_t *file_page(int be)
 {
@@ -93,7 +93,7 @@ static const uint16_t *file_page(int be)
 }
 
 /* s as it is when it reads as UTF-8 (ASCII, or a resource made for
- * OpenTOS); else its bytes in the file's character set, made UTF-8 in a
+ * GemX); else its bytes in the file's character set, made UTF-8 in a
  * block of its own of room bytes at least (an edited field's) -- an old
  * resource's umlauts, ß, ... */
 static char *utf8_of(char *s, size_t room)

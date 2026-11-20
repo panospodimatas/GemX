@@ -1,4 +1,4 @@
-/* gemx.cpp - Turbo Vision's console on Gem-X (libtvision.so.0)
+/* gemx.cpp - Turbo Vision's console on GemX (libtvision.so.0)
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
@@ -6,9 +6,9 @@
  * Turbo Vision (magiblot's, MIT) has a platform layer of its own: a
  * display (cells written as ANSI), an input (keys and the mouse parsed
  * out of what a terminal sends) and the event waiter.  On a Unix it takes
- * the terminal from ncurses, which needs a terminfo database -- Gem-X has
- * none (tools/pkg.py: tic is a host build).  This is OpenTOS's layer
- * (tvision/opentos/opentos.cpp, its D137) on Linux's calls, for a Gem-X
+ * the terminal from ncurses, which needs a terminfo database -- GemX has
+ * none (tools/pkg.py: tic is a host build).  This is the bare-metal edition's layer
+ * (its D137) on Linux's calls, for a GemX
  * terminal -- the Console window (gem/console/console.c: TERM=xterm, the
  * mouse xterm's) or an SSH session's pty:
  *

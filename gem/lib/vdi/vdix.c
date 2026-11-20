@@ -4,7 +4,7 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * Each call two ways, as the rest of the VDI: its C binding (a program recompiled for Gem-X) fills a
+ * Each call two ways, as the rest of the VDI: its C binding (a program recompiled for GemX) fills a
  * parameter block and calls vdi(); vdi_call gives the opcodes it does not answer itself to vdix(), the
  * escapes vdi_escape does not to vdix_escape (GEM68's Atari programs, a binding's arrays).  A pointer in
  * the block is four words at contrl[7] (the second at contrl[11]), as the VDI's own MFDBs.
@@ -645,7 +645,7 @@ static void font_call(struct ws *w, short op, short sub, short *c, short *in, sh
 		char *a = ptr_at(c + 7), *b = ptr_at(c + 11);
 		int screen = in[0] < 11;
 		if (a) strcpy(a, screen ? "SCREEN.SYS" : "PRINTER.SYS");
-		if (b) strcpy(b, screen ? "Gem-X screen" : "Gem-X printer");
+		if (b) strcpy(b, screen ? "GemX screen" : "GemX printer");
 		io[0] = 1, c[4] = 1;
 		break;
 	}
@@ -742,7 +742,7 @@ void vdix(struct ws *w, VDIPB *pb)
 	switch (op) {
 	case -1:				/* GEM/3's v_set_app_buff (6), v_get_driver_info (4) */
 		if (sub == 4)
-			str_out(io, in[1] == 1 ? "Gem-X" : "SCREEN", c);
+			str_out(io, in[1] == 1 ? "GemX" : "SCREEN", c);
 		else
 			io[0] = 1, c[4] = 1;
 		break;

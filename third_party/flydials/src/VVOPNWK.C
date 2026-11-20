@@ -25,7 +25,7 @@ V_OpenWorkstation (VDIWK *V, WORD device, WORD coord_system)
 
 	if (!V->handle) return FALSE;
 
-	V->buffer = NULL;	/* OpenTOS: the screen only */
+	V->buffer = NULL;	/* GemX: the screen only */
 
 	V->clipping = 0;
 	V->has_loaded_fonts = FALSE;

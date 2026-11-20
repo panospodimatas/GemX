@@ -1,4 +1,4 @@
-# web3.py - gate web3 (X10e): video and audio in WPE WebKit through GStreamer (GemBSD's N12b5 gate on Linux)
+# web3.py - gate web3 (X10e): video and audio in WPE WebKit through GStreamer (the NetBSD edition's N12b5 gate on Linux)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -6,7 +6,7 @@
 #
 # A copy of the base0 disk boots with a display and QEMU's HD Audio, its output written to a WAV (snd0's).
 # Over SSH, as the gate person:
-#   - Gem-X's ffmpeg makes ~/media/clip.mp4: 3 s of testsrc2 at 320x240 (MPEG-4 part 2), an 880 Hz tone (AAC);
+#   - GemX's ffmpeg makes ~/media/clip.mp4: 3 s of testsrc2 at 320x240 (MPEG-4 part 2), an 880 Hz tone (AAC);
 #   - GStreamer's registry has the demuxers, FFmpeg's decoders (gst-libav), the parsers, ALSA's sink and the
 #     elements WebKit's player asks for; gst-launch-1.0's playbin decodes the clip to its end;
 #   - GEM.PRG /X webwin with tests/web/media.html beside the clip (a file: page loads only files of its own
@@ -86,7 +86,7 @@ def main(argv):
         return text
 
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         base0.ssh('mkdir -p %s %s' % (WEB, MEDIA), timeout=30)
         ok = gem0a.put(exe, 'web/webwin')
         check('INIT ready, SSH; webwin in ~/web', up and ok)

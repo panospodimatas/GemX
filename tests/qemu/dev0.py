@@ -1,16 +1,16 @@
-# dev0.py - gate dev0 (X9e): the Developer component -- clang, lld and GNU make on Gem-X, the SDK
+# dev0.py - gate dev0 (X9e): the Developer component -- clang, lld and GNU make on GemX, the SDK
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tests\qemu\dev0.py [DISK]
 #
-# GemBSD's dev0 on Linux.  DISK (default out\dev0\disk.img, tools\mkdisk.py dev0: base0's with the
+# The NetBSD edition's dev0 on Linux.  DISK (default out\dev0\disk.img, tools\mkdisk.py dev0: base0's with the
 # Developer component in the slots) boots under QEMU with a display; as the gate person, over SSH, tests/dev's
 # sources put in ~/dev (/tmp runs nothing: noexec):
-#   - cc: hello.c compiled, linked (Gem-X's loader, compiler-rt, the crt files from /System/lib) and run;
+#   - cc: hello.c compiled, linked (GemX's loader, compiler-rt, the crt files from /System/lib) and run;
 #   - c++: hello.cc -- iostream, map, vector, an exception thrown and caught (libc++, libc++abi, libunwind);
 #   - make: GNU make's rule builds it again ($(CC) is cc);
-#   - the tools: clang's version (ARCH-linux-musl, Gem-X's defaults), ld.lld, llvm-ar making an archive;
+#   - the tools: clang's version (ARCH-linux-musl, GemX's defaults), ld.lld, llvm-ar making an archive;
 #   - a GEM program: gemhello.c built with -lgem -laes -lvdi -ltos (GEM's SDK, /System/GEM/include and
 #     /System/GEM/lib) and run under GEM.PRG /X: its window on the screen (a screenshot kept).
 import os, re, shutil, sys, time
@@ -46,21 +46,21 @@ def main(argv):
         os.remove(kh)
     m = base0.Machine(disk, 95, gem=True)
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         base0.ssh('mkdir -p ~/dev', timeout=30)
         ok = all(gem0a.put(os.path.join(REPO, 'tests', 'dev', f), 'dev/' + f)
                  for f in ('hello.c', 'hello.cc', 'gemhello.c', 'Makefile'))
         check(up and ok, 'INIT ready, SSH; tests/dev in ~/dev')
         r, out = base0.ssh('cd ~/dev && cc -O2 -Wall -o hello hello.c && ./hello gate', timeout=120)
-        check('HELLO: built on Gem-X, sum(100) = 5050, gate' in out, 'cc: hello.c compiled, linked and run', out)
+        check('HELLO: built on GemX, sum(100) = 5050, gate' in out, 'cc: hello.c compiled, linked and run', out)
         r, out = base0.ssh('cd ~/dev && readelf -l hello | grep interpreter; readelf -d hello | grep NEEDED', timeout=60)
         check('/System/lib/ld-musl-%s.so.1' % base0.ARCH in out and 'libc.so' in out,
-              "its loader Gem-X's (/System/lib/ld-musl-%s.so.1), musl its library" % base0.ARCH, out)
+              "its loader GemX's (/System/lib/ld-musl-%s.so.1), musl its library" % base0.ARCH, out)
         r, out = base0.ssh('cd ~/dev && c++ -O2 -std=c++17 -o hellopp hello.cc && ./hellopp', timeout=300)
         check('HELLOPP: gem 2, bsd 1, 3 numbers, caught 1' in out,
               'c++: hello.cc -- the standard library, an exception caught (libc++)', out)
         r, out = base0.ssh('cd ~/dev && make CC=cc && ./hello-made made', timeout=120)
-        check('HELLO: built on Gem-X, sum(100) = 5050, made' in out, 'make: GNU make\'s rule, $(CC) cc', out)
+        check('HELLO: built on GemX, sum(100) = 5050, made' in out, 'make: GNU make\'s rule, $(CC) cc', out)
         r, out = base0.ssh('cd ~/dev && clang --version; ld.lld --version; cc -c hello.c -o h.o && '
                            'llvm-ar rcs libh.a h.o && llvm-nm libh.a | grep " T main"', timeout=120)
         check(re.search(r'clang version 23\.', out) and 'Target: %s-unknown-linux-musl' % base0.ARCH in out and 'LLD' in out

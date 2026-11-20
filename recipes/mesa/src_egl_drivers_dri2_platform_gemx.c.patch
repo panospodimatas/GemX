@@ -1,16 +1,16 @@
-GemBSD (N12): the gemx EGL platform (src/egl/drivers/dri2/platform_gemx.c): GL in GEM
+NetBSD edition (N12): the gemx EGL platform (src/egl/drivers/dri2/platform_gemx.c): GL in GEM
 windows, a window surface's native window a GEM window's handle, its frames put on the window by
-the program's AES library (GemBSD's gem/lib/aes/egl.c, found with dlsym); the GPU's render node,
+the program's AES library (gem/lib/aes/egl.c, found with dlsym); the GPU's render node,
 or softpipe.
 
 --- /dev/null
 +++ b/src/egl/drivers/dri2/platform_gemx.c
 @@ -0,0 +1,431 @@
 +/*
-+ * Mesa 3-D graphics library: GemBSD's EGL platform
++ * Mesa 3-D graphics library: GemX's EGL platform
 + *
-+ * Copyright (c) 2026 the GemBSD authors
-+ * After OpenTOS's platform (Copyright (c) 2026 the OpenTOS authors) and platform_surfaceless.c,
++ * Copyright (c) 2026 the GemX authors
++ * After the bare-metal edition's platform (Copyright (c) 2026 the GemX authors) and platform_surfaceless.c,
 + * Copyright (c) 2014 The Chromium OS Authors, Copyright (c) 2011 Intel Corporation.
 + *
 + * Permission is hereby granted, free of charge, to any person obtaining a
@@ -33,15 +33,15 @@ or softpipe.
 + */
 +
 +/*
-+ * EGL on GemBSD: GL in GEM windows.  The display is EGL_DEFAULT_DISPLAY: the GPU's render node (the
++ * EGL on GemX: GL in GEM windows.  The display is EGL_DEFAULT_DISPLAY: the GPU's render node (the
 + * machine's DRM driver: crocus on the Mac mini's Haswell), or Mesa's software renderer where there is
 + * none (QEMU) or EGL_FORCE_SOFTWARE / LIBGL_ALWAYS_SOFTWARE ask.  A window surface's native window is a
 + * GEM window's handle, (EGLNativeWindowType)handle; the surface is the window's work area and follows it
 + * when the window is sized.  GL draws into a linear back image; eglSwapBuffers maps it and puts it on the
 + * window's visible rectangles as any GEM program's pixels go -- the VDI's copy, clipped to each, the screen
 + * held meanwhile (wind_update, the mouse off) -- which the program's AES library does:
-+ * ot_egl_window_size() and ot_egl_window_present() (GemBSD's libaes, found with dlsym, so that Mesa needs
-+ * none of GemBSD's headers or libraries to build).  Pbuffers are as on the surfaceless platform.
++ * ot_egl_window_size() and ot_egl_window_present() (GemX's libaes, found with dlsym, so that Mesa needs
++ * none of GemX's headers or libraries to build).  Pbuffers are as on the surfaceless platform.
 + */
 +
 +#include <dlfcn.h>
@@ -57,7 +57,7 @@ or softpipe.
 +#include "dri_util.h"
 +#include "dri_screen.h"
 +
-+/* the program's AES library's side (GemBSD's gem/lib/aes/egl.c) */
++/* the program's AES library's side (gem/lib/aes/egl.c) */
 +static int (*gem_size)(long win, int *w, int *h);
 +static void (*gem_present)(long win, const void *pixels, int stride, int w, int h);
 +
@@ -69,7 +69,7 @@ or softpipe.
 +      gem_present = (void (*)(long, const void *, int, int, int))dlsym(RTLD_DEFAULT, "ot_egl_window_present");
 +      if (!gem_size || !gem_present) {
 +         gem_size = NULL;
-+         _eglLog(_EGL_WARNING, "GemBSD: no GEM in this program (libaes's ot_egl_window_*): pbuffers only");
++         _eglLog(_EGL_WARNING, "GemX: no GEM in this program (libaes's ot_egl_window_*): pbuffers only");
 +      }
 +   }
 +   return gem_size != NULL;

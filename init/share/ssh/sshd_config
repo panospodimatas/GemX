@@ -1,4 +1,4 @@
-# Gem-X's sshd: keys only (GemBSD D9), started by INIT when network.inf says ssh = on.
+# GemX's sshd: keys only (the NetBSD edition's D9), started by INIT when network.inf says ssh = on.
 # The sealed defaults (/System/share/ssh, as cports keeps them); an admin's changes go in
 # /etc/ssh/sshd_config.d, on Data, and win: sshd takes the first value it reads.
 Include /etc/ssh/sshd_config.d/*.conf
@@ -19,5 +19,5 @@ PermitUserEnvironment no
 LoginGraceTime 30
 MaxAuthTries 3
 Subsystem sftp /System/libexec/sftp-server
-# the system's programs and GEM's (OpenTOS's own) for a session's commands, not OpenSSH's /usr/bin:/bin
+# the system's programs and GEM's (GemX's own) for a session's commands, not OpenSSH's /usr/bin:/bin
 SetEnv PATH=/System/bin:/System/GEM/bin

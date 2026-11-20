@@ -1,8 +1,8 @@
-/* gdkdisplay-gemx.c -- GemBSD's GdkDisplay: the program as a GEM
+/* gdkdisplay-gemx.c -- GemX's GdkDisplay: the program as a GEM
  * program, its one screen and monitor.
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * GemBSD (N7d).  Opening the display makes the program a GEM program:
+ * From the NetBSD edition (N7d).  Opening the display makes the program a GEM program:
  * appl_init, then a virtual workstation of the VDI's on the AES's own
  * (graf_handle's), whose size is the screen's.  If the AES does not answer
  * appl_init there is no GEM to open and GDK is told so (NULL), as any
@@ -124,7 +124,7 @@ _gdk_gemx_display_open (const gchar *display_name)
   _gdk_gemx_display = display;
 
   gd->monitor = g_object_new (GDK_TYPE_GEMX_MONITOR, "display", display, NULL);
-  gdk_monitor_set_manufacturer (gd->monitor, "GemBSD");
+  gdk_monitor_set_manufacturer (gd->monitor, "GemX");
   gdk_monitor_set_model (gd->monitor, "GEM");
   gdk_monitor_set_position (gd->monitor, 0, 0);
   gdk_monitor_set_size (gd->monitor, _gdk_gemx_screen_w, _gdk_gemx_screen_h);

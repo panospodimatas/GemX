@@ -87,7 +87,7 @@ def headers():
 
 def musl(static_only=False):
     src = musl_src()
-    # the Windows host build's patch, then Gem-X's own (patches/musl: the loader's default path)
+    # the Windows host build's patch, then GemX's own (patches/musl: the loader's default path)
     own = os.path.join(REPO, 'patches', 'musl')
     patches = ([MUSL_PATCH] if os.path.exists(MUSL_PATCH) else []) + sorted(
         os.path.join(own, p) for p in (os.listdir(own) if os.path.isdir(own) else []) if p.endswith('.patch'))

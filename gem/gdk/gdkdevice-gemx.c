@@ -1,8 +1,8 @@
-/* gdkdevice-gemx.c -- GemBSD's devices: the core pointer and keyboard,
+/* gdkdevice-gemx.c -- GemX's devices: the core pointer and keyboard,
  * their seat, the pointer's state and grabs.
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * GemBSD (N7d).  GEM has one mouse and one keyboard, so the backend has
+ * From the NetBSD edition (N7d).  GEM has one mouse and one keyboard, so the backend has
  * GDK's two master devices and a seat for them, as Broadway does.  The
  * pointer's position, buttons and shift keys are graf_mkstate's (screen
  * coordinates; GEM's bit 0 the left button, GDK's button 1, and bit 1

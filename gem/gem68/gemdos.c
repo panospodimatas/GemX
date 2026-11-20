@@ -1,9 +1,9 @@
-/* OpenTOS -- GEM68's TRAP #1: GEMDOS, an Atari program's, over the system's
- * (G11, design.md D13, D77); OpenTOS's (C9c): over OpenTOS's own GEMDOS.
+/* GemX -- GEM68's TRAP #1: GEMDOS, an Atari program's, over the system's
+ * (G11, design.md D13, D77); the bare-metal edition's (C9c): over its own GEMDOS.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * The arguments are on the program's stack, big-endian, the function's
- * number first; D0 the answer, TOS's error codes, as OpenTOS's GEMDOS
+ * number first; D0 the answer, TOS's error codes, as GemX's GEMDOS
  * gives them.  Names are the Atari's character set, UTF-8 to the system;
  * a DTA is TOS's 44 bytes, big-endian, its name 8.3 in the set; buffers
  * are the program's memory, bytes as they are.  Memory is the ST's:
@@ -68,7 +68,7 @@ size_t from_utf8(const char *in, uint32_t addr, size_t room)
     return k;
 }
 
-/* ---- Gem-X (X12): drive C:, the program's only one ----
+/* ---- GemX (X12): drive C:, the program's only one ----
  * C: is a folder: ~/Atari when the program is inside it (C:'s root ~/Atari, the program's folder its path), else
  * the program's own folder (so the files beside it are its C:\).  A program's names -- "C:\GAMES\HI.DAT",
  * "\DATA", "SCORES.DAT", with or without a drive, \ or / -- are taken from C:'s root or its current path, "." and
@@ -160,9 +160,9 @@ void gem68_name(uint32_t addr, char *out, size_t cap)
 }
 
 static uint32_t dta;                        /* Fsetdta's: TOS's DTA in the program's memory */
-static _DTA native_dta;                     /* OpenTOS's, where its GEMDOS writes */
+static _DTA native_dta;                     /* GemX's, where its GEMDOS writes */
 
-/* OpenTOS's DTA into TOS's: the reserved bytes as they are (the search's
+/* GemX's DTA into TOS's: the reserved bytes as they are (the search's
  * own), the attribute, time, date, size big-endian, the name in the set
  * in its 14 bytes (a long name cut: TOS's are 8.3) */
 static void dta_out(void)
@@ -178,7 +178,7 @@ static void dta_out(void)
     if (!strcmp(native_dta.dta_name, ".") || !strcmp(native_dta.dta_name, ".."))
         snprintf(n83, sizeof(n83), "%s", native_dta.dta_name);
     else
-        name83(native_dta.dta_name, n83, sizeof(n83));  /* (Gem-X, X12: the old view of C:) */
+        name83(native_dta.dta_name, n83, sizeof(n83));  /* (GemX, X12: the old view of C:) */
     from_utf8(n83, dta + 30, 14);
 }
 
@@ -287,7 +287,7 @@ static uint32_t gemdos_do(uint32_t sp)
     }
     case 0x0B:                              /* Cconis */
         return con_in(-1) > 0 ? 0xFFFFFFFFu : 0;
-    case 0x0E:                              /* Dsetdrv(drive) -> the drives: C: alone (Gem-X, X12) */
+    case 0x0E:                              /* Dsetdrv(drive) -> the drives: C: alone (GemX, X12) */
         return 1u << 2;
     case 0x10: case 0x11: case 0x12: case 0x13:     /* Cconos, Cprnos, Cauxis, Cauxos */
         return 0xFFFFFFFFu;

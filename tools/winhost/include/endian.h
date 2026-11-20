@@ -1,4 +1,4 @@
-/* endian.h - glibc/musl's byte-order helpers for host programs on Windows (Gem-X)
+/* endian.h - glibc/musl's byte-order helpers for host programs on Windows (GemX)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

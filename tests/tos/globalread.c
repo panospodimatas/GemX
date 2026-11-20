@@ -1,4 +1,4 @@
-/*	globalread.c - the tos0 gate's native receiver of global memory (D17; X3, GemBSD's test)
+/*	globalread.c - the tos0 gate's native receiver of global memory (D17; X3, the NetBSD edition's test)
  *
  *	SPDX-License-Identifier: GPL-2.0-or-later
  *

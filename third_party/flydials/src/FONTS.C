@@ -125,7 +125,7 @@
 static int
 _vqt_name (int handle, int num, char *name, int *scalable, int *type)
 {
-	/* OpenTOS: the VDI's own; its fonts TrueType, any size */
+	/* GemX: the VDI's own; its fonts TrueType, any size */
 	*scalable = 1;
 	*type = 2;
 	return vqt_name (handle, num, name);
@@ -133,7 +133,7 @@ _vqt_name (int handle, int num, char *name, int *scalable, int *type)
 
 void _vqt_fontheader (int handle, void *buffer, char *pathname)
 {
-	/* OpenTOS: no font files to name */
+	/* GemX: no font files to name */
 	(void)handle, (void)buffer;
 	pathname[0] = 0;
 }

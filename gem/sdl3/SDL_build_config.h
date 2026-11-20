@@ -1,7 +1,7 @@
-/* GemBSD -- SDL 3's build configuration for libSDL3.so.0 (N6h).
+/* GemX -- SDL 3's build configuration for libSDL3.so.0 (N6h).
  * SPDX-License-Identifier: Zlib (SDL's own licence, as the file it stands for)
  *
- * What SDL's CMake would write for GemBSD, from OpenTOS's (its
+ * What SDL's CMake would write for the NetBSD edition, from the bare-metal edition's (its
  * sdl3/SDL_build_config.h): NetBSD's C library, POSIX threads with
  * semaphores, the clock and nanosleep, dlopen; the video driver GEM's
  * (gem/sdl3/SDL_gemvideo.c, SDL's private driver: AES windows, the VDI's
@@ -162,7 +162,7 @@
 #define SDL_GPU_DISABLED 1
 #define SDL_HIDAPI_DISABLED 1
 #define SDL_POWER_DISABLED 1
-#define SDL_AUDIO_DRIVER_NETBSD 1       /* GemBSD: /dev/audio */
+#define SDL_AUDIO_DRIVER_NETBSD 1       /* NetBSD edition: /dev/audio */
 #define SDL_AUDIO_DRIVER_DISK 1
 #define SDL_AUDIO_DRIVER_DUMMY 1
 #define SDL_JOYSTICK_DUMMY 1
@@ -175,7 +175,7 @@
 #define SDL_THREAD_PTHREAD_RECURSIVE_MUTEX 1
 #define SDL_TIME_UNIX 1
 #define SDL_TIMER_UNIX 1
-#define SDL_VIDEO_DRIVER_PRIVATE 1      /* GemBSD: GEM's (SDL_gemvideo.c) */
+#define SDL_VIDEO_DRIVER_PRIVATE 1      /* GEM's (SDL_gemvideo.c) */
 #define SDL_VIDEO_DRIVER_DUMMY 1
 #define SDL_VIDEO_DRIVER_OFFSCREEN 1
 #define SDL_VIDEO_RENDER_SW 1

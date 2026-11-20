@@ -1,11 +1,11 @@
 /* time.c - TOS's dates and times: Tgetdate, Tsetdate, Tgettime, Tsettime, and the DOS format of
- * Fsfirst's and Fdatime's stamps (X3; GemBSD's sys/tos/tos_time.c)
+ * Fsfirst's and Fdatime's stamps (X3; the NetBSD edition's sys/tos/tos_time.c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * TOS's clock is local time: the program's time zone (TZ, or /etc/localtime) as musl reads it.
  * Linux lets only root set the clock, so setting it asks INIT (its control socket), which lets
- * root and the admins (group wheel) do it, as GemBSD let its one user.
+ * root and the admins (group wheel) do it, as the NetBSD edition let its one user.
  */
 #define _GNU_SOURCE
 #include <stdio.h>

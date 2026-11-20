@@ -1,5 +1,5 @@
-/* Gem-X (GemBSD's) -- installing applications in /Applications: what APPINST (appinst.c) and the Desktop share
- * (appinst.h says what an application is).  First written for OpenTOS (its C12); GemBSD's paths (N9b).
+/* GemX (the NetBSD edition's) -- installing applications in /Applications: what APPINST (appinst.c) and the Desktop share
+ * (appinst.h says what an application is).  First written for the bare-metal edition (its C12); the NetBSD edition's paths (N9b).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * A bundle is a folder NAME.gbx (the type in any case) holding NAME.PRG; NAME may be long, in mixed case,
@@ -7,7 +7,7 @@
  * swap's).  There are no packages (the user, 2026-11-13: .OTZ dropped): an application arrives as a bundle,
  * a folder or a program -- from a stick, or unpacked from an ordinary archive.
  *
- * GemBSD: /Applications is the Data volume's (admind installs into it); the bundle's program is made
+ * Since the NetBSD edition: /Applications is the Data volume's (admind installs into it); the bundle's program is made
  * executable, as a NetBSD program must be; a NetBSD executable (ELF) is a program whatever its name; the
  * Trash is the Desktop's, ~/.local/share/Trash; an application's data is ~/.local/share/NAME.
  */
@@ -40,7 +40,7 @@ int ai_is_program(const char *src)
     for (size_t k = 0; k < sizeof(prog_types) / sizeof(prog_types[0]); k++)
         if (ends_with(src, prog_types[k]))
             return 1;
-    struct stat st;                         /* GemBSD: a NetBSD program, whatever its name */
+    struct stat st;                         /* a NetBSD program, whatever its name */
     char magic[4] = { 0 };
     FILE *f;
     if (stat(src, &st) || !S_ISREG(st.st_mode) || access(src, X_OK) || !(f = fopen(src, "rb")))
@@ -205,7 +205,7 @@ static int copy_file(const char *from, const char *to)
         fclose(in);
     if (out && fclose(out))
         bad = 1;
-    struct stat st;                                 /* GemBSD: its mode kept -- a program's x bits */
+    struct stat st;                                 /* its mode kept -- a program's x bits */
     if (!bad && !stat(from, &st))
         chmod(to, st.st_mode & 07777);
     return bad ? -1 : 0;
@@ -397,7 +397,7 @@ static int ai_install_do(const char *src, int flags, char *name, size_t n)
     rc = fill(src, tmp);
     if (rc == AI_OK)
         rc = check_bundle(tmp, st, flags);
-    if (rc == AI_OK) {                              /* GemBSD: its program runs, whatever its mode was */
+    if (rc == AI_OK) {                              /* its program runs, whatever its mode was */
         char prg[PBUF];
         if (find_main(tmp, st, prg, sizeof(prg)))
             chmod(prg, 0755);
@@ -475,7 +475,7 @@ static int ai_remove_do(const char *name, int data)
     if (rc == AI_OK && data) {
         char ad[PBUF], base[PBUF];
         const char *home = getenv("HOME");
-        join(base, sizeof(base), home && home[0] ? home : "/", AI_APPDATA);   /* GemBSD: in HOME */
+        join(base, sizeof(base), home && home[0] ? home : "/", AI_APPDATA);   /* in HOME */
         join(ad, sizeof(ad), base, st);
         if (is_dir(ad))
             rc = to_trash(ad);
@@ -493,7 +493,7 @@ int ai_remove(const char *name, int data)
     return ai_remove_do(name, data);
 }
 
-/* inbound services (OpenTOS's SERVICES.INF): GemBSD's services are INIT's and sshd's, not the
+/* inbound services (the bare-metal edition's SERVICES.INF): here services are INIT's and sshd's, not the
  * installer's -- none here */
 int ai_service(const char *name, int on)
 {

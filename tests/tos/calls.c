@@ -1,9 +1,9 @@
-/*	calls.c - the tos0 gate's program: GEMDOS's calls on Gem-X (X3; GemBSD's N3 test)
+/*	calls.c - the tos0 gate's program: GEMDOS's calls on GemX (X3; the NetBSD edition's N3 test)
  *
  *	SPDX-License-Identifier: GPL-2.0-or-later
  *
- *	OpenTOS's tests/el0/calls.c, by way of GemBSD's, for Gem-X: the same calls,
- *	answered by libtos in user space, on Gem-X's paths and rules (no drives,
+ *	The bare-metal edition's tests/el0/calls.c, by way of the NetBSD edition's, for GemX: the same calls,
+ *	answered by libtos in user space, on GemX's paths and rules (no drives,
  *	\ as /, names as stored and found in any case, D27), Greek names,
  *	FreeMiNT's folder calls, and the fallback scan in ~/Developer/Exact, the
  *	folder that keeps exact names.  tests\qemu\tos0.py copies it and child
@@ -24,7 +24,7 @@
 #include <osbind.h>
 
 #define	FILE1	"\\tmp\\TOS0TEST.TXT"
-#define	TEXT	"Gem-X: a line from a TOS program\r\n"
+#define	TEXT	"GemX: a line from a TOS program\r\n"
 
 static char CHILD[1024];		/* child, beside this program */
 
@@ -397,7 +397,7 @@ main(int argc, char **argv)
 {
 	char *slash;
 
-	printf("tos0: GEMDOS from a Gem-X program\n");
+	printf("tos0: GEMDOS from a GemX program\n");
 	if (!realpath(argv[0], CHILD))
 		snprintf(CHILD, sizeof(CHILD), "%s", argv[0]);
 	slash = strrchr(CHILD, '/');

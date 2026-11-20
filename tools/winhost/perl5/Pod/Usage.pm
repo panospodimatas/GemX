@@ -1,4 +1,4 @@
-# Pod::Usage stand-in (Gem-X): Git for Windows' perl lacks it; OpenSSL's configdata.pm only
+# Pod::Usage stand-in (GemX): Git for Windows' perl lacks it; OpenSSL's configdata.pm only
 # imports pod2usage for its --help.
 package Pod::Usage;
 use strict;

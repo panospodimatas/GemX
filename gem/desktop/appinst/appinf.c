@@ -1,8 +1,8 @@
-/* Gem-X (GemBSD's) -- a bundle's NAME.INF read (first written for OpenTOS, its C12): what appinst and the Desktop
+/* GemX (the NetBSD edition's) -- a bundle's NAME.INF read (first written for the bare-metal edition, its C12): what appinst and the Desktop
  * share.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * NAME.INF is an .INF file, read by the system's one reader (<opentos.h>'s
+ * NAME.INF is an .INF file, read by the system's one reader (<gemxsys.h>'s
  * ot_inf_parse: UTF-8, "key = value" lines, '#' or ';' comments).  Keys
  * (case not counted): id, name, name.LL (the name in language LL: name.el,
  * name.de ...), version, icon, types, kind, min_os.  Other keys are left for
@@ -14,7 +14,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
-#include <opentos.h>
+#include <gemxsys.h>
 #include "appinst.h"
 
 static void put(char *dst, size_t n, const char *s)

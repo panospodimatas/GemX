@@ -1,1 +1,1 @@
-/* ioMem.h - Gem-X: nothing (Hatari's I/O memory is not here) */
+/* ioMem.h - GemX: nothing (Hatari's I/O memory is not here) */

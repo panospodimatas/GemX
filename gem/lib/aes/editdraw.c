@@ -1,4 +1,4 @@
-/* OpenTOS -- the editor object drawn (G5g4, design.md D50): objc_draw's
+/* GemX -- the editor object drawn (G5g4, design.md D50): objc_draw's
  * G_EDIT, in AES.SLB and in GEM.PRG.
  * SPDX-License-Identifier: GPL-2.0-or-later
  */

@@ -1,4 +1,4 @@
-/* OpenTOS -- the Desktop: Options: installing, the desktop's file (from desktop.c)
+/* GemX -- the Desktop: Options: installing, the desktop's file (from desktop.c)
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #include "desktop_i.h"
@@ -309,7 +309,7 @@ static void install_icon(void)
 /* Options > Install devices: every drive the system has, an icon each (the ones there kept) */
 static void install_devices(void)
 {
-    struct volume v[16];                            /* GemBSD: the volumes (deskvol.c), not the drives */
+    struct volume v[16];                            /* the volumes (deskvol.c), not the drives */
     int nv = volumes(v, 16);
     int n = 0, gone = 0;
     for (int k = nnodes - 1; k >= 0; k--)         /* a volume the system no longer has: its icon gone */
@@ -340,7 +340,7 @@ static void install_devices(void)
     refresh_all();
 }
 
-/* GemBSD (N10), Gem-X: /Media's volumes followed, every two seconds -- one MEDIAD mounted: its icon on the desktop; one
+/* N10, GemX: /Media's volumes followed, every two seconds -- one MEDIAD mounted: its icon on the desktop; one
  * gone (taken out, ejected): its icon gone */
 static char media_seen[1024];
 static int media_first = 1;
@@ -504,7 +504,7 @@ static void read_inf(void)
 {
     char path[PBUF], file[NAME_MAX + 1] = "DESKTOP.INF", title[96];
     short button = 0;
-    snprintf(path, sizeof(path), "%s", pref_path("*.INF"));     /* GemBSD: ~/.config/gemx */
+    snprintf(path, sizeof(path), "%s", pref_path("*.INF"));     /* ~/.config/gemx */
     title_of(I_READINF, title, sizeof(title));
     if (!fsel_exinput(path, file, &button, title) || !button)
         return;

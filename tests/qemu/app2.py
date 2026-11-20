@@ -1,4 +1,4 @@
-# app2.py - gate app2 (X11b): Numbers -- Gnumeric 1.12.61 on goffice 0.10.61 (GemBSD's N17b1 gate on Gem-X)
+# app2.py - gate app2 (X11b): Numbers -- Gnumeric 1.12.61 on goffice 0.10.61 (the NetBSD edition's N17b1 gate on GemX)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -8,7 +8,7 @@
 #   - /Applications/Numbers.gbx: Numbers.prg a link to /System/bin/gnumeric, its .inf and icon;
 #   - ssconvert's exporters: Excel (xlsx), ODF (ods), PDF, CSV -- the plugins loaded;
 #   - a CSV with formulas (SUM, PMT of fn-financial, CONCATENATE of fn-string) made .xlsx, the .xlsx made .ods,
-#     the .ods made CSV again, recalculated: 2000, -536.82, Gem-X; the formulas themselves kept through xlsx and
+#     the .ods made CSV again, recalculated: 2000, -536.82, GemX; the formulas themselves kept through xlsx and
 #     ods (the .ods as Gnumeric's uncompressed XML); the .ods as PDF (goffice and cairo);
 #   - the program under GEM.PRG /X: the .ods made a .gnumeric opened in Numbers' window (screenshot), a formula
 #     typed after the last cell (Ctrl+End, Down, "=b5/0.5", Return), Ctrl+S saves it (read back by ssconvert:
@@ -26,7 +26,7 @@ GEM = '/System/GEM/libexec/GEM.PRG'
 DIR = '/home/gate/Documents/numbers'
 CSV = (b'Item,Amount\nRent,1200\nFood,450.5\nCar,349.5\nTotal,=SUM(B2:B4)\n'
        b'Payment,"=ROUND(PMT(0.05/12,360,100000),2)"\nName,"=CONCATENATE(""Gem"",""-X"")"\n')
-WANT = ['Item,Amount', 'Rent,1200', 'Food,450.5', 'Car,349.5', 'Total,2000', 'Payment,-536.82', 'Name,Gem-X']
+WANT = ['Item,Amount', 'Rent,1200', 'Food,450.5', 'Car,349.5', 'Total,2000', 'Payment,-536.82', 'Name,GemX']
 KEYS = {'=': 'equal', '/': 'slash', '.': 'dot'}
 
 checks = []
@@ -76,7 +76,7 @@ def main(argv):
         return len(set(px(x, y) for x in range(0, w, 4) for y in range(0, h, 4)))
 
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
         r, out = base0.ssh('B=/Applications/Numbers.gbx; ls -l $B/Numbers.prg; cat $B/Numbers.inf; ls $B/RESOURCE',
                            timeout=30)
@@ -94,7 +94,7 @@ def main(argv):
         r, out = base0.ssh('cd %s; ssconvert a.csv a.xlsx && ssconvert a.xlsx a.ods && ssconvert --recalc a.ods b.csv && '
                            'cat b.csv' % DIR, timeout=180)
         lines = [l.strip() for l in out.strip().split('\n')]
-        check('CSV -> xlsx -> ods -> CSV, recalculated: SUM 2000, PMT -536.82, CONCATENATE Gem-X',
+        check('CSV -> xlsx -> ods -> CSV, recalculated: SUM 2000, PMT -536.82, CONCATENATE GemX',
               r == 0 and lines[-len(WANT):] == WANT, out[-500:])
 
         r, out = base0.ssh('cd %s; ssconvert -T Gnumeric_XmlIO:sax:0 a.ods a.xml' % DIR, timeout=120)

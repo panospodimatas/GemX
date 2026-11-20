@@ -1,4 +1,4 @@
-/* OpenTOS -- G5f's test: menus and graf_* (MENUS.PRG).
+/* GemX -- G5f's test: menus and graf_* (MENUS.PRG).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Linked with -laes -lvdi; GEM.PRG starts it (GEMVDI /X MENUS.PRG).  The
@@ -16,7 +16,7 @@
  * graf_shrinkbox, graf_movebox leaving the screen as it was; the bar
  * hidden.  Each check prints "G5F ok: ..." or "G5F FAIL: ...".
  */
-#include "g5screen.h"     /* OpenTOS: the screen, sleeping */
+#include "g5screen.h"     /* the screen, sleeping */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -146,7 +146,7 @@ int main(void)
     short in[11] = { 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 2 }, out[57], h = vh;
     v_opnvwk(in, &h, out);
     sw = out[0] + 1, sh = out[1] + 1;
-    g5_map(&fb, &pitch);         /* OpenTOS: Vsetscreen's, DISPLAY$'s on OpenTOS */
+    g5_map(&fb, &pitch);         /* Vsetscreen's, DISPLAY$'s on the bare-metal edition */
     graf_mouse(M_OFF, NULL);
     build();
     short m[8];

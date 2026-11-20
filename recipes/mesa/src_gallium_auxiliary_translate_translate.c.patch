@@ -1,6 +1,6 @@
-Gem-X (X14): Mesa's SSE vertex translator off.  Its code goes into rtasm's 10 MB heap, mapped writable and
+GemX (X14): Mesa's SSE vertex translator off.  Its code goes into rtasm's 10 MB heap, mapped writable and
 executable at once and kept so; every program that loads Mesa (the web process too) had it.  The generic
-translator does the same work in C.  (Gem-X's Mesa has no LLVM: softpipe and crocus JIT nothing else.)
+translator does the same work in C.  (GemX's Mesa has no LLVM: softpipe and crocus JIT nothing else.)
 
 --- a/src/gallium/auxiliary/translate/translate.c
 +++ b/src/gallium/auxiliary/translate/translate.c
@@ -9,7 +9,7 @@ translator does the same work in C.  (Gem-X's Mesa has no LLVM: softpipe and cro
     struct translate *translate = NULL;
  
 -#if DETECT_ARCH_X86 || DETECT_ARCH_X86_64
-+/* Gem-X (X14): no SSE translator -- rtasm keeps its code in a 10 MB heap mapped writable and executable at
++/* GemX (X14): no SSE translator -- rtasm keeps its code in a 10 MB heap mapped writable and executable at
 + * once (rtasm_execmem.c), the one such mapping left in a program using GL; the generic translator instead. */
 +#if 0 /* was: DETECT_ARCH_X86 || DETECT_ARCH_X86_64 */
     translate = translate_sse2_create( key );

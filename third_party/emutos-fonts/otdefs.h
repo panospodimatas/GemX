@@ -1,1 +1,1 @@
-/* otdefs.h - Gem-X: nothing more (EmuTOS's fonts include it) */
+/* otdefs.h - GemX: nothing more (EmuTOS's fonts include it) */

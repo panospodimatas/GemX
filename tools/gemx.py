@@ -1,13 +1,13 @@
-# gemx.py - Gem-X's own libraries, built for Gem-X on the Windows host (X3)
+# gemx.py - GemX's own libraries, built for GemX on the Windows host (X3)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tools\gemx.py libtos       lib/tos -> D:\claudelocal\gemx\out\gemx\tos:
 #                                    libtos.so.0 (and libtos.so for links), include\ (osbind.h ...)
-#   py -I tools\gemx.py netcon       cli/ -> out\gemx\netcon\NetCon (/System/GEM/bin)
+#   py -I tools\gemx.py emucon       cli/ -> out\gemx\emucon\EmuCon (/System/GEM/bin)
 #   py -I tools\gemx.py gem          gem/ -> out\gemx\gem: libvdi, libaes, libgem, libnappaes, GEM.PRG
 #
-# The flags are every Gem-X program's (plan section 9, tools/pkg.py's environment), with
+# The flags are every GemX program's (plan section 9, tools/pkg.py's environment), with
 # -Wall -Wextra -Werror.  libtos goes in /System/GEM/lib (D26), where musl's loader looks
 # (patches/musl/gemx-paths.patch); tools/userland.py puts it in the slot (gemx-tos).
 import os, shutil, subprocess, sys
@@ -81,7 +81,7 @@ ST_CFLAGS = ['-Wno-int-conversion', '-Wno-pointer-to-int-cast', '-Wno-int-to-poi
 
 
 def program(srcs, exe, libs=(), st=0, flags=()):
-    """A Gem-X program from C files, linked with libtos (the tests, the TOS programs); st: an
+    """A GemX program from C files, linked with libtos (the tests, the TOS programs); st: an
     ST-mode program, its note's flags (lib/st/stnote.S: 1 below 2 GB, 3 plain Malloc global too)."""
     env = pkg.tool_env()
     tos = os.path.join(OUT, 'tos')
@@ -96,25 +96,25 @@ def program(srcs, exe, libs=(), st=0, flags=()):
     return exe
 
 
-def netcon():
-    """NetCon (cli/): OpenCon, EmuCON2's descendant, as a Gem-X program on libtos (X3)."""
+def emucon():
+    """EmuCon (cli/): OpenCon, EmuCON2's descendant, as a GemX program on libtos (X3)."""
     d = os.path.join(REPO, 'cli')
-    out = os.path.join(OUT, 'netcon')
+    out = os.path.join(OUT, 'emucon')
     os.makedirs(out, exist_ok=True)
     srcs = [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith('.c')]
-    return program(srcs, os.path.join(out, 'NetCon'), ['-ltos'],
+    return program(srcs, os.path.join(out, 'EmuCon'), ['-ltos'],
                    flags=['-D__GEMX__', '-DSTANDALONE_CONSOLE', '-I' + d, '-Wno-unused-function',
                           '-Wno-sign-compare', '-Wno-unused-but-set-variable'])
 
 
-# ---- GEM (X5): OpenTOS's VDI, AES and GEM.PRG on GemBSD's transport (gem/lib/sys/gemsys.c), on Linux ----
+# ---- GEM (X5): the bare-metal edition's VDI, AES and GEM.PRG on the NetBSD edition's transport (gem/lib/sys/gemsys.c), on Linux ----
 GEM = os.path.join(REPO, 'gem')
 VDI_SRC = ['lib/vdi/%s.c' % f for f in ('vdi', 'vditext', 'vdiraster', 'vdiinput', 'vdivirt', 'vdiprint', 'vdix')] + \
     ['lib/sys/gemsys.c']
 AES_SRC = ['lib/aes/%s.c' % f for f in ('aes', 'xlate', 'objc', 'rsrc', 'form', 'menu', 'graf', 'shel', 'fsel', 'wdlg',
                                         'fnts', 'edit', 'editdraw', 'look', 'colorsel', 'pdlg', 'egl', 'aesx')] + \
     ['lib/theme/theme.c']
-NAPPAES_SRC = ('nappaes', 'edit', 'views', 'choose', 'buttons', 'scrollbar')     # gem/lib/nappaes (OpenTOS's)
+NAPPAES_SRC = ('nappaes', 'edit', 'views', 'choose', 'buttons', 'scrollbar')     # gem/lib/nappaes (the bare-metal edition's)
 SERVER_SRC = ['server/%s.c' % f for f in ('gem', 'wind', 'menu', 'shel', 'display', 'display_kms', 'keyb', 'mouse')] + \
     ['lib/aes/%s.c' % f for f in ('objc', 'editdraw', 'look')] + ['lib/theme/theme.c']
 GEM_CFLAGS = ['-std=gnu11', '-D_GNU_SOURCE', '-D__GEMX__', '-Wno-sign-compare', '-Wno-unused-function',
@@ -170,7 +170,7 @@ def gem():
     # gemlib's interface (<gem.h>, its mt_ calls): libgem.so.0 over libaes and libvdi
     shared('gem', ['lib/gemlib/gemlib.c', 'lib/gemlib/mt.c'], ('aes', 'vdi', 'tos'),
            ['-D__GEMLIB_SLB', '-I' + os.path.join(GEM, 'lib', 'gemlib')] + gem_flags())
-    # NappAES (OpenTOS's D84): the widgets GEM's AES lacks -- edit fields, combo boxes, views, scroll bars --
+    # NappAES (the bare-metal edition's D84): the widgets GEM's AES lacks -- edit fields, combo boxes, views, scroll bars --
     # libnappaes.so.0 over libaes and libvdi, <nappaes.h>; NAppGUI's backend draws its controls with it
     shared('nappaes', ['lib/nappaes/%s.c' % f for f in NAPPAES_SRC], ('aes', 'vdi', 'tos'),
            ['-I' + os.path.join(GEM, 'lib', 'nappaes')] + gem_flags())
@@ -183,7 +183,7 @@ def gem():
     # the desk accessories (D123): the Calculator, CALC.PRG
     program([os.path.join(GEM, 'acc', 'calc.c')], os.path.join(out, 'CALC.PRG'), ['-L' + out, '-laes', '-lvdi', '-ltos'],
             flags=gem_flags())
-    # the VDI's drivers (X5e; GemBSD N6e): GEMVDI.PRG reads ASSIGN.SYS and starts GEM.PRG; the metafile
+    # the VDI's drivers (X5e; the NetBSD edition's N6e): GEMVDI.PRG reads ASSIGN.SYS and starts GEM.PRG; the metafile
     # driver META.SLB is libmeta.so beside ASSIGN.SYS (/System/GEM/share/vdi)
     objs = compile_all(env, [os.path.join(GEM, 'lib', 'vdi', 'meta.c')], os.path.join(obj, 'libmeta'), ['-fPIC'] + gem_flags())
     cc(env, ['-shared', '-Wl,-soname,libmeta.so', '-Wl,-z,relro,-z,now', '-Wl,--no-undefined'] + objs +
@@ -191,12 +191,12 @@ def gem():
     shutil.copyfile(os.path.join(GEM, 'server', 'ASSIGN.SYS'), os.path.join(out, 'ASSIGN.SYS'))
     program([os.path.join(GEM, 'server', 'gemvdi.c')], os.path.join(out, 'GEMVDI.PRG'), ['-L' + out, '-lvdi', '-ltos'],
             flags=gem_flags())
-    # VNCSRV.PRG (X9d): GEM's screen over VNC on the loopback (GemBSD's N9e), its viewers' input given to GEM.PRG
+    # VNCSRV.PRG (X9d): GEM's screen over VNC on the loopback (the NetBSD edition's N9e), its viewers' input given to GEM.PRG
     program([os.path.join(GEM, 'server', 'vncsrv.c')], os.path.join(out, 'VNCSRV.PRG'),
             ['-L' + out, '-laes', '-lvdi', '-ltos', '-lpthread'], flags=gem_flags())
-    # GEM68.PRG (X12, OpenTOS's C9c): an Atari program (601Ah) run in Musashi's 68030 (MIT, third_party/musashi),
+    # GEM68.PRG (X12, the bare-metal edition's C9c): an Atari program (601Ah) run in Musashi's 68030 (MIT, third_party/musashi),
     # its calls the system's -- GEMDOS, the BIOS and the XBIOS libtos's, the AES and the VDI GEM's; Musashi's
-    # opcode handlers made by tools/m68kmake.py (OpenTOS's Python port of m68kmake.c)
+    # opcode handlers made by tools/m68kmake.py (the bare-metal edition's Python port of m68kmake.c)
     mus = os.path.join(REPO, 'third_party', 'musashi')
     gen = os.path.join(OBJ, 'musashi')
     os.makedirs(gen, exist_ok=True)
@@ -223,7 +223,7 @@ def gem():
     return out
 
 
-# ---- the Desktop (X5f): OpenTOS's, GemBSD's N6f, a bundle as OpenTOS's C12 ---------------------------------
+# ---- the Desktop (X5f): the bare-metal edition's, the NetBSD edition's N6f, a bundle as in C12 ---------------------------------
 DESK_SRC = ['desktop/%s.c' % f for f in ('desktop', 'deskicon', 'deskinf', 'deskwin', 'deskfile', 'deskopt', 'deskscr',
                                          'deskset', 'deskvol', 'deskadm')] + \
     ['desktop/appinst/%s.c' % f for f in ('appinf', 'appcore', 'appsign', 'adminreq')] + \
@@ -248,11 +248,11 @@ def desktop():
             ['-L' + gout, '-Wl,-rpath-link,' + gout, '-laes', '-lvdi', '-ltos', '-lcairo', '-lssl', '-lcrypto', '-lz', '-lm'],
             flags=gem_flags() + ['-I' + d, '-I' + os.path.join(d, 'appinst'), '-I' + os.path.join(d, 'print'),
                                  '-Wno-implicit-fallthrough', '-Wno-format-truncation', '-Wno-char-subscripts'])
-    # appinst (X8b): the installer's command, /System/bin/appinst -- the Desktop's own code (GemBSD's N9b)
+    # appinst (X8b): the installer's command, /System/bin/appinst -- the Desktop's own code (the NetBSD edition's N9b)
     ad = os.path.join(d, 'appinst')
     program([os.path.join(ad, f + '.c') for f in ('appinst', 'appcore', 'appsign', 'appinf', 'adminreq')],
             os.path.join(out, 'appinst'), ['-L' + gout, '-ltos', '-lcrypto', '-lz'], flags=gem_flags() + ['-I' + ad])
-    # PRINTD.PRG (X9c): the print queue's server, /System/GEM/libexec -- the Desktop's printing code (GemBSD's N9d)
+    # PRINTD.PRG (X9c): the print queue's server, /System/GEM/libexec -- the Desktop's printing code (the NetBSD edition's N9d)
     pd = os.path.join(d, 'print')
     program([os.path.join(pd, f + '.c') for f in ('printd', 'ipp', 'job', 'link', 'mdns', 'raster')],
             os.path.join(out, 'PRINTD.PRG'), ['-L' + gout, '-Wl,-rpath-link,' + gout, '-lvdi', '-ltos', '-lcairo', '-lssl',
@@ -290,11 +290,11 @@ def po_word(po, word):
 def system_bundle(bundle, ident, name, icon_src, types=''):
     """a system bundle's NAME.inf and its icon (RESOURCE/NAME.ico, from its text map, tools/mkicons.py): its
     name in English and in each language whose desktop.po has it.  NAME.gbx holds NAME.prg and NAME.inf
-    (natural names, GemBSD's user decision of 2026-11-13)"""
+    (natural names, the user's decision of 2026-11-13)"""
     import mkicons
     stem = os.path.basename(bundle)[:-4]
     mkicons.make(icon_src, os.path.join(bundle, 'RESOURCE', stem + '.ico'))
-    lines = ['# %s, a Gem-X system application' % name, 'id = ' + ident, 'name = ' + name]
+    lines = ['# %s, a GemX system application' % name, 'id = ' + ident, 'name = ' + name]
     for ll in sorted(os.listdir(os.path.join(GEM, 'lang'))):
         w = po_word(os.path.join(GEM, 'lang', ll, 'desktop.po'), name)
         if w:
@@ -305,7 +305,7 @@ def system_bundle(bundle, ident, name, icon_src, types=''):
 
 def apps():
     """the system's applications, /System/GEM/Applications (the lower half of /Applications): Console.gbx,
-    the person's shell on a terminal (X5g; GemBSD's N6g)"""
+    the person's shell on a terminal (X5g; the NetBSD edition's N6g)"""
     gout = os.path.join(OUT, 'gem')
     if not os.path.exists(os.path.join(gout, 'GEM.PRG')):
         gem()
@@ -323,7 +323,7 @@ def apps():
 
 
 def main(argv):
-    steps = {'libtos': libtos, 'netcon': netcon, 'gem': gem, 'desktop': desktop, 'apps': apps}
+    steps = {'libtos': libtos, 'emucon': emucon, 'gem': gem, 'desktop': desktop, 'apps': apps}
     if not argv or argv[0] not in steps:
         die('usage: gemx.py ' + '|'.join(steps))
     steps[argv[0]]()

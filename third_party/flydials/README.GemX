@@ -1,12 +1,12 @@
-FlyDials on OpenTOS (C9b6d)
-=========================
+FlyDials on GemX (C9b6d)
+========================
 
 FlyDials, Julian F. Reschke's dialog library for GEM (1989-1997; MIT:
 LICENSE), built as FLYDIAL.SLB over AES.SLB and VDI.SLB: dialogs that fly,
 keyboard shortcuts, popups, list boxes, the alerts' images.  -lflydial,
 <flydial/flydial.h> and its other headers.
 
-Where it comes from: FlyDials' repository, commit f1ab8fa, OpenTOS's pinned
+Where it comes from: FlyDials' repository, commit f1ab8fa, the bare-metal edition's pinned
 archive (FlyDials-f1ab8fa.zip).  Kept: the sources FLYDIAL.PRJ and
 VDITOOL.PRJ list (SOURCES has them), less the three AES 4 calls it once
 supplied for an AES without them (objc_sysvar, appl_control,
@@ -14,18 +14,18 @@ appl_xgetinfo: the AES's own now); src/'s headers and its built-in
 resource (UHR.*); include/ as include/flydial/; the licence, the README;
 FLYTEST.RSC, its test resource.
 
-OpenTOS's (its D86; lib/flydials/opentos.c as opentos.c): vq_gdos,
+The bare-metal edition's (its D86; its lib/flydials, as gemx.c): vq_gdos,
 vqt_devinfo, and the 200 Hz count FlyDials read from TOS's low memory
 (__fd_hz200, the system's clock).  Its vst_arbpt and stricmp are the Pure
 C profile's since C9b6g (BIG2 needed them too).
 
-OpenTOS's patches (tools/build.py flydials()), applied once each by running
-that function over the unpacked archive; the ones guarded by __OPENTOS__
-are built in (tools/build.py: -D__OPENTOS__):
+The bare-metal edition's patches (its tools/build.py flydials()), applied once each by running
+that function over the unpacked archive; the ones guarded by __GEMX__
+are built in (tools/build.py: -D__GEMX__):
 
 - flydial.h: a struct named before it is declared; the AES 4 calls
-  declared only where the AES lacks them (OpenTOS: also not when
-  __OPENTOS__, so that a program's build sees the AES's own);
+  declared only where the AES lacks them (here: also not when
+  __GEMX__, so that a program's build sees the AES's own);
 - FORM.C: TOS's version answered 4.00 (no TOS in memory);
 - GRAF.C: the built-in resource's pointers through a long;
 - ALRT.C: va_end's argument;
@@ -49,7 +49,7 @@ C's <tos.h>, <ext.h>, <linea.h>, and <aes.h> and <vdi.h> with Pure C's int
 bindings, made by tools/gen-purec.py), as a programmer builds a Pure C
 source with sdk\otcc -mcompat=purec.
 
-test/: OpenTOS's two FlyDials programs (tests/g10), Pure C programs built
+test/: the bare-metal edition's two FlyDials programs (its tests/g10), Pure C programs built
 with otcc -mcompat=purec: FLYTEST.PRG (two alerts) and FLYSHOW.PRG (an
 alert and FlyDials' own dialog, from FLYTEST.RSC), for C:\TESTS\GEM;
 tests/qemu/gem64.py runs them.

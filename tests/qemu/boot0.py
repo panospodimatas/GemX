@@ -1,4 +1,4 @@
-# boot0.py - gate boot0 (X0): the first Gem-X kernel boots on q35 with OVMF and runs process 1
+# boot0.py - gate boot0 (X0): the first GemX kernel boots on q35 with OVMF and runs process 1
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -72,7 +72,7 @@ def main(argv):
     check('process 1 is boot0init', 'hello from process 1' in lines and v('hello from process 1') == '(pid 1)')
     check('preemptive SMP kernel', 'SMP' in v('version') and 'PREEMPT' in v('version'), v('version'))
     check(ARCH, v('machine') == ARCH, v('machine'))
-    check('root on Gem-X-A, EROFS, read-only', ' / ' in v('root') and 'erofs' in v('root') and ' ro' in v('root'), v('root'))
+    check('root on GemX-A, EROFS, read-only', ' / ' in v('root') and 'erofs' in v('root') and ' ro' in v('root'), v('root'))
     check('root not writable', v('root read-only') == 'yes')
     check('tmpfs works', v('tmpfs') == 'ok')
     check('all %d CPUs up' % CPUS, v('cpus') == str(CPUS), v('cpus'))

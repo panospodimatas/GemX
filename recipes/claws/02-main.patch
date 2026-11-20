@@ -1,4 +1,4 @@
-Gem-X (GemBSD N17c): a start with no clawsrc yet is a first start, whether the wizard runs or the account was set up
+GemX (NetBSD edition N17c): a start with no clawsrc yet is a first start, whether the wizard runs or the account was set up
 beforehand (an administrator, a gate): the standard plugins are loaded then too (the litehtml viewer,
 patch-src_common_plugin.c), as after the wizard.
 
@@ -8,7 +8,7 @@ patch-src_common_plugin.c), as after the wizard.
  		migrate_common_rc(RC_DIR G_DIR_SEPARATOR_S OLD_COMMON_RC,
  			  RC_DIR G_DIR_SEPARATOR_S COMMON_RC);
  	}
-+	/* Gem-X (GemBSD N17c): no clawsrc: a first start, the wizard's or not */
++	/* GemX (NetBSD edition N17c): no clawsrc: a first start, the wizard's or not */
 +	if (!is_file_exist(RC_DIR G_DIR_SEPARATOR_S COMMON_RC))
 +		never_ran = TRUE;
  

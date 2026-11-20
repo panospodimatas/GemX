@@ -1,4 +1,4 @@
-Gem-X (GemBSD N17c): HTML mail through the litehtml viewer from the first start (D23) -- a standard plugin, loaded when it
+GemX (NetBSD edition N17c): HTML mail through the litehtml viewer from the first start (D23) -- a standard plugin, loaded when it
 is not loaded already, as Windows' builds load their PGP plugins.
 
 --- a/src/common/plugin.c

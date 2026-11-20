@@ -1,4 +1,4 @@
-/* GemBSD -- VNCSRV.PRG: GEM's screen over VNC (OpenTOS's progs/vncsrv.c, its K9c6, D42, D68; N9e).
+/* GemX -- VNCSRV.PRG: GEM's screen over VNC (the bare-metal edition's progs/vncsrv.c, its K9c6, D42, D68; N9e).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * VNCSRV [-p port] [-n count]       /System/GEM/libexec/VNCSRV.PRG, under GEM.PRG
@@ -407,7 +407,7 @@ static int handshake(struct view *v)
     uint8_t shared;
     if (recvall(v->s, &shared, 1))
         return -1;
-    const char *name = "OpenTOS";
+    const char *name = "GemX";
     size_t nl = strlen(name);
     uint8_t si[24 + 16];
     memset(si, 0, sizeof(si));

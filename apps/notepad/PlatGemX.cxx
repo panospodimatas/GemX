@@ -1,11 +1,11 @@
-// PlatOpenTOS.cxx - Scintilla's platform on OpenTOS: drawing, fonts, windows
+// PlatGemX.cxx - Scintilla's platform on GemX: drawing, fonts, windows
 //
-// Scintilla's Platform.h made of what an OpenTOS program has: a Surface is
+// Scintilla's Platform.h made of what a GemX program has: a Surface is
 // a cairo context -- the one NAppGUI's view hands its OnDraw (NAPPGUI.SLB
-// draws its views with cairo, osgui/opentos/osview.c; on GemBSD NAppGUI's
+// draws its views with cairo on the bare-metal edition; on the NetBSD edition NAppGUI's
 // GTK backend, dctx_native) -- or an image of its own for a pixmap -- and
 // a Font is cairo's scaled font of one of the system's faces, found by
-// fontconfig on GemBSD (D19: one text stack, as Pango finds them; OpenTOS
+// fontconfig (D19: one text stack, as Pango finds them; the bare-metal edition
 // read C:\SYSTEM\FONTS): Fira Code, the monospace one, unless Noto Sans
 // is asked for by name.
 // Text is measured and drawn glyph by glyph, each character's advance
@@ -16,7 +16,7 @@
 // The cairo drawing (lines, polygons, rounded and alpha rectangles, the
 // stadium, gradients, images, pixmaps) is PlatGTK.cxx's, Scintilla's own,
 // Copyright 1998-2004 by Neil Hodgson <neilh@scintilla.org>, under
-// Scintilla's licence (scintilla/License.txt); the rest is OpenTOS's,
+// Scintilla's licence (scintilla/License.txt); the rest is GemX's,
 // under the same licence.
 
 #include <cstddef>
@@ -69,7 +69,7 @@ cairo_font_face_t *faces[2][2];                 // [Noto Sans, Fira Code][regula
 const char *const faceNames[2] = {"Noto Sans", "Fira Code"};
 const cairo_user_data_key_t ftKey = {0};
 
-// GemBSD: a face's file, as fontconfig chooses it for the family and weight (D19); false if none
+// a face's file, as fontconfig chooses it for the family and weight (D19); false if none
 bool FaceFile(int family, int bold, std::string &file, int &index) {
 	FcPattern *pat = FcPatternCreate();
 	if (!pat)
@@ -861,7 +861,7 @@ int Platform::DefaultFontSize() {
 }
 
 unsigned int Platform::DoubleClickTime() {
-	return 450;                                 // NAppGUI's (osgui_opentos.c, i_DCLICK_MS)
+	return 450;                                 // NAppGUI's (osgui_gemx.c, i_DCLICK_MS)
 }
 
 void Platform::DebugDisplay(const char *s) noexcept {

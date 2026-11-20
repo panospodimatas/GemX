@@ -1,4 +1,4 @@
-/* OpenTOS -- AES.SLB's menus: the bar's copy for GEM.PRG, the items'
+/* GemX -- AES.SLB's menus: the bar's copy for GEM.PRG, the items'
  * states, pop-ups and submenus (G5f, design.md D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

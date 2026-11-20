@@ -1,4 +1,4 @@
-/*	stmode.c - the tos0 gate's ST-mode program (D17; X3, GemBSD's test): built in ST mode, its
+/*	stmode.c - the tos0 gate's ST-mode program (D17; X3, the NetBSD edition's test): built in ST mode, its
  *	note (lib/st/stnote.S) asking for plain Malloc from global memory too (flags 3)
  *
  *	SPDX-License-Identifier: GPL-2.0-or-later

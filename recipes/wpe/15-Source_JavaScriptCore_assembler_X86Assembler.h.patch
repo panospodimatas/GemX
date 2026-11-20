@@ -1,4 +1,4 @@
-Gem-X (X14), GemBSD's N12b4: the x86-64 assembler's writes into finished code -- linking a call, a jump or a
+GemX (X14), the NetBSD edition's N12b4: the x86-64 assembler's writes into finished code -- linking a call, a jump or a
 pointer, repatching, NOPs -- go through performJITMemcpy when the JIT's heap is separated, as they do for
 MPROTECT_RX_TO_RWX: the code view is read-execute, and a direct store into it faults.  (ARM64's assembler already
 writes that way: Darwin's arm64 heap is separated.)

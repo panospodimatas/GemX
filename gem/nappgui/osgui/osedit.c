@@ -1,6 +1,6 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D50, D53, D64): edit boxes.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D50, D53, D64): edit boxes.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: osedit.c
  *
@@ -38,9 +38,9 @@
  * pens: NAppGUI's colours as the nearest of GEM's 16).
  */
 
-#include "oscontrol_opentos.inl"
-#include "osgui_opentos.inl"
-#include "osglobals_opentos.inl"
+#include "oscontrol_gemx.inl"
+#include "osgui_gemx.inl"
+#include "osglobals_gemx.inl"
 #include "../osedit.h"
 #include "../osedit.inl"
 #include "../oscontrol.inl"
@@ -287,7 +287,7 @@ static bool_t i_key(OSControl *control, const EVNT *ev)
     edit->click_focus = FALSE;
     if (i_enabled(edit) == FALSE)
         return FALSE;
-    /* OpenTOS: Return in a one-line field is OnChange, as on Windows and GTK (NAppGUI's edit_OnChange: the
+    /* Bare-metal edition: Return in a one-line field is OnChange, as on Windows and GTK (NAppGUI's edit_OnChange: the
      * focus leaving, or Return) -- the window gives the field Return when it has no default button */
     if (edit_get_type(edit->flags) != ekEDIT_MULTI && ((ev->key & 0xFF) == 13 || (ev->key >> 8) == 0x1C ||
                                                        (ev->key >> 8) == 0x72))

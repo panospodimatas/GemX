@@ -1,4 +1,4 @@
-/* bios.c - the BIOS and the XBIOS, the cookie jar and Ssystem (X3; GemBSD's sys/tos/tos_bios.c)
+/* bios.c - the BIOS and the XBIOS, the cookie jar and Ssystem (X3; the NetBSD edition's sys/tos/tos_bios.c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -9,7 +9,7 @@
  * Supexec and the disk calls are refused: no vectors or supervisor code for programs.  The live
  * keyboard (Kbshift's state) and the screen are GEM's (X5: the screen shim over GEM's screen).
  *
- * The cookie jar is OpenTOS's for a machine with no ST hardware: _CPU and _FPU 0, _MCH and _VDO
+ * The cookie jar is the bare-metal edition's for a machine with no ST hardware: _CPU and _FPU 0, _MCH and _VDO
  * 0xffffffff, _SND 0, _AKP (the country and keyboard), _IDT (the date and time format).
  * Ssystem (FreeMiNT's) reads any cookie and sets _AKP and _IDT, the two the system acts on: those
  * two are the session's, in the global region's header (global.c), so a layout one program puts in

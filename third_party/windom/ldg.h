@@ -1,11 +1,11 @@
-/* OpenTOS -- <ldg.h> for WinDom's build (D86): the Atari's LDG libraries,
+/* GemX -- <ldg.h> for WinDom's build (D86): the Atari's LDG libraries,
  * which WinDom's user-defined object libraries would load, are not
- * OpenTOS's (its libraries are .SLBs); WinDom's own source has the loading
+ * GemX's (its libraries are .SLBs); WinDom's own source has the loading
  * switched off, and these answer "none".
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
-#ifndef _OPENTOS_LDG_H
-#define _OPENTOS_LDG_H
+#ifndef _GEMX_LDG_H
+#define _GEMX_LDG_H
 
 typedef struct ldg LDG;
 

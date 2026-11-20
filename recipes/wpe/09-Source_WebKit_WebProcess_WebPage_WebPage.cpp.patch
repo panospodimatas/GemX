@@ -1,4 +1,4 @@
-GemBSD (N12b6): printing in WPE, which has no WebKitPrintOperation -- webkit_web_view_get_print_page_count and webkit_web_view_get_print_page: the document laid out for print (CSS's print media, page breaks, WebCore's PrintContext) on pages of a size in CSS pixels, one page drawn at a time at a scale (the printer's resolution), through the snapshot message with SnapshotOption::Printing; NetsurfWPE prints with them through GTK's print operation (GEM's print dialog and printers).
+NetBSD edition (N12b6): printing in WPE, which has no WebKitPrintOperation -- webkit_web_view_get_print_page_count and webkit_web_view_get_print_page: the document laid out for print (CSS's print media, page breaks, WebCore's PrintContext) on pages of a size in CSS pixels, one page drawn at a time at a scale (the printer's resolution), through the snapshot message with SnapshotOption::Printing; NetsurfWPE prints with them through GTK's print operation (GEM's print dialog and printers).
 
 --- a/Source/WebKit/WebProcess/WebPage/WebPage.cpp
 +++ b/Source/WebKit/WebProcess/WebPage/WebPage.cpp
@@ -7,7 +7,7 @@ GemBSD (N12b6): printing in WPE, which has no WebKitPrintOperation -- webkit_web
      }
  
 +#if PLATFORM(WPE)
-+    // GemBSD: printing a page at a time (webkit_web_view_get_print_page, WPE has no print operation): the
++    // NetBSD edition: printing a page at a time (webkit_web_view_get_print_page, WPE has no print operation): the
 +    // document laid out for print on pages of snapshotRect's size in CSS pixels; snapshotRect's y the page
 +    // drawn, at bitmapSize; its x -1 asks how many pages there are, the answer an image that many plus one wide
 +    if (snapshotOptions.contains(SnapshotOption::Printing)) {

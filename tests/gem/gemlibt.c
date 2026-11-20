@@ -1,9 +1,9 @@
-/* GemBSD (N6e; OpenTOS's tests/gem/gemlibt.c) -- a program written for gemlib (<gem.h>, -lgem): OpenTOS's G10d
- * GEMTEST.PRG, GEMLIBT.PRG here (C9b6a: OpenTOS's GEMTEST.PRG is AES.SLB's).
+/* The NetBSD edition (N6e; the bare-metal edition's tests/gem/gemlibt.c) -- a program written for gemlib (<gem.h>, -lgem): the bare-metal edition's G10d
+ * GEMTEST.PRG, GEMLIBT.PRG here (C9b6a: the bare-metal edition's GEMTEST.PRG is AES.SLB's).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * OpenTOS: run from the console window by tests/qemu/gem64.py, which clicks
- * the window's closer where "GEMTEST: window at" says it is (OpenTOS's
+ * The bare-metal edition: run from the console window by its tests/qemu/gem64.py, which clicks
+ * the window's closer where "GEMTEST: window at" says it is (its
  * G9TEST.PRG found it over RFB).
  *
  * As the Atari's GNU C programs are written: its own global[] given to the
@@ -87,7 +87,7 @@ int main(void)
     GRECT want = { (short)(desk.g_x + 40), (short)(desk.g_y + 40), 360, 220 };
     short kind = NAME | CLOSER | MOVER;
     short h = mt_wind_create(kind, desk.g_x, desk.g_y, desk.g_w, desk.g_h, my_global);
-    wind_set_str(h, WF_NAME, " gemlib on Gem-X ");
+    wind_set_str(h, WF_NAME, " gemlib on GemX ");
     short opened = wind_open_grect(h, &want);
     wind_get_grect(h, WF_WORKXYWH, &work);
     wind_calc_grect(WC_BORDER, kind, &work, &out);
@@ -109,7 +109,7 @@ int main(void)
     while (!closed) {
         time_t t0 = time(NULL);
         short e = evnt_multi_fast(&in, msg, &ev);
-        if (e & MU_TIMER) {                  /* GemBSD: said, for the gate */
+        if (e & MU_TIMER) {                  /* said, for the gate */
             printf("GEMTEST = the time ran out: events %x after %ld s\n", e, (long)(time(NULL) - t0));
             break;
         }

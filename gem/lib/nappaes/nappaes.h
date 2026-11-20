@@ -1,4 +1,4 @@
-/* OpenTOS -- NAPPAES.SLB: the widgets GEM's AES lacks (G6a, design.md D57,
+/* GemX -- NAPPAES.SLB: the widgets GEM's AES lacks (G6a, design.md D57,
  * D71).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

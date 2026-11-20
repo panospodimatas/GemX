@@ -1,6 +1,6 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D64): lines.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D64): lines.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: osline.c
  *
@@ -10,9 +10,9 @@
  * no keys, no focus.
  */
 
-#include "osgui_opentos.inl"
-#include "oscontrol_opentos.inl"
-#include "ospanel_opentos.inl"
+#include "osgui_gemx.inl"
+#include "oscontrol_gemx.inl"
+#include "ospanel_gemx.inl"
 #include "../osline.h"
 #include "../osline.inl"
 #include "../osglobals.h"

@@ -52,7 +52,7 @@
 #define ENSAME  -48L    /* cross-device rename */
 #define ENMFIL  -49L    /* no more files                                18 */
 
-/* FreeMiNT's, on its numbers: OpenTOS's GEMDOS extensions use the codes
+/* FreeMiNT's, on its numbers: the bare-metal edition's GEMDOS extensions use the codes
  * Atari systems already gave them (doc/aarch64.md section 14) */
 
 #define ELOCKED -58L    /* a record is locked (Flock)                   */

@@ -1,5 +1,5 @@
 /*
- * reminders.c - REMINDERS.PRG, Gem-X's to-do list (X11e; D23): libpim's VTODOs in a NAppGUI window
+ * reminders.c - REMINDERS.PRG, GemX's to-do list (X11e; D23): libpim's VTODOs in a NAppGUI window
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

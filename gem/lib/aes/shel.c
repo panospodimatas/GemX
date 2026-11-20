@@ -1,4 +1,4 @@
-/* OpenTOS -- AES.SLB's shell calls and the scrap (G5g1, design.md D50).
+/* GemX -- AES.SLB's shell calls and the scrap (G5g1, design.md D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * What a program can answer for itself is answered here: shel_read (its
@@ -10,7 +10,7 @@
  * scrap directory, the shell's buffer, the default shell, programs
  * started, appl_control, appl_bvset.
  *
- * GemBSD (N6f): paths are the system's ('/' between folders), PATH's
+ * Since the NetBSD edition (N6f): paths are the system's ('/' between folders), PATH's
  * folders ':' between them.
  */
 #include <basepage.h>
@@ -97,7 +97,7 @@ short aes_shel_find(char *buf)
         return 1;
     const char *path = getenv("PATH");
     while (path && *path) {
-        size_t n = strcspn(path, ":");          /* GemBSD: PATH's separator */
+        size_t n = strcspn(path, ":");          /* PATH's separator */
         if (n && try_in(path, n, name, buf))
             return 1;
         path += n + (path[n] == ':');

@@ -1,11 +1,11 @@
 /*
- * activity.c - ACTIVITY.PRG, Gem-X's activity monitor (X11f2; D23): the person's processes, what they take, Quit
+ * activity.c - ACTIVITY.PRG, GemX's activity monitor (X11f2; D23): the person's processes, what they take, Quit
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  *     ACTIVITY
  *
- * One window: the processes the person can see (Gem-X's /proc is hidepid: their own), each with its share of
+ * One window: the processes the person can see (GemX's /proc is hidepid: their own), each with its share of
  * the processor since the last look, its memory (resident), its threads; by any column (a header clicked: by it,
  * again: the other way), the busiest first; a filter by name.  Under them the machine's: the processor's use, the
  * memory used of all there is, how long it has been up.  Every two seconds read again.  Quit asks the one

@@ -4,7 +4,7 @@
 #
 #   py -I tests\qemu\net0.py [DISK]
 #
-# GemBSD's net0 on Linux.  A copy of the base0 disk (network.inf: address = dhcp, ssh = on) boots under
+# The NetBSD edition's net0 on Linux.  A copy of the base0 disk (network.inf: address = dhcp, ssh = on) boots under
 # QEMU three times; the gate person (an admin) changes the settings through admind, as the Desktop's
 # Settings do (admintest):
 #   1. by DHCP: eth0 has QEMU's 10.0.2.15 from dhcpcd.  Then network.inf -- the name "gatebox", the fixed
@@ -78,7 +78,7 @@ def banner(port):
 
 
 def init_lines(m):
-    return '\n'.join(re.findall(r'^Gem-X INIT: .*$', m.text(), re.M))
+    return '\n'.join(re.findall(r'^GemX INIT: .*$', m.text(), re.M))
 
 
 def procs(name):
@@ -110,7 +110,7 @@ def main(argv):
     try:
         # ---- 1. DHCP; the settings changed ----
         m = base0.Machine(disk, 61)
-        up = m.wait_for(r'^Gem-X INIT: ready$', 180) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 180) and base0.ssh_ready()
         r, out = base0.ssh('grep -B1 "32 host LOCAL" /proc/net/fib_trie; ' + procs('dhcpcd'), timeout=30)
         check('1: no address in network.inf: eth0 10.0.2.15 by DHCP (dhcpcd)',
               up and '10.0.2.15' in out and running(out), out)
@@ -125,10 +125,10 @@ def main(argv):
 
         # ---- 2. the fixed address, Wi-Fi ----
         m = base0.Machine(disk, 62)
-        up = m.wait_for(r'^Gem-X INIT: ready$', 180) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 180) and base0.ssh_ready()
         t = init_lines(m)
         check("2: INIT: the name, the hwsim radios, the fixed address, Wi-Fi %s on wlan0 and wlan1" % SSID,
-              up and 'name gatebox; lo up' in t and re.search(r'^Gem-X INIT: module mac80211_hwsim$', t, re.M) and
+              up and 'name gatebox; lo up' in t and re.search(r'^GemX INIT: module mac80211_hwsim$', t, re.M) and
               'address 10.0.2.15/24 on eth0, router 10.0.2.2' in t and
               'Wi-Fi %s on wlan0 and wlan1' % SSID in t, t[-900:])
         r, out = base0.ssh('cat /proc/sys/kernel/hostname; grep -B1 "32 host LOCAL" /proc/net/fib_trie; '
@@ -172,7 +172,7 @@ def main(argv):
 
         # ---- 3. SSH off ----
         m = base0.Machine(disk, 63)
-        up = m.wait_for(r'^Gem-X INIT: ready$', 180)
+        up = m.wait_for(r'^GemX INIT: ready$', 180)
         time.sleep(3)
         b = banner(base0.PORT)
         t = init_lines(m)

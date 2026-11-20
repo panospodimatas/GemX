@@ -1,8 +1,8 @@
-/* gdkwindow-gemx.c -- GemBSD's GdkWindow implementation: toplevels as
+/* gdkwindow-gemx.c -- GemX's GdkWindow implementation: toplevels as
  * AES windows, their pixels copied to the screen by the VDI.
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * GemBSD (N7d).  As in Broadway, only toplevel and temporary windows are
+ * From the NetBSD edition (N7d).  As in Broadway, only toplevel and temporary windows are
  * native; child windows are GDK's own, drawn into their toplevel.  A
  * native window gets its AES window when it is first shown (an invisible
  * window GTK keeps for the clipboard never takes one of the AES's few
@@ -20,7 +20,7 @@
  * answer GTK waits for after each move or resize of a toplevel.
  *
  * Each native window owns a cairo image surface the size of its work
- * area, its rows a multiple of 16 pixels (64 bytes) as GemBSD's 32-plane
+ * area, its rows a multiple of 16 pixels (64 bytes) as GemX's 32-plane
  * memory forms want them: cairo's RGB24 and ARGB32 are XRGB8888 in
  * memory, the VDI's own pixels.  GDK paints straight into it (begin_paint
  * says no intermediate surface is needed); end_paint adds what was

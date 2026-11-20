@@ -1,4 +1,4 @@
-/* GemBSD -- printing's jobs: the queue's .JOB files (OpenTOS's progs/print, C9f3; GemBSD N9d).
+/* GemX -- printing's jobs: the queue's .JOB files (the bare-metal edition's progs/print, C9f3; N9d).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * VDI.SLB writes a job's .JOB after its data (lib/vdi/vdiprint.c):
@@ -10,7 +10,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <opentos.h>
+#include <gemxsys.h>
 #include "print.h"
 
 static void copy(char *d, size_t room, const char *s)
@@ -67,7 +67,7 @@ static int job_entry(void *c, const char *section, const char *k, const char *v,
     return 0;
 }
 
-/* a job's .JOB (<opentos.h>'s .INF reader): 0, or -1 if it is not there or names no data */
+/* a job's .JOB (<gemxsys.h>'s .INF reader): 0, or -1 if it is not there or names no data */
 int job_read(const char *dir, const char *name, struct job *j)
 {
     char path[160];

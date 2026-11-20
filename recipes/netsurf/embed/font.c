@@ -1,5 +1,5 @@
 /*
- * font.c - NetSurf on OpenTOS: text, measured and drawn (the layout table)
+ * font.c - NetSurf's embedding: text, measured and drawn (the layout table)
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
@@ -13,7 +13,7 @@
  * advance is cairo's, kept in the font's table once asked, and the
  * text is drawn glyph by glyph at the very places these advances
  * give, so that what NetSurf's layout measured is what is drawn.
- * No kerning, no shaping beyond that (no HarfBuzz on OpenTOS).
+ * No kerning, no shaping beyond that (no HarfBuzz in the bare-metal edition).
  */
 
 #include <math.h>
@@ -41,7 +41,7 @@
 #define FACE_SANS 0
 #define FACE_MONO 1
 
-/* GemBSD (N8c, D19): the faces by fontconfig, as Pango finds them -- OpenTOS read C:\SYSTEM\FONTS's files */
+/* NetBSD edition (N8c, D19): the faces by fontconfig, as Pango finds them -- the bare-metal edition read C:\SYSTEM\FONTS's files */
 static const char *const face_families[2] = { "Noto Sans", "Fira Code" };
 
 static FT_Library ft;

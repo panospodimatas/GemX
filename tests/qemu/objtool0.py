@@ -7,11 +7,11 @@
 # The kernel's objtool runs on the Windows host from sources rewritten for LLP64 (tools/lp64.py),
 # with MinGW and -mno-ms-bitfields (tools/kernel.py).  This gate proves it writes what Linux's
 # writes:
-#   1. objtool built for Gem-X from the kernel tree's sources as they are (LP64, no rewrite, no
+#   1. objtool built for GemX from the kernel tree's sources as they are (LP64, no rewrite, no
 #      winhost), with elfutils' libelf built the same way, linked statically;
 #   2. vmlinux.o linked again without objtool (the ld.lld half of .vmlinux.o.cmd), out\objtool0\vmlinux.pre.o;
 #   3. the Windows objtool on one copy, with the build's own arguments;
-#   4. Linux's objtool on another copy, on a Gem-X machine (tools/gxrun.py, base0's disk);
+#   4. Linux's objtool on another copy, on a GemX machine (tools/gxrun.py, base0's disk);
 #   5. the two results compared byte for byte; if they differ, section by section.
 import hashlib, os, re, shutil, struct, subprocess, sys, tarfile, time
 
@@ -45,7 +45,7 @@ def cc(env, args, what):
 
 
 def libelf_target(env):
-    """elfutils' libelf (objtool's ELF library) for Gem-X: the host build's file list and
+    """elfutils' libelf (objtool's ELF library) for GemX: the host build's file list and
     config, without the Windows parts."""
     top = os.path.join(hostw.SRC, 'elfutils-0.193')
     if not os.path.isdir(top):
@@ -80,7 +80,7 @@ def libelf_target(env):
 
 
 def objtool_target():
-    """objtool for Gem-X from the kernel tree's tools/ exactly as they are."""
+    """objtool for GemX from the kernel tree's tools/ exactly as they are."""
     env = pkg.tool_env()
     lib, linc = libelf_target(env)
     t = os.path.join(kernel.srcdir(), 'tools')
@@ -158,7 +158,7 @@ def main(argv):
     os.makedirs(OUT, exist_ok=True)
     t0 = time.time()
     native = objtool_target()
-    check('objtool built for Gem-X (LP64, as it is)', os.path.exists(native), '%d bytes' % os.path.getsize(native))
+    check('objtool built for GemX (LP64, as it is)', os.path.exists(native), '%d bytes' % os.path.getsize(native))
     pre, args = link_pre(obj)
     check('vmlinux.o linked without objtool', os.path.exists(pre), '%d MB; objtool %s' % (
         os.path.getsize(pre) >> 20, ' '.join(args)))
@@ -168,7 +168,7 @@ def main(argv):
                        capture_output=True, text=True, env=hostw.env())
     check('the Windows objtool ran', r.returncode == 0, (r.stdout + r.stderr).strip()[-300:])
 
-    # Linux's objtool on a Gem-X machine
+    # Linux's objtool on a GemX machine
     os.environ.setdefault('GXRUN_PORT', '2232')
     gxrun.start()
     try:
@@ -176,7 +176,7 @@ def main(argv):
         ok = put(native, '/tmp/objtool').returncode == 0 and put(pre, '/tmp/vmlinux.o').returncode == 0
         r = gxrun.ssh('chmod 700 /tmp/objtool && cd /tmp && ./objtool %s vmlinux.o; echo "exit $?"' % ' '.join(args))
         said = (r.stdout + r.stderr).decode(errors='replace').strip()
-        check('Linux\'s objtool ran on Gem-X', ok and said.endswith('exit 0'), said[-300:])
+        check('Linux\'s objtool ran on GemX', ok and said.endswith('exit 0'), said[-300:])
         lin = os.path.join(OUT, 'vmlinux.linux.o')
         r = gxrun.ssh('cat /tmp/vmlinux.o')
         open(lin, 'wb').write(r.stdout)

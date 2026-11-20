@@ -1,4 +1,4 @@
-/* termios.h - declarations only, for host programs on Windows (Gem-X) */
+/* termios.h - declarations only, for host programs on Windows (GemX) */
 #ifndef GEMX_TERMIOS_H
 #define GEMX_TERMIOS_H
 

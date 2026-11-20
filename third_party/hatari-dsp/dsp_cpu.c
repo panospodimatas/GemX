@@ -9065,7 +9065,7 @@ static void dsp_tst_b(void)
 vim:ts=4:sw=4:
 */
 
-/* ---- Gem-X (libdsp56k, tos.hyp coverage): the DSP's memory for libtos's Dsp_ calls ---------------------- */
+/* ---- GemX (libdsp56k, tos.hyp coverage): the DSP's memory for libtos's Dsp_ calls ---------------------- */
 
 uint32_t dsp56k_peek(int space, uint16_t address)
 {

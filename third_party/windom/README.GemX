@@ -1,22 +1,22 @@
-WinDom on OpenTOS (C9b6c)
-=======================
+WinDom on GemX (C9b6c)
+======================
 
 WinDom 2.0.1 (Dominique Béréziat, Arnaud Bercegeay, Olivier Opichal;
 LGPL: COPYRIGHT), built as WINDOM.SLB over GEMLIB.SLB.
 
-Where it comes from: windom-2.0.1-1.zip (SourceForge), OpenTOS's pinned
+Where it comes from: windom-2.0.1-1.zip (SourceForge), the bare-metal edition's pinned
 archive.  Kept: the sources src/files.mak's KERNEL lists, src's headers
 and embedded resources (*.rh, *.rsh), include/, the licence and README,
 the first tutorial (examples/tut-1-1.c) and the demo (demo/: its sources,
 demo.rsc, demo.bub, windom.cnf).
 
-OpenTOS's (its lib/windom, D86): opentos.h, forced into each file
+The bare-metal edition's (its lib/windom, D86): gemxlib.h, forced into each file
 (stricmp, strnicmp); ldg.h, LDG's libraries answered "none" (WinDom's own
 loading of them is switched off).
 
-OpenTOS's patches (tools/build.py windom()), applied once each by running
-that function over the unpacked archive; the ones guarded by __OPENTOS__
-are built in (-D__OPENTOS__, OpenTOS's patches under its name):
+The bare-metal edition's patches (its tools/build.py windom()), applied once each by running
+that function over the unpacked archive; the ones guarded by __GEMX__
+are built in (-D__GEMX__, the patches under the system's name):
 
 - globals.h: the extended resource header guarded (gemlib has it);
 - vqt_xname.c: its static vqt_xname renamed beside <vdi.h>'s;
@@ -31,5 +31,5 @@ are built in (-D__OPENTOS__, OpenTOS's patches under its name):
   buttons, titled boxes, underlined text, tabs -- drawn by the AES in the
   theme (ot_objc_styled).
 
-What OpenTOS gives it: Ssystem (its Getcookie asks it first, so Supexec,
+What the system gives it: Ssystem (its Getcookie asks it first, so Supexec,
 refused here, is never called), Keytbl (the kernel's).

@@ -1,4 +1,4 @@
-Gem-X, as OpenTOS's NAppGUI: listbox_check draws the check (upstream did not).
+GemX, as the bare-metal edition's NAppGUI: listbox_check draws the check (upstream did not).
 
 --- a/src/gui/listbox.c
 +++ b/src/gui/listbox.c

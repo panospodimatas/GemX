@@ -1,6 +1,6 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D50, D53, D64, D84): the text engine.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D50, D53, D64, D84): the text engine.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: osedbuf.c
  *
@@ -12,8 +12,8 @@
  * (colours, alignment, the clipboard) turned into NappAES's.
  */
 
-#include "oscontrol_opentos.inl"
-#include "osgui_opentos.inl"
+#include "oscontrol_gemx.inl"
+#include "osgui_gemx.inl"
 #include "../oscontrol.inl"
 #include "../osgui.inl"
 #include <draw2d/color.h>

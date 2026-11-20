@@ -211,7 +211,7 @@ static int http(const PimAccount *a, const char *method, const char *url, int de
         }
         curl_easy_setopt(c, CURLOPT_URL, cur);
         curl_easy_setopt(c, CURLOPT_CUSTOMREQUEST, method);
-        curl_easy_setopt(c, CURLOPT_USERAGENT, "Gem-X libpim/1.0");
+        curl_easy_setopt(c, CURLOPT_USERAGENT, "GemX libpim/1.0");
         curl_easy_setopt(c, CURLOPT_CONNECTTIMEOUT, 20L);
         curl_easy_setopt(c, CURLOPT_TIMEOUT, 120L);
         curl_easy_setopt(c, CURLOPT_NOSIGNAL, 1L);

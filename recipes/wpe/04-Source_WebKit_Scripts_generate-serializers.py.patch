@@ -1,4 +1,4 @@
-GemBSD (N12b): WebKit's IPC serializers' inputs passed in a file (argparse's @file): on a Windows build host their command line (38,000 characters) is longer than CreateProcess takes.
+NetBSD edition (N12b): WebKit's IPC serializers' inputs passed in a file (argparse's @file): on a Windows build host their command line (38,000 characters) is longer than CreateProcess takes.
 
 --- a/Source/WebKit/Scripts/generate-serializers.py
 +++ b/Source/WebKit/Scripts/generate-serializers.py

@@ -1,4 +1,4 @@
-# gem0i.py - gate gem0i (X6b): GTK 3 on GEM, GDK's gemx backend (GemBSD's N7d gate)
+# gem0i.py - gate gem0i (X6b): GTK 3 on GEM, GDK's gemx backend (the NetBSD edition's N7d gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -33,7 +33,7 @@ def check(name, ok, detail=''):
 
 
 def gtk_program(srcs, exe):
-    """a GTK 3 program for Gem-X: pkg-config's gtk+-3.0 flags (the sysroot's)"""
+    """a GTK 3 program for GemX: pkg-config's gtk+-3.0 flags (the sysroot's)"""
     env = pkg.tool_env()
     r = subprocess.run([env['PKG_CONFIG'], '--cflags', '--libs', 'gtk+-3.0'], env=env, capture_output=True, text=True)
     if r.returncode:
@@ -82,7 +82,7 @@ def main(argv):
         return len(set(px(x, y) for x in range(0, w, 4) for y in range(0, h, 4)))
 
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
         check('gtkt copied', gem0a.put(gtkt, 'gtkt'))

@@ -1,4 +1,4 @@
-# web4.py - gate web4 (X10e): printing and the clipboard in NetsurfWPE (GemBSD's N12b6 gate on Gem-X)
+# web4.py - gate web4 (X10e): printing and the clipboard in NetsurfWPE (the NetBSD edition's N12b6 gate on GemX)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -150,7 +150,7 @@ def main(argv):
         time.sleep(1)
 
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         base0.ssh('mkdir -p %s' % WEB, timeout=30)
         ok = gem0a.put(os.path.join(REPO, 'tests', 'web', 'print.html'), 'web/print.html')
         check('INIT ready, SSH; print.html in ~/web', up and ok)

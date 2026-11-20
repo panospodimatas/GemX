@@ -1,5 +1,5 @@
 /*	aesxtest.c - gate gemlib0's AES dialects program: MagiC's, GEM/3's, GEM/4's, GEM/XM's, FreeGEM's,
- *	XaAES's and Geneva's calls from a program recompiled for Gem-X (libaes's aesx.c), and MagiC's editor
+ *	XaAES's and Geneva's calls from a program recompiled for GemX (libaes's aesx.c), and MagiC's editor
  *	object by MagiC's numbers
  *
  *	SPDX-License-Identifier: GPL-2.0-or-later

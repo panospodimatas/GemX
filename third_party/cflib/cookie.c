@@ -34,7 +34,7 @@ int getcookie(const char *cookie, long *p_value)
 {
 	long v;
 	int i;
-	/* OpenTOS: the name as Getcookie's number (a long is 64 bits here) */
+	/* GemX: the name as Getcookie's number (a long is 64 bits here) */
 	i = Getcookie((long)((unsigned long)(unsigned char)cookie[0] << 24 |
 	                     (unsigned long)(unsigned char)cookie[1] << 16 |
 	                     (unsigned long)(unsigned char)cookie[2] << 8 | (unsigned char)cookie[3]), &v);

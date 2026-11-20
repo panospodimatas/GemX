@@ -1,4 +1,4 @@
-/* OpenTOS -- G5g1's test: the scrap, the file selector, the shell calls
+/* GemX -- G5g1's test: the scrap, the file selector, the shell calls
  * (SHELL.PRG).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -15,15 +15,15 @@
  * appl_control topping, hiding and showing windows; appl_bvset;
  * objc_xfind.  Each check prints "G5G ok: ..." or "G5G FAIL: ...".
  *
- * Gem-X (X5d; GemBSD N6f): its folder G5DIR, where the gate copies the programs (without .PRG), the
+ * GemX (X5d; the NetBSD edition's N6f): its folder G5DIR, where the gate copies the programs (without .PRG), the
  * folders it makes in /tmp (the system is read-only), PATH ':' between
- * folders and NetCon (/System/GEM/bin/NetCon, PATH's) on it, the scrap's first folder the
+ * folders and EmuCon (/System/GEM/bin/EmuCon, PATH's) on it, the scrap's first folder the
  * user's ~/.local/share/gemx/clipboard/.
  */
 #ifndef G5DIR
 #define G5DIR "/home/gate/g5"     /* where tests/qemu/gem0d.py copies the programs */
 #endif
-#include "g5screen.h"     /* OpenTOS: the screen, sleeping */
+#include "g5screen.h"     /* the screen, sleeping */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -101,7 +101,7 @@ int main(void)
     short in[11] = { 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 2 }, out[57], h = vh;
     v_opnvwk(in, &h, out);
     int sw = out[0] + 1, sh = out[1] + 1;
-    g5_map(&fb, &pitch);         /* OpenTOS: Vsetscreen's, DISPLAY$'s on OpenTOS */
+    g5_map(&fb, &pitch);         /* Vsetscreen's, DISPLAY$'s on the bare-metal edition */
     short m[8];
 
     /* the file selector: a name typed */
@@ -155,8 +155,8 @@ int main(void)
           "scrp_clear: SCRAP.* deleted, the directory's other files kept");
 
     /* the shell's own; a PATH of its own (G5's programs start with none):
-     * OpenTOS's, OpenCon's folder in it (OpenTOS's C:\DOS and C:\G1) */
-    setenv("PATH", "/System/GEM/libexec:/System/GEM/bin", 1);  /* Gem-X: NetCon in /System/GEM/bin */
+     * the bare-metal edition's, OpenCon's folder in it (its C:\DOS and C:\G1) */
+    setenv("PATH", "/System/GEM/libexec:/System/GEM/bin", 1);  /* GemX: EmuCon in /System/GEM/bin */
     char cmd[128] = "", tail[128] = "";
     shel_read(cmd, tail);
     printf("G5G = shel_read: \"%s\", tail %d\n", cmd, tail[0]);
@@ -169,11 +169,11 @@ int main(void)
     short ge = shel_get(back, 300), size = shel_get(back + 0, -1);
     check(pu == 1 && ge == 1 && !memcmp(buf, back, 300) && size >= 300,
           "shel_put, shel_get: the shell's buffer, 300 bytes back; its size asked");
-    /* OpenTOS: on PATH, the console in C:\BIN (OpenTOS's G1's FUNCS.PRG) */
-    char f1[128] = "menus", f2[128] = "netcon", f3[128] = "nosuch";
+    /* on PATH (the bare-metal edition), the console in C:\BIN (its G1's FUNCS.PRG) */
+    char f1[128] = "menus", f2[128] = "emucon", f3[128] = "nosuch";
     short fa = shel_find(f1), fb2 = shel_find(f2), fc = shel_find(f3);
     printf("G5G = shel_find: %d \"%s\", %d \"%s\", %d\n", fa, f1, fb2, f2, fc);
-    check(fa == 1 && !strcmp(f1, G5DIR "/menus") && fb2 == 1 && !strcmp(f2, "/System/GEM/bin/netcon") && fc == 0,
+    check(fa == 1 && !strcmp(f1, G5DIR "/menus") && fb2 == 1 && !strcmp(f2, "/System/GEM/bin/emucon") && fc == 0,
           "shel_find: in the program's folder, on PATH, and none");
     char *v1 = NULL, *v2 = (char *)1;
     shel_envrn(&v1, "PATH=");

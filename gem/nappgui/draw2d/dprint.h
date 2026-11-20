@@ -1,10 +1,10 @@
 /*
- * NAppGUI on OpenTOS: printing (design.md D117).
- * OpenTOS's own, MIT (as NAppGUI's).
+ * NAppGUI on GEM: printing (design.md D117).
+ * The bare-metal edition's own, MIT (as NAppGUI's).
  *
  * File: dprint.h
  *
- * NAppGUI has no printing of its own; on OpenTOS a program prints its pages
+ * NAppGUI has no printing of its own; on GEM a program prints its pages
  * with draw2d, as it draws a view:
  *
  *     DPrint *print = dprint_begin("Report.txt");   MagiC's print dialog; NULL: cancelled
@@ -21,7 +21,7 @@
  * A page's units are points (72 an inch), (0, 0) its top left corner; the
  * printer, the paper, its orientation, colour and resolution are what the
  * dialog chose (VDI.SLB's printer workstation draws the page with cairo).
- * The source stays portable behind #if defined(__OPENTOS__).
+ * The source stays portable behind #if defined(__GEMX__).
  */
 
 #include "draw2d.hxx"

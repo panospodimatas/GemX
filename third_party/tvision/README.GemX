@@ -1,29 +1,29 @@
-Turbo Vision on Gem-X
+Turbo Vision on GemX
 =====================
 
 Turbo Vision is magiblot's port of Borland's text-mode application framework (https://github.com/magiblot/tvision,
-MIT: COPYRIGHT). On Gem-X it is libtvision.so.0, for programs in a terminal: the Console window
+MIT: COPYRIGHT). On GemX it is libtvision.so.0, for programs in a terminal: the Console window
 (gem/console/console.c, TERM=xterm) or an SSH session. Programs use <tvision/tv.h> and link with -ltvision. The
 SDK has the headers in /System/include/tvision. It is built by tools/tvision.py and tested by tests/qemu/tvision0.py.
 
 Where it comes from
 -------------------
 
-This is OpenTOS's tvision/ (2026-10-31, OpenTOS commit a99bdc5), as OpenTOS vendored it:
+This is the bare-metal edition's tvision/ (2026-10-31, its commit a99bdc5), as that edition vendored it:
 
-- Upstream: master b5fc1e50dcc2da062d72f43eb3662894d25aaf30. OpenTOS downloaded the archive on 2026-10-18,
+- Upstream: master b5fc1e50dcc2da062d72f43eb3662894d25aaf30. The bare-metal edition downloaded the archive on 2026-10-18,
   SHA-256 13f46ebd7c0ba7e23784c32d0332cb0cdf28ffcd030a5394ecc74f4a5cf6111d.
 - Kept from upstream: COPYRIGHT, README.md, hello.cpp, include/, source/, and from examples/ tvdemo (with its
   help file demohelp.h32) and tvedit. Their Borland .ide files are left out.
-- OpenTOS's own patches are guarded by __OPENTOS__, so they don't apply on Gem-X. They cover newlib's strupr
-  and itoa, no sigaction, DOS drives in getcurdir, and poll() for the event waiter. OpenTOS's platform layer,
-  opentos/, is not here: it is GEMDOS's.
+- The bare-metal edition's own patches (newlib's strupr and itoa, no sigaction, DOS drives in getcurdir,
+  poll() for the event waiter) are taken out: they never applied here. Its platform layer (a folder of
+  its own) is not here either: it is GEMDOS's.
 
-What Gem-X adds
+What GemX adds
 ---------------
 
-gemx/gemx.cpp (GPL-2.0-or-later) is Gem-X's platform layer, OpenTOS's on Linux's calls. Upstream's Unix layer is
-ncurses', and ncurses needs a terminfo database, which Gem-X doesn't have (tools/pkg.py: tic is a build on the
+gemx/gemx.cpp (GPL-2.0-or-later) is GemX's platform layer, the bare-metal edition's on Linux's calls. Upstream's Unix layer is
+ncurses', and ncurses needs a terminfo database, which GemX doesn't have (tools/pkg.py: tic is a build on the
 host). gemx.cpp works like this:
 
 - **The terminal:** raw (termios) while a program runs, and given back at its end. xterm's other screen (1049)

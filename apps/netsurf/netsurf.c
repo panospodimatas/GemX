@@ -4,21 +4,21 @@
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
  *
- * OpenTOS's (apps/netsurf), Gem-X's NetSurf since 2026-11-17: /Applications/NetSurf.gbx/NetSurf.prg over
+ * The bare-metal edition's (apps/netsurf), GemX's NetSurf since 2026-11-17: /Applications/NetSurf.gbx/NetSurf.prg over
  * NAppGUI on the AES, its engine libnsembed.so.0 (recipes/netsurf/embed), in place of NetSurf's GTK 3 front
  * end.  Its first page may be a path from the root ("/home/name/page.html"), as its file selector's choice.
  *
  * The window: a row of buttons (back, forward, reload, stop, home) and
  * the address field, the page (a NAppGUI view NETSURF.SLB draws in
  * with cairo, nsembed.h) and the status line.  Its menus: NetSurf
- * (the program's name first, as every OpenTOS program's), Navigate.
+ * (the program's name first, as every GemX program's), Navigate.
  * The engine's timers and fetches run in the program's update, every
  * 20 ms (osmain_sync).  The page it opens first is its argument -- an
  * address or a GEMDOS name -- else about:welcome.  With NAPPGUI_TRACE
  * in the environment it says on its standard output what it showed
  * ("NETSURF: shown <address> \"<title>\""), for a gate (tests/qemu/ns64.py).
  * Its own words -- the menus', the buttons' -- are NAppGUI's resources
- * (res/res_netsurf: English, the default; Gem-X's other languages po/LL.po),
+ * (res/res_netsurf: English, the default; GemX's other languages po/LL.po),
  * in the person's language, chosen again at once (AP_LANG).
  */
 
@@ -421,7 +421,7 @@ static App *i_create(void)
     int e;
 
     gui_respack(res_netsurf_respack);
-    gui_language("");                   /* the person's (OpenTOS's osapp) */
+    gui_language("");                   /* the person's (the bare-metal edition's osapp) */
     i_APP = app;
     app->shown[0] = app->shown[1] = app->shown[2] = -1;
     app->trace = getenv("NAPPGUI_TRACE") != NULL;

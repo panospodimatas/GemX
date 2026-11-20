@@ -5,14 +5,14 @@
  * option any later version.  See doc/license.txt for details.
  *
  * For the hosts that are NAppGUI's views -- NETSURF.PRG and NAppGUI's
- * web view (osgui/opentos/osweb.c): a key (EvKey's key, modifiers and,
- * OpenTOS's, ch) as nsembed_key()'s number, and a mouse's button and
+ * web view (osgui/gemx/osweb.c): a key (EvKey's key, modifiers and,
+ * the bare-metal edition's, ch) as nsembed_key()'s number, and a mouse's button and
  * modifiers as nsembed_mouse()'s.  Header only: the library itself
  * knows nothing of NAppGUI.
  */
 
-#ifndef OPENTOS_NSEMBED_NAP_H
-#define OPENTOS_NSEMBED_NAP_H
+#ifndef GEMX_NSEMBED_NAP_H
+#define GEMX_NSEMBED_NAP_H
 
 #include "nsembed.h"
 

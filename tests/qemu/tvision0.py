@@ -1,5 +1,5 @@
 # tvision0.py - gate tvision0: Turbo Vision (magiblot's tvision, tools/tvision.py) in the Console window
-# (OpenTOS's tvision64 gate on Gem-X)
+# (the bare-metal edition's tvision64 gate on GemX)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -9,7 +9,7 @@
 # over SSH, under GEM.PRG /X, Console.prg /T (/Applications/Console.gbx) runs Turbo Vision's programs on its
 # pseudo-terminal (TERM=xterm; the Console says each row it draws, "CONSOLE: row N: ..."):
 #   - libtvision.so.0, tvdemo, tvedit, tvhello and tvdemo's help file installed;
-#   - tvdemo: its menu bar and its status line drawn (ANSI, Gem-X's platform layer); Alt+F (ESC f, the
+#   - tvdemo: its menu bar and its status line drawn (ANSI, GemX's platform layer); Alt+F (ESC f, the
 #     xterm's Meta) opens its File menu; a click on its Windows title (the xterm's SGR mouse report)
 #     opens that menu; F1 shows its help (/System/share/tvision/demohelp.h32); Alt+X ends it and the Console
 #     with it;
@@ -87,7 +87,7 @@ def main(argv):
             time.sleep(0.12)
 
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
         r, out = base0.ssh('ls /System/lib/libtvision.so.0 /System/bin/tvdemo /System/bin/tvedit /System/bin/tvhello '
@@ -156,13 +156,13 @@ def main(argv):
         text = wait_for(log, r'^CONSOLE: row \d+: .*tv\.txt')
         check('tvedit: its editor window for /tmp/tv.txt', re.search(r'tv\.txt', text), text[-500:])
         time.sleep(2)
-        type_text('Gem-X tvision')
+        type_text('GemX tvision')
         time.sleep(1)
         shot('tvedit')
         m.keys('f2')
         time.sleep(2)
         r, saved = base0.ssh('cat /tmp/tv.txt', timeout=30)
-        check('F2: the words typed saved (%r)' % saved[:40], 'Gem-X tvision' in saved, saved[-200:])
+        check('F2: the words typed saved (%r)' % saved[:40], 'GemX tvision' in saved, saved[-200:])
         m.keys('alt', 'x')
         text = wait_for(log, r'^GEM: ended', 30)
         check('Alt+X: tvedit ended', re.search(r'^GEM: ended', text, re.M), text[-300:])

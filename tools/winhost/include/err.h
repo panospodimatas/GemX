@@ -1,4 +1,4 @@
-/* err.h - BSD err/warn for host programs on Windows (Gem-X); in winhost.c */
+/* err.h - BSD err/warn for host programs on Windows (GemX); in winhost.c */
 #ifndef GEMX_ERR_H
 #define GEMX_ERR_H
 

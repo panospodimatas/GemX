@@ -1,4 +1,4 @@
-/* OpenTOS -- G5e's test: windows and the screen manager (WINDOWS.PRG).
+/* GemX -- G5e's test: windows and the screen manager (WINDOWS.PRG).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Linked with -laes -lvdi; GEM.PRG starts it and WINB.PRG (GEMVDI /X
@@ -14,7 +14,7 @@
  * a window above; wind_update's lock between two programs; wind_new.
  * Each check prints "G5E ok: ..." or "G5E FAIL: ...".
  */
-#include "g5screen.h"     /* OpenTOS: the screen, sleeping */
+#include "g5screen.h"     /* the screen, sleeping */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -131,7 +131,7 @@ int main(void)
     v_opnvwk(in, &h, out);
     ws = h;
     sw = out[0] + 1, sh = out[1] + 1;
-    g5_map(&fb, &pitch);         /* OpenTOS: Vsetscreen's, DISPLAY$'s on OpenTOS */
+    g5_map(&fb, &pitch);         /* Vsetscreen's, DISPLAY$'s on the bare-metal edition */
     printf("G5E = the screen: pitch %u, %u bits; the VDI's %dx%d\n", pitch, g5_bits, sw, sh);
     for (int k = 0; k < 50 && (winb = appl_find("WINB")) < 0; k++)
         evnt_timer(100);

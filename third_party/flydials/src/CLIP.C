@@ -49,7 +49,7 @@ dirpresent (const char *dirname)
 static long
 get_boot_device (void)
 {
-	long bootdev = 2;	/* OpenTOS: C: */
+	long bootdev = 2;	/* GemX: C: */
 	
 	return 	bootdev & 0xff;
 }

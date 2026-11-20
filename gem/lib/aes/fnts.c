@@ -1,4 +1,4 @@
-/* OpenTOS -- AES.SLB's font selector: MagiC's fnts_* (G5g3, design.md D50).
+/* GemX -- AES.SLB's font selector: MagiC's fnts_* (G5g3, design.md D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * A window dialog (wdlg.c) of the program's VDI workstation's fonts: their

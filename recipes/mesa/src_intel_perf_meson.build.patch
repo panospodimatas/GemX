@@ -1,4 +1,4 @@
-GemBSD (N12): Intel's OA metrics need Linux's sysfs, so none work on NetBSD; Haswell's table
+NetBSD edition (N12): Intel's OA metrics need Linux's sysfs, so none work on NetBSD; Haswell's table
 alone is built (the whole set's generated source is 33 MB).
 
 --- a/src/intel/perf/meson.build
@@ -8,7 +8,7 @@ alone is built (the whole set's generated source is 33 MB).
    'ptl',
  ]
 +
-+# GemBSD: OA metrics need Linux's sysfs (intel_perf.c's get_sysfs_dev_dir), so none are used on NetBSD;
++# NetBSD edition: OA metrics need Linux's sysfs (intel_perf.c's get_sysfs_dev_dir), so none are used on NetBSD;
 +# Haswell's table alone is built (the smallest; intel_perf.c refers to no other there) -- the whole set's
 +# source is 33 MB
 +if host_machine.system() == 'netbsd'

@@ -1,4 +1,4 @@
-/* OpenTOS -- G5g2's test: MagiC's window dialogs and list boxes (WDLG.PRG).
+/* GemX -- G5g2's test: MagiC's window dialogs and list boxes (WDLG.PRG).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Linked with -laes -lvdi; GEM.PRG starts it (GEMVDI /X WDLG.PRG).  A
@@ -10,7 +10,7 @@
  * said the last was taken, AESTRACE), OK.  Each check prints "G5W ok:
  * ..." or "G5W FAIL: ...".
  */
-#include "g5screen.h"     /* OpenTOS: the screen, sleeping */
+#include "g5screen.h"     /* the screen, sleeping */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -137,7 +137,7 @@ int main(void)
     short wc, hc, wb, hb, vh = graf_handle(&wc, &hc, &wb, &hb);
     short in[11] = { 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 2 }, out[57], h = vh;
     v_opnvwk(in, &h, out);
-    g5_map(&fb, &pitch);         /* OpenTOS: Vsetscreen's, DISPLAY$'s on OpenTOS */
+    g5_map(&fb, &pitch);         /* Vsetscreen's, DISPLAY$'s on the bare-metal edition */
 
     for (int k = 19; k >= 0; k--) {
         LBOX_ITEM *i = calloc(1, sizeof(*i));

@@ -1,4 +1,4 @@
-/* GemBSD -- libaes: the messages that carry pointers, made good in every
+/* GemX -- libaes: the messages that carry pointers, made good in every
  * program (N6e, plan D17).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -25,7 +25,7 @@
  * Echoes -- BUBBLEGEM_ACK, OLGA_NOTIFIED give the sender its pointer
  * back, to free -- are made good on the way in: the copy's address
  * becomes the sender's own pointer again.  The copies are a ring, the
- * oldest reused first; the block is the program's, given back 30 seconds after its end (Gem-X:
+ * oldest reused first; the block is the program's, given back 30 seconds after its end (GemX:
  * ot_global_linger), so that a sender that ends right after appl_write -- a launcher's VA_START --
  * leaves its message's data for the receiver.
  * OLGA's embedding messages (an OLGAObjectInfo with pointers in it) are
@@ -36,7 +36,7 @@
 #include <unistd.h>
 #include <sys/mman.h>
 #include <osbind.h>
-#include <opentos.h>
+#include <gemxsys.h>
 #include "aes_int.h"
 
 #define GLOBAL_LO   0x70000000UL

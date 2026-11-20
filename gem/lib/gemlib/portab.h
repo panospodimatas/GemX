@@ -1,5 +1,5 @@
 /*
- * portab.h - the Atari and PC GEM portable types: OpenTOS's (C9b6c)
+ * portab.h - the Atari and PC GEM portable types: GemX's (C9b6c)
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.

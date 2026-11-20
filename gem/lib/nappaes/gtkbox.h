@@ -1,4 +1,4 @@
-/* OpenTOS -- the "gtk+" box style (theme metric box-style = 1): raised and
+/* GemX -- the "gtk+" box style (theme metric box-style = 1): raised and
  * sunken boxes with cut corners, a lit gradient on top and a shaded one
  * below, and a frame in the face colour darkened by half.
  * SPDX-License-Identifier: LGPL-2.0-only WITH FLTK-exception

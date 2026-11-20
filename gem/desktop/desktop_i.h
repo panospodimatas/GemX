@@ -1,4 +1,4 @@
-/* OpenTOS -- the Desktop's own declarations, shared by its files (gem/desktop/desk*.c)
+/* GemX -- the Desktop's own declarations, shared by its files (gem/desktop/desk*.c)
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * desktop.c: the start, the menu bar, the messages, the small things;
@@ -28,7 +28,7 @@
 #include <aes.h>
 #include <vdi.h>
 #include <libintl.h>
-#include <opentos.h>
+#include <gemxsys.h>
 #include "gemsys.h"
 #include "deskshm.h"
 #include <sound.h>
@@ -37,7 +37,7 @@
 #include "appinfo.h"
 #include "icons.h"
 #include "appinst/appinst.h"
-#include "print/print.h"        /* GemBSD (N9d): the printers, the queue */
+#include "print/print.h"        /* N9d: the printers, the queue */
 #include <fcntl.h>
 
 #define _(s)            gettext(s)          /* its words in the person's language (G7b, D75) */
@@ -101,9 +101,9 @@ enum { SORT_NAME, SORT_TYPE, SORT_SIZE, SORT_DATE };
 
 /* C9b5d: the Desktop's preferences (Options > Set preferences, Settings' Desktop page) and View's No sort and Size
  * to fit, kept as the Desktop keeps them: the #E line (desk/deskapp.c's INF_E*) of ~/.config/gemx/DESKTOP.INF -- an
- * ST's name for it, TOS 1's (TOS 2-4 read it too), as the user asked; OpenTOS's own is DESKTOP.INF */
-#define DESK_INF     pref_path("DESKTOP.INF")    /* GemBSD: ~/.config/gemx/DESKTOP.INF */
-#define DESK_SPOOL   PRINT_QUEUE                 /* GemBSD: the print jobs, /var/spool/gem (N9d) */
+ * ST's name for it, TOS 1's (TOS 2-4 read it too), as the user asked; the bare-metal edition's own is DESKTOP.INF */
+#define DESK_INF     pref_path("DESKTOP.INF")    /* ~/.config/gemx/DESKTOP.INF */
+#define DESK_SPOOL   PRINT_QUEUE                 /* the print jobs, /var/spool/gem (N9d) */
 struct desk_prefs {
     int confcpy, confdel, confovwr;         /* ask before copying, deleting, replacing */
     int nosort, fit;                        /* View's No sort and Size to fit */
@@ -169,9 +169,9 @@ enum { PUT_AS_DRIVES, PUT_COPY, PUT_MOVE };
  * GEM's Settings: a window (the AES's window dialog), the categories in a list at its left -- Network,
  * Screen, Sound, Appearance, Locale, Keyboard, Printers -- the chosen one's options at its right, as Xfce's
  * settings show theirs; a choice takes effect at once.  Locale: the language (LANG, for the programs
- * started after), the region's formats (C9b5c: the date's and time's OpenTOS's _IDT, the numbers' and
+ * started after), the region's formats (C9b5c: the date's and time's the bare-metal edition's _IDT, the numbers' and
  * money's the locale's) and the ST programs' character set (ATARICP); Keyboard: the person's layouts,
- * the one chosen in force at once (C9b5c: OpenTOS's _AKP, Ssystem S_SETCOOKIE), and a field to try it.
+ * the one chosen in force at once (C9b5c: the bare-metal edition's _AKP, Ssystem S_SETCOOKIE), and a field to try it.
  * Each kept in ~/.config/gemx/LANG.INF: the Desktop puts its layout and formats in force at its start, and
  * the boot takes LANG from it (bios/rpi64_ui.c).  The others wait for their parts of the system. */
 
@@ -303,7 +303,7 @@ void fw_scroll (struct fwin *w, int rows);
 int trash_items (void);
 void bare (char *out, size_t n, const char *path);
 
-/* GemBSD (N6f): the volumes the desktop shows, in place of the drives (deskvol.c) */
+/* N6f: the volumes the desktop shows, in place of the drives (deskvol.c) */
 struct volume { char path[PBUF]; char label[64]; short icon, kind; };
 int volumes (struct volume *v, int max);
 int volume_of (const char *path, struct volume *out);

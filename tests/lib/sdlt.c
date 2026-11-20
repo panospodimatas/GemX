@@ -1,4 +1,4 @@
-/* sdlt.c - SDL3 on Gem-X (X4): the lib0 gate's checks of SDL3 before it has a screen of its own
+/* sdlt.c - SDL3 on GemX (X4): the lib0 gate's checks of SDL3 before it has a screen of its own
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -43,7 +43,7 @@ int main(void)
 	check(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_EVENTS), "SDL_Init: video, audio, events");
 	check(SDL_GetCurrentVideoDriver() && !strcmp(SDL_GetCurrentVideoDriver(), "offscreen"), "video driver: offscreen");
 
-	SDL_Window *w = SDL_CreateWindow("Gem-X", 64, 32, 0);
+	SDL_Window *w = SDL_CreateWindow("GemX", 64, 32, 0);
 	SDL_Surface *s = w ? SDL_GetWindowSurface(w) : NULL;
 	check(w && s, "a window and its surface");
 	if (s) {

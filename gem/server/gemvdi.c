@@ -1,5 +1,5 @@
-/* GemBSD -- GEMVDI.PRG: the VDI's shared state while GEM runs (N6e;
- * OpenTOS's G4f, design.md D41).
+/* GemX -- GEMVDI.PRG: the VDI's shared state while GEM runs (N6e;
+ * the bare-metal edition's G4f, design.md D41).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * GEMVDI [/A:file] [/M:WxH] [/S:name,WxH] [GEM.PRG's arguments]
@@ -13,7 +13,7 @@
  *     pixels of XRGB, a row after a row: a remote desktop's (N9).
  *     /M: the screen's size where ASSIGN.SYS names none.
  *
- * GemBSD: the display's size is GEM.PRG's (N6b); ASSIGN.SYS's MODE (or
+ * NetBSD edition: the display's size is GEM.PRG's (N6b); ASSIGN.SYS's MODE (or
  * /M) is the size of a screen shown nowhere (GEM_MODE).  Without GEMVDI
  * the VDI has the same table built in (vdi.c), so GEM.PRG runs without it.
  *
@@ -97,7 +97,7 @@ static int unload(void)
     return 1;
 }
 
-#define ASSIGN_SYS  "/System/GEM/share/vdi/ASSIGN.SYS"   /* GemBSD (N6e) */
+#define ASSIGN_SYS  "/System/GEM/share/vdi/ASSIGN.SYS"   /* NetBSD edition (N6e) */
 #define GEM_PRG     "/System/GEM/libexec/GEM.PRG"
 
 int main(int argc, char **argv)
@@ -161,7 +161,7 @@ int main(int argc, char **argv)
         st->width = w;
         st->height = h;
     }
-    /* GemBSD: the screen is the display's size (GEM.PRG's); a MODE is a screen shown nowhere's,
+    /* NetBSD edition: the screen is the display's size (GEM.PRG's); a MODE is a screen shown nowhere's,
      * GEM_MODE's */
     if (st->width && st->height && !getenv("GEM_MODE")) {
         char m[32];

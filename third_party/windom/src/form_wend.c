@@ -41,7 +41,7 @@
 void mt_FormWindEnd( APPvar *app) {
 	WINDOW *win = app->wglb.appfront;
 
-#ifdef __OPENTOS__
+#ifdef __GEMX__
 	{
 		short buff[8] = { WM_DESTROY, 0, 0, 0, 0, 0, 0, 0 };
 		buff[1] = mt_AppId(app), buff[3] = win->handle;

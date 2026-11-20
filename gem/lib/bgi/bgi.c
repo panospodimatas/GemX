@@ -1,5 +1,5 @@
-/* OpenTOS -- BGI.SLB: Turbo C's Borland Graphics Interface over GEM
- * (C9b6e; OpenTOS's lib/bgi/bgi.c, its D30 and G10, without its DOS).
+/* GemX -- BGI.SLB: Turbo C's Borland Graphics Interface over GEM
+ * (C9b6e; the bare-metal edition's BGI, its D30 and G10, without its DOS).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * The picture is the library's: a pixel a byte, the colour's index (0-15,
@@ -44,7 +44,7 @@
 #undef LMAGENTA
 #include "graphics.h"
 
-#ifdef __GEMX__                                     /* Gem-X: the system's fonts, /System/Fonts (D26) */
+#ifdef __GEMX__                                     /* GemX: the system's fonts, /System/Fonts (D26) */
 #define FONT_MONO   "/System/Fonts/UNIFONT.OTF"
 #define FONT_SANS   "/System/Fonts/NOTOSANS.TTF"
 #else
@@ -52,7 +52,7 @@
 #define FONT_SANS   "C:\\SYSTEM\\FONTS\\NOTOSANS.TTF"
 #endif
 
-/* <conio.h>'s hooks (libopentos's conio.c, C9b6e): keys from the window */
+/* <conio.h>'s hooks (libgemx's conio.c, C9b6e): keys from the window */
 #include <conio.h>
 
 static struct {
@@ -75,7 +75,7 @@ static struct {
     int xasp, yasp;
     int dirty_y0, dirty_y1;                 /* rows changed since shown; y0 > y1 none */
     uint64_t last_show;
-    unsigned since;                         /* changes since the clock was last looked at (OpenTOS, C9b6e) */
+    unsigned since;                         /* changes since the clock was last looked at (C9b6e) */
     /* GEM */
     short ap, vh, win;
     GRECT work;
@@ -233,7 +233,7 @@ static void dirty(int y0, int y1)
         G.dirty_y0 = y0 < 0 ? 0 : y0;
     if (y1 > G.dirty_y1)
         G.dirty_y1 = y1 >= G.h ? G.h - 1 : y1;
-    /* OpenTOS (C9b6e): the clock looked at once in 512 changes, not at each pixel -- a system call under QEMU
+    /* C9b6e: the clock looked at once in 512 changes, not at each pixel -- a system call under QEMU
      * took a circle seconds; the picture is still shown whenever the program waits (getch, kbhit, delay) */
     if (++G.since < 512)
         return;

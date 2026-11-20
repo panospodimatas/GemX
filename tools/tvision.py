@@ -1,17 +1,17 @@
-# tvision.py - Turbo Vision for Gem-X: magiblot's tvision (MIT) in a terminal -- the Console window, an SSH session
+# tvision.py - Turbo Vision for GemX: magiblot's tvision (MIT) in a terminal -- the Console window, an SSH session
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tools\tvision.py [lib|demos|all]
 #
-# Turbo Vision as OpenTOS has it (its tvision/, D137; third_party/tvision, README.GemX), on Gem-X's terminals:
+# Turbo Vision as the bare-metal edition has it (its tvision/, D137; third_party/tvision, README.GemX), on GemX's terminals:
 #   - libtvision.so.0: upstream's source/tvision and the platform files that need no terminal library, with
-#     Gem-X's platform layer (third_party/tvision/gemx/gemx.cpp: the screen ANSI, the keys and the mouse an
-#     xterm's, the terminal raw by termios) where upstream's is ncurses' -- Gem-X has no terminfo database; its
+#     GemX's platform layer (third_party/tvision/gemx/gemx.cpp: the screen ANSI, the keys and the mouse an
+#     xterm's, the terminal raw by termios) where upstream's is ncurses' -- GemX has no terminfo database; its
 #     headers in include/tvision (<tvision/tv.h>, the SDK's: /System/include/tvision), -ltvision;
 #   - tvdemo, tvedit and tvhello (upstream's examples and hello.cpp) for /System/bin, tvdemo's help file for
 #     /System/share/tvision.
-# Clang and libc++, as every C++ program of Gem-X's.  Everything goes to out\gemx\tvision: lib, include, bin,
+# Clang and libc++, as every C++ program of GemX's.  Everything goes to out\gemx\tvision: lib, include, bin,
 # share.
 import os, shutil, sys
 
@@ -23,7 +23,7 @@ import gemx, nappgui  # noqa: E402
 TV = os.path.join(REPO, 'third_party', 'tvision')
 OUT = os.path.join(gemx.OUT, 'tvision')
 OBJ = os.path.join(gemx.OBJ, 'tvision')
-# upstream's platform files that need no terminal library (OpenTOS's list), and its POSIX signal handler
+# upstream's platform files that need no terminal library (the bare-metal edition's list), and its POSIX signal handler
 PLATFORM = ('ansiwrit', 'base64', 'codepage', 'colors', 'dir', 'dispbuff', 'events', 'far2l', 'findfrst',
             'hardware', 'mutex', 'platfchr', 'sighandl', 'strings', 'termio', 'ttext', 'utf8', 'win32con',
             'winwidth')

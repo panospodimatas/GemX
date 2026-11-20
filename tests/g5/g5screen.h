@@ -1,9 +1,9 @@
 /* g5screen.h - the G5 tests' screen: GEM's, read back pixel by pixel
- * (GemBSD N6d; OpenTOS's tests/g5/g5screen.h)
+ * (the NetBSD edition's N6d; the bare-metal edition's tests/g5/g5screen.h)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * OpenTOS's tests read DISPLAY$ through Vsetscreen; on GemBSD the screen
+ * The bare-metal edition's tests read DISPLAY$ through Vsetscreen; here the screen
  * is GEM.PRG's memfd, which libvdi maps in every program under it
  * (gemsys_screen): the same pixels the display shows, XRGB8888.
  */

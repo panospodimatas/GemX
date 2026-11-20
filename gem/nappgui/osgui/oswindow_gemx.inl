@@ -1,13 +1,13 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13): windows, as the controls and the loop
+ * NAppGUI's osgui on GEM (G13): windows, as the controls and the loop
  * see them.
- * OpenTOS port, MIT (as NAppGUI's).
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
- * File: oswindow_opentos.inl
+ * File: oswindow_gemx.inl
  *
  */
 
-#include "osgui_opentos.ixx"
+#include "osgui_gemx.ixx"
 
 __EXTERN_C
 
@@ -22,7 +22,7 @@ bool_t _oswindow_is_open(const OSWindow *window);
 /* the part of the work area in rect drawn again, every visible rectangle */
 void _oswindow_redraw_rect(OSWindow *window, const GRECT *rect);
 
-/* OpenTOS: every open window drawn again, whole (the language chosen again:
+/* Bare-metal edition: every open window drawn again, whole (the language chosen again:
  * the views' own words too) */
 void _oswindow_redraw_all(void);
 

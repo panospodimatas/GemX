@@ -1,8 +1,8 @@
-/* gdkkeys-gemx.c -- GemBSD's keys: the AES's key codes as GDK's keyvals,
+/* gdkkeys-gemx.c -- GemX's keys: the AES's key codes as GDK's keyvals,
  * and the GdkKeymap that goes with them.
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * GemBSD (N7d).  The AES gives a key as its ST scan code (high byte) and
+ * From the NetBSD edition (N7d).  The AES gives a key as its ST scan code (high byte) and
  * its character (low byte) in the keyboard layout's Atari character set,
  * and (N7j) the character as Unicode beside it, which is what GDK takes:
  * a byte past 0x7F is that set's (ATARICP's: ST, KM, L2, RU, GR or TR,
@@ -65,7 +65,7 @@ static const struct { guchar scan; guint keyval; } named[] = {
   { 0x72, GDK_KEY_KP_Enter }, { 0x53, GDK_KEY_Delete }, { 0x52, GDK_KEY_Insert }, { 0x47, GDK_KEY_Home },
   { 0x4F, GDK_KEY_End }, { 0x49, GDK_KEY_Page_Up }, { 0x51, GDK_KEY_Page_Down }, { 0x48, GDK_KEY_Up },
   { 0x50, GDK_KEY_Down }, { 0x4B, GDK_KEY_Left }, { 0x4D, GDK_KEY_Right }, { 0x62, GDK_KEY_Help },
-  /* GEM's Undo (0x61) is the PC's End key, as OpenTOS maps it: End for GTK */
+  /* GEM's Undo (0x61) is the PC's End key, as the bare-metal edition maps it: End for GTK */
   { 0x61, GDK_KEY_End }, { 0x3B, GDK_KEY_F1 }, { 0x3C, GDK_KEY_F2 }, { 0x3D, GDK_KEY_F3 },
   { 0x3E, GDK_KEY_F4 }, { 0x3F, GDK_KEY_F5 }, { 0x40, GDK_KEY_F6 }, { 0x41, GDK_KEY_F7 },
   { 0x42, GDK_KEY_F8 }, { 0x43, GDK_KEY_F9 }, { 0x44, GDK_KEY_F10 },

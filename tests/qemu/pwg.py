@@ -1,4 +1,4 @@
-"""OpenTOS (from OpenTOS's tests/prt/pwg.py, C9f3) -- PWG raster read on the host: the print gates' pages (design.md D117).
+"""GemX (from the bare-metal edition's tests/prt/pwg.py, C9f3) -- PWG raster read on the host: the print gates' pages (design.md D117).
 SPDX-License-Identifier: GPL-2.0-or-later
 
     py tests\\prt\\pwg.py FILE.PWG [OUT-PREFIX]     each page as OUT-PREFIX-n.png

@@ -1,4 +1,4 @@
-# web1.py - gate web1 (X10e): NetsurfWPE, NetSurf beside it, and the web browser chosen for links (D20; GemBSD's N12b3)
+# web1.py - gate web1 (X10e): NetsurfWPE, NetSurf beside it, and the web browser chosen for links (D20; the NetBSD edition's N12b3)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -10,7 +10,7 @@
 #     the page loaded, its title as its JavaScript set it (fib(20), Greek upper case), the page drawn in
 #     NetSurf's window (its green link block on the screen);
 #   - the link clicked: the second page loaded (the window's input reaching WebKit);
-#   - NetSurf (/Applications/NetSurf.gbx: OpenTOS's browser over NAppGUI on the AES, NetSurf's own engine,
+#   - NetSurf (/Applications/NetSurf.gbx: the bare-metal edition's browser over NAppGUI on the AES, NetSurf's own engine,
 #     since 2026-11-17) started beside it: its page shown, both browsers on the screen;
 #   - a GTK program's link (tests/gtk/openlink: GIO's default for http) opened in the browser the Desktop's
 #     Settings chose (~/.config/gemx/WEB.INF): NetSurf, then NetsurfWPE (gemx-web.desktop, openurl);
@@ -92,7 +92,7 @@ def main(argv):
                   "done" % pattern, timeout=30)
 
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         base0.ssh('mkdir -p %s' % WEB, timeout=30)
         ok = all(gem0a.put(os.path.join(REPO, 'tests', 'web', f), 'web/' + f) for f in ('nswpe.html', 'page2.html',
                                                                                          'page.html'))

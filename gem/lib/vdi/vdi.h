@@ -1,4 +1,4 @@
-/* OpenTOS -- the VDI's bindings (G4, design.md D23, D41, D49).
+/* GemX -- the VDI's bindings (G4, design.md D23, D41, D49).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * GEM's names, numbers and argument orders, gemlib's bindings: each fills
@@ -102,7 +102,7 @@ short vst_load_fonts(short handle, short reserved);
 void vst_unload_fonts(short handle, short reserved);
 short vqt_name(short handle, short element, char *name);
 short vqt_xname(short handle, short element, char *family, char *style, short *weight, short *width,
-                short *italic, short *mono);                /* OpenTOS's: a font's family and style (D99) */
+                short *italic, short *mono);                /* GemX's: a font's family and style (D99) */
 void vqt_fontinfo(short handle, short *minade, short *maxade, short *distances, short *maxwidth,
                   short *effects);
 
@@ -181,11 +181,11 @@ void vm_pagesize(short handle, short pgwidth, short pgheight);
 void vm_coords(short handle, short llx, short lly, short urx, short ury);
 void vm_filename(short handle, const char *filename);
 
-/* GemBSD (N6c): GEM.PRG gives its screen's VDI the mouse it reads (wsmouse): a move by dx, dy, the
+/* GemX (N6c): GEM.PRG gives its screen's VDI the mouse it reads (wsmouse): a move by dx, dy, the
  * buttons' state (bit 0 left, bit 1 right) */
 void vdi_mouse_moved(int dx, int dy);
 void vdi_mouse_buttons(int b);
-/* GemBSD (N9e): a VNC viewer's pointer, through GEM.PRG -- where it is, its buttons (bit 0 left, 1 right) */
+/* GemX (N9e): a VNC viewer's pointer, through GEM.PRG -- where it is, its buttons (bit 0 left, 1 right) */
 void vdi_mouse_remote(int x, int y, int b);
 
 /* ---- printing (D117) -------------------------------------------------------------
@@ -214,7 +214,7 @@ typedef struct _prn_settings {
     } mac_settings;
 } PRN_SETTINGS;
 #define PRN_SETTINGS_MAGIC  0x70736574L                 /* 'pset' */
-#define prn_sides           reserved3                   /* OpenTOS's: 0 one-sided, 1 long edge, 2 short edge */
+#define prn_sides           reserved3                   /* GemX's: 0 one-sided, 1 long edge, 2 short edge */
 
 typedef struct _prn_tray {
     struct _prn_tray *next;
@@ -283,7 +283,7 @@ short v_write_default_settings(short handle, PRN_SETTINGS *settings);
 void v_form_adv(short handle);                          /* the page ends: the next */
 void v_clear_disp_list(short handle);                   /* the page's drawing forgotten */
 
-/* OpenTOS's: the page's cairo context (cairo_t *) and the workstation's
+/* GemX's: the page's cairo context (cairo_t *) and the workstation's
  * resolution, for a toolkit drawing a page with cairo itself (NAppGUI's
  * print) -- NULL: not a printer's */
 void *v_page_cairo(short handle, short *dpi);
@@ -303,7 +303,7 @@ typedef struct {
 #define VDI_PRINTERS    9           /* devices 22-30 */
 short vq_printers(VDI_PRINTER *list, short max, short *deflt);      /* how many; deflt the default's index */
 short vs_printers(const VDI_PRINTER *list, short n, short deflt);  /* written: 1, or 0 */
-/* GemBSD (N11c): what vs_printers writes, as text, for the admin helper where the file is root's: its length, -1 */
+/* GemX (N11c): what vs_printers writes, as text, for the admin helper where the file is root's: its length, -1 */
 long vs_printers_text(const VDI_PRINTER *list, short n, short deflt, char *buf, long size);
 
 /* MagiC's/NVDI's constants */
@@ -324,7 +324,7 @@ long vs_printers_text(const VDI_PRINTER *list, short n, short deflt, char *buf, 
 #define PAGE_LEGAL      18
 #define PAGE_DOUBLE     19
 #define PAGE_BROAD      20
-#define PAGE_A6         32          /* OpenTOS's: the sizes NVDI had no number for */
+#define PAGE_A6         32          /* GemX's: the sizes NVDI had no number for */
 #define PAGE_4X6        33
 #define PAGE_USER       255
 #define CC_MONO         0x0001
@@ -447,7 +447,7 @@ typedef struct {
 
 typedef struct { short x1, y1, x2, y2; } RECT16;
 typedef struct { long x1, y1, x2, y2; } RECT32;
-#define PX_PREF32_GEMX  0x03420820L         /* Gem-X's screen: xRGB, 32 bits (gem.h's PX_PREF32) */
+#define PX_PREF32_GEMX  0x03420820L         /* GemX's screen: xRGB, 32 bits (gem.h's PX_PREF32) */
 
 /* NVDI 5's colours by attribute: fg/bg, the queries; values, tables, inverse tables */
 short vst_fg_color(short h, long color_space, COLOR_ENTRY *fg);

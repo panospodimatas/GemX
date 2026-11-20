@@ -1,4 +1,4 @@
-/* OpenTOS -- AES.SLB's own: between its files (lib/aes, G5).
+/* GemX -- AES.SLB's own: between its files (lib/aes, G5).
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #ifndef AES_INT_H
@@ -169,13 +169,13 @@ short aes_rsrc_obfix(OBJECT *t, short obj);
 short aes_rsrc_rcfix(const void *rc);
 
 /* the AES's own words in the program's person's language (G7b, D75): its
- * catalogue, whatever the program's own -- GemBSD (N8d): gem/lang's aes.po as
+ * catalogue, whatever the program's own -- N8d: gem/lang's aes.po as
  * AES_LOCALEDIR/<language>/LC_MESSAGES/aes.mo, bound at appl_init */
 #include <libintl.h>
-#define AES_LOCALEDIR "/System/share/locale"   /* Gem-X (D26) */
+#define AES_LOCALEDIR "/System/share/locale"   /* GemX (D26) */
 #define A_(s)   dgettext("aes", s)
 
-/* xlate.c (GemBSD, D17): a message's pointers into global memory on its way out; an echo of one, the
+/* xlate.c (NetBSD edition, D17): a message's pointers into global memory on its way out; an echo of one, the
  * program's own pointer again on its way in */
 void aes_xlate_out(int16_t *msg);
 void aes_xlate_in(int16_t *msg);

@@ -1,4 +1,4 @@
-/* log.h - Gem-X: Hatari's logging, none (gemx_shim.c) */
+/* log.h - GemX: Hatari's logging, none (gemx_shim.c) */
 #include <stdio.h>
 #define LOG_WARN 1
 #define TRACE_DSP_DISASM 0

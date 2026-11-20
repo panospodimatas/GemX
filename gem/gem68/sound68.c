@@ -1,9 +1,9 @@
-/* OpenTOS -- GEM68's sound: the Falcon's DMA sound and the ST's YM2149
- * (C9f1; OpenTOS's lib/libc/sys/xbsound.c and ym2149.c, its D34).
+/* GemX -- GEM68's sound: the Falcon's DMA sound and the ST's YM2149
+ * (C9f1; the bare-metal edition's xbsound.c and ym2149.c, its D34).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * Gem-X (tos.hyp coverage): the engine is libtos's (xbsound.c), the one a
- * program recompiled for Gem-X plays through; GEM68 gives it the 68000's
+ * GemX (tos.hyp coverage): the engine is libtos's (xbsound.c), the one a
+ * program recompiled for GemX plays through; GEM68 gives it the 68000's
  * memory -- its addresses, its 16-bit samples big-endian -- and the
  * arguments from the program's stack.  Played through <sound.h>'s streams.
  */

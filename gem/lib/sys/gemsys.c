@@ -1,6 +1,6 @@
 /*
- * gemsys.c - what GEM asks of the system, on NetBSD (GemBSD N6a; from
- * OpenTOS's, C9b3)
+ * gemsys.c - what GEM asks of the system, on NetBSD (NetBSD edition N6a; from
+ * the bare-metal edition's, C9b3)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -235,7 +235,7 @@ int gemsys_accept(int slot)
     int c = accept4(listen_fd, NULL, NULL, SOCK_CLOEXEC);
     if (c < 0)
         return -1;
-    struct ucred cr;                    /* Gem-X: Linux's peer credentials */
+    struct ucred cr;                    /* GemX: Linux's peer credentials */
     socklen_t crn = sizeof(cr);
     if (getsockopt(c, SOL_SOCKET, SO_PEERCRED, &cr, &crn) < 0 || cr.uid != geteuid()) {
         close(c);                       /* the session's person's programs only */
@@ -274,7 +274,7 @@ int gemsys_accept(int slot)
 
 long gemsys_peer_pid(int fd)
 {
-    struct ucred cr;                    /* Gem-X: Linux's peer credentials */
+    struct ucred cr;                    /* GemX: Linux's peer credentials */
     socklen_t n = sizeof(cr);
     if (getsockopt(fd, SOL_SOCKET, SO_PEERCRED, &cr, &n) < 0)
         return -1;
@@ -421,7 +421,7 @@ void gemsys_shm_remove(const char *name)
 
 /* ---- events and semaphores by name ------------------------------------------------- */
 
-/* OpenTOS's PIPE: signals.  GEM's own traffic is the socket's now; the
+/* the bare-metal edition's PIPE: signals.  GEM's own traffic is the socket's now; the
  * others (PRINTD's, GEMVDI's quit) come back with their programs (N6e, N9). */
 long gemsys_event_create(const char *name)
 {
@@ -461,14 +461,14 @@ void gemsys_event_close(long h)
 const char *gemsys_own_path(void)
 {
     static char path[1024];
-    if (!path[0]) {                     /* Gem-X: Linux's /proc/self/exe */
+    if (!path[0]) {                     /* GemX: Linux's /proc/self/exe */
         ssize_t n = readlink("/proc/self/exe", path, sizeof(path) - 1);
         path[n > 0 ? n : 0] = 0;
     }
     return path;
 }
 
-/* OpenTOS's countries (include/ctrycodes.h), by its keyboards' names
+/* the bare-metal edition's countries (its ctrycodes.h), by its keyboards' names
  * (bios/keyb_LL.h; SF, SG the Swiss French and German, SA Arabic) */
 static const struct { unsigned char code; const char *name; } k[] = {
     { 0, "US" }, { 1, "DE" }, { 2, "FR" }, { 3, "UK" }, { 4, "ES" }, { 5, "IT" }, { 6, "SE" },

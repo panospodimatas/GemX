@@ -619,7 +619,7 @@ int vst_arbpt (int handle, int point, int *char_width,
 	int *char_height, int *cell_width, int *cell_height);
 void vqt_devinfo (int handle, int devnum, int *devexists, char *devstr);
 
-#if !defined(__OPENTOS__) && !defined(__linux__)  /* Gem-X: the AES has them */
+#if !defined(__GEMX__) && !defined(__linux__)  /* GemX: the AES has them */
 int
 objc_sysvar (int mode, int which, int in1, int in2, int *out1,
 	int *out2);
@@ -634,7 +634,7 @@ objc_sysvar (int mode, int which, int in1, int in2, int *out1,
 #define APC_HIDENOT		13				/* Alle anderen ausblenden					*/
 
 
-#if !defined(__OPENTOS__) && !defined(__linux__)  /* Gem-X: the AES has them */
+#if !defined(__GEMX__) && !defined(__linux__)  /* GemX: the AES has them */
 int
 appl_control(int ap_cid, int ap_cwhat, void *ap_cout);
 

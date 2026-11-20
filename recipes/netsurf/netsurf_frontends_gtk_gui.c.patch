@@ -1,4 +1,4 @@
-GemBSD (N8c): its name "NetSurf" for GEM's menu bar; the menu bar shown by default with the toolbar -- on GEM a
+NetBSD edition (N8c): its name "NetSurf" for GEM's menu bar; the menu bar shown by default with the toolbar -- on GEM a
 program's menus are in GEM's menu bar (the bridge, gem/gtk), not behind a
 button; Choices still say otherwise.  N12b3: NetsurfWPE (NETSURF_WPE) names itself NetsurfWPE.
 
@@ -18,9 +18,9 @@ button; Choices still say otherwise.  N12b3: NetsurfWPE (NETSURF_WPE) names itse
  	/* Initialise gtk */
  	gtk_init(pargc, pargv);
 +#ifdef NETSURF_WPE
-+	g_set_application_name("NetsurfWPE");  /* GemBSD: its name in GEM's menu bar, not its file's */
++	g_set_application_name("NetsurfWPE");  /* NetBSD edition: its name in GEM's menu bar, not its file's */
 +#else
-+	g_set_application_name("NetSurf");     /* GemBSD: its name in GEM's menu bar, not its file's */
++	g_set_application_name("NetSurf");     /* NetBSD edition: its name in GEM's menu bar, not its file's */
 +#endif
  
  	/* initialise logging. Not fatal if it fails but not much we

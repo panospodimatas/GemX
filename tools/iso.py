@@ -4,7 +4,7 @@
 #
 #   import iso; iso.make(path, 'GATECD', {'HELLO.TXT': b'...'})
 #
-# Level 1 names (8.3, upper case, ";1" added), no Joliet or Rock Ridge; what GemBSD's usb0 made with
+# Level 1 names (8.3, upper case, ";1" added), no Joliet or Rock Ridge; what the NetBSD edition's usb0 made with
 # NetBSD's makefs.  Layout: the system area (16 sectors), the primary volume descriptor, the set's end,
 # the two path tables, the root directory (one sector), then each file's data.
 import struct, time
@@ -65,8 +65,8 @@ def make(path, label, files):
     pvd = (bytes([1]) + b'CD001' + bytes([1, 0]) + _pad('LINUX', 32) + _pad(label.upper(), 32) + bytes(8) +
            both32(total) + bytes(32) + both16(1) + both16(1) + both16(SECTOR) + both32(len(pt_l)) +
            struct.pack('<I', 18) + bytes(4) + struct.pack('>I', 19) + bytes(4) +
-           _record(b'\0', root_lba, SECTOR, 2, t) + _pad('', 128) + _pad('', 128) + _pad('GEM-X', 128) +
-           _pad('GEM-X TOOLS ISO.PY', 128) + _pad('', 37 * 3) + _date17(t) * 2 + b'0' * 16 + b'\0' +
+           _record(b'\0', root_lba, SECTOR, 2, t) + _pad('', 128) + _pad('', 128) + _pad('GEMX', 128) +
+           _pad('GEMX TOOLS ISO.PY', 128) + _pad('', 37 * 3) + _date17(t) * 2 + b'0' * 16 + b'\0' +
            _date17(t) + bytes([1, 0]))
     pvd = pvd.ljust(SECTOR, b'\0')
     end = (bytes([255]) + b'CD001' + bytes([1])).ljust(SECTOR, b'\0')

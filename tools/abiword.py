@@ -1,4 +1,4 @@
-# abiword.py - Pages: AbiWord 3.0.8 and wv 1.2.9 without configure (X11b2; GemBSD's N17b2)
+# abiword.py - Pages: AbiWord 3.0.8 and wv 1.2.9 without configure (X11b2; the NetBSD edition's N17b2)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -7,7 +7,7 @@
 # AbiWord's archive is a git tag: no configure (its autogen.sh wants autoconf and automake, which the Windows host
 # has not).  Its configuration is recipes/abiword/config.h, written by hand from configure.ac's answers; its
 # sources and flags are its Makefile.am files' as automake and configure would leave them for make (class Am:
-# configure.ac's conditionals true or false, its substitutions in SUBST).  wv's configuration is GemBSD's kept
+# configure.ac's conditionals true or false, its substitutions in SUBST).  wv's configuration is the NetBSD edition's kept
 # one (recipes/wv: gen/config.h and its Makefile.am's lists).  Boost's headers (shared_ptr, bind, function,
 # lexical_cast ...) only at build time.
 import glob, os, re, shutil, subprocess, sys, tarfile
@@ -100,7 +100,7 @@ def write_if_changed(path, text):
 # ---- wv 1.2.9 ----
 
 def build_wv(src, obj, dest, env, runner):
-    """libwv-1.2.so.4, AbiWord's reader of Word 97-2003 files, on libgsf's OLE2 (GemBSD's kept configuration)"""
+    """libwv-1.2.so.4, AbiWord's reader of Word 97-2003 files, on libgsf's OLE2 (the NetBSD edition's kept configuration)"""
     import json
     keep = os.path.join(REPO, 'recipes', 'wv')
     gen = os.path.join(obj, 'gen')
@@ -167,7 +167,7 @@ ABI_PO = {'no': ['nb-NO']}
 
 
 def abi_strings(po, out):
-    """po/ui-backport.pl reimplemented: a .po as AbiWord's .strings (GemBSD's)"""
+    """po/ui-backport.pl reimplemented: a .po as AbiWord's .strings (the NetBSD edition's)"""
     entries, cur = [], None
     for line in open(po, encoding='utf-8', errors='replace'):
         line = line.rstrip('\n')
@@ -200,7 +200,7 @@ def abi_strings(po, out):
                      .replace('<', '&lt;').replace('>', '&gt;'))
     lang = os.path.basename(po)[:-3].replace('_', '-')
     text = ('<?xml version="1.0" encoding="UTF-8"?>\n<!-- AbiWord\'s strings for one language, from its %s.po '
-            '(Gem-X: tools/abiword.py abi_strings) -->\n\n<AbiStrings ver="1.0" language="%s">\n\n' % (lang, lang))
+            '(GemX: tools/abiword.py abi_strings) -->\n\n<AbiStrings ver="1.0" language="%s">\n\n' % (lang, lang))
     for k in ('XAP', 'AP'):
         text += '<Strings class="%s"\n' % k + ''.join(esc(s) + '\n' for s in sorted(cls[k])) + '/>\n\n'
     text += '</AbiStrings>\n'
@@ -210,7 +210,7 @@ def abi_strings(po, out):
 
 def build_abiword(src, obj, dest, env, runner):
     """libabiword-3.0.so with the OpenXML (.docx) and OpenDocument (.odt) plugins built in, and abiword; its data
-    in /usr/share/abiword-3.0: the dialogs' .ui files, its strings in Gem-X's languages, templates, profiles"""
+    in /usr/share/abiword-3.0: the dialogs' .ui files, its strings in GemX's languages, templates, profiles"""
     d = src
     gen = os.path.join(obj, 'gen')
     conf = os.path.join(REPO, 'recipes', 'abiword')          # config.h

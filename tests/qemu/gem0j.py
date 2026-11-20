@@ -1,5 +1,5 @@
 # gem0j.py - gate gem0j (X6c): GTK's menu bar in GEM's, the scrap folder, GTK's theme the GEM theme's
-# pair (GemBSD's N7f and N7g gate)
+# pair (the NetBSD edition's N7f and N7g gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -86,7 +86,7 @@ def main(argv):
         click(*item)
 
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
         check('gtkt copied', gem0a.put(gtkt, 'gtkt'))

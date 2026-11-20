@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * GemBSD (N7f).  A GEM program has one menu bar, at the top of the
+ * From the NetBSD edition (N7f).  A GEM program has one menu bar, at the top of the
  * screen, which GEM.PRG draws and opens from an OBJECT tree the program
  * gives it (menu_bar).  A GTK program has a GtkMenuBar in its window.  The
  * bridge takes the GtkMenuBar of the program's active window, hides it in
@@ -19,7 +19,7 @@
  *     window with a bar goes, the program's bar is taken away
  *     (MENU_HIDE): GEM.PRG shows the bar it covered.
  *
- *   - The tree (GEM's convention, OpenTOS D123, D130): the program's name
+ *   - The tree (GEM's convention, the bare-metal edition's D123, D130): the program's name
  *     first (g_get_application_name; ot_menu_title tells GEM.PRG the same
  *     name), its drop-down "About <name>..." -- the program's own About
  *     item (a label starting "About", stock gtk-about, an action named
@@ -29,7 +29,7 @@
  *     "Shift+^F", "Alt+F4"), separators as disabled lines (none first,
  *     last or two together), insensitive items disabled, check and radio
  *     items checked when active, hidden items left out.  The strings carry
- *     what OpenTOS's object library draws (objc.c, D130): \x01 before the
+ *     what the bare-metal edition's object library draws (objc.c, D130): \x01 before the
  *     words of an item (drawn past the check mark; GEM.PRG puts it there
  *     itself for the first 48 items of a bar's drop-down, the first 256 of
  *     the bar, so the bridge puts it only where GEM.PRG will not), a tab,
@@ -370,7 +370,7 @@ app_name (void)
     n = prg;
   if (!n || !*n)
     {
-      extern char *program_invocation_short_name;  /* Gem-X: musl's getprogname, argv[0]'s last part */
+      extern char *program_invocation_short_name;  /* GemX: musl's getprogname, argv[0]'s last part */
       const gchar *file = program_invocation_short_name;
       gchar *dot;
 
@@ -1472,7 +1472,7 @@ adopt (GtkWidget *bar)
   g_object_set_data (G_OBJECT (window), "gtkgem-bar", bar);
   gtk_widget_set_no_show_all (bar, TRUE);
   {
-    /* the window gives the bar's height back (GemBSD, N8b): a program that sized its window to its content
+    /* the window gives the bar's height back (NetBSD edition, N8b): a program that sized its window to its content
      * and its bar (NAppGUI) would otherwise keep the bar's room, empty, under its content */
     gint bh = gtk_widget_get_mapped (bar) ? gtk_widget_get_allocated_height (bar) : 0;
     gint w = 0, h = 0;

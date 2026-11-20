@@ -1,5 +1,5 @@
 # userland.py - the listed userland: the slot's tree assembled from tools/userland.list and
-# checked (D10, plan section 7; from GemBSD's nbcheck.py)
+# checked (D10, plan section 7; from the NetBSD edition's nbcheck.py)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -19,7 +19,7 @@
 # slot; an ELF program whose loader isn't /System/lib/ld-musl-ARCH.so.1, that has an RPATH or
 # RUNPATH, that isn't position-independent, or that needs a library the slot lacks (DT_NEEDED
 # by soname, in /System/lib or /System/GEM/lib, the loader's two folders); a set-uid or set-gid
-# mode (none on Gem-X, plan section 8).
+# mode (none on GemX, plan section 8).
 import os, posixpath, re, shutil, struct, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -37,7 +37,7 @@ MAP = [('usr/bin/', 'System/bin/'), ('usr/sbin/', 'System/bin/'), ('bin/', 'Syst
 DROP_DIRS = ('usr/include/', 'usr/lib/pkgconfig/', 'usr/lib/cmake/', 'usr/share/man/', 'usr/share/info/',
              'usr/share/doc/', 'usr/share/aclocal/', 'usr/share/pkgconfig/', 'usr/share/gtk-doc/', 'var/',
              'usr/lib/icu/',                     # (ICU's build files for programs built against it, X10)
-             'usr/share/help/')                  # (GNOME Help's pages: no Yelp on Gem-X, X11b)
+             'usr/share/help/')                  # (GNOME Help's pages: no Yelp on GemX, X11b)
 
 
 def die(msg):
@@ -121,7 +121,7 @@ def spec_path(p):
 
 
 def foreign_locale(rel):
-    """a catalogue for a language Gem-X doesn't speak (D19: gem/lang's, GEM's own words; English is none)"""
+    """a catalogue for a language GemX doesn't speak (D19: gem/lang's, GEM's own words; English is none)"""
     if not rel.startswith('System/share/locale/') or rel.count('/') < 4:
         return False                        # (a file of the folder itself: locale.alias)
     ll = rel.split('/')[3].split('_')[0].split('@')[0].split('.')[0]
@@ -186,7 +186,7 @@ def add_llvm_runtime(st, needed):
 
 
 def gemx_programs():
-    """INIT, the account tool, sessiond and admind, built for Gem-X from init/ (plan section 9's flags)."""
+    """INIT, the account tool, sessiond and admind, built for GemX from init/ (plan section 9's flags)."""
     import pkg
     env = pkg.tool_env()
     out = os.path.join(arch.OBJ, 'gemx-init')
@@ -211,12 +211,12 @@ def gemx_programs():
 
 def add_gemx_tos(st):
     """libtos (lib/tos, tools/gemx.py) in /System/GEM/lib: GEMDOS, the BIOS and the XBIOS (X3);
-    NetCon (cli/), its console, in /System/GEM/bin."""
+    EmuCon (cli/), its console, in /System/GEM/bin."""
     import gemx
     out = gemx.libtos()
     st.put_file(os.path.join(out, 'libtos.so.0'), 'System/GEM/lib/libtos.so.0', 'gemx-tos')
     st.put_file(os.path.join(out, 'libdsp56k.so.0'), 'System/GEM/lib/libdsp56k.so.0', 'gemx-tos')    # the Falcon's DSP (Hatari's)
-    st.put_file(gemx.netcon(), 'System/GEM/bin/NetCon', 'gemx-tos')
+    st.put_file(gemx.emucon(), 'System/GEM/bin/EmuCon', 'gemx-tos')
 
 
 def add_gemx_gem(st):
@@ -226,7 +226,7 @@ def add_gemx_gem(st):
     out = gemx.gem()
     for n in ('libvdi', 'libaes', 'libgem', 'libnappaes'):
         st.put_file(os.path.join(out, n + '.so.0'), 'System/GEM/lib/%s.so.0' % n, 'gemx-gem')
-    # the GEM libraries beyond gemlib, OpenTOS's (tools/gemlibs.py): CF-Lib, WinDom, FlyDials, BGI
+    # the GEM libraries beyond gemlib, the bare-metal edition's (tools/gemlibs.py): CF-Lib, WinDom, FlyDials, BGI
     import gemlibs
     gemlibs.libs()
     for n in gemlibs.LIBS:
@@ -267,7 +267,7 @@ def add_gemx_gem(st):
         put_tree(os.path.join(apps, b), 'System/GEM/Applications/' + b)
 
 
-# fonts/ in /System/Fonts (D26) under the names GEM's VDI and AES know (GemBSD's: 8.3, OpenTOS's); fontconfig
+# fonts/ in /System/Fonts (D26) under the names GEM's VDI and AES know (the NetBSD edition's: 8.3, the bare-metal edition's); fontconfig
 # finds them by what they hold
 FONTS = [('noto/NotoSans-Regular.ttf', 'NOTOSANS.TTF'), ('noto/NotoSans-Bold.ttf', 'NOTOSANB.TTF'),
          ('noto/OFL.txt', 'OFL-NOTO.TXT'), ('unifont/unifont-18.0.01.otf', 'UNIFONT.OTF'),
@@ -318,7 +318,7 @@ def add_gemx_nappgui(st):
 
 
 # the system's applications whose program is a package's (X6): NAME.gbx in /System/GEM/Applications, NAME.prg a
-# link to the program, its NAME.inf and a TOS4 icon (recipes/PKG/icon.txt, GemBSD's) -- kind = console: the
+# link to the program, its NAME.inf and a TOS4 icon (recipes/PKG/icon.txt, the NetBSD edition's) -- kind = console: the
 # Desktop opens it in a Console window, which closes when it ends
 LINK_BUNDLES = [('Midnight Commander', 'System/bin/mc', 'org.midnight-commander.mc', 'mc', 'console',
                  'Midnight Commander, GNU mc (GPL-3.0-or-later), in a Console window'),

@@ -41,7 +41,7 @@ LONG rc;
 
 #ifdef __LP64__
     /*
-     * OpenTOS: arguments that don't fit the command line, or have blanks in
+     * Arguments that don't fit the command line, or have blanks in
      * them, go in the environment too, as ARGV= (Atari's convention: the
      * command line's length 127)
      */
@@ -157,7 +157,7 @@ WORD i, len, blank = 0;
     for (i = 1, argv++, p = cmdline+1, len = 0; (i < argc) && (len <= MAXCMDLINE); i++, argv++) {
         for (q = *argv; *q && (len <= MAXCMDLINE); len++) {
             if (*q == ' ')
-                blank = 1;  /* OpenTOS: a word with blanks, ARGV's */
+                blank = 1;  /* a word with blanks, ARGV's */
             *p++ = *q++;
         }
         if (i < argc-1) {
@@ -207,7 +207,7 @@ const char *p;
 
 #ifdef __GEMX__
 /*
- *  Gem-X: a program is a plain file the user may run (Fxattr's mode),
+ *  GemX: a program is a plain file the user may run (Fxattr's mode),
  *  named as given (Linux's programs, command-line tools) or NAME.PRG
  */
 struct gxattr {

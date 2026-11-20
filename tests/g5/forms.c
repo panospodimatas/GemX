@@ -1,4 +1,4 @@
-/* OpenTOS -- G5d's test: forms and alerts (FORMS.PRG).
+/* GemX -- G5d's test: forms and alerts (FORMS.PRG).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Linked with -laes -lvdi.  GEM.PRG starts it (GEMVDI /X FORMS.PRG); the
@@ -11,7 +11,7 @@
  * form_button's radio buttons and exits; MagiC's form_popup and
  * form_xerr.  Each check prints "G5D ok: ..." or "G5D FAIL: ...".
  */
-#include "g5screen.h"     /* OpenTOS: the screen, sleeping */
+#include "g5screen.h"     /* the screen, sleeping */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -57,7 +57,7 @@ int main(void)
     short in[11] = { 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 2 }, out[57], h = vh;
     v_opnvwk(in, &h, out);
     sw = out[0] + 1, sh = out[1] + 1;
-    g5_map(&fb, &pitch);         /* OpenTOS: Vsetscreen's, DISPLAY$'s on OpenTOS */
+    g5_map(&fb, &pitch);         /* Vsetscreen's, DISPLAY$'s on the bare-metal edition */
 
     OBJECT *t = NULL;
     rsrc_load("TEST.RSC");

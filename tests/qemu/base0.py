@@ -34,7 +34,7 @@ def check(name, ok, detail=''):
 
 class Machine:
     """a QEMU machine from a disk; gem: a display (virtio-gpu), a virtio keyboard and tablet and QEMU's monitor
-    (QMP) for the GEM gates' screendumps, keys and pointer (GemBSD's tests/qemu/machine.py)"""
+    (QMP) for the GEM gates' screendumps, keys and pointer (the NetBSD edition's tests/qemu/machine.py)"""
 
     def __init__(self, disk, n, gem=False, wav=None, fwd=(), vga='std', extra=()):
         self.log = os.path.join(OUT, 'serial%d.log' % n)
@@ -204,28 +204,28 @@ def ssh_ready(secs=60):
 
 def console_checks(t):
     said = lambda pat: re.search(pat, t, re.M)
-    check('process 1 is INIT, started', bool(said(r'^Gem-X INIT: start$')))
-    check('modules loaded by their aliases', bool(said(r'^Gem-X INIT: module virtio_net$')) and
-          bool(said(r'^Gem-X INIT: modules: \d+ loaded')), (said(r'^Gem-X INIT: modules: .*$') or [''])[0])
+    check('process 1 is INIT, started', bool(said(r'^GemX INIT: start$')))
+    check('modules loaded by their aliases', bool(said(r'^GemX INIT: module virtio_net$')) and
+          bool(said(r'^GemX INIT: modules: \d+ loaded')), (said(r'^GemX INIT: modules: .*$') or [''])[0])
     check('modules signed (no taint)', not said(r'module verification failed|tainting kernel'))
-    check('Data checked and on /var', bool(said(r'^Gem-X INIT: Data: e2fsck -p /dev/vda5: [01]$')) and
-          bool(said(r'^Gem-X INIT: Data: /dev/vda5 on /var$')))
-    check('overlays, /home, /tmp, /Media', bool(said(r'^Gem-X INIT: overlays /Applications, /System/Settings')))
-    m = said(r'^Gem-X INIT: swap: (/dev/dm-\d+) through dm-crypt on /dev/vda4, (\d+) MB$')
+    check('Data checked and on /var', bool(said(r'^GemX INIT: Data: e2fsck -p /dev/vda5: [01]$')) and
+          bool(said(r'^GemX INIT: Data: /dev/vda5 on /var$')))
+    check('overlays, /home, /tmp, /Media', bool(said(r'^GemX INIT: overlays /Applications, /System/Settings')))
+    m = said(r'^GemX INIT: swap: (/dev/dm-\d+) through dm-crypt on /dev/vda4, (\d+) MB$')
     check('swap through dm-crypt', bool(m), m.group(0)[12:] if m else '')
-    check('dhcpcd; SSH on (network.inf on Data); GEM off (GEM.OFF)', bool(said(r'^Gem-X INIT: dhcpcd; SSH on; GEM off \(GEM\.OFF\)$')))
-    check('INIT ready, no step failed', bool(said(r'^Gem-X INIT: ready$')),
-          (said(r'^Gem-X INIT: ready.*$') or [''])[0])
+    check('dhcpcd; SSH on (network.inf on Data); GEM off (GEM.OFF)', bool(said(r'^GemX INIT: dhcpcd; SSH on; GEM off \(GEM\.OFF\)$')))
+    check('INIT ready, no step failed', bool(said(r'^GemX INIT: ready$')),
+          (said(r'^GemX INIT: ready.*$') or [''])[0])
 
 
 def boot1(disk):
     m = Machine(disk, 1)
     try:
-        ok = m.wait_for(r'^Gem-X INIT: ready', 120)
+        ok = m.wait_for(r'^GemX INIT: ready', 120)
         check('boot 1: INIT ready', ok, '%.1f s' % (time.time() - m.t0))
         t = m.text()
         console_checks(t)
-        check('the first person made (gate, an admin)', bool(re.search(r'^Gem-X INIT: first person: gate, an admin$', t, re.M)))
+        check('the first person made (gate, an admin)', bool(re.search(r'^GemX INIT: first person: gate, an admin$', t, re.M)))
         up = ssh_ready()
         check('SSH: the key logs in', up)
         if not up:
@@ -275,15 +275,15 @@ def boot1(disk):
         check('poweroff through INIT\'s socket', 'ok' in o, o)
         ended = m.ended(60)
         t = m.text()
-        check('QEMU ended; Data unmounted', ended and re.search(r'^Gem-X INIT: power off$', t, re.M) is not None and
-              re.search(r'^Gem-X INIT: Data unmounted$', t, re.M) is not None)
+        check('QEMU ended; Data unmounted', ended and re.search(r'^GemX INIT: power off$', t, re.M) is not None and
+              re.search(r'^GemX INIT: Data unmounted$', t, re.M) is not None)
     finally:
         m.kill()
     return m
 
 
 def gxrun_probe():
-    """tests/boot/gxprobe.c built for Gem-X, run on this machine through tools/gxrun.py."""
+    """tests/boot/gxprobe.c built for GemX, run on this machine through tools/gxrun.py."""
     repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     sys.path.insert(0, os.path.join(repo, 'tools'))
     import pkg
@@ -306,11 +306,11 @@ def gxrun_probe():
 def boot2(disk):
     m = Machine(disk, 2)
     try:
-        ok = m.wait_for(r'^Gem-X INIT: ready', 120)
+        ok = m.wait_for(r'^GemX INIT: ready', 120)
         t = m.text()
-        check('boot 2: INIT ready, no step failed', ok and re.search(r'^Gem-X INIT: ready$', t, re.M) is not None,
+        check('boot 2: INIT ready, no step failed', ok and re.search(r'^GemX INIT: ready$', t, re.M) is not None,
               '%.1f s' % (time.time() - m.t0))
-        check('Data clean (e2fsck -p: 0)', re.search(r'^Gem-X INIT: Data: e2fsck -p /dev/vda5: 0$', t, re.M) is not None)
+        check('Data clean (e2fsck -p: 0)', re.search(r'^GemX INIT: Data: e2fsck -p /dev/vda5: 0$', t, re.M) is not None)
         check('the first person not made again', 'first person' not in t)
         up = ssh_ready()
         r, o = ssh('cat ~/hello.txt; id -un') if up else (1, '')
@@ -320,7 +320,7 @@ def boot2(disk):
         r, o = ssh('reboot')
         ended = m.ended(60)
         check('reboot through INIT\'s socket', 'ok' in o and ended and
-              re.search(r'^Gem-X INIT: restart$', m.text(), re.M) is not None, o)
+              re.search(r'^GemX INIT: restart$', m.text(), re.M) is not None, o)
         t = m.text()
     finally:
         m.kill()

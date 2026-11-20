@@ -1,4 +1,4 @@
-# gxrun.py - run a Gem-X program on a Gem-X machine in QEMU, over SSH (X2; plan section 10)
+# gxrun.py - run a GemX program on a GemX machine in QEMU, over SSH (X2; plan section 10)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #

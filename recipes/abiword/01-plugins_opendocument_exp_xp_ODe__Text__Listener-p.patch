@@ -1,4 +1,4 @@
-GemBSD: a paragraph without a style (a table cell's, an imported .docx's) was opened <text:p> and closed
+NetBSD edition: a paragraph without a style (a table cell's, an imported .docx's) was opened <text:p> and closed
 </text:h>: content.xml was not well-formed and AbiWord's own import stopped there.
 
 --- a/plugins/opendocument/exp/xp/ODe_Text_Listener.cpp

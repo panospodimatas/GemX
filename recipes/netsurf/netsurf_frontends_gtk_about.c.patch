@@ -1,4 +1,4 @@
-GemBSD (N12b3, D20): NetsurfWPE, NetSurf's GTK 3 front end with WPE WebKit as its engine
+NetBSD edition (N12b3, D20): NetsurfWPE, NetSurf's GTK 3 front end with WPE WebKit as its engine
 (pkgsrc/netsurf/wpe), built from the same sources with NETSURF_WPE: the layout's input goes to WebKit,
 view source, save complete, save as text and print ask WebKit, the window's title and About box name
 NetsurfWPE (NetSurf's interface with the WPE WebKit engine, not an official NetSurf release).  Without
@@ -48,7 +48,7 @@ NETSURF_WPE, netsurf-gtk3 is as it was.
 +#ifdef NETSURF_WPE
 +	{
 +		gchar *desc = g_strdup_printf("NetSurf %s's interface with the WPE WebKit %u.%u.%u engine, "
-+					      "built for GemBSD. Not an official NetSurf release.",
++					      "built for GemX. Not an official NetSurf release.",
 +					      netsurf_version, webkit_get_major_version(),
 +					      webkit_get_minor_version(), webkit_get_micro_version());
 +		label = gtk_label_new(desc);

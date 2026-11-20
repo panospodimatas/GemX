@@ -1,4 +1,4 @@
-/* OpenTOS -- GEM.PRG's shell calls: the scrap directory, the shell's
+/* GemX -- GEM.PRG's shell calls: the scrap directory, the shell's
  * buffer, the default shell, programs started, messages to all, and
  * MagiC's appl_control (G5g1, design.md D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
@@ -21,7 +21,7 @@
 #include <aes.h>
 #include "gemsrv.h"
 
-static char scrap[128];                    /* GemBSD: ~/.local/share/gemx/clipboard/, until scrp_write (MagiC's C:\CLIPBRD\) */
+static char scrap[128];                    /* NetBSD edition: ~/.local/share/gemx/clipboard/, until scrp_write (MagiC's C:\CLIPBRD\) */
 
 static void scrap_default(void)
 {
@@ -84,7 +84,7 @@ static int16_t write_shell(int i, struct gem_slot *s)
         dir[0] = 0;
         if ((s->intin[0] & SW_DEFDIR) && s->ndata == GEM_DATA)
             snprintf(dir, sizeof(dir), "%s", s->data + GEM_DATA - SHEL_DEFDIR_MAX);
-        gem_start_parent = i;                   /* GemBSD: its CH_EXIT this program's (gem.c) */
+        gem_start_parent = i;                   /* NetBSD edition: its CH_EXIT this program's (gem.c) */
         int ok = gem_start_in(cmd, tail, dir[0] ? dir : NULL);
         gem_start_parent = 0;
         return ok ? 1 : 0;

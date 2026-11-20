@@ -1,7 +1,7 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D50, D57, D64): the common
+ * NAppGUI's osgui on GEM (G13, design.md D50, D57, D64): the common
  * windows.
- * OpenTOS port, MIT (as NAppGUI's).
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: oscomwin.c
  *
@@ -13,12 +13,12 @@
  * the screen's pens, the program's own colours, any by its red, green
  * and blue.  Both are modal, what is under them kept and given back, and
  * give their answer when they return, as GTK's and Windows' do.
- * Gem-X: the selector's paths are the system's (lib/aes/fsel.c, GemBSD's N6f): '/' between folders, no drive
- * letters ("/home/name/" and its mask), where OpenTOS's were the DOS's.
+ * GemX: the selector's paths are the system's (lib/aes/fsel.c, the NetBSD edition's N6f): '/' between folders, no drive
+ * letters ("/home/name/" and its mask), where the bare-metal edition's were the DOS's.
  */
 
-#include "osgui_opentos.inl"
-#include "oswindow_opentos.inl"
+#include "osgui_gemx.inl"
+#include "oswindow_gemx.inl"
 #include "../oscomwin.h"
 #include "../osgui.inl"
 #include <draw2d/color.h>

@@ -1,5 +1,5 @@
 /* console.c - the console: GEMDOS's character calls (Cconin ...) and the BIOS's console device
- * (Bconin(2) ...), on the process's terminal (X3; GemBSD's sys/tos/tos_con.c)
+ * (Bconin(2) ...), on the process's terminal (X3; the NetBSD edition's sys/tos/tos_con.c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

@@ -1,8 +1,8 @@
-/* gdkcursor-gemx.c -- GemBSD's cursors: GDK's cursor types and names as
+/* gdkcursor-gemx.c -- GemX's cursors: GDK's cursor types and names as
  * graf_mouse's shapes.
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * GemBSD (N7d).  The AES has eight mouse forms: the arrow, the text
+ * From the NetBSD edition (N7d).  The AES has eight mouse forms: the arrow, the text
  * cursor, the busy bee, the pointing and the flat hand, and three
  * crosses.  A GdkCursor here is one of them: a GdkCursorType or a CSS
  * cursor name is mapped to the nearest (the text cursor for text, the

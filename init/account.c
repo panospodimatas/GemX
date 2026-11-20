@@ -1,5 +1,5 @@
-/* account.c - Gem-X's accounts: people added, removed, their passwords, keys and admins (X2;
- * from GemBSD's init/account.c, D22)
+/* account.c - GemX's accounts: people added, removed, their passwords, keys and admins (X2;
+ * from the NetBSD edition's init/account.c, D22)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

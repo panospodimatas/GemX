@@ -1,16 +1,16 @@
-/* OpenTOS -- <conio.h>: Turbo C's console (C9b6e; OpenTOS's, D30), over
- * OpenTOS's console: VT52 out (Cconout), the keys in (Crawcin, Cconis).
+/* GemX -- <conio.h>: Turbo C's console (C9b6e; the bare-metal edition's, D30), over
+ * GemX's console: VT52 out (Cconout), the keys in (Crawcin, Cconis).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * The screen is the console's, 80 by 25 in a console window; window()
  * keeps gotoxy's coordinates in it.  Colours are the PC's sixteen, as
- * OpenTOS's VT52 numbers its pens.  getch answers a key's character, and
+ * GemX's VT52 numbers its pens.  getch answers a key's character, and
  * for a key without one 0, then its scan code, as Turbo C's did.  While
  * a BGI window is open (<graphics.h>), the keys are the window's: BGI
- * sets the hooks below.  No DOS: OpenTOS has none, so no <dos.h>.
+ * sets the hooks below.  No DOS: GemX has none, so no <dos.h>.
  */
-#ifndef _CONIO_H_OPENTOS
-#define _CONIO_H_OPENTOS
+#ifndef _CONIO_H_GEMX
+#define _CONIO_H_GEMX
 
 #ifdef __cplusplus
 extern "C" {

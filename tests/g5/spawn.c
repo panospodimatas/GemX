@@ -1,5 +1,5 @@
 /* spawn.c - the gem0d gate's shell part: programs started through the AES
- * and their end (GemBSD N6d)
+ * and their end (the NetBSD edition's N6d)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

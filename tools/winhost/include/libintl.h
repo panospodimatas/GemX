@@ -1,4 +1,4 @@
-/* libintl.h - no translations for host programs on Windows (Gem-X) */
+/* libintl.h - no translations for host programs on Windows (GemX) */
 #ifndef GEMX_LIBINTL_H
 #define GEMX_LIBINTL_H
 

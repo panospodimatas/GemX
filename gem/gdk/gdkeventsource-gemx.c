@@ -1,8 +1,8 @@
-/* gdkeventsource-gemx.c -- GemBSD's event source: the AES's messages,
+/* gdkeventsource-gemx.c -- GemX's event source: the AES's messages,
  * keys and mouse as GdkEvents.
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * GemBSD (N7d).  A GSource on the default main context, as Broadway's
+ * From the NetBSD edition (N7d).  A GSource on the default main context, as Broadway's
  * gdkeventsource.c, asks the AES what happened without waiting: an
  * evnt_multi with a timer of 0 (messages, keys, and the buttons -- bclicks
  * 0x101, mask 3, the last button state, so that each change of the

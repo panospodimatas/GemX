@@ -1,6 +1,6 @@
-Gem-X (X14): JavaScriptCore's separated W^X heap on Linux: the JIT's code memory as two views of one memfd, the
+GemX (X14): JavaScriptCore's separated W^X heap on Linux: the JIT's code memory as two views of one memfd, the
 code view read-execute at the reservation's address, a read-write view elsewhere; performJITMemcpy writes through
-the second at the same offset.  Neither view reaches a child (MADV_DONTFORK).  GemBSD's N12b4 on NetBSD did the
+the second at the same offset.  Neither view reaches a child (MADV_DONTFORK).  The NetBSD edition's N12b4 did the
 same with mremap(MAP_REMAPDUP).
 
 --- a/Source/JavaScriptCore/jit/ExecutableAllocator.cpp
@@ -26,10 +26,10 @@ same with mremap(MAP_REMAPDUP).
  #endif // OS(DARWIN) && HAVE(REMAP_JIT)
 +
 +#if OS(LINUX) && ENABLE(SEPARATED_WX_HEAP)
-+// Gem-X (X14): the JIT's code memory -- the reservation, read-write and executable as Linux has it -- is replaced
++// GemX (X14): the JIT's code memory -- the reservation, read-write and executable as Linux has it -- is replaced
 +// by two views of one memfd: the code view, at the reservation's own address, read-execute; a second view, at an
 +// address of the kernel's choosing, read-write.  performJITMemcpy writes through the second view at the same
-+// offset (Darwin's mach_vm_remap path, GemBSD's MAP_REMAPDUP).  Both views are shared mappings, so a write is
++// offset (Darwin's mach_vm_remap path, the NetBSD edition's MAP_REMAPDUP).  Both views are shared mappings, so a write is
 +// seen at once in the code view; neither reaches a child (MADV_DONTFORK: a fork's copy would hold the JIT's code
 +// and a writable view of it).  The memfd itself is closed once mapped.
 +static void genericWriteToJITRegion(off_t offset, const void* data, size_t dataSize)

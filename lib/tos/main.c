@@ -1,9 +1,9 @@
 /* main.c - libtos's entry: __gemdos, __bios and __xbios, the process's TOS state, the program's
- * memory, TOS's error codes, INIT's control socket (X3; GemBSD's sys/tos/tos_main.c)
+ * memory, TOS's error codes, INIT's control socket (X3; the NetBSD edition's sys/tos/tos_main.c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * GemBSD's three system calls are three functions here.  What GemBSD's kernel kept per process
+ * The NetBSD edition's three system calls are three functions here.  What its kernel kept per process
  * (proc_specificdata, its fork and exec hooks) is libtos's static state: fork copies it with the
  * memory, exec starts with a new one, threads share it under its lock.  No scratch area: Linux's
  * calls take libtos's own buffers.

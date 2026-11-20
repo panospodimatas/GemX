@@ -1,8 +1,8 @@
-/* OpenTOS -- GEMLIB.SLB: gemlib's mt_ forms of <aes.h>'s calls (D86).
+/* GemX -- GEMLIB.SLB: gemlib's mt_ forms of <aes.h>'s calls (D86).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Each takes the caller's global[] last, as gemlib's do for its threads.
- * OpenTOS's AES keeps the program's own (_GemParBlk_global); after the
+ * GemX's AES keeps the program's own (_GemParBlk_global); after the
  * calls that change it -- appl_init, the resource's -- it is copied into
  * the caller's array, gemlib's AES_GLOBMAX words.  Made from gemlib's
  * declarations and <aes.h>'s by a script, once (doc/gemlib.md).

@@ -1,4 +1,4 @@
-/* OpenTOS -- the Desktop's print queue window (C9f3; OpenTOS's, its D123): included by desktop.c after
+/* GemX -- the Desktop's print queue window (C9f3; the bare-metal edition's, its D123): included by desktop.c after
  * printers.inc.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -134,7 +134,7 @@ static void q_build(void)
                             { .free_string = s_close }, (short)(W - 104), by, 96, 24 };
 }
 
-/* PRINTD told: a byte in its FIFO (GemBSD, N9d), if one is running */
+/* PRINTD told: a byte in its FIFO (N9d), if one is running */
 static void q_tell(void)
 {
     int fd = open(PRINT_FIFO, O_WRONLY | O_NONBLOCK | O_CLOEXEC);

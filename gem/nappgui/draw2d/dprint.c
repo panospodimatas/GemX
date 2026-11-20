@@ -1,6 +1,6 @@
 /*
- * NAppGUI on OpenTOS: printing (design.md D117).
- * OpenTOS's own, MIT (as NAppGUI's).
+ * NAppGUI on GEM: printing (design.md D117).
+ * The bare-metal edition's own, MIT (as NAppGUI's).
  *
  * File: dprint.c
  *

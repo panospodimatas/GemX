@@ -1,4 +1,4 @@
-/* OpenTOS -- G5g4's test: MagiC's editor object (EDIT.PRG).
+/* GemX -- G5g4's test: MagiC's editor object (EDIT.PRG).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Linked with -laes -lvdi; GEM.PRG starts it (GEMVDI /X EDIT.PRG).  A
@@ -13,7 +13,7 @@
  * edit_close, edit_delete.  Each check prints "G5E4 ok: ..." or "G5E4
  * FAIL: ...".
  */
-#include "g5screen.h"     /* OpenTOS: the screen, sleeping */
+#include "g5screen.h"     /* the screen, sleeping */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -59,7 +59,7 @@ int main(void)
     short wc, hc, wb, hb, vh = graf_handle(&wc, &hc, &wb, &hb);
     short in[11] = { 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 2 }, out[57], h = vh;
     v_opnvwk(in, &h, out);
-    g5_map(&fb, &pitch);         /* OpenTOS: Vsetscreen's, DISPLAY$'s on OpenTOS */
+    g5_map(&fb, &pitch);         /* Vsetscreen's, DISPLAY$'s on the bare-metal edition */
 
     XEDITINFO *xi = edit_create();
     OBJECT t[NOBJ] = {

@@ -40,7 +40,7 @@ static int getcookie (long cookie, long *p_value)
 	long *cookiejar;
 	extern int Getcookie (long cookie, long *p_value);
 
-	if (cookie)		/* OpenTOS: the jar's own call; no TOS in low memory */
+	if (cookie)		/* GemX: the jar's own call; no TOS in low memory */
 		return Getcookie (cookie, p_value) == 0;
 	cookiejar = (long *) Supexec (cookieptr);
 	

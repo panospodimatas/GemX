@@ -8,7 +8,7 @@
 
 #include <flydial\evntevnt.h>
 
-/* OpenTOS: the AES's evnt_multi, the event's fields one by one */
+/* GemX: the AES's evnt_multi, the event's fields one by one */
 int evnt_event (MEVENT *e)
 {
 	int mx, my, mb, ks, kr, br, r;

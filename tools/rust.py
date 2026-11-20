@@ -1,15 +1,15 @@
-# rust.py - Rust for Gem-X's build: librsvg's compiler, on the Windows host only (D23; GemBSD's N17a, X11a)
+# rust.py - Rust for GemX's build: librsvg's compiler, on the Windows host only (D23; the NetBSD edition's N17a, X11a)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tools\rust.py install
 #       Rust 1.96.1 from tools\pins.txt's components -- rustc, cargo and the host's std for x86_64-pc-windows-gnu
-#       (with rust-mingw, its linker for build scripts), and Gem-X's targets' std, x86_64- and
+#       (with rust-mingw, its linker for build scripts), and GemX's targets' std, x86_64- and
 #       aarch64-unknown-linux-musl (GEMX_ARCH's in use, X13e) --
 #       unpacked into D:\claudelocal\gemx\host\rust.  No rustup: each component is a pinned file, checked by its
 #       SHA-512 (the musl std's against static.rust-lang.org's published SHA-256 when it was pinned).
 #
-# Gem-X's system carries none of it: librsvg-2.so.2 has Rust's std inside, linked by our clang against the
+# GemX's system carries none of it: librsvg-2.so.2 has Rust's std inside, linked by our clang against the
 # sysroot's musl (dynamic: -crt-static, not Rust's own bundled musl and crt files).  The crates a build needs
 # are pinned too (folder crates: pkgsrc's distinfo's), unpacked as cargo's vendored sources (vendor()); cargo
 # runs --offline --frozen against them.
@@ -81,7 +81,7 @@ def vendor(dest):
 
 def cargo_env(vendor_dir):
     """cargo's environment for x86_64-unknown-linux-musl: our clang and the sysroot as the linker (musl dynamic,
-    Gem-X's loader, compiler-rt and libunwind), the vendored crates only, the sysroot's pkg-config for the -sys
+    GemX's loader, compiler-rt and libunwind), the vendored crates only, the sysroot's pkg-config for the -sys
     crates"""
     os.makedirs(CARGO_HOME, exist_ok=True)
     open(os.path.join(CARGO_HOME, 'config.toml'), 'w', encoding='utf-8', newline='\n').write(
@@ -89,7 +89,7 @@ def cargo_env(vendor_dir):
         '[net]\noffline = true\n' % fw(vendor_dir))
     env = pkg.tool_env()
     S = sysroot.SYSROOT
-    # Rust's std for dynamic musl links -lgcc_s (its unwinder): Gem-X's is LLVM's libunwind -- a linker script
+    # Rust's std for dynamic musl links -lgcc_s (its unwinder): GemX's is LLVM's libunwind -- a linker script
     # of that name, on the link path of Rust's links alone, names it
     shim = os.path.join(hostw.HOST, 'rust-shim')
     os.makedirs(shim, exist_ok=True)

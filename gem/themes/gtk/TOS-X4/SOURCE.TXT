@@ -5,6 +5,6 @@ fetched 2026-11-08 through pling's API (api.pling.com/ocs/v1/content/data/167932
 
 Kept here unchanged: its GTK 3 theme (gtk-3.0/) with index.theme and LICENSE.GPL.  Its
 GTK 2, xfwm4, xfpanel, plank and xfce-notify parts are left out.  Its 18 symbolic links
-(gtk-3.0/assets/titlebutton-*-backdrop*) are copies of their targets.  GemBSD's GTK
-uses it for the TOS4 look (plan D18); OpenTOS's TOS4 AES theme (../../tos4.theme) was
+(gtk-3.0/assets/titlebutton-*-backdrop*) are copies of their targets.  GemX's GTK
+uses it for the TOS4 look (plan D18); the bare-metal edition's TOS4 AES theme (../../tos4.theme) was
 made after it.

@@ -1,4 +1,4 @@
-/* OpenTOS -- VDI.SLB's input and the screen's escapes: the mouse, its
+/* GemX -- VDI.SLB's input and the screen's escapes: the mouse, its
  * cursor and vectors; the locator, valuator, choice and string devices;
  * the keyboard's shift state; the alpha screen (G4e, design.md D49).
  * SPDX-License-Identifier: GPL-2.0-or-later
@@ -15,10 +15,10 @@
  * The keys are the console's (DOS 06h, 07h): a character, or 0 and the
  * scan code of a key that has none (F1-F10 3Bh-44h, Up 48h, Down 50h).
  *
- * OpenTOS (C9b3): the mouse is MOUSE: (HID$'s record, read each tick), the
+ * The bare-metal edition (C9b3): the mouse is MOUSE: (HID$'s record, read each tick), the
  * keys GEMDOS's Crawio and BIOS's Kbshift, GEM.PRG's state and its "GEM
  * ASK" signal gemsys.c's shared memory and named pipe.  A remote viewer's
- * pointer (OpenTOS's 0x23B) is Sremote's 4 (C9d), taken each tick beside
+ * pointer (its 0x23B) is Sremote's 4 (C9d), taken each tick beside
  * MOUSE:.
  *
  * The escapes (opcode 5) are the screen's: its alpha mode -- a grid of
@@ -162,7 +162,7 @@ static void move_by(int64_t dx, int64_t dy)
         vdi_virt_out();     /* the cursor into a TOS screen's planes */
 }
 
-/* GemBSD (N6c): the mouse is GEM.PRG's, read from wsmouse in its loop and given to its screen's VDI
+/* N6c: the mouse is GEM.PRG's, read from wsmouse in its loop and given to its screen's VDI
  * here -- a move, then the buttons' state (bit 0 left, bit 1 right), as the thread below gave
  * HID$'s */
 void vdi_mouse_moved(int dx, int dy)
@@ -172,8 +172,8 @@ void vdi_mouse_moved(int dx, int dy)
     mtx_unlock(&mo.lock);
 }
 
-/* GemBSD (N9e): a VNC viewer's pointer (VNCSRV.PRG, through GEM.PRG): to where it is, then its buttons,
- * kept apart from the mouse's as OpenTOS's remote ones were (rem_b) */
+/* N9e: a VNC viewer's pointer (VNCSRV.PRG, through GEM.PRG): to where it is, then its buttons,
+ * kept apart from the mouse's as the bare-metal edition's remote ones were (rem_b) */
 void vdi_mouse_remote(int x, int y, int b)
 {
     mtx_lock(&mo.lock);
@@ -246,11 +246,10 @@ static int mouse_thread(void *arg)
             if (!moved_yet)
                 move_by(o[0], o[1]);
         }
-        /* a remote viewer's pointer (VNC, OpenTOS's 0x23B, its D68; OpenTOS's
+        /* a remote viewer's pointer (VNC, the bare-metal edition's 0x23B, its D68; its
          * Sremote 4, C9d): where it is, its buttons' states in turn as
-         * HID$'s; a machine with no mouse of its own has it too.  GemBSD:
+         * HID$'s; a machine with no mouse of its own has it too.  Since the NetBSD edition:
          * VNC's pointer comes through GEM.PRG (vdi_mouse_remote, N9e) */
-#ifndef __GEMBSD__
         struct {
             int64_t x, y, buttons, changes;
             int32_t cx[15], cy[15];
@@ -285,7 +284,6 @@ static int mouse_thread(void *arg)
             }
             move_by(q.x - mo.x, q.y - mo.y);
         }
-#endif
         mtx_unlock(&mo.lock);
     }
     return 0;
@@ -297,7 +295,7 @@ static int mouse_thread(void *arg)
  * it is, v_hide_c, v_show_c and vsc_form ask the server and wait for it. */
 static struct gem_state *gem;
 
-/* GemBSD: the program's connection to GEM.PRG (gemsys.c), not in the server itself */
+/* the program's connection to GEM.PRG (gemsys.c), not in the server itself */
 static int under_gem(void)
 {
     struct gem_state *g = gemsys_gem(NULL);
@@ -339,7 +337,7 @@ void vdi_input_start(void)
     mo.hid = -1;
     if (under_gem())
         return;                             /* GEM.PRG's mouse (G5b) */
-    /* MOUSE: is the machine's mouse (one program's at a time: OpenTOS's own
+    /* MOUSE: is the machine's mouse (one program's at a time: the bare-metal edition's own
      * pointer stands still meanwhile) */
     mo.hid = Fopen("MOUSE:", 0);
     if (thrd_create(&mo.thread, mouse_thread, NULL) == thrd_success)

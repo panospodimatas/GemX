@@ -1,5 +1,5 @@
 /*
- * plot.c - NetSurf on OpenTOS: the plotters, on cairo
+ * plot.c - NetSurf's embedding: the plotters, on cairo
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.

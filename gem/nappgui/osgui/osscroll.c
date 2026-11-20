@@ -1,6 +1,6 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D64): scroll bars.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D64): scroll bars.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: osscroll.c
  *
@@ -15,12 +15,12 @@
  * moves the control's content and asks it to be drawn again.
  */
 
-#include "osscroll_opentos.inl"
-#include "oscontrol_opentos.inl"
-#include "osgui_opentos.inl"
-#include "osglobals_opentos.inl"
-#include "ospanel_opentos.inl"
-#include "oswindow_opentos.inl"
+#include "osscroll_gemx.inl"
+#include "oscontrol_gemx.inl"
+#include "osgui_gemx.inl"
+#include "osglobals_gemx.inl"
+#include "ospanel_gemx.inl"
+#include "oswindow_gemx.inl"
 #include "../osscroll.inl"
 #include "../osscrolls.inl"
 #include "../oscontrol.inl"

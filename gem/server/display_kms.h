@@ -1,4 +1,4 @@
-/* GemBSD -- GEM.PRG's display on DRM/KMS (display_kms.c, N12).
+/* GemX -- GEM.PRG's display on DRM/KMS (display_kms.c, N12).
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #ifndef GEM_DISPLAY_KMS_H

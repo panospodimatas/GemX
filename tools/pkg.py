@@ -1,4 +1,4 @@
-# pkg.py - Gem-X's packages, cross-built on the Windows host (D4, D5; X2)
+# pkg.py - GemX's packages, cross-built on the Windows host (D4, D5; X2)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -37,7 +37,7 @@ S = sysroot.SYSROOT
 TARGET = sysroot.TARGET
 LOADER = '/System/lib/' + arch.LOADER
 
-# every Gem-X program (plan section 9); _FORTIFY_SOURCE through fortify-headers once installed
+# every GemX program (plan section 9); _FORTIFY_SOURCE through fortify-headers once installed
 HARDEN = ('-O2 -fstack-protector-strong -fstack-clash-protection -ftrivial-auto-var-init=zero -fPIC')
 # arm64: atomics inline, not compiler-rt's helpers (libtool links C++ libraries with -nostdlib, so a
 # helper is left to the program, where it is hidden: Geany); the Pi 4's A72 has no LSE to choose anyway
@@ -94,12 +94,12 @@ RECIPES = {
     'readline': {'style': 'autoconf', 'configure': [
         '--disable-static', '--enable-multibyte', '--with-curses', 'bash_cv_termcap_lib=libncursesw'],
         'deps': ['ncurses']},
-    # the person's shell (GemBSD D12): cports' options
+    # the person's shell (the NetBSD edition's D12): cports' options
     'bash': {'style': 'autoconf', 'configure': [
         '--without-bash-malloc', '--with-curses', '--with-installed-readline', '--disable-nls',
         'gl_cv_func_working_acl_get_file=yes', 'ac_cv_lib_error_at_line=no', 'ac_cv_header_sys_cdefs_h=no'],
         'deps': ['ncurses', 'readline']},
-    # keys-only SSH (GemBSD D9): cports' options without PAM, Kerberos, security keys, X11
+    # keys-only SSH (the NetBSD edition's D9): cports' options without PAM, Kerberos, security keys, X11
     'openssh': {'style': 'autoconf', 'configure': [
         '--datadir=/usr/share/ssh', '--sysconfdir=/etc/ssh', '--disable-wtmp', '--disable-utmp',
         '--without-selinux', '--without-rpath', '--without-zlib-version-check', '--with-mantype=doc',
@@ -230,7 +230,7 @@ RECIPES = {
         '--disable-gtkdoc-header', '--disable-binreloc', '--disable-static'],
         'install': ['desktop_DATA='],       # (its .desktop is msgfmt's, which the host lacks; GEM has bundles)
         'deps': ['gtk3']},
-    # Midnight Commander (cports' options but S-Lang for its screen, as GemBSD: it knows xterm without a
+    # Midnight Commander (cports' options but S-Lang for its screen, as in the NetBSD edition: it knows xterm without a
     # terminfo database; no gpm)
     'slang': {'style': 'autoconf', 'in_tree': True, 'configure': ['--without-x', '--without-png', '--without-pcre',
                                                                '--without-onig', '--without-iconv', '--without-z',
@@ -242,8 +242,8 @@ RECIPES = {
                                             '--disable-static'],
            'deps': ['glib', 'slang', 'libssh2', 'e2fsprogs']},
     # ---- X7: the GPU ----
-    # Mesa without LLVM (GemBSD's options, N12): crocus and softpipe, EGL with the gemx platform (GL in GEM
-    # windows: recipes/mesa, GemBSD's patches -- crocus's OpenCL helper hand-written, no mesa_clc), GLES, GBM
+    # Mesa without LLVM (the NetBSD edition's options, N12): crocus and softpipe, EGL with the gemx platform (GL in GEM
+    # windows: recipes/mesa, the NetBSD edition's patches -- crocus's OpenCL helper hand-written, no mesa_clc), GLES, GBM
     'mesa': {'style': 'meson', 'meson': [
         '-Db_ndebug=true', '-Dvulkan-drivers=', '-Dplatforms=gemx',
         '-Degl-native-platform=gemx', '-Degl=enabled', '-Dgles1=disabled', '-Dgles2=enabled', '-Dopengl=true',
@@ -272,7 +272,7 @@ RECIPES = {
                                                   '--disable-man-doc', '--disable-python', '--disable-static'],
                  'deps': ['libnftnl', 'libedit']},
     # ---- X9: network, media, printing ----
-    # Wi-Fi: netlink's library and wpa_supplicant (cports' versions; the build's .config Gem-X's own:
+    # Wi-Fi: netlink's library and wpa_supplicant (cports' versions; the build's .config GemX's own:
     # nl80211, WPA2/WPA3, enterprise EAP, the control socket and AP mode; no D-Bus, smart cards, P2P, WPS)
     # (configure looks for flex and bison without .exe: named whole)
     'libnl': {'style': 'autoconf', 'configure': [
@@ -283,7 +283,7 @@ RECIPES = {
     # X9e: the Developer component's make (tools/devkit.py): GNU make, the source the host's make is built from
     'make': {'style': 'autoconf', 'pin': ('host', 'make-4.4.1'), 'configure': ['--without-guile', '--disable-nls'],
              'deps': ['fortify-headers']},
-    # ---- X10a: WPE WebKit's libraries (GemBSD N12b's versions; cports' options) ----
+    # ---- X10a: WPE WebKit's libraries (the NetBSD edition's N12b versions; cports' options) ----
     'libjpeg-turbo': {'style': 'cmake', 'cmake': ['-DENABLE_STATIC=OFF', '-DWITH_JAVA=OFF',
                                                   '-DWITH_SIMD=OFF']},     # (SIMD needs nasm)
     'libwebp': {'style': 'cmake', 'cmake': ['-DBUILD_SHARED_LIBS=ON', '-DWEBP_BUILD_ANIM_UTILS=OFF',
@@ -319,7 +319,7 @@ RECIPES = {
     'dicts': {'style': 'custom', 'pin': ('libreoffice-26.8.3', 'dictionaries')},
     # X11d0: IANA's time zones, compiled, in /usr/share/zoneinfo (musl's /etc/localtime, libical's zones)
     'tzdata': {'style': 'custom', 'pin': ('tzdata', 'tzdata-')},
-    # ---- X11b: Numbers -- goffice and Gnumeric (D23; GemBSD's N17b1): GTK 3, no Python, Perl or databases ----
+    # ---- X11b: Numbers -- goffice and Gnumeric (D23; the NetBSD edition's N17b1): GTK 3, no Python, Perl or databases ----
     'goffice': {'style': 'autoconf', 'configure': ['--disable-static', '--disable-introspection', '--with-gtk',
                                                   '--without-lasem', '--with-config-backend=keyfile',
                                                   ] + INTLTOOL,
@@ -336,7 +336,7 @@ RECIPES = {
                                'PERL=' + os.path.join(hostw.HOST, 'bin', 'intltool-perl').replace(chr(92), '/'),
                                'HELP_LINGUAS='],     # (GNOME Help's translations: no itstool, no Yelp)
                  'deps': ['goffice']},
-    # ---- X11b2: Pages -- wv and AbiWord without configure (tools/abiword.py; GemBSD's N17b2) ----
+    # ---- X11b2: Pages -- wv and AbiWord without configure (tools/abiword.py; the NetBSD edition's N17b2) ----
     'wv': {'style': 'custom', 'deps': ['libgsf', 'libxml2', 'glib']},
     'abiword': {'style': 'custom', 'deps': ['wv', 'goffice', 'enchant', 'librsvg', 'libxslt', 'fribidi', 'gtk3',
                                             'libjpeg-turbo', 'libpng']},
@@ -377,8 +377,8 @@ RECIPES = {
         '--without-lz4', '--without-zstd', '--without-lzo2', '--without-libb2', '--without-nettle',
         '--without-mbedtls', '--without-cng', '--enable-acl', '--enable-xattr'],
         'deps': ['zlib-ng', 'bzip2', 'xz', 'openssl', 'acl', 'attr']},
-    # ---- X11c: Mail -- Claws Mail 4.3.1 on GnuTLS (nettle, GMP) and libetpan; GemBSD's N17c ----
-    # GMP's C alone (pkgsrc's generic MPN_PATH, as GemBSD's); its table generators built for the host and run
+    # ---- X11c: Mail -- Claws Mail 4.3.1 on GnuTLS (nettle, GMP) and libetpan; the NetBSD edition's N17c ----
+    # GMP's C alone (pkgsrc's generic MPN_PATH, as the NetBSD edition's); its table generators built for the host and run
     'gmp': {'style': 'autoconf', 'pre': 'm4', 'configure': ['--disable-static', '--disable-assembly', '--disable-cxx',
                                                            '--without-readline']},
     # nettle's x86-64 assembly kept (m4), chosen at run time; no OpenSSL glue, no manual
@@ -462,7 +462,7 @@ RECIPES = {
                                             '-Dgssapi=disabled', '-Dntlm=disabled', '-Dbrotli=enabled',
                                             '-Dpkcs11_tests=disabled', '-Dtls_check=false'],
                 'deps': ['glib', 'glib-networking', 'libpsl', 'nghttp2', 'sqlite', 'brotli']},
-    # ---- X10b: GStreamer 1.28.6 (GemBSD N12b5's choices; ALSA in place of OSS, VA-API's decoders, gst-libav's
+    # ---- X10b: GStreamer 1.28.6 (the NetBSD edition's N12b5 choices; ALSA in place of OSS, VA-API's decoders, gst-libav's
     #      FFmpeg for the rest) ----
     'gstreamer': {'style': 'meson', 'meson': [
         '-Dtests=disabled', '-Dexamples=disabled', '-Dbenchmarks=disabled', '-Dintrospection=disabled',
@@ -489,7 +489,7 @@ RECIPES = {
         'deps': ['gst-plugins-base', 'libva', 'libdrm']},
     'gst-libav': {'style': 'meson', 'meson': ['-Ddoc=disabled', '-Dtests=disabled'],
                   'deps': ['gst-plugins-base', 'ffmpeg']},
-    # the system's OpenSSL 3 (D9 of GemBSD carried over); the host tools pin its source
+    # the system's OpenSSL 3 (the NetBSD edition's D9 carried over); the host tools pin its source
     'openssl': {'style': 'custom', 'pin': ('host', 'openssl-3.6.5'), 'deps': ['zlib-ng']},
 }
 
@@ -595,7 +595,7 @@ def libedit_post(src, obj, dest, env):
 
 
 # GLib's tools that GTK's setups run on the build machine (X6): glib-mkenums and glib-genmarshal are Python
-# scripts GLib's build makes, kept in host\glib; glib-compile-resources is tools/gresources.py (GemBSD's).  The
+# scripts GLib's build makes, kept in host\glib; glib-compile-resources is tools/gresources.py (the NetBSD edition's).  The
 # cross file names them ([binaries]: meson's gnome module looks there first).
 HOST_GLIB = os.path.join(hostw.HOST, 'glib')
 
@@ -636,7 +636,7 @@ HOOKS = {'ncurses_post': ncurses_post, 'libedit_post': libedit_post, 'glib_tools
 
 
 def sdl3_gem(src, env):
-    """X5h: SDL's GEM video driver (gem/sdl3/SDL_gemvideo.c, OpenTOS's and GemBSD's) as SDL's private one
+    """X5h: SDL's GEM video driver (gem/sdl3/SDL_gemvideo.c, the bare-metal and NetBSD editions') as SDL's private one
     (SDL_VIDEO_DRIVER_PRIVATE, PRIVATE_bootstrap, the first SDL tries): put beside the dummy driver,
     whose folder SDL's CMake takes whole; libSDL3 then needs libaes, libvdi and libtos (tools/gemx.py's,
     built first)."""
@@ -654,7 +654,7 @@ def sdl3_gem(src, env):
 
 
 def gtk3_gem(src, env):
-    """X6: GDK's GEM backend (gem/gdk, GemBSD's) as gdk/gemx and GTK's side of GEM (gem/gtk) as gtk/gemx,
+    """X6: GDK's GEM backend (gem/gdk, the NetBSD edition's) as gdk/gemx and GTK's side of GEM (gem/gtk) as gtk/gemx,
     each with a meson.build of its own; recipes/gtk3/gemx-backend.patch wires them in (gemx_backend).
     GEM's libraries are found by the backend's meson.build (tools/gemx.py's, built first)."""
     import gemx
@@ -669,7 +669,7 @@ def gtk3_gem(src, env):
         shutil.copytree(os.path.join(REPO, 'gem', side), d)
     cs = lambda side: ', '.join("'%s'" % f for f in sorted(os.listdir(os.path.join(src, side, 'gemx'))) if f.endswith('.c'))
     open(os.path.join(src, 'gdk', 'gemx', 'meson.build'), 'w', newline='\n').write(
-        "# Gem-X (X6): GDK's GEM backend, written by tools/pkg.py's gtk3_gem\n"
+        "# GemX (X6): GDK's GEM backend, written by tools/pkg.py's gtk3_gem\n"
         "gdk_gemx_sources = files(%s)\n"
         "gdk_gemx_deps = [cc.find_library('aes', dirs: ['%s']), cc.find_library('vdi', dirs: ['%s']),\n"
         "                 cc.find_library('tos', dirs: ['%s'])]\n"
@@ -679,7 +679,7 @@ def gtk3_gem(src, env):
         "  link_args: common_ldflags,\n"
         "  dependencies: [gdk_deps, gdk_gemx_deps])\n" % (cs('gdk'), fw(gout), fw(gout), fw(tout)))
     open(os.path.join(src, 'gtk', 'gemx', 'meson.build'), 'w', newline='\n').write(
-        "# Gem-X (X6): GTK's side of GEM, written by tools/pkg.py's gtk3_gem\n"
+        "# GemX (X6): GTK's side of GEM, written by tools/pkg.py's gtk3_gem\n"
         "gtk_gemx_sources = files(%s)\n"
         "gtk_deps += gdk_gemx_deps\n" % cs('gtk'))
     inc = ['-I' + fw(os.path.join(REPO, *d.split('/'))) for d in ('gem/lib/aes', 'gem/lib/vdi', 'gem/lib/sys',
@@ -715,7 +715,7 @@ def placebo_ff(src, env):
 
 
 def hwdata_pnp(src, env):
-    """libdisplay-info's PnP vendor table from hwdata's pnp.ids (a build input only: no hwdata on Gem-X), put beside
+    """libdisplay-info's PnP vendor table from hwdata's pnp.ids (a build input only: no hwdata on GemX), put beside
     its meson.build in place of /usr/share/hwdata's"""
     shutil.copyfile(os.path.join(unpack('hwdata'), 'pnp.ids'), os.path.join(src, 'pnp.ids'))
     mb = os.path.join(src, 'meson.build')
@@ -734,7 +734,7 @@ def build_ca(src, obj, dest, env, runner):
 
 
 def build_ffmpeg(src, obj, dest, env, runner):
-    """FFmpeg (X7, vid0): its own configure run by busybox's sh, cross-compiling for Gem-X -- VA-API (the
+    """FFmpeg (X7, vid0): its own configure run by busybox's sh, cross-compiling for GemX -- VA-API (the
     GPU's decoders and encoders, libva), libdrm, zlib, the native codecs; no assembly (FFmpeg's x86 asm wants
     nasm, which the Windows host lacks), no autodetection (what is there is named); the ffmpeg and ffprobe
     programs"""
@@ -780,7 +780,7 @@ def build_sqlite(src, obj, dest, env, runner):
 
 def build_icu(src, obj, dest, env, runner):
     """ICU 78 (X10a, WebKit's): first a build for Windows (its tools: icupkg, pkgdata, genrb ... the cross build
-    runs them), then Gem-X's with --with-cross-build; the data as one archive, icudt78l.dat in
+    runs them), then GemX's with --with-cross-build; the data as one archive, icudt78l.dat in
     /usr/share/icu/78.3 (ICU's prebuilt data, source/data/in), not a library made from generated assembly."""
     fw = lambda p: p.replace('\\', '/')
     bb = os.path.join(hostw.BIN, 'busybox.exe')
@@ -823,7 +823,7 @@ def build_icu(src, obj, dest, env, runner):
     runner([make, 'install', 'DESTDIR=' + fw(dest)], obj, env)
 
 
-# ---- X10c: WPE WebKit 2.54.2 (GemBSD N12b's options; recipes/wpe: its patches kept for the Windows host,
+# ---- X10c: WPE WebKit 2.54.2 (the NetBSD edition's N12b options; recipes/wpe: its patches kept for the Windows host,
 #      the JIT build's includes, Skia's sources, printing) ----
 WPE_OPTS = '''-DPORT=WPE -DENABLE_WPE_PLATFORM=ON -DENABLE_WPE_PLATFORM_DRM=OFF -DENABLE_WPE_PLATFORM_HEADLESS=ON
 -DENABLE_WPE_PLATFORM_WAYLAND=OFF -DENABLE_WPE_LEGACY_API=OFF -DENABLE_WPE_QT_API=OFF -DUSE_ATK=OFF -DUSE_FLITE=OFF
@@ -841,7 +841,7 @@ WPE_OPTS = '''-DPORT=WPE -DENABLE_WPE_PLATFORM=ON -DENABLE_WPE_PLATFORM_DRM=OFF 
 -DBWRAP_EXECUTABLE=/System/bin/bwrap -DDBUS_PROXY_EXECUTABLE=/System/libexec/xdg-dbus-proxy'''.split()
 # X14: libpas (WebKit's own allocator, USE_SYSTEM_MALLOC off), the separated W^X heap (recipes/wpe 13-15), the
 # bubblewrap sandbox (16; bwrap and libseccomp).  xdg-dbus-proxy is not built: WebKit runs it only for a D-Bus
-# session bus or accessibility's, and Gem-X has neither.
+# session bus or accessibility's, and GemX has neither.
 
 
 def host_unifdef():
@@ -886,7 +886,7 @@ def glib_launchers():
     """GLib's tools for CMake's custom commands, run by name through cmd.exe (WebKit's enum types, resources):
     tools/winhost/launch.c's program copied as NAME.exe beside NAME.cmdline (Python, -I, the script) -- a .bat
     would cut its arguments at a newline, and a .bat run from CMake's own .bat without "call" never comes back
-    (GemBSD N12b).  The folder, for the front of the PATH."""
+    (the NetBSD edition's N12b).  The folder, for the front of the PATH."""
     out = os.path.join(OBJ, 'glib-launchers')
     os.makedirs(out, exist_ok=True)
     launch = os.path.join(hostw.BIN, 'launch.exe')
@@ -945,7 +945,7 @@ def build_wpe(src, obj, dest, env, runner):
 
 
 def build_mime(src, obj, dest, env, runner):
-    """shared-mime-info 2.4's MIME types (X10d; GemBSD's N12b) as the text files of a MIME database in
+    """shared-mime-info 2.4's MIME types (X10d; the NetBSD edition's N12b) as the text files of a MIME database in
     /usr/share/mime: globs2, globs, aliases, subclasses, types, generic-icons, written from its
     freedesktop.org.xml as update-mime-database writes them -- that program (C++) is not built; GIO's and
     WebKit's xdgmime read these files when there is no mime.cache.  No magic file: types by name only."""
@@ -974,7 +974,7 @@ def build_mime(src, obj, dest, env, runner):
     write('generic-icons', sorted(icons), header=False)
 
 
-# ---- X11a: librsvg 2.62, the Rust one (D23; GemBSD's N17a) ----
+# ---- X11a: librsvg 2.62, the Rust one (D23; the NetBSD edition's N17a) ----
 PIXBUF_LOADERS = '/usr/lib/gdk-pixbuf-2.0/2.10.0'
 # the SVG loader's lines in loaders.cache, as gdk-pixbuf-query-loaders writes them from the loader's fill_info
 SVG_LOADER = '''"%s/loaders/libpixbufloader_svg.so"
@@ -1064,11 +1064,11 @@ def build_rsvg(src, obj, dest, env, runner):
     loader = os.path.join(target, rust.TARGET, 'release', 'libpixbufloader_svg.so')
     put(dest, PIXBUF_LOADERS[1:] + '/loaders/libpixbufloader_svg.so', open(loader, 'rb').read())
     put(dest, PIXBUF_LOADERS[1:] + '/loaders.cache',
-        ("# Gem-X: gdk-pixbuf's modules (tools/pkg.py build_rsvg)\n\n" + SVG_LOADER).encode())
+        ("# GemX: gdk-pixbuf's modules (tools/pkg.py build_rsvg)\n\n" + SVG_LOADER).encode())
 
 
 def build_hunspell(src, obj, dest, env, runner):
-    """Hunspell 1.7.3 (X11a; GemBSD's way): the release tarball has no configure, and the library needs no
+    """Hunspell 1.7.3 (X11a; the NetBSD edition's way): the release tarball has no configure, and the library needs no
     configuration header -- its sources (Makefile.am's list) compiled as libhunspell-1.7.so.0, hunvisapi.h written
     with its symbols' visibility on; the headers and .pc"""
     import re
@@ -1095,7 +1095,7 @@ def build_hunspell(src, obj, dest, env, runner):
         b'Libs: -L${libdir} -lhunspell-1.7\nCflags: -I${includedir}/hunspell\n')
 
 
-# LibreOffice's Hunspell dictionaries for Gem-X's languages (GemBSD's N17a list): (folder, stem, the name installed)
+# LibreOffice's Hunspell dictionaries for GemX's languages (the NetBSD edition's N17a list): (folder, stem, the name installed)
 DICTS = [('ar', 'ar', 'ar'), ('ca', 'dictionaries/ca', 'ca'), ('cs_CZ', 'cs_CZ', 'cs_CZ'), ('da_DK', 'da_DK', 'da_DK'),
          ('de', 'de_DE_frami', 'de_DE'), ('de', 'de_AT_frami', 'de_AT'), ('de', 'de_CH_frami', 'de_CH'),
          ('el_GR', 'el_GR', 'el_GR'), ('en', 'en_US', 'en_US'), ('en', 'en_GB', 'en_GB'), ('es', 'es_ES', 'es_ES'),
@@ -1143,7 +1143,7 @@ def build_tzdata(src, obj, dest, env, runner):
     print('pkg: tzdata: %d files' % n)
 
 
-WPA_CONFIG = '''# Gem-X's wpa_supplicant (X9a): tools/pkg.py writes this as wpa_supplicant/.config
+WPA_CONFIG = '''# GemX's wpa_supplicant (X9a): tools/pkg.py writes this as wpa_supplicant/.config
 CONFIG_DRIVER_NL80211=y
 CONFIG_LIBNL32=y
 CONFIG_DRIVER_WIRED=y
@@ -1179,7 +1179,7 @@ CONFIG_AP=y
 
 
 def build_wpa_supplicant(src, obj, dest, env, runner):
-    """wpa_supplicant and wpa_cli: its Makefile with Gem-X's .config (cports builds it the same way)."""
+    """wpa_supplicant and wpa_cli: its Makefile with GemX's .config (cports builds it the same way)."""
     make = os.path.join(hostw.BIN, 'make.exe')
     fw = lambda p: p.replace('\\', '/')
     w = os.path.join(src, 'wpa_supplicant')
@@ -1266,7 +1266,7 @@ def tool_env():
     fw = lambda p: p.replace('\\', '/')
     # the runtime and linker choice live in CC (libtool drops --rtlib and -fuse-ld from link lines);
     # -Qunused-arguments keeps the link-only flags quiet on compiles, else -Werror checks fail;
-    # Gem-X's loader too (a link line without LDFLAGS got clang's /lib/ld-musl-x86_64.so.1: libxo's xo)
+    # GemX's loader too (a link line without LDFLAGS got clang's /lib/ld-musl-x86_64.so.1: libxo's xo)
     base = ('--target=%s --sysroot=%s -resource-dir=%s --rtlib=compiler-rt --unwindlib=libunwind '
             '-fuse-ld=lld -Qunused-arguments -Wl,--dynamic-linker=%s' % (TARGET, fw(S), fw(sysroot.RESOURCE), LOADER))
     fortify = os.path.join(S, 'usr', 'include', 'fortify')
@@ -1362,7 +1362,7 @@ def unpack(name):
 
 def drop_runpath(path):
     """An ELF file's DT_RPATH/DT_RUNPATH entries removed, the rest of .dynamic moved up (what
-    patchelf --remove-rpath does): Gem-X's libraries are all in /System/lib, and meson keeps the
+    patchelf --remove-rpath does): GemX's libraries are all in /System/lib, and meson keeps the
     sysroot's lib folder as an install RUNPATH for libraries it found by their full path.
     True if the file changed."""
     with open(path, 'rb') as f:

@@ -1,6 +1,6 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D50, D53, D64): text views.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D50, D53, D64): text views.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: ostext.c
  *
@@ -30,10 +30,10 @@
  * (a line longer than the view, its wrap off, is cut).
  */
 
-#include "oscontrol_opentos.inl"
-#include "osgui_opentos.inl"
-#include "osglobals_opentos.inl"
-#include "osscroll_opentos.inl"
+#include "oscontrol_gemx.inl"
+#include "osgui_gemx.inl"
+#include "osglobals_gemx.inl"
+#include "osscroll_gemx.inl"
 #include "../ostext.h"
 #include "../ostext.inl"
 #include "../osscrolls.inl"

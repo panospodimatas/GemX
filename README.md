@@ -1,12 +1,12 @@
 <p align="center"><img src="doc/images/gemx-boot.png" alt="GemX: From MiNT and beyond !" width="100%"></p>
 
-# Gem-X
+# GemX
 
-GemBSD's system on the Linux kernel: the TOS layer, GEM, the Desktop and
-every GemBSD application, on Linux with musl, built with LLVM, hardened by
-default, several users, preemptive SMP, GPU 3D and accelerated video.
+The Atari's TOS, MiNT and GEM on the Linux kernel: the TOS layer, GEM, the Desktop
+and its applications, on Linux with musl, built with LLVM, hardened by default,
+several users, preemptive SMP, GPU 3D and accelerated video.
 
-The plan is `doc/plan.html` (also published as the "Gem-X Plan" artifact).
+The plan is `doc/plan.html` (also published as the "GemX Plan" artifact).
 
 ## What's in the box
 
@@ -51,7 +51,7 @@ somewhere to live.
 
 ## Layout
 
-- Sources live here (`ClaudeSpace\Gem-X`, synced). Nothing generated is
+- Sources live here (`ClaudeSpace\GemX`, synced). Nothing generated is
   committed or written here.
 - Everything builds on the Windows host (plan D5, v4); there is no build VM.
   QEMU only runs the gates.
@@ -83,8 +83,8 @@ Windows host build needs; `tools/` the build; `tests/` the gates.
 
 ## Licence
 
-GPL-2.0-or-later for Gem-X's own code. The Linux kernel is GPL-2.0-only;
+GPL-2.0-or-later for GemX's own code. The Linux kernel is GPL-2.0-only;
 musl is MIT; LLVM is Apache-2.0 with LLVM exceptions. In `third_party/`:
 Musashi and FlyDials are MIT; CF-Lib is LGPL-2.1; WinDom is LGPL. Each one
-keeps its own licence file and its README.OpenTOS, which lists OpenTOS's
+keeps its own licence file and its README.GemX, which lists the
 patches to it.

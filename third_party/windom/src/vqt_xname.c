@@ -28,7 +28,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "globals.h"
-#define vqt_xname wd_vqt_xname    /* OpenTOS: <vdi.h> has one (D99) */
+#define vqt_xname wd_vqt_xname    /* GemX: <vdi.h> has one (D99) */
 
 /*
  *	Appel custom des fonctions vqt_extname, vqt_xfntinfo,

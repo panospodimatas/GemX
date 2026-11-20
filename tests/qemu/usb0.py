@@ -4,7 +4,7 @@
 #
 #   py -I tests\qemu\usb0.py [DISK]
 #
-# GemBSD's usb0 on Linux.  tools/fat.py makes a FAT stick with no partition table, GATESTICK, holding
+# The NetBSD edition's usb0 on Linux.  tools/fat.py makes a FAT stick with no partition table, GATESTICK, holding
 # HELLO.TXT; tools/iso.py an ISO 9660 disc, GATECD.  A copy of the base0 disk (GEM off: the screen the gate
 # person's) boots with a display, an xHCI controller and an empty SATA CD drive; INIT starts MEDIAD.  The
 # Desktop runs under GEM.PRG /X.  Then, through QEMU's monitor:
@@ -102,7 +102,7 @@ def main(argv):
         return base0.ssh("printf 'eject %s\\n' | nc -U -N /run/mediad.sock" % path, timeout=30)[1].strip()
 
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         r, out = base0.ssh("/System/libexec/init status | grep '^mediad '", timeout=30)
         check('MEDIAD running (INIT\'s status)', re.search(r'^mediad on [1-9]\d* ', out, re.M), out)
@@ -117,9 +117,9 @@ def main(argv):
         check('the stick plugged in: /Media/GATESTICK, vfat, the person\'s (uid=1000), nosuid, nodev, noexec',
               line.split()[2:3] == ['vfat'] and all(o in opts.split(',') for o in ('nosuid', 'nodev', 'noexec')) and
               'uid=1000' in opts, line)
-        r, out = base0.ssh('cat /Media/GATESTICK/HELLO.TXT; echo written > "/Media/GATESTICK/From Gem-X.txt" && '
+        r, out = base0.ssh('cat /Media/GATESTICK/HELLO.TXT; echo written > "/Media/GATESTICK/From GemX.txt" && '
                            'ls /Media/GATESTICK', timeout=30)
-        check('HELLO.TXT read; a file with a long name written', HELLO.decode().strip() in out and 'From Gem-X.txt' in out,
+        check('HELLO.TXT read; a file with a long name written', HELLO.decode().strip() in out and 'From GemX.txt' in out,
               out)
         text = until(lambda: (lambda t: t if 'volume GATESTICK on the desktop' in t else '')(desk_log()), 20)
         check('the Desktop: GATESTICK\'s icon on the desktop', text, desk_log()[-500:])
@@ -138,7 +138,7 @@ def main(argv):
         time.sleep(2)
         plug()
         line = until(lambda: mounts('/Media/GATESTICK'), 40)
-        r, out = base0.ssh('cat "/Media/GATESTICK/From Gem-X.txt"', timeout=30)
+        r, out = base0.ssh('cat "/Media/GATESTICK/From GemX.txt"', timeout=30)
         check('plugged out and in again: mounted again, the file written before there', line and 'written' in out,
               line + out)
         unplug()

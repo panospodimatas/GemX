@@ -1,4 +1,4 @@
-Gem-X (X10c): ModernMediaControls.js joined by a CMake script from a list file: on a Windows build host the
+GemX (X10c): ModernMediaControls.js joined by a CMake script from a list file: on a Windows build host the
 cat's command line (every script's path) is longer than cmd.exe takes.
 
 --- a/Source/WebCore/CMakeLists.txt
@@ -7,7 +7,7 @@ cat's command line (every script's path) is longer than cmd.exe takes.
      "${WEBCORE_DIR}/Modules/modern-media-controls/media/media-controller.js"
  )
  
-+# Gem-X: the scripts' list in a file, joined by a CMake script -- on a Windows build host the cat's command line
++# GemX: the scripts' list in a file, joined by a CMake script -- on a Windows build host the cat's command line
 +# is longer than cmd.exe takes (8191 characters)
 +file(WRITE ${WebCore_DERIVED_SOURCES_DIR}/ModernMediaControls.list "${MODERN_MEDIA_CONTROLS_SCRIPTS}")
 +file(WRITE ${WebCore_DERIVED_SOURCES_DIR}/cat-list.cmake

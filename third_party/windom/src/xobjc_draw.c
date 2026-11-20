@@ -696,11 +696,11 @@ draw_disabled3D( int vdih, GRECT *grect, int border)
  *									 STANDARD 3D OBJECTS                                 *
  * ************************************************************************************* */
 
-#ifdef __OPENTOS__
+#ifdef __GEMX__
 void (ot_objc_styled)( short x, short y, short w, short h, unsigned type, unsigned flags, unsigned state, long spec,
                      short cx, short cy, short cw, short ch);       /* AES.SLB's: one object in the theme */
 /* the text without WinDom's shortcut mark ('['), its character's index, -1 none */
-static int opentos_strip( const char *s, char *out, int n) {
+static int gemx_strip( const char *s, char *out, int n) {
 	int at = -1, k = 0;
 	for( ; s && *s && k < n - 1; s++) {
 		if( *s == '[' && at < 0 && s[1]) { at = k; continue; }
@@ -710,7 +710,7 @@ static int opentos_strip( const char *s, char *out, int n) {
 	return at;
 }
 enum { OT_BUT3D, OT_BUTTON, OT_TITLE, OT_ULINE, OT_BOX, OT_TAB };
-static int opentos_draw( PARMBLK *pblk, int kind) {
+static int gemx_draw( PARMBLK *pblk, int kind) {
 	OBJECT *o = &pblk->pb_tree[pblk->pb_obj];
 	W_PARM *wp = (W_PARM *)pblk->pb_parm;
 	unsigned flags = (unsigned short)o->ob_flags, state = pblk->pb_currstate & 0xFF, type = wp->wp_type & 0xFF;
@@ -719,20 +719,20 @@ static int opentos_draw( PARMBLK *pblk, int kind) {
 	int sc, dy = 0;
 	switch( kind) {
 	case OT_BUT3D:
-		sc = opentos_strip( (char *)wp->wp_spec, text, sizeof( text)), spec = (long)text, type = G_BUTTON;
+		sc = gemx_strip( (char *)wp->wp_spec, text, sizeof( text)), spec = (long)text, type = G_BUTTON;
 		if( !(flags & 0x0600)) flags |= 0x0600;
 		if( sc >= 0 && sc < 0x7F) state |= 0x40 | ((unsigned)sc << 8);
 		break;
 	case OT_BUTTON:
-		sc = opentos_strip( (char *)wp->wp_spec, text, sizeof( text)), spec = (long)text, type = G_BUTTON;
+		sc = gemx_strip( (char *)wp->wp_spec, text, sizeof( text)), spec = (long)text, type = G_BUTTON;
 		state |= 0x40 | ((sc >= 0 ? 0x80 | (unsigned)sc : 0xFF) << 8);
 		break;
 	case OT_TITLE:                  /* WinDom's frame line the object's top, its title centred on it: MagiC's the title's top */
-		opentos_strip( (char *)wp->wp_spec, text, sizeof( text)), spec = (long)text, type = G_BUTTON;
+		gemx_strip( (char *)wp->wp_spec, text, sizeof( text)), spec = (long)text, type = G_BUTTON;
 		state |= 0x40 | (0xFE << 8), dy = 8;
 		break;
 	case OT_ULINE:
-		sc = opentos_strip( (char *)wp->wp_spec, text, sizeof( text)), spec = (long)text, type = G_STRING;
+		sc = gemx_strip( (char *)wp->wp_spec, text, sizeof( text)), spec = (long)text, type = G_STRING;
 		state |= 0x40 | ((sc >= 0 && sc < 16 ? (unsigned)sc : 0xFF) << 8);
 		break;
 	case OT_TAB:                    /* the AES's tab (OT_G_TAB): the shortcut in bits 8-14, under its page bit 15 */
@@ -740,7 +740,7 @@ static int opentos_draw( PARMBLK *pblk, int kind) {
 			type = 0xAE, spec = 0;
 			break;
 		}
-		sc = opentos_strip( (char *)wp->wp_spec, text, sizeof( text)), spec = (long)text, type = 0xAD;
+		sc = gemx_strip( (char *)wp->wp_spec, text, sizeof( text)), spec = (long)text, type = 0xAD;
 		state |= ((sc >= 0 && sc < 0x7F ? (unsigned)sc : 0x7F) << 8) | (pblk->pb_currstate & 0x8000);
 		break;
 	default:
@@ -755,8 +755,8 @@ static int opentos_draw( PARMBLK *pblk, int kind) {
 
 short __CDECL ub_ibox3d( PARMBLK *pblk) 
 {
-#ifdef __OPENTOS__
-	if( opentos_draw( pblk, OT_BOX)) return 0;
+#ifdef __GEMX__
+	if( gemx_draw( pblk, OT_BOX)) return 0;
 #endif
 	UDLIB_LOCAL short border;
 	UDLIB_LOCAL BFOBSPEC obspec;
@@ -791,8 +791,8 @@ short __CDECL ub_ibox3d( PARMBLK *pblk)
 
 short __CDECL ub_box3d( PARMBLK *pblk) 
 {
-#ifdef __OPENTOS__
-	if( opentos_draw( pblk, OT_BOX)) return 0;
+#ifdef __GEMX__
+	if( gemx_draw( pblk, OT_BOX)) return 0;
 #endif
 	UDLIB_LOCAL short border;
 	UDLIB_LOCAL BFOBSPEC obspec;
@@ -827,8 +827,8 @@ short __CDECL ub_box3d( PARMBLK *pblk)
 
 short __CDECL ub_boxchar3d( PARMBLK *pblk) 
 {
-#ifdef __OPENTOS__
-	if( opentos_draw( pblk, OT_BOX)) return 0;
+#ifdef __GEMX__
+	if( gemx_draw( pblk, OT_BOX)) return 0;
 #endif
 	static DRAW_TEXT_PARAMETERS dtp = {halign_center, valign_center, 0, 0};
 	
@@ -892,8 +892,8 @@ short __CDECL ub_boxchar3d( PARMBLK *pblk)
 
 short __CDECL ub_boxtext3d( PARMBLK *pblk) 
 {
-#ifdef __OPENTOS__
-	if( opentos_draw( pblk, OT_BOX)) return 0;
+#ifdef __GEMX__
+	if( gemx_draw( pblk, OT_BOX)) return 0;
 #endif
 	UDLIB_LOCAL DRAW_TEXT_PARAMETERS dtp;
 	
@@ -965,8 +965,8 @@ short __CDECL ub_boxtext3d( PARMBLK *pblk)
 
 short __CDECL ub_but3d( PARMBLK *pblk) 
 {
-#ifdef __OPENTOS__
-	if( opentos_draw( pblk, OT_BUT3D)) return 0;
+#ifdef __GEMX__
+	if( gemx_draw( pblk, OT_BUT3D)) return 0;
 #endif
 	static DRAW_TEXT_PARAMETERS dtp = {halign_center, valign_center, 0, 1};
 	
@@ -1057,9 +1057,9 @@ short __CDECL ub_but3d( PARMBLK *pblk)
  
 short __CDECL ub_button( PARMBLK *pblk)
 {
-#ifdef __OPENTOS__
+#ifdef __GEMX__
 	if( !(pblk->pb_tree[pblk->pb_obj].ob_flags & EXIT) || (pblk->pb_tree[pblk->pb_obj].ob_flags & RBUTTON)) {
-		opentos_draw( pblk, OT_BUTTON);
+		gemx_draw( pblk, OT_BUTTON);
 		return 0;
 	}
 #endif
@@ -1126,8 +1126,8 @@ short __CDECL ub_button( PARMBLK *pblk)
  */
  
 short __CDECL ub_boxtitle( PARMBLK* pblk) {
-#ifdef __OPENTOS__
-	if( opentos_draw( pblk, OT_TITLE)) return 0;
+#ifdef __GEMX__
+	if( gemx_draw( pblk, OT_TITLE)) return 0;
 #endif
 	static DRAW_TEXT_PARAMETERS dtp = {halign_left, valign_center, 1, 1};
 	
@@ -1197,8 +1197,8 @@ short __CDECL ub_boxtitle( PARMBLK* pblk) {
 
 short __CDECL ub_ulinetext( PARMBLK *pblk) 
 {
-#ifdef __OPENTOS__
-	if( opentos_draw( pblk, OT_ULINE)) return 0;
+#ifdef __GEMX__
+	if( gemx_draw( pblk, OT_ULINE)) return 0;
 #endif
 	static DRAW_TEXT_PARAMETERS dtp = {halign_left, valign_center, 1, 1};
 	
@@ -1297,8 +1297,8 @@ short __CDECL ub_boxcircle( PARMBLK *pblk)
 
 short __CDECL ub_onglet( PARMBLK *pblk) 
 {
-#ifdef __OPENTOS__
-	if( opentos_draw( pblk, OT_TAB)) return 0;
+#ifdef __GEMX__
+	if( gemx_draw( pblk, OT_TAB)) return 0;
 #endif
 	static DRAW_TEXT_PARAMETERS dtp = {halign_center, valign_center, 1, 1};
 

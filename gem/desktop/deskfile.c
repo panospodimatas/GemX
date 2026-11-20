@@ -1,4 +1,4 @@
-/* OpenTOS -- the Desktop: files moved and copied, the trash, installing applications (from desktop.c)
+/* GemX -- the Desktop: files moved and copied, the trash, installing applications (from desktop.c)
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #include "desktop_i.h"
@@ -175,7 +175,7 @@ int put_item(const struct item *it, const char *dir, int how)
             }
         }
     }
-    int same = same_volume(from, dir);              /* GemBSD: one file system, not one letter */
+    int same = same_volume(from, dir);              /* one file system, not one letter */
     int copy = how == PUT_COPY || (how == PUT_AS_DRIVES && !same);
     graf_mouse(BUSYBEE, NULL);
     int bad;
@@ -271,7 +271,7 @@ int is_apps_dir(const char *dir)
     size_t n = strlen(dir);
     while (n > 1 && dir[n - 1] == '/')
         n--;
-    /* N11b: the Applications volume's window (/Applications: AI_APPS, Gem-X D26) installs there */
+    /* N11b: the Applications volume's window (/Applications: AI_APPS, GemX D26) installs there */
     return (n == strlen(AI_APPS) && !strncasecmp(dir, AI_APPS, n)) || (n == 13 && !strncmp(dir, "/Applications", 13));
 }
 
@@ -374,7 +374,7 @@ int install_into_apps(const char *path, const char *shown)
         snprintf(a, sizeof(a), _("[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"), shown);
         break;
     case AI_E_OS:
-        snprintf(a, sizeof(a), _("[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"), shown, ai_detail());
+        snprintf(a, sizeof(a), _("[1][%.30s needs a later|GemX: %.10s.][ OK ]"), shown, ai_detail());
         break;
     case AI_E_NAME:
         snprintf(a, sizeof(a), _("[1][%.30s cannot be|an application's name.][ OK ]"), shown);

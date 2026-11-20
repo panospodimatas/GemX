@@ -1,5 +1,5 @@
-/* Gem-X -- GEM.PRG's keyboard: evdev's keys as the ST's, in the layout
- * in force (X5; GemBSD's keyb.c, N6c, plan D16).
+/* GemX -- GEM.PRG's keyboard: evdev's keys as the ST's, in the layout
+ * in force (X5; the NetBSD edition's keyb.c, N6c, plan D16).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * The keys are evdev's events, from every keyboard (/dev/input/event*
@@ -7,9 +7,9 @@
  * runs (EVIOCGRAB: the console doesn't see them too), read by GEM.PRG's
  * loop.  Linux's key codes are a PC keyboard's set-1 scan codes for the
  * main block and the keypad, other numbers for the keys after an E0
- * prefix: each becomes GemBSD's form (set 1; 0x80 + the code after E0),
+ * prefix: each becomes the NetBSD edition's form (set 1; 0x80 + the code after E0),
  * whatever the keyboard (PS/2, USB, virtio).  That becomes the ST's scan
- * code as OpenTOS's USB keyboard made it (bios/rpi64_usbad.c's table): the main block and
+ * code as the bare-metal edition's USB keyboard made it (bios/rpi64_usbad.c's table): the main block and
  * F1-F10 the same, the keypad the ST's (0x63-0x72), End Undo, the Menu
  * key Help, the 102nd key 0x60; PgUp, PgDn, F11, F12 nothing.  The scan code
  * becomes a character as EmuTOS's ikbd.c's convert_scancode does: the
@@ -19,7 +19,7 @@
  *
  * The layout is the _AKP cookie's (Ssystem; the Desktop's Settings set
  * it): US is built in (sys/tos/tos_keyb_us.h, EmuTOS's), the others are
- * OpenTOS's .KBD files in /System/GEM/share/keymaps (tools/mkkbd.py,
+ * the bare-metal edition's .KBD files in /System/GEM/share/keymaps (tools/mkkbd.py,
  * from EmuTOS's tables in gem/kbd).  The keys repeat as TOS's: 400 ms,
  * then every 33 ms.
  *
@@ -154,7 +154,7 @@ static const uint8_t *table(const uint8_t *b, size_t n, size_t *at, size_t want)
     return t;
 }
 
-/* a .KBD file (OpenTOS's O7d format, tools/mkkbd.py) into cur: 0, or -1 */
+/* a .KBD file (the bare-metal edition's O7d format, tools/mkkbd.py) into cur: 0, or -1 */
 static int load_kbd(const char *name)
 {
     char path[256];
@@ -224,7 +224,7 @@ static void layout_now(void)
 
 /* ---- the keys ---------------------------------------------------------------------- */
 
-/* HID usage (page 7) to the ST's scan code: OpenTOS's bios/rpi64_usbad.c (from bios/usb_hid.c, which
+/* HID usage (page 7) to the ST's scan code: the bare-metal edition's bios/rpi64_usbad.c (from bios/usb_hid.c, which
  * has the reasons); 0 none */
 static const uint8_t hid_to_atari[0x66] = {
     0, 0, 0, 0,
@@ -343,7 +343,7 @@ static int convert(int *sc)
             a = kb_switched ? cur.altnorm : cur.norm;
         ascii = a[scancode];
     }
-    if ((shifty & MODE_CTRL) && ascii >= 0x80) {   /* OpenTOS C6: Control and the Latin letter on the key */
+    if ((shifty & MODE_CTRL) && ascii >= 0x80) {   /* the bare-metal edition's C6: Control and the Latin letter on the key */
         UBYTE latin = cur.caps[scancode];
         if (latin && latin < 0x80)
             ascii = latin;
@@ -374,7 +374,7 @@ static int convert(int *sc)
     return ascii;
 }
 
-/* Linux's code for a key after E0 as set 1's 0x80 + the code (GemBSD's pckbd form), 0 none */
+/* Linux's code for a key after E0 as set 1's 0x80 + the code (the NetBSD edition's pckbd form), 0 none */
 static unsigned pc_code(unsigned code)
 {
     static const struct { uint16_t linux_code; uint8_t pc; } e0[] = {
@@ -466,7 +466,7 @@ static uint32_t unicode_of(int byte)
     byte &= 0xFF;
     if (byte < 0x80)
         return (uint32_t)byte;
-    if (cur_arabic) {                       /* ISO-8859-6 (OpenTOS C6's AR set); 0xFB its lam-alef */
+    if (cur_arabic) {                       /* ISO-8859-6 (the bare-metal edition's C6 AR set); 0xFB its lam-alef */
         if (byte == 0xFB)
             return 0xFEFB;
         if (byte == 0xA0 || byte == 0xA4 || byte == 0xAD)

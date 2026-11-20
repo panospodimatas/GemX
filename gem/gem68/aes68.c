@@ -1,4 +1,4 @@
-/* OpenTOS -- GEM68's TRAP #2: an Atari program's AES and VDI on OpenTOS's GEM
+/* GemX -- GEM68's TRAP #2: an Atari program's AES and VDI on GemX's GEM
  * (G11, design.md D77, D78).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -339,7 +339,7 @@ static int find_file(uint32_t name, char *path, size_t cap)
     for (const char *p = u; *p; p++)
         if (*p == '\\' || *p == '/' || *p == ':')
             b = p + 1;
-    snprintf(path, cap, "%s/%s", G.dir, b);         /* (Gem-X: beside the program, a Linux path) */
+    snprintf(path, cap, "%s/%s", G.dir, b);         /* (GemX: beside the program, a Linux path) */
     f = fopen(path, "rb");
     if (f) {
         fclose(f);

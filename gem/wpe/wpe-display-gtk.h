@@ -2,7 +2,7 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * Gem-X's platform module (wpe-platform-gemx.c) gives each view a GEM window of its own.  A GTK program
+ * GemX's platform module (wpe-platform-gemx.c) gives each view a GEM window of its own.  A GTK program
  * that shows pages in its own windows -- NetsurfWPE, NetSurf's GTK 3 front end with WPE as its engine --
  * takes this display instead: made in the program (not a GIO module), the program's primary display, each
  * view drawn into a widget the program chooses, its input from that widget's GDK events.

@@ -1,12 +1,12 @@
 /*
- * NAppGUI's draw2d on OpenTOS (G13): text laid out without Pango.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's draw2d on GEM (G13): text laid out without Pango.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: textlay.inl
  *
  */
 
-#include "draw2d_opentos.ixx"
+#include "draw2d_gemx.ixx"
 
 __EXTERN_C
 

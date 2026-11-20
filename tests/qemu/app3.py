@@ -1,4 +1,4 @@
-# app3.py - gate app3 (X11b2): Pages -- AbiWord 3.0.8 and wv 1.2.9 (GemBSD's N17b2 gate on Gem-X)
+# app3.py - gate app3 (X11b2): Pages -- AbiWord 3.0.8 and wv 1.2.9 (the NetBSD edition's N17b2 gate on GemX)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -6,7 +6,7 @@
 #
 # A copy of the base0 disk boots with a display.  As the gate person, over SSH:
 #   - /Applications/Pages.gbx: Pages.prg a link to /System/bin/abiword, its .inf and icon;
-#   - abiword --version: 3.0.8; its data (.ui files, the strings in Gem-X's languages, the templates);
+#   - abiword --version: 3.0.8; its data (.ui files, the strings in GemX's languages, the templates);
 #   - conversions with no display (abiword --to): an HTML page with a heading, bold words and a table made .docx
 #     (the OpenXML plugin), the .docx made .odt (OpenDocument), the .odt made text again -- the words and the
 #     table's cells kept, the bold and the table through the .odt's HTML; the font the document asks for;
@@ -25,7 +25,7 @@ import base0  # noqa: E402
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app3')
 GEM = '/System/GEM/libexec/GEM.PRG'
 DIR = '/home/gate/Documents/pages'
-HTML = (b'<html><body><h1>Quarterly report</h1>\n<p>Gem-X writes <b>bold words</b> and plain ones.</p>\n'
+HTML = (b'<html><body><h1>Quarterly report</h1>\n<p>GemX writes <b>bold words</b> and plain ones.</p>\n'
         b'<table border="1"><tr><td>Rent</td><td>1200</td></tr><tr><td>Food</td><td>450</td></tr></table>\n'
         b'<p>The end.</p></body></html>\n')
 WORD97 = os.path.join('D:\\claudelocal', 'gemx', 'src', 'pkg', 'abiword', 'test', 'wp', 'Word97Test.doc')
@@ -79,7 +79,7 @@ def main(argv):
         return len(set(px(x, y) for x in range(0, w, 4) for y in range(0, h, 4)))
 
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
         r, out = base0.ssh('B=/Applications/Pages.gbx; ls -l $B/Pages.prg; cat $B/Pages.inf; ls $B/RESOURCE', timeout=30)
         check('/Applications/Pages.gbx: Pages.prg (AbiWord), its .inf and icon',

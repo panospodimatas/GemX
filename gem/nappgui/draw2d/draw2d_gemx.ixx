@@ -1,20 +1,20 @@
 /*
- * NAppGUI's draw2d on OpenTOS (G13, design.md D64): GTK's cairo drawing,
+ * NAppGUI's draw2d on GEM (G13, design.md D64): GTK's cairo drawing,
  * text through cairo's FreeType fonts with no Pango, images by stb_image.
- * OpenTOS port, MIT (as NAppGUI's).
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
- * File: draw2d_opentos.ixx
+ * File: draw2d_gemx.ixx
  *
  */
 
-#ifndef __DRAWLIB_OPENTOS_IXX__
-#define __DRAWLIB_OPENTOS_IXX__
+#ifndef __DRAWLIB_GEMX_IXX__
+#define __DRAWLIB_GEMX_IXX__
 
 #include "../draw2d.ixx"
 #include <cairo.h>
 
-#if !defined(__OPENTOS__) && !defined(__GEMX__)
-#error This file is only for OpenTOS and Gem-X
+#if !defined(__GEMX__)
+#error This file is only for GemX
 #endif
 
 typedef enum _fillmode_t

@@ -1,4 +1,4 @@
-# OpenTOS (C9b5c) -- the desktop domain in Danish: OpenTOS's strings and OpenTOS's, translated.
+# GemX (C9b5c) -- the desktop domain in Danish: the Desktop's strings (first the bare-metal edition's), translated.
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -211,8 +211,8 @@ msgstr "Nu"
 msgid "At GEM's next start"
 msgstr "Ved næste start af GEM"
 
-msgid "The firmware's framebuffer, OpenTOS's GEM screen."
-msgstr "Firmwarens framebuffer, GEM-skærmen i OpenTOS."
+msgid "The firmware's framebuffer, GemX's GEM screen."
+msgstr "Firmwarens framebuffer, GEM-skærmen i GemX."
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
 msgstr "GEMVDI.PRG indstiller den, når GEM starter igen."
@@ -325,8 +325,8 @@ msgstr "Udskriftskø…"
 msgid "Enter Commands"
 msgstr "Indtast kommandoer"
 
-msgid "[0][OpenTOS|the GEM Desktop||OpenTOS and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][OpenTOS|GEM-skrivebordet||OpenTOS og GEM, 64-bit,|til Raspberry Pi][ OK ]"
+msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][GemX|GEM-skrivebordet||GemX og GEM, 64-bit,|til Raspberry Pi][ OK ]"
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
 msgstr "[1][Der er intet output at vise:|ingen konsol er åben.][ OK ]"
@@ -769,12 +769,12 @@ msgstr "[3][%.30s er signeret med en nøgle,|som denne computer ikke stoler på.
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
 msgstr "[3][%.30s passer ikke til sin|signatur: det er ændret efter|signeringen. Det er ikke|installeret.][ OK ]"
 
-msgid "[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"
-msgstr "[1][%.30s kræver et nyere|GemBSD: %.10s.][ OK ]"
+msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
+msgstr "[1][%.30s kræver et nyere|GemX: %.10s.][ OK ]"
 
 # Desk > About: the version and the credits
-msgid "[0][OpenTOS ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][OpenTOS ver. π (%s),|revision %s||GEM-skrivebordet, 64 bit,|til Raspberry Pi 3][ OK |Tak til]"
+msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][GemX ver. π (%s),|revision %s||GEM-skrivebordet, 64 bit,|til Raspberry Pi 3][ OK |Tak til]"
 
 msgid "Credits"
 msgstr "Tak til"

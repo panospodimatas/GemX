@@ -1,5 +1,5 @@
 /*
- * movies.c - MOVIES.PRG, Gem-X's player of films and sound (X11g; D23): libmpv in a NAppGUI window
+ * movies.c - MOVIES.PRG, GemX's player of films and sound (X11g; D23): libmpv in a NAppGUI window
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

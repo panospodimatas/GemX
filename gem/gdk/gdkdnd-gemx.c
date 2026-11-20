@@ -1,8 +1,8 @@
-/* gdkdnd-gemx.c -- GemBSD's drag and drop: the GdkDragContext class,
+/* gdkdnd-gemx.c -- GemX's drag and drop: the GdkDragContext class,
  * without a protocol yet.
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * GemBSD (N7d).  As Broadway's: a drag can be begun, so that GTK's code
+ * From the NetBSD edition (N7d).  As Broadway's: a drag can be begun, so that GTK's code
  * that starts one works, but it finds no window to drop on and ends with
  * nothing done.  Neither GEM's AP_DRAGDROP between programs nor drops
  * between the program's own windows are made yet.

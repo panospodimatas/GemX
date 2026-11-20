@@ -75,4 +75,4 @@ if __name__ == '__main__':
         sys.exit('usage: verity.py IMAGE')
     v = make(sys.argv[1])
     print(v)
-    print(table('gemx-a', 'PARTLABEL=Gem-X-A', v))
+    print(table('gemx-a', 'PARTLABEL=GemX-A', v))

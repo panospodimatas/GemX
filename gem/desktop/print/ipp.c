@@ -1,4 +1,4 @@
-/* GemBSD -- printing's IPP client (OpenTOS's progs/print, C9f3; GemBSD N9d).
+/* GemX -- printing's IPP client (the bare-metal edition's progs/print, C9f3; N9d).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * IPP/2.0 (RFC 8010, 8011) in HTTP/1.1 POSTs on a link (link.c): over TCP
@@ -198,7 +198,7 @@ static int post(const char *uri, struct buf *req, const char *file, struct answe
     int usb = l.kind == LINK_USB;
     snprintf(head, sizeof(head),
              "POST %s HTTP/1.1\r\nHost: %s:%d\r\nContent-Type: application/ipp\r\nContent-Length: %lld\r\n"
-             "User-Agent: OpenTOS PRINTD/1.0\r\n%s\r\n",
+             "User-Agent: GemX PRINTD/1.0\r\n%s\r\n",
              usb ? "/ipp/print" : u.path, usb ? "localhost" : u.host, usb ? 80 : u.port,
              (long long)req->n + fsize, usb ? "" : "Connection: close\r\n");
     int rc = link_send(&l, head, strlen(head)) || link_send(&l, req->b, req->n);

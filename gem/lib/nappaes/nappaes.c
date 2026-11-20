@@ -1,4 +1,4 @@
-/* OpenTOS -- NAPPAES.SLB: the widgets GEM's AES lacks (G6a, design.md D57,
+/* GemX -- NAPPAES.SLB: the widgets GEM's AES lacks (G6a, design.md D57,
  * D71).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -14,7 +14,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <osbind.h>                     /* OpenTOS (C9b6a): OpenTOS's <addos.h> */
+#include <osbind.h>                     /* C9b6a: the bare-metal edition's <addos.h> */
 #include <vdi.h>
 #include "nappaes_int.h"
 #include "gtkbox.h"
@@ -89,7 +89,7 @@ void bar(short x, short y, short w, short h, short pen)
 
 /* a raised (or pressed) edge just inside the rectangle, as the AES's */
 /* the gtk+ box style (theme metric box-style 1, lib/theme/gtkbox.h) and TOS4's (tosbox.h): each line in its own
- * colour.  Gem-X: filled in that colour itself, NVDI 5's vsf_fg_color in RGB (libvdi's vdix.c) -- OpenTOS retuned
+ * colour.  GemX: filled in that colour itself, NVDI 5's vsf_fg_color in RGB (libvdi's vdix.c) -- the bare-metal edition retuned
  * one palette entry (GTK_SCRATCH_PEN) for every line, vs_color then the bar, and rounded each channel to the
  * VDI's 0..1000 */
 static void gtk_put(void *ctx, int x, int y, int w, int h, struct theme_rgba c)
@@ -1324,7 +1324,7 @@ int nae_evnt(OBJECT *tree, EVNT *ev)
 
 static short form_do_owned(OBJECT *tree, short start);
 
-/* C9b6a: the screen and the mouse the dialog's while it runs, as TOS's form_do takes them (OpenTOS's
+/* C9b6a: the screen and the mouse the dialog's while it runs, as TOS's form_do takes them (the bare-metal edition's
  * aes_form_do too): a press where another program's window or the desktop is is the dialog's */
 short nae_form_do(OBJECT *tree, short start)
 {

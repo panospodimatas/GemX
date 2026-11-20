@@ -1,9 +1,9 @@
 /* xbsound.c - the XBIOS's sound: the Falcon's DMA sound and the ST's YM2149 (tos.hyp coverage; GEM68's
- * sound68.c moved here -- OpenTOS's lib/libc/sys/xbsound.c and ym2149.c, its D34)
+ * sound68.c moved here -- the bare-metal edition's lib/libc/sys/xbsound.c and ym2149.c, its D34)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * One engine for both kinds of program: a native one (recompiled for Gem-X: its buffers and Dosound's
+ * One engine for both kinds of program: a native one (recompiled for GemX: its buffers and Dosound's
  * lists in its own memory, its 16-bit samples in the machine's order) through __xbios, and GEM68's
  * Atari programs (the 68000's memory, 16-bit samples big-endian) through tos_xbsound with GEM68's
  * memory model (<xbsound.h>).  Played through <sound.h>'s streams (sound.c: ALSA).

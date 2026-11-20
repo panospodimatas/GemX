@@ -1,5 +1,5 @@
-/* Gem-X (GemBSD's) -- appinst: installs an application in /Applications, as a bundle NAME.gbx (first written for
- * OpenTOS as APPINST.PRG; GemBSD's paths, N9b).  /bin/appinst, a command (D10: no extension).
+/* GemX (the NetBSD edition's) -- appinst: installs an application in /Applications, as a bundle NAME.gbx (first written for
+ * the bare-metal edition as APPINST.PRG; the NetBSD edition's paths, N9b).  /bin/appinst, a command (D10: no extension).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  *   appinst [-y] [-q] SOURCE   SOURCE: a bundle NAME.gbx, a folder NAME holding NAME.PRG, or a
@@ -14,8 +14,8 @@
  * says yes to both (else, without a terminal, both are refused).  One whose
  * files do not match its signature is refused, always.  -q says only the
  * result's line.  The exit code is 0 when it was done, else the result's
- * number (appinst.h's enum ai_result).  -s (inbound services, as OpenTOS
- * had them) is not GemBSD's.
+ * number (appinst.h's enum ai_result).  -s (inbound services, as the bare-metal edition
+ * had them) is gone.
  *
  * N11c (D22): /Applications is root's.  Run by anyone else, appinst asks
  * for an admin's password -- -A NAME the admin (else the one running it),
@@ -134,7 +134,7 @@ int main(int argc, char **argv)
                 return 2;
             }
     }
-    if (svc) {                              /* -s, OpenTOS's services: not GemBSD's */
+    if (svc) {                              /* -s, the bare-metal edition's services: gone */
         usage();
         return 2;
     }

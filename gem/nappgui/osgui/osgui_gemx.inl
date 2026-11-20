@@ -1,19 +1,19 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13): what the whole library shares.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13): what the whole library shares.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
- * File: osgui_opentos.inl
+ * File: osgui_gemx.inl
  *
  */
 
-#include "osgui_opentos.ixx"
+#include "osgui_gemx.ixx"
 
 __EXTERN_C
 
 /* the library's VDI workstation (a virtual one of the AES's screen) */
 short _osgui_vh(void);
 
-/* OpenTOS: the program's ap_id (appl_init's) */
+/* Bare-metal edition: the program's ap_id (appl_init's) */
 short _osgui_ap_id(void);
 
 /* a text's size in the AES's own font (Noto Sans, 10 points, D53): the
@@ -26,7 +26,7 @@ int16_t _osgui_line_height(void);
 /* rect filled with color, clipped (the screen's coordinates) */
 void _osgui_fill(const GRECT *rect, const color_t color, const GRECT *clip);
 
-/* OpenTOS: rect filled with color but where holes are (screen rectangles
+/* Bare-metal edition: rect filled with color but where holes are (screen rectangles
  * that are drawn whole by what is there: a view, a panel) -- no colour
  * shown under them while they are drawn, which a slow view's render would
  * leave on the screen for a while */
@@ -48,7 +48,7 @@ vkey_t _osgui_vkey(const int16_t key);
 /* NAppGUI's modifiers of GEM's shift state */
 uint32_t _osgui_modifiers(const int16_t kstate);
 
-/* OpenTOS: the character (Unicode) of GEM's key word, 0 none (oskeychar.c) */
+/* Bare-metal edition: the character (Unicode) of GEM's key word, 0 none (oskeychar.c) */
 uint32_t _osgui_key_char(const int16_t key, const int16_t kstate);
 
 /* one round of events: wait up to ms for one, take it where it goes */
@@ -59,7 +59,7 @@ typedef void (*FPtr_osgui_idle)(void *data);
 
 void _osgui_set_idle(FPtr_osgui_idle func, void *data);
 
-/* OpenTOS: called on AP_LANG, the person's language chosen again (LANG the
+/* Bare-metal edition: called on AP_LANG, the person's language chosen again (LANG the
  * new one, the AES's): osapp's, which gives NAppGUI the language again */
 typedef void (*FPtr_osgui_lang)(void *data);
 

@@ -1,7 +1,7 @@
-OpenCon - OpenTOS console, standalone version
+OpenCon - GemX console, standalone version
 
 OpenCon is a basic but useful command-line interpreter, written from
-scratch by Roger Burrows in 2013 to replace the original OpenTOS CLI.
+scratch by Roger Burrows in 2013 to replace the original EmuTOS CLI.
 
 It requires approximately 30kB, works with plain TOS, and supports
 history, line editing and TAB completion for file names.  Command
@@ -36,6 +36,6 @@ show [<drive>]
     Show info for <drive> or current drive
 ------------------------------------------
 
-Like the rest of OpenTOS, OpenCon is Open Source, so any bugs in it can
-be (eventually) fixed.  Unlike the rest of OpenTOS, it is available only
+Like the rest of GemX, OpenCon is Open Source, so any bugs in it can
+be (eventually) fixed.  Unlike the rest of GemX, it is available only
 in English.

@@ -1,4 +1,4 @@
-/* Gem-X (GemBSD's) -- a bundle's signature checked: what APPINST and the Desktop share.  OpenTOS's
+/* GemX (the NetBSD edition's) -- a bundle's signature checked: what APPINST and the Desktop share.  The bare-metal edition's
  * progs/appinst/appsign.c (C12) on NetBSD's OpenSSL (D9: libcrypto in place of mbedTLS; N9b).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

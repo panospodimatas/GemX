@@ -1,4 +1,4 @@
-# app5.py - gate app5 (X11d2): Calendar, Gem-X's own (NAppGUI on libpim)
+# app5.py - gate app5 (X11d2): Calendar, GemX's own (NAppGUI on libpim)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -102,7 +102,7 @@ def main(argv):
             time.sleep(0.1)
 
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
         r, out = base0.ssh('B=/Applications/Calendar.gbx; ls $B; cat $B/Calendar.inf; ls $B/RESOURCE', timeout=30)
         check('/Applications/Calendar.gbx: Calendar.prg, its .inf and icon',

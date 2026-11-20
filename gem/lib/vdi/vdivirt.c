@@ -1,4 +1,4 @@
-/* OpenTOS -- VDI.SLB on a TOS program's own screen: G3c's bitplanes and
+/* GemX -- VDI.SLB on a TOS program's own screen: G3c's bitplanes and
  * palette (G4h, design.md D23, D33, D49).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -23,8 +23,8 @@
 
 #include "../sys/gemsys.h"
 
-/* OpenTOS (C9b3): the screen drawn through the shadow is the framebuffer
- * when it has 16 bits a pixel (RGB565, the Falcon's form -- while OpenTOS's
+/* The bare-metal edition (C9b3): the screen drawn through the shadow is the framebuffer
+ * when it has 16 bits a pixel (RGB565, the Falcon's form -- while its
  * own VDI is the screen's); a 32-bit one is drawn straight (vdi.c).  No
  * indexed screens, so no palette. */
 static int __ad_vscreen(void **base, unsigned *w, unsigned *h, unsigned *planes, size_t *line, int *rez)

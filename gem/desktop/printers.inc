@@ -1,4 +1,4 @@
-/* OpenTOS -- the Desktop's Settings, Printers (C9f3; OpenTOS's, its D117): included by desktop.c after
+/* GemX -- the Desktop's Settings, Printers (C9f3; the bare-metal edition's, its D117): included by desktop.c after
  * its Settings' helpers (st_add, ted, set_popup, set_redraw).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -7,7 +7,7 @@
  * (DNS-SD, progs/print/mdns.c) and adds the one picked; an address typed (ipp://, ipps://,
  * socket://, usb://) is added by Add -- an IPP printer's attributes asked (ipp.c), as PRINTD /ADD
  * does.  Below, the queue: its jobs as /var/spool/gem has them, their state and error, and Print
- * queue..., its window (queue.inc; OpenTOS's Options menu had it, OpenTOS's the Desktop menus have not).
+ * queue..., its window (queue.inc; the bare-metal edition's Options menu had it, the Desktop's menus have not).
  */
 
 /* the printers saved: the VDI's vs_printers, or (N11c: PRINTERS.INF the machine's, root's) its text through admind,
@@ -105,7 +105,7 @@ static void prn_page(short pg, short pw)
     by = (short)(by + 30);
     st_add(pg, G_STRING, 0, 0, (OBSPEC){ .free_string = s_addr }, 0, (short)(by + 2), 72, 18);
     /* the field as long as its box has room for (the system font's 8 pixels a character): its template's
-     * underline no further than the box (OpenTOS, C9f3; OpenTOS's 60 ran under Add) */
+     * underline no further than the box (the bare-metal edition, C9f3; its 60 ran under Add) */
     short aw = (short)(aes_text_width(s_add) + 16 > 56 ? aes_text_width(s_add) + 16 : 56);
     short fw = (short)(pw - 76 - aw - 8), nch = (short)(fw / 8 < 60 ? fw / 8 : 60);
     memset(st_prn_addr_text, 0, sizeof(st_prn_addr_text));
@@ -181,7 +181,7 @@ static void prn_test(void)
     vst_point(h, 24, &cw, &ch, &bw, &bh);
     vst_alignment(h, 0, 5, &ha, &va);
     char line[160];
-    snprintf(line, sizeof(line), "OpenTOS: a test page for %s", prn_list[prn_sel].name);
+    snprintf(line, sizeof(line), "GemX: a test page for %s", prn_list[prn_sel].name);
     v_gtext(h, (short)(m + dpi / 4), (short)(m + dpi / 4), line);
     vst_point(h, 12, &cw, &ch, &bw, &bh);
     v_gtext(h, (short)(m + dpi / 4), (short)(m + dpi), prn_list[prn_sel].uri);

@@ -1,22 +1,22 @@
-/* OpenTOS -- <gem.h>, gemlib's header for GEM programs (D86).
+/* GemX -- <gem.h>, gemlib's header for GEM programs (D86).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * A program written for gemlib, the GNU C binding library of the Atari's
  * AES and VDI, includes <gem.h> (or <gemx.h>, <mt_gem.h>, <mt_gemx.h>),
  * links with -lgem and builds unchanged: gemlib's names, numbers, types
- * and calls, on OpenTOS's own AES.SLB and VDI.SLB.  The code behind what
+ * and calls, on GemX's own AES.SLB and VDI.SLB.  The code behind what
  * this header declares beyond <aes.h> and <vdi.h> is GEMLIB.SLB (-lgem).
  *
- * Written for OpenTOS from gemlib's interface (its names and numbers; none
+ * Written for the bare-metal edition from gemlib's interface (its names and numbers; none
  * of gemlib's code): gemlib 0.44's, as WinDom and CF-Lib expect.
  *
  * - The mt_ calls take the caller's global[] last, for gemlib's threads;
- *   OpenTOS's AES keeps each program's own (_GemParBlk_global), so it is
+ *   GemX's AES keeps each program's own (_GemParBlk_global), so it is
  *   not needed: mt_appl_init and the resource calls copy it into the
  *   caller's array, the others leave it.
  * - global[]'s pointers are four words each, low first (abi.md §8): the
  *   resource's trees at global[7], not gemlib's global[5]; _AESrscfile and
- *   the others below read OpenTOS's places.
+ *   the others below read GemX's places.
  * - A long is 64 bits here (gemlib's 32): fields of the Atari's files
  *   (RSXHDR) are 32-bit integers; the rest keep gemlib's longs.
  * - Not here: Geneva's x_ calls, XaAES's appl_options and wind_x*,
@@ -52,7 +52,7 @@ __BEGIN_DECLS
 #define __GEMLIB_DEFS
 #define __GEMLIB_AES
 #define __GEMLIB_VDI
-#define __GEMLIB_OPENTOS__   1               /* this <gem.h>, OpenTOS's */
+#define __GEMLIB_GEMX__   1               /* this <gem.h>, GemX's */
 
 #ifndef INT16
 #define INT16 short
@@ -1054,7 +1054,7 @@ typedef struct rgb_1000 {
 
 typedef struct _fslx_dialog XFSL_DIALOG;
 
-/* gemlib's callbacks of one structure, for what no AES of OpenTOS's calls:
+/* gemlib's callbacks of one structure, for what no AES of GemX's calls:
  * a program's own fonts' drawing (fnts_add), xfrm_popup's start.  The
  * callbacks AES.SLB does call -- wdlg's HNDL_OBJ, lbox's SLCT_ITEM and
  * SET_ITEM -- are <aes.h>'s, their arguments one by one (D86). */
@@ -1144,7 +1144,7 @@ short EVNT_multi(short evtypes, short nclicks, short bmask, short bstate, const 
                  unsigned long ms, EVNT *event);
 short _appl_yield(void);
 
-/* the rest: what OpenTOS's AES does for each */
+/* the rest: what GemX's AES does for each */
 short appl_getinfo_str(short type, char *out1, char *out2, char *out3, char *out4);   /* none: 0 */
 short form_xdial(short flag, short lx, short ly, short lw, short lh, short bx, short by, short bw, short bh,
                  void **flydial);                                                    /* form_dial */
@@ -1238,7 +1238,7 @@ short *grect_to_array(const GRECT *area, short *array);
 void vs_clip_off(short handle);
 void vs_clip_pxy(short handle, PXY pxy[]);
 
-/* GDOS: OpenTOS's VDI has the fonts at any size (vst_point): FONTGDOS's */
+/* GDOS: GemX's VDI has the fonts at any size (vst_point): FONTGDOS's */
 short vq_gdos(void);
 long vq_vgdos(void);
 

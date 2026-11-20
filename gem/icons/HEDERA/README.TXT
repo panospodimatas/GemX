@@ -1,4 +1,4 @@
-OpenTOS -- the TOS4 theme's icons: Hedera's (design.md D100)
+GemX -- the TOS4 theme's icons: Hedera's (the bare-metal edition's design.md D100)
 
 Hedera ("Ivy"), Sixsixfive's icon theme
 (https://gitlab.com/sixsixfive/Hedera-icons, master, archived

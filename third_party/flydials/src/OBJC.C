@@ -17,7 +17,7 @@
 
 #define HIGHBYTE(a) ((int)(((unsigned)(a) >> 8) & 0xff))
 #define LOWBYTE(a)	((int)((a) & 0xff))
-#ifdef __OPENTOS__
+#ifdef __GEMX__
 void (ot_objc_styled) (short x, short y, short w, short h, unsigned type, unsigned flags, unsigned state, long spec,
                      short cx, short cy, short cw, short ch);
 #endif
@@ -306,7 +306,7 @@ ObjcExit (void)
 static int cdecl
 _UnderString (PARMBLK *p)
 {
-#ifdef __OPENTOS__
+#ifdef __GEMX__
 	ot_objc_styled (p->pb_x, p->pb_y, p->pb_w, p->pb_h, G_STRING, 0, (p->pb_currstate & 0xFF) | 0x40 | (0xFF << 8),
 	                p->pb_parm, p->pb_xc, p->pb_yc, p->pb_wc, p->pb_hc);
 	return 0;
@@ -448,7 +448,7 @@ static void cdecl _TitleBox (void) { PARMBLK *p = fardr_start();
 #else
 static int cdecl _TitleBox (PARMBLK *p) {
 #endif
-#ifdef __OPENTOS__
+#ifdef __GEMX__
 	ot_objc_styled (p->pb_x, p->pb_y, p->pb_w, p->pb_h, G_BUTTON, 0, (p->pb_currstate & 0xFF) | 0x40 | (0xFE << 8),
 	                p->pb_parm, p->pb_xc, p->pb_yc, p->pb_wc, p->pb_hc);
 	return 0;
@@ -579,7 +579,7 @@ ObjcMyButton (PARMBLK *p)
 
 	strcpy (thetext, (char *)p->pb_parm);
 	thepos = ParseString (thetext);
-#ifdef __OPENTOS__
+#ifdef __GEMX__
 	{
 		unsigned base = HIGHBYTE (p->pb_tree[p->pb_obj].ob_type), st = state & 0xFF;
 		if (base == G_BUTTON)
@@ -775,7 +775,7 @@ static void cdecl _3dframe (void) {PARMBLK *p = fardr_start();
 #else
 static int cdecl _3dframe (PARMBLK *p) {
 #endif
-#ifdef __OPENTOS__
+#ifdef __GEMX__
 	ot_objc_styled (p->pb_x, p->pb_y, p->pb_w, p->pb_h, G_BOX, 0x0400, p->pb_currstate & 0xFF, p->pb_parm,
 	                p->pb_xc, p->pb_yc, p->pb_wc, p->pb_hc);
 	return 0;
@@ -840,7 +840,7 @@ static int cdecl blitcycle (PARMBLK *p) {
 	static int sel_col[] = {0,1}; 
 	int w = thecycle.fdb1->fd_w;
 	int h = thecycle.fdb1->fd_h;
-#ifdef __OPENTOS__
+#ifdef __GEMX__
 	(void)xy, (void)norm_col, (void)sel_col, (void)w, (void)h;
 	ot_objc_styled (p->pb_x, p->pb_y, p->pb_w, p->pb_h, G_BOXCHAR, 0x0600, p->pb_currstate & 0xFF, 0x02011100L,
 	                p->pb_xc, p->pb_yc, p->pb_wc, p->pb_hc);

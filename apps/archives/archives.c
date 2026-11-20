@@ -1,5 +1,5 @@
 /*
- * archives.c - ARCHIVES.PRG, Gem-X's archive utility (X11f4; D23): archives expanded, items compressed, by libarchive
+ * archives.c - ARCHIVES.PRG, GemX's archive utility (X11f4; D23): archives expanded, items compressed, by libarchive
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

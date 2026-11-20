@@ -1,4 +1,4 @@
-Gem-X, as OpenTOS's NAppGUI (2026-10-24): an element of plain text (no resource) keeps its text when
+GemX, as the bare-metal edition's NAppGUI (2026-10-24): an element of plain text (no resource) keeps its text when
 the language changes -- upstream emptied every tab, popup and list item that was no resource.
 
 --- a/src/gui/items.c
@@ -10,7 +10,7 @@ the language changes -- upstream emptied every tab, popup and list item that was
 -        const char_t *text = _gui_respack_text(elem->resid, NULL);
 -        str_upd(&elem->text, text);
 -        items->func_set_elem(items->ositem, ekCTRL_OP_SET, elem_i, text, elem->image);
-+        /* OpenTOS: an element of plain text (no resource) kept as it is, as a button's (_button_locale) */
++        /* bare-metal edition: an element of plain text (no resource) kept as it is, as a button's (_button_locale) */
 +        if (elem->resid != NULL)
 +        {
 +            const char_t *text = _gui_respack_text(elem->resid, NULL);

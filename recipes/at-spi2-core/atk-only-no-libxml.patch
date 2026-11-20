@@ -1,4 +1,4 @@
-Gem-X (X6): ATK alone (atk_only) uses no libxml2; only the bus and registry daemons do
+GemX (X6): ATK alone (atk_only) uses no libxml2; only the bus and registry daemons do
 
 --- a/meson.build
 +++ b/meson.build

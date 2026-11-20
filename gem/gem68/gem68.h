@@ -1,5 +1,5 @@
-/* OpenTOS -- GEM68.PRG's own: between its files (G11, design.md D40, D77);
- * OpenTOS's (C9c): no T:, the programs on the real drives.
+/* GemX -- GEM68.PRG's own: between its files (G11, design.md D40, D77);
+ * the bare-metal edition's (C9c): no T:, the programs on the real drives.
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #ifndef GEM68_H
@@ -74,7 +74,7 @@ uint32_t mint68(uint32_t sp, int *done);
 uint32_t xbiosx68(uint32_t sp, int *done);
 uint32_t dsp68(uint32_t sp);                /* XBIOS 96-127, the DSP */
 void g68_signals(void);
-/* Gem-X (X12): C:, the program's drive: its folder (~/Atari, or the program's own) and current path */
+/* GemX (X12): C:, the program's drive: its folder (~/Atari, or the program's own) and current path */
 void gem68_drive(const char *program);
 uint32_t bios68(uint32_t sp);
 uint32_t xbios68(uint32_t sp);

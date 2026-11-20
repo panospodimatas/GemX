@@ -1,16 +1,16 @@
 /*
- * osbind.h - GEMDOS, BIOS and XBIOS for Gem-X's programs (libtos, X3)
+ * osbind.h - GEMDOS, BIOS and XBIOS for GemX's programs (libtos, X3)
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
  *
- * OpenTOS's SDK header (by way of GemBSD's) with Gem-X's calls under it:
+ * The bare-metal edition's SDK header (by way of the NetBSD edition's) with GemX's calls under it:
  * the calls by their Atari names, as an ST compiler's osbind.h has them,
  * each one of libtos's three entry points, __gemdos, __bios and __xbios,
  * which answer them in the program itself on Linux's own calls (plan
  * section 5).  The result is a long, negative for an error (gemerror.h).
  * A pointer or a size is 64 bits, a word still 16.  Programs stay
- * source-compatible with OpenTOS and GemBSD.
+ * source-compatible with the bare-metal and NetBSD editions.
  */
 
 #ifndef _OSBIND_H
@@ -246,7 +246,7 @@ typedef struct { short blocktype; long blocksize; void *blockaddr; } DSPBLOCK;
 #define GSH_BIOSAUX     (-2)
 #define GSH_BIOSPRN     (-3)
 
-/* Fsfirst's DTA: 32 bytes, then the name in UTF-8 (OpenTOS's long names). */
+/* Fsfirst's DTA: 32 bytes, then the name in UTF-8 (the bare-metal edition's long names). */
 typedef struct
 {
     char            dta_reserved[23];

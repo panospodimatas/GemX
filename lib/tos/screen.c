@@ -1,4 +1,4 @@
-/* screen.c - the XBIOS's screen calls, a shim over GEM's screen (X5e; GemBSD's lib/libtos/xbios.c,
+/* screen.c - the XBIOS's screen calls, a shim over GEM's screen (X5e; the NetBSD edition's lib/libtos/xbios.c,
  * N6e, plan D16)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
@@ -60,7 +60,7 @@ static int gem_screen(void **fb, unsigned *w, unsigned *h, unsigned *bits, size_
 	return 0;
 }
 
-/* Milan's SCREENINFO, its fields 64 bits wide (OpenTOS's Vsetscreen) */
+/* Milan's SCREENINFO, its fields 64 bits wide (the bare-metal edition's Vsetscreen) */
 struct screeninfo {
 	long size, devID;
 	char name[64];
@@ -93,7 +93,7 @@ long tos_xbios_screen(const long *a)
 			return EINVFN;
 		memset(&si, 0, sizeof(si));
 		si.size = sizeof(si);
-		strcpy(si.name, "Gem-X GEM screen");
+		strcpy(si.name, "GemX GEM screen");
 		si.scrFlags = 1;		/* SCRINFO_OK */
 		si.frameadr = (long)fb;
 		si.scrWidth = si.virtWidth = w;

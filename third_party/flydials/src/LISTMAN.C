@@ -1,4 +1,4 @@
-long __fd_hz200 (void);	/* OpenTOS */
+long __fd_hz200 (void);	/* GemX */
 /*
 	@(#)ListMan/listman.c
 	

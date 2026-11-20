@@ -111,10 +111,8 @@ int vsnprintf( char _FAR *buffer, size_t size, const char _FAR *format,
 
 int stricmp( const char *s1, const char *s2 ) noexcept;
 int strnicmp( const char *s1, const char *s2, size_t maxlen ) noexcept;
-#ifndef __OPENTOS__ // OpenTOS: newlib's (string.h, stdlib.h)
 char *strupr(char *s) noexcept;
 char *itoa( int value, char *buffer, int radix ) noexcept;
-#endif
 char *ltoa( long value, char *buffer, int radix ) noexcept;
 char *ultoa( ulong value, char *buffer, int radix ) noexcept;
 

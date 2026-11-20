@@ -3,8 +3,8 @@
  *
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * GemBSD (N7f).  GTK calls _gtk_gemx_init once it is initialised
- * (GemBSD's patch to gtk/gtkmain.c), before the display is opened: what
+ * From the NetBSD edition (N7f).  GTK calls _gtk_gemx_init once it is initialised
+ * (GemX's patch to gtk/gtkmain.c), before the display is opened: what
  * GTK's programs need of GEM beyond GDK's backend starts here.  The menu
  * bridge (gtkgemx-menu.c) shows GTK's menu bars in GEM's menu bar; a
  * window's main scrolled part is scrolled by the AES window's sliders

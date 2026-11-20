@@ -1,4 +1,4 @@
-/* OpenTOS -- AES.SLB's forms: dialogs and alerts, in the program
+/* GemX -- AES.SLB's forms: dialogs and alerts, in the program
  * (G5d, design.md D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -9,7 +9,7 @@
  * nothing kept asks GEM.PRG to draw the area again, as GEM's own does (the
  * desktop, the frames, each window's owner a WM_REDRAW); form_alert and form_error build
  * an alert's tree, centre it, run it and put the screen back.  The
- * alerts' icons are OpenTOS's own drawings.  MagiC's form_popup shows a
+ * alerts' icons are GemX's own drawings.  MagiC's form_popup shows a
  * tree where it is asked and waits for a click; form_xerr is form_error
  * with a file's name.
  *
@@ -221,7 +221,7 @@ short aes_form_button(OBJECT *t, short obj, short clicks, short *next_obj)
 /* ---- form_do ------------------------------------------------------------------------- */
 
 /* C9b6a: the screen and the mouse the dialog's while form_do runs, as TOS's
- * fm_do takes them (OpenTOS's fm_own): a dialog is drawn on the screen, in
+ * fm_do takes them (the bare-metal edition's fm_own): a dialog is drawn on the screen, in
  * no window, so a press where another program's window or the desktop is
  * would be that one's, and its window would be drawn over the dialog.
  * wind_update nests: a program holding them already holds them still. */
@@ -460,7 +460,7 @@ static const struct {
 
 short aes_form_xerr(short code, const char *file)
 {
-    const char *text = A_("An error happened|in GEMDOS.");      /* OpenTOS: GEMDOS, OpenTOS's DOS */
+    const char *text = A_("An error happened|in GEMDOS.");      /* GEMDOS, GemX's DOS */
     for (unsigned k = 0; k < sizeof(errors) / sizeof(errors[0]); k++)
         if (errors[k].code == code)
             text = A_(errors[k].text);

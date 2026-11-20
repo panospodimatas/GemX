@@ -1,6 +1,6 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D57, D64): sliders.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D57, D64): sliders.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: osslider.c
  *
@@ -15,9 +15,9 @@
  * the top: turned over here.
  */
 
-#include "osgui_opentos.inl"
-#include "oscontrol_opentos.inl"
-#include "ospanel_opentos.inl"
+#include "osgui_gemx.inl"
+#include "oscontrol_gemx.inl"
+#include "ospanel_gemx.inl"
 #include "../osslider.h"
 #include "../osslider.inl"
 #include "../oscontrol.inl"

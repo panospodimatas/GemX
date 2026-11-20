@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-mkmo.py - a .po catalogue as GNU gettext's .mo, for NetBSD's libintl (GemBSD, N8d;
-OpenTOS's, C9b4c)
+mkmo.py - a .po catalogue as GNU gettext's .mo, for NetBSD's libintl (the NetBSD edition, N8d;
+the bare-metal edition's, C9b4c)
 
     py -I tools/mkmo.py IN.po OUT.mo
 
@@ -37,7 +37,7 @@ def unquote(s):
 def parse(path):
     """C9b5c: a plural's msgid_plural and msgstr[N] too, as msgfmt writes
     them -- the original "one NUL other", the forms NUL between.
-    GemBSD (N8d), for GTK's and GLib's catalogues: a msgctxt is the key's
+    The NetBSD edition (N8d), for GTK's and GLib's catalogues: a msgctxt is the key's
     "context EOT original", as msgfmt writes it; a fuzzy entry (#, fuzzy)
     is left out, as msgfmt leaves it, the header excepted."""
     pairs, key, cur, val = {}, None, None, {}

@@ -1,10 +1,10 @@
-/* OpenTOS -- what CF-Lib takes from MiNT's library beyond the headers of
+/* GemX -- what CF-Lib takes from MiNT's library beyond the headers of
  * <gem.h> (D86): <support.h>'s number and path helpers and its DTA, each
  * file of CF-Lib built with this first (build.py's cflib()).
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
-#ifndef _CFLIB_OPENTOS_H
-#define _CFLIB_OPENTOS_H
+#ifndef _CFLIB_GEMX_H
+#define _CFLIB_GEMX_H
 
 #include <stdio.h>
 #include <mint/osbind.h>

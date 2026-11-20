@@ -1,4 +1,4 @@
-/* OpenTOS -- G5c's test: objects and resources (OBJECTS.PRG).
+/* GemX -- G5c's test: objects and resources (OBJECTS.PRG).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Linked with -laes -lvdi.  GEM.PRG starts it (GEMVDI /X OBJECTS.PRG).
@@ -10,7 +10,7 @@
  * changed by objc_add, objc_delete and objc_order; rsrc_gaddr's kinds;
  * objc_sysvar.  Each check prints "G5C ok: ..." or "G5C FAIL: ...".
  */
-#include "g5screen.h"     /* OpenTOS: the screen, sleeping */
+#include "g5screen.h"     /* the screen, sleeping */
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -82,7 +82,7 @@ int main(void)
 {
     short id = appl_init();
     short wc, hc, wb, hb, vh = graf_handle(&wc, &hc, &wb, &hb);
-    g5_map(&fb, &pitch);         /* OpenTOS: Vsetscreen's, DISPLAY$'s on OpenTOS */
+    g5_map(&fb, &pitch);         /* Vsetscreen's, DISPLAY$'s on the bare-metal edition */
 
     /* both byte orders, the same */
     OBJECT pc[12];

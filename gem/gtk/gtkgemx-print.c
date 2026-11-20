@@ -2,8 +2,8 @@
  *
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * GemBSD.  GTK's print operation has a platform's part (gtkprintoperation-unix.c's, -win32.c's): the
- * dialog, then a cairo context for each page.  GemBSD's patch to gtkprintoperation-unix.c sends it here,
+ * From the NetBSD edition.  GTK's print operation has a platform's part (gtkprintoperation-unix.c's, -win32.c's): the
+ * dialog, then a cairo context for each page.  GemX's patch to gtkprintoperation-unix.c sends it here,
  * as the clipboard goes to GEM's scrap folder: GTK's programs print as GEM's do --
  *   the dialog    the AES's print dialog (pdlg_do: the printers PRINTERS.INF keeps and "PDF file", the
  *                 pages, copies, paper, orientation, colour, quality, sides), what was chosen kept as the

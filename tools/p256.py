@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OpenTOS -- ECDSA P-256 in Python: OpenTOS's (its tools/p256.py, for its
+"""GemX -- ECDSA P-256 in Python: the bare-metal edition's (its tools/p256.py, for its
 release manifests), here for application bundles' signatures (tools/mkgbx.py,
 C12) and C9g's updates.
 

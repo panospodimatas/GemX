@@ -1,5 +1,5 @@
 /*
- * schedule.c - NetSurf on OpenTOS: the core's timers
+ * schedule.c - NetSurf's embedding: the core's timers
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
@@ -8,7 +8,7 @@
  * takes one back) -- its fetchers' polls, its reformats, its image
  * animations.  They are a list in order of their times, run by
  * ot_schedule_run(), which nsembed_poll() is: the host calls it often.
- * The clock is CLOCK_MONOTONIC (libopentos: the kernel's ticks).
+ * The clock is CLOCK_MONOTONIC (libgemx: the kernel's ticks).
  */
 
 #include <stdbool.h>

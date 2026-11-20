@@ -1,6 +1,6 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D57, D64): popup buttons.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D57, D64): popup buttons.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: ospopup.c
  *
@@ -11,10 +11,10 @@
  * GTK's "changed" and Windows' CBN_SELCHANGE are.  It takes no focus.
  */
 
-#include "oscontrol_opentos.inl"
-#include "ospanel_opentos.inl"
-#include "oswindow_opentos.inl"
-#include "osgui_opentos.inl"
+#include "oscontrol_gemx.inl"
+#include "ospanel_gemx.inl"
+#include "oswindow_gemx.inl"
+#include "osgui_gemx.inl"
 #include "../ospopup.h"
 #include "../ospopup.inl"
 #include "../osgui.inl"

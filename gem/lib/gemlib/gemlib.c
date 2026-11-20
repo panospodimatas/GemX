@@ -1,4 +1,4 @@
-/* OpenTOS -- GEMLIB.SLB: gemlib's calls beyond <aes.h> and <vdi.h> (D86).
+/* GemX -- GEMLIB.SLB: gemlib's calls beyond <aes.h> and <vdi.h> (D86).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * What <gem.h> declares and AES.SLB and VDI.SLB do not have, written over
@@ -138,7 +138,7 @@ short wind_set_ptr(short handle, short field, void *v)
     return wind_set_str(handle, field, (const char *)v);
 }
 
-/* WF_NEWDESK's tree and root: OpenTOS's desktop is drawn by its owner, so
+/* WF_NEWDESK's tree and root: GemX's desktop is drawn by its owner, so
  * the tree says only that the program takes the desktop (or, NULL, gives
  * it up) */
 short wind_set_ptr_int(short handle, short field, void *v, short w)
@@ -272,7 +272,7 @@ void vs_clip_pxy(short handle, PXY pxy[])
     vs_clip(handle, 1, (short *)pxy);
 }
 
-/* OpenTOS's VDI draws its fonts at any size: FONTGDOS's answer */
+/* GemX's VDI draws its fonts at any size: FONTGDOS's answer */
 short vq_gdos(void)
 {
     return 1;

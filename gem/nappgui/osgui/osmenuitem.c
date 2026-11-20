@@ -1,6 +1,6 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D57, D64): menu items.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D57, D64): menu items.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: osmenuitem.c
  *
@@ -15,9 +15,9 @@
  * have text only).
  */
 
-#include "osgui_opentos.inl"
-#include "osmenu_opentos.inl"
-#include "oscontrol_opentos.inl"
+#include "osgui_gemx.inl"
+#include "osmenu_gemx.inl"
+#include "oscontrol_gemx.inl"
 #include "../osmenuitem.h"
 #include "../osgui.inl"
 #include <core/event.h>

@@ -1,4 +1,4 @@
-/* arpa/inet.h - byte order conversions for host programs on Windows (Gem-X); little-endian host */
+/* arpa/inet.h - byte order conversions for host programs on Windows (GemX); little-endian host */
 #ifndef GEMX_ARPA_INET_H
 #define GEMX_ARPA_INET_H
 

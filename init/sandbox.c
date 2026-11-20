@@ -1,4 +1,4 @@
-/* sandbox.c - Gem-X's application sandbox (X8d): Landlock and seccomp for a bundle that asks for rights
+/* sandbox.c - GemX's application sandbox (X8d): Landlock and seccomp for a bundle that asks for rights
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

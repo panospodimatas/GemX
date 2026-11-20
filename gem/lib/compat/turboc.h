@@ -1,12 +1,12 @@
-/* OpenTOS -- the Turbo C profile's header, included ahead of every source
- * by otcc -mcompat=turboc (C9b6e; OpenTOS's, its D30).
+/* GemX -- the Turbo C profile's header, included ahead of every source
+ * by otcc -mcompat=turboc (C9b6e; the bare-metal edition's, its D30).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * What Turbo C 2.01 gave a program before its first line: its keywords
  * (far, near, huge, cdecl, pascal, interrupt -- empty here), __TURBOC__,
  * and the names of its <stdlib.h> and <string.h> that newlib lacks or
  * means otherwise: random(n), randomize(), max(), min(), stricmp, ltoa,
- * strrev and the rest.  Not __MSDOS__: OpenTOS has no DOS, and a source's
+ * strrev and the rest.  Not __MSDOS__: GemX has no DOS, and a source's
  * DOS parts (int86, <dos.h>) are not built.  Its console is <conio.h>, its
  * graphics <graphics.h> (BGI over GEM, -lgraphics).
  */
@@ -86,7 +86,7 @@ static inline char *__tc_ltoa(long v, char *buf, int radix)
 #define _strlwr         strlwr
 #define _strdup         strdup
 #ifndef __NEWLIB__
-/* Gem-X: musl has no strupr and strlwr, which newlib gave OpenTOS */
+/* GemX: musl has no strupr and strlwr, which newlib gave the bare-metal edition */
 #include <ctype.h>
 static inline char *__tc_strupr(char *s)
 {

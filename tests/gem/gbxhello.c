@@ -1,4 +1,4 @@
-/* gbxhello.c - the app0 and app1 gates' application: a bundle's program (N9b; Gem-X X8b)
+/* gbxhello.c - the app0 and app1 gates' application: a bundle's program (N9b; GemX X8b)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

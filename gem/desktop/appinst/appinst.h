@@ -1,8 +1,8 @@
-/* Gem-X (GemBSD's) -- installing applications in /Applications: application bundles, NAME.gbx
+/* GemX (the NetBSD edition's) -- installing applications in /Applications: application bundles, NAME.gbx
  *
  * The interface, the bundles' recognition and NAME.INF's reader (appinf.c), shared by appinst (appinst.c)
- * and the Desktop.  Bundles came from OpenTOS (its C12); GemBSD's own since (the user, 2026-11-13: the type
- * .gbx, "GemBSD bundle", no packages, long names).
+ * and the Desktop.  Bundles came from the bare-metal edition (its C12); the NetBSD edition's own since (the user, 2026-11-13: the type
+ * .gbx, "GemX bundle", no packages, long names).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * An application is a bundle, a folder NAME.gbx (the type in any case: NAME.GBX too) holding NAME.PRG (or
@@ -24,9 +24,9 @@
 
 #include <stddef.h>
 
-#define AI_APPS     "/Applications"              /* Gem-X (D26): the overlay's upper half, /var/Applications */
-#define AI_APPDATA  ".local/share"     /* GemBSD: in HOME; an application's own data, NAME in it */
-#define AI_TYPE     ".gbx"             /* a bundle's type, "GemBSD bundle" (any case when read) */
+#define AI_APPS     "/Applications"              /* GemX (D26): the overlay's upper half, /var/Applications */
+#define AI_APPDATA  ".local/share"     /* in HOME; an application's own data, NAME in it */
+#define AI_TYPE     ".gbx"             /* a bundle's type, "GemX bundle" (any case when read) */
 
 enum ai_result {
     AI_OK = 0,          /* installed (or removed) */
@@ -43,7 +43,7 @@ enum ai_result {
     AI_UNTRUSTED,       /* signed, well, by a key not trusted, and AI_UNSIGNED_OK not given: nothing done */
     AI_E_SIGN,          /* its files do not match its signature (or SIGN\ is damaged): refused */
     AI_E_INF,           /* its NAME.INF has a line that is not "key = value", or a kind not known */
-    AI_E_OS             /* its NAME.INF's min_os is a later GemBSD than this one */
+    AI_E_OS             /* its NAME.INF's min_os is a later GemX than this one */
 };
 
 /* ai_install's flags */
@@ -61,7 +61,7 @@ int ai_install(const char *src, int flags, char *name, size_t n);
  * folder), as the Desktop's trash keeps things; with data, ~/.local/share/NAME after it, else that stays. */
 int ai_remove(const char *name, int data);
 
-/* OpenTOS's inbound services: none on GemBSD (INIT's and sshd's); AI_E_NOSRC */
+/* the bare-metal edition's inbound services: none here (INIT's and sshd's); AI_E_NOSRC */
 int ai_service(const char *name, int on);
 
 /* the signature of the bundle in folder dir: AI_OK (signed by a trusted key), AI_UNSIGNED (no SIGN\),
@@ -89,13 +89,13 @@ const char *ai_detail(void);
 /* ---- NAME.INF (appinf.c) ---------------------------------------------------------------------- */
 
 struct ai_inf {
-    char id[96];        /* reverse domain: org.gembsd.notepad */
+    char id[96];        /* reverse domain: org.gemx.notepad */
     char name[64];      /* in the language asked for (name.LL), else name, else the bundle's NAME */
     char version[32];
     char icon[64];      /* a file in RESOURCE\, an .ICO (the Desktop's format) */
     char types[160];    /* the documents it opens: *.TXT,*.MD */
     char kind[16];      /* gem | console | accessory (a desk accessory: GEM.PRG starts the system's, C:\SYSTEM\APPS) */
-    char min_os[16];    /* the GemBSD it needs at least: 0.11 */
+    char min_os[16];    /* the GemX it needs at least: 0.11 */
 };
 
 /* bundle's NAME.INF into inf, the name in language lang ("el"; NULL: name's own): 0, -1 when there is
@@ -112,7 +112,7 @@ int ai_find(const char *dir, const char *stem, const char *ext, char *out, size_
 /* "1.2.10" against "1.10", a number at a time: <0, 0, >0 */
 int ai_version_cmp(const char *a, const char *b);
 
-/* this GemBSD's version, as min_os is compared with it: "0.11" */
+/* this GemX's version, as min_os is compared with it: "0.11" */
 const char *ai_os_version(void);
 
 #endif

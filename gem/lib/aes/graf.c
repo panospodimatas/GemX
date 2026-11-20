@@ -1,4 +1,4 @@
-/* OpenTOS -- AES.SLB's graf_* that follow the mouse or draw boxes moving,
+/* GemX -- AES.SLB's graf_* that follow the mouse or draw boxes moving,
  * in the program (G5f, design.md D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

@@ -1,4 +1,4 @@
-/* sys/wait.h - wait statuses for host programs on Windows (Gem-X); waitpid in winhost.c */
+/* sys/wait.h - wait statuses for host programs on Windows (GemX); waitpid in winhost.c */
 #ifndef GEMX_SYS_WAIT_H
 #define GEMX_SYS_WAIT_H
 

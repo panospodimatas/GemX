@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# OpenTOS -- G5c's test resources: a .RSC in the ST's byte order and in a
+# GemX -- G5c's test resources: a .RSC in the ST's byte order and in a
 # PC's, the same objects (G5c).
 # SPDX-License-Identifier: GPL-2.0-or-later
 #

@@ -1,9 +1,9 @@
-GemBSD (N12): blorp's OpenCL helpers as NIR builder code, for a build without mesa_clc (OpenTOS's).
+NetBSD edition (N12): blorp's OpenCL helpers as NIR builder code, for a build without mesa_clc (the bare-metal edition's).
 
 --- /dev/null
 +++ b/src/intel/blorp/gemx/blorp_shaders.c
 @@ -0,0 +1,41 @@
-+/* Copyright © 2026 The OpenTOS authors
++/* Copyright © 2026 The GemX authors
 + * SPDX-License-Identifier: MIT
 + *
 + * blorp_shaders.cl's functions as NIR builder code (blorp_shaders.h says why).

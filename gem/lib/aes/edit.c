@@ -1,4 +1,4 @@
-/* OpenTOS -- AES.SLB's editor object: MagiC's G_EDIT and edit_* (G5g4,
+/* GemX -- AES.SLB's editor object: MagiC's G_EDIT and edit_* (G5g4,
  * design.md D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

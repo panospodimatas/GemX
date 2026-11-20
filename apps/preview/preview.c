@@ -1,5 +1,5 @@
 /*
- * preview.c - PREVIEW.PRG, Gem-X's viewer of PDF documents and pictures (X11f1; D23)
+ * preview.c - PREVIEW.PRG, GemX's viewer of PDF documents and pictures (X11f1; D23)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

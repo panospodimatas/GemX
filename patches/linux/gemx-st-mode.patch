@@ -1,5 +1,5 @@
-# gemx-st-mode.patch - Gem-X's one kernel patch (plan section 4, D6): an ST-mode program
-# (ELF note "Gem-X", type 1, flag 1) lives below 2 GB, as GemBSD's exec_elf.c hook did.
+# gemx-st-mode.patch - GemX's one kernel patch (plan section 4, D6): an ST-mode program
+# (ELF note "GemX", type 1, flag 1) lives below 2 GB, as the NetBSD edition's exec_elf.c hook did.
 --- a/include/linux/mm_types.h
 +++ b/include/linux/mm_types.h
 @@ -1837,9 +1837,24 @@
@@ -7,7 +7,7 @@
  #define MMF_TOPDOWN_MASK	BIT(MMF_TOPDOWN)
  
 +/*
-+ * Gem-X: an ST-mode program (its ELF note "Gem-X", type 1, flag 1) lives below 2 GB, so that a
++ * GemX: an ST-mode program (its ELF note "GemX", type 1, flag 1) lives below 2 GB, so that a
 + * pointer kept in 32 bits comes back whole: the program at GEMX_ST_BASE, mappings bottom-up from
 + * GEMX_ST_MMAP to GEMX_ST_MMAP_END, the stack's top at GEMX_ST_STACK, under the TOS layer's
 + * global memory (0x70000000..0x80000000).  The flag is in the bits fork copies; exec sets or
@@ -35,10 +35,10 @@
  }
  
 +/*
-+ * Gem-X: the flags of the program's ST note (a PT_NOTE with name "Gem-X", type 1, a word of
++ * GemX: the flags of the program's ST note (a PT_NOTE with name "GemX", type 1, a word of
 + * flags), 0 when it has none.
 + */
-+#define GEMX_ST_NOTE_NAME	"Gem-X"
++#define GEMX_ST_NOTE_NAME	"GemX"
 +#define GEMX_ST_LOW		0x01
 +
 +static u32 gemx_st_note(struct file *file, const struct elf_phdr *ph)
@@ -81,7 +81,7 @@
  	if (!elf_phdata)
  		goto out;
 +
-+	/* Gem-X: the ST note, in a loop of its own (the next one ends at PT_INTERP) */
++	/* GemX: the ST note, in a loop of its own (the next one ends at PT_INTERP) */
 +	for (i = 0, elf_ppnt = elf_phdata; i < elf_ex->e_phnum && !gemx_st; i++, elf_ppnt++)
 +		if (elf_ppnt->p_type == PT_NOTE)
 +			gemx_st = gemx_st_note(bprm->file, elf_ppnt);
@@ -94,7 +94,7 @@
  	const int snapshot_randomize_va_space = READ_ONCE(randomize_va_space);
 -	if (!(current->personality & ADDR_NO_RANDOMIZE) && snapshot_randomize_va_space)
 -		current->flags |= PF_RANDOMIZE;
-+	/* Gem-X: an ST-mode program below 2 GB, without randomisation (the space is small); any
++	/* GemX: an ST-mode program below 2 GB, without randomisation (the space is small); any
 +	 * other not, even when an ST-mode program started it (the new mm took the old one's flags) */
 +	if (gemx_st & GEMX_ST_LOW) {
 +		mm_flags_set(MMF_GEMX_ST, current->mm);
@@ -140,7 +140,7 @@
  		unsigned long *begin, unsigned long *end)
  {
 +	if (current->mm && mm_flags_test(MMF_GEMX_ST, current->mm)) {
-+		/* Gem-X: an ST-mode process's mappings stay below its stack, below 2 GB */
++		/* GemX: an ST-mode process's mappings stay below its stack, below 2 GB */
 +		*begin = GEMX_ST_MMAP;
 +		*end = GEMX_ST_MMAP_END;
 +		return;
@@ -152,7 +152,7 @@
  	/* for MAP_32BIT mappings we force the legacy mmap base */
  	if (!in_32bit_syscall() && (flags & MAP_32BIT))
  		goto bottomup;
-+	/* Gem-X: so for an ST-mode process's (find_start_end gives its window) */
++	/* GemX: so for an ST-mode process's (find_start_end gives its window) */
 +	if (mm_flags_test(MMF_GEMX_ST, mm))
 +		goto bottomup;
  

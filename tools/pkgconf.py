@@ -1,4 +1,4 @@
-# pkgconf.py - pkg-config for the cross builds on Windows (X2; from GemBSD's tools/pkgconf.py)
+# pkgconf.py - pkg-config for the cross builds on Windows (X2; from the NetBSD edition's tools/pkgconf.py)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #

@@ -1,6 +1,6 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D57, D64): combo boxes.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D57, D64): combo boxes.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: oscombo.c
  *
@@ -21,10 +21,10 @@
  * keys but Up and Down.
  */
 
-#include "oscontrol_opentos.inl"
-#include "ospanel_opentos.inl"
-#include "oswindow_opentos.inl"
-#include "osgui_opentos.inl"
+#include "oscontrol_gemx.inl"
+#include "ospanel_gemx.inl"
+#include "oswindow_gemx.inl"
+#include "osgui_gemx.inl"
 #include "../oscombo.h"
 #include "../oscombo.inl"
 #include "../osgui.inl"
@@ -52,7 +52,7 @@ struct _oscombo_t
     Listener *OnSelect;
 };
 
-/* the hook GTK's oswindow asks (no caller on OpenTOS yet) */
+/* the hook GTK's oswindow asks (no caller on GEM yet) */
 bool_t _oscombo_autosel(const OSCombo *combo);
 
 /*---------------------------------------------------------------------------*/

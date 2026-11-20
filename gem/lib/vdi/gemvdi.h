@@ -1,4 +1,4 @@
-/* OpenTOS -- GEMVDI.PRG's state, which every program's VDI.SLB reads
+/* GemX -- GEMVDI.PRG's state, which every program's VDI.SLB reads
  * (G4f, design.md D41).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

@@ -1,1 +1,1 @@
-/* bios.h - Gem-X: nothing more (EmuTOS's fonts include it) */
+/* bios.h - GemX: nothing more (EmuTOS's fonts include it) */

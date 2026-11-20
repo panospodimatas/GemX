@@ -6,7 +6,7 @@
  * option any later version.  See doc/license.txt for details.
  *
  * A SciView is Scintilla's editor (ScintillaOT.cxx, its platform
- * PlatOpenTOS.cxx) in a NAppGUI View of its own, which it draws and whose
+ * PlatGemX.cxx) in a NAppGUI View of its own, which it draws and whose
  * mouse, keys, wheel and scroll bars it takes.  The program speaks to it
  * with Scintilla's messages (Scintilla.h's SCI_*) and hears it through
  * one function, Scintilla's notifications (SCN_*).
@@ -51,7 +51,7 @@ void sciview_tick(SciView *sci);
 void sciview_focus(SciView *sci, Window *window);
 
 /* the platform's own: the part of the view the editor draws in (its scroll
- * bars off), for Scintilla's Window (PlatOpenTOS.cxx) */
+ * bars off), for Scintilla's Window (PlatGemX.cxx) */
 void otplat_client_size(View *view, real32_t *width, real32_t *height);
 
 /* the platform's own: the view to be drawn again once the editor's work is done */

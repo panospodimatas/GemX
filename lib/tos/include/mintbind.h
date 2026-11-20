@@ -4,7 +4,7 @@
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
  *
- * OpenTOS's SDK header as it is, for source compatibility.  Gem-X's
+ * The bare-metal edition's SDK header as it is, for source compatibility.  GemX's
  * libtos answers the folder, process and id calls of FreeMiNT's (X3);
  * a call it does not answer gives EINVFN.  Ported software uses Linux's
  * POSIX calls directly, not these.
@@ -36,18 +36,18 @@ typedef void *SHARED_LIB;
 typedef long (*SLB_EXEC)(SHARED_LIB sl, long fn, long nargs, ...);
 long Slbopen(const char *name, const char *path, long min_ver, SHARED_LIB *sl, SLB_EXEC *fn);
 long Slbclose(SHARED_LIB sl);
-long Slbexec(SHARED_LIB sl, long fn, long nargs, ...);     /* GemBSD: nargs a long (va_start after it) */
+long Slbexec(SHARED_LIB sl, long fn, long nargs, ...);     /* nargs a long (va_start after it) */
 
 /* C9b2: FreeMiNT's semaphores: mode 0 make (owned), 1 destroy, 2 own
  * (timeout ms: 0 none, -1 for ever), 3 let go */
 #define Psemaphore(m, id, t)    gemdos(0x134, (short)(m), (long)(id), (long)(t), 0)
 
-/* C9b2: threads, OpenTOS's one call of its own (GEMDOS 0x1B0; pthread.h and
+/* C9b2: threads, the bare-metal edition's one call of its own (GEMDOS 0x1B0; pthread.h and
  * threads.h are over it): 0 create(entry, arg, stack), 1 exit(code),
  * 2 join(tid), 3 self, 4 wait(word, value, ms), 5 wake(word, n), 6 yield */
 #define Pthread(op, a, b, c)    gemdos(0x1B0, (short)(op), (long)(a), (long)(b), (long)(c))
 
-/* C9d: Sremote, OpenTOS's (GEMDOS 0x1B1): a VNC viewer's input -- 1 a key
+/* C9d: Sremote, the bare-metal edition's (GEMDOS 0x1B1): a VNC viewer's input -- 1 a key
  * (scan code, character), 2 a scancode as a keyboard's, 3 the pointer (x,
  * y, buttons), only from C:\SYSTEM\VNCSRV.PRG; 4 the pointer since last
  * taken into a 152-byte record, 1 if it changed (VDI.SLB's) */
@@ -87,7 +87,7 @@ long Slbexec(SHARED_LIB sl, long fn, long nargs, ...);     /* GemBSD: nargs a lo
 #define FIONWRITE       (('F' << 8) | 2)
 #endif
 #ifndef F_GETFD		/* the system's header first: its own */
-#define F_GETFD         1       /* C9b4: FD_CLOEXEC, OpenTOS's "its owner's alone" */
+#define F_GETFD         1       /* C9b4: FD_CLOEXEC, the bare-metal edition's "its owner's alone" */
 #endif
 #ifndef F_SETFD		/* the system's header first: its own */
 #define F_SETFD         2
@@ -104,16 +104,16 @@ long Slbexec(SHARED_LIB sl, long fn, long nargs, ...);     /* GemBSD: nargs a lo
 #ifndef O_NDELAY		/* the system's header first: its own */
 #define O_NDELAY        0x100
 #endif
-#define FPTYSLAVE       (('B' << 8) | 0x50)     /* OpenTOS: a pty master's slave handle */
-#define FPTYSIZE        (('B' << 8) | 0x51)     /* OpenTOS (C9b4b): its size, columns | rows << 16 */
-#define FSIZE           (('B' << 8) | 0x52)     /* OpenTOS (C9f1): a file's length, not seeking */
-#define FTTYFG          (('B' << 8) | 0x53)     /* OpenTOS (BBCON.PRG): a child into its terminal's foreground */
-#define FSOCKRESOLVE    (('B' << 8) | 0x54)     /* OpenTOS: on a socket, { char *name; uint32_t addr; }'s
+#define FPTYSLAVE       (('B' << 8) | 0x50)     /* the bare-metal edition's: a pty master's slave handle */
+#define FPTYSIZE        (('B' << 8) | 0x51)     /* the bare-metal edition (C9b4b): its size, columns | rows << 16 */
+#define FSIZE           (('B' << 8) | 0x52)     /* the bare-metal edition (C9f1): a file's length, not seeking */
+#define FTTYFG          (('B' << 8) | 0x53)     /* the bare-metal edition (BBCON.PRG): a child into its terminal's foreground */
+#define FSOCKRESOLVE    (('B' << 8) | 0x54)     /* the bare-metal edition's: on a socket, { char *name; uint32_t addr; }'s
                                                    address by the kernel's DNS: 0, or -33 no such name
                                                    (a new one takes the next number: 0x52 was taken twice) */
 
 /* A terminal's size (a console window's, a pty's), into a struct winsize
- * (tvision): Gem-X takes Linux's struct and TIOCGWINSZ, which Fcntl
+ * (tvision): GemX takes Linux's struct and TIOCGWINSZ, which Fcntl
  * answers as FreeMiNT's (('T' << 8) | 11) */
 #include <sys/ioctl.h>
 
@@ -181,7 +181,7 @@ typedef struct xattr
 #define gemdos6(f, a, b, c, d, e)       __gemdos((long)(f), (long)(a), (long)(b), (long)(c), (long)(d), (long)(e), 0L)
 #define gemdos7(f, a, b, c, d, e, g)    __gemdos((long)(f), (long)(a), (long)(b), (long)(c), (long)(d), (long)(e), (long)(g))
 
-/* The MiNT phase 1: FreeMiNT's calls as a single-user OpenTOS answers them.  The ids are 0 (one user,
+/* The MiNT phase 1: FreeMiNT's calls as the single-user bare-metal edition answers them.  The ids are 0 (one user,
  * root); 0 is the only one that may be set (EACCDN for any other).  Pnice and Prenice give FreeMiNT's
  * priority, -nice; Pgetpriority nice + 20.  Sysconf: -1 the highest n, 0 memory regions, 1 an argument's
  * length, 2 open files, 3 groups, 4 processes (0x7FFFFFFF: no limit).  Psysctl: BSD's kern.ostype,
@@ -263,7 +263,7 @@ struct mint_stat
     int              res[7];
 };
 
-/* the types: BSD's headers (C9), which libopentos's socket functions take */
+/* the types: BSD's headers (C9), which libgemx's socket functions take */
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <netinet/tcp.h>

@@ -1,4 +1,4 @@
-# app4.py - gate app4 (X11c): Mail -- Claws Mail 4.3.1 on GnuTLS and libetpan (GemBSD's N17c gate on Gem-X)
+# app4.py - gate app4 (X11c): Mail -- Claws Mail 4.3.1 on GnuTLS and libetpan (the NetBSD edition's N17c gate on GemX)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -34,9 +34,9 @@ BODY = 'sent from gemx'
 INBOX_AT = tuple(int(v) for v in os.environ.get('APP4_INBOX', '120,273').split(','))
 ROWS = [int(v) for v in os.environ.get('APP4_ROWS', '480,141,160').split(',')]
 
-PLAIN = (b'From: Gem-X Project <project@gemx.test>\nTo: %s\nSubject: Welcome to Mail\n'
+PLAIN = (b'From: GemX Project <project@gemx.test>\nTo: %s\nSubject: Welcome to Mail\n'
          b'Date: Mon, 16 Nov 2026 09:00:00 +0000\nMessage-ID: <welcome@gemx.test>\n'
-         b'Content-Type: text/plain; charset=UTF-8\n\nWelcome to Gem-X Mail.\nClaws Mail reads this over IMAP.\n')
+         b'Content-Type: text/plain; charset=UTF-8\n\nWelcome to GemX Mail.\nClaws Mail reads this over IMAP.\n')
 
 
 def html_message(port):
@@ -53,9 +53,9 @@ def html_message(port):
 # protocol 1 was APOP -- the IMAP account would become a POP3 one
 ACCOUNTRC = '''[Account: 1]
 config_version=5
-account_name=Gem-X
+account_name=GemX
 is_default=1
-name=Gem-X Person
+name=GemX Person
 address={address}
 protocol=1
 receive_server={host}
@@ -139,7 +139,7 @@ def main(argv):
     log = '/tmp/mail.out'
     rc_dir = '/home/gate/.claws-mail'
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
         r, out = base0.ssh('B=/Applications/Mail.gbx; ls -l $B/Mail.prg; cat $B/Mail.inf; ls $B/RESOURCE', timeout=30)
         check('/Applications/Mail.gbx: Mail.prg (Claws Mail), its .inf and icon',

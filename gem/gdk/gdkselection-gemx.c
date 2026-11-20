@@ -1,8 +1,8 @@
-/* gdkselection-gemx.c -- GemBSD's selections and window properties:
+/* gdkselection-gemx.c -- GemX's selections and window properties:
  * the clipboard within the program, and GEM's scrap folder.
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * GemBSD (N7d, N7f).  As Broadway's, selections live in the program: GDK
+ * From the NetBSD edition (N7d, N7f).  As Broadway's, selections live in the program: GDK
  * keeps who owns each one, and GTK, seeing the owner is one of its own
  * windows, converts the data itself without asking the backend -- which
  * is how copy and paste between the program's widgets work.
@@ -164,7 +164,7 @@ _gdk_gemx_scrap_put_text (const gchar *text,
   ok = g_file_set_contents (p, text, length, &error);
   if (!ok)
     {
-      g_warning ("GemBSD: the scrap folder's %s not written: %s", p, error->message);
+      g_warning ("GemX: the scrap folder's %s not written: %s", p, error->message);
       g_error_free (error);
     }
   g_free (p);

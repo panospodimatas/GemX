@@ -1,6 +1,6 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D50, D57, D64): menus.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D50, D57, D64): menus.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: osmenu.c
  *
@@ -31,10 +31,10 @@
  * chosen is told when the tree is gone (OnClick may destroy the menu).
  */
 
-#include "osgui_opentos.inl"
-#include "osmenu_opentos.inl"
-#include "oswindow_opentos.inl"
-#include "oscontrol_opentos.inl"
+#include "osgui_gemx.inl"
+#include "osmenu_gemx.inl"
+#include "oswindow_gemx.inl"
+#include "oscontrol_gemx.inl"
 #include "../osmenu.h"
 #include "../osgui.inl"
 #include <core/arrpt.h>
@@ -130,11 +130,11 @@ bool_t _osmenu_shortcut(OSMenu *menu, const vkey_t key, const uint32_t modifiers
 /* the menu whose tree is the AES's menu bar now */
 static OSMenu *i_SHOWN = NULL;
 
-/* OpenTOS: the bar's changes held (_osmenu_hold), and one since */
+/* Bare-metal edition: the bar's changes held (_osmenu_hold), and one since */
 static bool_t i_HOLD = FALSE;
 static bool_t i_HELD_CHANGE = FALSE;
 
-/* OpenTOS: the name menu's words in the person's language, the AES's catalogue's (AES.MO) */
+/* Bare-metal edition: the name menu's words in the person's language, the AES's catalogue's (AES.MO) */
 #define i_A(s) dgettext("aes", s)
 
 /* NAppGUI's keys as a menu writes them (core.hxx's vkey_t) */
@@ -689,7 +689,7 @@ static MTree *i_build_popup(const OSMenu *menu, Pending **pending, short **boxes
 
 /* the menu (a menu bar) made the AES's menu bar, its tree made again:
  * how MENU_SHOW, or MENU_CHANGED for the bar already shown made again
- * (OpenTOS: drawn if it is the bar on the screen, not taken from another
+ * (bare-metal edition: drawn if it is the bar on the screen, not taken from another
  * program's when this one is behind) */
 static void i_show_bar(OSMenu *menu, const short how)
 {
@@ -723,9 +723,9 @@ static void i_show_bar(OSMenu *menu, const short how)
     bmem_free(cast(pending, byte_t));
     bmem_free(cast(boxes, byte_t));
 
-    if (getenv("NAPPGUI_TRACE") != NULL)    /* OpenTOS: its titles, for a gate (tests/qemu/note64.py) */
+    if (getenv("NAPPGUI_TRACE") != NULL)    /* Bare-metal edition: its titles, for a gate (tests/qemu/note64.py) */
     {
-        /* Gem-X: the first title GEM.PRG's, the program's name -- its file's without its type, as libaes gives
+        /* GemX: the first title GEM.PRG's, the program's name -- its file's without its type, as libaes gives
          * it (own_title: "NetSurf" of NetSurf.prg) -- then NAppGUI's */
         char self[512], *b, *dot;
         ssize_t n = readlink("/proc/self/exe", self, sizeof(self) - 1);
@@ -1037,7 +1037,7 @@ void _osmenu_selected(OSMenu *menu, const short title, const short item)
         {
             char alert[300];
             const char_t *name = shown->window != NULL ? _oswindow_title(shown->window) : "";
-            snprintf(alert, sizeof(alert), "[0][%.60s||NAppGUI 1.6.3 on OpenTOS][ OK ]", name[0] != '\0' ? name : i_A("This program"));
+            snprintf(alert, sizeof(alert), "[0][%.60s||NAppGUI 1.6.3 on GemX][ OK ]", name[0] != '\0' ? name : i_A("This program"));
             form_alert(1, alert);
         }
         return;

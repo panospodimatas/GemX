@@ -1,9 +1,9 @@
-GemBSD (N12): Mesa without LLVM -- no mesa_clc, crocus's one OpenCL helper hand-written
-(src/intel/blorp/gemx, OpenTOS's); win_flex's Windows compatibility only for programs for
+NetBSD edition (N12): Mesa without LLVM -- no mesa_clc, crocus's one OpenCL helper hand-written
+(src/intel/blorp/gemx, from the bare-metal edition); win_flex's Windows compatibility only for programs for
 Windows; no -mtls-dialect=gnu2 on NetBSD, whose loader has no TLSDESC relocations.  And the
 gemx EGL platform (src/egl/drivers/dri2/platform_gemx.c): GL in GEM windows, a window
 surface's native window a GEM window's handle, its frames put on the window by the program's AES
-library (GemBSD's gem/lib/aes/egl.c, found with dlsym); the GPU's render node, or softpipe.
+library (gem/lib/aes/egl.c, found with dlsym); the GPU's render node, or softpipe.
 
 --- a/meson.build
 +++ b/meson.build
@@ -11,7 +11,7 @@ library (GemBSD's gem/lib/aes/egl.c, found with dlsym); the GPU's render node, o
  with_platform_x11 = _platforms.contains('x11')
  with_platform_wayland = _platforms.contains('wayland')
  with_platform_haiku = _platforms.contains('haiku')
-+with_platform_gemx = _platforms.contains('gemx')       # GemBSD: GL in GEM windows
++with_platform_gemx = _platforms.contains('gemx')       # NetBSD edition: GL in GEM windows
  with_platform_windows = _platforms.contains('windows')
  with_platform_macos = _platforms.contains('macos')
  
@@ -30,7 +30,7 @@ library (GemBSD's gem/lib/aes/egl.c, found with dlsym); the GPU's render node, o
      warning('cannot auto-detect -mtls-dialect when cross-compiling, using compiler default')
 -  elif host_machine.system() == 'freebsd'
 +  elif host_machine.system() == 'freebsd' or host_machine.system() == 'netbsd'
-+    # GemBSD: NetBSD's too -- its ld.elf_so has no TLSDESC relocations ("Unsupported relocation type 36")
++    # NetBSD edition: NetBSD's too -- its ld.elf_so has no TLSDESC relocations ("Unsupported relocation type 36")
      warning('cannot use -mtls-dialect for FreeBSD, using compiler default')
    else
      # The way to specify the TLSDESC dialect is architecture-specific.
@@ -39,7 +39,7 @@ library (GemBSD's gem/lib/aes/egl.c, found with dlsym); the GPU's render node, o
  endif
  
 -with_driver_using_cl = [
-+# GemBSD: without LLVM, no mesa_clc -- crocus's one OpenCL helper is hand-written (src/intel/blorp/gemx)
++# NetBSD edition: without LLVM, no mesa_clc -- crocus's one OpenCL helper is hand-written (src/intel/blorp/gemx)
 +with_driver_using_cl = not get_option('llvm').disabled() and [
    with_gallium_iris, with_gallium_crocus, with_intel_vk, with_intel_hasvk,
    with_gallium_asahi, with_asahi_vk, with_tools.contains('asahi'),
@@ -49,7 +49,7 @@ library (GemBSD's gem/lib/aes/egl.c, found with dlsym); the GPU's render node, o
      # windows compatibility (uses <io.h> instead of <unistd.h> and _isatty,
      # _fileno functions)
 -    prog_flex = [prog_flex, '--wincompat']
-+    # GemBSD: Windows' compatibility only for programs for Windows (NetBSD's have <unistd.h>, not <io.h>)
++    # NetBSD edition: Windows' compatibility only for programs for Windows (NetBSD's have <unistd.h>, not <io.h>)
 +    prog_flex = host_machine.system() == 'windows' ? [prog_flex, '--wincompat'] : [prog_flex]
    else
      prog_flex = [find_program('flex', 'lex', required : needs_flex_bison, disabler : true)]

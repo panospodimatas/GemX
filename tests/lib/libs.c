@@ -1,8 +1,8 @@
-/* libs.c - the lib0 gate's program (X4; GemBSD's N5 test): the libraries in /System/lib
+/* libs.c - the lib0 gate's program (X4; the NetBSD edition's N5 test): the libraries in /System/lib
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * From OpenTOS's tests/sdk/cairotest.c, by way of GemBSD: pixman alone; cairo's
+ * From the bare-metal edition's tests/sdk/cairotest.c, by way of the NetBSD edition: pixman alone; cairo's
  * image surfaces in RGB16_565 and ARGB32, read back pixel by pixel; one
  * glyph of Noto Sans through FreeType and cairo_ft_font_face_create_for_ft_face;
  * a page of the PDF surface (its streams zlib's); fribidi_log2vis on Hebrew
@@ -284,7 +284,7 @@ static void curl(int net)
 	/* file: */
 	f = fopen("/tmp/libs-curl.txt", "w");
 	if (f) {
-		fputs("Gem-X curl file test\n", f);
+		fputs("GemX curl file test\n", f);
 		fclose(f);
 	}
 	c = curl_easy_init();
@@ -292,7 +292,7 @@ static void curl(int net)
 	curl_easy_setopt(c, CURLOPT_WRITEFUNCTION, collect);
 	curl_easy_setopt(c, CURLOPT_WRITEDATA, &b);
 	rc = curl_easy_perform(c);
-	check(rc == CURLE_OK && strcmp(b.data, "Gem-X curl file test\n") == 0, "curl: a file: URL read back");
+	check(rc == CURLE_OK && strcmp(b.data, "GemX curl file test\n") == 0, "curl: a file: URL read back");
 	curl_easy_cleanup(c);
 	unlink("/tmp/libs-curl.txt");
 

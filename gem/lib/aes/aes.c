@@ -1,5 +1,5 @@
-/* GemBSD -- libaes: GEM's AES in each program, the server's half asked
- * through its slot of GEM's shared state (N6a; OpenTOS's AES.SLB, G5,
+/* GemX -- libaes: GEM's AES in each program, the server's half asked
+ * through its slot of GEM's shared state (N6a; the bare-metal edition's AES.SLB, G5,
  * design.md D41, D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -73,7 +73,7 @@ static int server_connect(void)
 {
     if (gs)
         return 0;
-    struct gem_state *g = gemsys_gem(&slot);       /* GemBSD: the socket, the state, the slot (gemsys.c) */
+    struct gem_state *g = gemsys_gem(&slot);       /* the socket, the state, the slot (gemsys.c) */
     if (!g || memcmp(g->magic, GEM_MAGIC, sizeof(g->magic)) || g->size != sizeof(*g) || slot < 1)
         return -1;
     gs = g;
@@ -117,7 +117,7 @@ static short server(short op, const short *in, int nin, const void *data, int nd
     while (!lost && __atomic_load_n(&s->state, __ATOMIC_ACQUIRE) != GEM_ANSWERED)
         lost = gemsys_wait() < 0;
     if (lost) {
-        /* GemBSD: the server gone -- no answer will ever come, and a program's event loop would spin
+        /* the server gone -- no answer will ever come, and a program's event loop would spin
          * on calls that fail; it ends, as an X client ends when its display's connection is lost */
         fprintf(stderr, "AES: the GEM server has gone; %s ends\n", gs->slot[me].title[0] ? gs->slot[me].title : "the program");
         exit(1);
@@ -132,7 +132,7 @@ static short server(short op, const short *in, int nin, const void *data, int nd
 }
 
 /* The program's name, as appl_find knows it: its file's, eight capitals,
- * blanks after -- from its path (OpenTOS: its basepage's image list, gemsys). */
+ * blanks after -- from its path (the bare-metal edition: its basepage's image list, gemsys). */
 /* the program's directory, '\\' last */
 void aes_own_dir(char *buf, size_t n)
 {
@@ -140,7 +140,7 @@ void aes_own_dir(char *buf, size_t n)
     size_t k = 0, last = 0;
     for (; path[k] && k + 1 < n; k++) {
         buf[k] = path[k];
-        if (path[k] == '\\' || path[k] == ':' || path[k] == '/')    /* GemBSD: '/' */
+        if (path[k] == '\\' || path[k] == ':' || path[k] == '/')    /* '/' too */
             last = k + 1;
     }
     buf[last] = 0;
@@ -183,7 +183,7 @@ static short do_appl_init(void)
         return (short)me;
     if (server_connect())
         return -1;
-    int i = slot;                           /* GemBSD: the server gave it at connect */
+    int i = slot;                           /* the server gave it at connect */
     me = i;
     own_title(gs->slot[i].title, sizeof(gs->slot[i].title));
     char name[9];
@@ -260,7 +260,7 @@ static short multi(const short *in16, short *out7, void *buf)
             printf("AES: evnt_multi MU_M%d: at %d %d, buttons %d\n", out[0] & MU_M1 ? 1 : 2, out[1], out[2], out[3]);
     }
     if (out[0] & MU_MESAG)
-        aes_xlate_in((int16_t *)(void *)msg);   /* GemBSD (D17): an echo of a pointer of ours, ours again */
+        aes_xlate_in((int16_t *)(void *)msg);   /* an echo of a pointer of ours, ours again (D17) */
     if (out[0] & MU_MESAG)
         desk_redraw(msg);                   /* C9b6g: a program's own desk */
     if ((out[0] & MU_MESAG) && buf)
@@ -281,7 +281,7 @@ static short multi(const short *in16, short *out7, void *buf)
         if (loc[0]) {
             snprintf(lang, sizeof(lang), "%s.UTF-8", loc);
             setenv("LANG", lang, 1);
-            setlocale(LC_MESSAGES, lang);   /* Gem-X: musl's gettext follows the locale, not LANG itself */
+            setlocale(LC_MESSAGES, lang);   /* GemX: musl's gettext follows the locale, not LANG itself */
         }
     }
     return out[0];
@@ -360,7 +360,7 @@ short ot_theme_changed(void)
     return server(140, NULL, 0, NULL, 0, NULL, NULL, 0);
 }
 
-/* OpenTOS's (D130): this program's menu bar title, in place of its file's name -- an old program's, with the machine
+/* GemX's (D130): this program's menu bar title, in place of its file's name -- an old program's, with the machine
  * it is run for, no extension: "COMMAND (x86)" */
 short ot_menu_title(const char *title)
 {
@@ -370,7 +370,7 @@ short ot_menu_title(const char *title)
     return server(142, NULL, 0, title, n, NULL, NULL, 0);
 }
 
-/* OpenTOS's (D130): the menu bar of a program that has none of its own -- an old program's console window: its name
+/* GemX's (D130): the menu bar of a program that has none of its own -- an old program's console window: its name
  * first (GEM's Desk menu: its About, a line, then the desk accessories), then File with Exit.  Items OT_MENU_ABOUT and
  * OT_MENU_EXIT come as MN_SELECTED's.  The words are the caller's, translated. */
 enum { SM_ROOT, SM_BAR, SM_ACTIVE, SM_TNAME, SM_TFILE, SM_SCREEN, SM_BNAME, SM_ABOUT, SM_LINE, SM_BFILE, SM_EXIT, SM_N };
@@ -589,14 +589,14 @@ long aes(AESPB *pb)
         int n = in[1] < 0 ? 0 : in[1] > GEM_QUEUE ? GEM_QUEUE : in[1];
         short a[2] = { in[0], (short)n };
         io[0] = server(11, a, 2, NULL, 0, NULL, ai[0], n);
-        if (io[0] > 0 && n >= 16)               /* GemBSD (D17): an echo of a pointer of ours, ours again */
+        if (io[0] > 0 && n >= 16)               /* an echo of a pointer of ours, ours again (D17) */
             aes_xlate_in((int16_t *)ai[0]);
         break;
     }
     case 12: {                              /* appl_write(ap_id, length; buffer) */
         int n = in[1] < 0 ? 0 : in[1] > GEM_QUEUE ? GEM_QUEUE : in[1];
         short a[2] = { in[0], (short)n };
-        if (n >= 16 && n <= 256) {              /* GemBSD (D17): a message's pointers made good everywhere */
+        if (n >= 16 && n <= 256) {              /* a message's pointers made good everywhere (D17) */
             int16_t m[128];
             memcpy(m, ai[0], (size_t)n);
             aes_xlate_out(m);
@@ -1245,7 +1245,7 @@ static long aes_trap(long op, void *pb)
 
 __attribute__((constructor)) static void aes_trap_set(void)
 {
-    before = (long (*)(long, void *))(uintptr_t)Setexc(34, (long)aes_trap);     /* OpenTOS: trap #2's */
+    before = (long (*)(long, void *))(uintptr_t)Setexc(34, (long)aes_trap);     /* trap #2's */
 }
 
 /* ---- the bindings (gemlib's) ---------------------------------------------------- */
@@ -1264,8 +1264,8 @@ short appl_init(void)
 {
     short o[1];
     static int bound;
-    if (!bound) {           /* GemBSD (N8d): the AES's words, gem/lang's aes.po, in /usr/share/locale */
-        /* Gem-X: the messages in the language LANG names -- musl's gettext follows the program's locale, which
+    if (!bound) {           /* the AES's words, gem/lang's aes.po, in /usr/share/locale (N8d) */
+        /* GemX: the messages in the language LANG names -- musl's gettext follows the program's locale, which
          * stays "C" until set (NetBSD's libintl read LANG itself); the other categories as they are */
         if (!strcmp(setlocale(LC_MESSAGES, NULL), "C"))
             setlocale(LC_MESSAGES, "");

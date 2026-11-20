@@ -1,11 +1,11 @@
-/* system.c - OpenTOS's own calls for programs, on Gem-X: <opentos.h> (libtos; X3, from GemBSD's N6f)
+/* system.c - the system's own calls for programs, on GemX: <gemxsys.h> (libtos; X3, from the NetBSD edition's N6f)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * The version, the running program's path, name and data folder in
- * Gem-X's layout (D26); the .INF reader as OpenTOS's (its sdk/lib/opentos.c).
+ * GemX's layout (D26); the .INF reader as the bare-metal edition's (its SDK library).
  */
-#include <opentos.h>
+#include <gemxsys.h>
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>

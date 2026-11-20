@@ -1,4 +1,4 @@
-/* OpenTOS -- NAPPAES.SLB: scroll bars of a control (design.md D84).
+/* GemX -- NAPPAES.SLB: scroll bars of a control (design.md D84).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * What NAppGUI's scrolled panels and views show where they are not the

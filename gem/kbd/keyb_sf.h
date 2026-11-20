@@ -7,7 +7,7 @@
  * option any later version.  See doc/license.txt for details.
  *
  * Adapted from keyb_de.h. aug 2005 RCL
- * OpenTOS (C6): Swiss French from keyb_sg.h -- the same keyboard, with the
+ * Bare-metal edition (C6): Swiss French from keyb_sg.h -- the same keyboard, with the
  * keys right of P and of L giving e-grave, e-acute and a-grave, and with
  * Shift u-, o- and a-umlaut, the other way round from Swiss German.
  */

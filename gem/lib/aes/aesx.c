@@ -4,7 +4,7 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * Each call two ways, as the rest of the AES: its C binding (a program recompiled for Gem-X) fills a
+ * Each call two ways, as the rest of the AES: its C binding (a program recompiled for GemX) fills a
  * parameter block and calls aes(); aes() gives the opcodes it does not answer itself to aesx() (GEM68's
  * Atari programs, a binding's arrays).  They are built on the AES's own calls: windows, forms, the scrap,
  * the shell, the programs' list.  What a dialect's call did inside its own AES's kernel -- MagiC's
@@ -114,7 +114,7 @@ static void prop_key(char *key, size_t n, const char *program, const char *secti
 /* ---- the dispatcher: aes()'s opcodes beyond its own ---------------------------------------------------- */
 
 static void *(*getinfo_hook)(void);
-static long bvdisk = 1L << 2, bvhard = 1L << 2;	/* C: (Gem-X's one drive) */
+static long bvdisk = 1L << 2, bvhard = 1L << 2;	/* C: (GemX's one drive) */
 static short gui[16];				/* prop_gui_get/set's options */
 
 void aesx(AESPB *pb)

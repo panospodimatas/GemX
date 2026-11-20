@@ -94,7 +94,7 @@ def main(argv):
     rc, out = ssh('uname -sr; cat /proc/sys/kernel/hostname; grep MemTotal /proc/meminfo', 30)
     if rc != 0:
         sys.exit('mac1: FAILED: no SSH to %s (%s)' % (where, out.strip()[-200:]))
-    check('gemx-mac0' in out and 'Linux 6.18' in out, 'reached at %s: Gem-X on Linux 6.18' % where, out)
+    check('gemx-mac0' in out and 'Linux 6.18' in out, 'reached at %s: GemX on Linux 6.18' % where, out)
 
     # ---- the kernel's log and the guards
     rc, kl = ssh('cat /var/log/kernel.log', 30)

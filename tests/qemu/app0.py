@@ -1,4 +1,4 @@
-# app0.py - gate app0 (X8b): applications installed in /Applications, from the shell (appinst; GemBSD's N9b)
+# app0.py - gate app0 (X8b): applications installed in /Applications, from the shell (appinst; the NetBSD edition's N9b)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -117,7 +117,7 @@ def main(argv):
     m = base0.Machine(disk, 29)
     A = '/Applications'
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         pub = open(os.path.splitext(mkgbx.gate_key())[0] + '.pub', 'rb').read()
         check("the gates' key in ~/.config/gemx/keys, the applications in /tmp/app",

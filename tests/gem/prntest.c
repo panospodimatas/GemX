@@ -1,4 +1,4 @@
-/* GemBSD -- PRNTEST: the VDI's printers, without GEM (OpenTOS's tests/sdk/prntest.c, C9f3, its D117; N9d).
+/* GemX -- PRNTEST: the VDI's printers, without GEM (the bare-metal edition's tests/sdk/prntest.c, C9f3, its D117; N9d).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Run by tests/qemu/prt0.py over SSH.  Sets two printers in /var/db/gem/printers/PRINTERS.INF (vs_printers) --
@@ -11,8 +11,8 @@
  * PRNTEST P2: Dot (ESC/P 2 on 9101) added, a page each queued to Air (which PRINTD /ADD added) and to Dot.
  * It holds /var/spool/gem/PRINTD.FIFO open while it runs, as a running PRINTD would, so that the VDI
  * starts none: the queue stays for the gate to look at, and PRINTD /ONCE sends it.  Says "PRNTEST n ok:
- * ..." for each check, then "PRNTEST done, failures".  OpenTOS's PRN: text and USB printers are not
- * GemBSD's yet.
+ * ..." for each check, then "PRNTEST done, failures".  The bare-metal edition's PRN: text and USB printers are not
+ * here yet.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -88,7 +88,7 @@ static void page(short h, int n, short w, short ht, int dpi)
     vst_color(h, BLACK);
     vst_alignment(h, 0, 5, &ha, &va);       /* left, top */
     char title[64];
-    snprintf(title, sizeof(title), "GemBSD prints: page %d", n);
+    snprintf(title, sizeof(title), "GemX prints: page %d", n);
     v_gtext(h, (short)(m + dpi / 4), (short)(m + dpi / 4), title);
     /* filled shapes in GEM's pens */
     vsf_interior(h, FIS_SOLID);
@@ -230,7 +230,7 @@ static int p2(void)
 
 int main(int argc, char **argv)
 {
-    if (argc > 1 && !strcmp(argv[1], "P4")) {      /* GemBSD: a page to Air, PRINTD not held off -- the VDI's */
+    if (argc > 1 && !strcmp(argv[1], "P4")) {      /* a page to Air, PRINTD not held off -- the VDI's */
         int ok = print_on("Air");
         printf("PRNTEST P4: %s\n", ok ? "a page queued to Air" : "nothing queued");
         return !ok;

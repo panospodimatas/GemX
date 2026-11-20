@@ -1,12 +1,12 @@
 /*
- * files.c - NetSurf on GemBSD's embedding (N8c; OpenTOS's): its fetch table
+ * files.c - NetSurf's embedding (the NetBSD edition's N8c; first the bare-metal edition's): its fetch table
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * A file's type is its name's; a resource: address is a file in
  * /System/share/netsurf (nsembed_init's resources), netsurf-gtk3's.
- * Paths and file: addresses are the core's POSIX file table's (OpenTOS's
- * own, with drive letters, is not needed on GemBSD).
+ * Paths and file: addresses are the core's POSIX file table's (the bare-metal edition's
+ * own, with drive letters, is not needed here).
  */
 
 #include <ctype.h>
@@ -29,7 +29,7 @@
 
 #include "ot.h"
 
-char ot_resources[256] = "/System/share/netsurf/";	/* GemBSD's; nsembed_init's */
+char ot_resources[256] = "/System/share/netsurf/";	/* the NetBSD edition's; nsembed_init's */
 char ot_home[256] = "/tmp/";
 
 /* ---- types and resources -------------------------------------------------------------------- */

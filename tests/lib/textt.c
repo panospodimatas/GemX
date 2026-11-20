@@ -1,4 +1,4 @@
-/* textt.c - text on Gem-X (X4; GemBSD's N7b test, its fontconfig and HarfBuzz part): the lib0
+/* textt.c - text on GemX (X4; the NetBSD edition's N7b test, its fontconfig and HarfBuzz part): the lib0
  * gate's checks of fontconfig, HarfBuzz and cairo's FreeType fonts together
  *
  * SPDX-License-Identifier: GPL-2.0-or-later

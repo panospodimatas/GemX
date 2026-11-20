@@ -1,4 +1,4 @@
-/* OpenTOS -- the console window's test interface (G6b2, design.md D72).
+/* GemX -- the console window's test interface (G6b2, design.md D72).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * CONSOLE.PRG /T makes the shared memory "*CONSOLE" (every session's name,

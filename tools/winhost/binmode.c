@@ -1,4 +1,4 @@
-/* binmode.c - Unix's file mode for the kernel build's host programs on Windows (Gem-X, from GemBSD)
+/* binmode.c - Unix's file mode for the kernel build's host programs on Windows (GemX, from the NetBSD edition)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

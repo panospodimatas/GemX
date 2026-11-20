@@ -1,4 +1,4 @@
-# OpenTOS (C9b5c) -- the desktop domain in Turkish: OpenTOS's strings and OpenTOS's, translated.
+# GemX (C9b5c) -- the desktop domain in Turkish: the Desktop's strings (first the bare-metal edition's), translated.
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -211,8 +211,8 @@ msgstr "Şimdi"
 msgid "At GEM's next start"
 msgstr "GEM bir sonraki başladığında"
 
-msgid "The firmware's framebuffer, OpenTOS's GEM screen."
-msgstr "Donanım yazılımının çerçeve arabelleği, OpenTOS'un GEM ekranı."
+msgid "The firmware's framebuffer, GemX's GEM screen."
+msgstr "Donanım yazılımının çerçeve arabelleği, GemX'in GEM ekranı."
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
 msgstr "GEMVDI.PRG bunu GEM yeniden başladığında ayarlar."
@@ -325,8 +325,8 @@ msgstr "Yazdırma kuyruğu…"
 msgid "Enter Commands"
 msgstr "Komut gir"
 
-msgid "[0][OpenTOS|the GEM Desktop||OpenTOS and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][OpenTOS|GEM Masaüstü||Raspberry Pi için|64 bit OpenTOS ve GEM][ OK ]"
+msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][GemX|GEM Masaüstü||Raspberry Pi için|64 bit GemX ve GEM][ OK ]"
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
 msgstr "[1][Gösterilecek çıktı yok:|açık konsol yok.][ OK ]"
@@ -769,12 +769,12 @@ msgstr "[3][%.30s bu bilgisayarın|güvenmediği bir anahtarla|imzalanmış. Yin
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
 msgstr "[3][%.30s imzasıyla|eşleşmiyor: imzalandıktan|sonra değiştirilmiş.|Yüklenmedi.][ OK ]"
 
-msgid "[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"
-msgstr "[1][%.30s daha yeni bir|GemBSD gerektiriyor: %.10s.][ OK ]"
+msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
+msgstr "[1][%.30s daha yeni bir|GemX gerektiriyor: %.10s.][ OK ]"
 
 # Desk > About: the version and the credits
-msgid "[0][OpenTOS ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][OpenTOS sür. π (%s),|revizyon %s||GEM masaüstü, 64 bit,|Raspberry Pi 3 için][ OK |Emeği geçenler]"
+msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][GemX sür. π (%s),|revizyon %s||GEM masaüstü, 64 bit,|Raspberry Pi 3 için][ OK |Emeği geçenler]"
 
 msgid "Credits"
 msgstr "Emeği geçenler"

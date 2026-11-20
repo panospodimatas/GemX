@@ -1,16 +1,16 @@
-/* sound.c - <sound.h> for Gem-X's programs on ALSA (X5j; GemBSD's on NetBSD's audio(4), N9c)
+/* sound.c - <sound.h> for GemX's programs on ALSA (X5j; the NetBSD edition's on NetBSD's audio(4), N9c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Each stream is a PCM of alsa-lib's own, the "default" device: on a card of its own kind (HD Audio,
  * virtio-snd ...) that is dmix, which mixes every program's streams in shared memory and resamples
- * each to the device's rate -- what NetBSD's kernel did for GemBSD and OpenTOS's SOUND.PRG before it,
- * so Gem-X has no sound server either.  libasound.so.2 is loaded when a program first asks for
+ * each to the device's rate -- what NetBSD's kernel did for the NetBSD edition and the bare-metal edition's SOUND.PRG before it,
+ * so GemX has no sound server either.  libasound.so.2 is loaded when a program first asks for
  * sound (dlopen): a program that never plays doesn't load it, and a machine without it plays
  * nothing (-1, as with no sound device).
  *
  * A stream's volume is applied here, to its samples on their way (the device's mixer is every
- * program's at once).  The streams are the program's: 16 at most, as OpenTOS's server had.
+ * program's at once).  The streams are the program's: 16 at most, as the bare-metal edition's server had.
  * snd_output names the first card (ALSA's long name) and dmix's format, 48000 Hz and 2 channels.
  */
 #include <dlfcn.h>
@@ -138,7 +138,7 @@ long snd_write(int s, const void *data, unsigned long bytes)
 		}
 		done += (unsigned long)w * st->frame;
 	}
-	/* playing from its first samples, as OpenTOS's server did: alsa-lib waits for a full buffer
+	/* playing from its first samples, as the bare-metal edition's server did: alsa-lib waits for a full buffer
 	 * (LATENCY), which a program keeping less queued (GEM68's YM, 40 ms) never reaches */
 	if (done && A.pcm_state(st->pcm) == STATE_PREPARED)
 		A.pcm_start(st->pcm);

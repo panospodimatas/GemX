@@ -1,4 +1,4 @@
-# mail.py - Mail: libetpan 1.9.4 without configure (X11c; GemBSD's N17c)
+# mail.py - Mail: libetpan 1.9.4 without configure (X11c; the NetBSD edition's N17c)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #

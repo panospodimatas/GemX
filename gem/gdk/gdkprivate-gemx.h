@@ -1,8 +1,8 @@
-/* gdkprivate-gemx.h -- GemBSD's GDK backend: its types and the calls its
+/* gdkprivate-gemx.h -- GemX's GDK backend: its types and the calls its
  * files make of each other.
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * GemBSD (N7d).  GDK's "gemx" backend runs libgdk-3 on GEM: the AES's
+ * From the NetBSD edition (N7d).  GDK's "gemx" backend runs libgdk-3 on GEM: the AES's
  * windows and the VDI's blits, in the program itself (AES.SLB, VDI.SLB).
  * It is modelled on GTK's own Broadway backend, with GEM in place of
  * broadwayd: a toplevel or temporary GdkWindow is an AES window, a child

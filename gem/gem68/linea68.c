@@ -4,7 +4,7 @@
  *
  * The program's Line-A variables are the 68000's, big-endian, at LINEA_VARS (gem68.h): each call takes
  * them into libtos's (<linea.h>), with the arrays and the pattern they point to, calls libtos's Line-A --
- * which draws on GEM's screen, as a program recompiled for Gem-X draws (linea.c) -- and gives the line mask
+ * which draws on GEM's screen, as a program recompiled for GemX draws (linea.c) -- and gives the line mask
  * and an answer back.  The screen is the program's screen address (Physbase's SCREEN) or GEM's; a form
  * elsewhere in the 68000's memory (BitBlt's, copy raster's) is word-swapped into a native copy and back.
  * The three ST system fonts are copied into the 68000's memory at $A000 (A1's table), their forms in the

@@ -5,7 +5,7 @@
  * option any later version.  See doc/license.txt for details.
  *
  * Text is UTF-8; a file that is not -- a file from an ST -- is read in
- * the charset of the language in force (GemBSD: LANG's, D19; OpenTOS
+ * the charset of the language in force (LANG's, D19; the bare-metal edition
  * read the _AKP cookie's country): Greek's cp737, Russian's
  * Atari set, Latin 2 for Czech, Hungarian, Polish and Romanian, Turkish's
  * cp1254, Arabic's, else the Atari ST's.  The tables are the kernel's
@@ -116,7 +116,7 @@ static const uint16_t i_TR[128] = {
     0x00f8, 0x00f9, 0x00fa, 0x00fb, 0x00fc, 0x0131, 0x015f, 0x00ff,
 };
 
-/* AR -- arabic-opentos */
+/* AR -- arabic-gemx */
 static const uint16_t i_AR[128] = {
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
@@ -142,7 +142,7 @@ static const struct { const char *name; const uint16_t *tab; } i_SETS[] = {
 };
 
 /* the charset of the language in force: LC_ALL's, else LANG's ("el_GR.UTF-8": Greek) -- the countries
- * OpenTOS's cookie named (CZ, HU, PL, RO; GR; RU; TR; SA) as their languages */
+ * the bare-metal edition's cookie named (CZ, HU, PL, RO; GR; RU; TR; SA) as their languages */
 static int i_set_now(void)
 {
     static const struct { const char *lang; int set; } langs[] = {

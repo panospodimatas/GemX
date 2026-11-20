@@ -1,6 +1,6 @@
 # gem0n.py - gate gem0n (X6g): one keyboard path and the input settings (D19) -- the server's characters,
 # as Unicode, in GTK, the Console and an AES field alike; Compose; Greek's and Arabic's layouts; the
-# double-click speed and the cursor's blink chosen once, GTK and the Console following (GemBSD's N7j gate)
+# double-click speed and the cursor's blink chosen once, GTK and the Console following (the NetBSD edition's N7j gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -102,7 +102,7 @@ def main(argv):
         m.keys('ctrl', 'shift')             # the dual keyboard's hot switch: its other half
 
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
         base0.ssh('mkdir -p ~/gemt')

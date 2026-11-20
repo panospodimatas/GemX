@@ -1,4 +1,4 @@
-/* hello.c - the dev0 gate's C program, built on Gem-X by its developer component (GemBSD N9f; Gem-X X9e)
+/* hello.c - the dev0 gate's C program, built on GemX by its developer component (the NetBSD edition's N9f; GemX X9e)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -15,6 +15,6 @@ static int sum(int n)
 
 int main(int argc, char **argv)
 {
-    printf("HELLO: built on Gem-X, sum(100) = %d, %s\n", sum(100), argc > 1 ? argv[1] : "no argument");
-    return strcmp("Gem-X", "Gem-X");
+    printf("HELLO: built on GemX, sum(100) = %d, %s\n", sum(100), argc > 1 ? argv[1] : "no argument");
+    return strcmp("GemX", "GemX");
 }

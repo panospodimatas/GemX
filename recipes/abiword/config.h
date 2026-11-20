@@ -1,4 +1,4 @@
-/* config.h - AbiWord 3.0.8's configuration for Gem-X (X11b2; GemBSD N17b2's), written by hand
+/* config.h - AbiWord 3.0.8's configuration for GemX (X11b2; the NetBSD edition's N17b2), written by hand
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -63,7 +63,7 @@
 #define HAVE_STRTOUL 1
 #define LT_OBJDIR ".libs/"
 
-/* Gem-X (X11b2): AbiWord 3.0.8 calls Enchant 1's names; Enchant 2 (the system's) renamed them */
+/* GemX (X11b2): AbiWord 3.0.8 calls Enchant 1's names; Enchant 2 (the system's) renamed them */
 #define enchant_dict_free_suggestions enchant_dict_free_string_list
 #define enchant_dict_add_to_personal enchant_dict_add
 #define enchant_dict_is_in_session enchant_dict_is_added

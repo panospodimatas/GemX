@@ -1,9 +1,9 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D57, D64): the AES's objects
+ * NAppGUI's osgui on GEM (G13, design.md D57, D64): the AES's objects
  * and NAPPAES.SLB's widgets as NAppGUI's controls.
- * OpenTOS port, MIT (as NAppGUI's).
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
- * File: osgui_opentos.ixx
+ * File: osgui_gemx.ixx
  *
  * A control is a record of its own (OSControl, first in each kind's): its
  * frame in its parent's coordinates, its parent (a panel, or the window
@@ -12,21 +12,21 @@
  * each time it is drawn or worked -- and its kind's behaviour (OSCtrlVt):
  * how it draws, what a press of the mouse button over it does, what a key
  * does while it has the focus.  A window is an AES window whose panels
- * hold the controls; osgui_opentos.c's loop takes evnt_multi's events to
+ * hold the controls; osgui_gemx.c's loop takes evnt_multi's events to
  * the window and the control they are for.  Text is the AES's (D53):
  * measured with the VDI in the AES's font.
  */
 
-#ifndef __OSGUI_OPENTOS_IXX__
-#define __OSGUI_OPENTOS_IXX__
+#ifndef __OSGUI_GEMX_IXX__
+#define __OSGUI_GEMX_IXX__
 
 #include "../osgui.ixx"
 #include <aes.h>
 #include <vdi.h>
 #include <nappaes.h>
 
-#if !defined(__OPENTOS__) && !defined(__GEMX__)
-#error This file is only for OpenTOS and Gem-X
+#if !defined(__GEMX__)
+#error This file is only for GemX
 #endif
 
 typedef struct _osctrl_vt_t OSCtrlVt;

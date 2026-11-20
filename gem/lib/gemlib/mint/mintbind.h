@@ -1,10 +1,10 @@
-/* OpenTOS -- <mint/mintbind.h>, for programs written for MiNT's library:
- * OpenTOS's (D86), on OpenTOS's <mintbind.h> (C9b6a).
+/* GemX -- <mint/mintbind.h>, for programs written for MiNT's library:
+ * GemX's (D86), on its <mintbind.h> (C9b6a).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * <mint/osbind.h>'s calls and OpenTOS's FreeMiNT ones -- Fselect is GEMDOS's
- * own here (0x11D), which OpenTOS made of poll(); Psignal, which OpenTOS's
- * kernel has not, is the C library's signal(), as OpenTOS's was.
+ * <mint/osbind.h>'s calls and GemX's FreeMiNT ones -- Fselect is GEMDOS's
+ * own here (0x11D), which the bare-metal edition made of poll(); Psignal, which its
+ * kernel has not, is the C library's signal(), as it was there.
  */
 #ifndef _MINT_MINTBIND_H
 #define _MINT_MINTBIND_H

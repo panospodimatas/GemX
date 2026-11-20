@@ -1,4 +1,4 @@
-/* file.c - GEMDOS's file and folder calls (X3; GemBSD's sys/tos/tos_file.c)
+/* file.c - GEMDOS's file and folder calls (X3; the NetBSD edition's sys/tos/tos_file.c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -269,7 +269,7 @@ static long tos_fdatime(long utime, long h, int wflag)
 	return 0;
 }
 
-/* FreeMiNT's XATTR (OpenTOS's mintbind.h) */
+/* FreeMiNT's XATTR (the bare-metal edition's mintbind.h) */
 struct tos_xattr {
 	uint16_t mode;
 	int32_t index;

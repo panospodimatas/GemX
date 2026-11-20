@@ -1,4 +1,4 @@
-/* GemBSD -- printing's raster: PWG raster in, a printer's language out (OpenTOS's progs/print, C9f3; GemBSD N9d).
+/* GemX -- printing's raster: PWG raster in, a printer's language out (the bare-metal edition's progs/print, C9f3; N9d).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * The queue's PWG raster (lib/vdi/vdiprint.c), read a line at a time, and

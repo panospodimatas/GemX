@@ -72,7 +72,7 @@ def main(argv):
         os.remove(kh)
     m = base0.Machine(disk, 121, gem=True)
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
         r, out = base0.ssh('B=/Applications/Archives.gbx; ls $B $B/RESOURCE; grep ^types $B/Archives.inf; bsdtar --version',
                            timeout=30)

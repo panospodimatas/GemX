@@ -3,7 +3,7 @@
 
 #include <tvision/tv.h>
 
-#if defined(_TV_UNIX) && !defined(__OPENTOS__) // OpenTOS: no sigaction
+#if defined(_TV_UNIX)
 #include <signal.h>
 #include <atomic>
 #endif
@@ -13,7 +13,7 @@ namespace tvision
 
 using SignalHandlerCallback = void(bool enter);
 
-#if defined(_TV_UNIX) && !defined(__OPENTOS__)
+#if defined(_TV_UNIX)
 
 class SignalHandler
 {

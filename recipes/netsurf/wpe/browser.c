@@ -926,10 +926,10 @@ nserror nswpe_save_text(struct browser_window *bw, const char *path)
 }
 
 /* ---- printing (N12b6) ----
- * GTK's print operation, which on Gem-X is GEM's (the AES's print dialog, the VDI's printers: gem/gtk/
+ * GTK's print operation, which on GemX is GEM's (the AES's print dialog, the VDI's printers: gem/gtk/
  * gtkgemx-print.c), draws pages WebKit lays out for print (CSS's print media, its page breaks) on the
  * printable part of the paper -- one at a time, as an image at the printer's resolution up to 300 dpi
- * (webkit_web_view_get_print_page, Gem-X's: WPE has no print operation).  GTK's page signals are
+ * (webkit_web_view_get_print_page, GemX's: WPE has no print operation).  GTK's page signals are
  * synchronous; each answer from the web process is waited for in a loop of its own. */
 struct print_job {
     WebKitWebView *view;

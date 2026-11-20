@@ -1,4 +1,4 @@
-# web2.py - gate web2 (X10e): JavaScriptCore's JIT and WebAssembly in WPE WebKit (GemBSD's N12b4 gate on Linux)
+# web2.py - gate web2 (X10e): JavaScriptCore's JIT and WebAssembly in WPE WebKit (the NetBSD edition's N12b4 gate on Linux)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -13,7 +13,7 @@
 #     both writable and executable;
 #   - the same page with the JIT off (JSC_useJIT=false): the same results, the JIT's time well under the
 #     interpreter's (timed in a run without the compile reports), no JIT pool in the web process.
-# (GemBSD's gate checked the same two views under PaX MPROTECT.)  WebKit's own allocator, libpas, since X14: the
+# (The NetBSD edition's gate checked the same two views under PaX MPROTECT.)  WebKit's own allocator, libpas, since X14: the
 # JIT about 1.8 times the interpreter's speed (1.6 on musl's malloc).  A screenshot in out\web2.
 import os, re, shutil, sys, time
 
@@ -91,7 +91,7 @@ def main(argv):
         return log, text, maps, int(r.group(1)) if r else None
 
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         base0.ssh('mkdir -p %s' % WEB, timeout=30)
         ok = gem0a.put(exe, 'web/webwin') and gem0a.put(os.path.join(REPO, 'tests', 'web', 'jit.html'), 'web/jit.html')
         check('INIT ready, SSH; webwin and jit.html in ~/web', up and ok)
@@ -119,7 +119,7 @@ def main(argv):
 
         log, text, maps, int_ms = run('nojit', 'JSC_useJIT=false')
         check('the page with the JIT off: the same results (%s ms)' % int_ms, int_ms is not None, text[-600:])
-        # (GemBSD saw 3 times; Gem-X's WebKit on musl's malloc 1.6 times, on libpas (X14) 1.8)
+        # (the NetBSD edition saw 3 times; GemX's WebKit on musl's malloc 1.6 times, on libpas (X14) 1.8)
         check("the JIT well ahead of the interpreter (%s ms against %s ms)" % (jit_ms, int_ms),
               jit_ms is not None and int_ms is not None and jit_ms * 1.5 <= int_ms)
         check("with the JIT off, no JIT pool in the web process (%s)" % (views(maps) or 'no views'),

@@ -1,6 +1,6 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D57, D64): what every control
- * shares.  OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D57, D64): what every control
+ * shares.  A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: oscontrol.c
  *
@@ -12,10 +12,10 @@
  * visible rectangles, its parents' frames).
  */
 
-#include "oscontrol_opentos.inl"
-#include "ospanel_opentos.inl"
-#include "oswindow_opentos.inl"
-#include "osgui_opentos.inl"
+#include "oscontrol_gemx.inl"
+#include "ospanel_gemx.inl"
+#include "oswindow_gemx.inl"
+#include "osgui_gemx.inl"
 #include "../oscontrol.inl"
 #include "../osgui.inl"
 #include <core/heap.h>

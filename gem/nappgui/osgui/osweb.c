@@ -1,13 +1,13 @@
 /*
- * NAppGUI's osgui on OpenTOS: web views, by NetSurf's engine.
- * OpenTOS port, MIT (as NAppGUI's); OpenTOS's NetSurf backend.
- * Gem-X: the engine is libnsembed.so.0 (recipes/netsurf/embed), the scrap's
- * paths Linux's -- in place of GemBSD's GTK web view (recipes/nappgui/osweb.c).
+ * NAppGUI's osgui on GEM: web views, by NetSurf's engine.
+ * A port from the bare-metal edition, MIT (as NAppGUI's); its NetSurf backend.
+ * GemX: the engine is libnsembed.so.0 (recipes/netsurf/embed), the scrap's
+ * paths Linux's -- in place of the NetBSD edition's GTK web view (recipes/nappgui/osweb.c).
  *
  * File: osweb.c
  *
  * A web view is a custom view (osview.c) that NETSURF.SLB -- NetSurf's
- * engine, netsurf/netsurf/frontends/opentos/nsembed.h -- draws in: the
+ * engine, netsurf/netsurf/frontends/gemx/nsembed.h -- draws in: the
  * view's OnDraw gives the engine its cairo context, its mouse, wheel and
  * keys go to the page, and the engine asks back for its size, scroll
  * and drawing.  The library is loaded at the first web view (dlopen),
@@ -23,11 +23,11 @@
  * web view runs it, and is GPL-2.0 as a whole while it does.
  */
 
-#include "oscontrol_opentos.inl"
-#include "osglobals_opentos.inl"
-#include "ospanel_opentos.inl"
-#include "oswindow_opentos.inl"
-#include "osgui_opentos.inl"
+#include "oscontrol_gemx.inl"
+#include "osglobals_gemx.inl"
+#include "ospanel_gemx.inl"
+#include "oswindow_gemx.inl"
+#include "osgui_gemx.inl"
 #include "../osweb.h"
 #include "../osweb.inl"
 #include "../osview.h"
@@ -168,7 +168,7 @@ static int i_scrap(char *path, size_t size)
         return 0;
     memcpy(path, dir, n);
     if (path[n - 1] != '\\' && path[n - 1] != '/')
-        path[n++] = '/';                /* Gem-X: the scrap folder a Linux path */
+        path[n++] = '/';                /* GemX: the scrap folder a Linux path */
     memcpy(path + n, "SCRAP.TXT", 10);
     return 1;
 }

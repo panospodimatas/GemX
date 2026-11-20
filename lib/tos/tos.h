@@ -1,11 +1,11 @@
-/* tos.h - Gem-X's TOS layer in user space: libtos's own parts (X3; GemBSD's sys/tos/tos.h moved
+/* tos.h - GemX's TOS layer in user space: libtos's own parts (X3; the NetBSD edition's sys/tos/tos.h moved
  * out of the kernel, plan section 5, D6)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * GEMDOS, the BIOS and the XBIOS are answered inside each program, by libtos, on top of Linux's
  * own calls: __gemdos, __bios and __xbios (osbind.h's three entry points) are C functions here.
- * GemBSD's kernel code is the specification and stays recognisable: the program's state is
+ * The NetBSD edition's kernel code is the specification and stays recognisable: the program's state is
  * libtos's (one per process, under a lock; fork copies it with the memory, exec starts afresh),
  * and the program's memory is reached through tos_copyin/tos_copyout (process_vm_readv/writev
  * on the process itself), so a bad address is EIMBA, as the kernel's copyin made it, not a
@@ -55,7 +55,7 @@
 #define FA_DIR		0x10
 #define FA_CHANGED	0x20
 
-/* OpenTOS's 64-bit DTA: 32 bytes, then the name in UTF-8, 95 bytes at most */
+/* the bare-metal edition's 64-bit DTA: 32 bytes, then the name in UTF-8, 95 bytes at most */
 #define DTA_NAME	96
 struct tos_dta {
 	uint8_t		d_reserved[23];

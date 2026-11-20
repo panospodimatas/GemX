@@ -1,9 +1,9 @@
 /*
- * OpenTOS -- the appearance theme (G6c, design.md D73).  See theme.h.
+ * GemX -- the appearance theme (G6c, design.md D73).  See theme.h.
  * SPDX-License-Identifier: MIT
  *
- * GEM-NT's theme engine ("ArmedBee OpenTOS GL", the same author's, MIT),
- * made OpenTOS's: its files read by stdio and its folder by opendir, the
+ * GEM-NT's theme engine ("ArmedBee GemX GL", the same author's, MIT),
+ * made GemX's: its files read by stdio and its folder by opendir, the
  * person's choice a key = value file in ~/.config/gemx (D58).  Compiled into
  * GEM.PRG, AES.SLB and NAPPAES.SLB, so that the menu bar, a dialog and a
  * widget are coloured by the same parser reading the same file -- and
@@ -543,7 +543,7 @@ static char *read_whole(const char *path)
 }
 
 /*
- * GemBSD (D19, N7i): one theme.  A pair's AES theme takes the colours it
+ * Since the NetBSD edition (D19, N7i): one theme.  A pair's AES theme takes the colours it
  * does not give itself from its GTK theme -- the standard names gtk.css
  * defines with @define-color (plain #rgb or #rrggbb values; shade() and
  * the like are not followed) -- so that the two halves of a pair cannot
@@ -722,7 +722,7 @@ int theme_load(const char *path, struct theme *t)
                 snprintf(t->label, sizeof(t->label), "%s", val);
                 ok = 0;
             }
-        } else if (strcmp(key, "gtk-theme") == 0) {   /* GemBSD (D18): its GTK theme, a folder of themes/ */
+        } else if (strcmp(key, "gtk-theme") == 0) {   /* its GTK theme, a folder of themes/ (D18) */
             if (*val && strlen(val) < sizeof(t->gtk_theme) && !strchr(val, '/') && strcmp(val, "..")) {
                 snprintf(t->gtk_theme, sizeof(t->gtk_theme), "%s", val);
                 ok = 0;
@@ -810,7 +810,7 @@ static void read_choice(const char *path, char *name, char *scheme, char *accent
             into = scheme;
         else if (strcmp(key, "accent") == 0)
             into = accent;
-        else if (strcmp(key, "font") == 0) {    /* GemBSD (N8d): GTK's programs' text font, not the AES's */
+        else if (strcmp(key, "font") == 0) {    /* GTK's programs' text font, not the AES's (N8d) */
             if (font && !*font)
                 snprintf(font, fn, "%s", val);
             continue;
@@ -906,7 +906,7 @@ int theme_choose(const char *dir, const char *user, const char *name_in,
     return rc;
 }
 
-/* GemBSD (2026-11-11): the person's desktop colour and its labels', over any theme's (Appearance's Desktop
+/* 2026-11-11: the person's desktop colour and its labels', over any theme's (Appearance's Desktop
  * colour; user their THEME.INF); none, the theme's own.  The screen behind the Desktop with it.  theme_choose's,
  * and every program's look (libaes look.c: the theme GEM.PRG names, then the person's colour) */
 void theme_person_desktop(struct theme *t, const char *user)
@@ -921,7 +921,7 @@ void theme_person_desktop(struct theme *t, const char *user)
         resolve(t);
 }
 
-/* GemBSD: the desktop colour a choice file names, `desktop = #rrggbb`, `desktop-text = #rrggbb`; "" none */
+/* the desktop colour a choice file names, `desktop = #rrggbb`, `desktop-text = #rrggbb`; "" none */
 void theme_desktop_from(const char *path, char *bg, char *fg, size_t n)
 {
     char line[256], *buf, *cur, *raw;
@@ -950,7 +950,7 @@ static int loaded;
 
 const char *theme_user_file(void)
 {
-    static char path[512];                      /* GemBSD: $HOME/.config/gemx/THEME.INF */
+    static char path[512];                      /* $HOME/.config/gemx/THEME.INF */
     const char *home = getenv("HOME");
     if (!home || !*home)
         return "";
@@ -1022,7 +1022,7 @@ const struct theme *theme_reload(void)
     return &current;
 }
 
-/* GemBSD (N11b): the person's settings folder, ~/.config/gemx, made if missing */
+/* N11b: the person's settings folder, ~/.config/gemx, made if missing */
 static void settings_dir(void)
 {
     const char *home = getenv("HOME");
@@ -1048,7 +1048,7 @@ static int write_choice(const char *theme, const char *scheme, const char *accen
     FILE *f = fopen(theme_user_file(), "w");
     if (!f)
         return -1;
-    fprintf(f, "# the appearance chosen in the settings (D73; the text font GemBSD's, N8d)\n");
+    fprintf(f, "# the appearance chosen in the settings (D73; the text font too, N8d)\n");
     if (theme && *theme)
         fprintf(f, "theme = %s\n", theme);
     if (scheme && *scheme)
@@ -1058,7 +1058,7 @@ static int write_choice(const char *theme, const char *scheme, const char *accen
         fprintf(f, "accent = %s\n", accent);
     if (font && *font)
         fprintf(f, "font = %s\n", font);
-    /* GemBSD (2026-11-11): the desktop colour, if one was chosen over the theme's */
+    /* 2026-11-11: the desktop colour, if one was chosen over the theme's */
     if (dbg && *dbg)
         fprintf(f, "desktop = %s\n", dbg);
     if (dfg && *dfg)
@@ -1073,7 +1073,7 @@ int theme_save_choice(const char *theme, const char *scheme, const char *accent)
     return write_choice(theme, scheme, accent, font, NULL, NULL);
 }
 
-/* GemBSD (2026-11-11): the person's desktop colour and its labels' (#rrggbb each), "" both: the theme's own */
+/* 2026-11-11: the person's desktop colour and its labels' (#rrggbb each), "" both: the theme's own */
 int theme_save_desktop(const char *bg, const char *fg)
 {
     char t[128] = "", sc[128] = "", a[128] = "", f[128] = "";
@@ -1083,7 +1083,7 @@ int theme_save_desktop(const char *bg, const char *fg)
     return write_choice(t, sc, a, f, bg ? bg : "", fg ? fg : "");
 }
 
-/* GemBSD (D19, N8d): the person's text font -- THEME.INF's `font = Noto Sans 11`, Pango's way of naming one --
+/* D19, N8d: the person's text font -- THEME.INF's `font = Noto Sans 11`, Pango's way of naming one --
  * or "" when none was chosen (GTK's default then: the GTK theme's, fontconfig's Sans) */
 void theme_chosen_font(char *font, size_t n)
 {
@@ -1103,7 +1103,7 @@ int theme_save_font(const char *font)
     return write_choice(t, sc, a, font, NULL, NULL);
 }
 
-/* GemBSD (N7j, D19): the person's input settings, ~/.config/gemx/INPUT.INF -- `dclick = 0..4`
+/* N7j, D19: the person's input settings, ~/.config/gemx/INPUT.INF -- `dclick = 0..4`
  * (evnt_dclick's speed), `blink = yes|no` (the text cursor's) */
 static const char *input_file(void)
 {

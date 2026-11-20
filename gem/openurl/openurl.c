@@ -1,4 +1,4 @@
-/* openurl - Gem-X's web browser for links (N12b3, D20)
+/* openurl - GemX's web browser for links (N12b3, D20)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -9,7 +9,7 @@
  * its own engine); with no choice, NetsurfWPE where it is installed, else NetSurf.  The browser replaces this
  * program (exec), as a GEM client of the session it was started from.  GTK's programs reach it through GIO
  * (/usr/share/applications: gemx-web.desktop, the default for http, https and HTML in mimeapps.list),
- * NAppGUI's through osapp_open_url (gem/nappgui's osapp).  NetSurf is NetSurf.prg, OpenTOS's browser over
+ * NAppGUI's through osapp_open_url (gem/nappgui's osapp).  NetSurf is NetSurf.prg, the bare-metal edition's browser over
  * NAppGUI on the AES (apps/netsurf), since 2026-11-17.  Exit 2 if no browser is installed.
  */
 #include <stdio.h>

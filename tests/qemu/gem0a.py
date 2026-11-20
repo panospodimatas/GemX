@@ -1,10 +1,10 @@
-# gem0a.py - gate gem0a (X5a): GEM.PRG, the display service's core, with no screen (GemBSD's N6a gate)
+# gem0a.py - gate gem0a (X5a): GEM.PRG, the display service's core, with no screen (the NetBSD edition's N6a gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tests\qemu\gem0a.py [DISK]
 #
-# tests/gem's appa, appb and appc are built for Gem-X against libaes, libvdi and libtos and copied
+# tests/gem's appa, appb and appc are built for GemX against libaes, libvdi and libtos and copied
 # to a machine booted from a copy of the base0 disk (tools\mkdisk.py base0; its slot holds GEM's
 # libraries and GEM.PRG).  Over SSH, as the first person:
 #   - INIT made /run/gem, the person's, 0700, for the server's socket;
@@ -67,7 +67,7 @@ def main(argv):
     m = base0.Machine(disk, 5)
     ssh = base0.ssh
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         r, o = ssh('stat -f "%Sp %Su" /run/gem')
         check("/run/gem: the person's, 0700", o.strip() == 'drwx------ gate', o)

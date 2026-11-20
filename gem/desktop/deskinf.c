@@ -1,4 +1,4 @@
-/* OpenTOS -- the Desktop: the icon theme, DESKTOP.INF, the bundles in /Applications (from desktop.c)
+/* GemX -- the Desktop: the icon theme, DESKTOP.INF, the bundles in /Applications (from desktop.c)
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #include "desktop_i.h"
@@ -196,7 +196,7 @@ void inf_line_keep(const char *l)
  * at the foot of the left */
 void inf_defaults(void)
 {
-    struct volume v[16];                            /* GemBSD: the volumes (deskvol.c), not the drives */
+    struct volume v[16];                            /* the volumes (deskvol.c), not the drives */
     int nv = volumes(v, 16);
     short col = 0;
     for (int k = 0; k < nv; k++) {
@@ -385,7 +385,7 @@ void draw_image(const uint32_t *img, int w, int h, short x, short y)
     draw_argb(img, w, h, x, y, (GRECT){ x, y, (short)w, (short)h }, 0);
 }
 
-/* GemBSD's mark, the busy bee (2026-11-11): the theme's BEE, else TOS4's (Hedera and Tango have none), read once;
+/* GemX's mark, the busy bee (2026-11-11): the theme's BEE, else TOS4's (Hedera and Tango have none), read once;
  * NULL when neither is there */
 const uint32_t *bee_px(void)
 {

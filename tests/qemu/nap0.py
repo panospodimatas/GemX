@@ -1,5 +1,5 @@
-# nap0.py - gate nap0 (X6h): NAppGUI over GEM's AES on Gem-X (GemBSD's N8 gate, its first three parts;
-# OpenTOS's backend and NappAES since 2026-11-17, NAppGUI over GTK dropped)
+# nap0.py - gate nap0 (X6h): NAppGUI over GEM's AES on GemX (the NetBSD edition's N8 gate, its first three parts;
+# the bare-metal edition's backend and NappAES since 2026-11-17, NAppGUI over GTK dropped)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -16,7 +16,7 @@
 #   - Notepad (/Applications/Notepad.gbx, Scintilla 5.6.7 on its own NAppGUI platform): a file named on
 #     its command line opened, its menus in GEM's bar, Ctrl+End and words typed, Ctrl+S saved (read over
 #     SSH), Ctrl+Q ends it.
-#   - NetSurf (/Applications/NetSurf.gbx, OpenTOS's browser over NAppGUI, its engine libnsembed): a page
+#   - NetSurf (/Applications/NetSurf.gbx, the bare-metal edition's browser over NAppGUI, its engine libnsembed): a page
 #     with a magenta box and a JPEG drawn, its menus in GEM's bar under its name, Ctrl+Q;
 #   - NAppGUI's web view on NetSurf's engine (libnsembed, tests/nappgui/webt): the same page, its title.
 # Screenshots are kept in out\nap0.
@@ -33,7 +33,7 @@ GEM = '/System/GEM/libexec/GEM.PRG'
 DEMO = '/home/gate/nappgui'
 NOTEPAD = '/Applications/Notepad.gbx/Notepad.prg'
 NETSURF = '/Applications/NetSurf.gbx/NetSurf.prg'
-PAGE = ('<html><head><title>Gem-X nap0</title></head><body style="margin:0">'
+PAGE = ('<html><head><title>GemX nap0</title></head><body style="margin:0">'
         '<div style="position:absolute;left:0;top:0;width:300px;height:100px;background:#ff00ff"></div>'
         '<img style="position:absolute;left:0;top:120px" width="128" height="128" src="nap0.jpg">'
         '</body></html>')
@@ -128,7 +128,7 @@ def main(argv):
             time.sleep(0.1)
 
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
         base0.ssh('mkdir -p ~/nappgui')
@@ -163,7 +163,7 @@ def main(argv):
         frame = win[0] if win else (215, 180, 800, 500)
         check('guihello: its window within the desktop (%s)' % (frame,),
               win and frame[0] >= 0 and frame[0] + frame[2] <= w, text[-300:])
-        # the places below were for a window at 215,180 (GemBSD's)
+        # the places below were for a window at 215,180 (the NetBSD edition's)
         dx, dy = frame[0] - 215, frame[1] - 180
         page = (420 + dx, 215 + dy, min(1010 + dx, w - 4), 460 + dy)      # beside the list
         click(251 + dx, 291 + dy)           # "Buttons"
@@ -175,7 +175,7 @@ def main(argv):
         check('guihello: its closer ends it', re.search(r'^GEM: ended', text, re.M), text[-300:])
 
         # Notepad: Scintilla in a NAppGUI window
-        base0.ssh('printf "Gem-X\\n" > /tmp/np.txt', timeout=30)
+        base0.ssh('printf "GemX\\n" > /tmp/np.txt', timeout=30)
         start(NOTEPAD + ' +/tmp/np.txt', 'notepad.out')
         text = wait_log('notepad.out', r'^NOTEPAD: ready', 90)
         check('Notepad: the file named on its command line opened',
@@ -196,7 +196,7 @@ def main(argv):
         text = wait_log('notepad.out', r'^NOTEPAD: saved /tmp/np.txt', 20)
         r, saved = base0.ssh('cat /tmp/np.txt', timeout=30)
         check('Notepad: words typed, Ctrl+S saved them',
-              'NOTEPAD: saved /tmp/np.txt' in text and 'Gem-X\ntyped on GEM' in saved, repr(saved[:80]))
+              'NOTEPAD: saved /tmp/np.txt' in text and 'GemX\ntyped on GEM' in saved, repr(saved[:80]))
         m.keys('ctrl', 'q')
         text = wait_log('notepad.out', r'^GEM: ended', 30)
         check('Notepad: Ctrl+Q ends it', re.search(r'^GEM: ended', text, re.M), text[-300:])
@@ -211,7 +211,7 @@ def main(argv):
         start(NETSURF + ' +/tmp/nap0.html', 'netsurf.out')
         text = wait_log('netsurf.out', r'^NETSURF: shown file:///tmp/nap0.html', 90)
         check('NetSurf: the page shown, its title read (a path its file: address)',
-              re.search(r'^NETSURF: shown file:///tmp/nap0.html "Gem-X nap0"$', text, re.M), text[-500:])
+              re.search(r'^NETSURF: shown file:///tmp/nap0.html "GemX nap0"$', text, re.M), text[-500:])
         titles = bar_titles(text)
         check("NetSurf: its menus in GEM's bar under its name (%s)" % ', '.join(titles),
               titles[:1] == ['NetSurf'] and 'Navigate' in titles, text[-500:])
@@ -234,7 +234,7 @@ def main(argv):
         win = window(text)
         check("web view: NetSurf's engine loaded (libnsembed)", 'NAPPGUI: web views by libnsembed' in text, text[-500:])
         check('web view: the page shown, its title read',
-              re.search(r'^NAPPGUI: web view shown file:///tmp/nap0.html "Gem-X nap0"$', text, re.M), text[-500:])
+              re.search(r'^NAPPGUI: web view shown file:///tmp/nap0.html "GemX nap0"$', text, re.M), text[-500:])
         time.sleep(3)
         img = shot('webt')
         w, h, px = img

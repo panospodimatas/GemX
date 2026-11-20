@@ -1,4 +1,4 @@
-"""mailsim.py - a mail server for the gates: IMAP4rev1, SMTP and a web server that only watches (X11c; GemBSD N17c)
+"""mailsim.py - a mail server for the gates: IMAP4rev1, SMTP and a web server that only watches (X11c; the NetBSD edition's N17c)
 
 SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -216,7 +216,7 @@ class ImapSession:
             parts.append(Literal(self.r.read(int(m.group(1)))))
 
     def run(self):
-        self.send('* OK [CAPABILITY IMAP4rev1 IDLE] Gem-X mailsim ready')
+        self.send('* OK [CAPABILITY IMAP4rev1 IDLE] GemX mailsim ready')
         while True:
             parts = self.read_command()
             if parts is None:
@@ -544,7 +544,7 @@ def smtp_session(sim, r, w):
         w.write(text.encode() + b'\r\n')
         w.flush()
 
-    send('220 mailsim.gemx.test ESMTP Gem-X mailsim')
+    send('220 mailsim.gemx.test ESMTP GemX mailsim')
     frm, to = None, []
     while True:
         line = r.readline()

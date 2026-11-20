@@ -74,7 +74,6 @@ int strnicmp( const char *s1, const char *s2, size_t maxlen ) noexcept
 
 #include <cctype>
 
-#ifndef __OPENTOS__ // OpenTOS: newlib's
 char *strupr(char *s) noexcept
 {
     char* p = s;
@@ -82,7 +81,6 @@ char *strupr(char *s) noexcept
         p++;
     return s;
 }
-#endif
 
 // Quick and dirty implementation of itoa, ltoa, ultoa based on sprintf.
 // It won't provide the expected results in some cases, but at least will not
@@ -100,14 +98,12 @@ static inline char printfFmt(int radix)
     }
 }
 
-#ifndef __OPENTOS__ // OpenTOS: newlib's
 char *itoa( int value, char *buffer, int radix ) noexcept
 {
     char format[] = {'%', printfFmt(radix), '\0'};
     sprintf(buffer, format, value);
     return buffer;
 }
-#endif
 
 char *ltoa( long value, char *buffer, int radix ) noexcept
 {

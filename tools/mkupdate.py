@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mkupdate.py - a Gem-X update file: a slot's image and its two kernels, signed (X8c; GemBSD's N11)
+"""mkupdate.py - a GemX update file: a slot's image and its two kernels, signed (X8c; the NetBSD edition's N11)
 
     py -I tools/mkupdate.py SLOT.ext4 A.EFI B.EFI OUT.UPD --version V [--key KEY.pem]
     py -I tools/mkupdate.py genkey KEY.pem          a new key; its public half KEY.pub
@@ -7,22 +7,22 @@
 The machine's updater (/System/libexec/update, init/update.c) writes the image into the slot that is not
 running, and that slot's kernel into the EFI partition (EFI/GEMX/A.EFI or B.EFI), and makes the firmware
 try it once (BootNext); INIT confirms it (BootOrder).  A slot's kernel carries the slot's dm-verity table
-in its built-in command line (the partition by its name, Gem-X-A or Gem-X-B, and the image's root hash),
+in its built-in command line (the partition by its name, GemX-A or GemX-B, and the image's root hash),
 so an update brings one kernel for each slot and the updater writes the one for the slot it fills.  The
 file:
 
-    Gem-X update 1
+    GemX update 1
     version = V                 the system's, as its /System/GEM/share/SystemVersion says
     size = N                    the slot's image (ext4 and its hash tree), bytes, a multiple of 4096
     sha256 = HEX                the image's
-    kernel.a = N HEX            the kernel for Gem-X-A: its size and SHA-256
-    kernel.b = N HEX            the kernel for Gem-X-B
+    kernel.a = N HEX            the kernel for GemX-A: its size and SHA-256
+    kernel.b = N HEX            the kernel for GemX-B
     signer = BASE64             the key's DER (SubjectPublicKeyInfo)
     signature = BASE64          ECDSA P-256 over SHA-256, DER, of the lines above it
     (an empty line)
     the image, kernel A and kernel B, one after the other, gzip
 
-The signer must be one of the machine's trusted keys: Gem-X's in /System/GEM/share/keys, or, with the
+The signer must be one of the machine's trusted keys: GemX's in /System/GEM/share/keys, or, with the
 developer setting, the person's own in /var/db/gem/keys (init/sysseal.h).  --key is by default the gates'
 system key, claudelocal\\gemx\\keys\\system-gate.pem, made at its first use and never in the repository
 (tools/mkdisk.py puts its public half into every slot it makes, GEMX.PEM).
@@ -75,7 +75,7 @@ def make(image, kernel_a, kernel_b, out, version, key_path=None):
     if size % 4096:
         sys.exit('mkupdate: %s is not a whole number of 4 KiB blocks' % image)
     key = p256.load_private(open(key_path or system_key()).read())
-    head = ('Gem-X update 1\nversion = %s\nsize = %d\nsha256 = %s\nkernel.a = %d %s\nkernel.b = %d %s\n'
+    head = ('GemX update 1\nversion = %s\nsize = %d\nsha256 = %s\nkernel.a = %d %s\nkernel.b = %d %s\n'
             % (version, size, file_sha(image), os.path.getsize(kernel_a), file_sha(kernel_a),
                os.path.getsize(kernel_b), file_sha(kernel_b)))
     head += 'signer = %s\n' % base64.b64encode(p256.public_der(p256.public_pem(key))).decode()
@@ -93,7 +93,7 @@ def make(image, kernel_a, kernel_b, out, version, key_path=None):
                     o.write(z.compress(b))
         o.write(z.flush())
     os.replace(out + '.new', out)
-    print('mkupdate: %s: Gem-X %s, %d MB system, %d MB packed' % (out, version, size // MB,
+    print('mkupdate: %s: GemX %s, %d MB system, %d MB packed' % (out, version, size // MB,
                                                                    os.path.getsize(out) // MB))
     return out
 

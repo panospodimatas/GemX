@@ -1,6 +1,6 @@
 /*
- * NAppGUI's draw2d on OpenTOS (G13, design.md D53, D64): fonts.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's draw2d on GEM (G13, design.md D53, D64): fonts.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: osfont.c
  *
@@ -13,7 +13,7 @@
  * are cairo's (textlay.c), as what draws it.
  */
 
-#include "draw2d_opentos.ixx"
+#include "draw2d_gemx.ixx"
 #include "textlay.inl"
 #include "../font.h"
 #include "../font.inl"
@@ -30,7 +30,7 @@
 #include FT_FREETYPE_H
 #include <threads.h>
 
-#define FONT_DIR "/System/Fonts/"                   /* Gem-X: the same names as OpenTOS's (tools/userland.py) */
+#define FONT_DIR "/System/Fonts/"                   /* GemX: the same names as the bare-metal edition's (tools/userland.py) */
 #define SYSTEM_FAMILY "Noto Sans"
 #define MONO_FAMILY "Fira Code"               /* D96 */
 

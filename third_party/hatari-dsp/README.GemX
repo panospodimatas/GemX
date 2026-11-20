@@ -1,4 +1,4 @@
-Hatari's DSP56001 core on Gem-X
+Hatari's DSP56001 core on GemX
 ===============================
 
 The Falcon030's DSP56001, emulated, for the XBIOS's Dsp_ calls (lib/tos/dsp.c):
@@ -7,7 +7,7 @@ ARAnyM's; GPL-2.0-or-later, as each file says), from Hatari's repository,
 built as libdsp56k.so.0 (/System/GEM/lib), which libtos loads the first time a
 program asks for the DSP.
 
-Kept unchanged but for Gem-X's end of dsp_cpu.c (dsp56k_peek, dsp56k_poke: the
-DSP's memory for libtos).  Gem-X's: gemx_shim.c (logging, the debugger hook,
+Kept unchanged but for GemX's end of dsp_cpu.c (dsp56k_peek, dsp56k_poke: the
+DSP's memory for libtos).  GemX's: gemx_shim.c (logging, the debugger hook,
 SDL_GetTicks and the disassembler: none of them here) and the headers config.h,
 ioMem.h, log.h, main.h, debugui.h, SDL_timer.h standing in for Hatari's.

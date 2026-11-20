@@ -1,4 +1,4 @@
-/* sys/ioctl.h - terminal size queries fail on Windows host programs (Gem-X): callers fall back */
+/* sys/ioctl.h - terminal size queries fail on Windows host programs (GemX): callers fall back */
 #ifndef GEMX_SYS_IOCTL_H
 #define GEMX_SYS_IOCTL_H
 

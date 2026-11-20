@@ -1,5 +1,5 @@
-# gemlib0.py - gate gemlib0: the GEM libraries beyond gemlib, OpenTOS's (tools/gemlibs.py) -- CF-Lib, WinDom,
-# FlyDials, BGI -- by their own programs, unchanged, as OpenTOS's gem64 runs them
+# gemlib0.py - gate gemlib0: the GEM libraries beyond gemlib, the bare-metal edition's (tools/gemlibs.py) -- CF-Lib, WinDom,
+# FlyDials, BGI -- by their own programs, unchanged, as the bare-metal edition's gem64 ran them
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -99,7 +99,7 @@ def main(argv):
         os.remove(kh)
     m = base0.Machine(disk, 125, gem=True)
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
         r, out = base0.ssh('ls /System/GEM/lib/', timeout=30)
         check('libcflib, libwindom, libflydial, libgraphics in /System/GEM/lib',
@@ -189,7 +189,7 @@ def main(argv):
         m.screendump(p)
         w, h, px = base0.ppm(p)
         os.remove(p)
-        # its line "BGI on OpenTOS" at (20, 100) of its picture: FreeType's pixels, left of the green bar
+        # its line "BGI on GemX" at (20, 100) of its picture: FreeType's pixels, left of the green bar
         lit = sum(1 for x in range(200, 336) for y in range(250, 290) if px(x, y) != (0, 0, 0))
         m.keys('spc')
         e, text = ended(log)

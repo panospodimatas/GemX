@@ -1,13 +1,13 @@
-/* GemBSD -- GL in GEM windows: the AES's side of Mesa's GemBSD EGL platform (N12).
+/* GemX -- GL in GEM windows: the AES's side of Mesa's gemx EGL platform (N12).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * Mesa's platform (pkgsrc/mesa: src/egl/drivers/dri2/platform_gembsd.c) draws a window surface's frames on
- * the GPU into a linear image and finds these two with dlsym, so that Mesa builds without GemBSD's headers
+ * Mesa's platform (recipes/mesa: src/egl/drivers/dri2/platform_gemx.c) draws a window surface's frames on
+ * the GPU into a linear image and finds these two with dlsym, so that Mesa builds without GemX's headers
  * or libraries: the window's work area, and the frame put on the window's visible rectangles as any GEM
  * program's pixels go -- the VDI's copy (vro_cpyfm, which marks the tiles it draws for GEM.PRG's copier),
  * clipped to each rectangle, the screen held meanwhile (wind_update) and the mouse off, so that the other
  * windows, the menu bar and the cursor stay right.  A window surface's native window is the window's
- * handle: (EGLNativeWindowType)handle.  As OpenTOS's opentos_gem.c.
+ * handle: (EGLNativeWindowType)handle.  As the bare-metal edition's EGL platform did.
  */
 #include <stdint.h>
 #include <stdlib.h>

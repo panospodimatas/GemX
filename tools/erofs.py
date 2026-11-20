@@ -84,7 +84,7 @@ def dir_blocks(node, parent):
     return data
 
 
-def make(image, top, label='Gem-X-A'):
+def make(image, top, label='GemX-A'):
     root = scan(top)
     nodes = all_nodes(root)
     parents = {id(root): root}

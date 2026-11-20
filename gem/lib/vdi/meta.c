@@ -1,4 +1,4 @@
-/* OpenTOS -- META.SLB: the VDI's metafile driver, devices 31-40 (G4f,
+/* GemX -- META.SLB: the VDI's metafile driver, devices 31-40 (G4f,
  * design.md D41, D49).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

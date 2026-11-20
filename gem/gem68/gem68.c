@@ -1,8 +1,8 @@
-/* OpenTOS -- GEM68.PRG: an Atari ST program, run (G11, design.md D40, D77).
+/* GemX -- GEM68.PRG: an Atari ST program, run (G11, design.md D40, D77).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * GEM68 PROGRAM [ARGUMENTS] -- what EXEC starts in an Atari program's place
- * (a TOS executable, 601Ah, below C:\LEGACY\GEM68\, D40, D123; OpenTOS's
+ * (a TOS executable, 601Ah, below C:\LEGACY\GEM68\, D40, D123; the bare-metal edition's
  * Pexec starts C:\SYSTEM\GEM68.PRG for one anywhere, C9c).  Only the
  * processor is emulated (D77): Musashi's 68000 runs the program in an ST's
  * address space of this process's -- the vectors and TOS's system
@@ -26,7 +26,7 @@
 #include <strings.h>
 #include <sys/mman.h>
 #include <sys/time.h>
-#include "codepages.h"                  /* OpenTOS's bios/codepages.h, as Gem-X carries it */
+#include "codepages.h"                  /* the bare-metal edition's code pages, as GemX carries them */
 #include "gem68.h"
 #include "m68k.h"
 
@@ -407,7 +407,7 @@ static void setup_os(void)
     wl(SYSVARS + 0xF2, ROM_BASE);           /* _sysbase */
     wb(SYSVARS + 0x84, 0x07);               /* conterm */
     /* the cookie jar: a Falcon030 -- _CPU 30, _MCH, _VDO 3, _FPU a 68881, _SND the YM2149, the DMA's two ways
-     * and the matrix (OpenTOS, C9c: answered, unheard until C9f); no DSP */
+     * and the matrix (the bare-metal edition, C9c: answered, unheard until C9f); no DSP */
     uint32_t jar = OSAREA + 0x100;
     wl(SYSVARS + 0x1A0, jar);
     static const struct { const char *id; uint32_t v; } cookies[] = {
@@ -529,11 +529,11 @@ int main(int argc, char **argv)
     G.start_us = g68_now_us();
     snprintf(G.prog, sizeof(G.prog), "%s", argv[1]);
     snprintf(G.dir, sizeof(G.dir), "%s", G.prog);
-    char *b = strrchr(G.dir, '/') ? strrchr(G.dir, '/') : strrchr(G.dir, '\\');   /* (Gem-X: a Linux path) */
+    char *b = strrchr(G.dir, '/') ? strrchr(G.dir, '/') : strrchr(G.dir, '\\');   /* (GemX: a Linux path) */
     if (b)
         *b = 0;
     setup_os();
-    gem68_drive(argv[1]);                   /* (Gem-X: C:, its folder) */
+    gem68_drive(argv[1]);                   /* (GemX: C:, its folder) */
     char tail[256] = "";
     for (int i = 2; i < argc; i++) {
         size_t l = strlen(tail);

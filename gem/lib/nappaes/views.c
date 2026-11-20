@@ -1,4 +1,4 @@
-/* OpenTOS -- NAPPAES.SLB's views: the program's own view, the list of
+/* GemX -- NAPPAES.SLB's views: the program's own view, the list of
  * columns, the tree (G6a3, design.md D57, D71).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -17,7 +17,7 @@
  */
 #include <stdlib.h>
 #include <string.h>
-#include <osbind.h>                     /* OpenTOS (C9b6a): OpenTOS's <addos.h> */
+#include <osbind.h>                     /* C9b6a: the bare-metal edition's <addos.h> */
 #include "nappaes_int.h"
 
 #define BAR         (look_metric(TM_BOX_STYLE) == 1 ? 15 : 16)                  /* a scroll bar's breadth */

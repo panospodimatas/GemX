@@ -1,5 +1,5 @@
-/* admind.c - Gem-X's admin helper: the machine's settings, installs and accounts, for admins (X5;
- * GemBSD's N11c, D22)
+/* admind.c - GemX's admin helper: the machine's settings, installs and accounts, for admins (X5;
+ * the NetBSD edition's N11c, D22)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

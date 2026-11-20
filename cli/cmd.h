@@ -16,7 +16,7 @@
 #else
  /* config.h */
 #ifdef __LP64__
- /* OpenTOS (C5): a program in a console window, no screen of its own */
+ /* the bare-metal edition (C5): a program in a console window, no screen of its own */
  #define CONF_ATARI_HARDWARE    0
  #define CONF_WITH_TT_SHIFTER   0
 #else
@@ -24,14 +24,14 @@
  #define CONF_WITH_TT_SHIFTER   1
 #endif
 #ifdef __LP64__
- #define MAXPATHLEN      1024    /* OpenTOS: PATH_MAX, a name 255 characters */
+ #define MAXPATHLEN      1024    /* PATH_MAX, a name 255 characters */
 #else
  #define MAXPATHLEN      256
 #endif
  #define BLKDEVNUM       26
  /* sysconf.h */
 #ifdef __GEMX__
- /* Gem-X: one rooted name space, / its separator, no drives (plan, D7):
+ /* GemX: one rooted name space, / its separator, no drives (plan, D7):
   * DRIVESEP is a byte no path holds, so OpenCon's drive cases never apply */
  #define DRIVESEP       '\001'
  #define PATHSEP        '/'
@@ -53,7 +53,7 @@
  */
 #ifdef __GEMX__
 /*
- * Gem-X (X3): NetCon, a Linux program on libtos (GEMDOS, the BIOS and the XBIOS in user space)
+ * GemX (X3): EmuCon, a Linux program on libtos (GEMDOS, the BIOS and the XBIOS in user space)
  * (libtos's __gemdos, __bios, __xbios), each argument a long of its own
  */
 long __gemdos(long, long, long, long, long, long, long);
@@ -66,8 +66,8 @@ long __xbios(long, long, long, long, long, long);
 #endif
 #ifdef __LP64__
 /*
- * OpenTOS (C5): OpenCon as a 64-bit program, the OpenTOS console
- * (/System/GEM/bin/NetCon on Gem-X).  Each call is its trap (svc
+ * The bare-metal edition (C5): OpenCon as a 64-bit program, its console
+ * (/System/GEM/bin/EmuCon on GemX).  Each call is its trap (svc
  * #1 GEMDOS, #13 BIOS, #14 XBIOS), the function in x0 and each argument
  * in a register of its own from x1, extended from its own width --
  * a variadic call would leave the upper half of a word's or a LONG's
@@ -142,7 +142,7 @@ extern LONG jmp_xbios(WORD, ...);
 #define Mfree(a)            jmp_gemdos_p(0x49,a)
 #define Pexec(a,b,c,d)      jmp_gemdos_wppp(0x4b,a,b,c,d)
 #ifdef __LP64__
-/* OpenTOS: OpenCon's own search, every name whole (cmdfind.c); a path's
+/* OpenCon's own search, every name whole (cmdfind.c); a path's
  * folder as long as it is (FreeMiNT's Dgetcwd; every caller's buffer is
  * MAXPATHLEN bytes, the drive's two first) */
 #define Fsfirst(a,b)        cli_sfirst(a,b)
@@ -176,7 +176,7 @@ extern LONG jmp_xbios(WORD, ...);
 #define IOBUFSIZE       16384L  /* buffer size */
 
 #ifdef __LP64__
-#define MAX_LINE_SIZE   1024L   /* OpenTOS: a line scrolls sideways in its window */
+#define MAX_LINE_SIZE   1024L   /* a line scrolls sideways in its window */
 #else
 #define MAX_LINE_SIZE   200L    /* must be greater than the largest screen width */
 #endif
@@ -219,7 +219,7 @@ extern LONG jmp_xbios(WORD, ...);
  *  typedefs
  */
 #ifdef __LP64__
-/* OpenTOS: OpenCon's own DTA, as Fsfirst's (bdos/bdosdefs.h), with room for
+/* OpenCon's own DTA, as Fsfirst's (bdos/bdosdefs.h), with room for
  * any name (cmdfind.c fills it) */
 typedef struct {
     char    d_reserved[23];
@@ -348,6 +348,6 @@ WORD strequal(const char *s1,const char *s2);
 char *strlower(char *str);
 char *strupper(char *str);
 
-/* cmdasm.S (Gem-X: netcon.c) */
+/* cmdasm.S (GemX: emucon.c) */
 ULONG getwh(void);
 WORD getht(void);

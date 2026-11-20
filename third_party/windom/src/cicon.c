@@ -621,7 +621,7 @@ short __CDECL cdecl_draw_cicon( long vdih, OBJECT *tree, long ob, long ob_state,
 	BYTE    	letter[2];
 	int    		selected, buf, eff;
 	int 		invert = FALSE;
-#ifdef __OPENTOS__
+#ifdef __GEMX__
 	if ((tree[ob].ob_type & 0xFF) == G_CICON) {
 		short ox = tree[ob].ob_x, oy = tree[ob].ob_y, cx, cy;
 		unsigned short os = tree[ob].ob_state;
@@ -872,8 +872,8 @@ void mt_RsrcFixCicon ( APPvar *app, OBJECT *object, int num_obs, int num_cib, IN
 	fix->num_cib = num_cib;
 	fix->obblk = NULL;
 	fix->cicon_table = NULL;
-#ifdef __OPENTOS__
-	/* OpenTOS: the AES draws colour icons itself */
+#ifdef __GEMX__
+	/* GemX: the AES draws colour icons itself */
 	fix->num_cib = 0;
 	return;
 #endif

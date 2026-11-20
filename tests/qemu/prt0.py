@@ -1,4 +1,4 @@
-# prt0.py - gate prt0 (X9c): printing -- GemBSD's prt0 (OpenTOS's PRT gate) on Gem-X
+# prt0.py - gate prt0 (X9c): printing -- the NetBSD edition's prt0 (the bare-metal edition's PRT gate) on GemX
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -59,7 +59,7 @@ def get(remote):
     return subprocess.run(ssh_args() + ['cat %s' % remote], capture_output=True).stdout
 
 
-# ---- GemBSD's prt0: what the host's printers received ----
+# ---- the NetBSD edition's prt0: what the host's printers received ----
 def pdf_facts(data):
     """(pages, [media boxes], fonts embedded): cairo keeps its objects in object streams"""
     parts = [data]
@@ -161,7 +161,7 @@ def main(argv):
         return out
 
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 180) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 180) and base0.ssh_ready()
         check(up and put(prntest, 'prntest'), 'INIT ready, SSH; prntest copied')
         out = user('ls -ld /var/db/gem/printers /var/spool/gem', 'dirs')
         check(re.search(r'^drwxrwsr-x\s+\d+\s+root\s+wheel\s.*/var/db/gem/printers', out, re.M) and

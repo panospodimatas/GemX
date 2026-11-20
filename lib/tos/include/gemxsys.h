@@ -1,19 +1,19 @@
-/* opentos.h - OpenTOS's own calls for programs, on Gem-X (libtos; X3)
+/* gemxsys.h - the system's own calls for programs, on GemX (libtos; X3)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * OpenTOS's <opentos.h> (its C12): the system's version, the running
- * program's path, name and data folder, and the one .INF reader.  GemBSD
- * keeps the interface so that OpenTOS's programs build unchanged (plan,
- * section 2), with Gem-X's answers: paths are the system's, an
+ * The bare-metal edition's header of the same name (its C12): the system's version, the running
+ * program's path, name and data folder, and the one .INF reader.  The NetBSD edition
+ * kept the interface so that the bare-metal edition's programs build unchanged (plan,
+ * section 2), with GemX's answers: paths are the system's, an
  * application's data folder is ~/.local/share/NAME.
  */
-#ifndef OPENTOS_H
-#define OPENTOS_H
+#ifndef GEMXSYS_H
+#define GEMXSYS_H
 
 #include <stddef.h>
 
-#define GEMX_VERSION    "0.3"       /* Gem-X's: its phase (X3) */
+#define GEMX_VERSION    "0.3"       /* GemX's: its phase (X3) */
 #define GEMX_REVISION   "X3"
 
 /* the system's version ("0.6"), as a bundle's NAME.INF's min_os is compared with it, and revision */
@@ -41,7 +41,7 @@ int ot_inf_parse(const char *text, size_t len, ot_inf_fn fn, void *ctx);
 /* the file at path read the same way (up to 64 KiB): ot_inf_parse's answer, or -1 if it is not there */
 int ot_inf_load(const char *path, ot_inf_fn fn, void *ctx);
 
-/* Gem-X (X5): a block of global memory of this program's (Mxalloc's global flag) kept for seconds after
+/* GemX (X5): a block of global memory of this program's (Mxalloc's global flag) kept for seconds after
  * the program ends, so that a message's data it points to outlives a sender that ends at once (libaes's
  * copies, D17); 0, or -1 when addr is no such block */
 int ot_global_linger(void *addr, int seconds);

@@ -1,4 +1,4 @@
-/* OpenTOS -- VDI.SLB's printers: devices 21-30 (design.md D117).
+/* GemX -- VDI.SLB's printers: devices 21-30 (design.md D117).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * A printer's workstation draws as the screen's does -- vdi.c's lines,
@@ -16,7 +16,7 @@
  *              each line PWG 5102.4's run-length code -- the raster every
  *              IPP Everywhere printer takes, which PRINTD.PRG turns into
  *              Apple's URF, PCL or ESC/P for the printers that want those.
- * A job is two files in /var/spool/gem (GemBSD, N9d; OpenTOS's
+ * A job is two files in /var/spool/gem (NetBSD edition, N9d; the bare-metal edition's
  * C:\USER\SPOOL): Jnnnnn.PDF or .PWG, its data, and
  * Jnnnnn.JOB, a few lines saying where it goes and how (written last, so
  * a .JOB's data is whole), then a byte in /var/spool/gem/PRINTD.FIFO --
@@ -44,7 +44,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <opentos.h>
+#include <gemxsys.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <time.h>
@@ -208,7 +208,7 @@ static int load_entry(void *c, const char *section, const char *k, const char *v
     return 0;
 }
 
-/* the printers and the defaults (<opentos.h>'s .INF reader); how many */
+/* the printers and the defaults (<gemxsys.h>'s .INF reader); how many */
 static int load(VDI_PRINTER *list, int max, int *deflt, struct prn_defaults *d)
 {
     struct load_ctx x = { list, max, 0, NULL, "", d };
@@ -227,7 +227,7 @@ static int load(VDI_PRINTER *list, int max, int *deflt, struct prn_defaults *d)
 /* the printers file's text into f */
 static void write_printers(FILE *f, const VDI_PRINTER *list, int n, int deflt, const struct prn_defaults *d)
 {
-    fprintf(f, "; the printers (OpenTOS's D117, GemBSD N9d): Settings and PRINTD.PRG write it\n");
+    fprintf(f, "; the printers (D117, N9d): Settings and PRINTD.PRG write it\n");
     if (n > 0 && deflt >= 0 && deflt < n)
         fprintf(f, "default = %s\n", list[deflt].name);
     if (d->printer[0])
@@ -299,7 +299,7 @@ short vq_printers(VDI_PRINTER *list, short max, short *deflt)
     return (short)n;
 }
 
-/* GemBSD (N11c, D22): the printers file vs_printers would write, as text into buf (size bytes): its length, or -1
+/* N11c, D22: the printers file vs_printers would write, as text into buf (size bytes): its length, or -1
  * (too long) -- the Desktop sends it to admind, the admin helper, where PRINTERS.INF is root's */
 long vs_printers_text(const VDI_PRINTER *list, short n, short deflt, char *buf, long size)
 {
@@ -433,7 +433,7 @@ static PRN_ENTRY *entry(DRV_INFO *di, long id, const char *name, const VDI_PRINT
     e->printer_id = id;
     e->printer_capabilities = 0x0200;       /* PC_COPIES */
     if (p && p->duplex)
-        e->printer_capabilities |= 0x10000L;    /* OpenTOS's: it prints both sides (pdlg.c) */
+        e->printer_capabilities |= 0x10000L;    /* GemX's: it prints both sides (pdlg.c) */
     copy(e->name, sizeof(e->name), name);
     short dflt[2] = { 300, 600 };
     const short *dpi = p && p->dpi[0] ? p->dpi : dflt;
@@ -477,7 +477,7 @@ DRV_INFO *v_create_driver_info(short handle, short driver_id)
     di->length = sizeof(*di);
     di->format = 1;
     di->driver_id = 21;
-    copy(di->device, sizeof(di->device), "OpenTOS");
+    copy(di->device, sizeof(di->device), "GemX");
     VDI_PRINTER list[VDI_PRINTERS];
     struct prn_defaults d;
     int deflt, n = load(list, VDI_PRINTERS, &deflt, &d);
@@ -684,7 +684,7 @@ static void page_out(struct ws *w)
     new_page(w);
 }
 
-/* GemBSD: PRINTD.PRG told of a job -- a byte in its FIFO; none reading it (the open refused, ENXIO), it is
+/* PRINTD.PRG told of a job -- a byte in its FIFO; none reading it (the open refused, ENXIO), it is
  * started, and sends the queue at once */
 static void printd_wake(void)
 {
@@ -830,7 +830,7 @@ short vdi_prn_open(short device, const short *in, short *io, const PRN_SETTINGS 
         copy(j->uri, sizeof(j->uri), p->uri);
         j->f = spool_file(j, j->fmt == OUT_PDF ? "PDF" : "PWG");
     } else {
-        char deflt[512];                        /* GemBSD: ~/Documents/PRINT.PDF */
+        char deflt[512];                        /* ~/Documents/PRINT.PDF */
         const char *home = getenv("HOME");
         snprintf(deflt, sizeof(deflt), "%s/Documents/PRINT.PDF", home && *home ? home : "");
         const char *file = s->device[0] ? s->device : deflt;
@@ -844,7 +844,7 @@ short vdi_prn_open(short device, const short *in, short *io, const PRN_SETTINGS 
     if (j->fmt == OUT_PDF) {
         j->pdf = cairo_pdf_surface_create_for_stream(pdf_write, j, j->W * 72.0 / j->dpi, j->H * 72.0 / j->dpi);
         cairo_pdf_surface_set_metadata(j->pdf, CAIRO_PDF_METADATA_TITLE, j->title);
-        cairo_pdf_surface_set_metadata(j->pdf, CAIRO_PDF_METADATA_CREATOR, "OpenTOS (VDI.SLB)");
+        cairo_pdf_surface_set_metadata(j->pdf, CAIRO_PDF_METADATA_CREATOR, "GemX (VDI.SLB)");
     } else {
         fwrite("RaS2", 1, 4, j->f);         /* PWG raster's sync word */
     }
@@ -906,7 +906,7 @@ static void prn_close(struct ws *w)
             FILE *f = fopen(tmp, "w");
             if (f) {
                 const char *dn = strrchr(j->data, '/');
-                fprintf(f, "; a print job (OpenTOS's D117): PRINTD.PRG sends it\n"
+                fprintf(f, "; a print job (D117): PRINTD.PRG sends it\n"
                            "printer = %s\nuri = %s\ntitle = %s\nformat = %s\ndata = %s\npages = %d\n"
                            "copies = %d\nsides = %s\ncolor = %d\nmedia = %s\ndpi = %d\norientation = %s\n"
                            "time = %lld\n",

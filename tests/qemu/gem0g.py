@@ -1,4 +1,4 @@
-# gem0g.py - gate gem0g (X5g): the Console window, the person's shell on a terminal (GemBSD's N6g
+# gem0g.py - gate gem0g (X5g): the Console window, the person's shell on a terminal (the NetBSD edition's N6g
 # gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
@@ -11,10 +11,10 @@
 #   - a command, its output drawn in the window (echo hi$((6*7)): hi42);
 #   - the up arrow (ESC [ A): bash's history gives the command back;
 #   - the terminal's size and TERM as bash sees them;
-# then File > New NetCon Window from the Console's menu bar opens a second window with NetCon,
+# then File > New EmuCon Window from the Console's menu bar opens a second window with EmuCon,
 # whose prompt is drawn; `exit` in each ends its program and closes its window, the last one GEM.PRG
 # /X.  Then under the Desktop: the Console started from Applications' window and from the dock, five
-# times, typed into (the command reaches bash), ended by exit or by its closer (GemBSD's freeze of
+# times, typed into (the command reaches bash), ended by exit or by its closer (the NetBSD edition's freeze of
 # 2026-11-11).  Then Midnight Commander from Applications in a Console window: its panels, a double
 # click entering a folder, F10.  A screenshot of the two windows is kept in out\gem0g.  (Root's prompt
 # comes with an admin's shell.)
@@ -30,7 +30,7 @@ OUT = os.path.join(os.path.dirname(base0.OUT), 'gem0g')
 GEM = '/System/GEM/libexec/GEM.PRG'
 CONSOLE = '/Applications/Console.gbx/Console.prg'
 DESKTOP = '/System/GEM/libexec/Desktop.gbx/Desktop.prg'
-NETCON = '/System/GEM/bin/NetCon'
+EMUCON = '/System/GEM/bin/EmuCon'
 BASH = '/System/bin/bash'
 # the person's processes whose program ends so: their pids (no ps on the disks: /proc)
 PIDS = 'for p in /proc/[0-9]*; do case $(readlink $p/exe 2>/dev/null) in *%s) echo ${p#/proc/};; esac; done'
@@ -104,7 +104,7 @@ def main(argv):
         return len(o.split()) if r == 0 else -1
 
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
 
@@ -140,28 +140,28 @@ def main(argv):
         check("TERM and the window's size as bash sees them (xterm %s)" % size,
               re.search(r'^CONSOLE: row \d+: xterm %s$' % size, text, re.M), text[-300:])
 
-        # File > New NetCon Window
+        # File > New EmuCon Window
         menu = dict((n, (int(x), int(y))) for n, x, y in re.findall(r'^CONSOLE: menu (\w+) at (\d+),(\d+)$', text, re.M))
-        if 'file' in menu and 'netcon' in menu:
+        if 'file' in menu and 'emucon' in menu:
             m.pointer(*menu['file'])            # GEM's menus open under the mouse: no click on the title
             time.sleep(0.8)
-            m.pointer(menu['file'][0], menu['netcon'][1])   # straight down the menu, then across
+            m.pointer(menu['file'][0], menu['emucon'][1])   # straight down the menu, then across
             time.sleep(0.3)
-            m.pointer(*menu['netcon'])
+            m.pointer(*menu['emucon'])
             time.sleep(0.5)
             m.screendump(os.path.join(OUT, 'menu.ppm'))
             base0.png_from_ppm(os.path.join(OUT, 'menu.ppm'), os.path.join(OUT, 'menu.png'))
-            m.pointer(*menu['netcon'], click='left')
+            m.pointer(*menu['emucon'], click='left')
         text = wait_for(out, r'^CONSOLE: row \d+: /\S*>')
-        check("File > New NetCon Window: a second window, NetCon's prompt drawn",
-              'CONSOLE: another window, ' + NETCON in text and re.search(r'^CONSOLE: row \d+: /\S*>', text, re.M),
+        check("File > New EmuCon Window: a second window, EmuCon's prompt drawn",
+              'CONSOLE: another window, ' + EMUCON in text and re.search(r'^CONSOLE: row \d+: /\S*>', text, re.M),
               text[-400:])
         time.sleep(1)
         m.screendump(os.path.join(OUT, 'console.ppm'))
         base0.png_from_ppm(os.path.join(OUT, 'console.ppm'), os.path.join(OUT, 'console.png'))
         type_text('exit\r')
-        text = wait_for(out, r'^CONSOLE: ended, %s' % NETCON)
-        check('exit in NetCon: its window closed', re.search(r'^CONSOLE: ended, %s' % NETCON, text, re.M), text[-300:])
+        text = wait_for(out, r'^CONSOLE: ended, %s' % EMUCON)
+        check('exit in EmuCon: its window closed', re.search(r'^CONSOLE: ended, %s' % EMUCON, text, re.M), text[-300:])
         time.sleep(1)
         type_text('exit\r')
         text = wait_for(out, r'^GEM: ended')
@@ -170,7 +170,7 @@ def main(argv):
               text[-400:])
 
         # the Console from the Desktop: from the Applications window and from the dock, typed into,
-        # ended by exit and by its closer, again and again (GemBSD's closer froze it once)
+        # ended by exit and by its closer, again and again (the NetBSD edition's closer froze it once)
         desk = '/tmp/desk.out'
         start('%s /X %s +/T' % (GEM, DESKTOP), desk)
         text = wait_for(desk, r'^DESKTOP: \d+ icons, the dock', secs=90)
@@ -245,7 +245,7 @@ def main(argv):
 
         # Midnight Commander from Applications ("Midnight Commander.gbx", kind = console): in a Console window,
         # its two panels drawn (UTF-8's lines), xterm's mouse reporting on, a double click entering a folder,
-        # F10 ending it and the window closing (GemBSD's gem0g, X6)
+        # F10 ending it and the window closing (the NetBSD edition's gem0g, X6)
         mcx = next(((int(x), int(y)) for n, x, y in items if n == 'Midnight Commander.gbx'), None)
         check("Applications: \"Midnight Commander.gbx\"", mcx, ', '.join(n for n, x, y in items))
 

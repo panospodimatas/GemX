@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# msgfmt.py - GNU gettext's msgfmt for the build on Windows (Gem-X X6), on tools/mkmo.py (GemBSD's)
+# msgfmt.py - GNU gettext's msgfmt for the build on Windows (GemX X6), on tools/mkmo.py (the NetBSD edition's)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -40,7 +40,7 @@ def main(argv):
         elif a in ('--desktop', '--xml'):
             merge = True
         elif a == '--version':
-            print('msgfmt (GNU gettext-tools) 0.22 (Gem-X: tools/msgfmt.py)')
+            print('msgfmt (GNU gettext-tools) 0.22 (GemX: tools/msgfmt.py)')
             return 0
         elif a.startswith('-') and a != '-':
             pass                            # -c, --check, --statistics, -v, -f ...: checks not made

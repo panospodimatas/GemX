@@ -12,7 +12,7 @@
 #     the machine itself does (lo is let in) -- the listener was there;
 #   - out: an HTTPS request to curl.se answered (the reply let in as related to the request).
 # X8d, the kernel's guards and the sandbox:
-#   - INIT's guards line: lockdown integrity, IPE's boot policy Gem-X enforcing (each slot's kernel has
+#   - INIT's guards line: lockdown integrity, IPE's boot policy GemX enforcing (each slot's kernel has
 #     one: modules and firmware only from that slot's dm-verity root hash -- the modules INIT loaded
 #     came from there), Landlock's ABI, Yama's ptrace scope 1;
 #   - tests/gem/boxt.c as three bundles in the home folder: BOX.GBX (rights = none), NETBOX.GBX (rights =
@@ -90,10 +90,10 @@ def main(argv):
     probe = free_port()
     m = base0.Machine(disk, 28, fwd=[(probe, 2223)])
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH (let in: network.inf says on)', base0.ssh_ready())
         check("INIT's firewall: in, only replies, DHCP, ICMP and SSH; out, everything",
-              re.search(r'^Gem-X INIT: firewall: in, replies, DHCP, ICMP, SSH; out, everything$', m.text(), re.M),
+              re.search(r'^GemX INIT: firewall: in, replies, DHCP, ICMP, SSH; out, everything$', m.text(), re.M),
               m.text()[-400:])
 
         # a listener the firewall keeps from the outside
@@ -124,14 +124,14 @@ def main(argv):
         check('out: an HTTPS request to curl.se answered (%s)' % out.strip(), out.strip() in ('200', '301', '302'), out)
 
         # ---- X8d: the kernel's guards, the sandbox ----
-        g = re.search(r'^Gem-X INIT: guards: lockdown (\S+); IPE (.+?); Landlock ABI (-?\d+); Yama ptrace (\S+)$',
+        g = re.search(r'^GemX INIT: guards: lockdown (\S+); IPE (.+?); Landlock ABI (-?\d+); Yama ptrace (\S+)$',
                       m.text(), re.M)
-        check("INIT's guards: lockdown integrity, IPE's Gem-X policy enforcing, Landlock, Yama 1 (%s)" %
+        check("INIT's guards: lockdown integrity, IPE's GemX policy enforcing, Landlock, Yama 1 (%s)" %
               (g.group(0)[19:] if g else '-'),
-              g and g.group(1) == 'integrity' and re.match(r'Gem-X 0\.8\.0, enforcing$', g.group(2)) and
+              g and g.group(1) == 'integrity' and re.match(r'GemX 0\.8\.0, enforcing$', g.group(2)) and
               int(g.group(3)) >= 4 and g.group(4) == '1', (g.group(0) if g else m.text()[-500:]))
         check('modules loaded from the slot under IPE (virtio_net among them)',
-              re.search(r'^Gem-X INIT: module virtio_net$', m.text(), re.M))
+              re.search(r'^GemX INIT: module virtio_net$', m.text(), re.M))
         boxt = gemx.program([os.path.join(REPO, 'tests', 'gem', 'boxt.c')], os.path.join(OUT, 'boxt'), ['-ltos'])
         data = open(boxt, 'rb').read()
         ok = put(b'not for boxes\n', '/home/gate/secret.txt', 0o600) and put(data, '/home/gate/boxt', 0o755)

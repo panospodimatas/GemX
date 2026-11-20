@@ -1,4 +1,4 @@
-# OpenTOS (C9b5c) -- the desktop domain in Arabic: OpenTOS's strings and OpenTOS's, translated.
+# GemX (C9b5c) -- the desktop domain in Arabic: the Desktop's strings (first the bare-metal edition's), translated.
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -211,8 +211,8 @@ msgstr "الآن"
 msgid "At GEM's next start"
 msgstr "عند تشغيل GEM في المرة القادمة"
 
-msgid "The firmware's framebuffer, OpenTOS's GEM screen."
-msgstr "مخزن الإطارات في البرنامج الثابت، شاشة GEM في OpenTOS."
+msgid "The firmware's framebuffer, GemX's GEM screen."
+msgstr "مخزن الإطارات في البرنامج الثابت، شاشة GEM في GemX."
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
 msgstr "يعيّنه GEMVDI.PRG عند بدء GEM من جديد."
@@ -325,8 +325,8 @@ msgstr "قائمة انتظار الطباعة…"
 msgid "Enter Commands"
 msgstr "إدخال الأوامر"
 
-msgid "[0][OpenTOS|the GEM Desktop||OpenTOS and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][OpenTOS|سطح مكتب GEM||OpenTOS و GEM، 64 بت،|لجهاز Raspberry Pi][ OK ]"
+msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][GemX|سطح مكتب GEM||GemX و GEM، 64 بت،|لجهاز Raspberry Pi][ OK ]"
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
 msgstr "[1][لا توجد مخرجات لعرضها:|لا توجد وحدة تحكم مفتوحة.][ OK ]"
@@ -769,12 +769,12 @@ msgstr "[3][%.30s موقَّع بمفتاح|لا يثق به هذا الحاسو
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
 msgstr "[3][%.30s لا يطابق توقيعه:|غُيّر بعد توقيعه.|لم يُثبَّت.][ OK ]"
 
-msgid "[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"
-msgstr "[1][%.30s يحتاج إلى GemBSD|أحدث: %.10s.][ OK ]"
+msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
+msgstr "[1][%.30s يحتاج إلى GemX|أحدث: %.10s.][ OK ]"
 
 # Desk > About: the version and the credits
-msgid "[0][OpenTOS ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][OpenTOS الإصدار π (%s)،|المراجعة %s||سطح مكتب GEM، 64 بت،|لـ Raspberry Pi 3][ OK |شكر وتقدير]"
+msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][GemX الإصدار π (%s)،|المراجعة %s||سطح مكتب GEM، 64 بت،|لـ Raspberry Pi 3][ OK |شكر وتقدير]"
 
 msgid "Credits"
 msgstr "شكر وتقدير"

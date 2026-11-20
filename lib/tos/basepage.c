@@ -1,10 +1,10 @@
-/* basepage.c - a Gem-X program's basepage, made when libtos loads (X3; GemBSD's
+/* basepage.c - a GemX program's basepage, made when libtos loads (X3; the NetBSD edition's
  * lib/libtos/basepage.c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * A TOS program finds its segments, command line, environment and DTA in its basepage
- * (basepage.h).  A Gem-X program is a Linux program, so libtos makes one from what Linux gives
+ * (basepage.h).  A GemX program is a Linux program, so libtos makes one from what Linux gives
  * it, before main():
  *   p_tbase/p_tlen, p_dbase/p_dlen, p_bbase/p_blen  the program's own segments (its executable,
  *       segment by segment, dl_iterate_phdr)
@@ -119,7 +119,7 @@ static void tos_basepage(void)
 	cmdline(bp);
 	bp->p_env = env_block();
 	bp->p_dta = bp->p_cmdlin;
-	getrandom(bp->p_ad64 + 0x28, 16, 0);	/* OpenTOS's 16 random bytes (its H2) */
+	getrandom(bp->p_ad64 + 0x28, 16, 0);	/* the bare-metal edition's 16 random bytes (its H2) */
 	_base = bp;
 	Fsetdta(bp->p_cmdlin);
 }

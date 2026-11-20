@@ -1,5 +1,5 @@
-/* OpenTOS -- Pure C's <tos.h>: GEMDOS, BIOS and XBIOS by Pure C's names
- * (C9b6d; OpenTOS's).  The bindings are <osbind.h>'s.
+/* GemX -- Pure C's <tos.h>: GEMDOS, BIOS and XBIOS by Pure C's names
+ * (C9b6d; the bare-metal edition's).  The bindings are <osbind.h>'s.
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #ifndef _COMPAT_PUREC_TOS_H
@@ -8,7 +8,7 @@
 #include <osbind.h>
 #include <basepage.h>
 
-/* Fsfirst's DTA by Pure C's names, laid out as OpenTOS's kernel fills it
+/* Fsfirst's DTA by Pure C's names, laid out as the bare-metal edition's kernel filled it
  * (<osbind.h>'s _DTA: its long names, UTF-8) */
 #ifndef _DTA_DEFINED
 #define _DTA_DEFINED
@@ -31,7 +31,7 @@ typedef struct {
 } KEYTAB;
 
 /* TOS's own header (_sysbase, 0x4F2): its type, so that sources that name
- * it build; OpenTOS has no TOS in memory to point at */
+ * it build; GemX has no TOS in memory to point at */
 typedef struct _syshdr {
     unsigned short os_entry, os_version;
     void *os_start;
@@ -45,7 +45,7 @@ typedef struct _syshdr {
 
 /* C9b6g (found with BIG2): the YM's sound and the Falcon's screen modes,
  * XBIOS 32, 88 and 91.  Dosound takes its list and plays nothing (there
- * is no YM2149); OpenTOS's screen is no Falcon's, and Vsetmode and
+ * is no YM2149); GemX's screen is no Falcon's, and Vsetmode and
  * VgetSize answer EINVFN. */
 #define Dosound(p)      ((void)xbios(32, (long)(p), 0, 0, 0))
 #define Vsetmode(m)     ((int)xbios(88, (short)(m), 0, 0, 0))

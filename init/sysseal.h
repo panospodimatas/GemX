@@ -1,12 +1,12 @@
-/*	sysseal.h - the system's signatures: what INIT and the updater trust (GemBSD's N11; Gem-X X8c)
+/*	sysseal.h - the system's signatures: what INIT and the updater trust (the NetBSD edition's N11; GemX X8c)
  *
  *	SPDX-License-Identifier: GPL-2.0-or-later
  *
  *	A signature is ECDSA P-256 over SHA-256, DER, as tools/p256.py makes it.
  *	The keys trusted for the system are the PUBLIC KEY PEMs (*.PEM) in
- *	/System/GEM/share/keys, on the read-only slot: Gem-X's; with the
+ *	/System/GEM/share/keys, on the read-only slot: GemX's; with the
  *	developer setting (/var/db/gem/DEVELOPER.INF, "own_keys = yes")
- *	also those in /var/db/gem/keys (Data, root's; Gem-X has no /usr/local): the user's own, so that a system
+ *	also those in /var/db/gem/keys (Data, root's; GemX has no /usr/local): the user's own, so that a system
  *	the user built and signed can be installed and run (the plan's D14).
  */
 #ifndef GEMX_SYSSEAL_H

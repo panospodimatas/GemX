@@ -1,6 +1,6 @@
 /*
- * NAppGUI's draw2d on OpenTOS (G13, design.md D64): images.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's draw2d on GEM (G13, design.md D64): images.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: osimage.c
  *
@@ -10,7 +10,7 @@
  * surface a frame, ARGB32 (premultiplied, cairo's), what draw2d draws.
  */
 
-#include "draw2d_opentos.ixx"
+#include "draw2d_gemx.ixx"
 #include "osimage.inl"
 #include "../image.inl"
 #include "../imgutil.inl"

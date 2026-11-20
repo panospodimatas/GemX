@@ -1,4 +1,4 @@
-/* linea.c - Line-A for programs recompiled for Gem-X: the ST's graphics primitives on GEM's screen
+/* linea.c - Line-A for programs recompiled for GemX: the ST's graphics primitives on GEM's screen
  * (tos.hyp coverage; <linea.h>)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later

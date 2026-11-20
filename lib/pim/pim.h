@@ -1,4 +1,4 @@
-/* pim.h - libpim: Gem-X's calendar, contacts and reminders, for Calendar, Contacts and Reminders (X11d; D23)
+/* pim.h - libpim: GemX's calendar, contacts and reminders, for Calendar, Contacts and Reminders (X11d; D23)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

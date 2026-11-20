@@ -1,4 +1,4 @@
-/* OpenTOS -- a window's frame: its parts' places (G5e, design.md D50).
+/* GemX -- a window's frame: its parts' places (G5e, design.md D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * GEM.PRG draws the frames and finds what a click is on; AES.SLB's

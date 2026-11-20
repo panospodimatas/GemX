@@ -29,6 +29,6 @@
 
 long ts2ol(_WORD i1, _WORD i2)
 {
-	/* OpenTOS: the high word first, as on the Atari */
+	/* GemX: the high word first, as on the Atari */
 	return (long)((unsigned long)(unsigned short)i1 << 16 | (unsigned short)i2);
 }

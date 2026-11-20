@@ -1,5 +1,5 @@
 /*
- * music.c - MUSIC.PRG, Gem-X's music player (owed from X11; D23): the person's songs in a NAppGUI window, libmpv's
+ * music.c - MUSIC.PRG, GemX's music player (owed from X11; D23): the person's songs in a NAppGUI window, libmpv's
  * sound
  *
  * SPDX-License-Identifier: GPL-2.0-or-later

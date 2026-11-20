@@ -1,5 +1,5 @@
 # gem0k.py - gate gem0k (X6e): a GTK window's main scrolled part scrolled by the AES window's sliders
-# (GemBSD's N7h gate)
+# (the NetBSD edition's N7h gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -95,7 +95,7 @@ def main(argv):
         time.sleep(0.3)
 
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
         check('gtkt copied', gem0a.put(gtkt, 'gtkt'))
@@ -137,7 +137,7 @@ def main(argv):
         check('Ctrl+Q quits GTKT', 'GTKT: quit' in text, text[-300:])
 
         # Geany: Scintilla's own scrollbars
-        base0.ssh('i=1; while [ $i -le 300 ]; do echo "line $i of Gem-X"; i=$((i+1)); done > /tmp/gem0k.txt', timeout=30)
+        base0.ssh('i=1; while [ $i -le 300 ]; do echo "line $i of GemX"; i=$((i+1)); done > /tmp/gem0k.txt', timeout=30)
         gout = '/tmp/geany.out'
         base0.ssh('cd /tmp; (GTK_GEMX_MENU_TRACE=1 %s /X /System/bin/geany +/tmp/gem0k.txt > %s 2>&1) '
                   '</dev/null >/dev/null 2>&1 &' % (GEM, gout), timeout=30)

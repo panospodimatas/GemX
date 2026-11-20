@@ -1,4 +1,4 @@
-/* Gem-X -- GEM.PRG's mouse: evdev's pointers (X5; GemBSD's mouse.c, N6c, plan D16).
+/* GemX -- GEM.PRG's mouse: evdev's pointers (X5; the NetBSD edition's mouse.c, N6c, plan D16).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Every pointer (/dev/input/event* with a left button and either relative axes -- a mouse, a
@@ -125,7 +125,7 @@ void mouse_read(void (*moved)(int dx, int dy), void (*buttons)(int b))
 						moved(-2 * (int)scr_w, -2 * (int)scr_h);   /* to the corner: (0, 0) */
 						dx = dy = 0;
 						m->x = m->y = 0;
-						/* Gem-X: then where the device is now, both axes -- the kernel sends only
+						/* GemX: then where the device is now, both axes -- the kernel sends only
 						 * an axis that changed, so the other may never come (a GEM.PRG started
 						 * after the pointer moved: after a log out, a gate's second GEM.PRG) */
 						if (ioctl(m->fd, EVIOCGABS(ABS_X), &cx) == 0 && ioctl(m->fd, EVIOCGABS(ABS_Y), &cy) == 0) {

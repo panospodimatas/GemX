@@ -1,6 +1,6 @@
-Gem-X (X6): GDK's GEM backend as a meson option, gemx_backend -- its sources (gem/gdk, gem/gtk) put in
+GemX (X6): GDK's GEM backend as a meson option, gemx_backend -- its sources (gem/gdk, gem/gtk) put in
 gdk/gemx and gtk/gemx by tools/pkg.py's pre step; GDK's table of backends, GTK's start and its print
-operation call it (GemBSD's three patches, N7d, N7f, N12b6)
+operation call it (the NetBSD edition's three patches, N7d, N7f, N12b6)
 
 --- a/meson_options.txt
 +++ b/meson_options.txt
@@ -9,7 +9,7 @@ operation call it (GemBSD's three patches, N7d, N7f, N12b6)
  option('broadway_backend', type: 'boolean', value: false,
    description : 'Enable the broadway (HTML5) gdk backend')
 +option('gemx_backend', type: 'boolean', value: false,
-+  description : 'Enable the GEM gdk backend (Gem-X)')
++  description : 'Enable the GEM gdk backend (GemX)')
  option('win32_backend', type: 'boolean', value: true,
    description : 'Enable the Windows gdk backend (only when building on Windows)')
  option('quartz_backend', type: 'boolean', value: true,
@@ -58,7 +58,7 @@ operation call it (GemBSD's three patches, N7d, N7f, N12b6)
    gtk_sources += gtk_use_wayland_sources
  endif
  
-+# Gem-X: GTK's side of GEM (gtk/gemx: menu bars in GEM's, the scrap, the sliders, printing)
++# GemX: GTK's side of GEM (gtk/gemx: menu bars in GEM's, the scrap, the sliders, printing)
 +if gemx_enabled
 +  subdir('gemx')
 +  gtk_sources += gtk_gemx_sources
@@ -121,7 +121,7 @@ operation call it (GemBSD's three patches, N7d, N7f, N12b6)
  #include "gtkintl.h"
 +
 +#ifdef GDK_WINDOWING_GEMX
-+/* Gem-X (GemBSD N12b6): GEM's print dialog and the VDI's printers (gtk/gemx/gtkgemx-print.c) */
++/* GemX (NetBSD edition N12b6): GEM's print dialog and the VDI's printers (gtk/gemx/gtkgemx-print.c) */
 +GtkPrintOperationResult _gtk_gemx_print_run_dialog       (GtkPrintOperation          *op,
 +                                                          gboolean                    show_dialog,
 +                                                          GtkWindow                  *parent,

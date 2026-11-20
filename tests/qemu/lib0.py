@@ -1,10 +1,10 @@
-# lib0.py - gate lib0 (X4): the libraries, built on Windows, at work on Gem-X (GemBSD's N5 gate)
+# lib0.py - gate lib0 (X4): the libraries, built on Windows, at work on GemX (the NetBSD edition's N5 gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tests\qemu\lib0.py [DISK]
 #
-# tests/lib's programs are built for Gem-X (tools/gemx.py) and copied to a machine booted from a
+# tests/lib's programs are built for GemX (tools/gemx.py) and copied to a machine booted from a
 # copy of the base0 disk (tools\mkdisk.py base0; its slot holds the libraries, the certificates
 # and the fonts), into the first person's ~/lib, and run there over SSH:
 #   libs   pixman, cairo (RGB16_565, ARGB32, FreeType glyphs, PDF), FriBidi, libcurl with OpenSSL,
@@ -77,7 +77,7 @@ def main(argv):
         os.remove(kh)
     m = base0.Machine(disk, 4)
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         base0.ssh('mkdir -p ~/lib')
         check('the test programs copied to ~/lib', all(put(p, 'lib/' + n) for n, p in progs.items()))

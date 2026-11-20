@@ -1,4 +1,4 @@
-/* OpenTOS -- G5e's second program (WINB.PRG): a window of another program's.
+/* GemX -- G5e's second program (WINB.PRG): a window of another program's.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Linked with -laes -lvdi; GEM.PRG starts it beside WINDOWS.PRG.  It does

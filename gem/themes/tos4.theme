@@ -1,4 +1,4 @@
-# OpenTOS -- TOS4, the system's default look (D100, D102): Atari's TOS 4 for everything, as the "Atari TOS 4 GEM
+# GemX -- TOS4, the system's default look (the bare-metal edition's D100, D102): Atari's TOS 4 for everything, as the "Atari TOS 4 GEM
 # Theme" (TOS-X4, pling.com project
 # 1679327, GPL-2) draws it -- windows (window-style 2: their frames, title bars, closers, fullers, sizers and
 # scroll bars, GEM's hollow arrows) and every widget inside them (box-style 2, lib/theme/tosbox.h): TOS 4's flat
@@ -6,7 +6,7 @@
 # #202020, white fields, GEM's popups (white, a black shadow two pixels wide), tabs framed in #101010 (the chosen
 # one the face, the others #9e9e9e), #b3b3b3 troughs, a black progress, a slider green up to its knob, list headers
 # with a #808080 line.  The selection is TOS-X4's #101010.  Its colours and sizes are TOS-X4's gtk-3.0 gtk.css's;
-# what TOS-X4 has no rule for is drawn in the same style.  Its icons are GemBSD's own TOS4 set (gem/icons/TOS4,
+# what TOS-X4 has no rule for is drawn in the same style.  Its icons are GemX's own TOS4 set (gem/icons/TOS4,
 # GPL-2.0-or-later, 2026-11-11; Hedera's before).  Installed as C:\GEM\THEMES\tos4.theme, and chosen in the Desktop's Appearance; see
 # gem/lib/theme/theme.c (color_names, metric_names) for the keys.
 
@@ -14,7 +14,7 @@ label        = TOS4
 scheme       = light
 accent       = #101010
 icons        = TOS4
-gtk-theme    = TOS-X4   # GemBSD (D18): GTK's programs draw with TOS-X4 itself (themes/gtk/TOS-X4)
+gtk-theme    = TOS-X4   # NetBSD edition (D18): GTK's programs draw with TOS-X4 itself (themes/gtk/TOS-X4)
 
 font.ui        = Noto Sans 10
 font.mono      = Fira Code 10

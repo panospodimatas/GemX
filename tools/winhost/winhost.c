@@ -1,4 +1,4 @@
-/* winhost.c - POSIX pieces the kernel build's host programs need on Windows (Gem-X)
+/* winhost.c - POSIX pieces the kernel build's host programs need on Windows (GemX)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

@@ -3,10 +3,10 @@
  *
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * GemBSD (N7h).  A GEM window scrolls its work area with the sliders in
+ * From the NetBSD edition (N7h).  A GEM window scrolls its work area with the sliders in
  * its frame: an arrow at each end and a knob in a track, at the right and
  * at the bottom.  A GTK window has scrollbars inside it, round each part
- * that scrolls.  As NAppGUI does on OpenTOS (D84), the part of a toplevel
+ * that scrolls.  As NAppGUI did in the bare-metal edition (D84), the part of a toplevel
  * that is clearly its main content gives its scrollbars to the frame:
  *
  *   - Which part: of what scrolls in the window -- a GtkScrolledWindow, or

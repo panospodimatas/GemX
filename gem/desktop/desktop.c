@@ -1,8 +1,8 @@
-/* OpenTOS -- the GEM Desktop, DESKTOP.PRG: OpenTOS's (G6b, design.md D54,
- * D58, D59, D72) on OpenTOS's GEMDOS (doc/aarch64.md, C9b5).
+/* GemX -- the GEM Desktop, DESKTOP.PRG: the bare-metal edition's (G6b, design.md D54,
+ * D58, D59, D72) on its GEMDOS (doc/aarch64.md, C9b5).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * C9b5a: what OpenTOS's DOS gave it, OpenTOS's way -- its folders C:\SYSTEM's
+ * C9b5a: what the bare-metal edition's DOS gave it, its way -- its folders C:\SYSTEM's
  * (C12: its bundle /System/GEM/libexec/Desktop.gbx, its icons in RESOURCE\ICONS, its
  * words in LOCALE; the console window's Console.gbx in /Applications), its test block the shared
  * memory DESKTOP (gemsys.h), a program's kind read from its file (an ELF
@@ -10,7 +10,7 @@
  * console window), names and paths as long as GEMDOS's (NAME_MAX,
  * PATH_MAX), a long command line as MagiC's shel_write takes it (0xFF, then
  * the line).  An application is installed or removed when the person says
- * so here: OpenTOS has no maintenance mode.  No DOS: no .EXE, .COM, .BAT,
+ * so here: the bare-metal edition has no maintenance mode.  No DOS: no .EXE, .COM, .BAT,
  * code pages, country.  The network's details, sound and printers wait for
  * their parts of the system (C9d, C9f); the keyboard's layouts, the
  * region's formats and the Desktop's own languages are C9b5c's.
@@ -284,7 +284,7 @@ static short label_width(const char *s)
     return ext[2];
 }
 
-/* GemBSD (2026-11-11): the name under a desktop icon, on the desktop itself in the theme's desktop-text colour
+/* 2026-11-11: the name under a desktop icon, on the desktop itself in the theme's desktop-text colour
  * (white on TOS4's muted ST green), not GEM's black in a white box; chosen: a box of desktop-text, the name in the
  * desktop's colour.  x, y the icon's cell; c the clip */
 void desk_label(const char *s, short x, short y, int sel, GRECT c)
@@ -536,8 +536,8 @@ void menu_make(void)
     }
 }
 
-/* Desk > About: GemBSD's busy bee (its mark, 2026-11-11; 64x64, each pixel doubled), the version (<opentos.h>'s,
- * version.mk's), and the projects GemBSD is based on -- its CREDITS -- behind Credits */
+/* Desk > About: GemX's busy bee (its mark, 2026-11-11; 64x64, each pixel doubled), the version (<gemxsys.h>'s,
+ * version.mk's), and the projects GemX is based on -- its CREDITS -- behind Credits */
 void about(void)
 {
     static char line1[64], line2[96], line3[96];
@@ -545,7 +545,7 @@ void about(void)
     const uint32_t *bee = bee_px();
     if (T)
         T->about_shown = 1;
-    snprintf(line1, sizeof(line1), "GemBSD");
+    snprintf(line1, sizeof(line1), "GemX");
     snprintf(line2, sizeof(line2), _("Version %s, revision %s"), ot_version(), ot_revision());
     snprintf(line3, sizeof(line3), "%s", _("The GEM Desktop, 64-bit, on NetBSD"));
     short w = 400, h = 140, x, y, bw, bh;
@@ -588,7 +588,7 @@ struct fwin *top_fw(void)
     return fw_of(top);
 }
 
-/* the console: the OpenTOS console in a window (the dock's second icon, and File > Enter Commands) */
+/* the console: the GemX console in a window (the dock's second icon, and File > Enter Commands) */
 void open_console(void)
 {
     char tail[8];
@@ -694,7 +694,7 @@ int main(int argc, char **argv)
     if (hl > 1 && home[hl - 1] == '/')
         home[hl - 1] = 0;
 
-    /* its words: its bundle's LOCALE/<language>/LC_MESSAGES/desktop.mo (G7b, C12; GemBSD N8d: gem/lang's .po) */
+    /* its words: its bundle's LOCALE/<language>/LC_MESSAGES/desktop.mo (G7b, C12; N8d: gem/lang's .po) */
     bindtextdomain("desktop", "/System/GEM/libexec/Desktop.gbx/LOCALE");
     bind_textdomain_codeset("desktop", "UTF-8");    /* UTF-8 always (D20): libintl would make it LC_CTYPE's, '?' */
     textdomain("desktop");
@@ -704,7 +704,7 @@ int main(int argc, char **argv)
     if (locale_of(choice.locale))
         gemsys_idt_set(locale_of(choice.locale)->idt);
     printf("DESKTOP: LANG %s, keyboard %s\n", getenv("LANG") ? getenv("LANG") : "-",
-           choice.keyboard[0] ? choice.keyboard : "OpenTOS's");
+           choice.keyboard[0] ? choice.keyboard : "GemX's");
     ap = appl_init();
     if (ap < 0)
         return 1;

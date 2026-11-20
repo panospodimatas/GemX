@@ -91,7 +91,7 @@ LOCAL const char * const help_echo[] = { "<string> ...",
     N_("Strings may be surrounded by \"\""), NULL };
 LOCAL const char * const help_exit[] = { "",
 #ifdef __LP64__
-    "Exit the OpenTOS console", NULL };
+    "Exit the GemX console", NULL };
 #else
     N_("Exit OpenCon"), NULL };
 #endif
@@ -629,11 +629,11 @@ PRIVATE LONG run_show(WORD argc,char **argv)
 {
 WORD drive;
 LONG rc;
-unsigned long info[4], bpc;     /* DISKINFO: four longs, 64-bit on OpenTOS */
+unsigned long info[4], bpc;     /* DISKINFO: four longs, 64-bit on GemX */
 char id[] = "X:";
 
 #ifdef __GEMX__
-    /* Gem-X: the volume of a folder (or the current one), no drives */
+    /* GemX: the volume of a folder (or the current one), no drives */
     char here[MAXPATHLEN];
 
     (void)drive;
@@ -794,7 +794,7 @@ PRIVATE char *next_dir(char *out,char *in)
  *  the next higher level
  */
 #ifdef __GEMX__
-/* Gem-X: the root is out's first '/' */
+/* GemX: the root is out's first '/' */
 PRIVATE char *prev_dir(char *out,char *p)
 {
     if (p - 1 <= out)           /* don't backup past root! */
@@ -805,7 +805,7 @@ PRIVATE char *prev_dir(char *out,char *p)
 }
 
 /*
- *  convert name to absolute path: Gem-X's, from / (no drive)
+ *  convert name to absolute path: GemX's, from / (no drive)
  */
 PRIVATE LONG make_absolute(char *out,char *in)
 {
@@ -1072,7 +1072,7 @@ LONG rc;
 char *p = buf;
 
 #ifdef __GEMX__
-    /* Gem-X: the folder from /, no drive (Dgetcwd's whole path) */
+    /* GemX: the folder from /, no drive (Dgetcwd's whole path) */
     rc = jmp_gemdos_pww(0x13b,buf,0,MAXPATHLEN);
     if (rc != 0 || !*buf)
         strcpy(buf,"/");
@@ -1199,7 +1199,7 @@ WORD drive;
         p += 3;
     }
 
-#ifndef __GEMX__          /* Gem-X: names match in any case, and show as they are */
+#ifndef __GEMX__          /* GemX: names match in any case, and show as they are */
     strupper(filespec);
 #endif
 

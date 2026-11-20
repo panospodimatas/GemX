@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-# OpenTOS (C9b4a) -- OpenTOS's tests/qmp-drive.py: drive QEMU through its QMP
+# GemX (C9b4a) -- the bare-metal edition's tests/qmp-drive.py: drive QEMU through its QMP
 # socket as a person at the machine would, keys typed on the USB keyboard
 # and the USB mouse moved and clicked, each step when the log says so.
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 # qmpdrive.py tcp:HOST:PORT LOG SCRIPT TIMEOUT
 #
-# OpenTOS's log is the serial port's: a console window's lines there as
-# "termN: line", which the waits see as "line" -- OpenTOS's scripts, whose
+# The bare-metal edition's log is the serial port's: a console window's lines there as
+# "termN: line", which the waits see as "line" -- its scripts, whose
 # lines were the console's own, wait for them unchanged.
 #
 # SCRIPT, one step a line (# a comment):
@@ -19,10 +19,10 @@
 #   chord K-K       the keys (QEMU's qcodes) pressed together and let go
 #   click B         button B pressed, held 0.3 s, let go (a single click)
 #   button B down|up, move DX DY, keydown QCODE, keyup QCODE, dump FILE
-#   sleep S         S seconds (OpenTOS's: a window drawn before its dump)
+#   sleep S         S seconds (the bare-metal edition's: a window drawn before its dump)
 # Each step has what is left of TIMEOUT seconds; a step that fails ends the
 # script with a message on stderr.  The waits look at what the log gets
-# after the driver started (OpenTOS: a gate's log has the boot's lines too).
+# after the driver started (on the bare-metal edition a gate's log has the boot's lines too).
 import json, os, re, socket, sys, time
 
 sock_path, log_path, script_path, timeout = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4])
@@ -161,7 +161,7 @@ for raw in open(script_path, encoding="utf-8"):
             {"type": "btn", "data": {"button": b, "down": state == "down"}}]})
         time.sleep(0.1)
     elif verb == "click":
-        # GemBSD (N7i): the mouse nudged a pixel and back first -- a button alone after a long idle time, the
+        # The NetBSD edition (N7i): the mouse nudged a pixel and back first -- a button alone after a long idle time, the
         # cursor moved by the program (appl_tplay), was now and then lost on its way from QEMU's USB mouse
         for dx in (1, -1):
             command("input-send-event", {"events": [{"type": "rel", "data": {"axis": "x", "value": dx}}]})

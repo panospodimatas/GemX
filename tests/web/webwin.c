@@ -1,4 +1,4 @@
-/* webwin - Gem-X N12b: a page in WPE WebKit, shown in a GEM window by Gem-X's WPEPlatform
+/* webwin - GemX N12b: a page in WPE WebKit, shown in a GEM window by GemX's WPEPlatform
  * (gem/wpe/wpe-platform-gemx.c).  The web0 gate's program.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -7,7 +7,7 @@
  * WEBWIN_SANDBOX=DIR[:DIR...] adds each folder to WebKit's sandbox, read-only (X14): the web process sees no
  * folder of the person's but those -- a page's media, read by GStreamer in the web process, among them.
  *
- * Loads URL in a WebKitWebView on the default display (Gem-X's platform, "gemx"), rendered on the CPU
+ * Loads URL in a WebKitWebView on the default display (GemX's platform, "gemx"), rendered on the CPU
  * (Skia into shared memory: the display offers no EGL), and prints, each on a line of its own:
  *   WEBWIN loaded URL                      the load finished
  *   WEBWIN title TITLE                     the page's title (waited for up to 5 s: it may come after the load)
@@ -130,7 +130,7 @@ int main(int argc, char **argv)
                 webkit_web_context_add_path_to_sandbox(webkit_web_context_get_default(), *d, TRUE);
         g_strfreev(dirs);
     }
-    settings = webkit_settings_new();           /* the CPU's rendering: Gem-X's display offers no EGL (2.54 decides) */
+    settings = webkit_settings_new();           /* the CPU's rendering: GemX's display offers no EGL (2.54 decides) */
     /* the gates' pages play media with nobody to click: autoplay with sound allowed (WPE's default lets
      * only muted media start on its own) */
     policies = webkit_website_policies_new_with_policies("autoplay", WEBKIT_AUTOPLAY_ALLOW, NULL);
@@ -143,7 +143,7 @@ int main(int argc, char **argv)
         WPEToplevel *t = wpe_view_get_toplevel(wv);
         if (argc > 4)
             wpe_toplevel_resize(t, atoi(argv[3]), atoi(argv[4]));
-        wpe_toplevel_set_title(t, "WebKit on Gem-X");
+        wpe_toplevel_set_title(t, "WebKit on GemX");
     }
     if (wv)                                     /* the window's closer: the view closed, webwin ends */
         g_signal_connect_swapped(wv, "closed", G_CALLBACK(g_main_loop_quit), loop);

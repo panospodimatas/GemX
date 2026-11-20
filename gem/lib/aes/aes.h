@@ -1,4 +1,4 @@
-/* OpenTOS -- the AES's bindings (G5, design.md D41, D50).
+/* GemX -- the AES's bindings (G5, design.md D41, D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * GEM's names, numbers and argument orders, gemlib's bindings: each fills
@@ -75,7 +75,7 @@ short appl_getinfo(short type, short *out1, short *out2, short *out3, short *out
 #define WM_UNICONIFY    35
 #define WM_ALLICONIFY   36
 #define AC_OPEN         40
-#define OT_SYSMENU      0x4144      /* OpenTOS: the system menu's item msg[3] chosen; no longer sent */
+#define OT_SYSMENU      0x4144      /* GemX: the system menu's item msg[3] chosen; no longer sent */
 #define AC_CLOSE        41
 #define AP_TERM         50
 #define AP_TFAIL        51
@@ -83,9 +83,9 @@ short appl_getinfo(short type, short *out1, short *out2, short *out3, short *out
 #define SHUT_COMPLETED  60
 #define RESCH_COMPLETED 61
 #define AP_DRAGDROP     63
-#define AP_THEME        0x4154          /* OpenTOS: the appearance theme chosen again (G6c, D73) */
-#define AP_INPUT        0x4149          /* GemBSD (N7j): the double-click speed or the cursor's blink chosen again */
-#define AP_LANG         0x414C          /* OpenTOS: the language chosen again, msg[4-7] its locale "el_GR" (D105) */
+#define AP_THEME        0x4154          /* GemX: the appearance theme chosen again (G6c, D73) */
+#define AP_INPUT        0x4149          /* GemX (N7j): the double-click speed or the cursor's blink chosen again */
+#define AP_LANG         0x414C          /* GemX: the language chosen again, msg[4-7] its locale "el_GR" (D105) */
 #define SH_WDRAW        72
 #define CH_EXIT         90
 
@@ -188,7 +188,7 @@ short appl_trecord(void *buf, short num);
 #define OS_CROSSED      0x0002
 #define OS_CHECKED      0x0004
 #define OS_WHITEBAK     0x0040          /* MagiC: with the high byte, the object styles (objc.c) */
-/* OpenTOS's: one object drawn in the theme, for libraries' USERDEFs (objc.c) */
+/* GemX's: one object drawn in the theme, for libraries' USERDEFs (objc.c) */
 void ot_objc_styled(short x, short y, short w, short h, unsigned type, unsigned flags, unsigned state, long spec,
                     short cx, short cy, short cw, short ch);
 /* its type for a tab (spec its text): SELECTED the chosen one, open into its page; state's bits 8-14 its shortcut's
@@ -196,7 +196,7 @@ void ot_objc_styled(short x, short y, short w, short h, unsigned type, unsigned 
 #define OT_G_TAB        0x00AD
 #define OT_G_TABPAGE    0x00AE          /* and a tabs' page (no spec) */
 #define OT_X_PARENT     0xAD            /* ob_type's high byte: the AES's own parent-folder button (fsel.c) */
-/* OpenTOS's colour selector, every library's (colorsel.c): a pen (OT_COLOR_PEN; -2 "no colour" with
+/* GemX's colour selector, every library's (colorsel.c): a pen (OT_COLOR_PEN; -2 "no colour" with
  * OT_COLOR_NONE) or any colour, 0xRRGGBB; extra the caller's own colours; npens 0 for all; 1 chosen, 0 not */
 #define OT_COLOR_PEN    0x0001
 #define OT_COLOR_NONE   0x0002
@@ -281,7 +281,7 @@ typedef union {
     void *indirect;
 } OBSPEC;
 
-/* OpenTOS's object: GEM's fields, ob_spec a 64-bit word -- 32 bytes */
+/* GemX's object: GEM's fields, ob_spec a 64-bit word -- 32 bytes */
 typedef struct object {
     short ob_next, ob_head, ob_tail;
     unsigned short ob_type, ob_flags, ob_state;
@@ -457,7 +457,7 @@ short objc_wedit(OBJECT *tree, short obj, short key, short *idx, short kind, sho
 #define MENU_INQUIRE    (-1)
 #define MENU_HIDE       0
 #define MENU_SHOW       1
-#define MENU_CHANGED    2               /* OpenTOS: the program's bar made again, tree its new one: the copy GEM.PRG's,
+#define MENU_CHANGED    2               /* GemX: the program's bar made again, tree its new one: the copy GEM.PRG's,
                                          * drawn if it is the bar shown, else kept for when it is (not taken over) */
 #define ME_INQUIRE      0
 #define ME_ATTACH       1
@@ -794,22 +794,22 @@ short pdlg_do(PRN_DIALOG *prn_dialog, PRN_SETTINGS *settings, const char *docume
 }
 #endif
 
-/* OpenTOS (G6c, D73): the appearance theme chosen again -- GEM.PRG reads
+/* GemX (G6c, D73): the appearance theme chosen again -- GEM.PRG reads
  * the choice, tells every program (AP_THEME, which each one's AES reads
  * first) and draws the screen again. */
 short ot_theme_changed(void);
-short ot_menu_title(const char *title);                                     /* OpenTOS: this program's menu bar title, whole (D130) */
+short ot_menu_title(const char *title);                                     /* GemX: this program's menu bar title, whole (D130) */
 #define OT_MENU_ABOUT   7                                                   /* ot_menu_simple's items, MN_SELECTED's msg[4] */
 #define OT_MENU_EXIT    10
 short ot_menu_simple(const char *about, const char *file, const char *exit_word);
-short ot_menu_simple_done(short title);                                     /* ... a title let go after its item (menu_tnormal) */   /* OpenTOS: a bar of a name's menu and File > Exit (D130) */
-short ot_lang_changed(void);         /* OpenTOS: GEM.PRG's LANG chosen again: every program told (AP_LANG, D105) */
-/* GemBSD (N7j, D19's one keyboard path): the character of the key evnt_multi or evnt_keybd gave last, as
+short ot_menu_simple_done(short title);                                     /* ... a title let go after its item (menu_tnormal) */   /* GemX: a bar of a name's menu and File > Exit (D130) */
+short ot_lang_changed(void);         /* GemX: GEM.PRG's LANG chosen again: every program told (AP_LANG, D105) */
+/* GemX (N7j, D19's one keyboard path): the character of the key evnt_multi or evnt_keybd gave last, as
  * Unicode -- the server's, from the layout's set, a dead key's or Compose's -- 0 for none (an arrow, a
  * function key); and a key word's, that key's if it is the last one, else its byte in ATARICP's set */
 long ot_key_unicode(void);
 long ot_key_char(short key);
-/* GemBSD (N9e): a VNC viewer's input, given to GEM.PRG -- VNCSRV.PRG's alone (/System/GEM/libexec): kind 1 a key
+/* GemX (N9e): a VNC viewer's input, given to GEM.PRG -- VNCSRV.PRG's alone (/System/GEM/libexec): kind 1 a key
  * (a the key word, b the shift keys, uc its character's Unicode), kind 3 the pointer (a, b where, c the
  * buttons); 1 taken, 0 refused */
 short ot_remote(short kind, short a, short b, short c, long uc);

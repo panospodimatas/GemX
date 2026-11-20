@@ -1,5 +1,5 @@
-/* GemBSD -- GEM's shared state: GEM.PRG and each program's libaes and
- * libvdi (N6a; OpenTOS's G5, D41, D50).
+/* GemX -- GEM's shared state: GEM.PRG and each program's libaes and
+ * libvdi (N6a; the bare-metal edition's G5, D41, D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * GEM.PRG makes it (a memfd) and gives it to each program as it connects
@@ -23,7 +23,7 @@
 
 #include <stdint.h>
 
-#define GEM_SOCKET_PATH "/run/gem/socket"     /* GemBSD: GEM.PRG's (D16; INIT makes the folder, the user's) */
+#define GEM_SOCKET_PATH "/run/gem/socket"     /* GEM.PRG's (D16; INIT makes the folder, the user's) */
 #define GEM_SHM         "GEM"
 #define GEM_MAGIC       "GEMAES2"
 #define GEM_ASK         "GEM ASK"           /* the server's semaphore */
@@ -84,7 +84,7 @@ struct gem_state {
      * D73): its file, "" the built-in defaults; its accent */
     char             theme[160];
     char             theme_accent[16];
-    int32_t          ask_handle;            /* OpenTOS: GEM.PRG's ASK, its own (G5a checks) */
+    int32_t          ask_handle;            /* the bare-metal edition: GEM.PRG's ASK, its own (G5a checks) */
     struct gem_slot  slot[GEM_SLOTS];
 };
 

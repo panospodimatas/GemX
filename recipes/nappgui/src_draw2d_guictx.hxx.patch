@@ -1,4 +1,4 @@
-GemBSD (N8b): a key event's character, as OpenTOS's NAppGUI has it -- a text
+NetBSD edition (N8b): a key event's character, as the bare-metal edition's NAppGUI has it -- a text
 view of the program's own (Notepad's Scintilla) types what the layout made.
 
 --- a/src/draw2d/guictx.hxx
@@ -7,7 +7,7 @@ view of the program's own (Notepad's Scintilla) types what the layout made.
  {
      vkey_t key;
      uint32_t modifiers;
-+    uint32_t ch; /* GemBSD, as OpenTOS's: the key's character (Unicode), 0 none */
++    uint32_t ch; /* NetBSD edition, as the bare-metal edition's: the key's character (Unicode), 0 none */
  };
  
  struct _evpos_t

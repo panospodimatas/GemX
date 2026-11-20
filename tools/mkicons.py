@@ -1,4 +1,4 @@
-# mkicons.py - GemBSD's icons from their text maps (TOS4's set, the system bundles' own)
+# mkicons.py - GemX's icons from their text maps (TOS4's set, the system bundles' own)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #

@@ -1,4 +1,4 @@
-# mkdisk.py - Gem-X's disk images, written on the Windows host (D5; X0w, X1)
+# mkdisk.py - GemX's disk images, written on the Windows host (D5; X0w, X1)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -8,9 +8,9 @@
 #       /sbin/init = tests/boot/boot0init.c, static-PIE with musl from the sysroot
 #       (tools\sysroot.py); written to D:\claudelocal\gemx\out\boot0\disk.img.
 #   py -I tools\mkdisk.py disk0 [MACHINE]
-#       X1's test disk: GPT with EFI, Gem-X-A and Gem-X-B (ext4 with case folding, read-only,
-#       dm-verity, the D26 tree, /System/bin/init = tests/boot/disk0init.c), Gem-X-Swap and
-#       Gem-X-Data (ext4 with case folding and a journal); the kernel gets slot A's verity table in
+#       X1's test disk: GPT with EFI, GemX-A and GemX-B (ext4 with case folding, read-only,
+#       dm-verity, the D26 tree, /System/bin/init = tests/boot/disk0init.c), GemX-Swap and
+#       GemX-Data (ext4 with case folding and a journal); the kernel gets slot A's verity table in
 #       its built-in command line (dm-mod.create=).  ext4 images come from mke2fs.exe
 #       (tools\hostw.py) with patches/e2fsprogs-win's case folding and spec lines.
 #   py -I tools\mkdisk.py base0 [MACHINE]
@@ -26,7 +26,7 @@
 #       gate person's session, the console on the screen, Data and swap sized for the stick -- out\mac0\disk.img.
 #       With MACHINE (qemu): the same disk with that machine's kernel, out\mac0-MACHINE (mac1's dry run in QEMU).
 #   py -I tools\mkdisk.py update OUT.UPD [MACHINE]
-#       X8c's update file: the same slot as base0's, Gem-X UPDATE_VERSION, and a kernel for each
+#       X8c's update file: the same slot as base0's, GemX UPDATE_VERSION, and a kernel for each
 #       slot, signed (tools\mkupdate.py, the gates' system key) -- upd0's.
 import hashlib, os, shutil, struct, subprocess, sys, uuid, zlib
 
@@ -42,7 +42,7 @@ MB = 1024 * 1024
 ESP_TYPE = 'C12A7328-F81F-11D2-BA4B-00A0C93EC93B'
 LINUX_FS_TYPE = '0FC63DAF-8483-4772-8E79-3D69D8477DE4'
 
-# every Gem-X program gets these (plan section 9); _FORTIFY_SOURCE comes with fortify-headers (X2)
+# every GemX program gets these (plan section 9); _FORTIFY_SOURCE comes with fortify-headers (X2)
 HARDEN = ['-O2', '-Wall', '-Werror', '-fstack-protector-strong', '-fstack-clash-protection',
           '-ftrivial-auto-var-init=zero']
 
@@ -71,7 +71,7 @@ def static_pie(src, out):
 
 
 def write_gpt(disk, parts, total_size):
-    """parts: (type GUID, name, image file); each starts on a 1 MiB boundary (from GemBSD)"""
+    """parts: (type GUID, name, image file); each starts on a 1 MiB boundary (from the NetBSD edition)"""
     n_entries, entry_size = 128, 128
     first_usable, lba = 2048, 2048
     layout = []
@@ -131,13 +131,13 @@ def boot0(machine=arch.MACHINE):
         os.makedirs(os.path.join(root, d))
     static_pie(os.path.join(REPO, 'tests', 'boot', 'boot0init.c'), os.path.join(root, 'sbin', 'init'))
     slot = os.path.join(work, 'root.erofs')
-    erofs.make(slot, root, 'Gem-X-A')
+    erofs.make(slot, root, 'GemX-A')
     esp = os.path.join(work, 'esp.img')
     fat.make(esp, 64, 'EFI', {'EFI/BOOT/' + arch.A['efi_boot']: kimg})
     os.makedirs(os.path.join(OUT, 'boot0'), exist_ok=True)
     disk = os.path.join(OUT, 'boot0', 'disk.img')
     # the slot's partition is 64 MiB, room for X1's verity tree
-    write_gpt(disk, [(ESP_TYPE, 'EFI', esp, 64 * MB), (LINUX_FS_TYPE, 'Gem-X-A', slot, 64 * MB)],
+    write_gpt(disk, [(ESP_TYPE, 'EFI', esp, 64 * MB), (LINUX_FS_TYPE, 'GemX-A', slot, 64 * MB)],
               (1 + 64 + 64 + 1) * MB)
 
 
@@ -228,8 +228,8 @@ def d26_tree(stage, init=None):
 
 
 def disk0(machine='qemu'):
-    """X1's test disk: GPT EFI, Gem-X-A and Gem-X-B (ext4 + case folding, dm-verity), Gem-X-Swap,
-    Gem-X-Data (ext4 + case folding, journal); the kernel's built-in command line sets up the
+    """X1's test disk: GPT EFI, GemX-A and GemX-B (ext4 + case folding, dm-verity), GemX-Swap,
+    GemX-Data (ext4 + case folding, journal); the kernel's built-in command line sets up the
     verity root of slot A."""
     import verity
     work = os.path.join(OUT, 'disk', 'disk0')
@@ -248,9 +248,9 @@ def disk0(machine='qemu'):
     open(os.path.join(nb, 'Notepad.prg'), 'wb').close()
     specf = os.path.join(work, 'slot.spec')
     open(specf, 'w', newline='\n').write('\n'.join(spec) + '\n')
-    slot = mke2fs(os.path.join(work, 'slot.ext4'), stage, 32, 'Gem-X-A',
+    slot = mke2fs(os.path.join(work, 'slot.ext4'), stage, 32, 'GemX-A',
                   str(uuid.uuid5(uuid.NAMESPACE_URL, 'gemx:disk0:slot')), exact=['/System/include'], spec=specf)
-    v = verity.make(slot, salt=hashlib.sha256(b'gemx:disk0:Gem-X-A').digest())
+    v = verity.make(slot, salt=hashlib.sha256(b'gemx:disk0:GemX-A').digest())
     print('mkdisk: slot %d blocks, root hash %s' % (v['data_blocks'], v['root']))
     # data: what INIT keeps writable (D26)
     dstage = os.path.join(work, 'data')
@@ -259,23 +259,23 @@ def disk0(machine='qemu'):
         os.makedirs(os.path.join(dstage, *d.split('/')))
     dspec = os.path.join(work, 'data.spec')
     open(dspec, 'w', newline='\n').write('m /tmp 1777 0 0\nm /root 0700 0 0\n')
-    data = mke2fs(os.path.join(work, 'data.ext4'), dstage, 64, 'Gem-X-Data',
+    data = mke2fs(os.path.join(work, 'data.ext4'), dstage, 64, 'GemX-Data',
                   str(uuid.uuid5(uuid.NAMESPACE_URL, 'gemx:disk0:data')), journal=True, spec=dspec)
     swap = os.path.join(work, 'swap.img')
     with open(swap, 'wb') as f:
         f.truncate(16 * MB)
     # the kernel with slot A's verity table built in
-    cmdline = ('dm-mod.create="%s" dm-mod.waitfor=PARTLABEL=Gem-X-A root=/dev/dm-0 rootfstype=ext4 ro rootwait '
-               'console=ttyS0,115200 init=/System/bin/init' % verity.table('gemx-a', 'PARTLABEL=Gem-X-A', v))
+    cmdline = ('dm-mod.create="%s" dm-mod.waitfor=PARTLABEL=GemX-A root=/dev/dm-0 rootfstype=ext4 ro rootwait '
+               'console=ttyS0,115200 init=/System/bin/init' % verity.table('gemx-a', 'PARTLABEL=GemX-A', v))
     kernel.build(machine, cmdline)
     bz = os.path.join(OUT, 'kernel', machine, 'bzImage')
     esp = os.path.join(work, 'esp.img')
     fat.make(esp, 64, 'EFI', {'EFI/BOOT/BOOTX64.EFI': bz, 'EFI/GEMX/A.EFI': bz, 'EFI/GEMX/B.EFI': bz})
     os.makedirs(os.path.join(OUT, 'disk0'), exist_ok=True)
     write_gpt(os.path.join(OUT, 'disk0', 'disk.img'),
-              [(ESP_TYPE, 'EFI', esp, 64 * MB), (LINUX_FS_TYPE, 'Gem-X-A', slot, 48 * MB),
-               (LINUX_FS_TYPE, 'Gem-X-B', slot, 48 * MB), (SWAP_TYPE, 'Gem-X-Swap', swap, 16 * MB),
-               (LINUX_FS_TYPE, 'Gem-X-Data', data, 64 * MB)], (1 + 64 + 48 + 48 + 16 + 64 + 1) * MB)
+              [(ESP_TYPE, 'EFI', esp, 64 * MB), (LINUX_FS_TYPE, 'GemX-A', slot, 48 * MB),
+               (LINUX_FS_TYPE, 'GemX-B', slot, 48 * MB), (SWAP_TYPE, 'GemX-Swap', swap, 16 * MB),
+               (LINUX_FS_TYPE, 'GemX-Data', data, 64 * MB)], (1 + 64 + 48 + 48 + 16 + 64 + 1) * MB)
 
 
 # ---- X2: the listed userland, INIT, modules, the first person ----------------------------------
@@ -343,28 +343,28 @@ def slot_image(machine, work, version, developer=False):
     specf = os.path.join(work, 'slot.spec')
     open(specf, 'w', newline='\n').write('\n'.join(spec) + '\n')
     size_mb = (tree_size(stage) * 13 // 10 // MB + 16 + 7) // 8 * 8
-    slot = mke2fs(os.path.join(work, 'slot.ext4'), stage, size_mb, 'Gem-X-A',
+    slot = mke2fs(os.path.join(work, 'slot.ext4'), stage, size_mb, 'GemX-A',
                   str(uuid.uuid5(uuid.NAMESPACE_URL, 'gemx:slot:' + version)), exact=['/System/include'], spec=specf)
     v = verity.make(slot, salt=hashlib.sha256(b'gemx:slot:' + version.encode()).digest())
-    print('mkdisk: slot %d MB, Gem-X %s, %d ELF files checked, %d blocks, root hash %s' % (
+    print('mkdisk: slot %d MB, GemX %s, %d ELF files checked, %d blocks, root hash %s' % (
         size_mb, version, elves, v['data_blocks'], v['root']))
     return slot, v
 
 
 def slot_kernel(machine, v, k, out):
-    """Slot k's kernel (0 Gem-X-A, 1 Gem-X-B): the slot's verity table in its built-in command line
+    """Slot k's kernel (0 GemX-A, 1 GemX-B): the slot's verity table in its built-in command line
     (CMDLINE_OVERRIDE: the firmware's options are not read); copied to out.  panic=10: a slot that cannot
     start (its root unreadable, INIT gone) restarts the machine by itself, and the firmware -- BootNext
     spent -- starts the other slot (X8c's trial)."""
     import verity
-    name = 'Gem-X-' + 'AB'[k]
+    name = 'GemX-' + 'AB'[k]
     cmdline = ('dm-mod.create="%s" dm-mod.waitfor=PARTLABEL=%s root=/dev/dm-0 rootfstype=ext4 ro rootwait panic=10 '
                'console=%s init=/System/libexec/init' % (verity.table('gemx-' + 'ab'[k], 'PARTLABEL=' + name, v),
                                                          name, console(machine)))
     # IPE's boot policy (X8d): modules and the kernel's file reads (firmware) only from this slot's
     # dm-verity root hash -- so not from Data, /tmp or a stick; programs are not limited (installed
     # applications are on Data), their sandbox is Landlock's
-    policy = ('policy_name=Gem-X policy_version=0.8.0\n'
+    policy = ('policy_name=GemX policy_version=0.8.0\n'
               'DEFAULT action=ALLOW\n'
               'DEFAULT op=KMODULE action=DENY\n'
               'op=KMODULE dmverity_roothash=sha256:%s action=ALLOW\n'
@@ -376,7 +376,7 @@ def slot_kernel(machine, v, k, out):
 
 
 def update(path, machine=arch.MACHINE):
-    """X8c's update file at path: base0's slot as Gem-X UPDATE_VERSION, its two kernels, signed."""
+    """X8c's update file at path: base0's slot as GemX UPDATE_VERSION, its two kernels, signed."""
     import mkupdate
     work = os.path.join(OUT, 'disk', 'update')
     if os.path.isdir(work):
@@ -419,7 +419,7 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
         '; base0: the gate person\'s session at the start, no login form\nautologin = gate\n')
     dspec = os.path.join(work, 'data.spec')
     open(dspec, 'w', newline='\n').write('m /tmp 1777 0 0\nm /root 0700 0 0\nm /db/gem/first-person 0600 0 0\n')
-    data = mke2fs(os.path.join(work, 'data.ext4'), dstage, data_mb, 'Gem-X-Data',
+    data = mke2fs(os.path.join(work, 'data.ext4'), dstage, data_mb, 'GemX-Data',
                   str(uuid.uuid5(uuid.NAMESPACE_URL, 'gemx:%s:data' % name)), journal=True, spec=dspec)
     swap = os.path.join(work, 'swap.img')
     with open(swap, 'wb') as f:
@@ -433,9 +433,9 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
     # the slots' room: the image and a quarter more (an update may grow), whole MB
     part = os.path.getsize(slot) * 5 // 4 // MB + 8
     write_gpt(os.path.join(out, 'disk.img'),
-              [(ESP_TYPE, 'EFI', esp, 64 * MB), (LINUX_FS_TYPE, 'Gem-X-A', slot, part * MB),
-               (LINUX_FS_TYPE, 'Gem-X-B', slot, part * MB), (SWAP_TYPE, 'Gem-X-Swap', swap, swap_mb * MB),
-               (LINUX_FS_TYPE, 'Gem-X-Data', data, data_mb * MB)], (1 + 64 + 2 * part + swap_mb + data_mb + 1) * MB)
+              [(ESP_TYPE, 'EFI', esp, 64 * MB), (LINUX_FS_TYPE, 'GemX-A', slot, part * MB),
+               (LINUX_FS_TYPE, 'GemX-B', slot, part * MB), (SWAP_TYPE, 'GemX-Swap', swap, swap_mb * MB),
+               (LINUX_FS_TYPE, 'GemX-Data', data, data_mb * MB)], (1 + 64 + 2 * part + swap_mb + data_mb + 1) * MB)
 
 
 def main(argv):

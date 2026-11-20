@@ -1,8 +1,8 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D53, D57, D64).
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D53, D57, D64).
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
- * File: osgui_opentos.c
+ * File: osgui_gemx.c
  *
  * The library's GEM: appl_init, a virtual workstation of the AES's screen
  * (its text in the AES's font, Noto Sans at 10 points, to measure what
@@ -13,11 +13,11 @@
  * AES has no event for them) to the view under it.
  */
 
-#include "osgui_opentos.inl"
-#include "oswindow_opentos.inl"
-#include "osglobals_opentos.inl"
-#include "oscontrol_opentos.inl"
-#include "osmenu_opentos.inl"
+#include "osgui_gemx.inl"
+#include "oswindow_gemx.inl"
+#include "osglobals_gemx.inl"
+#include "oscontrol_gemx.inl"
+#include "osmenu_gemx.inl"
 #include "../osgui.h"
 #include "../osgui.inl"
 #include "../oswindow.inl"
@@ -200,8 +200,8 @@ int16_t _osgui_line_height(void)
 
 /*---------------------------------------------------------------------------*/
 
-/* NAppGUI's colour (0xAABBGGRR) as NVDI 5's: Gem-X sets a fill's, a line's or a text's colour in RGB itself
- * (vs?_fg_color, libvdi's vdix.c) -- OpenTOS retuned GEM's pens 240-242 for each, and rounded every channel to
+/* NAppGUI's colour (0xAABBGGRR) as NVDI 5's: GemX sets a fill's, a line's or a text's colour in RGB itself
+ * (vs?_fg_color, libvdi's vdix.c) -- the bare-metal edition retuned GEM's pens 240-242 for each, and rounded every channel to
  * the VDI's 0..1000 */
 static COLOR_ENTRY i_rgb(const color_t color)
 {
@@ -407,7 +407,7 @@ vkey_t _osgui_vkey(const int16_t key)
 {
     uint32_t scan = ((uint16_t)key >> 8) & 0xFF;
     uint32_t c = (uint16_t)key & 0xFF;
-    /* OpenTOS: a PC keyboard's End is the ST's Undo (bios/rpi64_usbad.c) */
+    /* Bare-metal edition: a PC keyboard's End is the ST's Undo (bios/rpi64_usbad.c) */
     if (scan == 0x61)
         return ekKEY_END;
     /* the ST's own codes for keys with Control (gem/server/keyb.c, as TOS has them): the key itself, Control in the
@@ -546,14 +546,14 @@ void _osgui_dispatch(const uint32_t ms)
             _osmenu_selected(NULL, ev.msg[3], ev.msg[4]);
         else if (ev.msg[0] == AP_LANG)
         {
-            /* OpenTOS: the language chosen again in Settings (the AES has set LANG) */
+            /* Bare-metal edition: the language chosen again in Settings (the AES has set LANG) */
             if (i_LANG != NULL)
                 i_LANG(i_LANG_DATA);
             _oswindow_redraw_all();
         }
         else if (ev.msg[0] == AP_THEME)
         {
-            /* Gem-X: the theme chosen again -- libaes has read it (its look, on the process's pens); every window
+            /* GemX: the theme chosen again -- libaes has read it (its look, on the process's pens); every window
              * drawn again in it.  With NAPPGUI_TRACE, for a gate (tests/qemu/gem0m.py) */
             if (getenv("NAPPGUI_TRACE") != NULL)
             {
@@ -597,7 +597,7 @@ void _osgui_dispatch(const uint32_t ms)
     }
 
     _osglobals_run_idle();
-    _osweb_run();                       /* OpenTOS: the web views' engine, NETSURF.SLB (osweb.c) */
+    _osweb_run();                       /* Bare-metal edition: the web views' engine, NETSURF.SLB (osweb.c) */
     if (i_IDLE != NULL)
         i_IDLE(i_IDLE_DATA);
 }

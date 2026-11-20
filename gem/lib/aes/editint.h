@@ -1,4 +1,4 @@
-/* OpenTOS -- the editor object's insides (G5g4, design.md D50): its
+/* GemX -- the editor object's insides (G5g4, design.md D50): its
  * XEDITINFO, its lines, its font -- edit.c's and editdraw.c's, the second
  * GEM.PRG's too (objc.c draws a G_EDIT wherever a tree has one).
  * SPDX-License-Identifier: GPL-2.0-or-later

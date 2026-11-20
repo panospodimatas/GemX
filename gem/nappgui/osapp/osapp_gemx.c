@@ -1,8 +1,8 @@
 /*
- * NAppGUI's osapp on OpenTOS (G13, design.md D54, D64): the program's run.
- * OpenTOS port of NAppGUI's osapp_gtk.c, MIT (as NAppGUI's).
+ * NAppGUI's osapp on GEM (G13, design.md D54, D64): the program's run.
+ * The bare-metal edition's port of NAppGUI's osapp_gtk.c, MIT (as NAppGUI's).
  *
- * File: osapp_opentos.c
+ * File: osapp_gemx.c
  *
  * GTK ran the program in GtkApplication's loop with two 10 ms timeouts --
  * one calling OnFinishLaunching once osgui was ready, one NAppGUI's timer
@@ -12,20 +12,20 @@
  * windows' loops too, as osgui calls it back every round -- until the
  * program asks to finish.
  *
- * OpenTOS: the person's language (Settings' Locale page; LANG,
+ * Bare-metal edition: the person's language (Settings' Locale page; LANG,
  * "el_GR.UTF-8") is NAppGUI's: gui_language("") -- the default, which
  * programs ask for as they start -- gives the resource packs' "el_gr";
  * English (or no LANG) the packs' default.  AP_LANG, the language chosen
  * again, gives it again: the windows and menus relabelled at once.
- * Gem-X: the packs' names the language alone ("el"); a link opened by
+ * GemX: the packs' names the language alone ("el"); a link opened by
  * openurl, the browser the person chose (D20).
  */
 
 #include "../osapp.h"
 #include "../osapp.inl"
 #include <osgui/osgui.h>
-#include <osgui/opentos/osgui_opentos.inl>
-#include <osgui/opentos/osmenu_opentos.inl>
+#include <osgui/gemx/osgui_gemx.inl>
+#include <osgui/gemx/osmenu_gemx.inl>
 #include <gui/gui.h>
 #include <core/event.h>
 #include <core/strings.h>
@@ -120,7 +120,7 @@ static void i_terminate(OSApp *app)
         app->func_destroy(&app->listener);
     listener_destroy(&app->OnTheme);
     app->ended = TRUE;
-    if (getenv("NAPPGUI_TRACE") != NULL)    /* OpenTOS (C9b6b): for a gate (tests/qemu/nap64.py) */
+    if (getenv("NAPPGUI_TRACE") != NULL)    /* Bare-metal edition (C9b6b): for a gate (tests/qemu/nap64.py) */
     {
         printf("NAPPGUI: ended\n");
         fflush(stdout);
@@ -161,8 +161,8 @@ uint32_t _osapp_argv_imp(OSApp *app, const uint32_t index, char_t *argv, const u
 
 /*---------------------------------------------------------------------------*/
 
-/* OpenTOS: the person's language, LANG's ("el_GR.UTF-8"), as NAppGUI's
- * packs name theirs -- Gem-X's (tools/msgpo.py, D19) the language alone,
+/* Bare-metal edition: the person's language, LANG's ("el_GR.UTF-8"), as NAppGUI's
+ * packs name theirs -- GemX's (tools/msgpo.py, D19) the language alone,
  * "el"; English, "C", "POSIX" or none: "", the packs' default */
 static void i_user_lang(char_t *lang, const uint32_t size)
 {
@@ -180,7 +180,7 @@ static void i_user_lang(char_t *lang, const uint32_t size)
 
 /*---------------------------------------------------------------------------*/
 
-/* OpenTOS: AP_LANG -- the language chosen again -- given to NAppGUI, the
+/* Bare-metal edition: AP_LANG -- the language chosen again -- given to NAppGUI, the
  * menu bar made again once for all its items */
 static void i_OnLang(void *data)
 {
@@ -263,7 +263,7 @@ void _osapp_end_thread(OSApp *app, void *data)
 
 void osapp_open_url(const char_t *url)
 {
-    /* Gem-X (D20): the web browser the person chose in the Desktop's Settings, by openurl -- the URL one
+    /* GemX (D20): the web browser the person chose in the Desktop's Settings, by openurl -- the URL one
      * argument, no shell between; started by a child that ends at once, so that none is left to reap */
     char *argv[3];
     pid_t pid, child;
@@ -284,7 +284,7 @@ void osapp_open_url(const char_t *url)
 void _osapp_set_lang(OSApp *app, const char_t *lang)
 {
     unref(app);
-    /* OpenTOS: the default is the person's language (gui_language again,
+    /* Bare-metal edition: the default is the person's language (gui_language again,
      * which comes back here with its name, not "") */
     if (lang != NULL && lang[0] == '\0')
     {

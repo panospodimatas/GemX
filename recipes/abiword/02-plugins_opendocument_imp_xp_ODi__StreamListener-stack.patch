@@ -1,4 +1,4 @@
-GemBSD: ODi_StreamListener bound m_fontFaceDecls to *pElementStack before testing pElementStack for NULL
+NetBSD edition: ODi_StreamListener bound m_fontFaceDecls to *pElementStack before testing pElementStack for NULL
 (the importer's own listener passes NULL).  The dereference is undefined behaviour; clang takes it to mean
 the pointer is not NULL, drops the "new ODi_ElementStack", and every .odt import ends in a NULL stack.  The
 stack is made first now (its members moved before m_fontFaceDecls), then the declarations bound to it.
@@ -43,7 +43,7 @@ stack is made first now (its members moved before m_fontFaceDecls), then the dec
      ODi_Office_Styles* m_pStyles;
      ODi_Abi_Data& m_rAbiData;
 +
-+    // GemBSD: the element stack before m_fontFaceDecls, which is bound to it (members are initialised
++    // NetBSD edition: the element stack before m_fontFaceDecls, which is bound to it (members are initialised
 +    // in this order)
 +    ODi_ElementStack* m_pElementStack;
 +    bool m_ownStack;

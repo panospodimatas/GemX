@@ -1,4 +1,4 @@
-/* OpenTOS -- VDI.SLB's raster functions, and what cairo does not draw:
+/* GemX -- VDI.SLB's raster functions, and what cairo does not draw:
  * cell arrays, the contour fill, a pixel read (G4d, design.md D23, D49).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

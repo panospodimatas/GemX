@@ -1,8 +1,8 @@
-/* gemhello.c - the dev0 gate's GEM program, built on Gem-X (cc ... -lgem) and run under GEM.PRG (GemBSD N9f; Gem-X X9e)
+/* gemhello.c - the dev0 gate's GEM program, built on GemX (cc ... -lgem) and run under GEM.PRG (the NetBSD edition's N9f; GemX X9e)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * A window "Built on Gem-X" with a line of text in it; says "GEMHELLO: shown" after its first redraw and
+ * A window "Built on GemX" with a line of text in it; says "GEMHELLO: shown" after its first redraw and
  * ends when /tmp/gemhello.done is there (a minute at most).
  */
 #include <stdio.h>
@@ -20,7 +20,7 @@ int main(void)
     short wi[11] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2 }, wo[57];
     v_opnvwk(wi, &vh, wo);
     short win = wind_create(NAME | MOVER | CLOSER, 0, 0, 2000, 2000);
-    wind_set_str(win, WF_NAME, "Built on Gem-X");
+    wind_set_str(win, WF_NAME, "Built on GemX");
     wind_open(win, 100, 100, 500, 200);
     int said = 0;
     for (int k = 0; k < 600 && access("/tmp/gemhello.done", F_OK) != 0; k++) {
@@ -38,7 +38,7 @@ int main(void)
             vsf_interior(vh, 1);
             v_bar(vh, a);
             vst_color(vh, 1);
-            v_gtext(vh, (short)(x + 20), (short)(y + 60), "This program was compiled on Gem-X itself.");
+            v_gtext(vh, (short)(x + 20), (short)(y + 60), "This program was compiled on GemX itself.");
             vs_clip(vh, 0, a);
             graf_mouse(M_ON, NULL);
             wind_update(END_UPDATE);

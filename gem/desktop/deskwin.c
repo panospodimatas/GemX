@@ -1,4 +1,4 @@
-/* OpenTOS -- the Desktop: folder windows, selecting and opening, dragging (from desktop.c)
+/* GemX -- the Desktop: folder windows, selecting and opening, dragging (from desktop.c)
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #include "desktop_i.h"
@@ -109,9 +109,9 @@ void fw_load(struct fwin *w, const char *path)
     size_t l = strlen(dir);
     if (l > 1 && dir[l - 1] == '/')
         dir[l - 1] = 0;                             /* opendir's: no trailing \ but a root's */
-    /* Gem-X (D26): the system's disk shows the four root names alone, Linux's folders hidden; Applications is
+    /* GemX (D26): the system's disk shows the four root names alone, Linux's folders hidden; Applications is
      * one folder (an overlay: the system's bundles and those installed), AI_APPS itself -- a second folder
-     * only were AI_APPS elsewhere (GemBSD's /Applications) */
+     * only were AI_APPS elsewhere (the NetBSD edition's /Applications) */
     int top = !strcmp(dir, "/"), apps = strcmp(AI_APPS, "/Applications") && !strcmp(dir, "/Applications");
     for (int pass = 0; pass < (apps ? 2 : 1); pass++) {
         const char *from = pass ? AI_APPS : dir;
@@ -289,7 +289,7 @@ void fw_close(struct fwin *w)
 void fw_up(struct fwin *w)
 {
     size_t l = strlen(w->path);
-    if (l <= 1 || is_volume_path(w->path)) {     /* GemBSD: a volume's top */
+    if (l <= 1 || is_volume_path(w->path)) {     /* a volume's top */
         fw_close(w);
         return;
     }
@@ -420,13 +420,13 @@ static int start_prog_in(const char *prog, const char *args0, const char *dir)
         ok = shel_exec(prog, tail, dir);
     } else {
         /* a console program's window waits for a key at its end, so what it printed can be read -- but not
-         * the shell (COMSPEC, the OpenTOS console), ended by `exit` or the closer, and the window with it (D130) */
+         * the shell (COMSPEC, the GemX console), ended by `exit` or the closer, and the window with it (D130) */
         const char *base = strrchr(prog, '/'), *cs = getenv("COMSPEC"), *csb = cs ? strrchr(cs, '/') : NULL;
         base = base ? base + 1 : prog;
         csb = csb ? csb + 1 : cs;
-        const char *sh = getenv("SHELL"), *shb = sh ? strrchr(sh, '/') : NULL;   /* GemBSD: the user's shell, */
-        shb = shb ? shb + 1 : sh;                                                  /* NetCon, sh: shells (N6g) */
-        int shell = !strcasecmp(base, "OPENCON.PRG") || !strcmp(base, "netcon") || !strcmp(base, "bash") ||
+        const char *sh = getenv("SHELL"), *shb = sh ? strrchr(sh, '/') : NULL;   /* the user's shell, */
+        shb = shb ? shb + 1 : sh;                                                  /* EmuCon, sh: shells (N6g) */
+        int shell = !strcasecmp(base, "OPENCON.PRG") || !strcmp(base, "emucon") || !strcmp(base, "bash") ||
                     !strcmp(base, "sh") || (shb && *shb && !strcmp(base, shb)) || (csb && *csb && !strcasecmp(base, csb));
         /* an application bundle whose NAME.INF says kind = console (Midnight Commander.gbx): its window closes
          * when it ends, as any application's does */
@@ -685,7 +685,7 @@ void desk_click(short mx, short my, short clicks, short ks)
                 if (id >= 0)
                     appl_control(id, APC_TOP, NULL);    /* its windows, its bar, its keys (GEM.PRG) */
                 else if (k == 1)
-                    open_console();                     /* the console: the OpenTOS console in a window */
+                    open_console();                     /* the console: the GemX console in a window */
                 else if (dock[k].prog[0])
                     start_prog(dock[k].prog, "");
                 if (T && k > 1)

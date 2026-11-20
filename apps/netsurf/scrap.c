@@ -28,7 +28,7 @@ static int i_scrap(char *path, size_t size)
         return 0;
     memcpy(path, dir, n);
     if (path[n - 1] != '\\' && path[n - 1] != '/')
-        path[n++] = '/';                    /* Gem-X: the scrap folder a Linux path */
+        path[n++] = '/';                    /* GemX: the scrap folder a Linux path */
     memcpy(path + n, "SCRAP.TXT", 10);
     return 1;
 }

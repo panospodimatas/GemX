@@ -1,4 +1,4 @@
-/* input.c - the gem0c gate's program: the keys and the mouse (X5c; GemBSD's N6c)
+/* input.c - the gem0c gate's program: the keys and the mouse (X5c; the NetBSD edition's N6c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

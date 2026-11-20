@@ -29,7 +29,7 @@
 
 void ol2ts(long l, _WORD *i1, _WORD *i2)
 {
-	/* OpenTOS: the high word first, as on the Atari */
+	/* GemX: the high word first, as on the Atari */
 	*i1 = (_WORD)(l >> 16);
 	*i2 = (_WORD)l;
 }

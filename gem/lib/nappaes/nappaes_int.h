@@ -1,4 +1,4 @@
-/* OpenTOS -- NAPPAES.SLB's inside: a widget's state, the look (G6a, design.md
+/* GemX -- NAPPAES.SLB's inside: a widget's state, the look (G6a, design.md
  * D57, D71).
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -66,7 +66,7 @@ short  text_width(const struct widget *w, const char *s);
 short  text_height(const struct widget *w);
 void   bar(short x, short y, short w, short h, short pen);
 void   edge3d(short x, short y, short w, short h, int pressed);
-int    nae_tos(void);                           /* box-style 2: the OpenTOS theme's (tosbox.h) */
+int    nae_tos(void);                           /* box-style 2: the TOS4 theme's (tosbox.h) */
 void   nae_tos_button(short x, short y, short w, short h, int pressed);         /* TOS 4's button, outlined */
 void   nae_tos_arrow(short x, short y, short w, short h, int o, int enabled);   /* GEM's hollow arrow */
 void   nae_tos_check(short x, short y, short d, int state, int enabled);

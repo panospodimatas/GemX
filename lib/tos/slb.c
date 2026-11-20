@@ -1,4 +1,4 @@
-/* slb.c - MagiC's shared libraries over NetBSD's dlopen (GemBSD, plan
+/* slb.c - MagiC's shared libraries over NetBSD's dlopen (the NetBSD edition, plan
  * section 3: "Slbopen and Slbclose over dlopen")
  *
  * SPDX-License-Identifier: GPL-2.0-or-later

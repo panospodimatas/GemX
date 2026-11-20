@@ -1,5 +1,5 @@
 # gem0f.py - gate gem0f (X5f): the Desktop, with volumes, started by GEM.PRG and by sessiond
-# (GemBSD's N6f gate)
+# (the NetBSD edition's N6f gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -9,9 +9,9 @@
 # as the first person over SSH, GEM.PRG /X starts the Desktop (/System/GEM/libexec/Desktop.gbx/
 # Desktop.prg, its gates' /T):
 #   - TOS4, the theme; the icon theme's pictures all read; the dock's pictures each its own;
-#   - the desktop's icons: the volumes Gem-X (/), Home, Applications and the Trash, in place of
+#   - the desktop's icons: the volumes GemX (/), Home, Applications and the Trash, in place of
 #     the ST's drives;
-#   - a double click on Gem-X opens a window of / -- D26's four root names alone; ^W closes it;
+#   - a double click on GemX opens a window of / -- D26's four root names alone; ^W closes it;
 #   - a double click on Home opens the person's folder (Documents, Downloads ...);
 #   - a double click on Applications: the Console listed, its own icon, not the Desktop (GEM's
 #     own, /System/GEM/libexec/Desktop.gbx).
@@ -78,7 +78,7 @@ def colours(img):
 
 
 def up(m, what):
-    check('%s: INIT ready' % what, m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+    check('%s: INIT ready' % what, m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
     check('%s: SSH' % what, base0.ssh_ready())
 
 
@@ -97,16 +97,16 @@ def desktop_by_ssh(m):
     check('the dock: each its own picture (%s)' % (pics[-1] if pics else '-'),
           pics and 'program' not in pics[-1] and 'drawn' not in pics[-1])
     icons = dict((n, (int(x), int(y))) for n, x, y in re.findall(r'^DESKTOP: icon (.+) at (\d+),(\d+)$', text, re.M))
-    check("the desktop's icons: the volumes Gem-X, Home, Applications and the Trash (%s)" % ', '.join(icons),
-          all(n in icons for n in ('Gem-X', 'Home', 'Applications', 'Trash')))
+    check("the desktop's icons: the volumes GemX, Home, Applications and the Trash (%s)" % ', '.join(icons),
+          all(n in icons for n in ('GemX', 'Home', 'Applications', 'Trash')))
     n = colours(shot(m, 'desktop'))
     check('the Desktop drawn on the display (%d colours)' % n, n > 16)
-    if 'Gem-X' in icons:
-        dclick(m, *icons['Gem-X'])
+    if 'GemX' in icons:
+        dclick(m, *icons['GemX'])
         text = wait_for('/tmp/desk.out', r'^DESKTOP: window \d+ opened: /, ', secs=20)
         mw = re.search(r'^DESKTOP: window (\d+) opened: /, (\d+) items', text, re.M)
         items = re.findall(r'^DESKTOP: window \d+ item (\S+) at', text, re.M)
-        check('a double click on Gem-X: a window of /, the four root names alone (%s)' % ', '.join(items[:20]),
+        check('a double click on GemX: a window of /, the four root names alone (%s)' % ', '.join(items[:20]),
               mw and int(mw.group(2)) == 4 and sorted(items) == ['Applications', 'Media', 'System', 'home'],
               mw.group(0) if mw else text[-300:])
         time.sleep(1)
@@ -170,7 +170,7 @@ def main(argv):
     try:
         up(m, 'GEM on')
         check("INIT's sessiond started GEM.PRG as the gate person (LOGIN.INF's autologin)",
-              m.wait_for(r'^Gem-X SESSION: GEM started as gate$', 60))
+              m.wait_for(r'^GemX SESSION: GEM started as gate$', 60))
         text = wait_for('/var/log/gem.log', r'^DESKTOP: \d+ icons, the dock')
         check('GEM.PRG under sessiond started the Desktop (/var/log/gem.log)',
               re.search(r'^DESKTOP: \d+ icons, the dock', text, re.M), text[-400:])

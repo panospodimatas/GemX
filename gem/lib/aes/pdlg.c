@@ -1,4 +1,4 @@
-/* OpenTOS -- AES.SLB's print dialog: MagiC's pdlg_* (design.md D117).
+/* GemX -- AES.SLB's print dialog: MagiC's pdlg_* (design.md D117).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * A window dialog (wdlg.c) over the printers VDI.SLB knows
@@ -11,7 +11,7 @@
  * a popup of the printer's resolutions; one side or two (a printer that
  * prints both).  OK ("Print" in the print dialog) writes what was chosen
  * into the program's PRN_SETTINGS, which v_opnprn opens the printer by.
- * The document's name goes into the settings too (mac_settings, OpenTOS's
+ * The document's name goes into the settings too (mac_settings, GemX's
  * use of it): the print job's title.
  *
  * pdlg_open shows it in the program's own loop (pdlg_evnt), pdlg_do alone.
@@ -26,7 +26,7 @@
 #include "aes_int.h"
 #include "objacc.h"
 
-#define PRN_DUPLEX      0x10000L            /* PRN_ENTRY's printer_capabilities: prints both sides (OpenTOS's) */
+#define PRN_DUPLEX      0x10000L            /* PRN_ENTRY's printer_capabilities: prints both sides (GemX's) */
 #define MAXITEMS        16
 
 enum {
@@ -113,7 +113,7 @@ static void fit(PRN_DIALOG *pd)
         for (char *q = base; *q; q++)
             if (strchr("/:*?\"<>|", *q))
                 *q = '_';
-        const char *home = getenv("HOME");          /* GemBSD (N9d): the person's Documents */
+        const char *home = getenv("HOME");          /* the person's Documents (N9d) */
         snprintf(pd->cur.device, sizeof(pd->cur.device), "%s/Documents/%s.PDF", home && *home ? home : "",
                  base[0] ? base : "PRINT");
     }

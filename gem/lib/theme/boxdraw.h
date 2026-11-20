@@ -1,12 +1,12 @@
 /* boxdraw.h - the theme's boxes drawn a rectangle at a time (TOS4's, tosbox.h)
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * GemBSD: the primitives TOS4's box style (tosbox.h) draws with, through a
+ * The primitives TOS4's box style (tosbox.h) draws with, through a
  * callback that fills one rectangle in one colour, so the AES (objc.c,
  * colorsel.c) and GEM.PRG's window parts (wind.c) share them; the palette
- * entry the colours go through, and the VDI's level of a colour.  (OpenTOS
+ * entry the colours go through, and the VDI's level of a colour.  (The bare-metal edition
  * kept them in gtkbox.h beside FLTK's gtk+ boxes, ClassicPlus's, which
- * GemBSD dropped with that theme.)
+ * the NetBSD edition dropped with that theme.)
  */
 #ifndef BOXDRAW_H
 #define BOXDRAW_H

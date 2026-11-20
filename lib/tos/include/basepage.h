@@ -1,10 +1,10 @@
 /*
- * basepage.h - a Gem-X program's basepage (libtos, X3)
+ * basepage.h - a GemX program's basepage (libtos, X3)
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
  *
- * OpenTOS's 64-bit basepage.  A Gem-X program is a Linux program:
+ * The bare-metal edition's 64-bit basepage.  A GemX program is a Linux program:
  * libtos builds its basepage when it loads (basepage.c), from what Linux
  * gives a program: its segments (dl_iterate_phdr), its arguments as TOS's
  * command line, its environment as TOS's block of strings.  p_dta is the

@@ -1,4 +1,4 @@
-/* OpenTOS -- the Desktop: the appearance, the language and the keyboard, Settings (from desktop.c)
+/* GemX -- the Desktop: the appearance, the language and the keyboard, Settings (from desktop.c)
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #include "desktop_i.h"
@@ -176,7 +176,7 @@ void appearance(void)
 /* ---- the language and the keyboard (G7d, D75) ------------------------------------ */
 
 #define LANGS_MAX       8
-#define KBDS_MAX        24                  /* the layouts there are: OpenTOS's 22 */
+#define KBDS_MAX        24                  /* the layouts there are: the bare-metal edition's 22 */
 #define KBD_ROWS        7                   /* the person's, at most (C9b5c) */
 
 /* the languages the system speaks: English, and each with a catalogue,
@@ -196,15 +196,15 @@ static int lang_present(const char *ll)
     return !access(p, F_OK);
 }
 
-/* the layouts there are: OpenTOS's own, by its names (bios/keyb_LL.h, gemsys.c's; OpenTOS read
+/* the layouts there are: the bare-metal edition's own, by its names (bios/keyb_LL.h, gemsys.c's; it read
  * /System/GEM/share/keymaps/'s .KBD files) -- the person adds theirs from them (C9b5c) */
 static int keyboards(char names[][9], int max)
 {
-    static const char *const opentos[] = { "US", "UK", "DE", "SG", "FR", "SF", "GR", "ES", "IT", "PT", "NL",
+    static const char *const gemx[] = { "US", "UK", "DE", "SG", "FR", "SF", "GR", "ES", "IT", "PT", "NL",
                                           "SE", "NO", "DK", "FI", "PL", "CZ", "HU", "RO", "RU", "TR", "SA" };
     int n = 0;
-    for (size_t k = 0; k < sizeof(opentos) / sizeof(opentos[0]) && n < max; k++)
-        snprintf(names[n++], 9, "%s", opentos[k]);
+    for (size_t k = 0; k < sizeof(gemx) / sizeof(gemx[0]) && n < max; k++)
+        snprintf(names[n++], 9, "%s", gemx[k]);
     return n;
 }
 #define SET_W           680                 /* 576 before: a 32-character field is drawn as wide as its template */
@@ -248,18 +248,18 @@ static char st_net_s[5][96], st_srv_s[3][128], st_scr_now_s[96], st_scr_mode_s[9
 static const char *const scr_modes[] = { NULL, "640 x 480", "800 x 600", "1024 x 768", "1280 x 720", "1280 x 1024",
                                          "1920 x 1080" };
 #define NSCR_MODES      (int)(sizeof(scr_modes) / sizeof(scr_modes[0]))
-#define NETWORK_INF     "/etc/network.inf"          /* Gem-X: the machine's (the Settings overlay), INIT reads it */
+#define NETWORK_INF     "/etc/network.inf"          /* GemX: the machine's (the Settings overlay), INIT reads it */
 #define SCREEN_INF      pref_path("SCREEN.INF")
 #define WEB_INF         pref_path("WEB.INF")       /* N12b3 (D20): the web browser, openurl's */
 #define WEB_WPE         "/System/bin/netsurf-wpe"
 #define WEB_NS          "/Applications/NetSurf.gbx/NetSurf.prg"     /* (NAppGUI's, apps/netsurf) */
 
 /* The locales, as a phone lists them: each language with its region, in its own words -- the UTF-8 locale
- * (LANG, "el_GR.UTF-8"); C9b5c: the region's formats -- the date's and time's as OpenTOS's _IDT has them
+ * (LANG, "el_GR.UTF-8"); C9b5c: the region's formats -- the date's and time's as the bare-metal edition's _IDT has them
  * (include/biosdefs.h: 1000h 24 hours, 100h the day first, 200h the year first, the low byte the
  * separator), a number's decimal mark and thousands' separator, money's sign and where it goes (0 before,
- * 1 before with a blank, 2 after with a blank) -- its usual keyboard, OpenTOS's name for it; and the Atari
- * ST's character set (OpenTOS's) */
+ * 1 before with a blank, 2 after with a blank) -- its usual keyboard, the bare-metal edition's name for it; and the Atari
+ * ST's character set (the bare-metal edition's) */
 static const struct locale locales[] = {
     { "en_US", "English (United States)", 0x002F, ".", ",", "$", 0, "US", "ST" },
     { "en_GB", "English (United Kingdom)", 0x112F, ".", ",", "\xC2\xA3", 0, "UK", "ST" },
@@ -279,7 +279,7 @@ static const struct locale locales[] = {
     { "pt_BR", "Portugu\xC3\xAAs (Brasil)", 0x112F, ",", ".", "R$", 1, "PT", "ST" },
     { "da_DK", "Dansk (Danmark)", 0x112E, ",", ".", "kr.", 2, "DK", "ST" },
     { "sv_SE", "Svenska (Sverige)", 0x122D, ",", " ", "kr", 2, "SE", "ST" },
-    { "no_NO", "Norsk bokm\xC3\xA5l (Norge)", 0x112E, ",", " ", "kr", 1, "NO", "ST" },  /* "no": OpenTOS's, its catalogues' */
+    { "no_NO", "Norsk bokm\xC3\xA5l (Norge)", 0x112E, ",", " ", "kr", 1, "NO", "ST" },  /* "no": the bare-metal edition's, its catalogues' */
     { "fi_FI", "Suomi (Suomi)", 0x112E, ",", " ", "\xE2\x82\xAC", 2, "FI", "ST" },
     { "ca_ES", "Catal\xC3\xA0 (Espanya)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "ES", "ST" },
     { "cs_CZ", "\xC4\x8C" "e\xC5\xA1tina (\xC4\x8C" "esko)", 0x112E, ",", " ", "K\xC4\x8D", 2, "CZ", "L2" },
@@ -294,7 +294,7 @@ static const struct locale locales[] = {
 };
 #define NLOCALES        (int)(sizeof(locales) / sizeof(locales[0]))
 
-/* OpenTOS's sets, by name */
+/* the bare-metal edition's sets, by name */
 static const char *atari_set_name(const char *a)
 {
     static const struct { const char *n, *name; } sets[] = {
@@ -318,7 +318,7 @@ const struct locale *locale_of(const char *loc)
 
 /* ~/.config/gemx/LANG.INF's choices: read, and written whole */
 struct desk_choice
-    choice;                                     /* country, codepage: OpenTOS's, read and kept, not used */
+    choice;                                     /* country, codepage: the bare-metal edition's, read and kept, not used */
 
 static int choice_entry(void *c, const char *section, const char *k, const char *v, int line)
 {
@@ -395,7 +395,7 @@ void ted(TEDINFO *t, char *s, short color, short just)
     *t = (TEDINFO){ s, (char *)"", (char *)"", 3, 0, just, color, 0, 0, (short)(strlen(s) + 1), 1 };
 }
 
-/* the region's formats: a date and a time as OpenTOS's _IDT has them (C9b5a: OpenTOS's were DOS's 38h), a
+/* the region's formats: a date and a time as the bare-metal edition's _IDT has them (C9b5a: its were DOS's 38h), a
  * number and a sum of money as the locale writes them (C9b5c) */
 static void sample(unsigned code)
 {
@@ -432,7 +432,7 @@ static void sample(unsigned code)
 }
 
 /* a layout's name, in its own language as a phone shows it ("Deutsch (QWERTZ)"); one not known: its short
- * name (C9b5c: all of OpenTOS's; the table gemsys's, GEM.PRG's keyboard menu shares it) */
+ * name (C9b5c: all of the bare-metal edition's; the table gemsys's, GEM.PRG's keyboard menu shares it) */
 static void kbd_name(const char *kn, char *out, size_t n)
 {
     snprintf(out, n, "%.39s", gemsys_keyb_long_name(kn));
@@ -585,7 +585,7 @@ static int kbd_row(short obj)
     return -1;
 }
 
-/* the person's list into LANG.INF, and the one chosen (choice.keyboard) in force at once: OpenTOS's _AKP,
+/* the person's list into LANG.INF, and the one chosen (choice.keyboard) in force at once: the bare-metal edition's _AKP,
  * every program's keys (C9b5c) */
 static void kbd_apply(void)
 {
@@ -637,8 +637,8 @@ static void inf_get(const char *path, const char *key, char *out, size_t n)
     ot_inf_load(path, inf_found, &w);
 }
 
-/* Network: OpenTOS's kernel has its address by DHCP; the interface's details, the servers, are C9d's */
-/* GemBSD (N10): a key of a "key = value" file set (value "" takes it out), the other lines kept */
+/* Network: the bare-metal edition's kernel has its address by DHCP; the interface's details, the servers, are C9d's */
+/* N10: a key of a "key = value" file set (value "" takes it out), the other lines kept */
 static void inf_set(const char *path, const char *key, const char *value, const char *head)
 {
     char lines[48][200];
@@ -739,8 +739,8 @@ static void screen_texts(void)
     snprintf(st_scr_mode_s, sizeof(st_scr_mode_s), "%s", k ? scr_modes[k] : _("As GEM's ASSIGN.SYS says"));
 }
 
-/* Sound (D108; GemBSD N9c): the device NetBSD's kernel plays on, which mixes every program's sound itself
- * (audio(4)) -- OpenTOS's SOUND.PRG is not GemBSD's */
+/* Sound (D108; the NetBSD edition's N9c): the device NetBSD's kernel plays on, which mixes every program's sound itself
+ * (audio(4)) -- the bare-metal edition's SOUND.PRG is gone */
 static void sound_texts(void)
 {
     char dev[64];
@@ -1118,7 +1118,7 @@ static short settings_handler(DIALOG *d, EVNT *e, short obj, short clicks, void 
                 snprintf(choice.keyboards + kl, sizeof(choice.keyboards) - kl, "%s%s", kl ? "," : "", l->kbd);
             }
             choice_write();
-            gemsys_idt_set(l->idt);                 /* its date and time format: OpenTOS's _IDT (C9b5c) */
+            gemsys_idt_set(l->idt);                 /* its date and time format: the bare-metal edition's _IDT (C9b5c) */
             snprintf(lang, sizeof(lang), "%s.UTF-8", l->loc);            /* always UTF-8 (D20) */
             tell_programs("LANG", lang);
             tell_programs("ATARICP", l->atari);                         /* the Atari ST's */
@@ -1234,7 +1234,7 @@ void settings(void)
         snprintf(choice.language, sizeof(choice.language), "%.2s", l && l[0] && strcmp(l, "C") ? l : "en");
     }
     if (!choice.keyboard[0])
-        gemsys_keyb_name(choice.keyboard);          /* OpenTOS's, its _AKP cookie's */
+        gemsys_keyb_name(choice.keyboard);          /* the bare-metal edition's, its _AKP cookie's */
     if (!choice.locale[0]) {
         const char *l = getenv("LANG");
         snprintf(choice.locale, sizeof(choice.locale), "%.5s", l && strlen(l) >= 5 && l[2] == '_' ? l : "en_GB");
@@ -1353,7 +1353,7 @@ void settings(void)
     static char s_now[64], s_next[96], s_scr_note[192], s_scr_drv[192];
     snprintf(s_now, sizeof(s_now), "%s", _("Now"));
     snprintf(s_next, sizeof(s_next), "%s", _("At GEM's next start"));
-    snprintf(s_scr_drv, sizeof(s_scr_drv), "%s", _("The firmware's framebuffer, OpenTOS's GEM screen."));
+    snprintf(s_scr_drv, sizeof(s_scr_drv), "%s", _("The firmware's framebuffer, GemX's GEM screen."));
     snprintf(s_scr_note, sizeof(s_scr_note), "%s", _("GEMVDI.PRG sets it when GEM starts again."));
     short sp = st_page[SC_SCREEN];
     st_add(sp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_now }, 0, 2, pw, 18);

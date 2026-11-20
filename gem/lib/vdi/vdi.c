@@ -1,4 +1,4 @@
-/* OpenTOS -- VDI.SLB: GEM's VDI in each program, drawn with cairo (G4b,
+/* GemX -- VDI.SLB: GEM's VDI in each program, drawn with cairo (G4b,
  * design.md D23, D41, D49).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -11,7 +11,7 @@
  * pixels, and programs line their drawings up on them: they are drawn
  * with cairo's antialiasing off; text is antialiased (G4c, D23).
  *
- * The fill patterns are OpenTOS's own, made by formula -- dithers of
+ * The fill patterns are GemX's own, made by formula -- dithers of
  * eight densities, decorative patterns, hatches -- not TOS's bitmaps; a
  * program's own (vsf_udpat) are drawn as given.
  *
@@ -30,8 +30,8 @@
  * GEM's trap, svc #2, into vdi().  Without GEMVDI, devices 1-10 are the
  * screen and there are no others.
  *
- * OpenTOS (C9b3): the framebuffer is Physbase's, its form Vsetscreen's
- * (gemsys.c); a 16-bit one (RGB565, while OpenTOS's own VDI is the
+ * The bare-metal edition (C9b3): the framebuffer is Physbase's, its form Vsetscreen's
+ * (gemsys.c); a 16-bit one (RGB565, while its own VDI is the
  * screen's) is drawn through vdivirt.c's 32-bit shadow.  Drivers are
  * opened with MagiC's Slbopen and their entries found with dlsym; GEM's
  * trap is the process's Setexc(34).
@@ -103,7 +103,7 @@ static int screen_open(void)
         vdi_scr.pitch = (unsigned)pitch;
         vdi_scr.w = w;
         vdi_scr.h = h;
-        /* GemBSD (N6b): the screen's dirty tiles, GEM.PRG's copier's (gemsys.c; OpenTOS's X11e layout) */
+        /* N6b: the screen's dirty tiles, GEM.PRG's copier's (gemsys.c; the bare-metal edition's X11e layout) */
         vdi_scr.dirty = (struct vdi_dirty *)(void *)gemsys_dirty();
     }
     vdi_scr.surf = cairo_image_surface_create_for_data(vdi_scr.fb, CAIRO_FORMAT_RGB24, (int)vdi_scr.w,
@@ -151,8 +151,8 @@ const struct gemvdi_state *vdi_gemvdi(void)
     return gv;
 }
 
-/* The device's driver: "SCREEN" (this) or an .SLB's name; NULL: none.  GemBSD (N6e): without GEMVDI,
- * GemBSD's own table -- 1-10 the screen, 21-30 the printers, 31-40 the metafile driver (META.SLB:
+/* The device's driver: "SCREEN" (this) or an .SLB's name; NULL: none.  Since the NetBSD edition (N6e): without GEMVDI,
+ * the system's own table -- 1-10 the screen, 21-30 the printers, 31-40 the metafile driver (META.SLB:
  * libmeta.so.0 in VDI_DRIVERS) -- as its ASSIGN.SYS says */
 #define VDI_DRIVERS "/System/GEM/share/vdi"
 

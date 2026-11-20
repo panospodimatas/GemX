@@ -1,4 +1,4 @@
-/* Gem-X (GemBSD's) -- a request to admind, the admin helper (N11c, D22): the Desktop's and appinst's way to change the
+/* GemX (the NetBSD edition's) -- a request to admind, the admin helper (N11c, D22): the Desktop's and appinst's way to change the
  * machine's settings and applications, which are root's.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

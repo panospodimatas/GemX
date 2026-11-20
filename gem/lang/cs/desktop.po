@@ -1,4 +1,4 @@
-# OpenTOS (C9b5c) -- the desktop domain in Czech: OpenTOS's strings and OpenTOS's, translated.
+# GemX (C9b5c) -- the desktop domain in Czech: the Desktop's strings (first the bare-metal edition's), translated.
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -211,8 +211,8 @@ msgstr "Nyní"
 msgid "At GEM's next start"
 msgstr "Při příštím spuštění GEM"
 
-msgid "The firmware's framebuffer, OpenTOS's GEM screen."
-msgstr "Framebuffer firmwaru, obrazovka GEM systému OpenTOS."
+msgid "The firmware's framebuffer, GemX's GEM screen."
+msgstr "Framebuffer firmwaru, obrazovka GEM systému GemX."
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
 msgstr "GEMVDI.PRG to nastaví při dalším spuštění GEM."
@@ -325,8 +325,8 @@ msgstr "Tisková fronta…"
 msgid "Enter Commands"
 msgstr "Zadat příkazy"
 
-msgid "[0][OpenTOS|the GEM Desktop||OpenTOS and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][OpenTOS|Plocha GEM||OpenTOS a GEM, 64bitové,|pro Raspberry Pi][ OK ]"
+msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][GemX|Plocha GEM||GemX a GEM, 64bitové,|pro Raspberry Pi][ OK ]"
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
 msgstr "[1][Není co zobrazit: žádná|konzole není otevřená.][ OK ]"
@@ -769,12 +769,12 @@ msgstr "[3][%.30s je podepsán klíčem,|kterému tento počítač nevěří.|P�
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
 msgstr "[3][%.30s neodpovídá svému|podpisu: po podepsání byl|změněn. Nebyl nainstalován.][ OK ]"
 
-msgid "[1][%.30s needs a later|GemBSD: %.10s.][ OK ]"
-msgstr "[1][%.30s potřebuje novější|GemBSD: %.10s.][ OK ]"
+msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
+msgstr "[1][%.30s potřebuje novější|GemX: %.10s.][ OK ]"
 
 # Desk > About: the version and the credits
-msgid "[0][OpenTOS ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][OpenTOS ver. π (%s),|revize %s||Plocha GEM, 64bitová,|pro Raspberry Pi 3][ OK |Poděkování]"
+msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][GemX ver. π (%s),|revize %s||Plocha GEM, 64bitová,|pro Raspberry Pi 3][ OK |Poděkování]"
 
 msgid "Credits"
 msgstr "Poděkování"

@@ -1,5 +1,5 @@
-/* OpenTOS -- <graphics.h>: Turbo C's BGI, over GEM (BGI.SLB; C9b6e,
- * OpenTOS's D30 and G10).  Link with -lgraphics.
+/* GemX -- <graphics.h>: Turbo C's BGI, over GEM (BGI.SLB; C9b6e,
+ * the bare-metal edition's D30 and G10).  Link with -lgraphics.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * initgraph opens a GEM window the picture is drawn in -- VGA's 640 by
@@ -8,8 +8,8 @@
  * The fonts are the system's: DEFAULT_FONT Terminus, 8 by 16, the stroked
  * ones Noto Sans; their .CHR files and the .BGI drivers are not needed.
  */
-#ifndef _GRAPHICS_H_OPENTOS
-#define _GRAPHICS_H_OPENTOS
+#ifndef _GRAPHICS_H_GEMX
+#define _GRAPHICS_H_GEMX
 
 #ifdef __cplusplus
 extern "C" {

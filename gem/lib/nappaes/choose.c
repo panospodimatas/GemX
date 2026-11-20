@@ -1,4 +1,4 @@
-/* OpenTOS -- NAPPAES.SLB's choosers: popup, combo box, up-down (G6a2,
+/* GemX -- NAPPAES.SLB's choosers: popup, combo box, up-down (G6a2,
  * design.md D57, D71).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -12,7 +12,7 @@
  */
 #include <stdlib.h>
 #include <string.h>
-#include <osbind.h>                     /* OpenTOS (C9b6a): OpenTOS's <addos.h> */
+#include <osbind.h>                     /* C9b6a: the bare-metal edition's <addos.h> */
 #include "nappaes_int.h"
 
 #define ARROW_W     nae_metric(TM_ARROW_W, 18)      /* a combo's arrow; an up-down's width */

@@ -1,4 +1,4 @@
-Gem-X: the install hook runs on the Windows host, where Python 3.13 and later no longer call
+GemX: the install hook runs on the Windows host, where Python 3.13 and later no longer call
 /etc/fonts/conf.d absolute (no drive); a leading / is the target's absolute path.
 --- a/conf.d/link_confs.py
 +++ b/conf.d/link_confs.py

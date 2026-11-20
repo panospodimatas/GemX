@@ -1,4 +1,4 @@
-# kernel.py - build a Gem-X kernel on the Windows host (D1, D5; X0w)
+# kernel.py - build a GemX kernel on the Windows host (D1, D5; X0w)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -9,7 +9,7 @@
 #
 # The pinned source is unpacked once into D:\claudelocal\gemx\src\linux-VER, a folder with
 # Windows' per-folder case sensitivity on (the tree has names that differ only in case).
-# patches\linux\*.patch (the kernel's own Gem-X patches) and patches\kbuild-win\*.patch (what
+# patches\linux\*.patch (the kernel's own GemX patches) and patches\kbuild-win\*.patch (what
 # Kbuild needs to run on Windows; nothing in them changes the kernel that is built) are applied
 # whenever they change.  The configuration is allnoconfig + kernel\gemx.config +
 # kernel\MACHINE.config + the built-in command line; every symbol the fragments set must keep its
@@ -25,7 +25,7 @@ import arch, fetch, hostw, lp64  # noqa: E402
 
 GEMX = hostw.GEMX
 SRCROOT = os.path.join(GEMX, 'src')
-DEFAULT_CMDLINE = 'root=PARTLABEL=Gem-X-A rootfstype=erofs ro rootwait console=%s init=/sbin/init' % arch.A['console']
+DEFAULT_CMDLINE = 'root=PARTLABEL=GemX-A rootfstype=erofs ro rootwait console=%s init=/sbin/init' % arch.A['console']
 WINPATCH = os.path.join(REPO, 'patches', 'kbuild-win', 'windows-host.patch')
 
 

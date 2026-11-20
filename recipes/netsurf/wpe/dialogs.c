@@ -5,7 +5,7 @@
  * WPE WebKit has no dialogs of its own: a page's alert, confirm and prompt, a file field's chooser, a
  * site's login, a <select>'s menu and a permission request come to the program as signals.  Each is shown
  * here as GTK shows such things (GTK's dialogs over the AES, gem/gdk), modal on the tab's window.
- * Permissions (location, notifications, media, ...) are refused: Gem-X has none of those services yet.
+ * Permissions (location, notifications, media, ...) are refused: GemX has none of those services yet.
  */
 #include <string.h>
 #include "nswpe.h"

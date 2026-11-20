@@ -1,4 +1,4 @@
-/* OpenTOS -- the Desktop: a script opened: shown, edited or run (from desktop.c)
+/* GemX -- the Desktop: a script opened: shown, edited or run (from desktop.c)
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #include "desktop_i.h"

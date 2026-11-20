@@ -1,4 +1,4 @@
-/* OpenTOS -- GEM.PRG's menu bar (G5f, design.md D50).
+/* GemX -- GEM.PRG's menu bar (the bare-metal edition's G5f, design.md D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * The bar shown is the last program's to call menu_bar(tree, MENU_SHOW):
@@ -431,7 +431,7 @@ static void build(void)
     seen = copy->seq;
 }
 
-/* The keyboard in force at the bar's right (D104): C9b5d, OpenTOS's own two letters for its layout (US, GR,
+/* The keyboard in force at the bar's right (D104): C9b5d, the bare-metal edition's own two letters for its layout (US, GR,
  * DE, FR, UK, SF, SG, RU...), as the user asked; drawn again when it changes (menu_keyb_tick) */
 #define KEYB_W          44
 static char kb_text[12];
@@ -627,7 +627,7 @@ void menu_keyb_tick(void)
 {
     static char last[9];
     static long when;
-    long t = (long)gem_now();                   /* C9b5c: clock() is a process's CPU time, which OpenTOS keeps none of */
+    long t = (long)gem_now();                   /* C9b5c: clock() is a process's CPU time, which the bare-metal edition keeps none of */
     if (t - when < 100 && t >= when)
         return;
     kb_chords();
@@ -1040,7 +1040,7 @@ int menu_call(int i)
 {
     struct gem_slot *s = &gs->slot[i];
     switch (s->op) {
-    case 142: {                             /* OpenTOS's: the program's title, whole (D130) */
+    case 142: {                             /* the bare-metal edition's: the program's title, whole (D130) */
         size_t n = (size_t)(s->ndata > 0 ? s->ndata : 0);
         if (n >= sizeof(s->title))
             n = sizeof(s->title) - 1;

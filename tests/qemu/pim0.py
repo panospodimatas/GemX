@@ -193,7 +193,7 @@ def main(argv):
         os.remove(kh)
     m = base0.Machine(disk, 114)
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
         ok = put(open(admintest, 'rb').read(), 'admintest', '755') and put(open(pimt, 'rb').read(), 'pimt', '755')
         check('admintest and pimt put in the home', ok)

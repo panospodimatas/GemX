@@ -1,5 +1,5 @@
 # gem0l.py - gate gem0l (X6f): one theme (D19), both pairs -- TOS4 and Platinum switched with GEM and GTK
-# open (GemBSD's N7i gate)
+# open (the NetBSD edition's N7i gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -81,7 +81,7 @@ def main(argv):
         check('settheme %s: chosen, GEM.PRG asked to read it again' % name, ('SETTHEME: %s' % name) in out, out)
 
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
         base0.ssh('mkdir -p ~/gemt')

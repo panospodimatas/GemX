@@ -1,4 +1,4 @@
-GemBSD (N12b): WebKit's IPC serializers' inputs passed in a file (argparse's @file): on a Windows build host their command line (38,000 characters) is longer than CreateProcess takes.
+NetBSD edition (N12b): WebKit's IPC serializers' inputs passed in a file (argparse's @file): on a Windows build host their command line (38,000 characters) is longer than CreateProcess takes.
 
 --- a/Source/WebKit/CMakeLists.txt
 +++ b/Source/WebKit/CMakeLists.txt
@@ -6,7 +6,7 @@ GemBSD (N12b): WebKit's IPC serializers' inputs passed in a file (argparse's @fi
      list(APPEND _serializers_absolute_outputs ${WebKit_DERIVED_SOURCES_DIR}/${_rel})
      list(APPEND _serializers_copy_commands COMMAND ${CMAKE_COMMAND} -E copy_if_different ${_serializers_stage_dir}/${_rel} ${WebKit_DERIVED_SOURCES_DIR}/${_rel})
  endforeach ()
-+# GemBSD: the inputs in a file, the generator reading it (@file): their command line is longer than Windows takes
++# NetBSD edition: the inputs in a file, the generator reading it (@file): their command line is longer than Windows takes
 +set(_serializers_inputs ${WebKit_DERIVED_SOURCES_DIR}/serialization-inputs.txt)
 +string(REPLACE ";" "\n" _serializers_input_lines "${WebKit_SERIALIZATION_DEPENDENCIES}")
 +file(WRITE ${_serializers_inputs} "${_serializers_input_lines}\n")

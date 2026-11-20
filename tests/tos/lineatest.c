@@ -1,5 +1,5 @@
 /*	lineatest.c - gate gemlib0's Line-A program: the ST's graphics primitives on GEM's screen, from a
- *	program recompiled for Gem-X (<linea.h>, libtos's linea.c)
+ *	program recompiled for GemX (<linea.h>, libtos's linea.c)
  *
  *	SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -62,7 +62,7 @@ int main(void)
 	check("filled_polygon: a green triangle", get_pixel(350, 130) == 2 && get_pixel(300, 82) != 2, get_pixel(350, 130));
 
 	Linea->text_fg = 15, Linea->text_bg = 0, Linea->wrt_mode = 0, Linea->style = 0;
-	const char *s = "Line-A on Gem-X";
+	const char *s = "Line-A on GemX";
 	for (int i = 0; s[i]; i++)
 		text_blt(60 + 8 * i, 160, (unsigned char)s[i]);
 	int ink = 0;

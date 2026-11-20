@@ -10,7 +10,7 @@ once)
 A program's res/res_NAME/strings.msg is its English, the default pack:
 "KEY  text" lines, /* comments */.  apps/NAME/po/LL.po holds a language:
 msgid the NAppGUI key (TXT_NOTEPAD), msgstr its translation, the English
-as the "#." comment translators' tools show (OpenTOS's msg2po.py's form).
+as the "#." comment translators' tools show (the bare-metal edition's msg2po.py's form).
 The key stays when the English is reworded; two equal English words that
 want different translations are two keys.  A .msg's \\n is a line's end.
 

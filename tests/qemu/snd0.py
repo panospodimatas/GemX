@@ -1,5 +1,5 @@
 # snd0.py - gate snd0 (X5j): sound through <sound.h> (libtos) on ALSA, dmix mixing, no sound server
-# (GemBSD's N9c gate)
+# (the NetBSD edition's N9c gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -82,12 +82,12 @@ def main(argv):
         os.remove(kh)
     m = base0.Machine(disk, 17, wav=wav)
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         r, cards = base0.ssh('cat /proc/asound/cards')
         check('the kernel: an HD Audio card (/proc/asound/cards)', 'HDA-Intel' in cards, cards)
         check("INIT: the card's playback controls on and up",
-              m.wait_for(r'^Gem-X INIT: sound: 1 card, [1-9]\d* playback controls on and up$', 5))
+              m.wait_for(r'^GemX INIT: sound: 1 card, [1-9]\d* playback controls on and up$', 5))
         r, out = base0.ssh('stat -f "%Su %Lp %N" /dev/snd/pcmC0D0p /dev/snd/controlC0')
         check("the card's nodes the person's (INIT's, GEM off)", r == 0 and all(l.startswith('gate 600 ')
                                                                                  for l in out.split('\n')), out)

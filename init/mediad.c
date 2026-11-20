@@ -1,4 +1,4 @@
-/* mediad.c - Gem-X's mount server: USB sticks, cards and CDs in /Media (X9b; GemBSD's N10 on Linux)
+/* mediad.c - GemX's mount server: USB sticks, cards and CDs in /Media (X9b; the NetBSD edition's N10 on Linux)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -98,7 +98,7 @@ static long sys_long(const char *disk, const char *dev, const char *file)
 
 static int in_use(const char *dev);
 
-/* the disk Gem-X runs from: a partition of it named Gem-X-... and in use (Data on /var, a slot under
+/* the disk GemX runs from: a partition of it named GemX-... and in use (Data on /var, a slot under
  * dm-verity) -- a USB stick that is the system (mac0's) is not media */
 static int system_disk(const char *disk)
 {
@@ -120,7 +120,7 @@ static int system_disk(const char *disk)
 		if (!f)
 			continue;
 		while (fgets(buf, sizeof(buf), f))
-			if (!strncmp(buf, "PARTNAME=Gem-X-", 15) && in_use(e->d_name))
+			if (!strncmp(buf, "PARTNAME=GemX-", 14) && in_use(e->d_name))
 				yes = 1;
 		fclose(f);
 	}

@@ -1,11 +1,11 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D41, D64): windows.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D41, D64): windows.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: oswindow.c
  *
  * An NAppGUI window is an AES window (wind_create, its kind of the window's
- * flags), its main panel filling the work area.  The loop (osgui_opentos.c)
+ * flags), its main panel filling the work area.  The loop (osgui_gemx.c)
  * brings it the AES's messages -- redraws with the rectangle list, topped,
  * moved, sized and fulled (NAppGUI's OnMoved and OnResize, the latter
  * laying the panel out again), closed (OnClose) -- the presses of the left
@@ -19,14 +19,14 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "oswindow_opentos.inl"
-#include "oscontrol_opentos.inl"
-#include "ospanel_opentos.inl"
-#include "osgui_opentos.inl"
-#include "osglobals_opentos.inl"
-#include "osbutton_opentos.inl"
-#include "osscroll_opentos.inl"
-#include "osmenu_opentos.inl"
+#include "oswindow_gemx.inl"
+#include "oscontrol_gemx.inl"
+#include "ospanel_gemx.inl"
+#include "osgui_gemx.inl"
+#include "osglobals_gemx.inl"
+#include "osbutton_gemx.inl"
+#include "osscroll_gemx.inl"
+#include "osmenu_gemx.inl"
 #include "../oswindow.h"
 #include "../oswindow.inl"
 #include "../ospanel.h"
@@ -577,9 +577,9 @@ static void i_open(OSWindow *window)
     }
     wind_open(window->handle, o.g_x, o.g_y, o.g_w, o.g_h);
     wind_get(window->handle, WF_WORKXYWH, &window->work.g_x, &window->work.g_y, &window->work.g_w, &window->work.g_h);
-    if (getenv("NAPPGUI_TRACE") != NULL)    /* OpenTOS (C9b6b): where it is, for a gate (tests/qemu/nap64.py) */
+    if (getenv("NAPPGUI_TRACE") != NULL)    /* Bare-metal edition (C9b6b): where it is, for a gate (tests/qemu/nap64.py) */
     {
-        /* Gem-X: where the AES put it (moved in to fit the desktop), and its work area, for the gates' clicks */
+        /* GemX: where the AES put it (moved in to fit the desktop), and its work area, for the gates' clicks */
         GRECT c;
         wind_get(window->handle, WF_CURRXYWH, &c.g_x, &c.g_y, &c.g_w, &c.g_h);
         printf("NAPPGUI: window \"%s\" at %d,%d %dx%d, work %d,%d %dx%d\n", window->title, c.g_x, c.g_y, c.g_w, c.g_h,
@@ -929,7 +929,7 @@ void _oswindow_redraw_rect(OSWindow *window, const GRECT *rect)
         GRECT c;
         if (_oscontrol_intersect(&v, &area, &c) == TRUE)
         {
-            /* the paper where the main panel is not: it paints its own (OpenTOS: no colour under it, shown while a
+            /* the paper where the main panel is not: it paints its own (bare-metal edition: no colour under it, shown while a
              * slow view in it is drawn) */
             OSControl *panel = (OSControl *)window->main_panel;
             if (panel != NULL && panel->visible == TRUE)

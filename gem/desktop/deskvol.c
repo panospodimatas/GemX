@@ -1,17 +1,17 @@
-/* deskvol.c - the Desktop's volumes and the user's files' places, on Gem-X (X5f; GemBSD's N6f)
+/* deskvol.c - the Desktop's volumes and the user's files' places, on GemX (X5f; the NetBSD edition's N6f)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * OpenTOS's Desktop showed a drive's icon for each letter Dsetdrv's map
- * had.  Gem-X has one tree (plan, D26), so the desktop shows its volumes
- * instead: the system's disk "/" (Gem-X), the user's Home, Applications,
+ * The bare-metal edition's Desktop showed a drive's icon for each letter Dsetdrv's map
+ * had.  GemX has one tree (plan, D26), so the desktop shows its volumes
+ * instead: the system's disk "/" (GemX), the user's Home, Applications,
  * and each file system mounted under /Media (a USB stick, a card).  A
  * volume's DESKTOP.INF line (#M) keeps its label in the line's first
  * field, as the ST kept a drive's, and its path in the second, where the
  * ST kept nothing; the letter's place holds a blank.
  *
  * The user's settings files are in ~/.config/gemx (pref_path, N11b),
- * where OpenTOS kept them in C:\USER.  The system's disk shows D26's four
+ * where the bare-metal edition kept them in C:\USER.  The system's disk shows D26's four
  * root names alone (Applications, home, Media, System), Linux's folders
  * hidden; Applications is one folder, the system's bundles and those
  * installed together (an overlay, INIT's).
@@ -57,7 +57,7 @@ int volumes(struct volume *v, int max)
     int n = 0;
     const char *h = getenv("HOME");
     if (n < max)
-        v[n++] = (struct volume){ "/", "Gem-X", IG_SYSTEM, ICON_DISK };
+        v[n++] = (struct volume){ "/", "GemX", IG_SYSTEM, ICON_DISK };
     if (h && *h && strcmp(h, "/") && n < max) {
         snprintf(v[n].path, sizeof(v[n].path), "%s/", h);
         snprintf(v[n].label, sizeof(v[n].label), "Home");
@@ -67,7 +67,7 @@ int volumes(struct volume *v, int max)
     if (n < max) {
         v[n++] = (struct volume){ "/Applications/", "Applications", IG_APPS, ICON_DISK };
     }
-    /* Gem-X: what is mounted under /Media, from the kernel's table */
+    /* GemX: what is mounted under /Media, from the kernel's table */
     FILE *mf = setmntent("/proc/self/mounts", "r");
     struct mntent *me;
     while (mf && (me = getmntent(mf)) && n < max) {

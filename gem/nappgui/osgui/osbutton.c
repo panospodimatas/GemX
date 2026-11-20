@@ -1,6 +1,6 @@
 /*
- * NAppGUI's osgui on OpenTOS (G13, design.md D53, D64, D84): buttons.
- * OpenTOS port, MIT (as NAppGUI's).
+ * NAppGUI's osgui on GEM (G13, design.md D53, D64, D84): buttons.
+ * A port from the bare-metal edition, MIT (as NAppGUI's).
  *
  * File: osbutton.c
  *
@@ -16,12 +16,12 @@
  * others off itself.
  */
 
-#include "osgui_opentos.inl"
-#include "osglobals_opentos.inl"
-#include "osbutton_opentos.inl"
-#include "oscontrol_opentos.inl"
-#include "ospanel_opentos.inl"
-#include "oswindow_opentos.inl"
+#include "osgui_gemx.inl"
+#include "osglobals_gemx.inl"
+#include "osbutton_gemx.inl"
+#include "oscontrol_gemx.inl"
+#include "ospanel_gemx.inl"
+#include "oswindow_gemx.inl"
 #include "../osbutton.h"
 #include "../osbutton.inl"
 #include "../oscontrol.inl"

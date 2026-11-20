@@ -1,10 +1,10 @@
-/* OpenTOS -- what WinDom takes from its compilers' libraries beyond
+/* GemX -- what WinDom takes from its compilers' libraries beyond
  * <gem.h> (D86), each file of WinDom built with this first (build.py's
  * windom()).
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
-#ifndef _WINDOM_OPENTOS_H
-#define _WINDOM_OPENTOS_H
+#ifndef _WINDOM_GEMX_H
+#define _WINDOM_GEMX_H
 
 #include <strings.h>
 
@@ -12,7 +12,7 @@
 #define strnicmp strncasecmp
 
 #ifndef __NEWLIB__
-/* Gem-X: musl has no strupr and strlwr, which newlib gave OpenTOS */
+/* GemX: musl has no strupr and strlwr, which newlib gave the bare-metal edition */
 #include <ctype.h>
 
 static __inline__ char *strupr(char *s)

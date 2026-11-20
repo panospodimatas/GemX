@@ -1,18 +1,18 @@
-# nappgui.py - NAppGUI 1.6.3 over GEM's AES for Gem-X (X6; OpenTOS's C9b6b backend, GemBSD's N8 build)
+# nappgui.py - NAppGUI 1.6.3 over GEM's AES for GemX (X6; the bare-metal edition's C9b6b backend, the NetBSD edition's N8 build)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tools\nappgui.py [lib|nrc|demos|apps|all]
 #
-# NAppGUI (D13 of GemBSD: THE modern C toolkit) is drawn by GEM itself, as on OpenTOS: its windows the AES's,
+# NAppGUI (D13 of the NetBSD edition: THE modern C toolkit) is drawn by GEM itself, as in the bare-metal edition: its windows the AES's,
 # its controls NappAES's (gem/lib/nappaes, libnappaes.so.0), its drawing cairo's on the VDI's screen.  GTK is
 # no part of it (2026-11-17: NAppGUI over GTK dropped; GTK stays for GTK's own programs).  Its libraries are
 # compiled here rather than by its CMake (whose resource compiler, nrc, would have to run on the build
 # machine):
 #   - nrc for Windows: NAppGUI's own sources (sewer, osbs, core, tools/nrc) with llvm-mingw, as its CMake
 #     builds it for its host (host\bin\nrc.exe);
-#   - libnappgui.so.1: its ten libraries and OpenTOS's AES backend (gem/nappgui: draw2d, osgui, osapp, put
-#     in the source tree as <lib>/opentos, the folders their includes name) in one library, each library's
+#   - libnappgui.so.1: its ten libraries and the bare-metal edition's AES backend (gem/nappgui: draw2d, osgui, osapp, put
+#     in the source tree as <lib>/gemx, the folders their includes name) in one library, each library's
 #     API exported (NAPPGUI_SHARED, NAPPGUI_BUILD_<LIB>_LIB), the rest hidden; sewer and osbs Linux's; the
 #     patches in recipes/nappgui; its web view the backend's, on NetSurf's engine (libnsembed.so.0); its
 #     headers in include/nappgui (draw2d/dprint.h, the backend's printing, among them);
@@ -57,15 +57,15 @@ def src():
     return os.path.join(pkg.unpack('nappgui'), 'src')
 
 
-BACKEND = os.path.join(REPO, 'gem', 'nappgui')     # OpenTOS's backend over the AES: draw2d, osgui, osapp
+BACKEND = os.path.join(REPO, 'gem', 'nappgui')     # the bare-metal edition's backend over the AES: draw2d, osgui, osapp
 BACKEND_LIBS = ('draw2d', 'osgui', 'osapp')
 
 
 def backend(d):
-    """the backend put in the source tree d as <lib>/opentos (its includes name those folders), dprint.h beside
+    """the backend put in the source tree d as <lib>/gemx (its includes name those folders), dprint.h beside
     draw2d's headers; again each build, a file of it changed or not"""
     for l in BACKEND_LIBS:
-        to = os.path.join(d, l, 'opentos')
+        to = os.path.join(d, l, 'gemx')
         if os.path.isdir(to):
             hostw.rmtree(to)
         os.makedirs(to)
@@ -177,9 +177,9 @@ def lib():
         ['-DNAPPGUI_BUILD_%s_LIB' % l.upper() for l in LIBS]
     items = []
     for l in LIBS:
-        for sub in ('', 'unix', 'linux', 'opentos'):
+        for sub in ('', 'unix', 'linux', 'gemx'):
             for f in sorted(glob.glob(os.path.join(d, l, sub, '*.c')) + glob.glob(os.path.join(d, l, sub, '*.cpp'))):
-                if l == 'osbs' and sub == 'opentos':
+                if l == 'osbs' and sub == 'gemx':
                     continue                # (none: osbs is Linux's)
                 items.append((f, base + ['-I' + os.path.join(d, l)] + (['-fno-exceptions'] if f.endswith('.cpp') else [])))
     objs = compile_all(items, os.path.join(OBJ, 'lib'))
@@ -259,7 +259,7 @@ def program(name, srcs, exe, extra_inc=(), libs=(), packs_from=None, res_from=()
 
 
 def demos():
-    """NAppGUI's own demos and GemBSD's web-view test (tests/nappgui/webt), for gate nap0"""
+    """NAppGUI's own demos and the NetBSD edition's web-view test (tests/nappgui/webt), for gate nap0"""
     d = os.path.join(os.path.dirname(src()), 'demo')
     for demo in ('hello', 'guihello'):
         program(demo, sorted(glob.glob(os.path.join(d, demo, '*.c'))), os.path.join(OUT, 'demos', demo))
@@ -321,7 +321,7 @@ def apps(names=None):
             extra_inc += ['-I' + os.path.join(netsurf.OUT, 'include'),
                           '-I' + os.path.join(REPO, 'recipes', 'netsurf', 'embed')]
             libs += ['-L' + nl, '-Wl,-rpath-link,' + nl, '-l:libnsembed.so.0', '-lcairo']
-        nat = NATURAL.get(name, name.capitalize())      # natural names (GemBSD's user decision, 2026-11-13)
+        nat = NATURAL.get(name, name.capitalize())      # natural names (the user's decision, 2026-11-13)
         b = os.path.join(out, nat + '.gbx')
         program(name, srcs, os.path.join(b, nat + '.prg'),
                 extra_inc=gemx.gem_flags() + extra_inc + ['-I' + d, '-I' + os.path.join(gemx.GEM, 'desktop'),

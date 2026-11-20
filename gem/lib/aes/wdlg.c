@@ -1,4 +1,4 @@
-/* OpenTOS -- AES.SLB's window dialogs and list boxes: MagiC's WDIALOG
+/* GemX -- AES.SLB's window dialogs and list boxes: MagiC's WDIALOG
  * wdlg_* and lbox_* (G5g2, design.md D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

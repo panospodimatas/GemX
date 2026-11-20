@@ -1,9 +1,9 @@
-/* OpenTOS -- AES.SLB's object library: trees drawn, searched and
+/* GemX -- AES.SLB's object library: trees drawn, searched and
  * changed (G5c, design.md D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * A tree is read and written only through the accessors (objacc.h,
- * design.md §7): OpenTOS's native objects here; M11's 16-bit trees in an
+ * design.md §7): GemX's native objects here; M11's 16-bit trees in an
  * emulated program's memory will have their own behind the same names.
  *
  * Drawing is the program's own VDI.SLB, on the AES's workstation
@@ -345,7 +345,7 @@ static void box_put(void *ctx, int x, int y, int w, int h, struct theme_rgba c)
     bar((short)x, (short)y, (short)w, (short)h, BOX_SCRATCH_PEN, 7);
 }
 
-/* the OpenTOS theme's boxes (box-style 2, tosbox.h): TOS 4's */
+/* the TOS4 theme's boxes (box-style 2, tosbox.h): TOS 4's */
 static int tos_style(void)
 {
     return look_metric(TM_BOX_STYLE) == 2;
@@ -528,7 +528,7 @@ static void thick_line(short x0, short y0, short x1, short y1, short pen)
     }
 }
 
-/* a check box (st 1 ticked -- TOS 4's X in OpenTOS --, 2 mixed) or a radio disc (st on) at x, y, in the theme's way:
+/* a check box (st 1 ticked -- TOS 4's X in GemX --, 2 mixed) or a radio disc (st on) at x, y, in the theme's way:
  * a flat theme's rounded box and disc in the accent, TOS4's box and disc (TOS-X4's, D100),
  * TOS 4's sunken box and disc.  NappAES's check boxes and radios are these (D93) */
 static void mx_mark(short x, short y, int radio, int st, int enabled)
@@ -616,7 +616,7 @@ static int magic_style(unsigned type, unsigned flags, unsigned state, OBSPEC sp,
     }
     if (us & 0x80) {                            /* a check box or a radio button, its label after it */
         int radio = (flags & OF_RBUTTON) != 0, st = (state & OS_SELECTED) ? ((state & OS_CROSSED) ? 2 : 1) : 0;
-        mx_mark(x, (short)(y + (h - MX_BOX) / 2), radio, st, enabled);   /* SELECTED|CROSSED: mixed (OpenTOS's) */
+        mx_mark(x, (short)(y + (h - MX_BOX) / 2), radio, st, enabled);   /* SELECTED|CROSSED: mixed (GemX's) */
         short tx = (short)(x + MX_BOX + 6);
         text_ul(tx, y, (short)(w - (tx - x)), h, sp.free_string, TE_LEFT, ink, 0, us == 0xFF ? -1 : (int)(us & 0x7F));
         return 1;
@@ -624,10 +624,10 @@ static int magic_style(unsigned type, unsigned flags, unsigned state, OBSPEC sp,
     return 0;                                   /* an exit button: GEM's, its shortcut underlined after (draw_one) */
 }
 
-/* OpenTOS's: one object of the given type, flags, state and ob_spec drawn at x, y (w by h), clipped to cx, cy, cw,
+/* GemX's: one object of the given type, flags, state and ob_spec drawn at x, y (w by h), clipped to cx, cy, cw,
  * ch, as objc_draw draws it -- in the theme, MagiC's styles too.  The libraries that draw objects of their own
  * (WinDom's extended types, FlyDials' shortcut buttons, titles and frames) call it from their USERDEFs, so every
- * program looks the same (the OpenTOS theme) and their behaviour stays theirs. */
+ * program looks the same (the system's theme) and their behaviour stays theirs. */
 void ot_objc_styled(short x, short y, short w, short h, unsigned type, unsigned flags, unsigned state, long spec,
                     short cx, short cy, short cw, short ch)
 {
@@ -747,7 +747,7 @@ static void draw_one(OBJECT *t, short i, short x, short y)
         tover = LOOK_PEN(TC_MENU_DISABLED);
     }
     int sel_done = sbg >= 0;
-    if (type == OT_G_TAB) {                     /* OpenTOS's, for WinDom's tabs (ot_objc_styled) */
+    if (type == OT_G_TAB) {                     /* GemX's, for WinDom's tabs (ot_objc_styled) */
         if (sp.free_string)
             draw_tab(x, y, w, h, sp.free_string, state);
         return;
@@ -783,7 +783,7 @@ static void draw_one(OBJECT *t, short i, short x, short y)
             edge3d(x, y, w, h, sel);
         if (type == G_BOXCHAR && ch >= 1 && ch <= 4 && tos_style() && sbg < 0 &&
                    (pat == 0 || (threed && fill == WHITE))) {
-            /* the OpenTOS theme: the Atari's arrows (01h up, 02h down, 03h right, 04h left) as TOS 4 draws them, on
+            /* the TOS4 theme: the Atari's arrows (01h up, 02h down, 03h right, 04h left) as TOS 4 draws them, on
              * a plain or 3D box (a filled one keeps its glyph in its own colours: FlyDials' popups) */
             static const int dir[5] = { 0, 0, 1, 3, 2 };
             int off = (state & OS_DISABLED) != 0;

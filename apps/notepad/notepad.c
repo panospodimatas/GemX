@@ -1,6 +1,6 @@
 /*
- * notepad.c - NOTEPAD.PRG, OpenTOS's text editor: Scintilla in a NAppGUI window; GemBSD's (N8b):
- * /Applications/Notepad.gbx, GemBSD's paths; NAppGUI over the AES again, as on OpenTOS (Gem-X, 2026-11-17:
+ * notepad.c - NOTEPAD.PRG, GemX's text editor: Scintilla in a NAppGUI window; the NetBSD edition's (N8b):
+ * /Applications/Notepad.gbx, that edition's paths; NAppGUI over the AES again, as on the bare-metal edition (GemX, 2026-11-17:
  * gem/nappgui, NAppGUI over GTK dropped)
  *
  * This file is distributed under the GPL, version 2 or at your
@@ -14,7 +14,7 @@
  * hands it a document's path; each one named is opened in a tab.  Text is
  * UTF-8 (D20): a file that is not is read in the language's Atari charset
  * (charset.c) and written back as UTF-8; a byte order mark is kept; the
- * line ends are the file's (LF, GemBSD's, for a new one; OpenTOS's were TOS's CR LF).  The language
+ * line ends are the file's (LF for a new one; the bare-metal edition's were TOS's CR LF).  The language
  * -- the colours -- is the name's: C and C++, Markdown, Python, makefiles,
  * INI files, shell and batch scripts, patches, assembler (Lexilla's
  * lexers, otlex.cxx).
@@ -50,14 +50,14 @@
 #include "SciLexer.h"
 #include "res_notepad.h"
 
-/* GemBSD: the person's folder, $HOME (/home/<name>) */
+/* the person's folder, $HOME (/home/<name>) */
 static const char *i_home(void)
 {
     const char *h = getenv("HOME");
     return h && h[0] == '/' ? h : "/";
 }
 
-/* GemBSD: NAppGUI's language from LANG, the settings' (D19) -- "el_GR.UTF-8" is its "el", the packs' language
+/* NAppGUI's language from LANG, the settings' (D19) -- "el_GR.UTF-8" is its "el", the packs' language
  * alone, English the default; upstream's NAppGUI reads the resource packs only in gui_language, so it is called
  * whatever the language (AP_LANG: NAppGUI's AES backend calls it again, gem/nappgui/osapp) */
 static void i_ui_language(void)
@@ -572,7 +572,7 @@ static void i_show(App *app, uint32_t k)
 static Doc *i_add(App *app, const char *path, const char *text, size_t len, int bom, int converted)
 {
     Doc *d;
-    int eol = SC_EOL_LF;                /* a file without one line end yet: GemBSD's (i_unix_kind OpenTOS's) */
+    int eol = SC_EOL_LF;                /* a file without one line end yet: LF, the NetBSD edition's (i_unix_kind the bare-metal edition's) */
     (void)i_unix_kind;
     if (app->ndocs >= DOCS_MAX)
         return NULL;
@@ -1107,7 +1107,7 @@ static App *i_create(void)
     Layout *main = layout_create(1, 3);
     uint32_t argc = osapp_argc();
     gui_respack(res_notepad_respack);
-    i_ui_language();                    /* the person's: LANG's (GemBSD) */
+    i_ui_language();                    /* the person's: LANG's */
     i_APP = app;
     app->trace = getenv("NAPPGUI_TRACE") != NULL;
     app->lines = TRUE;
@@ -1121,7 +1121,7 @@ static App *i_create(void)
     label_text(app->status, "");
 
     /* Scintilla's first document is the first tab's, or the documents named are -- its tab made before the
-     * layout (GemBSD): upstream's GTK tabs are measured when the layout is, and an empty GtkNotebook's height
+     * layout (the NetBSD edition): upstream's GTK tabs are measured when the layout is, and an empty GtkNotebook's height
      * put the first line of text under the tab */
     {
         Doc *d = &app->docs[0];

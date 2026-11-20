@@ -1,4 +1,4 @@
-/* GemBSD -- printing's shared parts: PRINTD.PRG's and Settings' (OpenTOS's progs/print, C9f3; N9d).
+/* GemX -- printing's shared parts: PRINTD.PRG's and Settings' (the bare-metal edition's progs/print, C9f3; N9d).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * link.c   a connection to a printer: TCP (ipp://, socket://), TLS (ipps://,
@@ -46,7 +46,7 @@ int link_send(struct link *l, const void *b, size_t n);
 long link_recv(struct link *l, void *b, size_t n, int timeout_ms);  /* bytes, 0 the end, -1 an error */
 void link_close(struct link *l);
 
-/* ---- the queue (GemBSD): the machine's printers, the one user's ------------------------------------- */
+/* ---- the queue (N9d): the machine's printers, the one user's ------------------------------------- */
 #define PRINT_DIR       "/var/db/gem/printers"
 #define PRINT_QUEUE     "/var/spool/gem"                /* Jnnnnn.PDF or .PWG and Jnnnnn.JOB, NEXT, PRINTD.LOG */
 #define PRINT_FIFO      PRINT_QUEUE "/PRINTD.FIFO"    /* PRINTD.PRG reads it: a byte, the queue to be looked at */

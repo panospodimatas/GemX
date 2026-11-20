@@ -276,7 +276,7 @@ void *mt_RsrcXload( APPvar *app, const char *name) {
 	RSC *rsc;
 	char realname[255];
 	
-#ifdef __OPENTOS__
+#ifdef __GEMX__
 	{
 		void *p;
 		int n;

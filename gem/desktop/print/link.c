@@ -1,11 +1,11 @@
-/* GemBSD -- printing's links: TCP, TLS, or a USB printer's port (OpenTOS's progs/print/link.c, C9f3; N9d).
+/* GemX -- printing's links: TCP, TLS, or a USB printer's port (the bare-metal edition's progs/print/link.c, C9f3; N9d).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * ipp://host[:631]/path and socket://host[:9100] are TCP connections.  ipps://host[:631]/path is TCP and
- * TLS, NetBSD's OpenSSL (D9) in place of OpenTOS's mbedTLS: a printer's certificate is its own, made by
+ * TLS, NetBSD's OpenSSL (D9) in place of the bare-metal edition's mbedTLS: a printer's certificate is its own, made by
  * itself, signed by no authority -- taken as it is, the connection encrypted (as CUPS's ipps does on first
  * use).  usb://ulptN is NetBSD's ulpt(4), /dev/ulptN: a USB printer's raw pipes, its own language (PCL,
- * ESC/P 2) -- OpenTOS's IPP-over-USB channel (its USBPRN:) is not GemBSD's yet.  An IPP client (ipp.c)
+ * ESC/P 2) -- the bare-metal edition's IPP-over-USB channel (its USBPRN:) is not here yet.  An IPP client (ipp.c)
  * speaks HTTP over any of them.
  */
 #include <arpa/inet.h>
@@ -90,7 +90,7 @@ static int usb_open(struct link *l, const struct uri *u, int ipp)
 {
     char dev[32];
     if (ipp) {
-        snprintf(l->err, sizeof(l->err), "IPP over USB is not GemBSD's yet: the printer's raw port only");
+        snprintf(l->err, sizeof(l->err), "IPP over USB is not GemX's yet: the printer's raw port only");
         return -1;
     }
     if (strncmp(u->host, "ulpt", 4) || !u->host[4]) {

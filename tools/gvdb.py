@@ -1,4 +1,4 @@
-# gvdb.py - GLib's GVDB tables and GVariant serialisation, for GemBSD's build tools (N7)
+# gvdb.py - GLib's GVDB tables and GVariant serialisation, for the build tools (the NetBSD edition's N7)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #

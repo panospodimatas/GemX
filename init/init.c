@@ -1,18 +1,18 @@
-/* init.c - Gem-X's INIT: process 1 (X2; from GemBSD's init/init.c, D11)
+/* init.c - GemX's INIT: process 1 (X2; from the NetBSD edition's init/init.c, D11)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * /System/libexec/init, started by the kernel (init= in its built-in command line).  It does the
- * start-up, each step a line on the console ("Gem-X INIT: ..."), in this order:
+ * start-up, each step a line on the console ("GemX INIT: ..."), in this order:
  *   1. the kernel's file systems: /proc, /sys, /dev (devtmpfs), /dev/pts, /dev/shm, /run
  *   2. the modules: every device's MODALIAS matched against /System/Modules/modules.alias, the
  *      module and what it depends on (modules.dep) loaded with finit_module; again while new
  *      devices appear.  No kmod, no helper the kernel starts (CONFIG_MODPROBE_PATH is empty).
- *   3. Data (the partition labelled Gem-X-Data): e2fsck -p, then /var; its folders; the two
+ *   3. Data (the partition labelled GemX-Data): e2fsck -p, then /var; its folders; the two
  *      overlays, /Applications (/System/GEM/Applications + /var/Applications) and
  *      /System/Settings (the slot's defaults + /var/Settings); /home from /var/home; /tmp and
  *      /Media as case-folded tmpfs (D26, D27; what disk0init proved in X1)
- *   4. swap: the partition Gem-X-Swap through dm-crypt (AES-XTS, a random key made at each
+ *   4. swap: the partition GemX-Swap through dm-crypt (AES-XTS, a random key made at each
  *      boot and never stored), a fresh swap header, swapon
  *   5. the machine's name and the network (network.inf, the Desktop's Settings): lo up; the modules
  *      modules.inf names; address = dhcp: dhcpcd, or A.B.C.D/N: that address on the wired interface,
@@ -105,7 +105,7 @@ static void say(const char *fmt, ...)
 {
 	va_list ap;
 
-	printf("Gem-X INIT: ");
+	printf("GemX INIT: ");
 	va_start(ap, fmt);
 	vprintf(fmt, ap);
 	va_end(ap);
@@ -466,8 +466,8 @@ static int data(void)
 	char dev[64];
 	int r;
 
-	if (find_partition("Gem-X-Data", dev, sizeof(dev))) {
-		step("Data: no partition Gem-X-Data", 0);
+	if (find_partition("GemX-Data", dev, sizeof(dev))) {
+		step("Data: no partition GemX-Data", 0);
 		return 0;
 	}
 	if (access("/System/bin/e2fsck", X_OK) == 0) {
@@ -533,7 +533,7 @@ static int dm(int ctl, unsigned long cmd, struct dm_ioctl *io, size_t size, cons
 /* ---- the sound cards' mixers (X5j) ---------------------------------------------------------------- */
 
 /* every card's playback switches on and its playback volumes at their top (0 dB on HD Audio: the samples
- * as the programs wrote them) -- a codec starts muted, and Gem-X has no alsactl to restore a level.  A
+ * as the programs wrote them) -- a codec starts muted, and GemX has no alsactl to restore a level.  A
  * program's own volume is its stream's (<sound.h>'s snd_volume), the person's the Desktop's later. */
 static void sound_defaults(void)
 {
@@ -596,8 +596,8 @@ static void swap(void)
 	struct stat st;
 	int fd, ctl;
 
-	if (find_partition("Gem-X-Swap", dev, sizeof(dev))) {
-		say("swap: no partition Gem-X-Swap");
+	if (find_partition("GemX-Swap", dev, sizeof(dev))) {
+		say("swap: no partition GemX-Swap");
 		return;
 	}
 	if ((fd = open(dev, O_RDONLY | O_CLOEXEC)) < 0 || ioctl(fd, BLKGETSIZE64, &bytes) || fstat(fd, &st)) {
@@ -791,7 +791,7 @@ static void fixed_address(const char *addr)
 		FILE *f = fopen("/etc/resolv.conf", "we");
 
 		if (f) {
-			fprintf(f, "# Gem-X INIT, from network.inf\n");
+			fprintf(f, "# GemX INIT, from network.inf\n");
 			for (char *t = strtok_r(dns, " ,\t", &save); t; t = strtok_r(NULL, " ,\t", &save))
 				fprintf(f, "nameserver %s\n", t);
 			fclose(f);
@@ -829,7 +829,7 @@ static int wifi(char **argv)
 		step("wpa_supplicant.conf", 0);
 		return 0;
 	}
-	fprintf(f, "# Gem-X INIT, from network.inf at each start (X9a)\nctrl_interface=DIR=" WPA_DIR " GROUP=wheel\n"
+	fprintf(f, "# GemX INIT, from network.inf at each start (X9a)\nctrl_interface=DIR=" WPA_DIR " GROUP=wheel\n"
 	    "update_config=0\n\nnetwork={\n\tssid=\"%s\"\n", ssid);
 	if (key[0])
 		fprintf(f, "\tpsk=\"%s\"\n\tkey_mgmt=WPA-PSK WPA-PSK-SHA256 SAE\n\tieee80211w=1\n", key);
@@ -1401,7 +1401,7 @@ static void bootlog(void)
 		FILE *out = fopen("/run/esp/EFI/GEMX/BOOTLOG.TXT", "we");
 		if (!out)
 			break;
-		fprintf(out, "Gem-X boot log, round %d (%d s after Data and swap)\n", round, round * 5);
+		fprintf(out, "GemX boot log, round %d (%d s after Data and swap)\n", round, round * 5);
 		int n = klog ? klogctl(3, klog, size > 0 ? size : 1 << 20) : -1;	/* SYSLOG_ACTION_READ_ALL */
 		/* the kernel's log also in /var/log (a test stick's only: dmesg is root's), for mac0 and mac1 over
 		 * SSH; the *.log pass below puts it into BOOTLOG.TXT */

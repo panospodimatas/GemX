@@ -1,4 +1,4 @@
-/* sys/resource.h - declarations for host programs on Windows (Gem-X); the limits are unknown */
+/* sys/resource.h - declarations for host programs on Windows (GemX); the limits are unknown */
 #ifndef GEMX_SYS_RESOURCE_H
 #define GEMX_SYS_RESOURCE_H
 

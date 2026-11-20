@@ -1,4 +1,4 @@
-/* kmsshot - GemBSD N12: the picture a CRTC is scanning out, as a PPM on stdout (root: the
+/* kmsshot - the NetBSD edition's N12: the picture a CRTC is scanning out, as a PPM on stdout (root: the
  * framebuffer's handle is given to the master or to root alone).  What the display really shows,
  * whoever drew it: GEM.PRG's KMS buffers, NetBSD's console.
  * SPDX-License-Identifier: GPL-2.0-or-later

@@ -1,4 +1,4 @@
-/* OpenTOS -- CALC.PRG: the Calculator, a desk accessory (design.md D123).
+/* GemX -- CALC.PRG: the Calculator, a desk accessory (the bare-metal edition's design.md D123).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * GEM's own calculator, as OpenGEM's CALCLOCK.ACC has it: a window of a

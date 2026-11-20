@@ -1,4 +1,4 @@
-/* OpenTOS -- NAPPAES.SLB: buttons (design.md D84).
+/* GemX -- NAPPAES.SLB: buttons (design.md D84).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * One kind, NAE_BUTTON, every button NAppGUI has: a push button (the AES's

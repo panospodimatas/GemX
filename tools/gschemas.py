@@ -1,4 +1,4 @@
-# gschemas.py - glib-compile-schemas for the build on Windows (GemBSD's N7d; Gem-X X6: meson's, the cross file's)
+# gschemas.py - glib-compile-schemas for the build on Windows (the NetBSD edition's N7d; GemX X6: meson's, the cross file's)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -6,7 +6,7 @@
 #
 # GSettings reads gschemas.compiled, made by GLib's glib-compile-schemas -- a C program
 # Windows has none of.  GTK 3's choosers need theirs (org.gtk.Settings.FileChooser ...), so
-# GemBSD's build makes the file here, reimplemented from GLib 2.88's gio/glib-compile-schemas.c,
+# The build makes the file here, reimplemented from GLib 2.88's gio/glib-compile-schemas.c,
 # gio/strinfo.c and gvdb-builder.c (read, not copied), with tools\gvdb.py:
 #   - a GVDB table whose item "" lists the schemas; each schema a table of its own: "" listing
 #     its keys, each key's value, and .path, .extends, .list-of, .gettext-domain as strings;
@@ -14,7 +14,7 @@
 #     text)) when it is translated, ('e'|'f'|'c', strinfo) for an enum's, flags' or choices'
 #     names, ('r', (min, max)) for a range;
 #   - defaults in GVariant's text format, read by the key's type: booleans, numbers, strings,
-#     arrays, tuples (enough for the schemas GemBSD ships; a type it cannot read is an error);
+#     arrays, tuples (enough for the schemas GemX ships; a type it cannot read is an error);
 #   - strinfo as GLib packs it: each name a value word and its bytes between 0xff markers.
 # Overrides (.gschema.override), <child> schemas and flags' combinations are not supported.
 import os, re, struct, sys, xml.etree.ElementTree as ET
@@ -177,7 +177,7 @@ def main(argv):
     target, files, dry = '.', [], False
     i = 0
     while i < len(argv):
-        if argv[i] == '--version':                  # (Gem-X: meson's checks) the GLib it stands for
+        if argv[i] == '--version':                  # (GemX: meson's checks) the GLib it stands for
             print('2.90.1')
             return
         if argv[i] in ('--strict', '--dry-run'):    # (X11b: GLib's gsettings.m4 checks each schema: compiled, not
@@ -188,7 +188,7 @@ def main(argv):
             files.append(argv[i].split('=', 1)[1])
             i += 1
             continue
-        if argv[i].startswith('--targetdir='):      # (Gem-X: meson's compile_schemas writes it so)
+        if argv[i].startswith('--targetdir='):      # (GemX: meson's compile_schemas writes it so)
             target = argv[i].split('=', 1)[1]
             i += 1
             continue

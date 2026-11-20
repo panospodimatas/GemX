@@ -103,7 +103,7 @@ def main(argv):
         return base0.ssh('kill -0 %s 2>/dev/null && echo alive || echo gone' % pid, timeout=30)[1].strip() == 'alive'
 
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
         r, out = base0.ssh('for a in Activity Screenshot; do B=/Applications/$a.gbx; ls $B; cat $B/$a.inf; ls $B/RESOURCE; '
                            'done', timeout=30)

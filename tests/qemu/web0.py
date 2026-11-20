@@ -1,4 +1,4 @@
-# web0.py - gate web0 (X10d): WPE WebKit in a GEM window (D20; GemBSD's N12b gate)
+# web0.py - gate web0 (X10d): WPE WebKit in a GEM window (D20; the NetBSD edition's N12b gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -7,7 +7,7 @@
 # A copy of the base0 disk boots with a display.  tests/web/webwin.c is built against WPE WebKit and put in
 # ~/web with tests/web/page.html; over SSH, as the gate person:
 #   - GEM.PRG /X webwin with page.html: WPE WebKit 2.54's UI process, its web and network processes beside it,
-#     the page drawn by Skia on the CPU into shared memory and shown in a GEM window by Gem-X's WPEPlatform
+#     the page drawn by Skia on the CPU into shared memory and shown in a GEM window by GemX's WPEPlatform
 #     (gem/wpe, "gemx": the default display, a GIO module in /System/lib/wpe-platform-2.0/modules);
 #   - the load finished, the page's title read back, its check() run by JavaScriptCore -- fib(20), Greek
 #     upper-cased by ICU, Intl.Segmenter's Greek words, JSON;
@@ -88,17 +88,17 @@ def main(argv):
         return text
 
     try:
-        up = m.wait_for(r'^Gem-X INIT: ready$', 120) and base0.ssh_ready()
+        up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         base0.ssh('mkdir -p %s' % WEB, timeout=30)
         ok = gem0a.put(exe, 'web/webwin') and gem0a.put(os.path.join(REPO, 'tests', 'web', 'page.html'), 'web/page.html')
         check('INIT ready, SSH; webwin and page.html in ~/web', up and ok)
         base0.ssh('cd /tmp; (%s /X %s/webwin +file://%s/page.html +600 +640 +420 > %s 2>&1) </dev/null >/dev/null 2>&1 &'
                   % (GEM, WEB, WEB, LOG), timeout=30)
         text = wait_for(r'^WEBWIN (js|load failed)')
-        check("webwin: the default display is Gem-X's platform (gem/wpe, a GIO module)",
+        check("webwin: the default display is GemX's platform (gem/wpe, a GIO module)",
               re.search(r'^WEBWIN display WPEDisplayGemx', text, re.M), text[-600:])
         check('the page loaded (web and network processes), its title read back',
-              re.search(r'^WEBWIN loaded file://', text, re.M) and re.search(r"^WEBWIN title Gem-X's web$", text, re.M),
+              re.search(r'^WEBWIN loaded file://', text, re.M) and re.search(r"^WEBWIN title GemX's web$", text, re.M),
               text[-600:])
         check('JavaScriptCore: fib(20), Greek upper case and words (ICU), JSON',
               re.search(r'^WEBWIN js 6765 ΚΑΛΗΜΕΡΑ 2 \{"ok":true\}$', text, re.M), text[-600:])

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 """
-mkkbd.py - the keyboards' layouts as files, /System/GEM/share/keymaps/XX.KBD (Gem-X X5c, GemBSD N6c; OpenTOS's
+mkkbd.py - the keyboards' layouts as files, /System/GEM/share/keymaps/XX.KBD (GemX X5c, the NetBSD edition's N6c; the bare-metal edition's
 O7d tool)
 
 GEM.PRG has the US layout built in (lib/tos/keyb_us.h); every other layout is a file it reads when a
 program puts its country in force (_AKP, Ssystem S_SETCOOKIE; gem/server/keyb.c).  This writes those files
-from EmuTOS's tables, gem/kbd/keyb_XX.h (OpenTOS's bios/keyb_XX.h), which stay their source.
+from EmuTOS's tables, gem/kbd/keyb_XX.h (the bare-metal edition's bios/keyb_XX.h), which stay their source.
 
 A .KBD file, little-endian:
 
@@ -33,7 +33,7 @@ import struct
 import sys
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-BIOS = os.path.join(ROOT, 'gem', 'kbd')         # GemBSD: EmuTOS's tables
+BIOS = os.path.join(ROOT, 'gem', 'kbd')         # EmuTOS's tables (as in the NetBSD edition)
 BUILT_IN = 'us'                     # built into GEM.PRG
 MAGIC = b'OTKB'
 VERSION = 1

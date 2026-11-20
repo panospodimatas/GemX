@@ -1,4 +1,4 @@
-/* OpenTOS -- Pure C's <string.h>: newlib's, and Pure C's names for the
+/* GemX -- Pure C's <string.h>: newlib's, and Pure C's names for the
  * comparisons that ignore case (C9b6g, found with BIG2).
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -19,7 +19,7 @@ static inline int strnicmp(const char *a, const char *b, size_t n)
 }
 
 #ifndef __NEWLIB__
-/* Gem-X: musl has no strupr and strlwr, which newlib gave OpenTOS */
+/* GemX: musl has no strupr and strlwr, which newlib gave the bare-metal edition */
 #include <ctype.h>
 
 static inline char *strupr(char *s)

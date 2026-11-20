@@ -1,4 +1,4 @@
-# vid0.py - gate vid0 (X7b): video -- FFmpeg on VA-API's library (GemBSD's N12 gl0, its FFmpeg part)
+# vid0.py - gate vid0 (X7b): video -- FFmpeg on VA-API's library (the NetBSD edition's N12 gl0, its FFmpeg part)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -41,7 +41,7 @@ def main(argv):
         os.remove(kh)
     m = base0.Machine(disk, 27)
     try:
-        check('INIT ready', m.wait_for(r'^Gem-X INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
+        check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         r, out = base0.ssh('%s -hwaccels' % FF, timeout=60)
         check('ffmpeg: VA-API among its hwaccels (libva loaded)', r == 0 and re.search(r'^vaapi$', out, re.M), out[-300:])

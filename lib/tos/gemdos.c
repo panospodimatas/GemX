@@ -1,12 +1,12 @@
-/* gemdos.c - GEMDOS: each function to the part that answers it (X3; GemBSD's
+/* gemdos.c - GEMDOS: each function to the part that answers it (X3; the NetBSD edition's
  * sys/tos/tos_gemdos.c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * The parts: console.c (characters), file.c (files and folders), mem.c (memory), proc.c
  * (processes), time.c (the clock).  Each answers EINVFN for a function that is not its own.
- * What a program may not do on Gem-X (supervisor mode, resident programs) is refused with
- * EINVFN, as on OpenTOS and GemBSD.
+ * What a program may not do on GemX (supervisor mode, resident programs) is refused with
+ * EINVFN, as on the bare-metal and NetBSD editions.
  */
 #include <limits.h>
 #include <sys/resource.h>
