@@ -1,3 +1,5 @@
+<p align="center"><img src="doc/images/gemx-boot.png" alt="GemX: From MiNT and beyond !" width="100%"></p>
+
 # Gem-X
 
 GemBSD's system on the Linux kernel: the TOS layer, GEM, the Desktop and
