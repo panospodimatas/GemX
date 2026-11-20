@@ -438,8 +438,15 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
     # each slot's kernel with its own verity table (the same image in both; X8c); A's the fallback path's
     ka = slot_kernel(machine, v, 0, os.path.join(work, 'A.EFI'))
     kb = slot_kernel(machine, v, 1, os.path.join(work, 'B.EFI'))
+    # the ESP: GemX's boot program (boot/gemxboot.c: the picture, then its kernel) in front of each slot's
+    # kernel and of the fallback path's, the picture beside them (init/update.c keeps them so)
+    import efiboot, userland
+    gx = efiboot.build()
     esp = os.path.join(work, 'esp.img')
-    fat.make(esp, 64, 'EFI', {'EFI/BOOT/' + arch.A['efi_boot']: ka, 'EFI/GEMX/A.EFI': ka, 'EFI/GEMX/B.EFI': kb})
+    fat.make(esp, 64, 'EFI', {'EFI/BOOT/' + arch.A['efi_boot']: gx, 'EFI/BOOT/KERNEL.EFI': ka,
+                              'EFI/GEMX/A.EFI': gx, 'EFI/GEMX/B.EFI': gx,
+                              'EFI/GEMX/KERNELA.EFI': ka, 'EFI/GEMX/KERNELB.EFI': kb,
+                              'EFI/GEMX/BOOT.IMG': userland.boot_image()})
     os.makedirs(out, exist_ok=True)
     # the slots' room: the image and a quarter more (an update may grow), whole MB
     part = os.path.getsize(slot) * 5 // 4 // MB + 8

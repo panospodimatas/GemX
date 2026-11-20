@@ -5,7 +5,7 @@
     py -I tools/mkupdate.py genkey KEY.pem          a new key; its public half KEY.pub
 
 The machine's updater (/System/libexec/update, init/update.c) writes the image into the slot that is not
-running, and that slot's kernel into the EFI partition (EFI/GEMX/A.EFI or B.EFI), and makes the firmware
+running, and that slot's kernel into the EFI partition (EFI/GEMX/KERNELA.EFI or KERNELB.EFI), and makes the firmware
 try it once (BootNext); INIT confirms it (BootOrder).  A slot's kernel carries the slot's dm-verity table
 in its built-in command line (the partition by its name, GemX-A or GemX-B, and the image's root hash),
 so an update brings one kernel for each slot and the updater writes the one for the slot it fills.  The

@@ -47,10 +47,15 @@
  *	a kernel and its slot are one signed thing.  The slots are the GPT's
  *	GemX-A and GemX-B; the one running is the one /proc/cmdline names.  The
  *	firmware starts EFI/GEMX/A.EFI or B.EFI through its boot entries Boot0A00
- *	("GemX A") and Boot0B00 ("GemX B"), which this program makes; a trial
- *	is one start through BootNext, and a confirmed slot goes first in
- *	BootOrder (its kernel also copied to EFI/BOOT/BOOTX64.EFI, the fallback
- *	path).  The EFI partition is mounted at /run/esp only while it changes.
+ *	("GemX A") and Boot0B00 ("GemX B"), which this program makes: GemX's
+ *	boot program (boot/gemxboot.c), which shows the boot screen
+ *	(EFI/GEMX/BOOT.IMG) and starts its slot's kernel, EFI/GEMX/KERNELA.EFI or
+ *	KERNELB.EFI -- the file an update writes.  A trial is one start through
+ *	BootNext, and a confirmed slot goes first in BootOrder; then its kernel
+ *	is also the fallback path's (EFI/BOOT/KERNEL.EFI, started by the boot
+ *	program as EFI/BOOT/BOOTX64.EFI), and the boot program and the picture on
+ *	the ESP are the confirmed system's (/System/share/boot).  The EFI
+ *	partition is mounted at /run/esp only while it changes.
  *	A trial is kept in /var/db/update/state (Data): "trial = SLOT", "from =
  *	SLOT", "version = ..."; a slot whose trial failed is "failed = SLOT" until
  *	a new system is written into it.  What happens is said on the output and
@@ -107,7 +112,8 @@
 #define E_OLDER		19	/* a system not newer than the one running (no downgrade) */
 
 static const char *const SLOT_NAME[2] = { "GemX-A", "GemX-B" };
-static const char *const SLOT_KERNEL[2] = { "EFI/GEMX/A.EFI", "EFI/GEMX/B.EFI" };
+static const char *const SLOT_PROGRAM[2] = { "EFI/GEMX/A.EFI", "EFI/GEMX/B.EFI" };	/* the boot entries' */
+static const char *const SLOT_KERNEL[2] = { "EFI/GEMX/KERNELA.EFI", "EFI/GEMX/KERNELB.EFI" };
 static const char *const SLOT_LABEL[2] = { "GemX A", "GemX B" };
 static const uint16_t SLOT_ENTRY[2] = { 0x0A00, 0x0B00 };
 
@@ -444,7 +450,7 @@ static int esp_entry(unsigned char guid[16], uint64_t *first, uint64_t *size)
 static size_t load_option(int k, unsigned char *buf, const unsigned char guid[16], uint64_t first, uint64_t size)
 {
 	size_t n = 6, dp;
-	const char *label = SLOT_LABEL[k], *file = SLOT_KERNEL[k];
+	const char *label = SLOT_LABEL[k], *file = SLOT_PROGRAM[k];
 
 	put32(buf, 1);					/* LOAD_OPTION_ACTIVE */
 	for (const char *c = label; *c; c++, n += 2)
@@ -500,7 +506,7 @@ static int entries(void)
 			continue;
 		if (var_write(name, want, n) != 0)
 			return -1;
-		say("boot entry %s: %s, %s", name, SLOT_LABEL[k], SLOT_KERNEL[k]);
+		say("boot entry %s: %s, %s", name, SLOT_LABEL[k], SLOT_PROGRAM[k]);
 	}
 	return 0;
 }
@@ -994,7 +1000,8 @@ static int gem_up(void)
 	return ok;
 }
 
-/* the running slot's kernel the fallback path's too (UEFI's removable-media name for this machine) */
+/* the fallback path (UEFI's removable-media name for this machine): the boot program, the running slot's
+ * kernel beside it */
 #if defined(__x86_64__)
 #define FALLBACK_EFI	"EFI/BOOT/BOOTX64.EFI"
 #elif defined(__aarch64__)
@@ -1002,14 +1009,43 @@ static int gem_up(void)
 #else
 #error "update: UEFI's fallback name for this architecture"
 #endif
+#define FALLBACK_KERNEL	"EFI/BOOT/KERNEL.EFI"
+#define BOOT_PROGRAM	"/System/share/boot/GEMXBOOT.EFI"
+#define BOOT_IMAGE	"/System/share/boot/boot.img"
 
+/* ESP/rel made DATA, unless it is already */
+static int esp_same(const char *rel, const unsigned char *data, size_t len)
+{
+	char path[300];
+	size_t have;
+
+	snprintf(path, sizeof(path), "%s/%s", ESP, rel);
+	unsigned char *old = seal_slurp(path, KERNEL_MAX, &have);
+	int same = old && have == len && memcmp(old, data, len) == 0;
+	free(old);
+	return same ? 0 : esp_write(rel, data, len);
+}
+
+/* the confirmed system's boot program and picture on the ESP (the running slot's: dm-verity's, so its
+ * signed system's), its kernel the fallback path's */
 static void fallback_kernel(void)
 {
+	size_t plen = 0, ilen = 0;
+	unsigned char *prog = seal_slurp(BOOT_PROGRAM, KERNEL_MAX, &plen);
+	unsigned char *img = seal_slurp(BOOT_IMAGE, KERNEL_MAX, &ilen);
+
 	if (esp_mount(1) == 0) {
-		if (esp_copy(SLOT_KERNEL[running], FALLBACK_EFI) != 0)
-			say("%s not replaced", FALLBACK_EFI);
+		if (esp_copy(SLOT_KERNEL[running], FALLBACK_KERNEL) != 0)
+			say("%s not replaced", FALLBACK_KERNEL);
+		if (prog && (esp_same(FALLBACK_EFI, prog, plen) != 0 || esp_same(SLOT_PROGRAM[0], prog, plen) != 0 ||
+			     esp_same(SLOT_PROGRAM[1], prog, plen) != 0))
+			say("the boot program not replaced");
+		if (img && esp_same("EFI/GEMX/BOOT.IMG", img, ilen) != 0)
+			say("the boot screen's picture not replaced");
 		esp_mount(0);
 	}
+	free(prog);
+	free(img);
 }
 
 static void confirm(void)

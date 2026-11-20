@@ -7,6 +7,9 @@
 #
 # base0's machine with a display (virtio-gpu, QMP); the screen dumped every half second from power-on
 # (boot1\seqN-*.png: the frames where the picture changed).
+#   Both boots: the picture already up before INIT starts -- drawn by GemX's boot program on the ESP
+#   (boot/gemxboot.c, in front of the kernel: the removable path's at boot 1, Boot0A00's at boot 2) and
+#   kept through the kernel's start.
 #   Boot 1, GEM off (base0's GEM.OFF):
 #     - bootscreen at INIT's start on the firmware's framebuffer (simpledrm), again on virtio-gpu's card
 #       when its module took the display over; ended by INIT before "ready";
@@ -65,8 +68,8 @@ def blank(w, h, px):
 
 
 def sequence(m, tag, until, at, secs):
-    """the screen every half second until UNTIL (a function of the serial text) or SECS: [(t, kind)],
-    kind 'picture', 'blank' or 'other'; each change of kind kept as tag-N-kind.png"""
+    """the screen every half second until UNTIL (a function of the serial text) or SECS: [(t, kind, init)],
+    kind 'picture', 'blank' or 'other', init: INIT had started; each change of kind kept as tag-N-kind.png"""
     frames, last, t_end = [], None, time.time() + secs * base0.SLOW
     tmp = os.path.join(OUT, 'frame.ppm')
     while time.time() < t_end and m.p.poll() is None:
@@ -77,9 +80,10 @@ def sequence(m, tag, until, at, secs):
             time.sleep(0.5)
             continue
         kind = 'picture' if likeness(at, w, h, px) >= 0.9 else 'blank' if blank(w, h, px) else 'other'
-        frames.append((t, kind))
+        frames.append((t, kind, 'INIT: start' in m.text()))
         if kind != last:
-            dst = os.path.join(OUT, '%s-%02d-%.1fs-%s.png' % (tag, len(set(k for _, k in frames)), t, kind))
+            dst = os.path.join(OUT, '%s-%02d-%.1fs-%s%s.png' % (tag, len(frames), t, kind,
+                                                                '' if frames[-1][2] else '-before-INIT'))
             base0.png_from_ppm(tmp, dst)
             last = kind
         if until(m.text()):
@@ -117,9 +121,12 @@ def main(argv):
         first = t.find('bootscreen: /dev/dri/')
         check('bootscreen up before the modules were loaded', 0 <= st < first < t.find('INIT: module '), '')
         check('no bootscreen failure on the console', not re.search(r'^bootscreen: (no |.*refused)', t, re.M))
-        kinds = [k for _, k in frames]
+        check('boot 1: the picture before INIT (the boot program on the removable path)',
+              any(k == 'picture' and not i for _, k, i in frames), ' '.join('%.1f:%s%s' % (a, k, '' if i else '*')
+                                                                             for a, k, i in frames[:30]))
+        kinds = [k for _, k, _i in frames]
         pic = kinds.index('picture') if 'picture' in kinds else -1
-        check('GemX\'s picture on the screen during start-up', pic >= 0, ' '.join('%.1f:%s' % f for f in frames[:40]))
+        check('GemX\'s picture on the screen during start-up', pic >= 0, ' '.join('%.1f:%s' % f[:2] for f in frames[:40]))
         after = kinds[pic:] if pic >= 0 else []
         gaps = [k for k in after if k != 'picture']
         check('from the picture to "ready": nothing else on the screen (%d frames)' % len(after), pic >= 0 and len(gaps) <= 1,
@@ -168,7 +175,9 @@ def main(argv):
         time.sleep(3.0 * base0.SLOW)
         w, h, px = m.screendump(os.path.join(OUT, 'desktop.ppm'))
         base0.png_from_ppm(os.path.join(OUT, 'desktop.ppm'), os.path.join(OUT, 'seq2-desktop.png'))
-        kinds = [k for _, k in frames]
+        kinds = [k for _, k, _i in frames]
+        check('boot 2: the picture before INIT (the boot program, Boot0A00\'s)',
+              any(k == 'picture' and not i for _, k, i in frames))
         check('boot 2: the picture, then the Desktop (no blank in between)',
               'picture' in kinds and likeness(at, w, h, px) < 0.5 and not blank(w, h, px),
               ' '.join(kinds[:60]))
