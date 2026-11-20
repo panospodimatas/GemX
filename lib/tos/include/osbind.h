@@ -111,12 +111,12 @@ long __xbios(long, long, long, long, long, long);
  * describes the screen, its fields 64 bits wide */
 #define Vsetscreen(l, p, r, m)  xbios(5, (long)(l), (long)(p), (short)(r), (short)(m))
 /* C9b6c: Keytbl(-1, -1, -1), a KEYTAB in the program's own memory and the
- * keyboard's tables in force there (the kernel's: new tables not taken);
- * Supexec is refused (EINVFN: no supervisor mode for programs), there for
- * the sources that ask Ssystem first and fall back to it */
+ * keyboard's tables in force there (the kernel's: new tables not taken).
+ * Supexec calls its routine as the user's (no supervisor mode for programs;
+ * since the GEM libraries, 534f17f) */
 #define Keytbl(u, s, c)         ((void *)xbios(16, (long)(u), (long)(s), (long)(c), 0))
 #define Supexec(f)              xbios(38, (long)(f), 0, 0, 0)
-/* C9b6d: Super, as refused as Supexec (EINVFN): a program stays a user's;
+/* C9b6d: Super refused (EINVFN): a program stays a user's;
  * FlyDials' list manager asks it around its reads of the clock */
 #define Super(s)                gemdos(0x20, (long)(s), 0, 0, 0)
 #define Getrez()                xbios(4, 0, 0, 0, 0)

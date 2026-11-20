@@ -5,8 +5,9 @@
  * The BIOS's character devices: 2 the console and 5 its raw output (console.c), 1 AUX (handle 2, as
  * FreeMiNT's; AUX: names the serial port); the printer (0) and MIDI (3) have no device (PRN:
  * comes with printing, X9).  One drive (Drvmap 1), the tick, Random, the IKBD clock, the
- * keyboard's tables (Keytbl: the layout in force, copied into the program's memory).  Setexc,
- * Supexec and the disk calls are refused: no vectors or supervisor code for programs.  The live
+ * keyboard's tables (Keytbl: the layout in force, copied into the program's memory).  Setexc's
+ * vectors and Supexec's routine are the program's own (xbiosx.c: no supervisor code for programs);
+ * the disk calls are refused.  The live
  * keyboard (Kbshift's state) and the screen are GEM's (X5: the screen shim over GEM's screen).
  *
  * The cookie jar is the bare-metal edition's for a machine with no ST hardware: _CPU and _FPU 0, _MCH and _VDO

@@ -29,6 +29,15 @@
 static char CHILD[1024];		/* child, beside this program */
 
 static int failed, passed;
+static int supexec_ran;
+
+/* Supexec's routine: run as the program's own (the GEM libraries' merge, 534f17f) */
+static long
+supexec_fn(void)
+{
+	supexec_ran++;
+	return 0x5ec;
+}
 
 static void
 check(const char *what, long got, long want)
@@ -426,9 +435,13 @@ main(int argc, char **argv)
 	devices();
 	sys_calls();
 
+	/* Setexc and Supexec, a program's own since the GEM libraries (534f17f): the vectors are kept by
+	 * libtos, Supexec's routine is called as the user's */
+	check("Setexc(2, -1) asks: no vector set", Setexc(2, -1L), 0);
+	check("Supexec calls its routine, as the user's", Supexec(supexec_fn), 0x5ec);
+	check("Supexec's routine ran once", supexec_ran, 1);
+
 	/* what a program may not do */
-	check("Setexc refused", Setexc(2, -1L), EINVFN);
-	check("Supexec refused", Supexec(0x1000), EINVFN);
 	check("Super refused", Super(0), EINVFN);
 	check("Ptermres refused", gemdos(0x31, 0, 0, 0, 0), EINVFN);
 	check("Cconws of the kernel's memory", Cconws((char *)0xffff800000080000UL), EIMBA);

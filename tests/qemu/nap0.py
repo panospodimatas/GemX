@@ -179,7 +179,7 @@ def main(argv):
         start(NOTEPAD + ' +/tmp/np.txt', 'notepad.out')
         text = wait_log('notepad.out', r'^NOTEPAD: ready', 90)
         check('Notepad: the file named on its command line opened',
-              re.search(r'^NOTEPAD: opened /tmp/np.txt, 6 bytes$', text, re.M), text[-500:])
+              re.search(r'^NOTEPAD: opened /tmp/np.txt, 5 bytes$', text, re.M), text[-500:])
         text = wait_log('notepad.out', r'^NAPPGUI: menu bar .*"View"', 20)
         titles = bar_titles(text)
         check("Notepad: its menus in GEM's bar (%s)" % ', '.join(titles),

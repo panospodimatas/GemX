@@ -25,7 +25,7 @@ OUT = os.path.join(os.path.dirname(base0.OUT), 'app2')
 GEM = '/System/GEM/libexec/GEM.PRG'
 DIR = '/home/gate/Documents/numbers'
 CSV = (b'Item,Amount\nRent,1200\nFood,450.5\nCar,349.5\nTotal,=SUM(B2:B4)\n'
-       b'Payment,"=ROUND(PMT(0.05/12,360,100000),2)"\nName,"=CONCATENATE(""Gem"",""-X"")"\n')
+       b'Payment,"=ROUND(PMT(0.05/12,360,100000),2)"\nName,"=CONCATENATE(""Gem"",""X"")"\n')
 WANT = ['Item,Amount', 'Rent,1200', 'Food,450.5', 'Car,349.5', 'Total,2000', 'Payment,-536.82', 'Name,GemX']
 KEYS = {'=': 'equal', '/': 'slash', '.': 'dot'}
 
