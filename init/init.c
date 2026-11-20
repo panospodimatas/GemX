@@ -1376,7 +1376,7 @@ static void bootlog_folder(FILE *out, const char *dir, const char *pattern, cons
 }
 
 /* With Data's db/gem/BOOTLOG: a child mounts the ESP and writes EFI/GEMX/BOOTLOG.TXT every 5 seconds for
- * 3 minutes -- the kernel's log, the modules, the network, DRM, the servers' logs -- each time synced, so a
+ * 3 minutes -- the kernel's log (also /var/log/kernel.log), the modules, the network, DRM, the servers' logs -- each time synced, so a
  * machine that hangs or is switched off still leaves its last state on the stick. */
 static void bootlog(void)
 {
@@ -1403,9 +1403,14 @@ static void bootlog(void)
 			break;
 		fprintf(out, "Gem-X boot log, round %d (%d s after Data and swap)\n", round, round * 5);
 		int n = klog ? klogctl(3, klog, size > 0 ? size : 1 << 20) : -1;	/* SYSLOG_ACTION_READ_ALL */
-		fprintf(out, "\n==== the kernel's log\n");
-		if (n > 0)
-			fwrite(klog, 1, (size_t)n, out);
+		/* the kernel's log also in /var/log (a test stick's only: dmesg is root's), for mac0 and mac1 over
+		 * SSH; the *.log pass below puts it into BOOTLOG.TXT */
+		int kfd = open("/var/log/kernel.log", O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC | O_NOFOLLOW, 0644);
+		if (kfd >= 0) {
+			if (n > 0 && write(kfd, klog, (size_t)n) < 0)
+				say("boot log: kernel.log: %s", strerror(errno));
+			close(kfd);
+		}
 		bootlog_file(out, "/proc/modules");
 		bootlog_file(out, "/proc/net/dev");
 		bootlog_folder(out, "/sys/class/net", "*", "/operstate");

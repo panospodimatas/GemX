@@ -21,9 +21,10 @@
 #   py -I tools\mkdisk.py dev0 [MACHINE]
 #       base0's disk with the Developer component in the slots (X9e, tools\devkit.py: clang, lld, make,
 #       the SDK) -- dev0's, out\dev0\disk.img.
-#   py -I tools\mkdisk.py mac0
+#   py -I tools\mkdisk.py mac0 [MACHINE]
 #       base0's disk for the Mac mini 2014's USB stick (mac0, X7's hardware half): its kernel, GEM on with the
 #       gate person's session, the console on the screen, Data and swap sized for the stick -- out\mac0\disk.img.
+#       With MACHINE (qemu): the same disk with that machine's kernel, out\mac0-MACHINE (mac1's dry run in QEMU).
 #   py -I tools\mkdisk.py update OUT.UPD [MACHINE]
 #       X8c's update file: the same slot as base0's, Gem-X UPDATE_VERSION, and a kernel for each
 #       slot, signed (tools\mkupdate.py, the gates' system key) -- upd0's.
@@ -409,7 +410,7 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
         'name = gate\nadmin = yes\nkey = %s\npassword = %s\n' % (gate_key(os.path.join(OUT, 'base0')), GATE_PASSWORD))
     # GEM: off (the gates start GEM.PRG over SSH; gem0f takes GEM.OFF away), and when on, the gate's
     # session started without the login form
-    if name == 'mac0':                      # INIT's boot log on the ESP (EFI\GEMX\BOOTLOG.TXT): no serial line
+    if name.startswith('mac0'):             # INIT's boot log on the ESP (EFI\GEMX\BOOTLOG.TXT): no serial line
         open(os.path.join(dstage, 'db', 'gem', 'BOOTLOG'), 'w', newline='\n').write('; mac0: the boot log on the ESP\n')
     if not gem:                             # (mac0: GEM on, the session on the Mac's screen)
         open(os.path.join(dstage, 'db', 'gem', 'GEM.OFF'), 'w', newline='\n').write(
@@ -442,7 +443,8 @@ def main(argv):
         die('usage: mkdisk.py boot0|disk0|base0 [MACHINE] | update OUT.UPD [MACHINE]')
     {'boot0': boot0, 'disk0': disk0, 'base0': base0, 'update': update,
      'dev0': lambda *a: base0(*a, name='dev0', developer=True),
-     'mac0': lambda: base0('macmini2014', name='mac0', gem=True, data_mb=1024, swap_mb=512)}[argv[0]](*argv[1:])
+     'mac0': lambda m='macmini2014': base0(m, name='mac0' if m == 'macmini2014' else 'mac0-' + m, gem=True,
+                                           data_mb=1024, swap_mb=512)}[argv[0]](*argv[1:])
 
 
 if __name__ == '__main__':
