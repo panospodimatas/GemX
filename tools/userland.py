@@ -195,8 +195,8 @@ def gemx_programs():
     exe = shutil.which(cc[0], path=env['PATH'])
     built = {}
     # the updater (X8c) with the system's signatures (sysseal.c) on OpenSSL and zlib
-    extra = {'update': (['sysseal.c'], ['-lcrypto', '-lz'])}
-    for name in ('init', 'account', 'sessiond', 'admind', 'update', 'sandbox', 'mediad'):
+    extra = {'update': (['sysseal.c'], ['-lcrypto', '-lz']), 'bootscreen': ([], ['-lz'])}
+    for name in ('init', 'account', 'sessiond', 'admind', 'update', 'sandbox', 'mediad', 'bootscreen'):
         o = os.path.join(out, name)
         more, libs = extra.get(name, ([], []))
         cmd = ([exe] + cc[1:] + env['CFLAGS'].split() + ['-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter',
@@ -400,6 +400,18 @@ def add_gemx_wpe(st):
     st.put_file(os.path.join(out, 'bin', 'netsurf-wpe'), 'System/bin/netsurf-wpe', 'gemx-wpe')
 
 
+def boot_image():
+    """The boot screen (doc/images/gemx-boot.png) in bootscreen's form (tools/bootimage.py), made once for
+    each version of the PNG (the same for every architecture)."""
+    import bootimage, hashlib
+    h = hashlib.sha256(open(bootimage.PNG, 'rb').read()).hexdigest()[:16]
+    out = os.path.join(hostw.GEMX, 'obj', 'boot', 'boot-%s.img' % h)
+    if not os.path.exists(out):
+        bootimage.make(bootimage.PNG, out + '.tmp')
+        os.replace(out + '.tmp', out)
+    return out
+
+
 def add_gemx_init(st):
     built = gemx_programs()
     st.put_file(built['init'], 'System/libexec/init', 'gemx-init')
@@ -409,6 +421,8 @@ def add_gemx_init(st):
     st.put_file(built['update'], 'System/libexec/update', 'gemx-init')
     st.put_file(built['sandbox'], 'System/libexec/sandbox', 'gemx-init')
     st.put_file(built['mediad'], 'System/libexec/mediad', 'gemx-init')
+    st.put_file(built['bootscreen'], 'System/libexec/bootscreen', 'gemx-init')
+    st.put_file(boot_image(), 'System/share/boot/boot.img', 'gemx-init')
     st.put_link('System/bin/poweroff', '../libexec/init', 'gemx-init')
     st.put_link('System/bin/reboot', '../libexec/init', 'gemx-init')
     # the machine's time zone (X11d0): /etc/localtime, a link to admind's TIMEZONE setting in Data; none: UTC

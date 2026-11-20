@@ -8,6 +8,8 @@
  *   2. the modules: every device's MODALIAS matched against /System/Modules/modules.alias, the
  *      module and what it depends on (modules.dep) loaded with finit_module; again while new
  *      devices appear.  No kmod, no helper the kernel starts (CONFIG_MODPROBE_PATH is empty).
+ *      Then the boot screen (/System/libexec/bootscreen) on the display the GPU's driver gave: GEM.PRG
+ *      takes the screen from it, or, with GEM off, INIT ends it before "ready".
  *   3. Data (the partition labelled GemX-Data): e2fsck -p, then /var; its folders; the two
  *      overlays, /Applications (/System/GEM/Applications + /var/Applications) and
  *      /System/Settings (the slot's defaults + /var/Settings); /home from /var/home; /tmp and
@@ -92,6 +94,7 @@
 #define GEM_OFF		"/var/db/gem/GEM.OFF"
 #define NFT		"/System/bin/nft"
 #define UPDATE		"/System/libexec/update"
+#define BOOTSCREEN	"/System/libexec/bootscreen"
 #define ACCOUNT		"/System/libexec/account"
 #define PATH		"/System/bin:/System/GEM/bin"
 
@@ -150,25 +153,17 @@ static int write_file(const char *path, const char *text)
 	return n == (ssize_t)strlen(text) ? 0 : -1;
 }
 
-/* a program and its arguments, waited for: its exit code, -1 if it didn't start or was killed.
- * Its input is /dev/null (the account tool reads a password from its input: never the
- * console's), its signals INIT's blocked ones unblocked. */
-static int run(const char *path, ...)
+/* a program started, not waited for: its pid, or -1.  Its input is /dev/null (the account tool
+ * reads a password from its input: never the console's), its signals INIT's blocked ones unblocked. */
+static pid_t spawn(char *const argv[])
 {
-	char *argv[16];
-	va_list ap;
+	const char *path = argv[0];
 	pid_t pid;
-	int n = 0, status, err;
+	int err;
 	posix_spawn_file_actions_t fa;
 	posix_spawnattr_t at;
 	sigset_t none;
 
-	argv[n++] = (char *)path;
-	va_start(ap, path);
-	while (n < 15 && (argv[n] = va_arg(ap, char *)) != NULL)
-		n++;
-	va_end(ap);
-	argv[n] = NULL;
 	posix_spawn_file_actions_init(&fa);
 	posix_spawn_file_actions_addopen(&fa, 0, "/dev/null", O_RDONLY, 0);
 	posix_spawnattr_init(&at);
@@ -182,6 +177,25 @@ static int run(const char *path, ...)
 		say("%s: %s", path, strerror(err));
 		return -1;
 	}
+	return pid;
+}
+
+/* a program and its arguments, waited for: its exit code, -1 if it didn't start or was killed */
+static int run(const char *path, ...)
+{
+	char *argv[16];
+	va_list ap;
+	pid_t pid;
+	int n = 0, status;
+
+	argv[n++] = (char *)path;
+	va_start(ap, path);
+	while (n < 15 && (argv[n] = va_arg(ap, char *)) != NULL)
+		n++;
+	va_end(ap);
+	argv[n] = NULL;
+	if ((pid = spawn(argv)) < 0)
+		return -1;
 	while (waitpid(pid, &status, 0) < 0)
 		if (errno != EINTR)
 			return -1;
@@ -1463,8 +1477,14 @@ int main(int argc, char **argv)
 	write_file("/proc/sys/kernel/printk", "3");
 	say("start");
 
-	/* 2. the modules */
+	/* 2. the modules; then the boot screen on the display their driver gave (bootscreen: GEM.PRG takes the
+	 * screen from it, or INIT ends it at "ready" with GEM off) */
 	modules();
+	pid_t boot_pid = -1;
+	if (access(BOOTSCREEN, X_OK) == 0) {
+		char *bargv[] = { BOOTSCREEN, NULL };
+		boot_pid = spawn(bargv);
+	}
 
 	/* 3. Data, the overlays */
 	if (data())
@@ -1538,6 +1558,11 @@ int main(int argc, char **argv)
 	 * firmware's boot entries for the two slots */
 	if (access(UPDATE, X_OK) == 0)
 		run(UPDATE, "boot", NULL);
+	if (boot_pid > 0 && !servers[2].on) {	/* GEM off: the console (the screen's, if it has one) back */
+		kill(boot_pid, SIGTERM);
+		while (waitpid(boot_pid, NULL, 0) < 0 && errno == EINTR)
+			;
+	}
 	if (problems)
 		say("ready, %d steps failed", problems);
 	else
