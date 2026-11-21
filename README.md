@@ -44,8 +44,10 @@ wrote it down, which in project terms is practically a blood oath.
 
 ### Native Atari ST programs run too: don't throw your software away
 
-GEM68 is a Falcon030 inside GemX: run a `.PRG` from any shell and it just
-starts, its windows sitting among everyone else's, its `C:` drive in `~/Atari`.
+GEM68 is a Falcon030 inside GemX. Its `C:` drive is the folder `~/Atari`, on
+the Desktop as "Atari C:": copy Atari programs and folders there, run one from
+the Desktop or any shell and it just starts, its windows sitting among
+everyone else's. It behaves as an ST's `C:`, and its programs can't touch your files outside it.
 That floppy you've carried across five house moves? Keep it. It finally has
 somewhere to live.
 
