@@ -74,8 +74,17 @@ uint32_t mint68(uint32_t sp, int *done);
 uint32_t xbiosx68(uint32_t sp, int *done);
 uint32_t dsp68(uint32_t sp);                /* XBIOS 96-127, the DSP */
 void g68_signals(void);
-/* GemX (X12): C:, the program's drive: its folder (~/Atari, or the program's own) and current path */
-void gem68_drive(const char *program);
+/* GemX (X12): C:, the program's drive, always ~/Atari: the program in it (0) or not (-1); its root, the home */
+int gem68_drive(const char *program);
+uint32_t g68_pexec_load(int mode, const char *path, uint32_t tail, uint32_t env);   /* Pexec 3, 5, 7 */
+const char *gem68_croot(void);
+const char *gem68_home(void);
+void gem68_name(uint32_t addr, char *out, size_t cap);      /* a name of the program's: its Linux path on C: */
+void gem68_path(const char *name, char *out, size_t cap);     /* a name (UTF-8) as its Linux path on C: */
+void gem68_cname(const char *path, char *out, size_t cap);    /* a Linux path as the program's C:\... */
+/* drive68.c: GEM68 kept to C: (Landlock): 0, or -1 said; an Atari program outside C: refused (said, GEM's alert) */
+int gem68_confine(const char *croot, const char *home);
+void gem68_refuse(const char *program, const char *croot);
 uint32_t bios68(uint32_t sp);
 uint32_t xbios68(uint32_t sp);
 uint32_t falcon_sound68(uint32_t sp);       /* sound68.c: XBIOS 0x80-0x8D, the Falcon's DMA sound */

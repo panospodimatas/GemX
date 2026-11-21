@@ -20,6 +20,8 @@
  */
 #include <aes.h>
 #include <osbind.h>
+#include <signal.h>
+#include <unistd.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -42,10 +44,17 @@ uint64_t g68_now_us(void)
 /* _hz_200 (4BAh) and _frclock (466h): the 200 Hz and 50 Hz counters, from the clock */
 void g68_tick(void)
 {
-    uint64_t us = g68_now_us() - G.start_us;
-    wl(SYSVARS + 0xBA, (uint32_t)(us / 5000));
-    wl(SYSVARS + 0x66, (uint32_t)(us / 20000));
-    wl(SYSVARS + 0x62, (uint32_t)(us / 20000));     /* _vbclock */
+    /* each counter moved on by the ticks since the last time, as the ST's interrupts add to it -- so a program that
+     * sets one (GEMBENCH zeroes _hz_200 before each test) counts from its own value */
+    static uint64_t t200, t50;
+    uint64_t us = g68_now_us() - G.start_us, n200 = us / 5000, n50 = us / 20000;
+    if (n200 != t200)
+        wl(SYSVARS + 0xBA, rl(SYSVARS + 0xBA) + (uint32_t)(n200 - t200)), t200 = n200;
+    if (n50 != t50) {
+        wl(SYSVARS + 0x66, rl(SYSVARS + 0x66) + (uint32_t)(n50 - t50));
+        wl(SYSVARS + 0x62, rl(SYSVARS + 0x62) + (uint32_t)(n50 - t50));    /* _vbclock */
+        t50 = n50;
+    }
 }
 
 /* ---- memory, as Musashi reads and writes it ------------------------------------- */
@@ -421,8 +430,103 @@ static void setup_os(void)
     wl(jar, 0), wl(jar + 4, 16);            /* the end: room for 16 */
 }
 
+/* a TOS program's image (601Ah) at tb: its text and data, its BSS cleared, its relocations -- a long's offset, then
+ * bytes: 0 the end, 1 254 on, else that many and fix */
+static void place(const uint8_t *img, uint32_t size, uint32_t tb)
+{
+    uint32_t tlen = rd32(img + 2), dlen = rd32(img + 6), blen = rd32(img + 10), slen = rd32(img + 14);
+    memcpy(G.mem + tb, img + 28, tlen + dlen);
+    memset(G.mem + tb + tlen + dlen, 0, blen);
+    uint32_t r = 28 + tlen + dlen + slen;
+    int absflag = img[26] << 8 | img[27];
+    if (absflag || r + 4 > size)
+        return;
+    uint32_t off = rd32(img + r);
+    r += 4;
+    if (!off)
+        return;
+    uint32_t at = tb + off;
+    wl(at, rl(at) + tb);
+    while (r < size) {
+        uint8_t b = img[r++];
+        if (!b)
+            break;
+        if (b == 1) {
+            at += 254;
+            continue;
+        }
+        at += b;
+        wl(at, rl(at) + tb);
+    }
+}
+
+/* Pexec 3 (load, don't go), 5 and 7 (a basepage alone): a block of the program's memory with a basepage -- its
+ * parent the program, the parent's environment unless one is given, the tail given; for 3 the file's program loaded
+ * and relocated after it.  The basepage's address, or TOS's error (D0).  Mfree gives the block back.  The program
+ * calls an overlay's code itself (Atari Works's spelling checker), as on TOS */
+uint32_t g68_pexec_load(int mode, const char *path, uint32_t tail, uint32_t env)
+{
+    uint8_t *img = NULL;
+    uint32_t tlen = 0, dlen = 0, blen = 0, size = 0;
+    if (mode == 3) {
+        FILE *f = fopen(path, "rb");
+        if (!f)
+            return (uint32_t)-33;           /* EFILNF */
+        fseek(f, 0, SEEK_END);
+        long n = ftell(f);
+        fseek(f, 0, SEEK_SET);
+        img = n > 28 && n < 0x300000 ? malloc((size_t)n) : NULL;
+        if (!img || fread(img, 1, (size_t)n, f) != (size_t)n) {
+            fclose(f);
+            free(img);
+            return (uint32_t)-1;
+        }
+        fclose(f);
+        size = (uint32_t)n;
+        if (img[0] != 0x60 || img[1] != 0x1A) {
+            free(img);
+            return (uint32_t)-66;           /* EPLFMT */
+        }
+        tlen = rd32(img + 2), dlen = rd32(img + 6), blen = rd32(img + 10);
+        if (28 + tlen + dlen > size) {
+            free(img);
+            return (uint32_t)-66;
+        }
+    }
+    uint32_t want = 256 + tlen + dlen + blen;
+    if (mode != 3)                          /* 5, 7: the largest block, as TOS gives a TPA */
+        want = g68_largest_mode(0);
+    uint32_t bp = want >= 256 ? g68_alloc_mode(want, 0) : 0;
+    if (!bp) {
+        free(img);
+        return (uint32_t)-39;               /* ENSMEM */
+    }
+    uint32_t tb = bp + 256;
+    if (img) {
+        place(img, size, tb);
+        free(img);
+    }
+    memset(G.mem + bp, 0, 256);
+    wl(bp + 0x00, bp);                      /* p_lowtpa */
+    wl(bp + 0x04, bp + want);               /* p_hitpa */
+    wl(bp + 0x08, tb);                      /* p_tbase */
+    wl(bp + 0x0C, tlen);
+    wl(bp + 0x10, tb + tlen);               /* p_dbase */
+    wl(bp + 0x14, dlen);
+    wl(bp + 0x18, tb + tlen + dlen);        /* p_bbase */
+    wl(bp + 0x1C, blen);
+    wl(bp + 0x20, bp + 0x80);               /* p_dta */
+    wl(bp + 0x24, G.basepage);              /* p_parent: the program */
+    wl(bp + 0x2C, env ? env : rl(G.basepage + 0x2C));     /* p_env */
+    wb(bp + 0x37, 2);                       /* p_defdrv: C: */
+    if (tail)
+        for (int i = 0; i < 128; i++)
+            wb(bp + 0x80 + (uint32_t)i, rb(tail + (uint32_t)i));
+    return bp;
+}
+
 /* the program loaded at TPA_START + 256, its basepage before it -> 0, or an error to say */
-static const char *load(const char *path, const char *tail)
+static const char *load(const char *path, const char *tail, int nargs, char **args)
 {
     FILE *f = fopen(path, "rb");
     if (!f)
@@ -450,30 +554,7 @@ static const char *load(const char *path, const char *tail)
         return "too big";
     }
     uint32_t bp = TPA_START, tb = bp + 256;
-    memcpy(G.mem + tb, img + 28, tlen + dlen);
-    memset(G.mem + tb + tlen + dlen, 0, blen);
-    /* the relocations: a long's offset, then bytes -- 0 the end, 1 254 on, else that many and fix */
-    uint32_t r = 28 + tlen + dlen + slen;
-    int absflag = img[26] << 8 | img[27];
-    if (!absflag && r + 4 <= (uint32_t)size) {
-        uint32_t off = rd32(img + r);
-        r += 4;
-        if (off) {
-            uint32_t at = tb + off;
-            wl(at, rl(at) + tb);
-            while (r < (uint32_t)size) {
-                uint8_t b = img[r++];
-                if (!b)
-                    break;
-                if (b == 1) {
-                    at += 254;
-                    continue;
-                }
-                at += b;
-                wl(at, rl(at) + tb);
-            }
-        }
-    }
+    place(img, (uint32_t)size, tb);
     free(img);
     /* the basepage */
     memset(G.mem + bp, 0, 256);
@@ -491,17 +572,52 @@ static const char *load(const char *path, const char *tail)
     extern char **environ;
     uint32_t env = OSAREA + 0x200, e = env;
     for (char **v = environ; v && *v && e < OSAREA + 0x1E00; v++)
-        e += (uint32_t)from_utf8(*v, e, OSAREA + 0x1E00 - e) + 1;
+        if (strncmp(*v, "ARGV=", 5))
+            e += (uint32_t)from_utf8(*v, e, OSAREA + 0x1E00 - e) + 1;
+    /* Atari's ARGV protocol (MiNT's shells, TOS 1.4's desktop on): the arguments whole, past the tail's 125
+     * characters -- "ARGV=" last, then the program's name and each argument, a NUL after each, two at the end */
+    e += (uint32_t)from_utf8("ARGV=", e, 8) + 1;
+    e += (uint32_t)from_utf8(G.prog, e, OSAREA + 0x1E00 - e) + 1;
+    for (int i = 0; i < nargs && e < OSAREA + 0x1E00 - 2; i++)
+        e += (uint32_t)from_utf8(args[i], e, OSAREA + 0x1E00 - e) + 1;
     wb(e, 0), wb(e + 1, 0);
     wl(bp + 0x2C, env);                     /* p_env */
     wb(bp + 0x37, 2);                       /* p_defdrv: C: */
     size_t n = from_utf8(tail, bp + 0x81, 126);
-    wb(bp + 0x80, (uint8_t)n);
+    wb(bp + 0x80, (uint8_t)(strlen(tail) > 125 ? 127 : n));    /* 127: the whole line is ARGV's */
     wl(OSAREA + 0x20, bp);                  /* p_run's: the current process */
     G.basepage = bp;
     G.heap_next = tb + tlen + dlen + blen;
     G.heap_end = SCREEN - 0x10000;          /* Malloc's from here down; the 64 KiB above the first stack */
     return NULL;
+}
+
+static volatile sig_atomic_t want_where;
+
+static void where_now(int sig)
+{
+    (void)sig;
+    want_where = 1;
+    /* (and at once: a program held inside a call, or in Musashi's slice, says where too -- a debugging aid only) */
+    char b[96];
+    uint32_t d0 = m68k_get_reg(NULL, M68K_REG_D0), d1 = m68k_get_reg(NULL, M68K_REG_D1);
+    uint32_t op = d0 == 200 || d0 == 0x73 ? rw(rl(d1)) : 0;     /* an AES or VDI call: its opcode */
+    int n = snprintf(b, sizeof(b), "GEM68: now PC %06X D0 %X A7 %X call %u\n", m68k_get_reg(NULL, M68K_REG_PC),
+                     d0, m68k_get_reg(NULL, M68K_REG_A7), op);
+    if (n > 0)
+        (void)!write(2, b, (size_t)n);
+    if (d0 == 200 && (op == 42 || op == 51)) {  /* objc_draw, form_dial...: the tree's first objects */
+        uint32_t pb = d1, ain = rl(pb + 16), tree = rl(ain), iin = rl(pb + 8);
+        n = snprintf(b, sizeof(b), "GEM68: tree %06X start %d depth %d\n", tree, (short)rw(iin), (short)rw(iin + 2));
+        (void)!write(2, b, (size_t)n);
+        for (int k = 0; k < 24; k++) {
+            uint32_t o = tree + 24u * (uint32_t)k;
+            n = snprintf(b, sizeof(b), "  %2d: next %d head %d tail %d type %04X fl %04X xywh %d %d %d %d\n", k,
+                         (short)rw(o), (short)rw(o + 2), (short)rw(o + 4), rw(o + 6), rw(o + 8), (short)rw(o + 16),
+                         (short)rw(o + 18), (short)rw(o + 20), (short)rw(o + 22));
+            (void)!write(2, b, (size_t)n);
+        }
+    }
 }
 
 int main(int argc, char **argv)
@@ -533,13 +649,18 @@ int main(int argc, char **argv)
     if (b)
         *b = 0;
     setup_os();
-    gem68_drive(argv[1]);                   /* (GemX: C:, its folder) */
-    char tail[256] = "";
+    if (gem68_drive(argv[1])) {             /* (GemX: C:, ~/Atari -- an Atari program in it, or not run) */
+        gem68_refuse(argv[1], gem68_croot());
+        return 126;
+    }
+    if (gem68_confine(gem68_croot(), gem68_home()))
+        return 126;                         /* (C: not kept to itself: not run) */
+    char tail[1024] = "";
     for (int i = 2; i < argc; i++) {
         size_t l = strlen(tail);
         snprintf(tail + l, sizeof(tail) - l, "%s%s", i > 2 ? " " : "", argv[i]);
     }
-    const char *err = load(argv[1], tail);
+    const char *err = load(argv[1], tail, argc - 2, argv + 2);
     if (err) {
         fprintf(stderr, "GEM68: %s: %s\n", argv[1], err);
         return 1;
@@ -559,7 +680,22 @@ int main(int argc, char **argv)
     m68k_set_reg(M68K_REG_ISP, SSP_TOP);    /* the supervisor stack an exception takes: not left to the reset's (OpenCon's Line-A, D126) */
     m68k_set_reg(M68K_REG_PC, G.basepage + 256);
     m68k_set_reg(M68K_REG_A0, 0);           /* not an accessory */
+    signal(SIGUSR1, where_now);
     while (!G.ended) {
+        if (want_where) {                   /* kill -USR1: where the program is (a program that hangs) */
+            want_where = 0;
+            fprintf(stderr, "GEM68: PC %06X SR %04X D0-D7", m68k_get_reg(NULL, M68K_REG_PC), m68k_get_reg(NULL, M68K_REG_SR));
+            for (int r = M68K_REG_D0; r <= M68K_REG_D7; r++)
+                fprintf(stderr, " %X", m68k_get_reg(NULL, (m68k_register_t)r));
+            fprintf(stderr, " A0-A7");
+            for (int r = M68K_REG_A0; r <= M68K_REG_A7; r++)
+                fprintf(stderr, " %X", m68k_get_reg(NULL, (m68k_register_t)r));
+            uint32_t pc = m68k_get_reg(NULL, M68K_REG_PC);
+            fprintf(stderr, " code");
+            for (int k = -8; k < 16; k++)
+                fprintf(stderr, " %04X", rw(pc + 2u * k));
+            fprintf(stderr, "\n");
+        }
         m68k_execute(20000);
         g68_tick();
         g68_signals();                      /* the program's signal handlers (mint68.c) */

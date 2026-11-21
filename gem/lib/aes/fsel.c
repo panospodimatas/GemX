@@ -305,11 +305,75 @@ static void build(void)
     ted(&tsel, vsel, msel, lsel, SELW);
 }
 
+/* GemX: a drive's view (ot_fsel_drive, GEM68's C:, D31): its folder's paths shown as LETTER:\..., names typed so
+ * understood, the parent button stopping at its root; "" none, the system's own paths */
+static char droot[200];                     /* the drive's folder, no / at its end */
+static char dletter = 'C';
+
+short ot_fsel_drive(const char *root, char letter)
+{
+    snprintf(droot, sizeof(droot), "%s", root ? root : "");
+    size_t n = strlen(droot);
+    while (n > 1 && droot[n - 1] == SEP)
+        droot[--n] = 0;
+    dletter = letter ? letter : 'C';
+    return 1;
+}
+
+/* a path as the field shows it: the drive's "C:\A\*.C", or as it is */
+static void shown(const char *path, char *out, size_t n)
+{
+    size_t l = strlen(droot);
+    if (!l || strncmp(path, droot, l) || (path[l] != SEP && path[l])) {
+        snprintf(out, n, "%s", path);
+        return;
+    }
+    snprintf(out, n, "%c:%s", dletter, path[l] ? path + l : "\\");
+    for (char *c = out + 2; *c; c++)
+        if (*c == SEP)
+            *c = '\\';
+}
+
+/* a path typed in the drive's way ("C:\A\*.C", "\A\*.C") as its folder's: never above the root */
+static void unshown(const char *in, char *out, size_t n)
+{
+    if (!droot[0]) {
+        snprintf(out, n, "%s", in);
+        return;
+    }
+    const char *p = in;
+    if (((p[0] | 32) >= 'a' && (p[0] | 32) <= 'z') && p[1] == ':')
+        p += 2;
+    char t[200], *seg[32];
+    int k = 0;
+    snprintf(t, sizeof(t), "%s", p);
+    for (char *c = t; *c; c++)
+        if (*c == '\\')
+            *c = SEP;
+    for (char *w = strtok(t, "/"); w && k < 32; w = strtok(NULL, "/")) {
+        if (!strcmp(w, "."))
+            continue;
+        if (!strcmp(w, "..")) {
+            if (k)
+                k--;
+            continue;
+        }
+        seg[k++] = w;
+    }
+    snprintf(out, n, "%s", droot);
+    for (int i = 0; i < k; i++)
+        snprintf(out + strlen(out), n - strlen(out), "/%s", seg[i]);
+    if (!k)
+        snprintf(out + strlen(out), n - strlen(out), "/*.*");
+}
+
 /* the path's text into the field, its end if it is too long */
 static void put_dir(const char *path)
 {
-    size_t n = strlen(path);
-    strncpy(vdir, n > DIRW ? path + n - DIRW : path, DIRW);
+    char v[200];
+    shown(path, v, sizeof(v));
+    size_t n = strlen(v);
+    strncpy(vdir, n > DIRW ? v + n - DIRW : v, DIRW);
     vdir[DIRW] = 0;
 }
 
@@ -356,8 +420,10 @@ static int act(short r)
     }
     if (r == FS_OK) {
         set_state(t, FS_OK, ob_state(t, FS_OK) & ~(unsigned)OS_SELECTED);
-        if (strncmp(vdir, cur + (strlen(cur) > DIRW ? strlen(cur) - DIRW : 0), DIRW)) {
-            strncpy(cur, vdir, sizeof(cur) - 1);    /* a directory typed in: listed */
+        char v[200];
+        shown(cur, v, sizeof(v));
+        if (strncmp(vdir, v + (strlen(v) > DIRW ? strlen(v) - DIRW : 0), DIRW)) {
+            unshown(vdir, cur, sizeof(cur) - 1);    /* a directory typed in: listed */
             read_dir(cur);
             show_lines();
             draw(FS_OK);
@@ -401,6 +467,8 @@ static int act(short r)
         moved = 1;
     } else if (r == FS_PARENT) {
         size_t d = dir_len(cur);
+        if (droot[0] && d <= strlen(droot) + 1)
+            d = 0;                              /* (a drive's root: no further) */
         if (d >= 2 && cur[d - 1] == SEP) {
             size_t p = d - 1;
             while (p && cur[p - 1] != SEP)

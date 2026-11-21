@@ -799,6 +799,7 @@ short pdlg_do(PRN_DIALOG *prn_dialog, PRN_SETTINGS *settings, const char *docume
  * first) and draws the screen again. */
 short ot_theme_changed(void);
 short ot_menu_title(const char *title);                                     /* GemX: this program's menu bar title, whole (D130) */
+short ot_fsel_drive(const char *root, char letter);                       /* GemX: the file selector shows ROOT as the drive LETTER: (GEM68's C:, D31); "" none */
 #define OT_MENU_ABOUT   7                                                   /* ot_menu_simple's items, MN_SELECTED's msg[4] */
 #define OT_MENU_EXIT    10
 short ot_menu_simple(const char *about, const char *file, const char *exit_word);

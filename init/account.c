@@ -12,7 +12,8 @@
  *   account list                      name, uid, admin or not, home, one a line
  *   account add NAME [-a] [-r REAL]   a person: the next uid from 1000, a group of their own, a
  *                                     home /home/NAME (0700, theirs) with Desktop, Documents,
- *                                     Downloads, Music, Pictures, Videos, Developer and
+ *                                     Downloads, Music, Pictures, Videos, Atari (GEM68's C:),
+ *                                     Developer and
  *                                     Developer/Exact (exact names, D27) and what
  *                                     /System/share/skel holds; bash; the password the input's
  *                                     first line (none: keys only); -a an admin (wheel)
@@ -66,7 +67,7 @@ extern char **environ;
 #define E_EXISTS	4
 #define E_WRITE		5
 
-static const char *const folders[] = { "Desktop", "Documents", "Downloads", "Music", "Pictures", "Videos",
+static const char *const folders[] = { "Desktop", "Documents", "Downloads", "Music", "Pictures", "Videos", "Atari",
 				       "Developer" };
 
 static void say(const char *fmt, const char *a)

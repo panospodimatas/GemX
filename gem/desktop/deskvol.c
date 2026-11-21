@@ -5,7 +5,7 @@
  * The bare-metal edition's Desktop showed a drive's icon for each letter Dsetdrv's map
  * had.  GemX has one tree (plan, D26), so the desktop shows its volumes
  * instead: the system's disk "/" (GemX), the user's Home, Applications,
- * and each file system mounted under /Media (a USB stick, a card).  A
+ * the Atari's C: (~/Atari, GEM68's drive, 2026-11-21), and each file system mounted under /Media (a USB stick, a card).  A
  * volume's DESKTOP.INF line (#M) keeps its label in the line's first
  * field, as the ST kept a drive's, and its path in the second, where the
  * ST kept nothing; the letter's place holds a blank.
@@ -66,6 +66,15 @@ int volumes(struct volume *v, int max)
     }
     if (n < max) {
         v[n++] = (struct volume){ "/Applications/", "Applications", IG_APPS, ICON_DISK };
+    }
+    /* GemX: the Atari's C: -- ~/Atari, GEM68's only drive (gem/gem68/drive68.c): always there, made again if gone */
+    if (h && *h && strcmp(h, "/") && n < max) {
+        snprintf(v[n].path, sizeof(v[n].path), "%s/Atari/", h);
+        if (access(v[n].path, F_OK))
+            mkdir(v[n].path, 0755);
+        snprintf(v[n].label, sizeof(v[n].label), "Atari C:");
+        v[n].icon = IG_HARD, v[n].kind = ICON_DISK;
+        n++;
     }
     /* GemX: what is mounted under /Media, from the kernel's table */
     FILE *mf = setmntent("/proc/self/mounts", "r");

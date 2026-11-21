@@ -16,6 +16,10 @@
 #   - GEMWIN.PRG under GEM.PRG /X: its alert answered, its window with "Atari on GemX" (screenshot), a key
 #     closes it, GEM.PRG /X ends;
 #   - QEMU's WAV: TONE68's 1001 Hz and 440 Hz.
+#   - C: and nothing more (2026-11-21): ~/Atari there from the account's start; HELLO.TOS outside it (~, ~/Documents,
+#     given to GEM68.PRG) not run, "not on C:" and 126; a link in C: to a program outside not run, one from
+#     ~/Desktop into C: runs; ESCAPE.TOS: through C:\OUTSIDE (a link to ~/Documents) nothing read, made or run;
+#     ~/Atari gone: GEM68 makes it again.
 # A screenshot in out\gem68.
 import os, re, shutil, subprocess, sys, time
 
@@ -78,6 +82,8 @@ def main(argv):
         check("GEM68.PRG there; binfmt_misc's GEM68 rule (magic 601a, F) INIT's",
               'GEM68.PRG' in out and 'enabled' in out and 'interpreter /System/GEM/libexec/GEM68.PRG' in out
               and 'magic 601a' in out and 'flags: F' in out, out)
+        r, out = base0.ssh('test -d %s && echo there' % ATARI, timeout=30)
+        check("~/Atari, C:, there from the account's start (account add's folders)", 'there' in out, out)
         base0.ssh('mkdir -p %s/TEMP' % ATARI, timeout=30)          # (FILES.TOS's C:\TEMP)
         ok = all(pim0.put(open(os.path.join(PROGS, n), 'rb').read(), '%s/%s' % (ATARI, n), '755')
                  for n in sorted(os.listdir(PROGS)))
@@ -112,6 +118,30 @@ def main(argv):
 
         r, out = base0.ssh('~/Atari/TONE68.TOS; echo "rc=$?"', timeout=60)
         check('TONE68.TOS: the Falcon\'s DMA sound and the YM2149 played', 'TONE68 done' in out and 'rc=0' in out, out)
+
+        # C: and nothing more (2026-11-21): an Atari program runs only from C:, and GEM68 reaches nothing outside it
+        base0.ssh('cp ~/Atari/HELLO.TOS ~/HELLO.TOS && cp ~/Atari/HELLO.TOS ~/Documents/HELLO.TOS && '
+                  'chmod 755 ~/HELLO.TOS ~/Documents/HELLO.TOS && echo secret > ~/Documents/SECRET.TXT && '
+                  'ln -sfn ~/Documents ~/Atari/OUTSIDE && ln -sf ~/HELLO.TOS ~/Atari/LINK.TOS && '
+                  'ln -sf ~/Atari/HELLO.TOS ~/Desktop/HELLO.TOS', timeout=30)
+        r, out = base0.ssh('cd ~ && ./HELLO.TOS; echo "rc=$?"; ~/Documents/HELLO.TOS; echo "rc=$?"; '
+                           '/System/GEM/libexec/GEM68.PRG ~/HELLO.TOS; echo "rc=$?"', timeout=60)
+        check('an Atari program outside C: not run -- from a shell, from ~/Documents, given to GEM68.PRG itself: '
+              '"not on C:", exit code 126', 'HELLO from' not in out and out.count('not on C:') == 3
+              and out.count('rc=126') == 3, out)
+        r, out = base0.ssh('~/Atari/LINK.TOS; echo "rc=$?"; ~/Desktop/HELLO.TOS; echo "rc=$?"', timeout=60)
+        check("links: one in C: to a program outside not run; one elsewhere to a program in C: runs (HELLO's 3)",
+              out.count('not on C:') == 1 and 'rc=126' in out and 'HELLO from' in out and 'rc=3' in out, out)
+        r, out = base0.ssh('cd ~/Atari && ./ESCAPE.TOS; echo "rc=$?"; ls ~/Documents', timeout=60)
+        check('ESCAPE.TOS: through C:/OUTSIDE (a link to ~/Documents) no file read or made, no program run; '
+              '../../ stays on C:; C:/TEMP written','ESCAPE ok' in out and 'rc=0' in out and 'MADE' not in out
+              and 'HELLO from' not in out, out)
+        r, out = base0.ssh('mv ~/Atari ~/AtariKeep && /System/GEM/libexec/GEM68.PRG ~/AtariKeep/HELLO.TOS; '
+                           'echo "rc=$?"; test -d ~/Atari && echo "made again"; '
+                           'rmdir ~/Atari && mv ~/AtariKeep ~/Atari && ls ~/Atari | head -3', timeout=60)
+        check('C: always there: ~/Atari gone, GEM68 makes it again (and a program left outside it is not run)',
+              'made again' in out and 'rc=126' in out and 'HELLO from' not in out, out)
+        base0.ssh('rm -f ~/Atari/OUTSIDE ~/Atari/LINK.TOS ~/Desktop/HELLO.TOS', timeout=30)
 
         log = '/tmp/gemwin.out'
         base0.ssh('cd /tmp; (%s /X %s/GEMWIN.PRG > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, ATARI, log), timeout=30)

@@ -11,12 +11,17 @@
  * system's own (C9b2: no T:).
  */
 #include <ctype.h>
+#include <limits.h>
 #include <osbind.h>
+#include <pwd.h>
 #include <sys/stat.h>
+#include <sys/statvfs.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <time.h>
+#include <unistd.h>
 #include "gem68.h"
 #include "m68k.h"
 
@@ -68,37 +73,67 @@ size_t from_utf8(const char *in, uint32_t addr, size_t room)
     return k;
 }
 
-/* ---- GemX (X12): drive C:, the program's only one ----
- * C: is a folder: ~/Atari when the program is inside it (C:'s root ~/Atari, the program's folder its path), else
- * the program's own folder (so the files beside it are its C:\).  A program's names -- "C:\GAMES\HI.DAT",
- * "\DATA", "SCORES.DAT", with or without a drive, \ or / -- are taken from C:'s root or its current path, "." and
- * ".." resolved (never above the root), then given to libtos as the folder's Linux path; the kernel's case folding
- * makes HI.DAT the hi.dat there.  Fsfirst's names come back the old way: upper case, 8.3. */
-static char croot[1024];                    /* C:'s root, a Linux path, no / at its end */
+/* ---- GemX: drive C:, the program's only one (X12; one folder, always, since 2026-11-21) ----
+ * C: is the person's folder ~/Atari -- made with the account (init/account.c), made again here if it is gone, so
+ * it is always there.  An Atari program runs only from inside it: its folder, the links resolved, must be C:'s
+ * root or a folder in it (a link from elsewhere to a program in C: is fine; a link in C: to a program elsewhere
+ * is not), and that folder is C:'s current path.  A program's names -- "C:\GAMES\HI.DAT", "\DATA",
+ * "SCORES.DAT", with or without a drive, \ or / -- are taken from C:'s root or its current path, "." and ".."
+ * resolved (never above the root), then given to libtos as the folder's Linux path; the kernel's case folding
+ * makes HI.DAT the hi.dat there.  Fsfirst's names come back the old way: upper case, 8.3.  drive68.c keeps GEM68
+ * itself to C: (Landlock), so a link in C: leads nowhere outside it either. */
+static char croot[PATH_MAX];                /* C:'s root, a Linux path, no / at its end */
+static char chome[PATH_MAX];                /* the person's home */
 static char cpath[256];                     /* its current path, "\GAMES" ("" its root) */
 
-void gem68_drive(const char *program)
+const char *gem68_croot(void)
 {
-    char prog[1024], atari[1024];
+    return croot;
+}
+
+const char *gem68_home(void)
+{
+    return chome;
+}
+
+/* C: found (made if it is gone) and the program in it: 0; -1 not on C: (or no C:) */
+int gem68_drive(const char *program)
+{
+    char prog[PATH_MAX], atari[PATH_MAX + 8];
     const char *home = getenv("HOME");
-    snprintf(atari, sizeof(atari), "%s/Atari", home && home[0] == '/' ? home : "/tmp");
-    mkdir(atari, 0755);
+    struct passwd *pw = getpwuid(getuid());
+    if (!home || home[0] != '/')
+        home = pw && pw->pw_dir[0] == '/' ? pw->pw_dir : NULL;
+    if (!home || !realpath(home, chome))
+        return -1;
+    snprintf(atari, sizeof(atari), "%s/Atari", chome);
+    mkdir(atari, 0755);                     /* (gone: made again, empty) */
+    if (!realpath(atari, croot))
+        return -1;
     if (!realpath(program, prog))
-        snprintf(prog, sizeof(prog), "%s", program);
+        return -1;
     char *sl = strrchr(prog, '/');
-    if (sl)
-        *sl = 0;                            /* (its folder) */
-    size_t l = strlen(atari);
-    if (!strncmp(prog, atari, l) && (prog[l] == '/' || prog[l] == 0)) {
-        snprintf(croot, sizeof(croot), "%s", atari);
+    if (!sl)
+        return -1;
+    *sl = 0;                                /* (its folder) */
+    size_t l = strlen(croot);
+    if (strncmp(prog, croot, l) || (prog[l] != '/' && prog[l] != 0) || strlen(prog + l) >= sizeof(cpath))
+        return -1;
+    /* the current path: where it was started when that is on C: (a shell's folder, as TOS keeps the shell's path for
+     * the programs it starts; the Desktop starts one in its own folder or the top window's), else its own folder */
+    char cwd[PATH_MAX];
+    if (getcwd(cwd, sizeof(cwd)) && realpath(cwd, atari) && !strncmp(atari, croot, l) &&
+        (atari[l] == '/' || atari[l] == 0) && strlen(atari + l) < sizeof(cpath))
+        snprintf(cpath, sizeof(cpath), "%s", atari + l);
+    else
         snprintf(cpath, sizeof(cpath), "%s", prog + l);
-    } else {
-        snprintf(croot, sizeof(croot), "%s", prog[0] ? prog : "/");
-        cpath[0] = 0;
-    }
     for (char *c = cpath; *c; c++)
         if (*c == '/')
             *c = '\\';
+    /* the program as it sees itself, "C:\GAMES\HI.PRG" (shel_read's), and its folder's Linux path (its .RSC beside it) */
+    snprintf(G.prog, sizeof(G.prog), "C:%s\\%s", cpath, sl + 1);
+    snprintf(G.dir, sizeof(G.dir), "%s", prog);
+    return 0;
 }
 
 /* TOS's NAME on C: as its path from C:'s root, "\A\B" ("" the root): "." and ".." resolved */
@@ -138,6 +173,30 @@ static void name_of(uint32_t addr, char *out, size_t cap)
     for (char *c = out + strlen(croot); *c; c++)
         if (*c == '\\')
             *c = '/';
+}
+
+/* a name in UTF-8 (an AES call's, the file selector's path) as its Linux path on C:, as name_of makes one */
+void gem68_path(const char *name, char *out, size_t cap)
+{
+    char rel[600];
+    tos_abs(name, rel, sizeof(rel));
+    snprintf(out, cap, "%s%s", croot, rel);
+    for (char *c = out + strlen(croot); *c; c++)
+        if (*c == '\\')
+            *c = '/';
+    if (!out[strlen(croot)])
+        snprintf(out + strlen(croot), cap - strlen(croot), "/");
+}
+
+/* a Linux path back as the program sees it: C:\A\B (C:'s root C:\); one outside C: is C:'s root */
+void gem68_cname(const char *path, char *out, size_t cap)
+{
+    size_t l = strlen(croot);
+    const char *rest = !strncmp(path, croot, l) && (path[l] == '/' || !path[l]) ? path + l : "/";
+    snprintf(out, cap, "C:%s", rest[0] ? rest : "/");
+    for (char *c = out + 2; *c; c++)
+        if (*c == '/')
+            *c = '\\';
 }
 
 /* a long name as TOS's 8.3, upper case ("Report 2026.txt": "REPORT 2.TXT"; a name with no dot as it is, cut) */
@@ -201,6 +260,21 @@ uint32_t gemdos68(uint32_t sp)
 static uint32_t ans(long r)
 {
     return (uint32_t)r;
+}
+
+/* a file a program makes with a program's name (.PRG .TOS .TTP .APP .ACC .GTP) runnable, as the name alone made it on the
+ * Atari: a linker's output runs from the Desktop and a shell at once */
+static void runnable(const char *path)
+{
+    static const char *const ext[] = { "PRG", "TOS", "TTP", "APP", "ACC", "GTP" };
+    const char *d = strrchr(path, '.');
+    if (!d || strchr(d, '/'))
+        return;
+    for (size_t k = 0; k < sizeof(ext) / sizeof(ext[0]); k++)
+        if (!strcasecmp(d + 1, ext[k])) {
+            chmod(path, 0755);
+            return;
+        }
 }
 
 static uint32_t gemdos_do(uint32_t sp)
@@ -332,13 +406,19 @@ static uint32_t gemdos_do(uint32_t sp)
     case 0x30:                              /* Sversion: GEMDOS 0.30 (TOS 2.06's), bytes swapped */
         return 0x3000;
     case 0x36: {                            /* Dfree(buf, drive): free clusters, all, sector size, per cluster */
-        _DISKINFO di;
+        /* C:'s file system, in 1 KiB clusters of two 512-byte sectors, each count at most 1 GiB's: old programs
+         * multiply the three in 32 bits (Papyrus's installer: "not enough disk space" on a disk of today's size) */
+        struct statvfs sv;
         uint32_t b = rl(sp + 2);
-        r = Dfree(&di, rw(sp + 6));
-        if (r < 0)
-            return ans(r);
-        wl(b, (uint32_t)di.b_free), wl(b + 4, (uint32_t)di.b_total), wl(b + 8, (uint32_t)di.b_secsiz),
-        wl(b + 12, (uint32_t)di.b_clsiz);
+        uint16_t d = rw(sp + 6);
+        if (d != 0 && d != 3)               /* (0 the current drive, 3 C:) */
+            return (uint32_t)-46;           /* EDRIVE */
+        if (statvfs(croot, &sv) != 0)
+            return (uint32_t)-1;
+        unsigned long long fr = (unsigned long long)sv.f_bavail * sv.f_frsize / 1024,
+                           all = (unsigned long long)sv.f_blocks * sv.f_frsize / 1024;
+        wl(b, (uint32_t)(fr > 1048576 ? 1048576 : fr)), wl(b + 4, (uint32_t)(all > 1048576 ? 1048576 : all));
+        wl(b + 8, 512), wl(b + 12, 2);
         return 0;
     }
     case 0x39:                              /* Dcreate */
@@ -360,7 +440,10 @@ static uint32_t gemdos_do(uint32_t sp)
     }
     case 0x3C:                              /* Fcreate(name, attr) */
         name_of(rl(sp + 2), n1, sizeof(n1));
-        return ans(Fcreate(n1, rw(sp + 6)));
+        r = Fcreate(n1, rw(sp + 6));
+        if (r >= 0)
+            runnable(n1);
+        return ans(r);
     case 0x3D:                              /* Fopen(name, mode) */
         name_of(rl(sp + 2), n1, sizeof(n1));
         return ans(Fopen(n1, rw(sp + 6) & 0xFF));
@@ -438,8 +521,14 @@ static uint32_t gemdos_do(uint32_t sp)
     }
     case 0x4B: {                            /* Pexec(mode, name, tail, env): 0 load and go */
         uint16_t mode = rw(sp + 2);
+        if (mode == 3) {                    /* load, don't go: an overlay in the program's own memory */
+            name_of(rl(sp + 4), n1, sizeof(n1));
+            return g68_pexec_load(3, n1, rl(sp + 8), rl(sp + 12));
+        }
+        if (mode == 5 || mode == 7)         /* a basepage alone */
+            return g68_pexec_load(mode, NULL, rl(sp + 8), rl(sp + 12));
         if (mode != 0)
-            return (uint32_t)-32;           /* EINVFN: no other mode here yet */
+            return (uint32_t)-32;           /* EINVFN: 4 and 6 (go) not here yet */
         name_of(rl(sp + 4), n1, sizeof(n1));
         uint32_t t = rl(sp + 8);
         char tail[130];
@@ -471,7 +560,10 @@ static uint32_t gemdos_do(uint32_t sp)
     case 0x56:                              /* Frename(0, old, new) */
         name_of(rl(sp + 4), n1, sizeof(n1));
         name_of(rl(sp + 8), n2, sizeof(n2));
-        return ans(Frename(0, n1, n2));
+        r = Frename(0, n1, n2);
+        if (r >= 0)
+            runnable(n2);
+        return ans(r);
     case 0x57: {                            /* Fdatime(timeptr, handle, set): time, date words */
         uint32_t p = rl(sp + 2);
         unsigned short td[2] = { rw(p), rw(p + 2) };

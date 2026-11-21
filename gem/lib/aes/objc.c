@@ -326,8 +326,11 @@ static void text_in(short x, short y, short w, short h, const char *s, int just,
     short tw = ext[2], th = (short)(kind == TEXT_SMALL ? 8 : kind == TEXT_MONO || kind == TEXT_GLYPH ? cell_h : ext[5]);
     short tx = just == TE_RIGHT ? (short)(x + w - tw) : just == TE_CNTR ? (short)(x + (w - tw) / 2) : x;
     short ty = (short)(y + (h - th) / 2);
-    if (replace && !gem_ways()) {
-        bar(tx, ty, tw, th, P(WHITE), 7);
+    if (replace && !gem_ways()) {               /* the text's ground, inside its object: a font taller than the
+                                                 * box (GEMBENCH's one-line titles) leaves its frame alone */
+        short by = ty > y ? ty : y, bh = (short)((ty + th < y + h ? ty + th : y + h) - by);
+        if (bh > 0)
+            bar(tx, by, tw, bh, P(WHITE), 7);
         replace = 0;
     }
     text_at(tx, ty, s, pen, replace);
@@ -829,9 +832,6 @@ static void draw_one(OBJECT *t, short i, short x, short y)
                 else
                     bar(x, y, w, h, F(fill, gem), pat);
             }
-            frame(x, y, w, h, te->te_thickness, P(border));
-            if (threed)
-                edge3d(x, y, w, h, sel);
         }
         char buf[256];
         if (type == G_FTEXT || type == G_FBOXTEXT)
@@ -843,6 +843,11 @@ static void draw_one(OBJECT *t, short i, short x, short y)
                 : type == G_FTEXT || type == G_FBOXTEXT || te->te_font == GDOS_MONO ? TEXT_MONO   /* GDOS's
                   monospace: the Desktop's viewer and print queue, columns that line up */
                 : TEXT_SYSTEM);
+        if (type == G_BOXTEXT || type == G_FBOXTEXT) {  /* the frame and TOS 4's edge after the text, over it */
+            frame(x, y, w, h, te->te_thickness, P(border));
+            if (threed)
+                edge3d(x, y, w, h, sel);
+        }
         break;
     }
     case G_STRING:

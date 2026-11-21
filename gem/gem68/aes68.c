@@ -224,6 +224,15 @@ static OBJECT *shadow(uint32_t at)
             break;
         }
     }
+    /* links only inside the tree: a program's broken tree (a wrong address, Works's spelling dialog) drawn as it
+     * comes or not at all, never walked past its end -- the AES would wander on forever */
+    for (int i = 0; i < n; i++) {
+        OBJECT *o = &t->o[i];
+        if (o->ob_next < -1 || o->ob_next >= n)
+            o->ob_next = -1;
+        if (o->ob_head < -1 || o->ob_head >= n || o->ob_tail < -1 || o->ob_tail >= n)
+            o->ob_head = o->ob_tail = -1;
+    }
     return t->o;
 }
 
@@ -325,14 +334,18 @@ static void set_global_rsc(void)
     ww(global_at + 18, rsc ? hdr(RS_SIZE) : 0);
 }
 
-static int find_file(uint32_t name, char *path, size_t cap)
+/* a file the program names, on C: or else beside the program: its Linux path in path; its Atari name, as the
+ * program can use it again ("C:\GAMES\HI.RSC"), in aname when asked; 0 found, -1 not */
+static int find_file(uint32_t name, char *path, size_t cap, char *aname, size_t acap)
 {
     char u[TXT];
     to_utf8(name, u, sizeof(u));
-    FILE *f = fopen(u, "rb");
+    gem68_name(name, path, cap);                    /* (GemX: the name on C:, its Linux path) */
+    FILE *f = fopen(path, "rb");
     if (f) {
         fclose(f);
-        snprintf(path, cap, "%s", u);
+        if (aname)
+            snprintf(aname, acap, "%s", u);
         return 0;
     }
     const char *b = u;
@@ -343,6 +356,12 @@ static int find_file(uint32_t name, char *path, size_t cap)
     f = fopen(path, "rb");
     if (f) {
         fclose(f);
+        if (aname) {
+            snprintf(aname, acap, "%s", G.prog);    /* "C:\GAMES\HI.PRG": its folder's, the file's name */
+            char *e = strrchr(aname, '\\');
+            if (e)
+                snprintf(e + 1, acap - (size_t)(e + 1 - aname), "%s", b);
+        }
         return 0;
     }
     return -1;
@@ -351,7 +370,7 @@ static int find_file(uint32_t name, char *path, size_t cap)
 static short rsrc68_load(uint32_t name)
 {
     char path[512];
-    if (find_file(name, path, sizeof(path)))
+    if (find_file(name, path, sizeof(path), NULL, 0))
         return 0;
     FILE *f = fopen(path, "rb");
     uint8_t h[36];
@@ -587,8 +606,11 @@ void aes68(uint32_t pb)
     case 80:
         ai[0] = s1;
         break;
-    case 90: case 91:
-        to_utf8(ai68[0], s1, sizeof(s1));
+    case 90: case 91: {                     /* fsel_(ex)input: C:'s path as its Linux path, given back as C:'s (D31) */
+        char t[512];
+        ot_fsel_drive(gem68_croot(), 'C');      /* (shown as C:, kept to it) */
+        to_utf8(ai68[0], t, sizeof(t));
+        gem68_path(t[0] ? t : "*.*", s1, sizeof(s1));
         to_utf8(ai68[1], s2, sizeof(s2));
         ai[0] = s1, ai[1] = s2;
         if (op == 91) {
@@ -596,6 +618,7 @@ void aes68(uint32_t pb)
             ai[2] = s3;
         }
         break;
+    }
     case 105:
         if (in[1] == WF_NAME || in[1] == WF_INFO) {
             to_utf8((uint32_t)(uint16_t)in[2] << 16 | (uint16_t)in[3], s1, 128);
@@ -638,10 +661,10 @@ void aes68(uint32_t pb)
         done = 1;
         break;
     case 124: {                             /* shel_find */
-        char path[512];
-        io[0] = !find_file(ai68[0], path, sizeof(path));
+        char path[512], aname[512];
+        io[0] = !find_file(ai68[0], path, sizeof(path), aname, sizeof(aname));
         if (io[0])
-            from_utf8(path, ai68[0], 128);
+            from_utf8(aname, ai68[0], 128);         /* (the Atari's name, C:...) */
         done = 1;
         break;
     }
@@ -740,7 +763,9 @@ void aes68(uint32_t pb)
         if (op == 80 && io[0])
             from_utf8(s1, ai68[0], strlen(s1) + 1);
         if ((op == 90 || op == 91) && io[0]) {
-            from_utf8(s1, ai68[0], strlen(s1) + 1 < 128 ? strlen(s1) + 1 : 128);
+            char c[600];
+            gem68_cname(s1, c, sizeof(c));
+            from_utf8(c, ai68[0], strlen(c) + 1 < 128 ? strlen(c) + 1 : 128);
             from_utf8(s2, ai68[1], 13);
         }
         if (op == 10 && io[0] >= 0)
@@ -926,10 +951,21 @@ void vdi68(uint32_t pb)
     for (int k = 0; k < 2 * npo && a_po; k++)
         ww(a_po + 2u * k, (uint16_t)po[k]);
     ww(a_c + 4, (uint16_t)npo), ww(a_c + 8, (uint16_t)nio);
+    static int vtrace = -1;                 /* GEM68TRACE=2: the VDI's calls too */
+    if (vtrace < 0)
+        vtrace = getenv("GEM68TRACE") && atoi(getenv("GEM68TRACE")) >= 2;
+    if (vtrace && op != 8 && op != 116)
+        fprintf(stderr, "GEM68: VDI %d/%d (in %d: %d %d) -> out %d: %d %d\n", op, c[5], nin, nin ? in[0] : 0,
+                nin > 1 ? in[1] : 0, nio, nio ? io[0] : 0, nio > 1 ? io[1] : 0);
     if (op == 1 || op == 100)
         ww(a_c + 12, (uint16_t)c[6]);
     if ((op == 1 || op == 100) && nio > 13 && a_io)
         ww(a_io + 2u * 13, 16);
+    /* a pixel's size: the ST high resolution's square 372 um, not the screen's 265 -- the same square pixel to a
+     * program drawing circles, and the size the ST's files were made at (1st Word Plus's IMG pictures, which it
+     * shows only at their own pixel size) */
+    if ((op == 1 || op == 100) && nio > 4 && a_io)
+        ww(a_io + 2u * 3, 372), ww(a_io + 2u * 4, 372);
     if (op == 102 && in[0] == 1 && nio > 4 && a_io)
         ww(a_io + 2u * 4, 4);
 }

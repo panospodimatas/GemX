@@ -155,6 +155,10 @@ int put_item(const struct item *it, const char *dir, int how)
         form_alert(1, _("[1][A folder cannot be put|into itself.][ OK ]"));
         return -1;
     }
+    if (it->folder && how != PUT_COPY && is_volume_path(from)) {    /* a drive's folder, the Atari's C: (~/Atari) */
+        form_alert(1, _("[1][That folder is a drive:|it stays where it is.|(Its files can go.)][ OK ]"));
+        return -1;
+    }
     join(to, sizeof(to), dir, name, "");
     if (!access(to, F_OK) || is_dir_path(to)) {
         if (!strcasecmp(dir, trash_dir)) {          /* the trash keeps both: "name (2)" (C9b5d) */

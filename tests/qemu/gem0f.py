@@ -9,7 +9,7 @@
 # as the first person over SSH, GEM.PRG /X starts the Desktop (/System/GEM/libexec/Desktop.gbx/
 # Desktop.prg, its gates' /T):
 #   - TOS4, the theme; the icon theme's pictures all read; the dock's pictures each its own;
-#   - the desktop's icons: the volumes GemX (/), Home, Applications and the Trash, in place of
+#   - the desktop's icons: the volumes GemX (/), Home, Applications, Atari C: (~/Atari, D31) and the Trash, in place of
 #     the ST's drives;
 #   - a double click on GemX opens a window of / -- D26's four root names alone; ^W closes it;
 #   - a double click on Home opens the person's folder (Documents, Downloads ...);
@@ -83,6 +83,7 @@ def up(m, what):
 
 
 def desktop_by_ssh(m):
+    base0.ssh('mkdir -p ~/Atari/GAMES', timeout=30)     # (C:'s window: a folder in it)
     start('%s /X %s +/T' % (GEM, DESKTOP), '/tmp/desk.out')
     text = wait_for('/tmp/desk.out', r'^DESKTOP: \d+ icons, the dock|^GEM: ended')
     time.sleep(2)
@@ -97,8 +98,8 @@ def desktop_by_ssh(m):
     check('the dock: each its own picture (%s)' % (pics[-1] if pics else '-'),
           pics and 'program' not in pics[-1] and 'drawn' not in pics[-1])
     icons = dict((n, (int(x), int(y))) for n, x, y in re.findall(r'^DESKTOP: icon (.+) at (\d+),(\d+)$', text, re.M))
-    check("the desktop's icons: the volumes GemX, Home, Applications and the Trash (%s)" % ', '.join(icons),
-          all(n in icons for n in ('GemX', 'Home', 'Applications', 'Trash')))
+    check("the desktop's icons: the volumes GemX, Home, Applications, Atari C: and the Trash (%s)" % ', '.join(icons),
+          all(n in icons for n in ('GemX', 'Home', 'Applications', 'Atari C:', 'Trash')))
     n = colours(shot(m, 'desktop'))
     check('the Desktop drawn on the display (%d colours)' % n, n > 16)
     if 'GemX' in icons:
@@ -123,6 +124,17 @@ def desktop_by_ssh(m):
               len(after) > 1 and 'Documents' in items and 'Downloads' in items, text[-300:])
         time.sleep(1)
         shot(m, 'desktop-home')
+        m.keys('ctrl', 'w')
+        wait_for('/tmp/desk.out', r'^DESKTOP: a window closed, 0 open', secs=20)
+    if 'Atari C:' in icons:                    # GEM68's C: (D31): ~/Atari
+        dclick(m, *icons['Atari C:'])
+        text = wait_for('/tmp/desk.out', r'^DESKTOP: window \d+ opened: /home/gate/Atari/', secs=20)
+        after = re.split(r'^DESKTOP: window \d+ opened: /home/gate/Atari/.*$', text, flags=re.M)
+        items = re.findall(r'^DESKTOP: window \d+ item (\S+) at', after[-1], re.M) if len(after) > 1 else []
+        check("a double click on Atari C:: a window of ~/Atari, GEM68's C: (%s)" % ', '.join(items[:12]),
+              len(after) > 1 and 'GAMES' in items, text[-300:])
+        time.sleep(1)
+        shot(m, 'desktop-atari')
         m.keys('ctrl', 'w')
         wait_for('/tmp/desk.out', r'^DESKTOP: a window closed, 0 open', secs=20)
     if 'Applications' in icons:

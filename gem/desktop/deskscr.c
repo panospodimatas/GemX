@@ -319,6 +319,8 @@ void item_info(void)
         form_alert(1, _("[1][That is not a name a file|can have.][ OK ]"));
     } else if (!access(to, F_OK)) {
         form_alert(1, _("[1][There is already an item|of that name there.][ OK ]"));
+    } else if (is_volume_path(path)) {             /* a drive's folder, the Atari's C: (~/Atari): its name stays */
+        form_alert(1, _("[1][That folder is a drive:|its name stays.][ OK ]"));
     } else if (rename(path, to)) {
         form_alert(1, _("[1][It could not be renamed.][ OK ]"));
     } else {

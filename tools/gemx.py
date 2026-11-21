@@ -210,7 +210,7 @@ def gem():
                  '-DM68K_EMULATE_040=0', '-DM68K_EMULATE_PMMU=0', '-DM68K_TRAP_HAS_CALLBACK=1',
                  '-DM68K_ILLG_HAS_CALLBACK=1']
     program([os.path.join(mus, 'm68kcpu.c'), ops, os.path.join(mus, 'softfloat', 'softfloat.c')] +
-            [os.path.join(GEM, 'gem68', n + '.c') for n in ('gem68', 'gemdos', 'bios', 'aes68', 'sound68', 'mint68', 'linea68')],
+            [os.path.join(GEM, 'gem68', n + '.c') for n in ('gem68', 'gemdos', 'drive68', 'bios', 'aes68', 'sound68', 'mint68', 'linea68')],
             os.path.join(out, 'GEM68.PRG'), ['-L' + out, '-Wl,-rpath-link,' + out, '-laes', '-lvdi', '-ltos', '-lm',
                                               '-lpthread', '-lasound'],
             flags=gem_flags() + m68k_defs + ['-I' + mus, '-I' + gen, '-I' + os.path.join(GEM, 'gem68'),

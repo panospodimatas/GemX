@@ -18,6 +18,9 @@ MINT68.TOS  tos.hyp coverage through GEM68's traps: Pgetpid; Fpipe, Fwrite, Frea
             Psignal's handler of the program's, called after Pkill; the Falcon's DSP: Dsp_ExecProg of a
             program answering each word + 1, Dsp_DoBlock both ways; Line-A: $A000, $A001 a pixel,
             $A002 it read back; says "MINT68 ok" or "MINT68 bad n"
+ESCAPE.TOS  C: and nothing more: through C:/OUTSIDE (the gate's link to ~/Documents) no
+            file read or made, no program run; ../../ stays on C:; C:/TEMP written;
+            says "ESCAPE ok" or "ESCAPE bad n"
 GEMWIN.PRG  appl_init; form_alert; graf_handle, v_opnvwk; a window, its work
             area filled white, "Atari on GemX" by v_gtext; evnt_keybd;
             closed, appl_exit
@@ -754,12 +757,104 @@ def mint68():
     return p.tos()
 
 
+def escape():
+    r"""ESCAPE.TOS: C: is a drive and nothing more -- through C:\OUTSIDE (a link the gate makes to ~/Documents) a
+    file is neither read (1) nor made (2), nor a program run (5: not HELLO's 3); "..\..\" stays on C: (3); C:\TEMP is
+    written and its file deleted (4)"""
+    p = Program()
+
+    def fopen(label, mode):
+        p.move_w_imm_push(mode)
+        p.pea_pc(label)
+        p.move_w_imm_push(0x3D)
+        p.trap(1)
+        p.addq_l_sp(8)
+
+    def fcreate(label):
+        p.move_w_imm_push(0)
+        p.pea_pc(label)
+        p.move_w_imm_push(0x3C)
+        p.trap(1)
+        p.addq_l_sp(8)
+
+    def fclose_d0():
+        p.move_w_d0_dn(3)
+        p.move_w_dn_push(3)
+        p.move_w_imm_push(0x3E)
+        p.trap(1)
+        p.addq_l_sp(4)
+
+    fopen('secret', 0)                      # 1: read through the link: refused
+    p.moveq(1, 7)
+    p.tst_l_d0()
+    p.b('pl', 'bad')
+    fcreate('made')                         # 2: made through the link: refused
+    p.moveq(2, 7)
+    p.tst_l_d0()
+    p.b('pl', 'bad')
+    fopen('climb', 0)                       # 3: ..\..\SECRET.TXT is C:\SECRET.TXT, not there
+    p.moveq(3, 7)
+    p.tst_l_d0()
+    p.b('pl', 'bad')
+    fcreate('inside')                       # 4: C:\TEMP: written, deleted
+    p.moveq(4, 7)
+    p.tst_l_d0()
+    p.b('mi', 'bad')
+    fclose_d0()
+    p.pea_pc('inside')
+    p.move_w_imm_push(0x41)
+    p.trap(1)
+    p.addq_l_sp(6)
+    p.moveq(4, 7)
+    p.tst_l_d0()
+    p.b('ne', 'bad')
+    p.move_l_imm_push(0)                    # 5: Pexec(0, C:\OUTSIDE\HELLO.TOS): not run (HELLO's 3 not its answer)
+    p.pea_pc('tail')
+    p.pea_pc('prog')
+    p.move_w_imm_push(0)
+    p.move_w_imm_push(0x4B)
+    p.trap(1)
+    p.lea_sp(16)
+    p.moveq(5, 7)
+    p.cmp_l_imm_d0(3)
+    p.b('eq', 'bad')
+    gemdos_print(p, 'ok')
+    pterm(p, 0)
+    p.label('bad')                          # d7 the step that failed
+    p.raw(0x0607, ord('0'))                 # addi.b #'0',d7
+    p.raw(0x13C7)                           # move.b d7,digit
+    p.abs32('digit')
+    gemdos_print(p, 'badmsg')
+    pterm(p, 1)
+    p.label('secret')
+    p.asciz('C:\\OUTSIDE\\SECRET.TXT')
+    p.label('made')
+    p.asciz('C:\\OUTSIDE\\MADE.TXT')
+    p.label('climb')
+    p.asciz('..\\..\\..\\SECRET.TXT')
+    p.label('inside')
+    p.asciz('C:\\TEMP\\INSIDE.TXT')
+    p.label('prog')
+    p.asciz('C:\\OUTSIDE\\HELLO.TOS')
+    p.label('tail')
+    p.dc_b(bytes(2))
+    p.label('ok')
+    p.asciz('ESCAPE ok\r\n')
+    p.label('badmsg')
+    p.asciz(b'ESCAPE bad ')
+    p.code[-1:] = b''                       # the digit goes where the NUL was
+    p.label('digit')
+    p.asciz(b'?\r\n')
+    p.even()
+    return p.tos()
+
+
 if __name__ == '__main__':
     out = pathlib.Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     progs = (('HELLO.TOS', hello), ('FILES.TOS', files), ('SYS.TOS', sys_tos), ('FALCON.TOS', falcon),
              ('SPEED.TOS', speed), ('GEMWIN.PRG', gemwin), ('TONE68.TOS', tone68), ('DIR.TOS', dir_tos),
-             ('MINT68.TOS', mint68))
+             ('MINT68.TOS', mint68), ('ESCAPE.TOS', escape))
     for name, make in progs:
         (out / name).write_bytes(make())
     print(f'mkprogs: {len(progs)} programs in {out}')

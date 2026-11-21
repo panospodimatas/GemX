@@ -62,7 +62,7 @@ def prototypes(text):
 
 def split_param(p):
     p = p.strip()
-    m = re.match(r'^(.*?)(\w+)\s*(\[\s*\d*\s*\])?$', p)
+    m = re.match(r'^(.*?)(\w+)\s*(\[[^\]]*\])?$', p)     # (an array's size any expression: [3 * 256])
     if not m:
         return p, ''
     typ = m.group(1).strip()
