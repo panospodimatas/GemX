@@ -313,11 +313,12 @@ def console(machine):
 def screen_options(machine):
     """The command line's part for the boot screen (init/bootscreen.c): no cursor on the screen's console;
     where the console is the screen (the Mac mini), the kernel quiet there too (errors only; the whole log
-    in dmesg and BOOTLOG) -- with fbcon's deferred takeover, nothing but the firmware's picture, then
-    GemX's, until the Desktop."""
+    in dmesg and BOOTLOG), and INIT's lines go into the kernel's log, all of them (printk.devkmsg=on: no
+    rate limit) -- with fbcon's deferred takeover, nothing but the firmware's picture, then GemX's, until
+    the Desktop."""
     o = 'vt.global_cursor_default=0'
     if console(machine).startswith('tty0'):
-        o += ' quiet loglevel=3'
+        o += ' quiet loglevel=3 printk.devkmsg=on'
     return o
 UPDATE_VERSION = '0.8.1'
 
@@ -458,11 +459,19 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
 
 def main(argv):
     if not argv or argv[0] not in ('boot0', 'disk0', 'base0', 'dev0', 'mac0', 'update') or (argv[0] == 'update' and len(argv) < 2):
-        die('usage: mkdisk.py boot0|disk0|base0 [MACHINE] | update OUT.UPD [MACHINE]')
+        die('usage: mkdisk.py boot0|disk0|base0|dev0 [MACHINE] | mac0 [MACHINE [CONSOLE]] | update OUT.UPD [MACHINE]')
     {'boot0': boot0, 'disk0': disk0, 'base0': base0, 'update': update,
      'dev0': lambda *a: base0(*a, name='dev0', developer=True),
-     'mac0': lambda m='macmini2014': base0(m, name='mac0' if m == 'macmini2014' else 'mac0-' + m, gem=True,
-                                           data_mb=1024, swap_mb=512)}[argv[0]](*argv[1:])
+     'mac0': mac0}[argv[0]](*argv[1:])
+
+
+def mac0(m='macmini2014', con=None):
+    """the Mac mini's stick (mac0, mac1); for QEMU 'mac0 qemu' (mac1's dry run), and 'mac0 qemu tty0' with
+    the Mac's screen console (boot2: INIT's lines kept off the screen) -- out/mac0-qemu[-tty0]"""
+    if con:
+        CONSOLES[m] = con
+    return base0(m, name='mac0' if m == 'macmini2014' else 'mac0-' + m + ('-' + con if con else ''), gem=True,
+                 data_mb=1024, swap_mb=512)
 
 
 if __name__ == '__main__':

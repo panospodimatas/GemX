@@ -7,7 +7,8 @@
  *   1. the kernel's file systems: /proc, /sys, /dev (devtmpfs), /dev/pts, /dev/shm, /run
  *      Then the boot screen (/System/libexec/bootscreen): the firmware's framebuffer first, the GPU's card
  *      once the modules bring its driver; GEM.PRG takes the screen from it, or, with GEM off, INIT ends
- *      it before "ready".
+ *      it before "ready".  Where the console is the screen (a VT), INIT's lines go into the kernel's log
+ *      meanwhile (console_to_log), so no text reaches the screen.
  *   2. the modules: every device's MODALIAS matched against /System/Modules/modules.alias, the
  *      module and what it depends on (modules.dep) loaded with finit_module; again while new
  *      devices appear.  No kmod, no helper the kernel starts (CONFIG_MODPROBE_PATH is empty).
@@ -80,6 +81,7 @@
 #include <time.h>
 #include <unistd.h>
 #include <sound/asound.h>
+#include "console.h"
 
 #ifndef FS_CASEFOLD_FL
 #define FS_CASEFOLD_FL 0x40000000
@@ -152,6 +154,39 @@ static int write_file(const char *path, const char *text)
 	n = write(fd, text, strlen(text));
 	close(fd);
 	return n == (ssize_t)strlen(text) ? 0 : -1;
+}
+
+/* Where the console is the screen (a VT: the Mac mini's console=tty0) and the boot screen is there, INIT's
+ * lines and its children's go into the kernel's log (dmesg, the boot log's kernel.log) instead: nothing is
+ * written to the screen's console, so fbcon's deferred takeover never comes and the pictures stay, the
+ * firmware's, the boot program's, bootscreen's, until GEM.PRG's.  (printk.devkmsg=on on that command line,
+ * tools/mkdisk.py: every line kept; the kernel's loglevel=3 keeps them off the screen.)  Returns 1 if so. */
+static int console_to_log(const char *bootscreen)
+{
+	int fd;
+
+	if (access(bootscreen, X_OK) || !console_is_screen())
+		return 0;
+	if ((fd = open("/dev/kmsg", O_WRONLY | O_CLOEXEC)) < 0)
+		return 0;
+	fflush(stdout);
+	dup2(fd, 1);
+	dup2(fd, 2);
+	close(fd);
+	return 1;
+}
+
+/* the console back on INIT's output (with GEM off, once the boot screen has ended) */
+static void console_back(void)
+{
+	int fd = open("/dev/console", O_WRONLY | O_NOCTTY | O_CLOEXEC);
+
+	if (fd < 0)
+		return;
+	fflush(stdout);
+	dup2(fd, 1);
+	dup2(fd, 2);
+	close(fd);
 }
 
 /* a program started, not waited for: its pid, or -1.  Its input is /dev/null (the account tool
@@ -384,9 +419,40 @@ static void load_deps(const char *name, int depth)
 		fclose(f);
 }
 
+/* the module's parameters from the kernel's command line (MODULE.PARAM=VALUE, as modprobe takes them;
+ * '-' and '_' the same in the name), space-separated into out; quoted values kept whole */
+static void module_params(const char *name, char *out, size_t len)
+{
+	char line[4096];
+	size_t n = strlen(name), o = 0;
+
+	out[0] = 0;
+	if (read_file("/proc/cmdline", line, sizeof(line)))
+		return;
+	for (char *p = line; *p; ) {
+		while (*p == ' ')
+			p++;
+		char *t = p;
+		int quoted = 0;
+		while (*p && (quoted || *p != ' '))
+			quoted ^= *p++ == '"';
+		size_t tl = (size_t)(p - t), k;
+		for (k = 0; k < n && k < tl; k++)
+			if (t[k] != name[k] && !((t[k] == '-' || t[k] == '_') && (name[k] == '-' || name[k] == '_')))
+				break;
+		if (k == n && tl > n + 1 && t[n] == '.' && o + tl - n + 1 < len) {
+			if (o)
+				out[o++] = ' ';
+			memcpy(out + o, t + n + 1, tl - n - 1);
+			o += tl - n - 1;
+			out[o] = 0;
+		}
+	}
+}
+
 static int load_module(const char *mod, int depth)
 {
-	char name[100], path[200];
+	char name[100], path[200], params[512];
 	int fd, r;
 
 	snprintf(name, sizeof(name), "%s", mod);
@@ -399,14 +465,15 @@ static int load_module(const char *mod, int depth)
 		say("module %s: %s", name, strerror(errno));
 		return -1;
 	}
-	r = syscall(SYS_finit_module, fd, "", 0);
+	module_params(name, params, sizeof(params));
+	r = syscall(SYS_finit_module, fd, params, 0);
 	close(fd);
 	if (r && errno != EEXIST) {
 		say("module %s: %s", name, strerror(errno));
 		problems++;
 		return -1;
 	}
-	say("module %s", name);
+	say("module %s%s%s", name, params[0] ? " " : "", params);
 	nloaded++;
 	return 0;
 }
@@ -1476,7 +1543,8 @@ int main(int argc, char **argv)
 	/* 1. the kernel's file systems; the console's messages kept to errors */
 	kernel_fs();
 	write_file("/proc/sys/kernel/printk", "3");
-	say("start");
+	int logged = console_to_log(BOOTSCREEN);
+	say("start%s", logged ? " (its lines in the kernel's log while the boot screen shows)" : "");
 
 	/* the boot screen at once, on the firmware's framebuffer; it follows the display to the GPU's card
 	 * when the modules bring its driver (bootscreen: GEM.PRG takes the screen from it, or INIT ends it
@@ -1567,6 +1635,8 @@ int main(int argc, char **argv)
 		while (waitpid(boot_pid, NULL, 0) < 0 && errno == EINTR)
 			;
 	}
+	if (logged && !servers[2].on)
+		console_back();
 	if (problems)
 		say("ready, %d steps failed", problems);
 	else

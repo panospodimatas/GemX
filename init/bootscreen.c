@@ -40,6 +40,7 @@
 #define IMAGE		"/System/share/boot/boot.img"
 #define BOOTSCREEN_SECS	180		/* at most: GEM.PRG normally takes the screen well before */
 #define WAIT_SECS	30		/* for a card at start, and for the GPU's after the firmware's went */
+#define TICKS		50		/* looks per second: for a card, at the screen */
 #define EFIVARS		"/sys/firmware/efi/efivars"
 #define BOOT_NOTE	EFIVARS "/GemXBoot-8a3c51e2-4d6b-4f0e-9b27-31c6e45a70d8"	/* boot/gemxboot.c's */
 
@@ -135,6 +136,30 @@ static int find_output(int fd, struct output *o)
 	res.count_fbs = 0;
 	if (drm(fd, DRM_IOCTL_MODE_GETRESOURCES, &res) < 0)
 		return -1;
+	/* first the CRTC already lit -- the firmware's mode, which simpledrm shows and the GPU's driver keeps
+	 * (i915 reads it back) -- and a connector on it, asked without a probe (count_modes 1: the kernel
+	 * answers from what it knows; 0 would make it read every port's EDID, hundreds of ms on the Mac
+	 * mini's DisplayPort and HDMI): the picture then goes up as a new buffer in the same mode, no mode set
+	 * and so no black frame, as soon as the card is there */
+	for (unsigned j = 0; j < res.count_crtcs; j++) {
+		struct drm_mode_crtc gc = { .crtc_id = crtcs[j] };
+		if (drm(fd, DRM_IOCTL_MODE_GETCRTC, &gc) < 0 || !gc.mode_valid || !gc.mode.hdisplay || !gc.mode.vdisplay)
+			continue;
+		for (unsigned i = 0; i < res.count_connectors; i++) {
+			struct drm_mode_modeinfo one;
+			struct drm_mode_get_connector c = { .connector_id = conns[i], .count_modes = 1,
+							    .modes_ptr = (uintptr_t)&one };
+			if (drm(fd, DRM_IOCTL_MODE_GETCONNECTOR, &c) < 0 || !c.encoder_id)
+				continue;
+			struct drm_mode_get_encoder e = { .encoder_id = c.encoder_id };
+			if (drm(fd, DRM_IOCTL_MODE_GETENCODER, &e) == 0 && e.crtc_id == crtcs[j]) {
+				o->conn = c.connector_id;
+				o->crtc = crtcs[j];
+				o->mode = gc.mode;
+				return 0;
+			}
+		}
+	}
 	for (unsigned i = 0; i < res.count_connectors; i++) {
 		struct drm_mode_get_connector c = { .connector_id = conns[i] };
 		struct drm_mode_modeinfo modes[64];
@@ -190,6 +215,10 @@ static void draw(uint32_t *dst, unsigned pitch, unsigned w, unsigned h, const ui
 		dw = (unsigned)((uint64_t)iw * h / ih);
 	}
 	unsigned ox = (w - dw) / 2, oy = (h - dh) / 2;
+	unsigned *col = malloc((size_t)dw * sizeof(*col));	/* each column's source column, once (no division per pixel) */
+
+	for (unsigned x = 0; col && x < dw; x++)
+		col[x] = (unsigned)((uint64_t)x * iw / dw);
 	for (unsigned y = 0; y < h; y++) {
 		uint32_t *row = (uint32_t *)((char *)dst + (size_t)y * pitch);
 		if (y < oy || y >= oy + dh) {
@@ -197,9 +226,12 @@ static void draw(uint32_t *dst, unsigned pitch, unsigned w, unsigned h, const ui
 			continue;
 		}
 		const uint32_t *src = img + (size_t)((uint64_t)(y - oy) * ih / dh) * iw;
-		for (unsigned x = 0; x < w; x++)
-			row[x] = x < ox || x >= ox + dw ? 0 : src[(uint64_t)(x - ox) * iw / dw];
+		memset(row, 0, (size_t)ox * 4);
+		for (unsigned x = 0; x < dw; x++)
+			row[ox + x] = src[col ? col[x] : (unsigned)((uint64_t)x * iw / dw)];
+		memset(row + ox + dw, 0, (size_t)(w - ox - dw) * 4);
 	}
+	free(col);
 }
 
 struct shown {
@@ -264,7 +296,7 @@ int main(int argc, char **argv)
 	unsigned iw, ih;
 	uint32_t *img = load(path, &iw, &ih);
 	struct shown sh = { .fd = -1 };
-	struct timespec tick = { 0, 100 * 1000 * 1000 };
+	struct timespec tick = { 0, 1000 * 1000 * 1000 / TICKS };	/* (a new card seen within 20 ms) */
 	int waited = 0;
 
 	if (!img) {
@@ -275,11 +307,11 @@ int main(int argc, char **argv)
 	signal(SIGINT, on_term);
 	if (argc < 2 && getuid() == 0)		/* INIT's start (a person's run: the picture alone) */
 		boot_note();
-	for (int n = 0; !stop && n < BOOTSCREEN_SECS * 10; n++) {
+	for (int n = 0; !stop && n < BOOTSCREEN_SECS * TICKS; n++) {
 		if (sh.fd < 0) {
 			/* no card yet, or the firmware's went (the GPU's driver taking over): the next one */
 			if (show(img, iw, ih, &sh) != 0) {
-				if (++waited > WAIT_SECS * 10)
+				if (++waited > WAIT_SECS * TICKS)
 					break;
 				nanosleep(&tick, NULL);
 				continue;

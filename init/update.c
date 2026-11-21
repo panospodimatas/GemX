@@ -86,6 +86,7 @@
 #include <openssl/evp.h>
 
 #include "sysseal.h"
+#include "console.h"
 
 #define STATE_DIR	"/var/db/update"
 #define STATE		STATE_DIR "/state"
@@ -133,7 +134,7 @@ static void say(const char *fmt, ...)
 	vsnprintf(msg, sizeof(msg), fmt, ap);
 	va_end(ap);
 	if (background) {
-		int c = open("/dev/console", O_WRONLY | O_NOCTTY | O_CLOEXEC);
+		int c = console_open();	/* (the kernel's log where the console is the screen: console.h) */
 		if (c >= 0) {
 			dprintf(c, "GemX UPDATE: %s\n", msg);
 			close(c);

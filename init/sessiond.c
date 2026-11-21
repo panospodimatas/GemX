@@ -43,6 +43,7 @@
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
+#include "console.h"
 
 #define SOCK		"/run/session.sock"
 #define INIT_CTL	"/run/init.ctl"
@@ -60,7 +61,7 @@ static void say(const char *fmt, ...)
 {
 	va_list ap;
 	char buf[512];
-	int fd = open("/dev/console", O_WRONLY | O_NOCTTY | O_CLOEXEC);
+	int fd = console_open();		/* (the kernel's log where the console is the screen: console.h) */
 
 	va_start(ap, fmt);
 	vsnprintf(buf, sizeof(buf), fmt, ap);
