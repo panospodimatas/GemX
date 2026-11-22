@@ -1,0 +1,66 @@
+# e2fsprogs (e2fsprogs) in lv: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lv\n"
+
+# from: KDE KIO
+msgid ","
+msgstr ", "
+
+# from: LibreOffice
+msgid "Abort"
+msgstr "Pārtraukt"
+
+# from: GTK 3
+msgid "Clear"
+msgstr "Attīrīt"
+
+# from: KDE Frameworks
+msgid "Continue"
+msgstr "Turpināt"
+
+# from: KDE KIO
+msgid "Copying "
+msgstr "Kopē"
+
+# from: GTK 3
+msgid "Create"
+msgstr "Izveidot"
+
+# from: Xfce xfce4-panel
+msgid "Expand"
+msgstr "Izplest"
+
+# from: Xfce xfce4-panel
+msgid "Primary"
+msgstr "Primārais"
+
+# from: KDE Dolphin
+msgid "Split"
+msgstr "Sadalīt"
+
+# from: Xfce thunar
+msgid "Unlink"
+msgstr "Saites dzēšana"
+
+# from: Debian Installer
+msgid "no"
+msgstr "nē"
+
+# from: Debian Installer
+msgid "no\n"
+msgstr "nē"
+
+# from: Geany
+msgid "project"
+msgstr "projekts"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "jā"
+
+# from: LibreOffice
+msgid "yes\n"
+msgstr "jā"

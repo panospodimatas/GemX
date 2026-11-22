@@ -1,0 +1,66 @@
+# e2fsprogs (e2fsprogs) in gl: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: gl\n"
+
+# from: Gnumeric
+msgid ","
+msgstr ", "
+
+# from: LibreOffice
+msgid "Abort"
+msgstr "Interromper"
+
+# from: GTK 3
+msgid "Clear"
+msgstr "Limpar"
+
+# from: KDE Frameworks
+msgid "Continue"
+msgstr "Continuar"
+
+# from: KDE KIO
+msgid "Copying "
+msgstr "Copiando"
+
+# from: GTK 3
+msgid "Create"
+msgstr "Crear"
+
+# from: Xfce xfce4-panel
+msgid "Expand"
+msgstr "Expandir"
+
+# from: Xfce xfce4-panel
+msgid "Primary"
+msgstr "Primaria"
+
+# from: KDE Dolphin
+msgid "Split"
+msgstr "Dividir"
+
+# from: Xfce thunar
+msgid "Unlink"
+msgstr "Desligar"
+
+# from: Debian Installer
+msgid "no"
+msgstr "non"
+
+# from: Debian Installer
+msgid "no\n"
+msgstr "non"
+
+# from: Geany
+msgid "project"
+msgstr "Proxecto"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "si"
+
+# from: LibreOffice
+msgid "yes\n"
+msgstr "si"

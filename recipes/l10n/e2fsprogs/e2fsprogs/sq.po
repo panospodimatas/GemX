@@ -1,0 +1,62 @@
+# e2fsprogs (e2fsprogs) in sq: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sq\n"
+
+# from: KDE KIO
+msgid ","
+msgstr ", "
+
+# from: LibreOffice
+msgid "Abort"
+msgstr "Ndërprerje"
+
+# from: GTK 3
+msgid "Clear"
+msgstr "Pastro"
+
+# from: KDE Frameworks
+msgid "Continue"
+msgstr "Vazhdo"
+
+# from: KDE KIO
+msgid "Copying "
+msgstr "Po kopjohet"
+
+# from: Xfce thunar
+msgid "Create"
+msgstr "Krijoje"
+
+# from: Xfce xfce4-panel
+msgid "Expand"
+msgstr "Zgjeroje"
+
+# from: Xfce xfce4-panel
+msgid "Primary"
+msgstr "Parësor"
+
+# from: KDE Dolphin
+msgid "Split"
+msgstr "Ndaj"
+
+# from: Xfce thunar
+msgid "Unlink"
+msgstr "Çlidhe"
+
+# from: Debian Installer
+msgid "no"
+msgstr "jo"
+
+# from: Debian Installer
+msgid "no\n"
+msgstr "jo"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "po"
+
+# from: LibreOffice
+msgid "yes\n"
+msgstr "po"

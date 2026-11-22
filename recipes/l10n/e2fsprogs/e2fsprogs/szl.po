@@ -1,0 +1,38 @@
+# e2fsprogs (e2fsprogs) in szl: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: szl\n"
+
+# from: LibreOffice
+msgid "Abort"
+msgstr "Pociep"
+
+# from: LibreOffice
+msgid "Clear"
+msgstr "Wysnoż"
+
+# from: LibreOffice
+msgid "Continue"
+msgstr "Dalij"
+
+# from: LibreOffice
+msgid "Expand"
+msgstr "Rozwiń"
+
+# from: Ubuntu Ubiquity
+msgid "Primary"
+msgstr "Bazowo"
+
+# from: LibreOffice
+msgid "Split"
+msgstr "Podziel"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "ja"
+
+# from: LibreOffice
+msgid "yes\n"
+msgstr "ja"

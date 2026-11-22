@@ -1,0 +1,46 @@
+# e2fsprogs (e2fsprogs) in fi: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fi\n"
+
+# from: Gnumeric
+msgid ","
+msgstr ", "
+
+# from: LibreOffice
+msgid "Abort"
+msgstr "Peruuta"
+
+# from: GTK 3
+msgid "Clear"
+msgstr "Tyhjennä"
+
+# from: LibreOffice
+msgid "Continue"
+msgstr "Jatka"
+
+# from: GTK 3
+msgid "Create"
+msgstr "Luo"
+
+# from: Gnumeric
+msgid "Expand"
+msgstr "Laajenna"
+
+# from: Xfce xfce4-panel
+msgid "Primary"
+msgstr "Ensisijainen"
+
+# from: LibreOffice
+msgid "Split"
+msgstr "Jaa"
+
+# from: Xfce thunar
+msgid "Unlink"
+msgstr "Poista linkitys"
+
+# from: Geany
+msgid "project"
+msgstr "projekti"

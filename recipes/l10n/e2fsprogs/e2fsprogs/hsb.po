@@ -1,0 +1,38 @@
+# e2fsprogs (e2fsprogs) in hsb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hsb\n"
+
+# from: LibreOffice
+msgid "Abort"
+msgstr "Přetorhnyć"
+
+# from: KDE Frameworks
+msgid "Clear"
+msgstr "Wuprózdnić"
+
+# from: KDE KIO
+msgid "Continue"
+msgstr "Pokročować"
+
+# from: KDE KIO
+msgid "Copying "
+msgstr "Kopěruju"
+
+# from: LibreOffice
+msgid "Expand"
+msgstr "Pokazać"
+
+# from: KDE Dolphin
+msgid "Split"
+msgstr "Dźělić"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "haj"
+
+# from: LibreOffice
+msgid "yes\n"
+msgstr "haj"

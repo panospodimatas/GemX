@@ -1,0 +1,66 @@
+# e2fsprogs (e2fsprogs) in he: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: he\n"
+
+# from: KDE KIO
+msgid ","
+msgstr ", "
+
+# from: LibreOffice
+msgid "Abort"
+msgstr "ויתור"
+
+# from: GTK 3
+msgid "Clear"
+msgstr "פינוי"
+
+# from: KDE Frameworks
+msgid "Continue"
+msgstr "המשך"
+
+# from: KDE KIO
+msgid "Copying "
+msgstr "העתקה"
+
+# from: GTK 3
+msgid "Create"
+msgstr "יצירה"
+
+# from: Xfce xfce4-panel
+msgid "Expand"
+msgstr "הרחב"
+
+# from: Xfce xfce4-panel
+msgid "Primary"
+msgstr "ראשי"
+
+# from: KDE Dolphin
+msgid "Split"
+msgstr "פיצול"
+
+# from: Xfce thunar
+msgid "Unlink"
+msgstr "בטל קישור"
+
+# from: Debian Installer
+msgid "no"
+msgstr "לא"
+
+# from: Debian Installer
+msgid "no\n"
+msgstr "לא"
+
+# from: Geany
+msgid "project"
+msgstr "מיזם"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "כן"
+
+# from: LibreOffice
+msgid "yes\n"
+msgstr "כן"

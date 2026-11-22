@@ -1,0 +1,34 @@
+# e2fsprogs (e2fsprogs) in dsb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: dsb\n"
+
+# from: LibreOffice
+msgid "Abort"
+msgstr "Pśetergnuś"
+
+# from: LibreOffice
+msgid "Clear"
+msgstr "Wulašowaś"
+
+# from: LibreOffice
+msgid "Continue"
+msgstr "Pókšacowaś"
+
+# from: LibreOffice
+msgid "Expand"
+msgstr "Pokazaś"
+
+# from: LibreOffice
+msgid "Split"
+msgstr "Rozdźěliś"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "jo"
+
+# from: LibreOffice
+msgid "yes\n"
+msgstr "jo"

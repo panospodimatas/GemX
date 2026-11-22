@@ -1,0 +1,26 @@
+# e2fsprogs (e2fsprogs) in cnr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cnr\n"
+
+# from: KDE KIO
+msgid ","
+msgstr ", "
+
+# from: KDE Frameworks
+msgid "Clear"
+msgstr "Očisti"
+
+# from: KDE Frameworks
+msgid "Continue"
+msgstr "Nastavi"
+
+# from: KDE KIO
+msgid "Copying "
+msgstr "Kopiranje"
+
+# from: KDE Dolphin
+msgid "Split"
+msgstr "Podijeli"

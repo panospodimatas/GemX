@@ -1,0 +1,66 @@
+# e2fsprogs (e2fsprogs) in sk: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sk\n"
+
+# from: KDE KIO
+msgid ","
+msgstr ", "
+
+# from: LibreOffice
+msgid "Abort"
+msgstr "Prerušiť"
+
+# from: GTK 3
+msgid "Clear"
+msgstr "Vymazať"
+
+# from: KDE Frameworks
+msgid "Continue"
+msgstr "Pokračovať"
+
+# from: KDE KIO
+msgid "Copying "
+msgstr "Kopíruje sa"
+
+# from: GTK 3
+msgid "Create"
+msgstr "Vytvoriť"
+
+# from: Xfce xfce4-panel
+msgid "Expand"
+msgstr "Roztiahnuť"
+
+# from: Xfce xfce4-panel
+msgid "Primary"
+msgstr "Hlavný"
+
+# from: KDE Dolphin
+msgid "Split"
+msgstr "Rozdeliť"
+
+# from: Xfce thunar
+msgid "Unlink"
+msgstr "Odpojiť"
+
+# from: Debian Installer
+msgid "no"
+msgstr "nie"
+
+# from: Debian Installer
+msgid "no\n"
+msgstr "nie"
+
+# from: Geany
+msgid "project"
+msgstr "projekt"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "áno"
+
+# from: LibreOffice
+msgid "yes\n"
+msgstr "áno"

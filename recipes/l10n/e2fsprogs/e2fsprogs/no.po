@@ -1,0 +1,58 @@
+# e2fsprogs (e2fsprogs) in no: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: no\n"
+
+# from: Gnumeric
+msgid ","
+msgstr ", "
+
+# from: LibreOffice
+msgid "Abort"
+msgstr "Avbryt"
+
+# from: GTK 3
+msgid "Clear"
+msgstr "Tøm"
+
+# from: LibreOffice
+msgid "Continue"
+msgstr "Fortsett"
+
+# from: GTK 3
+msgid "Create"
+msgstr "Lag"
+
+# from: Gnumeric
+msgid "Expand"
+msgstr "Utvid"
+
+# from: Xfce xfce4-panel
+msgid "Primary"
+msgstr "Primær"
+
+# from: LibreOffice
+msgid "Split"
+msgstr "Del"
+
+# from: Xfce thunar
+msgid "Unlink"
+msgstr "Koble fra"
+
+# from: Debian Installer
+msgid "no"
+msgstr "nei"
+
+# from: Debian Installer
+msgid "no\n"
+msgstr "nei"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "ja"
+
+# from: LibreOffice
+msgid "yes\n"
+msgstr "ja"

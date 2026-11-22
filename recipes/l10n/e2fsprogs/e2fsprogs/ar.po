@@ -1,0 +1,58 @@
+# e2fsprogs (e2fsprogs) in ar: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+# from: LibreOffice
+msgid "Abort"
+msgstr "أجهض"
+
+# from: GTK 3
+msgid "Clear"
+msgstr "امسح"
+
+# from: LibreOffice
+msgid "Continue"
+msgstr "تابع"
+
+# from: GTK 3
+msgid "Create"
+msgstr "أنشئ"
+
+# from: Xfce xfce4-panel
+msgid "Expand"
+msgstr "افرد"
+
+# from: Xfce xfce4-panel
+msgid "Primary"
+msgstr "رئيسي"
+
+# from: LibreOffice
+msgid "Split"
+msgstr "اقسم"
+
+# from: Xfce thunar
+msgid "Unlink"
+msgstr "فك الارتباط"
+
+# from: Debian Installer
+msgid "no"
+msgstr "لا"
+
+# from: Debian Installer
+msgid "no\n"
+msgstr "لا"
+
+# from: Geany
+msgid "project"
+msgstr "مشروع"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "نعم"
+
+# from: LibreOffice
+msgid "yes\n"
+msgstr "نعم"

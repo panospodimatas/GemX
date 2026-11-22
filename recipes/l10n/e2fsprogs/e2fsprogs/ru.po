@@ -1,0 +1,62 @@
+# e2fsprogs (e2fsprogs) in ru: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+# from: Gnumeric
+msgid ","
+msgstr ", "
+
+# from: LibreOffice
+msgid "Abort"
+msgstr "Прервать"
+
+# from: GTK 3
+msgid "Clear"
+msgstr "Очистить"
+
+# from: LibreOffice
+msgid "Continue"
+msgstr "Продолжить"
+
+# from: GTK 3
+msgid "Create"
+msgstr "Создать"
+
+# from: Gnumeric
+msgid "Expand"
+msgstr "Расширить"
+
+# from: Xfce xfce4-panel
+msgid "Primary"
+msgstr "Основной"
+
+# from: LibreOffice
+msgid "Split"
+msgstr "Разбить"
+
+# from: Xfce thunar
+msgid "Unlink"
+msgstr "Отвязать"
+
+# from: Debian Installer
+msgid "no"
+msgstr "нет"
+
+# from: Debian Installer
+msgid "no\n"
+msgstr "нет"
+
+# from: Geany
+msgid "project"
+msgstr "проект"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "Да"
+
+# from: LibreOffice
+msgid "yes\n"
+msgstr "Да"

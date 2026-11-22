@@ -1,0 +1,54 @@
+# e2fsprogs (e2fsprogs) in cy: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cy\n"
+
+# from: LibreOffice
+msgid "Abort"
+msgstr "Atal"
+
+# from: GTK 3
+msgid "Clear"
+msgstr "Clirio"
+
+# from: KDE KIO
+msgid "Continue"
+msgstr "Parhau"
+
+# from: KDE KIO
+msgid "Copying "
+msgstr "Yn Copïo"
+
+# from: Xfce libxfce4ui
+msgid "Create"
+msgstr "Creu"
+
+# from: LibreOffice
+msgid "Expand"
+msgstr "Ehangu"
+
+# from: Debian Installer
+msgid "Primary"
+msgstr "Cynradd"
+
+# from: LibreOffice
+msgid "Split"
+msgstr "Hollti"
+
+# from: Debian Installer
+msgid "no"
+msgstr "na"
+
+# from: Debian Installer
+msgid "no\n"
+msgstr "na"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "iawn"
+
+# from: LibreOffice
+msgid "yes\n"
+msgstr "iawn"

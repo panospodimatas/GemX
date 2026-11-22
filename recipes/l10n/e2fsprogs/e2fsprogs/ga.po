@@ -1,0 +1,54 @@
+# e2fsprogs (e2fsprogs) in ga: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ga\n"
+
+# from: KDE KIO
+msgid ","
+msgstr ", "
+
+# from: LibreOffice
+msgid "Abort"
+msgstr "Tobscoir"
+
+# from: GTK 3
+msgid "Clear"
+msgstr "Glan"
+
+# from: KDE KIO
+msgid "Continue"
+msgstr "Lean ar Aghaidh"
+
+# from: KDE KIO
+msgid "Copying "
+msgstr "Ag cóipeáil"
+
+# from: LibreOffice
+msgid "Expand"
+msgstr "Leathnaigh"
+
+# from: GNOME Settings
+msgid "Primary"
+msgstr "Príomhúil"
+
+# from: KDE Dolphin
+msgid "Split"
+msgstr "Roinn"
+
+# from: Debian Installer
+msgid "no"
+msgstr "níl"
+
+# from: Debian Installer
+msgid "no\n"
+msgstr "níl"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "tá"
+
+# from: LibreOffice
+msgid "yes\n"
+msgstr "tá"
