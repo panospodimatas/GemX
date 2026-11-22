@@ -421,8 +421,14 @@ static void setup_os(void)
     wl(SYSVARS + 0x1A0, jar);
     static const struct { const char *id; uint32_t v; } cookies[] = {
         { "_CPU", 30 }, { "_MCH", 0x00030000 }, { "_VDO", 0x00030000 }, { "_SND", 0x17 }, { "_AKP", 0 },
-        { "_FDC", 0x01415443 }, { "_FPU", 0x00040000 },
+        { "_FDC", 0x01415443 }, { "_FPU", 0x00040000 }, { "NVDI", OSAREA + 0x40 },
     };
+    /* NVDI 5's: the VDI's fonts are vector ones, FreeType's (gem/lib/vdi/vdix.c answers NVDI's font calls) -- what
+     * programs look for before they ask for them (Papyrus: "Font family not present" without it).  NVDI_STRUC:
+     * its version (BCD), its date (DDMMYYYY, BCD), its configuration (GDOS on) */
+    ww(OSAREA + 0x40, 0x0500);
+    wl(OSAREA + 0x42, 0x01012026);
+    ww(OSAREA + 0x46, 0x0001);
     for (size_t k = 0; k < sizeof(cookies) / sizeof(cookies[0]); k++, jar += 8) {
         memcpy(G.mem + jar, cookies[k].id, 4);
         wl(jar + 4, cookies[k].v);

@@ -31,6 +31,17 @@
 
 /* ---- a parameter block's pointers and longs ------------------------------------------------------------- */
 
+/* a big-endian word and long (Speedo's headers are) */
+static void be16(uint8_t *p, int v)
+{
+	p[0] = (uint8_t)(v >> 8), p[1] = (uint8_t)v;
+}
+
+static void be32(uint8_t *p, long v)
+{
+	p[0] = (uint8_t)(v >> 24), p[1] = (uint8_t)(v >> 16), p[2] = (uint8_t)(v >> 8), p[3] = (uint8_t)v;
+}
+
 static void *ptr_at(const short *c)
 {
 	uint64_t a = (uint16_t)c[0] | (uint64_t)(uint16_t)c[1] << 16 | (uint64_t)(uint16_t)c[2] << 32 |
@@ -525,6 +536,13 @@ static void font_call(struct ws *w, short op, short sub, short *c, short *in, sh
 			 char file_name1[200], file_name2[200], file_name3[200]; short pt_cnt, pt_sizes[64]; } *x = ptr_at(c + 7);
 		short nin[1] = { in[2] > 0 ? in[2] : 1 }, nc[16] = { 130, 0, 0, 1, 0, 0, c[6] }, nio[40];
 		vdi_text(w, 130, 0, nc, nin, pt, nio, po);
+		/* NVDI's: an index 0 asks by the id (in[1]) -- Papyrus's font list, one call a font */
+		for (short i = 1; in[2] <= 0 && in[1] > 0 && nio[0] != in[1] && i < 1024; i++) {
+			nin[0] = i, nc[3] = 1, nio[0] = 0;
+			vdi_text(w, 130, 0, nc, nin, pt, nio, po);
+			if (!nio[0] && i > 1)
+				break;		/* (past the last font: none of that id) */
+		}
 		if (x) {
 			memset(x, 0, sizeof(*x));
 			x->size = (long)sizeof(*x);
@@ -532,6 +550,18 @@ static void font_call(struct ws *w, short op, short sub, short *c, short *in, sh
 			for (int i = 0; i < 32 && nio[1 + i]; i++)
 				x->font_name[i] = x->family_name[i] = (char)nio[1 + i];
 			strcpy(x->style_name, "Regular");
+			/* the family and the style apart (GemX's vqt_xname, D99): "Fira Code" and "Bold", as NVDI gives
+			 * them -- a program's font list a family a line, its styles beside (Papyrus) */
+			short xin[1] = { nin[0] }, xc[16] = { 130, 0, 0, 1, 0, 0xAD, c[6] }, xio[103];
+			memset(xio, 0, sizeof(xio));
+			vdi_text(w, 130, 0xAD, xc, xin, pt, xio, po);
+			if (xio[1]) {
+				for (int i = 0; i < 49; i++)
+					x->family_name[i] = (char)xio[1 + i];
+				for (int i = 0; i < 49; i++)
+					x->style_name[i] = (char)xio[50 + i];
+				x->family_name[49] = x->style_name[49] = 0;
+			}
 			x->pt_cnt = 4, x->pt_sizes[0] = 8, x->pt_sizes[1] = 10, x->pt_sizes[2] = 12, x->pt_sizes[3] = 18;
 		}
 		io[0] = nio[0], c[4] = 1;
@@ -553,10 +583,51 @@ static void font_call(struct ws *w, short op, short sub, short *c, short *in, sh
 		c[2] = 2, c[4] = 1;
 		break;
 	}
-	case 232:				/* vqt_fontheader(; buffer, path): no headers kept; its path empty */
+	case 232: {				/* vqt_fontheader(; buffer, path): the current font's Speedo header */
+		/* NVDI gives a font's header in Speedo's form (420 bytes, big-endian) for every vector font; programs
+		 * take their measures from it (Papyrus: the em, the font's box, so its lines' spacing).  Made here from
+		 * FreeType's face, its units the font's own (ORUs); no file behind it, its path empty */
+		uint8_t *hd = ptr_at(c + 7);
+		f = sized_face(w);
+		if (hd) {
+			memset(hd, 0, 420);
+			if (f && FT_IS_SCALABLE(f)) {
+				short space = 0;
+				if (!FT_Load_Char(f, ' ', FT_LOAD_NO_SCALE))
+					space = (short)f->glyph->advance.x;
+				memcpy(hd, "D1.0\r\n\0\0", 8);				/* FH_FMVER */
+				be32(hd + 12, 0), be16(hd + 18, 420);			/* FH_FBFSZ, FH_HEDSZ */
+				snprintf((char *)hd + 24, 70, "%s %s", f->family_name ? f->family_name : "",
+					 f->style_name ? f->style_name : "");		/* FH_FNTNM */
+				snprintf((char *)hd + 104, 70, "GemX");		/* FH_LAYNM */
+				be16(hd + 252, 224), be16(hd + 254, (int)f->num_glyphs), be16(hd + 256, 0);
+				snprintf((char *)hd + 266, 32, "%s", f->family_name ? f->family_name : "");	/* FH_SFNTN */
+				snprintf((char *)hd + 298, 16, "%s", f->style_name ? f->style_name : "");	/* FH_SFACN */
+				be16(hd + 330, f->units_per_EM);			/* FH_ORUPM */
+				be16(hd + 332, space);					/* FH_WDWTH */
+				be16(hd + 334, f->units_per_EM), be16(hd + 336, f->units_per_EM / 2);	/* em, en */
+				be16(hd + 338, f->units_per_EM / 5), be16(hd + 340, f->units_per_EM / 2);	/* thin, figure */
+				be16(hd + 342, (int)f->bbox.xMin), be16(hd + 344, (int)f->bbox.yMin);	/* FH_FXMIN, FYMIN */
+				be16(hd + 346, (int)f->bbox.xMax), be16(hd + 348, (int)f->bbox.yMax);	/* FH_FXMAX, FYMAX */
+				be16(hd + 350, f->underline_position), be16(hd + 352, f->underline_thickness);
+				/* the classification: italic, monospace (bit 1); the transformations (a Y offset in ORUs, X and
+				 * Y scales in 1/4096): small caps, superiors, inferiors, numerators and denominators as
+				 * Bitstream's fonts give them -- zero scales would draw them at no size at all */
+				hd[263] = (uint8_t)((f->style_flags & FT_STYLE_FLAG_ITALIC ? 1 : 0) | (FT_IS_FIXED_WIDTH(f) ? 2 : 0));
+				static const short tr[11][3] = {
+					{ 0, 3277, 3277 }, { 1, 2458, 2458 }, { 1, 2458, 2458 }, { 1, 2458, 2458 },
+					{ -1, 2458, 2458 }, { 1, 2458, 2458 }, { 0, 2458, 2458 }, { 1, 2867, 2867 },
+					{ 0, 2867, 2867 }, { 1, 3277, 3277 }, { 0, 3277, 3277 } };
+				for (int t = 0; t < 11; t++) {	/* offsets: a third of an em up, a sixth down, ... */
+					int up = tr[t][0] > 0 ? f->units_per_EM / 3 : tr[t][0] < 0 ? -f->units_per_EM / 6 : 0;
+					be16(hd + 354 + 6 * t, up), be16(hd + 356 + 6 * t, tr[t][1]), be16(hd + 358 + 6 * t, tr[t][2]);
+				}
+			}
+		}
 		if (ptr_at(c + 11))
 			*(char *)ptr_at(c + 11) = 0;
 		break;
+	}
 	case 233:				/* v_mono_ftext: v_gtext's */
 	case 241: {				/* v_ftext, v_ftext_offset */
 		short tc[16] = { 8, 1, 0, c[3], 0, 0, c[6] };
@@ -593,13 +664,14 @@ static void font_call(struct ws *w, short op, short sub, short *c, short *in, sh
 		if (f && !FT_Load_Char(f, (FT_ULong)(uint16_t)in[0], FT_LOAD_RENDER | FT_LOAD_TARGET_MONO)) {
 			FT_GlyphSlot g = f->glyph;
 			long_put(io, g->advance.x * 1024), long_put(io + 2, g->advance.y * 1024);
-			long_put(io + 4, (long)g->bitmap_left << 16), long_put(io + 6, (long)-g->bitmap_top << 16);
+			long_put(io + 4, (long)g->bitmap_left << 16), long_put(io + 6, (long)g->bitmap_top << 16);	/* NVDI: y up */
 			io[8] = (short)g->bitmap.width, io[9] = (short)g->bitmap.rows;
-			free(bm);
-			size_t n = (size_t)g->bitmap.pitch * g->bitmap.rows;
-			bm = n ? malloc(n) : NULL;
-			if (bm)
-				memcpy(bm, g->bitmap.buffer, n);
+			free(bm);			/* NVDI's form: rows of whole words, the first pixel the top bit */
+			size_t row = (g->bitmap.width + 15) / 16 * 2, n = row * g->bitmap.rows;
+			bm = n ? calloc(1, n) : NULL;
+			for (unsigned y = 0; bm && y < g->bitmap.rows; y++)
+				memcpy(bm + y * row, g->bitmap.buffer + (long)y * g->bitmap.pitch,
+				       row < (size_t)abs(g->bitmap.pitch) ? row : (size_t)abs(g->bitmap.pitch));
 		}
 		ptr_put(c + 7, bm);
 		c[4] = 10;

@@ -88,6 +88,8 @@ int gem68_confine(const char *croot, const char *home)
         bad |= allow(rs, devs[k], FS_DEV);
     snprintf(p, sizeof(p), "%s/.config/gemx", home);
     bad |= allow(rs, p, FS_RW);             /* GEM.CFG, the NVRAM */
+    snprintf(p, sizeof(p), "%s/Fonts", home);
+    bad |= allow(rs, p, FS_RO);             /* the person's fonts (the VDI's, read in this process) */
     bad |= allow(rs, "/var/db/gem/printers", FS_RO);
     bad |= allow(rs, "/var/spool/gem", FS_RW);
     if (bad) {

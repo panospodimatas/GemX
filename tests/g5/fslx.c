@@ -131,17 +131,24 @@ int main(void)
           "fnts_create(FNTS_MONO): only the monospaced fonts");
     fnts_delete(only_mono, h);
 
-    /* fnts_do: Noto Sans clicked, Return */
+    /* the family clicked: Noto Sans if the list shows it, else the last row shown (six at once: since the Liberation
+     * fonts, 2026-11-22, Noto Sans is the seventh); fnts_do and fnts_evnt answer that family's first font, Regular */
+    int pick = noto_row >= 0 && noto_row < 6 ? noto_row : (nfam < 6 ? nfam - 1 : 5);
+    char pfam[80] = "", psty[80] = "", pfull[80] = "";
+
+    /* fnts_do: the family clicked, Return */
     short fwx, fwy;
     centred_work(sw, sh, NAME | MOVER | CLOSER, 480, 240, &fwx, &fwy);
-    mouse_to(fwx + 8 + 40, fwy + 24 + noto_row * 16 + 8);
+    mouse_to(fwx + 8 + 40, fwy + 24 + pick * 16 + 8);
     printf("G5X: pick a font\n");
     short check_boxes = 0;
     long id = 0, pt = 0, ratio = 0;
     short fb = fnts_do(fd, 0, 1, 12L << 16, 1L << 16, &check_boxes, &id, &pt, &ratio);
-    printf("G5X = fnts_do: %d, id %ld, %ld pt, ratio %lx\n", fb, id, pt >> 16, ratio);
-    check(fb == FNTS_OK && id == noto && pt == 12L << 16 && ratio == 1L << 16,
-          "fnts_do: Noto Sans clicked and Return: OK, its id, the size and ratio given");
+    fnts_get_name(fd, id, pfull, pfam, psty);
+    printf("G5X = fnts_do: %d, id %ld \"%s\" \"%s\" (row %d \"%s\"), %ld pt, ratio %lx\n", fb, id, pfam, psty, pick,
+           fams[pick], pt >> 16, ratio);
+    check(fb == FNTS_OK && !strcmp(pfam, fams[pick]) && !strcmp(psty, "Regular") && pt == 12L << 16
+          && ratio == 1L << 16, "fnts_do: a family clicked and Return: OK, its Regular's id, the size and ratio given");
 
     /* fnts_open, fnts_evnt: a font and a size clicked, then OK, in the program's loop */
     short wh = fnts_open(fd, 0, 60, 40, 1, 12L << 16, 1L << 16);
@@ -159,7 +166,7 @@ int main(void)
         /* each step once the last one's click was taken: the mouse never
          * moved under a click not yet answered (a gate held up by load) */
         if (step == 0 && redraw) {
-            mouse_to(wx + 8 + 40, wy + 24 + noto_row * 16 + 8);
+            mouse_to(wx + 8 + 40, wy + 24 + pick * 16 + 8);
             printf("G5X: click a font\n");
             step = 1;
         } else if (step == 1 && clicked) {
@@ -174,9 +181,12 @@ int main(void)
     }
     short cx = -1, cy = -1;
     fnts_close(fd, &cx, &cy);
-    printf("G5X = fnts_evnt: button %d, id %ld, %ld pt; closed at %d %d\n", button, id, pt >> 16, cx, cy);
-    check(button == FNTS_OK && id == noto && pt == 10L << 16 && cx == 60 && cy == 40,
-          "fnts_open, fnts_evnt: Noto Sans and 10 points clicked, OK; fnts_close where it was");
+    pfam[0] = psty[0] = 0;
+    fnts_get_name(fd, id, pfull, pfam, psty);
+    printf("G5X = fnts_evnt: button %d, id %ld \"%s\" \"%s\", %ld pt; closed at %d %d\n", button, id, pfam, psty,
+           pt >> 16, cx, cy);
+    check(button == FNTS_OK && !strcmp(pfam, fams[pick]) && !strcmp(psty, "Regular") && pt == 10L << 16 && cx == 60
+          && cy == 40, "fnts_open, fnts_evnt: a family and 10 points clicked, OK; fnts_close where it was");
     check(fnts_delete(fd, h) == 1, "fnts_delete");
 
     /* fslx_do: *.TXT, the filter, by size, two marked */

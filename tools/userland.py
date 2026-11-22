@@ -275,6 +275,17 @@ FONTS = [('noto/NotoSans-Regular.ttf', 'NOTOSANS.TTF'), ('noto/NotoSans-Bold.ttf
          ('fira/FiraCode-Bold.ttf', 'FIRACODB.TTF'), ('fira/FiraCode-Light.ttf', 'FIRACODL.TTF'),
          ('fira/FiraCode-Medium.ttf', 'FIRACODM.TTF'), ('fira/FiraCode-SemiBold.ttf', 'FIRACODS.TTF'),
          ('fira/FiraCode-Retina.ttf', 'FIRACODR.TTF'), ('fira/OFL.txt', 'OFL-FIRA.TXT')]
+# the Liberation fonts (OFL, 2026-11-21): Arial's, Times New Roman's and Courier New's widths, the VDI's aliases' (Arial,
+# Times New Roman, Courier New); LIBSANSR, LIBSANSB, LIBSANSI, LIBSANSZ ... -- the VDI's R, B, I, Z: a style's bold
+FONTS += [('liberation/Liberation%s-%s.ttf' % (fam, sty), 'LIB%s%s.TTF' % (short, k))
+          for fam, short in (('Sans', 'SANS'), ('Serif', 'SERF'), ('Mono', 'MONO'))
+          for sty, k in (('Regular', 'R'), ('Bold', 'B'), ('Italic', 'I'), ('BoldItalic', 'Z'))]
+FONTS += [('liberation/LICENSE', 'OFL-LIB.TXT')]
+# Liberation Sans Narrow (1.07.5, the last made; GPL-2 with Red Hat's font exception, 2026-11-21): Arial Narrow's and
+# Helvetica Narrow's widths, the VDI's aliases'; LIBNARWR, B, I, Z
+FONTS += [('liberation-narrow/LiberationSansNarrow-%s.ttf' % sty, 'LIBNARW%s.TTF' % k)
+          for sty, k in (('Regular', 'R'), ('Bold', 'B'), ('Italic', 'I'), ('BoldItalic', 'Z'))]
+FONTS += [('liberation-narrow/License.txt', 'GPL-LIBN.TXT'), ('liberation-narrow/COPYING', 'GPL-2.TXT')]
 
 
 def add_gemx_fonts(st):

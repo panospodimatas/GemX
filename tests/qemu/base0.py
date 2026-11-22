@@ -238,7 +238,7 @@ def boot1(disk):
         check('SSH: no root', r != 0, o.splitlines()[-1] if o else '')
         r, o = ssh('echo $SHELL; stat -f "%Lp %Su" ~; ls ~; ls -d ~/.config')
         check('home 0700 with its folders, bash', o.split('\n') == ['/System/bin/bash', '700 gate', 'Atari',
-              'Desktop','Developer', 'Documents', 'Downloads', 'Music', 'Pictures', 'Videos', '/home/gate/.config'], o)
+              'Desktop', 'Developer', 'Documents', 'Downloads', 'Fonts', 'Music', 'Pictures', 'Videos', '/home/gate/.config'], o)
         r, o = ssh('echo hi > ~/Hello.txt && cat ~/HELLO.TXT && ls ~ | grep -i hello')
         check('names fold in the home, case kept', o == 'hi\nHello.txt', o)
         r, o = ssh('cd ~/Developer/Exact && touch a A && ls | tr "\\n" " "; echo; lsattr -d ~ ~/Developer/Exact')

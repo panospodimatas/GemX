@@ -56,7 +56,7 @@ cairo
 nghttp2
 curl            curl
 sdl3
-gemx-fonts      /System/Fonts/NOTOSANS.TTF /System/Fonts/UNIFONT.OTF /System/Fonts/FIRACODE.TTF /System/GEM/share/themes/tos4.theme
+gemx-fonts      /System/Fonts/NOTOSANS.TTF /System/Fonts/UNIFONT.OTF /System/Fonts/FIRACODE.TTF /System/Fonts/LIBSANSR.TTF /System/Fonts/LIBNARWR.TTF /System/GEM/share/themes/tos4.theme
 
 # X5: GEM
 libpciaccess    /System/lib/libpciaccess.so.0

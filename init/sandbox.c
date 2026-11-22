@@ -8,7 +8,7 @@
  * inf(): a comma list, or "none") says what it may do beyond its own:
  *
  *   always         read and run /System (the system: its programs, libraries, settings, fonts) and the
- *                  bundle itself; read /proc, /sys and /run, ~/.config/gemx (the person's GEM
+ *                  bundle itself; read /proc, /sys and /run, ~/Fonts (the person's fonts), ~/.config/gemx (their GEM
  *                  settings: theme, language); read and write its own data, ~/.local/share/NAME and
  *                  ~/.cache/NAME (made here), /tmp, /run/gem (GEM.PRG's socket) and the devices a GEM
  *                  program uses (null, zero, random, the terminal, shared memory, the GPU's render
@@ -170,6 +170,8 @@ static void landlock(const char *bundle, const char *name, int rights)
 		allow(rs, devs[k], FS_DEV);
 	snprintf(p, sizeof(p), "%s/.config/gemx", home);
 	allow(rs, p, FS_RO);
+	snprintf(p, sizeof(p), "%s/Fonts", home);
+	allow(rs, p, FS_RO);			/* the person's fonts: the VDI reads them in the program */
 	for (int k = 0; k < 2; k++) {		/* its own data and cache, made first */
 		snprintf(p, sizeof(p), "%s/%s", home, k ? ".cache" : ".local");
 		mkdir(p, 0700);

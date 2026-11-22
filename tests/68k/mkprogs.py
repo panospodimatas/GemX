@@ -21,6 +21,8 @@ MINT68.TOS  tos.hyp coverage through GEM68's traps: Pgetpid; Fpipe, Fwrite, Frea
 ESCAPE.TOS  C: and nothing more: through C:/OUTSIDE (the gate's link to ~/Documents) no
             file read or made, no program run; ../../ stays on C:; C:/TEMP written;
             says "ESCAPE ok" or "ESCAPE bad n"
+NVDI.PRG    NVDI 5's font calls as Atari's binding reads them (see nvdi()); says "NVDI ok" or
+            "NVDI bad <letter>"
 GEMWIN.PRG  appl_init; form_alert; graf_handle, v_opnvwk; a window, its work
             area filled white, "Atari on GemX" by v_gtext; evnt_keybd;
             closed, appl_exit
@@ -849,12 +851,145 @@ def escape():
     return p.tos()
 
 
+def nvdi():
+    r"""NVDI.PRG: NVDI 5's font calls as Atari's binding reads them (gemlib's n_*.c), what Papyrus lays its text out
+    with: the NVDI cookie (5.00 or later); vst_name "Arial" a font of its own (Liberation Sans by the alias);
+    vst_arbpt32's size a fix31 in intout[0..1]; vqt_advance32's advance a fix31 in ptsout[4..5], its whole pixels
+    vqt_advance's ptsout[0]; v_getbitmap_info's width and height in intout[0..1], the y offset (up) in intout[8..9],
+    the bitmap (H's top row set) in the 68000's memory at intout[10..11]; says "NVDI ok" or "NVDI bad <step's letter>"
+    """
+    p = Program()
+    step = [0]
+
+    def chk():                              # the next step, d7 for 'bad'
+        step[0] += 1
+        p.moveq(step[0], 7)
+
+    def aes(op, nin, nout, nai):
+        for k, v in enumerate((op, nin, nout, nai, 0)):
+            p.move_w_imm_abs(v, f'control+{2 * k}')
+        p.move_l_imm_dn('aespb', 1)
+        p.move_w_imm_dn(200, 0)
+        p.trap(2)
+
+    def vdi(op, npts, nint, sub=0):
+        for k, v in ((0, op), (1, npts), (3, nint), (5, sub)):
+            p.move_w_imm_abs(v, f'contrl+{2 * k}')
+        p.move_l_imm_dn('vdipb', 1)
+        p.move_w_imm_dn(0x73, 0)
+        p.trap(2)
+
+    def positive(name):                     # the word at name above 0, else bad
+        p.move_w_abs_d0(name)
+        p.tst_w_d0()
+        p.b('le', 'bad')
+
+    chk()                                   # the cookie jar: NVDI
+    p.raw(0x2078, 0x05A0)                   # movea.l $5a0.w,a0
+    p.label('jar')
+    p.raw(0x0C90)                           # cmpi.l #'NVDI',(a0)
+    p.l(0x4E564449)
+    p.b('eq', 'found')
+    p.raw(0x4A90)                           # tst.l (a0): the jar's end
+    p.b('eq', 'bad')
+    p.raw(0x5088)                           # addq.l #8,a0
+    p.b('ra', 'jar')
+    p.label('found')
+    chk()
+    p.raw(0x2068, 4)                        # movea.l 4(a0),a0: NVDI_STRUC
+    p.raw(0x0C50, 0x0500)                   # cmpi.w #$500,(a0): its version
+    p.b('lt', 'bad')
+    aes(10, 0, 1, 0)                        # appl_init
+    aes(77, 0, 5, 0)                        # graf_handle -> the VDI's handle
+    p.move_w_abs_abs('intout', 'contrl+12')
+    for k in range(10):                     # v_opnvwk(1 ... 1, 2)
+        p.move_w_imm_abs(1, f'vintin+{2 * k}')
+    p.move_w_imm_abs(2, 'vintin+20')
+    vdi(100, 0, 11)
+    p.move_w_imm_abs(0, 'vintin')           # vst_load_fonts(0)
+    vdi(119, 0, 1)
+    chk()                                   # vst_name(0, "Arial") -> a font's id, not the system font's (1)
+    p.move_w_imm_abs(0, 'vintin')
+    for k, ch in enumerate('Arial'):
+        p.move_w_imm_abs(ord(ch), f'vintin+{2 * (k + 1)}')
+    vdi(230, 0, 6)
+    p.move_w_abs_d0('vintout')
+    p.cmp_w_imm_d0(1)
+    p.b('le', 'bad')
+    p.move_w_abs_abs('vintout', 'vintin')   # vst_font(it)
+    vdi(21, 0, 1)
+    chk()                                   # vst_arbpt32(12.0): two words back, 12 the whole points
+    p.move_l_imm_abs(0x000C0000, 'vintin')
+    vdi(246, 0, 2)
+    p.move_w_abs_d0('contrl+8')
+    p.cmp_w_imm_d0(2)
+    p.b('lt', 'bad')
+    chk()
+    p.move_w_abs_d0('vintout')
+    p.cmp_w_imm_d0(12)
+    p.b('ne', 'bad')
+    chk()                                   # vqt_advance32('H'): ptsout[4..5], its whole pixels ptsout[0]
+    p.move_w_imm_abs(ord('H'), 'vintin')
+    vdi(247, 0, 1)
+    positive('ptsout+8')
+    chk()
+    p.move_w_abs_d0('ptsout')
+    p.raw(0xB079)                           # cmp.w ptsout+8,d0
+    p.abs32('ptsout+8')
+    p.b('ne', 'bad')
+    chk()                                   # v_getbitmap_info('H'): width, height, y offset up, the bitmap
+    p.move_w_imm_abs(ord('H'), 'vintin')
+    vdi(239, 0, 1)
+    positive('vintout')
+    chk()
+    positive('vintout+2')
+    chk()
+    positive('vintout+16')
+    chk()
+    p.raw(0x2039)                           # move.l vintout+20,d0
+    p.abs32('vintout+20')
+    p.b('eq', 'bad')
+    chk()
+    p.raw(0x2040)                           # movea.l d0,a0
+    p.raw(0x4A50)                           # tst.w (a0): H's top row, its two stems
+    p.b('eq', 'bad')
+    vdi(101, 0, 0)                          # v_clsvwk
+    aes(19, 0, 1, 0)                        # appl_exit
+    gemdos_print(p, 'ok')
+    pterm(p, 0)
+    p.label('bad')
+    p.raw(0x0607, ord('@'))                 # addi.b #'@',d7: step 1 A, 2 B ...
+    p.raw(0x13C7)                           # move.b d7,letter
+    p.abs32('letter')
+    gemdos_print(p, 'badmsg')
+    pterm(p, 1)
+    p.even()
+    p.label('aespb')
+    p.dc_l('control', 'global', 'intin', 'intout', 'addrin', 'addrout')
+    p.label('vdipb')
+    p.dc_l('contrl', 'vintin', 'ptsin', 'vintout', 'ptsout')
+    for name, size in (('control', 10), ('global', 32), ('intin', 32), ('intout', 32), ('addrin', 16),
+                       ('addrout', 16), ('contrl', 32), ('vintin', 256), ('ptsin', 64), ('vintout', 256),
+                       ('ptsout', 64)):
+        p.label(name)
+        p.ds_b(size)
+    p.label('ok')
+    p.asciz('NVDI ok\r\n')
+    p.label('badmsg')
+    p.asciz(b'NVDI bad ')
+    p.code[-1:] = b''                       # the letter goes where the NUL was
+    p.label('letter')
+    p.asciz(b'?\r\n')
+    p.even()
+    return p.tos()
+
+
 if __name__ == '__main__':
     out = pathlib.Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     progs = (('HELLO.TOS', hello), ('FILES.TOS', files), ('SYS.TOS', sys_tos), ('FALCON.TOS', falcon),
              ('SPEED.TOS', speed), ('GEMWIN.PRG', gemwin), ('TONE68.TOS', tone68), ('DIR.TOS', dir_tos),
-             ('MINT68.TOS', mint68), ('ESCAPE.TOS', escape))
+             ('MINT68.TOS', mint68), ('ESCAPE.TOS', escape), ('NVDI.PRG', nvdi))
     for name, make in progs:
         (out / name).write_bytes(make())
     print(f'mkprogs: {len(progs)} programs in {out}')

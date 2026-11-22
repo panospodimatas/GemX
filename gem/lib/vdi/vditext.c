@@ -29,6 +29,7 @@
 #include <stdlib.h>
 #include <fribidi.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <strings.h>
 #include "gemvdi.h"
 #include "vdi_int.h"
@@ -44,7 +45,7 @@ struct font {
     char                family[50], style[50];  /* the font's own (D99) */
     short               weight, width, italic;  /* 100-950, 1-9 (5 normal), its slant */
     short               mono;                   /* every advance the same */
-    char                path[96], bpath[96];    /* its file, its bold's (D99) */
+    char                path[192], bpath[192];  /* its file, its bold's (D99; ~/Fonts' long names) */
     long                index;                  /* its face in the file */
     FT_Face             face, bold;             /* NULL until it is used */
     cairo_font_face_t  *cff, *cff_bold;
@@ -469,7 +470,48 @@ static int load_dirs(char dirs[4][64])
     }
     for (unsigned d = 0; d < sizeof(font_dirs) / sizeof(font_dirs[0]); d++)
         snprintf(dirs[n++], 64, "%s", font_dirs[d]);
+    /* the person's own, ~/Fonts (2026-11-21): fonts they add, never the system's -- after it, so a family's style in
+     * both is the system's */
+    const char *home = getenv("HOME");
+    if (home && home[0] == '/' && strlen(home) < 56) {
+        struct stat st;
+        snprintf(dirs[n], 64, "%s/Fonts/", home);
+        if (stat(dirs[n], &st) == 0 && S_ISDIR(st.st_mode))
+            n++;
+    }
     return n;
+}
+
+/* The names documents ask for, answered by the Liberation fonts (OFL), whose every character is as wide as the
+ * one they stand for: a document made with Arial keeps its lines and pages (Papyrus: no "Font family not present").
+ * Each style of the family a font of its own under the name asked for, as fontconfig answers them on Linux */
+static const struct { const char *name, *family; } font_alias[] = {
+    { "Arial", "Liberation Sans" }, { "Helvetica", "Liberation Sans" },
+    { "Times New Roman", "Liberation Serif" }, { "Times", "Liberation Serif" },
+    { "Courier New", "Liberation Mono" }, { "Courier", "Liberation Mono" },
+    { "Arial Narrow", "Liberation Sans Narrow" }, { "Helvetica Narrow", "Liberation Sans Narrow" },
+};
+
+static void aliases(void)
+{
+    int real = nfonts;
+    for (unsigned a = 0; a < sizeof(font_alias) / sizeof(font_alias[0]); a++) {
+        int have = 0;                           /* (a font of that name of its own: it, no alias) */
+        for (int k = 1; k < real; k++)
+            have |= !strcasecmp(fonts[k].family, font_alias[a].name);
+        for (int k = 1; k < real && !have && !room(); k++) {
+            if (strcmp(fonts[k].family, font_alias[a].family) || fonts[k].nbm)
+                continue;
+            struct font *f = &fonts[nfonts];
+            if (font_probe(f, (short)(nfonts + 1), fonts[k].path, fonts[k].index, fonts[k].bpath[0] ? fonts[k].bpath : NULL))
+                continue;
+            snprintf(f->family, sizeof(f->family), "%s", font_alias[a].name);
+            char full[120];
+            snprintf(full, sizeof(full), "%s %s", f->family, f->style);
+            snprintf(f->name, sizeof(f->name), "%.32s", strcmp(f->style, "Regular") ? full : f->family);
+            nfonts++;
+        }
+    }
 }
 
 static int loaded_once;
@@ -483,7 +525,7 @@ static int load_fonts(void)
     loaded_once = 1;
     char dirs[4][64];
     int ndirs = load_dirs(dirs);
-    char (*names)[16] = malloc(MAX_FONTS * sizeof(*names));
+    char (*names)[128] = malloc(MAX_FONTS * sizeof(*names));     /* (8.3 in /System/Fonts; any in ~/Fonts) */
     for (int d = 0; names && d < ndirs && !room(); d++) {
         /* the outline fonts, *.TTF and *.OTF, each style's file a font of its own (D99) -- but the system
          * font's, font 1 */
@@ -498,20 +540,20 @@ static int load_fonts(void)
                 const char *nm = dta.dta_name;
                 if (strlen(nm) < 5 || !strcmp(nm, "UNIFONT.OTF"))
                     continue;           /* the system font */
-                snprintf(names[n++], 16, "%.13s", nm);   /* 8.3: 12 at most */
+                snprintf(names[n++], sizeof(names[0]), "%s", nm);
             }
         }
         for (int i = 0; i < n; i++)          /* their names' order */
             for (int j = i + 1; j < n; j++)
                 if (strcmp(names[j], names[i]) < 0) {
-                    char t[16];
-                    memcpy(t, names[i], 16);
-                    memcpy(names[i], names[j], 16);
-                    memcpy(names[j], t, 16);
+                    char t[sizeof(names[0])];
+                    memcpy(t, names[i], sizeof(t));
+                    memcpy(names[i], names[j], sizeof(t));
+                    memcpy(names[j], t, sizeof(t));
                 }
         for (int i = 0; i < n && !room(); i++) {
-            char p[96], b[96];
-            snprintf(p, sizeof(p), "%.63s%.13s", dirs[d], names[i]);
+            char p[192], b[192];
+            snprintf(p, sizeof(p), "%.63s%.127s", dirs[d], names[i]);
             size_t l = strlen(p);
             /* its bold, for vst_effects: the file whose name ends in B (an italic's, I, in Z); a bold's itself */
             char last = p[l - 5], bl = last == 'I' ? 'Z' : 'B';
@@ -550,18 +592,18 @@ static int load_fonts(void)
         snprintf(pat, sizeof(pat), "%.63s*.FNT", dirs[d]);
         n = 0;
         for (long r = Fsfirst(pat, 0); r >= 0 && n < MAX_FONTS; r = Fsnext())
-            snprintf(names[n++], 16, "%.13s", dta.dta_name);
+            snprintf(names[n++], sizeof(names[0]), "%s", dta.dta_name);
         for (int i = 0; i < n; i++)
             for (int j = i + 1; j < n; j++)
                 if (strcmp(names[j], names[i]) < 0) {
-                    char t[16];
-                    memcpy(t, names[i], 16);
-                    memcpy(names[i], names[j], 16);
-                    memcpy(names[j], t, 16);
+                    char t[sizeof(names[0])];
+                    memcpy(t, names[i], sizeof(t));
+                    memcpy(names[i], names[j], sizeof(t));
+                    memcpy(names[j], t, sizeof(t));
                 }
         for (int i = 0; i < n; i++) {
-            char p[96];
-            snprintf(p, sizeof(p), "%.63s%.13s", dirs[d], names[i]);
+            char p[192];
+            snprintf(p, sizeof(p), "%.63s%.127s", dirs[d], names[i]);
             struct fnt *b = fnt_load(p);
             if (!b)
                 continue;
@@ -584,6 +626,7 @@ static int load_fonts(void)
         }
     }
     free(names);
+    aliases();
     return nfonts - 1;
 }
 
@@ -1084,6 +1127,12 @@ void vdi_text(struct ws *w, short op, short sub, short *c, short *in, short *pt,
                 io[1 + k] = (unsigned char)fonts[i].name[k];
         }
         c[4] = 33;
+        if (c[3] >= 2) {                            /* NVDI's vqt_ext_name(index, 0): vector or not, the format */
+            int vec = !system_font() && i >= 0 && i < nfonts && !fonts[i].nbm;
+            io[33] = (short)vec;                    /* 1 a vector font */
+            io[34] = (short)(vec ? 4 : 1);          /* 4 TrueType (FreeType's: OpenType too), 1 a bitmap one */
+            c[4] = 35;
+        }
         break;
     }
     case 131: {                                     /* vqt_fontinfo */

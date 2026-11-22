@@ -99,6 +99,10 @@ wait ^AES: evnt_multi asked: MU_M1 out of 305 425 1 1$
 move 90 0
 wait ^AES: evnt_multi asked: MU_M1 out of 395 425 1 1$
 button left up
+wait ^G5F: press ctrl-1$
+chord ctrl-1
+wait ^G5F: press ctrl-q$
+chord ctrl-q
 wait ^G5G: type a name$
 typed menus\r
 wait ^G5G: click a name$

@@ -370,7 +370,13 @@ static int find_file(uint32_t name, char *path, size_t cap, char *aname, size_t 
 static short rsrc68_load(uint32_t name)
 {
     char path[512];
-    if (find_file(name, path, sizeof(path), NULL, 0))
+    int missing = find_file(name, path, sizeof(path), NULL, 0);
+    if (getenv("GEM68TRACE")) {             /* the name asked for, the file tried */
+        char u[TXT];
+        to_utf8(name, u, sizeof(u));
+        fprintf(stderr, "GEM68: rsrc_load \"%s\": %s%s\n", u, path, missing ? " (not there)" : "");
+    }
+    if (missing)
         return 0;
     FILE *f = fopen(path, "rb");
     uint8_t h[36];
@@ -382,7 +388,8 @@ static short rsrc68_load(uint32_t name)
     uint32_t size = (uint32_t)(h[2 * RS_SIZE] << 8 | h[2 * RS_SIZE + 1]);
     if (rsc)
         g68_free(rsc);
-    rsc = g68_alloc(size + 16);
+    rsc = g68_alloc_mode(size + 16, 3);     /* Fast RAM first, else ST-RAM: TOS 4's AES; a program that took all
+                                             * of ST-RAM (Timeworks Publisher) still gets its resource */
     if (!rsc || fseek(f, 0, SEEK_SET) || fread(G.mem + rsc, 1, size, f) != size) {
         fclose(f);
         rsc = 0;
@@ -840,6 +847,33 @@ static short point_of(uint8_t c)
     return (short)(u ? u : '?');
 }
 
+/* vqt_xfntinfo's structure, the VDI's (vdix.c's layout), and where the program wants it */
+static struct { long size; short format, id, index; char font_name[50], family_name[50], style_name[50];
+                char file_name1[200], file_name2[200], file_name3[200]; short pt_cnt, pt_sizes[64]; } xfnt;
+static uint32_t xfnt_at;
+static int charmap = 1;                     /* vst_charmap's: 1 characters (the Atari's set), 0 the font's indexes */
+
+/* the program's pointer in contrl[k], contrl[k+1] (an Atari binding's: two words, the high first) */
+static uint32_t ptr68(const short *c, int k)
+{
+    return (uint32_t)(uint16_t)c[k] << 16 | (uint16_t)c[k + 1];
+}
+
+/* a native pointer where the VDI looks for one: four words from contrl[k] (vdix.c's ptr_at) */
+static void ptr_put(short *c, int k, const void *p)
+{
+    uint64_t a = (uint64_t)(uintptr_t)p;
+    for (int i = 0; i < 4; i++)
+        c[k + i] = (short)(a >> (16 * i));
+}
+
+/* the calls whose pointers come back after the call: where the program's are */
+static uint32_t out68[3];
+static short outline_pts[2 * 4096];
+static char outline_flags[4096], devinfo[3][256];
+static short errvar;
+static uint8_t fontheader[420];
+
 void vdi68(uint32_t pb)
 {
     uint32_t a_c = rl(pb), a_in = rl(pb + 4), a_pt = rl(pb + 8), a_io = rl(pb + 12), a_po = rl(pb + 16);
@@ -863,6 +897,16 @@ void vdi68(uint32_t pb)
     case 8: case 116:
         for (int k = 0; k < nin; k++)
             in[k] = point_of((uint8_t)in[k]);
+        break;
+    case 240: case 241:                     /* vqt_f_extent, v_ftext: the Atari's set, unless vst_charmap(0) asked for
+                                             * the font's own indexes */
+        if (charmap)
+            for (int k = 0; k < nin; k++)
+                in[k] = point_of((uint8_t)in[k]);
+        break;
+    case 236:                               /* vst_charmap(mode): 0 the font's indexes, else characters (kept) */
+        if (nin > 0)
+            charmap = in[0] != 0;
         break;
     case 11:
         if (c[5] == 10)
@@ -911,6 +955,55 @@ void vdi68(uint32_t pb)
             c[7 + k] = (short)(a >> (16 * k)), c[11 + k] = (short)(b >> (16 * k));
         break;
     }
+    case 245:                               /* vst_error(mode; errorvar): the program's word, set to 0 (no errors) */
+        out68[0] = ptr68(c, 7);
+        errvar = 0;
+        ptr_put(c, 7, out68[0] ? &errvar : NULL);
+        break;
+    case 226:                               /* the font cache's folder and files: none kept, nothing given */
+        ptr_put(c, 7, NULL), ptr_put(c, 11, NULL);
+        break;
+    case 243: {                             /* v_getoutline(ch, maxverts; xyarray, bezarray) -> count */
+        out68[0] = ptr68(c, 7), out68[1] = ptr68(c, 9);
+        int most = nin > 1 ? in[1] : 0;
+        if (most < 0 || most > 4096)
+            in[1] = most = 4096;
+        ptr_put(c, 7, outline_pts), ptr_put(c, 11, outline_flags);
+        break;
+    }
+    case 248:                               /* vq_devinfo / vq_ext_devinfo: the path, file and device names, the
+                                             * program's strings (contrl[7..8], [9..10], [11..12]) */
+        out68[0] = ptr68(c, 7), out68[1] = ptr68(c, 9), out68[2] = ptr68(c, 11);
+        memset(devinfo, 0, sizeof(devinfo));
+        ptr_put(c, 7, devinfo[0]), ptr_put(c, 11, devinfo[1]);
+        break;
+    case 5:                                 /* the escapes with the program's strings (vq_tray_names, vq_page_name):
+                                             * no printer here gives them, the pointers none */
+        if (c[5] == 36 || c[5] == 38)
+            ptr_put(c, 7, NULL), ptr_put(c, 11, NULL);
+        break;
+    case 206: case 208:                     /* NVDI 5's colour tables: one of the program's never freed here */
+        if ((op == 206 && c[5] == 9) || (op == 208 && c[5] == 1)) {
+            ww(a_c + 8, 0);
+            return;
+        }
+        break;
+    case 229:                               /* vqt_xfntinfo: the program's XFNT_INFO (contrl[7..8]), filled after */
+        /* (Atari's NVDI binding: the pointer in intin[3..4]; a C binding's in contrl[7..8]) */
+        xfnt_at = nin >= 5 ? (uint32_t)(uint16_t)in[3] << 16 | (uint16_t)in[4] : ptr68(c, 7);
+        memset(&xfnt, 0, sizeof(xfnt));
+        {
+            uint64_t a = xfnt_at ? (uint64_t)(uintptr_t)&xfnt : 0;
+            for (int k = 0; k < 4; k++)
+                c[7 + k] = (short)(a >> (16 * k));
+        }
+        break;
+    case 232:                               /* vqt_fontheader(buffer: intin[0..1] in Atari's binding, else contrl[7..8]):
+                                             * the VDI's Speedo header (420 bytes, big-endian), into the program's buffer */
+        out68[0] = nin >= 2 ? (uint32_t)(uint16_t)in[0] << 16 | (uint16_t)in[1] : ptr68(c, 7);
+        memset(fontheader, 0, sizeof(fontheader));
+        ptr_put(c, 7, fontheader), ptr_put(c, 11, NULL);
+        break;
     case 118: case 125: case 126: case 127: {   /* vex_*: kept, given back, never called */
         static uint32_t vec[4];
         int w = op == 118 ? 0 : op - 124;
@@ -926,6 +1019,13 @@ void vdi68(uint32_t pb)
     default:
         break;
     }
+    if (op == 100 && c[5] >= 1 && c[5] <= 3) {  /* EdDI's off-screen bitmaps: not for the 68000's memory -- refused,
+                                             * as a VDI without EdDI refuses them (the program draws on the screen) */
+        if (a_io)
+            ww(a_io, 0);
+        ww(a_c + 12, 0), ww(a_c + 8, 1);
+        return;
+    }
     VDIPB vpb = { c, in, pt, io, po };
     vdi(&vpb);
     for (int j = 0; j < 2; j++) {
@@ -934,8 +1034,36 @@ void vdi68(uint32_t pb)
         free(turned[j]);
     }
     int nio = c[4] < 0 ? 0 : c[4] > 1024 ? 1024 : c[4], npo = c[2] < 0 ? 0 : c[2] > 512 ? 512 : c[2];
-    if (op == 130)
-        for (int k = 1; k < nio; k++) {
+    if (op == 232 && out68[0] && A(out68[0]) + sizeof(fontheader) <= MEM_SIZE)  /* the bytes as they are: Speedo's
+                                                                                  * big-endian, the 68000's too */
+        memcpy(G.mem + A(out68[0]), fontheader, sizeof(fontheader));
+    if (op == 245 && out68[0])
+        ww(out68[0], (uint16_t)errvar);
+    if (op == 243) {                        /* the outline's points (words) and their flags (bytes), the program's */
+        int n = nio ? io[0] : 0;
+        if (n < 0 || n > 4096)
+            n = 0;
+        for (int k = 0; k < 2 * n && out68[0]; k++)
+            ww(out68[0] + 2u * (uint32_t)k, (uint16_t)outline_pts[k]);
+        for (int k = 0; k < n && out68[1]; k++)
+            wb(out68[1] + (uint32_t)k, (uint8_t)outline_flags[k]);
+    }
+    if (op == 248)
+        for (int k = 0; k < 3; k++)
+            if (out68[k])
+                from_utf8(devinfo[k], out68[k], 128);
+    if (op == 229 && xfnt_at) {             /* XFNT_INFO in the Atari's order: size, format, id, index, the names */
+        uint32_t x = xfnt_at;
+        wl(x, 890), ww(x + 4, (uint16_t)xfnt.format), ww(x + 6, (uint16_t)xfnt.id), ww(x + 8, (uint16_t)xfnt.index);
+        from_utf8(xfnt.font_name, x + 10, 50), from_utf8(xfnt.family_name, x + 60, 50);
+        from_utf8(xfnt.style_name, x + 110, 50), from_utf8(xfnt.file_name1, x + 160, 200);
+        wb(x + 360, 0), wb(x + 560, 0);
+        ww(x + 760, (uint16_t)xfnt.pt_cnt);
+        for (int k = 0; k < 64; k++)
+            ww(x + 762 + 2u * (uint32_t)k, (uint16_t)xfnt.pt_sizes[k]);
+    }
+    if (op == 130)                          /* the name's characters (1-32) in the Atari's set; NVDI's words after as they are */
+        for (int k = 1; k < nio && k <= 32; k++) {
             unsigned cp = (unsigned short)io[k];
             uint8_t b = '?';
             if (cp < 0x80)
@@ -946,6 +1074,44 @@ void vdi68(uint32_t pb)
                         b = (uint8_t)(0x80 + i);
             io[k] = b;
         }
+    /* NVDI's fix31 answers where Atari's binding reads them (gemlib's n_*.c); the VDI here gives them in intout */
+    if (op == 247) {                        /* vqt_advance32: ptsout[4..7] (vqt_advance's words in [0..3]) */
+        for (int k = 0; k < 4; k++)
+            po[4 + k] = io[k];
+        npo = 4, nio = 0;
+    }
+    if ((op == 246 || op == 252) && nin >= 2 && nio >= 1) {    /* vst_arbpt32, vst_setsize32: the size as fix31 */
+        io[1] = 0;
+        nio = 2;
+    }
+    if (op == 239 && nio >= 10) {           /* v_getbitmap_info: width, height, the advances and offsets, the bitmap
+                                             * (rows of words) copied where the 68000 sees it */
+        static uint32_t bits68, room68;
+        short w = io[8], h = io[9], f[8];
+        memcpy(f, io, sizeof(f));
+        io[0] = w, io[1] = h;
+        memcpy(io + 2, f, sizeof(f));
+        uint64_t na = 0;
+        for (int k = 0; k < 4; k++)
+            na |= (uint64_t)(uint16_t)c[7 + k] << (16 * k);
+        uint32_t n = (uint32_t)((w + 15) / 16 * 2) * (uint32_t)(h > 0 ? h : 0), at = 0;
+        if (na && n) {
+            if (n > room68) {
+                if (bits68)
+                    g68_free(bits68);
+                room68 = n < 8192 ? 8192 : n;
+                bits68 = g68_alloc_mode(room68, 3);
+                if (!bits68)
+                    room68 = 0;
+            }
+            if (bits68 && A(bits68) + n <= MEM_SIZE) {
+                memcpy(G.mem + A(bits68), (const void *)(uintptr_t)na, n);
+                at = bits68;
+            }
+        }
+        io[10] = (short)(at >> 16), io[11] = (short)at;
+        nio = 12;
+    }
     for (int k = 0; k < nio && a_io; k++)
         ww(a_io + 2u * k, (uint16_t)io[k]);
     for (int k = 0; k < 2 * npo && a_po; k++)
@@ -955,8 +1121,18 @@ void vdi68(uint32_t pb)
     if (vtrace < 0)
         vtrace = getenv("GEM68TRACE") && atoi(getenv("GEM68TRACE")) >= 2;
     if (vtrace && op != 8 && op != 116)
-        fprintf(stderr, "GEM68: VDI %d/%d (in %d: %d %d) -> out %d: %d %d\n", op, c[5], nin, nin ? in[0] : 0,
-                nin > 1 ? in[1] : 0, nio, nio ? io[0] : 0, nio > 1 ? io[1] : 0);
+        fprintf(stderr, "GEM68: VDI %d/%d (in %d: %d %d; pts %d: %d %d) -> out %d: %d %d\n", op, c[5], nin,
+                nin ? in[0] : 0, nin > 1 ? in[1] : 0, npt, npt ? pt[0] : 0, npt ? pt[1] : 0, nio, nio ? io[0] : 0,
+                nio > 1 ? io[1] : 0);
+    if (vtrace && op == 239 && nio >= 12)
+        fprintf(stderr, "GEM68:   bitmap %dx%d adv %d/%d off %d.%d/%d.%d at %x\n", io[0], io[1], io[2], io[4], io[6],
+                (uint16_t)io[7], io[8], (uint16_t)io[9], (unsigned)((uint16_t)io[10] << 16 | (uint16_t)io[11]));
+    if (vtrace && (op == 121 || op == 109) && npt >= 4)
+        fprintf(stderr, "GEM68:   from %d,%d-%d,%d to %d,%d-%d,%d\n", pt[0], pt[1], pt[2], pt[3], pt[4], pt[5], pt[6],
+                pt[7]);
+    if (vtrace && (op == 246 || op == 131 || op == 107 || op == 12 || op == 252))
+        fprintf(stderr, "GEM68:   ptsout %d: %d %d %d %d %d %d %d %d %d %d\n", npo, po[0], po[1], po[2], po[3], po[4],
+                po[5], po[6], po[7], po[8], po[9]);
     if (op == 1 || op == 100)
         ww(a_c + 12, (uint16_t)c[6]);
     if ((op == 1 || op == 100) && nio > 13 && a_io)

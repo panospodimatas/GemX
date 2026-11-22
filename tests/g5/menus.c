@@ -107,7 +107,7 @@ enum {
 
 static char s_desk[] = " Desk ", s_file[] = " File ", s_about[] = "  About menus...",
             s_line[] = "-----------------", s_acc[] = "  Desk Accessory ", s_open[] = "  Open...",
-            s_check[] = "  Check me", s_dis[] = "  Disabled", s_more[] = "  More", s_quit[] = "  Quit",
+            s_check[] = "  Check me", s_dis[] = "  Disabled", s_more[] = "  More", s_quit[] = "  Quit  ^Q",
             s_red[] = "  Red", s_green[] = "  Green";
 
 static OBJECT menu[NOBJ], sub[3];
@@ -330,6 +330,20 @@ int main(void)
     graf_movebox(50, 30, 100, 100, 300, 300);
     form_dial(FMD_GROW, 300, 200, 10, 10, 200, 150, 200, 100);
     check(screen() == before, "graf_growbox, graf_shrinkbox, graf_movebox, FMD_GROW: drawn, and the screen as it was");
+
+    /* an item's key (D130): Ctrl+Q chooses Quit; Ctrl+1, whose control code is Ctrl+Q's (0x11), not -- a digit is
+     * no letter (Papyrus's Ctrl+0, Plain, chose its Print too) */
+    printf("G5F: press ctrl-1\n");
+    int one = wait_msg(MN_SELECTED, m, 1500);
+    if (one)
+        menu_tnormal(menu, m[3], 1);
+    printf("G5F: press ctrl-q\n");
+    got = wait_msg(MN_SELECTED, m, 5000);
+    if (got)
+        menu_tnormal(menu, m[3], 1);
+    printf("G5F = keys: ctrl-1 %d, ctrl-q %d item %d\n", one, got, got ? m[4] : -1);
+    check(!one && got && m[3] == T_FILE && m[4] == QUIT,
+          "an item's key: Ctrl+Q chooses Quit (MN_SELECTED), Ctrl+1 nothing (its code Ctrl+Q's, a digit no letter)");
 
     /* the bar hidden */
     menu_bar(menu, MENU_HIDE);

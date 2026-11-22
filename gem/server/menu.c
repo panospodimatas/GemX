@@ -886,7 +886,10 @@ int menu_accel(int slot, int16_t key, int16_t ks)
         case 1: {                           /* Ctrl and a letter: its control character; Tab, Return and Backspace's
                                                letters (I, M, H) only with Control held */
             int code = accel[k].ch - 'A' + 1;
-            hit = (ks & 4) ? (ascii == code || scan == letter_scan((char)accel[k].ch))
+            /* (a digit's control code is no letter's: Ctrl+0 is 0x10 as Ctrl+P is, and chose Papyrus's Print as
+             * well as its Plain; the main block's digits and signs 0x02-0x0D, the keypad's 0x63-0x72) */
+            int digit = (scan >= 0x02 && scan <= 0x0D) || (scan >= 0x63 && scan <= 0x72);
+            hit = (ks & 4) ? ((ascii == code && !digit) || scan == letter_scan((char)accel[k].ch))
                            : (ascii == code && code != 8 && code != 9 && code != 13);
             break;
         }

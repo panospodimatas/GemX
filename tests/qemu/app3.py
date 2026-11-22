@@ -106,10 +106,15 @@ def main(argv):
         check('the .odt as HTML: bold kept, a table',
               re.search(r'font-weight:\s*bold|<b>|<strong>', html) and '<table' in html, html[-400:])
         fonts = sorted(set(re.findall(r"font-family:\s*'?([^;']+)", html)))
+        # since the Liberation fonts (2026-11-22) a name with a metric twin gets the twin (fontconfig's
+        # 30-metric-aliases.conf), the generic families still GemX's faces (61-gemx.conf)
         r, out = base0.ssh('fc-match serif; fc-match "Times New Roman"; fc-match monospace', timeout=30)
-        check("the document's font Noto Sans (%s); serif, Times New Roman -> Noto Sans, monospace -> Fira Code"
-              % ', '.join(fonts), fonts and all(f.strip() == 'Noto Sans' for f in fonts)
-              and out.count('"Noto Sans"') == 2 and '"Fira Code"' in out, out[-300:])
+        lines = [l for l in out.splitlines() if ': "' in l]
+        check("the document's fonts GemX's (%s); serif -> Noto Sans, Times New Roman -> Liberation Serif, "
+              "monospace -> Fira Code" % ', '.join(fonts),
+              fonts and all(f.strip() in ('Noto Sans', 'Liberation Sans', 'Liberation Serif') for f in fonts)
+              and len(lines) == 3 and '"Noto Sans"' in lines[0] and '"Liberation Serif"' in lines[1]
+              and '"Fira Code"' in lines[2], out[-300:])
 
         put(open(WORD97, 'rb').read(), DIR + '/w.doc')
         r, out = base0.ssh('cd %s; abiword --to=txt w.doc && cat w.txt' % DIR, timeout=120)

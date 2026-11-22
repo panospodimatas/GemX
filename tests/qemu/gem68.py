@@ -161,6 +161,13 @@ def main(argv):
         text = wait_log(log, r'^GEM: ended', 30)
         check('GEMWIN.PRG under GEM.PRG /X: its alert, its window (%d white points), a key ended it' % white,
               white > 2000 and re.search(r'^GEM: ended$', text, re.M) and 'failed' not in text, text[-500:])
+
+        log = '/tmp/nvdi.out'
+        base0.ssh('cd /tmp; (%s /X %s/NVDI.PRG > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, ATARI, log), timeout=30)
+        text = wait_log(log, r'^GEM: ended', 60)
+        check("NVDI.PRG: NVDI 5's font calls as Atari's binding reads them -- the cookie, Arial (Liberation Sans), "
+              "vst_arbpt32's fix31, vqt_advance32's ptsout[4..5], v_getbitmap_info's words and its bitmap",
+              'NVDI ok' in text, text[-500:])
         base0.ssh('poweroff')
         m.ended(60)
     finally:
