@@ -469,12 +469,16 @@ const char *gemsys_own_path(void)
 }
 
 /* the bare-metal edition's countries (its ctrycodes.h), by its keyboards' names
- * (bios/keyb_LL.h; SF, SG the Swiss French and German, SA Arabic) */
+ * (bios/keyb_LL.h; SF, SG the Swiss French and German, SA Arabic); GemX's own layouts
+ * (tools/genkbd.py, D75) by TOS.HYP's _AKP numbers, and the four it has none for (Albanian,
+ * Icelandic, Canadian French, Latin American: its 45 is Laos) GemX's from 64 */
 static const struct { unsigned char code; const char *name; } k[] = {
     { 0, "US" }, { 1, "DE" }, { 2, "FR" }, { 3, "UK" }, { 4, "ES" }, { 5, "IT" }, { 6, "SE" },
     { 7, "SF" }, { 8, "SG" }, { 9, "TR" }, { 10, "FI" }, { 11, "NO" }, { 12, "DK" }, { 13, "SA" },
-    { 14, "NL" }, { 15, "CZ" }, { 16, "HU" }, { 17, "PL" }, { 19, "RU" }, { 24, "RO" }, { 31, "GR" },
-    { 35, "PT" }, { 54, "CA" },
+    { 14, "NL" }, { 15, "CZ" }, { 16, "HU" }, { 17, "PL" }, { 18, "LT" }, { 19, "RU" }, { 20, "EE" },
+    { 21, "BY" }, { 22, "UA" }, { 23, "SK" }, { 24, "RO" }, { 25, "BG" }, { 27, "HR" }, { 28, "RS" },
+    { 30, "MK" }, { 31, "GR" }, { 32, "LV" }, { 33, "IL" }, { 35, "PT" }, { 36, "BE" }, { 54, "CA" },
+    { 64, "AL" }, { 65, "IS" }, { 66, "CF" }, { 67, "LA" },
 };
 
 long gemsys_keyb_set(const char *n)
