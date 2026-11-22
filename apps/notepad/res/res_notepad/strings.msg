@@ -56,5 +56,24 @@ TXT_UNTITLED        Untitled %u
 TXT_STATUS          Line %ld, column %ld    %s    %s    %s
 TXT_UTF8            UTF-8
 TXT_UTF8_BOM        UTF-8 with BOM
-TXT_UTF8_WAS        UTF-8 (was eight-bit)
 TXT_TEXT            Text
+
+/* Encoding (D75: UTF-8, the PC code pages, the Atari sets; as Notepad++) */
+TXT_ENCODING        Encoding
+TXT_SHOW_AS         Show as
+TXT_CONVERT_TO      Convert to
+TXT_CONVERT         Convert
+TXT_READ_AGAIN      Read again
+TXT_SAVE_ANYWAY     Save anyway
+TXT_SHOW_AS_LOSE    Reading %s again as %s loses the changes not saved.
+TXT_CANT_HOLD       %ld characters cannot be written in %s: they become ?.
+TXT_CS_PC           PC %u, %s
+TXT_CS_ATARI        Atari %s, %s
+TXT_CS_WESTERN      Western Europe
+TXT_CS_US           United States
+TXT_CS_GREEK        Greek
+TXT_CS_RUSSIAN      Russian
+TXT_CS_CENTRAL      Central Europe
+TXT_CS_TURKISH      Turkish
+TXT_CS_ARABIC       Arabic
+TXT_CS_LATIN2       Latin 2

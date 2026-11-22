@@ -1352,6 +1352,27 @@ static void draw_bar(void)
         look_context(LOOK_MENU_BAR);            /* GEM's white and black the bar's (G6c) */
         aes_objc_draw(tree, bar_obj, MAX_DEPTH, 0, 0, st_left, (short)(WF_MENU_H - 1));
         look_context(LOOK_OBJECTS);
+        if (getenv("GEMTRACE_MENU") && active > 0) {    /* the gates': each title's words and middle, when they change */
+            static char said[1024];
+            char line[1024];
+            int n = snprintf(line, sizeof(line), "GEM: the bar's titles:");
+            for (int k = 0; nth(active, k) >= 0 && n < (int)sizeof(line) - 80; k++) {
+                short t = nth(active, k), tx, ty;
+                GRECT tr;
+                const char *s = tree[t].ob_spec.free_string ? tree[t].ob_spec.free_string : "";
+                while (*s == ' ' || *s == '\x02')
+                    s++;
+                aes_objc_offset(tree, t, &tx, &ty);
+                ob_rect(tree, t, &tr);
+                n += snprintf(line + n, sizeof(line) - (size_t)n, " \"%.*s\" %d,%d;", (int)strcspn(s, " "), s,
+                              tx + tr.g_w / 2, ty + tr.g_h / 2);
+            }
+            if (strcmp(line, said)) {
+                snprintf(said, sizeof(said), "%s", line);
+                printf("%s\n", line);
+                fflush(stdout);
+            }
+        }
     }
     status_paint(st_left);                      /* the keyboard in force (D104), the network, the time */
 }
@@ -1424,6 +1445,23 @@ static void show_box(int lv, short box, short x, short y)
     look_context(LOOK_OBJECTS);
     open_.box[lv] = box;
     open_.on[lv] = -1;
+    if (getenv("GEMTRACE_MENU")) {          /* the gates': each row's words and its middle on the screen */
+        char line[1024];
+        int n = snprintf(line, sizeof(line), "GEM: drop-down %d at %d,%d %dx%d:", lv, x, y, r.g_w, r.g_h);
+        for (int k = 0; nth(box, k) >= 0 && n < (int)sizeof(line) - 80; k++) {
+            short it = nth(box, k);
+            GRECT ir;
+            const char *s = (tree[it].ob_type & 0xFF) == G_STRING && tree[it].ob_spec.free_string ?
+                            tree[it].ob_spec.free_string : "";
+            while (*s == ' ')
+                s++;
+            ob_rect(tree, it, &ir);
+            n += snprintf(line + n, sizeof(line) - (size_t)n, " \"%.40s\" %d,%d;", s, x + ir.g_x + ir.g_w / 2,
+                          y + ir.g_y + ir.g_h / 2);     /* (an item's place is the box's) */
+        }
+        printf("%s\n", line);
+        fflush(stdout);
+    }
 }
 
 static void close_level(int lv)

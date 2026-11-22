@@ -15,7 +15,9 @@
 #     changes; its closer ends it;
 #   - Notepad (/Applications/Notepad.gbx, Scintilla 5.6.7 on its own NAppGUI platform): a file named on
 #     its command line opened, its menus in GEM's bar, Ctrl+End and words typed, Ctrl+S saved (read over
-#     SSH), Ctrl+Q ends it.
+#     SSH), Ctrl+Q ends it.  Its encodings (D75, as Notepad++): a file remembered as CP737 and one in ~/Atari in
+#     the Atari ST's set opened in them; Encoding > Convert to > UTF-8 and Ctrl+S (the file read back);
+#     Encoding > Show as > PC 437, remembered (GEM.PRG's GEMTRACE_MENU: the titles' and the rows' places).
 #   - NetSurf (/Applications/NetSurf.gbx, the bare-metal edition's browser over NAppGUI, its engine libnsembed): a page
 #     with a magenta box and a JPEG drawn, its menus in GEM's bar under its name, Ctrl+Q;
 #   - NAppGUI's web view on NetSurf's engine (libnsembed, tests/nappgui/webt): the same page, its title.
@@ -49,7 +51,8 @@ def check(name, ok, detail=''):
 
 
 def start(prog, log):
-    base0.ssh('cd /tmp; (GTK_GEMX_MENU_TRACE=1 NAPPGUI_TRACE=1 %s /X %s > /tmp/%s 2>&1) </dev/null >/dev/null 2>&1 &'
+    base0.ssh('cd /tmp; (GEMTRACE_MENU=1 GTK_GEMX_MENU_TRACE=1 NAPPGUI_TRACE=1 %s /X %s > /tmp/%s 2>&1) </dev/null '
+              '>/dev/null 2>&1 &'
               % (GEM, prog, log), timeout=30)
 
 
@@ -121,6 +124,39 @@ def main(argv):
     def end(closer, log):
         click(*closer)                      # the window's closer: NAppGUI's program ends
         return wait_log(log, r'^GEM: ended', 30)
+
+    def places(line):
+        """a GEMTRACE_MENU line's words and places: {"File": (x, y), ...}"""
+        return {w: (int(x), int(y)) for w, x, y in re.findall(r'"([^"]*)" (\d+),(\d+);', line)}
+
+    def menu_path(log, title, *rows):
+        """GEM's menu: onto the title, down to each row (a submenu's opened from its item: across, then down),
+        the last clicked; False if a place is not in the log"""
+        at = len(wait_log(log, r'^GEM: the bar\'s titles:', 20))
+        text = wait_log(log, r'^GEM: the bar\'s titles:', 5)
+        t = places(re.findall(r'^GEM: the bar\'s titles:.*$', text, re.M)[-1]).get(title)
+        if not t:
+            return False
+        m.pointer(*t)
+        x, y = t
+        for lv, row in enumerate(rows):
+            text = wait_log(log, r'^GEM: drop-down %d at ' % lv, 10)
+            boxes = re.findall(r'^GEM: drop-down %d at (\d+),(\d+) .*$' % lv, text[at:], re.M)
+            lines = re.findall(r'^GEM: drop-down %d at .*$' % lv, text[at:], re.M)
+            p = places(lines[-1]).get(row) if lines else None
+            if not p:
+                return False
+            if lv:
+                m.pointer(int(boxes[-1][0]) + 12, y)    # across into the submenu, on the row its item was
+                time.sleep(0.3)
+            m.pointer(x if not lv else int(boxes[-1][0]) + 12, p[1])
+            time.sleep(0.6 * base0.SLOW)
+            m.pointer(*p)
+            time.sleep(0.6 * base0.SLOW)
+            x, y = p
+            at = len(text)
+        click(x, y)
+        return True
 
     def type_text(text):
         for ch in text:
@@ -200,6 +236,41 @@ def main(argv):
         m.keys('ctrl', 'q')
         text = wait_log('notepad.out', r'^GEM: ended', 30)
         check('Notepad: Ctrl+Q ends it', re.search(r'^GEM: ended', text, re.M), text[-300:])
+
+        # Notepad's encodings (D75, as Notepad++): a file remembered as CP737 (Greek's PC page), one in ~/Atari
+        # in the Atari ST's set (not UTF-8: its default there); Encoding > Convert to > UTF-8 and Ctrl+S, the
+        # file read back; Encoding > Show as > PC 437 for the other, remembered
+        base0.ssh(r"printf '\202\234\240\230\n' > /tmp/np-gr.txt; mkdir -p ~/Atari ~/.config/gemx; "
+                  r"printf 'Gr\201\236\n' > ~/Atari/np-st.txt; printf 'CP737\t/tmp/np-gr.txt\n' > ~/.config/gemx/NOTEPAD.ENC",
+                  timeout=30)
+        start(NOTEPAD + ' +/tmp/np-gr.txt ~/Atari/np-st.txt', 'notepad2.out')
+        text = wait_log('notepad2.out', r'^NOTEPAD: ready', 90)
+        encs = re.findall(r'^NOTEPAD: encoding (\S+)$', text, re.M)
+        check('Notepad: the remembered CP737 file and the ~/Atari one in the Atari ST set (%s)' % ', '.join(encs),
+              encs == ['CP737', 'ATARI-ST'], text[-500:])
+        time.sleep(2)
+        shot('notepad-atari')
+        ok = menu_path('notepad2.out', 'Encoding', 'Convert to', 'UTF-8')
+        text = wait_log('notepad2.out', r'^NOTEPAD: converted to ', 10)
+        check('Notepad: Encoding > Convert to > UTF-8 (by the menu)', ok and
+              re.search(r'^NOTEPAD: converted to UTF-8$', text, re.M), text[-600:])
+        m.keys('ctrl', 's')
+        text = wait_log('notepad2.out', r'^NOTEPAD: saved in ', 20)
+        r, saved = base0.ssh('cat ~/Atari/np-st.txt', timeout=30)
+        check('Notepad: saved in UTF-8, the ST\'s ü and ß kept (%r)' % saved.strip(),
+              re.search(r'^NOTEPAD: saved in UTF-8$', text, re.M) and saved.strip() == 'Grüß', text[-300:])
+        m.keys('ctrl', 'tab')                       # the Greek file
+        time.sleep(1)
+        ok = menu_path('notepad2.out', 'Encoding', 'Show as', 'PC 437, United States')
+        text = wait_log('notepad2.out', r'^NOTEPAD: shown as ', 10)
+        time.sleep(1)
+        shot('notepad-437')
+        r, kept = base0.ssh('cat ~/.config/gemx/NOTEPAD.ENC', timeout=30)
+        check('Notepad: Encoding > Show as > PC 437, remembered for the file', ok and
+              re.search(r'^NOTEPAD: shown as CP437$', text, re.M) and 'CP437\t/tmp/np-gr.txt' in kept,
+              text[-400:] + kept)
+        m.keys('ctrl', 'q')
+        wait_log('notepad2.out', r'^GEM: ended', 30)
 
         # NetSurf: NetSurf.prg over NAppGUI on the AES, a page with a box and a JPEG (cairo's test picture); the
         # page a path from the root, as its file selector gives it

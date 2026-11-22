@@ -12,8 +12,14 @@
  * view, each document Scintilla's own, SCI_SETDOCPOINTER), a status line
  * under it (line, column, encoding, line ends, language).  The Desktop
  * hands it a document's path; each one named is opened in a tab.  Text is
- * UTF-8 (D20): a file that is not is read in the language's Atari charset
- * (charset.c) and written back as UTF-8; a byte order mark is kept; the
+ * UTF-8 (D20); a file that is not is read in its default eight-bit set --
+ * in ~/Atari the Atari programs' (ATARICP), elsewhere GemX's PC code page
+ * (CODEPAGE; D75) -- and written back in it.  As Notepad++ (the user,
+ * 2026-11-22): Encoding > Show as reads the file again in another set,
+ * Encoding > Convert to keeps the text and writes it in another set from
+ * the next save (characters the set has not said first); the set is on the
+ * status line and remembered for the file (~/.config/gemx/NOTEPAD.ENC,
+ * charset.c's sets).  A byte order mark is kept; the
  * line ends are the file's (LF for a new one; the bare-metal edition's were TOS's CR LF).  The language
  * -- the colours -- is the name's: C and C++, Markdown, Python, makefiles,
  * INI files, shell and batch scripts, patches, assembler (Lexilla's
@@ -24,6 +30,8 @@
  *   Edit: Undo ^Z, Redo ^Y, Cut ^X, Copy ^C, Paste ^V, Select all ^A,
  *         Find... ^F, Find next F3, Replace... ^H, Go to line... ^G
  *   View: Line numbers, Word wrap; Next document ^Tab... (the tabs)
+ *   Encoding: Show as (UTF-8, the PC code pages, the Atari sets; the document's checked), Convert to (the
+ *         same, and UTF-8 with BOM)
  * The editor's own keys are Scintilla's (arrows, Home, End, Page Up and
  * Down, with Shift to select and Ctrl for words; Backspace, Delete, Tab,
  * Shift+Tab ...).
@@ -84,7 +92,7 @@ typedef struct _doc_t {
     uint32_t number;                    /* untitled: its number */
     const char *lang;                   /* Lexilla's lexer, "null" none */
     int bom;                            /* the file had a byte order mark */
-    int converted;                      /* read from eight bits */
+    int enc;                            /* its encoding: charset.c's, CS_UTF8 or an eight-bit set */
     sptr_t pos, anchor, top;            /* where the editor was, while another is shown */
 } Doc;
 
@@ -95,6 +103,7 @@ typedef struct _app_t {
     Tabs *tabs;
     Label *status;
     MenuItem *m_lines, *m_wrap;
+    MenuItem *m_show[16], *m_conv[16], *m_conv_bom;     /* Encoding's: Show as, Convert to (charset.c's sets) */
     Doc docs[DOCS_MAX];
     uint32_t ndocs, cur, untitled;
     bool_t lines, wrap, trace, status_due;
@@ -529,20 +538,40 @@ static void i_title(App *app)
     window_title(app->window, title);
 }
 
+/* an encoding's name in the person's language: "UTF-8", "PC 737, Greek", "Atari GR, Greek", "Atari ST" */
+static const char *i_cs_label(int k, int bom, char *out, size_t n)
+{
+    const char *const region[] = { NULL, TXT_CS_WESTERN, TXT_CS_US, TXT_CS_GREEK, TXT_CS_RUSSIAN,
+                                   TXT_CS_CENTRAL, TXT_CS_TURKISH, TXT_CS_ARABIC, TXT_CS_LATIN2 };   /* (ResIds) */
+    int r = charset_region(k);
+    if (k == CS_UTF8)
+        snprintf(out, n, "%s", gui_text(bom ? TXT_UTF8_BOM : TXT_UTF8));
+    else if (charset_pc(k))
+        snprintf(out, n, gui_text(TXT_CS_PC), charset_pc(k), gui_text(region[r]));
+    else if (r)
+        snprintf(out, n, gui_text(TXT_CS_ATARI), charset_atari(k), gui_text(region[r]));
+    else
+        snprintf(out, n, "Atari %s", charset_atari(k));
+    return out;
+}
+
 static void i_status(App *app)
 {
     Doc *d = i_doc(app);
+    char cs[64];
     sptr_t pos = SCI(SCI_GETCURRENTPOS, 0, 0);
     sptr_t line = SCI(SCI_LINEFROMPOSITION, pos, 0);
     sptr_t col = SCI(SCI_GETCOLUMN, pos, 0);
     int eol = (int)SCI(SCI_GETEOLMODE, 0, 0);
     char text[160];
     snprintf(text, sizeof(text), gui_text(TXT_STATUS), (long)line + 1, (long)col + 1,
-             gui_text(d->converted ? TXT_UTF8_WAS : d->bom ? TXT_UTF8_BOM : TXT_UTF8),
+             i_cs_label(d->enc, d->bom, cs, sizeof(cs)),
              eol == SC_EOL_CRLF ? "CR LF" : eol == SC_EOL_CR ? "CR" : "LF", i_lang_name(d->lang));
     label_text(app->status, text);
     app->status_due = FALSE;
 }
+
+static void i_enc_marks(App *app);
 
 /* the editor shows document k */
 static void i_show(App *app, uint32_t k)
@@ -566,10 +595,11 @@ static void i_show(App *app, uint32_t k)
     tabs_selected(app->tabs, k);
     i_title(app);
     i_status(app);
+    i_enc_marks(app);
 }
 
-/* a new document, its text (UTF-8) len bytes, shown */
-static Doc *i_add(App *app, const char *path, const char *text, size_t len, int bom, int converted)
+/* a new document, its text (UTF-8) len bytes, shown; its file's encoding enc */
+static Doc *i_add(App *app, const char *path, const char *text, size_t len, int bom, int enc)
 {
     Doc *d;
     int eol = SC_EOL_LF;                /* a file without one line end yet: LF, the NetBSD edition's (i_unix_kind the bare-metal edition's) */
@@ -584,7 +614,7 @@ static Doc *i_add(App *app, const char *path, const char *text, size_t len, int 
         d->number = ++app->untitled;    /* its name i_tab_name's */
     d->lang = path ? i_lang_of(path) : "null";
     d->bom = bom;
-    d->converted = converted;
+    d->enc = enc;
     tabs_add_elem(app->tabs, "", NULL);
     app->ndocs++;
     i_show(app, app->ndocs - 1);
@@ -609,7 +639,7 @@ static Doc *i_add(App *app, const char *path, const char *text, size_t len, int 
 
 static void i_new(App *app)
 {
-    i_add(app, NULL, "", 0, 0, 0);
+    i_add(app, NULL, "", 0, 0, CS_UTF8);
 }
 
 /* the full path of a name given on the command line: as it is, or the current folder's */
@@ -629,6 +659,65 @@ static void i_full_path(const char *name, char *path, size_t size)
     }
 }
 
+/* ---- each file's encoding, remembered: ~/.config/gemx/NOTEPAD.ENC, "ID<tab>path" lines, the newest first ---- */
+
+#define ENC_KEPT        200
+
+static void i_enc_file(char *out, size_t n)
+{
+    snprintf(out, n, "%s/.config/gemx/NOTEPAD.ENC", i_home());
+}
+
+/* the encoding remembered for path, -1 none */
+static int i_enc_remembered(const char *path)
+{
+    char f[PATH_MAX_], line[PATH_MAX_ + 32];
+    int k = -1;
+    FILE *in;
+    i_enc_file(f, sizeof(f));
+    in = fopen(f, "r");
+    while (in && k < 0 && fgets(line, sizeof(line), in)) {
+        char *tab = strchr(line, '\t'), *nl = strchr(line, '\n');
+        if (!tab)
+            continue;
+        if (nl)
+            *nl = '\0';
+        *tab = '\0';
+        if (!strcmp(tab + 1, path))
+            k = charset_of_id(line);
+    }
+    if (in)
+        fclose(in);
+    return k;
+}
+
+/* path's encoding k remembered, the newest first, ENC_KEPT at most */
+static void i_enc_remember(const char *path, int k)
+{
+    char f[PATH_MAX_], tmp[PATH_MAX_ + 8], line[PATH_MAX_ + 32];
+    FILE *in, *out;
+    int kept = 1;
+    i_enc_file(f, sizeof(f));
+    snprintf(tmp, sizeof(tmp), "%s.new", f);
+    out = fopen(tmp, "w");
+    if (!out)
+        return;
+    fprintf(out, "%s\t%s\n", charset_id(k), path);
+    in = fopen(f, "r");
+    while (in && kept < ENC_KEPT && fgets(line, sizeof(line), in)) {
+        char *tab = strchr(line, '\t');
+        size_t pl = strlen(path);
+        if (!tab || (!strncmp(tab + 1, path, pl) && (tab[1 + pl] == '\n' || tab[1 + pl] == '\0')))
+            continue;
+        fputs(line, out);
+        kept++;
+    }
+    if (in)
+        fclose(in);
+    if (fclose(out) == 0)
+        rename(tmp, f);
+}
+
 static void i_open(App *app, const char *name)
 {
     char path[PATH_MAX_], msg[PATH_MAX_ + 64];
@@ -636,7 +725,7 @@ static void i_open(App *app, const char *name)
     char *text = NULL;
     long n = 0;
     size_t len = 0;
-    int bom = 0, converted = 0;
+    int bom = 0, enc;
     i_full_path(name, path, sizeof(path));
     for (uint32_t k = 0; k < app->ndocs; k++)
         if (!strcasecmp(app->docs[k].path, path)) {
@@ -646,7 +735,7 @@ static void i_open(App *app, const char *name)
     f = fopen(path, "rb");
     if (!f) {
         /* a name that is not there yet: a new document of that name, made when it is saved */
-        Doc *d = i_add(app, path, "", 0, 0, 0);
+        Doc *d = i_add(app, path, "", 0, 0, CS_UTF8);
         i_trace(app, "new %s%ld", path, 0);
         (void)d;
         return;
@@ -665,19 +754,26 @@ static void i_open(App *app, const char *name)
     text[len] = '\0';
     if (len >= 3 && (unsigned char)text[0] == 0xEF && (unsigned char)text[1] == 0xBB && (unsigned char)text[2] == 0xBF)
         bom = 1;
-    if (!charset_is_utf8(text + bom * 3, len - (size_t)bom * 3)) {
+    /* its encoding: the one remembered for it, else UTF-8 if it is, else its default eight-bit set (D75) */
+    enc = i_enc_remembered(path);
+    if (enc < 0)
+        enc = charset_is_utf8(text + bom * 3, len - (size_t)bom * 3) ? CS_UTF8 : charset_default(path);
+    if (enc != CS_UTF8) {
         size_t ulen = 0;
-        char *u = charset_to_utf8(text, len, &ulen);
+        char *u = charset_decode(enc, text, len, &ulen);
         if (u) {
             free(text);
             text = u;
             len = ulen;
-            converted = 1;
             bom = 0;
+        } else {
+            enc = CS_UTF8;
         }
     }
-    if (i_add(app, path, text + bom * 3, len - (size_t)bom * 3, bom, converted))
+    if (i_add(app, path, text + bom * 3, len - (size_t)bom * 3, bom, enc)) {
         i_trace(app, "opened %s, %ld bytes", path, (long)len);
+        i_trace(app, "encoding %s", charset_id(enc), 0);
+    }
     free(text);
 }
 
@@ -698,9 +794,28 @@ static bool_t i_write(App *app, const char *path)
         len = SCI(SCI_GETLENGTH, 0, 0);
     }
     SCI(SCI_GETTEXT, len + 1, text);
+    if (d->enc != CS_UTF8) {                        /* the document's eight-bit set (D75) */
+        size_t blen = 0;
+        long lost = 0;
+        char *bytes = charset_encode(d->enc, text, (size_t)len, &blen, &lost);
+        free(text);
+        if (!bytes)
+            return FALSE;
+        if (lost) {                                 /* characters it has not: asked first */
+            const char *const names[] = {TXT_SAVE_ANYWAY, TXT_CANCEL};
+            char cs[64];
+            snprintf(msg, sizeof(msg), gui_text(TXT_CANT_HOLD), lost, i_cs_label(d->enc, 0, cs, sizeof(cs)));
+            if (i_ask(app, TXT_SAVE, msg, 2, names) != 0) {
+                free(bytes);
+                return FALSE;
+            }
+        }
+        text = bytes;
+        len = (sptr_t)blen;
+    }
     f = fopen(path, "wb");
     if (f) {
-        if (d->bom)
+        if (d->bom && d->enc == CS_UTF8)
             fwrite("\xEF\xBB\xBF", 1, 3, f);
         put = fwrite(text, 1, (size_t)len, f);
         ok = (fclose(f) == 0 && put == (size_t)len);
@@ -718,12 +833,13 @@ static bool_t i_write(App *app, const char *path)
         d->lang = i_lang_of(path);
         i_language(app, d->lang);
     }
-    d->converted = 0;
+    i_enc_remember(path, d->enc);
     SCI(SCI_SETSAVEPOINT, 0, 0);
     i_tab_name(app, app->cur, FALSE);
     i_title(app);
     i_status(app);
-    i_trace(app, "saved %s, %ld bytes", path, (long)len + (d->bom ? 3 : 0));
+    i_trace(app, "saved %s, %ld bytes", path, (long)len + (d->bom && d->enc == CS_UTF8 ? 3 : 0));
+    i_trace(app, "saved in %s", charset_id(d->enc), 0);
     return TRUE;
 }
 
@@ -995,6 +1111,150 @@ static void i_mNextDoc(App *app, Event *e)
     i_show(app, (app->cur + 1) % app->ndocs);
 }
 
+/* ---- Encoding: Show as, Convert to (as Notepad++'s; the user, 2026-11-22) ---------------------------------- */
+
+static void i_mConvert(App *app, Event *e);
+
+/* the shown document's encoding checked in both lists */
+static void i_enc_marks(App *app)
+{
+    Doc *d = i_doc(app);
+    for (int k = 0; k < charset_count() && k < 16; k++) {
+        if (app->m_show[k])
+            menuitem_state(app->m_show[k], k == d->enc && !(k == CS_UTF8 && d->bom) ? ekGUI_ON : ekGUI_OFF);
+        if (app->m_conv[k])
+            menuitem_state(app->m_conv[k], k == d->enc && !(k == CS_UTF8 && d->bom) ? ekGUI_ON : ekGUI_OFF);
+    }
+    if (app->m_conv_bom)
+        menuitem_state(app->m_conv_bom, d->enc == CS_UTF8 && d->bom ? ekGUI_ON : ekGUI_OFF);
+}
+
+/* the lists' names in the person's language (again when it is chosen again) */
+static void i_enc_labels(App *app)
+{
+    char cs[64];
+    for (int k = 0; k < charset_count() && k < 16; k++) {
+        i_cs_label(k, 0, cs, sizeof(cs));
+        if (app->m_show[k])
+            menuitem_text(app->m_show[k], cs);
+        if (app->m_conv[k])
+            menuitem_text(app->m_conv[k], cs);
+    }
+    if (app->m_conv_bom)
+        menuitem_text(app->m_conv_bom, gui_text(TXT_UTF8_BOM));
+}
+
+/* Show as: the file read again, its bytes in another set; the changes not saved lost, asked first */
+static void i_mShowAs(App *app, Event *e)
+{
+    MenuItem *it = event_sender(e, MenuItem);
+    Doc *d = i_doc(app);
+    int k = -1;
+    char cs[64], msg[PATH_MAX_ + 160];
+    for (int i = 0; i < charset_count() && i < 16; i++)
+        if (app->m_show[i] == it)
+            k = i;
+    if (k < 0)
+        return;
+    if (!d->path[0] || access(d->path, R_OK) != 0) {     /* no file yet: the set it will be written in */
+        i_mConvert(app, e);
+        return;
+    }
+    if (SCI(SCI_GETMODIFY, 0, 0)) {
+        const char *const names[] = {TXT_READ_AGAIN, TXT_CANCEL};
+        snprintf(msg, sizeof(msg), gui_text(TXT_SHOW_AS_LOSE), d->path, i_cs_label(k, 0, cs, sizeof(cs)));
+        if (i_ask(app, TXT_SHOW_AS, msg, 2, names) != 0) {
+            i_enc_marks(app);
+            return;
+        }
+    }
+    {
+        FILE *f = fopen(d->path, "rb");
+        char *raw = NULL, *u;
+        long n = -1;
+        size_t len = 0, ulen = 0;
+        int bom = 0;
+        if (f && fseek(f, 0, SEEK_END) == 0 && (n = ftell(f)) >= 0 && fseek(f, 0, SEEK_SET) == 0 &&
+            (raw = malloc((size_t)n + 1)) != NULL)
+            len = fread(raw, 1, (size_t)n, f);
+        if (f)
+            fclose(f);
+        if (!raw) {
+            snprintf(msg, sizeof(msg), gui_text(TXT_NOT_READ), d->path);
+            i_message(app, TXT_OPEN, msg);
+            return;
+        }
+        if (k == CS_UTF8 && len >= 3 && !memcmp(raw, "\xEF\xBB\xBF", 3))
+            bom = 1;
+        u = charset_decode(k, raw + bom * 3, len - (size_t)bom * 3, &ulen);
+        free(raw);
+        if (!u)
+            return;
+        SCI(SCI_CLEARALL, 0, 0);
+        if (ulen)
+            SCI(SCI_APPENDTEXT, ulen, u);
+        free(u);
+        SCI(SCI_EMPTYUNDOBUFFER, 0, 0);
+        SCI(SCI_SETSAVEPOINT, 0, 0);
+        SCI(SCI_GOTOPOS, 0, 0);
+        d->enc = k;
+        d->bom = bom;
+    }
+    i_enc_remember(d->path, k);
+    i_tab_name(app, app->cur, FALSE);
+    i_status(app);
+    i_enc_marks(app);
+    i_trace(app, "shown as %s", charset_id(k), 0);
+}
+
+/* Convert to: the text kept, written in another set from the next save (characters it has not said first) */
+static void i_mConvert(App *app, Event *e)
+{
+    MenuItem *it = event_sender(e, MenuItem);
+    Doc *d = i_doc(app);
+    int k = -1, bom = 0;
+    for (int i = 0; i < charset_count() && i < 16; i++)
+        if (app->m_conv[i] == it || app->m_show[i] == it)
+            k = i;
+    if (it == app->m_conv_bom)
+        k = CS_UTF8, bom = 1;
+    if (k < 0)
+        return;
+    if (k != CS_UTF8) {
+        sptr_t len = SCI(SCI_GETLENGTH, 0, 0);
+        char *text = malloc((size_t)len + 1), *bytes = NULL;
+        size_t blen = 0;
+        long lost = 0;
+        if (text) {
+            SCI(SCI_GETTEXT, len + 1, text);
+            bytes = charset_encode(k, text, (size_t)len, &blen, &lost);
+            free(text);
+            free(bytes);
+        }
+        if (lost) {
+            const char *const names[] = {TXT_CONVERT, TXT_CANCEL};
+            char cs[64], msg[160];
+            snprintf(msg, sizeof(msg), gui_text(TXT_CANT_HOLD), lost, i_cs_label(k, 0, cs, sizeof(cs)));
+            if (i_ask(app, TXT_CONVERT_TO, msg, 2, names) != 0) {
+                i_enc_marks(app);
+                return;
+            }
+        }
+        i_trace(app, "converting, %s%ld characters it has not", "", lost);
+    }
+    if (d->enc != k || d->bom != bom) {
+        d->enc = k;
+        d->bom = bom;
+        SCI(SCI_BEGINUNDOACTION, 0, 0);     /* the document changed for its next save: its text the same */
+        SCI(SCI_INSERTTEXT, 0, " ");
+        SCI(SCI_DELETERANGE, 0, 1);
+        SCI(SCI_ENDUNDOACTION, 0, 0);
+    }
+    i_status(app);
+    i_enc_marks(app);
+    i_trace(app, "converted to %s", bom ? "UTF-8-BOM" : charset_id(k), 0);
+}
+
 static MenuItem *i_item(Menu *menu, const char *text, Listener *l, vkey_t key, uint32_t mod)
 {
     MenuItem *it = menuitem_create();
@@ -1025,6 +1285,7 @@ static void i_menu_title(Menu *bar, const char *text, Menu *sub)
 static Menu *i_menubar(App *app)
 {
     Menu *bar = menu_create(), *file = menu_create(), *edit = menu_create(), *view = menu_create();
+    Menu *enc = menu_create(), *show = menu_create(), *conv = menu_create();
     i_item(file, TXT_NEW, L(i_mNew), ekKEY_N, CTRL);
     i_item(file, TXT_OPEN_DOTS, L(i_mOpen), ekKEY_O, CTRL);
     i_item(file, TXT_SAVE, L(i_mSave), ekKEY_S, CTRL);
@@ -1051,9 +1312,25 @@ static Menu *i_menubar(App *app)
     i_sep(view);
     i_item(view, TXT_NEXT_DOC, L(i_mNextDoc), ekKEY_TAB, CTRL);
 
+    /* Encoding: Show as and Convert to, UTF-8, the PC code pages, the Atari sets (charset.c's order) */
+    for (int k = 0; k < charset_count() && k < 16; k++) {
+        if (k == CS_UTF8 + 1 || (charset_atari(k) && !charset_atari(k - 1))) {
+            i_sep(show);
+            i_sep(conv);
+        }
+        app->m_show[k] = i_item(show, "", L(i_mShowAs), ekKEY_UNDEF, 0);
+        app->m_conv[k] = i_item(conv, "", L(i_mConvert), ekKEY_UNDEF, 0);
+        if (k == CS_UTF8)
+            app->m_conv_bom = i_item(conv, "", L(i_mConvert), ekKEY_UNDEF, 0);
+    }
+    i_enc_labels(app);
+    i_menu_title(enc, TXT_SHOW_AS, show);
+    i_menu_title(enc, TXT_CONVERT_TO, conv);
+
     i_menu_title(bar, TXT_FILE, file);
     i_menu_title(bar, TXT_EDIT, edit);
     i_menu_title(bar, TXT_VIEW, view);
+    i_menu_title(bar, TXT_ENCODING, enc);
     return bar;
 }
 
@@ -1154,6 +1431,7 @@ static App *i_create(void)
     window_OnClose(app->window, listener(app, i_OnClose, App));
     app->menu = i_menubar(app);
     osapp_menubar(app->menu, app->window);
+    i_enc_marks(app);
 
     /* the editor: Scintilla's, UTF-8, no context menu (GEM has none), the caret's line marked */
     SCI(SCI_USEPOPUP, SC_POPUP_NEVER, 0);
@@ -1201,6 +1479,7 @@ static void i_update(App *app, const real64_t prtime, const real64_t ctime)
         for (uint32_t k = 0; k < app->ndocs; k++)
             i_tab_name(app, k, i_modified(app, k));
         i_title(app);
+        i_enc_labels(app);
         app->status_due = TRUE;
     }
     if (app->status_due)

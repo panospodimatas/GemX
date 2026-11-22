@@ -197,10 +197,78 @@ msgstr "UTF-8"
 msgid "TXT_UTF8_BOM"
 msgstr "UTF-8 με BOM"
 
-#. UTF-8 (was eight-bit)
-msgid "TXT_UTF8_WAS"
-msgstr "UTF-8 (ήταν οκτάμπιτο)"
-
 #. Text
 msgid "TXT_TEXT"
 msgstr "Κείμενο"
+
+#. Encoding
+msgid "TXT_ENCODING"
+msgstr "Κωδικοποίηση"
+
+#. Show as
+msgid "TXT_SHOW_AS"
+msgstr "Εμφάνιση ως"
+
+#. Convert to
+msgid "TXT_CONVERT_TO"
+msgstr "Μετατροπή σε"
+
+#. Convert
+msgid "TXT_CONVERT"
+msgstr "Μετατροπή"
+
+#. Read again
+msgid "TXT_READ_AGAIN"
+msgstr "Νέα ανάγνωση"
+
+#. Save anyway
+msgid "TXT_SAVE_ANYWAY"
+msgstr "Αποθήκευση έτσι κι αλλιώς"
+
+#. Reading %s again as %s loses the changes not saved.
+msgid "TXT_SHOW_AS_LOSE"
+msgstr "Η νέα ανάγνωση του %s ως %s χάνει τις αλλαγές που δεν αποθηκεύτηκαν."
+
+#. %ld characters cannot be written in %s: they become ?.
+msgid "TXT_CANT_HOLD"
+msgstr "%ld χαρακτήρες δεν γράφονται σε %s: γίνονται ?."
+
+#. PC %u, %s
+msgid "TXT_CS_PC"
+msgstr "PC %u, %s"
+
+#. Atari %s, %s
+msgid "TXT_CS_ATARI"
+msgstr "Atari %s, %s"
+
+#. Western Europe
+msgid "TXT_CS_WESTERN"
+msgstr "Δυτική Ευρώπη"
+
+#. United States
+msgid "TXT_CS_US"
+msgstr "Ηνωμένες Πολιτείες"
+
+#. Greek
+msgid "TXT_CS_GREEK"
+msgstr "Ελληνικά"
+
+#. Russian
+msgid "TXT_CS_RUSSIAN"
+msgstr "Ρωσικά"
+
+#. Central Europe
+msgid "TXT_CS_CENTRAL"
+msgstr "Κεντρική Ευρώπη"
+
+#. Turkish
+msgid "TXT_CS_TURKISH"
+msgstr "Τουρκικά"
+
+#. Arabic
+msgid "TXT_CS_ARABIC"
+msgstr "Αραβικά"
+
+#. Latin 2
+msgid "TXT_CS_LATIN2"
+msgstr "Latin 2"
