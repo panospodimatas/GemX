@@ -159,3 +159,47 @@ msgstr "File"
 
 msgid "Exit"
 msgstr "Esci"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Connesso alla rete"
+
+msgid "Not connected to a network"
+msgstr "Non connesso a una rete"
+
+msgid "wired"
+msgstr "cablata"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "non connessa"
+
+msgid "no address"
+msgstr "nessun indirizzo"
+
+msgid "signal"
+msgstr "segnale"
+
+msgid "Gateway:"
+msgstr "Gateway:"
+
+msgid "Name servers:"
+msgstr "Server dei nomi:"
+
+msgid "am"
+msgstr "AM"
+
+msgid "pm"
+msgstr "PM"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Mute"
+msgstr "Muto"
+
+msgid "No sound device"
+msgstr "Nessun dispositivo audio"

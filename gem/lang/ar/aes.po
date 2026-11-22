@@ -159,3 +159,47 @@ msgstr "ملف"
 
 msgid "Exit"
 msgstr "خروج"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "متصل بالشبكة"
+
+msgid "Not connected to a network"
+msgstr "غير متصل بشبكة"
+
+msgid "wired"
+msgstr "سلكي"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "غير متصل"
+
+msgid "no address"
+msgstr "بلا عنوان"
+
+msgid "signal"
+msgstr "الإشارة"
+
+msgid "Gateway:"
+msgstr "البوابة:"
+
+msgid "Name servers:"
+msgstr "خوادم الأسماء:"
+
+msgid "am"
+msgstr "ص"
+
+msgid "pm"
+msgstr "م"
+
+msgid "Volume"
+msgstr "مستوى الصوت"
+
+msgid "Mute"
+msgstr "كتم الصوت"
+
+msgid "No sound device"
+msgstr "لا يوجد جهاز صوت"

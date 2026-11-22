@@ -524,6 +524,12 @@ long gemsys_idt_set(long idt)
     return Ssystem(S_SETCOOKIE, 0x5F494454L, idt);                 /* '_IDT' */
 }
 
+long gemsys_idt_get(void)
+{
+    long v = 0;
+    return Ssystem(S_GETCOOKIE, 0x5F494454L, (long)&v) ? -1 : v;  /* '_IDT' */
+}
+
 void gemsys_keyb_name(char *n)
 {
     long v = 0;

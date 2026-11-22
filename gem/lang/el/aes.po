@@ -188,3 +188,47 @@ msgstr "Νέο παράθυρο EmuCon"
 
 msgid "Close"
 msgstr "Κλείσιμο"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Συνδεδεμένο στο δίκτυο"
+
+msgid "Not connected to a network"
+msgstr "Χωρίς σύνδεση σε δίκτυο"
+
+msgid "wired"
+msgstr "ενσύρματο"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "χωρίς σύνδεση"
+
+msgid "no address"
+msgstr "χωρίς διεύθυνση"
+
+msgid "signal"
+msgstr "σήμα"
+
+msgid "Gateway:"
+msgstr "Πύλη:"
+
+msgid "Name servers:"
+msgstr "Διακομιστές ονομάτων:"
+
+msgid "am"
+msgstr "π.μ."
+
+msgid "pm"
+msgstr "μ.μ."
+
+msgid "Volume"
+msgstr "Ένταση"
+
+msgid "Mute"
+msgstr "Σίγαση"
+
+msgid "No sound device"
+msgstr "Καμία συσκευή ήχου"
