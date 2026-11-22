@@ -450,7 +450,7 @@ static const struct fnt *fnt_points(const struct font *f, int points)
 
 /* a GDOS's fonts (vdi_gdos_fonts): its PATH and the .FNT files its ASSIGN.SYS names; gdos_n < 0 none */
 #define GDOS_FONTS      64
-static char gdos_dir[128];
+static char gdos_dir[190];
 static char gdos_names[GDOS_FONTS][16];
 static int gdos_n = -1;
 
@@ -493,12 +493,12 @@ static int gdos_named(const char *nm)
 
 /* vst_load_fonts' directories, each ending in '\\': a GDOS's PATH (vdi_gdos_fonts), GEMVDI's PATH, ';'
  * between them, else font_dirs. */
-static int load_dirs(char dirs[4][64])
+static int load_dirs(char dirs[4][192])
 {
     const struct gemvdi_state *gv = vdi_gemvdi();
     int n = 0;
     if (gdos_n >= 0)
-        snprintf(dirs[n++], 64, "%s", gdos_dir);    /* the GDOS's PATH first (its .FNT files only) */
+        snprintf(dirs[n++], 192, "%s", gdos_dir);    /* the GDOS's PATH first (its .FNT files only) */
     if (gv && gv->font_path[0]) {
         const char *s = gv->font_path;
         while (*s && n < 4) {
@@ -514,13 +514,13 @@ static int load_dirs(char dirs[4][64])
         return n;
     }
     for (unsigned d = 0; d < sizeof(font_dirs) / sizeof(font_dirs[0]) && n < 3; d++)
-        snprintf(dirs[n++], 64, "%s", font_dirs[d]);
+        snprintf(dirs[n++], 192, "%s", font_dirs[d]);
     /* the person's own, ~/Fonts (2026-11-21): fonts they add, never the system's -- after it, so a family's style in
      * both is the system's */
     const char *home = getenv("HOME");
     if (home && home[0] == '/' && strlen(home) < 56) {
         struct stat st;
-        snprintf(dirs[n], 64, "%s/Fonts/", home);
+        snprintf(dirs[n], 192, "%s/Fonts/", home);
         if (stat(dirs[n], &st) == 0 && S_ISDIR(st.st_mode))
             n++;
     }
@@ -568,7 +568,7 @@ static int load_fonts(void)
     if (loaded_once)
         return nfonts - 1;
     loaded_once = 1;
-    char dirs[4][64];
+    char dirs[4][192];             /* (a GEM68 program's own folder can be deep) */
     int ndirs = load_dirs(dirs);
     char (*names)[128] = malloc(MAX_FONTS * sizeof(*names));     /* (8.3 in /System/Fonts; any in ~/Fonts) */
     for (int d = 0; names && d < ndirs && !room(); d++) {
@@ -576,11 +576,11 @@ static int load_fonts(void)
          * font's, font 1 */
         static _DTA dta;                /* C9b3: GEMDOS's DTA, its name at dta_name */
         Fsetdta(&dta);
-        char pat[80];
+        char pat[220];
         int n = 0;
         static const char *const kinds[] = { "*.TTF", "*.OTF" };
         for (int kk = 0; kk < 2; kk++) {
-            snprintf(pat, sizeof(pat), "%.63s%s", dirs[d], kinds[kk]);
+            snprintf(pat, sizeof(pat), "%.191s%s", dirs[d], kinds[kk]);
             for (long r = Fsfirst(pat, 0); r >= 0 && n < MAX_FONTS; r = Fsnext()) {
                 const char *nm = dta.dta_name;
                 if (strlen(nm) < 5 || !strcmp(nm, "UNIFONT.OTF") || (gdos_n >= 0 && d == 0))
@@ -597,8 +597,8 @@ static int load_fonts(void)
                     memcpy(names[j], t, sizeof(t));
                 }
         for (int i = 0; i < n && !room(); i++) {
-            char p[192], b[192];
-            snprintf(p, sizeof(p), "%.63s%.127s", dirs[d], names[i]);
+            char p[330], b[330];
+            snprintf(p, sizeof(p), "%.191s%.127s", dirs[d], names[i]);
             size_t l = strlen(p);
             /* its bold, for vst_effects: the file whose name ends in B (an italic's, I, in Z); a bold's itself */
             char last = p[l - 5], bl = last == 'I' ? 'Z' : 'B';
@@ -634,7 +634,7 @@ static int load_fonts(void)
             }
         }
         /* GDOS's .FNT files, a size each: gathered by their fonts' ids */
-        snprintf(pat, sizeof(pat), "%.63s*.FNT", dirs[d]);
+        snprintf(pat, sizeof(pat), "%.191s*.FNT", dirs[d]);
         n = 0;
         for (long r = Fsfirst(pat, 0); r >= 0 && n < MAX_FONTS; r = Fsnext())
             if (gdos_n < 0 || (d == 0 && gdos_named(dta.dta_name)))
@@ -648,8 +648,8 @@ static int load_fonts(void)
                     memcpy(names[j], t, sizeof(t));
                 }
         for (int i = 0; i < n; i++) {
-            char p[192];
-            snprintf(p, sizeof(p), "%.63s%.127s", dirs[d], names[i]);
+            char p[330];
+            snprintf(p, sizeof(p), "%.191s%.127s", dirs[d], names[i]);
             struct fnt *b = fnt_load(p);
             if (!b)
                 continue;

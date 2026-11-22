@@ -170,22 +170,33 @@ def main(argv):
               "vqt_fontinfo's last character 255 at most",
               'NVDI ok' in text, text[-500:])
 
-        # GDOS (2026-11-22): under C:\ASSIGN.SYS a program's fonts its fonts, as GDOS gives them (Timeworks Publisher's
-        # FONTWID.PRG); the printer's workstation opens with its own pixel size, none set up (the PDF file's), nothing
-        # made when nothing is printed
+        # GDOS (2026-11-22): a program's fonts its fonts, as GDOS gives them (Timeworks Publisher's FONTWID.PRG) --
+        # C:\ASSIGN.SYS's, else the GEM fonts it brought in its own folder (found there, nothing written; a DEGAS
+        # font, an .FNT too, not one), none for a program in C:'s root; the printer's workstation opens with its own
+        # pixel size, none set up (the PDF file's), nothing made when nothing is printed
         sys.path.insert(0, os.path.join(REPO, 'tests', '68k'))
         import mkprogs  # noqa: E402
-        base0.ssh('mkdir -p %s/GDOS; rm -f ~/Documents/PRINT.PDF' % ATARI, timeout=30)
-        pim0.put(mkprogs.gate_fnt(), ATARI + '/GDOS/GATE.FNT', '644')
-        pim0.put(b'; the gem68 gate\'s GDOS\r\npath = C:\\GDOS\\\r\n01p SCREEN.SYS\r\nGATE.FNT\r\n21 PRINTER.SYS\r\n'
-                 b'GATE.FNT\r\n', ATARI + '/ASSIGN.SYS', '644')
-        log = '/tmp/gdos.out'
-        base0.ssh('cd /tmp; (%s /X %s/GDOS.PRG > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, ATARI, log), timeout=30)
-        text = wait_log(log, r'^GEM: ended', 60)
+        base0.ssh('mkdir -p %s/GDOS/FONTS; rm -f ~/Documents/PRINT.PDF; cp %s/GDOS.PRG %s/GDOS/'
+                  % (ATARI, ATARI, ATARI), timeout=30)
+        pim0.put(mkprogs.gate_fnt(), ATARI + '/GDOS/FONTS/GATE.FNT', '644')
+        pim0.put(bytes(2048), ATARI + '/GDOS/FONTS/DEGAS.FNT', '644')
+
+        def gdos_run(prog):
+            log = '/tmp/gdos.out'
+            base0.ssh('cd /tmp; rm -f %s; (%s /X %s > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (log, GEM, prog, log),
+                      timeout=30)
+            return wait_log(log, r'^GEM: ended', 60)
+        own = gdos_run(ATARI + '/GDOS/GDOS.PRG')        # its own folder's GEM font
+        root = gdos_run(ATARI + '/GDOS.PRG')            # in C:'s root: the system's fonts
+        pim0.put(b'; the gem68 gate\'s GDOS\r\npath = C:\\GDOS\\FONTS\\\r\n01p SCREEN.SYS\r\nGATE.FNT\r\n'
+                 b'21 PRINTER.SYS\r\nGATE.FNT\r\n', ATARI + '/ASSIGN.SYS', '644')
+        assign = gdos_run(ATARI + '/GDOS.PRG')          # C:\ASSIGN.SYS's, GDOS's own place
         r, out = base0.ssh('rm -rf %s/ASSIGN.SYS %s/GDOS; ls ~/Documents/PRINT.PDF 2>&1' % (ATARI, ATARI), timeout=30)
-        check("GDOS.PRG: C:\\ASSIGN.SYS's font alone (GATE.FNT, its id 77), vqt_fontinfo 255 at most; v_opnwk(21) "
-              "the printer's, its pixel not the screen's 372 um, nothing made",
-              'GDOS ok' in text and 'No such file' in out, text[-500:] + out[-200:])
+        check("GDOS.PRG: the GEM font in its own folder alone (GATE.FNT, id 77; DEGAS.FNT not one), none in C:'s "
+              "root, C:\\ASSIGN.SYS's; vqt_fontinfo 255 at most; v_opnwk(21) the printer's, its pixel not the "
+              "screen's 372 um, nothing made",
+              'GDOS ok' in own and 'GDOS bad A' in root and 'GDOS ok' in assign and 'No such file' in out,
+              own[-300:] + root[-300:] + assign[-300:] + out[-200:])
         base0.ssh('poweroff')
         m.ended(60)
     finally:

@@ -22,7 +22,10 @@
  * zeros; its drawing draws nothing).
  */
 #include <aes.h>
+#include <dirent.h>
+#include <stdint.h>
 #include <stdio.h>
+#include <sys/stat.h>
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
@@ -947,10 +950,81 @@ static char outline_flags[4096], devinfo[3][256];
 static short errvar;
 static uint8_t fontheader[420];
 
-/* GDOS's fonts (2026-11-22): C:\ASSIGN.SYS, if the person has one, read once before the first vst_load_fonts --
- * its PATH and the font files it names under its devices -- and those the workstations' fonts (vdi_gdos_fonts),
- * as GDOS loads them; none: the system's */
-static int gdos_on;                         /* C:\ASSIGN.SYS's fonts given the VDI */
+/* GDOS's fonts (2026-11-22), read once before the first vst_load_fonts and given the VDI (vdi_gdos_fonts) as the
+ * program's workstations' fonts, as GDOS loads them:
+ *   - C:\ASSIGN.SYS, if the person has one: its PATH and the font files it names under its devices;
+ *   - else the GEM fonts (.FNT) the program brought in its own folder -- a GDOS program's, which its installer put
+ *     in ASSIGN.SYS (Timeworks Publisher's PUBLISH\GEMSYS) -- read where they are, nothing written, the folder as
+ *     it was copied: the folder (up to 3 below the program's, never C:'s root) with the most;
+ *   - none: the system's fonts. */
+static int gdos_on;                         /* GDOS's fonts given the VDI */
+
+/* an .FNT a GEM font: its 88-byte header making sense in either byte order, as the VDI reads it (vditext.c) --
+ * not DEGAS's .FNT, say */
+static int gem_fnt(const char *path)
+{
+    FILE *f = fopen(path, "rb");
+    if (!f)
+        return 0;
+    uint8_t b[88];
+    size_t n = fread(b, 1, sizeof(b), f);
+    long size = fseek(f, 0, SEEK_END) ? -1 : ftell(f);
+    fclose(f);
+    if (n < sizeof(b) || size < 88)
+        return 0;
+    for (int be = 0; be < 2; be++) {
+#define G16(o) (be ? (unsigned)(b[o] << 8 | b[(o) + 1]) : (unsigned)(b[(o) + 1] << 8 | b[o]))
+#define G32(o) (be ? (unsigned long)G16(o) << 16 | G16((o) + 2) : (unsigned long)G16((o) + 2) << 16 | G16(o))
+        int first = (short)G16(36), last = (short)G16(38), top = (short)G16(40), fh = (short)G16(82);
+        unsigned long fw = G16(80), off = G32(72), dat = G32(76);
+        if (first >= 0 && first <= last && last <= 255 && fh >= 1 && fh <= 255 && top >= 0 && top <= fh && fw >= 1 &&
+            off + 2ul * (unsigned long)(last - first + 2) <= (unsigned long)size &&
+            dat + fw * (unsigned long)fh <= (unsigned long)size)
+            return 1;
+#undef G16
+#undef G32
+    }
+    return 0;
+}
+
+static char own_dir[700], own_names[64][16];
+static int own_n;
+
+/* the folder under dir (depth more) with the most GEM fonts: own_dir, own_names, own_n */
+static void own_fonts(const char *dir, int depth)
+{
+    DIR *d = opendir(dir);
+    if (!d)
+        return;
+    char names[64][16], sub[16][256];
+    int n = 0, nsub = 0;
+    for (struct dirent *e; (e = readdir(d));) {
+        if (e->d_name[0] == '.')
+            continue;
+        char p[1024];
+        snprintf(p, sizeof(p), "%s/%s", dir, e->d_name);
+        struct stat st;
+        if (lstat(p, &st))
+            continue;
+        size_t l = strlen(e->d_name);
+        if (S_ISDIR(st.st_mode) && nsub < 16 && l < sizeof(sub[0]))
+            snprintf(sub[nsub++], sizeof(sub[0]), "%s", e->d_name);
+        else if (S_ISREG(st.st_mode) && l > 4 && l < sizeof(names[0]) && !strcasecmp(e->d_name + l - 4, ".FNT") &&
+                 n < 64 && gem_fnt(p))
+            snprintf(names[n++], sizeof(names[0]), "%s", e->d_name);
+    }
+    closedir(d);
+    if (n > own_n) {
+        snprintf(own_dir, sizeof(own_dir), "%s", dir);
+        memcpy(own_names, names, sizeof(names));
+        own_n = n;
+    }
+    for (int i = 0; i < nsub && depth > 0; i++) {
+        char p[1024];
+        snprintf(p, sizeof(p), "%s/%s", dir, sub[i]);
+        own_fonts(p, depth - 1);
+    }
+}
 
 static void gdos_assign(void)
 {
@@ -965,8 +1039,26 @@ static void gdos_assign(void)
         snprintf(p, sizeof(p), "%s/assign.sys", gem68_croot());
         f = fopen(p, "r");
     }
-    if (!f)
+    if (!f) {                               /* no GDOS set up: the program's own fonts, if it brought any */
+        char at[600], dir[700];
+        snprintf(at, sizeof(at), "%s", G.prog);     /* "C:\PUBLISH\PUBLISH.PRG": its folder, not C:'s root */
+        char *sl = strrchr(at, '\\');
+        if (!sl || sl - at <= 2)
+            return;
+        *sl = 0;
+        gem68_path(at, dir, sizeof(dir));
+        own_fonts(dir, 3);
+        if (own_n) {
+            const char *np[64];
+            for (int i = 0; i < own_n; i++)
+                np[i] = own_names[i];
+            vdi_gdos_fonts(own_dir, np, own_n);
+            gdos_on = 1;
+            if (getenv("GEM68TRACE"))
+                fprintf(stderr, "GEM68: GDOS fonts: the program's own, %d in %s\n", own_n, own_dir);
+        }
         return;
+    }
     char line[256], dir[700] = "", names[64][16];
     const char *np[64];
     int n = 0;
