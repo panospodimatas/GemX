@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Hebrew: the AES's strings, translated.
+# GemX -- the aes domain in Hebrew: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,40 +7,40 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "This file was not found."
-msgstr "קובץ זה לא|נמצא."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "תיקייה זו לא|נמצאה."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "יותר מדי קבצים|פתוחים."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "לא ניתן לכתוב לקובץ|או לגשת אליו."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "אין מספיק זיכרון|לשם כך."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "הסביבה שגויה."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "זו אינה תוכנית|שמערכת זו יכולה להריץ."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "אין כונן כזה."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "לא ניתן להסיר את|התיקייה הנוכחית."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "אין קבצים נוספים."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "אירעה שגיאה|ב-GEMDOS."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(שגיאת GEMDOS %d)][ביטול]"
+msgstr ""
 
 # from: GTK 3
 msgid "Cancel"
@@ -55,7 +55,7 @@ msgid "Directory:"
 msgstr "תיקייה:"
 
 msgid "Selection:"
-msgstr "בחירה:"
+msgstr ""
 
 # from: Gnumeric
 msgid "Select a file"
@@ -75,7 +75,7 @@ msgstr "גופנים"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "מדפסת:"
+msgstr ""
 
 # from: Gnumeric
 msgid "File:"
@@ -98,14 +98,14 @@ msgid "From"
 msgstr "מ"
 
 msgid "to"
-msgstr "עד"
+msgstr ""
 
 # from: GTK 3
 msgid "Copies:"
 msgstr "עותקים:"
 
 msgid "Paper:"
-msgstr "נייר:"
+msgstr ""
 
 # from: GTK 3
 msgid "Orientation:"
@@ -120,45 +120,45 @@ msgid "Landscape"
 msgstr "לרוחב"
 
 msgid "Colour:"
-msgstr "צבע:"
+msgstr ""
 
 msgid "Colour"
-msgstr "צבע"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Grey"
 msgstr "אפור"
 
 msgid "Quality:"
-msgstr "איכות:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "צדדים:"
+msgstr ""
 
 msgid "One side"
-msgstr "צד אחד"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "דו-צדדי, קצה ארוך"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "דו-צדדי, קצה קצר"
+msgstr ""
 
 # from: GTK 3
 msgid "Print"
 msgstr "הדפסה"
 
 msgid "Page setup"
-msgstr "הגדרת עמוד"
+msgstr ""
 
 msgid "PDF file"
-msgstr "קובץ PDF"
+msgstr ""
 
 msgid "No printer"
-msgstr "אין מדפסת"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "הדפסה לקובץ PDF"
+msgstr ""
 
 # from: GTK 3
 msgid "Calculator"
@@ -170,10 +170,10 @@ msgstr " מחשבון "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "אודות %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "מסוף"
+msgstr ""
 
 # from: GTK 3
 msgid "File"
@@ -186,39 +186,39 @@ msgstr "יציאה"
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
 msgid "Connected to the network"
-msgstr "מחובר לרשת"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "לא מחובר לרשת"
+msgstr ""
 
 msgid "wired"
-msgstr "קווי"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "רשת אלחוטית"
 
 msgid "not connected"
-msgstr "לא מחובר"
+msgstr ""
 
 msgid "no address"
-msgstr "אין כתובת"
+msgstr ""
 
 msgid "signal"
-msgstr "אות"
+msgstr ""
 
 # from: Debian Installer
 msgid "Gateway:"
 msgstr "שער גישה:"
 
 msgid "Name servers:"
-msgstr "שרתי שמות:"
+msgstr ""
 
 msgid "am"
-msgstr "לפנה״צ"
+msgstr ""
 
 msgid "pm"
-msgstr "אחה״צ"
+msgstr ""
 
 # from: GTK 3
 msgid "Volume"
@@ -229,4 +229,4 @@ msgid "Mute"
 msgstr "השתקה"
 
 msgid "No sound device"
-msgstr "אין התקן שמע"
+msgstr ""

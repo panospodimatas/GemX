@@ -1,4 +1,4 @@
-# GemX -- the desktop domain in Irish: the Desktop's strings, translated.
+# GemX -- the desktop domain in Irish: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -11,7 +11,7 @@ msgid "Desktop"
 msgstr "Deasc"
 
 msgid "Console"
-msgstr "Consól"
+msgstr ""
 
 # from: GTK 3
 msgid "Trash"
@@ -19,32 +19,32 @@ msgstr "Bruscar"
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d mhír"
-msgstr[1] " %d mhír"
-msgstr[2] " %d mhír"
-msgstr[3] " %d mír"
-msgstr[4] " %d mír"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][Níl níos mó fuinneog ar fáil:|dún ceann ar dtús.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Ní féidir fillteán a chur|isteach ann féin.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Tá mír leis an ainm sin|ann cheana.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][Níorbh fhéidir é a bhogadh|ná a chóipeáil ansin.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "Suiteáil %s?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "Cuir an leagan seo in ionad %s?"
+msgstr ""
 
 msgid "Remove %s?"
-msgstr "Bain %s?"
+msgstr ""
 
 # from: GTK 3
 msgid "Cancel"
@@ -59,45 +59,45 @@ msgid "Install"
 msgstr "Suiteáil"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Suiteáiltear agus baintear|feidhmchláir ar an ríomhaire|féin.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][Is fillteán é feidhmchlár:|ní shuiteáiltear comhad.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][Tá clár an fheidhmchláir ina|fhillteán, agus an t-ainm|céanna air (NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][Níorbh fhéidir é a shuiteáil.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][Bain %.30s?|Coinneofar a shocruithe agus a|chomhaid i C:\\USER\\APPS\\|mura mbaineann tú iad uile.][Cealaigh|Bain|Bain uile]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][Níorbh fhéidir é a bhaint.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][Tá an bruscar folamh.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Folmhaigh an bruscar?|Scriosfar an %d mhír atá ann.][Cealaigh|Scrios]"
-msgstr[1] "[2][Folmhaigh an bruscar?|Scriosfar an %d mhír atá ann.][Cealaigh|Scrios]"
-msgstr[2] "[2][Folmhaigh an bruscar?|Scriosfar an %d mhír atá ann.][Cealaigh|Scrios]"
-msgstr[3] "[2][Folmhaigh an bruscar?|Scriosfar an %d mír atá ann.][Cealaigh|Scrios]"
-msgstr[4] "[2][Folmhaigh an bruscar?|Scriosfar an %d mír atá ann.][Cealaigh|Scrios]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Ritheann clár GEM Atari ST|faoi GEM68, a thiocfaidh|i leagan níos déanaí.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][Níorbh fhéidir an clár|a thosú.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][Níorbh fhéidir fuinneog an|chonsóil a thosú.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Ní osclaíonn aon fheidhmchlár|an doiciméad seo.][ OK ]"
+msgstr ""
 
 # from: LibreOffice
 msgid "Appearance"
@@ -108,7 +108,7 @@ msgid "Theme"
 msgstr "Téama"
 
 msgid "Light or dark"
-msgstr "Geal nó dorcha"
+msgstr ""
 
 # from: LibreOffice
 msgid "Light"
@@ -159,7 +159,7 @@ msgid "Purple"
 msgstr "Corcra"
 
 msgid "Slate"
-msgstr "Slinn"
+msgstr ""
 
 # from: LibreOffice
 msgid "Accent"
@@ -174,7 +174,7 @@ msgid "Russian"
 msgstr "Rúisis"
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
 # from: LibreOffice
 msgid "Turkish"
@@ -185,29 +185,29 @@ msgid "Number:"
 msgstr "Uimhir:"
 
 msgid "Money:"
-msgstr "Airgead:"
+msgstr ""
 
 # from: LibreOffice
 msgid "Date and time:"
 msgstr "Dáta agus am:"
 
 msgid "Its address by DHCP, when it starts."
-msgstr "A sheoladh trí DHCP, nuair a thosaíonn sé."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "Taispeánfar a shonraí i leagan níos déanaí."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "Dath 32 giotán"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "De réir ASSIGN.SYS GEM"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Níl sé ann fós: tiocfaidh an freastalaí fuaime i leagan níos déanaí."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Níl sé ann fós: tiocfaidh priontáil i leagan níos déanaí."
+msgstr ""
 
 # from: GTK 3
 msgid "Network"
@@ -234,63 +234,63 @@ msgid "Printers"
 msgstr "Printéirí"
 
 msgid "Connection"
-msgstr "Ceangal"
+msgstr ""
 
 msgid "The machine's name"
-msgstr "Ainm an ríomhaire"
+msgstr ""
 
 msgid "Set"
-msgstr "Socraigh"
+msgstr ""
 
 msgid "Now"
-msgstr "Anois"
+msgstr ""
 
 msgid "At GEM's next start"
-msgstr "Nuair a thosóidh GEM arís"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "Maolán fráma an dochtearraí, scáileán GEM GemX."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "Socraíonn GEMVDI.PRG é nuair a thosaíonn GEM arís."
+msgstr ""
 
 msgid "The sound server"
-msgstr "An freastalaí fuaime"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "An téama, geal nó dorcha, agus an dath béime."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Cuma…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Teanga agus réigiún"
+msgstr ""
 
 # from: Gnumeric
 msgid "Formats"
 msgstr "Formóidí"
 
 msgid "The Atari ST programs' character set"
-msgstr "Tacar carachtar na gclár Atari ST"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "Úsáidfidh cláir a thosófar as seo amach iad seo."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Méarchláir"
+msgstr ""
 
 # from: Gnumeric
 msgid "Add…"
 msgstr "Cuir Leis…"
 
 msgid "The one chosen is in force, for every program."
-msgstr "Tá an ceann a roghnaíodh i bhfeidhm, do gach clár."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Shift: an chéad mhéarchlár eile."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Bain triail as:"
+msgstr ""
 
 # from: GTK 3
 msgid "Close"
@@ -313,44 +313,44 @@ msgid "Options"
 msgstr "Roghanna"
 
 msgid "Information…"
-msgstr "Faisnéis…"
+msgstr ""
 
 # from: GTK 3
 msgid "Open"
 msgstr "Oscail"
 
 msgid "Info/Rename…"
-msgstr "Eolas/Athainmnigh…"
+msgstr ""
 
 # from: KDE KIO
 msgid "New Folder…"
 msgstr "Fillteán Nua…"
 
 msgid "Close window"
-msgstr "Dún an fhuinneog"
+msgstr ""
 
 # from: LibreOffice
 msgid "Format…"
 msgstr "Formáid…"
 
 msgid "To Output"
-msgstr "Go dtí an t-aschur"
+msgstr ""
 
 # from: GTK 3
 msgid "Quit"
 msgstr "Scoir"
 
 msgid "Show contents"
-msgstr "Taispeáin an t-ábhar"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Folmhaigh an bruscar"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Taispeáin mar Dheilbhíní"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Taispeáin mar Théacs"
+msgstr ""
 
 # from: KDE KIO
 msgid "Sort by Name"
@@ -373,25 +373,25 @@ msgid "Settings…"
 msgstr "Socruithe…"
 
 msgid "Print queue…"
-msgstr "Scuaine priontála…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Iontráil Orduithe"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|Deasc GEM||GemX agus GEM, 64 giotán,|don Raspberry Pi][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][Níl aon aschur le taispeáint:|níl aon chonsól ar oscailt.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Scoir an Deasc?|Stopfar gach clár.][Scoir|Cealaigh]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Roghnaigh comhad nó fillteán|ar dtús.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][Níl ainm le hathrú ag|tiomántán ná ag an mbruscar.][ OK ]"
+msgstr ""
 
 # from: Gnumeric
 msgid "Type:"
@@ -406,18 +406,18 @@ msgid "Folder"
 msgstr "Fillteán"
 
 msgid "Program"
-msgstr "Clár"
+msgstr ""
 
 msgid "In:"
-msgstr "I:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "Tá %d mhír ann"
-msgstr[1] "Tá %d mhír ann"
-msgstr[2] "Tá %d mhír ann"
-msgstr[3] "Tá %d mír ann"
-msgstr[4] "Tá %d mír ann"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
 
 # from: GTK 3
 msgid "Size:"
@@ -428,128 +428,128 @@ msgid "bytes"
 msgstr "beart"
 
 msgid "Changed:"
-msgstr "Athraithe:"
+msgstr ""
 
 msgid "Info/Rename"
-msgstr "Eolas/Athainmnigh"
+msgstr ""
 
 # from: GTK 3
 msgid "Name:"
 msgstr "Ainm:"
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Ní ainm bailí comhaid é sin.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][Níorbh fhéidir é a athainmniú.][ OK ]"
+msgstr ""
 
 # from: KDE KIO
 msgid "New Folder"
 msgstr "Fillteán Nua"
 
 msgid "Name of the new folder:"
-msgstr "Ainm an fhillteáin nua:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Ní ainm bailí fillteáin é sin.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][Níorbh fhéidir an fillteán|a chruthú.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "Eolas faoin deasc…"
+msgstr ""
 
 # from: KDE Frameworks
 msgid "Search…"
 msgstr "Cuardaigh…"
 
 msgid "New folder…"
-msgstr "Fillteán nua…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Dún an fillteán"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Dún an fhuinneog uachtair"
+msgstr ""
 
 msgid "Cycle windows"
-msgstr "Timthriall fuinneog"
+msgstr ""
 
 msgid "Select all items"
-msgstr "Roghnaigh gach mír"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Socraigh masc comhad…"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Delete…"
 msgstr "Scrios…"
 
 msgid "Shut down"
-msgstr "Múch"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Mar dheilbhíní"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Mar théacs"
+msgstr ""
 
 msgid "Sort by name"
-msgstr "De réir ainm"
+msgstr ""
 
 msgid "Sort by type"
-msgstr "De réir cineáil"
+msgstr ""
 
 msgid "Sort by size"
-msgstr "De réir méide"
+msgstr ""
 
 msgid "Sort by date"
-msgstr "De réir dáta"
+msgstr ""
 
 msgid "No sort"
-msgstr "Gan sórtáil"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Oiriúnaigh an méid"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Socraigh an cúlra…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Suiteáil deilbhín…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Suiteáil feidhmchlár…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Suiteáil gléasanna"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Bain deilbhín deisce"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Socraigh sainroghanna…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Cumraíocht na deisce…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Athraigh an taifeach…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr "Léigh comhad .INF…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Sábháil an deasc…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Deimhnigh cóipeanna:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Deimhnigh scriosadh:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Deimhnigh forscríobh:"
+msgstr ""
 
 # from: GTK 3
 msgid "Yes"
@@ -560,45 +560,45 @@ msgid "No"
 msgstr "Níl"
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "Aimsigh na comhaid darb ainm (seasann * agus ? d'aon rud):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][Níl comhad darb ainm %.40s|in %.40s.][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Oscail fuinneog fillteáin|ar dtús.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "Taispeáin na comhaid darb ainm (seasann * agus ? d'aon rud):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Múch?|Stopfar gach clár, agus|atosóidh an Pi ansin.][Cealaigh|Múch]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][Cóipeáil %d mhír?][Cealaigh|Cóipeáil]"
-msgstr[1] "[2][Cóipeáil %d mhír?][Cealaigh|Cóipeáil]"
-msgstr[2] "[2][Cóipeáil %d mhír?][Cealaigh|Cóipeáil]"
-msgstr[3] "[2][Cóipeáil %d mír?][Cealaigh|Cóipeáil]"
-msgstr[4] "[2][Cóipeáil %d mír?][Cealaigh|Cóipeáil]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][Cuir %d mhír sa bhruscar?][Cealaigh|Scrios]"
-msgstr[1] "[2][Cuir %d mhír sa bhruscar?][Cealaigh|Scrios]"
-msgstr[2] "[2][Cuir %d mhír sa bhruscar?][Cealaigh|Scrios]"
-msgstr[3] "[2][Cuir %d mír sa bhruscar?][Cealaigh|Scrios]"
-msgstr[4] "[2][Cuir %d mír sa bhruscar?][Cealaigh|Scrios]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][Tá %.30s ann cheana.|Ionadaigh é?][Léim thar|Ionadaigh]"
+msgstr ""
 
 # from: LibreOffice
 msgid "Printer"
 msgstr "Printéir"
 
 msgid "Icon:"
-msgstr "Deilbhín:"
+msgstr ""
 
 # from: Firefox
 msgid "Window"
@@ -613,45 +613,45 @@ msgid "Normal"
 msgstr "Gnáth"
 
 msgid "Boot status:"
-msgstr "Stádas tosaithe:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Comhadlann:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Paraiméadar:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Conair iomlán"
+msgstr ""
 
 # from: LibreOffice
 msgid "File name"
 msgstr "Ainm comhaid"
 
 msgid "Arguments: ___________"
-msgstr "Argóintí: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Cineál doiciméid: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Suiteáil mar: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Diosca crua"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Diosca flapach"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Diosca inbhainte"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Document"
 msgstr "Cáipéis"
 
 msgid "RAM disk"
-msgstr "Diosca RAM"
+msgstr ""
 
 # from: GTK 3
 msgid "System"
@@ -662,44 +662,44 @@ msgid "CD-ROM"
 msgstr "CD-ROM"
 
 msgid "Icon label:"
-msgstr "Lipéad deilbhín:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Comhaid darb ainm:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Amharcán réamhshocraithe"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][Tiocfaidh priontáil i leagan|níos déanaí.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Roghnaigh clár ar dtús.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Roghnaigh deilbhín ar dtús.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][Níorbh fhéidir an deasc|a shábháil.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][Níorbh fhéidir an comhad sin|a léamh.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][Níl %.30s ann a thuilleadh.|Bain a dheilbhín?][Cealaigh|Bain]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (réamhshocrú)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Níl ceann ann fós: aimsigh ceann, nó clóscríobh a sheoladh thíos."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "An scuaine: %d jab"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "An scuaine: folamh"
+msgstr ""
 
 # from: Firefox
 msgid "Make default"
@@ -722,19 +722,19 @@ msgid "Add"
 msgstr "Cuir Leis"
 
 msgid "Nine printers already."
-msgstr "Naoi bprintéir cheana."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Curtha leis %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "Leathanach tástála sa scuaine do %.60s."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "Níor fhreagair aon phrintéir ar an líonra."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Clóscríobh seoladh: ipp://host/ipp/print, socket://host"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Job"
@@ -749,54 +749,54 @@ msgid "Pages"
 msgstr "Leathanaigh"
 
 msgid "printing"
-msgstr "á phriontáil"
+msgstr ""
 
 msgid "held"
-msgstr "ar fionraí"
+msgstr ""
 
 msgid "failed"
-msgstr "theip air"
+msgstr ""
 
 msgid "queued"
-msgstr "sa scuaine"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Níl aon rud le priontáil."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "Tá tuilleadh jabanna ag fanacht ina ndiaidh seo."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "Cealaigh an jab"
+msgstr ""
 
 # from: KDE KIO
 msgid "Retry"
 msgstr "Atriail"
 
 msgid "Print queue"
-msgstr "Scuaine priontála"
+msgstr ""
 
 msgid "channels"
-msgstr "cainéil"
+msgstr ""
 
 # from: LibreOffice
 msgid "of"
 msgstr "as"
 
 msgid "streams playing"
-msgstr "sruth á seinm"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "Ag rith: measctar fuaim na gclár le SOUND.PRG."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Gan bheith ag rith: tosaíonn an chéad chlár a sheinneann fuaim é."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Aschur: soicéad na gcluasán."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Aschur: dada (níl soicéad cluasán anseo)."
+msgstr ""
 
 # a script opened: shown, edited or run
 # from: LibreOffice
@@ -820,97 +820,97 @@ msgid "Next"
 msgstr "Ar Aghaidh"
 
 msgid "Page %d of %d"
-msgstr "Leathanach %d as %d"
+msgstr ""
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Script blaoisce: é a thaispeáint, a chur in eagar nó a rith?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Comhad baisce: é a thaispeáint, a chur in eagar nó a rith?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][Níl %s suiteáilte:|is é a ritheann an script seo.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Níl Notepad|suiteáilte.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Téann clár i bhfillteán dá|chuid féin: C:\\APPS\\%.30s.|Suiteáil mar fheidhmchlár é?][Cealaigh|Suiteáil]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][Tá %.30s suiteáilte cheana.|Ionadaigh é?][Cealaigh|Ionadaigh]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][Tá C:\\APPS\\%.30s|suiteáilte.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][Ní feidhmchlár é %.30s:|is é sin beart NAME.gbx|ina bhfuil NAME.PRG, fillteán|ina bhfuil sé, nó clár.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][Is feidhmchlár é %.30s.|Suiteáil i bhFeidhmchláir é,|nó oscail é san áit a bhfuil sé?][Cealaigh|Oscail|Suiteáil]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][Ní féidir le %.30s a bheith|mar ainm feidhmchláir.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][Níorbh fhéidir %.30s|a shuiteáil i C:\\APPS.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][Níl %.30s sínithe:|ní deir aon rud cé a rinne é,|ná gur mar a rinne siad é atá sé.|Suiteáil é mar sin féin?][Cealaigh|Suiteáil]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][Tá %.30s sínithe le heochair|nach bhfuil muinín ag an|ríomhaire seo aisti.|Suiteáil é mar sin féin?][Cealaigh|Suiteáil]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][Ní mheaitseálann %.30s a|shíniú: athraíodh é tar éis|é a shíniú. Ní shuiteáiltear|é.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][Tá leagan níos déanaí de|GemX ag teastáil ó %.30s: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX leagan π (%s),|athbhreithniú %s||Deasc GEM, 64 giotán,|don Raspberry Pi 3][ OK |Creidiúintí]"
+msgstr ""
 
 # from: GTK 3
 msgid "Credits"
 msgstr "Admhálacha"
 
 msgid "Keep in Dock"
-msgstr "Coinnigh sa Duga"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Bain den Duga"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Dath na deisce"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "Réamhshocrú an téama"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "Glas ST maolaithe"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Gorm slinne"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Liath cruach"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Dúghorm meánoíche"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "Glas ST clasaiceach"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "Leagan %s, athbhreithniú %s"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "Deasc GEM, 64 giotán, ar NetBSD"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Logáil isteach cianda (SSH)"
+msgstr ""
 
 # from: GNOME Settings
 msgid "On"
@@ -922,57 +922,57 @@ msgstr "Díchumasaithe"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Crios ama"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "An ríomhaire, do chách: iarrtar pasfhocal riarthóra."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "chun crios ama an ríomhaire a athrú"
+msgstr ""
 
 # from: GNOME Settings
 msgid "More…"
 msgstr "Tuilleadh…"
 
 msgid "Compress"
-msgstr "Comhbhrúigh"
+msgstr ""
 
 msgid "Archive"
-msgstr "Cartlann"
+msgstr ""
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Roghnaigh comhaid nó fillteáin|i bhfuinneog ar dtús.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][Níl cartlannaí (bsdtar)|ar an ríomhaire seo.][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][Níor cruthaíodh an chartlann.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Códleathanaigh"
+msgstr ""
 
 msgid "United States"
-msgstr "Stáit Aontaithe"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "Iarthar na hEorpa"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Lár na hEorpa"
+msgstr ""
 
 # from: LibreOffice
 msgid "Arabic"
 msgstr "Araibis"
 
 msgid "Text and file names: UTF-8"
-msgstr "Téacs agus ainmneacha comhad: UTF-8"
+msgstr ""
 
 msgid "Baltic"
-msgstr "Baltach"
+msgstr ""
 
 msgid "South Europe"
-msgstr "Deisceart na hEorpa"
+msgstr ""
 
 # from: LibreOffice
 msgid "Cyrillic"
@@ -995,4 +995,4 @@ msgid "Belarusian"
 msgstr "Bealarúisis"
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (níl tacar Atari don teanga seo)"
+msgstr ""

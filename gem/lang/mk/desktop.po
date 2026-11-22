@@ -1,4 +1,4 @@
-# GemX -- the desktop domain in Macedonian: the Desktop's strings, translated.
+# GemX -- the desktop domain in Macedonian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -11,7 +11,7 @@ msgid "Desktop"
 msgstr "Работна површина"
 
 msgid "Console"
-msgstr "Конзола"
+msgstr ""
 
 # from: KDE KIO
 msgid "Trash"
@@ -19,29 +19,29 @@ msgstr "Корпа"
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d ставка"
-msgstr[1] " %d ставки"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][Нема повеќе прозорци:|прво затворете еден.][ Во ред ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Папка не може да се стави|во самата себе.][ Во ред ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Таму веќе има ставка|со тоа име.][ Во ред ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][Не можеше да се премести|или копира таму.][ Во ред ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "Да се инсталира %s?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "Да се замени %s со оваа верзија?"
+msgstr ""
 
 msgid "Remove %s?"
-msgstr "Да се отстрани %s?"
+msgstr ""
 
 # from: Gnumeric
 msgid "Cancel"
@@ -56,52 +56,52 @@ msgid "Install"
 msgstr "Инсталирај"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Апликациите се инсталираат|и отстрануваат само на|самиот компјутер.][ Во ред ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][Апликацијата е папка:|датотека не се инсталира.][ Во ред ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][Папката на апликацијата|ја содржи нејзината програма,|именувана како папката|(NAME\\NAME.PRG).][ Во ред ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][Не можеше да се инсталира.][ Во ред ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][Да се отстрани %.30s?|Поставките и датотеките во|C:\\USER\\APPS\\ остануваат,|освен ако не отстраните сè.][Откажи|Отстрани|Отстрани сè]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][Не можеше да се отстрани.][ Во ред ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][Корпата е празна.][ Во ред ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Да се испразни корпата?|%d ставка ќе биде|избришана.][Откажи|Избриши]"
-msgstr[1] "[2][Да се испразни корпата?|%d ставки ќе бидат|избришани.][Откажи|Избриши]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Atari ST GEM програма работи|под GEM68, кој доаѓа|во подоцнежна верзија.][ Во ред ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][Програмата не можеше|да се стартува.][ Во ред ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][Прозорецот на конзолата|не можеше да се стартува.][ Во ред ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Ниедна апликација не го|отвора овој документ.][ Во ред ]"
+msgstr ""
 
 # from: Firefox
 msgid "Appearance"
 msgstr "Изглед"
 
 msgid "Theme"
-msgstr "Тема"
+msgstr ""
 
 msgid "Light or dark"
-msgstr "Светла или темна"
+msgstr ""
 
 # from: LibreOffice
 msgid "Light"
@@ -124,7 +124,7 @@ msgid "Blue"
 msgstr "Сина"
 
 msgid "Teal"
-msgstr "Тиркизна"
+msgstr ""
 
 # from: Gnumeric
 msgid "Green"
@@ -143,16 +143,16 @@ msgid "Red"
 msgstr "Црвена"
 
 msgid "Pink"
-msgstr "Розова"
+msgstr ""
 
 msgid "Purple"
-msgstr "Виолетова"
+msgstr ""
 
 msgid "Slate"
-msgstr "Графитна"
+msgstr ""
 
 msgid "Accent"
-msgstr "Акцентна боја"
+msgstr ""
 
 # from: LibreOffice
 msgid "Greek"
@@ -163,38 +163,38 @@ msgid "Russian"
 msgstr "Руски"
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
 # from: LibreOffice
 msgid "Turkish"
 msgstr "Турски"
 
 msgid "Number:"
-msgstr "Број:"
+msgstr ""
 
 msgid "Money:"
-msgstr "Пари:"
+msgstr ""
 
 msgid "Date and time:"
-msgstr "Датум и време:"
+msgstr ""
 
 msgid "Its address by DHCP, when it starts."
-msgstr "Адресата преку DHCP, при стартување."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "Деталите ќе ги прикаже подоцнежна верзија."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "32-битна боја"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "Како што вели ASSIGN.SYS на GEM"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Сè уште не: звучниот сервер доаѓа во подоцнежна верзија."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Сè уште не: печатењето доаѓа во подоцнежна верзија."
+msgstr ""
 
 # from: KDE KIO
 msgid "Network"
@@ -225,61 +225,61 @@ msgid "Connection"
 msgstr "Врска"
 
 msgid "The machine's name"
-msgstr "Име на компјутерот"
+msgstr ""
 
 msgid "Set"
-msgstr "Постави"
+msgstr ""
 
 # from: GTK 3
 msgid "Now"
 msgstr "Сега"
 
 msgid "At GEM's next start"
-msgstr "При следното стартување на GEM"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "Фрејмбаферот на фирмверот, GEM екранот на GemX."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "GEMVDI.PRG го поставува при следното стартување на GEM."
+msgstr ""
 
 msgid "The sound server"
-msgstr "Звучниот сервер"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "Темата, светла или темна, и акцентната боја."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Изглед…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Јазик и регион"
+msgstr ""
 
 # from: Gnumeric
 msgid "Formats"
 msgstr "Формати"
 
 msgid "The Atari ST programs' character set"
-msgstr "Знаковно множество на програмите за Atari ST"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "Програмите стартувани отсега ги користат овие."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Тастатури"
+msgstr ""
 
 # from: Gnumeric
 msgid "Add…"
 msgstr "Додај…"
 
 msgid "The one chosen is in force, for every program."
-msgstr "Избраната важи веднаш, за секоја програма."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Shift: следната тастатура."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Пробајте:"
+msgstr ""
 
 # from: KDE Frameworks
 msgid "Close"
@@ -302,79 +302,79 @@ msgid "Options"
 msgstr "Опции"
 
 msgid "Information…"
-msgstr "Информации…"
+msgstr ""
 
 # from: KDE KIO
 msgid "Open"
 msgstr "Отворање"
 
 msgid "Info/Rename…"
-msgstr "Инфо/Преименувај…"
+msgstr ""
 
 msgid "New Folder…"
-msgstr "Нова папка…"
+msgstr ""
 
 msgid "Close window"
-msgstr "Затвори прозорец"
+msgstr ""
 
 msgid "Format…"
-msgstr "Форматирај…"
+msgstr ""
 
 msgid "To Output"
-msgstr "Кон излезот"
+msgstr ""
 
 # from: KDE Frameworks
 msgid "Quit"
 msgstr "Напушти"
 
 msgid "Show contents"
-msgstr "Прикажи содржина"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Испразни корпа"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Прикажи како икони"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Прикажи како текст"
+msgstr ""
 
 msgid "Sort by Name"
-msgstr "Подреди по име"
+msgstr ""
 
 msgid "Sort by Date"
-msgstr "Подреди по датум"
+msgstr ""
 
 msgid "Sort by Size"
-msgstr "Подреди по големина"
+msgstr ""
 
 msgid "Sort by Type"
-msgstr "Подреди по тип"
+msgstr ""
 
 # from: Firefox
 msgid "Settings…"
 msgstr "Поставки…"
 
 msgid "Print queue…"
-msgstr "Редица за печатење…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Внеси наредби"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|GEM работна површина||GemX и GEM, 64-битни,|за Raspberry Pi][ Во ред ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][Нема излез за прикажување:|ниедна конзола не е отворена.][ Во ред ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Да се излезе од работната|површина? Сите програми|ќе бидат завршени.][Излез|Откажи]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Прво изберете датотека|или папка.][ Во ред ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][Дискот и корпата немаат|име што може да се смени.][ Во ред ]"
+msgstr ""
 
 # from: Gnumeric
 msgid "Type:"
@@ -389,144 +389,144 @@ msgid "Folder"
 msgstr "Папка"
 
 msgid "Program"
-msgstr "Програма"
+msgstr ""
 
 msgid "In:"
-msgstr "Во:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "Содржи %d ставка"
-msgstr[1] "Содржи %d ставки"
+msgstr[0] ""
+msgstr[1] ""
 
 # from: GTK 3
 msgid "Size:"
 msgstr "Големина:"
 
 msgid "bytes"
-msgstr "бајти"
+msgstr ""
 
 msgid "Changed:"
-msgstr "Изменето:"
+msgstr ""
 
 msgid "Info/Rename"
-msgstr "Инфо/Преименувај"
+msgstr ""
 
 # from: GTK 3
 msgid "Name:"
 msgstr "Име:"
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Тоа не е важечко име|за датотека.][ Во ред ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][Не можеше да се преименува.][ Во ред ]"
+msgstr ""
 
 msgid "New Folder"
-msgstr "Нова папка"
+msgstr ""
 
 msgid "Name of the new folder:"
-msgstr "Име на новата папка:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Тоа не е важечко име|за папка.][ Во ред ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][Папката не можеше|да се создаде.][ Во ред ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "Информации за работната површина…"
+msgstr ""
 
 # from: LibreOffice
 msgid "Search…"
 msgstr "Барам…"
 
 msgid "New folder…"
-msgstr "Нова папка…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Затвори папка"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Затвори го горниот прозорец"
+msgstr ""
 
 msgid "Cycle windows"
-msgstr "Менувај прозорци"
+msgstr ""
 
 msgid "Select all items"
-msgstr "Избери ги сите ставки"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Постави маска за датотеки…"
+msgstr ""
 
 msgid "Delete…"
-msgstr "Избриши…"
+msgstr ""
 
 msgid "Shut down"
-msgstr "Исклучи"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Прикажи како икони"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Прикажи како текст"
+msgstr ""
 
 msgid "Sort by name"
-msgstr "Подреди по име"
+msgstr ""
 
 msgid "Sort by type"
-msgstr "Подреди по тип"
+msgstr ""
 
 msgid "Sort by size"
-msgstr "Подреди по големина"
+msgstr ""
 
 msgid "Sort by date"
-msgstr "Подреди по датум"
+msgstr ""
 
 msgid "No sort"
-msgstr "Без подредување"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Прилагоди големина"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Постави позадина…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Инсталирај икона…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Инсталирај апликација…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Инсталирај дискови"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Отстрани икона од работната површина"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Претпочитани поставки…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Конфигурација на работната површина…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Промени резолуција…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr "Вчитај .INF датотека…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Зачувај работна површина…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Потврди копирање:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Потврди бришење:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Потврди презапишување:"
+msgstr ""
 
 # from: KDE KIO
 msgid "Yes"
@@ -537,148 +537,148 @@ msgid "No"
 msgstr "Не"
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "Барај датотеки со име (* и ? значат било што):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][Нема датотека %.40s|во %.40s.][ Во ред ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Прво отворете прозорец|на папка.][ Во ред ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "Прикажи датотеки со име (* и ? значат било што):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Да се исклучи?|Сите програми ќе бидат завршени,|потоа Pi се рестартира.][Откажи|Исклучи]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][Да се копира %d ставка?][Откажи|Копирај]"
-msgstr[1] "[2][Да се копираат %d ставки?][Откажи|Копирај]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][Да се премести %d ставка|во корпата?][Откажи|Избриши]"
-msgstr[1] "[2][Да се преместат %d ставки|во корпата?][Откажи|Избриши]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][%.30s веќе постои.|Да се замени?][Прескокни|Замени]"
+msgstr ""
 
 # from: GTK 3
 msgid "Printer"
 msgstr "Печатач"
 
 msgid "Icon:"
-msgstr "Икона:"
+msgstr ""
 
 # from: Firefox
 msgid "Window"
 msgstr "Прозорец"
 
 msgid "Auto"
-msgstr "Автоматски"
+msgstr ""
 
 # from: Gnumeric
 msgid "Normal"
 msgstr "Нормално"
 
 msgid "Boot status:"
-msgstr "Статус при подигање:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Почетна папка:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Параметар:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Целосна патека"
+msgstr ""
 
 # from: LibreOffice
 msgid "File name"
 msgstr "Име на датотеката"
 
 msgid "Arguments: ___________"
-msgstr "Аргументи: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Тип на документ: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Инсталирај како: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Тврд диск"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Дискета"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Отстранлив диск"
+msgstr ""
 
 # from: LibreOffice
 msgid "Document"
 msgstr "Документ"
 
 msgid "RAM disk"
-msgstr "RAM диск"
+msgstr ""
 
 # from: GNOME Settings
 msgid "System"
 msgstr "Систем"
 
 msgid "CD-ROM"
-msgstr "CD-ROM"
+msgstr ""
 
 msgid "Icon label:"
-msgstr "Натпис на иконата:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Датотеки со име:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Стандарден прегледувач"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][Печатењето доаѓа во|подоцнежна верзија.][ Во ред ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Прво изберете|програма.][ Во ред ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Прво изберете|икона.][ Во ред ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][Работната површина не|можеше да се зачува.][ Во ред ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][Таа датотека не можеше|да се прочита.][ Во ред ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][%.30s повеќе не постои.|Да се отстрани иконата?][Откажи|Отстрани]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (стандардно)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Сè уште нема: најдете печатач или внесете ја неговата адреса подолу."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "Редица (задачи): %d"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "Редица: празна"
+msgstr ""
 
 msgid "Make default"
-msgstr "Постави како стандарден"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Test page"
 msgstr "Тест страница"
 
 msgid "Find…"
-msgstr "Најди…"
+msgstr ""
 
 # from: KDE KIO
 msgid "Address:"
@@ -689,19 +689,19 @@ msgid "Add"
 msgstr "Додај"
 
 msgid "Nine printers already."
-msgstr "Веќе има девет печатачи."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Додаден %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "Пробна страница е во редицата за %.60s."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "Ниеден печатач не одговори на мрежата."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Внесете адреса: ipp://host/ipp/print, socket://host"
+msgstr ""
 
 # from: GTK 3
 msgid "Job"
@@ -716,54 +716,54 @@ msgid "Pages"
 msgstr "Страници"
 
 msgid "printing"
-msgstr "се печати"
+msgstr ""
 
 msgid "held"
-msgstr "задржано"
+msgstr ""
 
 msgid "failed"
-msgstr "неуспешно"
+msgstr ""
 
 msgid "queued"
-msgstr "во редица"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Нема ништо за печатење."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "По овие чекаат уште задачи."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "Откажи задача"
+msgstr ""
 
 # from: GNOME Shell
 msgid "Retry"
 msgstr "Обиди се повторно"
 
 msgid "Print queue"
-msgstr "Редица за печатење"
+msgstr ""
 
 msgid "channels"
-msgstr "канали"
+msgstr ""
 
 # from: LibreOffice
 msgid "of"
 msgstr "од"
 
 msgid "streams playing"
-msgstr "потоци се репродуцираат"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "Работи: SOUND.PRG го меша звукот на програмите."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Не работи: го стартува првата програма што пушта звук."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Излез: приклучокот за слушалки."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Излез: нема (тука нема приклучок за слушалки)."
+msgstr ""
 
 # a script opened: shown, edited or run
 # from: Gnumeric
@@ -775,107 +775,107 @@ msgid "Edit"
 msgstr "Уреди"
 
 msgid "Run"
-msgstr "Изврши"
+msgstr ""
 
 msgid "Previous"
-msgstr "Претходна"
+msgstr ""
 
 # from: Firefox
 msgid "Next"
 msgstr "Напред"
 
 msgid "Page %d of %d"
-msgstr "Страница %d од %d"
+msgstr ""
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Скрипта за школка: да се прикаже, уреди или изврши?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Пакетна датотека: да се прикаже, уреди или изврши?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][%s не е инсталиран:|тој ја извршува оваа скрипта.][ Во ред ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Notepad не е|инсталиран.][ Во ред ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Програмата оди во сопствена|папка: C:\\APPS\\%.30s.|Да се инсталира како апликација?][Откажи|Инсталирај]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][%.30s е веќе инсталиран.|Да се замени?][Откажи|Замени]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][C:\\APPS\\%.30s|е инсталиран.][ Во ред ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][%.30s не е апликација:|тоа е пакет NAME.gbx|со NAME.PRG, папка што|го содржи, или програма.][ Во ред ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][%.30s е апликација.|Да се инсталира во Апликации|или да се отвори каде што е?][Откажи|Отвори|Инсталирај]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][%.30s не може да биде|име на апликација.][ Во ред ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][%.30s не можеше да се|инсталира во C:\\APPS.][ Во ред ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s не е потпишан:|ништо не кажува кој го направил,|ниту дека е непроменет.|Сепак да се инсталира?][Откажи|Инсталирај]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s е потпишан со клуч|на кој овој компјутер не му|верува. Сепак да се инсталира?][Откажи|Инсталирај]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][%.30s не се совпаѓа со|својот потпис: бил изменет|по потпишувањето. Не е|инсталиран.][ Во ред ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][%.30s бара понов|GemX: %.10s.][ Во ред ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX вер. π (%s),|ревизија %s||GEM работна површина, 64-битна,|за Raspberry Pi 3][ Во ред |Заслуги]"
+msgstr ""
 
 # from: GTK 3
 msgid "Credits"
 msgstr "Заслуги"
 
 msgid "Keep in Dock"
-msgstr "Задржи во Dock"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Отстрани од Dock"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Боја на работната површина"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "Стандардно за темата"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "Пригушена ST зелена"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Графитно сина"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Челично сива"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Полноќно сина"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "Класична ST зелена"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "Верзија %s, ревизија %s"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "GEM работна површина, 64-битна, на NetBSD"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Далечинска најава (SSH)"
+msgstr ""
 
 # from: LibreOffice
 msgid "On"
@@ -887,61 +887,61 @@ msgstr "Искл."
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Временска зона"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "За целиот компјутер, за сите: се бара лозинка на администратор."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "за да се смени временската зона на компјутерот"
+msgstr ""
 
 # from: GNOME Shell
 msgid "More…"
 msgstr "Повеќе…"
 
 msgid "Compress"
-msgstr "Компресирај"
+msgstr ""
 
 msgid "Archive"
-msgstr "Архива"
+msgstr ""
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Прво изберете датотеки|или папки во прозорец.][ Во ред ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][Нема архивер (bsdtar)|на овој компјутер.][ Во ред ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][Архивата не е создадена.][ Во ред ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Кодни страници"
+msgstr ""
 
 # from: GNOME Settings
 msgid "United States"
 msgstr "САД"
 
 msgid "Western Europe"
-msgstr "Западна Европа"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Централна Европа"
+msgstr ""
 
 # from: LibreOffice
 msgid "Arabic"
 msgstr "арапски"
 
 msgid "Text and file names: UTF-8"
-msgstr "Текст и имиња на датотеки: UTF-8"
+msgstr ""
 
 msgid "Baltic"
-msgstr "Балтички"
+msgstr ""
 
 msgid "South Europe"
-msgstr "Јужна Европа"
+msgstr ""
 
 msgid "Cyrillic"
-msgstr "Кирилица"
+msgstr ""
 
 # from: LibreOffice
 msgid "Icelandic"
@@ -960,4 +960,4 @@ msgid "Belarusian"
 msgstr "белоруски"
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (нема Atari множество за овој јазик)"
+msgstr ""

@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Basque: the AES's strings, translated.
+# GemX -- the aes domain in Basque: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,40 +7,40 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "This file was not found."
-msgstr "Ez da fitxategi hau|aurkitu."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Ez da karpeta hau|aurkitu."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Fitxategi gehiegi daude|irekita."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Ezin da fitxategian idatzi|edo hura atzitu."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Ez dago behar adina|memoria horretarako."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Ingurunea okerra da."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Hau ez da sistema honek|exekuta dezakeen programa."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Ez dago halako unitaterik."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Uneko karpeta ezin da|kendu."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Ez dago fitxategi gehiagorik."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "Errore bat gertatu da|GEMDOSen."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(GEMDOS errorea %d)][Utzi]"
+msgstr ""
 
 # from: GTK 3
 msgid "Cancel"
@@ -55,10 +55,10 @@ msgid "Directory:"
 msgstr "Direktorioa:"
 
 msgid "Selection:"
-msgstr "Hautapena:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Hautatu fitxategi bat"
+msgstr ""
 
 # from: GTK 3
 msgid "Font"
@@ -74,7 +74,7 @@ msgstr "Letra-tipoak"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Inprimagailua:"
+msgstr ""
 
 # from: Gnumeric
 msgid "File:"
@@ -97,14 +97,14 @@ msgid "From"
 msgstr "Nondik"
 
 msgid "to"
-msgstr "nora"
+msgstr ""
 
 # from: GTK 3
 msgid "Copies:"
 msgstr "Kopiak:"
 
 msgid "Paper:"
-msgstr "Papera:"
+msgstr ""
 
 # from: GTK 3
 msgid "Orientation:"
@@ -119,45 +119,45 @@ msgid "Landscape"
 msgstr "Horizontala"
 
 msgid "Colour:"
-msgstr "Kolorea:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Kolorea"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Grey"
 msgstr "Grisa"
 
 msgid "Quality:"
-msgstr "Kalitatea:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Aldeak:"
+msgstr ""
 
 msgid "One side"
-msgstr "Alde bat"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Bi aldeak, ertz luzea"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Bi aldeak, ertz laburra"
+msgstr ""
 
 # from: GTK 3
 msgid "Print"
 msgstr "Inprimatu"
 
 msgid "Page setup"
-msgstr "Orrialde-konfigurazioa"
+msgstr ""
 
 msgid "PDF file"
-msgstr "PDF fitxategia"
+msgstr ""
 
 msgid "No printer"
-msgstr "Inprimagailurik ez"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Inprimatu PDF fitxategi batera"
+msgstr ""
 
 # from: GTK 3
 msgid "Calculator"
@@ -169,10 +169,10 @@ msgstr " Kalkulagailua "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "%s(r)i buruz..."
+msgstr ""
 
 msgid "Console"
-msgstr "Kontsola"
+msgstr ""
 
 # from: GTK 3
 msgid "File"
@@ -185,39 +185,39 @@ msgstr "Irten"
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
 msgid "Connected to the network"
-msgstr "Sarera konektatuta"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Ez dago sarera konektatuta"
+msgstr ""
 
 msgid "wired"
-msgstr "kablebidezkoa"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wifia"
 
 msgid "not connected"
-msgstr "konektatu gabe"
+msgstr ""
 
 msgid "no address"
-msgstr "helbiderik ez"
+msgstr ""
 
 msgid "signal"
-msgstr "seinalea"
+msgstr ""
 
 # from: Debian Installer
 msgid "Gateway:"
 msgstr "Atebidea:"
 
 msgid "Name servers:"
-msgstr "Izen-zerbitzariak:"
+msgstr ""
 
 msgid "am"
-msgstr "AM"
+msgstr ""
 
 msgid "pm"
-msgstr "PM"
+msgstr ""
 
 # from: GTK 3
 msgid "Volume"
@@ -228,4 +228,4 @@ msgid "Mute"
 msgstr "Mututu"
 
 msgid "No sound device"
-msgstr "Soinu-gailurik ez"
+msgstr ""

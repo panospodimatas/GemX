@@ -1,4 +1,4 @@
-# GemX -- the desktop domain in Kashubian: the Desktop's strings, translated.
+# GemX -- the desktop domain in Kashubian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -11,7 +11,7 @@ msgid "Desktop"
 msgstr "Pùlt"
 
 msgid "Console"
-msgstr "Kònsola"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Trash"
@@ -19,248 +19,248 @@ msgstr "Kòsz"
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d element"
-msgstr[1] " %d elementë"
-msgstr[2] " %d elementów"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][Ni ma wicy òknów: nôprzód|zamkni jedno.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Katalogù nie mòże wsadzëc|do niegò samégò.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Tam ju je element|ò taczim mionie.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][Nie szło tegò tam|przeniesc ani skòpiérowac.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "Zainstalowac %s?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "Zastãpic %s tą wersëją?"
+msgstr ""
 
 msgid "Remove %s?"
-msgstr "Rëmnąc %s?"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Cancel"
 msgstr "Anulëjë"
 
 msgid "Remove"
-msgstr "Rëmôj"
+msgstr ""
 
 # from: Ubuntu Ubiquity
 msgid "Install"
 msgstr "Instalëjë"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Aplikacëje sã instalëje|ë rëmô le na samim|ùrzãdzenim.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][Aplikacëjô to katalog:|sóm lopk sã nie instalëje.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][Katalog aplikacëji mô|ji program ò tim samim|mionie co katalog|(NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][Nie szło zainstalowac.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][Rëmnąc %.30s?|Ùstawë ë lopczi w|C:\\USER\\APPS\\ òstóną,|chëba że rëmniesz wszëtkò.][Òprzestóń|Rëmôj|Wszëtkò]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][Nie szło rëmnąc.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][Kòsz je pùsti.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Wëprôżnic kòsz?|Jegò %d element bãdze|wëmazóny.][Òprzestóń|Wëmażë]"
-msgstr[1] "[2][Wëprôżnic kòsz?|Jegò %d elementë bãdą|wëmazóné.][Òprzestóń|Wëmażë]"
-msgstr[2] "[2][Wëprôżnic kòsz?|Jegò %d elementów bãdze|wëmazónëch.][Òprzestóń|Wëmażë]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Program GEM z Atari ST|dzejô pòd GEM68, jaczé|bãdze w późniészi wersëji.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][Nie szło zrëszëc|programë.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][Nie szło zrëszëc|òkna kònsolë.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Żódnô aplikacëjô nie òtmikô|tegò dokùmentu.][ OK ]"
+msgstr ""
 
 msgid "Appearance"
-msgstr "Wëzdrzatk"
+msgstr ""
 
 msgid "Theme"
-msgstr "Mòtiw"
+msgstr ""
 
 msgid "Light or dark"
-msgstr "Jasny abò cemny"
+msgstr ""
 
 msgid "Light"
-msgstr "Jasny"
+msgstr ""
 
 msgid "Dark"
-msgstr "Cemny"
+msgstr ""
 
 msgid "OK"
-msgstr "OK"
+msgstr ""
 
 # from: KDE Frameworks
 msgid "Default"
 msgstr "Domëszlné"
 
 msgid "Blue"
-msgstr "Mòdri"
+msgstr ""
 
 msgid "Teal"
-msgstr "Mòrsczi"
+msgstr ""
 
 msgid "Green"
-msgstr "Zelony"
+msgstr ""
 
 msgid "Yellow"
-msgstr "Żôłti"
+msgstr ""
 
 msgid "Orange"
-msgstr "Pòmarańczowi"
+msgstr ""
 
 msgid "Red"
-msgstr "Czerwòny"
+msgstr ""
 
 msgid "Pink"
-msgstr "Rozowi"
+msgstr ""
 
 msgid "Purple"
-msgstr "Fioletowi"
+msgstr ""
 
 msgid "Slate"
-msgstr "Łupkòwi"
+msgstr ""
 
 msgid "Accent"
-msgstr "Akceńtowô farwa"
+msgstr ""
 
 msgid "Greek"
-msgstr "Grecczi"
+msgstr ""
 
 msgid "Russian"
-msgstr "Rusczi"
+msgstr ""
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
 msgid "Turkish"
-msgstr "Tëreczi"
+msgstr ""
 
 msgid "Number:"
-msgstr "Lëczba:"
+msgstr ""
 
 msgid "Money:"
-msgstr "Pieniãdze:"
+msgstr ""
 
 msgid "Date and time:"
-msgstr "Data ë czas:"
+msgstr ""
 
 msgid "Its address by DHCP, when it starts."
-msgstr "Adresa z DHCP, przë zrëszenim."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "Szczególe pòkôże późniészô wersëjô."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "32-bitowô farwa"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "Wedle lopka ASSIGN.SYS systemë GEM"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Jesz nié dostãpné: zwãkòwi serwer bãdze w późniészi wersëji."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Jesz nié dostãpné: drëkòwanié bãdze w późniészi wersëji."
+msgstr ""
 
 msgid "Network"
-msgstr "Sec"
+msgstr ""
 
 msgid "Screen"
-msgstr "Ekran"
+msgstr ""
 
 msgid "Sound"
-msgstr "Zwãk"
+msgstr ""
 
 msgid "Locale"
-msgstr "Regiona ë jãzëk"
+msgstr ""
 
 # from: Ubuntu Ubiquity
 msgid "Keyboard"
 msgstr "Klawiatura"
 
 msgid "Printers"
-msgstr "Drëkarczi"
+msgstr ""
 
 msgid "Connection"
-msgstr "Pòłączenié"
+msgstr ""
 
 msgid "The machine's name"
-msgstr "Miono kòmpùtra"
+msgstr ""
 
 msgid "Set"
-msgstr "Ùstawi"
+msgstr ""
 
 msgid "Now"
-msgstr "Terô"
+msgstr ""
 
 msgid "At GEM's next start"
-msgstr "Przë nôslédnym zrëszenim GEM"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "Bùfer òbrazu firmware, ekran GEM systemë GemX."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "GEMVDI.PRG ùstawi to przë nôslédnym zrëszenim GEM."
+msgstr ""
 
 msgid "The sound server"
-msgstr "Zwãkòwi serwer"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "Mòtiw, jasny abò cemny, ë akceńtowô farwa."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Wëzdrzatk…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Jãzëk ë regiona"
+msgstr ""
 
 msgid "Formats"
-msgstr "Fòrmatë"
+msgstr ""
 
 msgid "The Atari ST programs' character set"
-msgstr "Zestôw znaków programów Atari ST"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "Programë zrëszóné òd terô bãdą jich ùżiwac."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Klawiaturë"
+msgstr ""
 
 # from: Ubuntu Ubiquity
 msgid "Add…"
 msgstr "Dodôj…"
 
 msgid "The one chosen is in force, for every program."
-msgstr "Wëbrónô dzejô zarô, we wszëtczich programach."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Shift: nôslédnô klawiatura."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Wëpróbùjë:"
+msgstr ""
 
 # from: KDE Frameworks
 msgid "Close"
@@ -283,561 +283,561 @@ msgid "Options"
 msgstr "Òptacëje"
 
 msgid "Information…"
-msgstr "Infòrmacje…"
+msgstr ""
 
 # from: Firefox
 msgid "Open"
 msgstr "Òtemkni"
 
 msgid "Info/Rename…"
-msgstr "Info/zmieni miono…"
+msgstr ""
 
 msgid "New Folder…"
-msgstr "Nowi katalog…"
+msgstr ""
 
 msgid "Close window"
-msgstr "Zamkni òkno"
+msgstr ""
 
 msgid "Format…"
-msgstr "Fòrmatëjë…"
+msgstr ""
 
 msgid "To Output"
-msgstr "Przéńdzë do wëjscô"
+msgstr ""
 
 # from: KDE Frameworks
 msgid "Quit"
 msgstr "Zakùńczë"
 
 msgid "Show contents"
-msgstr "Pòkôżë zamkłosc"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Wëprôżni kòsz"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Pòkôżë jakno ikònë"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Pòkôżë jakno tekst"
+msgstr ""
 
 msgid "Sort by Name"
-msgstr "Sortëjë wedle miona"
+msgstr ""
 
 msgid "Sort by Date"
-msgstr "Sortëjë wedle datë"
+msgstr ""
 
 msgid "Sort by Size"
-msgstr "Sortëjë wedle wiôlgòscë"
+msgstr ""
 
 msgid "Sort by Type"
-msgstr "Sortëjë wedle tipù"
+msgstr ""
 
 # from: Firefox
 msgid "Settings…"
 msgstr "Nastawë…"
 
 msgid "Print queue…"
-msgstr "Kòlejka drëkù…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Wpiszë pòlecenia"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|pùlt GEM||GemX ë GEM, 64-bitowi,|dlô Raspberry Pi][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][Ni ma wëjscô do pòkôzaniô:|żódnô kònsola nie je òtemkłô.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Zakùńczëc Pùlt?|Wszëtczé programë bãdą|zakùńczoné.][Zakùńczë|Òprzestóń]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Nôprzód wëbierzë lopk|abò katalog.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][Napãd ë kòsz ni mają|miona do zmianë.][ OK ]"
+msgstr ""
 
 msgid "Type:"
-msgstr "Tip:"
+msgstr ""
 
 msgid "Application"
-msgstr "Aplikacëjô"
+msgstr ""
 
 msgid "Folder"
-msgstr "Katalog"
+msgstr ""
 
 msgid "Program"
-msgstr "Program"
+msgstr ""
 
 msgid "In:"
-msgstr "Pòłożenié:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "Zawiérô %d element"
-msgstr[1] "Zawiérô %d elementë"
-msgstr[2] "Zawiérô %d elementów"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "Size:"
-msgstr "Wiôlgòsc:"
+msgstr ""
 
 msgid "bytes"
-msgstr "bajtów"
+msgstr ""
 
 msgid "Changed:"
-msgstr "Zmienioné:"
+msgstr ""
 
 msgid "Info/Rename"
-msgstr "Info/zmieni miono"
+msgstr ""
 
 msgid "Name:"
-msgstr "Miono:"
+msgstr ""
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Lopk nie mòże miec|taczégò miona.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][Nie szło zmienic miona.][ OK ]"
+msgstr ""
 
 msgid "New Folder"
-msgstr "Nowi katalog"
+msgstr ""
 
 msgid "Name of the new folder:"
-msgstr "Miono nowégò katalogù:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Katalog nie mòże miec|taczégò miona.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][Nie szło stwòrzëc|katalogù.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "Ò pùlce…"
+msgstr ""
 
 msgid "Search…"
-msgstr "Szëkôj…"
+msgstr ""
 
 msgid "New folder…"
-msgstr "Nowi katalog…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Zamkni katalog"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Zamkni górne òkno"
+msgstr ""
 
 msgid "Cycle windows"
-msgstr "Przełączë òkna"
+msgstr ""
 
 msgid "Select all items"
-msgstr "Wëbierzë wszëtkò"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Ùstawi maskã lopków…"
+msgstr ""
 
 msgid "Delete…"
-msgstr "Wëmażë…"
+msgstr ""
 
 msgid "Shut down"
-msgstr "Wëłączë"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Jakno ikònë"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Jakno tekst"
+msgstr ""
 
 msgid "Sort by name"
-msgstr "Wedle miona"
+msgstr ""
 
 msgid "Sort by type"
-msgstr "Wedle tipù"
+msgstr ""
 
 msgid "Sort by size"
-msgstr "Wedle wiôlgòscë"
+msgstr ""
 
 msgid "Sort by date"
-msgstr "Wedle datë"
+msgstr ""
 
 msgid "No sort"
-msgstr "Bez sortowaniô"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Dopasëjë wiôlgòsc"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Ùstawi spòdlé…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Instalëjë ikònã…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Instalëjë aplikacëjã…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Instalëjë ùrzãdzenia"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Rëmôj ikònã z pùltu"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Ùstawë…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Kònfigùracëjô pùltu…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Zmieni rozdzelnosc…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr "Wczëtôj lopk .INF…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Zapiszë pùlt…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Pòcwierdzanié kòpiów:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Pòcwierdzanié wëmazywaniô:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Pòcwierdzanié nadpisywaniô:"
+msgstr ""
 
 msgid "Yes"
-msgstr "Jo"
+msgstr ""
 
 msgid "No"
-msgstr "Nié"
+msgstr ""
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "Nalézë lopczi ò mionie (* ë ? òznôczają równo jaczé znaczi):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][Żóden lopk nie mô miona|%.40s w %.40s.][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Nôprzód òtemkni òkno|katalogù.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "Pòkôżë lopczi ò mionie (* ë ? òznôczają równo jaczé znaczi):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Wëłączëc?|Wszëtczé programë bãdą zakùńczoné,|a pòtemù Pi zrëszi sã znowa.][Òprzestóń|Wëłączë]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][Skòpiérowac %d element?][Òprzestóń|Kòpiérëjë]"
-msgstr[1] "[2][Skòpiérowac %d elementë?][Òprzestóń|Kòpiérëjë]"
-msgstr[2] "[2][Skòpiérowac %d elementów?][Òprzestóń|Kòpiérëjë]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][Przeniesc %d element do kòsza?][Òprzestóń|Wëmażë]"
-msgstr[1] "[2][Przeniesc %d elementë do kòsza?][Òprzestóń|Wëmażë]"
-msgstr[2] "[2][Przeniesc %d elementów do kòsza?][Òprzestóń|Wëmażë]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][%.30s ju tu je.|Zastãpic?][Pòmiń|Zastãpi]"
+msgstr ""
 
 msgid "Printer"
-msgstr "Drëkarka"
+msgstr ""
 
 msgid "Icon:"
-msgstr "Ikòna:"
+msgstr ""
 
 # from: Firefox
 msgid "Window"
 msgstr "Òkno"
 
 msgid "Auto"
-msgstr "Aùtomatno"
+msgstr ""
 
 msgid "Normal"
-msgstr "Normalno"
+msgstr ""
 
 msgid "Boot status:"
-msgstr "Sztatus zrëszeniô:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Katalog:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Parameter:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Fùl stegna"
+msgstr ""
 
 msgid "File name"
-msgstr "Miono lopka"
+msgstr ""
 
 msgid "Arguments: ___________"
-msgstr "Argùmentë: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Tip dokùmentu: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Instalëjë jakno: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Twardi disk"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Disczétka"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Wëmienny disk"
+msgstr ""
 
 msgid "Document"
-msgstr "Dokùment"
+msgstr ""
 
 msgid "RAM disk"
-msgstr "Disk RAM"
+msgstr ""
 
 msgid "System"
-msgstr "Systema"
+msgstr ""
 
 msgid "CD-ROM"
-msgstr "CD-ROM"
+msgstr ""
 
 msgid "Icon label:"
-msgstr "Etiketa ikònë:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Lopczi ò mionie:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Domëslnô przezérnika"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][Drëkòwanié bãdze w późniészi|wersëji.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Nôprzód wëbierzë program.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Nôprzód wëbierzë ikònã.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][Nie szło zapisac|pùltu.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][Nie szło wczëtac|tegò lopka.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][%.30s ju ni ma.|Rëmnąc jegò ikònã?][Òprzestóń|Rëmôj]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (domëslnô)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Jesz żódnô: nalézë jaką abò wpiszë niżi ji adresã."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "Kòlejka: %d zadaniów"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "Kòlejka: pùstô"
+msgstr ""
 
 msgid "Make default"
-msgstr "Ùstawi jakno domëslną"
+msgstr ""
 
 msgid "Test page"
-msgstr "Testowô starna"
+msgstr ""
 
 msgid "Find…"
-msgstr "Nalézë…"
+msgstr ""
 
 msgid "Address:"
-msgstr "Adresa:"
+msgstr ""
 
 msgid "Add"
-msgstr "Dodôj"
+msgstr ""
 
 msgid "Nine printers already."
-msgstr "Ju dzewiãc drëkarków."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Dodóné %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "Testowô starna w kòlejce dlô %.60s."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "Żódnô drëkarka nie òdpòwiedzała w secë."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Wpiszë adresã: ipp://host/ipp/print, socket://host"
+msgstr ""
 
 msgid "Job"
-msgstr "Zadanié"
+msgstr ""
 
 msgid "State"
-msgstr "Stón"
+msgstr ""
 
 msgid "Pages"
-msgstr "Starnë"
+msgstr ""
 
 msgid "printing"
-msgstr "drëkùje"
+msgstr ""
 
 msgid "held"
-msgstr "wstrzimóné"
+msgstr ""
 
 msgid "failed"
-msgstr "nieùdóné"
+msgstr ""
 
 msgid "queued"
-msgstr "w kòlejce"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Nic do drëkòwaniô."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "Pò nich czekają dalszé zadania."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "Òprzestóń zadanié"
+msgstr ""
 
 # from: Firefox
 msgid "Retry"
 msgstr "Spróbùjë znowa"
 
 msgid "Print queue"
-msgstr "Kòlejka drëkù"
+msgstr ""
 
 msgid "channels"
-msgstr "kanałë"
+msgstr ""
 
 msgid "of"
-msgstr "z"
+msgstr ""
 
 msgid "streams playing"
-msgstr "grającëch strëmieni"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "Dzejô: SOUND.PRG miészô zwãk programów."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Nie dzejô: zrëszô gò pierszi program, chtëren gra zwãk."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Wëjscé: gniôzdo słëchawków."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Wëjscé: felëje (ni ma tu gniôzda słëchawków)."
+msgstr ""
 
 # a script opened: shown, edited or run
 msgid "Show"
-msgstr "Pòkôżë"
+msgstr ""
 
 # from: KDE Frameworks
 msgid "Edit"
 msgstr "Edicëjô"
 
 msgid "Run"
-msgstr "Zrëszë"
+msgstr ""
 
 msgid "Previous"
-msgstr "Pòprzédnô"
+msgstr ""
 
 # from: Firefox
 msgid "Next"
 msgstr "Wprzódk"
 
 msgid "Page %d of %d"
-msgstr "Starna %d z %d"
+msgstr ""
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Skript pòwłoczi: pòkazac, edëtowac czë zrëszëc?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Lopk wsadowi: pòkazac, edëtowac czë zrëszëc?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][%s nie je zainstalowóny:|to òn zrëszô ten skript.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Notepad nie je|zainstalowóny.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Program mùszi bëc w swòjim|katalogù: C:\\APPS\\%.30s.|Zainstalowac jakno aplikacëjã?][Òprzestóń|Instalëjë]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][%.30s je ju zainstalowóny.|Zastãpic?][Òprzestóń|Zastãpi]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][C:\\APPS\\%.30s|je zainstalowóny.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][%.30s nie je aplikacëją:|to je pakét NAME.gbx|z NAME.PRG, katalog z nim|abò program.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][%.30s to je aplikacëjô.|Zainstalowac w Aplikacëjach,|czë òtemknąc tam, dze je?][Òprzestóń|Òtemkni|Instalëjë]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][%.30s nie mòże bëc|mionã aplikacëji.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][Nie szło zainstalowac|%.30s w C:\\APPS.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s nie je pòdpisóny:|nic nie gôdô, chto gò zrobił,|ani że je taczi, jak gò zrobilë.|Mimò te zainstalowac?][Òprzestóń|Instalëjë]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s je pòdpisóny kluczã,|jaczémù ten kòmpùter nie ùfô.|Mimò te zainstalowac?][Òprzestóń|Instalëjë]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][%.30s nie pasëje do swòjégò|pòdpisu: òstôł zmieniony pò|pòdpisanim. Nie òstôł|zainstalowóny.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][%.30s wëmagô nowszégò|GemX: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX wer. π (%s),|rewizëjô %s||Pùlt GEM, 64-bitowi,|dlô Raspberry Pi 3][ OK |Pòdzãkòwania]"
+msgstr ""
 
 msgid "Credits"
-msgstr "Pòdzãkòwania"
+msgstr ""
 
 msgid "Keep in Dock"
-msgstr "Òstawi w Dockù"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Rëmôj z Docka"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Farwa pùltu"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "Domëslnô mòtiwù"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "Stłëmionô zelonô ST"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Łupkòwô mòdrô"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Stalowô szarô"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Pôłnocnô mòdrô"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "Klasycznô zelonô ST"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "Wersëjô %s, rewizëjô %s"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "Pùlt GEM, 64-bitowi, na NetBSD"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Zdalné logòwanié (SSH)"
+msgstr ""
 
 # from: Firefox
 msgid "On"
@@ -849,70 +849,70 @@ msgstr "Wëłączoné"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Czasowô cona"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "Kòmpùtra, dlô wszëtczich: je wëmagóné parolé administratora."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "abë zmienic czasową conã kòmpùtra"
+msgstr ""
 
 msgid "More…"
-msgstr "Wicy…"
+msgstr ""
 
 msgid "Compress"
-msgstr "Kòmpresëjë"
+msgstr ""
 
 msgid "Archive"
-msgstr "Archiwùm"
+msgstr ""
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Nôprzód wëbierzë lopczi|abò katalodżi w òknie.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][Ni ma archiwizatora|(bsdtar) na tim kòmpùtrze.][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][Archiwùm nie òstało|stwòrzoné.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Kòdowé starnë"
+msgstr ""
 
 msgid "United States"
-msgstr "Zjednóné Państwa"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "Zôpadnô Eùropa"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Westrzédnô Eùropa"
+msgstr ""
 
 msgid "Arabic"
-msgstr "Arabsczi"
+msgstr ""
 
 msgid "Text and file names: UTF-8"
-msgstr "Tekstë ë miona lopków: UTF-8"
+msgstr ""
 
 msgid "Baltic"
-msgstr "Bałtëcczé"
+msgstr ""
 
 msgid "South Europe"
-msgstr "Pôłniowô Eùropa"
+msgstr ""
 
 msgid "Cyrillic"
-msgstr "Cërilica"
+msgstr ""
 
 msgid "Icelandic"
-msgstr "Islandzczi"
+msgstr ""
 
 msgid "Hebrew"
-msgstr "Hebrajsczi"
+msgstr ""
 
 msgid "Ukrainian"
-msgstr "Ùkrajińsczi"
+msgstr ""
 
 msgid "Belarusian"
-msgstr "Biôłorusczi"
+msgstr ""
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (ni ma zestôwù Atari dlô negò jãzëka)"
+msgstr ""

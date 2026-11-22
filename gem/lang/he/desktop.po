@@ -1,4 +1,4 @@
-# GemX -- the desktop domain in Hebrew: the Desktop's strings, translated.
+# GemX -- the desktop domain in Hebrew: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -11,7 +11,7 @@ msgid "Desktop"
 msgstr "שולחן עבודה"
 
 msgid "Console"
-msgstr "מסוף"
+msgstr ""
 
 # from: GTK 3
 msgid "Trash"
@@ -19,26 +19,26 @@ msgstr "אשפה"
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d פריט"
-msgstr[1] " %d פריטים"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][אין עוד חלונות: יש לסגור|אחד מהם תחילה.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][לא ניתן להכניס תיקייה|לתוך עצמה.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][כבר קיים שם פריט|בשם זה.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][לא ניתן היה להעביר|או להעתיק לשם.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "להתקין את %s?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "להחליף את %s בגרסה זו?"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Remove %s?"
@@ -57,42 +57,42 @@ msgid "Install"
 msgstr "התקנה"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][יישומים מותקנים ומוסרים|רק במחשב עצמו.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][יישום הוא תיקייה:|קובץ אינו מותקן.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][תיקיית יישום מכילה את|התוכנית שלו, בשם זהה|לשם התיקייה (NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][לא ניתן היה להתקין.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][להסיר את %.30s?|ההגדרות והקבצים שלו ב-|C:\\USER\\APPS\\ יישמרו,|אלא אם יוסר הכול.][ביטול|הסרה|הסרת הכול]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][לא ניתן היה להסיר.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][האשפה ריקה.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][לרוקן את האשפה?|%d פריט יימחק.][ביטול|מחיקה]"
-msgstr[1] "[2][לרוקן את האשפה?|%d פריטים יימחקו.][ביטול|מחיקה]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][תוכנית GEM של Atari ST|פועלת תחת GEM68, שתגיע|בגרסה מאוחרת יותר.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][לא ניתן היה להפעיל|את התוכנית.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][לא ניתן היה להפעיל|את חלון המסוף.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][אין יישום שפותח|מסמך זה.][ OK ]"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Appearance"
@@ -103,7 +103,7 @@ msgid "Theme"
 msgstr "ערכת עיצוב"
 
 msgid "Light or dark"
-msgstr "בהירה או כהה"
+msgstr ""
 
 # from: LibreOffice
 msgid "Light"
@@ -170,7 +170,7 @@ msgid "Russian"
 msgstr "רוסית"
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
 # from: Geany
 msgid "Turkish"
@@ -181,29 +181,29 @@ msgid "Number:"
 msgstr "מספר:"
 
 msgid "Money:"
-msgstr "מטבע:"
+msgstr ""
 
 # from: LibreOffice
 msgid "Date and time:"
 msgstr "תאריך ושעה:"
 
 msgid "Its address by DHCP, when it starts."
-msgstr "הכתובת שלו מ-DHCP, בעת ההפעלה."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "הפרטים יוצגו בגרסה מאוחרת יותר."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "צבע 32 סיביות"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "כפי שמוגדר ב-ASSIGN.SYS של GEM"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "עדיין לא זמין: שרת השמע יגיע בגרסה מאוחרת יותר."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "עדיין לא זמין: ההדפסה תגיע בגרסה מאוחרת יותר."
+msgstr ""
 
 # from: GTK 3
 msgid "Network"
@@ -230,10 +230,10 @@ msgid "Printers"
 msgstr "מדפסות"
 
 msgid "Connection"
-msgstr "חיבור"
+msgstr ""
 
 msgid "The machine's name"
-msgstr "שם המחשב"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Set"
@@ -244,51 +244,51 @@ msgid "Now"
 msgstr "כעת"
 
 msgid "At GEM's next start"
-msgstr "בהפעלה הבאה של GEM"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "מאגר המסגרות של הקושחה, מסך GEM של GemX."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "GEMVDI.PRG מגדיר זאת כאשר GEM מופעל מחדש."
+msgstr ""
 
 msgid "The sound server"
-msgstr "שרת השמע"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "ערכת הנושא, בהירה או כהה, וצבע ההדגשה."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "מראה…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "שפה ואזור"
+msgstr ""
 
 # from: Gnumeric
 msgid "Formats"
 msgstr "מבנים"
 
 msgid "The Atari ST programs' character set"
-msgstr "ערכת התווים של תוכניות Atari ST"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "תוכניות שיופעלו מעתה ישתמשו בהן."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "מקלדות"
+msgstr ""
 
 # from: Gnumeric
 msgid "Add…"
 msgstr "הוסף…"
 
 msgid "The one chosen is in force, for every program."
-msgstr "המקלדת שנבחרה חלה מיד, על כל תוכנית."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Shift: המקלדת הבאה."
+msgstr ""
 
 msgid "Try it:"
-msgstr "ניסיון:"
+msgstr ""
 
 # from: GTK 3
 msgid "Close"
@@ -311,14 +311,14 @@ msgid "Options"
 msgstr "אפשרויות:"
 
 msgid "Information…"
-msgstr "מידע…"
+msgstr ""
 
 # from: GTK 3
 msgid "Open"
 msgstr "פתיחה"
 
 msgid "Info/Rename…"
-msgstr "מידע/שינוי שם…"
+msgstr ""
 
 # from: KDE KIO
 msgid "New Folder…"
@@ -333,23 +333,23 @@ msgid "Format…"
 msgstr "עיצוב...‏"
 
 msgid "To Output"
-msgstr "לפלט"
+msgstr ""
 
 # from: GTK 3
 msgid "Quit"
 msgstr "יציאה"
 
 msgid "Show contents"
-msgstr "הצגת התוכן"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "ריקון האשפה"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "הצגה כסמלים"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "הצגה כטקסט"
+msgstr ""
 
 # from: Geany
 msgid "Sort by Name"
@@ -372,25 +372,25 @@ msgid "Settings…"
 msgstr "הגדרות…"
 
 msgid "Print queue…"
-msgstr "תור הדפסה…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "הזנת פקודות"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|שולחן העבודה GEM||GemX ו-GEM, 64 סיביות,|עבור Raspberry Pi][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][אין פלט להצגה:|אין מסוף פתוח.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][לצאת משולחן העבודה?|כל התוכניות יסתיימו.][יציאה|ביטול]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][יש לבחור קובץ או תיקייה|תחילה.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][לכונן ולאשפה אין|שם שניתן לשנות.][ OK ]"
+msgstr ""
 
 # from: GTK 3
 msgid "Type:"
@@ -409,12 +409,12 @@ msgid "Program"
 msgstr "תכנית"
 
 msgid "In:"
-msgstr "מיקום:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "מכיל %d פריט"
-msgstr[1] "מכיל %d פריטים"
+msgstr[0] ""
+msgstr[1] ""
 
 # from: GTK 3
 msgid "Size:"
@@ -429,126 +429,126 @@ msgid "Changed:"
 msgstr "שוּנה:"
 
 msgid "Info/Rename"
-msgstr "מידע/שינוי שם"
+msgstr ""
 
 # from: GTK 3
 msgid "Name:"
 msgstr "שם:"
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][זה אינו שם קובץ|חוקי.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][לא ניתן היה לשנות|את השם.][ OK ]"
+msgstr ""
 
 # from: KDE KIO
 msgid "New Folder"
 msgstr "תיקייה חדשה"
 
 msgid "Name of the new folder:"
-msgstr "שם התיקייה החדשה:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][זה אינו שם תיקייה|חוקי.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][לא ניתן היה ליצור|את התיקייה.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "מידע על שולחן העבודה…"
+msgstr ""
 
 # from: KDE Frameworks
 msgid "Search…"
 msgstr "חיפוש…"
 
 msgid "New folder…"
-msgstr "תיקייה חדשה…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "סגירת תיקייה"
+msgstr ""
 
 msgid "Close top window"
-msgstr "סגירת החלון העליון"
+msgstr ""
 
 # from: Xfce libxfce4ui
 msgid "Cycle windows"
 msgstr "עבור במחזוריות בין חלונות"
 
 msgid "Select all items"
-msgstr "בחירת כל הפריטים"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "הגדרת מסנן קבצים…"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Delete…"
 msgstr "מחיקה…"
 
 msgid "Shut down"
-msgstr "כיבוי"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "כסמלים"
+msgstr ""
 
 msgid "Show as text"
-msgstr "כטקסט"
+msgstr ""
 
 msgid "Sort by name"
-msgstr "לפי שם"
+msgstr ""
 
 msgid "Sort by type"
-msgstr "לפי סוג"
+msgstr ""
 
 msgid "Sort by size"
-msgstr "לפי גודל"
+msgstr ""
 
 msgid "Sort by date"
-msgstr "לפי תאריך"
+msgstr ""
 
 msgid "No sort"
-msgstr "ללא מיון"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "התאמת גודל"
+msgstr ""
 
 msgid "Set background…"
-msgstr "רקע…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "התקנת סמל…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "התקנת יישום…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "התקנת כוננים"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "הסרת סמל משולחן העבודה"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "העדפות…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "תצורת שולחן העבודה…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "שינוי רזולוציה…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr "קריאת קובץ .INF…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "שמירת שולחן העבודה…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "אישור העתקה:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "אישור מחיקה:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "אישור דריסה:"
+msgstr ""
 
 # from: GTK 3
 msgid "Yes"
@@ -559,32 +559,32 @@ msgid "No"
 msgstr "לא"
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "חיפוש קבצים בשם (* ו-? מייצגים כל תו):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][אין קובץ בשם %.40s|ב-%.40s.][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][יש לפתוח חלון של תיקייה|תחילה.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "הצגת קבצים בשם (* ו-? מייצגים כל תו):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][לכבות?|כל התוכניות יסתיימו,|ואז ה-Pi יופעל מחדש.][ביטול|כיבוי]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][להעתיק %d פריט?][ביטול|העתקה]"
-msgstr[1] "[2][להעתיק %d פריטים?][ביטול|העתקה]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][להעביר %d פריט|לאשפה?][ביטול|מחיקה]"
-msgstr[1] "[2][להעביר %d פריטים|לאשפה?][ביטול|מחיקה]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][%.30s כבר קיים.|להחליף אותו?][דילוג|החלפה]"
+msgstr ""
 
 # from: GTK 3
 msgid "Printer"
@@ -607,45 +607,45 @@ msgid "Normal"
 msgstr "רגיל"
 
 msgid "Boot status:"
-msgstr "מצב באתחול:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "תיקיית ברירת מחדל:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "פרמטר:"
+msgstr ""
 
 msgid "Full path"
-msgstr "נתיב מלא"
+msgstr ""
 
 # from: LibreOffice
 msgid "File name"
 msgstr "שם קובץ"
 
 msgid "Arguments: ___________"
-msgstr "ארגומנטים: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "סוג מסמך: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "התקנה בתור: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "כונן קשיח"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "תקליטון"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "כונן נשלף"
+msgstr ""
 
 # from: GTK 3
 msgid "Document"
 msgstr "מסמך"
 
 msgid "RAM disk"
-msgstr "כונן RAM"
+msgstr ""
 
 # from: GTK 3
 msgid "System"
@@ -656,44 +656,44 @@ msgid "CD-ROM"
 msgstr "תקליטור"
 
 msgid "Icon label:"
-msgstr "תווית סמל:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "קבצים בשם:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "מציג ברירת מחדל"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][ההדפסה תגיע בגרסה|מאוחרת יותר.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][יש לבחור תוכנית תחילה.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][יש לבחור סמל תחילה.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][לא ניתן היה לשמור|את שולחן העבודה.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][לא ניתן היה לקרוא|את הקובץ.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][%.30s כבר אינו קיים.|להסיר את הסמל שלו?][ביטול|הסרה]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (ברירת מחדל)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "אין עדיין: יש לחפש מדפסת או להקליד את כתובתה למטה."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "התור: %d משימות"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "התור: ריק"
+msgstr ""
 
 # from: Firefox
 msgid "Make default"
@@ -716,19 +716,19 @@ msgid "Add"
 msgstr "הוספה"
 
 msgid "Nine printers already."
-msgstr "כבר יש תשע מדפסות."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "נוספה %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "דף ניסיון נוסף לתור של %.60s."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "אף מדפסת לא ענתה ברשת."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "יש להקליד כתובת: ipp://host/ipp/print, socket://host"
+msgstr ""
 
 # from: GTK 3
 msgid "Job"
@@ -743,54 +743,54 @@ msgid "Pages"
 msgstr "דפים"
 
 msgid "printing"
-msgstr "בהדפסה"
+msgstr ""
 
 msgid "held"
-msgstr "מושהית"
+msgstr ""
 
 msgid "failed"
-msgstr "נכשלה"
+msgstr ""
 
 msgid "queued"
-msgstr "בתור"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "אין מה להדפיס."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "משימות נוספות ממתינות אחרי אלה."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "ביטול משימה"
+msgstr ""
 
 # from: KDE KIO
 msgid "Retry"
 msgstr "לנסות שוב"
 
 msgid "Print queue"
-msgstr "תור הדפסה"
+msgstr ""
 
 msgid "channels"
-msgstr "ערוצים"
+msgstr ""
 
 # from: LibreOffice
 msgid "of"
 msgstr "מתוך"
 
 msgid "streams playing"
-msgstr "זרמים מתנגנים"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "פועל: SOUND.PRG מערבל את השמע של התוכניות."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "לא פועל: התוכנית הראשונה שמשמיעה שמע מפעילה אותו."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "פלט: שקע האוזניות."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "פלט: אין (אין כאן שקע אוזניות)."
+msgstr ""
 
 # a script opened: shown, edited or run
 # from: Gnumeric
@@ -818,94 +818,94 @@ msgid "Page %d of %d"
 msgstr "עמוד %d מתוך %d"
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "סקריפט מעטפת: להציג, לערוך או להריץ?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "קובץ אצווה: להציג, לערוך או להריץ?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][%s אינו מותקן:|הוא זה שמריץ סקריפט זה.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Notepad אינו|מותקן.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][תוכנית ממוקמת בתיקייה משלה:|C:\\APPS\\%.30s.|להתקין אותה כיישום?][ביטול|התקנה]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][%.30s כבר מותקן.|להחליף אותו?][ביטול|החלפה]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][C:\\APPS\\%.30s|הותקן.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][%.30s אינו יישום:|יישום הוא חבילה NAME.gbx|המכילה NAME.PRG, תיקייה|המכילה אותו, או תוכנית.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][%.30s הוא יישום.|להתקין אותו ביישומים,|או לפתוח אותו במקומו?][ביטול|פתיחה|התקנה]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][%.30s אינו יכול|להיות שם של יישום.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][לא ניתן היה להתקין|את %.30s ב-C:\\APPS.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s אינו חתום:|דבר אינו מעיד מי יצר אותו,|או שהוא כפי שנוצר.|להתקין בכל זאת?][ביטול|התקנה]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s חתום במפתח|שמחשב זה אינו סומך עליו.|להתקין בכל זאת?][ביטול|התקנה]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][%.30s אינו תואם לחתימתו:|הוא שונה לאחר שנחתם.|הוא לא יותקן.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][%.30s דורש גרסה חדשה|יותר של GemX: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX גרסה π (%s),|רוויזיה %s||שולחן העבודה GEM, 64 סיביות,|עבור Raspberry Pi 3][ OK |תודות]"
+msgstr ""
 
 # from: GTK 3
 msgid "Credits"
 msgstr "תודות"
 
 msgid "Keep in Dock"
-msgstr "השארה ב-Dock"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "הסרה מה-Dock"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "צבע שולחן העבודה"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "ברירת המחדל של ערכת הנושא"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "ירוק ST עמום"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "כחול צפחה"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "אפור פלדה"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "כחול חצות"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "ירוק ST קלאסי"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "גרסה %s, רוויזיה %s"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "שולחן העבודה GEM, 64 סיביות, על NetBSD"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "כניסה מרחוק (SSH)"
+msgstr ""
 
 # from: GNOME Settings
 msgid "On"
@@ -917,59 +917,59 @@ msgstr "כבוי"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "אזור זמן"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "של המחשב, לכל המשתמשים: נדרשת סיסמת מנהל."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "כדי לשנות את אזור הזמן של המחשב"
+msgstr ""
 
 # from: GNOME Settings
 msgid "More…"
 msgstr "עוד…"
 
 msgid "Compress"
-msgstr "דחיסה"
+msgstr ""
 
 # from: GTK 3
 msgid "Archive"
 msgstr "ארכיון"
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][יש לבחור קבצים או תיקיות|בחלון תחילה.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][אין תוכנת ארכוב (bsdtar)|במחשב זה.][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][הארכיון לא נוצר.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "דפי קוד"
+msgstr ""
 
 msgid "United States"
-msgstr "ארצות הברית"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "מערב אירופה"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "מרכז אירופה"
+msgstr ""
 
 # from: GTK 3
 msgid "Arabic"
 msgstr "ערבית"
 
 msgid "Text and file names: UTF-8"
-msgstr "טקסט ושמות קבצים: UTF-8"
+msgstr ""
 
 # from: Geany
 msgid "Baltic"
 msgstr "בלטית"
 
 msgid "South Europe"
-msgstr "דרום אירופה"
+msgstr ""
 
 # from: GTK 3
 msgid "Cyrillic"
@@ -992,4 +992,4 @@ msgid "Belarusian"
 msgstr "בלארוסית"
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (אין ערכת Atari לשפה זו)"
+msgstr ""

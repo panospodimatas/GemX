@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Belarusian: the AES's strings, translated.
+# GemX -- the aes domain in Belarusian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,40 +7,40 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 msgid "This file was not found."
-msgstr "Файл не знойдзены."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Папка не знойдзена."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Адкрыта занадта шмат|файлаў."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Файл нельга запісаць|або адкрыць."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Для гэтага не хапае|памяці."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Няправільнае асяроддзе."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Гэта праграма не можа|працаваць у гэтай сістэме."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Такога дыска няма."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Бягучую папку нельга|выдаліць."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Больш файлаў няма."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "У GEMDOS адбылася|памылка."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(памылка GEMDOS %d)][Скасаваць]"
+msgstr ""
 
 # from: GTK 3
 msgid "Cancel"
@@ -55,10 +55,10 @@ msgid "Directory:"
 msgstr "Каталог:"
 
 msgid "Selection:"
-msgstr "Выбар:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Выберыце файл"
+msgstr ""
 
 # from: GTK 3
 msgid "Font"
@@ -74,7 +74,7 @@ msgstr "Шрыфты"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Прынтар:"
+msgstr ""
 
 # from: Xfce Panel
 msgid "File:"
@@ -97,14 +97,14 @@ msgid "From"
 msgstr "З"
 
 msgid "to"
-msgstr "да"
+msgstr ""
 
 # from: GTK 3
 msgid "Copies:"
 msgstr "Копіі:"
 
 msgid "Paper:"
-msgstr "Папера:"
+msgstr ""
 
 # from: GTK 3
 msgid "Orientation:"
@@ -119,44 +119,44 @@ msgid "Landscape"
 msgstr "Альбомная"
 
 msgid "Colour:"
-msgstr "Колер:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Каляровы"
+msgstr ""
 
 msgid "Grey"
-msgstr "Адценні шэрага"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Якасць:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Бакі:"
+msgstr ""
 
 msgid "One side"
-msgstr "Адзін бок"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Абодва, доўгі край"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Абодва, кароткі край"
+msgstr ""
 
 # from: GTK 3
 msgid "Print"
 msgstr "Друк"
 
 msgid "Page setup"
-msgstr "Параметры старонкі"
+msgstr ""
 
 msgid "PDF file"
-msgstr "Файл PDF"
+msgstr ""
 
 msgid "No printer"
-msgstr "Няма прынтара"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Друкаваць у файл PDF"
+msgstr ""
 
 # from: GTK 3
 msgid "Calculator"
@@ -168,10 +168,10 @@ msgstr " Калькулятар "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "Пра %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Кансоль"
+msgstr ""
 
 # from: GTK 3
 msgid "File"
@@ -183,39 +183,39 @@ msgstr "Выйсці"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 msgid "Connected to the network"
-msgstr "Падключана да сеткі"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Не падключана да сеткі"
+msgstr ""
 
 msgid "wired"
-msgstr "праваднае"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
 msgid "not connected"
-msgstr "не падключана"
+msgstr ""
 
 msgid "no address"
-msgstr "няма адраса"
+msgstr ""
 
 msgid "signal"
-msgstr "сігнал"
+msgstr ""
 
 # from: Debian Installer
 msgid "Gateway:"
 msgstr "Брама (gateway):"
 
 msgid "Name servers:"
-msgstr "Серверы імёнаў:"
+msgstr ""
 
 msgid "am"
-msgstr "AM"
+msgstr ""
 
 msgid "pm"
-msgstr "PM"
+msgstr ""
 
 # from: GTK 3
 msgid "Volume"
@@ -226,4 +226,4 @@ msgid "Mute"
 msgstr "Адключыць гук"
 
 msgid "No sound device"
-msgstr "Няма гукавой прылады"
+msgstr ""

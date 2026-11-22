@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Kashubian: the AES's strings, translated.
+# GemX -- the aes domain in Kashubian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,204 +7,204 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 msgid "This file was not found."
-msgstr "Nie nalazło sã|tegò lopka."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Nie nalazło sã|tegò katalogù."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Za wiele lopków je|òtemkłëch."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Do lopka nie mòżna|zapisac ani gò dosygnąc."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Za mało pamiãcë|na to."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Strzodowiszcze je lëché."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "To nie je program, jaczi|ta systema zrëszi."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Ni ma taczégò napãdu."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Bieżnégò katalogù|nie mòże rëmnąc."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Ni ma wicy lopków."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "W GEMDOS-u wëstąpiła|fela."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(fela GEMDOS %d)][Òprzestóń]"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Cancel"
 msgstr "Anulëjë"
 
 msgid "OK"
-msgstr "OK"
+msgstr ""
 
 msgid "Directory:"
-msgstr "Katalog:"
+msgstr ""
 
 msgid "Selection:"
-msgstr "Wëbór:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Wëbierzë lopk"
+msgstr ""
 
 msgid "Font"
-msgstr "Fònt"
+msgstr ""
 
 msgid "Set"
-msgstr "Ùstawi"
+msgstr ""
 
 msgid "Fonts"
-msgstr "Fòntë"
+msgstr ""
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Drëkarka:"
+msgstr ""
 
 msgid "File:"
-msgstr "Lopk:"
+msgstr ""
 
 # from: Firefox
 msgid "Choose..."
 msgstr "Wëbierzë..."
 
 msgid "Pages:"
-msgstr "Starnë:"
+msgstr ""
 
 msgid "All"
-msgstr "Wszëtczé"
+msgstr ""
 
 msgid "From"
-msgstr "Òd"
+msgstr ""
 
 msgid "to"
-msgstr "do"
+msgstr ""
 
 msgid "Copies:"
-msgstr "Kòpie:"
+msgstr ""
 
 msgid "Paper:"
-msgstr "Papiór:"
+msgstr ""
 
 msgid "Orientation:"
-msgstr "Ùłożenié:"
+msgstr ""
 
 msgid "Portrait"
-msgstr "Pionowé"
+msgstr ""
 
 msgid "Landscape"
-msgstr "Pòzémné"
+msgstr ""
 
 msgid "Colour:"
-msgstr "Farwa:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Farwa"
+msgstr ""
 
 msgid "Grey"
-msgstr "Òdcenie szaroscë"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Jakòsc:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Starnë ôrkùsza:"
+msgstr ""
 
 msgid "One side"
-msgstr "Jednostronno"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Dwastronno, dłëgô krôwãdz"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Dwastronno, krótkô krôwãdz"
+msgstr ""
 
 msgid "Print"
-msgstr "Drëkùjë"
+msgstr ""
 
 msgid "Page setup"
-msgstr "Ùstawë starnë"
+msgstr ""
 
 msgid "PDF file"
-msgstr "Lopk PDF"
+msgstr ""
 
 msgid "No printer"
-msgstr "Ni ma drëkarczi"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Drëkùjë do lopka PDF"
+msgstr ""
 
 msgid "Calculator"
-msgstr "Kalkùlator"
+msgstr ""
 
 msgid " Calculator "
-msgstr " Kalkùlator "
+msgstr ""
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "Ò programie %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Kònsola"
+msgstr ""
 
 # from: KDE Frameworks
 msgid "File"
 msgstr "Lopk"
 
 msgid "Exit"
-msgstr "Zakùńczë"
+msgstr ""
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
 msgid "Connected to the network"
-msgstr "Pòłączony z secą"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Ni ma pòłączeniô z secą"
+msgstr ""
 
 msgid "wired"
-msgstr "kablowé"
+msgstr ""
 
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr ""
 
 msgid "not connected"
-msgstr "nie pòłączony"
+msgstr ""
 
 msgid "no address"
-msgstr "ni ma adresë"
+msgstr ""
 
 msgid "signal"
-msgstr "sygnał"
+msgstr ""
 
 msgid "Gateway:"
-msgstr "Bróma:"
+msgstr ""
 
 msgid "Name servers:"
-msgstr "Serwerë mionów:"
+msgstr ""
 
 msgid "am"
-msgstr "AM"
+msgstr ""
 
 msgid "pm"
-msgstr "PM"
+msgstr ""
 
 msgid "Volume"
-msgstr "Głosnosc"
+msgstr ""
 
 # from: Firefox
 msgid "Mute"
 msgstr "Wëcëszë"
 
 msgid "No sound device"
-msgstr "Ni ma zwãkòwégò ùrzãdzeniô"
+msgstr ""

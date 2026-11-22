@@ -1,4 +1,4 @@
-# GemX -- the desktop domain in Rusyn: the Desktop's strings, translated.
+# GemX -- the desktop domain in Rusyn: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,891 +7,891 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 msgid "Desktop"
-msgstr "Робочій стіл"
+msgstr ""
 
 msgid "Console"
-msgstr "Консола"
+msgstr ""
 
 msgid "Trash"
-msgstr "Кошик"
+msgstr ""
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d положка"
-msgstr[1] " %d положкы"
-msgstr[2] " %d положок"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][Веце окон не мож отворити:|найперше заперьте єдно.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Папку не мож положыти|до самой себе.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Там уж є положка|з таким меном.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][Не подарило ся пересунути|ани копіровати туды.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "Іншталовати %s?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "Замінити %s тов верзіёв?"
+msgstr ""
 
 msgid "Remove %s?"
-msgstr "Одстранити %s?"
+msgstr ""
 
 msgid "Cancel"
-msgstr "Зрушити"
+msgstr ""
 
 msgid "Remove"
-msgstr "Одстранити"
+msgstr ""
 
 msgid "Install"
-msgstr "Іншталовати"
+msgstr ""
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Аплікації ся іншталують|і одстранюють лем на|самім компутерї.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][Аплікація є папка:|файл ся не іншталує.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][Папка аплікації має|єй проґраму з тым самым|меном, як папка|(NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][Не подарило ся іншталовати.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][Одстранити %.30s?|Єй наставлїня і файлы в|C:\\USER\\APPS\\ зістануть,|кідь не одстраните вшытко.][Зрушити|Одстранити|Вшытко]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][Не подарило ся одстранити.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][Кошик є порожній.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Выпорожнити кошик?|Буде вымазана %d положка.][Зрушити|Вымазати]"
-msgstr[1] "[2][Выпорожнити кошик?|Будуть вымазаны %d положкы.][Зрушити|Вымазати]"
-msgstr[2] "[2][Выпорожнити кошик?|Буде вымазано %d положок.][Зрушити|Вымазати]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Проґрама GEM про Atari ST|біжить під GEM68, котрый|прийде в даякій|пізнїшій верзії.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][Проґраму не подарило ся|спустити.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][Окно консолы не подарило|ся отворити.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Жадна аплікація|не отворить тот документ.][ OK ]"
+msgstr ""
 
 msgid "Appearance"
-msgstr "Взгляд"
+msgstr ""
 
 msgid "Theme"
-msgstr "Тема"
+msgstr ""
 
 msgid "Light or dark"
-msgstr "Світла або тмава"
+msgstr ""
 
 msgid "Light"
-msgstr "Світла"
+msgstr ""
 
 msgid "Dark"
-msgstr "Тмава"
+msgstr ""
 
 msgid "OK"
-msgstr "OK"
+msgstr ""
 
 msgid "Default"
-msgstr "Штандартный"
+msgstr ""
 
 msgid "Blue"
-msgstr "Синїй"
+msgstr ""
 
 msgid "Teal"
-msgstr "Тюркізовый"
+msgstr ""
 
 msgid "Green"
-msgstr "Зеленый"
+msgstr ""
 
 msgid "Yellow"
-msgstr "Жовтый"
+msgstr ""
 
 msgid "Orange"
-msgstr "Помаранчовый"
+msgstr ""
 
 msgid "Red"
-msgstr "Червеный"
+msgstr ""
 
 msgid "Pink"
-msgstr "Ружовый"
+msgstr ""
 
 msgid "Purple"
-msgstr "Фіалковый"
+msgstr ""
 
 msgid "Slate"
-msgstr "Бридлицовый"
+msgstr ""
 
 msgid "Accent"
-msgstr "Акцентова фарба"
+msgstr ""
 
 msgid "Greek"
-msgstr "Ґрецка"
+msgstr ""
 
 msgid "Russian"
-msgstr "Російска"
+msgstr ""
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
 msgid "Turkish"
-msgstr "Турецка"
+msgstr ""
 
 msgid "Number:"
-msgstr "Чісло:"
+msgstr ""
 
 msgid "Money:"
-msgstr "Грошы:"
+msgstr ""
 
 msgid "Date and time:"
-msgstr "Датум і час:"
+msgstr ""
 
 msgid "Its address by DHCP, when it starts."
-msgstr "Адреса через DHCP при штартї."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "Подробности укаже пізнїша верзія."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "32-бітова фарба"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "Як гварить ASSIGN.SYS GEM"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Іще не є: звуковый сервер прийде в пізнїшій верзії."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Іще не є: друкованя прийде в пізнїшій верзії."
+msgstr ""
 
 msgid "Network"
-msgstr "Сїть"
+msgstr ""
 
 msgid "Screen"
-msgstr "Екран"
+msgstr ""
 
 msgid "Sound"
-msgstr "Звук"
+msgstr ""
 
 msgid "Locale"
-msgstr "Реґіон і язык"
+msgstr ""
 
 msgid "Keyboard"
-msgstr "Клавесниця"
+msgstr ""
 
 msgid "Printers"
-msgstr "Прінтеры"
+msgstr ""
 
 msgid "Connection"
-msgstr "Споєня"
+msgstr ""
 
 msgid "The machine's name"
-msgstr "Мено компутера"
+msgstr ""
 
 msgid "Set"
-msgstr "Наставити"
+msgstr ""
 
 msgid "Now"
-msgstr "Теперь"
+msgstr ""
 
 msgid "At GEM's next start"
-msgstr "При далшім штартї GEM"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "Фреймбуфер фірмвера, екран GEM у GemX."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "GEMVDI.PRG го наставить при далшім штартї GEM."
+msgstr ""
 
 msgid "The sound server"
-msgstr "Звуковый сервер"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "Тема, світла або тмава, і акцентова фарба."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Взгляд…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Язык і реґіон"
+msgstr ""
 
 msgid "Formats"
-msgstr "Формати"
+msgstr ""
 
 msgid "The Atari ST programs' character set"
-msgstr "Сада знаків проґрам Atari ST"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "Проґрамы спущены одтеперь їх хоснують."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Клавесниці"
+msgstr ""
 
 msgid "Add…"
-msgstr "Придати…"
+msgstr ""
 
 msgid "The one chosen is in force, for every program."
-msgstr "Выбрана платить зараз, про вшыткы проґрамы."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Shift: далша клавесниця."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Спробуйте:"
+msgstr ""
 
 msgid "Close"
-msgstr "Заперти"
+msgstr ""
 
 msgid "Settings"
-msgstr "Наставлїня"
+msgstr ""
 
 msgid "File"
-msgstr "Файл"
+msgstr ""
 
 msgid "View"
-msgstr "Вид"
+msgstr ""
 
 msgid "Options"
-msgstr "Опції"
+msgstr ""
 
 msgid "Information…"
-msgstr "Інформації…"
+msgstr ""
 
 msgid "Open"
-msgstr "Отворити"
+msgstr ""
 
 msgid "Info/Rename…"
-msgstr "Інфо/Переменовати…"
+msgstr ""
 
 msgid "New Folder…"
-msgstr "Нова папка…"
+msgstr ""
 
 msgid "Close window"
-msgstr "Заперти окно"
+msgstr ""
 
 msgid "Format…"
-msgstr "Форматовати…"
+msgstr ""
 
 msgid "To Output"
-msgstr "Ку выводу"
+msgstr ""
 
 msgid "Quit"
-msgstr "Выйти"
+msgstr ""
 
 msgid "Show contents"
-msgstr "Указати обсяг"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Выпорожнити кошик"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Указати як іконы"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Указати як текст"
+msgstr ""
 
 msgid "Sort by Name"
-msgstr "Сортовати подля мена"
+msgstr ""
 
 msgid "Sort by Date"
-msgstr "Сортовати подля датуму"
+msgstr ""
 
 msgid "Sort by Size"
-msgstr "Сортовати подля велькости"
+msgstr ""
 
 msgid "Sort by Type"
-msgstr "Сортовати подля типу"
+msgstr ""
 
 msgid "Settings…"
-msgstr "Наставлїня…"
+msgstr ""
 
 msgid "Print queue…"
-msgstr "Черга друку…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Задаваня команд"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|робочій стіл GEM||GemX і GEM, 64 біт,|про Raspberry Pi][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][Не є што указати:|жадна консола не є отворена.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Выйти з робочого стола?|Вшыткы проґрамы будуть|закінчены.][Выйти|Зрушити]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Найперше выберте файл|або папку.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][Диск і кошик не мають|мено на зміну.][ OK ]"
+msgstr ""
 
 msgid "Type:"
-msgstr "Тип:"
+msgstr ""
 
 msgid "Application"
-msgstr "Аплікація"
+msgstr ""
 
 msgid "Folder"
-msgstr "Папка"
+msgstr ""
 
 msgid "Program"
-msgstr "Проґрама"
+msgstr ""
 
 msgid "In:"
-msgstr "В:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "Має %d положку"
-msgstr[1] "Має %d положкы"
-msgstr[2] "Має %d положок"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "Size:"
-msgstr "Велькость:"
+msgstr ""
 
 msgid "bytes"
-msgstr "байтів"
+msgstr ""
 
 msgid "Changed:"
-msgstr "Зміненый:"
+msgstr ""
 
 msgid "Info/Rename"
-msgstr "Інфо/Переменовати"
+msgstr ""
 
 msgid "Name:"
-msgstr "Мено:"
+msgstr ""
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Тото не є мено,|яке може мати файл.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][Не подарило ся переменовати.][ OK ]"
+msgstr ""
 
 msgid "New Folder"
-msgstr "Нова папка"
+msgstr ""
 
 msgid "Name of the new folder:"
-msgstr "Мено новой папкы:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Тото не є мено,|яке може мати папка.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][Папку не подарило ся|створити.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "Інфо о робочім столї…"
+msgstr ""
 
 msgid "Search…"
-msgstr "Гляданя…"
+msgstr ""
 
 msgid "New folder…"
-msgstr "Нова папка…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Заперти папку"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Заперти верхнє окно"
+msgstr ""
 
 msgid "Cycle windows"
-msgstr "Перемінити окна"
+msgstr ""
 
 msgid "Select all items"
-msgstr "Выбрати вшытко"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Маска файлів…"
+msgstr ""
 
 msgid "Delete…"
-msgstr "Вымазати…"
+msgstr ""
 
 msgid "Shut down"
-msgstr "Выпнути"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Як іконы"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Як текст"
+msgstr ""
 
 msgid "Sort by name"
-msgstr "Подля мена"
+msgstr ""
 
 msgid "Sort by type"
-msgstr "Подля типу"
+msgstr ""
 
 msgid "Sort by size"
-msgstr "Подля велькости"
+msgstr ""
 
 msgid "Sort by date"
-msgstr "Подля датуму"
+msgstr ""
 
 msgid "No sort"
-msgstr "Без сортованя"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Уровнати"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Позадя…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Іншталовати ікону…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Іншталовати аплікацію…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Іншталовати заряджіня"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Одстранити ікону стола"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Преференції…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Конфіґурація робочого стола…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Змінити розлишіня…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr "Прочітати файл .INF…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Уложити робочій стіл…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Потверджовати копірованя:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Потверджовати вымазаня:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Потверджовати перепис:"
+msgstr ""
 
 msgid "Yes"
-msgstr "Гей"
+msgstr ""
 
 msgid "No"
-msgstr "Нї"
+msgstr ""
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "Найти файлы з меном (* і ? значать гочто):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][Не є файл з меном %.40s|у %.40s.][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Найперше отворте окно|папкы.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "Указати файлы з меном (* і ? значать гочто):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Выпнути?|Вшыткы проґрамы будуть закінчены,|потім ся Pi наново спустить.][Зрушити|Выпнути]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][Копіровати %d положку?][Зрушити|Копіровати]"
-msgstr[1] "[2][Копіровати %d положкы?][Зрушити|Копіровати]"
-msgstr[2] "[2][Копіровати %d положок?][Зрушити|Копіровати]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][Пересунути %d положку|до кошика?][Зрушити|Вымазати]"
-msgstr[1] "[2][Пересунути %d положкы|до кошика?][Зрушити|Вымазати]"
-msgstr[2] "[2][Пересунути %d положок|до кошика?][Зрушити|Вымазати]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][%.30s уж там є.|Замінити?][Перескочити|Замінити]"
+msgstr ""
 
 msgid "Printer"
-msgstr "Прінтер"
+msgstr ""
 
 msgid "Icon:"
-msgstr "Ікона:"
+msgstr ""
 
 msgid "Window"
-msgstr "Окно"
+msgstr ""
 
 msgid "Auto"
-msgstr "Авто"
+msgstr ""
 
 msgid "Normal"
-msgstr "Нормалный"
+msgstr ""
 
 msgid "Boot status:"
-msgstr "Став штарту:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Штартова папка:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Параметер:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Повна путь"
+msgstr ""
 
 msgid "File name"
-msgstr "Мено файлу"
+msgstr ""
 
 msgid "Arguments: ___________"
-msgstr "Арґументы: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Тип документу: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Іншталовати як: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Твердый диск"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Дискета"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Вымінный диск"
+msgstr ""
 
 msgid "Document"
-msgstr "Документ"
+msgstr ""
 
 msgid "RAM disk"
-msgstr "RAM-диск"
+msgstr ""
 
 msgid "System"
-msgstr "Сістема"
+msgstr ""
 
 msgid "CD-ROM"
-msgstr "CD-ROM"
+msgstr ""
 
 msgid "Icon label:"
-msgstr "Попис іконы:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Файлы з меном:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Штандартный переглядач"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][Друкованя прийде в даякій|пізнїшій верзії.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Найперше выберте|проґраму.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Найперше выберте|ікону.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][Робочій стіл не подарило|ся уложити.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][Тот файл не подарило ся|прочітати.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][%.30s уж там не є.|Одстранити ікону?][Зрушити|Одстранити]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (штандартный)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Іще жаден: найдьте єден або напиште долов його адресу."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "Черга: задач %d"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "Черга: порожня"
+msgstr ""
 
 msgid "Make default"
-msgstr "Як штандартный"
+msgstr ""
 
 msgid "Test page"
-msgstr "Тестова сторінка"
+msgstr ""
 
 msgid "Find…"
-msgstr "Найти…"
+msgstr ""
 
 msgid "Address:"
-msgstr "Адреса:"
+msgstr ""
 
 msgid "Add"
-msgstr "Придати"
+msgstr ""
 
 msgid "Nine printers already."
-msgstr "Уж девять прінтерів."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Придано %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "Тестова сторінка в черзї про %.60s."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "Жаден прінтер ся в сїти не озвав."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Напиште адресу: ipp://host/ipp/print, socket://host"
+msgstr ""
 
 msgid "Job"
-msgstr "Задача"
+msgstr ""
 
 msgid "State"
-msgstr "Став"
+msgstr ""
 
 msgid "Pages"
-msgstr "Сторінкы"
+msgstr ""
 
 msgid "printing"
-msgstr "друкує ся"
+msgstr ""
 
 msgid "held"
-msgstr "затримана"
+msgstr ""
 
 msgid "failed"
-msgstr "хыба"
+msgstr ""
 
 msgid "queued"
-msgstr "в черзї"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Нїч на друкованя."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "За нима чекають далшы задачі."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "Зрушити задачу"
+msgstr ""
 
 msgid "Retry"
-msgstr "Повторити"
+msgstr ""
 
 msgid "Print queue"
-msgstr "Черга друку"
+msgstr ""
 
 msgid "channels"
-msgstr "каналів"
+msgstr ""
 
 msgid "of"
-msgstr "з"
+msgstr ""
 
 msgid "streams playing"
-msgstr "потоків грає"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "Біжить: SOUND.PRG мішать звук проґрам."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Не біжить: спустить го перша проґрама, котра грає звук."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Вывод: ґніздо на слухавкы."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Вывод: жаден (ту не є ґніздо на слухавкы)."
+msgstr ""
 
 # a script opened: shown, edited or run
 msgid "Show"
-msgstr "Указати"
+msgstr ""
 
 msgid "Edit"
-msgstr "Управити"
+msgstr ""
 
 msgid "Run"
-msgstr "Спустити"
+msgstr ""
 
 msgid "Previous"
-msgstr "Назад"
+msgstr ""
 
 msgid "Next"
-msgstr "Дале"
+msgstr ""
 
 msgid "Page %d of %d"
-msgstr "Сторінка %d з %d"
+msgstr ""
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Скрипт шелу: указати, управити ці спустити?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Пакетный файл: указати, управити ці спустити?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][%s не є іншталованый:|він спущать тот скрипт.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Notepad не є|іншталованый.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Проґрама належить до своёй|папкы: C:\\APPS\\%.30s.|Іншталовати як аплікацію?][Зрушити|Іншталовати]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][%.30s уж є іншталована.|Замінити?][Зрушити|Замінити]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][C:\\APPS\\%.30s|є іншталована.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][%.30s не є аплікація:|тото є пакет NAME.gbx|з NAME.PRG, папка з нёв|або проґрама.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][%.30s є аплікація.|Іншталовати до Аплікацій|ці отворити там, де є?][Зрушити|Отворити|Іншталовати]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][%.30s не може быти|мено аплікації.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][%.30s не подарило ся|іншталовати до C:\\APPS.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s не є підписана:|нїч не гварить, хто ю зробив,|ани же є така, як ю зробили.|Іншталовати і так?][Зрушити|Іншталовати]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s є підписана ключом,|котрому тот компутер|не довірять. Іншталовати|і так?][Зрушити|Іншталовати]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][%.30s не одповідать|своёму підпису: была змінена|по підписаню. Не є|іншталована.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][%.30s потребує новшый|GemX: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX верз. π (%s),|ревізія %s||Робочій стіл GEM, 64 біт,|про Raspberry Pi 3][ OK |Подякованя]"
+msgstr ""
 
 msgid "Credits"
-msgstr "Подякованя"
+msgstr ""
 
 msgid "Keep in Dock"
-msgstr "Нехати в Dock"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Одстранити з Dock"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Фарба робочого стола"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "Подля темы"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "Стишена зелена ST"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Бридлицово синя"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Оцелёво сива"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Тмаво-синя"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "Класична зелена ST"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "Верзія %s, ревізія %s"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "Робочій стіл GEM, 64-бітовый, на NetBSD"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Вздаленый вход (SSH)"
+msgstr ""
 
 msgid "On"
-msgstr "Запнуто"
+msgstr ""
 
 msgid "Off"
-msgstr "Выпнуто"
+msgstr ""
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Часова зона"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "Компутера, про вшыткых: потрібне гесло адміністратора."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "жебы змінити часову зону компутера"
+msgstr ""
 
 msgid "More…"
-msgstr "Веце…"
+msgstr ""
 
 msgid "Compress"
-msgstr "Стиснути"
+msgstr ""
 
 msgid "Archive"
-msgstr "Архів"
+msgstr ""
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Найперше выберте файлы|або папкы в окнї.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][На тім компутерї не є|архіватор (bsdtar).][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][Архів не быв створеный.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Кодовы сторінкы"
+msgstr ""
 
 msgid "United States"
-msgstr "США"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "Западна Европа"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Центральна Европа"
+msgstr ""
 
 msgid "Arabic"
-msgstr "Арабска"
+msgstr ""
 
 msgid "Text and file names: UTF-8"
-msgstr "Тексты і мена файлів: UTF-8"
+msgstr ""
 
 msgid "Baltic"
-msgstr "Балтицка"
+msgstr ""
 
 msgid "South Europe"
-msgstr "Южна Европа"
+msgstr ""
 
 msgid "Cyrillic"
-msgstr "Кирилиця"
+msgstr ""
 
 msgid "Icelandic"
-msgstr "Ісландска"
+msgstr ""
 
 msgid "Hebrew"
-msgstr "Гебрейска"
+msgstr ""
 
 msgid "Ukrainian"
-msgstr "Україньска"
+msgstr ""
 
 msgid "Belarusian"
-msgstr "Білоруска"
+msgstr ""
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (жадна сада Atari про тот язык)"
+msgstr ""

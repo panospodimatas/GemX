@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Welsh: the AES's strings, translated.
+# GemX -- the aes domain in Welsh: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,40 +7,40 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==2 ? 1 : (n != 8 && n != 11) ? 2 : 3);\n"
 
 msgid "This file was not found."
-msgstr "Ni chafwyd hyd i'r ffeil|hon."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Ni chafwyd hyd i'r ffolder|hon."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Mae gormod o ffeiliau|ar agor."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Ni ellir ysgrifennu i'r|ffeil na'i chyrraedd."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Does dim digon o gof|ar gyfer hyn."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Mae'r amgylchedd yn anghywir."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Nid yw hon yn rhaglen y gall|y system hon ei rhedeg."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Does dim gyriant o'r fath."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Ni ellir tynnu'r ffolder|gyfredol."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Does dim rhagor o ffeiliau."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "Digwyddodd gwall|yn GEMDOS."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(gwall GEMDOS %d)][Diddymu]"
+msgstr ""
 
 # from: GTK 3
 msgid "Cancel"
@@ -51,20 +51,20 @@ msgid "OK"
 msgstr "Iawn"
 
 msgid "Directory:"
-msgstr "Cyfeiriadur:"
+msgstr ""
 
 msgid "Selection:"
-msgstr "Dewis:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Dewis ffeil"
+msgstr ""
 
 # from: GTK 3
 msgid "Font"
 msgstr "Ffont"
 
 msgid "Set"
-msgstr "Gosod"
+msgstr ""
 
 # from: LibreOffice
 msgid "Fonts"
@@ -72,7 +72,7 @@ msgstr "Ffontiau"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Argraffydd:"
+msgstr ""
 
 # from: LibreOffice
 msgid "File:"
@@ -91,17 +91,17 @@ msgid "All"
 msgstr "Y Cyfan"
 
 msgid "From"
-msgstr "O"
+msgstr ""
 
 msgid "to"
-msgstr "i"
+msgstr ""
 
 # from: GTK 3
 msgid "Copies:"
 msgstr "Copïau:"
 
 msgid "Paper:"
-msgstr "Papur:"
+msgstr ""
 
 # from: GTK 3
 msgid "Orientation:"
@@ -116,100 +116,100 @@ msgid "Landscape"
 msgstr "Tirlun"
 
 msgid "Colour:"
-msgstr "Lliw:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Lliw"
+msgstr ""
 
 msgid "Grey"
-msgstr "Llwyd"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Ansawdd:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Ochrau:"
+msgstr ""
 
 msgid "One side"
-msgstr "Un ochr"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Dwy ochr, ymyl hir"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Dwy ochr, ymyl fer"
+msgstr ""
 
 # from: GTK 3
 msgid "Print"
 msgstr "Argraffu"
 
 msgid "Page setup"
-msgstr "Gosod tudalen"
+msgstr ""
 
 msgid "PDF file"
-msgstr "Ffeil PDF"
+msgstr ""
 
 msgid "No printer"
-msgstr "Dim argraffydd"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Argraffu i ffeil PDF"
+msgstr ""
 
 msgid "Calculator"
-msgstr "Cyfrifiannell"
+msgstr ""
 
 msgid " Calculator "
-msgstr " Cyfrifiannell "
+msgstr ""
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "Ynghylch %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Consol"
+msgstr ""
 
 # from: GTK 3
 msgid "File"
 msgstr "Ffeil"
 
 msgid "Exit"
-msgstr "Gadael"
+msgstr ""
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
 msgid "Connected to the network"
-msgstr "Wedi cysylltu â'r rhwydwaith"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Heb gysylltu â rhwydwaith"
+msgstr ""
 
 msgid "wired"
-msgstr "gwifrog"
+msgstr ""
 
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr ""
 
 msgid "not connected"
-msgstr "heb gysylltu"
+msgstr ""
 
 msgid "no address"
-msgstr "dim cyfeiriad"
+msgstr ""
 
 msgid "signal"
-msgstr "signal"
+msgstr ""
 
 # from: Debian Installer
 msgid "Gateway:"
 msgstr "Mynedfa:"
 
 msgid "Name servers:"
-msgstr "Gweinyddion enwau:"
+msgstr ""
 
 msgid "am"
-msgstr "yb"
+msgstr ""
 
 msgid "pm"
-msgstr "yh"
+msgstr ""
 
 # from: GTK 3
 msgid "Volume"
@@ -220,4 +220,4 @@ msgid "Mute"
 msgstr "Tewi"
 
 msgid "No sound device"
-msgstr "Dim dyfais sain"
+msgstr ""

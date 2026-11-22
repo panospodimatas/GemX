@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Serbian: the AES's strings, translated.
+# GemX -- the aes domain in Serbian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,40 +7,40 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 msgid "This file was not found."
-msgstr "Ова датотека није|пронађена."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Ова фасцикла није|пронађена."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Отворено је превише|датотека."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Датотека није доступна|или у њу не сме да се пише."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "За то нема довољно|меморије."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Окружење није исправно."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Ово није програм који|овај систем може да покрене."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Тај диск не постоји."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Тренутна фасцикла не може|да се уклони."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Нема више датотека."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "У GEMDOS-у је дошло|до грешке."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(GEMDOS грешка %d)][Откажи]"
+msgstr ""
 
 # from: GTK 3
 msgid "Cancel"
@@ -55,10 +55,10 @@ msgid "Directory:"
 msgstr "Фасцикла:"
 
 msgid "Selection:"
-msgstr "Избор:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Изаберите датотеку"
+msgstr ""
 
 # from: GTK 3
 msgid "Font"
@@ -74,7 +74,7 @@ msgstr "Словни ликови"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Штампач:"
+msgstr ""
 
 # from: Gnumeric
 msgid "File:"
@@ -105,7 +105,7 @@ msgid "Copies:"
 msgstr "Примерака:"
 
 msgid "Paper:"
-msgstr "Папир:"
+msgstr ""
 
 # from: GTK 3
 msgid "Orientation:"
@@ -120,45 +120,45 @@ msgid "Landscape"
 msgstr "Положено"
 
 msgid "Colour:"
-msgstr "Боја:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Боја"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Grey"
 msgstr "Сива"
 
 msgid "Quality:"
-msgstr "Квалитет:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Стране:"
+msgstr ""
 
 msgid "One side"
-msgstr "Једнострано"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Обострано, дужа ивица"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Обострано, краћа ивица"
+msgstr ""
 
 # from: GTK 3
 msgid "Print"
 msgstr "Штампај"
 
 msgid "Page setup"
-msgstr "Подешавање странице"
+msgstr ""
 
 msgid "PDF file"
-msgstr "PDF датотека"
+msgstr ""
 
 msgid "No printer"
-msgstr "Нема штампача"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Штампај у PDF датотеку"
+msgstr ""
 
 # from: GTK 3
 msgid "Calculator"
@@ -170,10 +170,10 @@ msgstr " Дигитрон "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "О програму %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Конзола"
+msgstr ""
 
 # from: GTK 3
 msgid "File"
@@ -185,39 +185,39 @@ msgstr "Изађи"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 msgid "Connected to the network"
-msgstr "Повезано са мрежом"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Није повезано са мрежом"
+msgstr ""
 
 msgid "wired"
-msgstr "жичано"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Бежична мрежа"
 
 msgid "not connected"
-msgstr "није повезано"
+msgstr ""
 
 msgid "no address"
-msgstr "нема адресе"
+msgstr ""
 
 msgid "signal"
-msgstr "сигнал"
+msgstr ""
 
 # from: Debian Installer
 msgid "Gateway:"
 msgstr "Мрежни пролаз:"
 
 msgid "Name servers:"
-msgstr "DNS сервери:"
+msgstr ""
 
 msgid "am"
-msgstr "AM"
+msgstr ""
 
 msgid "pm"
-msgstr "PM"
+msgstr ""
 
 # from: GTK 3
 msgid "Volume"
@@ -228,4 +228,4 @@ msgid "Mute"
 msgstr "Утишај"
 
 msgid "No sound device"
-msgstr "Нема звучног уређаја"
+msgstr ""

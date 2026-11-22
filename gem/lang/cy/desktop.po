@@ -1,4 +1,4 @@
-# GemX -- the desktop domain in Welsh: the Desktop's strings, translated.
+# GemX -- the desktop domain in Welsh: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -11,7 +11,7 @@ msgid "Desktop"
 msgstr "Penbwrdd"
 
 msgid "Console"
-msgstr "Consol"
+msgstr ""
 
 # from: KDE KIO
 msgid "Trash"
@@ -19,31 +19,31 @@ msgstr "Sbwriel"
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d eitem"
-msgstr[1] " %d eitem"
-msgstr[2] " %d eitem"
-msgstr[3] " %d eitem"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][Dim rhagor o ffenestri: caewch|un yn gyntaf.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Ni ellir rhoi ffolder|y tu mewn iddi hi ei hun.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Mae eitem o'r enw hwnnw|yno'n barod.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][Nid oedd modd ei symud|na'i gopïo yno.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "Gosod %s?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "Disodli %s gyda'r fersiwn hwn?"
+msgstr ""
 
 msgid "Remove %s?"
-msgstr "Tynnu %s?"
+msgstr ""
 
 # from: GTK 3
 msgid "Cancel"
@@ -58,44 +58,44 @@ msgid "Install"
 msgstr "Gosod"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Mae cymwysiadau'n cael eu gosod|a'u tynnu ar y peiriant|ei hun.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][Ffolder yw cymhwysiad:|nid yw ffeil yn cael ei gosod.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][Mae ffolder cymhwysiad yn dal|ei raglen, wedi'i henwi fel|y ffolder (NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][Nid oedd modd ei osod.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][Tynnu %.30s?|Bydd ei osodiadau a'i ffeiliau|yn C:\\USER\\APPS\\ yn aros|oni bai eich bod yn tynnu popeth.][Diddymu|Tynnu|Tynnu popeth]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][Nid oedd modd ei dynnu.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][Mae'r sbwriel yn wag.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Gwagio'r sbwriel?|Bydd %d eitem yn cael ei|dileu.][Diddymu|Dileu]"
-msgstr[1] "[2][Gwagio'r sbwriel?|Bydd %d eitem yn cael eu|dileu.][Diddymu|Dileu]"
-msgstr[2] "[2][Gwagio'r sbwriel?|Bydd %d eitem yn cael eu|dileu.][Diddymu|Dileu]"
-msgstr[3] "[2][Gwagio'r sbwriel?|Bydd %d eitem yn cael eu|dileu.][Diddymu|Dileu]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Mae rhaglen GEM Atari ST yn|rhedeg dan GEM68, sy'n dod|mewn fersiwn diweddarach.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][Nid oedd modd cychwyn|y rhaglen.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][Nid oedd modd cychwyn|ffenestr y consol.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Does dim cymhwysiad yn agor|y ddogfen hon.][ OK ]"
+msgstr ""
 
 # from: LibreOffice
 msgid "Appearance"
@@ -106,7 +106,7 @@ msgid "Theme"
 msgstr "Thema"
 
 msgid "Light or dark"
-msgstr "Golau neu dywyll"
+msgstr ""
 
 # from: LibreOffice
 msgid "Light"
@@ -157,7 +157,7 @@ msgid "Purple"
 msgstr "Porffor"
 
 msgid "Slate"
-msgstr "Llechen"
+msgstr ""
 
 # from: LibreOffice
 msgid "Accent"
@@ -172,7 +172,7 @@ msgid "Russian"
 msgstr "Rwsieg"
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
 # from: LibreOffice
 msgid "Turkish"
@@ -183,29 +183,29 @@ msgid "Number:"
 msgstr "Rhif:"
 
 msgid "Money:"
-msgstr "Arian:"
+msgstr ""
 
 # from: LibreOffice
 msgid "Date and time:"
 msgstr "Dyddiad ac amser:"
 
 msgid "Its address by DHCP, when it starts."
-msgstr "Ei gyfeiriad drwy DHCP, wrth gychwyn."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "Dangosir ei fanylion mewn fersiwn diweddarach."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "Lliw 32-did"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "Fel mae ASSIGN.SYS GEM yn ei ddweud"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Dim eto: daw'r gweinydd sain mewn fersiwn diweddarach."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Dim eto: daw argraffu mewn fersiwn diweddarach."
+msgstr ""
 
 # from: GTK 3
 msgid "Network"
@@ -228,67 +228,67 @@ msgid "Keyboard"
 msgstr "Bysellfwrdd"
 
 msgid "Printers"
-msgstr "Argraffyddion"
+msgstr ""
 
 msgid "Connection"
-msgstr "Cysylltiad"
+msgstr ""
 
 msgid "The machine's name"
-msgstr "Enw'r peiriant"
+msgstr ""
 
 msgid "Set"
-msgstr "Gosod"
+msgstr ""
 
 # from: GTK 3
 msgid "Now"
 msgstr "Nawr"
 
 msgid "At GEM's next start"
-msgstr "Pan fydd GEM yn cychwyn nesaf"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "Byffer ffrâm y cadarnwedd, sgrin GEM GemX."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "Mae GEMVDI.PRG yn ei osod pan fydd GEM yn cychwyn eto."
+msgstr ""
 
 msgid "The sound server"
-msgstr "Y gweinydd sain"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "Y thema, golau neu dywyll, a'r lliw acen."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Ymddangosiad…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Iaith a rhanbarth"
+msgstr ""
 
 # from: LibreOffice
 msgid "Formats"
 msgstr "Fformatau"
 
 msgid "The Atari ST programs' character set"
-msgstr "Set nodau rhaglenni Atari ST"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "Mae rhaglenni a gychwynnir o hyn ymlaen yn defnyddio'r rhain."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Bysellfyrddau"
+msgstr ""
 
 # from: KDE KIO
 msgid "Add…"
 msgstr "Ychwanegu…"
 
 msgid "The one chosen is in force, for every program."
-msgstr "Mae'r un a ddewiswyd mewn grym, i bob rhaglen."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Shift: y bysellfwrdd nesaf."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Rhowch gynnig arni:"
+msgstr ""
 
 # from: GTK 3
 msgid "Close"
@@ -311,17 +311,17 @@ msgid "Options"
 msgstr "Dewisiadau"
 
 msgid "Information…"
-msgstr "Gwybodaeth…"
+msgstr ""
 
 # from: GTK 3
 msgid "Open"
 msgstr "Agor"
 
 msgid "Info/Rename…"
-msgstr "Gwybodaeth/Ailenwi…"
+msgstr ""
 
 msgid "New Folder…"
-msgstr "Ffolder Newydd…"
+msgstr ""
 
 # from: Xfce libxfce4ui
 msgid "Close window"
@@ -332,23 +332,23 @@ msgid "Format…"
 msgstr "Fformat…"
 
 msgid "To Output"
-msgstr "I'r Allbwn"
+msgstr ""
 
 # from: GTK 3
 msgid "Quit"
 msgstr "Gadael"
 
 msgid "Show contents"
-msgstr "Dangos y cynnwys"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Gwagio'r sbwriel"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Dangos fel Eiconau"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Dangos fel Testun"
+msgstr ""
 
 # from: KDE KIO
 msgid "Sort by Name"
@@ -371,25 +371,25 @@ msgid "Settings…"
 msgstr "Gosodiadau…"
 
 msgid "Print queue…"
-msgstr "Ciw argraffu…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Rhoi Gorchmynion"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|Bwrdd Gwaith GEM||GemX a GEM, 64-did,|ar gyfer y Raspberry Pi][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][Does dim allbwn i'w ddangos:|does dim consol ar agor.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Gadael y Bwrdd Gwaith?|Bydd pob rhaglen yn dod i ben.][Gadael|Diddymu]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Dewiswch ffeil neu ffolder|yn gyntaf.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][Does gan yriant a'r sbwriel|ddim enw i'w newid.][ OK ]"
+msgstr ""
 
 # from: KDE KIO
 msgid "Type:"
@@ -404,149 +404,149 @@ msgid "Folder"
 msgstr "Ffolder"
 
 msgid "Program"
-msgstr "Rhaglen"
+msgstr ""
 
 msgid "In:"
-msgstr "Yn:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "Yn dal %d eitem"
-msgstr[1] "Yn dal %d eitem"
-msgstr[2] "Yn dal %d eitem"
-msgstr[3] "Yn dal %d eitem"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
 
 # from: GTK 3
 msgid "Size:"
 msgstr "Maint:"
 
 msgid "bytes"
-msgstr "beit"
+msgstr ""
 
 msgid "Changed:"
-msgstr "Newidiwyd:"
+msgstr ""
 
 msgid "Info/Rename"
-msgstr "Gwybodaeth/Ailenwi"
+msgstr ""
 
 # from: GTK 3
 msgid "Name:"
 msgstr "Enw:"
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Nid yw hwnnw'n enw y gall|ffeil ei gael.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][Nid oedd modd ei ailenwi.][ OK ]"
+msgstr ""
 
 # from: KDE KIO
 msgid "New Folder"
 msgstr "Plygell Newydd"
 
 msgid "Name of the new folder:"
-msgstr "Enw'r ffolder newydd:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Nid yw hwnnw'n enw y gall|ffolder ei gael.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][Nid oedd modd creu'r ffolder.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "Gwybodaeth y bwrdd gwaith…"
+msgstr ""
 
 # from: LibreOffice
 msgid "Search…"
 msgstr "Chwilio…"
 
 msgid "New folder…"
-msgstr "Ffolder newydd…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Cau'r ffolder"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Cau'r ffenestr uchaf"
+msgstr ""
 
 # from: Xfce libxfce4ui
 msgid "Cycle windows"
 msgstr "Cylchu trwy ffenestri"
 
 msgid "Select all items"
-msgstr "Dewis pob eitem"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Gosod masg ffeiliau…"
+msgstr ""
 
 # from: LibreOffice
 msgid "Delete…"
 msgstr "Dileu…"
 
 msgid "Shut down"
-msgstr "Diffodd"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Fel eiconau"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Fel testun"
+msgstr ""
 
 msgid "Sort by name"
-msgstr "Yn ôl enw"
+msgstr ""
 
 msgid "Sort by type"
-msgstr "Yn ôl math"
+msgstr ""
 
 msgid "Sort by size"
-msgstr "Yn ôl maint"
+msgstr ""
 
 msgid "Sort by date"
-msgstr "Yn ôl dyddiad"
+msgstr ""
 
 msgid "No sort"
-msgstr "Heb drefnu"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Ffitio'r maint"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Gosod cefndir…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Gosod eicon…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Gosod cymhwysiad…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Gosod dyfeisiau"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Tynnu eicon bwrdd gwaith"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Gosod dewisiadau…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Ffurfweddiad y bwrdd gwaith…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Newid cydraniad…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr "Darllen ffeil .INF…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Cadw'r bwrdd gwaith…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Cadarnhau copïo:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Cadarnhau dileu:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Cadarnhau trosysgrifo:"
+msgstr ""
 
 # from: GTK 3
 msgid "Yes"
@@ -557,43 +557,43 @@ msgid "No"
 msgstr "Na"
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "Canfod y ffeiliau o'r enw (mae * a ? yn golygu unrhyw beth):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][Does dim ffeil o'r enw %.40s|yn %.40s.][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Agorwch ffenestr ffolder|yn gyntaf.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "Dangos y ffeiliau o'r enw (mae * a ? yn golygu unrhyw beth):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Diffodd?|Bydd pob rhaglen yn dod i ben,|yna bydd y Pi yn ailgychwyn.][Diddymu|Diffodd]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][Copïo %d eitem?][Diddymu|Copïo]"
-msgstr[1] "[2][Copïo %d eitem?][Diddymu|Copïo]"
-msgstr[2] "[2][Copïo %d eitem?][Diddymu|Copïo]"
-msgstr[3] "[2][Copïo %d eitem?][Diddymu|Copïo]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][Rhoi %d eitem yn y sbwriel?][Diddymu|Dileu]"
-msgstr[1] "[2][Rhoi %d eitem yn y sbwriel?][Diddymu|Dileu]"
-msgstr[2] "[2][Rhoi %d eitem yn y sbwriel?][Diddymu|Dileu]"
-msgstr[3] "[2][Rhoi %d eitem yn y sbwriel?][Diddymu|Dileu]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][Mae %.30s yno'n barod.|Ei ddisodli?][Hepgor|Disodli]"
+msgstr ""
 
 # from: GTK 3
 msgid "Printer"
 msgstr "Argraffydd"
 
 msgid "Icon:"
-msgstr "Eicon:"
+msgstr ""
 
 # from: Firefox
 msgid "Window"
@@ -608,102 +608,102 @@ msgid "Normal"
 msgstr "Normal"
 
 msgid "Boot status:"
-msgstr "Statws cychwyn:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Cyfeiriadur:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Paramedr:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Llwybr llawn"
+msgstr ""
 
 # from: LibreOffice
 msgid "File name"
 msgstr "Enw ffeil"
 
 msgid "Arguments: ___________"
-msgstr "Dadleuon: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Math o ddogfen: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Gosod fel: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Disg caled"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Disg hyblyg"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Disg symudadwy"
+msgstr ""
 
 # from: LibreOffice
 msgid "Document"
 msgstr "Dogfen"
 
 msgid "RAM disk"
-msgstr "Disg RAM"
+msgstr ""
 
 # from: GTK 3
 msgid "System"
 msgstr "System"
 
 msgid "CD-ROM"
-msgstr "CD-ROM"
+msgstr ""
 
 msgid "Icon label:"
-msgstr "Label eicon:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Ffeiliau o'r enw:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Gwyliwr rhagosodedig"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][Daw argraffu mewn fersiwn|diweddarach.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Dewiswch raglen yn gyntaf.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Dewiswch eicon yn gyntaf.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][Nid oedd modd cadw'r|bwrdd gwaith.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][Nid oedd modd darllen y ffeil|honno.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][Nid yw %.30s yno|mwyach. Tynnu ei eicon?][Diddymu|Tynnu]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (rhagosodedig)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Dim un eto: chwiliwch am un, neu teipiwch ei gyfeiriad isod."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "Y ciw: %d tasg"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "Y ciw: gwag"
+msgstr ""
 
 # from: Firefox
 msgid "Make default"
 msgstr "Gwneud yr Arferol"
 
 msgid "Test page"
-msgstr "Tudalen brawf"
+msgstr ""
 
 msgid "Find…"
-msgstr "Canfod…"
+msgstr ""
 
 # from: KDE KIO
 msgid "Address:"
@@ -714,19 +714,19 @@ msgid "Add"
 msgstr "Ychwanegu"
 
 msgid "Nine printers already."
-msgstr "Naw argraffydd yn barod."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Ychwanegwyd %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "Tudalen brawf yn y ciw ar gyfer %.60s."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "Ni atebodd unrhyw argraffydd ar y rhwydwaith."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Teipiwch gyfeiriad: ipp://host/ipp/print, socket://host"
+msgstr ""
 
 # from: GTK 3
 msgid "Job"
@@ -741,54 +741,54 @@ msgid "Pages"
 msgstr "Tudalennau"
 
 msgid "printing"
-msgstr "yn argraffu"
+msgstr ""
 
 msgid "held"
-msgstr "wedi'i dal"
+msgstr ""
 
 msgid "failed"
-msgstr "wedi methu"
+msgstr ""
 
 msgid "queued"
-msgstr "yn y ciw"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Dim i'w argraffu."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "Mae rhagor o dasgau'n aros ar ôl y rhain."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "Diddymu'r dasg"
+msgstr ""
 
 # from: KDE KIO
 msgid "Retry"
 msgstr "Ail-geisio"
 
 msgid "Print queue"
-msgstr "Ciw argraffu"
+msgstr ""
 
 msgid "channels"
-msgstr "sianeli"
+msgstr ""
 
 # from: LibreOffice
 msgid "of"
 msgstr "o"
 
 msgid "streams playing"
-msgstr "ffrydiau'n chwarae"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "Yn rhedeg: mae SOUND.PRG yn cymysgu sain y rhaglenni."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Ddim yn rhedeg: mae'r rhaglen gyntaf sy'n chwarae sain yn ei gychwyn."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Allbwn: y soced clustffonau."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Allbwn: dim (dim soced clustffonau yma)."
+msgstr ""
 
 # a script opened: shown, edited or run
 # from: LibreOffice
@@ -812,97 +812,97 @@ msgid "Next"
 msgstr "Nesaf"
 
 msgid "Page %d of %d"
-msgstr "Tudalen %d o %d"
+msgstr ""
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Sgript cragen: ei dangos, ei golygu neu ei rhedeg?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Ffeil swp: ei dangos, ei golygu neu ei rhedeg?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][Nid yw %s wedi'i osod:|dyna sy'n rhedeg y sgript hon.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Nid yw Notepad wedi'i|osod.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Mae rhaglen yn mynd mewn ffolder|ei hun: C:\\APPS\\%.30s.|Ei gosod fel cymhwysiad?][Diddymu|Gosod]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][Mae %.30s wedi'i osod yn barod.|Ei ddisodli?][Diddymu|Disodli]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][Mae C:\\APPS\\%.30s|wedi'i osod.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][Nid yw %.30s yn gymhwysiad:|bwndel NAME.gbx sy'n dal|NAME.PRG yw hynny, ffolder sy'n|ei ddal, neu raglen.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][Cymhwysiad yw %.30s.|Ei osod yn Cymwysiadau,|neu ei agor lle mae?][Diddymu|Agor|Gosod]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][Ni all %.30s fod|yn enw cymhwysiad.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][Nid oedd modd gosod %.30s|yn C:\\APPS.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][Nid yw %.30s wedi'i lofnodi:|does dim yn dweud pwy a'i gwnaeth,|nac ei fod fel y'i gwnaed.|Ei osod er hynny?][Diddymu|Gosod]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][Mae %.30s wedi'i lofnodi ag|allwedd nad yw'r cyfrifiadur hwn|yn ymddiried ynddi.|Ei osod er hynny?][Diddymu|Gosod]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][Nid yw %.30s yn cyfateb i'w|lofnod: cafodd ei newid ar ôl|ei lofnodi. Nid yw wedi'i|osod.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][Mae angen GemX mwy diweddar|ar %.30s: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX fersiwn π (%s),|adolygiad %s||Bwrdd Gwaith GEM, 64-did,|ar gyfer y Raspberry Pi 3][ OK |Credydau]"
+msgstr ""
 
 # from: GTK 3
 msgid "Credits"
 msgstr "Diolchiadau"
 
 msgid "Keep in Dock"
-msgstr "Cadw yn y Doc"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Tynnu o'r Doc"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Lliw'r bwrdd gwaith"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "Rhagosodiad y thema"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "Gwyrdd ST tawel"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Glas llechen"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Llwyd dur"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Glas tywyll canol nos"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "Gwyrdd ST clasurol"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "Fersiwn %s, adolygiad %s"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "Bwrdd Gwaith GEM, 64-did, ar NetBSD"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Mewngofnodi o bell (SSH)"
+msgstr ""
 
 # from: LibreOffice
 msgid "On"
@@ -914,57 +914,57 @@ msgstr "Diffodd"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Cylchfa amser"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "Un y peiriant, i bawb: gofynnir am gyfrinair gweinyddwr."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "i newid cylchfa amser y peiriant"
+msgstr ""
 
 # from: LibreOffice
 msgid "More…"
 msgstr "Rhagor…"
 
 msgid "Compress"
-msgstr "Cywasgu"
+msgstr ""
 
 msgid "Archive"
-msgstr "Archif"
+msgstr ""
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Dewiswch ffeiliau neu ffolderi|mewn ffenestr yn gyntaf.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][Dim archifydd (bsdtar)|ar y peiriant hwn.][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][Ni chrëwyd yr archif.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Tudalennau cod"
+msgstr ""
 
 msgid "United States"
-msgstr "Unol Daleithiau"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "Gorllewin Ewrop"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Canol Ewrop"
+msgstr ""
 
 # from: LibreOffice
 msgid "Arabic"
 msgstr "Arabeg"
 
 msgid "Text and file names: UTF-8"
-msgstr "Testun ac enwau ffeiliau: UTF-8"
+msgstr ""
 
 msgid "Baltic"
-msgstr "Baltig"
+msgstr ""
 
 msgid "South Europe"
-msgstr "De Ewrop"
+msgstr ""
 
 # from: LibreOffice
 msgid "Cyrillic"
@@ -987,4 +987,4 @@ msgid "Belarusian"
 msgstr "Byelorwsieg"
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (dim set Atari ar gyfer yr iaith hon)"
+msgstr ""

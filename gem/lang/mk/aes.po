@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Macedonian: the AES's strings, translated.
+# GemX -- the aes domain in Macedonian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,40 +7,40 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : 1;\n"
 
 msgid "This file was not found."
-msgstr "Оваа датотека не е|пронајдена."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Оваа папка не е|пронајдена."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Отворени се премногу|датотеки."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Датотеката не е достапна|или не смее да се запишува."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Нема доволно меморија|за ова."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Околината е погрешна."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Ова не е програма што|овој систем може да ја изврши."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Таков диск не постои."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Тековната папка не може|да се отстрани."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Нема повеќе датотеки."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "Се појави грешка|во GEMDOS."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(GEMDOS грешка %d)][Откажи]"
+msgstr ""
 
 # from: Gnumeric
 msgid "Cancel"
@@ -51,10 +51,10 @@ msgid "OK"
 msgstr "Во ред"
 
 msgid "Directory:"
-msgstr "Папка:"
+msgstr ""
 
 msgid "Selection:"
-msgstr "Избор:"
+msgstr ""
 
 # from: Gnumeric
 msgid "Select a file"
@@ -65,7 +65,7 @@ msgid "Font"
 msgstr "Фонт"
 
 msgid "Set"
-msgstr "Постави"
+msgstr ""
 
 # from: Firefox
 msgid "Fonts"
@@ -73,7 +73,7 @@ msgstr "Фонтови"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Печатач:"
+msgstr ""
 
 # from: Gnumeric
 msgid "File:"
@@ -84,24 +84,24 @@ msgid "Choose..."
 msgstr "Изберете..."
 
 msgid "Pages:"
-msgstr "Страници:"
+msgstr ""
 
 # from: Gnumeric
 msgid "All"
 msgstr "Сите"
 
 msgid "From"
-msgstr "Од"
+msgstr ""
 
 msgid "to"
-msgstr "до"
+msgstr ""
 
 # from: GTK 3
 msgid "Copies:"
 msgstr "Копии:"
 
 msgid "Paper:"
-msgstr "Хартија:"
+msgstr ""
 
 # from: GTK 3
 msgid "Orientation:"
@@ -116,99 +116,99 @@ msgid "Landscape"
 msgstr "Пејзаж"
 
 msgid "Colour:"
-msgstr "Боја:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Боја"
+msgstr ""
 
 msgid "Grey"
-msgstr "Сиво"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Квалитет:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Страни:"
+msgstr ""
 
 msgid "One side"
-msgstr "Еднострано"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Двострано, долг раб"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Двострано, краток раб"
+msgstr ""
 
 # from: GTK 3
 msgid "Print"
 msgstr "Печати"
 
 msgid "Page setup"
-msgstr "Поставување страница"
+msgstr ""
 
 msgid "PDF file"
-msgstr "PDF датотека"
+msgstr ""
 
 msgid "No printer"
-msgstr "Нема печатач"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Печати во PDF датотека"
+msgstr ""
 
 msgid "Calculator"
-msgstr "Калкулатор"
+msgstr ""
 
 msgid " Calculator "
-msgstr " Калкулатор "
+msgstr ""
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "За %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Конзола"
+msgstr ""
 
 # from: GTK 3
 msgid "File"
 msgstr "Датотека"
 
 msgid "Exit"
-msgstr "Излез"
+msgstr ""
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 msgid "Connected to the network"
-msgstr "Поврзано со мрежата"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Не е поврзано со мрежа"
+msgstr ""
 
 msgid "wired"
-msgstr "жично"
+msgstr ""
 
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr ""
 
 msgid "not connected"
-msgstr "не е поврзано"
+msgstr ""
 
 msgid "no address"
-msgstr "нема адреса"
+msgstr ""
 
 msgid "signal"
-msgstr "сигнал"
+msgstr ""
 
 # from: Debian Installer
 msgid "Gateway:"
 msgstr "Премин:"
 
 msgid "Name servers:"
-msgstr "DNS сервери:"
+msgstr ""
 
 msgid "am"
-msgstr "AM"
+msgstr ""
 
 msgid "pm"
-msgstr "PM"
+msgstr ""
 
 # from: GTK 3
 msgid "Volume"
@@ -219,4 +219,4 @@ msgid "Mute"
 msgstr "Исклучи го гласот"
 
 msgid "No sound device"
-msgstr "Нема звучен уред"
+msgstr ""

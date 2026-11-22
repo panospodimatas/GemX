@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Estonian: the AES's strings, translated.
+# GemX -- the aes domain in Estonian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,40 +7,40 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "This file was not found."
-msgstr "Seda faili ei leitud."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Seda kausta ei leitud."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Liiga palju faile on|avatud."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Faili ei tohi kirjutada|ega sellele ligi pääseda."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Selleks pole piisavalt|mälu."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Keskkond on vale."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "See pole programm, mida|see süsteem käivitada saab."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Sellist ketast pole."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Praegust kausta ei saa|eemaldada."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Rohkem faile pole."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "GEMDOS-is tekkis|viga."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(GEMDOS-i viga %d)][Loobu]"
+msgstr ""
 
 # from: GTK 3
 msgid "Cancel"
@@ -55,10 +55,10 @@ msgid "Directory:"
 msgstr "Kaustad:"
 
 msgid "Selection:"
-msgstr "Valik:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Vali fail"
+msgstr ""
 
 # from: GTK 3
 msgid "Font"
@@ -74,7 +74,7 @@ msgstr "Fondid"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Printer:"
+msgstr ""
 
 # from: Gnumeric
 msgid "File:"
@@ -93,7 +93,7 @@ msgid "All"
 msgstr "Kõik"
 
 msgid "From"
-msgstr "Alates"
+msgstr ""
 
 # from: AbiWord
 msgid "to"
@@ -104,7 +104,7 @@ msgid "Copies:"
 msgstr "Koopiaid:"
 
 msgid "Paper:"
-msgstr "Paber:"
+msgstr ""
 
 # from: GTK 3
 msgid "Orientation:"
@@ -119,44 +119,44 @@ msgid "Landscape"
 msgstr "Rõhtne"
 
 msgid "Colour:"
-msgstr "Värv:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Värviline"
+msgstr ""
 
 msgid "Grey"
-msgstr "Hall"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Kvaliteet:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Pooled:"
+msgstr ""
 
 msgid "One side"
-msgstr "Ühepoolne"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Kahepoolne, pikk serv"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Kahepoolne, lühike serv"
+msgstr ""
 
 # from: GTK 3
 msgid "Print"
 msgstr "Printimine"
 
 msgid "Page setup"
-msgstr "Lehekülje häälestus"
+msgstr ""
 
 msgid "PDF file"
-msgstr "PDF-fail"
+msgstr ""
 
 msgid "No printer"
-msgstr "Printer puudub"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Prindi PDF-faili"
+msgstr ""
 
 # from: GTK 3
 msgid "Calculator"
@@ -168,53 +168,53 @@ msgstr " Kalkulaator "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "%s teave..."
+msgstr ""
 
 msgid "Console"
-msgstr "Konsool"
+msgstr ""
 
 # from: GTK 3
 msgid "File"
 msgstr "Fail"
 
 msgid "Exit"
-msgstr "Välju"
+msgstr ""
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 msgid "Connected to the network"
-msgstr "Võrguga ühendatud"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Pole võrguga ühendatud"
+msgstr ""
 
 msgid "wired"
-msgstr "juhtmega"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
 msgid "not connected"
-msgstr "pole ühendatud"
+msgstr ""
 
 msgid "no address"
-msgstr "aadress puudub"
+msgstr ""
 
 msgid "signal"
-msgstr "signaal"
+msgstr ""
 
 # from: Debian Installer
 msgid "Gateway:"
 msgstr "Võrguvärav:"
 
 msgid "Name servers:"
-msgstr "Nimeserverid:"
+msgstr ""
 
 msgid "am"
-msgstr "EL"
+msgstr ""
 
 msgid "pm"
-msgstr "PL"
+msgstr ""
 
 # from: GTK 3
 msgid "Volume"
@@ -225,4 +225,4 @@ msgid "Mute"
 msgstr "Summuta"
 
 msgid "No sound device"
-msgstr "Heliseade puudub"
+msgstr ""

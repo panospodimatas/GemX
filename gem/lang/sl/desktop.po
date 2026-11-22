@@ -1,4 +1,4 @@
-# GemX -- the desktop domain in Slovenian: the Desktop's strings, translated.
+# GemX -- the desktop domain in Slovenian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -11,7 +11,7 @@ msgid "Desktop"
 msgstr "Namizje"
 
 msgid "Console"
-msgstr "Konzola"
+msgstr ""
 
 # from: GTK 3
 msgid "Trash"
@@ -19,28 +19,28 @@ msgstr "Smeti"
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d predmet"
-msgstr[1] " %d predmeta"
-msgstr[2] " %d predmeti"
-msgstr[3] " %d predmetov"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][Ni več prostih oken: najprej|eno zaprite.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Mape ni mogoče premakniti|same vase.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Tam že obstaja predmet|s tem imenom.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][Tja ga ni bilo mogoče|premakniti ali kopirati.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "Želite namestiti %s?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "Želite %s zamenjati s to različico?"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Remove %s?"
@@ -59,44 +59,44 @@ msgid "Install"
 msgstr "Namesti"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Aplikacije se nameščajo|in odstranjujejo le na|sami napravi.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][Aplikacija je mapa:|datoteka se ne namesti.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][Mapa aplikacije vsebuje|njen program, poimenovan|enako kot mapa|(NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][Namestitev ni uspela.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][Želite odstraniti %.30s?|Njene nastavitve in datoteke v|C:\\USER\\APPS\\ ostanejo,|razen če odstranite vse.][Prekliči|Odstrani|Vse]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][Odstranitev ni uspela.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][Koš je prazen.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Želite izprazniti koš?|Njegov %d predmet bo|izbrisan.][Prekliči|Izbriši]"
-msgstr[1] "[2][Želite izprazniti koš?|Njegova %d predmeta bosta|izbrisana.][Prekliči|Izbriši]"
-msgstr[2] "[2][Želite izprazniti koš?|Njegovi %d predmeti bodo|izbrisani.][Prekliči|Izbriši]"
-msgstr[3] "[2][Želite izprazniti koš?|Njegovih %d predmetov bo|izbrisanih.][Prekliči|Izbriši]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Program GEM za Atari ST|teče v GEM68, ki pride|v poznejši različici.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][Programa ni bilo mogoče|zagnati.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][Okna konzole ni bilo mogoče|zagnati.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Tega dokumenta ne odpre|nobena aplikacija.][ OK ]"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Appearance"
@@ -107,7 +107,7 @@ msgid "Theme"
 msgstr "Tema"
 
 msgid "Light or dark"
-msgstr "Svetla ali temna"
+msgstr ""
 
 # from: Gnumeric
 msgid "Light"
@@ -174,7 +174,7 @@ msgid "Russian"
 msgstr "ruski"
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
 # from: Geany
 msgid "Turkish"
@@ -185,29 +185,29 @@ msgid "Number:"
 msgstr "Število:"
 
 msgid "Money:"
-msgstr "Denar:"
+msgstr ""
 
 # from: LibreOffice
 msgid "Date and time:"
 msgstr "Datum in čas:"
 
 msgid "Its address by DHCP, when it starts."
-msgstr "Naslov prek DHCP ob zagonu."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "Podrobnosti prikaže poznejša različica."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "32-bitne barve"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "Kot določa datoteka ASSIGN.SYS za GEM"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Še ni na voljo: zvočni strežnik pride v poznejši različici."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Še ni na voljo: tiskanje pride v poznejši različici."
+msgstr ""
 
 # from: GTK 3
 msgid "Network"
@@ -234,10 +234,10 @@ msgid "Printers"
 msgstr "Tiskalniki"
 
 msgid "Connection"
-msgstr "Povezava"
+msgstr ""
 
 msgid "The machine's name"
-msgstr "Ime računalnika"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Set"
@@ -248,51 +248,51 @@ msgid "Now"
 msgstr "Zdaj"
 
 msgid "At GEM's next start"
-msgstr "Ob naslednjem zagonu GEM"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "Slikovni medpomnilnik vdelane programske opreme, zaslon GEM sistema GemX."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "GEMVDI.PRG ga nastavi ob naslednjem zagonu GEM."
+msgstr ""
 
 msgid "The sound server"
-msgstr "Zvočni strežnik"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "Tema, svetla ali temna, in barva poudarka."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Videz…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Jezik in regija"
+msgstr ""
 
 # from: Gnumeric
 msgid "Formats"
 msgstr "Oblikovanje"
 
 msgid "The Atari ST programs' character set"
-msgstr "Nabor znakov programov za Atari ST"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "Programi, zagnani od zdaj naprej, jih uporabljajo."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Tipkovnice"
+msgstr ""
 
 # from: Gnumeric
 msgid "Add…"
 msgstr "Dodaj …"
 
 msgid "The one chosen is in force, for every program."
-msgstr "Izbrana velja takoj, za vse programe."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Shift: naslednja tipkovnica."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Preizkusite:"
+msgstr ""
 
 # from: GTK 3
 msgid "Close"
@@ -315,14 +315,14 @@ msgid "Options"
 msgstr "Možnosti"
 
 msgid "Information…"
-msgstr "Informacije…"
+msgstr ""
 
 # from: GTK 3
 msgid "Open"
 msgstr "Odpri"
 
 msgid "Info/Rename…"
-msgstr "Info/preimenuj…"
+msgstr ""
 
 # from: KDE KIO
 msgid "New Folder…"
@@ -337,23 +337,23 @@ msgid "Format…"
 msgstr "Oblika …"
 
 msgid "To Output"
-msgstr "Pojdi na izhod"
+msgstr ""
 
 # from: GTK 3
 msgid "Quit"
 msgstr "Končaj"
 
 msgid "Show contents"
-msgstr "Pokaži vsebino"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Izprazni koš"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Pokaži kot ikone"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Pokaži kot besedilo"
+msgstr ""
 
 # from: Geany
 msgid "Sort by Name"
@@ -376,25 +376,25 @@ msgid "Settings…"
 msgstr "Nastavitve …"
 
 msgid "Print queue…"
-msgstr "Čakalna vrsta tiskanja…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Vnesi ukaze"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|namizje GEM||GemX in GEM, 64-bitna,|za Raspberry Pi][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][Ni izhoda za prikaz:|nobena konzola ni odprta.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Želite končati Namizje?|Vsi programi bodo končani.][Končaj|Prekliči]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Najprej izberite datoteko|ali mapo.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][Pogon in koš nimata|imena, ki bi ga lahko|spremenili.][ OK ]"
+msgstr ""
 
 # from: GTK 3
 msgid "Type:"
@@ -413,14 +413,14 @@ msgid "Program"
 msgstr "Program"
 
 msgid "In:"
-msgstr "Mesto:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "Vsebuje %d predmet"
-msgstr[1] "Vsebuje %d predmeta"
-msgstr[2] "Vsebuje %d predmete"
-msgstr[3] "Vsebuje %d predmetov"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
 
 # from: GTK 3
 msgid "Size:"
@@ -435,126 +435,126 @@ msgid "Changed:"
 msgstr "Spremenjeno:"
 
 msgid "Info/Rename"
-msgstr "Info/preimenuj"
+msgstr ""
 
 # from: GTK 3
 msgid "Name:"
 msgstr "Ime:"
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Datoteka ne more imeti|takega imena.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][Preimenovanje ni uspelo.][ OK ]"
+msgstr ""
 
 # from: KDE KIO
 msgid "New Folder"
 msgstr "Nova mapa"
 
 msgid "Name of the new folder:"
-msgstr "Ime nove mape:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Mapa ne more imeti|takega imena.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][Mape ni bilo mogoče|ustvariti.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "O namizju…"
+msgstr ""
 
 # from: Gnumeric
 msgid "Search…"
 msgstr "Poišči …"
 
 msgid "New folder…"
-msgstr "Nova mapa…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Zapri mapo"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Zapri zgornje okno"
+msgstr ""
 
 # from: Xfce libxfce4ui
 msgid "Cycle windows"
 msgstr "Kroženje oken"
 
 msgid "Select all items"
-msgstr "Izberi vse"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Nastavi masko datotek…"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Delete…"
 msgstr "Izbriši …"
 
 msgid "Shut down"
-msgstr "Izklopi"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Kot ikone"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Kot besedilo"
+msgstr ""
 
 msgid "Sort by name"
-msgstr "Po imenu"
+msgstr ""
 
 msgid "Sort by type"
-msgstr "Po vrsti"
+msgstr ""
 
 msgid "Sort by size"
-msgstr "Po velikosti"
+msgstr ""
 
 msgid "Sort by date"
-msgstr "Po datumu"
+msgstr ""
 
 msgid "No sort"
-msgstr "Brez razvrščanja"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Prilagodi velikost"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Nastavi ozadje…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Namesti ikono…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Namesti aplikacijo…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Namesti naprave"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Odstrani ikono z namizja"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Nastavitve…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Konfiguracija namizja…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Spremeni ločljivost…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr "Preberi datoteko .INF…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Shrani namizje…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Potrdi kopiranje:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Potrdi brisanje:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Potrdi prepisovanje:"
+msgstr ""
 
 # from: GTK 3
 msgid "Yes"
@@ -565,36 +565,36 @@ msgid "No"
 msgstr "Ne"
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "Poišči datoteke z imenom (* in ? pomenita poljubne znake):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][Ni datoteke z imenom %.40s|v %.40s.][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Najprej odprite okno|mape.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "Pokaži datoteke z imenom (* in ? pomenita poljubne znake):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Želite izklopiti?|Vsi programi bodo končani,|nato se Pi znova zažene.][Prekliči|Izklopi]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][Želite kopirati %d predmet?][Prekliči|Kopiraj]"
-msgstr[1] "[2][Želite kopirati %d predmeta?][Prekliči|Kopiraj]"
-msgstr[2] "[2][Želite kopirati %d predmete?][Prekliči|Kopiraj]"
-msgstr[3] "[2][Želite kopirati %d predmetov?][Prekliči|Kopiraj]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][Želite %d predmet premakniti|v koš?][Prekliči|Izbriši]"
-msgstr[1] "[2][Želite %d predmeta premakniti|v koš?][Prekliči|Izbriši]"
-msgstr[2] "[2][Želite %d predmete premakniti|v koš?][Prekliči|Izbriši]"
-msgstr[3] "[2][Želite %d predmetov premakniti|v koš?][Prekliči|Izbriši]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][%.30s že obstaja.|Ga želite zamenjati?][Preskoči|Zamenjaj]"
+msgstr ""
 
 # from: GTK 3
 msgid "Printer"
@@ -617,45 +617,45 @@ msgid "Normal"
 msgstr "Običajno-"
 
 msgid "Boot status:"
-msgstr "Stanje ob zagonu:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Mapa:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Parameter:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Polna pot"
+msgstr ""
 
 # from: LibreOffice
 msgid "File name"
 msgstr "Ime datoteke"
 
 msgid "Arguments: ___________"
-msgstr "Argumenti: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Vrsta dokumenta: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Namesti kot: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Trdi disk"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Disketa"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Izmenljivi disk"
+msgstr ""
 
 # from: GTK 3
 msgid "Document"
 msgstr "Dokument"
 
 msgid "RAM disk"
-msgstr "RAM-disk"
+msgstr ""
 
 # from: GTK 3
 msgid "System"
@@ -666,44 +666,44 @@ msgid "CD-ROM"
 msgstr "CD-ROM"
 
 msgid "Icon label:"
-msgstr "Oznaka ikone:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Datoteke z imenom:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Privzeti pregledovalnik"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][Tiskanje pride v poznejši|različici.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Najprej izberite program.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Najprej izberite ikono.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][Namizja ni bilo mogoče|shraniti.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][Te datoteke ni bilo mogoče|prebrati.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][%.30s ne obstaja več.|Želite odstraniti ikono?][Prekliči|Odstrani]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (privzeto)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Še nobenega: poiščite ga ali spodaj vnesite njegov naslov."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "Čakalna vrsta: %d poslov"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "Čakalna vrsta: prazna"
+msgstr ""
 
 # from: Firefox
 msgid "Make default"
@@ -726,19 +726,19 @@ msgid "Add"
 msgstr "Dodaj"
 
 msgid "Nine printers already."
-msgstr "Že devet tiskalnikov."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Dodan %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "Preizkusna stran v čakalni vrsti za %.60s."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "V omrežju se ni odzval noben tiskalnik."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Vnesite naslov: ipp://host/ipp/print, socket://host"
+msgstr ""
 
 # from: GTK 3
 msgid "Job"
@@ -753,54 +753,54 @@ msgid "Pages"
 msgstr "Strani"
 
 msgid "printing"
-msgstr "tiskanje"
+msgstr ""
 
 msgid "held"
-msgstr "zadržano"
+msgstr ""
 
 msgid "failed"
-msgstr "neuspelo"
+msgstr ""
 
 msgid "queued"
-msgstr "v čakalni vrsti"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Ničesar ni za tiskanje."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "Za temi čakajo še drugi posli."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "Prekliči posel"
+msgstr ""
 
 # from: KDE KIO
 msgid "Retry"
 msgstr "Poskusi znova"
 
 msgid "Print queue"
-msgstr "Čakalna vrsta tiskanja"
+msgstr ""
 
 msgid "channels"
-msgstr "kanali"
+msgstr ""
 
 # from: LibreOffice
 msgid "of"
 msgstr "od"
 
 msgid "streams playing"
-msgstr "predvajanih tokov"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "Teče: SOUND.PRG meša zvok programov."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Ne teče: zažene ga prvi program, ki predvaja zvok."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Izhod: priključek za slušalke."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Izhod: brez (tu ni priključka za slušalke)."
+msgstr ""
 
 # a script opened: shown, edited or run
 # from: Gnumeric
@@ -828,94 +828,94 @@ msgid "Page %d of %d"
 msgstr "Stran %d od %d"
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Skript lupine: ga želite prikazati, urediti ali zagnati?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Paketna datoteka: jo želite prikazati, urediti ali zagnati?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][%s ni nameščen:|prav on zaganja ta skript.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Notepad ni|nameščen.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Program spada v lastno mapo:|C:\\APPS\\%.30s.|Ga želite namestiti kot|aplikacijo?][Prekliči|Namesti]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][%.30s je že nameščen.|Ga želite zamenjati?][Prekliči|Zamenjaj]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][C:\\APPS\\%.30s|je nameščen.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][%.30s ni aplikacija:|to je paket NAME.gbx|z NAME.PRG, mapa z njim|ali program.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][%.30s je aplikacija.|Jo želite namestiti med|Aplikacije ali odpreti tam,|kjer je?][Prekliči|Odpri|Namesti]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][%.30s ne more biti|ime aplikacije.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][%.30s ni bilo mogoče|namestiti v C:\\APPS.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s ni podpisan:|nič ne pove, kdo ga je izdelal|ali da je tak, kot so ga|izdelali. Ga želite vseeno|namestiti?][Prekliči|Namesti]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s je podpisan s ključem,|ki mu ta računalnik ne zaupa.|Ga želite vseeno namestiti?][Prekliči|Namesti]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][%.30s se ne ujema s svojim|podpisom: po podpisu je bil|spremenjen. Ni nameščen.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][%.30s potrebuje novejši|GemX: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX razl. π (%s),|revizija %s||Namizje GEM, 64-bitno,|za Raspberry Pi 3][ OK |Zasluge]"
+msgstr ""
 
 # from: GTK 3
 msgid "Credits"
 msgstr "Zasluge"
 
 msgid "Keep in Dock"
-msgstr "Obdrži v Docku"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Odstrani iz Docka"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Barva namizja"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "Privzeto po temi"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "Pridušena zelena ST"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Skrilasto modra"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Jekleno siva"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Polnočno modra"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "Klasična zelena ST"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "Različica %s, revizija %s"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "Namizje GEM, 64-bitno, na NetBSD"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Oddaljena prijava (SSH)"
+msgstr ""
 
 # from: GNOME Settings
 msgid "On"
@@ -927,59 +927,59 @@ msgstr "Onemogočeno"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Časovni pas"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "Za ves računalnik in vse: zahtevano je skrbniško geslo."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "za spremembo časovnega pasu računalnika"
+msgstr ""
 
 # from: GNOME Settings
 msgid "More…"
 msgstr "Več …"
 
 msgid "Compress"
-msgstr "Stisni"
+msgstr ""
 
 # from: GTK 3
 msgid "Archive"
 msgstr "Arhiv"
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Najprej izberite datoteke|ali mape v oknu.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][Na tem računalniku ni|arhivirnika (bsdtar).][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][Arhiv ni bil ustvarjen.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Kodne strani"
+msgstr ""
 
 msgid "United States"
-msgstr "Združene države"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "Zahodna Evropa"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Srednja Evropa"
+msgstr ""
 
 # from: GTK 3
 msgid "Arabic"
 msgstr "arabski"
 
 msgid "Text and file names: UTF-8"
-msgstr "Besedila in imena datotek: UTF-8"
+msgstr ""
 
 # from: Geany
 msgid "Baltic"
 msgstr "Baltsko"
 
 msgid "South Europe"
-msgstr "Južna Evropa"
+msgstr ""
 
 # from: GTK 3
 msgid "Cyrillic"
@@ -1002,4 +1002,4 @@ msgid "Belarusian"
 msgstr "beloruski"
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (za ta jezik ni nabora Atari)"
+msgstr ""

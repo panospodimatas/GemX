@@ -1,4 +1,4 @@
-# GemX -- the desktop domain in Icelandic: the Desktop's strings, translated.
+# GemX -- the desktop domain in Icelandic: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -11,7 +11,7 @@ msgid "Desktop"
 msgstr "Skjáborð"
 
 msgid "Console"
-msgstr "Útstöð"
+msgstr ""
 
 # from: GTK 3
 msgid "Trash"
@@ -19,29 +19,29 @@ msgstr "Rusl"
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d atriði"
-msgstr[1] " %d atriði"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][Ekki fleiri gluggar: lokaðu|einhverjum fyrst.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Ekki er hægt að setja möppu|inn í sjálfa sig.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Þar er þegar atriði með|þessu nafni.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][Ekki tókst að færa eða|afrita það þangað.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "Setja upp %s?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "Skipta %s út fyrir þessa útgáfu?"
+msgstr ""
 
 msgid "Remove %s?"
-msgstr "Fjarlægja %s?"
+msgstr ""
 
 # from: GTK 3
 msgid "Cancel"
@@ -56,42 +56,42 @@ msgid "Install"
 msgstr "Setja inn"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Forrit eru sett upp og|fjarlægð á vélinni|sjálfri.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][Forrit er mappa:|skrá er ekki sett upp.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][Mappa forrits geymir|keyrsluskrá þess, sem heitir|það sama og mappan|(NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][Ekki tókst að setja það upp.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][Fjarlægja %.30s?|Stillingar þess og skrár í|C:\\USER\\APPS\\ haldast nema|þú fjarlægir allt.][Hætta við|Fjarlægja|Allt]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][Ekki tókst að fjarlægja það.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][Ruslakarfan er tóm.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Tæma ruslakörfuna?|%d atriði í henni verður|eytt.][Hætta við|Eyða]"
-msgstr[1] "[2][Tæma ruslakörfuna?|%d atriðum í henni verður|eytt.][Hætta við|Eyða]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Atari ST GEM-forrit keyrir|í GEM68, sem kemur í|síðari útgáfu.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][Ekki tókst að ræsa|forritið.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][Ekki tókst að ræsa|útstöðvargluggann.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Ekkert forrit opnar|þetta skjal.][ OK ]"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Appearance"
@@ -102,7 +102,7 @@ msgid "Theme"
 msgstr "Þema"
 
 msgid "Light or dark"
-msgstr "Ljóst eða dökkt"
+msgstr ""
 
 # from: LibreOffice
 msgid "Light"
@@ -153,7 +153,7 @@ msgid "Purple"
 msgstr "Fjólublátt"
 
 msgid "Slate"
-msgstr "Steingrátt"
+msgstr ""
 
 # from: LibreOffice
 msgid "Accent"
@@ -168,7 +168,7 @@ msgid "Russian"
 msgstr "Rússneska"
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
 # from: LibreOffice
 msgid "Turkish"
@@ -179,29 +179,29 @@ msgid "Number:"
 msgstr "Númer:"
 
 msgid "Money:"
-msgstr "Gjaldmiðill:"
+msgstr ""
 
 # from: LibreOffice
 msgid "Date and time:"
 msgstr "Dagsetning og tími :"
 
 msgid "Its address by DHCP, when it starts."
-msgstr "Vistfang frá DHCP við ræsingu."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "Nánari upplýsingar koma í síðari útgáfu."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "32-bita litir"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "Eins og ASSIGN.SYS í GEM segir"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Ekki komið: hljóðþjónninn kemur í síðari útgáfu."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Ekki komið: prentun kemur í síðari útgáfu."
+msgstr ""
 
 # from: GTK 3
 msgid "Network"
@@ -216,7 +216,7 @@ msgid "Sound"
 msgstr "Hljóð"
 
 msgid "Locale"
-msgstr "Svæði og tungumál"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Keyboard"
@@ -227,10 +227,10 @@ msgid "Printers"
 msgstr "Prentarar"
 
 msgid "Connection"
-msgstr "Tenging"
+msgstr ""
 
 msgid "The machine's name"
-msgstr "Heiti vélarinnar"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Set"
@@ -241,51 +241,51 @@ msgid "Now"
 msgstr "Núna"
 
 msgid "At GEM's next start"
-msgstr "Við næstu ræsingu GEM"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "Rammabiðminni fastbúnaðarins, GEM-skjár GemX."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "GEMVDI.PRG stillir það við næstu ræsingu GEM."
+msgstr ""
 
 msgid "The sound server"
-msgstr "Hljóðþjónninn"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "Þemað, ljóst eða dökkt, og áherslulitur."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Útlit…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Tungumál og svæði"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Formats"
 msgstr "Snið"
 
 msgid "The Atari ST programs' character set"
-msgstr "Stafatafla Atari ST forrita"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "Forrit sem ræst eru héðan í frá nota þessar stillingar."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Lyklaborð"
+msgstr ""
 
 # from: KDE KIO
 msgid "Add…"
 msgstr "Bæta við…"
 
 msgid "The one chosen is in force, for every program."
-msgstr "Valið lyklaborð gildir strax, í öllum forritum."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Shift: næsta lyklaborð."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Prófaðu:"
+msgstr ""
 
 # from: GTK 3
 msgid "Close"
@@ -308,14 +308,14 @@ msgid "Options"
 msgstr "Valkostir"
 
 msgid "Information…"
-msgstr "Upplýsingar…"
+msgstr ""
 
 # from: GTK 3
 msgid "Open"
 msgstr "Opna"
 
 msgid "Info/Rename…"
-msgstr "Upplýsingar/endurnefna…"
+msgstr ""
 
 # from: KDE KIO
 msgid "New Folder…"
@@ -330,23 +330,23 @@ msgid "Format…"
 msgstr "Snið…"
 
 msgid "To Output"
-msgstr "Í úttak"
+msgstr ""
 
 # from: GTK 3
 msgid "Quit"
 msgstr "Hætta"
 
 msgid "Show contents"
-msgstr "Sýna innihald"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Tæma ruslakörfu"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Sýna sem tákn"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Sýna sem texta"
+msgstr ""
 
 # from: KDE KIO
 msgid "Sort by Name"
@@ -369,25 +369,25 @@ msgid "Settings…"
 msgstr "Stillingar…"
 
 msgid "Print queue…"
-msgstr "Prentröð…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Slá inn skipanir"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|GEM-skjáborðið||GemX og GEM, 64-bita,|fyrir Raspberry Pi][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][Ekkert úttak til að sýna:|engin útstöð er opin.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Hætta í skjáborðinu?|Öllum forritum er lokað.][Hætta|Hætta við]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Veldu fyrst skrá eða|möppu.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][Drif og ruslakarfan hafa|ekkert nafn til að breyta.][ OK ]"
+msgstr ""
 
 # from: GTK 3
 msgid "Type:"
@@ -406,12 +406,12 @@ msgid "Program"
 msgstr "Forrit"
 
 msgid "In:"
-msgstr "Staðsetning:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "Inniheldur %d atriði"
-msgstr[1] "Inniheldur %d atriði"
+msgstr[0] ""
+msgstr[1] ""
 
 # from: GTK 3
 msgid "Size:"
@@ -422,129 +422,129 @@ msgid "bytes"
 msgstr "bæti"
 
 msgid "Changed:"
-msgstr "Breytt:"
+msgstr ""
 
 msgid "Info/Rename"
-msgstr "Upplýsingar/endurnefna"
+msgstr ""
 
 # from: GTK 3
 msgid "Name:"
 msgstr "Nafn:"
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Þetta er ekki gilt|skráarheiti.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][Ekki tókst að endurnefna|það.][ OK ]"
+msgstr ""
 
 # from: KDE KIO
 msgid "New Folder"
 msgstr "Ný mappa"
 
 msgid "Name of the new folder:"
-msgstr "Heiti nýju möppunnar:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Þetta er ekki gilt|möppuheiti.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][Ekki tókst að búa til|möppuna.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "Upplýsingar um skjáborð…"
+msgstr ""
 
 # from: KDE Frameworks
 msgid "Search…"
 msgstr "Leita…"
 
 msgid "New folder…"
-msgstr "Ný mappa…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Loka möppu"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Loka efsta glugga"
+msgstr ""
 
 # from: Xfce libxfce4ui
 msgid "Cycle windows"
 msgstr "Fletta í gegnum glugga"
 
 msgid "Select all items"
-msgstr "Velja öll atriði"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Stilla skráarsíu…"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Delete…"
 msgstr "Eyða…"
 
 msgid "Shut down"
-msgstr "Slökkva"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Sýna sem tákn"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Sýna sem texta"
+msgstr ""
 
 msgid "Sort by name"
-msgstr "Raða eftir nafni"
+msgstr ""
 
 msgid "Sort by type"
-msgstr "Raða eftir tegund"
+msgstr ""
 
 msgid "Sort by size"
-msgstr "Raða eftir stærð"
+msgstr ""
 
 msgid "Sort by date"
-msgstr "Raða eftir dagsetningu"
+msgstr ""
 
 msgid "No sort"
-msgstr "Engin röðun"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Aðlaga stærð"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Stilla bakgrunn…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Setja upp tákn…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Setja upp forrit…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Setja upp tæki"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Fjarlægja skjáborðstákn"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Kjörstillingar…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Uppsetning skjáborðs…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Breyta upplausn…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr "Lesa .INF-skrá…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Vista skjáborð…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Staðfesta afritun:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Staðfesta eyðingu:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Staðfesta yfirskrift:"
+msgstr ""
 
 # from: GTK 3
 msgid "Yes"
@@ -555,32 +555,32 @@ msgid "No"
 msgstr "Nei"
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "Finna skrár sem heita (* og ? tákna hvað sem er):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][Engin skrá heitir %.40s|í %.40s.][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Opnaðu fyrst glugga|möppu.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "Sýna skrár sem heita (* og ? tákna hvað sem er):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Slökkva?|Öllum forritum er lokað,|svo endurræsist Pi-tölvan.][Hætta við|Slökkva]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][Afrita %d atriði?][Hætta við|Afrita]"
-msgstr[1] "[2][Afrita %d atriði?][Hætta við|Afrita]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][Setja %d atriði í|ruslakörfuna?][Hætta við|Eyða]"
-msgstr[1] "[2][Setja %d atriði í|ruslakörfuna?][Hætta við|Eyða]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][%.30s er þegar til.|Skipta því út?][Sleppa|Skipta út]"
+msgstr ""
 
 # from: GTK 3
 msgid "Printer"
@@ -595,52 +595,52 @@ msgid "Window"
 msgstr "Gluggi"
 
 msgid "Auto"
-msgstr "Sjálfvirkt"
+msgstr ""
 
 # from: KDE Frameworks
 msgid "Normal"
 msgstr "Venjulegt"
 
 msgid "Boot status:"
-msgstr "Ræsistaða:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Sjálfgefin mappa:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Færibreyta:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Full slóð"
+msgstr ""
 
 # from: LibreOffice
 msgid "File name"
 msgstr "Skráarheiti"
 
 msgid "Arguments: ___________"
-msgstr "Viðföng: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Skjalategund: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Setja upp sem: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Harður diskur"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Disklingur"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Útskiptanlegur diskur"
+msgstr ""
 
 # from: GTK 3
 msgid "Document"
 msgstr "Skjal"
 
 msgid "RAM disk"
-msgstr "RAM-diskur"
+msgstr ""
 
 # from: GTK 3
 msgid "System"
@@ -651,44 +651,44 @@ msgid "CD-ROM"
 msgstr "CD-ROM"
 
 msgid "Icon label:"
-msgstr "Heiti tákns:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Skrár sem heita:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Sjálfgefinn skoðari"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][Prentun kemur í síðari|útgáfu.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Veldu fyrst forrit.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Veldu fyrst tákn.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][Ekki tókst að vista|skjáborðið.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][Ekki tókst að lesa skrána.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][%.30s er ekki lengur|til. Fjarlægja tákn þess?][Hætta við|Fjarlægja]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (sjálfgefið)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Enginn enn: finndu einn eða sláðu inn vistfang hans hér fyrir neðan."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "Prentröðin: %d verk"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "Prentröðin: tóm"
+msgstr ""
 
 # from: Firefox
 msgid "Make default"
@@ -711,19 +711,19 @@ msgid "Add"
 msgstr "Bæta við"
 
 msgid "Nine printers already."
-msgstr "Nú þegar níu prentarar."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Bætt við %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "Prufusíða sett í röð fyrir %.60s."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "Enginn prentari svaraði á netinu."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Sláðu inn vistfang: ipp://host/ipp/print, socket://host"
+msgstr ""
 
 # from: GTK 3
 msgid "Job"
@@ -738,54 +738,54 @@ msgid "Pages"
 msgstr "Síður"
 
 msgid "printing"
-msgstr "prentar"
+msgstr ""
 
 msgid "held"
-msgstr "í bið"
+msgstr ""
 
 msgid "failed"
-msgstr "mistókst"
+msgstr ""
 
 msgid "queued"
-msgstr "í röð"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Ekkert að prenta."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "Fleiri verk bíða á eftir þessum."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "Hætta við verk"
+msgstr ""
 
 # from: KDE KIO
 msgid "Retry"
 msgstr "Reyna aftur"
 
 msgid "Print queue"
-msgstr "Prentröð"
+msgstr ""
 
 msgid "channels"
-msgstr "rásir"
+msgstr ""
 
 # from: LibreOffice
 msgid "of"
 msgstr "af"
 
 msgid "streams playing"
-msgstr "straumar í spilun"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "Í gangi: SOUND.PRG blandar hljóð forritanna."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Ekki í gangi: fyrsta forritið sem spilar hljóð ræsir það."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Úttak: heyrnartólatengið."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Úttak: ekkert (ekkert heyrnartólatengi hér)."
+msgstr ""
 
 # a script opened: shown, edited or run
 # from: Xfce xfwm4
@@ -809,97 +809,97 @@ msgid "Next"
 msgstr "Næsta"
 
 msgid "Page %d of %d"
-msgstr "Síða %d af %d"
+msgstr ""
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Skeljarskrifta: sýna, breyta eða keyra?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Runuskrá: sýna, breyta eða keyra?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][%s er ekki uppsett:|það keyrir þessa skriftu.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Notepad er ekki|uppsett.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Forrit á heima í eigin möppu:|C:\\APPS\\%.30s.|Setja það upp sem forrit?][Hætta við|Setja upp]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][%.30s er þegar uppsett.|Skipta því út?][Hætta við|Skipta út]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][C:\\APPS\\%.30s|er uppsett.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][%.30s er ekki forrit:|það er knippi NAME.gbx með|NAME.PRG, mappa með því,|eða keyrsluskrá.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][%.30s er forrit.|Setja það upp í Forritum,|eða opna það þar sem það er?][Hætta við|Opna|Setja upp]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][%.30s getur ekki verið|heiti forrits.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][Ekki tókst að setja|%.30s upp í C:\\APPS.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s er ekki undirritað:|ekkert segir hver gerði það,|eða að því sé óbreytt.|Setja það samt upp?][Hætta við|Setja upp]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s er undirritað með|lykli sem þessi tölva|treystir ekki.|Setja það samt upp?][Hætta við|Setja upp]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][%.30s passar ekki við|undirskrift sína: því var|breytt eftir undirritun.|Það er ekki sett upp.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][%.30s þarf nýrri útgáfu|af GemX: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX útg. π (%s),|endurskoðun %s||GEM-skjáborðið, 64-bita,|fyrir Raspberry Pi 3][ OK |Þakkir]"
+msgstr ""
 
 # from: GTK 3
 msgid "Credits"
 msgstr "Framlög"
 
 msgid "Keep in Dock"
-msgstr "Halda í Dock"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Fjarlægja úr Dock"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Litur skjáborðs"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "Sjálfgefið í þema"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "Dempað ST-grænt"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Steinblátt"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Stálgrátt"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Miðnæturblátt"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "Klassískt ST-grænt"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "Útgáfa %s, endurskoðun %s"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "GEM-skjáborðið, 64-bita, á NetBSD"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Fjarinnskráning (SSH)"
+msgstr ""
 
 # from: GNOME Settings
 msgid "On"
@@ -911,58 +911,58 @@ msgstr "Nota ekki"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Tímabelti"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "Vélarinnar, fyrir alla: beðið er um lykilorð stjórnanda."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "til að breyta tímabelti vélarinnar"
+msgstr ""
 
 # from: GNOME Settings
 msgid "More…"
 msgstr "Meira…"
 
 msgid "Compress"
-msgstr "Þjappa"
+msgstr ""
 
 # from: GTK 3
 msgid "Archive"
 msgstr "Safnskrá"
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Veldu fyrst skrár eða|möppur í glugga.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][Ekkert þjöppunarforrit|(bsdtar) á þessari vél.][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][Safnskráin var ekki búin til.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Kóðasíður"
+msgstr ""
 
 msgid "United States"
-msgstr "Bandaríkin"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "Vestur-Evrópa"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Mið-Evrópa"
+msgstr ""
 
 # from: GTK 3
 msgid "Arabic"
 msgstr "Arabísk skrift"
 
 msgid "Text and file names: UTF-8"
-msgstr "Texti og skráaheiti: UTF-8"
+msgstr ""
 
 msgid "Baltic"
-msgstr "Eystrasalts"
+msgstr ""
 
 msgid "South Europe"
-msgstr "Suður-Evrópa"
+msgstr ""
 
 # from: GTK 3
 msgid "Cyrillic"
@@ -985,4 +985,4 @@ msgid "Belarusian"
 msgstr "Búlgarskt"
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (ekkert Atari-stafasett fyrir þetta tungumál)"
+msgstr ""

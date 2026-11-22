@@ -1,4 +1,4 @@
-# GemX -- the desktop domain in Silesian: the Desktop's strings, translated.
+# GemX -- the desktop domain in Silesian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -11,37 +11,37 @@ msgid "Desktop"
 msgstr "Biōrko"
 
 msgid "Console"
-msgstr "Kōnsola"
+msgstr ""
 
 msgid "Trash"
-msgstr "Kosz"
+msgstr ""
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d elymynt"
-msgstr[1] " %d elymynty"
-msgstr[2] " %d elymyntōw"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][Niy ma wiyncyj ôkyn: nojprzōd|zawrzij jedno.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Katalogu niy idzie wrazić|do niego samego.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Je tam już elymynt|ô takim mianie.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][Niy szło tego tam|przeniyś ani skopiować.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "Zainstalować %s?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "Zastōmpić %s tōm wersyjōm?"
+msgstr ""
 
 msgid "Remove %s?"
-msgstr "Wyciepnōńć %s?"
+msgstr ""
 
 # from: LibreOffice
 msgid "Cancel"
@@ -56,52 +56,52 @@ msgid "Install"
 msgstr "Instalacyjo"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Aplikacyje instaluje sie|i wyciepuje ino na samym|urzōndzyniu.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][Aplikacyjo to je katalog:|sōm zbiōr sie niy instaluje.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][Katalog aplikacyje mŏ|jeji program ô tym samym|mianie co katalog|(NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][Niy szło zainstalować.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][Wyciepnōńć %.30s?|Sztelōnki i zbiory we|C:\\USER\\APPS\\ ôstanōm,|jeźli niy wyciepiesz wszyjstkigo.][Pociep|Wyciep|Wszyjsko]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][Niy szło wyciepnōńć.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][Kosz je prōżny.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Wyprōżnić kosz?|Jego %d elymynt bydzie|skasowany.][Pociep|Skasuj]"
-msgstr[1] "[2][Wyprōżnić kosz?|Jego %d elymynty bydōm|skasowane.][Pociep|Skasuj]"
-msgstr[2] "[2][Wyprōżnić kosz?|Jego %d elymyntōw bydzie|skasowanych.][Pociep|Skasuj]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Program GEM z Atari ST|robi pod GEM68, kery|przidzie w niyskorszyj wersyje.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][Niy szło uruchōmić|programu.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][Niy szło uruchōmić|ôkna kōnsole.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Żodno aplikacyjo niy ôtwiyro|tego dokumyntu.][ OK ]"
+msgstr ""
 
 msgid "Appearance"
-msgstr "Wyglōnd"
+msgstr ""
 
 msgid "Theme"
-msgstr "Motyw"
+msgstr ""
 
 msgid "Light or dark"
-msgstr "Jasny abo ciymny"
+msgstr ""
 
 # from: LibreOffice
 msgid "Light"
@@ -152,7 +152,7 @@ msgid "Purple"
 msgstr "Purpurowy"
 
 msgid "Slate"
-msgstr "Łupkowy"
+msgstr ""
 
 # from: LibreOffice
 msgid "Accent"
@@ -167,7 +167,7 @@ msgid "Russian"
 msgstr "Ruski"
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
 # from: LibreOffice
 msgid "Turkish"
@@ -178,106 +178,106 @@ msgid "Number:"
 msgstr "Wielość:"
 
 msgid "Money:"
-msgstr "Pijōndze:"
+msgstr ""
 
 # from: LibreOffice
 msgid "Date and time:"
 msgstr "Data i godzina:"
 
 msgid "Its address by DHCP, when it starts."
-msgstr "Adresa z DHCP, przi uruchōmiyniu."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "Szczegōły pokŏże niyskorszo wersyjo."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "32-bitowo farba"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "Podug zbioru ASSIGN.SYS systymu GEM"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Jeszcze niy ma: klangowy serwer przidzie w niyskorszyj wersyje."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Jeszcze niy ma: durkowanie przidzie w niyskorszyj wersyje."
+msgstr ""
 
 msgid "Network"
-msgstr "Nec"
+msgstr ""
 
 msgid "Screen"
-msgstr "Ekran"
+msgstr ""
 
 msgid "Sound"
-msgstr "Klang"
+msgstr ""
 
 msgid "Locale"
-msgstr "Regiōn i gŏdka"
+msgstr ""
 
 # from: LibreOffice
 msgid "Keyboard"
 msgstr "Tastatura"
 
 msgid "Printers"
-msgstr "Durkarki"
+msgstr ""
 
 msgid "Connection"
-msgstr "Połōnczynie"
+msgstr ""
 
 msgid "The machine's name"
-msgstr "Miano kōmputra"
+msgstr ""
 
 msgid "Set"
-msgstr "Nasztaluj"
+msgstr ""
 
 msgid "Now"
-msgstr "Terŏz"
+msgstr ""
 
 msgid "At GEM's next start"
-msgstr "Przi nastympnym uruchōmiyniu GEM"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "Bufer ôbrazu firmware, ekran GEM systymu GemX."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "GEMVDI.PRG nasztaluje to przi nastympnym uruchōmiyniu GEM."
+msgstr ""
 
 msgid "The sound server"
-msgstr "Klangowy serwer"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "Motyw, jasny abo ciymny, i akcyntowo farba."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Wyglōnd…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Gŏdka i regiōn"
+msgstr ""
 
 msgid "Formats"
-msgstr "Formaty"
+msgstr ""
 
 msgid "The Atari ST programs' character set"
-msgstr "Zestŏw znakōw programōw Atari ST"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "Programy uruchōmiōne ôd terŏz bydōm ich używać."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Klawiatury"
+msgstr ""
 
 # from: LibreOffice
 msgid "Add…"
 msgstr "Przidej…"
 
 msgid "The one chosen is in force, for every program."
-msgstr "Ôbrano działo zaroz, we wszyjskich programach."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Shift: nastympno klawiatura."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Sprōbuj:"
+msgstr ""
 
 # from: LibreOffice
 msgid "Close"
@@ -300,80 +300,80 @@ msgid "Options"
 msgstr "Ôpcyje"
 
 msgid "Information…"
-msgstr "Informacyje…"
+msgstr ""
 
 # from: LibreOffice
 msgid "Open"
 msgstr "Ôtwōrz"
 
 msgid "Info/Rename…"
-msgstr "Info/zmiyń miano…"
+msgstr ""
 
 msgid "New Folder…"
-msgstr "Nowy katalog…"
+msgstr ""
 
 msgid "Close window"
-msgstr "Zawrzij ôkno"
+msgstr ""
 
 # from: LibreOffice
 msgid "Format…"
 msgstr "Format…"
 
 msgid "To Output"
-msgstr "Idź do wyjścio"
+msgstr ""
 
 msgid "Quit"
-msgstr "Zakōńcz"
+msgstr ""
 
 msgid "Show contents"
-msgstr "Pokŏż zawartość"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Wyprōżnij kosz"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Pokŏż jako ikōny"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Pokŏż jako tekst"
+msgstr ""
 
 # from: Firefox
 msgid "Sort by Name"
 msgstr "Sortuj podug miana"
 
 msgid "Sort by Date"
-msgstr "Sortuj podug datōmu"
+msgstr ""
 
 msgid "Sort by Size"
-msgstr "Sortuj podug srogości"
+msgstr ""
 
 msgid "Sort by Type"
-msgstr "Sortuj podug zorty"
+msgstr ""
 
 # from: Firefox
 msgid "Settings…"
 msgstr "Nasztalowania…"
 
 msgid "Print queue…"
-msgstr "Kolejka durku…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Wpisz polecynia"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|pulpit GEM||GemX i GEM, 64-bitowy,|dlŏ Raspberry Pi][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][Niy ma wyjścio do pokŏzanio:|żodno kōnsola niy je ôtwarto.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Zakōńczyć Pulpit?|Wszyjske programy bydōm|zakōńczōne.][Zakōńcz|Pociep]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Nojprzōd ôbier zbiōr|abo katalog.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][Napyndy i kosz niy majōm|miana do zmiany.][ OK ]"
+msgstr ""
 
 # from: LibreOffice
 msgid "Type:"
@@ -388,146 +388,146 @@ msgid "Folder"
 msgstr "Katalog"
 
 msgid "Program"
-msgstr "Program"
+msgstr ""
 
 msgid "In:"
-msgstr "Położynie:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "Zawiyrŏ %d elymynt"
-msgstr[1] "Zawiyrŏ %d elymynty"
-msgstr[2] "Zawiyrŏ %d elymyntōw"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 # from: LibreOffice
 msgid "Size:"
 msgstr "Srogość:"
 
 msgid "bytes"
-msgstr "bajtōw"
+msgstr ""
 
 msgid "Changed:"
-msgstr "Zmiyniōne:"
+msgstr ""
 
 msgid "Info/Rename"
-msgstr "Info/zmiyń miano"
+msgstr ""
 
 # from: LibreOffice
 msgid "Name:"
 msgstr "Miano:"
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Zbiōr niy może mieć|takigo miana.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][Niy szło zmiynić miana.][ OK ]"
+msgstr ""
 
 msgid "New Folder"
-msgstr "Nowy katalog"
+msgstr ""
 
 msgid "Name of the new folder:"
-msgstr "Miano nowego katalogu:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Katalog niy może mieć|takigo miana.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][Niy szło stworzić|katalogu.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "Ô pulpicie…"
+msgstr ""
 
 # from: LibreOffice
 msgid "Search…"
 msgstr "Szukej…"
 
 msgid "New folder…"
-msgstr "Nowy katalog…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Zawrzij katalog"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Zawrzij wiyrchnie ôkno"
+msgstr ""
 
 msgid "Cycle windows"
-msgstr "Przełōnczej ôkna"
+msgstr ""
 
 msgid "Select all items"
-msgstr "Ôbier wszyjsko"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Nasztaluj maska zbiorōw…"
+msgstr ""
 
 # from: LibreOffice
 msgid "Delete…"
 msgstr "Skasuj…"
 
 msgid "Shut down"
-msgstr "Wyłōncz"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Jako ikōny"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Jako tekst"
+msgstr ""
 
 msgid "Sort by name"
-msgstr "Podug miana"
+msgstr ""
 
 msgid "Sort by type"
-msgstr "Podug zorty"
+msgstr ""
 
 msgid "Sort by size"
-msgstr "Podug srogości"
+msgstr ""
 
 msgid "Sort by date"
-msgstr "Podug datōmu"
+msgstr ""
 
 msgid "No sort"
-msgstr "Bez sortowanio"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Dopasuj srogość"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Nasztaluj tło…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Zainstaluj ikōna…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Zainstaluj aplikacyjo…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Zainstaluj urzōndzynia"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Wyciep ikōna z pulpitu"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Sztelōnki…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Kōnfiguracyjo pulpitu…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Zmiyń rozdzielczość…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr "Wczytej zbiōr .INF…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Spamiyntej pulpit…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Potwierdzanie kopiowanio:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Potwierdzanie kasowanio:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Potwierdzanie nadpisowanio:"
+msgstr ""
 
 # from: LibreOffice
 msgid "Yes"
@@ -538,150 +538,150 @@ msgid "No"
 msgstr "Niy"
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "Znojdź zbiory ô mianie (* i ? ôznaczajōm dowolne znaki):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][Żodyn zbiōr niy nazywo sie|%.40s we %.40s.][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Nojprzōd ôtwōrz ôkno|katalogu.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "Pokŏż zbiory ô mianie (* i ? ôznaczajōm dowolne znaki):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Wyłōnczyć?|Wszyjske programy bydōm zakōńczōne,|a potym Pi uruchōmi sie zaś.][Pociep|Wyłōncz]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][Skopiować %d elymynt?][Pociep|Kopiuj]"
-msgstr[1] "[2][Skopiować %d elymynty?][Pociep|Kopiuj]"
-msgstr[2] "[2][Skopiować %d elymyntōw?][Pociep|Kopiuj]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][Przeniyś %d elymynt do kosza?][Pociep|Skasuj]"
-msgstr[1] "[2][Przeniyś %d elymynty do kosza?][Pociep|Skasuj]"
-msgstr[2] "[2][Przeniyś %d elymyntōw do kosza?][Pociep|Skasuj]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][%.30s już tu je.|Zastōmpić?][Pōmiń|Zastōmp]"
+msgstr ""
 
 # from: LibreOffice
 msgid "Printer"
 msgstr "Durkarka"
 
 msgid "Icon:"
-msgstr "Ikōna:"
+msgstr ""
 
 # from: Firefox
 msgid "Window"
 msgstr "Ôkno"
 
 msgid "Auto"
-msgstr "Autōmatycznie"
+msgstr ""
 
 # from: LibreOffice
 msgid "Normal"
 msgstr "Normalno"
 
 msgid "Boot status:"
-msgstr "Sztatus sztartu:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Katalog:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Parameter:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Połno drōga"
+msgstr ""
 
 # from: LibreOffice
 msgid "File name"
 msgstr "Miano zbioru"
 
 msgid "Arguments: ___________"
-msgstr "Argumynty: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Zorta dokumyntu: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Zainstaluj jako: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Twardy dysk"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Dyskietka"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Wymiynny dysk"
+msgstr ""
 
 # from: LibreOffice
 msgid "Document"
 msgstr "Dokumynt"
 
 msgid "RAM disk"
-msgstr "Dysk RAM"
+msgstr ""
 
 # from: LibreOffice
 msgid "System"
 msgstr "Systym"
 
 msgid "CD-ROM"
-msgstr "CD-ROM"
+msgstr ""
 
 msgid "Icon label:"
-msgstr "Etyketa ikōny:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Zbiory ô mianie:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Wychodno przeglōndarka"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][Durkowanie przidzie|w niyskorszyj wersyje.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Nojprzōd ôbier program.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Nojprzōd ôbier ikōna.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][Niy szło spamiyntać|pulpitu.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][Niy szło wczytać|tego zbioru.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][%.30s już niy ma.|Wyciepnōńć jego ikōna?][Pociep|Wyciep]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (wychodno)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Jeszcze żodnyj: znojdź jakŏ abo wpisz niżyj jeji adresa."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "Kolejka: %d zadań"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "Kolejka: prōżno"
+msgstr ""
 
 # from: Firefox
 msgid "Make default"
 msgstr "Nasztaluj za bazowo"
 
 msgid "Test page"
-msgstr "Testowo strōna"
+msgstr ""
 
 msgid "Find…"
-msgstr "Znojdź…"
+msgstr ""
 
 # from: LibreOffice
 msgid "Address:"
@@ -692,22 +692,22 @@ msgid "Add"
 msgstr "Przidej"
 
 msgid "Nine printers already."
-msgstr "Już dziewiyńć durkarek."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Przidano %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "Testowo strōna we kolejce dlŏ %.60s."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "Żodno durkarka niy ôdpedziała we necu."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Wpisz adresa: ipp://host/ipp/print, socket://host"
+msgstr ""
 
 msgid "Job"
-msgstr "Zadanie"
+msgstr ""
 
 # from: LibreOffice
 msgid "State"
@@ -718,54 +718,54 @@ msgid "Pages"
 msgstr "Strōny"
 
 msgid "printing"
-msgstr "durkuje"
+msgstr ""
 
 msgid "held"
-msgstr "zastawiōne"
+msgstr ""
 
 msgid "failed"
-msgstr "niyudane"
+msgstr ""
 
 msgid "queued"
-msgstr "we kolejce"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Niy ma co durkować."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "Po nich czekajōm dalsze zadania."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "Pociep zadanie"
+msgstr ""
 
 # from: LibreOffice
 msgid "Retry"
 msgstr "Powtōrz prōba"
 
 msgid "Print queue"
-msgstr "Kolejka durku"
+msgstr ""
 
 msgid "channels"
-msgstr "kanały"
+msgstr ""
 
 # from: LibreOffice
 msgid "of"
 msgstr "srogości"
 
 msgid "streams playing"
-msgstr "grajōncych strumiyni"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "Działo: SOUND.PRG miyszŏ klang programōw."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Niy działo: uruchōmio go pierwszy program, kery grŏ klang."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Wyjście: gniŏzdo suchawek."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Wyjście: żŏdne (niy ma sam gniŏzda suchawek)."
+msgstr ""
 
 # a script opened: shown, edited or run
 # from: LibreOffice
@@ -781,103 +781,103 @@ msgid "Run"
 msgstr "Ôtwōrz"
 
 msgid "Previous"
-msgstr "Poprzednio"
+msgstr ""
 
 # from: Firefox
 msgid "Next"
 msgstr "Dalij"
 
 msgid "Page %d of %d"
-msgstr "Strōna %d z %d"
+msgstr ""
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Skrypt powłoki: pokŏzać, edytować abo uruchōmić?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Zbiōr wsadowy: pokŏzać, edytować abo uruchōmić?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][%s niy je zainstalowany:|to ôn uruchōmio tyn skrypt.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Notepad niy je|zainstalowany.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Program musi być we swojim|katalogu: C:\\APPS\\%.30s.|Zainstalować jako aplikacyjo?][Pociep|Zainstaluj]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][%.30s je już zainstalowany.|Zastōmpić?][Pociep|Zastōmp]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][C:\\APPS\\%.30s|je zainstalowany.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][%.30s niy je aplikacyjōm:|to je paket NAME.gbx|z NAME.PRG, katalog z nim|abo program.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][%.30s to je aplikacyjo.|Zainstalować w Aplikacyjach,|abo ôtworzić tam, kaj je?][Pociep|Ôtwōrz|Zainstaluj]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][%.30s niy może być|mianym aplikacyje.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][Niy szło zainstalować|%.30s we C:\\APPS.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s niy je podpisany:|nic niy gŏdŏ, fto go zrobiōł,|ani że je taki, jak go zrobiyli.|Zainstalować mimo to?][Pociep|Zainstaluj]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s je podpisany kluczym,|kerymu tyn kōmputer niy ufŏ.|Zainstalować mimo to?][Pociep|Zainstaluj]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][%.30s niy pasuje do swojigo|podpisu: zmiyniōno go po|podpisaniu. Niy ôstoł|zainstalowany.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][%.30s potrzebuje nowszego|GemX: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX wer. π (%s),|rewizyjo %s||Pulpit GEM, 64-bitowy,|dlŏ Raspberry Pi 3][ OK |Podziynki]"
+msgstr ""
 
 msgid "Credits"
-msgstr "Podziynkowania"
+msgstr ""
 
 msgid "Keep in Dock"
-msgstr "Ôstŏw w Docku"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Wyciep z Docka"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Farba pulpitu"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "Wychodno motywu"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "Stōnowano zieliń ST"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Łupkowy modry"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Stalowoszary"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Modry połnocy"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "Klasyczno zieliń ST"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "Wersyjo %s, rewizyjo %s"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "Pulpit GEM, 64-bitowy, na NetBSD"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Zdalne logowanie (SSH)"
+msgstr ""
 
 # from: LibreOffice
 msgid "On"
@@ -889,57 +889,57 @@ msgstr "Zastawiōny"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Czasowo strefa"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "Kōmputra, dlŏ wszyjskich: trza hasła administratora."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "coby zmiynić czasowo strefa kōmputra"
+msgstr ""
 
 # from: LibreOffice
 msgid "More…"
 msgstr "Wiyncyj…"
 
 msgid "Compress"
-msgstr "Kōmpresuj"
+msgstr ""
 
 msgid "Archive"
-msgstr "Archiwum"
+msgstr ""
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Nojprzōd ôbier zbiory|abo katalogi we ôknie.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][Niy ma programu archiwizujōncego|(bsdtar) na tym kōmputrze.][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][Archiwum niy ôstało|stworzōne.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Kodowe strōny"
+msgstr ""
 
 msgid "United States"
-msgstr "Zjednoczōne Sztaty"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "Zachodnio Europa"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Postrzodkowo Europa"
+msgstr ""
 
 # from: LibreOffice
 msgid "Arabic"
 msgstr "Arabski"
 
 msgid "Text and file names: UTF-8"
-msgstr "Teksty i miana zbiorōw: UTF-8"
+msgstr ""
 
 msgid "Baltic"
-msgstr "Bałtycke"
+msgstr ""
 
 msgid "South Europe"
-msgstr "Połedniowo Europa"
+msgstr ""
 
 # from: LibreOffice
 msgid "Cyrillic"
@@ -962,4 +962,4 @@ msgid "Belarusian"
 msgstr "Biołoruski"
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (niy ma zestawu Atari dlŏ tyj gŏdki)"
+msgstr ""

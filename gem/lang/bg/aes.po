@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Bulgarian: the AES's strings, translated.
+# GemX -- the aes domain in Bulgarian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,40 +7,40 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "This file was not found."
-msgstr "Файлът не е намерен."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Папката не е намерена."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Отворени са твърде|много файлове."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Файлът не може да бъде|записан или достъпен."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Няма достатъчно памет|за това."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Неправилна среда."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Това не е програма, която|тази система може да изпълни."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Няма такъв диск."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Текущата папка не може|да бъде премахната."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Няма повече файлове."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "Възникна грешка|в GEMDOS."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(грешка на GEMDOS %d)][Отказ]"
+msgstr ""
 
 # from: GTK 3
 msgid "Cancel"
@@ -51,13 +51,13 @@ msgid "OK"
 msgstr "Добре"
 
 msgid "Directory:"
-msgstr "Директория:"
+msgstr ""
 
 msgid "Selection:"
-msgstr "Избор:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Изберете файл"
+msgstr ""
 
 # from: GTK 3
 msgid "Font"
@@ -73,7 +73,7 @@ msgstr "Шрифтове"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Принтер:"
+msgstr ""
 
 # from: Gnumeric
 msgid "File:"
@@ -96,14 +96,14 @@ msgid "From"
 msgstr "От"
 
 msgid "to"
-msgstr "до"
+msgstr ""
 
 # from: GTK 3
 msgid "Copies:"
 msgstr "Разпечатки:"
 
 msgid "Paper:"
-msgstr "Хартия:"
+msgstr ""
 
 # from: GTK 3
 msgid "Orientation:"
@@ -118,45 +118,45 @@ msgid "Landscape"
 msgstr "Хоризонтална"
 
 msgid "Colour:"
-msgstr "Цвят:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Цветно"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Grey"
 msgstr "Сив"
 
 msgid "Quality:"
-msgstr "Качество:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Страни:"
+msgstr ""
 
 msgid "One side"
-msgstr "Едностранно"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Двустранно, дълъг ръб"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Двустранно, къс ръб"
+msgstr ""
 
 # from: GTK 3
 msgid "Print"
 msgstr "Печат"
 
 msgid "Page setup"
-msgstr "Настройка на страницата"
+msgstr ""
 
 msgid "PDF file"
-msgstr "Файл PDF"
+msgstr ""
 
 msgid "No printer"
-msgstr "Няма принтер"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Печат във файл PDF"
+msgstr ""
 
 # from: GTK 3
 msgid "Calculator"
@@ -168,10 +168,10 @@ msgstr " Калкулатор "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "Относно %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Конзола"
+msgstr ""
 
 # from: GTK 3
 msgid "File"
@@ -183,39 +183,39 @@ msgstr "Спиране на програмата"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 msgid "Connected to the network"
-msgstr "Свързан към мрежата"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Не е свързан към мрежа"
+msgstr ""
 
 msgid "wired"
-msgstr "кабелна"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Безжична мрежа"
 
 msgid "not connected"
-msgstr "не е свързан"
+msgstr ""
 
 msgid "no address"
-msgstr "няма адрес"
+msgstr ""
 
 msgid "signal"
-msgstr "сигнал"
+msgstr ""
 
 # from: Debian Installer
 msgid "Gateway:"
 msgstr "Шлюз:"
 
 msgid "Name servers:"
-msgstr "Сървъри за имена:"
+msgstr ""
 
 msgid "am"
-msgstr "пр.об."
+msgstr ""
 
 msgid "pm"
-msgstr "сл.об."
+msgstr ""
 
 # from: GTK 3
 msgid "Volume"
@@ -226,4 +226,4 @@ msgid "Mute"
 msgstr "Заглушаване"
 
 msgid "No sound device"
-msgstr "Няма звуково устройство"
+msgstr ""

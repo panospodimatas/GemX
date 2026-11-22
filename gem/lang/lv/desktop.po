@@ -1,4 +1,4 @@
-# GemX -- the desktop domain in Latvian: the Desktop's strings, translated.
+# GemX -- the desktop domain in Latvian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -11,7 +11,7 @@ msgid "Desktop"
 msgstr "Darbvirsma"
 
 msgid "Console"
-msgstr "Konsole"
+msgstr ""
 
 # from: GTK 3
 msgid "Trash"
@@ -19,27 +19,27 @@ msgstr "Miskaste"
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d vienums"
-msgstr[1] " %d vienumi"
-msgstr[2] " %d vienumu"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][Vairāk logu nav: vispirms|aizveriet kādu.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Mapi nevar ievietot|tajā pašā mapē.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Tur jau ir vienums ar|tādu nosaukumu.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][To nevarēja tur|pārvietot vai kopēt.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "Instalēt %s?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "Aizstāt %s ar šo versiju?"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Remove %s?"
@@ -58,43 +58,43 @@ msgid "Install"
 msgstr "Instalēt"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Lietotnes instalē un|noņem tikai pašā|ierīcē.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][Lietotne ir mape:|fails netiek instalēts.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][Lietotnes mapē ir tās|programma, nosaukta tāpat|kā mape (NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][To nevarēja instalēt.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][Noņemt %.30s?|Tās iestatījumi un faili|mapē C:\\USER\\APPS\\ paliek,|ja vien nenoņemat visu.][Atcelt|Noņemt|Noņemt visu]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][To nevarēja noņemt.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][Miskaste ir tukša.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Iztukšot miskasti?|Tās %d vienums tiks|dzēsts.][Atcelt|Dzēst]"
-msgstr[1] "[2][Iztukšot miskasti?|Tās %d vienumi tiks|dzēsti.][Atcelt|Dzēst]"
-msgstr[2] "[2][Iztukšot miskasti?|Tās %d vienumu tiks|dzēsts.][Atcelt|Dzēst]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Atari ST GEM programma|darbojas GEM68, kas būs|pieejams vēlākā versijā.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][Programmu nevarēja|palaist.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][Konsoles logu nevarēja|palaist.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Neviena lietotne neatver|šo dokumentu.][ OK ]"
+msgstr ""
 
 # from: Geany
 msgid "Appearance"
@@ -105,7 +105,7 @@ msgid "Theme"
 msgstr "Motīvs"
 
 msgid "Light or dark"
-msgstr "Gaišs vai tumšs"
+msgstr ""
 
 # from: Xfce Settings
 msgid "Light"
@@ -172,7 +172,7 @@ msgid "Russian"
 msgstr "Krievu"
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
 # from: Geany
 msgid "Turkish"
@@ -183,29 +183,29 @@ msgid "Number:"
 msgstr "Skaits:"
 
 msgid "Money:"
-msgstr "Nauda:"
+msgstr ""
 
 # from: LibreOffice
 msgid "Date and time:"
 msgstr "Datums un laiks:"
 
 msgid "Its address by DHCP, when it starts."
-msgstr "Adrese no DHCP, startējot."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "Sīkāka informācija būs vēlākā versijā."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "32 bitu krāsas"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "Kā norādīts GEM ASSIGN.SYS"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Vēl nav: skaņas serveris būs vēlākā versijā."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Vēl nav: drukāšana būs vēlākā versijā."
+msgstr ""
 
 # from: GTK 3
 msgid "Network"
@@ -220,7 +220,7 @@ msgid "Sound"
 msgstr "Skaņa"
 
 msgid "Locale"
-msgstr "Reģions un valoda"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Keyboard"
@@ -235,7 +235,7 @@ msgid "Connection"
 msgstr "Savienojums"
 
 msgid "The machine's name"
-msgstr "Datora nosaukums"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Set"
@@ -246,51 +246,51 @@ msgid "Now"
 msgstr "Tagad"
 
 msgid "At GEM's next start"
-msgstr "Nākamajā GEM startēšanā"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "Aparātprogrammatūras kadrbuferis, GemX GEM ekrāns."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "GEMVDI.PRG to iestata nākamajā GEM startēšanā."
+msgstr ""
 
 msgid "The sound server"
-msgstr "Skaņas serveris"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "Motīvs, gaišs vai tumšs, un akcenta krāsa."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Izskats…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Valoda un reģions"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Formats"
 msgstr "Formāti"
 
 msgid "The Atari ST programs' character set"
-msgstr "Atari ST programmu rakstzīmju kopa"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "No šī brīža palaistās programmas izmanto šos."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Tastatūras"
+msgstr ""
 
 # from: KDE KIO
 msgid "Add…"
 msgstr "Pievienot…"
 
 msgid "The one chosen is in force, for every program."
-msgstr "Izvēlētā darbojas uzreiz visās programmās."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Shift: nākamā tastatūra."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Izmēģiniet:"
+msgstr ""
 
 # from: GTK 3
 msgid "Close"
@@ -313,14 +313,14 @@ msgid "Options"
 msgstr "Opcijas"
 
 msgid "Information…"
-msgstr "Informācija…"
+msgstr ""
 
 # from: GTK 3
 msgid "Open"
 msgstr "Atvērt"
 
 msgid "Info/Rename…"
-msgstr "Info/pārdēvēt…"
+msgstr ""
 
 # from: KDE KIO
 msgid "New Folder…"
@@ -335,23 +335,23 @@ msgid "Format…"
 msgstr "Formāts…"
 
 msgid "To Output"
-msgstr "Uz izvadi"
+msgstr ""
 
 # from: GTK 3
 msgid "Quit"
 msgstr "Iziet"
 
 msgid "Show contents"
-msgstr "Rādīt saturu"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Iztukšot miskasti"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Rādīt kā ikonas"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Rādīt kā tekstu"
+msgstr ""
 
 # from: Geany
 msgid "Sort by Name"
@@ -374,25 +374,25 @@ msgid "Settings…"
 msgstr "Iestatījumi…"
 
 msgid "Print queue…"
-msgstr "Drukas rinda…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Ievadīt komandas"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|GEM darbvirsma||GemX un GEM, 64 bitu,|Raspberry Pi datoram][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][Nav izvades, ko rādīt:|neviena konsole nav atvērta.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Iziet no darbvirsmas?|Visas programmas tiks beigtas.][Iziet|Atcelt]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Vispirms atlasiet failu|vai mapi.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][Diskam un miskastei nav|maināma nosaukuma.][ OK ]"
+msgstr ""
 
 # from: GTK 3
 msgid "Type:"
@@ -411,13 +411,13 @@ msgid "Program"
 msgstr "Programma"
 
 msgid "In:"
-msgstr "Atrašanās vieta:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "Satur %d vienumu"
-msgstr[1] "Satur %d vienumus"
-msgstr[2] "Satur %d vienumu"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 # from: GTK 3
 msgid "Size:"
@@ -432,126 +432,126 @@ msgid "Changed:"
 msgstr "Mainīts:"
 
 msgid "Info/Rename"
-msgstr "Info/pārdēvēt"
+msgstr ""
 
 # from: GTK 3
 msgid "Name:"
 msgstr "Nosaukums:"
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Tas nav derīgs faila|nosaukums.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][To nevarēja pārdēvēt.][ OK ]"
+msgstr ""
 
 # from: KDE KIO
 msgid "New Folder"
 msgstr "Jauna mape"
 
 msgid "Name of the new folder:"
-msgstr "Jaunās mapes nosaukums:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Tas nav derīgs mapes|nosaukums.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][Mapi nevarēja izveidot.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "Darbvirsmas informācija…"
+msgstr ""
 
 # from: KDE Frameworks
 msgid "Search…"
 msgstr "Meklēt…"
 
 msgid "New folder…"
-msgstr "Jauna mape…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Aizvērt mapi"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Aizvērt augšējo logu"
+msgstr ""
 
 # from: Xfce libxfce4ui
 msgid "Cycle windows"
 msgstr "Pārslēgt logus pēc kārtas"
 
 msgid "Select all items"
-msgstr "Atlasīt visus vienumus"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Iestatīt failu masku…"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Delete…"
 msgstr "Dzēst…"
 
 msgid "Shut down"
-msgstr "Izslēgt"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Rādīt kā ikonas"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Rādīt kā tekstu"
+msgstr ""
 
 msgid "Sort by name"
-msgstr "Kārtot pēc nosaukuma"
+msgstr ""
 
 msgid "Sort by type"
-msgstr "Kārtot pēc tipa"
+msgstr ""
 
 msgid "Sort by size"
-msgstr "Kārtot pēc izmēra"
+msgstr ""
 
 msgid "Sort by date"
-msgstr "Kārtot pēc datuma"
+msgstr ""
 
 msgid "No sort"
-msgstr "Nekārtot"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Pielāgot izmēru"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Iestatīt fonu…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Instalēt ikonu…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Instalēt lietotni…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Instalēt ierīces"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Noņemt darbvirsmas ikonu"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Preferences…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Darbvirsmas konfigurācija…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Mainīt izšķirtspēju…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr "Lasīt .INF failu…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Saglabāt darbvirsmu…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Apstiprināt kopēšanu:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Apstiprināt dzēšanu:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Apstiprināt pārrakstīšanu:"
+msgstr ""
 
 # from: GTK 3
 msgid "Yes"
@@ -562,34 +562,34 @@ msgid "No"
 msgstr "Nē"
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "Atrast failus ar nosaukumu (* un ? aizstāj jebko):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][Nav faila %.40s|mapē %.40s.][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Vispirms atveriet mapes|logu.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "Rādīt failus ar nosaukumu (* un ? aizstāj jebko):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Izslēgt?|Visas programmas tiks beigtas,|tad Pi restartēsies.][Atcelt|Izslēgt]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][Kopēt %d vienumu?][Atcelt|Kopēt]"
-msgstr[1] "[2][Kopēt %d vienumus?][Atcelt|Kopēt]"
-msgstr[2] "[2][Kopēt %d vienumu?][Atcelt|Kopēt]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][Ievietot %d vienumu|miskastē?][Atcelt|Dzēst]"
-msgstr[1] "[2][Ievietot %d vienumus|miskastē?][Atcelt|Dzēst]"
-msgstr[2] "[2][Ievietot %d vienumu|miskastē?][Atcelt|Dzēst]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][%.30s jau ir tur.|Aizstāt to?][Izlaist|Aizstāt]"
+msgstr ""
 
 # from: GTK 3
 msgid "Printer"
@@ -604,52 +604,52 @@ msgid "Window"
 msgstr "Logs"
 
 msgid "Auto"
-msgstr "Automātiski"
+msgstr ""
 
 # from: KDE Frameworks
 msgid "Normal"
 msgstr "Normāls"
 
 msgid "Boot status:"
-msgstr "Sāknēšanas statuss:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Noklusējuma mape:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Parametrs:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Pilns ceļš"
+msgstr ""
 
 # from: LibreOffice
 msgid "File name"
 msgstr "Datnes nosaukums"
 
 msgid "Arguments: ___________"
-msgstr "Argumenti: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Dokumenta tips: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Instalēt kā: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Cietais disks"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Diskete"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Noņemams disks"
+msgstr ""
 
 # from: GTK 3
 msgid "Document"
 msgstr "Dokuments"
 
 msgid "RAM disk"
-msgstr "RAM disks"
+msgstr ""
 
 # from: GTK 3
 msgid "System"
@@ -660,44 +660,44 @@ msgid "CD-ROM"
 msgstr "CD-ROM"
 
 msgid "Icon label:"
-msgstr "Ikonas nosaukums:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Faili ar nosaukumu:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Noklusējuma skatītājs"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][Drukāšana būs pieejama|vēlākā versijā.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Vispirms atlasiet|programmu.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Vispirms atlasiet ikonu.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][Darbvirsmu nevarēja|saglabāt.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][Šo failu nevarēja nolasīt.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][%.30s vairs nav|tur. Noņemt tā ikonu?][Atcelt|Noņemt]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (noklusējums)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Vēl neviena: atrodiet kādu vai ievadiet tā adresi zemāk."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "Rinda: %d darbi"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "Rinda: tukša"
+msgstr ""
 
 # from: Firefox
 msgid "Make default"
@@ -720,19 +720,19 @@ msgid "Add"
 msgstr "Pievienot"
 
 msgid "Nine printers already."
-msgstr "Jau deviņi printeri."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Pievienots %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "Testa lapa ievietota rindā printerim %.60s."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "Tīklā neatbildēja neviens printeris."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Ievadiet adresi: ipp://host/ipp/print, socket://host"
+msgstr ""
 
 # from: GTK 3
 msgid "Job"
@@ -747,54 +747,54 @@ msgid "Pages"
 msgstr "Lappuses"
 
 msgid "printing"
-msgstr "drukā"
+msgstr ""
 
 msgid "held"
-msgstr "aizturēts"
+msgstr ""
 
 msgid "failed"
-msgstr "neizdevās"
+msgstr ""
 
 msgid "queued"
-msgstr "rindā"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Nav ko drukāt."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "Pēc šiem gaida vēl darbi."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "Atcelt darbu"
+msgstr ""
 
 # from: KDE KIO
 msgid "Retry"
 msgstr "Mēģināt vēlreiz"
 
 msgid "Print queue"
-msgstr "Drukas rinda"
+msgstr ""
 
 msgid "channels"
-msgstr "kanāli"
+msgstr ""
 
 # from: LibreOffice
 msgid "of"
 msgstr "no"
 
 msgid "streams playing"
-msgstr "straumes atskaņo"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "Darbojas: SOUND.PRG miksē programmu skaņu."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Nedarbojas: to palaiž pirmā programma, kas atskaņo skaņu."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Izvade: austiņu ligzda."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Izvade: nav (šeit nav austiņu ligzdas)."
+msgstr ""
 
 # a script opened: shown, edited or run
 # from: Xfce xfwm4
@@ -822,94 +822,94 @@ msgid "Page %d of %d"
 msgstr "Lappuse %d no %d"
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Čaulas skripts: rādīt, rediģēt vai palaist?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Pakešfails: rādīt, rediģēt vai palaist?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][%s nav instalēts:|tas palaiž šo skriptu.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Notepad nav|instalēts.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Programmai jābūt savā mapē:|C:\\APPS\\%.30s.|Instalēt to kā lietotni?][Atcelt|Instalēt]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][%.30s jau ir instalēta.|Aizstāt to?][Atcelt|Aizstāt]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][C:\\APPS\\%.30s|ir instalēta.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][%.30s nav lietotne:|tā ir pakete NAME.gbx ar|NAME.PRG, mape ar to|vai programma.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][%.30s ir lietotne.|Instalēt to lietotnēs|vai atvērt, kur tā ir?][Atcelt|Atvērt|Instalēt]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][%.30s nevar būt|lietotnes nosaukums.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][%.30s nevarēja instalēt|mapē C:\\APPS.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s nav parakstīta:|nekas neliecina, kas to radīja|vai ka tā nav mainīta.|Tomēr instalēt?][Atcelt|Instalēt]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s ir parakstīta ar|atslēgu, kurai šis dators|neuzticas.|Tomēr instalēt?][Atcelt|Instalēt]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][%.30s neatbilst savam|parakstam: tā tika mainīta|pēc parakstīšanas. Tā|netiek instalēta.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][%.30s nepieciešama jaunāka|GemX versija: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX ver. π (%s),|revīzija %s||GEM darbvirsma, 64 bitu,|Raspberry Pi 3 datoram][ OK |Pateicības]"
+msgstr ""
 
 # from: GTK 3
 msgid "Credits"
 msgstr "Veidotāji"
 
 msgid "Keep in Dock"
-msgstr "Paturēt dokā"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Noņemt no doka"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Darbvirsmas krāsa"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "Motīva noklusējums"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "Klusināti ST zaļš"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Šīferzils"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Tērauda pelēks"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Pusnakts zils"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "Klasiskais ST zaļš"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "Versija %s, revīzija %s"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "GEM darbvirsma, 64 bitu, uz NetBSD"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Attālā pieteikšanās (SSH)"
+msgstr ""
 
 # from: GNOME Settings
 msgid "On"
@@ -921,59 +921,59 @@ msgstr "Izslēgts"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Laika josla"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "Datora, visiem: tiek prasīta administratora parole."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "lai mainītu datora laika joslu"
+msgstr ""
 
 # from: GNOME Settings
 msgid "More…"
 msgstr "Vairāk…"
 
 msgid "Compress"
-msgstr "Saspiest"
+msgstr ""
 
 # from: GTK 3
 msgid "Archive"
 msgstr "Arhīvs"
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Vispirms atlasiet failus|vai mapes logā.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][Šajā datorā nav|arhivētāja (bsdtar).][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][Arhīvs netika izveidots.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Kodu lapas"
+msgstr ""
 
 msgid "United States"
-msgstr "Amerikas Savienotās Valstis"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "Rietumeiropa"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Centrāleiropa"
+msgstr ""
 
 # from: GTK 3
 msgid "Arabic"
 msgstr "Arābu"
 
 msgid "Text and file names: UTF-8"
-msgstr "Teksts un failu nosaukumi: UTF-8"
+msgstr ""
 
 # from: Geany
 msgid "Baltic"
 msgstr "Baltijas"
 
 msgid "South Europe"
-msgstr "Dienvideiropa"
+msgstr ""
 
 # from: GTK 3
 msgid "Cyrillic"
@@ -996,4 +996,4 @@ msgid "Belarusian"
 msgstr "Baltkrievu"
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (šai valodai nav Atari rakstzīmju kopas)"
+msgstr ""

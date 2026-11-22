@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Icelandic: the AES's strings, translated.
+# GemX -- the aes domain in Icelandic: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,40 +7,40 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n%10!=1 || n%100==11);\n"
 
 msgid "This file was not found."
-msgstr "Þessi skrá fannst ekki."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Þessi mappa fannst ekki."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Of margar skrár eru|opnar."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Ekki má skrifa í skrána|eða komast að henni."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Ekki er nægt minni|fyrir þetta."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Umhverfið er rangt."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Þetta er ekki forrit sem|þetta kerfi getur keyrt."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Ekkert slíkt drif er til."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Ekki er hægt að fjarlægja|núverandi möppu."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Það eru ekki fleiri skrár."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "Villa kom upp|í GEMDOS."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(GEMDOS-villa %d)][Hætta við]"
+msgstr ""
 
 # from: GTK 3
 msgid "Cancel"
@@ -51,10 +51,10 @@ msgid "OK"
 msgstr "Í lagi"
 
 msgid "Directory:"
-msgstr "Mappa:"
+msgstr ""
 
 msgid "Selection:"
-msgstr "Val:"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Select a file"
@@ -74,7 +74,7 @@ msgstr "Leturgerðir"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Prentari:"
+msgstr ""
 
 # from: Xfce Panel
 msgid "File:"
@@ -97,14 +97,14 @@ msgid "From"
 msgstr "Frá"
 
 msgid "to"
-msgstr "til"
+msgstr ""
 
 # from: GTK 3
 msgid "Copies:"
 msgstr "Eintök:"
 
 msgid "Paper:"
-msgstr "Pappír:"
+msgstr ""
 
 # from: GTK 3
 msgid "Orientation:"
@@ -119,45 +119,45 @@ msgid "Landscape"
 msgstr "Lárétt"
 
 msgid "Colour:"
-msgstr "Litur:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Í lit"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Grey"
 msgstr "Grátt"
 
 msgid "Quality:"
-msgstr "Gæði:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Hliðar:"
+msgstr ""
 
 msgid "One side"
-msgstr "Einhliða"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Báðum megin, langbrún"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Báðum megin, skammbrún"
+msgstr ""
 
 # from: GTK 3
 msgid "Print"
 msgstr "Prenta"
 
 msgid "Page setup"
-msgstr "Síðuuppsetning"
+msgstr ""
 
 msgid "PDF file"
-msgstr "PDF-skrá"
+msgstr ""
 
 msgid "No printer"
-msgstr "Enginn prentari"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Prenta í PDF-skrá"
+msgstr ""
 
 # from: GTK 3
 msgid "Calculator"
@@ -169,53 +169,53 @@ msgstr " Reiknivél "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "Um %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Útstöð"
+msgstr ""
 
 # from: GTK 3
 msgid "File"
 msgstr "Skrá"
 
 msgid "Exit"
-msgstr "Hætta"
+msgstr ""
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 msgid "Connected to the network"
-msgstr "Tengt við netið"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Ekki tengt við net"
+msgstr ""
 
 msgid "wired"
-msgstr "snúrutengt"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Þráðlaust net"
 
 msgid "not connected"
-msgstr "ekki tengt"
+msgstr ""
 
 msgid "no address"
-msgstr "ekkert vistfang"
+msgstr ""
 
 msgid "signal"
-msgstr "merki"
+msgstr ""
 
 # from: Debian Installer
 msgid "Gateway:"
 msgstr "Netgátt (gateway):"
 
 msgid "Name servers:"
-msgstr "Nafnaþjónar:"
+msgstr ""
 
 msgid "am"
-msgstr "f.h."
+msgstr ""
 
 msgid "pm"
-msgstr "e.h."
+msgstr ""
 
 # from: GTK 3
 msgid "Volume"
@@ -226,4 +226,4 @@ msgid "Mute"
 msgstr "Þagga niður"
 
 msgid "No sound device"
-msgstr "Ekkert hljóðtæki"
+msgstr ""

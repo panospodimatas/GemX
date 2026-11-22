@@ -1,4 +1,4 @@
-# GemX -- the desktop domain in Slovak: the Desktop's strings, translated.
+# GemX -- the desktop domain in Slovak: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -11,7 +11,7 @@ msgid "Desktop"
 msgstr "Plocha"
 
 msgid "Console"
-msgstr "Konzola"
+msgstr ""
 
 # from: GTK 3
 msgid "Trash"
@@ -19,27 +19,27 @@ msgstr "Kôš"
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d položka"
-msgstr[1] " %d položky"
-msgstr[2] " %d položiek"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][Ďalšie okná nie sú možné:|najprv jedno zatvorte.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Priečinok nemožno vložiť|do neho samého.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Položka s týmto názvom|tam už existuje.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][Nedá sa to tam presunúť|ani skopírovať.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "Nainštalovať %s?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "Nahradiť %s touto verziou?"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Remove %s?"
@@ -58,43 +58,43 @@ msgid "Install"
 msgstr "Inštalovať"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Aplikácie sa inštalujú|a odstraňujú priamo na|samotnom zariadení.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][Aplikácia je priečinok:|súbor sa neinštaluje.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][Priečinok aplikácie obsahuje|jej program pomenovaný|rovnako ako priečinok|(NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][Inštalácia sa nepodarila.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][Odstrániť %.30s?|Jej nastavenia a súbory v|C:\\USER\\APPS\\ zostanú,|ak neodstránite všetko.][Zrušiť|Odstrániť|Všetko]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][Odstránenie sa nepodarilo.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][Kôš je prázdny.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Vysypať kôš?|Jeho %d položka bude|vymazaná.][Zrušiť|Vymazať]"
-msgstr[1] "[2][Vysypať kôš?|Jeho %d položky budú|vymazané.][Zrušiť|Vymazať]"
-msgstr[2] "[2][Vysypať kôš?|Jeho %d položiek bude|vymazaných.][Zrušiť|Vymazať]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Program GEM pre Atari ST|beží pod GEM68, ktorý príde|v neskoršej verzii.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][Program sa nepodarilo|spustiť.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][Okno konzoly sa nepodarilo|spustiť.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Tento dokument neotvára|žiadna aplikácia.][ OK ]"
+msgstr ""
 
 # from: Geany
 msgid "Appearance"
@@ -105,7 +105,7 @@ msgid "Theme"
 msgstr "Téma"
 
 msgid "Light or dark"
-msgstr "Svetlý alebo tmavý"
+msgstr ""
 
 # from: LibreOffice
 msgid "Light"
@@ -172,7 +172,7 @@ msgid "Russian"
 msgstr "ruština"
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
 # from: Geany
 msgid "Turkish"
@@ -183,29 +183,29 @@ msgid "Number:"
 msgstr "Počet:"
 
 msgid "Money:"
-msgstr "Peniaze:"
+msgstr ""
 
 # from: LibreOffice
 msgid "Date and time:"
 msgstr "Dátum a čas:"
 
 msgid "Its address by DHCP, when it starts."
-msgstr "Adresa z DHCP pri spustení."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "Podrobnosti zobrazí neskoršia verzia."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "32-bitové farby"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "Podľa súboru ASSIGN.SYS systému GEM"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Zatiaľ nie je k dispozícii: zvukový server príde v neskoršej verzii."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Zatiaľ nie je k dispozícii: tlač príde v neskoršej verzii."
+msgstr ""
 
 # from: GTK 3
 msgid "Network"
@@ -236,7 +236,7 @@ msgid "Connection"
 msgstr "Pripojenie"
 
 msgid "The machine's name"
-msgstr "Názov počítača"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Set"
@@ -247,51 +247,51 @@ msgid "Now"
 msgstr "Ihneď"
 
 msgid "At GEM's next start"
-msgstr "Pri ďalšom spustení GEM"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "Framebuffer firmvéru, obrazovka GEM systému GemX."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "GEMVDI.PRG to nastaví pri ďalšom spustení GEM."
+msgstr ""
 
 msgid "The sound server"
-msgstr "Zvukový server"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "Motív, svetlý alebo tmavý, a farba zvýraznenia."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Vzhľad…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Jazyk a oblasť"
+msgstr ""
 
 # from: Gnumeric
 msgid "Formats"
 msgstr "Formáty"
 
 msgid "The Atari ST programs' character set"
-msgstr "Znaková sada programov pre Atari ST"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "Programy spustené odteraz ich budú používať."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Klávesnice"
+msgstr ""
 
 # from: Gnumeric
 msgid "Add…"
 msgstr "Pridať…"
 
 msgid "The one chosen is in force, for every program."
-msgstr "Vybraná platí hneď, pre všetky programy."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Shift: ďalšia klávesnica."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Vyskúšajte:"
+msgstr ""
 
 # from: GTK 3
 msgid "Close"
@@ -314,14 +314,14 @@ msgid "Options"
 msgstr "Možnosti"
 
 msgid "Information…"
-msgstr "Informácie…"
+msgstr ""
 
 # from: GTK 3
 msgid "Open"
 msgstr "Otvoriť"
 
 msgid "Info/Rename…"
-msgstr "Info/premenovať…"
+msgstr ""
 
 # from: KDE KIO
 msgid "New Folder…"
@@ -336,23 +336,23 @@ msgid "Format…"
 msgstr "Formát…"
 
 msgid "To Output"
-msgstr "Prejsť na výstup"
+msgstr ""
 
 # from: GTK 3
 msgid "Quit"
 msgstr "Ukončiť"
 
 msgid "Show contents"
-msgstr "Zobraziť obsah"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Vysypať kôš"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Zobraziť ako ikony"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Zobraziť ako text"
+msgstr ""
 
 # from: Geany
 msgid "Sort by Name"
@@ -375,25 +375,25 @@ msgid "Settings…"
 msgstr "Nastavenia…"
 
 msgid "Print queue…"
-msgstr "Front tlače…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Zadať príkazy"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|pracovná plocha GEM||GemX a GEM, 64-bitové,|pre Raspberry Pi][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][Nie je čo zobraziť: žiadna|konzola nie je otvorená.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Ukončiť Pracovnú plochu?|Všetky programy sa ukončia.][Ukončiť|Zrušiť]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Najprv vyberte súbor|alebo priečinok.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][Jednotka ani kôš nemajú|názov, ktorý možno zmeniť.][ OK ]"
+msgstr ""
 
 # from: GTK 3
 msgid "Type:"
@@ -412,13 +412,13 @@ msgid "Program"
 msgstr "Program"
 
 msgid "In:"
-msgstr "Umiestnenie:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "Obsahuje %d položku"
-msgstr[1] "Obsahuje %d položky"
-msgstr[2] "Obsahuje %d položiek"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 # from: GTK 3
 msgid "Size:"
@@ -433,126 +433,126 @@ msgid "Changed:"
 msgstr "Zmenené:"
 
 msgid "Info/Rename"
-msgstr "Info/premenovať"
+msgstr ""
 
 # from: GTK 3
 msgid "Name:"
 msgstr "Názov:"
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Súbor nemôže mať taký|názov.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][Premenovanie sa nepodarilo.][ OK ]"
+msgstr ""
 
 # from: KDE KIO
 msgid "New Folder"
 msgstr "Nový priečinok"
 
 msgid "Name of the new folder:"
-msgstr "Názov nového priečinka:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Priečinok nemôže mať taký|názov.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][Priečinok sa nepodarilo|vytvoriť.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "Informácie o ploche…"
+msgstr ""
 
 # from: KDE Frameworks
 msgid "Search…"
 msgstr "Hľadať:"
 
 msgid "New folder…"
-msgstr "Nový priečinok…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Zavrieť priečinok"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Zavrieť horné okno"
+msgstr ""
 
 # from: Xfce libxfce4ui
 msgid "Cycle windows"
 msgstr "Prechádzať okná"
 
 msgid "Select all items"
-msgstr "Vybrať všetko"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Nastaviť masku súborov…"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Delete…"
 msgstr "Vymazať…"
 
 msgid "Shut down"
-msgstr "Vypnúť"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Ako ikony"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Ako text"
+msgstr ""
 
 msgid "Sort by name"
-msgstr "Podľa názvu"
+msgstr ""
 
 msgid "Sort by type"
-msgstr "Podľa typu"
+msgstr ""
 
 msgid "Sort by size"
-msgstr "Podľa veľkosti"
+msgstr ""
 
 msgid "Sort by date"
-msgstr "Podľa dátumu"
+msgstr ""
 
 msgid "No sort"
-msgstr "Nezoradené"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Prispôsobiť veľkosť"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Nastaviť pozadie…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Inštalovať ikonu…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Inštalovať aplikáciu…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Inštalovať zariadenia"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Odstrániť ikonu z plochy"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Predvoľby…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Konfigurácia plochy…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Zmeniť rozlíšenie…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr "Načítať súbor .INF…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Uložiť plochu…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Potvrdzovať kopírovanie:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Potvrdzovať mazanie:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Potvrdzovať prepisovanie:"
+msgstr ""
 
 # from: GTK 3
 msgid "Yes"
@@ -563,34 +563,34 @@ msgid "No"
 msgstr "Nie"
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "Hľadať súbory s názvom (* a ? zastupujú ľubovoľné znaky):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][Žiadny súbor sa nevolá|%.40s v %.40s.][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Najprv otvorte okno|priečinka.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "Zobraziť súbory s názvom (* a ? zastupujú ľubovoľné znaky):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Vypnúť?|Všetky programy sa ukončia|a Pi sa reštartuje.][Zrušiť|Vypnúť]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][Kopírovať %d položku?][Zrušiť|Kopírovať]"
-msgstr[1] "[2][Kopírovať %d položky?][Zrušiť|Kopírovať]"
-msgstr[2] "[2][Kopírovať %d položiek?][Zrušiť|Kopírovať]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][Presunúť %d položku do koša?][Zrušiť|Vymazať]"
-msgstr[1] "[2][Presunúť %d položky do koša?][Zrušiť|Vymazať]"
-msgstr[2] "[2][Presunúť %d položiek do koša?][Zrušiť|Vymazať]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][%.30s tu už je.|Nahradiť?][Preskočiť|Nahradiť]"
+msgstr ""
 
 # from: GTK 3
 msgid "Printer"
@@ -613,45 +613,45 @@ msgid "Normal"
 msgstr "Normálne"
 
 msgid "Boot status:"
-msgstr "Stav pri štarte:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Priečinok:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Parameter:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Úplná cesta"
+msgstr ""
 
 # from: LibreOffice
 msgid "File name"
 msgstr "Názov súboru"
 
 msgid "Arguments: ___________"
-msgstr "Argumenty: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Typ dokumentu: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Inštalovať ako: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Pevný disk"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Disketa"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Vymeniteľný disk"
+msgstr ""
 
 # from: GTK 3
 msgid "Document"
 msgstr "Dokument"
 
 msgid "RAM disk"
-msgstr "RAM disk"
+msgstr ""
 
 # from: GTK 3
 msgid "System"
@@ -662,44 +662,44 @@ msgid "CD-ROM"
 msgstr "CD-ROM"
 
 msgid "Icon label:"
-msgstr "Popis ikony:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Súbory s názvom:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Predvolený prehliadač"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][Tlač príde v neskoršej|verzii.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Najprv vyberte program.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Najprv vyberte ikonu.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][Plochu sa nepodarilo|uložiť.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][Tento súbor sa nepodarilo|prečítať.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][%.30s už neexistuje.|Odstrániť jeho ikonu?][Zrušiť|Odstrániť]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (predvolená)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Zatiaľ žiadna: vyhľadajte ju alebo nižšie zadajte jej adresu."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "Front: %d úloh"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "Front: prázdny"
+msgstr ""
 
 # from: Firefox
 msgid "Make default"
@@ -722,19 +722,19 @@ msgid "Add"
 msgstr "Pridať"
 
 msgid "Nine printers already."
-msgstr "Už je deväť tlačiarní."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Pridaná %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "Skúšobná strana je vo fronte pre %.60s."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "V sieti neodpovedala žiadna tlačiareň."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Zadajte adresu: ipp://host/ipp/print, socket://host"
+msgstr ""
 
 # from: GTK 3
 msgid "Job"
@@ -749,54 +749,54 @@ msgid "Pages"
 msgstr "Stránky"
 
 msgid "printing"
-msgstr "tlačí sa"
+msgstr ""
 
 msgid "held"
-msgstr "pozastavené"
+msgstr ""
 
 msgid "failed"
-msgstr "zlyhalo"
+msgstr ""
 
 msgid "queued"
-msgstr "vo fronte"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Nie je čo tlačiť."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "Po nich čakajú ďalšie úlohy."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "Zrušiť úlohu"
+msgstr ""
 
 # from: KDE KIO
 msgid "Retry"
 msgstr "Znovu"
 
 msgid "Print queue"
-msgstr "Front tlače"
+msgstr ""
 
 msgid "channels"
-msgstr "kanály"
+msgstr ""
 
 # from: LibreOffice
 msgid "of"
 msgstr "hodnota"
 
 msgid "streams playing"
-msgstr "prehrávaných prúdov"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "Beží: SOUND.PRG mieša zvuk programov."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Nebeží: spustí ho prvý program, ktorý prehráva zvuk."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Výstup: konektor slúchadiel."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Výstup: žiadny (nie je tu konektor slúchadiel)."
+msgstr ""
 
 # a script opened: shown, edited or run
 # from: Gnumeric
@@ -824,94 +824,94 @@ msgid "Page %d of %d"
 msgstr "Strana %d z %d"
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Skript shellu: zobraziť, upraviť alebo spustiť?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Dávkový súbor: zobraziť, upraviť alebo spustiť?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][%s nie je nainštalovaný:|práve on spúšťa tento skript.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Notepad nie je|nainštalovaný.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Program patrí do vlastného|priečinka: C:\\APPS\\%.30s.|Nainštalovať ako aplikáciu?][Zrušiť|Inštalovať]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][%.30s už je nainštalovaný.|Nahradiť?][Zrušiť|Nahradiť]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][C:\\APPS\\%.30s|je nainštalovaný.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][%.30s nie je aplikácia:|tou je balík NAME.gbx|so súborom NAME.PRG, priečinok|s ním alebo program.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][%.30s je aplikácia.|Nainštalovať do Aplikácií,|alebo otvoriť tam, kde je?][Zrušiť|Otvoriť|Inštalovať]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][%.30s nemôže byť|názvom aplikácie.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][%.30s sa nepodarilo|nainštalovať do C:\\APPS.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s nie je podpísaný:|nič nehovorí, kto ho vytvoril,|ani že je taký, ako ho vytvoril.|Napriek tomu nainštalovať?][Zrušiť|Inštalovať]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s je podpísaný kľúčom,|ktorému tento počítač nedôveruje.|Napriek tomu nainštalovať?][Zrušiť|Inštalovať]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][%.30s nezodpovedá svojmu|podpisu: po podpísaní bol|zmenený. Nie je nainštalovaný.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][%.30s potrebuje novší|GemX: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX ver. π (%s),|revízia %s||Pracovná plocha GEM, 64-bitová,|pre Raspberry Pi 3][ OK |Poďakovanie]"
+msgstr ""
 
 # from: GTK 3
 msgid "Credits"
 msgstr "Poďakovanie"
 
 msgid "Keep in Dock"
-msgstr "Ponechať v Docku"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Odstrániť z Docku"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Farba plochy"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "Predvolená motívom"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "Tlmená zelená ST"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Bridlicová modrá"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Oceľová sivá"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Polnočná modrá"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "Klasická zelená ST"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "Verzia %s, revízia %s"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "Pracovná plocha GEM, 64-bitová, na NetBSD"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Vzdialené prihlásenie (SSH)"
+msgstr ""
 
 # from: GNOME Settings
 msgid "On"
@@ -923,59 +923,59 @@ msgstr "Vypnuté"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Časové pásmo"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "Pre celý počítač a všetkých: vyžaduje sa heslo správcu."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "na zmenu časového pásma počítača"
+msgstr ""
 
 # from: GNOME Settings
 msgid "More…"
 msgstr "Viac…"
 
 msgid "Compress"
-msgstr "Komprimovať"
+msgstr ""
 
 # from: GTK 3
 msgid "Archive"
 msgstr "Archív"
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Najprv vyberte súbory|alebo priečinky v okne.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][Na tomto počítači nie je|archivátor (bsdtar).][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][Archív sa nevytvoril.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Kódové stránky"
+msgstr ""
 
 msgid "United States"
-msgstr "Spojené štáty"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "Západná Európa"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Stredná Európa"
+msgstr ""
 
 # from: GTK 3
 msgid "Arabic"
 msgstr "Arabské"
 
 msgid "Text and file names: UTF-8"
-msgstr "Texty a názvy súborov: UTF-8"
+msgstr ""
 
 # from: Geany
 msgid "Baltic"
 msgstr "Baltské"
 
 msgid "South Europe"
-msgstr "Južná Európa"
+msgstr ""
 
 # from: GTK 3
 msgid "Cyrillic"
@@ -998,4 +998,4 @@ msgid "Belarusian"
 msgstr "bieloruština"
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (pre tento jazyk nie je sada Atari)"
+msgstr ""

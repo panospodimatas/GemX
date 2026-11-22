@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Bosnian: the AES's strings, translated.
+# GemX -- the aes domain in Bosnian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,40 +7,40 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 msgid "This file was not found."
-msgstr "Ova datoteka nije|pronađena."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Ovaj folder nije|pronađen."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Otvoreno je previše|datoteka."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Datoteka nije dostupna|ili se u nju ne smije pisati."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Za to nema dovoljno|memorije."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Okruženje nije ispravno."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Ovo nije program koji|ovaj sistem može pokrenuti."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Taj disk ne postoji."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Trenutni folder ne može|se ukloniti."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Nema više datoteka."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "U GEMDOS-u je došlo|do greške."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(GEMDOS greška %d)][Otkaži]"
+msgstr ""
 
 # from: GTK 3
 msgid "Cancel"
@@ -51,13 +51,13 @@ msgid "OK"
 msgstr "Uredu"
 
 msgid "Directory:"
-msgstr "Folder:"
+msgstr ""
 
 msgid "Selection:"
-msgstr "Odabir:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Odaberite datoteku"
+msgstr ""
 
 # from: GTK 3
 msgid "Font"
@@ -73,7 +73,7 @@ msgstr "Fontovi"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Štampač:"
+msgstr ""
 
 # from: Gnumeric
 msgid "File:"
@@ -84,7 +84,7 @@ msgid "Choose..."
 msgstr "Izaberi..."
 
 msgid "Pages:"
-msgstr "Stranice:"
+msgstr ""
 
 # from: Gnumeric
 msgid "All"
@@ -95,13 +95,13 @@ msgid "From"
 msgstr "Od"
 
 msgid "to"
-msgstr "do"
+msgstr ""
 
 msgid "Copies:"
-msgstr "Kopije:"
+msgstr ""
 
 msgid "Paper:"
-msgstr "Papir:"
+msgstr ""
 
 # from: LibreOffice
 msgid "Orientation:"
@@ -116,57 +116,57 @@ msgid "Landscape"
 msgstr "Položeno"
 
 msgid "Colour:"
-msgstr "Boja:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Boja"
+msgstr ""
 
 msgid "Grey"
-msgstr "Sivo"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Kvalitet:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Strane:"
+msgstr ""
 
 msgid "One side"
-msgstr "Jednostrano"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Obostrano, duža ivica"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Obostrano, kraća ivica"
+msgstr ""
 
 # from: GTK 3
 msgid "Print"
 msgstr "Štampaj"
 
 msgid "Page setup"
-msgstr "Postavke stranice"
+msgstr ""
 
 msgid "PDF file"
-msgstr "PDF datoteka"
+msgstr ""
 
 msgid "No printer"
-msgstr "Nema štampača"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Štampaj u PDF datoteku"
+msgstr ""
 
 msgid "Calculator"
-msgstr "Kalkulator"
+msgstr ""
 
 msgid " Calculator "
-msgstr " Kalkulator "
+msgstr ""
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "O programu %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Konzola"
+msgstr ""
 
 # from: GTK 3
 msgid "File"
@@ -178,39 +178,39 @@ msgstr "Napusti"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 msgid "Connected to the network"
-msgstr "Povezano s mrežom"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Nije povezano s mrežom"
+msgstr ""
 
 msgid "wired"
-msgstr "žičano"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
 msgid "not connected"
-msgstr "nije povezano"
+msgstr ""
 
 msgid "no address"
-msgstr "nema adrese"
+msgstr ""
 
 msgid "signal"
-msgstr "signal"
+msgstr ""
 
 # from: Debian Installer
 msgid "Gateway:"
 msgstr "Gateway:"
 
 msgid "Name servers:"
-msgstr "DNS serveri:"
+msgstr ""
 
 msgid "am"
-msgstr "AM"
+msgstr ""
 
 msgid "pm"
-msgstr "PM"
+msgstr ""
 
 # from: GNOME Shell
 msgid "Volume"
@@ -221,4 +221,4 @@ msgid "Mute"
 msgstr "Bez zvuka"
 
 msgid "No sound device"
-msgstr "Nema zvučnog uređaja"
+msgstr ""

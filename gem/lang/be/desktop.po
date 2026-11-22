@@ -1,4 +1,4 @@
-# GemX -- the desktop domain in Belarusian: the Desktop's strings, translated.
+# GemX -- the desktop domain in Belarusian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -11,7 +11,7 @@ msgid "Desktop"
 msgstr "Працоўны стол"
 
 msgid "Console"
-msgstr "Кансоль"
+msgstr ""
 
 # from: GTK 3
 msgid "Trash"
@@ -19,27 +19,27 @@ msgstr "Сметніца"
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d элемент"
-msgstr[1] " %d элементы"
-msgstr[2] " %d элементаў"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][Больш вокнаў адкрыць нельга:|спачатку закрыйце адно.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Папку нельга змясціць|у саму сябе.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Там ужо ёсць элемент|з такой назвай.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][Не ўдалося перамясціць|або скапіяваць туды.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "Усталяваць %s?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "Замяніць %s гэтай версіяй?"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Remove %s?"
@@ -58,43 +58,43 @@ msgid "Install"
 msgstr "Усталяваць"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Дадаткі ўсталёўваюцца|і выдаляюцца толькі на|самім камп'ютары.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][Дадатак — гэта папка:|файл не ўсталёўваецца.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][Папка дадатку змяшчае|яго праграму з той жа|назвай, што і ў папкі|(NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][Не ўдалося ўсталяваць.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][Выдаліць %.30s?|Яго налады і файлы ў|C:\\USER\\APPS\\ захаваюцца,|калі не выдаліць усё.][Скасаваць|Выдаліць|Выдаліць усё]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][Не ўдалося выдаліць.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][Сметніца пустая.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Ачысціць сметніцу?|Будзе выдалены %d элемент.][Скасаваць|Выдаліць]"
-msgstr[1] "[2][Ачысціць сметніцу?|Будуць выдалены %d элементы.][Скасаваць|Выдаліць]"
-msgstr[2] "[2][Ачысціць сметніцу?|Будзе выдалена %d элементаў.][Скасаваць|Выдаліць]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Праграма GEM для Atari ST|працуе ў GEM68, які|з'явіцца ў адной з|наступных версій.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][Не ўдалося запусціць|праграму.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][Не ўдалося адкрыць акно|кансолі.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Няма дадатку, які|адкрывае гэты дакумент.][ OK ]"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Appearance"
@@ -105,7 +105,7 @@ msgid "Theme"
 msgstr "Тэма"
 
 msgid "Light or dark"
-msgstr "Светлая ці цёмная"
+msgstr ""
 
 # from: LibreOffice
 msgid "Light"
@@ -172,7 +172,7 @@ msgid "Russian"
 msgstr "Руская"
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
 # from: Geany
 msgid "Turkish"
@@ -183,29 +183,29 @@ msgid "Number:"
 msgstr "Колькасць:"
 
 msgid "Money:"
-msgstr "Грошы:"
+msgstr ""
 
 # from: LibreOffice
 msgid "Date and time:"
 msgstr "Дата і час:"
 
 msgid "Its address by DHCP, when it starts."
-msgstr "Адрас праз DHCP пры запуску."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "Падрабязнасці будуць паказаны ў наступнай версіі."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "32-бітны колер"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "Як указана ў ASSIGN.SYS GEM"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Пакуль няма: гукавы сервер з'явіцца ў наступнай версіі."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Пакуль няма: друк з'явіцца ў наступнай версіі."
+msgstr ""
 
 # from: GTK 3
 msgid "Network"
@@ -236,7 +236,7 @@ msgid "Connection"
 msgstr "Злучэнне"
 
 msgid "The machine's name"
-msgstr "Назва камп'ютара"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Set"
@@ -247,51 +247,51 @@ msgid "Now"
 msgstr "Зараз"
 
 msgid "At GEM's next start"
-msgstr "Пры наступным запуску GEM"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "Буфер кадраў мікрапраграмы, экран GEM у GemX."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "GEMVDI.PRG усталюе яго пры наступным запуску GEM."
+msgstr ""
 
 msgid "The sound server"
-msgstr "Гукавы сервер"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "Тэма, светлая ці цёмная, і колер акцэнту."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Афармленне…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Мова і рэгіён"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Formats"
 msgstr "Фарматы"
 
 msgid "The Atari ST programs' character set"
-msgstr "Набор сімвалаў праграм Atari ST"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "Праграмы, запушчаныя з гэтага моманту, будуць іх выкарыстоўваць."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Клавіятуры"
+msgstr ""
 
 # from: KDE KIO
 msgid "Add…"
 msgstr "Дадаць…"
 
 msgid "The one chosen is in force, for every program."
-msgstr "Выбраная дзейнічае адразу, для ўсіх праграм."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Shift: наступная клавіятура."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Паспрабуйце:"
+msgstr ""
 
 # from: GTK 3
 msgid "Close"
@@ -314,14 +314,14 @@ msgid "Options"
 msgstr "Налады"
 
 msgid "Information…"
-msgstr "Звесткі…"
+msgstr ""
 
 # from: GTK 3
 msgid "Open"
 msgstr "Адкрыць"
 
 msgid "Info/Rename…"
-msgstr "Звесткі/Перайменаваць…"
+msgstr ""
 
 # from: KDE KIO
 msgid "New Folder…"
@@ -336,23 +336,23 @@ msgid "Format…"
 msgstr "Фармат…"
 
 msgid "To Output"
-msgstr "Да вываду"
+msgstr ""
 
 # from: GTK 3
 msgid "Quit"
 msgstr "Выйсці"
 
 msgid "Show contents"
-msgstr "Паказаць змесціва"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Ачысціць сметніцу"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Паказаць значкамі"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Паказаць тэкстам"
+msgstr ""
 
 # from: Geany
 msgid "Sort by Name"
@@ -375,25 +375,25 @@ msgid "Settings…"
 msgstr "Налады…"
 
 msgid "Print queue…"
-msgstr "Чарга друку…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Увод каманд"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|працоўны стол GEM||GemX і GEM, 64 біты,|для Raspberry Pi][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][Няма вываду для паказу:|ніводная кансоль не адкрыта.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Выйсці з працоўнага стала?|Усе праграмы будуць|завершаны.][Выйсці|Скасаваць]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Спачатку выберыце файл|або папку.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][Дыск і сметніца не маюць|назвы, якую можна змяніць.][ OK ]"
+msgstr ""
 
 # from: GTK 3
 msgid "Type:"
@@ -412,13 +412,13 @@ msgid "Program"
 msgstr "Праграма"
 
 msgid "In:"
-msgstr "Дзе:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "Змяшчае %d элемент"
-msgstr[1] "Змяшчае %d элементы"
-msgstr[2] "Змяшчае %d элементаў"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 # from: GTK 3
 msgid "Size:"
@@ -433,75 +433,75 @@ msgid "Changed:"
 msgstr "Зменены:"
 
 msgid "Info/Rename"
-msgstr "Звесткі/Перайменаваць"
+msgstr ""
 
 # from: GTK 3
 msgid "Name:"
 msgstr "Назва:"
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Недапушчальная назва файла.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][Не ўдалося перайменаваць.][ OK ]"
+msgstr ""
 
 # from: KDE KIO
 msgid "New Folder"
 msgstr "Новы каталог"
 
 msgid "Name of the new folder:"
-msgstr "Назва новай папкі:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Недапушчальная назва папкі.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][Не ўдалося стварыць папку.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "Пра працоўны стол…"
+msgstr ""
 
 # from: KDE Frameworks
 msgid "Search…"
 msgstr "Пошук…"
 
 msgid "New folder…"
-msgstr "Новая папка…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Закрыць папку"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Закрыць верхняе акно"
+msgstr ""
 
 # from: Xfce libxfce4ui
 msgid "Cycle windows"
 msgstr "Цыклічнае пераключэнне акон"
 
 msgid "Select all items"
-msgstr "Выбраць усё"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Маска файлаў…"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Delete…"
 msgstr "Выдаліць…"
 
 msgid "Shut down"
-msgstr "Выключыць"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Значкамі"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Тэкстам"
+msgstr ""
 
 msgid "Sort by name"
-msgstr "Па назве"
+msgstr ""
 
 msgid "Sort by type"
-msgstr "Па тыпе"
+msgstr ""
 
 # from: Thunderbird
 msgid "Sort by size"
@@ -512,49 +512,49 @@ msgid "Sort by date"
 msgstr "Сартаваць па датах"
 
 msgid "No sort"
-msgstr "Без сартавання"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Расставіць"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Фон…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Усталяваць значок…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Усталяваць дадатак…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Усталяваць прылады"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Выдаліць значок са стала"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Перавагі…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Канфігурацыя працоўнага стала…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Змяніць раздзяляльнасць…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr "Прачытаць файл .INF…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Захаваць працоўны стол…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Пацвярджаць капіяванне:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Пацвярджаць выдаленне:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Пацвярджаць перазапіс:"
+msgstr ""
 
 # from: GTK 3
 msgid "Yes"
@@ -565,34 +565,34 @@ msgid "No"
 msgstr "Не"
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "Знайсці файлы з назвай (* і ? — любыя сімвалы):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][Няма файла з назвай %.40s|у %.40s.][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Спачатку адкрыйце акно|папкі.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "Паказваць файлы з назвай (* і ? — любыя сімвалы):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Выключыць?|Усе праграмы будуць завершаны,|потым Pi перазапусціцца.][Скасаваць|Выключыць]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][Скапіяваць %d элемент?][Скасаваць|Капіяваць]"
-msgstr[1] "[2][Скапіяваць %d элементы?][Скасаваць|Капіяваць]"
-msgstr[2] "[2][Скапіяваць %d элементаў?][Скасаваць|Капіяваць]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][Перамясціць %d элемент|у сметніцу?][Скасаваць|Выдаліць]"
-msgstr[1] "[2][Перамясціць %d элементы|у сметніцу?][Скасаваць|Выдаліць]"
-msgstr[2] "[2][Перамясціць %d элементаў|у сметніцу?][Скасаваць|Выдаліць]"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][%.30s ужо існуе.|Замяніць?][Прапусціць|Замяніць]"
+msgstr ""
 
 # from: GTK 3
 msgid "Printer"
@@ -615,45 +615,45 @@ msgid "Normal"
 msgstr "Звычайны"
 
 msgid "Boot status:"
-msgstr "Стан загрузкі:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Папка запуску:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Параметр:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Поўны шлях"
+msgstr ""
 
 # from: LibreOffice
 msgid "File name"
 msgstr "Назва файла"
 
 msgid "Arguments: ___________"
-msgstr "Аргументы: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Тып дакумента: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Усталяваць як: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Цвёрды дыск"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Дыскета"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Здымны дыск"
+msgstr ""
 
 # from: GTK 3
 msgid "Document"
 msgstr "Дакумент"
 
 msgid "RAM disk"
-msgstr "RAM-дыск"
+msgstr ""
 
 # from: GTK 3
 msgid "System"
@@ -664,44 +664,44 @@ msgid "CD-ROM"
 msgstr "CD-ROM"
 
 msgid "Icon label:"
-msgstr "Подпіс значка:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Файлы з назвай:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Прадвызначаны праглядальнік"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][Друк з'явіцца ў адной|з наступных версій.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Спачатку выберыце|праграму.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Спачатку выберыце|значок.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][Не ўдалося захаваць|працоўны стол.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][Не ўдалося прачытаць|гэты файл.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][%.30s больш няма.|Выдаліць яго значок?][Скасаваць|Выдаліць]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (прадвызначаны)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Пакуль няма: знайдзіце прынтар або ўвядзіце яго адрас ніжэй."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "Чарга: заданняў %d"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "Чарга: пустая"
+msgstr ""
 
 # from: Firefox
 msgid "Make default"
@@ -724,19 +724,19 @@ msgid "Add"
 msgstr "Дадаць"
 
 msgid "Nine printers already."
-msgstr "Ужо дзевяць прынтараў."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Дададзена %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "Тэставая старонка пастаўлена ў чаргу для %.60s."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "Ніводны прынтар у сетцы не адказаў."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Увядзіце адрас: ipp://host/ipp/print, socket://host"
+msgstr ""
 
 # from: GTK 3
 msgid "Job"
@@ -751,54 +751,54 @@ msgid "Pages"
 msgstr "Старонкі"
 
 msgid "printing"
-msgstr "друкуецца"
+msgstr ""
 
 msgid "held"
-msgstr "прыпынена"
+msgstr ""
 
 msgid "failed"
-msgstr "памылка"
+msgstr ""
 
 msgid "queued"
-msgstr "у чарзе"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Няма чаго друкаваць."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "Пасля іх чакаюць іншыя заданні."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "Скасаваць заданне"
+msgstr ""
 
 # from: KDE KIO
 msgid "Retry"
 msgstr "Паўтарыць"
 
 msgid "Print queue"
-msgstr "Чарга друку"
+msgstr ""
 
 msgid "channels"
-msgstr "каналаў"
+msgstr ""
 
 # from: LibreOffice
 msgid "of"
 msgstr "з"
 
 msgid "streams playing"
-msgstr "патокаў прайграецца"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "Працуе: SOUND.PRG змешвае гук праграм."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Не запушчаны: яго запускае першая праграма, якая прайграе гук."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Выхад: гняздо навушнікаў."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Выхад: няма (тут няма гнязда навушнікаў)."
+msgstr ""
 
 # a script opened: shown, edited or run
 # from: Xfce xfwm4
@@ -826,94 +826,94 @@ msgid "Page %d of %d"
 msgstr "Старонка %d з %d"
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Скрыпт абалонкі: паказаць, рэдагаваць ці выканаць?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Пакетны файл: паказаць, рэдагаваць ці выканаць?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][%s не ўсталяваны:|менавіта ён выконвае скрыпт.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Notepad не|ўсталяваны.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Праграма мае ляжаць ва ўласнай|папцы: C:\\APPS\\%.30s.|Усталяваць як дадатак?][Скасаваць|Усталяваць]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][%.30s ужо ўсталяваны.|Замяніць?][Скасаваць|Замяніць]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][C:\\APPS\\%.30s|усталяваны.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][%.30s — не дадатак:|дадатак — гэта пакет NAME.gbx|з NAME.PRG, папка з ім|або праграма.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][%.30s — дадатак.|Усталяваць у Дадаткі|ці адкрыць там, дзе ён ёсць?][Скасаваць|Адкрыць|Усталяваць]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][%.30s не можа быць|назвай дадатку.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][Не ўдалося ўсталяваць|%.30s у C:\\APPS.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s не падпісаны:|нішто не сведчыць, хто яго|стварыў і ці ён нязменны.|Усё роўна ўсталяваць?][Скасаваць|Усталяваць]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s падпісаны ключом,|якому гэты камп'ютар|не давярае. Усё роўна|усталяваць?][Скасаваць|Усталяваць]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][%.30s не адпавядае|свайму подпісу: яго змянілі|пасля падпісання. Ён не|усталяваны.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][%.30s патрабуе навейшай|GemX: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX вер. π (%s),|рэдакцыя %s||Працоўны стол GEM, 64 біты,|для Raspberry Pi 3][ OK |Падзякі]"
+msgstr ""
 
 # from: GTK 3
 msgid "Credits"
 msgstr "Падзякі"
 
 msgid "Keep in Dock"
-msgstr "Пакінуць у Dock"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Выдаліць з Dock"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Колер працоўнага стала"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "Як у тэме"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "Прыглушаны зялёны ST"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Сланцава-сіні"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Сталёвы шэры"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Цёмна-сіні"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "Класічны зялёны ST"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "Версія %s, рэдакцыя %s"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "Працоўны стол GEM, 64-бітны, на NetBSD"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Аддалены ўваход (SSH)"
+msgstr ""
 
 # from: GNOME Settings
 msgid "On"
@@ -925,59 +925,59 @@ msgstr "Выключана"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Часавы пояс"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "Для ўсяго камп'ютара і ўсіх: патрэбны пароль адміністратара."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "каб змяніць часавы пояс камп'ютара"
+msgstr ""
 
 # from: GNOME Settings
 msgid "More…"
 msgstr "Яшчэ…"
 
 msgid "Compress"
-msgstr "Сціснуць"
+msgstr ""
 
 # from: GTK 3
 msgid "Archive"
 msgstr "Архіў"
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Спачатку выберыце файлы|або папкі ў акне.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][На гэтым камп'ютары няма|архіватара (bsdtar).][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][Архіў не створаны.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Кодавыя старонкі"
+msgstr ""
 
 msgid "United States"
-msgstr "ЗША"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "Заходняя Еўропа"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Цэнтральная Еўропа"
+msgstr ""
 
 # from: GTK 3
 msgid "Arabic"
 msgstr "Арабскае"
 
 msgid "Text and file names: UTF-8"
-msgstr "Тэксты і назвы файлаў: UTF-8"
+msgstr ""
 
 # from: Geany
 msgid "Baltic"
 msgstr "Прыбалтыйская"
 
 msgid "South Europe"
-msgstr "Паўднёвая Еўропа"
+msgstr ""
 
 # from: GTK 3
 msgid "Cyrillic"
@@ -1000,4 +1000,4 @@ msgid "Belarusian"
 msgstr "Беларуская"
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (няма набору Atari для гэтай мовы)"
+msgstr ""

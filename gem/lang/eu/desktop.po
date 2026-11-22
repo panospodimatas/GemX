@@ -1,4 +1,4 @@
-# GemX -- the desktop domain in Basque: the Desktop's strings, translated.
+# GemX -- the desktop domain in Basque: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -11,7 +11,7 @@ msgid "Desktop"
 msgstr "Mahaigaina"
 
 msgid "Console"
-msgstr "Kontsola"
+msgstr ""
 
 # from: GTK 3
 msgid "Trash"
@@ -19,26 +19,26 @@ msgstr "Zakarrontzia"
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d elementu"
-msgstr[1] " %d elementu"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][Ez dago leiho gehiagorik:|itxi bat lehenengo.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Karpeta bat ezin da|bere barruan sartu.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Izen hori duen elementu bat|badago jada bertan.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][Ezin izan da hara|eraman edo kopiatu.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "%s instalatu?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "%s bertsio honekin ordeztu?"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Remove %s?"
@@ -57,42 +57,42 @@ msgid "Install"
 msgstr "Instalatu"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Aplikazioak makinan bertan|instalatzen eta kentzen|dira.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][Aplikazio bat karpeta bat da:|fitxategi bat ez da instalatzen.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][Aplikazio baten karpetak bere|programa du, karpetaren izen|berarekin (NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][Ezin izan da instalatu.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][%.30s kendu?|Bere ezarpenak eta fitxategiak|C:\\USER\\APPS\\ karpetan|gordeko dira, dena kentzen|ez baduzu.][Utzi|Kendu|Kendu dena]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][Ezin izan da kendu.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][Zakarrontzia hutsik dago.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Zakarrontzia hustu?|Bere %d elementua ezabatuko|da.][Utzi|Ezabatu]"
-msgstr[1] "[2][Zakarrontzia hustu?|Bere %d elementuak ezabatuko|dira.][Utzi|Ezabatu]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Atari ST-ko GEM programa bat|GEM68-n exekutatzen da, geroko|bertsio batean etorriko dena.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][Ezin izan da programa|abiarazi.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][Ezin izan da kontsolaren|leihoa abiarazi.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Ez dago dokumentu hau|irekitzen duen aplikaziorik.][ OK ]"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Appearance"
@@ -103,7 +103,7 @@ msgid "Theme"
 msgstr "Gaia"
 
 msgid "Light or dark"
-msgstr "Argia edo iluna"
+msgstr ""
 
 # from: Gnumeric
 msgid "Light"
@@ -170,7 +170,7 @@ msgid "Russian"
 msgstr "Errusiera"
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
 # from: Geany
 msgid "Turkish"
@@ -181,29 +181,29 @@ msgid "Number:"
 msgstr "Zenbakia:"
 
 msgid "Money:"
-msgstr "Dirua:"
+msgstr ""
 
 # from: LibreOffice
 msgid "Date and time:"
 msgstr "Data eta ordua:"
 
 msgid "Its address by DHCP, when it starts."
-msgstr "Bere helbidea DHCP bidez, abiaraztean."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "Xehetasunak geroko bertsio batean erakutsiko dira."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "32 biteko kolorea"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "GEMen ASSIGN.SYS-ek dioen bezala"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Oraindik ez: soinu-zerbitzaria geroko bertsio batean etorriko da."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Oraindik ez: inprimatzea geroko bertsio batean etorriko da."
+msgstr ""
 
 # from: GTK 3
 msgid "Network"
@@ -230,10 +230,10 @@ msgid "Printers"
 msgstr "Inprimagailuak"
 
 msgid "Connection"
-msgstr "Konexioa"
+msgstr ""
 
 msgid "The machine's name"
-msgstr "Makinaren izena"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Set"
@@ -244,51 +244,51 @@ msgid "Now"
 msgstr "Orain"
 
 msgid "At GEM's next start"
-msgstr "GEM hurrengoan abiaraztean"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "Firmwarearen framebufferra, GemX-en GEM pantaila."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "GEMVDI.PRG-k ezartzen du GEM berriro abiaraztean."
+msgstr ""
 
 msgid "The sound server"
-msgstr "Soinu-zerbitzaria"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "Gaia, argia edo iluna, eta nabarmentze-kolorea."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Itxura…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Hizkuntza eta eskualdea"
+msgstr ""
 
 # from: Gnumeric
 msgid "Formats"
 msgstr "Formatuak"
 
 msgid "The Atari ST programs' character set"
-msgstr "Atari ST programen karaktere-multzoa"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "Hemendik aurrera abiarazitako programek hauek erabiliko dituzte."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Teklatuak"
+msgstr ""
 
 # from: Gnumeric
 msgid "Add…"
 msgstr "Gehitu…"
 
 msgid "The one chosen is in force, for every program."
-msgstr "Aukeratutakoa indarrean dago, programa guztientzat."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Shift: hurrengo teklatua."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Probatu:"
+msgstr ""
 
 # from: GTK 3
 msgid "Close"
@@ -311,14 +311,14 @@ msgid "Options"
 msgstr "Aukerak"
 
 msgid "Information…"
-msgstr "Informazioa…"
+msgstr ""
 
 # from: GTK 3
 msgid "Open"
 msgstr "Ireki"
 
 msgid "Info/Rename…"
-msgstr "Info/Berrizendatu…"
+msgstr ""
 
 # from: KDE KIO
 msgid "New Folder…"
@@ -333,23 +333,23 @@ msgid "Format…"
 msgstr "Formatua…"
 
 msgid "To Output"
-msgstr "Irteerara"
+msgstr ""
 
 # from: GTK 3
 msgid "Quit"
 msgstr "Irten"
 
 msgid "Show contents"
-msgstr "Erakutsi edukia"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Hustu zakarrontzia"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Erakutsi ikono gisa"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Erakutsi testu gisa"
+msgstr ""
 
 # from: Geany
 msgid "Sort by Name"
@@ -372,25 +372,25 @@ msgid "Settings…"
 msgstr "Ezarpenak…"
 
 msgid "Print queue…"
-msgstr "Inprimatze-ilara…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Sartu komandoak"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|GEM mahaigaina||GemX eta GEM, 64 bit,|Raspberry Pi-rako][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][Ez dago erakusteko irteerarik:|ez dago kontsolarik irekita.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Mahaigainetik irten?|Programa guztiak amaituko dira.][Irten|Utzi]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Hautatu fitxategi edo karpeta|bat lehenengo.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][Unitateek eta zakarrontziak|ez dute aldatzeko izenik.][ OK ]"
+msgstr ""
 
 # from: GTK 3
 msgid "Type:"
@@ -409,12 +409,12 @@ msgid "Program"
 msgstr "Programa"
 
 msgid "In:"
-msgstr "Non:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "%d elementu du"
-msgstr[1] "%d elementu ditu"
+msgstr[0] ""
+msgstr[1] ""
 
 # from: GTK 3
 msgid "Size:"
@@ -425,129 +425,129 @@ msgid "bytes"
 msgstr "byte"
 
 msgid "Changed:"
-msgstr "Aldatua:"
+msgstr ""
 
 msgid "Info/Rename"
-msgstr "Info/Berrizendatu"
+msgstr ""
 
 # from: GTK 3
 msgid "Name:"
 msgstr "Izena:"
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Hori ez da fitxategi-izen|baliozkoa.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][Ezin izan da berrizendatu.][ OK ]"
+msgstr ""
 
 # from: KDE KIO
 msgid "New Folder"
 msgstr "Karpeta berria"
 
 msgid "Name of the new folder:"
-msgstr "Karpeta berriaren izena:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Hori ez da karpeta-izen|baliozkoa.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][Ezin izan da karpeta sortu.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "Mahaigainaren informazioa…"
+msgstr ""
 
 # from: Gnumeric
 msgid "Search…"
 msgstr "Bilatu…"
 
 msgid "New folder…"
-msgstr "Karpeta berria…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Itxi karpeta"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Itxi goiko leihoa"
+msgstr ""
 
 # from: Xfce libxfce4ui
 msgid "Cycle windows"
 msgstr "Txandakatu leihoak"
 
 msgid "Select all items"
-msgstr "Hautatu elementu guztiak"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Ezarri fitxategi-maskara…"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Delete…"
 msgstr "Ezabatu…"
 
 msgid "Shut down"
-msgstr "Itzali"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Ikono gisa"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Testu gisa"
+msgstr ""
 
 msgid "Sort by name"
-msgstr "Izenaren arabera"
+msgstr ""
 
 msgid "Sort by type"
-msgstr "Motaren arabera"
+msgstr ""
 
 msgid "Sort by size"
-msgstr "Tamainaren arabera"
+msgstr ""
 
 msgid "Sort by date"
-msgstr "Dataren arabera"
+msgstr ""
 
 msgid "No sort"
-msgstr "Ordenatu gabe"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Doitu tamaina"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Ezarri atzeko planoa…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Instalatu ikonoa…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Instalatu aplikazioa…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Instalatu gailuak"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Kendu mahaigaineko ikonoa"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Ezarri hobespenak…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Mahaigainaren konfigurazioa…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Aldatu bereizmena…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr "Irakurri .INF fitxategia…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Gorde mahaigaina…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Berretsi kopiak:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Berretsi ezabatzeak:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Berretsi gainidazteak:"
+msgstr ""
 
 # from: GTK 3
 msgid "Yes"
@@ -558,32 +558,32 @@ msgid "No"
 msgstr "Ez"
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "Bilatu izen hau duten fitxategiak (* eta ? edozer dira):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][Ez dago %.40s izeneko|fitxategirik %.40s karpetan.][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Ireki karpeta baten leihoa|lehenengo.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "Erakutsi izen hau duten fitxategiak (* eta ? edozer dira):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Itzali?|Programa guztiak amaituko dira,|eta Pi-a berrabiaraziko da.][Utzi|Itzali]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][%d elementu kopiatu?][Utzi|Kopiatu]"
-msgstr[1] "[2][%d elementu kopiatu?][Utzi|Kopiatu]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][%d elementu zakarrontzira|bota?][Utzi|Ezabatu]"
-msgstr[1] "[2][%d elementu zakarrontzira|bota?][Utzi|Ezabatu]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][%.30s badago jada.|Ordeztu?][Saltatu|Ordeztu]"
+msgstr ""
 
 # from: GTK 3
 msgid "Printer"
@@ -606,45 +606,45 @@ msgid "Normal"
 msgstr "Arrunta"
 
 msgid "Boot status:"
-msgstr "Abioko egoera:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Direktorioa:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Parametroa:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Bide-izen osoa"
+msgstr ""
 
 # from: LibreOffice
 msgid "File name"
 msgstr "Fitxategi-izena"
 
 msgid "Arguments: ___________"
-msgstr "Argumentuak: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Dokumentu mota: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Instalatu honela: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Disko gogorra"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Disketea"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Disko aldagarria"
+msgstr ""
 
 # from: GTK 3
 msgid "Document"
 msgstr "Dokumentua"
 
 msgid "RAM disk"
-msgstr "RAM diskoa"
+msgstr ""
 
 # from: GTK 3
 msgid "System"
@@ -655,44 +655,44 @@ msgid "CD-ROM"
 msgstr "CD-ROMa"
 
 msgid "Icon label:"
-msgstr "Ikonoaren etiketa:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Izen hau duten fitxategiak:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Ikustaile lehenetsia"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][Inprimatzea geroko bertsio|batean etorriko da.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Hautatu programa bat lehenengo.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Hautatu ikono bat lehenengo.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][Ezin izan da mahaigaina|gorde.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][Ezin izan da fitxategi hori|irakurri.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][%.30s ez dago jada|hor. Bere ikonoa kendu?][Utzi|Kendu]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (lehenetsia)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Bat ere ez oraindik: bilatu bat, edo idatzi bere helbidea behean."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "Ilara: %d lan"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "Ilara: hutsik"
+msgstr ""
 
 # from: Firefox
 msgid "Make default"
@@ -715,19 +715,19 @@ msgid "Add"
 msgstr "Gehitu"
 
 msgid "Nine printers already."
-msgstr "Bederatzi inprimagailu dira jada."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Gehituta %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "Proba-orri bat ilaran %.60s inprimagailurako."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "Ez du inprimagailurik erantzun sarean."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Idatzi helbide bat: ipp://host/ipp/print, socket://host"
+msgstr ""
 
 # from: GTK 3
 msgid "Job"
@@ -742,54 +742,54 @@ msgid "Pages"
 msgstr "Orrialdeak"
 
 msgid "printing"
-msgstr "inprimatzen"
+msgstr ""
 
 msgid "held"
-msgstr "atxikita"
+msgstr ""
 
 msgid "failed"
-msgstr "huts egin du"
+msgstr ""
 
 msgid "queued"
-msgstr "ilaran"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Ez dago inprimatzekorik."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "Lan gehiago daude hauen ondoren zain."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "Utzi lana"
+msgstr ""
 
 # from: KDE KIO
 msgid "Retry"
 msgstr "Berriz saiatu"
 
 msgid "Print queue"
-msgstr "Inprimatze-ilara"
+msgstr ""
 
 msgid "channels"
-msgstr "kanal"
+msgstr ""
 
 # from: LibreOffice
 msgid "of"
 msgstr "/"
 
 msgid "streams playing"
-msgstr "korronte erreproduzitzen"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "Martxan: SOUND.PRG-k programen soinua nahasten du."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Geldirik: soinua jotzen duen lehen programak abiarazten du."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Irteera: entzungailuen konektorea."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Irteera: bat ere ez (ez dago entzungailuen konektorerik hemen)."
+msgstr ""
 
 # a script opened: shown, edited or run
 # from: Gnumeric
@@ -817,94 +817,94 @@ msgid "Page %d of %d"
 msgstr "Orria: %d/%d"
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Shell script bat: erakutsi, editatu edo exekutatu?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Batch fitxategi bat: erakutsi, editatu edo exekutatu?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][%s ez dago instalatuta:|hura da script hau exekutatzen|duena.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Notepad ez dago|instalatuta.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Programa bat bere karpetan|doa: C:\\APPS\\%.30s.|Aplikazio gisa instalatu?][Utzi|Instalatu]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][%.30s instalatuta dago jada.|Ordeztu?][Utzi|Ordeztu]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][C:\\APPS\\%.30s|instalatuta dago.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][%.30s ez da aplikazio bat:|hori NAME.PRG duen NAME.gbx|sorta bat da, hura duen|karpeta bat, edo programa bat.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][%.30s aplikazio bat da.|Aplikazioetan instalatu,|edo dagoen lekuan ireki?][Utzi|Ireki|Instalatu]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][%.30s ezin da|aplikazio baten izena izan.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][Ezin izan da %.30s|C:\\APPS-en instalatu.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s ez dago sinatuta:|ezerk ez du esaten nork egin|zuen, ez eta egin zuten bezala|dagoenik. Instalatu hala ere?][Utzi|Instalatu]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s ordenagailu honek|fidagarritzat ez duen gako|batekin sinatuta dago.|Instalatu hala ere?][Utzi|Instalatu]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][%.30s ez dator bat bere|sinadurarekin: sinatu ondoren|aldatu zen. Ez da|instalatu.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][%.30s-(e)k GemX berriago|bat behar du: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX π bertsioa (%s),|%s berrikuspena||GEM mahaigaina, 64 bit,|Raspberry Pi 3-rako][ OK |Kredituak]"
+msgstr ""
 
 # from: GTK 3
 msgid "Credits"
 msgstr "Kredituak"
 
 msgid "Keep in Dock"
-msgstr "Mantendu Dock-ean"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Kendu Dock-etik"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Mahaigainaren kolorea"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "Gaiaren lehenetsia"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "ST berde apala"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Arbel-urdina"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Altzairu-grisa"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Gauerdiko itsas urdina"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "ST berde klasikoa"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "%s bertsioa, %s berrikuspena"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "GEM mahaigaina, 64 bit, NetBSD gainean"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Urruneko saio-hasiera (SSH)"
+msgstr ""
 
 # from: GNOME Settings
 msgid "On"
@@ -916,59 +916,59 @@ msgstr "Desaktibatuta"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Ordu-zona"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "Makinarena, guztientzat: administratzaile baten pasahitza eskatzen da."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "makinaren ordu-zona aldatzeko"
+msgstr ""
 
 # from: GNOME Settings
 msgid "More…"
 msgstr "Gehiago…"
 
 msgid "Compress"
-msgstr "Konprimitu"
+msgstr ""
 
 # from: GTK 3
 msgid "Archive"
 msgstr "Artxiboa"
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Hautatu fitxategiak edo|karpetak leiho batean lehenengo.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][Ez dago artxibatzailerik|(bsdtar) makina honetan.][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][Ez da artxiboa sortu.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Kode-orriak"
+msgstr ""
 
 msgid "United States"
-msgstr "Ameriketako Estatu Batuak"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "Mendebaldeko Europa"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Erdialdeko Europa"
+msgstr ""
 
 # from: GTK 3
 msgid "Arabic"
 msgstr "Arabiera"
 
 msgid "Text and file names: UTF-8"
-msgstr "Testua eta fitxategi-izenak: UTF-8"
+msgstr ""
 
 # from: Geany
 msgid "Baltic"
 msgstr "Baltikoa"
 
 msgid "South Europe"
-msgstr "Hegoaldeko Europa"
+msgstr ""
 
 # from: GTK 3
 msgid "Cyrillic"
@@ -991,4 +991,4 @@ msgid "Belarusian"
 msgstr "Bielorrusiera"
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (Atari multzorik ez hizkuntza honetarako)"
+msgstr ""

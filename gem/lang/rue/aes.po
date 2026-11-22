@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Rusyn: the AES's strings, translated.
+# GemX -- the aes domain in Rusyn: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,199 +7,199 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 msgid "This file was not found."
-msgstr "Файл не быв найденый."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Папка не была найдена."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Отворено барз много|файлів."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Файл не мож записати|ани отворити."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "На тото не є досить|памяти."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Хыбне окружіня."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Тото не є проґрама, котру|тота сістема може спустити."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Такый диск не є."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Актуална папка не може|быти одстранена."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Веце файлів не є."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "У GEMDOS стала ся|хыба."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(хыба GEMDOS %d)][Зрушити]"
+msgstr ""
 
 msgid "Cancel"
-msgstr "Зрушити"
+msgstr ""
 
 msgid "OK"
-msgstr "OK"
+msgstr ""
 
 msgid "Directory:"
-msgstr "Каталоґ:"
+msgstr ""
 
 msgid "Selection:"
-msgstr "Выбер:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Выберте файл"
+msgstr ""
 
 msgid "Font"
-msgstr "Шрифт"
+msgstr ""
 
 msgid "Set"
-msgstr "Наставити"
+msgstr ""
 
 msgid "Fonts"
-msgstr "Шрифты"
+msgstr ""
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Прінтер:"
+msgstr ""
 
 msgid "File:"
-msgstr "Файл:"
+msgstr ""
 
 msgid "Choose..."
-msgstr "Выбрати..."
+msgstr ""
 
 msgid "Pages:"
-msgstr "Сторінкы:"
+msgstr ""
 
 msgid "All"
-msgstr "Вшыткы"
+msgstr ""
 
 msgid "From"
-msgstr "Од"
+msgstr ""
 
 msgid "to"
-msgstr "до"
+msgstr ""
 
 msgid "Copies:"
-msgstr "Копії:"
+msgstr ""
 
 msgid "Paper:"
-msgstr "Папір:"
+msgstr ""
 
 msgid "Orientation:"
-msgstr "Орієнтація:"
+msgstr ""
 
 msgid "Portrait"
-msgstr "На вышку"
+msgstr ""
 
 msgid "Landscape"
-msgstr "На шырку"
+msgstr ""
 
 msgid "Colour:"
-msgstr "Фарба:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Фаребный"
+msgstr ""
 
 msgid "Grey"
-msgstr "Сивый"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Квалита:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Бокы:"
+msgstr ""
 
 msgid "One side"
-msgstr "Єден бок"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Обидва, довгый край"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Обидва, короткый край"
+msgstr ""
 
 msgid "Print"
-msgstr "Друковати"
+msgstr ""
 
 msgid "Page setup"
-msgstr "Наставлїня сторінкы"
+msgstr ""
 
 msgid "PDF file"
-msgstr "Файл PDF"
+msgstr ""
 
 msgid "No printer"
-msgstr "Без прінтера"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Друковати до файлу PDF"
+msgstr ""
 
 msgid "Calculator"
-msgstr "Калкулачка"
+msgstr ""
 
 msgid " Calculator "
-msgstr " Калкулачка "
+msgstr ""
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "О %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Консола"
+msgstr ""
 
 msgid "File"
-msgstr "Файл"
+msgstr ""
 
 msgid "Exit"
-msgstr "Конець"
+msgstr ""
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 msgid "Connected to the network"
-msgstr "Споєный із сїтёв"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Не споєный з жадною сїтёв"
+msgstr ""
 
 msgid "wired"
-msgstr "кабелове"
+msgstr ""
 
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr ""
 
 msgid "not connected"
-msgstr "не споєный"
+msgstr ""
 
 msgid "no address"
-msgstr "без адресы"
+msgstr ""
 
 msgid "signal"
-msgstr "сиґнал"
+msgstr ""
 
 msgid "Gateway:"
-msgstr "Шлюз:"
+msgstr ""
 
 msgid "Name servers:"
-msgstr "Сервери мен:"
+msgstr ""
 
 msgid "am"
-msgstr "дп"
+msgstr ""
 
 msgid "pm"
-msgstr "пп"
+msgstr ""
 
 msgid "Volume"
-msgstr "Гласность"
+msgstr ""
 
 msgid "Mute"
-msgstr "Без звуку"
+msgstr ""
 
 msgid "No sound device"
-msgstr "Жадне звукове заряджіня"
+msgstr ""

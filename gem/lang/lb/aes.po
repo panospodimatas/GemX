@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Luxembourgish: the AES's strings, translated.
+# GemX -- the aes domain in Luxembourgish: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,40 +7,40 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "This file was not found."
-msgstr "Dëse Fichier gouf net|fonnt."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Dësen Dossier gouf net|fonnt."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Ze vill Fichiere sinn|op."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "De Fichier kann net beschriwwen|oder erreecht ginn."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Dofir ass net genuch|Späicher fräi."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "D'Ëmfeld ass falsch."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Dëst ass kee Programm, deen|dëse System ausféiere kann."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Dëst Lafwierk gëtt et|net."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Den aktuellen Dossier kann|net ewechgeholl ginn."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Et gëtt keng weider|Fichieren."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "Am GEMDOS ass e Feeler|geschitt."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(GEMDOS-Feeler %d)][Ofbriechen]"
+msgstr ""
 
 # from: LibreOffice
 msgid "Cancel"
@@ -55,53 +55,53 @@ msgid "Directory:"
 msgstr "Ordner:"
 
 msgid "Selection:"
-msgstr "Auswiel:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Fichier auswielen"
+msgstr ""
 
 # from: LibreOffice
 msgid "Font"
 msgstr "Schrëft"
 
 msgid "Set"
-msgstr "Setzen"
+msgstr ""
 
 msgid "Fonts"
-msgstr "Schrëften"
+msgstr ""
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Drécker:"
+msgstr ""
 
 msgid "File:"
-msgstr "Fichier:"
+msgstr ""
 
 # from: Firefox
 msgid "Choose..."
 msgstr "Wielen..."
 
 msgid "Pages:"
-msgstr "Säiten:"
+msgstr ""
 
 # from: LibreOffice
 msgid "All"
 msgstr "All"
 
 msgid "From"
-msgstr "Vun"
+msgstr ""
 
 msgid "to"
-msgstr "bis"
+msgstr ""
 
 msgid "Copies:"
-msgstr "Kopien:"
+msgstr ""
 
 msgid "Paper:"
-msgstr "Pabeier:"
+msgstr ""
 
 msgid "Orientation:"
-msgstr "Orientéierung:"
+msgstr ""
 
 # from: LibreOffice
 msgid "Portrait"
@@ -112,105 +112,105 @@ msgid "Landscape"
 msgstr "Landschaft"
 
 msgid "Colour:"
-msgstr "Faarf:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Faarf"
+msgstr ""
 
 msgid "Grey"
-msgstr "Gro"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Qualitéit:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Säiten:"
+msgstr ""
 
 msgid "One side"
-msgstr "Eesäiteg"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Zweesäiteg, laang Kant"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Zweesäiteg, kuerz Kant"
+msgstr ""
 
 # from: Geany
 msgid "Print"
 msgstr "Drécken"
 
 msgid "Page setup"
-msgstr "Säit ariichten"
+msgstr ""
 
 msgid "PDF file"
-msgstr "PDF-Fichier"
+msgstr ""
 
 msgid "No printer"
-msgstr "Keen Drécker"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "An e PDF-Fichier drécken"
+msgstr ""
 
 msgid "Calculator"
-msgstr "Rechner"
+msgstr ""
 
 msgid " Calculator "
-msgstr " Rechner "
+msgstr ""
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "Iwwer %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Konsol"
+msgstr ""
 
 # from: Geany
 msgid "File"
 msgstr "Fichier"
 
 msgid "Exit"
-msgstr "Ophalen"
+msgstr ""
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
 msgid "Connected to the network"
-msgstr "Mam Netzwierk verbonnen"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Mat kengem Netzwierk verbonnen"
+msgstr ""
 
 msgid "wired"
-msgstr "Kabel"
+msgstr ""
 
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr ""
 
 msgid "not connected"
-msgstr "net verbonnen"
+msgstr ""
 
 msgid "no address"
-msgstr "keng Adress"
+msgstr ""
 
 msgid "signal"
-msgstr "Signal"
+msgstr ""
 
 msgid "Gateway:"
-msgstr "Gateway:"
+msgstr ""
 
 msgid "Name servers:"
-msgstr "Nummserver:"
+msgstr ""
 
 msgid "am"
-msgstr "AM"
+msgstr ""
 
 msgid "pm"
-msgstr "PM"
+msgstr ""
 
 msgid "Volume"
-msgstr "Lautstäerkt"
+msgstr ""
 
 msgid "Mute"
-msgstr "Stomm"
+msgstr ""
 
 msgid "No sound device"
-msgstr "Keen Audioapparat"
+msgstr ""

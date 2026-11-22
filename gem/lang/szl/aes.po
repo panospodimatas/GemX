@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Silesian: the AES's strings, translated.
+# GemX -- the aes domain in Silesian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,40 +7,40 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 msgid "This file was not found."
-msgstr "Niy szło znojś|tego zbioru."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Niy szło znojś|tego katalogu."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Za moc zbiorōw je|ôtwartych."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Do zbioru niy idzie|zapisać ani sie dostać."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Za mało pamiyńci|na to."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Strzodowisko je złe."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "To niy je program, kery|tyn systym uruchōmi."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Niy ma takigo napyndu."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Terŏźnego katalogu|niy idzie wyciepnōńć."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Niy ma wiyncyj zbiorōw."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "We GEMDOS-ie stoł sie|feler."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(feler GEMDOS %d)][Pociep]"
+msgstr ""
 
 # from: LibreOffice
 msgid "Cancel"
@@ -51,20 +51,20 @@ msgid "OK"
 msgstr "OK"
 
 msgid "Directory:"
-msgstr "Katalog:"
+msgstr ""
 
 msgid "Selection:"
-msgstr "Ôbiōr:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Ôbier zbiōr"
+msgstr ""
 
 # from: LibreOffice
 msgid "Font"
 msgstr "Fōnt"
 
 msgid "Set"
-msgstr "Nasztaluj"
+msgstr ""
 
 # from: LibreOffice
 msgid "Fonts"
@@ -72,7 +72,7 @@ msgstr "Fōnty"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Durkarka:"
+msgstr ""
 
 # from: LibreOffice
 msgid "File:"
@@ -91,16 +91,16 @@ msgid "All"
 msgstr "Wszyjske"
 
 msgid "From"
-msgstr "Ôd"
+msgstr ""
 
 msgid "to"
-msgstr "do"
+msgstr ""
 
 msgid "Copies:"
-msgstr "Kopije:"
+msgstr ""
 
 msgid "Paper:"
-msgstr "Papiōr:"
+msgstr ""
 
 # from: LibreOffice
 msgid "Orientation:"
@@ -115,106 +115,106 @@ msgid "Landscape"
 msgstr "Poziōmo"
 
 msgid "Colour:"
-msgstr "Farba:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Farbowo"
+msgstr ""
 
 msgid "Grey"
-msgstr "Ôdciynie szarości"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Jakość:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Strōny arkusza:"
+msgstr ""
 
 msgid "One side"
-msgstr "Jednostrōnnie"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Dwustrōnnie, dugo krawyndź"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Dwustrōnnie, krōtko krawyndź"
+msgstr ""
 
 # from: LibreOffice
 msgid "Print"
 msgstr "Wydurkuj"
 
 msgid "Page setup"
-msgstr "Sztelōnki strōny"
+msgstr ""
 
 msgid "PDF file"
-msgstr "Zbiōr PDF"
+msgstr ""
 
 msgid "No printer"
-msgstr "Niy ma durkarki"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Durkuj do zbioru PDF"
+msgstr ""
 
 msgid "Calculator"
-msgstr "Kalkulatōr"
+msgstr ""
 
 msgid " Calculator "
-msgstr " Kalkulatōr "
+msgstr ""
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "Ô programie %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Kōnsola"
+msgstr ""
 
 # from: LibreOffice
 msgid "File"
 msgstr "Zbiōr"
 
 msgid "Exit"
-msgstr "Zakōńcz"
+msgstr ""
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
 msgid "Connected to the network"
-msgstr "Połōnczōno z necym"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Niy ma połōnczynio z necym"
+msgstr ""
 
 msgid "wired"
-msgstr "kablowe"
+msgstr ""
 
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr ""
 
 msgid "not connected"
-msgstr "niypołōnczōne"
+msgstr ""
 
 msgid "no address"
-msgstr "niy ma adresy"
+msgstr ""
 
 msgid "signal"
-msgstr "sygnał"
+msgstr ""
 
 msgid "Gateway:"
-msgstr "Bramka:"
+msgstr ""
 
 msgid "Name servers:"
-msgstr "Serwery mian:"
+msgstr ""
 
 msgid "am"
-msgstr "AM"
+msgstr ""
 
 msgid "pm"
-msgstr "PM"
+msgstr ""
 
 msgid "Volume"
-msgstr "Głośność"
+msgstr ""
 
 # from: Firefox
 msgid "Mute"
 msgstr "Wyłōncz klang"
 
 msgid "No sound device"
-msgstr "Niy ma klangowego urzōndzynio"
+msgstr ""

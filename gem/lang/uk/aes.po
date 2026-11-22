@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Ukrainian: the AES's strings, translated.
+# GemX -- the aes domain in Ukrainian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,40 +7,40 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 msgid "This file was not found."
-msgstr "Файл не знайдено."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Папку не знайдено."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Відкрито забагато|файлів."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Файл не можна записати|або відкрити."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Для цього недостатньо|пам'яті."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Неправильне середовище."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Ця програма не може|виконуватися в цій системі."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Такого диска немає."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Поточну папку не можна|видалити."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Більше файлів немає."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "У GEMDOS сталася|помилка."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(помилка GEMDOS %d)][Скасувати]"
+msgstr ""
 
 # from: GTK 3
 msgid "Cancel"
@@ -55,10 +55,10 @@ msgid "Directory:"
 msgstr "Каталог:"
 
 msgid "Selection:"
-msgstr "Вибір:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Виберіть файл"
+msgstr ""
 
 # from: GTK 3
 msgid "Font"
@@ -74,7 +74,7 @@ msgstr "Шрифти"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Принтер:"
+msgstr ""
 
 # from: Gnumeric
 msgid "File:"
@@ -97,14 +97,14 @@ msgid "From"
 msgstr "Від"
 
 msgid "to"
-msgstr "до"
+msgstr ""
 
 # from: GTK 3
 msgid "Copies:"
 msgstr "Копій:"
 
 msgid "Paper:"
-msgstr "Папір:"
+msgstr ""
 
 # from: GTK 3
 msgid "Orientation:"
@@ -119,45 +119,45 @@ msgid "Landscape"
 msgstr "Альбомна"
 
 msgid "Colour:"
-msgstr "Колір:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Кольоровий"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Grey"
 msgstr "Сіра"
 
 msgid "Quality:"
-msgstr "Якість:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Сторони:"
+msgstr ""
 
 msgid "One side"
-msgstr "Одна сторона"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Обидві, довгий край"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Обидві, короткий край"
+msgstr ""
 
 # from: GTK 3
 msgid "Print"
 msgstr "Друкувати"
 
 msgid "Page setup"
-msgstr "Параметри сторінки"
+msgstr ""
 
 msgid "PDF file"
-msgstr "Файл PDF"
+msgstr ""
 
 msgid "No printer"
-msgstr "Немає принтера"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Друкувати у файл PDF"
+msgstr ""
 
 # from: GTK 3
 msgid "Calculator"
@@ -169,10 +169,10 @@ msgstr " Калькулятор "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "Про %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Консоль"
+msgstr ""
 
 # from: GTK 3
 msgid "File"
@@ -184,39 +184,39 @@ msgstr "Вийти"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 msgid "Connected to the network"
-msgstr "Під'єднано до мережі"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Не під'єднано до мережі"
+msgstr ""
 
 msgid "wired"
-msgstr "дротове"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
 msgid "not connected"
-msgstr "не під'єднано"
+msgstr ""
 
 msgid "no address"
-msgstr "немає адреси"
+msgstr ""
 
 msgid "signal"
-msgstr "сигнал"
+msgstr ""
 
 # from: Debian Installer
 msgid "Gateway:"
 msgstr "Шлюз:"
 
 msgid "Name servers:"
-msgstr "Сервери імен:"
+msgstr ""
 
 msgid "am"
-msgstr "дп"
+msgstr ""
 
 msgid "pm"
-msgstr "пп"
+msgstr ""
 
 # from: GTK 3
 msgid "Volume"
@@ -227,4 +227,4 @@ msgid "Mute"
 msgstr "Вимкнути звук"
 
 msgid "No sound device"
-msgstr "Немає звукового пристрою"
+msgstr ""

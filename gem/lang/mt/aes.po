@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Maltese: the AES's strings, translated.
+# GemX -- the aes domain in Maltese: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,200 +7,200 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==0 || (n%100>1 && n%100<11) ? 1 : (n%100>10 && n%100<20) ? 2 : 3);\n"
 
 msgid "This file was not found."
-msgstr "Dan il-fajl ma nstabx."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Dan il-folder ma nstabx."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Hemm wisq fajls|miftuħa."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Il-fajl ma jistax jinkiteb|jew jintlaħaq."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "M'hemmx biżżejjed memorja|għal dan."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "L-ambjent mhux tajjeb."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Dan mhux programm li din|is-sistema tista' tħaddem."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "M'hemmx drajv bħal dan."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Il-folder kurrenti|ma jistax jitneħħa."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "M'hemmx aktar fajls."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "Seħħ żball|fil-GEMDOS."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(żball tal-GEMDOS %d)][Ikkanċella]"
+msgstr ""
 
 msgid "Cancel"
-msgstr "Ikkanċella"
+msgstr ""
 
 msgid "OK"
-msgstr "OK"
+msgstr ""
 
 msgid "Directory:"
-msgstr "Direttorju:"
+msgstr ""
 
 msgid "Selection:"
-msgstr "Għażla:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Agħżel fajl"
+msgstr ""
 
 msgid "Font"
-msgstr "Font"
+msgstr ""
 
 msgid "Set"
-msgstr "Issettja"
+msgstr ""
 
 msgid "Fonts"
-msgstr "Fonts"
+msgstr ""
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Printer:"
+msgstr ""
 
 msgid "File:"
-msgstr "Fajl:"
+msgstr ""
 
 msgid "Choose..."
-msgstr "Agħżel..."
+msgstr ""
 
 msgid "Pages:"
-msgstr "Paġni:"
+msgstr ""
 
 msgid "All"
-msgstr "Kollha"
+msgstr ""
 
 msgid "From"
-msgstr "Minn"
+msgstr ""
 
 msgid "to"
-msgstr "sa"
+msgstr ""
 
 msgid "Copies:"
-msgstr "Kopji:"
+msgstr ""
 
 msgid "Paper:"
-msgstr "Karta:"
+msgstr ""
 
 msgid "Orientation:"
-msgstr "Orjentazzjoni:"
+msgstr ""
 
 msgid "Portrait"
-msgstr "Wieqaf"
+msgstr ""
 
 msgid "Landscape"
-msgstr "Mimdud"
+msgstr ""
 
 msgid "Colour:"
-msgstr "Kulur:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Kulur"
+msgstr ""
 
 msgid "Grey"
-msgstr "Griż"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Kwalità:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Naħat:"
+msgstr ""
 
 msgid "One side"
-msgstr "Naħa waħda"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Iż-żewġ naħat, tarf twil"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Iż-żewġ naħat, tarf qasir"
+msgstr ""
 
 msgid "Print"
-msgstr "Ipprintja"
+msgstr ""
 
 msgid "Page setup"
-msgstr "Issettjar tal-paġna"
+msgstr ""
 
 msgid "PDF file"
-msgstr "Fajl PDF"
+msgstr ""
 
 msgid "No printer"
-msgstr "L-ebda printer"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Ipprintja f'fajl PDF"
+msgstr ""
 
 msgid "Calculator"
-msgstr "Kalkulatriċi"
+msgstr ""
 
 msgid " Calculator "
-msgstr " Kalkulatriċi "
+msgstr ""
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "Dwar %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Console"
+msgstr ""
 
 msgid "File"
-msgstr "Fajl"
+msgstr ""
 
 msgid "Exit"
-msgstr "Oħroġ"
+msgstr ""
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
 msgid "Connected to the network"
-msgstr "Konness man-netwerk"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Mhux konness ma' netwerk"
+msgstr ""
 
 msgid "wired"
-msgstr "bil-wajer"
+msgstr ""
 
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr ""
 
 msgid "not connected"
-msgstr "mhux konness"
+msgstr ""
 
 msgid "no address"
-msgstr "l-ebda indirizz"
+msgstr ""
 
 msgid "signal"
-msgstr "sinjal"
+msgstr ""
 
 msgid "Gateway:"
-msgstr "Gateway:"
+msgstr ""
 
 msgid "Name servers:"
-msgstr "Servers tal-ismijiet:"
+msgstr ""
 
 msgid "am"
-msgstr "AM"
+msgstr ""
 
 msgid "pm"
-msgstr "PM"
+msgstr ""
 
 msgid "Volume"
-msgstr "Volum"
+msgstr ""
 
 msgid "Mute"
-msgstr "Sikket"
+msgstr ""
 
 msgid "No sound device"
-msgstr "L-ebda apparat tal-ħoss"
+msgstr ""

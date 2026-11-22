@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Latvian: the AES's strings, translated.
+# GemX -- the aes domain in Latvian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,40 +7,40 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);\n"
 
 msgid "This file was not found."
-msgstr "Šis fails netika|atrasts."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Šī mape netika|atrasta."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Atvērts pārāk daudz|failu."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Failā nedrīkst rakstīt|vai tam piekļūt."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Tam nepietiek|atmiņas."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Vide ir nepareiza."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Šī nav programma, ko šī|sistēma var palaist."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Šāda diska nav."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Pašreizējo mapi nevar|noņemt."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Vairāk failu nav."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "GEMDOS radās|kļūda."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(GEMDOS kļūda %d)][Atcelt]"
+msgstr ""
 
 # from: GTK 3
 msgid "Cancel"
@@ -55,10 +55,10 @@ msgid "Directory:"
 msgstr "Datņu katalogs:"
 
 msgid "Selection:"
-msgstr "Atlase:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Izvēlieties failu"
+msgstr ""
 
 # from: GTK 3
 msgid "Font"
@@ -74,7 +74,7 @@ msgstr "Fonti"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Printeris:"
+msgstr ""
 
 # from: Xfce Panel
 msgid "File:"
@@ -97,14 +97,14 @@ msgid "From"
 msgstr "No"
 
 msgid "to"
-msgstr "līdz"
+msgstr ""
 
 # from: GTK 3
 msgid "Copies:"
 msgstr "Kopijas:"
 
 msgid "Paper:"
-msgstr "Papīrs:"
+msgstr ""
 
 # from: GTK 3
 msgid "Orientation:"
@@ -119,45 +119,45 @@ msgid "Landscape"
 msgstr "Ainava"
 
 msgid "Colour:"
-msgstr "Krāsa:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Krāsains"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Grey"
 msgstr "Pelēka"
 
 msgid "Quality:"
-msgstr "Kvalitāte:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Puses:"
+msgstr ""
 
 msgid "One side"
-msgstr "Vienpusēji"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Abpusēji, garā mala"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Abpusēji, īsā mala"
+msgstr ""
 
 # from: GTK 3
 msgid "Print"
 msgstr "Drukāt"
 
 msgid "Page setup"
-msgstr "Lappuses iestatīšana"
+msgstr ""
 
 msgid "PDF file"
-msgstr "PDF fails"
+msgstr ""
 
 msgid "No printer"
-msgstr "Nav printera"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Drukāt PDF failā"
+msgstr ""
 
 # from: GTK 3
 msgid "Calculator"
@@ -169,10 +169,10 @@ msgstr " Kalkulators "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "Par %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Konsole"
+msgstr ""
 
 # from: GTK 3
 msgid "File"
@@ -184,39 +184,39 @@ msgstr "Iziet"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 msgid "Connected to the network"
-msgstr "Savienots ar tīklu"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Nav savienots ar tīklu"
+msgstr ""
 
 msgid "wired"
-msgstr "vadu"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
 msgid "not connected"
-msgstr "nav savienots"
+msgstr ""
 
 msgid "no address"
-msgstr "nav adreses"
+msgstr ""
 
 msgid "signal"
-msgstr "signāls"
+msgstr ""
 
 # from: Debian Installer
 msgid "Gateway:"
 msgstr "Vārteja:"
 
 msgid "Name servers:"
-msgstr "Vārdu serveri:"
+msgstr ""
 
 msgid "am"
-msgstr "priekšp."
+msgstr ""
 
 msgid "pm"
-msgstr "pēcp."
+msgstr ""
 
 # from: GTK 3
 msgid "Volume"
@@ -227,4 +227,4 @@ msgid "Mute"
 msgstr "Apklusināt"
 
 msgid "No sound device"
-msgstr "Nav skaņas ierīces"
+msgstr ""

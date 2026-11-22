@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Upper Sorbian: the AES's strings, translated.
+# GemX -- the aes domain in Upper Sorbian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,40 +7,40 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
 
 msgid "This file was not found."
-msgstr "Tuta dataja njebu|namakana."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Tutón rjadowak njebu|namakany."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Přewjele datajow je|wočinjenych."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Do dataje njesmě so pisać|abo njeda so docpěć."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Za to njeje dosć|składa."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Wokolina je wopačna."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "To njeje program, kotryž|tutón system wuwjedźe."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Tajke běhadło njeeksistuje."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Aktualny rjadowak njeda so|wotstronić."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Dalše dataje njejsu."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "W GEMDOS je so zmylk|stał."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(GEMDOS-zmylk %d)][Přetorhnyć]"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Cancel"
@@ -51,20 +51,20 @@ msgid "OK"
 msgstr "W porjadku"
 
 msgid "Directory:"
-msgstr "Zapis:"
+msgstr ""
 
 msgid "Selection:"
-msgstr "Wuběr:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Dataju wubrać"
+msgstr ""
 
 # from: LibreOffice
 msgid "Font"
 msgstr "Pismo"
 
 msgid "Set"
-msgstr "Nastajić"
+msgstr ""
 
 # from: LibreOffice
 msgid "Fonts"
@@ -72,7 +72,7 @@ msgstr "Pisma"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Ćišćak:"
+msgstr ""
 
 # from: LibreOffice
 msgid "File:"
@@ -95,13 +95,13 @@ msgid "From"
 msgstr "Wot"
 
 msgid "to"
-msgstr "do"
+msgstr ""
 
 msgid "Copies:"
-msgstr "Kopije:"
+msgstr ""
 
 msgid "Paper:"
-msgstr "Papjera:"
+msgstr ""
 
 # from: LibreOffice
 msgid "Orientation:"
@@ -116,106 +116,106 @@ msgid "Landscape"
 msgstr "Prěčny format"
 
 msgid "Colour:"
-msgstr "Barba:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Barbojty"
+msgstr ""
 
 msgid "Grey"
-msgstr "Šěre tóny"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Kwalita:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Strony łopjena:"
+msgstr ""
 
 msgid "One side"
-msgstr "Jednostronski"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Dwustronski, dołha hrana"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Dwustronski, krótka hrana"
+msgstr ""
 
 # from: LibreOffice
 msgid "Print"
 msgstr "Ćišćeć"
 
 msgid "Page setup"
-msgstr "Nastajenje strony"
+msgstr ""
 
 msgid "PDF file"
-msgstr "PDF-dataja"
+msgstr ""
 
 msgid "No printer"
-msgstr "Žadyn ćišćak"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Do PDF-dataje ćišćeć"
+msgstr ""
 
 msgid "Calculator"
-msgstr "Wobličak"
+msgstr ""
 
 msgid " Calculator "
-msgstr " Wobličak "
+msgstr ""
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "Wo %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Konsola"
+msgstr ""
 
 # from: KDE Frameworks
 msgid "File"
 msgstr "Dataja"
 
 msgid "Exit"
-msgstr "Skónčić"
+msgstr ""
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
 msgid "Connected to the network"
-msgstr "Ze syću zwjazany"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Ze žanej syću zwjazany"
+msgstr ""
 
 msgid "wired"
-msgstr "kabel"
+msgstr ""
 
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr ""
 
 msgid "not connected"
-msgstr "njezwjazany"
+msgstr ""
 
 msgid "no address"
-msgstr "žana adresa"
+msgstr ""
 
 msgid "signal"
-msgstr "signal"
+msgstr ""
 
 msgid "Gateway:"
-msgstr "Wrota:"
+msgstr ""
 
 msgid "Name servers:"
-msgstr "Mjenowe serwery:"
+msgstr ""
 
 msgid "am"
-msgstr "dop."
+msgstr ""
 
 msgid "pm"
-msgstr "pop."
+msgstr ""
 
 msgid "Volume"
-msgstr "Hłosnosć"
+msgstr ""
 
 # from: LibreOffice
 msgid "Mute"
 msgstr "Němy"
 
 msgid "No sound device"
-msgstr "Žadyn awdiograt"
+msgstr ""

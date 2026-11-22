@@ -1,4 +1,4 @@
-# GemX -- the aes domain in Lithuanian: the AES's strings, translated.
+# GemX -- the aes domain in Lithuanian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,40 +7,40 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 msgid "This file was not found."
-msgstr "Šis failas nerastas."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Šis aplankas nerastas."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Atverta per daug|failų."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Į failą negalima rašyti|arba jo pasiekti."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Tam nepakanka|atminties."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Aplinka netinkama."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Tai ne programa, kurią ši|sistema gali paleisti."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Tokio disko nėra."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Dabartinio aplanko negalima|pašalinti."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Daugiau failų nėra."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "GEMDOS įvyko|klaida."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(GEMDOS klaida %d)][Atšaukti]"
+msgstr ""
 
 # from: GTK 3
 msgid "Cancel"
@@ -55,10 +55,10 @@ msgid "Directory:"
 msgstr "Aplankas:"
 
 msgid "Selection:"
-msgstr "Pasirinkta:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Pasirinkite failą"
+msgstr ""
 
 # from: GTK 3
 msgid "Font"
@@ -74,7 +74,7 @@ msgstr "Šriftai"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Spausdintuvas:"
+msgstr ""
 
 # from: Gnumeric
 msgid "File:"
@@ -97,14 +97,14 @@ msgid "From"
 msgstr "Nuo"
 
 msgid "to"
-msgstr "iki"
+msgstr ""
 
 # from: GTK 3
 msgid "Copies:"
 msgstr "Kopijos:"
 
 msgid "Paper:"
-msgstr "Popierius:"
+msgstr ""
 
 # from: GTK 3
 msgid "Orientation:"
@@ -119,45 +119,45 @@ msgid "Landscape"
 msgstr "Gulsčiai"
 
 msgid "Colour:"
-msgstr "Spalva:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Spalvotai"
+msgstr ""
 
 # from: KDE Dolphin
 msgid "Grey"
 msgstr "Pilka"
 
 msgid "Quality:"
-msgstr "Kokybė:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Pusės:"
+msgstr ""
 
 msgid "One side"
-msgstr "Vienpusis"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Dvipusis, ilgasis kraštas"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Dvipusis, trumpasis kraštas"
+msgstr ""
 
 # from: GTK 3
 msgid "Print"
 msgstr "Spausdinti"
 
 msgid "Page setup"
-msgstr "Puslapio sąranka"
+msgstr ""
 
 msgid "PDF file"
-msgstr "PDF failas"
+msgstr ""
 
 msgid "No printer"
-msgstr "Nėra spausdintuvo"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Spausdinti į PDF failą"
+msgstr ""
 
 # from: GTK 3
 msgid "Calculator"
@@ -169,10 +169,10 @@ msgstr " Skaičiuotuvas "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "Apie %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Konsolė"
+msgstr ""
 
 # from: GTK 3
 msgid "File"
@@ -184,39 +184,39 @@ msgstr "Išeiti"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 msgid "Connected to the network"
-msgstr "Prisijungta prie tinklo"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Neprisijungta prie tinklo"
+msgstr ""
 
 msgid "wired"
-msgstr "laidinis"
+msgstr ""
 
 # from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Belaidis"
 
 msgid "not connected"
-msgstr "neprisijungta"
+msgstr ""
 
 msgid "no address"
-msgstr "nėra adreso"
+msgstr ""
 
 msgid "signal"
-msgstr "signalas"
+msgstr ""
 
 # from: Debian Installer
 msgid "Gateway:"
 msgstr "Tinklų sąsaja (gateway):"
 
 msgid "Name servers:"
-msgstr "Vardų serveriai:"
+msgstr ""
 
 msgid "am"
-msgstr "priešpiet"
+msgstr ""
 
 msgid "pm"
-msgstr "popiet"
+msgstr ""
 
 # from: GTK 3
 msgid "Volume"
@@ -227,4 +227,4 @@ msgid "Mute"
 msgstr "Nutildyti"
 
 msgid "No sound device"
-msgstr "Nėra garso įrenginio"
+msgstr ""
