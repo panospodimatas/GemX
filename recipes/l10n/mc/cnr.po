@@ -1,0 +1,355 @@
+# mc in cnr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cnr\n"
+
+# from: KDE Frameworks
+msgid "No&rmal"
+msgstr "normalni"
+
+# from: KDE Frameworks
+msgid "Insert"
+msgstr "Umetni"
+
+# from: KDE Frameworks
+msgid "Delete"
+msgstr "Obriši"
+
+# from: KDE Frameworks
+msgid "Home"
+msgstr "Domaća"
+
+# from: KDE KIO
+msgid "Enter"
+msgstr "ulaz"
+
+# from: KDE Dolphin
+msgid "MiB"
+msgstr " MiB"
+
+# from: KDE Frameworks
+msgid "Password:"
+msgstr "Lozinka:"
+
+# from: KDE KIO
+msgid "&Yes"
+msgstr "da"
+
+# from: KDE Frameworks
+msgid "&OK"
+msgstr "U redu"
+
+# from: KDE Frameworks
+msgid "&Cancel"
+msgstr "Odustani"
+
+# from: KDE Frameworks
+msgid "Error"
+msgstr "Greška"
+
+# from: KDE KIO
+msgid "Terminal options"
+msgstr "Opcije terminala"
+
+# from: KDE Dolphin
+msgid "Search"
+msgstr "Traži"
+
+# from: KDE Frameworks
+msgid "Edit"
+msgstr "Uređivanje"
+
+# from: KDE Frameworks
+msgid "Quit"
+msgstr "Napusti"
+
+# from: KDE Dolphin
+msgid "Loading..."
+msgstr "Učitavam…"
+
+# from: KDE Frameworks
+msgid "Warning"
+msgstr "Upozorenje"
+
+# from: KDE Frameworks
+msgid "C&ontinue"
+msgstr "Nastavi"
+
+# from: KDE KIO
+msgid "Save As"
+msgstr "Sačuvaj kao"
+
+# from: KDE Frameworks
+msgid "&Overwrite"
+msgstr "Prebriši"
+
+# from: KDE Frameworks
+msgid "&Save"
+msgstr "Sačuvaj"
+
+# from: KDE KIO
+msgid "&User"
+msgstr "Korisnik"
+
+# from: KDE KIO
+msgid "Subject"
+msgstr "Predmet"
+
+# from: KDE Dolphin
+msgid "Mail"
+msgstr "Pošta"
+
+# from: KDE Frameworks
+msgid "Cancel"
+msgstr "Odustani"
+
+# from: KDE Frameworks
+msgid "&New"
+msgstr "Novo"
+
+# from: KDE Frameworks
+msgid "&Close"
+msgstr "Zatvori"
+
+# from: KDE Frameworks
+msgid "&Quit"
+msgstr "Napusti"
+
+# from: KDE Frameworks
+msgid "&Undo"
+msgstr "Opozovi"
+
+# from: KDE Frameworks
+msgid "&Redo"
+msgstr "Ponovi"
+
+# from: KDE Frameworks
+msgid "Cop&y"
+msgstr "Kopiraj"
+
+# from: KDE Frameworks
+msgid "Mo&ve"
+msgstr "Potez"
+
+# from: KDE Frameworks
+msgid "&Delete"
+msgstr "Obriši"
+
+# from: KDE Frameworks
+msgid "&Search..."
+msgstr "Traži…"
+
+# from: KDE Frameworks
+msgid "&Replace..."
+msgstr "Zamijeni…"
+
+# from: KDE Frameworks
+msgid "&Mail..."
+msgstr "Poštom…"
+
+# from: KDE Frameworks
+msgid "&Move"
+msgstr "Potez"
+
+# from: KDE Frameworks
+msgid "&Next"
+msgstr "Sljedeće"
+
+# from: KDE Frameworks
+msgid "&File"
+msgstr "Fajl"
+
+# from: KDE Frameworks
+msgid "&Edit"
+msgstr "Uređivanje"
+
+# from: KDE Dolphin
+msgid "&Search"
+msgstr "Traži"
+
+# from: KDE KIO
+msgid "&Options"
+msgstr "Opcije"
+
+# from: KDE Frameworks
+msgid "&None"
+msgstr "nijedna"
+
+# from: KDE KIO
+msgid "Replace"
+msgstr "Zamijeni"
+
+# from: KDE KIO
+msgid "&Replace"
+msgstr "Zamijeni"
+
+# from: KDE Frameworks
+msgid "A&ll"
+msgstr "sve"
+
+# from: KDE KIO
+msgid "&Skip"
+msgstr "Preskoči"
+
+# from: KDE Frameworks
+msgid "About"
+msgstr "O programu"
+
+# from: KDE KIO
+msgid "S&kip"
+msgstr "Preskoči"
+
+# from: KDE KIO
+msgid "&Retry"
+msgstr "Pokušaj ponovo"
+
+# from: KDE Dolphin
+msgid "Show &hidden files"
+msgstr "Prikaži skrivene fajlove"
+
+# from: KDE KIO
+msgid "&Permissions"
+msgstr "Dozvole"
+
+# from: KDE Frameworks
+msgid "Information"
+msgstr "Informacija"
+
+# from: KDE Dolphin
+msgid "Confirmation"
+msgstr "Potvrda"
+
+# from: KDE Frameworks
+msgid "&Stop"
+msgstr "Zaustavi"
+
+# from: KDE KIO
+msgid "&Resume"
+msgstr "Nastavi"
+
+# from: KDE Frameworks
+msgid "Name:"
+msgstr "Ime: "
+
+# from: KDE Frameworks
+msgid "File"
+msgstr "Fajl"
+
+# from: KDE KIO
+msgid "Name"
+msgstr "Ime"
+
+# from: KDE Frameworks
+msgid "Size"
+msgstr "Veličina"
+
+# from: KDE KIO
+msgid "Link"
+msgstr "Veza"
+
+# from: KDE Frameworks
+msgid "Non&e"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+msgid "Con&tinue"
+msgstr "Nastavi"
+
+# from: KDE KIO
+msgid "Source"
+msgstr "Izvor"
+
+# from: KDE KIO
+msgid "Deleting"
+msgstr "Brišem"
+
+# from: KDE Dolphin
+msgid "&Filter..."
+msgstr "Filter…"
+
+# from: KDE Frameworks
+msgid "&View"
+msgstr "Prikaz"
+
+# from: KDE Frameworks
+msgid "&Copy"
+msgstr "Kopiraj"
+
+# from: KDE KIO
+msgid "&Link"
+msgstr "Veza"
+
+# from: KDE Frameworks
+msgid "&Left"
+msgstr "lijevo"
+
+# from: KDE Frameworks
+msgid "&Right"
+msgstr "desno"
+
+# from: KDE KIO
+msgid "Content:"
+msgstr "Sadržaj:"
+
+# from: KDE Frameworks
+msgid "&Refresh"
+msgstr "Osvježi"
+
+# from: KDE Frameworks
+msgid "&Up"
+msgstr "Gore"
+
+# from: KDE Frameworks
+msgid "&Insert"
+msgstr "Umetni"
+
+# from: KDE Frameworks
+msgid "&Remove"
+msgstr "Ukloni"
+
+# from: KDE KIO
+msgid "&Name"
+msgstr "Ime"
+
+# from: KDE Dolphin
+msgid "&Version"
+msgstr "Verzija"
+
+# from: KDE Frameworks
+msgid "&Size"
+msgstr "Veličina"
+
+# from: KDE KIO
+msgid "Owner"
+msgstr "Vlasnik"
+
+# from: KDE KIO
+msgid "Group"
+msgstr "Grupa"
+
+# from: KDE Dolphin
+msgid "Select"
+msgstr "Izaberi"
+
+# from: KDE Dolphin
+msgid "Unselect"
+msgstr "Poništavanje izbora"
+
+# from: KDE Frameworks
+msgid "Filter"
+msgstr "Filter"
+
+# from: KDE Frameworks
+msgid "Help"
+msgstr "Pomoć"
+
+# from: KDE Frameworks
+#. TRANSLATORS: This label appears near learned keys.  Keep it short.
+msgid "OK"
+msgstr "U redu"
+
+# from: KDE Frameworks
+msgid "&Discard"
+msgstr "Odbaci"

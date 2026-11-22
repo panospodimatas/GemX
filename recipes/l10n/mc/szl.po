@@ -1,0 +1,451 @@
+# mc in szl: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: szl\n"
+
+# from: LibreOffice
+msgid "No&rmal"
+msgstr "Normalno"
+
+# from: LibreOffice
+msgid "Re&gular expression"
+msgstr "Wyrażynie regularne"
+
+# from: LibreOffice
+msgid "Insert"
+msgstr "Wstowka"
+
+# from: LibreOffice
+msgid "Delete"
+msgstr "Skasuj"
+
+# from: Firefox
+msgid "Home"
+msgstr "Dōmowo strōna"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Kropka"
+
+# from: LibreOffice
+msgid "Underline"
+msgstr "Podkryślynie"
+
+# from: LibreOffice
+msgid "B"
+msgstr "B"
+
+# from: LibreOffice
+msgid "MB"
+msgstr "MB"
+
+# from: LibreOffice
+msgid "GB"
+msgstr "GB"
+
+# from: LibreOffice
+msgid "Password:"
+msgstr "Hasło:"
+
+# from: Firefox
+msgid "History"
+msgstr "Historyjo"
+
+# from: LibreOffice
+msgid "&Yes"
+msgstr "Tak"
+
+# from: LibreOffice
+msgid "&No"
+msgstr "Niy"
+
+# from: LibreOffice
+msgid "&OK"
+msgstr "OK"
+
+# from: LibreOffice
+msgid "&Cancel"
+msgstr "Pociep"
+
+# from: LibreOffice
+msgid "Error"
+msgstr "Feler"
+
+# from: LibreOffice
+msgid "&Abort"
+msgstr "Pociep"
+
+# from: LibreOffice
+msgid "&Backwards"
+msgstr "Nazod"
+
+# from: LibreOffice
+msgid "Search"
+msgstr "Szukej"
+
+# from: LibreOffice
+msgid "Edit"
+msgstr "Edycyjo"
+
+# from: Firefox
+msgid "Loading..."
+msgstr "Ladowanie…"
+
+# from: LibreOffice
+msgid "Warning"
+msgstr "Pozōr"
+
+# from: LibreOffice
+msgid "C&ontinue"
+msgstr "Dalij"
+
+# from: Firefox
+msgid "Save As"
+msgstr "Spamiyntej za"
+
+# from: LibreOffice
+msgid "&Overwrite"
+msgstr "Zastōmp"
+
+# from: LibreOffice
+msgid "&Save"
+msgstr "Spamiyntej"
+
+# from: LibreOffice
+msgid "Load"
+msgstr "Laduj"
+
+# from: LibreOffice
+msgid "&User"
+msgstr "Używocz"
+
+# from: LibreOffice
+msgid "Mail"
+msgstr "Poczta"
+
+# from: LibreOffice
+msgid "Cancel"
+msgstr "Pociep"
+
+# from: LibreOffice
+msgid "&New"
+msgstr "Nowo"
+
+# from: LibreOffice
+msgid "&Close"
+msgstr "Zawrzij"
+
+# from: LibreOffice
+msgid "&Undo"
+msgstr "Cofnij"
+
+# from: LibreOffice
+msgid "&Redo"
+msgstr "Jeszcze roz"
+
+# from: LibreOffice
+msgid "Cop&y"
+msgstr "Skopiuj"
+
+# from: LibreOffice
+msgid "&Delete"
+msgstr "Skasuj"
+
+# from: LibreOffice
+msgid "&Search..."
+msgstr "Szukej..."
+
+# from: Firefox
+msgid "&Next"
+msgstr "Dalij"
+
+# from: LibreOffice
+msgid "&File"
+msgstr "Zbiōr"
+
+# from: LibreOffice
+msgid "&Edit"
+msgstr "Edycyjo"
+
+# from: LibreOffice
+msgid "&Search"
+msgstr "Szukej"
+
+# from: LibreOffice
+msgid "For&mat"
+msgstr "Format"
+
+# from: Firefox
+msgid "&Window"
+msgstr "Ôkno"
+
+# from: LibreOffice
+msgid "&Options"
+msgstr "Ôpcyje"
+
+# from: LibreOffice
+msgid "&None"
+msgstr "Brak"
+
+# from: LibreOffice
+msgid "Other options"
+msgstr "Inksze ôpcyje"
+
+# from: LibreOffice
+msgid "Replace"
+msgstr "Zamiyń"
+
+# from: LibreOffice
+msgid "Replace with:"
+msgstr "Zamiyń na:"
+
+# from: LibreOffice
+msgid "&Replace"
+msgstr "Zamiyń"
+
+# from: LibreOffice
+msgid "A&ll"
+msgstr "Wszyjske"
+
+# from: LibreOffice
+msgid "&Skip"
+msgstr "Pōmiń"
+
+# from: LibreOffice
+msgid "Breton"
+msgstr "Bretōński"
+
+# from: LibreOffice
+msgid "Czech"
+msgstr "Czeski"
+
+# from: LibreOffice
+msgid "Welsh"
+msgstr "Walijski"
+
+# from: LibreOffice
+msgid "Danish"
+msgstr "Duński"
+
+# from: LibreOffice
+msgid "Greek"
+msgstr "Grecki"
+
+# from: LibreOffice
+msgid "Esperanto"
+msgstr "Esperanto"
+
+# from: LibreOffice
+msgid "Faroese"
+msgstr "Farerski"
+
+# from: LibreOffice
+msgid "Polish"
+msgstr "Polski"
+
+# from: LibreOffice
+msgid "Russian"
+msgstr "Ruski"
+
+# from: LibreOffice
+msgid "Slovak"
+msgstr "Słowacki"
+
+# from: LibreOffice
+msgid "Ukrainian"
+msgstr "Ukrajiński"
+
+# from: LibreOffice
+msgid "Language"
+msgstr "Mowa"
+
+# from: LibreOffice
+msgid "S&kip"
+msgstr "Pōmiń"
+
+# from: LibreOffice
+msgid "&Ignore"
+msgstr "Ignoruj"
+
+# from: LibreOffice
+msgid "&Retry"
+msgstr "Powtōrz prōba"
+
+# from: LibreOffice
+msgid "Alwa&ys"
+msgstr "Dycki"
+
+# from: LibreOffice
+msgid "Navigation"
+msgstr "Nawigacyjo"
+
+# from: Firefox
+msgid "&Permissions"
+msgstr "Zgody"
+
+# from: LibreOffice
+msgid "Information"
+msgstr "Informacyje"
+
+# from: LibreOffice
+msgid "Confirmation"
+msgstr "Potwierdzynie"
+
+# from: Ubuntu Ubiquity
+msgid "&Stop"
+msgstr "Zastow"
+
+# from: LibreOffice
+msgid "&Resume"
+msgstr "Włōncz"
+
+# from: LibreOffice
+msgid "Name:"
+msgstr "Miano:"
+
+# from: LibreOffice
+msgid "File"
+msgstr "Zbiōr"
+
+# from: LibreOffice
+msgid "Name"
+msgstr "Miano"
+
+# from: LibreOffice
+msgid "Size"
+msgstr "Miara"
+
+# from: LibreOffice
+msgid "User name"
+msgstr "Miano używocza"
+
+# from: LibreOffice
+msgid "Link"
+msgstr "Link"
+
+# from: LibreOffice
+msgid "Non&e"
+msgstr "Brak"
+
+# from: LibreOffice
+msgid "Con&tinue"
+msgstr "Dalij"
+
+# from: LibreOffice
+msgid "Source"
+msgstr "Zdrzōdło"
+
+# from: LibreOffice
+msgid "Target"
+msgstr "Cyl"
+
+# from: LibreOffice
+msgid "to:"
+msgstr "do:"
+
+# from: LibreOffice
+msgid "&Info"
+msgstr "Informacyje"
+
+# from: LibreOffice
+msgid "&View"
+msgstr "Widok"
+
+# from: LibreOffice
+msgid "&Copy"
+msgstr "Skopiuj"
+
+# from: LibreOffice
+msgid "&Link"
+msgstr "Link"
+
+# from: LibreOffice
+msgid "&Left"
+msgstr "Z lewyj"
+
+# from: LibreOffice
+msgid "&Below"
+msgstr "Niżyj"
+
+# from: LibreOffice
+msgid "&Right"
+msgstr "Z prawyj"
+
+# from: LibreOffice
+msgid "File name:"
+msgstr "Miano zbioru:"
+
+# from: LibreOffice
+msgid "Start at:"
+msgstr "Zacznij ôd:"
+
+# from: LibreOffice
+msgid "&Up"
+msgstr "W gōra"
+
+# from: LibreOffice
+msgid "&Insert"
+msgstr "Wstowka"
+
+# from: LibreOffice
+msgid "&Remove"
+msgstr "Skasuj"
+
+# from: LibreOffice
+msgid "&Vertical"
+msgstr "Piōnowo"
+
+# from: LibreOffice
+msgid "&Horizontal"
+msgstr "Poziōmo"
+
+# from: Firefox
+msgid "&Unsorted"
+msgstr "Niyposortowane"
+
+# from: LibreOffice
+msgid "&Name"
+msgstr "Miano"
+
+# from: LibreOffice
+msgid "&Version"
+msgstr "Wersyjo"
+
+# from: LibreOffice
+msgid "&Size"
+msgstr "Miara"
+
+# from: LibreOffice
+msgid "Owner"
+msgstr "Posiedziciel"
+
+# from: LibreOffice
+msgid "Group"
+msgstr "Grupa"
+
+# from: LibreOffice
+msgid "Select"
+msgstr "Ôbier"
+
+# from: LibreOffice
+msgid "Filter"
+msgstr "Filter"
+
+# from: LibreOffice
+msgid "Help"
+msgstr "Pōmoc"
+
+# from: LibreOffice
+#. TRANSLATORS: This label appears near learned keys.  Keep it short.
+msgid "OK"
+msgstr "OK"
+
+# from: Firefox
+msgid "&Discard"
+msgstr "Pociep"
+
+# from: LibreOffice
+msgid "Account:"
+msgstr "Kōnto:"

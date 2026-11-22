@@ -239,7 +239,12 @@ RECIPES = {
     'libssh2': {'style': 'autoconf', 'configure': ['--disable-docker-tests', '--disable-static', '--with-crypto=openssl'],
                 'deps': ['openssl', 'zlib-ng']},
     'mc': {'style': 'autoconf', 'configure': ['--with-screen=slang', '--without-x', '--without-gpm-mouse',
-                                            '--disable-static'],
+                                            '--disable-static',
+                                            # its translations (2026-11-22): musl's gettext has not GNU's
+                                            # _nl_msg_cat_cntr, which gettext's test looks for -- told it is there
+                                            'gt_cv_func_gnugettext1_libc=yes', 'gt_cv_func_gnugettext2_libc=yes',
+                                            'GMSGFMT=' + os.path.join(hostw.HOST, 'bin', 'msgfmt').replace(chr(92), '/'),
+                                            ] + INTLTOOL,
            'deps': ['glib', 'slang', 'libssh2', 'e2fsprogs']},
     # ---- X7: the GPU ----
     # Mesa without LLVM (the NetBSD edition's options, N12): crocus and softpipe, EGL with the gemx platform (GL in GEM

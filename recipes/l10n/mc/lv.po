@@ -1,0 +1,474 @@
+# mc in lv: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lv\n"
+
+# from: KDE Frameworks
+msgid "No&rmal"
+msgstr "Normāls"
+
+# from: LibreOffice
+msgid "Re&gular expression"
+msgstr "Regulārā izteiksme"
+
+# from: GTK 3
+msgid "Escape"
+msgstr "Escape"
+
+# from: GTK 3
+msgid "Insert"
+msgstr "Insert"
+
+# from: GTK 3
+msgid "Delete"
+msgstr "Dzēst"
+
+# from: GTK 3
+msgid "Home"
+msgstr "Mājas"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Punkts"
+
+# from: GTK 3
+msgid "Underline"
+msgstr "Pasvītrot"
+
+# from: KDE KIO
+msgid "Enter"
+msgstr "Ieiet"
+
+# from: GTK 3
+msgid "Ctrl"
+msgstr "Ctrl"
+
+# from: GTK 3
+msgid "Alt"
+msgstr "Alt"
+
+# from: GTK 3
+msgid "Shift"
+msgstr "Shift"
+
+# from: LibreOffice
+msgid "B"
+msgstr "B"
+
+# from: GLib
+msgid "kB"
+msgstr "kB"
+
+# from: GLib
+msgid "KiB"
+msgstr "KiB"
+
+# from: GLib
+msgid "MB"
+msgstr "MB"
+
+# from: GLib
+msgid "MiB"
+msgstr "MiB"
+
+# from: GLib
+msgid "GB"
+msgstr "GB"
+
+# from: GLib
+msgid "GiB"
+msgstr "GiB"
+
+# from: Firefox
+msgid "History"
+msgstr "Vēsture"
+
+# from: KDE KIO
+msgid "Terminal options"
+msgstr "Termināļa opcijas"
+
+# from: Geany
+msgid "Cas&e sensitive"
+msgstr "Reģistrjutīgs"
+
+# from: LibreOffice
+msgid "&Whole words"
+msgstr "Veseli vārdi"
+
+# from: GTK 3
+msgid "Edit"
+msgstr "Rediģēt"
+
+# from: KDE Dolphin
+msgid "Loading..."
+msgstr "Ielādē…"
+
+# from: KDE Frameworks
+msgid "C&ontinue"
+msgstr "Turpināt"
+
+# from: GTK 3
+msgid "Save As"
+msgstr "Saglabāt kā"
+
+# from: Geany
+msgid "&Overwrite"
+msgstr "Pārrakstīt"
+
+# from: LibreOffice
+msgid "Load"
+msgstr "Ielādēt"
+
+# from: GNOME Settings
+msgid "To"
+msgstr "Līdz"
+
+# from: KDE KIO
+msgid "Subject"
+msgstr "Saņēmējs"
+
+# from: GTK 3
+msgid "Mail"
+msgstr "Pasts"
+
+# from: GTK 3
+msgid "&New"
+msgstr "Jauns"
+
+# from: GTK 3
+msgid "&Close"
+msgstr "Aizvērt"
+
+# from: GTK 3
+msgid "&Undo"
+msgstr "Atsaukt"
+
+# from: GTK 3
+msgid "&Redo"
+msgstr "Atatsaukt"
+
+# from: GTK 3
+msgid "Cop&y"
+msgstr "Kopēt"
+
+# from: GTK 3
+msgid "Mo&ve"
+msgstr "Pārvietot"
+
+# from: Debian Installer
+msgid "&Beginning"
+msgstr "Sākumā"
+
+# from: GTK 3
+msgid "&End"
+msgstr "End"
+
+# from: KDE Frameworks
+msgid "&Search..."
+msgstr "Meklēt…"
+
+# from: Geany
+msgid "&Replace..."
+msgstr "Aizstāt..."
+
+# from: Firefox
+msgid "S&pell check"
+msgstr "Pareizrakstības pārbaude"
+
+# from: KDE Frameworks
+msgid "&Mail..."
+msgstr "Sūtīt pa pastu..."
+
+# from: GTK 3
+msgid "&Resize"
+msgstr "Mainīt izmēru"
+
+# from: Xfce libxfce4ui
+msgid "&Toggle fullscreen"
+msgstr "Pārslēgt pilnekrāna režīmu"
+
+# from: GTK 3
+msgid "&Next"
+msgstr "Nākamais"
+
+# from: GTK 3
+msgid "&Previous"
+msgstr "Iepriekšējais"
+
+# from: GTK 3
+msgid "&File"
+msgstr "Datne"
+
+# from: GTK 3
+msgid "&Edit"
+msgstr "Rediģēt"
+
+# from: GTK 3
+msgid "&Search"
+msgstr "Meklēt"
+
+# from: Geany
+msgid "&Command"
+msgstr "Komanda"
+
+# from: Geany
+msgid "For&mat"
+msgstr "Formatēt"
+
+# from: GNOME Shell
+msgid "&Window"
+msgstr "Logs"
+
+# from: Geany
+msgid "&Options"
+msgstr "Opcijas"
+
+# from: GTK 3
+msgid "&None"
+msgstr "Nekas"
+
+# from: LibreOffice
+msgid "Other options"
+msgstr "Citas iespējas"
+
+# from: GTK 3
+msgid "Replace"
+msgstr "Aizvietot"
+
+# from: Geany
+msgid "Replace with:"
+msgstr "Aizstāt ar:"
+
+# from: GTK 3
+msgid "About"
+msgstr "Par"
+
+# from: LibreOffice
+msgid "Breton"
+msgstr "Bretoņu"
+
+# from: LibreOffice
+msgid "Czech"
+msgstr "Čehu"
+
+# from: LibreOffice
+msgid "Welsh"
+msgstr "Velsiešu"
+
+# from: LibreOffice
+msgid "Danish"
+msgstr "Dāņu"
+
+# from: Debian Installer
+msgid "German"
+msgstr "Vācu"
+
+# from: GTK 3
+msgid "Greek"
+msgstr "Grieķu"
+
+# from: Debian Installer
+msgid "British English"
+msgstr "Britu angļu"
+
+# from: Debian Installer
+msgid "American English"
+msgstr "Amerikāņu angļu"
+
+# from: LibreOffice
+msgid "Esperanto"
+msgstr "Esperanto"
+
+# from: Debian Installer
+msgid "Spanish"
+msgstr "Spāņu"
+
+# from: LibreOffice
+msgid "Faroese"
+msgstr "Fēru"
+
+# from: Debian Installer
+msgid "French"
+msgstr "Franču"
+
+# from: Debian Installer
+msgid "Italian"
+msgstr "Itāliešu"
+
+# from: Debian Installer
+msgid "Dutch"
+msgstr "Holandiešu"
+
+# from: Debian Installer
+msgid "Norwegian"
+msgstr "Norvēģu"
+
+# from: LibreOffice
+msgid "Polish"
+msgstr "Poļu"
+
+# from: Debian Installer
+msgid "Portuguese"
+msgstr "Portugāļu"
+
+# from: Geany
+msgid "Romanian"
+msgstr "Rumāņu"
+
+# from: LibreOffice
+msgid "Russian"
+msgstr "Krievu"
+
+# from: LibreOffice
+msgid "Slovak"
+msgstr "Slovāku"
+
+# from: Debian Installer
+msgid "Swedish"
+msgstr "Zviedru"
+
+# from: LibreOffice
+msgid "Ukrainian"
+msgstr "Ukraiņu"
+
+# from: GNOME Settings
+msgid "Language"
+msgstr "Valoda"
+
+# from: Firefox
+msgid "Select language"
+msgstr "Izvēlieties valodu"
+
+# from: LibreOffice
+msgid "&Ignore"
+msgstr "Ignorēt"
+
+# from: Geany
+msgid "Appearance"
+msgstr "Izskats"
+
+# from: GLib
+msgid "Show &hidden files"
+msgstr "Rādīt slēptās datnes"
+
+# from: LibreOffice
+msgid "Navigation"
+msgstr "Navigācija"
+
+# from: KDE KIO
+msgid "&Permissions"
+msgstr "Atļaujas"
+
+# from: GTK 3
+msgid "Information"
+msgstr "Informācija"
+
+# from: KDE Dolphin
+msgid "Confirmation"
+msgstr "Apstiprinājums"
+
+# from: GTK 3
+msgid "Undelete"
+msgstr "Atjaunot"
+
+# from: GTK 3
+msgid "Name:"
+msgstr "Nosaukums:"
+
+# from: LibreOffice
+msgid "User name"
+msgstr "Lietotāja vārds"
+
+# from: KDE KIO
+msgid "Link"
+msgstr "Saite"
+
+# from: Geany
+msgid "Filename:"
+msgstr "Datnes nosaukums:"
+
+# from: GTK 3
+msgid "S&uspend"
+msgstr "Iesnaudināt"
+
+# from: Thunderbird
+msgid "S&maller"
+msgstr "Mazāks"
+
+# from: KDE KIO
+msgid "Deleting"
+msgstr "Dzēš"
+
+# from: Geany
+msgid "&Info"
+msgstr "Informācija"
+
+# from: Geany
+msgid "&View"
+msgstr "Skats"
+
+# from: GTK 3
+msgid "&Copy"
+msgstr "Kopēt"
+
+# from: KDE KIO
+msgid "&Link"
+msgstr "Saite"
+
+# from: GNOME libadwaita
+msgid "E&xit"
+msgstr "Iziet"
+
+# from: GTK 3
+msgid "&Left"
+msgstr "Pa kreisi"
+
+# from: LibreOffice
+msgid "&Below"
+msgstr "Zem"
+
+# from: GTK 3
+msgid "&Right"
+msgstr "Pa labi"
+
+# from: LibreOffice
+msgid "File name:"
+msgstr "Datnes nosaukums:"
+
+# from: KDE KIO
+msgid "Content:"
+msgstr "Saturs:"
+
+# from: Geany
+msgid "Case sens&itive"
+msgstr "Reģistrjutīgs"
+
+# from: GTK 3
+msgid "&Refresh"
+msgstr "Atsvaidzināt"
+
+# from: KDE Dolphin
+msgid "&Version"
+msgstr "Versija"
+
+# from: Geany
+msgid "&Case sensitive"
+msgstr "Reģistrjutīgs"
+
+# from: GTK 3
+msgid "Select"
+msgstr "Izvēlēties"
+
+# from: KDE Dolphin
+msgid "Unselect"
+msgstr "Noņemt atlasi"
+
+# from: KDE Frameworks
+msgid "Filter"
+msgstr "Filtrs"
+
+# from: LibreOffice
+msgid "Account:"
+msgstr "Konts:"

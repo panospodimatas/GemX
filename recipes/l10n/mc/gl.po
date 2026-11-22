@@ -1,0 +1,14 @@
+# mc in gl: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: gl\n"
+
+# from: LibreOffice
+msgid "&Shadows"
+msgstr "Sombras"
+
+# from: GTK 3
+msgid "Undelete"
+msgstr "Recuperar"

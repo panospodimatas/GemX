@@ -1,0 +1,647 @@
+# mc in sq: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sq\n"
+
+# from: KDE Frameworks
+msgid "No&rmal"
+msgstr "Normal"
+
+# from: GTK 3
+msgid "Escape"
+msgstr "Esc"
+
+# from: GTK 3
+msgid "Insert"
+msgstr "Shto"
+
+# from: GTK 3
+msgid "Delete"
+msgstr "Fshi"
+
+# from: GTK 3
+msgid "Home"
+msgstr "Shtëpia"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Viza"
+
+# from: GTK 3
+msgid "Underline"
+msgstr "Nënvijëzim"
+
+# from: KDE KIO
+msgid "Enter"
+msgstr "Hyni"
+
+# from: GTK 3
+msgid "Ctrl"
+msgstr "Ctrl"
+
+# from: GTK 3
+msgid "Alt"
+msgstr "Alt"
+
+# from: GTK 3
+msgid "Shift"
+msgstr "Shift"
+
+# from: LibreOffice
+msgid "B"
+msgstr "B"
+
+# from: LibreOffice
+msgid "MB"
+msgstr "MB"
+
+# from: KDE Dolphin
+msgid "MiB"
+msgstr " MiB"
+
+# from: LibreOffice
+msgid "GB"
+msgstr "GB"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Fjalëkalimi:"
+
+# from: Firefox
+msgid "History"
+msgstr "Historik"
+
+# from: GTK 3
+msgid "&Yes"
+msgstr "Po"
+
+# from: GTK 3
+msgid "&No"
+msgstr "Jo"
+
+# from: GTK 3
+msgid "&OK"
+msgstr "OK"
+
+# from: GTK 3
+msgid "&Cancel"
+msgstr "Anullo"
+
+# from: GTK 3
+msgid "Error"
+msgstr "Gabim"
+
+# from: LibreOffice
+msgid "&Abort"
+msgstr "Ndërprerje"
+
+# from: KDE KIO
+msgid "Terminal options"
+msgstr "Mundësi terminali"
+
+# from: Firefox
+msgid "&Dismiss"
+msgstr "Hidhe tej"
+
+# from: Xfce thunar
+msgid "Cas&e sensitive"
+msgstr "Siç është shkruar"
+
+# from: LibreOffice
+msgid "&Backwards"
+msgstr "Mbrapsht"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Kërko"
+
+# from: GTK 3
+msgid "Edit"
+msgstr "Ndrysho"
+
+# from: GTK 3
+msgid "Quit"
+msgstr "Dalja"
+
+# from: Xfce thunar
+msgid "Loading..."
+msgstr "Po ngarkohet…"
+
+# from: GTK 3
+msgid "Warning"
+msgstr "Paralajmërim"
+
+# from: KDE Frameworks
+msgid "C&ontinue"
+msgstr "Vazhdo"
+
+# from: GTK 3
+msgid "Save As"
+msgstr "Ruaj si"
+
+# from: KDE Frameworks
+msgid "&Overwrite"
+msgstr "Mbishkruaje"
+
+# from: GTK 3
+msgid "&Save"
+msgstr "Ruaj"
+
+# from: LibreOffice
+msgid "Load"
+msgstr "Ngarko"
+
+# from: KDE KIO
+msgid "&User"
+msgstr "Përdorues"
+
+# from: Thunderbird
+msgid "To"
+msgstr "Për"
+
+# from: KDE KIO
+msgid "Subject"
+msgstr "Subjekt"
+
+# from: Thunderbird
+msgid "Mail"
+msgstr "Postë"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Anullo"
+
+# from: GTK 3
+msgid "&New"
+msgstr "I ri"
+
+# from: GTK 3
+msgid "&Close"
+msgstr "Mbyll"
+
+# from: GTK 3
+msgid "&Quit"
+msgstr "Dalja"
+
+# from: GTK 3
+msgid "&Undo"
+msgstr "Anullo"
+
+# from: GTK 3
+msgid "&Redo"
+msgstr "Përsërit"
+
+# from: GTK 3
+msgid "Cop&y"
+msgstr "Kopjo"
+
+# from: KDE Frameworks
+msgid "Mo&ve"
+msgstr "Zhvendose"
+
+# from: GTK 3
+msgid "&Delete"
+msgstr "Fshi"
+
+# from: Debian Installer
+msgid "&Beginning"
+msgstr "Fillimi"
+
+# from: GTK 3
+msgid "&End"
+msgstr "Fundi"
+
+# from: KDE Frameworks
+msgid "&Search..."
+msgstr "Kërko..."
+
+# from: Firefox
+msgid "S&pell check"
+msgstr "Kontroll drejtshkrimi"
+
+# from: KDE Frameworks
+msgid "&Move"
+msgstr "Zhvendose"
+
+# from: Xfce xfwm4
+msgid "&Resize"
+msgstr "Ripërmasoje"
+
+# from: Xfce libxfce4ui
+msgid "&Toggle fullscreen"
+msgstr "Hyr/dil nga mënyra sa krejt ekrani"
+
+# from: GTK 3
+msgid "&Next"
+msgstr "Në vijim"
+
+# from: GTK 3
+msgid "&Previous"
+msgstr "Paraardhëse"
+
+# from: GTK 3
+msgid "&File"
+msgstr "File"
+
+# from: GTK 3
+msgid "&Edit"
+msgstr "Ndrysho"
+
+# from: GTK 3
+msgid "&Search"
+msgstr "Kërko"
+
+# from: Xfce xfce4-settings
+msgid "&Command"
+msgstr "Urdhër"
+
+# from: LibreOffice
+msgid "For&mat"
+msgstr "Formati"
+
+# from: Xfce thunar
+msgid "&Window"
+msgstr "Dritare"
+
+# from: KDE KIO
+msgid "&Options"
+msgstr "Mundësi"
+
+# from: GTK 3
+msgid "&None"
+msgstr "Asnjë"
+
+# from: LibreOffice
+msgid "Other options"
+msgstr "Mundësi të tjera"
+
+# from: GTK 3
+msgid "Replace"
+msgstr "Zëvendëso"
+
+# from: LibreOffice
+msgid "Replace with:"
+msgstr "Zëvendëso me:"
+
+# from: GTK 3
+msgid "&Replace"
+msgstr "Zëvendëso"
+
+# from: KDE Frameworks
+msgid "A&ll"
+msgstr "Të Gjitha"
+
+# from: KDE KIO
+msgid "&Skip"
+msgstr "Anashkaloje"
+
+# from: GTK 3
+msgid "About"
+msgstr "Informacione"
+
+# from: LibreOffice
+msgid "Czech"
+msgstr "Çeke"
+
+# from: LibreOffice
+msgid "Danish"
+msgstr "Daneze"
+
+# from: Debian Installer
+msgid "German"
+msgstr "Gjermane"
+
+# from: LibreOffice
+msgid "Greek"
+msgstr "Greke"
+
+# from: Debian Installer
+msgid "British English"
+msgstr "Angleze (Britania e Madhe)"
+
+# from: Debian Installer
+msgid "American English"
+msgstr "Angleze (SHBA)"
+
+# from: Debian Installer
+msgid "Esperanto"
+msgstr "Esperanto"
+
+# from: Debian Installer
+msgid "Spanish"
+msgstr "Spanjolle"
+
+# from: Debian Installer
+msgid "French"
+msgstr "Franceze"
+
+# from: Debian Installer
+msgid "Italian"
+msgstr "Italiane"
+
+# from: Debian Installer
+msgid "Dutch"
+msgstr "Hollandeze"
+
+# from: Debian Installer
+msgid "Norwegian"
+msgstr "Norvegjeze"
+
+# from: LibreOffice
+msgid "Polish"
+msgstr "Polake"
+
+# from: Debian Installer
+msgid "Portuguese"
+msgstr "Portugeze"
+
+# from: Debian Installer
+msgid "Romanian"
+msgstr "Rumune"
+
+# from: LibreOffice
+msgid "Russian"
+msgstr "Ruse"
+
+# from: LibreOffice
+msgid "Slovak"
+msgstr "Sllovake"
+
+# from: Debian Installer
+msgid "Swedish"
+msgstr "Suedeze"
+
+# from: LibreOffice
+msgid "Ukrainian"
+msgstr "Ukrainase"
+
+# from: LibreOffice
+msgid "Language"
+msgstr "Gjuha"
+
+# from: Firefox
+msgid "Select language"
+msgstr "Përzgjidhni gjuhë"
+
+# from: KDE KIO
+msgid "S&kip"
+msgstr "Anashkaloje"
+
+# from: Debian Installer
+msgid "other"
+msgstr "tjetër"
+
+# from: LibreOffice
+msgid "&Ignore"
+msgstr "Injoro"
+
+# from: KDE KIO
+msgid "&Retry"
+msgstr "Riprovo"
+
+# from: Xfce thunar
+msgid "&Never"
+msgstr "Kurrë"
+
+# from: Xfce thunar
+msgid "Alwa&ys"
+msgstr "Përherë"
+
+# from: GNOME Settings
+msgid "Timeout:"
+msgstr "Koha në dispozicion:"
+
+# from: GNOME Settings
+msgid "Appearance"
+msgstr "Paraqitja"
+
+# from: KDE Dolphin
+msgid "Show &hidden files"
+msgstr "Shfaq skedat e fshehura"
+
+# from: LibreOffice
+msgid "Navigation"
+msgstr "Orientimi"
+
+# from: KDE KIO
+msgid "&Permissions"
+msgstr "Leje"
+
+# from: GTK 3
+msgid "Information"
+msgstr "Informacion"
+
+# from: GTK 3
+msgid "&Reverse"
+msgstr "Përmbys"
+
+# from: KDE Dolphin
+msgid "Confirmation"
+msgstr "Konfirmimi"
+
+# from: GTK 3
+msgid "&Stop"
+msgstr "Ndalo"
+
+# from: KDE KIO
+msgid "&Resume"
+msgstr "Rimerre"
+
+# from: GTK 3
+msgid "Undelete"
+msgstr "Anullo eleminimin"
+
+# from: GTK 3
+msgid "Name:"
+msgstr "Emri:"
+
+# from: GTK 3
+msgid "File"
+msgstr "File"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Emri"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Madhësia"
+
+# from: LibreOffice
+msgid "User name"
+msgstr "Emri i përdoruesit"
+
+# from: KDE KIO
+msgid "Link"
+msgstr "Lidhje"
+
+# from: GTK 3
+msgid "Non&e"
+msgstr "Asnjë"
+
+# from: Xfce xfce4-panel
+msgid "S&uspend"
+msgstr "Pezulloje"
+
+# from: KDE Frameworks
+msgid "Con&tinue"
+msgstr "Vazhdo"
+
+# from: Thunderbird
+msgid "S&maller"
+msgstr "Më të vogla"
+
+# from: KDE KIO
+msgid "Source"
+msgstr "Burim"
+
+# from: KDE KIO
+msgid "Deleting"
+msgstr "Po fshihet"
+
+# from: LibreOffice
+msgid "to:"
+msgstr "në:"
+
+# from: GNOME Settings
+msgid "&Background"
+msgstr "Sfondi"
+
+# from: Xfce thunar
+msgid "&Tree"
+msgstr "Pema"
+
+# from: KDE Dolphin
+msgid "&Filter..."
+msgstr "Filtri…"
+
+# from: KDE Frameworks
+msgid "&View"
+msgstr "Shiheni"
+
+# from: GTK 3
+msgid "&Copy"
+msgstr "Kopjo"
+
+# from: KDE KIO
+msgid "&Link"
+msgstr "Lidhje"
+
+# from: GTK 3
+msgid "&Left"
+msgstr "Majtas"
+
+# from: LibreOffice
+msgid "&Below"
+msgstr "Nën"
+
+# from: GTK 3
+msgid "&Right"
+msgstr "Djathtas"
+
+# from: LibreOffice
+msgid "File name:"
+msgstr "Emri i skedarit:"
+
+# from: KDE KIO
+msgid "Content:"
+msgstr "Lëndë:"
+
+# from: Xfce thunar
+msgid "Case sens&itive"
+msgstr "Siç është shkruar"
+
+# from: LibreOffice
+msgid "Start at:"
+msgstr "Fillo me:"
+
+# from: GTK 3
+msgid "Finished"
+msgstr "Përfundoi"
+
+# from: GTK 3
+msgid "&Refresh"
+msgstr "Rifresko"
+
+# from: GTK 3
+msgid "&Up"
+msgstr "Sipër"
+
+# from: GTK 3
+msgid "&Insert"
+msgstr "Shto"
+
+# from: GTK 3
+msgid "&Remove"
+msgstr "Hiq"
+
+# from: Xfce xfce4-settings
+msgid "&Vertical"
+msgstr "Vertikalisht"
+
+# from: Xfce xfce4-settings
+msgid "&Horizontal"
+msgstr "Horizontalisht"
+
+# from: GTK 3
+msgid "Layout"
+msgstr "Faqosja"
+
+# from: Firefox
+msgid "&Unsorted"
+msgstr "Të parenditura"
+
+# from: GTK 3
+msgid "&Name"
+msgstr "Emri"
+
+# from: KDE Dolphin
+msgid "&Version"
+msgstr "Versioni"
+
+# from: GTK 3
+msgid "&Size"
+msgstr "Madhësia"
+
+# from: KDE KIO
+msgid "Owner"
+msgstr "I zoti"
+
+# from: KDE KIO
+msgid "Group"
+msgstr "Grup"
+
+# from: Xfce thunar
+msgid "&Case sensitive"
+msgstr "Siç është shkruar"
+
+# from: KDE Dolphin
+msgid "Select"
+msgstr "Përzgjidh"
+
+# from: KDE Frameworks
+msgid "Filter"
+msgstr "Filtroji"
+
+# from: Xfce xfce4-settings
+msgid "Command"
+msgstr "Urdhër"
+
+# from: GTK 3
+msgid "Help"
+msgstr "Ndihmë"
+
+# from: GTK 3
+#. TRANSLATORS: This label appears near learned keys.  Keep it short.
+msgid "OK"
+msgstr "OK"
+
+# from: GTK 3
+msgid "&Discard"
+msgstr "Kapërce"
+
+# from: LibreOffice
+msgid "Account:"
+msgstr "Llogaria:"

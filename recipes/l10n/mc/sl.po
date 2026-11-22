@@ -1,0 +1,474 @@
+# mc in sl: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sl\n"
+
+# from: Gnumeric
+msgid "No&rmal"
+msgstr "Običajno-"
+
+# from: Gnumeric
+msgid "Re&gular expression"
+msgstr "Logični izraz"
+
+# from: GTK 3
+msgid "Escape"
+msgstr "Ubežna tipka"
+
+# from: GTK 3
+msgid "Insert"
+msgstr "Vstavljavka"
+
+# from: GTK 3
+msgid "Delete"
+msgstr "Izbriši"
+
+# from: GTK 3
+msgid "Home"
+msgstr "Osebna mapa"
+
+# from: GTK 3
+msgid "Underline"
+msgstr "Podčrtano"
+
+# from: KDE KIO
+msgid "Enter"
+msgstr "Vstop\nv mapo"
+
+# from: LibreOffice
+msgid "B"
+msgstr "B"
+
+# from: GLib
+msgid "kB"
+msgstr "kB"
+
+# from: GLib
+msgid "KiB"
+msgstr "KiB"
+
+# from: GLib
+msgid "MB"
+msgstr "MB"
+
+# from: GLib
+msgid "MiB"
+msgstr "MiB"
+
+# from: GLib
+msgid "GB"
+msgstr "GB"
+
+# from: GLib
+msgid "GiB"
+msgstr "GiB"
+
+# from: Firefox
+msgid "History"
+msgstr "Zgodovina"
+
+# from: KDE KIO
+msgid "Terminal options"
+msgstr "Možnosti terminala"
+
+# from: Geany
+msgid "Cas&e sensitive"
+msgstr "Ločevanje malih/velikih črk"
+
+# from: LibreOffice
+msgid "&Whole words"
+msgstr "Cela beseda"
+
+# from: Gnumeric
+msgid "&Ignore case"
+msgstr "Prezri velikost črk"
+
+# from: GTK 3
+msgid "Edit"
+msgstr "Uredi"
+
+# from: KDE Dolphin
+msgid "Loading..."
+msgstr "Nalaganje…"
+
+# from: KDE Frameworks
+msgid "C&ontinue"
+msgstr "Nadaljuj"
+
+# from: GTK 3
+msgid "Save As"
+msgstr "Shrani kot"
+
+# from: Gnumeric
+msgid "&Overwrite"
+msgstr "Prepiši"
+
+# from: LibreOffice
+msgid "Load"
+msgstr "Naloži"
+
+# from: Gnumeric
+msgid "To"
+msgstr "Za"
+
+# from: KDE KIO
+msgid "Subject"
+msgstr "Prejemnik"
+
+# from: GTK 3
+msgid "Mail"
+msgstr "Elektronska pošta"
+
+# from: GTK 3
+msgid "&New"
+msgstr "Novo"
+
+# from: GTK 3
+msgid "&Close"
+msgstr "Zapri"
+
+# from: GTK 3
+msgid "&Undo"
+msgstr "Razveljavi"
+
+# from: GTK 3
+msgid "&Redo"
+msgstr "Ponovi"
+
+# from: GTK 3
+msgid "Cop&y"
+msgstr "Kopiraj"
+
+# from: GTK 3
+msgid "Mo&ve"
+msgstr "Premakni"
+
+# from: Debian Installer
+msgid "&Beginning"
+msgstr "Začetek"
+
+# from: GTK 3
+msgid "&End"
+msgstr "Konec"
+
+# from: Gnumeric
+msgid "&Search..."
+msgstr "Poišči ..."
+
+# from: Geany
+msgid "&Replace..."
+msgstr "Zamenjaj..."
+
+# from: Firefox
+msgid "S&pell check"
+msgstr "Preverjanje črkovanja"
+
+# from: KDE Frameworks
+msgid "&Mail..."
+msgstr "E-Pošta …"
+
+# from: Gnumeric
+msgid "&Sort..."
+msgstr "Razvrsti ..."
+
+# from: GTK 3
+msgid "&Resize"
+msgstr "Spremeni velikost"
+
+# from: Xfce libxfce4ui
+msgid "&Toggle fullscreen"
+msgstr "Preklopi celozaslonski način"
+
+# from: GTK 3
+msgid "&Next"
+msgstr "Naslednji"
+
+# from: GTK 3
+msgid "&Previous"
+msgstr "Predhodni"
+
+# from: GTK 3
+msgid "&File"
+msgstr "Datoteka"
+
+# from: GTK 3
+msgid "&Edit"
+msgstr "Uredi"
+
+# from: GTK 3
+msgid "&Search"
+msgstr "Poišči"
+
+# from: Geany
+msgid "&Command"
+msgstr "Ukaz"
+
+# from: Geany
+msgid "For&mat"
+msgstr "Oblika"
+
+# from: GNOME Shell
+msgid "&Window"
+msgstr "Okno"
+
+# from: Geany
+msgid "&Options"
+msgstr "Možnosti"
+
+# from: GTK 3
+msgid "&None"
+msgstr "Brez"
+
+# from: Gnumeric
+msgid "Tabulation"
+msgstr "Razvrščanje v razpredelnice"
+
+# from: LibreOffice
+msgid "Other options"
+msgstr "Razne možnosti"
+
+# from: GTK 3
+msgid "Replace"
+msgstr "Zamenjaj"
+
+# from: Geany
+msgid "Replace with:"
+msgstr "Zamenjaj z:"
+
+# from: GTK 3
+msgid "About"
+msgstr "O programu"
+
+# from: LibreOffice
+msgid "Breton"
+msgstr "bretonski"
+
+# from: LibreOffice
+msgid "Czech"
+msgstr "češki"
+
+# from: LibreOffice
+msgid "Welsh"
+msgstr "valižanski"
+
+# from: LibreOffice
+msgid "Danish"
+msgstr "danski"
+
+# from: Debian Installer
+msgid "German"
+msgstr "Nemška"
+
+# from: GTK 3
+msgid "Greek"
+msgstr "grški"
+
+# from: Debian Installer
+msgid "British English"
+msgstr "Angleška (Velika Britanija)"
+
+# from: Debian Installer
+msgid "American English"
+msgstr "Angleška (ZDA)"
+
+# from: LibreOffice
+msgid "Esperanto"
+msgstr "esperanto"
+
+# from: Debian Installer
+msgid "Spanish"
+msgstr "Španska"
+
+# from: LibreOffice
+msgid "Faroese"
+msgstr "ferski"
+
+# from: Debian Installer
+msgid "French"
+msgstr "Francoska"
+
+# from: Debian Installer
+msgid "Italian"
+msgstr "Italijanska"
+
+# from: Debian Installer
+msgid "Dutch"
+msgstr "Nizozemska"
+
+# from: Debian Installer
+msgid "Norwegian"
+msgstr "Norveška"
+
+# from: LibreOffice
+msgid "Polish"
+msgstr "poljski"
+
+# from: Debian Installer
+msgid "Portuguese"
+msgstr "Portugalska"
+
+# from: Geany
+msgid "Romanian"
+msgstr "Romunsko"
+
+# from: LibreOffice
+msgid "Russian"
+msgstr "ruski"
+
+# from: LibreOffice
+msgid "Slovak"
+msgstr "slovaški"
+
+# from: Debian Installer
+msgid "Swedish"
+msgstr "Švedska"
+
+# from: LibreOffice
+msgid "Ukrainian"
+msgstr "ukrajinski"
+
+# from: GNOME Settings
+msgid "Language"
+msgstr "Jezik"
+
+# from: Firefox
+msgid "Select language"
+msgstr "Izberi jezik"
+
+# from: GNOME Shell
+msgid "&Ignore"
+msgstr "Prezri"
+
+# from: Gnumeric
+msgid "Running"
+msgstr "Začeto"
+
+# from: LibreOffice
+msgid "&Shadows"
+msgstr "Sence"
+
+# from: GNOME Settings
+msgid "Appearance"
+msgstr "Videz"
+
+# from: GLib
+msgid "Show &hidden files"
+msgstr "Pokaži skrite datoteke"
+
+# from: LibreOffice
+msgid "Navigation"
+msgstr "Krmarjenje"
+
+# from: KDE KIO
+msgid "&Permissions"
+msgstr "Dovoljenja"
+
+# from: GTK 3
+msgid "Information"
+msgstr "Podrobnosti"
+
+# from: KDE Dolphin
+msgid "Confirmation"
+msgstr "Potrditev"
+
+# from: GTK 3
+msgid "Undelete"
+msgstr "Povrni izbrisano"
+
+# from: GTK 3
+msgid "Name:"
+msgstr "Ime:"
+
+# from: LibreOffice
+msgid "User name"
+msgstr "Uporabniško ime"
+
+# from: KDE KIO
+msgid "Link"
+msgstr "Povezava"
+
+# from: Geany
+msgid "Filename:"
+msgstr "Ime datoteke:"
+
+# from: GTK 3
+msgid "S&uspend"
+msgstr "V pripravljenost"
+
+# from: KDE KIO
+msgid "Deleting"
+msgstr "Brisanje"
+
+# from: Geany
+msgid "&Info"
+msgstr "Info"
+
+# from: Geany
+msgid "&View"
+msgstr "Pogled"
+
+# from: GTK 3
+msgid "&Copy"
+msgstr "Kopiraj"
+
+# from: KDE KIO
+msgid "&Link"
+msgstr "Povezava"
+
+# from: GNOME libadwaita
+msgid "E&xit"
+msgstr "Izhod"
+
+# from: GTK 3
+msgid "&Left"
+msgstr "Levo"
+
+# from: LibreOffice
+msgid "&Below"
+msgstr "Pod"
+
+# from: GTK 3
+msgid "&Right"
+msgstr "Desno"
+
+# from: LibreOffice
+msgid "File name:"
+msgstr "Ime datoteke:"
+
+# from: Gnumeric
+msgid "Content:"
+msgstr "Vsebina:"
+
+# from: Geany
+msgid "Case sens&itive"
+msgstr "Ločevanje malih/velikih črk"
+
+# from: GTK 3
+msgid "&Refresh"
+msgstr "Osveži"
+
+# from: KDE Dolphin
+msgid "&Version"
+msgstr "Različica"
+
+# from: Geany
+msgid "&Case sensitive"
+msgstr "Ločevanje malih/velikih črk"
+
+# from: GTK 3
+msgid "Select"
+msgstr "Izberi"
+
+# from: KDE Dolphin
+msgid "Unselect"
+msgstr "Odstrani izbiro"
+
+# from: Gnumeric
+msgid "Filter"
+msgstr "Filter"
+
+# from: LibreOffice
+msgid "Account:"
+msgstr "Račun:"

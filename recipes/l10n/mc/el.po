@@ -1,0 +1,122 @@
+# mc in el: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+
+# from: GTK 3
+msgid "Escape"
+msgstr "Διαφυγή (Escape)"
+
+# from: LibreOffice
+msgid "B"
+msgstr "Γαλάζιο"
+
+# from: LibreOffice
+msgid "kB"
+msgstr "kB"
+
+# from: LibreOffice
+msgid "MB"
+msgstr "MB"
+
+# from: LibreOffice
+msgid "GB"
+msgstr "GB"
+
+# from: GTK 3
+msgid "&Dismiss"
+msgstr "Αποδέσμευση"
+
+# from: Geany
+msgid "Cas&e sensitive"
+msgstr "Διάκριση κεφαλαίων/πεζών"
+
+# from: LibreOffice
+msgid "&Whole words"
+msgstr "Ολόκληρες λέξεις"
+
+# from: Gnumeric
+msgid "&Ignore case"
+msgstr "Παράβλεψη χαρακτήρα"
+
+# from: GNOME Shell
+msgid "Loading..."
+msgstr "Φορτώνεται…"
+
+# from: Firefox
+msgid "S&pell check"
+msgstr "Ορθογραφικός έλεγχος"
+
+# from: Gnumeric
+msgid "&Sort..."
+msgstr "Ταξινόμηση..."
+
+# from: Geany
+msgid "For&mat"
+msgstr "Διαμόρφωση"
+
+# from: GTK 3
+msgid "&None"
+msgstr "Καμία"
+
+# from: Gnumeric
+msgid "Tabulation"
+msgstr "Πινακοποίηση"
+
+# from: LibreOffice
+msgid "Faroese"
+msgstr "Φερόες"
+
+# from: GNOME Settings
+msgid "&Set"
+msgstr "Ορισμός"
+
+# from: GNOME Shell
+msgid "&Ignore"
+msgstr "Αγνόηση"
+
+# from: LibreOffice
+msgid "&Shadows"
+msgstr "Σκιές"
+
+# from: Geany
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+# from: GTK 3
+msgid "Undelete"
+msgstr "Ακύρωση διαγραφής"
+
+# from: GTK 3
+msgid "S&uspend"
+msgstr "Aναστολή"
+
+# from: Gnumeric
+msgid "A&ppend"
+msgstr "Προσάρτηση"
+
+# from: Thunderbird
+msgid "S&maller"
+msgstr "Μικρότερο"
+
+# from: Geany
+msgid "Case sens&itive"
+msgstr "Διάκριση κεφαλαίων/πεζών"
+
+# from: Gnumeric
+msgid "&Append"
+msgstr "Προσάρτηση"
+
+# from: GTK 3
+msgid "Layout"
+msgstr "Διάταξη"
+
+# from: Geany
+msgid "&Case sensitive"
+msgstr "Διάκριση κεφαλαίων/πεζών"
+
+# from: GTK 3
+msgid "&Discard"
+msgstr "Απόρριψη"

@@ -1,0 +1,571 @@
+# mc in mk: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mk\n"
+
+# from: Gnumeric
+msgid "No&rmal"
+msgstr "Нормално"
+
+# from: Gnumeric
+msgid "Re&gular expression"
+msgstr "Регуларен израз"
+
+# from: Gnumeric
+msgid "Insert"
+msgstr "Внеси"
+
+# from: Gnumeric
+msgid "Delete"
+msgstr "Избриши"
+
+# from: KDE Frameworks
+msgid "Home"
+msgstr "Дома"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Точка"
+
+# from: Gnumeric
+msgid "Equal"
+msgstr "Е еднакво"
+
+# from: Gnumeric
+msgid "Underline"
+msgstr "Подвлекување"
+
+# from: KDE KIO
+msgid "Enter"
+msgstr "Влез"
+
+# from: Firefox
+msgid "B"
+msgstr "О"
+
+# from: LibreOffice
+msgid "MB"
+msgstr "MB"
+
+# from: LibreOffice
+msgid "GB"
+msgstr "GB"
+
+# from: GNOME Shell
+msgid "Password:"
+msgstr "Лозинка:"
+
+# from: Firefox
+msgid "History"
+msgstr "Историја"
+
+# from: KDE KIO
+msgid "&Yes"
+msgstr "Да"
+
+# from: GNOME Settings
+msgid "&No"
+msgstr "Не"
+
+# from: GNOME Shell
+msgid "&OK"
+msgstr "Во ред"
+
+# from: Gnumeric
+msgid "&Cancel"
+msgstr "Прекини"
+
+# from: GNOME Shell
+msgid "Error"
+msgstr "Грешка"
+
+# from: LibreOffice
+msgid "&Abort"
+msgstr "Прекини"
+
+# from: Gnumeric
+msgid "file"
+msgstr "датотека"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Барај"
+
+# from: Gnumeric
+msgid "&Ignore case"
+msgstr "Игнорирај разликување на мали-големи букви"
+
+# from: Gnumeric
+msgid "Edit"
+msgstr "Уреди"
+
+# from: KDE Frameworks
+msgid "Quit"
+msgstr "Напушти"
+
+# from: Firefox
+msgid "Loading..."
+msgstr "Се вчитува…"
+
+# from: Gnumeric
+msgid "Load file"
+msgstr "Вчитај датотека"
+
+# from: LibreOffice
+msgid "Warning"
+msgstr "Предупредување"
+
+# from: KDE KIO
+msgid "C&ontinue"
+msgstr "Продолжи"
+
+# from: KDE KIO
+msgid "Save As"
+msgstr "Зачувување како"
+
+# from: KDE Frameworks
+msgid "&Save"
+msgstr "Зачувај"
+
+# from: KDE KIO
+msgid "&User"
+msgstr "Корисник"
+
+# from: GNOME Settings
+msgid "&Local"
+msgstr "Локален"
+
+# from: KDE KIO
+msgid "Subject"
+msgstr "Наслов"
+
+# from: GNOME Settings
+msgid "Mail"
+msgstr "Пошта"
+
+# from: Gnumeric
+msgid "Cancel"
+msgstr "Прекини"
+
+# from: KDE Frameworks
+msgid "&New"
+msgstr "Нова"
+
+# from: KDE Frameworks
+msgid "&Close"
+msgstr "Затвори"
+
+# from: KDE Frameworks
+msgid "&Quit"
+msgstr "Напушти"
+
+# from: Gnumeric
+msgid "&Undo"
+msgstr "Отповикај"
+
+# from: KDE Frameworks
+msgid "&Redo"
+msgstr "Повтори"
+
+# from: Gnumeric
+msgid "Cop&y"
+msgstr "Копирај"
+
+# from: Gnumeric
+msgid "Mo&ve"
+msgstr "Помести"
+
+# from: Gnumeric
+msgid "&Delete"
+msgstr "Избриши"
+
+# from: Debian Installer
+msgid "&Beginning"
+msgstr "Почеток"
+
+# from: Debian Installer
+msgid "&End"
+msgstr "Крај"
+
+# from: LibreOffice
+msgid "&Search..."
+msgstr "Барам..."
+
+# from: Gnumeric
+msgid "&Sort..."
+msgstr "Сортирај..."
+
+# from: Gnumeric
+msgid "&Move"
+msgstr "Помести"
+
+# from: Firefox
+msgid "&Next"
+msgstr "Напред"
+
+# from: GTK 3
+msgid "&File"
+msgstr "Датотека"
+
+# from: Gnumeric
+msgid "&Edit"
+msgstr "Уреди"
+
+# from: GTK 3
+msgid "&Search"
+msgstr "Барај"
+
+# from: Gnumeric
+msgid "For&mat"
+msgstr "Формат"
+
+# from: Firefox
+msgid "&Window"
+msgstr "Прозорец"
+
+# from: Gnumeric
+msgid "&Options"
+msgstr "Опции"
+
+# from: GTK 3
+msgid "&None"
+msgstr "Ништо"
+
+# from: GTK 3
+msgid "Replace"
+msgstr "Замени"
+
+# from: GTK 3
+msgid "&Replace"
+msgstr "Замени"
+
+# from: Gnumeric
+msgid "A&ll"
+msgstr "Сите"
+
+# from: KDE KIO
+msgid "&Skip"
+msgstr "Прескокни"
+
+# from: Gnumeric
+msgid "About"
+msgstr "За"
+
+# from: LibreOffice
+msgid "Breton"
+msgstr "Бретонски"
+
+# from: LibreOffice
+msgid "Czech"
+msgstr "Чешки"
+
+# from: LibreOffice
+msgid "Welsh"
+msgstr "Велшки"
+
+# from: LibreOffice
+msgid "Danish"
+msgstr "Дански"
+
+# from: GNOME Settings
+msgid "German"
+msgstr "Германски"
+
+# from: LibreOffice
+msgid "Greek"
+msgstr "Грчки"
+
+# from: GNOME Settings
+msgid "English"
+msgstr "Англиски"
+
+# from: GNOME Settings
+msgid "British English"
+msgstr "Британски англиски"
+
+# from: Debian Installer
+msgid "American English"
+msgstr "Американско-англиски"
+
+# from: LibreOffice
+msgid "Esperanto"
+msgstr "Есперанто"
+
+# from: GNOME Settings
+msgid "Spanish"
+msgstr "Шпански"
+
+# from: LibreOffice
+msgid "Faroese"
+msgstr "Фарски"
+
+# from: GNOME Settings
+msgid "French"
+msgstr "Француски"
+
+# from: Debian Installer
+msgid "Italian"
+msgstr "италијанска"
+
+# from: Debian Installer
+msgid "Dutch"
+msgstr "Холандски"
+
+# from: Debian Installer
+msgid "Norwegian"
+msgstr "Норвешка"
+
+# from: LibreOffice
+msgid "Polish"
+msgstr "Полски"
+
+# from: Debian Installer
+msgid "Portuguese"
+msgstr "Португалска"
+
+# from: Debian Installer
+msgid "Romanian"
+msgstr "Романска"
+
+# from: LibreOffice
+msgid "Russian"
+msgstr "Руски"
+
+# from: LibreOffice
+msgid "Slovak"
+msgstr "словачки"
+
+# from: Debian Installer
+msgid "Swedish"
+msgstr "Шведски"
+
+# from: LibreOffice
+msgid "Ukrainian"
+msgstr "Украински"
+
+# from: GNOME Settings
+msgid "Language"
+msgstr "Јазик"
+
+# from: KDE KIO
+msgid "S&kip"
+msgstr "Прескокни"
+
+# from: Debian Installer
+msgid "other"
+msgstr "друго"
+
+# from: LibreOffice
+msgid "&Ignore"
+msgstr "Игнорирај"
+
+# from: GNOME Shell
+msgid "&Retry"
+msgstr "Обиди се повторно"
+
+# from: GNOME Settings
+msgid "Stopped"
+msgstr "Запрен"
+
+# from: GNOME Settings
+msgid "Alwa&ys"
+msgstr "Секогаш"
+
+# from: GNOME Settings
+msgid "Timeout:"
+msgstr "Застој:"
+
+# from: Firefox
+msgid "Appearance"
+msgstr "Изглед"
+
+# from: KDE Dolphin
+msgid "Show &hidden files"
+msgstr "Прикажи скриени датотеки"
+
+# from: LibreOffice
+msgid "Navigation"
+msgstr "Навигација"
+
+# from: KDE KIO
+msgid "&Permissions"
+msgstr "Дозволи"
+
+# from: Gnumeric
+msgid "Information"
+msgstr "Информации"
+
+# from: GTK 3
+msgid "&Reverse"
+msgstr "Врати"
+
+# from: KDE Dolphin
+msgid "Confirmation"
+msgstr "Потврда"
+
+# from: KDE KIO
+msgid "&Stop"
+msgstr "Запри"
+
+# from: KDE KIO
+msgid "&Resume"
+msgstr "Продолжи"
+
+# from: GTK 3
+msgid "Name:"
+msgstr "Име:"
+
+# from: GTK 3
+msgid "File"
+msgstr "Датотека"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Име"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Големина"
+
+# from: KDE KIO
+msgid "Link"
+msgstr "Врска"
+
+# from: GTK 3
+msgid "Non&e"
+msgstr "Ништо"
+
+# from: GNOME Shell
+msgid "S&uspend"
+msgstr "Суспендирај"
+
+# from: KDE KIO
+msgid "Con&tinue"
+msgstr "Продолжи"
+
+# from: Gnumeric
+msgid "A&ppend"
+msgstr "Додај"
+
+# from: Gnumeric
+msgid "Source"
+msgstr "Извор"
+
+# from: KDE KIO
+msgid "Deleting"
+msgstr "Бришење"
+
+# from: GNOME Settings
+msgid "&Background"
+msgstr "Позадина"
+
+# from: Gnumeric
+msgid "&View"
+msgstr "Поглед"
+
+# from: Gnumeric
+msgid "&Copy"
+msgstr "Копирај"
+
+# from: KDE KIO
+msgid "&Link"
+msgstr "Врска"
+
+# from: KDE Frameworks
+msgid "&Left"
+msgstr "Лево"
+
+# from: LibreOffice
+msgid "&Below"
+msgstr "Под"
+
+# from: KDE Frameworks
+msgid "&Right"
+msgstr "Десно"
+
+# from: KDE KIO
+msgid "&Refresh"
+msgstr "Освежи"
+
+# from: KDE Frameworks
+msgid "&Up"
+msgstr "Нагоре"
+
+# from: Gnumeric
+msgid "&Insert"
+msgstr "Внеси"
+
+# from: GTK 3
+msgid "&Remove"
+msgstr "Отстрани"
+
+# from: Gnumeric
+msgid "Moving %s"
+msgstr "Поместувам %s"
+
+# from: Gnumeric
+msgid "&Append"
+msgstr "Додај"
+
+# from: LibreOffice
+msgid "&Vertical"
+msgstr "Вертикално"
+
+# from: LibreOffice
+msgid "&Horizontal"
+msgstr "Хоризонтално"
+
+# from: GTK 3
+msgid "Layout"
+msgstr "Изглед"
+
+# from: Firefox
+msgid "&Unsorted"
+msgstr "Ништо"
+
+# from: GTK 3
+msgid "&Name"
+msgstr "Име"
+
+# from: LibreOffice
+msgid "&Version"
+msgstr "Верзија"
+
+# from: GTK 3
+msgid "&Size"
+msgstr "Големина"
+
+# from: KDE KIO
+msgid "Owner"
+msgstr "Сопственик"
+
+# from: Gnumeric
+msgid "Group"
+msgstr "Групирај"
+
+# from: Gnumeric
+msgid "Select"
+msgstr "Одбери"
+
+# from: KDE Dolphin
+msgid "Unselect"
+msgstr "Одизбирање"
+
+# from: Gnumeric
+msgid "Filter"
+msgstr "Филтрирај"
+
+# from: Gnumeric
+msgid "Help"
+msgstr "Помош"
+
+# from: GNOME Shell
+#. TRANSLATORS: This label appears near learned keys.  Keep it short.
+msgid "OK"
+msgstr "Во ред"
+
+# from: Gnumeric
+msgid "&Discard"
+msgstr "Отфрли"

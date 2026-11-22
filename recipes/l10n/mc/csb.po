@@ -1,0 +1,234 @@
+# mc in csb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: csb\n"
+
+# from: KDE KIO
+msgid "Delete"
+msgstr "Rëmôj"
+
+# from: KDE Frameworks
+msgid "Home"
+msgstr "Domôcô starna"
+
+# from: Firefox
+msgid "B"
+msgstr "ò"
+
+# from: Ubuntu Ubiquity
+msgid "Password:"
+msgstr "Parola:"
+
+# from: Firefox
+msgid "History"
+msgstr "Historiô"
+
+# from: KDE Dolphin
+msgid "&Cancel"
+msgstr "Anulëjë"
+
+# from: KDE Frameworks
+msgid "Edit"
+msgstr "Edicëjô"
+
+# from: KDE Frameworks
+msgid "Quit"
+msgstr "Zakùńczë"
+
+# from: KDE KIO
+msgid "C&ontinue"
+msgstr "Biéj dali"
+
+# from: KDE Frameworks
+msgid "&Save"
+msgstr "Zapiszë"
+
+# from: KDE Dolphin
+msgid "Cancel"
+msgstr "Anulëjë"
+
+# from: KDE Frameworks
+msgid "&New"
+msgstr "Nowi"
+
+# from: KDE Frameworks
+msgid "&Close"
+msgstr "Zamkni"
+
+# from: KDE Frameworks
+msgid "&Quit"
+msgstr "Zakùńczë"
+
+# from: KDE Frameworks
+msgid "&Undo"
+msgstr "Copni"
+
+# from: KDE Frameworks
+msgid "&Redo"
+msgstr "Doprowôdzë nazôd"
+
+# from: KDE Frameworks
+msgid "Cop&y"
+msgstr "Kòpérëjë"
+
+# from: KDE Frameworks
+msgid "Mo&ve"
+msgstr "Przeniesë"
+
+# from: KDE KIO
+msgid "&Delete"
+msgstr "Rëmôj"
+
+# from: KDE Frameworks
+msgid "&Move"
+msgstr "Przeniesë"
+
+# from: Firefox
+msgid "&Next"
+msgstr "Wprzódk"
+
+# from: KDE Frameworks
+msgid "&File"
+msgstr "Lopk"
+
+# from: KDE Frameworks
+msgid "&Edit"
+msgstr "Edicëjô"
+
+# from: Firefox
+msgid "&Window"
+msgstr "Òkno"
+
+# from: KDE KIO
+msgid "&Options"
+msgstr "Òptacëje"
+
+# from: KDE Frameworks
+msgid "&None"
+msgstr "Felëjë"
+
+# from: KDE KIO
+msgid "Replace"
+msgstr "Zastãpi"
+
+# from: KDE KIO
+msgid "&Replace"
+msgstr "Zastãpi"
+
+# from: KDE KIO
+msgid "&Skip"
+msgstr "Przepùszczë"
+
+# from: Ubuntu Ubiquity
+msgid "Language"
+msgstr "Jãzëk"
+
+# from: KDE KIO
+msgid "S&kip"
+msgstr "Przepùszczë"
+
+# from: Firefox
+msgid "&Retry"
+msgstr "Spróbùjë znowa"
+
+# from: KDE Dolphin
+msgid "Show &hidden files"
+msgstr "Wëskrzëni zataconé lopczi"
+
+# from: KDE KIO
+msgid "Information"
+msgstr "Wëdowiédzô"
+
+# from: KDE Dolphin
+msgid "Confirmation"
+msgstr "Pòcwierdzenié"
+
+# from: KDE Dolphin
+msgid "&Stop"
+msgstr "Stop"
+
+# from: KDE KIO
+msgid "&Resume"
+msgstr "Znowi"
+
+# from: KDE Frameworks
+msgid "File"
+msgstr "Lopk"
+
+# from: Firefox
+msgid "Name"
+msgstr "Miono"
+
+# from: Ubuntu Ubiquity
+msgid "Size"
+msgstr "Miara"
+
+# from: KDE Frameworks
+msgid "Non&e"
+msgstr "Felëjë"
+
+# from: KDE KIO
+msgid "Con&tinue"
+msgstr "Biéj dali"
+
+# from: KDE KIO
+msgid "Source"
+msgstr "Zdrój"
+
+# from: KDE KIO
+msgid "Deleting"
+msgstr "Rëmanié"
+
+# from: KDE Frameworks
+msgid "&View"
+msgstr "Wëzdrzatk"
+
+# from: KDE Frameworks
+msgid "&Copy"
+msgstr "Kòpérëjë"
+
+# from: KDE Frameworks
+msgid "&Left"
+msgstr "Lewò"
+
+# from: KDE Frameworks
+msgid "&Right"
+msgstr "Prawò"
+
+# from: KDE Frameworks
+msgid "&Up"
+msgstr "W górã"
+
+# from: Firefox
+msgid "&Unsorted"
+msgstr "Niepòzortowóne"
+
+# from: Firefox
+msgid "&Name"
+msgstr "Miono"
+
+# from: Firefox
+msgid "&Version"
+msgstr "Wersjô"
+
+# from: Ubuntu Ubiquity
+msgid "&Size"
+msgstr "Miara"
+
+# from: KDE Dolphin
+msgid "Select"
+msgstr "Wëbierzë"
+
+# from: KDE Dolphin
+msgid "Unselect"
+msgstr "Copni wëbiérk"
+
+# from: KDE Frameworks
+msgid "Filter"
+msgstr "Filter"
+
+# from: KDE Frameworks
+msgid "Help"
+msgstr "Pòmòc"

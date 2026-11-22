@@ -1,0 +1,647 @@
+# mc in ga: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ga\n"
+
+# from: Gnumeric
+msgid "No&rmal"
+msgstr "Gnáth"
+
+# from: LibreOffice
+msgid "Re&gular expression"
+msgstr "Slonn rialta"
+
+# from: GTK 3
+msgid "Escape"
+msgstr "Escape"
+
+# from: GTK 3
+msgid "Insert"
+msgstr "Insert"
+
+# from: GTK 3
+msgid "Delete"
+msgstr "Scrios"
+
+# from: GTK 3
+msgid "Home"
+msgstr "Baile"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Ponc"
+
+# from: GTK 3
+msgid "Underline"
+msgstr "Líne Faoi"
+
+# from: KDE KIO
+msgid "Enter"
+msgstr "Téigh Isteach"
+
+# from: GTK 3
+msgid "Ctrl"
+msgstr "Ctrl"
+
+# from: GTK 3
+msgid "Alt"
+msgstr "Alt"
+
+# from: GTK 3
+msgid "Shift"
+msgstr "Shift"
+
+# from: LibreOffice
+msgid "B"
+msgstr "G"
+
+# from: LibreOffice
+msgid "kB"
+msgstr "kB"
+
+# from: LibreOffice
+msgid "MB"
+msgstr "MB"
+
+# from: KDE Dolphin
+msgid "MiB"
+msgstr " MiB"
+
+# from: LibreOffice
+msgid "GB"
+msgstr "GB"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Focal Faire:"
+
+# from: GNOME Settings
+msgid "History"
+msgstr "Stair"
+
+# from: GTK 3
+msgid "&Yes"
+msgstr "Tá"
+
+# from: GTK 3
+msgid "&No"
+msgstr "Níl"
+
+# from: GTK 3
+msgid "&OK"
+msgstr "Tá go Maith"
+
+# from: GTK 3
+msgid "&Cancel"
+msgstr "Cealaigh"
+
+# from: GTK 3
+msgid "Error"
+msgstr "Earráid"
+
+# from: LibreOffice
+msgid "&Abort"
+msgstr "Tobscoir"
+
+# from: Gnumeric
+msgid "file"
+msgstr "comhad"
+
+# from: KDE KIO
+msgid "Terminal options"
+msgstr "Roghanna teirminéal"
+
+# from: LibreOffice
+msgid "&Backwards"
+msgstr "Siar"
+
+# from: LibreOffice
+msgid "&Whole words"
+msgstr "Focail iomlána"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Cuardaigh"
+
+# from: GTK 3
+msgid "Edit"
+msgstr "Cuir in eagar"
+
+# from: GTK 3
+msgid "Quit"
+msgstr "Scoir"
+
+# from: KDE Dolphin
+msgid "Loading..."
+msgstr "Ag lódáil…"
+
+# from: Gnumeric
+msgid "Load file"
+msgstr "Luchtaigh comhad"
+
+# from: GTK 3
+msgid "Warning"
+msgstr "Rabhadh"
+
+# from: KDE KIO
+msgid "C&ontinue"
+msgstr "Lean ar Aghaidh"
+
+# from: GTK 3
+msgid "Save As"
+msgstr "Sábháil Mar"
+
+# from: LibreOffice
+msgid "&Overwrite"
+msgstr "Forscríobh"
+
+# from: GTK 3
+msgid "&Save"
+msgstr "Sábháil"
+
+# from: LibreOffice
+msgid "Load"
+msgstr "Luchtaigh"
+
+# from: KDE KIO
+msgid "&User"
+msgstr "Úsáideoir"
+
+# from: KDE KIO
+msgid "Subject"
+msgstr "Faighteoir"
+
+# from: KDE Dolphin
+msgid "Mail"
+msgstr "Ríomhphost"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Cealaigh"
+
+# from: GTK 3
+msgid "&New"
+msgstr "Nua"
+
+# from: GTK 3
+msgid "&Close"
+msgstr "Dún"
+
+# from: GTK 3
+msgid "&Quit"
+msgstr "Scoir"
+
+# from: GTK 3
+msgid "&Undo"
+msgstr "Cealaigh"
+
+# from: GTK 3
+msgid "&Redo"
+msgstr "Athfheidhmigh"
+
+# from: GTK 3
+msgid "Cop&y"
+msgstr "Cóipeáil"
+
+# from: Gnumeric
+msgid "Mo&ve"
+msgstr "Bog"
+
+# from: GTK 3
+msgid "&Delete"
+msgstr "Scrios"
+
+# from: Debian Installer
+msgid "&Beginning"
+msgstr "Tosach"
+
+# from: GTK 3
+msgid "&End"
+msgstr "End"
+
+# from: KDE Frameworks
+msgid "&Search..."
+msgstr "Cuardaigh..."
+
+# from: Gnumeric
+msgid "&Sort..."
+msgstr "Sórtáil..."
+
+# from: Gnumeric
+msgid "&Move"
+msgstr "Bog"
+
+# from: GTK 3
+msgid "&Next"
+msgstr "Ar Aghaidh"
+
+# from: GTK 3
+msgid "&Previous"
+msgstr "Roimhe Seo"
+
+# from: GTK 3
+msgid "&File"
+msgstr "Comhad"
+
+# from: GTK 3
+msgid "&Edit"
+msgstr "Cuir in eagar"
+
+# from: GTK 3
+msgid "&Search"
+msgstr "Cuardaigh"
+
+# from: LibreOffice
+msgid "&Command"
+msgstr "Ordú"
+
+# from: Gnumeric
+msgid "For&mat"
+msgstr "Formáid"
+
+# from: Firefox
+msgid "&Window"
+msgstr "Fuinneog"
+
+# from: Gnumeric
+msgid "&Options"
+msgstr "Roghanna"
+
+# from: GTK 3
+msgid "&None"
+msgstr "Neamhní"
+
+# from: LibreOffice
+msgid "Other options"
+msgstr "Roghanna eile"
+
+# from: GTK 3
+msgid "Replace"
+msgstr "Ionadaigh"
+
+# from: LibreOffice
+msgid "Replace with:"
+msgstr "Ionadaigh le:"
+
+# from: GTK 3
+msgid "&Replace"
+msgstr "Ionadaigh"
+
+# from: Gnumeric
+msgid "A&ll"
+msgstr "Uile"
+
+# from: KDE KIO
+msgid "&Skip"
+msgstr "Ná bac leis"
+
+# from: GTK 3
+msgid "About"
+msgstr "Maidir Leis Seo"
+
+# from: LibreOffice
+msgid "Breton"
+msgstr "Briotáinis"
+
+# from: LibreOffice
+msgid "Czech"
+msgstr "Seicis"
+
+# from: LibreOffice
+msgid "Welsh"
+msgstr "Breatnais"
+
+# from: LibreOffice
+msgid "Danish"
+msgstr "Danmhairgis"
+
+# from: Debian Installer
+msgid "German"
+msgstr "Gearmánach"
+
+# from: LibreOffice
+msgid "Greek"
+msgstr "Gréigis"
+
+# from: Debian Installer
+msgid "British English"
+msgstr "Béarla Sasanach"
+
+# from: Debian Installer
+msgid "American English"
+msgstr "Béarla Meiriceánach"
+
+# from: LibreOffice
+msgid "Esperanto"
+msgstr "Esperanto"
+
+# from: Debian Installer
+msgid "Spanish"
+msgstr "Spáinneach"
+
+# from: LibreOffice
+msgid "Faroese"
+msgstr "Faróis"
+
+# from: Debian Installer
+msgid "French"
+msgstr "Francach"
+
+# from: Debian Installer
+msgid "Italian"
+msgstr "Iodálach"
+
+# from: Debian Installer
+msgid "Dutch"
+msgstr "Ollannach"
+
+# from: Debian Installer
+msgid "Norwegian"
+msgstr "Ioruach"
+
+# from: LibreOffice
+msgid "Polish"
+msgstr "Polainnis"
+
+# from: Debian Installer
+msgid "Portuguese"
+msgstr "Portaingéalach"
+
+# from: Debian Installer
+msgid "Romanian"
+msgstr "Rómánach"
+
+# from: LibreOffice
+msgid "Russian"
+msgstr "Rúisis"
+
+# from: LibreOffice
+msgid "Slovak"
+msgstr "Slóvaicis"
+
+# from: Debian Installer
+msgid "Swedish"
+msgstr "Sualannach"
+
+# from: LibreOffice
+msgid "Ukrainian"
+msgstr "Úcráinis"
+
+# from: GNOME Settings
+msgid "Language"
+msgstr "Teanga"
+
+# from: KDE KIO
+msgid "S&kip"
+msgstr "Ná bac leis"
+
+# from: Debian Installer
+msgid "other"
+msgstr "eile"
+
+# from: LibreOffice
+msgid "&Ignore"
+msgstr "Déan neamhshuim"
+
+# from: KDE KIO
+msgid "&Retry"
+msgstr "Atriail"
+
+# from: GNOME Settings
+msgid "Stopped"
+msgstr "Stadta"
+
+# from: GNOME Settings
+msgid "&Never"
+msgstr "Riamh"
+
+# from: LibreOffice
+msgid "Alwa&ys"
+msgstr "I gCónaí"
+
+# from: LibreOffice
+msgid "&Shadows"
+msgstr "Scáthanna"
+
+# from: LibreOffice
+msgid "Appearance"
+msgstr "Dealramh"
+
+# from: KDE Dolphin
+msgid "Show &hidden files"
+msgstr "Taispeáin comhaid fholaithe"
+
+# from: LibreOffice
+msgid "Navigation"
+msgstr "Nascleanúint"
+
+# from: KDE KIO
+msgid "&Permissions"
+msgstr "Ceadanna"
+
+# from: GTK 3
+msgid "Information"
+msgstr "Eolas"
+
+# from: KDE Dolphin
+msgid "Confirmation"
+msgstr "Deimhniú"
+
+# from: GTK 3
+msgid "&Stop"
+msgstr "Stad"
+
+# from: KDE KIO
+msgid "&Resume"
+msgstr "Lean ar aghaidh"
+
+# from: GTK 3
+msgid "Undelete"
+msgstr "Díscrios"
+
+# from: GTK 3
+msgid "Name:"
+msgstr "Ainm:"
+
+# from: GTK 3
+msgid "File"
+msgstr "Comhad"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Ainm"
+
+# from: KDE KIO
+msgid "Size"
+msgstr "Méid"
+
+# from: LibreOffice
+msgid "User name"
+msgstr "Ainm úsáideora"
+
+# from: KDE KIO
+msgid "Link"
+msgstr "Nasc"
+
+# from: GTK 3
+msgid "Non&e"
+msgstr "Neamhní"
+
+# from: GTK 3
+msgid "S&uspend"
+msgstr "Suspend"
+
+# from: KDE KIO
+msgid "Con&tinue"
+msgstr "Lean ar Aghaidh"
+
+# from: KDE KIO
+msgid "Source"
+msgstr "Comhad Foinse"
+
+# from: LibreOffice
+msgid "Target"
+msgstr "Sprioc"
+
+# from: KDE KIO
+msgid "Deleting"
+msgstr "Scriosadh"
+
+# from: LibreOffice
+msgid "to:"
+msgstr "go:"
+
+# from: GNOME Settings
+msgid "&Background"
+msgstr "Cúlra"
+
+# from: LibreOffice
+msgid "&Info"
+msgstr "Eolas"
+
+# from: KDE Dolphin
+msgid "&Filter..."
+msgstr "Scagaire…"
+
+# from: Gnumeric
+msgid "&View"
+msgstr "Amharc"
+
+# from: GTK 3
+msgid "&Copy"
+msgstr "Cóipeáil"
+
+# from: KDE KIO
+msgid "&Link"
+msgstr "Nasc"
+
+# from: GTK 3
+msgid "&Left"
+msgstr "Left"
+
+# from: LibreOffice
+msgid "&Below"
+msgstr "Thíos"
+
+# from: GTK 3
+msgid "&Right"
+msgstr "Right"
+
+# from: LibreOffice
+msgid "File name:"
+msgstr "Ainm comhaid:"
+
+# from: KDE KIO
+msgid "Content:"
+msgstr "Ábhar:"
+
+# from: LibreOffice
+msgid "Start at:"
+msgstr "Tosaigh ag:"
+
+# from: GTK 3
+msgid "Finished"
+msgstr "Críochnaithe"
+
+# from: GTK 3
+msgid "&Refresh"
+msgstr "Athnuaigh"
+
+# from: GTK 3
+msgid "&Up"
+msgstr "Up"
+
+# from: GTK 3
+msgid "&Insert"
+msgstr "Insert"
+
+# from: GTK 3
+msgid "&Remove"
+msgstr "Bain"
+
+# from: LibreOffice
+msgid "&Vertical"
+msgstr "Ingearach"
+
+# from: LibreOffice
+msgid "&Horizontal"
+msgstr "Cothrománach"
+
+# from: Firefox
+msgid "&Unsorted"
+msgstr "Gan Sórtáil"
+
+# from: GTK 3
+msgid "&Name"
+msgstr "Ainm"
+
+# from: KDE Dolphin
+msgid "&Version"
+msgstr "Leagan"
+
+# from: KDE KIO
+msgid "&Size"
+msgstr "Méid"
+
+# from: KDE KIO
+msgid "Owner"
+msgstr "Úinéir"
+
+# from: Gnumeric
+msgid "Group"
+msgstr "Grúpa"
+
+# from: GTK 3
+msgid "Select"
+msgstr "Roghnaigh"
+
+# from: KDE Dolphin
+msgid "Unselect"
+msgstr "Díroghnaigh"
+
+# from: KDE Frameworks
+msgid "Filter"
+msgstr "Scagaire"
+
+# from: LibreOffice
+msgid "Command"
+msgstr "Ordú"
+
+# from: GTK 3
+msgid "Help"
+msgstr "Cabhair"
+
+# from: GTK 3
+#. TRANSLATORS: This label appears near learned keys.  Keep it short.
+msgid "OK"
+msgstr "Tá go Maith"
+
+# from: GTK 3
+msgid "&Discard"
+msgstr "Cuir i Leataobh"
+
+# from: LibreOffice
+msgid "Account:"
+msgstr "Cuntas:"

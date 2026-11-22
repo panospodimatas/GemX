@@ -1,0 +1,383 @@
+# mc in lb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lb\n"
+
+# from: LibreOffice
+msgid "No&rmal"
+msgstr "Normal"
+
+# from: Geany
+msgid "Insert"
+msgstr "Afügen"
+
+# from: KDE Frameworks
+msgid "Delete"
+msgstr "Läschen"
+
+# from: Geany
+msgid "Home"
+msgstr "Perséinlechen Ordner"
+
+# from: LibreOffice
+msgid "Underline"
+msgstr "Ënnerstrach"
+
+# from: Firefox
+msgid "B"
+msgstr "B"
+
+# from: LibreOffice
+msgid "MB"
+msgstr "MB"
+
+# from: LibreOffice
+msgid "GB"
+msgstr "GB"
+
+# from: LibreOffice
+msgid "Password:"
+msgstr "Passwuert:"
+
+# from: Firefox
+msgid "History"
+msgstr "Historique"
+
+# from: LibreOffice
+msgid "&Yes"
+msgstr "Jo"
+
+# from: LibreOffice
+msgid "&No"
+msgstr "Nee"
+
+# from: LibreOffice
+msgid "&OK"
+msgstr "OK"
+
+# from: LibreOffice
+msgid "&Cancel"
+msgstr "Ofbriechen"
+
+# from: Geany
+msgid "Error"
+msgstr "Feeler"
+
+# from: LibreOffice
+msgid "&Abort"
+msgstr "Ofbriechen"
+
+# from: Geany
+msgid "Cas&e sensitive"
+msgstr "Grouss an Klengschreiwung ënnerscheeden"
+
+# from: Geany
+msgid "Search"
+msgstr "Sichen"
+
+# from: Geany
+msgid "Edit"
+msgstr "Beaarbeschten"
+
+# from: KDE Frameworks
+msgid "Quit"
+msgstr "Ophalen"
+
+# from: Geany
+msgid "Warning"
+msgstr "Warnung"
+
+# from: Geany
+msgid "&Save"
+msgstr "Späicheren"
+
+# from: LibreOffice
+msgid "Cancel"
+msgstr "Ofbriechen"
+
+# from: Geany
+msgid "&New"
+msgstr "Nei"
+
+# from: Geany
+msgid "&Close"
+msgstr "Zoumaachen"
+
+# from: KDE Frameworks
+msgid "&Quit"
+msgstr "Ophalen"
+
+# from: Geany
+msgid "&Undo"
+msgstr "Réckgängeg"
+
+# from: Geany
+msgid "&Redo"
+msgstr "Widderhuelen"
+
+# from: Geany
+msgid "Cop&y"
+msgstr "Kopéieren"
+
+# from: KDE Frameworks
+msgid "&Delete"
+msgstr "Läschen"
+
+# from: Geany
+msgid "&Next"
+msgstr "Nächsten"
+
+# from: Geany
+msgid "&Previous"
+msgstr "Vireg"
+
+# from: Geany
+msgid "&File"
+msgstr "Fichier"
+
+# from: Geany
+msgid "&Edit"
+msgstr "Beaarbeschten"
+
+# from: Geany
+msgid "&Search"
+msgstr "Sichen"
+
+# from: Geany
+msgid "&Command"
+msgstr "Commande"
+
+# from: Geany
+msgid "For&mat"
+msgstr "Formateiren"
+
+# from: Firefox
+msgid "&Window"
+msgstr "Fënster"
+
+# from: Geany
+msgid "&Options"
+msgstr "Optiounen"
+
+# from: Geany
+msgid "&None"
+msgstr "Ouni"
+
+# from: Geany
+msgid "Replace"
+msgstr "Ersetzen"
+
+# from: Geany
+msgid "Replace with:"
+msgstr "Ersetzen duerch:"
+
+# from: Geany
+msgid "&Replace"
+msgstr "Ersetzen"
+
+# from: LibreOffice
+msgid "A&ll"
+msgstr "All"
+
+# from: Ubuntu Ubiquity
+msgid "&Skip"
+msgstr "Iwwersprangen"
+
+# from: LibreOffice
+msgid "Breton"
+msgstr "Bretonesch"
+
+# from: LibreOffice
+msgid "Czech"
+msgstr "Tschechesch"
+
+# from: LibreOffice
+msgid "Welsh"
+msgstr "Walisesch"
+
+# from: LibreOffice
+msgid "Danish"
+msgstr "Dänesch"
+
+# from: Geany
+msgid "Greek"
+msgstr "Griichesch"
+
+# from: LibreOffice
+msgid "Esperanto"
+msgstr "Esperanto"
+
+# from: LibreOffice
+msgid "Faroese"
+msgstr "Färöesch"
+
+# from: LibreOffice
+msgid "Polish"
+msgstr "Polnisch"
+
+# from: Geany
+msgid "Romanian"
+msgstr "Rumänesch"
+
+# from: LibreOffice
+msgid "Russian"
+msgstr "Russesch"
+
+# from: LibreOffice
+msgid "Slovak"
+msgstr "Slowakesch"
+
+# from: LibreOffice
+msgid "Ukrainian"
+msgstr "Ukrainesch"
+
+# from: LibreOffice
+msgid "Language"
+msgstr "Sprooch"
+
+# from: Ubuntu Ubiquity
+msgid "S&kip"
+msgstr "Iwwersprangen"
+
+# from: LibreOffice
+msgid "&Ignore"
+msgstr "Ignoréieren"
+
+# from: LibreOffice
+msgid "&Retry"
+msgstr "Widderhuelen"
+
+# from: Geany
+msgid "Show &hidden files"
+msgstr "Verstoppten Fichieren uweisen"
+
+# from: Geany
+msgid "Information"
+msgstr "Informatioun"
+
+# from: Firefox
+msgid "&Stop"
+msgstr "Stopp"
+
+# from: Geany
+msgid "Name:"
+msgstr "Numm:"
+
+# from: Geany
+msgid "File"
+msgstr "Fichier"
+
+# from: LibreOffice
+msgid "Name"
+msgstr "Numm"
+
+# from: LibreOffice
+msgid "Size"
+msgstr "Gréisst"
+
+# from: Geany
+msgid "Filename:"
+msgstr "Numm vum Fichier:"
+
+# from: Geany
+msgid "Non&e"
+msgstr "Ouni"
+
+# from: Geany
+msgid "&Background"
+msgstr "Hannergrond"
+
+# from: Geany
+msgid "&Info"
+msgstr "Info"
+
+# from: Geany
+msgid "&View"
+msgstr "Usicht"
+
+# from: Geany
+msgid "&Copy"
+msgstr "Kopéieren"
+
+# from: Geany
+msgid "&Left"
+msgstr "Lenks"
+
+# from: LibreOffice
+msgid "&Below"
+msgstr "Am Enn"
+
+# from: Geany
+msgid "&Right"
+msgstr "Riets"
+
+# from: Geany
+msgid "Case sens&itive"
+msgstr "Grouss an Klengschreiwung ënnerscheeden"
+
+# from: Geany
+msgid "&Refresh"
+msgstr "Nei lueden"
+
+# from: Geany
+msgid "&Up"
+msgstr "Erop"
+
+# from: Geany
+msgid "&Insert"
+msgstr "Afügen"
+
+# from: LibreOffice
+msgid "&Remove"
+msgstr "Ewechmaachen"
+
+# from: LibreOffice
+msgid "&Horizontal"
+msgstr "Horizontal"
+
+# from: Firefox
+msgid "&Unsorted"
+msgstr "Net zortéiert"
+
+# from: LibreOffice
+msgid "&Name"
+msgstr "Numm"
+
+# from: LibreOffice
+msgid "&Version"
+msgstr "Versioun"
+
+# from: LibreOffice
+msgid "&Size"
+msgstr "Gréisst"
+
+# from: LibreOffice
+msgid "Group"
+msgstr "Grupp"
+
+# from: Geany
+msgid "&Case sensitive"
+msgstr "Grouss an Klengschreiwung ënnerscheeden"
+
+# from: Geany
+msgid "Select"
+msgstr "Auswielen"
+
+# from: LibreOffice
+msgid "Filter"
+msgstr "Filter"
+
+# from: Geany
+msgid "Command"
+msgstr "Commande"
+
+# from: Geany
+msgid "Help"
+msgstr "Hëllef"
+
+# from: LibreOffice
+#. TRANSLATORS: This label appears near learned keys.  Keep it short.
+msgid "OK"
+msgstr "OK"

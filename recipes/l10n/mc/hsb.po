@@ -1,0 +1,547 @@
+# mc in hsb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hsb\n"
+
+# from: LibreOffice
+msgid "No&rmal"
+msgstr "Normalny"
+
+# from: LibreOffice
+msgid "Re&gular expression"
+msgstr "Regularny wuraz"
+
+# from: LibreOffice
+msgid "Insert"
+msgstr "Zasadźić"
+
+# from: KDE Dolphin
+msgid "Delete"
+msgstr "Zničić"
+
+# from: KDE Frameworks
+msgid "Home"
+msgstr "Domjacy zapisk"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Dypk"
+
+# from: LibreOffice
+msgid "Underline"
+msgstr "Podšmórnyć"
+
+# from: LibreOffice
+msgid "Ctrl"
+msgstr "Strg"
+
+# from: LibreOffice
+msgid "Alt"
+msgstr "Alt"
+
+# from: LibreOffice
+msgid "B"
+msgstr "B"
+
+# from: LibreOffice
+msgid "kB"
+msgstr "kB"
+
+# from: LibreOffice
+msgid "MB"
+msgstr "MB"
+
+# from: LibreOffice
+msgid "GB"
+msgstr "G"
+
+# from: LibreOffice
+msgid "Password:"
+msgstr "Hesło:"
+
+# from: Firefox
+msgid "History"
+msgstr "Historija"
+
+# from: LibreOffice
+msgid "&Yes"
+msgstr "Haj"
+
+# from: LibreOffice
+msgid "&No"
+msgstr "Ně"
+
+# from: LibreOffice
+msgid "&OK"
+msgstr "W porjadku"
+
+# from: KDE Dolphin
+msgid "&Cancel"
+msgstr "Přetorhnyć"
+
+# from: LibreOffice
+msgid "Error"
+msgstr "Zmylk"
+
+# from: LibreOffice
+msgid "&Abort"
+msgstr "Přetorhnyć"
+
+# from: Firefox
+msgid "&Dismiss"
+msgstr "Zaćisnyć"
+
+# from: LibreOffice
+msgid "&Backwards"
+msgstr "Wróćo"
+
+# from: LibreOffice
+msgid "&Whole words"
+msgstr "Cyłe słowa"
+
+# from: KDE Dolphin
+msgid "Search"
+msgstr "Pytać"
+
+# from: KDE Frameworks
+msgid "Edit"
+msgstr "Wobdźěłać"
+
+# from: KDE Frameworks
+msgid "Quit"
+msgstr "Kónc"
+
+# from: LibreOffice
+msgid "Loading..."
+msgstr "Čita so..."
+
+# from: LibreOffice
+msgid "Warning"
+msgstr "Warnowanje"
+
+# from: KDE KIO
+msgid "C&ontinue"
+msgstr "Pokročować"
+
+# from: KDE KIO
+msgid "Save As"
+msgstr "Zawěsćić jako"
+
+# from: LibreOffice
+msgid "&Overwrite"
+msgstr "Přepisać"
+
+# from: KDE Frameworks
+msgid "&Save"
+msgstr "Zawěsćić"
+
+# from: LibreOffice
+msgid "Load"
+msgstr "Začitać"
+
+# from: KDE KIO
+msgid "&User"
+msgstr "Wužiwar"
+
+# from: Thunderbird
+msgid "Subject"
+msgstr "Tema"
+
+# from: LibreOffice
+msgid "Mail"
+msgstr "E-mejl"
+
+# from: KDE Dolphin
+msgid "Cancel"
+msgstr "Přetorhnyć"
+
+# from: KDE Frameworks
+msgid "&New"
+msgstr "Stworić"
+
+# from: KDE Frameworks
+msgid "&Close"
+msgstr "Začinić"
+
+# from: KDE Frameworks
+msgid "&Quit"
+msgstr "Kónc"
+
+# from: KDE Frameworks
+msgid "&Undo"
+msgstr "Wróćo"
+
+# from: KDE Frameworks
+msgid "&Redo"
+msgstr "Znowa činić"
+
+# from: KDE Frameworks
+msgid "Cop&y"
+msgstr "Kopěrować"
+
+# from: KDE Frameworks
+msgid "Mo&ve"
+msgstr "Sunyć"
+
+# from: KDE Dolphin
+msgid "&Delete"
+msgstr "Zničić"
+
+# from: LibreOffice
+msgid "&End"
+msgstr "Kónc"
+
+# from: LibreOffice
+msgid "&Search..."
+msgstr "Pytać…"
+
+# from: Firefox
+msgid "S&pell check"
+msgstr "Prawopisna kontrola"
+
+# from: KDE Frameworks
+msgid "&Move"
+msgstr "Sunyć"
+
+# from: LibreOffice
+msgid "&Next"
+msgstr "Dale"
+
+# from: LibreOffice
+msgid "&Previous"
+msgstr "Předchadny"
+
+# from: KDE Frameworks
+msgid "&File"
+msgstr "Dataja"
+
+# from: KDE Frameworks
+msgid "&Edit"
+msgstr "Wobdźěłać"
+
+# from: KDE Dolphin
+msgid "&Search"
+msgstr "Pytać"
+
+# from: LibreOffice
+msgid "&Command"
+msgstr "Přikaz"
+
+# from: LibreOffice
+msgid "For&mat"
+msgstr "Format"
+
+# from: Firefox
+msgid "&Window"
+msgstr "Wokno"
+
+# from: LibreOffice
+msgid "&Options"
+msgstr "Nastajenja"
+
+# from: KDE Frameworks
+msgid "&None"
+msgstr "Žane"
+
+# from: LibreOffice
+msgid "Other options"
+msgstr "Dalše nastajenja"
+
+# from: KDE KIO
+msgid "Replace"
+msgstr "Narunać"
+
+# from: LibreOffice
+msgid "Replace with:"
+msgstr "Wuměnić z:"
+
+# from: KDE KIO
+msgid "&Replace"
+msgstr "Narunać"
+
+# from: LibreOffice
+msgid "A&ll"
+msgstr "Wšě"
+
+# from: KDE KIO
+msgid "&Skip"
+msgstr "Přeskočić"
+
+# from: LibreOffice
+msgid "Breton"
+msgstr "Bretonšćina"
+
+# from: LibreOffice
+msgid "Czech"
+msgstr "Čěšćina"
+
+# from: LibreOffice
+msgid "Welsh"
+msgstr "Walizišćina"
+
+# from: LibreOffice
+msgid "Danish"
+msgstr "Danšćina"
+
+# from: LibreOffice
+msgid "Greek"
+msgstr "Gjekšćina"
+
+# from: LibreOffice
+msgid "Esperanto"
+msgstr "Esperanto"
+
+# from: LibreOffice
+msgid "Faroese"
+msgstr "Färöšćina"
+
+# from: LibreOffice
+msgid "Polish"
+msgstr "Pólšćina"
+
+# from: LibreOffice
+msgid "Russian"
+msgstr "Rušćina"
+
+# from: LibreOffice
+msgid "Slovak"
+msgstr "Słowakšćina"
+
+# from: LibreOffice
+msgid "Ukrainian"
+msgstr "Ukrainšćina"
+
+# from: LibreOffice
+msgid "Language"
+msgstr "Rěč"
+
+# from: Firefox
+msgid "Select language"
+msgstr "Rěč wubrać"
+
+# from: KDE KIO
+msgid "S&kip"
+msgstr "Přeskočić"
+
+# from: LibreOffice
+msgid "&Ignore"
+msgstr "Ignorować"
+
+# from: LibreOffice
+msgid "&Retry"
+msgstr "Wospjetować"
+
+# from: Firefox
+msgid "&Never"
+msgstr "Ženje"
+
+# from: LibreOffice
+msgid "Alwa&ys"
+msgstr "Přeco"
+
+# from: LibreOffice
+msgid "&Shadows"
+msgstr "Sćiny"
+
+# from: LibreOffice
+msgid "Appearance"
+msgstr "Zwonkowne"
+
+# from: KDE Dolphin
+msgid "Show &hidden files"
+msgstr "Schowane dataje pokazać"
+
+# from: LibreOffice
+msgid "Navigation"
+msgstr "Nawigacija"
+
+# from: KDE KIO
+msgid "&Permissions"
+msgstr "Prawa"
+
+# from: KDE KIO
+msgid "Information"
+msgstr "informacija"
+
+# from: KDE Dolphin
+msgid "Confirmation"
+msgstr "Wobkrućenje"
+
+# from: KDE KIO
+msgid "&Stop"
+msgstr "Zastajić"
+
+# from: KDE KIO
+msgid "&Resume"
+msgstr "Pokročować"
+
+# from: KDE KIO
+msgid "Name:"
+msgstr "Mjeno:"
+
+# from: KDE Frameworks
+msgid "File"
+msgstr "Dataja"
+
+# from: KDE KIO
+msgid "Name"
+msgstr "Mjeno"
+
+# from: KDE KIO
+msgid "Size"
+msgstr "Wulkosć"
+
+# from: LibreOffice
+msgid "User name"
+msgstr "Wužiwarske mjeno"
+
+# from: KDE KIO
+msgid "Link"
+msgstr "Wotkaz"
+
+# from: KDE Frameworks
+msgid "Non&e"
+msgstr "Žane"
+
+# from: KDE KIO
+msgid "Con&tinue"
+msgstr "Pokročować"
+
+# from: KDE KIO
+msgid "Source"
+msgstr "Žórło"
+
+# from: LibreOffice
+msgid "Target"
+msgstr "Cil"
+
+# from: KDE KIO
+msgid "Deleting"
+msgstr "Niču"
+
+# from: LibreOffice
+msgid "to:"
+msgstr "k:"
+
+# from: LibreOffice
+msgid "&Background"
+msgstr "Pozadk"
+
+# from: LibreOffice
+msgid "&Info"
+msgstr "Info"
+
+# from: KDE Frameworks
+msgid "&View"
+msgstr "Napohlad"
+
+# from: KDE Frameworks
+msgid "&Copy"
+msgstr "Kopěrować"
+
+# from: KDE KIO
+msgid "&Link"
+msgstr "Wotkaz"
+
+# from: KDE Frameworks
+msgid "&Left"
+msgstr "Nalěwo"
+
+# from: LibreOffice
+msgid "&Below"
+msgstr "Pod"
+
+# from: KDE Frameworks
+msgid "&Right"
+msgstr "Naprawo"
+
+# from: LibreOffice
+msgid "File name:"
+msgstr "Datajowe mjeno:"
+
+# from: KDE KIO
+msgid "Content:"
+msgstr "Wobsah:"
+
+# from: LibreOffice
+msgid "Start at:"
+msgstr "Započeć wot:"
+
+# from: KDE KIO
+msgid "&Refresh"
+msgstr "Ponowić"
+
+# from: KDE Frameworks
+msgid "&Up"
+msgstr "Horje"
+
+# from: LibreOffice
+msgid "&Insert"
+msgstr "Zasadźić"
+
+# from: KDE KIO
+msgid "&Remove"
+msgstr "Zničić"
+
+# from: LibreOffice
+msgid "&Vertical"
+msgstr "Padoruny"
+
+# from: LibreOffice
+msgid "&Horizontal"
+msgstr "Wodoruny"
+
+# from: Firefox
+msgid "&Unsorted"
+msgstr "Njesortěrowany"
+
+# from: KDE KIO
+msgid "&Name"
+msgstr "Mjeno"
+
+# from: LibreOffice
+msgid "&Version"
+msgstr "Wersija"
+
+# from: KDE KIO
+msgid "&Size"
+msgstr "Wulkosć"
+
+# from: KDE KIO
+msgid "Owner"
+msgstr "Wobsydnik"
+
+# from: KDE KIO
+msgid "Group"
+msgstr "Skupina"
+
+# from: KDE Dolphin
+msgid "Select"
+msgstr "Wuzwolić"
+
+# from: KDE Dolphin
+msgid "Filter"
+msgstr "Filter"
+
+# from: LibreOffice
+msgid "Command"
+msgstr "Přikaz"
+
+# from: KDE Frameworks
+msgid "Help"
+msgstr "Pomoc"
+
+# from: LibreOffice
+#. TRANSLATORS: This label appears near learned keys.  Keep it short.
+msgid "OK"
+msgstr "W porjadku"
+
+# from: Firefox
+msgid "&Discard"
+msgstr "Zaćisnyć"
+
+# from: LibreOffice
+msgid "Account:"
+msgstr "Konto:"

@@ -1,0 +1,719 @@
+# mc in hr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hr\n"
+
+# from: Gnumeric
+msgid "No&rmal"
+msgstr "Obično"
+
+# from: Gnumeric
+msgid "Re&gular expression"
+msgstr "Regularni izraz"
+
+# from: GTK 3
+msgid "Escape"
+msgstr "Escape"
+
+# from: GTK 3
+msgid "Insert"
+msgstr "Insert"
+
+# from: GTK 3
+msgid "Delete"
+msgstr "Obriši"
+
+# from: GTK 3
+msgid "Home"
+msgstr "Osobna mapa"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Točka"
+
+# from: Gnumeric
+msgid "Equal"
+msgstr "Jednako"
+
+# from: GTK 3
+msgid "Underline"
+msgstr "Podvučeno"
+
+# from: KDE KIO
+msgid "Enter"
+msgstr "Ulazak"
+
+# from: GTK 3
+msgid "Ctrl"
+msgstr "Ctrl"
+
+# from: GTK 3
+msgid "Alt"
+msgstr "Alt"
+
+# from: GTK 3
+msgid "Shift"
+msgstr "Shift"
+
+# from: LibreOffice
+msgid "B"
+msgstr "B"
+
+# from: GLib
+msgid "kB"
+msgstr "kB"
+
+# from: GLib
+msgid "KiB"
+msgstr "KiB"
+
+# from: GLib
+msgid "MB"
+msgstr "MB"
+
+# from: GLib
+msgid "MiB"
+msgstr "MiB"
+
+# from: GLib
+msgid "GB"
+msgstr "GB"
+
+# from: GLib
+msgid "GiB"
+msgstr "GiB"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Lozinka:"
+
+# from: Firefox
+msgid "History"
+msgstr "Povijest"
+
+# from: GTK 3
+msgid "&Yes"
+msgstr "Da"
+
+# from: GTK 3
+msgid "&No"
+msgstr "Ne"
+
+# from: GTK 3
+msgid "&OK"
+msgstr "U redu"
+
+# from: GTK 3
+msgid "&Cancel"
+msgstr "Odustani"
+
+# from: GTK 3
+msgid "Error"
+msgstr "Greška"
+
+# from: LibreOffice
+msgid "&Abort"
+msgstr "Prekini"
+
+# from: Gnumeric
+msgid "file"
+msgstr "datoteka"
+
+# from: KDE KIO
+msgid "Terminal options"
+msgstr "Opcije terminala"
+
+# from: GTK 3
+msgid "&Dismiss"
+msgstr "Odpusti"
+
+# from: LibreOffice
+msgid "&Backwards"
+msgstr "Unatrag"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Pretraži"
+
+# from: Gnumeric
+msgid "&Ignore case"
+msgstr "Uvećaj"
+
+# from: GTK 3
+msgid "Edit"
+msgstr "Uredi"
+
+# from: GTK 3
+msgid "Quit"
+msgstr "Zatvori"
+
+# from: GNOME Settings
+msgid "Loading..."
+msgstr "Učitavanje…"
+
+# from: Gnumeric
+msgid "Load file"
+msgstr "Učitaj datoteku"
+
+# from: GTK 3
+msgid "Warning"
+msgstr "Upozorenje"
+
+# from: KDE KIO
+msgid "C&ontinue"
+msgstr "Nastavi"
+
+# from: GTK 3
+msgid "Save As"
+msgstr "Spremi kao"
+
+# from: Xfce thunar
+msgid "&Overwrite"
+msgstr "Prebriši"
+
+# from: GTK 3
+msgid "&Save"
+msgstr "Spremi"
+
+# from: LibreOffice
+msgid "Load"
+msgstr "Učitaj"
+
+# from: KDE KIO
+msgid "&User"
+msgstr "Korisnik"
+
+# from: GNOME Settings
+msgid "To"
+msgstr "Do"
+
+# from: KDE KIO
+msgid "Subject"
+msgstr "Predmet"
+
+# from: GTK 3
+msgid "Mail"
+msgstr "Pošta"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Odustani"
+
+# from: GTK 3
+msgid "&New"
+msgstr "Novo"
+
+# from: GTK 3
+msgid "&Close"
+msgstr "Zatvori"
+
+# from: GNOME libadwaita
+msgid "Save &as..."
+msgstr "Spremi kao…"
+
+# from: GTK 3
+msgid "&Quit"
+msgstr "Zatvori"
+
+# from: GTK 3
+msgid "&Undo"
+msgstr "Vrati"
+
+# from: GTK 3
+msgid "&Redo"
+msgstr "Ponovi"
+
+# from: GTK 3
+msgid "Cop&y"
+msgstr "Kopiraj"
+
+# from: GTK 3
+msgid "Mo&ve"
+msgstr "Pomakni"
+
+# from: GTK 3
+msgid "&Delete"
+msgstr "Obriši"
+
+# from: Debian Installer
+msgid "&Beginning"
+msgstr "Na početku"
+
+# from: GTK 3
+msgid "&End"
+msgstr "End"
+
+# from: LibreOffice
+msgid "&Search..."
+msgstr "Traži..."
+
+# from: KDE Frameworks
+msgid "&Replace..."
+msgstr "Zamijeni…"
+
+# from: Firefox
+msgid "S&pell check"
+msgstr "Provjera pravopisa"
+
+# from: KDE Frameworks
+msgid "&Mail..."
+msgstr "Pošta…"
+
+# from: Gnumeric
+msgid "&Sort..."
+msgstr "Razvrstaj..."
+
+# from: GTK 3
+msgid "&Move"
+msgstr "Pomakni"
+
+# from: GTK 3
+msgid "&Resize"
+msgstr "Promijeni veličinu"
+
+# from: Xfce libxfce4ui
+msgid "&Toggle fullscreen"
+msgstr "Postavi puni prozor"
+
+# from: GTK 3
+msgid "&Next"
+msgstr "Sljedeće"
+
+# from: GTK 3
+msgid "&Previous"
+msgstr "Prijašnja"
+
+# from: GTK 3
+msgid "&File"
+msgstr "Datoteka"
+
+# from: GTK 3
+msgid "&Edit"
+msgstr "Uredi"
+
+# from: GTK 3
+msgid "&Search"
+msgstr "Pretraži"
+
+# from: GNOME Settings
+msgid "&Command"
+msgstr "Naredba"
+
+# from: Gnumeric
+msgid "For&mat"
+msgstr "Oblikovanje"
+
+# from: GNOME Shell
+msgid "&Window"
+msgstr "Prozor"
+
+# from: Gnumeric
+msgid "&Options"
+msgstr "Odrednice"
+
+# from: GTK 3
+msgid "&None"
+msgstr "Nijedno"
+
+# from: Gnumeric
+msgid "Tabulation"
+msgstr "Tabeliranje"
+
+# from: LibreOffice
+msgid "Other options"
+msgstr "Ostale mogućnosti"
+
+# from: GTK 3
+msgid "Replace"
+msgstr "Zamijeni"
+
+# from: LibreOffice
+msgid "Replace with:"
+msgstr "Zamijeni s:"
+
+# from: GTK 3
+msgid "&Replace"
+msgstr "Zamijeni"
+
+# from: Gnumeric
+msgid "A&ll"
+msgstr "Sve"
+
+# from: KDE KIO
+msgid "&Skip"
+msgstr "Preskoči"
+
+# from: GTK 3
+msgid "About"
+msgstr "O programu"
+
+# from: LibreOffice
+msgid "Breton"
+msgstr "Bretonski"
+
+# from: LibreOffice
+msgid "Czech"
+msgstr "Češki"
+
+# from: LibreOffice
+msgid "Welsh"
+msgstr "Welški"
+
+# from: LibreOffice
+msgid "Danish"
+msgstr "Danski"
+
+# from: Debian Installer
+msgid "German"
+msgstr "Njemačka"
+
+# from: GTK 3
+msgid "Greek"
+msgstr "Grčko"
+
+# from: Debian Installer
+msgid "British English"
+msgstr "Britanska engleska"
+
+# from: Debian Installer
+msgid "American English"
+msgstr "Američka engleska"
+
+# from: LibreOffice
+msgid "Esperanto"
+msgstr "Esperanto"
+
+# from: Debian Installer
+msgid "Spanish"
+msgstr "Španjolska"
+
+# from: LibreOffice
+msgid "Faroese"
+msgstr "Faroese"
+
+# from: Debian Installer
+msgid "French"
+msgstr "Francuska"
+
+# from: Debian Installer
+msgid "Italian"
+msgstr "Talijanska"
+
+# from: Debian Installer
+msgid "Dutch"
+msgstr "Nizozemska"
+
+# from: Debian Installer
+msgid "Norwegian"
+msgstr "Norveška"
+
+# from: LibreOffice
+msgid "Polish"
+msgstr "Poljski"
+
+# from: Debian Installer
+msgid "Portuguese"
+msgstr "Portugalska"
+
+# from: Debian Installer
+msgid "Romanian"
+msgstr "Rumunjska"
+
+# from: LibreOffice
+msgid "Russian"
+msgstr "Ruski"
+
+# from: LibreOffice
+msgid "Slovak"
+msgstr "Slovački"
+
+# from: Debian Installer
+msgid "Swedish"
+msgstr "Švedska"
+
+# from: LibreOffice
+msgid "Ukrainian"
+msgstr "Ukrajinski"
+
+# from: GNOME Settings
+msgid "Language"
+msgstr "Jezik"
+
+# from: Firefox
+msgid "Select language"
+msgstr "Odaberi jezik"
+
+# from: KDE KIO
+msgid "S&kip"
+msgstr "Preskoči"
+
+# from: GNOME Settings
+msgid "&Set"
+msgstr "Postavi"
+
+# from: Debian Installer
+msgid "other"
+msgstr "druga"
+
+# from: LibreOffice
+msgid "&Ignore"
+msgstr "Zanemari"
+
+# from: KDE KIO
+msgid "&Retry"
+msgstr "Pokušaj ponovno"
+
+# from: GNOME Settings
+msgid "Stopped"
+msgstr "Zaustavljen"
+
+# from: Gnumeric
+msgid "&Never"
+msgstr "Nikada"
+
+# from: GTK 3
+msgid "Alwa&ys"
+msgstr "Uvijek"
+
+# from: GNOME Settings
+msgid "Appearance"
+msgstr "Izgled"
+
+# from: GLib
+msgid "Show &hidden files"
+msgstr "Prikaži skrivene datoteke"
+
+# from: Xfce thunar
+msgid "Navigation"
+msgstr "Navigacija"
+
+# from: KDE KIO
+msgid "&Permissions"
+msgstr "Ovlasti"
+
+# from: GTK 3
+msgid "Information"
+msgstr "Informacije"
+
+# from: GTK 3
+msgid "&Reverse"
+msgstr "Preokreni"
+
+# from: KDE Dolphin
+msgid "Confirmation"
+msgstr "Potvrda"
+
+# from: GTK 3
+msgid "&Stop"
+msgstr "Zaustavi"
+
+# from: KDE KIO
+msgid "&Resume"
+msgstr "Nastavi"
+
+# from: GTK 3
+msgid "Undelete"
+msgstr "Vrati obrisano"
+
+# from: GTK 3
+msgid "Name:"
+msgstr "Naziv:"
+
+# from: GTK 3
+msgid "File"
+msgstr "Datoteka"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Naziv"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Veličina"
+
+# from: LibreOffice
+msgid "User name"
+msgstr "Korisničko ime"
+
+# from: KDE KIO
+msgid "Link"
+msgstr "Link"
+
+# from: GTK 3
+msgid "Non&e"
+msgstr "Nijedno"
+
+# from: GTK 3
+msgid "S&uspend"
+msgstr "Suspenzija"
+
+# from: KDE KIO
+msgid "Con&tinue"
+msgstr "Nastavi"
+
+# from: Gnumeric
+msgid "A&ppend"
+msgstr "Dodaj"
+
+# from: Gnumeric
+msgid "Source"
+msgstr "Izvor"
+
+# from: GTK 3
+msgid "Target"
+msgstr "Meta"
+
+# from: KDE KIO
+msgid "Deleting"
+msgstr "Brisanje"
+
+# from: LibreOffice
+msgid "to:"
+msgstr "na:"
+
+# from: Gnumeric
+msgid "&Background"
+msgstr "Pozadina"
+
+# from: LibreOffice
+msgid "&Info"
+msgstr "Informacije"
+
+# from: Xfce thunar
+msgid "&Tree"
+msgstr "Stablo"
+
+# from: Gnumeric
+msgid "&View"
+msgstr "Pogled"
+
+# from: GTK 3
+msgid "&Copy"
+msgstr "Kopiraj"
+
+# from: KDE KIO
+msgid "&Link"
+msgstr "Link"
+
+# from: GTK 3
+msgid "&Left"
+msgstr "Lijevo"
+
+# from: LibreOffice
+msgid "&Below"
+msgstr "Ispod"
+
+# from: GTK 3
+msgid "&Right"
+msgstr "Desno"
+
+# from: LibreOffice
+msgid "File name:"
+msgstr "Naziv datoteke:"
+
+# from: KDE KIO
+msgid "Content:"
+msgstr "Sadržaj:"
+
+# from: LibreOffice
+msgid "Start at:"
+msgstr "Započni na:"
+
+# from: GTK 3
+msgid "Finished"
+msgstr "Završeno"
+
+# from: GTK 3
+msgid "Searching"
+msgstr "Pretraživanje"
+
+# from: GTK 3
+msgid "&Refresh"
+msgstr "Osvježi"
+
+# from: GTK 3
+msgid "&Up"
+msgstr "Gore"
+
+# from: GTK 3
+msgid "&Insert"
+msgstr "Insert"
+
+# from: GTK 3
+msgid "&Remove"
+msgstr "Ukloni"
+
+# from: Gnumeric
+msgid "&Append"
+msgstr "Dodaj"
+
+# from: GTK 3
+msgid "&Vertical"
+msgstr "Okomit"
+
+# from: GTK 3
+msgid "&Horizontal"
+msgstr "Vodoravan"
+
+# from: GTK 3
+msgid "Layout"
+msgstr "Raspored"
+
+# from: Firefox
+msgid "&Unsorted"
+msgstr "Bez određenog poretka"
+
+# from: GTK 3
+msgid "&Name"
+msgstr "Naziv"
+
+# from: KDE Dolphin
+msgid "&Version"
+msgstr "Inačica"
+
+# from: GTK 3
+msgid "&Size"
+msgstr "Veličina"
+
+# from: KDE KIO
+msgid "Owner"
+msgstr "Vlasnik"
+
+# from: Gnumeric
+msgid "Group"
+msgstr "Grupa"
+
+# from: GTK 3
+msgid "Select"
+msgstr "Odaberi"
+
+# from: KDE Dolphin
+msgid "Unselect"
+msgstr "Ukloni odabir"
+
+# from: Gnumeric
+msgid "Filter"
+msgstr "Filtar"
+
+# from: GNOME Settings
+msgid "Command"
+msgstr "Naredba"
+
+# from: GTK 3
+msgid "Help"
+msgstr "Pomoć"
+
+# from: GTK 3
+#. TRANSLATORS: This label appears near learned keys.  Keep it short.
+msgid "OK"
+msgstr "U redu"
+
+# from: GTK 3
+msgid "&Discard"
+msgstr "Odbaci"
+
+# from: LibreOffice
+msgid "Account:"
+msgstr "Račun:"

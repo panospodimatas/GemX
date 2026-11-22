@@ -30,8 +30,9 @@ PROGRAMS = {
     'abiword': ('abiword', lambda src, ll: abi_po(src, ll), 'AbiWord'),
     'claws': ('claws', lambda src, ll: region_po(src, ll), 'Claws Mail'),     # (GPL-3+: filled, never a donor)
     'geany': ('geany', lambda src, ll: region_po(src, ll), 'Geany'),
+    'mc': ('mc', lambda src, ll: region_po(src, ll), 'Midnight Commander'),     # (GPL-3+: filled, never a donor)
 }
-MO = {'gnumeric': 'gnumeric-*.mo', 'claws': 'claws-mail.mo', 'geany': 'geany.mo'}   # the gettext programs' catalogues
+MO = {'gnumeric': 'gnumeric-*.mo', 'claws': 'claws-mail.mo', 'geany': 'geany.mo', 'mc': 'mc.mo'}   # gettext programs'
 NS_LANGS = {'zh': 'zh_CN'}              # (NetSurf's FatMessages: its languages' codes)
 
 
@@ -122,7 +123,7 @@ def abi_po(src, ll):
     return os.path.join(src, 'po', ll + '.po')
 
 
-TEMPLATE = {'gnumeric': 'de', 'abiword': 'de', 'claws': 'de', 'geany': 'de'}   # the catalogue standing for the program's
+TEMPLATE = {'gnumeric': 'de', 'abiword': 'de', 'claws': 'de', 'geany': 'de', 'mc': 'de'}   # the catalogue standing for the program's
 
 
 def langs():
@@ -222,6 +223,8 @@ def program_mo(prog, pkg_dir, ll, work):
         return None
     loc = os.path.join(pkg_dir, 'usr', 'share', 'locale')
     names = [os.path.basename(p) for p in glob.glob(os.path.join(loc, '*', 'LC_MESSAGES', MO[prog])) if 'functions' not in p]
+    if not names and '*' not in MO[prog]:
+        names = [MO[prog]]                  # (a name without a version: known even where the package has none)
     if not names:
         return None
     name = names[0]

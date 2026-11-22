@@ -1,0 +1,635 @@
+# mc in cy: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cy\n"
+
+# from: LibreOffice
+msgid "No&rmal"
+msgstr "Normal"
+
+# from: LibreOffice
+msgid "Re&gular expression"
+msgstr "Mynegiad rheolaidd"
+
+# from: GTK 3
+msgid "Insert"
+msgstr "Mewnosod"
+
+# from: GTK 3
+msgid "Delete"
+msgstr "Dileu"
+
+# from: GTK 3
+msgid "Home"
+msgstr "Cartref"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Dot"
+
+# from: GTK 3
+msgid "Underline"
+msgstr "Tanlinellu"
+
+# from: KDE KIO
+msgid "Enter"
+msgstr "Mynd i mewn"
+
+# from: GTK 3
+msgid "Ctrl"
+msgstr "Ctrl"
+
+# from: GTK 3
+msgid "Alt"
+msgstr "Alt"
+
+# from: GTK 3
+msgid "Shift"
+msgstr "Shift"
+
+# from: LibreOffice
+msgid "B"
+msgstr "B"
+
+# from: LibreOffice
+msgid "kB"
+msgstr "kB"
+
+# from: LibreOffice
+msgid "MB"
+msgstr "MB"
+
+# from: LibreOffice
+msgid "GB"
+msgstr "GB"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Cyfrinair:"
+
+# from: Firefox
+msgid "History"
+msgstr "Hanes"
+
+# from: GTK 3
+msgid "&Yes"
+msgstr "Ie"
+
+# from: GTK 3
+msgid "&No"
+msgstr "Na"
+
+# from: GTK 3
+msgid "&OK"
+msgstr "Iawn"
+
+# from: GTK 3
+msgid "&Cancel"
+msgstr "Diddymu"
+
+# from: GTK 3
+msgid "Error"
+msgstr "Gwall"
+
+# from: LibreOffice
+msgid "&Abort"
+msgstr "Atal"
+
+# from: KDE KIO
+msgid "Terminal options"
+msgstr "Dewisiadau Terfynell"
+
+# from: Firefox
+msgid "&Dismiss"
+msgstr "Cau"
+
+# from: LibreOffice
+msgid "&Backwards"
+msgstr "Nôl"
+
+# from: LibreOffice
+msgid "&Whole words"
+msgstr "Geiriau llawn"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Chwilio"
+
+# from: GTK 3
+msgid "Edit"
+msgstr "Golygu"
+
+# from: GTK 3
+msgid "Quit"
+msgstr "Gadael"
+
+# from: LibreOffice
+msgid "Loading..."
+msgstr "Yn llwytho..."
+
+# from: GTK 3
+msgid "Warning"
+msgstr "Rhybudd"
+
+# from: KDE KIO
+msgid "C&ontinue"
+msgstr "Parhau"
+
+# from: GTK 3
+msgid "Save As"
+msgstr "Cadw Fel"
+
+# from: LibreOffice
+msgid "&Overwrite"
+msgstr "Trosysgrifo"
+
+# from: GTK 3
+msgid "&Save"
+msgstr "Cadw"
+
+# from: GNOME Settings
+msgid "Load"
+msgstr "Llwytho"
+
+# from: KDE KIO
+msgid "&User"
+msgstr "Defnyddiwr"
+
+# from: KDE KIO
+msgid "Subject"
+msgstr "Pwnc"
+
+# from: LibreOffice
+msgid "Mail"
+msgstr "E-bost"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Diddymu"
+
+# from: GTK 3
+msgid "&New"
+msgstr "Newydd"
+
+# from: GTK 3
+msgid "&Close"
+msgstr "Cau"
+
+# from: GTK 3
+msgid "&Quit"
+msgstr "Gadael"
+
+# from: GTK 3
+msgid "&Undo"
+msgstr "Dadwneud"
+
+# from: GTK 3
+msgid "&Redo"
+msgstr "Ail-wneud"
+
+# from: GTK 3
+msgid "Cop&y"
+msgstr "Copïo"
+
+# from: KDE Frameworks
+msgid "Mo&ve"
+msgstr "Symud"
+
+# from: GTK 3
+msgid "&Delete"
+msgstr "Dileu"
+
+# from: Debian Installer
+msgid "&Beginning"
+msgstr "Dechrau"
+
+# from: GTK 3
+msgid "&End"
+msgstr "Diwedd"
+
+# from: LibreOffice
+msgid "&Search..."
+msgstr "Chwilio..."
+
+# from: Firefox
+msgid "S&pell check"
+msgstr "Gwirio sillafu"
+
+# from: KDE Frameworks
+msgid "&Move"
+msgstr "Symud"
+
+# from: Xfce libxfce4ui
+msgid "&Toggle fullscreen"
+msgstr "Toglo sgrin lawn"
+
+# from: GTK 3
+msgid "&Next"
+msgstr "Nesaf"
+
+# from: GTK 3
+msgid "&Previous"
+msgstr "Blaenorol"
+
+# from: GTK 3
+msgid "&File"
+msgstr "Ffeil"
+
+# from: GTK 3
+msgid "&Edit"
+msgstr "Golygu"
+
+# from: GTK 3
+msgid "&Search"
+msgstr "Chwilio"
+
+# from: LibreOffice
+msgid "&Command"
+msgstr "Gorchymyn"
+
+# from: LibreOffice
+msgid "For&mat"
+msgstr "Fformat"
+
+# from: Firefox
+msgid "&Window"
+msgstr "Ffenestr"
+
+# from: KDE KIO
+msgid "&Options"
+msgstr "Dewisiadau"
+
+# from: GTK 3
+msgid "&None"
+msgstr "Dim"
+
+# from: LibreOffice
+msgid "Other options"
+msgstr "Dewisiadau eraill"
+
+# from: GTK 3
+msgid "Replace"
+msgstr "Amnewid"
+
+# from: LibreOffice
+msgid "Replace with:"
+msgstr "Newid gyda:"
+
+# from: GTK 3
+msgid "&Replace"
+msgstr "Amnewid"
+
+# from: LibreOffice
+msgid "A&ll"
+msgstr "Y Cyfan"
+
+# from: KDE KIO
+msgid "&Skip"
+msgstr "Hepgor"
+
+# from: GTK 3
+msgid "About"
+msgstr "Ynghylch"
+
+# from: LibreOffice
+msgid "Breton"
+msgstr "Llydaweg"
+
+# from: LibreOffice
+msgid "Czech"
+msgstr "Tsiec"
+
+# from: LibreOffice
+msgid "Welsh"
+msgstr "Cymraeg"
+
+# from: LibreOffice
+msgid "Danish"
+msgstr "Daneg"
+
+# from: Debian Installer
+msgid "German"
+msgstr "Almaeneg"
+
+# from: LibreOffice
+msgid "Greek"
+msgstr "Groeg"
+
+# from: Debian Installer
+msgid "British English"
+msgstr "Saesneg Prydeinig"
+
+# from: Debian Installer
+msgid "American English"
+msgstr "Saesneg Americanaidd"
+
+# from: LibreOffice
+msgid "Esperanto"
+msgstr "Esperanto"
+
+# from: Debian Installer
+msgid "Spanish"
+msgstr "Sbaeneg"
+
+# from: LibreOffice
+msgid "Faroese"
+msgstr "Ffaroeg"
+
+# from: Debian Installer
+msgid "French"
+msgstr "Ffrangeg"
+
+# from: Debian Installer
+msgid "Italian"
+msgstr "Eidaleg"
+
+# from: Debian Installer
+msgid "Dutch"
+msgstr "Iseldireg"
+
+# from: Debian Installer
+msgid "Norwegian"
+msgstr "Norwyeg"
+
+# from: LibreOffice
+msgid "Polish"
+msgstr "Pwyleg"
+
+# from: Debian Installer
+msgid "Portuguese"
+msgstr "Portiwgaleg"
+
+# from: Debian Installer
+msgid "Romanian"
+msgstr "Romaneg"
+
+# from: LibreOffice
+msgid "Russian"
+msgstr "Rwsieg"
+
+# from: LibreOffice
+msgid "Slovak"
+msgstr "Slofac"
+
+# from: Debian Installer
+msgid "Swedish"
+msgstr "Swedeg"
+
+# from: LibreOffice
+msgid "Ukrainian"
+msgstr "Wcraneg"
+
+# from: LibreOffice
+msgid "Language"
+msgstr "Iaith"
+
+# from: Firefox
+msgid "Select language"
+msgstr "Dewis iaith"
+
+# from: KDE KIO
+msgid "S&kip"
+msgstr "Hepgor"
+
+# from: Debian Installer
+msgid "other"
+msgstr "arall"
+
+# from: LibreOffice
+msgid "&Ignore"
+msgstr "Anwybyddu"
+
+# from: KDE KIO
+msgid "&Retry"
+msgstr "Ail-geisio"
+
+# from: Firefox
+msgid "&Never"
+msgstr "Byth"
+
+# from: LibreOffice
+msgid "Alwa&ys"
+msgstr "Bob tro"
+
+# from: GNOME Settings
+msgid "Timeout:"
+msgstr "Terfyn aros:"
+
+# from: LibreOffice
+msgid "&Shadows"
+msgstr "Cysgodion"
+
+# from: LibreOffice
+msgid "Appearance"
+msgstr "Gwedd"
+
+# from: LibreOffice
+msgid "Navigation"
+msgstr "Dewis"
+
+# from: KDE KIO
+msgid "&Permissions"
+msgstr "Caniatadau"
+
+# from: GTK 3
+msgid "Information"
+msgstr "Gwybodaeth"
+
+# from: GTK 3
+msgid "&Reverse"
+msgstr "Gwrthdroi"
+
+# from: LibreOffice
+msgid "Confirmation"
+msgstr "Cadarnhad"
+
+# from: GTK 3
+msgid "&Stop"
+msgstr "Aros"
+
+# from: KDE KIO
+msgid "&Resume"
+msgstr "Ail-ddechrau"
+
+# from: GTK 3
+msgid "Undelete"
+msgstr "Datddileu"
+
+# from: GTK 3
+msgid "Name:"
+msgstr "Enw:"
+
+# from: GTK 3
+msgid "File"
+msgstr "Ffeil"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Enw"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Maint"
+
+# from: LibreOffice
+msgid "User name"
+msgstr "Enw defnyddiwr"
+
+# from: KDE KIO
+msgid "Link"
+msgstr "Cyswllt"
+
+# from: GTK 3
+msgid "Non&e"
+msgstr "Dim"
+
+# from: KDE KIO
+msgid "Con&tinue"
+msgstr "Parhau"
+
+# from: KDE KIO
+msgid "Source"
+msgstr "Tarddiad"
+
+# from: LibreOffice
+msgid "Target"
+msgstr "Targed"
+
+# from: KDE KIO
+msgid "Deleting"
+msgstr "Yn ei ddileu"
+
+# from: LibreOffice
+msgid "to:"
+msgstr "i:"
+
+# from: LibreOffice
+msgid "&Background"
+msgstr "Cefndir"
+
+# from: LibreOffice
+msgid "&Info"
+msgstr "Manylion"
+
+# from: KDE Frameworks
+msgid "&View"
+msgstr "Golwg"
+
+# from: GTK 3
+msgid "&Copy"
+msgstr "Copïo"
+
+# from: KDE KIO
+msgid "&Link"
+msgstr "Cyswllt"
+
+# from: GTK 3
+msgid "&Left"
+msgstr "Chwith"
+
+# from: LibreOffice
+msgid "&Below"
+msgstr "Islaw"
+
+# from: GTK 3
+msgid "&Right"
+msgstr "Dde"
+
+# from: LibreOffice
+msgid "File name:"
+msgstr "Enw ffeil:"
+
+# from: KDE KIO
+msgid "Content:"
+msgstr "Cynnwys:"
+
+# from: LibreOffice
+msgid "Start at:"
+msgstr "Cychwyn yn:"
+
+# from: GTK 3
+msgid "Finished"
+msgstr "Wedi gorffen"
+
+# from: GTK 3
+msgid "&Refresh"
+msgstr "Diweddaru"
+
+# from: GTK 3
+msgid "&Up"
+msgstr "Fyny"
+
+# from: GTK 3
+msgid "&Insert"
+msgstr "Mewnosod"
+
+# from: GTK 3
+msgid "&Remove"
+msgstr "Tynnu"
+
+# from: LibreOffice
+msgid "&Vertical"
+msgstr "Fertigol"
+
+# from: LibreOffice
+msgid "&Horizontal"
+msgstr "Llorweddol"
+
+# from: GTK 3
+msgid "Layout"
+msgstr "Cynllun"
+
+# from: Firefox
+msgid "&Unsorted"
+msgstr "Didrefn"
+
+# from: GTK 3
+msgid "&Name"
+msgstr "Enw"
+
+# from: LibreOffice
+msgid "&Version"
+msgstr "Fersiwn"
+
+# from: GTK 3
+msgid "&Size"
+msgstr "Maint"
+
+# from: KDE KIO
+msgid "Owner"
+msgstr "Perchennog"
+
+# from: KDE KIO
+msgid "Group"
+msgstr "Grŵp"
+
+# from: GNOME Settings
+msgid "Select"
+msgstr "Dewis"
+
+# from: KDE Frameworks
+msgid "Filter"
+msgstr "Hidl"
+
+# from: LibreOffice
+msgid "Command"
+msgstr "Gorchymyn"
+
+# from: GTK 3
+msgid "Help"
+msgstr "Cymorth"
+
+# from: GTK 3
+#. TRANSLATORS: This label appears near learned keys.  Keep it short.
+msgid "OK"
+msgstr "Iawn"
+
+# from: GTK 3
+msgid "&Discard"
+msgstr "Hepgor"
+
+# from: LibreOffice
+msgid "Account:"
+msgstr "Cyfrif:"

@@ -1,0 +1,735 @@
+# mc in he: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: he\n"
+
+# from: Gnumeric
+msgid "No&rmal"
+msgstr "רגיל"
+
+# from: Gnumeric
+msgid "Re&gular expression"
+msgstr "ביטויים רגולרים"
+
+# from: GTK 3
+msgid "Escape"
+msgstr "Escape"
+
+# from: GTK 3
+msgid "Insert"
+msgstr "Insert"
+
+# from: GTK 3
+msgid "Delete"
+msgstr "מחיקה"
+
+# from: GTK 3
+msgid "Home"
+msgstr "תיקיית הבית"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "נקודה"
+
+# from: GTK 3
+msgid "Underline"
+msgstr "קו תחתי"
+
+# from: KDE KIO
+msgid "Enter"
+msgstr "כניסה"
+
+# from: GTK 3
+msgid "Ctrl"
+msgstr "Ctrl"
+
+# from: GTK 3
+msgid "Alt"
+msgstr "Alt"
+
+# from: GTK 3
+msgid "Shift"
+msgstr "Shift"
+
+# from: LibreOffice
+msgid "B"
+msgstr "כ"
+
+# from: GLib
+msgid "kB"
+msgstr "ק״ב"
+
+# from: GLib
+msgid "KiB"
+msgstr "קי״ב"
+
+# from: GLib
+msgid "MB"
+msgstr "מ״ב"
+
+# from: GLib
+msgid "MiB"
+msgstr "מבי״ב"
+
+# from: GLib
+msgid "GB"
+msgstr "ג״ב"
+
+# from: GLib
+msgid "GiB"
+msgstr "גיב״ב"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "ססמה:"
+
+# from: Firefox
+msgid "History"
+msgstr "היסטוריה"
+
+# from: GTK 3
+msgid "&Yes"
+msgstr "כן"
+
+# from: GTK 3
+msgid "&No"
+msgstr "לא"
+
+# from: GTK 3
+msgid "&OK"
+msgstr "אישור"
+
+# from: GTK 3
+msgid "&Cancel"
+msgstr "ביטול"
+
+# from: GTK 3
+msgid "Error"
+msgstr "שגיאה"
+
+# from: LibreOffice
+msgid "&Abort"
+msgstr "ויתור"
+
+# from: KDE KIO
+msgid "Terminal options"
+msgstr "אפשרויות מסוף"
+
+# from: GTK 3
+msgid "&Dismiss"
+msgstr "התעלמות"
+
+# from: Geany
+msgid "Cas&e sensitive"
+msgstr "התאמת אותיות גדולות/קטנות"
+
+# from: LibreOffice
+msgid "&Backwards"
+msgstr "אחורה"
+
+# from: LibreOffice
+msgid "&Whole words"
+msgstr "מילים שלמות"
+
+# from: GTK 3
+msgid "Search"
+msgstr "חיפוש"
+
+# from: Gnumeric
+msgid "&Ignore case"
+msgstr "התעלם מסוג אותיות"
+
+# from: GTK 3
+msgid "Edit"
+msgstr "עריכה"
+
+# from: GTK 3
+msgid "Quit"
+msgstr "יציאה"
+
+# from: KDE Dolphin
+msgid "Loading..."
+msgstr "בטעינה…"
+
+# from: Gnumeric
+msgid "Load file"
+msgstr "טעינת קובץ"
+
+# from: GTK 3
+msgid "Warning"
+msgstr "אזהרה"
+
+# from: KDE Frameworks
+msgid "C&ontinue"
+msgstr "המשך"
+
+# from: GTK 3
+msgid "Save As"
+msgstr "שמירה בשם"
+
+# from: KDE Frameworks
+msgid "&Overwrite"
+msgstr "שכתוב"
+
+# from: GTK 3
+msgid "&Save"
+msgstr "שמירה"
+
+# from: LibreOffice
+msgid "Load"
+msgstr "טעינה"
+
+# from: KDE KIO
+msgid "&User"
+msgstr "משתמש"
+
+# from: Gnumeric
+msgid "To"
+msgstr "אל"
+
+# from: KDE KIO
+msgid "Subject"
+msgstr "נושא"
+
+# from: GTK 3
+msgid "Mail"
+msgstr "דוא״ל"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "ביטול"
+
+# from: GTK 3
+msgid "&New"
+msgstr "חדש"
+
+# from: GTK 3
+msgid "&Close"
+msgstr "סגירה"
+
+# from: GTK 3
+msgid "&Quit"
+msgstr "יציאה"
+
+# from: GTK 3
+msgid "&Undo"
+msgstr "הסגה"
+
+# from: GTK 3
+msgid "&Redo"
+msgstr "ביצוע שוב"
+
+# from: GTK 3
+msgid "Cop&y"
+msgstr "העתקה"
+
+# from: GTK 3
+msgid "Mo&ve"
+msgstr "הזזה"
+
+# from: GTK 3
+msgid "&Delete"
+msgstr "מחיקה"
+
+# from: Debian Installer
+msgid "&Beginning"
+msgstr "התחלה"
+
+# from: GTK 3
+msgid "&End"
+msgstr "End"
+
+# from: KDE Frameworks
+msgid "&Search..."
+msgstr "חיפוש…"
+
+# from: Geany
+msgid "&Replace..."
+msgstr "החלפה..."
+
+# from: Firefox
+msgid "S&pell check"
+msgstr "בדיקת איות"
+
+# from: KDE Frameworks
+msgid "&Mail..."
+msgstr "שליחה בדוא״ל…"
+
+# from: Gnumeric
+msgid "&Sort..."
+msgstr "מיין..."
+
+# from: GTK 3
+msgid "&Move"
+msgstr "הזזה"
+
+# from: GTK 3
+msgid "&Resize"
+msgstr "שינוי גודל"
+
+# from: Xfce libxfce4ui
+msgid "&Toggle fullscreen"
+msgstr "החלף מסך מלא"
+
+# from: GTK 3
+msgid "&Next"
+msgstr "הבא"
+
+# from: GTK 3
+msgid "&Previous"
+msgstr "הקודם"
+
+# from: GTK 3
+msgid "&File"
+msgstr "קובץ"
+
+# from: GTK 3
+msgid "&Edit"
+msgstr "עריכה"
+
+# from: GTK 3
+msgid "&Search"
+msgstr "חיפוש"
+
+# from: Geany
+msgid "&Command"
+msgstr "פקודה"
+
+# from: Geany
+msgid "For&mat"
+msgstr "תבנית"
+
+# from: GNOME Shell
+msgid "&Window"
+msgstr "חלון"
+
+# from: Geany
+msgid "&Options"
+msgstr "אפשרויות:"
+
+# from: GTK 3
+msgid "&None"
+msgstr "ללא"
+
+# from: Ubuntu Ubiquity
+msgid "Other options"
+msgstr "אפשרויות נוספות"
+
+# from: GTK 3
+msgid "Replace"
+msgstr "החלפה"
+
+# from: Geany
+msgid "Replace with:"
+msgstr "החלף עם:"
+
+# from: GTK 3
+msgid "&Replace"
+msgstr "החלפה"
+
+# from: Gnumeric
+msgid "A&ll"
+msgstr "הכול"
+
+# from: KDE KIO
+msgid "&Skip"
+msgstr "דילוג"
+
+# from: GTK 3
+msgid "About"
+msgstr "על אודות"
+
+# from: LibreOffice
+msgid "Breton"
+msgstr "ברטונית"
+
+# from: LibreOffice
+msgid "Czech"
+msgstr "צ׳כית"
+
+# from: LibreOffice
+msgid "Welsh"
+msgstr "ולשית"
+
+# from: LibreOffice
+msgid "Danish"
+msgstr "דנית"
+
+# from: Debian Installer
+msgid "German"
+msgstr "גרמנית"
+
+# from: GTK 3
+msgid "Greek"
+msgstr "יווני"
+
+# from: Debian Installer
+msgid "British English"
+msgstr "אנגלית בריטית"
+
+# from: Debian Installer
+msgid "American English"
+msgstr "אנגלית אמריקאית"
+
+# from: LibreOffice
+msgid "Esperanto"
+msgstr "אספרנטו"
+
+# from: Debian Installer
+msgid "Spanish"
+msgstr "ספרדית"
+
+# from: LibreOffice
+msgid "Faroese"
+msgstr "פארואזית"
+
+# from: Debian Installer
+msgid "French"
+msgstr "צרפתית"
+
+# from: Debian Installer
+msgid "Italian"
+msgstr "איטלקית"
+
+# from: Debian Installer
+msgid "Dutch"
+msgstr "הולנדית"
+
+# from: Debian Installer
+msgid "Norwegian"
+msgstr "נורווגית"
+
+# from: LibreOffice
+msgid "Polish"
+msgstr "פולנית"
+
+# from: Debian Installer
+msgid "Portuguese"
+msgstr "פורטוגלית"
+
+# from: Geany
+msgid "Romanian"
+msgstr "רומנית"
+
+# from: LibreOffice
+msgid "Russian"
+msgstr "רוסית"
+
+# from: LibreOffice
+msgid "Slovak"
+msgstr "סלובקית"
+
+# from: Debian Installer
+msgid "Swedish"
+msgstr "שוודית"
+
+# from: LibreOffice
+msgid "Ukrainian"
+msgstr "אוקראינית"
+
+# from: GNOME Settings
+msgid "Language"
+msgstr "שפה"
+
+# from: Firefox
+msgid "Select language"
+msgstr "בחירת שפה"
+
+# from: KDE KIO
+msgid "S&kip"
+msgstr "דילוג"
+
+# from: GNOME Settings
+msgid "&Set"
+msgstr "הגדרה"
+
+# from: Debian Installer
+msgid "other"
+msgstr "אחר"
+
+# from: GNOME Shell
+msgid "&Ignore"
+msgstr "התעלמות"
+
+# from: KDE KIO
+msgid "&Retry"
+msgstr "לנסות שוב"
+
+# from: GNOME Settings
+msgid "Stopped"
+msgstr "נעצרה"
+
+# from: GNOME Settings
+msgid "&Never"
+msgstr "לעולם לא"
+
+# from: GTK 3
+msgid "Alwa&ys"
+msgstr "תמיד"
+
+# from: LibreOffice
+msgid "&Shadows"
+msgstr "צלליות"
+
+# from: GNOME Settings
+msgid "Appearance"
+msgstr "מראה"
+
+# from: GLib
+msgid "Show &hidden files"
+msgstr "הצגת קבצים נסתרים"
+
+# from: LibreOffice
+msgid "Navigation"
+msgstr "ניווט"
+
+# from: KDE KIO
+msgid "&Permissions"
+msgstr "הרשאות"
+
+# from: GTK 3
+msgid "Information"
+msgstr "מידע"
+
+# from: GTK 3
+msgid "&Reverse"
+msgstr "היפוך"
+
+# from: KDE Dolphin
+msgid "Confirmation"
+msgstr "אישור"
+
+# from: GTK 3
+msgid "&Stop"
+msgstr "עצירה"
+
+# from: KDE KIO
+msgid "&Resume"
+msgstr "חידוש"
+
+# from: GTK 3
+msgid "Undelete"
+msgstr "ביטול מחיקה"
+
+# from: GTK 3
+msgid "Name:"
+msgstr "שם:"
+
+# from: GTK 3
+msgid "File"
+msgstr "קובץ"
+
+# from: GTK 3
+msgid "Name"
+msgstr "שם"
+
+# from: GTK 3
+msgid "Size"
+msgstr "גודל"
+
+# from: LibreOffice
+msgid "User name"
+msgstr "שם משתמש"
+
+# from: KDE KIO
+msgid "Link"
+msgstr "קישור"
+
+# from: Geany
+msgid "Filename:"
+msgstr "שם קובץ:"
+
+# from: GTK 3
+msgid "Non&e"
+msgstr "ללא"
+
+# from: GTK 3
+msgid "S&uspend"
+msgstr "השהיה"
+
+# from: KDE Frameworks
+msgid "Con&tinue"
+msgstr "המשך"
+
+# from: Gnumeric
+msgid "A&ppend"
+msgstr "צרף"
+
+# from: Gnumeric
+msgid "Source"
+msgstr "מקור"
+
+# from: GTK 3
+msgid "Target"
+msgstr "יעד"
+
+# from: KDE KIO
+msgid "Deleting"
+msgstr "מחיקה"
+
+# from: Gnumeric
+msgid "to:"
+msgstr "אל:"
+
+# from: Geany
+msgid "&Background"
+msgstr "רקע"
+
+# from: Geany
+msgid "&Info"
+msgstr "מידע"
+
+# from: Xfce thunar
+msgid "&Tree"
+msgstr "עץ"
+
+# from: KDE Dolphin
+msgid "&Filter..."
+msgstr "סינון…"
+
+# from: Geany
+msgid "&View"
+msgstr "תצוגה"
+
+# from: GTK 3
+msgid "&Copy"
+msgstr "העתקה"
+
+# from: KDE KIO
+msgid "&Link"
+msgstr "קישור"
+
+# from: GNOME libadwaita
+msgid "E&xit"
+msgstr "יציאה"
+
+# from: GTK 3
+msgid "&Left"
+msgstr "שמאלה"
+
+# from: LibreOffice
+msgid "&Below"
+msgstr "מתחת"
+
+# from: GTK 3
+msgid "&Right"
+msgstr "ימינה"
+
+# from: LibreOffice
+msgid "File name:"
+msgstr "שם קובץ:"
+
+# from: KDE KIO
+msgid "Content:"
+msgstr "תוכן:"
+
+# from: Geany
+msgid "Case sens&itive"
+msgstr "התאמת אותיות גדולות/קטנות"
+
+# from: LibreOffice
+msgid "Start at:"
+msgstr "מתחיל ב־:"
+
+# from: GTK 3
+msgid "Finished"
+msgstr "הסתיים"
+
+# from: GTK 3
+msgid "Searching"
+msgstr "בחיפוש"
+
+# from: GTK 3
+msgid "&Refresh"
+msgstr "רענון"
+
+# from: GTK 3
+msgid "&Up"
+msgstr "מעלה"
+
+# from: GTK 3
+msgid "&Insert"
+msgstr "Insert"
+
+# from: GTK 3
+msgid "&Remove"
+msgstr "הסרה"
+
+# from: Gnumeric
+msgid "&Append"
+msgstr "צרף"
+
+# from: GTK 3
+msgid "&Vertical"
+msgstr "אנכי"
+
+# from: GTK 3
+msgid "&Horizontal"
+msgstr "אופקי"
+
+# from: GTK 3
+msgid "Layout"
+msgstr "פריסה"
+
+# from: Firefox
+msgid "&Unsorted"
+msgstr "לא ממוין"
+
+# from: GTK 3
+msgid "&Name"
+msgstr "שם"
+
+# from: KDE Dolphin
+msgid "&Version"
+msgstr "גרסה"
+
+# from: GTK 3
+msgid "&Size"
+msgstr "גודל"
+
+# from: KDE KIO
+msgid "Owner"
+msgstr "בעלים"
+
+# from: Geany
+msgid "Group"
+msgstr "קבוצה"
+
+# from: Geany
+msgid "&Case sensitive"
+msgstr "התאמת אותיות גדולות/קטנות"
+
+# from: GTK 3
+msgid "Select"
+msgstr "בחירה"
+
+# from: KDE Dolphin
+msgid "Unselect"
+msgstr "ביטול בחירה"
+
+# from: Gnumeric
+msgid "Filter"
+msgstr "מסנן"
+
+# from: Geany
+msgid "Command"
+msgstr "פקודה"
+
+# from: GTK 3
+msgid "Help"
+msgstr "עזרה"
+
+# from: GTK 3
+#. TRANSLATORS: This label appears near learned keys.  Keep it short.
+msgid "OK"
+msgstr "אישור"
+
+# from: GTK 3
+msgid "&Discard"
+msgstr "התעלמות"
+
+# from: LibreOffice
+msgid "Account:"
+msgstr "חשבון:"

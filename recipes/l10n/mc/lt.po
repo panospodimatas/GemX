@@ -1,0 +1,114 @@
+# mc in lt: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lt\n"
+
+# from: GTK 3
+msgid "Escape"
+msgstr "Escape"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Taškas"
+
+# from: Gnumeric
+msgid "Equal"
+msgstr "Lygus"
+
+# from: GTK 3
+msgid "Underline"
+msgstr "Pabrauktas"
+
+# from: KDE KIO
+msgid "Enter"
+msgstr "Įeiti"
+
+# from: Geany
+msgid "Cas&e sensitive"
+msgstr "Skirti raidžių dydį"
+
+# from: LibreOffice
+msgid "&Whole words"
+msgstr "Tik ištisi žodžiai"
+
+# from: Gnumeric
+msgid "&Ignore case"
+msgstr "Nekreipti dėmesio į raidžių dydį"
+
+# from: Gnumeric
+msgid "To"
+msgstr "Iki"
+
+# from: KDE KIO
+msgid "Subject"
+msgstr "Subjektas"
+
+# from: GTK 3
+msgid "Mail"
+msgstr "Paštas"
+
+# from: KDE Frameworks
+msgid "&Mail..."
+msgstr "Siųsti paštu…"
+
+# from: GTK 3
+msgid "&Resize"
+msgstr "Keisti dydį"
+
+# from: Xfce libxfce4ui
+msgid "&Toggle fullscreen"
+msgstr "Perjungti viso ekrano veikseną"
+
+# from: LibreOffice
+msgid "Breton"
+msgstr "Bretonų"
+
+# from: LibreOffice
+msgid "Welsh"
+msgstr "Valų"
+
+# from: Debian Installer
+msgid "British English"
+msgstr "Britų angliškas"
+
+# from: Debian Installer
+msgid "American English"
+msgstr "Amerikiečių angliškas"
+
+# from: LibreOffice
+msgid "Faroese"
+msgstr "Farerų"
+
+# from: Gnumeric
+msgid "Running"
+msgstr "Vykdoma"
+
+# from: GTK 3
+msgid "Undelete"
+msgstr "Sugrąžinti"
+
+# from: GTK 3
+msgid "S&uspend"
+msgstr "Suspend"
+
+# from: Thunderbird
+msgid "S&maller"
+msgstr "Mažesnis"
+
+# from: LibreOffice
+msgid "&Below"
+msgstr "Žemiau"
+
+# from: Geany
+msgid "Case sens&itive"
+msgstr "Skirti raidžių dydį"
+
+# from: KDE Dolphin
+msgid "&Version"
+msgstr "Versija"
+
+# from: Geany
+msgid "&Case sensitive"
+msgstr "Skirti raidžių dydį"

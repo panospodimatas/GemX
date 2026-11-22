@@ -164,7 +164,7 @@ def add_package(st, name):
             rel = slot_path(os.path.relpath(p, dest))
             if rel and not foreign_locale(rel):
                 st.put_file(p, rel, name)
-    if name in ('gnumeric', 'abiword', 'claws', 'geany'):
+    if name in ('gnumeric', 'abiword', 'claws', 'geany', 'mc'):
         l10n_fill(st, name, dest)
     for line in json.load(open(meta))['links']:
         _, path, target = line.split(' ', 2)

@@ -1,0 +1,139 @@
+# mc in fi: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fi\n"
+
+# from: Geany
+msgid "Cas&e sensitive"
+msgstr "Huomioi kirjainkoko"
+
+# from: Gnumeric
+msgid "&Ignore case"
+msgstr "Ohita aakkoskoko"
+
+# from: Firefox
+msgid "S&pell check"
+msgstr "Oikeinkirjoituksen tarkistus"
+
+# from: GTK 3
+msgid "&Search"
+msgstr "Etsi"
+
+# from: Geany
+msgid "&Command"
+msgstr "Komento"
+
+# from: Geany
+msgid "For&mat"
+msgstr "Muotoile"
+
+# from: GTK 3
+msgid "&None"
+msgstr "Ei mitään"
+
+# from: LibreOffice
+msgid "&Shadows"
+msgstr "Varjot"
+
+# from: GLib
+msgid "Show &hidden files"
+msgstr "Näytä piilotetut tiedostot"
+
+# from: GNOME Settings
+msgid "&Permissions"
+msgstr "Oikeudet"
+
+# from: LibreOffice
+msgid "Confirmation"
+msgstr "Vahvistus"
+
+# from: LibreOffice
+msgid "User name"
+msgstr "Käyttäjätunnus"
+
+# from: Xfce thunar
+msgid "Link"
+msgstr "Linkki"
+
+# from: GTK 3
+msgid "Non&e"
+msgstr "Ei mitään"
+
+# from: GTK 3
+msgid "S&uspend"
+msgstr "Suspend"
+
+# from: LibreOffice
+msgid "Con&tinue"
+msgstr "Jatka"
+
+# from: LibreOffice
+msgid "&Below"
+msgstr "Alhaalla"
+
+# from: Geany
+msgid "Case sens&itive"
+msgstr "Huomioi kirjainkoko"
+
+# from: LibreOffice
+msgid "Start at:"
+msgstr "Aloita kohdasta:"
+
+# from: GTK 3
+msgid "Finished"
+msgstr "Valmis"
+
+# from: GTK 3
+msgid "Searching"
+msgstr "Etsitään"
+
+# from: GTK 3
+msgid "&Refresh"
+msgstr "Päivitä"
+
+# from: GTK 3
+msgid "&Up"
+msgstr "Ylös"
+
+# from: GTK 3
+msgid "&Insert"
+msgstr "Insert"
+
+# from: GTK 3
+msgid "&Remove"
+msgstr "Poista"
+
+# from: Gnumeric
+msgid "Moving %s"
+msgstr "Siirretään %s"
+
+# from: Gnumeric
+msgid "&Append"
+msgstr "Liitä perään"
+
+# from: Gnumeric
+msgid "&Vertical"
+msgstr "Pystytaso"
+
+# from: Gnumeric
+msgid "&Horizontal"
+msgstr "Vaakataso"
+
+# from: GTK 3
+msgid "Layout"
+msgstr "Asettelu"
+
+# from: Geany
+msgid "&Case sensitive"
+msgstr "Huomioi kirjainkoko"
+
+# from: GTK 3
+#. TRANSLATORS: This label appears near learned keys.  Keep it short.
+msgid "OK"
+msgstr "OK"
+
+# from: GTK 3
+msgid "&Discard"
+msgstr "Hylkää"

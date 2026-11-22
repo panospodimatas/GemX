@@ -1,0 +1,675 @@
+# mc in is: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: is\n"
+
+# from: KDE Frameworks
+msgid "No&rmal"
+msgstr "Venjulegt"
+
+# from: LibreOffice
+msgid "Re&gular expression"
+msgstr "Regluleg segð"
+
+# from: GTK 3
+msgid "Escape"
+msgstr "Escape"
+
+# from: GTK 3
+msgid "Insert"
+msgstr "Setja inn"
+
+# from: GTK 3
+msgid "Delete"
+msgstr "Eyða"
+
+# from: GTK 3
+msgid "Home"
+msgstr "Heimasvæði"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Punktur"
+
+# from: GTK 3
+msgid "Underline"
+msgstr "Undirstrika"
+
+# from: KDE KIO
+msgid "Enter"
+msgstr "Fara í"
+
+# from: GTK 3
+msgid "Ctrl"
+msgstr "Ctrl"
+
+# from: GTK 3
+msgid "Alt"
+msgstr "Alt"
+
+# from: GTK 3
+msgid "Shift"
+msgstr "Shift"
+
+# from: LibreOffice
+msgid "B"
+msgstr "B"
+
+# from: LibreOffice
+msgid "kB"
+msgstr "kB"
+
+# from: LibreOffice
+msgid "MB"
+msgstr "MB"
+
+# from: KDE Dolphin
+msgid "MiB"
+msgstr " MiB"
+
+# from: LibreOffice
+msgid "GB"
+msgstr "GB"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Lykilorð:"
+
+# from: Firefox
+msgid "History"
+msgstr "Ferill"
+
+# from: GTK 3
+msgid "&Yes"
+msgstr "Já"
+
+# from: GTK 3
+msgid "&No"
+msgstr "Nei"
+
+# from: GTK 3
+msgid "&OK"
+msgstr "Í lagi"
+
+# from: GTK 3
+msgid "&Cancel"
+msgstr "Hætta við"
+
+# from: GTK 3
+msgid "Error"
+msgstr "Villa"
+
+# from: LibreOffice
+msgid "&Abort"
+msgstr "Slíta"
+
+# from: KDE KIO
+msgid "Terminal options"
+msgstr "Valkostir skjáhermis"
+
+# from: GTK 3
+msgid "&Dismiss"
+msgstr "Hafna"
+
+# from: LibreOffice
+msgid "&Backwards"
+msgstr "Afturábak"
+
+# from: LibreOffice
+msgid "&Whole words"
+msgstr "Heil orð"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Leita"
+
+# from: GTK 3
+msgid "Edit"
+msgstr "Breyta"
+
+# from: GTK 3
+msgid "Quit"
+msgstr "Hætta"
+
+# from: KDE Dolphin
+msgid "Loading..."
+msgstr "Hleð inn…"
+
+# from: GTK 3
+msgid "Warning"
+msgstr "Aðvörun"
+
+# from: KDE Frameworks
+msgid "C&ontinue"
+msgstr "Halda áfram"
+
+# from: GTK 3
+msgid "Save As"
+msgstr "Vista sem"
+
+# from: KDE Frameworks
+msgid "&Overwrite"
+msgstr "Skrifa yfir"
+
+# from: GTK 3
+msgid "&Save"
+msgstr "Vista"
+
+# from: LibreOffice
+msgid "Load"
+msgstr "Hlaða inn"
+
+# from: KDE KIO
+msgid "&User"
+msgstr "Notandi"
+
+# from: GNOME Settings
+msgid "To"
+msgstr "Til"
+
+# from: KDE KIO
+msgid "Subject"
+msgstr "Efni"
+
+# from: GTK 3
+msgid "Mail"
+msgstr "Tölvupóstur"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Hætta við"
+
+# from: GTK 3
+msgid "&New"
+msgstr "Nýtt"
+
+# from: GTK 3
+msgid "&Close"
+msgstr "Loka"
+
+# from: GTK 3
+msgid "&Quit"
+msgstr "Hætta"
+
+# from: GTK 3
+msgid "&Undo"
+msgstr "Afturkalla"
+
+# from: GTK 3
+msgid "&Redo"
+msgstr "Endurtaka"
+
+# from: GTK 3
+msgid "Cop&y"
+msgstr "Afrita"
+
+# from: GTK 3
+msgid "Mo&ve"
+msgstr "Færa"
+
+# from: GTK 3
+msgid "&Delete"
+msgstr "Eyða"
+
+# from: Debian Installer
+msgid "&Beginning"
+msgstr "Byrjun"
+
+# from: GTK 3
+msgid "&End"
+msgstr "Enda"
+
+# from: KDE Frameworks
+msgid "&Search..."
+msgstr "Leita…"
+
+# from: KDE Frameworks
+msgid "&Replace..."
+msgstr "Skipta út…"
+
+# from: KDE Frameworks
+msgid "&Mail..."
+msgstr "Póstur…"
+
+# from: GTK 3
+msgid "&Move"
+msgstr "Færa"
+
+# from: GTK 3
+msgid "&Resize"
+msgstr "Breyta stærð"
+
+# from: Xfce libxfce4ui
+msgid "&Toggle fullscreen"
+msgstr "Víxla heilskjá"
+
+# from: GTK 3
+msgid "&Next"
+msgstr "Næsta"
+
+# from: GTK 3
+msgid "&Previous"
+msgstr "Fyrra"
+
+# from: GTK 3
+msgid "&File"
+msgstr "Skrá"
+
+# from: GTK 3
+msgid "&Edit"
+msgstr "Breyta"
+
+# from: GTK 3
+msgid "&Search"
+msgstr "Leita"
+
+# from: GNOME Settings
+msgid "&Command"
+msgstr "Skipun"
+
+# from: LibreOffice
+msgid "For&mat"
+msgstr "Sníða"
+
+# from: GNOME Shell
+msgid "&Window"
+msgstr "Gluggi"
+
+# from: KDE KIO
+msgid "&Options"
+msgstr "Valkostir"
+
+# from: GTK 3
+msgid "&None"
+msgstr "Ekkert"
+
+# from: LibreOffice
+msgid "Other options"
+msgstr "Aðrir valkostir"
+
+# from: GTK 3
+msgid "Replace"
+msgstr "Skipta út"
+
+# from: LibreOffice
+msgid "Replace with:"
+msgstr "Skipta út með:"
+
+# from: GTK 3
+msgid "&Replace"
+msgstr "Skipta út"
+
+# from: KDE Frameworks
+msgid "A&ll"
+msgstr "Allt"
+
+# from: KDE KIO
+msgid "&Skip"
+msgstr "Sleppa"
+
+# from: GTK 3
+msgid "About"
+msgstr "Um hugbúnaðinn"
+
+# from: LibreOffice
+msgid "Breton"
+msgstr "Bretónska"
+
+# from: LibreOffice
+msgid "Czech"
+msgstr "Tékkneska"
+
+# from: LibreOffice
+msgid "Welsh"
+msgstr "Velska"
+
+# from: LibreOffice
+msgid "Danish"
+msgstr "Danska"
+
+# from: Debian Installer
+msgid "German"
+msgstr "Þýskt"
+
+# from: GTK 3
+msgid "Greek"
+msgstr "Gríska"
+
+# from: Debian Installer
+msgid "British English"
+msgstr "Bresk-enskt"
+
+# from: Debian Installer
+msgid "American English"
+msgstr "Bandarísk-enskt"
+
+# from: LibreOffice
+msgid "Esperanto"
+msgstr "Esperantó"
+
+# from: Debian Installer
+msgid "Spanish"
+msgstr "Spænskt"
+
+# from: LibreOffice
+msgid "Faroese"
+msgstr "Færeska"
+
+# from: Debian Installer
+msgid "French"
+msgstr "Franskt"
+
+# from: Debian Installer
+msgid "Italian"
+msgstr "Ítalskt"
+
+# from: Debian Installer
+msgid "Dutch"
+msgstr "Hollenskt"
+
+# from: Debian Installer
+msgid "Norwegian"
+msgstr "Norskt"
+
+# from: LibreOffice
+msgid "Polish"
+msgstr "Pólska"
+
+# from: Debian Installer
+msgid "Portuguese"
+msgstr "Portúgalskt"
+
+# from: Debian Installer
+msgid "Romanian"
+msgstr "Rúmenskt"
+
+# from: LibreOffice
+msgid "Russian"
+msgstr "Rússneska"
+
+# from: LibreOffice
+msgid "Slovak"
+msgstr "Slóvakíska"
+
+# from: Debian Installer
+msgid "Swedish"
+msgstr "Sænskt"
+
+# from: LibreOffice
+msgid "Ukrainian"
+msgstr "Úkraníska"
+
+# from: GNOME Settings
+msgid "Language"
+msgstr "Tungumál"
+
+# from: KDE KIO
+msgid "S&kip"
+msgstr "Sleppa"
+
+# from: GNOME Settings
+msgid "&Set"
+msgstr "Setja"
+
+# from: Debian Installer
+msgid "other"
+msgstr "annað"
+
+# from: LibreOffice
+msgid "&Ignore"
+msgstr "Hunsa"
+
+# from: KDE KIO
+msgid "&Retry"
+msgstr "Reyna aftur"
+
+# from: GNOME Settings
+msgid "Stopped"
+msgstr "Stöðvað"
+
+# from: GNOME Settings
+msgid "&Never"
+msgstr "Aldrei"
+
+# from: GTK 3
+msgid "Alwa&ys"
+msgstr "Alltaf"
+
+# from: GNOME Settings
+msgid "Appearance"
+msgstr "Útlit"
+
+# from: KDE Dolphin
+msgid "Show &hidden files"
+msgstr "Sýna faldar skrár"
+
+# from: LibreOffice
+msgid "Navigation"
+msgstr "Uppbygging"
+
+# from: KDE KIO
+msgid "&Permissions"
+msgstr "Heimildir"
+
+# from: GTK 3
+msgid "Information"
+msgstr "Upplýsingar"
+
+# from: GTK 3
+msgid "&Reverse"
+msgstr "Snúa við"
+
+# from: KDE Dolphin
+msgid "Confirmation"
+msgstr "Staðfesting"
+
+# from: GTK 3
+msgid "&Stop"
+msgstr "Stöðva"
+
+# from: KDE KIO
+msgid "&Resume"
+msgstr "Halda áfram"
+
+# from: GTK 3
+msgid "Undelete"
+msgstr "Afturkalla eyðingu"
+
+# from: GTK 3
+msgid "Name:"
+msgstr "Nafn:"
+
+# from: GTK 3
+msgid "File"
+msgstr "Skrá"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Heiti"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Stærð"
+
+# from: LibreOffice
+msgid "User name"
+msgstr "Notandanafn"
+
+# from: KDE KIO
+msgid "Link"
+msgstr "Tengill"
+
+# from: GTK 3
+msgid "Non&e"
+msgstr "Ekkert"
+
+# from: GTK 3
+msgid "S&uspend"
+msgstr "Hvíla"
+
+# from: KDE Frameworks
+msgid "Con&tinue"
+msgstr "Halda áfram"
+
+# from: KDE KIO
+msgid "Source"
+msgstr "Uppruni"
+
+# from: GTK 3
+msgid "Target"
+msgstr "Útkoma"
+
+# from: KDE KIO
+msgid "Deleting"
+msgstr "Eyði"
+
+# from: LibreOffice
+msgid "to:"
+msgstr "til:"
+
+# from: GNOME Settings
+msgid "&Background"
+msgstr "Bakgrunnur"
+
+# from: LibreOffice
+msgid "&Info"
+msgstr "Upplýsingar"
+
+# from: Xfce thunar
+msgid "&Tree"
+msgstr "Greinar"
+
+# from: KDE Dolphin
+msgid "&Filter..."
+msgstr "Sía…"
+
+# from: KDE Frameworks
+msgid "&View"
+msgstr "Skoða"
+
+# from: GTK 3
+msgid "&Copy"
+msgstr "Afrita"
+
+# from: KDE KIO
+msgid "&Link"
+msgstr "Tengill"
+
+# from: GTK 3
+msgid "&Left"
+msgstr "Vinstri"
+
+# from: LibreOffice
+msgid "&Below"
+msgstr "Undir"
+
+# from: GTK 3
+msgid "&Right"
+msgstr "Hægri"
+
+# from: LibreOffice
+msgid "File name:"
+msgstr "Skráarheiti:"
+
+# from: KDE KIO
+msgid "Content:"
+msgstr "Innihald:"
+
+# from: LibreOffice
+msgid "Start at:"
+msgstr "Byrja á:"
+
+# from: GTK 3
+msgid "Finished"
+msgstr "Lokið"
+
+# from: GTK 3
+msgid "Searching"
+msgstr "Leita"
+
+# from: GTK 3
+msgid "&Refresh"
+msgstr "Endurlesa"
+
+# from: GTK 3
+msgid "&Up"
+msgstr "Upp"
+
+# from: GTK 3
+msgid "&Insert"
+msgstr "Setja inn"
+
+# from: GTK 3
+msgid "&Remove"
+msgstr "Fjarlægja"
+
+# from: GTK 3
+msgid "&Vertical"
+msgstr "Lóðrétt"
+
+# from: GTK 3
+msgid "&Horizontal"
+msgstr "Lárétt"
+
+# from: GTK 3
+msgid "Layout"
+msgstr "Framsetning"
+
+# from: Firefox
+msgid "&Unsorted"
+msgstr "Óraðað"
+
+# from: GTK 3
+msgid "&Name"
+msgstr "Heiti"
+
+# from: KDE Dolphin
+msgid "&Version"
+msgstr "Útgáfa"
+
+# from: GTK 3
+msgid "&Size"
+msgstr "Stærð"
+
+# from: KDE KIO
+msgid "Owner"
+msgstr "Eigandi"
+
+# from: KDE KIO
+msgid "Group"
+msgstr "Hópur"
+
+# from: GTK 3
+msgid "Select"
+msgstr "Velja"
+
+# from: KDE Dolphin
+msgid "Unselect"
+msgstr "Afvelja"
+
+# from: KDE Frameworks
+msgid "Filter"
+msgstr "Sía"
+
+# from: GNOME Settings
+msgid "Command"
+msgstr "Skipun"
+
+# from: GTK 3
+msgid "Help"
+msgstr "Hjálp"
+
+# from: GTK 3
+#. TRANSLATORS: This label appears near learned keys.  Keep it short.
+msgid "OK"
+msgstr "Í lagi"
+
+# from: GTK 3
+msgid "&Discard"
+msgstr "Henda"
+
+# from: LibreOffice
+msgid "Account:"
+msgstr "Aðgangur:"

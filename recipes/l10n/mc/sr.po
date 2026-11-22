@@ -1,0 +1,46 @@
+# mc in sr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sr\n"
+
+# from: LibreOffice
+msgid "B"
+msgstr "B"
+
+# from: GLib
+msgid "kB"
+msgstr "kB"
+
+# from: GLib
+msgid "KiB"
+msgstr "KiB"
+
+# from: GLib
+msgid "MB"
+msgstr "MB"
+
+# from: GLib
+msgid "MiB"
+msgstr "MiB"
+
+# from: GLib
+msgid "GB"
+msgstr "GB"
+
+# from: GLib
+msgid "GiB"
+msgstr "GiB"
+
+# from: AbiWord
+msgid "&Ignore"
+msgstr "Занемари"
+
+# from: GTK 3
+msgid "Undelete"
+msgstr "Поврати"
+
+# from: Thunderbird
+msgid "S&maller"
+msgstr "Мања"
