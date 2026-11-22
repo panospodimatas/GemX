@@ -30,7 +30,8 @@ int main(int argc, char **argv)
     form_center(tree, &x, &y, &w, &h);
     form_dial(FMD_START, 0, 0, 0, 0, x, y, w, h);
     objc_draw(tree, 0, 8, x, y, w, h);
-    wind_update(BEG_UPDATE);                /* the keys this program's (as form_do takes them) */
+    wind_update(BEG_UPDATE);                /* the keys this program's, as form_do takes them: the screen and */
+    wind_update(BEG_MCTRL);                 /* the mouse and keys (another program's start and end between) */
     printf("KEYBYTE: ready\n");
     fflush(stdout);
     for (int n = 0; n < 32; n++) {
@@ -40,6 +41,7 @@ int main(int argc, char **argv)
         printf("KEYBYTE: %04X U+%04lX\n", (unsigned)(unsigned short)key, ot_key_unicode());
         fflush(stdout);
     }
+    wind_update(END_MCTRL);
     wind_update(END_UPDATE);
     form_dial(FMD_FINISH, 0, 0, 0, 0, x, y, w, h);
     printf("KEYBYTE: done\n");

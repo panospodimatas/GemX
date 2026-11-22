@@ -18,7 +18,7 @@
 #   - An AES dialog's field (tests/gem/fieldt.c, form_do): Compose ' e, Greek a, Return -- "éα".
 #   - A key's byte in GemX's PC code page (tests/gem/keybyte.c, D75): Compose's € D5h in 858, the Arabic
 #     layout's alef 9Fh in 720 (the layouts' Atari sets have neither there), the Ukrainian layout's й A9h in
-#     1125 (tools/genkbd.py's); GEM.PRG's CODEPAGE and ATARICP.
+#     1125 (tools/genkbd.py's), GEM.PRG started in ar_SA and uk_UA; GEM.PRG's CODEPAGE and ATARICP from the locale.
 # Screenshots are kept in out\gem0n.
 import os, re, shutil, sys, time
 
@@ -220,24 +220,29 @@ def main(argv):
         end_session(out)
 
         # ---- a key's byte in GemX's PC code page (D75): 858's euro, 720's alef (the layouts' sets have neither) ----
-        for page, what, want_word, want_u, typing in (
-                ('858', "Compose's euro", 0xD5, 0x20AC, lambda: compose('e', 'equal')),
-                ('720', "the Arabic layout's alef", 0x9F, 0x0627, lambda: (setinput('kbd', 'SA'), time.sleep(1),
-                                                                          m.keys('h'), setinput('kbd', 'US'),
-                                                                          time.sleep(1))),
+        # (the page from the locale GEM.PRG starts in, as a person's session has it: GEM.PRG takes no program arguments)
+        for page, lang, what, want_word, want_u, typing in (
+                ('858', '', "Compose's euro", 0xD5, 0x20AC, lambda: compose('e', 'equal')),
+                ('720', 'ar_SA.UTF-8', "the Arabic layout's alef", 0x9F, 0x0627,
+                 lambda: (setinput('kbd', 'SA'), time.sleep(1), m.keys('h'), setinput('kbd', 'US'), time.sleep(1))),
                 # a layout of GemX's own (tools/genkbd.py, its bytes in 1125): the Ukrainian half's q, й
-                ('1125', "the Ukrainian layout's й (GemX's own layout)", 0xA9, 0x0439,
+                ('1125', 'uk_UA.UTF-8', "the Ukrainian layout's й (GemX's own layout)", 0xA9, 0x0439,
                  lambda: (setinput('kbd', 'UA'), time.sleep(1), greek_half(), m.keys('q'), greek_half(),
                           setinput('kbd', 'US'), time.sleep(1)))):
             out = '/tmp/gem0n-keybyte-%s.out' % page
-            start('%s /X %skeybyte %s' % (GEM, T, page), out)
+            start('%s%s /X %skeybyte' % ('LANG=%s ' % lang if lang else '', GEM, T), out)
             text = log(out, r'^KEYBYTE: ready', 60)
             given = re.search(r'^KEYBYTE: CODEPAGE (\S+), ATARICP (\S+)$', text, re.M)
             if page == '858':
                 check("GEM.PRG gives every program the locale's sets (CODEPAGE %s, ATARICP %s)" %
                       (given.group(1) if given else '?', given.group(2) if given else '?'),
                       given and given.group(1) in ('437', '858') and given.group(2) == 'ST', text[-300:])
+            else:
+                check('%s: GEM.PRG gives code page %s (CODEPAGE %s, ATARICP %s)' % (
+                    lang, page, given.group(1) if given else '?', given.group(2) if given else '?'),
+                    given and given.group(1) == page, text[-300:])
             time.sleep(2)
+            shot('keybyte-%s' % page)          # (its dialog, before the keys)
             typing()
             time.sleep(1)
             m.keys('ret')
