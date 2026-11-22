@@ -1,0 +1,1651 @@
+# gtk3 in sq: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sq\n"
+
+# from: KDE KIO
+#: gdk/keyname-table.h:6897
+msgctxt "keyboard label"
+msgid "Eject"
+msgstr "Nxirre"
+
+# from: LibreOffice
+#: gdk/keyname-table.h:6898
+msgctxt "keyboard label"
+msgid "Explorer"
+msgstr "Eksplorer"
+
+# from: Thunderbird
+#: gdk/keyname-table.h:6900
+msgctxt "keyboard label"
+msgid "Mail"
+msgstr "Postë"
+
+# from: GNOME Settings
+#: gdk/keyname-table.h:6902
+msgctxt "keyboard label"
+msgid "Search"
+msgstr "Kërko"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6903
+msgctxt "keyboard label"
+msgid "Tools"
+msgstr "Mjete"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6907
+msgctxt "keyboard label"
+msgid "Forward"
+msgstr "Përpara"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6908
+msgctxt "keyboard label"
+msgid "Back"
+msgstr "Mbrapa"
+
+# from: Xfce xfce4-panel
+#: gdk/keyname-table.h:6910
+msgctxt "keyboard label"
+msgid "Hibernate"
+msgstr "Plogështoje"
+
+# from: Xfce thunar
+#: gdk/keyname-table.h:6913
+msgctxt "keyboard label"
+msgid "Display"
+msgstr "Shfaqje"
+
+# from: Xfce xfce4-panel
+#: gdk/keyname-table.h:6916
+msgctxt "keyboard label"
+msgid "Suspend"
+msgstr "Pezulloje"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkcellaccessible.c:259
+msgctxt "Action name"
+msgid "Edit"
+msgstr "Përpunojeni"
+
+# from: KDE Dolphin
+#: gtk/a11y/gtkcolorswatchaccessible.c:148
+msgctxt "Action name"
+msgid "Select"
+msgstr "Përzgjidh"
+
+# from: LibreOffice
+#: gtk/a11y/gtkcolorswatchaccessible.c:150
+msgctxt "Action name"
+msgid "Customize"
+msgstr "Personalizo"
+
+# from: GNOME Settings
+#: gtk/a11y/gtkimageaccessible.c:59 gtk/gtkheaderbar.c:415 gtk/gtkwindow.c:9355
+msgid "Minimize"
+msgstr "Minimizo"
+
+# from: GNOME Settings
+#: gtk/a11y/gtkimageaccessible.c:60 gtk/gtkheaderbar.c:439 gtk/gtkwindow.c:9364
+msgid "Maximize"
+msgstr "Maksimizo"
+
+# from: Xfce thunar
+#: gtk/a11y/gtkimageaccessible.c:61 gtk/gtkheaderbar.c:439 gtk/gtkwindow.c:9321
+msgid "Restore"
+msgstr "Riktheje"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:70 gtk/deprecated/gtkstock.c:362
+msgctxt "Stock label"
+msgid "_File"
+msgstr "Kartelë"
+
+# from: KDE KIO
+#: gtk/a11y/gtkmenubuttonaccessible.c:102 gtk/inspector/window.ui:459
+msgid "Menu"
+msgstr "Menu"
+
+# from: Firefox
+#: gtk/a11y/gtkscalebuttonaccessible.c:172
+msgctxt "Action name"
+msgid "Dismiss"
+msgstr "Hidhe tej"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkcolorsel.c:464
+msgid "S_aturation:"
+msgstr "Ngopja:"
+
+# from: KDE KIO
+#: gtk/deprecated/gtkcolorseldialog.c:191 gtk/deprecated/gtkfontsel.c:1689
+#: gtk/gtkfilechoosernative.c:545 gtk/gtkfilechoosernative.c:637
+#: gtk/gtkfilechooserwidget.c:1502 gtk/gtkfilechooserwidget.c:6578
+#: gtk/gtkmessagedialog.c:952 gtk/gtkmessagedialog.c:965
+#: gtk/gtkmountoperation.c:594 gtk/gtkpagesetupunixdialog.c:197
+#: gtk/gtkprintbackend.c:779 gtk/gtkprinteroptionwidget.c:545
+#: gtk/gtkprintunixdialog.c:674 gtk/gtkprintunixdialog.c:747
+#: gtk/gtkwindow.c:12829 gtk/inspector/css-editor.c:201
+#: gtk/ui/gtkappchooserdialog.ui:61 gtk/ui/gtkassistant.ui:125
+#: gtk/ui/gtkcolorchooserdialog.ui:34 gtk/ui/gtkfontchooserdialog.ui:31
+msgid "_Cancel"
+msgstr "Anuloje"
+
+# from: KDE Dolphin
+#: gtk/deprecated/gtkcolorseldialog.c:195 gtk/gtkprinteroptionwidget.c:546
+#: gtk/ui/gtkappchooserdialog.ui:67 gtk/ui/gtkcolorchooserdialog.ui:40
+#: gtk/ui/gtkfontchooserdialog.ui:37
+msgid "_Select"
+msgstr "Përzgjidh"
+
+# from: KDE Frameworks
+#: gtk/deprecated/gtkcolorseldialog.c:201
+msgid "_Help"
+msgstr "Ndihmë"
+
+# from: Xfce thunar
+#: gtk/deprecated/gtkfontsel.c:1693 gtk/gtkpagesetupunixdialog.c:198
+#: gtk/ui/gtkassistant.ui:50
+msgid "_Apply"
+msgstr "Zbatoje"
+
+# from: Xfce thunar
+#: gtk/deprecated/gtkfontsel.c:1698 gtk/gtkmessagedialog.c:944
+#: gtk/gtkmessagedialog.c:966 gtk/gtkprintbackend.c:780 gtk/gtkwindow.c:12830
+msgid "_OK"
+msgstr "OK"
+
+# from: KDE Frameworks
+#: gtk/gtkaboutdialog.c:720 gtk/gtkcustompaperunixdialog.c:329
+#: gtk/gtkmessagedialog.c:948 gtk/ui/gtkassistant.ui:144
+msgid "_Close"
+msgstr "Mbylle"
+
+# from: Firefox
+#: gtk/gtkaboutdialog.c:1043
+msgid "Website"
+msgstr "Sajt"
+
+# from: Xfce xfce4-settings
+#: gtk/gtkappchooserdialog.c:202 gtk/gtkappchooserdialog.c:230
+#: gtk/ui/gtkappchooserdialog.ui:5
+msgid "Select Application"
+msgstr "Përzgjidhni Aplikacion"
+
+# from: Xfce thunar
+#: gtk/gtkappchooserwidget.c:593
+msgid "Default Application"
+msgstr "Aplikacion Parazgjedhje"
+
+# from: Xfce thunar
+#: gtk/gtkappchooserwidget.c:726
+msgid "Recommended Applications"
+msgstr "Aplikacione të Këshilluara"
+
+# from: Xfce thunar
+#: gtk/gtkappchooserwidget.c:755
+msgid "Other Applications"
+msgstr "Aplikacione të Tjera"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:447
+msgctxt "Color name"
+msgid "Light Blue"
+msgstr "E kaltër e çiltër"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:448
+msgctxt "Color name"
+msgid "Blue"
+msgstr "Blu"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:452
+msgctxt "Color name"
+msgid "Light Green"
+msgstr "E gjelbër e çilur"
+
+# from: KDE Dolphin
+#: gtk/gtkcolorchooserwidget.c:453
+msgctxt "Color name"
+msgid "Green"
+msgstr "Gjelbër"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:458
+msgctxt "Color name"
+msgid "Yellow"
+msgstr "E verdhë"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:463
+msgctxt "Color name"
+msgid "Orange"
+msgstr "Portokalli"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:467
+msgctxt "Color name"
+msgid "Light Red"
+msgstr "E kuqe e çiltër"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:468
+msgctxt "Color name"
+msgid "Red"
+msgstr "E kuqe"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:473
+msgctxt "Color name"
+msgid "Purple"
+msgstr "Vjollcë"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:478
+msgctxt "Color name"
+msgid "Brown"
+msgstr "Kafe"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:481
+msgctxt "Color name"
+msgid "White"
+msgstr "E bardhë"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:490
+msgctxt "Color name"
+msgid "Black"
+msgstr "Zi"
+
+# from: GNOME Settings
+#. translators: label for the custom section in the color chooser
+#: gtk/gtkcolorchooserwidget.c:534
+msgid "Custom"
+msgstr "E personalizuar"
+
+# from: LibreOffice
+#: gtk/gtkcolorswatch.c:360
+msgid "C_ustomize"
+msgstr "Personalizo"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9596 gtk/gtklabel.c:6688 gtk/gtktextview.c:9528
+msgid "Cu_t"
+msgstr "Prije"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9600 gtk/gtklabel.c:6689 gtk/gtktextview.c:9532
+msgid "_Copy"
+msgstr "Kopjo"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9604 gtk/gtklabel.c:6690 gtk/gtktextview.c:9534
+msgid "_Paste"
+msgstr "Ngjit"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9607 gtk/gtkfilechooserwidget.c:1503
+#: gtk/gtkfilechooserwidget.c:2338 gtk/gtklabel.c:6692 gtk/gtktextview.c:9537
+msgid "_Delete"
+msgstr "Fshije"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9618 gtk/gtklabel.c:6701 gtk/gtktextview.c:9551
+msgid "Select _All"
+msgstr "Zgjidhi të Gjitha"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9807 gtk/gtktextview.c:9788
+msgid "Cut"
+msgstr "Prije"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9810 gtk/gtktextview.c:9791
+msgid "Copy"
+msgstr "Kopjo"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9813 gtk/gtktextview.c:9794
+msgid "Paste"
+msgstr "Ngjit"
+
+# from: Xfce xfce4-settings
+#: gtk/gtkfilechooserbutton.c:2162
+msgid "Other…"
+msgstr "Tjetër…"
+
+# from: KDE KIO
+#: gtk/gtkfilechooserdialog.c:542
+msgid "_Name"
+msgstr "Emër"
+
+# from: KDE KIO
+#. Open item is always present
+#: gtk/gtkfilechoosernative.c:546 gtk/gtkfilechoosernative.c:631
+#: gtk/gtkplacessidebar.c:3628 gtk/gtkplacessidebar.c:3696
+#: gtk/gtkplacesview.c:1705
+msgid "_Open"
+msgstr "Hape"
+
+# from: KDE Frameworks
+#: gtk/gtkfilechoosernative.c:631 gtk/inspector/css-editor.c:202
+msgid "_Save"
+msgstr "Ruaje"
+
+# from: Xfce xfdesktop
+#: gtk/gtkfilechooserwidget.c:1638
+msgid "The file could not be renamed"
+msgstr "Kartela s’u emërtua dot"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:2335
+msgid "_Copy Location"
+msgstr "Kopjo Vendndodhjen"
+
+# from: KDE KIO
+#: gtk/gtkfilechooserwidget.c:2337 gtk/gtkplacessidebar.c:2744
+#: gtk/ui/gtkfilechooserwidget.ui:569
+msgid "_Rename"
+msgstr "Riemërtojeni"
+
+# from: KDE KIO
+#: gtk/gtkfilechooserwidget.c:2339
+msgid "_Move to Trash"
+msgstr "Shpjere te Hedhurinat"
+
+# from: GNOME Settings
+#: gtk/gtkfilechooserwidget.c:4900 gtk/gtkfilechooserwidget.c:4948
+msgid "%l:%M %p"
+msgstr "%k.%M"
+
+# from: KDE Frameworks
+#: gtk/gtkfilechooserwidget.c:4904
+msgid "Yesterday"
+msgstr "Dje"
+
+# from: Xfce xfce4-session
+#: gtk/gtkfilechooserwidget.c:5015 gtk/gtkfilechooserwidget.c:5023
+msgid "Program"
+msgstr "Program"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:5016
+msgid "Audio"
+msgstr "Skedat e zërit"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:5018 gtk/inspector/visual.ui:488
+msgid "Image"
+msgstr "të imazhit"
+
+# from: Thunderbird
+#: gtk/gtkfilechooserwidget.c:5019
+msgid "Archive"
+msgstr "Arkivoje"
+
+# from: GNOME Settings
+#: gtk/gtkfilechooserwidget.c:5021 gtk/gtkfilechooserwidget.c:5022
+msgid "Text"
+msgstr "Tekst"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:5024
+msgid "Video"
+msgstr "Video"
+
+# from: Xfce xfce4-panel
+#: gtk/gtkfilechooserwidget.c:5026
+msgid "Calendar"
+msgstr "Kalendar"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:5027
+msgid "Document"
+msgstr "të dokumentit"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5028
+msgid "Presentation"
+msgstr "Prezantim"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5029
+msgid "Spreadsheet"
+msgstr "Fletë elektronike"
+
+# from: KDE Frameworks
+#: gtk/gtkfilechooserwidget.c:5288 gtk/gtkplacessidebar.c:1097
+msgid "Home"
+msgstr "Shtëpi"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:7709
+msgid "Accessed"
+msgstr "Datës së qasjes"
+
+# from: Xfce thunar
+#: gtk/gtkfilechooserwidget.c:8829 gtk/ui/gtkfilechooserwidget.ui:89
+msgid "Create Folder"
+msgstr "Krijo Dosje"
+
+# from: KDE Frameworks
+#: gtk/gtkfontbutton.c:1395
+msgctxt "font"
+msgid "None"
+msgstr "Asnjë"
+
+# from: KDE Dolphin
+#: gtk/gtkfontchooserwidget.c:1604
+msgid "Width"
+msgstr "Gjerësisë"
+
+# from: KDE Frameworks
+#: gtk/gtkfontchooserwidget.c:1606
+msgid "Italic"
+msgstr "të Pjerrëta"
+
+# from: LibreOffice
+#: gtk/gtkfontchooserwidget.c:1607
+msgid "Slant"
+msgstr "Pjerrtëso"
+
+# from: KDE Frameworks
+#: gtk/gtkfontchooserwidget.c:2308 gtk/inspector/prop-editor.c:1676
+msgid "Default"
+msgstr "I Parazgjedhur"
+
+# from: KDE Frameworks
+#: gtk/gtkheaderbar.c:458 gtk/gtkwindow.c:9391
+msgid "Close"
+msgstr "Mbylle"
+
+# from: Thunderbird
+#: gtk/gtkimmodule.c:547
+msgctxt "input method menu"
+msgid "Simple"
+msgstr "E thjeshtë"
+
+# from: KDE Frameworks
+#: gtk/gtkimmodule.c:563
+msgctxt "input method menu"
+msgid "None"
+msgstr "Asnjë"
+
+# from: KDE KIO
+#: gtk/gtkinfobar.c:1307 gtk/gtkmessagedialog.c:385
+msgid "Information"
+msgstr "Informacion"
+
+# from: Xfce thunar
+#: gtk/gtkinfobar.c:1311 gtk/gtkmessagedialog.c:389
+msgid "Question"
+msgstr "Pyetje"
+
+# from: KDE KIO
+#: gtk/gtkinfobar.c:1315 gtk/gtkmessagedialog.c:393
+msgid "Warning"
+msgstr "Kujdes"
+
+# from: GNOME Settings
+#: gtk/gtkinfobar.c:1319 gtk/gtkmessagedialog.c:397
+msgid "Error"
+msgstr "Gabim"
+
+# from: Firefox
+#. Open Link
+#: gtk/gtklabel.c:6669
+msgid "_Open Link"
+msgstr "Hape Lidhjen"
+
+# from: Xfce thunar
+#: gtk/gtklockbutton.c:275 gtk/ui/gtklockbutton.ui:30
+msgid "Lock"
+msgstr "Kyçe"
+
+# from: Xfce thunar
+#: gtk/gtkmessagedialog.c:956
+msgid "_No"
+msgstr "Jo"
+
+# from: KDE KIO
+#: gtk/gtkmessagedialog.c:957
+msgid "_Yes"
+msgstr "Po"
+
+# from: Xfce xfce4-panel
+#: gtk/gtkmountoperation.c:697
+msgid "_Username"
+msgstr "Emër përdoruesi"
+
+# from: Xfce xfce4-panel
+#: gtk/gtkmountoperation.c:721
+msgid "_Hidden"
+msgstr "Fshehur"
+
+# from: KDE Frameworks
+#: gtk/gtkmountoperation.c:733
+msgid "_Password"
+msgstr "Fjalëkalimi"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:1073 gtk/ui/gtkemojichooser.ui:197
+msgid "Recent"
+msgstr "Së fundi"
+
+# from: Thunderbird
+#: gtk/gtkplacessidebar.c:1085
+msgid "Starred"
+msgstr "Me yllkë"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:1140
+msgid "Trash"
+msgstr "Hedhurina"
+
+# from: Xfce xfce4-session
+#. Adjust start/stop items to reflect the type of the drive
+#: gtk/gtkplacessidebar.c:2337 gtk/gtkplacessidebar.c:3716
+msgid "_Start"
+msgstr "Nise"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:2338 gtk/gtkplacessidebar.c:3717
+msgid "_Stop"
+msgstr "Ndale"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:3633 gtk/gtkplacessidebar.c:3699
+#: gtk/gtkplacesview.c:1715
+msgid "Open in New _Tab"
+msgstr "Hape në Skedë të Re"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:3639 gtk/gtkplacessidebar.c:3702
+#: gtk/gtkplacesview.c:1726
+msgid "Open in New _Window"
+msgstr "Hape në Dritare të Re"
+
+# from: KDE Frameworks
+#: gtk/gtkplacessidebar.c:3706
+msgid "_Add Bookmark"
+msgstr "Shto Faqerojtës"
+
+# from: GNOME Settings
+#: gtk/gtkplacessidebar.c:3708
+msgid "Rename…"
+msgstr "Riemërto..."
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:3712 gtk/gtkplacesview.c:1760
+msgid "_Mount"
+msgstr "Montoje"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:3713 gtk/gtkplacesview.c:1750
+msgid "_Unmount"
+msgstr "Çmontoje"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:3714
+msgid "_Eject"
+msgstr "Nxirre"
+
+# from: Xfce thunar
+#: gtk/gtkplacessidebar.c:4161 gtk/gtkplacesview.c:1122
+msgid "Computer"
+msgstr "Kompjuter"
+
+# from: Ubuntu Ubiquity
+#. Restore from Cancel to Connect
+#: gtk/gtkplacesview.c:1250 gtk/ui/gtkplacesview.ui:317
+msgid "Con_nect"
+msgstr "Lidhu"
+
+# from: KDE KIO
+#. Allow to cancel the operation
+#: gtk/gtkplacesview.c:1494
+msgid "Cance_l"
+msgstr "Anuloje"
+
+# from: Xfce thunar
+#: gtk/gtkplacesview.c:1750
+msgid "_Disconnect"
+msgstr "Shkëpute"
+
+# from: Ubuntu Ubiquity
+#: gtk/gtkplacesview.c:1760
+msgid "_Connect"
+msgstr "Lidhu"
+
+# from: Xfce thunar
+#: gtk/gtkplacesviewrow.c:481
+msgid "Disconnect"
+msgstr "Shkëpute"
+
+# from: KDE KIO
+#: gtk/gtkplacesviewrow.c:481 gtk/ui/gtkplacesviewrow.ui:72
+#: gtk/ui/gtksidebarrow.ui:62
+msgid "Unmount"
+msgstr "Çmontoje"
+
+# from: KDE Frameworks
+#: gtk/gtkprintbackend.c:849
+msgid "_Remember password"
+msgstr "Mbaje mend fjalëkalimin"
+
+# from: KDE Dolphin
+#: gtk/gtkprintunixdialog.c:746
+msgid "Pre_view"
+msgstr "Parapamje"
+
+# from: GNOME Settings
+#: gtk/gtkprintunixdialog.c:748
+msgid "_Print"
+msgstr "Printo"
+
+# from: Firefox
+#. Translators: This string is used to mark left/right variants of modifier
+#. * keys in the shortcut window (e.g. Control_L vs Control_R). Please keep
+#. * this string very short, ideally just a single character, since it will
+#. * be rendered as part of the key.
+#.
+#: gtk/gtkshortcutlabel.c:80
+msgctxt "keyboard side marker"
+msgid "L"
+msgstr "G"
+
+# from: Firefox
+#. Translators: This string is used to mark left/right variants of modifier
+#. * keys in the shortcut window (e.g. Control_L vs Control_R). Please keep
+#. * this string very short, ideally just a single character, since it will
+#. * be rendered as part of the key.
+#.
+#: gtk/gtkshortcutlabel.c:93
+msgctxt "keyboard side marker"
+msgid "R"
+msgstr "R"
+
+# from: LibreOffice
+#: gtk/gtkshortcutssection.c:451
+msgid "_Show All"
+msgstr "Trego të gjitha dritare"
+
+# from: KDE Frameworks
+#: gtk/gtkshortcutswindow.c:929
+msgid "Shortcuts"
+msgstr "Shkurtore"
+
+# from: Thunderbird
+#: gtk/gtkshortcutswindow.c:934
+msgid "Search Results"
+msgstr "Përfundime Kërkimi"
+
+# from: Firefox
+#: gtk/gtkshortcutswindow.c:988
+msgid "Search Shortcuts"
+msgstr "Shkurtore Kërkimi"
+
+# from: KDE Frameworks
+#: gtk/gtkwindow.c:9339
+msgid "Move"
+msgstr "Zhvendose"
+
+# from: Xfce xfwm4
+#: gtk/gtkwindow.c:9347
+msgid "Resize"
+msgstr "Ripërmasoje"
+
+# from: Xfce xfwm4
+#: gtk/gtkwindow.c:9378
+msgid "Always on Top"
+msgstr "Përherë Sipër"
+
+# from: LibreOffice
+#: gtk/inspector/action-editor.c:302 gtk/inspector/actions.ui:82
+#: gtk/inspector/css-node-tree.ui:78 gtk/inspector/misc-info.ui:102
+msgid "State"
+msgstr "Shteti"
+
+# from: LibreOffice
+#: gtk/inspector/actions.ui:30 gtk/inspector/general.ui:264
+#: gtk/ui/gtkplacesview.ui:92
+msgid "Prefix"
+msgstr "Parashtesë"
+
+# from: Firefox
+#: gtk/inspector/actions.ui:56
+msgid "Enabled"
+msgstr "E aktivizuar"
+
+# from: Xfce libxfce4ui
+#: gtk/inspector/css-node-tree.ui:52
+msgid "ID"
+msgstr "ID"
+
+# from: Xfce xfce4-settings
+#: gtk/inspector/css-node-tree.ui:125 gtk/inspector/prop-list.ui:50
+#: gtk/ui/gtkcoloreditor.ui:320
+msgid "Value"
+msgstr "Vlerë"
+
+# from: KDE Frameworks
+#: gtk/inspector/general.c:334
+msgctxt "GL version"
+msgid "None"
+msgstr "Asnjë"
+
+# from: KDE Frameworks
+#: gtk/inspector/general.c:335
+msgctxt "GL vendor"
+msgid "None"
+msgstr "Asnjë"
+
+# from: Xfce thunar
+#: gtk/inspector/general.ui:522
+msgid "Display"
+msgstr "Shfaqje"
+
+# from: KDE Frameworks
+#: gtk/inspector/gestures.c:129
+msgctxt "event phase"
+msgid "None"
+msgstr "Asnjë"
+
+# from: Xfce thunar
+#: gtk/inspector/menu.ui:26 gtk/inspector/object-tree.ui:125
+msgid "Label"
+msgstr "Etiketë"
+
+# from: KDE Frameworks
+#: gtk/inspector/menu.ui:39 gtk/inspector/prop-editor.c:1385
+msgid "Action"
+msgstr "Veprim"
+
+# from: Xfce xfce4-panel
+#: gtk/inspector/menu.ui:65
+msgid "Icon"
+msgstr "Ikonë"
+
+# from: GNOME Settings
+#: gtk/inspector/misc-info.ui:34
+msgid "Address"
+msgstr "Adresa"
+
+# from: KDE Frameworks
+#: gtk/inspector/misc-info.ui:192 gtk/inspector/misc-info.ui:237
+#: gtk/inspector/misc-info.ui:453 gtk/inspector/prop-editor.c:1071
+#: gtk/inspector/prop-editor.c:1268 gtk/inspector/prop-editor.c:1393
+#: gtk/inspector/prop-editor.c:1504 gtk/inspector/window.ui:382
+msgid "Properties"
+msgstr "Vetitë"
+
+# from: KDE Frameworks
+#: gtk/inspector/prop-editor.c:694
+msgctxt "type name"
+msgid "Unknown"
+msgstr "E Panjohur"
+
+# from: Xfce xfce4-settings
+#: gtk/inspector/prop-editor.c:1264
+msgid "Model:"
+msgstr "Model:"
+
+# from: KDE Frameworks
+#: gtk/inspector/prop-editor.c:1285
+msgctxt "property name"
+msgid "None"
+msgstr "Asnjë"
+
+# from: LibreOffice
+#: gtk/inspector/prop-editor.c:1495
+msgid "Binding:"
+msgstr "Ndërlidhjet: "
+
+# from: LibreOffice
+#: gtk/inspector/prop-editor.c:1663
+msgid "Source:"
+msgstr "Burimi:"
+
+# from: KDE Frameworks
+#: gtk/inspector/prop-editor.c:1665
+msgid "Reset"
+msgstr "Riktheji te parazgjedhjet"
+
+# from: GNOME Settings
+#: gtk/inspector/prop-editor.c:1679
+msgid "Theme"
+msgstr "Tema"
+
+# from: Xfce xfce4-settings
+#: gtk/inspector/prop-list.ui:34
+msgid "Property"
+msgstr "Veti"
+
+# from: KDE KIO
+#: gtk/inspector/prop-list.ui:68 gtk/inspector/statistics.ui:53
+#: gtk/ui/gtkfilechooserwidget.ui:266
+msgid "Type"
+msgstr "Lloj"
+
+# from: KDE Dolphin
+#: gtk/inspector/resource-list.ui:100
+msgid "Path"
+msgstr "Shtegu"
+
+# from: LibreOffice
+#: gtk/inspector/resource-list.ui:118 gtk/inspector/signals-list.ui:63
+msgid "Count"
+msgstr "Numëro"
+
+# from: KDE KIO
+#: gtk/inspector/resource-list.ui:163
+msgid "Name:"
+msgstr "Emër:"
+
+# from: KDE KIO
+#: gtk/inspector/resource-list.ui:187
+msgid "Type:"
+msgstr "Lloj:"
+
+# from: KDE Frameworks
+#: gtk/inspector/resource-list.ui:210
+msgid "Size:"
+msgstr "Madhësia:"
+
+# from: KDE KIO
+#: gtk/inspector/signals-list.c:117
+msgid "Yes"
+msgstr "Po"
+
+# from: LibreOffice
+#: gtk/inspector/size-groups.c:242
+msgid "Mode"
+msgstr "Modi"
+
+# from: KDE Frameworks
+#: gtk/inspector/size-groups.c:252
+msgctxt "sizegroup mode"
+msgid "None"
+msgstr "Asnjë"
+
+# from: Xfce xfce4-settings
+#: gtk/inspector/size-groups.c:253
+msgctxt "sizegroup mode"
+msgid "Horizontal"
+msgstr "Horizontalisht"
+
+# from: Xfce xfce4-settings
+#: gtk/inspector/size-groups.c:254
+msgctxt "sizegroup mode"
+msgid "Vertical"
+msgstr "Vertikalisht"
+
+# from: Xfce xfce4-settings
+#: gtk/inspector/size-groups.c:255
+msgctxt "sizegroup mode"
+msgid "Both"
+msgstr "Që të dy"
+
+# from: Xfce libxfce4ui
+#: gtk/inspector/visual.ui:382
+msgid "Animations"
+msgstr "Animacione"
+
+# from: Xfce thunar
+#: gtk/inspector/visual.ui:741
+msgid "Always"
+msgstr "Përherë"
+
+# from: GNOME Settings
+#: gtk/inspector/visual.ui:742
+msgid "Disabled"
+msgstr "Çaktivizuar"
+
+# from: LibreOffice
+#: gtk/inspector/window.ui:445
+msgid "Data"
+msgstr "Të dhëna"
+
+# from: KDE KIO
+#: gtk/inspector/window.ui:452
+msgid "Actions"
+msgstr "Veprime"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:13
+msgctxt "OpenType layout"
+msgid "Access All Alternates"
+msgstr "Akseso Të Gjitha Alternativat"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:22
+msgctxt "OpenType layout"
+msgid "Contextual Alternates"
+msgstr "Alternime Kontekstuale"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:27
+msgctxt "OpenType layout"
+msgid "Contextual Ligatures"
+msgstr "Lidhjet Kontekstuale"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:28
+msgctxt "OpenType layout"
+msgid "Centered CJK Punctuation"
+msgstr "Pikëzimi i Qendërzuar CJK"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:29
+msgctxt "OpenType layout"
+msgid "Capital Spacing"
+msgstr "Hapësira Kapitale"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:30
+msgctxt "OpenType layout"
+msgid "Contextual Swash"
+msgstr "Përfaqësimi Kontekstual"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:35
+msgctxt "OpenType layout"
+msgid "Discretionary Ligatures"
+msgstr "Lidhjet Diskrete"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:36
+msgctxt "OpenType layout"
+msgid "Denominators"
+msgstr "Emërtuesi"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:38
+msgctxt "OpenType layout"
+msgid "Expert Forms"
+msgstr "Format për Ekspertë"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:39
+msgctxt "OpenType layout"
+msgid "Final Glyph on Line Alternates"
+msgstr "Alternativat për Gilfet Finale në Rreshta"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:45
+msgctxt "OpenType layout"
+msgid "Full Widths"
+msgstr "Gjerësi të Plotë"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:48
+msgctxt "OpenType layout"
+msgid "Alternate Half Widths"
+msgstr "Gjysmë-gjerësitë Alternuese"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:49
+msgctxt "OpenType layout"
+msgid "Historical Forms"
+msgstr "Format Historike"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:50
+msgctxt "OpenType layout"
+msgid "Horizontal Kana Alternates"
+msgstr "Alternimet Kana Horizontale"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:51
+msgctxt "OpenType layout"
+msgid "Historical Ligatures"
+msgstr "Lidhjet Historike"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:52
+msgctxt "OpenType layout"
+msgid "Hangul"
+msgstr "Hangul"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:54
+msgctxt "OpenType layout"
+msgid "Half Widths"
+msgstr "Gjysmë-gjerësitë"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:57
+msgctxt "OpenType layout"
+msgid "Italics"
+msgstr "Të Pjerrëta"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:58
+msgctxt "OpenType layout"
+msgid "Justification Alternates"
+msgstr "Alternimet Justifikuese"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:59
+msgctxt "OpenType layout"
+msgid "JIS78 Forms"
+msgstr "Format JIS78"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:60
+msgctxt "OpenType layout"
+msgid "JIS83 Forms"
+msgstr "Format JIS83"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:61
+msgctxt "OpenType layout"
+msgid "JIS90 Forms"
+msgstr "Format JIS90"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:62
+msgctxt "OpenType layout"
+msgid "JIS2004 Forms"
+msgstr "Format JIS2004"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:63
+msgctxt "OpenType layout"
+msgid "Kerning"
+msgstr "Kernimi"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:64
+msgctxt "OpenType layout"
+msgid "Left Bounds"
+msgstr "Kufijtë Majtas"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:65
+msgctxt "OpenType layout"
+msgid "Standard Ligatures"
+msgstr "Lidhjet Standarde"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:67
+msgctxt "OpenType layout"
+msgid "Lining Figures"
+msgstr "Figurat e Vendosjes në një vijë"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:74
+msgctxt "OpenType layout"
+msgid "Mathematical Greek"
+msgstr "Greqishtja Matematikore"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:77
+msgctxt "OpenType layout"
+msgid "Alternate Annotation Forms"
+msgstr "Forma Alternuese të Shënimit"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:78
+msgctxt "OpenType layout"
+msgid "NLC Kanji Forms"
+msgstr "Format NLC Kanji"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:80
+msgctxt "OpenType layout"
+msgid "Numerators"
+msgstr "Numëruesit"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:81
+msgctxt "OpenType layout"
+msgid "Oldstyle Figures"
+msgstr "Figurat Stil i Vjetër"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:82
+msgctxt "OpenType layout"
+msgid "Optical Bounds"
+msgstr "Kufijtë Vizivë"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:83
+msgctxt "OpenType layout"
+msgid "Ordinals"
+msgstr "Numrat rendorë"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:84
+msgctxt "OpenType layout"
+msgid "Ornaments"
+msgstr "Stilizimi"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:87
+msgctxt "OpenType layout"
+msgid "Proportional Kana"
+msgstr "Kana Proporcionale"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:93
+msgctxt "OpenType layout"
+msgid "Proportional Widths"
+msgstr "Gjerësitë Proporcionale"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:94
+msgctxt "OpenType layout"
+msgid "Quarter Widths"
+msgstr "Çerek Gjerësitë"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:100
+msgctxt "OpenType layout"
+msgid "Right Bounds"
+msgstr "Kufijtë Djathtas"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:103
+msgctxt "OpenType layout"
+msgid "Ruby Notation Forms"
+msgstr "Format e Simboleve Ruby"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:105
+msgctxt "OpenType layout"
+msgid "Stylistic Alternates"
+msgstr "Alternimet Stilistike"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:106
+msgctxt "OpenType layout"
+msgid "Scientific Inferiors"
+msgstr "Inferiorët Shkencorë"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:109
+msgctxt "OpenType layout"
+msgid "Simplified Forms"
+msgstr "Format e Thjeshtëzuara"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:132
+msgctxt "OpenType layout"
+msgid "Subscript"
+msgstr "Poshtëshkrim"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:133
+msgctxt "OpenType layout"
+msgid "Superscript"
+msgstr "Mbishkrim"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:134
+msgctxt "OpenType layout"
+msgid "Swash"
+msgstr "Paraqitja"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:135
+msgctxt "OpenType layout"
+msgid "Titling"
+msgstr "Emërtimi"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:137
+msgctxt "OpenType layout"
+msgid "Traditional Name Forms"
+msgstr "Format e Emërtimit Tradicional"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:139
+msgctxt "OpenType layout"
+msgid "Traditional Forms"
+msgstr "Format Tradicionale"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:140
+msgctxt "OpenType layout"
+msgid "Third Widths"
+msgstr "Gjerësitë e Treta"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:141
+msgctxt "OpenType layout"
+msgid "Unicase"
+msgstr "Njëtrajtshme"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:142
+msgctxt "OpenType layout"
+msgid "Alternate Vertical Metrics"
+msgstr "Matjet Vertikale Alternuese"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:145
+msgctxt "OpenType layout"
+msgid "Alternate Vertical Half Metrics"
+msgstr "Matjet Gjysmë Vertikale Alternuese"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:147
+msgctxt "OpenType layout"
+msgid "Vertical Kana Alternates"
+msgstr "Alternimet Vertikale Kana"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:148
+msgctxt "OpenType layout"
+msgid "Vertical Kerning"
+msgstr "Hapësira Vertikale midis Shkronjave"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:149
+msgctxt "OpenType layout"
+msgid "Proportional Alternate Vertical Metrics"
+msgstr "Matjet Proporcionale Vertikale Alternuese"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:150
+msgctxt "OpenType layout"
+msgid "Vertical Alternates and Rotation"
+msgstr "Alternimet Vertikale dhe Rrotullimi"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:151
+msgctxt "OpenType layout"
+msgid "Vertical Alternates for Rotation"
+msgstr "Alternimet Vertikale për Rrotullimin"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:152
+msgctxt "OpenType layout"
+msgid "Slashed Zero"
+msgstr "Zero e Shkurtuar"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:18
+msgctxt "Script"
+msgid "Arabic"
+msgstr "Arabe"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:19
+msgctxt "Script"
+msgid "Armenian"
+msgstr "Armene"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:20
+msgctxt "Script"
+msgid "Bengali"
+msgstr "Bengali"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:22
+msgctxt "Script"
+msgid "Cherokee"
+msgstr "Shiroke"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:24
+msgctxt "Script"
+msgid "Cyrillic"
+msgstr "Cirilike"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:26
+msgctxt "Script"
+msgid "Devanagari"
+msgstr "Devanagari"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:27
+msgctxt "Script"
+msgid "Ethiopic"
+msgstr "Etiope"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:28
+msgctxt "Script"
+msgid "Georgian"
+msgstr "Gjorgjiane"
+
+# from: LibreOffice
+#: gtk/script-names.c:30
+msgctxt "Script"
+msgid "Greek"
+msgstr "Greke"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:31
+msgctxt "Script"
+msgid "Gujarati"
+msgstr "Guxharati"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:32
+msgctxt "Script"
+msgid "Gurmukhi"
+msgstr "Gurmuki"
+
+# from: LibreOffice
+#: gtk/script-names.c:34
+msgctxt "Script"
+msgid "Hangul"
+msgstr "Hangul"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:35
+msgctxt "Script"
+msgid "Hebrew"
+msgstr "Hebraik"
+
+# from: LibreOffice
+#: gtk/script-names.c:36
+msgctxt "Script"
+msgid "Hiragana"
+msgstr "Hiragana"
+
+# from: Debian Installer
+#: gtk/script-names.c:37
+msgctxt "Script"
+msgid "Kannada"
+msgstr "Kanaisht"
+
+# from: LibreOffice
+#: gtk/script-names.c:38
+msgctxt "Script"
+msgid "Katakana"
+msgstr "Katakana"
+
+# from: LibreOffice
+#: gtk/script-names.c:39
+msgctxt "Script"
+msgid "Khmer"
+msgstr "Khmer"
+
+# from: Debian Installer
+#: gtk/script-names.c:40
+msgctxt "Script"
+msgid "Lao"
+msgstr "Lao"
+
+# from: LibreOffice
+#: gtk/script-names.c:41
+msgctxt "Script"
+msgid "Latin"
+msgstr "Latine"
+
+# from: Debian Installer
+#: gtk/script-names.c:42
+msgctxt "Script"
+msgid "Malayalam"
+msgstr "LMalajzeze"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:44
+msgctxt "Script"
+msgid "Myanmar"
+msgstr "Mjanmar (Birmania)"
+
+# from: LibreOffice
+#: gtk/script-names.c:46
+msgctxt "Script"
+msgid "Old Italic"
+msgstr "Të pjerrëta antike"
+
+# from: Debian Installer
+#: gtk/script-names.c:49
+msgctxt "Script"
+msgid "Sinhala"
+msgstr "Sinhala"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:50
+msgctxt "Script"
+msgid "Syriac"
+msgstr "Siriane"
+
+# from: Debian Installer
+#: gtk/script-names.c:51
+msgctxt "Script"
+msgid "Tamil"
+msgstr "Tamil"
+
+# from: Debian Installer
+#: gtk/script-names.c:52
+msgctxt "Script"
+msgid "Telugu"
+msgstr "Telugu"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:53
+msgctxt "Script"
+msgid "Thaana"
+msgstr "Thaana"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:54
+msgctxt "Script"
+msgid "Thai"
+msgstr "Tailandeze"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:55
+msgctxt "Script"
+msgid "Tibetan"
+msgstr "Tibetiane"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:77
+msgctxt "Script"
+msgid "Unknown"
+msgstr "E Panjohur"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:86
+msgctxt "Script"
+msgid "Sundanese"
+msgstr "Sundaneze"
+
+# from: LibreOffice
+#: gtk/script-names.c:105
+msgctxt "Script"
+msgid "Old Turkic"
+msgstr "Turke e vjetër"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:109
+msgctxt "Script"
+msgid "Batak"
+msgstr "Batake"
+
+# from: KDE Frameworks
+#: gtk/ui/gtkaboutdialog.ui:137
+msgid "About"
+msgstr "Rreth"
+
+# from: Firefox
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:15
+msgid "Preferences"
+msgstr "Parapëlqime"
+
+# from: LibreOffice
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:22
+msgid "Services"
+msgstr "Duke fshirë serviset"
+
+# from: LibreOffice
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:35
+msgid "Hide Others"
+msgstr "Fshih të tjerët"
+
+# from: LibreOffice
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:41
+msgid "Show All"
+msgstr "Trego të gjitha dritare"
+
+# from: KDE Frameworks
+#: gtk/ui/gtkassistant.ui:68
+msgid "_Next"
+msgstr "Tjetra"
+
+# from: KDE Frameworks
+#: gtk/ui/gtkassistant.ui:88
+msgid "_Back"
+msgstr "Mbrapa"
+
+# from: KDE Frameworks
+#: gtk/ui/gtkassistant.ui:107
+msgid "_Finish"
+msgstr "Përfundo"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:180
+msgctxt "Color channel"
+msgid "A"
+msgstr "e"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:227
+msgctxt "Color channel"
+msgid "H"
+msgstr "N"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:275
+msgctxt "Color Channel"
+msgid "S"
+msgstr "z"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:285
+msgctxt "Color Channel"
+msgid "V"
+msgstr "V"
+
+# from: KDE Frameworks
+#: gtk/ui/gtkemojichooser.ui:158 gtk/ui/gtkemojichooser.ui:317
+msgid "Symbols"
+msgstr "Simbole"
+
+# from: LibreOffice
+#: gtk/ui/gtkemojichooser.ui:173 gtk/ui/gtkemojichooser.ui:332
+msgid "Flags"
+msgstr "Flamurët"
+
+# from: LibreOffice
+#: gtk/ui/gtkfilechooserwidget.ui:476
+msgid "Folder Name"
+msgstr "Emri i Dosjes"
+
+# from: Xfce thunar
+#: gtk/ui/gtkfilechooserwidget.ui:504
+msgid "_Create"
+msgstr "Krijoje"
+
+# from: KDE Frameworks
+#: gtk/ui/gtkfontchooserdialog.ui:6
+msgid "Select Font"
+msgstr "Zgjidh Gërmën"
+
+# from: LibreOffice
+#: gtk/ui/gtkpagesetupunixdialog.ui:152 gtk/ui/gtkprintunixdialog.ui:794
+msgid "Portrait"
+msgstr "Orientim vertikal"
+
+# from: LibreOffice
+#: gtk/ui/gtkpagesetupunixdialog.ui:224 gtk/ui/gtkprintunixdialog.ui:795
+msgid "Landscape"
+msgstr "Orientim horizontal"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:233
+msgid "Se_lection"
+msgstr "Përzgjedhje"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:276
+msgid "Pages"
+msgstr "Faqet"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:776
+msgid "Or_ientation:"
+msgstr "Orientimi:"
+
+# from: KDE Frameworks
+#: modules/printbackends/cups/gtkprintbackendcups.c:1159
+#: modules/printbackends/cups/gtkprintbackendcups.c:1468
+msgid "Username:"
+msgstr "Emri i Përdoruesit:"
+
+# from: KDE Frameworks
+#: modules/printbackends/cups/gtkprintbackendcups.c:1160
+#: modules/printbackends/cups/gtkprintbackendcups.c:1477
+msgid "Password:"
+msgstr "Fjalëkalimi:"
+
+# from: KDE Frameworks
+#: modules/printbackends/cups/gtkprintbackendcups.c:1462
+msgid "Domain:"
+msgstr "Domain:"
+
+# from: GNOME Settings
+#: modules/printbackends/cups/gtkprintbackendcups.c:4659
+msgctxt "printing option"
+msgid "Resolution"
+msgstr "Përmasat"
+
+# from: KDE Frameworks
+#: modules/printbackends/cups/gtkprintbackendcups.c:5769
+msgctxt "cover page"
+msgid "None"
+msgstr "Asnjë"
+
+# from: LibreOffice
+#: modules/printbackends/cups/gtkprintbackendcups.c:5773
+msgctxt "cover page"
+msgid "Standard"
+msgstr "Standard"
+
+# from: LibreOffice
+#. Translators, this is the label used for the option in the print
+#. * dialog that controls the front cover page.
+#.
+#: modules/printbackends/cups/gtkprintbackendcups.c:5846
+msgctxt "printer option"
+msgid "Before"
+msgstr "Para"
+
+# from: LibreOffice
+#. Translators, this is the label used for the option in the print
+#. * dialog that controls the back cover page.
+#.
+#: modules/printbackends/cups/gtkprintbackendcups.c:5861
+msgctxt "printer option"
+msgid "After"
+msgstr "Pas"
+
+# from: LibreOffice
+#: modules/printbackends/file/gtkprintbackendfile.c:663
+msgid "SVG"
+msgstr "SVG"
+
+# from: Xfce thunar
+#. SUN_BRANDING
+#: modules/printbackends/papi/gtkprintbackendpapi.c:814
+msgid "unknown"
+msgstr "e panjohur"

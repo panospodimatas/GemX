@@ -1,0 +1,1815 @@
+# gtk3 in et: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: et\n"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:447
+msgctxt "Color name"
+msgid "Light Blue"
+msgstr "Helesinine"
+
+# from: Gnumeric
+#: gtk/gtkcolorchooserwidget.c:448
+msgctxt "Color name"
+msgid "Blue"
+msgstr "sinine"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:449
+msgctxt "Color name"
+msgid "Dark Blue"
+msgstr "Tumesinine"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:452
+msgctxt "Color name"
+msgid "Light Green"
+msgstr "Heleroheline"
+
+# from: Gnumeric
+#: gtk/gtkcolorchooserwidget.c:453
+msgctxt "Color name"
+msgid "Green"
+msgstr "roheline"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:454
+msgctxt "Color name"
+msgid "Dark Green"
+msgstr "Tumeroheline"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:457
+msgctxt "Color name"
+msgid "Light Yellow"
+msgstr "Helekollane"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:458
+msgctxt "Color name"
+msgid "Yellow"
+msgstr "Kollane"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:459
+msgctxt "Color name"
+msgid "Dark Yellow"
+msgstr "Tumekollane"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:467
+msgctxt "Color name"
+msgid "Light Red"
+msgstr "Roosa"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:468
+msgctxt "Color name"
+msgid "Red"
+msgstr "Punane"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:469
+msgctxt "Color name"
+msgid "Dark Red"
+msgstr "Tumepunane"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:472
+msgctxt "Color name"
+msgid "Light Purple"
+msgstr "Helelilla"
+
+# from: Gnumeric
+#: gtk/gtkcolorchooserwidget.c:473
+msgctxt "Color name"
+msgid "Purple"
+msgstr "Purpur"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:474
+msgctxt "Color name"
+msgid "Dark Purple"
+msgstr "Tumelilla"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:478
+msgctxt "Color name"
+msgid "Brown"
+msgstr "Pruun"
+
+# from: Xfce xfdesktop
+#: gtk/gtkfilechooserwidget.c:1638
+msgid "The file could not be renamed"
+msgstr "Faili nime ei õnnestunud muuta"
+
+# from: GNOME Settings
+#: gtk/gtkfilechooserwidget.c:4900 gtk/gtkfilechooserwidget.c:4948
+msgid "%l:%M %p"
+msgstr "%l:%M %p"
+
+# from: Geany
+#: gtk/gtkfilechooserwidget.c:5015 gtk/gtkfilechooserwidget.c:5023
+msgid "Program"
+msgstr "Programm"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:5016
+msgid "Audio"
+msgstr "Heli"
+
+# from: AbiWord
+#: gtk/gtkfilechooserwidget.c:5018 gtk/inspector/visual.ui:488
+msgid "Image"
+msgstr "Pilt"
+
+# from: Gnumeric
+#: gtk/gtkfilechooserwidget.c:5021 gtk/gtkfilechooserwidget.c:5022
+msgid "Text"
+msgstr "Tekst"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:5024
+msgid "Video"
+msgstr "Video"
+
+# from: GNOME Settings
+#: gtk/gtkfilechooserwidget.c:5025
+msgid "Contacts"
+msgstr "Kontaktid"
+
+# from: GNOME Settings
+#: gtk/gtkfilechooserwidget.c:5026
+msgid "Calendar"
+msgstr "Kalender"
+
+# from: Geany
+#: gtk/gtkfilechooserwidget.c:5027
+msgid "Document"
+msgstr "Dokument"
+
+# from: GNOME Settings
+#: gtk/gtkfilechooserwidget.c:5028
+msgid "Presentation"
+msgstr "Esitlus"
+
+# from: Gnumeric
+#: gtk/gtkfilechooserwidget.c:5029
+msgid "Spreadsheet"
+msgstr "Tabelarvutus"
+
+# from: Geany
+#: gtk/gtkfilechooserwidget.c:5288 gtk/gtkplacessidebar.c:1097
+msgid "Home"
+msgstr "Kodu"
+
+# from: Xfce thunar
+#: gtk/gtkfilechooserwidget.c:8829 gtk/ui/gtkfilechooserwidget.ui:89
+msgid "Create Folder"
+msgstr "Loo kaust"
+
+# from: Geany
+#: gtk/gtkfontbutton.c:1395
+msgctxt "font"
+msgid "None"
+msgstr "Puudub"
+
+# from: KDE Dolphin
+#: gtk/gtkfontchooserwidget.c:1604
+msgid "Width"
+msgstr "Laius"
+
+# from: Gnumeric
+#: gtk/gtkfontchooserwidget.c:1606
+msgid "Italic"
+msgstr "Kaldkiri"
+
+# from: LibreOffice
+#: gtk/gtkfontchooserwidget.c:1607
+msgid "Slant"
+msgstr "Kalle"
+
+# from: Geany
+#: gtk/gtkfontchooserwidget.c:2308 gtk/inspector/prop-editor.c:1676
+msgid "Default"
+msgstr "Vaikimisi"
+
+# from: AbiWord
+#: gtk/gtkmountoperation.c:721
+msgid "_Hidden"
+msgstr "Peidetud"
+
+# from: Gnumeric
+#. translators: %s is the name of a cloud provider for files
+#: gtk/gtkplacessidebar.c:984
+msgid "Open %s"
+msgstr "Ava %s"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:1073 gtk/ui/gtkemojichooser.ui:197
+msgid "Recent"
+msgstr "Hiljutised"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:1140
+msgid "Trash"
+msgstr "Prügikast"
+
+# from: GNOME Settings
+#. Adjust start/stop items to reflect the type of the drive
+#: gtk/gtkplacessidebar.c:2337 gtk/gtkplacessidebar.c:3716
+msgid "_Start"
+msgstr "Alusta"
+
+# from: KDE Frameworks
+#: gtk/gtkplacessidebar.c:2338 gtk/gtkplacessidebar.c:3717
+msgid "_Stop"
+msgstr "Peata"
+
+# from: GNOME Shell
+#. Restore from Cancel to Connect
+#: gtk/gtkplacesview.c:1250 gtk/ui/gtkplacesview.ui:317
+msgid "Con_nect"
+msgstr "Ühendu"
+
+# from: Gnumeric
+#. Allow to cancel the operation
+#: gtk/gtkplacesview.c:1494
+msgid "Cance_l"
+msgstr "Tühista"
+
+# from: LibreOffice
+#. Translators: do not translate dav:// and davs://
+#: gtk/gtkplacesview.c:1675
+msgid "WebDAV"
+msgstr "WebDAV"
+
+# from: Xfce thunar
+#: gtk/gtkplacesview.c:1750
+msgid "_Disconnect"
+msgstr "Katkesta ühendus"
+
+# from: GNOME Shell
+#: gtk/gtkplacesview.c:1760
+msgid "_Connect"
+msgstr "Ühendu"
+
+# from: Xfce thunar
+#: gtk/gtkplacesviewrow.c:481
+msgid "Disconnect"
+msgstr "Katkesta ühendus"
+
+# from: Firefox
+#. Translators: This string is used to mark left/right variants of modifier
+#. * keys in the shortcut window (e.g. Control_L vs Control_R). Please keep
+#. * this string very short, ideally just a single character, since it will
+#. * be rendered as part of the key.
+#.
+#: gtk/gtkshortcutlabel.c:80
+msgctxt "keyboard side marker"
+msgid "L"
+msgstr "e"
+
+# from: LibreOffice
+#. Translators: This string is used to mark left/right variants of modifier
+#. * keys in the shortcut window (e.g. Control_L vs Control_R). Please keep
+#. * this string very short, ideally just a single character, since it will
+#. * be rendered as part of the key.
+#.
+#: gtk/gtkshortcutlabel.c:93
+msgctxt "keyboard side marker"
+msgid "R"
+msgstr "R:"
+
+# from: AbiWord
+#: gtk/gtkshortcutssection.c:451
+msgid "_Show All"
+msgstr "Näita kõiki"
+
+# from: KDE Frameworks
+#: gtk/gtkshortcutswindow.c:929
+msgid "Shortcuts"
+msgstr "Kiirklahvid"
+
+# from: Firefox
+#: gtk/gtkshortcutswindow.c:988
+msgid "Search Shortcuts"
+msgstr "Otsingu otseteed"
+
+# from: GNOME Shell
+#. Translators: this is the percentage of the current volume,
+#. * as used in the tooltip, eg. "49 %".
+#. * Translate the "%d" to "%Id" if you want to use localised digits,
+#. * or otherwise translate the "%d" to "%d".
+#.
+#: gtk/gtkvolumebutton.c:249
+msgctxt "volume percentage"
+msgid "%d %%"
+msgstr "%d %%"
+
+# from: Gnumeric
+#: gtk/gtkwindow.c:9339
+msgid "Move"
+msgstr "Liiguta"
+
+# from: GNOME Shell
+#: gtk/gtkwindow.c:9347
+msgid "Resize"
+msgstr "Muuda suurust"
+
+# from: GNOME Shell
+#: gtk/gtkwindow.c:9378
+msgid "Always on Top"
+msgstr "Alati pealmine"
+
+# from: LibreOffice
+#: gtk/inspector/action-editor.c:302 gtk/inspector/actions.ui:82
+#: gtk/inspector/css-node-tree.ui:78 gtk/inspector/misc-info.ui:102
+msgid "State"
+msgstr "Maakond"
+
+# from: GNOME Settings
+#: gtk/inspector/actions.ui:30 gtk/inspector/general.ui:264
+#: gtk/ui/gtkplacesview.ui:92
+msgid "Prefix"
+msgstr "Prefiks"
+
+# from: Geany
+#: gtk/inspector/actions.ui:56
+msgid "Enabled"
+msgstr "Lubatud"
+
+# from: Geany
+#: gtk/inspector/css-node-tree.ui:52
+msgid "ID"
+msgstr "ID"
+
+# from: Geany
+#: gtk/inspector/css-node-tree.ui:125 gtk/inspector/prop-list.ui:50
+#: gtk/ui/gtkcoloreditor.ui:320
+msgid "Value"
+msgstr "Väärtus"
+
+# from: Geany
+#: gtk/inspector/general.c:334
+msgctxt "GL version"
+msgid "None"
+msgstr "Puudub"
+
+# from: Geany
+#: gtk/inspector/general.c:335
+msgctxt "GL vendor"
+msgid "None"
+msgstr "Puudub"
+
+# from: Geany
+#: gtk/inspector/general.ui:522
+msgid "Display"
+msgstr "Kuvamine"
+
+# from: Geany
+#: gtk/inspector/gestures.c:129
+msgctxt "event phase"
+msgid "None"
+msgstr "Puudub"
+
+# from: LibreOffice
+#: gtk/inspector/gestures.c:132
+msgctxt "event phase"
+msgid "Target"
+msgstr "Sihtmärk"
+
+# from: Geany
+#: gtk/inspector/menu.ui:26 gtk/inspector/object-tree.ui:125
+msgid "Label"
+msgstr "Silt"
+
+# from: Geany
+#: gtk/inspector/menu.ui:39 gtk/inspector/prop-editor.c:1385
+msgid "Action"
+msgstr "Tegevus"
+
+# from: LibreOffice
+#: gtk/inspector/menu.ui:52
+msgid "Target"
+msgstr "Sihtmärk"
+
+# from: Xfce xfce4-panel
+#: gtk/inspector/menu.ui:65
+msgid "Icon"
+msgstr "Ikoon"
+
+# from: Gnumeric
+#: gtk/inspector/misc-info.ui:34
+msgid "Address"
+msgstr "Aadress"
+
+# from: LibreOffice
+#: gtk/inspector/object-tree.ui:95
+msgid "Object"
+msgstr "Objekt"
+
+# from: Gnumeric
+#: gtk/inspector/prop-editor.c:694
+msgctxt "type name"
+msgid "Unknown"
+msgstr "Tundmatu"
+
+# from: Xfce xfce4-settings
+#: gtk/inspector/prop-editor.c:1264
+msgid "Model:"
+msgstr "Mudel:"
+
+# from: Geany
+#: gtk/inspector/prop-editor.c:1275
+msgid "Column:"
+msgstr "Veerg:"
+
+# from: Geany
+#: gtk/inspector/prop-editor.c:1285
+msgctxt "property name"
+msgid "None"
+msgstr "Puudub"
+
+# from: LibreOffice
+#: gtk/inspector/prop-editor.c:1495
+msgid "Binding:"
+msgstr "Seos: "
+
+# from: AbiWord
+#: gtk/inspector/prop-editor.c:1663
+msgid "Source:"
+msgstr "Allikas:"
+
+# from: Geany
+#: gtk/inspector/prop-editor.c:1665
+msgid "Reset"
+msgstr "Lähtesta"
+
+# from: Xfce xfce4-settings
+#: gtk/inspector/prop-editor.c:1679
+msgid "Theme"
+msgstr "Teema"
+
+# from: Xfce xfce4-settings
+#: gtk/inspector/prop-list.ui:34
+msgid "Property"
+msgstr "Atribuut"
+
+# from: Gnumeric
+#: gtk/inspector/prop-list.ui:68 gtk/inspector/statistics.ui:53
+#: gtk/ui/gtkfilechooserwidget.ui:266
+msgid "Type"
+msgstr "Tüüp"
+
+# from: LibreOffice
+#: gtk/inspector/prop-list.ui:86
+msgid "Attribute"
+msgstr "Atribuut"
+
+# from: KDE Dolphin
+#: gtk/inspector/resource-list.ui:100
+msgid "Path"
+msgstr "Asukoht"
+
+# from: Gnumeric
+#: gtk/inspector/resource-list.ui:118 gtk/inspector/signals-list.ui:63
+msgid "Count"
+msgstr "Loend"
+
+# from: Geany
+#: gtk/inspector/resource-list.ui:163
+msgid "Name:"
+msgstr "Nimi:"
+
+# from: Geany
+#: gtk/inspector/resource-list.ui:187
+msgid "Type:"
+msgstr "Tüüp:"
+
+# from: Geany
+#: gtk/inspector/resource-list.ui:210
+msgid "Size:"
+msgstr "Suurus:"
+
+# from: AbiWord
+#: gtk/inspector/signals-list.c:117
+msgid "Yes"
+msgstr "Jah"
+
+# from: GNOME Settings
+#: gtk/inspector/signals-list.ui:50
+msgid "Connected"
+msgstr "Ühendatud"
+
+# from: Gnumeric
+#: gtk/inspector/size-groups.c:242
+msgid "Mode"
+msgstr "Režiim"
+
+# from: Geany
+#: gtk/inspector/size-groups.c:252
+msgctxt "sizegroup mode"
+msgid "None"
+msgstr "Puudub"
+
+# from: Xfce xfce4-settings
+#: gtk/inspector/size-groups.c:253
+msgctxt "sizegroup mode"
+msgid "Horizontal"
+msgstr "Horisontaalne"
+
+# from: Xfce xfce4-settings
+#: gtk/inspector/size-groups.c:254
+msgctxt "sizegroup mode"
+msgid "Vertical"
+msgstr "Vertikaalne"
+
+# from: GNOME Settings
+#: gtk/inspector/size-groups.c:255
+msgctxt "sizegroup mode"
+msgid "Both"
+msgstr "Mõlemad"
+
+# from: Geany
+#: gtk/inspector/visual.ui:741
+msgid "Always"
+msgstr "Alati"
+
+# from: Geany
+#: gtk/inspector/visual.ui:742
+msgid "Disabled"
+msgstr "Keelatud"
+
+# from: GNOME Shell
+#: gtk/inspector/window.ui:54 gtk/inspector/window.ui:134
+msgid "Show Details"
+msgstr "Kuva üksikasju"
+
+# from: Geany
+#: gtk/inspector/window.ui:445
+msgid "Data"
+msgstr "Andmed"
+
+# from: KDE KIO
+#: gtk/inspector/window.ui:452
+msgid "Actions"
+msgstr "Toimingud"
+
+# from: GNOME Settings
+#: gtk/inspector/window.ui:477
+msgid "Magnifier"
+msgstr "Luup"
+
+# from: Gnumeric
+#: gtk/inspector/window.ui:500
+msgid "Statistics"
+msgstr "Statistika"
+
+# from: GNOME Settings
+#: gtk/inspector/window.ui:510
+msgid "Resources"
+msgstr "Ressursid"
+
+# from: LibreOffice
+#: gtk/inspector/window.ui:528
+msgid "Visual"
+msgstr "Visuaalne"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:13
+msgctxt "OpenType layout"
+msgid "Access All Alternates"
+msgstr "Juurdepääs kõigile alternatiivkujudele"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:22
+msgctxt "OpenType layout"
+msgid "Contextual Alternates"
+msgstr "Kontekstitundlikud alternatiivkujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:27
+msgctxt "OpenType layout"
+msgid "Contextual Ligatures"
+msgstr "Kontekstitundlikud ligatuurid"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:28
+msgctxt "OpenType layout"
+msgid "Centered CJK Punctuation"
+msgstr "Keskjoondatud CJK kirjavahemärgid"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:29
+msgctxt "OpenType layout"
+msgid "Capital Spacing"
+msgstr "Suurtähtede märgivahed"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:30
+msgctxt "OpenType layout"
+msgid "Contextual Swash"
+msgstr "Kontekstitundlikud ilustused"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:35
+msgctxt "OpenType layout"
+msgid "Discretionary Ligatures"
+msgstr "Valikulised ligatuurid"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:36
+msgctxt "OpenType layout"
+msgid "Denominators"
+msgstr "Murru nimetajad"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:38
+msgctxt "OpenType layout"
+msgid "Expert Forms"
+msgstr "Jaapani märkide eksperdikujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:39
+msgctxt "OpenType layout"
+msgid "Final Glyph on Line Alternates"
+msgstr "Alternatiivkujud rea lõpus"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:45
+msgctxt "OpenType layout"
+msgid "Full Widths"
+msgstr "Täislaiuses märgid"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:48
+msgctxt "OpenType layout"
+msgid "Alternate Half Widths"
+msgstr "Poollaiuses märkide alternatiivkujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:49
+msgctxt "OpenType layout"
+msgid "Historical Forms"
+msgstr "Ajaloolised märgikujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:50
+msgctxt "OpenType layout"
+msgid "Horizontal Kana Alternates"
+msgstr "Kana-märkide horisontaalsed alternatiivkujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:51
+msgctxt "OpenType layout"
+msgid "Historical Ligatures"
+msgstr "Ajaloolised ligatuurid"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:52
+msgctxt "OpenType layout"
+msgid "Hangul"
+msgstr "Hangul"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:54
+msgctxt "OpenType layout"
+msgid "Half Widths"
+msgstr "Poollaiuses märgid"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:57
+msgctxt "OpenType layout"
+msgid "Italics"
+msgstr "Kaldkiri"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:58
+msgctxt "OpenType layout"
+msgid "Justification Alternates"
+msgstr "Laiemad või kitsamad alternatiivkujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:59
+msgctxt "OpenType layout"
+msgid "JIS78 Forms"
+msgstr "JIS78 märgikujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:60
+msgctxt "OpenType layout"
+msgid "JIS83 Forms"
+msgstr "JIS83 märgikujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:61
+msgctxt "OpenType layout"
+msgid "JIS90 Forms"
+msgstr "JIS90 märgikujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:62
+msgctxt "OpenType layout"
+msgid "JIS2004 Forms"
+msgstr "JIS2004 märgikujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:63
+msgctxt "OpenType layout"
+msgid "Kerning"
+msgstr "Märkide koondamine"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:64
+msgctxt "OpenType layout"
+msgid "Left Bounds"
+msgstr "Optiline joondus vasakule"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:65
+msgctxt "OpenType layout"
+msgid "Standard Ligatures"
+msgstr "Standardsed ligatuurid"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:67
+msgctxt "OpenType layout"
+msgid "Lining Figures"
+msgstr "Suurtähekõrgused numbrid"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:74
+msgctxt "OpenType layout"
+msgid "Mathematical Greek"
+msgstr "Kreeka tähed matemaatikutele"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:77
+msgctxt "OpenType layout"
+msgid "Alternate Annotation Forms"
+msgstr "Alternatiivsed märgikujud annoteerimiseks"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:78
+msgctxt "OpenType layout"
+msgid "NLC Kanji Forms"
+msgstr "NLC kanji-märgikujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:80
+msgctxt "OpenType layout"
+msgid "Numerators"
+msgstr "Murru lugejad"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:81
+msgctxt "OpenType layout"
+msgid "Oldstyle Figures"
+msgstr "Vanamoelised numbrid"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:82
+msgctxt "OpenType layout"
+msgid "Optical Bounds"
+msgstr "Optiline joondus"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:83
+msgctxt "OpenType layout"
+msgid "Ordinals"
+msgstr "Järgarvutähised"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:84
+msgctxt "OpenType layout"
+msgid "Ornaments"
+msgstr "Ehissümbolid"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:87
+msgctxt "OpenType layout"
+msgid "Proportional Kana"
+msgstr "Proportsionaalsed kana-märgid"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:93
+msgctxt "OpenType layout"
+msgid "Proportional Widths"
+msgstr "Proportsionaalse laiusega märgid"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:94
+msgctxt "OpenType layout"
+msgid "Quarter Widths"
+msgstr "Veerandlaiuses (kirjavahe)märgid"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:100
+msgctxt "OpenType layout"
+msgid "Right Bounds"
+msgstr "Optiline joondus paremale"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:103
+msgctxt "OpenType layout"
+msgid "Ruby Notation Forms"
+msgstr "Hääldusjuhiste märgikujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:105
+msgctxt "OpenType layout"
+msgid "Stylistic Alternates"
+msgstr "Stilistilised alternatiivkujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:106
+msgctxt "OpenType layout"
+msgid "Scientific Inferiors"
+msgstr "Allindeksid"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:109
+msgctxt "OpenType layout"
+msgid "Simplified Forms"
+msgstr "Hiina lihtsustatud märgikujud"
+
+# from: Gnumeric
+#: gtk/open-type-layout.h:132
+msgctxt "OpenType layout"
+msgid "Subscript"
+msgstr "Alaindeks"
+
+# from: Gnumeric
+#: gtk/open-type-layout.h:133
+msgctxt "OpenType layout"
+msgid "Superscript"
+msgstr "Ülaindeks"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:134
+msgctxt "OpenType layout"
+msgid "Swash"
+msgstr "Ilustused"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:135
+msgctxt "OpenType layout"
+msgid "Titling"
+msgstr "Pealkirjade märgikujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:137
+msgctxt "OpenType layout"
+msgid "Traditional Name Forms"
+msgstr "Jaapani märkide traditsioonilised nimekujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:139
+msgctxt "OpenType layout"
+msgid "Traditional Forms"
+msgstr "Hiina traditsioonilised märgikujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:140
+msgctxt "OpenType layout"
+msgid "Third Widths"
+msgstr "Kolmandiklaiuses (kirjavahe)märgid"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:141
+msgctxt "OpenType layout"
+msgid "Unicase"
+msgstr "Tõstuerisuseta"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:142
+msgctxt "OpenType layout"
+msgid "Alternate Vertical Metrics"
+msgstr "Lühemad märgid keskjoondatud täiskõrgetega"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:145
+msgctxt "OpenType layout"
+msgid "Alternate Vertical Half Metrics"
+msgstr "Märgid keskjoondatud poolkõrgetega"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:147
+msgctxt "OpenType layout"
+msgid "Vertical Kana Alternates"
+msgstr "Kana-märkide vertikaalsed alternatiivkujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:148
+msgctxt "OpenType layout"
+msgid "Vertical Kerning"
+msgstr "Vertikaalne paaride koondamine"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:149
+msgctxt "OpenType layout"
+msgid "Proportional Alternate Vertical Metrics"
+msgstr "Märgid keskjoondatud proportsionaalsete täiskõrgetega"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:150
+msgctxt "OpenType layout"
+msgid "Vertical Alternates and Rotation"
+msgstr "Vertikaalkirja alternatiivkujud või pööratud märgid"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:151
+msgctxt "OpenType layout"
+msgid "Vertical Alternates for Rotation"
+msgstr "Vertikaalkirja märkide pööratud alternatiivkujud"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:152
+msgctxt "OpenType layout"
+msgid "Slashed Zero"
+msgstr "Kriipsuga null"
+
+# from: Geany
+#: gtk/script-names.c:18
+msgctxt "Script"
+msgid "Arabic"
+msgstr "Araabia"
+
+# from: Geany
+#: gtk/script-names.c:19
+msgctxt "Script"
+msgid "Armenian"
+msgstr "Armeenia"
+
+# from: AbiWord
+#: gtk/script-names.c:20
+msgctxt "Script"
+msgid "Bengali"
+msgstr "Bengali"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:21
+msgctxt "Script"
+msgid "Bopomofo"
+msgstr "Bopomofo"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:22
+msgctxt "Script"
+msgid "Cherokee"
+msgstr "Tšerokii"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:23
+msgctxt "Script"
+msgid "Coptic"
+msgstr "Kopti"
+
+# from: Geany
+#: gtk/script-names.c:24
+msgctxt "Script"
+msgid "Cyrillic"
+msgstr "Kirillitsa"
+
+# from: LibreOffice
+#: gtk/script-names.c:25
+msgctxt "Script"
+msgid "Deseret"
+msgstr "Desereti"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:26
+msgctxt "Script"
+msgid "Devanagari"
+msgstr "Devanaagari"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:27
+msgctxt "Script"
+msgid "Ethiopic"
+msgstr "Etioopia"
+
+# from: Geany
+#: gtk/script-names.c:28
+msgctxt "Script"
+msgid "Georgian"
+msgstr "Gruusia"
+
+# from: LibreOffice
+#: gtk/script-names.c:29
+msgctxt "Script"
+msgid "Gothic"
+msgstr "Gooti"
+
+# from: Geany
+#: gtk/script-names.c:30
+msgctxt "Script"
+msgid "Greek"
+msgstr "Kreeka"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:31
+msgctxt "Script"
+msgid "Gujarati"
+msgstr "Gudžarati"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:32
+msgctxt "Script"
+msgid "Gurmukhi"
+msgstr "Gurmukhi"
+
+# from: LibreOffice
+#: gtk/script-names.c:34
+msgctxt "Script"
+msgid "Hangul"
+msgstr "Hangul"
+
+# from: Geany
+#: gtk/script-names.c:35
+msgctxt "Script"
+msgid "Hebrew"
+msgstr "Heebrea"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:36
+msgctxt "Script"
+msgid "Hiragana"
+msgstr "Hiragana"
+
+# from: AbiWord
+#: gtk/script-names.c:37
+msgctxt "Script"
+msgid "Kannada"
+msgstr "Kannada"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:38
+msgctxt "Script"
+msgid "Katakana"
+msgstr "Katakana"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:39
+msgctxt "Script"
+msgid "Khmer"
+msgstr "Khmeeri"
+
+# from: AbiWord
+#: gtk/script-names.c:40
+msgctxt "Script"
+msgid "Lao"
+msgstr "Lao"
+
+# from: LibreOffice
+#: gtk/script-names.c:41
+msgctxt "Script"
+msgid "Latin"
+msgstr "Ladina"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:42
+msgctxt "Script"
+msgid "Malayalam"
+msgstr "Malajalami"
+
+# from: AbiWord
+#: gtk/script-names.c:43
+msgctxt "Script"
+msgid "Mongolian"
+msgstr "Mongoli"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:44
+msgctxt "Script"
+msgid "Myanmar"
+msgstr "Birma"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:45
+msgctxt "Script"
+msgid "Ogham"
+msgstr "Ogham"
+
+# from: LibreOffice
+#: gtk/script-names.c:46
+msgctxt "Script"
+msgid "Old Italic"
+msgstr "Vanaitali"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:47
+msgctxt "Script"
+msgid "Oriya"
+msgstr "Orija"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:48
+msgctxt "Script"
+msgid "Runic"
+msgstr "Ruunid"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:49
+msgctxt "Script"
+msgid "Sinhala"
+msgstr "Singali"
+
+# from: AbiWord
+#: gtk/script-names.c:50
+msgctxt "Script"
+msgid "Syriac"
+msgstr "Süüria"
+
+# from: AbiWord
+#: gtk/script-names.c:51
+msgctxt "Script"
+msgid "Tamil"
+msgstr "Tamili"
+
+# from: AbiWord
+#: gtk/script-names.c:52
+msgctxt "Script"
+msgid "Telugu"
+msgstr "Telugu"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:53
+msgctxt "Script"
+msgid "Thaana"
+msgstr "Thaana"
+
+# from: Geany
+#: gtk/script-names.c:54
+msgctxt "Script"
+msgid "Thai"
+msgstr "Tai"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:55
+msgctxt "Script"
+msgid "Tibetan"
+msgstr "Tiibeti"
+
+# from: AbiWord
+#: gtk/script-names.c:58
+msgctxt "Script"
+msgid "Tagalog"
+msgstr "Tagalogi"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:59
+msgctxt "Script"
+msgid "Hanunoo"
+msgstr "Hanunoo"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:60
+msgctxt "Script"
+msgid "Buhid"
+msgstr "Buhid"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:61
+msgctxt "Script"
+msgid "Tagbanwa"
+msgstr "Tagbanwa"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:64
+msgctxt "Script"
+msgid "Limbu"
+msgstr "Limbu"
+
+# from: LibreOffice
+#: gtk/script-names.c:65
+msgctxt "Script"
+msgid "Osmanya"
+msgstr "Osmanja"
+
+# from: LibreOffice
+#: gtk/script-names.c:66
+msgctxt "Script"
+msgid "Shavian"
+msgstr "Shaw' tähestik"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:68
+msgctxt "Script"
+msgid "Tai Le"
+msgstr "Tai Le"
+
+# from: LibreOffice
+#: gtk/script-names.c:69
+msgctxt "Script"
+msgid "Ugaritic"
+msgstr "Ugariti"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:70
+msgctxt "Script"
+msgid "New Tai Lue"
+msgstr "Uus Tai Le"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:71
+msgctxt "Script"
+msgid "Buginese"
+msgstr "Bugi"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:72
+msgctxt "Script"
+msgid "Glagolitic"
+msgstr "Glagoolitsa"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:73
+msgctxt "Script"
+msgid "Tifinagh"
+msgstr "Tifinagi"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:74
+msgctxt "Script"
+msgid "Syloti Nagri"
+msgstr "Syloti Nagri"
+
+# from: LibreOffice
+#: gtk/script-names.c:75
+msgctxt "Script"
+msgid "Old Persian"
+msgstr "Vanapärsia"
+
+# from: LibreOffice
+#: gtk/script-names.c:76
+msgctxt "Script"
+msgid "Kharoshthi"
+msgstr "Kharošthi"
+
+# from: Gnumeric
+#: gtk/script-names.c:77
+msgctxt "Script"
+msgid "Unknown"
+msgstr "Tundmatu"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:78
+msgctxt "Script"
+msgid "Balinese"
+msgstr "Bali"
+
+# from: LibreOffice
+#: gtk/script-names.c:79
+msgctxt "Script"
+msgid "Cuneiform"
+msgstr "Kiilkiri"
+
+# from: LibreOffice
+#: gtk/script-names.c:80
+msgctxt "Script"
+msgid "Phoenician"
+msgstr "Foiniikia"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:81
+msgctxt "Script"
+msgid "Phags-pa"
+msgstr "Phags-pa"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:83
+msgctxt "Script"
+msgid "Kayah Li"
+msgstr "Kayah Li"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:84
+msgctxt "Script"
+msgid "Lepcha"
+msgstr "Leptša"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:85
+msgctxt "Script"
+msgid "Rejang"
+msgstr "Rejang"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:86
+msgctxt "Script"
+msgid "Sundanese"
+msgstr "Sunda"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:87
+msgctxt "Script"
+msgid "Saurashtra"
+msgstr "Sauraštra"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:88
+msgctxt "Script"
+msgid "Cham"
+msgstr "Cham"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:89
+msgctxt "Script"
+msgid "Ol Chiki"
+msgstr "Ol Chiki"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:90
+msgctxt "Script"
+msgid "Vai"
+msgstr "Vai"
+
+# from: LibreOffice
+#: gtk/script-names.c:91
+msgctxt "Script"
+msgid "Carian"
+msgstr "Kaaria"
+
+# from: LibreOffice
+#: gtk/script-names.c:92
+msgctxt "Script"
+msgid "Lycian"
+msgstr "Lüükia"
+
+# from: LibreOffice
+#: gtk/script-names.c:93
+msgctxt "Script"
+msgid "Lydian"
+msgstr "Lüüdia"
+
+# from: LibreOffice
+#: gtk/script-names.c:94
+msgctxt "Script"
+msgid "Avestan"
+msgstr "Avesta"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:95
+msgctxt "Script"
+msgid "Bamum"
+msgstr "Bamumi"
+
+# from: LibreOffice
+#: gtk/script-names.c:96
+msgctxt "Script"
+msgid "Egyptian Hieroglyphs"
+msgstr "Egiptuse hieroglüüfkiri"
+
+# from: LibreOffice
+#: gtk/script-names.c:97
+msgctxt "Script"
+msgid "Imperial Aramaic"
+msgstr "Vanaaramea"
+
+# from: LibreOffice
+#: gtk/script-names.c:98
+msgctxt "Script"
+msgid "Inscriptional Pahlavi"
+msgstr "Pahlavi raidkiri"
+
+# from: LibreOffice
+#: gtk/script-names.c:99
+msgctxt "Script"
+msgid "Inscriptional Parthian"
+msgstr "Partia raidkiri"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:100
+msgctxt "Script"
+msgid "Javanese"
+msgstr "Jaava"
+
+# from: LibreOffice
+#: gtk/script-names.c:101
+msgctxt "Script"
+msgid "Kaithi"
+msgstr "Kaithi"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:102
+msgctxt "Script"
+msgid "Lisu"
+msgstr "Lisu"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:103
+msgctxt "Script"
+msgid "Meetei Mayek"
+msgstr "Meetei Mayek"
+
+# from: LibreOffice
+#: gtk/script-names.c:104
+msgctxt "Script"
+msgid "Old South Arabian"
+msgstr "Lõuna-Araabia"
+
+# from: LibreOffice
+#: gtk/script-names.c:105
+msgctxt "Script"
+msgid "Old Turkic"
+msgstr "Vanatürgi"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:106
+msgctxt "Script"
+msgid "Samaritan"
+msgstr "Samaaria"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:107
+msgctxt "Script"
+msgid "Tai Tham"
+msgstr "Tai Tham"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:108
+msgctxt "Script"
+msgid "Tai Viet"
+msgstr "Tai Viet"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:109
+msgctxt "Script"
+msgid "Batak"
+msgstr "Bataki"
+
+# from: LibreOffice
+#: gtk/script-names.c:110
+msgctxt "Script"
+msgid "Brahmi"
+msgstr "Braahmi"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:111
+msgctxt "Script"
+msgid "Mandaic"
+msgstr "Manda"
+
+# from: LibreOffice
+#: gtk/script-names.c:112
+msgctxt "Script"
+msgid "Chakma"
+msgstr "Tšakma"
+
+# from: LibreOffice
+#: gtk/script-names.c:113
+msgctxt "Script"
+msgid "Meroitic Cursive"
+msgstr "Meroe kursiivkiri"
+
+# from: LibreOffice
+#: gtk/script-names.c:114
+msgctxt "Script"
+msgid "Meroitic Hieroglyphs"
+msgstr "Meroe hieroglüüfkiri"
+
+# from: LibreOffice
+#: gtk/script-names.c:115
+msgctxt "Script"
+msgid "Miao"
+msgstr "Miao"
+
+# from: LibreOffice
+#: gtk/script-names.c:116
+msgctxt "Script"
+msgid "Sharada"
+msgstr "Šaarada"
+
+# from: LibreOffice
+#: gtk/script-names.c:117
+msgctxt "Script"
+msgid "Sora Sompeng"
+msgstr "Sora"
+
+# from: LibreOffice
+#: gtk/script-names.c:118
+msgctxt "Script"
+msgid "Takri"
+msgstr "Taakri"
+
+# from: LibreOffice
+#: gtk/script-names.c:120
+msgctxt "Script"
+msgid "Caucasian Albanian"
+msgstr "Albaani"
+
+# from: LibreOffice
+#: gtk/script-names.c:121
+msgctxt "Script"
+msgid "Duployan"
+msgstr "Duployé kiirkiri"
+
+# from: LibreOffice
+#: gtk/script-names.c:122
+msgctxt "Script"
+msgid "Elbasan"
+msgstr "Elbasani"
+
+# from: LibreOffice
+#: gtk/script-names.c:123
+msgctxt "Script"
+msgid "Grantha"
+msgstr "Grantha"
+
+# from: LibreOffice
+#: gtk/script-names.c:124
+msgctxt "Script"
+msgid "Khojki"
+msgstr "Hodžki"
+
+# from: LibreOffice
+#: gtk/script-names.c:126
+msgctxt "Script"
+msgid "Linear A"
+msgstr "Lineaarkiri A"
+
+# from: LibreOffice
+#: gtk/script-names.c:127
+msgctxt "Script"
+msgid "Mahajani"
+msgstr "Mahadžaani"
+
+# from: LibreOffice
+#: gtk/script-names.c:128
+msgctxt "Script"
+msgid "Manichaean"
+msgstr "Mani"
+
+# from: LibreOffice
+#: gtk/script-names.c:129
+msgctxt "Script"
+msgid "Mende Kikakui"
+msgstr "Mende"
+
+# from: LibreOffice
+#: gtk/script-names.c:130
+msgctxt "Script"
+msgid "Modi"
+msgstr "Modi"
+
+# from: LibreOffice
+#: gtk/script-names.c:131
+msgctxt "Script"
+msgid "Mro"
+msgstr "Mruu"
+
+# from: LibreOffice
+#: gtk/script-names.c:132
+msgctxt "Script"
+msgid "Nabataean"
+msgstr "Nabatea"
+
+# from: LibreOffice
+#: gtk/script-names.c:133
+msgctxt "Script"
+msgid "Old North Arabian"
+msgstr "Põhja-Araabia"
+
+# from: LibreOffice
+#: gtk/script-names.c:134
+msgctxt "Script"
+msgid "Old Permic"
+msgstr "Vanapermi"
+
+# from: LibreOffice
+#: gtk/script-names.c:135
+msgctxt "Script"
+msgid "Pahawh Hmong"
+msgstr "Phahau-hmongi"
+
+# from: LibreOffice
+#: gtk/script-names.c:136
+msgctxt "Script"
+msgid "Palmyrene"
+msgstr "Palmyra"
+
+# from: LibreOffice
+#: gtk/script-names.c:137
+msgctxt "Script"
+msgid "Pau Cin Hau"
+msgstr "Pau Cin Hau"
+
+# from: LibreOffice
+#: gtk/script-names.c:138
+msgctxt "Script"
+msgid "Psalter Pahlavi"
+msgstr "Pahlavi psalmikiri"
+
+# from: LibreOffice
+#: gtk/script-names.c:139
+msgctxt "Script"
+msgid "Siddham"
+msgstr "Siddhami"
+
+# from: LibreOffice
+#: gtk/script-names.c:140
+msgctxt "Script"
+msgid "Tirhuta"
+msgstr "Tirhuta"
+
+# from: LibreOffice
+#: gtk/script-names.c:141
+msgctxt "Script"
+msgid "Warang Citi"
+msgstr "Hoo"
+
+# from: LibreOffice
+#: gtk/script-names.c:142
+msgctxt "Script"
+msgid "Ahom"
+msgstr "Ahomi"
+
+# from: LibreOffice
+#: gtk/script-names.c:143
+msgctxt "Script"
+msgid "Anatolian Hieroglyphs"
+msgstr "Anatoolia hieroglüüfid"
+
+# from: LibreOffice
+#: gtk/script-names.c:144
+msgctxt "Script"
+msgid "Hatran"
+msgstr "Hatra"
+
+# from: LibreOffice
+#: gtk/script-names.c:145
+msgctxt "Script"
+msgid "Multani"
+msgstr "Multani"
+
+# from: LibreOffice
+#: gtk/script-names.c:146
+msgctxt "Script"
+msgid "Old Hungarian"
+msgstr "Vanaungari"
+
+# from: LibreOffice
+#: gtk/script-names.c:148
+msgctxt "Script"
+msgid "Adlam"
+msgstr "Adlami"
+
+# from: LibreOffice
+#: gtk/script-names.c:149
+msgctxt "Script"
+msgid "Bhaiksuki"
+msgstr "Bhaiksuki"
+
+# from: LibreOffice
+#: gtk/script-names.c:150
+msgctxt "Script"
+msgid "Marchen"
+msgstr "Marcheni"
+
+# from: LibreOffice
+#: gtk/script-names.c:151
+msgctxt "Script"
+msgid "Newa"
+msgstr "Nevari"
+
+# from: LibreOffice
+#: gtk/script-names.c:152
+msgctxt "Script"
+msgid "Osage"
+msgstr "Oseidži"
+
+# from: LibreOffice
+#: gtk/script-names.c:153
+msgctxt "Script"
+msgid "Tangut"
+msgstr "Tanguudi"
+
+# from: LibreOffice
+#: gtk/script-names.c:154
+msgctxt "Script"
+msgid "Masaram Gondi"
+msgstr "Masarami gondi"
+
+# from: LibreOffice
+#: gtk/script-names.c:155
+msgctxt "Script"
+msgid "Nushu"
+msgstr "Nüšu"
+
+# from: LibreOffice
+#: gtk/script-names.c:156
+msgctxt "Script"
+msgid "Soyombo"
+msgstr "Sojombo"
+
+# from: LibreOffice
+#: gtk/script-names.c:157
+msgctxt "Script"
+msgid "Zanabazar Square"
+msgstr "Mongoli ruutkiri"
+
+# from: Gnumeric
+#: gtk/ui/gtkaboutdialog.ui:137
+msgid "About"
+msgstr "Info"
+
+# from: Geany
+#: gtk/ui/gtkaboutdialog.ui:177
+msgid "Credits"
+msgstr "Autorid"
+
+# from: Geany
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:15
+msgid "Preferences"
+msgstr "Eelistused"
+
+# from: LibreOffice
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:22
+msgid "Services"
+msgstr "Teenused"
+
+# from: LibreOffice
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:35
+msgid "Hide Others"
+msgstr "Peida muud"
+
+# from: AbiWord
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:41
+msgid "Show All"
+msgstr "Näita kõiki"
+
+# from: GNOME Shell
+#: gtk/ui/gtkemojichooser.ui:128 gtk/ui/gtkemojichooser.ui:287
+msgid "Activities"
+msgstr "Tegevused"
+
+# from: Geany
+#: gtk/ui/gtkemojichooser.ui:158 gtk/ui/gtkemojichooser.ui:317
+msgid "Symbols"
+msgstr "Sümbolid"
+
+# from: LibreOffice
+#: gtk/ui/gtkemojichooser.ui:173 gtk/ui/gtkemojichooser.ui:332
+msgid "Flags"
+msgstr "Lipud"
+
+# from: KDE KIO
+#: gtk/ui/gtkfilechooserwidget.ui:22
+msgid "Places"
+msgstr "Asukohad"
+
+# from: LibreOffice
+#: gtk/ui/gtkfilechooserwidget.ui:476
+msgid "Folder Name"
+msgstr "Kausta nimi"
+
+# from: Geany
+#: gtk/ui/gtkfilechooserwidget.ui:504
+msgid "_Create"
+msgstr "Loo"
+
+# from: AbiWord
+#: gtk/ui/gtkfontchooserdialog.ui:6
+msgid "Select Font"
+msgstr "Fondi valik"
+
+# from: GNOME Settings
+#. ID
+#: modules/input/imwayland.c:106
+msgctxt "input method menu"
+msgid "Wayland"
+msgstr "Wayland"
+
+# from: LibreOffice
+#. Translators, this is the label used for the option in the print
+#. * dialog that controls the front cover page.
+#.
+#: modules/printbackends/cups/gtkprintbackendcups.c:5846
+msgctxt "printer option"
+msgid "Before"
+msgstr "Ette"
+
+# from: LibreOffice
+#. Translators, this is the label used for the option in the print
+#. * dialog that controls the back cover page.
+#.
+#: modules/printbackends/cups/gtkprintbackendcups.c:5861
+msgctxt "printer option"
+msgid "After"
+msgstr "Järele"
+
+# from: GNOME Settings
+#. TRANSLATORS: this is when color profile information is unavailable
+#: modules/printbackends/cups/gtkprintbackendcups.c:6054
+msgctxt "printer option value"
+msgid "Unavailable"
+msgstr "Pole saadaval"

@@ -1,0 +1,203 @@
+# glib in mk: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mk\n"
+
+# from: GNOME Shell
+#: gio/gapplication-tool.c:51 gio/gio-tool.c:231
+msgid "Print version"
+msgstr "Печатена верзија"
+
+# from: KDE Dolphin
+#: gio/gio-tool-list.c:38 gio/gio-tool-tree.c:34
+msgid "Show hidden files"
+msgstr "Прикажи скриени датотеки"
+
+# from: Gnumeric
+#: gio/gio-tool-mount.c:66
+msgid "ID"
+msgstr "Ид."
+
+# from: GNOME Settings
+#: gio/gio-tool-mount.c:68
+msgid "Eject"
+msgstr "Извади"
+
+# from: GTK 3
+#: gio/gio-tool-rename.c:47
+msgid "NAME"
+msgstr "ИМЕ"
+
+# from: GNOME Settings
+#: glib/gdatetime.c:261
+msgctxt "full month name"
+msgid "August"
+msgstr "Август"
+
+# from: GNOME Settings
+#: glib/gdatetime.c:263
+msgctxt "full month name"
+msgid "September"
+msgstr "Септември"
+
+# from: GNOME Settings
+#: glib/gdatetime.c:265
+msgctxt "full month name"
+msgid "October"
+msgstr "Октомври"
+
+# from: GNOME Settings
+#: glib/gdatetime.c:267
+msgctxt "full month name"
+msgid "November"
+msgstr "Ноември"
+
+# from: GNOME Settings
+#: glib/gdatetime.c:269
+msgctxt "full month name"
+msgid "December"
+msgstr "Декември"
+
+# from: GNOME Settings
+#. Translators: Some languages need different grammatical forms of
+#. * month names depending on whether they are standalone or in a full
+#. * date context, with the day number.  Some may prefer starting with
+#. * uppercase when they are standalone and with lowercase when they are
+#. * in a full date context.  Here are full month names in a form
+#. * appropriate when they are used in a full date context, with the
+#. * day number.  If your system is Linux with the glibc version 2.27
+#. * (released Feb 1, 2018) or newer or if it is from the BSD family
+#. * (which includes OS X) then you can refer to the date command line
+#. * utility and see what the command `date +%B' produces.  Also in
+#. * the latest Linux the command `locale mon' in your native locale
+#. * produces a complete list of month names almost ready to copy and
+#. * paste here.  In older Linux systems due to a bug the result is
+#. * incorrect in some languages.  Note that in most of the languages
+#. * (western European, non-European) there is no difference between the
+#. * standalone and complete date form.
+#.
+#: glib/gdatetime.c:441
+msgctxt "full month name with day"
+msgid "January"
+msgstr "Јануари"
+
+# from: GNOME Settings
+#: glib/gdatetime.c:443
+msgctxt "full month name with day"
+msgid "February"
+msgstr "Февруари"
+
+# from: GNOME Settings
+#: glib/gdatetime.c:445
+msgctxt "full month name with day"
+msgid "March"
+msgstr "Март"
+
+# from: GNOME Settings
+#: glib/gdatetime.c:447
+msgctxt "full month name with day"
+msgid "April"
+msgstr "Април"
+
+# from: GNOME Settings
+#: glib/gdatetime.c:449
+msgctxt "full month name with day"
+msgid "May"
+msgstr "Мај"
+
+# from: GNOME Settings
+#: glib/gdatetime.c:451
+msgctxt "full month name with day"
+msgid "June"
+msgstr "Јуни"
+
+# from: GNOME Settings
+#: glib/gdatetime.c:453
+msgctxt "full month name with day"
+msgid "July"
+msgstr "Јули"
+
+# from: GNOME Settings
+#: glib/gdatetime.c:455
+msgctxt "full month name with day"
+msgid "August"
+msgstr "Август"
+
+# from: GNOME Settings
+#: glib/gdatetime.c:457
+msgctxt "full month name with day"
+msgid "September"
+msgstr "Септември"
+
+# from: GNOME Settings
+#: glib/gdatetime.c:459
+msgctxt "full month name with day"
+msgid "October"
+msgstr "Октомври"
+
+# from: GNOME Settings
+#: glib/gdatetime.c:461
+msgctxt "full month name with day"
+msgid "November"
+msgstr "Ноември"
+
+# from: GNOME Settings
+#: glib/gdatetime.c:463
+msgctxt "full month name with day"
+msgid "December"
+msgstr "Декември"
+
+# from: Gnumeric
+#. Translators: Some languages need different grammatical forms of
+#. * month names depending on whether they are standalone or in a full
+#. * date context, with the day number.  Some may prefer starting with
+#. * uppercase when they are standalone and with lowercase when they are
+#. * in a full date context.  Here are abbreviated month names in a form
+#. * appropriate when they are used in a full date context, with the
+#. * day number.  However, as these names are abbreviated the grammatical
+#. * difference is visible probably only in Belarusian and Russian.
+#. * In other languages there is no difference between the standalone
+#. * and complete date form when they are abbreviated.  If your system
+#. * is Linux with the glibc version 2.27 (released Feb 1, 2018) or newer
+#. * then you can refer to the date command line utility and see what the
+#. * command `date +%b' produces.  Also in the latest Linux the command
+#. * `locale abmon' in your native locale produces a complete list of
+#. * month names almost ready to copy and paste here.  In other systems
+#. * due to a bug the result is incorrect in some languages.
+#.
+#: glib/gdatetime.c:528
+msgctxt "abbreviated month name with day"
+msgid "Jan"
+msgstr "Јануари"
+
+# from: Gnumeric
+#: glib/gdatetime.c:530
+msgctxt "abbreviated month name with day"
+msgid "Feb"
+msgstr "Февруари"
+
+# from: Gnumeric
+#: glib/gdatetime.c:532
+msgctxt "abbreviated month name with day"
+msgid "Mar"
+msgstr "Март"
+
+# from: GNOME Settings
+#: glib/gdatetime.c:536
+msgctxt "abbreviated month name with day"
+msgid "May"
+msgstr "Мај"
+
+# from: LibreOffice
+#. Translators: A unit symbol for size formatting, showing for example: "13.0 MB"
+#: glib/gutils.c:2856
+msgid "MB"
+msgstr "MB"
+
+# from: LibreOffice
+#. Translators: A unit symbol for size formatting, showing for example: "13.0 GB"
+#: glib/gutils.c:2858
+msgid "GB"
+msgstr "GB"

@@ -1,0 +1,3037 @@
+# gtk3 in szl: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: szl\n"
+
+# from: Firefox
+#: gdk/keyname-table.h:6846
+msgctxt "keyboard label"
+msgid "Pause"
+msgstr "Pauza"
+
+# from: Firefox
+#: gdk/keyname-table.h:6851
+msgctxt "keyboard label"
+msgid "Home"
+msgstr "Dōmowo strōna"
+
+# from: LibreOffice
+#: gdk/keyname-table.h:6852
+msgctxt "keyboard label"
+msgid "Left"
+msgstr "Z lewyj"
+
+# from: LibreOffice
+#: gdk/keyname-table.h:6853
+msgctxt "keyboard label"
+msgid "Up"
+msgstr "W gōra"
+
+# from: LibreOffice
+#: gdk/keyname-table.h:6854
+msgctxt "keyboard label"
+msgid "Right"
+msgstr "Z prawyj"
+
+# from: LibreOffice
+#: gdk/keyname-table.h:6855
+msgctxt "keyboard label"
+msgid "Down"
+msgstr "W dōł"
+
+# from: LibreOffice
+#: gdk/keyname-table.h:6860
+msgctxt "keyboard label"
+msgid "Print"
+msgstr "Wydurkuj"
+
+# from: LibreOffice
+#: gdk/keyname-table.h:6861
+msgctxt "keyboard label"
+msgid "Insert"
+msgstr "Wstowka"
+
+# from: LibreOffice
+#: gdk/keyname-table.h:6880
+msgctxt "keyboard label"
+msgid "Delete"
+msgstr "Skasuj"
+
+# from: LibreOffice
+#: gdk/keyname-table.h:6898
+msgctxt "keyboard label"
+msgid "Explorer"
+msgstr "Mynedżer zbiorōw"
+
+# from: LibreOffice
+#: gdk/keyname-table.h:6900
+msgctxt "keyboard label"
+msgid "Mail"
+msgstr "Poczta"
+
+# from: LibreOffice
+#: gdk/keyname-table.h:6902
+msgctxt "keyboard label"
+msgid "Search"
+msgstr "Szukej"
+
+# from: Firefox
+#: gdk/keyname-table.h:6903
+msgctxt "keyboard label"
+msgid "Tools"
+msgstr "Noczynia"
+
+# from: Firefox
+#: gdk/keyname-table.h:6907
+msgctxt "keyboard label"
+msgid "Forward"
+msgstr "Do przodku"
+
+# from: Firefox
+#: gdk/keyname-table.h:6908
+msgctxt "keyboard label"
+msgid "Back"
+msgstr "Nazod"
+
+# from: LibreOffice
+#: gdk/keyname-table.h:6913
+msgctxt "keyboard label"
+msgid "Display"
+msgstr "Ôbroz"
+
+# from: LibreOffice
+#: gtk/a11y/gtkcellaccessible.c:259
+msgctxt "Action name"
+msgid "Edit"
+msgstr "Edycyjo"
+
+# from: LibreOffice
+#: gtk/a11y/gtkcolorswatchaccessible.c:148
+msgctxt "Action name"
+msgid "Select"
+msgstr "Ôbier"
+
+# from: LibreOffice
+#: gtk/a11y/gtkcolorswatchaccessible.c:150
+msgctxt "Action name"
+msgid "Customize"
+msgstr "Przifasowanie"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:54 gtk/deprecated/gtkstock.c:346
+msgctxt "Stock label"
+msgid "_Add"
+msgstr "Przidej"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:55 gtk/deprecated/gtkstock.c:348
+msgctxt "Stock label"
+msgid "_Bold"
+msgstr "Ruby"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:57 gtk/deprecated/gtkstock.c:351
+msgctxt "Stock label"
+msgid "_Clear"
+msgstr "Wysnoż"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:58 gtk/deprecated/gtkstock.c:352
+msgctxt "Stock label"
+msgid "_Close"
+msgstr "Zawrzij"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:59 gtk/gtkheaderbar.c:415 gtk/gtkwindow.c:9355
+msgid "Minimize"
+msgstr "Zminimalizowanie ôkna"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:60 gtk/gtkheaderbar.c:439 gtk/gtkwindow.c:9364
+msgid "Maximize"
+msgstr "Zmaksymalizuj"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:61 gtk/gtkheaderbar.c:439 gtk/gtkwindow.c:9321
+msgid "Restore"
+msgstr "Prziwrōć"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:62 gtk/deprecated/gtkstock.c:355
+msgctxt "Stock label"
+msgid "_Copy"
+msgstr "Skopiuj"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:63 gtk/deprecated/gtkstock.c:356
+msgctxt "Stock label"
+msgid "Cu_t"
+msgstr "Wytnij"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:64 gtk/deprecated/gtkstock.c:357
+msgctxt "Stock label"
+msgid "_Delete"
+msgstr "Skasuj"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:65 gtk/deprecated/gtkstock.c:339
+msgctxt "Stock label"
+msgid "Error"
+msgstr "Feler"
+
+# from: LibreOffice
+#. KEEP IN SYNC with gtkiconfactory.c stock icons, when appropriate
+#: gtk/a11y/gtkimageaccessible.c:66 gtk/deprecated/gtkstock.c:337
+msgctxt "Stock label"
+msgid "Information"
+msgstr "Informacyje"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:68 gtk/deprecated/gtkstock.c:338
+msgctxt "Stock label"
+msgid "Warning"
+msgstr "Pozōr"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:70 gtk/deprecated/gtkstock.c:362
+msgctxt "Stock label"
+msgid "_File"
+msgstr "Zbiōr"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:71 gtk/deprecated/gtkstock.c:363
+msgctxt "Stock label"
+msgid "_Find"
+msgstr "Wyszukowanie"
+
+# from: LibreOffice
+#. This is a navigation label as in "go to the bottom of the page"
+#: gtk/a11y/gtkimageaccessible.c:75 gtk/deprecated/gtkstock.c:369
+msgctxt "Stock label, navigation"
+msgid "_Bottom"
+msgstr "Spodek"
+
+# from: LibreOffice
+#. This is a navigation label as in "go to the top of the page"
+#: gtk/a11y/gtkimageaccessible.c:78 gtk/deprecated/gtkstock.c:375
+msgctxt "Stock label, navigation"
+msgid "_Top"
+msgstr "Wiyrch"
+
+# from: Firefox
+#. This is a navigation label as in "go back"
+#: gtk/a11y/gtkimageaccessible.c:79 gtk/deprecated/gtkstock.c:377
+msgctxt "Stock label, navigation"
+msgid "_Back"
+msgstr "Nazod"
+
+# from: LibreOffice
+#. This is a navigation label as in "go down"
+#: gtk/a11y/gtkimageaccessible.c:80 gtk/deprecated/gtkstock.c:379
+msgctxt "Stock label, navigation"
+msgid "_Down"
+msgstr "W dōł"
+
+# from: Firefox
+#. This is a navigation label as in "go forward"
+#: gtk/a11y/gtkimageaccessible.c:81 gtk/deprecated/gtkstock.c:381
+msgctxt "Stock label, navigation"
+msgid "_Forward"
+msgstr "Do przodku"
+
+# from: LibreOffice
+#. This is a navigation label as in "go up"
+#: gtk/a11y/gtkimageaccessible.c:82 gtk/deprecated/gtkstock.c:383
+msgctxt "Stock label, navigation"
+msgid "_Up"
+msgstr "W gōra"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:84 gtk/deprecated/gtkstock.c:385
+msgctxt "Stock label"
+msgid "_Help"
+msgstr "Pōmoc"
+
+# from: Firefox
+#: gtk/a11y/gtkimageaccessible.c:85 gtk/deprecated/gtkstock.c:386
+msgctxt "Stock label"
+msgid "_Home"
+msgstr "Dōmowo strōna"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:86 gtk/deprecated/gtkstock.c:387
+msgctxt "Stock label"
+msgid "Increase Indent"
+msgstr "Zwiynksz wetniyńcie"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:87 gtk/deprecated/gtkstock.c:391
+msgctxt "Stock label"
+msgid "_Italic"
+msgstr "Pochylynie"
+
+# from: LibreOffice
+#. This is about text justification, "centered text"
+#: gtk/a11y/gtkimageaccessible.c:89 gtk/deprecated/gtkstock.c:394
+msgctxt "Stock label"
+msgid "_Center"
+msgstr "Na postrzodku"
+
+# from: LibreOffice
+#. This is about text justification, "left-justified text"
+#: gtk/a11y/gtkimageaccessible.c:91 gtk/deprecated/gtkstock.c:398
+msgctxt "Stock label"
+msgid "_Left"
+msgstr "Z lewyj"
+
+# from: LibreOffice
+#. This is about text justification, "right-justified text"
+#: gtk/a11y/gtkimageaccessible.c:92 gtk/deprecated/gtkstock.c:400
+msgctxt "Stock label"
+msgid "_Right"
+msgstr "Z prawyj"
+
+# from: Firefox
+#. Media label, as in "fast forward"
+#: gtk/a11y/gtkimageaccessible.c:94 gtk/deprecated/gtkstock.c:403
+msgctxt "Stock label, media"
+msgid "_Forward"
+msgstr "Do przodku"
+
+# from: Firefox
+#. Media label, as in "next song"
+#: gtk/a11y/gtkimageaccessible.c:95 gtk/deprecated/gtkstock.c:405
+msgctxt "Stock label, media"
+msgid "_Next"
+msgstr "Dalij"
+
+# from: Firefox
+#. Media label, as in "pause music"
+#: gtk/a11y/gtkimageaccessible.c:96 gtk/deprecated/gtkstock.c:407
+msgctxt "Stock label, media"
+msgid "P_ause"
+msgstr "Pauza"
+
+# from: LibreOffice
+#. Media label, as in "play music"
+#: gtk/a11y/gtkimageaccessible.c:97 gtk/deprecated/gtkstock.c:409
+msgctxt "Stock label, media"
+msgid "_Play"
+msgstr "Grej"
+
+# from: LibreOffice
+#. Media label
+#: gtk/a11y/gtkimageaccessible.c:99 gtk/deprecated/gtkstock.c:413
+msgctxt "Stock label, media"
+msgid "_Record"
+msgstr "Rekord"
+
+# from: Ubuntu Ubiquity
+#. Media label
+#: gtk/a11y/gtkimageaccessible.c:101 gtk/deprecated/gtkstock.c:417
+msgctxt "Stock label, media"
+msgid "_Stop"
+msgstr "Zastow"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:103 gtk/deprecated/gtkstock.c:419
+msgctxt "Stock label"
+msgid "_New"
+msgstr "Nowo"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:104 gtk/deprecated/gtkstock.c:422
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "Ôtwōrz"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:105 gtk/deprecated/gtkstock.c:432
+msgctxt "Stock label"
+msgid "_Paste"
+msgstr "Wraź"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:106 gtk/deprecated/gtkstock.c:434
+msgctxt "Stock label"
+msgid "_Print"
+msgstr "Wydurkuj"
+
+# from: Firefox
+#: gtk/a11y/gtkimageaccessible.c:107 gtk/deprecated/gtkstock.c:435
+msgctxt "Stock label"
+msgid "Print Pre_view"
+msgstr "Podglōnd durku"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:108 gtk/deprecated/gtkstock.c:436
+msgctxt "Stock label"
+msgid "_Properties"
+msgstr "Włosności"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:110 gtk/deprecated/gtkstock.c:438
+msgctxt "Stock label"
+msgid "_Redo"
+msgstr "Jeszcze roz"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:112 gtk/deprecated/gtkstock.c:440
+msgctxt "Stock label"
+msgid "_Remove"
+msgstr "Skasuj"
+
+# from: Ubuntu Ubiquity
+#: gtk/a11y/gtkimageaccessible.c:113 gtk/deprecated/gtkstock.c:441
+msgctxt "Stock label"
+msgid "_Revert"
+msgstr "Prziwrōć"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:114 gtk/deprecated/gtkstock.c:442
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "Spamiyntej"
+
+# from: Firefox
+#: gtk/a11y/gtkimageaccessible.c:115 gtk/deprecated/gtkstock.c:443
+msgctxt "Stock label"
+msgid "Save _As"
+msgstr "Spamiyntej za"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:116 gtk/deprecated/gtkstock.c:444
+msgctxt "Stock label"
+msgid "Select _All"
+msgstr "Zaznacz wszyjsko"
+
+# from: Ubuntu Ubiquity
+#: gtk/a11y/gtkimageaccessible.c:120 gtk/deprecated/gtkstock.c:452
+msgctxt "Stock label"
+msgid "_Stop"
+msgstr "Zastow"
+
+# from: LibreOffice
+#. Font variant
+#: gtk/a11y/gtkimageaccessible.c:121 gtk/deprecated/gtkstock.c:454
+msgctxt "Stock label"
+msgid "_Strikethrough"
+msgstr "Przekryślo tekst"
+
+# from: LibreOffice
+#. Font variant
+#: gtk/a11y/gtkimageaccessible.c:122 gtk/deprecated/gtkstock.c:457
+msgctxt "Stock label"
+msgid "_Underline"
+msgstr "Podkryślynie"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:123 gtk/deprecated/gtkstock.c:458
+msgctxt "Stock label"
+msgid "_Undo"
+msgstr "Cofnij"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:124 gtk/deprecated/gtkstock.c:388
+msgctxt "Stock label"
+msgid "Decrease Indent"
+msgstr "Zmyńsz wetniyńcie"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:127 gtk/deprecated/gtkstock.c:464
+msgctxt "Stock label"
+msgid "Zoom _In"
+msgstr "Powiynkszynie"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:128 gtk/deprecated/gtkstock.c:465
+msgctxt "Stock label"
+msgid "Zoom _Out"
+msgstr "Pōmyńszynie"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkcolorsel.c:461
+msgid "_Hue:"
+msgstr "Ôdciyń:"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkcolorsel.c:464
+msgid "S_aturation:"
+msgstr "Zasycynie:"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkcolorsel.c:466
+msgid "_Value:"
+msgstr "Werta:"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkcolorsel.c:468
+msgid "_Red:"
+msgstr "Czyrwōny:"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkcolorsel.c:470
+msgid "_Green:"
+msgstr "Zielōny:"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkcolorsel.c:472
+msgid "_Blue:"
+msgstr "Modry:"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkcolorsel.c:548
+msgid "_Palette:"
+msgstr "Paleta:"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkcolorseldialog.c:191 gtk/deprecated/gtkfontsel.c:1689
+#: gtk/gtkfilechoosernative.c:545 gtk/gtkfilechoosernative.c:637
+#: gtk/gtkfilechooserwidget.c:1502 gtk/gtkfilechooserwidget.c:6578
+#: gtk/gtkmessagedialog.c:952 gtk/gtkmessagedialog.c:965
+#: gtk/gtkmountoperation.c:594 gtk/gtkpagesetupunixdialog.c:197
+#: gtk/gtkprintbackend.c:779 gtk/gtkprinteroptionwidget.c:545
+#: gtk/gtkprintunixdialog.c:674 gtk/gtkprintunixdialog.c:747
+#: gtk/gtkwindow.c:12829 gtk/inspector/css-editor.c:201
+#: gtk/ui/gtkappchooserdialog.ui:61 gtk/ui/gtkassistant.ui:125
+#: gtk/ui/gtkcolorchooserdialog.ui:34 gtk/ui/gtkfontchooserdialog.ui:31
+msgid "_Cancel"
+msgstr "Pociep"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkcolorseldialog.c:195 gtk/gtkprinteroptionwidget.c:546
+#: gtk/ui/gtkappchooserdialog.ui:67 gtk/ui/gtkcolorchooserdialog.ui:40
+#: gtk/ui/gtkfontchooserdialog.ui:37
+msgid "_Select"
+msgstr "Ôbier"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkcolorseldialog.c:201
+msgid "_Help"
+msgstr "Pōmoc"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkfontsel.c:386
+msgid "_Family:"
+msgstr "Familijo:"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkfontsel.c:393
+msgid "_Style:"
+msgstr "Styl:"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkfontsel.c:400
+msgid "Si_ze:"
+msgstr "Srogość:"
+
+# from: LibreOffice
+#. create the text entry widget
+#: gtk/deprecated/gtkfontsel.c:577
+msgid "_Preview:"
+msgstr "Podglōnd:"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkfontsel.c:1693 gtk/gtkpagesetupunixdialog.c:198
+#: gtk/ui/gtkassistant.ui:50
+msgid "_Apply"
+msgstr "Zastosuj"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkfontsel.c:1698 gtk/gtkmessagedialog.c:944
+#: gtk/gtkmessagedialog.c:966 gtk/gtkprintbackend.c:780 gtk/gtkwindow.c:12830
+msgid "_OK"
+msgstr "OK"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:347
+msgctxt "Stock label"
+msgid "_Apply"
+msgstr "Zastosuj"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:349
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "Pociep"
+
+# from: Ubuntu Ubiquity
+#: gtk/deprecated/gtkstock.c:353
+msgctxt "Stock label"
+msgid "C_onnect"
+msgstr "Połōncz"
+
+# from: Firefox
+#: gtk/deprecated/gtkstock.c:358
+msgctxt "Stock label"
+msgid "_Discard"
+msgstr "Pociep"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:361
+msgctxt "Stock label"
+msgid "_Edit"
+msgstr "Edycyjo"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:389
+msgctxt "Stock label"
+msgid "_Index"
+msgstr "Indeks"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:390
+msgctxt "Stock label"
+msgid "_Information"
+msgstr "Informacyje"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:420
+msgctxt "Stock label"
+msgid "_No"
+msgstr "Niy"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:421
+msgctxt "Stock label"
+msgid "_OK"
+msgstr "OK"
+
+# from: LibreOffice
+#. Page orientation
+#: gtk/deprecated/gtkstock.c:424
+msgctxt "Stock label"
+msgid "Landscape"
+msgstr "Poziōmo"
+
+# from: LibreOffice
+#. Page orientation
+#: gtk/deprecated/gtkstock.c:426
+msgctxt "Stock label"
+msgid "Portrait"
+msgstr "Piōnowo"
+
+# from: Firefox
+#: gtk/deprecated/gtkstock.c:433
+msgctxt "Stock label"
+msgid "_Preferences"
+msgstr "Preferyncyje"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:445
+msgctxt "Stock label"
+msgid "_Color"
+msgstr "Farba"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:446
+msgctxt "Stock label"
+msgid "_Font"
+msgstr "Fōnt"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:459
+msgctxt "Stock label"
+msgid "_Yes"
+msgstr "Tak"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkuimanager.c:2709
+msgid "Empty"
+msgstr "Prōzno"
+
+# from: LibreOffice
+#: gtk/gtkaboutdialog.c:720 gtk/gtkcustompaperunixdialog.c:329
+#: gtk/gtkmessagedialog.c:948 gtk/ui/gtkassistant.ui:144
+msgid "_Close"
+msgstr "Zawrzij"
+
+# from: LibreOffice
+#: gtk/gtkaboutdialog.c:1043
+msgid "Website"
+msgstr "Strōna internetowo"
+
+# from: LibreOffice
+#: gtk/gtkaccellabel.c:900
+msgctxt "keyboard label"
+msgid "Space"
+msgstr "Spacyjo"
+
+# from: LibreOffice
+#: gtk/gtkapplicationwindow.c:345 gtk/gtkprintoperation-unix.c:485
+#: gtk/gtkprintoperation-win32.c:1589 gtk/inspector/prop-editor.c:1686
+msgid "Application"
+msgstr "Program"
+
+# from: Firefox
+#. This label is displayed in a treeview cell displaying
+#. * a disabled accelerator key combination.
+#.
+#: gtk/gtkcellrendereraccel.c:273
+msgctxt "Accelerator"
+msgid "Disabled"
+msgstr "Zastawiōne"
+
+# from: LibreOffice
+#: gtk/gtkcolorbutton.c:185 gtk/gtkcolorbutton.c:398
+msgid "Pick a Color"
+msgstr "Ôbier farba"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:447
+msgctxt "Color name"
+msgid "Light Blue"
+msgstr "Jasnomodry"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:448
+msgctxt "Color name"
+msgid "Blue"
+msgstr "Modry"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:449
+msgctxt "Color name"
+msgid "Dark Blue"
+msgstr "Ciymnomodry"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:452
+msgctxt "Color name"
+msgid "Light Green"
+msgstr "Jasnozielōny"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:453
+msgctxt "Color name"
+msgid "Green"
+msgstr "Zielōny"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:454
+msgctxt "Color name"
+msgid "Dark Green"
+msgstr "Ciymnozielōny"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:457
+msgctxt "Color name"
+msgid "Light Yellow"
+msgstr "Jasnożōłty"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:458
+msgctxt "Color name"
+msgid "Yellow"
+msgstr "Żōłty"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:459
+msgctxt "Color name"
+msgid "Dark Yellow"
+msgstr "Ciymnożōłty"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:462
+msgctxt "Color name"
+msgid "Light Orange"
+msgstr "Jasny pōmarańczowy"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:463
+msgctxt "Color name"
+msgid "Orange"
+msgstr "Pōmarańczowy"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:464
+msgctxt "Color name"
+msgid "Dark Orange"
+msgstr "Ciymny pōmarańczowy"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:467
+msgctxt "Color name"
+msgid "Light Red"
+msgstr "Jasnoczerwōny"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:468
+msgctxt "Color name"
+msgid "Red"
+msgstr "Czerwōny"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:469
+msgctxt "Color name"
+msgid "Dark Red"
+msgstr "Ciymnoczerwōny"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:472
+msgctxt "Color name"
+msgid "Light Purple"
+msgstr "jasnolilowy"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:473
+msgctxt "Color name"
+msgid "Purple"
+msgstr "Purpurowy"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:474
+msgctxt "Color name"
+msgid "Dark Purple"
+msgstr "Ciymnopurpurowy"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:478
+msgctxt "Color name"
+msgid "Brown"
+msgstr "Brōnotny"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:481
+msgctxt "Color name"
+msgid "White"
+msgstr "Bioły"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:490
+msgctxt "Color name"
+msgid "Black"
+msgstr "Czorny"
+
+# from: LibreOffice
+#. translators: label for the custom section in the color chooser
+#: gtk/gtkcolorchooserwidget.c:534
+msgid "Custom"
+msgstr "Włosne"
+
+# from: LibreOffice
+#: gtk/gtkcolorswatch.c:360
+msgid "C_ustomize"
+msgstr "Przifasowanie"
+
+# from: LibreOffice
+#: gtk/gtkcustompaperunixdialog.c:567 gtk/gtkpagesetupunixdialog.c:814
+msgid "inch"
+msgstr "cole"
+
+# from: LibreOffice
+#: gtk/gtkcustompaperunixdialog.c:569 gtk/gtkpagesetupunixdialog.c:812
+msgid "mm"
+msgstr "mm"
+
+# from: LibreOffice
+#: gtk/gtkcustompaperunixdialog.c:1120
+msgid "_Width:"
+msgstr "Szyrokość:"
+
+# from: LibreOffice
+#: gtk/gtkcustompaperunixdialog.c:1131
+msgid "_Height:"
+msgstr "Wysokość:"
+
+# from: LibreOffice
+#: gtk/gtkcustompaperunixdialog.c:1151
+msgid "_Top:"
+msgstr "Wiyrch:"
+
+# from: LibreOffice
+#: gtk/gtkcustompaperunixdialog.c:1162
+msgid "_Bottom:"
+msgstr "Spodek:"
+
+# from: LibreOffice
+#: gtk/gtkcustompaperunixdialog.c:1173
+msgid "_Left:"
+msgstr "Lewo:"
+
+# from: LibreOffice
+#: gtk/gtkcustompaperunixdialog.c:1184
+msgid "_Right:"
+msgstr "Ôd prawyj:"
+
+# from: LibreOffice
+#: gtk/gtkentry.c:9596 gtk/gtklabel.c:6688 gtk/gtktextview.c:9528
+msgid "Cu_t"
+msgstr "Wytnij"
+
+# from: LibreOffice
+#: gtk/gtkentry.c:9600 gtk/gtklabel.c:6689 gtk/gtktextview.c:9532
+msgid "_Copy"
+msgstr "Skopiuj"
+
+# from: LibreOffice
+#: gtk/gtkentry.c:9604 gtk/gtklabel.c:6690 gtk/gtktextview.c:9534
+msgid "_Paste"
+msgstr "Wraź"
+
+# from: LibreOffice
+#: gtk/gtkentry.c:9607 gtk/gtkfilechooserwidget.c:1503
+#: gtk/gtkfilechooserwidget.c:2338 gtk/gtklabel.c:6692 gtk/gtktextview.c:9537
+msgid "_Delete"
+msgstr "Skasuj"
+
+# from: LibreOffice
+#: gtk/gtkentry.c:9618 gtk/gtklabel.c:6701 gtk/gtktextview.c:9551
+msgid "Select _All"
+msgstr "Zaznacz wszyjsko"
+
+# from: LibreOffice
+#: gtk/gtkentry.c:9807 gtk/gtktextview.c:9788
+msgid "Cut"
+msgstr "Wytnij"
+
+# from: LibreOffice
+#: gtk/gtkentry.c:9810 gtk/gtktextview.c:9791
+msgid "Copy"
+msgstr "Skopiuj"
+
+# from: LibreOffice
+#: gtk/gtkentry.c:9813 gtk/gtktextview.c:9794
+msgid "Paste"
+msgstr "Wraź"
+
+# from: Firefox
+#: gtk/gtkfilechooserbutton.c:113 gtk/gtkplacessidebar.c:1112
+msgid "Desktop"
+msgstr "Biōrko"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserbutton.c:114 gtk/ui/gtkfilechooserbutton.ui:33
+msgid "(None)"
+msgstr "(Brak)"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserdialog.c:542
+msgid "_Name"
+msgstr "Miano"
+
+# from: LibreOffice
+#. Open item is always present
+#: gtk/gtkfilechoosernative.c:546 gtk/gtkfilechoosernative.c:631
+#: gtk/gtkplacessidebar.c:3628 gtk/gtkplacessidebar.c:3696
+#: gtk/gtkplacesview.c:1705
+msgid "_Open"
+msgstr "Ôtwōrz"
+
+# from: LibreOffice
+#: gtk/gtkfilechoosernative.c:631 gtk/inspector/css-editor.c:202
+msgid "_Save"
+msgstr "Spamiyntej"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:2336
+msgid "_Add to Bookmarks"
+msgstr "Przidej do zokłodek"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:2337 gtk/gtkplacessidebar.c:2744
+#: gtk/ui/gtkfilechooserwidget.ui:569
+msgid "_Rename"
+msgstr "Przemianuj"
+
+# from: Firefox
+#. this is the header for the location column in the print dialog
+#: gtk/gtkfilechooserwidget.c:2629 gtk/inspector/css-node-tree.ui:141
+#: gtk/ui/gtkfilechooserwidget.ui:238 gtk/ui/gtkprintunixdialog.ui:123
+msgid "Location"
+msgstr "Plac"
+
+# from: LibreOffice
+#. Label
+#: gtk/gtkfilechooserwidget.c:2722
+msgid "_Name:"
+msgstr "Miano:"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5017 gtk/inspector/visual.ui:230
+#: gtk/ui/gtkfontbutton.ui:13
+msgid "Font"
+msgstr "Fōnt"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5018 gtk/inspector/visual.ui:488
+msgid "Image"
+msgstr "Ôbroz"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5021 gtk/gtkfilechooserwidget.c:5022
+msgid "Text"
+msgstr "Теkst"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5026
+msgid "Calendar"
+msgstr "Kalyndorz"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5027
+msgid "Document"
+msgstr "Dokumynt"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5028
+msgid "Presentation"
+msgstr "Prezyntacyjo"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5029
+msgid "Spreadsheet"
+msgstr "Archa kalkulacyjno"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5060 gtk/gtkfilechooserwidget.c:5249
+#: gtk/inspector/prop-editor.c:1689
+msgid "Unknown"
+msgstr "Niyznōmy"
+
+# from: Firefox
+#: gtk/gtkfilechooserwidget.c:5288 gtk/gtkplacessidebar.c:1097
+msgid "Home"
+msgstr "Dōmowo strōna"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:6579 gtk/gtkprintunixdialog.c:677
+msgid "_Replace"
+msgstr "Zamiyń"
+
+# from: LibreOffice
+#: gtk/gtkfontbutton.c:1395
+msgctxt "font"
+msgid "None"
+msgstr "Brak"
+
+# from: LibreOffice
+#: gtk/gtkfontchooserwidget.c:1606
+msgid "Italic"
+msgstr "Pochylynie"
+
+# from: LibreOffice
+#: gtk/gtkfontchooserwidget.c:1607
+msgid "Slant"
+msgstr "Nachylynie"
+
+# from: LibreOffice
+#: gtk/gtkfontchooserwidget.c:2308 gtk/inspector/prop-editor.c:1676
+msgid "Default"
+msgstr "Wychodno"
+
+# from: LibreOffice
+#: gtk/gtkheaderbar.c:458 gtk/gtkwindow.c:9391
+msgid "Close"
+msgstr "Zawrzij"
+
+# from: LibreOffice
+#: gtk/gtkimmodule.c:563
+msgctxt "input method menu"
+msgid "None"
+msgstr "Brak"
+
+# from: LibreOffice
+#: gtk/gtkimmulticontext.c:615
+msgctxt "input method menu"
+msgid "System"
+msgstr "Systym"
+
+# from: LibreOffice
+#: gtk/gtkinfobar.c:1307 gtk/gtkmessagedialog.c:385
+msgid "Information"
+msgstr "Informacyje"
+
+# from: LibreOffice
+#: gtk/gtkinfobar.c:1315 gtk/gtkmessagedialog.c:393
+msgid "Warning"
+msgstr "Pozōr"
+
+# from: LibreOffice
+#: gtk/gtkinfobar.c:1319 gtk/gtkmessagedialog.c:397
+msgid "Error"
+msgstr "Feler"
+
+# from: Firefox
+#. Open Link
+#: gtk/gtklabel.c:6669
+msgid "_Open Link"
+msgstr "Ôtwōrz link"
+
+# from: LibreOffice
+#: gtk/gtkmessagedialog.c:956
+msgid "_No"
+msgstr "Niy"
+
+# from: LibreOffice
+#: gtk/gtkmessagedialog.c:957
+msgid "_Yes"
+msgstr "Tak"
+
+# from: Ubuntu Ubiquity
+#: gtk/gtkmountoperation.c:595
+msgid "Co_nnect"
+msgstr "Połōncz"
+
+# from: LibreOffice
+#: gtk/gtkmountoperation.c:733
+msgid "_Password"
+msgstr "Hasło"
+
+# from: LibreOffice
+#: gtk/gtkplacessidebar.c:1073 gtk/ui/gtkemojichooser.ui:197
+msgid "Recent"
+msgstr "Niydowno używane"
+
+# from: LibreOffice
+#. Adjust start/stop items to reflect the type of the drive
+#: gtk/gtkplacessidebar.c:2337 gtk/gtkplacessidebar.c:3716
+msgid "_Start"
+msgstr "Zaczyńcie"
+
+# from: Ubuntu Ubiquity
+#: gtk/gtkplacessidebar.c:2338 gtk/gtkplacessidebar.c:3717
+msgid "_Stop"
+msgstr "Zastow"
+
+# from: LibreOffice
+#: gtk/gtkplacessidebar.c:2738 gtk/inspector/actions.ui:43
+#: gtk/inspector/css-node-tree.ui:39 gtk/inspector/object-tree.ui:110
+#: gtk/ui/gtkfilechooserwidget.ui:220 gtk/ui/gtkfilechooserwidget.ui:543
+msgid "Name"
+msgstr "Miano"
+
+# from: Firefox
+#: gtk/gtkplacessidebar.c:3633 gtk/gtkplacessidebar.c:3699
+#: gtk/gtkplacesview.c:1715
+msgid "Open in New _Tab"
+msgstr "Ôdewrzij w nowyj karcie"
+
+# from: Firefox
+#: gtk/gtkplacessidebar.c:3639 gtk/gtkplacessidebar.c:3702
+#: gtk/gtkplacesview.c:1726
+msgid "Open in New _Window"
+msgstr "Ôdewrzij w nowym ôknie"
+
+# from: LibreOffice
+#: gtk/gtkplacessidebar.c:3707
+msgid "_Remove"
+msgstr "Skasuj"
+
+# from: LibreOffice
+#: gtk/gtkplacessidebar.c:3708
+msgid "Rename…"
+msgstr "Przemianuj..."
+
+# from: Ubuntu Ubiquity
+#. Restore from Cancel to Connect
+#: gtk/gtkplacesview.c:1250 gtk/ui/gtkplacesview.ui:317
+msgid "Con_nect"
+msgstr "Połōncz"
+
+# from: LibreOffice
+#. Allow to cancel the operation
+#: gtk/gtkplacesview.c:1494
+msgid "Cance_l"
+msgstr "Pociep"
+
+# from: LibreOffice
+#. Translators: do not translate dav:// and davs://
+#: gtk/gtkplacesview.c:1675
+msgid "WebDAV"
+msgstr "WebDAV"
+
+# from: Ubuntu Ubiquity
+#: gtk/gtkplacesview.c:1760
+msgid "_Connect"
+msgstr "Połōncz"
+
+# from: LibreOffice
+#: gtk/gtkprintbackend.c:849
+msgid "_Remember password"
+msgstr "Spamiyntej hasło"
+
+# from: LibreOffice
+#: gtk/gtkprinteroptionwidget.c:769
+msgid "Not available"
+msgstr "Niydostympne"
+
+# from: LibreOffice
+#: gtk/gtkprintoperation.c:1806
+msgctxt "print operation status"
+msgid "Waiting"
+msgstr "Czekanie"
+
+# from: LibreOffice
+#: gtk/gtkprintoperation.c:1808
+msgctxt "print operation status"
+msgid "Printing"
+msgstr "Durkowanie"
+
+# from: LibreOffice
+#. window
+#: gtk/gtkprintoperation-portal.c:231 gtk/gtkprintoperation-portal.c:549
+#: gtk/gtkprintoperation-portal.c:618 gtk/gtkprintunixdialog.c:3415
+msgid "Print"
+msgstr "Wydurkuj"
+
+# from: LibreOffice
+#. Translators: this is a printer status.
+#: gtk/gtkprintoperation-win32.c:658
+#: modules/printbackends/cups/gtkprintbackendcups.c:2680
+msgid "Paused"
+msgstr "Spauzowano"
+
+# from: LibreOffice
+#: gtk/gtkprintunixdialog.c:746
+msgid "Pre_view"
+msgstr "Podglōnd"
+
+# from: LibreOffice
+#: gtk/gtkprintunixdialog.c:748
+msgid "_Print"
+msgstr "Wydurkuj"
+
+# from: LibreOffice
+#: gtk/gtkrecentchooserdefault.c:1707
+msgid "_Clear List"
+msgstr "Wysnoż lista"
+
+# from: LibreOffice
+#: gtk/gtksearchentry.c:371
+msgid "Search"
+msgstr "Szukej"
+
+# from: Firefox
+#. Translators: This string is used to mark left/right variants of modifier
+#. * keys in the shortcut window (e.g. Control_L vs Control_R). Please keep
+#. * this string very short, ideally just a single character, since it will
+#. * be rendered as part of the key.
+#.
+#: gtk/gtkshortcutlabel.c:80
+msgctxt "keyboard side marker"
+msgid "L"
+msgstr "b"
+
+# from: LibreOffice
+#. Translators: This string is used to mark left/right variants of modifier
+#. * keys in the shortcut window (e.g. Control_L vs Control_R). Please keep
+#. * this string very short, ideally just a single character, since it will
+#. * be rendered as part of the key.
+#.
+#: gtk/gtkshortcutlabel.c:93
+msgctxt "keyboard side marker"
+msgid "R"
+msgstr "P"
+
+# from: LibreOffice
+#: gtk/gtkshortcutssection.c:451
+msgid "_Show All"
+msgstr "Pokoż wszyjske"
+
+# from: Firefox
+#: gtk/gtkshortcutswindow.c:929
+msgid "Shortcuts"
+msgstr "Skrōty"
+
+# from: Firefox
+#: gtk/gtkshortcutswindow.c:988
+msgid "Search Shortcuts"
+msgstr "Skrōty szukanio"
+
+# from: LibreOffice
+#: gtk/inspector/action-editor.c:302 gtk/inspector/actions.ui:82
+#: gtk/inspector/css-node-tree.ui:78 gtk/inspector/misc-info.ui:102
+msgid "State"
+msgstr "Sztand"
+
+# from: LibreOffice
+#: gtk/inspector/actions.ui:30 gtk/inspector/general.ui:264
+#: gtk/ui/gtkplacesview.ui:92
+msgid "Prefix"
+msgstr "Prefiks"
+
+# from: Firefox
+#: gtk/inspector/actions.ui:56
+msgid "Enabled"
+msgstr "Załōnczōne"
+
+# from: LibreOffice
+#: gtk/inspector/css-node-tree.ui:52
+msgid "ID"
+msgstr "Idyntyfikatōr"
+
+# from: LibreOffice
+#: gtk/inspector/css-node-tree.ui:125 gtk/inspector/prop-list.ui:50
+#: gtk/ui/gtkcoloreditor.ui:320
+msgid "Value"
+msgstr "Werta"
+
+# from: LibreOffice
+#: gtk/inspector/general.c:334
+msgctxt "GL version"
+msgid "None"
+msgstr "Brak"
+
+# from: LibreOffice
+#: gtk/inspector/general.c:335
+msgctxt "GL vendor"
+msgid "None"
+msgstr "Brak"
+
+# from: LibreOffice
+#: gtk/inspector/general.ui:522
+msgid "Display"
+msgstr "Ôbroz"
+
+# from: LibreOffice
+#: gtk/inspector/gestures.c:129
+msgctxt "event phase"
+msgid "None"
+msgstr "Brak"
+
+# from: LibreOffice
+#: gtk/inspector/gestures.c:132
+msgctxt "event phase"
+msgid "Target"
+msgstr "Cyl"
+
+# from: LibreOffice
+#: gtk/inspector/menu.ui:39 gtk/inspector/prop-editor.c:1385
+msgid "Action"
+msgstr "Akcyjo"
+
+# from: LibreOffice
+#: gtk/inspector/menu.ui:52
+msgid "Target"
+msgstr "Cyl"
+
+# from: LibreOffice
+#: gtk/inspector/menu.ui:65
+msgid "Icon"
+msgstr "Ikōna"
+
+# from: LibreOffice
+#: gtk/inspector/misc-info.ui:192 gtk/inspector/misc-info.ui:237
+#: gtk/inspector/misc-info.ui:453 gtk/inspector/prop-editor.c:1071
+#: gtk/inspector/prop-editor.c:1268 gtk/inspector/prop-editor.c:1393
+#: gtk/inspector/prop-editor.c:1504 gtk/inspector/window.ui:382
+msgid "Properties"
+msgstr "Włosności"
+
+# from: LibreOffice
+#: gtk/inspector/prop-editor.c:694
+msgctxt "type name"
+msgid "Unknown"
+msgstr "Niyznōmy"
+
+# from: LibreOffice
+#: gtk/inspector/prop-editor.c:1285
+msgctxt "property name"
+msgid "None"
+msgstr "Brak"
+
+# from: LibreOffice
+#: gtk/inspector/prop-editor.c:1495
+msgid "Binding:"
+msgstr "Powiōnzanie: "
+
+# from: LibreOffice
+#: gtk/inspector/prop-editor.c:1663
+msgid "Source:"
+msgstr "Zdrzōdło:"
+
+# from: LibreOffice
+#: gtk/inspector/prop-editor.c:1665
+msgid "Reset"
+msgstr "Prziwrōć"
+
+# from: LibreOffice
+#: gtk/inspector/prop-list.ui:34
+msgid "Property"
+msgstr "Włosność"
+
+# from: LibreOffice
+#: gtk/inspector/prop-list.ui:68 gtk/inspector/statistics.ui:53
+#: gtk/ui/gtkfilechooserwidget.ui:266
+msgid "Type"
+msgstr "Zorta"
+
+# from: LibreOffice
+#: gtk/inspector/prop-list.ui:86
+msgid "Attribute"
+msgstr "Atrybut"
+
+# from: LibreOffice
+#: gtk/inspector/resource-list.ui:118 gtk/inspector/signals-list.ui:63
+msgid "Count"
+msgstr "Wielość"
+
+# from: LibreOffice
+#: gtk/inspector/resource-list.ui:130 gtk/ui/gtkfilechooserwidget.ui:254
+#: gtk/ui/gtkfontchooserwidget.ui:134 gtk/ui/gtkfontchooserwidget.ui:276
+msgid "Size"
+msgstr "Miara"
+
+# from: LibreOffice
+#: gtk/inspector/resource-list.ui:163
+msgid "Name:"
+msgstr "Miano:"
+
+# from: LibreOffice
+#: gtk/inspector/resource-list.ui:187
+msgid "Type:"
+msgstr "Zorta:"
+
+# from: LibreOffice
+#: gtk/inspector/resource-list.ui:210
+msgid "Size:"
+msgstr "Srogość:"
+
+# from: LibreOffice
+#: gtk/inspector/signals-list.c:117
+msgid "Yes"
+msgstr "Tak"
+
+# from: LibreOffice
+#: gtk/inspector/size-groups.c:242
+msgid "Mode"
+msgstr "Tryb"
+
+# from: LibreOffice
+#: gtk/inspector/size-groups.c:252
+msgctxt "sizegroup mode"
+msgid "None"
+msgstr "Brak"
+
+# from: LibreOffice
+#: gtk/inspector/size-groups.c:253
+msgctxt "sizegroup mode"
+msgid "Horizontal"
+msgstr "Poziōmo"
+
+# from: LibreOffice
+#: gtk/inspector/size-groups.c:254
+msgctxt "sizegroup mode"
+msgid "Vertical"
+msgstr "Piōnowo"
+
+# from: LibreOffice
+#: gtk/inspector/visual.ui:382
+msgid "Animations"
+msgstr "Animacyje"
+
+# from: LibreOffice
+#: gtk/inspector/visual.ui:741
+msgid "Always"
+msgstr "Dycki"
+
+# from: Firefox
+#: gtk/inspector/visual.ui:742
+msgid "Disabled"
+msgstr "Zastawiōne"
+
+# from: LibreOffice
+#: gtk/inspector/window.ui:54 gtk/inspector/window.ui:134
+msgid "Show Details"
+msgstr "Pokoż informacyje"
+
+# from: LibreOffice
+#: gtk/inspector/window.ui:445
+msgid "Data"
+msgstr "Dane"
+
+# from: LibreOffice
+#: gtk/inspector/window.ui:528
+msgid "Visual"
+msgstr "Wizualny"
+
+# from: LibreOffice
+#: gtk/inspector/window.ui:537 gtk/ui/gtkprintunixdialog.ui:426
+msgid "General"
+msgstr "Ôgōlne"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:13
+msgctxt "OpenType layout"
+msgid "Access All Alternates"
+msgstr "Dostymp do wszyjskich alternatyw"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:22
+msgctxt "OpenType layout"
+msgid "Contextual Alternates"
+msgstr "Zmiynniki kōntekstowe"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:27
+msgctxt "OpenType layout"
+msgid "Contextual Ligatures"
+msgstr "Ligatury kōntekstowe"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:28
+msgctxt "OpenType layout"
+msgid "Centered CJK Punctuation"
+msgstr "Wypostrzodkowano interpunkcyjo CJK"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:29
+msgctxt "OpenType layout"
+msgid "Capital Spacing"
+msgstr "Ôdstympy srogich liter"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:30
+msgctxt "OpenType layout"
+msgid "Contextual Swash"
+msgstr "Kōntekstowe znaki ze szlajfōm"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:35
+msgctxt "OpenType layout"
+msgid "Discretionary Ligatures"
+msgstr "Ligatury uznaniowe"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:36
+msgctxt "OpenType layout"
+msgid "Denominators"
+msgstr "Mianowniki"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:38
+msgctxt "OpenType layout"
+msgid "Expert Forms"
+msgstr "Figury eksperckie"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:39
+msgctxt "OpenType layout"
+msgid "Final Glyph on Line Alternates"
+msgstr "Alternetywy kōńcowych glifōw w wierszu"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:45
+msgctxt "OpenType layout"
+msgid "Full Widths"
+msgstr "Połno szyrokość"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:48
+msgctxt "OpenType layout"
+msgid "Alternate Half Widths"
+msgstr "Połōwki szyrokości alternatyw"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:49
+msgctxt "OpenType layout"
+msgid "Historical Forms"
+msgstr "Figury historyczne"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:50
+msgctxt "OpenType layout"
+msgid "Horizontal Kana Alternates"
+msgstr "Poziōme alternatywy kana"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:51
+msgctxt "OpenType layout"
+msgid "Historical Ligatures"
+msgstr "Ligatury historyczne"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:52
+msgctxt "OpenType layout"
+msgid "Hangul"
+msgstr "Hangul"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:54
+msgctxt "OpenType layout"
+msgid "Half Widths"
+msgstr "Połōwki szyrokości"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:57
+msgctxt "OpenType layout"
+msgid "Italics"
+msgstr "Kursywa"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:58
+msgctxt "OpenType layout"
+msgid "Justification Alternates"
+msgstr "Alternatywy justowanio"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:59
+msgctxt "OpenType layout"
+msgid "JIS78 Forms"
+msgstr "Figury JIS78"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:60
+msgctxt "OpenType layout"
+msgid "JIS83 Forms"
+msgstr "Figury JIS83"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:61
+msgctxt "OpenType layout"
+msgid "JIS90 Forms"
+msgstr "Figury JIS90"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:62
+msgctxt "OpenType layout"
+msgid "JIS2004 Forms"
+msgstr "Figury JIS2004"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:63
+msgctxt "OpenType layout"
+msgid "Kerning"
+msgstr "Kerning"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:64
+msgctxt "OpenType layout"
+msgid "Left Bounds"
+msgstr "Lewe granice"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:65
+msgctxt "OpenType layout"
+msgid "Standard Ligatures"
+msgstr "Sztandardowe ligatury"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:67
+msgctxt "OpenType layout"
+msgid "Lining Figures"
+msgstr "Cyfry linijowe"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:74
+msgctxt "OpenType layout"
+msgid "Mathematical Greek"
+msgstr "Matymatyczne litery grecke"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:77
+msgctxt "OpenType layout"
+msgid "Alternate Annotation Forms"
+msgstr "Alternatywy figur przipisōw"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:78
+msgctxt "OpenType layout"
+msgid "NLC Kanji Forms"
+msgstr "Figury kanji NLC"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:80
+msgctxt "OpenType layout"
+msgid "Numerators"
+msgstr "Liczniki"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:81
+msgctxt "OpenType layout"
+msgid "Oldstyle Figures"
+msgstr "Cyfry w starym stylu"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:82
+msgctxt "OpenType layout"
+msgid "Optical Bounds"
+msgstr "Granice wizualne"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:83
+msgctxt "OpenType layout"
+msgid "Ordinals"
+msgstr "Liczebniki porzōndkowe"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:84
+msgctxt "OpenType layout"
+msgid "Ornaments"
+msgstr "Elymynta dekoracyjne"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:87
+msgctxt "OpenType layout"
+msgid "Proportional Kana"
+msgstr "Proporcjōnalno kana"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:93
+msgctxt "OpenType layout"
+msgid "Proportional Widths"
+msgstr "Proporcjōnalne szyrokości"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:94
+msgctxt "OpenType layout"
+msgid "Quarter Widths"
+msgstr "Ćwiartki szyrokości"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:100
+msgctxt "OpenType layout"
+msgid "Right Bounds"
+msgstr "Prawe granice"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:103
+msgctxt "OpenType layout"
+msgid "Ruby Notation Forms"
+msgstr "Figury ruby"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:105
+msgctxt "OpenType layout"
+msgid "Stylistic Alternates"
+msgstr "Alternatywy stylistyczne"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:106
+msgctxt "OpenType layout"
+msgid "Scientific Inferiors"
+msgstr "Spodnie znaki naukowe"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:109
+msgctxt "OpenType layout"
+msgid "Simplified Forms"
+msgstr "Figury uproszczōne"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:132
+msgctxt "OpenType layout"
+msgid "Subscript"
+msgstr "Indeks spodni"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:133
+msgctxt "OpenType layout"
+msgid "Superscript"
+msgstr "Indeks wiyrchni"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:134
+msgctxt "OpenType layout"
+msgid "Swash"
+msgstr "Znak ze szlajfōm"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:135
+msgctxt "OpenType layout"
+msgid "Titling"
+msgstr "Tytułowanie"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:137
+msgctxt "OpenType layout"
+msgid "Traditional Name Forms"
+msgstr "Tradycyjne figury mianōw"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:139
+msgctxt "OpenType layout"
+msgid "Traditional Forms"
+msgstr "Tradycyjne figury"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:140
+msgctxt "OpenType layout"
+msgid "Third Widths"
+msgstr "Tercyje szyrokości"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:141
+msgctxt "OpenType layout"
+msgid "Unicase"
+msgstr "Jednako srogość cech"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:142
+msgctxt "OpenType layout"
+msgid "Alternate Vertical Metrics"
+msgstr "Miary piōnowych alternatyw"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:145
+msgctxt "OpenType layout"
+msgid "Alternate Vertical Half Metrics"
+msgstr "Miary połōwek piōnowych alternatyw"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:147
+msgctxt "OpenType layout"
+msgid "Vertical Kana Alternates"
+msgstr "Piōnowe alternatywy kana"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:148
+msgctxt "OpenType layout"
+msgid "Vertical Kerning"
+msgstr "Piōnowy kerning"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:149
+msgctxt "OpenType layout"
+msgid "Proportional Alternate Vertical Metrics"
+msgstr "Miary proporcjōnalnych piōnowych alternatyw"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:150
+msgctxt "OpenType layout"
+msgid "Vertical Alternates and Rotation"
+msgstr "Piōnowe alternatywy i rotacyjo"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:151
+msgctxt "OpenType layout"
+msgid "Vertical Alternates for Rotation"
+msgstr "Piōnowe alternatywy dlo rotacyje"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:152
+msgctxt "OpenType layout"
+msgid "Slashed Zero"
+msgstr "Przekryślōne zero"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:6
+msgctxt "paper size"
+msgid "A0"
+msgstr "A0"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:8
+msgctxt "paper size"
+msgid "A1"
+msgstr "A1"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:9
+msgctxt "paper size"
+msgid "A10"
+msgstr "A10"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:12
+msgctxt "paper size"
+msgid "A2"
+msgstr "A2"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:16
+msgctxt "paper size"
+msgid "A3"
+msgstr "A3"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:23
+msgctxt "paper size"
+msgid "A4"
+msgstr "A4"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:33
+msgctxt "paper size"
+msgid "A5"
+msgstr "A5"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:35
+msgctxt "paper size"
+msgid "A6"
+msgstr "A6"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:36
+msgctxt "paper size"
+msgid "A7"
+msgstr "A7"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:37
+msgctxt "paper size"
+msgid "A8"
+msgstr "A8"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:38
+msgctxt "paper size"
+msgid "A9"
+msgstr "A9"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:44
+msgctxt "paper size"
+msgid "B4"
+msgstr "B4"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:45
+msgctxt "paper size"
+msgid "B5"
+msgstr "B5"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:65
+msgctxt "paper size"
+msgid "DL Envelope"
+msgstr "Koperta DL"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:117
+msgctxt "paper size"
+msgid "Arch A"
+msgstr "Arch A"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:118
+msgctxt "paper size"
+msgid "Arch B"
+msgstr "Arch B"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:119
+msgctxt "paper size"
+msgid "Arch C"
+msgstr "Arch C"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:120
+msgctxt "paper size"
+msgid "Arch D"
+msgstr "Arch D"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:121
+msgctxt "paper size"
+msgid "Arch E"
+msgstr "Arch E"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:123
+msgctxt "paper size"
+msgid "c"
+msgstr "n"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:125
+msgctxt "paper size"
+msgid "d"
+msgstr "j"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:126
+msgctxt "paper size"
+msgid "e"
+msgstr "B"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:129
+msgctxt "paper size"
+msgid "Executive"
+msgstr "Executive"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:130
+msgctxt "paper size"
+msgid "f"
+msgstr "f"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:141
+msgctxt "paper size"
+msgid "Tabloid"
+msgstr "Tabloid"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:142
+msgctxt "paper size"
+msgid "US Legal"
+msgstr "US Legal"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:144
+msgctxt "paper size"
+msgid "US Letter"
+msgstr "US Letter"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:148
+msgctxt "paper size"
+msgid "#10 Envelope"
+msgstr "Koperta #10"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:149
+msgctxt "paper size"
+msgid "#11 Envelope"
+msgstr "Koperta #11"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:150
+msgctxt "paper size"
+msgid "#12 Envelope"
+msgstr "Koperta #12"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:151
+msgctxt "paper size"
+msgid "#14 Envelope"
+msgstr "Koperta #14"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:152
+msgctxt "paper size"
+msgid "#9 Envelope"
+msgstr "Koperta #9"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:155
+msgctxt "paper size"
+msgid "Quarto"
+msgstr "Quarto"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:164
+msgctxt "paper size"
+msgid "Italian Envelope"
+msgstr "Koperta italijańsko"
+
+# from: LibreOffice
+#: gtk/script-names.c:18
+msgctxt "Script"
+msgid "Arabic"
+msgstr "Arabski"
+
+# from: LibreOffice
+#: gtk/script-names.c:19
+msgctxt "Script"
+msgid "Armenian"
+msgstr "armyńske"
+
+# from: LibreOffice
+#: gtk/script-names.c:20
+msgctxt "Script"
+msgid "Bengali"
+msgstr "byngalske"
+
+# from: LibreOffice
+#: gtk/script-names.c:21
+msgctxt "Script"
+msgid "Bopomofo"
+msgstr "bopomofo"
+
+# from: LibreOffice
+#: gtk/script-names.c:22
+msgctxt "Script"
+msgid "Cherokee"
+msgstr "czirokeske"
+
+# from: LibreOffice
+#: gtk/script-names.c:23
+msgctxt "Script"
+msgid "Coptic"
+msgstr "Koptyjski"
+
+# from: LibreOffice
+#: gtk/script-names.c:24
+msgctxt "Script"
+msgid "Cyrillic"
+msgstr "cyrylica"
+
+# from: LibreOffice
+#: gtk/script-names.c:25
+msgctxt "Script"
+msgid "Deseret"
+msgstr "deseret"
+
+# from: LibreOffice
+#: gtk/script-names.c:26
+msgctxt "Script"
+msgid "Devanagari"
+msgstr "dewanagari"
+
+# from: LibreOffice
+#: gtk/script-names.c:27
+msgctxt "Script"
+msgid "Ethiopic"
+msgstr "etiopske"
+
+# from: LibreOffice
+#: gtk/script-names.c:28
+msgctxt "Script"
+msgid "Georgian"
+msgstr "Gruziński"
+
+# from: LibreOffice
+#: gtk/script-names.c:29
+msgctxt "Script"
+msgid "Gothic"
+msgstr "gotycke"
+
+# from: LibreOffice
+#: gtk/script-names.c:30
+msgctxt "Script"
+msgid "Greek"
+msgstr "Grecki"
+
+# from: LibreOffice
+#: gtk/script-names.c:31
+msgctxt "Script"
+msgid "Gujarati"
+msgstr "Gudżarati"
+
+# from: LibreOffice
+#: gtk/script-names.c:32
+msgctxt "Script"
+msgid "Gurmukhi"
+msgstr "gurmukhi"
+
+# from: LibreOffice
+#: gtk/script-names.c:34
+msgctxt "Script"
+msgid "Hangul"
+msgstr "Hangul"
+
+# from: LibreOffice
+#: gtk/script-names.c:35
+msgctxt "Script"
+msgid "Hebrew"
+msgstr "Hebrajski"
+
+# from: LibreOffice
+#: gtk/script-names.c:36
+msgctxt "Script"
+msgid "Hiragana"
+msgstr "hiragana"
+
+# from: LibreOffice
+#: gtk/script-names.c:37
+msgctxt "Script"
+msgid "Kannada"
+msgstr "Kannada"
+
+# from: LibreOffice
+#: gtk/script-names.c:38
+msgctxt "Script"
+msgid "Katakana"
+msgstr "katakana"
+
+# from: LibreOffice
+#: gtk/script-names.c:39
+msgctxt "Script"
+msgid "Khmer"
+msgstr "Khmerski"
+
+# from: LibreOffice
+#: gtk/script-names.c:40
+msgctxt "Script"
+msgid "Lao"
+msgstr "Laotański"
+
+# from: LibreOffice
+#: gtk/script-names.c:41
+msgctxt "Script"
+msgid "Latin"
+msgstr "Łaciński"
+
+# from: LibreOffice
+#: gtk/script-names.c:42
+msgctxt "Script"
+msgid "Malayalam"
+msgstr "Malajalam"
+
+# from: LibreOffice
+#: gtk/script-names.c:43
+msgctxt "Script"
+msgid "Mongolian"
+msgstr "mōngolske"
+
+# from: LibreOffice
+#: gtk/script-names.c:44
+msgctxt "Script"
+msgid "Myanmar"
+msgstr "birmańske"
+
+# from: LibreOffice
+#: gtk/script-names.c:45
+msgctxt "Script"
+msgid "Ogham"
+msgstr "ogamiczne"
+
+# from: LibreOffice
+#: gtk/script-names.c:46
+msgctxt "Script"
+msgid "Old Italic"
+msgstr "staroitalijańske"
+
+# from: LibreOffice
+#: gtk/script-names.c:48
+msgctxt "Script"
+msgid "Runic"
+msgstr "runiczne"
+
+# from: LibreOffice
+#: gtk/script-names.c:49
+msgctxt "Script"
+msgid "Sinhala"
+msgstr "Syngaleski"
+
+# from: LibreOffice
+#: gtk/script-names.c:50
+msgctxt "Script"
+msgid "Syriac"
+msgstr "syryjske"
+
+# from: LibreOffice
+#: gtk/script-names.c:51
+msgctxt "Script"
+msgid "Tamil"
+msgstr "Tamilski"
+
+# from: LibreOffice
+#: gtk/script-names.c:52
+msgctxt "Script"
+msgid "Telugu"
+msgstr "Telugu"
+
+# from: LibreOffice
+#: gtk/script-names.c:53
+msgctxt "Script"
+msgid "Thaana"
+msgstr "taana"
+
+# from: LibreOffice
+#: gtk/script-names.c:54
+msgctxt "Script"
+msgid "Thai"
+msgstr "Tajski"
+
+# from: LibreOffice
+#: gtk/script-names.c:55
+msgctxt "Script"
+msgid "Tibetan"
+msgstr "tybetańske"
+
+# from: LibreOffice
+#: gtk/script-names.c:58
+msgctxt "Script"
+msgid "Tagalog"
+msgstr "Tagalog"
+
+# from: LibreOffice
+#: gtk/script-names.c:59
+msgctxt "Script"
+msgid "Hanunoo"
+msgstr "hanunō’o"
+
+# from: LibreOffice
+#: gtk/script-names.c:60
+msgctxt "Script"
+msgid "Buhid"
+msgstr "buhid"
+
+# from: LibreOffice
+#: gtk/script-names.c:61
+msgctxt "Script"
+msgid "Tagbanwa"
+msgstr "tagbanwa"
+
+# from: LibreOffice
+#: gtk/script-names.c:64
+msgctxt "Script"
+msgid "Limbu"
+msgstr "Limbu"
+
+# from: LibreOffice
+#: gtk/script-names.c:65
+msgctxt "Script"
+msgid "Osmanya"
+msgstr "osmanya"
+
+# from: LibreOffice
+#: gtk/script-names.c:66
+msgctxt "Script"
+msgid "Shavian"
+msgstr "shawa"
+
+# from: LibreOffice
+#: gtk/script-names.c:68
+msgctxt "Script"
+msgid "Tai Le"
+msgstr "tai le"
+
+# from: LibreOffice
+#: gtk/script-names.c:69
+msgctxt "Script"
+msgid "Ugaritic"
+msgstr "ugarycke"
+
+# from: LibreOffice
+#: gtk/script-names.c:70
+msgctxt "Script"
+msgid "New Tai Lue"
+msgstr "nowe tai lue"
+
+# from: LibreOffice
+#: gtk/script-names.c:71
+msgctxt "Script"
+msgid "Buginese"
+msgstr "bugińske"
+
+# from: LibreOffice
+#: gtk/script-names.c:72
+msgctxt "Script"
+msgid "Glagolitic"
+msgstr "głagolica"
+
+# from: LibreOffice
+#: gtk/script-names.c:73
+msgctxt "Script"
+msgid "Tifinagh"
+msgstr "tifinagh (berberskie)"
+
+# from: LibreOffice
+#: gtk/script-names.c:74
+msgctxt "Script"
+msgid "Syloti Nagri"
+msgstr "syloti nagri"
+
+# from: LibreOffice
+#: gtk/script-names.c:75
+msgctxt "Script"
+msgid "Old Persian"
+msgstr "staroperske"
+
+# from: LibreOffice
+#: gtk/script-names.c:76
+msgctxt "Script"
+msgid "Kharoshthi"
+msgstr "charosti"
+
+# from: LibreOffice
+#: gtk/script-names.c:77
+msgctxt "Script"
+msgid "Unknown"
+msgstr "Niyznōmy"
+
+# from: LibreOffice
+#: gtk/script-names.c:78
+msgctxt "Script"
+msgid "Balinese"
+msgstr "balijske"
+
+# from: LibreOffice
+#: gtk/script-names.c:79
+msgctxt "Script"
+msgid "Cuneiform"
+msgstr "klinowe"
+
+# from: LibreOffice
+#: gtk/script-names.c:80
+msgctxt "Script"
+msgid "Phoenician"
+msgstr "fynicke"
+
+# from: LibreOffice
+#: gtk/script-names.c:83
+msgctxt "Script"
+msgid "Kayah Li"
+msgstr "kayah li"
+
+# from: LibreOffice
+#: gtk/script-names.c:84
+msgctxt "Script"
+msgid "Lepcha"
+msgstr "lepcza"
+
+# from: LibreOffice
+#: gtk/script-names.c:85
+msgctxt "Script"
+msgid "Rejang"
+msgstr "rejang"
+
+# from: LibreOffice
+#: gtk/script-names.c:86
+msgctxt "Script"
+msgid "Sundanese"
+msgstr "sundajske"
+
+# from: LibreOffice
+#: gtk/script-names.c:87
+msgctxt "Script"
+msgid "Saurashtra"
+msgstr "saurasztryjske"
+
+# from: LibreOffice
+#: gtk/script-names.c:88
+msgctxt "Script"
+msgid "Cham"
+msgstr "czamske"
+
+# from: LibreOffice
+#: gtk/script-names.c:89
+msgctxt "Script"
+msgid "Ol Chiki"
+msgstr "ol ciki"
+
+# from: LibreOffice
+#: gtk/script-names.c:90
+msgctxt "Script"
+msgid "Vai"
+msgstr "vai"
+
+# from: LibreOffice
+#: gtk/script-names.c:91
+msgctxt "Script"
+msgid "Carian"
+msgstr "karyjske"
+
+# from: LibreOffice
+#: gtk/script-names.c:92
+msgctxt "Script"
+msgid "Lycian"
+msgstr "likijske"
+
+# from: LibreOffice
+#: gtk/script-names.c:93
+msgctxt "Script"
+msgid "Lydian"
+msgstr "lidyjske"
+
+# from: LibreOffice
+#: gtk/script-names.c:94
+msgctxt "Script"
+msgid "Avestan"
+msgstr "awestyjske"
+
+# from: LibreOffice
+#: gtk/script-names.c:95
+msgctxt "Script"
+msgid "Bamum"
+msgstr "bamun"
+
+# from: LibreOffice
+#: gtk/script-names.c:96
+msgctxt "Script"
+msgid "Egyptian Hieroglyphs"
+msgstr "hieroglify egipske"
+
+# from: LibreOffice
+#: gtk/script-names.c:97
+msgctxt "Script"
+msgid "Imperial Aramaic"
+msgstr "aramejske imperialne"
+
+# from: LibreOffice
+#: gtk/script-names.c:98
+msgctxt "Script"
+msgid "Inscriptional Pahlavi"
+msgstr "pahlawi inskrypcyjne"
+
+# from: LibreOffice
+#: gtk/script-names.c:99
+msgctxt "Script"
+msgid "Inscriptional Parthian"
+msgstr "partyjske inskrypcyjne"
+
+# from: LibreOffice
+#: gtk/script-names.c:100
+msgctxt "Script"
+msgid "Javanese"
+msgstr "jawajske"
+
+# from: LibreOffice
+#: gtk/script-names.c:101
+msgctxt "Script"
+msgid "Kaithi"
+msgstr "kaithi"
+
+# from: LibreOffice
+#: gtk/script-names.c:102
+msgctxt "Script"
+msgid "Lisu"
+msgstr "lisu"
+
+# from: LibreOffice
+#: gtk/script-names.c:103
+msgctxt "Script"
+msgid "Meetei Mayek"
+msgstr "manipuri"
+
+# from: LibreOffice
+#: gtk/script-names.c:104
+msgctxt "Script"
+msgid "Old South Arabian"
+msgstr "staroarabske połedniowe"
+
+# from: LibreOffice
+#: gtk/script-names.c:105
+msgctxt "Script"
+msgid "Old Turkic"
+msgstr "staroturecke"
+
+# from: LibreOffice
+#: gtk/script-names.c:106
+msgctxt "Script"
+msgid "Samaritan"
+msgstr "samarytańske"
+
+# from: LibreOffice
+#: gtk/script-names.c:107
+msgctxt "Script"
+msgid "Tai Tham"
+msgstr "lana"
+
+# from: LibreOffice
+#: gtk/script-names.c:108
+msgctxt "Script"
+msgid "Tai Viet"
+msgstr "tai viet"
+
+# from: LibreOffice
+#: gtk/script-names.c:109
+msgctxt "Script"
+msgid "Batak"
+msgstr "batacke"
+
+# from: LibreOffice
+#: gtk/script-names.c:110
+msgctxt "Script"
+msgid "Brahmi"
+msgstr "brahmi"
+
+# from: LibreOffice
+#: gtk/script-names.c:111
+msgctxt "Script"
+msgid "Mandaic"
+msgstr "mandejske"
+
+# from: LibreOffice
+#: gtk/script-names.c:112
+msgctxt "Script"
+msgid "Chakma"
+msgstr "czakma"
+
+# from: LibreOffice
+#: gtk/script-names.c:113
+msgctxt "Script"
+msgid "Meroitic Cursive"
+msgstr "meroicke (kursywa)"
+
+# from: LibreOffice
+#: gtk/script-names.c:114
+msgctxt "Script"
+msgid "Meroitic Hieroglyphs"
+msgstr "hieroglify meroicke"
+
+# from: LibreOffice
+#: gtk/script-names.c:115
+msgctxt "Script"
+msgid "Miao"
+msgstr "miao"
+
+# from: LibreOffice
+#: gtk/script-names.c:116
+msgctxt "Script"
+msgid "Sharada"
+msgstr "śarada"
+
+# from: LibreOffice
+#: gtk/script-names.c:117
+msgctxt "Script"
+msgid "Sora Sompeng"
+msgstr "sorang sompeng"
+
+# from: LibreOffice
+#: gtk/script-names.c:118
+msgctxt "Script"
+msgid "Takri"
+msgstr "takri"
+
+# from: LibreOffice
+#: gtk/script-names.c:120
+msgctxt "Script"
+msgid "Caucasian Albanian"
+msgstr "albańske kaukaske"
+
+# from: LibreOffice
+#: gtk/script-names.c:121
+msgctxt "Script"
+msgid "Duployan"
+msgstr "Duployé’a"
+
+# from: LibreOffice
+#: gtk/script-names.c:122
+msgctxt "Script"
+msgid "Elbasan"
+msgstr "elbasan"
+
+# from: LibreOffice
+#: gtk/script-names.c:123
+msgctxt "Script"
+msgid "Grantha"
+msgstr "grantha"
+
+# from: LibreOffice
+#: gtk/script-names.c:124
+msgctxt "Script"
+msgid "Khojki"
+msgstr "khojki"
+
+# from: LibreOffice
+#: gtk/script-names.c:126
+msgctxt "Script"
+msgid "Linear A"
+msgstr "linearne A"
+
+# from: LibreOffice
+#: gtk/script-names.c:127
+msgctxt "Script"
+msgid "Mahajani"
+msgstr "mahajani"
+
+# from: LibreOffice
+#: gtk/script-names.c:128
+msgctxt "Script"
+msgid "Manichaean"
+msgstr "manichejske"
+
+# from: LibreOffice
+#: gtk/script-names.c:129
+msgctxt "Script"
+msgid "Mende Kikakui"
+msgstr "mende ki-ka-ku"
+
+# from: LibreOffice
+#: gtk/script-names.c:130
+msgctxt "Script"
+msgid "Modi"
+msgstr "modi"
+
+# from: LibreOffice
+#: gtk/script-names.c:131
+msgctxt "Script"
+msgid "Mro"
+msgstr "mro"
+
+# from: LibreOffice
+#: gtk/script-names.c:132
+msgctxt "Script"
+msgid "Nabataean"
+msgstr "nabatejske"
+
+# from: LibreOffice
+#: gtk/script-names.c:133
+msgctxt "Script"
+msgid "Old North Arabian"
+msgstr "staroarabske pōłnocne"
+
+# from: LibreOffice
+#: gtk/script-names.c:134
+msgctxt "Script"
+msgid "Old Permic"
+msgstr "staropermske"
+
+# from: LibreOffice
+#: gtk/script-names.c:135
+msgctxt "Script"
+msgid "Pahawh Hmong"
+msgstr "pahawh hmong"
+
+# from: LibreOffice
+#: gtk/script-names.c:136
+msgctxt "Script"
+msgid "Palmyrene"
+msgstr "palmirske"
+
+# from: LibreOffice
+#: gtk/script-names.c:137
+msgctxt "Script"
+msgid "Pau Cin Hau"
+msgstr "Pau Cin Hau"
+
+# from: LibreOffice
+#: gtk/script-names.c:138
+msgctxt "Script"
+msgid "Psalter Pahlavi"
+msgstr "pahlawi psałterzowe"
+
+# from: LibreOffice
+#: gtk/script-names.c:139
+msgctxt "Script"
+msgid "Siddham"
+msgstr "siddham"
+
+# from: LibreOffice
+#: gtk/script-names.c:140
+msgctxt "Script"
+msgid "Tirhuta"
+msgstr "tirhuta"
+
+# from: LibreOffice
+#: gtk/script-names.c:141
+msgctxt "Script"
+msgid "Warang Citi"
+msgstr "varang kshiti"
+
+# from: LibreOffice
+#: gtk/script-names.c:142
+msgctxt "Script"
+msgid "Ahom"
+msgstr "ahom"
+
+# from: LibreOffice
+#: gtk/script-names.c:143
+msgctxt "Script"
+msgid "Anatolian Hieroglyphs"
+msgstr "hieroglify anatolijske"
+
+# from: LibreOffice
+#: gtk/script-names.c:144
+msgctxt "Script"
+msgid "Hatran"
+msgstr "hatran"
+
+# from: LibreOffice
+#: gtk/script-names.c:145
+msgctxt "Script"
+msgid "Multani"
+msgstr "multani"
+
+# from: LibreOffice
+#: gtk/script-names.c:146
+msgctxt "Script"
+msgid "Old Hungarian"
+msgstr "starowyngerske"
+
+# from: LibreOffice
+#: gtk/script-names.c:148
+msgctxt "Script"
+msgid "Adlam"
+msgstr "adlam"
+
+# from: LibreOffice
+#: gtk/script-names.c:149
+msgctxt "Script"
+msgid "Bhaiksuki"
+msgstr "bhaiksuki"
+
+# from: LibreOffice
+#: gtk/script-names.c:150
+msgctxt "Script"
+msgid "Marchen"
+msgstr "marchen"
+
+# from: LibreOffice
+#: gtk/script-names.c:151
+msgctxt "Script"
+msgid "Newa"
+msgstr "newa"
+
+# from: LibreOffice
+#: gtk/script-names.c:152
+msgctxt "Script"
+msgid "Osage"
+msgstr "osage"
+
+# from: LibreOffice
+#: gtk/script-names.c:153
+msgctxt "Script"
+msgid "Tangut"
+msgstr "tangucke"
+
+# from: LibreOffice
+#: gtk/script-names.c:154
+msgctxt "Script"
+msgid "Masaram Gondi"
+msgstr "masaram gondi"
+
+# from: LibreOffice
+#: gtk/script-names.c:155
+msgctxt "Script"
+msgid "Nushu"
+msgstr "nüshu"
+
+# from: LibreOffice
+#: gtk/script-names.c:156
+msgctxt "Script"
+msgid "Soyombo"
+msgstr "sojombo"
+
+# from: LibreOffice
+#: gtk/script-names.c:157
+msgctxt "Script"
+msgid "Zanabazar Square"
+msgstr "Dzanabadzara"
+
+# from: Firefox
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:15
+msgid "Preferences"
+msgstr "Preferyncyje"
+
+# from: LibreOffice
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:22
+msgid "Services"
+msgstr "Usugi"
+
+# from: LibreOffice
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:35
+msgid "Hide Others"
+msgstr "Skryj inksze"
+
+# from: LibreOffice
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:41
+msgid "Show All"
+msgstr "Pokoż wszyjske"
+
+# from: Firefox
+#: gtk/ui/gtkassistant.ui:68
+msgid "_Next"
+msgstr "Dalij"
+
+# from: Firefox
+#: gtk/ui/gtkassistant.ui:88
+msgid "_Back"
+msgstr "Nazod"
+
+# from: LibreOffice
+#: gtk/ui/gtkassistant.ui:107
+msgid "_Finish"
+msgstr "Skōńcz"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:180
+msgctxt "Color channel"
+msgid "A"
+msgstr "O"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:227
+msgctxt "Color channel"
+msgid "H"
+msgstr "P"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:275
+msgctxt "Color Channel"
+msgid "S"
+msgstr "D"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:285
+msgctxt "Color Channel"
+msgid "V"
+msgstr "V"
+
+# from: LibreOffice
+#: gtk/ui/gtkemojichooser.ui:158 gtk/ui/gtkemojichooser.ui:317
+msgid "Symbols"
+msgstr "Symbole"
+
+# from: LibreOffice
+#: gtk/ui/gtkemojichooser.ui:173 gtk/ui/gtkemojichooser.ui:332
+msgid "Flags"
+msgstr "Fany"
+
+# from: LibreOffice
+#: gtk/ui/gtkfilechooserwidget.ui:476
+msgid "Folder Name"
+msgstr "Miano katalogu"
+
+# from: LibreOffice
+#: gtk/ui/gtkpagesetupunixdialog.ui:80 gtk/ui/gtkprintunixdialog.ui:747
+msgid "_Paper size:"
+msgstr "Srogość papiōru:"
+
+# from: LibreOffice
+#: gtk/ui/gtkpagesetupunixdialog.ui:122
+msgid "_Orientation:"
+msgstr "Ôriyntacyjo: "
+
+# from: LibreOffice
+#: gtk/ui/gtkpagesetupunixdialog.ui:152 gtk/ui/gtkprintunixdialog.ui:794
+msgid "Portrait"
+msgstr "Piōnowo"
+
+# from: LibreOffice
+#: gtk/ui/gtkpagesetupunixdialog.ui:224 gtk/ui/gtkprintunixdialog.ui:795
+msgid "Landscape"
+msgstr "Poziōmo"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:112
+msgid "Printer"
+msgstr "Durkarka"
+
+# from: LibreOffice
+#. this is the header for the printer status column in the print dialog
+#: gtk/ui/gtkprintunixdialog.ui:134
+msgid "Status"
+msgstr "Sztand"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:181
+msgid "Range"
+msgstr "Zakres"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:201
+msgid "_All Pages"
+msgstr "Wszyjske strōny"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:233
+msgid "Se_lection"
+msgstr "Zaznaczynie"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:249
+msgid "Pag_es:"
+msgstr "Strōny:"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:276
+msgid "Pages"
+msgstr "Strōny"
+
+# from: Firefox
+#: gtk/ui/gtkprintunixdialog.ui:311
+msgid "Copies"
+msgstr "Kopije"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:361
+msgid "C_ollate"
+msgstr "Porōwnej"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:570
+msgid "All sheets"
+msgstr "Wszyjske archy"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:649
+msgid "Paper"
+msgstr "Papiōr"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:776
+msgid "Or_ientation:"
+msgstr "Ôriyntacyjo: "
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:967
+msgid "Print Document"
+msgstr "Wydurk dokumyntu"
+
+# from: LibreOffice
+#. this is the label used for the option in the print dialog that controls the front cover page.
+#: gtk/ui/gtkprintunixdialog.ui:1115
+msgid "Be_fore:"
+msgstr "Przed:"
+
+# from: LibreOffice
+#. this is the label used for the option in the print dialog that controls the back cover page.
+#: gtk/ui/gtkprintunixdialog.ui:1139
+msgid "_After:"
+msgstr "Po:"
+
+# from: LibreOffice
+#. This will appear as a tab label in the print dialog.
+#: gtk/ui/gtkprintunixdialog.ui:1247
+msgid "Color"
+msgstr "Farba"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:1313
+msgid "Advanced"
+msgstr "Rozszyrzōne"
+
+# from: LibreOffice
+#: modules/printbackends/cups/gtkprintbackendcups.c:1160
+#: modules/printbackends/cups/gtkprintbackendcups.c:1477
+msgid "Password:"
+msgstr "Hasło:"
+
+# from: LibreOffice
+#: modules/printbackends/cups/gtkprintbackendcups.c:1462
+msgid "Domain:"
+msgstr "Dōmyna:"
+
+# from: LibreOffice
+#: modules/printbackends/cups/gtkprintbackendcups.c:4659
+msgctxt "printing option"
+msgid "Resolution"
+msgstr "Rozdzielczość"
+
+# from: LibreOffice
+#: modules/printbackends/cups/gtkprintbackendcups.c:5769
+msgctxt "cover page"
+msgid "None"
+msgstr "Brak"
+
+# from: LibreOffice
+#: modules/printbackends/cups/gtkprintbackendcups.c:5773
+msgctxt "cover page"
+msgid "Standard"
+msgstr "Sztandardowe"
+
+# from: LibreOffice
+#. Translators, this is the label used for the option in the print
+#. * dialog that controls the front cover page.
+#.
+#: modules/printbackends/cups/gtkprintbackendcups.c:5846
+msgctxt "printer option"
+msgid "Before"
+msgstr "Przed"
+
+# from: LibreOffice
+#. Translators, this is the label used for the option in the print
+#. * dialog that controls the back cover page.
+#.
+#: modules/printbackends/cups/gtkprintbackendcups.c:5861
+msgctxt "printer option"
+msgid "After"
+msgstr "Po"
+
+# from: LibreOffice
+#: modules/printbackends/file/gtkprintbackendfile.c:663
+msgid "SVG"
+msgstr "SVG"
+
+# from: LibreOffice
+#: modules/printbackends/file/gtkprintbackendfile.c:676
+#: modules/printbackends/test/gtkprintbackendtest.c:501
+msgid "Pages per _sheet:"
+msgstr "Strōn na archa:"
+
+# from: LibreOffice
+#: modules/printbackends/file/gtkprintbackendfile.c:735
+msgid "File"
+msgstr "Zbiōr"
+
+# from: LibreOffice
+#. SUN_BRANDING
+#: modules/printbackends/papi/gtkprintbackendpapi.c:814
+msgid "unknown"
+msgstr "niyznōme"

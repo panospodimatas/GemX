@@ -1,0 +1,27 @@
+# glib in cnr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cnr\n"
+
+# from: KDE Dolphin
+#: gio/gio-tool-list.c:38 gio/gio-tool-tree.c:34
+msgid "Show hidden files"
+msgstr "Prikaži skrivene fajlove"
+
+# from: KDE KIO
+#: gio/gio-tool-mount.c:67
+msgid "Unmount"
+msgstr "Demontiraj"
+
+# from: KDE KIO
+#: gio/gio-tool-mount.c:68
+msgid "Eject"
+msgstr "Izbaci"
+
+# from: KDE Dolphin
+#. Translators: A unit symbol for size formatting, showing for example: "13.0 MiB"
+#: glib/gutils.c:2870
+msgid "MiB"
+msgstr " MiB"

@@ -1,0 +1,844 @@
+# gtk3 in csb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: csb\n"
+
+# from: Firefox
+#: gdk/keyname-table.h:6846
+msgctxt "keyboard label"
+msgid "Pause"
+msgstr "Paùza"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6851
+msgctxt "keyboard label"
+msgid "Home"
+msgstr "Domôcô starna"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6852
+msgctxt "keyboard label"
+msgid "Left"
+msgstr "Lewò"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6853
+msgctxt "keyboard label"
+msgid "Up"
+msgstr "W górã"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6854
+msgctxt "keyboard label"
+msgid "Right"
+msgstr "Prawò"
+
+# from: KDE KIO
+#: gdk/keyname-table.h:6880
+msgctxt "keyboard label"
+msgid "Delete"
+msgstr "Rëmôj"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6903
+msgctxt "keyboard label"
+msgid "Tools"
+msgstr "Nôrzãdza"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6907
+msgctxt "keyboard label"
+msgid "Forward"
+msgstr "W przódk"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6908
+msgctxt "keyboard label"
+msgid "Back"
+msgstr "Nazôd"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkcellaccessible.c:259
+msgctxt "Action name"
+msgid "Edit"
+msgstr "Edicëjô"
+
+# from: KDE Dolphin
+#: gtk/a11y/gtkcolorswatchaccessible.c:148
+msgctxt "Action name"
+msgid "Select"
+msgstr "Wëbierzë"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:57 gtk/deprecated/gtkstock.c:351
+msgctxt "Stock label"
+msgid "_Clear"
+msgstr "Wëczëszczë"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:58 gtk/deprecated/gtkstock.c:352
+msgctxt "Stock label"
+msgid "_Close"
+msgstr "Zamkni"
+
+# from: Firefox
+#: gtk/a11y/gtkimageaccessible.c:61 gtk/gtkheaderbar.c:439 gtk/gtkwindow.c:9321
+msgid "Restore"
+msgstr "Doprowadzë nazôd"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:62 gtk/deprecated/gtkstock.c:355
+msgctxt "Stock label"
+msgid "_Copy"
+msgstr "Kòpérëjë"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:63 gtk/deprecated/gtkstock.c:356
+msgctxt "Stock label"
+msgid "Cu_t"
+msgstr "Wëtni"
+
+# from: KDE KIO
+#: gtk/a11y/gtkimageaccessible.c:64 gtk/deprecated/gtkstock.c:357
+msgctxt "Stock label"
+msgid "_Delete"
+msgstr "Rëmôj"
+
+# from: KDE KIO
+#. KEEP IN SYNC with gtkiconfactory.c stock icons, when appropriate
+#: gtk/a11y/gtkimageaccessible.c:66 gtk/deprecated/gtkstock.c:337
+msgctxt "Stock label"
+msgid "Information"
+msgstr "Wëdowiédzô"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:70 gtk/deprecated/gtkstock.c:362
+msgctxt "Stock label"
+msgid "_File"
+msgstr "Lopk"
+
+# from: KDE Frameworks
+#. This is a navigation label as in "go to the bottom of the page"
+#: gtk/a11y/gtkimageaccessible.c:75 gtk/deprecated/gtkstock.c:369
+msgctxt "Stock label, navigation"
+msgid "_Bottom"
+msgstr "Dół"
+
+# from: KDE Frameworks
+#. This is a navigation label as in "go to the top of the page"
+#: gtk/a11y/gtkimageaccessible.c:78 gtk/deprecated/gtkstock.c:375
+msgctxt "Stock label, navigation"
+msgid "_Top"
+msgstr "Góra"
+
+# from: KDE Frameworks
+#. This is a navigation label as in "go back"
+#: gtk/a11y/gtkimageaccessible.c:79 gtk/deprecated/gtkstock.c:377
+msgctxt "Stock label, navigation"
+msgid "_Back"
+msgstr "Nazôd"
+
+# from: KDE Frameworks
+#. This is a navigation label as in "go forward"
+#: gtk/a11y/gtkimageaccessible.c:81 gtk/deprecated/gtkstock.c:381
+msgctxt "Stock label, navigation"
+msgid "_Forward"
+msgstr "W przódk"
+
+# from: KDE Frameworks
+#. This is a navigation label as in "go up"
+#: gtk/a11y/gtkimageaccessible.c:82 gtk/deprecated/gtkstock.c:383
+msgctxt "Stock label, navigation"
+msgid "_Up"
+msgstr "W górã"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:84 gtk/deprecated/gtkstock.c:385
+msgctxt "Stock label"
+msgid "_Help"
+msgstr "Pòmòc"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:85 gtk/deprecated/gtkstock.c:386
+msgctxt "Stock label"
+msgid "_Home"
+msgstr "Domôcô starna"
+
+# from: KDE Frameworks
+#. This is about text justification, "left-justified text"
+#: gtk/a11y/gtkimageaccessible.c:91 gtk/deprecated/gtkstock.c:398
+msgctxt "Stock label"
+msgid "_Left"
+msgstr "Lewò"
+
+# from: KDE Frameworks
+#. This is about text justification, "right-justified text"
+#: gtk/a11y/gtkimageaccessible.c:92 gtk/deprecated/gtkstock.c:400
+msgctxt "Stock label"
+msgid "_Right"
+msgstr "Prawò"
+
+# from: KDE Frameworks
+#. Media label, as in "fast forward"
+#: gtk/a11y/gtkimageaccessible.c:94 gtk/deprecated/gtkstock.c:403
+msgctxt "Stock label, media"
+msgid "_Forward"
+msgstr "W przódk"
+
+# from: Firefox
+#. Media label, as in "next song"
+#: gtk/a11y/gtkimageaccessible.c:95 gtk/deprecated/gtkstock.c:405
+msgctxt "Stock label, media"
+msgid "_Next"
+msgstr "Wprzódk"
+
+# from: Firefox
+#. Media label, as in "pause music"
+#: gtk/a11y/gtkimageaccessible.c:96 gtk/deprecated/gtkstock.c:407
+msgctxt "Stock label, media"
+msgid "P_ause"
+msgstr "Paùza"
+
+# from: Firefox
+#. Media label, as in "play music"
+#: gtk/a11y/gtkimageaccessible.c:97 gtk/deprecated/gtkstock.c:409
+msgctxt "Stock label, media"
+msgid "_Play"
+msgstr "Grajë"
+
+# from: KDE Dolphin
+#. Media label
+#: gtk/a11y/gtkimageaccessible.c:101 gtk/deprecated/gtkstock.c:417
+msgctxt "Stock label, media"
+msgid "_Stop"
+msgstr "Stop"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:103 gtk/deprecated/gtkstock.c:419
+msgctxt "Stock label"
+msgid "_New"
+msgstr "Nowi"
+
+# from: Firefox
+#: gtk/a11y/gtkimageaccessible.c:104 gtk/deprecated/gtkstock.c:422
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "Òtemkni"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:105 gtk/deprecated/gtkstock.c:432
+msgctxt "Stock label"
+msgid "_Paste"
+msgstr "Wlepi"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:107 gtk/deprecated/gtkstock.c:435
+msgctxt "Stock label"
+msgid "Print Pre_view"
+msgstr "Pòdzérk wëdrëkù"
+
+# from: KDE Dolphin
+#: gtk/a11y/gtkimageaccessible.c:108 gtk/deprecated/gtkstock.c:436
+msgctxt "Stock label"
+msgid "_Properties"
+msgstr "Swòjizna"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:109 gtk/deprecated/gtkstock.c:437
+msgctxt "Stock label"
+msgid "_Quit"
+msgstr "Zakùńczë"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:110 gtk/deprecated/gtkstock.c:438
+msgctxt "Stock label"
+msgid "_Redo"
+msgstr "Doprowôdzë nazôd"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:113 gtk/deprecated/gtkstock.c:441
+msgctxt "Stock label"
+msgid "_Revert"
+msgstr "Doprowôdzë nazôd"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:114 gtk/deprecated/gtkstock.c:442
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "Zapiszë"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:116 gtk/deprecated/gtkstock.c:444
+msgctxt "Stock label"
+msgid "Select _All"
+msgstr "Zaznaczë wszëtkò"
+
+# from: KDE Dolphin
+#. Sorting direction
+#: gtk/a11y/gtkimageaccessible.c:117 gtk/deprecated/gtkstock.c:448
+msgctxt "Stock label"
+msgid "_Ascending"
+msgstr "Roscąco"
+
+# from: KDE KIO
+#. Sorting direction
+#: gtk/a11y/gtkimageaccessible.c:118 gtk/deprecated/gtkstock.c:450
+msgctxt "Stock label"
+msgid "_Descending"
+msgstr "Malijąco"
+
+# from: KDE Dolphin
+#: gtk/a11y/gtkimageaccessible.c:120 gtk/deprecated/gtkstock.c:452
+msgctxt "Stock label"
+msgid "_Stop"
+msgstr "Stop"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:123 gtk/deprecated/gtkstock.c:458
+msgctxt "Stock label"
+msgid "_Undo"
+msgstr "Copni"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:127 gtk/deprecated/gtkstock.c:464
+msgctxt "Stock label"
+msgid "Zoom _In"
+msgstr "Zwikszë"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:128 gtk/deprecated/gtkstock.c:465
+msgctxt "Stock label"
+msgid "Zoom _Out"
+msgstr "Zmiészë"
+
+# from: KDE KIO
+#: gtk/a11y/gtkmenubuttonaccessible.c:102 gtk/inspector/window.ui:459
+msgid "Menu"
+msgstr "Menu"
+
+# from: KDE Dolphin
+#: gtk/deprecated/gtkcolorseldialog.c:191 gtk/deprecated/gtkfontsel.c:1689
+#: gtk/gtkfilechoosernative.c:545 gtk/gtkfilechoosernative.c:637
+#: gtk/gtkfilechooserwidget.c:1502 gtk/gtkfilechooserwidget.c:6578
+#: gtk/gtkmessagedialog.c:952 gtk/gtkmessagedialog.c:965
+#: gtk/gtkmountoperation.c:594 gtk/gtkpagesetupunixdialog.c:197
+#: gtk/gtkprintbackend.c:779 gtk/gtkprinteroptionwidget.c:545
+#: gtk/gtkprintunixdialog.c:674 gtk/gtkprintunixdialog.c:747
+#: gtk/gtkwindow.c:12829 gtk/inspector/css-editor.c:201
+#: gtk/ui/gtkappchooserdialog.ui:61 gtk/ui/gtkassistant.ui:125
+#: gtk/ui/gtkcolorchooserdialog.ui:34 gtk/ui/gtkfontchooserdialog.ui:31
+msgid "_Cancel"
+msgstr "Anulëjë"
+
+# from: KDE Dolphin
+#: gtk/deprecated/gtkcolorseldialog.c:195 gtk/gtkprinteroptionwidget.c:546
+#: gtk/ui/gtkappchooserdialog.ui:67 gtk/ui/gtkcolorchooserdialog.ui:40
+#: gtk/ui/gtkfontchooserdialog.ui:37
+msgid "_Select"
+msgstr "Wëbierzë"
+
+# from: KDE Frameworks
+#: gtk/deprecated/gtkcolorseldialog.c:201
+msgid "_Help"
+msgstr "Pòmòc"
+
+# from: KDE Dolphin
+#: gtk/deprecated/gtkstock.c:349
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "Anulëjë"
+
+# from: Ubuntu Ubiquity
+#: gtk/deprecated/gtkstock.c:353
+msgctxt "Stock label"
+msgid "C_onnect"
+msgstr "Sparłãczenié"
+
+# from: KDE Frameworks
+#: gtk/deprecated/gtkstock.c:361
+msgctxt "Stock label"
+msgid "_Edit"
+msgstr "Edicëjô"
+
+# from: KDE KIO
+#: gtk/deprecated/gtkstock.c:390
+msgctxt "Stock label"
+msgid "_Information"
+msgstr "Wëdowiédzô"
+
+# from: KDE Frameworks
+#: gtk/gtkaboutdialog.c:720 gtk/gtkcustompaperunixdialog.c:329
+#: gtk/gtkmessagedialog.c:948 gtk/ui/gtkassistant.ui:144
+msgid "_Close"
+msgstr "Zamkni"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9596 gtk/gtklabel.c:6688 gtk/gtktextview.c:9528
+msgid "Cu_t"
+msgstr "Wëtni"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9600 gtk/gtklabel.c:6689 gtk/gtktextview.c:9532
+msgid "_Copy"
+msgstr "Kòpérëjë"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9604 gtk/gtklabel.c:6690 gtk/gtktextview.c:9534
+msgid "_Paste"
+msgstr "Wlepi"
+
+# from: KDE KIO
+#: gtk/gtkentry.c:9607 gtk/gtkfilechooserwidget.c:1503
+#: gtk/gtkfilechooserwidget.c:2338 gtk/gtklabel.c:6692 gtk/gtktextview.c:9537
+msgid "_Delete"
+msgstr "Rëmôj"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9618 gtk/gtklabel.c:6701 gtk/gtktextview.c:9551
+msgid "Select _All"
+msgstr "Zaznaczë wszëtkò"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9807 gtk/gtktextview.c:9788
+msgid "Cut"
+msgstr "Wëtni"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9810 gtk/gtktextview.c:9791
+msgid "Copy"
+msgstr "Kòpérëjë"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9813 gtk/gtktextview.c:9794
+msgid "Paste"
+msgstr "Wlepi"
+
+# from: Firefox
+#: gtk/gtkfilechooserbutton.c:113 gtk/gtkplacessidebar.c:1112
+msgid "Desktop"
+msgstr "Pùlt"
+
+# from: Firefox
+#: gtk/gtkfilechooserdialog.c:542
+msgid "_Name"
+msgstr "Miono"
+
+# from: Firefox
+#. Open item is always present
+#: gtk/gtkfilechoosernative.c:546 gtk/gtkfilechoosernative.c:631
+#: gtk/gtkplacessidebar.c:3628 gtk/gtkplacessidebar.c:3696
+#: gtk/gtkplacesview.c:1705
+msgid "_Open"
+msgstr "Òtemkni"
+
+# from: KDE Frameworks
+#: gtk/gtkfilechoosernative.c:631 gtk/inspector/css-editor.c:202
+msgid "_Save"
+msgstr "Zapiszë"
+
+# from: KDE KIO
+#: gtk/gtkfilechooserwidget.c:2337 gtk/gtkplacessidebar.c:2744
+#: gtk/ui/gtkfilechooserwidget.ui:569
+msgid "_Rename"
+msgstr "Zmieni miono"
+
+# from: KDE KIO
+#: gtk/gtkfilechooserwidget.c:2339
+msgid "_Move to Trash"
+msgstr "Przesënié do kòsza"
+
+# from: KDE KIO
+#: gtk/gtkfilechooserwidget.c:2343
+msgid "Show _Hidden Files"
+msgstr "Wëskrzëni zataconé lopczi"
+
+# from: KDE Dolphin
+#. this is the header for the location column in the print dialog
+#: gtk/gtkfilechooserwidget.c:2629 gtk/inspector/css-node-tree.ui:141
+#: gtk/ui/gtkfilechooserwidget.ui:238 gtk/ui/gtkprintunixdialog.ui:123
+msgid "Location"
+msgstr "Pòłożenié"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:4904
+msgid "Yesterday"
+msgstr "Wczora"
+
+# from: KDE KIO
+#: gtk/gtkfilechooserwidget.c:5060 gtk/gtkfilechooserwidget.c:5249
+#: gtk/inspector/prop-editor.c:1689
+msgid "Unknown"
+msgstr "NIeznóny"
+
+# from: KDE Frameworks
+#: gtk/gtkfilechooserwidget.c:5288 gtk/gtkplacessidebar.c:1097
+msgid "Home"
+msgstr "Domôcô starna"
+
+# from: KDE KIO
+#: gtk/gtkfilechooserwidget.c:6579 gtk/gtkprintunixdialog.c:677
+msgid "_Replace"
+msgstr "Zastãpi"
+
+# from: KDE Frameworks
+#: gtk/gtkfontbutton.c:1395
+msgctxt "font"
+msgid "None"
+msgstr "Felëjë"
+
+# from: KDE Frameworks
+#: gtk/gtkfontchooserwidget.c:2308 gtk/inspector/prop-editor.c:1676
+msgid "Default"
+msgstr "Domëszlné"
+
+# from: KDE Frameworks
+#: gtk/gtkheaderbar.c:458 gtk/gtkwindow.c:9391
+msgid "Close"
+msgstr "Zamkni"
+
+# from: KDE Frameworks
+#: gtk/gtkimmodule.c:563
+msgctxt "input method menu"
+msgid "None"
+msgstr "Felëjë"
+
+# from: KDE KIO
+#: gtk/gtkinfobar.c:1307 gtk/gtkmessagedialog.c:385
+msgid "Information"
+msgstr "Wëdowiédzô"
+
+# from: Firefox
+#. Open Link
+#: gtk/gtklabel.c:6669
+msgid "_Open Link"
+msgstr "Òtemkni lënk"
+
+# from: Ubuntu Ubiquity
+#: gtk/gtkmountoperation.c:595
+msgid "Co_nnect"
+msgstr "Sparłãczenié"
+
+# from: Ubuntu Ubiquity
+#: gtk/gtkmountoperation.c:733
+msgid "_Password"
+msgstr "Parola"
+
+# from: KDE Dolphin
+#: gtk/gtkplacessidebar.c:1140
+msgid "Trash"
+msgstr "Kòsz"
+
+# from: KDE Dolphin
+#: gtk/gtkplacessidebar.c:2338 gtk/gtkplacessidebar.c:3717
+msgid "_Stop"
+msgstr "Stop"
+
+# from: Firefox
+#: gtk/gtkplacessidebar.c:2738 gtk/inspector/actions.ui:43
+#: gtk/inspector/css-node-tree.ui:39 gtk/inspector/object-tree.ui:110
+#: gtk/ui/gtkfilechooserwidget.ui:220 gtk/ui/gtkfilechooserwidget.ui:543
+msgid "Name"
+msgstr "Miono"
+
+# from: KDE Dolphin
+#: gtk/gtkplacessidebar.c:3633 gtk/gtkplacessidebar.c:3699
+#: gtk/gtkplacesview.c:1715
+msgid "Open in New _Tab"
+msgstr "Òtemkni w nowi kôrce"
+
+# from: KDE Dolphin
+#: gtk/gtkplacessidebar.c:3639 gtk/gtkplacessidebar.c:3702
+#: gtk/gtkplacesview.c:1726
+msgid "Open in New _Window"
+msgstr "Òtemkni w nowim òknie"
+
+# from: KDE Frameworks
+#: gtk/gtkplacessidebar.c:3706
+msgid "_Add Bookmark"
+msgstr "Dodôj załóżkã"
+
+# from: Ubuntu Ubiquity
+#. Restore from Cancel to Connect
+#: gtk/gtkplacesview.c:1250 gtk/ui/gtkplacesview.ui:317
+msgid "Con_nect"
+msgstr "Sparłãczenié"
+
+# from: KDE Dolphin
+#. Allow to cancel the operation
+#: gtk/gtkplacesview.c:1494
+msgid "Cance_l"
+msgstr "Anulëjë"
+
+# from: Ubuntu Ubiquity
+#: gtk/gtkplacesview.c:1760
+msgid "_Connect"
+msgstr "Sparłãczenié"
+
+# from: Firefox
+#. Translators: this is a printer status.
+#: gtk/gtkprintoperation-win32.c:658
+#: modules/printbackends/cups/gtkprintbackendcups.c:2680
+msgid "Paused"
+msgstr "Zascygniãto"
+
+# from: KDE Dolphin
+#: gtk/gtkprintunixdialog.c:746
+msgid "Pre_view"
+msgstr "Pòdzérk"
+
+# from: KDE Frameworks
+#: gtk/gtkrecentchooserdefault.c:1707
+msgid "_Clear List"
+msgstr "Wëczëszczë lëstã"
+
+# from: Firefox
+#. Translators: This string is used to mark left/right variants of modifier
+#. * keys in the shortcut window (e.g. Control_L vs Control_R). Please keep
+#. * this string very short, ideally just a single character, since it will
+#. * be rendered as part of the key.
+#.
+#: gtk/gtkshortcutlabel.c:80
+msgctxt "keyboard side marker"
+msgid "L"
+msgstr "p"
+
+# from: Firefox
+#. Translators: This string is used to mark left/right variants of modifier
+#. * keys in the shortcut window (e.g. Control_L vs Control_R). Please keep
+#. * this string very short, ideally just a single character, since it will
+#. * be rendered as part of the key.
+#.
+#: gtk/gtkshortcutlabel.c:93
+msgctxt "keyboard side marker"
+msgid "R"
+msgstr "p"
+
+# from: Firefox
+#: gtk/gtkshortcutssection.c:451
+msgid "_Show All"
+msgstr "Wëskrzëni wszëtczé"
+
+# from: KDE Frameworks
+#: gtk/gtkshortcutswindow.c:929
+msgid "Shortcuts"
+msgstr "Skrodzënë"
+
+# from: KDE Frameworks
+#: gtk/gtkwindow.c:9339
+msgid "Move"
+msgstr "Przeniesë"
+
+# from: KDE Frameworks
+#: gtk/inspector/general.c:334
+msgctxt "GL version"
+msgid "None"
+msgstr "Felëjë"
+
+# from: KDE Frameworks
+#: gtk/inspector/general.c:335
+msgctxt "GL vendor"
+msgid "None"
+msgstr "Felëjë"
+
+# from: KDE Frameworks
+#: gtk/inspector/gestures.c:129
+msgctxt "event phase"
+msgid "None"
+msgstr "Felëjë"
+
+# from: KDE Frameworks
+#: gtk/inspector/menu.ui:39 gtk/inspector/prop-editor.c:1385
+msgid "Action"
+msgstr "Dzejanié"
+
+# from: KDE Dolphin
+#: gtk/inspector/misc-info.ui:192 gtk/inspector/misc-info.ui:237
+#: gtk/inspector/misc-info.ui:453 gtk/inspector/prop-editor.c:1071
+#: gtk/inspector/prop-editor.c:1268 gtk/inspector/prop-editor.c:1393
+#: gtk/inspector/prop-editor.c:1504 gtk/inspector/window.ui:382
+msgid "Properties"
+msgstr "Swòjizna"
+
+# from: KDE KIO
+#: gtk/inspector/prop-editor.c:694
+msgctxt "type name"
+msgid "Unknown"
+msgstr "NIeznóny"
+
+# from: KDE Frameworks
+#: gtk/inspector/prop-editor.c:1285
+msgctxt "property name"
+msgid "None"
+msgstr "Felëjë"
+
+# from: KDE Frameworks
+#: gtk/inspector/prop-editor.c:1665
+msgid "Reset"
+msgstr "Doprowôdzë nazôd"
+
+# from: Ubuntu Ubiquity
+#: gtk/inspector/prop-list.ui:68 gtk/inspector/statistics.ui:53
+#: gtk/ui/gtkfilechooserwidget.ui:266
+msgid "Type"
+msgstr "Ôrt"
+
+# from: Ubuntu Ubiquity
+#: gtk/inspector/resource-list.ui:130 gtk/ui/gtkfilechooserwidget.ui:254
+#: gtk/ui/gtkfontchooserwidget.ui:134 gtk/ui/gtkfontchooserwidget.ui:276
+msgid "Size"
+msgstr "Miara"
+
+# from: KDE Frameworks
+#: gtk/inspector/size-groups.c:252
+msgctxt "sizegroup mode"
+msgid "None"
+msgstr "Felëjë"
+
+# from: KDE KIO
+#: gtk/inspector/window.ui:452
+msgid "Actions"
+msgstr "Dzejania"
+
+# from: Firefox
+#: gtk/inspector/window.ui:537 gtk/ui/gtkprintunixdialog.ui:426
+msgid "General"
+msgstr "Òglowé"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:125
+msgctxt "paper size"
+msgid "d"
+msgstr "m"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:126
+msgctxt "paper size"
+msgid "e"
+msgstr "B"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:130
+msgctxt "paper size"
+msgid "f"
+msgstr "f"
+
+# from: KDE KIO
+#: gtk/script-names.c:77
+msgctxt "Script"
+msgid "Unknown"
+msgstr "NIeznóny"
+
+# from: Firefox
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:22
+msgid "Services"
+msgstr "Ùsłëżnotë"
+
+# from: Firefox
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:35
+msgid "Hide Others"
+msgstr "Zatacë resztã"
+
+# from: Firefox
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:41
+msgid "Show All"
+msgstr "Wëskrzëni wszëtczé"
+
+# from: Firefox
+#: gtk/ui/gtkassistant.ui:68
+msgid "_Next"
+msgstr "Wprzódk"
+
+# from: KDE Frameworks
+#: gtk/ui/gtkassistant.ui:88
+msgid "_Back"
+msgstr "Nazôd"
+
+# from: Firefox
+#: gtk/ui/gtkassistant.ui:107
+msgid "_Finish"
+msgstr "Zakùńczë"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:180
+msgctxt "Color channel"
+msgid "A"
+msgstr "k"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:227
+msgctxt "Color channel"
+msgid "H"
+msgstr "m"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:275
+msgctxt "Color Channel"
+msgid "S"
+msgstr "W"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:285
+msgctxt "Color Channel"
+msgid "V"
+msgstr "V"
+
+# from: KDE Dolphin
+#: gtk/ui/gtkfilechooserwidget.ui:22
+msgid "Places"
+msgstr "Place"
+
+# from: KDE Dolphin
+#: gtk/ui/gtkprintunixdialog.ui:233
+msgid "Se_lection"
+msgstr "Wëbiérk"
+
+# from: Ubuntu Ubiquity
+#. this is the label used for the option in the print dialog that controls the front cover page.
+#: gtk/ui/gtkprintunixdialog.ui:1115
+msgid "Be_fore:"
+msgstr "Przed:"
+
+# from: Ubuntu Ubiquity
+#. this is the label used for the option in the print dialog that controls the back cover page.
+#: gtk/ui/gtkprintunixdialog.ui:1139
+msgid "_After:"
+msgstr "Pò:"
+
+# from: KDE KIO
+#: modules/printbackends/cups/gtkprintbackendcups.c:1159
+#: modules/printbackends/cups/gtkprintbackendcups.c:1468
+msgid "Username:"
+msgstr "Miono brëkòwnika:"
+
+# from: Ubuntu Ubiquity
+#: modules/printbackends/cups/gtkprintbackendcups.c:1160
+#: modules/printbackends/cups/gtkprintbackendcups.c:1477
+msgid "Password:"
+msgstr "Parola:"
+
+# from: KDE Dolphin
+#: modules/printbackends/cups/gtkprintbackendcups.c:5704
+msgid "Medium"
+msgstr "Strzédny"
+
+# from: KDE Frameworks
+#: modules/printbackends/cups/gtkprintbackendcups.c:5769
+msgctxt "cover page"
+msgid "None"
+msgstr "Felëjë"
+
+# from: KDE Frameworks
+#: modules/printbackends/file/gtkprintbackendfile.c:735
+msgid "File"
+msgstr "Lopk"
+
+# from: Ubuntu Ubiquity
+#. SUN_BRANDING
+#: modules/printbackends/papi/gtkprintbackendpapi.c:814
+msgid "unknown"
+msgstr "nieznóny"

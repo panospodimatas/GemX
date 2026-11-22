@@ -1,0 +1,36 @@
+# glib in fi: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fi\n"
+
+# from: GNOME Shell
+#: gio/gapplication-tool.c:137 gio/gio-tool.c:259
+msgid "[ARGS…]"
+msgstr "[ARGS…]"
+
+# from: GNOME Shell
+#: gio/gio-tool.c:207
+msgid "“version” takes no arguments"
+msgstr "“version” ei kelpuuta argumentteja"
+
+# from: Geany
+#: gio/gio-tool-mount.c:66
+msgid "ID"
+msgstr "ID"
+
+# from: GTK 3
+#: gio/gio-tool-mount.c:67
+msgid "Unmount"
+msgstr "Poista liitos"
+
+# from: GTK 3
+#: gio/gio-tool-mount.c:68
+msgid "Eject"
+msgstr "Irrota"
+
+# from: GTK 3
+#: gio/gio-tool-mount.c:77
+msgid "PIM"
+msgstr "PIM"

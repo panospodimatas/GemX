@@ -1,0 +1,1560 @@
+# gtk3 in lb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lb\n"
+
+# from: Firefox
+#: gdk/keyname-table.h:6846
+msgctxt "keyboard label"
+msgid "Pause"
+msgstr "Paus"
+
+# from: Geany
+#: gdk/keyname-table.h:6851
+msgctxt "keyboard label"
+msgid "Home"
+msgstr "Perséinlechen Ordner"
+
+# from: Geany
+#: gdk/keyname-table.h:6852
+msgctxt "keyboard label"
+msgid "Left"
+msgstr "Lenks"
+
+# from: Geany
+#: gdk/keyname-table.h:6853
+msgctxt "keyboard label"
+msgid "Up"
+msgstr "Erop"
+
+# from: Geany
+#: gdk/keyname-table.h:6854
+msgctxt "keyboard label"
+msgid "Right"
+msgstr "Riets"
+
+# from: Geany
+#: gdk/keyname-table.h:6860
+msgctxt "keyboard label"
+msgid "Print"
+msgstr "Drécken"
+
+# from: Geany
+#: gdk/keyname-table.h:6861
+msgctxt "keyboard label"
+msgid "Insert"
+msgstr "Afügen"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6880
+msgctxt "keyboard label"
+msgid "Delete"
+msgstr "Läschen"
+
+# from: Geany
+#: gdk/keyname-table.h:6902
+msgctxt "keyboard label"
+msgid "Search"
+msgstr "Sichen"
+
+# from: Geany
+#: gdk/keyname-table.h:6903
+msgctxt "keyboard label"
+msgid "Tools"
+msgstr "Geschir"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6907
+msgctxt "keyboard label"
+msgid "Forward"
+msgstr "No Vir"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6908
+msgctxt "keyboard label"
+msgid "Back"
+msgstr "Zeréck"
+
+# from: Geany
+#: gdk/keyname-table.h:6913
+msgctxt "keyboard label"
+msgid "Display"
+msgstr "Uweisen"
+
+# from: Geany
+#: gtk/a11y/gtkcellaccessible.c:259
+msgctxt "Action name"
+msgid "Edit"
+msgstr "Beaarbeschten"
+
+# from: Geany
+#: gtk/a11y/gtkcolorswatchaccessible.c:148
+msgctxt "Action name"
+msgid "Select"
+msgstr "Auswielen"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:54 gtk/deprecated/gtkstock.c:346
+msgctxt "Stock label"
+msgid "_Add"
+msgstr "Bäisetzen"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:55 gtk/deprecated/gtkstock.c:348
+msgctxt "Stock label"
+msgid "_Bold"
+msgstr "Fett"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:57 gtk/deprecated/gtkstock.c:351
+msgctxt "Stock label"
+msgid "_Clear"
+msgstr "Eidelmaachen"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:58 gtk/deprecated/gtkstock.c:352
+msgctxt "Stock label"
+msgid "_Close"
+msgstr "Zoumaachen"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:60 gtk/gtkheaderbar.c:439 gtk/gtkwindow.c:9364
+msgid "Maximize"
+msgstr "Maximéieren"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:61 gtk/gtkheaderbar.c:439 gtk/gtkwindow.c:9321
+msgid "Restore"
+msgstr "Wiederherstellen"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:62 gtk/deprecated/gtkstock.c:355
+msgctxt "Stock label"
+msgid "_Copy"
+msgstr "Kopéieren"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:63 gtk/deprecated/gtkstock.c:356
+msgctxt "Stock label"
+msgid "Cu_t"
+msgstr "Ausschneiden"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:64 gtk/deprecated/gtkstock.c:357
+msgctxt "Stock label"
+msgid "_Delete"
+msgstr "Läschen"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:65 gtk/deprecated/gtkstock.c:339
+msgctxt "Stock label"
+msgid "Error"
+msgstr "Feeler"
+
+# from: Geany
+#. KEEP IN SYNC with gtkiconfactory.c stock icons, when appropriate
+#: gtk/a11y/gtkimageaccessible.c:66 gtk/deprecated/gtkstock.c:337
+msgctxt "Stock label"
+msgid "Information"
+msgstr "Informatioun"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:67 gtk/deprecated/gtkstock.c:340
+msgctxt "Stock label"
+msgid "Question"
+msgstr "Fro"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:68 gtk/deprecated/gtkstock.c:338
+msgctxt "Stock label"
+msgid "Warning"
+msgstr "Warnung"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:70 gtk/deprecated/gtkstock.c:362
+msgctxt "Stock label"
+msgid "_File"
+msgstr "Fichier"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:71 gtk/deprecated/gtkstock.c:363
+msgctxt "Stock label"
+msgid "_Find"
+msgstr "Fannen"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:74 gtk/deprecated/gtkstock.c:366
+msgctxt "Stock label"
+msgid "_Fullscreen"
+msgstr "Vollbildschierm"
+
+# from: Geany
+#. This is a navigation label as in "go to the bottom of the page"
+#: gtk/a11y/gtkimageaccessible.c:75 gtk/deprecated/gtkstock.c:369
+msgctxt "Stock label, navigation"
+msgid "_Bottom"
+msgstr "Ënnen"
+
+# from: Geany
+#. This is a navigation label as in "go to the top of the page"
+#: gtk/a11y/gtkimageaccessible.c:78 gtk/deprecated/gtkstock.c:375
+msgctxt "Stock label, navigation"
+msgid "_Top"
+msgstr "Uewen"
+
+# from: KDE Frameworks
+#. This is a navigation label as in "go back"
+#: gtk/a11y/gtkimageaccessible.c:79 gtk/deprecated/gtkstock.c:377
+msgctxt "Stock label, navigation"
+msgid "_Back"
+msgstr "Zeréck"
+
+# from: KDE Frameworks
+#. This is a navigation label as in "go forward"
+#: gtk/a11y/gtkimageaccessible.c:81 gtk/deprecated/gtkstock.c:381
+msgctxt "Stock label, navigation"
+msgid "_Forward"
+msgstr "No Vir"
+
+# from: Geany
+#. This is a navigation label as in "go up"
+#: gtk/a11y/gtkimageaccessible.c:82 gtk/deprecated/gtkstock.c:383
+msgctxt "Stock label, navigation"
+msgid "_Up"
+msgstr "Erop"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:84 gtk/deprecated/gtkstock.c:385
+msgctxt "Stock label"
+msgid "_Help"
+msgstr "Hëllef"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:85 gtk/deprecated/gtkstock.c:386
+msgctxt "Stock label"
+msgid "_Home"
+msgstr "Perséinlechen Ordner"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:86 gtk/deprecated/gtkstock.c:387
+msgctxt "Stock label"
+msgid "Increase Indent"
+msgstr "Méi arécken"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:87 gtk/deprecated/gtkstock.c:391
+msgctxt "Stock label"
+msgid "_Italic"
+msgstr "Kursiv"
+
+# from: LibreOffice
+#. This is about text justification, "centered text"
+#: gtk/a11y/gtkimageaccessible.c:89 gtk/deprecated/gtkstock.c:394
+msgctxt "Stock label"
+msgid "_Center"
+msgstr "Mëtt"
+
+# from: Geany
+#. This is about text justification, "left-justified text"
+#: gtk/a11y/gtkimageaccessible.c:91 gtk/deprecated/gtkstock.c:398
+msgctxt "Stock label"
+msgid "_Left"
+msgstr "Lenks"
+
+# from: Geany
+#. This is about text justification, "right-justified text"
+#: gtk/a11y/gtkimageaccessible.c:92 gtk/deprecated/gtkstock.c:400
+msgctxt "Stock label"
+msgid "_Right"
+msgstr "Riets"
+
+# from: KDE Frameworks
+#. Media label, as in "fast forward"
+#: gtk/a11y/gtkimageaccessible.c:94 gtk/deprecated/gtkstock.c:403
+msgctxt "Stock label, media"
+msgid "_Forward"
+msgstr "No Vir"
+
+# from: Geany
+#. Media label, as in "next song"
+#: gtk/a11y/gtkimageaccessible.c:95 gtk/deprecated/gtkstock.c:405
+msgctxt "Stock label, media"
+msgid "_Next"
+msgstr "Nächsten"
+
+# from: Firefox
+#. Media label, as in "pause music"
+#: gtk/a11y/gtkimageaccessible.c:96 gtk/deprecated/gtkstock.c:407
+msgctxt "Stock label, media"
+msgid "P_ause"
+msgstr "Paus"
+
+# from: LibreOffice
+#. Media label, as in "play music"
+#: gtk/a11y/gtkimageaccessible.c:97 gtk/deprecated/gtkstock.c:409
+msgctxt "Stock label, media"
+msgid "_Play"
+msgstr "Liesen"
+
+# from: Geany
+#. Media label, as in  "previous song"
+#: gtk/a11y/gtkimageaccessible.c:98 gtk/deprecated/gtkstock.c:411
+msgctxt "Stock label, media"
+msgid "Pre_vious"
+msgstr "Vireg"
+
+# from: LibreOffice
+#. Media label
+#: gtk/a11y/gtkimageaccessible.c:99 gtk/deprecated/gtkstock.c:413
+msgctxt "Stock label, media"
+msgid "_Record"
+msgstr "Opnam"
+
+# from: Firefox
+#. Media label
+#: gtk/a11y/gtkimageaccessible.c:101 gtk/deprecated/gtkstock.c:417
+msgctxt "Stock label, media"
+msgid "_Stop"
+msgstr "Stopp"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:103 gtk/deprecated/gtkstock.c:419
+msgctxt "Stock label"
+msgid "_New"
+msgstr "Nei"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:104 gtk/deprecated/gtkstock.c:422
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "Opmaachen"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:105 gtk/deprecated/gtkstock.c:432
+msgctxt "Stock label"
+msgid "_Paste"
+msgstr "Afügen"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:106 gtk/deprecated/gtkstock.c:434
+msgctxt "Stock label"
+msgid "_Print"
+msgstr "Drécken"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:108 gtk/deprecated/gtkstock.c:436
+msgctxt "Stock label"
+msgid "_Properties"
+msgstr "Eegenschaften"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:109 gtk/deprecated/gtkstock.c:437
+msgctxt "Stock label"
+msgid "_Quit"
+msgstr "Ophalen"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:110 gtk/deprecated/gtkstock.c:438
+msgctxt "Stock label"
+msgid "_Redo"
+msgstr "Widderhuelen"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:111 gtk/deprecated/gtkstock.c:439
+msgctxt "Stock label"
+msgid "_Refresh"
+msgstr "Nei lueden"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:112 gtk/deprecated/gtkstock.c:440
+msgctxt "Stock label"
+msgid "_Remove"
+msgstr "Ewechmaachen"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:113 gtk/deprecated/gtkstock.c:441
+msgctxt "Stock label"
+msgid "_Revert"
+msgstr "Zerécksetzen"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:114 gtk/deprecated/gtkstock.c:442
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "Späicheren"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:116 gtk/deprecated/gtkstock.c:444
+msgctxt "Stock label"
+msgid "Select _All"
+msgstr "Alles Auswielen"
+
+# from: Firefox
+#: gtk/a11y/gtkimageaccessible.c:120 gtk/deprecated/gtkstock.c:452
+msgctxt "Stock label"
+msgid "_Stop"
+msgstr "Stopp"
+
+# from: LibreOffice
+#. Font variant
+#: gtk/a11y/gtkimageaccessible.c:121 gtk/deprecated/gtkstock.c:454
+msgctxt "Stock label"
+msgid "_Strikethrough"
+msgstr "Duerchgestrach"
+
+# from: LibreOffice
+#. Font variant
+#: gtk/a11y/gtkimageaccessible.c:122 gtk/deprecated/gtkstock.c:457
+msgctxt "Stock label"
+msgid "_Underline"
+msgstr "Ënnerstrach"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:123 gtk/deprecated/gtkstock.c:458
+msgctxt "Stock label"
+msgid "_Undo"
+msgstr "Réckgängeg"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:124 gtk/deprecated/gtkstock.c:388
+msgctxt "Stock label"
+msgid "Decrease Indent"
+msgstr "Manner arécken"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:127 gtk/deprecated/gtkstock.c:464
+msgctxt "Stock label"
+msgid "Zoom _In"
+msgstr "Eran zoomen"
+
+# from: Geany
+#: gtk/a11y/gtkimageaccessible.c:128 gtk/deprecated/gtkstock.c:465
+msgctxt "Stock label"
+msgid "Zoom _Out"
+msgstr "Eraus zoomen"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkcolorseldialog.c:191 gtk/deprecated/gtkfontsel.c:1689
+#: gtk/gtkfilechoosernative.c:545 gtk/gtkfilechoosernative.c:637
+#: gtk/gtkfilechooserwidget.c:1502 gtk/gtkfilechooserwidget.c:6578
+#: gtk/gtkmessagedialog.c:952 gtk/gtkmessagedialog.c:965
+#: gtk/gtkmountoperation.c:594 gtk/gtkpagesetupunixdialog.c:197
+#: gtk/gtkprintbackend.c:779 gtk/gtkprinteroptionwidget.c:545
+#: gtk/gtkprintunixdialog.c:674 gtk/gtkprintunixdialog.c:747
+#: gtk/gtkwindow.c:12829 gtk/inspector/css-editor.c:201
+#: gtk/ui/gtkappchooserdialog.ui:61 gtk/ui/gtkassistant.ui:125
+#: gtk/ui/gtkcolorchooserdialog.ui:34 gtk/ui/gtkfontchooserdialog.ui:31
+msgid "_Cancel"
+msgstr "Ofbriechen"
+
+# from: Geany
+#: gtk/deprecated/gtkcolorseldialog.c:195 gtk/gtkprinteroptionwidget.c:546
+#: gtk/ui/gtkappchooserdialog.ui:67 gtk/ui/gtkcolorchooserdialog.ui:40
+#: gtk/ui/gtkfontchooserdialog.ui:37
+msgid "_Select"
+msgstr "Auswielen"
+
+# from: Geany
+#: gtk/deprecated/gtkcolorseldialog.c:201
+msgid "_Help"
+msgstr "Hëllef"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkfontsel.c:1693 gtk/gtkpagesetupunixdialog.c:198
+#: gtk/ui/gtkassistant.ui:50
+msgid "_Apply"
+msgstr "Uwennnen"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkfontsel.c:1698 gtk/gtkmessagedialog.c:944
+#: gtk/gtkmessagedialog.c:966 gtk/gtkprintbackend.c:780 gtk/gtkwindow.c:12830
+msgid "_OK"
+msgstr "OK"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:347
+msgctxt "Stock label"
+msgid "_Apply"
+msgstr "Uwennnen"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:349
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "Ofbriechen"
+
+# from: Geany
+#: gtk/deprecated/gtkstock.c:361
+msgctxt "Stock label"
+msgid "_Edit"
+msgstr "Beaarbeschten"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:389
+msgctxt "Stock label"
+msgid "_Index"
+msgstr "Index"
+
+# from: Geany
+#: gtk/deprecated/gtkstock.c:390
+msgctxt "Stock label"
+msgid "_Information"
+msgstr "Informatioun"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:420
+msgctxt "Stock label"
+msgid "_No"
+msgstr "Nee"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:421
+msgctxt "Stock label"
+msgid "_OK"
+msgstr "OK"
+
+# from: LibreOffice
+#. Page orientation
+#: gtk/deprecated/gtkstock.c:424
+msgctxt "Stock label"
+msgid "Landscape"
+msgstr "Landschaft"
+
+# from: LibreOffice
+#. Page orientation
+#: gtk/deprecated/gtkstock.c:426
+msgctxt "Stock label"
+msgid "Portrait"
+msgstr "Portrait"
+
+# from: Geany
+#: gtk/deprecated/gtkstock.c:431
+msgctxt "Stock label"
+msgid "Page Set_up"
+msgstr "Saitenastellungen"
+
+# from: Geany
+#: gtk/deprecated/gtkstock.c:433
+msgctxt "Stock label"
+msgid "_Preferences"
+msgstr "Astellungen"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:445
+msgctxt "Stock label"
+msgid "_Color"
+msgstr "Faarf"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:446
+msgctxt "Stock label"
+msgid "_Font"
+msgstr "Schrëft"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:459
+msgctxt "Stock label"
+msgid "_Yes"
+msgstr "Jo"
+
+# from: Geany
+#: gtk/gtkaboutdialog.c:114 gtk/ui/gtkaboutdialog.ui:210
+msgid "License"
+msgstr "Lizenz"
+
+# from: Geany
+#: gtk/gtkaboutdialog.c:703
+msgid "C_redits"
+msgstr "Credits"
+
+# from: Geany
+#: gtk/gtkaboutdialog.c:711
+msgid "_License"
+msgstr "Lizenz"
+
+# from: Geany
+#: gtk/gtkaboutdialog.c:720 gtk/gtkcustompaperunixdialog.c:329
+#: gtk/gtkmessagedialog.c:948 gtk/ui/gtkassistant.ui:144
+msgid "_Close"
+msgstr "Zoumaachen"
+
+# from: Geany
+#: gtk/gtkaboutdialog.c:1043
+msgid "Website"
+msgstr "Websäit"
+
+# from: LibreOffice
+#: gtk/gtkaccellabel.c:900
+msgctxt "keyboard label"
+msgid "Space"
+msgstr "Kosmos"
+
+# from: LibreOffice
+#: gtk/gtkapplicationwindow.c:345 gtk/gtkprintoperation-unix.c:485
+#: gtk/gtkprintoperation-win32.c:1589 gtk/inspector/prop-editor.c:1686
+msgid "Application"
+msgstr "Applikatioun"
+
+# from: Geany
+#. This label is displayed in a treeview cell displaying
+#. * a disabled accelerator key combination.
+#.
+#: gtk/gtkcellrendereraccel.c:273
+msgctxt "Accelerator"
+msgid "Disabled"
+msgstr "Deaktivéiert"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:447
+msgctxt "Color name"
+msgid "Light Blue"
+msgstr "Hellblo"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:448
+msgctxt "Color name"
+msgid "Blue"
+msgstr "Blo"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:452
+msgctxt "Color name"
+msgid "Light Green"
+msgstr "Hellgréng"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:453
+msgctxt "Color name"
+msgid "Green"
+msgstr "Gréng"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:458
+msgctxt "Color name"
+msgid "Yellow"
+msgstr "Giel"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:463
+msgctxt "Color name"
+msgid "Orange"
+msgstr "Orange"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:467
+msgctxt "Color name"
+msgid "Light Red"
+msgstr "Hellrout"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:468
+msgctxt "Color name"
+msgid "Red"
+msgstr "Rout"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:478
+msgctxt "Color name"
+msgid "Brown"
+msgstr "Brong"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:481
+msgctxt "Color name"
+msgid "White"
+msgstr "Wäiss"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:490
+msgctxt "Color name"
+msgid "Black"
+msgstr "Schwaarz"
+
+# from: LibreOffice
+#: gtk/gtkcustompaperunixdialog.c:567 gtk/gtkpagesetupunixdialog.c:814
+msgid "inch"
+msgstr "zoll"
+
+# from: LibreOffice
+#: gtk/gtkcustompaperunixdialog.c:569 gtk/gtkpagesetupunixdialog.c:812
+msgid "mm"
+msgstr "mm"
+
+# from: LibreOffice
+#: gtk/gtkcustompaperunixdialog.c:1120
+msgid "_Width:"
+msgstr "Breet:"
+
+# from: LibreOffice
+#: gtk/gtkcustompaperunixdialog.c:1131
+msgid "_Height:"
+msgstr "Héicht:"
+
+# from: Geany
+#: gtk/gtkentry.c:9596 gtk/gtklabel.c:6688 gtk/gtktextview.c:9528
+msgid "Cu_t"
+msgstr "Ausschneiden"
+
+# from: Geany
+#: gtk/gtkentry.c:9600 gtk/gtklabel.c:6689 gtk/gtktextview.c:9532
+msgid "_Copy"
+msgstr "Kopéieren"
+
+# from: Geany
+#: gtk/gtkentry.c:9604 gtk/gtklabel.c:6690 gtk/gtktextview.c:9534
+msgid "_Paste"
+msgstr "Afügen"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9607 gtk/gtkfilechooserwidget.c:1503
+#: gtk/gtkfilechooserwidget.c:2338 gtk/gtklabel.c:6692 gtk/gtktextview.c:9537
+msgid "_Delete"
+msgstr "Läschen"
+
+# from: Geany
+#: gtk/gtkentry.c:9618 gtk/gtklabel.c:6701 gtk/gtktextview.c:9551
+msgid "Select _All"
+msgstr "Alles Auswielen"
+
+# from: Geany
+#: gtk/gtkentry.c:9807 gtk/gtktextview.c:9788
+msgid "Cut"
+msgstr "Ausschneiden"
+
+# from: Geany
+#: gtk/gtkentry.c:9810 gtk/gtktextview.c:9791
+msgid "Copy"
+msgstr "Kopéieren"
+
+# from: Geany
+#: gtk/gtkentry.c:9813 gtk/gtktextview.c:9794
+msgid "Paste"
+msgstr "Afügen"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserdialog.c:542
+msgid "_Name"
+msgstr "Numm"
+
+# from: Geany
+#. Open item is always present
+#: gtk/gtkfilechoosernative.c:546 gtk/gtkfilechoosernative.c:631
+#: gtk/gtkplacessidebar.c:3628 gtk/gtkplacessidebar.c:3696
+#: gtk/gtkplacesview.c:1705
+msgid "_Open"
+msgstr "Opmaachen"
+
+# from: Geany
+#: gtk/gtkfilechoosernative.c:631 gtk/inspector/css-editor.c:202
+msgid "_Save"
+msgstr "Späicheren"
+
+# from: Geany
+#: gtk/gtkfilechooserwidget.c:2337 gtk/gtkplacessidebar.c:2744
+#: gtk/ui/gtkfilechooserwidget.ui:569
+msgid "_Rename"
+msgstr "Ëmbenennen"
+
+# from: Geany
+#: gtk/gtkfilechooserwidget.c:2343
+msgid "Show _Hidden Files"
+msgstr "Verstoppten Fichieren uweisen"
+
+# from: Firefox
+#. this is the header for the location column in the print dialog
+#: gtk/gtkfilechooserwidget.c:2629 gtk/inspector/css-node-tree.ui:141
+#: gtk/ui/gtkfilechooserwidget.ui:238 gtk/ui/gtkprintunixdialog.ui:123
+msgid "Location"
+msgstr "Standuert"
+
+# from: Geany
+#. Label
+#: gtk/gtkfilechooserwidget.c:2722
+msgid "_Name:"
+msgstr "Numm:"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5017 gtk/inspector/visual.ui:230
+#: gtk/ui/gtkfontbutton.ui:13
+msgid "Font"
+msgstr "Schrëft"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5018 gtk/inspector/visual.ui:488
+msgid "Image"
+msgstr "Bild"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5021 gtk/gtkfilechooserwidget.c:5022
+msgid "Text"
+msgstr "Text"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5026
+msgid "Calendar"
+msgstr "Kalenner"
+
+# from: Geany
+#: gtk/gtkfilechooserwidget.c:5027
+msgid "Document"
+msgstr "Dokument"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5028
+msgid "Presentation"
+msgstr "Presentatioun"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5029
+msgid "Spreadsheet"
+msgstr "Tabell"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5060 gtk/gtkfilechooserwidget.c:5249
+#: gtk/inspector/prop-editor.c:1689
+msgid "Unknown"
+msgstr "Onbekannt"
+
+# from: Geany
+#: gtk/gtkfilechooserwidget.c:5288 gtk/gtkplacessidebar.c:1097
+msgid "Home"
+msgstr "Perséinlechen Ordner"
+
+# from: Geany
+#: gtk/gtkfilechooserwidget.c:6579 gtk/gtkprintunixdialog.c:677
+msgid "_Replace"
+msgstr "Ersetzen"
+
+# from: Geany
+#: gtk/gtkfontbutton.c:1395
+msgctxt "font"
+msgid "None"
+msgstr "Ouni"
+
+# from: LibreOffice
+#: gtk/gtkfontchooserwidget.c:1606
+msgid "Italic"
+msgstr "Kursiv"
+
+# from: LibreOffice
+#: gtk/gtkfontchooserwidget.c:2308 gtk/inspector/prop-editor.c:1676
+msgid "Default"
+msgstr "Standard"
+
+# from: Geany
+#: gtk/gtkheaderbar.c:458 gtk/gtkwindow.c:9391
+msgid "Close"
+msgstr "Zoumaachen"
+
+# from: Geany
+#: gtk/gtkimmodule.c:563
+msgctxt "input method menu"
+msgid "None"
+msgstr "Ouni"
+
+# from: LibreOffice
+#: gtk/gtkimmulticontext.c:615
+msgctxt "input method menu"
+msgid "System"
+msgstr "System"
+
+# from: Geany
+#: gtk/gtkinfobar.c:1307 gtk/gtkmessagedialog.c:385
+msgid "Information"
+msgstr "Informatioun"
+
+# from: Geany
+#: gtk/gtkinfobar.c:1311 gtk/gtkmessagedialog.c:389
+msgid "Question"
+msgstr "Fro"
+
+# from: Geany
+#: gtk/gtkinfobar.c:1315 gtk/gtkmessagedialog.c:393
+msgid "Warning"
+msgstr "Warnung"
+
+# from: Geany
+#: gtk/gtkinfobar.c:1319 gtk/gtkmessagedialog.c:397
+msgid "Error"
+msgstr "Feeler"
+
+# from: Firefox
+#. Open Link
+#: gtk/gtklabel.c:6669
+msgid "_Open Link"
+msgstr "Link opmaachen"
+
+# from: LibreOffice
+#: gtk/gtkmessagedialog.c:956
+msgid "_No"
+msgstr "Nee"
+
+# from: LibreOffice
+#: gtk/gtkmessagedialog.c:957
+msgid "_Yes"
+msgstr "Jo"
+
+# from: Ubuntu Ubiquity
+#: gtk/gtkmountoperation.c:733
+msgid "_Password"
+msgstr "Passwuert"
+
+# from: Geany
+#: gtk/gtkpagesetupunixdialog.c:903 gtk/ui/gtkpagesetupunixdialog.ui:31
+#: gtk/ui/gtkprintunixdialog.ui:854
+msgid "Page Setup"
+msgstr "Saitenastellungen"
+
+# from: Firefox
+#: gtk/gtkplacessidebar.c:2338 gtk/gtkplacessidebar.c:3717
+msgid "_Stop"
+msgstr "Stopp"
+
+# from: LibreOffice
+#: gtk/gtkplacessidebar.c:2738 gtk/inspector/actions.ui:43
+#: gtk/inspector/css-node-tree.ui:39 gtk/inspector/object-tree.ui:110
+#: gtk/ui/gtkfilechooserwidget.ui:220 gtk/ui/gtkfilechooserwidget.ui:543
+msgid "Name"
+msgstr "Numm"
+
+# from: KDE Frameworks
+#: gtk/gtkplacessidebar.c:3706
+msgid "_Add Bookmark"
+msgstr "Lieszeechen dobäimaachen"
+
+# from: LibreOffice
+#: gtk/gtkplacessidebar.c:3707
+msgid "_Remove"
+msgstr "Ewechmaachen"
+
+# from: LibreOffice
+#. Allow to cancel the operation
+#: gtk/gtkplacesview.c:1494
+msgid "Cance_l"
+msgstr "Ofbriechen"
+
+# from: LibreOffice
+#: gtk/gtkprintbackend.c:849
+msgid "_Remember password"
+msgstr "Passwuert verhalen"
+
+# from: Geany
+#: gtk/gtkprintoperation.c:1808
+msgctxt "print operation status"
+msgid "Printing"
+msgstr "Drécken"
+
+# from: Geany
+#. window
+#: gtk/gtkprintoperation-portal.c:231 gtk/gtkprintoperation-portal.c:549
+#: gtk/gtkprintoperation-portal.c:618 gtk/gtkprintunixdialog.c:3415
+msgid "Print"
+msgstr "Drécken"
+
+# from: LibreOffice
+#: gtk/gtkprintunixdialog.c:746
+msgid "Pre_view"
+msgstr "Iwwersiicht"
+
+# from: Geany
+#: gtk/gtkprintunixdialog.c:748
+msgid "_Print"
+msgstr "Drécken"
+
+# from: Geany
+#: gtk/gtksearchentry.c:371
+msgid "Search"
+msgstr "Sichen"
+
+# from: Firefox
+#. Translators: This string is used to mark left/right variants of modifier
+#. * keys in the shortcut window (e.g. Control_L vs Control_R). Please keep
+#. * this string very short, ideally just a single character, since it will
+#. * be rendered as part of the key.
+#.
+#: gtk/gtkshortcutlabel.c:80
+msgctxt "keyboard side marker"
+msgid "L"
+msgstr "L"
+
+# from: Firefox
+#. Translators: This string is used to mark left/right variants of modifier
+#. * keys in the shortcut window (e.g. Control_L vs Control_R). Please keep
+#. * this string very short, ideally just a single character, since it will
+#. * be rendered as part of the key.
+#.
+#: gtk/gtkshortcutlabel.c:93
+msgctxt "keyboard side marker"
+msgid "R"
+msgstr "R"
+
+# from: Firefox
+#: gtk/gtkshortcutssection.c:451
+msgid "_Show All"
+msgstr "All weisen"
+
+# from: KDE Frameworks
+#: gtk/gtkshortcutswindow.c:929
+msgid "Shortcuts"
+msgstr "Kierzelen"
+
+# from: Geany
+#: gtk/inspector/general.c:334
+msgctxt "GL version"
+msgid "None"
+msgstr "Ouni"
+
+# from: Geany
+#: gtk/inspector/general.c:335
+msgctxt "GL vendor"
+msgid "None"
+msgstr "Ouni"
+
+# from: Geany
+#: gtk/inspector/general.ui:522
+msgid "Display"
+msgstr "Uweisen"
+
+# from: Geany
+#: gtk/inspector/gestures.c:129
+msgctxt "event phase"
+msgid "None"
+msgstr "Ouni"
+
+# from: Geany
+#: gtk/inspector/menu.ui:26 gtk/inspector/object-tree.ui:125
+msgid "Label"
+msgstr "Label"
+
+# from: Geany
+#: gtk/inspector/menu.ui:39 gtk/inspector/prop-editor.c:1385
+msgid "Action"
+msgstr "Aktioun"
+
+# from: Geany
+#: gtk/inspector/misc-info.ui:192 gtk/inspector/misc-info.ui:237
+#: gtk/inspector/misc-info.ui:453 gtk/inspector/prop-editor.c:1071
+#: gtk/inspector/prop-editor.c:1268 gtk/inspector/prop-editor.c:1393
+#: gtk/inspector/prop-editor.c:1504 gtk/inspector/window.ui:382
+msgid "Properties"
+msgstr "Eegenschaften"
+
+# from: LibreOffice
+#: gtk/inspector/prop-editor.c:694
+msgctxt "type name"
+msgid "Unknown"
+msgstr "Onbekannt"
+
+# from: Geany
+#: gtk/inspector/prop-editor.c:1285
+msgctxt "property name"
+msgid "None"
+msgstr "Ouni"
+
+# from: KDE Frameworks
+#: gtk/inspector/prop-editor.c:1665
+msgid "Reset"
+msgstr "Zerécksetzen"
+
+# from: LibreOffice
+#: gtk/inspector/prop-list.ui:68 gtk/inspector/statistics.ui:53
+#: gtk/ui/gtkfilechooserwidget.ui:266
+msgid "Type"
+msgstr "Typ"
+
+# from: LibreOffice
+#: gtk/inspector/resource-list.ui:118 gtk/inspector/signals-list.ui:63
+msgid "Count"
+msgstr "Unzuel"
+
+# from: LibreOffice
+#: gtk/inspector/resource-list.ui:130 gtk/ui/gtkfilechooserwidget.ui:254
+#: gtk/ui/gtkfontchooserwidget.ui:134 gtk/ui/gtkfontchooserwidget.ui:276
+msgid "Size"
+msgstr "Gréisst"
+
+# from: Geany
+#: gtk/inspector/resource-list.ui:163
+msgid "Name:"
+msgstr "Numm:"
+
+# from: Geany
+#: gtk/inspector/resource-list.ui:187
+msgid "Type:"
+msgstr "Typ:"
+
+# from: LibreOffice
+#: gtk/inspector/signals-list.c:117
+msgid "Yes"
+msgstr "Jo"
+
+# from: LibreOffice
+#: gtk/inspector/size-groups.c:242
+msgid "Mode"
+msgstr "Modus"
+
+# from: Geany
+#: gtk/inspector/size-groups.c:252
+msgctxt "sizegroup mode"
+msgid "None"
+msgstr "Ouni"
+
+# from: LibreOffice
+#: gtk/inspector/size-groups.c:253
+msgctxt "sizegroup mode"
+msgid "Horizontal"
+msgstr "Horizontal"
+
+# from: Geany
+#: gtk/inspector/visual.ui:742
+msgid "Disabled"
+msgstr "Deaktivéiert"
+
+# from: Geany
+#: gtk/inspector/window.ui:370
+msgid "Miscellaneous"
+msgstr "Verschiddenes"
+
+# from: LibreOffice
+#: gtk/inspector/window.ui:445
+msgid "Data"
+msgstr "Daten"
+
+# from: Geany
+#: gtk/inspector/window.ui:537 gtk/ui/gtkprintunixdialog.ui:426
+msgid "General"
+msgstr "Allgemeng"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:52
+msgctxt "OpenType layout"
+msgid "Hangul"
+msgstr "Hangul"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:8
+msgctxt "paper size"
+msgid "A1"
+msgstr "1"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:12
+msgctxt "paper size"
+msgid "A2"
+msgstr "2"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:16
+msgctxt "paper size"
+msgid "A3"
+msgstr "3"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:23
+msgctxt "paper size"
+msgid "A4"
+msgstr "4"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:33
+msgctxt "paper size"
+msgid "A5"
+msgstr "5"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:125
+msgctxt "paper size"
+msgid "d"
+msgstr "d"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:126
+msgctxt "paper size"
+msgid "e"
+msgstr "e"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:130
+msgctxt "paper size"
+msgid "f"
+msgstr "f"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:141
+msgctxt "paper size"
+msgid "Tabloid"
+msgstr "Tabell"
+
+# from: Geany
+#: gtk/script-names.c:18
+msgctxt "Script"
+msgid "Arabic"
+msgstr "Arabesch"
+
+# from: Geany
+#: gtk/script-names.c:19
+msgctxt "Script"
+msgid "Armenian"
+msgstr "Armenesch"
+
+# from: LibreOffice
+#: gtk/script-names.c:20
+msgctxt "Script"
+msgid "Bengali"
+msgstr "Bengalesch"
+
+# from: LibreOffice
+#: gtk/script-names.c:21
+msgctxt "Script"
+msgid "Bopomofo"
+msgstr "Bopomofo"
+
+# from: LibreOffice
+#: gtk/script-names.c:22
+msgctxt "Script"
+msgid "Cherokee"
+msgstr "Cherokee"
+
+# from: Geany
+#: gtk/script-names.c:24
+msgctxt "Script"
+msgid "Cyrillic"
+msgstr "Kyrillesch"
+
+# from: LibreOffice
+#: gtk/script-names.c:27
+msgctxt "Script"
+msgid "Ethiopic"
+msgstr "Ethiopesch"
+
+# from: Geany
+#: gtk/script-names.c:28
+msgctxt "Script"
+msgid "Georgian"
+msgstr "Georgesch"
+
+# from: Geany
+#: gtk/script-names.c:30
+msgctxt "Script"
+msgid "Greek"
+msgstr "Griichesch"
+
+# from: LibreOffice
+#: gtk/script-names.c:31
+msgctxt "Script"
+msgid "Gujarati"
+msgstr "Gujarati"
+
+# from: LibreOffice
+#: gtk/script-names.c:32
+msgctxt "Script"
+msgid "Gurmukhi"
+msgstr "Gurmukhi"
+
+# from: LibreOffice
+#: gtk/script-names.c:34
+msgctxt "Script"
+msgid "Hangul"
+msgstr "Hangul"
+
+# from: Geany
+#: gtk/script-names.c:35
+msgctxt "Script"
+msgid "Hebrew"
+msgstr "Hebräesch"
+
+# from: LibreOffice
+#: gtk/script-names.c:36
+msgctxt "Script"
+msgid "Hiragana"
+msgstr "Hiragana"
+
+# from: LibreOffice
+#: gtk/script-names.c:37
+msgctxt "Script"
+msgid "Kannada"
+msgstr "Kannada"
+
+# from: LibreOffice
+#: gtk/script-names.c:38
+msgctxt "Script"
+msgid "Katakana"
+msgstr "Katakana"
+
+# from: LibreOffice
+#: gtk/script-names.c:39
+msgctxt "Script"
+msgid "Khmer"
+msgstr "Khmer"
+
+# from: LibreOffice
+#: gtk/script-names.c:40
+msgctxt "Script"
+msgid "Lao"
+msgstr "Laotesch"
+
+# from: LibreOffice
+#: gtk/script-names.c:42
+msgctxt "Script"
+msgid "Malayalam"
+msgstr "Malayalam"
+
+# from: LibreOffice
+#: gtk/script-names.c:43
+msgctxt "Script"
+msgid "Mongolian"
+msgstr "Mongolesch"
+
+# from: LibreOffice
+#: gtk/script-names.c:44
+msgctxt "Script"
+msgid "Myanmar"
+msgstr "Birmanesch"
+
+# from: LibreOffice
+#: gtk/script-names.c:45
+msgctxt "Script"
+msgid "Ogham"
+msgstr "Ogam"
+
+# from: LibreOffice
+#: gtk/script-names.c:48
+msgctxt "Script"
+msgid "Runic"
+msgstr "Runen"
+
+# from: LibreOffice
+#: gtk/script-names.c:49
+msgctxt "Script"
+msgid "Sinhala"
+msgstr "Singhalesesch"
+
+# from: LibreOffice
+#: gtk/script-names.c:50
+msgctxt "Script"
+msgid "Syriac"
+msgstr "Syresch"
+
+# from: LibreOffice
+#: gtk/script-names.c:51
+msgctxt "Script"
+msgid "Tamil"
+msgstr "Tamil"
+
+# from: LibreOffice
+#: gtk/script-names.c:52
+msgctxt "Script"
+msgid "Telugu"
+msgstr "Telugu"
+
+# from: LibreOffice
+#: gtk/script-names.c:53
+msgctxt "Script"
+msgid "Thaana"
+msgstr "Thaana"
+
+# from: Geany
+#: gtk/script-names.c:54
+msgctxt "Script"
+msgid "Thai"
+msgstr "Thai"
+
+# from: LibreOffice
+#: gtk/script-names.c:55
+msgctxt "Script"
+msgid "Tibetan"
+msgstr "Tibetesch"
+
+# from: LibreOffice
+#: gtk/script-names.c:58
+msgctxt "Script"
+msgid "Tagalog"
+msgstr "Tagalog"
+
+# from: LibreOffice
+#: gtk/script-names.c:59
+msgctxt "Script"
+msgid "Hanunoo"
+msgstr "Hanunoo"
+
+# from: LibreOffice
+#: gtk/script-names.c:60
+msgctxt "Script"
+msgid "Buhid"
+msgstr "Buhid"
+
+# from: LibreOffice
+#: gtk/script-names.c:61
+msgctxt "Script"
+msgid "Tagbanwa"
+msgstr "Tagbanwa"
+
+# from: LibreOffice
+#: gtk/script-names.c:77
+msgctxt "Script"
+msgid "Unknown"
+msgstr "Onbekannt"
+
+# from: Geany
+#: gtk/ui/gtkaboutdialog.ui:177
+msgid "Credits"
+msgstr "Credits"
+
+# from: Geany
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:15
+msgid "Preferences"
+msgstr "Astellungen"
+
+# from: Firefox
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:22
+msgid "Services"
+msgstr "Servicer"
+
+# from: Firefox
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:35
+msgid "Hide Others"
+msgstr "Anerer verstoppen"
+
+# from: Firefox
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:41
+msgid "Show All"
+msgstr "All weisen"
+
+# from: Geany
+#: gtk/ui/gtkassistant.ui:68
+msgid "_Next"
+msgstr "Nächsten"
+
+# from: KDE Frameworks
+#: gtk/ui/gtkassistant.ui:88
+msgid "_Back"
+msgstr "Zeréck"
+
+# from: LibreOffice
+#: gtk/ui/gtkassistant.ui:107
+msgid "_Finish"
+msgstr "Fäerdeg"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:180
+msgctxt "Color channel"
+msgid "A"
+msgstr "A"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:227
+msgctxt "Color channel"
+msgid "H"
+msgstr "H"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:275
+msgctxt "Color Channel"
+msgid "S"
+msgstr "S"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:285
+msgctxt "Color Channel"
+msgid "V"
+msgstr "V"
+
+# from: Geany
+#: gtk/ui/gtkemojichooser.ui:158 gtk/ui/gtkemojichooser.ui:317
+msgid "Symbols"
+msgstr "Symboler"
+
+# from: Geany
+#: gtk/ui/gtkfilechooserwidget.ui:199
+msgid "Files"
+msgstr "Fichieren"
+
+# from: Geany
+#: gtk/ui/gtkfilechooserwidget.ui:504
+msgid "_Create"
+msgstr "Erstellen"
+
+# from: LibreOffice
+#: gtk/ui/gtkpagesetupunixdialog.ui:152 gtk/ui/gtkprintunixdialog.ui:794
+msgid "Portrait"
+msgstr "Portrait"
+
+# from: LibreOffice
+#: gtk/ui/gtkpagesetupunixdialog.ui:224 gtk/ui/gtkprintunixdialog.ui:795
+msgid "Landscape"
+msgstr "Landschaft"
+
+# from: Geany
+#. this is the header for the printer status column in the print dialog
+#: gtk/ui/gtkprintunixdialog.ui:134
+msgid "Status"
+msgstr "Status"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:181
+msgid "Range"
+msgstr "Beräich"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:233
+msgid "Se_lection"
+msgstr "Auswiel"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:276
+msgid "Pages"
+msgstr "Säiten"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:967
+msgid "Print Document"
+msgstr "Dokument drécken"
+
+# from: LibreOffice
+#. This will appear as a tab label in the print dialog.
+#: gtk/ui/gtkprintunixdialog.ui:1247
+msgid "Color"
+msgstr "Faarf"
+
+# from: LibreOffice
+#: modules/printbackends/cups/gtkprintbackendcups.c:1160
+#: modules/printbackends/cups/gtkprintbackendcups.c:1477
+msgid "Password:"
+msgstr "Passwuert:"
+
+# from: Geany
+#. Translators: "Miscellaneous" is the label for a button, that opens
+#. up an extra panel of settings in a print dialog.
+#: modules/printbackends/cups/gtkprintbackendcups.c:4704
+msgctxt "printing option group"
+msgid "Miscellaneous"
+msgstr "Verschiddenes"
+
+# from: Geany
+#: modules/printbackends/cups/gtkprintbackendcups.c:5769
+msgctxt "cover page"
+msgid "None"
+msgstr "Ouni"
+
+# from: LibreOffice
+#: modules/printbackends/cups/gtkprintbackendcups.c:5773
+msgctxt "cover page"
+msgid "Standard"
+msgstr "Standard"
+
+# from: Geany
+#: modules/printbackends/file/gtkprintbackendfile.c:735
+msgid "File"
+msgstr "Fichier"
+
+# from: Geany
+#. SUN_BRANDING
+#: modules/printbackends/papi/gtkprintbackendpapi.c:814
+msgid "unknown"
+msgstr "onbekannt"

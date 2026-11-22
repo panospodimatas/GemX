@@ -1,0 +1,65 @@
+# glib in sq: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sq\n"
+
+# from: Xfce thunar
+#: gio/gapplication-tool.c:52 gio/gsettings-tool.c:599
+msgid "Print version information and exit"
+msgstr "Shtyp të dhëna versioni dhe dil"
+
+# from: Xfce thunar
+#: gio/gapplication-tool.c:118 gio/gresource-tool.c:560
+#: gio/gsettings-tool.c:720
+msgid "Arguments:\n"
+msgstr "Argumente:\n"
+
+# from: KDE Dolphin
+#: gio/gio-tool-list.c:38 gio/gio-tool-tree.c:34
+msgid "Show hidden files"
+msgstr "Shfaq skedat e fshehura"
+
+# from: Xfce libxfce4ui
+#: gio/gio-tool-mount.c:66
+msgid "ID"
+msgstr "ID"
+
+# from: KDE KIO
+#: gio/gio-tool-mount.c:67
+msgid "Unmount"
+msgstr "Çmontoje"
+
+# from: KDE KIO
+#: gio/gio-tool-mount.c:68
+msgid "Eject"
+msgstr "Nxirre"
+
+# from: GTK 3
+#: gio/gio-tool-rename.c:47
+msgid "NAME"
+msgstr "EMRI"
+
+# from: Xfce thunar
+#: glib/goption.c:923
+msgid "Options:"
+msgstr "Mundësi:"
+
+# from: LibreOffice
+#. Translators: A unit symbol for size formatting, showing for example: "13.0 MB"
+#: glib/gutils.c:2856
+msgid "MB"
+msgstr "MB"
+
+# from: LibreOffice
+#. Translators: A unit symbol for size formatting, showing for example: "13.0 GB"
+#: glib/gutils.c:2858
+msgid "GB"
+msgstr "GB"
+
+# from: KDE Dolphin
+#. Translators: A unit symbol for size formatting, showing for example: "13.0 MiB"
+#: glib/gutils.c:2870
+msgid "MiB"
+msgstr " MiB"

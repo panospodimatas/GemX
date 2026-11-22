@@ -1,0 +1,90 @@
+# glib in ar: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+# from: GNOME Shell
+#: gio/gapplication-tool.c:51 gio/gio-tool.c:231
+msgid "Print version"
+msgstr "اطبع الإصدارة"
+
+# from: Xfce thunar
+#: gio/gapplication-tool.c:52 gio/gsettings-tool.c:599
+msgid "Print version information and exit"
+msgstr "اطبع معلومات الإصدار وأنهِ"
+
+# from: Gnumeric
+#. Translators: commandline placeholder
+#: gio/gapplication-tool.c:76 gio/glib-compile-resources.c:831
+#: gio/glib-compile-resources.c:837 gio/glib-compile-resources.c:867
+#: gio/gresource-tool.c:504 gio/gresource-tool.c:570
+#: girepository/compiler/compiler.c:148 girepository/compiler/compiler.c:149
+#: girepository/compiler/compiler.c:168 girepository/decompiler/decompiler.c:52
+#: girepository/decompiler/decompiler.c:65
+msgid "FILE"
+msgstr "FILE"
+
+# from: Geany
+#: gio/gio-tool-list.c:38 gio/gio-tool-tree.c:34
+msgid "Show hidden files"
+msgstr "إظهار الملفات المخفية"
+
+# from: GTK 3
+#: gio/gio-tool-mount.c:66
+msgid "ID"
+msgstr "المعرّف"
+
+# from: GTK 3
+#: gio/gio-tool-mount.c:67
+msgid "Unmount"
+msgstr "افصل"
+
+# from: GTK 3
+#: gio/gio-tool-mount.c:68
+msgid "Eject"
+msgstr "أخرج"
+
+# from: GTK 3
+#: gio/gio-tool-rename.c:47
+msgid "NAME"
+msgstr "اسم"
+
+# from: GTK 3
+#: gio/glib-compile-resources.c:142 gio/glib-compile-schemas.c:1514
+msgid "Element <%s> not allowed inside <%s>"
+msgstr "العنصر <%s> غير مسموح به داخل <%s>"
+
+# from: GTK 3
+#: gio/glib-compile-resources.c:146
+msgid "Element <%s> not allowed at toplevel"
+msgstr "العنصر <%s> غير مسموح به في المستوى الأعلى"
+
+# from: GTK 3
+#: gio/glib-compile-schemas.c:1626
+msgid "Text may not appear inside <%s>"
+msgstr "لا يسمح بالنص داخل <%s>"
+
+# from: Xfce thunar
+#: glib/goption.c:923
+msgid "Options:"
+msgstr "خيارات:"
+
+# from: LibreOffice
+#. Translators: A unit symbol for size formatting, showing for example: "13.0 kB"
+#: glib/gutils.c:2854
+msgid "kB"
+msgstr "ك.بايت"
+
+# from: LibreOffice
+#. Translators: A unit symbol for size formatting, showing for example: "13.0 MB"
+#: glib/gutils.c:2856
+msgid "MB"
+msgstr "ميغابايت"
+
+# from: LibreOffice
+#. Translators: A unit symbol for size formatting, showing for example: "13.0 GB"
+#: glib/gutils.c:2858
+msgid "GB"
+msgstr "غيغابايت"

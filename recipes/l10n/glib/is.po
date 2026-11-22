@@ -1,0 +1,151 @@
+# glib in is: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: is\n"
+
+# from: GNOME Shell
+#: gio/gapplication-tool.c:47 gio/gapplication-tool.c:48 gio/gio-tool.c:230
+#: gio/gresource-tool.c:497 gio/gsettings-tool.c:593
+msgid "Print help"
+msgstr "Birta hjálp"
+
+# from: GNOME Shell
+#: gio/gapplication-tool.c:51 gio/gio-tool.c:231
+msgid "Print version"
+msgstr "Prenta útgáfunúmer"
+
+# from: Xfce thunar
+#: gio/gapplication-tool.c:52 gio/gsettings-tool.c:599
+msgid "Print version information and exit"
+msgstr "Birtir upplýsingar um útgáfu og hættir"
+
+# from: GNOME Shell
+#: gio/gapplication-tool.c:74 gio/gapplication-tool.c:137 gio/gdbus-tool.c:110
+#: gio/gio-tool.c:259 gio/glib-compile-resources.c:843
+msgid "COMMAND"
+msgstr "SKIPUN"
+
+# from: GNOME Shell
+#. Translators: commandline placeholder
+#: gio/gapplication-tool.c:76 gio/glib-compile-resources.c:831
+#: gio/glib-compile-resources.c:837 gio/glib-compile-resources.c:867
+#: gio/gresource-tool.c:504 gio/gresource-tool.c:570
+#: girepository/compiler/compiler.c:148 girepository/compiler/compiler.c:149
+#: girepository/compiler/compiler.c:168 girepository/decompiler/decompiler.c:52
+#: girepository/decompiler/decompiler.c:65
+msgid "FILE"
+msgstr "SKRÁ"
+
+# from: GNOME Shell
+#: gio/gapplication-tool.c:137 gio/gio-tool.c:259
+msgid "[ARGS…]"
+msgstr "[VIÐFÖNG…]"
+
+# from: GNOME Settings
+#: gio/gfile.c:1112 gio/gfile.c:1370 gio/gfile.c:1508 gio/gfile.c:1745
+#: gio/gfile.c:1800 gio/gfile.c:1858 gio/gfile.c:1942 gio/gfile.c:1999
+#: gio/gfile.c:2063 gio/gfile.c:2118 gio/gfile.c:4113 gio/gfile.c:4292
+#: gio/gfile.c:4699 gio/gfile.c:5167 gio/gfile.c:5579 gio/gfile.c:5664
+#: gio/gfile.c:5754 gio/gfile.c:5851 gio/gfile.c:5938 gio/gfile.c:6037
+#: gio/gfile.c:9214 gio/gfile.c:9304 gio/gfile.c:9388
+#: gio/win32/gwinhttpfile.c:453
+msgid "Operation not supported"
+msgstr "Aðgerðin er ekki studd"
+
+# from: GNOME Shell
+#: gio/gio-tool.c:207
+msgid "“version” takes no arguments"
+msgstr "“version” tekur engin viðföng"
+
+# from: GNOME Shell
+#: gio/gio-tool.c:212
+msgid "Print version information and exit."
+msgstr "Birta upplýsingar um útgáfu og hætta."
+
+# from: GNOME Shell
+#: gio/gio-tool.c:261
+msgid "Commands:"
+msgstr "Skipanir:"
+
+# from: KDE Dolphin
+#: gio/gio-tool-list.c:38 gio/gio-tool-tree.c:34
+msgid "Show hidden files"
+msgstr "Sýna faldar skrár"
+
+# from: GTK 3
+#: gio/gio-tool-mount.c:66
+msgid "ID"
+msgstr "Auðkenni (ID)"
+
+# from: GTK 3
+#: gio/gio-tool-mount.c:67
+msgid "Unmount"
+msgstr "Aftengja"
+
+# from: GTK 3
+#: gio/gio-tool-mount.c:68
+msgid "Eject"
+msgstr "Spýta út"
+
+# from: GTK 3
+#: gio/gio-tool-mount.c:77
+msgid "PIM"
+msgstr "PIM"
+
+# from: GTK 3
+#: gio/gio-tool-rename.c:47
+msgid "NAME"
+msgstr "NAFN"
+
+# from: GTK 3
+#: gio/glib-compile-resources.c:142 gio/glib-compile-schemas.c:1514
+msgid "Element <%s> not allowed inside <%s>"
+msgstr "Stakið <%s> er ekki leyft inni í <%s>"
+
+# from: GTK 3
+#: gio/glib-compile-resources.c:146
+msgid "Element <%s> not allowed at toplevel"
+msgstr "Stakið <%s> er ekki leyft á efsta stigi"
+
+# from: GNOME Shell
+#: gio/glib-compile-resources.c:832 gio/glib-compile-schemas.c:2173
+#: gio/glib-compile-schemas.c:2203 girepository/compiler/compiler.c:147
+#: girepository/decompiler/decompiler.c:53
+msgid "DIRECTORY"
+msgstr "MAPPA"
+
+# from: GTK 3
+#: gio/glib-compile-schemas.c:1626
+msgid "Text may not appear inside <%s>"
+msgstr "Texti má ekki birtast innan <%s>"
+
+# from: Xfce thunar
+#: glib/goption.c:923
+msgid "Options:"
+msgstr "Valkostir:"
+
+# from: LibreOffice
+#. Translators: A unit symbol for size formatting, showing for example: "13.0 kB"
+#: glib/gutils.c:2854
+msgid "kB"
+msgstr "kB"
+
+# from: LibreOffice
+#. Translators: A unit symbol for size formatting, showing for example: "13.0 MB"
+#: glib/gutils.c:2856
+msgid "MB"
+msgstr "MB"
+
+# from: LibreOffice
+#. Translators: A unit symbol for size formatting, showing for example: "13.0 GB"
+#: glib/gutils.c:2858
+msgid "GB"
+msgstr "GB"
+
+# from: KDE Dolphin
+#. Translators: A unit symbol for size formatting, showing for example: "13.0 MiB"
+#: glib/gutils.c:2870
+msgid "MiB"
+msgstr " MiB"

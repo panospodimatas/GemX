@@ -1,0 +1,89 @@
+# glib in cy: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cy\n"
+
+# from: Xfce libxfce4ui
+#: gio/gapplication-tool.c:52 gio/gsettings-tool.c:599
+msgid "Print version information and exit"
+msgstr "Argraffu gwybodaeth fersiwn a gadael"
+
+# from: Xfce libxfce4ui
+#: gio/gio-tool-mount.c:66
+msgid "ID"
+msgstr "Rhif adnabod"
+
+# from: KDE KIO
+#: gio/gio-tool-mount.c:67
+msgid "Unmount"
+msgstr "Datosod"
+
+# from: KDE KIO
+#: gio/gio-tool-mount.c:68
+msgid "Eject"
+msgstr "Allfwrw"
+
+# from: GTK 3
+#: gio/gio-tool-rename.c:47
+msgid "NAME"
+msgstr "ENW"
+
+# from: LibreOffice
+#. Translators: Some languages need different grammatical forms of
+#. * month names depending on whether they are standalone or in a full
+#. * date context, with the day number.  Some may prefer starting with
+#. * uppercase when they are standalone and with lowercase when they are
+#. * in a full date context.  Here are abbreviated month names in a form
+#. * appropriate when they are used in a full date context, with the
+#. * day number.  However, as these names are abbreviated the grammatical
+#. * difference is visible probably only in Belarusian and Russian.
+#. * In other languages there is no difference between the standalone
+#. * and complete date form when they are abbreviated.  If your system
+#. * is Linux with the glibc version 2.27 (released Feb 1, 2018) or newer
+#. * then you can refer to the date command line utility and see what the
+#. * command `date +%b' produces.  Also in the latest Linux the command
+#. * `locale abmon' in your native locale produces a complete list of
+#. * month names almost ready to copy and paste here.  In other systems
+#. * due to a bug the result is incorrect in some languages.
+#.
+#: glib/gdatetime.c:528
+msgctxt "abbreviated month name with day"
+msgid "Jan"
+msgstr "Ion"
+
+# from: LibreOffice
+#: glib/gdatetime.c:530
+msgctxt "abbreviated month name with day"
+msgid "Feb"
+msgstr "Chw"
+
+# from: LibreOffice
+#: glib/gdatetime.c:532
+msgctxt "abbreviated month name with day"
+msgid "Mar"
+msgstr "Maw"
+
+# from: LibreOffice
+#: glib/goption.c:923
+msgid "Options:"
+msgstr "Dewisiadau:"
+
+# from: LibreOffice
+#. Translators: A unit symbol for size formatting, showing for example: "13.0 kB"
+#: glib/gutils.c:2854
+msgid "kB"
+msgstr "kB"
+
+# from: LibreOffice
+#. Translators: A unit symbol for size formatting, showing for example: "13.0 MB"
+#: glib/gutils.c:2856
+msgid "MB"
+msgstr "MB"
+
+# from: LibreOffice
+#. Translators: A unit symbol for size formatting, showing for example: "13.0 GB"
+#: glib/gutils.c:2858
+msgid "GB"
+msgstr "GB"

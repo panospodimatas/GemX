@@ -6,13 +6,13 @@ each language GemX speaks (gem/lang), the entries the program's own catalogue la
 empty or fuzzy -- that a donor has word for word (tools/podonor.py's matching and donors; the program itself never its
 own donor) are kept in recipes/l10n/PROGRAM/LL.po, each marked "# from: DONOR"; the rest stay the program's or
 English.  The system's assembly (tools/userland.py) merges them in:
-    Gnumeric, Claws Mail, Geany   their gettext catalogue: the package's entries and the additions
+    Gnumeric, Claws Mail, Geany, Midnight Commander, GTK 3, GLib   their gettext catalogue: the package's entries and the additions
     NetSurf     its Messages (LL/Messages): its own value, else the additions', else English
     AbiWord     its strings/LL.strings: the package's .po and the additions (abiword.py's abi_strings; the additions
                 keep the .po's "#. ID" and "#:" lines, which it reads)
 
     py -I tools/l10nfill.py make PROGRAM [--po LL=LABEL=PATH ...] [--donors FILE]   the additions (the donors' catalogues)
-    PROGRAM: gnumeric, abiword, claws, geany, netsurf
+    PROGRAM: gnumeric, abiword, claws, geany, mc, gtk3, glib, netsurf
 """
 import glob
 import os
@@ -31,8 +31,11 @@ PROGRAMS = {
     'claws': ('claws', lambda src, ll: region_po(src, ll), 'Claws Mail'),     # (GPL-3+: filled, never a donor)
     'geany': ('geany', lambda src, ll: region_po(src, ll), 'Geany'),
     'mc': ('mc', lambda src, ll: region_po(src, ll), 'Midnight Commander'),     # (GPL-3+: filled, never a donor)
+    'gtk3': ('gtk3', lambda src, ll: region_po(src, ll), 'GTK 3'),        # (donors too: never their own)
+    'glib': ('glib', lambda src, ll: region_po(src, ll), 'GLib'),
 }
-MO = {'gnumeric': 'gnumeric-*.mo', 'claws': 'claws-mail.mo', 'geany': 'geany.mo', 'mc': 'mc.mo'}   # gettext programs'
+MO = {'gnumeric': 'gnumeric-*.mo', 'claws': 'claws-mail.mo', 'geany': 'geany.mo', 'mc': 'mc.mo', 'gtk3': 'gtk30.mo',
+      'glib': 'glib20.mo'}   # gettext programs'
 NS_LANGS = {'zh': 'zh_CN'}              # (NetSurf's FatMessages: its languages' codes)
 
 
@@ -123,7 +126,7 @@ def abi_po(src, ll):
     return os.path.join(src, 'po', ll + '.po')
 
 
-TEMPLATE = {'gnumeric': 'de', 'abiword': 'de', 'claws': 'de', 'geany': 'de', 'mc': 'de'}   # the catalogue standing for the program's
+TEMPLATE = {'gnumeric': 'de', 'abiword': 'de', 'claws': 'de', 'geany': 'de', 'mc': 'de', 'gtk3': 'de', 'glib': 'de'}   # the catalogue standing for the program's
 
 
 def langs():

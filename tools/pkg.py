@@ -145,7 +145,8 @@ RECIPES = {
     # GLib's run-time checks answered for musl on x86-64 (its meson.build's cross properties)
     'glib': {'style': 'meson', 'meson': ['-Ddocumentation=false', '-Dintrospection=disabled', '-Dman-pages=disabled',
                                          '-Dselinux=disabled', '-Dsysprof=disabled', '-Dlibmount=disabled',
-                                         '-Dtests=false', '-Dnls=disabled', '-Dlibelf=disabled'],
+                                         '-Dtests=false', '-Dlibelf=disabled',
+                                         '-Dnls=enabled'],      # its translations (glib20.mo), 2026-11-22: were off
              'cross_props': {'have_c99_vsnprintf': 'true', 'have_c99_snprintf': 'true',
                              'have_unix98_printf': 'true', 'growing_stack': 'false',
                              'have_strlcpy': 'true'},

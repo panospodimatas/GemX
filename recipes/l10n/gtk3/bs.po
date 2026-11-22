@@ -1,0 +1,1856 @@
+# gtk3 in bs: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bs\n"
+
+# from: KDE KIO
+#: gdk/keyname-table.h:6897
+msgctxt "keyboard label"
+msgid "Eject"
+msgstr "Izbaci"
+
+# from: LibreOffice
+#: gdk/keyname-table.h:6898
+msgctxt "keyboard label"
+msgid "Explorer"
+msgstr "Pretraživač"
+
+# from: GNOME Settings
+#: gdk/keyname-table.h:6900
+msgctxt "keyboard label"
+msgid "Mail"
+msgstr "Pošta"
+
+# from: Gnumeric
+#: gdk/keyname-table.h:6902
+msgctxt "keyboard label"
+msgid "Search"
+msgstr "Traži"
+
+# from: Gnumeric
+#: gdk/keyname-table.h:6903
+msgctxt "keyboard label"
+msgid "Tools"
+msgstr "Alati"
+
+# from: Gnumeric
+#: gtk/a11y/gtkcellaccessible.c:259
+msgctxt "Action name"
+msgid "Edit"
+msgstr "Uređivanje"
+
+# from: Gnumeric
+#: gtk/a11y/gtkcolorswatchaccessible.c:148
+msgctxt "Action name"
+msgid "Select"
+msgstr "Izaberi"
+
+# from: LibreOffice
+#: gtk/a11y/gtkcolorswatchaccessible.c:150
+msgctxt "Action name"
+msgid "Customize"
+msgstr "Prilagodi"
+
+# from: GNOME libadwaita
+#: gtk/a11y/gtkscalebuttonaccessible.c:172
+msgctxt "Action name"
+msgid "Dismiss"
+msgstr "Ukloni"
+
+# from: GNOME libadwaita
+#: gtk/gtkaboutdialog.c:127
+msgid "GNU Affero General Public License, version 3 or later"
+msgstr "GNU Affero General Public License, verzija 3 ili novija"
+
+# from: GNOME libadwaita
+#: gtk/gtkaboutdialog.c:128
+msgid "GNU Affero General Public License, version 3 only"
+msgstr "GNU Affero General Public License, isključivo verzija 3"
+
+# from: GNOME libadwaita
+#: gtk/gtkaboutdialog.c:129
+msgid "BSD 3-Clause License"
+msgstr "BSD 3-Clause License"
+
+# from: GNOME libadwaita
+#: gtk/gtkaboutdialog.c:130
+msgid "Apache License, Version 2.0"
+msgstr "Apache License, verzija 2.0"
+
+# from: GNOME libadwaita
+#: gtk/gtkaboutdialog.c:131
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla Public License 2.0"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:447
+msgctxt "Color name"
+msgid "Light Blue"
+msgstr "Svijetlo plava"
+
+# from: Gnumeric
+#: gtk/gtkcolorchooserwidget.c:448
+msgctxt "Color name"
+msgid "Blue"
+msgstr "Plava"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:452
+msgctxt "Color name"
+msgid "Light Green"
+msgstr "Svijetlo zeleno"
+
+# from: Gnumeric
+#: gtk/gtkcolorchooserwidget.c:453
+msgctxt "Color name"
+msgid "Green"
+msgstr "Zelena"
+
+# from: GNOME libadwaita
+#: gtk/gtkcolorchooserwidget.c:458
+msgctxt "Color name"
+msgid "Yellow"
+msgstr "Žuta"
+
+# from: Gnumeric
+#: gtk/gtkcolorchooserwidget.c:463
+msgctxt "Color name"
+msgid "Orange"
+msgstr "Narandžasto"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:467
+msgctxt "Color name"
+msgid "Light Red"
+msgstr "Svijetlo crvena"
+
+# from: GNOME libadwaita
+#: gtk/gtkcolorchooserwidget.c:468
+msgctxt "Color name"
+msgid "Red"
+msgstr "Crvena"
+
+# from: Gnumeric
+#: gtk/gtkcolorchooserwidget.c:473
+msgctxt "Color name"
+msgid "Purple"
+msgstr "Ljubičasta"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:478
+msgctxt "Color name"
+msgid "Brown"
+msgstr "Smeđa"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:481
+msgctxt "Color name"
+msgid "White"
+msgstr "Bijela"
+
+# from: Gnumeric
+#: gtk/gtkcolorchooserwidget.c:490
+msgctxt "Color name"
+msgid "Black"
+msgstr "Crna"
+
+# from: LibreOffice
+#: gtk/gtkcolorswatch.c:360
+msgid "C_ustomize"
+msgstr "Prilagodi"
+
+# from: Gnumeric
+#: gtk/gtkentry.c:9807 gtk/gtktextview.c:9788
+msgid "Cut"
+msgstr "Iseci"
+
+# from: Gnumeric
+#: gtk/gtkentry.c:9810 gtk/gtktextview.c:9791
+msgid "Copy"
+msgstr "Umnoži"
+
+# from: Gnumeric
+#: gtk/gtkentry.c:9813 gtk/gtktextview.c:9794
+msgid "Paste"
+msgstr "Ubaci"
+
+# from: Gnumeric
+#: gtk/gtkfilechooserdialog.c:542
+msgid "_Name"
+msgstr "Ime"
+
+# from: Gnumeric
+#: gtk/gtkfilechooserwidget.c:2337 gtk/gtkplacessidebar.c:2744
+#: gtk/ui/gtkfilechooserwidget.ui:569
+msgid "_Rename"
+msgstr "Preimenuj"
+
+# from: KDE KIO
+#: gtk/gtkfilechooserwidget.c:2339
+msgid "_Move to Trash"
+msgstr "Premjesti u smeÄ‡e"
+
+# from: GNOME Settings
+#: gtk/gtkfilechooserwidget.c:4900 gtk/gtkfilechooserwidget.c:4948
+msgid "%l:%M %p"
+msgstr "%l:%M %p"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:4904
+msgid "Yesterday"
+msgstr "Juče"
+
+# from: Gnumeric
+#: gtk/gtkfilechooserwidget.c:5015 gtk/gtkfilechooserwidget.c:5023
+msgid "Program"
+msgstr "Program"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:5016
+msgid "Audio"
+msgstr "Audio"
+
+# from: Gnumeric
+#: gtk/gtkfilechooserwidget.c:5017 gtk/inspector/visual.ui:230
+#: gtk/ui/gtkfontbutton.ui:13
+msgid "Font"
+msgstr "Pismo"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:5018 gtk/inspector/visual.ui:488
+msgid "Image"
+msgstr "Slika"
+
+# from: Gnumeric
+#: gtk/gtkfilechooserwidget.c:5021 gtk/gtkfilechooserwidget.c:5022
+msgid "Text"
+msgstr "Tekst"
+
+# from: GNOME Settings
+#: gtk/gtkfilechooserwidget.c:5024
+msgid "Video"
+msgstr "Video"
+
+# from: AbiWord
+#: gtk/gtkfilechooserwidget.c:5025
+msgid "Contacts"
+msgstr "Kontakti"
+
+# from: GNOME Settings
+#: gtk/gtkfilechooserwidget.c:5026
+msgid "Calendar"
+msgstr "Kalendar"
+
+# from: Gnumeric
+#: gtk/gtkfilechooserwidget.c:5027
+msgid "Document"
+msgstr "Dokument"
+
+# from: GNOME Settings
+#: gtk/gtkfilechooserwidget.c:5028
+msgid "Presentation"
+msgstr "Prezentacija"
+
+# from: Gnumeric
+#: gtk/gtkfilechooserwidget.c:5029
+msgid "Spreadsheet"
+msgstr "Tabelarni proračun"
+
+# from: Gnumeric
+#: gtk/gtkfontbutton.c:1395
+msgctxt "font"
+msgid "None"
+msgstr "Ništa"
+
+# from: GNOME libadwaita
+#: gtk/gtkfontchooserwidget.c:1604
+msgid "Width"
+msgstr "Širina"
+
+# from: Gnumeric
+#: gtk/gtkfontchooserwidget.c:1606
+msgid "Italic"
+msgstr "Iskošeno"
+
+# from: LibreOffice
+#: gtk/gtkfontchooserwidget.c:1607
+msgid "Slant"
+msgstr "Nagnutost"
+
+# from: AbiWord
+#: gtk/gtkmountoperation.c:721
+msgid "_Hidden"
+msgstr "Skriveno"
+
+# from: Gnumeric
+#. translators: %s is the name of a cloud provider for files
+#: gtk/gtkplacessidebar.c:984
+msgid "Open %s"
+msgstr "Otvori %s"
+
+# from: Gnumeric
+#: gtk/gtkplacessidebar.c:2738 gtk/inspector/actions.ui:43
+#: gtk/inspector/css-node-tree.ui:39 gtk/inspector/object-tree.ui:110
+#: gtk/ui/gtkfilechooserwidget.ui:220 gtk/ui/gtkfilechooserwidget.ui:543
+msgid "Name"
+msgstr "Ime"
+
+# from: Gnumeric
+#: gtk/gtkplacessidebar.c:3707
+msgid "_Remove"
+msgstr "Ukloni"
+
+# from: GNOME Shell
+#. Restore from Cancel to Connect
+#: gtk/gtkplacesview.c:1250 gtk/ui/gtkplacesview.ui:317
+msgid "Con_nect"
+msgstr "Povezati"
+
+# from: Gnumeric
+#. Allow to cancel the operation
+#: gtk/gtkplacesview.c:1494
+msgid "Cance_l"
+msgstr "Otkaži"
+
+# from: LibreOffice
+#. Translators: do not translate dav:// and davs://
+#: gtk/gtkplacesview.c:1675
+msgid "WebDAV"
+msgstr "WebDAV"
+
+# from: GNOME Shell
+#: gtk/gtkplacesview.c:1760
+msgid "_Connect"
+msgstr "Povezati"
+
+# from: GNOME Settings
+#: gtk/gtkplacesview.c:2096 gtk/gtkplacesview.c:2105
+msgid "Networks"
+msgstr "Mreže"
+
+# from: KDE KIO
+#: gtk/gtkplacesviewrow.c:481 gtk/ui/gtkplacesviewrow.ui:72
+#: gtk/ui/gtksidebarrow.ui:62
+msgid "Unmount"
+msgstr "Demontiraj"
+
+# from: GNOME libadwaita
+#. Translators: This string is used to mark left/right variants of modifier
+#. * keys in the shortcut window (e.g. Control_L vs Control_R). Please keep
+#. * this string very short, ideally just a single character, since it will
+#. * be rendered as part of the key.
+#.
+#: gtk/gtkshortcutlabel.c:80
+msgctxt "keyboard side marker"
+msgid "L"
+msgstr "L"
+
+# from: GNOME libadwaita
+#. Translators: This string is used to mark left/right variants of modifier
+#. * keys in the shortcut window (e.g. Control_L vs Control_R). Please keep
+#. * this string very short, ideally just a single character, since it will
+#. * be rendered as part of the key.
+#.
+#: gtk/gtkshortcutlabel.c:93
+msgctxt "keyboard side marker"
+msgid "R"
+msgstr "D"
+
+# from: LibreOffice
+#: gtk/gtkshortcutssection.c:451
+msgid "_Show All"
+msgstr "Prikaži sve"
+
+# from: KDE Frameworks
+#: gtk/gtkshortcutswindow.c:929
+msgid "Shortcuts"
+msgstr "PreÄice"
+
+# from: Firefox
+#: gtk/gtkshortcutswindow.c:988
+msgid "Search Shortcuts"
+msgstr "Prečice za pretragu"
+
+# from: GNOME libadwaita
+#: gtk/gtkshortcutswindow.c:1053 gtk/ui/gtkemojichooser.ui:376
+#: gtk/ui/gtkfilechooserwidget.ui:353
+msgid "No Results Found"
+msgstr "Nema rezultata"
+
+# from: GNOME libadwaita
+#: gtk/gtkshortcutswindow.c:1060 gtk/ui/gtkemojichooser.ui:390
+#: gtk/ui/gtkfilechooserwidget.ui:367 gtk/ui/gtkplacesview.ui:274
+msgid "Try a different search"
+msgstr "Pokušaj s drugačijom pretragom"
+
+# from: Gnumeric
+#: gtk/gtkwindow.c:9339
+msgid "Move"
+msgstr "Premesti"
+
+# from: GNOME Shell
+#: gtk/gtkwindow.c:9347
+msgid "Resize"
+msgstr "Promijeni veličinu"
+
+# from: GNOME Shell
+#: gtk/gtkwindow.c:9378
+msgid "Always on Top"
+msgstr "Uvijek na vrhu"
+
+# from: GNOME Settings
+#: gtk/inspector/actions.ui:30 gtk/inspector/general.ui:264
+#: gtk/ui/gtkplacesview.ui:92
+msgid "Prefix"
+msgstr "Prefiks"
+
+# from: GNOME Settings
+#: gtk/inspector/actions.ui:56
+msgid "Enabled"
+msgstr "Omogućen"
+
+# from: Gnumeric
+#: gtk/inspector/css-node-tree.ui:52
+msgid "ID"
+msgstr "ID"
+
+# from: Gnumeric
+#: gtk/inspector/css-node-tree.ui:125 gtk/inspector/prop-list.ui:50
+#: gtk/ui/gtkcoloreditor.ui:320
+msgid "Value"
+msgstr "Vrijednost"
+
+# from: Gnumeric
+#: gtk/inspector/general.c:334
+msgctxt "GL version"
+msgid "None"
+msgstr "Ništa"
+
+# from: Gnumeric
+#: gtk/inspector/general.c:335
+msgctxt "GL vendor"
+msgid "None"
+msgstr "Ništa"
+
+# from: GNOME libadwaita
+#: gtk/inspector/general.ui:522
+msgid "Display"
+msgstr "Prikaz"
+
+# from: Gnumeric
+#: gtk/inspector/gestures.c:129
+msgctxt "event phase"
+msgid "None"
+msgstr "Ništa"
+
+# from: Gnumeric
+#: gtk/inspector/gestures.c:132
+msgctxt "event phase"
+msgid "Target"
+msgstr "Cilj"
+
+# from: LibreOffice
+#: gtk/inspector/menu.ui:65
+msgid "Icon"
+msgstr "Ikona"
+
+# from: Gnumeric
+#: gtk/inspector/misc-info.ui:34
+msgid "Address"
+msgstr "Adresa"
+
+# from: Gnumeric
+#: gtk/inspector/object-tree.ui:95
+msgid "Object"
+msgstr "Objekat"
+
+# from: Gnumeric
+#: gtk/inspector/prop-editor.c:694
+msgctxt "type name"
+msgid "Unknown"
+msgstr "Nepoznato"
+
+# from: Gnumeric
+#: gtk/inspector/prop-editor.c:1285
+msgctxt "property name"
+msgid "None"
+msgstr "Ništa"
+
+# from: KDE Frameworks
+#: gtk/inspector/prop-editor.c:1665
+msgid "Reset"
+msgstr "Resetuj"
+
+# from: LibreOffice
+#: gtk/inspector/prop-list.ui:34
+msgid "Property"
+msgstr "Svojstvo"
+
+# from: Gnumeric
+#: gtk/inspector/prop-list.ui:68 gtk/inspector/statistics.ui:53
+#: gtk/ui/gtkfilechooserwidget.ui:266
+msgid "Type"
+msgstr "Vrsta"
+
+# from: Gnumeric
+#: gtk/inspector/resource-list.ui:100
+msgid "Path"
+msgstr "Putanja"
+
+# from: Gnumeric
+#: gtk/inspector/resource-list.ui:118 gtk/inspector/signals-list.ui:63
+msgid "Count"
+msgstr "Broj, zbir"
+
+# from: KDE KIO
+#: gtk/inspector/resource-list.ui:130 gtk/ui/gtkfilechooserwidget.ui:254
+#: gtk/ui/gtkfontchooserwidget.ui:134 gtk/ui/gtkfontchooserwidget.ui:276
+msgid "Size"
+msgstr "veliÄina"
+
+# from: Gnumeric
+#: gtk/inspector/resource-list.ui:163
+msgid "Name:"
+msgstr "Naziv:"
+
+# from: Gnumeric
+#: gtk/inspector/resource-list.ui:187
+msgid "Type:"
+msgstr "Vrsta: "
+
+# from: AbiWord
+#: gtk/inspector/resource-list.ui:210
+msgid "Size:"
+msgstr "Veličina:"
+
+# from: GNOME Settings
+#: gtk/inspector/signals-list.ui:50
+msgid "Connected"
+msgstr "Povezano"
+
+# from: Gnumeric
+#: gtk/inspector/size-groups.c:252
+msgctxt "sizegroup mode"
+msgid "None"
+msgstr "Ništa"
+
+# from: Gnumeric
+#: gtk/inspector/size-groups.c:253
+msgctxt "sizegroup mode"
+msgid "Horizontal"
+msgstr "Vodoravno"
+
+# from: Gnumeric
+#: gtk/inspector/size-groups.c:254
+msgctxt "sizegroup mode"
+msgid "Vertical"
+msgstr "Uspravno"
+
+# from: GNOME Settings
+#: gtk/inspector/size-groups.c:255
+msgctxt "sizegroup mode"
+msgid "Both"
+msgstr "Obostrano"
+
+# from: LibreOffice
+#: gtk/inspector/visual.ui:382
+msgid "Animations"
+msgstr "Animacije"
+
+# from: Gnumeric
+#: gtk/inspector/visual.ui:741
+msgid "Always"
+msgstr "Uvijek"
+
+# from: GNOME Settings
+#: gtk/inspector/visual.ui:742
+msgid "Disabled"
+msgstr "Onemogućeno"
+
+# from: GNOME Shell
+#: gtk/inspector/window.ui:54 gtk/inspector/window.ui:134
+msgid "Show Details"
+msgstr "Prikaži detalje"
+
+# from: Gnumeric
+#: gtk/inspector/window.ui:445
+msgid "Data"
+msgstr "Podaci"
+
+# from: KDE KIO
+#: gtk/inspector/window.ui:452
+msgid "Actions"
+msgstr "Akcije"
+
+# from: GNOME Settings
+#: gtk/inspector/window.ui:477
+msgid "Magnifier"
+msgstr "Povećalo"
+
+# from: Gnumeric
+#: gtk/inspector/window.ui:500
+msgid "Statistics"
+msgstr "Statistika"
+
+# from: GNOME Settings
+#: gtk/inspector/window.ui:510
+msgid "Resources"
+msgstr "Resursi"
+
+# from: Gnumeric
+#: gtk/inspector/window.ui:528
+msgid "Visual"
+msgstr "Vizuelni"
+
+# from: Gnumeric
+#: gtk/inspector/window.ui:537 gtk/ui/gtkprintunixdialog.ui:426
+msgid "General"
+msgstr "Opšte"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:52
+msgctxt "OpenType layout"
+msgid "Hangul"
+msgstr "Hangul"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:63
+msgctxt "OpenType layout"
+msgid "Kerning"
+msgstr "Smanjivanje prostora između slova"
+
+# from: Gnumeric
+#: gtk/open-type-layout.h:132
+msgctxt "OpenType layout"
+msgid "Subscript"
+msgstr "Indeks"
+
+# from: Gnumeric
+#: gtk/open-type-layout.h:133
+msgctxt "OpenType layout"
+msgid "Superscript"
+msgstr "Izložilac"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:6
+msgctxt "paper size"
+msgid "A0"
+msgstr "A0"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:8
+msgctxt "paper size"
+msgid "A1"
+msgstr "A1"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:9
+msgctxt "paper size"
+msgid "A10"
+msgstr "A10"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:12
+msgctxt "paper size"
+msgid "A2"
+msgstr "A2"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:16
+msgctxt "paper size"
+msgid "A3"
+msgstr "A3"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:23
+msgctxt "paper size"
+msgid "A4"
+msgstr "A4"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:33
+msgctxt "paper size"
+msgid "A5"
+msgstr "A5"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:35
+msgctxt "paper size"
+msgid "A6"
+msgstr "A6"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:36
+msgctxt "paper size"
+msgid "A7"
+msgstr "A7"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:37
+msgctxt "paper size"
+msgid "A8"
+msgstr "A8"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:38
+msgctxt "paper size"
+msgid "A9"
+msgstr "A9"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:39
+msgctxt "paper size"
+msgid "B0"
+msgstr "B0"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:40
+msgctxt "paper size"
+msgid "B1"
+msgstr "B1"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:41
+msgctxt "paper size"
+msgid "B10"
+msgstr "B10"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:42
+msgctxt "paper size"
+msgid "B2"
+msgstr "B2"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:43
+msgctxt "paper size"
+msgid "B3"
+msgstr "B3"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:44
+msgctxt "paper size"
+msgid "B4"
+msgstr "B4"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:45
+msgctxt "paper size"
+msgid "B5"
+msgstr "B5"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:47
+msgctxt "paper size"
+msgid "B6"
+msgstr "B6"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:49
+msgctxt "paper size"
+msgid "B7"
+msgstr "B7"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:50
+msgctxt "paper size"
+msgid "B8"
+msgstr "B8"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:51
+msgctxt "paper size"
+msgid "B9"
+msgstr "B9"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:52
+msgctxt "paper size"
+msgid "C0"
+msgstr "C0"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:53
+msgctxt "paper size"
+msgid "C1"
+msgstr "C1"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:54
+msgctxt "paper size"
+msgid "C10"
+msgstr "C10"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:55
+msgctxt "paper size"
+msgid "C2"
+msgstr "C2"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:56
+msgctxt "paper size"
+msgid "C3"
+msgstr "C3"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:57
+msgctxt "paper size"
+msgid "C4"
+msgstr "C4"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:58
+msgctxt "paper size"
+msgid "C5"
+msgstr "C5"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:59
+msgctxt "paper size"
+msgid "C6"
+msgstr "C6"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:61
+msgctxt "paper size"
+msgid "C7"
+msgstr "C7"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:63
+msgctxt "paper size"
+msgid "C8"
+msgstr "C8"
+
+# from: AbiWord
+#: gtk/paper_names_offsets.c:64
+msgctxt "paper size"
+msgid "C9"
+msgstr "C9"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:65
+msgctxt "paper size"
+msgid "DL Envelope"
+msgstr "DL Koverta"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:123
+msgctxt "paper size"
+msgid "c"
+msgstr "c"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:125
+msgctxt "paper size"
+msgid "d"
+msgstr "Z"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:126
+msgctxt "paper size"
+msgid "e"
+msgstr "B"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:129
+msgctxt "paper size"
+msgid "Executive"
+msgstr "Izvršni"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:130
+msgctxt "paper size"
+msgid "f"
+msgstr "f"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:141
+msgctxt "paper size"
+msgid "Tabloid"
+msgstr "Tabloid"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:142
+msgctxt "paper size"
+msgid "US Legal"
+msgstr "US Legal"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:144
+msgctxt "paper size"
+msgid "US Letter"
+msgstr "US Letter"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:148
+msgctxt "paper size"
+msgid "#10 Envelope"
+msgstr "#10 Koverta"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:149
+msgctxt "paper size"
+msgid "#11 Envelope"
+msgstr "#11 Koverta"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:150
+msgctxt "paper size"
+msgid "#12 Envelope"
+msgstr "#12 Koverta"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:152
+msgctxt "paper size"
+msgid "#9 Envelope"
+msgstr "#9 Koverta"
+
+# from: AbiWord
+#: gtk/script-names.c:18
+msgctxt "Script"
+msgid "Arabic"
+msgstr "Arapski"
+
+# from: AbiWord
+#: gtk/script-names.c:19
+msgctxt "Script"
+msgid "Armenian"
+msgstr "Armenski"
+
+# from: AbiWord
+#: gtk/script-names.c:20
+msgctxt "Script"
+msgid "Bengali"
+msgstr "Bengalski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:21
+msgctxt "Script"
+msgid "Bopomofo"
+msgstr "bopomofo"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:22
+msgctxt "Script"
+msgid "Cherokee"
+msgstr "čiroki"
+
+# from: AbiWord
+#: gtk/script-names.c:23
+msgctxt "Script"
+msgid "Coptic"
+msgstr "Koptski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:24
+msgctxt "Script"
+msgid "Cyrillic"
+msgstr "ćirilični"
+
+# from: LibreOffice
+#: gtk/script-names.c:25
+msgctxt "Script"
+msgid "Deseret"
+msgstr "Deseret"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:26
+msgctxt "Script"
+msgid "Devanagari"
+msgstr "devanagari"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:27
+msgctxt "Script"
+msgid "Ethiopic"
+msgstr "etiopski"
+
+# from: AbiWord
+#: gtk/script-names.c:28
+msgctxt "Script"
+msgid "Georgian"
+msgstr "Gruzijski"
+
+# from: LibreOffice
+#: gtk/script-names.c:29
+msgctxt "Script"
+msgid "Gothic"
+msgstr "Gotička"
+
+# from: AbiWord
+#: gtk/script-names.c:30
+msgctxt "Script"
+msgid "Greek"
+msgstr "Grčki"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:31
+msgctxt "Script"
+msgid "Gujarati"
+msgstr "gudžarati"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:32
+msgctxt "Script"
+msgid "Gurmukhi"
+msgstr "gurmuki"
+
+# from: LibreOffice
+#: gtk/script-names.c:34
+msgctxt "Script"
+msgid "Hangul"
+msgstr "Hangul"
+
+# from: AbiWord
+#: gtk/script-names.c:35
+msgctxt "Script"
+msgid "Hebrew"
+msgstr "Hebrejski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:36
+msgctxt "Script"
+msgid "Hiragana"
+msgstr "hiragana"
+
+# from: AbiWord
+#: gtk/script-names.c:37
+msgctxt "Script"
+msgid "Kannada"
+msgstr "Kannadski (južna Indija)"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:38
+msgctxt "Script"
+msgid "Katakana"
+msgstr "katakana"
+
+# from: AbiWord
+#: gtk/script-names.c:39
+msgctxt "Script"
+msgid "Khmer"
+msgstr "Kmerski"
+
+# from: AbiWord
+#: gtk/script-names.c:40
+msgctxt "Script"
+msgid "Lao"
+msgstr "Lao"
+
+# from: AbiWord
+#: gtk/script-names.c:41
+msgctxt "Script"
+msgid "Latin"
+msgstr "Latinski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:42
+msgctxt "Script"
+msgid "Malayalam"
+msgstr "malajalam"
+
+# from: AbiWord
+#: gtk/script-names.c:43
+msgctxt "Script"
+msgid "Mongolian"
+msgstr "Mongolski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:44
+msgctxt "Script"
+msgid "Myanmar"
+msgstr "Mijanmar"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:45
+msgctxt "Script"
+msgid "Ogham"
+msgstr "ogam"
+
+# from: LibreOffice
+#: gtk/script-names.c:46
+msgctxt "Script"
+msgid "Old Italic"
+msgstr "Stari Italika"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:47
+msgctxt "Script"
+msgid "Oriya"
+msgstr "orija"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:48
+msgctxt "Script"
+msgid "Runic"
+msgstr "runski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:49
+msgctxt "Script"
+msgid "Sinhala"
+msgstr "Sinhalski"
+
+# from: AbiWord
+#: gtk/script-names.c:50
+msgctxt "Script"
+msgid "Syriac"
+msgstr "Sirijska"
+
+# from: AbiWord
+#: gtk/script-names.c:51
+msgctxt "Script"
+msgid "Tamil"
+msgstr "Tamilski"
+
+# from: AbiWord
+#: gtk/script-names.c:52
+msgctxt "Script"
+msgid "Telugu"
+msgstr "Telugu"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:53
+msgctxt "Script"
+msgid "Thaana"
+msgstr "tana"
+
+# from: AbiWord
+#: gtk/script-names.c:54
+msgctxt "Script"
+msgid "Thai"
+msgstr "Tajlandski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:55
+msgctxt "Script"
+msgid "Tibetan"
+msgstr "tibetski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:58
+msgctxt "Script"
+msgid "Tagalog"
+msgstr "tagalog"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:59
+msgctxt "Script"
+msgid "Hanunoo"
+msgstr "hananu"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:60
+msgctxt "Script"
+msgid "Buhid"
+msgstr "buhid"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:61
+msgctxt "Script"
+msgid "Tagbanwa"
+msgstr "tagbanva"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:64
+msgctxt "Script"
+msgid "Limbu"
+msgstr "limbu"
+
+# from: LibreOffice
+#: gtk/script-names.c:65
+msgctxt "Script"
+msgid "Osmanya"
+msgstr "Osmanski"
+
+# from: LibreOffice
+#: gtk/script-names.c:66
+msgctxt "Script"
+msgid "Shavian"
+msgstr "Šavijan"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:68
+msgctxt "Script"
+msgid "Tai Le"
+msgstr "Tai Le"
+
+# from: LibreOffice
+#: gtk/script-names.c:69
+msgctxt "Script"
+msgid "Ugaritic"
+msgstr "Ugarski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:70
+msgctxt "Script"
+msgid "New Tai Lue"
+msgstr "novi tajlandski lue"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:71
+msgctxt "Script"
+msgid "Buginese"
+msgstr "bugineski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:72
+msgctxt "Script"
+msgid "Glagolitic"
+msgstr "glagoljički"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:73
+msgctxt "Script"
+msgid "Tifinagh"
+msgstr "tifinag"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:74
+msgctxt "Script"
+msgid "Syloti Nagri"
+msgstr "siloti nagri"
+
+# from: LibreOffice
+#: gtk/script-names.c:75
+msgctxt "Script"
+msgid "Old Persian"
+msgstr "Stari persijski"
+
+# from: LibreOffice
+#: gtk/script-names.c:76
+msgctxt "Script"
+msgid "Kharoshthi"
+msgstr "Karošti"
+
+# from: Gnumeric
+#: gtk/script-names.c:77
+msgctxt "Script"
+msgid "Unknown"
+msgstr "Nepoznato"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:78
+msgctxt "Script"
+msgid "Balinese"
+msgstr "balineski"
+
+# from: LibreOffice
+#: gtk/script-names.c:79
+msgctxt "Script"
+msgid "Cuneiform"
+msgstr "Klinasto pismo"
+
+# from: LibreOffice
+#: gtk/script-names.c:80
+msgctxt "Script"
+msgid "Phoenician"
+msgstr "Feničanski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:81
+msgctxt "Script"
+msgid "Phags-pa"
+msgstr "pags‑pa"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:83
+msgctxt "Script"
+msgid "Kayah Li"
+msgstr "kajah li"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:84
+msgctxt "Script"
+msgid "Lepcha"
+msgstr "lepča"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:85
+msgctxt "Script"
+msgid "Rejang"
+msgstr "ređang"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:86
+msgctxt "Script"
+msgid "Sundanese"
+msgstr "Sundski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:87
+msgctxt "Script"
+msgid "Saurashtra"
+msgstr "sauraštra"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:88
+msgctxt "Script"
+msgid "Cham"
+msgstr "čam"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:89
+msgctxt "Script"
+msgid "Ol Chiki"
+msgstr "ol čiki"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:90
+msgctxt "Script"
+msgid "Vai"
+msgstr "vaj."
+
+# from: LibreOffice
+#: gtk/script-names.c:91
+msgctxt "Script"
+msgid "Carian"
+msgstr "Šavijan"
+
+# from: LibreOffice
+#: gtk/script-names.c:92
+msgctxt "Script"
+msgid "Lycian"
+msgstr "Lukijski"
+
+# from: LibreOffice
+#: gtk/script-names.c:93
+msgctxt "Script"
+msgid "Lydian"
+msgstr "Libijski"
+
+# from: LibreOffice
+#: gtk/script-names.c:94
+msgctxt "Script"
+msgid "Avestan"
+msgstr "Avestanski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:95
+msgctxt "Script"
+msgid "Bamum"
+msgstr "bamum"
+
+# from: LibreOffice
+#: gtk/script-names.c:96
+msgctxt "Script"
+msgid "Egyptian Hieroglyphs"
+msgstr "Egipatski hijeroglifi"
+
+# from: LibreOffice
+#: gtk/script-names.c:97
+msgctxt "Script"
+msgid "Imperial Aramaic"
+msgstr "Carski Aramejski"
+
+# from: LibreOffice
+#: gtk/script-names.c:98
+msgctxt "Script"
+msgid "Inscriptional Pahlavi"
+msgstr "Inskripcijski Pahlavi"
+
+# from: LibreOffice
+#: gtk/script-names.c:99
+msgctxt "Script"
+msgid "Inscriptional Parthian"
+msgstr "Pisani Parćanski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:100
+msgctxt "Script"
+msgid "Javanese"
+msgstr "Javanski"
+
+# from: LibreOffice
+#: gtk/script-names.c:101
+msgctxt "Script"
+msgid "Kaithi"
+msgstr "Kaiti"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:102
+msgctxt "Script"
+msgid "Lisu"
+msgstr "lisu"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:103
+msgctxt "Script"
+msgid "Meetei Mayek"
+msgstr "mitej majek"
+
+# from: LibreOffice
+#: gtk/script-names.c:104
+msgctxt "Script"
+msgid "Old South Arabian"
+msgstr "Stari Južnoarabijski"
+
+# from: LibreOffice
+#: gtk/script-names.c:105
+msgctxt "Script"
+msgid "Old Turkic"
+msgstr "Stari Turski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:106
+msgctxt "Script"
+msgid "Samaritan"
+msgstr "samarjanski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:107
+msgctxt "Script"
+msgid "Tai Tham"
+msgstr "tajlandski tam"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:108
+msgctxt "Script"
+msgid "Tai Viet"
+msgstr "tajlandski vijet"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:109
+msgctxt "Script"
+msgid "Batak"
+msgstr "batak"
+
+# from: LibreOffice
+#: gtk/script-names.c:110
+msgctxt "Script"
+msgid "Brahmi"
+msgstr "Brajevo pismo"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:111
+msgctxt "Script"
+msgid "Mandaic"
+msgstr "mandejski"
+
+# from: LibreOffice
+#: gtk/script-names.c:112
+msgctxt "Script"
+msgid "Chakma"
+msgstr "Čakma"
+
+# from: LibreOffice
+#: gtk/script-names.c:113
+msgctxt "Script"
+msgid "Meroitic Cursive"
+msgstr "Meriotski kurzivni"
+
+# from: LibreOffice
+#: gtk/script-names.c:114
+msgctxt "Script"
+msgid "Meroitic Hieroglyphs"
+msgstr "Meriotski hijeroglifi"
+
+# from: LibreOffice
+#: gtk/script-names.c:115
+msgctxt "Script"
+msgid "Miao"
+msgstr "Miao"
+
+# from: LibreOffice
+#: gtk/script-names.c:116
+msgctxt "Script"
+msgid "Sharada"
+msgstr "Šarada"
+
+# from: LibreOffice
+#: gtk/script-names.c:117
+msgctxt "Script"
+msgid "Sora Sompeng"
+msgstr "Sora Sompeng"
+
+# from: LibreOffice
+#: gtk/script-names.c:118
+msgctxt "Script"
+msgid "Takri"
+msgstr "Takri"
+
+# from: Gnumeric
+#: gtk/ui/gtkaboutdialog.ui:137
+msgid "About"
+msgstr "O programu"
+
+# from: GNOME libadwaita
+#: gtk/ui/gtkaboutdialog.ui:177
+msgid "Credits"
+msgstr "Autori i suradnici"
+
+# from: GNOME Settings
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:15
+msgid "Preferences"
+msgstr "Postavke"
+
+# from: LibreOffice
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:22
+msgid "Services"
+msgstr "Servisi"
+
+# from: LibreOffice
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:35
+msgid "Hide Others"
+msgstr "Sakrij druge"
+
+# from: LibreOffice
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:41
+msgid "Show All"
+msgstr "Prikaži sve"
+
+# from: GNOME Shell
+#: gtk/ui/gtkassistant.ui:68
+msgid "_Next"
+msgstr "Sljedeći"
+
+# from: KDE Frameworks
+#: gtk/ui/gtkassistant.ui:88
+msgid "_Back"
+msgstr "Nazad"
+
+# from: Gnumeric
+#: gtk/ui/gtkassistant.ui:107
+msgid "_Finish"
+msgstr "Završi"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:180
+msgctxt "Color channel"
+msgid "A"
+msgstr "a"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:227
+msgctxt "Color channel"
+msgid "H"
+msgstr "P"
+
+# from: GNOME Shell
+#: gtk/ui/gtkcoloreditor.ui:275
+msgctxt "Color Channel"
+msgid "S"
+msgstr "S"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:285
+msgctxt "Color Channel"
+msgid "V"
+msgstr "V"
+
+# from: GNOME Shell
+#: gtk/ui/gtkemojichooser.ui:128 gtk/ui/gtkemojichooser.ui:287
+msgid "Activities"
+msgstr "Aktivnosti"
+
+# from: AbiWord
+#: gtk/ui/gtkemojichooser.ui:158 gtk/ui/gtkemojichooser.ui:317
+msgid "Symbols"
+msgstr "Simboli"
+
+# from: LibreOffice
+#: gtk/ui/gtkemojichooser.ui:173 gtk/ui/gtkemojichooser.ui:332
+msgid "Flags"
+msgstr "Zastavice"
+
+# from: KDE KIO
+#: gtk/ui/gtkfilechooserwidget.ui:22
+msgid "Places"
+msgstr "Mjesta"
+
+# from: Gnumeric
+#: gtk/ui/gtkfilechooserwidget.ui:199
+msgid "Files"
+msgstr "Datoteke"
+
+# from: LibreOffice
+#: gtk/ui/gtkpagesetupunixdialog.ui:122
+msgid "_Orientation:"
+msgstr "Orijentacija:"
+
+# from: Gnumeric
+#: gtk/ui/gtkpagesetupunixdialog.ui:152 gtk/ui/gtkprintunixdialog.ui:794
+msgid "Portrait"
+msgstr "Uspravno"
+
+# from: Gnumeric
+#: gtk/ui/gtkpagesetupunixdialog.ui:188 gtk/ui/gtkprintunixdialog.ui:796
+msgid "Reverse portrait"
+msgstr "Obrnuto uspravno"
+
+# from: Gnumeric
+#: gtk/ui/gtkpagesetupunixdialog.ui:224 gtk/ui/gtkprintunixdialog.ui:795
+msgid "Landscape"
+msgstr "Položeno"
+
+# from: Gnumeric
+#: gtk/ui/gtkpagesetupunixdialog.ui:259 gtk/ui/gtkprintunixdialog.ui:797
+msgid "Reverse landscape"
+msgstr "Obrnuto položeno"
+
+# from: AbiWord
+#: gtk/ui/gtkprintunixdialog.ui:112
+msgid "Printer"
+msgstr "Štampač"
+
+# from: Gnumeric
+#. this is the header for the printer status column in the print dialog
+#: gtk/ui/gtkprintunixdialog.ui:134
+msgid "Status"
+msgstr "Stanje"
+
+# from: Gnumeric
+#: gtk/ui/gtkprintunixdialog.ui:181
+msgid "Range"
+msgstr "Raspon"
+
+# from: AbiWord
+#: gtk/ui/gtkprintunixdialog.ui:233
+msgid "Se_lection"
+msgstr "Izbor"
+
+# from: Gnumeric
+#: gtk/ui/gtkprintunixdialog.ui:276
+msgid "Pages"
+msgstr "Stranice"
+
+# from: Firefox
+#: gtk/ui/gtkprintunixdialog.ui:311
+msgid "Copies"
+msgstr "Kopije"
+
+# from: AbiWord
+#: gtk/ui/gtkprintunixdialog.ui:361
+msgid "C_ollate"
+msgstr "Razvrstaj"
+
+# from: Gnumeric
+#: gtk/ui/gtkprintunixdialog.ui:452
+msgid "Layout"
+msgstr "Raspored"
+
+# from: Gnumeric
+#: gtk/ui/gtkprintunixdialog.ui:649
+msgid "Paper"
+msgstr "Papir"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:776
+msgid "Or_ientation:"
+msgstr "Orijentacija:"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:967
+msgid "Print Document"
+msgstr "Štampaj dokument"
+
+# from: Ubuntu Ubiquity
+#. this is the label used for the option in the print dialog that controls the front cover page.
+#: gtk/ui/gtkprintunixdialog.ui:1115
+msgid "Be_fore:"
+msgstr "Prije:"
+
+# from: Ubuntu Ubiquity
+#. this is the label used for the option in the print dialog that controls the back cover page.
+#: gtk/ui/gtkprintunixdialog.ui:1139
+msgid "_After:"
+msgstr "Poslije:"
+
+# from: GNOME Settings
+#: gtk/ui/gtkprintunixdialog.ui:1181
+msgid "Job"
+msgstr "Posao"
+
+# from: GNOME Settings
+#. This will appear as a tab label in the print dialog.
+#: gtk/ui/gtkprintunixdialog.ui:1214
+msgid "Image Quality"
+msgstr "Kvalitet slike"
+
+# from: AbiWord
+#. This will appear as a tab label in the print dialog.
+#: gtk/ui/gtkprintunixdialog.ui:1247
+msgid "Color"
+msgstr "Boja"
+
+# from: GNOME Settings
+#. This will appear as a tab label in the print dialog. It's a typographical term, as in "Binding and finishing"
+#: gtk/ui/gtkprintunixdialog.ui:1280
+msgid "Finishing"
+msgstr "Završavam"
+
+# from: Gnumeric
+#: gtk/ui/gtkprintunixdialog.ui:1313
+msgid "Advanced"
+msgstr "Napredno"
+
+# from: GNOME Shell
+#: gtk/ui/gtkvolumebutton.ui:24
+msgid "Volume"
+msgstr "Jačina"
+
+# from: GNOME Settings
+#. ID
+#: modules/input/imwayland.c:106
+msgctxt "input method menu"
+msgid "Wayland"
+msgstr "Wayland"
+
+# from: GNOME Settings
+#: modules/printbackends/cups/gtkprintbackendcups.c:4655
+#: modules/printbackends/cups/gtkprintbackendcups.c:4722
+msgctxt "printing option"
+msgid "Two Sided"
+msgstr "Dvostrano"
+
+# from: GNOME Settings
+#: modules/printbackends/cups/gtkprintbackendcups.c:4656
+msgctxt "printing option"
+msgid "Paper Type"
+msgstr "Tip papira"
+
+# from: GNOME Settings
+#: modules/printbackends/cups/gtkprintbackendcups.c:4657
+msgctxt "printing option"
+msgid "Paper Source"
+msgstr "Izvor papira"
+
+# from: GNOME Settings
+#: modules/printbackends/cups/gtkprintbackendcups.c:4658
+#: modules/printbackends/cups/gtkprintbackendcups.c:4723
+msgctxt "printing option"
+msgid "Output Tray"
+msgstr "Izlazna ladica"
+
+# from: GNOME Settings
+#: modules/printbackends/cups/gtkprintbackendcups.c:4659
+msgctxt "printing option"
+msgid "Resolution"
+msgstr "Rezolucija"
+
+# from: GNOME Settings
+#: modules/printbackends/cups/gtkprintbackendcups.c:4660
+msgctxt "printing option"
+msgid "GhostScript pre-filtering"
+msgstr "GhostScript predfilter"
+
+# from: GNOME Settings
+#: modules/printbackends/cups/gtkprintbackendcups.c:4669
+msgctxt "printing option value"
+msgid "One Sided"
+msgstr "Jednostrano"
+
+# from: GNOME Settings
+#. Translators: this is an option of "Two Sided"
+#: modules/printbackends/cups/gtkprintbackendcups.c:4671
+msgctxt "printing option value"
+msgid "Long Edge (Standard)"
+msgstr "Duga ivica (Standard)"
+
+# from: GNOME Settings
+#. Translators: this is an option of "Two Sided"
+#: modules/printbackends/cups/gtkprintbackendcups.c:4673
+msgctxt "printing option value"
+msgid "Short Edge (Flip)"
+msgstr "Kratka ivica (Flip)"
+
+# from: GNOME Settings
+#. Translators: this is an option of "Paper Source"
+#: modules/printbackends/cups/gtkprintbackendcups.c:4675
+#: modules/printbackends/cups/gtkprintbackendcups.c:4677
+#: modules/printbackends/cups/gtkprintbackendcups.c:4685
+msgctxt "printing option value"
+msgid "Auto Select"
+msgstr "Automatski izbor"
+
+# from: GNOME Settings
+#. Translators: this is an option of "Paper Source"
+#. Translators: this is an option of "Resolution"
+#: modules/printbackends/cups/gtkprintbackendcups.c:4679
+#: modules/printbackends/cups/gtkprintbackendcups.c:4681
+#: modules/printbackends/cups/gtkprintbackendcups.c:4683
+#: modules/printbackends/cups/gtkprintbackendcups.c:4687
+msgctxt "printing option value"
+msgid "Printer Default"
+msgstr "Predefinisano na štampaču"
+
+# from: GNOME Settings
+#. Translators: this is an option of "GhostScript"
+#: modules/printbackends/cups/gtkprintbackendcups.c:4689
+msgctxt "printing option value"
+msgid "Embed GhostScript fonts only"
+msgstr "Ugradi samo GhostScript fontove"
+
+# from: GNOME Settings
+#. Translators: this is an option of "GhostScript"
+#: modules/printbackends/cups/gtkprintbackendcups.c:4691
+msgctxt "printing option value"
+msgid "Convert to PS level 1"
+msgstr "Prevedi u 1. nivo postskripta"
+
+# from: GNOME Settings
+#. Translators: this is an option of "GhostScript"
+#: modules/printbackends/cups/gtkprintbackendcups.c:4693
+msgctxt "printing option value"
+msgid "Convert to PS level 2"
+msgstr "Prevedi u 2. nivo postskripta"
+
+# from: GNOME Settings
+#. Translators: this is an option of "GhostScript"
+#: modules/printbackends/cups/gtkprintbackendcups.c:4695
+msgctxt "printing option value"
+msgid "No pre-filtering"
+msgstr "Bez predfiltriranja"
+
+# from: Gnumeric
+#. Translators: "Miscellaneous" is the label for a button, that opens
+#. up an extra panel of settings in a print dialog.
+#: modules/printbackends/cups/gtkprintbackendcups.c:4704
+msgctxt "printing option group"
+msgid "Miscellaneous"
+msgstr "Razno"
+
+# from: Gnumeric
+#: modules/printbackends/cups/gtkprintbackendcups.c:5769
+msgctxt "cover page"
+msgid "None"
+msgstr "Ništa"
+
+# from: AbiWord
+#: modules/printbackends/cups/gtkprintbackendcups.c:5773
+msgctxt "cover page"
+msgid "Standard"
+msgstr "Standardno"
+
+# from: LibreOffice
+#. Translators, this is the label used for the option in the print
+#. * dialog that controls the front cover page.
+#.
+#: modules/printbackends/cups/gtkprintbackendcups.c:5846
+msgctxt "printer option"
+msgid "Before"
+msgstr "Prije"
+
+# from: LibreOffice
+#. Translators, this is the label used for the option in the print
+#. * dialog that controls the back cover page.
+#.
+#: modules/printbackends/cups/gtkprintbackendcups.c:5861
+msgctxt "printer option"
+msgid "After"
+msgstr "Poslije"
+
+# from: GNOME Settings
+#. TRANSLATORS: this is when color profile information is unavailable
+#: modules/printbackends/cups/gtkprintbackendcups.c:6054
+msgctxt "printer option value"
+msgid "Unavailable"
+msgstr "Nedostupno"

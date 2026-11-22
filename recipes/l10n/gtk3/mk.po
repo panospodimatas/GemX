@@ -1,0 +1,1711 @@
+# gtk3 in mk: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mk\n"
+
+# from: Firefox
+#: gdk/keyname-table.h:6846
+msgctxt "keyboard label"
+msgid "Pause"
+msgstr "Паузирај"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6851
+msgctxt "keyboard label"
+msgid "Home"
+msgstr "Дома"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6852
+msgctxt "keyboard label"
+msgid "Left"
+msgstr "Лево"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6853
+msgctxt "keyboard label"
+msgid "Up"
+msgstr "Нагоре"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6854
+msgctxt "keyboard label"
+msgid "Right"
+msgstr "Десно"
+
+# from: LibreOffice
+#: gdk/keyname-table.h:6855
+msgctxt "keyboard label"
+msgid "Down"
+msgstr "Надолу"
+
+# from: Debian Installer
+#: gdk/keyname-table.h:6858
+msgctxt "keyboard label"
+msgid "End"
+msgstr "Крај"
+
+# from: LibreOffice
+#: gdk/keyname-table.h:6860
+msgctxt "keyboard label"
+msgid "Print"
+msgstr "Печатење"
+
+# from: Gnumeric
+#: gdk/keyname-table.h:6861
+msgctxt "keyboard label"
+msgid "Insert"
+msgstr "Внеси"
+
+# from: Gnumeric
+#: gdk/keyname-table.h:6880
+msgctxt "keyboard label"
+msgid "Delete"
+msgstr "Избриши"
+
+# from: GNOME Settings
+#: gdk/keyname-table.h:6897
+msgctxt "keyboard label"
+msgid "Eject"
+msgstr "Извади"
+
+# from: LibreOffice
+#: gdk/keyname-table.h:6898
+msgctxt "keyboard label"
+msgid "Explorer"
+msgstr "Истражувач"
+
+# from: GNOME Settings
+#: gdk/keyname-table.h:6900
+msgctxt "keyboard label"
+msgid "Mail"
+msgstr "Пошта"
+
+# from: Gnumeric
+#: gdk/keyname-table.h:6902
+msgctxt "keyboard label"
+msgid "Search"
+msgstr "Барај"
+
+# from: Gnumeric
+#: gdk/keyname-table.h:6903
+msgctxt "keyboard label"
+msgid "Tools"
+msgstr "Алатки"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6907
+msgctxt "keyboard label"
+msgid "Forward"
+msgstr "Напред"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6908
+msgctxt "keyboard label"
+msgid "Back"
+msgstr "Назад"
+
+# from: GNOME Settings
+#: gdk/keyname-table.h:6910
+msgctxt "keyboard label"
+msgid "Hibernate"
+msgstr "Хибернирај"
+
+# from: GNOME Settings
+#: gdk/keyname-table.h:6913
+msgctxt "keyboard label"
+msgid "Display"
+msgstr "Приказ"
+
+# from: GNOME Shell
+#: gdk/keyname-table.h:6916
+msgctxt "keyboard label"
+msgid "Suspend"
+msgstr "Суспендирај"
+
+# from: Gnumeric
+#: gtk/a11y/gtkcellaccessible.c:259
+msgctxt "Action name"
+msgid "Edit"
+msgstr "Уреди"
+
+# from: Gnumeric
+#: gtk/a11y/gtkcolorswatchaccessible.c:148
+msgctxt "Action name"
+msgid "Select"
+msgstr "Одбери"
+
+# from: Gnumeric
+#. FIXME these need accelerators when appropriate, and
+#. * need the mnemonics to be rationalized
+#.
+#: gtk/a11y/gtkimageaccessible.c:53 gtk/deprecated/gtkstock.c:345
+msgctxt "Stock label"
+msgid "_About"
+msgstr "За"
+
+# from: Gnumeric
+#: gtk/a11y/gtkimageaccessible.c:54 gtk/deprecated/gtkstock.c:346
+msgctxt "Stock label"
+msgid "_Add"
+msgstr "Ддодај"
+
+# from: Gnumeric
+#: gtk/a11y/gtkimageaccessible.c:55 gtk/deprecated/gtkstock.c:348
+msgctxt "Stock label"
+msgid "_Bold"
+msgstr "Задебелено"
+
+# from: Gnumeric
+#: gtk/a11y/gtkimageaccessible.c:57 gtk/deprecated/gtkstock.c:351
+msgctxt "Stock label"
+msgid "_Clear"
+msgstr "Избриши"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:58 gtk/deprecated/gtkstock.c:352
+msgctxt "Stock label"
+msgid "_Close"
+msgstr "Затвори"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:59 gtk/gtkheaderbar.c:415 gtk/gtkwindow.c:9355
+msgid "Minimize"
+msgstr "Намали"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:60 gtk/gtkheaderbar.c:439 gtk/gtkwindow.c:9364
+msgid "Maximize"
+msgstr "Рашири"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:61 gtk/gtkheaderbar.c:439 gtk/gtkwindow.c:9321
+msgid "Restore"
+msgstr "Обнови"
+
+# from: Gnumeric
+#: gtk/a11y/gtkimageaccessible.c:62 gtk/deprecated/gtkstock.c:355
+msgctxt "Stock label"
+msgid "_Copy"
+msgstr "Копирај"
+
+# from: Gnumeric
+#: gtk/a11y/gtkimageaccessible.c:63 gtk/deprecated/gtkstock.c:356
+msgctxt "Stock label"
+msgid "Cu_t"
+msgstr "Сечи"
+
+# from: Gnumeric
+#: gtk/a11y/gtkimageaccessible.c:64 gtk/deprecated/gtkstock.c:357
+msgctxt "Stock label"
+msgid "_Delete"
+msgstr "Избриши"
+
+# from: GNOME Shell
+#: gtk/a11y/gtkimageaccessible.c:65 gtk/deprecated/gtkstock.c:339
+msgctxt "Stock label"
+msgid "Error"
+msgstr "Грешка"
+
+# from: Gnumeric
+#. KEEP IN SYNC with gtkiconfactory.c stock icons, when appropriate
+#: gtk/a11y/gtkimageaccessible.c:66 gtk/deprecated/gtkstock.c:337
+msgctxt "Stock label"
+msgid "Information"
+msgstr "Информации"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:68 gtk/deprecated/gtkstock.c:338
+msgctxt "Stock label"
+msgid "Warning"
+msgstr "Предупредување"
+
+# from: Gnumeric
+#: gtk/a11y/gtkimageaccessible.c:70 gtk/deprecated/gtkstock.c:362
+msgctxt "Stock label"
+msgid "_File"
+msgstr "Датотека"
+
+# from: KDE Frameworks
+#. This is a navigation label as in "go to the bottom of the page"
+#: gtk/a11y/gtkimageaccessible.c:75 gtk/deprecated/gtkstock.c:369
+msgctxt "Stock label, navigation"
+msgid "_Bottom"
+msgstr "Долу"
+
+# from: KDE Frameworks
+#. This is a navigation label as in "go to the top of the page"
+#: gtk/a11y/gtkimageaccessible.c:78 gtk/deprecated/gtkstock.c:375
+msgctxt "Stock label, navigation"
+msgid "_Top"
+msgstr "Горе"
+
+# from: KDE Frameworks
+#. This is a navigation label as in "go back"
+#: gtk/a11y/gtkimageaccessible.c:79 gtk/deprecated/gtkstock.c:377
+msgctxt "Stock label, navigation"
+msgid "_Back"
+msgstr "Назад"
+
+# from: LibreOffice
+#. This is a navigation label as in "go down"
+#: gtk/a11y/gtkimageaccessible.c:80 gtk/deprecated/gtkstock.c:379
+msgctxt "Stock label, navigation"
+msgid "_Down"
+msgstr "Надолу"
+
+# from: KDE Frameworks
+#. This is a navigation label as in "go forward"
+#: gtk/a11y/gtkimageaccessible.c:81 gtk/deprecated/gtkstock.c:381
+msgctxt "Stock label, navigation"
+msgid "_Forward"
+msgstr "Напред"
+
+# from: KDE Frameworks
+#. This is a navigation label as in "go up"
+#: gtk/a11y/gtkimageaccessible.c:82 gtk/deprecated/gtkstock.c:383
+msgctxt "Stock label, navigation"
+msgid "_Up"
+msgstr "Нагоре"
+
+# from: Gnumeric
+#: gtk/a11y/gtkimageaccessible.c:84 gtk/deprecated/gtkstock.c:385
+msgctxt "Stock label"
+msgid "_Help"
+msgstr "Помош"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:85 gtk/deprecated/gtkstock.c:386
+msgctxt "Stock label"
+msgid "_Home"
+msgstr "Дома"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:86 gtk/deprecated/gtkstock.c:387
+msgctxt "Stock label"
+msgid "Increase Indent"
+msgstr "Зголеми вовлекување"
+
+# from: Gnumeric
+#: gtk/a11y/gtkimageaccessible.c:87 gtk/deprecated/gtkstock.c:391
+msgctxt "Stock label"
+msgid "_Italic"
+msgstr "Курзив"
+
+# from: Gnumeric
+#. This is about text justification, "centered text"
+#: gtk/a11y/gtkimageaccessible.c:89 gtk/deprecated/gtkstock.c:394
+msgctxt "Stock label"
+msgid "_Center"
+msgstr "Центрирај"
+
+# from: Gnumeric
+#. This is about text justification
+#: gtk/a11y/gtkimageaccessible.c:90 gtk/deprecated/gtkstock.c:396
+msgctxt "Stock label"
+msgid "_Fill"
+msgstr "Исполни"
+
+# from: KDE Frameworks
+#. This is about text justification, "left-justified text"
+#: gtk/a11y/gtkimageaccessible.c:91 gtk/deprecated/gtkstock.c:398
+msgctxt "Stock label"
+msgid "_Left"
+msgstr "Лево"
+
+# from: KDE Frameworks
+#. This is about text justification, "right-justified text"
+#: gtk/a11y/gtkimageaccessible.c:92 gtk/deprecated/gtkstock.c:400
+msgctxt "Stock label"
+msgid "_Right"
+msgstr "Десно"
+
+# from: KDE Frameworks
+#. Media label, as in "fast forward"
+#: gtk/a11y/gtkimageaccessible.c:94 gtk/deprecated/gtkstock.c:403
+msgctxt "Stock label, media"
+msgid "_Forward"
+msgstr "Напред"
+
+# from: Firefox
+#. Media label, as in "next song"
+#: gtk/a11y/gtkimageaccessible.c:95 gtk/deprecated/gtkstock.c:405
+msgctxt "Stock label, media"
+msgid "_Next"
+msgstr "Напред"
+
+# from: Firefox
+#. Media label, as in "pause music"
+#: gtk/a11y/gtkimageaccessible.c:96 gtk/deprecated/gtkstock.c:407
+msgctxt "Stock label, media"
+msgid "P_ause"
+msgstr "Паузирај"
+
+# from: LibreOffice
+#. Media label, as in "play music"
+#: gtk/a11y/gtkimageaccessible.c:97 gtk/deprecated/gtkstock.c:409
+msgctxt "Stock label, media"
+msgid "_Play"
+msgstr "Пушти"
+
+# from: LibreOffice
+#. Media label
+#: gtk/a11y/gtkimageaccessible.c:99 gtk/deprecated/gtkstock.c:413
+msgctxt "Stock label, media"
+msgid "_Record"
+msgstr "Запис"
+
+# from: KDE KIO
+#. Media label
+#: gtk/a11y/gtkimageaccessible.c:101 gtk/deprecated/gtkstock.c:417
+msgctxt "Stock label, media"
+msgid "_Stop"
+msgstr "Запри"
+
+# from: KDE KIO
+#: gtk/a11y/gtkimageaccessible.c:102 gtk/deprecated/gtkstock.c:418
+msgctxt "Stock label"
+msgid "_Network"
+msgstr "Мрежа"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:103 gtk/deprecated/gtkstock.c:419
+msgctxt "Stock label"
+msgid "_New"
+msgstr "Нова"
+
+# from: KDE KIO
+#: gtk/a11y/gtkimageaccessible.c:104 gtk/deprecated/gtkstock.c:422
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "Отворање"
+
+# from: Gnumeric
+#: gtk/a11y/gtkimageaccessible.c:105 gtk/deprecated/gtkstock.c:432
+msgctxt "Stock label"
+msgid "_Paste"
+msgstr "Вметни"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:106 gtk/deprecated/gtkstock.c:434
+msgctxt "Stock label"
+msgid "_Print"
+msgstr "Печатење"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:107 gtk/deprecated/gtkstock.c:435
+msgctxt "Stock label"
+msgid "Print Pre_view"
+msgstr "Преглед на печатење"
+
+# from: Gnumeric
+#: gtk/a11y/gtkimageaccessible.c:108 gtk/deprecated/gtkstock.c:436
+msgctxt "Stock label"
+msgid "_Properties"
+msgstr "Својства"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:109 gtk/deprecated/gtkstock.c:437
+msgctxt "Stock label"
+msgid "_Quit"
+msgstr "Напушти"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:110 gtk/deprecated/gtkstock.c:438
+msgctxt "Stock label"
+msgid "_Redo"
+msgstr "Повтори"
+
+# from: KDE KIO
+#: gtk/a11y/gtkimageaccessible.c:111 gtk/deprecated/gtkstock.c:439
+msgctxt "Stock label"
+msgid "_Refresh"
+msgstr "Освежи"
+
+# from: Gnumeric
+#: gtk/a11y/gtkimageaccessible.c:112 gtk/deprecated/gtkstock.c:440
+msgctxt "Stock label"
+msgid "_Remove"
+msgstr "Отстрани"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:113 gtk/deprecated/gtkstock.c:441
+msgctxt "Stock label"
+msgid "_Revert"
+msgstr "Врати се"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:114 gtk/deprecated/gtkstock.c:442
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "Зачувај"
+
+# from: KDE KIO
+#: gtk/a11y/gtkimageaccessible.c:115 gtk/deprecated/gtkstock.c:443
+msgctxt "Stock label"
+msgid "Save _As"
+msgstr "Зачувување како"
+
+# from: Gnumeric
+#: gtk/a11y/gtkimageaccessible.c:116 gtk/deprecated/gtkstock.c:444
+msgctxt "Stock label"
+msgid "Select _All"
+msgstr "Одбери сѐ"
+
+# from: KDE Dolphin
+#. Sorting direction
+#: gtk/a11y/gtkimageaccessible.c:117 gtk/deprecated/gtkstock.c:448
+msgctxt "Stock label"
+msgid "_Ascending"
+msgstr "Растечки"
+
+# from: KDE KIO
+#. Sorting direction
+#: gtk/a11y/gtkimageaccessible.c:118 gtk/deprecated/gtkstock.c:450
+msgctxt "Stock label"
+msgid "_Descending"
+msgstr "Опаѓачки"
+
+# from: KDE KIO
+#: gtk/a11y/gtkimageaccessible.c:120 gtk/deprecated/gtkstock.c:452
+msgctxt "Stock label"
+msgid "_Stop"
+msgstr "Запри"
+
+# from: LibreOffice
+#. Font variant
+#: gtk/a11y/gtkimageaccessible.c:121 gtk/deprecated/gtkstock.c:454
+msgctxt "Stock label"
+msgid "_Strikethrough"
+msgstr "Прецртување"
+
+# from: Gnumeric
+#. Font variant
+#: gtk/a11y/gtkimageaccessible.c:122 gtk/deprecated/gtkstock.c:457
+msgctxt "Stock label"
+msgid "_Underline"
+msgstr "Подвлекување"
+
+# from: Gnumeric
+#: gtk/a11y/gtkimageaccessible.c:123 gtk/deprecated/gtkstock.c:458
+msgctxt "Stock label"
+msgid "_Undo"
+msgstr "Отповикај"
+
+# from: LibreOffice
+#: gtk/a11y/gtkimageaccessible.c:124 gtk/deprecated/gtkstock.c:388
+msgctxt "Stock label"
+msgid "Decrease Indent"
+msgstr "Намали вовлекување"
+
+# from: Gnumeric
+#: gtk/a11y/gtkimageaccessible.c:127 gtk/deprecated/gtkstock.c:464
+msgctxt "Stock label"
+msgid "Zoom _In"
+msgstr "Зумирај"
+
+# from: Gnumeric
+#: gtk/a11y/gtkimageaccessible.c:128 gtk/deprecated/gtkstock.c:465
+msgctxt "Stock label"
+msgid "Zoom _Out"
+msgstr "Одзумирај"
+
+# from: KDE KIO
+#: gtk/a11y/gtkmenubuttonaccessible.c:102 gtk/inspector/window.ui:459
+msgid "Menu"
+msgstr "Мени"
+
+# from: Gnumeric
+#: gtk/deprecated/gtkcolorseldialog.c:191 gtk/deprecated/gtkfontsel.c:1689
+#: gtk/gtkfilechoosernative.c:545 gtk/gtkfilechoosernative.c:637
+#: gtk/gtkfilechooserwidget.c:1502 gtk/gtkfilechooserwidget.c:6578
+#: gtk/gtkmessagedialog.c:952 gtk/gtkmessagedialog.c:965
+#: gtk/gtkmountoperation.c:594 gtk/gtkpagesetupunixdialog.c:197
+#: gtk/gtkprintbackend.c:779 gtk/gtkprinteroptionwidget.c:545
+#: gtk/gtkprintunixdialog.c:674 gtk/gtkprintunixdialog.c:747
+#: gtk/gtkwindow.c:12829 gtk/inspector/css-editor.c:201
+#: gtk/ui/gtkappchooserdialog.ui:61 gtk/ui/gtkassistant.ui:125
+#: gtk/ui/gtkcolorchooserdialog.ui:34 gtk/ui/gtkfontchooserdialog.ui:31
+msgid "_Cancel"
+msgstr "Прекини"
+
+# from: Gnumeric
+#: gtk/deprecated/gtkcolorseldialog.c:195 gtk/gtkprinteroptionwidget.c:546
+#: gtk/ui/gtkappchooserdialog.ui:67 gtk/ui/gtkcolorchooserdialog.ui:40
+#: gtk/ui/gtkfontchooserdialog.ui:37
+msgid "_Select"
+msgstr "Одбери"
+
+# from: Gnumeric
+#: gtk/deprecated/gtkcolorseldialog.c:201
+msgid "_Help"
+msgstr "Помош"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkfontsel.c:1693 gtk/gtkpagesetupunixdialog.c:198
+#: gtk/ui/gtkassistant.ui:50
+msgid "_Apply"
+msgstr "Примени"
+
+# from: GNOME Shell
+#: gtk/deprecated/gtkfontsel.c:1698 gtk/gtkmessagedialog.c:944
+#: gtk/gtkmessagedialog.c:966 gtk/gtkprintbackend.c:780 gtk/gtkwindow.c:12830
+msgid "_OK"
+msgstr "Во ред"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:347
+msgctxt "Stock label"
+msgid "_Apply"
+msgstr "Примени"
+
+# from: Gnumeric
+#: gtk/deprecated/gtkstock.c:349
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "Прекини"
+
+# from: GNOME Shell
+#: gtk/deprecated/gtkstock.c:353
+msgctxt "Stock label"
+msgid "C_onnect"
+msgstr "Поврзи се"
+
+# from: Gnumeric
+#: gtk/deprecated/gtkstock.c:358
+msgctxt "Stock label"
+msgid "_Discard"
+msgstr "Отфрли"
+
+# from: Gnumeric
+#: gtk/deprecated/gtkstock.c:361
+msgctxt "Stock label"
+msgid "_Edit"
+msgstr "Уреди"
+
+# from: LibreOffice
+#: gtk/deprecated/gtkstock.c:389
+msgctxt "Stock label"
+msgid "_Index"
+msgstr "Индекс"
+
+# from: Gnumeric
+#: gtk/deprecated/gtkstock.c:390
+msgctxt "Stock label"
+msgid "_Information"
+msgstr "Информации"
+
+# from: GNOME Settings
+#: gtk/deprecated/gtkstock.c:420
+msgctxt "Stock label"
+msgid "_No"
+msgstr "Не"
+
+# from: GNOME Shell
+#: gtk/deprecated/gtkstock.c:421
+msgctxt "Stock label"
+msgid "_OK"
+msgstr "Во ред"
+
+# from: LibreOffice
+#. Page orientation
+#: gtk/deprecated/gtkstock.c:424
+msgctxt "Stock label"
+msgid "Landscape"
+msgstr "Пејзаж"
+
+# from: LibreOffice
+#. Page orientation
+#: gtk/deprecated/gtkstock.c:426
+msgctxt "Stock label"
+msgid "Portrait"
+msgstr "Портрет"
+
+# from: Gnumeric
+#: gtk/deprecated/gtkstock.c:431
+msgctxt "Stock label"
+msgid "Page Set_up"
+msgstr "Поставување на страницата"
+
+# from: Firefox
+#: gtk/deprecated/gtkstock.c:433
+msgctxt "Stock label"
+msgid "_Preferences"
+msgstr "Преференции"
+
+# from: GNOME Settings
+#: gtk/deprecated/gtkstock.c:445
+msgctxt "Stock label"
+msgid "_Color"
+msgstr "Боја"
+
+# from: Gnumeric
+#: gtk/deprecated/gtkstock.c:446
+msgctxt "Stock label"
+msgid "_Font"
+msgstr "Фонт"
+
+# from: KDE KIO
+#: gtk/deprecated/gtkstock.c:459
+msgctxt "Stock label"
+msgid "_Yes"
+msgstr "Да"
+
+# from: KDE Frameworks
+#: gtk/gtkaboutdialog.c:720 gtk/gtkcustompaperunixdialog.c:329
+#: gtk/gtkmessagedialog.c:948 gtk/ui/gtkassistant.ui:144
+msgid "_Close"
+msgstr "Затвори"
+
+# from: Gnumeric
+#: gtk/gtkaccellabel.c:900
+msgctxt "keyboard label"
+msgid "Space"
+msgstr "Празен простор"
+
+# from: GNOME Settings
+#. This label is displayed in a treeview cell displaying
+#. * a disabled accelerator key combination.
+#.
+#: gtk/gtkcellrendereraccel.c:273
+msgctxt "Accelerator"
+msgid "Disabled"
+msgstr "Оневозможено"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:448
+msgctxt "Color name"
+msgid "Blue"
+msgstr "Сина"
+
+# from: Gnumeric
+#: gtk/gtkcolorchooserwidget.c:453
+msgctxt "Color name"
+msgid "Green"
+msgstr "Зелено"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:458
+msgctxt "Color name"
+msgid "Yellow"
+msgstr "Жолта"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:463
+msgctxt "Color name"
+msgid "Orange"
+msgstr "Портокалова"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:468
+msgctxt "Color name"
+msgid "Red"
+msgstr "Црвена"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:478
+msgctxt "Color name"
+msgid "Brown"
+msgstr "Кафеава"
+
+# from: LibreOffice
+#: gtk/gtkcolorchooserwidget.c:490
+msgctxt "Color name"
+msgid "Black"
+msgstr "Црно"
+
+# from: GNOME Settings
+#. translators: label for the custom section in the color chooser
+#: gtk/gtkcolorchooserwidget.c:534
+msgid "Custom"
+msgstr "Сопствен"
+
+# from: Gnumeric
+#: gtk/gtkentry.c:9596 gtk/gtklabel.c:6688 gtk/gtktextview.c:9528
+msgid "Cu_t"
+msgstr "Сечи"
+
+# from: Gnumeric
+#: gtk/gtkentry.c:9600 gtk/gtklabel.c:6689 gtk/gtktextview.c:9532
+msgid "_Copy"
+msgstr "Копирај"
+
+# from: Gnumeric
+#: gtk/gtkentry.c:9604 gtk/gtklabel.c:6690 gtk/gtktextview.c:9534
+msgid "_Paste"
+msgstr "Вметни"
+
+# from: Gnumeric
+#: gtk/gtkentry.c:9607 gtk/gtkfilechooserwidget.c:1503
+#: gtk/gtkfilechooserwidget.c:2338 gtk/gtklabel.c:6692 gtk/gtktextview.c:9537
+msgid "_Delete"
+msgstr "Избриши"
+
+# from: Gnumeric
+#: gtk/gtkentry.c:9618 gtk/gtklabel.c:6701 gtk/gtktextview.c:9551
+msgid "Select _All"
+msgstr "Одбери сѐ"
+
+# from: Gnumeric
+#: gtk/gtkentry.c:9807 gtk/gtktextview.c:9788
+msgid "Cut"
+msgstr "Сечи"
+
+# from: Gnumeric
+#: gtk/gtkentry.c:9810 gtk/gtktextview.c:9791
+msgid "Copy"
+msgstr "Копирај"
+
+# from: Gnumeric
+#: gtk/gtkentry.c:9813 gtk/gtktextview.c:9794
+msgid "Paste"
+msgstr "Вметни"
+
+# from: GNOME Settings
+#: gtk/gtkfilechooserbutton.c:2162
+msgid "Other…"
+msgstr "Друго..."
+
+# from: Gnumeric
+#: gtk/gtkfilechooserdialog.c:542
+msgid "_Name"
+msgstr "Име"
+
+# from: KDE KIO
+#. Open item is always present
+#: gtk/gtkfilechoosernative.c:546 gtk/gtkfilechoosernative.c:631
+#: gtk/gtkplacessidebar.c:3628 gtk/gtkplacessidebar.c:3696
+#: gtk/gtkplacesview.c:1705
+msgid "_Open"
+msgstr "Отворање"
+
+# from: KDE Frameworks
+#: gtk/gtkfilechoosernative.c:631 gtk/inspector/css-editor.c:202
+msgid "_Save"
+msgstr "Зачувај"
+
+# from: Gnumeric
+#: gtk/gtkfilechooserwidget.c:2337 gtk/gtkplacessidebar.c:2744
+#: gtk/ui/gtkfilechooserwidget.ui:569
+msgid "_Rename"
+msgstr "Преименувај"
+
+# from: KDE KIO
+#: gtk/gtkfilechooserwidget.c:2339
+msgid "_Move to Trash"
+msgstr "Преместување во корпа"
+
+# from: GNOME Shell
+#: gtk/gtkfilechooserwidget.c:4898 gtk/gtkfilechooserwidget.c:4946
+msgid "%H:%M"
+msgstr "%H:%M"
+
+# from: GNOME Shell
+#: gtk/gtkfilechooserwidget.c:4900 gtk/gtkfilechooserwidget.c:4948
+msgid "%l:%M %p"
+msgstr "%l:%M %p"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:4904
+msgid "Yesterday"
+msgstr "Вчера"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5018 gtk/inspector/visual.ui:488
+msgid "Image"
+msgstr "Слика"
+
+# from: Gnumeric
+#: gtk/gtkfilechooserwidget.c:5021 gtk/gtkfilechooserwidget.c:5022
+msgid "Text"
+msgstr "Текст"
+
+# from: GNOME Settings
+#: gtk/gtkfilechooserwidget.c:5024
+msgid "Video"
+msgstr "Видео"
+
+# from: GNOME Settings
+#: gtk/gtkfilechooserwidget.c:5026
+msgid "Calendar"
+msgstr "Календар"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5027
+msgid "Document"
+msgstr "Документ"
+
+# from: LibreOffice
+#: gtk/gtkfilechooserwidget.c:5028
+msgid "Presentation"
+msgstr "Презентација"
+
+# from: Gnumeric
+#: gtk/gtkfilechooserwidget.c:5029
+msgid "Spreadsheet"
+msgstr "Табеларни пресметки"
+
+# from: KDE Frameworks
+#: gtk/gtkfilechooserwidget.c:5288 gtk/gtkplacessidebar.c:1097
+msgid "Home"
+msgstr "Дома"
+
+# from: Gnumeric
+#: gtk/gtkfontbutton.c:1395
+msgctxt "font"
+msgid "None"
+msgstr "Ништо"
+
+# from: Gnumeric
+#: gtk/gtkfontchooserwidget.c:1606
+msgid "Italic"
+msgstr "Курзив"
+
+# from: Gnumeric
+#: gtk/gtkfontchooserwidget.c:2308 gtk/inspector/prop-editor.c:1676
+msgid "Default"
+msgstr "Стадтардно"
+
+# from: KDE Frameworks
+#: gtk/gtkheaderbar.c:458 gtk/gtkwindow.c:9391
+msgid "Close"
+msgstr "Затвори"
+
+# from: Gnumeric
+#: gtk/gtkimmodule.c:563
+msgctxt "input method menu"
+msgid "None"
+msgstr "Ништо"
+
+# from: GNOME Settings
+#: gtk/gtkimmulticontext.c:615
+msgctxt "input method menu"
+msgid "System"
+msgstr "Систем"
+
+# from: Gnumeric
+#: gtk/gtkinfobar.c:1307 gtk/gtkmessagedialog.c:385
+msgid "Information"
+msgstr "Информации"
+
+# from: LibreOffice
+#: gtk/gtkinfobar.c:1315 gtk/gtkmessagedialog.c:393
+msgid "Warning"
+msgstr "Предупредување"
+
+# from: GNOME Shell
+#: gtk/gtkinfobar.c:1319 gtk/gtkmessagedialog.c:397
+msgid "Error"
+msgstr "Грешка"
+
+# from: Firefox
+#. Open Link
+#: gtk/gtklabel.c:6669
+msgid "_Open Link"
+msgstr "Отвори ја врската"
+
+# from: Gnumeric
+#: gtk/gtklockbutton.c:275 gtk/ui/gtklockbutton.ui:30
+msgid "Lock"
+msgstr "Закл."
+
+# from: GNOME Settings
+#: gtk/gtklockbutton.c:284 gtk/ui/gtklockbutton.ui:37
+msgid "Unlock"
+msgstr "Отклучи"
+
+# from: GNOME Settings
+#: gtk/gtkmessagedialog.c:956
+msgid "_No"
+msgstr "Не"
+
+# from: KDE KIO
+#: gtk/gtkmessagedialog.c:957
+msgid "_Yes"
+msgstr "Да"
+
+# from: GNOME Shell
+#: gtk/gtkmountoperation.c:595
+msgid "Co_nnect"
+msgstr "Поврзи се"
+
+# from: GNOME Settings
+#: gtk/gtkmountoperation.c:697
+msgid "_Username"
+msgstr "Корисничко име"
+
+# from: GNOME Shell
+#: gtk/gtkmountoperation.c:721
+msgid "_Hidden"
+msgstr "Скриен"
+
+# from: GNOME Settings
+#: gtk/gtkmountoperation.c:733
+msgid "_Password"
+msgstr "Лозинка"
+
+# from: Gnumeric
+#. translators: %s is the name of a cloud provider for files
+#: gtk/gtkplacessidebar.c:984
+msgid "Open %s"
+msgstr "Отвори %s"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:1140
+msgid "Trash"
+msgstr "Корпа"
+
+# from: LibreOffice
+#. Adjust start/stop items to reflect the type of the drive
+#: gtk/gtkplacessidebar.c:2337 gtk/gtkplacessidebar.c:3716
+msgid "_Start"
+msgstr "Почеток"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:2338 gtk/gtkplacessidebar.c:3717
+msgid "_Stop"
+msgstr "Запри"
+
+# from: KDE Dolphin
+#: gtk/gtkplacessidebar.c:3633 gtk/gtkplacessidebar.c:3699
+#: gtk/gtkplacesview.c:1715
+msgid "Open in New _Tab"
+msgstr "Отвори во ново ливче"
+
+# from: Gnumeric
+#: gtk/gtkplacessidebar.c:3639 gtk/gtkplacessidebar.c:3702
+#: gtk/gtkplacesview.c:1726
+msgid "Open in New _Window"
+msgstr "Отвори во нов прозорец"
+
+# from: KDE Frameworks
+#: gtk/gtkplacessidebar.c:3706
+msgid "_Add Bookmark"
+msgstr "Додај обележувач"
+
+# from: LibreOffice
+#: gtk/gtkplacessidebar.c:3708
+msgid "Rename…"
+msgstr "Преименувај..."
+
+# from: GNOME Settings
+#: gtk/gtkplacessidebar.c:3714
+msgid "_Eject"
+msgstr "Извади"
+
+# from: GNOME Shell
+#: gtk/gtkplacessidebar.c:4161 gtk/gtkplacesview.c:1122
+msgid "Computer"
+msgstr "Компјутер"
+
+# from: GNOME Shell
+#. Restore from Cancel to Connect
+#: gtk/gtkplacesview.c:1250 gtk/ui/gtkplacesview.ui:317
+msgid "Con_nect"
+msgstr "Поврзи се"
+
+# from: Gnumeric
+#. Allow to cancel the operation
+#: gtk/gtkplacesview.c:1494
+msgid "Cance_l"
+msgstr "Прекини"
+
+# from: GNOME Shell
+#: gtk/gtkplacesview.c:1760
+msgid "_Connect"
+msgstr "Поврзи се"
+
+# from: LibreOffice
+#: gtk/gtkprintbackend.c:849
+msgid "_Remember password"
+msgstr "Запомни лозинка"
+
+# from: LibreOffice
+#: gtk/gtkprintoperation.c:1806
+msgctxt "print operation status"
+msgid "Waiting"
+msgstr "Чека"
+
+# from: KDE Dolphin
+#: gtk/gtkprintunixdialog.c:746
+msgid "Pre_view"
+msgstr "Преглед"
+
+# from: LibreOffice
+#: gtk/gtkprintunixdialog.c:748
+msgid "_Print"
+msgstr "Печатење"
+
+# from: Firefox
+#. Translators: This string is used to mark left/right variants of modifier
+#. * keys in the shortcut window (e.g. Control_L vs Control_R). Please keep
+#. * this string very short, ideally just a single character, since it will
+#. * be rendered as part of the key.
+#.
+#: gtk/gtkshortcutlabel.c:80
+msgctxt "keyboard side marker"
+msgid "L"
+msgstr "Ј"
+
+# from: Firefox
+#. Translators: This string is used to mark left/right variants of modifier
+#. * keys in the shortcut window (e.g. Control_L vs Control_R). Please keep
+#. * this string very short, ideally just a single character, since it will
+#. * be rendered as part of the key.
+#.
+#: gtk/gtkshortcutlabel.c:93
+msgctxt "keyboard side marker"
+msgid "R"
+msgstr "о"
+
+# from: LibreOffice
+#: gtk/gtkshortcutssection.c:451
+msgid "_Show All"
+msgstr "Прикажи ги сите"
+
+# from: KDE Frameworks
+#: gtk/gtkshortcutswindow.c:929
+msgid "Shortcuts"
+msgstr "Кратенки"
+
+# from: Gnumeric
+#: gtk/gtkwindow.c:9339
+msgid "Move"
+msgstr "Помести"
+
+# from: LibreOffice
+#: gtk/inspector/action-editor.c:302 gtk/inspector/actions.ui:82
+#: gtk/inspector/css-node-tree.ui:78 gtk/inspector/misc-info.ui:102
+msgid "State"
+msgstr "Земја"
+
+# from: LibreOffice
+#: gtk/inspector/actions.ui:30 gtk/inspector/general.ui:264
+#: gtk/ui/gtkplacesview.ui:92
+msgid "Prefix"
+msgstr "Префикс"
+
+# from: GNOME Settings
+#: gtk/inspector/actions.ui:56
+msgid "Enabled"
+msgstr "Овозможено"
+
+# from: Gnumeric
+#: gtk/inspector/css-node-tree.ui:52
+msgid "ID"
+msgstr "Ид."
+
+# from: Gnumeric
+#: gtk/inspector/css-node-tree.ui:125 gtk/inspector/prop-list.ui:50
+#: gtk/ui/gtkcoloreditor.ui:320
+msgid "Value"
+msgstr "Вредност"
+
+# from: Gnumeric
+#: gtk/inspector/general.c:334
+msgctxt "GL version"
+msgid "None"
+msgstr "Ништо"
+
+# from: Gnumeric
+#: gtk/inspector/general.c:335
+msgctxt "GL vendor"
+msgid "None"
+msgstr "Ништо"
+
+# from: GNOME Settings
+#: gtk/inspector/general.ui:522
+msgid "Display"
+msgstr "Приказ"
+
+# from: Gnumeric
+#: gtk/inspector/gestures.c:129
+msgctxt "event phase"
+msgid "None"
+msgstr "Ништо"
+
+# from: KDE Frameworks
+#: gtk/inspector/menu.ui:39 gtk/inspector/prop-editor.c:1385
+msgid "Action"
+msgstr "Дејство"
+
+# from: Gnumeric
+#: gtk/inspector/misc-info.ui:34
+msgid "Address"
+msgstr "Адреса"
+
+# from: Gnumeric
+#: gtk/inspector/misc-info.ui:192 gtk/inspector/misc-info.ui:237
+#: gtk/inspector/misc-info.ui:453 gtk/inspector/prop-editor.c:1071
+#: gtk/inspector/prop-editor.c:1268 gtk/inspector/prop-editor.c:1393
+#: gtk/inspector/prop-editor.c:1504 gtk/inspector/window.ui:382
+msgid "Properties"
+msgstr "Својства"
+
+# from: Gnumeric
+#: gtk/inspector/prop-editor.c:694
+msgctxt "type name"
+msgid "Unknown"
+msgstr "Непознато"
+
+# from: GNOME Settings
+#: gtk/inspector/prop-editor.c:1264
+msgid "Model:"
+msgstr "Модел:"
+
+# from: Gnumeric
+#: gtk/inspector/prop-editor.c:1285
+msgctxt "property name"
+msgid "None"
+msgstr "Ништо"
+
+# from: LibreOffice
+#: gtk/inspector/prop-editor.c:1495
+msgid "Binding:"
+msgstr "Врзување: "
+
+# from: KDE Frameworks
+#: gtk/inspector/prop-editor.c:1665
+msgid "Reset"
+msgstr "Ресетирај"
+
+# from: LibreOffice
+#: gtk/inspector/prop-list.ui:34
+msgid "Property"
+msgstr "Својство"
+
+# from: Gnumeric
+#: gtk/inspector/prop-list.ui:68 gtk/inspector/statistics.ui:53
+#: gtk/ui/gtkfilechooserwidget.ui:266
+msgid "Type"
+msgstr "Тип"
+
+# from: Gnumeric
+#: gtk/inspector/resource-list.ui:100
+msgid "Path"
+msgstr "Патека"
+
+# from: Gnumeric
+#: gtk/inspector/resource-list.ui:163
+msgid "Name:"
+msgstr "Име:"
+
+# from: Gnumeric
+#: gtk/inspector/resource-list.ui:187
+msgid "Type:"
+msgstr "Тип:"
+
+# from: Gnumeric
+#: gtk/inspector/resource-list.ui:210
+msgid "Size:"
+msgstr "Големина:"
+
+# from: KDE KIO
+#: gtk/inspector/signals-list.c:117
+msgid "Yes"
+msgstr "Да"
+
+# from: GNOME Settings
+#: gtk/inspector/signals-list.ui:50
+msgid "Connected"
+msgstr "Поврзан"
+
+# from: LibreOffice
+#: gtk/inspector/size-groups.c:242
+msgid "Mode"
+msgstr "Начин"
+
+# from: Gnumeric
+#: gtk/inspector/size-groups.c:252
+msgctxt "sizegroup mode"
+msgid "None"
+msgstr "Ништо"
+
+# from: LibreOffice
+#: gtk/inspector/size-groups.c:253
+msgctxt "sizegroup mode"
+msgid "Horizontal"
+msgstr "Хоризонтално"
+
+# from: LibreOffice
+#: gtk/inspector/size-groups.c:254
+msgctxt "sizegroup mode"
+msgid "Vertical"
+msgstr "Вертикално"
+
+# from: LibreOffice
+#: gtk/inspector/visual.ui:382
+msgid "Animations"
+msgstr "Анимации"
+
+# from: GNOME Settings
+#: gtk/inspector/visual.ui:741
+msgid "Always"
+msgstr "Секогаш"
+
+# from: GNOME Settings
+#: gtk/inspector/visual.ui:742
+msgid "Disabled"
+msgstr "Оневозможено"
+
+# from: Gnumeric
+#: gtk/inspector/window.ui:370
+msgid "Miscellaneous"
+msgstr "Разно"
+
+# from: Gnumeric
+#: gtk/inspector/window.ui:445
+msgid "Data"
+msgstr "Податоци"
+
+# from: KDE KIO
+#: gtk/inspector/window.ui:452
+msgid "Actions"
+msgstr "Дејства"
+
+# from: Gnumeric
+#: gtk/inspector/window.ui:500
+msgid "Statistics"
+msgstr "Статистика"
+
+# from: LibreOffice
+#: gtk/open-type-layout.h:63
+msgctxt "OpenType layout"
+msgid "Kerning"
+msgstr "Растојание меѓу парови знаци"
+
+# from: Gnumeric
+#: gtk/open-type-layout.h:132
+msgctxt "OpenType layout"
+msgid "Subscript"
+msgstr "Долен индекс"
+
+# from: Gnumeric
+#: gtk/open-type-layout.h:133
+msgctxt "OpenType layout"
+msgid "Superscript"
+msgstr "Горен индекс"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:6
+msgctxt "paper size"
+msgid "A0"
+msgstr "A0"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:8
+msgctxt "paper size"
+msgid "A1"
+msgstr "A1"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:12
+msgctxt "paper size"
+msgid "A2"
+msgstr "A2"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:16
+msgctxt "paper size"
+msgid "A3"
+msgstr "А"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:23
+msgctxt "paper size"
+msgid "A4"
+msgstr "А"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:33
+msgctxt "paper size"
+msgid "A5"
+msgstr "А"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:44
+msgctxt "paper size"
+msgid "B4"
+msgstr "B4"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:45
+msgctxt "paper size"
+msgid "B5"
+msgstr "B5"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:65
+msgctxt "paper size"
+msgid "DL Envelope"
+msgstr "Плик"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:123
+msgctxt "paper size"
+msgid "c"
+msgstr "к"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:125
+msgctxt "paper size"
+msgid "d"
+msgstr "п"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:126
+msgctxt "paper size"
+msgid "e"
+msgstr "н"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:129
+msgctxt "paper size"
+msgid "Executive"
+msgstr "Изврши"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:130
+msgctxt "paper size"
+msgid "f"
+msgstr "f"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:141
+msgctxt "paper size"
+msgid "Tabloid"
+msgstr "Табела"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:142
+msgctxt "paper size"
+msgid "US Legal"
+msgstr "САД правно"
+
+# from: Firefox
+#: gtk/paper_names_offsets.c:144
+msgctxt "paper size"
+msgid "US Letter"
+msgstr "САД писмо"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:148
+msgctxt "paper size"
+msgid "#10 Envelope"
+msgstr "Плик"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:149
+msgctxt "paper size"
+msgid "#11 Envelope"
+msgstr "Плик"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:150
+msgctxt "paper size"
+msgid "#12 Envelope"
+msgstr "Плик"
+
+# from: LibreOffice
+#: gtk/paper_names_offsets.c:152
+msgctxt "paper size"
+msgid "#9 Envelope"
+msgstr "Плик"
+
+# from: LibreOffice
+#: gtk/script-names.c:18
+msgctxt "Script"
+msgid "Arabic"
+msgstr "арапски"
+
+# from: LibreOffice
+#: gtk/script-names.c:19
+msgctxt "Script"
+msgid "Armenian"
+msgstr "Ерменски"
+
+# from: LibreOffice
+#: gtk/script-names.c:20
+msgctxt "Script"
+msgid "Bengali"
+msgstr "бенгалски"
+
+# from: LibreOffice
+#: gtk/script-names.c:23
+msgctxt "Script"
+msgid "Coptic"
+msgstr "Коптски"
+
+# from: LibreOffice
+#: gtk/script-names.c:28
+msgctxt "Script"
+msgid "Georgian"
+msgstr "Грузиски"
+
+# from: LibreOffice
+#: gtk/script-names.c:30
+msgctxt "Script"
+msgid "Greek"
+msgstr "Грчки"
+
+# from: LibreOffice
+#: gtk/script-names.c:31
+msgctxt "Script"
+msgid "Gujarati"
+msgstr "Гујарати"
+
+# from: Debian Installer
+#: gtk/script-names.c:32
+msgctxt "Script"
+msgid "Gurmukhi"
+msgstr "Гуркмуки"
+
+# from: LibreOffice
+#: gtk/script-names.c:35
+msgctxt "Script"
+msgid "Hebrew"
+msgstr "Хебрејски"
+
+# from: LibreOffice
+#: gtk/script-names.c:37
+msgctxt "Script"
+msgid "Kannada"
+msgstr "Канада"
+
+# from: LibreOffice
+#: gtk/script-names.c:39
+msgctxt "Script"
+msgid "Khmer"
+msgstr "Кмерски"
+
+# from: LibreOffice
+#: gtk/script-names.c:40
+msgctxt "Script"
+msgid "Lao"
+msgstr "Лао"
+
+# from: LibreOffice
+#: gtk/script-names.c:42
+msgctxt "Script"
+msgid "Malayalam"
+msgstr "Малајалам"
+
+# from: LibreOffice
+#: gtk/script-names.c:43
+msgctxt "Script"
+msgid "Mongolian"
+msgstr "Монголски"
+
+# from: LibreOffice
+#: gtk/script-names.c:49
+msgctxt "Script"
+msgid "Sinhala"
+msgstr "Синхалски"
+
+# from: LibreOffice
+#: gtk/script-names.c:51
+msgctxt "Script"
+msgid "Tamil"
+msgstr "Тамилски"
+
+# from: LibreOffice
+#: gtk/script-names.c:52
+msgctxt "Script"
+msgid "Telugu"
+msgstr "Телугу"
+
+# from: LibreOffice
+#: gtk/script-names.c:54
+msgctxt "Script"
+msgid "Thai"
+msgstr "Таи"
+
+# from: Debian Installer
+#: gtk/script-names.c:55
+msgctxt "Script"
+msgid "Tibetan"
+msgstr "Тибетански"
+
+# from: LibreOffice
+#: gtk/script-names.c:58
+msgctxt "Script"
+msgid "Tagalog"
+msgstr "Тагалог"
+
+# from: Gnumeric
+#: gtk/script-names.c:77
+msgctxt "Script"
+msgid "Unknown"
+msgstr "Непознато"
+
+# from: Gnumeric
+#: gtk/ui/gtkaboutdialog.ui:137
+msgid "About"
+msgstr "За"
+
+# from: Firefox
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:15
+msgid "Preferences"
+msgstr "Преференции"
+
+# from: LibreOffice
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:22
+msgid "Services"
+msgstr "Сервиси"
+
+# from: LibreOffice
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:35
+msgid "Hide Others"
+msgstr "Сокриј други"
+
+# from: LibreOffice
+#. used for the application menu on MacOS
+#: gtk/ui/gtkapplication-quartz.ui:41
+msgid "Show All"
+msgstr "Прикажи ги сите"
+
+# from: GNOME Shell
+#. used for the application menu on MacOS.  %s is replaced with the application name.
+#: gtk/ui/gtkapplication-quartz.ui:49
+msgid "Quit %s"
+msgstr "Исклучи го %s"
+
+# from: Firefox
+#: gtk/ui/gtkassistant.ui:68
+msgid "_Next"
+msgstr "Напред"
+
+# from: KDE Frameworks
+#: gtk/ui/gtkassistant.ui:88
+msgid "_Back"
+msgstr "Назад"
+
+# from: Gnumeric
+#: gtk/ui/gtkassistant.ui:107
+msgid "_Finish"
+msgstr "Заврши"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:180
+msgctxt "Color channel"
+msgid "A"
+msgstr "е"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:227
+msgctxt "Color channel"
+msgid "H"
+msgstr "ш"
+
+# from: GNOME Shell
+#: gtk/ui/gtkcoloreditor.ui:275
+msgctxt "Color Channel"
+msgid "S"
+msgstr "Н"
+
+# from: Firefox
+#: gtk/ui/gtkcoloreditor.ui:285
+msgctxt "Color Channel"
+msgid "V"
+msgstr "V"
+
+# from: GNOME Shell
+#: gtk/ui/gtkemojichooser.ui:128 gtk/ui/gtkemojichooser.ui:287
+msgid "Activities"
+msgstr "Активности"
+
+# from: LibreOffice
+#: gtk/ui/gtkemojichooser.ui:158 gtk/ui/gtkemojichooser.ui:317
+msgid "Symbols"
+msgstr "Симболи"
+
+# from: LibreOffice
+#: gtk/ui/gtkemojichooser.ui:173 gtk/ui/gtkemojichooser.ui:332
+msgid "Flags"
+msgstr "Знаменца"
+
+# from: GNOME Settings
+#: gtk/ui/gtkfilechooserwidget.ui:504
+msgid "_Create"
+msgstr "Креирај"
+
+# from: LibreOffice
+#: gtk/ui/gtkpagesetupunixdialog.ui:152 gtk/ui/gtkprintunixdialog.ui:794
+msgid "Portrait"
+msgstr "Портрет"
+
+# from: LibreOffice
+#: gtk/ui/gtkpagesetupunixdialog.ui:224 gtk/ui/gtkprintunixdialog.ui:795
+msgid "Landscape"
+msgstr "Пејзаж"
+
+# from: Gnumeric
+#: gtk/ui/gtkprintunixdialog.ui:181
+msgid "Range"
+msgstr "Опсег"
+
+# from: KDE Dolphin
+#: gtk/ui/gtkprintunixdialog.ui:233
+msgid "Se_lection"
+msgstr "Избор"
+
+# from: LibreOffice
+#: gtk/ui/gtkprintunixdialog.ui:276
+msgid "Pages"
+msgstr "Страници"
+
+# from: KDE KIO
+#: modules/printbackends/cups/gtkprintbackendcups.c:1159
+#: modules/printbackends/cups/gtkprintbackendcups.c:1468
+msgid "Username:"
+msgstr "Корисничко име:"
+
+# from: GNOME Shell
+#: modules/printbackends/cups/gtkprintbackendcups.c:1160
+#: modules/printbackends/cups/gtkprintbackendcups.c:1477
+msgid "Password:"
+msgstr "Лозинка:"
+
+# from: GNOME Settings
+#: modules/printbackends/cups/gtkprintbackendcups.c:4659
+msgctxt "printing option"
+msgid "Resolution"
+msgstr "Резолуција"
+
+# from: Gnumeric
+#. Translators: "Miscellaneous" is the label for a button, that opens
+#. up an extra panel of settings in a print dialog.
+#: modules/printbackends/cups/gtkprintbackendcups.c:4704
+msgctxt "printing option group"
+msgid "Miscellaneous"
+msgstr "Разно"
+
+# from: Gnumeric
+#: modules/printbackends/cups/gtkprintbackendcups.c:5769
+msgctxt "cover page"
+msgid "None"
+msgstr "Ништо"
+
+# from: GNOME Settings
+#: modules/printbackends/cups/gtkprintbackendcups.c:5773
+msgctxt "cover page"
+msgid "Standard"
+msgstr "Стандардна"
+
+# from: GNOME Settings
+#. TRANSLATORS: this is when color profile information is unavailable
+#: modules/printbackends/cups/gtkprintbackendcups.c:6054
+msgctxt "printer option value"
+msgid "Unavailable"
+msgstr "Не е достапен"
+
+# from: LibreOffice
+#. SUN_BRANDING
+#: modules/printbackends/papi/gtkprintbackendpapi.c:814
+msgid "unknown"
+msgstr "непознато"

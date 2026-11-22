@@ -1,0 +1,1456 @@
+# gtk3 in cnr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cnr\n"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6851
+msgctxt "keyboard label"
+msgid "Home"
+msgstr "Domaća"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6852
+msgctxt "keyboard label"
+msgid "Left"
+msgstr "lijevo"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6853
+msgctxt "keyboard label"
+msgid "Up"
+msgstr "Gore"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6854
+msgctxt "keyboard label"
+msgid "Right"
+msgstr "desno"
+
+# from: KDE Dolphin
+#: gdk/keyname-table.h:6860
+msgctxt "keyboard label"
+msgid "Print"
+msgstr "Štampanje"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6861
+msgctxt "keyboard label"
+msgid "Insert"
+msgstr "Umetni"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6880
+msgctxt "keyboard label"
+msgid "Delete"
+msgstr "Obriši"
+
+# from: KDE KIO
+#: gdk/keyname-table.h:6897
+msgctxt "keyboard label"
+msgid "Eject"
+msgstr "Izbaci"
+
+# from: KDE Dolphin
+#: gdk/keyname-table.h:6900
+msgctxt "keyboard label"
+msgid "Mail"
+msgstr "Pošta"
+
+# from: KDE Dolphin
+#: gdk/keyname-table.h:6902
+msgctxt "keyboard label"
+msgid "Search"
+msgstr "Traži"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6903
+msgctxt "keyboard label"
+msgid "Tools"
+msgstr "Alatke"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6907
+msgctxt "keyboard label"
+msgid "Forward"
+msgstr "Naprijed"
+
+# from: KDE Frameworks
+#: gdk/keyname-table.h:6908
+msgctxt "keyboard label"
+msgid "Back"
+msgstr "Nazad"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkcellaccessible.c:259
+msgctxt "Action name"
+msgid "Edit"
+msgstr "Uređivanje"
+
+# from: KDE Dolphin
+#: gtk/a11y/gtkcolorswatchaccessible.c:148
+msgctxt "Action name"
+msgid "Select"
+msgstr "Izaberi"
+
+# from: KDE Frameworks
+#. FIXME these need accelerators when appropriate, and
+#. * need the mnemonics to be rationalized
+#.
+#: gtk/a11y/gtkimageaccessible.c:53 gtk/deprecated/gtkstock.c:345
+msgctxt "Stock label"
+msgid "_About"
+msgstr "O programu"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:54 gtk/deprecated/gtkstock.c:346
+msgctxt "Stock label"
+msgid "_Add"
+msgstr "Dodaj"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:55 gtk/deprecated/gtkstock.c:348
+msgctxt "Stock label"
+msgid "_Bold"
+msgstr "podebljani"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:57 gtk/deprecated/gtkstock.c:351
+msgctxt "Stock label"
+msgid "_Clear"
+msgstr "Očisti"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:58 gtk/deprecated/gtkstock.c:352
+msgctxt "Stock label"
+msgid "_Close"
+msgstr "Zatvori"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:62 gtk/deprecated/gtkstock.c:355
+msgctxt "Stock label"
+msgid "_Copy"
+msgstr "Kopiraj"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:63 gtk/deprecated/gtkstock.c:356
+msgctxt "Stock label"
+msgid "Cu_t"
+msgstr "Isijeci"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:64 gtk/deprecated/gtkstock.c:357
+msgctxt "Stock label"
+msgid "_Delete"
+msgstr "Obriši"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:65 gtk/deprecated/gtkstock.c:339
+msgctxt "Stock label"
+msgid "Error"
+msgstr "Greška"
+
+# from: KDE Frameworks
+#. KEEP IN SYNC with gtkiconfactory.c stock icons, when appropriate
+#: gtk/a11y/gtkimageaccessible.c:66 gtk/deprecated/gtkstock.c:337
+msgctxt "Stock label"
+msgid "Information"
+msgstr "Informacija"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:67 gtk/deprecated/gtkstock.c:340
+msgctxt "Stock label"
+msgid "Question"
+msgstr "Pitanje"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:68 gtk/deprecated/gtkstock.c:338
+msgctxt "Stock label"
+msgid "Warning"
+msgstr "Upozorenje"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:70 gtk/deprecated/gtkstock.c:362
+msgctxt "Stock label"
+msgid "_File"
+msgstr "Fajl"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:71 gtk/deprecated/gtkstock.c:363
+msgctxt "Stock label"
+msgid "_Find"
+msgstr "Nađi"
+
+# from: KDE Frameworks
+#. This is a navigation label as in "go to the bottom of the page"
+#: gtk/a11y/gtkimageaccessible.c:75 gtk/deprecated/gtkstock.c:369
+msgctxt "Stock label, navigation"
+msgid "_Bottom"
+msgstr "dno"
+
+# from: KDE Frameworks
+#. This is a navigation label as in "go to the top of the page"
+#: gtk/a11y/gtkimageaccessible.c:78 gtk/deprecated/gtkstock.c:375
+msgctxt "Stock label, navigation"
+msgid "_Top"
+msgstr "vrh"
+
+# from: KDE Frameworks
+#. This is a navigation label as in "go back"
+#: gtk/a11y/gtkimageaccessible.c:79 gtk/deprecated/gtkstock.c:377
+msgctxt "Stock label, navigation"
+msgid "_Back"
+msgstr "Nazad"
+
+# from: KDE Frameworks
+#. This is a navigation label as in "go forward"
+#: gtk/a11y/gtkimageaccessible.c:81 gtk/deprecated/gtkstock.c:381
+msgctxt "Stock label, navigation"
+msgid "_Forward"
+msgstr "Naprijed"
+
+# from: KDE Frameworks
+#. This is a navigation label as in "go up"
+#: gtk/a11y/gtkimageaccessible.c:82 gtk/deprecated/gtkstock.c:383
+msgctxt "Stock label, navigation"
+msgid "_Up"
+msgstr "Gore"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:84 gtk/deprecated/gtkstock.c:385
+msgctxt "Stock label"
+msgid "_Help"
+msgstr "Pomoć"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:85 gtk/deprecated/gtkstock.c:386
+msgctxt "Stock label"
+msgid "_Home"
+msgstr "Domaća"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:87 gtk/deprecated/gtkstock.c:391
+msgctxt "Stock label"
+msgid "_Italic"
+msgstr "kurzivni"
+
+# from: KDE Frameworks
+#. This is about text justification, "left-justified text"
+#: gtk/a11y/gtkimageaccessible.c:91 gtk/deprecated/gtkstock.c:398
+msgctxt "Stock label"
+msgid "_Left"
+msgstr "lijevo"
+
+# from: KDE Frameworks
+#. This is about text justification, "right-justified text"
+#: gtk/a11y/gtkimageaccessible.c:92 gtk/deprecated/gtkstock.c:400
+msgctxt "Stock label"
+msgid "_Right"
+msgstr "desno"
+
+# from: KDE Frameworks
+#. Media label, as in "fast forward"
+#: gtk/a11y/gtkimageaccessible.c:94 gtk/deprecated/gtkstock.c:403
+msgctxt "Stock label, media"
+msgid "_Forward"
+msgstr "Naprijed"
+
+# from: KDE Frameworks
+#. Media label, as in "next song"
+#: gtk/a11y/gtkimageaccessible.c:95 gtk/deprecated/gtkstock.c:405
+msgctxt "Stock label, media"
+msgid "_Next"
+msgstr "Sljedeće"
+
+# from: KDE Frameworks
+#. Media label
+#: gtk/a11y/gtkimageaccessible.c:101 gtk/deprecated/gtkstock.c:417
+msgctxt "Stock label, media"
+msgid "_Stop"
+msgstr "Zaustavi"
+
+# from: KDE KIO
+#: gtk/a11y/gtkimageaccessible.c:102 gtk/deprecated/gtkstock.c:418
+msgctxt "Stock label"
+msgid "_Network"
+msgstr "Mreža"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:103 gtk/deprecated/gtkstock.c:419
+msgctxt "Stock label"
+msgid "_New"
+msgstr "Novo"
+
+# from: KDE KIO
+#: gtk/a11y/gtkimageaccessible.c:104 gtk/deprecated/gtkstock.c:422
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "Otvori"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:105 gtk/deprecated/gtkstock.c:432
+msgctxt "Stock label"
+msgid "_Paste"
+msgstr "Nalijepi"
+
+# from: KDE Dolphin
+#: gtk/a11y/gtkimageaccessible.c:106 gtk/deprecated/gtkstock.c:434
+msgctxt "Stock label"
+msgid "_Print"
+msgstr "Štampanje"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:107 gtk/deprecated/gtkstock.c:435
+msgctxt "Stock label"
+msgid "Print Pre_view"
+msgstr "Pregled pred štampanje"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:108 gtk/deprecated/gtkstock.c:436
+msgctxt "Stock label"
+msgid "_Properties"
+msgstr "Svojstva"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:109 gtk/deprecated/gtkstock.c:437
+msgctxt "Stock label"
+msgid "_Quit"
+msgstr "Napusti"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:110 gtk/deprecated/gtkstock.c:438
+msgctxt "Stock label"
+msgid "_Redo"
+msgstr "Ponovi"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:111 gtk/deprecated/gtkstock.c:439
+msgctxt "Stock label"
+msgid "_Refresh"
+msgstr "Osvježi"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:112 gtk/deprecated/gtkstock.c:440
+msgctxt "Stock label"
+msgid "_Remove"
+msgstr "Ukloni"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:113 gtk/deprecated/gtkstock.c:441
+msgctxt "Stock label"
+msgid "_Revert"
+msgstr "Vrati"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:114 gtk/deprecated/gtkstock.c:442
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "Sačuvaj"
+
+# from: KDE KIO
+#: gtk/a11y/gtkimageaccessible.c:115 gtk/deprecated/gtkstock.c:443
+msgctxt "Stock label"
+msgid "Save _As"
+msgstr "Sačuvaj kao"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:116 gtk/deprecated/gtkstock.c:444
+msgctxt "Stock label"
+msgid "Select _All"
+msgstr "Izaberi sve"
+
+# from: KDE KIO
+#. Sorting direction
+#: gtk/a11y/gtkimageaccessible.c:117 gtk/deprecated/gtkstock.c:448
+msgctxt "Stock label"
+msgid "_Ascending"
+msgstr "rastuće"
+
+# from: KDE KIO
+#. Sorting direction
+#: gtk/a11y/gtkimageaccessible.c:118 gtk/deprecated/gtkstock.c:450
+msgctxt "Stock label"
+msgid "_Descending"
+msgstr "opadajuće"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:120 gtk/deprecated/gtkstock.c:452
+msgctxt "Stock label"
+msgid "_Stop"
+msgstr "Zaustavi"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:123 gtk/deprecated/gtkstock.c:458
+msgctxt "Stock label"
+msgid "_Undo"
+msgstr "Opozovi"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:127 gtk/deprecated/gtkstock.c:464
+msgctxt "Stock label"
+msgid "Zoom _In"
+msgstr "Uveličaj"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkimageaccessible.c:128 gtk/deprecated/gtkstock.c:465
+msgctxt "Stock label"
+msgid "Zoom _Out"
+msgstr "Umanji"
+
+# from: KDE Frameworks
+#: gtk/a11y/gtkmenubuttonaccessible.c:102 gtk/inspector/window.ui:459
+msgid "Menu"
+msgstr "Meni"
+
+# from: KDE Frameworks
+#: gtk/deprecated/gtkcolorseldialog.c:191 gtk/deprecated/gtkfontsel.c:1689
+#: gtk/gtkfilechoosernative.c:545 gtk/gtkfilechoosernative.c:637
+#: gtk/gtkfilechooserwidget.c:1502 gtk/gtkfilechooserwidget.c:6578
+#: gtk/gtkmessagedialog.c:952 gtk/gtkmessagedialog.c:965
+#: gtk/gtkmountoperation.c:594 gtk/gtkpagesetupunixdialog.c:197
+#: gtk/gtkprintbackend.c:779 gtk/gtkprinteroptionwidget.c:545
+#: gtk/gtkprintunixdialog.c:674 gtk/gtkprintunixdialog.c:747
+#: gtk/gtkwindow.c:12829 gtk/inspector/css-editor.c:201
+#: gtk/ui/gtkappchooserdialog.ui:61 gtk/ui/gtkassistant.ui:125
+#: gtk/ui/gtkcolorchooserdialog.ui:34 gtk/ui/gtkfontchooserdialog.ui:31
+msgid "_Cancel"
+msgstr "Odustani"
+
+# from: KDE Dolphin
+#: gtk/deprecated/gtkcolorseldialog.c:195 gtk/gtkprinteroptionwidget.c:546
+#: gtk/ui/gtkappchooserdialog.ui:67 gtk/ui/gtkcolorchooserdialog.ui:40
+#: gtk/ui/gtkfontchooserdialog.ui:37
+msgid "_Select"
+msgstr "Izaberi"
+
+# from: KDE Frameworks
+#: gtk/deprecated/gtkcolorseldialog.c:201
+msgid "_Help"
+msgstr "Pomoć"
+
+# from: KDE Frameworks
+#: gtk/deprecated/gtkfontsel.c:400
+msgid "Si_ze:"
+msgstr "Veličina:"
+
+# from: KDE KIO
+#. create the text entry widget
+#: gtk/deprecated/gtkfontsel.c:577
+msgid "_Preview:"
+msgstr "Pregled:"
+
+# from: KDE Frameworks
+#: gtk/deprecated/gtkfontsel.c:1693 gtk/gtkpagesetupunixdialog.c:198
+#: gtk/ui/gtkassistant.ui:50
+msgid "_Apply"
+msgstr "Primijeni"
+
+# from: KDE Frameworks
+#: gtk/deprecated/gtkfontsel.c:1698 gtk/gtkmessagedialog.c:944
+#: gtk/gtkmessagedialog.c:966 gtk/gtkprintbackend.c:780 gtk/gtkwindow.c:12830
+msgid "_OK"
+msgstr "U redu"
+
+# from: KDE Frameworks
+#: gtk/deprecated/gtkstock.c:347
+msgctxt "Stock label"
+msgid "_Apply"
+msgstr "Primijeni"
+
+# from: KDE Frameworks
+#: gtk/deprecated/gtkstock.c:349
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "Odustani"
+
+# from: KDE Frameworks
+#: gtk/deprecated/gtkstock.c:358
+msgctxt "Stock label"
+msgid "_Discard"
+msgstr "Odbaci"
+
+# from: KDE Frameworks
+#: gtk/deprecated/gtkstock.c:361
+msgctxt "Stock label"
+msgid "_Edit"
+msgstr "Uređivanje"
+
+# from: KDE Frameworks
+#: gtk/deprecated/gtkstock.c:390
+msgctxt "Stock label"
+msgid "_Information"
+msgstr "Informacija"
+
+# from: KDE Frameworks
+#: gtk/deprecated/gtkstock.c:421
+msgctxt "Stock label"
+msgid "_OK"
+msgstr "U redu"
+
+# from: KDE Frameworks
+#: gtk/deprecated/gtkstock.c:446
+msgctxt "Stock label"
+msgid "_Font"
+msgstr "Font"
+
+# from: KDE KIO
+#: gtk/deprecated/gtkstock.c:459
+msgctxt "Stock label"
+msgid "_Yes"
+msgstr "da"
+
+# from: KDE Frameworks
+#: gtk/gtkaboutdialog.c:720 gtk/gtkcustompaperunixdialog.c:329
+#: gtk/gtkmessagedialog.c:948 gtk/ui/gtkassistant.ui:144
+msgid "_Close"
+msgstr "Zatvori"
+
+# from: KDE KIO
+#: gtk/gtkapplicationwindow.c:345 gtk/gtkprintoperation-unix.c:485
+#: gtk/gtkprintoperation-win32.c:1589 gtk/inspector/prop-editor.c:1686
+msgid "Application"
+msgstr "Program"
+
+# from: KDE Dolphin
+#. This label is displayed in a treeview cell displaying
+#. * a disabled accelerator key combination.
+#.
+#: gtk/gtkcellrendereraccel.c:273
+msgctxt "Accelerator"
+msgid "Disabled"
+msgstr "Isključena"
+
+# from: KDE Dolphin
+#: gtk/gtkcolorchooserwidget.c:448
+msgctxt "Color name"
+msgid "Blue"
+msgstr "Plava"
+
+# from: KDE Dolphin
+#: gtk/gtkcolorchooserwidget.c:453
+msgctxt "Color name"
+msgid "Green"
+msgstr "Zelena"
+
+# from: KDE Dolphin
+#: gtk/gtkcolorchooserwidget.c:458
+msgctxt "Color name"
+msgid "Yellow"
+msgstr "Žuta"
+
+# from: KDE Dolphin
+#: gtk/gtkcolorchooserwidget.c:463
+msgctxt "Color name"
+msgid "Orange"
+msgstr "Narandžasta"
+
+# from: KDE Dolphin
+#: gtk/gtkcolorchooserwidget.c:468
+msgctxt "Color name"
+msgid "Red"
+msgstr "Crvena"
+
+# from: KDE Dolphin
+#: gtk/gtkcolorchooserwidget.c:478
+msgctxt "Color name"
+msgid "Brown"
+msgstr "Smeđa"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9596 gtk/gtklabel.c:6688 gtk/gtktextview.c:9528
+msgid "Cu_t"
+msgstr "Isijeci"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9600 gtk/gtklabel.c:6689 gtk/gtktextview.c:9532
+msgid "_Copy"
+msgstr "Kopiraj"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9604 gtk/gtklabel.c:6690 gtk/gtktextview.c:9534
+msgid "_Paste"
+msgstr "Nalijepi"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9607 gtk/gtkfilechooserwidget.c:1503
+#: gtk/gtkfilechooserwidget.c:2338 gtk/gtklabel.c:6692 gtk/gtktextview.c:9537
+msgid "_Delete"
+msgstr "Obriši"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9618 gtk/gtklabel.c:6701 gtk/gtktextview.c:9551
+msgid "Select _All"
+msgstr "Izaberi sve"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9807 gtk/gtktextview.c:9788
+msgid "Cut"
+msgstr "Isijeci"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9810 gtk/gtktextview.c:9791
+msgid "Copy"
+msgstr "Kopiraj"
+
+# from: KDE Frameworks
+#: gtk/gtkentry.c:9813 gtk/gtktextview.c:9794
+msgid "Paste"
+msgstr "Nalijepi"
+
+# from: KDE KIO
+#: gtk/gtkfilechooserbutton.c:113 gtk/gtkplacessidebar.c:1112
+msgid "Desktop"
+msgstr "Površ"
+
+# from: KDE KIO
+#: gtk/gtkfilechooserdialog.c:542
+msgid "_Name"
+msgstr "Ime"
+
+# from: KDE KIO
+#. Open item is always present
+#: gtk/gtkfilechoosernative.c:546 gtk/gtkfilechoosernative.c:631
+#: gtk/gtkplacessidebar.c:3628 gtk/gtkplacessidebar.c:3696
+#: gtk/gtkplacesview.c:1705
+msgid "_Open"
+msgstr "Otvori"
+
+# from: KDE Frameworks
+#: gtk/gtkfilechoosernative.c:631 gtk/inspector/css-editor.c:202
+msgid "_Save"
+msgstr "Sačuvaj"
+
+# from: KDE KIO
+#: gtk/gtkfilechooserwidget.c:2335
+msgid "_Copy Location"
+msgstr "Kopiraj lokaciju"
+
+# from: KDE KIO
+#: gtk/gtkfilechooserwidget.c:2337 gtk/gtkplacessidebar.c:2744
+#: gtk/ui/gtkfilechooserwidget.ui:569
+msgid "_Rename"
+msgstr "Preimenuj"
+
+# from: KDE Frameworks
+#: gtk/gtkfilechooserwidget.c:2339
+msgid "_Move to Trash"
+msgstr "Premjesti u smeće"
+
+# from: KDE KIO
+#: gtk/gtkfilechooserwidget.c:2343
+msgid "Show _Hidden Files"
+msgstr "Prikaži skrivene fajlove"
+
+# from: KDE Dolphin
+#. this is the header for the location column in the print dialog
+#: gtk/gtkfilechooserwidget.c:2629 gtk/inspector/css-node-tree.ui:141
+#: gtk/ui/gtkfilechooserwidget.ui:238 gtk/ui/gtkprintunixdialog.ui:123
+msgid "Location"
+msgstr "Lokacija"
+
+# from: KDE Frameworks
+#. Label
+#: gtk/gtkfilechooserwidget.c:2722
+msgid "_Name:"
+msgstr "Ime: "
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:4454 gtk/gtkfilechooserwidget.c:7498
+#: gtk/ui/gtkfilechooserwidget.ui:278
+msgid "Modified"
+msgstr "izmijenjeno|/|$[svojstva naredbeno 'detalji:\nizmijenjeno' spiskovno 'dopunski detalji: izmijenjeno']"
+
+# from: KDE Frameworks
+#: gtk/gtkfilechooserwidget.c:4904
+msgid "Yesterday"
+msgstr "Juče"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:5016
+msgid "Audio"
+msgstr "audio|/|$[svojstva naredbeno 'detalji:\naudio' spiskovno 'dopunski detalji: audio']"
+
+# from: KDE Frameworks
+#: gtk/gtkfilechooserwidget.c:5017 gtk/inspector/visual.ui:230
+#: gtk/ui/gtkfontbutton.ui:13
+msgid "Font"
+msgstr "Font"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:5018 gtk/inspector/visual.ui:488
+msgid "Image"
+msgstr "slika|/|$[svojstva naredbeno 'detalji:\nslika' spiskovno 'dopunski detalji: slika']"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:5024
+msgid "Video"
+msgstr "video"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:5027
+msgid "Document"
+msgstr "dokument|/|$[svojstva naredbeno 'detalji:\ndokument' spiskovno 'dopunski detalji: dokument']"
+
+# from: KDE Frameworks
+#: gtk/gtkfilechooserwidget.c:5060 gtk/gtkfilechooserwidget.c:5249
+#: gtk/inspector/prop-editor.c:1689
+msgid "Unknown"
+msgstr "nepoznato"
+
+# from: KDE Frameworks
+#: gtk/gtkfilechooserwidget.c:5288 gtk/gtkplacessidebar.c:1097
+msgid "Home"
+msgstr "Domaća"
+
+# from: KDE KIO
+#: gtk/gtkfilechooserwidget.c:6579 gtk/gtkprintunixdialog.c:677
+msgid "_Replace"
+msgstr "Zamijeni"
+
+# from: KDE Dolphin
+#: gtk/gtkfilechooserwidget.c:7709
+msgid "Accessed"
+msgstr "pristupljeno|/|$[svojstva naredbeno 'detalji:\npristupljeno' spiskovno 'dopunski detalji: pristupljeno']"
+
+# from: KDE Frameworks
+#: gtk/gtkfontbutton.c:1395
+msgctxt "font"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Dolphin
+#: gtk/gtkfontchooserwidget.c:1604
+msgid "Width"
+msgstr "širina|/|$[svojstva naredbeno 'detalji:\nširina' spiskovno 'dopunski detalji: širina']"
+
+# from: KDE Frameworks
+#: gtk/gtkfontchooserwidget.c:1606
+msgid "Italic"
+msgstr "kurzivni"
+
+# from: KDE Frameworks
+#: gtk/gtkfontchooserwidget.c:2308 gtk/inspector/prop-editor.c:1676
+msgid "Default"
+msgstr "podrazumijevani"
+
+# from: KDE Frameworks
+#: gtk/gtkheaderbar.c:458 gtk/gtkwindow.c:9391
+msgid "Close"
+msgstr "Zatvori"
+
+# from: KDE Frameworks
+#: gtk/gtkimmodule.c:563
+msgctxt "input method menu"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+#: gtk/gtkinfobar.c:1307 gtk/gtkmessagedialog.c:385
+msgid "Information"
+msgstr "Informacija"
+
+# from: KDE Frameworks
+#: gtk/gtkinfobar.c:1311 gtk/gtkmessagedialog.c:389
+msgid "Question"
+msgstr "Pitanje"
+
+# from: KDE Frameworks
+#: gtk/gtkinfobar.c:1315 gtk/gtkmessagedialog.c:393
+msgid "Warning"
+msgstr "Upozorenje"
+
+# from: KDE Frameworks
+#: gtk/gtkinfobar.c:1319 gtk/gtkmessagedialog.c:397
+msgid "Error"
+msgstr "Greška"
+
+# from: KDE KIO
+#: gtk/gtkmessagedialog.c:957
+msgid "_Yes"
+msgstr "da"
+
+# from: KDE Frameworks
+#: gtk/gtkmountoperation.c:733
+msgid "_Password"
+msgstr "Lozinka"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:1073 gtk/ui/gtkemojichooser.ui:197
+msgid "Recent"
+msgstr "Nedavno"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:1140
+msgid "Trash"
+msgstr "Smeće"
+
+# from: KDE Frameworks
+#: gtk/gtkplacessidebar.c:2338 gtk/gtkplacessidebar.c:3717
+msgid "_Stop"
+msgstr "Zaustavi"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:2738 gtk/inspector/actions.ui:43
+#: gtk/inspector/css-node-tree.ui:39 gtk/inspector/object-tree.ui:110
+#: gtk/ui/gtkfilechooserwidget.ui:220 gtk/ui/gtkfilechooserwidget.ui:543
+msgid "Name"
+msgstr "Ime"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:3633 gtk/gtkplacessidebar.c:3699
+#: gtk/gtkplacesview.c:1715
+msgid "Open in New _Tab"
+msgstr "Otvori u novom jezičku"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:3639 gtk/gtkplacessidebar.c:3702
+#: gtk/gtkplacesview.c:1726
+msgid "Open in New _Window"
+msgstr "Otvori u novom prozoru"
+
+# from: KDE Frameworks
+#: gtk/gtkplacessidebar.c:3706
+msgid "_Add Bookmark"
+msgstr "Dodaj obilježivač"
+
+# from: KDE Frameworks
+#: gtk/gtkplacessidebar.c:3707
+msgid "_Remove"
+msgstr "Ukloni"
+
+# from: KDE Frameworks
+#: gtk/gtkplacessidebar.c:3708
+msgid "Rename…"
+msgstr "Preimenuj…"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:3712 gtk/gtkplacesview.c:1760
+msgid "_Mount"
+msgstr "Montiraj"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:3713 gtk/gtkplacesview.c:1750
+msgid "_Unmount"
+msgstr "Demontiraj"
+
+# from: KDE KIO
+#: gtk/gtkplacessidebar.c:3714
+msgid "_Eject"
+msgstr "Izbaci"
+
+# from: KDE Frameworks
+#. Allow to cancel the operation
+#: gtk/gtkplacesview.c:1494
+msgid "Cance_l"
+msgstr "Odustani"
+
+# from: KDE KIO
+#: gtk/gtkplacesviewrow.c:481 gtk/ui/gtkplacesviewrow.ui:72
+#: gtk/ui/gtksidebarrow.ui:62
+msgid "Unmount"
+msgstr "Demontiraj"
+
+# from: KDE Frameworks
+#: gtk/gtkprintbackend.c:849
+msgid "_Remember password"
+msgstr "Zapamti lozinku"
+
+# from: KDE Dolphin
+#. window
+#: gtk/gtkprintoperation-portal.c:231 gtk/gtkprintoperation-portal.c:549
+#: gtk/gtkprintoperation-portal.c:618 gtk/gtkprintunixdialog.c:3415
+msgid "Print"
+msgstr "Štampanje"
+
+# from: KDE Dolphin
+#: gtk/gtkprintunixdialog.c:746
+msgid "Pre_view"
+msgstr "Pregled"
+
+# from: KDE Dolphin
+#: gtk/gtkprintunixdialog.c:748
+msgid "_Print"
+msgstr "Štampanje"
+
+# from: KDE KIO
+#: gtk/gtkrecentchooserdefault.c:1689
+msgid "Copy _Location"
+msgstr "Kopiraj lokaciju"
+
+# from: KDE Frameworks
+#: gtk/gtkrecentchooserdefault.c:1707
+msgid "_Clear List"
+msgstr "Očisti spisak"
+
+# from: KDE Dolphin
+#: gtk/gtksearchentry.c:371
+msgid "Search"
+msgstr "Traži"
+
+# from: KDE Frameworks
+#: gtk/gtkshortcutswindow.c:929
+msgid "Shortcuts"
+msgstr "Prečice"
+
+# from: KDE Frameworks
+#: gtk/gtkwindow.c:9339
+msgid "Move"
+msgstr "Potez"
+
+# from: KDE Frameworks
+#: gtk/inspector/general.c:334
+msgctxt "GL version"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+#: gtk/inspector/general.c:335
+msgctxt "GL vendor"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+#: gtk/inspector/gestures.c:129
+msgctxt "event phase"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+#: gtk/inspector/menu.ui:39 gtk/inspector/prop-editor.c:1385
+msgid "Action"
+msgstr "radnja"
+
+# from: KDE Frameworks
+#: gtk/inspector/misc-info.ui:192 gtk/inspector/misc-info.ui:237
+#: gtk/inspector/misc-info.ui:453 gtk/inspector/prop-editor.c:1071
+#: gtk/inspector/prop-editor.c:1268 gtk/inspector/prop-editor.c:1393
+#: gtk/inspector/prop-editor.c:1504 gtk/inspector/window.ui:382
+msgid "Properties"
+msgstr "Svojstva"
+
+# from: KDE Frameworks
+#: gtk/inspector/prop-editor.c:694
+msgctxt "type name"
+msgid "Unknown"
+msgstr "nepoznato"
+
+# from: KDE Frameworks
+#: gtk/inspector/prop-editor.c:1285
+msgctxt "property name"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+#: gtk/inspector/prop-editor.c:1665
+msgid "Reset"
+msgstr "Resetuj"
+
+# from: KDE KIO
+#: gtk/inspector/prop-list.ui:68 gtk/inspector/statistics.ui:53
+#: gtk/ui/gtkfilechooserwidget.ui:266
+msgid "Type"
+msgstr "Tip"
+
+# from: KDE Dolphin
+#: gtk/inspector/resource-list.ui:100
+msgid "Path"
+msgstr "putanja|/|$[svojstva naredbeno 'detalji:\nputanja' spiskovno 'dopunski detalji: putanja']"
+
+# from: KDE Frameworks
+#: gtk/inspector/resource-list.ui:130 gtk/ui/gtkfilechooserwidget.ui:254
+#: gtk/ui/gtkfontchooserwidget.ui:134 gtk/ui/gtkfontchooserwidget.ui:276
+msgid "Size"
+msgstr "Veličina"
+
+# from: KDE Frameworks
+#: gtk/inspector/resource-list.ui:163
+msgid "Name:"
+msgstr "Ime: "
+
+# from: KDE KIO
+#: gtk/inspector/resource-list.ui:187
+msgid "Type:"
+msgstr "Tip:"
+
+# from: KDE Frameworks
+#: gtk/inspector/resource-list.ui:210
+msgid "Size:"
+msgstr "Veličina:"
+
+# from: KDE KIO
+#: gtk/inspector/signals-list.c:117
+msgid "Yes"
+msgstr "da"
+
+# from: KDE Frameworks
+#: gtk/inspector/size-groups.c:252
+msgctxt "sizegroup mode"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Dolphin
+#: gtk/inspector/visual.ui:742
+msgid "Disabled"
+msgstr "Isključena"
+
+# from: KDE KIO
+#: gtk/inspector/window.ui:452
+msgid "Actions"
+msgstr "Radnje"
+
+# from: KDE KIO
+#: gtk/inspector/window.ui:537 gtk/ui/gtkprintunixdialog.ui:426
+msgid "General"
+msgstr "Opšte"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:18
+msgctxt "Script"
+msgid "Arabic"
+msgstr "arapski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:19
+msgctxt "Script"
+msgid "Armenian"
+msgstr "jermenski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:20
+msgctxt "Script"
+msgid "Bengali"
+msgstr "bengalski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:21
+msgctxt "Script"
+msgid "Bopomofo"
+msgstr "bopomofo"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:22
+msgctxt "Script"
+msgid "Cherokee"
+msgstr "čiroki"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:23
+msgctxt "Script"
+msgid "Coptic"
+msgstr "koptski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:24
+msgctxt "Script"
+msgid "Cyrillic"
+msgstr "ćirilički"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:26
+msgctxt "Script"
+msgid "Devanagari"
+msgstr "devanagari"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:27
+msgctxt "Script"
+msgid "Ethiopic"
+msgstr "etiopski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:28
+msgctxt "Script"
+msgid "Georgian"
+msgstr "gruzijski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:31
+msgctxt "Script"
+msgid "Gujarati"
+msgstr "gudžarati"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:32
+msgctxt "Script"
+msgid "Gurmukhi"
+msgstr "gurmuki"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:35
+msgctxt "Script"
+msgid "Hebrew"
+msgstr "hebrejski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:36
+msgctxt "Script"
+msgid "Hiragana"
+msgstr "hiragana"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:37
+msgctxt "Script"
+msgid "Kannada"
+msgstr "kanada"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:38
+msgctxt "Script"
+msgid "Katakana"
+msgstr "katakana"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:39
+msgctxt "Script"
+msgid "Khmer"
+msgstr "kmerski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:40
+msgctxt "Script"
+msgid "Lao"
+msgstr "laoćanski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:42
+msgctxt "Script"
+msgid "Malayalam"
+msgstr "malajalam"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:43
+msgctxt "Script"
+msgid "Mongolian"
+msgstr "mongolski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:44
+msgctxt "Script"
+msgid "Myanmar"
+msgstr "mjanmarski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:45
+msgctxt "Script"
+msgid "Ogham"
+msgstr "ogam"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:47
+msgctxt "Script"
+msgid "Oriya"
+msgstr "orijski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:48
+msgctxt "Script"
+msgid "Runic"
+msgstr "runski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:49
+msgctxt "Script"
+msgid "Sinhala"
+msgstr "sinhaleski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:50
+msgctxt "Script"
+msgid "Syriac"
+msgstr "sirijski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:51
+msgctxt "Script"
+msgid "Tamil"
+msgstr "tamilski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:52
+msgctxt "Script"
+msgid "Telugu"
+msgstr "telugu"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:53
+msgctxt "Script"
+msgid "Thaana"
+msgstr "tana"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:54
+msgctxt "Script"
+msgid "Thai"
+msgstr "tajlandski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:55
+msgctxt "Script"
+msgid "Tibetan"
+msgstr "tibetanski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:58
+msgctxt "Script"
+msgid "Tagalog"
+msgstr "tagalog"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:59
+msgctxt "Script"
+msgid "Hanunoo"
+msgstr "hananu"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:60
+msgctxt "Script"
+msgid "Buhid"
+msgstr "buhid"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:61
+msgctxt "Script"
+msgid "Tagbanwa"
+msgstr "tagbanva"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:64
+msgctxt "Script"
+msgid "Limbu"
+msgstr "limbu"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:68
+msgctxt "Script"
+msgid "Tai Le"
+msgstr "tajlandski le"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:70
+msgctxt "Script"
+msgid "New Tai Lue"
+msgstr "novi tajlandski lue"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:71
+msgctxt "Script"
+msgid "Buginese"
+msgstr "bugineski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:72
+msgctxt "Script"
+msgid "Glagolitic"
+msgstr "glagoljički"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:73
+msgctxt "Script"
+msgid "Tifinagh"
+msgstr "tifinag"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:74
+msgctxt "Script"
+msgid "Syloti Nagri"
+msgstr "siloti nagri"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:77
+msgctxt "Script"
+msgid "Unknown"
+msgstr "nepoznato"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:78
+msgctxt "Script"
+msgid "Balinese"
+msgstr "balineski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:81
+msgctxt "Script"
+msgid "Phags-pa"
+msgstr "pags‑pa"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:83
+msgctxt "Script"
+msgid "Kayah Li"
+msgstr "kajah li"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:84
+msgctxt "Script"
+msgid "Lepcha"
+msgstr "lepča"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:85
+msgctxt "Script"
+msgid "Rejang"
+msgstr "ređang"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:86
+msgctxt "Script"
+msgid "Sundanese"
+msgstr "sundanski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:87
+msgctxt "Script"
+msgid "Saurashtra"
+msgstr "sauraštra"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:88
+msgctxt "Script"
+msgid "Cham"
+msgstr "čam"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:89
+msgctxt "Script"
+msgid "Ol Chiki"
+msgstr "ol čiki"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:90
+msgctxt "Script"
+msgid "Vai"
+msgstr "vaj"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:95
+msgctxt "Script"
+msgid "Bamum"
+msgstr "bamum"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:100
+msgctxt "Script"
+msgid "Javanese"
+msgstr "javanski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:102
+msgctxt "Script"
+msgid "Lisu"
+msgstr "lisu"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:103
+msgctxt "Script"
+msgid "Meetei Mayek"
+msgstr "mitej majek"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:106
+msgctxt "Script"
+msgid "Samaritan"
+msgstr "samarjanski"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:107
+msgctxt "Script"
+msgid "Tai Tham"
+msgstr "tajlandski tam"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:108
+msgctxt "Script"
+msgid "Tai Viet"
+msgstr "tajlandski vijet"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:109
+msgctxt "Script"
+msgid "Batak"
+msgstr "batak"
+
+# from: KDE Frameworks
+#: gtk/script-names.c:111
+msgctxt "Script"
+msgid "Mandaic"
+msgstr "mandajski"
+
+# from: KDE Frameworks
+#: gtk/ui/gtkaboutdialog.ui:137
+msgid "About"
+msgstr "O programu"
+
+# from: KDE Frameworks
+#: gtk/ui/gtkassistant.ui:68
+msgid "_Next"
+msgstr "Sljedeće"
+
+# from: KDE Frameworks
+#: gtk/ui/gtkassistant.ui:88
+msgid "_Back"
+msgstr "Nazad"
+
+# from: KDE Frameworks
+#: gtk/ui/gtkassistant.ui:107
+msgid "_Finish"
+msgstr "Završi"
+
+# from: KDE Frameworks
+#: gtk/ui/gtkemojichooser.ui:158 gtk/ui/gtkemojichooser.ui:317
+msgid "Symbols"
+msgstr "simboli"
+
+# from: KDE KIO
+#: gtk/ui/gtkfilechooserwidget.ui:22
+msgid "Places"
+msgstr "Mjesta"
+
+# from: KDE Dolphin
+#: gtk/ui/gtkfilechooserwidget.ui:476
+msgid "Folder Name"
+msgstr "ime fascikle"
+
+# from: KDE Frameworks
+#: gtk/ui/gtkfontchooserdialog.ui:6
+msgid "Select Font"
+msgstr "Izbor fonta"
+
+# from: KDE Dolphin
+#: gtk/ui/gtkprintunixdialog.ui:233
+msgid "Se_lection"
+msgstr "Izbor"
+
+# from: KDE Frameworks
+#: modules/printbackends/cups/gtkprintbackendcups.c:1159
+#: modules/printbackends/cups/gtkprintbackendcups.c:1468
+msgid "Username:"
+msgstr "Korisničko ime:"
+
+# from: KDE Frameworks
+#: modules/printbackends/cups/gtkprintbackendcups.c:1160
+#: modules/printbackends/cups/gtkprintbackendcups.c:1477
+msgid "Password:"
+msgstr "Lozinka:"
+
+# from: KDE Frameworks
+#: modules/printbackends/cups/gtkprintbackendcups.c:1462
+msgid "Domain:"
+msgstr "Domen:"
+
+# from: KDE Dolphin
+#: modules/printbackends/cups/gtkprintbackendcups.c:5704
+msgid "Medium"
+msgstr "Srednje"
+
+# from: KDE Frameworks
+#: modules/printbackends/cups/gtkprintbackendcups.c:5769
+msgctxt "cover page"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+#: modules/printbackends/file/gtkprintbackendfile.c:735
+msgid "File"
+msgstr "Fajl"
