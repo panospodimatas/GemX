@@ -1,0 +1,2119 @@
+# wpe (WPE) in ro: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+# from: WebKitGTK
+msgid " files"
+msgstr " fișiere"
+
+# from: WebKitGTK
+msgid "(None)"
+msgstr "(Nimic)"
+
+# from: WebKitGTK
+msgid "A bitmask representing the state of the modifier keys"
+msgstr "O mască de biți ce reprezintă starea tastelor modificatoare"
+
+# from: GTK 3
+msgid "Activities"
+msgstr "Activități"
+
+# from: WebKitGTK
+msgid "Alternate Title"
+msgstr "Titlu alternativ"
+
+# from: WebKitGTK
+msgid "An associated WebKitWebSettings instance"
+msgstr "O instanță asociată WebKitWebSettings"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "Animale și natură"
+
+# from: GNOME Settings
+msgid "Authentication Required"
+msgstr "Necesită autentificare"
+
+# from: WebKitGTK
+msgid "Auto Load Images"
+msgstr "Arată automat imaginile"
+
+# from: WebKitGTK
+msgid "Auto Resize Window"
+msgstr "Redimensionează automat fereastra"
+
+# from: WebKitGTK
+msgid "Auto Shrink Images"
+msgstr "Micșorează automat imaginile"
+
+# from: WebKitGTK
+msgid "Automatically resize the toplevel window when a page requests it"
+msgstr "Redimensionează automat fereastra de prim nivel atunci când o pagină o solicită"
+
+# from: WebKitGTK
+msgid "Automatically shrink standalone images to fit."
+msgstr "Micșorează automat imaginile de sine stătătoare pentru o potrivire optimă."
+
+# from: WebKitGTK
+msgid "Available Height"
+msgstr "Înălțime disponibilă"
+
+# from: WebKitGTK
+msgid "Available Width"
+msgstr "Lățime disponibilă"
+
+# from: LibreOffice
+msgid "Body"
+msgstr "Corp"
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "Corp și îmbrăcăminte"
+
+# from: WebKitGTK
+msgid "Button"
+msgstr "Buton"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Anulează"
+
+# from: WebKitGTK
+msgid "Check Spelling While _Typing"
+msgstr "Verifică ortografia în timpul tastării"
+
+# from: WebKitGTK
+msgid "Check _Grammar With Spelling"
+msgstr "Verifică gramatica împreună cu ortografia"
+
+# from: WebKitGTK
+msgid "Choose File"
+msgstr "Alegeți un fișier"
+
+# from: WebKitGTK
+msgid "Choose Files"
+msgstr "Alegeți fișiere"
+
+# from: WebKitGTK
+msgid "Comma separated list of languages to use for spell checking"
+msgstr "Listă separată prin virgulă a limbilor folosite pentru corectare ortografică"
+
+# from: WebKitGTK
+msgid "Content with the specified MIME type cannot be shown"
+msgstr "Conținutul cu tipul MIME specificat nu se poate afișa"
+
+# from: WebKitGTK
+msgid "Context"
+msgstr "Context"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Controale"
+
+# from: WebKitGTK
+msgid "Cop_y Audio Link Location"
+msgstr "Copiază adresa materialului audio"
+
+# from: WebKitGTK
+msgid "Cop_y Image"
+msgstr "Copiază imaginea"
+
+# from: WebKitGTK
+msgid "Cop_y Video Link Location"
+msgstr "Copiază adresa materialului video"
+
+# from: WebKitGTK
+msgid "Copy Image _Address"
+msgstr "Copiază adresa imaginii"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Copiază linkul"
+
+# from: WebKitGTK
+msgid "Copy Link Loc_ation"
+msgstr "Copiază adresa linkului"
+
+# from: WebKitGTK
+msgid "Copy target list"
+msgstr "Lista destinațiilor de copiat"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Taie"
+
+# from: WebKitGTK
+msgid "Current Size"
+msgstr "Mărime curentă"
+
+# from: WebKitGTK
+msgid "Cursive Font Family"
+msgstr "Familie de fonturi cursive"
+
+# from: WebKitGTK
+msgid "Custom Encoding"
+msgstr "Codare personalizată"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Data modificării"
+
+# from: GTK 3
+msgid "Default"
+msgstr "Implicit"
+
+# from: WebKitGTK
+msgid "Default Encoding"
+msgstr "Codare implicită"
+
+# from: WebKitGTK
+msgid "Default Font Family"
+msgstr "Familia implicită de fonturi"
+
+# from: WebKitGTK
+msgid "Default Font Size"
+msgstr "Mărime implicită pentru fonturi"
+
+# from: WebKitGTK
+msgid "Default Monospace Font Size"
+msgstr "Mărime implicită pentru fontul monospațiat"
+
+# from: WebKitGTK
+msgid "Desktop Width"
+msgstr "Lățimea desktopului"
+
+# from: Firefox
+msgid "Destination"
+msgstr "Destinație"
+
+# from: WebKitGTK
+msgid "Destination URI"
+msgstr "Destinație URI"
+
+# from: WebKitGTK
+msgid "Details"
+msgstr "Detalii"
+
+# from: WebKitGTK
+msgid "Determines the current policy for the horizontal scrollbar of the frame."
+msgstr "Determină regulile curente pentru bara de derulare orizontală a cadrului."
+
+# from: WebKitGTK
+msgid "Determines the current policy for the vertical scrollbar of the frame."
+msgstr "Determină regulile curente pentru bara de derulare verticală a cadrului."
+
+# from: WebKitGTK
+msgid "Determines the current progress of the download"
+msgstr "Determină progresul curent al descărcării"
+
+# from: WebKitGTK
+msgid "Determines the current status of the download"
+msgstr "Determină starea curentă a descărcării"
+
+# from: WebKitGTK
+msgid "Determines whether or not the attributes are valid, and can be used."
+msgstr "Determină dacă atributele sunt sau nu valide și dacă pot fi utilizate."
+
+# from: WebKitGTK
+msgid "Determines whether or not the user can zoom in and out."
+msgstr "Determină dacă utilizatorul poate modifica zoomul."
+
+# from: WebKitGTK
+msgid "Device DPI"
+msgstr "DPI-ul dispozitivului"
+
+# from: WebKitGTK
+msgid "Device Height"
+msgstr "Înălțimea dispozitivului"
+
+# from: WebKitGTK
+msgid "Device Pixel Ratio"
+msgstr "Raport de pixeli al dispozitivului"
+
+# from: WebKitGTK
+msgid "Device Width"
+msgstr "Lățimea dispozitivului"
+
+# from: WebKitGTK
+msgid "Display Name"
+msgstr "Nume de afișat"
+
+# from: GNOME Settings
+msgid "Done"
+msgstr "Gata"
+
+# from: WebKitGTK
+msgid "Editable"
+msgstr "Editabil"
+
+# from: WebKitGTK
+msgid "Editing behavior"
+msgstr "Comportament la editare"
+
+# from: WebKitGTK
+msgid "Enable Caret Browsing"
+msgstr "Activează navigarea cu cursorul"
+
+# from: WebKitGTK
+msgid "Enable DOM paste"
+msgstr "Activează lipirea DOM"
+
+# from: WebKitGTK
+msgid "Enable Default Context Menu"
+msgstr "Activează meniul de context implicit"
+
+# from: WebKitGTK
+msgid "Enable Developer Extras"
+msgstr "Activează extensiile pentru dezvoltatori"
+
+# from: WebKitGTK
+msgid "Enable Frame Flattening"
+msgstr "Activează aplatizarea cadrelor"
+
+# from: WebKitGTK
+msgid "Enable Fullscreen"
+msgstr "Activează modul pe tot ecranul"
+
+# from: WebKitGTK
+msgid "Enable HTML5 Database"
+msgstr "Activează baza de date HTML5"
+
+# from: WebKitGTK
+msgid "Enable HTML5 Local Storage"
+msgstr "Activează stocarea locală HTML5"
+
+# from: WebKitGTK
+msgid "Enable Hyperlink Auditing"
+msgstr "Activează auditul pentru linkuri"
+
+# from: WebKitGTK
+msgid "Enable Java Applet"
+msgstr "Activează suportul pentru <applet>"
+
+# from: WebKitGTK
+msgid "Enable JavaScript profiling"
+msgstr "Activează analiza JavaScript"
+
+# from: WebKitGTK
+msgid "Enable Media Stream"
+msgstr "Activează streamingul media"
+
+# from: WebKitGTK
+msgid "Enable Plugins"
+msgstr "Activează modulele"
+
+# from: WebKitGTK
+msgid "Enable Private Browsing"
+msgstr "Activează navigarea privată"
+
+# from: WebKitGTK
+msgid "Enable Scripts"
+msgstr "Activează scripturile"
+
+# from: WebKitGTK
+msgid "Enable Site Specific Quirks"
+msgstr "Activează subterfugii pentru anumite site-uri"
+
+# from: WebKitGTK
+msgid "Enable Spatial Navigation"
+msgstr "Activează navigarea spațială"
+
+# from: WebKitGTK
+msgid "Enable Spell Checking"
+msgstr "Activează corectarea ortografică"
+
+# from: WebKitGTK
+msgid "Enable Timeline profiling"
+msgstr "Activează analiza Timeline"
+
+# from: WebKitGTK
+msgid "Enable WebAudio"
+msgstr "Activează WebAudio"
+
+# from: WebKitGTK
+msgid "Enable WebGL"
+msgstr "Activează WebGL"
+
+# from: WebKitGTK
+msgid "Enable XSS Auditor"
+msgstr "Activează auditorul XSS"
+
+# from: WebKitGTK
+msgid "Enable accelerated compositing"
+msgstr "Activează compoziționarea accelerată"
+
+# from: WebKitGTK
+msgid "Enable display of insecure content"
+msgstr "Activează afișarea conținutului nesigur"
+
+# from: WebKitGTK
+msgid "Enable embedded plugin objects."
+msgstr "Activează modulele pentru obiecte înglobate."
+
+# from: WebKitGTK
+msgid "Enable embedded scripting languages."
+msgstr "Interpretează limbajele de scripting înglobate."
+
+# from: WebKitGTK
+msgid "Enable offline web application cache"
+msgstr "Activează stocarea offline pentru aplicațiile web"
+
+# from: WebKitGTK
+msgid "Enable page cache"
+msgstr "Activează cache-ul pentru pagini"
+
+# from: WebKitGTK
+msgid "Enable running of insecure content"
+msgstr "Activează executarea conținutului nesigur"
+
+# from: WebKitGTK
+msgid "Enable smooth scrolling"
+msgstr "Activează derularea cu efect"
+
+# from: WebKitGTK
+msgid "Enable universal access from file URIs"
+msgstr "Activează accesul universal de la URI-urile de fișiere"
+
+# from: WebKitGTK
+msgid "Enabled"
+msgstr "Activare"
+
+# from: WebKitGTK
+msgid "Enables private browsing mode"
+msgstr "Activează modul de navigare privată"
+
+# from: WebKitGTK
+msgid "Enables special extensions that help developers"
+msgstr "Activează extensii speciale pentru asistența dezvoltatorilor"
+
+# from: WebKitGTK
+msgid "Enables spell checking while typing"
+msgstr "Activează corectarea ortografică în timpul tastării"
+
+# from: WebKitGTK
+msgid "Enables the handling of right-clicks for the creation of the default context menu"
+msgstr "Activează gestionarea clicului dreapta pentru crearea meniului de context implicit."
+
+# from: WebKitGTK
+msgid "Enables the site-specific compatibility workarounds"
+msgstr "Activează modul de compatibilitate maximă pentru anumite site-uri problemă"
+
+# from: WebKitGTK
+msgid "Encoding"
+msgstr "Codare"
+
+# from: WebKitGTK
+msgid "Enforce 96 DPI"
+msgstr "Forțează un DPI de 96"
+
+# from: WebKitGTK
+msgid "Enforce a resolution of 96 DPI"
+msgstr "Forțează o rezoluție de 96 DPI"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Intră în modul ecran complet"
+
+# from: WebKitGTK
+msgid "Exit Fullscreen"
+msgstr "Revenire la normal"
+
+# from: WebKitGTK
+msgid "Exit from fullscreen mode"
+msgstr "Ieșire din modul de redare pe tot ecranul"
+
+# from: WebKitGTK
+msgid "Exit fullscreen mode"
+msgstr "Revenire la normal"
+
+# from: WebKitGTK
+msgid "Expected Size"
+msgstr "Mărime așteptată"
+
+# from: WebKitGTK
+msgid "Fantasy Font Family"
+msgstr "Familie de fonturi fanteziste"
+
+# from: WebKitGTK
+msgid "File does not exist"
+msgstr "Fișierul nu există"
+
+# from: WebKitGTK
+msgid "Filename"
+msgstr "Nume de fișier"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "Fanioane"
+
+# from: WebKitGTK
+msgid "Flags indicating the kind of target that received the event."
+msgstr "Marcaje ce indică tipul destinației care a recepționat evenimentul."
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "Mâncare și băutură"
+
+# from: WebKitGTK
+msgid "Frame Name"
+msgstr "Numele cadrului"
+
+# from: WebKitGTK
+msgid "Frame load was interrupted"
+msgstr "Încărcarea cadrului a fost întreruptă"
+
+# from: WebKitGTK
+msgid "Full content zoom"
+msgstr "Zoom pentru tot conținutul"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "Pe tot ecranul"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Geometrie"
+
+# from: Xfce thunar
+msgid "Go"
+msgstr "Navigare"
+
+# from: WebKitGTK
+msgid "Height"
+msgstr "Înălțime"
+
+# from: Gnumeric
+msgid "Hide"
+msgstr "Ascunde"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Ascunde comenzile"
+
+# from: WebKitGTK
+msgid "Horizontal Scrollbar Policy"
+msgstr "Reguli pentru bara de derulare orizontală"
+
+# from: WebKitGTK
+msgid "Host"
+msgstr "Gazdă"
+
+# from: GTK 3
+msgid "ID"
+msgstr "ID"
+
+# from: WebKitGTK
+msgid "Icon URI"
+msgstr "Adresa URI a iconiței"
+
+# from: WebKitGTK
+msgid "Ignore _Grammar"
+msgstr "Nu verifica gramatica"
+
+# from: WebKitGTK
+msgid "Image URI"
+msgstr "Imagine URI"
+
+# from: WebKitGTK
+msgid "Initial Scale Factor"
+msgstr "Factor de scalare inițial"
+
+# from: WebKitGTK
+msgid "Inner node"
+msgstr "Nod intern"
+
+# from: WebKitGTK
+msgid "Input _Methods"
+msgstr "Metode de input"
+
+# from: GTK 3
+msgid "Insert _Emoji"
+msgstr "Introdu emoji"
+
+# from: WebKitGTK
+msgid "Inspect _Element"
+msgstr "Inspectați elementul"
+
+# from: WebKitGTK
+msgid "Inspected URI"
+msgstr "Adresă URI inspectată"
+
+# from: WebKitGTK
+msgid "Invalid page range"
+msgstr "Interval de pagini greșit"
+
+# from: WebKitGTK
+msgid "JavaScript can access Clipboard"
+msgstr "JavaScript poate accesa clipboardul"
+
+# from: WebKitGTK
+msgid "JavaScript can open windows automatically"
+msgstr "JavaScript poate deschide automat ferestre"
+
+# from: WebKitGTK
+msgid "LRE Left-to-right _embedding"
+msgstr "Încapsulare stânga-spre-dreapta LRE"
+
+# from: WebKitGTK
+msgid "LRM _Left-to-right mark"
+msgstr "Marcaj stânga-spre-dreapta LRM"
+
+# from: WebKitGTK
+msgid "LRO Left-to-right _override"
+msgstr "Suprascriere stânga-spre-dreapta LRO"
+
+# from: WebKitGTK
+msgid "Languages to use for spell checking"
+msgstr "Limbi folosite pentru corectare ortografică"
+
+# from: WebKitGTK
+msgid "Last visited Time"
+msgstr "Data ultimei accesări"
+
+# from: WebKitGTK
+msgid "Link URI"
+msgstr "Adresă URI"
+
+# from: WebKitGTK
+msgid "Live Broadcast"
+msgstr "Transmisiune în direct"
+
+# from: WebKitGTK
+msgid "Load images automatically."
+msgstr "Arată imaginile în mod automat."
+
+# from: WebKitGTK
+msgid "Load request cancelled"
+msgstr "Cerere de încărcare anulată"
+
+# from: WebKitGTK
+msgid "Loading..."
+msgstr "Se încarcă..."
+
+# from: WebKitGTK
+msgid "Loading…"
+msgstr "Se încarcă..."
+
+# from: WebKitGTK
+msgid "Local Storage Database Path"
+msgstr "Calea bazei de date stocate local"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Redă în buclă"
+
+# from: WebKitGTK
+msgid "MIME Type"
+msgstr "Tip MIME"
+
+# from: WebKitGTK
+msgid "MIME types"
+msgstr "Tipuri MIME"
+
+# from: WebKitGTK
+msgid "MIME types filter"
+msgstr "Filtru de tipuri MIME"
+
+# from: WebKitGTK
+msgid "Maximum Scale Factor"
+msgstr "Factor de scalare maximă"
+
+# from: WebKitGTK
+msgid "Media URI"
+msgstr "Media URI"
+
+# from: WebKitGTK
+msgid "Media playback allows inline"
+msgstr "Redarea multimedia este înglobată"
+
+# from: WebKitGTK
+msgid "Media playback requires user gesture"
+msgstr "Redarea multimedia necesită acțiunea utilizatorului"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Nu se cunoaște"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Nu se cunoaște"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Nu se cunoaște"
+
+# from: LibreOffice
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Automat"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Oprit"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Oprit"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Pornit"
+
+# from: WebKitGTK
+msgid "Message"
+msgstr "Mesaj"
+
+# from: WebKitGTK
+msgid "Minimum Font Size"
+msgstr "Mărime minimă pentru fonturi"
+
+# from: WebKitGTK
+msgid "Minimum Logical Font Size"
+msgstr "Mărime minimă pentru fonturi logice"
+
+# from: WebKitGTK
+msgid "Minimum Scale Factor"
+msgstr "Factor de scalare minimă"
+
+# from: WebKitGTK
+msgid "Missing Plug-in"
+msgstr "Modul lipsă"
+
+# from: WebKitGTK
+msgid "Modifier state"
+msgstr "Starea modificatorului"
+
+# from: WebKitGTK
+msgid "Monospace Font Family"
+msgstr "Familie de fonturi monospațiate"
+
+# from: WebKitGTK
+msgid "Name"
+msgstr "Nume"
+
+# from: WebKitGTK
+msgid "Network Request"
+msgstr "Cerere în rețea"
+
+# from: WebKitGTK
+msgid "Network Response"
+msgstr "Răspuns din rețea"
+
+# from: WebKitGTK
+msgid "No Guesses Found"
+msgstr "Nu s-au găsit sugestii"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "Nu s-au găsit rezultate"
+
+# from: WebKitGTK
+msgid "No recent searches"
+msgstr "Nicio căutare recentă"
+
+# from: WebKitGTK
+msgid "Not allowed to use restricted network port"
+msgstr "Utilizarea acestui port de rețea este restricționată"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Obiecte"
+
+# from: GNOME Settings
+msgid "Off"
+msgstr "Oprit"
+
+# from: WebKitGTK
+msgid "Open Link in New _Window"
+msgstr "Deschide linkul într-o fereastră nouă"
+
+# from: WebKitGTK
+msgid "Open _Audio in New Window"
+msgstr "Deschide materialul audio într-o fereastră nouă"
+
+# from: WebKitGTK
+msgid "Open _Frame in New Window"
+msgstr "Deschide cadrul într-o fereastră nouă"
+
+# from: WebKitGTK
+msgid "Open _Image in New Window"
+msgstr "Deschide imaginea într-o fereastră nouă"
+
+# from: WebKitGTK
+msgid "Open _Video in New Window"
+msgstr "Deschide materialul video într-o fereastră nouă"
+
+# from: WebKitGTK
+msgid "Operation was cancelled"
+msgstr "S-a renunțat la operațiune"
+
+# from: WebKitGTK
+msgid "Original URI"
+msgstr "Adresă URI originală"
+
+# from: WebKitGTK
+msgid "PDF _Pop directional formatting"
+msgstr "Formatare direcțională Pop PDF"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Opțiuni pagină"
+
+# from: LibreOffice
+msgid "Parameters"
+msgstr "Parametrii"
+
+# from: WebKitGTK
+msgid "Password:"
+msgstr "Parolă:"
+
+# from: WebKitGTK
+msgid "Paste target list"
+msgstr "Lista destinațiilor pentru lipit"
+
+# from: WebKitGTK
+msgid "Path"
+msgstr "Cale"
+
+# from: WebKitGTK
+msgid "Pause"
+msgstr "Pauză"
+
+# from: WebKitGTK
+msgid "Play"
+msgstr "Redă"
+
+# from: WebKitGTK
+msgid "Play / Pause"
+msgstr "Redare / Pauză"
+
+# from: WebKitGTK
+msgid "Play movie in fullscreen mode"
+msgstr "Redare pe tot ecranul"
+
+# from: WebKitGTK
+msgid "Play or pause the media"
+msgstr "Redare ori pauză la redare"
+
+# from: WebKitGTK
+msgid "Plug-in Failure"
+msgstr "Eroare de modul"
+
+# from: WebKitGTK
+msgid "Plugin will handle load"
+msgstr "Încărcarea va fi în sarcina modulului"
+
+# from: WebKitGTK
+msgid "Port"
+msgstr "Port"
+
+# from: WebKitGTK
+msgid "Print Backgrounds"
+msgstr "Tipărește fundalurile"
+
+# from: WebKitGTK
+msgid "Printer not found"
+msgstr "Nu s-a găsit imprimanta"
+
+# from: WebKitGTK
+msgid "Profile the WebCore instrumentation."
+msgstr "Analizați instrumentația WebCore."
+
+# from: WebKitGTK
+msgid "Profile the executed JavaScript."
+msgstr "Analizați codul JavaScript executat."
+
+# from: WebKitGTK
+msgid "Progress"
+msgstr "Progres"
+
+# from: WebKitGTK
+msgid "Protocol"
+msgstr "Protocol"
+
+# from: WebKitGTK
+msgid "RLE Right-to-left e_mbedding"
+msgstr "Încapsulare dreapta-spre-stânga RLE"
+
+# from: WebKitGTK
+msgid "RLM _Right-to-left mark"
+msgstr "Marcaj dreapta-spre-stânga RLM"
+
+# from: WebKitGTK
+msgid "RLO Right-to-left o_verride"
+msgstr "Suprascriere dreapta-spre-stânga RLO"
+
+# from: WebKitGTK
+msgid "Reason"
+msgstr "Motiv"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Recente"
+
+# from: WebKitGTK
+msgid "Recent searches"
+msgstr "Căutări recente"
+
+# from: WebKitGTK
+msgid "Reset"
+msgstr "Reinițializare"
+
+# from: WebKitGTK
+msgid "Resizable Text Areas"
+msgstr "Zone de text redimensionabile"
+
+# from: WebKitGTK
+msgid "Returns the @web_view's document title"
+msgstr "Returnează titlul documentului @webview"
+
+# from: WebKitGTK
+msgid "Returns the current URI of the contents displayed by the @web_view"
+msgstr "Returnează adresa curentă URI a conținutului afișat de @webview"
+
+# from: WebKitGTK
+msgid "Sa_ve Image As"
+msgstr "Salvează imaginea ca"
+
+# from: WebKitGTK
+msgid "Sans Serif Font Family"
+msgstr "Font de fonturi fără serife"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Căutare"
+
+# from: WebKitGTK
+msgid "Security Origin"
+msgstr "Originea securității"
+
+# from: WebKitGTK
+msgid "Select File"
+msgstr "Alegeți un fișier"
+
+# from: WebKitGTK
+msgid "Select Files"
+msgstr "Alegeți fișierele"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Selectează tot"
+
+# from: WebKitGTK
+msgid "Select multiple files"
+msgstr "Selectare multiplă de fișiere"
+
+# from: WebKitGTK
+msgid "Selected files"
+msgstr "Fișiere selectate"
+
+# from: WebKitGTK
+msgid "Serif Font Family"
+msgstr "Familie de fonturi cu serife"
+
+# from: WebKitGTK
+msgid "Server message:"
+msgstr "Mesaj de la server:"
+
+# from: GNOME Settings
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Stabilește"
+
+# from: WebKitGTK
+msgid "Settings"
+msgstr "Opțiuni"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Afișează comenzile"
+
+# from: WebKitGTK
+msgid "Size"
+msgstr "Mărime"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "Emoticoane și oameni"
+
+# from: WebKitGTK
+msgid "Spelling and _Grammar"
+msgstr "Ortografie și gramatică"
+
+# from: WebKitGTK
+msgid "Status"
+msgstr "Stare"
+
+# from: WebKitGTK
+msgid "Submit"
+msgstr "Trimitere"
+
+# from: WebKitGTK
+msgid "Suggested Filename"
+msgstr "Nume de fișier sugerat"
+
+# from: WebKitGTK
+msgid "Suggested filename"
+msgstr "Nume de fișier sugerat"
+
+# from: WebKitGTK
+msgid "Switch Video to _Fullscreen"
+msgstr "Comută redarea pe tot ecranul "
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "Simboluri"
+
+# from: WebKitGTK
+msgid "Tab key cycles through elements"
+msgstr "Tasta tab ciclează elementele"
+
+# from: WebKitGTK
+msgid "Target frame"
+msgstr "Cadru de destinație"
+
+# from: WebKitGTK
+msgid "The MIME type of the resource"
+msgstr "Tipul MIME al resursei"
+
+# from: WebKitGTK
+msgid "The SoupMessage that backs the request."
+msgstr "MessageSoup asociat cererii."
+
+# from: WebKitGTK
+msgid "The SoupMessage that backs the response."
+msgstr "MesageSoup asociat răspunsului."
+
+# from: WebKitGTK
+msgid "The URI for the favicon for the #WebKitWebView."
+msgstr "Adresa URI a iconiței de tip favicon pentru #WebKitWebView."
+
+# from: WebKitGTK
+msgid "The URI of a stylesheet that is applied to every page."
+msgstr "Adresa URI a unei foi de stiluri care este aplicată fiecărei pagini."
+
+# from: WebKitGTK
+msgid "The URI of the history item"
+msgstr "Adresa URI pentru elementul din istoric"
+
+# from: WebKitGTK
+msgid "The URI of the image that is part of the target that received the event, if any."
+msgstr "Adresa URI a imaginii care face parte din destinația ce a recepționat evenimentul, dacă există."
+
+# from: WebKitGTK
+msgid "The URI of the media that is part of the target that received the event, if any."
+msgstr "Adresa URI pentru materialul media care face parte din destinația ce a recepționat evenimentul, dacă există."
+
+# from: WebKitGTK
+msgid "The URI of the resource"
+msgstr "Adresa URI a resursei"
+
+# from: WebKitGTK
+msgid "The URI that is currently being inspected"
+msgstr "Adresa URI inspectată curent"
+
+# from: WebKitGTK
+msgid "The URI that was requested as the target for the navigation"
+msgstr "Adresa URI cerută ca destinație pentru navigare"
+
+# from: WebKitGTK
+msgid "The URI to which the request will be made."
+msgstr "Adresa URI la care se va realiza cererea."
+
+# from: WebKitGTK
+msgid "The URI to which the response will be made."
+msgstr "Adresa URI către care se va răspunde."
+
+# from: WebKitGTK
+msgid "The URI to which the target that received the event points, if any."
+msgstr "Adresa URI la care destinația a recepționat indicatorii de eveniment, dacă există."
+
+# from: WebKitGTK
+msgid "The User-Agent string used by WebKitGtk"
+msgstr "Șirul User-Agent folosit de către WebKitGtk"
+
+# from: WebKitGTK
+msgid "The Web View that renders the Web Inspector itself"
+msgstr "Vizualizarea web în care se randează Inspectorul Web"
+
+# from: WebKitGTK
+msgid "The absolute filename of the Web Storage database"
+msgstr "Numele complet de fișier al bazei de date Web Storage"
+
+# from: WebKitGTK
+msgid "The absolute path of the icon database folder"
+msgstr "Calea completă a directorului cu baza de date a iconițelor"
+
+# from: WebKitGTK
+msgid "The alternate title of the history item"
+msgstr "Titlul alternativ pentru elementul din istoric"
+
+# from: WebKitGTK
+msgid "The associated WebKitViewportAttributes instance"
+msgstr "Instanța asociată WebKitViewportAttributes"
+
+# from: WebKitGTK
+msgid "The associated WebKitWebInspector instance"
+msgstr "Instanța asociată WebKitWebInspector"
+
+# from: WebKitGTK
+msgid "The behavior mode to use in editing mode"
+msgstr "Modul de comportament folosit în modul de editare"
+
+# from: WebKitGTK
+msgid "The button used to click"
+msgstr "Butonul folosit pentru clic"
+
+# from: WebKitGTK
+msgid "The cumulative size of all web databases in the security origin"
+msgstr "Mărimea totală pentru toate bazele de date web în originea securității"
+
+# from: WebKitGTK
+msgid "The current URI of the contents displayed by the frame"
+msgstr "Adresa curentă URI a conținutului afișat în cadru"
+
+# from: WebKitGTK
+msgid "The current size of the Web Database database"
+msgstr "Mărimea curentă a bazei de date Web Database"
+
+# from: WebKitGTK
+msgid "The custom encoding of the web view"
+msgstr "Codarea personalizată pentru vizualizarea web"
+
+# from: WebKitGTK
+msgid "The default Cursive font family used to display text."
+msgstr "Familia implicită de fonturi cursive folosită pentru afișarea textului."
+
+# from: WebKitGTK
+msgid "The default Fantasy font family used to display text."
+msgstr "Familia implicită de fonturi fanteziste folosită pentru afișarea textului."
+
+# from: WebKitGTK
+msgid "The default Sans Serif font family used to display text."
+msgstr "Familia implicită de fonturi fără serife folosită pentru afișarea textului."
+
+# from: WebKitGTK
+msgid "The default Serif font family used to display text."
+msgstr "Familia implicită de fonturi cu serife folosită pentru afișarea textului."
+
+# from: WebKitGTK
+msgid "The default encoding of the web view"
+msgstr "Codarea implicită pentru vizualizarea web"
+
+# from: WebKitGTK
+msgid "The default encoding used to display text."
+msgstr "Codarea implicită folosită pentru afișarea textului."
+
+# from: WebKitGTK
+msgid "The default font family used to display monospace text."
+msgstr "Familia implicită de fonturi folosită pentru afișarea textului monospațiat."
+
+# from: WebKitGTK
+msgid "The default font family used to display text."
+msgstr "Familia implicită de fonturi folosită pentru afișarea textului."
+
+# from: WebKitGTK
+msgid "The default font size used to display monospace text."
+msgstr "Mărimea implicită a fontului pentru afișarea textului monospațiat."
+
+# from: WebKitGTK
+msgid "The default font size used to display text."
+msgstr "Mărimea implicită a fonturilor pentru afișarea textului."
+
+# from: WebKitGTK
+msgid "The destination URI where to save the file"
+msgstr "Destinația URI pentru salvarea fișierului"
+
+# from: WebKitGTK
+msgid "The device pixel ratio of the viewport."
+msgstr "Raportul de pixeli al vizualizării"
+
+# from: WebKitGTK
+msgid "The display name of the Web Storage database"
+msgstr "Numele de afișat al bazei de date Web Storage"
+
+# from: WebKitGTK
+msgid "The document title of the frame"
+msgstr "Titlul de document al cadrului"
+
+# from: WebKitGTK
+msgid "The expected size of the Web Database database"
+msgstr "Mărimea așteptată pentru baza de date Web Database"
+
+# from: WebKitGTK
+msgid "The filename suggested as default when saving"
+msgstr "Numele de fișier sugerat implicit la salvare"
+
+# from: WebKitGTK
+msgid "The filter currently associated with the request"
+msgstr "Filtrul asociat curent cu această cerere"
+
+# from: WebKitGTK
+msgid "The frame name of the resource"
+msgstr "Numele cadrului pentru această resursă"
+
+# from: WebKitGTK
+msgid "The height of the screen."
+msgstr "Înălțimea ecranului."
+
+# from: WebKitGTK
+msgid "The height of the viewport."
+msgstr "Înălțimea vizualizării."
+
+# from: WebKitGTK
+msgid "The height of the visible area."
+msgstr "Înălțimea ariei vizibile."
+
+# from: WebKitGTK
+msgid "The host of the security origin"
+msgstr "Gazda pentru originea securității"
+
+# from: WebKitGTK
+msgid "The initial scale of the viewport."
+msgstr "Scalarea inițială a vizualizării."
+
+# from: WebKitGTK
+msgid "The inner DOM node associated with the hit test result."
+msgstr "Nodul DOM intern asociat cu rezultatul testului hit."
+
+# from: WebKitGTK
+msgid "The length of the data already downloaded"
+msgstr "Mărimea datelor deja descărcate"
+
+# from: WebKitGTK
+msgid "The level of zoom of the content"
+msgstr "Nivelul de zoom pentru conținut"
+
+# from: WebKitGTK
+msgid "The list of MIME types associated with the request"
+msgstr "Lista tipurilor MIME asociate cu această cerere"
+
+# from: WebKitGTK
+msgid "The list of selected files associated with the request"
+msgstr "Lista fișierelor selectate asociată cu cererea"
+
+# from: WebKitGTK
+msgid "The list of targets this web view supports for clipboard copying"
+msgstr "Lista cu destinațiile din această vizualizare web pentru care există suport pentru copiere în clipboard"
+
+# from: WebKitGTK
+msgid "The list of targets this web view supports for clipboard pasting"
+msgstr "Lista cu destinațiile din această vizualizare web pentru care există suport pentru lipire din clipboard"
+
+# from: WebKitGTK
+msgid "The maximum scale of the viewport."
+msgstr "Scalare maximă a vizualizării."
+
+# from: WebKitGTK
+msgid "The minimum font size used to display text."
+msgstr "Mărimea minimă a fonturilor pentru afișarea textului."
+
+# from: WebKitGTK
+msgid "The minimum logical font size used to display text."
+msgstr "Mărimea minimă a fonturilor logice pentru afișare textului."
+
+# from: WebKitGTK
+msgid "The minimum scale of the viewport."
+msgstr "Scalare minimă a vizualizării."
+
+# from: WebKitGTK
+msgid "The name of the Web Database database"
+msgstr "Numele bazei de date Web Database"
+
+# from: WebKitGTK
+msgid "The name of the frame"
+msgstr "Numele cadrului"
+
+# from: WebKitGTK
+msgid "The network request for the URI that should be downloaded"
+msgstr "Cererea în rețea pentru adresa URI de descărcat"
+
+# from: WebKitGTK
+msgid "The network response for the URI that should be downloaded"
+msgstr "Răspunsul din rețea pentru adresa URI de descărcat"
+
+# from: WebKitGTK
+msgid "The number of dots per inch of the screen."
+msgstr "Numărul punctelor per inch al ecranului."
+
+# from: WebKitGTK
+msgid "The original URI of the history item"
+msgstr "Adresa originală URI pentru elementul din istoric"
+
+# from: WebKitGTK
+msgid "The path to where HTML5 Local Storage databases are stored."
+msgstr "Calea către baza de date HTML5 stocată local."
+
+# from: WebKitGTK
+msgid "The port of the security origin"
+msgstr "Portul pentru originea securității"
+
+# from: WebKitGTK
+msgid "The protocol of the security origin"
+msgstr "Protocolul pentru originea securității"
+
+# from: WebKitGTK
+msgid "The reason why this navigation is occurring"
+msgstr "Motivul pentru care se produce această navigare"
+
+# from: WebKitGTK
+msgid "The security origin of the database"
+msgstr "Originea securității bazei de date"
+
+# from: WebKitGTK
+msgid "The site %s:%i requests a username and password"
+msgstr "Site-ul %s:%i cere un nume de utilizator și o parolă"
+
+# from: WebKitGTK
+msgid "The suggested filename for the response."
+msgstr "Numele de fișier sugerat pentru răspuns."
+
+# from: WebKitGTK
+msgid "The target frame for the navigation"
+msgstr "Cadrul de destinație pentru navigare"
+
+# from: WebKitGTK
+msgid "The text encoding name of the resource"
+msgstr "Numele codării de text pentru această resursă"
+
+# from: WebKitGTK
+msgid "The time at which the history item was last visited"
+msgstr "Data la care a fost accesat ultima dată elementul din istoric"
+
+# from: WebKitGTK
+msgid "The title of the history item"
+msgstr "Titlul elementului din istoric"
+
+# from: WebKitGTK
+msgid "The total size of the file"
+msgstr "Mărimea totală a fișierului"
+
+# from: WebKitGTK
+msgid "The value by which the zoom level is changed when zooming in or out."
+msgstr "Valoarea cu care se schimbă nivelul zoomului când se mărește sau se micșorează zoomul."
+
+# from: WebKitGTK
+msgid "The web database quota of the security origin in bytes"
+msgstr "Cota bazei de date web pentru originea securității în bytes"
+
+# from: WebKitGTK
+msgid "The width of the screen."
+msgstr "Lățimea ecranului."
+
+# from: WebKitGTK
+msgid "The width of the viewport."
+msgstr "Lățimea vizualizării."
+
+# from: WebKitGTK
+msgid "The width of the visible area."
+msgstr "Lățimea ariei vizibile."
+
+# from: WebKitGTK
+msgid "The width of viewport that works well for most web pages designed for desktop."
+msgstr "Lățimea vizualizării potrivite pentru cele mai multe pagini concepute pentru desktop."
+
+# from: WebKitGTK
+msgid "The x coordinate of the event relative to the view's window."
+msgstr "Coordonata x a evenimentului relativ la fereastra vizualizării."
+
+# from: WebKitGTK
+msgid "The y coordinate of the event relative to the view's window."
+msgstr "Coordonata y a evenimentului relativ la fereastra vizualizării."
+
+# from: WebKitGTK
+msgid "This is a searchable index. Enter search keywords: "
+msgstr "Acesta este un index în care se pot face căutări. Introduceți cuvintele cheie de căutat:"
+
+# from: WebKitGTK
+msgid "Time:"
+msgstr "Timp:"
+
+# from: WebKitGTK
+msgid "Title"
+msgstr "Titlu"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "OK"
+
+# from: WebKitGTK
+msgid "Toggle Media _Loop Playback"
+msgstr "Comută repetarea redării multimedia"
+
+# from: WebKitGTK
+msgid "Total Size"
+msgstr "Mărime totală"
+
+# from: WebKitGTK
+msgid "Transparent"
+msgstr "Transparent"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "Călătorie și locuri"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "Încercați o altă căutare"
+
+# from: WebKitGTK
+msgid "URI"
+msgstr "URI"
+
+# from: WebKitGTK
+msgid "URL cannot be shown"
+msgstr "Nu se poate afișa adresa URL"
+
+# from: WebKitGTK
+msgid "Unacceptable TLS certificate"
+msgstr "Certificat TLS de neacceptat"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Aliniere stânga"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Aliniere dreapta"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Aldin"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Centru"
+
+# from: Xfce libxfce4ui
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Creează o legătură"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Taie"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Șterge"
+
+# from: GNOME Shell
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "Trage"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Formatare"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Indentare"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Cursiv"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "Distribuire"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Contur"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Lipește"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Remove Background"
+msgstr "Elimină fundalul"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Setează culoarea fundalului"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Indice inferior"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Indice superior"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Tastare"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Subliniat"
+
+# from: Xfce thunar
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "Dezlegare(elimină legătura)"
+
+# from: WebKitGTK
+msgid "Unknown"
+msgstr "Nu se cunoaște"
+
+# from: WebKitGTK
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Nu se cunoaște"
+
+# from: WebKitGTK
+msgid "User Agent"
+msgstr "Agent de utilizator"
+
+# from: WebKitGTK
+msgid "User Scalable"
+msgstr "Scalabil de către utilizator"
+
+# from: WebKitGTK
+msgid "User Stylesheet URI"
+msgstr "Adresa URI pentru foaia de stiluri a utilizatorului"
+
+# from: WebKitGTK
+msgid "User cancelled the download"
+msgstr "Utilizatorul a renunțat la descărcare"
+
+# from: WebKitGTK
+msgid "Username:"
+msgstr "Nume de utilizator:"
+
+# from: WebKitGTK
+msgid "Valid"
+msgstr "Validă"
+
+# from: WebKitGTK
+msgid "Vertical Scrollbar Policy"
+msgstr "Reguli pentru bara de derulare verticală"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Ieși din modul ecran complet"
+
+# from: WebKitGTK
+msgid "Viewport Attributes"
+msgstr "Atribute viewport"
+
+# from: WebKitGTK
+msgid "Web Database Quota"
+msgstr "Cota bazei de date web"
+
+# from: WebKitGTK
+msgid "Web Database Usage"
+msgstr "Utilizarea bazei de date web"
+
+# from: WebKitGTK
+msgid "Web Inspector"
+msgstr "Inspector Web"
+
+# from: WebKitGTK
+msgid "Web View"
+msgstr "Vizualizare web"
+
+# from: WebKitGTK
+msgid "WebKit prefetches domain names"
+msgstr "WebKit rezolvă anticipat numele"
+
+# from: WebKitGTK
+msgid "Whether <a ping> should be able to send pings"
+msgstr "Specifică dacă se pot trimite pinguri prin <a ping>"
+
+# from: WebKitGTK
+msgid "Whether Java Applet support through <applet> should be enabled"
+msgstr "Specifică dacă e activat suportul pentru aplicații Java înglobate prin <applet>"
+
+# from: WebKitGTK
+msgid "Whether JavaScript can access Clipboard"
+msgstr "Specifică dacă JavaScript poate accesa clipboardul"
+
+# from: WebKitGTK
+msgid "Whether JavaScript can open windows automatically"
+msgstr "Specifică dacă JavaScript poate deschide automat ferestre"
+
+# from: WebKitGTK
+msgid "Whether Media Stream should be enabled"
+msgstr "Specifică dacă se activează streamingul media"
+
+# from: WebKitGTK
+msgid "Whether WebAudio content should be handled"
+msgstr "Specifică dacă se deschide conținutul WebAudio"
+
+# from: WebKitGTK
+msgid "Whether WebGL content should be rendered"
+msgstr "Specifică dacă se va randa conținutul WebGL."
+
+# from: WebKitGTK
+msgid "Whether WebKit prefetches domain names"
+msgstr "Specifică dacă WebKit rezolvă anticipat numele de domenii"
+
+# from: WebKitGTK
+msgid "Whether accelerated compositing should be enabled"
+msgstr "Specifică dacă se activează compoziționarea accelerată"
+
+# from: WebKitGTK
+msgid "Whether background images should be printed."
+msgstr "Specifică dacă imaginile de fundal trebuie tipărite."
+
+# from: WebKitGTK
+msgid "Whether content can be modified by the user"
+msgstr "Specifică dacă poate fi modificat conținutul de către utilizator"
+
+# from: WebKitGTK
+msgid "Whether content has a transparent background"
+msgstr "Specifică dacă conținutul are un fundal transparent"
+
+# from: WebKitGTK
+msgid "Whether media playback allows inline"
+msgstr "Specifică dacă redarea multimedia se face în cadrul paginii"
+
+# from: WebKitGTK
+msgid "Whether media playback requires user gesture"
+msgstr "Specifică dacă redarea multimedia necesită intervenția utilizatorului"
+
+# from: WebKitGTK
+msgid "Whether non-HTTPS resources can display on HTTPS pages."
+msgstr "Specifică dacă se vor afișa resursele non-HTTPS în paginile HTTPS."
+
+# from: WebKitGTK
+msgid "Whether non-HTTPS resources can run on HTTPS pages."
+msgstr "Specifică dacă se vor executa resursele non-HTTPS în paginile HTTPS."
+
+# from: WebKitGTK
+msgid "Whether text areas are resizable."
+msgstr "Specifică dacă zonele de text sunt redimensionabile."
+
+# from: WebKitGTK
+msgid "Whether the Mozilla style API should be enabled."
+msgstr "Specifică dacă se activează suportul pentru API-ul Mozilla pentru pagini pe tot ecranul."
+
+# from: WebKitGTK
+msgid "Whether the file chooser should allow selecting multiple files"
+msgstr "Specifică dacă selectorul de fișiere permite selectarea mai multor fișiere"
+
+# from: WebKitGTK
+msgid "Whether the full content is scaled when zooming"
+msgstr "Specifică dacă se scalează tot conținutul când se face zoom"
+
+# from: WebKitGTK
+msgid "Whether the page cache should be used"
+msgstr "Specifică dacă se folosește un cache pentru pagini"
+
+# from: WebKitGTK
+msgid "Whether the plugin is enabled"
+msgstr "Specifică dacă modulul este activat"
+
+# from: WebKitGTK
+msgid "Whether the tab key cycles through elements on the page."
+msgstr "Specifică dacă tasta Tab ciclează elementele din pagină."
+
+# from: WebKitGTK
+msgid "Whether to allow universal access from file URIs"
+msgstr "Specifică dacă se permite accesul universal de la URI-urile de tip file://"
+
+# from: WebKitGTK
+msgid "Whether to enable DOM paste"
+msgstr "Specifică dacă se activează lipirea DOM din clipboard"
+
+# from: WebKitGTK
+msgid "Whether to enable Frame Flattening"
+msgstr "Specifică dacă se activează o afișare optimizată a cadrelor pentru ecrane tactile"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 Local Storage support"
+msgstr "Specifică dacă se activează suportul pentru stocare locală HTML5"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 database support"
+msgstr "Specifică dacă se activează suportul pentru baze de date HTML5"
+
+# from: WebKitGTK
+msgid "Whether to enable Spatial Navigation"
+msgstr "Specifică dacă se activează navigarea spațială"
+
+# from: WebKitGTK
+msgid "Whether to enable accessibility enhanced keyboard navigation"
+msgstr "Specifică dacă se activează o accesibilitate îmbunătățită pentru navigarea cu tastatura "
+
+# from: WebKitGTK
+msgid "Whether to enable offline web application cache"
+msgstr "Specifică dacă se activează un cache pentru funcționarea offline a aplicațiilor web deconectate"
+
+# from: WebKitGTK
+msgid "Whether to enable smooth scrolling"
+msgstr "Specifică dacă se activează derularea cu efect"
+
+# from: WebKitGTK
+msgid "Whether to enable the XSS auditor"
+msgstr "Specifică dacă se activează auditorul XSS"
+
+# from: WebKitGTK
+msgid "Width"
+msgstr "Lățime"
+
+# from: WebKitGTK
+msgid "X coordinate"
+msgstr "Coordonată x"
+
+# from: WebKitGTK
+msgid "Y coordinate"
+msgstr "Coordonată y"
+
+# from: WebKitGTK
+msgid "ZWJ Zero width _joiner"
+msgstr "Legătură de lungime zero ZWJ"
+
+# from: WebKitGTK
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "Non-legătură de lungime zero ZWNJ"
+
+# from: WebKitGTK
+msgid "ZWS _Zero width space"
+msgstr "Spațiu de lungime zero ZWS"
+
+# from: WebKitGTK
+msgid "Zoom Stepping Value"
+msgstr "Valoare pentru pasul de zoom"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Zoom doar pe text"
+
+# from: WebKitGTK
+msgid "Zoom level"
+msgstr "Nivel de zoom"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Mărime reală"
+
+# from: GNOME Settings
+msgid "_Authenticate"
+msgstr "Autentificare"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Înapoi"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Aldin"
+
+# from: GTK 3
+msgid "_Cancel"
+msgstr "Anulează"
+
+# from: WebKitGTK
+msgid "_Check Document Now"
+msgstr "Verifică acum documentul"
+
+# from: WebKitGTK
+msgid "_Clear recent searches"
+msgstr "Golește căutările recente"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Închide"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Copiază"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Șterge"
+
+# from: WebKitGTK
+msgid "_Download Linked File"
+msgstr "Descarcă fișierul din link"
+
+# from: WebKitGTK
+msgid "_Font"
+msgstr "Font"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Înainte"
+
+# from: WebKitGTK
+msgid "_Hide Spelling and Grammar"
+msgstr "Ascunde verificările de ortografie și gramatică"
+
+# from: WebKitGTK
+msgid "_Ignore Spelling"
+msgstr "Nu verifica ortografia"
+
+# from: WebKitGTK
+msgid "_Insert Unicode Control Character"
+msgstr "Introduceți un caracter de control Unicode"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Cursiv"
+
+# from: WebKitGTK
+msgid "_Learn Spelling"
+msgstr "Învață ortografia"
+
+# from: WebKitGTK
+msgid "_Look Up in Dictionary"
+msgstr "Caută în dicționar"
+
+# from: WebKitGTK
+msgid "_Mute"
+msgstr "Silențios"
+
+# from: LibreOffice
+msgid "_Next Page"
+msgstr "Pagina următoare"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "OK"
+
+# from: WebKitGTK
+msgid "_Open Link"
+msgstr "Deschide linkul"
+
+# from: WebKitGTK
+msgid "_Outline"
+msgstr "Contur"
+
+# from: GTK 3
+msgid "_Password"
+msgstr "Parolă"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Lipește"
+
+# from: WebKitGTK
+msgid "_Pause"
+msgstr "Pauză"
+
+# from: WebKitGTK
+msgid "_Play"
+msgstr "Redă"
+
+# from: LibreOffice
+msgid "_Previous Page"
+msgstr "Pagina precedentă"
+
+# from: WebKitGTK
+msgid "_Reload"
+msgstr "Reîncarcă"
+
+# from: WebKitGTK
+msgid "_Remember password"
+msgstr "Reține parola"
+
+# from: WebKitGTK
+msgid "_Search the Web"
+msgstr "Caută pe net"
+
+# from: WebKitGTK
+msgid "_Show Spelling and Grammar"
+msgstr "Afișează verificările de ortografie și gramatică"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Stop"
+
+# from: WebKitGTK
+msgid "_Toggle Media Controls"
+msgstr "Comută controalele media"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Subliniat"
+
+# from: GTK 3
+msgid "_Username"
+msgstr "Nume de utilizator"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Mărește"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Micșorează"
+
+# from: WebKitGTK
+msgid "activate"
+msgstr "activați"
+
+# from: WebKitGTK
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "Trimitere"
+
+# from: WebKitGTK
+msgid "audio element controller"
+msgstr "controler de element audio"
+
+# from: WebKitGTK
+msgid "audio element playback controls and status display"
+msgstr "controale de redare audio și afișarea stării"
+
+# from: WebKitGTK
+msgid "back 30 seconds"
+msgstr "înapoi cu 30 de secunde"
+
+# from: WebKitGTK
+msgid "begin playback"
+msgstr "pornește redarea"
+
+# from: WebKitGTK
+msgid "check"
+msgstr "bifați"
+
+# from: WebKitGTK
+msgid "current movie status"
+msgstr "starea materialului în redare"
+
+# from: WebKitGTK
+msgid "current movie time in seconds"
+msgstr "timpul redat, în secunde"
+
+# from: WebKitGTK
+msgid "definition"
+msgstr "definiție"
+
+# from: WebKitGTK
+msgid "description"
+msgstr "descriere"
+
+# from: WebKitGTK
+msgid "elapsed time"
+msgstr "timp scurs"
+
+# from: WebKitGTK
+msgid "enter fullscreen"
+msgstr "pe tot ecranul"
+
+# from: WebKitGTK
+msgid "exit fullscreen"
+msgstr "mărime normală"
+
+# from: WebKitGTK
+msgid "fast forward"
+msgstr "derulare înainte"
+
+# from: WebKitGTK
+msgid "fast reverse"
+msgstr "derulare înapoi"
+
+# from: WebKitGTK
+msgid "footer"
+msgstr "notă de subsol"
+
+# from: WebKitGTK
+msgid "hide closed captions"
+msgstr "ascunde subtitrarea"
+
+# from: WebKitGTK
+msgid "indefinite time"
+msgstr "timp nedefinit"
+
+# from: WebKitGTK
+msgid "jump"
+msgstr "salt"
+
+# from: WebKitGTK
+msgid "media controls"
+msgstr "controale media"
+
+# from: Gnumeric
+msgid "minutes"
+msgstr "minute"
+
+# from: WebKitGTK
+msgid "movie time"
+msgstr "durata filmului"
+
+# from: WebKitGTK
+msgid "movie time scrubber"
+msgstr "bară de progres în redare"
+
+# from: WebKitGTK
+msgid "movie time scrubber thumb"
+msgstr "glisorul barei de progres în redare"
+
+# from: WebKitGTK
+msgid "mute"
+msgstr "fără sunet"
+
+# from: WebKitGTK
+msgid "mute audio tracks"
+msgstr "nu reda sunetul"
+
+# from: WebKitGTK
+msgid "number of seconds of movie remaining"
+msgstr "timpul de redat, în secunde"
+
+# from: GTK 3
+msgid "output"
+msgstr "ieșire"
+
+# from: WebKitGTK
+msgid "pattern mismatch"
+msgstr "nepotrivire de model"
+
+# from: WebKitGTK
+msgid "pause"
+msgstr "pauză"
+
+# from: WebKitGTK
+msgid "pause playback"
+msgstr "pune pauză redării"
+
+# from: WebKitGTK
+msgid "play"
+msgstr "redare"
+
+# from: WebKitGTK
+msgid "press"
+msgstr "apăsați"
+
+# from: WebKitGTK
+msgid "range overflow"
+msgstr "valoare peste limită"
+
+# from: WebKitGTK
+msgid "range underflow"
+msgstr "valoare sub limită"
+
+# from: WebKitGTK
+msgid "remaining time"
+msgstr "timp rămas"
+
+# from: WebKitGTK
+msgid "return streaming movie to real time"
+msgstr "revino la redarea în timp real"
+
+# from: WebKitGTK
+msgid "return to realtime"
+msgstr "revenire la redarea în timp real"
+
+# from: Geany
+msgid "seconds"
+msgstr "secunde"
+
+# from: WebKitGTK
+msgid "seek movie back 30 seconds"
+msgstr "derulează înapoi cu 30 de secunde"
+
+# from: WebKitGTK
+msgid "seek quickly back"
+msgstr "derulare rapidă înapoi"
+
+# from: WebKitGTK
+msgid "seek quickly forward"
+msgstr "derulare rapidă înainte"
+
+# from: WebKitGTK
+msgid "select"
+msgstr "alegeți"
+
+# from: WebKitGTK
+msgid "show closed captions"
+msgstr "arată subtitrarea"
+
+# from: WebKitGTK
+msgid "start displaying closed captions"
+msgstr "începe afișarea subtitrării"
+
+# from: WebKitGTK
+msgid "status"
+msgstr "stare"
+
+# from: WebKitGTK
+msgid "step mismatch"
+msgstr "granularitate nepotrivită"
+
+# from: WebKitGTK
+msgid "stop displaying closed captions"
+msgstr "oprește afișarea subtitrării"
+
+# from: WebKitGTK
+msgid "term"
+msgstr "termen"
+
+# from: WebKitGTK
+msgid "timeline slider thumb"
+msgstr "glisor de progres în redare"
+
+# from: WebKitGTK
+msgid "too long"
+msgstr "prea lung"
+
+# from: WebKitGTK
+msgid "type mismatch"
+msgstr "nepotrivire de tip"
+
+# from: WebKitGTK
+msgid "uncheck"
+msgstr "debifați"
+
+# from: WebKitGTK
+msgid "unmute"
+msgstr "cu sunet"
+
+# from: WebKitGTK
+msgid "unmute audio tracks"
+msgstr "redă sunetul"
+
+# from: WebKitGTK
+msgid "user-scalable"
+msgstr "user-scalable"
+
+# from: WebKitGTK
+msgid "valid"
+msgstr "validă"
+
+# from: WebKitGTK
+msgid "value missing"
+msgstr "valoare lipsă"
+
+# from: WebKitGTK
+msgid "video element controller"
+msgstr "controler de element video"
+
+# from: WebKitGTK
+msgid "video element playback controls and status display"
+msgstr "controale de redare video și afișarea stării"

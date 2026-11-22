@@ -1,0 +1,518 @@
+# wpe (WPE) in cy: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cy\n"
+
+# from: GTK 3
+msgid "(None)"
+msgstr "(Dim)"
+
+# from: LibreOffice
+msgid "Authentication Required"
+msgstr "Mae Angen Dilysiad"
+
+# from: LibreOffice
+msgid "Body"
+msgstr "Corff"
+
+# from: LibreOffice
+msgid "Button"
+msgstr "Botwm"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Diddymu"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Cyd-destun"
+
+# from: GNOME Settings
+msgid "Controls"
+msgstr "Rheolyddion"
+
+# from: LibreOffice
+msgid "Cop_y Image"
+msgstr "Copïo Delwedd"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Copïo'r Ddolen"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Torri"
+
+# from: KDE Frameworks
+msgid "Default"
+msgstr "Rhagosodol"
+
+# from: KDE KIO
+msgid "Destination"
+msgstr "Cyrchfan"
+
+# from: KDE KIO
+msgid "Details"
+msgstr "Manylion"
+
+# from: Debian apt
+msgid "Done"
+msgstr " Wedi Gorffen"
+
+# from: Firefox
+msgid "Enabled"
+msgstr "Galluogi"
+
+# from: LibreOffice
+msgid "Encoding"
+msgstr "Amgodio"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Mynd i Sgrin Lawn"
+
+# from: LibreOffice
+msgid "Flags"
+msgstr "Baneri"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "Sgrin Lawn"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Geometreg"
+
+# from: KDE Frameworks
+msgid "Go"
+msgstr "Mynd"
+
+# from: LibreOffice
+msgid "Height"
+msgstr "Uchder"
+
+# from: KDE KIO
+msgid "Hide"
+msgstr "%Cuddio"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Cuddio Rheolydd"
+
+# from: Xfce libxfce4ui
+msgid "ID"
+msgstr "Rhif adnabod"
+
+# from: GTK 3
+msgid "Input _Methods"
+msgstr "Moddau Mewnbwn"
+
+# from: GTK 3
+msgid "LRE Left-to-right _embedding"
+msgstr "LRE Ymgorffori chwith-i'r-dde"
+
+# from: GTK 3
+msgid "LRM _Left-to-right mark"
+msgstr "LRM Mark chwith-i'r-dde"
+
+# from: GTK 3
+msgid "LRO Left-to-right _override"
+msgstr "LRO Gwrthweithred chwith-i'r-dde"
+
+# from: LibreOffice
+msgid "Loading..."
+msgstr "Yn llwytho..."
+
+# from: LibreOffice
+msgid "Loading…"
+msgstr "Yn llwytho..."
+
+# from: Firefox
+msgid "Loop"
+msgstr "Cylchu"
+
+# from: GTK 3
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Anhysbys"
+
+# from: GTK 3
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Anhysbys"
+
+# from: GTK 3
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Anhysbys"
+
+# from: LibreOffice
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Awto"
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Diffodd"
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Diffodd"
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Ymlaen"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Enw"
+
+# from: LibreOffice
+msgid "Off"
+msgstr "Diffodd"
+
+# from: Firefox
+msgid "Open Link in New _Window"
+msgstr "Agor Dolen mewn Ffenestr Newydd"
+
+# from: Firefox
+msgid "Open _Frame in New Window"
+msgstr "Agor Ffrâm mewn Ffenestr Newydd"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Diddymwyd y weithred"
+
+# from: GTK 3
+msgid "PDF _Pop directional formatting"
+msgstr "PDF Popio fformadu cyfeiriadol"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Gosodiad Tudalen"
+
+# from: LibreOffice
+msgid "Parameters"
+msgstr "Paramedrau"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Cyfrinair:"
+
+# from: GTK 3
+msgid "Pause"
+msgstr "Seibio"
+
+# from: GTK 3
+msgid "Play"
+msgstr "Chwarae"
+
+# from: LibreOffice
+msgid "Progress"
+msgstr "Cynnydd"
+
+# from: GTK 3
+msgid "RLE Right-to-left e_mbedding"
+msgstr "RLE Ymgorffori dde-i'r-chwith"
+
+# from: GTK 3
+msgid "RLM _Right-to-left mark"
+msgstr "RLM Marc dde-i'r-chwith"
+
+# from: GTK 3
+msgid "RLO Right-to-left o_verride"
+msgstr "RLO Gwrthweithred dde-i'r-chwith"
+
+# from: KDE KIO
+msgid "Recent"
+msgstr "Diweddar"
+
+# from: Firefox
+msgid "Recent searches"
+msgstr "Chwilio diweddar"
+
+# from: KDE Frameworks
+msgid "Reset"
+msgstr "Ail-osod"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Chwilio"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Dewis Popeth"
+
+# from: KDE Frameworks
+msgid "Settings"
+msgstr "Gosodiadau"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Dangos Rheolydd"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Maint"
+
+# from: GTK 3
+msgid "Status"
+msgstr "Statws"
+
+# from: LibreOffice
+msgid "Symbols"
+msgstr "Symbolau"
+
+# from: LibreOffice
+msgid "Title"
+msgstr "Teitl"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "Iawn"
+
+# from: LibreOffice
+msgid "Transparent"
+msgstr "Tryloyw"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Alinio i'r Chwith"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Alinio i'r Dde"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Bras"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Canoli"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Torri"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Dileu"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Fformatio"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Mewnoliad"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Italigau"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Amlinell"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Gludo"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Isysgrif"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Uwchysgrif"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Tanlinellu"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Anhysbys"
+
+# from: GTK 3
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Anhysbys"
+
+# from: LibreOffice
+msgid "User Agent"
+msgstr "Asiant Defnyddiwr"
+
+# from: KDE KIO
+msgid "Username:"
+msgstr "Enw defnyddiwr:"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Gadael y Sgrin Lawn"
+
+# from: LibreOffice
+msgid "Width"
+msgstr "Lled"
+
+# from: GTK 3
+msgid "ZWJ Zero width _joiner"
+msgstr "ZWJ Ymunydd lled sero"
+
+# from: GTK 3
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "ZWNJ Nid-ymunydd lled sero"
+
+# from: GTK 3
+msgid "ZWS _Zero width space"
+msgstr "ZWS Bwlch lled sero"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Dim ond Chwyddo'r Testun"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Maint Gwirioneddol"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Yn Ôl"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Bras"
+
+# from: GTK 3
+msgid "_Cancel"
+msgstr "Diddymu"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Cau"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Copïo"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Dileu"
+
+# from: GTK 3
+msgid "_Font"
+msgstr "Ffont"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Ymlaen"
+
+# from: GTK 3
+msgid "_Insert Unicode Control Character"
+msgstr "Mewnosod Nod Rheoli Unicode"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Italig"
+
+# from: LibreOffice
+msgid "_Mute"
+msgstr "Tewi"
+
+# from: KDE Frameworks
+msgid "_Next Page"
+msgstr "Tudalen Nesaf"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "Iawn"
+
+# from: GTK 3
+msgid "_Open Link"
+msgstr "Agor y Cyswllt"
+
+# from: LibreOffice
+msgid "_Outline"
+msgstr "Amlinell"
+
+# from: LibreOffice
+msgid "_Password"
+msgstr "Cyfrinair"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Gludo"
+
+# from: GTK 3
+msgid "_Pause"
+msgstr "Seibio"
+
+# from: GTK 3
+msgid "_Play"
+msgstr "Chwarae"
+
+# from: KDE Frameworks
+msgid "_Previous Page"
+msgstr "Tudalen Diwethaf"
+
+# from: KDE KIO
+msgid "_Reload"
+msgstr "Adlwytho"
+
+# from: LibreOffice
+msgid "_Remember password"
+msgstr "Cofio cyfrinair"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Aros"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Tanlinellu"
+
+# from: Firefox
+msgid "_Username"
+msgstr "Enw Defnyddiwr"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Chwyddo"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Crebachu"
+
+# from: GNOME Settings
+msgid "milliseconds"
+msgstr "milfedau o eiliadau"
+
+# from: GNOME Settings
+msgid "minutes"
+msgstr "munud"
+
+# from: GNOME Settings
+msgid "seconds"
+msgstr "eiliadau"

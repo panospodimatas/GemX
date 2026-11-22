@@ -1,0 +1,296 @@
+# wpe (WPE) in lb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lb\n"
+
+# from: LibreOffice
+msgid "Button"
+msgstr "Knäppchen"
+
+# from: LibreOffice
+msgid "Cancel"
+msgstr "Ofbriechen"
+
+# from: Geany
+msgid "Cu_t"
+msgstr "Ausschneiden"
+
+# from: LibreOffice
+msgid "Default"
+msgstr "Standard"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Vollbildmodus"
+
+# from: Geany
+msgid "Fullscreen"
+msgstr "Vollbildschierm"
+
+# from: KDE Frameworks
+msgid "Go"
+msgstr "Goen"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Endlosschläif"
+
+# from: LibreOffice
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Onbekannt"
+
+# from: LibreOffice
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Onbekannt"
+
+# from: LibreOffice
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Onbekannt"
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Aus"
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Aus"
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Un"
+
+# from: LibreOffice
+msgid "Name"
+msgstr "Numm"
+
+# from: LibreOffice
+msgid "Off"
+msgstr "Aus"
+
+# from: Firefox
+msgid "Open Link in New _Window"
+msgstr "Link an enger neier Fënster opmaachen"
+
+# from: Geany
+msgid "Page Setup"
+msgstr "Saitenastellungen"
+
+# from: LibreOffice
+msgid "Password:"
+msgstr "Passwuert:"
+
+# from: Firefox
+msgid "Pause"
+msgstr "Paus"
+
+# from: LibreOffice
+msgid "Play"
+msgstr "Liesen"
+
+# from: KDE Frameworks
+msgid "Reset"
+msgstr "Zerécksetzen"
+
+# from: Geany
+msgid "Search"
+msgstr "Sichen"
+
+# from: Geany
+msgid "Select File"
+msgstr "Fichier wielen"
+
+# from: Geany
+msgid "Select _All"
+msgstr "Alles Auswielen"
+
+# from: Geany
+msgid "Settings"
+msgstr "Astellungen"
+
+# from: LibreOffice
+msgid "Size"
+msgstr "Gréisst"
+
+# from: Geany
+msgid "Status"
+msgstr "Status"
+
+# from: Geany
+msgid "Symbols"
+msgstr "Symboler"
+
+# from: LibreOffice
+msgid "Title"
+msgstr "Titel"
+
+# from: LibreOffice
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "OK"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Lénks ausriichten"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Riets ausriichten"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Fett"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Mëtt"
+
+# from: Geany
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Ausschneiden"
+
+# from: KDE Frameworks
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Läschen"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Konturen"
+
+# from: Geany
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Afügen"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Ënnerstrach"
+
+# from: LibreOffice
+msgid "Unknown"
+msgstr "Onbekannt"
+
+# from: LibreOffice
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Onbekannt"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Vollbild zoumaachen"
+
+# from: KDE Frameworks
+msgid "_Back"
+msgstr "Zeréck"
+
+# from: LibreOffice
+msgid "_Bold"
+msgstr "Fett"
+
+# from: LibreOffice
+msgid "_Cancel"
+msgstr "Ofbriechen"
+
+# from: Geany
+msgid "_Close"
+msgstr "Zoumaachen"
+
+# from: Geany
+msgid "_Copy"
+msgstr "Kopéieren"
+
+# from: KDE Frameworks
+msgid "_Delete"
+msgstr "Läschen"
+
+# from: LibreOffice
+msgid "_Font"
+msgstr "Schrëft"
+
+# from: KDE Frameworks
+msgid "_Forward"
+msgstr "No Vir"
+
+# from: LibreOffice
+msgid "_Italic"
+msgstr "Kursiv"
+
+# from: KDE Frameworks
+msgid "_Next Page"
+msgstr "Nächst Säit"
+
+# from: LibreOffice
+msgid "_OK"
+msgstr "OK"
+
+# from: Firefox
+msgid "_Open Link"
+msgstr "Link opmaachen"
+
+# from: LibreOffice
+msgid "_Outline"
+msgstr "Konturen"
+
+# from: Ubuntu Ubiquity
+msgid "_Password"
+msgstr "Passwuert"
+
+# from: Geany
+msgid "_Paste"
+msgstr "Afügen"
+
+# from: Firefox
+msgid "_Pause"
+msgstr "Paus"
+
+# from: LibreOffice
+msgid "_Play"
+msgstr "Liesen"
+
+# from: KDE Frameworks
+msgid "_Previous Page"
+msgstr "Säit virdrunn"
+
+# from: Geany
+msgid "_Reload"
+msgstr "Nei lueden"
+
+# from: LibreOffice
+msgid "_Remember password"
+msgstr "Passwuert verhalen"
+
+# from: Firefox
+msgid "_Stop"
+msgstr "Stopp"
+
+# from: LibreOffice
+msgid "_Underline"
+msgstr "Ënnerstrach"
+
+# from: Geany
+msgid "_Zoom In"
+msgstr "Eran zoomen"
+
+# from: Geany
+msgid "_Zoom Out"
+msgstr "Eraus zoomen"
+
+# from: Geany
+msgid "seconds"
+msgstr "sekonnen"

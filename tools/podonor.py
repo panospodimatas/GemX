@@ -99,9 +99,11 @@ def nplurals(entries):
     return None
 
 
-def donor_tables(ll, extra):
+def donor_tables(ll, extra, first=()):
+    """the donors' tables for language ll: first's (LL, LABEL, PATH) before all (a program's own sibling's: WebKitGTK
+    for WPE), then tools/pkg.py's sources, then extra's"""
     import pkg
-    tabs = []
+    tabs = [(label, p) for e_ll, label, p in first if e_ll == ll and os.path.exists(p)]
     for name, label in DONORS:
         try:
             src = pkg.unpack(name)

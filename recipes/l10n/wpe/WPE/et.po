@@ -1,0 +1,1403 @@
+# wpe (WPE) in et: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: et\n"
+
+# from: WebKitGTK
+msgid " files"
+msgstr " faili"
+
+# from: WebKitGTK
+msgid "(None)"
+msgstr "(Puudub)"
+
+# from: WebKitGTK
+msgid "A bitmask representing the state of the modifier keys"
+msgstr "Muuteklahvide olekut esindav bitimask"
+
+# from: GNOME Shell
+msgid "Activities"
+msgstr "Tegevused"
+
+# from: WebKitGTK
+msgid "Alternate Title"
+msgstr "Alternatiivne pealkiri"
+
+# from: GNOME Settings
+msgid "Authentication Required"
+msgstr "Autentimine on vajalik"
+
+# from: WebKitGTK
+msgid "Auto Load Images"
+msgstr "Automaatne piltide laadimine"
+
+# from: WebKitGTK
+msgid "Auto Resize Window"
+msgstr "Akna suuruse automaatne muutmine"
+
+# from: WebKitGTK
+msgid "Auto Shrink Images"
+msgstr "Piltide automaatne vähendamine"
+
+# from: WebKitGTK
+msgid "Automatically resize the toplevel window when a page requests it"
+msgstr "Automaatne ülemtaseme akna suuruse muutmine lehepoolsel päringul"
+
+# from: WebKitGTK
+msgid "Automatically shrink standalone images to fit."
+msgstr "Pildid vähendatakse automaatselt sobivaks."
+
+# from: WebKitGTK
+msgid "Button"
+msgstr "Nupp"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Loobu"
+
+# from: WebKitGTK
+msgid "Check Spelling While _Typing"
+msgstr "Õigekirjakontroll sisestamise ajal"
+
+# from: WebKitGTK
+msgid "Check _Grammar With Spelling"
+msgstr "Õigekirja ja grammatika kontrollimine"
+
+# from: WebKitGTK
+msgid "Choose File"
+msgstr "Vali fail"
+
+# from: WebKitGTK
+msgid "Comma separated list of languages to use for spell checking"
+msgstr "Komadega eraldatud loend õigekirja kontrollimisel kasutatavatest keeltest"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Kontekstist"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Juhtelemendid"
+
+# from: WebKitGTK
+msgid "Cop_y Image"
+msgstr "Kopeeri pilt"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Kopeeri link"
+
+# from: WebKitGTK
+msgid "Copy Link Loc_ation"
+msgstr "Kopeeri lingi asukoht"
+
+# from: WebKitGTK
+msgid "Copy target list"
+msgstr "Kopeerimisoperatsiooni sihtkohtade loend"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Lõika"
+
+# from: WebKitGTK
+msgid "Current Size"
+msgstr "Hetkesuurus"
+
+# from: WebKitGTK
+msgid "Cursive Font Family"
+msgstr "Kursiivne kirjaperekond"
+
+# from: WebKitGTK
+msgid "Custom Encoding"
+msgstr "Kohandatud kodeering"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Muutmise kuupäev"
+
+# from: Geany
+msgid "Default"
+msgstr "Vaikimisi"
+
+# from: WebKitGTK
+msgid "Default Encoding"
+msgstr "Vaikimisi kodeering"
+
+# from: WebKitGTK
+msgid "Default Font Family"
+msgstr "Vaikimisi kirjaperekond"
+
+# from: WebKitGTK
+msgid "Default Font Size"
+msgstr "Vaikimisi kirjasuurus"
+
+# from: WebKitGTK
+msgid "Default Monospace Font Size"
+msgstr "Vaikimisi püsisammuga kirja suurus"
+
+# from: KDE KIO
+msgid "Destination"
+msgstr "Sihtfail"
+
+# from: WebKitGTK
+msgid "Destination URI"
+msgstr "Sihtkoha URI"
+
+# from: KDE Frameworks
+msgid "Details"
+msgstr "Üksikasjad"
+
+# from: WebKitGTK
+msgid "Determines the current policy for the horizontal scrollbar of the frame."
+msgstr "Määrab raami horisontaalse kerimisriba kasutusreeglid."
+
+# from: WebKitGTK
+msgid "Determines the current policy for the vertical scrollbar of the frame."
+msgstr "Määrab raami vertikaalse kerimisriba kasutusreeglid."
+
+# from: WebKitGTK
+msgid "Determines the current progress of the download"
+msgstr "Tagastab allalaadimise edenemise"
+
+# from: WebKitGTK
+msgid "Determines the current status of the download"
+msgstr "Tagastab allalaadimise oleku"
+
+# from: Xfce thunar
+msgid "Display Name"
+msgstr "Kuvatav nimi"
+
+# from: GNOME Settings
+msgid "Done"
+msgstr "Valmis"
+
+# from: WebKitGTK
+msgid "Editable"
+msgstr "Redigeeritav"
+
+# from: WebKitGTK
+msgid "Editing behavior"
+msgstr "Redigeerimisrežiimis käitumine"
+
+# from: WebKitGTK
+msgid "Enable Caret Browsing"
+msgstr "Kursoriga sirvimine lubatud"
+
+# from: WebKitGTK
+msgid "Enable DOM paste"
+msgstr "DOM-põhise asetamise lubamine"
+
+# from: WebKitGTK
+msgid "Enable Default Context Menu"
+msgstr "Vaikimisi kontekstimenüü lubamine"
+
+# from: WebKitGTK
+msgid "Enable Developer Extras"
+msgstr "Arendaja lisade lubamine"
+
+# from: WebKitGTK
+msgid "Enable HTML5 Database"
+msgstr "HTML5 andmebaasitoe lubamine"
+
+# from: WebKitGTK
+msgid "Enable HTML5 Local Storage"
+msgstr "HTML5 kohaliku salvesti lubamine"
+
+# from: WebKitGTK
+msgid "Enable JavaScript profiling"
+msgstr "Luba JavaScript'i profileerimine"
+
+# from: WebKitGTK
+msgid "Enable Plugins"
+msgstr "Pluginate lubamine"
+
+# from: WebKitGTK
+msgid "Enable Private Browsing"
+msgstr "Privaatns sirvimise lubamine"
+
+# from: WebKitGTK
+msgid "Enable Scripts"
+msgstr "Skriptide lubamine"
+
+# from: WebKitGTK
+msgid "Enable Site Specific Quirks"
+msgstr "Lehepõhiste ümbernurgalahenduste lubamine"
+
+# from: WebKitGTK
+msgid "Enable Spell Checking"
+msgstr "Õigekirjakontrolli lubamine"
+
+# from: WebKitGTK
+msgid "Enable Timeline profiling"
+msgstr "Luba ajatelje profileerimine"
+
+# from: WebKitGTK
+msgid "Enable XSS Auditor"
+msgstr "XSS audiitori lubamine"
+
+# from: WebKitGTK
+msgid "Enable embedded plugin objects."
+msgstr "Põimitud plugina objektide lubamine."
+
+# from: WebKitGTK
+msgid "Enable embedded scripting languages."
+msgstr "Manus-skriptikeelte lubamine."
+
+# from: WebKitGTK
+msgid "Enable offline web application cache"
+msgstr "Ühenduseta veebirakenduste vahemälu lubamine"
+
+# from: WebKitGTK
+msgid "Enable page cache"
+msgstr "Lehtede vahemälu lubamine"
+
+# from: WebKitGTK
+msgid "Enable universal access from file URIs"
+msgstr "Faili URI-dele üleüldise ligipääsu lubamine"
+
+# from: Geany
+msgid "Enabled"
+msgstr "Lubatud"
+
+# from: WebKitGTK
+msgid "Enables private browsing mode"
+msgstr "Privaatse sirvimisrežiimi lubamine"
+
+# from: WebKitGTK
+msgid "Enables special extensions that help developers"
+msgstr "Arendajaile mõeldud erilaienduste lubamine"
+
+# from: WebKitGTK
+msgid "Enables spell checking while typing"
+msgstr "Lubab trükkimisel kontrollida õigekirja"
+
+# from: WebKitGTK
+msgid "Enables the handling of right-clicks for the creation of the default context menu"
+msgstr "Lubab parem-klõpsudel vaikimisi kontekstimenüüd luua"
+
+# from: WebKitGTK
+msgid "Enables the site-specific compatibility workarounds"
+msgstr "Lubab kasutada lehepõhiseid ümbernurgalahendusi"
+
+# from: WebKitGTK
+msgid "Encoding"
+msgstr "Kodeering"
+
+# from: WebKitGTK
+msgid "Enforce 96 DPI"
+msgstr "Lahutusvõime jõuga 96 DPI"
+
+# from: WebKitGTK
+msgid "Enforce a resolution of 96 DPI"
+msgstr "Pealesunnitud ekraanilahutus on 96 DPI"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Lülitu täisekraanirežiimi"
+
+# from: WebKitGTK
+msgid "Fantasy Font Family"
+msgstr "Erikujuline kirjaperekond"
+
+# from: Xfce thunar
+msgid "File does not exist"
+msgstr "Faili pole olemas"
+
+# from: LibreOffice
+msgid "Flags"
+msgstr "Lipud"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "Täisekraan"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Geomeetria"
+
+# from: KDE Frameworks
+msgid "Go"
+msgstr "Liikumine"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "Kõrgus"
+
+# from: Gnumeric
+msgid "Hide"
+msgstr "Peida"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Peida juhtnupud"
+
+# from: WebKitGTK
+msgid "Horizontal Scrollbar Policy"
+msgstr "Horisontaalse kerimisriba kasutusreegel"
+
+# from: Geany
+msgid "ID"
+msgstr "ID"
+
+# from: WebKitGTK
+msgid "Icon URI"
+msgstr "Ikooni URI"
+
+# from: WebKitGTK
+msgid "Ignore _Grammar"
+msgstr "Eira grammatikat"
+
+# from: WebKitGTK
+msgid "Input _Methods"
+msgstr "Sisestusmeetodid"
+
+# from: GTK 3
+msgid "Insert _Emoji"
+msgstr "Lisa emoji"
+
+# from: WebKitGTK
+msgid "Inspect _Element"
+msgstr "Uuri elementi"
+
+# from: WebKitGTK
+msgid "Inspected URI"
+msgstr "Inspekteeritav URI"
+
+# from: WebKitGTK
+msgid "JavaScript can open windows automatically"
+msgstr "JavaScript tohib aknaid automaatselt avada"
+
+# from: WebKitGTK
+msgid "LRE Left-to-right _embedding"
+msgstr "LRE Vasakult paremale põimimine"
+
+# from: WebKitGTK
+msgid "LRM _Left-to-right mark"
+msgstr "LRM Vasakult paremale märk"
+
+# from: WebKitGTK
+msgid "LRO Left-to-right _override"
+msgstr "LRO Vasakult paremale ülekirjutamine"
+
+# from: WebKitGTK
+msgid "Languages to use for spell checking"
+msgstr "Õigekirjakontrollis kasutatavad keeled"
+
+# from: WebKitGTK
+msgid "Last visited Time"
+msgstr "Viimase külastuse aeg"
+
+# from: WebKitGTK
+msgid "Live Broadcast"
+msgstr "Otseülekanne"
+
+# from: WebKitGTK
+msgid "Load images automatically."
+msgstr "Pildid laaditakse automaatselt."
+
+# from: WebKitGTK
+msgid "Loading..."
+msgstr "Laadimine..."
+
+# from: WebKitGTK
+msgid "Loading…"
+msgstr "Laadimine..."
+
+# from: Firefox
+msgid "Loop"
+msgstr "Kordamine"
+
+# from: KDE Frameworks
+msgid "MIME Type"
+msgstr "MIME tüüp"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Tundmatu"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Tundmatu"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Tundmatu"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Väljas"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Väljas"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Sees"
+
+# from: WebKitGTK
+msgid "Minimum Font Size"
+msgstr "Väikseim kirjasuurus"
+
+# from: WebKitGTK
+msgid "Minimum Logical Font Size"
+msgstr "Väikseim loogilise kirjatüübi kirjasuurus"
+
+# from: WebKitGTK
+msgid "Modifier state"
+msgstr "Muuteklahvi olek"
+
+# from: WebKitGTK
+msgid "Monospace Font Family"
+msgstr "Püsisammuga kirjaperekond"
+
+# from: WebKitGTK
+msgid "Name"
+msgstr "Nimi"
+
+# from: WebKitGTK
+msgid "Network Request"
+msgstr "Võrgupäring"
+
+# from: WebKitGTK
+msgid "Network Response"
+msgstr "Võrgu vastus"
+
+# from: WebKitGTK
+msgid "No Guesses Found"
+msgstr "Vastavusi ei leitud"
+
+# from: WebKitGTK
+msgid "No recent searches"
+msgstr "Hiljutised otsingud puuduvad"
+
+# from: GNOME Settings
+msgid "Off"
+msgstr "Väljas"
+
+# from: WebKitGTK
+msgid "Open Link in New _Window"
+msgstr "Ava link uues aknas"
+
+# from: WebKitGTK
+msgid "Open _Frame in New Window"
+msgstr "Ava raam uues aknas"
+
+# from: WebKitGTK
+msgid "Open _Image in New Window"
+msgstr "Ava pilt uues aknas"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Operatsioon tühistati"
+
+# from: WebKitGTK
+msgid "Original URI"
+msgstr "Algne URI"
+
+# from: WebKitGTK
+msgid "PDF _Pop directional formatting"
+msgstr "PDF Suundvormindus"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Lehekülje sätted"
+
+# from: AbiWord
+msgid "Paragraph Direction"
+msgstr "Lõigu kirjutamise suund"
+
+# from: Gnumeric
+msgid "Parameters"
+msgstr "Parameetrid"
+
+# from: WebKitGTK
+msgid "Password:"
+msgstr "Parool:"
+
+# from: WebKitGTK
+msgid "Paste target list"
+msgstr "Asetusoperatsiooni sihtkohtade loend"
+
+# from: KDE Dolphin
+msgid "Path"
+msgstr "Asukoht"
+
+# from: GTK 3
+msgid "Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "Play"
+msgstr "Esita"
+
+# from: WebKitGTK
+msgid "Play movie in fullscreen mode"
+msgstr "Filmi esitamine täisekraanvaates"
+
+# from: WebKitGTK
+msgid "Print Backgrounds"
+msgstr "Tausta printimine"
+
+# from: WebKitGTK
+msgid "Profile the WebCore instrumentation."
+msgstr "WebCore'i jälgimisvihjete profileerimine"
+
+# from: WebKitGTK
+msgid "Profile the executed JavaScript."
+msgstr "Käivitatava JavaScript'i profileerimine."
+
+# from: WebKitGTK
+msgid "Progress"
+msgstr "Edenemine"
+
+# from: WebKitGTK
+msgid "RLE Right-to-left e_mbedding"
+msgstr "RLE Paremalt vasakule põimimine"
+
+# from: WebKitGTK
+msgid "RLM _Right-to-left mark"
+msgstr "RLM Paremalt vasakule märk"
+
+# from: WebKitGTK
+msgid "RLO Right-to-left o_verride"
+msgstr "RLO Paremalt vasakule ülekirjutamine"
+
+# from: WebKitGTK
+msgid "Reason"
+msgstr "Põhjus"
+
+# from: KDE KIO
+msgid "Recent"
+msgstr "Hiljutised"
+
+# from: WebKitGTK
+msgid "Recent searches"
+msgstr "Hiljutised otsingud"
+
+# from: WebKitGTK
+msgid "Reset"
+msgstr "Taasta"
+
+# from: WebKitGTK
+msgid "Resizable Text Areas"
+msgstr "Muudetav tekstiväljade suurus"
+
+# from: WebKitGTK
+msgid "Returns the @web_view's document title"
+msgstr "Tagastab @webview dokumendi pealkirja"
+
+# from: WebKitGTK
+msgid "Returns the current URI of the contents displayed by the @web_view"
+msgstr "Tagastab @webview-s kuvatava sisu aktiivse URI"
+
+# from: Gnumeric
+msgid "Right to Left"
+msgstr "Paremalt vasakule"
+
+# from: WebKitGTK
+msgid "Sa_ve Image As"
+msgstr "Salvesta pilt"
+
+# from: WebKitGTK
+msgid "Sans Serif Font Family"
+msgstr "Seriifideta kirjaperekond"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Otsing"
+
+# from: Geany
+msgid "Select File"
+msgstr "Vali fail"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Vali kõik"
+
+# from: WebKitGTK
+msgid "Serif Font Family"
+msgstr "Seriifidega kirjaperekond"
+
+# from: AbiWord
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Määra"
+
+# from: WebKitGTK
+msgid "Settings"
+msgstr "Seaded"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Näita juhtnuppe"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Suurus"
+
+# from: WebKitGTK
+msgid "Spelling and _Grammar"
+msgstr "Õigekiri ja grammatika"
+
+# from: WebKitGTK
+msgid "Status"
+msgstr "Olek"
+
+# from: WebKitGTK
+msgid "Submit"
+msgstr "Saada"
+
+# from: WebKitGTK
+msgid "Suggested Filename"
+msgstr "Soovitatav failinimi"
+
+# from: Geany
+msgid "Symbols"
+msgstr "Sümbolid"
+
+# from: WebKitGTK
+msgid "Tab key cycles through elements"
+msgstr "Tabulaator liigub elementide vahel"
+
+# from: WebKitGTK
+msgid "Target frame"
+msgstr "Sihtraam"
+
+# from: WebKitGTK
+msgid "The URI for the favicon for the #WebKitWebView."
+msgstr "Veebilehe tunnusikooni URI #WebKitWebView jaoks."
+
+# from: WebKitGTK
+msgid "The URI of a stylesheet that is applied to every page."
+msgstr "Igale lehele rakendatava laaditabeli URI."
+
+# from: WebKitGTK
+msgid "The URI of the history item"
+msgstr "Ajalookirje URI"
+
+# from: WebKitGTK
+msgid "The URI that is currently being inspected"
+msgstr "Hetkel inspekteeritav URI"
+
+# from: WebKitGTK
+msgid "The User-Agent string used by WebKitGtk"
+msgstr "WebKitGtk poolt kasutatav identiteet"
+
+# from: WebKitGTK
+msgid "The Web View that renders the Web Inspector itself"
+msgstr "Veebiinspektorit esitav veebivaade"
+
+# from: WebKitGTK
+msgid "The alternate title of the history item"
+msgstr "Ajalookirje alternatiivne pealkiri"
+
+# from: WebKitGTK
+msgid "The behavior mode to use in editing mode"
+msgstr "Redigeerimisrežiimis kasutatava käitumisrežiim"
+
+# from: WebKitGTK
+msgid "The button used to click"
+msgstr "Klõpsamiseks kasutatud nupp"
+
+# from: WebKitGTK
+msgid "The current URI of the contents displayed by the frame"
+msgstr "Raami sisu aktiivne URI"
+
+# from: WebKitGTK
+msgid "The custom encoding of the web view"
+msgstr "Kohandatud kodeering veebivaate jaoks"
+
+# from: WebKitGTK
+msgid "The default Cursive font family used to display text."
+msgstr "Teksti kuvamiseks kasutatav vaikimisi kursiivne kirjaperekond."
+
+# from: WebKitGTK
+msgid "The default Fantasy font family used to display text."
+msgstr "Teksti kuvamiseks kasutatav vaikimisi erikujuline kirjaperekond."
+
+# from: WebKitGTK
+msgid "The default Sans Serif font family used to display text."
+msgstr "Teksti kuvamiseks kasutatav vaikimisi seriifideta kirjaperekond."
+
+# from: WebKitGTK
+msgid "The default Serif font family used to display text."
+msgstr "Teksti kuvamiseks kasutatav vaikimisi seriifidega kirjaperekond."
+
+# from: WebKitGTK
+msgid "The default encoding of the web view"
+msgstr "Vaikimisi kodeering veebivaate jaoks"
+
+# from: WebKitGTK
+msgid "The default encoding used to display text."
+msgstr "Vaikimisi kasutatav kodeering teksti kuvamiseks."
+
+# from: WebKitGTK
+msgid "The default font family used to display monospace text."
+msgstr "Teksti kuvamiseks kasutatav vaikimisi püsisammuga kirjaperekond."
+
+# from: WebKitGTK
+msgid "The default font family used to display text."
+msgstr "Teksti kuvamiseks kasutatav vaikimisi kirjaperekond."
+
+# from: WebKitGTK
+msgid "The default font size used to display monospace text."
+msgstr "Vaikimisi kirjasuurus püsisammuga teksti kuvamiseks."
+
+# from: WebKitGTK
+msgid "The default font size used to display text."
+msgstr "Vaikimisi kirjasuurus teksti kuvamiseks."
+
+# from: WebKitGTK
+msgid "The destination URI where to save the file"
+msgstr "Salvestatava faili sihtkoha URI"
+
+# from: WebKitGTK
+msgid "The document title of the frame"
+msgstr "Raami dokumendi pealkiri"
+
+# from: WebKitGTK
+msgid "The filename suggested as default when saving"
+msgstr "Salvestamisel pakutav vaikimisi failinimi"
+
+# from: WebKitGTK
+msgid "The length of the data already downloaded"
+msgstr "Allalaetud andmete maht"
+
+# from: WebKitGTK
+msgid "The level of zoom of the content"
+msgstr "Sisu suurendusaste"
+
+# from: WebKitGTK
+msgid "The minimum font size used to display text."
+msgstr "Väikseim kirjasuurus teksti kuvamiseks."
+
+# from: WebKitGTK
+msgid "The minimum logical font size used to display text."
+msgstr "Väikseim loogilise kirjatüübi kirjasuurus teksti kuvamiseks."
+
+# from: WebKitGTK
+msgid "The name of the frame"
+msgstr "Raami nimi"
+
+# from: WebKitGTK
+msgid "The network request for the URI that should be downloaded"
+msgstr "Võrgupäring allalaaditavale URI-le"
+
+# from: WebKitGTK
+msgid "The network response for the URI that should be downloaded"
+msgstr "Võrgu vastus allalaaditavale URI-le"
+
+# from: WebKitGTK
+msgid "The original URI of the history item"
+msgstr "Ajalookirje algne URI"
+
+# from: WebKitGTK
+msgid "The reason why this navigation is occurring"
+msgstr "Navigeerimistegevuse esilekutsumise põhjus"
+
+# from: WebKitGTK
+msgid "The target frame for the navigation"
+msgstr "Navigeerimise sihtraam"
+
+# from: WebKitGTK
+msgid "The time at which the history item was last visited"
+msgstr "Ajalookirje viimase külastuse aeg"
+
+# from: WebKitGTK
+msgid "The title of the history item"
+msgstr "Ajalookirje pealkiri"
+
+# from: WebKitGTK
+msgid "The total size of the file"
+msgstr "Faili kogusuurus"
+
+# from: WebKitGTK
+msgid "The value by which the zoom level is changed when zooming in or out."
+msgstr "Suurenduse muutumise samm suurendamisel ja vähendamisel."
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "Aeg:"
+
+# from: WebKitGTK
+msgid "Title"
+msgstr "Pealkiri"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "Olgu"
+
+# from: WebKitGTK
+msgid "Total Size"
+msgstr "Kogusuurus"
+
+# from: WebKitGTK
+msgid "Transparent"
+msgstr "Läbipaistvus"
+
+# from: WebKitGTK
+msgid "URI"
+msgstr "URI"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Joonda vasakule"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Joonda paremale"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Rasvane"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Keskele"
+
+# from: Xfce libxfce4ui
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Loo viit"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Lõika"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Kustuta"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Taane"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Kaldkiri"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "Rööpselt"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Kontuur"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Aseta"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Määra tausta värv"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Alaindeks"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Ülaindeks"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Tippimine"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Allajoonitud"
+
+# from: Xfce thunar
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "Eemalda link"
+
+# from: WebKitGTK
+msgid "Unknown"
+msgstr "Tundmatu"
+
+# from: WebKitGTK
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Tundmatu"
+
+# from: WebKitGTK
+msgid "User Agent"
+msgstr "Sirvija identiteet"
+
+# from: WebKitGTK
+msgid "User Stylesheet URI"
+msgstr "Kasutaja laaditabeli URI"
+
+# from: WebKitGTK
+msgid "User cancelled the download"
+msgstr "Allalaadimine katkestatud kasutaja poolt"
+
+# from: WebKitGTK
+msgid "Username:"
+msgstr "Kasutajanimi:"
+
+# from: WebKitGTK
+msgid "Vertical Scrollbar Policy"
+msgstr "Vertikaalse kerimisriba reegel"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Välju täisekraanirežiimist"
+
+# from: WebKitGTK
+msgid "Web Inspector"
+msgstr "Veebiinspektor"
+
+# from: WebKitGTK
+msgid "Web View"
+msgstr "Veebivaade"
+
+# from: WebKitGTK
+msgid "Whether JavaScript can open windows automatically"
+msgstr "Kas JavaScript tohib aknaid automaatselt avada või mitte"
+
+# from: WebKitGTK
+msgid "Whether background images should be printed."
+msgstr "Kas printimisel kaasatakse taustapildid või mitte."
+
+# from: WebKitGTK
+msgid "Whether content can be modified by the user"
+msgstr "Kas sisu on kasutaja poolt muudetav või mitte"
+
+# from: WebKitGTK
+msgid "Whether content has a transparent background"
+msgstr "Kas sisul on läbipaistev taust või mitte"
+
+# from: WebKitGTK
+msgid "Whether text areas are resizable."
+msgstr "Kas teksiväljade suurus on muudetav."
+
+# from: WebKitGTK
+msgid "Whether the page cache should be used"
+msgstr "Kas kasutada lehtede vahemälu"
+
+# from: WebKitGTK
+msgid "Whether the tab key cycles through elements on the page."
+msgstr "Kas tabulaatoriga liigutakse lehe elementide vahel või mitte."
+
+# from: WebKitGTK
+msgid "Whether to allow universal access from file URIs"
+msgstr "Kas lubada faili URI-dele üleüldine ligipääs"
+
+# from: WebKitGTK
+msgid "Whether to enable DOM paste"
+msgstr "Kas lubada DOM-põhine asetamine"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 Local Storage support"
+msgstr "Kas lubada HTML5 kohaliku salvesti tugi"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 database support"
+msgstr "Kas lubada HTML5 andmebaasi tugi"
+
+# from: WebKitGTK
+msgid "Whether to enable accessibility enhanced keyboard navigation"
+msgstr "Kas lubada klaviatuurihõlbustused navigeerimiseks"
+
+# from: WebKitGTK
+msgid "Whether to enable offline web application cache"
+msgstr "Kas lubada ühenduseta veebirakenduste vahemälu"
+
+# from: KDE Dolphin
+msgid "Width"
+msgstr "Laius"
+
+# from: WebKitGTK
+msgid "ZWJ Zero width _joiner"
+msgstr "ZWJ Null-laiusega ühendaja"
+
+# from: WebKitGTK
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "ZWJ Null-laiusega mitteühendaja"
+
+# from: WebKitGTK
+msgid "ZWS _Zero width space"
+msgstr "ZWS Null-laiusega tühik"
+
+# from: WebKitGTK
+msgid "Zoom Stepping Value"
+msgstr "Suurenduse samm"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Suurenda ainult teksti"
+
+# from: WebKitGTK
+msgid "Zoom level"
+msgstr "Suurendusaste"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Tegelik suurus"
+
+# from: GNOME Settings
+msgid "_Authenticate"
+msgstr "Autentimine"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Eelmine"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Rasvane"
+
+# from: GTK 3
+msgid "_Cancel"
+msgstr "Loobu"
+
+# from: WebKitGTK
+msgid "_Check Document Now"
+msgstr "Kontrolli dokumenti"
+
+# from: WebKitGTK
+msgid "_Clear recent searches"
+msgstr "Kustuta hiljutised otsingud"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Sulge"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Kopeeri"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Kustuta"
+
+# from: WebKitGTK
+msgid "_Download Linked File"
+msgstr "Salvesta link"
+
+# from: WebKitGTK
+msgid "_Font"
+msgstr "Kirjatüüp"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Edasi"
+
+# from: WebKitGTK
+msgid "_Hide Spelling and Grammar"
+msgstr "Peida õigakiri ja grammatika"
+
+# from: WebKitGTK
+msgid "_Ignore Spelling"
+msgstr "Eira õigekirja"
+
+# from: WebKitGTK
+msgid "_Insert Unicode Control Character"
+msgstr "Lisa Unicode'i juhtmärk"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Kursiiv"
+
+# from: WebKitGTK
+msgid "_Learn Spelling"
+msgstr "Õpi õigekirja"
+
+# from: WebKitGTK
+msgid "_Look Up in Dictionary"
+msgstr "Otsi sõnaraamatust"
+
+# from: Firefox
+msgid "_Mute"
+msgstr "Summuta"
+
+# from: KDE Frameworks
+msgid "_Next Page"
+msgstr "Järgmine lehekülg"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "Olgu"
+
+# from: WebKitGTK
+msgid "_Open Link"
+msgstr "Ava link"
+
+# from: WebKitGTK
+msgid "_Outline"
+msgstr "Kontuur"
+
+# from: GTK 3
+msgid "_Password"
+msgstr "Parool"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Aseta"
+
+# from: GTK 3
+msgid "_Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "_Play"
+msgstr "Esita"
+
+# from: KDE Frameworks
+msgid "_Previous Page"
+msgstr "Eelmine lehekülg"
+
+# from: WebKitGTK
+msgid "_Reload"
+msgstr "Laadi uuesti"
+
+# from: WebKitGTK
+msgid "_Remember password"
+msgstr "Parooli meeldejätmine"
+
+# from: WebKitGTK
+msgid "_Search the Web"
+msgstr "Otsi veebist"
+
+# from: WebKitGTK
+msgid "_Show Spelling and Grammar"
+msgstr "Näita õigakirja ja grammatikat"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Peata"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Allajoonitud"
+
+# from: GTK 3
+msgid "_Username"
+msgstr "Kasutajanimi"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Suurenda"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Vähenda"
+
+# from: WebKitGTK
+msgid "activate"
+msgstr "aktiveeri"
+
+# from: WebKitGTK
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "Saada"
+
+# from: WebKitGTK
+msgid "audio element controller"
+msgstr "helielemendi juhtija"
+
+# from: WebKitGTK
+msgid "back 30 seconds"
+msgstr "30 sekundit tagasi"
+
+# from: WebKitGTK
+msgid "begin playback"
+msgstr "esitamise alustamine"
+
+# from: WebKitGTK
+msgid "check"
+msgstr "kontrolli"
+
+# from: WebKitGTK
+msgid "current movie status"
+msgstr "filmi olek"
+
+# from: WebKitGTK
+msgid "current movie time in seconds"
+msgstr "filmi kestus sekundites"
+
+# from: WebKitGTK
+msgid "definition"
+msgstr "definitsoon"
+
+# from: GNOME Settings
+msgid "details"
+msgstr "üksikasjad"
+
+# from: WebKitGTK
+msgid "elapsed time"
+msgstr "aega kulunud"
+
+# from: WebKitGTK
+msgid "fast forward"
+msgstr "edasikerimine"
+
+# from: WebKitGTK
+msgid "fast reverse"
+msgstr "tagasikerimine"
+
+# from: WebKitGTK
+msgid "indefinite time"
+msgstr "umbmäärane aeg"
+
+# from: WebKitGTK
+msgid "jump"
+msgstr "hüppa"
+
+# from: Gnumeric
+msgid "minutes"
+msgstr "minuti tagant"
+
+# from: WebKitGTK
+msgid "movie time"
+msgstr "filmi aeg"
+
+# from: WebKitGTK
+msgid "mute"
+msgstr "vaigista"
+
+# from: WebKitGTK
+msgid "mute audio tracks"
+msgstr "helide vaigistamine"
+
+# from: WebKitGTK
+msgid "number of seconds of movie remaining"
+msgstr "filmi lõpuni jäänud sekundite arv"
+
+# from: GTK 3
+msgid "output"
+msgstr "väljund"
+
+# from: WebKitGTK
+msgid "pattern mismatch"
+msgstr "mustri sobimatus"
+
+# from: WebKitGTK
+msgid "pause"
+msgstr "paus"
+
+# from: WebKitGTK
+msgid "pause playback"
+msgstr "esitamise paus"
+
+# from: WebKitGTK
+msgid "play"
+msgstr "esita"
+
+# from: WebKitGTK
+msgid "press"
+msgstr "vajuta"
+
+# from: WebKitGTK
+msgid "range overflow"
+msgstr "vahemiku ületäitumus"
+
+# from: WebKitGTK
+msgid "range underflow"
+msgstr "vahemiku alatäitumus"
+
+# from: WebKitGTK
+msgid "remaining time"
+msgstr "aega jäänud"
+
+# from: WebKitGTK
+msgid "return streaming movie to real time"
+msgstr "filmi voogedastamine reaalajas"
+
+# from: WebKitGTK
+msgid "return to realtime"
+msgstr "tagasta reaalajas"
+
+# from: Geany
+msgid "seconds"
+msgstr "sekundit"
+
+# from: WebKitGTK
+msgid "seek movie back 30 seconds"
+msgstr "filmi kerimine 30 sekundit tagasi"
+
+# from: WebKitGTK
+msgid "seek quickly back"
+msgstr "kiire tagasikerimine"
+
+# from: WebKitGTK
+msgid "seek quickly forward"
+msgstr "kiire edasikerimine"
+
+# from: WebKitGTK
+msgid "select"
+msgstr "vali"
+
+# from: WebKitGTK
+msgid "start displaying closed captions"
+msgstr "alusta suletud alapealkirjade näitamist"
+
+# from: WebKitGTK
+msgid "status"
+msgstr "olek"
+
+# from: WebKitGTK
+msgid "step mismatch"
+msgstr "astme sobimatus"
+
+# from: WebKitGTK
+msgid "stop displaying closed captions"
+msgstr "lõpeta suletud alapealkirjade näitamine"
+
+# from: WebKitGTK
+msgid "term"
+msgstr "termin"
+
+# from: WebKitGTK
+msgid "too long"
+msgstr "liiga pikk"
+
+# from: WebKitGTK
+msgid "type mismatch"
+msgstr "tüübi sobimatus"
+
+# from: WebKitGTK
+msgid "unmute"
+msgstr "taasta heli"
+
+# from: WebKitGTK
+msgid "unmute audio tracks"
+msgstr "helide taastamine"
+
+# from: WebKitGTK
+msgid "value missing"
+msgstr "puuduv väärtus"
+
+# from: WebKitGTK
+msgid "video element controller"
+msgstr "videoelemendi juhtija"

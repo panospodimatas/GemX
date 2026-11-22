@@ -1,0 +1,935 @@
+# wpe (WPE) in no: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: no\n"
+
+# from: WebKitGTK
+msgid " files"
+msgstr " filer"
+
+# from: WebKitGTK
+msgid "(None)"
+msgstr "(Ingen)"
+
+# from: GTK 3
+msgid "Activities"
+msgstr "Aktiviteter"
+
+# from: WebKitGTK
+msgid "Alternate Title"
+msgstr "Alternativ tittel"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "Dyr og natur"
+
+# from: GNOME Settings
+msgid "Authentication Required"
+msgstr "Autentisering kreves"
+
+# from: WebKitGTK
+msgid "Auto Load Images"
+msgstr "Last bilder automatisk"
+
+# from: WebKitGTK
+msgid "Auto Shrink Images"
+msgstr "Krymp bilder automatisk"
+
+# from: LibreOffice
+msgid "Body"
+msgstr "Kropp"
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "Kropp og klær"
+
+# from: WebKitGTK
+msgid "Button"
+msgstr "Knapp"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Avbryt"
+
+# from: WebKitGTK
+msgid "Choose File"
+msgstr "Velg fil"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Innhold"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Kontroller"
+
+# from: WebKitGTK
+msgid "Cop_y Image"
+msgstr "Kopier bilde"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Kopier lenke"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Klipp ut"
+
+# from: WebKitGTK
+msgid "Current Size"
+msgstr "Nåværende størrelse"
+
+# from: WebKitGTK
+msgid "Custom Encoding"
+msgstr "Egendefinert koding"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Endringsdato"
+
+# from: GTK 3
+msgid "Default"
+msgstr "Forvalg"
+
+# from: WebKitGTK
+msgid "Default Encoding"
+msgstr "Forvalgt koding"
+
+# from: WebKitGTK
+msgid "Default Font Family"
+msgstr "Forvalgt skriftfamilie"
+
+# from: WebKitGTK
+msgid "Default Font Size"
+msgstr "Forvalgt skriftstørrelse"
+
+# from: Firefox
+msgid "Destination"
+msgstr "Mål"
+
+# from: WebKitGTK
+msgid "Destination URI"
+msgstr "Mål-URI"
+
+# from: GNOME Settings
+msgid "Details"
+msgstr "Informasjon"
+
+# from: WebKitGTK
+msgid "Determines the current status of the download"
+msgstr "Bestemmer aktiv status for nedlastingen"
+
+# from: Xfce thunar
+msgid "Display Name"
+msgstr "Presentasjonsnavn"
+
+# from: Gnumeric
+msgid "Done"
+msgstr "Ferdig"
+
+# from: WebKitGTK
+msgid "Editable"
+msgstr "Redigerbar"
+
+# from: WebKitGTK
+msgid "Enable Fullscreen"
+msgstr "Slå på fullskjerm"
+
+# from: WebKitGTK
+msgid "Enable HTML5 Database"
+msgstr "Slå på HTML5-database"
+
+# from: WebKitGTK
+msgid "Enable Java Applet"
+msgstr "Slå på Java-applet"
+
+# from: WebKitGTK
+msgid "Enable JavaScript profiling"
+msgstr "Aktiver profilering av JavaScript"
+
+# from: WebKitGTK
+msgid "Enable Plugins"
+msgstr "Aktiver tillegg"
+
+# from: WebKitGTK
+msgid "Enable Private Browsing"
+msgstr "Slå på privat nettlesing"
+
+# from: WebKitGTK
+msgid "Enable Scripts"
+msgstr "Slå på JavaScript"
+
+# from: WebKitGTK
+msgid "Enable WebGL"
+msgstr "Slå på WebGL"
+
+# from: GTK 3
+msgid "Enabled"
+msgstr "Slått av"
+
+# from: WebKitGTK
+msgid "Encoding"
+msgstr "Koding"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Åpne fullskjerm"
+
+# from: WebKitGTK
+msgid "Exit Fullscreen"
+msgstr "Avslutt fullskjerm"
+
+# from: WebKitGTK
+msgid "Exit from fullscreen mode"
+msgstr "Forlat fullskjermmodus"
+
+# from: Xfce thunar
+msgid "File does not exist"
+msgstr "Filen finnes ikke"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "Flagg"
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "Mat og drikke"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "Fullskjerm"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Geometri"
+
+# from: Xfce thunar
+msgid "Go"
+msgstr "Gå"
+
+# from: Gnumeric
+msgid "Height"
+msgstr "Høyde"
+
+# from: Gnumeric
+msgid "Hide"
+msgstr "Skjul"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Skjul kontroller"
+
+# from: GNOME Settings
+msgid "Host"
+msgstr "Vert"
+
+# from: GTK 3
+msgid "ID"
+msgstr "ID"
+
+# from: WebKitGTK
+msgid "Icon URI"
+msgstr "URI til ikon"
+
+# from: WebKitGTK
+msgid "Input _Methods"
+msgstr "Inndatametoder"
+
+# from: GTK 3
+msgid "Insert _Emoji"
+msgstr "Sett inn emoji"
+
+# from: WebKitGTK
+msgid "Inspect _Element"
+msgstr "Inspiser element"
+
+# from: WebKitGTK
+msgid "Inspected URI"
+msgstr "Inspisert URI"
+
+# from: GTK 3
+msgid "LRE Left-to-right _embedding"
+msgstr "VHI Venstre-til-høyre-innbygging"
+
+# from: GTK 3
+msgid "LRM _Left-to-right mark"
+msgstr "VHM Venstre-til-høyre-merke"
+
+# from: GTK 3
+msgid "LRO Left-to-right _override"
+msgstr "VHO Venstre-til-høyre-overstyring"
+
+# from: Gnumeric
+msgid "Left to Right"
+msgstr "Venstre til høyre"
+
+# from: WebKitGTK
+msgid "Load images automatically."
+msgstr "Last bilder automatisk."
+
+# from: WebKitGTK
+msgid "Loading..."
+msgstr "Laster..."
+
+# from: WebKitGTK
+msgid "Loading…"
+msgstr "Laster..."
+
+# from: Firefox
+msgid "Loop"
+msgstr "Repeter"
+
+# from: Xfce thunar
+msgid "MIME Type"
+msgstr "MIME-type"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Ukjent"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Ukjent"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Ukjent"
+
+# from: Gnumeric
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Automatisk"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Av"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Av"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "På"
+
+# from: WebKitGTK
+msgid "Minimum Font Size"
+msgstr "Minste skriftstørrelse"
+
+# from: WebKitGTK
+msgid "Missing Plug-in"
+msgstr "Mangler tillegg"
+
+# from: WebKitGTK
+msgid "Name"
+msgstr "Navn"
+
+# from: WebKitGTK
+msgid "Network Request"
+msgstr "Nettverksforespørsel"
+
+# from: WebKitGTK
+msgid "Network Response"
+msgstr "Nettverkssvar"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "Ingen resultater funnet"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Objekter"
+
+# from: GNOME Settings
+msgid "Off"
+msgstr "Av"
+
+# from: WebKitGTK
+msgid "Open Link in New _Window"
+msgstr "Åpne lenke i nytt vindu"
+
+# from: WebKitGTK
+msgid "Open _Audio in New Window"
+msgstr "Åpne lyd i nytt vindu"
+
+# from: WebKitGTK
+msgid "Open _Frame in New Window"
+msgstr "Åpne ramme i nytt vindu"
+
+# from: WebKitGTK
+msgid "Open _Image in New Window"
+msgstr "Åpne bilde i nytt vindu"
+
+# from: WebKitGTK
+msgid "Open _Video in New Window"
+msgstr "Åpne video i nytt vindu"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Operasjonen ble avbrutt"
+
+# from: WebKitGTK
+msgid "Original URI"
+msgstr "Opprinnelig URI"
+
+# from: GTK 3
+msgid "PDF _Pop directional formatting"
+msgstr "PDF Pop directional formatting"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Sideoppsett"
+
+# from: Gnumeric
+msgid "Parameters"
+msgstr "Parametere"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Passord:"
+
+# from: WebKitGTK
+msgid "Paste target list"
+msgstr "Lim inn mållisten"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Sti"
+
+# from: WebKitGTK
+msgid "Pause"
+msgstr "Pause"
+
+# from: WebKitGTK
+msgid "Play"
+msgstr "Spill av"
+
+# from: WebKitGTK
+msgid "Play / Pause"
+msgstr "Spill av / pause"
+
+# from: WebKitGTK
+msgid "Play movie in fullscreen mode"
+msgstr "Spill av film i fullskjermmodus"
+
+# from: WebKitGTK
+msgid "Play or pause the media"
+msgstr "Spill av eller sett medie på pause"
+
+# from: GNOME Settings
+msgid "Port"
+msgstr "Port"
+
+# from: WebKitGTK
+msgid "Print Backgrounds"
+msgstr "Skriv ut bakgrunn"
+
+# from: WebKitGTK
+msgid "Progress"
+msgstr "Fremdrift"
+
+# from: GTK 3
+msgid "RLE Right-to-left e_mbedding"
+msgstr "HVE Høyre-til-venstre-innbygging"
+
+# from: GTK 3
+msgid "RLM _Right-to-left mark"
+msgstr "HVM Høyre-til-venstre-merke"
+
+# from: GTK 3
+msgid "RLO Right-to-left o_verride"
+msgstr "HVO Høyre-til-venstre-overstyring"
+
+# from: WebKitGTK
+msgid "Reason"
+msgstr "Årsak"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Nylig"
+
+# from: Firefox
+msgid "Recent searches"
+msgstr "Nylige søk"
+
+# from: WebKitGTK
+msgid "Reset"
+msgstr "Nullstill"
+
+# from: Gnumeric
+msgid "Right to Left"
+msgstr "Høyre til venstre"
+
+# from: WebKitGTK
+msgid "Sa_ve Image As"
+msgstr "Lagre bilde som"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Søk"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Velg alt"
+
+# from: GNOME Settings
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Sett opp"
+
+# from: WebKitGTK
+msgid "Settings"
+msgstr "Innstillinger"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Vis kontroller"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Størrelse"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "Smilefjes og folk"
+
+# from: WebKitGTK
+msgid "Status"
+msgstr "Status"
+
+# from: WebKitGTK
+msgid "Submit"
+msgstr "Send inn"
+
+# from: WebKitGTK
+msgid "Suggested Filename"
+msgstr "Foreslått filnavn"
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "Symboler"
+
+# from: Thunderbird
+msgid "Tag"
+msgstr "Etikett"
+
+# from: WebKitGTK
+msgid "Target frame"
+msgstr "Målramme"
+
+# from: WebKitGTK
+msgid "The filename suggested as default when saving"
+msgstr "Filnavn som foreslås som forvalg ved lagring"
+
+# from: WebKitGTK
+msgid "The name of the frame"
+msgstr "Navn på rammen"
+
+# from: WebKitGTK
+msgid "The total size of the file"
+msgstr "Total størrelse på filen"
+
+# from: WebKitGTK
+msgid "Time:"
+msgstr "Tid:"
+
+# from: WebKitGTK
+msgid "Title"
+msgstr "Tittel"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "OK"
+
+# from: WebKitGTK
+msgid "Total Size"
+msgstr "Total størrelse"
+
+# from: WebKitGTK
+msgid "Transparent"
+msgstr "Gjennomsiktig"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "Reise og steder"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "Prøv et annet søk"
+
+# from: WebKitGTK
+msgid "URI"
+msgstr "URI"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Venstrejuster"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Høyrejuster"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Uthevet"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Sentrer"
+
+# from: Xfce libxfce4ui
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Lag ny lenke"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Klipp ut"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Slett"
+
+# from: GNOME Shell
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "Dra"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Formatering"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Innrykk"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Kursiv"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "Juster"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Disposisjon"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Lim inn"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Remove Background"
+msgstr "Fjern bakgrunn"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Sett bakgrunnsfarge"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Subskript"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Superskript"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Inntasting"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Understrek"
+
+# from: Xfce thunar
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "Koble fra"
+
+# from: WebKitGTK
+msgid "Unknown"
+msgstr "Ukjent"
+
+# from: WebKitGTK
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Ukjent"
+
+# from: WebKitGTK
+msgid "User Agent"
+msgstr "Brukeragent"
+
+# from: WebKitGTK
+msgid "User cancelled the download"
+msgstr "Bruker avbrøt nedlastingen"
+
+# from: GTK 3
+msgid "Username:"
+msgstr "Brukernavn:"
+
+# from: GNOME Settings
+msgid "Valid"
+msgstr "Gyldig"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Avslutt fullskjerm"
+
+# from: WebKitGTK
+msgid "Web Inspector"
+msgstr "Inspeksjon av nettsider"
+
+# from: WebKitGTK
+msgid "Web View"
+msgstr "Nettvisning"
+
+# from: GTK 3
+msgid "Width"
+msgstr "Bredde"
+
+# from: GTK 3
+msgid "ZWJ Zero width _joiner"
+msgstr "ZWJ Zero width joiner"
+
+# from: GTK 3
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "ZWNJ Zero width non-joiner"
+
+# from: GTK 3
+msgid "ZWS _Zero width space"
+msgstr "NBO Nullbreddeområde"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Forstørr bare tekst"
+
+# from: WebKitGTK
+msgid "Zoom level"
+msgstr "Zoom-nivå"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Virkelig størrelse"
+
+# from: GNOME Settings
+msgid "_Authenticate"
+msgstr "Autentiser"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Tilbake"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Uthevet"
+
+# from: GTK 3
+msgid "_Cancel"
+msgstr "Avbryt"
+
+# from: WebKitGTK
+msgid "_Check Document Now"
+msgstr "Sjekk dokumentet nå"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Lukk"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Kopier"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Slett"
+
+# from: WebKitGTK
+msgid "_Font"
+msgstr "Skrift"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Framover"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Kursiv"
+
+# from: WebKitGTK
+msgid "_Mute"
+msgstr "Demp"
+
+# from: LibreOffice
+msgid "_Next Page"
+msgstr "Neste side"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "OK"
+
+# from: WebKitGTK
+msgid "_Open Link"
+msgstr "Åpne lenke"
+
+# from: Gnumeric
+msgid "_Outline"
+msgstr "Disposisjon"
+
+# from: GTK 3
+msgid "_Password"
+msgstr "Passord"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Lim inn"
+
+# from: WebKitGTK
+msgid "_Pause"
+msgstr "Pause"
+
+# from: WebKitGTK
+msgid "_Play"
+msgstr "Spill av"
+
+# from: LibreOffice
+msgid "_Previous Page"
+msgstr "Forrige side"
+
+# from: WebKitGTK
+msgid "_Reload"
+msgstr "Last om"
+
+# from: GTK 3
+msgid "_Remember password"
+msgstr "Husk passord"
+
+# from: WebKitGTK
+msgid "_Search the Web"
+msgstr "Søk på nettet"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Stopp"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Understrek"
+
+# from: GTK 3
+msgid "_Username"
+msgstr "Brukernavn"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Zoom inn"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Zoom ut"
+
+# from: WebKitGTK
+msgid "activate"
+msgstr "slå på"
+
+# from: WebKitGTK
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "Send inn"
+
+# from: WebKitGTK
+msgid "back 30 seconds"
+msgstr "tilbake 30 sekunder"
+
+# from: WebKitGTK
+msgid "check"
+msgstr "sjekk"
+
+# from: WebKitGTK
+msgid "definition"
+msgstr "definisjon"
+
+# from: WebKitGTK
+msgid "fast forward"
+msgstr "spol fremover"
+
+# from: WebKitGTK
+msgid "fast reverse"
+msgstr "spol tilbake"
+
+# from: WebKitGTK
+msgid "jump"
+msgstr "hopp"
+
+# from: Gnumeric
+msgid "minutes"
+msgstr "minutter"
+
+# from: WebKitGTK
+msgid "mute"
+msgstr "demp"
+
+# from: GTK 3
+msgid "output"
+msgstr "utdata"
+
+# from: WebKitGTK
+msgid "pause"
+msgstr "pause"
+
+# from: WebKitGTK
+msgid "play"
+msgstr "spill av"
+
+# from: WebKitGTK
+msgid "press"
+msgstr "trykk"
+
+# from: WebKitGTK
+msgid "remaining time"
+msgstr "gjenstående tid"
+
+# from: GNOME Settings
+msgid "seconds"
+msgstr "sekunder"
+
+# from: WebKitGTK
+msgid "select"
+msgstr "velg"
+
+# from: WebKitGTK
+msgid "status"
+msgstr "status"
+
+# from: WebKitGTK
+msgid "uncheck"
+msgstr "fjern avkryssing"

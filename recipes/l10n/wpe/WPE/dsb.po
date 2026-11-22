@@ -1,0 +1,450 @@
+# wpe (WPE) in dsb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: dsb\n"
+
+# from: LibreOffice
+msgid "(None)"
+msgstr "(Žedno)"
+
+# from: LibreOffice
+msgid "Authentication Required"
+msgstr "Awtentifikacija trjebna"
+
+# from: LibreOffice
+msgid "Body"
+msgstr "Wopśimjeśe"
+
+# from: LibreOffice
+msgid "Button"
+msgstr "Tłocašk"
+
+# from: LibreOffice
+msgid "Cancel"
+msgstr "Pśetergnuś"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Kontekst"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Wóźeńske elementy"
+
+# from: LibreOffice
+msgid "Cop_y Image"
+msgstr "Wobraz kopěrowaś"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Wótkaz kopěrowaś"
+
+# from: LibreOffice
+msgid "Cu_t"
+msgstr "Wurězaś"
+
+# from: LibreOffice
+msgid "Default"
+msgstr "Standard"
+
+# from: Firefox
+msgid "Destination"
+msgstr "Cel"
+
+# from: Firefox
+msgid "Details"
+msgstr "Drobnostki"
+
+# from: Firefox
+msgid "Done"
+msgstr "Dokóńcony"
+
+# from: Firefox
+msgid "Enabled"
+msgstr "Zmóžnjony"
+
+# from: LibreOffice
+msgid "Encoding"
+msgstr "Koděrowanje"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Połnu wobrazowku pokazaś"
+
+# from: LibreOffice
+msgid "Flags"
+msgstr "Chórgojcki"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Geometrija"
+
+# from: LibreOffice
+msgid "Height"
+msgstr "Wusokosć"
+
+# from: LibreOffice
+msgid "Hide"
+msgstr "Schowaś"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Wóźeńske elementy schowaś"
+
+# from: LibreOffice
+msgid "ID"
+msgstr "ID"
+
+# from: LibreOffice
+msgid "Loading..."
+msgstr "Cyta se..."
+
+# from: LibreOffice
+msgid "Loading…"
+msgstr "Cyta se..."
+
+# from: Firefox
+msgid "Loop"
+msgstr "Awtomatiski wóspjetowaś"
+
+# from: LibreOffice
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Njeznaty"
+
+# from: LibreOffice
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Njeznaty"
+
+# from: LibreOffice
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Njeznaty"
+
+# from: LibreOffice
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Awtomatiski"
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Wušaltowany"
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Wušaltowany"
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Zašaltowany"
+
+# from: LibreOffice
+msgid "Name"
+msgstr "Mě"
+
+# from: LibreOffice
+msgid "Off"
+msgstr "Wušaltowany"
+
+# from: Firefox
+msgid "Open Link in New _Window"
+msgstr "Wótkaz w nowem woknje wócyniś"
+
+# from: Firefox
+msgid "Open _Frame in New Window"
+msgstr "Wobłuk w nowem woknje wócyniś"
+
+# from: LibreOffice
+msgid "Parameters"
+msgstr "Parametry"
+
+# from: LibreOffice
+msgid "Password:"
+msgstr "Gronidło:"
+
+# from: LibreOffice
+msgid "Pause"
+msgstr "Zastajiś"
+
+# from: LibreOffice
+msgid "Play"
+msgstr "Wótgraś"
+
+# from: LibreOffice
+msgid "Progress"
+msgstr "Póstup"
+
+# from: LibreOffice
+msgid "Recent"
+msgstr "Nejnowše"
+
+# from: Firefox
+msgid "Recent searches"
+msgstr "Nejnowše pytanja"
+
+# from: LibreOffice
+msgid "Reset"
+msgstr "Slědk stajiś"
+
+# from: LibreOffice
+msgid "Search"
+msgstr "Pytaś"
+
+# from: LibreOffice
+msgid "Select _All"
+msgstr "Wše wubraś"
+
+# from: LibreOffice
+msgid "Settings"
+msgstr "Nastajenja"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Wóźeńske elementy pokazaś"
+
+# from: LibreOffice
+msgid "Size"
+msgstr "Wjelikosć"
+
+# from: LibreOffice
+msgid "Status"
+msgstr "Status"
+
+# from: LibreOffice
+msgid "Symbols"
+msgstr "Symbole"
+
+# from: Thunderbird
+msgid "Tag"
+msgstr "Wobznamjenje"
+
+# from: LibreOffice
+msgid "Title"
+msgstr "Titel"
+
+# from: LibreOffice
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "W pórěźe"
+
+# from: LibreOffice
+msgid "Transparent"
+msgstr "Transparentny"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Nalěwo wusměriś"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Napšawo wusměriś"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Tucny"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Centrěrowany"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Wurězaś"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Wulašowaś"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Formatěrowanje"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Zasunuś"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Kursiwny"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Wobceŕ"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Zasajźiś"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Nižejstajony"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Wušej stajony"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Pódšmarnuś"
+
+# from: LibreOffice
+msgid "Unknown"
+msgstr "Njeznaty"
+
+# from: LibreOffice
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Njeznaty"
+
+# from: LibreOffice
+msgid "User Agent"
+msgstr "Useragent"
+
+# from: LibreOffice
+msgid "Username:"
+msgstr "Wužywaŕske mě:"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Połnu wobrazowku spušćiś"
+
+# from: LibreOffice
+msgid "Width"
+msgstr "Šyrokosć"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Jano tekst skalěrowaś"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Napšawdna wjelikosć"
+
+# from: LibreOffice
+msgid "_Back"
+msgstr "Slědk"
+
+# from: LibreOffice
+msgid "_Bold"
+msgstr "Tucny"
+
+# from: LibreOffice
+msgid "_Cancel"
+msgstr "Pśetergnuś"
+
+# from: LibreOffice
+msgid "_Close"
+msgstr "Zacyniś"
+
+# from: LibreOffice
+msgid "_Copy"
+msgstr "Kopěrowaś"
+
+# from: LibreOffice
+msgid "_Delete"
+msgstr "Wulašowaś"
+
+# from: LibreOffice
+msgid "_Font"
+msgstr "Pismo"
+
+# from: Firefox
+msgid "_Forward"
+msgstr "Doprědka"
+
+# from: LibreOffice
+msgid "_Italic"
+msgstr "Kursiwny"
+
+# from: LibreOffice
+msgid "_Mute"
+msgstr "Nimy"
+
+# from: LibreOffice
+msgid "_Next Page"
+msgstr "Pśiducy bok"
+
+# from: LibreOffice
+msgid "_OK"
+msgstr "W pórěźe"
+
+# from: Firefox
+msgid "_Open Link"
+msgstr "Wótkaz wócyniś"
+
+# from: LibreOffice
+msgid "_Outline"
+msgstr "Wobceŕ"
+
+# from: LibreOffice
+msgid "_Password"
+msgstr "Gronidło"
+
+# from: LibreOffice
+msgid "_Paste"
+msgstr "Zasajźiś"
+
+# from: LibreOffice
+msgid "_Pause"
+msgstr "Zastajiś"
+
+# from: LibreOffice
+msgid "_Play"
+msgstr "Wótgraś"
+
+# from: LibreOffice
+msgid "_Previous Page"
+msgstr "Pjerwjejšny bok"
+
+# from: LibreOffice
+msgid "_Reload"
+msgstr "Znowego zacytaś"
+
+# from: LibreOffice
+msgid "_Remember password"
+msgstr "Gronidło se spomnjeś"
+
+# from: LibreOffice
+msgid "_Stop"
+msgstr "Zastajiś"
+
+# from: LibreOffice
+msgid "_Underline"
+msgstr "Pódšmarnuś"
+
+# from: Firefox
+msgid "_Username"
+msgstr "Wužywaŕske mě"
+
+# from: LibreOffice
+msgid "_Zoom In"
+msgstr "Pówětšyś"
+
+# from: LibreOffice
+msgid "_Zoom Out"
+msgstr "Pómjeńšyś"
+
+# from: LibreOffice
+msgid "minutes"
+msgstr "minuty"

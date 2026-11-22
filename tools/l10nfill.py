@@ -274,7 +274,16 @@ def make_src(pkgname, dom, extra, self_label=None):
     fill_domain(pkgname, dom, cats, extra, self_label)
 
 
-def fill_domain(pkgname, dom, cats, extra, self_label=None):
+def make_sibling(pkgname, dom, sibdir, label, extra):
+    """a package that has no translations of its own but a sibling's -- WPE WebKit, WebKitGTK's catalogues for the
+    same strings (WebCore's, LGPL-2+) -- its catalogue in each language: the sibling's words first, then the donors'"""
+    import mkmo
+    cats = {'_sibling_' + os.path.basename(p)[:-3]: mkmo.parse(p) for p in glob.glob(os.path.join(sibdir, '*.po'))}
+    first = [(ll, label, os.path.join(sibdir, ll + '.po')) for ll in langs()]
+    fill_domain(pkgname, dom, cats, extra, first=first)
+
+
+def fill_domain(pkgname, dom, cats, extra, self_label=None, first=()):
     """the additions of one domain: cats {locale folder: {key: translation}} (all of them together: its English)"""
     import podonor
     if True:
@@ -287,7 +296,7 @@ def fill_domain(pkgname, dom, cats, extra, self_label=None):
         os.makedirs(os.path.join(L10N, pkgname, dom), exist_ok=True)
         added = []
         for ll in langs():
-            tabs = [t for t in podonor.donor_tables(ll, [e for e in extra if e[0] == ll]) if t[0] != self_label]
+            tabs = [t for t in podonor.donor_tables(ll, [e for e in extra if e[0] == ll], first) if t[0] != self_label]
             od = own_folder(folders, ll)
             own = folders[od] if od else {}
             adds = []
@@ -437,6 +446,14 @@ def main(argv):
                 if line.strip():
                     extra.append(tuple(line.strip().split('=', 2)))
         make_src(argv[1], argv[2], extra)
+        return 0
+    if len(argv) >= 5 and argv[0] == 'make-sibling':     # make-sibling PACKAGE DOMAIN DIR LABEL [--donors FILE]
+        extra = []
+        if '--donors' in argv:
+            for line in open(argv[argv.index('--donors') + 1], encoding='utf-8'):
+                if line.strip():
+                    extra.append(tuple(line.strip().split('=', 2)))
+        make_sibling(argv[1], argv[2], argv[3], argv[4], extra)
         return 0
     if len(argv) >= 2 and argv[0] == 'make' and argv[1] == 'netsurf':
         extra = []

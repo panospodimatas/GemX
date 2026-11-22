@@ -1,0 +1,2574 @@
+# wpe (WPE) in nl: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+
+# from: WebKitGTK
+msgid " files"
+msgstr " bestanden"
+
+# from: WebKitGTK
+msgid "(None)"
+msgstr "(Geen)"
+
+# from: WebKitGTK
+msgid "A bitmask representing the state of the modifier keys"
+msgstr "Een bitmask dat de staat van de optietoets representeert"
+
+# from: GTK 3
+msgid "Activities"
+msgstr "Activiteiten"
+
+# from: WebKitGTK
+msgid "Allow modal dialogs"
+msgstr "Modale dialoogvensters toestaan"
+
+# from: WebKitGTK
+msgid "Alternate Title"
+msgstr "Alternatieve titel"
+
+# from: WebKitGTK
+msgid "An associated WebKitWebSettings instance"
+msgstr "Een geassocieerde instantie van WebKitWebSettings"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "Dieren en natuur"
+
+# from: GNOME Settings
+msgid "Authentication Required"
+msgstr "Authenticatie vereist"
+
+# from: WebKitGTK
+msgid "Auto Load Images"
+msgstr "Afbeeldingen automatisch laden"
+
+# from: WebKitGTK
+msgid "Auto Resize Window"
+msgstr "Venstergrootte automatisch aanpassen"
+
+# from: WebKitGTK
+msgid "Auto Shrink Images"
+msgstr "Afbeeldingen automatisch verkleinen"
+
+# from: WebKitGTK
+msgid "Auto load images"
+msgstr "Afbeeldingen automatisch laden"
+
+# from: WebKitGTK
+msgid "Automatically resize the toplevel window when a page requests it"
+msgstr "Grootte van topniveauvenster automatisch aanpassen wanneer pagina hierom vraagt"
+
+# from: WebKitGTK
+msgid "Automatically shrink standalone images to fit."
+msgstr "Automatisch losstaande afbeeldingen passend maken."
+
+# from: WebKitGTK
+msgid "Available Height"
+msgstr "Beschikbare hoogte"
+
+# from: WebKitGTK
+msgid "Available Width"
+msgstr "Beschikbare breedte"
+
+# from: LibreOffice
+msgid "Body"
+msgstr "Inhoud"
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "Lichaam en kledij"
+
+# from: WebKitGTK
+msgid "Button"
+msgstr "Knop"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Annuleren"
+
+# from: WebKitGTK
+msgid "Cannot determine destination URI for download with suggested filename %s"
+msgstr "Kan geen bestemmings-URI bepalen voor download met voorgestelde bestandsnaam %s"
+
+# from: WebKitGTK
+msgid "Check Spelling While _Typing"
+msgstr "Spelling controleren tijdens het typen"
+
+# from: WebKitGTK
+msgid "Check _Grammar With Spelling"
+msgstr "Grammatica controleren naast spelling"
+
+# from: WebKitGTK
+msgid "Choose File"
+msgstr "Kies een bestand"
+
+# from: WebKitGTK
+msgid "Choose Files"
+msgstr "Kies bestanden"
+
+# from: WebKitGTK
+msgctxt "Click to restart"
+msgid "Subtitle of the label to show on a snapshotted plug-in"
+msgstr "Subtitel van het te tonen label op een plug-in waar een snapshot van gemaakt is"
+
+# from: WebKitGTK
+msgctxt "Closed Captions"
+msgid "Menu section heading for closed captions"
+msgstr "Menusectiekop voor ondertiteling"
+
+# from: WebKitGTK
+msgid "Comma separated list of languages to use for spell checking"
+msgstr "Kommagescheiden lijst van talen voor spellingcontrole"
+
+# from: WebKitGTK
+msgid "Content Length"
+msgstr "Inhoudslengte"
+
+# from: WebKitGTK
+msgid "Content with the specified MIME type cannot be shown"
+msgstr "Kan inhoud met het aangegeven MIME-type niet tonen"
+
+# from: WebKitGTK
+msgid "Context"
+msgstr "Context"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Besturingselementen"
+
+# from: WebKitGTK
+msgid "Cop_y Audio Link Location"
+msgstr "Audioverwijzingsadres kopiëren"
+
+# from: WebKitGTK
+msgid "Cop_y Image"
+msgstr "Afbeelding kopiëren"
+
+# from: WebKitGTK
+msgid "Cop_y Video Link Location"
+msgstr "Videoverwijzingsadres kopiëren"
+
+# from: WebKitGTK
+msgid "Copy Image _Address"
+msgstr "Afbeeldingsadres kopiëren"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Koppeling kopiëren"
+
+# from: WebKitGTK
+msgid "Copy Link Loc_ation"
+msgstr "Verwijzingsadres kopiëren"
+
+# from: WebKitGTK
+msgid "Copy target list"
+msgstr "Kopieerdoellijst"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Knippen"
+
+# from: WebKitGTK
+msgid "Current Size"
+msgstr "Huidige grootte"
+
+# from: WebKitGTK
+msgid "Cursive Font Family"
+msgstr "Cursive-lettertypefamilie"
+
+# from: WebKitGTK
+msgid "Cursive font family"
+msgstr "Cursive-lettertypefamilie"
+
+# from: WebKitGTK
+msgid "Custom Encoding"
+msgstr "Aangepaste codering"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Laatst gewijzigd"
+
+# from: GTK 3
+msgid "Default"
+msgstr "Standaard"
+
+# from: WebKitGTK
+msgid "Default Encoding"
+msgstr "Standaardcodering"
+
+# from: WebKitGTK
+msgid "Default Font Family"
+msgstr "Standaard lettertypefamilie"
+
+# from: WebKitGTK
+msgid "Default Font Size"
+msgstr "Standaard korpsgrootte"
+
+# from: WebKitGTK
+msgid "Default Monospace Font Size"
+msgstr "Standaard Monospace-lettergrootte"
+
+# from: WebKitGTK
+msgid "Default charset"
+msgstr "Standaard tekenset"
+
+# from: WebKitGTK
+msgid "Default font family"
+msgstr "Standaard lettertypefamilie"
+
+# from: WebKitGTK
+msgid "Default font size"
+msgstr "Standaard korpsgrootte"
+
+# from: WebKitGTK
+msgid "Default monospace font size"
+msgstr "Standaard vaste breefte-lettergrootte"
+
+# from: WebKitGTK
+msgid "Desktop Width"
+msgstr "Bureaubladbreedte"
+
+# from: WebKitGTK
+msgid "Destination"
+msgstr "Bestemming"
+
+# from: WebKitGTK
+msgid "Destination URI"
+msgstr "Bestemmings-URI"
+
+# from: WebKitGTK
+msgid "Details"
+msgstr "Details"
+
+# from: WebKitGTK
+msgid "Determines the current policy for the horizontal scrollbar of the frame."
+msgstr "Bepaalt het beleid voor de horizontale schuifbalk van het frame"
+
+# from: WebKitGTK
+msgid "Determines the current policy for the vertical scrollbar of the frame."
+msgstr "Bepaalt het huidige beleid voor de verticale schuifbalk van het frame."
+
+# from: WebKitGTK
+msgid "Determines the current progress of the download"
+msgstr "Bepaalt de huidige voortgang van de download"
+
+# from: WebKitGTK
+msgid "Determines the current status of the download"
+msgstr "Bepaalt de huidige status van de download"
+
+# from: WebKitGTK
+msgid "Determines whether or not the attributes are valid, and can be used."
+msgstr "Bepaalt of de attributen geldig zijn en kunnen worden gebruikt of niet."
+
+# from: WebKitGTK
+msgid "Determines whether or not the user can zoom in and out."
+msgstr "Bepaalt of de gebruiker kan in– en uitzoomen."
+
+# from: WebKitGTK
+msgid "Device DPI"
+msgstr "Apparaat-DPI"
+
+# from: WebKitGTK
+msgid "Device Height"
+msgstr "Apparaathoogte"
+
+# from: WebKitGTK
+msgid "Device Pixel Ratio"
+msgstr "Apparaat-pixelverhouding"
+
+# from: WebKitGTK
+msgid "Device Width"
+msgstr "Apparaatbreedte"
+
+# from: WebKitGTK
+msgid "Display Name"
+msgstr "Weergavenaam"
+
+# from: GNOME Settings
+msgid "Done"
+msgstr "Klaar"
+
+# from: WebKitGTK
+msgid "Download _Audio"
+msgstr "Audio downloaden"
+
+# from: WebKitGTK
+msgid "Download _Video"
+msgstr "Video downloaden"
+
+# from: WebKitGTK
+msgid "Editable"
+msgstr "Bewerkbaar"
+
+# from: WebKitGTK
+msgid "Editing behavior"
+msgstr "Gedrag bij bewerken"
+
+# from: WebKitGTK
+msgid "Enable Caret Browsing"
+msgstr "Cursor-browsen inschakelen"
+
+# from: WebKitGTK
+msgid "Enable DNS prefetching"
+msgstr "DNS-vooraf-ophalen inschakelen"
+
+# from: WebKitGTK
+msgid "Enable DOM paste"
+msgstr "DOM-plakken inschakelen"
+
+# from: WebKitGTK
+msgid "Enable Default Context Menu"
+msgstr "Standaard-contextmenu inschakelen"
+
+# from: WebKitGTK
+msgid "Enable Developer Extras"
+msgstr "Extraatjes voor ontwikkelaars"
+
+# from: WebKitGTK
+msgid "Enable Frame Flattening"
+msgstr "Platmaken van frames inschakelen"
+
+# from: WebKitGTK
+msgid "Enable Fullscreen"
+msgstr "Volledig scherm inschakelen"
+
+# from: WebKitGTK
+msgid "Enable HTML5 Database"
+msgstr "HTML5-database inschakelen"
+
+# from: WebKitGTK
+msgid "Enable HTML5 Local Storage"
+msgstr "HTML5-lokale opslag inschakelen"
+
+# from: WebKitGTK
+msgid "Enable HTML5 database"
+msgstr "HTML5-database inschakelen"
+
+# from: WebKitGTK
+msgid "Enable HTML5 local storage"
+msgstr "HTML5-lokale opslag inschakelen"
+
+# from: WebKitGTK
+msgid "Enable Hyperlink Auditing"
+msgstr "Hyperlink-auditing inschakelen"
+
+# from: WebKitGTK
+msgid "Enable Java"
+msgstr "Java inschakelen"
+
+# from: WebKitGTK
+msgid "Enable Java Applet"
+msgstr "Java-applet inschakelen"
+
+# from: WebKitGTK
+msgid "Enable JavaScript"
+msgstr "Javascript inschakelen"
+
+# from: WebKitGTK
+msgid "Enable JavaScript profiling"
+msgstr "JavaScript-profilering inschakelen"
+
+# from: WebKitGTK
+msgid "Enable JavaScript."
+msgstr "JavaScripts inschakelen."
+
+# from: WebKitGTK
+msgid "Enable Media Stream"
+msgstr "Media-stream inschakelen"
+
+# from: WebKitGTK
+msgid "Enable MediaSource"
+msgstr "MediaSource inschakelen"
+
+# from: WebKitGTK
+msgid "Enable Plugins"
+msgstr "Plugins inschakelen"
+
+# from: WebKitGTK
+msgid "Enable Private Browsing"
+msgstr "Privé-browsen inschakelen"
+
+# from: WebKitGTK
+msgid "Enable Scripts"
+msgstr "Scripts inschakelen"
+
+# from: WebKitGTK
+msgid "Enable Site Specific Quirks"
+msgstr "Site-specifieke eigenaardigheden inschakelen"
+
+# from: WebKitGTK
+msgid "Enable Spatial Navigation"
+msgstr "Ruimtelijke navigatie inschakelen"
+
+# from: WebKitGTK
+msgid "Enable Spell Checking"
+msgstr "Spellingcontrole inschakelen"
+
+# from: WebKitGTK
+msgid "Enable Timeline profiling"
+msgstr "Tijdslijn-profilering inschakelen"
+
+# from: WebKitGTK
+msgid "Enable WebAudio"
+msgstr "WebAudio inschakelen"
+
+# from: WebKitGTK
+msgid "Enable WebGL"
+msgstr "WebGL inschakelen"
+
+# from: WebKitGTK
+msgid "Enable XSS Auditor"
+msgstr "XSS-auditor inschakelen"
+
+# from: WebKitGTK
+msgid "Enable XSS auditor"
+msgstr "XSS-auditor inschakelen"
+
+# from: WebKitGTK
+msgid "Enable accelerated compositing"
+msgstr "Versnelde compositing inschakelen"
+
+# from: WebKitGTK
+msgid "Enable developer extras"
+msgstr "Extraatjes voor ontwikkelaars inschakelen"
+
+# from: WebKitGTK
+msgid "Enable display of insecure content"
+msgstr "Weergave van onveilige inhoud inschakelen"
+
+# from: WebKitGTK
+msgid "Enable embedded plugin objects."
+msgstr "Ingebedde plugin-objecten inschakelen."
+
+# from: WebKitGTK
+msgid "Enable embedded scripting languages."
+msgstr "Ingebedde scripttalen inschakelen."
+
+# from: WebKitGTK
+msgid "Enable frame flattening"
+msgstr "Frame-platmaken inschakelen"
+
+# from: WebKitGTK
+msgid "Enable hyperlink auditing"
+msgstr "Hyperlink-auditing inschakelen"
+
+# from: WebKitGTK
+msgid "Enable offline web application cache"
+msgstr "Offline webapplicatiebuffer inschakelen"
+
+# from: WebKitGTK
+msgid "Enable page cache"
+msgstr "Paginabuffer inschakelen"
+
+# from: WebKitGTK
+msgid "Enable plugins"
+msgstr "Plug-ins inschakelen"
+
+# from: WebKitGTK
+msgid "Enable private browsing"
+msgstr "Privé-browsen inschakelen"
+
+# from: WebKitGTK
+msgid "Enable resizable text areas"
+msgstr "Tekstgebieden van grootte veranderbaar"
+
+# from: WebKitGTK
+msgid "Enable running of insecure content"
+msgstr "Starten van onveilige inhoud inschakelen"
+
+# from: WebKitGTK
+msgid "Enable smooth scrolling"
+msgstr "Vloeiend schuiven aanzetten"
+
+# from: WebKitGTK
+msgid "Enable tabs to links"
+msgstr "Tabbladen naar verwijzingen inschakelen"
+
+# from: WebKitGTK
+msgid "Enable universal access from file URIs"
+msgstr "Universele toegang vanaf bestands-URI's inschakelen"
+
+# from: WebKitGTK
+msgid "Enabled"
+msgstr "Ingeschakeld"
+
+# from: WebKitGTK
+msgid "Enables private browsing mode"
+msgstr "Schakelt de stand voor privé-browsen in"
+
+# from: WebKitGTK
+msgid "Enables special extensions that help developers"
+msgstr "Schakelt speciale uitbreidingen in die ontwikkelaars helpen"
+
+# from: WebKitGTK
+msgid "Enables spell checking while typing"
+msgstr "Schakelt spellingcontrole tijdens het typen in"
+
+# from: WebKitGTK
+msgid "Enables the handling of right-clicks for the creation of the default context menu"
+msgstr "Schakelt het afhandelen van klikken met de tweede muisknop in voor het creëren van het standaard contextmenu"
+
+# from: WebKitGTK
+msgid "Enables the site-specific compatibility workarounds"
+msgstr "Schakelt omzeilingen in voor compatibiliteit met specifieke websites"
+
+# from: WebKitGTK
+msgid "Encoding"
+msgstr "Codering"
+
+# from: WebKitGTK
+msgid "Enforce 96 DPI"
+msgstr "96 DPI afdwingen"
+
+# from: WebKitGTK
+msgid "Enforce a resolution of 96 DPI"
+msgstr "Een resolutie van 96 DPI afdwingen"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Schermvullende weergave"
+
+# from: WebKitGTK
+msgid "Estimated Progress"
+msgstr "Geschatte voortgang"
+
+# from: WebKitGTK
+msgid "Exit fullscreen mode"
+msgstr "Volledig scherm verlaten"
+
+# from: WebKitGTK
+msgid "Expected Size"
+msgstr "Verwachte grootte"
+
+# from: WebKitGTK
+msgid "Fantasy Font Family"
+msgstr "Fantasy-lettertypefamilie"
+
+# from: WebKitGTK
+msgid "Fantasy font family"
+msgstr "Fantasy-lettertypefamilie"
+
+# from: WebKitGTK
+msgid "Favicons database not initialized yet"
+msgstr "Favicons-database nog niet geïnitialiseerd"
+
+# from: WebKitGTK
+msgid "File does not exist"
+msgstr "Bestand bestaat niet"
+
+# from: WebKitGTK
+msgid "Filename"
+msgstr "Bestandsnaam"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "Vlaggen"
+
+# from: WebKitGTK
+msgid "Flags indicating the kind of target that received the event."
+msgstr "Markeringen die het soort doel beschrijven voor ontvangst van de gebeurtenis."
+
+# from: WebKitGTK
+msgid "Flags with the context of the WebKitHitTestResult"
+msgstr "Markeert met de context van het WebKitHitTestResult"
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "Eten en drinken"
+
+# from: WebKitGTK
+msgid "Frame Name"
+msgstr "Framenaam"
+
+# from: WebKitGTK
+msgid "Frame load was interrupted"
+msgstr "Laden van het frame onderbroken"
+
+# from: WebKitGTK
+msgid "Frame name"
+msgstr "Framenaam"
+
+# from: WebKitGTK
+msgid "Full content zoom"
+msgstr "Zoomen op volledige inhoud"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "Schermvullend"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Geometrie"
+
+# from: Xfce thunar
+msgid "Go"
+msgstr "Ga naar"
+
+# from: WebKitGTK
+msgid "Height"
+msgstr "Hoogte"
+
+# from: Gnumeric
+msgid "Hide"
+msgstr "Verbergen"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Bedieningselementen verbergen"
+
+# from: WebKitGTK
+msgid "Horizontal Scrollbar Policy"
+msgstr "Beleid voor horizontale schuifbalk"
+
+# from: WebKitGTK
+msgid "Host"
+msgstr "Hostcomputer"
+
+# from: GTK 3
+msgid "ID"
+msgstr "Id"
+
+# from: WebKitGTK
+msgid "Icon URI"
+msgstr "Pictogram-URI"
+
+# from: WebKitGTK
+msgid "Ignore _Grammar"
+msgstr "Grammatica negeren"
+
+# from: WebKitGTK
+msgid "Image URI"
+msgstr "Afbeeldings-URI"
+
+# from: WebKitGTK
+msgid "Initial Scale Factor"
+msgstr "Aanvankelijke schaalfactor"
+
+# from: WebKitGTK
+msgid "Inner node"
+msgstr "Ingesloten node"
+
+# from: WebKitGTK
+msgid "Input _Methods"
+msgstr "Invoermethoden"
+
+# from: GTK 3
+msgid "Insert _Emoji"
+msgstr "Emoji invoegen"
+
+# from: WebKitGTK
+msgid "Inspect _Element"
+msgstr "Element inspecteren"
+
+# from: WebKitGTK
+msgid "Inspected URI"
+msgstr "Geïnspecteerde URI"
+
+# from: WebKitGTK
+msgid "Invalid page range"
+msgstr "Ongeldig paginabereik"
+
+# from: WebKitGTK
+msgid "JavaScript can access Clipboard"
+msgstr "JavaScript heeft toegang tot klembord"
+
+# from: WebKitGTK
+msgid "JavaScript can access clipboard"
+msgstr "JavaScript heeft toegang tot klembord"
+
+# from: WebKitGTK
+msgid "JavaScript can open windows automatically"
+msgstr "JavaScript kan automatisch vensters openen"
+
+# from: WebKitGTK
+msgid "LRE Left-to-right _embedding"
+msgstr "LRE Links-naar-rechts inbedding"
+
+# from: WebKitGTK
+msgid "LRM _Left-to-right mark"
+msgstr "LRM Links-naar-rechts markering"
+
+# from: WebKitGTK
+msgid "LRO Left-to-right _override"
+msgstr "LRO Links-naar-rechts tenietdoen"
+
+# from: WebKitGTK
+msgid "Languages to use for spell checking"
+msgstr "Te gebruiken talen bij spellingcontrole"
+
+# from: WebKitGTK
+msgid "Last visited Time"
+msgstr "Laatst bezocht op"
+
+# from: Gnumeric
+msgid "Left to Right"
+msgstr "Links naar rechts"
+
+# from: WebKitGTK
+msgid "Link Label"
+msgstr "Verwijzingslabel"
+
+# from: WebKitGTK
+msgid "Link Title"
+msgstr "Verwijzingstitel"
+
+# from: WebKitGTK
+msgid "Link URI"
+msgstr "Verwijzings-URI"
+
+# from: WebKitGTK
+msgid "Live Broadcast"
+msgstr "Live-uitzending"
+
+# from: WebKitGTK
+msgid "Load icons ignoring image load setting"
+msgstr "Pictogrammen laden en daarbij afbeeldingenlaadinstelling negeren"
+
+# from: WebKitGTK
+msgid "Load images automatically."
+msgstr "Automatisch afbeeldingen laden."
+
+# from: WebKitGTK
+msgid "Load request cancelled"
+msgstr "Laadaanvraag geannuleerd"
+
+# from: WebKitGTK
+msgid "Loading..."
+msgstr "Laden…"
+
+# from: WebKitGTK
+msgid "Loading…"
+msgstr "Laden…"
+
+# from: WebKitGTK
+msgid "Local Storage Database Path"
+msgstr "Pad naar database voor lokale opslag"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Herhalen"
+
+# from: WebKitGTK
+msgid "MIME Type"
+msgstr "MIME-type"
+
+# from: WebKitGTK
+msgid "MIME types"
+msgstr "MIME-typen"
+
+# from: WebKitGTK
+msgid "MIME types filter"
+msgstr "Filter voor MIME-typen"
+
+# from: WebKitGTK
+msgid "Maximum Scale Factor"
+msgstr "Maximum-schaalfactor"
+
+# from: WebKitGTK
+msgid "Maximum matches count"
+msgstr "Maximum aantal overeenkomsten"
+
+# from: WebKitGTK
+msgid "Media URI"
+msgstr "Media-URI"
+
+# from: WebKitGTK
+msgid "Media playback allows inline"
+msgstr "Inline media afspelen toegestaan"
+
+# from: WebKitGTK
+msgid "Media playback requires user gesture"
+msgstr "Afspelen van media vereist gebaar van gebruiker"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Onbekend"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a closed captions track that has no other name"
+msgid "No label"
+msgstr "Geen label"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Onbekend"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "No label"
+msgstr "Geen label"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Onbekend"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Auto"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Uit"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Uit"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Aan"
+
+# from: WebKitGTK
+msgctxt "Menu section heading for subtitles"
+msgid "Subtitles"
+msgstr "Ondertiteling"
+
+# from: WebKitGTK
+msgid "Message"
+msgstr "Bericht"
+
+# from: WebKitGTK
+msgid "Minimum Font Size"
+msgstr "Minimum korpsgrootte"
+
+# from: WebKitGTK
+msgid "Minimum Logical Font Size"
+msgstr "Minimum logische korpsgrootte"
+
+# from: WebKitGTK
+msgid "Minimum Scale Factor"
+msgstr "Minimum-schaalfactor"
+
+# from: WebKitGTK
+msgid "Minimum font size"
+msgstr "Minimum korpsgrootte"
+
+# from: WebKitGTK
+msgid "Missing Plug-in"
+msgstr "Ontbrekende plug-in"
+
+# from: WebKitGTK
+msgid "Modifier state"
+msgstr "Staat van de optietoets"
+
+# from: WebKitGTK
+msgid "Monospace Font Family"
+msgstr "Monospace-lettertypefamilie"
+
+# from: WebKitGTK
+msgid "Monospace font family"
+msgstr "Vaste breedte-lettertypefamilie"
+
+# from: WebKitGTK
+msgid "Mouse button"
+msgstr "Muisknop"
+
+# from: WebKitGTK
+msgid "Mouse event modifiers"
+msgstr "Muisgebeurtenis-controletoetsen"
+
+# from: WebKitGTK
+msgid "Name"
+msgstr "Naam"
+
+# from: WebKitGTK
+msgid "Navigation URI request"
+msgstr "Navigatie-URI-aanvraag"
+
+# from: WebKitGTK
+msgid "Network Request"
+msgstr "Netwerkaanvraag"
+
+# from: WebKitGTK
+msgid "Network Response"
+msgstr "Netwerkantwoord"
+
+# from: WebKitGTK
+msgid "No Guesses Found"
+msgstr "Geen suggesties gevonden"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "Geen resultaten gevonden"
+
+# from: WebKitGTK
+msgid "No recent searches"
+msgstr "Geen recente zoekopdrachten"
+
+# from: WebKitGTK
+msgid "Not allowed to use restricted network port"
+msgstr "Gebruik van beperkte netwerkpoort niet toegestaan"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Objecten"
+
+# from: WebKitGTK
+msgid "Off"
+msgstr "Uit"
+
+# from: WebKitGTK
+msgid "Open Link in New _Window"
+msgstr "Verwijzing openen in nieuw venster"
+
+# from: WebKitGTK
+msgid "Open _Audio in New Window"
+msgstr "Audio openen in nieuw venster"
+
+# from: WebKitGTK
+msgid "Open _Frame in New Window"
+msgstr "Deelvenster openen in nieuw venster"
+
+# from: WebKitGTK
+msgid "Open _Image in New Window"
+msgstr "Afbeelding openen in nieuw venster"
+
+# from: WebKitGTK
+msgid "Open _Video in New Window"
+msgstr "Video openen in nieuw venster"
+
+# from: WebKitGTK
+msgid "Operation was cancelled"
+msgstr "Bewerking is geannuleerd"
+
+# from: WebKitGTK
+msgid "Original URI"
+msgstr "Originele URI"
+
+# from: WebKitGTK
+msgid "PDF _Pop directional formatting"
+msgstr "PDF Pop richtingsformattering"
+
+# from: WebKitGTK
+msgid "Page %s does not have a favicon"
+msgstr "Pagina %s beschikt niet over een favicon"
+
+# from: WebKitGTK
+msgid "Page Setup"
+msgstr "Pagina-instellingen"
+
+# from: Gnumeric
+msgid "Parameters"
+msgstr "Parameters"
+
+# from: WebKitGTK
+msgid "Password:"
+msgstr "Wachtwoord:"
+
+# from: WebKitGTK
+msgid "Paste target list"
+msgstr "Plakdoellijst"
+
+# from: WebKitGTK
+msgid "Path"
+msgstr "Pad"
+
+# from: WebKitGTK
+msgid "Pause"
+msgstr "Pauzeren"
+
+# from: WebKitGTK
+msgid "Pictograph font family"
+msgstr "Pictograph-lettertypefamilie"
+
+# from: WebKitGTK
+msgid "Play"
+msgstr "Afspelen"
+
+# from: WebKitGTK
+msgid "Play movie in fullscreen mode"
+msgstr "Film afspelen in volledig scherm"
+
+# from: WebKitGTK
+msgid "Plug-in Failure"
+msgstr "Fout in plug-in"
+
+# from: WebKitGTK
+msgid "Plugin will handle load"
+msgstr "Plug-in handelt het laden af"
+
+# from: WebKitGTK
+msgid "Port"
+msgstr "Poort"
+
+# from: WebKitGTK
+msgid "Print Backgrounds"
+msgstr "Achtergronden afdrukken"
+
+# from: WebKitGTK
+msgid "Print Settings"
+msgstr "Afdrukinstellingen"
+
+# from: WebKitGTK
+msgid "Printer not found"
+msgstr "Printer niet gevonden"
+
+# from: WebKitGTK
+msgid "Profile the WebCore instrumentation."
+msgstr "De instrumentering van WebCore profileren."
+
+# from: WebKitGTK
+msgid "Profile the executed JavaScript."
+msgstr "De uitgevoerde JavaScript profileren."
+
+# from: WebKitGTK
+msgid "Progress"
+msgstr "Voortgang"
+
+# from: WebKitGTK
+msgid "Protocol"
+msgstr "Protocol"
+
+# from: WebKitGTK
+msgid "RLE Right-to-left e_mbedding"
+msgstr "RLE Rechts-naar-links inbedding"
+
+# from: WebKitGTK
+msgid "RLM _Right-to-left mark"
+msgstr "RLM Rechts-naar-links markering"
+
+# from: WebKitGTK
+msgid "RLO Right-to-left o_verride"
+msgstr "RLO Rechts-naar-links tenietdoen"
+
+# from: WebKitGTK
+msgid "Reason"
+msgstr "Reden"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Onlangs gebruikt"
+
+# from: WebKitGTK
+msgid "Recent searches"
+msgstr "Recente zoekopdrachten"
+
+# from: WebKitGTK
+msgid "Reset"
+msgstr "Herinitialiseren"
+
+# from: WebKitGTK
+msgid "Resizable Text Areas"
+msgstr "Tekstgebieden van grootte veranderbaar"
+
+# from: WebKitGTK
+msgid "Respect Image Orientation"
+msgstr "Afbeeldingsoriëntatie respecteren"
+
+# from: WebKitGTK
+msgid "Response"
+msgstr "Reactie"
+
+# from: WebKitGTK
+msgid "Returns the @web_view's document title"
+msgstr "Geeft de documenttitel van de @webview terug"
+
+# from: WebKitGTK
+msgid "Returns the current URI of the contents displayed by the @web_view"
+msgstr "Geeft de huidige URI terug van de inhoud die de @webview weergeeft"
+
+# from: Gnumeric
+msgid "Right to Left"
+msgstr "Rechts naar links"
+
+# from: WebKitGTK
+msgid "Sa_ve Image As"
+msgstr "Afbeelding opslaan als…"
+
+# from: WebKitGTK
+msgid "Sans Serif Font Family"
+msgstr "Sans Serif-lettertypefamilie"
+
+# from: WebKitGTK
+msgid "Sans-serif font family"
+msgstr "Sans Serif-lettertypefamilie"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Zoeken"
+
+# from: WebKitGTK
+msgid "Search Options"
+msgstr "Zoekopties"
+
+# from: WebKitGTK
+msgid "Search options to be used in the search operation"
+msgstr "Te gebruiken zoekopties in de zoekopdracht"
+
+# from: WebKitGTK
+msgid "Search text"
+msgstr "Zoekterm"
+
+# from: WebKitGTK
+msgid "Security Origin"
+msgstr "Beveiligingsbron"
+
+# from: WebKitGTK
+msgid "Select File"
+msgstr "Bestand selecteren"
+
+# from: WebKitGTK
+msgid "Select Files"
+msgstr "Bestanden selecteren"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Alles selecteren"
+
+# from: Gnumeric
+msgid "Select a file"
+msgstr "Een bestand selecteren"
+
+# from: WebKitGTK
+msgid "Select multiple files"
+msgstr "Meerdere bestanden selecteren"
+
+# from: WebKitGTK
+msgid "Selected files"
+msgstr "Geselecteerde bestanden"
+
+# from: WebKitGTK
+msgid "Serif Font Family"
+msgstr "Serif-lettertypefamilie"
+
+# from: WebKitGTK
+msgid "Serif font family"
+msgstr "Serif-lettertypefamilie"
+
+# from: WebKitGTK
+msgid "Server message:"
+msgstr "Serverbericht:"
+
+# from: GNOME Settings
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Instellen"
+
+# from: WebKitGTK
+msgid "Settings"
+msgstr "Instellingen"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Bedieningselementen tonen"
+
+# from: WebKitGTK
+msgid "Size"
+msgstr "Grootte"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "Smileys en personen"
+
+# from: WebKitGTK
+msgctxt "Snapshotted Plug-In"
+msgid "Title of the label to show on a snapshotted plug-in"
+msgstr "Titel van het te tonen label op een plug-in waar een snapshot van gemaakt is"
+
+# from: WebKitGTK
+msgid "Spelling and _Grammar"
+msgstr "Spelling en grammatica"
+
+# from: WebKitGTK
+msgid "Status"
+msgstr "Status"
+
+# from: WebKitGTK
+msgid "Status Code"
+msgstr "Statuscode"
+
+# from: WebKitGTK
+msgid "Submit"
+msgstr "Indienen"
+
+# from: WebKitGTK
+msgid "Subtitles"
+msgstr "Ondertiteling"
+
+# from: WebKitGTK
+msgid "Suggested Filename"
+msgstr "Gesuggereerde bestandsnaam"
+
+# from: WebKitGTK
+msgid "Suggested filename"
+msgstr "Voorgestelde bestandsnaam"
+
+# from: WebKitGTK
+msgid "Switch Video to _Fullscreen"
+msgstr "Video naar volledig scherm overschakelen"
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "Symbolen"
+
+# from: WebKitGTK
+msgid "Tab key cycles through elements"
+msgstr "Tab-toets wandelt door elementen"
+
+# from: Thunderbird
+msgid "Tag"
+msgstr "Labelen"
+
+# from: WebKitGTK
+msgid "Target frame"
+msgstr "Doelframe"
+
+# from: WebKitGTK
+msgid "Text to search for in the view"
+msgstr "Tekst om naar te zoeken in de webweergave"
+
+# from: WebKitGTK
+msgid "The MIME type of the resource"
+msgstr "De MIME-type van de bron"
+
+# from: WebKitGTK
+msgid "The SoupMessage that backs the request."
+msgstr "De SoupMessage die achter de aanvraag zit."
+
+# from: WebKitGTK
+msgid "The SoupMessage that backs the response."
+msgstr "De SoupMessage die achter het antwoord zit."
+
+# from: WebKitGTK
+msgid "The URI for the favicon for the #WebKitWebView."
+msgstr "De URI voor het favicon van de #WebKitWebView."
+
+# from: WebKitGTK
+msgid "The URI of a stylesheet that is applied to every page."
+msgstr "De URI van een stijlblad dat wordt toegepast op elke pagina."
+
+# from: WebKitGTK
+msgid "The URI of the history item"
+msgstr "De URI van het geschiedenis-item"
+
+# from: WebKitGTK
+msgid "The URI of the image that is part of the target that received the event, if any."
+msgstr "De URI van de afbeelding die onderdeel is van het doel voor gebeurtenisontvangst, indien aanwezig."
+
+# from: WebKitGTK
+msgid "The URI of the media that is part of the target that received the event, if any."
+msgstr "De URI van de media die onderdeel zijn van het doel voor gebeurtenisontvangst, indien aanwezig."
+
+# from: WebKitGTK
+msgid "The URI of the resource"
+msgstr "De URI van de bron"
+
+# from: WebKitGTK
+msgid "The URI request that is associated with this navigation"
+msgstr "De URI die is geassocieerd met deze navigatie"
+
+# from: WebKitGTK
+msgid "The URI that is currently being inspected"
+msgstr "De URI die momenteel geïnspecteerd wordt"
+
+# from: WebKitGTK
+msgid "The URI that was requested as the target for the navigation"
+msgstr "De URI die werd aangevraagd als bestemming voor de navigatie"
+
+# from: WebKitGTK
+msgid "The URI to which the request will be made."
+msgstr "De URI waarnaar de aanvraag gestuurd wordt."
+
+# from: WebKitGTK
+msgid "The URI to which the response will be made."
+msgstr "De URI waarnaar het antwoord verstuurd wordt."
+
+# from: WebKitGTK
+msgid "The URI to which the target that received the event points, if any."
+msgstr "De URI waarnaar het doel wijst dat de gebeurtenispunten ontvangen heeft, indien aanwezig."
+
+# from: WebKitGTK
+msgid "The User-Agent string used by WebKitGtk"
+msgstr "De User-Agent-tekenreeks die WebKitGtk gebruikt"
+
+# from: WebKitGTK
+msgid "The Web View that renders the Web Inspector itself"
+msgstr "De webweergave die die Webinspector zelf weergeeft"
+
+# from: WebKitGTK
+msgid "The WebView associated with this find controller"
+msgstr "De met deze zoekcontroller geassocieerde webweergave"
+
+# from: WebKitGTK
+msgid "The absolute filename of the Web Storage database"
+msgstr "De absolute bestandsnaam van de Web Storage-database"
+
+# from: WebKitGTK
+msgid "The absolute path of the icon database folder"
+msgstr "Het absolute pad van de pictogramdatabase-map"
+
+# from: WebKitGTK
+msgid "The alternate title of the history item"
+msgstr "De alternatieve titel van het geschiedenis-item"
+
+# from: WebKitGTK
+msgid "The associated WebKitViewportAttributes instance"
+msgstr "De geassocieerde instantie van WebKitViewportAttributes"
+
+# from: WebKitGTK
+msgid "The associated WebKitWebInspector instance"
+msgstr "De geassocieerde instantie van WebKitWebInspector"
+
+# from: WebKitGTK
+msgid "The behavior mode to use in editing mode"
+msgstr "De gedragsmodus in de bewerkingsstand"
+
+# from: WebKitGTK
+msgid "The button used to click"
+msgstr "De knop voor het klikken"
+
+# from: WebKitGTK
+msgid "The cumulative size of all web databases in the security origin"
+msgstr "De opgetelde grootte van alle webdatabases in de beveiligingsbron"
+
+# from: WebKitGTK
+msgid "The current URI of the contents displayed by the frame"
+msgstr "De huidige URI van de in het frame weergegeven inhoud"
+
+# from: WebKitGTK
+msgid "The current size of the Web Database database"
+msgstr "De huidige grootte van de Web Database-database"
+
+# from: WebKitGTK
+msgid "The custom encoding of the web view"
+msgstr "De aangepaste codering van de webweergave"
+
+# from: WebKitGTK
+msgid "The default Cursive font family used to display text."
+msgstr "De standaard Cursive-lettertypefamilie om tekst weer te geven."
+
+# from: WebKitGTK
+msgid "The default Fantasy font family used to display text."
+msgstr "De standaard Fantasy-lettertypefamilie om tekst weer te geven."
+
+# from: WebKitGTK
+msgid "The default Sans Serif font family used to display text."
+msgstr "De standaard Sans Serif-lettertypefamilie om tekst weer te geven."
+
+# from: WebKitGTK
+msgid "The default Serif font family used to display text."
+msgstr "De standaard Serif-lettertypefamilie om tekst weer te geven."
+
+# from: WebKitGTK
+msgid "The default encoding of the web view"
+msgstr "Standaard codering van de webweergave"
+
+# from: WebKitGTK
+msgid "The default encoding used to display text."
+msgstr "De standaardcodering om tekst weer te geven."
+
+# from: WebKitGTK
+msgid "The default font family used to display monospace text."
+msgstr "De standaard lettertypefamilie om vaste-breedte-tekst weer te geven."
+
+# from: WebKitGTK
+msgid "The default font family used to display text."
+msgstr "De standaard lettertypefamilie om tekst weer te geven."
+
+# from: WebKitGTK
+msgid "The default font size used to display monospace text."
+msgstr "De standaard lettergrootte om vaste-breedte-tekst weer te geven."
+
+# from: WebKitGTK
+msgid "The default font size used to display text."
+msgstr "De standaard korpsgrootte om tekst weer te geven."
+
+# from: WebKitGTK
+msgid "The default text charset used when interpreting content with unspecified charset."
+msgstr "De standaard te gebruiken tekenset bij het analyseren van inhoud met onbekende tekenset."
+
+# from: WebKitGTK
+msgid "The destination URI where to save the file"
+msgstr "De bestemmings-URI waar dit bestand opgeslagen moet worden"
+
+# from: WebKitGTK
+msgid "The device pixel ratio of the viewport."
+msgstr "De apparaat-pixelverhouding van de viewport."
+
+# from: WebKitGTK
+msgid "The display name of the Web Storage database"
+msgstr "De weergavenaam van de Web Storage-database"
+
+# from: WebKitGTK
+msgid "The document title of the frame"
+msgstr "De titel van het huidige frame"
+
+# from: WebKitGTK
+msgid "The expected size of the Web Database database"
+msgstr "De verwachte grootte van de Web Database-database"
+
+# from: WebKitGTK
+msgid "The filename suggested as default when saving"
+msgstr "De standaard gesuggereerde bestandsnaam bij het opslaan"
+
+# from: WebKitGTK
+msgid "The filter currently associated with the request"
+msgstr "De momenteel met de aanvraag geassocieerde filter"
+
+# from: WebKitGTK
+msgid "The font family to use as the default for content that does not specify a font."
+msgstr "De te gebruiken lettertypenfamilie als standaard voor inhoud die geen lettertype specificeert."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using cursive font."
+msgstr "De te gebruiken lettertypefamilie voor inhoud die een cursief lettertype gebruikt."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using fantasy font."
+msgstr "De te gebruiken lettertypefamilie voor inhoud die een fantasie-lettertype gebruikt."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using monospace font."
+msgstr "De standaard lettertypefamilie om vaste-breedte-tekst weer te geven."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using pictograph font."
+msgstr "De te gebruiken lettertypefamilie voor inhoud die het pictograph-lettertype gebruikt."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using sans-serif font."
+msgstr "De te gebruiken lettertypefamilie voor inhoud die een schreefloos lettertype gebruikt."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using serif font."
+msgstr "De te gebruiken lettertypefamilie voor inhoud die een lettertype met schreef gebruikt."
+
+# from: WebKitGTK
+msgid "The frame name of the resource"
+msgstr "Naam van het frame van de bron"
+
+# from: WebKitGTK
+msgid "The height of the screen."
+msgstr "De hoogte van het scherm."
+
+# from: WebKitGTK
+msgid "The height of the viewport."
+msgstr "De hoogte van de viewport."
+
+# from: WebKitGTK
+msgid "The height of the visible area."
+msgstr "De hoogte van het zichtbare gebied."
+
+# from: WebKitGTK
+msgid "The host of the security origin"
+msgstr "De hostcomputer van de beveiligingsbron"
+
+# from: WebKitGTK
+msgid "The image URI"
+msgstr "De afbeeldings-URI"
+
+# from: WebKitGTK
+msgid "The initial page setup for the print operation"
+msgstr "De aanvankelijke pagina-instellingen voor de afdrukoperatie"
+
+# from: WebKitGTK
+msgid "The initial print settings for the print operation"
+msgstr "De aanvankelijke afdrukinstellingen voor de afdrukoperatie"
+
+# from: WebKitGTK
+msgid "The initial scale of the viewport."
+msgstr "De aanvankelijke schaal van de viewport."
+
+# from: WebKitGTK
+msgid "The inner DOM node associated with the hit test result."
+msgstr "De ingesloten DOM-node die geassocieerd is met het hittestresultaat."
+
+# from: WebKitGTK
+msgid "The length of the data already downloaded"
+msgstr "De hoeveelheid reeds gedownloade data"
+
+# from: WebKitGTK
+msgid "The level of zoom of the content"
+msgstr "Zoomfactor van de inhoud"
+
+# from: WebKitGTK
+msgid "The link URI"
+msgstr "De verwijzings-URI"
+
+# from: WebKitGTK
+msgid "The link label"
+msgstr "Het verwijzingslabel"
+
+# from: WebKitGTK
+msgid "The link title"
+msgstr "De verwijzingstitel"
+
+# from: WebKitGTK
+msgid "The list of MIME types associated with the request"
+msgstr "De lijst van met de aanvraag geassocieerde MIME-typen"
+
+# from: WebKitGTK
+msgid "The list of selected files associated with the request"
+msgstr "De lijst van met de aanvraag geassocieerde geselecteerde bestanden"
+
+# from: WebKitGTK
+msgid "The list of targets this web view supports for clipboard copying"
+msgstr "De lijst met targets die deze webweergave ondersteunt voor het kopiëren van het klembord"
+
+# from: WebKitGTK
+msgid "The list of targets this web view supports for clipboard pasting"
+msgstr "De lijst met targets die deze webview ondersteunt voor het plakken van het klembord"
+
+# from: WebKitGTK
+msgid "The local URI to where the download will be saved"
+msgstr "De lokale URI waarnaar de download weggeschreven wordt"
+
+# from: WebKitGTK
+msgid "The maximum number of matches in a given text to report"
+msgstr "Maximum aantal overeenkomsten in een gegeven tekst om te vermelden"
+
+# from: WebKitGTK
+msgid "The maximum scale of the viewport."
+msgstr "Maximumschaal van de viewport."
+
+# from: WebKitGTK
+msgid "The media URI"
+msgstr "De media-URI"
+
+# from: WebKitGTK
+msgid "The minimum font size used to display text."
+msgstr "De minimum lettergrootte om tekst weer te geven."
+
+# from: WebKitGTK
+msgid "The minimum logical font size used to display text."
+msgstr "De minimum logische korpsgrootte om tekst weer te geven."
+
+# from: WebKitGTK
+msgid "The minimum scale of the viewport."
+msgstr "De minimumschaal van de viewport."
+
+# from: WebKitGTK
+msgid "The modifiers active if this decision was triggered by a mouse event"
+msgstr "De actieve controletoetsen als deze beslissing geactiveerd werd door een muisgebeurtenis"
+
+# from: WebKitGTK
+msgid "The mouse button used if this decision was triggered by a mouse event"
+msgstr "De gebruikte muisknop als deze beslissing geactiveerd werd door een muisgebeurtenis"
+
+# from: WebKitGTK
+msgid "The name of the Web Database database"
+msgstr "De naam van de Web Database-database"
+
+# from: WebKitGTK
+msgid "The name of the frame"
+msgstr "Naam van het frame"
+
+# from: WebKitGTK
+msgid "The name of the new frame this navigation action targets"
+msgstr "De naam van het nieuwe frame waar deze navigatie-actie op is gericht"
+
+# from: WebKitGTK
+msgid "The network request for the URI that should be downloaded"
+msgstr "De netwerkaanvraag voor de te downloaden URI"
+
+# from: WebKitGTK
+msgid "The network response for the URI that should be downloaded"
+msgstr "Het netwerkantwoord voor de te downloaden URI"
+
+# from: WebKitGTK
+msgid "The number of dots per inch of the screen."
+msgstr "Het aantal punten per inch van het scherm."
+
+# from: WebKitGTK
+msgid "The original URI of the history item"
+msgstr "De originele URI van het geschiedenis-item"
+
+# from: WebKitGTK
+msgid "The path to where HTML5 Local Storage databases are stored."
+msgstr "Het pad waarnaar HTML5 lokale opslag-databases worden weggeschreven."
+
+# from: WebKitGTK
+msgid "The port of the security origin"
+msgstr "De poort van de beveiligingsbron"
+
+# from: WebKitGTK
+msgid "The protocol of the security origin"
+msgstr "Het protocol van de beveiligingsbron"
+
+# from: WebKitGTK
+msgid "The reason why this navigation is occurring"
+msgstr "De reden waarom deze navigatie optreedt"
+
+# from: WebKitGTK
+msgid "The response of the download"
+msgstr "De reactie van de download"
+
+# from: WebKitGTK
+msgid "The security origin of the database"
+msgstr "De beveiligingsbron van de database"
+
+# from: WebKitGTK
+msgid "The site %s:%i requests a username and password"
+msgstr "De pagina %s:%i vraagt om een gebruikersnaam en wachtwoord"
+
+# from: WebKitGTK
+msgid "The status code of the response as returned by the server."
+msgstr "De statuscode van de reactie zoals teruggegeven door de server."
+
+# from: WebKitGTK
+msgid "The suggested filename for the response."
+msgstr "De voorgestelde bestandsnaam voor de reactie."
+
+# from: WebKitGTK
+msgid "The target frame for the navigation"
+msgstr "Het doelframe voor de navigatie"
+
+# from: WebKitGTK
+msgid "The text encoding name of the resource"
+msgstr "De tekstcoderingsnaam van de bron"
+
+# from: WebKitGTK
+msgid "The time at which the history item was last visited"
+msgstr "De tijd waarop het geschiedenis-item het laatst is bezocht"
+
+# from: WebKitGTK
+msgid "The title of the history item"
+msgstr "De titel van het geschiedenis-item"
+
+# from: WebKitGTK
+msgid "The total size of the file"
+msgstr "De totale grootte van het bestand"
+
+# from: WebKitGTK
+msgid "The type of navigation triggering this decision"
+msgstr "Het type navigatie dat deze beslissing activeert"
+
+# from: WebKitGTK
+msgid "The user agent string"
+msgstr "De User-Agent-tekenreeks die WebKitGtk gebruikt"
+
+# from: WebKitGTK
+msgid "The value by which the zoom level is changed when zooming in or out."
+msgstr "De hoeveelheid waarmee het zoomniveau verandert bij het in- en uitzoomen."
+
+# from: WebKitGTK
+msgid "The web database quota of the security origin in bytes"
+msgstr "De webdatabase-quota voor de beveiligingsbron in bytes"
+
+# from: WebKitGTK
+msgid "The web view that will be printed"
+msgstr "De webweergave die wordt afgedrukt"
+
+# from: WebKitGTK
+msgid "The width of the screen."
+msgstr "De breedte van het scherm."
+
+# from: WebKitGTK
+msgid "The width of the viewport."
+msgstr "De breedte van de viewport."
+
+# from: WebKitGTK
+msgid "The width of the visible area."
+msgstr "De breedte van het zichtbare gebied."
+
+# from: WebKitGTK
+msgid "The width of viewport that works well for most web pages designed for desktop."
+msgstr "De breedte van de viewport die goed werkt voor de meeste webpagina's ontworpen voor het bureaublad."
+
+# from: WebKitGTK
+msgid "The x coordinate of the event relative to the view's window."
+msgstr "De x-coördinaat van de gebeurtenis relatief aan het venster van de view."
+
+# from: WebKitGTK
+msgid "The y coordinate of the event relative to the view's window."
+msgstr "De y-coördinaat van de gebeurtenis relatief aan het venster van de view."
+
+# from: WebKitGTK
+msgid "This is a searchable index. Enter search keywords: "
+msgstr "Dit is een doorzoekbare index. Voer zoekwoorden in: "
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "Tijd:"
+
+# from: WebKitGTK
+msgid "Title"
+msgstr "Titel"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "Ok"
+
+# from: WebKitGTK
+msgctxt "Title string for images"
+msgid "%s  (%dx%d pixels)"
+msgstr "%s (%d×%d pixels)"
+
+# from: WebKitGTK
+msgid "Toggle Media _Loop Playback"
+msgstr "Oneindig media afspelen in—/uitschakelen"
+
+# from: WebKitGTK
+msgid "Total Size"
+msgstr "Totale grootte"
+
+# from: WebKitGTK
+msgid "Transparent"
+msgstr "Transparant"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "Reizen en plaatsen"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "Probeer een andere zoekopdracht"
+
+# from: WebKitGTK
+msgid "URI"
+msgstr "URI"
+
+# from: WebKitGTK
+msgid "URL cannot be shown"
+msgstr "Kan URL niet tonen"
+
+# from: WebKitGTK
+msgid "Unacceptable TLS certificate"
+msgstr "Onaanvaardbaar TLS-certificaat"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Links uitlijnen"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Rechts uitlijnen"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Vet"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Centreren"
+
+# from: Xfce libxfce4ui
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Koppeling maken"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Knippen"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Verwijderen"
+
+# from: GNOME Shell
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "Slepen"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Opmaak"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Inspringen"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Cursieven"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "Uitvullen?"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Omtrek"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Plakken"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Remove Background"
+msgstr "Achtergrond verwijderen"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Achtergrondkleur instellen"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Subscript"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Superscript"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Typen"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Onderstrepen"
+
+# from: Xfce thunar
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "Ontkoppelen"
+
+# from: WebKitGTK
+msgid "Unknown"
+msgstr "Onbekend"
+
+# from: WebKitGTK
+msgid "Unknown favicon for page %s"
+msgstr "Onbekend favicon voor pagina %s"
+
+# from: WebKitGTK
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Onbekend"
+
+# from: WebKitGTK
+msgid "User Agent"
+msgstr "User-agent"
+
+# from: WebKitGTK
+msgid "User Scalable"
+msgstr "Schaalbaar door gebruiker"
+
+# from: WebKitGTK
+msgid "User Stylesheet URI"
+msgstr "URI van gebruikersstijlblad"
+
+# from: WebKitGTK
+msgid "User agent string"
+msgstr "User-agent"
+
+# from: WebKitGTK
+msgid "User cancelled the download"
+msgstr "Downloaden door gebruiker gestopt"
+
+# from: WebKitGTK
+msgid "Username:"
+msgstr "Gebruikersnaam:"
+
+# from: WebKitGTK
+msgid "Valid"
+msgstr "Geldig"
+
+# from: WebKitGTK
+msgid "Vertical Scrollbar Policy"
+msgstr "Beleid voor verticale schuifbalk"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Volledig scherm verlaten"
+
+# from: WebKitGTK
+msgid "Viewport Attributes"
+msgstr "Viewport-kenmerken"
+
+# from: WebKitGTK
+msgid "Web Database Quota"
+msgstr "Webdatabase-quota"
+
+# from: WebKitGTK
+msgid "Web Database Usage"
+msgstr "Web-databasegebruik"
+
+# from: WebKitGTK
+msgid "Web Inspector"
+msgstr "Web-inspector"
+
+# from: WebKitGTK
+msgid "Web View"
+msgstr "Webweergave"
+
+# from: WebKitGTK
+msgid "WebKit prefetches domain names"
+msgstr "WebKit haalt domeinnamen vooraf op"
+
+# from: WebKitGTK
+msgid "WebView"
+msgstr "Webweergave"
+
+# from: WebKitGTK
+msgid "Whether <a ping> should be able to send pings"
+msgstr "Of <a ping> in staat moet zijn om pings te verzenden"
+
+# from: WebKitGTK
+msgid "Whether <a ping> should be able to send pings."
+msgstr "Of <a ping> in staat mag zijn om pings te verzenden."
+
+# from: WebKitGTK
+msgid "Whether Java Applet support through <applet> should be enabled"
+msgstr "Of ondersteuning voor Java-applets via <applet> ingeschakeld is"
+
+# from: WebKitGTK
+msgid "Whether Java support should be enabled."
+msgstr "Of de Java-ondersteuning ingeschakeld moet zijn."
+
+# from: WebKitGTK
+msgid "Whether JavaScript can access Clipboard"
+msgstr "Of JavaScript het klembord kan benaderen"
+
+# from: WebKitGTK
+msgid "Whether JavaScript can open windows automatically"
+msgstr "Of JavaScript automatisch vensters kan openen"
+
+# from: WebKitGTK
+msgid "Whether JavaScript can open windows automatically."
+msgstr "Of JavaScript automatisch vensters kan openen."
+
+# from: WebKitGTK
+msgid "Whether Media Stream should be enabled"
+msgstr "Of Media-stream ingeschakeld moet worden"
+
+# from: WebKitGTK
+msgid "Whether MediaSource should be enabled."
+msgstr "Of de MediaSource ingeschakeld moet worden."
+
+# from: WebKitGTK
+msgid "Whether WebAudio content should be handled"
+msgstr "Of WebAudio-inhoud moet worden behandeld"
+
+# from: WebKitGTK
+msgid "Whether WebGL content should be rendered"
+msgstr "Of WebGL-inhoud moet worden getoond."
+
+# from: WebKitGTK
+msgid "Whether WebKit prefetches domain names"
+msgstr "Of WebKit domeinnamen vooraf ophaalt (prefetching)"
+
+# from: WebKitGTK
+msgid "Whether WebKit should respect image orientation."
+msgstr "Of WebKit de oriëntatie van de afbeelding moet behouden."
+
+# from: WebKitGTK
+msgid "Whether accelerated compositing should be enabled"
+msgstr "Of versnelde compositing moet worden ingeschakeld"
+
+# from: WebKitGTK
+msgid "Whether background images should be drawn during printing"
+msgstr "Of achtergrondafbeeldingen afgedrukt moeten worden."
+
+# from: WebKitGTK
+msgid "Whether background images should be printed."
+msgstr "Of achtergrondafbeeldingen afgedrukt moeten worden."
+
+# from: WebKitGTK
+msgid "Whether content can be modified by the user"
+msgstr "Of de tekst gewijzigd kan worden door de gebruiker"
+
+# from: WebKitGTK
+msgid "Whether content has a transparent background"
+msgstr "Of de inhoud een transparante achtergrond heeft"
+
+# from: WebKitGTK
+msgid "Whether it is possible to create modal dialogs"
+msgstr "Of het mogelijk is om modale dialoogvensters aan te maken"
+
+# from: WebKitGTK
+msgid "Whether media playback allows inline"
+msgstr "Of het inline afspelen van media is toegestaan"
+
+# from: WebKitGTK
+msgid "Whether media playback requires user gesture"
+msgstr "Of het afspelen van media een gebaar van de gebruiker vereist"
+
+# from: WebKitGTK
+msgid "Whether non-HTTPS resources can display on HTTPS pages."
+msgstr "Of niet-HTTPS-bronnen kunnen worden getoond op HTTPS-pagina's."
+
+# from: WebKitGTK
+msgid "Whether non-HTTPS resources can run on HTTPS pages."
+msgstr "Of niet-HTTPS-bronnen op HTTPS-pagina's kunnen starten."
+
+# from: WebKitGTK
+msgid "Whether text areas are resizable."
+msgstr "Of de grootte van tekstgebieden gewijzigd kan worden."
+
+# from: WebKitGTK
+msgid "Whether the file chooser should allow selecting multiple files"
+msgstr "Of de bestandskiezer het selecteren van meerdere bestanden mag toestaan"
+
+# from: WebKitGTK
+msgid "Whether the full content is scaled when zooming"
+msgstr "Of de volledige inhoud op schaal wordt gebracht bij het zoomen"
+
+# from: WebKitGTK
+msgid "Whether the page cache should be used"
+msgstr "Of de paginabuffer gebruikt moet worden"
+
+# from: WebKitGTK
+msgid "Whether the plugin is enabled"
+msgstr "Of de plug-in ingeschakeld is"
+
+# from: WebKitGTK
+msgid "Whether the tab key cycles through elements on the page."
+msgstr "Of de tab-toets door de elementen op de pagina wandelt."
+
+# from: WebKitGTK
+msgid "Whether to allow universal access from file URIs"
+msgstr "Of universele toegang vanaf bestands-URI's is ingeschakeld"
+
+# from: WebKitGTK
+msgid "Whether to enable DNS prefetching"
+msgstr "DNS-vooraf-ophalen is ingeschakeld"
+
+# from: WebKitGTK
+msgid "Whether to enable DOM paste"
+msgstr "Of plakken vanuit het DOM is ingeschakeld"
+
+# from: WebKitGTK
+msgid "Whether to enable Frame Flattening"
+msgstr "Of platmaken van frames is ingeschakeld"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 Local Storage support"
+msgstr "Of HTML5-lokale opslag ingeschakeld moet zijn"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 Local Storage support."
+msgstr "Of HTML5 Local Storage-ondersteuning ingeschakeld moet zijn."
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 database support"
+msgstr "Of HTML5-databaseondersteuning is ingeschakeld"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 database support."
+msgstr "Of HTML5-databaseondersteuning is ingeschakeld."
+
+# from: WebKitGTK
+msgid "Whether to enable Spatial Navigation"
+msgstr "Of ruimtelijke navigatie is ingeschakeld"
+
+# from: WebKitGTK
+msgid "Whether to enable accessibility enhanced keyboard navigation"
+msgstr "Of toegankelijkheidsgeoptimaliseerde toetsenbordnavigatie is ingeschakeld"
+
+# from: WebKitGTK
+msgid "Whether to enable developer extras"
+msgstr "Of extraatjes voor ontwikkelaars ingeschakeld moeten zijn"
+
+# from: WebKitGTK
+msgid "Whether to enable frame flattening."
+msgstr "Of het platmaken van frames is ingeschakeld"
+
+# from: WebKitGTK
+msgid "Whether to enable offline web application cache"
+msgstr "Of de offline webapplicatiebuffer is ingeschakeld"
+
+# from: WebKitGTK
+msgid "Whether to enable offline web application cache."
+msgstr "Of de off-line webapplicatiebuffer is ingeschakeld"
+
+# from: WebKitGTK
+msgid "Whether to enable private browsing"
+msgstr "Of privé-browsen is ingeschakeld"
+
+# from: WebKitGTK
+msgid "Whether to enable resizable text areas"
+msgstr "Of het aanpassen van de grootte van tekstgebieden is ingeschakeld"
+
+# from: WebKitGTK
+msgid "Whether to enable smooth scrolling"
+msgstr "Of vloeiend schuiven is ingeschakeld"
+
+# from: WebKitGTK
+msgid "Whether to enable tabs to links"
+msgstr "Of tabbladen naar verwijzingen is ingeschakeld"
+
+# from: WebKitGTK
+msgid "Whether to enable the Javascript Fullscreen API"
+msgstr "Of de Javascript-volledigscherm-API is ingeschakeld"
+
+# from: WebKitGTK
+msgid "Whether to enable the XSS auditor"
+msgstr "Of de XSS-auditor is ingeschakeld"
+
+# from: WebKitGTK
+msgid "Whether to enable the XSS auditor."
+msgstr "Of de XSS-auditor is ingeschakeld."
+
+# from: WebKitGTK
+msgid "Whether to load site icons ignoring image load setting."
+msgstr "Of pagina-pictogrammen geladen moeten worden zonder inachtneming van de afbeeldingenlaadinstelling."
+
+# from: WebKitGTK
+msgid "Whether zoom level of web view changes only the text size"
+msgstr "Of het zoomniveau van de webweergave alleen de tekstgrootte verandert"
+
+# from: WebKitGTK
+msgid "Width"
+msgstr "Breedte"
+
+# from: WebKitGTK
+msgid "X coordinate"
+msgstr "X-coördinaat"
+
+# from: WebKitGTK
+msgid "Y coordinate"
+msgstr "Y-coördinaat"
+
+# from: WebKitGTK
+msgid "ZWJ Zero width _joiner"
+msgstr "ZWJ koppelaar zonder breedte"
+
+# from: WebKitGTK
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "ZWNJ Niet-koppelaar zonder breedte"
+
+# from: WebKitGTK
+msgid "ZWS _Zero width space"
+msgstr "ZWS Spatie zonder breedte"
+
+# from: WebKitGTK
+msgid "Zoom Stepping Value"
+msgstr "Stapgrootte voor in- en uitzoomen"
+
+# from: WebKitGTK
+msgid "Zoom Text Only"
+msgstr "Uitsluitend tekst inzoomen"
+
+# from: WebKitGTK
+msgid "Zoom level"
+msgstr "Zoomniveau"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Werkelijke grootte"
+
+# from: GNOME Settings
+msgid "_Authenticate"
+msgstr "Authenticeren"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Vorige"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Vet"
+
+# from: GTK 3
+msgid "_Cancel"
+msgstr "Annuleren"
+
+# from: WebKitGTK
+msgid "_Check Document Now"
+msgstr "Het document nu controleren"
+
+# from: WebKitGTK
+msgid "_Clear recent searches"
+msgstr "Recente zoekopdrachten wissen"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Sluiten"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Kopiëren"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Verwijderen"
+
+# from: WebKitGTK
+msgid "_Download Linked File"
+msgstr "Bestand downloaden"
+
+# from: WebKitGTK
+msgid "_Font"
+msgstr "Lettertype"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Vooruit"
+
+# from: WebKitGTK
+msgid "_Hide Media Controls"
+msgstr "Mediabesturingselementen verbergen"
+
+# from: WebKitGTK
+msgid "_Hide Spelling and Grammar"
+msgstr "Spelling en grammatica verbergen"
+
+# from: WebKitGTK
+msgid "_Ignore Spelling"
+msgstr "Spelling negeren"
+
+# from: WebKitGTK
+msgid "_Insert Unicode Control Character"
+msgstr "Unicode controleteken invoegen "
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Cursief"
+
+# from: WebKitGTK
+msgid "_Learn Spelling"
+msgstr "Spelling leren"
+
+# from: WebKitGTK
+msgid "_Look Up in Dictionary"
+msgstr "Opzoeken in woordenboek"
+
+# from: WebKitGTK
+msgid "_Mute"
+msgstr "Dempen"
+
+# from: LibreOffice
+msgid "_Next Page"
+msgstr "Volgende"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "Ok"
+
+# from: WebKitGTK
+msgid "_Open Link"
+msgstr "Koppeling openen"
+
+# from: WebKitGTK
+msgid "_Outline"
+msgstr "Omtrek"
+
+# from: GTK 3
+msgid "_Password"
+msgstr "Wachtwoord"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Plakken"
+
+# from: WebKitGTK
+msgid "_Pause"
+msgstr "Pauzeren"
+
+# from: WebKitGTK
+msgid "_Play"
+msgstr "Afspelen"
+
+# from: LibreOffice
+msgid "_Previous Page"
+msgstr "Vorige"
+
+# from: WebKitGTK
+msgid "_Reload"
+msgstr "Verversen"
+
+# from: WebKitGTK
+msgid "_Remember password"
+msgstr "Wachtwoord onthouden"
+
+# from: WebKitGTK
+msgid "_Search the Web"
+msgstr "Het web doorzoeken"
+
+# from: WebKitGTK
+msgid "_Show Media Controls"
+msgstr "Mediabesturingselementen tonen"
+
+# from: WebKitGTK
+msgid "_Show Spelling and Grammar"
+msgstr "Spelling en grammatica tonen"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Stoppen"
+
+# from: WebKitGTK
+msgid "_Toggle Media Controls"
+msgstr "Mediabesturingselementen in–/uitschakelen"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Onderstrepen"
+
+# from: GTK 3
+msgid "_Username"
+msgstr "Gebruikersnaam"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Inzoomen"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Uitzoomen"
+
+# from: WebKitGTK
+msgid "activate"
+msgstr "activeren"
+
+# from: WebKitGTK
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "Indienen"
+
+# from: WebKitGTK
+msgid "audio element playback controls and status display"
+msgstr "afspeelbesturing en statusweergave audio-element"
+
+# from: WebKitGTK
+msgid "audio playback"
+msgstr "afspelen van geluid"
+
+# from: WebKitGTK
+msgid "back 30 seconds"
+msgstr "30 seconden terug"
+
+# from: WebKitGTK
+msgid "begin playback"
+msgstr "afspelen beginnen"
+
+# from: WebKitGTK
+msgid "cancel"
+msgstr "annuleren"
+
+# from: WebKitGTK
+msgid "check"
+msgstr "aankruisen"
+
+# from: WebKitGTK
+msgid "current movie status"
+msgstr "huidige filmstatus"
+
+# from: WebKitGTK
+msgid "current movie time in seconds"
+msgstr "huidige filmtijd in seconden"
+
+# from: WebKitGTK
+msgid "definition"
+msgstr "definitie"
+
+# from: WebKitGTK
+msgid "description"
+msgstr "beschrijving"
+
+# from: WebKitGTK
+msgid "description list"
+msgstr "beschrijvingslijst"
+
+# from: WebKitGTK
+msgid "elapsed time"
+msgstr "verstreken tijd"
+
+# from: WebKitGTK
+msgid "enter fullscreen"
+msgstr "naar volledig scherm"
+
+# from: WebKitGTK
+msgid "exit fullscreen"
+msgstr "volledig scherm verlaten"
+
+# from: WebKitGTK
+msgid "fast forward"
+msgstr "snel vooruit"
+
+# from: WebKitGTK
+msgid "fast reverse"
+msgstr "snel achteruit"
+
+# from: WebKitGTK
+msgid "footer"
+msgstr "voettekst"
+
+# from: WebKitGTK
+msgid "hide closed captions"
+msgstr "ondertiteling verbergen"
+
+# from: WebKitGTK
+msgid "indefinite time"
+msgstr "onbepaalde tijd"
+
+# from: WebKitGTK
+msgid "jump"
+msgstr "springen"
+
+# from: WebKitGTK
+msgid "media controls"
+msgstr "mediabesturingselementen"
+
+# from: Gnumeric
+msgid "minutes"
+msgstr "minuten"
+
+# from: WebKitGTK
+msgid "movie time"
+msgstr "afspeelduur"
+
+# from: WebKitGTK
+msgid "movie time scrubber"
+msgstr "filmtijdscrubber"
+
+# from: WebKitGTK
+msgid "movie time scrubber thumb"
+msgstr "filmtijdscrubber-miniatuur"
+
+# from: WebKitGTK
+msgid "mute"
+msgstr "dempen"
+
+# from: WebKitGTK
+msgid "mute audio tracks"
+msgstr "audiosporen dempen"
+
+# from: WebKitGTK
+msgid "number of seconds of movie remaining"
+msgstr "aantal seconden film te gaan"
+
+# from: GTK 3
+msgid "output"
+msgstr "afdruk"
+
+# from: WebKitGTK
+msgid "pattern mismatch"
+msgstr "patroon komt niet overeen"
+
+# from: WebKitGTK
+msgid "pause"
+msgstr "pauze"
+
+# from: WebKitGTK
+msgid "pause playback"
+msgstr "afspelen pauzeren"
+
+# from: WebKitGTK
+msgid "play"
+msgstr "afspelen"
+
+# from: WebKitGTK
+msgid "press"
+msgstr "druk"
+
+# from: WebKitGTK
+msgid "range overflow"
+msgstr "over bereik"
+
+# from: WebKitGTK
+msgid "range underflow"
+msgstr "onder bereik"
+
+# from: WebKitGTK
+msgid "remaining time"
+msgstr "tijd te gaan"
+
+# from: WebKitGTK
+msgid "return streaming movie to real time"
+msgstr "terugkeren naar realtime in streamende film"
+
+# from: WebKitGTK
+msgid "return to realtime"
+msgstr "terug naar realtime"
+
+# from: Geany
+msgid "seconds"
+msgstr "seconden"
+
+# from: WebKitGTK
+msgid "seek movie back 30 seconds"
+msgstr "30 seconden terugzoeken in film"
+
+# from: WebKitGTK
+msgid "seek quickly back"
+msgstr "snel achteruit zoeken"
+
+# from: WebKitGTK
+msgid "seek quickly forward"
+msgstr "snel vooruit zoeken"
+
+# from: WebKitGTK
+msgid "select"
+msgstr "selecteren"
+
+# from: WebKitGTK
+msgid "show closed captions"
+msgstr "ondertiteling tonen"
+
+# from: WebKitGTK
+msgid "start displaying closed captions"
+msgstr "beginnen met tonen van ondertiteling"
+
+# from: WebKitGTK
+msgid "status"
+msgstr "status"
+
+# from: WebKitGTK
+msgid "step mismatch"
+msgstr "stap komt niet overeen"
+
+# from: WebKitGTK
+msgid "stop displaying closed captions"
+msgstr "stoppen met tonen van ondertiteling"
+
+# from: WebKitGTK
+msgid "term"
+msgstr "term"
+
+# from: WebKitGTK
+msgid "timeline slider thumb"
+msgstr "tijdschuifbalk-miniatuur"
+
+# from: WebKitGTK
+msgid "too long"
+msgstr "te lang"
+
+# from: WebKitGTK
+msgid "type mismatch"
+msgstr "type komt niet overeen"
+
+# from: WebKitGTK
+msgid "uncheck"
+msgstr "deselecteren"
+
+# from: WebKitGTK
+msgid "unmute"
+msgstr "geluid aan"
+
+# from: WebKitGTK
+msgid "unmute audio tracks"
+msgstr "audiosporen laten horen"
+
+# from: WebKitGTK
+msgid "value missing"
+msgstr "waarde ontbreekt"
+
+# from: WebKitGTK
+msgid "video element playback controls and status display"
+msgstr "afspeelbesturing en statusweergave video-element"
+
+# from: WebKitGTK
+msgid "video playback"
+msgstr "afspelen van video"

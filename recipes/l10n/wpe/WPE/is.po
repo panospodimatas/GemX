@@ -1,0 +1,593 @@
+# wpe (WPE) in is: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: is\n"
+
+# from: GTK 3
+msgid "(None)"
+msgstr "(Ekkert)"
+
+# from: GTK 3
+msgid "Activities"
+msgstr "Athafnir"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "Dýr og náttúra"
+
+# from: GNOME Settings
+msgid "Authentication Required"
+msgstr "Auðkenningar krafist"
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "Líkami og fatnaður"
+
+# from: LibreOffice
+msgid "Button"
+msgstr "Hnappur"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Hætta við"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Samhengi"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Stýringar"
+
+# from: Firefox
+msgid "Cop_y Image"
+msgstr "Afrita mynd"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Afrita tengil"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Klippa"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Breytt þann"
+
+# from: GTK 3
+msgid "Default"
+msgstr "Sjálfgefið"
+
+# from: KDE KIO
+msgid "Destination"
+msgstr "Áfangastaður"
+
+# from: KDE Frameworks
+msgid "Details"
+msgstr "Ítarlegt"
+
+# from: GNOME Settings
+msgid "Done"
+msgstr "Lokið"
+
+# from: GTK 3
+msgid "Enabled"
+msgstr "Virkt"
+
+# from: LibreOffice
+msgid "Encoding"
+msgstr "Stafatafla"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Fara í fullan skjá"
+
+# from: Xfce thunar
+msgid "File does not exist"
+msgstr "Skráin er ekki til"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "Fánar"
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "Matur og drykkur"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "Heilskjár"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Lögun"
+
+# from: KDE Frameworks
+msgid "Go"
+msgstr "Fara"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "Hæð"
+
+# from: KDE KIO
+msgid "Hide"
+msgstr "Fela"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Fela stjórntæki"
+
+# from: GTK 3
+msgid "ID"
+msgstr "Auðkenni (ID)"
+
+# from: GTK 3
+msgid "Insert _Emoji"
+msgstr "Setja inn tjáningartákn"
+
+# from: GTK 3
+msgid "LRE Left-to-right _embedding"
+msgstr "LRE Vintri til hægri innfelling"
+
+# from: GTK 3
+msgid "LRM _Left-to-right mark"
+msgstr "LRM vinstr til hægri merki"
+
+# from: GTK 3
+msgid "LRO Left-to-right _override"
+msgstr "LRO Hnika hægri-til-vinstri"
+
+# from: KDE Dolphin
+msgid "Loading..."
+msgstr "Hleð inn…"
+
+# from: KDE Dolphin
+msgid "Loading…"
+msgstr "Hleð inn…"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Endurtaka"
+
+# from: KDE Frameworks
+msgid "MIME Type"
+msgstr "MIME-gerðir"
+
+# from: GTK 3
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Óþekkt"
+
+# from: GTK 3
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Óþekkt"
+
+# from: GTK 3
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Óþekkt"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Nota ekki"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Nota ekki"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Nota"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Heiti"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "Engar niðurstöður fundust"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Hlutir"
+
+# from: GNOME Settings
+msgid "Off"
+msgstr "Nota ekki"
+
+# from: Firefox
+msgid "Open Link in New _Window"
+msgstr "Opna tengil í nýjum glugga"
+
+# from: Firefox
+msgid "Open _Frame in New Window"
+msgstr "Opna ramma í nýjum glugga"
+
+# from: GTK 3
+msgid "PDF _Pop directional formatting"
+msgstr "PDF Hopp stefnuformun"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Uppsetning síðu"
+
+# from: LibreOffice
+msgid "Parameters"
+msgstr "Færibreytur"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Lykilorð:"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Slóð"
+
+# from: GTK 3
+msgid "Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "Play"
+msgstr "Spila"
+
+# from: LibreOffice
+msgid "Progress"
+msgstr "Framvinda"
+
+# from: GTK 3
+msgid "RLE Right-to-left e_mbedding"
+msgstr "RLE Hægri til vinstri innfelling"
+
+# from: GTK 3
+msgid "RLM _Right-to-left mark"
+msgstr "RLM Hægri til vinstri merki"
+
+# from: GTK 3
+msgid "RLO Right-to-left o_verride"
+msgstr "RLO Hnika vinstri-til-vinstri"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Nýlegt"
+
+# from: GTK 3
+msgid "Reset"
+msgstr "Endurstilla"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Leita"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Velja Allt"
+
+# from: GNOME Settings
+msgid "Select a file"
+msgstr "Veldu skrá"
+
+# from: GNOME Settings
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Setja"
+
+# from: KDE Frameworks
+msgid "Settings"
+msgstr "Stillingar"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Sýna stjórntæki"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Stærð"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "Fólk og broskarlar"
+
+# from: GTK 3
+msgid "Status"
+msgstr "Staða"
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "Tákn"
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "Tími:"
+
+# from: KDE Dolphin
+msgid "Title"
+msgstr "Titill"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "Í lagi"
+
+# from: Xfce xfdesktop
+msgid "Transparent"
+msgstr "Gegnsætt"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "Staðir og ferðalög"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "Reyndu aðra leit"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Jafna til vinstri"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Jafna til hægri"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Feitletrað"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Miðja"
+
+# from: Xfce libxfce4ui
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Búa til tengil"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Klippa"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Eyða"
+
+# from: GNOME Shell
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "Draga"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Inndráttur"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Skáletrað"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Útlína"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Líma"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Lágletur"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Háletur"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Innsláttur"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Undirstrika"
+
+# from: Xfce thunar
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "Aftengja"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Óþekkt"
+
+# from: GTK 3
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Óþekkt"
+
+# from: LibreOffice
+msgid "User Agent"
+msgstr "Kennisstrengur"
+
+# from: GTK 3
+msgid "Username:"
+msgstr "Notandanafn:"
+
+# from: GNOME Settings
+msgid "Valid"
+msgstr "Gilt"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Hætta í fullum skjá"
+
+# from: GTK 3
+msgid "Width"
+msgstr "Breidd"
+
+# from: GTK 3
+msgid "ZWJ Zero width _joiner"
+msgstr "ZWJ Núllbreiddar tengi"
+
+# from: GTK 3
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "ZWNJ Núllbreiddar ekki-tengi"
+
+# from: GTK 3
+msgid "ZWS _Zero width space"
+msgstr "ZWS Núllbreiddar bil"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Stækka/minnka einungis texta"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Raunstærð"
+
+# from: GNOME Settings
+msgid "_Authenticate"
+msgstr "Auðkenna"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Til baka"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Feitletrað"
+
+# from: GTK 3
+msgid "_Cancel"
+msgstr "Hætta við"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Loka"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Afrita"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Eyða"
+
+# from: GTK 3
+msgid "_Font"
+msgstr "Letur"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Áfram"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Skáletrað"
+
+# from: GNOME Settings
+msgid "_Mute"
+msgstr "Þagga niður"
+
+# from: KDE Frameworks
+msgid "_Next Page"
+msgstr "Næsta síða"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "Í lagi"
+
+# from: GTK 3
+msgid "_Open Link"
+msgstr "Opna tengil"
+
+# from: LibreOffice
+msgid "_Outline"
+msgstr "Útlína"
+
+# from: GTK 3
+msgid "_Password"
+msgstr "Lykilorð"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Líma"
+
+# from: GTK 3
+msgid "_Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "_Play"
+msgstr "Spila"
+
+# from: KDE Frameworks
+msgid "_Previous Page"
+msgstr "Fyrri síða"
+
+# from: KDE KIO
+msgid "_Reload"
+msgstr "Endurhlaða"
+
+# from: GTK 3
+msgid "_Remember password"
+msgstr "Muna lykilorð"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Stöðva"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Undirstrika"
+
+# from: GTK 3
+msgid "_Username"
+msgstr "Notandanafn"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Renna að"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Renna frá"
+
+# from: LibreOffice
+msgid "minutes"
+msgstr "mínútna fresti"
+
+# from: GNOME Settings
+msgid "no file selected"
+msgstr "engin skrá valin"
+
+# from: GTK 3
+msgid "output"
+msgstr "úttak"
+
+# from: KDE Dolphin
+msgid "pause"
+msgstr "setja á pásu"
+
+# from: KDE Dolphin
+msgid "play"
+msgstr "spila"

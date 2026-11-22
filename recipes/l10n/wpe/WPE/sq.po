@@ -1,0 +1,542 @@
+# wpe (WPE) in sq: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sq\n"
+
+# from: GTK 3
+msgid "(None)"
+msgstr "(Asnjë)"
+
+# from: LibreOffice
+msgid "Authentication Required"
+msgstr "Kërkohet identifikimi"
+
+# from: Thunderbird
+msgid "Body"
+msgstr "Lëndës"
+
+# from: LibreOffice
+msgid "Button"
+msgstr "Butoni"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Anullo"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Konteksti"
+
+# from: GNOME Settings
+msgid "Controls"
+msgstr "Kontrollet"
+
+# from: Firefox
+msgid "Cop_y Image"
+msgstr "Kopjo Figurën"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Kopjoji Lidhjen"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Preje"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Datë Kur u Ndryshua"
+
+# from: KDE Frameworks
+msgid "Default"
+msgstr "I Parazgjedhur"
+
+# from: KDE KIO
+msgid "Destination"
+msgstr "Vendmbërritje"
+
+# from: KDE KIO
+msgid "Details"
+msgstr "Hollësi"
+
+# from: Xfce thunar
+msgid "Display Name"
+msgstr "Emër Në Ekran"
+
+# from: Firefox
+msgid "Done"
+msgstr "U bë"
+
+# from: Firefox
+msgid "Enabled"
+msgstr "E aktivizuar"
+
+# from: LibreOffice
+msgid "Encoding"
+msgstr "Kodifikimi i paraqitjes"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Kaloni nën Sa Krejt Ekrani"
+
+# from: Xfce thunar
+msgid "File does not exist"
+msgstr "Kartela s’ekziston"
+
+# from: LibreOffice
+msgid "Flags"
+msgstr "Flamurët"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "Ekran i plotë"
+
+# from: KDE Frameworks
+msgid "Go"
+msgstr "Shko"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "Lartësisë"
+
+# from: KDE KIO
+msgid "Hide"
+msgstr "Fshihe"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Fshihi Kontrollet"
+
+# from: Xfce libxfce4ui
+msgid "ID"
+msgstr "ID"
+
+# from: GTK 3
+msgid "Input _Methods"
+msgstr "Metodat e input"
+
+# from: GTK 3
+msgid "LRE Left-to-right _embedding"
+msgstr "SMD shtim nga e majta-në-të djathtë"
+
+# from: GTK 3
+msgid "LRM _Left-to-right mark"
+msgstr "MMD markimi nga e Majta-në-të-djathtë"
+
+# from: GTK 3
+msgid "LRO Left-to-right _override"
+msgstr "MMD mbishkruaj nga e majta-në-të djathtë"
+
+# from: Xfce thunar
+msgid "Loading..."
+msgstr "Po ngarkohet…"
+
+# from: Xfce thunar
+msgid "Loading…"
+msgstr "Po ngarkohet…"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Loop"
+
+# from: Xfce thunar
+msgid "MIME Type"
+msgstr "Lloj MIME"
+
+# from: GTK 3
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Nuk njihet"
+
+# from: GTK 3
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Nuk njihet"
+
+# from: GTK 3
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Nuk njihet"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Çaktivizuar"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Çaktivizuar"
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Kyçur"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Emri"
+
+# from: GNOME Settings
+msgid "Off"
+msgstr "Çaktivizuar"
+
+# from: Firefox
+msgid "Open Link in New _Window"
+msgstr "Hape Lidhjen në Dritare të Re"
+
+# from: Firefox
+msgid "Open _Frame in New Window"
+msgstr "Hape Kuadrin në Dritare të Re"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Operacioni është anulluar"
+
+# from: GTK 3
+msgid "PDF _Pop directional formatting"
+msgstr "FFD fshi formatimin drejtimor"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Rregullimet e faqes"
+
+# from: LibreOffice
+msgid "Parameters"
+msgstr "Parametrat"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Fjalëkalimi:"
+
+# from: KDE Dolphin
+msgid "Path"
+msgstr "Shtegu"
+
+# from: GTK 3
+msgid "Pause"
+msgstr "Pauzë"
+
+# from: GTK 3
+msgid "Play"
+msgstr "Luaj"
+
+# from: GTK 3
+msgid "RLE Right-to-left e_mbedding"
+msgstr "SDM shtim nga e djathta-në-të majtë"
+
+# from: GTK 3
+msgid "RLM _Right-to-left mark"
+msgstr "MDM markimi nga e Djathta-në-të-majtë"
+
+# from: GTK 3
+msgid "RLO Right-to-left o_verride"
+msgstr "MDM mbishkruaj nga e djathta-në-të majtë"
+
+# from: KDE KIO
+msgid "Recent"
+msgstr "Së fundi"
+
+# from: Firefox
+msgid "Recent searches"
+msgstr "Kërkime së fundi"
+
+# from: KDE Frameworks
+msgid "Reset"
+msgstr "Riktheji te parazgjedhjet"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Kërko"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Zgjidh gjithçka"
+
+# from: KDE Frameworks
+msgid "Settings"
+msgstr "Rregullime"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Shfaqi Kontrollet"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Madhësia"
+
+# from: GTK 3
+msgid "Status"
+msgstr "Gjendja"
+
+# from: KDE Frameworks
+msgid "Symbols"
+msgstr "Simbole"
+
+# from: Thunderbird
+msgid "Tag"
+msgstr "Etiketë"
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "Kohë:"
+
+# from: KDE Dolphin
+msgid "Title"
+msgstr "Titulli"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "OK"
+
+# from: Xfce xfdesktop
+msgid "Transparent"
+msgstr "I tejdukshëm"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Rreshto nga e majta"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Rreshto nga e djathta"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Me të trasha"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Në qendër"
+
+# from: Xfce libxfce4ui
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Krijo Lidhje"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Preje"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Fshi"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Kryeradha"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Të Pjerrëta"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Konturë"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Ngjite"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Poshtëshkrim"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Mbishkrim"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Nënvijëzim"
+
+# from: Xfce thunar
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "Çlidhe"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Nuk njihet"
+
+# from: GTK 3
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Nuk njihet"
+
+# from: GTK 3
+msgid "Username:"
+msgstr "Përdoruesi:"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Dilni nga Sa Krejt Ekrani"
+
+# from: KDE Dolphin
+msgid "Width"
+msgstr "Gjerësisë"
+
+# from: GTK 3
+msgid "ZWJ Zero width _joiner"
+msgstr "HBGZ hapësirë bashkimi me gjerësi zero"
+
+# from: GTK 3
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "HJBGZ hapësirë jo bashkimi me gjerësi zero"
+
+# from: GTK 3
+msgid "ZWS _Zero width space"
+msgstr "HGZ Hapësirë me gjerësi zero"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Zmadho ose Zvogëlo Vetëm Tekstin"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Madhësia Faktike"
+
+# from: GNOME Settings
+msgid "_Authenticate"
+msgstr "Autentikimi"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Mbrapa"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Me të trasha"
+
+# from: GTK 3
+msgid "_Cancel"
+msgstr "Anullo"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Mbyll"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Kopjo"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Fshi"
+
+# from: GTK 3
+msgid "_Font"
+msgstr "Gërmat"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Vazhdo"
+
+# from: GTK 3
+msgid "_Insert Unicode Control Character"
+msgstr "Shto simbol kontrolli unicode"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Italic"
+
+# from: Firefox
+msgid "_Mute"
+msgstr "Pa Zë"
+
+# from: KDE Frameworks
+msgid "_Next Page"
+msgstr "Faqja në Vijim"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "OK"
+
+# from: Firefox
+msgid "_Open Link"
+msgstr "Hape Lidhjen"
+
+# from: LibreOffice
+msgid "_Outline"
+msgstr "Konturë"
+
+# from: KDE Frameworks
+msgid "_Password"
+msgstr "Fjalëkalimi"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Ngjite"
+
+# from: GTK 3
+msgid "_Pause"
+msgstr "Pauzë"
+
+# from: GTK 3
+msgid "_Play"
+msgstr "Luaj"
+
+# from: KDE Frameworks
+msgid "_Previous Page"
+msgstr "Faqja e Mëparshme"
+
+# from: KDE KIO
+msgid "_Reload"
+msgstr "Ringarkoje"
+
+# from: KDE Frameworks
+msgid "_Remember password"
+msgstr "Mbaje mend fjalëkalimin"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Ndalo"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Nënvijëzim"
+
+# from: Xfce xfce4-panel
+msgid "_Username"
+msgstr "Emër përdoruesi"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Rrit zmadhimin"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Zvogëlo zmadhimin"
+
+# from: GNOME Settings
+msgid "minutes"
+msgstr "minuta"
+
+# from: KDE Dolphin
+msgid "pause"
+msgstr "pusho"
+
+# from: KDE Dolphin
+msgid "play"
+msgstr "luaj"
+
+# from: GNOME Settings
+msgid "seconds"
+msgstr "sekonda"

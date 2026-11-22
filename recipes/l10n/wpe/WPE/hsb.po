@@ -1,0 +1,462 @@
+# wpe (WPE) in hsb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hsb\n"
+
+# from: LibreOffice
+msgid "(None)"
+msgstr "(Žane)"
+
+# from: LibreOffice
+msgid "Authentication Required"
+msgstr "Awtentifikacija trěbna"
+
+# from: LibreOffice
+msgid "Body"
+msgstr "Wobsah"
+
+# from: LibreOffice
+msgid "Button"
+msgstr "Tłóčatko"
+
+# from: KDE Dolphin
+msgid "Cancel"
+msgstr "Přetorhnyć"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Kontekst"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Wodźenske elementy"
+
+# from: LibreOffice
+msgid "Cop_y Image"
+msgstr "Wobraz kopěrować"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Wotkaz kopěrować"
+
+# from: KDE Frameworks
+msgid "Cu_t"
+msgstr "Wutřihać"
+
+# from: KDE Frameworks
+msgid "Default"
+msgstr "Standard"
+
+# from: KDE KIO
+msgid "Destination"
+msgstr "Cil"
+
+# from: KDE KIO
+msgid "Details"
+msgstr "Detajle"
+
+# from: Firefox
+msgid "Done"
+msgstr "Dokónčene"
+
+# from: Firefox
+msgid "Enabled"
+msgstr "Zmóžnjeny"
+
+# from: LibreOffice
+msgid "Encoding"
+msgstr "Kodowanje"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Połnu wobrazowku pokazać"
+
+# from: LibreOffice
+msgid "Flags"
+msgstr "Chorhojčki"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Geometrija"
+
+# from: KDE Frameworks
+msgid "Go"
+msgstr "Dźi"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "Wysokosć"
+
+# from: LibreOffice
+msgid "Hide"
+msgstr "Schować"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Wodźenske elementy schować"
+
+# from: LibreOffice
+msgid "ID"
+msgstr "ID"
+
+# from: LibreOffice
+msgid "Loading..."
+msgstr "Čita so..."
+
+# from: LibreOffice
+msgid "Loading…"
+msgstr "Čita so..."
+
+# from: Firefox
+msgid "Loop"
+msgstr "Awtomatisce wospjetować"
+
+# from: KDE KIO
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Njeznate"
+
+# from: KDE KIO
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Njeznate"
+
+# from: KDE KIO
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Njeznate"
+
+# from: LibreOffice
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Awtomatisce"
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Wupinjeny"
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Wupinjeny"
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Zapinjeny"
+
+# from: KDE KIO
+msgid "Name"
+msgstr "Mjeno"
+
+# from: LibreOffice
+msgid "Off"
+msgstr "Wupinjeny"
+
+# from: Firefox
+msgid "Open Link in New _Window"
+msgstr "Wotkaz w nowym woknje wočinić"
+
+# from: Firefox
+msgid "Open _Frame in New Window"
+msgstr "Wobłuk w nowym woknje wočinić"
+
+# from: LibreOffice
+msgid "Parameters"
+msgstr "Parametry"
+
+# from: LibreOffice
+msgid "Password:"
+msgstr "Hesło:"
+
+# from: KDE Dolphin
+msgid "Path"
+msgstr "Puć"
+
+# from: LibreOffice
+msgid "Pause"
+msgstr "Zastajić"
+
+# from: LibreOffice
+msgid "Play"
+msgstr "Wothrać"
+
+# from: LibreOffice
+msgid "Progress"
+msgstr "Postup"
+
+# from: LibreOffice
+msgid "Recent"
+msgstr "Najnowše"
+
+# from: Firefox
+msgid "Recent searches"
+msgstr "Najnowše pytanja"
+
+# from: KDE Frameworks
+msgid "Reset"
+msgstr "Stary staw"
+
+# from: KDE Dolphin
+msgid "Search"
+msgstr "Pytać"
+
+# from: KDE Frameworks
+msgid "Select _All"
+msgstr "Wšitko wubrać"
+
+# from: KDE Frameworks
+msgid "Settings"
+msgstr "Nastajenja"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Wodźenske elementy pokazać"
+
+# from: KDE KIO
+msgid "Size"
+msgstr "Wulkosć"
+
+# from: LibreOffice
+msgid "Status"
+msgstr "Status"
+
+# from: LibreOffice
+msgid "Symbols"
+msgstr "Symbole"
+
+# from: KDE Dolphin
+msgid "Title"
+msgstr "Titl"
+
+# from: LibreOffice
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "W porjadku"
+
+# from: LibreOffice
+msgid "Transparent"
+msgstr "Transparentny"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Nalěwo wusměrić"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Naprawo wusměrić"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Tučny"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Wosrjedźa"
+
+# from: KDE Frameworks
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Wutřihać"
+
+# from: KDE Dolphin
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Zničić"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Formatěrowanje"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Zasunjenje"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Kursiwny"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Wobrys"
+
+# from: KDE Frameworks
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Zasunyć"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Nišo stajeny"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Wyše stajeny"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Podšmórnyć"
+
+# from: KDE KIO
+msgid "Unknown"
+msgstr "Njeznate"
+
+# from: KDE KIO
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Njeznate"
+
+# from: LibreOffice
+msgid "User Agent"
+msgstr "Useragent"
+
+# from: KDE KIO
+msgid "Username:"
+msgstr "Mjeno wužiwarja:"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Połnu wobrazowku wopušćić"
+
+# from: KDE Dolphin
+msgid "Width"
+msgstr "Šěrokosć"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Jenož tekst skalować"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Woprawdźita wulkosć"
+
+# from: KDE Frameworks
+msgid "_Back"
+msgstr "Wróćo"
+
+# from: LibreOffice
+msgid "_Bold"
+msgstr "Tučny"
+
+# from: KDE Dolphin
+msgid "_Cancel"
+msgstr "Přetorhnyć"
+
+# from: KDE Frameworks
+msgid "_Close"
+msgstr "Začinić"
+
+# from: KDE Frameworks
+msgid "_Copy"
+msgstr "Kopěrować"
+
+# from: KDE Dolphin
+msgid "_Delete"
+msgstr "Zničić"
+
+# from: LibreOffice
+msgid "_Font"
+msgstr "Pismo"
+
+# from: KDE Frameworks
+msgid "_Forward"
+msgstr "Doprědka"
+
+# from: LibreOffice
+msgid "_Italic"
+msgstr "Kursiwny"
+
+# from: LibreOffice
+msgid "_Mute"
+msgstr "Němy"
+
+# from: KDE Frameworks
+msgid "_Next Page"
+msgstr "Přichodna strona"
+
+# from: LibreOffice
+msgid "_OK"
+msgstr "W porjadku"
+
+# from: Firefox
+msgid "_Open Link"
+msgstr "Wotkaz wočinić"
+
+# from: LibreOffice
+msgid "_Outline"
+msgstr "Wobrys"
+
+# from: LibreOffice
+msgid "_Password"
+msgstr "Hesło"
+
+# from: KDE Frameworks
+msgid "_Paste"
+msgstr "Zasunyć"
+
+# from: LibreOffice
+msgid "_Pause"
+msgstr "Zastajić"
+
+# from: LibreOffice
+msgid "_Play"
+msgstr "Wothrać"
+
+# from: KDE Frameworks
+msgid "_Previous Page"
+msgstr "Předchadna strona"
+
+# from: KDE Dolphin
+msgid "_Reload"
+msgstr "Znowa začitać"
+
+# from: LibreOffice
+msgid "_Remember password"
+msgstr "Hesło sej spomjatkować"
+
+# from: KDE KIO
+msgid "_Stop"
+msgstr "Zastajić"
+
+# from: LibreOffice
+msgid "_Underline"
+msgstr "Podšmórnyć"
+
+# from: Firefox
+msgid "_Username"
+msgstr "Wužiwarske mjeno"
+
+# from: KDE Frameworks
+msgid "_Zoom In"
+msgstr "Powjetšić"
+
+# from: KDE Frameworks
+msgid "_Zoom Out"
+msgstr "Pomjeńšić"
+
+# from: LibreOffice
+msgid "minutes"
+msgstr "mjeńšin"
+
+# from: KDE Dolphin
+msgid "pause"
+msgstr "pozastajić"
+
+# from: KDE Dolphin
+msgid "play"
+msgstr "wothrawać"

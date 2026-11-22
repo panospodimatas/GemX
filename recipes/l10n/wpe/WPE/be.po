@@ -1,0 +1,636 @@
+# wpe (WPE) in be: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: be\n"
+
+# from: GTK 3
+msgid "(None)"
+msgstr "(Няма)"
+
+# from: GTK 3
+msgid "Activities"
+msgstr "Віды дзейнасці"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "Жывёлы і прырода"
+
+# from: GNOME Settings
+msgid "Authentication Required"
+msgstr "Патрабуецца праверка сапраўднасці"
+
+# from: LibreOffice
+msgid "Body"
+msgstr "Цела"
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "Цела і адзенне"
+
+# from: LibreOffice
+msgid "Button"
+msgstr "Кнопка"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Скасаваць"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Кантэкст"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Кантрольнікі"
+
+# from: LibreOffice
+msgid "Cop_y Image"
+msgstr "Капіраваць відарыс"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Капіяваць спасылку"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Выразаць"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Час змены"
+
+# from: GTK 3
+msgid "Default"
+msgstr "Прадвызначаная"
+
+# from: KDE KIO
+msgid "Destination"
+msgstr "Мэтавы элемент"
+
+# from: KDE Frameworks
+msgid "Details"
+msgstr "Падрабязнасці"
+
+# from: GNOME Settings
+msgid "Done"
+msgstr "Гатова"
+
+# from: GTK 3
+msgid "Enabled"
+msgstr "Уключана"
+
+# from: LibreOffice
+msgid "Encoding"
+msgstr "Знаказбор"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "На поўны экран"
+
+# from: Xfce thunar
+msgid "File does not exist"
+msgstr "Файл не існуе"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "Сцягі"
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "Ежа і напоі"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "Поўнаэкранны рэжым"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Геаметрыя"
+
+# from: KDE Frameworks
+msgid "Go"
+msgstr "Пераход"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "Вышыня"
+
+# from: KDE KIO
+msgid "Hide"
+msgstr "Схаваць"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Схаваць элементы кіравання"
+
+# from: GNOME Settings
+msgid "Host"
+msgstr "Хост"
+
+# from: GTK 3
+msgid "ID"
+msgstr "Ідэнтыфікатар"
+
+# from: GTK 3
+msgid "Insert _Emoji"
+msgstr "Уставіць эмодзі"
+
+# from: GTK 3
+msgid "LRE Left-to-right _embedding"
+msgstr "LRE: устаўка злева ўправа"
+
+# from: GTK 3
+msgid "LRM _Left-to-right mark"
+msgstr "LRM: адзнака злева ўправа"
+
+# from: GTK 3
+msgid "LRO Left-to-right _override"
+msgstr "LRO: перакрыццё злева ўправа"
+
+# from: KDE Dolphin
+msgid "Loading..."
+msgstr "Загрузка…"
+
+# from: KDE Dolphin
+msgid "Loading…"
+msgstr "Загрузка…"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Зацыкліць"
+
+# from: KDE Frameworks
+msgid "MIME Type"
+msgstr "Тып MIME"
+
+# from: GTK 3
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Невядома"
+
+# from: GTK 3
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Невядома"
+
+# from: GTK 3
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Невядома"
+
+# from: LibreOffice
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Аўта"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Выключана"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Выключана"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Уключана"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Назва"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "Нічога не знойдзена"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Аб’екты"
+
+# from: GNOME Settings
+msgid "Off"
+msgstr "Выключана"
+
+# from: Firefox
+msgid "Open Link in New _Window"
+msgstr "Адкрыць спасылку ў новым акне"
+
+# from: Firefox
+msgid "Open _Frame in New Window"
+msgstr "Адкрыць рамку ў новым акне"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Аперацыя скасавана"
+
+# from: GTK 3
+msgid "PDF _Pop directional formatting"
+msgstr "PDF: размяшчэнне па вертыкалі"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Наладка старонкі"
+
+# from: LibreOffice
+msgid "Parameters"
+msgstr "Параметры"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Пароль:"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Шлях"
+
+# from: GTK 3
+msgid "Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "Play"
+msgstr "Прайграць"
+
+# from: GNOME Settings
+msgid "Port"
+msgstr "Порт"
+
+# from: LibreOffice
+msgid "Progress"
+msgstr "Прагрэс"
+
+# from: GTK 3
+msgid "RLE Right-to-left e_mbedding"
+msgstr "RLE: устаўка справа ўлева"
+
+# from: GTK 3
+msgid "RLM _Right-to-left mark"
+msgstr "RLM: адзнака справа ўлева"
+
+# from: GTK 3
+msgid "RLO Right-to-left o_verride"
+msgstr "RLO: перакрыццё справа ўлева"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Нядаўнія"
+
+# from: Firefox
+msgid "Recent searches"
+msgstr "Нядаўнія пошукі"
+
+# from: GTK 3
+msgid "Reset"
+msgstr "Скінуць"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Пошук"
+
+# from: Geany
+msgid "Select File"
+msgstr "Выбраць файл"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Вылучыць усё"
+
+# from: GNOME Settings
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Задаць"
+
+# from: Geany
+msgid "Settings"
+msgstr "Наладкі"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Паказаць элементы кіравання"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Памер"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "Смайлікі і людзі"
+
+# from: GTK 3
+msgid "Status"
+msgstr "Статус"
+
+# from: GNOME Shell
+msgid "Submit"
+msgstr "Адправіць"
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "Сімвалы"
+
+# from: Thunderbird
+msgid "Tag"
+msgstr "Метка"
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "Час:"
+
+# from: KDE Dolphin
+msgid "Title"
+msgstr "Назва"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "Добра"
+
+# from: Xfce xfdesktop
+msgid "Transparent"
+msgstr "Празрыста"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "Падарожжы і месцы"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "Паспрабаваць іншы запыт на пошук"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Раўнаванне злева"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Раўнаванне Справа"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Тоўсты"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Пасярэдзіне"
+
+# from: Xfce libxfce4ui
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Стварыць спасылку"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Выразаць"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Выдаліць"
+
+# from: GNOME Shell
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "Перацягванне"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Фарматаванне"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Водступ"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Курсіў"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Контур"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Уставіць"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Remove Background"
+msgstr "Выдаліць фон"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Падрадковы"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Надрадковы"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Набор тэксту"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Падкрэсліванне"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Невядома"
+
+# from: GTK 3
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Невядома"
+
+# from: LibreOffice
+msgid "User Agent"
+msgstr "Карыстальніцкі Агент"
+
+# from: GTK 3
+msgid "Username:"
+msgstr "Імя карыстальніка:"
+
+# from: GNOME Settings
+msgid "Valid"
+msgstr "Сапраўдны"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Закрыць поўны экран"
+
+# from: GTK 3
+msgid "Width"
+msgstr "Шырыня"
+
+# from: GTK 3
+msgid "ZWJ Zero width _joiner"
+msgstr "ZWJ: нулявы злучальнік"
+
+# from: GTK 3
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "ZWNJ: нулявы незлучальнік"
+
+# from: GTK 3
+msgid "ZWS _Zero width space"
+msgstr "ZWS: нулявы прагал"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Павялічваць толькі тэкст"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Фактычны памер"
+
+# from: GNOME Settings
+msgid "_Authenticate"
+msgstr "Пацвердзіць"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Назад"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Тоўсты"
+
+# from: GTK 3
+msgid "_Cancel"
+msgstr "Скасаваць"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Закрыць"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Капіяваць"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Выдаліць"
+
+# from: GTK 3
+msgid "_Font"
+msgstr "Шрыфт"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Наперад"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Курсіў"
+
+# from: GNOME Settings
+msgid "_Mute"
+msgstr "Адключыць гук"
+
+# from: KDE Frameworks
+msgid "_Next Page"
+msgstr "Наступная старонка"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "Добра"
+
+# from: GTK 3
+msgid "_Open Link"
+msgstr "Адкрыць спасылку"
+
+# from: LibreOffice
+msgid "_Outline"
+msgstr "Контур"
+
+# from: GTK 3
+msgid "_Password"
+msgstr "Пароль"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Уставіць"
+
+# from: GTK 3
+msgid "_Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "_Play"
+msgstr "Прайграць"
+
+# from: KDE Frameworks
+msgid "_Previous Page"
+msgstr "Папярэдняя старонка"
+
+# from: Geany
+msgid "_Reload"
+msgstr "Загрузіць зноў"
+
+# from: GTK 3
+msgid "_Remember password"
+msgstr "Запомніць пароль"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Спыніць"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Падкрэсліванне"
+
+# from: GTK 3
+msgid "_Username"
+msgstr "Імя карыстальніка"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Павялічыць"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Паменшыць"
+
+# from: GNOME Shell
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "Адправіць"
+
+# from: LibreOffice
+msgid "minutes"
+msgstr "мінуты"
+
+# from: GTK 3
+msgid "output"
+msgstr "вывад"
+
+# from: KDE Dolphin
+msgid "pause"
+msgstr "прыпыніць"
+
+# from: KDE Dolphin
+msgid "play"
+msgstr "прайграць"
+
+# from: Geany
+msgid "seconds"
+msgstr "секунды"

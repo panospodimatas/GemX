@@ -1,0 +1,1111 @@
+# wpe (WPE) in ru: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+# from: WebKitGTK
+msgid "(None)"
+msgstr "(Нет)"
+
+# from: WebKitGTK
+msgid "A bitmask representing the state of the modifier keys"
+msgstr "Битовая маска, представляющая состояния клавиш-модификаторов"
+
+# from: GTK 3
+msgid "Activities"
+msgstr "Мероприятия"
+
+# from: WebKitGTK
+msgid "Alternate Title"
+msgstr "Альтернативный заголовок"
+
+# from: WebKitGTK
+msgid "An associated WebKitWebSettings instance"
+msgstr "Связанный экземпляр WebKitWebSettings"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "Животные и природа"
+
+# from: GNOME Settings
+msgid "Authentication Required"
+msgstr "Требуется аутентификация"
+
+# from: WebKitGTK
+msgid "Auto Load Images"
+msgstr "Загружать изображения автоматически"
+
+# from: WebKitGTK
+msgid "Auto Shrink Images"
+msgstr "Масштабировать изображения автоматически"
+
+# from: WebKitGTK
+msgid "Automatically shrink standalone images to fit."
+msgstr "Автоматически уменьшать отдельные изображения по размеру экрана."
+
+# from: LibreOffice
+msgid "Body"
+msgstr "Тело"
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "Тело и одежда"
+
+# from: WebKitGTK
+msgid "Button"
+msgstr "Кнопка"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Отмена"
+
+# from: WebKitGTK
+msgid "Check Spelling While _Typing"
+msgstr "Проверять орфографию в процессе ввода"
+
+# from: WebKitGTK
+msgid "Check _Grammar With Spelling"
+msgstr "Проверять также грамматику"
+
+# from: WebKitGTK
+msgid "Choose File"
+msgstr "Выбрать файл"
+
+# from: WebKitGTK
+msgid "Comma separated list of languages to use for spell checking"
+msgstr "Список языков через запятую, которые будут использоваться для проверки орфографии"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Контекст"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Элементы управления"
+
+# from: WebKitGTK
+msgid "Cop_y Image"
+msgstr "Копировать изображение"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Копировать ссылку"
+
+# from: WebKitGTK
+msgid "Copy Link Loc_ation"
+msgstr "Копировать ссылку"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Вырезать"
+
+# from: WebKitGTK
+msgid "Current Size"
+msgstr "Текущий размер"
+
+# from: WebKitGTK
+msgid "Cursive Font Family"
+msgstr "Семейство курсивного шрифта"
+
+# from: WebKitGTK
+msgid "Custom Encoding"
+msgstr "Особая кодировка"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Дата изменения"
+
+# from: GTK 3
+msgid "Default"
+msgstr "По умолчанию"
+
+# from: WebKitGTK
+msgid "Default Encoding"
+msgstr "Кодировка по умолчанию"
+
+# from: WebKitGTK
+msgid "Default Font Family"
+msgstr "Семейство шрифта по умолчанию"
+
+# from: WebKitGTK
+msgid "Default Font Size"
+msgstr "Размер шрифта по умолчанию"
+
+# from: WebKitGTK
+msgid "Default Monospace Font Size"
+msgstr "Размер моноширинного шрифта"
+
+# from: Firefox
+msgid "Destination"
+msgstr "Получатель"
+
+# from: WebKitGTK
+msgid "Destination URI"
+msgstr "URI назначения"
+
+# from: GNOME Settings
+msgid "Details"
+msgstr "Подробности"
+
+# from: WebKitGTK
+msgid "Determines the current progress of the download"
+msgstr "Текущий прогресс загрузки"
+
+# from: WebKitGTK
+msgid "Determines the current status of the download"
+msgstr "Текущее состояния загрузки"
+
+# from: Xfce thunar
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+# from: Gnumeric
+msgid "Done"
+msgstr "Сделано"
+
+# from: WebKitGTK
+msgid "Editable"
+msgstr "Изменяемое"
+
+# from: WebKitGTK
+msgid "Enable Developer Extras"
+msgstr "Включить средства разработчика"
+
+# from: WebKitGTK
+msgid "Enable JavaScript profiling"
+msgstr "Включить профилирование JavaScript"
+
+# from: WebKitGTK
+msgid "Enable Plugins"
+msgstr "Использовать модули"
+
+# from: WebKitGTK
+msgid "Enable Private Browsing"
+msgstr "Включить конфиденциальный режим"
+
+# from: WebKitGTK
+msgid "Enable Scripts"
+msgstr "Выполнять сценарии"
+
+# from: WebKitGTK
+msgid "Enable Spell Checking"
+msgstr "Проверять орфографию"
+
+# from: WebKitGTK
+msgid "Enable embedded plugin objects."
+msgstr "Разрешить встроенные объекты модулей на страницах."
+
+# from: WebKitGTK
+msgid "Enable embedded scripting languages."
+msgstr "Выполнять встроенные сценарии на страницах."
+
+# from: GTK 3
+msgid "Enabled"
+msgstr "Включено"
+
+# from: WebKitGTK
+msgid "Enables private browsing mode"
+msgstr "Включает конфиденциальный режим просмотра"
+
+# from: WebKitGTK
+msgid "Enables special extensions that help developers"
+msgstr "Включить особые расширения, которые могут быть полезны разработчикам"
+
+# from: WebKitGTK
+msgid "Enables spell checking while typing"
+msgstr "Выполнять проверку орфографии при вводе текста"
+
+# from: WebKitGTK
+msgid "Encoding"
+msgstr "Кодировка"
+
+# from: WebKitGTK
+msgid "Enforce 96 DPI"
+msgstr "Всегда использовать 96 DPI"
+
+# from: WebKitGTK
+msgid "Enforce a resolution of 96 DPI"
+msgstr "Принудительно использовать разрешение 96 точек на дюйм"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Перейти в полноэкранный режим"
+
+# from: WebKitGTK
+msgid "Fantasy Font Family"
+msgstr "Семейство декоративного шрифта"
+
+# from: Xfce thunar
+msgid "File does not exist"
+msgstr "Файл не существует"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "Флаги"
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "Еда и напитки"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "Во весь экран"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Геометрия"
+
+# from: Xfce thunar
+msgid "Go"
+msgstr "Переход"
+
+# from: GNOME libadwaita
+msgid "Height"
+msgstr "Высота"
+
+# from: Gnumeric
+msgid "Hide"
+msgstr "Скрыть"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Скрыть элементы управления"
+
+# from: GNOME Settings
+msgid "Host"
+msgstr "Хост"
+
+# from: GTK 3
+msgid "ID"
+msgstr "ID"
+
+# from: WebKitGTK
+msgid "Ignore _Grammar"
+msgstr "Игнорировать грамматику"
+
+# from: WebKitGTK
+msgid "Input _Methods"
+msgstr "Методы ввода"
+
+# from: GTK 3
+msgid "Insert _Emoji"
+msgstr "Вставить Emoji"
+
+# from: WebKitGTK
+msgid "Inspect _Element"
+msgstr "Исследовать элемент"
+
+# from: WebKitGTK
+msgid "Inspected URI"
+msgstr "Исследуемый URI"
+
+# from: WebKitGTK
+msgid "LRE Left-to-right _embedding"
+msgstr "LRE Вставка слева направо"
+
+# from: WebKitGTK
+msgid "LRM _Left-to-right mark"
+msgstr "LRM Метка слева направо"
+
+# from: WebKitGTK
+msgid "LRO Left-to-right _override"
+msgstr "LRO Перекрывание слева направо"
+
+# from: WebKitGTK
+msgid "Languages to use for spell checking"
+msgstr "Языки для проверки орфографии"
+
+# from: WebKitGTK
+msgid "Last visited Time"
+msgstr "Время последнего посещения"
+
+# from: Gnumeric
+msgid "Left to Right"
+msgstr "Слева направо"
+
+# from: WebKitGTK
+msgid "Load images automatically."
+msgstr "Загружать изображения автоматически."
+
+# from: GNOME Shell
+msgid "Loading..."
+msgstr "Загрузка…"
+
+# from: GNOME Shell
+msgid "Loading…"
+msgstr "Загрузка…"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Повторять"
+
+# from: Xfce thunar
+msgid "MIME Type"
+msgstr "MIME-тип"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Неизвестно"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Неизвестно"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Неизвестно"
+
+# from: Gnumeric
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Авто"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Выключено"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Выключено"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Включено"
+
+# from: WebKitGTK
+msgid "Minimum Font Size"
+msgstr "Минимальный размер шрифта"
+
+# from: WebKitGTK
+msgid "Minimum Logical Font Size"
+msgstr "Минимальный логический размер шрифта"
+
+# from: WebKitGTK
+msgid "Modifier state"
+msgstr "Состояние модификаторов"
+
+# from: WebKitGTK
+msgid "Monospace Font Family"
+msgstr "Семейство моноширинного шрифта"
+
+# from: WebKitGTK
+msgid "Name"
+msgstr "Имя"
+
+# from: WebKitGTK
+msgid "Network Request"
+msgstr "Сетевой запрос"
+
+# from: WebKitGTK
+msgid "No Guesses Found"
+msgstr "Нет вариантов"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "Результатов не найдено"
+
+# from: WebKitGTK
+msgid "No recent searches"
+msgstr "Нет недавних поисковых запросов"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Объекты"
+
+# from: GNOME Settings
+msgid "Off"
+msgstr "Выключено"
+
+# from: WebKitGTK
+msgid "Open Link in New _Window"
+msgstr "Открыть ссылку в новом окне"
+
+# from: WebKitGTK
+msgid "Open _Frame in New Window"
+msgstr "Открыть фрейм в новом окне"
+
+# from: WebKitGTK
+msgid "Open _Image in New Window"
+msgstr "Открыть изображение в новом окне"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Операция была отменена"
+
+# from: WebKitGTK
+msgid "Original URI"
+msgstr "Изначальный URI"
+
+# from: WebKitGTK
+msgid "PDF _Pop directional formatting"
+msgstr "PDF Расположение по вертикали"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Параметры страницы"
+
+# from: Gnumeric
+msgid "Parameters"
+msgstr "Параметры"
+
+# from: WebKitGTK
+msgid "Password:"
+msgstr "Пароль:"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Путь"
+
+# from: GTK 3
+msgid "Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "Play"
+msgstr "Воспроизвести"
+
+# from: GNOME Settings
+msgid "Port"
+msgstr "Порт"
+
+# from: WebKitGTK
+msgid "Print Backgrounds"
+msgstr "Печатать фоновые изображения"
+
+# from: WebKitGTK
+msgid "Profile the executed JavaScript."
+msgstr "Профилировать выполняемый код JavaScript."
+
+# from: WebKitGTK
+msgid "Progress"
+msgstr "Прогресс"
+
+# from: WebKitGTK
+msgid "RLE Right-to-left e_mbedding"
+msgstr "RLE Вставка справа налево"
+
+# from: WebKitGTK
+msgid "RLM _Right-to-left mark"
+msgstr "RLM Метка справа налево"
+
+# from: WebKitGTK
+msgid "RLO Right-to-left o_verride"
+msgstr "RLO Перекрывание справа налево"
+
+# from: WebKitGTK
+msgid "Reason"
+msgstr "Причина"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Недавние"
+
+# from: WebKitGTK
+msgid "Recent searches"
+msgstr "Недавние поисковые запросы"
+
+# from: WebKitGTK
+msgid "Reset"
+msgstr "Сброс"
+
+# from: WebKitGTK
+msgid "Resizable Text Areas"
+msgstr "Изменяемый размер текстовых полей"
+
+# from: Gnumeric
+msgid "Right to Left"
+msgstr "Справа налево"
+
+# from: WebKitGTK
+msgid "Sa_ve Image As"
+msgstr "Сохранить изображение как..."
+
+# from: WebKitGTK
+msgid "Sans Serif Font Family"
+msgstr "Семейство шрифта без засечек"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Поиск"
+
+# from: Geany
+msgid "Select File"
+msgstr "Выбрать файл"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Выделить всё"
+
+# from: WebKitGTK
+msgid "Serif Font Family"
+msgstr "Семейство шрифта с засечками"
+
+# from: GNOME Settings
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Установить"
+
+# from: WebKitGTK
+msgid "Settings"
+msgstr "Настройки"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Показать элементы управления"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Размер"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "Улыбки и люди"
+
+# from: WebKitGTK
+msgid "Spelling and _Grammar"
+msgstr "Орфография и грамматика"
+
+# from: WebKitGTK
+msgid "Status"
+msgstr "Состояние"
+
+# from: WebKitGTK
+msgid "Submit"
+msgstr "Отправить"
+
+# from: WebKitGTK
+msgid "Suggested Filename"
+msgstr "Предлагаемое имя файла"
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "Символы"
+
+# from: WebKitGTK
+msgid "The URI of a stylesheet that is applied to every page."
+msgstr "URI таблицы стилей, которая будет применена для всех страниц."
+
+# from: WebKitGTK
+msgid "The URI of the history item"
+msgstr "URI элемента истории"
+
+# from: WebKitGTK
+msgid "The URI that is currently being inspected"
+msgstr "URI, который исследуется в данный момент"
+
+# from: WebKitGTK
+msgid "The URI that was requested as the target for the navigation"
+msgstr "URI, который был указан в запросе на переход"
+
+# from: WebKitGTK
+msgid "The alternate title of the history item"
+msgstr "Альтернативный заголовок элемента истории"
+
+# from: WebKitGTK
+msgid "The associated WebKitWebInspector instance"
+msgstr "Связанный экземпляр WebKitWebInspector"
+
+# from: WebKitGTK
+msgid "The button used to click"
+msgstr "Кнопка для нажатия"
+
+# from: WebKitGTK
+msgid "The current URI of the contents displayed by the frame"
+msgstr "Текущий URI содержимого фрейма"
+
+# from: WebKitGTK
+msgid "The default Cursive font family used to display text."
+msgstr "Семейство курсивного шрифта для отображения текста."
+
+# from: WebKitGTK
+msgid "The default Fantasy font family used to display text."
+msgstr "Семейство декоративного шрифта для отображения текста."
+
+# from: WebKitGTK
+msgid "The default Sans Serif font family used to display text."
+msgstr "Семейство шрифта без засечек для отображения текста."
+
+# from: WebKitGTK
+msgid "The default Serif font family used to display text."
+msgstr "Семейство шрифта с засечками для отображения текста."
+
+# from: WebKitGTK
+msgid "The default encoding used to display text."
+msgstr "Кодировка текста по умолчанию."
+
+# from: WebKitGTK
+msgid "The default font family used to display monospace text."
+msgstr "Семейство моноширинного шрифта для отображения текста."
+
+# from: WebKitGTK
+msgid "The default font family used to display text."
+msgstr "Семейство шрифта по умолчанию для отображения текста."
+
+# from: WebKitGTK
+msgid "The default font size used to display monospace text."
+msgstr "Размер моноширинного шрифта для отображения текста."
+
+# from: WebKitGTK
+msgid "The default font size used to display text."
+msgstr "Размер шрифта по умолчанию для отображения текста."
+
+# from: WebKitGTK
+msgid "The destination URI where to save the file"
+msgstr "Конечный URI для сохранения файла"
+
+# from: WebKitGTK
+msgid "The document title of the frame"
+msgstr "Заголовок документа фрейма"
+
+# from: WebKitGTK
+msgid "The filename suggested as default when saving"
+msgstr "Имя файла, которое предлагается при загрузке по умолчанию"
+
+# from: WebKitGTK
+msgid "The length of the data already downloaded"
+msgstr "Объём уже загруженных данных"
+
+# from: WebKitGTK
+msgid "The level of zoom of the content"
+msgstr "Масштаб содержимого страницы"
+
+# from: WebKitGTK
+msgid "The minimum font size used to display text."
+msgstr "Минимальный размер шрифта для отображения текста."
+
+# from: WebKitGTK
+msgid "The minimum logical font size used to display text."
+msgstr "Минимальный логический размер шрифта для отображения текста."
+
+# from: WebKitGTK
+msgid "The name of the frame"
+msgstr "Имя фрейма"
+
+# from: WebKitGTK
+msgid "The network request for the URI that should be downloaded"
+msgstr "Сетевой запрос для заданного URI, который должен быть выполнен"
+
+# from: WebKitGTK
+msgid "The original URI of the history item"
+msgstr "Изначальный URI элемента истории"
+
+# from: WebKitGTK
+msgid "The reason why this navigation is occurring"
+msgstr "Причина, по которой происходит данный переход"
+
+# from: WebKitGTK
+msgid "The time at which the history item was last visited"
+msgstr "Время последнего посещения элемента истории"
+
+# from: WebKitGTK
+msgid "The title of the history item"
+msgstr "Заголовок элемента истории"
+
+# from: WebKitGTK
+msgid "The total size of the file"
+msgstr "Общий размер файла"
+
+# from: WebKitGTK
+msgid "The value by which the zoom level is changed when zooming in or out."
+msgstr "Значение, на которое будет изменяться значение масштаба."
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "Время:"
+
+# from: WebKitGTK
+msgid "Title"
+msgstr "Заголовок"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "OK"
+
+# from: WebKitGTK
+msgid "Total Size"
+msgstr "Общий размер"
+
+# from: WebKitGTK
+msgid "Transparent"
+msgstr "Прозрачное"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "Путешествия и места"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "Попробуйте другой поисковый запрос"
+
+# from: WebKitGTK
+msgid "URI"
+msgstr "URI"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "По левому краю"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "По правому краю"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Полужирный"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "По центру"
+
+# from: Xfce libxfce4ui
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Создать ссылку"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Вырезать"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Удалить"
+
+# from: GNOME Shell
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "Перетаскивание"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Форматирование"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Отступ"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Курсив"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "Выровнять"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Контур"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Вставить"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Remove Background"
+msgstr "Удалить фон"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Установить цвет фона"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Подстрочный Индекс"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Надстрочный Индекс"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Ввод текста"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Подчёркивание"
+
+# from: Xfce thunar
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "Отвязать"
+
+# from: WebKitGTK
+msgid "Unknown"
+msgstr "Неизвестно"
+
+# from: WebKitGTK
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Неизвестно"
+
+# from: LibreOffice
+msgid "User Agent"
+msgstr "Агент"
+
+# from: WebKitGTK
+msgid "User Stylesheet URI"
+msgstr "URI пользовательской таблицы стилей"
+
+# from: WebKitGTK
+msgid "User cancelled the download"
+msgstr "Передача прервана пользователем"
+
+# from: WebKitGTK
+msgid "Username:"
+msgstr "Имя пользователя:"
+
+# from: GNOME Settings
+msgid "Valid"
+msgstr "Действительно"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Выйти из полноэкранного режима"
+
+# from: WebKitGTK
+msgid "Web Inspector"
+msgstr "Веб-инспектор"
+
+# from: WebKitGTK
+msgid "Whether background images should be printed."
+msgstr "Должны ли быть выведены на печать фоновые изображения."
+
+# from: WebKitGTK
+msgid "Whether content can be modified by the user"
+msgstr "Может ли содержимое быть изменено пользователем"
+
+# from: WebKitGTK
+msgid "Whether content has a transparent background"
+msgstr "Имеется ли у содержимого прозрачный фон"
+
+# from: WebKitGTK
+msgid "Whether text areas are resizable."
+msgstr "Текстовые поля могут изменять размер."
+
+# from: GTK 3
+msgid "Width"
+msgstr "Ширина"
+
+# from: WebKitGTK
+msgid "ZWJ Zero width _joiner"
+msgstr "ZWJ Нулевой объединитель"
+
+# from: WebKitGTK
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "ZWNJ Нулевой разъединитель"
+
+# from: WebKitGTK
+msgid "ZWS _Zero width space"
+msgstr "ZWS Нулевой пробел"
+
+# from: WebKitGTK
+msgid "Zoom Stepping Value"
+msgstr "Приращение масштаба"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Только текст"
+
+# from: WebKitGTK
+msgid "Zoom level"
+msgstr "Масштаб"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Исходный размер"
+
+# from: GNOME Settings
+msgid "_Authenticate"
+msgstr "Авторизоваться"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Назад"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Полужирный"
+
+# from: GTK 3
+msgid "_Cancel"
+msgstr "Отмена"
+
+# from: WebKitGTK
+msgid "_Check Document Now"
+msgstr "Проверить документ"
+
+# from: WebKitGTK
+msgid "_Clear recent searches"
+msgstr "Удалить недавние поисковые запросы"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Закрыть"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Копировать"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Удалить"
+
+# from: WebKitGTK
+msgid "_Download Linked File"
+msgstr "Загрузить связанный файл"
+
+# from: WebKitGTK
+msgid "_Font"
+msgstr "Шрифт"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Вперёд"
+
+# from: WebKitGTK
+msgid "_Hide Spelling and Grammar"
+msgstr "Скрыть орфографию и грамматику"
+
+# from: WebKitGTK
+msgid "_Ignore Spelling"
+msgstr "Пропустить слово"
+
+# from: WebKitGTK
+msgid "_Insert Unicode Control Character"
+msgstr "Вставить управляющий символ Юникод"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Курсив"
+
+# from: WebKitGTK
+msgid "_Learn Spelling"
+msgstr "Добавить слово"
+
+# from: WebKitGTK
+msgid "_Look Up in Dictionary"
+msgstr "Найти в словаре"
+
+# from: GNOME Settings
+msgid "_Mute"
+msgstr "Отключить звук"
+
+# from: LibreOffice
+msgid "_Next Page"
+msgstr "Следующая страница"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "OK"
+
+# from: WebKitGTK
+msgid "_Open Link"
+msgstr "Открыть ссылку"
+
+# from: Gnumeric
+msgid "_Outline"
+msgstr "Контур"
+
+# from: GTK 3
+msgid "_Password"
+msgstr "Пароль"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Вставить"
+
+# from: GTK 3
+msgid "_Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "_Play"
+msgstr "Воспроизвести"
+
+# from: LibreOffice
+msgid "_Previous Page"
+msgstr "Предыдущая страница"
+
+# from: WebKitGTK
+msgid "_Reload"
+msgstr "Обновить"
+
+# from: GTK 3
+msgid "_Remember password"
+msgstr "Запомнить пароль"
+
+# from: WebKitGTK
+msgid "_Search the Web"
+msgstr "Найти в сети"
+
+# from: WebKitGTK
+msgid "_Show Spelling and Grammar"
+msgstr "Показать орфографию и грамматику"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Остановить"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Подчёркивание"
+
+# from: GTK 3
+msgid "_Username"
+msgstr "Имя пользователя"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Увеличить"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Уменьшить"
+
+# from: WebKitGTK
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "Отправить"
+
+# from: Gnumeric
+msgid "minutes"
+msgstr "минут"
+
+# from: GTK 3
+msgid "output"
+msgstr "вывод"
+
+# from: Geany
+msgid "seconds"
+msgstr "сек"
+
+# from: Debian dpkg
+msgid "status"
+msgstr "состояние"

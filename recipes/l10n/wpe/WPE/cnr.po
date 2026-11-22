@@ -1,0 +1,235 @@
+# wpe (WPE) in cnr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cnr\n"
+
+# from: KDE Frameworks
+msgid "Cancel"
+msgstr "Odustani"
+
+# from: KDE Frameworks
+msgid "Cu_t"
+msgstr "Isijeci"
+
+# from: KDE Frameworks
+msgid "Default"
+msgstr "podrazumijevani"
+
+# from: KDE KIO
+msgid "Destination"
+msgstr "Odredište"
+
+# from: KDE Frameworks
+msgid "Details"
+msgstr "Detalji"
+
+# from: KDE Frameworks
+msgid "Go"
+msgstr "Kretanje"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "visina|/|$[svojstva naredbeno 'detalji:\nvisina' spiskovno 'dopunski detalji: visina']"
+
+# from: KDE KIO
+msgid "Hide"
+msgstr "Sakrij"
+
+# from: KDE Dolphin
+msgid "Loading..."
+msgstr "Učitavam…"
+
+# from: KDE Dolphin
+msgid "Loading…"
+msgstr "Učitavam…"
+
+# from: KDE Frameworks
+msgid "MIME Type"
+msgstr "MIME tip"
+
+# from: KDE Frameworks
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "nepoznato"
+
+# from: KDE Frameworks
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "nepoznato"
+
+# from: KDE Frameworks
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "nepoznato"
+
+# from: KDE KIO
+msgid "Name"
+msgstr "Ime"
+
+# from: KDE Frameworks
+msgid "Password:"
+msgstr "Lozinka:"
+
+# from: KDE Dolphin
+msgid "Path"
+msgstr "putanja|/|$[svojstva naredbeno 'detalji:\nputanja' spiskovno 'dopunski detalji: putanja']"
+
+# from: KDE KIO
+msgid "Recent"
+msgstr "Nedavno"
+
+# from: KDE Frameworks
+msgid "Reset"
+msgstr "Resetuj"
+
+# from: KDE Dolphin
+msgid "Search"
+msgstr "Traži"
+
+# from: KDE Frameworks
+msgid "Select _All"
+msgstr "Izaberi sve"
+
+# from: KDE Frameworks
+msgid "Settings"
+msgstr "Podešavanje"
+
+# from: KDE Frameworks
+msgid "Size"
+msgstr "Veličina"
+
+# from: KDE Frameworks
+msgid "Symbols"
+msgstr "simboli"
+
+# from: KDE Dolphin
+msgid "Title"
+msgstr "naslov|/|$[svojstva naredbeno 'detalji:\nnaslov' spiskovno 'dopunski detalji: naslov']"
+
+# from: KDE Frameworks
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "U redu"
+
+# from: KDE Frameworks
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "podebljani"
+
+# from: KDE Frameworks
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Isijeci"
+
+# from: KDE Frameworks
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Obriši"
+
+# from: KDE Frameworks
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Nalijepi"
+
+# from: KDE Frameworks
+msgid "Unknown"
+msgstr "nepoznato"
+
+# from: KDE Frameworks
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "nepoznato"
+
+# from: KDE Frameworks
+msgid "Username:"
+msgstr "Korisničko ime:"
+
+# from: KDE Dolphin
+msgid "Width"
+msgstr "širina|/|$[svojstva naredbeno 'detalji:\nširina' spiskovno 'dopunski detalji: širina']"
+
+# from: KDE Frameworks
+msgid "_Back"
+msgstr "Nazad"
+
+# from: KDE Frameworks
+msgid "_Bold"
+msgstr "podebljani"
+
+# from: KDE Frameworks
+msgid "_Cancel"
+msgstr "Odustani"
+
+# from: KDE Frameworks
+msgid "_Close"
+msgstr "Zatvori"
+
+# from: KDE Frameworks
+msgid "_Copy"
+msgstr "Kopiraj"
+
+# from: KDE Frameworks
+msgid "_Delete"
+msgstr "Obriši"
+
+# from: KDE Frameworks
+msgid "_Font"
+msgstr "Font"
+
+# from: KDE Frameworks
+msgid "_Forward"
+msgstr "Naprijed"
+
+# from: KDE Frameworks
+msgid "_Italic"
+msgstr "kurzivni"
+
+# from: KDE Frameworks
+msgid "_Next Page"
+msgstr "Sljedeća stranica"
+
+# from: KDE Frameworks
+msgid "_OK"
+msgstr "U redu"
+
+# from: KDE Frameworks
+msgid "_Password"
+msgstr "Lozinka"
+
+# from: KDE Frameworks
+msgid "_Paste"
+msgstr "Nalijepi"
+
+# from: KDE Frameworks
+msgid "_Previous Page"
+msgstr "Prethodna stranica"
+
+# from: KDE KIO
+msgid "_Reload"
+msgstr "Učitaj ponovo"
+
+# from: KDE Frameworks
+msgid "_Remember password"
+msgstr "Zapamti lozinku"
+
+# from: KDE Frameworks
+msgid "_Stop"
+msgstr "Zaustavi"
+
+# from: KDE Frameworks
+msgid "_Zoom In"
+msgstr "Uveličaj"
+
+# from: KDE Frameworks
+msgid "_Zoom Out"
+msgstr "Umanji"
+
+# from: KDE Dolphin
+msgid "pause"
+msgstr "Pauziraj"
+
+# from: KDE Dolphin
+msgid "play"
+msgstr "Pusti"

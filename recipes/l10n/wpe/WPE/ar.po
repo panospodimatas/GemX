@@ -1,0 +1,1508 @@
+# wpe (WPE) in ar: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+# from: WebKitGTK
+msgid " files"
+msgstr "ملفات "
+
+# from: WebKitGTK
+msgid "(None)"
+msgstr "(لا شيء)"
+
+# from: WebKitGTK
+msgid "A bitmask representing the state of the modifier keys"
+msgstr "قناع البت الممثل لحالة المُغيّر"
+
+# from: GTK 3
+msgid "Activities"
+msgstr "أنشطة"
+
+# from: WebKitGTK
+msgid "Alternate Title"
+msgstr "العنوان البديل"
+
+# from: WebKitGTK
+msgid "An associated WebKitWebSettings instance"
+msgstr "سيرورة WebKitWebSettings مرتبطة"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "حيوانات و طبيعة"
+
+# from: GNOME Settings
+msgid "Authentication Required"
+msgstr "الاستيثاق مطلوب"
+
+# from: WebKitGTK
+msgid "Auto Load Images"
+msgstr "حمّل الصور تلقائيا"
+
+# from: WebKitGTK
+msgid "Auto Resize Window"
+msgstr "غيّر حجم النافذة تلقائيا"
+
+# from: WebKitGTK
+msgid "Auto Shrink Images"
+msgstr "اكمش الصور تلقائيا"
+
+# from: WebKitGTK
+msgid "Automatically resize the toplevel window when a page requests it"
+msgstr "غيّر حجم النافذة الأساسية تلقائيا عندما تطلب صفحة ذلك."
+
+# from: WebKitGTK
+msgid "Automatically shrink standalone images to fit."
+msgstr "اكمش الصور المستقلة بذاتها تلقائيا لتناسب الصفحة."
+
+# from: Thunderbird
+msgid "Body"
+msgstr "نص الرسالة"
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "جسم و ملابس"
+
+# from: WebKitGTK
+msgid "Button"
+msgstr "زر"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "ألغِ"
+
+# from: WebKitGTK
+msgid "Check Spelling While _Typing"
+msgstr "دقق الإملاء أثناء الكتابة"
+
+# from: WebKitGTK
+msgid "Check _Grammar With Spelling"
+msgstr "دقق القواعد والإملاء أثناء"
+
+# from: WebKitGTK
+msgid "Choose File"
+msgstr "اختر ملفا"
+
+# from: WebKitGTK
+msgid "Comma separated list of languages to use for spell checking"
+msgstr "قائمة مفصولة بفاصلة من اللغات التي ستستخدم في التدقيق الإملائي"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "السياق"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "عناصر تحكم"
+
+# from: WebKitGTK
+msgid "Cop_y Image"
+msgstr "انسخ الصورة"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "انسخ الرابط"
+
+# from: WebKitGTK
+msgid "Copy Link Loc_ation"
+msgstr "انسخ موقع الوصلة"
+
+# from: WebKitGTK
+msgid "Copy target list"
+msgstr "قائمة مقاصِد النسخ"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "قصّ"
+
+# from: WebKitGTK
+msgid "Current Size"
+msgstr "الحجم الحالي"
+
+# from: WebKitGTK
+msgid "Cursive Font Family"
+msgstr "عائلة الخط المتصل"
+
+# from: WebKitGTK
+msgid "Custom Encoding"
+msgstr "ترميز مطوع"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "تاريخ التحرير"
+
+# from: GNOME Settings
+msgid "Default"
+msgstr "المبدئي"
+
+# from: WebKitGTK
+msgid "Default Encoding"
+msgstr "الترميز المبدئي"
+
+# from: WebKitGTK
+msgid "Default Font Family"
+msgstr "عائلة الخط المبدئية"
+
+# from: WebKitGTK
+msgid "Default Font Size"
+msgstr "حجم الخط المبدئي"
+
+# from: WebKitGTK
+msgid "Default Monospace Font Size"
+msgstr "حجم الخط ثابت العرض المبدئي"
+
+# from: Firefox
+msgid "Destination"
+msgstr "الوجهة"
+
+# from: WebKitGTK
+msgid "Destination URI"
+msgstr "المسار المقصِد"
+
+# from: GNOME Settings
+msgid "Details"
+msgstr "تفاصيل"
+
+# from: WebKitGTK
+msgid "Determines the current policy for the horizontal scrollbar of the frame."
+msgstr "تحدد سياسة عمود اللف الأفقي الحالية للإطار."
+
+# from: WebKitGTK
+msgid "Determines the current policy for the vertical scrollbar of the frame."
+msgstr "تحدد سياسة عمود اللف الرأسي الحالية للإطار."
+
+# from: WebKitGTK
+msgid "Determines the current progress of the download"
+msgstr "يحدد التقدم الحالي للتنزيل"
+
+# from: WebKitGTK
+msgid "Determines the current status of the download"
+msgstr "يحدد الحالة الحالية للتنزيل"
+
+# from: Xfce thunar
+msgid "Display Name"
+msgstr "عرض الاسم"
+
+# from: GNOME Settings
+msgid "Done"
+msgstr "تمّ"
+
+# from: WebKitGTK
+msgid "Editable"
+msgstr "قابل للتّحرير"
+
+# from: WebKitGTK
+msgid "Editing behavior"
+msgstr "سلوك التحرير"
+
+# from: WebKitGTK
+msgid "Enable Caret Browsing"
+msgstr "فعّل التصفح بالمؤشر"
+
+# from: WebKitGTK
+msgid "Enable DOM paste"
+msgstr "فعّل لصق DOM"
+
+# from: WebKitGTK
+msgid "Enable Default Context Menu"
+msgstr "فعّل قائمة السياق المبدئية"
+
+# from: WebKitGTK
+msgid "Enable Developer Extras"
+msgstr "فعّل إضافيات المطورين"
+
+# from: WebKitGTK
+msgid "Enable HTML5 Database"
+msgstr "فعّل قاعدة بيانات HTML5"
+
+# from: WebKitGTK
+msgid "Enable HTML5 Local Storage"
+msgstr "فعّل تخزين HTML5 المحلي"
+
+# from: WebKitGTK
+msgid "Enable Java Applet"
+msgstr "فعل بريمج جافا"
+
+# from: WebKitGTK
+msgid "Enable JavaScript profiling"
+msgstr "فعّل تحسين جافاسكربت"
+
+# from: WebKitGTK
+msgid "Enable Plugins"
+msgstr "فعّل الملحقات"
+
+# from: WebKitGTK
+msgid "Enable Private Browsing"
+msgstr "فعّل التصفح الخاص"
+
+# from: WebKitGTK
+msgid "Enable Scripts"
+msgstr "فعّل السكربتات"
+
+# from: WebKitGTK
+msgid "Enable Site Specific Quirks"
+msgstr "فعّل الحيل الخاصة بمواقع معينة"
+
+# from: WebKitGTK
+msgid "Enable Spell Checking"
+msgstr "فعّل التدقيق الإملائي"
+
+# from: WebKitGTK
+msgid "Enable Timeline profiling"
+msgstr "فعّل تحسين الخط الزمني"
+
+# from: WebKitGTK
+msgid "Enable XSS Auditor"
+msgstr "فعّل مراجع XSS"
+
+# from: WebKitGTK
+msgid "Enable embedded plugin objects."
+msgstr "ما إذا كانت ستفعل عناصر الملحقات المضمنة."
+
+# from: WebKitGTK
+msgid "Enable embedded scripting languages."
+msgstr "ما إذا كانت ستفعل لغات البرمجة المضمنة."
+
+# from: WebKitGTK
+msgid "Enable offline web application cache"
+msgstr "فعّل خبيئة تطبيقات الوب المحلية"
+
+# from: WebKitGTK
+msgid "Enable page cache"
+msgstr "فعّل خبيئة الصفحات"
+
+# from: WebKitGTK
+msgid "Enable universal access from file URIs"
+msgstr "فعّل الوصول العام من مسارات الملفات"
+
+# from: GTK 3
+msgid "Enabled"
+msgstr "مفعّل"
+
+# from: WebKitGTK
+msgid "Enables private browsing mode"
+msgstr "فعّل وضع التصفح الخاص"
+
+# from: WebKitGTK
+msgid "Enables special extensions that help developers"
+msgstr "فعّل امتدادات خاصة تفيد المطورين"
+
+# from: WebKitGTK
+msgid "Enables spell checking while typing"
+msgstr "فعّل التدقيق الإملائي أثناء الكتابة"
+
+# from: WebKitGTK
+msgid "Enables the handling of right-clicks for the creation of the default context menu"
+msgstr "يفعّل معالجة النقر الأيمن لإنشاء قائمة السياق المبدئية"
+
+# from: WebKitGTK
+msgid "Enables the site-specific compatibility workarounds"
+msgstr "فعّل حيل التوافقية الخاصة بمواقع معينة"
+
+# from: WebKitGTK
+msgid "Encoding"
+msgstr "الترميز"
+
+# from: WebKitGTK
+msgid "Enforce 96 DPI"
+msgstr "افرض 96 نقطة\\بوصة"
+
+# from: WebKitGTK
+msgid "Enforce a resolution of 96 DPI"
+msgstr "افرض ميز 96 نقطة\\بوصة"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "تحول إلى ملء الشاشة"
+
+# from: WebKitGTK
+msgid "Fantasy Font Family"
+msgstr "عائلة الخط الخيالي"
+
+# from: Xfce thunar
+msgid "File does not exist"
+msgstr "الملف غير موجود"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "أعلام"
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "طعام و شراب"
+
+# from: WebKitGTK
+msgid "Full content zoom"
+msgstr "تقريب كامل للمحتوى"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "ملء الشاشة"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "الهندسة"
+
+# from: Xfce thunar
+msgid "Go"
+msgstr "إذهب"
+
+# from: LibreOffice
+msgid "Height"
+msgstr "الارتفاع"
+
+# from: Gnumeric
+msgid "Hide"
+msgstr "اخفي"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "أخفِ أزرار التحكم"
+
+# from: WebKitGTK
+msgid "Horizontal Scrollbar Policy"
+msgstr "سياسة عمود اللف الأفقي"
+
+# from: GTK 3
+msgid "ID"
+msgstr "المعرّف"
+
+# from: WebKitGTK
+msgid "Icon URI"
+msgstr "مسار الأيقونة"
+
+# from: WebKitGTK
+msgid "Ignore _Grammar"
+msgstr "تجاهل القواعد"
+
+# from: WebKitGTK
+msgid "Input _Methods"
+msgstr "طرق الإدخال"
+
+# from: GTK 3
+msgid "Insert _Emoji"
+msgstr "أدرج إموجي"
+
+# from: WebKitGTK
+msgid "Inspect _Element"
+msgstr "افحص العنصر"
+
+# from: WebKitGTK
+msgid "Inspected URI"
+msgstr "المسار المفحوص"
+
+# from: WebKitGTK
+msgid "JavaScript can open windows automatically"
+msgstr "يمكن لجافاسكربت فتح النوافذ تلقائيا"
+
+# from: WebKitGTK
+msgid "LRE Left-to-right _embedding"
+msgstr "غرس يسار إلى يمين (LRE)"
+
+# from: WebKitGTK
+msgid "LRM _Left-to-right mark"
+msgstr "علامة يسار إلى يمين (LRM)"
+
+# from: WebKitGTK
+msgid "LRO Left-to-right _override"
+msgstr "تخطي يسار إلى يمين (LRO)"
+
+# from: WebKitGTK
+msgid "Languages to use for spell checking"
+msgstr "اللغات التي ستستخدم في التدقيق الإملائي"
+
+# from: WebKitGTK
+msgid "Last visited Time"
+msgstr "وقت آخر زيارة"
+
+# from: Gnumeric
+msgid "Left to Right"
+msgstr "من اليسار إلى اليمين"
+
+# from: WebKitGTK
+msgid "Live Broadcast"
+msgstr "إذاعة حية"
+
+# from: WebKitGTK
+msgid "Load images automatically."
+msgstr "حمّل الصور تلقائيا."
+
+# from: WebKitGTK
+msgid "Loading..."
+msgstr "يحمّل..."
+
+# from: WebKitGTK
+msgid "Loading…"
+msgstr "يحمّل..."
+
+# from: Firefox
+msgid "Loop"
+msgstr "تكرار"
+
+# from: Xfce thunar
+msgid "MIME Type"
+msgstr "نوع MIME"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "مجهول"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "مجهول"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "مجهول"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "معطّل"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "معطّل"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "مفعّل"
+
+# from: WebKitGTK
+msgid "Minimum Font Size"
+msgstr "الحد الأدنى لحجم خط"
+
+# from: WebKitGTK
+msgid "Minimum Logical Font Size"
+msgstr "حجم الخط المنطقي الأدنى"
+
+# from: WebKitGTK
+msgid "Modifier state"
+msgstr "حالة المُغيّر"
+
+# from: WebKitGTK
+msgid "Monospace Font Family"
+msgstr "عائلة الخط ثابت العرض"
+
+# from: WebKitGTK
+msgid "Name"
+msgstr "الاسم"
+
+# from: WebKitGTK
+msgid "Network Request"
+msgstr "طلب الشبكة"
+
+# from: WebKitGTK
+msgid "Network Response"
+msgstr "استجابة الشبكة"
+
+# from: WebKitGTK
+msgid "No Guesses Found"
+msgstr "لا تخمينات"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "لا نتائج"
+
+# from: WebKitGTK
+msgid "No recent searches"
+msgstr "لا بحوث حديثة"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "أشياء"
+
+# from: GNOME Settings
+msgid "Off"
+msgstr "معطّل"
+
+# from: WebKitGTK
+msgid "Open Link in New _Window"
+msgstr "افتح الوصلة في نافذة جديدة"
+
+# from: WebKitGTK
+msgid "Open _Frame in New Window"
+msgstr "افتح الإطار في نافذة جديدة"
+
+# from: WebKitGTK
+msgid "Open _Image in New Window"
+msgstr "افتح الصورة في نافذة جديدة"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "أُلغيت العملية "
+
+# from: WebKitGTK
+msgid "Original URI"
+msgstr "المسار الأصلي"
+
+# from: WebKitGTK
+msgid "PDF _Pop directional formatting"
+msgstr "أزل تنسيق الاتجاه (PDF)"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "إعداد الصفحة"
+
+# from: AbiWord
+msgid "Paragraph Direction"
+msgstr "اتجاه الفقرة"
+
+# from: LibreOffice
+msgid "Parameters"
+msgstr "المتغيرات الوسيطة"
+
+# from: WebKitGTK
+msgid "Password:"
+msgstr "كلمة السر:"
+
+# from: WebKitGTK
+msgid "Paste target list"
+msgstr "قائمة مقاصِد اللصق"
+
+# from: GTK 3
+msgid "Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "Play"
+msgstr "شغّل"
+
+# from: WebKitGTK
+msgid "Play movie in fullscreen mode"
+msgstr "شغّل الفلم في نمط ملء الشاشة"
+
+# from: WebKitGTK
+msgid "Print Backgrounds"
+msgstr "اطبع الخلفيات"
+
+# from: WebKitGTK
+msgid "Profile the WebCore instrumentation."
+msgstr "حسّن أداء وب‌كور."
+
+# from: WebKitGTK
+msgid "Profile the executed JavaScript."
+msgstr "حسّ ونفّذ جافاسكربت"
+
+# from: WebKitGTK
+msgid "Progress"
+msgstr "التقدّم"
+
+# from: WebKitGTK
+msgid "RLE Right-to-left e_mbedding"
+msgstr "غرس يمين إلى يسار (RLE)"
+
+# from: WebKitGTK
+msgid "RLM _Right-to-left mark"
+msgstr "علامة يمين إلى يسار (RLM)"
+
+# from: WebKitGTK
+msgid "RLO Right-to-left o_verride"
+msgstr "تخطي يمين إلى يسار (RLO)"
+
+# from: WebKitGTK
+msgid "Reason"
+msgstr "السبب"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "مستخدمة مؤخرا"
+
+# from: WebKitGTK
+msgid "Recent searches"
+msgstr "البحوث الحديثة"
+
+# from: WebKitGTK
+msgid "Reset"
+msgstr "صفّر"
+
+# from: WebKitGTK
+msgid "Resizable Text Areas"
+msgstr "مناطق النص قابلة للتحجين"
+
+# from: WebKitGTK
+msgid "Returns the @web_view's document title"
+msgstr "يعيد عنوان مستند @webview"
+
+# from: WebKitGTK
+msgid "Returns the current URI of the contents displayed by the @web_view"
+msgstr "يعيد المسار الحالي للمحتوى المعرض في @webview"
+
+# from: Gnumeric
+msgid "Right to Left"
+msgstr "من اليمين إلى اليسار"
+
+# from: WebKitGTK
+msgid "Sa_ve Image As"
+msgstr "احفط الصورة ك‍"
+
+# from: WebKitGTK
+msgid "Sans Serif Font Family"
+msgstr "عائلة الخط غير المذيّل"
+
+# from: GTK 3
+msgid "Search"
+msgstr "ابحث"
+
+# from: Geany
+msgid "Select File"
+msgstr "اختيار ملف"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "اختر الكل"
+
+# from: WebKitGTK
+msgid "Serif Font Family"
+msgstr "عائلة الخط المذيّل"
+
+# from: WebKitGTK
+msgid "Server message:"
+msgstr "رسالة الخادوم:"
+
+# from: AbiWord
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "حدد"
+
+# from: WebKitGTK
+msgid "Settings"
+msgstr "الإعدادات"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "أظهر أزرار التحكم"
+
+# from: GTK 3
+msgid "Size"
+msgstr "الحجم"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "ابتسامات و أشخاص"
+
+# from: WebKitGTK
+msgid "Spelling and _Grammar"
+msgstr "الإملاء والقواعد"
+
+# from: WebKitGTK
+msgid "Status"
+msgstr "الحالة"
+
+# from: WebKitGTK
+msgid "Submit"
+msgstr "أرسل"
+
+# from: WebKitGTK
+msgid "Suggested Filename"
+msgstr "اسم الملف المقترح"
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "رموز"
+
+# from: WebKitGTK
+msgid "Tab key cycles through elements"
+msgstr "زر التبويب يتنقل بين العناصر"
+
+# from: Thunderbird
+msgid "Tag"
+msgstr "وسم"
+
+# from: WebKitGTK
+msgid "Target frame"
+msgstr "الإطار الهدف"
+
+# from: WebKitGTK
+msgid "The URI for the favicon for the #WebKitWebView."
+msgstr "مسار أيقونة #WebKitWebView المفضلة"
+
+# from: WebKitGTK
+msgid "The URI of a stylesheet that is applied to every page."
+msgstr "مسار صفحة طراز تطبّق على كل صفحة."
+
+# from: WebKitGTK
+msgid "The URI of the history item"
+msgstr "مسار عنصر التأريخ"
+
+# from: WebKitGTK
+msgid "The URI that is currently being inspected"
+msgstr "المسار الذي يُفحص حاليا"
+
+# from: WebKitGTK
+msgid "The URI that was requested as the target for the navigation"
+msgstr "المسار الذي طُلب مصدرا للتصفح"
+
+# from: WebKitGTK
+msgid "The User-Agent string used by WebKitGtk"
+msgstr "مقطع عميل المستخدم الذي تستخدمه WebKitGtk"
+
+# from: WebKitGTK
+msgid "The Web View that renders the Web Inspector itself"
+msgstr "منظور الوب الذي يعرض فاحِص الوب ذاته"
+
+# from: WebKitGTK
+msgid "The alternate title of the history item"
+msgstr "العنوان البديل لعنصر التأريخ"
+
+# from: WebKitGTK
+msgid "The associated WebKitWebInspector instance"
+msgstr "سيرورة WebKitWebInspector المرتبطة"
+
+# from: WebKitGTK
+msgid "The behavior mode to use in editing mode"
+msgstr "نمط التحرير المستخدم في وضع التحرير"
+
+# from: WebKitGTK
+msgid "The button used to click"
+msgstr "الزر المستخدم للنقر"
+
+# from: WebKitGTK
+msgid "The current URI of the contents displayed by the frame"
+msgstr "المسار الحالي للمحتوى المعروض في الإطار"
+
+# from: WebKitGTK
+msgid "The custom encoding of the web view"
+msgstr "الترميز المطوع لمنظور الوب"
+
+# from: WebKitGTK
+msgid "The default Cursive font family used to display text."
+msgstr "عائلة الخط المتصل المبدئية المستخدمة لعرض النص."
+
+# from: WebKitGTK
+msgid "The default Fantasy font family used to display text."
+msgstr "عائلة الخط الخيالي المبدئية المستخدمة لعرض النص."
+
+# from: WebKitGTK
+msgid "The default Sans Serif font family used to display text."
+msgstr "عائلة الخط غير المذيل المبدئية المستخدمة لعرض النص."
+
+# from: WebKitGTK
+msgid "The default Serif font family used to display text."
+msgstr "عائلة الخط المذيل المبدئية المستخدمة لعرض النص."
+
+# from: WebKitGTK
+msgid "The default encoding of the web view"
+msgstr "الترميز المبدئي لمنظور الوب"
+
+# from: WebKitGTK
+msgid "The default encoding used to display text."
+msgstr "الترميز المبدئي المستخدم لعرض النص."
+
+# from: WebKitGTK
+msgid "The default font family used to display monospace text."
+msgstr "عائلة الخط ثابت العرض المستخدمة لعرض النص."
+
+# from: WebKitGTK
+msgid "The default font family used to display text."
+msgstr "عائلة الخط المبدئية المستخدمة لعرض النص."
+
+# from: WebKitGTK
+msgid "The default font size used to display monospace text."
+msgstr "حجم الخط المبدئي المستخدم لعرض النص ثابت العرض."
+
+# from: WebKitGTK
+msgid "The default font size used to display text."
+msgstr "حجم الخط المبدئي المستخدم لعرض النص."
+
+# from: WebKitGTK
+msgid "The destination URI where to save the file"
+msgstr "مسار حفظ الملف"
+
+# from: WebKitGTK
+msgid "The document title of the frame"
+msgstr "عنوان المستند للإطار"
+
+# from: WebKitGTK
+msgid "The filename suggested as default when saving"
+msgstr "اسم الملف المقترح مبدئيا عند الحفظ"
+
+# from: WebKitGTK
+msgid "The length of the data already downloaded"
+msgstr "حجم البيانات التي نُزِّلت بالفعل"
+
+# from: WebKitGTK
+msgid "The level of zoom of the content"
+msgstr "مستوى تقريب المحتوى"
+
+# from: WebKitGTK
+msgid "The list of targets this web view supports for clipboard copying"
+msgstr "قائمة المقاصِد الذي يدعم منظور الوب هذا نسخها إلى الحافظة"
+
+# from: WebKitGTK
+msgid "The list of targets this web view supports for clipboard pasting"
+msgstr "قائمة المقاصِد الذي يدعم منظور الوب هذا لصقها من الحافظة"
+
+# from: WebKitGTK
+msgid "The minimum font size used to display text."
+msgstr "الحد الأدنى لحجم الخط المستخدم لعرض النص."
+
+# from: WebKitGTK
+msgid "The minimum logical font size used to display text."
+msgstr "الحد الأدنى لحجم الخط المنطقي المستخدم لعرض النص."
+
+# from: WebKitGTK
+msgid "The name of the frame"
+msgstr "اسم الإطار"
+
+# from: WebKitGTK
+msgid "The network request for the URI that should be downloaded"
+msgstr "طلب الشبكة للمسار الذي سيُنزّل"
+
+# from: WebKitGTK
+msgid "The network response for the URI that should be downloaded"
+msgstr "استجابة الشبكة للمسار الذي سيُنزّل"
+
+# from: WebKitGTK
+msgid "The original URI of the history item"
+msgstr "المسار الأصلي لعنصر التأريخ"
+
+# from: WebKitGTK
+msgid "The reason why this navigation is occurring"
+msgstr "سبب حدوث هذا التصفح"
+
+# from: WebKitGTK
+msgid "The target frame for the navigation"
+msgstr "الإطار هدف الإبحار"
+
+# from: WebKitGTK
+msgid "The time at which the history item was last visited"
+msgstr "وقت آخر زيارة لعنصر التأريخ"
+
+# from: WebKitGTK
+msgid "The title of the history item"
+msgstr "عنوان عنصر التأريخ"
+
+# from: WebKitGTK
+msgid "The total size of the file"
+msgstr "الحجم الكلي للملف"
+
+# from: WebKitGTK
+msgid "The value by which the zoom level is changed when zooming in or out."
+msgstr "القيمة التي يتغير بها مستوى التقريب مع كل رفع أو خفض."
+
+# from: WebKitGTK
+msgid "This is a searchable index. Enter search keywords: "
+msgstr "هذا فهرس قابل للبحث. أدخل عبارات البحث: "
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "الزمن:"
+
+# from: WebKitGTK
+msgid "Title"
+msgstr "العنوان"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "نعم"
+
+# from: WebKitGTK
+msgid "Total Size"
+msgstr "الحجم الكلي"
+
+# from: WebKitGTK
+msgid "Transparent"
+msgstr "شفّافة"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "سفر و أماكن"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "جرب بحثًا آخر"
+
+# from: WebKitGTK
+msgid "URI"
+msgstr "المسار"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "عريض"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "وسّط"
+
+# from: Xfce libxfce4ui
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "أنشئ وصلة"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "قصّ"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "احذف"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "إزاحة"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "موائل"
+
+# from: AbiWord
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "ساوِ"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "الحدود"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "ألصق"
+
+# from: AbiWord
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "رمز تحتي"
+
+# from: AbiWord
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "حرف فوقي"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "الكتابة"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "سطِّر"
+
+# from: Xfce thunar
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "فك الارتباط"
+
+# from: WebKitGTK
+msgid "Unknown"
+msgstr "مجهول"
+
+# from: WebKitGTK
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "مجهول"
+
+# from: WebKitGTK
+msgid "User Agent"
+msgstr "عميل المستخدم"
+
+# from: WebKitGTK
+msgid "User Stylesheet URI"
+msgstr "مسار صفحة طراز المستخدم"
+
+# from: WebKitGTK
+msgid "User cancelled the download"
+msgstr "ألغى المستخدم التنزيل"
+
+# from: WebKitGTK
+msgid "Username:"
+msgstr "اسم المستخدم:"
+
+# from: WebKitGTK
+msgid "Vertical Scrollbar Policy"
+msgstr "سياسة عمود اللف الرأسي"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "غادر ملء الشاشة"
+
+# from: WebKitGTK
+msgid "Web Inspector"
+msgstr "فاحِص الوِب"
+
+# from: WebKitGTK
+msgid "Web View"
+msgstr "منظور الوب"
+
+# from: WebKitGTK
+msgid "Whether Java Applet support through <applet> should be enabled"
+msgstr "ما إذا سيفعل دعم بريمج جافا عبر <applet>"
+
+# from: WebKitGTK
+msgid "Whether JavaScript can open windows automatically"
+msgstr "ما إذا كان يمكن لجافاسكربت فتح النوافذ تلقائيا"
+
+# from: WebKitGTK
+msgid "Whether background images should be printed."
+msgstr "ما إذا كانت صور الخلفية ستُطبع."
+
+# from: WebKitGTK
+msgid "Whether content can be modified by the user"
+msgstr "فيما إذا يمكن للمستخدم تعديل النص"
+
+# from: WebKitGTK
+msgid "Whether content has a transparent background"
+msgstr "فيما إذا كانت خلفية النص شفافة"
+
+# from: WebKitGTK
+msgid "Whether text areas are resizable."
+msgstr "ما إذا كانت مناطق النص قابلة للتحجيم."
+
+# from: WebKitGTK
+msgid "Whether the full content is scaled when zooming"
+msgstr "ما إذا كان كل المحتوى سيُقرّب"
+
+# from: WebKitGTK
+msgid "Whether the page cache should be used"
+msgstr "ما إذا وجب استخدام خبيئة للصفحات"
+
+# from: WebKitGTK
+msgid "Whether the tab key cycles through elements on the page."
+msgstr "ما إذا كان زر التبويب يتنقل بين عناصر الصفحة."
+
+# from: WebKitGTK
+msgid "Whether to allow universal access from file URIs"
+msgstr "ما إذا سيُسمح بالوصول العام من مسارات الملفات"
+
+# from: WebKitGTK
+msgid "Whether to enable DOM paste"
+msgstr "ما إذا سيفعل لصق DOM"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 Local Storage support"
+msgstr "ما إذا سيفعل دعم تخزين HTML5 المحلي"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 database support"
+msgstr "ما إذا سيفعل دعم قاعدة بيانات HTML5"
+
+# from: WebKitGTK
+msgid "Whether to enable accessibility enhanced keyboard navigation"
+msgstr "ما إذا سيُفعّل التصفح بفأرة المفاتيح المحسّن للإتاحة"
+
+# from: WebKitGTK
+msgid "Whether to enable offline web application cache"
+msgstr "ما إذا ستُفعل خبيئة تطبيقات الوب المحلية"
+
+# from: LibreOffice
+msgid "Width"
+msgstr "العُرض"
+
+# from: WebKitGTK
+msgid "ZWJ Zero width _joiner"
+msgstr "واصل صفري العرض (ZWJ)"
+
+# from: WebKitGTK
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "فاصل صفري العرض (ZWNJ)"
+
+# from: WebKitGTK
+msgid "ZWS _Zero width space"
+msgstr "مسافة صفرية العرض (ZWS)"
+
+# from: WebKitGTK
+msgid "Zoom Stepping Value"
+msgstr "قيمة زيادة التقريب"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "قرّب النص فقط"
+
+# from: WebKitGTK
+msgid "Zoom level"
+msgstr "مستوى التقريب"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "المقاس الفعلي"
+
+# from: GNOME Settings
+msgid "_Authenticate"
+msgstr "استوثق"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "خلف"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "عريض"
+
+# from: GTK 3
+msgid "_Cancel"
+msgstr "ألغِ"
+
+# from: WebKitGTK
+msgid "_Check Document Now"
+msgstr "دقق المستند الآن"
+
+# from: WebKitGTK
+msgid "_Clear recent searches"
+msgstr "امسح البحوث الحديثة"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "أغلق"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "انسخ"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "احذف"
+
+# from: WebKitGTK
+msgid "_Download Linked File"
+msgstr "نزّل الملف المرتبط"
+
+# from: WebKitGTK
+msgid "_Font"
+msgstr "الخط"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "أمام"
+
+# from: WebKitGTK
+msgid "_Hide Spelling and Grammar"
+msgstr "أخفِ الإملاء والقواعد"
+
+# from: WebKitGTK
+msgid "_Ignore Spelling"
+msgstr "تجاهل الإملاء"
+
+# from: WebKitGTK
+msgid "_Insert Unicode Control Character"
+msgstr "أدرج محرف تحكم يونيكود"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "مائل"
+
+# from: WebKitGTK
+msgid "_Learn Spelling"
+msgstr "تعلّم الإملاء"
+
+# from: WebKitGTK
+msgid "_Look Up in Dictionary"
+msgstr "ابحث في القاموس"
+
+# from: Firefox
+msgid "_Mute"
+msgstr "اكتم الصوت"
+
+# from: LibreOffice
+msgid "_Next Page"
+msgstr "الصفحة التالية"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "نعم"
+
+# from: WebKitGTK
+msgid "_Open Link"
+msgstr "افتح الرابط"
+
+# from: WebKitGTK
+msgid "_Outline"
+msgstr "الحدود"
+
+# from: GTK 3
+msgid "_Password"
+msgstr "كلمة السر"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "ألصق"
+
+# from: GTK 3
+msgid "_Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "_Play"
+msgstr "شغّل"
+
+# from: LibreOffice
+msgid "_Previous Page"
+msgstr "الصفحة السابقة"
+
+# from: WebKitGTK
+msgid "_Reload"
+msgstr "أعد التحميل"
+
+# from: WebKitGTK
+msgid "_Remember password"
+msgstr "تذكّر كلمة السر"
+
+# from: WebKitGTK
+msgid "_Search the Web"
+msgstr "ابحث في الوِب"
+
+# from: WebKitGTK
+msgid "_Show Spelling and Grammar"
+msgstr "أظهر الإملاء والقواعد"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "أوقف"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "سطِّر"
+
+# from: GTK 3
+msgid "_Username"
+msgstr "اسم المستخدم"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "قرّب"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "بعّد"
+
+# from: WebKitGTK
+msgid "activate"
+msgstr "تنشيط"
+
+# from: WebKitGTK
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "أرسل"
+
+# from: WebKitGTK
+msgid "audio element controller"
+msgstr "متحكم عنصر صوت"
+
+# from: WebKitGTK
+msgid "audio element playback controls and status display"
+msgstr "عرض متحكم وحالة عنصر الصوت"
+
+# from: WebKitGTK
+msgid "back 30 seconds"
+msgstr "للخلف 30 ثانية"
+
+# from: WebKitGTK
+msgid "begin playback"
+msgstr "ابدأ التشغيل"
+
+# from: WebKitGTK
+msgid "check"
+msgstr "تحديد"
+
+# from: WebKitGTK
+msgid "current movie status"
+msgstr "حالة الفلم الحالية"
+
+# from: WebKitGTK
+msgid "current movie time in seconds"
+msgstr "وقت الفلم الحالي بالثواني"
+
+# from: WebKitGTK
+msgid "definition"
+msgstr "تعريف"
+
+# from: GNOME Settings
+msgid "details"
+msgstr "التفاصيل"
+
+# from: WebKitGTK
+msgid "elapsed time"
+msgstr "الوقت المنقضي"
+
+# from: WebKitGTK
+msgid "fast forward"
+msgstr "تقدم سريع"
+
+# from: WebKitGTK
+msgid "fast reverse"
+msgstr "رجوع سريع"
+
+# from: WebKitGTK
+msgid "hide closed captions"
+msgstr "أخفِ العناوين المغلقة"
+
+# from: WebKitGTK
+msgid "indefinite time"
+msgstr "وقت غير محدد"
+
+# from: WebKitGTK
+msgid "jump"
+msgstr "قفز"
+
+# from: Gnumeric
+msgid "minutes"
+msgstr "دقائق"
+
+# from: WebKitGTK
+msgid "movie time"
+msgstr "وقت الفلم"
+
+# from: WebKitGTK
+msgid "movie time scrubber"
+msgstr "مسرع وقت الفلم"
+
+# from: WebKitGTK
+msgid "movie time scrubber thumb"
+msgstr "أصبع مسرع وقت الفلم"
+
+# from: WebKitGTK
+msgid "mute"
+msgstr "أصمِت"
+
+# from: WebKitGTK
+msgid "mute audio tracks"
+msgstr "أصمِت مقاطع الصوت"
+
+# from: GNOME Settings
+msgid "no file selected"
+msgstr "لم تحدد أي ملف"
+
+# from: WebKitGTK
+msgid "number of seconds of movie remaining"
+msgstr "عدد الثواني المتبقية في الفلم"
+
+# from: GTK 3
+msgid "output"
+msgstr "ناتج"
+
+# from: WebKitGTK
+msgid "pattern mismatch"
+msgstr "اختلاف في النمط"
+
+# from: WebKitGTK
+msgid "pause"
+msgstr "ألبِث"
+
+# from: WebKitGTK
+msgid "pause playback"
+msgstr "ألبِث التشغيل"
+
+# from: WebKitGTK
+msgid "play"
+msgstr "شغّل"
+
+# from: WebKitGTK
+msgid "press"
+msgstr "ضغط"
+
+# from: WebKitGTK
+msgid "range overflow"
+msgstr "المدى فائض"
+
+# from: WebKitGTK
+msgid "range underflow"
+msgstr "المدى قليل"
+
+# from: WebKitGTK
+msgid "remaining time"
+msgstr "الوقت المتبفي"
+
+# from: WebKitGTK
+msgid "return streaming movie to real time"
+msgstr "أعِد الفلم المبثّ في الوقت الحقيقي"
+
+# from: WebKitGTK
+msgid "return to realtime"
+msgstr "ارجع للوقت الحقيقي"
+
+# from: Geany
+msgid "seconds"
+msgstr "الثواني"
+
+# from: WebKitGTK
+msgid "seek movie back 30 seconds"
+msgstr "تقدم في الفلم 30 ثانية"
+
+# from: WebKitGTK
+msgid "seek quickly back"
+msgstr "ارجع في الفلم بسرعة"
+
+# from: WebKitGTK
+msgid "seek quickly forward"
+msgstr "تقدم في الفلم بسرعة"
+
+# from: WebKitGTK
+msgid "select"
+msgstr "اختيار"
+
+# from: WebKitGTK
+msgid "show closed captions"
+msgstr "أظهر العناوين المغلقة"
+
+# from: WebKitGTK
+msgid "start displaying closed captions"
+msgstr "ابدأ عرض العناوين المغلقة"
+
+# from: WebKitGTK
+msgid "status"
+msgstr "الحالة"
+
+# from: WebKitGTK
+msgid "step mismatch"
+msgstr "اختلاف في الخطوة"
+
+# from: WebKitGTK
+msgid "stop displaying closed captions"
+msgstr "أوقف عرض العناوين المغلقة"
+
+# from: WebKitGTK
+msgid "term"
+msgstr "مصطلح"
+
+# from: WebKitGTK
+msgid "timeline slider thumb"
+msgstr "مصغرة شريط الوقت الجانبي"
+
+# from: WebKitGTK
+msgid "too long"
+msgstr "طويل جدا"
+
+# from: WebKitGTK
+msgid "type mismatch"
+msgstr "اختلاف في النوع"
+
+# from: WebKitGTK
+msgid "uncheck"
+msgstr "رفع التحديد"
+
+# from: WebKitGTK
+msgid "unmute"
+msgstr "افتح"
+
+# from: WebKitGTK
+msgid "unmute audio tracks"
+msgstr "افتح مقاطع الصوت"
+
+# from: WebKitGTK
+msgid "value missing"
+msgstr "القيمة ناقصة"
+
+# from: WebKitGTK
+msgid "video element controller"
+msgstr "متحكم عنصر فديو"
+
+# from: WebKitGTK
+msgid "video element playback controls and status display"
+msgstr "عرض متحكم وحالة عنصر الفديو"

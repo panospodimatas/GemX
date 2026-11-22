@@ -1,0 +1,532 @@
+# wpe (WPE) in bs: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bs\n"
+
+# from: GTK 3
+msgid "(None)"
+msgstr "(nijedan)"
+
+# from: GNOME Shell
+msgid "Activities"
+msgstr "Aktivnosti"
+
+# from: GNOME Settings
+msgid "Authentication Required"
+msgstr "Obavezna provjera autentičnosti"
+
+# from: Gnumeric
+msgid "Button"
+msgstr "Dugme"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Obustavi"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Kontekst"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Kontrole"
+
+# from: Firefox
+msgid "Cop_y Image"
+msgstr "Kopiraj sliku"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Kopiraj link"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Izreži"
+
+# from: GTK 3
+msgid "Default"
+msgstr "Zadatno"
+
+# from: Gnumeric
+msgid "Default Font Size"
+msgstr "Podrazumijevana veličina pisma"
+
+# from: KDE KIO
+msgid "Destination"
+msgstr "Odredište"
+
+# from: KDE KIO
+msgid "Details"
+msgstr "Detalji"
+
+# from: Gnumeric
+msgid "Done"
+msgstr "Urađeno"
+
+# from: GNOME Settings
+msgid "Enabled"
+msgstr "Omogućen"
+
+# from: AbiWord
+msgid "Encoding"
+msgstr "Kodiranje"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Uđi u prikaz preko cijelog ekrana"
+
+# from: LibreOffice
+msgid "Flags"
+msgstr "Zastavice"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "Cijeli ekran"
+
+# from: KDE Frameworks
+msgid "Go"
+msgstr "Kreni"
+
+# from: Gnumeric
+msgid "Height"
+msgstr "Visina"
+
+# from: Gnumeric
+msgid "Hide"
+msgstr "Sakrij"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Sakrij kontrole"
+
+# from: Gnumeric
+msgid "ID"
+msgstr "ID"
+
+# from: GTK 3
+msgid "LRE Left-to-right _embedding"
+msgstr "LRE Ubacivanje od lijeva prema desno"
+
+# from: GTK 3
+msgid "LRM _Left-to-right mark"
+msgstr "LRM Oznaka od lijevo prema desno"
+
+# from: GTK 3
+msgid "LRO Left-to-right _override"
+msgstr "LRO Prelaženje od lijeva prema desno"
+
+# from: Gnumeric
+msgid "Left to Right"
+msgstr "Sa lijeva na desno"
+
+# from: Firefox
+msgid "Loading..."
+msgstr "Učitavanje…"
+
+# from: Firefox
+msgid "Loading…"
+msgstr "Učitavanje…"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Ponavljaj"
+
+# from: GTK 3
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Nepoznat"
+
+# from: GTK 3
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Nepoznat"
+
+# from: GTK 3
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Nepoznat"
+
+# from: Gnumeric
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Samostalno"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Isključeno"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Isključeno"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Uključiti"
+
+# from: Gnumeric
+msgid "Name"
+msgstr "Ime"
+
+# from: GNOME libadwaita
+msgid "No Results Found"
+msgstr "Nema rezultata"
+
+# from: GNOME Settings
+msgid "Off"
+msgstr "Isključeno"
+
+# from: Firefox
+msgid "Open Link in New _Window"
+msgstr "Otvori link u novom prozoru"
+
+# from: Firefox
+msgid "Open _Frame in New Window"
+msgstr "Otvori okvir u novom prozoru"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Radnja je prekinuta"
+
+# from: GTK 3
+msgid "PDF _Pop directional formatting"
+msgstr "PDF Otvori usmjereno formatiranje"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Postavka stranice"
+
+# from: Gnumeric
+msgid "Parameters"
+msgstr "Parametri"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Lozinka:"
+
+# from: Gnumeric
+msgid "Path"
+msgstr "Putanja"
+
+# from: GTK 3
+msgid "Pause"
+msgstr "Pauza"
+
+# from: GTK 3
+msgid "Play"
+msgstr "Pusti"
+
+# from: GTK 3
+msgid "RLE Right-to-left e_mbedding"
+msgstr "RLE Ubacivanje od desna prema lijevo"
+
+# from: GTK 3
+msgid "RLM _Right-to-left mark"
+msgstr "RLM Oznaka od desno prema lijevo"
+
+# from: GTK 3
+msgid "RLO Right-to-left o_verride"
+msgstr "RLO Prelaženje od desna prema lijevo"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Skorašnji"
+
+# from: KDE Frameworks
+msgid "Reset"
+msgstr "Resetuj"
+
+# from: Gnumeric
+msgid "Right to Left"
+msgstr "Sa desna na lijevo"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Traži"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Odaberi Sve"
+
+# from: AbiWord
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Podesi"
+
+# from: Gnumeric
+msgid "Settings"
+msgstr "Podešavanja"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Prikaži kontrole"
+
+# from: KDE KIO
+msgid "Size"
+msgstr "veliÄina"
+
+# from: Gnumeric
+msgid "Status"
+msgstr "Stanje"
+
+# from: AbiWord
+msgid "Symbols"
+msgstr "Simboli"
+
+# from: Gnumeric
+msgid "Title"
+msgstr "Naslov"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "Uredu"
+
+# from: GNOME libadwaita
+msgid "Try a different search"
+msgstr "Pokušaj s drugačijom pretragom"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Poravnaj lijevo"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Poravnaj desno"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Podebljano"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Centrirano"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Izreži"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Obriši"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Uvlačenje"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "Slaganje redova"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Opšti pregled"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Umetni"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Postavite boju pozadine"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Indeks"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Izložilac"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Tipkanje"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Podvučeno"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Nepoznat"
+
+# from: GTK 3
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Nepoznat"
+
+# from: GTK 3
+msgid "Username:"
+msgstr "Korisničko ime:"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Izađi iz prikaza preko cijelog ekrana"
+
+# from: GNOME libadwaita
+msgid "Width"
+msgstr "Širina"
+
+# from: GTK 3
+msgid "ZWJ Zero width _joiner"
+msgstr "ZWJ Povlaka nula širine"
+
+# from: GTK 3
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "ZWNJ Ne-povlaka nula širine"
+
+# from: GTK 3
+msgid "ZWS _Zero width space"
+msgstr "ZWS Razmak nula širine"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Uvećaj samo tekst"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Stvarna veličina"
+
+# from: GNOME Settings
+msgid "_Authenticate"
+msgstr "Autenticiraj"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Natrag"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Podebljano"
+
+# from: GTK 3
+msgid "_Cancel"
+msgstr "Obustavi"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Zatvori"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Kopiraj"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Obriši"
+
+# from: GTK 3
+msgid "_Font"
+msgstr "Font"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Prosljeđivanje"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Kurziv"
+
+# from: Firefox
+msgid "_Mute"
+msgstr "Bez zvuka"
+
+# from: KDE Frameworks
+msgid "_Next Page"
+msgstr "Sljedeća stranica"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "Uredu"
+
+# from: GTK 3
+msgid "_Open Link"
+msgstr "Otvori vezu"
+
+# from: Gnumeric
+msgid "_Outline"
+msgstr "Opšti pregled"
+
+# from: GTK 3
+msgid "_Password"
+msgstr "Lozinka"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Umetni"
+
+# from: GTK 3
+msgid "_Pause"
+msgstr "Pauza"
+
+# from: GTK 3
+msgid "_Play"
+msgstr "Pusti"
+
+# from: KDE Frameworks
+msgid "_Previous Page"
+msgstr "Prethodna stranica"
+
+# from: KDE KIO
+msgid "_Reload"
+msgstr "UÄitaj ponovo"
+
+# from: GTK 3
+msgid "_Remember password"
+msgstr "Zapamti šifru"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Zaustavi"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Podvučeno"
+
+# from: GTK 3
+msgid "_Username"
+msgstr "Korisničko ime"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Uvećaj"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Umanji"
+
+# from: GNOME Settings
+msgid "details"
+msgstr "detalji"
+
+# from: Gnumeric
+msgid "minutes"
+msgstr "minuta"
+
+# from: GTK 3
+msgid "output"
+msgstr "izlaz"
+
+# from: KDE Dolphin
+msgid "play"
+msgstr "sviraj"

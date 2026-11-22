@@ -1,0 +1,2760 @@
+# wpe (WPE) in he: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: he\n"
+
+# from: GTK 3
+msgid "(None)"
+msgstr "(ללא)"
+
+# from: WebKitGTK
+msgid "Acknowledge"
+msgstr "Acknowledge"
+
+# from: GTK 3
+msgid "Activities"
+msgstr "פעילויות"
+
+# from: WebKitGTK
+msgid "Add money with Apple Pay"
+msgstr "הוספת כסף באמצעות Apple Pay"
+
+# from: WebKitGTK
+msgid "Allow Overwrite"
+msgstr "Allow Overwrite"
+
+# from: WebKitGTK
+msgid "Allow file access from file URLs"
+msgstr "Allow file access from file URLs"
+
+# from: WebKitGTK
+msgid "Allow modal dialogs"
+msgstr "Allow modal dialogs"
+
+# from: WebKitGTK
+msgid "Allow top frame navigation to data URLs"
+msgstr "Allow top frame navigation to data URLs"
+
+# from: WebKitGTK
+msgid "Allow universal access from the context of file scheme URLs"
+msgstr "Allow universal access from the context of file scheme URLs"
+
+# from: WebKitGTK
+msgid "An estimate of the percent completion for a document load"
+msgstr "An estimate of the percent completion for a document load"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "בעלי חיים וטבע"
+
+# from: WebKitGTK
+msgid "Apple Pay"
+msgstr "Apple Pay"
+
+# from: WebKitGTK
+msgid "Are you sure you want to leave this page?"
+msgstr "האם אכן ברצונך לעזוב דף זה?"
+
+# from: WebKitGTK
+msgid "Attached Height"
+msgstr "Attached Height"
+
+# from: WebKitGTK
+msgid "Authentication Required"
+msgstr "נדרש אימות"
+
+# from: WebKitGTK
+msgid "Authentication required by %s:%i"
+msgstr "אימות נדרש על ידי %s:%i"
+
+# from: WebKitGTK
+msgid "Auto (Recommended)"
+msgstr "אוטומטי (מומלץ)"
+
+# from: WebKitGTK
+msgid "Auto load images"
+msgstr "Auto load images"
+
+# from: WebKitGTK
+msgid "Backend"
+msgstr "Backend"
+
+# from: WebKitGTK
+msgid "Base Cache Directory"
+msgstr "Base Cache Directory"
+
+# from: WebKitGTK
+msgid "Base Data Directory"
+msgstr "Base Data Directory"
+
+# from: WebKitGTK
+msgid "Body"
+msgstr "גוף"
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "גוף ובגדים"
+
+# from: WebKitGTK
+msgid "Book with Apple Pay"
+msgstr "ספר מ־Apple Pay"
+
+# from: Gnumeric
+msgid "Button"
+msgstr "כפתור"
+
+# from: WebKitGTK
+msgid "Buy with Apple Pay"
+msgstr "קנייה באמצעות Apple Pay"
+
+# from: WebKitGTK
+msgid "Can Attach"
+msgstr "Can Attach"
+
+# from: WebKitGTK
+msgid "Cancel"
+msgstr "ביטול"
+
+# from: WebKitGTK
+msgid "Check Spelling While _Typing"
+msgstr "בדיקת איות בזמן הקלדה"
+
+# from: WebKitGTK
+msgid "Check _Grammar With Spelling"
+msgstr "בדיקת דקדוק בזמן הקלדה"
+
+# from: WebKitGTK
+msgid "Check out with Apple Pay"
+msgstr "בדיקה באמצעות Apple Pay"
+
+# from: WebKitGTK
+msgid "Choose File"
+msgstr "בחירת קובץ"
+
+# from: WebKitGTK
+msgid "Choose Files"
+msgstr "בחירת קבצים"
+
+# from: WebKitGTK
+msgid "Clear Recent Searches"
+msgstr "ניקוי חיפושים אחרונים"
+
+# from: WebKitGTK
+msgid "Click to Exit Full Screen"
+msgstr "יש ללחוץ על מנת לצאת ממסך מלא"
+
+# from: WebKitGTK
+msgid "Click to restart"
+msgstr "יש ללחוץ על מנת להפעיל מחדש"
+
+# from: WebKitGTK
+msgid "Content Length"
+msgstr "Content Length"
+
+# from: WebKitGTK
+msgid "Context"
+msgstr "Context"
+
+# from: WebKitGTK
+msgid "Continue with Touch ID."
+msgstr "המשך באמצעות מזהה מגע."
+
+# from: WebKitGTK
+msgid "Controls"
+msgstr "פקדים"
+
+# from: WebKitGTK
+msgid "Cop_y Audio Link Location"
+msgstr "העתקת מיקום קישור השמע"
+
+# from: WebKitGTK
+msgid "Cop_y Image"
+msgstr "העתקת תמונה"
+
+# from: WebKitGTK
+msgid "Cop_y Video Link Location"
+msgstr "העתקת מיקום קישור הסרטון"
+
+# from: WebKitGTK
+msgid "Copy Audio Address"
+msgstr "העתקת כתובת השמע"
+
+# from: WebKitGTK
+msgid "Copy Image _Address"
+msgstr "העתקת כתובת תמונה"
+
+# from: WebKitGTK
+msgid "Copy Link"
+msgstr "העתקת קישור"
+
+# from: WebKitGTK
+msgid "Copy Link Loc_ation"
+msgstr "העתקת מיקום הקישור"
+
+# from: WebKitGTK
+msgid "Copy Video Address"
+msgstr "העתקת כתובת הסרטון"
+
+# from: WebKitGTK
+msgid "Cu_t"
+msgstr "גזירה"
+
+# from: WebKitGTK
+msgid "Current RGBA color"
+msgstr "צבע RGBA נוכחי"
+
+# from: WebKitGTK
+msgid "Cursive font family"
+msgstr "Cursive font family"
+
+# from: WebKitGTK
+msgid "DOM Cache directory"
+msgstr "DOM Cache directory"
+
+# from: WebKitGTK
+msgid "Date Modified"
+msgstr "תאריך השינוי"
+
+# from: WebKitGTK
+msgctxt "Day label in date picker"
+msgid "DAY"
+msgstr "יום"
+
+# from: WebKitGTK
+msgid "Default"
+msgstr "ברירת מחדל"
+
+# from: Gnumeric
+msgid "Default Font Size"
+msgstr "Default Font Size"
+
+# from: WebKitGTK
+msgid "Default Website Policies"
+msgstr "Default Website Policies"
+
+# from: WebKitGTK
+msgid "Default charset"
+msgstr "Default charset"
+
+# from: WebKitGTK
+msgid "Default font family"
+msgstr "Default font family"
+
+# from: WebKitGTK
+msgid "Default font size"
+msgstr "Default font size"
+
+# from: WebKitGTK
+msgid "Default monospace font size"
+msgstr "Default monospace font size"
+
+# from: WebKitGTK
+msgid "Destination"
+msgstr "Destination"
+
+# from: WebKitGTK
+msgid "Details"
+msgstr "פרטים"
+
+# from: WebKitGTK
+msgid "Determines the current progress of the download"
+msgstr "Determines the current progress of the download"
+
+# from: WebKitGTK
+msgid "Disk Cache Directory"
+msgstr "Disk Cache Directory"
+
+# from: Xfce thunar
+msgid "Display Name"
+msgstr "שם תצוגה"
+
+# from: WebKitGTK
+msgid "Donate with Apple Pay"
+msgstr "לתרום באמצעות Apple Pay"
+
+# from: GNOME Settings
+msgid "Done"
+msgstr "סיום"
+
+# from: WebKitGTK
+msgid "Download Image"
+msgstr "הורדת תמונה"
+
+# from: WebKitGTK
+msgid "Download _Audio"
+msgstr "הורדת שמע"
+
+# from: WebKitGTK
+msgid "Download _Video"
+msgstr "הורדת סרטון"
+
+# from: WebKitGTK
+msgid "Draw compositing indicators"
+msgstr "Draw compositing indicators"
+
+# from: WebKitGTK
+msgid "Editable"
+msgstr "Editable"
+
+# from: WebKitGTK
+msgid "Enable Caret Browsing"
+msgstr "Enable Caret Browsing"
+
+# from: WebKitGTK
+msgid "Enable DNS prefetching"
+msgstr "Enable DNS prefetching"
+
+# from: WebKitGTK
+msgid "Enable EncryptedMedia"
+msgstr "Enable EncryptedMedia"
+
+# from: WebKitGTK
+msgid "Enable Fullscreen"
+msgstr "Enable Fullscreen"
+
+# from: WebKitGTK
+msgid "Enable HTML5 database"
+msgstr "Enable HTML5 database"
+
+# from: WebKitGTK
+msgid "Enable HTML5 local storage"
+msgstr "Enable HTML5 local storage"
+
+# from: WebKitGTK
+msgid "Enable Java"
+msgstr "Enable Java"
+
+# from: WebKitGTK
+msgid "Enable JavaScript"
+msgstr "Enable JavaScript"
+
+# from: WebKitGTK
+msgid "Enable JavaScript Markup"
+msgstr "Enable JavaScript Markup"
+
+# from: WebKitGTK
+msgid "Enable JavaScript in document markup."
+msgstr "Enable JavaScript in document markup."
+
+# from: WebKitGTK
+msgid "Enable JavaScript."
+msgstr "Enable JavaScript."
+
+# from: WebKitGTK
+msgid "Enable MediaCapabilities"
+msgstr "Enable MediaCapabilities"
+
+# from: WebKitGTK
+msgid "Enable MediaSource"
+msgstr "Enable MediaSource"
+
+# from: WebKitGTK
+msgid "Enable MediaStream"
+msgstr "Enable MediaStream"
+
+# from: WebKitGTK
+msgid "Enable Site Specific Quirks"
+msgstr "Enable Site Specific Quirks"
+
+# from: WebKitGTK
+msgid "Enable Spatial Navigation"
+msgstr "Enable Spatial Navigation"
+
+# from: WebKitGTK
+msgid "Enable WebAudio"
+msgstr "Enable WebAudio"
+
+# from: WebKitGTK
+msgid "Enable WebGL"
+msgstr "Enable WebGL"
+
+# from: WebKitGTK
+msgid "Enable XSS auditor"
+msgstr "Enable XSS auditor"
+
+# from: WebKitGTK
+msgid "Enable accelerated 2D canvas"
+msgstr "Enable accelerated 2D canvas"
+
+# from: WebKitGTK
+msgid "Enable back-forward navigation gestures"
+msgstr "Enable back-forward navigation gestures"
+
+# from: WebKitGTK
+msgid "Enable developer extras"
+msgstr "Enable developer extras"
+
+# from: WebKitGTK
+msgid "Enable embedded plugin objects."
+msgstr "Enable embedded plugin objects."
+
+# from: WebKitGTK
+msgid "Enable frame flattening"
+msgstr "Enable frame flattening"
+
+# from: WebKitGTK
+msgid "Enable high accuracy"
+msgstr "Enable high accuracy"
+
+# from: WebKitGTK
+msgid "Enable hyperlink auditing"
+msgstr "Enable hyperlink auditing"
+
+# from: WebKitGTK
+msgid "Enable media"
+msgstr "Enable media"
+
+# from: WebKitGTK
+msgid "Enable mock capture devices"
+msgstr "Enable mock capture devices"
+
+# from: WebKitGTK
+msgid "Enable offline web application cache"
+msgstr "Enable offline web application cache"
+
+# from: WebKitGTK
+msgid "Enable page cache"
+msgstr "Enable page cache"
+
+# from: WebKitGTK
+msgid "Enable plugins"
+msgstr "Enable plugins"
+
+# from: WebKitGTK
+msgid "Enable private browsing"
+msgstr "Enable private browsing"
+
+# from: WebKitGTK
+msgid "Enable resizable text areas"
+msgstr "Enable resizable text areas"
+
+# from: WebKitGTK
+msgid "Enable smooth scrolling"
+msgstr "Enable smooth scrolling"
+
+# from: WebKitGTK
+msgid "Enable tabs to links"
+msgstr "Enable tabs to links"
+
+# from: GTK 3
+msgid "Enabled"
+msgstr "מאופשר"
+
+# from: WebKitGTK
+msgid "Enables the site-specific compatibility workarounds"
+msgstr "Enables the site-specific compatibility workarounds"
+
+# from: LibreOffice
+msgid "Encoding"
+msgstr "קידוד"
+
+# from: WebKitGTK
+msgid "Enter Full Screen"
+msgstr "כניסה למסך מלא"
+
+# from: WebKitGTK
+msgid "Enter a URL"
+msgstr "נא להזין כתובת URL"
+
+# from: WebKitGTK
+msgid "Enter a number"
+msgstr "יש להזין מספר"
+
+# from: WebKitGTK
+msgid "Enter a valid value"
+msgstr "יש להזין ערך חוקי"
+
+# from: WebKitGTK
+msgid "Enter an email address"
+msgstr "נא להזין כתובת דוא״ל"
+
+# from: WebKitGTK
+msgid "Error handling synchronous load with custom protocol"
+msgstr "Error handling synchronous load with custom protocol"
+
+# from: WebKitGTK
+msgid "Estimated Load Progress"
+msgstr "Estimated Load Progress"
+
+# from: WebKitGTK
+msgid "Estimated Progress"
+msgstr "Estimated Progress"
+
+# from: WebKitGTK
+msgid "Failed to connect to geolocation service"
+msgstr "ההתחברות לשרת האיכון נכשלה"
+
+# from: WebKitGTK
+msgid "Failed to determine position from geolocation service"
+msgstr "ארע כשל בקבלת המיקום משרת האיכון"
+
+# from: WebKitGTK
+msgid "Fantasy font family"
+msgstr "Fantasy font family"
+
+# from: WebKitGTK
+msgid "Favicon"
+msgstr "Favicon"
+
+# from: WebKitGTK
+msgid "Favicons database not initialized yet"
+msgstr "Favicons database not initialized yet"
+
+# from: WebKitGTK
+msgid "File Descriptor List"
+msgstr "File Descriptor List"
+
+# from: WebKitGTK
+msgid "File does not exist"
+msgstr "הקובץ אינו קיים"
+
+# from: WebKitGTK
+msgid "Fill out this field"
+msgstr "מילוי שדה זה"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "דגלים"
+
+# from: WebKitGTK
+msgid "Flags with the context of the WebKitHitTestResult"
+msgstr "Flags with the context of the WebKitHitTestResult"
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "אוכל ושתייה"
+
+# from: WebKitGTK
+msgid "Frame load interrupted"
+msgstr "Frame load interrupted"
+
+# from: WebKitGTK
+msgid "Frame name"
+msgstr "Frame name"
+
+# from: WebKitGTK
+msgid "Fullscreen"
+msgstr "Fullscreen"
+
+# from: WebKitGTK
+msgid "Geometry"
+msgstr "Geometry"
+
+# from: WebKitGTK
+msgid "Go"
+msgstr "מעבר"
+
+# from: WebKitGTK
+msgid "HSTS Cache Directory"
+msgstr "HSTS Cache Directory"
+
+# from: WebKitGTK
+msgid "HTML content"
+msgstr "תוכן HTML"
+
+# from: WebKitGTK
+msgid "HTTP Headers"
+msgstr "HTTP Headers"
+
+# from: WebKitGTK
+msgid "Hardware Acceleration Policy"
+msgstr "Hardware Acceleration Policy"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "גובה"
+
+# from: WebKitGTK
+msgid "Hide"
+msgstr "הסתרה"
+
+# from: WebKitGTK
+msgid "Hide Controls"
+msgstr "הסתרת פקדים"
+
+# from: GNOME Settings
+msgid "Host"
+msgstr "מארח"
+
+# from: WebKitGTK
+msgid "ID"
+msgstr "מזהה"
+
+# from: WebKitGTK
+msgid "ITP Directory"
+msgstr "ITP Directory"
+
+# from: WebKitGTK
+msgid "Identifier"
+msgstr "מזהה"
+
+# from: WebKitGTK
+msgid "Ignore _Grammar"
+msgstr "התעלמות מדקדוק"
+
+# from: WebKitGTK
+msgid "Image URI"
+msgstr "Image URI"
+
+# from: WebKitGTK
+msgid "IndexedDB Directory"
+msgstr "IndexedDB Directory"
+
+# from: WebKitGTK
+msgid "Input _Methods"
+msgstr "שיטות קלט"
+
+# from: WebKitGTK
+msgid "Insert _Emoji"
+msgstr "הכנסת רגשון"
+
+# from: WebKitGTK
+msgid "Inspect _Element"
+msgstr "בחינת רכיב"
+
+# from: WebKitGTK
+msgid "Inspected URI"
+msgstr "Inspected URI"
+
+# from: WebKitGTK
+msgid "Invalid page range"
+msgstr "טווח דפים לא חוקי"
+
+# from: WebKitGTK
+msgid "Invalid value"
+msgstr "ערך לא חוקי"
+
+# from: WebKitGTK
+msgid "Is Loading"
+msgstr "בטעינה"
+
+# from: WebKitGTK
+msgid "Is for audio device"
+msgstr "Is for audio device"
+
+# from: WebKitGTK
+msgid "Is for video device"
+msgstr "Is for video device"
+
+# from: WebKitGTK
+msgid "JSC Options"
+msgstr "אפשרויות JSC"
+
+# from: WebKitGTK
+msgid "JavaScript can access clipboard"
+msgstr "JavaScript can access clipboard"
+
+# from: WebKitGTK
+msgid "JavaScript can open windows automatically"
+msgstr "JavaScript can open windows automatically"
+
+# from: WebKitGTK
+msgid "LRE Left-to-right _embedding"
+msgstr "LRE שיבוץ משמאל לימין"
+
+# from: WebKitGTK
+msgid "LRM _Left-to-right mark"
+msgstr "סימן LRM משמאל לימין"
+
+# from: WebKitGTK
+msgid "LRO Left-to-right _override"
+msgstr "LRO עקיפה משמאל לימין"
+
+# from: WebKitGTK
+msgctxt "Label text to be used if plugin is blocked by a page's Content Security Policy"
+msgid "Blocked Plug-in"
+msgstr "תוסף חסום"
+
+# from: WebKitGTK
+msgctxt "Label text to be used when a plug-in was blocked from loading because it was too small"
+msgid "Plug-In too small"
+msgstr "תוסף קטן מדי"
+
+# from: WebKitGTK
+msgctxt "Label text to be used when an insecure plug-in version was blocked from loading"
+msgid "Blocked Plug-in"
+msgstr "תוסף חסום"
+
+# from: WebKitGTK
+msgctxt "Label text to be used when an unsupported plug-in was blocked from loading"
+msgid "Unsupported Plug-in"
+msgstr "תוסף לא נתמך"
+
+# from: WebKitGTK
+msgid "Leave Page"
+msgstr "לעזוב את הדף"
+
+# from: WebKitGTK
+msgid "Left to Right"
+msgstr "שמאל לימין"
+
+# from: WebKitGTK
+msgid "Link Label"
+msgstr "Link Label"
+
+# from: WebKitGTK
+msgid "Link Title"
+msgstr "Link Title"
+
+# from: WebKitGTK
+msgid "Link URI"
+msgstr "Link URI"
+
+# from: WebKitGTK
+msgid "List of media content types requiring hardware support."
+msgstr "List of media content types requiring hardware support."
+
+# from: WebKitGTK
+msgid "Live Broadcast"
+msgstr "שידור חי"
+
+# from: WebKitGTK
+msgid "Load icons ignoring image load setting"
+msgstr "Load icons ignoring image load setting"
+
+# from: WebKitGTK
+msgid "Load images automatically."
+msgstr "Load images automatically."
+
+# from: WebKitGTK
+msgid "Load request cancelled"
+msgstr "בוטלה דרישת הטעינה"
+
+# from: WebKitGTK
+msgid "Loading..."
+msgstr "בטעינה…"
+
+# from: WebKitGTK
+msgid "Loading…"
+msgstr "בטעינה…"
+
+# from: WebKitGTK
+msgid "Local Storage Directory"
+msgstr "Local Storage Directory"
+
+# from: WebKitGTK
+msgid "Local documents on your computer"
+msgstr "מסמכים מקומיים במחשב שלך"
+
+# from: WebKitGTK
+msgid "Local files"
+msgstr "קבצים מקומיים"
+
+# from: WebKitGTK
+msgid "Locationbar Visible"
+msgstr "Locationbar Visible"
+
+# from: WebKitGTK
+msgid "Look Up “<selection>”"
+msgstr "לחפש „<selection>”"
+
+# from: WebKitGTK
+msgid "Loop"
+msgstr "לולאה"
+
+# from: WebKitGTK
+msgid "MIME Type"
+msgstr "MIME Type"
+
+# from: WebKitGTK
+msgid "MIME types"
+msgstr "MIME types"
+
+# from: WebKitGTK
+msgid "MIME types filter"
+msgstr "MIME types filter"
+
+# from: WebKitGTK
+msgid "Main frame document title"
+msgstr "Main frame document title"
+
+# from: WebKitGTK
+msgid "Match the requested format"
+msgstr "י להתאים לתבנית הנדרשת"
+
+# from: WebKitGTK
+msgid "Maximum matches count"
+msgstr "Maximum matches count"
+
+# from: WebKitGTK
+msgid "Media URI"
+msgstr "Media URI"
+
+# from: WebKitGTK
+msgid "Media content types requiring hardware support"
+msgstr "Media content types requiring hardware support"
+
+# from: WebKitGTK
+msgid "Media playback allows inline"
+msgstr "Media playback allows inline"
+
+# from: WebKitGTK
+msgid "Media playback requires user gesture"
+msgstr "Media playback requires user gesture"
+
+# from: WebKitGTK
+msgid "Memory Pressure Settings"
+msgstr "Memory Pressure Settings"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "לא ידוע"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "לא ידוע"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "לא ידוע"
+
+# from: WebKitGTK
+msgctxt "Menu item label for automatic track selection behavior."
+msgid "Auto (Recommended)"
+msgstr "אוטומטי (מומלץ)"
+
+# from: Gnumeric
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "אוטומטי"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "כבוי"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "כבוי"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "פעיל"
+
+# from: WebKitGTK
+msgid "Menubar Visible"
+msgstr "Menubar Visible"
+
+# from: WebKitGTK
+msgid "Message %s was not handled"
+msgstr "Message %s was not handled"
+
+# from: WebKitGTK
+msgid "Minimum font size"
+msgstr "Minimum font size"
+
+# from: WebKitGTK
+msgid "Missing Plug-in"
+msgstr "חסר תוסף"
+
+# from: WebKitGTK
+msgid "Monospace font family"
+msgstr "Monospace font family"
+
+# from: WebKitGTK
+msgctxt "Month label in date picker"
+msgid "MONTH"
+msgstr "חודש"
+
+# from: WebKitGTK
+msgid "Mouse button"
+msgstr "Mouse button"
+
+# from: WebKitGTK
+msgid "Mouse event modifiers"
+msgstr "Mouse event modifiers"
+
+# from: WebKitGTK
+msgid "Name"
+msgstr "שם"
+
+# from: WebKitGTK
+msgid "Navigation URI request"
+msgstr "Navigation URI request"
+
+# from: WebKitGTK
+msgid "Navigation action"
+msgstr "Navigation action"
+
+# from: WebKitGTK
+msgid "Navigation type"
+msgstr "Navigation type"
+
+# from: WebKitGTK
+msgid "No Guesses Found"
+msgstr "לא נמצאו ניחושים"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "לא נמצאו תוצאות"
+
+# from: WebKitGTK
+msgid "No recent searches"
+msgstr "אין חיפושים אחרונים"
+
+# from: WebKitGTK
+msgid "Node"
+msgstr "Node"
+
+# from: WebKitGTK
+msgid "Not allowed to use restricted network port"
+msgstr "לא ניתן להשתמש ביציאת רשת מוגבלת"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "עצמים"
+
+# from: WebKitGTK
+msgid "Off"
+msgstr "כבוי"
+
+# from: WebKitGTK
+msgid "Offline Web Application Cache Directory"
+msgstr "Offline Web Application Cache Directory"
+
+# from: WebKitGTK
+msgid "Open Link in New _Window"
+msgstr "פתיחת קישור בחלון חדש"
+
+# from: WebKitGTK
+msgid "Open _Audio in New Window"
+msgstr "פתיחת שמע בחלון חדש"
+
+# from: WebKitGTK
+msgid "Open _Frame in New Window"
+msgstr "פתיחת מסגרת בחלון חדש"
+
+# from: WebKitGTK
+msgid "Open _Image in New Window"
+msgstr "פתיחת תמונה בחלון חדש"
+
+# from: WebKitGTK
+msgid "Open _Video in New Window"
+msgstr "פתיחת סרטון בחלון חדש"
+
+# from: WebKitGTK
+msgid "Operation was cancelled"
+msgstr "פעולה בוטלה"
+
+# from: WebKitGTK
+msgid "PDF _Pop directional formatting"
+msgstr "PDF החזרת כיווניות"
+
+# from: WebKitGTK
+msgid "Page %s does not have a favicon"
+msgstr "Page %s does not have a favicon"
+
+# from: WebKitGTK
+msgid "Page Identifier"
+msgstr "Page Identifier"
+
+# from: WebKitGTK
+msgid "Page Setup"
+msgstr "Page Setup"
+
+# from: WebKitGTK
+msgid "Paragraph Direction"
+msgstr "כיוון פסקה"
+
+# from: WebKitGTK
+msgid "Parameters"
+msgstr "משתנים"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "ססמה:"
+
+# from: WebKitGTK
+msgid "Paste As Plain _Text"
+msgstr "הדבקה כטקסט פשוט"
+
+# from: GTK 3
+msgid "Path"
+msgstr "נתיב"
+
+# from: WebKitGTK
+msgid "Pause"
+msgstr "השהיה"
+
+# from: WebKitGTK
+msgid "Pictograph font family"
+msgstr "Pictograph font family"
+
+# from: WebKitGTK
+msgid "Play"
+msgstr "ניגון"
+
+# from: WebKitGTK
+msgid "Play movie in full screen mode"
+msgstr "ניגון סרט במסך מלא"
+
+# from: WebKitGTK
+msgid "Plug-in Failure"
+msgstr "תוסף כשל"
+
+# from: GNOME Settings
+msgid "Port"
+msgstr "פתחה"
+
+# from: WebKitGTK
+msgid "Print Backgrounds"
+msgstr "Print Backgrounds"
+
+# from: WebKitGTK
+msgid "Print Settings"
+msgstr "Print Settings"
+
+# from: WebKitGTK
+msgid "Printer not found"
+msgstr "לא נמצא מדפיס"
+
+# from: LibreOffice
+msgid "Progress"
+msgstr "התקדמות"
+
+# from: WebKitGTK
+msgid "RLE Right-to-left e_mbedding"
+msgstr "RLE שיבוץ מימין לשמאל"
+
+# from: WebKitGTK
+msgid "RLM _Right-to-left mark"
+msgstr "סימן RLM מימין לשמאל"
+
+# from: WebKitGTK
+msgid "RLO Right-to-left o_verride"
+msgstr "RLO עקיפה מימין לשמאל"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "בשימוש לאחרונה"
+
+# from: WebKitGTK
+msgid "Recent Searches"
+msgstr "חיפושים אחרונים"
+
+# from: Firefox
+msgid "Recent searches"
+msgstr "חיפושים אחרונים"
+
+# from: WebKitGTK
+msgid "Related WebView"
+msgstr "Related WebView"
+
+# from: WebKitGTK
+msgid "Reload with Apple Pay"
+msgstr "טעינה מחדש באמצעות Apple Pay"
+
+# from: WebKitGTK
+msgid "Reset"
+msgstr "ניקוי"
+
+# from: WebKitGTK
+msgid "Resizable"
+msgstr "Resizable"
+
+# from: WebKitGTK
+msgid "Response"
+msgstr "Response"
+
+# from: WebKitGTK
+msgid "Response URI request"
+msgstr "Response URI request"
+
+# from: WebKitGTK
+msgid "Right to Left"
+msgstr "ימין לשמאל"
+
+# from: WebKitGTK
+msgid "Sa_ve Image As"
+msgstr "שמירת תמונה בשם"
+
+# from: WebKitGTK
+msgid "Sans-serif font family"
+msgstr "Sans-serif font family"
+
+# from: WebKitGTK
+msgid "Scrollbars Visible"
+msgstr "Scrollbars Visible"
+
+# from: WebKitGTK
+msgid "Search"
+msgstr "חיפוש"
+
+# from: WebKitGTK
+msgid "Search Options"
+msgstr "Search Options"
+
+# from: WebKitGTK
+msgid "Search options to be used in the search operation"
+msgstr "Search options to be used in the search operation"
+
+# from: WebKitGTK
+msgid "Search text"
+msgstr "Search text"
+
+# from: WebKitGTK
+msgid "Select Color"
+msgstr "בחירת צבע"
+
+# from: WebKitGTK
+msgid "Select File"
+msgstr "בחירת קובץ"
+
+# from: WebKitGTK
+msgid "Select Files"
+msgstr "בחירת קבצים"
+
+# from: WebKitGTK
+msgid "Select _All"
+msgstr "בחירת הכול"
+
+# from: WebKitGTK
+msgid "Select a file"
+msgstr "בחירת קובץ"
+
+# from: WebKitGTK
+msgid "Select an item in the list"
+msgstr "בחירת פריט מהרשימה"
+
+# from: WebKitGTK
+msgid "Select multiple files"
+msgstr "Select multiple files"
+
+# from: WebKitGTK
+msgid "Select one of these options"
+msgstr "בחירת אחת מאפשרויות אלו"
+
+# from: WebKitGTK
+msgid "Select this checkbox"
+msgstr "בחירות תיבת זימון זו"
+
+# from: WebKitGTK
+msgid "Selected files"
+msgstr "Selected files"
+
+# from: WebKitGTK
+msgid "Selection Direction"
+msgstr "בחירת כיוון"
+
+# from: WebKitGTK
+msgid "Serif font family"
+msgstr "Serif font family"
+
+# from: WebKitGTK
+msgid "Service Worker Registrations Directory"
+msgstr "Service Worker Registrations Directory"
+
+# from: WebKitGTK
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "הגדרה"
+
+# from: WebKitGTK
+msgid "Set up with Apple Pay"
+msgstr "הגדרת Apple Pay"
+
+# from: Geany
+msgid "Settings"
+msgstr "תכונות"
+
+# from: WebKitGTK
+msgid "Show Controls"
+msgstr "הצגת פקדים"
+
+# from: WebKitGTK
+msgid "Show JSC Options"
+msgstr "הצגת אפשרויות JSC"
+
+# from: WebKitGTK
+msgid "Size"
+msgstr "גודל"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "חייכנים ואנשים"
+
+# from: WebKitGTK
+msgid "Snapshotted Plug-In"
+msgstr "תוסף Snapshotted"
+
+# from: WebKitGTK
+msgid "Spelling and _Grammar"
+msgstr "איות ודקדוק"
+
+# from: GTK 3
+msgid "Status"
+msgstr "מצב"
+
+# from: WebKitGTK
+msgid "Status Code"
+msgstr "Status Code"
+
+# from: WebKitGTK
+msgid "Statusbar Visible"
+msgstr "Statusbar Visible"
+
+# from: WebKitGTK
+msgid "Stay on Page"
+msgstr "להישאר בדף"
+
+# from: WebKitGTK
+msgid "Storage directory path"
+msgstr "Storage directory path"
+
+# from: WebKitGTK
+msgid "Strong Password"
+msgstr "ססמה חזקה"
+
+# from: WebKitGTK
+msgid "Submit"
+msgstr "שליחה"
+
+# from: WebKitGTK
+msgid "Subscribe with Apple Pay"
+msgstr "הרשמה באמצעות Apple Pay"
+
+# from: WebKitGTK
+msgid "Suggested Filename"
+msgstr "Suggested Filename"
+
+# from: WebKitGTK
+msgid "Swap Processes on Cross-Site Navigation"
+msgstr "Swap Processes on Cross-Site Navigation"
+
+# from: WebKitGTK
+msgid "Switch Video to _Fullscreen"
+msgstr "העברת הסרטון למסך מלא"
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "סמלים"
+
+# from: WebKitGTK
+msgid "Tag"
+msgstr "תג"
+
+# from: WebKitGTK
+msgid "Text to search for in the view"
+msgstr "Text to search for in the view"
+
+# from: WebKitGTK
+msgid "The HTTP headers of the response"
+msgstr "The HTTP headers of the response"
+
+# from: WebKitGTK
+msgid "The MIME type of the response"
+msgstr "The MIME type of the response"
+
+# from: WebKitGTK
+msgid "The URI for which the response was made."
+msgstr "The URI for which the response was made."
+
+# from: WebKitGTK
+msgid "The URI request that is associated with this navigation"
+msgstr "The URI request that is associated with this navigation"
+
+# from: WebKitGTK
+msgid "The URI request that is associated with this policy decision"
+msgstr "The URI request that is associated with this policy decision"
+
+# from: WebKitGTK
+msgid "The URI response that is associated with this policy decision"
+msgstr "The URI response that is associated with this policy decision"
+
+# from: WebKitGTK
+msgid "The URI that is currently being inspected"
+msgstr "The URI that is currently being inspected"
+
+# from: WebKitGTK
+msgid "The URI to which the request will be made."
+msgstr "The URI to which the request will be made."
+
+# from: WebKitGTK
+msgid "The URL can’t be shown"
+msgstr "The URL can’t be shown"
+
+# from: WebKitGTK
+msgid "The URL was blocked by a content blocker"
+msgstr "The URL was blocked by a content blocker"
+
+# from: WebKitGTK
+msgid "The URL was blocked by a content filter"
+msgstr "כתובת URL נחסמה על ידי מסנן תוכן"
+
+# from: WebKitGTK
+msgid "The URL was blocked by device restrictions"
+msgstr "The URL was blocked by device restrictions"
+
+# from: WebKitGTK
+msgid "The WebKitDOMNode"
+msgstr "The WebKitDOMNode"
+
+# from: WebKitGTK
+msgid "The WebKitMemoryPressureSettings applied to the web processes created by this context"
+msgstr "The WebKitMemoryPressureSettings applied to the web processes created by this context"
+
+# from: WebKitGTK
+msgid "The WebKitNavigationAction triggering this decision"
+msgstr "The WebKitNavigationAction triggering this decision"
+
+# from: WebKitGTK
+msgid "The WebKitSettings of the view"
+msgstr "The WebKitSettings of the view"
+
+# from: WebKitGTK
+msgid "The WebKitUserContentManager of the view"
+msgstr "The WebKitUserContentManager of the view"
+
+# from: WebKitGTK
+msgid "The WebKitWebsiteDataManager associated with this context"
+msgstr "The WebKitWebsiteDataManager associated with this context"
+
+# from: WebKitGTK
+msgid "The WebView associated with this find controller"
+msgstr "The WebView associated with this find controller"
+
+# from: WebKitGTK
+msgid "The automation session identifier"
+msgstr "מזהה ההפעלה האוטומטית"
+
+# from: WebKitGTK
+msgid "The backend for the web view"
+msgstr "The backend for the web view"
+
+# from: WebKitGTK
+msgid "The base directory for Website cache"
+msgstr "The base directory for Website cache"
+
+# from: WebKitGTK
+msgid "The base directory for Website data"
+msgstr "The base directory for Website data"
+
+# from: WebKitGTK
+msgid "The body for the notification"
+msgstr "גוף ההתרעה"
+
+# from: WebKitGTK
+msgid "The browsing context presentation type for automation"
+msgstr "The browsing context presentation type for automation"
+
+# from: WebKitGTK
+msgid "The capture state of the camera device"
+msgstr "The capture state of the camera device"
+
+# from: WebKitGTK
+msgid "The capture state of the display device"
+msgstr "The capture state of the display device"
+
+# from: WebKitGTK
+msgid "The capture state of the microphone device"
+msgstr "The capture state of the microphone device"
+
+# from: WebKitGTK
+msgid "The current RGBA color for the request"
+msgstr "The current RGBA color for the request"
+
+# from: WebKitGTK
+msgid "The current active URI of the resource"
+msgstr "The current active URI of the resource"
+
+# from: WebKitGTK
+msgid "The current active URI of the view"
+msgstr "The current active URI of the view"
+
+# from: WebKitGTK
+msgid "The current active URI of the web page"
+msgstr "The current active URI of the web page"
+
+# from: WebKitGTK
+msgid "The default font size used to display monospace text."
+msgstr "The default font size used to display monospace text."
+
+# from: WebKitGTK
+msgid "The default font size used to display text."
+msgstr "The default font size used to display text."
+
+# from: WebKitGTK
+msgid "The default policy object for sites loaded in this view"
+msgstr "The default policy object for sites loaded in this view"
+
+# from: WebKitGTK
+msgid "The default text charset used when interpreting content with unspecified charset."
+msgstr "The default text charset used when interpreting content with unspecified charset."
+
+# from: WebKitGTK
+msgid "The directory where DOM cache will be stored"
+msgstr "The directory where DOM cache will be stored"
+
+# from: WebKitGTK
+msgid "The directory where HTTP disk cache will be stored"
+msgstr "The directory where HTTP disk cache will be stored"
+
+# from: WebKitGTK
+msgid "The directory where IndexedDB databases will be stored"
+msgstr "The directory where IndexedDB databases will be stored"
+
+# from: WebKitGTK
+msgid "The directory where Intelligent Tracking Prevention data will be stored"
+msgstr "The directory where Intelligent Tracking Prevention data will be stored"
+
+# from: WebKitGTK
+msgid "The directory where WebSQL databases will be stored"
+msgstr "The directory where WebSQL databases will be stored"
+
+# from: WebKitGTK
+msgid "The directory where local storage data will be saved"
+msgstr "The directory where local storage data will be saved"
+
+# from: WebKitGTK
+msgid "The directory where local storage data will be stored"
+msgstr "The directory where local storage data will be stored"
+
+# from: WebKitGTK
+msgid "The directory where offline web application cache will be stored"
+msgstr "The directory where offline web application cache will be stored"
+
+# from: WebKitGTK
+msgid "The directory where service workers registrations will be stored"
+msgstr "The directory where service workers registrations will be stored"
+
+# from: WebKitGTK
+msgid "The directory where the HTTP Strict-Transport-Security cache will be stored"
+msgstr "The directory where the HTTP Strict-Transport-Security cache will be stored"
+
+# from: WebKitGTK
+msgid "The directory where user content filters are stored"
+msgstr "The directory where user content filters are stored"
+
+# from: WebKitGTK
+msgid "The expected content length of the response."
+msgstr "The expected content length of the response."
+
+# from: WebKitGTK
+msgid "The favicon associated to the view, if any"
+msgstr "The favicon associated to the view, if any"
+
+# from: WebKitGTK
+msgid "The filter currently associated with the request"
+msgstr "The filter currently associated with the request"
+
+# from: WebKitGTK
+msgid "The font family to use as the default for content that does not specify a font."
+msgstr "The font family to use as the default for content that does not specify a font."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using cursive font."
+msgstr "The font family used as the default for content using cursive font."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using fantasy font."
+msgstr "The font family used as the default for content using fantasy font."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using monospace font."
+msgstr "The font family used as the default for content using monospace font."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using pictograph font."
+msgstr "The font family used as the default for content using pictograph font."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using sans-serif font."
+msgstr "The font family used as the default for content using sans-serif font."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using serif font."
+msgstr "The font family used as the default for content using serif font."
+
+# from: WebKitGTK
+msgid "The height that the inspector view should have when it is attached"
+msgstr "The height that the inspector view should have when it is attached"
+
+# from: WebKitGTK
+msgid "The image URI"
+msgstr "The image URI"
+
+# from: WebKitGTK
+msgid "The initial page setup for the print operation"
+msgstr "The initial page setup for the print operation"
+
+# from: WebKitGTK
+msgid "The initial print settings for the print operation"
+msgstr "The initial print settings for the print operation"
+
+# from: WebKitGTK
+msgid "The link URI"
+msgstr "The link URI"
+
+# from: WebKitGTK
+msgid "The link label"
+msgstr "The link label"
+
+# from: WebKitGTK
+msgid "The link title"
+msgstr "The link title"
+
+# from: WebKitGTK
+msgid "The list of MIME types associated with the request"
+msgstr "The list of MIME types associated with the request"
+
+# from: WebKitGTK
+msgid "The list of selected files associated with the request"
+msgstr "The list of selected files associated with the request"
+
+# from: WebKitGTK
+msgid "The local URI to where the download will be saved"
+msgstr "The local URI to where the download will be saved"
+
+# from: WebKitGTK
+msgid "The maximum number of matches in a given text to report"
+msgstr "The maximum number of matches in a given text to report"
+
+# from: WebKitGTK
+msgid "The media URI"
+msgstr "The media URI"
+
+# from: WebKitGTK
+msgid "The minimum font size used to display text."
+msgstr "The minimum font size used to display text."
+
+# from: WebKitGTK
+msgid "The modifiers active if this decision was triggered by a mouse event"
+msgstr "The modifiers active if this decision was triggered by a mouse event"
+
+# from: WebKitGTK
+msgid "The mouse button used if this decision was triggered by a mouse event"
+msgstr "The mouse button used if this decision was triggered by a mouse event"
+
+# from: WebKitGTK
+msgid "The name of the new frame this navigation action targets"
+msgstr "The name of the new frame this navigation action targets"
+
+# from: WebKitGTK
+msgid "The page identifier."
+msgstr "The page identifier."
+
+# from: WebKitGTK
+msgid "The policy to decide how to enable and disable hardware acceleration"
+msgstr "The policy to decide how to enable and disable hardware acceleration"
+
+# from: WebKitGTK
+msgid "The related WebKitWebView used when creating the view to share the same web process"
+msgstr "The related WebKitWebView used when creating the view to share the same web process"
+
+# from: WebKitGTK
+msgid "The response of the download"
+msgstr "The response of the download"
+
+# from: WebKitGTK
+msgid "The response of the resource"
+msgstr "The response of the resource"
+
+# from: WebKitGTK
+msgid "The site says: “%s”"
+msgstr "האתר אומר: „%s”"
+
+# from: WebKitGTK
+msgid "The size and position of the window on the screen."
+msgstr "The size and position of the window on the screen."
+
+# from: WebKitGTK
+msgid "The status code of the response as returned by the server."
+msgstr "The status code of the response as returned by the server."
+
+# from: WebKitGTK
+msgid "The suggested filename for the URI response"
+msgstr "The suggested filename for the URI response"
+
+# from: WebKitGTK
+msgid "The tag identifier for the notification"
+msgstr "התג המזהה של ההתרעה"
+
+# from: WebKitGTK
+msgid "The title for the notification"
+msgstr "כותרת ההתרעה"
+
+# from: WebKitGTK
+msgid "The type of navigation triggering this decision"
+msgstr "The type of navigation triggering this decision"
+
+# from: WebKitGTK
+msgid "The unique id for the notification"
+msgstr "המזהה הייחודי עבור ההתרעה"
+
+# from: WebKitGTK
+msgid "The user agent string"
+msgstr "The user agent string"
+
+# from: WebKitGTK
+msgid "The user message list of file descriptors"
+msgstr "The user message list of file descriptors"
+
+# from: WebKitGTK
+msgid "The user message name"
+msgstr "The user message name"
+
+# from: WebKitGTK
+msgid "The user message parameters"
+msgstr "The user message parameters"
+
+# from: WebKitGTK
+msgid "The web context for the view"
+msgstr "The web context for the view"
+
+# from: WebKitGTK
+msgid "The web view that will be printed"
+msgstr "The web view that will be printed"
+
+# from: WebKitGTK
+msgid "The zoom level of the view content"
+msgstr "The zoom level of the view content"
+
+# from: WebKitGTK
+msgid "There was an error creating the snapshot"
+msgstr "There was an error creating the snapshot"
+
+# from: WebKitGTK
+msgid "This is a searchable index. Enter search keywords: "
+msgstr "זהו מפתח ניתן לחיפוש. יש להזין מילת מפתח לחיפוש:"
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "זמן:"
+
+# from: WebKitGTK
+msgid "Title"
+msgstr "כותרת"
+
+# from: WebKitGTK
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "אישור"
+
+# from: WebKitGTK
+msgid "Title of the widget that will be added to the print dialog."
+msgstr "Title of the widget that will be added to the print dialog."
+
+# from: WebKitGTK
+msgid "Toggle Media _Loop Playback"
+msgstr "הפעלת/ביטול השמעת מדיה בלולאה"
+
+# from: WebKitGTK
+msgid "Toolbar Visible"
+msgstr "Toolbar Visible"
+
+# from: Xfce xfdesktop
+msgid "Transparent"
+msgstr "שקוף"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "טיולים ומקומות"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "יש לנסות חיפוש שונה"
+
+# from: WebKitGTK
+msgid "URI"
+msgstr "URI"
+
+# from: WebKitGTK
+msgid "URI response"
+msgstr "URI response"
+
+# from: WebKitGTK
+msgid "URL field"
+msgstr "שדה כתובת URL"
+
+# from: WebKitGTK
+msgid "Unacceptable TLS certificate"
+msgstr "אישור TLS בלתי קביל"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "יישור לשמאל"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "יישור לימין"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "מודגש"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "מרכוז"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Change Attributes"
+msgstr "שינוי תכונות"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Convert to Ordered List"
+msgstr "המרה לרשימת מסודרת"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Convert to Unordered List"
+msgstr "המרה לרשימה לא מסודרת"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "יצירת קישור"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "גזירה"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "מחיקה"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "גרירה"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "הגדלת כניסה"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Insert List"
+msgstr "הכנסת רשימה"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "נטויים"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "יישור לשני הצדדים"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Outdent"
+msgstr "הקטנת כניסה"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "הדגשה"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "הדבקה"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Paste Font"
+msgstr "הדבקת גופן"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Remove Background"
+msgstr "הסרת רקע"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "הגדרת צבע רקע"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Set Color"
+msgstr "הגדרת צבע"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Set Font"
+msgstr "הגדרת גופן"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Set Writing Direction"
+msgstr "הגדרת כיוון כתיבה"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "StrikeThrough"
+msgstr "קו חוצה"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "כתב תחתי"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "כתב עילי"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "הקלדה"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "קו תחתי"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "הפרדה"
+
+# from: WebKitGTK
+msgid "Unknown"
+msgstr "לא ידוע"
+
+# from: WebKitGTK
+msgid "Unknown favicon for page %s"
+msgstr "Unknown favicon for page %s"
+
+# from: WebKitGTK
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "לא ידוע"
+
+# from: WebKitGTK
+msgid "Use at least one character"
+msgid_plural "Use at least %d characters"
+msgstr[0] "שימוש לכל הפחות בתו אחד"
+msgstr[1] "שימוש לכל הפחות ב־%d תווים"
+
+# from: WebKitGTK
+msgid "Use no more than one character"
+msgid_plural "Use no more than %d characters"
+msgstr[0] "שימוש בלא יותר מתו אחד"
+msgstr[1] "שימוש בלא יותר מ־%d תווים"
+
+# from: WebKitGTK
+msgid "Use system appearance for scrollbars"
+msgstr "Use system appearance for scrollbars"
+
+# from: WebKitGTK
+msgid "User agent string"
+msgstr "User agent string"
+
+# from: WebKitGTK
+msgid "User cancelled the download"
+msgstr "משתמש ביטל את ההורדה"
+
+# from: GTK 3
+msgid "Username:"
+msgstr "שם משתמש:"
+
+# from: GNOME Settings
+msgid "Valid"
+msgstr "תקף"
+
+# from: WebKitGTK
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "יציאה ממסך מלא"
+
+# from: WebKitGTK
+msgid "Web Context"
+msgstr "Web Context"
+
+# from: WebKitGTK
+msgid "Web Inspector"
+msgstr "בוחן Web"
+
+# from: WebKitGTK
+msgid "Web View"
+msgstr "Web View"
+
+# from: WebKitGTK
+msgid "WebKitGTK password"
+msgstr "ססמת WebKitGTK"
+
+# from: WebKitGTK
+msgid "WebSQL Directory"
+msgstr "WebSQL Directory"
+
+# from: WebKitGTK
+msgid "WebView"
+msgstr "WebView"
+
+# from: WebKitGTK
+msgid "WebView settings"
+msgstr "WebView settings"
+
+# from: WebKitGTK
+msgid "WebView user content manager"
+msgstr "WebView user content manager"
+
+# from: WebKitGTK
+msgid "Website Data Manager"
+msgstr "Website Data Manager"
+
+# from: WebKitGTK
+msgid "Website running in fullscreen mode"
+msgstr "אתר אינטרנט פועל במצב מסך מלא"
+
+# from: WebKitGTK
+msgid "Whether <a ping> should be able to send pings."
+msgstr "Whether <a ping> should be able to send pings."
+
+# from: WebKitGTK
+msgid "Whether EncryptedMedia should be enabled."
+msgstr "Whether EncryptedMedia should be enabled."
+
+# from: WebKitGTK
+msgid "Whether Java support should be enabled."
+msgstr "Whether Java support should be enabled."
+
+# from: WebKitGTK
+msgid "Whether JavaScript can access Clipboard"
+msgstr "Whether JavaScript can access Clipboard"
+
+# from: WebKitGTK
+msgid "Whether JavaScript can open windows automatically."
+msgstr "Whether JavaScript can open windows automatically."
+
+# from: WebKitGTK
+msgid "Whether MediaCapabilities should be enabled."
+msgstr "Whether MediaCapabilities should be enabled."
+
+# from: WebKitGTK
+msgid "Whether MediaSource should be enabled."
+msgstr "Whether MediaSource should be enabled."
+
+# from: WebKitGTK
+msgid "Whether MediaStream content should be handled"
+msgstr "Whether MediaStream content should be handled"
+
+# from: WebKitGTK
+msgid "Whether WebAudio content should be handled"
+msgstr "Whether WebAudio content should be handled"
+
+# from: WebKitGTK
+msgid "Whether WebGL content should be rendered"
+msgstr "Whether WebGL content should be rendered"
+
+# from: WebKitGTK
+msgid "Whether background images should be drawn during printing"
+msgstr "Whether background images should be drawn during printing"
+
+# from: WebKitGTK
+msgid "Whether file access is allowed from file URLs."
+msgstr "Whether file access is allowed from file URLs."
+
+# from: WebKitGTK
+msgid "Whether high accuracy is enabled"
+msgstr "Whether high accuracy is enabled"
+
+# from: WebKitGTK
+msgid "Whether horizontal swipe gesture will trigger back-forward navigation"
+msgstr "Whether horizontal swipe gesture will trigger back-forward navigation"
+
+# from: WebKitGTK
+msgid "Whether it is possible to create modal dialogs"
+msgstr "Whether it is possible to create modal dialogs"
+
+# from: WebKitGTK
+msgid "Whether media content should be handled"
+msgstr "Whether media content should be handled"
+
+# from: WebKitGTK
+msgid "Whether media playback allows inline"
+msgstr "Whether media playback allows inline"
+
+# from: WebKitGTK
+msgid "Whether media playback requires user gesture"
+msgstr "Whether media playback requires user gesture"
+
+# from: WebKitGTK
+msgid "Whether or not top frame navigation is allowed to data URLs"
+msgstr "Whether or not top frame navigation is allowed to data URLs"
+
+# from: WebKitGTK
+msgid "Whether or not universal access is allowed from the context of file scheme URLs"
+msgstr "Whether or not universal access is allowed from the context of file scheme URLs"
+
+# from: WebKitGTK
+msgid "Whether swap Web processes on cross-site navigations is enabled"
+msgstr "Whether swap Web processes on cross-site navigations is enabled"
+
+# from: WebKitGTK
+msgid "Whether the WebKitWebsiteDataManager is ephemeral"
+msgstr "Whether the WebKitWebsiteDataManager is ephemeral"
+
+# from: WebKitGTK
+msgid "Whether the content can be modified by the user."
+msgstr "Whether the content can be modified by the user."
+
+# from: WebKitGTK
+msgid "Whether the destination may be overwritten"
+msgstr "Whether the destination may be overwritten"
+
+# from: WebKitGTK
+msgid "Whether the file chooser should allow selecting multiple files"
+msgstr "Whether the file chooser should allow selecting multiple files"
+
+# from: WebKitGTK
+msgid "Whether the inspector can be attached to the same window that contains the inspected view"
+msgstr "Whether the inspector can be attached to the same window that contains the inspected view"
+
+# from: WebKitGTK
+msgid "Whether the locationbar should be visible for the window."
+msgstr "Whether the locationbar should be visible for the window."
+
+# from: WebKitGTK
+msgid "Whether the media device to which the permission was requested has a microphone or not."
+msgstr "Whether the media device to which the permission was requested has a microphone or not."
+
+# from: WebKitGTK
+msgid "Whether the media device to which the permission was requested has a video capture capability or not."
+msgstr "Whether the media device to which the permission was requested has a video capture capability or not."
+
+# from: WebKitGTK
+msgid "Whether the menubar should be visible for the window."
+msgstr "Whether the menubar should be visible for the window."
+
+# from: WebKitGTK
+msgid "Whether the page cache should be used"
+msgstr "Whether the page cache should be used"
+
+# from: WebKitGTK
+msgid "Whether the scrollbars should be visible for the window."
+msgstr "Whether the scrollbars should be visible for the window."
+
+# from: WebKitGTK
+msgid "Whether the statusbar should be visible for the window."
+msgstr "Whether the statusbar should be visible for the window."
+
+# from: WebKitGTK
+msgid "Whether the toolbar should be visible for the window."
+msgstr "Whether the toolbar should be visible for the window."
+
+# from: WebKitGTK
+msgid "Whether the view audio is muted"
+msgstr "Whether the view audio is muted"
+
+# from: WebKitGTK
+msgid "Whether the view is loading a page"
+msgstr "Whether the view is loading a page"
+
+# from: WebKitGTK
+msgid "Whether the view is playing audio"
+msgstr "Whether the view is playing audio"
+
+# from: WebKitGTK
+msgid "Whether the web process currently associated to the web view is responsive"
+msgstr "Whether the web process currently associated to the web view is responsive"
+
+# from: WebKitGTK
+msgid "Whether the web view is controlled by automation"
+msgstr "Whether the web view is controlled by automation"
+
+# from: WebKitGTK
+msgid "Whether the web view is ephemeral"
+msgstr "Whether the web view is ephemeral"
+
+# from: WebKitGTK
+msgid "Whether the window can be resized."
+msgstr "Whether the window can be resized."
+
+# from: WebKitGTK
+msgid "Whether to draw compositing borders and repaint counters"
+msgstr "Whether to draw compositing borders and repaint counters"
+
+# from: WebKitGTK
+msgid "Whether to enable DNS prefetching"
+msgstr "Whether to enable DNS prefetching"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 Local Storage support."
+msgstr "Whether to enable HTML5 Local Storage support."
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 database support."
+msgstr "Whether to enable HTML5 database support."
+
+# from: WebKitGTK
+msgid "Whether to enable Spatial Navigation support."
+msgstr "Whether to enable Spatial Navigation support."
+
+# from: WebKitGTK
+msgid "Whether to enable accelerated 2D canvas"
+msgstr "Whether to enable accelerated 2D canvas"
+
+# from: WebKitGTK
+msgid "Whether to enable accessibility enhanced keyboard navigation"
+msgstr "Whether to enable accessibility enhanced keyboard navigation"
+
+# from: WebKitGTK
+msgid "Whether to enable developer extras"
+msgstr "Whether to enable developer extras"
+
+# from: WebKitGTK
+msgid "Whether to enable frame flattening."
+msgstr "Whether to enable frame flattening."
+
+# from: WebKitGTK
+msgid "Whether to enable offline web application cache."
+msgstr "Whether to enable offline web application cache."
+
+# from: WebKitGTK
+msgid "Whether to enable private browsing"
+msgstr "Whether to enable private browsing"
+
+# from: WebKitGTK
+msgid "Whether to enable resizable text areas"
+msgstr "Whether to enable resizable text areas"
+
+# from: WebKitGTK
+msgid "Whether to enable smooth scrolling"
+msgstr "Whether to enable smooth scrolling"
+
+# from: WebKitGTK
+msgid "Whether to enable tabs to links"
+msgstr "Whether to enable tabs to links"
+
+# from: WebKitGTK
+msgid "Whether to enable the Javascript Fullscreen API"
+msgstr "Whether to enable the Javascript Fullscreen API"
+
+# from: WebKitGTK
+msgid "Whether to enable the XSS auditor."
+msgstr "Whether to enable the XSS auditor."
+
+# from: WebKitGTK
+msgid "Whether to load site icons ignoring image load setting."
+msgstr "Whether to load site icons ignoring image load setting."
+
+# from: WebKitGTK
+msgid "Whether to use system appearance for rendering scrollbars"
+msgstr "Whether to use system appearance for rendering scrollbars"
+
+# from: WebKitGTK
+msgid "Whether to write console messages on stdout"
+msgstr "Whether to write console messages on stdout"
+
+# from: WebKitGTK
+msgid "Whether we expose mock capture devices or not"
+msgstr "Whether we expose mock capture devices or not"
+
+# from: WebKitGTK
+msgid "Whether window will be displayed fullscreen."
+msgstr "Whether window will be displayed fullscreen."
+
+# from: WebKitGTK
+msgid "Whether zoom level of web view changes only the text size"
+msgstr "Whether zoom level of web view changes only the text size"
+
+# from: WebKitGTK
+msgid "Widget"
+msgstr "Widget"
+
+# from: WebKitGTK
+msgid "Widget that will be added to the print dialog."
+msgstr "Widget that will be added to the print dialog."
+
+# from: GTK 3
+msgid "Width"
+msgstr "רוחב"
+
+# from: WebKitGTK
+msgid "Write console messages on stdout"
+msgstr "Write console messages on stdout"
+
+# from: WebKitGTK
+msgctxt "Year label in date picker"
+msgid "YEAR"
+msgstr "שנה"
+
+# from: WebKitGTK
+msgid "ZWJ Zero width _joiner"
+msgstr "ZWJ מחבר ברוחב אפס"
+
+# from: WebKitGTK
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "ZWNJ מבטל חיבור ברוחב אפס"
+
+# from: WebKitGTK
+msgid "ZWS _Zero width space"
+msgstr "ZWS רווח ברוחב אפס"
+
+# from: WebKitGTK
+msgid "Zoom Text Only"
+msgstr "Zoom Text Only"
+
+# from: WebKitGTK
+msgid "Zoom level"
+msgstr "רמת קירוב"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "גודל אמיתי"
+
+# from: WebKitGTK
+msgid "_Authenticate"
+msgstr "אימות"
+
+# from: WebKitGTK
+msgid "_Back"
+msgstr "אחורה"
+
+# from: WebKitGTK
+msgid "_Bold"
+msgstr "מודגש"
+
+# from: WebKitGTK
+msgid "_Cancel"
+msgstr "ביטול"
+
+# from: WebKitGTK
+msgid "_Check Document Now"
+msgstr "בדיקת מסמך כעת"
+
+# from: WebKitGTK
+msgid "_Close"
+msgstr "סגירה"
+
+# from: WebKitGTK
+msgid "_Copy"
+msgstr "העתקה"
+
+# from: WebKitGTK
+msgid "_Delete"
+msgstr "מחיקה"
+
+# from: WebKitGTK
+msgid "_Download Linked File"
+msgstr "הורדת קובץ הקישור"
+
+# from: WebKitGTK
+msgid "_Font"
+msgstr "גופן"
+
+# from: WebKitGTK
+msgid "_Forward"
+msgstr "קדימה"
+
+# from: WebKitGTK
+msgid "_Hide Media Controls"
+msgstr "הסתרת פקדי מדיה"
+
+# from: WebKitGTK
+msgid "_Hide Spelling and Grammar"
+msgstr "הסתרת שגיאות איות ודקדוק"
+
+# from: WebKitGTK
+msgid "_Ignore Spelling"
+msgstr "התעלמות משגיאות איות"
+
+# from: WebKitGTK
+msgid "_Insert Unicode Control Character"
+msgstr "הכנסת תו בקרה של יוניקוד"
+
+# from: WebKitGTK
+msgid "_Italic"
+msgstr "נטוי"
+
+# from: WebKitGTK
+msgid "_Learn Spelling"
+msgstr "ללמוד איות"
+
+# from: WebKitGTK
+msgid "_Mute"
+msgstr "השתקה"
+
+# from: KDE Frameworks
+msgid "_Next Page"
+msgstr "העמוד הבא"
+
+# from: WebKitGTK
+msgid "_OK"
+msgstr "אישור"
+
+# from: WebKitGTK
+msgid "_Open Link"
+msgstr "פתיחת קישור"
+
+# from: WebKitGTK
+msgid "_Outline"
+msgstr "הדגשה"
+
+# from: WebKitGTK
+msgid "_Password"
+msgstr "ססמה"
+
+# from: WebKitGTK
+msgid "_Paste"
+msgstr "הדבקה"
+
+# from: WebKitGTK
+msgid "_Pause"
+msgstr "השהיה"
+
+# from: WebKitGTK
+msgid "_Play"
+msgstr "ניגון"
+
+# from: KDE Frameworks
+msgid "_Previous Page"
+msgstr "העמוד הקודם"
+
+# from: WebKitGTK
+msgid "_Reload"
+msgstr "טעינה מחדש"
+
+# from: WebKitGTK
+msgid "_Remember password"
+msgstr "שמירת הססמה"
+
+# from: WebKitGTK
+msgid "_Search the Web"
+msgstr "חיפוש באינטרנט"
+
+# from: WebKitGTK
+msgid "_Show Media Controls"
+msgstr "הצגת פקדי מדיה"
+
+# from: WebKitGTK
+msgid "_Show Spelling and Grammar"
+msgstr "הצגת שגיאות איות ודקדוק"
+
+# from: WebKitGTK
+msgid "_Stop"
+msgstr "עצירה"
+
+# from: WebKitGTK
+msgid "_Toggle Media Controls"
+msgstr "הצגת/הסתרת פקדי המדיה"
+
+# from: WebKitGTK
+msgid "_Underline"
+msgstr "קו תחתי"
+
+# from: WebKitGTK
+msgid "_Username"
+msgstr "שם משתמש"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "התקרבות"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "התרחקות"
+
+# from: WebKitGTK
+msgid "activate"
+msgstr "הפעלה"
+
+# from: WebKitGTK
+msgid "alert"
+msgstr "התרעה"
+
+# from: WebKitGTK
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "שליחה"
+
+# from: WebKitGTK
+msgid "application status"
+msgstr "מצב יישום"
+
+# from: WebKitGTK
+msgid "article"
+msgstr "מאמר"
+
+# from: WebKitGTK
+msgid "attachment"
+msgstr "מצורף"
+
+# from: WebKitGTK
+msgid "audio element playback controls and status display"
+msgstr "פקדי הפעלת שמע ותצוגת מצב"
+
+# from: WebKitGTK
+msgid "audio playback"
+msgstr "שידור שמע חוזר"
+
+# from: WebKitGTK
+msgid "back 30 seconds"
+msgstr "חזרה 30 שניות לאחור"
+
+# from: WebKitGTK
+msgid "banner"
+msgstr "כרזה"
+
+# from: WebKitGTK
+msgid "begin playback"
+msgstr "התחלת השמעה"
+
+# from: WebKitGTK
+msgid "cancel"
+msgstr "ביטול"
+
+# from: WebKitGTK
+msgid "check"
+msgstr "סימון"
+
+# from: WebKitGTK
+msgid "color well"
+msgstr "צבע טוב"
+
+# from: WebKitGTK
+msgid "complementary"
+msgstr "משלים"
+
+# from: WebKitGTK
+msgid "content information"
+msgstr "מידע על תוכן"
+
+# from: WebKitGTK
+msgid "current movie status"
+msgstr "מצבו הנוכחי של הסרט"
+
+# from: WebKitGTK
+msgid "current movie time in seconds"
+msgstr "זמן הסרט הנוכחי בשניות"
+
+# from: WebKitGTK
+msgid "date and time field"
+msgstr "שדה תאריך ושעה"
+
+# from: WebKitGTK
+msgid "date field"
+msgstr "שדה תאריך"
+
+# from: WebKitGTK
+msgid "definition"
+msgstr "הגדרה"
+
+# from: WebKitGTK
+msgid "description"
+msgstr "תיאור"
+
+# from: WebKitGTK
+msgid "description list"
+msgstr "רשימת תיאור"
+
+# from: WebKitGTK
+msgid "details"
+msgstr "פרטים"
+
+# from: WebKitGTK
+msgid "document"
+msgstr "מסמך"
+
+# from: WebKitGTK
+msgid "elapsed time"
+msgstr "זמן שחלף"
+
+# from: WebKitGTK
+msgid "email field"
+msgstr "שדה דוא״ל"
+
+# from: WebKitGTK
+msgid "enter full screen"
+msgstr "כניסה למסך מלא"
+
+# from: WebKitGTK
+msgid "exit full screen"
+msgstr "יציאה ממסך מלא"
+
+# from: WebKitGTK
+msgid "fast forward"
+msgstr "קדימה במהירות"
+
+# from: WebKitGTK
+msgid "fast reverse"
+msgstr "הילוך חוזר מהיר"
+
+# from: WebKitGTK
+msgid "feed"
+msgstr "הזנה"
+
+# from: WebKitGTK
+msgid "file upload button"
+msgstr "כפתור העלאת קובץ"
+
+# from: WebKitGTK
+msgid "footer"
+msgstr "כותרת תחתית"
+
+# from: WebKitGTK
+msgid "heading"
+msgstr "כותרת ראשית"
+
+# from: WebKitGTK
+msgid "hide closed captions"
+msgstr "הסתרת כתוביות"
+
+# from: WebKitGTK
+msgid "highlighted"
+msgstr "מדגיש"
+
+# from: WebKitGTK
+msgid "image map"
+msgstr "מפת תמונה"
+
+# from: WebKitGTK
+msgid "indefinite time"
+msgstr "זמן בלתי מוגבל"
+
+# from: WebKitGTK
+msgid "jump"
+msgstr "קפיצה"
+
+# from: WebKitGTK
+msgid "link"
+msgstr "קישור"
+
+# from: WebKitGTK
+msgid "list marker"
+msgstr "רשימה מודגשת"
+
+# from: WebKitGTK
+msgid "log"
+msgstr "יומן"
+
+# from: WebKitGTK
+msgid "main"
+msgstr "ראשי"
+
+# from: WebKitGTK
+msgid "marquee"
+msgstr "כתובית מתחלפת"
+
+# from: WebKitGTK
+msgid "math"
+msgstr "מתמטיקה"
+
+# from: Gnumeric
+msgid "minutes"
+msgstr "דקות"
+
+# from: WebKitGTK
+msgid "month and year field"
+msgstr "שדה שנה וחודש"
+
+# from: WebKitGTK
+msgid "movie time"
+msgstr "העברת זמן"
+
+# from: WebKitGTK
+msgid "movie time scrubber"
+msgstr "ניקוי זמן סרט"
+
+# from: WebKitGTK
+msgid "movie time scrubber thumb"
+msgstr "אגודל ניקוי זמן סרט"
+
+# from: WebKitGTK
+msgid "mute"
+msgstr "השתקה"
+
+# from: WebKitGTK
+msgid "mute audio tracks"
+msgstr "השתקת רצועת שמע"
+
+# from: WebKitGTK
+msgid "navigation"
+msgstr "ניווט"
+
+# from: WebKitGTK
+msgid "no file selected"
+msgstr "לא נבחר קובץ"
+
+# from: WebKitGTK
+msgid "no files selected"
+msgstr "לא נבחרו קבצים"
+
+# from: WebKitGTK
+msgid "note"
+msgstr "הערה"
+
+# from: WebKitGTK
+msgid "number field"
+msgstr "שדה מספר"
+
+# from: WebKitGTK
+msgid "number of seconds of movie remaining"
+msgstr "מספר השניות שנותרו לסרט"
+
+# from: WebKitGTK
+msgid "output"
+msgstr "פלט"
+
+# from: WebKitGTK
+msgid "pause"
+msgstr "השהיה"
+
+# from: WebKitGTK
+msgid "pause playback"
+msgstr "השהיית השמעה"
+
+# from: WebKitGTK
+msgid "play"
+msgstr "ניגון"
+
+# from: WebKitGTK
+msgid "press"
+msgstr "לחיצה"
+
+# from: WebKitGTK
+msgid "range overflow"
+msgstr "טווח חמיקה"
+
+# from: WebKitGTK
+msgid "range underflow"
+msgstr "טווח גלישה"
+
+# from: WebKitGTK
+msgid "region"
+msgstr "אזור"
+
+# from: WebKitGTK
+msgid "remaining time"
+msgstr "זמן שנותר"
+
+# from: WebKitGTK
+msgid "resume real time streaming"
+msgstr "חזרה להזרמה בזמן אמת"
+
+# from: WebKitGTK
+msgid "return to real time"
+msgstr "חזרה לזמן אמת"
+
+# from: WebKitGTK
+msgid "search"
+msgstr "חיפוש"
+
+# from: Geany
+msgid "seconds"
+msgstr "שניות"
+
+# from: WebKitGTK
+msgid "seek movie back 30 seconds"
+msgstr "להעבר את הסרט 30 שניות לאחור"
+
+# from: WebKitGTK
+msgid "seek quickly back"
+msgstr "להעביר לאחור במהירות"
+
+# from: WebKitGTK
+msgid "seek quickly forward"
+msgstr "להעביר קדימה במהירות"
+
+# from: WebKitGTK
+msgid "select"
+msgstr "בחירה"
+
+# from: WebKitGTK
+msgid "separator"
+msgstr "מפריד"
+
+# from: WebKitGTK
+msgid "show closed captions"
+msgstr "הצגת כתוביות"
+
+# from: WebKitGTK
+msgid "start displaying closed captions"
+msgstr "התחלת הצגת כתוביות"
+
+# from: WebKitGTK
+msgid "status"
+msgstr "מצבים"
+
+# from: WebKitGTK
+msgid "stop displaying closed captions"
+msgstr "השבתת הצגת כתוביות"
+
+# from: WebKitGTK
+msgid "summary"
+msgstr "תקציר"
+
+# from: WebKitGTK
+msgid "tab panel"
+msgstr "לוח לשוניות"
+
+# from: WebKitGTK
+msgid "telephone number field"
+msgstr "שדה מספר טלפון"
+
+# from: WebKitGTK
+msgid "term"
+msgstr "מושג"
+
+# from: WebKitGTK
+msgid "time field"
+msgstr "שדה זמן"
+
+# from: WebKitGTK
+msgid "timeline slider thumb"
+msgstr "אגודל מחוון ציר זמן"
+
+# from: WebKitGTK
+msgid "timer"
+msgstr "קוצב זמן"
+
+# from: WebKitGTK
+msgid "tooltip"
+msgstr "רמז צץ"
+
+# from: WebKitGTK
+msgid "uncheck"
+msgstr "ביטול סימון"
+
+# from: WebKitGTK
+msgid "unmute"
+msgstr "ביטול השתקה"
+
+# from: WebKitGTK
+msgid "unmute audio tracks"
+msgstr "ביטול השתקת רצועת שמע"
+
+# from: WebKitGTK
+msgid "video element playback controls and status display"
+msgstr "פקדי הפעלת סרטונים ותצוגת מצב"
+
+# from: WebKitGTK
+msgid "video playback"
+msgstr "שידור וידאו חוזר"
+
+# from: WebKitGTK
+msgid "web alert dialog"
+msgstr "דו שיח התרעה"
+
+# from: WebKitGTK
+msgid "web application"
+msgstr "יישום רשת"
+
+# from: WebKitGTK
+msgid "web dialog"
+msgstr "דו שיח אינטרנט"
+
+# from: WebKitGTK
+msgid "week and year field"
+msgstr "שדה שבוע ושנה"

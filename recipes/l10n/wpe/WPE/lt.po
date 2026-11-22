@@ -1,0 +1,1509 @@
+# wpe (WPE) in lt: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lt\n"
+
+# from: WebKitGTK
+msgid " files"
+msgstr " failai"
+
+# from: WebKitGTK
+msgid "(None)"
+msgstr "(Joks)"
+
+# from: WebKitGTK
+msgid "A bitmask representing the state of the modifier keys"
+msgstr "Bitų kaukė, atspindinti modifikavimo klavišų būseną"
+
+# from: GTK 3
+msgid "Activities"
+msgstr "Veiklos"
+
+# from: WebKitGTK
+msgid "Alternate Title"
+msgstr "Alternatyvus pavadinimas"
+
+# from: WebKitGTK
+msgid "An associated WebKitWebSettings instance"
+msgstr "Susietasis „WebKitWebSettings“ tipo objektas"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "Gyvūnai ir gamta"
+
+# from: GNOME Settings
+msgid "Authentication Required"
+msgstr "Reikia patvirtinti tapatybę"
+
+# from: WebKitGTK
+msgid "Auto Load Images"
+msgstr "Įkelti paveikslus"
+
+# from: WebKitGTK
+msgid "Auto Resize Window"
+msgstr "Automatiškai keisti lango dydį"
+
+# from: WebKitGTK
+msgid "Auto Shrink Images"
+msgstr "Mažinti paveikslus"
+
+# from: WebKitGTK
+msgid "Automatically resize the toplevel window when a page requests it"
+msgstr "Tinklalapiui pareikalavus, automatiškai keisti pagrindinio lango dydį"
+
+# from: WebKitGTK
+msgid "Automatically shrink standalone images to fit."
+msgstr "Automatiškai mažinti pavienius paveikslus, kad sutilptų į langą."
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "Kūnas ir drabužiai"
+
+# from: WebKitGTK
+msgid "Button"
+msgstr "Mygtukas"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Atsisakyti"
+
+# from: WebKitGTK
+msgid "Check Spelling While _Typing"
+msgstr "Tikrinti rašybą rašant tekstą"
+
+# from: WebKitGTK
+msgid "Check _Grammar With Spelling"
+msgstr "Tikrinti gramatiką kartu su rašyba"
+
+# from: WebKitGTK
+msgid "Choose File"
+msgstr "Parinkite failą"
+
+# from: WebKitGTK
+msgid "Comma separated list of languages to use for spell checking"
+msgstr "Kableliais atskirtas kalbų, kurių rašybą reikia tikrinti, sąrašas"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Pagal kontekstą"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Valdiklio elementai"
+
+# from: WebKitGTK
+msgid "Cop_y Image"
+msgstr "Kopijuoti paveikslą"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Kopijuoti saitą"
+
+# from: WebKitGTK
+msgid "Copy Link Loc_ation"
+msgstr "Kopijuoti saito adresą"
+
+# from: WebKitGTK
+msgid "Copy target list"
+msgstr "Kopijuotinų taikinių sąrašas"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Iškirpti"
+
+# from: WebKitGTK
+msgid "Current Size"
+msgstr "Esamasis dydis"
+
+# from: WebKitGTK
+msgid "Cursive Font Family"
+msgstr "Rankraštinių šriftų šeima"
+
+# from: WebKitGTK
+msgid "Custom Encoding"
+msgstr "Pasirinktinė koduotė"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Keitimo data"
+
+# from: GTK 3
+msgid "Default"
+msgstr "Numatyta"
+
+# from: WebKitGTK
+msgid "Default Encoding"
+msgstr "Numatytoji koduotė"
+
+# from: WebKitGTK
+msgid "Default Font Family"
+msgstr "Numatytoji šriftų šeima"
+
+# from: WebKitGTK
+msgid "Default Font Size"
+msgstr "Numatytasis šrifto dydis"
+
+# from: WebKitGTK
+msgid "Default Monospace Font Size"
+msgstr "Numatytasis lygiapločio šrifto dydis"
+
+# from: KDE KIO
+msgid "Destination"
+msgstr "Paskirtis"
+
+# from: WebKitGTK
+msgid "Destination URI"
+msgstr "Paskirties URI"
+
+# from: KDE Frameworks
+msgid "Details"
+msgstr "Išsamiau"
+
+# from: WebKitGTK
+msgid "Determines the current policy for the horizontal scrollbar of the frame."
+msgstr "Taisyklės, taikomos kadro horizontaliai slinkties juostai."
+
+# from: WebKitGTK
+msgid "Determines the current policy for the vertical scrollbar of the frame."
+msgstr "Taisyklės, taikomos kadro vertikaliai slinkties juostai."
+
+# from: WebKitGTK
+msgid "Determines the current progress of the download"
+msgstr "Nurodo esamą atsiuntimo progresą"
+
+# from: WebKitGTK
+msgid "Determines the current status of the download"
+msgstr "Nurodo esamą atsiuntimo būseną"
+
+# from: Gnumeric
+msgid "Done"
+msgstr "Baigta"
+
+# from: WebKitGTK
+msgid "Editable"
+msgstr "Keičiamas"
+
+# from: WebKitGTK
+msgid "Editing behavior"
+msgstr "Redagavimo elgsena"
+
+# from: WebKitGTK
+msgid "Enable Caret Browsing"
+msgstr "Visuomet įjungti teksto žymeklį"
+
+# from: WebKitGTK
+msgid "Enable DOM paste"
+msgstr "Įjungti DOM įdėjimą"
+
+# from: WebKitGTK
+msgid "Enable Default Context Menu"
+msgstr "Įjungti numatytąjį kontekstinį meniu"
+
+# from: WebKitGTK
+msgid "Enable Developer Extras"
+msgstr "Įjungti programuotojų įrankius"
+
+# from: WebKitGTK
+msgid "Enable HTML5 Database"
+msgstr "Įjungti HTML5 duomenų bazę"
+
+# from: WebKitGTK
+msgid "Enable HTML5 Local Storage"
+msgstr "Įjungti HTML5 vietinę saugyklą"
+
+# from: WebKitGTK
+msgid "Enable JavaScript profiling"
+msgstr "Įjungti „JavaScript“ profiliavimą"
+
+# from: WebKitGTK
+msgid "Enable Plugins"
+msgstr "Įjungti papildinius"
+
+# from: WebKitGTK
+msgid "Enable Private Browsing"
+msgstr "Įjungti privatųjį naršymą"
+
+# from: WebKitGTK
+msgid "Enable Scripts"
+msgstr "Įjungti scenarijus"
+
+# from: WebKitGTK
+msgid "Enable Site Specific Quirks"
+msgstr "Įjungti specifines svetainių pataisas"
+
+# from: WebKitGTK
+msgid "Enable Spell Checking"
+msgstr "Tikrinti rašybą"
+
+# from: WebKitGTK
+msgid "Enable Timeline profiling"
+msgstr "Įjungti chronologinį profiliavimą"
+
+# from: WebKitGTK
+msgid "Enable XSS Auditor"
+msgstr "Įjungti XSS auditavimą"
+
+# from: WebKitGTK
+msgid "Enable embedded plugin objects."
+msgstr "Įjungti įtaisytuosius papildinius."
+
+# from: WebKitGTK
+msgid "Enable embedded scripting languages."
+msgstr "Įjungti įtaisytuosius scenarijus."
+
+# from: WebKitGTK
+msgid "Enable offline web application cache"
+msgstr "Įjungti žiniatinklio programų podėlį darbui neprisijungus"
+
+# from: WebKitGTK
+msgid "Enable page cache"
+msgstr "Įjungti tinklalapių podėlį"
+
+# from: WebKitGTK
+msgid "Enable universal access from file URIs"
+msgstr "Įjungti universalią prieigą iš „file“ URI"
+
+# from: GTK 3
+msgid "Enabled"
+msgstr "Įjungta"
+
+# from: WebKitGTK
+msgid "Enables private browsing mode"
+msgstr "Įjungti privačiojo naršymo veikseną"
+
+# from: WebKitGTK
+msgid "Enables special extensions that help developers"
+msgstr "Įjungti specialius tinklalapių programuotojams skirtus įrankius"
+
+# from: WebKitGTK
+msgid "Enables spell checking while typing"
+msgstr "Įjungti rašybos tikrinimą renkant tekstą"
+
+# from: WebKitGTK
+msgid "Enables the handling of right-clicks for the creation of the default context menu"
+msgstr "Ar apdoroti dešiniojo pelės mygtuko spustelėjimus, suformuojant numatytąjį kontekstinį meniu"
+
+# from: WebKitGTK
+msgid "Enables the site-specific compatibility workarounds"
+msgstr "Įjungti kai kuriose svetainėse reikalingas specifines pataisas"
+
+# from: WebKitGTK
+msgid "Encoding"
+msgstr "Koduotė"
+
+# from: WebKitGTK
+msgid "Enforce 96 DPI"
+msgstr "Naudoti 96 tašk./colyje"
+
+# from: WebKitGTK
+msgid "Enforce a resolution of 96 DPI"
+msgstr "Priverstinai naudoti 96 tašk./colyje skiriamąją gebą"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Rodyti visame ekrane"
+
+# from: WebKitGTK
+msgid "Fantasy Font Family"
+msgstr "Dekoratyvių šriftų šeima"
+
+# from: Xfce thunar
+msgid "File does not exist"
+msgstr "Failas neegzistuoja"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "Vėliavos"
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "Maistas ir gėrimai"
+
+# from: WebKitGTK
+msgid "Full content zoom"
+msgstr "Taikyti mastelį visam turiniui"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "Visame ekrane"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Geometrija"
+
+# from: KDE Frameworks
+msgid "Go"
+msgstr "Eiti"
+
+# from: Gnumeric
+msgid "Height"
+msgstr "Aukštis"
+
+# from: Gnumeric
+msgid "Hide"
+msgstr "Slėpti"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Nerodyti mygtukų"
+
+# from: WebKitGTK
+msgid "Horizontal Scrollbar Policy"
+msgstr "Horizontalios slinkties juostos taisyklės"
+
+# from: GNOME Settings
+msgid "Host"
+msgstr "Kompiuterio pavadinimas"
+
+# from: GTK 3
+msgid "ID"
+msgstr "ID"
+
+# from: WebKitGTK
+msgid "Icon URI"
+msgstr "Piktogramos URI"
+
+# from: WebKitGTK
+msgid "Ignore _Grammar"
+msgstr "Nepaisyti gramatikos"
+
+# from: WebKitGTK
+msgid "Input _Methods"
+msgstr "Įvesties metodai"
+
+# from: GTK 3
+msgid "Insert _Emoji"
+msgstr "Įterpti emoji"
+
+# from: WebKitGTK
+msgid "Inspect _Element"
+msgstr "Analizuoti elementą"
+
+# from: WebKitGTK
+msgid "Inspected URI"
+msgstr "Analizuojamas URI"
+
+# from: WebKitGTK
+msgid "JavaScript can open windows automatically"
+msgstr "Leisti „JavaScript“ atverti langus automatiškai"
+
+# from: WebKitGTK
+msgid "LRE Left-to-right _embedding"
+msgstr "Įterpimo iš kairės į dešinę ženklas (LRE)"
+
+# from: WebKitGTK
+msgid "LRM _Left-to-right mark"
+msgstr "Krypties iš kairės į dešinę ženklas (LRM)"
+
+# from: WebKitGTK
+msgid "LRO Left-to-right _override"
+msgstr "Perdengiantis iš kairės į dešinę ženklas (LRO)"
+
+# from: WebKitGTK
+msgid "Languages to use for spell checking"
+msgstr "Rašybos tikrinimo kalbos"
+
+# from: WebKitGTK
+msgid "Last visited Time"
+msgstr "Paskutinis apsilankymas"
+
+# from: Gnumeric
+msgid "Left to Right"
+msgstr "Iš kairės į dešinę"
+
+# from: WebKitGTK
+msgid "Live Broadcast"
+msgstr "Tiesioginė transliacija"
+
+# from: WebKitGTK
+msgid "Load images automatically."
+msgstr "Automatiškai įkelti paveikslus."
+
+# from: WebKitGTK
+msgid "Loading..."
+msgstr "Įkeliama…"
+
+# from: WebKitGTK
+msgid "Loading…"
+msgstr "Įkeliama…"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Kartoti"
+
+# from: KDE Frameworks
+msgid "MIME Type"
+msgstr "MIME tipas"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Nežinoma"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Nežinoma"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Nežinoma"
+
+# from: Gnumeric
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Automatiškai"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Išjungta"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Išjungta"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Įjungta"
+
+# from: WebKitGTK
+msgid "Minimum Font Size"
+msgstr "Minimalus šrifto dydis"
+
+# from: WebKitGTK
+msgid "Minimum Logical Font Size"
+msgstr "Minimalus loginis šrifto dydis"
+
+# from: WebKitGTK
+msgid "Modifier state"
+msgstr "Modifikatorių būsena"
+
+# from: WebKitGTK
+msgid "Monospace Font Family"
+msgstr "Lygiapločių šriftų šeima"
+
+# from: WebKitGTK
+msgid "Name"
+msgstr "Pavadinimas"
+
+# from: WebKitGTK
+msgid "Network Request"
+msgstr "Tinklo užklausa"
+
+# from: WebKitGTK
+msgid "Network Response"
+msgstr "Tinklo atsakas"
+
+# from: WebKitGTK
+msgid "No Guesses Found"
+msgstr "Pasiūlymų nėra"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "Rezultatų nerasta"
+
+# from: WebKitGTK
+msgid "No recent searches"
+msgstr "Paskiausių paieškų nėra"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Objektai"
+
+# from: GNOME Settings
+msgid "Off"
+msgstr "Išjungta"
+
+# from: WebKitGTK
+msgid "Open Link in New _Window"
+msgstr "Atverti saistomą objektą naujame lange"
+
+# from: WebKitGTK
+msgid "Open _Frame in New Window"
+msgstr "Atverti kadrą naujame lange"
+
+# from: WebKitGTK
+msgid "Open _Image in New Window"
+msgstr "Atverti paveikslą naujame lange"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Operacija nutraukta"
+
+# from: WebKitGTK
+msgid "Original URI"
+msgstr "Pirminis URI"
+
+# from: WebKitGTK
+msgid "PDF _Pop directional formatting"
+msgstr "Ankstesnio lygmens krypties ženklas (PDF)"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Puslapio sąranka"
+
+# from: Gnumeric
+msgid "Parameters"
+msgstr "Parametrai"
+
+# from: WebKitGTK
+msgid "Password:"
+msgstr "Slaptažodis:"
+
+# from: WebKitGTK
+msgid "Paste target list"
+msgstr "Įdėtinų taikinių sąrašas"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Kelias"
+
+# from: GTK 3
+msgid "Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "Play"
+msgstr "Groti"
+
+# from: WebKitGTK
+msgid "Play movie in fullscreen mode"
+msgstr "Rodyti įrašą visame ekrane"
+
+# from: GNOME Settings
+msgid "Port"
+msgstr "Prievadas"
+
+# from: WebKitGTK
+msgid "Print Backgrounds"
+msgstr "Spausdinti foną"
+
+# from: WebKitGTK
+msgid "Profile the WebCore instrumentation."
+msgstr "Profiliuoti „WebCore“ instrumentuotę."
+
+# from: WebKitGTK
+msgid "Profile the executed JavaScript."
+msgstr "Profiliuoti vykdomą „JavaScript“ kodą."
+
+# from: WebKitGTK
+msgid "Progress"
+msgstr "Progresas"
+
+# from: WebKitGTK
+msgid "RLE Right-to-left e_mbedding"
+msgstr "Įterpimo iš dešinės į kairę ženklas (RLE)"
+
+# from: WebKitGTK
+msgid "RLM _Right-to-left mark"
+msgstr "Krypties iš dešinės į kairę ženklas (RLM)"
+
+# from: WebKitGTK
+msgid "RLO Right-to-left o_verride"
+msgstr "Perdengiantis iš dešinės į kairę ženklas (RLO)"
+
+# from: WebKitGTK
+msgid "Reason"
+msgstr "Priežastis"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Neseniai naudotieji"
+
+# from: WebKitGTK
+msgid "Recent searches"
+msgstr "Paskiausios paieškos"
+
+# from: WebKitGTK
+msgid "Reset"
+msgstr "Atkurti"
+
+# from: WebKitGTK
+msgid "Resizable Text Areas"
+msgstr "Keičiamo dydžio teksto laukai"
+
+# from: WebKitGTK
+msgid "Returns the @web_view's document title"
+msgstr "Grąžina @webview objekte atverto tinklalapio pavadinimą"
+
+# from: WebKitGTK
+msgid "Returns the current URI of the contents displayed by the @web_view"
+msgstr "Grąžina @webview objekte atverto tinklalapio universalųjį ištekliaus identifikatorių (URI)"
+
+# from: Gnumeric
+msgid "Right to Left"
+msgstr "Iš dešinės į kairę"
+
+# from: WebKitGTK
+msgid "Sa_ve Image As"
+msgstr "Įrašyti paveikslą kaip"
+
+# from: WebKitGTK
+msgid "Sans Serif Font Family"
+msgstr "Šriftų be užraitų šeima"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Ieškoti"
+
+# from: Geany
+msgid "Select File"
+msgstr "Pasirinkite failą"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Pažymėti viską"
+
+# from: WebKitGTK
+msgid "Serif Font Family"
+msgstr "Šriftų su užraitais šeima"
+
+# from: GNOME Settings
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Nustatyti"
+
+# from: WebKitGTK
+msgid "Settings"
+msgstr "Nuostatos"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Rodyti mygtukus"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Dydis"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "Šypsenėlės ir žmonės"
+
+# from: WebKitGTK
+msgid "Spelling and _Grammar"
+msgstr "Rašyba ir gramatika"
+
+# from: WebKitGTK
+msgid "Status"
+msgstr "Būsena"
+
+# from: WebKitGTK
+msgid "Submit"
+msgstr "Pateikti"
+
+# from: WebKitGTK
+msgid "Suggested Filename"
+msgstr "Siūlomas failo vardas"
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "Simboliai"
+
+# from: WebKitGTK
+msgid "Tab key cycles through elements"
+msgstr "Tab klavišu šokti tarp elementų"
+
+# from: WebKitGTK
+msgid "Target frame"
+msgstr "Paskirties kadras"
+
+# from: WebKitGTK
+msgid "The URI for the favicon for the #WebKitWebView."
+msgstr "#WebKitWebView naudotinos „favicon“ piktogramos URI"
+
+# from: WebKitGTK
+msgid "The URI of a stylesheet that is applied to every page."
+msgstr "Visiems tinklalapiams taikytino naudotojo stiliaus aprašo failo universalusis ištekliaus identifikatorius (URI)."
+
+# from: WebKitGTK
+msgid "The URI of the history item"
+msgstr "Žurnalo įrašo universalusis ištekliaus identifikatorius (URI)"
+
+# from: WebKitGTK
+msgid "The URI that is currently being inspected"
+msgstr "Šiuo metu analizuojamo failo universalusi ištekliaus identifikatorius (URI)"
+
+# from: WebKitGTK
+msgid "The URI that was requested as the target for the navigation"
+msgstr "Mėginamo atverti tinklalapio universalusis ištekliaus identifikatorius (URI)"
+
+# from: WebKitGTK
+msgid "The User-Agent string used by WebKitGtk"
+msgstr "„User-Agent“ eilutė, kurią „WebKitGtk“ turėtų naudoti"
+
+# from: WebKitGTK
+msgid "The Web View that renders the Web Inspector itself"
+msgstr "Žiniatinklio rodinys, rodantis žiniatinklio analizatorių"
+
+# from: WebKitGTK
+msgid "The alternate title of the history item"
+msgstr "Alternatyvus žurnalo įrašo pavadinimas"
+
+# from: WebKitGTK
+msgid "The associated WebKitWebInspector instance"
+msgstr "Susietasis „WebKitWebInspector“ tipo objektas"
+
+# from: WebKitGTK
+msgid "The behavior mode to use in editing mode"
+msgstr "Elgsena naudotina redagavimo veiksenoje"
+
+# from: WebKitGTK
+msgid "The button used to click"
+msgstr "Mygtukas, kurį galima paspausti"
+
+# from: WebKitGTK
+msgid "The current URI of the contents displayed by the frame"
+msgstr "Kadre atverto tinklalapio universalusis ištekliaus identifikatorius (URI)"
+
+# from: WebKitGTK
+msgid "The custom encoding of the web view"
+msgstr "Pasirinktinė žiniatinklio rodinio koduotė"
+
+# from: WebKitGTK
+msgid "The default Cursive font family used to display text."
+msgstr "Numatytoji tekstui atvaizduoti naudojama rankraštinių šriftų šeima."
+
+# from: WebKitGTK
+msgid "The default Fantasy font family used to display text."
+msgstr "Numatytoji tekstui atvaizduoti naudojama dekoratyvių šriftų šeima."
+
+# from: WebKitGTK
+msgid "The default Sans Serif font family used to display text."
+msgstr "Numatytoji tekstui atvaizduoti naudojama šriftų be užraitų šeima."
+
+# from: WebKitGTK
+msgid "The default Serif font family used to display text."
+msgstr "Numatytoji tekstui atvaizduoti naudojama šriftų su užraitais šeima."
+
+# from: WebKitGTK
+msgid "The default encoding of the web view"
+msgstr "Numatytoji žiniatinklio rodinio koduotė"
+
+# from: WebKitGTK
+msgid "The default encoding used to display text."
+msgstr "Numatytoji teksto koduotė."
+
+# from: WebKitGTK
+msgid "The default font family used to display monospace text."
+msgstr "Numatytoji tekstui atvaizduoti naudojama lygiapločių šriftų šeima"
+
+# from: WebKitGTK
+msgid "The default font family used to display text."
+msgstr "Numatytoji tekstui atvaizduoti naudojama šriftų šeima."
+
+# from: WebKitGTK
+msgid "The default font size used to display monospace text."
+msgstr "Numatytasis tekstui atvaizduoti naudojamo lygiapločio šrifto dydis"
+
+# from: WebKitGTK
+msgid "The default font size used to display text."
+msgstr "Numatytasis tekstui atvaizduoti naudojamo šrifto dydis."
+
+# from: WebKitGTK
+msgid "The destination URI where to save the file"
+msgstr "Paskirties failo universalusis ištekliaus identifikatorius (URI)"
+
+# from: WebKitGTK
+msgid "The document title of the frame"
+msgstr "Kadre atverto tinklalapio pavadinimas"
+
+# from: WebKitGTK
+msgid "The filename suggested as default when saving"
+msgstr "Numatytasis siūlomas įrašomo failo vardas"
+
+# from: WebKitGTK
+msgid "The length of the data already downloaded"
+msgstr "Jau parsiųstų duomenų kiekis"
+
+# from: WebKitGTK
+msgid "The level of zoom of the content"
+msgstr "Turinio rodymo mastelio dydis"
+
+# from: WebKitGTK
+msgid "The list of targets this web view supports for clipboard copying"
+msgstr "Šio žiniatinklio rodinio palaikomų taikinių kopijavimui į iškarpinę sąrašas"
+
+# from: WebKitGTK
+msgid "The list of targets this web view supports for clipboard pasting"
+msgstr "Šio žiniatinklio rodinio palaikomų taikinių įdėjimui iš iškarpinės sąrašas"
+
+# from: WebKitGTK
+msgid "The minimum font size used to display text."
+msgstr "Mažiausias leistinas tekstui atvaizduoti naudojamo šrifto dydis."
+
+# from: WebKitGTK
+msgid "The minimum logical font size used to display text."
+msgstr "Mažiausias leistinas tekstui atvaizduoti naudojamo šrifto loginis dydis."
+
+# from: WebKitGTK
+msgid "The name of the frame"
+msgstr "Kadro pavadinimas"
+
+# from: WebKitGTK
+msgid "The network request for the URI that should be downloaded"
+msgstr "Tinklo užklausa parsiųstino failo universaliajam ištekliaus identifikatoriui (URI)"
+
+# from: WebKitGTK
+msgid "The network response for the URI that should be downloaded"
+msgstr "Tinklo atsakas į užklausą parsiųstino failo universaliajam ištekliaus identifikatoriui (URI)"
+
+# from: WebKitGTK
+msgid "The original URI of the history item"
+msgstr "Pirminis žurnalo įrašo universalusis ištekliaus identifikatorius (URI)"
+
+# from: WebKitGTK
+msgid "The reason why this navigation is occurring"
+msgstr "Tinklalapio atvėrimo priežastis"
+
+# from: WebKitGTK
+msgid "The target frame for the navigation"
+msgstr "Kadras, kuriame tinklalapis turi būti atvertas."
+
+# from: WebKitGTK
+msgid "The time at which the history item was last visited"
+msgstr "Paskutinio apsilankymo data ir laikas"
+
+# from: WebKitGTK
+msgid "The title of the history item"
+msgstr "Žurnalo įrašo pavadinimas"
+
+# from: WebKitGTK
+msgid "The total size of the file"
+msgstr "Visas failo dydis"
+
+# from: WebKitGTK
+msgid "The value by which the zoom level is changed when zooming in or out."
+msgstr "Žingsnis, kuriuo keičiamas mastelis, jį didinant ar mažinant."
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "Laikas:"
+
+# from: WebKitGTK
+msgid "Title"
+msgstr "Antraštė"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "Gerai"
+
+# from: WebKitGTK
+msgid "Total Size"
+msgstr "Visas dydis"
+
+# from: WebKitGTK
+msgid "Transparent"
+msgstr "Permatomas"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "Kelionės ir vietos"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "Bandykite kitą paiešką"
+
+# from: WebKitGTK
+msgid "URI"
+msgstr "URI"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Kairinė lygiuotė"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Dešininė lygiuotė"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Pusjuodis"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Centruoti"
+
+# from: Xfce libxfce4ui
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Sukurti nuorodą"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Iškirpti"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Ištrinti"
+
+# from: GNOME Shell
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "Tempimas"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Įtrauka"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Kursyvai"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "Lygiuoti"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Kontūras"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Įdėti"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Remove Background"
+msgstr "Pašalinti foną"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Nustatyti fono spalvą"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Apatinis indeksas"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Viršutinis indeksas"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Rašymas"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Pabrauktas"
+
+# from: WebKitGTK
+msgid "Unknown"
+msgstr "Nežinoma"
+
+# from: WebKitGTK
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Nežinoma"
+
+# from: WebKitGTK
+msgid "User Agent"
+msgstr "Naudotojo agentas"
+
+# from: WebKitGTK
+msgid "User Stylesheet URI"
+msgstr "Naudotojo stiliaus aprašo URI"
+
+# from: WebKitGTK
+msgid "User cancelled the download"
+msgstr "Naudotojas atsisakė siuntimo"
+
+# from: WebKitGTK
+msgid "Username:"
+msgstr "Naudotojo vardas:"
+
+# from: GNOME Settings
+msgid "Valid"
+msgstr "Tinkamas"
+
+# from: WebKitGTK
+msgid "Vertical Scrollbar Policy"
+msgstr "Vertikalios slinkties juostos taisyklės"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Grįžti iš viso ekrano"
+
+# from: WebKitGTK
+msgid "Web Inspector"
+msgstr "Žiniatinklio analizatorius"
+
+# from: WebKitGTK
+msgid "Web View"
+msgstr "Žiniatinklio rodinys"
+
+# from: WebKitGTK
+msgid "Whether JavaScript can open windows automatically"
+msgstr "Ar „JavaScript“ leidžiama atverti langus automatiškai"
+
+# from: WebKitGTK
+msgid "Whether background images should be printed."
+msgstr "Ar spausdinti fono piešinius."
+
+# from: WebKitGTK
+msgid "Whether content can be modified by the user"
+msgstr "Ar turinys gali būti keičiamas naudotojo"
+
+# from: WebKitGTK
+msgid "Whether content has a transparent background"
+msgstr "Ar turinio fonas permatomas"
+
+# from: WebKitGTK
+msgid "Whether text areas are resizable."
+msgstr "Ar leisti keisti teksto laukų dydį."
+
+# from: WebKitGTK
+msgid "Whether the full content is scaled when zooming"
+msgstr "Ar mastelis keičiamas visam tinklalapio turiniui"
+
+# from: WebKitGTK
+msgid "Whether the page cache should be used"
+msgstr "Ar naudoti tinklalapių podėlį"
+
+# from: WebKitGTK
+msgid "Whether the tab key cycles through elements on the page."
+msgstr "Ar Tab klavišu galima šokti iš vieno elemento tinklalapyje į kitą."
+
+# from: WebKitGTK
+msgid "Whether to allow universal access from file URIs"
+msgstr "Ar leisti universalią prieigą iš „file“ URI"
+
+# from: WebKitGTK
+msgid "Whether to enable DOM paste"
+msgstr "Ar įjungti DOM įdėjimą"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 Local Storage support"
+msgstr "Ar įjungti HTML5 vietinės saugyklos palaikymą"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 database support"
+msgstr "Ar įjungti HTML5 duomenų bazės palaikymą"
+
+# from: WebKitGTK
+msgid "Whether to enable accessibility enhanced keyboard navigation"
+msgstr "Ar įjungti teksto fragmentų žymėjimą klaviatūra"
+
+# from: WebKitGTK
+msgid "Whether to enable offline web application cache"
+msgstr "Ar įjungti žiniatinklio programų podėlį darbui neprisijungus"
+
+# from: GTK 3
+msgid "Width"
+msgstr "Plotis"
+
+# from: WebKitGTK
+msgid "ZWJ Zero width _joiner"
+msgstr "Nulinio pločio jungimo ženklas (ZWJ)"
+
+# from: WebKitGTK
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "Nulinio pločio skėlimo ženklas (ZWNJ)"
+
+# from: WebKitGTK
+msgid "ZWS _Zero width space"
+msgstr "Nulinio pločio tarpas (ZWS)"
+
+# from: WebKitGTK
+msgid "Zoom Stepping Value"
+msgstr "Mastelio keitimo žingsnis"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Keisti tik teksto dydį"
+
+# from: WebKitGTK
+msgid "Zoom level"
+msgstr "Mastelis"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Tikras dydis"
+
+# from: GNOME Settings
+msgid "_Authenticate"
+msgstr "Patvirtinti tapatybę"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Grįžti"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Pusjuodis"
+
+# from: GTK 3
+msgid "_Cancel"
+msgstr "Atsisakyti"
+
+# from: WebKitGTK
+msgid "_Check Document Now"
+msgstr "Patikrinti dokumentą dabar"
+
+# from: WebKitGTK
+msgid "_Clear recent searches"
+msgstr "Valyti paskiausias paieškas"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Užverti"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Kopijuoti"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Ištrinti"
+
+# from: WebKitGTK
+msgid "_Download Linked File"
+msgstr "Atsiųsti saistomą objektą"
+
+# from: WebKitGTK
+msgid "_Font"
+msgstr "Šriftas"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Forward"
+
+# from: WebKitGTK
+msgid "_Hide Spelling and Grammar"
+msgstr "Nerodyti rašybos ir gramatikos"
+
+# from: WebKitGTK
+msgid "_Ignore Spelling"
+msgstr "Nepaisyti rašybos"
+
+# from: WebKitGTK
+msgid "_Insert Unicode Control Character"
+msgstr "Įterpti unikodo valdymo ženklą"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Kursyvas"
+
+# from: WebKitGTK
+msgid "_Learn Spelling"
+msgstr "Įsiminti rašybą"
+
+# from: WebKitGTK
+msgid "_Look Up in Dictionary"
+msgstr "Ieškoti žodyne"
+
+# from: GNOME Settings
+msgid "_Mute"
+msgstr "Nutildyti"
+
+# from: KDE Frameworks
+msgid "_Next Page"
+msgstr "Kitas puslapis"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "Gerai"
+
+# from: WebKitGTK
+msgid "_Open Link"
+msgstr "Atverti saistomą objektą"
+
+# from: WebKitGTK
+msgid "_Outline"
+msgstr "Kontūras"
+
+# from: GTK 3
+msgid "_Password"
+msgstr "Slaptažodis"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Įdėti"
+
+# from: GTK 3
+msgid "_Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "_Play"
+msgstr "Groti"
+
+# from: KDE Frameworks
+msgid "_Previous Page"
+msgstr "Ankstesnis puslapis"
+
+# from: WebKitGTK
+msgid "_Reload"
+msgstr "Atsiųsti iš naujo"
+
+# from: WebKitGTK
+msgid "_Remember password"
+msgstr "Įsiminti slaptažodį"
+
+# from: WebKitGTK
+msgid "_Search the Web"
+msgstr "Ieškoti žiniatinklyje"
+
+# from: WebKitGTK
+msgid "_Show Spelling and Grammar"
+msgstr "Rodyti rašybą ir gramatiką"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Sustabdyti"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Pabrauktas"
+
+# from: GTK 3
+msgid "_Username"
+msgstr "Naudotojo vardas"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Padidinti"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Sumažinti"
+
+# from: WebKitGTK
+msgid "activate"
+msgstr "aktyvinti"
+
+# from: WebKitGTK
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "Pateikti"
+
+# from: WebKitGTK
+msgid "audio element controller"
+msgstr "audio elemento skydelis"
+
+# from: WebKitGTK
+msgid "audio element playback controls and status display"
+msgstr "audio elemento valdikliai ir būsenos indikatorius"
+
+# from: WebKitGTK
+msgid "back 30 seconds"
+msgstr "30 sek. atgal"
+
+# from: WebKitGTK
+msgid "begin playback"
+msgstr "pradėti grojimą"
+
+# from: WebKitGTK
+msgid "check"
+msgstr "pažymėti"
+
+# from: WebKitGTK
+msgid "current movie status"
+msgstr "atkuriamo įrašo būsena"
+
+# from: WebKitGTK
+msgid "current movie time in seconds"
+msgstr "praėjęs atkuriamo įrašo laikas sekundėmis"
+
+# from: WebKitGTK
+msgid "definition"
+msgstr "apibrėžtis"
+
+# from: WebKitGTK
+msgid "elapsed time"
+msgstr "praėjęs laikas"
+
+# from: WebKitGTK
+msgid "fast forward"
+msgstr "prasukti pirmyn"
+
+# from: WebKitGTK
+msgid "fast reverse"
+msgstr "prasukti atgal"
+
+# from: WebKitGTK
+msgid "hide closed captions"
+msgstr "nerodyti titrų"
+
+# from: WebKitGTK
+msgid "indefinite time"
+msgstr "laikas neapibrėžtas"
+
+# from: WebKitGTK
+msgid "jump"
+msgstr "šokti"
+
+# from: Gnumeric
+msgid "minutes"
+msgstr "minučių"
+
+# from: WebKitGTK
+msgid "movie time"
+msgstr "laiko juosta"
+
+# from: WebKitGTK
+msgid "movie time scrubber"
+msgstr "įrašo laiko juosta"
+
+# from: WebKitGTK
+msgid "movie time scrubber thumb"
+msgstr "įrašo laiko juostos slankiklis"
+
+# from: WebKitGTK
+msgid "mute"
+msgstr "išjungti garsą"
+
+# from: WebKitGTK
+msgid "mute audio tracks"
+msgstr "išjungti garso takelio garsą"
+
+# from: WebKitGTK
+msgid "number of seconds of movie remaining"
+msgstr "likęs atkuriamo įrašo laikas sekundėmis"
+
+# from: GTK 3
+msgid "output"
+msgstr "išvestis"
+
+# from: WebKitGTK
+msgid "pattern mismatch"
+msgstr "šablono nesutampimas"
+
+# from: WebKitGTK
+msgid "pause"
+msgstr "pristabdyti"
+
+# from: WebKitGTK
+msgid "pause playback"
+msgstr "pristabdyti grojimą"
+
+# from: WebKitGTK
+msgid "play"
+msgstr "groti"
+
+# from: WebKitGTK
+msgid "press"
+msgstr "spustelėti"
+
+# from: WebKitGTK
+msgid "range overflow"
+msgstr "reikšmė per didelė"
+
+# from: WebKitGTK
+msgid "range underflow"
+msgstr "reikšmė per maža"
+
+# from: WebKitGTK
+msgid "remaining time"
+msgstr "likęs laikas"
+
+# from: WebKitGTK
+msgid "return streaming movie to real time"
+msgstr "grąžinti įrašo atkūrimą į realų laiką"
+
+# from: WebKitGTK
+msgid "return to realtime"
+msgstr "grįžti į realų laiką"
+
+# from: Geany
+msgid "seconds"
+msgstr "sekundės"
+
+# from: WebKitGTK
+msgid "seek movie back 30 seconds"
+msgstr "uždelsti įrašo atkūrimą 30 sek."
+
+# from: WebKitGTK
+msgid "seek quickly back"
+msgstr "prasukti įrašą į priekį"
+
+# from: WebKitGTK
+msgid "seek quickly forward"
+msgstr "prasukti įrašą atgal"
+
+# from: WebKitGTK
+msgid "select"
+msgstr "pasirinkti"
+
+# from: WebKitGTK
+msgid "show closed captions"
+msgstr "rodyti titrus"
+
+# from: WebKitGTK
+msgid "start displaying closed captions"
+msgstr "pradėti ekrane rodyti titrus"
+
+# from: WebKitGTK
+msgid "status"
+msgstr "būsena"
+
+# from: WebKitGTK
+msgid "step mismatch"
+msgstr "žingsnio nesutapimas"
+
+# from: WebKitGTK
+msgid "stop displaying closed captions"
+msgstr "nutraukti titrų rodymą ekrane"
+
+# from: WebKitGTK
+msgid "term"
+msgstr "terminas"
+
+# from: WebKitGTK
+msgid "timeline slider thumb"
+msgstr "laiko juostos slankiklis"
+
+# from: WebKitGTK
+msgid "too long"
+msgstr "per ilgas"
+
+# from: WebKitGTK
+msgid "type mismatch"
+msgstr "tipo nesutampimas"
+
+# from: WebKitGTK
+msgid "uncheck"
+msgstr "nuimti žymėjimą"
+
+# from: WebKitGTK
+msgid "unmute"
+msgstr "įjungti garsą"
+
+# from: WebKitGTK
+msgid "unmute audio tracks"
+msgstr "įjungti garso takelio garsą"
+
+# from: WebKitGTK
+msgid "value missing"
+msgstr "trūksta reikšmės"
+
+# from: WebKitGTK
+msgid "video element controller"
+msgstr "video elemento skydelis"
+
+# from: WebKitGTK
+msgid "video element playback controls and status display"
+msgstr "video elemento valdikliai ir būsenos indikatorius"

@@ -1,0 +1,2334 @@
+# wpe (WPE) in tr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+# from: WebKitGTK
+msgid "%s job #%u"
+msgstr "%s görevi #%u"
+
+# from: GTK 3
+msgid "(None)"
+msgstr "(Hiçbiri)"
+
+# from: WebKitGTK
+msgid "Acknowledge"
+msgstr "Onayla"
+
+# from: GTK 3
+msgid "Activities"
+msgstr "Etkinlikler"
+
+# from: WebKitGTK
+msgid "Add money with Apple Pay"
+msgstr "Apple Pay ile para ekle"
+
+# from: WebKitGTK
+msgid "Allow file access from file URLs"
+msgstr "Dosya adreslerinden (URL) dosya erişimine izin ver"
+
+# from: WebKitGTK
+msgid "Allow modal dialogs"
+msgstr "Kalıcı iletişim pencerelerine izin ver"
+
+# from: WebKitGTK
+msgid "Allow top frame navigation to data URLs"
+msgstr "Veri URL'leri için üst çerçeve gezintisine izin ver"
+
+# from: WebKitGTK
+msgid "Allow universal access from the context of file scheme URLs"
+msgstr "Dosya şema URL'lerinin bağlamından evrensel erişime izin ver"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "Hayvanlar ve Doğa"
+
+# from: WebKitGTK
+msgid "Apple Pay"
+msgstr "Apple Pay"
+
+# from: WebKitGTK
+msgid "Are you sure you want to leave this page?"
+msgstr "Bu sayfadan ayrılmak istediğinizden emin misiniz?"
+
+# from: WebKitGTK
+msgid "Authentication Required"
+msgstr "Kimlik Doğrulaması Gerekli"
+
+# from: WebKitGTK
+msgid "Authentication required by %s:%i"
+msgstr "%s:%i tarafından kimlik doğrulama isteniyor"
+
+# from: WebKitGTK
+msgid "Auto (Recommended)"
+msgstr "Otomatik (Önerilen)"
+
+# from: WebKitGTK
+msgid "Auto load images"
+msgstr "Resimleri otomatik yükle"
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "Vücut ve Giyim"
+
+# from: WebKitGTK
+msgid "Book with Apple Pay"
+msgstr "Apple Pay ile rezervasyon yap"
+
+# from: Gnumeric
+msgid "Button"
+msgstr "Düğme"
+
+# from: WebKitGTK
+msgid "Buy with Apple Pay"
+msgstr "Apple Pay ile satın al"
+
+# from: WebKitGTK
+msgid "Cancel"
+msgstr "İptal"
+
+# from: WebKitGTK
+msgid "Check Spelling While _Typing"
+msgstr "Yazarken Yazım Denetimi Yap"
+
+# from: WebKitGTK
+msgid "Check _Grammar With Spelling"
+msgstr "Dilbilgisini Yazım Denetimiyle Birlikte Denetle"
+
+# from: WebKitGTK
+msgid "Check out with Apple Pay"
+msgstr "Apple Pay ile sepete ekle"
+
+# from: WebKitGTK
+msgid "Choose File"
+msgstr "Dosya Seç"
+
+# from: WebKitGTK
+msgid "Choose Files"
+msgstr "Dosyaları Seç"
+
+# from: WebKitGTK
+msgid "Clear Recent Searches"
+msgstr "Son Aramaları Temizle"
+
+# from: WebKitGTK
+msgid "Click to Exit Full Screen"
+msgstr "Tam Ekrandan Çıkmak İçin Tıklayın"
+
+# from: WebKitGTK
+msgid "Content with specified MIME type can’t be shown"
+msgstr "Belirtilen MIME türündeki içerik gösterilemiyor"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Bağlam"
+
+# from: WebKitGTK
+msgid "Continue with Touch ID."
+msgstr "Touch ID ile devam et."
+
+# from: WebKitGTK
+msgid "Contribute with Apple Pay"
+msgstr "Apple Pay ile katkıda bulun"
+
+# from: WebKitGTK
+msgid "Controls"
+msgstr "Denetimler"
+
+# from: WebKitGTK
+msgid "Cop_y Audio Link Location"
+msgstr "Ses Bağlantı Konumunu Kopyala"
+
+# from: WebKitGTK
+msgid "Cop_y Image"
+msgstr "Resmi Kopyala"
+
+# from: WebKitGTK
+msgid "Cop_y Video Link Location"
+msgstr "Video Bağlantı Konumunu Kopyala"
+
+# from: WebKitGTK
+msgid "Copy Audio Address"
+msgstr "Ses Adresini Kopyala"
+
+# from: WebKitGTK
+msgid "Copy Image _Address"
+msgstr "Resim Adresini Kopyala"
+
+# from: WebKitGTK
+msgid "Copy Link"
+msgstr "Bağlantıyı Kopyala"
+
+# from: WebKitGTK
+msgid "Copy Link Loc_ation"
+msgstr "Bağlantı Konumunu Kopyala"
+
+# from: WebKitGTK
+msgid "Copy Link with Highlight"
+msgstr "Bağlantıyı Vurgu İle Kopyala"
+
+# from: WebKitGTK
+msgid "Copy Video Address"
+msgstr "Video Adresini Kopyala"
+
+# from: WebKitGTK
+msgid "Cu_t"
+msgstr "Kes"
+
+# from: WebKitGTK
+msgid "Cursive font family"
+msgstr "Bitişik el yazısı yazı tipi ailesi"
+
+# from: WebKitGTK
+msgid "Date Modified"
+msgstr "Değişim Tarihi"
+
+# from: WebKitGTK
+msgctxt "Day label in date picker"
+msgid "DAY"
+msgstr "GÜN"
+
+# from: WebKitGTK
+msgid "Default"
+msgstr "Öntanımlı"
+
+# from: Gnumeric
+msgid "Default Font Size"
+msgstr "Öntanımlı Yazıtipi Yüksekliği"
+
+# from: WebKitGTK
+msgid "Default charset"
+msgstr "Öntanımlı karakter kümesi"
+
+# from: WebKitGTK
+msgid "Default font family"
+msgstr "Öntanımlı yazı tipi ailesi"
+
+# from: WebKitGTK
+msgid "Default font size"
+msgstr "Öntanımlı yazı tipi boyutu"
+
+# from: WebKitGTK
+msgid "Default monospace font size"
+msgstr "Öntanımlı eşaralıklı yazı tipi boyutu"
+
+# from: Firefox
+msgid "Destination"
+msgstr "Hedef"
+
+# from: WebKitGTK
+msgid "Details"
+msgstr "Ayrıntılar"
+
+# from: WebKitGTK
+msgid "Disable web security"
+msgstr "Web güvenliğini devre dışı bırak"
+
+# from: Xfce thunar
+msgid "Display Name"
+msgstr "Ekran Adı"
+
+# from: WebKitGTK
+msgid "Donate with Apple Pay"
+msgstr "Apple Pay ile bağış yap"
+
+# from: GNOME Settings
+msgid "Done"
+msgstr "Bitti"
+
+# from: WebKitGTK
+msgid "Download Image"
+msgstr "Resmi İndir"
+
+# from: WebKitGTK
+msgid "Download _Audio"
+msgstr "Sesi İndir"
+
+# from: WebKitGTK
+msgid "Download _Video"
+msgstr "Videoyu İndir"
+
+# from: WebKitGTK
+msgid "Draw compositing indicators"
+msgstr "Kompozisyon belirteçlerini çiz"
+
+# from: WebKitGTK
+msgid "Enable 2D canvas acceleration"
+msgstr "2B tuval hızlandırmayı etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable Caret Browsing"
+msgstr "Klavyeyle Gözatma'yı Etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable DNS prefetching"
+msgstr "DNS önyüklemeyi etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable EncryptedMedia"
+msgstr "EncryptedMedia Etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable Fullscreen"
+msgstr "Tam Ekranı Etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable HTML5 database"
+msgstr "HTML5 veritabanını etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable HTML5 local storage"
+msgstr "HTML5 yerel depolamayı etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable Java"
+msgstr "Java'yı Etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable JavaScript"
+msgstr "JavaScript'i Etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable JavaScript Markup"
+msgstr "JavaScript İşaretlemeyi Etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable JavaScript in document markup."
+msgstr "Belge işaretlemede JavaScript'i etkinleştir."
+
+# from: WebKitGTK
+msgid "Enable JavaScript."
+msgstr "JavaScript'i Etkinleştir."
+
+# from: WebKitGTK
+msgid "Enable MediaCapabilities"
+msgstr "MediaCapabilities'i etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable MediaSource"
+msgstr "MediaSource'u Etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable MediaStream"
+msgstr "MediaStream'i Etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable Site Specific Quirks"
+msgstr "Siteye Özgü Özellikleri Etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable Spatial Navigation"
+msgstr "Uzamsal Gezinmeyi Etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable WebAudio"
+msgstr "WebAudio'yu Etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable WebGL"
+msgstr "WebGL Etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable WebRTC"
+msgstr "WebRTC Etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable XSS auditor"
+msgstr "XSS denetimini etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable accelerated 2D canvas"
+msgstr "Hızlandırılmış 2B tuvali etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable back-forward navigation gestures"
+msgstr "Geri-ileri gezinme hareketlerini etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable developer extras"
+msgstr "Geliştirici ekstralarını etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable embedded plugin objects."
+msgstr "Gömülü eklenti nesnelerini etkinleştir."
+
+# from: WebKitGTK
+msgid "Enable frame flattening"
+msgstr "Çerçeve düzleştirmeyi etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable hyperlink auditing"
+msgstr "Bağ denetimini etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable media"
+msgstr "Ortamı etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable mock capture devices"
+msgstr "Sahte yakalama aygıtını etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable offline web application cache"
+msgstr "Çevrim dışı web uygulama önbelleğini etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable page cache"
+msgstr "Sayfa önbelleğini etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable plugins"
+msgstr "Eklentileri etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable private browsing"
+msgstr "Gizli gezinmeyi etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable resizable text areas"
+msgstr "Yeniden boyutlandırılabilir metin alanlarını etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable smooth scrolling"
+msgstr "Yumuşak kaydırmayı etkinleştir"
+
+# from: WebKitGTK
+msgid "Enable tabs to links"
+msgstr "Bağlantı sekmelerini etkinleştir"
+
+# from: GTK 3
+msgid "Enabled"
+msgstr "Etkin"
+
+# from: WebKitGTK
+msgid "Enables the site-specific compatibility workarounds"
+msgstr "Siteye özgü uyumluluk çözümlerini etkinleştirir"
+
+# from: LibreOffice
+msgid "Encoding"
+msgstr "Kodlama"
+
+# from: WebKitGTK
+msgid "Enter Full Screen"
+msgstr "Tam Ekrana Geç"
+
+# from: WebKitGTK
+msgid "Enter a URL"
+msgstr "URL girin"
+
+# from: WebKitGTK
+msgid "Enter a number"
+msgstr "Bir sayı girin"
+
+# from: WebKitGTK
+msgid "Enter a valid value"
+msgstr "Geçerli bir değer girin"
+
+# from: WebKitGTK
+msgid "Enter an email address"
+msgstr "E-posta adresi girin"
+
+# from: WebKitGTK
+msgid "Error handling synchronous load with custom protocol"
+msgstr "Özel bağlantı kuralıyla eşzamanlı yük işlenirken hata oluştu"
+
+# from: WebKitGTK
+msgid "Error opening %s: %s"
+msgstr "%s açılırken hata: %s"
+
+# from: WebKitGTK
+msgid "Failed to connect to geolocation service"
+msgstr "Coğrafi konum hizmetine bağlanamadı"
+
+# from: WebKitGTK
+msgid "Failed to create texture"
+msgstr "Doku oluşturulamadı"
+
+# from: WebKitGTK
+msgid "Failed to determine position from geolocation service"
+msgstr "Coğrafi konum hizmetinden konum belirlenemedi"
+
+# from: WebKitGTK
+msgid "Fantasy font family"
+msgstr "Fantezi yazı tipi ailesi"
+
+# from: WebKitGTK
+msgid "Favicons database not initialized yet"
+msgstr "Site simgesi veri tabanı henüz ilklendirilmedi"
+
+# from: WebKitGTK
+msgid "File does not exist"
+msgstr "Dosya yok"
+
+# from: WebKitGTK
+msgid "Fill out this field"
+msgstr "Bu alanı doldur"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "Bayraklar"
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "Yeme ve İçme"
+
+# from: WebKitGTK
+msgid "Frame load interrupted"
+msgstr "Çerçeve yükleme kesintiye uğradı"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "Tam Ekran"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Geometri"
+
+# from: WebKitGTK
+msgid "Go"
+msgstr "Git"
+
+# from: WebKitGTK
+msgid "HTML content"
+msgstr "HTML içeriği"
+
+# from: WebKitGTK
+msgid "HTTPS Upgrade redirect loop detected"
+msgstr "HTTPS Yükseltme yönlendirme döngüsü algılandı"
+
+# from: WebKitGTK
+msgid "Hardware Acceleration Policy"
+msgstr "Donanım Hızlandırma İlkesi"
+
+# from: GNOME libadwaita
+msgid "Height"
+msgstr "Yükseklik"
+
+# from: WebKitGTK
+msgid "Hide"
+msgstr "Gizle"
+
+# from: WebKitGTK
+msgid "Hide Controls"
+msgstr "Denetimleri Gizle"
+
+# from: GNOME Settings
+msgid "Host"
+msgstr "Ana Makine"
+
+# from: GTK 3
+msgid "ID"
+msgstr "Kimlik"
+
+# from: WebKitGTK
+msgid "Ignore _Grammar"
+msgstr "Dilbilgisini Yoksay"
+
+# from: WebKitGTK
+msgid "Input _Methods"
+msgstr "Giriş Yöntemleri"
+
+# from: WebKitGTK
+msgid "Insert _Emoji"
+msgstr "Emoji Ekle"
+
+# from: WebKitGTK
+msgid "Inspect _Element"
+msgstr "Ögeyi İncele"
+
+# from: WebKitGTK
+msgid "Invalid Password"
+msgstr "Geçersiz Parola"
+
+# from: WebKitGTK
+msgid "Invalid page range"
+msgstr "Geçersiz sayfa aralığı"
+
+# from: WebKitGTK
+msgid "Invalid value"
+msgstr "Geçersiz değer"
+
+# from: WebKitGTK
+msgid "JSC Options"
+msgstr "JSC Seçenekleri"
+
+# from: WebKitGTK
+msgid "JavaScript can access clipboard"
+msgstr "JavaScript panoya erişebilir"
+
+# from: WebKitGTK
+msgid "JavaScript can open windows automatically"
+msgstr "JavaScript otomatik olarak pencereleri açabilir"
+
+# from: WebKitGTK
+msgid "LRE Left-to-right _embedding"
+msgstr "LRE Soldan-sağa katıştırma"
+
+# from: WebKitGTK
+msgid "LRM _Left-to-right mark"
+msgstr "LRM Soldan-sağa işareti"
+
+# from: WebKitGTK
+msgid "LRO Left-to-right _override"
+msgstr "LRO Soldan-sağa geçersiz kılma"
+
+# from: WebKitGTK
+msgctxt "Label text to be used if plugin is blocked by a page's Content Security Policy"
+msgid "Blocked Plug-in"
+msgstr "Engellenmiş Eklendi"
+
+# from: WebKitGTK
+msgctxt "Label text to be used when a plug-in was blocked from loading because it was too small"
+msgid "Plug-In too small"
+msgstr "Eklenti çok küçük"
+
+# from: WebKitGTK
+msgctxt "Label text to be used when an insecure plug-in version was blocked from loading"
+msgid "Blocked Plug-in"
+msgstr "Engellenmiş Eklendi"
+
+# from: WebKitGTK
+msgctxt "Label text to be used when an unsupported plug-in was blocked from loading"
+msgid "Unsupported Plug-in"
+msgstr "Desteklenmeyen Eklendi"
+
+# from: WebKitGTK
+msgid "Leave Page"
+msgstr "Sayfadan Ayrıl"
+
+# from: WebKitGTK
+msgid "Left to Right"
+msgstr "Soldan Sağa"
+
+# from: WebKitGTK
+msgid "List of media content types requiring hardware support."
+msgstr "Donanım desteği gerektiren ortam içeriği türlerinin listesi."
+
+# from: WebKitGTK
+msgid "Live Broadcast"
+msgstr "Canlı Yayın"
+
+# from: WebKitGTK
+msgid "Load icons ignoring image load setting"
+msgstr "Simgeleri resim yükleme ayalarını göz ardı ederek yükle"
+
+# from: WebKitGTK
+msgid "Load images automatically."
+msgstr "Resimleri otomatik olarak yükle."
+
+# from: WebKitGTK
+msgid "Load request cancelled"
+msgstr "Yükleme isteği iptal edildi"
+
+# from: WebKitGTK
+msgid "Loading..."
+msgstr "Yükleniyor…"
+
+# from: WebKitGTK
+msgid "Loading…"
+msgstr "Yükleniyor…"
+
+# from: WebKitGTK
+msgid "Local documents on your computer"
+msgstr "Bilgisayarınızdaki yerel belgeler"
+
+# from: WebKitGTK
+msgid "Local files"
+msgstr "Yerel dosyalar"
+
+# from: WebKitGTK
+msgid "Loop"
+msgstr "Döngü"
+
+# from: Xfce thunar
+msgid "MIME Type"
+msgstr "MIME Türü"
+
+# from: WebKitGTK
+msgid "Match the requested format"
+msgstr "İstenen biçimi eşleştir"
+
+# from: WebKitGTK
+msgid "Math font family"
+msgstr "Matematik yazı tipi ailesi"
+
+# from: WebKitGTK
+msgid "Media content types requiring hardware support"
+msgstr "Donanım desteği gerektiren ortam içerik türleri"
+
+# from: WebKitGTK
+msgid "Media playback allows inline"
+msgstr "Ortam yürütme satıriçine izin verir"
+
+# from: WebKitGTK
+msgid "Media playback requires user gesture"
+msgstr "Ortam yürütmesi kullanıcı hareketi gerektirir"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
+# from: WebKitGTK
+msgctxt "Menu item label for automatic track selection behavior."
+msgid "Auto (Recommended)"
+msgstr "Otomatik (Önerilen)"
+
+# from: LibreOffice
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Otomatik"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Kapalı"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Kapalı"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Açık"
+
+# from: WebKitGTK
+msgid "Message %s was not handled"
+msgstr "%s iletisi işlenmedi"
+
+# from: WebKitGTK
+msgid "Minimum font size"
+msgstr "En küçük yazı tipi boyutu"
+
+# from: WebKitGTK
+msgid "Missing Plug-in"
+msgstr "Eksik Eklenti"
+
+# from: WebKitGTK
+msgid "Monospace font family"
+msgstr "Eş aralıklı yazı tipi ailesi"
+
+# from: WebKitGTK
+msgctxt "Month label in date picker"
+msgid "MONTH"
+msgstr "AY"
+
+# from: WebKitGTK
+msgid "Name"
+msgstr "Ad"
+
+# from: WebKitGTK
+msgid "Navigation failed because the request was for an HTTP URL with HTTPS-Only enabled"
+msgstr "Gezinti, istek HTTPS-Sadece etkinleştirilmiş bir HTTP URL'si olduğundan başarısız oldu"
+
+# from: WebKitGTK
+msgid "No Guesses Found"
+msgstr "Hiçbir Tahmin Bulunamadı"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "Hiçbir Sonuç Bulunamadı"
+
+# from: WebKitGTK
+msgid "No recent searches"
+msgstr "Son aramalar boş"
+
+# from: WebKitGTK
+msgid "Not allowed to use restricted network port"
+msgstr "Sınırlı ağ bağlantı noktası kullanmaya izin verilmiyor"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Nesneler"
+
+# from: WebKitGTK
+msgid "Off"
+msgstr "Kapalı"
+
+# from: WebKitGTK
+msgid "Open Link in New _Window"
+msgstr "Bağlantıyı Yeni Pencerede Aç"
+
+# from: WebKitGTK
+msgid "Open _Audio in New Window"
+msgstr "Sesi Yeni Pencerede Aç"
+
+# from: WebKitGTK
+msgid "Open _Frame in New Window"
+msgstr "Çerçeveyi Yeni Pencerede Aç"
+
+# from: WebKitGTK
+msgid "Open _Image in New Window"
+msgstr "Resmi Yeni Pencerede Aç"
+
+# from: WebKitGTK
+msgid "Open _Video in New Window"
+msgstr "Videoyu Yeni Pencerede Aç"
+
+# from: WebKitGTK
+msgid "Operation was cancelled"
+msgstr "İşlem iptal edildi"
+
+# from: WebKitGTK
+msgid "Order with Apple Pay"
+msgstr "Apple Pay ile sipariş ver"
+
+# from: WebKitGTK
+msgid "PANORAMA"
+msgstr "PANORAMA"
+
+# from: WebKitGTK
+msgid "PDF _Pop directional formatting"
+msgstr "PDF Pop yönlü biçimlendirme"
+
+# from: WebKitGTK
+msgid "Page %s does not have a favicon"
+msgstr "%s sayfası bir site simgesine sahip değil"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Sayfa Ayarı"
+
+# from: WebKitGTK
+msgid "Paragraph Direction"
+msgstr "Paragraf Yönü"
+
+# from: Gnumeric
+msgid "Parameters"
+msgstr "Parametreler"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Parola:"
+
+# from: WebKitGTK
+msgid "Paste As Plain _Text"
+msgstr "Düz Metin Olarak Yapıştır"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Yol"
+
+# from: WebKitGTK
+msgid "Pause"
+msgstr "Duraklat"
+
+# from: WebKitGTK
+msgid "Pause All Animations"
+msgstr "Tüm Canlandırmaları Duraklat"
+
+# from: WebKitGTK
+msgid "Pause Animation"
+msgstr "Canlandırmayı Durdur"
+
+# from: WebKitGTK
+msgid "Pictograph font family"
+msgstr "Piktogram yazı tipi ailesi"
+
+# from: WebKitGTK
+msgid "Play"
+msgstr "Oynat"
+
+# from: WebKitGTK
+msgid "Play All Animations"
+msgstr "Tüm Canlandırmaları Oynat"
+
+# from: WebKitGTK
+msgid "Play Animation"
+msgstr "Canlandırmayı Oynat"
+
+# from: WebKitGTK
+msgid "Play movie in full screen mode"
+msgstr "Filmi tam ekran kipinde oynat"
+
+# from: WebKitGTK
+msgid "Please enter the password below."
+msgstr "Lütfen parolayı aşağıya giriniz."
+
+# from: WebKitGTK
+msgid "Plug-in Failure"
+msgstr "Eklenti Hatası"
+
+# from: WebKitGTK
+msgid "Plug-in handled load"
+msgstr "Eklenti yükü ele aldı"
+
+# from: GNOME Settings
+msgid "Port"
+msgstr "Bağlantı Noktası"
+
+# from: WebKitGTK
+msgid "Portable Document Format"
+msgstr "Taşınabilir Belge Biçimi"
+
+# from: WebKitGTK
+msgid "Print Backgrounds"
+msgstr "Arka Planlarını Yazdır"
+
+# from: WebKitGTK
+msgid "Print Web Page"
+msgstr "Web Sayfasını Yazdır"
+
+# from: WebKitGTK
+msgid "Printer not found"
+msgstr "Yazıcı bulunamadı"
+
+# from: LibreOffice
+msgid "Progress"
+msgstr "İlerleme"
+
+# from: WebKitGTK
+msgid "Proofread"
+msgstr "Denetlendi"
+
+# from: WebKitGTK
+msgid "RLE Right-to-left e_mbedding"
+msgstr "RLE Sağdan-sola katıştırma"
+
+# from: WebKitGTK
+msgid "RLM _Right-to-left mark"
+msgstr "RLM Sağdan-sola işareti"
+
+# from: WebKitGTK
+msgid "RLO Right-to-left o_verride"
+msgstr "RLO Sağdan-sola geçersiz kılma"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Son"
+
+# from: WebKitGTK
+msgid "Recent Searches"
+msgstr "Son Aramalar"
+
+# from: Firefox
+msgid "Recent searches"
+msgstr "Son aramalar"
+
+# from: WebKitGTK
+msgid "Reload with Apple Pay"
+msgstr "Apple Pay ile yeniden yükle"
+
+# from: WebKitGTK
+msgid "Rent with Apple Pay"
+msgstr "Apple Pay ile kirala"
+
+# from: WebKitGTK
+msgid "Required print backend is not available"
+msgstr "Gerekli yazdırma arka ucu kullanılabilir değil"
+
+# from: WebKitGTK
+msgid "Reset"
+msgstr "Sıfırla"
+
+# from: WebKitGTK
+msgid "Rewrite"
+msgstr "Yeniden yaz"
+
+# from: WebKitGTK
+msgid "Right to Left"
+msgstr "Sağdan Sola"
+
+# from: WebKitGTK
+msgid "SPATIAL"
+msgstr "MEKANSAL"
+
+# from: WebKitGTK
+msgid "Sa_ve Image As"
+msgstr "Resmi Farklı Kaydet"
+
+# from: WebKitGTK
+msgid "Sans-serif font family"
+msgstr "Çıkıntısız (motifsiz) yazı tipi ailesi"
+
+# from: WebKitGTK
+msgid "Search"
+msgstr "Arama"
+
+# from: WebKitGTK
+msgid "Select Color"
+msgstr "Renk Seç"
+
+# from: WebKitGTK
+msgid "Select File"
+msgstr "Dosya Seç"
+
+# from: WebKitGTK
+msgid "Select Files"
+msgstr "Dosyaları Seç"
+
+# from: WebKitGTK
+msgid "Select _All"
+msgstr "Tümünü Seç"
+
+# from: WebKitGTK
+msgid "Select a file"
+msgstr "Dosya seç"
+
+# from: WebKitGTK
+msgid "Select an item in the list"
+msgstr "Listeden bir öge seçin"
+
+# from: WebKitGTK
+msgid "Select one of these options"
+msgstr "Bu seçeneklerden birini seç"
+
+# from: WebKitGTK
+msgid "Select this checkbox"
+msgstr "Bu onay kutusunu seç"
+
+# from: WebKitGTK
+msgid "Selection Direction"
+msgstr "Seçim Yönü"
+
+# from: WebKitGTK
+msgid "Serif font family"
+msgstr "Çıkıntılı (motifli) yazı tipi ailesi"
+
+# from: WebKitGTK
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Ayarla"
+
+# from: WebKitGTK
+msgid "Set up with Apple Pay"
+msgstr "Apple Pay ile kur"
+
+# from: Geany
+msgid "Settings"
+msgstr "Ayarlar"
+
+# from: WebKitGTK
+msgid "Show Controls"
+msgstr "Denetimleri Göster"
+
+# from: WebKitGTK
+msgid "Show JSC Options"
+msgstr "JSC Seçeneklerini Göster"
+
+# from: WebKitGTK
+msgid "Show Media Statistics"
+msgstr "Ortam İstatistiklerini Göster"
+
+# from: WebKitGTK
+msgid "Show Writing Tools"
+msgstr "Yazım Araçlarını Göster"
+
+# from: WebKitGTK
+msgid "Size"
+msgstr "Boyut"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "Gülen Yüzler ve İnsanlar"
+
+# from: WebKitGTK
+msgid "Spelling and _Grammar"
+msgstr "Yazım Denetimi ve Dilbilgisi"
+
+# from: GTK 3
+msgid "Status"
+msgstr "Durum"
+
+# from: WebKitGTK
+msgid "Stay on Page"
+msgstr "Sayfada Kal"
+
+# from: WebKitGTK
+msgid "Strong Password"
+msgstr "Güçlü Parola"
+
+# from: WebKitGTK
+msgid "Submit"
+msgstr "Gönder"
+
+# from: WebKitGTK
+msgid "Subscribe with Apple Pay"
+msgstr "Apple Pay ile abone ol"
+
+# from: WebKitGTK
+msgid "Summarize"
+msgstr "Özetle"
+
+# from: WebKitGTK
+msgid "Support with Apple Pay"
+msgstr "Apple Pay ile destekle"
+
+# from: WebKitGTK
+msgid "Switch Video to _Fullscreen"
+msgstr "Tam Ekrana Geçiş Yap"
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "Simgeler"
+
+# from: WebKitGTK
+msgid "Tap this switch"
+msgstr "Bu düğmeye dokunun"
+
+# from: WebKitGTK
+msgid "The URL can’t be shown"
+msgstr "URL gösterilemiyor"
+
+# from: WebKitGTK
+msgid "The URL was blocked by a content blocker"
+msgstr "URL, İçerik engelleyici tarafından engellendi"
+
+# from: WebKitGTK
+msgid "The URL was blocked by a content filter"
+msgstr "URL, içerik süzgeci tarafından engellendi"
+
+# from: WebKitGTK
+msgid "The URL was blocked by device restrictions"
+msgstr "URL, aygıt kısıtlamaları nedeniyle engellendi"
+
+# from: WebKitGTK
+msgid "The default font size used to display monospace text."
+msgstr "Eşaralıklı metinleri görüntelemek için kullanılan öntanımlı yazı tipi boyutu."
+
+# from: WebKitGTK
+msgid "The default font size used to display text."
+msgstr "Metin görüntelemek için kullanılan öntanımlı yazı tipi boyutu."
+
+# from: WebKitGTK
+msgid "The default text charset used when interpreting content with unspecified charset."
+msgstr "Karakter kümesi belirsiz içeriği yorumlarken kullanılan öntanımlı metin karakter kümesi."
+
+# from: WebKitGTK
+msgid "The font family to use as the default for content that does not specify a font."
+msgstr "Yazı tipi belirtmeyen içerikler için kullanılacak öntanımlı yazı tipi ailesi."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using cursive font."
+msgstr "El yazısı yazı tipi kullanan içerikler için kullanılacak öntanımlı yazı tipi ailesi."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using fantasy font."
+msgstr "Fantezi yazı tipi kullanan içerikler için kullanılacak öntanımlı yazı tipi ailesi."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using math font."
+msgstr "Matematik yazı tipi kullanan içerikler için kullanılacak öntanımlı yazı tipi ailesi."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using monospace font."
+msgstr "Eş aralıklı yazı tipi kullanan içerikler için kullanılacak öntanımlı yazı tipi ailesi."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using pictograph font."
+msgstr "Piktogram yazı tipi kullanan içerikler için kullanılacak öntanımlı yazı tipi ailesi."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using sans-serif font."
+msgstr "Çıkıntısız (motifsiz) yazı tipi kullanan içerikler için öntanımlı yazı tipi ailesi."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using serif font."
+msgstr "Çıkıntılı (motifli) yazı tipi kullanan içerikler için kullanılacak öntanımlı yazı tipi ailesi."
+
+# from: WebKitGTK
+msgid "The minimum font size used to display text."
+msgstr "Metin görüntülemek için kullanılan en küçük yazı tipi boyutu."
+
+# from: WebKitGTK
+msgid "The policy to decide how to enable and disable hardware acceleration"
+msgstr "Donanım hızlandırmanın nasıl etkinleştirilip devre dışı bırakılacağına karar veren politika"
+
+# from: WebKitGTK
+msgid "The site says: “%s”"
+msgstr "Site diyor ki: “%s”"
+
+# from: WebKitGTK
+msgid "The user agent string"
+msgstr "Kullanıcı aracısı dizgesi"
+
+# from: WebKitGTK
+msgid "There was an error creating the snapshot"
+msgstr "Anlık görüntü oluşturulurken bir hata oluştu"
+
+# from: WebKitGTK
+msgid "This document is password protected."
+msgstr "Bu belge parola korumalıdır."
+
+# from: WebKitGTK
+msgid "This is a searchable index. Enter search keywords: "
+msgstr "Bu aranabilir bir dizindir. Arama için anahtar sözcükleri girin: "
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "Zaman:"
+
+# from: WebKitGTK
+msgid "Tip with Apple Pay"
+msgstr "Apple Pay ile bahşiş ver"
+
+# from: Xfce xfwm4
+msgid "Title"
+msgstr "Başlık"
+
+# from: WebKitGTK
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "Tamam"
+
+# from: WebKitGTK
+msgid "Toggle Media _Loop Playback"
+msgstr "Medyayı Tekrarlı Oynatmayı Aç/Kapat"
+
+# from: WebKitGTK
+msgid "Top up with Apple Pay"
+msgstr "Apple Pay ile yükleme yap"
+
+# from: Xfce xfdesktop
+msgid "Transparent"
+msgstr "Saydam"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "Seyahat ve Yerler"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "Farklı bir arama deneyin"
+
+# from: WebKitGTK
+msgid "URL field"
+msgstr "URL alanı"
+
+# from: WebKitGTK
+msgid "Unacceptable TLS certificate"
+msgstr "Kabul edilemez TLS sertifikası"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Sola Hizala"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Sağa Hizala"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Kalın"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Ortala"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Change Attributes"
+msgstr "Öznitelikleri Değiştir"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Convert to Ordered List"
+msgstr "Sıralı Listeye Dönüştür"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Convert to Unordered List"
+msgstr "Sırasız Listeye Dönüştür"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Bağlantı Oluştur"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Kes"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Sil"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Dictation"
+msgstr "İmla"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "Sürükle"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Biçimlendirme"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Girinti"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Insert List"
+msgstr "Liste Ekle"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Eğik"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "İki Yana Yasla"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Loosen Kerning"
+msgstr "Karakter Aralığını Gevşet"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Lower Baseline"
+msgstr "Taban Çizgisini Alçalt"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Outdent"
+msgstr "Ters Girinti"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Anahat"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Yapıştır"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Paste Font"
+msgstr "Yazı Tipini Yapıştır"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Paste Ruler"
+msgstr "Cetveli Yapıştır"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Raise Baseline"
+msgstr "Taban Çizgisini Yükselt"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Remove Background"
+msgstr "Arka Planı Kaldı"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Arka Plan Rengi Ayarla"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Set Color"
+msgstr "Renk Ayarla"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Set Font"
+msgstr "Yazı Tipi Ayarla"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Set Traditional Character Shape"
+msgstr "Geleneksel Karakter Şekillerini Ayarla"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Set Writing Direction"
+msgstr "Yazım Yönünü Ayarla"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "StrikeThrough"
+msgstr "Üstü Çizili"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Alt Simge"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Üst Simge"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Tighten Kerning"
+msgstr "Karakter Aralığını Sıkılaştır"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Turn Off Kerning"
+msgstr "Karakter Aralığını Kapat"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Turn Off Ligatures"
+msgstr "Bağlamaları Kapat"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Yazım"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Altı çizili"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "Bağlantıyı Kaldır"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Unscript"
+msgstr "Yazıyı Kaldır"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Use All Ligatures"
+msgstr "Tüm Bağlamaları Kullan"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Use Standard Kerning"
+msgstr "Standart Karakter Aralığı Kullan"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Use Standard Ligatures"
+msgstr "Standart Bağlamaları Kullan"
+
+# from: WebKitGTK
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
+# from: WebKitGTK
+msgid "Unknown favicon for page %s"
+msgstr "%s sayfası için bilinmeyen site simgesi"
+
+# from: WebKitGTK
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
+# from: WebKitGTK
+msgid "Used to encrypt WebCrypto keys in persistent storage, such as IndexedDB"
+msgstr "IndexedDB gibi kalıcı depolamada WebCrypto anahtarlarını şifrelemek için kullanılır"
+
+# from: LibreOffice
+msgid "User Agent"
+msgstr "Kullanıcı Aracı"
+
+# from: WebKitGTK
+msgid "User agent string"
+msgstr "Kullanıcı aracısı dizgesi"
+
+# from: WebKitGTK
+msgid "User cancelled the download"
+msgstr "Kullanıcı indirmeyi iptal etti"
+
+# from: GTK 3
+msgid "Username:"
+msgstr "Kullanıcı Adı:"
+
+# from: GNOME Settings
+msgid "Valid"
+msgstr "Geçerli"
+
+# from: WebKitGTK
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Tam Ekrandan Çık"
+
+# from: WebKitGTK
+msgid "View Immersive"
+msgstr "Sürükleyici Görüntüle"
+
+# from: WebKitGTK
+msgid "View Spatial"
+msgstr "Mekansal Görüntüle"
+
+# from: WebKitGTK
+msgid "Web Inspector"
+msgstr "Web Denetçisi"
+
+# from: WebKitGTK
+msgid "WebKitGTK password"
+msgstr "WebKitGTK parolası"
+
+# from: WebKitGTK
+msgid "WebRTC UDP ports range"
+msgstr "WebRTC UDP bağlantı noktası erimi"
+
+# from: WebKitGTK
+msgid "WebRTC UDP ports range, the format is min-port:max-port"
+msgstr "WebRTC UDP bağlantı noktası erimi, biçim en küçük port:en büyük port şeklinde olmalıdır"
+
+# from: WebKitGTK
+msgid "Website running in fullscreen mode"
+msgstr "Tam ekran kipinde çalışan web sitesi"
+
+# from: WebKitGTK
+msgid "Whether <a ping> should be able to send pings."
+msgstr "<a ping>'in ping gönderme durumu."
+
+# from: WebKitGTK
+msgid "Whether EncryptedMedia should be enabled."
+msgstr "EncryptedMedia'nın etkinleştirilme durumu."
+
+# from: WebKitGTK
+msgid "Whether Java support should be enabled."
+msgstr "Java desteğinin etkinleştirilme durumu."
+
+# from: WebKitGTK
+msgid "Whether JavaScript can access Clipboard"
+msgstr "JavaScript'in Panoya erişme durumu"
+
+# from: WebKitGTK
+msgid "Whether JavaScript can open windows automatically."
+msgstr "JavaScript'in otomatik olarak penceleri açma durumu."
+
+# from: WebKitGTK
+msgid "Whether MediaCapabilities should be enabled."
+msgstr "MediaCapabilities'ın etkinleştirilme durumu."
+
+# from: WebKitGTK
+msgid "Whether MediaSource should be enabled."
+msgstr "MediaSource'un etkinleştirilme durumu."
+
+# from: WebKitGTK
+msgid "Whether MediaStream content should be handled"
+msgstr "MediaStream içeriğinin işlenme durumu"
+
+# from: WebKitGTK
+msgid "Whether WebAudio content should be handled"
+msgstr "WebAudio içeriğinin ele alınma durumu"
+
+# from: WebKitGTK
+msgid "Whether WebGL content should be rendered"
+msgstr "WebGL içeriğinin ekranda  durumu"
+
+# from: WebKitGTK
+msgid "Whether WebRTC content should be handled"
+msgstr "WebRTC içeriğinin ele alınma durumu"
+
+# from: WebKitGTK
+msgid "Whether background images should be drawn during printing"
+msgstr "Arka plan resimlerinin yazdırma sırasında gösterilme durumu"
+
+# from: WebKitGTK
+msgid "Whether file access is allowed from file URLs."
+msgstr "Dosya adreslerinden (URL) dosya erişimine izin verilme durumu."
+
+# from: WebKitGTK
+msgid "Whether horizontal swipe gesture will trigger back-forward navigation"
+msgstr "Yatay kaydırma hareketinin ileri-geri gezinmeyi tetikleme durumu"
+
+# from: WebKitGTK
+msgid "Whether it is possible to create modal dialogs"
+msgstr "Kalıcı iletişim pencerelerinin oluşturulabilme durumu"
+
+# from: WebKitGTK
+msgid "Whether media content should be handled"
+msgstr "Ortam içeriğinin işlenme durumu"
+
+# from: WebKitGTK
+msgid "Whether media playback allows inline"
+msgstr "Ortam yürütmenin satıriçine izin verme durumu"
+
+# from: WebKitGTK
+msgid "Whether media playback requires user gesture"
+msgstr "Ortam yürütmesinin kullanıcı hareketi gerektirme durumu"
+
+# from: WebKitGTK
+msgid "Whether or not top frame navigation is allowed to data URLs"
+msgstr "Veri URL'leri için üst çerçeve gezintisine izin verilme durumu"
+
+# from: WebKitGTK
+msgid "Whether or not universal access is allowed from the context of file scheme URLs"
+msgstr "Dosya şema URL'lerinin bağlamından evrensel erişime izin verilme durumu"
+
+# from: WebKitGTK
+msgid "Whether the page cache should be used"
+msgstr "Sayfa önbelleğinin kullanılma durumu"
+
+# from: WebKitGTK
+msgid "Whether to draw compositing borders and repaint counters"
+msgstr "Kompozisyon kenarlıklarının çizilmesi ve sayaçların yeniden boyanması durumu"
+
+# from: WebKitGTK
+msgid "Whether to enable 2D canvas acceleration"
+msgstr "2B tuval hızlandırmanın etkinleştirilme durumu"
+
+# from: WebKitGTK
+msgid "Whether to enable DNS prefetching"
+msgstr "DNS önyüklemenin etkinleştirilme durumu"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 Local Storage support."
+msgstr "HTML5 yerel depolama desteğinin etkinleştirilme durumu."
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 database support."
+msgstr "HTML5 veri tabanı desteğinin etkinleştirilme durumu."
+
+# from: WebKitGTK
+msgid "Whether to enable Spatial Navigation support."
+msgstr "Uzamsal Gezinme desteğinin etkinleştirilme durumu."
+
+# from: WebKitGTK
+msgid "Whether to enable accelerated 2D canvas"
+msgstr "Hızlandırılmış 2B tuvalin etkinleştirilme durumu"
+
+# from: WebKitGTK
+msgid "Whether to enable accessibility enhanced keyboard navigation"
+msgstr "Gelişmiş erişilebilirlik klavye gezintisinin etkinleştirilme durumu"
+
+# from: WebKitGTK
+msgid "Whether to enable developer extras"
+msgstr "Geliştirici ekstralarının etkinleştirilme durumu"
+
+# from: WebKitGTK
+msgid "Whether to enable frame flattening."
+msgstr "Çerçeve düzleştirmenin etkinleştirilme durumu."
+
+# from: WebKitGTK
+msgid "Whether to enable offline web application cache."
+msgstr "Çevrim dışı web uygulama önbelleğinin etkinleştirilme durumu."
+
+# from: WebKitGTK
+msgid "Whether to enable private browsing"
+msgstr "Gizli gezinmenin etkinleştirilme durumu"
+
+# from: WebKitGTK
+msgid "Whether to enable resizable text areas"
+msgstr "Yeniden boyutlandırılabilir metin alanlarının etkinleştirilme durumu"
+
+# from: WebKitGTK
+msgid "Whether to enable smooth scrolling"
+msgstr "Yumuşak kaydırmanın etkinleştirilme durumu"
+
+# from: WebKitGTK
+msgid "Whether to enable tabs to links"
+msgstr "Bağlantı sekmelerinin etkinleştirilme durumu"
+
+# from: WebKitGTK
+msgid "Whether to enable the Javascript Fullscreen API"
+msgstr "Javascript Tam Ekran API'ının etkinleştirilme durumu"
+
+# from: WebKitGTK
+msgid "Whether to enable the XSS auditor."
+msgstr "XSS denetiminin etkinleştirilme durumu."
+
+# from: WebKitGTK
+msgid "Whether to load site icons ignoring image load setting."
+msgstr "Resim yükleme ayarını yok sayarak site simgelerini yüklenme durumu."
+
+# from: WebKitGTK
+msgid "Whether to write console messages on stdout"
+msgstr "Uçbirim iletilerinin standart çıkış birimi üzerinde yazılma durumu"
+
+# from: WebKitGTK
+msgid "Whether we expose mock capture devices or not"
+msgstr "Sahte yakalama aygıtının gösterilme durumu"
+
+# from: WebKitGTK
+msgid "Whether web security should be disabled."
+msgstr "Web güvenliğinin devre dışı bırakılma durumu."
+
+# from: WebKitGTK
+msgid "Whether zoom level of web view changes only the text size"
+msgstr "Web görünümünün yakınlaştırma düzeyinin sadece metin boyutunu değiştirme durumu"
+
+# from: GTK 3
+msgid "Width"
+msgstr "Genişlik"
+
+# from: WebKitGTK
+msgid "Write console messages on stdout"
+msgstr "Uçbirim (konsol) iletilerini standart çıkışa yaz"
+
+# from: WebKitGTK
+msgid "Writing Tools"
+msgstr "Yazım Araçları"
+
+# from: WebKitGTK
+msgctxt "Year label in date picker"
+msgid "YEAR"
+msgstr "YIL"
+
+# from: WebKitGTK
+msgid "ZWJ Zero width _joiner"
+msgstr "ZWJ Sıfır genişlikli birleştirici"
+
+# from: WebKitGTK
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "ZWNJ Sıfır genişlikli ayırıcı"
+
+# from: WebKitGTK
+msgid "ZWS _Zero width space"
+msgstr "ZWS Sıfır genişlikli boşluk"
+
+# from: WebKitGTK
+msgid "Zoom Text Only"
+msgstr "Yalnızca Metni Yakınlaştır"
+
+# from: WebKitGTK
+msgid "_Actual Size"
+msgstr "Gerçek Boyut"
+
+# from: WebKitGTK
+msgid "_Authenticate"
+msgstr "Kimlik Doğrulama"
+
+# from: WebKitGTK
+msgid "_Automatically Resize"
+msgstr "Kendiliğinden Yeniden Boyutlandır"
+
+# from: WebKitGTK
+msgid "_Back"
+msgstr "Geri"
+
+# from: WebKitGTK
+msgid "_Bold"
+msgstr "Kalın"
+
+# from: WebKitGTK
+msgid "_Cancel"
+msgstr "İptal"
+
+# from: WebKitGTK
+msgid "_Check Document Now"
+msgstr "Belgeyi Şimdi Denetle"
+
+# from: WebKitGTK
+msgid "_Close"
+msgstr "Kapat"
+
+# from: WebKitGTK
+msgid "_Copy"
+msgstr "Kopyala"
+
+# from: WebKitGTK
+msgid "_Delete"
+msgstr "Sil"
+
+# from: WebKitGTK
+msgid "_Download Linked File"
+msgstr "Bağlı Dosyayı İndir"
+
+# from: WebKitGTK
+msgid "_Font"
+msgstr "Yazı Tipi"
+
+# from: WebKitGTK
+msgid "_Forward"
+msgstr "İleri"
+
+# from: WebKitGTK
+msgid "_Hide Media Controls"
+msgstr "Ortam Denetimlerini Gizle"
+
+# from: WebKitGTK
+msgid "_Hide Spelling and Grammar"
+msgstr "Yazım Denetimi ve Dilbilgisini Gizle"
+
+# from: WebKitGTK
+msgid "_Ignore Spelling"
+msgstr "Yazım Denetimini Yoksay"
+
+# from: WebKitGTK
+msgid "_Insert Unicode Control Character"
+msgstr "Evrensel Kod Denetim Karakteri Ekle"
+
+# from: WebKitGTK
+msgid "_Italic"
+msgstr "Eğik"
+
+# from: WebKitGTK
+msgid "_Learn Spelling"
+msgstr "Yazım Öğrenin"
+
+# from: WebKitGTK
+msgid "_Mute"
+msgstr "Sessiz"
+
+# from: WebKitGTK
+msgid "_Next Page"
+msgstr "Sonraki Sayfa"
+
+# from: WebKitGTK
+msgid "_OK"
+msgstr "Tamam"
+
+# from: WebKitGTK
+msgid "_Open Link"
+msgstr "Bağlantıyı Aç"
+
+# from: WebKitGTK
+msgid "_Outline"
+msgstr "Anahat"
+
+# from: WebKitGTK
+msgid "_Password"
+msgstr "Parola"
+
+# from: WebKitGTK
+msgid "_Paste"
+msgstr "Yapıştır"
+
+# from: WebKitGTK
+msgid "_Pause"
+msgstr "Duraklat"
+
+# from: WebKitGTK
+msgid "_Play"
+msgstr "Oynat"
+
+# from: WebKitGTK
+msgid "_Previous Page"
+msgstr "Önceki Sayfa"
+
+# from: WebKitGTK
+msgid "_Reload"
+msgstr "Tekrar Yükle"
+
+# from: WebKitGTK
+msgid "_Remember password"
+msgstr "Parolayı hatırla"
+
+# from: WebKitGTK
+msgid "_Search the Web"
+msgstr "Web'de Ara"
+
+# from: WebKitGTK
+msgid "_Show Media Controls"
+msgstr "Ortam Denetimlerini Göster"
+
+# from: WebKitGTK
+msgid "_Show Spelling and Grammar"
+msgstr "Yazım Denetimi ve Dilbilgisini Göster"
+
+# from: WebKitGTK
+msgid "_Single Page"
+msgstr "Tek Sayfa"
+
+# from: WebKitGTK
+msgid "_Single Page Continuous"
+msgstr "Kesintisiz Tek Sayfa"
+
+# from: WebKitGTK
+msgid "_Stop"
+msgstr "Durdur"
+
+# from: WebKitGTK
+msgid "_Toggle Media Controls"
+msgstr "Ortam Denetimlerini Göster/Gizle"
+
+# from: WebKitGTK
+msgid "_Two Pages"
+msgstr "İki Sayfa"
+
+# from: WebKitGTK
+msgid "_Two Pages Continuous"
+msgstr "Kesintisiz İki Sayfa"
+
+# from: WebKitGTK
+msgid "_Underline"
+msgstr "Altı çizili"
+
+# from: WebKitGTK
+msgid "_Username"
+msgstr "Kullanıcı adı"
+
+# from: WebKitGTK
+msgid "_Zoom In"
+msgstr "Yakınlaştır"
+
+# from: WebKitGTK
+msgid "_Zoom Out"
+msgstr "Uzaklaştır"
+
+# from: WebKitGTK
+msgid "activate"
+msgstr "etkinleştir"
+
+# from: WebKitGTK
+msgid "alert"
+msgstr "uyarı"
+
+# from: WebKitGTK
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "Gönder"
+
+# from: WebKitGTK
+msgid "application status"
+msgstr "uygulama durumu"
+
+# from: WebKitGTK
+msgid "article"
+msgstr "makale"
+
+# from: WebKitGTK
+msgid "attachment"
+msgstr "ek"
+
+# from: WebKitGTK
+msgid "audio element playback controls and status display"
+msgstr "ses ögesi yürütme denetimleri ve durum göstergesi"
+
+# from: WebKitGTK
+msgid "audio playback"
+msgstr "ses oynatma"
+
+# from: WebKitGTK
+msgid "back 30 seconds"
+msgstr "30 saniye geri"
+
+# from: WebKitGTK
+msgid "banner"
+msgstr "afiş"
+
+# from: WebKitGTK
+msgid "begin playback"
+msgstr "oynatmayı başlat"
+
+# from: WebKitGTK
+msgid "cancel"
+msgstr "iptal"
+
+# from: WebKitGTK
+msgid "check"
+msgstr "işaretle"
+
+# from: WebKitGTK
+msgid "color well"
+msgstr "renk çarkı"
+
+# from: WebKitGTK
+msgid "complementary"
+msgstr "tamamlayıcı içerik"
+
+# from: WebKitGTK
+msgid "contact info AutoFill"
+msgstr "iletişim bilgisi otomatik doldurma"
+
+# from: WebKitGTK
+msgid "content information"
+msgstr "içerik bilgisi"
+
+# from: WebKitGTK
+msgid "credit card AutoFill"
+msgstr "kredi kartı otomatik doldurma"
+
+# from: WebKitGTK
+msgid "current movie status"
+msgstr "filmin şu anki durumu"
+
+# from: WebKitGTK
+msgid "current movie time in seconds"
+msgstr "saniye cinsinden filmin şu anki zamanı"
+
+# from: WebKitGTK
+msgid "date and time field"
+msgstr "tarih ve saat alanı"
+
+# from: WebKitGTK
+msgid "date field"
+msgstr "tarih alanı"
+
+# from: WebKitGTK
+msgid "day"
+msgstr "gün"
+
+# from: WebKitGTK
+msgid "definition"
+msgstr "tanım"
+
+# from: WebKitGTK
+msgid "description"
+msgstr "açıklama"
+
+# from: WebKitGTK
+msgid "description list"
+msgstr "açıklama listesi"
+
+# from: WebKitGTK
+msgid "details"
+msgstr "ayrıntılar"
+
+# from: WebKitGTK
+msgid "document"
+msgstr "belge"
+
+# from: WebKitGTK
+msgid "elapsed time"
+msgstr "geçen süre"
+
+# from: WebKitGTK
+msgid "email field"
+msgstr "e-posta alanı"
+
+# from: WebKitGTK
+msgid "enter full screen"
+msgstr "tam ekrana geç"
+
+# from: WebKitGTK
+msgid "exit full screen"
+msgstr "tam ekrandan çık"
+
+# from: WebKitGTK
+msgid "fast forward"
+msgstr "hızlı ileri"
+
+# from: WebKitGTK
+msgid "fast reverse"
+msgstr "hızlı geri"
+
+# from: WebKitGTK
+msgid "feed"
+msgstr "besleme"
+
+# from: WebKitGTK
+msgid "figure"
+msgstr "şekil"
+
+# from: WebKitGTK
+msgid "file upload button"
+msgstr "dosya yükleme düğmesi"
+
+# from: WebKitGTK
+msgid "form"
+msgstr "form"
+
+# from: WebKitGTK
+msgid "heading"
+msgstr "başlık"
+
+# from: WebKitGTK
+msgid "hide closed captions"
+msgstr "alt yazıları gizle"
+
+# from: WebKitGTK
+msgid "highlighted"
+msgstr "vurgulanmış"
+
+# from: WebKitGTK
+msgid "hour"
+msgstr "saat"
+
+# from: WebKitGTK
+msgid "image map"
+msgstr "resim haritası"
+
+# from: WebKitGTK
+msgid "indefinite time"
+msgstr "belirsiz süre"
+
+# from: WebKitGTK
+msgid "jump"
+msgstr "atla"
+
+# from: WebKitGTK
+msgid "link"
+msgstr "bağlantı"
+
+# from: WebKitGTK
+msgid "list marker"
+msgstr "liste işaretçisi"
+
+# from: WebKitGTK
+msgid "loading AutoFill"
+msgstr "yükleniyor otomatik doldurma"
+
+# from: WebKitGTK
+msgid "log"
+msgstr "günlük"
+
+# from: WebKitGTK
+msgid "main"
+msgstr "ana"
+
+# from: WebKitGTK
+msgid "marquee"
+msgstr "kayan yazı"
+
+# from: WebKitGTK
+msgid "math"
+msgstr "matematik"
+
+# from: WebKitGTK
+msgid "milliseconds"
+msgstr "milisaniye"
+
+# from: WebKitGTK
+msgid "minutes"
+msgstr "dakika"
+
+# from: WebKitGTK
+msgid "month"
+msgstr "ay"
+
+# from: WebKitGTK
+msgid "month and year field"
+msgstr "ay ve yıl alanı"
+
+# from: WebKitGTK
+msgid "movie time"
+msgstr "film süresi"
+
+# from: WebKitGTK
+msgid "movie time scrubber"
+msgstr "film zamanı serbest kaydırma"
+
+# from: WebKitGTK
+msgid "movie time scrubber thumb"
+msgstr "film zamanı serbest kaydırma düğmesi"
+
+# from: WebKitGTK
+msgid "mute"
+msgstr "sesi kapat"
+
+# from: WebKitGTK
+msgid "mute audio tracks"
+msgstr "ses parçalarını sessize al"
+
+# from: WebKitGTK
+msgid "navigation"
+msgstr "gezinim"
+
+# from: WebKitGTK
+msgid "no file selected"
+msgstr "hiç dosya seçilmedi"
+
+# from: WebKitGTK
+msgid "no files selected"
+msgstr "hiç dosya seçilmedi"
+
+# from: WebKitGTK
+msgid "note"
+msgstr "not"
+
+# from: WebKitGTK
+msgid "number field"
+msgstr "sayı alanı"
+
+# from: WebKitGTK
+msgid "number of seconds of movie remaining"
+msgstr "filmin saniye cinsinden kalan süresi"
+
+# from: WebKitGTK
+msgid "output"
+msgstr "çıktı"
+
+# from: WebKitGTK
+msgid "password AutoFill"
+msgstr "parola otomatik doldurma"
+
+# from: WebKitGTK
+msgid "pause"
+msgstr "duraklat"
+
+# from: WebKitGTK
+msgid "pause playback"
+msgstr "oynatmayı duraklat"
+
+# from: WebKitGTK
+msgid "play"
+msgstr "oynat"
+
+# from: WebKitGTK
+msgid "press"
+msgstr "bas"
+
+# from: WebKitGTK
+msgid "range overflow"
+msgstr "aralık taşması"
+
+# from: WebKitGTK
+msgid "range underflow"
+msgstr "aralık aşağı taşması"
+
+# from: WebKitGTK
+msgid "region"
+msgstr "bölge"
+
+# from: WebKitGTK
+msgid "remaining time"
+msgstr "kalan süre"
+
+# from: WebKitGTK
+msgid "resume real time streaming"
+msgstr "gerçek zamanlı arışa dön"
+
+# from: WebKitGTK
+msgid "return to real time"
+msgstr "gerçek zamana dön"
+
+# from: WebKitGTK
+msgid "search"
+msgstr "arama"
+
+# from: WebKitGTK
+msgid "seconds"
+msgstr "saniye"
+
+# from: WebKitGTK
+msgid "section footer"
+msgstr "bölüm altbilgisi"
+
+# from: WebKitGTK
+msgid "section header"
+msgstr "bölüm başlığı"
+
+# from: WebKitGTK
+msgid "seek movie back 30 seconds"
+msgstr "filmi 30 saniye geri sar"
+
+# from: WebKitGTK
+msgid "seek quickly back"
+msgstr "hızlı geri sar"
+
+# from: WebKitGTK
+msgid "seek quickly forward"
+msgstr "hızlı ileri sar"
+
+# from: WebKitGTK
+msgid "select"
+msgstr "seç"
+
+# from: WebKitGTK
+msgid "separator"
+msgstr "ayraç"
+
+# from: WebKitGTK
+msgid "show closed captions"
+msgstr "alt yazıları göster"
+
+# from: WebKitGTK
+msgid "start displaying closed captions"
+msgstr "alt yazıları göstermeye başla"
+
+# from: WebKitGTK
+msgid "status"
+msgstr "durum"
+
+# from: WebKitGTK
+msgid "stop displaying closed captions"
+msgstr "alt yazıları göstermeyi durdur"
+
+# from: WebKitGTK
+msgid "strong password AutoFill"
+msgstr "güçlü parola otomatik doldurma"
+
+# from: WebKitGTK
+msgid "suggestion"
+msgstr "öneri"
+
+# from: WebKitGTK
+msgid "summary"
+msgstr "özet"
+
+# from: WebKitGTK
+msgid "tab panel"
+msgstr "sekme paneli"
+
+# from: WebKitGTK
+msgid "telephone number field"
+msgstr "telefon numarası alanı"
+
+# from: WebKitGTK
+msgid "term"
+msgstr "terim"
+
+# from: WebKitGTK
+msgid "time field"
+msgstr "saat alanı"
+
+# from: WebKitGTK
+msgid "timeline slider thumb"
+msgstr "zaman çizgisi kaydırma düğmesi"
+
+# from: WebKitGTK
+msgid "timer"
+msgstr "zamanlayıcı"
+
+# from: WebKitGTK
+msgid "tooltip"
+msgstr "araç ipucu"
+
+# from: WebKitGTK
+msgid "uncheck"
+msgstr "işareti kaldır"
+
+# from: WebKitGTK
+msgid "unmute"
+msgstr "sesi aç"
+
+# from: WebKitGTK
+msgid "unmute audio tracks"
+msgstr "ses parçalarının sesini aç"
+
+# from: WebKitGTK
+msgid "video element playback controls and status display"
+msgstr "video ögesi yürütme denetimleri ve durum göstergesi"
+
+# from: WebKitGTK
+msgid "video playback"
+msgstr "video oynatma"
+
+# from: WebKitGTK
+msgid "web alert dialog"
+msgstr "web uyarı iletişim kutusu"
+
+# from: WebKitGTK
+msgid "web application"
+msgstr "web uygulaması"
+
+# from: WebKitGTK
+msgid "web dialog"
+msgstr "web iletişim kutusu"
+
+# from: WebKitGTK
+msgid "week and year field"
+msgstr "hafta ve yıl alanı"
+
+# from: WebKitGTK
+msgid "year"
+msgstr "yıl"

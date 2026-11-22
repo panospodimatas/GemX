@@ -1,0 +1,2005 @@
+# wpe (WPE) in el: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+
+# from: WebKitGTK
+msgid " files"
+msgstr " αρχεία"
+
+# from: WebKitGTK
+msgid "(None)"
+msgstr "(Κανένα)"
+
+# from: GNOME Shell
+msgid "Activities"
+msgstr "Δραστηριότητες"
+
+# from: WebKitGTK
+msgid "Allow Overwrite"
+msgstr "Να επιτρέπεται η αντικατάσταση"
+
+# from: WebKitGTK
+msgid "Allow file access from file URLs"
+msgstr "Να επιτρέπεται η πρόσβαση του αρχείου από τη διεύθυνση του"
+
+# from: WebKitGTK
+msgid "Allow modal dialogs"
+msgstr "Να επιτρέπονται σχηματικοί διάλογοι"
+
+# from: WebKitGTK
+msgid "An estimate of the percent completion for a document load"
+msgstr "Μια εκτίμηση του ποσοστού ολοκλήρωσης μιας φόρτωσης εγγράφου"
+
+# from: WebKitGTK
+msgid "An exception was raised in JavaScript"
+msgstr "Μια εξαίρεση αυξήθηκε στη JavaScript"
+
+# from: WebKitGTK
+msgid "Are you sure you want to leave this page?"
+msgstr "Είστε σίγουροι ότι θέλετε να αποχωρήσετε από τη σελίδα;"
+
+# from: WebKitGTK
+msgid "Attached Height"
+msgstr "Ύψος προσάρτησης"
+
+# from: WebKitGTK
+msgid "Authentication Required"
+msgstr "Απαιτείται πιστοποίηση"
+
+# from: WebKitGTK
+msgid "Authentication required by %s:%i"
+msgstr "Απαιτείται πιστοποίηση από %s:%i"
+
+# from: WebKitGTK
+msgid "Auto load images"
+msgstr "Αυτόματη φόρτωση εικόνων"
+
+# from: WebKitGTK
+msgid "Blocked by content blocker"
+msgstr "Αποκλείστηκε από τα φίλτρα περιεχομένου"
+
+# from: LibreOffice
+msgid "Body"
+msgstr "Σώμα"
+
+# from: Gnumeric
+msgid "Button"
+msgstr "Κουμπί"
+
+# from: WebKitGTK
+msgid "Can Attach"
+msgstr "Μπορεί να προσαρτηθεί"
+
+# from: WebKitGTK
+msgid "Cancel"
+msgstr "Aκύρωση"
+
+# from: WebKitGTK
+msgid "Cannot determine destination URI for download with suggested filename %s"
+msgstr "Αδύνατος ο προσδιορισμός προορισμού URI για λήψη με προτεινόμενο όνομα αρχείου %s"
+
+# from: WebKitGTK
+msgid "Check Spelling While _Typing"
+msgstr "Ορθογραφικός έλεγχος κατά την πληκτρολόγηση"
+
+# from: WebKitGTK
+msgid "Check _Grammar With Spelling"
+msgstr "Ταυτόχρονος γραμματικός και ορθογραφικός έλεγχος"
+
+# from: WebKitGTK
+msgid "Choose File"
+msgstr "Επιλογή αρχείου"
+
+# from: WebKitGTK
+msgid "Choose Files"
+msgstr "Επιλογή αρχείων"
+
+# from: WebKitGTK
+msgctxt "Click to restart"
+msgid "Subtitle of the label to show on a snapshotted plug-in"
+msgstr "Υπότιτλος της εμφανιζόμενης ετικέτας σε στιγμιότυπο πρόσθετου "
+
+# from: WebKitGTK
+msgid "Content Length"
+msgstr "Μήκος περιεχομένου"
+
+# from: WebKitGTK
+msgid "Content with the specified MIME type cannot be shown"
+msgstr "Δεν μπορεί να εμφανιστεί περιεχόμενο με τον καθορισμένο τύπο MIME"
+
+# from: WebKitGTK
+msgid "Context"
+msgstr "Περιεχόμενα"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Στοιχεία ελέγχου"
+
+# from: WebKitGTK
+msgid "Cop_y Audio Link Location"
+msgstr "Αντιγραφή τοποθεσίας συνδέσμου ήχου"
+
+# from: WebKitGTK
+msgid "Cop_y Image"
+msgstr "Αντιγραφή εικόνας"
+
+# from: WebKitGTK
+msgid "Cop_y Video Link Location"
+msgstr "Αντιγραφή τοποθεσίας συνδέσμου βίντεο"
+
+# from: WebKitGTK
+msgid "Copy Image _Address"
+msgstr "Αντιγραφή διεύθυνσης εικόνας"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Αντιγραφή συνδέσμου"
+
+# from: WebKitGTK
+msgid "Copy Link Loc_ation"
+msgstr "Αντιγραφή τοποθεσίας συνδέσμου"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Αποκοπή"
+
+# from: WebKitGTK
+msgid "Cursive font family"
+msgstr "Οικογένεια γραμματοσειράς Cursive"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Ημερομηνία τροποποίησης"
+
+# from: GTK 3
+msgid "Default"
+msgstr "Προεπιλεγμένο"
+
+# from: Gnumeric
+msgid "Default Font Size"
+msgstr "Προεπιλεγμένο μέγεθος γραμματοσειράς"
+
+# from: WebKitGTK
+msgid "Default charset"
+msgstr "Προεπιλεγμένο σύνολο χαρακτήρων"
+
+# from: WebKitGTK
+msgid "Default font family"
+msgstr "Προεπιλεγμένη οικογένεια γραμματοσειράς"
+
+# from: WebKitGTK
+msgid "Default font size"
+msgstr "Προεπιλεγμένο μέγεθος γραμματοσειράς"
+
+# from: WebKitGTK
+msgid "Default monospace font size"
+msgstr "Προεπιλεγμένο μέγεθος γραμματοσειράς σταθερού πλάτους"
+
+# from: WebKitGTK
+msgid "Destination"
+msgstr "Προορισμός"
+
+# from: WebKitGTK
+msgid "Details"
+msgstr "Λεπτομέρειες"
+
+# from: WebKitGTK
+msgid "Determines the current progress of the download"
+msgstr "Η τρέχουσα πρόοδος της λήψης"
+
+# from: Xfce thunar
+msgid "Display Name"
+msgstr "Εμφάνιση ονόματος"
+
+# from: Gnumeric
+msgid "Done"
+msgstr "Ολοκληρώθηκε"
+
+# from: WebKitGTK
+msgid "Download _Audio"
+msgstr "Λήψη ήχου"
+
+# from: WebKitGTK
+msgid "Download _Video"
+msgstr "Λήψη βίντεο"
+
+# from: WebKitGTK
+msgid "Draw compositing indicators"
+msgstr "Σχεδίαση δεικτών σύνθεσης "
+
+# from: WebKitGTK
+msgid "Editable"
+msgstr "Επεξεργάσιμο"
+
+# from: WebKitGTK
+msgid "Enable Caret Browsing"
+msgstr "Ενεργοποίηση περιήγησης με δρομέα"
+
+# from: WebKitGTK
+msgid "Enable DNS prefetching"
+msgstr "Ενεργοποίηση προανάκτησης DNS"
+
+# from: WebKitGTK
+msgid "Enable Fullscreen"
+msgstr "Ενεργοποίηση πλήρους οθόνης"
+
+# from: WebKitGTK
+msgid "Enable HTML5 database"
+msgstr "Ενεργοποίηση βάσης δεδομένων HTML5"
+
+# from: WebKitGTK
+msgid "Enable HTML5 local storage"
+msgstr "Ενεργοποίηση τοπικής αποθήκευσης HTML5"
+
+# from: WebKitGTK
+msgid "Enable Java"
+msgstr "Ενεργοποίηση Java"
+
+# from: WebKitGTK
+msgid "Enable JavaScript"
+msgstr "Ενεργοποίηση JavaScript"
+
+# from: WebKitGTK
+msgid "Enable JavaScript."
+msgstr "Ενεργοποίηση JavaScript."
+
+# from: WebKitGTK
+msgid "Enable MediaSource"
+msgstr "Ενεργοποίηση πηγής πολυμέσων"
+
+# from: WebKitGTK
+msgid "Enable MediaStream"
+msgstr "Ενεργοποίηση ροής πολυμέσων"
+
+# from: WebKitGTK
+msgid "Enable Site Specific Quirks"
+msgstr "Ενεργοποίηση ιδιορρυθμιών συγκεκριμένων ιστότοπων"
+
+# from: WebKitGTK
+msgid "Enable Spatial Navigation"
+msgstr "Ενεργοποίηση χωρικής περιήγησης"
+
+# from: WebKitGTK
+msgid "Enable WebAudio"
+msgstr "Ενεργοποίηση WebAudio"
+
+# from: WebKitGTK
+msgid "Enable WebGL"
+msgstr "Ενεργοποίηση WebGL"
+
+# from: WebKitGTK
+msgid "Enable XSS auditor"
+msgstr "Ενεργοποίηση ελεγκτή XSS"
+
+# from: WebKitGTK
+msgid "Enable accelerated 2D canvas"
+msgstr "Ενεργοποίηση επιταχυνόμενου καμβά 2Δ"
+
+# from: WebKitGTK
+msgid "Enable developer extras"
+msgstr "Ενεργοποίηση προσθέτων στοιχείων προγραμματισμού"
+
+# from: WebKitGTK
+msgid "Enable embedded plugin objects."
+msgstr "Ενεργοποίηση ενσωματωμένων αντικειμένων προσθέτων."
+
+# from: WebKitGTK
+msgid "Enable frame flattening"
+msgstr "Ενεργοποίηση ομαδοποίησης πλαισίων"
+
+# from: WebKitGTK
+msgid "Enable hyperlink auditing"
+msgstr "Ενεργοποίηση ελέγχου υπερσυνδέσμου"
+
+# from: WebKitGTK
+msgid "Enable offline web application cache"
+msgstr "Ενεργοποίηση μνήμης εφαρμογής ιστού εκτός σύνδεσης"
+
+# from: WebKitGTK
+msgid "Enable page cache"
+msgstr "Ενεργοποίηση λανθάνουσας μνήμης σελίδας"
+
+# from: WebKitGTK
+msgid "Enable plugins"
+msgstr "Ενεργοποίηση πρόσθετων"
+
+# from: WebKitGTK
+msgid "Enable private browsing"
+msgstr "Ενεργοποίηση ιδιωτικής περιήγησης"
+
+# from: WebKitGTK
+msgid "Enable resizable text areas"
+msgstr "Ενεργοποίηση δυνατότητας αλλαγής μεγέθους σε περιοχές κειμένου"
+
+# from: WebKitGTK
+msgid "Enable smooth scrolling"
+msgstr "Ενεργοποίηση ομαλής κύλισης"
+
+# from: WebKitGTK
+msgid "Enable tabs to links"
+msgstr "Ενεργοποίηση καρτελών συνδέσμων"
+
+# from: GTK 3
+msgid "Enabled"
+msgstr "Ενεργοποιημένο"
+
+# from: WebKitGTK
+msgid "Enables the site-specific compatibility workarounds"
+msgstr "Ενεργοποιεί τους εναλλακτικούς τρόπους αντιμετώπισης συμβατότητας συγκεκριμένων ιστότοπων"
+
+# from: LibreOffice
+msgid "Encoding"
+msgstr "Κωδικοποίηση"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Μετάβαση σε πλήρη οθόνη"
+
+# from: WebKitGTK
+msgid "Estimated Load Progress"
+msgstr "Εκτιμώμενη πρόοδος φόρτωσης"
+
+# from: WebKitGTK
+msgid "Estimated Progress"
+msgstr "Εκτιμώμενη πρόοδος"
+
+# from: WebKitGTK
+msgid "Exit fullscreen mode"
+msgstr "Έξοδος από τη λειτουργία πλήρους οθόνης"
+
+# from: WebKitGTK
+msgid "Fantasy font family"
+msgstr "Οικογένεια γραμματοσειράς Fantasy"
+
+# from: WebKitGTK
+msgid "Favicon"
+msgstr "Εικονίδιο συντομεύσεων"
+
+# from: WebKitGTK
+msgid "Favicons database not initialized yet"
+msgstr "Η βάση δεδομένων εικονιδίων συντομεύσεων δεν αρχικοποιήθηκε ακόμη"
+
+# from: WebKitGTK
+msgid "File does not exist"
+msgstr "Το αρχείο δεν υπάρχει"
+
+# from: LibreOffice
+msgid "Flags"
+msgstr "Σημαίες"
+
+# from: WebKitGTK
+msgid "Flags with the context of the WebKitHitTestResult"
+msgstr "Σημαίες με τα περιεχόμενα του επιλογέα αποτελεσμάτων δοκιμής του WebKit"
+
+# from: WebKitGTK
+msgid "Frame load was interrupted"
+msgstr "Διακόπηκε η φόρτωση του καρέ"
+
+# from: WebKitGTK
+msgid "Frame name"
+msgstr "Όνομα πλαισίου"
+
+# from: WebKitGTK
+msgid "Fullscreen"
+msgstr "Πλήρης οθόνη"
+
+# from: WebKitGTK
+msgid "Geometry"
+msgstr "Γεωμετρία"
+
+# from: Xfce thunar
+msgid "Go"
+msgstr "Μετάβαση"
+
+# from: WebKitGTK
+msgid "HTTP Headers"
+msgstr "Κεφαλίδες HTTP"
+
+# from: Gnumeric
+msgid "Height"
+msgstr "Ύψος"
+
+# from: Gnumeric
+msgid "Hide"
+msgstr "Απόκρυψη"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Απόκρυψη στοιχείων ελέγχου"
+
+# from: GNOME Settings
+msgid "Host"
+msgstr "Κεντρικός υπολογιστής"
+
+# from: GTK 3
+msgid "ID"
+msgstr "ΑΝΑΓΝΩΡΙΣΤΙΚΟ"
+
+# from: WebKitGTK
+msgid "Ignore _Grammar"
+msgstr "Αγνόηση γραμματικών λαθών"
+
+# from: WebKitGTK
+msgid "Image URI"
+msgstr "URI εικόνας"
+
+# from: WebKitGTK
+msgid "Input _Methods"
+msgstr "Μέθοδοι εισαγωγής"
+
+# from: GTK 3
+msgid "Insert _Emoji"
+msgstr "Εισαγωγή Emoji"
+
+# from: WebKitGTK
+msgid "Inspect _Element"
+msgstr "Επιθεώρηση στοιχείου"
+
+# from: WebKitGTK
+msgid "Inspected URI"
+msgstr "Επιθεωρούμενο URI"
+
+# from: WebKitGTK
+msgid "Invalid page range"
+msgstr "Μη έγκυρο εύρος σελίδας"
+
+# from: WebKitGTK
+msgid "Is Loading"
+msgstr "Γίνεται φόρτωση"
+
+# from: WebKitGTK
+msgid "JavaScript can access clipboard"
+msgstr "Η JavaScript μπορεί να έχει πρόσβαση πρόχειρο"
+
+# from: WebKitGTK
+msgid "JavaScript can open windows automatically"
+msgstr "Η JavaScript μπορεί να ανοίξει τα παράθυρα αυτόματα"
+
+# from: WebKitGTK
+msgid "LRE Left-to-right _embedding"
+msgstr "LRE Ενσωμάτωση αριστερά προς δεξιά"
+
+# from: WebKitGTK
+msgid "LRM _Left-to-right mark"
+msgstr "LRM Σημείο αριστερά προς δεξιά"
+
+# from: WebKitGTK
+msgid "LRO Left-to-right _override"
+msgstr "LRO Αναγκαστικά αριστερά προς δεξιά"
+
+# from: WebKitGTK
+msgid "Leave Page"
+msgstr "Αποχώρηση από τη σελίδα"
+
+# from: Gnumeric
+msgid "Left to Right"
+msgstr "Αριστερά πρός τα δεξιά"
+
+# from: WebKitGTK
+msgid "Link Label"
+msgstr "Ετικέτα σύνδεσης"
+
+# from: WebKitGTK
+msgid "Link Title"
+msgstr "Τίτλος σύνδεσης"
+
+# from: WebKitGTK
+msgid "Link URI"
+msgstr "URI σύνδεσης"
+
+# from: WebKitGTK
+msgid "Live Broadcast"
+msgstr "Ζωντανή αναμετάδοση"
+
+# from: WebKitGTK
+msgid "Load icons ignoring image load setting"
+msgstr "Φόρτωση εικόνων αγνοώντας ρυθμίσεις φόρτωσης εικόνων"
+
+# from: WebKitGTK
+msgid "Load images automatically."
+msgstr "Αυτόματη φόρτωση εικόνων."
+
+# from: WebKitGTK
+msgid "Load request cancelled"
+msgstr "Ακυρώθηκε το αίτημα φόρτωσης"
+
+# from: WebKitGTK
+msgid "Loading..."
+msgstr "Γίνεται φόρτωση…"
+
+# from: WebKitGTK
+msgid "Loading…"
+msgstr "Γίνεται φόρτωση…"
+
+# from: WebKitGTK
+msgid "Locationbar Visible"
+msgstr "Ορατή γραμμή τοποθεσίας"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Επανάληψη"
+
+# from: WebKitGTK
+msgid "MIME Type"
+msgstr "Τύπος MIME"
+
+# from: WebKitGTK
+msgid "MIME types"
+msgstr "Τύποι MIME"
+
+# from: WebKitGTK
+msgid "MIME types filter"
+msgstr "Φίλτρο τύπων MIME"
+
+# from: WebKitGTK
+msgid "Main frame document title"
+msgstr "Τίτλος του κύριου πλαισίου του εγγράφου"
+
+# from: WebKitGTK
+msgid "Maximum matches count"
+msgstr "Αριθμός μέγιστων ταιριασμάτων"
+
+# from: WebKitGTK
+msgid "Media URI"
+msgstr "URI πολυμέσων"
+
+# from: WebKitGTK
+msgid "Media playback allows inline"
+msgstr "Η αναπαραγωγή πολυμέσων μπορεί να είναι ενσωματωμένη"
+
+# from: WebKitGTK
+msgid "Media playback requires user gesture"
+msgstr "Η αναπαραγωγή πολυμέσων απαιτεί κίνηση χρήστη"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a closed captions track that has no other name"
+msgid "No label"
+msgstr "Χωρίς ετικέτα"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "No label"
+msgstr "Χωρίς ετικέτα"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Αυτόματο"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Ανενεργό"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Ανενεργό"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Ενεργό"
+
+# from: WebKitGTK
+msgctxt "Menu section heading for subtitles"
+msgid "Subtitles"
+msgstr "Υπότιτλοι"
+
+# from: WebKitGTK
+msgid "Menubar Visible"
+msgstr "Ορατή γραμμή μενού"
+
+# from: WebKitGTK
+msgid "Minimum font size"
+msgstr "Ελάχιστο μέγεθος γραμματοσειράς"
+
+# from: WebKitGTK
+msgid "Missing Plug-in"
+msgstr "Λείπει πρόσθετο"
+
+# from: WebKitGTK
+msgid "Monospace font family"
+msgstr "Οικογένεια γραμματοσειράς σταθερού πλάτους"
+
+# from: WebKitGTK
+msgid "Mouse button"
+msgstr "Κουμπί ποντικιού"
+
+# from: WebKitGTK
+msgid "Mouse event modifiers"
+msgstr "Τροποποιητές συμβάντων ποντικιού"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Όνομα"
+
+# from: WebKitGTK
+msgid "Navigation URI request"
+msgstr "Αίτηση URI περιήγησης"
+
+# from: WebKitGTK
+msgid "Navigation action"
+msgstr "Ενέργεια περιήγησης"
+
+# from: WebKitGTK
+msgid "Navigation type"
+msgstr "Τύπος περιήγησης"
+
+# from: WebKitGTK
+msgid "No Guesses Found"
+msgstr "Δε βρέθηκαν υποδείξεις"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "Δε βρέθηκαν αποτελέσματα"
+
+# from: WebKitGTK
+msgid "No recent searches"
+msgstr "Καμία πρόσφατη αναζήτηση"
+
+# from: WebKitGTK
+msgid "Not allowed to use restricted network port"
+msgstr "Δεν επιτρέπεται η χρήση περιορισμένης θύρας δικτύου"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Αντικείμενα"
+
+# from: WebKitGTK
+msgid "Off"
+msgstr "Ανενεργό"
+
+# from: WebKitGTK
+msgid "Open Link in New _Window"
+msgstr "Άνοιγμα συνδέσμου σε νέο παράθυρο"
+
+# from: WebKitGTK
+msgid "Open _Audio in New Window"
+msgstr "Άνοιγμα ήχου σε νέο παράθυρο"
+
+# from: WebKitGTK
+msgid "Open _Frame in New Window"
+msgstr "Άνοιγμα πλαισίου σε νέο παράθυρο"
+
+# from: WebKitGTK
+msgid "Open _Image in New Window"
+msgstr "Άνοιγμα εικόνας σε νέο παράθυρο"
+
+# from: WebKitGTK
+msgid "Open _Video in New Window"
+msgstr "Άνοιγμα βίντεο σε νέο παράθυρο"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Η λειτουργία ακυρώθηκε"
+
+# from: WebKitGTK
+msgid "PDF _Pop directional formatting"
+msgstr "PDF Αναίρεση τελευταίας ρύθμισης κατεύθυνσης"
+
+# from: WebKitGTK
+msgid "Page %s does not have a favicon"
+msgstr "Η σελίδα %s δεν έχει εικονίδιο συντομεύσεων"
+
+# from: WebKitGTK
+msgid "Page Setup"
+msgstr "Διαμόρφωση σελίδας"
+
+# from: Gnumeric
+msgid "Parameters"
+msgstr "Παράμετροι"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Κωδικός πρόσβασης:"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Διαδρομή"
+
+# from: WebKitGTK
+msgid "Pause"
+msgstr "Παύση"
+
+# from: WebKitGTK
+msgid "Pictograph font family"
+msgstr "Οικογένεια γραμματοσειράς Pictograph"
+
+# from: WebKitGTK
+msgid "Play"
+msgstr "Αναπαραγωγή"
+
+# from: WebKitGTK
+msgid "Play movie in fullscreen mode"
+msgstr "Αναπαραγωγή ταινίας σε λειτουργία πλήρους οθόνης"
+
+# from: WebKitGTK
+msgid "Plug-in Failure"
+msgstr "Αποτυχία προσθέτου"
+
+# from: WebKitGTK
+msgid "Plugin will handle load"
+msgstr "Το πρόσθετο θα χειριστεί τη φόρτωση"
+
+# from: GNOME Settings
+msgid "Port"
+msgstr "Θύρα"
+
+# from: WebKitGTK
+msgid "Print Backgrounds"
+msgstr "Εκτύπωση παρασκηνίων"
+
+# from: WebKitGTK
+msgid "Print Settings"
+msgstr "Ρυθμίσεις εκτύπωσης"
+
+# from: WebKitGTK
+msgid "Printer not found"
+msgstr "Δεν βρέθηκε εκτυπωτής"
+
+# from: LibreOffice
+msgid "Progress"
+msgstr "Πρόοδος"
+
+# from: WebKitGTK
+msgid "RLE Right-to-left e_mbedding"
+msgstr "RLE Ενσωμάτωση δεξιά προς αριστερά"
+
+# from: WebKitGTK
+msgid "RLM _Right-to-left mark"
+msgstr "RLM Σημείο δεξιά προς αριστερά"
+
+# from: WebKitGTK
+msgid "RLO Right-to-left o_verride"
+msgstr "RLO Αναγκαστικά δεξιά προς αριστερά"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Πρόσφατα"
+
+# from: WebKitGTK
+msgid "Recent searches"
+msgstr "Πρόσφατες αναζητήσεις"
+
+# from: WebKitGTK
+msgid "Related WebView"
+msgstr "Σχετική προβολή ιστού"
+
+# from: WebKitGTK
+msgid "Reset"
+msgstr "Επαναφορά"
+
+# from: WebKitGTK
+msgid "Resizable"
+msgstr "Δυνατότητα αλλαγής μεγέθους"
+
+# from: WebKitGTK
+msgid "Response"
+msgstr "Απόκριση"
+
+# from: WebKitGTK
+msgid "Response URI request"
+msgstr "Απόκριση αίτησης URI"
+
+# from: Gnumeric
+msgid "Right to Left"
+msgstr "Δεξιά προς τα αριστερά"
+
+# from: WebKitGTK
+msgid "Sa_ve Image As"
+msgstr "Αποθήκευση εικόνας"
+
+# from: WebKitGTK
+msgid "Sans-serif font family"
+msgstr "Οικογένεια γραμματοσειράς Sans-serif"
+
+# from: WebKitGTK
+msgid "Scrollbars Visible"
+msgstr "Ορετές γραμμές κύλισης"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Αναζήτηση"
+
+# from: WebKitGTK
+msgid "Search Options"
+msgstr "Επιλογές αναζήτησης"
+
+# from: WebKitGTK
+msgid "Search options to be used in the search operation"
+msgstr "Επιλογές αναζήτησης που θα χρησιμοποιηθούν στη λειτουργία αναζήτησης"
+
+# from: WebKitGTK
+msgid "Search text"
+msgstr "Αναζήτηση κειμένου"
+
+# from: WebKitGTK
+msgid "Select File"
+msgstr "Επιλογή αρχείου"
+
+# from: WebKitGTK
+msgid "Select Files"
+msgstr "Επιλογή αρχείων"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Επιλογή όλων"
+
+# from: WebKitGTK
+msgid "Select multiple files"
+msgstr "Επιλογή πολλαπλών αρχείων"
+
+# from: WebKitGTK
+msgid "Selected files"
+msgstr "Επιλεγμένα αρχεία"
+
+# from: WebKitGTK
+msgid "Serif font family"
+msgstr "Οικογένεια γραμματοσειράς Serif "
+
+# from: GNOME Settings
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Ορισμός"
+
+# from: Geany
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Εμφάνιση στοιχείων ελέγχου"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Μέγεθος"
+
+# from: WebKitGTK
+msgctxt "Snapshotted Plug-In"
+msgid "Title of the label to show on a snapshotted plug-in"
+msgstr "Τίτλος της εμφανιζόμενης ετικέτας σε στιγμιότυπο πρόσθετου "
+
+# from: WebKitGTK
+msgid "Spelling and _Grammar"
+msgstr "Ορθογραφικός και γραμματικός έλεγχος"
+
+# from: GTK 3
+msgid "Status"
+msgstr "Κατάσταση"
+
+# from: WebKitGTK
+msgid "Status Code"
+msgstr "Κωδικός κατάστασης"
+
+# from: WebKitGTK
+msgid "Statusbar Visible"
+msgstr "Ορατή γραμμή κατάστασης"
+
+# from: WebKitGTK
+msgid "Stay on Page"
+msgstr "Παραμονή στη σελίδα"
+
+# from: WebKitGTK
+msgid "Submit"
+msgstr "Υποβολή"
+
+# from: WebKitGTK
+msgid "Subtitles"
+msgstr "Υπότιτλοι"
+
+# from: WebKitGTK
+msgid "Suggested Filename"
+msgstr "Προτεινόμενο όνομα αρχείου"
+
+# from: WebKitGTK
+msgid "Switch Video to _Fullscreen"
+msgstr "Εναλλαγή βίντεο σε πλήρη οθόνη"
+
+# from: Geany
+msgid "Symbols"
+msgstr "Σύμβολα"
+
+# from: Thunderbird
+msgid "Tag"
+msgstr "Ετικέτα"
+
+# from: WebKitGTK
+msgid "Text to search for in the view"
+msgstr "Κείμενο προς αναζήτηση στην προβολή"
+
+# from: WebKitGTK
+msgid "The MIME type of the response"
+msgstr "Ο τύπος MIME της απόκρισης"
+
+# from: WebKitGTK
+msgid "The The HTTP headers of the response"
+msgstr "Οι κεφαλίδες HTTP της απόκρισης"
+
+# from: WebKitGTK
+msgid "The URI for which the response was made."
+msgstr "Το URI για το οποίο έγινε η απόκριση."
+
+# from: WebKitGTK
+msgid "The URI request that is associated with this navigation"
+msgstr "Η αίτηση URI που σχετίζεται με αυτήν την περιήγηση"
+
+# from: WebKitGTK
+msgid "The URI request that is associated with this policy decision"
+msgstr "Η αίτηση URI που σχετίζεται με αυτή την απόφαση πολιτικής"
+
+# from: WebKitGTK
+msgid "The URI response that is associated with this policy decision"
+msgstr "Η απόκριση URI που σχετίζεται με αυτή την απόφαση πολιτικής"
+
+# from: WebKitGTK
+msgid "The URI that is currently being inspected"
+msgstr "Το URI που αυτή τη στιγμή επιθεωρείται"
+
+# from: WebKitGTK
+msgid "The URI to which the request will be made."
+msgstr "Το URI προς το οποίο θα γίνει η αίτηση."
+
+# from: WebKitGTK
+msgid "The WebKitNavigationAction triggering this decision"
+msgstr "Η ενέργεια περιήγησης του WebKit που ενεργοποιεί αυτή την απόφαση"
+
+# from: WebKitGTK
+msgid "The WebKitSettings of the view"
+msgstr "Οι ρυθμίσεις του WebKit για την προβολή"
+
+# from: WebKitGTK
+msgid "The WebKitUserContentManager of the view"
+msgstr "Ο διαχειριστής περιεχομένου χρηστών του WebKit για την προβολή"
+
+# from: WebKitGTK
+msgid "The WebView associated with this find controller"
+msgstr "Η προβολή ιστού που σχετίζεται με αυτόν τον ελεγκτή αναζήτησης"
+
+# from: WebKitGTK
+msgid "The current active URI of the resource"
+msgstr "Το τρέχον ενεργό URI του πόρου"
+
+# from: WebKitGTK
+msgid "The current active URI of the view"
+msgstr "Το τρέχον ενεργό URI της προβολής"
+
+# from: WebKitGTK
+msgid "The default font size used to display monospace text."
+msgstr "Το προεπιλεγμένο μέγεθος γραμματοσειράς που χρησιμοποιείται για την εμφάνιση κειμένου σταθερού πλάτους."
+
+# from: WebKitGTK
+msgid "The default font size used to display text."
+msgstr "Το προεπιλεγμένο μέγεθος γραμματοσειράς που χρησιμοποιείται για την εμφάνιση κειμένου."
+
+# from: WebKitGTK
+msgid "The default text charset used when interpreting content with unspecified charset."
+msgstr "Το προεπιλεγμένο σύνολο χαρακτήρων κειμένου που χρησιμοποιείται κατά την ερμηνεία περιεχομένου με απροσδιόριστο σύνολο χαρακτήρων."
+
+# from: WebKitGTK
+msgid "The expected content length of the response."
+msgstr "Το αναμενόμενο μήκος περιεχομένου της απόκρισης."
+
+# from: WebKitGTK
+msgid "The favicon associated to the view, if any"
+msgstr "Το εικονίδιο συντομεύσεων που σχετίζεται με την προβολή, αν υπάρχει"
+
+# from: WebKitGTK
+msgid "The filter currently associated with the request"
+msgstr "Το τρέχον φίλτρο που σχετίζεται με την αίτηση"
+
+# from: WebKitGTK
+msgid "The font family to use as the default for content that does not specify a font."
+msgstr "Η προεπιλεγμένη οικογένεια γραμματοσειράς για περιεχόμενο που δεν προσδιορίζει μια γραμματοσειρά."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using cursive font."
+msgstr "Η προεπιλεγμένη οικογένεια γραμματοσειράς για περιεχόμενο που χρησιμοποιεί γραμματοσειρά cursive."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using fantasy font."
+msgstr "Η προεπιλεγμένη οικογένεια γραμματοσειράς για περιεχόμενο που χρησιμοποιεί γραμματοσειρά fantasy."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using monospace font."
+msgstr "Η προεπιλεγμένη οικογένεια γραμματοσειράς για περιεχόμενο που χρησιμοποιεί γραμματοσειρά σταθερού πλάτους"
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using pictograph font."
+msgstr "Η προεπιλεγμένη οικογένεια γραμματοσειράς για περιεχόμενο που χρησιμοποιεί γραμματοσειρά pictograph."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using sans-serif font."
+msgstr "Η προεπιλεγμένη οικογένεια γραμματοσειράς για περιεχόμενο που χρησιμοποιεί γραμματοσειρά sans-serif."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using serif font."
+msgstr "Η προεπιλεγμένη οικογένεια γραμματοσειράς για περιεχόμενο που χρησιμοποιεί γραμματοσειρά serif."
+
+# from: WebKitGTK
+msgid "The height that the inspector view should have when it is attached"
+msgstr "Το ύψος που θα πρέπει να έχει η προβολή του επιθεωρητή, όταν προσαρτάται"
+
+# from: WebKitGTK
+msgid "The image URI"
+msgstr "Το URI εικόνας"
+
+# from: WebKitGTK
+msgid "The initial page setup for the print operation"
+msgstr "Η αρχική διαμόρφωση σελίδας για τη λειτουργία εκτύπωσης"
+
+# from: WebKitGTK
+msgid "The initial print settings for the print operation"
+msgstr "Οι αρχικές ρυθμίσεις εκτύπωσης για τη λειτουργία εκτύπωσης"
+
+# from: WebKitGTK
+msgid "The link URI"
+msgstr "Το URI σύνδεσης"
+
+# from: WebKitGTK
+msgid "The link label"
+msgstr "Η ετικέτα σύνδεσης"
+
+# from: WebKitGTK
+msgid "The link title"
+msgstr "Ο τίτλος σύνδεσης"
+
+# from: WebKitGTK
+msgid "The list of MIME types associated with the request"
+msgstr "Λίστα από τύπους MIME που σχετίζονται με την αίτηση"
+
+# from: WebKitGTK
+msgid "The list of selected files associated with the request"
+msgstr "Η λίστα των επιλεγμένων αρχείων που σχετίζονται με την αίτηση"
+
+# from: WebKitGTK
+msgid "The local URI to where the download will be saved"
+msgstr "Το τοπικό URI όπου η λήψη θα αποθηκευτεί"
+
+# from: WebKitGTK
+msgid "The maximum number of matches in a given text to report"
+msgstr "Ο μέγιστος αριθμός ταιριασμάτων που θα αναφερθούν σε ένα δεδομένο κείμενο"
+
+# from: WebKitGTK
+msgid "The media URI"
+msgstr "Το URI πολυμέσων"
+
+# from: WebKitGTK
+msgid "The minimum font size used to display text."
+msgstr "Το ελάχιστο μέγεθος γραμματοσειράς που χρησιμοποιείται για την εμφάνιση κειμένου."
+
+# from: WebKitGTK
+msgid "The modifiers active if this decision was triggered by a mouse event"
+msgstr "Οι ενεργοί τροποποιητές, αν αυτή η απόφαση ενεργοποιήθηκε από ένα συμβάν του ποντικιού"
+
+# from: WebKitGTK
+msgid "The mouse button used if this decision was triggered by a mouse event"
+msgstr "Το κουμπί ποντικιού που χρησιμοποιήθηκε, αν αυτή η απόφαση ενεργοποιήθηκε από ένα συμβάν του ποντικιού"
+
+# from: WebKitGTK
+msgid "The name of the new frame this navigation action targets"
+msgstr "Το όνομα του νέου πλαισίου που στοχεύει αυτή η ενέργεια περιήγησης"
+
+# from: WebKitGTK
+msgid "The related WebKitWebView used when creating the view to share the same web process"
+msgstr "Η σχετική προβολή ιστού του WebKit, που χρησιμοποιείται κατά τη δημιουργία της προβολής, για κοινή χρήση της ίδιας διεργασίας ιστου "
+
+# from: WebKitGTK
+msgid "The response of the download"
+msgstr "Η απόκριση της λήψης"
+
+# from: WebKitGTK
+msgid "The response of the resource"
+msgstr "Η απόκριση του πόρου"
+
+# from: WebKitGTK
+msgid "The site says: “%s”"
+msgstr "Η ιστοσελίδα δηλώνει: “%s”"
+
+# from: WebKitGTK
+msgid "The size and position of the window on the screen."
+msgstr "Το μέγεθος και η θέση του παραθύρου στην οθόνη."
+
+# from: WebKitGTK
+msgid "The status code of the response as returned by the server."
+msgstr "Ο κωδικός κατάστασης της απόκρισης όπως επέστρεψε από το διακομιστή."
+
+# from: WebKitGTK
+msgid "The suggested filename for the URI response"
+msgstr "Το προτεινόμενο όνομα για την απόκριση URI"
+
+# from: WebKitGTK
+msgid "The type of navigation triggering this decision"
+msgstr "Ο τύπος περιήγησης που ενεργοποιεί αυτή την απόφαση"
+
+# from: WebKitGTK
+msgid "The user agent string"
+msgstr "Η συμβολοσειρά του user agent"
+
+# from: WebKitGTK
+msgid "The web context for the view"
+msgstr "Το περιεχόμενο ιστού για την προβολή"
+
+# from: WebKitGTK
+msgid "The web view that will be printed"
+msgstr "Η προβολή ιστού που θα εκτυπωθεί"
+
+# from: WebKitGTK
+msgid "The zoom level of the view content"
+msgstr "Το επίπεδο εστίασης του περιεχομένου προβολής"
+
+# from: WebKitGTK
+msgid "There was an error creating the snapshot"
+msgstr "Υπήρξε ένα σφάλμα κατά τη δημιουργία του στιγμιότυπου"
+
+# from: WebKitGTK
+msgid "This is a searchable index. Enter search keywords: "
+msgstr "Αυτό είναι ένα ευρετήριο με δυνατότητα αναζήτησης. Εισάγετε τις λέξεις κλειδιά αναζήτησης:"
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "Χρόνος:"
+
+# from: WebKitGTK
+msgid "Title"
+msgstr "Τίτλος"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "Εντάξει"
+
+# from: WebKitGTK
+msgctxt "Title string for images"
+msgid "%s  (%dx%d pixels)"
+msgstr "%s  (%dx%d εικονοστοιχεία)"
+
+# from: WebKitGTK
+msgid "Toggle Media _Loop Playback"
+msgstr "Εναλλαγή βρόγχου αναπαραγωγής πολυμέσων"
+
+# from: WebKitGTK
+msgid "Toolbar Visible"
+msgstr "Ορατή εργαλειοθήκη"
+
+# from: Xfce xfdesktop
+msgid "Transparent"
+msgstr "Διαφανές"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "Δοκιμάστε μια διαφορετική αναζήτηση"
+
+# from: WebKitGTK
+msgid "URI"
+msgstr "URI"
+
+# from: WebKitGTK
+msgid "URI response"
+msgstr "Απόκριση URI"
+
+# from: WebKitGTK
+msgid "URL cannot be shown"
+msgstr "Αδυναμία εμφάνισης της διεύθυνσης"
+
+# from: WebKitGTK
+msgid "Unacceptable TLS certificate"
+msgstr "Μη αποδεκτό πιστοποιητικό TLS"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Στοίχιση αριστερά"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Στοίχιση δεξιά"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Έντονα"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Κέντρο"
+
+# from: Xfce libxfce4ui
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Δημιουργία δεσμού"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Αποκοπή"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Διαγραφή"
+
+# from: GNOME Shell
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "Σύρσιμο"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Μορφοποίηση"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Εσοχή"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Πλάγια"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "Στοίχιση"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Επισκόπηση"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Επικόλληση"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Remove Background"
+msgstr "Αφαίρεση φόντου"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Ορισμός χρώματος παρασκηνίου"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Δείκτης"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Εκθέτης"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Πληκτρολόγηση"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Υπογράμμιση"
+
+# from: Xfce thunar
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "Αποσύνδεση"
+
+# from: WebKitGTK
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+# from: WebKitGTK
+msgid "Unknown favicon for page %s"
+msgstr "'Αγνωστο εικονίδιο συντομεύσεων για τη σελίδα %s"
+
+# from: WebKitGTK
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+# from: LibreOffice
+msgid "User Agent"
+msgstr "User Agent (Παράγοντας χρήστη)"
+
+# from: WebKitGTK
+msgid "User agent string"
+msgstr "Συμβολοσειρά user agent"
+
+# from: WebKitGTK
+msgid "User cancelled the download"
+msgstr "Η λήψη ακυρώθηκε από το χρήστη"
+
+# from: GTK 3
+msgid "Username:"
+msgstr "Όνομα χρήστη:"
+
+# from: GNOME Settings
+msgid "Valid"
+msgstr "Έγκυρο"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Έξοδος από πλήρη οθόνη"
+
+# from: WebKitGTK
+msgid "Web Context"
+msgstr "Περιεχόμενο Ιστού"
+
+# from: WebKitGTK
+msgid "Web Inspector"
+msgstr "Επιθεωρητής Ιστού"
+
+# from: WebKitGTK
+msgid "Web View"
+msgstr "Προβολή ιστού"
+
+# from: WebKitGTK
+msgid "WebView"
+msgstr "Προβολή ιστού"
+
+# from: WebKitGTK
+msgid "WebView settings"
+msgstr "Ρυθμίσεις προβολής ιστού"
+
+# from: WebKitGTK
+msgid "WebView user content manager"
+msgstr "Διαχειριστής περιεχομένου χρηστών της προβολής ιστού"
+
+# from: WebKitGTK
+msgid "Website running in fullscreen mode"
+msgstr "Εμφάνιση σελίδας σε λειτουργία πλήρους οθόνης"
+
+# from: WebKitGTK
+msgid "Whether <a ping> should be able to send pings."
+msgstr "Αν <ένα ping> θα μπορεί να στέλνει ping."
+
+# from: WebKitGTK
+msgid "Whether Java support should be enabled."
+msgstr "Αν θα πρέπει να είναι ενεργοποιημένη η υποστήριξη Java."
+
+# from: WebKitGTK
+msgid "Whether JavaScript can access Clipboard"
+msgstr "Αν η JavaScript μπορεί να έχει πρόσβαση πρόχειρο"
+
+# from: WebKitGTK
+msgid "Whether JavaScript can open windows automatically."
+msgstr "Αν η JavaScript μπορεί να ανοίγει τα παράθυρα αυτόματα"
+
+# from: WebKitGTK
+msgid "Whether MediaSource should be enabled."
+msgstr "Αν θα ενεργοποιηθεί η πηγή πολυμέσων."
+
+# from: WebKitGTK
+msgid "Whether MediaStream content should be handled"
+msgstr "Αν θα πρέπει να γίνεται χειρισμός του περιεχομένου ροής πολυμέσων"
+
+# from: WebKitGTK
+msgid "Whether WebAudio content should be handled"
+msgstr "Αν θα πρέπει να γίνεται χειρισμός του περιεχομένου WebAudio"
+
+# from: WebKitGTK
+msgid "Whether WebGL content should be rendered"
+msgstr "Αν θα πρέπει να γίνεται απεικόνιση του περιεχομένου WebGL"
+
+# from: WebKitGTK
+msgid "Whether background images should be drawn during printing"
+msgstr "Αν θα εμφανίζονται εικόνες φόντου κατά την εκτύπωση"
+
+# from: WebKitGTK
+msgid "Whether file access is allowed from file URLs."
+msgstr "Αν θα επιτρέπεται η πρόσβαση του αρχείου από τις διευθύνσεις."
+
+# from: WebKitGTK
+msgid "Whether it is possible to create modal dialogs"
+msgstr "Αν υπάρχει η δυνατότητα δημιουργίας σχηματικών διαλόγων"
+
+# from: WebKitGTK
+msgid "Whether media playback allows inline"
+msgstr "Αν η αναπαραγωγή πολυμέσων μπορεί να είναι ενσωματωμένη"
+
+# from: WebKitGTK
+msgid "Whether media playback requires user gesture"
+msgstr "Αν η αναπαραγωγή πολυμέσων απαιτεί κίνηση από τον χρήστη"
+
+# from: WebKitGTK
+msgid "Whether the content can be modified by the user."
+msgstr "Αν το περιεχόμενο μπορεί να τροποποιηθεί από τον χρήστη."
+
+# from: WebKitGTK
+msgid "Whether the destination may be overwritten"
+msgstr "Αν ο προορισμός μπορεί να αντικατασταθεί"
+
+# from: WebKitGTK
+msgid "Whether the file chooser should allow selecting multiple files"
+msgstr "Αν ο επιλογέας αρχείων θα επιτρέπει την επιλογή πολλαπλών αρχείων"
+
+# from: WebKitGTK
+msgid "Whether the inspector can be attached to the same window that contains the inspected view"
+msgstr "Αν ο ελεγκτής μπορεί να προσαρτηθεί στο ίδιο παράθυρο όπου γίνεται ο έλεγχος"
+
+# from: WebKitGTK
+msgid "Whether the locationbar should be visible for the window."
+msgstr "Αν η γραμμή τοποθεσίας θα πρέπει να είναι ορατή για το παράθυρο."
+
+# from: WebKitGTK
+msgid "Whether the menubar should be visible for the window."
+msgstr "Αν η γραμμή μενού θα πρέπει να είναι ορατή για το παράθυρο."
+
+# from: WebKitGTK
+msgid "Whether the page cache should be used"
+msgstr "Αν θα πρέπει να χρησιμοποιηθεί η λανθάνουσα μνήμη σελίδας"
+
+# from: WebKitGTK
+msgid "Whether the scrollbars should be visible for the window."
+msgstr "Αν οι γραμμές κύλισης θα πρέπει να είναι ορατές για το παράθυρο."
+
+# from: WebKitGTK
+msgid "Whether the statusbar should be visible for the window."
+msgstr "Αν η γραμμή κατάστασης θα πρέπει να είναι ορατή για το παράθυρο."
+
+# from: WebKitGTK
+msgid "Whether the toolbar should be visible for the window."
+msgstr "Αν η εργαλειοθήκη θα πρέπει να είναι ορατή για το παράθυρο."
+
+# from: WebKitGTK
+msgid "Whether the view is loading a page"
+msgstr "Αν η προβολή φορτώνει μια σελίδα"
+
+# from: WebKitGTK
+msgid "Whether the view is playing audio"
+msgstr "Αν η προβολή αναπαράγει ήχο"
+
+# from: WebKitGTK
+msgid "Whether the window can be resized."
+msgstr "Αν το παράθυρο θα μπορεί να αλλάζει μέγεθος."
+
+# from: WebKitGTK
+msgid "Whether to draw compositing borders and repaint counters"
+msgstr "Αν θα σχεδιάζονται περιθώρια σύνθεσης και μετρητές ενημέρωσης"
+
+# from: WebKitGTK
+msgid "Whether to enable DNS prefetching"
+msgstr "Αν θα ενεργοποιηθεί η προανάκτηση DNS"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 Local Storage support."
+msgstr "Αν θα ενεργοποιηθεί η υποστήριξη τοπικής αποθήκευσης HTML5."
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 database support."
+msgstr "Αν θα ενεργοποιηθεί η υποστήριξη βάσης δεδομένων HTML5."
+
+# from: WebKitGTK
+msgid "Whether to enable Spatial Navigation support."
+msgstr "Αν θα ενεργοποιηθεί η υποστήριξη χωρικής περιήγησης"
+
+# from: WebKitGTK
+msgid "Whether to enable accelerated 2D canvas"
+msgstr "Αν θα ενεργοποιηθεί επιταχυνόμενος καμβάς 2Δ"
+
+# from: WebKitGTK
+msgid "Whether to enable accessibility enhanced keyboard navigation"
+msgstr "Αν θα ενεργοποιηθεί η προσιτότητα με βελτιωμένη περιήγηση πληκτρολογίου"
+
+# from: WebKitGTK
+msgid "Whether to enable developer extras"
+msgstr "Αν θα ενεργοποιηθούν προσθέτα στοιχεία προγραμματισμού"
+
+# from: WebKitGTK
+msgid "Whether to enable frame flattening."
+msgstr "Αν θα ενεργοποιηθεί η ομαδοποίηση πλαισίων"
+
+# from: WebKitGTK
+msgid "Whether to enable offline web application cache."
+msgstr "Αν θα ενεργοποιηθεί η μνήμη εφαρμογής ιστού εκτός σύνδεσης"
+
+# from: WebKitGTK
+msgid "Whether to enable private browsing"
+msgstr "Αν θα ενεργοποιηθεί η ιδιωτική περιήγηση"
+
+# from: WebKitGTK
+msgid "Whether to enable resizable text areas"
+msgstr "Αν θα ενεργοποιηθεί η δυνατότητα αλλαγής μεγέθους σε περιοχές κειμένου"
+
+# from: WebKitGTK
+msgid "Whether to enable smooth scrolling"
+msgstr "Αν θα ενεργοποιηθεί η ομαλή κύλιση"
+
+# from: WebKitGTK
+msgid "Whether to enable tabs to links"
+msgstr "Αν θα ενεργοποιηθούν καρτέλες σε συνδέσμους"
+
+# from: WebKitGTK
+msgid "Whether to enable the Javascript Fullscreen API"
+msgstr "Αν θα ενεργοποιηθεί το Javascript API πλήρους οθόνης"
+
+# from: WebKitGTK
+msgid "Whether to enable the XSS auditor."
+msgstr "Αν θα ενεργοποιηθεί ο ελεγκτής XSS."
+
+# from: WebKitGTK
+msgid "Whether to load site icons ignoring image load setting."
+msgstr "Αν θα φορτώνονται εικονίδια ιστότοπων αγνοώνταςρυθμίσεις φόρτωσης εικόνων."
+
+# from: WebKitGTK
+msgid "Whether to write console messages on stdout"
+msgstr "Αν θα εγγράφονται μηνύματα κονσόλας σε τυπική έξοδο"
+
+# from: WebKitGTK
+msgid "Whether window will be displayed fullscreen."
+msgstr "Αν το παράθυρο θα εμφανίζεται σε πλήρη οθόνη."
+
+# from: WebKitGTK
+msgid "Whether zoom level of web view changes only the text size"
+msgstr "Αν το επίπεδο εστίασης της προβολής ιστού αλλάζει μόνο το μέγεθος κειμένου"
+
+# from: GTK 3
+msgid "Width"
+msgstr "Πλάτος"
+
+# from: WebKitGTK
+msgid "Write console messages on stdout"
+msgstr "Εγγραφή μηνυμάτων κονσόλας σε τυπική έξοδο"
+
+# from: WebKitGTK
+msgid "ZWJ Zero width _joiner"
+msgstr "ZWJ Συνδετικό μηδενικού πλάτους"
+
+# from: WebKitGTK
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "ZWNJ Μη συνδετικό μηδενικού πλάτους"
+
+# from: WebKitGTK
+msgid "ZWS _Zero width space"
+msgstr "ZWS Διάστημα μηδενικού πλάτους"
+
+# from: WebKitGTK
+msgid "Zoom Text Only"
+msgstr "Εστίαση μόνο του κειμένου "
+
+# from: WebKitGTK
+msgid "Zoom level"
+msgstr "Επίπεδο μεγέθυνσης"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Πραγματικό μέγεθος"
+
+# from: WebKitGTK
+msgid "_Authenticate"
+msgstr "Πιστοποίηση"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Πίσω"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Έντονα"
+
+# from: WebKitGTK
+msgid "_Cancel"
+msgstr "Aκύρωση"
+
+# from: WebKitGTK
+msgid "_Check Document Now"
+msgstr "Έλεγχος εγγράφου τώρα"
+
+# from: WebKitGTK
+msgid "_Clear recent searches"
+msgstr "Εκκαθάριση πρόσφατων αναζητήσεων"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Κλείσιμο"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Αντιγραφή"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Διαγραφή"
+
+# from: WebKitGTK
+msgid "_Download Linked File"
+msgstr "Λήψη αρχείου συνδέσμου"
+
+# from: WebKitGTK
+msgid "_Font"
+msgstr "Γραμματοσειρά"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Μπροστά"
+
+# from: WebKitGTK
+msgid "_Hide Media Controls"
+msgstr "Απόκρυψη ελέγχων πολυμέσων"
+
+# from: WebKitGTK
+msgid "_Hide Spelling and Grammar"
+msgstr "Απόκρυψη ορθογραφικών και γραμματικών λαθών"
+
+# from: WebKitGTK
+msgid "_Ignore Spelling"
+msgstr "Αγνόηση ορθογραφίας"
+
+# from: WebKitGTK
+msgid "_Insert Unicode Control Character"
+msgstr "Εισαγωγή χαρακτήρα ελέγχου Unicode"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Πλάγια"
+
+# from: WebKitGTK
+msgid "_Learn Spelling"
+msgstr "Εκμάθηση ορθογραφίας"
+
+# from: WebKitGTK
+msgid "_Look Up in Dictionary"
+msgstr "Αναζήτηση στο λεξικό"
+
+# from: WebKitGTK
+msgid "_Mute"
+msgstr "Σίγαση"
+
+# from: LibreOffice
+msgid "_Next Page"
+msgstr "Επόμενη σελίδα"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "Εντάξει"
+
+# from: WebKitGTK
+msgid "_Open Link"
+msgstr "Άνοιγμα συνδέσμου"
+
+# from: WebKitGTK
+msgid "_Outline"
+msgstr "Επισκόπηση"
+
+# from: WebKitGTK
+msgid "_Password"
+msgstr "Κωδικός πρόσβασης"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Επικόλληση"
+
+# from: WebKitGTK
+msgid "_Pause"
+msgstr "Παύση"
+
+# from: WebKitGTK
+msgid "_Play"
+msgstr "Αναπαραγωγή"
+
+# from: LibreOffice
+msgid "_Previous Page"
+msgstr "Προηγούμενη σελίδα"
+
+# from: WebKitGTK
+msgid "_Reload"
+msgstr "Ανανέωση"
+
+# from: WebKitGTK
+msgid "_Remember password"
+msgstr "Απομνημόνευση κωδικού πρόσβασης"
+
+# from: WebKitGTK
+msgid "_Search the Web"
+msgstr "Αναζήτηση στον Ιστό"
+
+# from: WebKitGTK
+msgid "_Show Media Controls"
+msgstr "Εμφάνιση ελέγχων πολυμέσων"
+
+# from: WebKitGTK
+msgid "_Show Spelling and Grammar"
+msgstr "Εμφάνιση ορθογραφικών και γραμματικών λαθών"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Διακοπή"
+
+# from: WebKitGTK
+msgid "_Toggle Media Controls"
+msgstr "Εναλλαγή ελέγχων πολυμέσων"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Υπογράμμιση"
+
+# from: WebKitGTK
+msgid "_Username"
+msgstr "Όνομα χρήστη"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Μεγέθυνση"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Σμίκρυνση"
+
+# from: WebKitGTK
+msgid "activate"
+msgstr "ενεργοποίηση"
+
+# from: WebKitGTK
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "Υποβολή"
+
+# from: WebKitGTK
+msgid "audio element playback controls and status display"
+msgstr "έλεγχοι αναπαραγωγής στοιχείων ήχου και εμφάνιση κατάστασης"
+
+# from: WebKitGTK
+msgid "audio playback"
+msgstr "αναπαραγωγή ήχου"
+
+# from: WebKitGTK
+msgid "back 30 seconds"
+msgstr "πίσω 30 δευτερόλεπτα"
+
+# from: WebKitGTK
+msgid "begin playback"
+msgstr "έναρξη αναπαραγωγής"
+
+# from: WebKitGTK
+msgid "cancel"
+msgstr "ακύρωση"
+
+# from: WebKitGTK
+msgid "check"
+msgstr "επιλογή"
+
+# from: WebKitGTK
+msgid "contact info auto fill"
+msgstr "αυτόματη συμπλήρωση πληροφοριών επικοινωνίας"
+
+# from: WebKitGTK
+msgid "current movie status"
+msgstr "τρέχουσα κατάσταση ταινίας"
+
+# from: WebKitGTK
+msgid "current movie time in seconds"
+msgstr "τρέχον χρόνος ταινίας σε δευτερόλεπτα"
+
+# from: WebKitGTK
+msgid "definition"
+msgstr "ορισμός"
+
+# from: WebKitGTK
+msgid "description"
+msgstr "περιγραφή"
+
+# from: WebKitGTK
+msgid "description list"
+msgstr "λίστα περιγραφής"
+
+# from: WebKitGTK
+msgid "elapsed time"
+msgstr "χρόνο που έχει παρέλθει"
+
+# from: WebKitGTK
+msgid "enter fullscreen"
+msgstr "μετάβαση σε πλήρη οθόνη"
+
+# from: WebKitGTK
+msgid "exit fullscreen"
+msgstr "έξοδος από πλήρη οθόνη"
+
+# from: WebKitGTK
+msgid "fast forward"
+msgstr "γρήγορη προώθηση"
+
+# from: WebKitGTK
+msgid "fast reverse"
+msgstr "γρήγορη επαναφορά"
+
+# from: WebKitGTK
+msgid "footer"
+msgstr "υποσέλιδο"
+
+# from: WebKitGTK
+msgid "hide closed captions"
+msgstr "απόκρυψη κλειστών λεζάντων"
+
+# from: WebKitGTK
+msgid "indefinite time"
+msgstr "αορίστου χρόνου"
+
+# from: WebKitGTK
+msgid "jump"
+msgstr "μετάβαση"
+
+# from: WebKitGTK
+msgid "media controls"
+msgstr "έλεγχοι πολυμέσων"
+
+# from: Gnumeric
+msgid "minutes"
+msgstr "λεπτά"
+
+# from: WebKitGTK
+msgid "movie time"
+msgstr "χρόνος ταινίας"
+
+# from: WebKitGTK
+msgid "movie time scrubber"
+msgstr "επιλογέας χρόνου ταινίας"
+
+# from: WebKitGTK
+msgid "movie time scrubber thumb"
+msgstr "μικρογραφία επιλογέα χρόνου ταινίας"
+
+# from: WebKitGTK
+msgid "mute"
+msgstr "σίγαση"
+
+# from: WebKitGTK
+msgid "mute audio tracks"
+msgstr "σίγαση κομματιών ήχου"
+
+# from: WebKitGTK
+msgid "number of seconds of movie remaining"
+msgstr "αριθμός δευτερολέπτων της ταινίας που απομένει"
+
+# from: GTK 3
+msgid "output"
+msgstr "αποτέλεσμα"
+
+# from: WebKitGTK
+msgid "password auto fill"
+msgstr "αυτόματη συμπλήρωση κωδικού πρόσβασης"
+
+# from: WebKitGTK
+msgid "pattern mismatch"
+msgstr "ασυμφωνία μοτίβου"
+
+# from: WebKitGTK
+msgid "pause"
+msgstr "παύση"
+
+# from: WebKitGTK
+msgid "pause playback"
+msgstr "παύση αναπαραγωγής"
+
+# from: WebKitGTK
+msgid "play"
+msgstr "αναπαραγωγή"
+
+# from: WebKitGTK
+msgid "press"
+msgstr "πάτημα"
+
+# from: WebKitGTK
+msgid "range overflow"
+msgstr "υπερχείλιση εύρους"
+
+# from: WebKitGTK
+msgid "range underflow"
+msgstr "υποχείλιση εύρους"
+
+# from: WebKitGTK
+msgid "remaining time"
+msgstr "υπολειπόμενος χρόνος"
+
+# from: WebKitGTK
+msgid "return streaming movie to real time"
+msgstr "επιστροφή συνεχούς ροής ταινίας σε πραγματικό χρόνο"
+
+# from: WebKitGTK
+msgid "return to realtime"
+msgstr "επιστροφή στον πραγματικό χρόνο"
+
+# from: Geany
+msgid "seconds"
+msgstr "δευτερόλεπτα"
+
+# from: WebKitGTK
+msgid "seek movie back 30 seconds"
+msgstr "αναζήτηση ατην ταινία 30 δευτερόλεπτα προς τα πίσω"
+
+# from: WebKitGTK
+msgid "seek quickly back"
+msgstr "γρήγορη αναζήτηση προς τα πίσω"
+
+# from: WebKitGTK
+msgid "seek quickly forward"
+msgstr "γρήγορη αναζήτηση προς τα εμπρός"
+
+# from: WebKitGTK
+msgid "select"
+msgstr "επιλογή"
+
+# from: WebKitGTK
+msgid "show closed captions"
+msgstr "εμφάνιση κλειστών λεζάντων"
+
+# from: WebKitGTK
+msgid "start displaying closed captions"
+msgstr "Έναρξη εμφάνισης κλειστών λεζάντων"
+
+# from: WebKitGTK
+msgid "status"
+msgstr "κατάσταση"
+
+# from: WebKitGTK
+msgid "step mismatch"
+msgstr "ασυμφωνία βήματος"
+
+# from: WebKitGTK
+msgid "stop displaying closed captions"
+msgstr "διακοπή εμφάνισης κλειστών λεζάντων"
+
+# from: WebKitGTK
+msgid "term"
+msgstr "όρος"
+
+# from: WebKitGTK
+msgid "timeline slider thumb"
+msgstr "μικρογραφία ολισθητή χρονογραμμής"
+
+# from: WebKitGTK
+msgid "too long"
+msgstr "πολύ μεγάλο"
+
+# from: WebKitGTK
+msgid "type mismatch"
+msgstr "ασυμφωνία τύπου "
+
+# from: WebKitGTK
+msgid "uncheck"
+msgstr "αποεπιλογή"
+
+# from: WebKitGTK
+msgid "unmute"
+msgstr "άρση σίγασης"
+
+# from: WebKitGTK
+msgid "unmute audio tracks"
+msgstr "άρση σίγασης κομματιών ήχου"
+
+# from: WebKitGTK
+msgid "value missing"
+msgstr "λείπει τιμή"
+
+# from: WebKitGTK
+msgid "video element playback controls and status display"
+msgstr "έλεγχοι αναπαραγωγής στοιχείων βίντεο και εμφάνιση κατάστασης"
+
+# from: WebKitGTK
+msgid "video playback"
+msgstr "αναπαραγωγή βίντεο"

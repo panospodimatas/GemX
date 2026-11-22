@@ -1,0 +1,408 @@
+# wpe (WPE) in szl: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: szl\n"
+
+# from: LibreOffice
+msgid "(None)"
+msgstr "(Brak)"
+
+# from: LibreOffice
+msgid "Authentication Required"
+msgstr "Wymogano autoryzacyjo"
+
+# from: LibreOffice
+msgid "Button"
+msgstr "Knefel"
+
+# from: LibreOffice
+msgid "Cancel"
+msgstr "Pociep"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Kōntekst"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Formanty"
+
+# from: Firefox
+msgid "Cop_y Image"
+msgstr "Skopiuj ôbroz"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Kopiuj link"
+
+# from: LibreOffice
+msgid "Cu_t"
+msgstr "Wytnij"
+
+# from: LibreOffice
+msgid "Default"
+msgstr "Wychodno"
+
+# from: Firefox
+msgid "Destination"
+msgstr "Cyl"
+
+# from: Firefox
+msgid "Details"
+msgstr "Informacyje…"
+
+# from: Firefox
+msgid "Done"
+msgstr "Fertich"
+
+# from: Firefox
+msgid "Enabled"
+msgstr "Załōnczōne"
+
+# from: LibreOffice
+msgid "Encoding"
+msgstr "Kodowanie"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Wlyź do trybu cołkigo ekranu"
+
+# from: LibreOffice
+msgid "Flags"
+msgstr "Fany"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Geōmetryjo"
+
+# from: LibreOffice
+msgid "Hide"
+msgstr "Skryj"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Skryj kōntrolery"
+
+# from: LibreOffice
+msgid "ID"
+msgstr "Idyntyfikatōr"
+
+# from: Firefox
+msgid "Loading..."
+msgstr "Ladowanie…"
+
+# from: Firefox
+msgid "Loading…"
+msgstr "Ladowanie…"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Pyntla"
+
+# from: LibreOffice
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Niyznōmy"
+
+# from: LibreOffice
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Niyznōmy"
+
+# from: LibreOffice
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Niyznōmy"
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Zastawiōny"
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Zastawiōny"
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Włōncz"
+
+# from: LibreOffice
+msgid "Name"
+msgstr "Miano"
+
+# from: LibreOffice
+msgid "Off"
+msgstr "Zastawiōny"
+
+# from: Firefox
+msgid "Open Link in New _Window"
+msgstr "Ôtwōrz link we nowym ôknie"
+
+# from: Firefox
+msgid "Open _Frame in New Window"
+msgstr "Ôtwōrz rōma w nowym ôknie"
+
+# from: LibreOffice
+msgid "Parameters"
+msgstr "Parametry"
+
+# from: LibreOffice
+msgid "Password:"
+msgstr "Hasło:"
+
+# from: Firefox
+msgid "Pause"
+msgstr "Pauza"
+
+# from: LibreOffice
+msgid "Play"
+msgstr "Grej"
+
+# from: LibreOffice
+msgid "Progress"
+msgstr "Postymp"
+
+# from: LibreOffice
+msgid "Recent"
+msgstr "Niydowno używane"
+
+# from: LibreOffice
+msgid "Reset"
+msgstr "Prziwrōć"
+
+# from: LibreOffice
+msgid "Search"
+msgstr "Szukej"
+
+# from: LibreOffice
+msgid "Select _All"
+msgstr "Zaznacz wszyjsko"
+
+# from: LibreOffice
+msgid "Settings"
+msgstr "Sztelōnki"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Pokoż kōntrolery"
+
+# from: LibreOffice
+msgid "Size"
+msgstr "Miara"
+
+# from: LibreOffice
+msgid "Status"
+msgstr "Sztand"
+
+# from: LibreOffice
+msgid "Symbols"
+msgstr "Symbole"
+
+# from: LibreOffice
+msgid "Title"
+msgstr "Tytuł"
+
+# from: LibreOffice
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "OK"
+
+# from: LibreOffice
+msgid "Transparent"
+msgstr "Przejzdrziste"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Wyrōwnej do lewyj"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Wyrōwnej do prawyj"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Ruby"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Na postrzodku"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Wytnij"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Skasuj"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Wetniyńcie"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Kursywa"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Kōnspekt"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Wraź"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Indeks spodni"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Indeks wiyrchni"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Podkryślynie"
+
+# from: LibreOffice
+msgid "Unknown"
+msgstr "Niyznōmy"
+
+# from: LibreOffice
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Niyznōmy"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Wylyź z trybu cołkigo ekranu"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Zwiynkszej ino tekst"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Prawo srogość"
+
+# from: Firefox
+msgid "_Back"
+msgstr "Nazod"
+
+# from: LibreOffice
+msgid "_Bold"
+msgstr "Ruby"
+
+# from: LibreOffice
+msgid "_Cancel"
+msgstr "Pociep"
+
+# from: LibreOffice
+msgid "_Close"
+msgstr "Zawrzij"
+
+# from: LibreOffice
+msgid "_Copy"
+msgstr "Skopiuj"
+
+# from: LibreOffice
+msgid "_Delete"
+msgstr "Skasuj"
+
+# from: LibreOffice
+msgid "_Font"
+msgstr "Fōnt"
+
+# from: Firefox
+msgid "_Forward"
+msgstr "Do przodku"
+
+# from: LibreOffice
+msgid "_Italic"
+msgstr "Pochylynie"
+
+# from: Firefox
+msgid "_Mute"
+msgstr "Wyłōncz klang"
+
+# from: LibreOffice
+msgid "_Next Page"
+msgstr "Dalszo strōna"
+
+# from: LibreOffice
+msgid "_OK"
+msgstr "OK"
+
+# from: Firefox
+msgid "_Open Link"
+msgstr "Ôtwōrz link"
+
+# from: LibreOffice
+msgid "_Outline"
+msgstr "Kōnspekt"
+
+# from: LibreOffice
+msgid "_Password"
+msgstr "Hasło"
+
+# from: LibreOffice
+msgid "_Paste"
+msgstr "Wraź"
+
+# from: Firefox
+msgid "_Pause"
+msgstr "Pauza"
+
+# from: LibreOffice
+msgid "_Play"
+msgstr "Grej"
+
+# from: LibreOffice
+msgid "_Previous Page"
+msgstr "Piyrwyjszo strōna"
+
+# from: Firefox
+msgid "_Reload"
+msgstr "Przeladuj"
+
+# from: LibreOffice
+msgid "_Remember password"
+msgstr "Spamiyntej hasło"
+
+# from: Ubuntu Ubiquity
+msgid "_Stop"
+msgstr "Zastow"
+
+# from: LibreOffice
+msgid "_Underline"
+msgstr "Podkryślynie"
+
+# from: LibreOffice
+msgid "_Zoom In"
+msgstr "Powiynkszynie"
+
+# from: LibreOffice
+msgid "_Zoom Out"
+msgstr "Pōmyńszynie"
+
+# from: LibreOffice
+msgid "minutes"
+msgstr "min"

@@ -1,0 +1,2283 @@
+# wpe (WPE) in es: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+
+# from: WebKitGTK
+msgid "%1$d days %2$d hours %3$d minutes %4$d seconds"
+msgstr "%1$d días %2$d horas %3$d minutos %4$d segundos"
+
+# from: WebKitGTK
+msgid "%1$d hours %2$d minutes %3$d seconds"
+msgstr "%1$d horas %2$d minutos %3$d segundos"
+
+# from: WebKitGTK
+msgid "%1$d minutes %2$d seconds"
+msgstr "%1$d minutos %2$d segundos"
+
+# from: WebKitGTK
+msgid "%1$d seconds"
+msgstr "%1$d segundos"
+
+# from: WebKitGTK
+msgid "%d files"
+msgstr "%d archivos"
+
+# from: WebKitGTK
+msgid "%s %d×%d pixels"
+msgstr "%s %d×%d píxeles"
+
+# from: WebKitGTK
+msgid "%s WebCrypto Master Key"
+msgstr "Clave maestra WebCrypto %s"
+
+# from: GTK 3
+msgid "(None)"
+msgstr "(Ninguno)"
+
+# from: WebKitGTK
+msgid "<filename> %d×%d pixels"
+msgstr "<filename> %dx%d pixeles"
+
+# from: GTK 3
+msgid "Activities"
+msgstr "Actividades"
+
+# from: WebKitGTK
+msgid "Allow Overwrite"
+msgstr "Permitir sobrescritura"
+
+# from: WebKitGTK
+msgid "Allow modal dialogs"
+msgstr "Permitir diálogos modales"
+
+# from: WebKitGTK
+msgid "An estimate of the percent completion for a document load"
+msgstr "Una estimación del porcentaje final para la carga de un documento"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "Animales y naturaleza"
+
+# from: WebKitGTK
+msgid "Apple Pay"
+msgstr "Apple Pay"
+
+# from: WebKitGTK
+msgid "Are you sure you want to leave this page?"
+msgstr "¿Está seguro de que quiere abandonar esta página?"
+
+# from: WebKitGTK
+msgid "Authentication Required"
+msgstr "Autenticación requerida"
+
+# from: WebKitGTK
+msgid "Authentication required by %s:%i"
+msgstr "Autenticación requerida por %s:%i"
+
+# from: WebKitGTK
+msgid "Auto (Recommended)"
+msgstr "Auto (recomendado)"
+
+# from: WebKitGTK
+msgid "Auto load images"
+msgstr "Cargar imágenes automáticamente"
+
+# from: WebKitGTK
+msgid "Body"
+msgstr "Cuerpo"
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "Cuerpo y ropa"
+
+# from: WebKitGTK
+msgid "Book with Apple Pay"
+msgstr "Reservar con Apple Pay"
+
+# from: Gnumeric
+msgid "Button"
+msgstr "Botón"
+
+# from: WebKitGTK
+msgid "Buy with Apple Pay"
+msgstr "Comprar con Apple Pay"
+
+# from: WebKitGTK
+msgid "Cancel"
+msgstr "Cancelar"
+
+# from: WebKitGTK
+msgid "Check Spelling While _Typing"
+msgstr "Comprobar ortografía al escribir"
+
+# from: WebKitGTK
+msgid "Check _Grammar With Spelling"
+msgstr "Comprobar gramática y ortografía"
+
+# from: WebKitGTK
+msgid "Check out with Apple Pay"
+msgstr "Verificar con Apple Pay"
+
+# from: WebKitGTK
+msgid "Choose File"
+msgstr "Elegir archivo"
+
+# from: WebKitGTK
+msgid "Choose Files"
+msgstr "Elegir archivos"
+
+# from: WebKitGTK
+msgid "Clear Recent Searches"
+msgstr "Limpiar búsquedas recientes"
+
+# from: WebKitGTK
+msgid "Click to Exit Full Screen"
+msgstr "Pulse para salir del modo a pantalla completa"
+
+# from: WebKitGTK
+msgid "Click to restart"
+msgstr "Pulsar para reiniciar"
+
+# from: WebKitGTK
+msgid "Content Length"
+msgstr "Longitud del contenido"
+
+# from: WebKitGTK
+msgid "Content with specified MIME type can’t be shown"
+msgstr "No se puede mostrar el contenido con el tipo MIME especificado"
+
+# from: WebKitGTK
+msgid "Context"
+msgstr "Contexto"
+
+# from: WebKitGTK
+msgid "Controls"
+msgstr "Controles"
+
+# from: WebKitGTK
+msgid "Cop_y Audio Link Location"
+msgstr "Copiar la ubicación del enlace sonido"
+
+# from: WebKitGTK
+msgid "Cop_y Image"
+msgstr "Copiar imagen"
+
+# from: WebKitGTK
+msgid "Cop_y Video Link Location"
+msgstr "Copiar la dirección del enlace de vídeo"
+
+# from: WebKitGTK
+msgid "Copy Audio Address"
+msgstr "Copiar la dirección del sonido"
+
+# from: WebKitGTK
+msgid "Copy Image _Address"
+msgstr "Copiar la dirección de la imagen"
+
+# from: WebKitGTK
+msgid "Copy Link"
+msgstr "Copiar enlace"
+
+# from: WebKitGTK
+msgid "Copy Link Loc_ation"
+msgstr "Copiar dirección del enlace"
+
+# from: WebKitGTK
+msgid "Copy Video Address"
+msgstr "Copiar la dirección del vídeo"
+
+# from: WebKitGTK
+msgid "Cu_t"
+msgstr "Cortar"
+
+# from: WebKitGTK
+msgid "Current RGBA color"
+msgstr "Color RGBA actual"
+
+# from: WebKitGTK
+msgid "Cursive font family"
+msgstr "Familia tipográfica cursiva"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Fecha de modificación"
+
+# from: WebKitGTK
+msgctxt "Day label in date picker"
+msgid "DAY"
+msgstr "DÍA"
+
+# from: WebKitGTK
+msgid "Default"
+msgstr "Predeterminado"
+
+# from: Gnumeric
+msgid "Default Font Size"
+msgstr "Tamaño de tipografía predeterminado"
+
+# from: WebKitGTK
+msgid "Default charset"
+msgstr "Conjunto de caracteres predeterminado"
+
+# from: WebKitGTK
+msgid "Default font family"
+msgstr "Familia tipográfica predeterminada"
+
+# from: WebKitGTK
+msgid "Default font size"
+msgstr "Tamaño de predeterminado de la tipografía"
+
+# from: WebKitGTK
+msgid "Default monospace font size"
+msgstr "Tamaño predeterminado de la tipografía monoespaciada"
+
+# from: WebKitGTK
+msgid "Destination"
+msgstr "Destino"
+
+# from: WebKitGTK
+msgid "Details"
+msgstr "Detalles"
+
+# from: WebKitGTK
+msgid "Determines the current progress of the download"
+msgstr "Determina el progreso actual de la descarga"
+
+# from: Xfce thunar
+msgid "Display Name"
+msgstr "Nombre de la pantalla"
+
+# from: WebKitGTK
+msgid "Donate with Apple Pay"
+msgstr "Donar con Apple Pay"
+
+# from: WebKitGTK
+msgid "Done"
+msgstr "Hecho"
+
+# from: WebKitGTK
+msgid "Download Image"
+msgstr "Descargar imagen"
+
+# from: WebKitGTK
+msgid "Download _Audio"
+msgstr "Descargar sonido"
+
+# from: WebKitGTK
+msgid "Download _Video"
+msgstr "Descargar vídeo"
+
+# from: WebKitGTK
+msgid "Draw compositing indicators"
+msgstr "Dibujar indicadores de composición"
+
+# from: WebKitGTK
+msgid "Editable"
+msgstr "Editable"
+
+# from: WebKitGTK
+msgid "Enable Caret Browsing"
+msgstr "Activar navegación por cursor"
+
+# from: WebKitGTK
+msgid "Enable Fullscreen"
+msgstr "Activar pantalla completa"
+
+# from: WebKitGTK
+msgid "Enable HTML5 database"
+msgstr "Activar la base de datos de HTML5"
+
+# from: WebKitGTK
+msgid "Enable HTML5 local storage"
+msgstr "Activar el almacén local de HTML5"
+
+# from: WebKitGTK
+msgid "Enable Java"
+msgstr "Activar Java"
+
+# from: WebKitGTK
+msgid "Enable JavaScript"
+msgstr "Activar JavaScript"
+
+# from: WebKitGTK
+msgid "Enable JavaScript."
+msgstr "Activar JavaScript."
+
+# from: WebKitGTK
+msgid "Enable MediaSource"
+msgstr "Activar MediaSource"
+
+# from: WebKitGTK
+msgid "Enable MediaStream"
+msgstr "Activar MediaStream"
+
+# from: WebKitGTK
+msgid "Enable Site Specific Quirks"
+msgstr "Activar las características especiales del sitio"
+
+# from: WebKitGTK
+msgid "Enable Spatial Navigation"
+msgstr "Activar la navegación espacial"
+
+# from: WebKitGTK
+msgid "Enable WebAudio"
+msgstr "Activar WebAudio"
+
+# from: WebKitGTK
+msgid "Enable WebGL"
+msgstr "Activar WebGL"
+
+# from: WebKitGTK
+msgid "Enable XSS auditor"
+msgstr "Activar el auditor de XSS"
+
+# from: WebKitGTK
+msgid "Enable accelerated 2D canvas"
+msgstr "Activar el lienzo 2D acelerado"
+
+# from: WebKitGTK
+msgid "Enable developer extras"
+msgstr "Activar extras para desarrolladores"
+
+# from: WebKitGTK
+msgid "Enable embedded plugin objects."
+msgstr "Activar objetos de complementos empotrados."
+
+# from: WebKitGTK
+msgid "Enable frame flattening"
+msgstr "Activar aplanamiento de marcos"
+
+# from: WebKitGTK
+msgid "Enable hyperlink auditing"
+msgstr "Activar la auditoría de enlaces"
+
+# from: WebKitGTK
+msgid "Enable offline web application cache"
+msgstr "Activar la caché de aplicación web desconectada"
+
+# from: WebKitGTK
+msgid "Enable page cache"
+msgstr "Activar caché de páginas"
+
+# from: WebKitGTK
+msgid "Enable plugins"
+msgstr "Activar complementos"
+
+# from: WebKitGTK
+msgid "Enable private browsing"
+msgstr "Activar navegación privada"
+
+# from: WebKitGTK
+msgid "Enable resizable text areas"
+msgstr "Activar áreas de texto redimensionables"
+
+# from: WebKitGTK
+msgid "Enable smooth scrolling"
+msgstr "Activar el desplazamiento suave"
+
+# from: WebKitGTK
+msgid "Enable tabs to links"
+msgstr "Activar pestañas a enlaces"
+
+# from: GTK 3
+msgid "Enabled"
+msgstr "Activada"
+
+# from: WebKitGTK
+msgid "Enables the site-specific compatibility workarounds"
+msgstr "Activar las compatibilidades alternativas específicas del sitio"
+
+# from: LibreOffice
+msgid "Encoding"
+msgstr "Codificación"
+
+# from: WebKitGTK
+msgid "Enter Full Screen"
+msgstr "Modo a pantalla completa"
+
+# from: WebKitGTK
+msgid "Enter a URL"
+msgstr "Introduzca un URL"
+
+# from: WebKitGTK
+msgid "Enter a number"
+msgstr "Introduzca un número"
+
+# from: WebKitGTK
+msgid "Enter a valid value"
+msgstr "Introduzca un valor válido"
+
+# from: WebKitGTK
+msgid "Enter an email address"
+msgstr "Introduzca una dirección de correo-e"
+
+# from: WebKitGTK
+msgid "Estimated Load Progress"
+msgstr "Progreso de carga estimado"
+
+# from: WebKitGTK
+msgid "Estimated Progress"
+msgstr "Progreso estimado"
+
+# from: WebKitGTK
+msgid "Fantasy font family"
+msgstr "Familia tipográfica de fantasía"
+
+# from: WebKitGTK
+msgid "Favicon"
+msgstr "Favicon"
+
+# from: WebKitGTK
+msgid "File does not exist"
+msgstr "El archivo no existe"
+
+# from: WebKitGTK
+msgid "Fill out this field"
+msgstr "Rellene este campo"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "Banderas"
+
+# from: WebKitGTK
+msgid "Flags with the context of the WebKitHitTestResult"
+msgstr "Opciones con el contesto del WebKitHitTestResult"
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "Comida y bebida"
+
+# from: WebKitGTK
+msgid "Frame load interrupted"
+msgstr "Se interrumpió la carga del marco"
+
+# from: WebKitGTK
+msgid "Frame name"
+msgstr "Nombre del marco"
+
+# from: WebKitGTK
+msgid "Fullscreen"
+msgstr "Pantalla completa"
+
+# from: WebKitGTK
+msgid "Geometry"
+msgstr "Geometría"
+
+# from: WebKitGTK
+msgid "Go"
+msgstr "Ir"
+
+# from: WebKitGTK
+msgid "HTML content"
+msgstr "Contenido HTML"
+
+# from: WebKitGTK
+msgid "HTTP Headers"
+msgstr "Cabeceras HTTP"
+
+# from: WebKitGTK
+msgid "Hardware Acceleration Policy"
+msgstr "Política de aceleración hardware"
+
+# from: GNOME libadwaita
+msgid "Height"
+msgstr "Altura"
+
+# from: WebKitGTK
+msgid "Hide"
+msgstr "Ocultar"
+
+# from: WebKitGTK
+msgid "Hide Controls"
+msgstr "Ocultar controles"
+
+# from: GNOME Settings
+msgid "Host"
+msgstr "Equipo"
+
+# from: WebKitGTK
+msgid "ID"
+msgstr "ID"
+
+# from: WebKitGTK
+msgid "Identifier"
+msgstr "Identificador"
+
+# from: WebKitGTK
+msgid "Ignore _Grammar"
+msgstr "Ignorar gramática"
+
+# from: WebKitGTK
+msgid "Image URI"
+msgstr "URI de la imagen"
+
+# from: WebKitGTK
+msgid "Input _Methods"
+msgstr "Métodos de entrada"
+
+# from: GTK 3
+msgid "Insert _Emoji"
+msgstr "Insertar emoji"
+
+# from: WebKitGTK
+msgid "Inspect _Element"
+msgstr "Inspeccionar elemento"
+
+# from: WebKitGTK
+msgid "Inspected URI"
+msgstr "URI inspeccionado"
+
+# from: WebKitGTK
+msgid "Invalid page range"
+msgstr "Rango de páginas no válido"
+
+# from: WebKitGTK
+msgid "Invalid value"
+msgstr "Valor no válido"
+
+# from: WebKitGTK
+msgid "Is Loading"
+msgstr "Está cargando"
+
+# from: WebKitGTK
+msgid "JavaScript can access clipboard"
+msgstr "JavaScript puede acceder al portapapeles"
+
+# from: WebKitGTK
+msgid "JavaScript can open windows automatically"
+msgstr "JavaScript puede abrir ventanas automáticamente"
+
+# from: WebKitGTK
+msgid "LRE Left-to-right _embedding"
+msgstr "Incrustamiento de izquierda a derecha [LRE]"
+
+# from: WebKitGTK
+msgid "LRM _Left-to-right mark"
+msgstr "Marca de izquierda a derecha [LRM]"
+
+# from: WebKitGTK
+msgid "LRO Left-to-right _override"
+msgstr "Sobreescritura de izquierda a derecha [LRO]"
+
+# from: WebKitGTK
+msgctxt "Label text to be used if plugin is blocked by a page's Content Security Policy"
+msgid "Blocked Plug-in"
+msgstr "Complemento bloqueado"
+
+# from: WebKitGTK
+msgctxt "Label text to be used when a plug-in was blocked from loading because it was too small"
+msgid "Plug-In too small"
+msgstr "Complemento demasiado pequeño"
+
+# from: WebKitGTK
+msgctxt "Label text to be used when an insecure plug-in version was blocked from loading"
+msgid "Blocked Plug-in"
+msgstr "Complemento bloqueado"
+
+# from: WebKitGTK
+msgctxt "Label text to be used when an unsupported plug-in was blocked from loading"
+msgid "Unsupported Plug-in"
+msgstr "Complemento no soportado"
+
+# from: WebKitGTK
+msgid "Leave Page"
+msgstr "Abandonar la página"
+
+# from: WebKitGTK
+msgid "Left to Right"
+msgstr "Izquierda a derecha"
+
+# from: WebKitGTK
+msgid "Link Label"
+msgstr "Etiqueta del enlace"
+
+# from: WebKitGTK
+msgid "Link Title"
+msgstr "Título del enlace"
+
+# from: WebKitGTK
+msgid "Link URI"
+msgstr "URI del enlace"
+
+# from: WebKitGTK
+msgid "Live Broadcast"
+msgstr "Transmisión en directo"
+
+# from: WebKitGTK
+msgid "Load icons ignoring image load setting"
+msgstr "Cargar iconos ignorando la configuración de carga de imágenes"
+
+# from: WebKitGTK
+msgid "Load images automatically."
+msgstr "Cargar imágenes automáticamente."
+
+# from: WebKitGTK
+msgid "Load request cancelled"
+msgstr "Solicitud de carga cancelada"
+
+# from: WebKitGTK
+msgid "Loading..."
+msgstr "Cargando…"
+
+# from: WebKitGTK
+msgid "Loading…"
+msgstr "Cargando…"
+
+# from: WebKitGTK
+msgid "Local Storage Directory"
+msgstr "Carpeta de almacenamiento local"
+
+# from: WebKitGTK
+msgid "Local documents on your computer"
+msgstr "Documentos locales en su equipo"
+
+# from: WebKitGTK
+msgid "Local files"
+msgstr "Archivos locales"
+
+# from: WebKitGTK
+msgid "Locationbar Visible"
+msgstr "Barra de ubicación visible"
+
+# from: WebKitGTK
+msgid "Look Up “%s”"
+msgstr "Buscar «%s»"
+
+# from: WebKitGTK
+msgid "Look Up “<selection>”"
+msgstr "Buscar «<selection>»"
+
+# from: WebKitGTK
+msgid "Loop"
+msgstr "Bucle"
+
+# from: WebKitGTK
+msgid "MIME Type"
+msgstr "Tipo MIME"
+
+# from: WebKitGTK
+msgid "MIME types"
+msgstr "Tipo MIME"
+
+# from: WebKitGTK
+msgid "MIME types filter"
+msgstr "Filtro de tipos MIME"
+
+# from: WebKitGTK
+msgid "Main frame document title"
+msgstr "Título del marco principal del documento"
+
+# from: WebKitGTK
+msgid "Match the requested format"
+msgstr "Coincida con el formato solicitado"
+
+# from: WebKitGTK
+msgid "Maximum matches count"
+msgstr "Número máximo de coincidencias"
+
+# from: WebKitGTK
+msgid "Media URI"
+msgstr "URI de los medios"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Desconocido"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Desconocido"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Desconocido"
+
+# from: WebKitGTK
+msgctxt "Menu item label for automatic track selection behavior."
+msgid "Auto (Recommended)"
+msgstr "Auto (recomendado)"
+
+# from: Gnumeric
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Auto"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Desactivados"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Desactivados"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Encendido"
+
+# from: WebKitGTK
+msgctxt "Menu section heading for subtitles"
+msgid "Subtitles"
+msgstr "Subtítulos"
+
+# from: WebKitGTK
+msgid "Menubar Visible"
+msgstr "Barra de menú visible"
+
+# from: WebKitGTK
+msgid "Minimum font size"
+msgstr "Tamaño mínimo de la tipografía"
+
+# from: WebKitGTK
+msgid "Missing Plug-in"
+msgstr "Falta el complemento"
+
+# from: WebKitGTK
+msgid "Monospace font family"
+msgstr "Familia tipográfica monoespaciada"
+
+# from: WebKitGTK
+msgctxt "Month label in date picker"
+msgid "MONTH"
+msgstr "MES"
+
+# from: WebKitGTK
+msgid "Mouse button"
+msgstr "Botón del ratón"
+
+# from: WebKitGTK
+msgid "Mouse event modifiers"
+msgstr "Modificadores de eventos del ratón"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Nombre"
+
+# from: WebKitGTK
+msgid "Navigation URI request"
+msgstr "Petición de URI de navegación"
+
+# from: WebKitGTK
+msgid "Navigation action"
+msgstr "Acción de navegación"
+
+# from: WebKitGTK
+msgid "Navigation type"
+msgstr "Tipo de navegación"
+
+# from: WebKitGTK
+msgid "No Guesses Found"
+msgstr "No se encontraron sugerencias"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "No se han encontrado resultados"
+
+# from: WebKitGTK
+msgid "No recent searches"
+msgstr "No hay búsquedas recientes"
+
+# from: WebKitGTK
+msgid "Node"
+msgstr "Nodo"
+
+# from: WebKitGTK
+msgid "Not allowed to use restricted network port"
+msgstr "No permite para utilizar el puerto de red restringido"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Objetos"
+
+# from: WebKitGTK
+msgid "Off"
+msgstr "Desactivados"
+
+# from: WebKitGTK
+msgid "Open Link in New _Window"
+msgstr "Abrir enlace en una ventana nueva"
+
+# from: WebKitGTK
+msgid "Open _Audio in New Window"
+msgstr "Abrir sonido en una ventana nueva"
+
+# from: WebKitGTK
+msgid "Open _Frame in New Window"
+msgstr "Abrir marco en una ventana nueva"
+
+# from: WebKitGTK
+msgid "Open _Image in New Window"
+msgstr "Abrir imagen en una ventana nueva"
+
+# from: WebKitGTK
+msgid "Open _Video in New Window"
+msgstr "Abrir vídeo en una ventana nueva"
+
+# from: WebKitGTK
+msgid "Operation was cancelled"
+msgstr "Se canceló la operación"
+
+# from: WebKitGTK
+msgid "PDF _Pop directional formatting"
+msgstr "Formateado direccional emergente [PDF]"
+
+# from: WebKitGTK
+msgid "Page Setup"
+msgstr "Configuración de la página"
+
+# from: WebKitGTK
+msgid "Paragraph Direction"
+msgstr "Dirección del párrafo"
+
+# from: Gnumeric
+msgid "Parameters"
+msgstr "Parámetros"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Contraseña:"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Ruta"
+
+# from: WebKitGTK
+msgid "Pause"
+msgstr "Pausar"
+
+# from: WebKitGTK
+msgid "Play"
+msgstr "Reproducir"
+
+# from: WebKitGTK
+msgid "Play movie in full screen mode"
+msgstr "Reproducir la película en modo a pantalla completa"
+
+# from: WebKitGTK
+msgid "Plug-in Failure"
+msgstr "Falló el complemento"
+
+# from: GNOME Settings
+msgid "Port"
+msgstr "Puerto"
+
+# from: WebKitGTK
+msgid "Print Backgrounds"
+msgstr "Imprimir fondos"
+
+# from: WebKitGTK
+msgid "Print Settings"
+msgstr "Configuración de impresión"
+
+# from: WebKitGTK
+msgid "Printer not found"
+msgstr "Impresora no encontrada"
+
+# from: LibreOffice
+msgid "Progress"
+msgstr "Progreso"
+
+# from: WebKitGTK
+msgid "RLE Right-to-left e_mbedding"
+msgstr "Incrustamiento de derecha a izquierda [RLE]"
+
+# from: WebKitGTK
+msgid "RLM _Right-to-left mark"
+msgstr "Marca de derecha a izquierda [RLM]"
+
+# from: WebKitGTK
+msgid "RLO Right-to-left o_verride"
+msgstr "Sobreescritura de derecha-a-izquierda [RLO]"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Recientes"
+
+# from: WebKitGTK
+msgid "Recent Searches"
+msgstr "Búsquedas recientes"
+
+# from: Firefox
+msgid "Recent searches"
+msgstr "Búsquedas recientes"
+
+# from: WebKitGTK
+msgid "Related WebView"
+msgstr "Relación con WebView"
+
+# from: WebKitGTK
+msgid "Reset"
+msgstr "Restablecer"
+
+# from: WebKitGTK
+msgid "Resizable"
+msgstr "Redimensionable"
+
+# from: WebKitGTK
+msgid "Response"
+msgstr "Respuesta"
+
+# from: WebKitGTK
+msgid "Response URI request"
+msgstr "Petición de URI de respuesta"
+
+# from: WebKitGTK
+msgid "Right to Left"
+msgstr "Derecha a izquierda"
+
+# from: WebKitGTK
+msgid "Sa_ve Image As"
+msgstr "Guardar imagen como"
+
+# from: WebKitGTK
+msgid "Sans-serif font family"
+msgstr "Familia tipográfica Sans Serif"
+
+# from: WebKitGTK
+msgid "Scrollbars Visible"
+msgstr "Barras de desplazamiento visibles"
+
+# from: WebKitGTK
+msgid "Search"
+msgstr "Buscar"
+
+# from: WebKitGTK
+msgid "Search Options"
+msgstr "Opciones de búsqueda"
+
+# from: WebKitGTK
+msgid "Search options to be used in the search operation"
+msgstr "Opciones de búsqueda que usar en la operación de búsqueda"
+
+# from: WebKitGTK
+msgid "Search text"
+msgstr "Buscar texto"
+
+# from: WebKitGTK
+msgid "Select Color"
+msgstr "Seleccionar color"
+
+# from: WebKitGTK
+msgid "Select File"
+msgstr "Seleccionar archivo"
+
+# from: WebKitGTK
+msgid "Select Files"
+msgstr "Seleccionar archivos"
+
+# from: WebKitGTK
+msgid "Select _All"
+msgstr "Seleccionar todo"
+
+# from: WebKitGTK
+msgid "Select a file"
+msgstr "Seleccione un archivo"
+
+# from: WebKitGTK
+msgid "Select an item in the list"
+msgstr "Seleccione un elemento de la lista"
+
+# from: WebKitGTK
+msgid "Select multiple files"
+msgstr "Seleccionar varios archivos"
+
+# from: WebKitGTK
+msgid "Select one of these options"
+msgstr "Seleccione una de estas opciones"
+
+# from: WebKitGTK
+msgid "Select this checkbox"
+msgstr "Marque esta casilla"
+
+# from: WebKitGTK
+msgid "Selected files"
+msgstr "Archivos seleccionados"
+
+# from: WebKitGTK
+msgid "Selection Direction"
+msgstr "Seleccionar dirección"
+
+# from: WebKitGTK
+msgid "Serif font family"
+msgstr "Familia tipográfica Serif"
+
+# from: WebKitGTK
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Establecer"
+
+# from: WebKitGTK
+msgid "Set up with Apple Pay"
+msgstr "Configurar con Apple Pay"
+
+# from: Geany
+msgid "Settings"
+msgstr "Opciones"
+
+# from: WebKitGTK
+msgid "Show Controls"
+msgstr "Mostrar controles"
+
+# from: WebKitGTK
+msgid "Show in blocked plug-in"
+msgstr "Mostrar en complemento bloqueado"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Tamaño"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "Caritas y personas"
+
+# from: WebKitGTK
+msgid "Spelling and _Grammar"
+msgstr "Ortografía y gramática"
+
+# from: GTK 3
+msgid "Status"
+msgstr "Estado"
+
+# from: WebKitGTK
+msgid "Status Code"
+msgstr "Código de estado"
+
+# from: WebKitGTK
+msgid "Statusbar Visible"
+msgstr "Barra de estado visible"
+
+# from: WebKitGTK
+msgid "Stay on Page"
+msgstr "Permanecer en la página"
+
+# from: WebKitGTK
+msgid "Strong Password"
+msgstr "Contraseña segura"
+
+# from: WebKitGTK
+msgid "Submit"
+msgstr "Enviar"
+
+# from: WebKitGTK
+msgid "Subscribe with Apple Pay"
+msgstr "Suscribirse con Apple Pay"
+
+# from: WebKitGTK
+msgid "Subtitles"
+msgstr "Subtítulos"
+
+# from: WebKitGTK
+msgid "Suggested Filename"
+msgstr "Nombre de archivo sugerido"
+
+# from: WebKitGTK
+msgid "Switch Video to _Fullscreen"
+msgstr "Cambiar vídeo a pantalla completa"
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "Símbolos"
+
+# from: WebKitGTK
+msgid "Tag"
+msgstr "Etiqueta"
+
+# from: WebKitGTK
+msgid "Text to search for in the view"
+msgstr "Texto que buscar en la vista"
+
+# from: WebKitGTK
+msgid "The MIME type of the response"
+msgstr "El tipo MIME de la respuesta"
+
+# from: WebKitGTK
+msgid "The The HTTP headers of the response"
+msgstr "Las cabeceras HTTP de la respuesta"
+
+# from: WebKitGTK
+msgid "The URI for which the response was made."
+msgstr "El URI para el que se hizo la respuesta."
+
+# from: WebKitGTK
+msgid "The URI request that is associated with this navigation"
+msgstr "El URI de la solicitud asociada a esta navegación"
+
+# from: WebKitGTK
+msgid "The URI that is currently being inspected"
+msgstr "El URI que se está inspeccionando actualmente"
+
+# from: WebKitGTK
+msgid "The URI to which the request will be made."
+msgstr "El URI al que se hará la solicitud."
+
+# from: WebKitGTK
+msgid "The URL can’t be shown"
+msgstr "No se pueden mostrar el URL"
+
+# from: WebKitGTK
+msgid "The WebKitDOMNode"
+msgstr "El WebKitDOMNode"
+
+# from: WebKitGTK
+msgid "The WebKitNavigationAction triggering this decision"
+msgstr "El WebKitNavigationAction que dispara esta decisión"
+
+# from: WebKitGTK
+msgid "The WebKitSettings of the view"
+msgstr "La configuración de WebKitSettings de la vista"
+
+# from: WebKitGTK
+msgid "The WebKitUserContentManager of the view"
+msgstr "El gestor WebKitUserContentManager de la vista"
+
+# from: WebKitGTK
+msgid "The WebKitWebsiteDataManager associated with this context"
+msgstr "El WebKitWebsiteDataManager asociado con este contexto"
+
+# from: WebKitGTK
+msgid "The WebView associated with this find controller"
+msgstr "La WebView asociada a este controlador de búsqueda"
+
+# from: WebKitGTK
+msgid "The body for the notification"
+msgstr "El cuerpo de la notificación"
+
+# from: WebKitGTK
+msgid "The current RGBA color for the request"
+msgstr "El color RGBA actual para la solicitud"
+
+# from: WebKitGTK
+msgid "The current active URI of the resource"
+msgstr "El URI activo actual del recurso"
+
+# from: WebKitGTK
+msgid "The current active URI of the view"
+msgstr "El URI activo actual de la vista"
+
+# from: WebKitGTK
+msgid "The default font size used to display monospace text."
+msgstr "El tamaño predeterminado de la tipografía usada para mostrar texto monoespaciado."
+
+# from: WebKitGTK
+msgid "The default font size used to display text."
+msgstr "El tamaño predeterminado de la tipografía usada para mostrar texto."
+
+# from: WebKitGTK
+msgid "The expected content length of the response."
+msgstr "La longitud esperada del contenido de la respuesta."
+
+# from: WebKitGTK
+msgid "The favicon associated to the view, if any"
+msgstr "El «favicon» asociado a la vista, si existe"
+
+# from: WebKitGTK
+msgid "The filter currently associated with the request"
+msgstr "El filtro asociado actualmente a la solicitud"
+
+# from: WebKitGTK
+msgid "The font family to use as the default for content that does not specify a font."
+msgstr "La familia tipográfica que usar como predeterminada para el contenido que no especifique una tipografía."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using monospace font."
+msgstr "La familia tipográfica predeterminada usada para mostrar contenido que use una tipografía monoespaciada."
+
+# from: WebKitGTK
+msgid "The image URI"
+msgstr "El URI de la imagen"
+
+# from: WebKitGTK
+msgid "The initial page setup for the print operation"
+msgstr "La configuración de página inicial para la operación de impresión"
+
+# from: WebKitGTK
+msgid "The initial print settings for the print operation"
+msgstr "La configuración de impresión inicial para la operación de impresión"
+
+# from: WebKitGTK
+msgid "The link URI"
+msgstr "El URI del enlace"
+
+# from: WebKitGTK
+msgid "The link label"
+msgstr "La etiqueta del enlace"
+
+# from: WebKitGTK
+msgid "The link title"
+msgstr "El título del enlace"
+
+# from: WebKitGTK
+msgid "The list of MIME types associated with the request"
+msgstr "La lista de tipos MIME asociados a la solicitud"
+
+# from: WebKitGTK
+msgid "The list of selected files associated with the request"
+msgstr "La lista de archivos seleccionados asociados a la solicitud"
+
+# from: WebKitGTK
+msgid "The local URI to where the download will be saved"
+msgstr "El URI local en el que se guardará la descarga"
+
+# from: WebKitGTK
+msgid "The maximum number of matches in a given text to report"
+msgstr "El nombre máximo de coincidencias que informar en un texto dado"
+
+# from: WebKitGTK
+msgid "The media URI"
+msgstr "El URI de los medios"
+
+# from: WebKitGTK
+msgid "The minimum font size used to display text."
+msgstr "El mínimo tamaño de la tipografía usada para mostrar texto."
+
+# from: WebKitGTK
+msgid "The modifiers active if this decision was triggered by a mouse event"
+msgstr "Las modificaciones activan si esta decisión las lanzó un evento del ratón"
+
+# from: WebKitGTK
+msgid "The mouse button used if this decision was triggered by a mouse event"
+msgstr "El botón del ratón utilizado si esta decisión la lanzase un evento del ratón"
+
+# from: WebKitGTK
+msgid "The name of the new frame this navigation action targets"
+msgstr "El nombre del marco nuevo que esta acción de navegación tiene como objetivo"
+
+# from: WebKitGTK
+msgid "The policy to decide how to enable and disable hardware acceleration"
+msgstr "La política para decidir cómo activar o desactivar la aceleración hardware"
+
+# from: WebKitGTK
+msgid "The response of the download"
+msgstr "La respuesta de la descarga"
+
+# from: WebKitGTK
+msgid "The response of the resource"
+msgstr "La respuesta del recurso"
+
+# from: WebKitGTK
+msgid "The site says: “%s”"
+msgstr "El sitio dice: «%s»"
+
+# from: WebKitGTK
+msgid "The size and position of the window on the screen."
+msgstr "El tamaño y la posición de la ventana en la pantalla."
+
+# from: WebKitGTK
+msgid "The suggested filename for the URI response"
+msgstr "El nombre de archivo sugerido para la respuesta del URI"
+
+# from: WebKitGTK
+msgid "The tag identifier for the notification"
+msgstr "El identificador de la etiqueta para la notificación"
+
+# from: WebKitGTK
+msgid "The title for the notification"
+msgstr "El título de la notificación"
+
+# from: WebKitGTK
+msgid "The type of navigation triggering this decision"
+msgstr "El tipo de navegación que dispara esta decisión"
+
+# from: WebKitGTK
+msgid "The unique id for the notification"
+msgstr "El ID único de la notificación"
+
+# from: WebKitGTK
+msgid "The user agent string"
+msgstr "La cadena del agente de usuario"
+
+# from: WebKitGTK
+msgid "The web context for the view"
+msgstr "El contexto web para la vista"
+
+# from: WebKitGTK
+msgid "The web view that will be printed"
+msgstr "La vista web que se imprimirá"
+
+# from: WebKitGTK
+msgid "The zoom level of the view content"
+msgstr "El nivel de ampliación del contenido de la vista"
+
+# from: WebKitGTK
+msgid "There was an error creating the snapshot"
+msgstr "Hubo un error al crear la captura"
+
+# from: WebKitGTK
+msgid "This is a searchable index. Enter search keywords: "
+msgstr "Este es un índice en el que se puede buscar. Introduzca las palabras clave de búsqueda:"
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "Tiempo:"
+
+# from: WebKitGTK
+msgid "Title"
+msgstr "Título"
+
+# from: WebKitGTK
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "Aceptar"
+
+# from: WebKitGTK
+msgid "Title of the widget that will be added to the print dialog."
+msgstr "Título del widget que se añadirá al diálogo de impresión."
+
+# from: WebKitGTK
+msgid "Toggle Media _Loop Playback"
+msgstr "Activar o desactivar la reproducción multimedia en bucle"
+
+# from: WebKitGTK
+msgid "Toolbar Visible"
+msgstr "Barra de herramientas visible"
+
+# from: Xfce xfdesktop
+msgid "Transparent"
+msgstr "Transparente"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "Viajes y lugares"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "Pruebe una búsqueda diferente"
+
+# from: WebKitGTK
+msgid "Typing Attributes"
+msgstr "Atributos de escritura"
+
+# from: WebKitGTK
+msgid "URI"
+msgstr "URI"
+
+# from: WebKitGTK
+msgid "URI response"
+msgstr "URI de respuesta"
+
+# from: WebKitGTK
+msgid "URL field"
+msgstr "campo de URL"
+
+# from: WebKitGTK
+msgid "Unacceptable TLS certificate"
+msgstr "Certificado TLS inaceptable"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Alinear a la izquierda"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Alinear a la derecha"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Negrita"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Centrado"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Change Attributes"
+msgstr "Cambiar atributos"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Crear enlace"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Cortar"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Eliminar"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "Arrastrar"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Formateado"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Sangrado"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Insert List"
+msgstr "Insertar lista"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Cursiva"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "Justificado"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Loosen Kerning"
+msgstr "Aumentar interletrado"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Contorno"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Pegar"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Remove Background"
+msgstr "Quitar fondo"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Establecer color de fondo"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Set Color"
+msgstr "Establecer color"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Set Writing Direction"
+msgstr "Establecer dirección de la escritura"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Subíndice"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Superíndice"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Tighten Kerning"
+msgstr "Reducir interletrado"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Turn Off Kerning"
+msgstr "Desactivar interletrado"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Turn Off Ligatures"
+msgstr "Desactivar ligaduras"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Escritura"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Subrayado"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "Desenlazar"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Use All Ligatures"
+msgstr "Usar todas las ligaduras"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Use Standard Kerning"
+msgstr "Usar interletrado estándar"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Use Standard Ligatures"
+msgstr "Usar ligaduras estándar"
+
+# from: WebKitGTK
+msgid "Unknown"
+msgstr "Desconocido"
+
+# from: WebKitGTK
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Desconocido"
+
+# from: WebKitGTK
+msgid "Use at least %d characters"
+msgstr "Use al menos %d caracteres"
+
+# from: WebKitGTK
+msgid "Use at least one character"
+msgid_plural "Use at least %d characters"
+msgstr[0] "Usar al menos un carácter"
+msgstr[1] "Usar al menos %d caracteres"
+
+# from: WebKitGTK
+msgid "Use no more than %d characters"
+msgstr "No use más de %d caracteres"
+
+# from: WebKitGTK
+msgid "Use no more than one character"
+msgid_plural "Use no more than %d characters"
+msgstr[0] "No usar más de un carácter"
+msgstr[1] "No usar más de %d caracteres"
+
+# from: WebKitGTK
+msgid "Used to encrypt WebCrypto keys in persistent storage, such as IndexedDB"
+msgstr "Utilizada para cifrar las claves de WebCrypto en el almacenamiento persistente, como IndexedDB"
+
+# from: LibreOffice
+msgid "User Agent"
+msgstr "Agente de usuario"
+
+# from: WebKitGTK
+msgid "User agent string"
+msgstr "Cadena de agente de usuario"
+
+# from: WebKitGTK
+msgid "User cancelled the download"
+msgstr "El usuario canceló la descarga"
+
+# from: GTK 3
+msgid "Username:"
+msgstr "Nombre de usuario:"
+
+# from: GNOME Settings
+msgid "Valid"
+msgstr "Válido"
+
+# from: WebKitGTK
+msgid "Value must be greater than or equal to %s"
+msgstr "El valor debe ser mayor o igual a %s"
+
+# from: WebKitGTK
+msgid "Value must be less than or equal to %s"
+msgstr "El valor debe ser menor o igual a %s"
+
+# from: WebKitGTK
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Salir de pantalla completa"
+
+# from: WebKitGTK
+msgid "Web Context"
+msgstr "Contexto web"
+
+# from: WebKitGTK
+msgid "Web Inspector"
+msgstr "Inspector web"
+
+# from: WebKitGTK
+msgid "Web View"
+msgstr "Vista web"
+
+# from: WebKitGTK
+msgid "WebKitGTK+ password"
+msgstr "Contraseña de WebKitGTK+"
+
+# from: WebKitGTK
+msgid "WebSQL Directory"
+msgstr "Carpeta de WebSQL"
+
+# from: WebKitGTK
+msgid "WebView"
+msgstr "WebView"
+
+# from: WebKitGTK
+msgid "WebView settings"
+msgstr "Configuraciones de WebView"
+
+# from: WebKitGTK
+msgid "WebView user content manager"
+msgstr "WebView controla la gestión del contenido"
+
+# from: WebKitGTK
+msgid "Website Data Manager"
+msgstr "Gestor de datos de sitios Web"
+
+# from: WebKitGTK
+msgid "Whether <a ping> should be able to send pings."
+msgstr "Indica si <un ping> debe poder enviar «pings»."
+
+# from: WebKitGTK
+msgid "Whether Java support should be enabled."
+msgstr "Indica si el el soporte de Java debe estar activado."
+
+# from: WebKitGTK
+msgid "Whether JavaScript can access Clipboard"
+msgstr "Indica si JavaScript puede acceder al portapapeles"
+
+# from: WebKitGTK
+msgid "Whether JavaScript can open windows automatically."
+msgstr "Indica si JavaScript puede abrir ventanas automáticamente."
+
+# from: WebKitGTK
+msgid "Whether WebAudio content should be handled"
+msgstr "Indica si se debe manejar el contenido WebAudio"
+
+# from: WebKitGTK
+msgid "Whether WebGL content should be rendered"
+msgstr "Indica si se deben renderizar el contenido WebGL"
+
+# from: WebKitGTK
+msgid "Whether background images should be drawn during printing"
+msgstr "Indica si se deben imprimir las imágenes de fondo."
+
+# from: WebKitGTK
+msgid "Whether it is possible to create modal dialogs"
+msgstr "Indica si es posible crear diálogos modales"
+
+# from: WebKitGTK
+msgid "Whether the content can be modified by the user."
+msgstr "Indica si el usuario puede modificar el contenido."
+
+# from: WebKitGTK
+msgid "Whether the file chooser should allow selecting multiple files"
+msgstr "Indica si el selector de archivos debe permitir seleccionar varios archivos"
+
+# from: WebKitGTK
+msgid "Whether the locationbar should be visible for the window."
+msgstr "Indica si la barra de ubicación debe estar visible para la ventana."
+
+# from: WebKitGTK
+msgid "Whether the menubar should be visible for the window."
+msgstr "Indica si la barra de menú debe estar visible para la ventana."
+
+# from: WebKitGTK
+msgid "Whether the page cache should be used"
+msgstr "Indica si se debería usar la caché de páginas"
+
+# from: WebKitGTK
+msgid "Whether the scrollbars should be visible for the window."
+msgstr "Indica si las barras de desplazamiento deben estar visibles para la ventana."
+
+# from: WebKitGTK
+msgid "Whether the statusbar should be visible for the window."
+msgstr "Indica si la barra de estado debe estar visible para la ventana."
+
+# from: WebKitGTK
+msgid "Whether the toolbar should be visible for the window."
+msgstr "Indica si la barra de herramientas debe estar visible para la ventana."
+
+# from: WebKitGTK
+msgid "Whether the view is loading a page"
+msgstr "Indica si la vista está cargando una página"
+
+# from: WebKitGTK
+msgid "Whether the view is playing audio"
+msgstr "Indica si la vista está reproduciendo sonido"
+
+# from: WebKitGTK
+msgid "Whether the window can be resized."
+msgstr "Indica si se puede redimensionar la ventana."
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 Local Storage support."
+msgstr "Indica si se debe activar el soporte de almacén local de HTML5."
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 database support."
+msgstr "Indica si se debe activar el soporte para la base de datos de HTML5."
+
+# from: WebKitGTK
+msgid "Whether to enable accelerated 2D canvas"
+msgstr "Indica si se debe activar el lienzo 2D acelerado"
+
+# from: WebKitGTK
+msgid "Whether to enable developer extras"
+msgstr "Indica si se deben activar los extras para desarrolladores"
+
+# from: WebKitGTK
+msgid "Whether to enable frame flattening."
+msgstr "Indica si se debe activar el marco de aplanamiento."
+
+# from: WebKitGTK
+msgid "Whether to enable offline web application cache."
+msgstr "Indica si se debe activar la caché de la aplicación web desconectada."
+
+# from: WebKitGTK
+msgid "Whether to enable private browsing"
+msgstr "Indica si se debe activar la navegación privada"
+
+# from: WebKitGTK
+msgid "Whether to enable resizable text areas"
+msgstr "Indica si se deben activar las áreas de texto redimensionables"
+
+# from: WebKitGTK
+msgid "Whether to enable smooth scrolling"
+msgstr "Indica si se debe activar el desplazamiento suave"
+
+# from: WebKitGTK
+msgid "Whether to enable tabs to links"
+msgstr "Indica si se deben activar las pestañas a enlaces"
+
+# from: WebKitGTK
+msgid "Whether to enable the XSS auditor."
+msgstr "Indica si se debe activar el auditor de XSS."
+
+# from: WebKitGTK
+msgid "Whether to load site icons ignoring image load setting."
+msgstr "Indica si se deben cargar los iconos del sitio ignorando la configuración de carga de imágenes."
+
+# from: WebKitGTK
+msgid "Whether to write console messages on stdout"
+msgstr "Indica si se deben escribir los mensajes de la consola en la salida estándar"
+
+# from: WebKitGTK
+msgid "Whether window will be displayed fullscreen."
+msgstr "Indica si se debe mostrar la ventana a pantalla completa."
+
+# from: WebKitGTK
+msgid "Widget"
+msgstr "Widget"
+
+# from: WebKitGTK
+msgid "Widget that will be added to the print dialog."
+msgstr "El widget se añadirá al diálogo de impresión."
+
+# from: GTK 3
+msgid "Width"
+msgstr "Anchura"
+
+# from: WebKitGTK
+msgid "Write console messages on stdout"
+msgstr "Escribir los mensajes de la consola en la salida estándar"
+
+# from: WebKitGTK
+msgctxt "Year label in date picker"
+msgid "YEAR"
+msgstr "AÑO"
+
+# from: WebKitGTK
+msgid "ZWJ Zero width _joiner"
+msgstr "Ensamblador de anchura cero [ZWJ]"
+
+# from: WebKitGTK
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "No ensamblador de anchura cero [ZWNJ]"
+
+# from: WebKitGTK
+msgid "ZWS _Zero width space"
+msgstr "Espacio de anchura cero [ZWS]"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Sólo ampliar texto"
+
+# from: WebKitGTK
+msgid "Zoom level"
+msgstr "Nivel de ampliación"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Tamaño real"
+
+# from: WebKitGTK
+msgid "_Authenticate"
+msgstr "Autenticar"
+
+# from: WebKitGTK
+msgid "_Back"
+msgstr "Atrás"
+
+# from: WebKitGTK
+msgid "_Bold"
+msgstr "Negrita"
+
+# from: WebKitGTK
+msgid "_Cancel"
+msgstr "Cancelar"
+
+# from: WebKitGTK
+msgid "_Check Document Now"
+msgstr "Comprobar documento ahora"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Cerrar"
+
+# from: WebKitGTK
+msgid "_Copy"
+msgstr "Copiar"
+
+# from: WebKitGTK
+msgid "_Delete"
+msgstr "Eliminar"
+
+# from: WebKitGTK
+msgid "_Download Linked File"
+msgstr "Descargar el archivo enlazado"
+
+# from: WebKitGTK
+msgid "_Font"
+msgstr "Tipografía"
+
+# from: WebKitGTK
+msgid "_Forward"
+msgstr "Adelante"
+
+# from: WebKitGTK
+msgid "_Hide Media Controls"
+msgstr "Ocultar los controles multimedia"
+
+# from: WebKitGTK
+msgid "_Hide Spelling and Grammar"
+msgstr "Ocultar ortografía y grámatica"
+
+# from: WebKitGTK
+msgid "_Ignore Spelling"
+msgstr "Ignorar ortografía"
+
+# from: WebKitGTK
+msgid "_Insert Unicode Control Character"
+msgstr "Insertar carácter de control Unicode"
+
+# from: WebKitGTK
+msgid "_Italic"
+msgstr "Cursiva"
+
+# from: WebKitGTK
+msgid "_Learn Spelling"
+msgstr "Aprender ortografía"
+
+# from: WebKitGTK
+msgid "_Mute"
+msgstr "Silenciar"
+
+# from: LibreOffice
+msgid "_Next Page"
+msgstr "Página siguiente"
+
+# from: WebKitGTK
+msgid "_OK"
+msgstr "Aceptar"
+
+# from: WebKitGTK
+msgid "_Open Link"
+msgstr "Abrir enlace"
+
+# from: WebKitGTK
+msgid "_Outline"
+msgstr "Contorno"
+
+# from: WebKitGTK
+msgid "_Password"
+msgstr "Contraseña"
+
+# from: WebKitGTK
+msgid "_Paste"
+msgstr "Pegar"
+
+# from: WebKitGTK
+msgid "_Pause"
+msgstr "Pausar"
+
+# from: WebKitGTK
+msgid "_Play"
+msgstr "Reproducir"
+
+# from: LibreOffice
+msgid "_Previous Page"
+msgstr "Página anterior"
+
+# from: WebKitGTK
+msgid "_Reload"
+msgstr "Recargar"
+
+# from: WebKitGTK
+msgid "_Remember password"
+msgstr "Recordar contraseña"
+
+# from: WebKitGTK
+msgid "_Search the Web"
+msgstr "Buscar en la web"
+
+# from: WebKitGTK
+msgid "_Show Media Controls"
+msgstr "Mostrar los controles multimedia"
+
+# from: WebKitGTK
+msgid "_Show Spelling and Grammar"
+msgstr "Mostrar ortografía y gramática"
+
+# from: WebKitGTK
+msgid "_Stop"
+msgstr "Detener"
+
+# from: WebKitGTK
+msgid "_Toggle Media Controls"
+msgstr "Activar o desactivar los controles multimedia"
+
+# from: WebKitGTK
+msgid "_Underline"
+msgstr "Subrayado"
+
+# from: WebKitGTK
+msgid "_Username"
+msgstr "Nombre de usuario"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Ampliar"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Reducir"
+
+# from: WebKitGTK
+msgid "activate"
+msgstr "activar"
+
+# from: WebKitGTK
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "Enviar"
+
+# from: WebKitGTK
+msgid "attachment"
+msgstr "adjunto"
+
+# from: WebKitGTK
+msgid "audio element playback controls and status display"
+msgstr "controles de reproducción de sonido y de la pantalla de estado"
+
+# from: WebKitGTK
+msgid "audio playback"
+msgstr "reproducción de sonido"
+
+# from: WebKitGTK
+msgid "back 30 seconds"
+msgstr "retroceder 30 segundos"
+
+# from: WebKitGTK
+msgid "begin playback"
+msgstr "comenzar la reproducción"
+
+# from: WebKitGTK
+msgid "cancel"
+msgstr "cancelar"
+
+# from: WebKitGTK
+msgid "check"
+msgstr "seleccionar"
+
+# from: WebKitGTK
+msgid "contact info AutoFill"
+msgstr "autocompletado de información de contacto"
+
+# from: WebKitGTK
+msgid "credit card AutoFill"
+msgstr "autocompletado de tarjeta de crédito"
+
+# from: WebKitGTK
+msgid "current movie status"
+msgstr "estado actual de la película"
+
+# from: WebKitGTK
+msgid "current movie time in seconds"
+msgstr "tiempo actual de película en segundos"
+
+# from: WebKitGTK
+msgid "date and time field"
+msgstr "campo de fecha y hora"
+
+# from: WebKitGTK
+msgid "date field"
+msgstr "campo de fecha"
+
+# from: WebKitGTK
+msgid "definition"
+msgstr "definición"
+
+# from: WebKitGTK
+msgid "description"
+msgstr "descripción"
+
+# from: WebKitGTK
+msgid "description list"
+msgstr "lista de descripciones"
+
+# from: WebKitGTK
+msgid "details"
+msgstr "detalles"
+
+# from: WebKitGTK
+msgid "elapsed time"
+msgstr "tiempo transcurrido"
+
+# from: WebKitGTK
+msgid "email field"
+msgstr "campo de correo-e"
+
+# from: WebKitGTK
+msgid "enter full screen"
+msgstr "modo a pantalla completa"
+
+# from: WebKitGTK
+msgid "exit full screen"
+msgstr "salir de pantalla completa"
+
+# from: WebKitGTK
+msgid "fast forward"
+msgstr "avance rápido"
+
+# from: WebKitGTK
+msgid "fast reverse"
+msgstr "retroceso rápido"
+
+# from: WebKitGTK
+msgid "feed"
+msgstr "proveedor"
+
+# from: WebKitGTK
+msgid "figure"
+msgstr "figura"
+
+# from: WebKitGTK
+msgid "file upload button"
+msgstr "botón de subida de archivos"
+
+# from: WebKitGTK
+msgid "footer"
+msgstr "pie"
+
+# from: WebKitGTK
+msgid "heading"
+msgstr "encabezado"
+
+# from: WebKitGTK
+msgid "hide closed captions"
+msgstr "ocultar subtítulos"
+
+# from: WebKitGTK
+msgid "image map"
+msgstr "mapa de imagen"
+
+# from: WebKitGTK
+msgid "indefinite time"
+msgstr "tiempo indefinido"
+
+# from: WebKitGTK
+msgid "jump"
+msgstr "saltar"
+
+# from: WebKitGTK
+msgid "link"
+msgstr "enlace"
+
+# from: WebKitGTK
+msgid "list marker"
+msgstr "marcador de lista"
+
+# from: Geany
+msgid "milliseconds"
+msgstr "milisegundos"
+
+# from: Gnumeric
+msgid "minutes"
+msgstr "minutos"
+
+# from: WebKitGTK
+msgid "month and year field"
+msgstr "campo de mes y año"
+
+# from: WebKitGTK
+msgid "movie time"
+msgstr "tiempo de la película"
+
+# from: WebKitGTK
+msgid "movie time scrubber"
+msgstr "depurador del tiempo de la película"
+
+# from: WebKitGTK
+msgid "movie time scrubber thumb"
+msgstr "miniatura del depurador del tiempo de la película"
+
+# from: WebKitGTK
+msgid "mute"
+msgstr "silenciar"
+
+# from: WebKitGTK
+msgid "mute audio tracks"
+msgstr "silenciar pistas de audio"
+
+# from: WebKitGTK
+msgid "no file selected"
+msgstr "ningún archivo seleccionado"
+
+# from: WebKitGTK
+msgid "no files selected"
+msgstr "no hay archivos seleccionados"
+
+# from: WebKitGTK
+msgid "number field"
+msgstr "campo de número"
+
+# from: WebKitGTK
+msgid "number of seconds of movie remaining"
+msgstr "número de segundos restantes de la película"
+
+# from: WebKitGTK
+msgid "output"
+msgstr "salida"
+
+# from: WebKitGTK
+msgid "password AutoFill"
+msgstr "autocompletado de contraseña"
+
+# from: WebKitGTK
+msgid "pause"
+msgstr "pausar"
+
+# from: WebKitGTK
+msgid "pause playback"
+msgstr "pausar la reproducción"
+
+# from: WebKitGTK
+msgid "play"
+msgstr "reproducir"
+
+# from: WebKitGTK
+msgid "press"
+msgstr "pulsar"
+
+# from: WebKitGTK
+msgid "range overflow"
+msgstr "desbordamiento de rango"
+
+# from: WebKitGTK
+msgid "range underflow"
+msgstr "subdesbordamiento de rango"
+
+# from: WebKitGTK
+msgid "remaining time"
+msgstr "tiempo restante"
+
+# from: WebKitGTK
+msgid "return streaming movie to real time"
+msgstr "devolver el flujo de la película a tiempo real"
+
+# from: WebKitGTK
+msgid "return to realtime"
+msgstr "volver a tiempo real"
+
+# from: Geany
+msgid "seconds"
+msgstr "segundos"
+
+# from: WebKitGTK
+msgid "seek movie back 30 seconds"
+msgstr "retroceder la película 30 segundos"
+
+# from: WebKitGTK
+msgid "seek quickly back"
+msgstr "búsqueda rápida hacia atrás"
+
+# from: WebKitGTK
+msgid "seek quickly forward"
+msgstr "búsqueda rápida hacia adelante"
+
+# from: WebKitGTK
+msgid "select"
+msgstr "seleccionar"
+
+# from: WebKitGTK
+msgid "show closed captions"
+msgstr "mostrar subtítulos"
+
+# from: WebKitGTK
+msgid "start displaying closed captions"
+msgstr "mostrar subtítulos"
+
+# from: WebKitGTK
+msgid "status"
+msgstr "estado"
+
+# from: WebKitGTK
+msgid "stop displaying closed captions"
+msgstr "dejar de mostrar subtítulos"
+
+# from: WebKitGTK
+msgid "strong password AutoFill"
+msgstr "autocompletado de contraseña segura"
+
+# from: WebKitGTK
+msgid "summary"
+msgstr "resumen"
+
+# from: WebKitGTK
+msgid "telephone number field"
+msgstr "campo de número de teléfono"
+
+# from: WebKitGTK
+msgid "term"
+msgstr "término"
+
+# from: WebKitGTK
+msgid "time field"
+msgstr "campo de hora"
+
+# from: WebKitGTK
+msgid "timeline slider thumb"
+msgstr "miniatura del deslizador de tiempo"
+
+# from: WebKitGTK
+msgid "uncheck"
+msgstr "deseleccionar"
+
+# from: WebKitGTK
+msgid "unmute"
+msgstr "dar voz"
+
+# from: WebKitGTK
+msgid "unmute audio tracks"
+msgstr "dar voz a las pistas de audio"
+
+# from: WebKitGTK
+msgid "video element playback controls and status display"
+msgstr "controles de reproducción de vídeo y de la pantalla de estado"
+
+# from: WebKitGTK
+msgid "video playback"
+msgstr "reproducción de vídeo"
+
+# from: WebKitGTK
+msgid "week and year field"
+msgstr "campo de semana y año"

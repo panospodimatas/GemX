@@ -1,0 +1,1016 @@
+# wpe (WPE) in fi: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fi\n"
+
+# from: WebKitGTK
+msgid "(None)"
+msgstr "(ei mitään)"
+
+# from: GTK 3
+msgid "Activities"
+msgstr "Toiminnot"
+
+# from: WebKitGTK
+msgid "Allow Overwrite"
+msgstr "Salli korvaaminen"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "Eläimet ja luonto"
+
+# from: WebKitGTK
+msgid "Are you sure you want to leave this page?"
+msgstr "Haluatko varmasti poistua tältä sivulta?"
+
+# from: WebKitGTK
+msgid "Authentication Required"
+msgstr "Tunnistautuminen vaaditaan"
+
+# from: WebKitGTK
+msgid "Auto load images"
+msgstr "Lataa kuvat automaattisesti"
+
+# from: WebKitGTK
+msgid "Blocked by content blocker"
+msgstr "Estetty sisällönestäjän toimesta"
+
+# from: Thunderbird
+msgid "Body"
+msgstr "Viestirungon mukaan"
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "Keho ja vaatetus"
+
+# from: Gnumeric
+msgid "Button"
+msgstr "Painike"
+
+# from: WebKitGTK
+msgid "Cancel"
+msgstr "Peru"
+
+# from: WebKitGTK
+msgid "Check Spelling While _Typing"
+msgstr "Tarkista oikeinkirjoitus kirjoittaessa"
+
+# from: WebKitGTK
+msgid "Choose File"
+msgstr "Valitse tiedosto"
+
+# from: WebKitGTK
+msgid "Choose Files"
+msgstr "Valitse tiedostot"
+
+# from: WebKitGTK
+msgid "Content with the specified MIME type cannot be shown"
+msgstr "Sisältöä määritetyllä MIME-tyypillä ei voi näyttää"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Kontekstin mukaiset"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Ohjausobjektit"
+
+# from: WebKitGTK
+msgid "Cop_y Audio Link Location"
+msgstr "Kopioi äänilinkin sijainti"
+
+# from: WebKitGTK
+msgid "Cop_y Image"
+msgstr "Kopioi kuva"
+
+# from: WebKitGTK
+msgid "Cop_y Video Link Location"
+msgstr "Kopioi videolinkin sijainti"
+
+# from: WebKitGTK
+msgid "Copy Image _Address"
+msgstr "Kopioi kuvan osoite"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Kopioi linkki"
+
+# from: WebKitGTK
+msgid "Copy Link Loc_ation"
+msgstr "Kopioi linkin sijainti"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Leikkaa"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Muokattu"
+
+# from: GTK 3
+msgid "Default"
+msgstr "Oletus"
+
+# from: Gnumeric
+msgid "Default Font Size"
+msgstr "Fontin oletuskoko"
+
+# from: WebKitGTK
+msgid "Default charset"
+msgstr "Oletusmerkistö"
+
+# from: WebKitGTK
+msgid "Default font size"
+msgstr "Fontin oletuskoko"
+
+# from: WebKitGTK
+msgid "Destination"
+msgstr "Kohde"
+
+# from: WebKitGTK
+msgid "Details"
+msgstr "Tiedot"
+
+# from: Xfce thunar
+msgid "Display Name"
+msgstr "Näytä nimi"
+
+# from: Gnumeric
+msgid "Done"
+msgstr "Valmis"
+
+# from: WebKitGTK
+msgid "Download _Audio"
+msgstr "Lataa ääni"
+
+# from: WebKitGTK
+msgid "Download _Video"
+msgstr "Lataa video"
+
+# from: WebKitGTK
+msgid "Enable HTML5 database"
+msgstr "Käytä HTML5:n tietokantatukea"
+
+# from: WebKitGTK
+msgid "Enable HTML5 local storage"
+msgstr "Käytä HTML5:n paikallistallennusta"
+
+# from: WebKitGTK
+msgid "Enable Java"
+msgstr "Käytä Javaa"
+
+# from: WebKitGTK
+msgid "Enable JavaScript"
+msgstr "Käytä JavaScriptiä"
+
+# from: WebKitGTK
+msgid "Enable WebGL"
+msgstr "Käytä WebGL:ää"
+
+# from: WebKitGTK
+msgid "Enable plugins"
+msgstr "Käytä liitännäisiä"
+
+# from: WebKitGTK
+msgid "Enable private browsing"
+msgstr "Käytä yksityistä selausta"
+
+# from: GTK 3
+msgid "Enabled"
+msgstr "Käytössä"
+
+# from: LibreOffice
+msgid "Encoding"
+msgstr "Merkistökoodaus"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Siirry koko näytön tilaan"
+
+# from: WebKitGTK
+msgid "Exit fullscreen mode"
+msgstr "Poistu koko näytön tilasta"
+
+# from: WebKitGTK
+msgid "File does not exist"
+msgstr "Tiedostoa ei ole olemassa"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "Liput"
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "Ruoka ja juoma"
+
+# from: WebKitGTK
+msgid "Frame load was interrupted"
+msgstr "Kehyksen lataaminen keskeytettiin"
+
+# from: WebKitGTK
+msgid "Fullscreen"
+msgstr "Koko näyttö"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Geometria"
+
+# from: Xfce thunar
+msgid "Go"
+msgstr "Siirry"
+
+# from: WebKitGTK
+msgid "HTTP Headers"
+msgstr "HTTP-otsakkeet"
+
+# from: GNOME libadwaita
+msgid "Height"
+msgstr "Korkeus"
+
+# from: Gnumeric
+msgid "Hide"
+msgstr "Piilota"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Piilota säätimet"
+
+# from: GNOME Settings
+msgid "Host"
+msgstr "Palvelin"
+
+# from: Geany
+msgid "ID"
+msgstr "ID"
+
+# from: WebKitGTK
+msgid "Input _Methods"
+msgstr "Syötetavat"
+
+# from: GTK 3
+msgid "Insert _Emoji"
+msgstr "Syötä emoji"
+
+# from: WebKitGTK
+msgid "Inspect _Element"
+msgstr "Tutki elementti"
+
+# from: WebKitGTK
+msgid "Invalid page range"
+msgstr "Virheellinen sivualue"
+
+# from: WebKitGTK
+msgid "JavaScript can access clipboard"
+msgstr "JavaScript voi käyttää leikepöytää"
+
+# from: GTK 3
+msgid "LRE Left-to-right _embedding"
+msgstr "LRE Vasemmalta oikealle -upotus"
+
+# from: GTK 3
+msgid "LRM _Left-to-right mark"
+msgstr "LRM Vasemmalta oikealle -merkki"
+
+# from: GTK 3
+msgid "LRO Left-to-right _override"
+msgstr "LRO Vasemmalta oikealle -sivuutus"
+
+# from: WebKitGTK
+msgid "Leave Page"
+msgstr "Poistu sivulta"
+
+# from: Gnumeric
+msgid "Left to Right"
+msgstr "Vasemmalta oikealle"
+
+# from: WebKitGTK
+msgid "Load images automatically."
+msgstr "Lataa kuvat automaattisesti."
+
+# from: WebKitGTK
+msgid "Load request cancelled"
+msgstr "Latauspyyntö peruttu"
+
+# from: WebKitGTK
+msgid "Loading..."
+msgstr "Ladataan..."
+
+# from: WebKitGTK
+msgid "Loading…"
+msgstr "Ladataan..."
+
+# from: WebKitGTK
+msgid "Locationbar Visible"
+msgstr "Sijaintipalkki näkyvissä"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Jatkuva toisto"
+
+# from: WebKitGTK
+msgid "MIME Type"
+msgstr "MIME-tyyppi"
+
+# from: WebKitGTK
+msgid "MIME types"
+msgstr "MIME-tyypit"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Tuntematon"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Tuntematon"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Tuntematon"
+
+# from: Gnumeric
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Automaattinen"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Pois"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Pois"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Päällä"
+
+# from: WebKitGTK
+msgctxt "Menu section heading for subtitles"
+msgid "Subtitles"
+msgstr "Tekstitys"
+
+# from: WebKitGTK
+msgid "Menubar Visible"
+msgstr "Valikkopalkki näkyvissä"
+
+# from: WebKitGTK
+msgid "Minimum font size"
+msgstr "Fontin vähimmäiskoko"
+
+# from: WebKitGTK
+msgid "Missing Plug-in"
+msgstr "Puuttuva liitännäinen"
+
+# from: WebKitGTK
+msgid "Mouse button"
+msgstr "Hiiren painike"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Nimi"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "Tuloksia ei löytynyt"
+
+# from: WebKitGTK
+msgid "No recent searches"
+msgstr "Ei hakuja"
+
+# from: WebKitGTK
+msgid "Not allowed to use restricted network port"
+msgstr "Rajoitetun verkkoportin käyttö ei ole sallittua"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Objektit"
+
+# from: WebKitGTK
+msgid "Off"
+msgstr "Pois"
+
+# from: WebKitGTK
+msgid "Open Link in New _Window"
+msgstr "Avaa uudessa ikkunassa"
+
+# from: WebKitGTK
+msgid "Open _Audio in New Window"
+msgstr "Avaa ääni uudessa ikkunassa"
+
+# from: WebKitGTK
+msgid "Open _Frame in New Window"
+msgstr "Avaa kehys uudessa ikkunassa"
+
+# from: WebKitGTK
+msgid "Open _Image in New Window"
+msgstr "Avaa kuva uudessa ikkunassa"
+
+# from: WebKitGTK
+msgid "Open _Video in New Window"
+msgstr "Avaa video uudessa ikkunassa"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Toiminto oli peruttu"
+
+# from: GTK 3
+msgid "PDF _Pop directional formatting"
+msgstr "PDF Palauta suuntamuotoilu"
+
+# from: WebKitGTK
+msgid "Page Setup"
+msgstr "Sivun asetukset"
+
+# from: Gnumeric
+msgid "Parameters"
+msgstr "Parametrit"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Salasana:"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Polku"
+
+# from: WebKitGTK
+msgid "Pause"
+msgstr "Keskeytä"
+
+# from: WebKitGTK
+msgid "Play"
+msgstr "Toista"
+
+# from: WebKitGTK
+msgid "Play movie in fullscreen mode"
+msgstr "Toista video koko näytön tilassa"
+
+# from: WebKitGTK
+msgid "Plug-in Failure"
+msgstr "Liitännäisvirhe"
+
+# from: GNOME Settings
+msgid "Port"
+msgstr "Portti"
+
+# from: WebKitGTK
+msgid "Print Settings"
+msgstr "Tulostusasetukset"
+
+# from: WebKitGTK
+msgid "Printer not found"
+msgstr "Tulostinta ei löytynyt"
+
+# from: LibreOffice
+msgid "Progress"
+msgstr "Edistys"
+
+# from: GTK 3
+msgid "RLE Right-to-left e_mbedding"
+msgstr "RLE Oikealta vasemmalle -upotus"
+
+# from: GTK 3
+msgid "RLM _Right-to-left mark"
+msgstr "RLM Oikealta vasemmalle -merkki"
+
+# from: GTK 3
+msgid "RLO Right-to-left o_verride"
+msgstr "RLO Oikealta vasemmalle -sivuutus"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Viimeisimmät"
+
+# from: WebKitGTK
+msgid "Recent searches"
+msgstr "Viimeisimmät haut"
+
+# from: WebKitGTK
+msgid "Reset"
+msgstr "Nollaa"
+
+# from: WebKitGTK
+msgid "Resizable"
+msgstr "Muutettava koko"
+
+# from: WebKitGTK
+msgid "Response"
+msgstr "Vastaus"
+
+# from: Gnumeric
+msgid "Right to Left"
+msgstr "Oikealta vasemmalle"
+
+# from: WebKitGTK
+msgid "Sa_ve Image As"
+msgstr "Tallenna kuva nimellä"
+
+# from: WebKitGTK
+msgid "Scrollbars Visible"
+msgstr "Vierityspalkit näkyvissä"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Etsi"
+
+# from: WebKitGTK
+msgid "Search Options"
+msgstr "Hakuvalinnat"
+
+# from: WebKitGTK
+msgid "Search text"
+msgstr "Hakuteksti"
+
+# from: WebKitGTK
+msgid "Select File"
+msgstr "Valitse tiedosto"
+
+# from: WebKitGTK
+msgid "Select Files"
+msgstr "Valitse tiedostot"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Valitse kaikki"
+
+# from: WebKitGTK
+msgid "Select multiple files"
+msgstr "Valitse useita tiedostoja"
+
+# from: WebKitGTK
+msgid "Selected files"
+msgstr "Valitut tiedostot"
+
+# from: GNOME Settings
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Aseta"
+
+# from: Geany
+msgid "Settings"
+msgstr "Asetukset"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Näytä säätimet"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Koko"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "Hymiöt ja ihmiset"
+
+# from: GTK 3
+msgid "Status"
+msgstr "Tila"
+
+# from: WebKitGTK
+msgid "Status Code"
+msgstr "Tilakoodi"
+
+# from: WebKitGTK
+msgid "Statusbar Visible"
+msgstr "Tilapalkki näkyvissä"
+
+# from: WebKitGTK
+msgid "Stay on Page"
+msgstr "Pysy sivulla"
+
+# from: WebKitGTK
+msgid "Submit"
+msgstr "Lähetä"
+
+# from: WebKitGTK
+msgid "Subtitles"
+msgstr "Tekstitys"
+
+# from: WebKitGTK
+msgid "Suggested Filename"
+msgstr "Ehdotettu tiedostonimi"
+
+# from: WebKitGTK
+msgid "Switch Video to _Fullscreen"
+msgstr "Vaihda video koko näyttöön"
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "Symbolit"
+
+# from: Thunderbird
+msgid "Tag"
+msgstr "Tunnus"
+
+# from: WebKitGTK
+msgid "The site says: “%s”"
+msgstr "Sivusto sanoo: “%s”"
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "Aika:"
+
+# from: Xfce xfwm4
+msgid "Title"
+msgstr "Otsake"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "OK"
+
+# from: WebKitGTK
+msgid "Toolbar Visible"
+msgstr "Työkalupalkki näkyvissä"
+
+# from: Xfce xfdesktop
+msgid "Transparent"
+msgstr "Läpinäkyvä"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "Matkustaminen ja sijainnit"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "Kokeile eri hakuehtoja"
+
+# from: WebKitGTK
+msgid "URL cannot be shown"
+msgstr "Osoitetta ei voi näyttää"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Tasaa vasemmalle"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Tasaa oikealle"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Lihavoitu"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Keskitä"
+
+# from: Xfce libxfce4ui
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Luo linkki"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Leikkaa"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Poista"
+
+# from: GNOME Shell
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "Vedä"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Muotoilu"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Sisennys"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Kursiivi"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "Tasaa"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Ulkoviiva"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Liitä"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Remove Background"
+msgstr "Poista taustakuva"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Aseta taustaväri"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Alaindeksi"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Yläindeksi"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Kirjoittaminen"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Alleviivaus"
+
+# from: Xfce thunar
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "Poista linkitys"
+
+# from: WebKitGTK
+msgid "Unknown"
+msgstr "Tuntematon"
+
+# from: WebKitGTK
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Tuntematon"
+
+# from: LibreOffice
+msgid "User Agent"
+msgstr "Käyttämäsi ohjelmisto"
+
+# from: WebKitGTK
+msgid "User cancelled the download"
+msgstr "Käyttäjä perui latauksen"
+
+# from: GTK 3
+msgid "Username:"
+msgstr "Käyttäjätunnus:"
+
+# from: GNOME Settings
+msgid "Valid"
+msgstr "Kelvollinen"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Poistu koko näytön tilasta"
+
+# from: WebKitGTK
+msgid "WebView settings"
+msgstr "WebView-asetukset"
+
+# from: GTK 3
+msgid "Width"
+msgstr "Leveys"
+
+# from: GTK 3
+msgid "ZWJ Zero width _joiner"
+msgstr "ZWN Nollan levyinen yhdistäjä"
+
+# from: GTK 3
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "ZWNJ Nollan levyinen ei-yhdistäjä"
+
+# from: GTK 3
+msgid "ZWS _Zero width space"
+msgstr "ZWS Nollan levyinen väli"
+
+# from: WebKitGTK
+msgid "Zoom Text Only"
+msgstr "Suurenna vain tekstiä"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Todellinen koko"
+
+# from: WebKitGTK
+msgid "_Authenticate"
+msgstr "Tunnistaudu"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Takaisin"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Lihavoitu"
+
+# from: WebKitGTK
+msgid "_Cancel"
+msgstr "Peru"
+
+# from: WebKitGTK
+msgid "_Check Document Now"
+msgstr "Tarkista asiakirja nyt"
+
+# from: WebKitGTK
+msgid "_Clear recent searches"
+msgstr "Tyhjennä viimeisimmät haut"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Sulje"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Kopioi"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Poista"
+
+# from: WebKitGTK
+msgid "_Download Linked File"
+msgstr "Lataa linkitetty tiedosto"
+
+# from: WebKitGTK
+msgid "_Font"
+msgstr "Fontti"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Forward"
+
+# from: WebKitGTK
+msgid "_Hide Media Controls"
+msgstr "Piilota mediaohjaimet"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Kursiivi"
+
+# from: WebKitGTK
+msgid "_Mute"
+msgstr "Vaimenna"
+
+# from: LibreOffice
+msgid "_Next Page"
+msgstr "Seuraava sivu"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "OK"
+
+# from: WebKitGTK
+msgid "_Open Link"
+msgstr "Avaa linkki"
+
+# from: Gnumeric
+msgid "_Outline"
+msgstr "Ulkoviiva"
+
+# from: WebKitGTK
+msgid "_Password"
+msgstr "Salasana"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Liitä"
+
+# from: WebKitGTK
+msgid "_Pause"
+msgstr "Keskeytä"
+
+# from: WebKitGTK
+msgid "_Play"
+msgstr "Toista"
+
+# from: LibreOffice
+msgid "_Previous Page"
+msgstr "Edellinen sivu"
+
+# from: WebKitGTK
+msgid "_Reload"
+msgstr "Päivitä"
+
+# from: WebKitGTK
+msgid "_Remember password"
+msgstr "Muista salasana"
+
+# from: WebKitGTK
+msgid "_Search the Web"
+msgstr "Etsi verkosta"
+
+# from: WebKitGTK
+msgid "_Show Media Controls"
+msgstr "Näytä mediaohjaimet"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Pysäytä"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Alleviivaus"
+
+# from: WebKitGTK
+msgid "_Username"
+msgstr "Käyttäjätunnus"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Lähennä"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Loitonna"
+
+# from: WebKitGTK
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "Lähetä"
+
+# from: WebKitGTK
+msgid "cancel"
+msgstr "peru"
+
+# from: WebKitGTK
+msgid "description"
+msgstr "kuvaus"
+
+# from: WebKitGTK
+msgid "elapsed time"
+msgstr "kulunut aika"
+
+# from: WebKitGTK
+msgid "enter fullscreen"
+msgstr "siirry koko näyttöön"
+
+# from: WebKitGTK
+msgid "exit fullscreen"
+msgstr "poistu koko näytöstä"
+
+# from: Gnumeric
+msgid "minutes"
+msgstr "minuutti"
+
+# from: WebKitGTK
+msgid "mute"
+msgstr "vaimenna"
+
+# from: GTK 3
+msgid "output"
+msgstr "tuloste"
+
+# from: WebKitGTK
+msgid "pause"
+msgstr "keskeytä"
+
+# from: WebKitGTK
+msgid "play"
+msgstr "toista"
+
+# from: WebKitGTK
+msgid "remaining time"
+msgstr "aikaa jäljellä"
+
+# from: Geany
+msgid "seconds"
+msgstr "sekuntia"
+
+# from: WebKitGTK
+msgid "select"
+msgstr "valitse"
+
+# from: WebKitGTK
+msgid "status"
+msgstr "tila"
+
+# from: WebKitGTK
+msgid "too long"
+msgstr "liian pitkä"
+
+# from: WebKitGTK
+msgid "unmute"
+msgstr "palauta ääni"
+
+# from: WebKitGTK
+msgid "value missing"
+msgstr "arvo puuttuu"

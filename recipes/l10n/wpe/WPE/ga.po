@@ -1,0 +1,515 @@
+# wpe (WPE) in ga: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ga\n"
+
+# from: GTK 3
+msgid "(None)"
+msgstr "(Neamhní)"
+
+# from: GNOME Shell
+msgid "Activities"
+msgstr "Gníomhartha"
+
+# from: GNOME Settings
+msgid "Authentication Required"
+msgstr "Fíordheimhniú de Dhíth"
+
+# from: LibreOffice
+msgid "Body"
+msgstr "Corp"
+
+# from: Gnumeric
+msgid "Button"
+msgstr "Cnaipe"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Cealaigh"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Comhthéacs"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Rialtáin"
+
+# from: LibreOffice
+msgid "Cop_y Image"
+msgstr "Cóipeáil Íomhá"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Cóipeáil an Nasc"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Gearr"
+
+# from: GTK 3
+msgid "Default"
+msgstr "Réamhshocraithe"
+
+# from: Gnumeric
+msgid "Default Font Size"
+msgstr "Méid Chló Réamhshocraithe"
+
+# from: KDE KIO
+msgid "Destination"
+msgstr "Comhad Sprice"
+
+# from: KDE KIO
+msgid "Details"
+msgstr "Mionsonraí"
+
+# from: GNOME Settings
+msgid "Done"
+msgstr "Críochnaithe"
+
+# from: GNOME Settings
+msgid "Enabled"
+msgstr "Cumasaithe"
+
+# from: LibreOffice
+msgid "Encoding"
+msgstr "Ionchódú"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Lánscáileán"
+
+# from: LibreOffice
+msgid "Flags"
+msgstr "Bratacha"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "Lánscáileán"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Céimseata"
+
+# from: KDE Frameworks
+msgid "Go"
+msgstr "Téigh"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "Airde"
+
+# from: Gnumeric
+msgid "Hide"
+msgstr "Folaigh"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Folaigh Rialtáin"
+
+# from: Gnumeric
+msgid "ID"
+msgstr "CA"
+
+# from: GTK 3
+msgid "LRE Left-to-right _embedding"
+msgstr "LRE Leabú Clé-go-deas"
+
+# from: GTK 3
+msgid "LRM _Left-to-right mark"
+msgstr "LRM Marc Clé-go-deas"
+
+# from: GTK 3
+msgid "LRO Left-to-right _override"
+msgstr "LRO Sárú Clé-go-deas"
+
+# from: KDE Dolphin
+msgid "Loading..."
+msgstr "Ag lódáil…"
+
+# from: KDE Dolphin
+msgid "Loading…"
+msgstr "Ag lódáil…"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Lúb"
+
+# from: GTK 3
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Anaithnid"
+
+# from: GTK 3
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Anaithnid"
+
+# from: GTK 3
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Anaithnid"
+
+# from: LibreOffice
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Uath"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Díchumasaithe"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Díchumasaithe"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Cumasaithe"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Ainm"
+
+# from: GNOME Settings
+msgid "Off"
+msgstr "Díchumasaithe"
+
+# from: Firefox
+msgid "Open Link in New _Window"
+msgstr "Oscail an Nasc i bhFuinneog Nua"
+
+# from: Firefox
+msgid "Open _Frame in New Window"
+msgstr "Oscail an Fráma i bhFuinneog Nua"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Socrú Leathanaigh"
+
+# from: LibreOffice
+msgid "Parameters"
+msgstr "Paraiméadair"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Focal Faire:"
+
+# from: Gnumeric
+msgid "Path"
+msgstr "Conair"
+
+# from: GTK 3
+msgid "Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "Play"
+msgstr "Seinn"
+
+# from: LibreOffice
+msgid "Progress"
+msgstr "Dul chun cinn"
+
+# from: GTK 3
+msgid "RLE Right-to-left e_mbedding"
+msgstr "RLE Leabú Deas-go-clé"
+
+# from: GTK 3
+msgid "RLM _Right-to-left mark"
+msgstr "RLM Marc Deas-go-clé"
+
+# from: GTK 3
+msgid "RLO Right-to-left o_verride"
+msgstr "RLO Sárú Deas-go-clé"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Úsáidte le Déanaí"
+
+# from: KDE Frameworks
+msgid "Reset"
+msgstr "Athshocraigh"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Cuardaigh"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Roghnaigh Uile"
+
+# from: KDE Frameworks
+msgid "Settings"
+msgstr "Socruithe"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Taispeáin Rialtáin"
+
+# from: KDE KIO
+msgid "Size"
+msgstr "Méid"
+
+# from: LibreOffice
+msgid "Status"
+msgstr "Stádas"
+
+# from: LibreOffice
+msgid "Symbols"
+msgstr "Siombailí"
+
+# from: KDE Dolphin
+msgid "Title"
+msgstr "Teideal"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "Tá go Maith"
+
+# from: LibreOffice
+msgid "Transparent"
+msgstr "Trédhearcach"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Ailínigh Ar Chlé"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Ailínigh Ar Dheis"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Trom"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Láraigh"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Gearr"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Scrios"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Formáidiú"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Eangaigh"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Iodálach"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Imlíne"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Greamaigh"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Foscript"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Forscript"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Clóscríobh"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Líne Faoi"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Anaithnid"
+
+# from: GTK 3
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Anaithnid"
+
+# from: LibreOffice
+msgid "User Agent"
+msgstr "Gníomhaire Úsáideora"
+
+# from: GTK 3
+msgid "Username:"
+msgstr "Ainm Úsáideora:"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Scoir ón Lánscáileán"
+
+# from: KDE Dolphin
+msgid "Width"
+msgstr "Leithead"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Súmáil Téacs Amháin"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Fíormhéid"
+
+# from: GNOME Settings
+msgid "_Authenticate"
+msgstr "Fíordheimhnigh"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Back"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Trom"
+
+# from: GTK 3
+msgid "_Cancel"
+msgstr "Cealaigh"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Dún"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Cóipeáil"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Scrios"
+
+# from: GTK 3
+msgid "_Font"
+msgstr "Cló"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Forward"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Cló Iodálach"
+
+# from: LibreOffice
+msgid "_Mute"
+msgstr "Balbhaigh"
+
+# from: KDE Frameworks
+msgid "_Next Page"
+msgstr "An Chéad Leathanach Eile"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "Tá go Maith"
+
+# from: GTK 3
+msgid "_Open Link"
+msgstr "Oscail Nasc"
+
+# from: LibreOffice
+msgid "_Outline"
+msgstr "Imlíne"
+
+# from: GTK 3
+msgid "_Password"
+msgstr "Focal faire"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Greamaigh"
+
+# from: GTK 3
+msgid "_Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "_Play"
+msgstr "Seinn"
+
+# from: KDE Frameworks
+msgid "_Previous Page"
+msgstr "Leathanach Roimhe"
+
+# from: KDE KIO
+msgid "_Reload"
+msgstr "Athluchtaigh"
+
+# from: GTK 3
+msgid "_Remember password"
+msgstr "Meabhraigh focal faire"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Stad"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Líne Faoi"
+
+# from: GTK 3
+msgid "_Username"
+msgstr "Ainm úsáideora"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Súmáil Isteach"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Súmáil Amach"
+
+# from: GNOME Settings
+msgid "details"
+msgstr "sonraí"
+
+# from: Gnumeric
+msgid "minutes"
+msgstr "nóimeád"
+
+# from: GTK 3
+msgid "output"
+msgstr "aschur"
+
+# from: KDE Dolphin
+msgid "pause"
+msgstr "sos"
+
+# from: KDE Dolphin
+msgid "play"
+msgstr "seinn"

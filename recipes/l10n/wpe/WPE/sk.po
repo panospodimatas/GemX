@@ -1,0 +1,646 @@
+# wpe (WPE) in sk: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sk\n"
+
+# from: GTK 3
+msgid "(None)"
+msgstr "(žiaden)"
+
+# from: GTK 3
+msgid "Activities"
+msgstr "Činnosti"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "Zvieratá a príroda"
+
+# from: GNOME Settings
+msgid "Authentication Required"
+msgstr "Vyžaduje sa overenie totožnosti"
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "Telo a oblečenie"
+
+# from: Gnumeric
+msgid "Button"
+msgstr "Tlačidlo"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Zrušiť"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Kontext"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Ovládacie prvky"
+
+# from: Firefox
+msgid "Cop_y Image"
+msgstr "Kopírovať obrázok"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Kopírovať odkaz"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Vystrihnúť"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Čas zmeny"
+
+# from: GTK 3
+msgid "Default"
+msgstr "Predvolený"
+
+# from: Gnumeric
+msgid "Default Font Size"
+msgstr "Štandardná veľkosť písma"
+
+# from: KDE KIO
+msgid "Destination"
+msgstr "Cieľ"
+
+# from: KDE Frameworks
+msgid "Details"
+msgstr "Podrobnosti"
+
+# from: Xfce thunar
+msgid "Display Name"
+msgstr "Zobrazované meno"
+
+# from: GNOME Settings
+msgid "Done"
+msgstr "Dokončiť"
+
+# from: GTK 3
+msgid "Enabled"
+msgstr "Povolené"
+
+# from: LibreOffice
+msgid "Encoding"
+msgstr "Kódovanie"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Prejsť do režimu celej obrazovky"
+
+# from: Xfce thunar
+msgid "File does not exist"
+msgstr "Súbor neexistuje"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "Vlajky"
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "Jedlo a nápoje"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "Celá obrazovka"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Geometria"
+
+# from: KDE Frameworks
+msgid "Go"
+msgstr "Prejsť na"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "Výška"
+
+# from: Gnumeric
+msgid "Hide"
+msgstr "Skryť"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Skryť ovládače"
+
+# from: GTK 3
+msgid "ID"
+msgstr "ID"
+
+# from: GTK 3
+msgid "Insert _Emoji"
+msgstr "Vložiť emotikonu"
+
+# from: GTK 3
+msgid "LRE Left-to-right _embedding"
+msgstr "Vkladanie zľava doprava (LRE)"
+
+# from: GTK 3
+msgid "LRM _Left-to-right mark"
+msgstr "Značka zľava doprava (LRM)"
+
+# from: GTK 3
+msgid "LRO Left-to-right _override"
+msgstr "Prepisovanie zľava doprava (LRO)"
+
+# from: KDE Dolphin
+msgid "Loading..."
+msgstr "Načítava sa..."
+
+# from: KDE Dolphin
+msgid "Loading…"
+msgstr "Načítava sa..."
+
+# from: Firefox
+msgid "Loop"
+msgstr "Slučka"
+
+# from: KDE Frameworks
+msgid "MIME Type"
+msgstr "Typ MIME"
+
+# from: GTK 3
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Neznámy"
+
+# from: GTK 3
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Neznámy"
+
+# from: GTK 3
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Neznámy"
+
+# from: LibreOffice
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Auto"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Vypnuté"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Vypnuté"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Zapnuté"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Názov"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "Nenašli sa žiadne výsledky"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Objekty"
+
+# from: GNOME Settings
+msgid "Off"
+msgstr "Vypnuté"
+
+# from: Firefox
+msgid "Open Link in New _Window"
+msgstr "Otvoriť odkaz v novom okne"
+
+# from: Firefox
+msgid "Open _Frame in New Window"
+msgstr "Otvoriť rámec v novom okne"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Operácia bola zrušená"
+
+# from: GTK 3
+msgid "PDF _Pop directional formatting"
+msgstr "Smerované formátovanie pop (PDF)"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Nastavenie strany"
+
+# from: Gnumeric
+msgid "Parameters"
+msgstr "Parametre"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Heslo:"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Cesta"
+
+# from: GTK 3
+msgid "Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "Play"
+msgstr "Hrať"
+
+# from: GNOME Settings
+msgid "Port"
+msgstr "Port"
+
+# from: LibreOffice
+msgid "Progress"
+msgstr "Postup"
+
+# from: GTK 3
+msgid "RLE Right-to-left e_mbedding"
+msgstr "Vkladanie sprava doľava (RLE)"
+
+# from: GTK 3
+msgid "RLM _Right-to-left mark"
+msgstr "Značka sprava doľava (RLM)"
+
+# from: GTK 3
+msgid "RLO Right-to-left o_verride"
+msgstr "Prepisovanie sprava doľava (RLO)"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Nedávne"
+
+# from: Firefox
+msgid "Recent searches"
+msgstr "Nedávne vyhľadávania"
+
+# from: GTK 3
+msgid "Reset"
+msgstr "Obnoviť"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Hľadanie"
+
+# from: Geany
+msgid "Select File"
+msgstr "Vybrať súbor"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Vybrať všetko"
+
+# from: GNOME Settings
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Nastaviť"
+
+# from: Geany
+msgid "Settings"
+msgstr "Nastavenia"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Zobraziť ovládače"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Veľkosť"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "Emotikony a ľudia"
+
+# from: GTK 3
+msgid "Status"
+msgstr "Stav"
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "Symboly"
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "Čas:"
+
+# from: Geany
+msgid "Title"
+msgstr "Nadpis"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "Ok"
+
+# from: Xfce xfdesktop
+msgid "Transparent"
+msgstr "Priesvitné"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "Cestovanie a miesta"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "Skúste vyhľadať niečo iné"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Zarovnať vľavo"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Zarovnať vpravo"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Tučné"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Na stred"
+
+# from: Xfce libxfce4ui
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Vytvoriť odkaz"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Vystrihnúť"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Odstrániť"
+
+# from: GNOME Shell
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "Ťahanie"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Formátovanie"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Odsadenie"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Kurzíva"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "Zarovnať"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Okolo"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Vložiť"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Remove Background"
+msgstr "Odstrániť pozadie"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Nastaviť farbu pozadia"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Dolný index"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Horný index"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Písanie"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Podčiarknuté"
+
+# from: Xfce thunar
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "Odpojiť"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Neznámy"
+
+# from: GTK 3
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Neznámy"
+
+# from: LibreOffice
+msgid "User Agent"
+msgstr "Identifikácia programu"
+
+# from: GTK 3
+msgid "Username:"
+msgstr "Používateľské meno:"
+
+# from: GNOME Settings
+msgid "Valid"
+msgstr "Platné"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Ukončiť režim celej obrazovky"
+
+# from: GTK 3
+msgid "Width"
+msgstr "Šírka"
+
+# from: GTK 3
+msgid "ZWJ Zero width _joiner"
+msgstr "Spojovník s nulovou šírkou (ZWJ)"
+
+# from: GTK 3
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "Nespojovník s nulovou šírkou (ZWNJ)"
+
+# from: GTK 3
+msgid "ZWS _Zero width space"
+msgstr "Medzera s nulovou šírkou (ZWS)"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Meniť iba veľkosť textu"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Skutočná veľkosť"
+
+# from: GNOME Settings
+msgid "_Authenticate"
+msgstr "Overiť totožnosť"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Späť"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Tučné"
+
+# from: GTK 3
+msgid "_Cancel"
+msgstr "Zrušiť"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Zavrieť"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Kopírovať"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Odstrániť"
+
+# from: GTK 3
+msgid "_Font"
+msgstr "Písmo"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Ďalej"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Kurzíva"
+
+# from: GNOME Settings
+msgid "_Mute"
+msgstr "Stlmiť"
+
+# from: KDE Frameworks
+msgid "_Next Page"
+msgstr "Nasledujúca stránka"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "Ok"
+
+# from: GTK 3
+msgid "_Open Link"
+msgstr "Otvoriť odkaz"
+
+# from: Gnumeric
+msgid "_Outline"
+msgstr "Okolo"
+
+# from: GTK 3
+msgid "_Password"
+msgstr "Heslo"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Vložiť"
+
+# from: GTK 3
+msgid "_Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "_Play"
+msgstr "Hrať"
+
+# from: KDE Frameworks
+msgid "_Previous Page"
+msgstr "Predchádzajúca stránka"
+
+# from: Geany
+msgid "_Reload"
+msgstr "Znova načítať"
+
+# from: GTK 3
+msgid "_Remember password"
+msgstr "Zapamätať heslo"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Zastaviť"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Podčiarknuté"
+
+# from: GTK 3
+msgid "_Username"
+msgstr "Používateľské meno"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Zväčšiť"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Zmenšiť"
+
+# from: Geany
+msgid "milliseconds"
+msgstr "milisekúnd"
+
+# from: Gnumeric
+msgid "minutes"
+msgstr "minút"
+
+# from: GTK 3
+msgid "output"
+msgstr "výstup"
+
+# from: KDE Dolphin
+msgid "pause"
+msgstr "pozastaviť"
+
+# from: KDE Dolphin
+msgid "play"
+msgstr "prehrať"
+
+# from: Geany
+msgid "seconds"
+msgstr "sekúnd"
+
+# from: Debian dpkg
+msgid "status"
+msgstr "stav"

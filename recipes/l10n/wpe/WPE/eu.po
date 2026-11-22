@@ -1,0 +1,1535 @@
+# wpe (WPE) in eu: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: eu\n"
+
+# from: WebKitGTK
+msgid " files"
+msgstr " fitxategi"
+
+# from: WebKitGTK
+msgid "(None)"
+msgstr "(Bat ere ez)"
+
+# from: WebKitGTK
+msgid "A bitmask representing the state of the modifier keys"
+msgstr "Tekla aldatzaileen egoera adierazten duen bit-maskara"
+
+# from: GTK 3
+msgid "Activities"
+msgstr "Jarduerak"
+
+# from: WebKitGTK
+msgid "Alternate Title"
+msgstr "Bestelako titulua"
+
+# from: WebKitGTK
+msgid "An associated WebKitWebSettings instance"
+msgstr "Esleitutako WebKitWebSettings-en instantzia"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "Animaliak eta izadia"
+
+# from: GNOME Settings
+msgid "Authentication Required"
+msgstr "Autentifikazioa behar da"
+
+# from: WebKitGTK
+msgid "Auto Load Images"
+msgstr "Kargatu automatikoki irudiak"
+
+# from: WebKitGTK
+msgid "Auto Resize Window"
+msgstr "Aldatu leihoaren tamaina automatikoki"
+
+# from: WebKitGTK
+msgid "Auto Shrink Images"
+msgstr "Txikitu automatikoki irudiak"
+
+# from: WebKitGTK
+msgid "Automatically resize the toplevel window when a page requests it"
+msgstr "Aldatu goi-mailako leihoaren tamaina automatikoki orrialde batek horrela eskatzean"
+
+# from: WebKitGTK
+msgid "Automatically shrink standalone images to fit."
+msgstr "Txikitu automatikoki banakako irudiak doitzeko."
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "Gorputza eta janzkera"
+
+# from: WebKitGTK
+msgid "Button"
+msgstr "Botoia"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Utzi"
+
+# from: WebKitGTK
+msgid "Check Spelling While _Typing"
+msgstr "Egiaztatu ortografia idaztean"
+
+# from: WebKitGTK
+msgid "Check _Grammar With Spelling"
+msgstr "Egiaztatu gramatika ortografiarekin"
+
+# from: WebKitGTK
+msgid "Choose File"
+msgstr "Aukeratu fitxategia"
+
+# from: WebKitGTK
+msgid "Comma separated list of languages to use for spell checking"
+msgstr "Komaz bereiztutako hizkuntzen zerrenda ortografia zuzentzean erabiltzeko"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Testuingurua"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Kontrolak"
+
+# from: WebKitGTK
+msgid "Cop_y Image"
+msgstr "Kopiatu irudia"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Kopiatu lotura"
+
+# from: WebKitGTK
+msgid "Copy Link Loc_ation"
+msgstr "Kopiatu estekaren helbidea"
+
+# from: WebKitGTK
+msgid "Copy target list"
+msgstr "Kopiatu helburuen zerrenda"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Moztu"
+
+# from: WebKitGTK
+msgid "Current Size"
+msgstr "Uneko tamaina"
+
+# from: WebKitGTK
+msgid "Cursive Font Family"
+msgstr "Cursive letra-tipoaren familia"
+
+# from: WebKitGTK
+msgid "Custom Encoding"
+msgstr "Kodeketa pertsonalizatua"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Aldaketa-data"
+
+# from: GTK 3
+msgid "Default"
+msgstr "Lehenetsia"
+
+# from: WebKitGTK
+msgid "Default Encoding"
+msgstr "Kodeketa lehenetsia"
+
+# from: WebKitGTK
+msgid "Default Font Family"
+msgstr "Letra-tipoaren familia lehenetsia"
+
+# from: WebKitGTK
+msgid "Default Font Size"
+msgstr "Letra-tamaina lehenetsia"
+
+# from: WebKitGTK
+msgid "Default Monospace Font Size"
+msgstr "Tarte bakarreko letra-tamina lehenetsia"
+
+# from: KDE KIO
+msgid "Destination"
+msgstr "Helburua"
+
+# from: WebKitGTK
+msgid "Destination URI"
+msgstr "Helburuaren URIa"
+
+# from: KDE Frameworks
+msgid "Details"
+msgstr "Xehetasunak"
+
+# from: WebKitGTK
+msgid "Determines the current policy for the horizontal scrollbar of the frame."
+msgstr "Markoaren korritze-barra horizontalaren uneko politika zehazten du"
+
+# from: WebKitGTK
+msgid "Determines the current policy for the vertical scrollbar of the frame."
+msgstr "Markoaren korritze-barra bertikalaren uneko politika zehazten du"
+
+# from: WebKitGTK
+msgid "Determines the current progress of the download"
+msgstr "Deskargaren uneko aurrerapena zehazten du"
+
+# from: WebKitGTK
+msgid "Determines the current status of the download"
+msgstr "Deskargaren uneko egoera zehazten du"
+
+# from: Xfce thunar
+msgid "Display Name"
+msgstr "Bistaratzeko izena"
+
+# from: Gnumeric
+msgid "Done"
+msgstr "Eginda"
+
+# from: WebKitGTK
+msgid "Editable"
+msgstr "Editagarria"
+
+# from: WebKitGTK
+msgid "Editing behavior"
+msgstr "Edizioaren portaera"
+
+# from: WebKitGTK
+msgid "Enable Caret Browsing"
+msgstr "Gaitu kurtsore-arakatzea"
+
+# from: WebKitGTK
+msgid "Enable DOM paste"
+msgstr "Gaitu DOM itsastea"
+
+# from: WebKitGTK
+msgid "Enable Default Context Menu"
+msgstr "Gaitu testuinguruko menu lehenetsia"
+
+# from: WebKitGTK
+msgid "Enable Developer Extras"
+msgstr "Gaitu garatzaileen estrak"
+
+# from: WebKitGTK
+msgid "Enable HTML5 Database"
+msgstr "Gaitu HTML5en datu-basea"
+
+# from: WebKitGTK
+msgid "Enable HTML5 Local Storage"
+msgstr "Gaitu HTML5 biltegi lokala"
+
+# from: WebKitGTK
+msgid "Enable Java Applet"
+msgstr "Gaitu Java-ren miniaplikazioa"
+
+# from: WebKitGTK
+msgid "Enable JavaScript profiling"
+msgstr "Gaitu JavaScript-en profila"
+
+# from: WebKitGTK
+msgid "Enable Plugins"
+msgstr "Gaitu pluginak"
+
+# from: WebKitGTK
+msgid "Enable Private Browsing"
+msgstr "Gaitu arakatze pribatua"
+
+# from: WebKitGTK
+msgid "Enable Scripts"
+msgstr "Gaitu script-ak"
+
+# from: WebKitGTK
+msgid "Enable Site Specific Quirks"
+msgstr "Gaitu gunearekiko berezitasunak"
+
+# from: WebKitGTK
+msgid "Enable Spell Checking"
+msgstr "Gaitu zuzentzaile ortografikoa"
+
+# from: WebKitGTK
+msgid "Enable Timeline profiling"
+msgstr "Gaitu denbora-lerroaren profila"
+
+# from: WebKitGTK
+msgid "Enable XSS Auditor"
+msgstr "Gaitu XSS begiralea"
+
+# from: WebKitGTK
+msgid "Enable embedded plugin objects."
+msgstr "Gaitu kapsulatutako plugin objektuak."
+
+# from: WebKitGTK
+msgid "Enable embedded scripting languages."
+msgstr "Gaitu kapsulatutako script-langoaiak."
+
+# from: WebKitGTK
+msgid "Enable offline web application cache"
+msgstr "Gaitu lineaz kanpoko web aplikazioaren cachea"
+
+# from: WebKitGTK
+msgid "Enable page cache"
+msgstr "Gaitu orrialdearen cache-a"
+
+# from: WebKitGTK
+msgid "Enable universal access from file URIs"
+msgstr "Gaitu sarbide unibertsala fitxategien URIetatik"
+
+# from: GTK 3
+msgid "Enabled"
+msgstr "Gaituta"
+
+# from: WebKitGTK
+msgid "Enables private browsing mode"
+msgstr "Arakatze pribatuaren modua gaitzen du"
+
+# from: WebKitGTK
+msgid "Enables special extensions that help developers"
+msgstr "Gaitu hedapen bereziak garatzaileei laguntzeko"
+
+# from: WebKitGTK
+msgid "Enables spell checking while typing"
+msgstr "Idazten den bitartean ortografia zuzentzea gaitzen du"
+
+# from: WebKitGTK
+msgid "Enables the handling of right-clicks for the creation of the default context menu"
+msgstr "Saguaren eskuineko botoiarekin klik egitearen kudeaketa gaitzen du testuinguruko manu lehenetsia sortzeko"
+
+# from: WebKitGTK
+msgid "Enables the site-specific compatibility workarounds"
+msgstr "Gunearekiko bateragarritasunaren konponbideak gaitzen ditu"
+
+# from: WebKitGTK
+msgid "Encoding"
+msgstr "Kodeketa"
+
+# from: WebKitGTK
+msgid "Enforce 96 DPI"
+msgstr "Derrigortu 96 DPI"
+
+# from: WebKitGTK
+msgid "Enforce a resolution of 96 DPI"
+msgstr "Derrigortu 96 DPI-ko bereizmena"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Sartu pantaila osoan"
+
+# from: WebKitGTK
+msgid "Fantasy Font Family"
+msgstr "Fantasy letra-tipoaren familia"
+
+# from: Xfce thunar
+msgid "File does not exist"
+msgstr "Fitxategia ez da existitzen"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "Banderak"
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "Janaria eta edaria"
+
+# from: WebKitGTK
+msgid "Full content zoom"
+msgstr "Eduki osoaren zooma"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "Pantaila osoa"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Geometria"
+
+# from: KDE Frameworks
+msgid "Go"
+msgstr "Joan"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "Altuera"
+
+# from: Gnumeric
+msgid "Hide"
+msgstr "Ezkutatu"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Ezkutatu kontrolak"
+
+# from: WebKitGTK
+msgid "Horizontal Scrollbar Policy"
+msgstr "Korritze-barra horizontalaren politika"
+
+# from: GNOME Settings
+msgid "Host"
+msgstr "Ostalaria"
+
+# from: GTK 3
+msgid "ID"
+msgstr "IDa"
+
+# from: WebKitGTK
+msgid "Icon URI"
+msgstr "Ikonoaren URIa"
+
+# from: WebKitGTK
+msgid "Ignore _Grammar"
+msgstr "Ezikusi gramatika"
+
+# from: WebKitGTK
+msgid "Input _Methods"
+msgstr "Sarrerako metodoak"
+
+# from: GTK 3
+msgid "Insert _Emoji"
+msgstr "Txertatu emojia"
+
+# from: WebKitGTK
+msgid "Inspect _Element"
+msgstr "Aztertu elementua"
+
+# from: WebKitGTK
+msgid "Inspected URI"
+msgstr "Aztertutako URIa"
+
+# from: WebKitGTK
+msgid "JavaScript can open windows automatically"
+msgstr "JavaScript-ek leihoak automatikoki ireki ditzake"
+
+# from: WebKitGTK
+msgid "LRE Left-to-right _embedding"
+msgstr "LRE Ezkerretik eskuinera kapsulatzea"
+
+# from: WebKitGTK
+msgid "LRM _Left-to-right mark"
+msgstr "LRM Ezkerretik eskuinera marka"
+
+# from: WebKitGTK
+msgid "LRO Left-to-right _override"
+msgstr "LRO Ezkerretik eskuinera gainidaztea"
+
+# from: WebKitGTK
+msgid "Languages to use for spell checking"
+msgstr "Hizkuntzak ortografia zuzentzean erabiltzeko"
+
+# from: WebKitGTK
+msgid "Last visited Time"
+msgstr "Azken bisitatutakoaren data"
+
+# from: Gnumeric
+msgid "Left to Right"
+msgstr "Ezkerretik eskuinera"
+
+# from: WebKitGTK
+msgid "Live Broadcast"
+msgstr "Zuzeneko igorpena"
+
+# from: WebKitGTK
+msgid "Load images automatically."
+msgstr "Irudiak automatikoki kargatzen ditu."
+
+# from: WebKitGTK
+msgid "Loading..."
+msgstr "Kargatzen..."
+
+# from: WebKitGTK
+msgid "Loading…"
+msgstr "Kargatzen..."
+
+# from: Firefox
+msgid "Loop"
+msgstr "Begizta"
+
+# from: KDE Frameworks
+msgid "MIME Type"
+msgstr "MIME-mota"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Ezezaguna"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Ezezaguna"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Ezezaguna"
+
+# from: Gnumeric
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Auto"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Desaktibatuta"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Desaktibatuta"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Aktibatuta"
+
+# from: WebKitGTK
+msgid "Minimum Font Size"
+msgstr "Gutxieneko letra-tamaina"
+
+# from: WebKitGTK
+msgid "Minimum Logical Font Size"
+msgstr "Logical-en gutxieneko letra-tamaina"
+
+# from: WebKitGTK
+msgid "Modifier state"
+msgstr "Aldatzailearen egoera"
+
+# from: WebKitGTK
+msgid "Monospace Font Family"
+msgstr "Tarte bakarreko letra-tipoaren familia"
+
+# from: WebKitGTK
+msgid "Name"
+msgstr "Izena"
+
+# from: WebKitGTK
+msgid "Network Request"
+msgstr "Sareko eskaera"
+
+# from: WebKitGTK
+msgid "Network Response"
+msgstr "Sareko erantzuna"
+
+# from: WebKitGTK
+msgid "No Guesses Found"
+msgstr "Ez da iragarpenik aurkitu"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "Ez da emaitzarik aurkitu"
+
+# from: WebKitGTK
+msgid "No recent searches"
+msgstr "Azken bilaketarik ez"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Objektuak"
+
+# from: GNOME Settings
+msgid "Off"
+msgstr "Desaktibatuta"
+
+# from: WebKitGTK
+msgid "Open Link in New _Window"
+msgstr "Ireki esteka leiho berrian"
+
+# from: WebKitGTK
+msgid "Open _Frame in New Window"
+msgstr "Ireki markoa leiho berrian"
+
+# from: WebKitGTK
+msgid "Open _Image in New Window"
+msgstr "Ireki irudia leiho berrian"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Eragiketa bertan behera utzi da"
+
+# from: WebKitGTK
+msgid "Original URI"
+msgstr "Jatorriko URIa"
+
+# from: WebKitGTK
+msgid "PDF _Pop directional formatting"
+msgstr "PDF Norabideko formatuaren amaiera"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Orrialdearen konfigurazioa"
+
+# from: Gnumeric
+msgid "Parameters"
+msgstr "Parametroak"
+
+# from: WebKitGTK
+msgid "Password:"
+msgstr "Pasahitza:"
+
+# from: WebKitGTK
+msgid "Paste target list"
+msgstr "Itsatsi helburuen zerrenda"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Bide-izena"
+
+# from: GTK 3
+msgid "Pause"
+msgstr "Pausatu"
+
+# from: GTK 3
+msgid "Play"
+msgstr "Erreproduzitu"
+
+# from: WebKitGTK
+msgid "Play movie in fullscreen mode"
+msgstr "Erreproduzitu filma pantaila osoko moduan"
+
+# from: GNOME Settings
+msgid "Port"
+msgstr "Ataka"
+
+# from: WebKitGTK
+msgid "Print Backgrounds"
+msgstr "Inprimatu atzeko planoak"
+
+# from: WebKitGTK
+msgid "Profile the WebCore instrumentation."
+msgstr "WebCore tresneriaren profila."
+
+# from: WebKitGTK
+msgid "Profile the executed JavaScript."
+msgstr "Sortu exekutatutako JavaScript-aren profila."
+
+# from: WebKitGTK
+msgid "Progress"
+msgstr "Aurrerapena"
+
+# from: WebKitGTK
+msgid "RLE Right-to-left e_mbedding"
+msgstr "RLE Eskuinetik ezkerrera kapsulatzea"
+
+# from: WebKitGTK
+msgid "RLM _Right-to-left mark"
+msgstr "RLM Eskuinetik ezkerrera marka"
+
+# from: WebKitGTK
+msgid "RLO Right-to-left o_verride"
+msgstr "RLO Eskuinetik ezkerrera gainidaztea"
+
+# from: WebKitGTK
+msgid "Reason"
+msgstr "Zergatia"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Azken aldikoak"
+
+# from: WebKitGTK
+msgid "Recent searches"
+msgstr "Azken bilaketak"
+
+# from: WebKitGTK
+msgid "Reset"
+msgstr "Berrezarri"
+
+# from: WebKitGTK
+msgid "Resizable Text Areas"
+msgstr "Testu areen tamaina aldagarriak"
+
+# from: WebKitGTK
+msgid "Returns the @web_view's document title"
+msgstr "@webview-ek dokumentuaren titulua itzultzen du"
+
+# from: WebKitGTK
+msgid "Returns the current URI of the contents displayed by the @web_view"
+msgstr "@webview-ek bistaratutako edukiaren uneko URIa itzultzen du"
+
+# from: Gnumeric
+msgid "Right to Left"
+msgstr "Eskuinetik ezkerrera"
+
+# from: WebKitGTK
+msgid "Sa_ve Image As"
+msgstr "Gorde irudia honela"
+
+# from: WebKitGTK
+msgid "Sans Serif Font Family"
+msgstr "Sans Serif letra-tipoaren familia"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Bilatu"
+
+# from: Geany
+msgid "Select File"
+msgstr "Hautatu fitxategia"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Hautatu dena"
+
+# from: WebKitGTK
+msgid "Serif Font Family"
+msgstr "Serif letra-tipoaren familia"
+
+# from: WebKitGTK
+msgid "Server message:"
+msgstr "Zerbitzariaren mezua:"
+
+# from: GNOME Settings
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Ezarri"
+
+# from: WebKitGTK
+msgid "Settings"
+msgstr "Ezarpenak"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Erakutsi kontrolak"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Tamaina"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "Aurpegierak eta jendea"
+
+# from: WebKitGTK
+msgid "Spelling and _Grammar"
+msgstr "Ortografia eta gramatika"
+
+# from: WebKitGTK
+msgid "Status"
+msgstr "Egoera"
+
+# from: WebKitGTK
+msgid "Submit"
+msgstr "Bidali"
+
+# from: WebKitGTK
+msgid "Suggested Filename"
+msgstr "Iradokitutako fitxategi-izena"
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "Ikurrak"
+
+# from: WebKitGTK
+msgid "Tab key cycles through elements"
+msgstr "Begiztatu elementuetan zehar tabuladorearekin"
+
+# from: WebKitGTK
+msgid "Target frame"
+msgstr "Helburuko markoa"
+
+# from: WebKitGTK
+msgid "The URI for the favicon for the #WebKitWebView."
+msgstr "Favicon-aren URIa #WebKitWebView-rentzako."
+
+# from: WebKitGTK
+msgid "The URI of a stylesheet that is applied to every page."
+msgstr "Orrialde bakoitzari aplikatzen zaion estilo-orriaren URIa."
+
+# from: WebKitGTK
+msgid "The URI of the history item"
+msgstr "Historiako elementuaren URIa"
+
+# from: WebKitGTK
+msgid "The URI that is currently being inspected"
+msgstr "Unean aztertzen ari den URIa"
+
+# from: WebKitGTK
+msgid "The URI that was requested as the target for the navigation"
+msgstr "Nabigazioaren helburu gisa eskatutako URIa"
+
+# from: WebKitGTK
+msgid "The User-Agent string used by WebKitGtk"
+msgstr "WebKitGtk-ak erabilitako erabiltzaile-agentearen katea"
+
+# from: WebKitGTK
+msgid "The Web View that renders the Web Inspector itself"
+msgstr "Web begiraleak errendatzen duen web-aren ikuspegia"
+
+# from: WebKitGTK
+msgid "The alternate title of the history item"
+msgstr "Historiako elementuaren bestelako titulua"
+
+# from: WebKitGTK
+msgid "The associated WebKitWebInspector instance"
+msgstr "Esleitutako WebKitWebInspector-en instantzia"
+
+# from: WebKitGTK
+msgid "The behavior mode to use in editing mode"
+msgstr "Edizio moduan erabiliko den portaera modua"
+
+# from: WebKitGTK
+msgid "The button used to click"
+msgstr "Klik egiteko erabilitako botoia"
+
+# from: WebKitGTK
+msgid "The current URI of the contents displayed by the frame"
+msgstr "Markoak bistaratutako edukiaren uneko URIa"
+
+# from: WebKitGTK
+msgid "The custom encoding of the web view"
+msgstr "Web ikuspegiaren kodeketa pertsonalizatua"
+
+# from: WebKitGTK
+msgid "The default Cursive font family used to display text."
+msgstr "Cursive letra-tipoaren familia lehenetsia testua bistaratzeko."
+
+# from: WebKitGTK
+msgid "The default Fantasy font family used to display text."
+msgstr "Fantasy letra-tipoaren familia lehenetsia testua bistaratzeko."
+
+# from: WebKitGTK
+msgid "The default Sans Serif font family used to display text."
+msgstr "Sans Serif letra-tipoaren familia lehenetsia testua bistaratzeko."
+
+# from: WebKitGTK
+msgid "The default Serif font family used to display text."
+msgstr "Serif letra-tipoaren familia lehenetsia testua bistaratzeko."
+
+# from: WebKitGTK
+msgid "The default encoding of the web view"
+msgstr "Web ikuspegiaren kodeketa lehenetsia"
+
+# from: WebKitGTK
+msgid "The default encoding used to display text."
+msgstr "Testua bistaratzeko erabilitako kodeketa lehenetsia."
+
+# from: WebKitGTK
+msgid "The default font family used to display monospace text."
+msgstr "Tarte bakarreko letra-tipoaren familia lehenetsia testua bistaratzeko."
+
+# from: WebKitGTK
+msgid "The default font family used to display text."
+msgstr "Letra-tipoaren familia lehenetsia testua bistaratzeko."
+
+# from: WebKitGTK
+msgid "The default font size used to display monospace text."
+msgstr "Tarte bakarreko letra-tamaina lehenetsia testua bistaratzeko."
+
+# from: WebKitGTK
+msgid "The default font size used to display text."
+msgstr "Letra-tamaina lehenetsia testua bistaratzeko."
+
+# from: WebKitGTK
+msgid "The destination URI where to save the file"
+msgstr "Fitxategia gordeko den helburuaren URIa"
+
+# from: WebKitGTK
+msgid "The document title of the frame"
+msgstr "Markoko dokumentuaren izenburua"
+
+# from: WebKitGTK
+msgid "The filename suggested as default when saving"
+msgstr "Lehenetsi gisa iradokitutako fitxategi-izena gordetzean"
+
+# from: WebKitGTK
+msgid "The length of the data already downloaded"
+msgstr "Jadanik deskargatutako datuen luzera"
+
+# from: WebKitGTK
+msgid "The level of zoom of the content"
+msgstr "Edukiaren zoomaren maila"
+
+# from: WebKitGTK
+msgid "The list of targets this web view supports for clipboard copying"
+msgstr "Web-aren ikuspegi honek onartzen dituen helburuen zerrenda arbelean kopiatzeko"
+
+# from: WebKitGTK
+msgid "The list of targets this web view supports for clipboard pasting"
+msgstr "Web-aren ikuspegi honek onartzen dituen helburuen zerrenda arbeletik itsasteko"
+
+# from: WebKitGTK
+msgid "The minimum font size used to display text."
+msgstr "Gutxieneko letra-tamaina testua bistaratzeko."
+
+# from: WebKitGTK
+msgid "The minimum logical font size used to display text."
+msgstr "Logical-en gutxieneko letra-tamaina testua bistaratzeko."
+
+# from: WebKitGTK
+msgid "The name of the frame"
+msgstr "Markoaren izena"
+
+# from: WebKitGTK
+msgid "The network request for the URI that should be downloaded"
+msgstr "Sareko eskaera deskargatu behar den URIarentzako"
+
+# from: WebKitGTK
+msgid "The network response for the URI that should be downloaded"
+msgstr "Sareko erantzuna deskargatu behar den URIarentzako"
+
+# from: WebKitGTK
+msgid "The original URI of the history item"
+msgstr "Historiako elementuaren jatorriko URIa"
+
+# from: WebKitGTK
+msgid "The reason why this navigation is occurring"
+msgstr "Nabigazio hau zergatik gertatzen ari den"
+
+# from: WebKitGTK
+msgid "The target frame for the navigation"
+msgstr "Nabigazioaren helburuko markoa"
+
+# from: WebKitGTK
+msgid "The time at which the history item was last visited"
+msgstr "Zein datatan bisitatu zen azken aldiz historiako elementua"
+
+# from: WebKitGTK
+msgid "The title of the history item"
+msgstr "Historiako elementuaren titulua"
+
+# from: WebKitGTK
+msgid "The total size of the file"
+msgstr "Fitxategiaren guztirako tamaina"
+
+# from: WebKitGTK
+msgid "The value by which the zoom level is changed when zooming in or out."
+msgstr "Zoomaren maila aldatuko den balioa zooma handitzean edo txikiagotzean."
+
+# from: WebKitGTK
+msgid "This is a searchable index. Enter search keywords: "
+msgstr "Indizean bilaketak egin daitezke. Sartu bilaketarako gako-hitzak:"
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "Denbora:"
+
+# from: WebKitGTK
+msgid "Title"
+msgstr "Izenburua"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "Ados"
+
+# from: WebKitGTK
+msgid "Total Size"
+msgstr "Tamaina osoa"
+
+# from: WebKitGTK
+msgid "Transparent"
+msgstr "Gardena"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "Bidaiak eta lekuak"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "Saiatu bestelako bilaketa"
+
+# from: WebKitGTK
+msgid "URI"
+msgstr "URIa"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Lerrokatu ezkerrean"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Lerrokatu eskuinean"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Lodia"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Zentratuta"
+
+# from: Xfce libxfce4ui
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Sortu lotura"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Moztu"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Ezabatu"
+
+# from: GNOME Shell
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "Arrastatu"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Formateatzea"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Koska"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Etzanak"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "Justifikatu"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Eskema"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Itsatsi"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Remove Background"
+msgstr "Kendu atzeko planoa"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Ezarri atzeko planoaren kolorea"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Azpiindizea"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Goi-indizea"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Idazketa"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Azpimarratua"
+
+# from: Xfce thunar
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "Kendu esteka"
+
+# from: WebKitGTK
+msgid "Unknown"
+msgstr "Ezezaguna"
+
+# from: WebKitGTK
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Ezezaguna"
+
+# from: WebKitGTK
+msgid "User Agent"
+msgstr "Erabiltzaile-agentea"
+
+# from: WebKitGTK
+msgid "User Stylesheet URI"
+msgstr "Erabiltzailearen estilo-orriaren URIa"
+
+# from: WebKitGTK
+msgid "User cancelled the download"
+msgstr "Erabiltzaileak bertan behera utzi du deskarga"
+
+# from: WebKitGTK
+msgid "Username:"
+msgstr "Erabiltzaile-izena:"
+
+# from: GNOME Settings
+msgid "Valid"
+msgstr "Baliozkoa"
+
+# from: WebKitGTK
+msgid "Vertical Scrollbar Policy"
+msgstr "Korritze-barra bertikalaren politika"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Irten pantaila osotik"
+
+# from: WebKitGTK
+msgid "Web Inspector"
+msgstr "Web begiralea"
+
+# from: WebKitGTK
+msgid "Web View"
+msgstr "Web-aren ikuspegia"
+
+# from: WebKitGTK
+msgid "Whether Java Applet support through <applet> should be enabled"
+msgstr "Java-ren miniaplikazioaren euskarria <applet> bidez gaituko den ala ez"
+
+# from: WebKitGTK
+msgid "Whether JavaScript can open windows automatically"
+msgstr "JavaScript-ek leihoak automatikoki ireki ditzakeen ala ez"
+
+# from: WebKitGTK
+msgid "Whether background images should be printed."
+msgstr "Atzeko planoko irudiak inprimatu egingo diren ala ez."
+
+# from: WebKitGTK
+msgid "Whether content can be modified by the user"
+msgstr "Erabiltzaileak edukia alda dezakeen ala ez"
+
+# from: WebKitGTK
+msgid "Whether content has a transparent background"
+msgstr "Edukiak atzeko plano gardena duen ala ez"
+
+# from: WebKitGTK
+msgid "Whether text areas are resizable."
+msgstr "Testuen areen tamainak aldagarriak diren ala ez."
+
+# from: WebKitGTK
+msgid "Whether the full content is scaled when zooming"
+msgstr "Eduki osoa eskalatuko den zooma egitean ala ez"
+
+# from: WebKitGTK
+msgid "Whether the page cache should be used"
+msgstr "Orrialdearen cache-a erabiliko den ala ez"
+
+# from: WebKitGTK
+msgid "Whether the tab key cycles through elements on the page."
+msgstr "Orrialdeko elementuetan zehar tabuladorea teklarekin begiztatuko den ala ez."
+
+# from: WebKitGTK
+msgid "Whether to allow universal access from file URIs"
+msgstr "Sarbide unibertsala fitxategien URIetatik gaituko den ala ez"
+
+# from: WebKitGTK
+msgid "Whether to enable DOM paste"
+msgstr "DOM itsastea gaituko den ala ez"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 Local Storage support"
+msgstr "HTML5 biltegi lokaleko euskarria gaituko den ala ez"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 database support"
+msgstr "HTML5en datu-basearen euskarria gaituko den ala ez"
+
+# from: WebKitGTK
+msgid "Whether to enable offline web application cache"
+msgstr "Lineaz kanpoko web aplikazioaren cachea gaituko den ala ez"
+
+# from: GTK 3
+msgid "Width"
+msgstr "Zabalera"
+
+# from: WebKitGTK
+msgid "ZWJ Zero width _joiner"
+msgstr "ZWJ Zero-zabalerako bateratzailea"
+
+# from: WebKitGTK
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "ZWNJ Zero-zabalerako ez-bateratzailea"
+
+# from: WebKitGTK
+msgid "ZWS _Zero width space"
+msgstr "ZWS Zero-zabalerako tartea"
+
+# from: WebKitGTK
+msgid "Zoom Stepping Value"
+msgstr "Zoom-aren urratsaren balioa"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Testua soilik"
+
+# from: WebKitGTK
+msgid "Zoom level"
+msgstr "Zoomaren maila"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Benetako tamaina"
+
+# from: GNOME Settings
+msgid "_Authenticate"
+msgstr "Autentifikatu"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Atzera"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Lodia"
+
+# from: GTK 3
+msgid "_Cancel"
+msgstr "Utzi"
+
+# from: WebKitGTK
+msgid "_Check Document Now"
+msgstr "Egiaztatu dokumentua orain"
+
+# from: WebKitGTK
+msgid "_Clear recent searches"
+msgstr "Garbitu azken bilaketak"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Itxi"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Kopiatu"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Ezabatu"
+
+# from: WebKitGTK
+msgid "_Download Linked File"
+msgstr "Deskargatu estekatutako fitxategia"
+
+# from: WebKitGTK
+msgid "_Font"
+msgstr "Letra-tipoa"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Aurrera"
+
+# from: WebKitGTK
+msgid "_Hide Spelling and Grammar"
+msgstr "Ezkutatu ortografia eta gramatika"
+
+# from: WebKitGTK
+msgid "_Ignore Spelling"
+msgstr "Ezikusi ortografia"
+
+# from: WebKitGTK
+msgid "_Insert Unicode Control Character"
+msgstr "Txertatu Unicode-ren kontrol-karakterea"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Etzana"
+
+# from: WebKitGTK
+msgid "_Learn Spelling"
+msgstr "Ikasi ortografia"
+
+# from: WebKitGTK
+msgid "_Look Up in Dictionary"
+msgstr "Bilatu hiztegian"
+
+# from: GNOME Settings
+msgid "_Mute"
+msgstr "Mututu"
+
+# from: KDE Frameworks
+msgid "_Next Page"
+msgstr "Hurrengo orrialdea"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "Ados"
+
+# from: WebKitGTK
+msgid "_Open Link"
+msgstr "Ireki esteka"
+
+# from: WebKitGTK
+msgid "_Outline"
+msgstr "Eskema"
+
+# from: GTK 3
+msgid "_Password"
+msgstr "Pasahitza"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Itsatsi"
+
+# from: GTK 3
+msgid "_Pause"
+msgstr "Pausatu"
+
+# from: GTK 3
+msgid "_Play"
+msgstr "Erreproduzitu"
+
+# from: KDE Frameworks
+msgid "_Previous Page"
+msgstr "Aurreko orrialdea"
+
+# from: WebKitGTK
+msgid "_Reload"
+msgstr "Birkargatu"
+
+# from: WebKitGTK
+msgid "_Remember password"
+msgstr "Gogoratu pasahitza"
+
+# from: WebKitGTK
+msgid "_Search the Web"
+msgstr "Bilatu web-ean"
+
+# from: WebKitGTK
+msgid "_Show Spelling and Grammar"
+msgstr "Erakutsi ortografia eta gramatika"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Gelditu"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Azpimarratua"
+
+# from: GTK 3
+msgid "_Username"
+msgstr "Erabiltzaile-izena:"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Zooma handiagotu"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Txikiagotu"
+
+# from: WebKitGTK
+msgid "activate"
+msgstr "aktibatu"
+
+# from: WebKitGTK
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "Bidali"
+
+# from: WebKitGTK
+msgid "audio element controller"
+msgstr "audio elementuaren kontrolatzailea"
+
+# from: WebKitGTK
+msgid "audio element playback controls and status display"
+msgstr "audio elementuen erreprodukzio-kontrolak eta egoeraren bista"
+
+# from: WebKitGTK
+msgid "back 30 seconds"
+msgstr "30 segundo atzera"
+
+# from: WebKitGTK
+msgid "begin playback"
+msgstr "hasi erreproduzitzen"
+
+# from: WebKitGTK
+msgid "check"
+msgstr "egiaztatu"
+
+# from: WebKitGTK
+msgid "current movie status"
+msgstr "filmaren uneko egoera"
+
+# from: WebKitGTK
+msgid "current movie time in seconds"
+msgstr "uneko filmaren denbora segundotan"
+
+# from: WebKitGTK
+msgid "definition"
+msgstr "definizioa"
+
+# from: WebKitGTK
+msgid "elapsed time"
+msgstr "igarotako denbora"
+
+# from: WebKitGTK
+msgid "fast forward"
+msgstr "azkar aurrerantz"
+
+# from: WebKitGTK
+msgid "fast reverse"
+msgstr "azkar alderantziz"
+
+# from: WebKitGTK
+msgid "hide closed captions"
+msgstr "ezkutatu itxitako epigrafeak"
+
+# from: WebKitGTK
+msgid "indefinite time"
+msgstr "denbora definitu gabea"
+
+# from: WebKitGTK
+msgid "jump"
+msgstr "jauzi"
+
+# from: Gnumeric
+msgid "minutes"
+msgstr "minutu"
+
+# from: WebKitGTK
+msgid "movie time"
+msgstr "filmaren denbora"
+
+# from: WebKitGTK
+msgid "movie time scrubber"
+msgstr "filmaren denboraren garbitzailea"
+
+# from: WebKitGTK
+msgid "movie time scrubber thumb"
+msgstr "filmaren denboraren garbitzaile txikia"
+
+# from: WebKitGTK
+msgid "mute"
+msgstr "mututu"
+
+# from: WebKitGTK
+msgid "mute audio tracks"
+msgstr "mututu audioko pistak"
+
+# from: WebKitGTK
+msgid "number of seconds of movie remaining"
+msgstr "filmari gelditzen zaizkion segundo kopurua"
+
+# from: GTK 3
+msgid "output"
+msgstr "irteera"
+
+# from: WebKitGTK
+msgid "pattern mismatch"
+msgstr "eredua ez dator bat"
+
+# from: WebKitGTK
+msgid "pause"
+msgstr "pausatu"
+
+# from: WebKitGTK
+msgid "pause playback"
+msgstr "pausatu erreprodukzioa"
+
+# from: WebKitGTK
+msgid "play"
+msgstr "erreproduzitu"
+
+# from: WebKitGTK
+msgid "press"
+msgstr "sakatu"
+
+# from: WebKitGTK
+msgid "range overflow"
+msgstr "barrutia gainezkatua"
+
+# from: WebKitGTK
+msgid "range underflow"
+msgstr "barruti-gainezkatze negatiboa"
+
+# from: WebKitGTK
+msgid "remaining time"
+msgstr "geratzen den denbora"
+
+# from: WebKitGTK
+msgid "return streaming movie to real time"
+msgstr "itzuli filmaren korrontea denbora errealera"
+
+# from: WebKitGTK
+msgid "return to realtime"
+msgstr "itzuli denbora errealera"
+
+# from: Geany
+msgid "seconds"
+msgstr "segundo"
+
+# from: WebKitGTK
+msgid "seek movie back 30 seconds"
+msgstr "kokatu filmean 30 segundo atzera"
+
+# from: WebKitGTK
+msgid "seek quickly back"
+msgstr "kokatu azkar atzera"
+
+# from: WebKitGTK
+msgid "seek quickly forward"
+msgstr "kokatu azkar aurrera"
+
+# from: WebKitGTK
+msgid "select"
+msgstr "hautatu"
+
+# from: WebKitGTK
+msgid "show closed captions"
+msgstr "erakutsi itxitako epigrafeak"
+
+# from: WebKitGTK
+msgid "start displaying closed captions"
+msgstr "hasi itxitako epigrafeak bistaratzen"
+
+# from: WebKitGTK
+msgid "status"
+msgstr "egoera"
+
+# from: WebKitGTK
+msgid "step mismatch"
+msgstr "urratsa ez dator bat"
+
+# from: WebKitGTK
+msgid "stop displaying closed captions"
+msgstr "gelditu itxitako epigrafeak bistaratzea"
+
+# from: WebKitGTK
+msgid "term"
+msgstr "terminoa"
+
+# from: WebKitGTK
+msgid "timeline slider thumb"
+msgstr "denbora-lerroaren graduatzaile txikia"
+
+# from: WebKitGTK
+msgid "too long"
+msgstr "handiegia"
+
+# from: WebKitGTK
+msgid "type mismatch"
+msgstr "mota ez dator bat"
+
+# from: WebKitGTK
+msgid "uncheck"
+msgstr "ez egiaztatu"
+
+# from: WebKitGTK
+msgid "unmute"
+msgstr "ez mututu"
+
+# from: WebKitGTK
+msgid "unmute audio tracks"
+msgstr "ez mututu audioko pistak"
+
+# from: WebKitGTK
+msgid "value missing"
+msgstr "balioa falta da"
+
+# from: WebKitGTK
+msgid "video element controller"
+msgstr "bideo elementuaren kontrolatzailea"
+
+# from: WebKitGTK
+msgid "video element playback controls and status display"
+msgstr "bideo elementuen erreprodukzio-kontrolak eta egoeraren bista"

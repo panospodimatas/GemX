@@ -1,0 +1,481 @@
+# wpe (WPE) in mk: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mk\n"
+
+# from: GTK 3
+msgid "(None)"
+msgstr "(Ништо)"
+
+# from: GNOME Shell
+msgid "Activities"
+msgstr "Активности"
+
+# from: GNOME Shell
+msgid "Authentication Required"
+msgstr "Потребна е автентикација"
+
+# from: Gnumeric
+msgid "Button"
+msgstr "Копче"
+
+# from: Gnumeric
+msgid "Cancel"
+msgstr "Прекини"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Контроли"
+
+# from: Firefox
+msgid "Cop_y Image"
+msgstr "Копирај ја сликата"
+
+# from: Gnumeric
+msgid "Cu_t"
+msgstr "Сечи"
+
+# from: Gnumeric
+msgid "Default"
+msgstr "Стадтардно"
+
+# from: Gnumeric
+msgid "Default Font Size"
+msgstr "Стандардна големина на фонтот"
+
+# from: KDE KIO
+msgid "Destination"
+msgstr "Одредиште"
+
+# from: KDE KIO
+msgid "Details"
+msgstr "Детали"
+
+# from: Firefox
+msgid "Done"
+msgstr "Готово"
+
+# from: GNOME Settings
+msgid "Enabled"
+msgstr "Овозможено"
+
+# from: LibreOffice
+msgid "Encoding"
+msgstr "Кодирање"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "На цел екран"
+
+# from: LibreOffice
+msgid "Flags"
+msgstr "Знаменца"
+
+# from: KDE Frameworks
+msgid "Go"
+msgstr "Оди"
+
+# from: Gnumeric
+msgid "Hide"
+msgstr "Скриј"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Скриј ги копчињата"
+
+# from: Gnumeric
+msgid "ID"
+msgstr "Ид."
+
+# from: GTK 3
+msgid "Input _Methods"
+msgstr "Методи за запис"
+
+# from: GTK 3
+msgid "LRE Left-to-right _embedding"
+msgstr "LRE Left-to-right embedding"
+
+# from: GTK 3
+msgid "LRM _Left-to-right mark"
+msgstr "LRM Left-to-right mark"
+
+# from: GTK 3
+msgid "LRO Left-to-right _override"
+msgstr "LRO Left-to-right override"
+
+# from: Gnumeric
+msgid "Left to Right"
+msgstr "Од лево на десно"
+
+# from: Firefox
+msgid "Loading..."
+msgstr "Се вчитува…"
+
+# from: Firefox
+msgid "Loading…"
+msgstr "Се вчитува…"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Повторувај"
+
+# from: GTK 3
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Непознато"
+
+# from: GTK 3
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Непознато"
+
+# from: GTK 3
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Непознато"
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Искл."
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Искл."
+
+# from: LibreOffice
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Вкл."
+
+# from: GTK 3
+msgid "Name"
+msgstr "Име"
+
+# from: LibreOffice
+msgid "Off"
+msgstr "Искл."
+
+# from: Firefox
+msgid "Open Link in New _Window"
+msgstr "Отвори во нов прозорец"
+
+# from: Firefox
+msgid "Open _Frame in New Window"
+msgstr "Отвори ја рамката во нов прозорец"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Операцијата беше прекината"
+
+# from: GTK 3
+msgid "PDF _Pop directional formatting"
+msgstr "Насочено форматирање на PDF"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Поставување на страницата"
+
+# from: GNOME Shell
+msgid "Password:"
+msgstr "Лозинка:"
+
+# from: Gnumeric
+msgid "Path"
+msgstr "Патека"
+
+# from: Firefox
+msgid "Pause"
+msgstr "Паузирај"
+
+# from: LibreOffice
+msgid "Play"
+msgstr "Пушти"
+
+# from: GTK 3
+msgid "RLE Right-to-left e_mbedding"
+msgstr "RLE Right-to-left embedding"
+
+# from: GTK 3
+msgid "RLM _Right-to-left mark"
+msgstr "RLM Right-to-left mark"
+
+# from: GTK 3
+msgid "RLO Right-to-left o_verride"
+msgstr "RLO Right-to-left override"
+
+# from: KDE Frameworks
+msgid "Reset"
+msgstr "Ресетирај"
+
+# from: Gnumeric
+msgid "Right to Left"
+msgstr "Од десно на лево"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Барај"
+
+# from: Gnumeric
+msgid "Select _All"
+msgstr "Одбери сѐ"
+
+# from: Gnumeric
+msgid "Select a file"
+msgstr "Одбери датотека"
+
+# from: KDE Frameworks
+msgid "Settings"
+msgstr "Поставувања"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Покажи ги копчињата"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Големина"
+
+# from: GTK 3
+msgid "Status"
+msgstr "Статус"
+
+# from: LibreOffice
+msgid "Symbols"
+msgstr "Симболи"
+
+# from: LibreOffice
+msgid "Title"
+msgstr "Титула"
+
+# from: GNOME Shell
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "Во ред"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Порамни одлево"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Порамни оддесно"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Задебелено"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Центрирај"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Сечи"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Избриши"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Вовлекување"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Контура"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Вметни"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Постави боја на позадината"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Долен индекс"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Горен индекс"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Пишување"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Подвлекување"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Непознато"
+
+# from: GTK 3
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Непознато"
+
+# from: KDE KIO
+msgid "Username:"
+msgstr "Корисничко име:"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Исклучи цел екран"
+
+# from: GTK 3
+msgid "ZWJ Zero width _joiner"
+msgstr "ZWJ Zero width joiner"
+
+# from: GTK 3
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "ZWNJ Zero width non-joiner"
+
+# from: GTK 3
+msgid "ZWS _Zero width space"
+msgstr "ZWS Zero width space"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Зумирај само текст"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Вистинска големина"
+
+# from: GNOME Shell
+msgid "_Authenticate"
+msgstr "Автентицирај се"
+
+# from: KDE Frameworks
+msgid "_Back"
+msgstr "Назад"
+
+# from: Gnumeric
+msgid "_Bold"
+msgstr "Задебелено"
+
+# from: Gnumeric
+msgid "_Cancel"
+msgstr "Прекини"
+
+# from: KDE Frameworks
+msgid "_Close"
+msgstr "Затвори"
+
+# from: Gnumeric
+msgid "_Copy"
+msgstr "Копирај"
+
+# from: Gnumeric
+msgid "_Delete"
+msgstr "Избриши"
+
+# from: GTK 3
+msgid "_Font"
+msgstr "Фонт"
+
+# from: KDE Frameworks
+msgid "_Forward"
+msgstr "Напред"
+
+# from: GTK 3
+msgid "_Insert Unicode Control Character"
+msgstr "Внесете уникод знаци за контрола"
+
+# from: Gnumeric
+msgid "_Italic"
+msgstr "Курзив"
+
+# from: GNOME Settings
+msgid "_Mute"
+msgstr "Исклучи го гласот"
+
+# from: KDE Frameworks
+msgid "_Next Page"
+msgstr "Следна страница"
+
+# from: GNOME Shell
+msgid "_OK"
+msgstr "Во ред"
+
+# from: Firefox
+msgid "_Open Link"
+msgstr "Отвори ја врската"
+
+# from: LibreOffice
+msgid "_Outline"
+msgstr "Контура"
+
+# from: GNOME Settings
+msgid "_Password"
+msgstr "Лозинка"
+
+# from: Gnumeric
+msgid "_Paste"
+msgstr "Вметни"
+
+# from: Firefox
+msgid "_Pause"
+msgstr "Паузирај"
+
+# from: LibreOffice
+msgid "_Play"
+msgstr "Пушти"
+
+# from: KDE Frameworks
+msgid "_Previous Page"
+msgstr "Претходна страница"
+
+# from: KDE KIO
+msgid "_Reload"
+msgstr "Превчитај"
+
+# from: LibreOffice
+msgid "_Remember password"
+msgstr "Запомни лозинка"
+
+# from: KDE KIO
+msgid "_Stop"
+msgstr "Запри"
+
+# from: Gnumeric
+msgid "_Underline"
+msgstr "Подвлекување"
+
+# from: GNOME Settings
+msgid "_Username"
+msgstr "Корисничко име"
+
+# from: Gnumeric
+msgid "_Zoom In"
+msgstr "Зумирај"
+
+# from: Gnumeric
+msgid "_Zoom Out"
+msgstr "Одзумирај"
+
+# from: KDE Dolphin
+msgid "play"
+msgstr "пушти"

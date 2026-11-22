@@ -1,0 +1,1199 @@
+# wpe (WPE) in ca: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ca\n"
+
+# from: WebKitGTK
+msgid " files"
+msgstr " fitxers"
+
+# from: WebKitGTK
+msgid "(None)"
+msgstr "(cap)"
+
+# from: GTK 3
+msgid "Activities"
+msgstr "Activitats"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "Animals i natura"
+
+# from: WebKitGTK
+msgid "Authentication Required"
+msgstr "Cal autenticació"
+
+# from: LibreOffice
+msgid "Body"
+msgstr "Cos"
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "Cos i roba"
+
+# from: Gnumeric
+msgid "Button"
+msgstr "Botó"
+
+# from: WebKitGTK
+msgid "Cancel"
+msgstr "Cancel·la"
+
+# from: WebKitGTK
+msgid "Check Spelling While _Typing"
+msgstr "Comprova l'ortografia mentre escric"
+
+# from: WebKitGTK
+msgid "Check _Grammar With Spelling"
+msgstr "Comprova l'ortografia i la gramàtica"
+
+# from: WebKitGTK
+msgid "Choose File"
+msgstr "Escolliu un fitxer"
+
+# from: WebKitGTK
+msgid "Choose Files"
+msgstr "Escolliu fitxers"
+
+# from: WebKitGTK
+msgid "Content with the specified MIME type cannot be shown"
+msgstr "No es pot mostrar el contingut que sigui d'aquest tipus MIME en concret"
+
+# from: WebKitGTK
+msgid "Context"
+msgstr "Context"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Controls"
+
+# from: WebKitGTK
+msgid "Cop_y Audio Link Location"
+msgstr "Copia la ubicació de l'enllaç de l'àudio"
+
+# from: WebKitGTK
+msgid "Cop_y Image"
+msgstr "Copia la imatge"
+
+# from: WebKitGTK
+msgid "Cop_y Video Link Location"
+msgstr "Copia la ubicació de l'enllaç del vídeo"
+
+# from: WebKitGTK
+msgid "Copy Image _Address"
+msgstr "Copia l'adreça de la imatge"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Copia l'enllaç"
+
+# from: WebKitGTK
+msgid "Copy Link Loc_ation"
+msgstr "Copia la ubicació de l'enllaç"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Retalla"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Data de modificació"
+
+# from: GTK 3
+msgid "Default"
+msgstr "Per defecte"
+
+# from: Gnumeric
+msgid "Default Font Size"
+msgstr "Mida del tipus de lletra per defecte"
+
+# from: WebKitGTK
+msgid "Default font size"
+msgstr "Mida del tipus de lletra per defecte"
+
+# from: WebKitGTK
+msgid "Destination"
+msgstr "Destinació"
+
+# from: WebKitGTK
+msgid "Details"
+msgstr "Dades"
+
+# from: WebKitGTK
+msgid "Determines the current progress of the download"
+msgstr "Determina el progrés actual de la baixada"
+
+# from: Xfce thunar
+msgid "Display Name"
+msgstr "Mostra el nom"
+
+# from: Gnumeric
+msgid "Done"
+msgstr "Fet"
+
+# from: WebKitGTK
+msgid "Download _Audio"
+msgstr "Baixa l'àudio"
+
+# from: WebKitGTK
+msgid "Download _Video"
+msgstr "Baixa el vídeo"
+
+# from: WebKitGTK
+msgid "Editable"
+msgstr "Editable"
+
+# from: WebKitGTK
+msgid "Enable Java"
+msgstr "Habilita el Java"
+
+# from: WebKitGTK
+msgid "Enable JavaScript"
+msgstr "Habilita el JavaScript"
+
+# from: WebKitGTK
+msgid "Enable JavaScript."
+msgstr "Habilita el JavaScript."
+
+# from: WebKitGTK
+msgid "Enable WebAudio"
+msgstr "Habilita el WebAudio"
+
+# from: WebKitGTK
+msgid "Enable WebGL"
+msgstr "Habilita el WebGL"
+
+# from: WebKitGTK
+msgid "Enable plugins"
+msgstr "Habilita els connectors"
+
+# from: WebKitGTK
+msgid "Enable smooth scrolling"
+msgstr "Habilita el desplaçament suau"
+
+# from: GTK 3
+msgid "Enabled"
+msgstr "Habilitat"
+
+# from: LibreOffice
+msgid "Encoding"
+msgstr "Codificació"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Obre a pantalla completa"
+
+# from: WebKitGTK
+msgid "Favicon"
+msgstr "Icona de web"
+
+# from: WebKitGTK
+msgid "File does not exist"
+msgstr "No existeix el fitxer"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "Banderes"
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "Menjar i beure"
+
+# from: WebKitGTK
+msgid "Frame load was interrupted"
+msgstr "S'ha interromput la càrrega del marc"
+
+# from: WebKitGTK
+msgid "Fullscreen"
+msgstr "Pantalla completa"
+
+# from: WebKitGTK
+msgid "Geometry"
+msgstr "Geometria"
+
+# from: Xfce thunar
+msgid "Go"
+msgstr "Ves"
+
+# from: GNOME libadwaita
+msgid "Height"
+msgstr "Alçada"
+
+# from: Gnumeric
+msgid "Hide"
+msgstr "Oculta"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Amaga els controls"
+
+# from: GNOME Settings
+msgid "Host"
+msgstr "Ordinador central"
+
+# from: GTK 3
+msgid "ID"
+msgstr "ID"
+
+# from: WebKitGTK
+msgid "Ignore _Grammar"
+msgstr "Ignora la gramàtica"
+
+# from: WebKitGTK
+msgid "Input _Methods"
+msgstr "Mètodes d'entrada"
+
+# from: GTK 3
+msgid "Insert _Emoji"
+msgstr "Insereix un emoji"
+
+# from: WebKitGTK
+msgid "Inspect _Element"
+msgstr "Inspecciona l'element"
+
+# from: WebKitGTK
+msgid "Invalid page range"
+msgstr "El rang de pàgines no és vàlid"
+
+# from: WebKitGTK
+msgid "Is Loading"
+msgstr "S'està carregant..."
+
+# from: WebKitGTK
+msgid "LRE Left-to-right _embedding"
+msgstr "Incrustació esquerra-a-dreta LRE"
+
+# from: WebKitGTK
+msgid "LRM _Left-to-right mark"
+msgstr "Marca esquerra-a-dreta LRM"
+
+# from: WebKitGTK
+msgid "LRO Left-to-right _override"
+msgstr "Substitució esquerra-a-dreta LRO"
+
+# from: Gnumeric
+msgid "Left to Right"
+msgstr "Esquerra a dreta"
+
+# from: WebKitGTK
+msgid "Live Broadcast"
+msgstr "Difusió en directe"
+
+# from: WebKitGTK
+msgid "Load request cancelled"
+msgstr "S'ha cancel·lat la sol·licitud de càrrega"
+
+# from: WebKitGTK
+msgid "Loading..."
+msgstr "S'està carregant..."
+
+# from: WebKitGTK
+msgid "Loading…"
+msgstr "S'està carregant..."
+
+# from: WebKitGTK
+msgid "Locationbar Visible"
+msgstr "Visibilitat de la barra d'ubicació"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Repetició"
+
+# from: WebKitGTK
+msgid "MIME Type"
+msgstr "Tipus MIME"
+
+# from: WebKitGTK
+msgid "MIME types"
+msgstr "Tipus MIME"
+
+# from: WebKitGTK
+msgid "MIME types filter"
+msgstr "Filtre de tipus MIME"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Desconegut"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a closed captions track that has no other name"
+msgid "No label"
+msgstr "Cap etiqueta"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Desconegut"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "No label"
+msgstr "Cap etiqueta"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Desconegut"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Automàtic"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Desactivat"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Desactivat"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Activat"
+
+# from: WebKitGTK
+msgctxt "Menu section heading for subtitles"
+msgid "Subtitles"
+msgstr "Subtítols"
+
+# from: WebKitGTK
+msgid "Menubar Visible"
+msgstr "Visibilitat de la barra de menú"
+
+# from: WebKitGTK
+msgid "Minimum font size"
+msgstr "Mida mínima del tipus de lletra"
+
+# from: WebKitGTK
+msgid "Missing Plug-in"
+msgstr "Manca el connector"
+
+# from: WebKitGTK
+msgid "Mouse button"
+msgstr "Botó del ratolí"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Nom"
+
+# from: WebKitGTK
+msgid "No Guesses Found"
+msgstr "No s'ha trobat cap suggerència"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "No s'ha trobat cap resultat"
+
+# from: WebKitGTK
+msgid "No recent searches"
+msgstr "No hi ha cerques recents"
+
+# from: WebKitGTK
+msgid "Not allowed to use restricted network port"
+msgstr "No es pot utilitzar un port de xarxa restringit"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Objectes"
+
+# from: WebKitGTK
+msgid "Off"
+msgstr "Desactivat"
+
+# from: WebKitGTK
+msgid "Open Link in New _Window"
+msgstr "Obre l'enllaç a una finestra nova"
+
+# from: WebKitGTK
+msgid "Open _Audio in New Window"
+msgstr "Obre l'àudio en una finestra nova"
+
+# from: WebKitGTK
+msgid "Open _Frame in New Window"
+msgstr "Obre el marc en una finestra nova"
+
+# from: WebKitGTK
+msgid "Open _Image in New Window"
+msgstr "Obre la imatge en una finestra nova"
+
+# from: WebKitGTK
+msgid "Open _Video in New Window"
+msgstr "Obre el vídeo en una finestra nova"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "S'ha cancel·lat l'operació"
+
+# from: WebKitGTK
+msgid "PDF _Pop directional formatting"
+msgstr "Format direccional pop PDF"
+
+# from: WebKitGTK
+msgid "Page Setup"
+msgstr "Configuració de la pàgina"
+
+# from: Gnumeric
+msgid "Parameters"
+msgstr "Paràmetres"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Contrasenya:"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Camí"
+
+# from: WebKitGTK
+msgid "Pause"
+msgstr "Fes una pausa"
+
+# from: WebKitGTK
+msgid "Play"
+msgstr "Reprodueix"
+
+# from: WebKitGTK
+msgid "Plug-in Failure"
+msgstr "Errada en el connector"
+
+# from: WebKitGTK
+msgid "Plugin will handle load"
+msgstr "El connector gestionarà la càrrega"
+
+# from: GNOME Settings
+msgid "Port"
+msgstr "Port"
+
+# from: WebKitGTK
+msgid "Print Settings"
+msgstr "Paràmetres de la impressora"
+
+# from: WebKitGTK
+msgid "Printer not found"
+msgstr "No s'ha trobat la impressora"
+
+# from: LibreOffice
+msgid "Progress"
+msgstr "Progrés"
+
+# from: WebKitGTK
+msgid "RLE Right-to-left e_mbedding"
+msgstr "Incrustació dreta-a-esquerra RLE"
+
+# from: WebKitGTK
+msgid "RLM _Right-to-left mark"
+msgstr "Marca dreta-a-esquerra RLM"
+
+# from: WebKitGTK
+msgid "RLO Right-to-left o_verride"
+msgstr "Substitució dreta-a-esquerra RLO"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Utilitzats recentment"
+
+# from: WebKitGTK
+msgid "Recent searches"
+msgstr "Cerques recents"
+
+# from: WebKitGTK
+msgid "Reset"
+msgstr "Reinicia"
+
+# from: WebKitGTK
+msgid "Resizable"
+msgstr "Redimensionable"
+
+# from: WebKitGTK
+msgid "Response"
+msgstr "Resposta"
+
+# from: Gnumeric
+msgid "Right to Left"
+msgstr "Dreta a esquerra"
+
+# from: WebKitGTK
+msgid "Sa_ve Image As"
+msgstr "Anomena i desa la imatge"
+
+# from: WebKitGTK
+msgid "Scrollbars Visible"
+msgstr "Visibilitat de les barres de desplaçament"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Cerca"
+
+# from: WebKitGTK
+msgid "Search Options"
+msgstr "Opcions de cerca"
+
+# from: WebKitGTK
+msgid "Search text"
+msgstr "Cerca text"
+
+# from: WebKitGTK
+msgid "Select File"
+msgstr "Seleccioneu un fitxer"
+
+# from: WebKitGTK
+msgid "Select Files"
+msgstr "Seleccioneu fitxers"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Selecciona-ho tot"
+
+# from: WebKitGTK
+msgid "Select multiple files"
+msgstr "Selecció de múltiples fitxers"
+
+# from: WebKitGTK
+msgid "Selected files"
+msgstr "Fitxers seleccionats"
+
+# from: GNOME Settings
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Estableix"
+
+# from: Geany
+msgid "Settings"
+msgstr "Ajusts"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Mostra els controls"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Mida"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "Emoticones i persones"
+
+# from: WebKitGTK
+msgid "Spelling and _Grammar"
+msgstr "Ortografia i gramàtica"
+
+# from: GTK 3
+msgid "Status"
+msgstr "Estat"
+
+# from: WebKitGTK
+msgid "Status Code"
+msgstr "Codi d'estat"
+
+# from: WebKitGTK
+msgid "Statusbar Visible"
+msgstr "Visibilitat de la barra d'estat"
+
+# from: WebKitGTK
+msgid "Submit"
+msgstr "Envia"
+
+# from: WebKitGTK
+msgid "Subtitles"
+msgstr "Subtítols"
+
+# from: WebKitGTK
+msgid "Suggested Filename"
+msgstr "Nom de fitxer suggerit"
+
+# from: WebKitGTK
+msgid "Switch Video to _Fullscreen"
+msgstr "Mostra el vídeo a pantalla completa"
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "Símbols"
+
+# from: Thunderbird
+msgid "Tag"
+msgstr "Etiqueta"
+
+# from: WebKitGTK
+msgid "The filter currently associated with the request"
+msgstr "El filtre associat actualment amb la sol·licitud"
+
+# from: WebKitGTK
+msgid "The list of MIME types associated with the request"
+msgstr "La llista de tipus MIME associats amb la sol·licitud"
+
+# from: WebKitGTK
+msgid "The list of selected files associated with the request"
+msgstr "La llista de fitxers seleccionats associats a la sol·licitud"
+
+# from: WebKitGTK
+msgid "The user agent string"
+msgstr "La cadena d'agent d'usuari"
+
+# from: WebKitGTK
+msgid "This is a searchable index. Enter search keywords: "
+msgstr "Es pot cercar a l'índex. Introduïu paraules clau: "
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "Temps:"
+
+# from: WebKitGTK
+msgid "Title"
+msgstr "Títol"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "D'acord"
+
+# from: WebKitGTK
+msgctxt "Title string for images"
+msgid "%s  (%dx%d pixels)"
+msgstr "%s  (%dx%d píxels)"
+
+# from: WebKitGTK
+msgid "Toggle Media _Loop Playback"
+msgstr "Commuta la reproducció en bucle dels multimèdia"
+
+# from: WebKitGTK
+msgid "Toolbar Visible"
+msgstr "Visibilitat de la barra d'eines"
+
+# from: Xfce xfdesktop
+msgid "Transparent"
+msgstr "Transparent"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "Viatges i llocs"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "Proveu una cerca diferent"
+
+# from: WebKitGTK
+msgid "URI"
+msgstr "URI"
+
+# from: WebKitGTK
+msgid "URL cannot be shown"
+msgstr "No es pot mostrar l'URL"
+
+# from: WebKitGTK
+msgid "Unacceptable TLS certificate"
+msgstr "No es pot acceptar el certificat TLS"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Alinea a l'esquerra"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Alinea a la dreta"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Negreta"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Centrat"
+
+# from: Xfce libxfce4ui
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Crea un enllaç"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Retalla"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Suprimeix"
+
+# from: GNOME Shell
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "Arrossega"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Format"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Sagnat"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Cursives"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "Justifica"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Contorn"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Enganxa"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Remove Background"
+msgstr "Elimina el fons"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Estableix el color de fons"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Subíndex"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Superíndex"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Escriptura"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Subratlla"
+
+# from: Xfce thunar
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "Desenllaça"
+
+# from: WebKitGTK
+msgid "Unknown"
+msgstr "Desconegut"
+
+# from: WebKitGTK
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Desconegut"
+
+# from: LibreOffice
+msgid "User Agent"
+msgstr "Agent d'usuari"
+
+# from: WebKitGTK
+msgid "User agent string"
+msgstr "Cadena d'agent d'usuari"
+
+# from: WebKitGTK
+msgid "User cancelled the download"
+msgstr "L'usuari ha cancel·lat la baixada"
+
+# from: GTK 3
+msgid "Username:"
+msgstr "Nom d'usuari:"
+
+# from: GNOME Settings
+msgid "Valid"
+msgstr "Vàlid"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Surt de la pantalla completa"
+
+# from: WebKitGTK
+msgid "Web Context"
+msgstr "Context web"
+
+# from: WebKitGTK
+msgid "Whether the file chooser should allow selecting multiple files"
+msgstr "Si el seleccionador de fitxer hauria de permetre la selecció múltiple de fitxers"
+
+# from: GTK 3
+msgid "Width"
+msgstr "Amplada"
+
+# from: WebKitGTK
+msgid "ZWJ Zero width _joiner"
+msgstr "Assemblador d'amplada zero ZWJ"
+
+# from: WebKitGTK
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "No-assemblador d'amplada zero ZWNJ"
+
+# from: WebKitGTK
+msgid "ZWS _Zero width space"
+msgstr "Espai d'amplada zero ZWS"
+
+# from: WebKitGTK
+msgid "Zoom Text Only"
+msgstr "Augmenta el text només"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Mida real"
+
+# from: WebKitGTK
+msgid "_Authenticate"
+msgstr "Autentica"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Enrere"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Negreta"
+
+# from: WebKitGTK
+msgid "_Cancel"
+msgstr "Cancel·la"
+
+# from: WebKitGTK
+msgid "_Check Document Now"
+msgstr "Comprova el document ara"
+
+# from: WebKitGTK
+msgid "_Clear recent searches"
+msgstr "Neteja les cerques recents"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Tanca"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Copia"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Suprimeix"
+
+# from: WebKitGTK
+msgid "_Download Linked File"
+msgstr "Baixa el fitxer enllaçat"
+
+# from: WebKitGTK
+msgid "_Font"
+msgstr "Tipus de lletra"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Endavant"
+
+# from: WebKitGTK
+msgid "_Hide Media Controls"
+msgstr "Amaga els controls multimèdia"
+
+# from: WebKitGTK
+msgid "_Hide Spelling and Grammar"
+msgstr "Oculta l'ortografia i la gramàtica"
+
+# from: WebKitGTK
+msgid "_Ignore Spelling"
+msgstr "Ignora l'ortografia"
+
+# from: WebKitGTK
+msgid "_Insert Unicode Control Character"
+msgstr "Insereix un caràcter de control Unicode"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Cursiva"
+
+# from: WebKitGTK
+msgid "_Learn Spelling"
+msgstr "Aprèn l'ortografia"
+
+# from: WebKitGTK
+msgid "_Look Up in Dictionary"
+msgstr "Consulta al diccionari"
+
+# from: WebKitGTK
+msgid "_Mute"
+msgstr "Silencia"
+
+# from: LibreOffice
+msgid "_Next Page"
+msgstr "Pàgina següent"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "D'acord"
+
+# from: WebKitGTK
+msgid "_Open Link"
+msgstr "Obre l'enllaç"
+
+# from: WebKitGTK
+msgid "_Outline"
+msgstr "Contorn"
+
+# from: WebKitGTK
+msgid "_Password"
+msgstr "Contrasenya"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Enganxa"
+
+# from: WebKitGTK
+msgid "_Pause"
+msgstr "Fes una pausa"
+
+# from: WebKitGTK
+msgid "_Play"
+msgstr "Reprodueix"
+
+# from: LibreOffice
+msgid "_Previous Page"
+msgstr "Pàgina anterior"
+
+# from: WebKitGTK
+msgid "_Reload"
+msgstr "Carrega de nou"
+
+# from: WebKitGTK
+msgid "_Remember password"
+msgstr "Recorda la contrasenya"
+
+# from: WebKitGTK
+msgid "_Search the Web"
+msgstr "Cerca al Web"
+
+# from: WebKitGTK
+msgid "_Show Media Controls"
+msgstr "Mostra els controls multimèdia"
+
+# from: WebKitGTK
+msgid "_Show Spelling and Grammar"
+msgstr "Mostra l'ortografia i la gramàtica"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Atura"
+
+# from: WebKitGTK
+msgid "_Toggle Media Controls"
+msgstr "Commuta els controls multimèdia"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Subratlla"
+
+# from: WebKitGTK
+msgid "_Username"
+msgstr "Nom d'usuari"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Amplia"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Redueix"
+
+# from: WebKitGTK
+msgid "activate"
+msgstr "activa"
+
+# from: WebKitGTK
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "Envia"
+
+# from: WebKitGTK
+msgid "audio element playback controls and status display"
+msgstr "controls de reproducció d'elements d'àudio i estat de visualització"
+
+# from: WebKitGTK
+msgid "audio playback"
+msgstr "reproducció d'àudio"
+
+# from: WebKitGTK
+msgid "back 30 seconds"
+msgstr "enrere 30 segons"
+
+# from: WebKitGTK
+msgid "begin playback"
+msgstr "inicia la reproducció"
+
+# from: WebKitGTK
+msgid "cancel"
+msgstr "cancel·la"
+
+# from: WebKitGTK
+msgid "check"
+msgstr "marca"
+
+# from: WebKitGTK
+msgid "definition"
+msgstr "definició"
+
+# from: WebKitGTK
+msgid "description"
+msgstr "descripció"
+
+# from: WebKitGTK
+msgid "description list"
+msgstr "llista de descripció"
+
+# from: WebKitGTK
+msgid "elapsed time"
+msgstr "temps transcorregut"
+
+# from: WebKitGTK
+msgid "enter fullscreen"
+msgstr "entra a pantalla completa"
+
+# from: WebKitGTK
+msgid "exit fullscreen"
+msgstr "surt de la pantalla completa"
+
+# from: WebKitGTK
+msgid "fast forward"
+msgstr "salta endavant"
+
+# from: WebKitGTK
+msgid "fast reverse"
+msgstr "salta cap endarrere"
+
+# from: WebKitGTK
+msgid "footer"
+msgstr "peu"
+
+# from: WebKitGTK
+msgid "hide closed captions"
+msgstr "amaga els subtítols"
+
+# from: WebKitGTK
+msgid "jump"
+msgstr "salta"
+
+# from: WebKitGTK
+msgid "media controls"
+msgstr "controls multimèdia"
+
+# from: Gnumeric
+msgid "minutes"
+msgstr "minuts"
+
+# from: WebKitGTK
+msgid "movie time"
+msgstr "durada del vídeo"
+
+# from: WebKitGTK
+msgid "mute"
+msgstr "silenciat"
+
+# from: WebKitGTK
+msgid "mute audio tracks"
+msgstr "silencia les pistes d'àudio"
+
+# from: GTK 3
+msgid "output"
+msgstr "sortida"
+
+# from: WebKitGTK
+msgid "pause"
+msgstr "fes una pausa"
+
+# from: WebKitGTK
+msgid "pause playback"
+msgstr "fes una pausa a la reproducció"
+
+# from: WebKitGTK
+msgid "play"
+msgstr "reprodueix"
+
+# from: WebKitGTK
+msgid "press"
+msgstr "prem"
+
+# from: WebKitGTK
+msgid "remaining time"
+msgstr "temps que resta"
+
+# from: WebKitGTK
+msgid "return to realtime"
+msgstr "torna a en directe"
+
+# from: Geany
+msgid "seconds"
+msgstr "segons"
+
+# from: WebKitGTK
+msgid "select"
+msgstr "selecciona"
+
+# from: WebKitGTK
+msgid "show closed captions"
+msgstr "mostra els subtítols"
+
+# from: WebKitGTK
+msgid "status"
+msgstr "estat"
+
+# from: WebKitGTK
+msgid "term"
+msgstr "terme"
+
+# from: WebKitGTK
+msgid "timeline slider thumb"
+msgstr "lliscador de la barra de temps"
+
+# from: WebKitGTK
+msgid "type mismatch"
+msgstr "tipus incompatible"
+
+# from: WebKitGTK
+msgid "uncheck"
+msgstr "desmarca"
+
+# from: WebKitGTK
+msgid "unmute"
+msgstr "treu el silenci"
+
+# from: WebKitGTK
+msgid "unmute audio tracks"
+msgstr "treu el silenci de les pistes d'àudio"
+
+# from: WebKitGTK
+msgid "value missing"
+msgstr "manca un valor"
+
+# from: WebKitGTK
+msgid "video element playback controls and status display"
+msgstr "controls de reproducció d'elements de vídeo i estat de visualització"
+
+# from: WebKitGTK
+msgid "video playback"
+msgstr "reproducció de vídeo"

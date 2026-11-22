@@ -1,0 +1,1831 @@
+# wpe (WPE) in cs: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+
+# from: WebKitGTK
+msgid " files"
+msgstr " soubory"
+
+# from: WebKitGTK
+msgid "(None)"
+msgstr "(Nic)"
+
+# from: WebKitGTK
+msgid "A bitmask representing the state of the modifier keys"
+msgstr "Bitová maska reprezentující stav modifikátorových kláves"
+
+# from: GTK 3
+msgid "Activities"
+msgstr "Činnosti"
+
+# from: WebKitGTK
+msgid "Alternate Title"
+msgstr "Alternativní nadpis"
+
+# from: WebKitGTK
+msgid "An associated WebKitWebSettings instance"
+msgstr "Asociovaná instance WebKitWebSettings"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "Zvířata a příroda"
+
+# from: GNOME Settings
+msgid "Authentication Required"
+msgstr "Požadováno ověření totožnosti"
+
+# from: WebKitGTK
+msgid "Auto Load Images"
+msgstr "Obrázky automaticky"
+
+# from: WebKitGTK
+msgid "Auto Resize Window"
+msgstr "Automatická změna velikosti okna"
+
+# from: WebKitGTK
+msgid "Auto Shrink Images"
+msgstr "Zmenšovat obrázky"
+
+# from: WebKitGTK
+msgid "Auto load images"
+msgstr "Automaticky načíst obrázky"
+
+# from: WebKitGTK
+msgid "Automatically resize the toplevel window when a page requests it"
+msgstr "Automaticky změnit velikost okna, pokud o to stránka požádá"
+
+# from: WebKitGTK
+msgid "Automatically shrink standalone images to fit."
+msgstr "Automaticky zmenšovat samostatně zobrazené obrázky tak, aby se vešly na obrazovku."
+
+# from: WebKitGTK
+msgid "Available Height"
+msgstr "Dostupná výška"
+
+# from: WebKitGTK
+msgid "Available Width"
+msgstr "Dostupná šířka"
+
+# from: LibreOffice
+msgid "Body"
+msgstr "Tělo"
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "Tělo a oblečení"
+
+# from: WebKitGTK
+msgid "Button"
+msgstr "Tlačítko"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Zrušit"
+
+# from: WebKitGTK
+msgid "Check Spelling While _Typing"
+msgstr "Kontrola pravopisu během psaní"
+
+# from: WebKitGTK
+msgid "Check _Grammar With Spelling"
+msgstr "Kontrolovat gramatiku pomocí pravopisu"
+
+# from: WebKitGTK
+msgid "Choose File"
+msgstr "Vybrat soubor"
+
+# from: WebKitGTK
+msgid "Choose Files"
+msgstr "Vybrat soubory"
+
+# from: WebKitGTK
+msgid "Comma separated list of languages to use for spell checking"
+msgstr "Seznam jazyků použitých ke kontrole pravopisu, oddělený čárkami"
+
+# from: WebKitGTK
+msgid "Context"
+msgstr "Kontext"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Ovládací prvky"
+
+# from: WebKitGTK
+msgid "Cop_y Audio Link Location"
+msgstr "Kopírovat adresu zvukového souboru"
+
+# from: WebKitGTK
+msgid "Cop_y Image"
+msgstr "Kopírovat obrázek"
+
+# from: WebKitGTK
+msgid "Cop_y Video Link Location"
+msgstr "Kopírovat adresu videa"
+
+# from: WebKitGTK
+msgid "Copy Image _Address"
+msgstr "Kopírovat adresu obrázku"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Zkopírovat odkaz"
+
+# from: WebKitGTK
+msgid "Copy Link Loc_ation"
+msgstr "Kopírovat adresu odkazu"
+
+# from: WebKitGTK
+msgid "Copy target list"
+msgstr "Seznam cílů kopírování"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Vyjmout"
+
+# from: WebKitGTK
+msgid "Current Size"
+msgstr "Aktuální velikost"
+
+# from: WebKitGTK
+msgid "Cursive Font Family"
+msgstr "Rodina písma kurzíva"
+
+# from: WebKitGTK
+msgid "Cursive font family"
+msgstr "Rodina písma kurzíva"
+
+# from: WebKitGTK
+msgid "Custom Encoding"
+msgstr "Vlastní kódování"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Čas změny"
+
+# from: GTK 3
+msgid "Default"
+msgstr "Výchozí"
+
+# from: WebKitGTK
+msgid "Default Encoding"
+msgstr "Výchozí kódování"
+
+# from: WebKitGTK
+msgid "Default Font Family"
+msgstr "Výchozí rodina písma"
+
+# from: WebKitGTK
+msgid "Default Font Size"
+msgstr "Výchozí velikost písma"
+
+# from: WebKitGTK
+msgid "Default Monospace Font Size"
+msgstr "Výchozí velikost písma s pevnou šířkou"
+
+# from: WebKitGTK
+msgid "Default font size"
+msgstr "Výchozí velikost písma"
+
+# from: WebKitGTK
+msgid "Default monospace font size"
+msgstr "Výchozí velikost písma s pevnou šířkou"
+
+# from: WebKitGTK
+msgid "Desktop Width"
+msgstr "Šířka plochy"
+
+# from: WebKitGTK
+msgid "Destination"
+msgstr "Cíl"
+
+# from: WebKitGTK
+msgid "Destination URI"
+msgstr "Cílová adresa URI"
+
+# from: WebKitGTK
+msgid "Details"
+msgstr "Podrobnosti"
+
+# from: WebKitGTK
+msgid "Determines the current policy for the horizontal scrollbar of the frame."
+msgstr "Údaj o aktuální strategii horizontálního posuvníku rámce."
+
+# from: WebKitGTK
+msgid "Determines the current policy for the vertical scrollbar of the frame."
+msgstr "Údaj o aktuální strategii vertikálního posuvníku rámce."
+
+# from: WebKitGTK
+msgid "Determines the current progress of the download"
+msgstr "Údaj o aktuálním průběhu stahování"
+
+# from: WebKitGTK
+msgid "Determines the current status of the download"
+msgstr "Údaj o aktuálním stavu stahování"
+
+# from: WebKitGTK
+msgid "Device DPI"
+msgstr "DPI zařízení"
+
+# from: WebKitGTK
+msgid "Device Height"
+msgstr "Výška zařízení"
+
+# from: WebKitGTK
+msgid "Device Width"
+msgstr "Šířka zařízení"
+
+# from: WebKitGTK
+msgid "Display Name"
+msgstr "Zobrazovaný název"
+
+# from: Gnumeric
+msgid "Done"
+msgstr "Dokončeno"
+
+# from: WebKitGTK
+msgid "Editable"
+msgstr "Upravitelné"
+
+# from: WebKitGTK
+msgid "Editing behavior"
+msgstr "Chování při úpravách"
+
+# from: WebKitGTK
+msgid "Enable Caret Browsing"
+msgstr "Povolit prohlížení s kurzorem"
+
+# from: WebKitGTK
+msgid "Enable DOM paste"
+msgstr "Povolit vkládání DOM"
+
+# from: WebKitGTK
+msgid "Enable Default Context Menu"
+msgstr "Povolit výchozí kontextovou nabídku"
+
+# from: WebKitGTK
+msgid "Enable Developer Extras"
+msgstr "Povolit rozšíření pro vývojáře"
+
+# from: WebKitGTK
+msgid "Enable Fullscreen"
+msgstr "Povolit celou obrazovku"
+
+# from: WebKitGTK
+msgid "Enable HTML5 Database"
+msgstr "Povolit databázi HTML5"
+
+# from: WebKitGTK
+msgid "Enable HTML5 Local Storage"
+msgstr "Povolit místní úložiště HTML5"
+
+# from: WebKitGTK
+msgid "Enable HTML5 database"
+msgstr "Povolit databázi HTML5"
+
+# from: WebKitGTK
+msgid "Enable HTML5 local storage"
+msgstr "Povolit místní úložiště HTML5"
+
+# from: WebKitGTK
+msgid "Enable Java"
+msgstr "Povolit applet jazyka Java"
+
+# from: WebKitGTK
+msgid "Enable Java Applet"
+msgstr "Povolit applet jazyka Java"
+
+# from: WebKitGTK
+msgid "Enable JavaScript"
+msgstr "Povolit JavaScript"
+
+# from: WebKitGTK
+msgid "Enable JavaScript profiling"
+msgstr "Povolit profilování jazyka JavaScript"
+
+# from: WebKitGTK
+msgid "Enable JavaScript."
+msgstr "Povolit JavaScript."
+
+# from: WebKitGTK
+msgid "Enable Plugins"
+msgstr "Povolit zásuvné moduly"
+
+# from: WebKitGTK
+msgid "Enable Private Browsing"
+msgstr "Povolit soukromé prohlížení"
+
+# from: WebKitGTK
+msgid "Enable Scripts"
+msgstr "Povolit skripty"
+
+# from: WebKitGTK
+msgid "Enable Spell Checking"
+msgstr "Povolit kontrolu pravopisu"
+
+# from: WebKitGTK
+msgid "Enable Timeline profiling"
+msgstr "Povolit profilování časové osy"
+
+# from: WebKitGTK
+msgid "Enable WebGL"
+msgstr "Povolit WebGL"
+
+# from: WebKitGTK
+msgid "Enable XSS Auditor"
+msgstr "Povolit revizi XSS"
+
+# from: WebKitGTK
+msgid "Enable XSS auditor"
+msgstr "Povolit revizi XSS"
+
+# from: WebKitGTK
+msgid "Enable embedded plugin objects."
+msgstr "Povolit vložené objekty zásuvných modulů."
+
+# from: WebKitGTK
+msgid "Enable embedded scripting languages."
+msgstr "Povolit vložené skriptovací jazyky."
+
+# from: WebKitGTK
+msgid "Enable offline web application cache"
+msgstr "Povolit ukládání stránek do vyrovnávací paměti"
+
+# from: WebKitGTK
+msgid "Enable page cache"
+msgstr "Povolit vyrovnávací paměť stránky"
+
+# from: WebKitGTK
+msgid "Enable plugins"
+msgstr "Povolit zásuvné moduly"
+
+# from: WebKitGTK
+msgid "Enable private browsing"
+msgstr "Povolit soukromé prohlížení"
+
+# from: WebKitGTK
+msgid "Enable universal access from file URIs"
+msgstr "Povolit univerzální přístup ze souboru s URI"
+
+# from: WebKitGTK
+msgid "Enabled"
+msgstr "Povoleno"
+
+# from: WebKitGTK
+msgid "Enables private browsing mode"
+msgstr "Povolit režim soukromého prohlížení stránek"
+
+# from: WebKitGTK
+msgid "Enables special extensions that help developers"
+msgstr "Povolit zvláštní rozšíření pomáhající vývojářům"
+
+# from: WebKitGTK
+msgid "Enables spell checking while typing"
+msgstr "Povolit kontrolu pravopisu při psaní"
+
+# from: WebKitGTK
+msgid "Enables the handling of right-clicks for the creation of the default context menu"
+msgstr "Poboluje správu tvorby výchozí kontextové nabídky při klepnutí pravým tlačítkem"
+
+# from: WebKitGTK
+msgid "Enables the site-specific compatibility workarounds"
+msgstr "Povolit řešení komapatibility specifických stránek"
+
+# from: WebKitGTK
+msgid "Encoding"
+msgstr "Kódování"
+
+# from: WebKitGTK
+msgid "Enforce 96 DPI"
+msgstr "Vynutit 96 DPI"
+
+# from: WebKitGTK
+msgid "Enforce a resolution of 96 DPI"
+msgstr "Vynutit rozlišení 96 DPI"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Spustit režim celé obrazovky"
+
+# from: WebKitGTK
+msgid "Estimated Progress"
+msgstr "Odhadovaný průběh"
+
+# from: WebKitGTK
+msgid "Exit Fullscreen"
+msgstr "Ukončit celou obrazovku"
+
+# from: WebKitGTK
+msgid "Exit from fullscreen mode"
+msgstr "Odejít z režimu celé obrazovky"
+
+# from: WebKitGTK
+msgid "Exit fullscreen mode"
+msgstr "Ukončit režim celé obrazovky"
+
+# from: WebKitGTK
+msgid "Expected Size"
+msgstr "Očekávaná velikost"
+
+# from: WebKitGTK
+msgid "Fantasy Font Family"
+msgstr "Rodina písma Fantasy"
+
+# from: WebKitGTK
+msgid "Fantasy font family"
+msgstr "Rodina písma Fantasy"
+
+# from: WebKitGTK
+msgid "File does not exist"
+msgstr "Soubor neexistuje"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "Vlajky"
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "Jídlo a pití"
+
+# from: WebKitGTK
+msgid "Full content zoom"
+msgstr "Změna velikosti celého obsahu"
+
+# from: WebKitGTK
+msgid "Fullscreen"
+msgstr "Celá obrazovka"
+
+# from: WebKitGTK
+msgid "Geometry"
+msgstr "Geometrie"
+
+# from: Xfce thunar
+msgid "Go"
+msgstr "Přejít"
+
+# from: WebKitGTK
+msgid "Height"
+msgstr "Výška"
+
+# from: Gnumeric
+msgid "Hide"
+msgstr "Skrýt"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Skrýt ovládání"
+
+# from: WebKitGTK
+msgid "Horizontal Scrollbar Policy"
+msgstr "Strategie pro vodorovný posuvník"
+
+# from: WebKitGTK
+msgid "Host"
+msgstr "Hostitel"
+
+# from: GTK 3
+msgid "ID"
+msgstr "ID"
+
+# from: WebKitGTK
+msgid "Icon URI"
+msgstr "Adresa URI ikony"
+
+# from: WebKitGTK
+msgid "Ignore _Grammar"
+msgstr "Ignorovat gramatiku"
+
+# from: WebKitGTK
+msgid "Image URI"
+msgstr "Adresa URI obrázku"
+
+# from: WebKitGTK
+msgid "Input _Methods"
+msgstr "Vstupní metody"
+
+# from: GTK 3
+msgid "Insert _Emoji"
+msgstr "Vložit Emodži"
+
+# from: WebKitGTK
+msgid "Inspect _Element"
+msgstr "Zkoumat prvek"
+
+# from: WebKitGTK
+msgid "Inspected URI"
+msgstr "Zkoumaná adresa URI"
+
+# from: WebKitGTK
+msgid "JavaScript can access Clipboard"
+msgstr "JavaScript smí přistupovat ke schránce"
+
+# from: WebKitGTK
+msgid "JavaScript can access clipboard"
+msgstr "Jestli smí JavaScript přistupovat ke schránce"
+
+# from: WebKitGTK
+msgid "JavaScript can open windows automatically"
+msgstr "JavaScript smí automaticky otevírat okna"
+
+# from: WebKitGTK
+msgid "LRE Left-to-right _embedding"
+msgstr "LRE - zapouzdření zleva doprava"
+
+# from: WebKitGTK
+msgid "LRM _Left-to-right mark"
+msgstr "LRM - značka zleva doprava"
+
+# from: WebKitGTK
+msgid "LRO Left-to-right _override"
+msgstr "LRO - přepisování zleva doprava"
+
+# from: WebKitGTK
+msgid "Languages to use for spell checking"
+msgstr "Jazyk, který použít ke kontrole pravopisu"
+
+# from: WebKitGTK
+msgid "Last visited Time"
+msgstr "Čas poslední návštěvy"
+
+# from: Gnumeric
+msgid "Left to Right"
+msgstr "Zleva doprava"
+
+# from: WebKitGTK
+msgid "Link Label"
+msgstr "Popisek odkazu"
+
+# from: WebKitGTK
+msgid "Link Title"
+msgstr "Nadpis odkazu"
+
+# from: WebKitGTK
+msgid "Link URI"
+msgstr "Adresa URI odkazu"
+
+# from: WebKitGTK
+msgid "Live Broadcast"
+msgstr "Živý přenos"
+
+# from: WebKitGTK
+msgid "Load images automatically."
+msgstr "Automatický načíst obrázky."
+
+# from: WebKitGTK
+msgid "Loading..."
+msgstr "Načítá se…"
+
+# from: WebKitGTK
+msgid "Loading…"
+msgstr "Načítá se…"
+
+# from: WebKitGTK
+msgid "Locationbar Visible"
+msgstr "Viditelná lišta umístění"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Smyčka"
+
+# from: Xfce thunar
+msgid "MIME Type"
+msgstr "Typ MIME"
+
+# from: WebKitGTK
+msgid "MIME types"
+msgstr "MIME typy"
+
+# from: WebKitGTK
+msgid "MIME types filter"
+msgstr "Filtr MIME typů"
+
+# from: WebKitGTK
+msgid "Media URI"
+msgstr "Adresa URI média"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Neznámé"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Neznámé"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Neznámé"
+
+# from: Gnumeric
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Automaticky"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Vypnuto"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Vypnuto"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Zapnuto"
+
+# from: WebKitGTK
+msgid "Menubar Visible"
+msgstr "Viditelná lišta menu"
+
+# from: WebKitGTK
+msgid "Message"
+msgstr "Zpráva"
+
+# from: WebKitGTK
+msgid "Minimum Font Size"
+msgstr "Minimální velikost písma"
+
+# from: WebKitGTK
+msgid "Minimum Logical Font Size"
+msgstr "Minimální logická velikost písma"
+
+# from: WebKitGTK
+msgid "Minimum font size"
+msgstr "Minimální velikost písma"
+
+# from: WebKitGTK
+msgid "Modifier state"
+msgstr "Stav modifikátoru"
+
+# from: WebKitGTK
+msgid "Monospace Font Family"
+msgstr "Rodina písma s pevnou šířkou"
+
+# from: WebKitGTK
+msgid "Mouse button"
+msgstr "Tlačítko myši"
+
+# from: WebKitGTK
+msgid "Name"
+msgstr "Název"
+
+# from: WebKitGTK
+msgid "Network Request"
+msgstr "Síťový požadavek"
+
+# from: WebKitGTK
+msgid "Network Response"
+msgstr "Síťová odpověď"
+
+# from: WebKitGTK
+msgid "No Guesses Found"
+msgstr "Nebyly nalezeny žádné návrhy"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "Nebyly nalezeny žádné výsledky"
+
+# from: WebKitGTK
+msgid "No recent searches"
+msgstr "Žádná nedávná hledání"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Objekty"
+
+# from: GNOME Settings
+msgid "Off"
+msgstr "Vypnuto"
+
+# from: WebKitGTK
+msgid "Open Link in New _Window"
+msgstr "Otevřít odkaz v novém okně"
+
+# from: WebKitGTK
+msgid "Open _Audio in New Window"
+msgstr "Otevřít zvukový soubor v novém okně"
+
+# from: WebKitGTK
+msgid "Open _Frame in New Window"
+msgstr "Otevřít rám v novém okně"
+
+# from: WebKitGTK
+msgid "Open _Image in New Window"
+msgstr "Otevřít obrázek v novém okně"
+
+# from: WebKitGTK
+msgid "Open _Video in New Window"
+msgstr "Otevřít video v novém okně"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Operace byla zrušena"
+
+# from: WebKitGTK
+msgid "Original URI"
+msgstr "Původní adresa URI"
+
+# from: WebKitGTK
+msgid "PDF _Pop directional formatting"
+msgstr "PDF - zrušení směrovaného formátování"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Vzhled stránky"
+
+# from: Gnumeric
+msgid "Parameters"
+msgstr "Parametry"
+
+# from: WebKitGTK
+msgid "Password:"
+msgstr "Heslo:"
+
+# from: WebKitGTK
+msgid "Paste target list"
+msgstr "Seznam cílů vkládání"
+
+# from: WebKitGTK
+msgid "Path"
+msgstr "Cesta"
+
+# from: WebKitGTK
+msgid "Pause"
+msgstr "Pozastavit"
+
+# from: WebKitGTK
+msgid "Play"
+msgstr "Přehrát"
+
+# from: WebKitGTK
+msgid "Play / Pause"
+msgstr "Přehrát / Pozastavit"
+
+# from: WebKitGTK
+msgid "Play movie in fullscreen mode"
+msgstr "Přehrát video na celou obrazovku"
+
+# from: WebKitGTK
+msgid "Play or pause the media"
+msgstr "Přehrát nebo pozastavit médium"
+
+# from: WebKitGTK
+msgid "Port"
+msgstr "Port"
+
+# from: WebKitGTK
+msgid "Print Backgrounds"
+msgstr "Tisknout pozadí"
+
+# from: WebKitGTK
+msgid "Print Settings"
+msgstr "Nastavení tisku"
+
+# from: WebKitGTK
+msgid "Printer not found"
+msgstr "Tiskárna nebyla nalezena"
+
+# from: WebKitGTK
+msgid "Profile the executed JavaScript."
+msgstr "Profilovat spuštěné skripty jazyka JavaScript."
+
+# from: WebKitGTK
+msgid "Progress"
+msgstr "Průběh"
+
+# from: WebKitGTK
+msgid "Protocol"
+msgstr "Protokol"
+
+# from: WebKitGTK
+msgid "RLE Right-to-left e_mbedding"
+msgstr "RLE - zapouzdření zprava doleva"
+
+# from: WebKitGTK
+msgid "RLM _Right-to-left mark"
+msgstr "RLM - značka zprava doleva"
+
+# from: WebKitGTK
+msgid "RLO Right-to-left o_verride"
+msgstr "RLO - přepisování zprava doleva"
+
+# from: WebKitGTK
+msgid "Reason"
+msgstr "Důvod"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Naposledy použité"
+
+# from: WebKitGTK
+msgid "Recent searches"
+msgstr "Nedávná hledání"
+
+# from: WebKitGTK
+msgid "Reset"
+msgstr "Reset"
+
+# from: WebKitGTK
+msgid "Resizable"
+msgstr "Měnitelná velikost"
+
+# from: WebKitGTK
+msgid "Resizable Text Areas"
+msgstr "Měnitelná velikost textového pole"
+
+# from: WebKitGTK
+msgid "Response"
+msgstr "Odpověď"
+
+# from: WebKitGTK
+msgid "Returns the @web_view's document title"
+msgstr "Vrací název dokumentu @webview"
+
+# from: WebKitGTK
+msgid "Returns the current URI of the contents displayed by the @web_view"
+msgstr "Vrací aktuální adresu URI obsahu zobrazeného pomocí @webview"
+
+# from: Gnumeric
+msgid "Right to Left"
+msgstr "Zprava doleva"
+
+# from: WebKitGTK
+msgid "Sa_ve Image As"
+msgstr "Uložit obrázek jako"
+
+# from: WebKitGTK
+msgid "Sans Serif Font Family"
+msgstr "Rodina písem Sans Serif"
+
+# from: WebKitGTK
+msgid "Sans-serif font family"
+msgstr "Rodina písem Sans-serif"
+
+# from: WebKitGTK
+msgid "Scrollbars Visible"
+msgstr "Viditelné posuvníky"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Hledat"
+
+# from: WebKitGTK
+msgid "Search text"
+msgstr "Hledat text"
+
+# from: Geany
+msgid "Select File"
+msgstr "Vybrat soubor"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Vybrat vše"
+
+# from: WebKitGTK
+msgid "Select multiple files"
+msgstr "Vybrat více souborů"
+
+# from: WebKitGTK
+msgid "Selected files"
+msgstr "Vybrané soubory"
+
+# from: WebKitGTK
+msgid "Serif Font Family"
+msgstr "Rodina písma Sans Serif"
+
+# from: WebKitGTK
+msgid "Serif font family"
+msgstr "Rodina písma Serif"
+
+# from: WebKitGTK
+msgid "Server message:"
+msgstr "Zpráva serveru:"
+
+# from: GNOME Settings
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Nastavit"
+
+# from: WebKitGTK
+msgid "Settings"
+msgstr "Nastavení"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Zobrazit ovládání"
+
+# from: WebKitGTK
+msgid "Size"
+msgstr "Velikost"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "Smajlíci a lidé"
+
+# from: WebKitGTK
+msgid "Spelling and _Grammar"
+msgstr "Kontrola pravopisu a gramatiky"
+
+# from: WebKitGTK
+msgid "Status"
+msgstr "Stav"
+
+# from: WebKitGTK
+msgid "Status Code"
+msgstr "Stavový kód"
+
+# from: WebKitGTK
+msgid "Statusbar Visible"
+msgstr "Viditelná stavová lišta"
+
+# from: WebKitGTK
+msgid "Submit"
+msgstr "Potvrdit"
+
+# from: WebKitGTK
+msgid "Suggested Filename"
+msgstr "Navrhovaný název souboru"
+
+# from: WebKitGTK
+msgid "Suggested filename"
+msgstr "Navrhovaný název souboru"
+
+# from: WebKitGTK
+msgid "Switch Video to _Fullscreen"
+msgstr "Přepnout video na celou obrazovku"
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "Symboly"
+
+# from: WebKitGTK
+msgid "Tab key cycles through elements"
+msgstr "Tabulátor cyklicky prochází prvky"
+
+# from: Thunderbird
+msgid "Tag"
+msgstr "Štítek"
+
+# from: WebKitGTK
+msgid "Target frame"
+msgstr "Cílový rám"
+
+# from: WebKitGTK
+msgid "The URI for the favicon for the #WebKitWebView."
+msgstr "Adresa URI ikony stránky pro #WebKitWebView."
+
+# from: WebKitGTK
+msgid "The URI of a stylesheet that is applied to every page."
+msgstr "Adresa URI, kde se nachází předpis vzhledu, který bude aplikován na každou stránku."
+
+# from: WebKitGTK
+msgid "The URI of the history item"
+msgstr "Adresa URI položky historie"
+
+# from: WebKitGTK
+msgid "The URI that is currently being inspected"
+msgstr "Adresa URI, která je právě zkoumána"
+
+# from: WebKitGTK
+msgid "The URI that was requested as the target for the navigation"
+msgstr "Adresa URI, která byla požadována jako cíl navigace"
+
+# from: WebKitGTK
+msgid "The User-Agent string used by WebKitGtk"
+msgstr "Řetězec identifikace prohlížeče (User agent), který WebKitGtk použije"
+
+# from: WebKitGTK
+msgid "The Web View that renders the Web Inspector itself"
+msgstr "Zobrazení WWW, které vykresluje samotné Zkoumání WWW"
+
+# from: WebKitGTK
+msgid "The alternate title of the history item"
+msgstr "Alternativní nadpis položky historie"
+
+# from: WebKitGTK
+msgid "The associated WebKitWebInspector instance"
+msgstr "Asociovaná instance WebKitWebInspector"
+
+# from: WebKitGTK
+msgid "The behavior mode to use in editing mode"
+msgstr "Režim chování v režimu úprav"
+
+# from: WebKitGTK
+msgid "The button used to click"
+msgstr "Tlačítko používané ke klepnutí"
+
+# from: WebKitGTK
+msgid "The current URI of the contents displayed by the frame"
+msgstr "Aktuální adresa URI obsahu zobrazeného v rámci"
+
+# from: WebKitGTK
+msgid "The custom encoding of the web view"
+msgstr "Vlastní kódování zobrazení WWW"
+
+# from: WebKitGTK
+msgid "The default Cursive font family used to display text."
+msgstr "Výchozí písmo z rodiny kurzíva použité k zobrazení textu."
+
+# from: WebKitGTK
+msgid "The default Fantasy font family used to display text."
+msgstr "Výchozí rodina písma Fantasy použitého k zobrazení textu."
+
+# from: WebKitGTK
+msgid "The default Sans Serif font family used to display text."
+msgstr "Výchozí písmo z rodiny Sans Serif použité k zobrazení textu."
+
+# from: WebKitGTK
+msgid "The default Serif font family used to display text."
+msgstr "Výchozí písmo z rodiny Serif použité k zobrazení textu."
+
+# from: WebKitGTK
+msgid "The default encoding of the web view"
+msgstr "Výchozí kódování zobrazení WWW"
+
+# from: WebKitGTK
+msgid "The default encoding used to display text."
+msgstr "Výchozí kódování textu použité k zobrazení textu."
+
+# from: WebKitGTK
+msgid "The default font family used to display monospace text."
+msgstr "Výchozí rodina písma použitého k zobrazení textu s pevnou šířkou."
+
+# from: WebKitGTK
+msgid "The default font family used to display text."
+msgstr "Výchozí rodina písma použitého k zobrazení textu."
+
+# from: WebKitGTK
+msgid "The default font size used to display monospace text."
+msgstr "Výchozí velikost písma použitá k zobrazení textu s pevnou šířkou."
+
+# from: WebKitGTK
+msgid "The default font size used to display text."
+msgstr "Výchozí velikost písma použitá k zobrazení textu."
+
+# from: WebKitGTK
+msgid "The destination URI where to save the file"
+msgstr "Cílová adresa URI, kam soubor uložit"
+
+# from: WebKitGTK
+msgid "The document title of the frame"
+msgstr "Nadpis dokumentu rámu"
+
+# from: WebKitGTK
+msgid "The filename suggested as default when saving"
+msgstr "Výchozí název souboru při uložení"
+
+# from: WebKitGTK
+msgid "The length of the data already downloaded"
+msgstr "Objem již stažených dat"
+
+# from: WebKitGTK
+msgid "The level of zoom of the content"
+msgstr "Úroveň zvětšení obsahu"
+
+# from: WebKitGTK
+msgid "The link URI"
+msgstr "Adresa URI odkazu"
+
+# from: WebKitGTK
+msgid "The list of targets this web view supports for clipboard copying"
+msgstr "Seznam cílů, které zobrazení stránky podporuje pro operace kopírování pomocí schránky"
+
+# from: WebKitGTK
+msgid "The list of targets this web view supports for clipboard pasting"
+msgstr "Seznam cílů, které zobrazení stránky podporuje pro operace vkládání pomocí schránky"
+
+# from: WebKitGTK
+msgid "The minimum font size used to display text."
+msgstr "Minimální velikost písma použitá k zobrazení textu."
+
+# from: WebKitGTK
+msgid "The minimum logical font size used to display text."
+msgstr "Minimální logická velikost písma použítá k zobrazení textu."
+
+# from: WebKitGTK
+msgid "The name of the frame"
+msgstr "Název rámu"
+
+# from: WebKitGTK
+msgid "The network request for the URI that should be downloaded"
+msgstr "Síťový požadavek na adresu URI, která má být stažena"
+
+# from: WebKitGTK
+msgid "The network response for the URI that should be downloaded"
+msgstr "Síťová odpověď na adresu URI, která má být stažena"
+
+# from: WebKitGTK
+msgid "The original URI of the history item"
+msgstr "Původní adresa URI položky historie"
+
+# from: WebKitGTK
+msgid "The reason why this navigation is occurring"
+msgstr "Důvod, proč se objevila tato navigace"
+
+# from: WebKitGTK
+msgid "The site %s:%i requests a username and password"
+msgstr "Stránka %s:%i požaduje uživatelské jméno a heslo"
+
+# from: WebKitGTK
+msgid "The target frame for the navigation"
+msgstr "Cílový rám navigace"
+
+# from: WebKitGTK
+msgid "The time at which the history item was last visited"
+msgstr "Čas, kdy byla položka historie naposledy navštívena"
+
+# from: WebKitGTK
+msgid "The title of the history item"
+msgstr "Nadpis položky historie"
+
+# from: WebKitGTK
+msgid "The total size of the file"
+msgstr "Celková velikost souboru"
+
+# from: WebKitGTK
+msgid "The value by which the zoom level is changed when zooming in or out."
+msgstr "Hodnota změn velikosti jednotlivých kroků při zmenšování a zvětšování."
+
+# from: WebKitGTK
+msgid "This is a searchable index. Enter search keywords: "
+msgstr "Tento seznam lze prohledávat. Zadejte klíčová slova hledání:"
+
+# from: WebKitGTK
+msgid "Time:"
+msgstr "Čas:"
+
+# from: WebKitGTK
+msgid "Title"
+msgstr "Nadpis"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "Budiž"
+
+# from: WebKitGTK
+msgid "Toggle Media _Loop Playback"
+msgstr "Přepnout přehrávání média ve smyčce"
+
+# from: WebKitGTK
+msgid "Toolbar Visible"
+msgstr "Viditelný panel nástrojů"
+
+# from: WebKitGTK
+msgid "Total Size"
+msgstr "Celková velikost"
+
+# from: WebKitGTK
+msgid "Transparent"
+msgstr "Průhledné"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "Cestování a místa"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "Zkuste zadat jiný termín k vyhledání"
+
+# from: WebKitGTK
+msgid "URI"
+msgstr "Adresa URI"
+
+# from: WebKitGTK
+msgid "URL cannot be shown"
+msgstr "URL nemůže být zobrazen"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Zarovnat vlevo"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Zarovnat vpravo"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Tučné"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Na střed"
+
+# from: Xfce libxfce4ui
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Vytvořit odkaz"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Vyjmout"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Smazat"
+
+# from: GNOME Shell
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "Tažení"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Formátování"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Odsazení"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "kurzíva"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "Zarovnat"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Kontury"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Vložit"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Remove Background"
+msgstr "Odstranit pozadí"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Nastavit barvu pozadí"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "dolní index"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "horní index"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Psaní"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Podtržené"
+
+# from: Xfce thunar
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "Zrušit odkaz"
+
+# from: WebKitGTK
+msgid "Unknown"
+msgstr "Neznámé"
+
+# from: WebKitGTK
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Neznámé"
+
+# from: WebKitGTK
+msgid "User Agent"
+msgstr "Identifikace prohlížeče"
+
+# from: WebKitGTK
+msgid "User Stylesheet URI"
+msgstr "Cesta k předpisu vzhledu uživatele"
+
+# from: WebKitGTK
+msgid "User cancelled the download"
+msgstr "Stahování zrušeno uživatelem"
+
+# from: WebKitGTK
+msgid "Username:"
+msgstr "Uživatelské jméno:"
+
+# from: WebKitGTK
+msgid "Valid"
+msgstr "Platné"
+
+# from: WebKitGTK
+msgid "Vertical Scrollbar Policy"
+msgstr "Strategie pro svislý posuvník"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Ukončit režim celé obrazovky"
+
+# from: WebKitGTK
+msgid "Web Inspector"
+msgstr "Zkoumání WWW"
+
+# from: WebKitGTK
+msgid "Web View"
+msgstr "Zobrazení WWW"
+
+# from: WebKitGTK
+msgid "Whether Java Applet support through <applet> should be enabled"
+msgstr "Jestli má být povolena podpora jazyka JavaScript skrze značku <applet>"
+
+# from: WebKitGTK
+msgid "Whether JavaScript can access Clipboard"
+msgstr "Jestli smí JavaScript přistupovat ke schránce"
+
+# from: WebKitGTK
+msgid "Whether JavaScript can open windows automatically"
+msgstr "Jestli smí JavaScript automaticky otevírat okna"
+
+# from: WebKitGTK
+msgid "Whether background images should be printed."
+msgstr "Zda mají být tisknuty obrázky na pozadí."
+
+# from: WebKitGTK
+msgid "Whether content can be modified by the user"
+msgstr "Jestli uživatel může upravovat obsah"
+
+# from: WebKitGTK
+msgid "Whether content has a transparent background"
+msgstr "Jestli má obsah průhledné pozadí"
+
+# from: WebKitGTK
+msgid "Whether text areas are resizable."
+msgstr "Jestli je možno měnit velikost textového pole."
+
+# from: WebKitGTK
+msgid "Whether the full content is scaled when zooming"
+msgstr "Jestli má být prováděna změna velikosti celého obsahu"
+
+# from: WebKitGTK
+msgid "Whether the page cache should be used"
+msgstr "Jestli použít vyrovnávací paměť pro stránky"
+
+# from: WebKitGTK
+msgid "Whether the tab key cycles through elements on the page."
+msgstr "Jestli klávesa tabulátoru prochází cyklicky prvky stránky."
+
+# from: WebKitGTK
+msgid "Whether to allow universal access from file URIs"
+msgstr "Povolit univerzální přístup ze souboru s adresami URI"
+
+# from: WebKitGTK
+msgid "Whether to enable DOM paste"
+msgstr "Jestli povolit vkládání DOM"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 Local Storage support"
+msgstr "Jestli povolit podporu místního úložiště HTML5"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 Local Storage support."
+msgstr "Jestli má být povolena podpora místního úložiště HTML5."
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 database support"
+msgstr "Jestli povolit podporu pro databázi HTML5"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 database support."
+msgstr "Jeslti povolit podporu pro databázi HTML5."
+
+# from: WebKitGTK
+msgid "Whether to enable accessibility enhanced keyboard navigation"
+msgstr "Jestli povolit zpřístupnění pomocí navigace klávesnicí"
+
+# from: WebKitGTK
+msgid "Whether to enable developer extras"
+msgstr "Jestli mají být povolena rozšíření pro vývojáře"
+
+# from: WebKitGTK
+msgid "Whether to enable offline web application cache"
+msgstr "Povolit ukládání stránek do vyrovnávací paměti k použití při odpojení"
+
+# from: WebKitGTK
+msgid "Whether to enable offline web application cache."
+msgstr "Jestli povolit ukládání stránek do vyrovnávací paměti k použití při odpojení."
+
+# from: WebKitGTK
+msgid "Whether to enable the XSS auditor."
+msgstr "Jestli povolit revizi XSS."
+
+# from: WebKitGTK
+msgid "Width"
+msgstr "Šířka"
+
+# from: WebKitGTK
+msgid "ZWJ Zero width _joiner"
+msgstr "ZWJ - spojovač nulové šířky"
+
+# from: WebKitGTK
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "ZWNJ - nespojovač nulové šířky"
+
+# from: WebKitGTK
+msgid "ZWS _Zero width space"
+msgstr "ZWS - mezera nulové šířky"
+
+# from: WebKitGTK
+msgid "Zoom Stepping Value"
+msgstr "Hodnota kroků změn velikosti"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Pouze velikost textu"
+
+# from: WebKitGTK
+msgid "Zoom level"
+msgstr "Úroveň zvětšení"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Skutečná velikost"
+
+# from: GNOME Settings
+msgid "_Authenticate"
+msgstr "Ověřit"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Zpět"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Tučné"
+
+# from: GTK 3
+msgid "_Cancel"
+msgstr "Zrušit"
+
+# from: WebKitGTK
+msgid "_Check Document Now"
+msgstr "Zkontrolovat dokument"
+
+# from: WebKitGTK
+msgid "_Clear recent searches"
+msgstr "Vymazat nedávná hledání"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Zavřít"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Kopírovat"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Smazat"
+
+# from: WebKitGTK
+msgid "_Download Linked File"
+msgstr "Uložit odkazovaný soubor"
+
+# from: WebKitGTK
+msgid "_Font"
+msgstr "Písmo"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Vpřed"
+
+# from: WebKitGTK
+msgid "_Hide Spelling and Grammar"
+msgstr "Skrýt kontrolu pravopisu a gramatiky"
+
+# from: WebKitGTK
+msgid "_Ignore Spelling"
+msgstr "Ignorovat kontrolu pravopisu"
+
+# from: WebKitGTK
+msgid "_Insert Unicode Control Character"
+msgstr "Vložit řídící znak Unicode"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Kurzíva"
+
+# from: WebKitGTK
+msgid "_Learn Spelling"
+msgstr "Učit se kontrolu pravopisu"
+
+# from: WebKitGTK
+msgid "_Look Up in Dictionary"
+msgstr "Vyhledat ve slovníku"
+
+# from: WebKitGTK
+msgid "_Mute"
+msgstr "Ztlumit"
+
+# from: LibreOffice
+msgid "_Next Page"
+msgstr "Další stránka"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "Budiž"
+
+# from: WebKitGTK
+msgid "_Open Link"
+msgstr "Otevřít odkaz"
+
+# from: WebKitGTK
+msgid "_Outline"
+msgstr "Kontury"
+
+# from: GTK 3
+msgid "_Password"
+msgstr "Heslo"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Vložit"
+
+# from: WebKitGTK
+msgid "_Pause"
+msgstr "Pozastavit"
+
+# from: WebKitGTK
+msgid "_Play"
+msgstr "Přehrát"
+
+# from: LibreOffice
+msgid "_Previous Page"
+msgstr "Předchozí stránka"
+
+# from: WebKitGTK
+msgid "_Reload"
+msgstr "Obnovit"
+
+# from: WebKitGTK
+msgid "_Remember password"
+msgstr "Zapamatovat si heslo"
+
+# from: WebKitGTK
+msgid "_Search the Web"
+msgstr "Hledat na webu"
+
+# from: WebKitGTK
+msgid "_Show Spelling and Grammar"
+msgstr "Zobrazit kontrolu pravopisu a gramatiky"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Zastavit"
+
+# from: WebKitGTK
+msgid "_Toggle Media Controls"
+msgstr "Přepnout ovladače médií"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Podtržené"
+
+# from: GTK 3
+msgid "_Username"
+msgstr "Uživatelské jméno"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Zvětšit"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Zmenšit"
+
+# from: WebKitGTK
+msgid "activate"
+msgstr "aktivovat"
+
+# from: WebKitGTK
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "Potvrdit"
+
+# from: WebKitGTK
+msgid "audio element controller"
+msgstr "ovladač prvku zvuku"
+
+# from: WebKitGTK
+msgid "audio element playback controls and status display"
+msgstr "zobrazení ovládacích prvků a stavu prvku zvuku"
+
+# from: WebKitGTK
+msgid "back 30 seconds"
+msgstr "zpět 30 sekund"
+
+# from: WebKitGTK
+msgid "begin playback"
+msgstr "začít přehrávání"
+
+# from: WebKitGTK
+msgid "check"
+msgstr "kontrola"
+
+# from: WebKitGTK
+msgid "current movie status"
+msgstr "aktuální stav videa"
+
+# from: WebKitGTK
+msgid "current movie time in seconds"
+msgstr "čas aktuálního videa v sekundách"
+
+# from: WebKitGTK
+msgid "definition"
+msgstr "definice"
+
+# from: WebKitGTK
+msgid "description"
+msgstr "popis"
+
+# from: WebKitGTK
+msgid "elapsed time"
+msgstr "uplynulý čas"
+
+# from: WebKitGTK
+msgid "enter fullscreen"
+msgstr "na celou obrazovku"
+
+# from: WebKitGTK
+msgid "exit fullscreen"
+msgstr "ukončit režim celé obrazovky"
+
+# from: WebKitGTK
+msgid "fast forward"
+msgstr "rychle vpřed"
+
+# from: WebKitGTK
+msgid "fast reverse"
+msgstr "rychle zpět"
+
+# from: WebKitGTK
+msgid "footer"
+msgstr "patička"
+
+# from: WebKitGTK
+msgid "indefinite time"
+msgstr "Nejasný čas"
+
+# from: WebKitGTK
+msgid "jump"
+msgstr "přeskočit"
+
+# from: Gnumeric
+msgid "minutes"
+msgstr "minut"
+
+# from: WebKitGTK
+msgid "movie time"
+msgstr "čas videa"
+
+# from: WebKitGTK
+msgid "mute"
+msgstr "ztlumení"
+
+# from: WebKitGTK
+msgid "mute audio tracks"
+msgstr "ztlumit hudební stopy"
+
+# from: WebKitGTK
+msgid "number of seconds of movie remaining"
+msgstr "počet zbývajících vteřin videa"
+
+# from: GTK 3
+msgid "output"
+msgstr "výstup"
+
+# from: WebKitGTK
+msgid "pattern mismatch"
+msgstr "vzor nesouhlasí"
+
+# from: WebKitGTK
+msgid "pause"
+msgstr "pozastavit"
+
+# from: WebKitGTK
+msgid "pause playback"
+msgstr "pozastavit přehrávání"
+
+# from: WebKitGTK
+msgid "play"
+msgstr "přehrát"
+
+# from: WebKitGTK
+msgid "press"
+msgstr "stisknutí"
+
+# from: WebKitGTK
+msgid "range overflow"
+msgstr "příliš velký rozsah"
+
+# from: WebKitGTK
+msgid "range underflow"
+msgstr "nedostatečně velký rozsah"
+
+# from: WebKitGTK
+msgid "remaining time"
+msgstr "zbývající čas"
+
+# from: WebKitGTK
+msgid "return streaming movie to real time"
+msgstr "vrátit se v promítání videa do reálného šasu"
+
+# from: WebKitGTK
+msgid "return to realtime"
+msgstr "vrátit se do reálného času"
+
+# from: Geany
+msgid "seconds"
+msgstr "sekundy"
+
+# from: WebKitGTK
+msgid "seek movie back 30 seconds"
+msgstr "přeskočit ve videu 30 sekund zpět"
+
+# from: WebKitGTK
+msgid "seek quickly back"
+msgstr "rychlý přechod zpět"
+
+# from: WebKitGTK
+msgid "seek quickly forward"
+msgstr "rychlý přechod vpřed"
+
+# from: WebKitGTK
+msgid "select"
+msgstr "výběr"
+
+# from: WebKitGTK
+msgid "status"
+msgstr "stav"
+
+# from: WebKitGTK
+msgid "step mismatch"
+msgstr "krok nesouhlasí"
+
+# from: WebKitGTK
+msgid "term"
+msgstr "výraz"
+
+# from: WebKitGTK
+msgid "too long"
+msgstr "příliš dlouhé"
+
+# from: WebKitGTK
+msgid "type mismatch"
+msgstr "typ nesouhlasí"
+
+# from: WebKitGTK
+msgid "uncheck"
+msgstr "zrušení výběru"
+
+# from: WebKitGTK
+msgid "unmute"
+msgstr "zrušit ztlumení"
+
+# from: WebKitGTK
+msgid "unmute audio tracks"
+msgstr "zrušit ztlumení hudebních stop"
+
+# from: WebKitGTK
+msgid "valid"
+msgstr "platné"
+
+# from: WebKitGTK
+msgid "value missing"
+msgstr "chybějící hodnota"
+
+# from: WebKitGTK
+msgid "video element controller"
+msgstr "ovladač prvku videa"
+
+# from: WebKitGTK
+msgid "video element playback controls and status display"
+msgstr "zobrazení ovládacích prvků a stavu prvku videa"

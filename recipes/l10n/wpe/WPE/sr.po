@@ -1,0 +1,2347 @@
+# wpe (WPE) in sr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sr\n"
+
+# from: WebKitGTK
+msgid "%s job #%u"
+msgstr "%s посао бр. %u"
+
+# from: GTK 3
+msgid "(None)"
+msgstr "(ништа)"
+
+# from: WebKitGTK
+msgid "Acknowledge"
+msgstr "Потврди"
+
+# from: GTK 3
+msgid "Activities"
+msgstr "Активности"
+
+# from: WebKitGTK
+msgid "Add money with Apple Pay"
+msgstr "Додајте новац уз Apple Pay"
+
+# from: WebKitGTK
+msgid "Allow file access from file URLs"
+msgstr "Дозволи приступ датотекама са адреса датотека"
+
+# from: WebKitGTK
+msgid "Allow modal dialogs"
+msgstr "Дозволи модалне прозорчиће"
+
+# from: WebKitGTK
+msgid "Allow top frame navigation to data URLs"
+msgstr "Дозволи навигацију горњег кадра на адресе података"
+
+# from: WebKitGTK
+msgid "Allow universal access from the context of file scheme URLs"
+msgstr "Дозволи универзални приступ из контекста адреса са шемом датотеке"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "Животиње и природа"
+
+# from: WebKitGTK
+msgid "Apple Pay"
+msgstr "Apple Pay"
+
+# from: WebKitGTK
+msgid "Are you sure you want to leave this page?"
+msgstr "Да ли сте сигурни да желите да напустите ову страницу?"
+
+# from: WebKitGTK
+msgid "Authentication Required"
+msgstr "Потребна је провера идентитета"
+
+# from: WebKitGTK
+msgid "Authentication required by %s:%i"
+msgstr "Потврђивање идентитета захтева %s:%i"
+
+# from: WebKitGTK
+msgid "Auto (Recommended)"
+msgstr "Самостално (препоручено)"
+
+# from: WebKitGTK
+msgid "Auto load images"
+msgstr "Самостално учитај слике"
+
+# from: Thunderbird
+msgid "Body"
+msgstr "Телу"
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "Изглед и облачење"
+
+# from: WebKitGTK
+msgid "Book with Apple Pay"
+msgstr "Резервишите уз Apple Pay"
+
+# from: Gnumeric
+msgid "Button"
+msgstr "Дугме"
+
+# from: WebKitGTK
+msgid "Buy with Apple Pay"
+msgstr "Купите уз Apple Pay"
+
+# from: WebKitGTK
+msgid "Cancel"
+msgstr "Одустани"
+
+# from: WebKitGTK
+msgctxt "Caption Style Preview String"
+msgid "This is a preview style"
+msgstr "Ово је преглед стила"
+
+# from: WebKitGTK
+msgid "Check Spelling While _Typing"
+msgstr "Провери писање док куцам"
+
+# from: WebKitGTK
+msgid "Check _Grammar With Spelling"
+msgstr "Провери правопис и писање"
+
+# from: WebKitGTK
+msgid "Check out with Apple Pay"
+msgstr "Платите уз Apple Pay"
+
+# from: WebKitGTK
+msgid "Choose File"
+msgstr "Изаберите датотеку"
+
+# from: WebKitGTK
+msgid "Choose Files"
+msgstr "Изаберите датотеке"
+
+# from: WebKitGTK
+msgid "Clear Recent Searches"
+msgstr "Очисти скорашње претраге"
+
+# from: WebKitGTK
+msgid "Click to Exit Full Screen"
+msgstr "Кликните да изађете из целог екрана"
+
+# from: WebKitGTK
+msgid "Content with specified MIME type can’t be shown"
+msgstr "Садржај са наведеном MIME врстом се не може приказати"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Садржај"
+
+# from: WebKitGTK
+msgid "Continue with Touch ID."
+msgstr "Наставите помоћу Touch ID-а."
+
+# from: WebKitGTK
+msgid "Contribute with Apple Pay"
+msgstr "Допринесите уз Apple Pay"
+
+# from: WebKitGTK
+msgid "Controls"
+msgstr "Контроле"
+
+# from: WebKitGTK
+msgid "Cop_y Audio Link Location"
+msgstr "Умножи место везе звука"
+
+# from: WebKitGTK
+msgid "Cop_y Image"
+msgstr "Умножи слику"
+
+# from: WebKitGTK
+msgid "Cop_y Video Link Location"
+msgstr "Умножи место везе снимка"
+
+# from: WebKitGTK
+msgid "Copy Audio Address"
+msgstr "Умножи адресу звука"
+
+# from: WebKitGTK
+msgid "Copy Image _Address"
+msgstr "Умножи адресу слике"
+
+# from: WebKitGTK
+msgid "Copy Link"
+msgstr "Копирај везу"
+
+# from: WebKitGTK
+msgid "Copy Link Loc_ation"
+msgstr "Умножи адресу везе"
+
+# from: WebKitGTK
+msgid "Copy Link with Highlight"
+msgstr "Умножи везу са истицањем"
+
+# from: WebKitGTK
+msgid "Copy Video Address"
+msgstr "Умножи адресу видеа"
+
+# from: WebKitGTK
+msgid "Cu_t"
+msgstr "Исеци"
+
+# from: WebKitGTK
+msgid "Cursive font family"
+msgstr "Породица курзивног фонта"
+
+# from: WebKitGTK
+msgid "Date Modified"
+msgstr "Датум измене"
+
+# from: WebKitGTK
+msgctxt "Day label in date picker"
+msgid "DAY"
+msgstr "ДАН"
+
+# from: WebKitGTK
+msgid "Default"
+msgstr "Подразумевано"
+
+# from: Gnumeric
+msgid "Default Font Size"
+msgstr "Основна величина писма"
+
+# from: WebKitGTK
+msgid "Default charset"
+msgstr "Подразумевани скуп знакова"
+
+# from: WebKitGTK
+msgid "Default font family"
+msgstr "Подразумевана породица фонта"
+
+# from: WebKitGTK
+msgid "Default font size"
+msgstr "Подразумевана величина фонта"
+
+# from: WebKitGTK
+msgid "Default monospace font size"
+msgstr "Подразумевана величина фонта утврђене ширине"
+
+# from: KDE KIO
+msgid "Destination"
+msgstr "Одредиште"
+
+# from: WebKitGTK
+msgid "Details"
+msgstr "Појединости"
+
+# from: WebKitGTK
+msgid "Disable web security"
+msgstr "Онемогући веб безбедност"
+
+# from: Xfce thunar
+msgid "Display Name"
+msgstr "Име приказа"
+
+# from: WebKitGTK
+msgid "Donate with Apple Pay"
+msgstr "Донирајте уз Apple Pay"
+
+# from: Gnumeric
+msgid "Done"
+msgstr "Урађено"
+
+# from: WebKitGTK
+msgid "Download Image"
+msgstr "Преузми слику"
+
+# from: WebKitGTK
+msgid "Download _Audio"
+msgstr "Преузми звук"
+
+# from: WebKitGTK
+msgid "Download _Video"
+msgstr "Преузми видео"
+
+# from: WebKitGTK
+msgid "Draw compositing indicators"
+msgstr "Цртај индикаторе састављања"
+
+# from: WebKitGTK
+msgid "Enable 2D canvas acceleration"
+msgstr "Омогући убрзање 2Д платна"
+
+# from: WebKitGTK
+msgid "Enable Caret Browsing"
+msgstr "Преглед са показивачем"
+
+# from: WebKitGTK
+msgid "Enable DNS prefetching"
+msgstr "Омогући ДНС претхватање"
+
+# from: WebKitGTK
+msgid "Enable EncryptedMedia"
+msgstr "Омогући шифровани медиј (EncryptedMedia)"
+
+# from: WebKitGTK
+msgid "Enable Fullscreen"
+msgstr "Омогући преко целог екрана"
+
+# from: WebKitGTK
+msgid "Enable HTML5 database"
+msgstr "Омогући HTML5 базу података"
+
+# from: WebKitGTK
+msgid "Enable HTML5 local storage"
+msgstr "Омогући HTML5 локално складиште"
+
+# from: WebKitGTK
+msgid "Enable Java"
+msgstr "Омогући Јаву"
+
+# from: WebKitGTK
+msgid "Enable JavaScript"
+msgstr "Укључи Јаваскрипт"
+
+# from: WebKitGTK
+msgid "Enable JavaScript Markup"
+msgstr "Омогући Јаваскрипт означавање"
+
+# from: WebKitGTK
+msgid "Enable JavaScript in document markup."
+msgstr "Омогући Јаваскрипт у означавању документа."
+
+# from: WebKitGTK
+msgid "Enable JavaScript."
+msgstr "Омогући Јаваскрипт."
+
+# from: WebKitGTK
+msgid "Enable MediaCapabilities"
+msgstr "Омогући могућности медија (MediaCapabilities)"
+
+# from: WebKitGTK
+msgid "Enable MediaSource"
+msgstr "Омогући извор медија (MediaSource)"
+
+# from: WebKitGTK
+msgid "Enable MediaStream"
+msgstr "Омогући медијски ток (MediaStream)"
+
+# from: WebKitGTK
+msgid "Enable Site Specific Quirks"
+msgstr "Прихвати распоред са странице"
+
+# from: WebKitGTK
+msgid "Enable Spatial Navigation"
+msgstr "Омогући просторну навигацију"
+
+# from: WebKitGTK
+msgid "Enable WebAudio"
+msgstr "Омогући Веб-аудио"
+
+# from: WebKitGTK
+msgid "Enable WebGL"
+msgstr "Омогући ВебГЛ"
+
+# from: WebKitGTK
+msgid "Enable WebRTC"
+msgstr "Омогући WebRTC"
+
+# from: WebKitGTK
+msgid "Enable XSS auditor"
+msgstr "Омогући XSS надзорника"
+
+# from: WebKitGTK
+msgid "Enable accelerated 2D canvas"
+msgstr "Омогући убрзано 2Д платно"
+
+# from: WebKitGTK
+msgid "Enable back-forward navigation gestures"
+msgstr "Омогући гестове за навигацију назад-напред"
+
+# from: WebKitGTK
+msgid "Enable developer extras"
+msgstr "Омогући додатке за програмере"
+
+# from: WebKitGTK
+msgid "Enable embedded plugin objects."
+msgstr "Укључује објекте уметнуте унутар страница."
+
+# from: WebKitGTK
+msgid "Enable frame flattening"
+msgstr "Омогући поравнавање оквира"
+
+# from: WebKitGTK
+msgid "Enable hyperlink auditing"
+msgstr "Омогући надзор хипервеза"
+
+# from: WebKitGTK
+msgid "Enable media"
+msgstr "Омогући медије"
+
+# from: WebKitGTK
+msgid "Enable mock capture devices"
+msgstr "Омогући заменске уређаје за снимање"
+
+# from: WebKitGTK
+msgid "Enable offline web application cache"
+msgstr "Омогући оставу за рад ван мређе"
+
+# from: WebKitGTK
+msgid "Enable page cache"
+msgstr "Укључи оставу за странице"
+
+# from: WebKitGTK
+msgid "Enable plugins"
+msgstr "Омогући прикључке"
+
+# from: WebKitGTK
+msgid "Enable private browsing"
+msgstr "Омогући приватно прегледање"
+
+# from: WebKitGTK
+msgid "Enable resizable text areas"
+msgstr "Омогући текстуалне области којима се може мењати величина"
+
+# from: WebKitGTK
+msgid "Enable smooth scrolling"
+msgstr "Омогући глатко клизање"
+
+# from: WebKitGTK
+msgid "Enable tabs to links"
+msgstr "Омогући табулаторе за везе"
+
+# from: GTK 3
+msgid "Enabled"
+msgstr "Укључен"
+
+# from: WebKitGTK
+msgid "Enables the site-specific compatibility workarounds"
+msgstr "Омогућава разне досетке сајтова за приказ странице"
+
+# from: AbiWord
+msgid "Encoding"
+msgstr "Кодирање"
+
+# from: WebKitGTK
+msgid "Enter Full Screen"
+msgstr "Преко целог екрана"
+
+# from: WebKitGTK
+msgid "Enter a URL"
+msgstr "Унесите адресу"
+
+# from: WebKitGTK
+msgid "Enter a number"
+msgstr "Унесите број"
+
+# from: WebKitGTK
+msgid "Enter a valid value"
+msgstr "Унесите исправну вредност"
+
+# from: WebKitGTK
+msgid "Enter an email address"
+msgstr "Унесите адресу е-поште"
+
+# from: WebKitGTK
+msgid "Error handling synchronous load with custom protocol"
+msgstr "Грешка при обради синхроног учитавања са произвољним протоколом"
+
+# from: WebKitGTK
+msgid "Error opening %s: %s"
+msgstr "Грешка у отварању „%s“: %s"
+
+# from: WebKitGTK
+msgid "Failed to connect to geolocation service"
+msgstr "Нисам успео да се повежем на услугу геолокације"
+
+# from: WebKitGTK
+msgid "Failed to create texture"
+msgstr "Нисам успео да направим текстуру"
+
+# from: WebKitGTK
+msgid "Failed to determine position from geolocation service"
+msgstr "Нисам успео да одредим положај из услуге геолокације"
+
+# from: WebKitGTK
+msgid "Fantasy font family"
+msgstr "Породица фантазијског фонта"
+
+# from: WebKitGTK
+msgid "Favicon database not initialized yet"
+msgstr "База података фавикона још није покренута"
+
+# from: WebKitGTK
+msgid "Favicons database not initialized yet"
+msgstr "База података фавикона још није покренута"
+
+# from: WebKitGTK
+msgid "File does not exist"
+msgstr "Датотека не постоји"
+
+# from: WebKitGTK
+msgid "Fill out this field"
+msgstr "Попуните ово поље"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "Заставе"
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "Јело и пиће"
+
+# from: WebKitGTK
+msgid "Frame load interrupted"
+msgstr "Учитавање кадра је прекинуто"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "Цео екран"
+
+# from: WebKitGTK
+msgid "Go"
+msgstr "Иди"
+
+# from: WebKitGTK
+msgid "HTML content"
+msgstr "ХТМЛ садржај"
+
+# from: WebKitGTK
+msgid "HTTPS Upgrade redirect loop detected"
+msgstr "Откривена је петља преусмеравања при HTTPS надоградњи"
+
+# from: WebKitGTK
+msgid "Hardware Acceleration Policy"
+msgstr "Политика хардверског убрзања"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "висина|/|$[својства наредбено 'детаљи:\nвисина' списковно 'допунски детаљи: висина']"
+
+# from: WebKitGTK
+msgid "Hide"
+msgstr "Сакриј"
+
+# from: WebKitGTK
+msgid "Hide Controls"
+msgstr "Сакриј контроле"
+
+# from: GNOME Settings
+msgid "Host"
+msgstr "Домаћин"
+
+# from: GTK 3
+msgid "ID"
+msgstr "ИБ"
+
+# from: WebKitGTK
+msgid "Ignore _Grammar"
+msgstr "Занемари правопис"
+
+# from: WebKitGTK
+msgid "Input _Methods"
+msgstr "Начин уноса"
+
+# from: WebKitGTK
+msgid "Insert _Emoji"
+msgstr "Уметни емоџи"
+
+# from: WebKitGTK
+msgid "Inspect _Element"
+msgstr "Инспекција елемента"
+
+# from: WebKitGTK
+msgid "Invalid Password"
+msgstr "Неисправна лозинка"
+
+# from: WebKitGTK
+msgid "Invalid page range"
+msgstr "Неисправан опсег страница"
+
+# from: WebKitGTK
+msgid "Invalid value"
+msgstr "Неисправна вредност"
+
+# from: WebKitGTK
+msgid "JSC Options"
+msgstr "Опције JSC-а"
+
+# from: WebKitGTK
+msgid "JavaScript can access clipboard"
+msgstr "Јаваскрипт може приступити остави"
+
+# from: WebKitGTK
+msgid "JavaScript can open windows automatically"
+msgstr "Дозволи Јаваскрипту да отвори прозор"
+
+# from: WebKitGTK
+msgid "LRE Left-to-right _embedding"
+msgstr "Уметање с лева на десно"
+
+# from: WebKitGTK
+msgid "LRM _Left-to-right mark"
+msgstr "Ознака с лева на десно"
+
+# from: WebKitGTK
+msgid "LRO Left-to-right _override"
+msgstr "Препис с лева на десно"
+
+# from: WebKitGTK
+msgctxt "Label text to be used if plugin is blocked by a page's Content Security Policy"
+msgid "Blocked Plug-in"
+msgstr "Блокирани прикључак"
+
+# from: WebKitGTK
+msgctxt "Label text to be used when a plug-in was blocked from loading because it was too small"
+msgid "Plug-In too small"
+msgstr "Прикључак је премали"
+
+# from: WebKitGTK
+msgctxt "Label text to be used when an insecure plug-in version was blocked from loading"
+msgid "Blocked Plug-in"
+msgstr "Блокирани прикључак"
+
+# from: WebKitGTK
+msgctxt "Label text to be used when an unsupported plug-in was blocked from loading"
+msgid "Unsupported Plug-in"
+msgstr "Неподржани прикључак"
+
+# from: WebKitGTK
+msgid "Leave Page"
+msgstr "Напусти страницу"
+
+# from: WebKitGTK
+msgid "Left to Right"
+msgstr "С лева на десно"
+
+# from: WebKitGTK
+msgid "List of media content types requiring hardware support."
+msgstr "Списак врста медијског садржаја који захтевају хардверску подршку."
+
+# from: WebKitGTK
+msgid "Live Broadcast"
+msgstr "Пренос уживо"
+
+# from: WebKitGTK
+msgid "Load icons ignoring image load setting"
+msgstr "Учитај иконице занемарујући подешавање учитавања слика"
+
+# from: WebKitGTK
+msgid "Load images automatically."
+msgstr "Аутоматски учитава слике."
+
+# from: WebKitGTK
+msgid "Load request cancelled"
+msgstr "Захтев за учитавање је отказан"
+
+# from: WebKitGTK
+msgid "Loading..."
+msgstr "Учитавам…"
+
+# from: WebKitGTK
+msgid "Loading…"
+msgstr "Учитавам…"
+
+# from: WebKitGTK
+msgid "Local documents on your computer"
+msgstr "Локални документи на вашем рачунару"
+
+# from: WebKitGTK
+msgid "Local files"
+msgstr "Локалне датотеке"
+
+# from: WebKitGTK
+msgid "Loop"
+msgstr "Понављај"
+
+# from: KDE Frameworks
+msgid "MIME Type"
+msgstr "МИМЕ тип"
+
+# from: WebKitGTK
+msgid "Match the requested format"
+msgstr "Поклопите са захтеваним форматом"
+
+# from: WebKitGTK
+msgid "Math font family"
+msgstr "Породица математичког фонта"
+
+# from: WebKitGTK
+msgid "Media content types requiring hardware support"
+msgstr "Врсте медијског садржаја који захтевају хардверску подршку"
+
+# from: WebKitGTK
+msgid "Media playback allows inline"
+msgstr "Пуштање медија дозвољава унутрашње исцртавање"
+
+# from: WebKitGTK
+msgid "Media playback requires user gesture"
+msgstr "Пуштање медија захтева покрет корисника"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Непознато"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Непознато"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Непознато"
+
+# from: WebKitGTK
+msgctxt "Menu item label for automatic track selection behavior."
+msgid "Auto (Recommended)"
+msgstr "Самостално (препоручено)"
+
+# from: Gnumeric
+msgctxt "Menu item label for the automatically chosen track"
+msgid "Auto"
+msgstr "Самостално"
+
+# from: WebKitGTK
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Иск."
+
+# from: WebKitGTK
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Иск."
+
+# from: WebKitGTK
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Укљ."
+
+# from: WebKitGTK
+msgid "Message %s was not handled"
+msgstr "Порука %s није обрађена"
+
+# from: WebKitGTK
+msgid "Minimum font size"
+msgstr "Најмања величина фонта"
+
+# from: WebKitGTK
+msgid "Missing Plug-in"
+msgstr "Недостаје прикључак"
+
+# from: WebKitGTK
+msgid "Monospace font family"
+msgstr "Породица фонта утврђене ширине"
+
+# from: WebKitGTK
+msgctxt "Month label in date picker"
+msgid "MONTH"
+msgstr "МЕСЕЦ"
+
+# from: WebKitGTK
+msgid "Name"
+msgstr "Име"
+
+# from: WebKitGTK
+msgid "Navigation failed because the request was for an HTTP URL with HTTPS-Only enabled"
+msgstr "Навигација није успела јер је захтев био за HTTP адресу са укљученом опцијом „само HTTPS“"
+
+# from: WebKitGTK
+msgid "No Guesses Found"
+msgstr "Нема поклапања"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "Нема резултата"
+
+# from: WebKitGTK
+msgid "No recent searches"
+msgstr "Нема скорашњих претрага"
+
+# from: WebKitGTK
+msgid "Not allowed to use restricted network port"
+msgstr "Није дозвољено коришћење ограниченог мрежног прикључка"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Објекти"
+
+# from: WebKitGTK
+msgid "Off"
+msgstr "Иск."
+
+# from: WebKitGTK
+msgid "Open Link in New _Window"
+msgstr "Отвори везу у новом прозору"
+
+# from: WebKitGTK
+msgid "Open _Audio in New Window"
+msgstr "Отвори звук у новом прозору"
+
+# from: WebKitGTK
+msgid "Open _Frame in New Window"
+msgstr "Отвори оквир у новом прозору"
+
+# from: WebKitGTK
+msgid "Open _Image in New Window"
+msgstr "Отвори слику у новом прозору"
+
+# from: WebKitGTK
+msgid "Open _Video in New Window"
+msgstr "Отвори видео у новом прозору"
+
+# from: WebKitGTK
+msgid "Operation was cancelled"
+msgstr "Радња је отказана"
+
+# from: WebKitGTK
+msgid "Order with Apple Pay"
+msgstr "Наручите уз Apple Pay"
+
+# from: WebKitGTK
+msgid "PANORAMA"
+msgstr "ПАНОРАМА"
+
+# from: WebKitGTK
+msgid "PDF _Pop directional formatting"
+msgstr "Искачуће ПДФ дирекционо форматирање"
+
+# from: WebKitGTK
+msgid "Page %s does not have a favicon"
+msgstr "Страница „%s“ нема фавикон"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Поставке странице"
+
+# from: WebKitGTK
+msgid "Paragraph Direction"
+msgstr "Смер пасуса"
+
+# from: Gnumeric
+msgid "Parameters"
+msgstr "Параметри"
+
+# from: GTK 3
+msgid "Password:"
+msgstr "Лозинка:"
+
+# from: WebKitGTK
+msgid "Paste As Plain _Text"
+msgstr "Убаци као обичан текст"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Путања"
+
+# from: WebKitGTK
+msgid "Pause"
+msgstr "Застани"
+
+# from: WebKitGTK
+msgid "Pause All Animations"
+msgstr "Паузирај све анимације"
+
+# from: WebKitGTK
+msgid "Pause Animation"
+msgstr "Паузирај анимацију"
+
+# from: WebKitGTK
+msgid "Pictograph font family"
+msgstr "Породица пиктографског фонта"
+
+# from: WebKitGTK
+msgid "Play"
+msgstr "Пусти"
+
+# from: WebKitGTK
+msgid "Play All Animations"
+msgstr "Пусти све анимације"
+
+# from: WebKitGTK
+msgid "Play Animation"
+msgstr "Пусти анимацију"
+
+# from: WebKitGTK
+msgid "Play movie in full screen mode"
+msgstr "Пусти филм преко целог екрана"
+
+# from: WebKitGTK
+msgid "Please enter the password below."
+msgstr "Унесите лозинку испод."
+
+# from: WebKitGTK
+msgid "Plug-in Failure"
+msgstr "Неуспех прикључка"
+
+# from: WebKitGTK
+msgid "Plug-in handled load"
+msgstr "Прикључак је обрадио учитавање"
+
+# from: GNOME Settings
+msgid "Port"
+msgstr "Порт"
+
+# from: WebKitGTK
+msgid "Portable Document Format"
+msgstr "Преносни формат документа (PDF)"
+
+# from: WebKitGTK
+msgid "Print Backgrounds"
+msgstr "Исцртај позадину"
+
+# from: WebKitGTK
+msgid "Print Web Page"
+msgstr "Штампај веб страницу"
+
+# from: WebKitGTK
+msgid "Printer not found"
+msgstr "Штампач није пронађен"
+
+# from: LibreOffice
+msgid "Progress"
+msgstr "Напредак"
+
+# from: WebKitGTK
+msgid "Proofread"
+msgstr "Лектуриши"
+
+# from: WebKitGTK
+msgid "RLE Right-to-left e_mbedding"
+msgstr "Уметање с десна на лево"
+
+# from: WebKitGTK
+msgid "RLM _Right-to-left mark"
+msgstr "Ознака с десна на лево"
+
+# from: WebKitGTK
+msgid "RLO Right-to-left o_verride"
+msgstr "Препис с десна на лево"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Скорашње"
+
+# from: WebKitGTK
+msgid "Recent Searches"
+msgstr "Недавне претраге"
+
+# from: Firefox
+msgid "Recent searches"
+msgstr "Недавне претраге"
+
+# from: WebKitGTK
+msgid "Reload with Apple Pay"
+msgstr "Допуните уз Apple Pay"
+
+# from: WebKitGTK
+msgid "Rent with Apple Pay"
+msgstr "Изнајмите уз Apple Pay"
+
+# from: WebKitGTK
+msgid "Required print backend is not available"
+msgstr "Потребан позадинац штампања није доступан"
+
+# from: WebKitGTK
+msgid "Reset"
+msgstr "Поништи"
+
+# from: WebKitGTK
+msgid "Rewrite"
+msgstr "Препиши"
+
+# from: WebKitGTK
+msgid "Right to Left"
+msgstr "С десна на лево"
+
+# from: WebKitGTK
+msgid "SPATIAL"
+msgstr "ПРОСТОРНО"
+
+# from: WebKitGTK
+msgid "Sa_ve Image As"
+msgstr "Сачувај слику као"
+
+# from: WebKitGTK
+msgid "Sans-serif font family"
+msgstr "Породица безсерифног фонта"
+
+# from: WebKitGTK
+msgid "Search"
+msgstr "Претрага"
+
+# from: WebKitGTK
+msgid "Select Color"
+msgstr "Изабери боју"
+
+# from: WebKitGTK
+msgid "Select File"
+msgstr "Изабери датотеку"
+
+# from: WebKitGTK
+msgid "Select Files"
+msgstr "Изаберите датотеке"
+
+# from: WebKitGTK
+msgid "Select _All"
+msgstr "Изабери све"
+
+# from: WebKitGTK
+msgid "Select a file"
+msgstr "Изаберите датотеку"
+
+# from: WebKitGTK
+msgid "Select an item in the list"
+msgstr "Изаберите ставку са списка"
+
+# from: WebKitGTK
+msgid "Select one of these options"
+msgstr "Изаберите једну од ових опција"
+
+# from: WebKitGTK
+msgid "Select this checkbox"
+msgstr "Означите ову кућицу"
+
+# from: WebKitGTK
+msgid "Selection Direction"
+msgstr "Смер избора"
+
+# from: WebKitGTK
+msgid "Serif font family"
+msgstr "Породица серифног фонта"
+
+# from: WebKitGTK
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Постави"
+
+# from: WebKitGTK
+msgid "Set up with Apple Pay"
+msgstr "Поставите уз Apple Pay"
+
+# from: Geany
+msgid "Settings"
+msgstr "Подешавања"
+
+# from: WebKitGTK
+msgid "Show Controls"
+msgstr "Прикажи контроле"
+
+# from: WebKitGTK
+msgid "Show JSC Options"
+msgstr "Прикажи опције JSC-а"
+
+# from: WebKitGTK
+msgid "Show Media Statistics"
+msgstr "Прикажи статистику медија"
+
+# from: WebKitGTK
+msgid "Show Writing Tools"
+msgstr "Прикажи алате за писање"
+
+# from: WebKitGTK
+msgid "Size"
+msgstr "Величина"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "Смешци и људи"
+
+# from: WebKitGTK
+msgid "Spelling and _Grammar"
+msgstr "Провера писања и правописа"
+
+# from: GTK 3
+msgid "Status"
+msgstr "Стање"
+
+# from: WebKitGTK
+msgid "Stay on Page"
+msgstr "Остани на страници"
+
+# from: WebKitGTK
+msgid "Strong Password"
+msgstr "Јака лозинка"
+
+# from: WebKitGTK
+msgid "Submit"
+msgstr "Пошаљи"
+
+# from: WebKitGTK
+msgid "Subscribe with Apple Pay"
+msgstr "Претплатите се уз Apple Pay"
+
+# from: WebKitGTK
+msgid "Summarize"
+msgstr "Сажми"
+
+# from: WebKitGTK
+msgid "Support with Apple Pay"
+msgstr "Подржите уз Apple Pay"
+
+# from: WebKitGTK
+msgid "Switch Video to _Fullscreen"
+msgstr "Пребаци видео преко целог екрана"
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "Симболи"
+
+# from: Thunderbird
+msgid "Tag"
+msgstr "Ознака"
+
+# from: WebKitGTK
+msgid "Tap this switch"
+msgstr "Додирните овај прекидач"
+
+# from: WebKitGTK
+msgid "The URL can’t be shown"
+msgstr "Адреса се не може приказати"
+
+# from: WebKitGTK
+msgid "The URL was blocked by a content blocker"
+msgstr "Блокатор садржаја је блокирао адресу"
+
+# from: WebKitGTK
+msgid "The URL was blocked by a content filter"
+msgstr "Филтер садржаја је блокирао адресу"
+
+# from: WebKitGTK
+msgid "The URL was blocked by device restrictions"
+msgstr "Адреса је блокирана ограничењима уређаја"
+
+# from: WebKitGTK
+msgid "The default font size used to display monospace text."
+msgstr "Подразумевана величина равномерно широких фонтова за приказ текста."
+
+# from: WebKitGTK
+msgid "The default font size used to display text."
+msgstr "Подразумевана величина фонтова за приказ текста."
+
+# from: WebKitGTK
+msgid "The default text charset used when interpreting content with unspecified charset."
+msgstr "Подразумевани скуп знакова текста који се користи приликом тумачења садржаја са неодређеним скупом знакова."
+
+# from: WebKitGTK
+msgid "The font family to use as the default for content that does not specify a font."
+msgstr "Породица фонта која се користи као подразумевана за садржај који не наводи фонт."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using cursive font."
+msgstr "Породица фонта која се користи као подразумевана за садржај који користи курзивни фонт."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using fantasy font."
+msgstr "Породица фонта која се користи као подразумевана за садржај који користи фантазијски фонт."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using math font."
+msgstr "Породица фонта која се користи као подразумевана за садржај који користи математички фонт."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using monospace font."
+msgstr "Породица фонта која се користи као подразумевана за садржај који користи фонт утврђене ширине."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using pictograph font."
+msgstr "Породица фонта која се користи као подразумевана за садржај који користи пиктографски фонт."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using sans-serif font."
+msgstr "Породица фонта која се користи као подразумевана за садржај који користи безсерифни фонт."
+
+# from: WebKitGTK
+msgid "The font family used as the default for content using serif font."
+msgstr "Породица фонта која се користи као подразумевана за садржај који користи серифни фонт."
+
+# from: WebKitGTK
+msgid "The minimum font size used to display text."
+msgstr "Најмања величина фонта за приказ текста."
+
+# from: WebKitGTK
+msgid "The policy to decide how to enable and disable hardware acceleration"
+msgstr "Политика за одлучивање о томе како омогућити и онемогућити хардверско убрзање"
+
+# from: WebKitGTK
+msgid "The site says: “%s”"
+msgstr "Веб страница каже: „%s“"
+
+# from: WebKitGTK
+msgid "The user agent string"
+msgstr "Ниска корисничког агента"
+
+# from: WebKitGTK
+msgid "There was an error creating the snapshot"
+msgstr "Дошло је до грешке приликом стварања снимка стања"
+
+# from: WebKitGTK
+msgid "This document is password protected."
+msgstr "Овај документ је заштићен лозинком."
+
+# from: WebKitGTK
+msgid "This is a searchable index. Enter search keywords: "
+msgstr "Ово је претражив индекс. Унесите речи за претрагу: "
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "Време:"
+
+# from: WebKitGTK
+msgid "Tip with Apple Pay"
+msgstr "Дајте напојницу уз Apple Pay"
+
+# from: Gnumeric
+msgid "Title"
+msgstr "Наслов"
+
+# from: WebKitGTK
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "У реду"
+
+# from: WebKitGTK
+msgid "Toggle Media _Loop Playback"
+msgstr "Окини понављање пуштања медија"
+
+# from: WebKitGTK
+msgid "Top up with Apple Pay"
+msgstr "Допуните уз Apple Pay"
+
+# from: Xfce xfdesktop
+msgid "Transparent"
+msgstr "Прозирна"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "Путовање и места"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "Покушајте другачију претрагу"
+
+# from: WebKitGTK
+msgid "URL field"
+msgstr "поље адресе (УРЛ)"
+
+# from: WebKitGTK
+msgid "Unacceptable TLS certificate"
+msgstr "Неприхватљиво ТЛС уверење"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Поравнај лево"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Поравнај десно"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Подебљано"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Средина"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Change Attributes"
+msgstr "Промени атрибуте"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Convert to Ordered List"
+msgstr "Претвори у уређени списак"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Convert to Unordered List"
+msgstr "Претвори у неуређени списак"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Направи везу"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Исеци"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Обриши"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Dictation"
+msgstr "Диктирање"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "Превуци"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Formatting"
+msgstr "Форматирање"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Увуци"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Insert List"
+msgstr "Уметни списак"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Искошена"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Justify"
+msgstr "Поравнај"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Loosen Kerning"
+msgstr "Прошири уклапање"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Lower Baseline"
+msgstr "Спусти основну линију"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Outdent"
+msgstr "Опозови увлачење"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Оквир"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Убаци"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Paste Font"
+msgstr "Убаци фонт"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Paste Ruler"
+msgstr "Убаци лењир"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Raise Baseline"
+msgstr "Подигни основну линију"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Remove Background"
+msgstr "Уклони позадину"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Поставите боју позадине"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Set Color"
+msgstr "Постави боју"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Set Font"
+msgstr "Постави фонт"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Set Traditional Character Shape"
+msgstr "Постави традиционални облик знака"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Set Writing Direction"
+msgstr "Постави смер писања"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "StrikeThrough"
+msgstr "Прецртај"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Индекс"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Експонент"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Tighten Kerning"
+msgstr "Сузи уклапање"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Turn Off Kerning"
+msgstr "Искључи уклапање"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Turn Off Ligatures"
+msgstr "Искључи лигатуре"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Куцање"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Подвучено"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "Уклони"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Unscript"
+msgstr "Поништи скрипту"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Use All Ligatures"
+msgstr "Користи све лигатуре"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Use Standard Kerning"
+msgstr "Користи стандардно уклапање"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Use Standard Ligatures"
+msgstr "Користи стандардне лигатуре"
+
+# from: WebKitGTK
+msgid "Unknown"
+msgstr "Непознато"
+
+# from: WebKitGTK
+msgid "Unknown favicon for page %s"
+msgstr "Непознат фавикон за страницу „%s“"
+
+# from: WebKitGTK
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Непознато"
+
+# from: WebKitGTK
+msgid "Used to encrypt WebCrypto keys in persistent storage, such as IndexedDB"
+msgstr "Користи се за шифровање WebCrypto кључева у трајном складишту, као што је IndexedDB"
+
+# from: LibreOffice
+msgid "User Agent"
+msgstr "Кориснички агент"
+
+# from: WebKitGTK
+msgid "User agent string"
+msgstr "Ниска корисничког агента"
+
+# from: WebKitGTK
+msgid "User cancelled the download"
+msgstr "Прекинута преузимања"
+
+# from: GTK 3
+msgid "Username:"
+msgstr "Корисничко име:"
+
+# from: GNOME Settings
+msgid "Valid"
+msgstr "Исправно"
+
+# from: WebKitGTK
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Изађи из режима целог екрана"
+
+# from: WebKitGTK
+msgid "View Immersive"
+msgstr "Имерзивни преглед"
+
+# from: WebKitGTK
+msgid "View Spatial"
+msgstr "Просторни преглед"
+
+# from: WebKitGTK
+msgid "Web Inspector"
+msgstr "Веб инспектор"
+
+# from: WebKitGTK
+msgid "WebKitGTK password"
+msgstr "WebKitGTK лозинка"
+
+# from: WebKitGTK
+msgid "WebRTC UDP ports range"
+msgstr "Опсег WebRTC UDP прикључака"
+
+# from: WebKitGTK
+msgid "WebRTC UDP ports range, the format is min-port:max-port"
+msgstr "Опсег WebRTC UDP прикључака, формат је min-port:max-port"
+
+# from: WebKitGTK
+msgid "Website running in fullscreen mode"
+msgstr "Веб сајт се извршава у режиму преко целог екрана"
+
+# from: WebKitGTK
+msgid "Whether <a ping> should be able to send pings."
+msgstr "Да ли <a ping> треба да буде у могућности да шаље пингове."
+
+# from: WebKitGTK
+msgid "Whether EncryptedMedia should be enabled."
+msgstr "Да ли треба омогућити шифровани медиј."
+
+# from: WebKitGTK
+msgid "Whether Java support should be enabled."
+msgstr "Да ли треба омогућити подршку за Јаву."
+
+# from: WebKitGTK
+msgid "Whether JavaScript can access Clipboard"
+msgstr "Да ли Јаваскрипт може приступити остави"
+
+# from: WebKitGTK
+msgid "Whether JavaScript can open windows automatically."
+msgstr "Да ли Јаваскрипт може аутоматски да отвара прозоре."
+
+# from: WebKitGTK
+msgid "Whether MediaCapabilities should be enabled."
+msgstr "Да ли треба омогућити могућности медија."
+
+# from: WebKitGTK
+msgid "Whether MediaSource should be enabled."
+msgstr "Да ли треба омогућити извор медија."
+
+# from: WebKitGTK
+msgid "Whether MediaStream content should be handled"
+msgstr "Да ли треба управљати садржајем медијског тока"
+
+# from: WebKitGTK
+msgid "Whether WebAudio content should be handled"
+msgstr "Да ли Веб-аудио садржај треба да буде обрађен"
+
+# from: WebKitGTK
+msgid "Whether WebGL content should be rendered"
+msgstr "Да ли ВебГЛ садржај треба бити исцртан"
+
+# from: WebKitGTK
+msgid "Whether WebRTC content should be handled"
+msgstr "Да ли треба управљати WebRTC садржајем"
+
+# from: WebKitGTK
+msgid "Whether background images should be drawn during printing"
+msgstr "Да ли позадинске слике треба да буду исцртане током штампања"
+
+# from: WebKitGTK
+msgid "Whether file access is allowed from file URLs."
+msgstr "Да ли је дозвољен приступ датотекама са адреса датотека."
+
+# from: WebKitGTK
+msgid "Whether horizontal swipe gesture will trigger back-forward navigation"
+msgstr "Да ли ће водоравно превлачење покренути навигацију назад-напред"
+
+# from: WebKitGTK
+msgid "Whether it is possible to create modal dialogs"
+msgstr "Да ли је могуће направити модалне прозорчиће"
+
+# from: WebKitGTK
+msgid "Whether media content should be handled"
+msgstr "Да ли треба управљати медијским садржајем"
+
+# from: WebKitGTK
+msgid "Whether media playback allows inline"
+msgstr "Да ли репродукција медија дозвољава унутрашње исцртавање"
+
+# from: WebKitGTK
+msgid "Whether media playback requires user gesture"
+msgstr "Да ли репродукција медија захтева покрет корисника"
+
+# from: WebKitGTK
+msgid "Whether or not top frame navigation is allowed to data URLs"
+msgstr "Да ли је дозвољена навигација горњег кадра на адресе података или не"
+
+# from: WebKitGTK
+msgid "Whether or not universal access is allowed from the context of file scheme URLs"
+msgstr "Да ли је дозвољен универзални приступ из контекста адреса са шемом датотеке или не"
+
+# from: WebKitGTK
+msgid "Whether the page cache should be used"
+msgstr "Одређује да ли да се чувају странице у оставу"
+
+# from: WebKitGTK
+msgid "Whether to draw compositing borders and repaint counters"
+msgstr "Да ли треба цртати ивице састављања и бројаче поновног исцртавања"
+
+# from: WebKitGTK
+msgid "Whether to enable 2D canvas acceleration"
+msgstr "Да ли треба омогућити убрзање 2Д платна"
+
+# from: WebKitGTK
+msgid "Whether to enable DNS prefetching"
+msgstr "Да ли омогућити ДНС претхватање"
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 Local Storage support."
+msgstr "Да ли да се омогући подршка за HTML5 локално складиште."
+
+# from: WebKitGTK
+msgid "Whether to enable HTML5 database support."
+msgstr "Да ли да се омогући подршка за HTML5 базу података."
+
+# from: WebKitGTK
+msgid "Whether to enable Spatial Navigation support."
+msgstr "Да ли да се омогући подршка за просторну навигацију."
+
+# from: WebKitGTK
+msgid "Whether to enable accelerated 2D canvas"
+msgstr "Да ли треба омогућити убрзано 2Д платно"
+
+# from: WebKitGTK
+msgid "Whether to enable accessibility enhanced keyboard navigation"
+msgstr "Одређује да ли да се користи приступачнија тастатура за навигацију"
+
+# from: WebKitGTK
+msgid "Whether to enable developer extras"
+msgstr "Да ли омогућити додатке за програмере"
+
+# from: WebKitGTK
+msgid "Whether to enable frame flattening."
+msgstr "Да ли да се омогући поравнавање оквира."
+
+# from: WebKitGTK
+msgid "Whether to enable offline web application cache."
+msgstr "Да ли да се омогући кеш веб апликације ван мреже."
+
+# from: WebKitGTK
+msgid "Whether to enable private browsing"
+msgstr "Да ли омогућити приватно прегледање"
+
+# from: WebKitGTK
+msgid "Whether to enable resizable text areas"
+msgstr "Да ли омогућити текстуалне области којима се може мењати величина"
+
+# from: WebKitGTK
+msgid "Whether to enable smooth scrolling"
+msgstr "Да ли треба омогућити глатко клизање"
+
+# from: WebKitGTK
+msgid "Whether to enable tabs to links"
+msgstr "Да ли омогућити табулаторе за везе"
+
+# from: WebKitGTK
+msgid "Whether to enable the Javascript Fullscreen API"
+msgstr "Да ли омогућити Јаваскрипт АПИ за цео екран"
+
+# from: WebKitGTK
+msgid "Whether to enable the XSS auditor."
+msgstr "Да ли да се омогући XSS надзорник."
+
+# from: WebKitGTK
+msgid "Whether to load site icons ignoring image load setting."
+msgstr "Да ли да се учитају иконице сајта занемарујући подешавање учитавања слика."
+
+# from: WebKitGTK
+msgid "Whether to write console messages on stdout"
+msgstr "Да ли да се поруке конзоле пишу на стандардни излаз"
+
+# from: WebKitGTK
+msgid "Whether we expose mock capture devices or not"
+msgstr "Да ли да се изложе заменски уређаји за снимање или не"
+
+# from: WebKitGTK
+msgid "Whether web security should be disabled."
+msgstr "Да ли веб безбедност треба да буде онемогућена."
+
+# from: WebKitGTK
+msgid "Whether zoom level of web view changes only the text size"
+msgstr "Да ли ниво увећања веб прегледа мења само величину текста"
+
+# from: GTK 3
+msgid "Width"
+msgstr "Ширина"
+
+# from: WebKitGTK
+msgid "Write console messages on stdout"
+msgstr "Писање порука конзоле на стандардни излаз"
+
+# from: WebKitGTK
+msgid "Writing Tools"
+msgstr "Алати за писање"
+
+# from: WebKitGTK
+msgctxt "Year label in date picker"
+msgid "YEAR"
+msgstr "ГОДИНА"
+
+# from: WebKitGTK
+msgid "ZWJ Zero width _joiner"
+msgstr "Прецртана нула"
+
+# from: WebKitGTK
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "Непрецртана нула"
+
+# from: WebKitGTK
+msgid "ZWS _Zero width space"
+msgstr "Нула са тачком"
+
+# from: WebKitGTK
+msgid "Zoom Text Only"
+msgstr "Увећај само текст"
+
+# from: WebKitGTK
+msgid "_Actual Size"
+msgstr "Стварна величина"
+
+# from: WebKitGTK
+msgid "_Authenticate"
+msgstr "Потврди идентитет"
+
+# from: WebKitGTK
+msgid "_Automatically Resize"
+msgstr "Самостално промени величину"
+
+# from: WebKitGTK
+msgid "_Back"
+msgstr "Назад"
+
+# from: WebKitGTK
+msgid "_Bold"
+msgstr "Подебљано"
+
+# from: WebKitGTK
+msgid "_Cancel"
+msgstr "Одустани"
+
+# from: WebKitGTK
+msgid "_Check Document Now"
+msgstr "Провери документ"
+
+# from: WebKitGTK
+msgid "_Close"
+msgstr "Затвори"
+
+# from: WebKitGTK
+msgid "_Copy"
+msgstr "Копирај"
+
+# from: WebKitGTK
+msgid "_Delete"
+msgstr "Обриши"
+
+# from: WebKitGTK
+msgid "_Download Linked File"
+msgstr "Преузми циљну датотеку"
+
+# from: WebKitGTK
+msgid "_Font"
+msgstr "Фонт"
+
+# from: WebKitGTK
+msgid "_Forward"
+msgstr "Проследи"
+
+# from: WebKitGTK
+msgid "_Hide Media Controls"
+msgstr "Сакриј контроле медија"
+
+# from: WebKitGTK
+msgid "_Hide Spelling and Grammar"
+msgstr "Сакриј проверу писања и правописа"
+
+# from: WebKitGTK
+msgid "_Ignore Spelling"
+msgstr "Занемари ову реч"
+
+# from: WebKitGTK
+msgid "_Insert Unicode Control Character"
+msgstr "Уметни уникод контролни знак"
+
+# from: WebKitGTK
+msgid "_Italic"
+msgstr "Искошено"
+
+# from: WebKitGTK
+msgid "_Learn Spelling"
+msgstr "Упамти ову реч"
+
+# from: WebKitGTK
+msgid "_Mute"
+msgstr "Пригуши тон"
+
+# from: WebKitGTK
+msgid "_Next Page"
+msgstr "Следећа страна"
+
+# from: WebKitGTK
+msgid "_OK"
+msgstr "У реду"
+
+# from: WebKitGTK
+msgid "_Open Link"
+msgstr "Отвори везу"
+
+# from: WebKitGTK
+msgid "_Outline"
+msgstr "Оквир"
+
+# from: WebKitGTK
+msgid "_Password"
+msgstr "Лозинка"
+
+# from: WebKitGTK
+msgid "_Paste"
+msgstr "Убаци"
+
+# from: WebKitGTK
+msgid "_Pause"
+msgstr "Застани"
+
+# from: WebKitGTK
+msgid "_Play"
+msgstr "Пусти"
+
+# from: WebKitGTK
+msgid "_Previous Page"
+msgstr "Претходна страна"
+
+# from: WebKitGTK
+msgid "_Reload"
+msgstr "Освежи"
+
+# from: WebKitGTK
+msgid "_Remember password"
+msgstr "Упамти лозинку"
+
+# from: WebKitGTK
+msgid "_Search the Web"
+msgstr "Потражи на мрежи"
+
+# from: WebKitGTK
+msgid "_Show Media Controls"
+msgstr "Прикажи контроле медија"
+
+# from: WebKitGTK
+msgid "_Show Spelling and Grammar"
+msgstr "Прикажи проверу писања и правописа"
+
+# from: WebKitGTK
+msgid "_Single Page"
+msgstr "Једна страница"
+
+# from: WebKitGTK
+msgid "_Single Page Continuous"
+msgstr "Једна страница непрекидно"
+
+# from: WebKitGTK
+msgid "_Stop"
+msgstr "Заустави"
+
+# from: WebKitGTK
+msgid "_Toggle Media Controls"
+msgstr "Окини контроле медија"
+
+# from: WebKitGTK
+msgid "_Two Pages"
+msgstr "Две странице"
+
+# from: WebKitGTK
+msgid "_Two Pages Continuous"
+msgstr "Две странице непрекидно"
+
+# from: WebKitGTK
+msgid "_Underline"
+msgstr "Подвучено"
+
+# from: WebKitGTK
+msgid "_Username"
+msgstr "Корисничко име"
+
+# from: WebKitGTK
+msgid "_Zoom In"
+msgstr "Увећај"
+
+# from: WebKitGTK
+msgid "_Zoom Out"
+msgstr "Умањи"
+
+# from: WebKitGTK
+msgid "activate"
+msgstr "покрени"
+
+# from: WebKitGTK
+msgid "alert"
+msgstr "упозорење"
+
+# from: WebKitGTK
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "Пошаљи"
+
+# from: WebKitGTK
+msgid "application status"
+msgstr "статус програма"
+
+# from: WebKitGTK
+msgid "article"
+msgstr "чланак"
+
+# from: WebKitGTK
+msgid "attachment"
+msgstr "прилог"
+
+# from: WebKitGTK
+msgid "audio element playback controls and status display"
+msgstr "стање и контрола пуштања звучних елемената"
+
+# from: WebKitGTK
+msgid "audio playback"
+msgstr "пуштање звука"
+
+# from: WebKitGTK
+msgid "back 30 seconds"
+msgstr "назад за 30 s"
+
+# from: WebKitGTK
+msgid "banner"
+msgstr "застава"
+
+# from: WebKitGTK
+msgid "begin playback"
+msgstr "пусти"
+
+# from: WebKitGTK
+msgid "cancel"
+msgstr "откажи"
+
+# from: WebKitGTK
+msgid "check"
+msgstr "укључи"
+
+# from: WebKitGTK
+msgid "color well"
+msgstr "извор боје"
+
+# from: WebKitGTK
+msgid "complementary"
+msgstr "додатни"
+
+# from: WebKitGTK
+msgid "contact info AutoFill"
+msgstr "самостално попуњавање података о контакту"
+
+# from: WebKitGTK
+msgid "content information"
+msgstr "информације о садржају"
+
+# from: WebKitGTK
+msgid "credit card AutoFill"
+msgstr "самостално попуњавање кредитне картице"
+
+# from: WebKitGTK
+msgid "current movie status"
+msgstr "стање филма"
+
+# from: WebKitGTK
+msgid "current movie time in seconds"
+msgstr "протекло трајање филма у секундама"
+
+# from: WebKitGTK
+msgid "date and time field"
+msgstr "поље датума и времена"
+
+# from: WebKitGTK
+msgid "date field"
+msgstr "поље за датум"
+
+# from: WebKitGTK
+msgid "day"
+msgstr "дан"
+
+# from: WebKitGTK
+msgid "definition"
+msgstr "дефиниција"
+
+# from: WebKitGTK
+msgid "description"
+msgstr "опис"
+
+# from: WebKitGTK
+msgid "description list"
+msgstr "списак описа"
+
+# from: WebKitGTK
+msgid "details"
+msgstr "детаљи"
+
+# from: WebKitGTK
+msgid "document"
+msgstr "документ"
+
+# from: WebKitGTK
+msgid "elapsed time"
+msgstr "прегледано"
+
+# from: WebKitGTK
+msgid "email field"
+msgstr "поље е-поште"
+
+# from: WebKitGTK
+msgid "enter full screen"
+msgstr "преко целог екрана"
+
+# from: WebKitGTK
+msgid "exit full screen"
+msgstr "напусти цео екран"
+
+# from: WebKitGTK
+msgid "fast forward"
+msgstr "премотај унапред"
+
+# from: WebKitGTK
+msgid "fast reverse"
+msgstr "премотај уназад"
+
+# from: WebKitGTK
+msgid "feed"
+msgstr "довод"
+
+# from: WebKitGTK
+msgid "figure"
+msgstr "слика"
+
+# from: WebKitGTK
+msgid "file upload button"
+msgstr "дугме за отпремање датотеке"
+
+# from: WebKitGTK
+msgid "form"
+msgstr "форма"
+
+# from: WebKitGTK
+msgid "heading"
+msgstr "наслов"
+
+# from: WebKitGTK
+msgid "hide closed captions"
+msgstr "сакриј затворене наslove"
+
+# from: WebKitGTK
+msgid "highlighted"
+msgstr "истакнуто"
+
+# from: WebKitGTK
+msgid "hour"
+msgstr "сат"
+
+# from: WebKitGTK
+msgid "image map"
+msgstr "мапа слике"
+
+# from: WebKitGTK
+msgid "indefinite time"
+msgstr "бесконачно трајање"
+
+# from: WebKitGTK
+msgid "jump"
+msgstr "иди"
+
+# from: WebKitGTK
+msgid "link"
+msgstr "веза"
+
+# from: WebKitGTK
+msgid "list marker"
+msgstr "ознака списка"
+
+# from: WebKitGTK
+msgid "loading AutoFill"
+msgstr "учитавање самосталног попуњавања"
+
+# from: WebKitGTK
+msgid "log"
+msgstr "дневник"
+
+# from: WebKitGTK
+msgid "main"
+msgstr "главни"
+
+# from: WebKitGTK
+msgid "marquee"
+msgstr "помично"
+
+# from: WebKitGTK
+msgid "math"
+msgstr "математика"
+
+# from: WebKitGTK
+msgid "milliseconds"
+msgstr "милисекунди"
+
+# from: WebKitGTK
+msgid "minutes"
+msgstr "минута"
+
+# from: WebKitGTK
+msgid "month"
+msgstr "месец"
+
+# from: WebKitGTK
+msgid "month and year field"
+msgstr "поље месеца и године"
+
+# from: WebKitGTK
+msgid "movie time"
+msgstr "трајање филма"
+
+# from: WebKitGTK
+msgid "movie time scrubber"
+msgstr "исписано време филма"
+
+# from: WebKitGTK
+msgid "movie time scrubber thumb"
+msgstr "клик за исписано време филма"
+
+# from: WebKitGTK
+msgid "mute"
+msgstr "утишај"
+
+# from: WebKitGTK
+msgid "mute audio tracks"
+msgstr "утишај звук"
+
+# from: WebKitGTK
+msgid "navigation"
+msgstr "навигација"
+
+# from: WebKitGTK
+msgid "no file selected"
+msgstr "није изабрана ниједна датотека"
+
+# from: WebKitGTK
+msgid "no files selected"
+msgstr "нису изабране датотеке"
+
+# from: WebKitGTK
+msgid "note"
+msgstr "белешка"
+
+# from: WebKitGTK
+msgid "number field"
+msgstr "поље броја"
+
+# from: WebKitGTK
+msgid "number of seconds of movie remaining"
+msgstr "преостало трајање филма у секундама"
+
+# from: WebKitGTK
+msgid "output"
+msgstr "излаз"
+
+# from: WebKitGTK
+msgid "password AutoFill"
+msgstr "самостално попуњавање лозинке"
+
+# from: WebKitGTK
+msgid "pause"
+msgstr "паузирај"
+
+# from: WebKitGTK
+msgid "pause playback"
+msgstr "паузирај"
+
+# from: WebKitGTK
+msgid "play"
+msgstr "пусти"
+
+# from: WebKitGTK
+msgid "press"
+msgstr "притисни"
+
+# from: WebKitGTK
+msgid "range overflow"
+msgstr "опсег прекорачен"
+
+# from: WebKitGTK
+msgid "range underflow"
+msgstr "опсег подкорачен"
+
+# from: WebKitGTK
+msgid "region"
+msgstr "област"
+
+# from: WebKitGTK
+msgid "remaining time"
+msgstr "преостало"
+
+# from: WebKitGTK
+msgid "resume real time streaming"
+msgstr "настави емитовање у стварном времену"
+
+# from: WebKitGTK
+msgid "return to real time"
+msgstr "врати се на стварно време"
+
+# from: WebKitGTK
+msgid "search"
+msgstr "претрага"
+
+# from: WebKitGTK
+msgid "seconds"
+msgstr "секунди"
+
+# from: WebKitGTK
+msgid "section footer"
+msgstr "подножје одељка"
+
+# from: WebKitGTK
+msgid "section header"
+msgstr "заглавље одељка"
+
+# from: WebKitGTK
+msgid "seek movie back 30 seconds"
+msgstr "премотај филм уназад за 30 s"
+
+# from: WebKitGTK
+msgid "seek quickly back"
+msgstr "брзо премотај уназад"
+
+# from: WebKitGTK
+msgid "seek quickly forward"
+msgstr "брзо премотај унапред"
+
+# from: WebKitGTK
+msgid "select"
+msgstr "изабери"
+
+# from: WebKitGTK
+msgid "separator"
+msgstr "сепаратор"
+
+# from: WebKitGTK
+msgid "show closed captions"
+msgstr "прикажи затворене наslove"
+
+# from: WebKitGTK
+msgid "start displaying closed captions"
+msgstr "приказуј затворене опције"
+
+# from: WebKitGTK
+msgid "status"
+msgstr "стање"
+
+# from: WebKitGTK
+msgid "stop displaying closed captions"
+msgstr "не приказуј затворене опције"
+
+# from: WebKitGTK
+msgid "strong password AutoFill"
+msgstr "самостално попуњавање јаке лозинке"
+
+# from: WebKitGTK
+msgid "suggestion"
+msgstr "предлог"
+
+# from: WebKitGTK
+msgid "summary"
+msgstr "сажетак"
+
+# from: WebKitGTK
+msgid "tab panel"
+msgstr "површ са језичцима"
+
+# from: WebKitGTK
+msgid "telephone number field"
+msgstr "поље броја телефона"
+
+# from: WebKitGTK
+msgid "term"
+msgstr "термин"
+
+# from: WebKitGTK
+msgid "time field"
+msgstr "поље времена"
+
+# from: WebKitGTK
+msgid "timeline slider thumb"
+msgstr "линија са временом"
+
+# from: WebKitGTK
+msgid "timer"
+msgstr "тајмер"
+
+# from: WebKitGTK
+msgid "tooltip"
+msgstr "објашњење"
+
+# from: WebKitGTK
+msgid "uncheck"
+msgstr "искључи"
+
+# from: WebKitGTK
+msgid "unmute"
+msgstr "појачај"
+
+# from: WebKitGTK
+msgid "unmute audio tracks"
+msgstr "појачај звук"
+
+# from: WebKitGTK
+msgid "video element playback controls and status display"
+msgstr "стање и контрола пуштања видео елемената"
+
+# from: WebKitGTK
+msgid "video playback"
+msgstr "пуштање видеа"
+
+# from: WebKitGTK
+msgid "web alert dialog"
+msgstr "прозорче веб упозорења"
+
+# from: WebKitGTK
+msgid "web application"
+msgstr "веб апликација"
+
+# from: WebKitGTK
+msgid "web dialog"
+msgstr "веб дијалог"
+
+# from: WebKitGTK
+msgid "week and year field"
+msgstr "поље седмице и године"
+
+# from: WebKitGTK
+msgid "year"
+msgstr "година"

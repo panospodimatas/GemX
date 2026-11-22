@@ -1,0 +1,1152 @@
+# wpe (WPE) in lv: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lv\n"
+
+# from: WebKitGTK
+msgid " files"
+msgstr " faili"
+
+# from: WebKitGTK
+msgid "(None)"
+msgstr "(Nekas)"
+
+# from: WebKitGTK
+msgid "A bitmask representing the state of the modifier keys"
+msgstr "Lubiņš stāsta, ka nodokļu slogs Latvijā ir pārāk liels, turklāt valsts no uzņēmuma prasa, lai tas būtu konkurētspējīgs. Viņš uzskata, ka, samazinot nodokļus, uzņēmēju aktivitāte palielinātos un augtu arī konkurētspēja."
+
+# from: GTK 3
+msgid "Activities"
+msgstr "Aktivitātes"
+
+# from: WebKitGTK
+msgid "Alternate Title"
+msgstr "Alternatīvais virsraksts"
+
+# from: WebKitGTK
+msgid "An associated WebKitWebSettings instance"
+msgstr "Saistītā WebKitWebSettings instance"
+
+# from: GTK 3
+msgid "Animals & Nature"
+msgstr "Dzīvnieki un daba"
+
+# from: GNOME Settings
+msgid "Authentication Required"
+msgstr "Nepieciešama autentifikācija"
+
+# from: WebKitGTK
+msgid "Auto Load Images"
+msgstr "Automātiska attēlu ielāde"
+
+# from: WebKitGTK
+msgid "Auto Shrink Images"
+msgstr "Automātiski samazināt attēlus"
+
+# from: WebKitGTK
+msgid "Automatically shrink standalone images to fit."
+msgstr "Automātiski samazināt atsevišķi parādītus attēlus, lai tie ietilptu logā."
+
+# from: GTK 3
+msgid "Body & Clothing"
+msgstr "Ķermenis un apģērbi"
+
+# from: WebKitGTK
+msgid "Button"
+msgstr "Poga"
+
+# from: GTK 3
+msgid "Cancel"
+msgstr "Atcelt"
+
+# from: WebKitGTK
+msgid "Check Spelling While _Typing"
+msgstr "Pārbaudīt pareizrakstību rakstot"
+
+# from: WebKitGTK
+msgid "Check _Grammar With Spelling"
+msgstr "Pārbaudīt gramatiku kopā ar pareizrakstību"
+
+# from: WebKitGTK
+msgid "Choose File"
+msgstr "Izvēlieties failu"
+
+# from: LibreOffice
+msgid "Context"
+msgstr "Konteksta"
+
+# from: LibreOffice
+msgid "Controls"
+msgstr "Vadīklas"
+
+# from: WebKitGTK
+msgid "Cop_y Image"
+msgstr "Kopēt attēlu"
+
+# from: Firefox
+msgid "Copy Link"
+msgstr "Kopēt saiti"
+
+# from: WebKitGTK
+msgid "Copy Link Loc_ation"
+msgstr "Kopēt saites lokāciju"
+
+# from: WebKitGTK
+msgid "Copy target list"
+msgstr "Kopēt mērķu sarakstu"
+
+# from: GTK 3
+msgid "Cu_t"
+msgstr "Izgriezt"
+
+# from: WebKitGTK
+msgid "Current Size"
+msgstr "Pašreizējais izmērs"
+
+# from: WebKitGTK
+msgid "Cursive Font Family"
+msgstr "Cursive fontu ģimene"
+
+# from: WebKitGTK
+msgid "Custom Encoding"
+msgstr "Izvēlēts kodējums"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Izmaiņu datums"
+
+# from: GTK 3
+msgid "Default"
+msgstr "Noklusējuma"
+
+# from: WebKitGTK
+msgid "Default Encoding"
+msgstr "Noklusētais kodējums"
+
+# from: WebKitGTK
+msgid "Default Font Family"
+msgstr "Noklusētā fontu ģimene"
+
+# from: WebKitGTK
+msgid "Default Font Size"
+msgstr "Noklusētais fontu izmērs"
+
+# from: WebKitGTK
+msgid "Default Monospace Font Size"
+msgstr "Noklusētais Monospace fontu izmērs"
+
+# from: KDE KIO
+msgid "Destination"
+msgstr "Mērķis"
+
+# from: WebKitGTK
+msgid "Destination URI"
+msgstr "Mērķa URI"
+
+# from: KDE Frameworks
+msgid "Details"
+msgstr "Sīkāka informācija"
+
+# from: WebKitGTK
+msgid "Determines the current progress of the download"
+msgstr "Nosaka lejupielādes pašreizējo progresu"
+
+# from: WebKitGTK
+msgid "Determines the current status of the download"
+msgstr "Nosaka lejupielādes pašreizējo statusu"
+
+# from: Xfce thunar
+msgid "Display Name"
+msgstr "Attēlojamais nosaukums"
+
+# from: GNOME Settings
+msgid "Done"
+msgstr "Pabeigts"
+
+# from: WebKitGTK
+msgid "Editable"
+msgstr "Rediģējams"
+
+# from: WebKitGTK
+msgid "Enable Developer Extras"
+msgstr "Aktivizēt izstrādātāja ekstras"
+
+# from: WebKitGTK
+msgid "Enable JavaScript profiling"
+msgstr "Ieslēgt JavaScript profilēšanu"
+
+# from: WebKitGTK
+msgid "Enable Plugins"
+msgstr "Aktivizēt spraudņus"
+
+# from: WebKitGTK
+msgid "Enable Private Browsing"
+msgstr "Aktivizēt privāto pārlūkošanu"
+
+# from: WebKitGTK
+msgid "Enable Scripts"
+msgstr "Aktivizēt skriptus"
+
+# from: WebKitGTK
+msgid "Enable embedded plugin objects."
+msgstr "Aktivizēt iegultos spraudņu objektus."
+
+# from: WebKitGTK
+msgid "Enable embedded scripting languages."
+msgstr "Aktivizēt iegultās skriptēšanas valodas."
+
+# from: GTK 3
+msgid "Enabled"
+msgstr "Ieslēgts"
+
+# from: WebKitGTK
+msgid "Enables private browsing mode"
+msgstr "Aktivizē privātās pārlūkošanas režīmu"
+
+# from: WebKitGTK
+msgid "Enables special extensions that help developers"
+msgstr "Aktivizē speciālus paplašinājumus, kas palīdz izstrādātājiem"
+
+# from: WebKitGTK
+msgid "Encoding"
+msgstr "Kodējums"
+
+# from: WebKitGTK
+msgid "Enforce 96 DPI"
+msgstr "Forsēt 96 DPI"
+
+# from: WebKitGTK
+msgid "Enforce a resolution of 96 DPI"
+msgstr "Forsēt 96 DPI izšķirtspēju"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Ieiet pilnekrāna režīmā"
+
+# from: WebKitGTK
+msgid "Fantasy Font Family"
+msgstr "Fantasy fontu ģimene"
+
+# from: Xfce thunar
+msgid "File does not exist"
+msgstr "Fails neeksistē"
+
+# from: GTK 3
+msgid "Flags"
+msgstr "Karogi"
+
+# from: GTK 3
+msgid "Food & Drink"
+msgstr "Ēdieni un dzērieni"
+
+# from: WebKitGTK
+msgid "Full content zoom"
+msgstr "Visa satura mērogojums"
+
+# from: GTK 3
+msgid "Fullscreen"
+msgstr "Pilnekrāns"
+
+# from: LibreOffice
+msgid "Geometry"
+msgstr "Ģeometrija"
+
+# from: KDE Frameworks
+msgid "Go"
+msgstr "Iet"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "Augstums"
+
+# from: KDE KIO
+msgid "Hide"
+msgstr "Slēpt"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Slēpt vadīklas"
+
+# from: GTK 3
+msgid "ID"
+msgstr "ID"
+
+# from: WebKitGTK
+msgid "Ignore _Grammar"
+msgstr "Ignorēt gramatiku"
+
+# from: WebKitGTK
+msgid "Input _Methods"
+msgstr "Ievades metodes"
+
+# from: GTK 3
+msgid "Insert _Emoji"
+msgstr "Ievietot emocijzīmi"
+
+# from: WebKitGTK
+msgid "Inspect _Element"
+msgstr "Inspektēt elementu"
+
+# from: WebKitGTK
+msgid "Inspected URI"
+msgstr "Inspektētais URI"
+
+# from: WebKitGTK
+msgid "LRE Left-to-right _embedding"
+msgstr "LRE No kreisās uz labo iegultīšana"
+
+# from: WebKitGTK
+msgid "LRM _Left-to-right mark"
+msgstr "LRM No kreisās uz labo atzīme"
+
+# from: WebKitGTK
+msgid "LRO Left-to-right _override"
+msgstr "LRO No kreisās uz labo pārrakstīšana"
+
+# from: WebKitGTK
+msgid "Last visited Time"
+msgstr "Pēdējā apmeklējuma laiks"
+
+# from: WebKitGTK
+msgid "Load images automatically."
+msgstr "Ielādēt attēlus automātiski."
+
+# from: KDE Dolphin
+msgid "Loading..."
+msgstr "Ielādē…"
+
+# from: KDE Dolphin
+msgid "Loading…"
+msgstr "Ielādē…"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Atkārtot"
+
+# from: KDE Frameworks
+msgid "MIME Type"
+msgstr "MIME tipi"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "Nezināms"
+
+# from: WebKitGTK
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "Nezināms"
+
+# from: WebKitGTK
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "Nezināms"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Izslēgts"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Izslēgts"
+
+# from: GNOME Settings
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Ieslēgts"
+
+# from: WebKitGTK
+msgid "Minimum Font Size"
+msgstr "Minimālais fontu izmērs"
+
+# from: WebKitGTK
+msgid "Minimum Logical Font Size"
+msgstr "Minimālais loģiskais fontu izmērs"
+
+# from: WebKitGTK
+msgid "Modifier state"
+msgstr "Modifīcētāja stāvoklis"
+
+# from: WebKitGTK
+msgid "Monospace Font Family"
+msgstr "Monospace fontu ģimene"
+
+# from: WebKitGTK
+msgid "Name"
+msgstr "Nosaukums"
+
+# from: WebKitGTK
+msgid "Network Request"
+msgstr "Tīkla pieprasījums"
+
+# from: WebKitGTK
+msgid "No Guesses Found"
+msgstr "Nav neviena minējuma"
+
+# from: GTK 3
+msgid "No Results Found"
+msgstr "Nav atrastu rezultātu"
+
+# from: WebKitGTK
+msgid "No recent searches"
+msgstr "Nav nesen veiktu meklēšanu"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Objekti"
+
+# from: GNOME Settings
+msgid "Off"
+msgstr "Izslēgts"
+
+# from: WebKitGTK
+msgid "Open Link in New _Window"
+msgstr "Atvērt saiti jaunā logā"
+
+# from: WebKitGTK
+msgid "Open _Frame in New Window"
+msgstr "Atvērt rāmi jaunā logā"
+
+# from: WebKitGTK
+msgid "Open _Image in New Window"
+msgstr "Atvērt attēlu jaunā logā"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Darbība tika atcelta"
+
+# from: WebKitGTK
+msgid "Original URI"
+msgstr "Oriģinālais URI"
+
+# from: WebKitGTK
+msgid "PDF _Pop directional formatting"
+msgstr "PDF izlēcošā virziena formatēšana"
+
+# from: GTK 3
+msgid "Page Setup"
+msgstr "Lappuses iestatīšana"
+
+# from: LibreOffice
+msgid "Parameters"
+msgstr "Parametri"
+
+# from: WebKitGTK
+msgid "Password:"
+msgstr "Parole:"
+
+# from: WebKitGTK
+msgid "Paste target list"
+msgstr "Ielikt mērķu sarakstu"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Ceļš"
+
+# from: GTK 3
+msgid "Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "Play"
+msgstr "Atskaņot"
+
+# from: GNOME Settings
+msgid "Port"
+msgstr "Ports"
+
+# from: WebKitGTK
+msgid "Print Backgrounds"
+msgstr "Drukāt fonus"
+
+# from: WebKitGTK
+msgid "Profile the executed JavaScript."
+msgstr "Profilēt izpildīto JavaScript kodu."
+
+# from: WebKitGTK
+msgid "Progress"
+msgstr "Progress"
+
+# from: WebKitGTK
+msgid "RLE Right-to-left e_mbedding"
+msgstr "RLE No labās uz kreiso iegultīšana"
+
+# from: WebKitGTK
+msgid "RLM _Right-to-left mark"
+msgstr "RLM No labās uz kreiso atzīme"
+
+# from: WebKitGTK
+msgid "RLO Right-to-left o_verride"
+msgstr "RLO No labās uz kreiso pārrakstīšana"
+
+# from: WebKitGTK
+msgid "Reason"
+msgstr "Iemesls"
+
+# from: GTK 3
+msgid "Recent"
+msgstr "Nesenās"
+
+# from: WebKitGTK
+msgid "Recent searches"
+msgstr "Nesen veiktās meklēšanas"
+
+# from: WebKitGTK
+msgid "Reset"
+msgstr "Pārstatīt"
+
+# from: WebKitGTK
+msgid "Resizable Text Areas"
+msgstr "Teksta lauki ar maināmu izmēru"
+
+# from: WebKitGTK
+msgid "Returns the @web_view's document title"
+msgstr "Atgriež @webview dokumenta virsrakstu"
+
+# from: WebKitGTK
+msgid "Returns the current URI of the contents displayed by the @web_view"
+msgstr "Atgriež pašreizējo satura, kas attēlos @webview, URI"
+
+# from: WebKitGTK
+msgid "Sa_ve Image As"
+msgstr "Saglabāt attēlu kā"
+
+# from: WebKitGTK
+msgid "Sans Serif Font Family"
+msgstr "Sans Serif fontu ģimene"
+
+# from: GTK 3
+msgid "Search"
+msgstr "Meklēt"
+
+# from: Geany
+msgid "Select File"
+msgstr "Atlasīt datni"
+
+# from: GTK 3
+msgid "Select _All"
+msgstr "Izvēlēties visu"
+
+# from: WebKitGTK
+msgid "Serif Font Family"
+msgstr "Serif fontu ģimene"
+
+# from: GNOME Settings
+msgctxt "Set button below date picker"
+msgid "Set"
+msgstr "Iestatīt"
+
+# from: WebKitGTK
+msgid "Settings"
+msgstr "Iestatījumi"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Rādīt vadīklas"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Izmērs"
+
+# from: GTK 3
+msgid "Smileys & People"
+msgstr "Smaidiņi un cilvēki"
+
+# from: WebKitGTK
+msgid "Spelling and _Grammar"
+msgstr "Pareizrakstība un gramatika"
+
+# from: WebKitGTK
+msgid "Status"
+msgstr "Statuss"
+
+# from: WebKitGTK
+msgid "Submit"
+msgstr "Pieteikt"
+
+# from: WebKitGTK
+msgid "Suggested Filename"
+msgstr "Ieteiktais faila nosaukums"
+
+# from: GTK 3
+msgid "Symbols"
+msgstr "Simboli"
+
+# from: WebKitGTK
+msgid "The URI of a stylesheet that is applied to every page."
+msgstr "Stila lapas URI, kuru pielietot katrai lapai."
+
+# from: WebKitGTK
+msgid "The URI of the history item"
+msgstr "Vēstures ieraksta URI"
+
+# from: WebKitGTK
+msgid "The URI that is currently being inspected"
+msgstr "URI, kuru pašreiz inspektē"
+
+# from: WebKitGTK
+msgid "The URI that was requested as the target for the navigation"
+msgstr "URI, kas tika pieprasīta kā navigācijas mērķis"
+
+# from: WebKitGTK
+msgid "The Web View that renders the Web Inspector itself"
+msgstr "Tīmekļa skats, kas renderē pašu tīmekļa inspektoru"
+
+# from: WebKitGTK
+msgid "The alternate title of the history item"
+msgstr "Vēstures ieraksta alternatīvais virsraksts"
+
+# from: WebKitGTK
+msgid "The associated WebKitWebInspector instance"
+msgstr "Saistītā WebKitInspector instance"
+
+# from: WebKitGTK
+msgid "The button used to click"
+msgstr "Poga, ko noklikšķināt"
+
+# from: WebKitGTK
+msgid "The current URI of the contents displayed by the frame"
+msgstr "Pašreizējais rāmī attēlotā satura URI"
+
+# from: WebKitGTK
+msgid "The custom encoding of the web view"
+msgstr "Tīmekļa skata izvēlētais kodējums"
+
+# from: WebKitGTK
+msgid "The default Cursive font family used to display text."
+msgstr "Noklusētā Cursive fontu ģimene, ko izmanto teksta attēlošanai."
+
+# from: WebKitGTK
+msgid "The default Fantasy font family used to display text."
+msgstr "Noklusētā Fantasy fontu ģimene, ko izmanto teksta attēlošanai."
+
+# from: WebKitGTK
+msgid "The default Sans Serif font family used to display text."
+msgstr "Noklusētā Sans Serif fontu ģimene, ko izmanto teksta attēlošanai."
+
+# from: WebKitGTK
+msgid "The default Serif font family used to display text."
+msgstr "Noklusētā Serif fontu ģimene, ko izmanto teksta attēlošanai."
+
+# from: WebKitGTK
+msgid "The default encoding of the web view"
+msgstr "Tīmekļa skata noklusētais kodējums"
+
+# from: WebKitGTK
+msgid "The default encoding used to display text."
+msgstr "Noklusētais kodējums, ko izmanto teksta attēlošanai."
+
+# from: WebKitGTK
+msgid "The default font family used to display monospace text."
+msgstr "Noklusētā fontu ģimene, ko izmanto monospace teksta attēlošanai."
+
+# from: WebKitGTK
+msgid "The default font family used to display text."
+msgstr "Noklusētā fontu ģimene, ko izmanto teksta attēlošanai."
+
+# from: WebKitGTK
+msgid "The default font size used to display monospace text."
+msgstr "Noklusētais fonta izmērs monospace teksta attēlošanai."
+
+# from: WebKitGTK
+msgid "The default font size used to display text."
+msgstr "Noklusētais fontu izmērs, kuru izmantot teksta attēlošanā."
+
+# from: WebKitGTK
+msgid "The destination URI where to save the file"
+msgstr "Mērķa URI, kur saglabāt failu"
+
+# from: WebKitGTK
+msgid "The document title of the frame"
+msgstr "Rāmja dokumenta virsraksts"
+
+# from: WebKitGTK
+msgid "The filename suggested as default when saving"
+msgstr "Noklusēti ieteiktais faila nosaukums saglabājot"
+
+# from: WebKitGTK
+msgid "The length of the data already downloaded"
+msgstr "Jau lejupielādēto datu apjoms"
+
+# from: WebKitGTK
+msgid "The level of zoom of the content"
+msgstr "Satura mērogojuma līmenis"
+
+# from: WebKitGTK
+msgid "The list of targets this web view supports for clipboard copying"
+msgstr "Mērķu saraksts, ko šis tīmekļa skats atbalsta starpliktuves kopēšanai"
+
+# from: WebKitGTK
+msgid "The list of targets this web view supports for clipboard pasting"
+msgstr "Mērķu saraksts, ko šis tīmekļa skats atbalsta starpliktuves kopēšanai"
+
+# from: WebKitGTK
+msgid "The minimum font size used to display text."
+msgstr "Minimālais fonta izmērs teksta attēlošanai."
+
+# from: WebKitGTK
+msgid "The minimum logical font size used to display text."
+msgstr "Minimālais loģiskais fontu izmērs teksta attēlošanai."
+
+# from: WebKitGTK
+msgid "The name of the frame"
+msgstr "Rāmja nosaukums"
+
+# from: WebKitGTK
+msgid "The network request for the URI that should be downloaded"
+msgstr "URI, kuru vajadzētu lejupielādēt, tīkla pieprasījums"
+
+# from: WebKitGTK
+msgid "The original URI of the history item"
+msgstr "Vēstures ieraksta oriģinālais URI"
+
+# from: WebKitGTK
+msgid "The reason why this navigation is occurring"
+msgstr "Iemesls, kāpēc šī navigācija notiek"
+
+# from: WebKitGTK
+msgid "The time at which the history item was last visited"
+msgstr "Laiks, kad pēdējo reizi vēstures ieraksts tika apmeklēts"
+
+# from: WebKitGTK
+msgid "The title of the history item"
+msgstr "Vēstures ieraksta virsraksts"
+
+# from: WebKitGTK
+msgid "The total size of the file"
+msgstr "Galīgais faila izmērs"
+
+# from: WebKitGTK
+msgid "The value by which the zoom level is changed when zooming in or out."
+msgstr "Vērtība, par kuru mēroga līmenis tiek izmainīts palielinot vai samazinot to."
+
+# from: Xfce xfce4-settings
+msgid "Time:"
+msgstr "Laiks:"
+
+# from: WebKitGTK
+msgid "Title"
+msgstr "Virsraksts"
+
+# from: GTK 3
+msgctxt "Title of the OK button for the number pad in zoomed form controls."
+msgid "OK"
+msgstr "Labi"
+
+# from: WebKitGTK
+msgid "Total Size"
+msgstr "Galīgais izmērs"
+
+# from: WebKitGTK
+msgid "Transparent"
+msgstr "Caurspīdīgs"
+
+# from: GTK 3
+msgid "Travel & Places"
+msgstr "Ceļošana un vietas"
+
+# from: GTK 3
+msgid "Try a different search"
+msgstr "Mēģiniet ar citu meklējamo vārdu"
+
+# from: WebKitGTK
+msgid "URI"
+msgstr "URI"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Left"
+msgstr "Līdzināt pie kreisās malas"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Align Right"
+msgstr "Līdzināt pie labās malas"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Bold"
+msgstr "Treknraksts"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Center"
+msgstr "Centrēt"
+
+# from: Xfce libxfce4ui
+msgctxt "Undo action name"
+msgid "Create Link"
+msgstr "Izveidot saiti"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Izgriezt"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Dzēst"
+
+# from: GNOME Shell
+msgctxt "Undo action name"
+msgid "Drag"
+msgstr "Vilkt"
+
+# from: LibreOffice
+msgctxt "Undo action name"
+msgid "Indent"
+msgstr "Atkāpe"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Italics"
+msgstr "Kursīvi"
+
+# from: WebKitGTK
+msgctxt "Undo action name"
+msgid "Outline"
+msgstr "Kopskats"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Ielīmēt"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Remove Background"
+msgstr "Izņemt fonu"
+
+# from: Gnumeric
+msgctxt "Undo action name"
+msgid "Set Background Color"
+msgstr "Uzstādīt Fona Krāsu"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Subscript"
+msgstr "Apakšraksts"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Superscript"
+msgstr "Augšraksts"
+
+# from: GNOME Settings
+msgctxt "Undo action name"
+msgid "Typing"
+msgstr "Rakstīšana"
+
+# from: GTK 3
+msgctxt "Undo action name"
+msgid "Underline"
+msgstr "Pasvītrot"
+
+# from: Xfce thunar
+msgctxt "Undo action name"
+msgid "Unlink"
+msgstr "Saites dzēšana"
+
+# from: WebKitGTK
+msgid "Unknown"
+msgstr "Nezināms"
+
+# from: WebKitGTK
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "Nezināms"
+
+# from: LibreOffice
+msgid "User Agent"
+msgstr "Lietotāja aģents"
+
+# from: WebKitGTK
+msgid "User Stylesheet URI"
+msgstr "Lietotāja stila lapas URI"
+
+# from: WebKitGTK
+msgid "User cancelled the download"
+msgstr "Lietotājs atcēla lejupielādi"
+
+# from: WebKitGTK
+msgid "Username:"
+msgstr "Lietotājvārds:"
+
+# from: GNOME Settings
+msgid "Valid"
+msgstr "Derīgs"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Iziet no pilnekrāna režīma"
+
+# from: WebKitGTK
+msgid "Web Inspector"
+msgstr "Tīmekļa inspektors"
+
+# from: WebKitGTK
+msgid "Web View"
+msgstr "Tīmekļa skats"
+
+# from: WebKitGTK
+msgid "Whether background images should be printed."
+msgstr "Vai fona attēlus vajadzētu drukāt."
+
+# from: WebKitGTK
+msgid "Whether content can be modified by the user"
+msgstr "Vai lietotājs var mainīt saturu"
+
+# from: WebKitGTK
+msgid "Whether content has a transparent background"
+msgstr "Vai saturam ir caurspīdīgs fons"
+
+# from: WebKitGTK
+msgid "Whether text areas are resizable."
+msgstr "Vai teksta lauki ir ar maināmu izmēru"
+
+# from: WebKitGTK
+msgid "Whether the full content is scaled when zooming"
+msgstr "Vai viss saturs tiek mērogots"
+
+# from: GTK 3
+msgid "Width"
+msgstr "Platums"
+
+# from: WebKitGTK
+msgid "ZWJ Zero width _joiner"
+msgstr "ZWJ Nulle ar savienojumu"
+
+# from: WebKitGTK
+msgid "ZWNJ Zero width _non-joiner"
+msgstr "ZWNJ Nulle ar nesavienojumu"
+
+# from: WebKitGTK
+msgid "ZWS _Zero width space"
+msgstr "ZWS Nulle ar tukšumu"
+
+# from: WebKitGTK
+msgid "Zoom Stepping Value"
+msgstr "Mērogošanas pakāpes vērtība"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Tālummainīt tikai tekstu"
+
+# from: WebKitGTK
+msgid "Zoom level"
+msgstr "Mērogojuma līmenis"
+
+# from: Firefox
+msgid "_Actual Size"
+msgstr "Patiesais izmērs"
+
+# from: GNOME Settings
+msgid "_Authenticate"
+msgstr "Autentificēt"
+
+# from: GTK 3
+msgid "_Back"
+msgstr "Atpakaļ"
+
+# from: GTK 3
+msgid "_Bold"
+msgstr "Treknraksts"
+
+# from: GTK 3
+msgid "_Cancel"
+msgstr "Atcelt"
+
+# from: WebKitGTK
+msgid "_Check Document Now"
+msgstr "Pārbaudīt dokumentu tagad"
+
+# from: WebKitGTK
+msgid "_Clear recent searches"
+msgstr "Attīrīt nesen veiktās meklēšanas"
+
+# from: GTK 3
+msgid "_Close"
+msgstr "Aizvērt"
+
+# from: GTK 3
+msgid "_Copy"
+msgstr "Kopēt"
+
+# from: GTK 3
+msgid "_Delete"
+msgstr "Dzēst"
+
+# from: WebKitGTK
+msgid "_Download Linked File"
+msgstr "Lejupielādēt saitēto failu"
+
+# from: WebKitGTK
+msgid "_Font"
+msgstr "Fonts"
+
+# from: GTK 3
+msgid "_Forward"
+msgstr "Uz priekšu"
+
+# from: WebKitGTK
+msgid "_Hide Spelling and Grammar"
+msgstr "Slēpt pareizrakstību un gramatiku"
+
+# from: WebKitGTK
+msgid "_Ignore Spelling"
+msgstr "Ignorēt pareizrakstību"
+
+# from: WebKitGTK
+msgid "_Insert Unicode Control Character"
+msgstr "Ievietot Unicode kontroles rakstzīmi"
+
+# from: GTK 3
+msgid "_Italic"
+msgstr "Kursīvs"
+
+# from: WebKitGTK
+msgid "_Learn Spelling"
+msgstr "Iemācīties pareizrakstību"
+
+# from: WebKitGTK
+msgid "_Look Up in Dictionary"
+msgstr "Uzmeklēt vārdnīcā"
+
+# from: GNOME Settings
+msgid "_Mute"
+msgstr "Apklusināt"
+
+# from: KDE Frameworks
+msgid "_Next Page"
+msgstr "Nākamā lapa"
+
+# from: GTK 3
+msgid "_OK"
+msgstr "Labi"
+
+# from: WebKitGTK
+msgid "_Open Link"
+msgstr "Atvērt saiti"
+
+# from: WebKitGTK
+msgid "_Outline"
+msgstr "Kopskats"
+
+# from: GTK 3
+msgid "_Password"
+msgstr "Parole"
+
+# from: GTK 3
+msgid "_Paste"
+msgstr "Ielīmēt"
+
+# from: GTK 3
+msgid "_Pause"
+msgstr "Pause"
+
+# from: GTK 3
+msgid "_Play"
+msgstr "Atskaņot"
+
+# from: KDE Frameworks
+msgid "_Previous Page"
+msgstr "Iepriekšējā lapa"
+
+# from: WebKitGTK
+msgid "_Reload"
+msgstr "Pārlādēt"
+
+# from: GTK 3
+msgid "_Remember password"
+msgstr "Atcerēties paroli"
+
+# from: WebKitGTK
+msgid "_Search the Web"
+msgstr "Meklēt tīmeklī"
+
+# from: WebKitGTK
+msgid "_Show Spelling and Grammar"
+msgstr "Rādīt pareizrakstību un gramatiku"
+
+# from: GTK 3
+msgid "_Stop"
+msgstr "Apturēt"
+
+# from: GTK 3
+msgid "_Underline"
+msgstr "Pasvītrot"
+
+# from: GTK 3
+msgid "_Username"
+msgstr "Lietotājvārds"
+
+# from: GTK 3
+msgid "_Zoom In"
+msgstr "Tuvināt"
+
+# from: GTK 3
+msgid "_Zoom Out"
+msgstr "Tālināt"
+
+# from: WebKitGTK
+msgid "activate"
+msgstr "aktivizēt"
+
+# from: WebKitGTK
+msgctxt "alt text for <input> elements with no alt, title, or value"
+msgid "Submit"
+msgstr "Pieteikt"
+
+# from: WebKitGTK
+msgid "check"
+msgstr "atzīmēt"
+
+# from: WebKitGTK
+msgid "definition"
+msgstr "definīcija"
+
+# from: WebKitGTK
+msgid "jump"
+msgstr "lekt"
+
+# from: LibreOffice
+msgid "minutes"
+msgstr "minūtes"
+
+# from: GTK 3
+msgid "output"
+msgstr "izvade"
+
+# from: KDE Dolphin
+msgid "pause"
+msgstr "pauzēt"
+
+# from: KDE Dolphin
+msgid "play"
+msgstr "atskaņot"
+
+# from: WebKitGTK
+msgid "press"
+msgstr "spiest"
+
+# from: Geany
+msgid "seconds"
+msgstr "sekundes"
+
+# from: WebKitGTK
+msgid "select"
+msgstr "izvēlēties"
+
+# from: WebKitGTK
+msgid "term"
+msgstr "termins"
+
+# from: WebKitGTK
+msgid "uncheck"
+msgstr "neatzīmēt"

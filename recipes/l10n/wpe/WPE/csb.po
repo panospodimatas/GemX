@@ -1,0 +1,237 @@
+# wpe (WPE) in csb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: csb\n"
+
+# from: KDE Dolphin
+msgid "Cancel"
+msgstr "Anulëjë"
+
+# from: Firefox
+msgid "Cop_y Image"
+msgstr "Kòpérëjë òbrôzk"
+
+# from: KDE Frameworks
+msgid "Cu_t"
+msgstr "Wëtni"
+
+# from: KDE Frameworks
+msgid "Default"
+msgstr "Domëszlné"
+
+# from: KDE KIO
+msgid "Destination"
+msgstr "Przeznaczenié"
+
+# from: KDE KIO
+msgid "Details"
+msgstr "Detale"
+
+# from: Firefox
+msgid "Done"
+msgstr "Parôt"
+
+# from: Firefox
+msgid "Enter Full Screen"
+msgstr "Zrëszi fùlekranowi trib"
+
+# from: KDE Frameworks
+msgid "Go"
+msgstr "Biéj"
+
+# from: Firefox
+msgid "Hide Controls"
+msgstr "Zatacë kòntrolczi"
+
+# from: KDE KIO
+msgctxt "Menu item label for a audio/text track that has no other name."
+msgid "Unknown"
+msgstr "NIeznóny"
+
+# from: KDE KIO
+msgctxt "Menu item label for a text track that has no other name"
+msgid "Unknown"
+msgstr "NIeznóny"
+
+# from: KDE KIO
+msgctxt "Menu item label for an audio track that has no other name"
+msgid "Unknown"
+msgstr "NIeznóny"
+
+# from: Firefox
+msgctxt "Menu item label for the track that represents disabling closed captions"
+msgid "Off"
+msgstr "Wëłączoné"
+
+# from: Firefox
+msgctxt "Menu item label for the track that represents disabling closed captions."
+msgid "Off"
+msgstr "Wëłączoné"
+
+# from: Firefox
+msgctxt "Menu item label for the track that represents enabling closed captions."
+msgid "On"
+msgstr "Włączoné"
+
+# from: Firefox
+msgid "Name"
+msgstr "Miono"
+
+# from: Firefox
+msgid "Off"
+msgstr "Wëłączoné"
+
+# from: Firefox
+msgid "Open Link in New _Window"
+msgstr "Òtemkni lënk w nowim òknie"
+
+# from: Firefox
+msgid "Open _Frame in New Window"
+msgstr "Òtemkni ramã w nowim òknie"
+
+# from: Ubuntu Ubiquity
+msgid "Password:"
+msgstr "Parola:"
+
+# from: Firefox
+msgid "Pause"
+msgstr "Paùza"
+
+# from: Firefox
+msgid "Play"
+msgstr "Grajë"
+
+# from: KDE Frameworks
+msgid "Reset"
+msgstr "Doprowôdzë nazôd"
+
+# from: KDE Frameworks
+msgid "Select _All"
+msgstr "Zaznaczë wszëtkò"
+
+# from: KDE Frameworks
+msgid "Settings"
+msgstr "Nastôwë"
+
+# from: Firefox
+msgid "Show Controls"
+msgstr "Wëskrzëni kòntrolczi"
+
+# from: Ubuntu Ubiquity
+msgid "Size"
+msgstr "Miara"
+
+# from: KDE Frameworks
+msgctxt "Undo action name"
+msgid "Cut"
+msgstr "Wëtni"
+
+# from: KDE KIO
+msgctxt "Undo action name"
+msgid "Delete"
+msgstr "Rëmôj"
+
+# from: KDE Frameworks
+msgctxt "Undo action name"
+msgid "Paste"
+msgstr "Wlepi"
+
+# from: KDE KIO
+msgid "Unknown"
+msgstr "NIeznóny"
+
+# from: KDE KIO
+msgctxt "Unknown filesize FTP directory listing item"
+msgid "Unknown"
+msgstr "NIeznóny"
+
+# from: KDE KIO
+msgid "Username:"
+msgstr "Miono brëkòwnika:"
+
+# from: Firefox
+msgctxt "Video Exit Full Screen context menu item"
+msgid "Exit Full Screen"
+msgstr "Wińdzë z fùlekranowégò tribù"
+
+# from: Firefox
+msgid "Zoom Text Only"
+msgstr "Zwikszë le tekst"
+
+# from: KDE Frameworks
+msgid "_Back"
+msgstr "Nazôd"
+
+# from: KDE Dolphin
+msgid "_Cancel"
+msgstr "Anulëjë"
+
+# from: KDE Frameworks
+msgid "_Close"
+msgstr "Zamkni"
+
+# from: KDE Frameworks
+msgid "_Copy"
+msgstr "Kòpérëjë"
+
+# from: KDE KIO
+msgid "_Delete"
+msgstr "Rëmôj"
+
+# from: KDE Frameworks
+msgid "_Forward"
+msgstr "W przódk"
+
+# from: Firefox
+msgid "_Mute"
+msgstr "Wëcëszë"
+
+# from: KDE Frameworks
+msgid "_Next Page"
+msgstr "Zôstnô starna"
+
+# from: Firefox
+msgid "_Open Link"
+msgstr "Òtemkni lënk"
+
+# from: Ubuntu Ubiquity
+msgid "_Password"
+msgstr "Parola"
+
+# from: KDE Frameworks
+msgid "_Paste"
+msgstr "Wlepi"
+
+# from: Firefox
+msgid "_Pause"
+msgstr "Paùza"
+
+# from: Firefox
+msgid "_Play"
+msgstr "Grajë"
+
+# from: KDE Frameworks
+msgid "_Previous Page"
+msgstr "Pòprzédnô starna"
+
+# from: KDE KIO
+msgid "_Reload"
+msgstr "Zladëjë znowa"
+
+# from: KDE Dolphin
+msgid "_Stop"
+msgstr "Stop"
+
+# from: KDE Frameworks
+msgid "_Zoom In"
+msgstr "Zwikszë"
+
+# from: KDE Frameworks
+msgid "_Zoom Out"
+msgstr "Zmiészë"
+
+# from: KDE Dolphin
+msgid "play"
+msgstr "grajë"
