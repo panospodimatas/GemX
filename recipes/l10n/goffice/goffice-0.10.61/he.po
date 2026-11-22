@@ -1,0 +1,1026 @@
+# goffice (goffice-0.10.61) in he: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: he\n"
+
+# from: Gnumeric
+msgid "%s to %s"
+msgstr "‏%s אל %s"
+
+# from: Gnumeric
+msgid "0"
+msgstr "0"
+
+# from: Gnumeric
+msgid "12.5% Grey"
+msgstr "12.5% אפור"
+
+# from: Gnumeric
+msgid "25% Grey"
+msgstr "25% אפור"
+
+# from: LibreOffice
+msgid "3_D"
+msgstr "תלת־ממד"
+
+# from: Gnumeric
+msgid "50% Grey"
+msgstr "50% אפור"
+
+# from: Gnumeric
+msgid "6.25% Grey"
+msgstr "6.25% אפור"
+
+# from: Gnumeric
+msgid "75% Grey"
+msgstr "75% אפור"
+
+# from: LibreOffice
+msgid "A_ngle:"
+msgstr "זווית:"
+
+# from: GTK 3
+msgid "Advanced"
+msgstr "מתקדם"
+
+# from: Debian Installer
+msgid "Africa"
+msgstr "אפריקה"
+
+# from: Gnumeric
+msgid "Alignment"
+msgstr "סידור"
+
+# from: Gnumeric
+msgid "All Files"
+msgstr "כל הקבצים"
+
+# from: LibreOffice
+msgid "Anchor"
+msgstr "עוגן"
+
+# from: LibreOffice
+msgid "Anchor:"
+msgstr "עוגן:"
+
+# from: LibreOffice
+msgid "Area"
+msgstr "שטח"
+
+# from: Gnumeric
+msgid "Arrow"
+msgstr "חץ"
+
+# from: Debian Installer
+msgid "Asia"
+msgstr "אסיה"
+
+# from: LibreOffice
+msgid "Attributes"
+msgstr "מאפיינים"
+
+# from: Gnumeric
+msgid "Automatic"
+msgstr "אוטומטי"
+
+# from: LibreOffice
+msgid "B_rightness:"
+msgstr "בהירות:"
+
+# from: KDE Dolphin
+msgid "Background:"
+msgstr "רקע: "
+
+# from: GTK 3
+msgid "Black"
+msgstr "שחור"
+
+# from: GTK 3
+msgid "Blue"
+msgstr "כחול"
+
+# from: GTK 3
+msgid "Bold"
+msgstr "מודגש"
+
+# from: Gnumeric
+msgid "Bold italic"
+msgstr "מודגש נטוי"
+
+# from: GTK 3
+msgid "Both"
+msgstr "שניהם"
+
+# from: GTK 3
+msgid "Bottom"
+msgstr "תחתון"
+
+# from: LibreOffice
+msgid "Bottom left"
+msgstr "תחתון שמאלי"
+
+# from: LibreOffice
+msgid "Bottom right"
+msgstr "תחתון ימני"
+
+# from: GTK 3
+msgid "Bubble"
+msgstr "בועה"
+
+# from: Debian Installer
+msgid "Caribbean"
+msgstr "הקריביים"
+
+# from: Gnumeric
+msgid "Case Sensitive"
+msgstr "תלוי רישיות"
+
+# from: GTK 3
+msgid "Center"
+msgstr "מרכז"
+
+# from: Xfce xfdesktop
+msgid "Centered"
+msgstr "ממורכז"
+
+# from: Geany
+msgid "Class"
+msgstr "מחלקה"
+
+# from: Geany
+msgid "Classes"
+msgstr "מחלקות"
+
+# from: Geany
+msgid "Co_lor:"
+msgstr "צבע:"
+
+# from: Geany
+msgid "Colo_r:"
+msgstr "צבע:"
+
+# from: GTK 3
+msgid "Color"
+msgstr "צבע"
+
+# from: Geany
+msgid "Color:"
+msgstr "צבע:"
+
+# from: LibreOffice
+msgid "Colors"
+msgstr "צבעים"
+
+# from: Gnumeric
+msgid "Column"
+msgstr "עמודה"
+
+# from: GTK 3
+msgid "Column:"
+msgstr "עמודה:"
+
+# from: Gnumeric
+msgid "Columns"
+msgstr "עמודות"
+
+# from: Gnumeric
+msgid "Contents"
+msgstr "תכנים"
+
+# from: GTK 3
+msgid "Create"
+msgstr "יצירה"
+
+# from: GTK 3
+msgid "Cumulative"
+msgstr "מצטבר"
+
+# from: Gnumeric
+msgid "Currency"
+msgstr "מטבע"
+
+# from: GTK 3
+msgid "Custom"
+msgstr "התאמה אישית"
+
+# from: KDE Frameworks
+msgid "Custom..."
+msgstr "התאמה אישית…"
+
+# from: KDE Dolphin
+msgid "Cyan"
+msgstr "ציאן"
+
+# from: LibreOffice
+msgid "Cyrillic (ISO-8859-5)"
+msgstr "קירילית ‏‪(ISO-8859-5)‏"
+
+# from: LibreOffice
+msgid "Cyrillic (KOI8-R)"
+msgstr "קירילית ‏‪(KOI8-R)‏"
+
+# from: LibreOffice
+msgid "Cyrillic (Windows-1251)"
+msgstr "קירילית (חלונות-1251)‏"
+
+# from: GNOME Shell
+msgid "Dash"
+msgstr "חלונית"
+
+# from: GTK 3
+msgid "Data"
+msgstr "מידע"
+
+# from: LibreOffice
+msgid "Deci_mal places:"
+msgstr "מקומות עשרוניים:"
+
+# from: Gnumeric
+msgid "Description"
+msgstr "תיאור"
+
+# from: KDE Frameworks
+msgid "Details"
+msgstr "פרטים"
+
+# from: Gnumeric
+msgid "Direction:"
+msgstr "כיוון:"
+
+# from: Geany
+msgid "Dis_play:"
+msgstr "תצוגה:"
+
+# from: Xfce xfce4-settings
+msgid "Distance:"
+msgstr "מרחק:"
+
+# from: GTK 3
+msgid "Document"
+msgstr "מסמך"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "נקודה"
+
+# from: GTK 3
+msgid "Down"
+msgstr "מטה"
+
+# from: Gnumeric
+msgid "Duplicate"
+msgstr "שכפל"
+
+# from: GNOME Settings
+msgid "Edge"
+msgstr "קצה"
+
+# from: GTK 3
+msgid "End"
+msgstr "End"
+
+# from: GTK 3
+msgid "Fill"
+msgstr "מילוי"
+
+# from: Gnumeric
+msgid "Font style:"
+msgstr "סגנון גופן:"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Black"
+msgstr "שחור"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Bold"
+msgstr "מודגש"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Italic"
+msgstr "נטוי מודגש"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Oblique"
+msgstr "מודגש מוטה"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Book"
+msgstr "ספר"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed"
+msgstr "דחוס"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold"
+msgstr "דחוס מודגש"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Italic"
+msgstr "דחוס מודגש נטוי"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Oblique"
+msgstr "דחוס מודגש מוטה"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Italic"
+msgstr "דחוס נטוי"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Oblique"
+msgstr "דחוס מוטה"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Embossed"
+msgstr "מובלט"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Italic"
+msgstr "נטוי"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light"
+msgstr "קל"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light Italic"
+msgstr "נטוי קל"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Medium"
+msgstr "בינוני"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Medium Italic"
+msgstr "בינוני נטוי"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Normal"
+msgstr "רגיל"
+
+# from: KDE Frameworks
+msgctxt "FontFace"
+msgid "Oblique"
+msgstr "כתב נטוי"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Regular"
+msgstr "רגיל"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Rounded"
+msgstr "מעוגל"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Sans"
+msgstr "Sans"
+
+# from: GNOME Settings
+msgctxt "FontFace"
+msgid "Thin"
+msgstr "צר"
+
+# from: Geany
+msgid "Format"
+msgstr "תבנית"
+
+# from: LibreOffice
+msgid "Fraction"
+msgstr "שבר"
+
+# from: LibreOffice
+msgid "Gradient"
+msgstr "מדרג"
+
+# from: LibreOffice
+msgid "Greek (ISO-8859-7)"
+msgstr "יוונית ‏‪(ISO-8859-7)‏"
+
+# from: LibreOffice
+msgid "Greek (Windows-1253)"
+msgstr "יוונית (חלונות-1253)‏"
+
+# from: GTK 3
+msgid "Green"
+msgstr "ירוק"
+
+# from: Gnumeric
+msgid "Histogram"
+msgstr "היסטוגרמה"
+
+# from: GTK 3
+msgid "Horizontal"
+msgstr "אופקי"
+
+# from: GTK 3
+msgid "ID"
+msgstr "מזהה"
+
+# from: LibreOffice
+msgid "I_nside"
+msgstr "בפנים"
+
+# from: GTK 3
+msgid "Image"
+msgstr "תמונה"
+
+# from: LibreOffice
+msgid "Images"
+msgstr "תמונות"
+
+# from: GTK 3
+msgid "Index"
+msgstr "אינדקס"
+
+# from: LibreOffice
+msgid "Inside"
+msgstr "בפנים"
+
+# from: GTK 3
+msgid "Invalid"
+msgstr "בלתי תקני"
+
+# from: GTK 3
+msgid "Italic"
+msgstr "נטוי"
+
+# from: LibreOffice
+msgid "Japanese (EUC-JP)"
+msgstr "יפנית ‏‪(EUC-JP)‏"
+
+# from: LibreOffice
+msgid "Japanese (ISO-2022-JP)"
+msgstr "יפנית ‏‪(ISO-2022-JP)‏"
+
+# from: LibreOffice
+msgid "Korean (EUC-KR)"
+msgstr "קוראנית ‏‪(EUC-KR)‏"
+
+# from: LibreOffice
+msgid "Korean (ISO-2022-KR)"
+msgstr "קוריאנית ‏‪(ISO-2022-KR)‏"
+
+# from: Geany
+msgid "Labels"
+msgstr "תוויות"
+
+# from: GTK 3
+msgid "Layout"
+msgstr "פריסה"
+
+# from: GTK 3
+msgid "Left"
+msgstr "שמאלה"
+
+# from: LibreOffice
+msgid "Legend"
+msgstr "מקרא"
+
+# from: Gnumeric
+msgid "Linear"
+msgstr "ליניארי"
+
+# from: LibreOffice
+msgid "Lines"
+msgstr "שורות"
+
+# from: LibreOffice
+msgid "Locale: "
+msgstr "הגדרות אזוריות:"
+
+# from: GTK 3
+msgid "Location"
+msgstr "מיקום"
+
+# from: Gnumeric
+msgid "M_aximum"
+msgstr "מקסימום"
+
+# from: Gnumeric
+msgid "M_inimum"
+msgstr "מינימום"
+
+# from: LibreOffice
+msgid "Magenta"
+msgstr "אדום ארגמן"
+
+# from: Gnumeric
+msgid "Manual"
+msgstr "ידנית"
+
+# from: LibreOffice
+msgid "Mapping"
+msgstr "מיפוי"
+
+# from: GTK 3
+msgid "Menu"
+msgstr "תפריט"
+
+# from: Gnumeric
+msgid "Model"
+msgstr "דגם"
+
+# from: GTK 3
+msgid "Move"
+msgstr "הזזה"
+
+# from: LibreOffice
+msgid "Negative"
+msgstr "שלילי"
+
+# from: GTK 3
+msgid "New"
+msgstr "חדש"
+
+# from: Debian Installer
+msgid "North America"
+msgstr "צפון אמריקה"
+
+# from: Xfce exo
+msgid "Number of columns"
+msgstr "מספר העמודות"
+
+# from: LibreOffice
+msgid "O_utside"
+msgstr "בחוץ"
+
+# from: GTK 3
+msgid "Object"
+msgstr "עצם"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "עצמים"
+
+# from: LibreOffice
+msgid "Order:"
+msgstr "סדר:"
+
+# from: KDE Frameworks
+msgid "Orientation"
+msgstr "כיוון"
+
+# from: Gnumeric
+msgid "Outline"
+msgstr "קו מקיף"
+
+# from: LibreOffice
+msgid "Outside"
+msgstr "בחוץ"
+
+# from: KDE Frameworks
+msgid "Overwrite"
+msgstr "שכתוב"
+
+# from: GTK 3
+msgid "Path"
+msgstr "נתיב"
+
+# from: Gnumeric
+msgid "Pattern"
+msgstr "תבנית"
+
+# from: LibreOffice
+msgid "Percent"
+msgstr "אחוזים"
+
+# from: GTK 3
+msgid "Pick a Font"
+msgstr "בחירת גופן"
+
+# from: LibreOffice
+msgid "Point"
+msgstr "נקודה"
+
+# from: LibreOffice
+msgid "Position"
+msgstr "הצבה"
+
+# from: GNOME Settings
+msgid "Power"
+msgstr "צריכת חשמל"
+
+# from: GTK 3
+msgid "Preview:"
+msgstr "תצוגה מקדימה:"
+
+# from: GTK 3
+msgid "Properties"
+msgstr "מאפיינים"
+
+# from: LibreOffice
+msgid "Radius"
+msgstr "רדיוס"
+
+# from: GTK 3
+msgid "Red"
+msgstr "אדום"
+
+# from: KDE Frameworks
+msgid "Relative"
+msgstr "יחסי"
+
+# from: Xfce xfce4-settings
+msgid "Resolution:"
+msgstr "רזולוציה:"
+
+# from: GTK 3
+msgid "Right"
+msgstr "ימינה"
+
+# from: LibreOffice
+msgid "Rotation"
+msgstr "סיבוב"
+
+# from: Gnumeric
+msgid "Rows"
+msgstr "שורות"
+
+# from: Gnumeric
+msgid "Sample"
+msgstr "דוגמה"
+
+# from: GTK 3
+msgid "Save"
+msgstr "שמירה"
+
+# from: Geany
+msgid "Save as"
+msgstr "שמירה בשם"
+
+# from: GNOME Settings
+msgid "Scale"
+msgstr "קנה מידה"
+
+# from: LibreOffice
+msgid "Scientific"
+msgstr "מדעי"
+
+# from: Gnumeric
+msgid "Scope"
+msgstr "טווח"
+
+# from: GTK 3
+msgid "Self"
+msgstr "עצמי"
+
+# from: Gnumeric
+msgid "Separator:"
+msgstr "מפריד:"
+
+# from: Geany
+msgid "Settings"
+msgstr "תכונות"
+
+# from: LibreOffice
+msgid "Shape"
+msgstr "צורה"
+
+# from: GTK 3
+msgid "Si_ze:"
+msgstr "גודל:"
+
+# from: GTK 3
+msgid "Size"
+msgstr "גודל"
+
+# from: KDE KIO
+msgid "Skip"
+msgstr "דילוג"
+
+# from: Gnumeric
+msgid "Special"
+msgstr "מיוחד"
+
+# from: GTK 3
+msgid "St_yle:"
+msgstr "סגנון:"
+
+# from: GTK 3
+msgid "Start"
+msgstr "התחלה"
+
+# from: GTK 3
+msgid "State"
+msgstr "מצב"
+
+# from: GTK 3
+msgid "Statistics"
+msgstr "סטטיסטיקה"
+
+# from: Geany
+msgid "Steps"
+msgstr "צעדים"
+
+# from: LibreOffice
+msgid "Strikethrough:"
+msgstr "קו חוצה:"
+
+# from: GTK 3
+msgid "Style:"
+msgstr "סגנון:"
+
+# from: GTK 3
+msgid "Subscript"
+msgstr "כתב תחתי"
+
+# from: GTK 3
+msgid "Superscript"
+msgstr "כתב עילי"
+
+# from: LibreOffice
+msgid "Sur_face"
+msgstr "משטח"
+
+# from: LibreOffice
+msgid "Surface"
+msgstr "משטח"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "ערכת עיצוב"
+
+# from: KDE Dolphin
+msgid "Title"
+msgstr "כותרת"
+
+# from: GTK 3
+msgid "Top"
+msgstr "עליון"
+
+# from: LibreOffice
+msgid "Top left"
+msgstr "עליון שמאלי"
+
+# from: LibreOffice
+msgid "Top right"
+msgstr "עליון ימני"
+
+# from: LibreOffice
+msgid "Turkish (ISO-8859-9)"
+msgstr "תורכית ‏‪(ISO-8859-9)‏"
+
+# from: LibreOffice
+msgid "Turkish (Windows-1254)"
+msgstr "תורכית  (Windows-1254)‏"
+
+# from: GTK 3
+msgid "Type"
+msgstr "סוג"
+
+# from: Gnumeric
+msgid "Underline:"
+msgstr "קו תחתי:"
+
+# from: GTK 3
+msgid "Up"
+msgstr "מעלה"
+
+# from: GTK 3
+msgid "Value"
+msgstr "ערך"
+
+# from: LibreOffice
+msgid "Values"
+msgstr "ערכים"
+
+# from: GTK 3
+msgid "Vertical"
+msgstr "אנכי"
+
+# from: LibreOffice
+msgid "Vietnamese (Windows-1258)"
+msgstr "וייטנאמית (Windows-1258)"
+
+# from: Geany
+msgid "View"
+msgstr "תצוגה"
+
+# from: GTK 3
+msgid "White"
+msgstr "לבן"
+
+# from: GTK 3
+msgid "Width:"
+msgstr "רוחב:"
+
+# from: Firefox
+msgid "X"
+msgstr "X"
+
+# from: LibreOffice
+msgid "Y"
+msgstr "Y"
+
+# from: GTK 3
+msgid "Yellow"
+msgstr "צהוב"
+
+# from: Firefox
+msgid "Z"
+msgstr "Z"
+
+# from: LibreOffice
+msgid "_Alignment:"
+msgstr "יישור:"
+
+# from: KDE Dolphin
+msgid "_Background:"
+msgstr "רקע: "
+
+# from: LibreOffice
+msgid "_Cross"
+msgstr "צלב"
+
+# from: GTK 3
+msgid "_Cumulative"
+msgstr "מצטבר"
+
+# from: Gnumeric
+msgid "_Direction:"
+msgstr "כיוון:"
+
+# from: LibreOffice
+msgid "_Engineering notation"
+msgstr "סימון הנדסי"
+
+# from: Gnumeric
+msgid "_File type:"
+msgstr "סוג קובץ:"
+
+# from: Xfce thunar
+msgid "_Format:"
+msgstr "פורמט:"
+
+# from: GTK 3
+msgid "_Height:"
+msgstr "גובה:"
+
+# from: GTK 3
+msgid "_High"
+msgstr "גבוה"
+
+# from: GTK 3
+msgid "_Horizontal"
+msgstr "אופקי"
+
+# from: LibreOffice
+msgid "_Inside"
+msgstr "בפנים"
+
+# from: GTK 3
+msgid "_Layout"
+msgstr "פריסה"
+
+# from: GTK 3
+msgid "_Low"
+msgstr "נמוך"
+
+# from: LibreOffice
+msgid "_Outside"
+msgstr "בחוץ"
+
+# from: Xfce thunar
+msgid "_Pattern:"
+msgstr "דפוס:"
+
+# from: Geany
+msgid "_Position:"
+msgstr "מיקום:"
+
+# from: Xfce xfce4-settings
+msgid "_Rotation:"
+msgstr "סיבוב:"
+
+# from: LibreOffice
+msgid "_Select..."
+msgstr "בחירה…"
+
+# from: GTK 3
+msgid "_Size:"
+msgstr "גודל:"
+
+# from: Xfce thunar
+msgid "_Text:"
+msgstr "טקסט:"
+
+# from: GTK 3
+msgid "_Type:"
+msgstr "סוג:"
+
+# from: Gnumeric
+msgid "_Unit:"
+msgstr "יחידה:"
+
+# from: GTK 3
+msgid "_Vertical"
+msgstr "אנכי"
+
+# from: GTK 3
+msgid "_Width:"
+msgstr "רוחב:"
+
+# from: LibreOffice
+msgid "_X:"
+msgstr "X:"
+
+# from: LibreOffice
+msgid "_Y:"
+msgstr "Y:"
+
+# from: LibreOffice
+msgid "centered"
+msgstr "ממורכז"
+
+# from: Geany
+msgid "custom"
+msgstr "מותאם אישית"
+
+# from: LibreOffice
+msgid "down"
+msgstr "למטה"
+
+# from: LibreOffice
+msgid "left"
+msgstr "שמאל"
+
+# from: Debian Installer
+msgid "no"
+msgstr "לא"
+
+# from: LibreOffice
+msgid "points"
+msgstr "נקודות"
+
+# from: LibreOffice
+msgid "right"
+msgstr "ימין"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Double"
+msgstr "כפול"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Error"
+msgstr "שגיאה"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Low"
+msgstr "נמוך"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "None"
+msgstr "ללא"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Single"
+msgstr "בודד"
+
+# from: LibreOffice
+msgid "up"
+msgstr "למעלה"
+
+# from: KDE KIO
+msgid "x"
+msgstr "ה"
+
+# from: Firefox
+msgid "y"
+msgstr "נ"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "כן"
+
+# from: LibreOffice
+msgid "°"
+msgstr "°"

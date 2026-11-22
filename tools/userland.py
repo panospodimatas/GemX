@@ -166,6 +166,11 @@ def add_package(st, name):
                 st.put_file(p, rel, name)
     if name in ('gnumeric', 'abiword', 'claws', 'geany', 'mc', 'gtk3', 'glib'):
         l10n_fill(st, name, dest)
+    import l10nfill                         # any other package's catalogues filled (recipes/l10n/NAME/DOMAIN, 2026-11-22)
+    if os.path.isdir(os.path.join(l10nfill.L10N, name)):
+        for ll in l10nfill.langs():
+            for f, rel in l10nfill.merge_mo(name, dest, ll, os.path.join(PKG, '..', 'l10nfill')):
+                st.put_file(f, 'System/share/locale/' + rel, name)
     for line in json.load(open(meta))['links']:
         _, path, target = line.split(' ', 2)
         rel = slot_path(path.lstrip('/'))

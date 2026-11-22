@@ -1,0 +1,798 @@
+# goffice (goffice-0.10.61) in sk: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sk\n"
+
+# from: Gnumeric
+msgid "0"
+msgstr "0"
+
+# from: Gnumeric
+msgid "12.5% Grey"
+msgstr "12.5% šedej"
+
+# from: Gnumeric
+msgid "25% Grey"
+msgstr "25% šedej"
+
+# from: LibreOffice
+msgid "3_D"
+msgstr "3D"
+
+# from: Gnumeric
+msgid "50% Grey"
+msgstr "50% šedej"
+
+# from: Gnumeric
+msgid "6.25% Grey"
+msgstr "6.25% šedej"
+
+# from: Gnumeric
+msgid "75% Grey"
+msgstr "75% šedej"
+
+# from: LibreOffice
+msgid "A_ngle:"
+msgstr "Uhol:"
+
+# from: GTK 3
+msgid "Advanced"
+msgstr "Pokročilé"
+
+# from: KDE KIO
+msgid "All Files"
+msgstr "Všetky súbory"
+
+# from: LibreOffice
+msgid "Anchor"
+msgstr "Ukotviť"
+
+# from: LibreOffice
+msgid "Anchor:"
+msgstr "Ukotvenie:"
+
+# from: Gnumeric
+msgid "Arrow"
+msgstr "Šípka"
+
+# from: LibreOffice
+msgid "Attributes"
+msgstr "Atribúty"
+
+# from: LibreOffice
+msgid "B_rightness:"
+msgstr "Jas:"
+
+# from: KDE Dolphin
+msgid "Background:"
+msgstr "Background: "
+
+# from: GTK 3
+msgid "Bold"
+msgstr "Tučné"
+
+# from: Gnumeric
+msgid "Bold italic"
+msgstr "Tučné šikmé"
+
+# from: GTK 3
+msgid "Both"
+msgstr "Obojaký"
+
+# from: GTK 3
+msgid "Bottom"
+msgstr "Spodný"
+
+# from: LibreOffice
+msgid "Bottom left"
+msgstr "Doľava dole"
+
+# from: LibreOffice
+msgid "Bottom right"
+msgstr "Vpravo dole"
+
+# from: Debian Installer
+msgid "Caribbean"
+msgstr "Karibik"
+
+# from: Gnumeric
+msgid "Case Sensitive"
+msgstr "Rozlišovať veľkosť písmen"
+
+# from: Gnumeric
+msgid "Cauchy"
+msgstr "Cauchyho"
+
+# from: GTK 3
+msgid "Center"
+msgstr "Na stred"
+
+# from: Xfce xfdesktop
+msgid "Centered"
+msgstr "V strede"
+
+# from: Geany
+msgid "Class"
+msgstr "Trieda"
+
+# from: Geany
+msgid "Classes"
+msgstr "Triedy"
+
+# from: Geany
+msgid "Co_lor:"
+msgstr "Farba:"
+
+# from: Geany
+msgid "Colo_r:"
+msgstr "Farba:"
+
+# from: GTK 3
+msgid "Color"
+msgstr "Farba"
+
+# from: Geany
+msgid "Color:"
+msgstr "Farba:"
+
+# from: LibreOffice
+msgid "Colors"
+msgstr "Farby"
+
+# from: GTK 3
+msgid "Column:"
+msgstr "Stĺpec:"
+
+# from: Gnumeric
+msgid "Columns"
+msgstr "Stĺpce"
+
+# from: Gnumeric
+msgid "Contents"
+msgstr "Obsah"
+
+# from: LibreOffice
+msgid "Contour"
+msgstr "Obrys"
+
+# from: GTK 3
+msgid "Create"
+msgstr "Vytvoriť"
+
+# from: GTK 3
+msgid "Cumulative"
+msgstr "Kumulatívne"
+
+# from: KDE Frameworks
+msgid "Custom..."
+msgstr "Vlastná"
+
+# from: GNOME Shell
+msgid "Dash"
+msgstr "Dok"
+
+# from: Gnumeric
+msgid "Description"
+msgstr "Popis"
+
+# from: Gnumeric
+msgid "Direction:"
+msgstr "Smer:"
+
+# from: Geany
+msgid "Dis_play:"
+msgstr "Zobrazenie:"
+
+# from: Xfce xfce4-settings
+msgid "Distance:"
+msgstr "Vzdialenosť:"
+
+# from: Gnumeric
+msgid "Distribution:"
+msgstr "Distribúcia:"
+
+# from: GTK 3
+msgid "Document"
+msgstr "Dokument"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Bodka"
+
+# from: GTK 3
+msgid "Down"
+msgstr "Dole"
+
+# from: Gnumeric
+msgid "Duplicate"
+msgstr "Duplikovať"
+
+# from: GNOME Settings
+msgid "Edge"
+msgstr "Okraj"
+
+# from: GTK 3
+msgid "End"
+msgstr "End"
+
+# from: Gnumeric
+msgid "Exponential"
+msgstr "Exponenciálne"
+
+# from: GTK 3
+msgid "Fill"
+msgstr "Vyplniť"
+
+# from: Gnumeric
+msgid "Font style:"
+msgstr "Štýl písma:"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Black"
+msgstr "Čierna"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Bold"
+msgstr "Tučné"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Italic"
+msgstr "Tučné kurzíva"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Oblique"
+msgstr "Tučné šikmé"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Book"
+msgstr "Kniha"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed"
+msgstr "Zúžené"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold"
+msgstr "Zúžené tučné"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Italic"
+msgstr "Zúžená tučná kurzíva"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Oblique"
+msgstr "Zúžené tučné šikmé"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Italic"
+msgstr "Zúžená kurzíva"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Oblique"
+msgstr "Zúžené šikmé"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Embossed"
+msgstr "Reliéfna"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Italic"
+msgstr "Kurzíva"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light"
+msgstr "Svetlé"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light Italic"
+msgstr "Mierne sklonené"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Medium"
+msgstr "Stredná"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Medium Italic"
+msgstr "Stredné kurzíva"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Normal"
+msgstr "Normálne"
+
+# from: KDE Frameworks
+msgctxt "FontFace"
+msgid "Oblique"
+msgstr "Šikmé"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Regular"
+msgstr "Bežné"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Rounded"
+msgstr "Zaoblený"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Sans"
+msgstr "Bez"
+
+# from: GNOME Settings
+msgctxt "FontFace"
+msgid "Thin"
+msgstr "Tenký"
+
+# from: LibreOffice
+msgid "Gradient"
+msgstr "Prechod"
+
+# from: Gnumeric
+msgid "Histogram"
+msgstr "Histogram"
+
+# from: GTK 3
+msgid "Horizontal"
+msgstr "Vodorovný"
+
+# from: GTK 3
+msgid "ID"
+msgstr "ID"
+
+# from: GTK 3
+msgid "Image"
+msgstr "Obrázok"
+
+# from: LibreOffice
+msgid "Images"
+msgstr "Obrázky"
+
+# from: GTK 3
+msgid "Index"
+msgstr "Index"
+
+# from: Gnumeric
+msgid "Inside"
+msgstr "Vnútri"
+
+# from: GTK 3
+msgid "Invalid"
+msgstr "Neplatné"
+
+# from: GTK 3
+msgid "Italic"
+msgstr "Kurzíva"
+
+# from: GTK 3
+msgid "Layout"
+msgstr "Rozloženie"
+
+# from: GTK 3
+msgid "Left"
+msgstr "Vľavo"
+
+# from: Gnumeric
+msgid "Linear"
+msgstr "Lineárny"
+
+# from: GTK 3
+msgid "Location"
+msgstr "Umiestnenie"
+
+# from: Gnumeric
+msgid "Logarithmic"
+msgstr "Logaritmické"
+
+# from: Gnumeric
+msgid "Lognormal"
+msgstr "Lognormálne"
+
+# from: Gnumeric
+msgid "M_aximum"
+msgstr "Maximum"
+
+# from: Gnumeric
+msgid "M_inimum"
+msgstr "Minimum"
+
+# from: Gnumeric
+msgid "Manual"
+msgstr "Ručne"
+
+# from: LibreOffice
+msgid "Mapping"
+msgstr "Mapovanie"
+
+# from: Gnumeric
+msgid "Max"
+msgstr "Max"
+
+# from: Gnumeric
+msgid "Min"
+msgstr "Min"
+
+# from: Gnumeric
+msgid "Model"
+msgstr "Model"
+
+# from: GTK 3
+msgid "Move"
+msgstr "Presunúť"
+
+# from: LibreOffice
+msgid "Negative"
+msgstr "Záporné"
+
+# from: GTK 3
+msgid "New"
+msgstr "Nový"
+
+# from: Xfce exo
+msgid "Number of columns"
+msgstr "Počet stĺpcov"
+
+# from: GTK 3
+msgid "Object"
+msgstr "Objekt"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Objekty"
+
+# from: LibreOffice
+msgid "Order:"
+msgstr "Poradie:"
+
+# from: KDE Frameworks
+msgid "Orientation"
+msgstr "Orientácia"
+
+# from: Gnumeric
+msgid "Outline"
+msgstr "Okolo"
+
+# from: LibreOffice
+msgid "Outside"
+msgstr "Zvonka"
+
+# from: Geany
+msgid "Overwrite"
+msgstr "Prepísať"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Cesta"
+
+# from: Gnumeric
+msgid "Pattern"
+msgstr "Vzorka"
+
+# from: LibreOffice
+msgid "Percent"
+msgstr "Percento"
+
+# from: GTK 3
+msgid "Pick a Font"
+msgstr "Výber písma"
+
+# from: LibreOffice
+msgid "Position"
+msgstr "Poloha"
+
+# from: GNOME Settings
+msgid "Power"
+msgstr "Napájanie"
+
+# from: GTK 3
+msgid "Properties"
+msgstr "Vlastnosti"
+
+# from: LibreOffice
+msgid "Radius"
+msgstr "Polomer"
+
+# from: KDE Frameworks
+msgid "Relative"
+msgstr "Relatívne"
+
+# from: Xfce xfce4-settings
+msgid "Resolution:"
+msgstr "Rozlíšenie:"
+
+# from: GTK 3
+msgid "Right"
+msgstr "Vpravo"
+
+# from: LibreOffice
+msgid "Rotation"
+msgstr "Otočenie"
+
+# from: Gnumeric
+msgid "Rows"
+msgstr "Riadky"
+
+# from: Gnumeric
+msgid "Sample"
+msgstr "Výber"
+
+# from: GTK 3
+msgid "Save"
+msgstr "Uložiť"
+
+# from: Geany
+msgid "Save as"
+msgstr "Uložiť ako"
+
+# from: Gnumeric
+msgid "Scale"
+msgstr "Roztiahnuť"
+
+# from: Gnumeric
+msgid "Scope"
+msgstr "Rozsah"
+
+# from: GTK 3
+msgid "Self"
+msgstr "Samotne"
+
+# from: Geany
+msgid "Settings"
+msgstr "Nastavenia"
+
+# from: LibreOffice
+msgid "Shape"
+msgstr "Útvar"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Veľkosť"
+
+# from: KDE KIO
+msgid "Skip"
+msgstr "Preskočiť"
+
+# from: GTK 3
+msgid "St_yle:"
+msgstr "Štýl:"
+
+# from: GTK 3
+msgid "Start"
+msgstr "Spustiť"
+
+# from: GTK 3
+msgid "State"
+msgstr "Stav"
+
+# from: GTK 3
+msgid "Statistics"
+msgstr "Štatistika"
+
+# from: Geany
+msgid "Steps"
+msgstr "Kroky"
+
+# from: LibreOffice
+msgid "Strikethrough:"
+msgstr "Prečiarknuť:"
+
+# from: GTK 3
+msgid "Style:"
+msgstr "Štýl:"
+
+# from: GTK 3
+msgid "Subscript"
+msgstr "Dolný index"
+
+# from: GTK 3
+msgid "Superscript"
+msgstr "Horný index"
+
+# from: LibreOffice
+msgid "Sur_face"
+msgstr "Povrch"
+
+# from: LibreOffice
+msgid "Surface"
+msgstr "Povrch"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Téma"
+
+# from: Thunderbird
+msgid "Theme:"
+msgstr "Téma vzhľadu:"
+
+# from: GTK 3
+msgid "Top"
+msgstr "Vrchný"
+
+# from: LibreOffice
+msgid "Top left"
+msgstr "Nahor doľava"
+
+# from: LibreOffice
+msgid "Top right"
+msgstr "Nahor doprava"
+
+# from: GTK 3
+msgid "Type"
+msgstr "Typ"
+
+# from: Gnumeric
+msgid "Uniform"
+msgstr "Rovnomerné"
+
+# from: GTK 3
+msgid "Up"
+msgstr "Hore"
+
+# from: GTK 3
+msgid "Value"
+msgstr "Hodnota"
+
+# from: GTK 3
+msgid "Vertical"
+msgstr "Zvislý"
+
+# from: Geany
+msgid "View"
+msgstr "Zobraziť"
+
+# from: Gnumeric
+msgid "Weibull"
+msgstr "Weibullovo"
+
+# from: GTK 3
+msgid "Width:"
+msgstr "Šírka:"
+
+# from: Firefox
+msgid "Z"
+msgstr "Z"
+
+# from: LibreOffice
+msgid "_Alignment:"
+msgstr "Zarovnanie:"
+
+# from: GTK 3
+msgid "_Cumulative"
+msgstr "Kumulatívne"
+
+# from: LibreOffice
+msgid "_Engineering notation"
+msgstr "Inžinierska notácia"
+
+# from: Gnumeric
+msgid "_File type:"
+msgstr "Typ súboru:"
+
+# from: LibreOffice
+msgid "_Fill:"
+msgstr "Výplň:"
+
+# from: GTK 3
+msgid "_Height:"
+msgstr "Výška:"
+
+# from: GTK 3
+msgid "_Horizontal"
+msgstr "Vodorovný"
+
+# from: GTK 3
+msgid "_Layout"
+msgstr "Rozloženie"
+
+# from: Gnumeric
+msgid "_Period:"
+msgstr "Perióda:"
+
+# from: Geany
+msgid "_Position:"
+msgstr "Umiestnenie:"
+
+# from: Xfce xfce4-settings
+msgid "_Rotation:"
+msgstr "Otočenie:"
+
+# from: GTK 3
+msgid "_Vertical"
+msgstr "Zvislý"
+
+# from: GTK 3
+msgid "_Width:"
+msgstr "Šírka:"
+
+# from: LibreOffice
+msgid "_X:"
+msgstr "X:"
+
+# from: LibreOffice
+msgid "_Y:"
+msgstr "Y:"
+
+# from: LibreOffice
+msgid "centered"
+msgstr "na stred"
+
+# from: LibreOffice
+msgid "down"
+msgstr "dolu"
+
+# from: LibreOffice
+msgid "left"
+msgstr "vľavo"
+
+# from: Debian Installer
+msgid "no"
+msgstr "nie"
+
+# from: LibreOffice
+msgid "points"
+msgstr "bod(y)"
+
+# from: LibreOffice
+msgid "right"
+msgstr "doprava"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Double"
+msgstr "Dvojité"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Error"
+msgstr "Chyba"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Low"
+msgstr "Nízka"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "None"
+msgstr "Žiadne"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Single"
+msgstr "Jednoduché"
+
+# from: LibreOffice
+msgid "up"
+msgstr "nahor"
+
+# from: Firefox
+msgid "y"
+msgstr "n"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "áno"
+
+# from: LibreOffice
+msgid "°"
+msgstr "°"

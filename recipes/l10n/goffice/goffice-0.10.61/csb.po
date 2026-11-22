@@ -1,0 +1,128 @@
+# goffice (goffice-0.10.61) in csb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: csb\n"
+
+# from: KDE Frameworks
+msgid "Bottom"
+msgstr "Dół"
+
+# from: KDE Dolphin
+msgid "Columns"
+msgstr "Kòlumnë"
+
+# from: KDE Frameworks
+msgid "Default"
+msgstr "Domëszlné"
+
+# from: KDE Frameworks
+msgid "Description"
+msgstr "Òpisënk"
+
+# from: KDE KIO
+msgid "Details"
+msgstr "Detale"
+
+# from: KDE Dolphin
+msgctxt "FontFace"
+msgid "Medium"
+msgstr "Strzédny"
+
+# from: Firefox
+msgid "General"
+msgstr "Òglowé"
+
+# from: KDE Frameworks
+msgid "Left"
+msgstr "Lewò"
+
+# from: KDE Dolphin
+msgid "Location"
+msgstr "Pòłożenié"
+
+# from: KDE KIO
+msgid "Menu"
+msgstr "Menu"
+
+# from: KDE Frameworks
+msgid "Move"
+msgstr "Przeniesë"
+
+# from: Firefox
+msgid "Name"
+msgstr "Miono"
+
+# from: KDE Frameworks
+msgid "New"
+msgstr "Nowi"
+
+# from: KDE Frameworks
+msgid "None"
+msgstr "Felëjë"
+
+# from: KDE Dolphin
+msgid "Properties"
+msgstr "Swòjizna"
+
+# from: KDE Frameworks
+msgid "Right"
+msgstr "Prawò"
+
+# from: KDE Frameworks
+msgid "Save"
+msgstr "Zapiszë"
+
+# from: KDE Frameworks
+msgid "Settings"
+msgstr "Nastôwë"
+
+# from: Ubuntu Ubiquity
+msgid "Size"
+msgstr "Miara"
+
+# from: KDE KIO
+msgid "Skip"
+msgstr "Przepùszczë"
+
+# from: KDE Frameworks
+msgid "Top"
+msgstr "Góra"
+
+# from: Ubuntu Ubiquity
+msgid "Type"
+msgstr "Ôrt"
+
+# from: KDE Frameworks
+msgid "Up"
+msgstr "W górã"
+
+# from: KDE Frameworks
+msgid "View"
+msgstr "Wëzdrzatk"
+
+# from: Firefox
+msgid "X"
+msgstr "X"
+
+# from: Firefox
+msgid "Y"
+msgstr "Y"
+
+# from: Firefox
+msgid "Z"
+msgstr "Z"
+
+# from: KDE Frameworks
+msgctxt "underline"
+msgid "None"
+msgstr "Felëjë"
+
+# from: Firefox
+msgid "x"
+msgstr "m"
+
+# from: Firefox
+msgid "y"
+msgstr "é"

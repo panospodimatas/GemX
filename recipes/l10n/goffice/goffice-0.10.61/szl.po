@@ -1,0 +1,905 @@
+# goffice (goffice-0.10.61) in szl: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: szl\n"
+
+# from: LibreOffice
+msgid "3_D"
+msgstr "3D"
+
+# from: LibreOffice
+msgid "A_ngle:"
+msgstr "Kōnt:"
+
+# from: LibreOffice
+msgid "Advanced"
+msgstr "Rozszyrzōne"
+
+# from: LibreOffice
+msgid "Alignment"
+msgstr "Wyrōwnanie"
+
+# from: LibreOffice
+msgid "Anchor"
+msgstr "Zakotwiczynie"
+
+# from: LibreOffice
+msgid "Anchor:"
+msgstr "Zakotwiczynie"
+
+# from: LibreOffice
+msgid "Arabic"
+msgstr "Arabski"
+
+# from: LibreOffice
+msgid "Arabic (ISO-8859-6)"
+msgstr "Arabski (ISO-8859-6)"
+
+# from: LibreOffice
+msgid "Arabic (Windows-1256)"
+msgstr "Arabski (Windows-1256)"
+
+# from: LibreOffice
+msgid "Area"
+msgstr "Wiyrchnia"
+
+# from: LibreOffice
+msgid "Arrow"
+msgstr "Strzałka"
+
+# from: LibreOffice
+msgid "Attributes"
+msgstr "Atrybuty"
+
+# from: LibreOffice
+msgid "Automatic"
+msgstr "autōmatyczno"
+
+# from: LibreOffice
+msgid "B_rightness:"
+msgstr "Jasność:"
+
+# from: LibreOffice
+msgid "Baltic (ISO-8859-4)"
+msgstr "Bałtycke (ISO-8859-4)"
+
+# from: LibreOffice
+msgid "Baltic (Windows-1257)"
+msgstr "Bałtycke (Windows-1257)"
+
+# from: LibreOffice
+msgid "Black"
+msgstr "Czorny"
+
+# from: LibreOffice
+msgid "Blue"
+msgstr "Modry"
+
+# from: LibreOffice
+msgid "Bold"
+msgstr "Ruby"
+
+# from: LibreOffice
+msgid "Bottom"
+msgstr "Spodek"
+
+# from: LibreOffice
+msgid "Bottom left"
+msgstr "Lewy spodni"
+
+# from: LibreOffice
+msgid "Bottom right"
+msgstr "Prawy spodni"
+
+# from: LibreOffice
+msgid "Center"
+msgstr "Na postrzodku"
+
+# from: LibreOffice
+msgid "Centered"
+msgstr "Wypostrzodkowane"
+
+# from: LibreOffice
+msgid "Chart"
+msgstr "Wykres"
+
+# from: LibreOffice
+msgid "Co_lor:"
+msgstr "Farba:"
+
+# from: LibreOffice
+msgid "Colo_r:"
+msgstr "Farba:"
+
+# from: LibreOffice
+msgid "Color"
+msgstr "Farba"
+
+# from: LibreOffice
+msgid "Color:"
+msgstr "Farba:"
+
+# from: LibreOffice
+msgid "Colors"
+msgstr "Farby"
+
+# from: LibreOffice
+msgid "Column"
+msgstr "Kolumna"
+
+# from: LibreOffice
+msgid "Columns"
+msgstr "Kolumny"
+
+# from: LibreOffice
+msgid "Contents"
+msgstr "Zawartość"
+
+# from: LibreOffice
+msgid "Contour"
+msgstr "Kōntur"
+
+# from: LibreOffice
+msgid "Conversion Direction"
+msgstr "Rychtōnek kōnwersyje"
+
+# from: LibreOffice
+msgid "Currency"
+msgstr "Waluta"
+
+# from: LibreOffice
+msgid "Custom"
+msgstr "Włosne"
+
+# from: LibreOffice
+msgid "Cyan"
+msgstr "Modrozielōny"
+
+# from: LibreOffice
+msgid "Cyrillic"
+msgstr "cyrylica"
+
+# from: LibreOffice
+msgid "Cyrillic (ISO-8859-5)"
+msgstr "Cyrylica (ISO-8859-5)"
+
+# from: LibreOffice
+msgid "Cyrillic (KOI8-R)"
+msgstr "Cyrylica (KOI8-R)"
+
+# from: LibreOffice
+msgid "Cyrillic (Windows-1251)"
+msgstr "Cyrylica (Windows-1251)"
+
+# from: LibreOffice
+msgid "Dash"
+msgstr "Ôblubiōne"
+
+# from: LibreOffice
+msgid "Data"
+msgstr "Dane"
+
+# from: LibreOffice
+msgid "Date"
+msgstr "Data"
+
+# from: LibreOffice
+msgid "Deci_mal places:"
+msgstr "Miyjsca dziesiyntne:"
+
+# from: LibreOffice
+msgid "Default"
+msgstr "Wychodno"
+
+# from: LibreOffice
+msgid "Description"
+msgstr "Ôpis"
+
+# from: Firefox
+msgid "Details"
+msgstr "Informacyje…"
+
+# from: LibreOffice
+msgid "Direction:"
+msgstr "Rychtōnek:"
+
+# from: LibreOffice
+msgid "Distance:"
+msgstr "Ôdległość:"
+
+# from: LibreOffice
+msgid "Document"
+msgstr "Dokumynt"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Kropka"
+
+# from: LibreOffice
+msgid "Down"
+msgstr "W dōł"
+
+# from: LibreOffice
+msgid "FALSE"
+msgstr "FAŁSZ"
+
+# from: LibreOffice
+msgid "Font"
+msgstr "Fōnt"
+
+# from: LibreOffice
+msgid "Font:"
+msgstr "Fōnt:"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Black"
+msgstr "Czorny"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold"
+msgstr "Ruby"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Italic"
+msgstr "Porubiōno kursywa"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Oblique"
+msgstr "Porubiōny szagowity"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Book"
+msgstr "Ksiōnżka"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed"
+msgstr "Ścieśniony"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold"
+msgstr "Ścieśnione porubiōne"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Italic"
+msgstr "Zagynszczōno porubiōno kursywa"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Oblique"
+msgstr "Zagynszczōno porubiōno pochylōno"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Italic"
+msgstr "Zagynszczōno kursywa"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Oblique"
+msgstr "Zagynszczōno pochylōno"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Embossed"
+msgstr "Wypukłe"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Italic"
+msgstr "Pochylynie"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light"
+msgstr "Jasny"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light Italic"
+msgstr "Kursywa leko"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Normal"
+msgstr "Normalno"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Oblique"
+msgstr "Nachylynie"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Regular"
+msgstr "Regularno"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Rounded"
+msgstr "Zaôkrōnglōny"
+
+# from: LibreOffice
+msgid "Format"
+msgstr "Format"
+
+# from: LibreOffice
+msgid "Fraction"
+msgstr "Ułōmek"
+
+# from: LibreOffice
+msgid "General"
+msgstr "Ôgōlne"
+
+# from: LibreOffice
+msgid "Gradient"
+msgstr "Gradiynt"
+
+# from: LibreOffice
+msgid "Greek"
+msgstr "Grecki"
+
+# from: LibreOffice
+msgid "Greek (ISO-8859-7)"
+msgstr "Grecki (ISO-8859-7)"
+
+# from: LibreOffice
+msgid "Greek (Windows-1253)"
+msgstr "Grecki (Windows-1253)"
+
+# from: LibreOffice
+msgid "Green"
+msgstr "Zielōny"
+
+# from: LibreOffice
+msgid "Hebrew"
+msgstr "Hebrajski"
+
+# from: LibreOffice
+msgid "Hebrew (Windows-1255)"
+msgstr "Hebrajski (Windows-1255)"
+
+# from: LibreOffice
+msgid "Horizontal"
+msgstr "Poziōmo"
+
+# from: LibreOffice
+msgid "ID"
+msgstr "Idyntyfikatōr"
+
+# from: LibreOffice
+msgid "I_nside"
+msgstr "We postrzodku"
+
+# from: LibreOffice
+msgid "Image"
+msgstr "Ôbroz"
+
+# from: LibreOffice
+msgid "Images"
+msgstr "Ôbrazy"
+
+# from: LibreOffice
+msgid "Index"
+msgstr "Indeks"
+
+# from: LibreOffice
+msgid "Inside"
+msgstr "We postrzodku"
+
+# from: LibreOffice
+msgid "Italic"
+msgstr "Pochylynie"
+
+# from: LibreOffice
+msgid "Japanese"
+msgstr "Japōński"
+
+# from: LibreOffice
+msgid "Japanese (EUC-JP)"
+msgstr "Japōński (EUC-JP)"
+
+# from: LibreOffice
+msgid "Japanese (ISO-2022-JP)"
+msgstr "Japōński (ISO-2022-JP)"
+
+# from: LibreOffice
+msgid "Korean (EUC-KR)"
+msgstr "Koreański (EUC-KR)"
+
+# from: LibreOffice
+msgid "Korean (ISO-2022-KR)"
+msgstr "Koreański (ISO-2022-KR)"
+
+# from: LibreOffice
+msgid "Left"
+msgstr "Z lewyj"
+
+# from: LibreOffice
+msgid "Legend"
+msgstr "Legynda"
+
+# from: LibreOffice
+msgid "Line"
+msgstr "Linijo"
+
+# from: LibreOffice
+msgid "Linear"
+msgstr "Linijowe"
+
+# from: LibreOffice
+msgid "Lines"
+msgstr "Wiersze"
+
+# from: Firefox
+msgid "Location"
+msgstr "Plac"
+
+# from: LibreOffice
+msgid "M_aximum"
+msgstr "Maksimum"
+
+# from: LibreOffice
+msgid "M_inimum"
+msgstr "Minimum"
+
+# from: LibreOffice
+msgid "Magenta"
+msgstr "Purpurowy"
+
+# from: LibreOffice
+msgid "Manual"
+msgstr "Rynczne sztelōnki"
+
+# from: LibreOffice
+msgid "Mapping"
+msgstr "Mapowanie"
+
+# from: LibreOffice
+msgid "Name"
+msgstr "Miano"
+
+# from: LibreOffice
+msgid "Negative"
+msgstr "Ujymne"
+
+# from: LibreOffice
+msgid "New"
+msgstr "Nowo"
+
+# from: LibreOffice
+msgid "None"
+msgstr "Brak"
+
+# from: LibreOffice
+msgid "Normal"
+msgstr "Normalno"
+
+# from: LibreOffice
+msgid "Number"
+msgstr "Numer"
+
+# from: LibreOffice
+msgid "O_utside"
+msgstr "Na zewnōntrz"
+
+# from: LibreOffice
+msgid "Order:"
+msgstr "Porzōndek:"
+
+# from: LibreOffice
+msgid "Orientation"
+msgstr "Ôriyntacyjo"
+
+# from: LibreOffice
+msgid "Other"
+msgstr "Inksze"
+
+# from: LibreOffice
+msgid "Outline"
+msgstr "Kōnspekt"
+
+# from: LibreOffice
+msgid "Outside"
+msgstr "Na zewnōntrz"
+
+# from: LibreOffice
+msgid "Overwrite"
+msgstr "Zastōmp"
+
+# from: LibreOffice
+msgid "Pattern"
+msgstr "Muster"
+
+# from: LibreOffice
+msgid "Percent"
+msgstr "Procynt"
+
+# from: LibreOffice
+msgid "Point"
+msgstr "Pōnkt"
+
+# from: LibreOffice
+msgid "Position"
+msgstr "Położynie"
+
+# from: LibreOffice
+msgid "Preview:"
+msgstr "Podglōnd:"
+
+# from: LibreOffice
+msgid "Properties"
+msgstr "Włosności"
+
+# from: LibreOffice
+msgid "Radius"
+msgstr "Prōmiyń"
+
+# from: LibreOffice
+msgid "Red"
+msgstr "Czerwōny"
+
+# from: LibreOffice
+msgid "Relative"
+msgstr "Zglyndny"
+
+# from: LibreOffice
+msgid "Resolution:"
+msgstr "Rozdzielczość:"
+
+# from: LibreOffice
+msgid "Right"
+msgstr "Z prawyj"
+
+# from: LibreOffice
+msgid "Rotation"
+msgstr "Ôbrocanie"
+
+# from: LibreOffice
+msgid "Rows"
+msgstr "Wierszami"
+
+# from: LibreOffice
+msgid "Save"
+msgstr "Spamiyntej"
+
+# from: LibreOffice
+msgid "Save as"
+msgstr "Spamiyntej za"
+
+# from: LibreOffice
+msgid "Scale"
+msgstr "Skalowanie"
+
+# from: LibreOffice
+msgid "Scientific"
+msgstr "Naukowy"
+
+# from: LibreOffice
+msgid "Scope"
+msgstr "Zakres"
+
+# from: LibreOffice
+msgid "Settings"
+msgstr "Sztelōnki"
+
+# from: LibreOffice
+msgid "Shape"
+msgstr "Forma"
+
+# from: LibreOffice
+msgid "Si_ze:"
+msgstr "Srogość:"
+
+# from: LibreOffice
+msgid "Size"
+msgstr "Miara"
+
+# from: LibreOffice
+msgid "Size:"
+msgstr "Srogość:"
+
+# from: LibreOffice
+msgid "Skip"
+msgstr "Pōmiń"
+
+# from: LibreOffice
+msgid "Solid"
+msgstr "Jednolity"
+
+# from: LibreOffice
+msgid "St_yle:"
+msgstr "Styl:"
+
+# from: LibreOffice
+msgid "Start"
+msgstr "Zaczyńcie"
+
+# from: LibreOffice
+msgid "State"
+msgstr "Sztand"
+
+# from: LibreOffice
+msgid "Style"
+msgstr "Styl"
+
+# from: LibreOffice
+msgid "Style:"
+msgstr "Styl:"
+
+# from: LibreOffice
+msgid "Subscript"
+msgstr "Indeks spodni"
+
+# from: LibreOffice
+msgid "Superscript"
+msgstr "Indeks wiyrchni"
+
+# from: LibreOffice
+msgid "TRUE"
+msgstr "PROWDA"
+
+# from: LibreOffice
+msgid "Text"
+msgstr "Теkst"
+
+# from: LibreOffice
+msgid "Time"
+msgstr "Czas"
+
+# from: LibreOffice
+msgid "Title"
+msgstr "Tytuł"
+
+# from: LibreOffice
+msgid "Top"
+msgstr "Wiyrch"
+
+# from: LibreOffice
+msgid "Top left"
+msgstr "Lewy wiyrchni"
+
+# from: LibreOffice
+msgid "Top right"
+msgstr "Prawy wiyrchni"
+
+# from: LibreOffice
+msgid "Turkish"
+msgstr "Turecki"
+
+# from: LibreOffice
+msgid "Turkish (ISO-8859-9)"
+msgstr "Turecki (ISO-8859-9)"
+
+# from: LibreOffice
+msgid "Turkish (Windows-1254)"
+msgstr "Turecki (Windows-1254)"
+
+# from: LibreOffice
+msgid "Type"
+msgstr "Zorta"
+
+# from: LibreOffice
+msgid "Unicode"
+msgstr "Unikod"
+
+# from: LibreOffice
+msgid "Unicode (UTF-7)"
+msgstr "Unicode (UTF-7)"
+
+# from: LibreOffice
+msgid "Unicode (UTF-8)"
+msgstr "Unicode (UTF-8)"
+
+# from: LibreOffice
+msgid "Up"
+msgstr "W gōra"
+
+# from: LibreOffice
+msgid "User Defined"
+msgstr "Używocza"
+
+# from: LibreOffice
+msgid "Value"
+msgstr "Werta"
+
+# from: LibreOffice
+msgid "Values"
+msgstr "Werty"
+
+# from: LibreOffice
+msgid "Vertical"
+msgstr "Piōnowo"
+
+# from: LibreOffice
+msgid "Vietnamese"
+msgstr "Wietnamski"
+
+# from: LibreOffice
+msgid "Vietnamese (Windows-1258)"
+msgstr "Wietnamske (Windows-1258)"
+
+# from: LibreOffice
+msgid "View"
+msgstr "Widok"
+
+# from: LibreOffice
+msgid "White"
+msgstr "Bioły"
+
+# from: LibreOffice
+msgid "Width:"
+msgstr "Szyrokość:"
+
+# from: Firefox
+msgid "X"
+msgstr "X"
+
+# from: LibreOffice
+msgid "Y"
+msgstr "Y"
+
+# from: LibreOffice
+msgid "Yellow"
+msgstr "Żōłty"
+
+# from: Firefox
+msgid "Z"
+msgstr "Z"
+
+# from: LibreOffice
+msgid "_Alignment:"
+msgstr "Wyrōwnanie:"
+
+# from: LibreOffice
+msgid "_Cross"
+msgstr "Krziżyk"
+
+# from: LibreOffice
+msgid "_Direction:"
+msgstr "Rychtōnek:"
+
+# from: LibreOffice
+msgid "_Engineering notation"
+msgstr "Notacyjo Inżynieryjno"
+
+# from: LibreOffice
+msgid "_File type:"
+msgstr "Zorta zbioru:"
+
+# from: LibreOffice
+msgid "_Fill:"
+msgstr "Wypołniynie:"
+
+# from: LibreOffice
+msgid "_Format:"
+msgstr "Format:"
+
+# from: LibreOffice
+msgid "_Height:"
+msgstr "Wysokość:"
+
+# from: LibreOffice
+msgid "_Horizontal"
+msgstr "Poziōmo"
+
+# from: LibreOffice
+msgid "_Insert"
+msgstr "Wstowka"
+
+# from: LibreOffice
+msgid "_Inside"
+msgstr "We postrzodku"
+
+# from: LibreOffice
+msgid "_Outside"
+msgstr "Na zewnōntrz"
+
+# from: LibreOffice
+msgid "_Position:"
+msgstr "Pozycyjo:"
+
+# from: LibreOffice
+msgid "_Rotation:"
+msgstr "Ôbrōt:"
+
+# from: LibreOffice
+msgid "_Select..."
+msgstr "Ôbier…"
+
+# from: LibreOffice
+msgid "_Size:"
+msgstr "Srogość:"
+
+# from: LibreOffice
+msgid "_Text:"
+msgstr "Tekst:"
+
+# from: LibreOffice
+msgid "_Type:"
+msgstr "Zorta:"
+
+# from: LibreOffice
+msgid "_Vertical"
+msgstr "Piōnowo"
+
+# from: LibreOffice
+msgid "_Width:"
+msgstr "Szyrokość:"
+
+# from: LibreOffice
+msgid "_X:"
+msgstr "X:"
+
+# from: LibreOffice
+msgid "_Y:"
+msgstr "Y:"
+
+# from: LibreOffice
+msgid "centered"
+msgstr "na postrzodku"
+
+# from: LibreOffice
+msgid "down"
+msgstr "w dōł"
+
+# from: LibreOffice
+msgid "left"
+msgstr "lewo"
+
+# from: LibreOffice
+msgid "points"
+msgstr "pōnkty"
+
+# from: LibreOffice
+msgid "right"
+msgstr "prawo"
+
+# from: LibreOffice
+msgctxt "underline"
+msgid "Double"
+msgstr "Tuplowano precyzyjo"
+
+# from: LibreOffice
+msgctxt "underline"
+msgid "Error"
+msgstr "Feler"
+
+# from: LibreOffice
+msgctxt "underline"
+msgid "None"
+msgstr "Brak"
+
+# from: LibreOffice
+msgctxt "underline"
+msgid "Single"
+msgstr "Pojedyncze"
+
+# from: LibreOffice
+msgid "up"
+msgstr "w gōra"
+
+# from: Firefox
+msgid "x"
+msgstr "W"
+
+# from: Firefox
+msgid "y"
+msgstr "y"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "ja"
+
+# from: LibreOffice
+msgid "°"
+msgstr "°"

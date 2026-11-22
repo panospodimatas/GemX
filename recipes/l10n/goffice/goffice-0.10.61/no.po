@@ -1,0 +1,318 @@
+# goffice (goffice-0.10.61) in no: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: no\n"
+
+# from: Gnumeric
+msgid "0"
+msgstr "0"
+
+# from: LibreOffice
+msgid "3_D"
+msgstr "3D"
+
+# from: Gnumeric
+msgid "Arrow"
+msgstr "Pil"
+
+# from: GTK 3
+msgid "Bold"
+msgstr "Uthevet"
+
+# from: Thunderbird
+msgid "Bold italic"
+msgstr "Fet og kursiv"
+
+# from: Debian Installer
+msgid "Caribbean"
+msgstr "Det karibiske hav"
+
+# from: Gnumeric
+msgid "Case Sensitive"
+msgstr "Skill mellom små-/store bokstaver"
+
+# from: GTK 3
+msgid "Color"
+msgstr "Farge"
+
+# from: Gnumeric
+msgid "Color:"
+msgstr "Farge:"
+
+# from: LibreOffice
+msgid "Colors"
+msgstr "Farger"
+
+# from: Gnumeric
+msgid "Contents"
+msgstr "Innhold"
+
+# from: GTK 3
+msgid "Create"
+msgstr "Lag"
+
+# from: Gnumeric
+msgid "Denominator:"
+msgstr "Nevner:"
+
+# from: Gnumeric
+msgid "Direction:"
+msgstr "Retning:"
+
+# from: Xfce xfce4-settings
+msgid "Distance:"
+msgstr "Avstand:"
+
+# from: GTK 3
+msgid "Down"
+msgstr "Ned"
+
+# from: Gnumeric
+msgid "Duplicate"
+msgstr "Dupliser"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Black"
+msgstr "Sort"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Bold"
+msgstr "Uthevet"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Italic"
+msgstr "Halvfet kursiv"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Oblique"
+msgstr "Fet skrå"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Book"
+msgstr "Bok"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed"
+msgstr "Smal"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold"
+msgstr "Smal fet"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Italic"
+msgstr "Smal Fet Skråstilt"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Oblique"
+msgstr "Smal Fet Skrå"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Italic"
+msgstr "Smal Skråstilt"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Oblique"
+msgstr "Smal Skrå"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Embossed"
+msgstr "Relieff"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Heavy"
+msgstr "Tung"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Italic"
+msgstr "Kursiv"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Light"
+msgstr "Lett"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light Italic"
+msgstr "Lett kursiv"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Medium"
+msgstr "Middels"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Medium Italic"
+msgstr "Medium Kursiv"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Normal"
+msgstr "Normal"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Oblique"
+msgstr "Skrå"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Regular"
+msgstr "Vanlig"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Rounded"
+msgstr "Avrundet"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Thin"
+msgstr "Tynn"
+
+# from: LibreOffice
+msgid "Gradient"
+msgstr "Fargeovergang"
+
+# from: GTK 3
+msgid "Invalid"
+msgstr "Ugyldig"
+
+# from: GTK 3
+msgid "Italic"
+msgstr "Kursiv"
+
+# from: LibreOffice
+msgid "Mapping"
+msgstr "Mapping"
+
+# from: GTK 3
+msgid "New"
+msgstr "Ny"
+
+# from: GNOME Settings
+msgid "Orientation"
+msgstr "Retning"
+
+# from: Gnumeric
+msgid "Outline"
+msgstr "Disposisjon"
+
+# from: Gnumeric
+msgid "Pattern"
+msgstr "Mønster"
+
+# from: GTK 3
+msgid "Pick a Font"
+msgstr "Velg en skrift"
+
+# from: GNOME Settings
+msgid "Power"
+msgstr "Strøm"
+
+# from: Gnumeric
+msgid "Sample"
+msgstr "Eksempel"
+
+# from: GTK 3
+msgid "Save"
+msgstr "Lagre"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Størrelse"
+
+# from: GTK 3
+msgid "State"
+msgstr "Tilstand"
+
+# from: LibreOffice
+msgid "Strikethrough:"
+msgstr "Gjennomstreking"
+
+# from: GTK 3
+msgid "Style:"
+msgstr "Stil:"
+
+# from: GTK 3
+msgid "Subscript"
+msgstr "Subskript"
+
+# from: GTK 3
+msgid "Superscript"
+msgstr "Superskript"
+
+# from: Gnumeric
+msgid "Transpose"
+msgstr "Transponer"
+
+# from: GTK 3
+msgid "Up"
+msgstr "Opp"
+
+# from: GTK 3
+msgid "Value"
+msgstr "Verdi"
+
+# from: GTK 3
+msgid "Width:"
+msgstr "Bredde:"
+
+# from: LibreOffice
+msgid "_Engineering notation"
+msgstr "Teknisk notasjon"
+
+# from: Gnumeric
+msgid "_Offset:"
+msgstr "Avstand:"
+
+# from: LibreOffice
+msgid "centered"
+msgstr "midtstilt"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Double"
+msgstr "Dobbel"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Error"
+msgstr "Feil"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Low"
+msgstr "Lav"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "None"
+msgstr "Ingen"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Single"
+msgstr "Enkel"
+
+# from: Firefox
+msgid "y"
+msgstr "e"

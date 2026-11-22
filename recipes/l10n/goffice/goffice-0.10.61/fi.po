@@ -1,0 +1,342 @@
+# goffice (goffice-0.10.61) in fi: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fi\n"
+
+# from: Gnumeric
+msgid "0"
+msgstr "0"
+
+# from: LibreOffice
+msgid "3_D"
+msgstr "Kolmiulotteinen"
+
+# from: Gnumeric
+msgid "Arrow"
+msgstr "Nuoli"
+
+# from: GTK 3
+msgid "Bold"
+msgstr "Lihavoitu"
+
+# from: Thunderbird
+msgid "Bold italic"
+msgstr "Lihavoitu kursiivi"
+
+# from: Debian Installer
+msgid "Caribbean"
+msgstr "Karibia"
+
+# from: Xfce xfdesktop
+msgid "Centered"
+msgstr "Keskitetty"
+
+# from: Geany
+msgid "Class"
+msgstr "Luokka"
+
+# from: Geany
+msgid "Classes"
+msgstr "Luokat"
+
+# from: GTK 3
+msgid "Color"
+msgstr "Väri"
+
+# from: Geany
+msgid "Color:"
+msgstr "Väri:"
+
+# from: LibreOffice
+msgid "Colors"
+msgstr "Värit"
+
+# from: Gnumeric
+msgid "Contents"
+msgstr "Sisältö"
+
+# from: GTK 3
+msgid "Create"
+msgstr "Luo"
+
+# from: Gnumeric
+msgid "Denominator:"
+msgstr "Nimittäjä:"
+
+# from: Gnumeric
+msgid "Direction:"
+msgstr "Suunta:"
+
+# from: Xfce xfce4-settings
+msgid "Distance:"
+msgstr "Etäisyys:"
+
+# from: GTK 3
+msgid "Down"
+msgstr "Alas"
+
+# from: Gnumeric
+msgid "Duplicate"
+msgstr "Monista"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Black"
+msgstr "Musta"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Bold"
+msgstr "Lihavoitu"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Italic"
+msgstr "Lihavoitu ja kursivoitu"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Oblique"
+msgstr "Lihavoitu kallistettu"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Book"
+msgstr "Kirja"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed"
+msgstr "Tiivis"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold"
+msgstr "Tiivis lihavoitu"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Italic"
+msgstr "Tiivis lihavoitu kursivoitu"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Oblique"
+msgstr "Tiivis lihavoitu kallistettu"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Italic"
+msgstr "Tiivis kursivoitu"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Oblique"
+msgstr "Tiivis kallistettu"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Embossed"
+msgstr "Korkokuva"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Heavy"
+msgstr "Painava"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Italic"
+msgstr "Kursiivi"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Light"
+msgstr "Kevyt"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light Italic"
+msgstr "Laiha kursivoitu"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Medium"
+msgstr "Tavallinen"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Medium Italic"
+msgstr "Normaali kursivoitu"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Normal"
+msgstr "normaali"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Oblique"
+msgstr "Kallistettu"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Regular"
+msgstr "Tavallinen"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Rounded"
+msgstr "Pyöristetty"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Thin"
+msgstr "Ohut"
+
+# from: LibreOffice
+msgid "Gradient"
+msgstr "Liukuvärjäys"
+
+# from: Gnumeric
+msgid "Inside"
+msgstr "Sisällä"
+
+# from: GTK 3
+msgid "Invalid"
+msgstr "Virheellinen"
+
+# from: GTK 3
+msgid "Italic"
+msgstr "Kursiivi"
+
+# from: LibreOffice
+msgid "Mapping"
+msgstr "Korvausosoitus"
+
+# from: GTK 3
+msgid "New"
+msgstr "Uusi"
+
+# from: GTK 3
+msgid "Object"
+msgstr "Objekti"
+
+# from: Gnumeric
+msgid "Outline"
+msgstr "Ulkoviiva"
+
+# from: LibreOffice
+msgid "Outside"
+msgstr "Ulkopuolella"
+
+# from: GTK 3
+msgid "Pick a Font"
+msgstr "Valitse fontti"
+
+# from: Gnumeric
+msgid "Sample"
+msgstr "Otos"
+
+# from: GTK 3
+msgid "Save"
+msgstr "Tallenna"
+
+# from: Gnumeric
+msgid "Separator:"
+msgstr "Erotin:"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Koko"
+
+# from: GTK 3
+msgid "State"
+msgstr "Tila"
+
+# from: LibreOffice
+msgid "Strikethrough:"
+msgstr "Yliviivaus:"
+
+# from: GTK 3
+msgid "Style:"
+msgstr "Tyyli:"
+
+# from: Gnumeric
+msgid "Subscript"
+msgstr "Alaindeksi"
+
+# from: Gnumeric
+msgid "Superscript"
+msgstr "Yläindeksi"
+
+# from: GTK 3
+msgid "Up"
+msgstr "Ylös"
+
+# from: GTK 3
+msgid "Value"
+msgstr "Arvo"
+
+# from: GTK 3
+msgid "Width:"
+msgstr "Leveys:"
+
+# from: Gnumeric
+msgid "_Horizontal"
+msgstr "Vaakataso"
+
+# from: Gnumeric
+msgid "_Offset:"
+msgstr "Poikkeama:"
+
+# from: Gnumeric
+msgid "_Vertical"
+msgstr "Pystytaso"
+
+# from: LibreOffice
+msgid "centered"
+msgstr "keskitetty"
+
+# from: LibreOffice
+msgid "down"
+msgstr "alaspäin"
+
+# from: LibreOffice
+msgid "left"
+msgstr "vasemmalle"
+
+# from: LibreOffice
+msgid "right"
+msgstr "oikealle"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Double"
+msgstr "Kaksink."
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Error"
+msgstr "Virhe"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Low"
+msgstr "Ei kiireellinen"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "None"
+msgstr "Ei mitään"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Single"
+msgstr "Yksink."
+
+# from: LibreOffice
+msgid "up"
+msgstr "ylöspäin"

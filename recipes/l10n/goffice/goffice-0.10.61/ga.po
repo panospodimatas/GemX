@@ -1,0 +1,936 @@
+# goffice (goffice-0.10.61) in ga: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ga\n"
+
+# from: Gnumeric
+msgid "0"
+msgstr "0"
+
+# from: Gnumeric
+msgid "12.5% Grey"
+msgstr "12.5% Liath"
+
+# from: Gnumeric
+msgid "25% Grey"
+msgstr "25% Liath"
+
+# from: LibreOffice
+msgid "3_D"
+msgstr "3T"
+
+# from: Gnumeric
+msgid "50% Grey"
+msgstr "50% Liath"
+
+# from: Gnumeric
+msgid "6.25% Grey"
+msgstr "6.25% Liath"
+
+# from: Gnumeric
+msgid "75% Grey"
+msgstr "75% Liath"
+
+# from: LibreOffice
+msgid "A_ngle:"
+msgstr "Uillinn:"
+
+# from: GNOME Settings
+msgid "Advanced"
+msgstr "Casta"
+
+# from: Debian Installer
+msgid "Africa"
+msgstr "An Afraic"
+
+# from: KDE KIO
+msgid "All Files"
+msgstr "Gach Comhad"
+
+# from: LibreOffice
+msgid "Anchor"
+msgstr "Ancaire"
+
+# from: LibreOffice
+msgid "Anchor:"
+msgstr "Ancaire:"
+
+# from: LibreOffice
+msgid "Arabic"
+msgstr "Araibis"
+
+# from: LibreOffice
+msgid "Arabic (ISO-8859-6)"
+msgstr "Araibis (ISO-8859-6)"
+
+# from: LibreOffice
+msgid "Arabic (Windows-1256)"
+msgstr "Araibis (Windows-1256)"
+
+# from: LibreOffice
+msgid "Area"
+msgstr "Limistéar"
+
+# from: Gnumeric
+msgid "Arrow"
+msgstr "Saighead"
+
+# from: Debian Installer
+msgid "Asia"
+msgstr "An Áise"
+
+# from: LibreOffice
+msgid "Attributes"
+msgstr "Tréithe"
+
+# from: GNOME Settings
+msgid "Automatic"
+msgstr "Uathoibríoch"
+
+# from: GNOME Settings
+msgid "B_rightness:"
+msgstr "Gile:"
+
+# from: KDE Dolphin
+msgid "Background:"
+msgstr "Cúlra: "
+
+# from: LibreOffice
+msgid "Baltic (ISO-8859-4)"
+msgstr "Baltach (ISO-8859-4)"
+
+# from: LibreOffice
+msgid "Baltic (Windows-1257)"
+msgstr "Baltach (Windows-1257)"
+
+# from: GTK 3
+msgid "Bold"
+msgstr "Trom"
+
+# from: Gnumeric
+msgid "Bold italic"
+msgstr "Trom Iodálach"
+
+# from: GTK 3
+msgid "Bottom"
+msgstr "Bun:"
+
+# from: LibreOffice
+msgid "Bottom left"
+msgstr "Bun ar chlé"
+
+# from: LibreOffice
+msgid "Bottom right"
+msgstr "Bun ar dheis"
+
+# from: Debian Installer
+msgid "Caribbean"
+msgstr "Muir Chairib"
+
+# from: Gnumeric
+msgid "Cauchy"
+msgstr "Cauchy"
+
+# from: GTK 3
+msgid "Center"
+msgstr "Láraigh"
+
+# from: LibreOffice
+msgid "Centered"
+msgstr "Láraithe"
+
+# from: LibreOffice
+msgid "Chart"
+msgstr "Cairt"
+
+# from: Debian Installer
+msgid "Chinese"
+msgstr "Síneach"
+
+# from: KDE KIO
+msgid "Class"
+msgstr "Aicme"
+
+# from: Gnumeric
+msgid "Co_lor:"
+msgstr "Dath:"
+
+# from: Gnumeric
+msgid "Colo_r:"
+msgstr "Dath:"
+
+# from: GTK 3
+msgid "Color"
+msgstr "Dath"
+
+# from: Gnumeric
+msgid "Color:"
+msgstr "Dath:"
+
+# from: GNOME Settings
+msgid "Colors"
+msgstr "Dathanna"
+
+# from: LibreOffice
+msgid "Column"
+msgstr "Colún"
+
+# from: GTK 3
+msgid "Column:"
+msgstr "Colún:"
+
+# from: Gnumeric
+msgid "Columns"
+msgstr "Colúin"
+
+# from: LibreOffice
+msgid "Contents"
+msgstr "Ábhar"
+
+# from: LibreOffice
+msgid "Contour"
+msgstr "Comhrian"
+
+# from: LibreOffice
+msgid "Conversion Direction"
+msgstr "Treo an Tiontaithe"
+
+# from: LibreOffice
+msgid "Currency"
+msgstr "Airgeadra"
+
+# from: LibreOffice
+msgid "Custom..."
+msgstr "Saincheaptha..."
+
+# from: LibreOffice
+msgid "Cyrillic"
+msgstr "Coireallach"
+
+# from: LibreOffice
+msgid "Cyrillic (ISO-8859-5)"
+msgstr "Coireallach (ISO-8859-5)"
+
+# from: LibreOffice
+msgid "Cyrillic (KOI8-R)"
+msgstr "Coireallach (KOI8-R)"
+
+# from: LibreOffice
+msgid "Cyrillic (Windows-1251)"
+msgstr "Coireallach (Windows-1251)"
+
+# from: GNOME Shell
+msgid "Dash"
+msgstr "Deais"
+
+# from: LibreOffice
+msgid "Deci_mal places:"
+msgstr "Ionaid deachúlacha:"
+
+# from: KDE Frameworks
+msgid "Description"
+msgstr "Cur Síos"
+
+# from: KDE KIO
+msgid "Details"
+msgstr "Mionsonraí"
+
+# from: Gnumeric
+msgid "Direction:"
+msgstr "Treoshuiomh:"
+
+# from: LibreOffice
+msgid "Distance:"
+msgstr "Fad:"
+
+# from: KDE Dolphin
+msgid "Document"
+msgstr "Cáipéis"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Ponc"
+
+# from: GTK 3
+msgid "Down"
+msgstr "Down"
+
+# from: GTK 3
+msgid "End"
+msgstr "End"
+
+# from: Gnumeric
+msgid "Exponential"
+msgstr "Exponential"
+
+# from: LibreOffice
+msgid "FALSE"
+msgstr "FALSE"
+
+# from: GTK 3
+msgid "Fill"
+msgstr "Líon"
+
+# from: Gnumeric
+msgid "Font style:"
+msgstr "Stíl Clófhoireann:"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Black"
+msgstr "Dubh"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Bold"
+msgstr "Trom"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Italic"
+msgstr "Iodálach Trom"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Oblique"
+msgstr "Trom Fiar"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Book"
+msgstr "Leabhar"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed"
+msgstr "Comhdhlúite"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold"
+msgstr "Comhdhlúite Trom"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Italic"
+msgstr "Comhdhlúite Trom Iodálach"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Oblique"
+msgstr "Comhdhlúite Trom Fiar"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Italic"
+msgstr "Comhdhlúite Iodálach"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Oblique"
+msgstr "Comhdhlúite Fiar"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Embossed"
+msgstr "Cabhartha"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Italic"
+msgstr "Cló Iodálach"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light"
+msgstr "Éadrom"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light Italic"
+msgstr "Cló Iodálach Éadrom"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Medium"
+msgstr "Measartha"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Medium Italic"
+msgstr "Iodálach Meánach"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Normal"
+msgstr "Gnáth"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Oblique"
+msgstr "Fiar"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Regular"
+msgstr "Gnách"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Rounded"
+msgstr "Cruinn"
+
+# from: LibreOffice
+msgid "Fraction"
+msgstr "Codán"
+
+# from: LibreOffice
+msgid "Gradient"
+msgstr "Grádán"
+
+# from: LibreOffice
+msgid "Greek"
+msgstr "Gréigis"
+
+# from: LibreOffice
+msgid "Greek (ISO-8859-7)"
+msgstr "Gréigis (ISO-8859-7)"
+
+# from: LibreOffice
+msgid "Greek (Windows-1253)"
+msgstr "Gréigis (Windows-1253)"
+
+# from: LibreOffice
+msgid "Hebrew"
+msgstr "Eabhrais"
+
+# from: LibreOffice
+msgid "Hebrew (Windows-1255)"
+msgstr "Eabhrais (Windows-1255)"
+
+# from: LibreOffice
+msgid "Horizontal"
+msgstr "Cothrománach"
+
+# from: Gnumeric
+msgid "ID"
+msgstr "CA"
+
+# from: LibreOffice
+msgid "I_nside"
+msgstr "Istigh"
+
+# from: KDE Dolphin
+msgid "Image"
+msgstr "Íomhá"
+
+# from: LibreOffice
+msgid "Images"
+msgstr "Íomhánna"
+
+# from: GTK 3
+msgid "Index"
+msgstr "Innéacs"
+
+# from: LibreOffice
+msgid "Inside"
+msgstr "Istigh"
+
+# from: GTK 3
+msgid "Invalid"
+msgstr "Neamhbhailí"
+
+# from: GTK 3
+msgid "Italic"
+msgstr "Cló Iodálach"
+
+# from: LibreOffice
+msgid "Japanese"
+msgstr "Seapáinis"
+
+# from: LibreOffice
+msgid "Japanese (EUC-JP)"
+msgstr "Seapáinis (EUC-JP)"
+
+# from: LibreOffice
+msgid "Japanese (ISO-2022-JP)"
+msgstr "Seapáinis (ISO-2022-JP)"
+
+# from: Debian Installer
+msgid "Korean"
+msgstr "Cóiréach"
+
+# from: LibreOffice
+msgid "Korean (EUC-KR)"
+msgstr "Cóiréis (EUC-KR)"
+
+# from: LibreOffice
+msgid "Korean (ISO-2022-KR)"
+msgstr "Cóiréis (ISO-2022-KR)"
+
+# from: LibreOffice
+msgid "Label"
+msgstr "Lipéad"
+
+# from: GTK 3
+msgid "Left"
+msgstr "Left"
+
+# from: LibreOffice
+msgid "Legend"
+msgstr "Eochair eolais"
+
+# from: LibreOffice
+msgid "Linear"
+msgstr "Líneach"
+
+# from: LibreOffice
+msgid "Locale: "
+msgstr "Logán:"
+
+# from: GTK 3
+msgid "Location"
+msgstr "Suíomh"
+
+# from: Gnumeric
+msgid "M_aximum"
+msgstr "Uasluach"
+
+# from: Gnumeric
+msgid "M_inimum"
+msgstr "Íosluach"
+
+# from: LibreOffice
+msgid "Magenta"
+msgstr "Maigeanta"
+
+# from: Gnumeric
+msgid "Manual"
+msgstr "De Láimh"
+
+# from: LibreOffice
+msgid "Mapping"
+msgstr "Mapáil"
+
+# from: Gnumeric
+msgid "Max"
+msgstr "Uasta"
+
+# from: Gnumeric
+msgid "Min"
+msgstr "Íosta"
+
+# from: GNOME Settings
+msgid "Model"
+msgstr "Samhail"
+
+# from: Gnumeric
+msgid "Move"
+msgstr "Bog"
+
+# from: LibreOffice
+msgid "Negative"
+msgstr "Diúltach"
+
+# from: GTK 3
+msgid "New"
+msgstr "Nua"
+
+# from: Debian Installer
+msgid "North America"
+msgstr "Meiriceá Thuaidh"
+
+# from: LibreOffice
+msgid "Number of columns"
+msgstr "Líon na gcolún"
+
+# from: LibreOffice
+msgid "O_utside"
+msgstr "Amuigh"
+
+# from: LibreOffice
+msgid "Object"
+msgstr "Réad"
+
+# from: LibreOffice
+msgid "Order:"
+msgstr "Ordú:"
+
+# from: KDE Frameworks
+msgid "Orientation"
+msgstr "Treoshuíomh"
+
+# from: LibreOffice
+msgid "Outline"
+msgstr "Imlíne"
+
+# from: LibreOffice
+msgid "Outside"
+msgstr "Amuigh"
+
+# from: LibreOffice
+msgid "Overwrite"
+msgstr "Forscríobh"
+
+# from: LibreOffice
+msgid "Padding:"
+msgstr "Líníocht:"
+
+# from: Gnumeric
+msgid "Path"
+msgstr "Conair"
+
+# from: Gnumeric
+msgid "Pattern"
+msgstr "Patrún"
+
+# from: LibreOffice
+msgid "Percent"
+msgstr "Céatadán"
+
+# from: GTK 3
+msgid "Pick a Font"
+msgstr "Roghnaigh Cló"
+
+# from: LibreOffice
+msgid "Position"
+msgstr "Seasamh"
+
+# from: GNOME Settings
+msgid "Power"
+msgstr "Cumhacht"
+
+# from: GTK 3
+msgid "Properties"
+msgstr "Airíonna"
+
+# from: LibreOffice
+msgid "Radius"
+msgstr "Ga"
+
+# from: LibreOffice
+msgid "Relative"
+msgstr "Gaolmhar"
+
+# from: LibreOffice
+msgid "Resolution:"
+msgstr "Taifeach:"
+
+# from: GTK 3
+msgid "Right"
+msgstr "Right"
+
+# from: LibreOffice
+msgid "Rotation"
+msgstr "Rothlú"
+
+# from: LibreOffice
+msgid "Rows"
+msgstr "Rónna"
+
+# from: Gnumeric
+msgid "Sample"
+msgstr "Sampla"
+
+# from: GTK 3
+msgid "Save"
+msgstr "Sábháil"
+
+# from: LibreOffice
+msgid "Save as"
+msgstr "Sábháil mar"
+
+# from: GNOME Settings
+msgid "Scale"
+msgstr "Scálaigh"
+
+# from: LibreOffice
+msgid "Scientific"
+msgstr "Eolaíoch"
+
+# from: LibreOffice
+msgid "Scope"
+msgstr "Scóip"
+
+# from: KDE Frameworks
+msgid "Settings"
+msgstr "Socruithe"
+
+# from: LibreOffice
+msgid "Shape"
+msgstr "Cruth"
+
+# from: KDE KIO
+msgid "Size"
+msgstr "Méid"
+
+# from: KDE KIO
+msgid "Skip"
+msgstr "Ná bac leis"
+
+# from: GNOME Settings
+msgid "Span"
+msgstr "Réisigh"
+
+# from: GTK 3
+msgid "St_yle:"
+msgstr "Stíl:"
+
+# from: GTK 3
+msgid "Start"
+msgstr "Tosaigh"
+
+# from: LibreOffice
+msgid "State"
+msgstr "Stát"
+
+# from: LibreOffice
+msgid "Steps"
+msgstr "Céimeanna"
+
+# from: LibreOffice
+msgid "Strikethrough:"
+msgstr "Líne tríd:"
+
+# from: GTK 3
+msgid "Style:"
+msgstr "Stíl:"
+
+# from: LibreOffice
+msgid "Subscript"
+msgstr "Foscript"
+
+# from: LibreOffice
+msgid "Superscript"
+msgstr "Forscript"
+
+# from: LibreOffice
+msgid "Sur_face"
+msgstr "Dromchla"
+
+# from: LibreOffice
+msgid "Surface"
+msgstr "Dromchla"
+
+# from: LibreOffice
+msgid "TRUE"
+msgstr "TRUE"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Téama"
+
+# from: GTK 3
+msgid "Top"
+msgstr "Barr:"
+
+# from: LibreOffice
+msgid "Top left"
+msgstr "Barr ar chlé"
+
+# from: LibreOffice
+msgid "Top right"
+msgstr "Barr ar dheis"
+
+# from: LibreOffice
+msgid "Turkish"
+msgstr "Tuircis"
+
+# from: LibreOffice
+msgid "Turkish (ISO-8859-9)"
+msgstr "Tuircis (ISO-8859-9)"
+
+# from: LibreOffice
+msgid "Turkish (Windows-1254)"
+msgstr "Tuircis (Windows-1254)"
+
+# from: Gnumeric
+msgid "Type"
+msgstr "Cineál"
+
+# from: GTK 3
+msgid "Up"
+msgstr "Up"
+
+# from: LibreOffice
+msgid "User Defined"
+msgstr "Sainmhínithe ag an Úsáideoir"
+
+# from: Gnumeric
+msgid "Value"
+msgstr "Luach"
+
+# from: LibreOffice
+msgid "Vertical"
+msgstr "Ingearach"
+
+# from: LibreOffice
+msgid "Vietnamese"
+msgstr "Vítneamais"
+
+# from: LibreOffice
+msgid "Vietnamese (Windows-1258)"
+msgstr "Vítneamais (Windows-1258)"
+
+# from: Gnumeric
+msgid "View"
+msgstr "Amharc"
+
+# from: Gnumeric
+msgid "Weibull"
+msgstr "Weibull"
+
+# from: LibreOffice
+msgid "Western"
+msgstr "Thiar"
+
+# from: GTK 3
+msgid "Width:"
+msgstr "Leithead:"
+
+# from: Firefox
+msgid "Z"
+msgstr "Z"
+
+# from: LibreOffice
+msgid "_Alignment:"
+msgstr "Ailíniú:"
+
+# from: LibreOffice
+msgid "_Cross"
+msgstr "Cros"
+
+# from: LibreOffice
+msgid "_Engineering notation"
+msgstr "Nodaireacht na hinnealtóireachta"
+
+# from: Gnumeric
+msgid "_File type:"
+msgstr "Cineál comhaid:"
+
+# from: LibreOffice
+msgid "_Fill:"
+msgstr "Líon:"
+
+# from: GTK 3
+msgid "_Height:"
+msgstr "Airde:"
+
+# from: LibreOffice
+msgid "_Horizontal"
+msgstr "Cothrománach"
+
+# from: GTK 3
+msgid "_Insert"
+msgstr "Insert"
+
+# from: LibreOffice
+msgid "_Inside"
+msgstr "Istigh"
+
+# from: GTK 3
+msgid "_Low"
+msgstr "Íseal"
+
+# from: LibreOffice
+msgid "_Outside"
+msgstr "Amuigh"
+
+# from: LibreOffice
+msgid "_Position:"
+msgstr "Ionad:"
+
+# from: LibreOffice
+msgid "_Rotation:"
+msgstr "Rothlú:"
+
+# from: LibreOffice
+msgid "_Vertical"
+msgstr "Ingearach"
+
+# from: GTK 3
+msgid "_Width:"
+msgstr "Leithead:"
+
+# from: LibreOffice
+msgid "_X:"
+msgstr "X:"
+
+# from: LibreOffice
+msgid "_Y:"
+msgstr "Y:"
+
+# from: LibreOffice
+msgid "centered"
+msgstr "láraithe"
+
+# from: LibreOffice
+msgid "down"
+msgstr "síos"
+
+# from: LibreOffice
+msgid "left"
+msgstr "ar chlé"
+
+# from: Debian Installer
+msgid "no"
+msgstr "níl"
+
+# from: GNOME Settings
+msgid "page 3"
+msgstr "leathanach 3"
+
+# from: LibreOffice
+msgid "points"
+msgstr "pointe"
+
+# from: LibreOffice
+msgid "right"
+msgstr "ar dheis"
+
+# from: LibreOffice
+msgctxt "underline"
+msgid "Double"
+msgstr "Dúbailte"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Error"
+msgstr "Earráid"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Low"
+msgstr "Íseal"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "None"
+msgstr "Neamhní"
+
+# from: LibreOffice
+msgctxt "underline"
+msgid "Single"
+msgstr "Singil"
+
+# from: LibreOffice
+msgid "up"
+msgstr "suas"
+
+# from: KDE KIO
+msgid "x"
+msgstr "r"
+
+# from: Firefox
+msgid "y"
+msgstr "L"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "tá"
+
+# from: LibreOffice
+msgid "°"
+msgstr "°"

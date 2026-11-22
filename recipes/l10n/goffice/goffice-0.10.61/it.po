@@ -1,0 +1,657 @@
+# goffice (goffice-0.10.61) in it: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+
+# from: Gnumeric
+msgid "%s to %s"
+msgstr "%s a %s"
+
+# from: Gnumeric
+msgid "0"
+msgstr "0"
+
+# from: Gnumeric
+msgid "12.5% Grey"
+msgstr "Grigio 12,5%"
+
+# from: Gnumeric
+msgid "25% Grey"
+msgstr "Grigio 25%"
+
+# from: LibreOffice
+msgid "3_D"
+msgstr "3D"
+
+# from: Gnumeric
+msgid "50% Grey"
+msgstr "Grigio 50%"
+
+# from: Gnumeric
+msgid "6.25% Grey"
+msgstr "Grigio 6,25%"
+
+# from: Gnumeric
+msgid "75% Grey"
+msgstr "Grigio 75%"
+
+# from: GTK 3
+msgid "Advanced"
+msgstr "Avanzate"
+
+# from: LibreOffice
+msgid "Anchor"
+msgstr "Ancoraggio"
+
+# from: Gnumeric
+msgid "Arrow"
+msgstr "Freccia"
+
+# from: LibreOffice
+msgid "Attributes"
+msgstr "Attributi"
+
+# from: LibreOffice
+msgid "B_rightness:"
+msgstr "Luminosità:"
+
+# from: GTK 3
+msgid "Bold"
+msgstr "Grassetto"
+
+# from: Gnumeric
+msgid "Bold italic"
+msgstr "Grassetto corsivo"
+
+# from: GTK 3
+msgid "Both"
+msgstr "Entrambe"
+
+# from: GTK 3
+msgid "Bottom"
+msgstr "Basso"
+
+# from: LibreOffice
+msgid "Bottom left"
+msgstr "A sinistra in basso"
+
+# from: LibreOffice
+msgid "Bottom right"
+msgstr "A destra in basso"
+
+# from: Debian Installer
+msgid "Caribbean"
+msgstr "Caraibi"
+
+# from: Gnumeric
+msgid "Cauchy"
+msgstr "Cauchy"
+
+# from: Xfce xfdesktop
+msgid "Centered"
+msgstr "Centrata"
+
+# from: Geany
+msgid "Class"
+msgstr "Classe"
+
+# from: Geany
+msgid "Classes"
+msgstr "Classi"
+
+# from: GTK 3
+msgid "Color"
+msgstr "Colore"
+
+# from: Geany
+msgid "Color:"
+msgstr "Colore:"
+
+# from: LibreOffice
+msgid "Colors"
+msgstr "Colori"
+
+# from: GTK 3
+msgid "Column:"
+msgstr "Colonna:"
+
+# from: Gnumeric
+msgid "Columns"
+msgstr "Colonne"
+
+# from: Gnumeric
+msgid "Contents"
+msgstr "Sommario"
+
+# from: GTK 3
+msgid "Create"
+msgstr "Crea"
+
+# from: GTK 3
+msgid "Cumulative"
+msgstr "Cumulativo"
+
+# from: LibreOffice
+msgid "Custom..."
+msgstr "Personalizzata..."
+
+# from: Gnumeric
+msgid "Description"
+msgstr "Descrizione"
+
+# from: Gnumeric
+msgid "Direction:"
+msgstr "Direzione:"
+
+# from: Xfce xfce4-settings
+msgid "Distance:"
+msgstr "Distanza:"
+
+# from: Gnumeric
+msgid "Distribution:"
+msgstr "Distribuzione:"
+
+# from: GTK 3
+msgid "Document"
+msgstr "Documento"
+
+# from: GTK 3
+msgid "Down"
+msgstr "Giù"
+
+# from: Gnumeric
+msgid "Duplicate"
+msgstr "Duplica"
+
+# from: GNOME Settings
+msgid "Edge"
+msgstr "Sul bordo"
+
+# from: Gnumeric
+msgid "Font style:"
+msgstr "Stile del carattere:"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Black"
+msgstr "Nero"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Bold"
+msgstr "Grassetto"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Italic"
+msgstr "Corsivo Grassetto"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Oblique"
+msgstr "Grassetto Obliquo"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Book"
+msgstr "Book"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed"
+msgstr "Condensed"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold"
+msgstr "Condensed Grassetto"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Italic"
+msgstr "Condensed Grassetto Corsivo"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Oblique"
+msgstr "Condensed Grassetto Obliquo"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Italic"
+msgstr "Condensed Corsivo"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Oblique"
+msgstr "Condensed Obliquo"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Embossed"
+msgstr "In rilievo"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Italic"
+msgstr "Corsivo"
+
+# from: Xfce xfce4-settings
+msgctxt "FontFace"
+msgid "Light"
+msgstr "Chiaro"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light Italic"
+msgstr "Corsivo light"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Medium"
+msgstr "Media"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Medium Italic"
+msgstr "Corsivo medio"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Normal"
+msgstr "Normale"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Oblique"
+msgstr "Obliquo"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Regular"
+msgstr "Normale"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Rounded"
+msgstr "Arrotondato"
+
+# from: GNOME Settings
+msgctxt "FontFace"
+msgid "Thin"
+msgstr "Sottile"
+
+# from: LibreOffice
+msgid "Gradient"
+msgstr "Sfumatura"
+
+# from: Gnumeric
+msgid "Histogram"
+msgstr "Istogramma"
+
+# from: GTK 3
+msgid "Horizontal"
+msgstr "Orizzontale"
+
+# from: GTK 3
+msgid "ID"
+msgstr "ID"
+
+# from: GTK 3
+msgid "Image"
+msgstr "Immagine"
+
+# from: GTK 3
+msgid "Index"
+msgstr "Indice"
+
+# from: Gnumeric
+msgid "Inside"
+msgstr "Dentro"
+
+# from: GTK 3
+msgid "Invalid"
+msgstr "Non valido"
+
+# from: GTK 3
+msgid "Italic"
+msgstr "Corsivo"
+
+# from: GTK 3
+msgid "Layout"
+msgstr "Impaginazione"
+
+# from: GTK 3
+msgid "Left"
+msgstr "Sinistra"
+
+# from: GTK 3
+msgid "Location"
+msgstr "Posizione"
+
+# from: Gnumeric
+msgid "Lognormal"
+msgstr "Lognormale"
+
+# from: Gnumeric
+msgid "Manual"
+msgstr "Manuale"
+
+# from: LibreOffice
+msgid "Mapping"
+msgstr "Mappatura"
+
+# from: Gnumeric
+msgid "Max"
+msgstr "Max"
+
+# from: Gnumeric
+msgid "Min"
+msgstr "Min"
+
+# from: Gnumeric
+msgid "Model"
+msgstr "Modello"
+
+# from: GTK 3
+msgid "Move"
+msgstr "Sposta"
+
+# from: LibreOffice
+msgid "Negative"
+msgstr "Negativo"
+
+# from: GTK 3
+msgid "New"
+msgstr "Nuovo"
+
+# from: Xfce exo
+msgid "Number of columns"
+msgstr "Numero di colonne"
+
+# from: GTK 3
+msgid "Object"
+msgstr "Oggetto"
+
+# from: LibreOffice
+msgid "Order:"
+msgstr "Ordine:"
+
+# from: Gnumeric
+msgid "Outline"
+msgstr "Cornice"
+
+# from: LibreOffice
+msgid "Outside"
+msgstr "Esterno"
+
+# from: Geany
+msgid "Overwrite"
+msgstr "Sovrascrivi"
+
+# from: LibreOffice
+msgid "Padding:"
+msgstr "Spaziatura interna:"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Percorso"
+
+# from: Gnumeric
+msgid "Pattern"
+msgstr "Motivo"
+
+# from: LibreOffice
+msgid "Percent"
+msgstr "Percentuale"
+
+# from: GTK 3
+msgid "Pick a Font"
+msgstr "Selezione tipo di carattere"
+
+# from: GNOME Settings
+msgid "Power"
+msgstr "Energia"
+
+# from: LibreOffice
+msgid "Radius"
+msgstr "Raggio"
+
+# from: LibreOffice
+msgid "Relative"
+msgstr "Relativo"
+
+# from: Xfce xfce4-settings
+msgid "Resolution:"
+msgstr "Risoluzione:"
+
+# from: GTK 3
+msgid "Right"
+msgstr "Destra"
+
+# from: LibreOffice
+msgid "Rotation"
+msgstr "Rotazione"
+
+# from: Gnumeric
+msgid "Rows"
+msgstr "Righe"
+
+# from: Gnumeric
+msgid "Sample"
+msgstr "Campione"
+
+# from: GTK 3
+msgid "Save"
+msgstr "Salva"
+
+# from: LibreOffice
+msgid "Scope"
+msgstr "Ambito"
+
+# from: GTK 3
+msgid "Self"
+msgstr "Proprio"
+
+# from: Gnumeric
+msgid "Separator:"
+msgstr "Delimitatore:"
+
+# from: LibreOffice
+msgid "Shape"
+msgstr "Forma"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Dimensione"
+
+# from: GNOME Shell
+msgid "Skip"
+msgstr "Ignora"
+
+# from: GTK 3
+msgid "State"
+msgstr "Stato"
+
+# from: GTK 3
+msgid "Statistics"
+msgstr "Statistiche"
+
+# from: Geany
+msgid "Steps"
+msgstr "Passi"
+
+# from: LibreOffice
+msgid "Strikethrough:"
+msgstr "Barrato:"
+
+# from: GTK 3
+msgid "Style:"
+msgstr "Stile:"
+
+# from: GTK 3
+msgid "Subscript"
+msgstr "Pedice"
+
+# from: GTK 3
+msgid "Superscript"
+msgstr "Apice"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Tema"
+
+# from: Xfce xfce4-settings
+msgid "Theme:"
+msgstr "Tema:"
+
+# from: GTK 3
+msgid "Top"
+msgstr "Alto"
+
+# from: LibreOffice
+msgid "Top left"
+msgstr "A sinistra in alto"
+
+# from: LibreOffice
+msgid "Top right"
+msgstr "A destra in alto"
+
+# from: Gnumeric
+msgid "Transpose"
+msgstr "Trasponi"
+
+# from: GTK 3
+msgid "Type"
+msgstr "Tipo"
+
+# from: Gnumeric
+msgid "Underline:"
+msgstr "Sottolinea:"
+
+# from: Gnumeric
+msgid "Uniform"
+msgstr "Uniforme"
+
+# from: GTK 3
+msgid "Up"
+msgstr "Su"
+
+# from: GTK 3
+msgid "Value"
+msgstr "Valore"
+
+# from: GTK 3
+msgid "Vertical"
+msgstr "Verticale"
+
+# from: Geany
+msgid "View"
+msgstr "Visualizza"
+
+# from: GTK 3
+msgid "Width:"
+msgstr "Larghezza:"
+
+# from: GTK 3
+msgid "_Cumulative"
+msgstr "Cumulativo"
+
+# from: LibreOffice
+msgid "_Engineering notation"
+msgstr "Notazione ingegneristica"
+
+# from: Gnumeric
+msgid "_File type:"
+msgstr "Tipo di file:"
+
+# from: LibreOffice
+msgid "_Fill:"
+msgstr "Riempimento:"
+
+# from: GTK 3
+msgid "_Horizontal"
+msgstr "Orizzontale"
+
+# from: GTK 3
+msgid "_Layout"
+msgstr "Impaginazione"
+
+# from: Gnumeric
+msgid "_Period:"
+msgstr "Periodo:"
+
+# from: Xfce xfce4-settings
+msgid "_Rotation:"
+msgstr "Rotazione:"
+
+# from: GTK 3
+msgid "_Vertical"
+msgstr "Verticale"
+
+# from: LibreOffice
+msgid "centered"
+msgstr "centrato"
+
+# from: LibreOffice
+msgid "down"
+msgstr "verso il basso"
+
+# from: LibreOffice
+msgid "left"
+msgstr "verso sinistra"
+
+# from: Debian Installer
+msgid "no"
+msgstr "no"
+
+# from: LibreOffice
+msgid "points"
+msgstr "punti"
+
+# from: LibreOffice
+msgid "right"
+msgstr "verso destra"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Double"
+msgstr "Doppio"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Error"
+msgstr "Errore"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Low"
+msgstr "Bassa"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "None"
+msgstr "Nessuno"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Single"
+msgstr "Singolo"
+
+# from: LibreOffice
+msgid "up"
+msgstr "verso l'alto"
+
+# from: Firefox
+msgid "y"
+msgstr "a"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "sì"
+
+# from: LibreOffice
+msgid "°"
+msgstr "°"

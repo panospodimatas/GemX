@@ -1,0 +1,42 @@
+# goffice (goffice-0.10.61) in lt: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lt\n"
+
+# from: Gnumeric
+msgid "Arrow"
+msgstr "Rodyklė"
+
+# from: GTK 3
+msgid "Bold"
+msgstr "Pusjuodis"
+
+# from: Thunderbird
+msgid "Bold italic"
+msgstr "Pusjuodis kursyvas"
+
+# from: Xfce xfce4-settings
+msgid "Distance:"
+msgstr "Atstumas:"
+
+# from: GTK 3
+msgid "Down"
+msgstr "Žemyn"
+
+# from: KDE Frameworks
+msgid "Font style:"
+msgstr "Šrifto stilius:"
+
+# from: GTK 3
+msgid "Italic"
+msgstr "Kursyvas"
+
+# from: GTK 3
+msgid "State"
+msgstr "Būsena"
+
+# from: GTK 3
+msgid "Up"
+msgstr "Aukštyn"

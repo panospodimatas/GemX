@@ -1,0 +1,1077 @@
+# goffice (goffice-0.10.61) in ro: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+# from: Gnumeric
+msgid "0"
+msgstr "0"
+
+# from: LibreOffice
+msgid "3_D"
+msgstr "3D"
+
+# from: LibreOffice
+msgid "A_ngle:"
+msgstr "Unghi:"
+
+# from: GTK 3
+msgid "Advanced"
+msgstr "Avansat"
+
+# from: Debian Installer
+msgid "Africa"
+msgstr "Africa"
+
+# from: Xfce thunar
+msgid "All Files"
+msgstr "Toate fișierele"
+
+# from: LibreOffice
+msgid "Anchor"
+msgstr "Ancoră"
+
+# from: LibreOffice
+msgid "Anchor:"
+msgstr "Ancoră:"
+
+# from: GTK 3
+msgid "Arabic"
+msgstr "Arabă"
+
+# from: LibreOffice
+msgid "Arabic (ISO-8859-6)"
+msgstr "Arabă (ISO-8859-6)"
+
+# from: LibreOffice
+msgid "Arabic (Windows-1256)"
+msgstr "Arabă (Windows-1256)"
+
+# from: LibreOffice
+msgid "Area"
+msgstr "Suprafață"
+
+# from: Gnumeric
+msgid "Areas"
+msgstr "Zone"
+
+# from: Gnumeric
+msgid "Arrow"
+msgstr "Săgeată"
+
+# from: Debian Installer
+msgid "Asia"
+msgstr "Asia"
+
+# from: LibreOffice
+msgid "Attributes"
+msgstr "Atribute"
+
+# from: LibreOffice
+msgid "B_rightness:"
+msgstr "Luminozitate:"
+
+# from: Geany
+msgid "Baltic"
+msgstr "Baltică"
+
+# from: LibreOffice
+msgid "Baltic (ISO-8859-4)"
+msgstr "Baltică (ISO-8859-4)"
+
+# from: LibreOffice
+msgid "Baltic (Windows-1257)"
+msgstr "Baltică (Windows-1257)"
+
+# from: GTK 3
+msgid "Black"
+msgstr "Negru"
+
+# from: GTK 3
+msgid "Blue"
+msgstr "Albastru"
+
+# from: GTK 3
+msgid "Bold"
+msgstr "Aldin"
+
+# from: GTK 3
+msgid "Both"
+msgstr "Ambele"
+
+# from: GTK 3
+msgid "Bottom"
+msgstr "Jos de tot"
+
+# from: LibreOffice
+msgid "Bottom left"
+msgstr "Stânga jos"
+
+# from: LibreOffice
+msgid "Bottom right"
+msgstr "Dreapta jos"
+
+# from: GTK 3
+msgid "Bubble"
+msgstr "Sferă"
+
+# from: Debian Installer
+msgid "Caribbean"
+msgstr "Caraibe"
+
+# from: GTK 3
+msgid "Center"
+msgstr "Centru"
+
+# from: Xfce xfdesktop
+msgid "Centered"
+msgstr "Centrată"
+
+# from: Geany
+msgid "Central European"
+msgstr "Central europeană"
+
+# from: LibreOffice
+msgid "Chart"
+msgstr "Diagramă"
+
+# from: Debian Installer
+msgid "Chinese"
+msgstr "Chineză"
+
+# from: Geany
+msgid "Class"
+msgstr "Clasă"
+
+# from: Geany
+msgid "Classes"
+msgstr "Clase"
+
+# from: Xfce xfdesktop
+msgid "Co_lor:"
+msgstr "Culoare:"
+
+# from: Xfce xfdesktop
+msgid "Colo_r:"
+msgstr "Culoare:"
+
+# from: GTK 3
+msgid "Color"
+msgstr "Culoare"
+
+# from: Xfce xfdesktop
+msgid "Color:"
+msgstr "Culoare:"
+
+# from: LibreOffice
+msgid "Colors"
+msgstr "Culori"
+
+# from: Gnumeric
+msgid "Column"
+msgstr "Coloană"
+
+# from: GTK 3
+msgid "Column:"
+msgstr "Coloană:"
+
+# from: Gnumeric
+msgid "Columns"
+msgstr "Coloane"
+
+# from: Xfce thunar
+msgid "Contents"
+msgstr "Conținut"
+
+# from: LibreOffice
+msgid "Contour"
+msgstr "Contur"
+
+# from: LibreOffice
+msgid "Conversion Direction"
+msgstr "Direcția traducerii"
+
+# from: GTK 3
+msgid "Create"
+msgstr "Creează"
+
+# from: GTK 3
+msgid "Cumulative"
+msgstr "Cumulativ"
+
+# from: LibreOffice
+msgid "Currency"
+msgstr "Monedă"
+
+# from: LibreOffice
+msgid "Custom..."
+msgstr "Personalizat..."
+
+# from: LibreOffice
+msgid "Cyan"
+msgstr "Cyan"
+
+# from: GTK 3
+msgid "Cyrillic"
+msgstr "Chirilic"
+
+# from: LibreOffice
+msgid "Cyrillic (ISO-8859-5)"
+msgstr "Chirilică (ISO-8859-5)"
+
+# from: LibreOffice
+msgid "Cyrillic (KOI8-R)"
+msgstr "Chirilică (KOI8-R)"
+
+# from: LibreOffice
+msgid "Cyrillic (Windows-1251)"
+msgstr "Chirilică (Windows-1251)"
+
+# from: GNOME Shell
+msgid "Dash"
+msgstr "Preferate"
+
+# from: GTK 3
+msgid "Data"
+msgstr "Date"
+
+# from: GTK 3
+msgid "Default"
+msgstr "Implicit"
+
+# from: Gnumeric
+msgid "Description"
+msgstr "Descriere"
+
+# from: GNOME Settings
+msgid "Details"
+msgstr "Detalii"
+
+# from: LibreOffice
+msgid "Direction:"
+msgstr "Direcție:"
+
+# from: Xfce xfce4-settings
+msgid "Dis_play:"
+msgstr "Ecran:"
+
+# from: Xfce xfce4-settings
+msgid "Distance:"
+msgstr "Distanță:"
+
+# from: Gnumeric
+msgid "Distribution:"
+msgstr "Distribuție:"
+
+# from: GTK 3
+msgid "Document"
+msgstr "Document"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Punct"
+
+# from: GTK 3
+msgid "Down"
+msgstr "Jos"
+
+# from: Gnumeric
+msgid "Duplicate"
+msgstr "Duplică"
+
+# from: GNOME Settings
+msgid "Edge"
+msgstr "Margine"
+
+# from: GTK 3
+msgid "End"
+msgstr "End"
+
+# from: GTK 3
+msgid "Fill"
+msgstr "Umple"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Black"
+msgstr "Negru"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Bold"
+msgstr "Aldin"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Italic"
+msgstr "Bold/Aldin/Îngroșat Italic/Cursiv/Înclinat"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Oblique"
+msgstr "Aldin oblic"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Book"
+msgstr "Carte"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed"
+msgstr "Condensată"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold"
+msgstr "Condensată și aldin"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Italic"
+msgstr "Condensată bold/aldin/îngroșat italic/cursiv/înclinat"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Oblique"
+msgstr "Condensată aldin oblic"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Italic"
+msgstr "Condensată și italic/cursiv/înclinat"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Oblique"
+msgstr "Condensată și oblică"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Embossed"
+msgstr "În relief"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Italic"
+msgstr "Cursiv"
+
+# from: Xfce xfce4-settings
+msgctxt "FontFace"
+msgid "Light"
+msgstr "Luminoasă"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light Italic"
+msgstr "Cursiv subțire"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Medium"
+msgstr "Medie"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Medium Italic"
+msgstr "Italic/Cursiv/Înclinat mediu"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Normal"
+msgstr "Normal"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Oblique"
+msgstr "Oblic"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Regular"
+msgstr "Normal"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Rounded"
+msgstr "Rotunjit"
+
+# from: GNOME Settings
+msgctxt "FontFace"
+msgid "Thin"
+msgstr "Subțire"
+
+# from: LibreOffice
+msgid "Fraction"
+msgstr "Fracție"
+
+# from: LibreOffice
+msgid "Gradient"
+msgstr "Gradient (Degradeu)"
+
+# from: GTK 3
+msgid "Greek"
+msgstr "Greacă"
+
+# from: LibreOffice
+msgid "Greek (ISO-8859-7)"
+msgstr "Greacă (ISO-8859-7)"
+
+# from: LibreOffice
+msgid "Greek (Windows-1253)"
+msgstr "Greacă (Windows-1253)"
+
+# from: GTK 3
+msgid "Green"
+msgstr "Verde"
+
+# from: GTK 3
+msgid "Hebrew"
+msgstr "Ebraică"
+
+# from: LibreOffice
+msgid "Hebrew (Windows-1255)"
+msgstr "Ebraică (Windows-1255)"
+
+# from: GNOME libadwaita
+msgid "Height"
+msgstr "Înălțime"
+
+# from: GTK 3
+msgid "Horizontal"
+msgstr "Orizontal"
+
+# from: GTK 3
+msgid "ID"
+msgstr "ID"
+
+# from: Gnumeric
+msgid "I_nside"
+msgstr "Interior"
+
+# from: GTK 3
+msgid "Image"
+msgstr "Imagine"
+
+# from: LibreOffice
+msgid "Images"
+msgstr "Imagini"
+
+# from: GTK 3
+msgid "Index"
+msgstr "Index"
+
+# from: Gnumeric
+msgid "Inside"
+msgstr "Interior"
+
+# from: GTK 3
+msgid "Invalid"
+msgstr "Nevalid"
+
+# from: GTK 3
+msgid "Italic"
+msgstr "Cursiv"
+
+# from: Geany
+msgid "Japanese"
+msgstr "Japoneză"
+
+# from: LibreOffice
+msgid "Japanese (EUC-JP)"
+msgstr "Japoneză (EUC-JP)"
+
+# from: LibreOffice
+msgid "Japanese (ISO-2022-JP)"
+msgstr "Japoneză (ISO-2022-JP)"
+
+# from: Geany
+msgid "Korean"
+msgstr "Koreană"
+
+# from: LibreOffice
+msgid "Korean (EUC-KR)"
+msgstr "Coreeană (EUC-KR)"
+
+# from: LibreOffice
+msgid "Korean (ISO-2022-KR)"
+msgstr "Coreeană (ISO-2022-KR)"
+
+# from: GTK 3
+msgid "Layout"
+msgstr "Aspect"
+
+# from: GTK 3
+msgid "Left"
+msgstr "Stânga"
+
+# from: LibreOffice
+msgid "Legend"
+msgstr "Legendă"
+
+# from: LibreOffice
+msgid "Linear"
+msgstr "Liniar"
+
+# from: LibreOffice
+msgid "Lines"
+msgstr "Linii"
+
+# from: LibreOffice
+msgid "Locale: "
+msgstr "Regionale:"
+
+# from: GTK 3
+msgid "Location"
+msgstr "Locație"
+
+# from: LibreOffice
+msgid "M_aximum"
+msgstr "Maxim"
+
+# from: LibreOffice
+msgid "M_inimum"
+msgstr "Minim"
+
+# from: LibreOffice
+msgid "Magenta"
+msgstr "Magenta"
+
+# from: GNOME Settings
+msgid "Manual"
+msgstr "Manual"
+
+# from: LibreOffice
+msgid "Mapping"
+msgstr "Asociere"
+
+# from: Gnumeric
+msgid "Max"
+msgstr "Max"
+
+# from: GTK 3
+msgid "Menu"
+msgstr "Meniu"
+
+# from: Gnumeric
+msgid "Min"
+msgstr "Min"
+
+# from: GNOME Settings
+msgid "Model"
+msgstr "Model"
+
+# from: GTK 3
+msgid "Move"
+msgstr "Mută"
+
+# from: LibreOffice
+msgid "Negative"
+msgstr "Negativ"
+
+# from: GTK 3
+msgid "New"
+msgstr "Nou"
+
+# from: Debian Installer
+msgid "North America"
+msgstr "America de nord"
+
+# from: Xfce exo
+msgid "Number of columns"
+msgstr "Număr de coloane"
+
+# from: LibreOffice
+msgid "O_utside"
+msgstr "Afară"
+
+# from: GTK 3
+msgid "Object"
+msgstr "Obiect"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Obiecte"
+
+# from: LibreOffice
+msgid "Order:"
+msgstr "Ordine:"
+
+# from: GNOME Settings
+msgid "Orientation"
+msgstr "Orientare"
+
+# from: Geany
+msgid "Other"
+msgstr "Altul"
+
+# from: Gnumeric
+msgid "Outline"
+msgstr "Schemă"
+
+# from: LibreOffice
+msgid "Outside"
+msgstr "Afară"
+
+# from: Xfce thunar
+msgid "Overwrite"
+msgstr "Suprascrie"
+
+# from: LibreOffice
+msgid "Padding:"
+msgstr "Umplerea:"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Cale"
+
+# from: Gnumeric
+msgid "Pattern"
+msgstr "Model"
+
+# from: LibreOffice
+msgid "Percent"
+msgstr "Procent"
+
+# from: GTK 3
+msgid "Pick a Font"
+msgstr "Alegeți un font"
+
+# from: LibreOffice
+msgid "Point"
+msgstr "Punct"
+
+# from: LibreOffice
+msgid "Position"
+msgstr "Poziție"
+
+# from: GNOME Settings
+msgid "Power"
+msgstr "Energie"
+
+# from: GTK 3
+msgid "Preview:"
+msgstr "Previzualizare:"
+
+# from: GTK 3
+msgid "Properties"
+msgstr "Proprietăți"
+
+# from: LibreOffice
+msgid "Radius"
+msgstr "Rază"
+
+# from: GTK 3
+msgid "Red"
+msgstr "Roșu"
+
+# from: LibreOffice
+msgid "Relative"
+msgstr "Relativ"
+
+# from: Xfce xfce4-settings
+msgid "Resolution:"
+msgstr "Rezoluție:"
+
+# from: GTK 3
+msgid "Right"
+msgstr "Dreapta"
+
+# from: LibreOffice
+msgid "Rotation"
+msgstr "Rotație"
+
+# from: Gnumeric
+msgid "Rows"
+msgstr "Rânduri"
+
+# from: Gnumeric
+msgid "Sample"
+msgstr "Exemplu"
+
+# from: GTK 3
+msgid "Save"
+msgstr "Salvează"
+
+# from: Geany
+msgid "Save as"
+msgstr "Salvează ca"
+
+# from: Gnumeric
+msgid "Scale"
+msgstr "Scalare"
+
+# from: LibreOffice
+msgid "Scientific"
+msgstr "Științific"
+
+# from: Gnumeric
+msgid "Scope"
+msgstr "Impact"
+
+# from: GTK 3
+msgid "Self"
+msgstr "Sine"
+
+# from: Geany
+msgid "Settings"
+msgstr "Setări"
+
+# from: LibreOffice
+msgid "Shape"
+msgstr "Formă"
+
+# from: GTK 3
+msgid "Si_ze:"
+msgstr "Dimensiune:"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Dimensiune"
+
+# from: GNOME Shell
+msgid "Skip"
+msgstr "Omite"
+
+# from: Gnumeric
+msgid "Special"
+msgstr "Specială"
+
+# from: GTK 3
+msgid "St_yle:"
+msgstr "Stil:"
+
+# from: GTK 3
+msgid "Start"
+msgstr "Start"
+
+# from: GTK 3
+msgid "State"
+msgstr "Stare"
+
+# from: GTK 3
+msgid "Statistics"
+msgstr "Statistici"
+
+# from: LibreOffice
+msgid "Steps"
+msgstr "Etape"
+
+# from: LibreOffice
+msgid "Strikethrough:"
+msgstr "Tăiere cu o linie:"
+
+# from: Gnumeric
+msgid "Style"
+msgstr "Stil"
+
+# from: GTK 3
+msgid "Style:"
+msgstr "Stil:"
+
+# from: GTK 3
+msgid "Subscript"
+msgstr "Indice inferior"
+
+# from: GTK 3
+msgid "Superscript"
+msgstr "Indice superior"
+
+# from: LibreOffice
+msgid "Sur_face"
+msgstr "Suprafață"
+
+# from: LibreOffice
+msgid "Surface"
+msgstr "Suprafață"
+
+# from: GTK 3
+msgid "Text"
+msgstr "Text"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Temă"
+
+# from: Xfce xfce4-settings
+msgid "Theme:"
+msgstr "Temă:"
+
+# from: Xfce xfwm4
+msgid "Title"
+msgstr "Titlu"
+
+# from: GTK 3
+msgid "Top"
+msgstr "Sus de tot"
+
+# from: LibreOffice
+msgid "Top left"
+msgstr "Stânga sus"
+
+# from: LibreOffice
+msgid "Top right"
+msgstr "Dreapta sus"
+
+# from: Geany
+msgid "Turkish"
+msgstr "Turcă"
+
+# from: LibreOffice
+msgid "Turkish (ISO-8859-9)"
+msgstr "Turcă (ISO-8859-9)"
+
+# from: LibreOffice
+msgid "Turkish (Windows-1254)"
+msgstr "Turcă (Windows-1254)"
+
+# from: GTK 3
+msgid "Type"
+msgstr "Tip"
+
+# from: Geany
+msgid "Unicode"
+msgstr "Unicod"
+
+# from: LibreOffice
+msgid "Unicode (UTF-7)"
+msgstr "Unicode (UTF-7)"
+
+# from: LibreOffice
+msgid "Unicode (UTF-8)"
+msgstr "Unicode (UTF-8)"
+
+# from: GTK 3
+msgid "Up"
+msgstr "Sus"
+
+# from: LibreOffice
+msgid "User Defined"
+msgstr "Definit de utilizator"
+
+# from: GTK 3
+msgid "Value"
+msgstr "Valoare"
+
+# from: GTK 3
+msgid "Vertical"
+msgstr "Vertical"
+
+# from: Geany
+msgid "Vietnamese"
+msgstr "Vietnameză"
+
+# from: LibreOffice
+msgid "Vietnamese (Windows-1258)"
+msgstr "Vietnamese (Windows-1258)"
+
+# from: Geany
+msgid "View"
+msgstr "Vizualizare"
+
+# from: Geany
+msgid "Western"
+msgstr "Vestică"
+
+# from: GTK 3
+msgid "White"
+msgstr "Alb"
+
+# from: GTK 3
+msgid "Width"
+msgstr "Lățime"
+
+# from: GTK 3
+msgid "Width:"
+msgstr "Lățime:"
+
+# from: Firefox
+msgid "X"
+msgstr "X"
+
+# from: LibreOffice
+msgid "Y"
+msgstr "Y"
+
+# from: GTK 3
+msgid "Yellow"
+msgstr "Galben"
+
+# from: Firefox
+msgid "Z"
+msgstr "Z"
+
+# from: LibreOffice
+msgid "_Alignment:"
+msgstr "Aliniere:"
+
+# from: LibreOffice
+msgid "_Cross"
+msgstr "Cruce"
+
+# from: GTK 3
+msgid "_Cumulative"
+msgstr "Cumulativ"
+
+# from: LibreOffice
+msgid "_Direction:"
+msgstr "Direcție:"
+
+# from: LibreOffice
+msgid "_Engineering notation"
+msgstr "Notificații tehnologice"
+
+# from: LibreOffice
+msgid "_File type:"
+msgstr "Tip fișier:"
+
+# from: LibreOffice
+msgid "_Fill:"
+msgstr "Umplere:"
+
+# from: Xfce thunar
+msgid "_Format:"
+msgstr "Format:"
+
+# from: GTK 3
+msgid "_Height:"
+msgstr "Înălțime:"
+
+# from: GTK 3
+msgid "_High"
+msgstr "Înaltă"
+
+# from: GTK 3
+msgid "_Horizontal"
+msgstr "Orizontal"
+
+# from: Gnumeric
+msgid "_Inside"
+msgstr "Interior"
+
+# from: GTK 3
+msgid "_Layout"
+msgstr "Aspect"
+
+# from: GTK 3
+msgid "_Low"
+msgstr "Scăzută"
+
+# from: LibreOffice
+msgid "_Outside"
+msgstr "Afară"
+
+# from: Xfce thunar
+msgid "_Pattern:"
+msgstr "Model:"
+
+# from: LibreOffice
+msgid "_Position:"
+msgstr "Poziție:"
+
+# from: Xfce xfce4-settings
+msgid "_Rotation:"
+msgstr "Rotație:"
+
+# from: LibreOffice
+msgid "_Select..."
+msgstr "Selectare..."
+
+# from: GTK 3
+msgid "_Size:"
+msgstr "Dimensiune:"
+
+# from: Xfce thunar
+msgid "_Text:"
+msgstr "Text:"
+
+# from: GTK 3
+msgid "_Type:"
+msgstr "Tip:"
+
+# from: GTK 3
+msgid "_Vertical"
+msgstr "Vertical"
+
+# from: GTK 3
+msgid "_Width:"
+msgstr "Lățime:"
+
+# from: LibreOffice
+msgid "_X:"
+msgstr "X:"
+
+# from: LibreOffice
+msgid "_Y:"
+msgstr "Y:"
+
+# from: LibreOffice
+msgid "centered"
+msgstr "centrat"
+
+# from: LibreOffice
+msgid "down"
+msgstr "jos"
+
+# from: LibreOffice
+msgid "left"
+msgstr "stânga"
+
+# from: Debian Installer
+msgid "no"
+msgstr "nu"
+
+# from: Gnumeric
+msgid "points"
+msgstr "puncte"
+
+# from: LibreOffice
+msgid "right"
+msgstr "dreapta"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Double"
+msgstr "Dublă"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Error"
+msgstr "Eroare"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Low"
+msgstr "Scăzută"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "None"
+msgstr "Niciunul"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Single"
+msgstr "Simplă"
+
+# from: LibreOffice
+msgid "up"
+msgstr "sus"
+
+# from: Firefox
+msgid "x"
+msgstr "x"
+
+# from: Firefox
+msgid "y"
+msgstr "y"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "da"
+
+# from: LibreOffice
+msgid "°"
+msgstr "°"

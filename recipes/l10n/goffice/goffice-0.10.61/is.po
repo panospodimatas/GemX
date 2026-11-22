@@ -1,0 +1,1129 @@
+# goffice (goffice-0.10.61) in is: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: is\n"
+
+# from: LibreOffice
+msgid "3_D"
+msgstr "3D"
+
+# from: GNOME Settings
+msgid ":"
+msgstr ":"
+
+# from: LibreOffice
+msgid "A_ngle:"
+msgstr "Horn:"
+
+# from: GTK 3
+msgid "Advanced"
+msgstr "Ítarlegra"
+
+# from: Debian Installer
+msgid "Africa"
+msgstr "Afríka"
+
+# from: LibreOffice
+msgid "Alignment"
+msgstr "Jöfnun"
+
+# from: KDE KIO
+msgid "All Files"
+msgstr "Allar skrár"
+
+# from: LibreOffice
+msgid "Anchor"
+msgstr "Festipunktur"
+
+# from: LibreOffice
+msgid "Anchor:"
+msgstr "Festipunktur"
+
+# from: GTK 3
+msgid "Arabic"
+msgstr "Arabísk skrift"
+
+# from: LibreOffice
+msgid "Arabic (ISO-8859-6)"
+msgstr "Arabíska (ISO-8859-6)"
+
+# from: LibreOffice
+msgid "Arabic (Windows-1256)"
+msgstr "Arabíska (Windows-1256)"
+
+# from: LibreOffice
+msgid "Area"
+msgstr "Flötur"
+
+# from: Xfce xfce4-panel
+msgid "Arrow"
+msgstr "Ör"
+
+# from: Debian Installer
+msgid "Asia"
+msgstr "Asía"
+
+# from: LibreOffice
+msgid "Attributes"
+msgstr "Eigindi"
+
+# from: GNOME Settings
+msgid "Automatic"
+msgstr "Sjálfvirkt"
+
+# from: GNOME Settings
+msgid "B_rightness:"
+msgstr "Birtustig:"
+
+# from: KDE Dolphin
+msgid "Background:"
+msgstr "Bakgrunnur:"
+
+# from: LibreOffice
+msgid "Baltic (ISO-8859-4)"
+msgstr "Baltneska (ISO-8859-4)"
+
+# from: LibreOffice
+msgid "Baltic (Windows-1257)"
+msgstr "Baltneska (Windows-1257)"
+
+# from: GTK 3
+msgid "Black"
+msgstr "Svart"
+
+# from: GTK 3
+msgid "Blue"
+msgstr "Blátt"
+
+# from: GTK 3
+msgid "Bold"
+msgstr "Feitletrað"
+
+# from: GTK 3
+msgid "Both"
+msgstr "Bæði"
+
+# from: GTK 3
+msgid "Bottom"
+msgstr "Neðst"
+
+# from: LibreOffice
+msgid "Bottom left"
+msgstr "Neðri vinstrijaðar"
+
+# from: LibreOffice
+msgid "Bottom right"
+msgstr "Neðst hægri"
+
+# from: GTK 3
+msgid "Bubble"
+msgstr "Blaðra"
+
+# from: Debian Installer
+msgid "Caribbean"
+msgstr "Karíbahaf"
+
+# from: GTK 3
+msgid "Center"
+msgstr "Miðja"
+
+# from: Xfce xfdesktop
+msgid "Centered"
+msgstr "Miðjað"
+
+# from: LibreOffice
+msgid "Chart"
+msgstr "Graf"
+
+# from: Debian Installer
+msgid "Chinese"
+msgstr "Kínverskt"
+
+# from: KDE KIO
+msgid "Class"
+msgstr "Flokkur"
+
+# from: GNOME Settings
+msgid "Co_lor:"
+msgstr "Litur:"
+
+# from: GNOME Settings
+msgid "Colo_r:"
+msgstr "Litur:"
+
+# from: GTK 3
+msgid "Color"
+msgstr "Litur"
+
+# from: GNOME Settings
+msgid "Color:"
+msgstr "Litur:"
+
+# from: LibreOffice
+msgid "Colors"
+msgstr "Litir"
+
+# from: LibreOffice
+msgid "Column"
+msgstr "Dálkur"
+
+# from: GTK 3
+msgid "Column:"
+msgstr "Dálkur:"
+
+# from: KDE Dolphin
+msgid "Columns"
+msgstr "Dálkar"
+
+# from: Xfce thunar
+msgid "Contents"
+msgstr "Innihald"
+
+# from: LibreOffice
+msgid "Contour"
+msgstr "Útjaðar"
+
+# from: LibreOffice
+msgid "Conversion Direction"
+msgstr "Stefna umbreytingar"
+
+# from: GTK 3
+msgid "Create"
+msgstr "Búa til"
+
+# from: GTK 3
+msgid "Cumulative"
+msgstr "Uppsöfnun"
+
+# from: LibreOffice
+msgid "Currency"
+msgstr "Gjaldmiðill"
+
+# from: GTK 3
+msgid "Custom"
+msgstr "Sérsniðið"
+
+# from: KDE Frameworks
+msgid "Custom..."
+msgstr "Sérsniðið…"
+
+# from: KDE Dolphin
+msgid "Cyan"
+msgstr "Blágrænt"
+
+# from: GTK 3
+msgid "Cyrillic"
+msgstr "Kýrílískt"
+
+# from: LibreOffice
+msgid "Cyrillic (ISO-8859-5)"
+msgstr "Kyrillíska (ISO-8859-5)"
+
+# from: LibreOffice
+msgid "Cyrillic (KOI8-R)"
+msgstr "Kyrillíska (KOI8-R)"
+
+# from: LibreOffice
+msgid "Cyrillic (Windows-1251)"
+msgstr "Kyrillíska (Windows-1251)"
+
+# from: GNOME Shell
+msgid "Dash"
+msgstr "Stjórnborð"
+
+# from: GTK 3
+msgid "Data"
+msgstr "Gögn"
+
+# from: KDE KIO
+msgid "Date"
+msgstr "Dagsetning"
+
+# from: LibreOffice
+msgid "Deci_mal places:"
+msgstr "Tugabrotasæti:"
+
+# from: GTK 3
+msgid "Default"
+msgstr "Sjálfgefið"
+
+# from: KDE Frameworks
+msgid "Description"
+msgstr "Lýsing"
+
+# from: KDE Frameworks
+msgid "Details"
+msgstr "Ítarlegt"
+
+# from: LibreOffice
+msgid "Direction:"
+msgstr "Stefna:"
+
+# from: Xfce xfce4-settings
+msgid "Dis_play:"
+msgstr "Skjár:"
+
+# from: Xfce xfce4-settings
+msgid "Distance:"
+msgstr "Vegalengd:"
+
+# from: GTK 3
+msgid "Document"
+msgstr "Skjal"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Punktur"
+
+# from: GTK 3
+msgid "Down"
+msgstr "Niður"
+
+# from: GTK 3
+msgid "End"
+msgstr "Enda"
+
+# from: LibreOffice
+msgid "FALSE"
+msgstr "ÓSATT"
+
+# from: GTK 3
+msgid "Fill"
+msgstr "Fylla"
+
+# from: GTK 3
+msgid "Font"
+msgstr "Letur"
+
+# from: KDE Frameworks
+msgid "Font style:"
+msgstr "Leturstíll:"
+
+# from: KDE Frameworks
+msgid "Font:"
+msgstr "Letur:"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Black"
+msgstr "Svart"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Bold"
+msgstr "Feitletrað"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Italic"
+msgstr "Feit- og skáletrað"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Oblique"
+msgstr "Hallandi skáletur"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Book"
+msgstr "Bók"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed"
+msgstr "Þjappað"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold"
+msgstr "Þjappað feitletrað"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Italic"
+msgstr "Þjappað feit- og skáletrað"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Oblique"
+msgstr "Þjappað feitletrað hallandi"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Italic"
+msgstr "Þjappað skáletur"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Oblique"
+msgstr "Þjappað hallandi"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Embossed"
+msgstr "Upphleypt"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Italic"
+msgstr "Skáletrað"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light"
+msgstr "Létt"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light Italic"
+msgstr "Grannt skáletur"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Medium"
+msgstr "Miðlungs"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Medium Italic"
+msgstr "Miðlungs skáletrað"
+
+# from: KDE Frameworks
+msgctxt "FontFace"
+msgid "Normal"
+msgstr "Venjulegt"
+
+# from: KDE Frameworks
+msgctxt "FontFace"
+msgid "Oblique"
+msgstr "Hallandi"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Regular"
+msgstr "Venjulegt"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Rounded"
+msgstr "Rúnnað"
+
+# from: GNOME Settings
+msgctxt "FontFace"
+msgid "Thin"
+msgstr "Mjótt"
+
+# from: LibreOffice
+msgid "Format"
+msgstr "Sníða"
+
+# from: LibreOffice
+msgid "Fraction"
+msgstr "Tugabrot"
+
+# from: GTK 3
+msgid "General"
+msgstr "Almennt"
+
+# from: LibreOffice
+msgid "Gradient"
+msgstr "Litstigull"
+
+# from: GTK 3
+msgid "Greek"
+msgstr "Gríska"
+
+# from: LibreOffice
+msgid "Greek (ISO-8859-7)"
+msgstr "Gríska (ISO-8859-7)"
+
+# from: LibreOffice
+msgid "Greek (Windows-1253)"
+msgstr "Gríska (Windows-1253)"
+
+# from: GTK 3
+msgid "Green"
+msgstr "Grænt"
+
+# from: GTK 3
+msgid "Hebrew"
+msgstr "Hebresk skrift"
+
+# from: LibreOffice
+msgid "Hebrew (Windows-1255)"
+msgstr "Hebreska (Windows-1255)"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "Hæð"
+
+# from: GTK 3
+msgid "Horizontal"
+msgstr "Lárétt"
+
+# from: GTK 3
+msgid "ID"
+msgstr "Auðkenni (ID)"
+
+# from: LibreOffice
+msgid "I_nside"
+msgstr "Innan"
+
+# from: GTK 3
+msgid "Image"
+msgstr "Mynd"
+
+# from: LibreOffice
+msgid "Images"
+msgstr "Myndir"
+
+# from: GTK 3
+msgid "Index"
+msgstr "Atriðaskrá"
+
+# from: LibreOffice
+msgid "Inside"
+msgstr "Innan"
+
+# from: GTK 3
+msgid "Invalid"
+msgstr "Ógilt"
+
+# from: GTK 3
+msgid "Italic"
+msgstr "Skáletrað"
+
+# from: LibreOffice
+msgid "Japanese"
+msgstr "Japanska"
+
+# from: LibreOffice
+msgid "Japanese (EUC-JP)"
+msgstr "Japanska (EUC-JP)"
+
+# from: LibreOffice
+msgid "Japanese (ISO-2022-JP)"
+msgstr "Japanska (ISO-2022-JP)"
+
+# from: Debian Installer
+msgid "Korean"
+msgstr "Kóreskt"
+
+# from: LibreOffice
+msgid "Korean (EUC-KR)"
+msgstr "Kóreska (EUC-KR)"
+
+# from: LibreOffice
+msgid "Korean (ISO-2022-KR)"
+msgstr "Kóreska (ISO-2022-KR)"
+
+# from: GTK 3
+msgid "Label"
+msgstr "Skýring"
+
+# from: GTK 3
+msgid "Layout"
+msgstr "Framsetning"
+
+# from: GTK 3
+msgid "Left"
+msgstr "Vinstri"
+
+# from: LibreOffice
+msgid "Legend"
+msgstr "Skýring"
+
+# from: LibreOffice
+msgid "Line"
+msgstr "Lína"
+
+# from: LibreOffice
+msgid "Linear"
+msgstr "Línulegt"
+
+# from: LibreOffice
+msgid "Lines"
+msgstr "Línur"
+
+# from: LibreOffice
+msgid "Locale: "
+msgstr "Staðfærsla:"
+
+# from: GTK 3
+msgid "Location"
+msgstr "Staðsetning"
+
+# from: LibreOffice
+msgid "M_aximum"
+msgstr "Hámark"
+
+# from: LibreOffice
+msgid "M_inimum"
+msgstr "Lágmark"
+
+# from: LibreOffice
+msgid "Magenta"
+msgstr "Blárautt"
+
+# from: GNOME Settings
+msgid "Manual"
+msgstr "Handvirkt"
+
+# from: LibreOffice
+msgid "Mapping"
+msgstr "Vörpun"
+
+# from: GTK 3
+msgid "Menu"
+msgstr "Valmynd"
+
+# from: GNOME Settings
+msgid "Model"
+msgstr "Gerð"
+
+# from: GTK 3
+msgid "Move"
+msgstr "Færa"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Heiti"
+
+# from: LibreOffice
+msgid "Negative"
+msgstr "Neikvætt"
+
+# from: GTK 3
+msgid "New"
+msgstr "Nýtt"
+
+# from: GTK 3
+msgid "None"
+msgstr "Ekkert"
+
+# from: KDE Frameworks
+msgid "Normal"
+msgstr "Venjulegt"
+
+# from: Debian Installer
+msgid "North America"
+msgstr "Norður-Ameríka"
+
+# from: LibreOffice
+msgid "Number"
+msgstr "Tala"
+
+# from: Xfce exo
+msgid "Number of columns"
+msgstr "Fjöldi dálka"
+
+# from: LibreOffice
+msgid "O_utside"
+msgstr "Fyrir utan"
+
+# from: GTK 3
+msgid "Object"
+msgstr "Hlutur"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Hlutir"
+
+# from: LibreOffice
+msgid "Order:"
+msgstr "Röðun:"
+
+# from: KDE Frameworks
+msgid "Orientation"
+msgstr "Stefna"
+
+# from: KDE Frameworks
+msgid "Other"
+msgstr "Annað"
+
+# from: LibreOffice
+msgid "Outline"
+msgstr "Útlína"
+
+# from: LibreOffice
+msgid "Outside"
+msgstr "Fyrir utan"
+
+# from: KDE Frameworks
+msgid "Overwrite"
+msgstr "Skrifa yfir"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Slóð"
+
+# from: KDE KIO
+msgid "Pattern"
+msgstr "Mynstur"
+
+# from: LibreOffice
+msgid "Percent"
+msgstr "Prósenta"
+
+# from: GTK 3
+msgid "Pick a Font"
+msgstr "Veldu leturgerð"
+
+# from: LibreOffice
+msgid "Point"
+msgstr "Punktar"
+
+# from: LibreOffice
+msgid "Position"
+msgstr "Staðsetning"
+
+# from: GNOME Settings
+msgid "Power"
+msgstr "Aflstjórnun"
+
+# from: GTK 3
+msgid "Preview:"
+msgstr "Forsýn:"
+
+# from: GTK 3
+msgid "Properties"
+msgstr "Eiginleikar"
+
+# from: LibreOffice
+msgid "Radius"
+msgstr "Radíus"
+
+# from: GTK 3
+msgid "Red"
+msgstr "Rautt"
+
+# from: KDE Frameworks
+msgid "Relative"
+msgstr "Hlutfallslegt"
+
+# from: Xfce xfce4-settings
+msgid "Resolution:"
+msgstr "Upplausn:"
+
+# from: GTK 3
+msgid "Right"
+msgstr "Hægri"
+
+# from: LibreOffice
+msgid "Rotation"
+msgstr "Snúningur"
+
+# from: LibreOffice
+msgid "Rows"
+msgstr "Raðir"
+
+# from: GTK 3
+msgid "Save"
+msgstr "Vista"
+
+# from: LibreOffice
+msgid "Save as"
+msgstr "Vista sem"
+
+# from: GNOME Settings
+msgid "Scale"
+msgstr "Kvarða"
+
+# from: LibreOffice
+msgid "Scientific"
+msgstr "Vísindalegt"
+
+# from: LibreOffice
+msgid "Scope"
+msgstr "Umfang"
+
+# from: GTK 3
+msgid "Self"
+msgstr "Sjálf"
+
+# from: KDE Frameworks
+msgid "Settings"
+msgstr "Stillingar"
+
+# from: LibreOffice
+msgid "Shape"
+msgstr "Lögun"
+
+# from: GTK 3
+msgid "Si_ze:"
+msgstr "Stærð:"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Stærð"
+
+# from: GTK 3
+msgid "Size:"
+msgstr "Stærð:"
+
+# from: KDE KIO
+msgid "Skip"
+msgstr "Sleppa"
+
+# from: LibreOffice
+msgid "Solid"
+msgstr "Einlitt"
+
+# from: KDE KIO
+msgid "Special"
+msgstr "Sérstök skrá"
+
+# from: GTK 3
+msgid "St_yle:"
+msgstr "Stíll:"
+
+# from: GTK 3
+msgid "Start"
+msgstr "Ræsa"
+
+# from: GTK 3
+msgid "State"
+msgstr "Staða"
+
+# from: GTK 3
+msgid "Statistics"
+msgstr "Tölfræði"
+
+# from: LibreOffice
+msgid "Steps"
+msgstr "Þrep"
+
+# from: LibreOffice
+msgid "Strikethrough:"
+msgstr "Gegnumstrikun:"
+
+# from: GNOME Settings
+msgid "Style"
+msgstr "Stíll"
+
+# from: GTK 3
+msgid "Style:"
+msgstr "Stíll:"
+
+# from: GTK 3
+msgid "Subscript"
+msgstr "Lágletur"
+
+# from: GTK 3
+msgid "Superscript"
+msgstr "Háletur"
+
+# from: LibreOffice
+msgid "Sur_face"
+msgstr "Yfirborð"
+
+# from: LibreOffice
+msgid "Surface"
+msgstr "Yfirborð"
+
+# from: LibreOffice
+msgid "TRUE"
+msgstr "SATT"
+
+# from: GTK 3
+msgid "Text"
+msgstr "Texti"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Þema"
+
+# from: GNOME Settings
+msgid "Time"
+msgstr "Tími"
+
+# from: KDE Dolphin
+msgid "Title"
+msgstr "Titill"
+
+# from: GTK 3
+msgid "Top"
+msgstr "Efst"
+
+# from: LibreOffice
+msgid "Top left"
+msgstr "Efri vinstrijaðar"
+
+# from: LibreOffice
+msgid "Top right"
+msgstr "Efst hægri"
+
+# from: LibreOffice
+msgid "Turkish"
+msgstr "Tyrkneska"
+
+# from: LibreOffice
+msgid "Turkish (ISO-8859-9)"
+msgstr "Tyrkneska (ISO-8859-9)"
+
+# from: LibreOffice
+msgid "Turkish (Windows-1254)"
+msgstr "Tyrkneska (Windows-1254)"
+
+# from: GTK 3
+msgid "Type"
+msgstr "Tegund"
+
+# from: LibreOffice
+msgid "Unicode"
+msgstr "Unicode"
+
+# from: LibreOffice
+msgid "Unicode (UTF-7)"
+msgstr "Unicode (UTF-7)"
+
+# from: LibreOffice
+msgid "Unicode (UTF-8)"
+msgstr "Unicode (UTF-8)"
+
+# from: GTK 3
+msgid "Up"
+msgstr "Upp"
+
+# from: LibreOffice
+msgid "User Defined"
+msgstr "Skilgreint af notanda"
+
+# from: GTK 3
+msgid "Value"
+msgstr "Gildi"
+
+# from: LibreOffice
+msgid "Values"
+msgstr "Gildi"
+
+# from: GTK 3
+msgid "Vertical"
+msgstr "Lóðrétt"
+
+# from: LibreOffice
+msgid "Vietnamese"
+msgstr "Víetnamska"
+
+# from: LibreOffice
+msgid "Vietnamese (Windows-1258)"
+msgstr "Víetnamska (Windows-1258)"
+
+# from: KDE Frameworks
+msgid "View"
+msgstr "Skoða"
+
+# from: LibreOffice
+msgid "Western"
+msgstr "Vestrænt"
+
+# from: GTK 3
+msgid "White"
+msgstr "Hvítt"
+
+# from: GTK 3
+msgid "Width"
+msgstr "Breidd"
+
+# from: GTK 3
+msgid "Width:"
+msgstr "Breidd:"
+
+# from: Firefox
+msgid "X"
+msgstr "X"
+
+# from: LibreOffice
+msgid "Y"
+msgstr "Y"
+
+# from: GTK 3
+msgid "Yellow"
+msgstr "Gult"
+
+# from: Firefox
+msgid "Z"
+msgstr "Z"
+
+# from: LibreOffice
+msgid "_Alignment:"
+msgstr "Jöfnun:"
+
+# from: KDE Dolphin
+msgid "_Background:"
+msgstr "Bakgrunnur:"
+
+# from: LibreOffice
+msgid "_Cross"
+msgstr "Kross"
+
+# from: GTK 3
+msgid "_Cumulative"
+msgstr "Uppsöfnun"
+
+# from: LibreOffice
+msgid "_Direction:"
+msgstr "Stefna:"
+
+# from: LibreOffice
+msgid "_Engineering notation"
+msgstr "Verkfræðilegur ritháttur"
+
+# from: KDE KIO
+msgid "_File type:"
+msgstr "Skráartegund:"
+
+# from: LibreOffice
+msgid "_Fill:"
+msgstr "Fylling:"
+
+# from: Xfce thunar
+msgid "_Format:"
+msgstr "Snið:"
+
+# from: GTK 3
+msgid "_Height:"
+msgstr "Hæð:"
+
+# from: GTK 3
+msgid "_High"
+msgstr "Mikill"
+
+# from: GTK 3
+msgid "_Horizontal"
+msgstr "Lárétt"
+
+# from: GTK 3
+msgid "_Insert"
+msgstr "Setja inn"
+
+# from: LibreOffice
+msgid "_Inside"
+msgstr "Innan"
+
+# from: GTK 3
+msgid "_Layout"
+msgstr "Framsetning"
+
+# from: GTK 3
+msgid "_Low"
+msgstr "Lítill"
+
+# from: LibreOffice
+msgid "_Outside"
+msgstr "Fyrir utan"
+
+# from: Xfce thunar
+msgid "_Pattern:"
+msgstr "Mynstur:"
+
+# from: LibreOffice
+msgid "_Position:"
+msgstr "Staðsetning:"
+
+# from: Xfce xfce4-settings
+msgid "_Rotation:"
+msgstr "Snúningur:"
+
+# from: LibreOffice
+msgid "_Select..."
+msgstr "Velja..."
+
+# from: GTK 3
+msgid "_Size:"
+msgstr "Stærð:"
+
+# from: Xfce thunar
+msgid "_Text:"
+msgstr "Texti:"
+
+# from: GTK 3
+msgid "_Type:"
+msgstr "Tegund:"
+
+# from: GTK 3
+msgid "_Vertical"
+msgstr "Lóðrétt"
+
+# from: GTK 3
+msgid "_Width:"
+msgstr "Breidd:"
+
+# from: LibreOffice
+msgid "_X:"
+msgstr "X:"
+
+# from: LibreOffice
+msgid "_Y:"
+msgstr "Y:"
+
+# from: LibreOffice
+msgid "centered"
+msgstr "miðjað"
+
+# from: LibreOffice
+msgid "down"
+msgstr "niður"
+
+# from: LibreOffice
+msgid "left"
+msgstr "vinstri"
+
+# from: Debian Installer
+msgid "no"
+msgstr "nei"
+
+# from: LibreOffice
+msgid "points"
+msgstr "punktar"
+
+# from: LibreOffice
+msgid "right"
+msgstr "hægri"
+
+# from: Xfce xfce4-settings
+msgctxt "underline"
+msgid "Double"
+msgstr "Tvöfald"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Error"
+msgstr "Villa"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Low"
+msgstr "Lítill"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "None"
+msgstr "Ekkert"
+
+# from: LibreOffice
+msgctxt "underline"
+msgid "Single"
+msgstr "Einföld"
+
+# from: LibreOffice
+msgid "up"
+msgstr "upp"
+
+# from: KDE KIO
+msgid "x"
+msgstr "x"
+
+# from: Firefox
+msgid "y"
+msgstr "u"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "já"
+
+# from: LibreOffice
+msgid "°"
+msgstr "°"

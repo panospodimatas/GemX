@@ -1,0 +1,967 @@
+# goffice (goffice-0.10.61) in sq: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sq\n"
+
+# from: GNOME Settings
+msgid "%d x %d"
+msgstr "%d x %d"
+
+# from: LibreOffice
+msgid "3_D"
+msgstr "3D"
+
+# from: LibreOffice
+msgid "A_ngle:"
+msgstr "Këndi:"
+
+# from: GTK 3
+msgid "Advanced"
+msgstr "Detajuar"
+
+# from: Debian Installer
+msgid "Africa"
+msgstr "Afrikë"
+
+# from: LibreOffice
+msgid "Alignment"
+msgstr "Rreshtimi"
+
+# from: KDE KIO
+msgid "All Files"
+msgstr "Të Gjithë Skedat"
+
+# from: LibreOffice
+msgid "Anchor"
+msgstr "Spiranca"
+
+# from: LibreOffice
+msgid "Anchor:"
+msgstr "Spirancë:"
+
+# from: KDE Frameworks
+msgid "Arabic"
+msgstr "Arabe"
+
+# from: LibreOffice
+msgid "Arabic (ISO-8859-6)"
+msgstr "Arabe (ISO-8859-6)"
+
+# from: LibreOffice
+msgid "Arabic (Windows-1256)"
+msgstr "Arabe (Windows-1256)"
+
+# from: LibreOffice
+msgid "Area"
+msgstr "Zona"
+
+# from: Xfce xfce4-panel
+msgid "Arrow"
+msgstr "Shigjetë"
+
+# from: Debian Installer
+msgid "Asia"
+msgstr "Azi"
+
+# from: LibreOffice
+msgid "Attributes"
+msgstr "Atributet"
+
+# from: Xfce xfce4-settings
+msgid "Automatic"
+msgstr "Automatik"
+
+# from: LibreOffice
+msgid "B_rightness:"
+msgstr "Ndriçimi:"
+
+# from: LibreOffice
+msgid "Baltic (ISO-8859-4)"
+msgstr "Baltik (ISO-8859-4)"
+
+# from: LibreOffice
+msgid "Baltic (Windows-1257)"
+msgstr "Baltike (Windows-1257)"
+
+# from: LibreOffice
+msgid "Black"
+msgstr "Zi"
+
+# from: LibreOffice
+msgid "Blue"
+msgstr "Blu"
+
+# from: GTK 3
+msgid "Bold"
+msgstr "Me të trasha"
+
+# from: Thunderbird
+msgid "Bold italic"
+msgstr "Të trasha Të pjerrëta"
+
+# from: Xfce xfce4-settings
+msgid "Both"
+msgstr "Që të dy"
+
+# from: GTK 3
+msgid "Bottom"
+msgstr "Në fund"
+
+# from: LibreOffice
+msgid "Bottom left"
+msgstr "Poshtë majtas"
+
+# from: LibreOffice
+msgid "Bottom right"
+msgstr "Poshtë - djathas"
+
+# from: Debian Installer
+msgid "Caribbean"
+msgstr "Karaibe"
+
+# from: GTK 3
+msgid "Center"
+msgstr "Në qendër"
+
+# from: Xfce xfdesktop
+msgid "Centered"
+msgstr "Në qendër"
+
+# from: LibreOffice
+msgid "Chart"
+msgstr "Diagram"
+
+# from: Debian Installer
+msgid "Chinese"
+msgstr "Kineze"
+
+# from: KDE KIO
+msgid "Class"
+msgstr "Klasë"
+
+# from: Xfce xfdesktop
+msgid "Co_lor:"
+msgstr "Ngjyrë:"
+
+# from: Xfce xfdesktop
+msgid "Colo_r:"
+msgstr "Ngjyrë:"
+
+# from: GTK 3
+msgid "Color"
+msgstr "Ngjyra"
+
+# from: Xfce xfdesktop
+msgid "Color:"
+msgstr "Ngjyrë:"
+
+# from: GNOME Settings
+msgid "Colors"
+msgstr "Ngjyrat"
+
+# from: LibreOffice
+msgid "Column"
+msgstr "Kolona"
+
+# from: KDE Dolphin
+msgid "Columns"
+msgstr "Shtyllat"
+
+# from: Xfce thunar
+msgid "Contents"
+msgstr "Lëndë"
+
+# from: Xfce thunar
+msgid "Create"
+msgstr "Krijoje"
+
+# from: LibreOffice
+msgid "Currency"
+msgstr "Monedha"
+
+# from: GNOME Settings
+msgid "Custom"
+msgstr "E personalizuar"
+
+# from: GNOME Settings
+msgid "Custom..."
+msgstr "Personalizimi..."
+
+# from: KDE Frameworks
+msgid "Cyrillic"
+msgstr "Cirilike"
+
+# from: LibreOffice
+msgid "Cyrillic (ISO-8859-5)"
+msgstr "Cirilik (ISO-8859-5)"
+
+# from: LibreOffice
+msgid "Cyrillic (KOI8-R)"
+msgstr "Cirilike (KOI8-R)"
+
+# from: LibreOffice
+msgid "Cyrillic (Windows-1251)"
+msgstr "Cirilike (Windows-1251)"
+
+# from: LibreOffice
+msgid "Dash"
+msgstr "Vizë lidhëse"
+
+# from: LibreOffice
+msgid "Data"
+msgstr "Të dhëna"
+
+# from: KDE KIO
+msgid "Date"
+msgstr "Datë"
+
+# from: KDE Frameworks
+msgid "Default"
+msgstr "I Parazgjedhur"
+
+# from: KDE Frameworks
+msgid "Description"
+msgstr "Përshkrim"
+
+# from: KDE KIO
+msgid "Details"
+msgstr "Hollësi"
+
+# from: LibreOffice
+msgid "Direction:"
+msgstr "Drejtimi:"
+
+# from: Xfce xfce4-settings
+msgid "Dis_play:"
+msgstr "Ekran:"
+
+# from: Xfce xfce4-settings
+msgid "Distance:"
+msgstr "Distancë:"
+
+# from: KDE Dolphin
+msgid "Document"
+msgstr "të dokumentit"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Viza"
+
+# from: GTK 3
+msgid "Down"
+msgstr "Poshtë"
+
+# from: Xfce thunar
+msgid "Duplicate"
+msgstr "Përsëdyte"
+
+# from: GTK 3
+msgid "End"
+msgstr "Fundi"
+
+# from: LibreOffice
+msgid "FALSE"
+msgstr "PASAKTË"
+
+# from: GTK 3
+msgid "Fill"
+msgstr "Rreshta të plotë"
+
+# from: GTK 3
+msgid "Font"
+msgstr "Gërmat"
+
+# from: KDE Frameworks
+msgid "Font style:"
+msgstr "Stili i gërmës:"
+
+# from: KDE Frameworks
+msgid "Font:"
+msgstr "Gërma:"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Black"
+msgstr "Zi"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Bold"
+msgstr "Me të trasha"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Italic"
+msgstr "Të trasha të pjerrëta"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Book"
+msgstr "Libër"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Italic"
+msgstr "Italic"
+
+# from: Xfce xfce4-settings
+msgctxt "FontFace"
+msgid "Light"
+msgstr "E çelët"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light Italic"
+msgstr "Të pjerrëta zbehtë"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Medium"
+msgstr "Mesatare"
+
+# from: KDE Frameworks
+msgctxt "FontFace"
+msgid "Normal"
+msgstr "Normal"
+
+# from: KDE Frameworks
+msgctxt "FontFace"
+msgid "Oblique"
+msgstr "Vezor"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Regular"
+msgstr "Normal"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Rounded"
+msgstr "Rrumbullak"
+
+# from: LibreOffice
+msgid "Format"
+msgstr "Formati"
+
+# from: LibreOffice
+msgid "Fraction"
+msgstr "Thyesa"
+
+# from: GTK 3
+msgid "General"
+msgstr "Të përgjithshme"
+
+# from: LibreOffice
+msgid "Gradient"
+msgstr "Shkallëzim"
+
+# from: LibreOffice
+msgid "Greek"
+msgstr "Greke"
+
+# from: LibreOffice
+msgid "Greek (ISO-8859-7)"
+msgstr "Greke (ISO-8859-7)"
+
+# from: LibreOffice
+msgid "Greek (Windows-1253)"
+msgstr "Greke (Windows-1253)"
+
+# from: KDE Dolphin
+msgid "Green"
+msgstr "Gjelbër"
+
+# from: KDE Frameworks
+msgid "Hebrew"
+msgstr "Hebraik"
+
+# from: LibreOffice
+msgid "Hebrew (Windows-1255)"
+msgstr "Hebraike (Windows-1255)"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "Lartësisë"
+
+# from: Xfce xfce4-settings
+msgid "Horizontal"
+msgstr "Horizontalisht"
+
+# from: Xfce libxfce4ui
+msgid "ID"
+msgstr "ID"
+
+# from: LibreOffice
+msgid "I_nside"
+msgstr "I brendshëm"
+
+# from: KDE Dolphin
+msgid "Image"
+msgstr "të imazhit"
+
+# from: GNOME Settings
+msgid "Images"
+msgstr "Figura"
+
+# from: GTK 3
+msgid "Index"
+msgstr "Treguesi"
+
+# from: LibreOffice
+msgid "Inside"
+msgstr "I brendshëm"
+
+# from: GTK 3
+msgid "Italic"
+msgstr "Italic"
+
+# from: LibreOffice
+msgid "Japanese"
+msgstr "Japoneze"
+
+# from: LibreOffice
+msgid "Japanese (EUC-JP)"
+msgstr "Japoneze (EUC-JP)"
+
+# from: LibreOffice
+msgid "Japanese (ISO-2022-JP)"
+msgstr "Japoneze (ISO-2022-JP)"
+
+# from: Debian Installer
+msgid "Korean"
+msgstr "Koreançe"
+
+# from: LibreOffice
+msgid "Korean (EUC-KR)"
+msgstr "Koreane (EUC-KR)"
+
+# from: LibreOffice
+msgid "Korean (ISO-2022-KR)"
+msgstr "Koreane (ISO-2022-KR)"
+
+# from: Xfce thunar
+msgid "Label"
+msgstr "Etiketë"
+
+# from: GTK 3
+msgid "Layout"
+msgstr "Faqosja"
+
+# from: GTK 3
+msgid "Left"
+msgstr "Majtas"
+
+# from: LibreOffice
+msgid "Legend"
+msgstr "Legjenda"
+
+# from: LibreOffice
+msgid "Line"
+msgstr "Vija"
+
+# from: LibreOffice
+msgid "Linear"
+msgstr "Lineare"
+
+# from: LibreOffice
+msgid "Lines"
+msgstr "Rreshtat"
+
+# from: GTK 3
+msgid "Location"
+msgstr "Vendndodhja"
+
+# from: LibreOffice
+msgid "M_inimum"
+msgstr "Minimum"
+
+# from: LibreOffice
+msgid "Magenta"
+msgstr "Magjenta"
+
+# from: LibreOffice
+msgid "Manual"
+msgstr "Joautomatike"
+
+# from: KDE KIO
+msgid "Menu"
+msgstr "Menu"
+
+# from: KDE Frameworks
+msgid "Move"
+msgstr "Zhvendose"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Emri"
+
+# from: GTK 3
+msgid "New"
+msgstr "I ri"
+
+# from: GTK 3
+msgid "None"
+msgstr "Asnjë"
+
+# from: KDE Frameworks
+msgid "Normal"
+msgstr "Normal"
+
+# from: Debian Installer
+msgid "North America"
+msgstr "Amerika e Veriut"
+
+# from: LibreOffice
+msgid "Number"
+msgstr "Numri"
+
+# from: Xfce exo
+msgid "Number of columns"
+msgstr "Numër shtyllash"
+
+# from: LibreOffice
+msgid "O_utside"
+msgstr "I jashtëm"
+
+# from: KDE Frameworks
+msgid "Orientation"
+msgstr "Orientim"
+
+# from: KDE Frameworks
+msgid "Other"
+msgstr "Tjetër"
+
+# from: LibreOffice
+msgid "Outline"
+msgstr "Konturë"
+
+# from: LibreOffice
+msgid "Outside"
+msgstr "I jashtëm"
+
+# from: KDE Frameworks
+msgid "Overwrite"
+msgstr "Mbishkruaje"
+
+# from: KDE Dolphin
+msgid "Path"
+msgstr "Shtegu"
+
+# from: LibreOffice
+msgid "Pattern"
+msgstr "Model"
+
+# from: LibreOffice
+msgid "Percent"
+msgstr "Përqindje"
+
+# from: GTK 3
+msgid "Pick a Font"
+msgstr "Zgjidh një gërmë"
+
+# from: LibreOffice
+msgid "Point"
+msgstr "Pikë"
+
+# from: LibreOffice
+msgid "Position"
+msgstr "Pozicioni"
+
+# from: GTK 3
+msgid "Preview:"
+msgstr "Pamja e parë:"
+
+# from: GTK 3
+msgid "Properties"
+msgstr "Pronësitë"
+
+# from: LibreOffice
+msgid "Radius"
+msgstr "Radius"
+
+# from: LibreOffice
+msgid "Red"
+msgstr "E kuqe"
+
+# from: KDE Frameworks
+msgid "Relative"
+msgstr "Relative"
+
+# from: GNOME Settings
+msgid "Resolution:"
+msgstr "Dallueshmëria:"
+
+# from: GTK 3
+msgid "Right"
+msgstr "Djathtas"
+
+# from: GNOME Settings
+msgid "Rotation"
+msgstr "Rrotullimi"
+
+# from: LibreOffice
+msgid "Rows"
+msgstr "Rreshta"
+
+# from: GTK 3
+msgid "Save"
+msgstr "Ruaj"
+
+# from: LibreOffice
+msgid "Save as"
+msgstr "Ruaj si"
+
+# from: LibreOffice
+msgid "Scale"
+msgstr "Shkalla"
+
+# from: LibreOffice
+msgid "Scientific"
+msgstr "Shkencor"
+
+# from: KDE Frameworks
+msgid "Settings"
+msgstr "Rregullime"
+
+# from: LibreOffice
+msgid "Shape"
+msgstr "Trajtë"
+
+# from: GTK 3
+msgid "Si_ze:"
+msgstr "Madhësia:"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Madhësia"
+
+# from: GTK 3
+msgid "Size:"
+msgstr "Madhësia:"
+
+# from: KDE KIO
+msgid "Skip"
+msgstr "Anashkaloje"
+
+# from: KDE KIO
+msgid "Special"
+msgstr "E posaçme"
+
+# from: GTK 3
+msgid "St_yle:"
+msgstr "Stili:"
+
+# from: Xfce xfce4-session
+msgid "Start"
+msgstr "Nise"
+
+# from: LibreOffice
+msgid "State"
+msgstr "Shteti"
+
+# from: Xfce xfce4-settings
+msgid "Style"
+msgstr "Stil"
+
+# from: GTK 3
+msgid "Style:"
+msgstr "Stili:"
+
+# from: LibreOffice
+msgid "Subscript"
+msgstr "Poshtëshkrim"
+
+# from: LibreOffice
+msgid "Superscript"
+msgstr "Mbishkrim"
+
+# from: LibreOffice
+msgid "TRUE"
+msgstr "SAKTË"
+
+# from: GNOME Settings
+msgid "Text"
+msgstr "Tekst"
+
+# from: GNOME Settings
+msgid "Theme"
+msgstr "Tema"
+
+# from: Xfce xfce4-settings
+msgid "Theme:"
+msgstr "Temë:"
+
+# from: Xfce xfce4-panel
+msgid "Time"
+msgstr "Kohë"
+
+# from: KDE Dolphin
+msgid "Title"
+msgstr "Titulli"
+
+# from: GTK 3
+msgid "Top"
+msgstr "Në krye"
+
+# from: LibreOffice
+msgid "Top left"
+msgstr "Lartë majtas"
+
+# from: LibreOffice
+msgid "Top right"
+msgstr "Lartë djathtas"
+
+# from: LibreOffice
+msgid "Turkish"
+msgstr "Turke"
+
+# from: LibreOffice
+msgid "Turkish (ISO-8859-9)"
+msgstr "Turke (ISO-8859-9)"
+
+# from: LibreOffice
+msgid "Turkish (Windows-1254)"
+msgstr "Turke (Windows-1254)"
+
+# from: KDE KIO
+msgid "Type"
+msgstr "Lloj"
+
+# from: LibreOffice
+msgid "Unicode"
+msgstr "Unicode"
+
+# from: LibreOffice
+msgid "Unicode (UTF-7)"
+msgstr "Unicode (UTF-7)"
+
+# from: LibreOffice
+msgid "Unicode (UTF-8)"
+msgstr "Unicode (UTF-8)"
+
+# from: GTK 3
+msgid "Up"
+msgstr "Sipër"
+
+# from: LibreOffice
+msgid "User Defined"
+msgstr "Përcaktuar nga përdoruesi"
+
+# from: Xfce xfce4-settings
+msgid "Value"
+msgstr "Vlerë"
+
+# from: LibreOffice
+msgid "Values"
+msgstr "Vlera"
+
+# from: Xfce xfce4-settings
+msgid "Vertical"
+msgstr "Vertikalisht"
+
+# from: LibreOffice
+msgid "Vietnamese"
+msgstr "Vietnameze"
+
+# from: LibreOffice
+msgid "Vietnamese (Windows-1258)"
+msgstr "Vietnameze (Windows-1258)"
+
+# from: KDE Frameworks
+msgid "View"
+msgstr "Shiheni"
+
+# from: LibreOffice
+msgid "White"
+msgstr "E bardhë"
+
+# from: KDE Dolphin
+msgid "Width"
+msgstr "Gjerësisë"
+
+# from: GTK 3
+msgid "Width:"
+msgstr "Gjerësia:"
+
+# from: Firefox
+msgid "X"
+msgstr "X"
+
+# from: Firefox
+msgid "Y"
+msgstr "Y"
+
+# from: LibreOffice
+msgid "Yellow"
+msgstr "E verdhë"
+
+# from: Firefox
+msgid "Z"
+msgstr "Z"
+
+# from: LibreOffice
+msgid "_Alignment:"
+msgstr "Rreshtimi:"
+
+# from: LibreOffice
+msgid "_Cross"
+msgstr "Kryq"
+
+# from: LibreOffice
+msgid "_Direction:"
+msgstr "Drejtimi:"
+
+# from: KDE KIO
+msgid "_File type:"
+msgstr "Lloj kartele:"
+
+# from: LibreOffice
+msgid "_Fill:"
+msgstr "Përmbushja:"
+
+# from: Xfce thunar
+msgid "_Format:"
+msgstr "Format:"
+
+# from: GTK 3
+msgid "_Height:"
+msgstr "Lartësia:"
+
+# from: GTK 3
+msgid "_High"
+msgstr "E lartë"
+
+# from: Xfce xfce4-settings
+msgid "_Horizontal"
+msgstr "Horizontalisht"
+
+# from: GTK 3
+msgid "_Insert"
+msgstr "Shto"
+
+# from: LibreOffice
+msgid "_Inside"
+msgstr "I brendshëm"
+
+# from: GTK 3
+msgid "_Layout"
+msgstr "Faqosja"
+
+# from: GTK 3
+msgid "_Low"
+msgstr "E ulët"
+
+# from: LibreOffice
+msgid "_Outside"
+msgstr "I jashtëm"
+
+# from: Xfce thunar
+msgid "_Pattern:"
+msgstr "Rregullsi:"
+
+# from: LibreOffice
+msgid "_Position:"
+msgstr "Pozicioni:"
+
+# from: Xfce xfce4-settings
+msgid "_Rotation:"
+msgstr "Rrotullim:"
+
+# from: LibreOffice
+msgid "_Select..."
+msgstr "Zgjidh..."
+
+# from: GTK 3
+msgid "_Size:"
+msgstr "Madhësia:"
+
+# from: Xfce thunar
+msgid "_Text:"
+msgstr "Tekst:"
+
+# from: KDE KIO
+msgid "_Type:"
+msgstr "Lloj:"
+
+# from: Xfce xfce4-settings
+msgid "_Vertical"
+msgstr "Vertikalisht"
+
+# from: GTK 3
+msgid "_Width:"
+msgstr "Gjerësia:"
+
+# from: LibreOffice
+msgid "_X:"
+msgstr "X:"
+
+# from: LibreOffice
+msgid "_Y:"
+msgstr "Y:"
+
+# from: LibreOffice
+msgid "centered"
+msgstr "në qëndër"
+
+# from: LibreOffice
+msgid "down"
+msgstr "poshtë"
+
+# from: LibreOffice
+msgid "left"
+msgstr "majtas"
+
+# from: Debian Installer
+msgid "no"
+msgstr "jo"
+
+# from: LibreOffice
+msgid "right"
+msgstr "djathtas"
+
+# from: Xfce xfce4-settings
+msgctxt "underline"
+msgid "Double"
+msgstr "Dyshe"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Error"
+msgstr "Gabim"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Low"
+msgstr "E ulët"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "None"
+msgstr "Asnjë"
+
+# from: LibreOffice
+msgctxt "underline"
+msgid "Single"
+msgstr "E vetme"
+
+# from: LibreOffice
+msgid "up"
+msgstr "lartë"
+
+# from: KDE KIO
+msgid "x"
+msgstr "x"
+
+# from: Firefox
+msgid "y"
+msgstr "S"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "po"
+
+# from: LibreOffice
+msgid "°"
+msgstr "°"

@@ -1,0 +1,294 @@
+# goffice (goffice-0.10.61) in ru: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+# from: Gnumeric
+msgid "%s to %s"
+msgstr "%s - %s"
+
+# from: LibreOffice
+msgid "3_D"
+msgstr "Трёхмерный"
+
+# from: Gnumeric
+msgid "Arrow"
+msgstr "Стрелка"
+
+# from: GTK 3
+msgid "Bold"
+msgstr "Полужирный"
+
+# from: Debian Installer
+msgid "Caribbean"
+msgstr "Карибские острова"
+
+# from: Geany
+msgid "Classes"
+msgstr "Классы"
+
+# from: Geany
+msgid "Color:"
+msgstr "Цвет:"
+
+# from: Gnumeric
+msgid "Contents"
+msgstr "Содержимое"
+
+# from: Gnumeric
+msgid "Count:"
+msgstr "Количество:"
+
+# from: GTK 3
+msgid "Cumulative"
+msgstr "Возрастающий"
+
+# from: Gnumeric
+msgid "Denominator:"
+msgstr "Делитель:"
+
+# from: Gnumeric
+msgid "Direction:"
+msgstr "Направление:"
+
+# from: Geany
+msgid "Dis_play:"
+msgstr "Отображение:"
+
+# from: Xfce xfce4-settings
+msgid "Distance:"
+msgstr "Расстояние:"
+
+# from: GTK 3
+msgid "Down"
+msgstr "Вниз"
+
+# from: GNOME Settings
+msgid "Edge"
+msgstr "Край"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Black"
+msgstr "Черный"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Bold"
+msgstr "Полужирный"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Italic"
+msgstr "Жирный курсив"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Oblique"
+msgstr "Жирный наклонный"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Book"
+msgstr "Обычный"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed"
+msgstr "Уплотнённый"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold"
+msgstr "Уплотнённый жирный"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Italic"
+msgstr "Уплотнённый жирный курсив"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Oblique"
+msgstr "Уплотнённый жирный наклонный"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Italic"
+msgstr "Уплотнённый курсив"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Oblique"
+msgstr "Уплотнённый наклонный"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Embossed"
+msgstr "Приподнятый"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Heavy"
+msgstr "Тяжёлый"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Italic"
+msgstr "Курсив"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Light"
+msgstr "Светлый"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light Italic"
+msgstr "Тонкий курсив"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Medium"
+msgstr "Средний"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Medium Italic"
+msgstr "Средний курсив"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Normal"
+msgstr "Нормальное"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Oblique"
+msgstr "Наклонный"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Regular"
+msgstr "Обычный"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Rounded"
+msgstr "Скруглённый"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Thin"
+msgstr "Тонкий"
+
+# from: GTK 3
+msgid "Invalid"
+msgstr "Неверный"
+
+# from: GTK 3
+msgid "Italic"
+msgstr "Курсив"
+
+# from: GTK 3
+msgid "Location"
+msgstr "Расположение"
+
+# from: Gnumeric
+msgid "Manual"
+msgstr "Вручную"
+
+# from: GTK 3
+msgid "Pick a Font"
+msgstr "Выберите шрифт"
+
+# from: Gnumeric
+msgid "Scope"
+msgstr "Диапазон"
+
+# from: GTK 3
+msgid "Self"
+msgstr "Особый"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Размер"
+
+# from: GNOME Shell
+msgid "Skip"
+msgstr "Пропустить"
+
+# from: GTK 3
+msgid "State"
+msgstr "Состояние"
+
+# from: Geany
+msgid "Steps"
+msgstr "Шаги"
+
+# from: LibreOffice
+msgid "Strikethrough:"
+msgstr "Зачёркивание:"
+
+# from: GTK 3
+msgid "Style:"
+msgstr "Начертание:"
+
+# from: GTK 3
+msgid "Subscript"
+msgstr "Подстрочный Индекс"
+
+# from: GTK 3
+msgid "Superscript"
+msgstr "Надстрочный Индекс"
+
+# from: Gnumeric
+msgid "Transpose"
+msgstr "Транспонировать"
+
+# from: GTK 3
+msgid "Up"
+msgstr "Вверх"
+
+# from: GTK 3
+msgid "Width:"
+msgstr "Ширина:"
+
+# from: GTK 3
+msgid "_Layout"
+msgstr "Размещение"
+
+# from: Gnumeric
+msgid "_Period:"
+msgstr "Период:"
+
+# from: Gnumeric
+msgid "content"
+msgstr "содержимое"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Double"
+msgstr "Двойное"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Error"
+msgstr "Ошибка"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Low"
+msgstr "Низкий"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "None"
+msgstr "Нет"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Single"
+msgstr "Одиночное"

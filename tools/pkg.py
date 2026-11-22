@@ -50,6 +50,10 @@ INTLTOOL = ['INTLTOOL_%s=%s' % (v.upper(), os.path.join(hostw.HOST, 'bin', 'intl
     ['%s=%s' % (v.upper(), os.path.join(hostw.HOST, 'bin', v).replace(chr(92), '/')) for v in ('xgettext', 'msgmerge', 'msgfmt', 'itstool', 'xmllint')] + \
     ['%s=%s' % (v.upper().replace('-', '_'), os.path.join(hostw.HOST, 'bin', v).replace(chr(92), '/'))
      for v in ('glib-genmarshal', 'glib-mkenums', 'glib-compile-schemas', 'glib-compile-resources')]
+# a package's own translations on with autoconf's gettext (2026-11-22): musl's gettext has not GNU libc's
+# _nl_msg_cat_cntr, which gettext's test looks for -- told the answer; the host's msgfmt (GMSGFMT) for po/
+NLS_ON = ['gt_cv_func_gnugettext1_libc=yes', 'gt_cv_func_gnugettext2_libc=yes',
+          'GMSGFMT=' + os.path.join(hostw.HOST, 'bin', 'msgfmt').replace(chr(92), '/')] + INTLTOOL
 
 RECIPES = {
     # headers only: _FORTIFY_SOURCE for musl (Chimera's choice)
@@ -58,7 +62,7 @@ RECIPES = {
     'zlib-ng': {'style': 'cmake', 'cmake': ['-DZLIB_COMPAT=ON', '-DZLIB_ENABLE_TESTS=OFF', '-DWITH_GTEST=OFF',
                                             '-DBUILD_TESTING=OFF'], 'deps': ['fortify-headers']},
     # (cports removes the grep/diff/less wrappers: chimerautils has its own)
-    'xz': {'style': 'autoconf', 'configure': ['--disable-nls', '--disable-doc', '--disable-static'],
+    'xz': {'style': 'autoconf', 'configure': [*NLS_ON, '--disable-doc', '--disable-static'],
            'deps': ['fortify-headers'],
            'remove': ['usr/bin/' + n for n in ('xzgrep', 'xzfgrep', 'xzegrep', 'lzgrep', 'lzfgrep', 'lzegrep', 'xzdiff',
                                                 'lzdiff', 'xzcmp', 'lzcmp', 'xzless', 'xzmore', 'lzless', 'lzmore')]},
@@ -83,8 +87,8 @@ RECIPES = {
                 'deps': ['ncurses']},
     'libxo': {'style': 'autoconf', 'configure': ['--disable-gettext', '--disable-static'],
               'deps': ['musl-bsd-headers']},
-    'attr': {'style': 'autoconf', 'configure': ['--disable-nls', '--disable-static'], 'deps': ['fortify-headers']},
-    'acl': {'style': 'autoconf', 'configure': ['--disable-nls', '--disable-static'], 'deps': ['attr']},
+    'attr': {'style': 'autoconf', 'configure': [*NLS_ON, '--disable-static'], 'deps': ['fortify-headers']},
+    'acl': {'style': 'autoconf', 'configure': [*NLS_ON, '--disable-static'], 'deps': ['attr']},
     # D10: Chimera's BSD-derived core tools (cports' options; tiny = the smaller set of features)
     'chimerautils': {'style': 'meson', 'meson': [
         '--libexecdir=/usr/libexec/chimerautils', '-Dchimera_realpath=enabled', '-Dtiny=enabled',
@@ -95,9 +99,8 @@ RECIPES = {
         '--disable-static', '--enable-multibyte', '--with-curses', 'bash_cv_termcap_lib=libncursesw'],
         'deps': ['ncurses']},
     # the person's shell (the NetBSD edition's D12): cports' options
-    'bash': {'style': 'autoconf', 'configure': [
-        '--without-bash-malloc', '--with-curses', '--with-installed-readline', '--disable-nls',
-        'gl_cv_func_working_acl_get_file=yes', 'ac_cv_lib_error_at_line=no', 'ac_cv_header_sys_cdefs_h=no'],
+    'bash': {'style': 'autoconf', 'configure': [*NLS_ON, 
+        '--without-bash-malloc', '--with-curses', '--with-installed-readline', 'gl_cv_func_working_acl_get_file=yes', 'ac_cv_lib_error_at_line=no', 'ac_cv_header_sys_cdefs_h=no'],
         'deps': ['ncurses', 'readline']},
     # keys-only SSH (the NetBSD edition's D9): cports' options without PAM, Kerberos, security keys, X11
     'openssh': {'style': 'autoconf', 'configure': [
@@ -115,9 +118,9 @@ RECIPES = {
         'deps': ['fortify-headers']},
     # cports' options, but e2fsprogs' own libuuid and libblkid (no util-linux in the base) and no
     # FUSE; the host tools pin the same source (mke2fs.exe)
-    'e2fsprogs': {'style': 'autoconf', 'pin': ('host', 'e2fsprogs-1.47.4'), 'configure': [
+    'e2fsprogs': {'style': 'autoconf', 'pin': ('host', 'e2fsprogs-1.47.4'), 'configure': [*NLS_ON, 
         '--enable-elf-shlibs', '--enable-symlink-install', '--enable-relative-symlinks', '--disable-rpath',
-        '--disable-fsck', '--disable-uuidd', '--disable-fuse2fs', '--disable-nls', '--with-root-prefix=/usr',
+        '--disable-fsck', '--disable-uuidd', '--disable-fuse2fs', '--with-root-prefix=/usr',
         '--sbindir=/usr/bin', '--without-udev-rules-dir', '--without-crond-dir', '--without-systemd-unit-dir',
         'e2fsprogs_cv_struct_st_flags=no'],
         'install': ['-j1', 'install-libs']},
@@ -240,12 +243,7 @@ RECIPES = {
     'libssh2': {'style': 'autoconf', 'configure': ['--disable-docker-tests', '--disable-static', '--with-crypto=openssl'],
                 'deps': ['openssl', 'zlib-ng']},
     'mc': {'style': 'autoconf', 'configure': ['--with-screen=slang', '--without-x', '--without-gpm-mouse',
-                                            '--disable-static',
-                                            # its translations (2026-11-22): musl's gettext has not GNU's
-                                            # _nl_msg_cat_cntr, which gettext's test looks for -- told it is there
-                                            'gt_cv_func_gnugettext1_libc=yes', 'gt_cv_func_gnugettext2_libc=yes',
-                                            'GMSGFMT=' + os.path.join(hostw.HOST, 'bin', 'msgfmt').replace(chr(92), '/'),
-                                            ] + INTLTOOL,
+                                            '--disable-static'] + NLS_ON,       # (its translations, 2026-11-22)
            'deps': ['glib', 'slang', 'libssh2', 'e2fsprogs']},
     # ---- X7: the GPU ----
     # Mesa without LLVM (the NetBSD edition's options, N12): crocus and softpipe, EGL with the gemx platform (GL in GEM
@@ -287,7 +285,7 @@ RECIPES = {
         'YACC=' + os.path.join(hostw.HOST, 'bin', 'win_bison.exe').replace('\\', '/')], 'deps': ['fortify-headers']},
     'wpa_supplicant': {'style': 'custom', 'deps': ['libnl', 'openssl']},
     # X9e: the Developer component's make (tools/devkit.py): GNU make, the source the host's make is built from
-    'make': {'style': 'autoconf', 'pin': ('host', 'make-4.4.1'), 'configure': ['--without-guile', '--disable-nls'],
+    'make': {'style': 'autoconf', 'pin': ('host', 'make-4.4.1'), 'configure': [*NLS_ON, '--without-guile', ],
              'deps': ['fortify-headers']},
     # ---- X10a: WPE WebKit's libraries (the NetBSD edition's N12b versions; cports' options) ----
     'libjpeg-turbo': {'style': 'cmake', 'cmake': ['-DENABLE_STATIC=OFF', '-DWITH_JAVA=OFF',
@@ -305,8 +303,8 @@ RECIPES = {
     'libxslt': {'style': 'autoconf', 'configure': ['--disable-static', '--without-python', '--without-crypto'],
                 'deps': ['libxml2']},
     'libtasn1': {'style': 'autoconf', 'configure': ['--disable-static', '--disable-doc']},
-    'libgpg-error': {'style': 'autoconf', 'configure': ['--disable-static', '--disable-doc', '--disable-tests',
-                                                        '--disable-nls', '--enable-install-gpg-error-config']},
+    'libgpg-error': {'style': 'autoconf', 'configure': [*NLS_ON, '--disable-static', '--disable-doc', '--disable-tests',
+                                                        '--enable-install-gpg-error-config']},
     # (gpgrt-config found in the sysroot, libgpg-error's: configure looks in PREFIX/bin)
     'libgcrypt': {'style': 'autoconf', 'configure': ['--disable-static', '--disable-doc', '--disable-padlock-support',
                                                      '--with-libgpg-error-prefix=' + S.replace('\\', '/') + '/usr'],
@@ -318,8 +316,8 @@ RECIPES = {
     # ---- X11a: the applications' libraries ----
     'librsvg': {'style': 'custom', 'deps': ['cairo', 'pango', 'gdk-pixbuf', 'libxml2', 'glib', 'harfbuzz', 'freetype', 'fontconfig']},
     # structured files for AbiWord and Gnumeric: zip, OLE2, ODF and OOXML packages
-    'libgsf': {'style': 'autoconf', 'configure': ['--disable-static', '--without-gdk-pixbuf', '--disable-introspection',
-                                                  '--disable-nls'], 'deps': ['glib', 'libxml2', 'zlib-ng', 'bzip2']},
+    'libgsf': {'style': 'autoconf', 'configure': [*NLS_ON, '--disable-static', '--without-gdk-pixbuf', '--disable-introspection',
+                                                  ], 'deps': ['glib', 'libxml2', 'zlib-ng', 'bzip2']},
     # spelling: the library (its tools beside it), Enchant over it; the dictionaries are LibreOffice's (dicts)
     'hunspell': {'style': 'custom'},
     'dicts': {'style': 'custom', 'pin': ('libreoffice-26.8.3', 'dictionaries')},
@@ -393,11 +391,11 @@ RECIPES = {
                'deps': ['gmp']},
     # Claws' TLS: no p11-kit, TPM, IDN, DANE, compression, tools, C++ or Guile; its own libunistring; the
     # system's certificates
-    'gnutls': {'style': 'autoconf', 'configure': [
+    'gnutls': {'style': 'autoconf', 'configure': [*NLS_ON, 
         '--disable-static', '--disable-openssl-compatibility', '--without-idn', '--without-tpm', '--without-tpm2',
         '--without-p11-kit', '--disable-libdane', '--without-brotli', '--without-zstd', '--with-included-unistring',
         '--disable-tools', '--disable-cxx', '--disable-doc', '--disable-tests', '--disable-manpages',
-        '--disable-guile', '--disable-nls', '--disable-full-test-suite', '--disable-valgrind-tests',
+        '--disable-guile', '--disable-full-test-suite', '--disable-valgrind-tests',
         '--with-default-trust-store-file=/System/Settings/ssl/cert.pem'],
         'deps': ['nettle', 'libtasn1', 'zlib-ng']},
     # the HTML5 parser of Claws' litehtml viewer
@@ -472,7 +470,7 @@ RECIPES = {
     #      FFmpeg for the rest) ----
     'gstreamer': {'style': 'meson', 'meson': [
         '-Dtests=disabled', '-Dexamples=disabled', '-Dbenchmarks=disabled', '-Dintrospection=disabled',
-        '-Dnls=disabled', '-Ddoc=disabled', '-Dlibunwind=disabled', '-Dlibdw=disabled', '-Dptp-helper=disabled',
+        '-Dnls=enabled', '-Ddoc=disabled', '-Dlibunwind=disabled', '-Dlibdw=disabled', '-Dptp-helper=disabled',
         '-Dbash-completion=disabled', '-Dcheck=disabled', '-Dtools=enabled'], 'deps': ['glib']},
     'gst-plugins-base': {'style': 'meson', 'meson': [
         '-Dauto_features=disabled', '-Dapp=enabled', '-Daudioconvert=enabled', '-Daudiomixer=enabled',
@@ -481,16 +479,16 @@ RECIPES = {
         '-Dplayback=enabled', '-Drawparse=enabled', '-Dtypefind=enabled', '-Dvideoconvertscale=enabled',
         '-Dvideorate=enabled', '-Dvideotestsrc=enabled', '-Dvolume=enabled', '-Dalsa=enabled', '-Dgl=enabled',
         '-Dgl_api=gles2', '-Dgl_platform=egl', '-Dgl_winsys=egl', '-Dtools=enabled', '-Dexamples=disabled',
-        '-Dtests=disabled', '-Dintrospection=disabled', '-Dnls=disabled', '-Ddoc=disabled', '-Dorc=disabled'],
+        '-Dtests=disabled', '-Dintrospection=disabled', '-Dnls=enabled', '-Ddoc=disabled', '-Dorc=disabled'],
         'deps': ['gstreamer', 'alsa-lib', 'mesa']},
     'gst-plugins-good': {'style': 'meson', 'meson': [
         '-Dauto_features=disabled', '-Dautodetect=enabled', '-Disomp4=enabled', '-Dmatroska=enabled',
         '-Daudioparsers=enabled', '-Dwavparse=enabled', '-Did3demux=enabled', '-Dapetag=enabled', '-Daudiofx=enabled',
-        '-Dexamples=disabled', '-Dtests=disabled', '-Dnls=disabled', '-Ddoc=disabled', '-Dorc=disabled'],
+        '-Dexamples=disabled', '-Dtests=disabled', '-Dnls=enabled', '-Ddoc=disabled', '-Dorc=disabled'],
         'deps': ['gst-plugins-base']},
     'gst-plugins-bad': {'style': 'meson', 'meson': [
         '-Dauto_features=disabled', '-Dvideoparsers=enabled', '-Ddebugutils=enabled', '-Dsubenc=enabled',
-        '-Dva=enabled', '-Dexamples=disabled', '-Dtests=disabled', '-Dnls=disabled', '-Ddoc=disabled',
+        '-Dva=enabled', '-Dexamples=disabled', '-Dtests=disabled', '-Dnls=enabled', '-Ddoc=disabled',
         '-Dorc=disabled', '-Dintrospection=disabled', '-Dtools=disabled'],
         'deps': ['gst-plugins-base', 'libva', 'libdrm']},
     'gst-libav': {'style': 'meson', 'meson': ['-Ddoc=disabled', '-Dtests=disabled'],

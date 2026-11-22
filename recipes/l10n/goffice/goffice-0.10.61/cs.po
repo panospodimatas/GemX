@@ -1,0 +1,18 @@
+# goffice (goffice-0.10.61) in cs: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+
+# from: GTK 3
+msgid "Bold"
+msgstr "Tučné"
+
+# from: Thunderbird
+msgid "Bold italic"
+msgstr "Tučná kurzíva"
+
+# from: GTK 3
+msgid "Italic"
+msgstr "Kurzíva"

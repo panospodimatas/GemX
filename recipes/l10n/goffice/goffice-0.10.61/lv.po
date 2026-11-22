@@ -1,0 +1,46 @@
+# goffice (goffice-0.10.61) in lv: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lv\n"
+
+# from: Gnumeric
+msgid "Arrow"
+msgstr "Būlta"
+
+# from: GTK 3
+msgid "Bold"
+msgstr "Treknraksts"
+
+# from: Thunderbird
+msgid "Bold italic"
+msgstr "Trekns slīps"
+
+# from: Gnumeric
+msgid "Contents"
+msgstr "Saturs"
+
+# from: Xfce xfce4-settings
+msgid "Distance:"
+msgstr "Attālums:"
+
+# from: GTK 3
+msgid "Down"
+msgstr "Uz leju"
+
+# from: KDE Frameworks
+msgid "Font style:"
+msgstr "Fonta stils:"
+
+# from: GTK 3
+msgid "Italic"
+msgstr "Kursīvs"
+
+# from: GTK 3
+msgid "State"
+msgstr "Stāvoklis"
+
+# from: GTK 3
+msgid "Up"
+msgstr "Uz augšu"

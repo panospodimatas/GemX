@@ -1,0 +1,442 @@
+# goffice (goffice-0.10.61) in lb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lb\n"
+
+# from: LibreOffice
+msgid "3_D"
+msgstr "3D"
+
+# from: LibreOffice
+msgid "Alignment"
+msgstr "Ausriichten"
+
+# from: Geany
+msgid "Arabic"
+msgstr "Arabesch"
+
+# from: LibreOffice
+msgid "Arrow"
+msgstr "Feiler"
+
+# from: LibreOffice
+msgid "Automatic"
+msgstr "Automatesch"
+
+# from: Geany
+msgid "Baltic"
+msgstr "Baltesch"
+
+# from: LibreOffice
+msgid "Black"
+msgstr "Schwaarz"
+
+# from: LibreOffice
+msgid "Blue"
+msgstr "Blo"
+
+# from: LibreOffice
+msgid "Bold"
+msgstr "Fett"
+
+# from: Geany
+msgid "Bottom"
+msgstr "Ënnen"
+
+# from: LibreOffice
+msgid "Bottom left"
+msgstr "Ënne lénks"
+
+# from: LibreOffice
+msgid "Bottom right"
+msgstr "Ënne riets"
+
+# from: LibreOffice
+msgid "Center"
+msgstr "Mëtt"
+
+# from: Geany
+msgid "Central European"
+msgstr "Zentraleuropäesch"
+
+# from: LibreOffice
+msgid "Chart"
+msgstr "Diagramm"
+
+# from: Geany
+msgid "Class"
+msgstr "Klass"
+
+# from: Geany
+msgid "Classes"
+msgstr "Klassen"
+
+# from: LibreOffice
+msgid "Color"
+msgstr "Faarf"
+
+# from: LibreOffice
+msgid "Contents"
+msgstr "Inhalt"
+
+# from: Geany
+msgid "Create"
+msgstr "Erstellen"
+
+# from: LibreOffice
+msgid "Currency"
+msgstr "Währung"
+
+# from: LibreOffice
+msgid "Cyan"
+msgstr "Cyan"
+
+# from: Geany
+msgid "Cyrillic"
+msgstr "Kyrillesch"
+
+# from: LibreOffice
+msgid "Data"
+msgstr "Daten"
+
+# from: LibreOffice
+msgid "Date"
+msgstr "Datum"
+
+# from: LibreOffice
+msgid "Default"
+msgstr "Standard"
+
+# from: LibreOffice
+msgid "Description"
+msgstr "Beschreiwung"
+
+# from: Geany
+msgid "Document"
+msgstr "Dokument"
+
+# from: LibreOffice
+msgid "FALSE"
+msgstr "FALSCH"
+
+# from: LibreOffice
+msgid "Font"
+msgstr "Schrëft"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Black"
+msgstr "Schwaarz"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold"
+msgstr "Fett"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Book"
+msgstr "Buch"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Italic"
+msgstr "Kursiv"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Normal"
+msgstr "Normal"
+
+# from: Geany
+msgid "Format"
+msgstr "Formateiren"
+
+# from: Geany
+msgid "General"
+msgstr "Allgemeng"
+
+# from: Geany
+msgid "Greek"
+msgstr "Griichesch"
+
+# from: LibreOffice
+msgid "Green"
+msgstr "Gréng"
+
+# from: Geany
+msgid "Hebrew"
+msgstr "Hebräesch"
+
+# from: LibreOffice
+msgid "Horizontal"
+msgstr "Horizontal"
+
+# from: LibreOffice
+msgid "Image"
+msgstr "Bild"
+
+# from: LibreOffice
+msgid "Images"
+msgstr "Biller"
+
+# from: LibreOffice
+msgid "Index"
+msgstr "Index"
+
+# from: LibreOffice
+msgid "Italic"
+msgstr "Kursiv"
+
+# from: Geany
+msgid "Japanese"
+msgstr "Japanesch"
+
+# from: Geany
+msgid "Korean"
+msgstr "Koreanesch"
+
+# from: Geany
+msgid "Label"
+msgstr "Label"
+
+# from: Geany
+msgid "Labels"
+msgstr "Label"
+
+# from: Geany
+msgid "Left"
+msgstr "Lenks"
+
+# from: Geany
+msgid "Line"
+msgstr "Zeil"
+
+# from: LibreOffice
+msgid "Lines"
+msgstr "Zeilen"
+
+# from: Firefox
+msgid "Location"
+msgstr "Standuert"
+
+# from: LibreOffice
+msgid "M_aximum"
+msgstr "Maximum"
+
+# from: LibreOffice
+msgid "M_inimum"
+msgstr "Minimum"
+
+# from: LibreOffice
+msgid "Magenta"
+msgstr "Magenta"
+
+# from: LibreOffice
+msgid "Manual"
+msgstr "Manuell"
+
+# from: LibreOffice
+msgid "Name"
+msgstr "Numm"
+
+# from: Geany
+msgid "New"
+msgstr "Nei"
+
+# from: Geany
+msgid "None"
+msgstr "Ouni"
+
+# from: LibreOffice
+msgid "Normal"
+msgstr "Normal"
+
+# from: LibreOffice
+msgid "Number"
+msgstr "Nummer"
+
+# from: Geany
+msgid "Other"
+msgstr "Anerer"
+
+# from: LibreOffice
+msgid "Outline"
+msgstr "Konturen"
+
+# from: LibreOffice
+msgid "Point"
+msgstr "Punkt"
+
+# from: LibreOffice
+msgid "Position"
+msgstr "Positioun"
+
+# from: Geany
+msgid "Properties"
+msgstr "Eegenschaften"
+
+# from: LibreOffice
+msgid "Red"
+msgstr "Rout"
+
+# from: Geany
+msgid "Right"
+msgstr "Riets"
+
+# from: Geany
+msgid "Save"
+msgstr "Späicheren"
+
+# from: Geany
+msgid "Save as"
+msgstr "Späicheren als"
+
+# from: Geany
+msgid "Settings"
+msgstr "Astellungen"
+
+# from: LibreOffice
+msgid "Shape"
+msgstr "Form"
+
+# from: LibreOffice
+msgid "Size"
+msgstr "Gréisst"
+
+# from: Ubuntu Ubiquity
+msgid "Skip"
+msgstr "Iwwersprangen"
+
+# from: LibreOffice
+msgid "TRUE"
+msgstr "RICHTEG"
+
+# from: LibreOffice
+msgid "Text"
+msgstr "Text"
+
+# from: LibreOffice
+msgid "Time"
+msgstr "Zäit"
+
+# from: LibreOffice
+msgid "Title"
+msgstr "Titel"
+
+# from: Geany
+msgid "Top"
+msgstr "Uewen"
+
+# from: LibreOffice
+msgid "Top left"
+msgstr "Uewe lénks"
+
+# from: LibreOffice
+msgid "Top right"
+msgstr "Uewe riets"
+
+# from: Geany
+msgid "Turkish"
+msgstr "Türkesch"
+
+# from: LibreOffice
+msgid "Type"
+msgstr "Typ"
+
+# from: Geany
+msgid "Unicode"
+msgstr "Unicode"
+
+# from: Geany
+msgid "Up"
+msgstr "Erop"
+
+# from: LibreOffice
+msgid "User Defined"
+msgstr "Benotzer-definéiert1"
+
+# from: Geany
+msgid "Vietnamese"
+msgstr "Vietnamesesch"
+
+# from: Geany
+msgid "View"
+msgstr "Usicht"
+
+# from: Geany
+msgid "Western"
+msgstr "Westlech"
+
+# from: LibreOffice
+msgid "White"
+msgstr "Wäiss"
+
+# from: LibreOffice
+msgid "Width:"
+msgstr "Breet:"
+
+# from: Firefox
+msgid "X"
+msgstr "X"
+
+# from: Firefox
+msgid "Y"
+msgstr "Y"
+
+# from: LibreOffice
+msgid "Yellow"
+msgstr "Giel"
+
+# from: Firefox
+msgid "Z"
+msgstr "Z"
+
+# from: LibreOffice
+msgid "_Height:"
+msgstr "Héicht:"
+
+# from: LibreOffice
+msgid "_Horizontal"
+msgstr "Horizontal"
+
+# from: Geany
+msgid "_Insert"
+msgstr "Afügen"
+
+# from: LibreOffice
+msgid "_Text:"
+msgstr "Text: "
+
+# from: Geany
+msgid "_Type:"
+msgstr "Typ:"
+
+# from: LibreOffice
+msgid "_Width:"
+msgstr "Breet:"
+
+# from: LibreOffice
+msgctxt "underline"
+msgid "Double"
+msgstr "Duebel"
+
+# from: Geany
+msgctxt "underline"
+msgid "Error"
+msgstr "Feeler"
+
+# from: Geany
+msgctxt "underline"
+msgid "None"
+msgstr "Ouni"
+
+# from: Firefox
+msgid "x"
+msgstr "A"
+
+# from: Firefox
+msgid "y"
+msgstr "y"

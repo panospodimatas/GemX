@@ -1,0 +1,769 @@
+# goffice (goffice-0.10.61) in et: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: et\n"
+
+# from: Gnumeric
+msgid "%s to %s"
+msgstr "%s kuni %s"
+
+# from: Gnumeric
+msgid "0"
+msgstr "0"
+
+# from: LibreOffice
+msgid "3_D"
+msgstr "Ruumiline"
+
+# from: LibreOffice
+msgid "A_ngle:"
+msgstr "Nurk:"
+
+# from: Gnumeric
+msgid "Accounting"
+msgstr "Bilanss"
+
+# from: GTK 3
+msgid "Advanced"
+msgstr "Laiendatud"
+
+# from: LibreOffice
+msgid "Anchor"
+msgstr "Ankurdamine"
+
+# from: LibreOffice
+msgid "Anchor:"
+msgstr "Ankurdusviis:"
+
+# from: Gnumeric
+msgid "Arrow"
+msgstr "Nool"
+
+# from: LibreOffice
+msgid "Attributes"
+msgstr "Atribuudid"
+
+# from: GNOME Settings
+msgid "B_rightness:"
+msgstr "Heledus:"
+
+# from: AbiWord
+msgid "Bar"
+msgstr "Tulp"
+
+# from: GTK 3
+msgid "Bold"
+msgstr "Rasvane"
+
+# from: Gnumeric
+msgid "Bold italic"
+msgstr "Rasvane kaldkiri"
+
+# from: GNOME Settings
+msgid "Both"
+msgstr "Mõlemad"
+
+# from: GTK 3
+msgid "Bottom"
+msgstr "Alla"
+
+# from: LibreOffice
+msgid "Bottom left"
+msgstr "All vasakul"
+
+# from: LibreOffice
+msgid "Bottom right"
+msgstr "All paremal"
+
+# from: Debian Installer
+msgid "Caribbean"
+msgstr "Kariibi meri"
+
+# from: Gnumeric
+msgid "Case Sensitive"
+msgstr "Tõstutundlik"
+
+# from: Gnumeric
+msgid "Cauchy"
+msgstr "Cauchy"
+
+# from: GTK 3
+msgid "Center"
+msgstr "Keskele"
+
+# from: AbiWord
+msgid "Centered"
+msgstr "Keskjoondatud"
+
+# from: Geany
+msgid "Class"
+msgstr "Klass"
+
+# from: Geany
+msgid "Classes"
+msgstr "Klassid"
+
+# from: GTK 3
+msgid "Color"
+msgstr "Värv"
+
+# from: Geany
+msgid "Color:"
+msgstr "Värv:"
+
+# from: GNOME Settings
+msgid "Colors"
+msgstr "Värvid"
+
+# from: Geany
+msgid "Column:"
+msgstr "Veerg:"
+
+# from: Gnumeric
+msgid "Columns"
+msgstr "Veerud"
+
+# from: Gnumeric
+msgid "Contents"
+msgstr "Sisu"
+
+# from: Geany
+msgid "Create"
+msgstr "Loo"
+
+# from: Gnumeric
+msgid "Currency"
+msgstr "Raha"
+
+# from: LibreOffice
+msgid "Custom..."
+msgstr "Kohandatud..."
+
+# from: Gnumeric
+msgid "Description"
+msgstr "Kirjeldus"
+
+# from: Gnumeric
+msgid "Direction:"
+msgstr "Suund:"
+
+# from: Geany
+msgid "Dis_play:"
+msgstr "Näidatav:"
+
+# from: Xfce xfce4-settings
+msgid "Distance:"
+msgstr "Vahemaa:"
+
+# from: Gnumeric
+msgid "Distribution:"
+msgstr "Jaotus:"
+
+# from: Geany
+msgid "Document"
+msgstr "Dokument"
+
+# from: GTK 3
+msgid "Down"
+msgstr "Allanool"
+
+# from: Gnumeric
+msgid "Duplicate"
+msgstr "Paljunda"
+
+# from: GTK 3
+msgid "End"
+msgstr "End"
+
+# from: AbiWord
+msgid "Equation"
+msgstr "Võrdus"
+
+# from: Gnumeric
+msgid "Exponential"
+msgstr "Eksponent-"
+
+# from: GTK 3
+msgid "Fill"
+msgstr "Rööpne"
+
+# from: Gnumeric
+msgid "Font style:"
+msgstr "Fondi stiil:"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Black"
+msgstr "Must"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Bold"
+msgstr "Rasvane"
+
+# from: AbiWord
+msgctxt "FontFace"
+msgid "Bold Italic"
+msgstr "Rasvane kaldkiri"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Oblique"
+msgstr "Paks viltukiri"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Book"
+msgstr "Raamatukiri"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed"
+msgstr "Tihendatud"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold"
+msgstr "Tihendatud kaldkiri"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Italic"
+msgstr "Tihendatud paks kaldkiri"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Oblique"
+msgstr "Tihendatud paks viltukiri"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Italic"
+msgstr "Tihendatud kaldkiri"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Oblique"
+msgstr "Tihendatud viltukiri"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Embossed"
+msgstr "Kõrgendatud"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Italic"
+msgstr "Kursiiv"
+
+# from: Xfce xfce4-settings
+msgctxt "FontFace"
+msgid "Light"
+msgstr "Hele"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light Italic"
+msgstr "Kerge kaldkiri"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Medium"
+msgstr "Keskmine"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Normal"
+msgstr "Normaalne"
+
+# from: KDE Frameworks
+msgctxt "FontFace"
+msgid "Oblique"
+msgstr "Viltune (obliikva)"
+
+# from: AbiWord
+msgctxt "FontFace"
+msgid "Regular"
+msgstr "Tavaline"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Rounded"
+msgstr "Ümardatud"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Sans"
+msgstr "Sans"
+
+# from: GNOME Settings
+msgctxt "FontFace"
+msgid "Thin"
+msgstr "Peenike"
+
+# from: LibreOffice
+msgid "Gradient"
+msgstr "Üleminek"
+
+# from: Gnumeric
+msgid "Histogram"
+msgstr "Histogramm"
+
+# from: Xfce xfce4-settings
+msgid "Horizontal"
+msgstr "Horisontaalne"
+
+# from: Geany
+msgid "ID"
+msgstr "ID"
+
+# from: Gnumeric
+msgid "I_nside"
+msgstr "Sisemine"
+
+# from: AbiWord
+msgid "Image"
+msgstr "Pilt"
+
+# from: GTK 3
+msgid "Index"
+msgstr "Indeks"
+
+# from: Gnumeric
+msgid "Inside"
+msgstr "Sisemine"
+
+# from: GTK 3
+msgid "Invalid"
+msgstr "Vigane"
+
+# from: GTK 3
+msgid "Italic"
+msgstr "Kursiiv"
+
+# from: GTK 3
+msgid "Layout"
+msgstr "Paigutus"
+
+# from: GTK 3
+msgid "Left"
+msgstr "Vasakule nool"
+
+# from: GTK 3
+msgid "Location"
+msgstr "Asukoht"
+
+# from: Gnumeric
+msgid "M_aximum"
+msgstr "Maksimum"
+
+# from: Gnumeric
+msgid "M_inimum"
+msgstr "Miinimum"
+
+# from: Gnumeric
+msgid "Manual"
+msgstr "Manuaalne"
+
+# from: LibreOffice
+msgid "Mapping"
+msgstr "Seostamine"
+
+# from: Gnumeric
+msgid "Max"
+msgstr "Max"
+
+# from: Gnumeric
+msgid "Min"
+msgstr "Min"
+
+# from: GNOME Settings
+msgid "Model"
+msgstr "Mudel"
+
+# from: Gnumeric
+msgid "Move"
+msgstr "Liiguta"
+
+# from: LibreOffice
+msgid "Negative"
+msgstr "Negatiivne"
+
+# from: GTK 3
+msgid "New"
+msgstr "Uus"
+
+# from: AbiWord
+msgid "Number of columns"
+msgstr "Veergude arv"
+
+# from: LibreOffice
+msgid "O_utside"
+msgstr "Välisservaga tasa"
+
+# from: LibreOffice
+msgid "Object"
+msgstr "Objekt"
+
+# from: LibreOffice
+msgid "Order:"
+msgstr "Järjestus:"
+
+# from: Gnumeric
+msgid "Outline"
+msgstr "Esiletoodud"
+
+# from: LibreOffice
+msgid "Outside"
+msgstr "Välisservaga tasa"
+
+# from: Geany
+msgid "Overwrite"
+msgstr "Kirjuta üle"
+
+# from: KDE Dolphin
+msgid "Path"
+msgstr "Asukoht"
+
+# from: Gnumeric
+msgid "Pattern"
+msgstr "Muster"
+
+# from: LibreOffice
+msgid "Percent"
+msgstr "Protsent"
+
+# from: Gnumeric
+msgid "Percentage"
+msgstr "Protsent"
+
+# from: GTK 3
+msgid "Pick a Font"
+msgstr "Kirjatüübi valimine"
+
+# from: AbiWord
+msgid "Position"
+msgstr "Asukoht"
+
+# from: GNOME Settings
+msgid "Power"
+msgstr "Vooluhaldus"
+
+# from: GTK 3
+msgid "Preview:"
+msgstr "Näidis:"
+
+# from: GTK 3
+msgid "Properties"
+msgstr "Omadused"
+
+# from: LibreOffice
+msgid "Radius"
+msgstr "Raadius"
+
+# from: LibreOffice
+msgid "Relative"
+msgstr "Suhteline"
+
+# from: Xfce xfce4-settings
+msgid "Resolution:"
+msgstr "Resolutsioon:"
+
+# from: GTK 3
+msgid "Right"
+msgstr "Paremale nool"
+
+# from: LibreOffice
+msgid "Rotation"
+msgstr "Pööramine"
+
+# from: Gnumeric
+msgid "Rows"
+msgstr "Read"
+
+# from: Gnumeric
+msgid "Sample"
+msgstr "Valim"
+
+# from: GTK 3
+msgid "Save"
+msgstr "Salvesta"
+
+# from: GNOME Settings
+msgid "Scale"
+msgstr "Kogu pilt nähtaval"
+
+# from: Gnumeric
+msgid "Scientific"
+msgstr "Teaduslik"
+
+# from: Gnumeric
+msgid "Scope"
+msgstr "Skoop"
+
+# from: AbiWord
+msgid "Script:"
+msgstr "Skript:"
+
+# from: Gnumeric
+msgid "Separator:"
+msgstr "Eraldaja:"
+
+# from: LibreOffice
+msgid "Shape"
+msgstr "Kujund"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Suurus"
+
+# from: KDE KIO
+msgid "Skip"
+msgstr "Jäta vahele"
+
+# from: GNOME Settings
+msgid "Span"
+msgstr "Üle mitme ekraani"
+
+# from: GNOME Settings
+msgid "Start"
+msgstr "Alusta"
+
+# from: LibreOffice
+msgid "State"
+msgstr "Maakond"
+
+# from: Gnumeric
+msgid "Statistics"
+msgstr "Statistika"
+
+# from: Geany
+msgid "Steps"
+msgstr "Sammud"
+
+# from: LibreOffice
+msgid "Strikethrough:"
+msgstr "Läbikriipsutus:"
+
+# from: GTK 3
+msgid "Style:"
+msgstr "Laad:"
+
+# from: Gnumeric
+msgid "Subscript"
+msgstr "Alaindeks"
+
+# from: Gnumeric
+msgid "Superscript"
+msgstr "Ülaindeks"
+
+# from: LibreOffice
+msgid "Sur_face"
+msgstr "Kraabitud pind"
+
+# from: Gnumeric
+msgid "Text"
+msgstr "Tekst"
+
+# from: Xfce xfce4-settings
+msgid "Theme"
+msgstr "Teema"
+
+# from: Xfce xfce4-settings
+msgid "Theme:"
+msgstr "Kujundus:"
+
+# from: GTK 3
+msgid "Top"
+msgstr "Üles"
+
+# from: LibreOffice
+msgid "Top left"
+msgstr "Üleval vasakul"
+
+# from: LibreOffice
+msgid "Top right"
+msgstr "Üleval paremal"
+
+# from: Gnumeric
+msgid "Transpose"
+msgstr "Transponeeri"
+
+# from: Gnumeric
+msgid "Type"
+msgstr "Tüüp"
+
+# from: Gnumeric
+msgid "Underline:"
+msgstr "Jooni alla:"
+
+# from: Gnumeric
+msgid "Uniform"
+msgstr "Uniform"
+
+# from: GTK 3
+msgid "Up"
+msgstr "Ülesnool"
+
+# from: LibreOffice
+msgid "User Defined"
+msgstr "Omamääratud"
+
+# from: Geany
+msgid "Value"
+msgstr "Väärtus"
+
+# from: Xfce xfce4-settings
+msgid "Vertical"
+msgstr "Vertikaalne"
+
+# from: Geany
+msgid "View"
+msgstr "Vaade"
+
+# from: Gnumeric
+msgid "Weibull"
+msgstr "Weibull"
+
+# from: GTK 3
+msgid "Width:"
+msgstr "Laius:"
+
+# from: AbiWord
+msgid "_Alignment:"
+msgstr "Joondus:"
+
+# from: LibreOffice
+msgid "_Cross"
+msgstr "Ruudustik"
+
+# from: LibreOffice
+msgid "_Engineering notation"
+msgstr "Inseneriarvutuste kirjaviis"
+
+# from: Gnumeric
+msgid "_File type:"
+msgstr "Faili tüüp:"
+
+# from: LibreOffice
+msgid "_Fill:"
+msgstr "Täide"
+
+# from: Gnumeric
+msgid "_Format:"
+msgstr "Vorming:"
+
+# from: GTK 3
+msgid "_Height:"
+msgstr "Kõrgus:"
+
+# from: Xfce xfce4-settings
+msgid "_Horizontal"
+msgstr "Horisontaalne"
+
+# from: Gnumeric
+msgid "_Inside"
+msgstr "Sisemine"
+
+# from: GTK 3
+msgid "_Layout"
+msgstr "Paigutus"
+
+# from: LibreOffice
+msgid "_Outside"
+msgstr "Välisservaga tasa"
+
+# from: Gnumeric
+msgid "_Period:"
+msgstr "Periood:"
+
+# from: Geany
+msgid "_Position:"
+msgstr "Asukoht:"
+
+# from: Xfce xfce4-settings
+msgid "_Rotation:"
+msgstr "Pööramine:"
+
+# from: Xfce xfce4-settings
+msgid "_Vertical"
+msgstr "Vertikaalne"
+
+# from: LibreOffice
+msgid "_X:"
+msgstr "X:"
+
+# from: LibreOffice
+msgid "_Y:"
+msgstr "Y:"
+
+# from: LibreOffice
+msgid "centered"
+msgstr "keskjoondatud"
+
+# from: LibreOffice
+msgid "down"
+msgstr "all"
+
+# from: LibreOffice
+msgid "left"
+msgstr "vasakul"
+
+# from: Debian Installer
+msgid "no"
+msgstr "ei"
+
+# from: GNOME Settings
+msgid "page 3"
+msgstr "leht 3"
+
+# from: Gnumeric
+msgid "points"
+msgstr "punkti"
+
+# from: LibreOffice
+msgid "right"
+msgstr "paremal"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Double"
+msgstr "Topelt"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Error"
+msgstr "Viga"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Low"
+msgstr "Madal"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "None"
+msgstr "Puudub"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Single"
+msgstr "Üksik"
+
+# from: LibreOffice
+msgid "up"
+msgstr "üleval"
+
+# from: Firefox
+msgid "y"
+msgstr "h"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "jah"
+
+# from: LibreOffice
+msgid "°"
+msgstr "°"

@@ -1,0 +1,989 @@
+# goffice (goffice-0.10.61) in ar: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+# from: Gnumeric
+msgid "0"
+msgstr "0"
+
+# from: LibreOffice
+msgid "3_D"
+msgstr "ثلاثي الأبعاد"
+
+# from: GNOME Settings
+msgid ":"
+msgstr ":"
+
+# from: GTK 3
+msgid "Advanced"
+msgstr "متقدّم"
+
+# from: LibreOffice
+msgid "Anchor"
+msgstr "المربط"
+
+# from: LibreOffice
+msgid "Anchor:"
+msgstr "المرساة:"
+
+# from: Geany
+msgid "Arabic"
+msgstr "Arabic"
+
+# from: LibreOffice
+msgid "Arabic (ISO-8859-6)"
+msgstr "العربية (ISO-8859-6)"
+
+# from: LibreOffice
+msgid "Arabic (Windows-1256)"
+msgstr "العربية (Windows-1256)"
+
+# from: LibreOffice
+msgid "Area"
+msgstr "منطقة"
+
+# from: Gnumeric
+msgid "Arrow"
+msgstr "سهم"
+
+# from: LibreOffice
+msgid "Attributes"
+msgstr "الصفات"
+
+# from: GNOME Settings
+msgid "Automatic"
+msgstr "تلقائي"
+
+# from: GNOME Settings
+msgid "B_rightness:"
+msgstr "السطوع:"
+
+# from: Geany
+msgid "Baltic"
+msgstr "بلطيقي"
+
+# from: LibreOffice
+msgid "Baltic (ISO-8859-4)"
+msgstr "البلطيقية (ISO-8859-4)"
+
+# from: LibreOffice
+msgid "Baltic (Windows-1257)"
+msgstr "البلطيقية (Windows-1257)"
+
+# from: AbiWord
+msgid "Bar"
+msgstr "شريط"
+
+# from: GTK 3
+msgid "Black"
+msgstr "أسود"
+
+# from: Gnumeric
+msgid "Blue"
+msgstr "أزرق"
+
+# from: GTK 3
+msgid "Bold"
+msgstr "عريض"
+
+# from: Thunderbird
+msgid "Bold italic"
+msgstr "سميك مائل"
+
+# from: GNOME Settings
+msgid "Both"
+msgstr "كلاهما"
+
+# from: GTK 3
+msgid "Bottom"
+msgstr "قعر"
+
+# from: LibreOffice
+msgid "Bottom left"
+msgstr "أسفل يسارًا"
+
+# from: LibreOffice
+msgid "Bottom right"
+msgstr "أسفل اليمين"
+
+# from: GTK 3
+msgid "Bubble"
+msgstr "فقاعة"
+
+# from: Debian Installer
+msgid "Caribbean"
+msgstr "الكاريبي"
+
+# from: GTK 3
+msgid "Center"
+msgstr "وسّط"
+
+# from: AbiWord
+msgid "Centered"
+msgstr "موسط"
+
+# from: Geany
+msgid "Central European"
+msgstr "وسط أوروبي"
+
+# from: LibreOffice
+msgid "Chart"
+msgstr "المخطط البياني"
+
+# from: Debian Installer
+msgid "Chinese"
+msgstr "الصينية"
+
+# from: Geany
+msgid "Class"
+msgstr "صنف"
+
+# from: Geany
+msgid "Classes"
+msgstr "أصناف"
+
+# from: Geany
+msgid "Co_lor:"
+msgstr "اللون:"
+
+# from: Geany
+msgid "Colo_r:"
+msgstr "اللون:"
+
+# from: Geany
+msgid "Color:"
+msgstr "اللون:"
+
+# from: GNOME Settings
+msgid "Colors"
+msgstr "ألوان"
+
+# from: AbiWord
+msgid "Column"
+msgstr "عمودا"
+
+# from: Geany
+msgid "Column:"
+msgstr "العمود:"
+
+# from: Gnumeric
+msgid "Columns"
+msgstr "الأعمدة"
+
+# from: AbiWord
+msgid "Contents"
+msgstr "محتويات"
+
+# from: LibreOffice
+msgid "Conversion Direction"
+msgstr "اتّجاه التّحويل"
+
+# from: GTK 3
+msgid "Create"
+msgstr "أنشئ"
+
+# from: GTK 3
+msgid "Custom"
+msgstr "لون مخصّص"
+
+# from: LibreOffice
+msgid "Cyan"
+msgstr "سماوي"
+
+# from: Geany
+msgid "Cyrillic"
+msgstr "سريالي"
+
+# from: LibreOffice
+msgid "Cyrillic (ISO-8859-5)"
+msgstr "السيريلية (ISO-8859-5)"
+
+# from: LibreOffice
+msgid "Cyrillic (KOI8-R)"
+msgstr "السيريلية (KOI8-R)"
+
+# from: LibreOffice
+msgid "Cyrillic (Windows-1251)"
+msgstr "السيريلية (Windows-1251)"
+
+# from: GNOME Shell
+msgid "Dash"
+msgstr "الشريط"
+
+# from: Geany
+msgid "Data"
+msgstr "معطيات"
+
+# from: LibreOffice
+msgid "Deci_mal places:"
+msgstr "المنازل العشرية:"
+
+# from: GNOME Settings
+msgid "Default"
+msgstr "المبدئي"
+
+# from: AbiWord
+msgid "Description"
+msgstr "الوصف"
+
+# from: GNOME Settings
+msgid "Details"
+msgstr "تفاصيل"
+
+# from: Gnumeric
+msgid "Direction:"
+msgstr "الإتجاه:"
+
+# from: Geany
+msgid "Dis_play:"
+msgstr "العرض:"
+
+# from: Gnumeric
+msgid "Discrete"
+msgstr "متقطع"
+
+# from: Xfce xfce4-settings
+msgid "Distance:"
+msgstr "مسافة:"
+
+# from: Geany
+msgid "Document"
+msgstr "مستند"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "نقطة"
+
+# from: GTK 3
+msgid "Down"
+msgstr "Down"
+
+# from: Gnumeric
+msgid "Duplicate"
+msgstr "مضاعفة"
+
+# from: GTK 3
+msgid "End"
+msgstr "End"
+
+# from: AbiWord
+msgid "Equation"
+msgstr "معادلة"
+
+# from: Gnumeric
+msgid "Exponential"
+msgstr "أسّي"
+
+# from: LibreOffice
+msgid "FALSE"
+msgstr "FALSE"
+
+# from: GTK 3
+msgid "Fill"
+msgstr "املأ"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Black"
+msgstr "أسود"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Bold"
+msgstr "عريض"
+
+# from: AbiWord
+msgctxt "FontFace"
+msgid "Bold Italic"
+msgstr "عريض مائل"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Oblique"
+msgstr "مائل ثخين"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Book"
+msgstr "الكتاب"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold"
+msgstr "ثخين متراصّ"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Italic"
+msgstr "مائل ثخين متراصّ"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Oblique"
+msgstr "مائل ثخين متراصّ"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Embossed"
+msgstr "بارز"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Italic"
+msgstr "مائل"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light"
+msgstr "فاتح"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light Italic"
+msgstr "فاتح مائل"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Medium"
+msgstr "متوسط"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Normal"
+msgstr "عادي"
+
+# from: AbiWord
+msgctxt "FontFace"
+msgid "Regular"
+msgstr "عادي"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Rounded"
+msgstr "مستديرة"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Sans"
+msgstr "Sans"
+
+# from: GNOME Settings
+msgctxt "FontFace"
+msgid "Thin"
+msgstr "نحيف"
+
+# from: Geany
+msgid "Format"
+msgstr "الصيغة"
+
+# from: LibreOffice
+msgid "Fraction"
+msgstr "كسر"
+
+# from: LibreOffice
+msgid "Gradient"
+msgstr "تدرّج"
+
+# from: Geany
+msgid "Greek"
+msgstr "يوناني"
+
+# from: LibreOffice
+msgid "Greek (ISO-8859-7)"
+msgstr "اليونانية (ISO-8859-7)"
+
+# from: LibreOffice
+msgid "Greek (Windows-1253)"
+msgstr "اليونانية (Windows-1253)"
+
+# from: Gnumeric
+msgid "Green"
+msgstr "أخضر"
+
+# from: Geany
+msgid "Hebrew"
+msgstr "Hebrew"
+
+# from: LibreOffice
+msgid "Hebrew (Windows-1255)"
+msgstr "العبرية (Windows-1255)"
+
+# from: LibreOffice
+msgid "Height"
+msgstr "الارتفاع"
+
+# from: Gnumeric
+msgid "Histogram"
+msgstr "الرسم البياني"
+
+# from: LibreOffice
+msgid "I_nside"
+msgstr "داخل"
+
+# from: AbiWord
+msgid "Image"
+msgstr "صورة"
+
+# from: GTK 3
+msgid "Index"
+msgstr "فهرس"
+
+# from: LibreOffice
+msgid "Inside"
+msgstr "داخل"
+
+# from: GTK 3
+msgid "Invalid"
+msgstr "غير صحيح"
+
+# from: GTK 3
+msgid "Italic"
+msgstr "مائل"
+
+# from: Geany
+msgid "Japanese"
+msgstr "Japanese"
+
+# from: LibreOffice
+msgid "Japanese (EUC-JP)"
+msgstr "اليابانية (EUC-JP)"
+
+# from: LibreOffice
+msgid "Japanese (ISO-2022-JP)"
+msgstr "اليابانية (ISO-2022-JP)"
+
+# from: Geany
+msgid "Korean"
+msgstr "Korean"
+
+# from: LibreOffice
+msgid "Korean (EUC-KR)"
+msgstr "الكورية (EUC-KR)"
+
+# from: LibreOffice
+msgid "Korean (ISO-2022-KR)"
+msgstr "الكورية (ISO-2022-KR)"
+
+# from: GTK 3
+msgid "Label"
+msgstr "اسم"
+
+# from: Gnumeric
+msgid "Labels"
+msgstr "ملصقات"
+
+# from: GTK 3
+msgid "Left"
+msgstr "Left"
+
+# from: LibreOffice
+msgid "Legend"
+msgstr "مفتاح الرسم"
+
+# from: Gnumeric
+msgid "Linear"
+msgstr "خطي"
+
+# from: LibreOffice
+msgid "Locale: "
+msgstr "المحلّية:"
+
+# from: GTK 3
+msgid "Location"
+msgstr "الموقع"
+
+# from: Gnumeric
+msgid "Logarithmic"
+msgstr "لوغارثمي"
+
+# from: Gnumeric
+msgid "M_aximum"
+msgstr "الحد الأقصى"
+
+# from: Firefox
+msgid "M_inimum"
+msgstr "الأدنى"
+
+# from: LibreOffice
+msgid "Magenta"
+msgstr "أرجواني"
+
+# from: Gnumeric
+msgid "Manual"
+msgstr "يدوي"
+
+# from: GTK 3
+msgid "Menu"
+msgstr "قائمة"
+
+# from: Gnumeric
+msgid "Model"
+msgstr "النّموذج"
+
+# from: GTK 3
+msgid "Move"
+msgstr "انقل"
+
+# from: GTK 3
+msgid "Name"
+msgstr "الاسم"
+
+# from: LibreOffice
+msgid "Negative"
+msgstr "سالب"
+
+# from: GTK 3
+msgid "New"
+msgstr "جديد"
+
+# from: GTK 3
+msgid "None"
+msgstr "لا شيء"
+
+# from: Debian Installer
+msgid "North America"
+msgstr "أميركا الشماليّة"
+
+# from: AbiWord
+msgid "Number of columns"
+msgstr "عدد الأعمدة"
+
+# from: LibreOffice
+msgid "O_utside"
+msgstr "خارج"
+
+# from: AbiWord
+msgid "Object"
+msgstr "الكائن"
+
+# from: LibreOffice
+msgid "Order:"
+msgstr "الترتيب:"
+
+# from: Geany
+msgid "Other"
+msgstr "آخر"
+
+# from: Gnumeric
+msgid "Outline"
+msgstr " حدود  الخارجية"
+
+# from: LibreOffice
+msgid "Outside"
+msgstr "خارج"
+
+# from: AbiWord
+msgid "Overwrite"
+msgstr "اطمس"
+
+# from: LibreOffice
+msgid "Pattern"
+msgstr "رسم نمطي"
+
+# from: LibreOffice
+msgid "Percent"
+msgstr "نسبة مئوية"
+
+# from: GTK 3
+msgid "Pick a Font"
+msgstr "اختر خطًا"
+
+# from: Gnumeric
+msgid "Point"
+msgstr "نقطة"
+
+# from: AbiWord
+msgid "Position"
+msgstr "الموضع"
+
+# from: GNOME Settings
+msgid "Power"
+msgstr "الطاقة"
+
+# from: LibreOffice
+msgid "Radius"
+msgstr "نصف قُطر"
+
+# from: LibreOffice
+msgid "Red"
+msgstr "أحمر"
+
+# from: LibreOffice
+msgid "Relative"
+msgstr "نسبيّ"
+
+# from: Xfce xfce4-settings
+msgid "Resolution:"
+msgstr "الدقة:"
+
+# from: GTK 3
+msgid "Right"
+msgstr "Right"
+
+# from: LibreOffice
+msgid "Rotation"
+msgstr "الدوران"
+
+# from: LibreOffice
+msgid "Rows"
+msgstr "صفوف"
+
+# from: Gnumeric
+msgid "Sample"
+msgstr "عينة"
+
+# from: GTK 3
+msgid "Save"
+msgstr "احفظ"
+
+# from: AbiWord
+msgid "Scale"
+msgstr "المقياس"
+
+# from: Gnumeric
+msgid "Scope"
+msgstr "المجال"
+
+# from: AbiWord
+msgid "Script:"
+msgstr "سكربت:"
+
+# from: Geany
+msgid "Settings"
+msgstr "خيارات"
+
+# from: LibreOffice
+msgid "Shape"
+msgstr "شكل"
+
+# from: GTK 3
+msgid "Si_ze:"
+msgstr "الحجم:"
+
+# from: GTK 3
+msgid "Size"
+msgstr "الحجم"
+
+# from: Xfce thunar
+msgid "Skip"
+msgstr "تجاهل"
+
+# from: Gnumeric
+msgid "Solid"
+msgstr "صلب"
+
+# from: GNOME Settings
+msgid "Span"
+msgstr "موسّعة"
+
+# from: GTK 3
+msgid "St_yle:"
+msgstr "الأسلوب:"
+
+# from: GTK 3
+msgid "Start"
+msgstr "ابدأ"
+
+# from: GTK 3
+msgid "State"
+msgstr "الحالة"
+
+# from: LibreOffice
+msgid "Strikethrough:"
+msgstr "شطب:"
+
+# from: AbiWord
+msgid "Style"
+msgstr "الطراز"
+
+# from: GTK 3
+msgid "Style:"
+msgstr "الأسلوب:"
+
+# from: AbiWord
+msgid "Subscript"
+msgstr "رمز تحتي"
+
+# from: AbiWord
+msgid "Superscript"
+msgstr "حرف فوقي"
+
+# from: LibreOffice
+msgid "Sur_face"
+msgstr "مساحة"
+
+# from: LibreOffice
+msgid "Surface"
+msgstr "مساحة"
+
+# from: LibreOffice
+msgid "TRUE"
+msgstr "TRUE"
+
+# from: AbiWord
+msgid "The given file extension does not match the chosen file type. Do you want to use this name anyway?"
+msgstr "امتداد الملف المعطى لا يطابق نوع الملف المختار. أتريد استخدام هذا الاسم على أي حال؟"
+
+# from: Xfce xfce4-settings
+msgid "Theme"
+msgstr "سِمة"
+
+# from: AbiWord
+msgid "Title"
+msgstr "العنوان"
+
+# from: GTK 3
+msgid "Top"
+msgstr "قمة"
+
+# from: LibreOffice
+msgid "Top left"
+msgstr "أعلى اليسار"
+
+# from: LibreOffice
+msgid "Top right"
+msgstr "أعلى اليمين"
+
+# from: Geany
+msgid "Turkish"
+msgstr "Turkish"
+
+# from: LibreOffice
+msgid "Turkish (ISO-8859-9)"
+msgstr "التركية (ISO-8859-9)"
+
+# from: LibreOffice
+msgid "Turkish (Windows-1254)"
+msgstr "التركية (Windows-1254)"
+
+# from: AbiWord
+msgid "Type"
+msgstr "النوع"
+
+# from: Geany
+msgid "Unicode"
+msgstr "يونيكود"
+
+# from: LibreOffice
+msgid "Unicode (UTF-7)"
+msgstr "شفرة موحدة (UTF-7)"
+
+# from: LibreOffice
+msgid "Unicode (UTF-8)"
+msgstr "شفرة موحدة (UTF-8)"
+
+# from: GTK 3
+msgid "Up"
+msgstr "Up"
+
+# from: LibreOffice
+msgid "User Defined"
+msgstr "معرف من المستخدم"
+
+# from: GTK 3
+msgid "Value"
+msgstr "القيمة"
+
+# from: Xfce xfce4-settings
+msgid "Vertical"
+msgstr "عمودي"
+
+# from: Geany
+msgid "Vietnamese"
+msgstr "Vietnamese"
+
+# from: LibreOffice
+msgid "Vietnamese (Windows-1258)"
+msgstr "الفيتنامية (وندوز-1258)"
+
+# from: Geany
+msgid "View"
+msgstr "عرض"
+
+# from: Geany
+msgid "Western"
+msgstr "غربي"
+
+# from: GTK 3
+msgid "White"
+msgstr "أبيض"
+
+# from: LibreOffice
+msgid "Width"
+msgstr "العُرض"
+
+# from: GTK 3
+msgid "Width:"
+msgstr "العرض:"
+
+# from: LibreOffice
+msgid "Yellow"
+msgstr "أصفر"
+
+# from: Firefox
+msgid "Z"
+msgstr "Z"
+
+# from: AbiWord
+msgid "_Alignment:"
+msgstr "المحاذاة:"
+
+# from: LibreOffice
+msgid "_Cross"
+msgstr "متقاطع"
+
+# from: Gnumeric
+msgid "_Direction:"
+msgstr "الإتجاه:"
+
+# from: LibreOffice
+msgid "_Engineering notation"
+msgstr "ترقيم هندسي"
+
+# from: Gnumeric
+msgid "_File type:"
+msgstr "نوع الملف:"
+
+# from: LibreOffice
+msgid "_Fill:"
+msgstr "املأ:"
+
+# from: Gnumeric
+msgid "_Format:"
+msgstr "التهيئة:"
+
+# from: GTK 3
+msgid "_Height:"
+msgstr "الارتفاع:"
+
+# from: Xfce xfce4-settings
+msgid "_Horizontal"
+msgstr "أفقي"
+
+# from: GTK 3
+msgid "_Insert"
+msgstr "Insert"
+
+# from: GTK 3
+msgid "_Layout"
+msgstr "التصميم"
+
+# from: GTK 3
+msgid "_Low"
+msgstr "منخفض"
+
+# from: AbiWord
+msgid "_Offset:"
+msgstr "الإزاحة:"
+
+# from: LibreOffice
+msgid "_Outside"
+msgstr "خارج"
+
+# from: Xfce thunar
+msgid "_Pattern:"
+msgstr "نمط:"
+
+# from: Geany
+msgid "_Position:"
+msgstr "الموضع:"
+
+# from: Xfce xfce4-settings
+msgid "_Rotation:"
+msgstr "دوران:"
+
+# from: LibreOffice
+msgid "_Select..."
+msgstr "حدّد..."
+
+# from: GTK 3
+msgid "_Size:"
+msgstr "الحجم:"
+
+# from: Xfce thunar
+msgid "_Text:"
+msgstr "النص:"
+
+# from: Geany
+msgid "_Type:"
+msgstr "النوع:"
+
+# from: Xfce xfce4-settings
+msgid "_Vertical"
+msgstr "عمودي"
+
+# from: GTK 3
+msgid "_Width:"
+msgstr "العرض:"
+
+# from: LibreOffice
+msgid "_X:"
+msgstr "س:"
+
+# from: LibreOffice
+msgid "_Y:"
+msgstr "ص:"
+
+# from: LibreOffice
+msgid "centered"
+msgstr "توسيط"
+
+# from: Geany
+msgid "custom"
+msgstr "مخصص"
+
+# from: LibreOffice
+msgid "down"
+msgstr "أسفل"
+
+# from: LibreOffice
+msgid "left"
+msgstr "يسار"
+
+# from: AbiWord
+msgid "points"
+msgstr "نقطة"
+
+# from: LibreOffice
+msgid "right"
+msgstr "يمين"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Double"
+msgstr "ضعف"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Error"
+msgstr "عُطل"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Low"
+msgstr "منخفض"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "None"
+msgstr "لا شيء"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Single"
+msgstr "وحيد"
+
+# from: LibreOffice
+msgid "up"
+msgstr "أعلى"
+
+# from: Firefox
+msgid "y"
+msgstr "ط"
+
+# from: LibreOffice
+msgid "°"
+msgstr "°"

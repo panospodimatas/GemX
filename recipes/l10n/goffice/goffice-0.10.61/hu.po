@@ -1,0 +1,18 @@
+# goffice (goffice-0.10.61) in hu: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+# from: GTK 3
+msgid "Bold"
+msgstr "Félkövér"
+
+# from: Thunderbird
+msgid "Bold italic"
+msgstr "Félkövér dőlt"
+
+# from: GTK 3
+msgid "Italic"
+msgstr "Dőlt"

@@ -1,0 +1,293 @@
+# goffice (goffice-0.10.61) in cnr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cnr\n"
+
+# from: KDE KIO
+msgid "All Files"
+msgstr "svi fajlovi"
+
+# from: KDE Frameworks
+msgid "Arabic"
+msgstr "arapski"
+
+# from: KDE Dolphin
+msgid "Background:"
+msgstr "Pozadina: "
+
+# from: KDE Dolphin
+msgid "Blue"
+msgstr "Plava"
+
+# from: KDE Frameworks
+msgid "Bold"
+msgstr "podebljani"
+
+# from: KDE Frameworks
+msgid "Bottom"
+msgstr "dno"
+
+# from: KDE KIO
+msgid "Class"
+msgstr "klasa"
+
+# from: KDE Dolphin
+msgid "Columns"
+msgstr "Kolone"
+
+# from: KDE Frameworks
+msgid "Custom..."
+msgstr "Posebna…"
+
+# from: KDE Dolphin
+msgid "Cyan"
+msgstr "Cijan"
+
+# from: KDE Frameworks
+msgid "Cyrillic"
+msgstr "ćirilički"
+
+# from: KDE KIO
+msgid "Date"
+msgstr "datum"
+
+# from: KDE Frameworks
+msgid "Default"
+msgstr "podrazumijevani"
+
+# from: KDE Frameworks
+msgid "Description"
+msgstr "Opis"
+
+# from: KDE Frameworks
+msgid "Details"
+msgstr "Detalji"
+
+# from: KDE Dolphin
+msgid "Document"
+msgstr "dokument|/|$[svojstva naredbeno 'detalji:\ndokument' spiskovno 'dopunski detalji: dokument']"
+
+# from: KDE Frameworks
+msgid "Font"
+msgstr "Font"
+
+# from: KDE Frameworks
+msgid "Font style:"
+msgstr "Stil:"
+
+# from: KDE Frameworks
+msgid "Font:"
+msgstr "Font:"
+
+# from: KDE Frameworks
+msgctxt "FontFace"
+msgid "Bold"
+msgstr "podebljani"
+
+# from: KDE Frameworks
+msgctxt "FontFace"
+msgid "Italic"
+msgstr "kurzivni"
+
+# from: KDE Dolphin
+msgctxt "FontFace"
+msgid "Medium"
+msgstr "Srednje"
+
+# from: KDE Frameworks
+msgctxt "FontFace"
+msgid "Normal"
+msgstr "normalni"
+
+# from: KDE Frameworks
+msgctxt "FontFace"
+msgid "Oblique"
+msgstr "iskošeni"
+
+# from: KDE KIO
+msgid "General"
+msgstr "Opšte"
+
+# from: KDE Dolphin
+msgid "Green"
+msgstr "Zelena"
+
+# from: KDE Frameworks
+msgid "Hebrew"
+msgstr "hebrejski"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "visina|/|$[svojstva naredbeno 'detalji:\nvisina' spiskovno 'dopunski detalji: visina']"
+
+# from: KDE Dolphin
+msgid "Image"
+msgstr "slika|/|$[svojstva naredbeno 'detalji:\nslika' spiskovno 'dopunski detalji: slika']"
+
+# from: KDE Frameworks
+msgid "Italic"
+msgstr "kurzivni"
+
+# from: KDE Frameworks
+msgid "Left"
+msgstr "lijevo"
+
+# from: KDE Dolphin
+msgid "Location"
+msgstr "Lokacija"
+
+# from: KDE Frameworks
+msgid "Menu"
+msgstr "Meni"
+
+# from: KDE Frameworks
+msgid "Move"
+msgstr "Potez"
+
+# from: KDE KIO
+msgid "Name"
+msgstr "Ime"
+
+# from: KDE Frameworks
+msgid "New"
+msgstr "Novo"
+
+# from: KDE Frameworks
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+msgid "Normal"
+msgstr "normalni"
+
+# from: KDE Frameworks
+msgid "Orientation"
+msgstr "Usmjerenje"
+
+# from: KDE Frameworks
+msgid "Other"
+msgstr "drugi"
+
+# from: KDE Frameworks
+msgid "Overwrite"
+msgstr "Prebriši"
+
+# from: KDE Dolphin
+msgid "Path"
+msgstr "putanja|/|$[svojstva naredbeno 'detalji:\nputanja' spiskovno 'dopunski detalji: putanja']"
+
+# from: KDE KIO
+msgid "Pattern"
+msgstr "Obrazac"
+
+# from: KDE KIO
+msgid "Preview:"
+msgstr "Pregled:"
+
+# from: KDE Frameworks
+msgid "Properties"
+msgstr "Svojstva"
+
+# from: KDE Dolphin
+msgid "Red"
+msgstr "Crvena"
+
+# from: KDE Frameworks
+msgid "Relative"
+msgstr "relativna"
+
+# from: KDE Frameworks
+msgid "Right"
+msgstr "desno"
+
+# from: KDE Frameworks
+msgid "Save"
+msgstr "Sačuvaj"
+
+# from: KDE Frameworks
+msgid "Settings"
+msgstr "Podešavanje"
+
+# from: KDE Frameworks
+msgid "Si_ze:"
+msgstr "Veličina:"
+
+# from: KDE Frameworks
+msgid "Size"
+msgstr "Veličina"
+
+# from: KDE Frameworks
+msgid "Size:"
+msgstr "Veličina:"
+
+# from: KDE KIO
+msgid "Skip"
+msgstr "Preskoči"
+
+# from: KDE KIO
+msgid "Special"
+msgstr "posebno"
+
+# from: KDE Dolphin
+msgid "Title"
+msgstr "naslov|/|$[svojstva naredbeno 'detalji:\nnaslov' spiskovno 'dopunski detalji: naslov']"
+
+# from: KDE Frameworks
+msgid "Top"
+msgstr "vrh"
+
+# from: KDE KIO
+msgid "Type"
+msgstr "Tip"
+
+# from: KDE Frameworks
+msgid "Up"
+msgstr "Gore"
+
+# from: KDE Frameworks
+msgid "View"
+msgstr "Prikaz"
+
+# from: KDE Dolphin
+msgid "Width"
+msgstr "širina|/|$[svojstva naredbeno 'detalji:\nširina' spiskovno 'dopunski detalji: širina']"
+
+# from: KDE Dolphin
+msgid "Yellow"
+msgstr "Žuta"
+
+# from: KDE Dolphin
+msgid "_Background:"
+msgstr "Pozadina: "
+
+# from: KDE KIO
+msgid "_File type:"
+msgstr "Tip fajla:"
+
+# from: KDE Frameworks
+msgid "_Insert"
+msgstr "Umetni"
+
+# from: KDE Frameworks
+msgid "_Size:"
+msgstr "Veličina:"
+
+# from: KDE KIO
+msgid "_Type:"
+msgstr "Tip:"
+
+# from: KDE Frameworks
+msgctxt "underline"
+msgid "Error"
+msgstr "Greška"
+
+# from: KDE Frameworks
+msgctxt "underline"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE KIO
+msgid "x"
+msgstr "i"

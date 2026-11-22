@@ -1,0 +1,889 @@
+# goffice (goffice-0.10.61) in mk: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mk\n"
+
+# from: GNOME Settings
+msgid "%d x %d"
+msgstr "%d x %d"
+
+# from: Gnumeric
+msgid "0"
+msgstr "0"
+
+# from: LibreOffice
+msgid "3_D"
+msgstr "3Д"
+
+# from: GNOME Settings
+msgid ":"
+msgstr ":"
+
+# from: GTK 3
+msgid "Advanced"
+msgstr "Напредно"
+
+# from: Debian Installer
+msgid "Africa"
+msgstr "Африка"
+
+# from: LibreOffice
+msgid "Alignment"
+msgstr "Порамнување"
+
+# from: Gnumeric
+msgid "All Files"
+msgstr "Сите датотеки"
+
+# from: LibreOffice
+msgid "Anchor"
+msgstr "Котва"
+
+# from: LibreOffice
+msgid "Arabic"
+msgstr "арапски"
+
+# from: LibreOffice
+msgid "Arabic (ISO-8859-6)"
+msgstr "Арапски (ISO-8859-6)"
+
+# from: LibreOffice
+msgid "Arabic (Windows-1256)"
+msgstr "Арапски (Windows-1256)"
+
+# from: Gnumeric
+msgid "Area"
+msgstr "Површина"
+
+# from: Gnumeric
+msgid "Arrow"
+msgstr "Стрелка"
+
+# from: Debian Installer
+msgid "Asia"
+msgstr "Азија"
+
+# from: LibreOffice
+msgid "Attributes"
+msgstr "Атрибути"
+
+# from: Gnumeric
+msgid "Automatic"
+msgstr "Автоматски"
+
+# from: LibreOffice
+msgid "Baltic (ISO-8859-4)"
+msgstr "Балтички (ISO-8859-4)"
+
+# from: LibreOffice
+msgid "Baltic (Windows-1257)"
+msgstr "Балтички (Windows-1257)"
+
+# from: LibreOffice
+msgid "Black"
+msgstr "Црно"
+
+# from: LibreOffice
+msgid "Blue"
+msgstr "Сина"
+
+# from: Gnumeric
+msgid "Bold"
+msgstr "Задебелено"
+
+# from: KDE Frameworks
+msgid "Bottom"
+msgstr "Долу"
+
+# from: LibreOffice
+msgid "Bottom left"
+msgstr "Долу лево"
+
+# from: LibreOffice
+msgid "Bottom right"
+msgstr "Долу десно"
+
+# from: Debian Installer
+msgid "Caribbean"
+msgstr "Карапски острови"
+
+# from: Gnumeric
+msgid "Case Sensitive"
+msgstr "Разликувај мали-големи букви"
+
+# from: Gnumeric
+msgid "Center"
+msgstr "Центрирај"
+
+# from: GNOME Settings
+msgid "Centered"
+msgstr "Центриран"
+
+# from: LibreOffice
+msgid "Chart"
+msgstr "Графикон"
+
+# from: Debian Installer
+msgid "Chinese"
+msgstr "Кинески"
+
+# from: KDE KIO
+msgid "Class"
+msgstr "Класа"
+
+# from: GTK 3
+msgid "Color"
+msgstr "Боја"
+
+# from: Gnumeric
+msgid "Column"
+msgstr "Колона"
+
+# from: Gnumeric
+msgid "Columns"
+msgstr "Колони"
+
+# from: Gnumeric
+msgid "Contents"
+msgstr "Содржини"
+
+# from: GNOME Settings
+msgid "Create"
+msgstr "Креирај"
+
+# from: Gnumeric
+msgid "Currency"
+msgstr "Валута"
+
+# from: GNOME Settings
+msgid "Custom"
+msgstr "Сопствен"
+
+# from: LibreOffice
+msgid "Cyrillic (ISO-8859-5)"
+msgstr "Кирилица (ISO-8859-5)"
+
+# from: LibreOffice
+msgid "Cyrillic (KOI8-R)"
+msgstr "Кирилица (KOI8-R)"
+
+# from: LibreOffice
+msgid "Cyrillic (Windows-1251)"
+msgstr "Кирилица (Windows-1251)"
+
+# from: GNOME Shell
+msgid "Dash"
+msgstr "Лента"
+
+# from: Gnumeric
+msgid "Data"
+msgstr "Податоци"
+
+# from: Gnumeric
+msgid "Date"
+msgstr "Датум"
+
+# from: Gnumeric
+msgid "Default"
+msgstr "Стадтардно"
+
+# from: Gnumeric
+msgid "Description"
+msgstr "Опис"
+
+# from: KDE KIO
+msgid "Details"
+msgstr "Детали"
+
+# from: Gnumeric
+msgid "Discrete"
+msgstr "Дискретно"
+
+# from: LibreOffice
+msgid "Document"
+msgstr "Документ"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Точка"
+
+# from: LibreOffice
+msgid "Down"
+msgstr "Надолу"
+
+# from: Gnumeric
+msgid "Duplicate"
+msgstr "Дуплирај"
+
+# from: Debian Installer
+msgid "End"
+msgstr "Крај"
+
+# from: LibreOffice
+msgid "FALSE"
+msgstr "NETOCNO"
+
+# from: Gnumeric
+msgid "Fill"
+msgstr "Исполни"
+
+# from: GTK 3
+msgid "Font"
+msgstr "Фонт"
+
+# from: Gnumeric
+msgid "Font style:"
+msgstr "Стил на фонт:"
+
+# from: Gnumeric
+msgid "Font:"
+msgstr "Фонт:"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Black"
+msgstr "Црно"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Bold"
+msgstr "Задебелено"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Italic"
+msgstr "Задебелен курзив"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Book"
+msgstr "Книга"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Italic"
+msgstr "Курзив"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light"
+msgstr "Светло"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light Italic"
+msgstr "Тенок курзив"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Medium"
+msgstr "Среден"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Normal"
+msgstr "Нормално"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Regular"
+msgstr "Регуларен"
+
+# from: GNOME Settings
+msgctxt "FontFace"
+msgid "Thin"
+msgstr "Тенко"
+
+# from: Gnumeric
+msgid "Format"
+msgstr "Формат"
+
+# from: LibreOffice
+msgid "Fraction"
+msgstr "Дропка"
+
+# from: GTK 3
+msgid "General"
+msgstr "Општо"
+
+# from: LibreOffice
+msgid "Gradient"
+msgstr "Градиент"
+
+# from: LibreOffice
+msgid "Greek"
+msgstr "Грчки"
+
+# from: LibreOffice
+msgid "Greek (ISO-8859-7)"
+msgstr "Грчки (ISO-8859-7)"
+
+# from: LibreOffice
+msgid "Greek (Windows-1253)"
+msgstr "Грчки (Windows-1253)"
+
+# from: Gnumeric
+msgid "Green"
+msgstr "Зелено"
+
+# from: LibreOffice
+msgid "Hebrew"
+msgstr "Хебрејски"
+
+# from: LibreOffice
+msgid "Hebrew (Windows-1255)"
+msgstr "Еврејски (Windows-1255)"
+
+# from: Gnumeric
+msgid "Histogram"
+msgstr "Хистограм"
+
+# from: LibreOffice
+msgid "Horizontal"
+msgstr "Хоризонтално"
+
+# from: Gnumeric
+msgid "ID"
+msgstr "Ид."
+
+# from: LibreOffice
+msgid "I_nside"
+msgstr "Внатре"
+
+# from: LibreOffice
+msgid "Image"
+msgstr "Слика"
+
+# from: LibreOffice
+msgid "Images"
+msgstr "Слики"
+
+# from: LibreOffice
+msgid "Index"
+msgstr "Индекс"
+
+# from: LibreOffice
+msgid "Inside"
+msgstr "Внатре"
+
+# from: Gnumeric
+msgid "Italic"
+msgstr "Курзив"
+
+# from: LibreOffice
+msgid "Japanese"
+msgstr "Јапонски"
+
+# from: LibreOffice
+msgid "Japanese (EUC-JP)"
+msgstr "Јапонски (EUC-JP)"
+
+# from: LibreOffice
+msgid "Japanese (ISO-2022-JP)"
+msgstr "Јапонски (ISO-2022-JP)"
+
+# from: Debian Installer
+msgid "Korean"
+msgstr "Корејски"
+
+# from: LibreOffice
+msgid "Korean (EUC-KR)"
+msgstr "Корејски (EUC-KR)"
+
+# from: LibreOffice
+msgid "Korean (ISO-2022-KR)"
+msgstr "Корејски (ISO-2022-KR)"
+
+# from: GTK 3
+msgid "Layout"
+msgstr "Изглед"
+
+# from: KDE Frameworks
+msgid "Left"
+msgstr "Лево"
+
+# from: LibreOffice
+msgid "Legend"
+msgstr "Легенда"
+
+# from: Gnumeric
+msgid "Line"
+msgstr "Линија"
+
+# from: Gnumeric
+msgid "Linear"
+msgstr "Линеарен"
+
+# from: LibreOffice
+msgid "Lines"
+msgstr "Линии"
+
+# from: GTK 3
+msgid "Location"
+msgstr "Локација"
+
+# from: GNOME Settings
+msgid "M_aximum"
+msgstr "Максимум"
+
+# from: GNOME Settings
+msgid "M_inimum"
+msgstr "Минимум"
+
+# from: LibreOffice
+msgid "Magenta"
+msgstr "Магента"
+
+# from: Gnumeric
+msgid "Manual"
+msgstr "Рачно"
+
+# from: Gnumeric
+msgid "Max"
+msgstr "Максимум"
+
+# from: KDE KIO
+msgid "Menu"
+msgstr "Мени"
+
+# from: Gnumeric
+msgid "Min"
+msgstr "Минимум"
+
+# from: GNOME Settings
+msgid "Model"
+msgstr "Модел"
+
+# from: Gnumeric
+msgid "Move"
+msgstr "Помести"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Име"
+
+# from: KDE Frameworks
+msgid "New"
+msgstr "Нова"
+
+# from: GTK 3
+msgid "None"
+msgstr "Ништо"
+
+# from: Gnumeric
+msgid "Normal"
+msgstr "Нормално"
+
+# from: Debian Installer
+msgid "North America"
+msgstr "Северна Америка"
+
+# from: Gnumeric
+msgid "Number"
+msgstr "Броеви"
+
+# from: LibreOffice
+msgid "O_utside"
+msgstr "Надвор"
+
+# from: Firefox
+msgid "Orientation"
+msgstr "Ориентација"
+
+# from: KDE KIO
+msgid "Other"
+msgstr "Други"
+
+# from: LibreOffice
+msgid "Outline"
+msgstr "Контура"
+
+# from: LibreOffice
+msgid "Outside"
+msgstr "Надвор"
+
+# from: Gnumeric
+msgid "Path"
+msgstr "Патека"
+
+# from: Gnumeric
+msgid "Pattern"
+msgstr "Шема"
+
+# from: LibreOffice
+msgid "Percent"
+msgstr "Процент"
+
+# from: Gnumeric
+msgid "Percentage"
+msgstr "Процент"
+
+# from: GTK 3
+msgid "Pick a Font"
+msgstr "Изберете фонт"
+
+# from: LibreOffice
+msgid "Point"
+msgstr "Точка"
+
+# from: LibreOffice
+msgid "Position"
+msgstr "Позиција"
+
+# from: GNOME Settings
+msgid "Power"
+msgstr "Енергија"
+
+# from: GTK 3
+msgid "Preview:"
+msgstr "Преглед:"
+
+# from: Gnumeric
+msgid "Properties"
+msgstr "Својства"
+
+# from: LibreOffice
+msgid "Radius"
+msgstr "Радиус"
+
+# from: LibreOffice
+msgid "Red"
+msgstr "Црвена"
+
+# from: KDE Frameworks
+msgid "Right"
+msgstr "Десно"
+
+# from: GNOME Settings
+msgid "Rotation"
+msgstr "Ротација"
+
+# from: Gnumeric
+msgid "Rows"
+msgstr "Редови"
+
+# from: KDE Frameworks
+msgid "Save"
+msgstr "Зачувај"
+
+# from: LibreOffice
+msgid "Save as"
+msgstr "Зачувување како"
+
+# from: GNOME Settings
+msgid "Scale"
+msgstr "Размер"
+
+# from: Gnumeric
+msgid "Scientific"
+msgstr "Научно"
+
+# from: Gnumeric
+msgid "Separator:"
+msgstr "Разделувач:"
+
+# from: Gnumeric
+msgid "Series"
+msgstr "Серија"
+
+# from: KDE Frameworks
+msgid "Settings"
+msgstr "Поставувања"
+
+# from: LibreOffice
+msgid "Shape"
+msgstr "Облик"
+
+# from: GTK 3
+msgid "Si_ze:"
+msgstr "Големина:"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Големина"
+
+# from: GTK 3
+msgid "Size:"
+msgstr "Големина:"
+
+# from: KDE KIO
+msgid "Skip"
+msgstr "Прескокни"
+
+# from: LibreOffice
+msgid "Solid"
+msgstr "Целосно"
+
+# from: GNOME Settings
+msgid "Span"
+msgstr "Распон"
+
+# from: Gnumeric
+msgid "Special"
+msgstr "Специјално"
+
+# from: GTK 3
+msgid "St_yle:"
+msgstr "Стил:"
+
+# from: LibreOffice
+msgid "Start"
+msgstr "Почеток"
+
+# from: LibreOffice
+msgid "State"
+msgstr "Земја"
+
+# from: Gnumeric
+msgid "Statistics"
+msgstr "Статистика"
+
+# from: LibreOffice
+msgid "Style"
+msgstr "Стил"
+
+# from: GTK 3
+msgid "Style:"
+msgstr "Стил:"
+
+# from: Gnumeric
+msgid "Subscript"
+msgstr "Долен индекс"
+
+# from: Gnumeric
+msgid "Superscript"
+msgstr "Горен индекс"
+
+# from: LibreOffice
+msgid "TRUE"
+msgstr "TOCNO"
+
+# from: Gnumeric
+msgid "Text"
+msgstr "Текст"
+
+# from: Gnumeric
+msgid "The given file extension does not match the chosen file type. Do you want to use this name anyway?"
+msgstr "Дадената екстензија на датотеката не одговара со одбраниот тип на датотеки. Дали и покрај тоа сакате да го користите ова име?"
+
+# from: Gnumeric
+msgid "Time"
+msgstr "Време"
+
+# from: LibreOffice
+msgid "Title"
+msgstr "Титула"
+
+# from: KDE Frameworks
+msgid "Top"
+msgstr "Горе"
+
+# from: LibreOffice
+msgid "Top left"
+msgstr "Горе лево"
+
+# from: LibreOffice
+msgid "Top right"
+msgstr "Горе десно"
+
+# from: Gnumeric
+msgid "Transpose"
+msgstr "Транспонирај"
+
+# from: LibreOffice
+msgid "Turkish"
+msgstr "Турски"
+
+# from: LibreOffice
+msgid "Turkish (ISO-8859-9)"
+msgstr "Турски (ISO-8859-9)"
+
+# from: LibreOffice
+msgid "Turkish (Windows-1254)"
+msgstr "Турски (Windows-1254)"
+
+# from: Gnumeric
+msgid "Type"
+msgstr "Тип"
+
+# from: LibreOffice
+msgid "Unicode"
+msgstr "Уникод"
+
+# from: LibreOffice
+msgid "Unicode (UTF-7)"
+msgstr "Уникод (UTF-7)"
+
+# from: LibreOffice
+msgid "Unicode (UTF-8)"
+msgstr "Уникод (UTF-8)"
+
+# from: KDE Frameworks
+msgid "Up"
+msgstr "Нагоре"
+
+# from: LibreOffice
+msgid "User Defined"
+msgstr "Кориснички дефинирано"
+
+# from: Gnumeric
+msgid "Value"
+msgstr "Вредност"
+
+# from: LibreOffice
+msgid "Values"
+msgstr "Вредности"
+
+# from: LibreOffice
+msgid "Vertical"
+msgstr "Вертикално"
+
+# from: LibreOffice
+msgid "Vietnamese"
+msgstr "Виетнамски"
+
+# from: Gnumeric
+msgid "View"
+msgstr "Поглед"
+
+# from: GTK 3
+msgid "Width:"
+msgstr "Ширина"
+
+# from: Firefox
+msgid "X"
+msgstr "X"
+
+# from: Firefox
+msgid "Y"
+msgstr "Y"
+
+# from: LibreOffice
+msgid "Yellow"
+msgstr "Жолта"
+
+# from: Firefox
+msgid "Z"
+msgstr "Z"
+
+# from: LibreOffice
+msgid "_Cross"
+msgstr "Крст"
+
+# from: Gnumeric
+msgid "_File type:"
+msgstr "Тип на датотека:"
+
+# from: Gnumeric
+msgid "_Format:"
+msgstr "Формат:"
+
+# from: GTK 3
+msgid "_Height:"
+msgstr "Должина:"
+
+# from: GTK 3
+msgid "_High"
+msgstr "Висок"
+
+# from: LibreOffice
+msgid "_Horizontal"
+msgstr "Хоризонтално"
+
+# from: Gnumeric
+msgid "_Insert"
+msgstr "Внеси"
+
+# from: LibreOffice
+msgid "_Inside"
+msgstr "Внатре"
+
+# from: GTK 3
+msgid "_Layout"
+msgstr "Изглед"
+
+# from: GTK 3
+msgid "_Low"
+msgstr "Низок"
+
+# from: LibreOffice
+msgid "_Outside"
+msgstr "Надвор"
+
+# from: GTK 3
+msgid "_Size:"
+msgstr "Големина:"
+
+# from: LibreOffice
+msgid "_Text:"
+msgstr "Текст: "
+
+# from: Gnumeric
+msgid "_Type:"
+msgstr "Тип:"
+
+# from: LibreOffice
+msgid "_Vertical"
+msgstr "Вертикално"
+
+# from: GTK 3
+msgid "_Width:"
+msgstr "Ширина"
+
+# from: LibreOffice
+msgid "centered"
+msgstr "центрирано"
+
+# from: LibreOffice
+msgid "down"
+msgstr "долу"
+
+# from: LibreOffice
+msgid "left"
+msgstr "лево"
+
+# from: Debian Installer
+msgid "no"
+msgstr "не"
+
+# from: LibreOffice
+msgid "right"
+msgstr "десно"
+
+# from: LibreOffice
+msgctxt "underline"
+msgid "Double"
+msgstr "Двојна"
+
+# from: GNOME Shell
+msgctxt "underline"
+msgid "Error"
+msgstr "Грешка"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Low"
+msgstr "Низок"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "None"
+msgstr "Ништо"
+
+# from: LibreOffice
+msgid "up"
+msgstr "горе"
+
+# from: KDE KIO
+msgid "x"
+msgstr "и"
+
+# from: Firefox
+msgid "y"
+msgstr "л"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "да"

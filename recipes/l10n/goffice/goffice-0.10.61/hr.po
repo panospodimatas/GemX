@@ -1,0 +1,749 @@
+# goffice (goffice-0.10.61) in hr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hr\n"
+
+# from: Gnumeric
+msgid "0"
+msgstr "0"
+
+# from: LibreOffice
+msgid "3_D"
+msgstr "3D"
+
+# from: GNOME Settings
+msgid ":"
+msgstr ":"
+
+# from: LibreOffice
+msgid "A_ngle:"
+msgstr "Kut:"
+
+# from: GTK 3
+msgid "Advanced"
+msgstr "Napredno"
+
+# from: KDE KIO
+msgid "All Files"
+msgstr "Sve datoteke"
+
+# from: LibreOffice
+msgid "Anchor"
+msgstr "Sidro"
+
+# from: LibreOffice
+msgid "Anchor:"
+msgstr "Sidro:"
+
+# from: Gnumeric
+msgid "Arrow"
+msgstr "Strelica"
+
+# from: LibreOffice
+msgid "Attributes"
+msgstr "Svojstva"
+
+# from: GNOME Settings
+msgid "B_rightness:"
+msgstr "Svjetlina:"
+
+# from: GTK 3
+msgid "Bold"
+msgstr "Podebljano"
+
+# from: Gnumeric
+msgid "Bold italic"
+msgstr "Podebljano nakošeno"
+
+# from: GTK 3
+msgid "Both"
+msgstr "Oboje"
+
+# from: GTK 3
+msgid "Bottom"
+msgstr "Dno"
+
+# from: LibreOffice
+msgid "Bottom left"
+msgstr "Donji lijevi"
+
+# from: LibreOffice
+msgid "Bottom right"
+msgstr "Donji desni"
+
+# from: Debian Installer
+msgid "Caribbean"
+msgstr "Karibi"
+
+# from: Gnumeric
+msgid "Case Sensitive"
+msgstr "Razlikuj velika i mala slova"
+
+# from: Gnumeric
+msgid "Cauchy"
+msgstr "Cauchy"
+
+# from: GTK 3
+msgid "Center"
+msgstr "Sredina"
+
+# from: Xfce xfdesktop
+msgid "Centered"
+msgstr "Centrirano"
+
+# from: KDE KIO
+msgid "Class"
+msgstr "Razred"
+
+# from: Gnumeric
+msgid "Co_lor:"
+msgstr "Boja:"
+
+# from: Gnumeric
+msgid "Colo_r:"
+msgstr "Boja:"
+
+# from: GTK 3
+msgid "Color"
+msgstr "Boja"
+
+# from: Gnumeric
+msgid "Color:"
+msgstr "Boja:"
+
+# from: LibreOffice
+msgid "Colors"
+msgstr "Boje"
+
+# from: GTK 3
+msgid "Column:"
+msgstr "Stupac:"
+
+# from: Gnumeric
+msgid "Columns"
+msgstr "Stupci"
+
+# from: Gnumeric
+msgid "Contents"
+msgstr "Sadržaj"
+
+# from: LibreOffice
+msgid "Contour"
+msgstr "Kontura"
+
+# from: GTK 3
+msgid "Create"
+msgstr "Stvori"
+
+# from: GTK 3
+msgid "Cumulative"
+msgstr "Zajedničko"
+
+# from: LibreOffice
+msgid "Custom..."
+msgstr "Prilagođeno …"
+
+# from: GNOME Shell
+msgid "Dash"
+msgstr "Pokretač"
+
+# from: Gnumeric
+msgid "Description"
+msgstr "Opis"
+
+# from: Gnumeric
+msgid "Direction:"
+msgstr "Smjer:"
+
+# from: Xfce xfce4-settings
+msgid "Dis_play:"
+msgstr "Zaslon:"
+
+# from: Xfce xfce4-settings
+msgid "Distance:"
+msgstr "Udaljenost:"
+
+# from: Gnumeric
+msgid "Distribution:"
+msgstr "Raspodjela:"
+
+# from: GTK 3
+msgid "Document"
+msgstr "Dokument"
+
+# from: LibreOffice
+msgid "Dot"
+msgstr "Točka"
+
+# from: GTK 3
+msgid "Down"
+msgstr "Down"
+
+# from: Gnumeric
+msgid "Duplicate"
+msgstr "Udvostruči"
+
+# from: GTK 3
+msgid "End"
+msgstr "End"
+
+# from: Gnumeric
+msgid "Exponential"
+msgstr "Eksponencijalno"
+
+# from: GTK 3
+msgid "Fill"
+msgstr "Ispuni"
+
+# from: Gnumeric
+msgid "Font style:"
+msgstr "Stil pisma:"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Black"
+msgstr "Crna"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Bold"
+msgstr "Podebljano"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Italic"
+msgstr "Podebljani kurziv"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Bold Oblique"
+msgstr "Podebljani ukošeni"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Book"
+msgstr "Knjižni"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed"
+msgstr "Uski"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold"
+msgstr "Uski debeli"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Italic"
+msgstr "Uski debeli kurziv"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Bold Oblique"
+msgstr "Uski debeli ukošeni"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Italic"
+msgstr "Uski kurziv"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Condensed Oblique"
+msgstr "Uski ukošeni"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Embossed"
+msgstr "Izbočeno"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Italic"
+msgstr "Ukošeno"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light"
+msgstr "Svijetli"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Light Italic"
+msgstr "Svijetli kurziv"
+
+# from: GTK 3
+msgctxt "FontFace"
+msgid "Medium"
+msgstr "Srednji"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Normal"
+msgstr "Obično"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Oblique"
+msgstr "Ukošeni"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Regular"
+msgstr "Normalni"
+
+# from: LibreOffice
+msgctxt "FontFace"
+msgid "Rounded"
+msgstr "Zaobljeno"
+
+# from: Gnumeric
+msgctxt "FontFace"
+msgid "Sans"
+msgstr "Sans"
+
+# from: GNOME Settings
+msgctxt "FontFace"
+msgid "Thin"
+msgstr "Tanko"
+
+# from: LibreOffice
+msgid "Gradient"
+msgstr "Gradijent"
+
+# from: Gnumeric
+msgid "Histogram"
+msgstr "Histogram"
+
+# from: GTK 3
+msgid "Horizontal"
+msgstr "Vodoravan"
+
+# from: GTK 3
+msgid "ID"
+msgstr "ID"
+
+# from: GTK 3
+msgid "Image"
+msgstr "Slika"
+
+# from: LibreOffice
+msgid "Images"
+msgstr "Slike"
+
+# from: GTK 3
+msgid "Index"
+msgstr "Sadržaj"
+
+# from: Gnumeric
+msgid "Inside"
+msgstr "Unutra"
+
+# from: GTK 3
+msgid "Invalid"
+msgstr "Neispravan"
+
+# from: GTK 3
+msgid "Italic"
+msgstr "Ukošeno"
+
+# from: GTK 3
+msgid "Layout"
+msgstr "Raspored"
+
+# from: GTK 3
+msgid "Left"
+msgstr "Lijevo"
+
+# from: Gnumeric
+msgid "Linear"
+msgstr "Linearni"
+
+# from: GTK 3
+msgid "Location"
+msgstr "Lokacija"
+
+# from: Gnumeric
+msgid "Logarithmic"
+msgstr "Logaritamski"
+
+# from: Gnumeric
+msgid "Lognormal"
+msgstr "Lognormal"
+
+# from: Gnumeric
+msgid "M_aximum"
+msgstr "Najviše"
+
+# from: Gnumeric
+msgid "M_inimum"
+msgstr "Najmanje"
+
+# from: Gnumeric
+msgid "Manual"
+msgstr "Priručnik"
+
+# from: LibreOffice
+msgid "Mapping"
+msgstr "Mapiranje"
+
+# from: Gnumeric
+msgid "Max"
+msgstr "Maks"
+
+# from: Gnumeric
+msgid "Min"
+msgstr "Min"
+
+# from: Gnumeric
+msgid "Model"
+msgstr "Model"
+
+# from: GTK 3
+msgid "Move"
+msgstr "Pomakni"
+
+# from: LibreOffice
+msgid "Negative"
+msgstr "Negativno"
+
+# from: GTK 3
+msgid "New"
+msgstr "Novo"
+
+# from: Xfce exo
+msgid "Number of columns"
+msgstr "Broj stupaca"
+
+# from: GTK 3
+msgid "Object"
+msgstr "Objekt"
+
+# from: GTK 3
+msgid "Objects"
+msgstr "Objekti"
+
+# from: LibreOffice
+msgid "Order:"
+msgstr "Redoslijed:"
+
+# from: KDE Frameworks
+msgid "Orientation"
+msgstr "Usmjerenje"
+
+# from: Gnumeric
+msgid "Outline"
+msgstr "Kontura"
+
+# from: LibreOffice
+msgid "Outside"
+msgstr "Izvan"
+
+# from: Xfce thunar
+msgid "Overwrite"
+msgstr "Prebriši"
+
+# from: GTK 3
+msgid "Path"
+msgstr "Putanja"
+
+# from: Gnumeric
+msgid "Pattern"
+msgstr "Uzorak"
+
+# from: LibreOffice
+msgid "Percent"
+msgstr "Postotak"
+
+# from: GTK 3
+msgid "Pick a Font"
+msgstr "Odaberi slova"
+
+# from: LibreOffice
+msgid "Position"
+msgstr "Položaj"
+
+# from: GNOME Settings
+msgid "Power"
+msgstr "Energija"
+
+# from: GTK 3
+msgid "Properties"
+msgstr "Svojstva"
+
+# from: LibreOffice
+msgid "Radius"
+msgstr "Polumjer"
+
+# from: LibreOffice
+msgid "Relative"
+msgstr "Relativno"
+
+# from: Xfce xfce4-settings
+msgid "Resolution:"
+msgstr "Rezolucija:"
+
+# from: GTK 3
+msgid "Right"
+msgstr "Desno"
+
+# from: LibreOffice
+msgid "Rotation"
+msgstr "Rotacija"
+
+# from: Gnumeric
+msgid "Rows"
+msgstr "Redove"
+
+# from: Gnumeric
+msgid "Sample"
+msgstr "Primjer"
+
+# from: GTK 3
+msgid "Save"
+msgstr "Spremi"
+
+# from: LibreOffice
+msgid "Save as"
+msgstr "Spremi kao"
+
+# from: Gnumeric
+msgid "Scale"
+msgstr "Razmjer"
+
+# from: Gnumeric
+msgid "Scope"
+msgstr "Opseg"
+
+# from: GTK 3
+msgid "Self"
+msgstr "Osobno"
+
+# from: KDE Frameworks
+msgid "Settings"
+msgstr "Postavke"
+
+# from: LibreOffice
+msgid "Shape"
+msgstr "Oblik"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Veličina"
+
+# from: KDE KIO
+msgid "Skip"
+msgstr "Preskoči"
+
+# from: GTK 3
+msgid "St_yle:"
+msgstr "Izgled:"
+
+# from: GTK 3
+msgid "Start"
+msgstr "Pokreni"
+
+# from: GTK 3
+msgid "State"
+msgstr "Stanje"
+
+# from: GTK 3
+msgid "Statistics"
+msgstr "Statistika"
+
+# from: LibreOffice
+msgid "Steps"
+msgstr "Koraci"
+
+# from: GTK 3
+msgid "Style:"
+msgstr "Izgled:"
+
+# from: GTK 3
+msgid "Subscript"
+msgstr "Indeks broja"
+
+# from: GTK 3
+msgid "Superscript"
+msgstr "Eksponent"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Tema"
+
+# from: GTK 3
+msgid "Top"
+msgstr "Vrh"
+
+# from: LibreOffice
+msgid "Top left"
+msgstr "Vrh lijevo"
+
+# from: LibreOffice
+msgid "Top right"
+msgstr "Vrh desno"
+
+# from: GTK 3
+msgid "Type"
+msgstr "Vrsta"
+
+# from: Gnumeric
+msgid "Uniform"
+msgstr "Ravnomjerno"
+
+# from: GTK 3
+msgid "Up"
+msgstr "Gore"
+
+# from: GTK 3
+msgid "Value"
+msgstr "Vrijednost"
+
+# from: GTK 3
+msgid "Vertical"
+msgstr "Okomit"
+
+# from: Gnumeric
+msgid "View"
+msgstr "Pogled"
+
+# from: Gnumeric
+msgid "Weibull"
+msgstr "Weibull"
+
+# from: GTK 3
+msgid "Width:"
+msgstr "Širina:"
+
+# from: Firefox
+msgid "Z"
+msgstr "Z"
+
+# from: LibreOffice
+msgid "_Alignment:"
+msgstr "Poravnanje:"
+
+# from: GTK 3
+msgid "_Cumulative"
+msgstr "Zajedničko"
+
+# from: LibreOffice
+msgid "_Engineering notation"
+msgstr "Inžinjerski zapis"
+
+# from: Gnumeric
+msgid "_File type:"
+msgstr "Vrsta datoteke:"
+
+# from: LibreOffice
+msgid "_Fill:"
+msgstr "Ispuna:"
+
+# from: GTK 3
+msgid "_Height:"
+msgstr "Visina:"
+
+# from: GTK 3
+msgid "_Horizontal"
+msgstr "Vodoravan"
+
+# from: GTK 3
+msgid "_Layout"
+msgstr "Raspored"
+
+# from: Gnumeric
+msgid "_Period:"
+msgstr "Razdoblje:"
+
+# from: LibreOffice
+msgid "_Position:"
+msgstr "Položaj:"
+
+# from: Xfce xfce4-settings
+msgid "_Rotation:"
+msgstr "Rotacija:"
+
+# from: GTK 3
+msgid "_Vertical"
+msgstr "Okomit"
+
+# from: GTK 3
+msgid "_Width:"
+msgstr "Širina:"
+
+# from: LibreOffice
+msgid "_X:"
+msgstr "X:"
+
+# from: LibreOffice
+msgid "_Y:"
+msgstr "Y:"
+
+# from: LibreOffice
+msgid "centered"
+msgstr "centrirano"
+
+# from: LibreOffice
+msgid "down"
+msgstr "dolje"
+
+# from: LibreOffice
+msgid "left"
+msgstr "lijevo"
+
+# from: Debian Installer
+msgid "no"
+msgstr "ne"
+
+# from: LibreOffice
+msgid "points"
+msgstr "pointa"
+
+# from: LibreOffice
+msgid "right"
+msgstr "desno"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Double"
+msgstr "Dvostruko"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Error"
+msgstr "Greška"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "Low"
+msgstr "Nizak"
+
+# from: GTK 3
+msgctxt "underline"
+msgid "None"
+msgstr "Nijedno"
+
+# from: Gnumeric
+msgctxt "underline"
+msgid "Single"
+msgstr "Jednostruko"
+
+# from: LibreOffice
+msgid "up"
+msgstr "gore"
+
+# from: Firefox
+msgid "y"
+msgstr "S"
+
+# from: LibreOffice
+msgid "yes"
+msgstr "da"
+
+# from: LibreOffice
+msgid "°"
+msgstr "°"

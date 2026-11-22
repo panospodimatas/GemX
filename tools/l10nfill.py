@@ -217,6 +217,118 @@ def read_mo(path):
     return out
 
 
+# ---- any package's gettext catalogues, from what it installs (the user, 2026-11-22: every program with its own
+# translations): its domains' entries (all languages' together: the English) and each language's own; additions in
+# recipes/l10n/PACKAGE/DOMAIN/LL.po ---------------------------------------------------------------------------
+
+def pkg_domains(pkg_dir):
+    """{domain: {locale folder: .mo path}} of a built package (out/pkg/NAME)"""
+    out = {}
+    for p in glob.glob(os.path.join(pkg_dir, 'usr', 'share', 'locale', '*', 'LC_MESSAGES', '*.mo')):
+        out.setdefault(os.path.basename(p)[:-3], {})[p.split(os.sep)[-3]] = p
+    return out
+
+
+def own_folder(folders, ll):
+    """the package's locale folder for GemX's language ll: ll, Norwegian's nb, else ll_REGION"""
+    for d in [{'no': 'nb'}.get(ll, ll)] + sorted(f for f in folders if f.startswith(ll + '_')):
+        if d in folders:
+            return d
+    return None
+
+
+def key_parts(k):
+    """a .mo key as (context, msgid, msgid_plural)"""
+    ctx = None
+    if '\x04' in k:
+        ctx, k = k.split('\x04', 1)
+    ident, _, plural = k.partition('\0')
+    return ctx, ident, plural or None
+
+
+def make_mo(pkgname, pkg_dir, extra, self_label=None):
+    """the additions of every domain pkg_dir installs, for every language GemX speaks"""
+    import podonor
+    for dom, folders in sorted(pkg_domains(pkg_dir).items()):
+        allkeys = {}
+        for d, p in folders.items():
+            for k, v in read_mo(p).items():
+                if k:
+                    allkeys.setdefault(k, v.count('\0') + 1)
+        os.makedirs(os.path.join(L10N, pkgname, dom), exist_ok=True)
+        added = []
+        for ll in langs():
+            tabs = [t for t in podonor.donor_tables(ll, [e for e in extra if e[0] == ll]) if t[0] != self_label]
+            od = own_folder(folders, ll)
+            own = read_mo(folders[od]) if od else {}
+            adds = []
+            for k, nforms in sorted(allkeys.items()):
+                if own.get(k):
+                    continue
+                ctx, ident, plural = key_parts(k)
+                kk = (podonor.norm(ident), podonor.norm(plural) if plural else None)
+                for label, t, n in tabs:
+                    d = t.get(kk)
+                    if not d or (plural and (not d['plural'] or len(d['str']) < 2)):
+                        continue
+                    if sorted(podonor.FMT.findall(ident)) != sorted(podonor.FMT.findall(d['str'][0])):
+                        continue
+                    strs = {i: podonor.clean(s) for i, s in d['str'].items()}
+                    if any(not s.strip() for s in strs.values()) or any('\n' in s for s in strs.values()):
+                        continue
+                    e = ['# from: %s' % label] + (['msgctxt "%s"' % esc_po(ctx)] if ctx is not None else [])
+                    e.append('msgid "%s"' % esc_po(ident))
+                    if plural:
+                        e.append('msgid_plural "%s"' % esc_po(plural))
+                        e += ['msgstr[%d] "%s"' % (i, strs[i]) for i in sorted(strs)]
+                    else:
+                        e.append('msgstr "%s"' % strs[0])
+                    adds.append('\n'.join(e))
+                    break
+            out = os.path.join(L10N, pkgname, dom, ll + '.po')
+            if adds:
+                head = ('# %s (%s) in %s: the entries its own catalogue lacks, from the free desktops\' translators '
+                        '(tools/l10nfill.py)\n# SPDX-License-Identifier: GPL-2.0-or-later\nmsgid ""\nmsgstr ""\n'
+                        '"Content-Type: text/plain; charset=UTF-8\\n"\n"Language: %s\\n"') % (pkgname, dom, ll, ll)
+                open(out, 'w', encoding='utf-8', newline='\n').write('\n\n'.join([head] + adds) + '\n')
+            elif os.path.exists(out):
+                os.remove(out)
+            added.append('%s %d' % (ll, len(adds)))
+        if not os.listdir(os.path.join(L10N, pkgname, dom)):
+            os.rmdir(os.path.join(L10N, pkgname, dom))
+        print('l10nfill: %s %s (%d entries): %s' % (pkgname, dom, len(allkeys), ', '.join(added)), flush=True)
+
+
+def esc_po(s):
+    return s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n').replace('\t', '\\t')
+
+
+def merge_mo(pkgname, pkg_dir, ll, work):
+    """every domain of pkgname with additions for ll merged: [(file, place under the locale folder)]"""
+    import mkmo
+    base = os.path.join(L10N, pkgname)
+    out = []
+    if not os.path.isdir(base):
+        return out
+    doms = pkg_domains(pkg_dir)
+    for dom in sorted(os.listdir(base)):
+        add = os.path.join(base, dom, ll + '.po')
+        if not os.path.isdir(os.path.join(base, dom)) or not os.path.exists(add):
+            continue
+        folders = doms.get(dom, {})
+        od = own_folder(folders, ll)
+        pairs = read_mo(folders[od]) if od else {'': 'Content-Type: text/plain; charset=UTF-8\nLanguage: %s\n' % ll}
+        for k, v in mkmo.parse(add).items():
+            if k and not pairs.get(k):
+                pairs[k] = v
+        target = od if od and od.split('_')[0] == ll else ll
+        f = os.path.join(work, pkgname, target, dom + '.mo')
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        mkmo.write(pairs, f)
+        out.append((f, '%s/LC_MESSAGES/%s.mo' % (target, dom)))
+    return out
+
+
 def program_mo(prog, pkg_dir, ll, work):
     """a gettext program's (MO's) merged catalogue of language ll in work, None with no additions: (the file, its
     place under the locale folder: the package's own folder for the language -- "el_GR" -- or GemX's "ll")"""
@@ -279,6 +391,15 @@ def main(argv):
             else:
                 i += 1
         make(argv[1], extra)
+        return 0
+    if len(argv) >= 2 and argv[0] == 'make-mo':      # make-mo PACKAGE [--donors FILE]: from its installed catalogues
+        import pkg
+        extra = []
+        if '--donors' in argv:
+            for line in open(argv[argv.index('--donors') + 1], encoding='utf-8'):
+                if line.strip():
+                    extra.append(tuple(line.strip().split('=', 2)))
+        make_mo(argv[1], os.path.join(pkg.DEST, argv[1]), extra)       # (out/pkg/NAME: the package built)
         return 0
     if len(argv) >= 2 and argv[0] == 'make' and argv[1] == 'netsurf':
         extra = []
