@@ -1,0 +1,30 @@
+# libsoup (libsoup-3.0) in ar: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "تاريخ التحرير"
+
+# from: GLib
+msgid "Invalid hostname"
+msgstr "اسم المستضيف غير سليم"
+
+# from: GLib
+msgid "Invalid seek request"
+msgstr "طلب بحث غير سليم"
+
+# from: GTK 3
+msgid "Name"
+msgstr "الاسم"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "أُلغيت العملية "
+
+# from: GTK 3
+msgid "Size"
+msgstr "الحجم"

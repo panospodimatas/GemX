@@ -1,0 +1,70 @@
+# shared-mime-info (shared-mime-info) in mk: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mk\n"
+
+# from: GNOME Settings
+msgid "Blu-ray video disc"
+msgstr "Blu-ray video disc"
+
+# from: LibreOffice
+msgid "Folder"
+msgstr "Папка"
+
+# from: GNOME Settings
+msgid "HD DVD video disc"
+msgstr "HD DVD video disc"
+
+# from: LibreOffice
+msgid "HTML document"
+msgstr "HTML-документ"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Точка за монтирање"
+
+# from: GNOME Settings
+msgid "Picture CD"
+msgstr "Picture CD"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Софтвер"
+
+# from: GNOME Settings
+msgid "Super Video CD"
+msgstr "Super Video CD"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Непознато"
+
+# from: GNOME Settings
+msgid "Video CD"
+msgstr "Video CD"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "audio DVD"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "blank Blu-ray disc"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "blank CD disc"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "blank DVD disc"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "blank HD DVD disc"
+
+# from: LibreOffice
+msgid "unknown"
+msgstr "непознато"

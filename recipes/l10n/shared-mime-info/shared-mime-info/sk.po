@@ -1,0 +1,58 @@
+# shared-mime-info (shared-mime-info) in sk: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sk\n"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "Priečinok"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Prípojný bod"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "Soket"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Softvér"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Téma"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Neznámy"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "audio DVD"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "prázdny disk Blu-ray"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "prázdny disk CD"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "prázdny disk DVD"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "prázdny disk HD DVD"
+
+# from: Xfce thunar
+msgid "mount point"
+msgstr "prípojný bod"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "neznámy"

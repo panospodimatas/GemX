@@ -1,0 +1,62 @@
+# shared-mime-info (shared-mime-info) in he: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: he\n"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "תיקייה"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "נקודת עיגון"
+
+# from: GLib
+msgid "Shared library"
+msgstr "ספרייה משותפת"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "שקע"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "תכנה"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "ערכת עיצוב"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "לא ידוע"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "תקליטור DVD שמע"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "תקליטור Blu-ray ריק"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "תקליטור CD ריק"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "תקליטור DVD ריק"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "תקליטור HD DVD ריק"
+
+# from: Xfce thunar
+msgid "mount point"
+msgstr "נקודת עגינה"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "לא ידוע"

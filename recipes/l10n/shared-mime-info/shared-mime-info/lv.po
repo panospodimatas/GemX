@@ -1,0 +1,62 @@
+# shared-mime-info (shared-mime-info) in lv: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lv\n"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "Mape"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Montēšanas punkts"
+
+# from: GLib
+msgid "Shared library"
+msgstr "Koplietota bibliotēka"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "Ligzda"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Programmatūra"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Motīvs"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Nezināms"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "audio DVD"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "tukšs Blu-ray disks"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "tukšs CD disks"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "tukšs DVD disks"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "tukšs HD DVD disks"
+
+# from: Xfce thunar
+msgid "mount point"
+msgstr "montēšanas punkts"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "nezināms"

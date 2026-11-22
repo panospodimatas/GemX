@@ -1,0 +1,26 @@
+# libsoup (libsoup-3.0) in mk: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mk\n"
+
+# from: GLib
+msgid "Invalid hostname"
+msgstr "Невалидно име на хост"
+
+# from: GLib
+msgid "Invalid seek request"
+msgstr "Невалидно барање за барање"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Име"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Операцијата беше прекината"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Големина"

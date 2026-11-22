@@ -1,0 +1,34 @@
+# shared-mime-info (shared-mime-info) in gl: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: gl\n"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "DVD de son"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "disco Blu-ray virxe"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "disco CD virxe"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "disco DVD virxe"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "disco HD DVD virxe"
+
+# from: Xfce thunar
+msgid "mount point"
+msgstr "punto de montaxe"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "descoñecido"

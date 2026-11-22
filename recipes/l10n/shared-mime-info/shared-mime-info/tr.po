@@ -1,0 +1,62 @@
+# shared-mime-info (shared-mime-info) in tr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "Klasör"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Bağlama noktası"
+
+# from: GLib
+msgid "Shared library"
+msgstr "Paylaşılan kütüphane"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "Yuva"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Yazılım"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Tema"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Bilinmeyen"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "ses DVD’si"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "boş Blu-ray diski"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "boş CD diski"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "boş DVD diski"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "boş HD DVD diski"
+
+# from: Xfce thunar
+msgid "mount point"
+msgstr "bağlantı noktası"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "bilinmeyen"

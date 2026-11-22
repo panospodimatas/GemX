@@ -1,0 +1,78 @@
+# shared-mime-info (shared-mime-info) in bs: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bs\n"
+
+# from: GNOME Settings
+msgid "Blu-ray video disc"
+msgstr "Blu-ray video disk"
+
+# from: LibreOffice
+msgid "Folder"
+msgstr "Direktorij"
+
+# from: GNOME Settings
+msgid "HD DVD video disc"
+msgstr "HD DVD video disk"
+
+# from: LibreOffice
+msgid "HTML document"
+msgstr "HTML dokument"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Tačka montiranja"
+
+# from: GNOME Settings
+msgid "Picture CD"
+msgstr "CD sa slikama"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Softver"
+
+# from: GNOME Settings
+msgid "Super Video CD"
+msgstr "Super Video CD"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Tema"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Nepoznat"
+
+# from: GNOME Settings
+msgid "Video CD"
+msgstr "Video CD"
+
+# from: GNOME Settings
+msgid "Windows software"
+msgstr "Windows softver"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "audio DVD"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "prazan Blu-ray disk"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "prazan CD disk"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "prazan DVD disk"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "prazan HD DVD disk"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "nepoznato"

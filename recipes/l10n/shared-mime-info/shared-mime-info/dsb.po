@@ -1,0 +1,54 @@
+# shared-mime-info (shared-mime-info) in dsb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: dsb\n"
+
+# from: LibreOffice
+msgid "Folder"
+msgstr "Zarědnik"
+
+# from: LibreOffice
+msgid "GIF image"
+msgstr "GIF-wobraz"
+
+# from: LibreOffice
+msgid "HTML document"
+msgstr "HTML-dokument"
+
+# from: LibreOffice
+msgid "JPEG image"
+msgstr "JPEG-wobraz"
+
+# from: LibreOffice
+msgid "PNG image"
+msgstr "PNG-wobraz"
+
+# from: LibreOffice
+msgid "SVG image"
+msgstr "SVG-wobraz"
+
+# from: LibreOffice
+msgid "TIFF image"
+msgstr "TIFF-wobraz"
+
+# from: LibreOffice
+msgid "Theme"
+msgstr "Drastwa"
+
+# from: LibreOffice
+msgid "Unknown"
+msgstr "Njeznaty"
+
+# from: LibreOffice
+msgid "WMF image"
+msgstr "WMF-wobraz"
+
+# from: LibreOffice
+msgid "WebP image"
+msgstr "WebP-wobraz"
+
+# from: LibreOffice
+msgid "unknown"
+msgstr "njeznaty"

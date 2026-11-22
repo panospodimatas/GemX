@@ -1,0 +1,30 @@
+# shared-mime-info (shared-mime-info) in be: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: be\n"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "аўдыя на DVD"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "пусты Blu-ray"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "пусты CD"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "пусты DVD"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "пусты HD DVD"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "невядома"

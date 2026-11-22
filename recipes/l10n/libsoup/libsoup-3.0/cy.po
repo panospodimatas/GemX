@@ -1,0 +1,22 @@
+# libsoup (libsoup-3.0) in cy: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cy\n"
+
+# from: GLib
+msgid "Invalid hostname"
+msgstr "Enw gwesteiwr annilys"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Enw"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Diddymwyd y weithred"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Maint"

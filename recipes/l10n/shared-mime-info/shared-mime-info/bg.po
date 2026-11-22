@@ -1,0 +1,66 @@
+# shared-mime-info (shared-mime-info) in bg: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bg\n"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "Папка"
+
+# from: LibreOffice
+msgid "JPEG XL image"
+msgstr "JPEG XL изображение"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Място на монтиране"
+
+# from: GLib
+msgid "Shared library"
+msgstr "Споделена библиотека"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "Socket"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Програми"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Тема"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Неизвестно"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "DVD – аудио"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "Blu-ray – празен"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "CD – празен"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "DVD – празен"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "HD DVD – празен"
+
+# from: Xfce thunar
+msgid "mount point"
+msgstr "точка на монтиране"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "неизвестно"

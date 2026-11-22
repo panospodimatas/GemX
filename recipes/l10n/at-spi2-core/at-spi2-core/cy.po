@@ -1,0 +1,18 @@
+# at-spi2-core (at-spi2-core) in cy: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cy\n"
+
+# from: LibreOffice
+msgid "button"
+msgstr "botwm"
+
+# from: Debian Installer
+msgid "high"
+msgstr "uchel"
+
+# from: Debian Installer
+msgid "medium"
+msgstr "canolig"

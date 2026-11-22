@@ -1,0 +1,102 @@
+# shared-mime-info (shared-mime-info) in et: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: et\n"
+
+# from: GNOME Settings
+msgid "Blu-ray video disc"
+msgstr "Blu-ray videoplaat"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "Kaust"
+
+# from: GNOME Settings
+msgid "HD DVD video disc"
+msgstr "HD DVD videoplaat"
+
+# from: LibreOffice
+msgid "HTML document"
+msgstr "HTML-dokument"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Liitekoht"
+
+# from: LibreOffice
+msgid "PNG image"
+msgstr "PNG-pilt"
+
+# from: GNOME Settings
+msgid "Picture CD"
+msgstr "Pildi-CD"
+
+# from: LibreOffice
+msgid "SVG image"
+msgstr "SVG-pilt"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "Sokkel"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Tarkvara"
+
+# from: GNOME Settings
+msgid "Super Video CD"
+msgstr "Super Video CD"
+
+# from: LibreOffice
+msgid "TIFF image"
+msgstr "TIFF-pilt"
+
+# from: Xfce xfce4-settings
+msgid "Theme"
+msgstr "Teema"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Teadmata"
+
+# from: GNOME Settings
+msgid "Video CD"
+msgstr "Video-CD"
+
+# from: LibreOffice
+msgid "WMF image"
+msgstr "WMF-pilt"
+
+# from: GNOME Settings
+msgid "Windows software"
+msgstr "Windowsi tarkvara"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "audio-DVD"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "tühi Blu-ray plaat"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "tühi CD-plaat"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "tühi DVD-plaat"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "tühi HD DVD plaat"
+
+# from: Xfce thunar
+msgid "mount point"
+msgstr "haakepunkt"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "tundmatu"

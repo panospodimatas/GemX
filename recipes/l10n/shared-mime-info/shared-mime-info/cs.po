@@ -1,0 +1,66 @@
+# shared-mime-info (shared-mime-info) in cs: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "Složka"
+
+# from: LibreOffice
+msgid "JPEG XL image"
+msgstr "Obrázek JPEG XL"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Přípojný bod"
+
+# from: GLib
+msgid "Shared library"
+msgstr "Sdílená knihovna"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "Socket"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Software"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Motiv"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Neznámé"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "zvukové DVD"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "prázdný disk Blu-ray"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "prázdný disk CD"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "prázdný disk DVD"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "prázdný disk HD DVD"
+
+# from: Xfce thunar
+msgid "mount point"
+msgstr "bod připojení"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "neznámé"

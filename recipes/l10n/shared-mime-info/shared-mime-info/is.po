@@ -1,0 +1,54 @@
+# shared-mime-info (shared-mime-info) in is: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: is\n"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "Mappa"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Tengipunktur"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "Sökkull"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Hugbúnaður"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Þema"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Óþekkt"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "DVD hljóðdiskur"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "tómur Blu-Ray diskur"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "tómur CD geisladiskur"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "tómur DVD mynddiskur"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "tómur HD DVD diskur"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "óþekkt"

@@ -1,0 +1,54 @@
+# shared-mime-info (shared-mime-info) in cy: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cy\n"
+
+# from: LibreOffice
+msgid "Folder"
+msgstr "Ffolder"
+
+# from: LibreOffice
+msgid "HTML document"
+msgstr "Dogfen HTML"
+
+# from: LibreOffice
+msgid "JPEG XL image"
+msgstr "Delwedd JPEG XL"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Pwynt arosod"
+
+# from: LibreOffice
+msgid "SVG image"
+msgstr "Delwedd SVG"
+
+# from: Ubuntu Ubiquity
+msgid "Software"
+msgstr "Meddalwedd"
+
+# from: LibreOffice
+msgid "TIFF image"
+msgstr "Delwedd TIFF"
+
+# from: GNOME Settings
+msgid "Theme"
+msgstr "Thema"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Anhysbys"
+
+# from: LibreOffice
+msgid "WMF image"
+msgstr "Delwedd WMF"
+
+# from: LibreOffice
+msgid "WebP image"
+msgstr "Delwedd WebP"
+
+# from: LibreOffice
+msgid "unknown"
+msgstr "anhysbys"

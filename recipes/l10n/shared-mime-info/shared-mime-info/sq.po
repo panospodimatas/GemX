@@ -1,0 +1,34 @@
+# shared-mime-info (shared-mime-info) in sq: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sq\n"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "Dosje"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Pika e montimit"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "“Socket”"
+
+# from: Ubuntu Ubiquity
+msgid "Software"
+msgstr "Programe"
+
+# from: GNOME Settings
+msgid "Theme"
+msgstr "Tema"
+
+# from: Xfce thunar
+msgid "mount point"
+msgstr "pikë montimi"
+
+# from: Xfce thunar
+msgid "unknown"
+msgstr "e panjohur"

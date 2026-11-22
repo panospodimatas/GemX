@@ -1,0 +1,62 @@
+# shared-mime-info (shared-mime-info) in hu: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "Mappa"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Csatolási pont"
+
+# from: GLib
+msgid "Shared library"
+msgstr "Osztott programkönyvtár"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "Foglalat"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Szoftver"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Téma"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Ismeretlen"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "hang DVD"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "üres Blu-Ray lemez"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "üres CD-lemez"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "üres DVD-lemez"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "üres HD DVD-lemez"
+
+# from: Xfce thunar
+msgid "mount point"
+msgstr "csatolási pont"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "ismeretlen"

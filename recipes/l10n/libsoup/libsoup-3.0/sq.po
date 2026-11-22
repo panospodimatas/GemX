@@ -1,0 +1,30 @@
+# libsoup (libsoup-3.0) in sq: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sq\n"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Datë Kur u Ndryshua"
+
+# from: GLib
+msgid "Invalid hostname"
+msgstr "Emër host i pasaktë"
+
+# from: GLib
+msgid "Invalid seek request"
+msgstr "Kërkesë pikëvendosje e pavlefshme"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Emri"
+
+# from: GLib
+msgid "Operation was cancelled"
+msgstr "Operacioni është anulluar"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Madhësia"

@@ -1,0 +1,14 @@
+# gdk-pixbuf (gdk-pixbuf) in cnr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cnr\n"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "visina|/|$[svojstva naredbeno 'detalji:\nvisina' spiskovno 'dopunski detalji: visina']"
+
+# from: KDE Dolphin
+msgid "Width"
+msgstr "širina|/|$[svojstva naredbeno 'detalji:\nširina' spiskovno 'dopunski detalji: širina']"

@@ -1,0 +1,62 @@
+# shared-mime-info (shared-mime-info) in sr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sr\n"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "Фасцикла"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Тачка монтирања"
+
+# from: GLib
+msgid "Shared library"
+msgstr "Дељена библиотека"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "Прикључница"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Софтвер"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Тема"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Непознато"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "звучни ДВД"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "празан Блу-реј диск"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "празан ЦД диск"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "празан ДВД диск"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "празан ХД ДВД диск"
+
+# from: Xfce thunar
+msgid "mount point"
+msgstr "тачка качења"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "непознато"

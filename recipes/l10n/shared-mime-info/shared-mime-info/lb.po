@@ -1,0 +1,26 @@
+# shared-mime-info (shared-mime-info) in lb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lb\n"
+
+# from: LibreOffice
+msgid "Folder"
+msgstr "Dossier"
+
+# from: LibreOffice
+msgid "HTML document"
+msgstr "HTML-Dokument"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Anhänkpunkt"
+
+# from: LibreOffice
+msgid "Unknown"
+msgstr "Onbekannt"
+
+# from: Geany
+msgid "unknown"
+msgstr "onbekannt"

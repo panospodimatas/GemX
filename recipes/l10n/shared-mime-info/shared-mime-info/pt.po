@@ -1,0 +1,62 @@
+# shared-mime-info (shared-mime-info) in pt: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt\n"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "Pasta"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Ponto de montagem"
+
+# from: GLib
+msgid "Shared library"
+msgstr "Biblioteca partilhada"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "Socket"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Aplicação"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Tema"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Desconhecido"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "DVD de áudio"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "disco Blu-ray virgem"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "disco CD virgem"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "disco DVD virgem"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "disco HD DVD virgem"
+
+# from: Xfce thunar
+msgid "mount point"
+msgstr "ponto de montagem"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "desconhecido"

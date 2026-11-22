@@ -1,0 +1,66 @@
+# shared-mime-info (shared-mime-info) in da: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: da\n"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "Mappe"
+
+# from: LibreOffice
+msgid "JPEG XL image"
+msgstr "JPEG XL-billede"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Monteringspunkt"
+
+# from: GLib
+msgid "Shared library"
+msgstr "Delt bibliotek"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "Sokkel"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Programmer"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Tema"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Ukendt"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "lyd-dvd"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "blank Blu-ray-disk"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "blank cd-disk"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "blank dvd-disk"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "blank HD DVD-disk"
+
+# from: Xfce thunar
+msgid "mount point"
+msgstr "monteringspunkt"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "ukendt"

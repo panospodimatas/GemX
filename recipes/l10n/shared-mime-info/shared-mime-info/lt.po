@@ -1,0 +1,58 @@
+# shared-mime-info (shared-mime-info) in lt: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lt\n"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "Aplankas"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Prijungimo taškas"
+
+# from: GLib
+msgid "Shared library"
+msgstr "Bendro naudojimo biblioteka"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "Lizdas"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Programinė įranga"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Tema"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Nežinomas"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "garso DVD"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "tuščias Blu-ray diskas"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "tuščias CD diskas"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "tuščias DVD diskas"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "tuščias HD DVD diskas"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "nežinoma"

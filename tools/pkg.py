@@ -621,6 +621,7 @@ def glib_binaries():
     tools = {'glib-compile-resources': os.path.join(HERE, 'gresources.py'),
              'glib-compile-schemas': os.path.join(HERE, 'gschemas.py'),
              'msgfmt': os.path.join(HERE, 'msgfmt.py'),          # (meson's i18n: the catalogues)
+             'xgettext': os.path.join(HERE, 'xgettext.py'),      # (found: libsoup's, at-spi2-core's po built, 2026-11-22)
              'gio-querymodules': os.path.join(HERE, 'gioquery.py')}  # (gnome.post_install: no cache needed)
     for f, rel in (('glib-mkenums', 'glib-mkenums'), ('glib-genmarshal', 'glib-genmarshal'),
                    ('gdbus-codegen', os.path.join('codegen', 'gdbus-codegen'))):
@@ -976,6 +977,33 @@ def build_mime(src, obj, dest, env, runner):
     write('subclasses', sorted(subclasses), header=False)
     write('types', sorted(types), header=False)
     write('generic-icons', sorted(icons), header=False)
+    # each type's description in every language GemX speaks (2026-11-22): MEDIA/SUBTYPE.xml as update-mime-database
+    # writes them (GIO's g_content_type_get_description reads them) -- shared-mime-info's own translations, the
+    # free desktops' where it has none (recipes/l10n/shared-mime-info, tools/l10nfill.py)
+    import mkmo
+    from xml.sax.saxutils import escape
+    langs = sorted(d for d in os.listdir(os.path.join(REPO, 'gem', 'lang')) if os.path.isdir(os.path.join(REPO, 'gem', 'lang', d)))
+    tr = {}
+    for ll in langs:
+        pairs = {}
+        p = os.path.join(src, 'po', {'no': 'nb'}.get(ll, ll) + '.po')
+        if os.path.exists(p):
+            pairs.update(mkmo.parse(p))
+        add = os.path.join(REPO, 'recipes', 'l10n', 'shared-mime-info', 'shared-mime-info', ll + '.po')
+        if os.path.exists(add):
+            for k, v in mkmo.parse(add).items():
+                pairs.setdefault(k, v)
+        tr[ll] = pairs
+    for mt in root.findall(ns + 'mime-type'):
+        c = mt.find(ns + 'comment')
+        if c is None or not c.text:
+            continue
+        lines = ['<?xml version="1.0" encoding="utf-8"?>',
+                 '<mime-type xmlns="http://www.freedesktop.org/standards/shared-mime-info" type="%s">' % mt.get('type'),
+                 '  <comment>%s</comment>' % escape(c.text)]
+        lines += ['  <comment xml:lang="%s">%s</comment>' % (ll, escape(tr[ll][c.text])) for ll in langs if tr[ll].get(c.text)]
+        lines.append('</mime-type>')
+        put(dest, 'usr/share/mime/%s.xml' % mt.get('type'), ('\n'.join(lines) + '\n').encode())
 
 
 # ---- X11a: librsvg 2.62, the Rust one (D23; the NetBSD edition's N17a) ----

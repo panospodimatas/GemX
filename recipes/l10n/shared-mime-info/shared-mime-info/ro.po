@@ -1,0 +1,70 @@
+# shared-mime-info (shared-mime-info) in ro: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "Dosar"
+
+# from: LibreOffice
+msgid "JPEG XL image"
+msgstr "Imagine JPEG XL"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Punct de montare"
+
+# from: GLib
+msgid "Shared library"
+msgstr "Bibliotecă împărtășită"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "Soclu"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Programe"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Temă"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Necunoscut"
+
+# from: LibreOffice
+msgid "WebP image"
+msgstr "Imagine WebP"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "DVD audio"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "disc Blu-Ray gol"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "disc CD gol"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "disc DVD gol"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "disc HD DVD gol"
+
+# from: Xfce thunar
+msgid "mount point"
+msgstr "punctul de montare"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "necunoscut"

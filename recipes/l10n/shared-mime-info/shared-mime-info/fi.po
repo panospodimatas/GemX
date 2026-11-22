@@ -1,0 +1,58 @@
+# shared-mime-info (shared-mime-info) in fi: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fi\n"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "Kansio"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Liitoskohta"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "Pistoke"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Ohjelmisto"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Teema"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Tuntematon"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "ääni-DVD"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "tyhjä Blu-ray-levy"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "tyhjä CD-levy"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "tyhjä DVD-levy"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "tyhjä HD DVD -levy"
+
+# from: Xfce thunar
+msgid "mount point"
+msgstr "liitospiste"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "tuntematon"

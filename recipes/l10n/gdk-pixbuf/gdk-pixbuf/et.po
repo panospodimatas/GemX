@@ -1,0 +1,36 @@
+# gdk-pixbuf (gdk-pixbuf) in et: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: et\n"
+
+# from: GLib
+msgid "Failed to open file “%s”: %s"
+msgstr "Tõrge faili „%s“ avamisel: %s"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "Kõrgus"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Kordamine"
+
+# from: LibreOffice
+msgid "Pixels"
+msgstr "Pikslites"
+
+# from: KDE Dolphin
+msgid "Width"
+msgstr "Laius"
+
+# from: LibreOffice
+msgctxt "image format"
+msgid "EMF"
+msgstr "EMF"
+
+# from: LibreOffice
+msgctxt "image format"
+msgid "WMF"
+msgstr "WMF"

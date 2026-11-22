@@ -1,0 +1,58 @@
+# shared-mime-info (shared-mime-info) in ar: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "مجلد"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "نقطة الوصل"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "مقبس"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "برمجيات"
+
+# from: Xfce xfce4-settings
+msgid "Theme"
+msgstr "سِمة"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "مجهول"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "دي‌ڤي‌دي صوتي"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "قرص Blu-Ray فارغ"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "اسطوانة فارغة"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "قرص دي‌ڤي‌دي فارغ"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "قرص دي‌ڤي‌دي إتش‌دي فارغ"
+
+# from: Xfce thunar
+msgid "mount point"
+msgstr "نقطة تركيب"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "غير معروف"

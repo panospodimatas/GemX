@@ -1,0 +1,32 @@
+# gdk-pixbuf (gdk-pixbuf) in ga: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ga\n"
+
+# from: KDE Dolphin
+msgid "Height"
+msgstr "Airde"
+
+# from: Firefox
+msgid "Loop"
+msgstr "Lúb"
+
+# from: LibreOffice
+msgid "Pixels"
+msgstr "Picteilíní"
+
+# from: KDE Dolphin
+msgid "Width"
+msgstr "Leithead"
+
+# from: LibreOffice
+msgctxt "image format"
+msgid "EMF"
+msgstr "EMF"
+
+# from: LibreOffice
+msgctxt "image format"
+msgid "WMF"
+msgstr "WMF"

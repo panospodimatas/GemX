@@ -1,0 +1,18 @@
+# libsoup (libsoup-3.0) in lv: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lv\n"
+
+# from: Xfce thunar
+msgid "Date Modified"
+msgstr "Izmaiņu datums"
+
+# from: GTK 3
+msgid "Name"
+msgstr "Nosaukums"
+
+# from: GTK 3
+msgid "Size"
+msgstr "Izmērs"

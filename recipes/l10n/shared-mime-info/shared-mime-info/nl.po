@@ -1,0 +1,62 @@
+# shared-mime-info (shared-mime-info) in nl: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+
+# from: Xfce exo
+msgid "Folder"
+msgstr "Map"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Koppelpunt"
+
+# from: GLib
+msgid "Shared library"
+msgstr "Gedeelde bibliotheek"
+
+# from: Xfce exo
+msgid "Socket"
+msgstr "Contactpunt"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Software"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Thema"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Onbekend"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "audio-dvd"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "lege Blu-ray-schijf"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "lege cd"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "lege dvd"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "lege hd-dvd"
+
+# from: Xfce thunar
+msgid "mount point"
+msgstr "Aankoppelpunt"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "onbekend"

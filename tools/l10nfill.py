@@ -13,7 +13,7 @@ English.  The system's assembly (tools/userland.py) merges them in:
 
     py -I tools/l10nfill.py make PROGRAM [--po LL=LABEL=PATH ...] [--donors FILE]   the additions (the donors' catalogues)
     PROGRAM: gnumeric, abiword, claws, geany, mc, gtk3, glib, netsurf
-    py -I tools/l10nfill.py make-mo PACKAGE [--donors FILE]          any package, from the catalogues it installs
+    py -I tools/l10nfill.py make-mo PACKAGE [DOMAIN ...] [--donors FILE]   any package, from the catalogues it installs
     py -I tools/l10nfill.py make-src PACKAGE DOMAIN [--donors FILE]  any package, from its source's po/
 """
 import glob
@@ -248,9 +248,11 @@ def key_parts(k):
     return ctx, ident, plural or None
 
 
-def make_mo(pkgname, pkg_dir, extra, self_label=None):
-    """the additions of every domain pkg_dir installs, for every language GemX speaks"""
+def make_mo(pkgname, pkg_dir, extra, self_label=None, only=()):
+    """the additions of every domain pkg_dir installs (only those named, when named), for every language GemX speaks"""
     for dom, folders in sorted(pkg_domains(pkg_dir).items()):
+        if only and dom not in only:
+            continue
         fill_domain(pkgname, dom, {d: read_mo(p) for d, p in folders.items()}, extra, self_label)
 
 
@@ -335,6 +337,11 @@ def fill_domain(pkgname, dom, cats, extra, self_label=None, first=()):
         if not os.listdir(os.path.join(L10N, pkgname, dom)):
             os.rmdir(os.path.join(L10N, pkgname, dom))
         print('l10nfill: %s %s (%d entries): %s' % (pkgname, dom, len(allkeys), ', '.join(added)), flush=True)
+
+
+def extra_files(argv):
+    """the arguments that are --donors' file"""
+    return [argv[i + 1] for i, a in enumerate(argv[:-1]) if a == '--donors']
 
 
 def esc_po(s):
@@ -437,7 +444,8 @@ def main(argv):
             for line in open(argv[argv.index('--donors') + 1], encoding='utf-8'):
                 if line.strip():
                     extra.append(tuple(line.strip().split('=', 2)))
-        make_mo(argv[1], os.path.join(pkg.DEST, argv[1]), extra)       # (out/pkg/NAME: the package built)
+        only = [a for a in argv[2:] if not a.startswith('--') and a not in extra_files(argv)]
+        make_mo(argv[1], os.path.join(pkg.DEST, argv[1]), extra, only=only)   # (out/pkg/NAME: the package built)
         return 0
     if len(argv) >= 3 and argv[0] == 'make-src':     # make-src PACKAGE DOMAIN [--donors FILE]: from its source's po/
         extra = []

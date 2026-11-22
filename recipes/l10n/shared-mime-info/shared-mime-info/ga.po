@@ -1,0 +1,50 @@
+# shared-mime-info (shared-mime-info) in ga: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ga\n"
+
+# from: LibreOffice
+msgid "Folder"
+msgstr "Fillteán"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Pointe feistithe"
+
+# from: GNOME Settings
+msgid "Software"
+msgstr "Bogearraí"
+
+# from: GTK 3
+msgid "Theme"
+msgstr "Téama"
+
+# from: GTK 3
+msgid "Unknown"
+msgstr "Anaithnid"
+
+# from: GNOME Settings
+msgid "audio DVD"
+msgstr "DVD fuaime"
+
+# from: GNOME Settings
+msgid "blank Blu-ray disc"
+msgstr "diosca Blu-ray bán"
+
+# from: GNOME Settings
+msgid "blank CD disc"
+msgstr "diosca CD bán"
+
+# from: GNOME Settings
+msgid "blank DVD disc"
+msgstr "diosca DVD bán"
+
+# from: GNOME Settings
+msgid "blank HD DVD disc"
+msgstr "diosca HD DVD bán"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "anaithnid"

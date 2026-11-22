@@ -1,0 +1,46 @@
+# shared-mime-info (shared-mime-info) in szl: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: szl\n"
+
+# from: LibreOffice
+msgid "Folder"
+msgstr "Katalog"
+
+# from: LibreOffice
+msgid "HTML document"
+msgstr "Dokumynt HTML"
+
+# from: Ubuntu Ubiquity
+msgid "Mount point"
+msgstr "Pōnkt mōntowanio"
+
+# from: LibreOffice
+msgid "PNG image"
+msgstr "Ôbroz PNG"
+
+# from: LibreOffice
+msgid "SVG image"
+msgstr "Ôbroz SVG"
+
+# from: Ubuntu Ubiquity
+msgid "Software"
+msgstr "Ôprogramowanie"
+
+# from: LibreOffice
+msgid "TIFF image"
+msgstr "Ôbroz TIFF"
+
+# from: LibreOffice
+msgid "Unknown"
+msgstr "Niyznōmy"
+
+# from: LibreOffice
+msgid "WMF image"
+msgstr "Ôbroz WMF"
+
+# from: LibreOffice
+msgid "unknown"
+msgstr "niyznōme"
