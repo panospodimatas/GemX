@@ -1,0 +1,649 @@
+# gnumeric in fi: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fi\n"
+
+# from: Geany
+#: ../plugins/excel/ms-excel-util.c:698
+#: ../plugins/openoffice/openoffice-read.c:6197 ../src/print-info.c:674
+msgid "TAB"
+msgstr "SAR"
+
+# from: LibreOffice
+#: ../schemas/org.gnome.gnumeric.dialogs.gschema.xml.in.in.h:90
+msgid "Paper orientation"
+msgstr "Paperin asento"
+
+# from: GTK 3
+#. xgettext: This refers to a "none underline"
+#: ../src/dialogs/dialog-cell-format.c:71
+#: ../src/dialogs/dialog-cell-format.c:867
+msgctxt "underline"
+msgid "None"
+msgstr "Ei mitään"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:72
+#: ../src/dialogs/dialog-cell-format.c:868
+msgctxt "underline"
+msgid "Single"
+msgstr "Yksinkertainen"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/dialog-cell-format.c:73
+#: ../src/dialogs/dialog-cell-format.c:869
+msgctxt "underline"
+msgid "Double"
+msgstr "Liukuluku"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "TRUE"
+msgstr "TRUE"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "FALSE"
+msgstr "FALSE"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/dialog-doc-metadata.c:1854
+msgid "Integer"
+msgstr "Kokonaisluku"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-doc-metadata.c:1879
+msgid "Date & Time"
+msgstr "Päivä ja aika"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-password.c:59
+msgid "Password:"
+msgstr "Salasana:"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:273 ../src/gui-file.c:784
+msgid "Cancel"
+msgstr "Peru"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:274
+msgid "Add"
+msgstr "Lisää"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-quit.c:115
+msgid "unknown"
+msgstr "tuntematon"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-quit.c:118
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d sekunti"
+msgstr[1] "%d sekuntia"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-quit.c:123
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d minuutti"
+msgstr[1] "%d minuuttia"
+
+# from: GTK 3
+#.
+#. * xgettext: This is a time format for
+#. * g_date_time_format used in locales that use a
+#. * 24 hour clock.  You probably do not need to change
+#. * this.  The default will show things like "09:50"
+#. * and "21:50".
+#.
+#: ../src/dialogs/dialog-recent.c:205
+msgid "%H:%M"
+msgstr "%H.%M"
+
+# from: Thunderbird
+#: ../src/dialogs/dialog-sheet-compare.c:194
+msgid "Background color"
+msgstr "Taustaväri"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:205
+msgid "Font color"
+msgstr "Fontin väri"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:210 ../src/wbc-gtk-actions.c:3677
+msgid "Strikethrough"
+msgstr "Yliviivaus"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:212
+#: ../src/dialogs/dialog-sheet-compare.c:266
+msgid "Size"
+msgstr "Koko"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:218
+msgid "Indentation"
+msgstr "Sisennys"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:219
+msgid "Rotation"
+msgstr "Kierto"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-sheet-compare.c:224
+msgid "Locked"
+msgstr "Lukittu"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:225
+msgid "Hidden"
+msgstr "Piilotettu"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:228
+msgid "Hyperlink"
+msgstr "Hyperlinkki"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:256
+msgid "Formatting"
+msgstr "Muotoilu"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:263
+msgid "Various"
+msgstr "Sekalaisia"
+
+# from: Firefox
+#: ../src/dialogs/dialog-sheet-compare.c:272
+msgid "Added"
+msgstr "Lisäyspäivä"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:274
+msgid "Changed"
+msgstr "Muutettu"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "Yes"
+msgstr "Kyllä"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "No"
+msgstr "Ei"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:380
+#: ../src/dialogs/dialog-sheet-compare.c:395
+msgid "Center"
+msgstr "Keskitä"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:381
+msgid "Fill"
+msgstr "Täytä"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:384
+#: ../src/dialogs/dialog-sheet-compare.c:397 ../src/wbc-gtk-actions.c:3705
+msgid "Distributed"
+msgstr "Jaettu tasavälein"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:526
+msgid "Unavailable"
+msgstr "Ei saatavilla"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-sheet-compare.c:531
+msgid "%d pixel"
+msgid_plural "%d pixels"
+msgstr[0] "%d pikseli"
+msgstr[1] "%d pikseliä"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:740
+msgid "New"
+msgstr "Uusi"
+
+# from: LibreOffice
+#. Translators: Table header for column with number of "Rows"
+#: ../src/dialogs/dialog-sheet-order.c:742
+msgctxt "sheetlist"
+msgid "Rows"
+msgstr "Riveittäin"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-solver.c:552 ../src/tools/gnm-solver.c:1688
+msgid "Optimal"
+msgstr "Optimaalinen"
+
+# from: LibreOffice
+#. Group by Columns
+#: ../src/dialogs/anova-one.ui.h:5 ../src/dialogs/chi-squared.ui.h:5
+#: ../src/dialogs/correlation.ui.h:6 ../src/dialogs/covariance.ui.h:6
+#: ../src/dialogs/descriptive-stats.ui.h:6
+#: ../src/dialogs/fourier-analysis.ui.h:5 ../src/dialogs/frequency.ui.h:6
+#: ../src/dialogs/histogram.ui.h:6 ../src/dialogs/normality-tests.ui.h:6
+#: ../src/dialogs/one-mean-test.ui.h:5
+#: ../src/dialogs/principal-components.ui.h:6 ../src/dialogs/rank.ui.h:6
+#: ../src/dialogs/sampling.ui.h:6 ../src/dialogs/sign-test.ui.h:5
+msgctxt "groupby"
+msgid "_Columns"
+msgstr "Sivuja vierekkäin"
+
+# from: LibreOffice
+#. Group by Rows
+#: ../src/dialogs/anova-one.ui.h:7 ../src/dialogs/chi-squared.ui.h:7
+#: ../src/dialogs/correlation.ui.h:8 ../src/dialogs/covariance.ui.h:8
+#: ../src/dialogs/descriptive-stats.ui.h:8 ../src/dialogs/exp-smoothing.ui.h:7
+#: ../src/dialogs/fourier-analysis.ui.h:7 ../src/dialogs/frequency.ui.h:8
+#: ../src/dialogs/histogram.ui.h:8 ../src/dialogs/moving-averages.ui.h:7
+#: ../src/dialogs/normality-tests.ui.h:8 ../src/dialogs/one-mean-test.ui.h:7
+#: ../src/dialogs/principal-components.ui.h:8 ../src/dialogs/rank.ui.h:8
+#: ../src/dialogs/sampling.ui.h:8 ../src/dialogs/sign-test.ui.h:7
+msgctxt "groupby"
+msgid "_Rows"
+msgstr "Riveittäin"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/autofilter-top10.ui.h:5
+msgid "Items"
+msgstr "Kohteet"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:3
+msgid "Condition:"
+msgstr "Ehto:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:13
+msgid "_Edit Style"
+msgstr "Muokkaa tyyliä"
+
+# from: GNOME Settings
+#: ../src/dialogs/cell-format.ui.h:3
+msgid "Numbers"
+msgstr "Numerot"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:8 ../src/dialogs/dialog-stf-export.ui.h:16
+msgid "Custom"
+msgstr "Mukautettu"
+
+# from: GTK 3
+#. Cell border
+#: ../src/dialogs/cell-format.ui.h:47
+msgctxt "border"
+msgid "None"
+msgstr "Ei mitään"
+
+# from: GTK 3
+#. Cell border line
+#: ../src/dialogs/cell-format.ui.h:55
+msgctxt "line"
+msgid "None"
+msgstr "Ei mitään"
+
+# from: LibreOffice
+#. Group Columns
+#: ../src/dialogs/colrow.ui.h:3
+msgctxt "group"
+msgid "_Columns"
+msgstr "Sivuja vierekkäin"
+
+# from: LibreOffice
+#. Group Rows
+#: ../src/dialogs/colrow.ui.h:5
+msgctxt "group"
+msgid "_Rows"
+msgstr "Riveittäin"
+
+# from: LibreOffice
+#: ../src/dialogs/dao.ui.h:1
+msgid "Values"
+msgstr "Arvot"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:5
+msgid "Always"
+msgstr "Aina"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf-export.ui.h:6
+msgid "Never"
+msgstr "Ei koskaan"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:7
+msgid "Space"
+msgstr "Välilyönti"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:8
+msgid "Tab"
+msgstr "Sarkain"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:18
+msgid "Escape"
+msgstr "Escape"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf-export.ui.h:21
+msgid "Preserve"
+msgstr "Varaa"
+
+# from: LibreOffice
+#. Columns in imported text
+#: ../src/dialogs/dialog-stf.ui.h:56
+msgctxt "import"
+msgid "Columns"
+msgstr "Sivuja vierekkäin"
+
+# from: GTK 3
+#: ../src/dialogs/doc-meta-data.ui.h:33
+msgid "Type: "
+msgstr "Tyyppi:"
+
+# from: LibreOffice
+#. Group by Columns
+#: ../src/dialogs/exp-smoothing.ui.h:5 ../src/dialogs/moving-averages.ui.h:5
+msgctxt "groupby"
+msgid "C_olumns"
+msgstr "Sivuja vierekkäin"
+
+# from: LibreOffice
+#: ../src/dialogs/goto.ui.h:3
+msgid "Columns:"
+msgstr "Sivuja vierekkäin:"
+
+# from: GTK 3
+#. Cell operation while paste
+#: ../src/dialogs/paste-special.ui.h:16
+msgctxt "operation"
+msgid "_None"
+msgstr "Ei mitään"
+
+# from: GTK 3
+#. Region operation while paste
+#: ../src/dialogs/paste-special.ui.h:23
+msgctxt "operation"
+msgid "None"
+msgstr "Ei mitään"
+
+# from: LibreOffice
+#: ../src/dialogs/quit.ui.h:6
+msgid "_Discard All"
+msgstr "Hylkää kaikki"
+
+# from: GNOME Settings
+#: ../src/dialogs/recent.ui.h:6
+msgid "Last Used"
+msgstr "Viimeksi käytetty"
+
+# from: LibreOffice
+#: ../src/dialogs/sheet-compare.ui.h:1
+msgid "Compare"
+msgstr "Vertaile"
+
+# from: LibreOffice
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:3
+msgctxt "sheetsize"
+msgid "Columns"
+msgstr "Sivuja vierekkäin"
+
+# from: LibreOffice
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:5
+msgctxt "sheetsize"
+msgid "Rows"
+msgstr "Riveittäin"
+
+# from: LibreOffice
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:5
+msgctxt "shuffle"
+msgid "_Columns"
+msgstr "Sivuja vierekkäin"
+
+# from: LibreOffice
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:7
+msgctxt "shuffle"
+msgid "_Rows"
+msgstr "Riveittäin"
+
+# from: LibreOffice
+#: ../src/dialogs/so-list.ui.h:2
+msgid "_Link:"
+msgstr "Linkki:"
+
+# from: Xfce thunar
+#: ../src/dialogs/so-list.ui.h:5
+msgid "_Content:"
+msgstr "Sisältö:"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/solver.ui.h:4 ../src/tools/gnm-solver.c:441
+#: ../src/tools/gnm-solver.c:467
+msgid "Int"
+msgstr "Kokonaisluku"
+
+# from: Xfce thunar
+#: ../src/gui-file.c:373
+msgid "Text Files"
+msgstr "Tekstitiedostoja"
+
+# from: LibreOffice
+#: ../src/gui-file.c:649 ../src/gui-file.c:666
+msgid "Untitled"
+msgstr "Nimetön"
+
+# from: Xfce thunar
+#: ../src/gui-file.c:783
+msgid "Overwrite"
+msgstr "Korvaa"
+
+# from: GTK 3
+#: ../src/gui-util.c:1058
+msgid "Question"
+msgstr "Kysymys"
+
+# from: GTK 3
+#: ../src/gui-util.c:1063
+msgid "Warning"
+msgstr "Varoitus"
+
+# from: GTK 3
+#: ../src/gui-util.h:150
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "Avaa"
+
+# from: GTK 3
+#: ../src/gui-util.h:153
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "Tallenna"
+
+# from: GTK 3
+#: ../src/gui-util.h:156
+msgctxt "Stock label"
+msgid "Save _As"
+msgstr "Tallenna nimellä"
+
+# from: GTK 3
+#: ../src/gui-util.h:159
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "Peru"
+
+# from: GTK 3
+#: ../src/gui-util.h:162
+msgctxt "Stock label"
+msgid "_OK"
+msgstr "OK"
+
+# from: GTK 3
+#: ../src/item-bar.c:858
+msgid "Width:"
+msgstr "Leveys:"
+
+# from: GNOME libadwaita
+#: ../src/item-bar.c:858
+msgid "Height"
+msgstr "Korkeus"
+
+# from: Xfce xfwm4
+#: ../src/print-info.c:666 ../src/widgets/gnm-fontbutton.c:464
+msgid "Title"
+msgstr "Otsake"
+
+# from: GTK 3
+#: ../src/print.c:1331
+msgid "Preparing to print"
+msgstr "Valmistellaan tulostusta"
+
+# from: GTK 3
+#: ../src/print.c:1891
+msgid "Print to File"
+msgstr "Tulosta tiedostoon"
+
+# from: GTK 3
+#: ../src/sheet-object.c:280 ../src/wbc-gtk-actions.c:2029
+msgid "Print"
+msgstr "Tulosta"
+
+# from: Geany
+#: ../src/sheet-object-component.c:191
+msgid "Save as"
+msgstr "Tallenna nimellä"
+
+# from: LibreOffice
+#. Translators: Series as "Columns"
+#: ../src/sheet-object-graph.c:769
+msgctxt "graph"
+msgid "Columns"
+msgstr "Sivuja vierekkäin"
+
+# from: LibreOffice
+#. Translators: Series as "Rows"
+#: ../src/sheet-object-graph.c:771
+msgctxt "graph"
+msgid "Rows"
+msgstr "Riveittäin"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1163
+msgid "Timeout"
+msgstr "Aikakatkaisu"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1661
+msgid "Status"
+msgstr "Tila"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1747
+msgid "Condition"
+msgstr "Ehto"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1946
+msgid "Program"
+msgstr "Ohjelma"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:1980
+msgid "_New"
+msgstr "Uusi"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2023
+msgid "Print Pre_view"
+msgstr "Tulostuksen esikatselu"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2044
+msgid "_Close"
+msgstr "Sulje"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2051
+msgid "_Quit"
+msgstr "Lopeta"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2069
+msgid "_Modify"
+msgstr "Muuta"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2102
+msgid "_Object"
+msgstr "Objekti"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2125
+msgid "_Text"
+msgstr "Teksti"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2148
+msgid "_Statistics"
+msgstr "Tilastot"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2225
+msgid "_Functions"
+msgstr "Funktiot"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2306
+msgid "Re_name..."
+msgstr "Nimeä uudelleen…"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2698
+msgid "_New..."
+msgstr "Uusi..."
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2704
+msgid "_From File..."
+msgstr "Tiedostosta..."
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2786
+msgid "_Format..."
+msgstr "Muotoilu..."
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3675
+msgid "_Strikethrough"
+msgstr "Yliviivaus"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:372 ../src/widgets/gnm-fontbutton.c:482
+msgid "Sans 12"
+msgstr "Sans 12"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:466 ../src/widgets/gnm-fontbutton.c:593
+msgid "Pick a Font"
+msgstr "Valitse fontti"
+
+# from: Xfce thunar
+#: ../src/widgets/gnm-fontbutton.c:546
+msgid "Show size"
+msgstr "Näytä koko"

@@ -1,0 +1,1001 @@
+# abiword in lv: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lv\n"
+
+# from: GTK 3
+#. DLG_ApplyButton
+#: po/tmp/ap_String_Id.h
+msgid "&Apply"
+msgstr "Pielietot"
+
+# from: LibreOffice
+#. DLG_FormatTOC_StartAt
+#: po/tmp/ap_String_Id.h
+msgid "&Start at:"
+msgstr "Sākt pie:"
+
+# from: LibreOffice
+#. DLG_RDF_Editor_Menu_Triple
+#: po/tmp/ap_String_Id.h
+msgid "&Triple"
+msgstr "Trīskāršs"
+
+# from: GTK 3
+#. MENU_LABEL_RDF_ADV
+#: po/tmp/ap_String_Id.h
+msgid "Advanced"
+msgstr "Paplašināti"
+
+# from: KDE Frameworks
+#. DLG_Styles_LBL_All
+#. DLG_UP_All
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "All"
+msgstr "Visas"
+
+# from: GTK 3
+#. DLG_Options_Btn_Apply
+#. DLG_Apply
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Apply"
+msgstr "Pielietot"
+
+# from: KDE Dolphin
+#. FIELD_Document_Creator
+#. DLG_Goto_Column_Author
+#: po/tmp/ap_String_Id.h
+msgid "Author"
+msgstr "Autors"
+
+# from: LibreOffice
+#. DLG_MetaData_Author_LBL
+#. DLG_Annotation_Author_LBL
+#. DLG_PLUGIN_MANAGER_AUTHOR
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Author:"
+msgstr "Autors: "
+
+# from: GTK 3
+#. TOOLBAR_LABEL_FMT_BOLD
+#. TOOLBAR_STATUSLINE_FMT_BOLD
+#. TOOLBAR_TOOLTIP_FMT_BOLD
+#. DLG_UFS_StyleBold
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Bold"
+msgstr "Treknraksts"
+
+# from: GTK 3
+#. DLG_PageNumbers_Footer
+#: po/tmp/ap_String_Id.h
+msgid "Bottom"
+msgstr "Apakša"
+
+# from: LibreOffice
+#. DLG_Options_Label_GrammarCheck
+#: po/tmp/ap_String_Id.h
+msgid "Check &grammar as you type"
+msgstr "Pārbaudīt gramatiku rakstīšanas laikā"
+
+# from: Firefox
+#. MENU_LABEL_HELP_CHECKVER
+#: po/tmp/ap_String_Id.h
+msgid "Check for &Updates"
+msgstr "Meklēt atjauninājumus"
+
+# from: KDE Frameworks
+#. DLG_ListRevisions_Column3Label
+#: po/tmp/ap_String_Id.h
+msgid "Comment"
+msgstr "Komentārs"
+
+# from: GTK 3
+#. DLG_RDF_SemanticItemInsert_Column_Refdlg
+#: po/tmp/ap_String_Id.h
+msgid "Contacts"
+msgstr "Kontakti"
+
+# from: Gnumeric
+#. TOC_TocHeading
+#: po/tmp/ap_String_Id.h
+msgid "Contents"
+msgstr "Saturs"
+
+# from: Firefox
+#. MENU_LABEL_EDIT_COPYIMAGE
+#: po/tmp/ap_String_Id.h
+msgid "Copy Image"
+msgstr "Kopēt attēlu"
+
+# from: KDE KIO
+#. MENU_LABEL_RDF_SEMITEM_NEW
+#: po/tmp/ap_String_Id.h
+msgid "Create New"
+msgstr "Izveidot jaunu"
+
+# from: GTK 3
+#. DLG_PageFormat_Custom
+#: po/tmp/ap_String_Id.h
+msgid "Custom"
+msgstr "Pielāgota"
+
+# from: GTK 3
+#. DLG_PageFormat_DLEnvelope
+#: po/tmp/ap_String_Id.h
+msgid "DL Envelope"
+msgstr "DL aploksne"
+
+# from: KDE Frameworks
+#. DLG_FormatTOC_LayoutDetails
+#: po/tmp/ap_String_Id.h
+msgid "Details"
+msgstr "Sīkāka informācija"
+
+# from: LibreOffice
+#. DLG_Options_Label_SpellDictionaries
+#: po/tmp/ap_String_Id.h
+msgid "Dictionaries"
+msgstr "Vārdnīcas"
+
+# from: KDE Dolphin
+#. DLG_FormatTOC_DispStyle
+#: po/tmp/ap_String_Id.h
+msgid "Display style:"
+msgstr "Parādīšanas stils: "
+
+# from: Geany
+#. DLG_Options_Label_Documents
+#: po/tmp/ap_String_Id.h
+msgid "Documents"
+msgstr "Dokumenti"
+
+# from: Xfce xfce4-panel
+#. DLG_FormatTOC_Dot
+#. DLG_Tab_Radio_Dot
+#: po/tmp/ap_String_Id.h
+msgid "Dots"
+msgstr "Punkti"
+
+# from: Xfce thunar
+#. TB_Embedded
+#: po/tmp/ap_String_Id.h
+msgid "Embedded"
+msgstr "Iegults"
+
+# from: GNOME Settings
+#. TB_Extra
+#: po/tmp/ap_String_Id.h
+msgid "Extra"
+msgstr "Papildus"
+
+# from: GTK 3
+#. DLG_PageFormat_Folio
+#: po/tmp/ap_String_Id.h
+msgid "Folio"
+msgstr "Folio"
+
+# from: GTK 3
+#. DLG_Styles_ModifyFont
+#. TOOLBAR_LABEL_FMT_FONT
+#. TOOLBAR_STATUSLINE_FMT_FONT
+#. TOOLBAR_TOOLTIP_FMT_FONT
+#. DLG_UFS_FontTitle
+#. DLG_UFS_FontTab
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Font"
+msgstr "Fonts"
+
+# from: Geany
+#. DLG_Lists_Font
+#. DLG_UFS_FontLabel
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Font:"
+msgstr "Fonts:"
+
+# from: LibreOffice
+#. DLG_FormatTOC_Indent
+#: po/tmp/ap_String_Id.h
+msgid "I&ndent:"
+msgstr "Atkāpe:"
+
+# from: GTK 3
+#. DLG_Goto_Column_ID
+#: po/tmp/ap_String_Id.h
+msgid "ID"
+msgstr "ID"
+
+# from: GNOME libadwaita
+#. DLG_PageFormat_Legal
+#: po/tmp/ap_String_Id.h
+msgid "Legal"
+msgstr "Legāls"
+
+# from: LibreOffice
+#. DLG_PageFormat_Letter
+#: po/tmp/ap_String_Id.h
+msgid "Letter"
+msgstr "Vēstule"
+
+# from: LibreOffice
+#. DLG_FormatTOC_Level1
+#: po/tmp/ap_String_Id.h
+msgid "Level 1"
+msgstr "1. līmenis"
+
+# from: LibreOffice
+#. DLG_FormatTOC_Level2
+#: po/tmp/ap_String_Id.h
+msgid "Level 2"
+msgstr "2. līmenis"
+
+# from: GTK 3
+#. TOOLBAR_LABEL_MENU
+#. TOOLBAR_STATUSLINE_MENU
+#. TOOLBAR_TOOLTIP_MENU
+#: po/tmp/ap_String_Id.h
+msgid "Menu"
+msgstr "Izvēlne"
+
+# from: GTK 3
+#. DLG_RDF_Query_Column_Object
+#: po/tmp/ap_String_Id.h
+msgid "Object"
+msgstr "Objekts"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FMT_OVERLINE
+#. TOOLBAR_STATUSLINE_FMT_OVERLINE
+#. TOOLBAR_TOOLTIP_FMT_OVERLINE
+#. DLG_UFS_OverlineCheck
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Overline"
+msgstr "Virssvītrojums"
+
+# from: Geany
+#. InsertModeFieldOVR
+#: po/tmp/ap_String_Id.h
+msgid "Overwrite"
+msgstr "Pārrakstīt"
+
+# from: GTK 3
+#. DLG_PageSetup_Paper
+#: po/tmp/ap_String_Id.h
+msgid "Paper"
+msgstr "Papīrs"
+
+# from: GTK 3
+#. DLG_Styles_ModifyPreview
+#. DLG_Para_LabelPreview
+#. DLG_Column_Preview
+#. DLG_FormatFrame_Preview
+#. DLG_FormatTable_Preview
+#. DLG_BorderShading_Preview
+#. DLG_Lists_Preview
+#. DLG_PageNumbers_Preview
+#. DLG_Zoom_PreviewFrame
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Preview"
+msgstr "Priekšskatījums"
+
+# from: LibreOffice
+#. DLG_FormatTable_Apply_To_Row
+#: po/tmp/ap_String_Id.h
+msgid "Row"
+msgstr "Rinda"
+
+# from: GNOME Settings
+#. DLG_PageSetup_Scale
+#: po/tmp/ap_String_Id.h
+msgid "Scale"
+msgstr "Mērogs"
+
+# from: GTK 3
+#. TOOLBAR_TOOLTIP_FMT_CHOOSE
+#: po/tmp/ap_String_Id.h
+msgid "Select Font"
+msgstr "Izvēlieties fontu"
+
+# from: GTK 3
+#. DLG_FormatTable_Apply_To_Selection
+#. DLG_UP_Selection
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Selection"
+msgstr "Izvēlēto"
+
+# from: Geany
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_SETTINGS
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_SETTINGS
+#: po/tmp/ap_String_Id.h
+msgid "Settings"
+msgstr "Iestatījumi"
+
+# from: LibreOffice
+#. DLG_BorderShading_Shading
+#: po/tmp/ap_String_Id.h
+msgid "Shading"
+msgstr "Ēnojums"
+
+# from: GTK 3
+#. TB_Simple
+#: po/tmp/ap_String_Id.h
+msgid "Simple"
+msgstr "Vienkāršs"
+
+# from: GTK 3
+#. TB_Standard
+#: po/tmp/ap_String_Id.h
+msgid "Standard"
+msgstr "Standarta"
+
+# from: GTK 3
+#. TOOLBAR_LABEL_FMT_SUBSCRIPT
+#. TOOLBAR_STATUSLINE_FMT_SUBSCRIPT
+#. TOOLBAR_TOOLTIP_FMT_SUBSCRIPT
+#. DLG_UFS_SubScript
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Subscript"
+msgstr "Apakšraksts"
+
+# from: LibreOffice
+#. MENU_LABEL_INSERT_TEXTBOX
+#. MENU_LABEL_FMT_FRAME
+#: po/tmp/ap_String_Id.h
+msgid "Text Box"
+msgstr "Tekstlodziņš"
+
+# from: GTK 3
+#. DLG_PageNumbers_Header
+#: po/tmp/ap_String_Id.h
+msgid "Top"
+msgstr "Augša"
+
+# from: GTK 3
+#. TOOLBAR_LABEL_FMT_UNDERLINE
+#. TOOLBAR_STATUSLINE_FMT_UNDERLINE
+#. TOOLBAR_TOOLTIP_FMT_UNDERLINE
+#. DLG_UFS_UnderlineCheck
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Underline"
+msgstr "Pasvītrot"
+
+# from: KDE Dolphin
+#. TOOLBAR_LABEL_ZOOM
+#. TOOLBAR_STATUSLINE_ZOOM
+#. TOOLBAR_TOOLTIP_ZOOM
+#. DLG_Zoom_ZoomTitle
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Zoom"
+msgstr "Tālummaiņa"
+
+# from: Xfce xfwm4
+#. DLG_Image_PlacementTabLabel
+#: po/tmp/xap_String_Id.h
+msgid "&Placement"
+msgstr "Izvietojums"
+
+# from: LibreOffice
+#. LANG_AK_GH
+#: po/tmp/xap_String_Id.h
+msgid "Akan"
+msgstr "Akanu"
+
+# from: LibreOffice
+#. LANG_SQ_AL
+#: po/tmp/xap_String_Id.h
+msgid "Albanian"
+msgstr "Albāņu"
+
+# from: LibreOffice
+#. LANG_AM_ET
+#: po/tmp/xap_String_Id.h
+msgid "Amharic"
+msgstr "Amharu"
+
+# from: GTK 3
+#. LANG_AR
+#: po/tmp/xap_String_Id.h
+msgid "Arabic"
+msgstr "Arābu"
+
+# from: LibreOffice
+#. LANG_AR_EG
+#: po/tmp/xap_String_Id.h
+msgid "Arabic (Egypt)"
+msgstr "Arābu (Ēģipte)"
+
+# from: LibreOffice
+#. LANG_AR_SA
+#: po/tmp/xap_String_Id.h
+msgid "Arabic (Saudi Arabia)"
+msgstr "Arābu (Saūda Arābija)"
+
+# from: GTK 3
+#. LANG_HY_AM
+#: po/tmp/xap_String_Id.h
+msgid "Armenian"
+msgstr "Armēņu"
+
+# from: LibreOffice
+#. LANG_AS_IN
+#: po/tmp/xap_String_Id.h
+msgid "Assamese"
+msgstr "Asamiešu"
+
+# from: LibreOffice
+#. LANG_AST_ES
+#: po/tmp/xap_String_Id.h
+msgid "Asturian"
+msgstr "Astūriešu"
+
+# from: LibreOffice
+#. LANG_EU_ES
+#: po/tmp/xap_String_Id.h
+msgid "Basque"
+msgstr "Basku"
+
+# from: LibreOffice
+#. LANG_BE_BY
+#: po/tmp/xap_String_Id.h
+msgid "Belarusian"
+msgstr "Baltkrievu"
+
+# from: GTK 3
+#. LANG_BN_IN
+#: po/tmp/xap_String_Id.h
+msgid "Bengali"
+msgstr "Bengāļu"
+
+# from: LibreOffice
+#. LANG_BS_BA
+#: po/tmp/xap_String_Id.h
+msgid "Bosnian"
+msgstr "Bosniešu"
+
+# from: LibreOffice
+#. LANG_BR_FR
+#: po/tmp/xap_String_Id.h
+msgid "Breton"
+msgstr "Bretoņu"
+
+# from: LibreOffice
+#. LANG_BG_BG
+#: po/tmp/xap_String_Id.h
+msgid "Bulgarian"
+msgstr "Bulgāru"
+
+# from: LibreOffice
+#. LANG_CA_ES
+#: po/tmp/xap_String_Id.h
+msgid "Catalan"
+msgstr "Katalāņu"
+
+# from: Geany
+#. STYLE_DELIM_CHAPTER
+#: po/tmp/xap_String_Id.h
+msgid "Chapter"
+msgstr "Nodaļa"
+
+# from: LibreOffice
+#. LANG_ZH_HK
+#: po/tmp/xap_String_Id.h
+msgid "Chinese (Hong Kong)"
+msgstr "Ķīniešu (Honkonga)"
+
+# from: LibreOffice
+#. LANG_ZH_SG
+#: po/tmp/xap_String_Id.h
+msgid "Chinese (Singapore)"
+msgstr "Ķīniešu (Singapūra)"
+
+# from: LibreOffice
+#. DLG_Compare
+#: po/tmp/xap_String_Id.h
+msgid "Compare"
+msgstr "Salīdzināt"
+
+# from: KDE KIO
+#. DLG_DocComparison_Content
+#: po/tmp/xap_String_Id.h
+msgid "Content:"
+msgstr "Saturs:"
+
+# from: GTK 3
+#. LANG_COP_EG
+#: po/tmp/xap_String_Id.h
+msgid "Coptic"
+msgstr "Koptu"
+
+# from: LibreOffice
+#. LANG_KW_GB
+#: po/tmp/xap_String_Id.h
+msgid "Cornish"
+msgstr "Korniešu"
+
+# from: KDE Dolphin
+#. DLG_History_Version_Started
+#: po/tmp/xap_String_Id.h
+msgid "Created"
+msgstr "Izveidot"
+
+# from: KDE KIO
+#. DLG_History_Created
+#: po/tmp/xap_String_Id.h
+msgid "Created:"
+msgstr "Izveidots:"
+
+# from: LibreOffice
+#. LANG_HR_HR
+#: po/tmp/xap_String_Id.h
+msgid "Croatian"
+msgstr "Horvātu"
+
+# from: LibreOffice
+#. LANG_CS_CZ
+#: po/tmp/xap_String_Id.h
+msgid "Czech"
+msgstr "Čehu"
+
+# from: LibreOffice
+#. LANG_DA_DK
+#: po/tmp/xap_String_Id.h
+msgid "Danish"
+msgstr "Dāņu"
+
+# from: Debian Installer
+#. LANG_NL_NL
+#: po/tmp/xap_String_Id.h
+msgid "Dutch"
+msgstr "Holandiešu"
+
+# from: LibreOffice
+#. LANG_EN_AU
+#: po/tmp/xap_String_Id.h
+msgid "English (Australia)"
+msgstr "Angļu (Austrālija)"
+
+# from: LibreOffice
+#. LANG_EN_CA
+#: po/tmp/xap_String_Id.h
+msgid "English (Canada)"
+msgstr "Angļu (Kanāda)"
+
+# from: LibreOffice
+#. LANG_EN_IE
+#: po/tmp/xap_String_Id.h
+msgid "English (Ireland)"
+msgstr "Angļu (Īrija)"
+
+# from: LibreOffice
+#. LANG_EN_NZ
+#: po/tmp/xap_String_Id.h
+msgid "English (New Zealand)"
+msgstr "Angļu (Jaunzēlande)"
+
+# from: LibreOffice
+#. LANG_EN_ZA
+#: po/tmp/xap_String_Id.h
+msgid "English (South Africa)"
+msgstr "Angļu (Dienvidāfrika)"
+
+# from: LibreOffice
+#. LANG_EN_GB
+#: po/tmp/xap_String_Id.h
+msgid "English (UK)"
+msgstr "Angļu (Apvienotā karaliste)"
+
+# from: LibreOffice
+#. LANG_EO
+#: po/tmp/xap_String_Id.h
+msgid "Esperanto"
+msgstr "Esperanto"
+
+# from: LibreOffice
+#. LANG_ET
+#: po/tmp/xap_String_Id.h
+msgid "Estonian"
+msgstr "Igauņu"
+
+# from: LibreOffice
+#. LANG_FI_FI
+#: po/tmp/xap_String_Id.h
+msgid "Finnish"
+msgstr "Somu"
+
+# from: LibreOffice
+#. LANG_FR_BE
+#: po/tmp/xap_String_Id.h
+msgid "French (Belgium)"
+msgstr "Franču (Beļģija)"
+
+# from: LibreOffice
+#. LANG_FR_CA
+#: po/tmp/xap_String_Id.h
+msgid "French (Canada)"
+msgstr "Franču (Kanāda)"
+
+# from: LibreOffice
+#. LANG_FR_FR
+#: po/tmp/xap_String_Id.h
+msgid "French (France)"
+msgstr "Franču (Francija)"
+
+# from: LibreOffice
+#. LANG_FR_CH
+#: po/tmp/xap_String_Id.h
+msgid "French (Switzerland)"
+msgstr "Franču (Šveice)"
+
+# from: LibreOffice
+#. LANG_FY_NL
+#: po/tmp/xap_String_Id.h
+msgid "Frisian"
+msgstr "Frīzu"
+
+# from: LibreOffice
+#. LANG_GL
+#: po/tmp/xap_String_Id.h
+msgid "Galician"
+msgstr "Galisiešu"
+
+# from: LibreOffice
+#. LANG_LG
+#: po/tmp/xap_String_Id.h
+msgid "Ganda"
+msgstr "Gandu"
+
+# from: GTK 3
+#. LANG_KA_GE
+#: po/tmp/xap_String_Id.h
+msgid "Georgian"
+msgstr "Gruzīnu"
+
+# from: LibreOffice
+#. LANG_DE_AT
+#: po/tmp/xap_String_Id.h
+msgid "German (Austria)"
+msgstr "Vācu (Austrija)"
+
+# from: LibreOffice
+#. LANG_DE_DE
+#: po/tmp/xap_String_Id.h
+msgid "German (Germany)"
+msgstr "Vācu (Vācija)"
+
+# from: LibreOffice
+#. LANG_DE_CH
+#: po/tmp/xap_String_Id.h
+msgid "German (Switzerland)"
+msgstr "Vācu (Šveice)"
+
+# from: GTK 3
+#. LANG_EL_GR
+#: po/tmp/xap_String_Id.h
+msgid "Greek"
+msgstr "Grieķu"
+
+# from: LibreOffice
+#. LANG_HA_NG
+#: po/tmp/xap_String_Id.h
+msgid "Hausa (Nigeria)"
+msgstr "Hausu (Nigērija)"
+
+# from: LibreOffice
+#. LANG_HAW_US
+#: po/tmp/xap_String_Id.h
+msgid "Hawaiian"
+msgstr "Havajiešu"
+
+# from: GTK 3
+#. LANG_HE_IL
+#: po/tmp/xap_String_Id.h
+msgid "Hebrew"
+msgstr "Ivrits"
+
+# from: LibreOffice
+#. LANG_HI_IN
+#: po/tmp/xap_String_Id.h
+msgid "Hindi"
+msgstr "Hindu"
+
+# from: LibreOffice
+#. LANG_HU_HU
+#: po/tmp/xap_String_Id.h
+msgid "Hungarian"
+msgstr "Ungāru"
+
+# from: LibreOffice
+#. LANG_IS_IS
+#: po/tmp/xap_String_Id.h
+msgid "Icelandic"
+msgstr "Īslandiešu"
+
+# from: LibreOffice
+#. DLG_Image_ImageSize
+#: po/tmp/xap_String_Id.h
+msgid "Image Size"
+msgstr "Attēla izmērs"
+
+# from: LibreOffice
+#. LANG_ID_ID
+#: po/tmp/xap_String_Id.h
+msgid "Indonesian"
+msgstr "Indonēziešu"
+
+# from: LibreOffice
+#. LANG_IA
+#: po/tmp/xap_String_Id.h
+msgid "Interlingua"
+msgstr "Interlingva"
+
+# from: LibreOffice
+#. LANG_GA_IE
+#: po/tmp/xap_String_Id.h
+msgid "Irish"
+msgstr "Īru"
+
+# from: Debian Installer
+#. LANG_IT_IT
+#: po/tmp/xap_String_Id.h
+msgid "Italian"
+msgstr "Itāliešu"
+
+# from: Geany
+#. LANG_JA_JP
+#: po/tmp/xap_String_Id.h
+msgid "Japanese"
+msgstr "Japāņu"
+
+# from: GTK 3
+#. LANG_KN_IN
+#: po/tmp/xap_String_Id.h
+msgid "Kannada"
+msgstr "Kannadu"
+
+# from: LibreOffice
+#. LANG_KK_KZ
+#: po/tmp/xap_String_Id.h
+msgid "Kazakh"
+msgstr "Kazahu"
+
+# from: GTK 3
+#. LANG_KM_KH
+#: po/tmp/xap_String_Id.h
+msgid "Khmer"
+msgstr "Khmeru"
+
+# from: Geany
+#. LANG_KO
+#: po/tmp/xap_String_Id.h
+msgid "Korean"
+msgstr "Korejiešu"
+
+# from: GTK 3
+#. LANG_LO_LA
+#: po/tmp/xap_String_Id.h
+msgid "Lao"
+msgstr "Laosiešu"
+
+# from: GTK 3
+#. LANG_LA_IT
+#: po/tmp/xap_String_Id.h
+msgid "Latin"
+msgstr "Latīņu"
+
+# from: LibreOffice
+#. LANG_LV_LV
+#: po/tmp/xap_String_Id.h
+msgid "Latvian"
+msgstr "Latviešu"
+
+# from: LibreOffice
+#. LANG_LT_LT
+#: po/tmp/xap_String_Id.h
+msgid "Lithuanian"
+msgstr "Lietuviešu"
+
+# from: LibreOffice
+#. LANG_JBO
+#: po/tmp/xap_String_Id.h
+msgid "Lojban"
+msgstr "Ložbans"
+
+# from: LibreOffice
+#. LANG_MK
+#: po/tmp/xap_String_Id.h
+msgid "Macedonian"
+msgstr "Maķedoniešu"
+
+# from: LibreOffice
+#. LANG_MI_NZ
+#: po/tmp/xap_String_Id.h
+msgid "Maori"
+msgstr "Maoru"
+
+# from: LibreOffice
+#. LANG_MR_IN
+#: po/tmp/xap_String_Id.h
+msgid "Marathi"
+msgstr "Marathu"
+
+# from: Gnumeric
+#. DLG_Merge
+#: po/tmp/xap_String_Id.h
+msgid "Merge"
+msgstr "Apvienot"
+
+# from: GTK 3
+#. LANG_MN_MN
+#: po/tmp/xap_String_Id.h
+msgid "Mongolian"
+msgstr "Mongoļu"
+
+# from: Debian Installer
+#. LANG_NE_NP
+#: po/tmp/xap_String_Id.h
+msgid "Nepali"
+msgstr "Nepāliešu"
+
+# from: LibreOffice
+#. LANG_OC_FR
+#: po/tmp/xap_String_Id.h
+msgid "Occitan"
+msgstr "Oksitāņu"
+
+# from: LibreOffice
+#. LANG_PL_PL
+#: po/tmp/xap_String_Id.h
+msgid "Polish"
+msgstr "Poļu"
+
+# from: LibreOffice
+#. LANG_PT_BR
+#: po/tmp/xap_String_Id.h
+msgid "Portuguese (Brazil)"
+msgstr "Portugāļu (Brazīlija)"
+
+# from: LibreOffice
+#. LANG_PT_PT
+#: po/tmp/xap_String_Id.h
+msgid "Portuguese (Portugal)"
+msgstr "Portugāļu (Portugāle)"
+
+# from: GTK 3
+#. DLG_Restore
+#. DLG_History_Restore
+#: po/tmp/xap_String_Id.h
+msgid "Restore"
+msgstr "Atjaunot"
+
+# from: Geany
+#. LANG_RO_RO
+#: po/tmp/xap_String_Id.h
+msgid "Romanian"
+msgstr "Rumāņu"
+
+# from: LibreOffice
+#. LANG_RU_RU
+#: po/tmp/xap_String_Id.h
+msgid "Russian"
+msgstr "Krievu"
+
+# from: LibreOffice
+#. LANG_SC_IT
+#: po/tmp/xap_String_Id.h
+msgid "Sardinian"
+msgstr "Sardīniešu"
+
+# from: Geany
+#. STYLE_DELIM_SECTION
+#: po/tmp/xap_String_Id.h
+msgid "Section"
+msgstr "Sadaļa"
+
+# from: LibreOffice
+#. LANG_SK_SK
+#: po/tmp/xap_String_Id.h
+msgid "Slovak"
+msgstr "Slovāku"
+
+# from: LibreOffice
+#. LANG_SL_SI
+#: po/tmp/xap_String_Id.h
+msgid "Slovenian"
+msgstr "Slovēņu"
+
+# from: GTK 3
+#. DLG_UFS_Effects_SmallCaps
+#: po/tmp/xap_String_Id.h
+msgid "Small Capitals"
+msgstr "Samazināti lielie burti"
+
+# from: LibreOffice
+#. LANG_ES_MX
+#: po/tmp/xap_String_Id.h
+msgid "Spanish (Mexico)"
+msgstr "Spāņu (Meksika)"
+
+# from: LibreOffice
+#. LANG_ES_ES
+#: po/tmp/xap_String_Id.h
+msgid "Spanish (Spain)"
+msgstr "Spāņu (Spānija)"
+
+# from: LibreOffice
+#. DLG_DocComparison_Styles
+#: po/tmp/xap_String_Id.h
+msgid "Styles:"
+msgstr "Stili:"
+
+# from: Debian Installer
+#. LANG_SV_SE
+#: po/tmp/xap_String_Id.h
+msgid "Swedish"
+msgstr "Zviedru"
+
+# from: GTK 3
+#. LANG_SYR
+#: po/tmp/xap_String_Id.h
+msgid "Syriac"
+msgstr "Sīriešu"
+
+# from: GTK 3
+#. LANG_TL_PH
+#: po/tmp/xap_String_Id.h
+msgid "Tagalog"
+msgstr "Tagalu"
+
+# from: GTK 3
+#. LANG_TA_IN
+#: po/tmp/xap_String_Id.h
+msgid "Tamil"
+msgstr "Tamilu"
+
+# from: GTK 3
+#. LANG_TE_IN
+#: po/tmp/xap_String_Id.h
+msgid "Telugu"
+msgstr "Telugu"
+
+# from: GTK 3
+#. LANG_TH_TH
+#: po/tmp/xap_String_Id.h
+msgid "Thai"
+msgstr "Taju"
+
+# from: Geany
+#. LANG_TR_TR
+#: po/tmp/xap_String_Id.h
+msgid "Turkish"
+msgstr "Turku"
+
+# from: LibreOffice
+#. LANG_UK_UA
+#: po/tmp/xap_String_Id.h
+msgid "Ukrainian"
+msgstr "Ukraiņu"
+
+# from: LibreOffice
+#. LANG_UR_PK
+#: po/tmp/xap_String_Id.h
+msgid "Urdu (Pakistan)"
+msgstr "Urdu (Pakistāna)"
+
+# from: Geany
+#. LANG_VI_VN
+#: po/tmp/xap_String_Id.h
+msgid "Vietnamese"
+msgstr "Vjetnamiešu"
+
+# from: LibreOffice
+#. LANG_CY_GB
+#: po/tmp/xap_String_Id.h
+msgid "Welsh"
+msgstr "Velsiešu"
+
+# from: LibreOffice
+#. LANG_ZU
+#: po/tmp/xap_String_Id.h
+msgid "Zulu"
+msgstr "Zulu"

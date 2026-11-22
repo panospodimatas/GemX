@@ -1,0 +1,105 @@
+# gnumeric in pt: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt\n"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:205
+msgid "Font color"
+msgstr "Cor do tipo de letra"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:212
+#: ../src/dialogs/dialog-sheet-compare.c:266
+msgid "Size"
+msgstr "Tamanho"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:218
+msgid "Indentation"
+msgstr "Indentação"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:219
+msgid "Rotation"
+msgstr "Rotação"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-sheet-compare.c:224
+msgid "Locked"
+msgstr "Bloqueado"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:225
+msgid "Hidden"
+msgstr "Oculto"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:228
+msgid "Hyperlink"
+msgstr "Hiperligação"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:263
+msgid "Various"
+msgstr "Diversas"
+
+# from: Firefox
+#: ../src/dialogs/dialog-sheet-compare.c:272
+msgid "Added"
+msgstr "Adicionado"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:274
+msgid "Changed"
+msgstr "Alterado"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "Yes"
+msgstr "Sim"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "No"
+msgstr "Não"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:380
+#: ../src/dialogs/dialog-sheet-compare.c:395
+msgid "Center"
+msgstr "Centrar"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:381
+msgid "Fill"
+msgstr "Preencher"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:526
+msgid "Unavailable"
+msgstr "Indisponível"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-sheet-compare.c:531
+msgid "%d pixel"
+msgid_plural "%d pixels"
+msgstr[0] "%d pixel"
+msgstr[1] "%d pixeis"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:740
+msgid "New"
+msgstr "Novo"
+
+# from: LibreOffice
+#: ../src/dialogs/sheet-compare.ui.h:1
+msgid "Compare"
+msgstr "Comparar"
+
+# from: Geany
+#: ../src/gui-file.c:783
+msgid "Overwrite"
+msgstr "Sobrescrever"

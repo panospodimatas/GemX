@@ -1,0 +1,1396 @@
+# gnumeric in tr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+# from: Xfce thunar
+#: ../plugins/excelplugins/excelplugins.c:614
+#: ../src/widgets/gnm-expr-entry.c:883
+msgid "%s: %s"
+msgstr "%s: %s"
+
+# from: LibreOffice
+#: ../plugins/fn-derivatives/plugin.xml.in.h:3
+#: ../plugins/fn-financial/plugin.xml.in.h:3
+#: ../plugins/sample_datasource/plugin.xml.in.h:3
+msgid "Finance"
+msgstr "Finans"
+
+# from: GNOME Settings
+#: ../plugins/fn-info/functions.c:1409
+msgid "Manual"
+msgstr "Elle"
+
+# from: GTK 3
+#: ../schemas/org.gnome.gnumeric.dialogs.gschema.xml.in.in.h:88
+msgid "Paper"
+msgstr "Kağıt"
+
+# from: LibreOffice
+#: ../schemas/org.gnome.gnumeric.dialogs.gschema.xml.in.in.h:90
+msgid "Paper orientation"
+msgstr "Sayfa yönü"
+
+# from: Geany
+#: ../src/dialogs/dialog-about.c:60
+msgid "Features"
+msgstr "Özellikler"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-analysis-tool-kaplan-meier.c:541
+msgid "From"
+msgstr "Şu Zamandan"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-analysis-tool-kaplan-meier.c:553
+msgid "To"
+msgstr "Şu Zamana"
+
+# from: GLib
+#: ../src/dialogs/dialog-autoformat.c:68
+msgid "Mar"
+msgstr "Mar"
+
+# from: GTK 3
+#. xgettext: This refers to a "none underline"
+#: ../src/dialogs/dialog-cell-format.c:71
+#: ../src/dialogs/dialog-cell-format.c:867
+msgctxt "underline"
+msgid "None"
+msgstr "Hiçbiri"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:72
+#: ../src/dialogs/dialog-cell-format.c:868
+msgctxt "underline"
+msgid "Single"
+msgstr "Tek"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/dialog-cell-format.c:73
+#: ../src/dialogs/dialog-cell-format.c:869
+msgctxt "underline"
+msgid "Double"
+msgstr "Duble"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-cell-format.c:1747
+#: ../src/dialogs/doc-meta-data.ui.h:34 ../src/dialogs/so-radiobutton.ui.h:4
+msgid "Value:"
+msgstr "Değer:"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-sort.c:1007
+msgid "Header"
+msgstr "Üst bilgi"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-data-slicer.c:140
+msgid "Filter"
+msgstr "Süzgeç"
+
+# from: LibreOffice
+#. end sub menu
+#. Row specific (Note some labels duplicate col labels)
+#: ../src/dialogs/dialog-data-slicer.c:141 ../src/sheet-control-gui.c:2352
+#: ../src/tools/analysis-tools.c:220 ../src/tools/analysis-tools.c:2896
+msgid "Row"
+msgstr "Satır"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-data-slicer.c:143 ../src/dialogs/dialog-stf.ui.h:31
+msgid "Data"
+msgstr "Veri"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-doc-metadata.c:1879
+msgid "Date & Time"
+msgstr "Tarih ve Saat"
+
+# from: GTK 3
+#. IMPORTANT: OBEY THE ORDER 0 - 3 - 2 - 1
+#: ../src/dialogs/dialog-doc-metadata.c:2227
+#: ../src/dialogs/doc-meta-data.ui.h:14 ../src/dialogs/hf-config.ui.h:18
+msgid "File"
+msgstr "Dosya"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-doc-metadata.c:2229
+#: ../src/dialogs/doc-meta-data.ui.h:35
+msgid "Properties"
+msgstr "Özellikler"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-password.c:59
+msgid "Password:"
+msgstr "Parola:"
+
+# from: Geany
+#: ../src/dialogs/dialog-plugin-manager.c:267
+msgid "Select Directory"
+msgstr "Dizin Seç"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:273 ../src/gui-file.c:784
+msgid "Cancel"
+msgstr "İptal"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:274
+msgid "Add"
+msgstr "Ekle"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-preferences.c:1161
+msgid "Correct _TWo INitial CApitals"
+msgstr "İLk İKi BÜyük HArfi düzelt"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-preferences.c:1216
+msgid "Files"
+msgstr "Dosyalar"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-preferences.c:1217
+msgid "Tools"
+msgstr "Araçlar"
+
+# from: GNOME Shell
+#: ../src/dialogs/dialog-preferences.c:1219
+msgid "Windows"
+msgstr "Pencereler"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-preferences.c:1225
+msgid "Screen"
+msgstr "Ekran"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-printer-setup.c:787
+msgid "points"
+msgstr "nokta"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-printer-setup.c:791
+msgid "inches"
+msgstr "inç"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-printer-setup.c:795
+msgid "mm"
+msgstr "mm"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-quit.c:115
+msgid "unknown"
+msgstr "bilinmeyen"
+
+# from: GTK 3
+#.
+#. * xgettext: This is a time format for
+#. * g_date_time_format used in locales that use a
+#. * 24 hour clock.  You probably do not need to change
+#. * this.  The default will show things like "09:50"
+#. * and "21:50".
+#.
+#: ../src/dialogs/dialog-recent.c:205
+msgid "%H:%M"
+msgstr "%H:%M"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:205
+msgid "Font color"
+msgstr "Yazı tipi rengi"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:210 ../src/wbc-gtk-actions.c:3677
+msgid "Strikethrough"
+msgstr "Üstüçizili"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:212
+#: ../src/dialogs/dialog-sheet-compare.c:266
+msgid "Size"
+msgstr "Boyut"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:214 ../src/dialogs/data-slicer.ui.h:7
+#: ../src/dialogs/dialog-stf.ui.h:60
+msgid "Format"
+msgstr "Biçim"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:218
+msgid "Indentation"
+msgstr "Girinti"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:219
+msgid "Rotation"
+msgstr "Döndürme"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:220 ../src/wbc-gtk-actions.c:2779
+msgid "Direction"
+msgstr "Yön"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-sheet-compare.c:224
+msgid "Locked"
+msgstr "Kilitli"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:225
+msgid "Hidden"
+msgstr "Gizli"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:228
+msgid "Hyperlink"
+msgstr "Köprü"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:256
+msgid "Formatting"
+msgstr "Biçimlendirme"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:263
+msgid "Various"
+msgstr "Çeşitli"
+
+# from: Firefox
+#: ../src/dialogs/dialog-sheet-compare.c:272
+msgid "Added"
+msgstr "Ekleme tarihi"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:274
+msgid "Changed"
+msgstr "Değiştirildi"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "Yes"
+msgstr "Evet"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "No"
+msgstr "Hayır"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:380
+#: ../src/dialogs/dialog-sheet-compare.c:395
+msgid "Center"
+msgstr "Ortala"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:381
+msgid "Fill"
+msgstr "Doldur"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:384
+#: ../src/dialogs/dialog-sheet-compare.c:397 ../src/wbc-gtk-actions.c:3705
+msgid "Distributed"
+msgstr "Dağıtılmış"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:408
+#: ../src/dialogs/dialog-stf-export.ui.h:19 ../src/sheet-object-graph.c:767
+msgid "Auto"
+msgstr "Otomatik"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:526
+msgid "Unavailable"
+msgstr "Erişilemez"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:721
+#: ../src/dialogs/search-replace.ui.h:6
+msgid "Location"
+msgstr "Konum"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:740
+msgid "New"
+msgstr "Yeni"
+
+# from: GTK 3
+#. xgettext : "Lock" is short for locked.  Keep this short.
+#: ../src/dialogs/dialog-sheet-order.c:706
+msgid "Lock"
+msgstr "Kilitle"
+
+# from: LibreOffice
+#. Translators: Table header for column with number of "Rows"
+#: ../src/dialogs/dialog-sheet-order.c:742
+msgctxt "sheetlist"
+msgid "Rows"
+msgstr "Satırlar"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-solver.c:552 ../src/tools/gnm-solver.c:1688
+msgid "Optimal"
+msgstr "En Uygun"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:590
+msgid "Ready"
+msgstr "Hazır"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-solver.c:593
+msgid "Preparing"
+msgstr "Hazırlanıyor"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:603
+msgid "Done"
+msgstr "Bitti"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-solver.c:607 ../src/gui-util.c:1068
+msgid "Error"
+msgstr "Hata"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:610
+msgid "Cancelled"
+msgstr "İptal Edildi"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf-export.c:588
+msgid "Export"
+msgstr "Dışa aktar"
+
+# from: LibreOffice
+#. Group by Columns
+#: ../src/dialogs/anova-one.ui.h:5 ../src/dialogs/chi-squared.ui.h:5
+#: ../src/dialogs/correlation.ui.h:6 ../src/dialogs/covariance.ui.h:6
+#: ../src/dialogs/descriptive-stats.ui.h:6
+#: ../src/dialogs/fourier-analysis.ui.h:5 ../src/dialogs/frequency.ui.h:6
+#: ../src/dialogs/histogram.ui.h:6 ../src/dialogs/normality-tests.ui.h:6
+#: ../src/dialogs/one-mean-test.ui.h:5
+#: ../src/dialogs/principal-components.ui.h:6 ../src/dialogs/rank.ui.h:6
+#: ../src/dialogs/sampling.ui.h:6 ../src/dialogs/sign-test.ui.h:5
+msgctxt "groupby"
+msgid "_Columns"
+msgstr "Sütunlar"
+
+# from: LibreOffice
+#. Group by Rows
+#: ../src/dialogs/anova-one.ui.h:7 ../src/dialogs/chi-squared.ui.h:7
+#: ../src/dialogs/correlation.ui.h:8 ../src/dialogs/covariance.ui.h:8
+#: ../src/dialogs/descriptive-stats.ui.h:8 ../src/dialogs/exp-smoothing.ui.h:7
+#: ../src/dialogs/fourier-analysis.ui.h:7 ../src/dialogs/frequency.ui.h:8
+#: ../src/dialogs/histogram.ui.h:8 ../src/dialogs/moving-averages.ui.h:7
+#: ../src/dialogs/normality-tests.ui.h:8 ../src/dialogs/one-mean-test.ui.h:7
+#: ../src/dialogs/principal-components.ui.h:8 ../src/dialogs/rank.ui.h:8
+#: ../src/dialogs/sampling.ui.h:8 ../src/dialogs/sign-test.ui.h:7
+msgctxt "groupby"
+msgid "_Rows"
+msgstr "Satırlar"
+
+# from: LibreOffice
+#: ../src/dialogs/autoformat.ui.h:2
+msgid "C_ategory:"
+msgstr "Kategori:"
+
+# from: Geany
+#: ../src/dialogs/autoformat.ui.h:3
+msgid "_Settings"
+msgstr "Ayarlar"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/cell-format-cond.ui.h:2
+msgid "E_xpand"
+msgstr "Genişlet"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:3
+msgid "Condition:"
+msgstr "Koşul:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:13
+msgid "_Edit Style"
+msgstr "Biçemi Düzenle"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:22
+msgid "_Indent:"
+msgstr "Girinti:"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:24
+msgid "Ce_nter"
+msgstr "Ortala"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:28
+msgid "D_istributed"
+msgstr "Dağıtılmış"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:30
+msgid "C_enter"
+msgstr "Ortala"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:33
+msgid "_Distributed"
+msgstr "Dağıtılmış"
+
+# from: GTK 3
+#. Cell border
+#: ../src/dialogs/cell-format.ui.h:47
+msgctxt "border"
+msgid "None"
+msgstr "Hiçbiri"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:53
+msgid "Style:"
+msgstr "Biçem:"
+
+# from: GTK 3
+#. Cell border line
+#: ../src/dialogs/cell-format.ui.h:55
+msgctxt "line"
+msgid "None"
+msgstr "Hiçbiri"
+
+# from: Geany
+#: ../src/dialogs/cell-format.ui.h:56
+msgid "C_olor:"
+msgstr "Renk:"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/cell-format.ui.h:58
+msgid "<b>Background</b>"
+msgstr "<b>Arka Plan</b>"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:91
+msgid "_Lock"
+msgstr "Kilitle"
+
+# from: GNOME Shell
+#: ../src/dialogs/cell-format.ui.h:92
+msgid "Hi_de"
+msgstr "Gizle"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:98
+msgid "Con_dition:"
+msgstr "Koşul:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:102
+msgid "Ac_tion:"
+msgstr "Eylem: "
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/cell-format.ui.h:103
+msgid "Titl_e:"
+msgstr "Başlık:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-sort.ui.h:4
+msgid "Locale:"
+msgstr "Dil:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-sort.ui.h:9 ../src/dialogs/so-scrollbar.ui.h:3
+msgid "Direction:"
+msgstr "Yön:"
+
+# from: Geany
+#: ../src/dialogs/cell-sort.ui.h:10
+msgid "Range:"
+msgstr "Aralık:"
+
+# from: LibreOffice
+#. Group Columns
+#: ../src/dialogs/colrow.ui.h:3
+msgctxt "group"
+msgid "_Columns"
+msgstr "Sütunlar"
+
+# from: LibreOffice
+#. Group Rows
+#: ../src/dialogs/colrow.ui.h:5
+msgctxt "group"
+msgid "_Rows"
+msgstr "Satırlar"
+
+# from: GNOME Settings
+#: ../src/dialogs/data-slicer.ui.h:4
+msgid "_Style"
+msgstr "Biçim"
+
+# from: GTK 3
+#: ../src/dialogs/data-slicer.ui.h:6
+msgid "_Layout"
+msgstr "Düzen"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:7
+msgid "Space"
+msgstr "Boşluk"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:8
+msgid "Tab"
+msgstr "Sekme"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:18
+msgid "Escape"
+msgstr "Escape"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf-export.ui.h:21
+msgid "Preserve"
+msgstr "Koru"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.ui.h:39
+msgid "_Locale"
+msgstr "Yerel"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:9
+msgid "F_inish"
+msgstr "Bitir"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf.ui.h:11
+msgid "Encoding:"
+msgstr "Kodlama:"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf.ui.h:14
+msgid "_Unix (LF)"
+msgstr "Unix (LF)"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf.ui.h:32
+msgid "Main"
+msgstr "Birincil"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:35
+msgid "_Space"
+msgstr "Boşluk"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:36
+msgid "_Tab"
+msgstr "Sekme"
+
+# from: LibreOffice
+#. Columns in imported text
+#: ../src/dialogs/dialog-stf.ui.h:56
+msgctxt "import"
+msgid "Columns"
+msgstr "Sütunlar"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf.ui.h:57
+msgid "Fixed"
+msgstr "Sabit"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/doc-meta-data.ui.h:15
+msgid "Title:"
+msgstr "Başlık:"
+
+# from: LibreOffice
+#: ../src/dialogs/doc-meta-data.ui.h:16
+msgid "Subject:"
+msgstr "Konu:"
+
+# from: Geany
+#: ../src/dialogs/doc-meta-data.ui.h:19
+msgid "Company:"
+msgstr "Şirket:"
+
+# from: LibreOffice
+#: ../src/dialogs/doc-meta-data.ui.h:21
+msgid "Comments:"
+msgstr "Açıklamalar:"
+
+# from: GTK 3
+#: ../src/dialogs/doc-meta-data.ui.h:32
+msgid "Name: "
+msgstr "Ad:"
+
+# from: GTK 3
+#: ../src/dialogs/doc-meta-data.ui.h:33
+msgid "Type: "
+msgstr "Tür:"
+
+# from: LibreOffice
+#. Group by Columns
+#: ../src/dialogs/exp-smoothing.ui.h:5 ../src/dialogs/moving-averages.ui.h:5
+msgctxt "groupby"
+msgid "C_olumns"
+msgstr "Sütunlar"
+
+# from: Firefox
+#: ../src/dialogs/exp-smoothing.ui.h:22 ../src/dialogs/moving-averages.ui.h:22
+msgid "n"
+msgstr "T"
+
+# from: GTK 3
+#: ../src/dialogs/fill-series.ui.h:5
+msgid "Type:"
+msgstr "Tür:"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:6
+msgid "_Linear"
+msgstr "Doğrusal"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:9
+msgid "_Start value:"
+msgstr "Başlangıç değeri:"
+
+# from: GNOME Settings
+#: ../src/dialogs/fill-series.ui.h:14
+msgid "D_ay"
+msgstr "Gün"
+
+# from: GNOME Settings
+#: ../src/dialogs/fill-series.ui.h:16
+msgid "_Month"
+msgstr "Ay"
+
+# from: GNOME Settings
+#: ../src/dialogs/fill-series.ui.h:17
+msgid "_Year"
+msgstr "Yıl"
+
+# from: GNOME Settings
+#: ../src/dialogs/frequency.ui.h:10 ../src/dialogs/histogram.ui.h:10
+#: ../src/dialogs/kaplan-meier.ui.h:7 ../src/dialogs/mean-tests.ui.h:5
+#: ../src/dialogs/regression.ui.h:8 ../src/dialogs/sampling.ui.h:10
+#: ../src/dialogs/sign-test-two.ui.h:5
+msgid "_Input"
+msgstr "Girdi"
+
+# from: LibreOffice
+#: ../src/dialogs/frequency.ui.h:15
+msgid "C_ategories"
+msgstr "Kategoriler"
+
+# from: GNOME Settings
+#: ../src/dialogs/frequency.ui.h:22 ../src/dialogs/histogram.ui.h:35
+#: ../src/dialogs/kaplan-meier.ui.h:17 ../src/dialogs/mean-tests.ui.h:23
+#: ../src/dialogs/regression.ui.h:14 ../src/dialogs/sampling.ui.h:24
+#: ../src/dialogs/sign-test-two.ui.h:12
+msgid "_Output"
+msgstr "Çıktı"
+
+# from: LibreOffice
+#: ../src/dialogs/goto.ui.h:3
+msgid "Columns:"
+msgstr "Sütunlar:"
+
+# from: GTK 3
+#: ../src/dialogs/hf-config.ui.h:14
+msgid "Pages"
+msgstr "Sayfalar"
+
+# from: GTK 3
+#: ../src/dialogs/hf-config.ui.h:20
+msgid "Path"
+msgstr "Yol"
+
+# from: GTK 3
+#: ../src/dialogs/hyperlink.ui.h:2
+msgid "T_ype:"
+msgstr "Tür:"
+
+# from: LibreOffice
+#: ../src/dialogs/kaplan-meier.ui.h:6 ../src/print.c:1544
+msgid "to:"
+msgstr "alıcı:"
+
+# from: Geany
+#: ../src/dialogs/kaplan-meier.ui.h:16 ../src/dialogs/regression.ui.h:13
+#: ../src/dialogs/sampling.ui.h:23
+msgid "O_ptions"
+msgstr "Seçenekler"
+
+# from: GTK 3
+#: ../src/dialogs/mean-tests.ui.h:14
+msgid "_Unknown"
+msgstr "Bilinmeyen"
+
+# from: Xfce thunar
+#. start sub menu
+#: ../src/dialogs/merge.ui.h:2 ../src/sheet-control-gui.c:2334
+msgid "_Merge"
+msgstr "Birleştir"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:1
+msgid "Paste Special"
+msgstr "Özel yapıştır"
+
+# from: Xfce thunar
+#: ../src/dialogs/paste-special.ui.h:2
+msgid "Paste _Link"
+msgstr "Bağlantıyı Yapıştır"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:5
+msgid "Cont_ent"
+msgstr "İçerik"
+
+# from: GTK 3
+#. Cell operation while paste
+#: ../src/dialogs/paste-special.ui.h:16
+msgctxt "operation"
+msgid "_None"
+msgstr "Hiçbiri"
+
+# from: GTK 3
+#: ../src/dialogs/paste-special.ui.h:17
+msgid "A_dd"
+msgstr "Ekle"
+
+# from: GTK 3
+#. Region operation while paste
+#: ../src/dialogs/paste-special.ui.h:23
+msgctxt "operation"
+msgid "None"
+msgstr "Hiçbiri"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:1
+msgid "Page Setup"
+msgstr "Sayfa Ayarı"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:6
+msgid "Top margin:"
+msgstr "Üst kenar boşluğu: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:8
+msgid "Left margin:"
+msgstr "Sol kenar boşluğu: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:9
+msgid "Right margin:"
+msgstr "Sağ kenar boşluğu: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:11
+msgid "Bottom margin:"
+msgstr "Alt kenar boşluğu: "
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:17
+msgid "Portrait"
+msgstr "Dikey"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:18
+msgid "Reverse portrait"
+msgstr "Ters dikey"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:19
+msgid "Landscape"
+msgstr "Yatay"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:20
+msgid "Reverse landscape"
+msgstr "Ters yatay"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:34
+msgid "Configure"
+msgstr "Yapılandır"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:50
+msgid "Co_mments:"
+msgstr "Açıklamalar:"
+
+# from: LibreOffice
+#: ../src/dialogs/quit.ui.h:6
+msgid "_Discard All"
+msgstr "Tümünü Sil"
+
+# from: GTK 3
+#: ../src/dialogs/quit.ui.h:15 ../src/dialogs/recent.ui.h:5
+msgid "Document"
+msgstr "Belge"
+
+# from: GNOME Settings
+#: ../src/dialogs/recent.ui.h:6
+msgid "Last Used"
+msgstr "Son Kullanım"
+
+# from: Xfce thunar
+#: ../src/dialogs/scenario-add.ui.h:4
+msgid "Comment:"
+msgstr "Yorum:"
+
+# from: Xfce xfwm4
+#: ../src/dialogs/scenario-manager.ui.h:3
+msgid "Show"
+msgstr "Göster"
+
+# from: Xfce thunar
+#: ../src/dialogs/search-replace.ui.h:11
+msgid "Search & Replace"
+msgstr "Ara ve Değiştir"
+
+# from: Geany
+#: ../src/dialogs/search.ui.h:6
+msgid "_Search for:"
+msgstr "Ara:"
+
+# from: LibreOffice
+#: ../src/dialogs/search.ui.h:42
+msgid "_Number"
+msgstr "Sayı"
+
+# from: GTK 3
+#: ../src/dialogs/sheetobject-size.ui.h:9
+msgid "_Name:"
+msgstr "Ad:"
+
+# from: LibreOffice
+#: ../src/dialogs/sheet-compare.ui.h:1
+msgid "Compare"
+msgstr "Karşılaştır"
+
+# from: Xfce thunar
+#: ../src/dialogs/sheet-order.ui.h:4
+msgid "Du_plicate"
+msgstr "Çoğalt"
+
+# from: LibreOffice
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:3
+msgctxt "sheetsize"
+msgid "Columns"
+msgstr "Sütunlar"
+
+# from: LibreOffice
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:5
+msgctxt "sheetsize"
+msgid "Rows"
+msgstr "Satırlar"
+
+# from: LibreOffice
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:5
+msgctxt "shuffle"
+msgid "_Columns"
+msgstr "Sütunlar"
+
+# from: LibreOffice
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:7
+msgctxt "shuffle"
+msgid "_Rows"
+msgstr "Satırlar"
+
+# from: LibreOffice
+#: ../src/dialogs/shuffle.ui.h:8
+msgid "_Area"
+msgstr "Alan"
+
+# from: LibreOffice
+#: ../src/dialogs/so-button.ui.h:3 ../src/dialogs/so-checkbox.ui.h:3
+#: ../src/dialogs/so-frame.ui.h:2 ../src/dialogs/so-radiobutton.ui.h:3
+msgid "Label:"
+msgstr "Etiket:"
+
+# from: LibreOffice
+#: ../src/dialogs/so-list.ui.h:2
+msgid "_Link:"
+msgstr "Bağlantı:"
+
+# from: Xfce thunar
+#: ../src/dialogs/so-list.ui.h:5
+msgid "_Content:"
+msgstr "İçerik:"
+
+# from: GNOME Settings
+#: ../src/dialogs/solver.ui.h:21
+msgid "Model"
+msgstr "Model"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:25
+msgid "Re_place"
+msgstr "Yerine Koy"
+
+# from: LibreOffice
+#: ../src/dialogs/so-scrollbar.ui.h:6
+msgid "Increment:"
+msgstr "Artış:"
+
+# from: LibreOffice
+#: ../src/dialogs/so-scrollbar.ui.h:7
+msgid "Page:"
+msgstr "Sayfa:"
+
+# from: GTK 3
+#: ../src/dialogs/so-scrollbar.ui.h:8
+msgid "_Horizontal"
+msgstr "Yatay"
+
+# from: GTK 3
+#: ../src/dialogs/so-scrollbar.ui.h:9
+msgid "_Vertical"
+msgstr "Dikey"
+
+# from: GNOME Settings
+#: ../src/gnm-graph-window.c:172
+msgid "100%"
+msgstr "%100"
+
+# from: LibreOffice
+#: ../src/gnm-graph-window.c:174
+msgid "150%"
+msgstr "%150"
+
+# from: LibreOffice
+#: ../src/gnm-graph-window.c:175
+msgid "200%"
+msgstr "%200"
+
+# from: GTK 3
+#. xgettext: If possible try to use the same mnemonic for
+#. * Advanced and Simple
+#: ../src/gui-file.c:208 ../src/gui-file.c:338
+msgid "Advanc_ed"
+msgstr "Gelişmiş"
+
+# from: GTK 3
+#: ../src/gui-file.c:211
+msgid "Simpl_e"
+msgstr "Basit"
+
+# from: Xfce thunar
+#: ../src/gui-file.c:365 ../src/gui-file.c:582
+msgid "All Files"
+msgstr "Tüm Dosyalar"
+
+# from: Xfce thunar
+#: ../src/gui-file.c:373
+msgid "Text Files"
+msgstr "Metin Dosyaları"
+
+# from: LibreOffice
+#: ../src/gui-file.c:378 ../src/gui-file.c:587
+msgid "Spreadsheets"
+msgstr "Hesap tabloları"
+
+# from: LibreOffice
+#: ../src/gui-file.c:402 ../src/gui-file.c:611
+msgid "File _type:"
+msgstr "Dosya türü:"
+
+# from: LibreOffice
+#: ../src/gui-file.c:649 ../src/gui-file.c:666
+msgid "Untitled"
+msgstr "İsimsiz"
+
+# from: Geany
+#: ../src/gui-file.c:783
+msgid "Overwrite"
+msgstr "Üzerine yaz"
+
+# from: GTK 3
+#: ../src/gui-util.c:1058
+msgid "Question"
+msgstr "Soru"
+
+# from: GTK 3
+#: ../src/gui-util.c:1063
+msgid "Warning"
+msgstr "Uyarı"
+
+# from: GTK 3
+#: ../src/gui-util.h:150
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "Aç"
+
+# from: GTK 3
+#: ../src/gui-util.h:153
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "Kaydet"
+
+# from: GTK 3
+#: ../src/gui-util.h:156
+msgctxt "Stock label"
+msgid "Save _As"
+msgstr "Farklı Kaydet"
+
+# from: GTK 3
+#: ../src/gui-util.h:159
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "İptal"
+
+# from: GTK 3
+#: ../src/gui-util.h:162
+msgctxt "Stock label"
+msgid "_OK"
+msgstr "Tamam"
+
+# from: GTK 3
+#: ../src/item-bar.c:858
+msgid "Width:"
+msgstr "Genişlik:"
+
+# from: GNOME libadwaita
+#: ../src/item-bar.c:858
+msgid "Height"
+msgstr "Yükseklik"
+
+# from: Geany
+#: ../src/libgnumeric.c:149 ../src/libgnumeric.c:155
+msgid "DIR"
+msgstr "DİZİN"
+
+# from: Xfce thunar
+#: ../src/print-info.c:638
+msgid "File Name"
+msgstr "Dosya Adı"
+
+# from: GTK 3
+#: ../src/print-info.c:650
+msgid "Path "
+msgstr "Yol"
+
+# from: Xfce xfwm4
+#: ../src/print-info.c:666 ../src/widgets/gnm-fontbutton.c:464
+msgid "Title"
+msgstr "Başlık"
+
+# from: GTK 3
+#: ../src/print.c:1331
+msgid "Preparing to print"
+msgstr "Yazdırmaya hazırlanıyor"
+
+# from: LibreOffice
+#: ../src/print.c:1518
+msgid "Current _selection only"
+msgstr "Sadece geçerli seçim"
+
+# from: LibreOffice
+#: ../src/print.c:1533
+msgid "from:"
+msgstr "şuradan:"
+
+# from: GTK 3
+#: ../src/print.c:1891
+msgid "Print to File"
+msgstr "Dosyaya Yazdır"
+
+# from: LibreOffice
+#: ../src/sheet-control-gui.c:2286
+msgid "Edit Co_mment..."
+msgstr "Açıklamayı Düzenle..."
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2319
+msgid "Up"
+msgstr "Yukarı"
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2322
+msgid "Down"
+msgstr "Aşağı"
+
+# from: GTK 3
+#: ../src/sheet-object.c:280 ../src/wbc-gtk-actions.c:2029
+msgid "Print"
+msgstr "Yazdır"
+
+# from: Geany
+#: ../src/sheet-object-component.c:191
+msgid "Save as"
+msgstr "Farklı kaydet"
+
+# from: GTK 3
+#: ../src/sheet-object-graph.c:399
+msgid "Open in _New Window"
+msgstr "Yeni Pencerede Aç"
+
+# from: LibreOffice
+#. Translators: Series as "Columns"
+#: ../src/sheet-object-graph.c:769
+msgctxt "graph"
+msgid "Columns"
+msgstr "Sütunlar"
+
+# from: LibreOffice
+#. Translators: Series as "Rows"
+#: ../src/sheet-object-graph.c:771
+msgctxt "graph"
+msgid "Rows"
+msgstr "Satırlar"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1163
+msgid "Timeout"
+msgstr "Zaman aşımı"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1661
+msgid "Status"
+msgstr "Durum"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1747
+msgid "Condition"
+msgstr "Koşul"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1946
+msgid "Program"
+msgstr "Uygulama"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:1980
+msgid "_New"
+msgstr "Yeni"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2023
+msgid "Print Pre_view"
+msgstr "Yazıcı Ön İzleme"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2044
+msgid "_Close"
+msgstr "Kapat"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2051
+msgid "_Quit"
+msgstr "Çık"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2069
+msgid "_Modify"
+msgstr "Değiştir"
+
+# from: GNOME Shell
+#: ../src/wbc-gtk-actions.c:2091
+msgid "_Windows"
+msgstr "Pencereler"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:2094
+msgid "_Toolbars"
+msgstr "Araç çubukları"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2102
+msgid "_Object"
+msgstr "Nesne"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2125
+msgid "_Text"
+msgstr "Metin"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2128 ../src/wbc-gtk-actions.c:3646
+msgid "_Underline"
+msgstr "Altıçizili"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2148
+msgid "_Statistics"
+msgstr "İstatistikler"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2194
+msgid "F_ill"
+msgstr "Doldur"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2225
+msgid "_Functions"
+msgstr "Fonksiyonlar"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2306
+msgid "Re_name..."
+msgstr "Yeniden adlandır…"
+
+# from: GNOME Settings
+#: ../src/wbc-gtk-actions.c:2343
+msgid "F_ull Screen"
+msgstr "Tam Ekran"
+
+# from: Xfce xfce4-settings
+#: ../src/wbc-gtk-actions.c:2504
+msgid "Arra_y"
+msgstr "Dizi"
+
+# from: Debian apt
+#: ../src/wbc-gtk-actions.c:2510
+msgid "_Depends"
+msgstr "Bağımlılıklar"
+
+# from: GNOME Settings
+#: ../src/wbc-gtk-actions.c:2516
+msgid "_Inputs"
+msgstr "Girdiler"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2571
+msgid "Repeat"
+msgstr "Yinele"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2607
+msgid "S_earch..."
+msgstr "Ara..."
+
+# from: Xfce thunar
+#: ../src/wbc-gtk-actions.c:2629
+msgid "Preferences..."
+msgstr "Tercihler..."
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2648
+msgid "Zoom _In"
+msgstr "Yakınlaştır"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2655
+msgid "Zoom _Out"
+msgstr "Uzaklaştır"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2698
+msgid "_New..."
+msgstr "Yeni..."
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2704
+msgid "_From File..."
+msgstr "Dosyadan..."
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2786
+msgid "_Format..."
+msgstr "Biçim..."
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3278
+msgid "_Refresh"
+msgstr "Tazele"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3578
+msgid "_Center"
+msgstr "Ortala"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3630
+msgid "_Bold"
+msgstr "Kalın"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3638
+msgid "_Italic"
+msgstr "Eğik"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3675
+msgid "_Strikethrough"
+msgstr "Üstüçizili"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3683
+msgid "Su_perscript"
+msgstr "Üstbetik"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3691
+msgid "Subscrip_t"
+msgstr "Altbetik"
+
+# from: GNOME Settings
+#: ../src/wbc-gtk-actions.c:4125
+msgid "_Zoom"
+msgstr "Yaklaştırma"
+
+# from: Xfce thunar
+#: ../src/wbc-gtk.c:518
+msgid "Duplicate"
+msgstr "Çoğalt"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:522
+msgid "Select"
+msgstr "Seç"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:2909 ../src/wbc-gtk.c:2916
+msgid "_Discard"
+msgstr "Gözden Çıkar"
+
+# from: LibreOffice
+#: ../src/wbc-gtk.c:2914 ../src/wbc-gtk.c:2929
+msgid "_Accept"
+msgstr "Kabul Et"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:4237
+msgid "Open %s"
+msgstr "%s’i aç"
+
+# from: GNOME Settings
+#: ../src/widgets/gnm-text-view.c:323
+msgid "Thin"
+msgstr "İnce"
+
+# from: Xfce xfce4-settings
+#: ../src/widgets/gnm-text-view.c:325
+msgid "Light"
+msgstr "Aydınlık"
+
+# from: GTK 3
+#: ../src/widgets/gnm-text-view.c:327
+msgid "Medium"
+msgstr "Orta"
+
+# from: LibreOffice
+#: ../src/widgets/gnm-text-view.c:328
+msgid "Semibold"
+msgstr "Biraz Kalın"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Colourful.orange.xml.in.h:1
+msgid "Orange"
+msgstr "Turuncu"

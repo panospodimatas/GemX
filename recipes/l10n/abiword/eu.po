@@ -1,0 +1,434 @@
+# abiword in eu: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: eu\n"
+
+# from: LibreOffice
+#. DLG_RDF_Editor_Menu_Triple
+#: po/tmp/ap_String_Id.h
+msgid "&Triple"
+msgstr "Hirukoitza"
+
+# from: GTK 3
+#. DLG_PageFormat_A0
+#: po/tmp/ap_String_Id.h
+msgid "A0"
+msgstr "A0"
+
+# from: GTK 3
+#. DLG_PageFormat_A1
+#: po/tmp/ap_String_Id.h
+msgid "A1"
+msgstr "A1"
+
+# from: GTK 3
+#. DLG_PageFormat_A10
+#: po/tmp/ap_String_Id.h
+msgid "A10"
+msgstr "A10"
+
+# from: GTK 3
+#. DLG_PageFormat_A2
+#: po/tmp/ap_String_Id.h
+msgid "A2"
+msgstr "A2"
+
+# from: GTK 3
+#. DLG_PageFormat_A3
+#: po/tmp/ap_String_Id.h
+msgid "A3"
+msgstr "A3"
+
+# from: GTK 3
+#. DLG_PageFormat_A4
+#: po/tmp/ap_String_Id.h
+msgid "A4"
+msgstr "A4"
+
+# from: GTK 3
+#. DLG_PageFormat_A5
+#: po/tmp/ap_String_Id.h
+msgid "A5"
+msgstr "A5"
+
+# from: GTK 3
+#. DLG_PageFormat_A6
+#: po/tmp/ap_String_Id.h
+msgid "A6"
+msgstr "A6"
+
+# from: GTK 3
+#. DLG_PageFormat_A7
+#: po/tmp/ap_String_Id.h
+msgid "A7"
+msgstr "A7"
+
+# from: GTK 3
+#. DLG_PageFormat_A8
+#: po/tmp/ap_String_Id.h
+msgid "A8"
+msgstr "A8"
+
+# from: GTK 3
+#. DLG_PageFormat_A9
+#: po/tmp/ap_String_Id.h
+msgid "A9"
+msgstr "A9"
+
+# from: GTK 3
+#. MENU_LABEL_RDF_ADV
+#: po/tmp/ap_String_Id.h
+msgid "Advanced"
+msgstr "Aurreratua"
+
+# from: GTK 3
+#. DLG_PageFormat_B0
+#: po/tmp/ap_String_Id.h
+msgid "B0"
+msgstr "B0"
+
+# from: GTK 3
+#. DLG_PageFormat_B1
+#: po/tmp/ap_String_Id.h
+msgid "B1"
+msgstr "B1"
+
+# from: GTK 3
+#. DLG_PageFormat_B10
+#: po/tmp/ap_String_Id.h
+msgid "B10"
+msgstr "B10"
+
+# from: GTK 3
+#. DLG_PageFormat_B2
+#: po/tmp/ap_String_Id.h
+msgid "B2"
+msgstr "B2"
+
+# from: GTK 3
+#. DLG_PageFormat_B3
+#: po/tmp/ap_String_Id.h
+msgid "B3"
+msgstr "B3"
+
+# from: GTK 3
+#. DLG_PageFormat_B4
+#: po/tmp/ap_String_Id.h
+msgid "B4"
+msgstr "B4"
+
+# from: GTK 3
+#. DLG_PageFormat_B5
+#: po/tmp/ap_String_Id.h
+msgid "B5"
+msgstr "B5"
+
+# from: GTK 3
+#. DLG_PageFormat_B6
+#: po/tmp/ap_String_Id.h
+msgid "B6"
+msgstr "B6"
+
+# from: GTK 3
+#. DLG_PageFormat_B7
+#: po/tmp/ap_String_Id.h
+msgid "B7"
+msgstr "B7"
+
+# from: GTK 3
+#. DLG_PageFormat_B8
+#: po/tmp/ap_String_Id.h
+msgid "B8"
+msgstr "B8"
+
+# from: GTK 3
+#. DLG_PageFormat_B9
+#: po/tmp/ap_String_Id.h
+msgid "B9"
+msgstr "B9"
+
+# from: GTK 3
+#. DLG_PageFormat_C0
+#: po/tmp/ap_String_Id.h
+msgid "C0"
+msgstr "C0"
+
+# from: GTK 3
+#. DLG_PageFormat_C1
+#: po/tmp/ap_String_Id.h
+msgid "C1"
+msgstr "C1"
+
+# from: GTK 3
+#. DLG_PageFormat_C10
+#: po/tmp/ap_String_Id.h
+msgid "C10"
+msgstr "C10"
+
+# from: GTK 3
+#. DLG_PageFormat_C2
+#: po/tmp/ap_String_Id.h
+msgid "C2"
+msgstr "C2"
+
+# from: GTK 3
+#. DLG_PageFormat_C3
+#: po/tmp/ap_String_Id.h
+msgid "C3"
+msgstr "C3"
+
+# from: GTK 3
+#. DLG_PageFormat_C4
+#: po/tmp/ap_String_Id.h
+msgid "C4"
+msgstr "C4"
+
+# from: GTK 3
+#. DLG_PageFormat_C5
+#: po/tmp/ap_String_Id.h
+msgid "C5"
+msgstr "C5"
+
+# from: GTK 3
+#. DLG_PageFormat_C6
+#: po/tmp/ap_String_Id.h
+msgid "C6"
+msgstr "C6"
+
+# from: GTK 3
+#. DLG_PageFormat_C7
+#: po/tmp/ap_String_Id.h
+msgid "C7"
+msgstr "C7"
+
+# from: GTK 3
+#. DLG_PageFormat_C8
+#: po/tmp/ap_String_Id.h
+msgid "C8"
+msgstr "C8"
+
+# from: GTK 3
+#. DLG_PageFormat_C9
+#: po/tmp/ap_String_Id.h
+msgid "C9"
+msgstr "C9"
+
+# from: GTK 3
+#. DLG_RDF_SemanticItemInsert_Column_Refdlg
+#: po/tmp/ap_String_Id.h
+msgid "Contacts"
+msgstr "Kontaktuak"
+
+# from: KDE KIO
+#. MENU_LABEL_RDF_SEMITEM_NEW
+#: po/tmp/ap_String_Id.h
+msgid "Create New"
+msgstr "Sortu berria"
+
+# from: GTK 3
+#. DLG_PageFormat_Custom
+#: po/tmp/ap_String_Id.h
+msgid "Custom"
+msgstr "Pertsonalizatua"
+
+# from: GTK 3
+#. DLG_PageFormat_DLEnvelope
+#: po/tmp/ap_String_Id.h
+msgid "DL Envelope"
+msgstr "DL gutun-azala"
+
+# from: KDE Frameworks
+#. DLG_FormatTOC_LayoutDetails
+#: po/tmp/ap_String_Id.h
+msgid "Details"
+msgstr "Xehetasunak"
+
+# from: Xfce xfce4-panel
+#. DLG_FormatTOC_Dot
+#. DLG_Tab_Radio_Dot
+#: po/tmp/ap_String_Id.h
+msgid "Dots"
+msgstr "Puntuak"
+
+# from: GNOME Settings
+#. TB_Extra
+#: po/tmp/ap_String_Id.h
+msgid "Extra"
+msgstr "Gehigarria"
+
+# from: GTK 3
+#. DLG_PageFormat_Folio
+#: po/tmp/ap_String_Id.h
+msgid "Folio"
+msgstr "Folioa"
+
+# from: Geany
+#. DLG_Goto_Title
+#: po/tmp/ap_String_Id.h
+msgid "Go to"
+msgstr "Joan hona"
+
+# from: GTK 3
+#. DLG_Goto_Column_ID
+#: po/tmp/ap_String_Id.h
+msgid "ID"
+msgstr "IDa"
+
+# from: GNOME libadwaita
+#. DLG_PageFormat_Legal
+#: po/tmp/ap_String_Id.h
+msgid "Legal"
+msgstr "Legea"
+
+# from: LibreOffice
+#. DLG_PageFormat_Letter
+#: po/tmp/ap_String_Id.h
+msgid "Letter"
+msgstr "Gutuna"
+
+# from: LibreOffice
+#. DLG_Goto_Target_Line
+#: po/tmp/ap_String_Id.h
+msgid "Line:"
+msgstr "Marra:"
+
+# from: GTK 3
+#. DLG_RDF_Query_Column_Object
+#: po/tmp/ap_String_Id.h
+msgid "Object"
+msgstr "Objektua"
+
+# from: Gnumeric
+#. DLG_BorderShading_Offset
+#: po/tmp/ap_String_Id.h
+msgid "Offset:"
+msgstr "Desplazamendua:"
+
+# from: GTK 3
+#. DLG_PageSetup_Paper
+#: po/tmp/ap_String_Id.h
+msgid "Paper"
+msgstr "Papera"
+
+# from: Gnumeric
+#. DLG_PageSetup_Scale
+#: po/tmp/ap_String_Id.h
+msgid "Scale"
+msgstr "Eskalatu"
+
+# from: Geany
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_SETTINGS
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_SETTINGS
+#: po/tmp/ap_String_Id.h
+msgid "Settings"
+msgstr "Ezarpenak"
+
+# from: LibreOffice
+#. DLG_BorderShading_Shading
+#: po/tmp/ap_String_Id.h
+msgid "Shading"
+msgstr "Itzaldura"
+
+# from: LibreOffice
+#. LANG_AM_ET
+#: po/tmp/xap_String_Id.h
+msgid "Amharic"
+msgstr "Amharica"
+
+# from: LibreOffice
+#. LANG_AST_ES
+#: po/tmp/xap_String_Id.h
+msgid "Asturian"
+msgstr "Asturiera"
+
+# from: LibreOffice
+#. LANG_BS_BA
+#: po/tmp/xap_String_Id.h
+msgid "Bosnian"
+msgstr "Bosniera"
+
+# from: Geany
+#. STYLE_DELIM_CHAPTER
+#: po/tmp/xap_String_Id.h
+msgid "Chapter"
+msgstr "Kapitulua"
+
+# from: Debian Installer
+#. LANG_NL_NL
+#: po/tmp/xap_String_Id.h
+msgid "Dutch"
+msgstr "Nederlandera"
+
+# from: LibreOffice
+#. LANG_GL
+#: po/tmp/xap_String_Id.h
+msgid "Galician"
+msgstr "Galegoa"
+
+# from: LibreOffice
+#. LANG_LG
+#: po/tmp/xap_String_Id.h
+msgid "Ganda"
+msgstr "Ganda"
+
+# from: LibreOffice
+#. DLG_Image_ImageSize
+#: po/tmp/xap_String_Id.h
+msgid "Image Size"
+msgstr "Irudi-tamaina"
+
+# from: Debian Installer
+#. LANG_IT_IT
+#: po/tmp/xap_String_Id.h
+msgid "Italian"
+msgstr "Italiera"
+
+# from: LibreOffice
+#. LANG_KK_KZ
+#: po/tmp/xap_String_Id.h
+msgid "Kazakh"
+msgstr "Kazakhera"
+
+# from: GTK 3
+#. LANG_KM_KH
+#: po/tmp/xap_String_Id.h
+msgid "Khmer"
+msgstr "Khmerera"
+
+# from: GTK 3
+#. LANG_LA_IT
+#: po/tmp/xap_String_Id.h
+msgid "Latin"
+msgstr "Latina"
+
+# from: LibreOffice
+#. LANG_JBO
+#: po/tmp/xap_String_Id.h
+msgid "Lojban"
+msgstr "Lojban"
+
+# from: Debian Installer
+#. LANG_NE_NP
+#: po/tmp/xap_String_Id.h
+msgid "Nepali"
+msgstr "Nepalera"
+
+# from: LibreOffice
+#. LANG_RU_RU
+#: po/tmp/xap_String_Id.h
+msgid "Russian"
+msgstr "Errusiera"
+
+# from: Geany
+#. STYLE_DELIM_SECTION
+#: po/tmp/xap_String_Id.h
+msgid "Section"
+msgstr "Atala"
+
+# from: LibreOffice
+#. LANG_ZU
+#: po/tmp/xap_String_Id.h
+msgid "Zulu"
+msgstr "Zuluera"

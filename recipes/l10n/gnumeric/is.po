@@ -1,0 +1,2629 @@
+# gnumeric in is: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: is\n"
+
+# from: GTK 3
+#: ../gnumeric.desktop.in.h:2
+msgid "Spreadsheet"
+msgstr "Töflureiknir"
+
+# from: GNOME Shell
+#: ../plugins/excel/ms-excel-util.c:703
+#: ../plugins/openoffice/openoffice-read.c:6277
+#: ../plugins/openoffice/openoffice-read.c:6284 ../src/print-info.c:679
+#: ../src/ssgrep.c:75
+msgid "FILE"
+msgstr "SKRÁ"
+
+# from: LibreOffice
+#: ../plugins/fn-database/plugin.xml.in.h:3 ../plugins/gda/plugin.xml.in.h:1
+msgid "Database"
+msgstr "Gagnagrunnur"
+
+# from: LibreOffice
+#: ../plugins/fn-derivatives/plugin.xml.in.h:3
+#: ../plugins/fn-financial/plugin.xml.in.h:3
+#: ../plugins/sample_datasource/plugin.xml.in.h:3
+msgid "Finance"
+msgstr "Fjármál"
+
+# from: GNOME Settings
+#: ../plugins/fn-info/functions.c:1409 ../src/dialogs/dialog-cell-format.c:880
+#: ../src/dialogs/dialog-cell-format.c:2354
+#: ../src/dialogs/dialog-cell-format.c:2362 ../src/wbc-gtk-actions.c:3801
+msgid "Automatic"
+msgstr "Sjálfvirkt"
+
+# from: GNOME Settings
+#: ../plugins/fn-info/functions.c:1409
+msgid "Manual"
+msgstr "Handvirkt"
+
+# from: GTK 3
+#: ../plugins/fn-info/plugin.xml.in.h:3 ../src/gui-util.c:1053
+msgid "Information"
+msgstr "Upplýsingar"
+
+# from: GTK 3
+#: ../plugins/fn-r/plugin.xml.in.h:3 ../plugins/fn-stat/plugin.xml.in.h:2
+#: ../src/dialogs/dialog-doc-metadata.c:2228
+#: ../src/dialogs/descriptive-stats.ui.h:20
+#: ../src/dialogs/doc-meta-data.ui.h:42
+msgid "Statistics"
+msgstr "Tölfræði"
+
+# from: GNOME Settings
+#: ../plugins/fn-string/plugin.xml.in.h:3
+#: ../src/dialogs/dialog-doc-metadata.c:1853 ../src/dialogs/dialog-search.c:387
+#: ../src/func.c:1099
+msgid "String"
+msgstr "Strengur"
+
+# from: LibreOffice
+#. ----------------------------------------
+#: ../plugins/mps/mps.c:590 ../src/tools/gnm-solver.c:1879
+msgid "Constraint"
+msgstr "Skorður"
+
+# from: GTK 3
+#: ../plugins/mps/mps.c:591 ../plugins/mps/mps.c:653
+#: ../src/dialogs/dialog-doc-metadata.c:1909
+#: ../src/dialogs/dialog-simulation.c:218 ../src/tools/gnm-solver.c:1659
+#: ../src/tools/gnm-solver.c:1704 ../src/tools/gnm-solver.c:1748
+msgid "Value"
+msgstr "Gildi"
+
+# from: GTK 3
+#: ../plugins/mps/mps.c:592 ../src/dialogs/dialog-formula-guru.c:895
+#: ../src/dialogs/dialog-search.c:437 ../src/tools/gnm-solver.c:1660
+msgid "Type"
+msgstr "Tegund"
+
+# from: Xfce thunar
+#: ../plugins/python-loader/py-console.c:213
+msgid "C_ommand:"
+msgstr "Skipun:"
+
+# from: GNOME Settings
+#: ../plugins/python-loader/py-gnumeric.c:285
+msgid "Unknown error"
+msgstr "Óþekkt villa"
+
+# from: GTK 3
+#: ../schemas/org.gnome.gnumeric.dialogs.gschema.xml.in.in.h:88
+msgid "Paper"
+msgstr "Pappír"
+
+# from: LibreOffice
+#: ../schemas/org.gnome.gnumeric.dialogs.gschema.xml.in.in.h:90
+msgid "Paper orientation"
+msgstr "Stefna pappírs"
+
+# from: GTK 3
+#: ../src/cmd-edit.c:304 ../src/cmd-edit.c:371
+msgid "Paste"
+msgstr "Líma"
+
+# from: GTK 3
+#: ../src/commands.c:1589 ../src/commands.c:1590 ../src/sheet.c:4942
+msgid "Clear"
+msgstr "Hreinsa"
+
+# from: KDE KIO
+#: ../src/commands.c:2158 ../src/dialogs/dialog-preferences.c:1224
+msgid "Sorting"
+msgstr "Röðun"
+
+# from: GTK 3
+#: ../src/commands.c:4853 ../src/commands.c:5924
+#: ../src/dialogs/dialog-doc-metadata.c:1902
+#: ../src/dialogs/dialog-formula-guru.c:891
+#: ../src/dialogs/dialog-function-select.c:1279
+#: ../src/dialogs/dialog-scenarios.c:521 ../src/dialogs/dialog-simulation.c:213
+#: ../src/dialogs/dialog-zoom.c:194 ../src/format-template.c:216
+msgid "Name"
+msgstr "Heiti"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-about.c:66
+msgid "Documentation"
+msgstr "Handbækur"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-about.c:67
+msgid "Translation"
+msgstr "Þýðing"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-analysis-tool-kaplan-meier.c:527
+#: ../src/wbc-gtk-actions.c:1028
+msgid "Group"
+msgstr "Hópur"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-analysis-tool-kaplan-meier.c:541
+msgid "From"
+msgstr "Frá"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-analysis-tool-kaplan-meier.c:553
+msgid "To"
+msgstr "Til"
+
+# from: GLib
+#: ../src/dialogs/dialog-autoformat.c:68
+msgid "Jan"
+msgstr "jan"
+
+# from: GLib
+#: ../src/dialogs/dialog-autoformat.c:68
+msgid "Feb"
+msgstr "feb"
+
+# from: GLib
+#: ../src/dialogs/dialog-autoformat.c:68
+msgid "Mar"
+msgstr "mar"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/dialog-autoformat.c:69
+msgid "North"
+msgstr "Norður"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/dialog-autoformat.c:70
+msgid "South"
+msgstr "Suður"
+
+# from: Xfce xfdesktop
+#: ../src/dialogs/dialog-autoformat.c:70
+msgid "12"
+msgstr "12"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-autoformat.c:70
+msgid "4"
+msgstr "4"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/dialog-autoformat.c:71
+msgid "West"
+msgstr "Vestur"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-autoformat.c:71
+msgid "2"
+msgstr "2"
+
+# from: GTK 3
+#. xgettext: This refers to a "none underline"
+#: ../src/dialogs/dialog-cell-format.c:71
+#: ../src/dialogs/dialog-cell-format.c:867
+msgctxt "underline"
+msgid "None"
+msgstr "Ekkert"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:72
+#: ../src/dialogs/dialog-cell-format.c:868
+msgctxt "underline"
+msgid "Single"
+msgstr "Einföld"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/dialog-cell-format.c:73
+#: ../src/dialogs/dialog-cell-format.c:869
+msgctxt "underline"
+msgid "Double"
+msgstr "Tvöfald"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:469 ../src/dialogs/dialog-search.c:389
+#: ../src/func.c:1097 ../src/wbc-gtk-actions.c:3417
+msgid "Number"
+msgstr "Tala"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-cell-format.c:1726 ../src/dialogs/data-slicer.ui.h:2
+msgid "Source"
+msgstr "Uppruni"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-cell-format.c:1747
+#: ../src/dialogs/doc-meta-data.ui.h:34 ../src/dialogs/so-radiobutton.ui.h:4
+msgid "Value:"
+msgstr "Gildi:"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:2354
+#: ../src/dialogs/cell-format-cond.ui.h:8 ../src/dialogs/cell-format.ui.h:57
+msgid "Border"
+msgstr "Jaðar"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-cell-format.c:2358
+#: ../src/dialogs/cell-format-cond.ui.h:9 ../src/dialogs/cell-format.ui.h:90
+#: ../src/wbc-gtk-actions.c:3849 ../src/wbc-gtk-actions.c:3850
+msgid "Background"
+msgstr "Bakgrunnur"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-cell-format.c:2362
+#: ../src/dialogs/dialog-sheet-compare.c:203
+msgid "Pattern"
+msgstr "Mynstur"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-cell-sort.c:144
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-data-slicer.c:140
+msgid "Filter"
+msgstr "Sía"
+
+# from: LibreOffice
+#. end sub menu
+#. Row specific (Note some labels duplicate col labels)
+#: ../src/dialogs/dialog-data-slicer.c:141 ../src/sheet-control-gui.c:2352
+#: ../src/tools/analysis-tools.c:220 ../src/tools/analysis-tools.c:2896
+msgid "Row"
+msgstr "Röð"
+
+# from: LibreOffice
+#. end sub menu
+#. Column specific (Note some labels duplicate row labels)
+#: ../src/dialogs/dialog-data-slicer.c:142 ../src/sheet-control-gui.c:2344
+#: ../src/tools/analysis-tools.c:220 ../src/tools/analysis-tools.c:2897
+msgid "Column"
+msgstr "Dálkur"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-data-slicer.c:143 ../src/dialogs/dialog-stf.ui.h:31
+msgid "Data"
+msgstr "Gögn"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-delete-cells.c:122
+#: ../src/dialogs/scenario-manager.ui.h:4 ../src/wbc-gtk-actions.c:334
+#: ../src/wbc-gtk-actions.c:348
+msgid "Delete"
+msgstr "Eyða"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "TRUE"
+msgstr "SATT"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "FALSE"
+msgstr "ÓSATT"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-doc-metadata.c:711
+msgid "Unknown"
+msgstr "Óþekkt"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/dialog-doc-metadata.c:1854
+msgid "Integer"
+msgstr "Heiltala"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-doc-metadata.c:1879
+msgid "Date & Time"
+msgstr "Dagsetning og tími"
+
+# from: GTK 3
+#. IMPORTANT: OBEY THE ORDER 0 - 3 - 2 - 1
+#: ../src/dialogs/dialog-doc-metadata.c:2227
+#: ../src/dialogs/doc-meta-data.ui.h:14 ../src/dialogs/hf-config.ui.h:18
+msgid "File"
+msgstr "Skrá"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-doc-metadata.c:2229
+#: ../src/dialogs/doc-meta-data.ui.h:35
+msgid "Properties"
+msgstr "Eiginleikar"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-doc-metadata.c:2230
+#: ../src/dialogs/dialog-function-select.c:1284
+#: ../src/dialogs/dialog-plugin-manager.c:710
+#: ../src/dialogs/dialog-sheet-compare.c:713
+#: ../src/dialogs/doc-meta-data.ui.h:29 ../src/ssconvert.c:370
+msgid "Description"
+msgstr "Lýsing"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-function-select.c:769
+msgid "Arguments:"
+msgstr "Viðföng:"
+
+# from: KDE Frameworks
+#. Not translated
+#: ../src/dialogs/dialog-function-select.c:823
+msgid "See also: "
+msgstr "Sjá einnig:"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-function-select.c:840
+msgid ", "
+msgstr ", "
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-goto-cell.c:387 ../src/dialogs/dialog-search.c:437
+#: ../src/dialogs/hf-config.ui.h:22 ../src/dialogs/tabulate.ui.h:3
+#: ../src/sheet-control-gui.c:2333 ../src/tools/gnm-solver.c:1658
+#: ../src/tools/gnm-solver.c:1703 ../src/tools/gnm-solver.c:1844
+msgid "Cell"
+msgstr "Reitur"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-insert-cells.c:123 ../src/wbc-gtk.c:516
+msgid "Insert"
+msgstr "Setja inn"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-password.c:59
+msgid "Password:"
+msgstr "Lykilorð:"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:273 ../src/gui-file.c:784
+msgid "Cancel"
+msgstr "Hætta við"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:274
+msgid "Add"
+msgstr "Bæta við"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-plugin-manager.c:686
+msgid "Active"
+msgstr "Virkt"
+
+# from: GTK 3
+#. Translate these?
+#: ../src/dialogs/dialog-plugin-manager.c:714 ../src/ssconvert.c:97
+#: ../src/ssconvert.c:120 ../src/ssconvert.c:369
+msgid "ID"
+msgstr "Auðkenni (ID)"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-plugin-manager.c:733
+msgid "Directory"
+msgstr "Mappa"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-preferences.c:1161
+msgid "Correct _TWo INitial CApitals"
+msgstr "Leiðrétta TVo STóra STafi"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-preferences.c:1215
+#: ../src/dialogs/dialog-sheet-compare.c:206
+#: ../src/dialogs/cell-format-cond.ui.h:7 ../src/dialogs/cell-format.ui.h:38
+#: ../src/widgets/gnm-fontbutton.c:1158
+msgid "Font"
+msgstr "Letur"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-preferences.c:1216
+msgid "Files"
+msgstr "Skrár"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-preferences.c:1217
+msgid "Tools"
+msgstr "Verkfæri"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-preferences.c:1218
+msgid "Undo"
+msgstr "Afturkalla"
+
+# from: GNOME Shell
+#: ../src/dialogs/dialog-preferences.c:1219
+msgid "Windows"
+msgstr "Gluggar"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-preferences.c:1225
+msgid "Screen"
+msgstr "Skjár"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-printer-setup.c:787
+msgid "points"
+msgstr "punktar"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-printer-setup.c:791
+msgid "inches"
+msgstr "tommur"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-printer-setup.c:795
+msgid "mm"
+msgstr "mm"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-quit.c:115
+msgid "unknown"
+msgstr "óþekkt"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-quit.c:118
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d sekúnda"
+msgstr[1] "%d sekúndur"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-quit.c:123
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d mínúta"
+msgstr[1] "%d mínútur"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-random-generator.c:108
+#: ../src/dialogs/search-replace.ui.h:28 ../src/dialogs/search.ui.h:17
+#: ../src/widgets/gnm-text-view.c:326
+msgid "Normal"
+msgstr "Venjulegt"
+
+# from: Firefox
+#: ../src/dialogs/dialog-random-generator.c:118
+msgid "Beta"
+msgstr "Beta-prófunarútgáfa"
+
+# from: GNOME Shell
+#: ../src/dialogs/dialog-random-generator.c:130
+msgid "F"
+msgstr "Fö"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-random-generator.c:132
+msgid "Gamma"
+msgstr "Litróf (gamma)"
+
+# from: GTK 3
+#.
+#. * xgettext: This is a time format for
+#. * g_date_time_format used in locales that use a
+#. * 24 hour clock.  You probably do not need to change
+#. * this.  The default will show things like "09:50"
+#. * and "21:50".
+#.
+#: ../src/dialogs/dialog-recent.c:205
+msgid "%H:%M"
+msgstr "%H:%M"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-search.c:372
+msgid "Comment"
+msgstr "Athugasemd"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-search.c:437 ../src/dialogs/dialog-so-styled.c:223
+msgid "Content"
+msgstr "Efni"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:205
+msgid "Font color"
+msgstr "Litur á letri"
+
+# from: GTK 3
+#. ALSO "<control>2"
+#: ../src/dialogs/dialog-sheet-compare.c:207 ../src/wbc-gtk-actions.c:3632
+#: ../src/widgets/gnm-text-view.c:329
+msgid "Bold"
+msgstr "Feitletrað"
+
+# from: GTK 3
+#. ALSO "<control>3"
+#: ../src/dialogs/dialog-sheet-compare.c:208 ../src/wbc-gtk-actions.c:3640
+msgid "Italic"
+msgstr "Skáletrað"
+
+# from: GTK 3
+#. ALSO "<control>4"
+#: ../src/dialogs/dialog-sheet-compare.c:209 ../src/wbc-gtk-actions.c:3648
+msgid "Underline"
+msgstr "Undirstrika"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:210 ../src/wbc-gtk-actions.c:3677
+msgid "Strikethrough"
+msgstr "Strika í gegnum"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:212
+#: ../src/dialogs/dialog-sheet-compare.c:266
+msgid "Size"
+msgstr "Stærð"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:214 ../src/dialogs/data-slicer.ui.h:7
+#: ../src/dialogs/dialog-stf.ui.h:60
+msgid "Format"
+msgstr "Sníða"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:219
+msgid "Rotation"
+msgstr "Snúningur"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:220 ../src/wbc-gtk-actions.c:2779
+msgid "Direction"
+msgstr "Stefna"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-sheet-compare.c:224
+msgid "Locked"
+msgstr "Læst"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:225
+msgid "Hidden"
+msgstr "Falið"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:228
+msgid "Hyperlink"
+msgstr "Veftengill"
+
+# from: Firefox
+#: ../src/dialogs/dialog-sheet-compare.c:272
+msgid "Added"
+msgstr "Bætt við"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:274
+msgid "Changed"
+msgstr "Breytt"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "Yes"
+msgstr "Já"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "No"
+msgstr "Nei"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:377 ../src/wbc-gtk-actions.c:3411
+msgid "General"
+msgstr "Almennt"
+
+# from: GTK 3
+#. start sub menu
+#: ../src/dialogs/dialog-sheet-compare.c:378 ../src/dialogs/cell-format.ui.h:42
+#: ../src/sheet-control-gui.c:2313 ../src/wbc-gtk-actions.c:3862
+msgid "Left"
+msgstr "Vinstri"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:379 ../src/dialogs/cell-format.ui.h:43
+#: ../src/sheet-control-gui.c:2316 ../src/wbc-gtk-actions.c:3864
+msgid "Right"
+msgstr "Hægri"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:380
+#: ../src/dialogs/dialog-sheet-compare.c:395
+msgid "Center"
+msgstr "Miðja"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:381
+msgid "Fill"
+msgstr "Fylla"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:384
+#: ../src/dialogs/dialog-sheet-compare.c:397 ../src/wbc-gtk-actions.c:3705
+msgid "Distributed"
+msgstr "Dreift"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:393
+#: ../src/dialogs/autofilter-top10.ui.h:3 ../src/dialogs/cell-format.ui.h:40
+msgid "Top"
+msgstr "Efst"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:394
+#: ../src/dialogs/autofilter-top10.ui.h:4 ../src/dialogs/cell-format.ui.h:44
+#: ../src/wbc-gtk-actions.c:3870
+msgid "Bottom"
+msgstr "Neðst"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:403 ../src/dialogs/cell-format.ui.h:45
+#: ../src/widgets/gnm-text-view.c:281
+msgid "None"
+msgstr "Ekkert"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:403 ../src/widgets/gnm-text-view.c:282
+msgid "Single"
+msgstr "Einföld"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/dialog-sheet-compare.c:403 ../src/widgets/gnm-text-view.c:283
+msgid "Double"
+msgstr "Tvöfald"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:526
+msgid "Unavailable"
+msgstr "Ófáanlegt"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-sheet-compare.c:531
+msgid "%d pixel"
+msgid_plural "%d pixels"
+msgstr[0] "%d mynddíll"
+msgstr[1] "%d mynddílar"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:721
+#: ../src/dialogs/search-replace.ui.h:6
+msgid "Location"
+msgstr "Staðsetning"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:740
+msgid "New"
+msgstr "Nýtt"
+
+# from: GTK 3
+#. xgettext : "Lock" is short for locked.  Keep this short.
+#: ../src/dialogs/dialog-sheet-order.c:706
+msgid "Lock"
+msgstr "Læsa"
+
+# from: LibreOffice
+#. Translators: Table header for column with number of "Rows"
+#: ../src/dialogs/dialog-sheet-order.c:742
+msgctxt "sheetlist"
+msgid "Rows"
+msgstr "Raðir"
+
+# from: Xfce thunar
+#: ../src/dialogs/dialog-sheet-order.c:773
+msgid "New Name"
+msgstr "Nýtt heiti"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-order.c:1496
+#: ../src/dialogs/dialog-sheet-order.c:1507
+msgid "Default"
+msgstr "Sjálfgefið"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-simulation.c:234 ../src/wbc-gtk.c:4060
+msgid "Average"
+msgstr "Meðaltal"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-solver.c:552 ../src/tools/gnm-solver.c:1688
+msgid "Optimal"
+msgstr "Bestað"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:590
+msgid "Ready"
+msgstr "Tilbúinn"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-solver.c:593
+msgid "Preparing"
+msgstr "Undirbý"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:603
+msgid "Done"
+msgstr "Lokið"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-solver.c:607 ../src/gui-util.c:1068
+msgid "Error"
+msgstr "Villa"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.c:588
+msgid "Export"
+msgstr "Flytja út"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-main-page.c:384 ../src/wbc-gtk-actions.c:3361
+msgid "Line"
+msgstr "Lína"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-main-page.c:396
+msgid "Text"
+msgstr "Texti"
+
+# from: KDE Frameworks
+#: ../src/dialogs/advanced-filter.ui.h:5 ../src/dialogs/anova-one.ui.h:10
+#: ../src/dialogs/anova-two.ui.h:6 ../src/dialogs/chi-squared.ui.h:10
+#: ../src/dialogs/consolidate.ui.h:12 ../src/dialogs/correlation.ui.h:10
+#: ../src/dialogs/covariance.ui.h:10 ../src/dialogs/descriptive-stats.ui.h:10
+#: ../src/dialogs/exp-smoothing.ui.h:14 ../src/dialogs/fourier-analysis.ui.h:9
+#: ../src/dialogs/moving-averages.ui.h:13
+#: ../src/dialogs/normality-tests.ui.h:10 ../src/dialogs/one-mean-test.ui.h:10
+#: ../src/dialogs/principal-components.ui.h:10
+#: ../src/dialogs/random-generation-cor.ui.h:5 ../src/dialogs/rank.ui.h:10
+#: ../src/dialogs/sign-test.ui.h:10 ../src/dialogs/variance-tests.ui.h:5
+#: ../src/dialogs/wilcoxon-mann-whitney.ui.h:5
+msgid "Input"
+msgstr "Inntak"
+
+# from: GNOME Settings
+#: ../src/dialogs/advanced-filter.ui.h:6 ../src/dialogs/anova-one.ui.h:13
+#: ../src/dialogs/anova-two.ui.h:9 ../src/dialogs/chi-squared.ui.h:15
+#: ../src/dialogs/consolidate.ui.h:13 ../src/dialogs/correlation.ui.h:11
+#: ../src/dialogs/covariance.ui.h:11 ../src/dialogs/descriptive-stats.ui.h:21
+#: ../src/dialogs/exp-smoothing.ui.h:27 ../src/dialogs/fill-series.ui.h:19
+#: ../src/dialogs/fourier-analysis.ui.h:12
+#: ../src/dialogs/moving-averages.ui.h:26
+#: ../src/dialogs/normality-tests.ui.h:18 ../src/dialogs/one-mean-test.ui.h:14
+#: ../src/dialogs/principal-components.ui.h:11
+#: ../src/dialogs/random-generation-cor.ui.h:8
+#: ../src/dialogs/random-generation.ui.h:8 ../src/dialogs/rank.ui.h:15
+#: ../src/dialogs/sign-test.ui.h:16 ../src/dialogs/simulation.ui.h:19
+#: ../src/dialogs/variance-tests.ui.h:9
+#: ../src/dialogs/wilcoxon-mann-whitney.ui.h:6
+msgid "Output"
+msgstr "Úttak"
+
+# from: KDE Dolphin
+#. Group by Columns
+#: ../src/dialogs/anova-one.ui.h:5 ../src/dialogs/chi-squared.ui.h:5
+#: ../src/dialogs/correlation.ui.h:6 ../src/dialogs/covariance.ui.h:6
+#: ../src/dialogs/descriptive-stats.ui.h:6
+#: ../src/dialogs/fourier-analysis.ui.h:5 ../src/dialogs/frequency.ui.h:6
+#: ../src/dialogs/histogram.ui.h:6 ../src/dialogs/normality-tests.ui.h:6
+#: ../src/dialogs/one-mean-test.ui.h:5
+#: ../src/dialogs/principal-components.ui.h:6 ../src/dialogs/rank.ui.h:6
+#: ../src/dialogs/sampling.ui.h:6 ../src/dialogs/sign-test.ui.h:5
+msgctxt "groupby"
+msgid "_Columns"
+msgstr "Dálkar"
+
+# from: LibreOffice
+#. Group by Rows
+#: ../src/dialogs/anova-one.ui.h:7 ../src/dialogs/chi-squared.ui.h:7
+#: ../src/dialogs/correlation.ui.h:8 ../src/dialogs/covariance.ui.h:8
+#: ../src/dialogs/descriptive-stats.ui.h:8 ../src/dialogs/exp-smoothing.ui.h:7
+#: ../src/dialogs/fourier-analysis.ui.h:7 ../src/dialogs/frequency.ui.h:8
+#: ../src/dialogs/histogram.ui.h:8 ../src/dialogs/moving-averages.ui.h:7
+#: ../src/dialogs/normality-tests.ui.h:8 ../src/dialogs/one-mean-test.ui.h:7
+#: ../src/dialogs/principal-components.ui.h:8 ../src/dialogs/rank.ui.h:8
+#: ../src/dialogs/sampling.ui.h:8 ../src/dialogs/sign-test.ui.h:7
+msgctxt "groupby"
+msgid "_Rows"
+msgstr "Raðir"
+
+# from: KDE KIO
+#: ../src/dialogs/anova-one.ui.h:12 ../src/dialogs/anova-two.ui.h:8
+#: ../src/dialogs/chi-squared.ui.h:14 ../src/dialogs/exp-smoothing.ui.h:26
+#: ../src/dialogs/fill-series.ui.h:18 ../src/dialogs/fourier-analysis.ui.h:11
+#: ../src/dialogs/moving-averages.ui.h:25
+#: ../src/dialogs/random-generation-cor.ui.h:7
+#: ../src/dialogs/random-generation.ui.h:7 ../src/dialogs/rank.ui.h:14
+#: ../src/dialogs/scenario-manager.ui.h:11 ../src/dialogs/sheet-compare.ui.h:6
+#: ../src/dialogs/simulation.ui.h:11 ../src/dialogs/solver.ui.h:34
+msgid "Options"
+msgstr "Valkostir"
+
+# from: KDE Dolphin
+#: ../src/dialogs/anova-two.ui.h:5 ../src/dialogs/descriptive-stats.ui.h:19
+#: ../src/dialogs/random-generation.ui.h:6 ../src/dialogs/sampling.ui.h:21
+msgid "1"
+msgstr "1"
+
+# from: LibreOffice
+#: ../src/dialogs/autofilter-expression.ui.h:4
+msgid "_Or"
+msgstr "Eða"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/autofilter-top10.ui.h:5
+msgid "Items"
+msgstr "Atriði"
+
+# from: LibreOffice
+#: ../src/dialogs/autoformat.ui.h:2
+msgid "C_ategory:"
+msgstr "Flokkur:"
+
+# from: KDE Frameworks
+#: ../src/dialogs/autoformat.ui.h:3
+msgid "_Settings"
+msgstr "Stillingar"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:10 ../src/dialogs/cell-format.ui.h:19
+msgid "_Left"
+msgstr "Vinstri"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:11 ../src/dialogs/cell-format.ui.h:25
+msgid "_Right"
+msgstr "Hægri"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:12 ../src/dialogs/cell-format.ui.h:29
+msgid "_Top"
+msgstr "Efst"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:13 ../src/dialogs/cell-format.ui.h:31
+msgid "_Bottom"
+msgstr "Neðst"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:15
+msgid "Preview"
+msgstr "Forskoða"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:16
+msgid "Name:"
+msgstr "Nafn:"
+
+# from: LibreOffice
+#: ../src/dialogs/autoformat.ui.h:17 ../src/dialogs/doc-meta-data.ui.h:17
+msgid "Author:"
+msgstr "Höfundur: "
+
+# from: LibreOffice
+#: ../src/dialogs/autoformat.ui.h:18 ../src/dialogs/doc-meta-data.ui.h:20
+#: ../src/dialogs/function-select.ui.h:3
+msgid "Category:"
+msgstr "Flokkur:"
+
+# from: Xfce thunar
+#: ../src/dialogs/autoformat.ui.h:19
+msgid "Description:"
+msgstr "Lýsing:"
+
+# from: LibreOffice
+#: ../src/dialogs/autosave.ui.h:3
+msgid "_minutes"
+msgstr "mínútna fresti"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/cell-format-cond.ui.h:2
+msgid "E_xpand"
+msgstr "Þenja"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:3
+msgid "Condition:"
+msgstr "Skilyrði:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:6 ../src/dialogs/cell-format.ui.h:37
+msgid "Alignment"
+msgstr "Jöfnun"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:13
+msgid "_Edit Style"
+msgstr "Breyta stíl"
+
+# from: GNOME Settings
+#: ../src/dialogs/cell-format.ui.h:3
+msgid "Numbers"
+msgstr "Tölustafir"
+
+# from: KDE KIO
+#: ../src/dialogs/cell-format.ui.h:5 ../src/dialogs/hf-config.ui.h:8
+#: ../src/wbc-gtk-actions.c:3448
+msgid "Date"
+msgstr "Dagsetning"
+
+# from: GNOME Settings
+#: ../src/dialogs/cell-format.ui.h:6 ../src/dialogs/hf-config.ui.h:10
+#: ../src/tools/analysis-exp-smoothing.c:735
+#: ../src/tools/analysis-exp-smoothing.c:1058
+#: ../src/tools/analysis-kaplan-meier.c:121 ../src/wbc-gtk-actions.c:3454
+msgid "Time"
+msgstr "Tími"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:8 ../src/dialogs/dialog-stf-export.ui.h:16
+msgid "Custom"
+msgstr "Sérsniðið"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:20
+msgid "_General"
+msgstr "Almennt"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:22
+msgid "_Indent:"
+msgstr "Inndráttur:"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:24
+msgid "Ce_nter"
+msgstr "Miðja"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:26
+msgid "_Fill"
+msgstr "Fylla"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:28
+msgid "D_istributed"
+msgstr "Dreift"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:30
+msgid "C_enter"
+msgstr "Miðja"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:33
+msgid "_Distributed"
+msgstr "Dreift"
+
+# from: GTK 3
+#. Cell border
+#: ../src/dialogs/cell-format.ui.h:47
+msgctxt "border"
+msgid "None"
+msgstr "Ekkert"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:48
+msgid "Outline"
+msgstr "Útlína"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:50
+msgid "Inside"
+msgstr "Innan"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:53
+msgid "Style:"
+msgstr "Stíll:"
+
+# from: GTK 3
+#. Cell border line
+#: ../src/dialogs/cell-format.ui.h:55
+msgctxt "line"
+msgid "None"
+msgstr "Ekkert"
+
+# from: GNOME Settings
+#: ../src/dialogs/cell-format.ui.h:56
+msgid "C_olor:"
+msgstr "Litur:"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/cell-format.ui.h:58
+msgid "<b>Background</b>"
+msgstr "<b>Bakgrunnur</b>"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:61
+msgid "Solid"
+msgstr "Einlitt"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:91
+msgid "_Lock"
+msgstr "Læsa"
+
+# from: KDE KIO
+#: ../src/dialogs/cell-format.ui.h:92
+msgid "Hi_de"
+msgstr "Fela"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:98
+msgid "Con_dition:"
+msgstr "Skilyrði:"
+
+# from: GNOME Settings
+#: ../src/dialogs/cell-format.ui.h:102
+msgid "Ac_tion:"
+msgstr "Aðgerð"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/cell-format.ui.h:103
+msgid "Titl_e:"
+msgstr "Titill:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:104
+msgid "_Message:"
+msgstr "Skilaboð:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-sort.ui.h:4
+msgid "Locale:"
+msgstr "Staðfærsla:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-sort.ui.h:9 ../src/dialogs/so-scrollbar.ui.h:3
+msgid "Direction:"
+msgstr "Stefna:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-sort.ui.h:10
+msgid "Range:"
+msgstr "Svið:"
+
+# from: KDE Dolphin
+#. Group Columns
+#: ../src/dialogs/colrow.ui.h:3
+msgctxt "group"
+msgid "_Columns"
+msgstr "Dálkar"
+
+# from: LibreOffice
+#. Group Rows
+#: ../src/dialogs/colrow.ui.h:5
+msgctxt "group"
+msgid "_Rows"
+msgstr "Raðir"
+
+# from: KDE KIO
+#: ../src/dialogs/col-width.ui.h:4 ../src/dialogs/row-height.ui.h:4
+#: ../src/dialogs/sheetobject-size.ui.h:15
+msgid "x"
+msgstr "x"
+
+# from: LibreOffice
+#: ../src/dialogs/dao.ui.h:1
+msgid "Values"
+msgstr "Gildi"
+
+# from: LibreOffice
+#: ../src/dialogs/data-slicer.ui.h:3
+msgid "_Format"
+msgstr "Sníða"
+
+# from: GNOME Settings
+#: ../src/dialogs/data-slicer.ui.h:4
+msgid "_Style"
+msgstr "Stíll"
+
+# from: GTK 3
+#: ../src/dialogs/data-slicer.ui.h:6
+msgid "_Layout"
+msgstr "Framsetning"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:5
+msgid "Always"
+msgstr "Alltaf"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf-export.ui.h:6
+msgid "Never"
+msgstr "Aldrei"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:7
+msgid "Space"
+msgstr "Bilslá"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:8
+msgid "Tab"
+msgstr "Tab"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:18
+msgid "Escape"
+msgstr "Escape"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf-export.ui.h:21
+msgid "Preserve"
+msgstr "Varðveita"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:25 ../src/dialogs/quit.ui.h:2
+msgid "Select _All"
+msgstr "Velja Allt"
+
+# from: Xfce thunar
+#: ../src/dialogs/dialog-stf-export.ui.h:41
+msgid "_Format:"
+msgstr "Snið:"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.ui.h:42 ../src/dialogs/dialog-stf.ui.h:1
+msgid "\""
+msgstr "\""
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.ui.h:43 ../src/dialogs/dialog-stf.ui.h:2
+msgid "'"
+msgstr "'"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:9
+msgid "F_inish"
+msgstr "Ljúka"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-stf.ui.h:11
+msgid "Encoding:"
+msgstr "Kóðun:"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf.ui.h:32
+msgid "Main"
+msgstr "Aðal"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:35
+msgid "_Space"
+msgstr "Bilslá"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:36
+msgid "_Tab"
+msgstr "Tab"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:41
+msgid "C_ustom"
+msgstr "Sérsniðið"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:53
+msgid "_Clear"
+msgstr "Hreinsa"
+
+# from: KDE Dolphin
+#. Columns in imported text
+#: ../src/dialogs/dialog-stf.ui.h:56
+msgctxt "import"
+msgid "Columns"
+msgstr "Dálkar"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf.ui.h:57
+msgid "Fixed"
+msgstr "Fast"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-zoom.ui.h:1 ../src/wbc-gtk-actions.c:4127
+#: ../src/wbc-gtk-actions.c:4146
+msgid "Zoom"
+msgstr "Aðdráttur"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-zoom.ui.h:15
+msgid "Sheets"
+msgstr "Blöð"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/doc-meta-data.ui.h:15
+msgid "Title:"
+msgstr "Titill:"
+
+# from: LibreOffice
+#: ../src/dialogs/doc-meta-data.ui.h:16
+msgid "Subject:"
+msgstr "Viðfangsefni:"
+
+# from: LibreOffice
+#: ../src/dialogs/doc-meta-data.ui.h:21
+msgid "Comments:"
+msgstr "Athugasemdir:"
+
+# from: GTK 3
+#: ../src/dialogs/doc-meta-data.ui.h:32
+msgid "Name: "
+msgstr "Nafn:"
+
+# from: GTK 3
+#: ../src/dialogs/doc-meta-data.ui.h:33
+msgid "Type: "
+msgstr "Tegund:"
+
+# from: GNOME Settings
+#: ../src/dialogs/doc-meta-data.ui.h:44
+msgid "A_utomatic"
+msgstr "Sjálfvirkt"
+
+# from: GNOME Settings
+#: ../src/dialogs/doc-meta-data.ui.h:45
+msgid "_Manual"
+msgstr "Handvirkt"
+
+# from: KDE Dolphin
+#. Group by Columns
+#: ../src/dialogs/exp-smoothing.ui.h:5 ../src/dialogs/moving-averages.ui.h:5
+msgctxt "groupby"
+msgid "C_olumns"
+msgstr "Dálkar"
+
+# from: Firefox
+#: ../src/dialogs/exp-smoothing.ui.h:22 ../src/dialogs/moving-averages.ui.h:22
+msgid "n"
+msgstr "n"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:3 ../src/wbc-gtk-actions.c:2134
+#: ../src/wbc-gtk-actions.c:2497
+msgid "_Row"
+msgstr "Röð"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:4 ../src/wbc-gtk-actions.c:2491
+msgid "_Column"
+msgstr "Dálkur"
+
+# from: GTK 3
+#: ../src/dialogs/fill-series.ui.h:5
+msgid "Type:"
+msgstr "Tegund:"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:6
+msgid "_Linear"
+msgstr "Línulegt"
+
+# from: KDE KIO
+#: ../src/dialogs/fill-series.ui.h:8
+msgid "_Date"
+msgstr "Dagsetning"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:9
+msgid "_Start value:"
+msgstr "Byrjunargildi:"
+
+# from: GNOME Settings
+#: ../src/dialogs/fill-series.ui.h:14
+msgid "D_ay"
+msgstr "Dagur"
+
+# from: GNOME Settings
+#: ../src/dialogs/fill-series.ui.h:16
+msgid "_Month"
+msgstr "Mánuður"
+
+# from: GNOME Settings
+#: ../src/dialogs/fill-series.ui.h:17
+msgid "_Year"
+msgstr "Ár"
+
+# from: KDE Frameworks
+#: ../src/dialogs/frequency.ui.h:10 ../src/dialogs/histogram.ui.h:10
+#: ../src/dialogs/kaplan-meier.ui.h:7 ../src/dialogs/mean-tests.ui.h:5
+#: ../src/dialogs/regression.ui.h:8 ../src/dialogs/sampling.ui.h:10
+#: ../src/dialogs/sign-test-two.ui.h:5
+msgid "_Input"
+msgstr "Inntak"
+
+# from: LibreOffice
+#: ../src/dialogs/frequency.ui.h:15
+msgid "C_ategories"
+msgstr "Flokkar"
+
+# from: GNOME Settings
+#: ../src/dialogs/frequency.ui.h:22 ../src/dialogs/histogram.ui.h:35
+#: ../src/dialogs/kaplan-meier.ui.h:17 ../src/dialogs/mean-tests.ui.h:23
+#: ../src/dialogs/regression.ui.h:14 ../src/dialogs/sampling.ui.h:24
+#: ../src/dialogs/sign-test-two.ui.h:12
+msgid "_Output"
+msgstr "Úttak"
+
+# from: KDE Frameworks
+#: ../src/dialogs/goto.ui.h:1
+msgid "Go To..."
+msgstr "Fara í…"
+
+# from: LibreOffice
+#: ../src/dialogs/goto.ui.h:3
+msgid "Columns:"
+msgstr "Dálkar:"
+
+# from: LibreOffice
+#: ../src/dialogs/hf-config.ui.h:12 ../src/dialogs/print.ui.h:21
+msgid "Page"
+msgstr "Síða"
+
+# from: GTK 3
+#: ../src/dialogs/hf-config.ui.h:14
+msgid "Pages"
+msgstr "Síður"
+
+# from: GTK 3
+#: ../src/dialogs/hf-config.ui.h:20
+msgid "Path"
+msgstr "Slóð"
+
+# from: GTK 3
+#: ../src/dialogs/hyperlink.ui.h:2
+msgid "T_ype:"
+msgstr "Tegund:"
+
+# from: LibreOffice
+#: ../src/dialogs/hyperlink.ui.h:5
+msgid "_Subject:"
+msgstr "Viðfangsefni:"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/hyperlink.ui.h:7
+msgid "_File:"
+msgstr "Skrá:"
+
+# from: LibreOffice
+#: ../src/dialogs/kaplan-meier.ui.h:6 ../src/print.c:1544
+msgid "to:"
+msgstr "til:"
+
+# from: KDE KIO
+#: ../src/dialogs/kaplan-meier.ui.h:16 ../src/dialogs/regression.ui.h:13
+#: ../src/dialogs/sampling.ui.h:23
+msgid "O_ptions"
+msgstr "Valkostir"
+
+# from: GTK 3
+#: ../src/dialogs/mean-tests.ui.h:14
+msgid "_Unknown"
+msgstr "Óþekkt"
+
+# from: KDE Frameworks
+#: ../src/dialogs/mean-tests.ui.h:22 ../src/dialogs/sign-test-two.ui.h:11
+msgid "_Test"
+msgstr "Prófa"
+
+# from: KDE Dolphin
+#: ../src/dialogs/moving-averages.ui.h:18
+msgid "3"
+msgstr "3"
+
+# from: KDE Frameworks
+#: ../src/dialogs/normality-tests.ui.h:17 ../src/dialogs/one-mean-test.ui.h:13
+#: ../src/dialogs/sign-test.ui.h:15 ../src/dialogs/variance-tests.ui.h:8
+msgid "Test"
+msgstr "Prófa"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:1
+msgid "Paste Special"
+msgstr "Sérstök líming"
+
+# from: KDE Frameworks
+#: ../src/dialogs/paste-special.ui.h:4 ../src/wbc-gtk-actions.c:2397
+#: ../src/wbc-gtk-actions.c:2485
+msgid "_All"
+msgstr "Allt"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:5
+msgid "Cont_ent"
+msgstr "Efni"
+
+# from: GNOME Settings
+#: ../src/dialogs/paste-special.ui.h:9
+msgid "_Formats"
+msgstr "Snið"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:11 ../src/wbc-gtk-actions.c:2408
+msgid "Co_mments"
+msgstr "Athugasemdir"
+
+# from: GTK 3
+#. Cell operation while paste
+#: ../src/dialogs/paste-special.ui.h:16
+msgctxt "operation"
+msgid "_None"
+msgstr "Ekkert"
+
+# from: GTK 3
+#: ../src/dialogs/paste-special.ui.h:17
+msgid "A_dd"
+msgstr "Bæta við"
+
+# from: GTK 3
+#. Region operation while paste
+#: ../src/dialogs/paste-special.ui.h:23
+msgctxt "operation"
+msgid "None"
+msgstr "Ekkert"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:1
+msgid "Page Setup"
+msgstr "Uppsetning síðu"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:6
+msgid "Top margin:"
+msgstr "Ofanspássía: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:8
+msgid "Left margin:"
+msgstr "Vinstri spássía: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:9
+msgid "Right margin:"
+msgstr "Hægri spássía: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:11
+msgid "Bottom margin:"
+msgstr "Neðri spássía: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:15
+msgid "_Horizontally"
+msgstr "Lárétt"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:16
+msgid "_Vertically"
+msgstr "Lóðrétt"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:17
+msgid "Portrait"
+msgstr "Lóðrétt"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:18
+msgid "Reverse portrait"
+msgstr "Öfugt lóðrétt"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:19
+msgid "Landscape"
+msgstr "Lárétt"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:20
+msgid "Reverse landscape"
+msgstr "Öfugt lárétt"
+
+# from: GNOME Settings
+#: ../src/dialogs/print.ui.h:31
+msgid "Scale"
+msgstr "Kvarða"
+
+# from: KDE Frameworks
+#: ../src/dialogs/print.ui.h:34
+msgid "Configure"
+msgstr "Grunnstilla"
+
+# from: Firefox
+#: ../src/dialogs/print.ui.h:46
+msgid "_Black and white"
+msgstr "Svart-hvítt"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:50
+msgid "Co_mments:"
+msgstr "Athugasemdir:"
+
+# from: KDE Dolphin
+#: ../src/dialogs/print.ui.h:56
+msgid "Apply _to:"
+msgstr "Nota á:"
+
+# from: LibreOffice
+#: ../src/dialogs/quit.ui.h:6
+msgid "_Discard All"
+msgstr "Henda öllu"
+
+# from: GTK 3
+#: ../src/dialogs/quit.ui.h:12
+msgid "Save"
+msgstr "Vista"
+
+# from: KDE Frameworks
+#: ../src/dialogs/quit.ui.h:13
+msgid "Save document"
+msgstr "Vista skjal"
+
+# from: GTK 3
+#: ../src/dialogs/quit.ui.h:15 ../src/dialogs/recent.ui.h:5
+msgid "Document"
+msgstr "Skjal"
+
+# from: GNOME Settings
+#: ../src/dialogs/recent.ui.h:6
+msgid "Last Used"
+msgstr "Síðast notað"
+
+# from: GNOME Settings
+#: ../src/dialogs/sampling.ui.h:20
+msgid "_Random"
+msgstr "Slembið"
+
+# from: KDE KIO
+#: ../src/dialogs/scenario-add.ui.h:4
+msgid "Comment:"
+msgstr "Athugasemd:"
+
+# from: Xfce xfwm4
+#: ../src/dialogs/scenario-manager.ui.h:3
+msgid "Show"
+msgstr "Birta"
+
+# from: KDE Frameworks
+#: ../src/dialogs/scenario-manager.ui.h:8 ../src/dialogs/workbook-attr.ui.h:5
+msgid "View"
+msgstr "Skoða"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:9
+msgid "_Query"
+msgstr "Fyrirspurn"
+
+# from: Xfce thunar
+#: ../src/dialogs/search-replace.ui.h:11
+msgid "Search & Replace"
+msgstr "Finna og skipta út"
+
+# from: GTK 3
+#: ../src/dialogs/search-replace.ui.h:12 ../src/dialogs/search.ui.h:1
+msgid "Search"
+msgstr "Leita"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:13
+msgid "_Search for"
+msgstr "Leita að"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:21
+msgid "Scope"
+msgstr "Umfang"
+
+# from: GTK 3
+#: ../src/dialogs/search-replace.ui.h:26
+msgid "Ra_nge"
+msgstr "Prentsvið"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:36 ../src/dialogs/search.ui.h:23
+msgid "_Comments"
+msgstr "Athugasemdir"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:41 ../src/dialogs/search.ui.h:40
+msgid "Re_gular expression"
+msgstr "Regluleg segð"
+
+# from: GTK 3
+#: ../src/dialogs/search-replace.ui.h:52 ../src/dialogs/search.ui.h:43
+#: ../templates/autoformat/autoformat.General.advanced.xml.in.h:1
+msgid "Advanced"
+msgstr "Ítarlegra"
+
+# from: LibreOffice
+#: ../src/dialogs/search.ui.h:6
+msgid "_Search for:"
+msgstr "Leita að:"
+
+# from: GTK 3
+#: ../src/dialogs/search.ui.h:15
+msgid "_Range"
+msgstr "Prentsvið"
+
+# from: GTK 3
+#: ../src/dialogs/search.ui.h:29
+msgid "Miscellaneous"
+msgstr "Ýmislegt"
+
+# from: LibreOffice
+#: ../src/dialogs/search.ui.h:42
+msgid "_Number"
+msgstr "Tala"
+
+# from: GTK 3
+#: ../src/dialogs/sheetobject-size.ui.h:9
+msgid "_Name:"
+msgstr "Nafn:"
+
+# from: LibreOffice
+#: ../src/dialogs/sheet-compare.ui.h:1
+msgid "Compare"
+msgstr "Bera saman"
+
+# from: GTK 3
+#: ../src/dialogs/sheet-order.ui.h:2 ../src/wbc-gtk-actions.c:2098
+#: ../src/wbc-gtk-actions.c:2280
+msgid "_Insert"
+msgstr "Setja inn"
+
+# from: KDE Dolphin
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:3
+msgctxt "sheetsize"
+msgid "Columns"
+msgstr "Dálkar"
+
+# from: LibreOffice
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:5
+msgctxt "sheetsize"
+msgid "Rows"
+msgstr "Raðir"
+
+# from: KDE Dolphin
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:5
+msgctxt "shuffle"
+msgid "_Columns"
+msgstr "Dálkar"
+
+# from: LibreOffice
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:7
+msgctxt "shuffle"
+msgid "_Rows"
+msgstr "Raðir"
+
+# from: LibreOffice
+#: ../src/dialogs/shuffle.ui.h:8
+msgid "_Area"
+msgstr "Flötur"
+
+# from: GNOME Settings
+#: ../src/dialogs/simulation.ui.h:18 ../src/tools/analysis-anova.c:460
+msgid "Summary"
+msgstr "Samantekt"
+
+# from: KDE KIO
+#: ../src/dialogs/so-button.ui.h:3 ../src/dialogs/so-checkbox.ui.h:3
+#: ../src/dialogs/so-frame.ui.h:2 ../src/dialogs/so-radiobutton.ui.h:3
+msgid "Label:"
+msgstr "Merking:"
+
+# from: KDE KIO
+#: ../src/dialogs/so-list.ui.h:5
+msgid "_Content:"
+msgstr "Innihald:"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/solver.ui.h:4 ../src/tools/gnm-solver.c:441
+#: ../src/tools/gnm-solver.c:467
+msgid "Int"
+msgstr "Int"
+
+# from: LibreOffice
+#: ../src/dialogs/solver.ui.h:14
+msgid "Parameters"
+msgstr "Færibreytur"
+
+# from: GNOME Settings
+#: ../src/dialogs/solver.ui.h:21
+msgid "Model"
+msgstr "Gerð"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:23
+msgid "_Type:"
+msgstr "Tegund:"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:25
+msgid "Re_place"
+msgstr "Skipta út"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:35
+msgid "P_rogram"
+msgstr "Forrit"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:40
+msgid "_Name: "
+msgstr "Nafn:"
+
+# from: LibreOffice
+#: ../src/dialogs/so-scrollbar.ui.h:6
+msgid "Increment:"
+msgstr "Vaxtarþrep:"
+
+# from: GTK 3
+#: ../src/dialogs/so-scrollbar.ui.h:8
+msgid "_Horizontal"
+msgstr "Lárétt"
+
+# from: GTK 3
+#: ../src/dialogs/so-scrollbar.ui.h:9
+msgid "_Vertical"
+msgstr "Lóðrétt"
+
+# from: LibreOffice
+#: ../src/dialogs/tabulate.ui.h:4
+msgid "Minimum"
+msgstr "Lágmark"
+
+# from: LibreOffice
+#: ../src/dialogs/tabulate.ui.h:5
+msgid "Maximum"
+msgstr "Hámark"
+
+# from: GTK 3
+#: ../src/dialogs/tabulate.ui.h:11
+msgid "_Visual"
+msgstr "Sjónrænt"
+
+# from: GTK 3
+#: ../src/dialogs/workbook-attr.ui.h:7
+msgid "Pa_ssword:"
+msgstr "Lykilorð:"
+
+# from: Xfce xfce4-settings
+#: ../src/func.c:1101
+msgid "Boolean"
+msgstr "Bólskt"
+
+# from: LibreOffice
+#: ../src/func.c:1105
+msgid "Area"
+msgstr "Flötur"
+
+# from: LibreOffice
+#. Missing values will be NULL.
+#: ../src/func.c:1112
+msgid "Any"
+msgstr "Hvernsemer"
+
+# from: GNOME Settings
+#: ../src/gnm-graph-window.c:172
+msgid "100%"
+msgstr "100%"
+
+# from: LibreOffice
+#: ../src/gnm-graph-window.c:174
+msgid "150%"
+msgstr "150%"
+
+# from: LibreOffice
+#: ../src/gnm-graph-window.c:175
+msgid "200%"
+msgstr "200%"
+
+# from: GTK 3
+#. xgettext: If possible try to use the same mnemonic for
+#. * Advanced and Simple
+#: ../src/gui-file.c:208 ../src/gui-file.c:338
+msgid "Advanc_ed"
+msgstr "Ítarlegra"
+
+# from: GTK 3
+#: ../src/gui-file.c:211
+msgid "Simpl_e"
+msgstr "Einfalt"
+
+# from: KDE KIO
+#: ../src/gui-file.c:365 ../src/gui-file.c:582
+msgid "All Files"
+msgstr "Allar skrár"
+
+# from: Xfce thunar
+#: ../src/gui-file.c:373
+msgid "Text Files"
+msgstr "Textaskrár"
+
+# from: LibreOffice
+#: ../src/gui-file.c:378 ../src/gui-file.c:587
+msgid "Spreadsheets"
+msgstr "Töflureiknisskjöl"
+
+# from: KDE KIO
+#: ../src/gui-file.c:402 ../src/gui-file.c:611
+msgid "File _type:"
+msgstr "Skráartegund:"
+
+# from: LibreOffice
+#: ../src/gui-file.c:649 ../src/gui-file.c:666
+msgid "Untitled"
+msgstr "Ónefnt"
+
+# from: KDE Frameworks
+#: ../src/gui-file.c:783
+msgid "Overwrite"
+msgstr "Skrifa yfir"
+
+# from: GTK 3
+#: ../src/gui-util.c:1058
+msgid "Question"
+msgstr "Spurning"
+
+# from: GTK 3
+#: ../src/gui-util.c:1063
+msgid "Warning"
+msgstr "Aðvörun"
+
+# from: GTK 3
+#: ../src/gui-util.h:150
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "Opna"
+
+# from: GTK 3
+#: ../src/gui-util.h:153
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "Vista"
+
+# from: GTK 3
+#: ../src/gui-util.h:156
+msgctxt "Stock label"
+msgid "Save _As"
+msgstr "Vista sem"
+
+# from: GTK 3
+#: ../src/gui-util.h:159
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "Hætta við"
+
+# from: GTK 3
+#: ../src/gui-util.h:162
+msgctxt "Stock label"
+msgid "_OK"
+msgstr "Í lagi"
+
+# from: GTK 3
+#: ../src/item-bar.c:858
+msgid "Width:"
+msgstr "Breidd:"
+
+# from: KDE Dolphin
+#: ../src/item-bar.c:858
+msgid "Height"
+msgstr "Hæð"
+
+# from: GTK 3
+#: ../src/item-cursor.c:819
+msgid "_Move"
+msgstr "Færa"
+
+# from: GTK 3
+#: ../src/item-cursor.c:822 ../src/sheet-control-gui.c:2247
+#: ../src/sheet-object.c:258 ../src/sheet-object.c:277
+#: ../src/wbc-gtk-actions.c:2080
+msgid "_Copy"
+msgstr "Afrita"
+
+# from: GTK 3
+#: ../src/item-cursor.c:843
+msgid "C_ancel"
+msgstr "Hætta við"
+
+# from: KDE Dolphin
+#: ../src/parser.y:1653
+msgid "Invalid expression"
+msgstr "Ógild regluleg segð"
+
+# from: Xfce thunar
+#: ../src/print-info.c:638
+msgid "File Name"
+msgstr "Skráarheiti"
+
+# from: GTK 3
+#: ../src/print-info.c:650
+msgid "Path "
+msgstr "Slóð"
+
+# from: KDE Dolphin
+#: ../src/print-info.c:666 ../src/widgets/gnm-fontbutton.c:464
+msgid "Title"
+msgstr "Titill"
+
+# from: GTK 3
+#: ../src/print.c:1331
+msgid "Preparing to print"
+msgstr "Undirbý prentun"
+
+# from: LibreOffice
+#: ../src/print.c:1518
+msgid "Current _selection only"
+msgstr "Eingöngu núverandi val"
+
+# from: LibreOffice
+#: ../src/print.c:1533
+msgid "from:"
+msgstr "frá:"
+
+# from: GTK 3
+#: ../src/print.c:1891
+msgid "Print to File"
+msgstr "Prenta í skrá"
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2245 ../src/sheet-object.c:276
+#: ../src/wbc-gtk-actions.c:2256
+msgid "Cu_t"
+msgstr "Klippa"
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2249 ../src/wbc-gtk-actions.c:2263
+msgid "_Paste"
+msgstr "Líma"
+
+# from: LibreOffice
+#: ../src/sheet-control-gui.c:2251
+msgid "Paste _Special"
+msgstr "Sérstök líming"
+
+# from: LibreOffice
+#: ../src/sheet-control-gui.c:2286
+msgid "Edit Co_mment..."
+msgstr "Breyta athugasemd..."
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2319
+msgid "Up"
+msgstr "Upp"
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2322
+msgid "Down"
+msgstr "Niður"
+
+# from: KDE KIO
+#: ../src/sheet-control-gui.c:2347 ../src/sheet-control-gui.c:2355
+#: ../src/wbc-gtk-actions.c:2825 ../src/wbc-gtk-actions.c:2859
+msgid "_Hide"
+msgstr "Fela"
+
+# from: KDE Dolphin
+#: ../src/sheet-control-gui.c:2348 ../src/sheet-control-gui.c:2356
+#: ../src/wbc-gtk-actions.c:2832 ../src/wbc-gtk-actions.c:2866
+msgid "_Unhide"
+msgstr "Hætta að fela"
+
+# from: GTK 3
+#: ../src/sheet-object.c:278 ../src/wbc-gtk-actions.c:2066
+msgid "_Delete"
+msgstr "Eyða"
+
+# from: GTK 3
+#: ../src/sheet-object.c:280 ../src/wbc-gtk-actions.c:2029
+msgid "Print"
+msgstr "Prenta"
+
+# from: LibreOffice
+#: ../src/sheet-object-component.c:191
+msgid "Save as"
+msgstr "Vista sem"
+
+# from: GTK 3
+#: ../src/sheet-object-graph.c:399
+msgid "Open in _New Window"
+msgstr "Opna í nýjum glugga"
+
+# from: KDE Dolphin
+#. Translators: Series as "Columns"
+#: ../src/sheet-object-graph.c:769
+msgctxt "graph"
+msgid "Columns"
+msgstr "Dálkar"
+
+# from: LibreOffice
+#. Translators: Series as "Rows"
+#: ../src/sheet-object-graph.c:771
+msgctxt "graph"
+msgid "Rows"
+msgstr "Raðir"
+
+# from: LibreOffice
+#: ../src/sheet-object-widget.c:402 ../src/wbc-gtk-actions.c:3319
+msgid "Frame"
+msgstr "Rammi"
+
+# from: LibreOffice
+#: ../src/sheet-object-widget.c:898 ../src/wbc-gtk-actions.c:3385
+#: ../templates/autoformat/autoformat.3D.button.xml.in.h:1
+msgid "Button"
+msgstr "Hnappur"
+
+# from: GTK 3
+#: ../src/sheet-view.c:419
+msgid "Copy"
+msgstr "Afrita"
+
+# from: GTK 3
+#: ../src/sheet-view.c:444 ../src/sheet-view.c:447
+msgid "Cut"
+msgstr "Klippa"
+
+# from: LibreOffice
+#: ../src/sheet.c:5365
+msgid "Insert Columns"
+msgstr "Setja inn dálka"
+
+# from: LibreOffice
+#: ../src/sheet.c:5401
+msgid "Insert Rows"
+msgstr "Setja inn raðir"
+
+# from: LibreOffice
+#: ../src/sheet.c:5419
+msgid "Delete Rows"
+msgstr "Eyða röðum"
+
+# from: LibreOffice
+#: ../src/tools/analysis-tools.c:4058
+msgid "Point"
+msgstr "Punktar"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1163
+msgid "Timeout"
+msgstr "Tímamörk"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1657
+msgid "Target"
+msgstr "Útkoma"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1661
+msgid "Status"
+msgstr "Staða"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1674
+msgid "Minimize"
+msgstr "Lágmarka"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1677
+msgid "Maximize"
+msgstr "Hámarka"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1747
+msgid "Condition"
+msgstr "Skilyrði"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1946
+msgid "Program"
+msgstr "Forrit"
+
+# from: GTK 3
+#: ../src/tools/simulation.c:249
+msgid "Mode"
+msgstr "Hamur"
+
+# from: GTK 3
+#: ../src/tools/simulation.c:254
+msgid "Range"
+msgstr "Prentsvið"
+
+# from: GTK 3
+#: ../src/tools/simulation.c:255 ../src/wbc-gtk.c:4061
+msgid "Count"
+msgstr "Fjöldi"
+
+# from: Firefox
+#: ../src/tools/simulation.c:340
+msgid "Report"
+msgstr "Tilkynna"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:1243
+msgid "Sort"
+msgstr "Raða"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:1971
+msgid "_File"
+msgstr "Skrá"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:1980
+msgid "_New"
+msgstr "Nýtt"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:2017
+msgid "Page Set_up..."
+msgstr "Uppsetning síðu…"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2023
+msgid "Print Pre_view"
+msgstr "Forskoðun prentunar"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2024
+msgid "Print preview"
+msgstr "Forskoðun prentunar"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2044
+msgid "_Close"
+msgstr "Loka"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2051
+msgid "_Quit"
+msgstr "Hætta"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2058
+msgid "_Edit"
+msgstr "Breyta"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2062
+msgid "C_lear"
+msgstr "Hreinsa"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2069
+msgid "_Modify"
+msgstr "Breyta"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2075
+msgid "_Select"
+msgstr "Velja"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2088
+msgid "_View"
+msgstr "Skoða"
+
+# from: GNOME Shell
+#: ../src/wbc-gtk-actions.c:2091
+msgid "_Windows"
+msgstr "Gluggar"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:2094
+msgid "_Toolbars"
+msgstr "Verkfærastikur"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2102
+msgid "_Object"
+msgstr "Hlutur"
+
+# from: KDE KIO
+#: ../src/wbc-gtk-actions.c:2105
+msgid "S_pecial"
+msgstr "Sérstök skrá"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2119
+msgid "F_ormat"
+msgstr "Sníða"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2125
+msgid "_Text"
+msgstr "Texti"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2128 ../src/wbc-gtk-actions.c:3646
+msgid "_Underline"
+msgstr "Undirstrika"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2131
+msgid "C_olumn"
+msgstr "Dálkur"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2141
+msgid "_Tools"
+msgstr "Verkfæri"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2148
+msgid "_Statistics"
+msgstr "Tölfræði"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2188
+msgid "_Data"
+msgstr "Gögn"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2191
+msgid "_Filter"
+msgstr "Sía"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2194
+msgid "F_ill"
+msgstr "Fylla"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2213
+msgid "_Help"
+msgstr "Hjálp"
+
+# from: Xfce thunar
+#: ../src/wbc-gtk-actions.c:2218 ../src/wbc-gtk-actions.c:2414
+msgid "_Contents"
+msgstr "Innihald"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2225
+msgid "_Functions"
+msgstr "Föll"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2246
+msgid "_About"
+msgstr "Um hugbúnaðinn"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2301
+msgid "_Remove"
+msgstr "Fjarlægja"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2306
+msgid "Re_name..."
+msgstr "Endurnefna…"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2343
+msgid "F_ull Screen"
+msgstr "Skjáfylli"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2446 ../src/wbc-gtk-actions.c:2685
+msgid "_Rows"
+msgstr "Raðir"
+
+# from: KDE Dolphin
+#: ../src/wbc-gtk-actions.c:2453 ../src/wbc-gtk-actions.c:2678
+msgid "_Columns"
+msgstr "Dálkar"
+
+# from: Xfce xfce4-settings
+#: ../src/wbc-gtk-actions.c:2504
+msgid "Arra_y"
+msgstr "Fylki"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2571
+msgid "Repeat"
+msgstr "Endurtaka"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2607
+msgid "S_earch..."
+msgstr "Leita…"
+
+# from: Xfce thunar
+#: ../src/wbc-gtk-actions.c:2629
+msgid "Preferences..."
+msgstr "Eiginleikar..."
+
+# from: KDE Frameworks
+#. dubious
+#: ../src/wbc-gtk-actions.c:2642
+msgid "_Zoom..."
+msgstr "Aðdráttur…"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2648
+msgid "Zoom _In"
+msgstr "Renna að"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2655
+msgid "Zoom _Out"
+msgstr "Renna frá"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2698
+msgid "_New..."
+msgstr "Nýtt…"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2704
+msgid "_From File..."
+msgstr "Úr skrá..."
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2786
+msgid "_Format..."
+msgstr "Snið..."
+
+# from: KDE KIO
+#: ../src/wbc-gtk-actions.c:2923
+msgid "_Add..."
+msgstr "Bæta við..."
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3278
+msgid "_Refresh"
+msgstr "Endurlesa"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3291 ../src/wbc-gtk.c:4057
+#: ../src/workbook-view.c:855
+msgid "Sum"
+msgstr "Summa"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3331
+msgid "Scrollbar"
+msgstr "Skrunslá"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3349
+#: ../templates/autoformat/autoformat.3D.list.xml.in.h:1
+msgid "List"
+msgstr "Listi"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3355
+msgid "Combo Box"
+msgstr "Fjölvalsreitur"
+
+# from: Xfce xfce4-panel
+#: ../src/wbc-gtk-actions.c:3367
+msgid "Arrow"
+msgstr "Ör"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3373
+msgid "Rectangle"
+msgstr "Rétthyrningur"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3379
+msgid "Ellipse"
+msgstr "Sporbaugur"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3423
+msgid "Currency"
+msgstr "Gjaldmiðill"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3442
+msgid "Scientific"
+msgstr "Vísindalegt"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3578
+msgid "_Center"
+msgstr "Miðja"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3630
+msgid "_Bold"
+msgstr "Feitletrað"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3638
+msgid "_Italic"
+msgstr "Skáletrað"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3675
+msgid "_Strikethrough"
+msgstr "Strika í gegnum"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3683
+msgid "Su_perscript"
+msgstr "Háletur"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3685
+msgid "Superscript"
+msgstr "Háletur"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3691
+msgid "Subscrip_t"
+msgstr "Lágletur"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3693
+msgid "Subscript"
+msgstr "Lágletur"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3740 ../src/wbc-gtk-actions.c:3741
+msgid "Horizontal Alignment"
+msgstr "Lárétt jöfnun"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3751 ../src/wbc-gtk-actions.c:3752
+msgid "Vertical Alignment"
+msgstr "Lóðrétt jöfnun"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3969 ../src/wbc-gtk-actions.c:3970
+msgid "Borders"
+msgstr "Spássíur"
+
+# from: KDE Dolphin
+#: ../src/wbc-gtk-actions.c:4125
+msgid "_Zoom"
+msgstr "Aðdráttur"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:519
+msgid "Remove"
+msgstr "Fjarlægja"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:520
+msgid "Rename"
+msgstr "Endurnefna"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:522
+msgid "Select"
+msgstr "Velja"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:1744
+msgid "_Redo"
+msgstr "Endurtaka"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:1745
+msgid "_Undo"
+msgstr "Afturkalla"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:1790
+msgid "Discard"
+msgstr "Henda"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:2909 ../src/wbc-gtk.c:2916
+msgid "_Discard"
+msgstr "Henda"
+
+# from: LibreOffice
+#: ../src/wbc-gtk.c:2914 ../src/wbc-gtk.c:2929
+msgid "_Accept"
+msgstr "Samþykkja"
+
+# from: KDE KIO
+#: ../src/wbc-gtk.c:3618
+msgid "Hide"
+msgstr "Fela"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:4237
+msgid "Open %s"
+msgstr "Opna %s"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:372 ../src/widgets/gnm-fontbutton.c:482
+msgid "Sans 12"
+msgstr "Sans 12"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:466 ../src/widgets/gnm-fontbutton.c:593
+msgid "Pick a Font"
+msgstr "Veldu leturgerð"
+
+# from: GNOME Settings
+#: ../src/widgets/gnm-text-view.c:323
+msgid "Thin"
+msgstr "Mjótt"
+
+# from: LibreOffice
+#: ../src/widgets/gnm-text-view.c:325
+msgid "Light"
+msgstr "Létt"
+
+# from: GTK 3
+#: ../src/widgets/gnm-text-view.c:327
+msgid "Medium"
+msgstr "Miðlungs"
+
+# from: LibreOffice
+#: ../src/widgets/gnm-text-view.c:328
+msgid "Semibold"
+msgstr "Næstum-feitletrað"
+
+# from: GTK 3
+#: ../src/workbook-cmd-format.c:96
+msgid "Increase Indent"
+msgstr "Auka inndrátt"
+
+# from: GTK 3
+#: ../src/workbook-cmd-format.c:113
+msgid "Decrease Indent"
+msgstr "Minnka inndrátt"
+
+# from: GTK 3
+#: ../src/workbook-control.c:360
+msgid "Address"
+msgstr "Vistfang"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Classical.simple.xml.in.h:1
+#: ../templates/autoformat/autoformat.Financial.basic.xml.in.h:1
+#: ../templates/autoformat/autoformat.List.simple.xml.in.h:1
+msgid "Simple"
+msgstr "Einfalt"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Colourful.black.xml.in.h:1
+msgid "Black"
+msgstr "Svart"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Colourful.blue.xml.in.h:1
+msgid "Blue"
+msgstr "Blátt"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Colourful.orange.xml.in.h:1
+msgid "Orange"
+msgstr "Appelsínugult"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.Financial.modern.xml.in.h:1
+msgid "Modern"
+msgstr "Nútímalegt"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Financial.purple.xml.in.h:1
+msgid "Purple"
+msgstr "Fjólublátt"
+
+# from: Xfce thunar
+#: ../templates/autoformat/autoformat.General.basic.xml.in.h:1
+#: ../templates/autoformat/autoformat.List.basic.xml.in.h:1
+msgid "Basic"
+msgstr "Einfalt"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.General.empty.xml.in.h:1
+msgid "Empty"
+msgstr "Tómt"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.General.table.xml.in.h:1
+msgid "Table"
+msgstr "Tafla"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.List.green.xml.in.h:1
+msgid "Green"
+msgstr "Grænt"

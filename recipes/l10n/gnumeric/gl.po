@@ -1,0 +1,945 @@
+# gnumeric in gl: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: gl\n"
+
+# from: Geany
+#: ../plugins/excel/ms-excel-util.c:698
+#: ../plugins/openoffice/openoffice-read.c:6197 ../src/print-info.c:674
+msgid "TAB"
+msgstr "TAB"
+
+# from: GLib
+#: ../plugins/excel/ms-excel-util.c:704
+#: ../plugins/openoffice/openoffice-read.c:6275
+#: ../plugins/openoffice/openoffice-read.c:6280 ../src/print-info.c:680
+msgid "PATH"
+msgstr "CAMIÑO"
+
+# from: AbiWord
+#: ../src/application.c:303
+msgid "Cut Object"
+msgstr "Cortar o obxecto"
+
+# from: KDE KIO
+#: ../src/commands.c:2158 ../src/dialogs/dialog-preferences.c:1224
+msgid "Sorting"
+msgstr "Ordenación"
+
+# from: Geany
+#: ../src/dialogs/dialog-about.c:60
+msgid "Features"
+msgstr "Características"
+
+# from: GTK 3
+#. xgettext: This refers to a "none underline"
+#: ../src/dialogs/dialog-cell-format.c:71
+#: ../src/dialogs/dialog-cell-format.c:867
+msgctxt "underline"
+msgid "None"
+msgstr "Ningún"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-cell-format.c:72
+#: ../src/dialogs/dialog-cell-format.c:868
+msgctxt "underline"
+msgid "Single"
+msgstr "Sinxelo"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-cell-format.c:73
+#: ../src/dialogs/dialog-cell-format.c:869
+msgctxt "underline"
+msgid "Double"
+msgstr "Dobre"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-cell-format.c:1726 ../src/dialogs/data-slicer.ui.h:2
+msgid "Source"
+msgstr "Orixe"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-data-slicer.c:140
+msgid "Filter"
+msgstr "Filtrar"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "TRUE"
+msgstr "TRUE"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "FALSE"
+msgstr "FALSE"
+
+# from: KDE Frameworks
+#. Not translated
+#: ../src/dialogs/dialog-function-select.c:823
+msgid "See also: "
+msgstr "Consulte tamén:"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-password.c:59
+msgid "Password:"
+msgstr "Contrasinal:"
+
+# from: Geany
+#: ../src/dialogs/dialog-plugin-manager.c:267
+msgid "Select Directory"
+msgstr "Seleccionar directorio"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:273 ../src/gui-file.c:784
+msgid "Cancel"
+msgstr "Cancelar"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:274
+msgid "Add"
+msgstr "Engadir"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-preferences.c:1161
+msgid "Correct _TWo INitial CApitals"
+msgstr "Corrixir DÚas MAiúsculas INiciais"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-random-generator.c:108
+#: ../src/dialogs/search-replace.ui.h:28 ../src/dialogs/search.ui.h:17
+#: ../src/widgets/gnm-text-view.c:326
+msgid "Normal"
+msgstr "Normal"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-random-generator.c:130
+msgid "F"
+msgstr "V"
+
+# from: GTK 3
+#.
+#. * xgettext: This is a time format for
+#. * g_date_time_format used in locales that use a
+#. * 24 hour clock.  You probably do not need to change
+#. * this.  The default will show things like "09:50"
+#. * and "21:50".
+#.
+#: ../src/dialogs/dialog-recent.c:205
+msgid "%H:%M"
+msgstr "%H:%M"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-sheet-compare.c:205
+msgid "Font color"
+msgstr "Cor do tipo de letra"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:210 ../src/wbc-gtk-actions.c:3677
+msgid "Strikethrough"
+msgstr "Riscar"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:212
+#: ../src/dialogs/dialog-sheet-compare.c:266
+msgid "Size"
+msgstr "Tamaño"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:214 ../src/dialogs/data-slicer.ui.h:7
+#: ../src/dialogs/dialog-stf.ui.h:60
+msgid "Format"
+msgstr "Formato"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:218
+msgid "Indentation"
+msgstr "Sangría"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:219
+msgid "Rotation"
+msgstr "Rotación"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-sheet-compare.c:224
+msgid "Locked"
+msgstr "Bloqueado"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:225
+msgid "Hidden"
+msgstr "Oculto"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-sheet-compare.c:228
+msgid "Hyperlink"
+msgstr "Ligazón"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-sheet-compare.c:255
+msgid "Cells"
+msgstr "Celas"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:256
+msgid "Formatting"
+msgstr "Formato"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:263
+msgid "Various"
+msgstr "Varios"
+
+# from: Firefox
+#: ../src/dialogs/dialog-sheet-compare.c:272
+msgid "Added"
+msgstr "Engadido"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:274
+msgid "Changed"
+msgstr "Modificado"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "Yes"
+msgstr "Si"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "No"
+msgstr "Non"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:380
+#: ../src/dialogs/dialog-sheet-compare.c:395
+msgid "Center"
+msgstr "Centro"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:381
+msgid "Fill"
+msgstr "Encher"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-sheet-compare.c:382
+#: ../src/dialogs/dialog-sheet-compare.c:396 ../src/wbc-gtk-actions.c:3716
+msgid "Justify"
+msgstr "Xustificar"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:384
+#: ../src/dialogs/dialog-sheet-compare.c:397 ../src/wbc-gtk-actions.c:3705
+msgid "Distributed"
+msgstr "Distribuído"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-sheet-compare.c:403 ../src/widgets/gnm-text-view.c:282
+msgid "Single"
+msgstr "Sinxelo"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-sheet-compare.c:403 ../src/widgets/gnm-text-view.c:283
+msgid "Double"
+msgstr "Dobre"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:526
+msgid "Unavailable"
+msgstr "Non dispoñíbel"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-sheet-compare.c:531
+msgid "%d pixel"
+msgid_plural "%d pixels"
+msgstr[0] "%d píxel"
+msgstr[1] "%d píxeles"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:721
+#: ../src/dialogs/search-replace.ui.h:6
+msgid "Location"
+msgstr "Localización"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:740
+msgid "New"
+msgstr "Novo"
+
+# from: GTK 3
+#. xgettext : "Lock" is short for locked.  Keep this short.
+#: ../src/dialogs/dialog-sheet-order.c:706
+msgid "Lock"
+msgstr "Bloquear"
+
+# from: LibreOffice
+#. Translators: Table header for column with number of "Rows"
+#: ../src/dialogs/dialog-sheet-order.c:742
+msgctxt "sheetlist"
+msgid "Rows"
+msgstr "Filas"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-solver.c:552 ../src/tools/gnm-solver.c:1688
+msgid "Optimal"
+msgstr "Ideal"
+
+# from: LibreOffice
+#. Group by Rows
+#: ../src/dialogs/anova-one.ui.h:7 ../src/dialogs/chi-squared.ui.h:7
+#: ../src/dialogs/correlation.ui.h:8 ../src/dialogs/covariance.ui.h:8
+#: ../src/dialogs/descriptive-stats.ui.h:8 ../src/dialogs/exp-smoothing.ui.h:7
+#: ../src/dialogs/fourier-analysis.ui.h:7 ../src/dialogs/frequency.ui.h:8
+#: ../src/dialogs/histogram.ui.h:8 ../src/dialogs/moving-averages.ui.h:7
+#: ../src/dialogs/normality-tests.ui.h:8 ../src/dialogs/one-mean-test.ui.h:7
+#: ../src/dialogs/principal-components.ui.h:8 ../src/dialogs/rank.ui.h:8
+#: ../src/dialogs/sampling.ui.h:8 ../src/dialogs/sign-test.ui.h:7
+msgctxt "groupby"
+msgid "_Rows"
+msgstr "Filas"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/autofilter-top10.ui.h:5
+msgid "Items"
+msgstr "Elementos"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:15
+msgid "Preview"
+msgstr "Vista previa"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/cell-format-cond.ui.h:2
+msgid "E_xpand"
+msgstr "Expandir"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:13
+msgid "_Edit Style"
+msgstr "Editar estilo"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:28
+msgid "D_istributed"
+msgstr "Distribuído"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:33
+msgid "_Distributed"
+msgstr "Distribuído"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:48
+msgid "Outline"
+msgstr "Contorno"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:50
+msgid "Inside"
+msgstr "Dentro"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:91
+msgid "_Lock"
+msgstr "Bloquear"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-sort.ui.h:4
+msgid "Locale:"
+msgstr "Configuración local:"
+
+# from: LibreOffice
+#. Group Rows
+#: ../src/dialogs/colrow.ui.h:5
+msgctxt "group"
+msgid "_Rows"
+msgstr "Filas"
+
+# from: Geany
+#: ../src/dialogs/data-slicer.ui.h:3
+msgid "_Format"
+msgstr "Formato"
+
+# from: GTK 3
+#: ../src/dialogs/data-slicer.ui.h:6
+msgid "_Layout"
+msgstr "Disposición"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:8
+msgid "Tab"
+msgstr "Tab"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:18
+msgid "Escape"
+msgstr "Escape"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf-export.ui.h:21
+msgid "Preserve"
+msgstr "Preservar"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.ui.h:39
+msgid "_Locale"
+msgstr "Configuración rexional"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-stf-export.ui.h:41
+msgid "_Format:"
+msgstr "Formato:"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:9
+msgid "F_inish"
+msgstr "Rematar"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf.ui.h:11
+msgid "Encoding:"
+msgstr "Codificación:"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf.ui.h:14
+msgid "_Unix (LF)"
+msgstr "Unix (LF)"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf.ui.h:32
+msgid "Main"
+msgstr "Principal"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:35
+msgid "_Space"
+msgstr "Espazo"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:36
+msgid "_Tab"
+msgstr "Tab"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf.ui.h:57
+msgid "Fixed"
+msgstr "Fixo"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-zoom.ui.h:1 ../src/wbc-gtk-actions.c:4127
+#: ../src/wbc-gtk-actions.c:4146
+msgid "Zoom"
+msgstr "Ampliar"
+
+# from: AbiWord
+#: ../src/dialogs/doc-meta-data.ui.h:16
+msgid "Subject:"
+msgstr "Asunto:"
+
+# from: GNOME Settings
+#: ../src/dialogs/doc-meta-data.ui.h:45
+msgid "_Manual"
+msgstr "Manual"
+
+# from: Firefox
+#: ../src/dialogs/exp-smoothing.ui.h:22 ../src/dialogs/moving-averages.ui.h:22
+msgid "n"
+msgstr "n"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:6
+msgid "_Linear"
+msgstr "Linear"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:9
+msgid "_Start value:"
+msgstr "Valor inicial:"
+
+# from: LibreOffice
+#: ../src/dialogs/kaplan-meier.ui.h:6 ../src/print.c:1544
+msgid "to:"
+msgstr "para:"
+
+# from: GTK 3
+#: ../src/dialogs/mean-tests.ui.h:14
+msgid "_Unknown"
+msgstr "Descoñecido"
+
+# from: KDE Frameworks
+#: ../src/dialogs/mean-tests.ui.h:22 ../src/dialogs/sign-test-two.ui.h:11
+msgid "_Test"
+msgstr "Probar"
+
+# from: AbiWord
+#. start sub menu
+#: ../src/dialogs/merge.ui.h:2 ../src/sheet-control-gui.c:2334
+msgid "_Merge"
+msgstr "Combinar"
+
+# from: KDE Frameworks
+#: ../src/dialogs/normality-tests.ui.h:17 ../src/dialogs/one-mean-test.ui.h:13
+#: ../src/dialogs/sign-test.ui.h:15 ../src/dialogs/variance-tests.ui.h:8
+msgid "Test"
+msgstr "Probar"
+
+# from: Xfce thunar
+#: ../src/dialogs/paste-special.ui.h:2
+msgid "Paste _Link"
+msgstr "Pegar ligazón"
+
+# from: GTK 3
+#. Cell operation while paste
+#: ../src/dialogs/paste-special.ui.h:16
+msgctxt "operation"
+msgid "_None"
+msgstr "Ningún"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:18
+msgid "Reverse portrait"
+msgstr "Retrato invertido"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:20
+msgid "Reverse landscape"
+msgstr "Paisaxe invertido"
+
+# from: AbiWord
+#: ../src/dialogs/print.ui.h:31
+msgid "Scale"
+msgstr "Escala"
+
+# from: AbiWord
+#: ../src/dialogs/print.ui.h:33
+msgid "_Footer:"
+msgstr "Pé:"
+
+# from: GNOME Settings
+#: ../src/dialogs/recent.ui.h:6
+msgid "Last Used"
+msgstr "Último uso"
+
+# from: AbiWord
+#: ../src/dialogs/sampling.ui.h:15
+msgid "Offset:"
+msgstr "Desprazamento:"
+
+# from: GNOME Settings
+#: ../src/dialogs/sampling.ui.h:20
+msgid "_Random"
+msgstr "Aleatorio"
+
+# from: AbiWord
+#: ../src/dialogs/scenario-manager.ui.h:3
+msgid "Show"
+msgstr "Amosar"
+
+# from: Geany
+#: ../src/dialogs/scenario-manager.ui.h:8 ../src/dialogs/workbook-attr.ui.h:5
+msgid "View"
+msgstr "Ver"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:9
+msgid "_Query"
+msgstr "Consulta"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:21
+msgid "Scope"
+msgstr "Ámbito"
+
+# from: GTK 3
+#: ../src/dialogs/search-replace.ui.h:26
+msgid "Ra_nge"
+msgstr "Rango"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:41 ../src/dialogs/search.ui.h:40
+msgid "Re_gular expression"
+msgstr "Expresión regular"
+
+# from: GTK 3
+#: ../src/dialogs/search.ui.h:15
+msgid "_Range"
+msgstr "Rango"
+
+# from: AbiWord
+#: ../src/dialogs/search.ui.h:27
+msgid "_Results"
+msgstr "Resultados"
+
+# from: GTK 3
+#: ../src/dialogs/search.ui.h:29
+msgid "Miscellaneous"
+msgstr "Miscelánea"
+
+# from: AbiWord
+#: ../src/dialogs/sheet-compare.ui.h:1
+msgid "Compare"
+msgstr "Comparar"
+
+# from: AbiWord
+#: ../src/dialogs/sheet-compare.ui.h:7 ../src/dialogs/solver.ui.h:46
+msgid "Results"
+msgstr "Resultados"
+
+# from: LibreOffice
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:5
+msgctxt "sheetsize"
+msgid "Rows"
+msgstr "Filas"
+
+# from: LibreOffice
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:7
+msgctxt "shuffle"
+msgid "_Rows"
+msgstr "Filas"
+
+# from: AbiWord
+#: ../src/dialogs/so-list.ui.h:1
+msgid "List Properties"
+msgstr "Propiedades de listas"
+
+# from: LibreOffice
+#: ../src/dialogs/so-list.ui.h:2
+msgid "_Link:"
+msgstr "Ligazón:"
+
+# from: AbiWord
+#: ../src/dialogs/so-list.ui.h:5
+msgid "_Content:"
+msgstr "Contido:"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/solver.ui.h:4 ../src/tools/gnm-solver.c:441
+#: ../src/tools/gnm-solver.c:467
+msgid "Int"
+msgstr "Enteiro"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:35
+msgid "P_rogram"
+msgstr "Programa"
+
+# from: GTK 3
+#: ../src/dialogs/tabulate.ui.h:11
+msgid "_Visual"
+msgstr "Visual"
+
+# from: GTK 3
+#: ../src/gui-file.c:211
+msgid "Simpl_e"
+msgstr "Simple"
+
+# from: LibreOffice
+#: ../src/gui-file.c:649 ../src/gui-file.c:666
+msgid "Untitled"
+msgstr "Sen título"
+
+# from: AbiWord
+#: ../src/gui-file.c:698
+msgid "The given file extension does not match the chosen file type. Do you want to use this name anyway?"
+msgstr "O ficheiro de extensión dado non coincide co tipo de ficheiro escollido. Quere usar este nome igualmente?"
+
+# from: AbiWord
+#: ../src/gui-file.c:783
+msgid "Overwrite"
+msgstr "Sobrescribir"
+
+# from: GTK 3
+#: ../src/gui-util.c:1058
+msgid "Question"
+msgstr "Pregunta"
+
+# from: GTK 3
+#: ../src/gui-util.c:1063
+msgid "Warning"
+msgstr "Aviso"
+
+# from: GTK 3
+#: ../src/gui-util.h:150
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "Abrir"
+
+# from: GTK 3
+#: ../src/gui-util.h:153
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "Gardar"
+
+# from: GTK 3
+#: ../src/gui-util.h:156
+msgctxt "Stock label"
+msgid "Save _As"
+msgstr "Gardar como"
+
+# from: GTK 3
+#: ../src/gui-util.h:159
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "Cancelar"
+
+# from: GTK 3
+#: ../src/gui-util.h:162
+msgctxt "Stock label"
+msgid "_OK"
+msgstr "Aceptar"
+
+# from: AbiWord
+#: ../src/print-info.c:666 ../src/widgets/gnm-fontbutton.c:464
+msgid "Title"
+msgstr "Título"
+
+# from: GTK 3
+#: ../src/print.c:1331
+msgid "Preparing to print"
+msgstr "Preparándose para imprimir"
+
+# from: LibreOffice
+#: ../src/print.c:1518
+msgid "Current _selection only"
+msgstr "Só a selección actual"
+
+# from: LibreOffice
+#: ../src/sheet-control-gui.c:2251
+msgid "Paste _Special"
+msgstr "Pegado especial"
+
+# from: LibreOffice
+#: ../src/sheet-control-gui.c:2286
+msgid "Edit Co_mment..."
+msgstr "Editar comentario..."
+
+# from: AbiWord
+#: ../src/sheet-merge.c:78 ../src/wbc-gtk-actions.c:3399
+msgid "Merge"
+msgstr "Combinar"
+
+# from: GTK 3
+#: ../src/sheet-object.c:280 ../src/wbc-gtk-actions.c:2029
+msgid "Print"
+msgstr "Imprimir"
+
+# from: GTK 3
+#: ../src/sheet-object-graph.c:399
+msgid "Open in _New Window"
+msgstr "Abrir nunha nova xanela"
+
+# from: LibreOffice
+#. Translators: Series as "Rows"
+#: ../src/sheet-object-graph.c:771
+msgctxt "graph"
+msgid "Rows"
+msgstr "Filas"
+
+# from: LibreOffice
+#: ../src/sheet-object-widget.c:402 ../src/wbc-gtk-actions.c:3319
+msgid "Frame"
+msgstr "Marco"
+
+# from: AbiWord
+#: ../src/tools/analysis-tools.c:1365 ../src/tools/analysis-tools.c:1368
+msgid "Sample"
+msgstr "Mostra"
+
+# from: LibreOffice
+#: ../src/tools/analysis-tools.c:4058
+msgid "Point"
+msgstr "Punto"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1657
+msgid "Target"
+msgstr "Obxectivo"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1946
+msgid "Program"
+msgstr "Programa"
+
+# from: GTK 3
+#: ../src/tools/simulation.c:255 ../src/wbc-gtk.c:4061
+msgid "Count"
+msgstr "Contía"
+
+# from: Firefox
+#: ../src/tools/simulation.c:340
+msgid "Report"
+msgstr "Informar"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:1976
+msgid "New From Template"
+msgstr "Novo con modelo"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:1980
+msgid "_New"
+msgstr "Novo"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:2017
+msgid "Page Set_up..."
+msgstr "Configuración da páxina…"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2023
+msgid "Print Pre_view"
+msgstr "Previsualización da impresión"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2044
+msgid "_Close"
+msgstr "Pechar"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2051
+msgid "_Quit"
+msgstr "Saír"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2148
+msgid "_Statistics"
+msgstr "Estatísticas"
+
+# from: Xfce thunar
+#: ../src/wbc-gtk-actions.c:2265
+msgid "Paste the clipboard"
+msgstr "Pegar do portapapeis"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2306
+msgid "Re_name..."
+msgstr "Renomear…"
+
+# from: AbiWord
+#: ../src/wbc-gtk-actions.c:2343
+msgid "F_ull Screen"
+msgstr "Pantalla completa"
+
+# from: Debian apt
+#: ../src/wbc-gtk-actions.c:2510
+msgid "_Depends"
+msgstr "Depende"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2607
+msgid "S_earch..."
+msgstr "Buscar…"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2648
+msgid "Zoom _In"
+msgstr "Ampliar"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2655
+msgid "Zoom _Out"
+msgstr "Reducir"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2704
+msgid "_From File..."
+msgstr "Dun ficheiro..."
+
+# from: AbiWord
+#: ../src/wbc-gtk-actions.c:2743
+msgid "Current _Date"
+msgstr "Data actual"
+
+# from: AbiWord
+#: ../src/wbc-gtk-actions.c:2750
+msgid "Current _Time"
+msgstr "Hora actual"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2786
+msgid "_Format..."
+msgstr "Formatado..."
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3278
+msgid "_Refresh"
+msgstr "Actualizar"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3423
+msgid "Currency"
+msgstr "Moeda"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3442
+msgid "Scientific"
+msgstr "Científico"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3621
+msgid "Align Bottom"
+msgstr "Aliñar abaixo"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3638
+msgid "_Italic"
+msgstr "Cursiva"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3675
+msgid "_Strikethrough"
+msgstr "Riscar"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:3874
+msgid "Top and Bottom"
+msgstr "Arriba e abaixo"
+
+# from: AbiWord
+#: ../src/wbc-gtk-actions.c:4125
+msgid "_Zoom"
+msgstr "Ampliar"
+
+# from: AbiWord
+#: ../src/wbc-gtk.c:3684
+msgid "Standard Toolbar"
+msgstr "Barra de ferramentas estándar"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:372 ../src/widgets/gnm-fontbutton.c:482
+msgid "Sans 12"
+msgstr "Sans 12"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:466 ../src/widgets/gnm-fontbutton.c:593
+msgid "Pick a Font"
+msgstr "Escolla un tipo de letra"
+
+# from: Xfce thunar
+#: ../src/widgets/gnm-fontbutton.c:546
+msgid "Show size"
+msgstr "Amosar tamaño"
+
+# from: GNOME Settings
+#: ../src/widgets/gnm-text-view.c:323
+msgid "Thin"
+msgstr "Delgado"
+
+# from: LibreOffice
+#: ../src/widgets/gnm-text-view.c:325
+msgid "Light"
+msgstr "Claro"
+
+# from: GTK 3
+#: ../src/widgets/gnm-text-view.c:327
+msgid "Medium"
+msgstr "Medio"
+
+# from: LibreOffice
+#: ../src/widgets/gnm-text-view.c:328
+msgid "Semibold"
+msgstr "Semigrosa"

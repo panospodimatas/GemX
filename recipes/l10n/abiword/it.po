@@ -1,0 +1,340 @@
+# abiword in it: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+
+# from: LibreOffice
+#. DLG_RDF_Editor_Menu_Triple
+#: po/tmp/ap_String_Id.h
+msgid "&Triple"
+msgstr "Tripla"
+
+# from: Gnumeric
+#. MENU_LABEL_VIEW_ZOOM_MENU
+#. MENU_LABEL_VIEW_ZOOM
+#: po/tmp/ap_String_Id.h
+msgid "&Zoom"
+msgstr "Ingrandimento"
+
+# from: GTK 3
+#. MENU_LABEL_RDF_ADV
+#: po/tmp/ap_String_Id.h
+msgid "Advanced"
+msgstr "Avanzate"
+
+# from: Firefox
+#. MENU_LABEL_HELP_CHECKVER
+#: po/tmp/ap_String_Id.h
+msgid "Check for &Updates"
+msgstr "Controlla aggiornamenti"
+
+# from: Thunderbird
+#. MENU_LABEL_RDF_SEMITEM_NEW_CONTACT
+#: po/tmp/ap_String_Id.h
+msgid "Contact"
+msgstr "Contatti"
+
+# from: GTK 3
+#. DLG_RDF_SemanticItemInsert_Column_Refdlg
+#: po/tmp/ap_String_Id.h
+msgid "Contacts"
+msgstr "Contatti"
+
+# from: Gnumeric
+#. TOC_TocHeading
+#: po/tmp/ap_String_Id.h
+msgid "Contents"
+msgstr "Sommario"
+
+# from: GTK 3
+#. DLG_PageFormat_Custom
+#: po/tmp/ap_String_Id.h
+msgid "Custom"
+msgstr "Personalizzato"
+
+# from: Gnumeric
+#. MENU_LABEL_EDIT_CUTEMBED
+#: po/tmp/ap_String_Id.h
+msgid "Cut Object"
+msgstr "Taglia oggetto"
+
+# from: GTK 3
+#. DLG_PageFormat_DLEnvelope
+#: po/tmp/ap_String_Id.h
+msgid "DL Envelope"
+msgstr "Busta DL"
+
+# from: GNOME Settings
+#. DLG_FormatTOC_LayoutDetails
+#: po/tmp/ap_String_Id.h
+msgid "Details"
+msgstr "Dettagli"
+
+# from: Xfce xfce4-panel
+#. DLG_FormatTOC_Dot
+#. DLG_Tab_Radio_Dot
+#: po/tmp/ap_String_Id.h
+msgid "Dots"
+msgstr "Punti"
+
+# from: Xfce thunar
+#. TB_Embedded
+#: po/tmp/ap_String_Id.h
+msgid "Embedded"
+msgstr "Incorporato"
+
+# from: GTK 3
+#. DLG_PageFormat_Folio
+#: po/tmp/ap_String_Id.h
+msgid "Folio"
+msgstr "Folio"
+
+# from: Gnumeric
+#. TOOLBAR_LABEL_VIEW_FULL_SCREEN
+#. TOOLBAR_STATUSLINE_VIEW_FULL_SCREEN
+#. TOOLBAR_TOOLTIP_VIEW_FULL_SCREEN
+#: po/tmp/ap_String_Id.h
+msgid "Full Screen"
+msgstr "Schermo intero"
+
+# from: GTK 3
+#. DLG_Goto_Column_ID
+#: po/tmp/ap_String_Id.h
+msgid "ID"
+msgstr "ID"
+
+# from: GNOME libadwaita
+#. DLG_PageFormat_Legal
+#: po/tmp/ap_String_Id.h
+msgid "Legal"
+msgstr "Note legali"
+
+# from: LibreOffice
+#. DLG_PageFormat_Letter
+#: po/tmp/ap_String_Id.h
+msgid "Letter"
+msgstr "Lettera"
+
+# from: LibreOffice
+#. DLG_Goto_Target_Line
+#: po/tmp/ap_String_Id.h
+msgid "Line:"
+msgstr "Linea:"
+
+# from: GTK 3
+#. TOOLBAR_LABEL_MENU
+#. TOOLBAR_STATUSLINE_MENU
+#. TOOLBAR_TOOLTIP_MENU
+#: po/tmp/ap_String_Id.h
+msgid "Menu"
+msgstr "Menù"
+
+# from: Thunderbird
+#. DLG_RDF_Insert_NewContact
+#: po/tmp/ap_String_Id.h
+msgid "New Contact"
+msgstr "Nuovo contatto"
+
+# from: GTK 3
+#. DLG_RDF_Query_Column_Object
+#: po/tmp/ap_String_Id.h
+msgid "Object"
+msgstr "Oggetto"
+
+# from: Geany
+#. InsertModeFieldOVR
+#: po/tmp/ap_String_Id.h
+msgid "Overwrite"
+msgstr "Sovrascrivi"
+
+# from: GTK 3
+#. DLG_PageSetup_Paper
+#: po/tmp/ap_String_Id.h
+msgid "Paper"
+msgstr "Carta"
+
+# from: GNOME Settings
+#. DLG_PageSetup_Scale
+#: po/tmp/ap_String_Id.h
+msgid "Scale"
+msgstr "Scala"
+
+# from: Geany
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_SETTINGS
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_SETTINGS
+#: po/tmp/ap_String_Id.h
+msgid "Settings"
+msgstr "Impostazioni"
+
+# from: LibreOffice
+#. DLG_BorderShading_Shading
+#: po/tmp/ap_String_Id.h
+msgid "Shading"
+msgstr "Sfumatura"
+
+# from: GTK 3
+#. TB_Simple
+#: po/tmp/ap_String_Id.h
+msgid "Simple"
+msgstr "Semplice"
+
+# from: Gnumeric
+#. TOOLBAR_LABEL_ZOOM
+#. TOOLBAR_STATUSLINE_ZOOM
+#. TOOLBAR_TOOLTIP_ZOOM
+#. DLG_Zoom_ZoomTitle
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Zoom"
+msgstr "Ingrandimento"
+
+# from: LibreOffice
+#. LANG_AK_GH
+#: po/tmp/xap_String_Id.h
+msgid "Akan"
+msgstr "Akan"
+
+# from: LibreOffice
+#. LANG_AM_ET
+#: po/tmp/xap_String_Id.h
+msgid "Amharic"
+msgstr "Amarico"
+
+# from: LibreOffice
+#. LANG_AST_ES
+#: po/tmp/xap_String_Id.h
+msgid "Asturian"
+msgstr "Asturiano"
+
+# from: LibreOffice
+#. LANG_BS_BA
+#: po/tmp/xap_String_Id.h
+msgid "Bosnian"
+msgstr "Bosniaco"
+
+# from: Geany
+#. STYLE_DELIM_CHAPTER
+#: po/tmp/xap_String_Id.h
+msgid "Chapter"
+msgstr "Capitolo"
+
+# from: Gnumeric
+#. TB_ClearBackground
+#: po/tmp/xap_String_Id.h
+msgid "Clear Background"
+msgstr "Cancella lo sfondo"
+
+# from: GTK 3
+#. LANG_COP_EG
+#: po/tmp/xap_String_Id.h
+msgid "Coptic"
+msgstr "Copto"
+
+# from: Debian Installer
+#. LANG_NL_NL
+#: po/tmp/xap_String_Id.h
+msgid "Dutch"
+msgstr "Olandese"
+
+# from: LibreOffice
+#. LANG_GL
+#: po/tmp/xap_String_Id.h
+msgid "Galician"
+msgstr "Galiziano"
+
+# from: LibreOffice
+#. LANG_LG
+#: po/tmp/xap_String_Id.h
+msgid "Ganda"
+msgstr "Ganda"
+
+# from: LibreOffice
+#. DLG_Image_ImageSize
+#: po/tmp/xap_String_Id.h
+msgid "Image Size"
+msgstr "Dimensione"
+
+# from: Debian Installer
+#. LANG_IT_IT
+#: po/tmp/xap_String_Id.h
+msgid "Italian"
+msgstr "Italiana"
+
+# from: LibreOffice
+#. LANG_KK_KZ
+#: po/tmp/xap_String_Id.h
+msgid "Kazakh"
+msgstr "Kazako"
+
+# from: GTK 3
+#. LANG_KM_KH
+#: po/tmp/xap_String_Id.h
+msgid "Khmer"
+msgstr "Khmer"
+
+# from: GTK 3
+#. LANG_LA_IT
+#: po/tmp/xap_String_Id.h
+msgid "Latin"
+msgstr "Latino"
+
+# from: LibreOffice
+#. LANG_JBO
+#: po/tmp/xap_String_Id.h
+msgid "Lojban"
+msgstr "Lojban"
+
+# from: LibreOffice
+#. DLG_UFS_Effects_LowerCase
+#: po/tmp/xap_String_Id.h
+msgid "Lowercase"
+msgstr "Minuscolo"
+
+# from: Debian Installer
+#. LANG_NE_NP
+#: po/tmp/xap_String_Id.h
+msgid "Nepali"
+msgstr "Nepalese"
+
+# from: GTK 3
+#. DLG_Password_Password
+#: po/tmp/xap_String_Id.h
+msgid "Password:"
+msgstr "Password:"
+
+# from: LibreOffice
+#. LANG_RU_RU
+#: po/tmp/xap_String_Id.h
+msgid "Russian"
+msgstr "Russo"
+
+# from: GTK 3
+#. DLG_UFS_Effects_SmallCaps
+#: po/tmp/xap_String_Id.h
+msgid "Small Capitals"
+msgstr "Maiuscoletti (small)"
+
+# from: GTK 3
+#. TB_Font_Symbol
+#: po/tmp/xap_String_Id.h
+msgid "Symbols"
+msgstr "Simboli"
+
+# from: Gnumeric
+#. DLG_FOSA_ExtensionDoesNotMatch
+#: po/tmp/xap_String_Id.h
+msgid "The given file extension does not match the chosen file type. Do you want to use this name anyway?"
+msgstr "L'estensione fornita per il file non corrisponde col tipo di file scelto. Usare comunque questo nome?"
+
+# from: LibreOffice
+#. LANG_UR_PK
+#: po/tmp/xap_String_Id.h
+msgid "Urdu (Pakistan)"
+msgstr "Urdu (Pakistan)"
+
+# from: LibreOffice
+#. LANG_ZU
+#: po/tmp/xap_String_Id.h
+msgid "Zulu"
+msgstr "Zulu"

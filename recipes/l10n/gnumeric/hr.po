@@ -1,0 +1,1158 @@
+# gnumeric in hr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hr\n"
+
+# from: GLib
+#: ../plugins/excel/ms-excel-util.c:704
+#: ../plugins/openoffice/openoffice-read.c:6275
+#: ../plugins/openoffice/openoffice-read.c:6280 ../src/print-info.c:680
+msgid "PATH"
+msgstr "PUTANJA"
+
+# from: GNOME Settings
+#: ../plugins/fn-info/functions.c:1409
+msgid "Manual"
+msgstr "Ručno"
+
+# from: GTK 3
+#: ../schemas/org.gnome.gnumeric.dialogs.gschema.xml.in.in.h:88
+msgid "Paper"
+msgstr "Papir"
+
+# from: LibreOffice
+#: ../schemas/org.gnome.gnumeric.dialogs.gschema.xml.in.in.h:90
+msgid "Paper orientation"
+msgstr "Položaj stranice"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-about.c:66
+msgid "Documentation"
+msgstr "Dokumentacija"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-about.c:67
+msgid "Translation"
+msgstr "Prijevod"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-analysis-tool-kaplan-meier.c:541
+msgid "From"
+msgstr "Od"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-analysis-tool-kaplan-meier.c:553
+msgid "To"
+msgstr "Do"
+
+# from: GTK 3
+#. xgettext: This refers to a "none underline"
+#: ../src/dialogs/dialog-cell-format.c:71
+#: ../src/dialogs/dialog-cell-format.c:867
+msgctxt "underline"
+msgid "None"
+msgstr "Nijedno"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:72
+#: ../src/dialogs/dialog-cell-format.c:868
+msgctxt "underline"
+msgid "Single"
+msgstr "Jednostruko"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/dialog-cell-format.c:73
+#: ../src/dialogs/dialog-cell-format.c:869
+msgctxt "underline"
+msgid "Double"
+msgstr "Dvostruko"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-cell-format.c:1747
+#: ../src/dialogs/doc-meta-data.ui.h:34 ../src/dialogs/so-radiobutton.ui.h:4
+msgid "Value:"
+msgstr "Vrijednost:"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-data-slicer.c:140
+msgid "Filter"
+msgstr "Filter"
+
+# from: LibreOffice
+#. end sub menu
+#. Row specific (Note some labels duplicate col labels)
+#: ../src/dialogs/dialog-data-slicer.c:141 ../src/sheet-control-gui.c:2352
+#: ../src/tools/analysis-tools.c:220 ../src/tools/analysis-tools.c:2896
+msgid "Row"
+msgstr "Redak"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "TRUE"
+msgstr "TRUE"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "FALSE"
+msgstr "FALSE"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/dialog-doc-metadata.c:1854
+msgid "Integer"
+msgstr "Integer"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-doc-metadata.c:1879
+msgid "Date & Time"
+msgstr "Datum i vrijeme"
+
+# from: GTK 3
+#. IMPORTANT: OBEY THE ORDER 0 - 3 - 2 - 1
+#: ../src/dialogs/dialog-doc-metadata.c:2227
+#: ../src/dialogs/doc-meta-data.ui.h:14 ../src/dialogs/hf-config.ui.h:18
+msgid "File"
+msgstr "Datoteka"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-doc-metadata.c:2229
+#: ../src/dialogs/doc-meta-data.ui.h:35
+msgid "Properties"
+msgstr "Svojstva"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-function-select.c:769
+msgid "Arguments:"
+msgstr "Argumenti:"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-function-select.c:840
+msgid ", "
+msgstr ", "
+
+# from: GTK 3
+#: ../src/dialogs/dialog-password.c:59
+msgid "Password:"
+msgstr "Lozinka:"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:273 ../src/gui-file.c:784
+msgid "Cancel"
+msgstr "Odustani"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:274
+msgid "Add"
+msgstr "Dodaj"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-preferences.c:1161
+msgid "Correct _TWo INitial CApitals"
+msgstr "Ispravi DVa POčetna VElika SLova"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-preferences.c:1217
+msgid "Tools"
+msgstr "Alati"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-preferences.c:1225
+msgid "Screen"
+msgstr "Zaslon"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-printer-setup.c:787
+msgid "points"
+msgstr "pointa"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-printer-setup.c:791
+msgid "inches"
+msgstr "inča"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-printer-setup.c:795
+msgid "mm"
+msgstr "mm"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-quit.c:115
+msgid "unknown"
+msgstr "nepoznat"
+
+# from: GTK 3
+#.
+#. * xgettext: This is a time format for
+#. * g_date_time_format used in locales that use a
+#. * 24 hour clock.  You probably do not need to change
+#. * this.  The default will show things like "09:50"
+#. * and "21:50".
+#.
+#: ../src/dialogs/dialog-recent.c:205
+msgid "%H:%M"
+msgstr "%H:%M"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:205
+msgid "Font color"
+msgstr "Boja pisma"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:210 ../src/wbc-gtk-actions.c:3677
+msgid "Strikethrough"
+msgstr "Precrtano"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:212
+#: ../src/dialogs/dialog-sheet-compare.c:266
+msgid "Size"
+msgstr "Veličina"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:219
+msgid "Rotation"
+msgstr "Rotacija"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:220 ../src/wbc-gtk-actions.c:2779
+msgid "Direction"
+msgstr "Smjer"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-sheet-compare.c:224
+msgid "Locked"
+msgstr "Zaključano"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:225
+msgid "Hidden"
+msgstr "Skriven"
+
+# from: Firefox
+#: ../src/dialogs/dialog-sheet-compare.c:272
+msgid "Added"
+msgstr "Dodano"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:274
+msgid "Changed"
+msgstr "Promijenjeno"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "Yes"
+msgstr "Da"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "No"
+msgstr "Ne"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:380
+#: ../src/dialogs/dialog-sheet-compare.c:395
+msgid "Center"
+msgstr "Sredina"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:381
+msgid "Fill"
+msgstr "Ispuni"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:384
+#: ../src/dialogs/dialog-sheet-compare.c:397 ../src/wbc-gtk-actions.c:3705
+msgid "Distributed"
+msgstr "Razvučeno"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:526
+msgid "Unavailable"
+msgstr "Nedostupna"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:721
+#: ../src/dialogs/search-replace.ui.h:6
+msgid "Location"
+msgstr "Lokacija"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:740
+msgid "New"
+msgstr "Novo"
+
+# from: GTK 3
+#. xgettext : "Lock" is short for locked.  Keep this short.
+#: ../src/dialogs/dialog-sheet-order.c:706
+msgid "Lock"
+msgstr "Zaključaj"
+
+# from: LibreOffice
+#. Translators: Table header for column with number of "Rows"
+#: ../src/dialogs/dialog-sheet-order.c:742
+msgctxt "sheetlist"
+msgid "Rows"
+msgstr "Redci"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-solver.c:552 ../src/tools/gnm-solver.c:1688
+msgid "Optimal"
+msgstr "Optimalno"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:590
+msgid "Ready"
+msgstr "Spreman"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-solver.c:593
+msgid "Preparing"
+msgstr "Pripremanje"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:603
+msgid "Done"
+msgstr "Završeno"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-solver.c:607 ../src/gui-util.c:1068
+msgid "Error"
+msgstr "Greška"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.c:588
+msgid "Export"
+msgstr "Izvoz"
+
+# from: KDE Dolphin
+#. Group by Columns
+#: ../src/dialogs/anova-one.ui.h:5 ../src/dialogs/chi-squared.ui.h:5
+#: ../src/dialogs/correlation.ui.h:6 ../src/dialogs/covariance.ui.h:6
+#: ../src/dialogs/descriptive-stats.ui.h:6
+#: ../src/dialogs/fourier-analysis.ui.h:5 ../src/dialogs/frequency.ui.h:6
+#: ../src/dialogs/histogram.ui.h:6 ../src/dialogs/normality-tests.ui.h:6
+#: ../src/dialogs/one-mean-test.ui.h:5
+#: ../src/dialogs/principal-components.ui.h:6 ../src/dialogs/rank.ui.h:6
+#: ../src/dialogs/sampling.ui.h:6 ../src/dialogs/sign-test.ui.h:5
+msgctxt "groupby"
+msgid "_Columns"
+msgstr "Stupci"
+
+# from: LibreOffice
+#. Group by Rows
+#: ../src/dialogs/anova-one.ui.h:7 ../src/dialogs/chi-squared.ui.h:7
+#: ../src/dialogs/correlation.ui.h:8 ../src/dialogs/covariance.ui.h:8
+#: ../src/dialogs/descriptive-stats.ui.h:8 ../src/dialogs/exp-smoothing.ui.h:7
+#: ../src/dialogs/fourier-analysis.ui.h:7 ../src/dialogs/frequency.ui.h:8
+#: ../src/dialogs/histogram.ui.h:8 ../src/dialogs/moving-averages.ui.h:7
+#: ../src/dialogs/normality-tests.ui.h:8 ../src/dialogs/one-mean-test.ui.h:7
+#: ../src/dialogs/principal-components.ui.h:8 ../src/dialogs/rank.ui.h:8
+#: ../src/dialogs/sampling.ui.h:8 ../src/dialogs/sign-test.ui.h:7
+msgctxt "groupby"
+msgid "_Rows"
+msgstr "Redci"
+
+# from: KDE Frameworks
+#: ../src/dialogs/autoformat.ui.h:3
+msgid "_Settings"
+msgstr "Postavke"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/cell-format-cond.ui.h:2
+msgid "E_xpand"
+msgstr "Proširi"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:3
+msgid "Condition:"
+msgstr "Uvjet:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:13
+msgid "_Edit Style"
+msgstr "Uredi stil"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:28
+msgid "D_istributed"
+msgstr "Razvučeno"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:30
+msgid "C_enter"
+msgstr "Sredina"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:33
+msgid "_Distributed"
+msgstr "Razvučeno"
+
+# from: GTK 3
+#. Cell border
+#: ../src/dialogs/cell-format.ui.h:47
+msgctxt "border"
+msgid "None"
+msgstr "Nijedno"
+
+# from: GTK 3
+#. Cell border line
+#: ../src/dialogs/cell-format.ui.h:55
+msgctxt "line"
+msgid "None"
+msgstr "Nijedno"
+
+# from: KDE Dolphin
+#. Group Columns
+#: ../src/dialogs/colrow.ui.h:3
+msgctxt "group"
+msgid "_Columns"
+msgstr "Stupci"
+
+# from: LibreOffice
+#. Group Rows
+#: ../src/dialogs/colrow.ui.h:5
+msgctxt "group"
+msgid "_Rows"
+msgstr "Redci"
+
+# from: GNOME Settings
+#: ../src/dialogs/data-slicer.ui.h:4
+msgid "_Style"
+msgstr "Izgled"
+
+# from: GTK 3
+#: ../src/dialogs/data-slicer.ui.h:6
+msgid "_Layout"
+msgstr "Raspored"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:7
+msgid "Space"
+msgstr "Space"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:8
+msgid "Tab"
+msgstr "Tab"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf-export.ui.h:21
+msgid "Preserve"
+msgstr "Očuvano"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:35
+msgid "_Space"
+msgstr "Space"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:36
+msgid "_Tab"
+msgstr "Tab"
+
+# from: KDE Dolphin
+#. Columns in imported text
+#: ../src/dialogs/dialog-stf.ui.h:56
+msgctxt "import"
+msgid "Columns"
+msgstr "Stupci"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/doc-meta-data.ui.h:15
+msgid "Title:"
+msgstr "Naslov:"
+
+# from: LibreOffice
+#: ../src/dialogs/doc-meta-data.ui.h:16
+msgid "Subject:"
+msgstr "Predmet:"
+
+# from: LibreOffice
+#: ../src/dialogs/doc-meta-data.ui.h:21
+msgid "Comments:"
+msgstr "Komentari:"
+
+# from: GTK 3
+#: ../src/dialogs/doc-meta-data.ui.h:32
+msgid "Name: "
+msgstr "Naziv:"
+
+# from: GTK 3
+#: ../src/dialogs/doc-meta-data.ui.h:33
+msgid "Type: "
+msgstr "Vrsta:"
+
+# from: KDE Dolphin
+#. Group by Columns
+#: ../src/dialogs/exp-smoothing.ui.h:5 ../src/dialogs/moving-averages.ui.h:5
+msgctxt "groupby"
+msgid "C_olumns"
+msgstr "Stupci"
+
+# from: Firefox
+#: ../src/dialogs/exp-smoothing.ui.h:22 ../src/dialogs/moving-averages.ui.h:22
+msgid "n"
+msgstr "n"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:9
+msgid "_Start value:"
+msgstr "Početna vrijednost:"
+
+# from: LibreOffice
+#: ../src/dialogs/frequency.ui.h:15
+msgid "C_ategories"
+msgstr "Kategorije"
+
+# from: LibreOffice
+#: ../src/dialogs/goto.ui.h:3
+msgid "Columns:"
+msgstr "Broj stupaca:"
+
+# from: GTK 3
+#: ../src/dialogs/hf-config.ui.h:14
+msgid "Pages"
+msgstr "Stranica"
+
+# from: GTK 3
+#: ../src/dialogs/hf-config.ui.h:20
+msgid "Path"
+msgstr "Putanja"
+
+# from: LibreOffice
+#: ../src/dialogs/kaplan-meier.ui.h:6 ../src/print.c:1544
+msgid "to:"
+msgstr "na:"
+
+# from: GNOME Settings
+#: ../src/dialogs/normality-tests.ui.h:17 ../src/dialogs/one-mean-test.ui.h:13
+#: ../src/dialogs/sign-test.ui.h:15 ../src/dialogs/variance-tests.ui.h:8
+msgid "Test"
+msgstr "Isprobaj"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:1
+msgid "Paste Special"
+msgstr "Umetni prilagođeno"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:5
+msgid "Cont_ent"
+msgstr "Sadržaj"
+
+# from: GTK 3
+#. Cell operation while paste
+#: ../src/dialogs/paste-special.ui.h:16
+msgctxt "operation"
+msgid "_None"
+msgstr "Nijedno"
+
+# from: GTK 3
+#: ../src/dialogs/paste-special.ui.h:17
+msgid "A_dd"
+msgstr "Dodaj"
+
+# from: GTK 3
+#. Region operation while paste
+#: ../src/dialogs/paste-special.ui.h:23
+msgctxt "operation"
+msgid "None"
+msgstr "Nijedno"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:1
+msgid "Page Setup"
+msgstr "Postavke ispisa"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:6
+msgid "Top margin:"
+msgstr "Gornja margina: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:8
+msgid "Left margin:"
+msgstr "Lijeva margina: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:9
+msgid "Right margin:"
+msgstr "Desna margina: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:11
+msgid "Bottom margin:"
+msgstr "Donja margina: "
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:17
+msgid "Portrait"
+msgstr "Uspravno"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:18
+msgid "Reverse portrait"
+msgstr "Obrnuto uspravno"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:19
+msgid "Landscape"
+msgstr "Položeno"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:20
+msgid "Reverse landscape"
+msgstr "Obrnuto položeno"
+
+# from: KDE Frameworks
+#: ../src/dialogs/print.ui.h:34
+msgid "Configure"
+msgstr "Konfiguracija"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:50
+msgid "Co_mments:"
+msgstr "Komentari:"
+
+# from: KDE Frameworks
+#: ../src/dialogs/quit.ui.h:13
+msgid "Save document"
+msgstr "Spremi dokument"
+
+# from: GTK 3
+#: ../src/dialogs/quit.ui.h:15 ../src/dialogs/recent.ui.h:5
+msgid "Document"
+msgstr "Dokument"
+
+# from: GNOME Settings
+#: ../src/dialogs/recent.ui.h:6
+msgid "Last Used"
+msgstr "Zadnje korišteno"
+
+# from: Xfce thunar
+#: ../src/dialogs/search-replace.ui.h:11
+msgid "Search & Replace"
+msgstr "Traži i zamjeni"
+
+# from: LibreOffice
+#: ../src/dialogs/search.ui.h:42
+msgid "_Number"
+msgstr "Broj"
+
+# from: GTK 3
+#: ../src/dialogs/sheetobject-size.ui.h:9
+msgid "_Name:"
+msgstr "Naziv:"
+
+# from: LibreOffice
+#: ../src/dialogs/sheet-compare.ui.h:1
+msgid "Compare"
+msgstr "Usporedi"
+
+# from: Xfce thunar
+#: ../src/dialogs/sheet-order.ui.h:4
+msgid "Du_plicate"
+msgstr "Dupliciraj"
+
+# from: KDE Dolphin
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:3
+msgctxt "sheetsize"
+msgid "Columns"
+msgstr "Stupci"
+
+# from: LibreOffice
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:5
+msgctxt "sheetsize"
+msgid "Rows"
+msgstr "Redci"
+
+# from: KDE Dolphin
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:5
+msgctxt "shuffle"
+msgid "_Columns"
+msgstr "Stupci"
+
+# from: LibreOffice
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:7
+msgctxt "shuffle"
+msgid "_Rows"
+msgstr "Redci"
+
+# from: KDE KIO
+#: ../src/dialogs/so-list.ui.h:5
+msgid "_Content:"
+msgstr "Sadržaj:"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:25
+msgid "Re_place"
+msgstr "Zamijeni"
+
+# from: GTK 3
+#: ../src/dialogs/so-scrollbar.ui.h:8
+msgid "_Horizontal"
+msgstr "Vodoravan"
+
+# from: GTK 3
+#: ../src/dialogs/so-scrollbar.ui.h:9
+msgid "_Vertical"
+msgstr "Okomit"
+
+# from: GNOME Settings
+#: ../src/gnm-graph-window.c:172
+msgid "100%"
+msgstr "100%"
+
+# from: LibreOffice
+#: ../src/gnm-graph-window.c:174
+msgid "150%"
+msgstr "150%"
+
+# from: LibreOffice
+#: ../src/gnm-graph-window.c:175
+msgid "200%"
+msgstr "200%"
+
+# from: GTK 3
+#. xgettext: If possible try to use the same mnemonic for
+#. * Advanced and Simple
+#: ../src/gui-file.c:208 ../src/gui-file.c:338
+msgid "Advanc_ed"
+msgstr "Napredno"
+
+# from: GTK 3
+#: ../src/gui-file.c:211
+msgid "Simpl_e"
+msgstr "Jednostavno"
+
+# from: KDE KIO
+#: ../src/gui-file.c:365 ../src/gui-file.c:582
+msgid "All Files"
+msgstr "Sve datoteke"
+
+# from: Xfce thunar
+#: ../src/gui-file.c:373
+msgid "Text Files"
+msgstr "Tekstualne datoteke"
+
+# from: LibreOffice
+#: ../src/gui-file.c:378 ../src/gui-file.c:587
+msgid "Spreadsheets"
+msgstr "Proračunske tablice"
+
+# from: LibreOffice
+#: ../src/gui-file.c:649 ../src/gui-file.c:666
+msgid "Untitled"
+msgstr "Bez naslova"
+
+# from: Xfce thunar
+#: ../src/gui-file.c:783
+msgid "Overwrite"
+msgstr "Prebriši"
+
+# from: GTK 3
+#: ../src/gui-util.c:1058
+msgid "Question"
+msgstr "Pitanje"
+
+# from: GTK 3
+#: ../src/gui-util.c:1063
+msgid "Warning"
+msgstr "Upozorenje"
+
+# from: GTK 3
+#: ../src/gui-util.h:150
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "Otvori"
+
+# from: GTK 3
+#: ../src/gui-util.h:153
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "Spremi"
+
+# from: GTK 3
+#: ../src/gui-util.h:156
+msgctxt "Stock label"
+msgid "Save _As"
+msgstr "Spremi kao"
+
+# from: GTK 3
+#: ../src/gui-util.h:159
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "Odustani"
+
+# from: GTK 3
+#: ../src/gui-util.h:162
+msgctxt "Stock label"
+msgid "_OK"
+msgstr "U redu"
+
+# from: GTK 3
+#: ../src/item-bar.c:858
+msgid "Width:"
+msgstr "Širina:"
+
+# from: KDE Dolphin
+#: ../src/item-bar.c:858
+msgid "Height"
+msgstr "Visina"
+
+# from: Xfce xfwm4
+#: ../src/print-info.c:666 ../src/widgets/gnm-fontbutton.c:464
+msgid "Title"
+msgstr "Naslov"
+
+# from: GTK 3
+#: ../src/print.c:1331
+msgid "Preparing to print"
+msgstr "Priprema za ispis"
+
+# from: LibreOffice
+#: ../src/print.c:1518
+msgid "Current _selection only"
+msgstr "Samo trenutno označeno"
+
+# from: LibreOffice
+#: ../src/print.c:1533
+msgid "from:"
+msgstr "od:"
+
+# from: GTK 3
+#: ../src/print.c:1891
+msgid "Print to File"
+msgstr "Ispis u datoteku"
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2319
+msgid "Up"
+msgstr "Gore"
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2322
+msgid "Down"
+msgstr "Down"
+
+# from: GTK 3
+#: ../src/sheet-object.c:280 ../src/wbc-gtk-actions.c:2029
+msgid "Print"
+msgstr "Ispis"
+
+# from: LibreOffice
+#: ../src/sheet-object-component.c:191
+msgid "Save as"
+msgstr "Spremi kao"
+
+# from: GTK 3
+#: ../src/sheet-object-graph.c:399
+msgid "Open in _New Window"
+msgstr "Otvori u novom prozoru"
+
+# from: KDE Dolphin
+#. Translators: Series as "Columns"
+#: ../src/sheet-object-graph.c:769
+msgctxt "graph"
+msgid "Columns"
+msgstr "Stupci"
+
+# from: LibreOffice
+#. Translators: Series as "Rows"
+#: ../src/sheet-object-graph.c:771
+msgctxt "graph"
+msgid "Rows"
+msgstr "Redci"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1657
+msgid "Target"
+msgstr "Meta"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1661
+msgid "Status"
+msgstr "Stanje"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1674
+msgid "Minimize"
+msgstr "Smanji"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1677
+msgid "Maximize"
+msgstr "Uvećaj"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1747
+msgid "Condition"
+msgstr "Uvjet"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1946
+msgid "Program"
+msgstr "Program"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:1980
+msgid "_New"
+msgstr "Novo"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2023
+msgid "Print Pre_view"
+msgstr "Pregled prije ispisa"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2044
+msgid "_Close"
+msgstr "Zatvori"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2051
+msgid "_Quit"
+msgstr "Zatvori"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2069
+msgid "_Modify"
+msgstr "Izmijeni"
+
+# from: GNOME Shell
+#: ../src/wbc-gtk-actions.c:2091
+msgid "_Windows"
+msgstr "Prozori"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:2094
+msgid "_Toolbars"
+msgstr "Alatne trake"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2102
+msgid "_Object"
+msgstr "Objekt"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2125
+msgid "_Text"
+msgstr "Tekst"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2128 ../src/wbc-gtk-actions.c:3646
+msgid "_Underline"
+msgstr "Podvučeno"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2148
+msgid "_Statistics"
+msgstr "Statistika"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2194
+msgid "F_ill"
+msgstr "Ispuni"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2225
+msgid "_Functions"
+msgstr "Funkcije"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2306
+msgid "Re_name..."
+msgstr "Preimenuj…"
+
+# from: GNOME Settings
+#: ../src/wbc-gtk-actions.c:2343
+msgid "F_ull Screen"
+msgstr "Cijeli zaslon"
+
+# from: Xfce xfce4-settings
+#: ../src/wbc-gtk-actions.c:2504
+msgid "Arra_y"
+msgstr "Niz"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2607
+msgid "S_earch..."
+msgstr "Traži..."
+
+# from: Xfce thunar
+#: ../src/wbc-gtk-actions.c:2629
+msgid "Preferences..."
+msgstr "Osobitosti..."
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2648
+msgid "Zoom _In"
+msgstr "Uvećaj"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2655
+msgid "Zoom _Out"
+msgstr "Smanji"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2698
+msgid "_New..."
+msgstr "Novo…"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2704
+msgid "_From File..."
+msgstr "Iz datoteke..."
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2786
+msgid "_Format..."
+msgstr "Oblikovanje..."
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3278
+msgid "_Refresh"
+msgstr "Osvježi"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3578
+msgid "_Center"
+msgstr "Sredina"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3630
+msgid "_Bold"
+msgstr "Podebljano"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3638
+msgid "_Italic"
+msgstr "Ukošeno"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3675
+msgid "_Strikethrough"
+msgstr "Precrtano"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3683
+msgid "Su_perscript"
+msgstr "Eksponent"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3685
+msgid "Superscript"
+msgstr "Eksponent"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3691
+msgid "Subscrip_t"
+msgstr "Indeks broja"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3693
+msgid "Subscript"
+msgstr "Indeks broja"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3740 ../src/wbc-gtk-actions.c:3741
+msgid "Horizontal Alignment"
+msgstr "Vodoravno poravnanje"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3751 ../src/wbc-gtk-actions.c:3752
+msgid "Vertical Alignment"
+msgstr "Okomito poravnanje"
+
+# from: GNOME Settings
+#: ../src/wbc-gtk-actions.c:4125
+msgid "_Zoom"
+msgstr "Uvećanje"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:522
+msgid "Select"
+msgstr "Odaberi"
+
+# from: KDE KIO
+#: ../src/wbc-gtk.c:3618
+msgid "Hide"
+msgstr "Sakrij"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:4237
+msgid "Open %s"
+msgstr "Otvori %s"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:372 ../src/widgets/gnm-fontbutton.c:482
+msgid "Sans 12"
+msgstr "Sans 12"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:466 ../src/widgets/gnm-fontbutton.c:593
+msgid "Pick a Font"
+msgstr "Odaberi slova"
+
+# from: GNOME Settings
+#: ../src/widgets/gnm-text-view.c:323
+msgid "Thin"
+msgstr "Tanko"
+
+# from: LibreOffice
+#: ../src/widgets/gnm-text-view.c:325
+msgid "Light"
+msgstr "Svijetli"
+
+# from: GTK 3
+#: ../src/widgets/gnm-text-view.c:327
+msgid "Medium"
+msgstr "Srednji"
+
+# from: LibreOffice
+#: ../src/widgets/gnm-text-view.c:328
+msgid "Semibold"
+msgstr "Polu-debeli"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Classical.simple.xml.in.h:1
+#: ../templates/autoformat/autoformat.Financial.basic.xml.in.h:1
+#: ../templates/autoformat/autoformat.List.simple.xml.in.h:1
+msgid "Simple"
+msgstr "Jednostavno"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Colourful.orange.xml.in.h:1
+msgid "Orange"
+msgstr "Narančasta"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.Financial.modern.xml.in.h:1
+msgid "Modern"
+msgstr "Moderno"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Financial.purple.xml.in.h:1
+msgid "Purple"
+msgstr "Ljubičasta"
+
+# from: Xfce thunar
+#: ../templates/autoformat/autoformat.General.basic.xml.in.h:1
+#: ../templates/autoformat/autoformat.List.basic.xml.in.h:1
+msgid "Basic"
+msgstr "Osnovno"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.General.empty.xml.in.h:1
+msgid "Empty"
+msgstr "Prazno"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.General.table.xml.in.h:1
+msgid "Table"
+msgstr "Tablica"

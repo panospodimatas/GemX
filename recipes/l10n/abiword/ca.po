@@ -1,0 +1,390 @@
+# abiword in ca: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ca\n"
+
+# from: Gnumeric
+#. DLG_Options_Label_AutoSaveInterval
+#: po/tmp/ap_String_Id.h
+msgid "&Interval:"
+msgstr "Interval:"
+
+# from: LibreOffice
+#. DLG_RDF_Editor_Menu_Triple
+#: po/tmp/ap_String_Id.h
+msgid "&Triple"
+msgstr "Triple"
+
+# from: GTK 3
+#. MENU_LABEL_RDF_ADV
+#: po/tmp/ap_String_Id.h
+msgid "Advanced"
+msgstr "Avançat"
+
+# from: Thunderbird
+#. MENU_LABEL_RDF_SEMITEM_NEW_CONTACT
+#: po/tmp/ap_String_Id.h
+msgid "Contact"
+msgstr "Contacte"
+
+# from: GTK 3
+#. DLG_RDF_SemanticItemInsert_Column_Refdlg
+#: po/tmp/ap_String_Id.h
+msgid "Contacts"
+msgstr "Contactes"
+
+# from: GTK 3
+#. DLG_PageFormat_Custom
+#: po/tmp/ap_String_Id.h
+msgid "Custom"
+msgstr "Personalitzat"
+
+# from: GTK 3
+#. DLG_PageFormat_DLEnvelope
+#: po/tmp/ap_String_Id.h
+msgid "DL Envelope"
+msgstr "Sobre DL"
+
+# from: GNOME Settings
+#. DLG_FormatTOC_LayoutDetails
+#: po/tmp/ap_String_Id.h
+msgid "Details"
+msgstr "Detalls"
+
+# from: GTK 3
+#. FIELD_Type_Document
+#: po/tmp/ap_String_Id.h
+msgid "Document"
+msgstr "Document"
+
+# from: Geany
+#. DLG_Options_Label_Documents
+#: po/tmp/ap_String_Id.h
+msgid "Documents"
+msgstr "Documents"
+
+# from: Xfce xfce4-panel
+#. DLG_FormatTOC_Dot
+#. DLG_Tab_Radio_Dot
+#: po/tmp/ap_String_Id.h
+msgid "Dots"
+msgstr "Punts"
+
+# from: GTK 3
+#. DLG_PageFormat_Folio
+#: po/tmp/ap_String_Id.h
+msgid "Folio"
+msgstr "Foli"
+
+# from: Geany
+#. DLG_Goto_Title
+#: po/tmp/ap_String_Id.h
+msgid "Go to"
+msgstr "Vés a"
+
+# from: GTK 3
+#. DLG_Goto_Column_ID
+#: po/tmp/ap_String_Id.h
+msgid "ID"
+msgstr "ID"
+
+# from: GNOME libadwaita
+#. DLG_PageFormat_Legal
+#: po/tmp/ap_String_Id.h
+msgid "Legal"
+msgstr "Legal"
+
+# from: LibreOffice
+#. DLG_PageFormat_Letter
+#: po/tmp/ap_String_Id.h
+msgid "Letter"
+msgstr "Carta (8,5 x 11 polzades)"
+
+# from: LibreOffice
+#. DLG_Goto_Target_Line
+#: po/tmp/ap_String_Id.h
+msgid "Line:"
+msgstr "Línia:"
+
+# from: GTK 3
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_CONTACT_NAME
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_EVENT_NAME
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_LOCATION_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_CONTACT_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_EVENT_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_LOCATION_NAME
+#: po/tmp/ap_String_Id.h
+msgid "Name"
+msgstr "Nom"
+
+# from: Thunderbird
+#. DLG_RDF_Insert_NewContact
+#: po/tmp/ap_String_Id.h
+msgid "New Contact"
+msgstr "Contacte nou"
+
+# from: GTK 3
+#. DLG_RDF_Query_Column_Object
+#: po/tmp/ap_String_Id.h
+msgid "Object"
+msgstr "Objecte"
+
+# from: Gnumeric
+#. DLG_BorderShading_Offset
+#: po/tmp/ap_String_Id.h
+msgid "Offset:"
+msgstr "Desplaçament:"
+
+# from: GNOME Settings
+#. DLG_PageSetup_Orient
+#: po/tmp/ap_String_Id.h
+msgid "Orientation"
+msgstr "Orientació"
+
+# from: Geany
+#. InsertModeFieldOVR
+#: po/tmp/ap_String_Id.h
+msgid "Overwrite"
+msgstr "Sobreescriure"
+
+# from: LibreOffice
+#. BREAK_Page
+#: po/tmp/ap_String_Id.h
+msgid "Page Break"
+msgstr "Salt de pàgina"
+
+# from: Gnumeric
+#. DLG_Goto_Target_Page
+#: po/tmp/ap_String_Id.h
+msgid "Page:"
+msgstr "Pàgina:"
+
+# from: GTK 3
+#. DLG_PageSetup_Paper
+#: po/tmp/ap_String_Id.h
+msgid "Paper"
+msgstr "Paper"
+
+# from: Gnumeric
+#. DLG_PageSetup_Scale
+#: po/tmp/ap_String_Id.h
+msgid "Scale"
+msgstr "Escala"
+
+# from: Geany
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_SETTINGS
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_SETTINGS
+#: po/tmp/ap_String_Id.h
+msgid "Settings"
+msgstr "Ajusts"
+
+# from: LibreOffice
+#. DLG_BorderShading_Shading
+#: po/tmp/ap_String_Id.h
+msgid "Shading"
+msgstr "Ombrejat"
+
+# from: Gnumeric
+#. TOOLBAR_LABEL_ZOOM
+#. TOOLBAR_STATUSLINE_ZOOM
+#. TOOLBAR_TOOLTIP_ZOOM
+#. DLG_Zoom_ZoomTitle
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Zoom"
+msgstr "Ampliació"
+
+# from: GTK 3
+#. DLG_FormatTOC_None
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_FormatTOC_None"
+msgid "None"
+msgstr "Cap"
+
+# from: GTK 3
+#. DLG_Lists_Style_none
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Lists_Style_none"
+msgid "None"
+msgstr "Cap"
+
+# from: GTK 3
+#. DLG_Lists_Type_none
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Lists_Type_none"
+msgid "None"
+msgstr "Cap"
+
+# from: Thunderbird
+#. DLG_RDF_Query_Column_Subject
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_RDF_Query_Column_Subject"
+msgid "Subject"
+msgstr "Assumpte"
+
+# from: GTK 3
+#. DLG_Styles_DefNone
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Styles_DefNone"
+msgid "None"
+msgstr "Cap"
+
+# from: GTK 3
+#. DLG_Tab_Radio_None
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Tab_Radio_None"
+msgid "None"
+msgstr "Cap"
+
+# from: Thunderbird
+#. FIELD_Document_Subject
+#: po/tmp/ap_String_Id.h
+msgctxt "FIELD_Document_Subject"
+msgid "Subject"
+msgstr "Assumpte"
+
+# from: Xfce xfwm4
+#. DLG_Image_PlacementTabLabel
+#: po/tmp/xap_String_Id.h
+msgid "&Placement"
+msgstr "Posicionament"
+
+# from: GTK 3
+#. DLG_UFS_Effects_None
+#: po/tmp/xap_String_Id.h
+msgid "(None)"
+msgstr "(Cap)"
+
+# from: LibreOffice
+#. LANG_AM_ET
+#: po/tmp/xap_String_Id.h
+msgid "Amharic"
+msgstr "amhàric"
+
+# from: LibreOffice
+#. LANG_AST_ES
+#: po/tmp/xap_String_Id.h
+msgid "Asturian"
+msgstr "asturià"
+
+# from: LibreOffice
+#. LANG_BS_BA
+#: po/tmp/xap_String_Id.h
+msgid "Bosnian"
+msgstr "bosnià"
+
+# from: Geany
+#. STYLE_DELIM_CHAPTER
+#: po/tmp/xap_String_Id.h
+msgid "Chapter"
+msgstr "Capítol"
+
+# from: Debian Installer
+#. LANG_NL_NL
+#: po/tmp/xap_String_Id.h
+msgid "Dutch"
+msgstr "Holandès"
+
+# from: LibreOffice
+#. STYLE_ENDNOTE
+#: po/tmp/xap_String_Id.h
+msgid "Endnote"
+msgstr "Nota final"
+
+# from: LibreOffice
+#. STYLE_FOOTNOTE
+#: po/tmp/xap_String_Id.h
+msgid "Footnote"
+msgstr "Nota al peu"
+
+# from: LibreOffice
+#. LANG_GL
+#: po/tmp/xap_String_Id.h
+msgid "Galician"
+msgstr "gallec"
+
+# from: LibreOffice
+#. LANG_LG
+#: po/tmp/xap_String_Id.h
+msgid "Ganda"
+msgstr "ganda"
+
+# from: LibreOffice
+#. DLG_Image_ImageSize
+#: po/tmp/xap_String_Id.h
+msgid "Image Size"
+msgstr "Mida de la imatge"
+
+# from: Debian Installer
+#. LANG_IT_IT
+#: po/tmp/xap_String_Id.h
+msgid "Italian"
+msgstr "Italià"
+
+# from: LibreOffice
+#. LANG_KK_KZ
+#: po/tmp/xap_String_Id.h
+msgid "Kazakh"
+msgstr "kazakh"
+
+# from: GTK 3
+#. LANG_KM_KH
+#: po/tmp/xap_String_Id.h
+msgid "Khmer"
+msgstr "Khmer"
+
+# from: GTK 3
+#. LANG_LA_IT
+#: po/tmp/xap_String_Id.h
+msgid "Latin"
+msgstr "Llatí"
+
+# from: LibreOffice
+#. LANG_JBO
+#: po/tmp/xap_String_Id.h
+msgid "Lojban"
+msgstr "lojban"
+
+# from: Debian Installer
+#. LANG_NE_NP
+#: po/tmp/xap_String_Id.h
+msgid "Nepali"
+msgstr "Nepalès"
+
+# from: Gnumeric
+#. DLG_PLUGIN_MANAGER_DETAILS
+#: po/tmp/xap_String_Id.h
+msgid "Plugin Details"
+msgstr "Detalls del connector"
+
+# from: LibreOffice
+#. LANG_RU_RU
+#: po/tmp/xap_String_Id.h
+msgid "Russian"
+msgstr "rus"
+
+# from: Geany
+#. STYLE_DELIM_SECTION
+#: po/tmp/xap_String_Id.h
+msgid "Section"
+msgstr "Secció"
+
+# from: GTK 3
+#. DLG_UFS_Effects_SmallCaps
+#: po/tmp/xap_String_Id.h
+msgid "Small Capitals"
+msgstr "Versaletes"
+
+# from: LibreOffice
+#. LANG_ZU
+#: po/tmp/xap_String_Id.h
+msgid "Zulu"
+msgstr "zulu"
+
+# from: GTK 3
+#. STYLE_NONE
+#: po/tmp/xap_String_Id.h
+msgctxt "STYLE_NONE"
+msgid "None"
+msgstr "Cap"

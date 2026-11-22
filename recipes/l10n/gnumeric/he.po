@@ -1,0 +1,1086 @@
+# gnumeric in he: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: he\n"
+
+# from: Geany
+#: ../plugins/excel/ms-excel-util.c:698
+#: ../plugins/openoffice/openoffice-read.c:6197 ../src/print-info.c:674
+msgid "TAB"
+msgstr "TAB"
+
+# from: GLib
+#: ../plugins/excel/ms-excel-util.c:703
+#: ../plugins/openoffice/openoffice-read.c:6277
+#: ../plugins/openoffice/openoffice-read.c:6284 ../src/print-info.c:679
+#: ../src/ssgrep.c:75
+msgid "FILE"
+msgstr "FILE"
+
+# from: GLib
+#: ../plugins/excel/ms-excel-util.c:704
+#: ../plugins/openoffice/openoffice-read.c:6275
+#: ../plugins/openoffice/openoffice-read.c:6280 ../src/print-info.c:680
+msgid "PATH"
+msgstr "PATH"
+
+# from: Xfce thunar
+#: ../plugins/excelplugins/excelplugins.c:614
+#: ../src/widgets/gnm-expr-entry.c:883
+msgid "%s: %s"
+msgstr "%s: %s"
+
+# from: LibreOffice
+#: ../plugins/fn-complex/plugin.xml.in.h:3
+msgid "Complex"
+msgstr "מורכב"
+
+# from: LibreOffice
+#: ../plugins/fn-derivatives/plugin.xml.in.h:3
+#: ../plugins/fn-financial/plugin.xml.in.h:3
+#: ../plugins/sample_datasource/plugin.xml.in.h:3
+msgid "Finance"
+msgstr "כלכלה"
+
+# from: LibreOffice
+#: ../schemas/org.gnome.gnumeric.dialogs.gschema.xml.in.in.h:90
+msgid "Paper orientation"
+msgstr "כיוון דף"
+
+# from: GTK 3
+#. xgettext: This refers to a "none underline"
+#: ../src/dialogs/dialog-cell-format.c:71
+#: ../src/dialogs/dialog-cell-format.c:867
+msgctxt "underline"
+msgid "None"
+msgstr "ללא"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:72
+#: ../src/dialogs/dialog-cell-format.c:868
+msgctxt "underline"
+msgid "Single"
+msgstr "בודד"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/dialog-cell-format.c:73
+#: ../src/dialogs/dialog-cell-format.c:869
+msgctxt "underline"
+msgid "Double"
+msgstr "כפול"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-data-slicer.c:140
+msgid "Filter"
+msgstr "מסנן"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "TRUE"
+msgstr "TRUE"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "FALSE"
+msgstr "FALSE"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/dialog-doc-metadata.c:1854
+msgid "Integer"
+msgstr "מספר שלם"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-doc-metadata.c:1879
+msgid "Date & Time"
+msgstr "תאריך ושעה"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-function-select.c:840
+msgid ", "
+msgstr ", "
+
+# from: GTK 3
+#: ../src/dialogs/dialog-password.c:59
+msgid "Password:"
+msgstr "ססמה:"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:273 ../src/gui-file.c:784
+msgid "Cancel"
+msgstr "ביטול"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:274
+msgid "Add"
+msgstr "הוספה"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-preferences.c:1161
+msgid "Correct _TWo INitial CApitals"
+msgstr "תיקון שתי אותיות רישיות עוקבות"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-printer-setup.c:787
+msgid "points"
+msgstr "נקודות"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-printer-setup.c:791
+msgid "inches"
+msgstr "אינצ'ים"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-quit.c:115
+msgid "unknown"
+msgstr "לא ידוע"
+
+# from: Firefox
+#: ../src/dialogs/dialog-random-generator.c:118
+msgid "Beta"
+msgstr "Beta"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-random-generator.c:130
+msgid "F"
+msgstr "ו׳"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-random-generator.c:132
+msgid "Gamma"
+msgstr "גמה"
+
+# from: GTK 3
+#.
+#. * xgettext: This is a time format for
+#. * g_date_time_format used in locales that use a
+#. * 24 hour clock.  You probably do not need to change
+#. * this.  The default will show things like "09:50"
+#. * and "21:50".
+#.
+#: ../src/dialogs/dialog-recent.c:205
+msgid "%H:%M"
+msgstr "%H:%M"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:205
+msgid "Font color"
+msgstr "צבע גופן"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:210 ../src/wbc-gtk-actions.c:3677
+msgid "Strikethrough"
+msgstr "קו חוצה"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:212
+#: ../src/dialogs/dialog-sheet-compare.c:266
+msgid "Size"
+msgstr "גודל"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:214 ../src/dialogs/data-slicer.ui.h:7
+#: ../src/dialogs/dialog-stf.ui.h:60
+msgid "Format"
+msgstr "תבנית"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:218
+msgid "Indentation"
+msgstr "הזחה"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:219
+msgid "Rotation"
+msgstr "סיבוב"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-sheet-compare.c:224
+msgid "Locked"
+msgstr "נעולה"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:225
+msgid "Hidden"
+msgstr "מוסתר"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:263
+msgid "Various"
+msgstr "שונות"
+
+# from: Firefox
+#: ../src/dialogs/dialog-sheet-compare.c:272
+msgid "Added"
+msgstr "תאריך הוספה"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:274
+msgid "Changed"
+msgstr "שונה"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "Yes"
+msgstr "כן"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "No"
+msgstr "לא"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:380
+#: ../src/dialogs/dialog-sheet-compare.c:395
+msgid "Center"
+msgstr "מרכז"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:381
+msgid "Fill"
+msgstr "מילוי"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:384
+#: ../src/dialogs/dialog-sheet-compare.c:397 ../src/wbc-gtk-actions.c:3705
+msgid "Distributed"
+msgstr "מפוזר"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:526
+msgid "Unavailable"
+msgstr "לא זמין"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:740
+msgid "New"
+msgstr "חדש"
+
+# from: LibreOffice
+#. Translators: Table header for column with number of "Rows"
+#: ../src/dialogs/dialog-sheet-order.c:742
+msgctxt "sheetlist"
+msgid "Rows"
+msgstr "שורות"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-simulation.c:234 ../src/wbc-gtk.c:4060
+msgid "Average"
+msgstr "ממוצע"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-solver.c:552 ../src/tools/gnm-solver.c:1688
+msgid "Optimal"
+msgstr "מיטבי"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:590
+msgid "Ready"
+msgstr "מוכנה"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-solver.c:593
+msgid "Preparing"
+msgstr "בהכנה"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:603
+msgid "Done"
+msgstr "סיום"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-solver.c:607 ../src/gui-util.c:1068
+msgid "Error"
+msgstr "שגיאה"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:610
+msgid "Cancelled"
+msgstr "בוטלה"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf-export.c:588
+msgid "Export"
+msgstr "יִצּוא"
+
+# from: KDE Dolphin
+#. Group by Columns
+#: ../src/dialogs/anova-one.ui.h:5 ../src/dialogs/chi-squared.ui.h:5
+#: ../src/dialogs/correlation.ui.h:6 ../src/dialogs/covariance.ui.h:6
+#: ../src/dialogs/descriptive-stats.ui.h:6
+#: ../src/dialogs/fourier-analysis.ui.h:5 ../src/dialogs/frequency.ui.h:6
+#: ../src/dialogs/histogram.ui.h:6 ../src/dialogs/normality-tests.ui.h:6
+#: ../src/dialogs/one-mean-test.ui.h:5
+#: ../src/dialogs/principal-components.ui.h:6 ../src/dialogs/rank.ui.h:6
+#: ../src/dialogs/sampling.ui.h:6 ../src/dialogs/sign-test.ui.h:5
+msgctxt "groupby"
+msgid "_Columns"
+msgstr "עמודות"
+
+# from: LibreOffice
+#. Group by Rows
+#: ../src/dialogs/anova-one.ui.h:7 ../src/dialogs/chi-squared.ui.h:7
+#: ../src/dialogs/correlation.ui.h:8 ../src/dialogs/covariance.ui.h:8
+#: ../src/dialogs/descriptive-stats.ui.h:8 ../src/dialogs/exp-smoothing.ui.h:7
+#: ../src/dialogs/fourier-analysis.ui.h:7 ../src/dialogs/frequency.ui.h:8
+#: ../src/dialogs/histogram.ui.h:8 ../src/dialogs/moving-averages.ui.h:7
+#: ../src/dialogs/normality-tests.ui.h:8 ../src/dialogs/one-mean-test.ui.h:7
+#: ../src/dialogs/principal-components.ui.h:8 ../src/dialogs/rank.ui.h:8
+#: ../src/dialogs/sampling.ui.h:8 ../src/dialogs/sign-test.ui.h:7
+msgctxt "groupby"
+msgid "_Rows"
+msgstr "שורות"
+
+# from: Geany
+#: ../src/dialogs/anova-one.ui.h:9 ../src/dialogs/anova-two.ui.h:3
+#: ../src/dialogs/chi-squared.ui.h:9 ../src/dialogs/correlation.ui.h:4
+#: ../src/dialogs/covariance.ui.h:4 ../src/dialogs/descriptive-stats.ui.h:4
+#: ../src/dialogs/exp-smoothing.ui.h:8 ../src/dialogs/fourier-analysis.ui.h:8
+#: ../src/dialogs/frequency.ui.h:4 ../src/dialogs/histogram.ui.h:4
+#: ../src/dialogs/mean-tests.ui.h:4 ../src/dialogs/moving-averages.ui.h:8
+#: ../src/dialogs/normality-tests.ui.h:4 ../src/dialogs/one-mean-test.ui.h:9
+#: ../src/dialogs/principal-components.ui.h:4 ../src/dialogs/rank.ui.h:4
+#: ../src/dialogs/regression.ui.h:7 ../src/dialogs/sampling.ui.h:4
+#: ../src/dialogs/sign-test-two.ui.h:4 ../src/dialogs/sign-test.ui.h:9
+#: ../src/dialogs/variance-tests.ui.h:4
+#: ../src/dialogs/wilcoxon-mann-whitney.ui.h:4
+msgid "_Labels"
+msgstr "תוויות"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/autofilter-top10.ui.h:5
+msgid "Items"
+msgstr "פריטים"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/cell-format-cond.ui.h:2
+msgid "E_xpand"
+msgstr "הרחב"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:3
+msgid "Condition:"
+msgstr "תנאי:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:13
+msgid "_Edit Style"
+msgstr "עריכת סגנון"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:8 ../src/dialogs/dialog-stf-export.ui.h:16
+msgid "Custom"
+msgstr "התאמה אישית"
+
+# from: GTK 3
+#. Cell border
+#: ../src/dialogs/cell-format.ui.h:47
+msgctxt "border"
+msgid "None"
+msgstr "ללא"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:50
+msgid "Inside"
+msgstr "בפנים"
+
+# from: GTK 3
+#. Cell border line
+#: ../src/dialogs/cell-format.ui.h:55
+msgctxt "line"
+msgid "None"
+msgstr "ללא"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-sort.ui.h:4
+msgid "Locale:"
+msgstr "הגדרות אזוריות:"
+
+# from: KDE Dolphin
+#. Group Columns
+#: ../src/dialogs/colrow.ui.h:3
+msgctxt "group"
+msgid "_Columns"
+msgstr "עמודות"
+
+# from: LibreOffice
+#. Group Rows
+#: ../src/dialogs/colrow.ui.h:5
+msgctxt "group"
+msgid "_Rows"
+msgstr "שורות"
+
+# from: KDE KIO
+#: ../src/dialogs/col-width.ui.h:4 ../src/dialogs/row-height.ui.h:4
+#: ../src/dialogs/sheetobject-size.ui.h:15
+msgid "x"
+msgstr "ה"
+
+# from: LibreOffice
+#: ../src/dialogs/dao.ui.h:1
+msgid "Values"
+msgstr "ערכים"
+
+# from: Geany
+#: ../src/dialogs/data-slicer.ui.h:3
+msgid "_Format"
+msgstr "תבנית"
+
+# from: GTK 3
+#: ../src/dialogs/data-slicer.ui.h:6
+msgid "_Layout"
+msgstr "פריסה"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:5
+msgid "Always"
+msgstr "תמיד"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf-export.ui.h:6
+msgid "Never"
+msgstr "לעולם לא"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:7
+msgid "Space"
+msgstr "רווח"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:8
+msgid "Tab"
+msgstr "Tab"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:18
+msgid "Escape"
+msgstr "Escape"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf-export.ui.h:21
+msgid "Preserve"
+msgstr "שמירה"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.ui.h:39
+msgid "_Locale"
+msgstr "הגדרות אזוריות"
+
+# from: Xfce thunar
+#: ../src/dialogs/dialog-stf-export.ui.h:41
+msgid "_Format:"
+msgstr "פורמט:"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf.ui.h:32
+msgid "Main"
+msgstr "ראשי"
+
+# from: KDE Dolphin
+#. Columns in imported text
+#: ../src/dialogs/dialog-stf.ui.h:56
+msgctxt "import"
+msgid "Columns"
+msgstr "עמודות"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-stf.ui.h:57
+msgid "Fixed"
+msgstr "קבוע"
+
+# from: GTK 3
+#: ../src/dialogs/doc-meta-data.ui.h:33
+msgid "Type: "
+msgstr "סוג:"
+
+# from: KDE Dolphin
+#. Group by Columns
+#: ../src/dialogs/exp-smoothing.ui.h:5 ../src/dialogs/moving-averages.ui.h:5
+msgctxt "groupby"
+msgid "C_olumns"
+msgstr "עמודות"
+
+# from: Firefox
+#: ../src/dialogs/exp-smoothing.ui.h:22 ../src/dialogs/moving-averages.ui.h:22
+msgid "n"
+msgstr "נ"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:9
+msgid "_Start value:"
+msgstr "ערך התחלתי:"
+
+# from: LibreOffice
+#: ../src/dialogs/frequency.ui.h:15
+msgid "C_ategories"
+msgstr "קטגוריות"
+
+# from: LibreOffice
+#: ../src/dialogs/goto.ui.h:3
+msgid "Columns:"
+msgstr "עמודות:"
+
+# from: GTK 3
+#. Cell operation while paste
+#: ../src/dialogs/paste-special.ui.h:16
+msgctxt "operation"
+msgid "_None"
+msgstr "ללא"
+
+# from: GTK 3
+#. Region operation while paste
+#: ../src/dialogs/paste-special.ui.h:23
+msgctxt "operation"
+msgid "None"
+msgstr "ללא"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:6
+msgid "Top margin:"
+msgstr "שוליים עליונים: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:8
+msgid "Left margin:"
+msgstr "שוליים שמאליים: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:9
+msgid "Right margin:"
+msgstr "שוליים ימיניים: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:11
+msgid "Bottom margin:"
+msgstr "שוליים תחתונים: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:15
+msgid "_Horizontally"
+msgstr "אופקי"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:16
+msgid "_Vertically"
+msgstr "אנכי"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:17
+msgid "Portrait"
+msgstr "לאורך"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:18
+msgid "Reverse portrait"
+msgstr "לאורך הפוך"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:19
+msgid "Landscape"
+msgstr "לרוחב"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:20
+msgid "Reverse landscape"
+msgstr "לרוחב הפוך"
+
+# from: GNOME Settings
+#: ../src/dialogs/print.ui.h:31
+msgid "Scale"
+msgstr "קנה מידה"
+
+# from: Firefox
+#: ../src/dialogs/print.ui.h:46
+msgid "_Black and white"
+msgstr "שחור ולבן"
+
+# from: KDE Dolphin
+#: ../src/dialogs/print.ui.h:56
+msgid "Apply _to:"
+msgstr "החלה על:"
+
+# from: GNOME Settings
+#: ../src/dialogs/recent.ui.h:6
+msgid "Last Used"
+msgstr "שימוש אחרון"
+
+# from: Xfce thunar
+#: ../src/dialogs/search-replace.ui.h:11
+msgid "Search & Replace"
+msgstr "חפש והחלף"
+
+# from: GTK 3
+#: ../src/dialogs/sheetobject-size.ui.h:9
+msgid "_Name:"
+msgstr "שם:"
+
+# from: LibreOffice
+#: ../src/dialogs/sheet-compare.ui.h:1
+msgid "Compare"
+msgstr "השוואה"
+
+# from: KDE Dolphin
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:3
+msgctxt "sheetsize"
+msgid "Columns"
+msgstr "עמודות"
+
+# from: LibreOffice
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:5
+msgctxt "sheetsize"
+msgid "Rows"
+msgstr "שורות"
+
+# from: KDE Dolphin
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:5
+msgctxt "shuffle"
+msgid "_Columns"
+msgstr "עמודות"
+
+# from: LibreOffice
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:7
+msgctxt "shuffle"
+msgid "_Rows"
+msgstr "שורות"
+
+# from: LibreOffice
+#: ../src/dialogs/shuffle.ui.h:8
+msgid "_Area"
+msgstr "שטח"
+
+# from: Geany
+#: ../src/dialogs/simulation.ui.h:4 ../src/tools/gnm-solver.c:1701
+#: ../src/tools/gnm-solver.c:1842
+msgid "Variables"
+msgstr "משתנים"
+
+# from: GNOME Settings
+#: ../src/dialogs/simulation.ui.h:18 ../src/tools/analysis-anova.c:460
+msgid "Summary"
+msgstr "תקציר"
+
+# from: LibreOffice
+#: ../src/dialogs/so-list.ui.h:2
+msgid "_Link:"
+msgstr "קישור:"
+
+# from: KDE KIO
+#: ../src/dialogs/so-list.ui.h:5
+msgid "_Content:"
+msgstr "תוכן:"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/solver.ui.h:4 ../src/tools/gnm-solver.c:441
+#: ../src/tools/gnm-solver.c:467
+msgid "Int"
+msgstr "Int"
+
+# from: LibreOffice
+#: ../src/dialogs/solver.ui.h:14
+msgid "Parameters"
+msgstr "משתנים"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:35
+msgid "P_rogram"
+msgstr "תכנית"
+
+# from: LibreOffice
+#: ../src/dialogs/so-scrollbar.ui.h:6
+msgid "Increment:"
+msgstr "הגדלה:"
+
+# from: GTK 3
+#: ../src/dialogs/tabulate.ui.h:11
+msgid "_Visual"
+msgstr "חזותי"
+
+# from: Xfce xfce4-settings
+#: ../src/func.c:1101
+msgid "Boolean"
+msgstr "בוליאני"
+
+# from: LibreOffice
+#: ../src/func.c:1105
+msgid "Area"
+msgstr "שטח"
+
+# from: LibreOffice
+#. Missing values will be NULL.
+#: ../src/func.c:1112
+msgid "Any"
+msgstr "כלשהו"
+
+# from: Xfce thunar
+#: ../src/gui-file.c:373
+msgid "Text Files"
+msgstr "קובצי טקסט"
+
+# from: LibreOffice
+#: ../src/gui-file.c:649 ../src/gui-file.c:666
+msgid "Untitled"
+msgstr "ללא כותרת"
+
+# from: KDE Frameworks
+#: ../src/gui-file.c:783
+msgid "Overwrite"
+msgstr "שכתוב"
+
+# from: GTK 3
+#: ../src/gui-util.c:1058
+msgid "Question"
+msgstr "שאלה"
+
+# from: GTK 3
+#: ../src/gui-util.c:1063
+msgid "Warning"
+msgstr "אזהרה"
+
+# from: GTK 3
+#: ../src/gui-util.h:150
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "פתיחה"
+
+# from: GTK 3
+#: ../src/gui-util.h:153
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "שמירה"
+
+# from: GTK 3
+#: ../src/gui-util.h:156
+msgctxt "Stock label"
+msgid "Save _As"
+msgstr "שמירה בשם"
+
+# from: GTK 3
+#: ../src/gui-util.h:159
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "ביטול"
+
+# from: GTK 3
+#: ../src/gui-util.h:162
+msgctxt "Stock label"
+msgid "_OK"
+msgstr "אישור"
+
+# from: GTK 3
+#: ../src/item-bar.c:858
+msgid "Width:"
+msgstr "רוחב:"
+
+# from: KDE Dolphin
+#: ../src/item-bar.c:858
+msgid "Height"
+msgstr "גובה"
+
+# from: KDE Dolphin
+#: ../src/parser.y:1653
+msgid "Invalid expression"
+msgstr "ביטוי שגוי"
+
+# from: KDE Dolphin
+#: ../src/print-info.c:666 ../src/widgets/gnm-fontbutton.c:464
+msgid "Title"
+msgstr "כותרת"
+
+# from: GTK 3
+#: ../src/print.c:1331
+msgid "Preparing to print"
+msgstr "בהכנה להדפסה"
+
+# from: GTK 3
+#: ../src/print.c:1891
+msgid "Print to File"
+msgstr "הדפסה לקובץ"
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2319
+msgid "Up"
+msgstr "מעלה"
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2322
+msgid "Down"
+msgstr "מטה"
+
+# from: GTK 3
+#: ../src/sheet-object.c:280 ../src/wbc-gtk-actions.c:2029
+msgid "Print"
+msgstr "הדפסה"
+
+# from: Geany
+#: ../src/sheet-object-component.c:191
+msgid "Save as"
+msgstr "שמירה בשם"
+
+# from: KDE Dolphin
+#. Translators: Series as "Columns"
+#: ../src/sheet-object-graph.c:769
+msgctxt "graph"
+msgid "Columns"
+msgstr "עמודות"
+
+# from: LibreOffice
+#. Translators: Series as "Rows"
+#: ../src/sheet-object-graph.c:771
+msgctxt "graph"
+msgid "Rows"
+msgstr "שורות"
+
+# from: LibreOffice
+#: ../src/tools/analysis-tools.c:4058
+msgid "Point"
+msgstr "נקודה"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1163
+msgid "Timeout"
+msgstr "תום זמן המתנה"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1657
+msgid "Target"
+msgstr "יעד"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1661
+msgid "Status"
+msgstr "מצב"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1674
+msgid "Minimize"
+msgstr "מזעור"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1677
+msgid "Maximize"
+msgstr "הגדלה"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1747
+msgid "Condition"
+msgstr "תנאי"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1946
+msgid "Program"
+msgstr "תכנית"
+
+# from: GTK 3
+#: ../src/tools/simulation.c:249
+msgid "Mode"
+msgstr "מצב"
+
+# from: GTK 3
+#: ../src/tools/simulation.c:254
+msgid "Range"
+msgstr "טווח"
+
+# from: GTK 3
+#: ../src/tools/simulation.c:255 ../src/wbc-gtk.c:4061
+msgid "Count"
+msgstr "מונה"
+
+# from: Firefox
+#: ../src/tools/simulation.c:340
+msgid "Report"
+msgstr "דיווח"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:1660
+msgid "Format as Number"
+msgstr "עיצוב כמספר"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:1677
+msgid "Format as Currency"
+msgstr "עיצוב כמטבע"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:1691 ../src/wbc-gtk-actions.c:1698
+msgid "Format as Percentage"
+msgstr "עיצוב כאחוז"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:1980
+msgid "_New"
+msgstr "חדש"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2023
+msgid "Print Pre_view"
+msgstr "תצוגה מקדימה להדפסה"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2044
+msgid "_Close"
+msgstr "סגירה"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2051
+msgid "_Quit"
+msgstr "יציאה"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2069
+msgid "_Modify"
+msgstr "שינוי"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2102
+msgid "_Object"
+msgstr "עצם"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2125
+msgid "_Text"
+msgstr "טקסט"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2148
+msgid "_Statistics"
+msgstr "סטטיסטיקה"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2225
+msgid "_Functions"
+msgstr "פונקציות"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2306
+msgid "Re_name..."
+msgstr "שינוי שם…"
+
+# from: Xfce xfce4-settings
+#: ../src/wbc-gtk-actions.c:2504
+msgid "Arra_y"
+msgstr "מערך"
+
+# from: GNOME Settings
+#: ../src/wbc-gtk-actions.c:2516
+msgid "_Inputs"
+msgstr "ערוצי קלט"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2607
+msgid "S_earch..."
+msgstr "חיפוש…"
+
+# from: Xfce thunar
+#: ../src/wbc-gtk-actions.c:2629
+msgid "Preferences..."
+msgstr "העדפות..."
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2698
+msgid "_New..."
+msgstr "חדש..."
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2704
+msgid "_From File..."
+msgstr "מקובץ…"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2786
+msgid "_Format..."
+msgstr "עיצוב...‏"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3278
+msgid "_Refresh"
+msgstr "רענון"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3373
+msgid "Rectangle"
+msgstr "מלבן"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3442
+msgid "Scientific"
+msgstr "מדעי"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3675
+msgid "_Strikethrough"
+msgstr "קו חוצה"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3683
+msgid "Su_perscript"
+msgstr "כתב עילי"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3685
+msgid "Superscript"
+msgstr "כתב עילי"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3691
+msgid "Subscrip_t"
+msgstr "כתב תחתי"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3693
+msgid "Subscript"
+msgstr "כתב תחתי"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:522
+msgid "Select"
+msgstr "בחירה"
+
+# from: LibreOffice
+#: ../src/wbc-gtk.c:3684
+msgid "Standard Toolbar"
+msgstr "סרגל כלים רגיל"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:372 ../src/widgets/gnm-fontbutton.c:482
+msgid "Sans 12"
+msgstr "Sans 12"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:466 ../src/widgets/gnm-fontbutton.c:593
+msgid "Pick a Font"
+msgstr "בחירת גופן"
+
+# from: Xfce thunar
+#: ../src/widgets/gnm-fontbutton.c:546
+msgid "Show size"
+msgstr "הצג גודל"
+
+# from: GNOME Settings
+#: ../src/widgets/gnm-text-view.c:323
+msgid "Thin"
+msgstr "צר"
+
+# from: LibreOffice
+#: ../src/widgets/gnm-text-view.c:325
+msgid "Light"
+msgstr "קל"
+
+# from: GTK 3
+#: ../src/widgets/gnm-text-view.c:327
+msgid "Medium"
+msgstr "בינוני"
+
+# from: LibreOffice
+#: ../src/widgets/gnm-text-view.c:328
+msgid "Semibold"
+msgstr "מודגש למחצה"
+
+# from: GTK 3
+#: ../src/workbook-cmd-format.c:96
+msgid "Increase Indent"
+msgstr "הגדלת זיח"

@@ -1,0 +1,994 @@
+# gnumeric in cnr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cnr\n"
+
+# from: KDE Frameworks
+#: ../plugins/fn-info/plugin.xml.in.h:3 ../src/gui-util.c:1053
+msgid "Information"
+msgstr "Informacija"
+
+# from: KDE KIO
+#: ../plugins/mps/mps.c:592 ../src/dialogs/dialog-formula-guru.c:895
+#: ../src/dialogs/dialog-search.c:437 ../src/tools/gnm-solver.c:1660
+msgid "Type"
+msgstr "Tip"
+
+# from: KDE Frameworks
+#: ../src/cmd-edit.c:304 ../src/cmd-edit.c:371
+msgid "Paste"
+msgstr "Nalijepi"
+
+# from: KDE Frameworks
+#: ../src/commands.c:1589 ../src/commands.c:1590 ../src/sheet.c:4942
+msgid "Clear"
+msgstr "Očisti"
+
+# from: KDE KIO
+#: ../src/commands.c:2158 ../src/dialogs/dialog-preferences.c:1224
+msgid "Sorting"
+msgstr "Ređanje"
+
+# from: KDE KIO
+#: ../src/commands.c:4853 ../src/commands.c:5924
+#: ../src/dialogs/dialog-doc-metadata.c:1902
+#: ../src/dialogs/dialog-formula-guru.c:891
+#: ../src/dialogs/dialog-function-select.c:1279
+#: ../src/dialogs/dialog-scenarios.c:521 ../src/dialogs/dialog-simulation.c:213
+#: ../src/dialogs/dialog-zoom.c:194 ../src/format-template.c:216
+msgid "Name"
+msgstr "Ime"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-about.c:66
+msgid "Documentation"
+msgstr "Dokumentacija"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-about.c:67
+msgid "Translation"
+msgstr "Prevod"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-analysis-tool-kaplan-meier.c:527
+#: ../src/wbc-gtk-actions.c:1028
+msgid "Group"
+msgstr "Grupa"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-autoformat.c:70
+msgid "4"
+msgstr "4"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-autoformat.c:71
+msgid "2"
+msgstr "2"
+
+# from: KDE Frameworks
+#. xgettext: This refers to a "none underline"
+#: ../src/dialogs/dialog-cell-format.c:71
+#: ../src/dialogs/dialog-cell-format.c:867
+msgctxt "underline"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-cell-format.c:1726 ../src/dialogs/data-slicer.ui.h:2
+msgid "Source"
+msgstr "Izvor"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-cell-format.c:2362
+#: ../src/dialogs/dialog-sheet-compare.c:203
+msgid "Pattern"
+msgstr "Obrazac"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-data-slicer.c:140
+msgid "Filter"
+msgstr "Filter"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-delete-cells.c:122
+#: ../src/dialogs/scenario-manager.ui.h:4 ../src/wbc-gtk-actions.c:334
+#: ../src/wbc-gtk-actions.c:348
+msgid "Delete"
+msgstr "Obriši"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-doc-metadata.c:711
+msgid "Unknown"
+msgstr "nepoznato"
+
+# from: KDE Frameworks
+#. IMPORTANT: OBEY THE ORDER 0 - 3 - 2 - 1
+#: ../src/dialogs/dialog-doc-metadata.c:2227
+#: ../src/dialogs/doc-meta-data.ui.h:14 ../src/dialogs/hf-config.ui.h:18
+msgid "File"
+msgstr "Fajl"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-doc-metadata.c:2229
+#: ../src/dialogs/doc-meta-data.ui.h:35
+msgid "Properties"
+msgstr "Svojstva"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-doc-metadata.c:2230
+#: ../src/dialogs/dialog-function-select.c:1284
+#: ../src/dialogs/dialog-plugin-manager.c:710
+#: ../src/dialogs/dialog-sheet-compare.c:713
+#: ../src/dialogs/doc-meta-data.ui.h:29 ../src/ssconvert.c:370
+msgid "Description"
+msgstr "Opis"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-function-select.c:769
+msgid "Arguments:"
+msgstr "Argumenti:"
+
+# from: KDE Frameworks
+#. Not translated
+#: ../src/dialogs/dialog-function-select.c:823
+msgid "See also: "
+msgstr "Vidi i:"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-function-select.c:840
+msgid ", "
+msgstr ", "
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-insert-cells.c:123 ../src/wbc-gtk.c:516
+msgid "Insert"
+msgstr "Umetni"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-password.c:59
+msgid "Password:"
+msgstr "Lozinka:"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-plugin-manager.c:273 ../src/gui-file.c:784
+msgid "Cancel"
+msgstr "Odustani"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-plugin-manager.c:274
+msgid "Add"
+msgstr "Dodaj"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-plugin-manager.c:733
+msgid "Directory"
+msgstr "Fascikla"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-preferences.c:1215
+#: ../src/dialogs/dialog-sheet-compare.c:206
+#: ../src/dialogs/cell-format-cond.ui.h:7 ../src/dialogs/cell-format.ui.h:38
+#: ../src/widgets/gnm-fontbutton.c:1158
+msgid "Font"
+msgstr "Font"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-preferences.c:1217
+msgid "Tools"
+msgstr "Alatke"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-preferences.c:1218
+msgid "Undo"
+msgstr "Opozovi"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-random-generator.c:108
+#: ../src/dialogs/search-replace.ui.h:28 ../src/dialogs/search.ui.h:17
+#: ../src/widgets/gnm-text-view.c:326
+msgid "Normal"
+msgstr "normalni"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-search.c:372
+msgid "Comment"
+msgstr "komentar"
+
+# from: KDE Frameworks
+#. ALSO "<control>2"
+#: ../src/dialogs/dialog-sheet-compare.c:207 ../src/wbc-gtk-actions.c:3632
+#: ../src/widgets/gnm-text-view.c:329
+msgid "Bold"
+msgstr "podebljani"
+
+# from: KDE Frameworks
+#. ALSO "<control>3"
+#: ../src/dialogs/dialog-sheet-compare.c:208 ../src/wbc-gtk-actions.c:3640
+msgid "Italic"
+msgstr "kurzivni"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-sheet-compare.c:212
+#: ../src/dialogs/dialog-sheet-compare.c:266
+msgid "Size"
+msgstr "Veličina"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "Yes"
+msgstr "da"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-sheet-compare.c:377 ../src/wbc-gtk-actions.c:3411
+msgid "General"
+msgstr "Opšte"
+
+# from: KDE Frameworks
+#. start sub menu
+#: ../src/dialogs/dialog-sheet-compare.c:378 ../src/dialogs/cell-format.ui.h:42
+#: ../src/sheet-control-gui.c:2313 ../src/wbc-gtk-actions.c:3862
+msgid "Left"
+msgstr "lijevo"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-sheet-compare.c:379 ../src/dialogs/cell-format.ui.h:43
+#: ../src/sheet-control-gui.c:2316 ../src/wbc-gtk-actions.c:3864
+msgid "Right"
+msgstr "desno"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-sheet-compare.c:393
+#: ../src/dialogs/autofilter-top10.ui.h:3 ../src/dialogs/cell-format.ui.h:40
+msgid "Top"
+msgstr "vrh"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-sheet-compare.c:394
+#: ../src/dialogs/autofilter-top10.ui.h:4 ../src/dialogs/cell-format.ui.h:44
+#: ../src/wbc-gtk-actions.c:3870
+msgid "Bottom"
+msgstr "dno"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-sheet-compare.c:403 ../src/dialogs/cell-format.ui.h:45
+#: ../src/widgets/gnm-text-view.c:281
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-sheet-compare.c:721
+#: ../src/dialogs/search-replace.ui.h:6
+msgid "Location"
+msgstr "Lokacija"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-sheet-compare.c:740
+msgid "New"
+msgstr "Novo"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-sheet-order.c:1496
+#: ../src/dialogs/dialog-sheet-order.c:1507
+msgid "Default"
+msgstr "podrazumijevani"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-solver.c:607 ../src/gui-util.c:1068
+msgid "Error"
+msgstr "Greška"
+
+# from: KDE Frameworks
+#: ../src/dialogs/advanced-filter.ui.h:5 ../src/dialogs/anova-one.ui.h:10
+#: ../src/dialogs/anova-two.ui.h:6 ../src/dialogs/chi-squared.ui.h:10
+#: ../src/dialogs/consolidate.ui.h:12 ../src/dialogs/correlation.ui.h:10
+#: ../src/dialogs/covariance.ui.h:10 ../src/dialogs/descriptive-stats.ui.h:10
+#: ../src/dialogs/exp-smoothing.ui.h:14 ../src/dialogs/fourier-analysis.ui.h:9
+#: ../src/dialogs/moving-averages.ui.h:13
+#: ../src/dialogs/normality-tests.ui.h:10 ../src/dialogs/one-mean-test.ui.h:10
+#: ../src/dialogs/principal-components.ui.h:10
+#: ../src/dialogs/random-generation-cor.ui.h:5 ../src/dialogs/rank.ui.h:10
+#: ../src/dialogs/sign-test.ui.h:10 ../src/dialogs/variance-tests.ui.h:5
+#: ../src/dialogs/wilcoxon-mann-whitney.ui.h:5
+msgid "Input"
+msgstr "unesite"
+
+# from: KDE Dolphin
+#. Group by Columns
+#: ../src/dialogs/anova-one.ui.h:5 ../src/dialogs/chi-squared.ui.h:5
+#: ../src/dialogs/correlation.ui.h:6 ../src/dialogs/covariance.ui.h:6
+#: ../src/dialogs/descriptive-stats.ui.h:6
+#: ../src/dialogs/fourier-analysis.ui.h:5 ../src/dialogs/frequency.ui.h:6
+#: ../src/dialogs/histogram.ui.h:6 ../src/dialogs/normality-tests.ui.h:6
+#: ../src/dialogs/one-mean-test.ui.h:5
+#: ../src/dialogs/principal-components.ui.h:6 ../src/dialogs/rank.ui.h:6
+#: ../src/dialogs/sampling.ui.h:6 ../src/dialogs/sign-test.ui.h:5
+msgctxt "groupby"
+msgid "_Columns"
+msgstr "Kolone"
+
+# from: KDE KIO
+#: ../src/dialogs/anova-one.ui.h:12 ../src/dialogs/anova-two.ui.h:8
+#: ../src/dialogs/chi-squared.ui.h:14 ../src/dialogs/exp-smoothing.ui.h:26
+#: ../src/dialogs/fill-series.ui.h:18 ../src/dialogs/fourier-analysis.ui.h:11
+#: ../src/dialogs/moving-averages.ui.h:25
+#: ../src/dialogs/random-generation-cor.ui.h:7
+#: ../src/dialogs/random-generation.ui.h:7 ../src/dialogs/rank.ui.h:14
+#: ../src/dialogs/scenario-manager.ui.h:11 ../src/dialogs/sheet-compare.ui.h:6
+#: ../src/dialogs/simulation.ui.h:11 ../src/dialogs/solver.ui.h:34
+msgid "Options"
+msgstr "Opcije"
+
+# from: KDE Dolphin
+#: ../src/dialogs/anova-two.ui.h:5 ../src/dialogs/descriptive-stats.ui.h:19
+#: ../src/dialogs/random-generation.ui.h:6 ../src/dialogs/sampling.ui.h:21
+msgid "1"
+msgstr "1"
+
+# from: KDE Frameworks
+#: ../src/dialogs/autoformat.ui.h:3
+msgid "_Settings"
+msgstr "Podešavanje"
+
+# from: KDE Frameworks
+#: ../src/dialogs/autoformat.ui.h:10 ../src/dialogs/cell-format.ui.h:19
+msgid "_Left"
+msgstr "lijevo"
+
+# from: KDE Frameworks
+#: ../src/dialogs/autoformat.ui.h:11 ../src/dialogs/cell-format.ui.h:25
+msgid "_Right"
+msgstr "desno"
+
+# from: KDE Frameworks
+#: ../src/dialogs/autoformat.ui.h:12 ../src/dialogs/cell-format.ui.h:29
+msgid "_Top"
+msgstr "vrh"
+
+# from: KDE Frameworks
+#: ../src/dialogs/autoformat.ui.h:13 ../src/dialogs/cell-format.ui.h:31
+msgid "_Bottom"
+msgstr "dno"
+
+# from: KDE Dolphin
+#: ../src/dialogs/autoformat.ui.h:15
+msgid "Preview"
+msgstr "Pregled"
+
+# from: KDE Frameworks
+#: ../src/dialogs/autoformat.ui.h:16
+msgid "Name:"
+msgstr "Ime: "
+
+# from: KDE KIO
+#: ../src/dialogs/cell-format.ui.h:5 ../src/dialogs/hf-config.ui.h:8
+#: ../src/wbc-gtk-actions.c:3448
+msgid "Date"
+msgstr "datum"
+
+# from: KDE KIO
+#: ../src/dialogs/cell-format.ui.h:20
+msgid "_General"
+msgstr "Opšte"
+
+# from: KDE Frameworks
+#. Cell border
+#: ../src/dialogs/cell-format.ui.h:47
+msgctxt "border"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+#. Cell border line
+#: ../src/dialogs/cell-format.ui.h:55
+msgctxt "line"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE KIO
+#: ../src/dialogs/cell-format.ui.h:92
+msgid "Hi_de"
+msgstr "Sakrij"
+
+# from: KDE Dolphin
+#. Group Columns
+#: ../src/dialogs/colrow.ui.h:3
+msgctxt "group"
+msgid "_Columns"
+msgstr "Kolone"
+
+# from: KDE KIO
+#: ../src/dialogs/col-width.ui.h:4 ../src/dialogs/row-height.ui.h:4
+#: ../src/dialogs/sheetobject-size.ui.h:15
+msgid "x"
+msgstr "i"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-stf-export.ui.h:25 ../src/dialogs/quit.ui.h:2
+msgid "Select _All"
+msgstr "Izaberi sve"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-stf.ui.h:9
+msgid "F_inish"
+msgstr "Završi"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-stf.ui.h:11
+msgid "Encoding:"
+msgstr "Kodiranje:"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-stf.ui.h:53
+msgid "_Clear"
+msgstr "Očisti"
+
+# from: KDE Dolphin
+#. Columns in imported text
+#: ../src/dialogs/dialog-stf.ui.h:56
+msgctxt "import"
+msgid "Columns"
+msgstr "Kolone"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-stf.ui.h:57
+msgid "Fixed"
+msgstr "fiksna"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-zoom.ui.h:1 ../src/wbc-gtk-actions.c:4127
+#: ../src/wbc-gtk-actions.c:4146
+msgid "Zoom"
+msgstr "Uveličanje"
+
+# from: KDE Frameworks
+#: ../src/dialogs/doc-meta-data.ui.h:32
+msgid "Name: "
+msgstr "Ime: "
+
+# from: KDE KIO
+#: ../src/dialogs/doc-meta-data.ui.h:33
+msgid "Type: "
+msgstr "Tip:"
+
+# from: KDE Dolphin
+#. Group by Columns
+#: ../src/dialogs/exp-smoothing.ui.h:5 ../src/dialogs/moving-averages.ui.h:5
+msgctxt "groupby"
+msgid "C_olumns"
+msgstr "Kolone"
+
+# from: KDE KIO
+#: ../src/dialogs/fill-series.ui.h:5
+msgid "Type:"
+msgstr "Tip:"
+
+# from: KDE KIO
+#: ../src/dialogs/fill-series.ui.h:8
+msgid "_Date"
+msgstr "datum"
+
+# from: KDE Frameworks
+#: ../src/dialogs/frequency.ui.h:10 ../src/dialogs/histogram.ui.h:10
+#: ../src/dialogs/kaplan-meier.ui.h:7 ../src/dialogs/mean-tests.ui.h:5
+#: ../src/dialogs/regression.ui.h:8 ../src/dialogs/sampling.ui.h:10
+#: ../src/dialogs/sign-test-two.ui.h:5
+msgid "_Input"
+msgstr "unesite"
+
+# from: KDE Frameworks
+#: ../src/dialogs/goto.ui.h:1
+msgid "Go To..."
+msgstr "Idi na…"
+
+# from: KDE Dolphin
+#: ../src/dialogs/hf-config.ui.h:20
+msgid "Path"
+msgstr "putanja|/|$[svojstva naredbeno 'detalji:\nputanja' spiskovno 'dopunski detalji: putanja']"
+
+# from: KDE KIO
+#: ../src/dialogs/hyperlink.ui.h:2
+msgid "T_ype:"
+msgstr "Tip:"
+
+# from: KDE KIO
+#: ../src/dialogs/kaplan-meier.ui.h:16 ../src/dialogs/regression.ui.h:13
+#: ../src/dialogs/sampling.ui.h:23
+msgid "O_ptions"
+msgstr "Opcije"
+
+# from: KDE Frameworks
+#: ../src/dialogs/mean-tests.ui.h:14
+msgid "_Unknown"
+msgstr "nepoznato"
+
+# from: KDE Frameworks
+#: ../src/dialogs/mean-tests.ui.h:22 ../src/dialogs/sign-test-two.ui.h:11
+msgid "_Test"
+msgstr "Proba"
+
+# from: KDE Dolphin
+#: ../src/dialogs/moving-averages.ui.h:18
+msgid "3"
+msgstr "3"
+
+# from: KDE Frameworks
+#: ../src/dialogs/normality-tests.ui.h:17 ../src/dialogs/one-mean-test.ui.h:13
+#: ../src/dialogs/sign-test.ui.h:15 ../src/dialogs/variance-tests.ui.h:8
+msgid "Test"
+msgstr "Proba"
+
+# from: KDE Frameworks
+#: ../src/dialogs/paste-special.ui.h:4 ../src/wbc-gtk-actions.c:2397
+#: ../src/wbc-gtk-actions.c:2485
+msgid "_All"
+msgstr "sve"
+
+# from: KDE Frameworks
+#. Cell operation while paste
+#: ../src/dialogs/paste-special.ui.h:16
+msgctxt "operation"
+msgid "_None"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+#: ../src/dialogs/paste-special.ui.h:17
+msgid "A_dd"
+msgstr "Dodaj"
+
+# from: KDE Frameworks
+#. Region operation while paste
+#: ../src/dialogs/paste-special.ui.h:23
+msgctxt "operation"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+#: ../src/dialogs/print.ui.h:34
+msgid "Configure"
+msgstr "Podešavanje"
+
+# from: KDE Dolphin
+#: ../src/dialogs/print.ui.h:56
+msgid "Apply _to:"
+msgstr "Primijeni na:"
+
+# from: KDE Frameworks
+#: ../src/dialogs/quit.ui.h:12
+msgid "Save"
+msgstr "Sačuvaj"
+
+# from: KDE Frameworks
+#: ../src/dialogs/quit.ui.h:13
+msgid "Save document"
+msgstr "Sačuvaj dokument"
+
+# from: KDE Dolphin
+#: ../src/dialogs/quit.ui.h:15 ../src/dialogs/recent.ui.h:5
+msgid "Document"
+msgstr "dokument|/|$[svojstva naredbeno 'detalji:\ndokument' spiskovno 'dopunski detalji: dokument']"
+
+# from: KDE KIO
+#: ../src/dialogs/scenario-add.ui.h:4
+msgid "Comment:"
+msgstr "Komentar:"
+
+# from: KDE Frameworks
+#: ../src/dialogs/scenario-manager.ui.h:8 ../src/dialogs/workbook-attr.ui.h:5
+msgid "View"
+msgstr "Prikaz"
+
+# from: KDE Dolphin
+#: ../src/dialogs/search-replace.ui.h:12 ../src/dialogs/search.ui.h:1
+msgid "Search"
+msgstr "Traži"
+
+# from: KDE Frameworks
+#: ../src/dialogs/sheetobject-size.ui.h:9
+msgid "_Name:"
+msgstr "Ime: "
+
+# from: KDE Frameworks
+#: ../src/dialogs/sheet-order.ui.h:2 ../src/wbc-gtk-actions.c:2098
+#: ../src/wbc-gtk-actions.c:2280
+msgid "_Insert"
+msgstr "Umetni"
+
+# from: KDE Dolphin
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:3
+msgctxt "sheetsize"
+msgid "Columns"
+msgstr "Kolone"
+
+# from: KDE Dolphin
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:5
+msgctxt "shuffle"
+msgid "_Columns"
+msgstr "Kolone"
+
+# from: KDE KIO
+#: ../src/dialogs/so-button.ui.h:3 ../src/dialogs/so-checkbox.ui.h:3
+#: ../src/dialogs/so-frame.ui.h:2 ../src/dialogs/so-radiobutton.ui.h:3
+msgid "Label:"
+msgstr "Etiketa:"
+
+# from: KDE KIO
+#: ../src/dialogs/so-list.ui.h:5
+msgid "_Content:"
+msgstr "Sadržaj:"
+
+# from: KDE KIO
+#: ../src/dialogs/solver.ui.h:23
+msgid "_Type:"
+msgstr "Tip:"
+
+# from: KDE KIO
+#: ../src/dialogs/solver.ui.h:25
+msgid "Re_place"
+msgstr "Zamijeni"
+
+# from: KDE Frameworks
+#: ../src/dialogs/solver.ui.h:40
+msgid "_Name: "
+msgstr "Ime: "
+
+# from: KDE Frameworks
+#: ../src/dialogs/workbook-attr.ui.h:7
+msgid "Pa_ssword:"
+msgstr "Lozinka:"
+
+# from: KDE KIO
+#: ../src/gui-file.c:365 ../src/gui-file.c:582
+msgid "All Files"
+msgstr "svi fajlovi"
+
+# from: KDE KIO
+#: ../src/gui-file.c:402 ../src/gui-file.c:611
+msgid "File _type:"
+msgstr "Tip fajla:"
+
+# from: KDE Frameworks
+#: ../src/gui-file.c:783
+msgid "Overwrite"
+msgstr "Prebriši"
+
+# from: KDE Frameworks
+#: ../src/gui-util.c:1058
+msgid "Question"
+msgstr "Pitanje"
+
+# from: KDE Frameworks
+#: ../src/gui-util.c:1063
+msgid "Warning"
+msgstr "Upozorenje"
+
+# from: KDE KIO
+#: ../src/gui-util.h:150
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "Otvori"
+
+# from: KDE Frameworks
+#: ../src/gui-util.h:153
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "Sačuvaj"
+
+# from: KDE KIO
+#: ../src/gui-util.h:156
+msgctxt "Stock label"
+msgid "Save _As"
+msgstr "Sačuvaj kao"
+
+# from: KDE Frameworks
+#: ../src/gui-util.h:159
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "Odustani"
+
+# from: KDE Frameworks
+#: ../src/gui-util.h:162
+msgctxt "Stock label"
+msgid "_OK"
+msgstr "U redu"
+
+# from: KDE Dolphin
+#: ../src/item-bar.c:858
+msgid "Height"
+msgstr "visina|/|$[svojstva naredbeno 'detalji:\nvisina' spiskovno 'dopunski detalji: visina']"
+
+# from: KDE Frameworks
+#: ../src/item-cursor.c:819
+msgid "_Move"
+msgstr "Potez"
+
+# from: KDE Frameworks
+#: ../src/item-cursor.c:822 ../src/sheet-control-gui.c:2247
+#: ../src/sheet-object.c:258 ../src/sheet-object.c:277
+#: ../src/wbc-gtk-actions.c:2080
+msgid "_Copy"
+msgstr "Kopiraj"
+
+# from: KDE Frameworks
+#: ../src/item-cursor.c:843
+msgid "C_ancel"
+msgstr "Odustani"
+
+# from: KDE Dolphin
+#: ../src/parser.y:1653
+msgid "Invalid expression"
+msgstr "Loš izraz"
+
+# from: KDE Dolphin
+#: ../src/print-info.c:650
+msgid "Path "
+msgstr "putanja|/|$[svojstva naredbeno 'detalji:\nputanja' spiskovno 'dopunski detalji: putanja']"
+
+# from: KDE Dolphin
+#: ../src/print-info.c:666 ../src/widgets/gnm-fontbutton.c:464
+msgid "Title"
+msgstr "naslov|/|$[svojstva naredbeno 'detalji:\nnaslov' spiskovno 'dopunski detalji: naslov']"
+
+# from: KDE Frameworks
+#: ../src/sheet-control-gui.c:2245 ../src/sheet-object.c:276
+#: ../src/wbc-gtk-actions.c:2256
+msgid "Cu_t"
+msgstr "Isijeci"
+
+# from: KDE Frameworks
+#: ../src/sheet-control-gui.c:2249 ../src/wbc-gtk-actions.c:2263
+msgid "_Paste"
+msgstr "Nalijepi"
+
+# from: KDE Frameworks
+#: ../src/sheet-control-gui.c:2319
+msgid "Up"
+msgstr "Gore"
+
+# from: KDE KIO
+#: ../src/sheet-control-gui.c:2347 ../src/sheet-control-gui.c:2355
+#: ../src/wbc-gtk-actions.c:2825 ../src/wbc-gtk-actions.c:2859
+msgid "_Hide"
+msgstr "Sakrij"
+
+# from: KDE Dolphin
+#: ../src/sheet-control-gui.c:2348 ../src/sheet-control-gui.c:2356
+#: ../src/wbc-gtk-actions.c:2832 ../src/wbc-gtk-actions.c:2866
+msgid "_Unhide"
+msgstr "Otkrij"
+
+# from: KDE Frameworks
+#: ../src/sheet-object.c:278 ../src/wbc-gtk-actions.c:2066
+msgid "_Delete"
+msgstr "Obriši"
+
+# from: KDE Dolphin
+#: ../src/sheet-object.c:280 ../src/wbc-gtk-actions.c:2029
+msgid "Print"
+msgstr "Štampanje"
+
+# from: KDE KIO
+#: ../src/sheet-object-graph.c:399
+msgid "Open in _New Window"
+msgstr "Otvori u novom prozoru"
+
+# from: KDE Dolphin
+#. Translators: Series as "Columns"
+#: ../src/sheet-object-graph.c:769
+msgctxt "graph"
+msgid "Columns"
+msgstr "Kolone"
+
+# from: KDE Frameworks
+#: ../src/sheet-view.c:419
+msgid "Copy"
+msgstr "Kopiraj"
+
+# from: KDE Frameworks
+#: ../src/sheet-view.c:444 ../src/sheet-view.c:447
+msgid "Cut"
+msgstr "Isijeci"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:1971
+msgid "_File"
+msgstr "Fajl"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:1980
+msgid "_New"
+msgstr "Novo"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2023
+msgid "Print Pre_view"
+msgstr "Pregled pred štampanje"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2044
+msgid "_Close"
+msgstr "Zatvori"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2051
+msgid "_Quit"
+msgstr "Napusti"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2058
+msgid "_Edit"
+msgstr "Uređivanje"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2062
+msgid "C_lear"
+msgstr "Očisti"
+
+# from: KDE Dolphin
+#: ../src/wbc-gtk-actions.c:2075
+msgid "_Select"
+msgstr "Izaberi"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2088
+msgid "_View"
+msgstr "Prikaz"
+
+# from: KDE KIO
+#: ../src/wbc-gtk-actions.c:2105
+msgid "S_pecial"
+msgstr "posebno"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2141
+msgid "_Tools"
+msgstr "Alatke"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2191
+msgid "_Filter"
+msgstr "Filter"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2213
+msgid "_Help"
+msgstr "Pomoć"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2246
+msgid "_About"
+msgstr "O programu"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2301
+msgid "_Remove"
+msgstr "Ukloni"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2306
+msgid "Re_name..."
+msgstr "Preimenuj…"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2343
+msgid "F_ull Screen"
+msgstr "Cio ekran"
+
+# from: KDE Dolphin
+#: ../src/wbc-gtk-actions.c:2453 ../src/wbc-gtk-actions.c:2678
+msgid "_Columns"
+msgstr "Kolone"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2607
+msgid "S_earch..."
+msgstr "Traži…"
+
+# from: KDE Frameworks
+#. dubious
+#: ../src/wbc-gtk-actions.c:2642
+msgid "_Zoom..."
+msgstr "Uveličaj…"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2648
+msgid "Zoom _In"
+msgstr "Uveličaj"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2655
+msgid "Zoom _Out"
+msgstr "Umanji"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2698
+msgid "_New..."
+msgstr "Nova…"
+
+# from: KDE KIO
+#: ../src/wbc-gtk-actions.c:2923
+msgid "_Add..."
+msgstr "Dodaj..."
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:3278
+msgid "_Refresh"
+msgstr "Osvježi"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:3630
+msgid "_Bold"
+msgstr "podebljani"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:3638
+msgid "_Italic"
+msgstr "kurzivni"
+
+# from: KDE Dolphin
+#: ../src/wbc-gtk-actions.c:4125
+msgid "_Zoom"
+msgstr "Uveličanje"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk.c:519
+msgid "Remove"
+msgstr "Ukloni"
+
+# from: KDE KIO
+#: ../src/wbc-gtk.c:520
+msgid "Rename"
+msgstr "Preimenuj"
+
+# from: KDE Dolphin
+#: ../src/wbc-gtk.c:522
+msgid "Select"
+msgstr "Izaberi"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk.c:1744
+msgid "_Redo"
+msgstr "Ponovi"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk.c:1745
+msgid "_Undo"
+msgstr "Opozovi"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk.c:1790
+msgid "Discard"
+msgstr "Odbaci"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk.c:2909 ../src/wbc-gtk.c:2916
+msgid "_Discard"
+msgstr "Odbaci"
+
+# from: KDE KIO
+#: ../src/wbc-gtk.c:3618
+msgid "Hide"
+msgstr "Sakrij"
+
+# from: KDE Dolphin
+#: ../src/widgets/gnm-text-view.c:327
+msgid "Medium"
+msgstr "Srednje"
+
+# from: KDE Dolphin
+#: ../templates/autoformat/autoformat.Colourful.blue.xml.in.h:1
+msgid "Blue"
+msgstr "Plava"
+
+# from: KDE Dolphin
+#: ../templates/autoformat/autoformat.Colourful.orange.xml.in.h:1
+msgid "Orange"
+msgstr "Narandžasta"
+
+# from: KDE Dolphin
+#: ../templates/autoformat/autoformat.List.green.xml.in.h:1
+msgid "Green"
+msgstr "Zelena"

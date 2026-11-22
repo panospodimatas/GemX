@@ -1,0 +1,1711 @@
+# abiword in lb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lb\n"
+
+# from: LibreOffice
+#. DLG_Spell_AddToDict
+#. MENU_LABEL_SPELL_ADD
+#: po/tmp/ap_String_Id.h
+msgid "&Add"
+msgstr "Bäisetzen"
+
+# from: LibreOffice
+#. DLG_Options_Label_ViewAll
+#: po/tmp/ap_String_Id.h
+msgid "&All"
+msgstr "All"
+
+# from: LibreOffice
+#. DLG_ApplyButton
+#: po/tmp/ap_String_Id.h
+msgid "&Apply"
+msgstr "Uwennnen"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_BOLD
+#: po/tmp/ap_String_Id.h
+msgid "&Bold"
+msgstr "Fett"
+
+# from: LibreOffice
+#. MENU_LABEL_ALIGN_CENTER
+#: po/tmp/ap_String_Id.h
+msgid "&Center"
+msgstr "Mëtt"
+
+# from: Geany
+#. DLG_Spell_Change
+#: po/tmp/ap_String_Id.h
+msgid "&Change"
+msgstr "Änneren"
+
+# from: Geany
+#. DLG_CloseButton
+#. MENU_LABEL_FILE_CLOSE
+#: po/tmp/ap_String_Id.h
+msgid "&Close"
+msgstr "Zoumaachen"
+
+# from: Geany
+#. MENU_LABEL_EDIT_COPY
+#: po/tmp/ap_String_Id.h
+msgid "&Copy"
+msgstr "Kopéieren"
+
+# from: KDE Frameworks
+#. MENU_LABEL_TABLE_DELETE
+#: po/tmp/ap_String_Id.h
+msgid "&Delete"
+msgstr "Läschen"
+
+# from: Geany
+#. MENU_LABEL_FMT_DOCUMENT
+#: po/tmp/ap_String_Id.h
+msgid "&Document"
+msgstr "Dokument"
+
+# from: Geany
+#. MENU_LABEL_WINDOW
+#: po/tmp/ap_String_Id.h
+msgid "&Documents"
+msgstr "Dokumenter"
+
+# from: Geany
+#. DLG_Options_Btn_IgnoreEdit
+#. MENU_LABEL_EDIT
+#: po/tmp/ap_String_Id.h
+msgid "&Edit"
+msgstr "Beaarbeschten"
+
+# from: LibreOffice
+#. DLG_Field_Fields_No_Colon
+#: po/tmp/ap_String_Id.h
+msgid "&Fields"
+msgstr "Felder"
+
+# from: Geany
+#. DLG_RDF_Editor_Menu_File
+#. MENU_LABEL_FILE
+#: po/tmp/ap_String_Id.h
+msgid "&File"
+msgstr "Fichier"
+
+# from: Geany
+#. MENU_LABEL_EDIT_FIND
+#: po/tmp/ap_String_Id.h
+msgid "&Find"
+msgstr "Fannen"
+
+# from: Geany
+#. DLG_FR_FindNextButton
+#: po/tmp/ap_String_Id.h
+msgid "&Find Next"
+msgstr "Nächsten fannen"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_FONT
+#: po/tmp/ap_String_Id.h
+msgid "&Font"
+msgstr "Schrëft"
+
+# from: Geany
+#. MENU_LABEL_TABLE_FORMAT
+#: po/tmp/ap_String_Id.h
+msgid "&Format"
+msgstr "Formateiren"
+
+# from: LibreOffice
+#. DLG_PageSetup_Height
+#: po/tmp/ap_String_Id.h
+msgid "&Height:"
+msgstr "Héicht:"
+
+# from: Geany
+#. DLG_HelpButton
+#. MENU_LABEL_HELP
+#: po/tmp/ap_String_Id.h
+msgid "&Help"
+msgstr "Hëllef"
+
+# from: LibreOffice
+#. DLG_Spell_Ignore
+#: po/tmp/ap_String_Id.h
+msgid "&Ignore"
+msgstr "Ignoréieren"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_IMAGE
+#. MENU_LABEL_FMT_POSIMAGE
+#: po/tmp/ap_String_Id.h
+msgid "&Image"
+msgstr "Bild"
+
+# from: Geany
+#. DLG_InsertButton
+#. MENU_LABEL_INSERT
+#. MENU_LABEL_TABLE_INSERT
+#. DLG_Insert
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "&Insert"
+msgstr "Afügen"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_ITALIC
+#: po/tmp/ap_String_Id.h
+msgid "&Italic"
+msgstr "Kursiv"
+
+# from: LibreOffice
+#. DLG_PageSetup_Landscape
+#: po/tmp/ap_String_Id.h
+msgid "&Landscape"
+msgstr "Landschaft"
+
+# from: LibreOffice
+#. MENU_LABEL_TOOLS_LANGUAGE
+#: po/tmp/ap_String_Id.h
+msgid "&Language"
+msgstr "Sprooch"
+
+# from: Geany
+#. MENU_LABEL_ALIGN_LEFT
+#: po/tmp/ap_String_Id.h
+msgid "&Left"
+msgstr "Lenks"
+
+# from: Geany
+#. DLG_Goto_Label_Name
+#: po/tmp/ap_String_Id.h
+msgid "&Name:"
+msgstr "Numm:"
+
+# from: Geany
+#. MENU_LABEL_FILE_NEW
+#: po/tmp/ap_String_Id.h
+msgid "&New"
+msgstr "Nei"
+
+# from: Firefox
+#. MENU_LABEL_WINDOW_NEW
+#: po/tmp/ap_String_Id.h
+msgid "&New Window"
+msgstr "Nei Fënster"
+
+# from: Geany
+#. MENU_LABEL_FILE_OPEN
+#: po/tmp/ap_String_Id.h
+msgid "&Open"
+msgstr "Opmaachen"
+
+# from: Geany
+#. DLG_MailMerge_OpenFile
+#: po/tmp/ap_String_Id.h
+msgid "&Open File"
+msgstr "Fichier opmaachen"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_OVERLINE
+#: po/tmp/ap_String_Id.h
+msgid "&Overline"
+msgstr "Iwwersträichen"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_PARAGRAPH
+#: po/tmp/ap_String_Id.h
+msgid "&Paragraph"
+msgstr "Paragraphe"
+
+# from: Geany
+#. MENU_LABEL_EDIT_PASTE
+#: po/tmp/ap_String_Id.h
+msgid "&Paste"
+msgstr "Afügen"
+
+# from: Geany
+#. MENU_LABEL_TOOLS_PLUGINS
+#: po/tmp/ap_String_Id.h
+msgid "&Plugins"
+msgstr "Plugins"
+
+# from: LibreOffice
+#. DLG_PageSetup_Portrait
+#: po/tmp/ap_String_Id.h
+msgid "&Portrait"
+msgstr "Portrait"
+
+# from: Geany
+#. MENU_LABEL_FILE_PRINT
+#: po/tmp/ap_String_Id.h
+msgid "&Print"
+msgstr "Drécken"
+
+# from: KDE Frameworks
+#. MENU_LABEL_FILE_EXIT
+#: po/tmp/ap_String_Id.h
+msgid "&Quit"
+msgstr "Ophalen"
+
+# from: Geany
+#. MENU_LABEL_EDIT_REDO
+#: po/tmp/ap_String_Id.h
+msgid "&Redo"
+msgstr "Widderhuelen"
+
+# from: Geany
+#. DLG_FR_ReplaceButton
+#: po/tmp/ap_String_Id.h
+msgid "&Replace"
+msgstr "Ersetzen"
+
+# from: KDE Frameworks
+#. DLG_Options_Btn_IgnoreReset
+#: po/tmp/ap_String_Id.h
+msgid "&Reset"
+msgstr "Zerécksetzen"
+
+# from: Geany
+#. MENU_LABEL_ALIGN_RIGHT
+#: po/tmp/ap_String_Id.h
+msgid "&Right"
+msgstr "Riets"
+
+# from: LibreOffice
+#. MENU_LABEL_TABLE_DELETE_ROWS
+#. MENU_LABEL_TABLE_SELECT_ROW
+#: po/tmp/ap_String_Id.h
+msgid "&Row"
+msgstr "Zeil"
+
+# from: Geany
+#. MENU_LABEL_FILE_SAVE
+#: po/tmp/ap_String_Id.h
+msgid "&Save"
+msgstr "Späicheren"
+
+# from: Geany
+#. MENU_LABEL_TABLE_SELECT
+#: po/tmp/ap_String_Id.h
+msgid "&Select"
+msgstr "Auswielen"
+
+# from: LibreOffice
+#. MENU_LABEL_TOOLS_SPELLING
+#: po/tmp/ap_String_Id.h
+msgid "&Spelling"
+msgstr "Orthographie"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_TABLE
+#. MENU_LABEL_TABLE_INSERT_TABLE
+#. MENU_LABEL_TABLE_DELETE_TABLE
+#. MENU_LABEL_TABLE_SELECT_TABLE
+#: po/tmp/ap_String_Id.h
+msgid "&Table"
+msgstr "Tabell"
+
+# from: Geany
+#. MENU_LABEL_FMT_TABS
+#: po/tmp/ap_String_Id.h
+msgid "&Tabs"
+msgstr "Tabs"
+
+# from: Geany
+#. MENU_LABEL_TOOLS
+#: po/tmp/ap_String_Id.h
+msgid "&Tools"
+msgstr "Geschir"
+
+# from: Geany
+#. DLG_Field_Types_No_Colon
+#: po/tmp/ap_String_Id.h
+msgid "&Types"
+msgstr "Typen"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_UNDERLINE
+#: po/tmp/ap_String_Id.h
+msgid "&Underline"
+msgstr "Ënnerstrach"
+
+# from: Geany
+#. MENU_LABEL_EDIT_UNDO
+#: po/tmp/ap_String_Id.h
+msgid "&Undo"
+msgstr "Réckgängeg"
+
+# from: Geany
+#. MENU_LABEL_VIEW
+#. DLG_MW_ViewButton
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "&View"
+msgstr "Usicht"
+
+# from: LibreOffice
+#. DLG_PageSetup_Width
+#: po/tmp/ap_String_Id.h
+msgid "&Width:"
+msgstr "Breet:"
+
+# from: Geany
+#. MENU_LABEL_TOOLS_WORDCOUNT
+#: po/tmp/ap_String_Id.h
+msgid "&Word Count"
+msgstr "Wierder zielen"
+
+# from: LibreOffice
+#. DLG_PageFormat_A1
+#: po/tmp/ap_String_Id.h
+msgid "A1"
+msgstr "1"
+
+# from: LibreOffice
+#. DLG_PageFormat_A2
+#: po/tmp/ap_String_Id.h
+msgid "A2"
+msgstr "2"
+
+# from: LibreOffice
+#. DLG_PageFormat_A3
+#: po/tmp/ap_String_Id.h
+msgid "A3"
+msgstr "3"
+
+# from: LibreOffice
+#. DLG_PageFormat_A4
+#: po/tmp/ap_String_Id.h
+msgid "A4"
+msgstr "4"
+
+# from: LibreOffice
+#. DLG_PageFormat_A5
+#: po/tmp/ap_String_Id.h
+msgid "A5"
+msgstr "5"
+
+# from: LibreOffice
+#. DLG_PageNumbers_Alignment_No_Colon
+#: po/tmp/ap_String_Id.h
+msgid "Alignment"
+msgstr "Ausriichten"
+
+# from: LibreOffice
+#. DLG_Styles_LBL_All
+#. DLG_UP_All
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "All"
+msgstr "All"
+
+# from: LibreOffice
+#. FIELD_Application
+#: po/tmp/ap_String_Id.h
+msgid "Application"
+msgstr "Applikatioun"
+
+# from: LibreOffice
+#. DLG_Options_Btn_Apply
+#. DLG_Apply
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Apply"
+msgstr "Uwennnen"
+
+# from: LibreOffice
+#. FIELD_Document_Creator
+#. DLG_Goto_Column_Author
+#: po/tmp/ap_String_Id.h
+msgid "Author"
+msgstr "Auteur"
+
+# from: LibreOffice
+#. DLG_MetaData_Author_LBL
+#. DLG_Annotation_Author_LBL
+#. DLG_PLUGIN_MANAGER_AUTHOR
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Author:"
+msgstr "Auteur : "
+
+# from: Geany
+#. DLG_Options_Label_AutoSaveUnderline
+#: po/tmp/ap_String_Id.h
+msgid "Auto &Save"
+msgstr "Automatesch späicheren"
+
+# from: Geany
+#. DLG_Options_Label_AutoSave
+#: po/tmp/ap_String_Id.h
+msgid "Auto Save"
+msgstr "Automatesch späicheren"
+
+# from: Geany
+#. DLG_FormatFrame_Background
+#. DLG_FormatTable_Background
+#: po/tmp/ap_String_Id.h
+msgid "Background"
+msgstr "Hannergrond"
+
+# from: Geany
+#. DLG_FormatFrame_Background_Color
+#. DLG_FormatTable_Background_Color
+#: po/tmp/ap_String_Id.h
+msgid "Background color:"
+msgstr "Hannergrondfaarf:"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FMT_BOLD
+#. TOOLBAR_STATUSLINE_FMT_BOLD
+#. TOOLBAR_TOOLTIP_FMT_BOLD
+#. DLG_UFS_StyleBold
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Bold"
+msgstr "Fett"
+
+# from: LibreOffice
+#. DLG_FormatFrame_Borders
+#. DLG_FormatTable_Borders
+#. DLG_BorderShading_Borders
+#: po/tmp/ap_String_Id.h
+msgid "Borders"
+msgstr "Konturen"
+
+# from: Geany
+#. DLG_PageNumbers_Footer
+#: po/tmp/ap_String_Id.h
+msgid "Bottom"
+msgstr "Ënnen"
+
+# from: Geany
+#. MENU_LABEL_HELP_CREDITS
+#: po/tmp/ap_String_Id.h
+msgid "C&redits"
+msgstr "Credits"
+
+# from: LibreOffice
+#. DLG_Tab_Radio_Center
+#. DLG_PageNumbers_Center
+#. TOOLBAR_LABEL_ALIGN_CENTER
+#: po/tmp/ap_String_Id.h
+msgid "Center"
+msgstr "Mëtt"
+
+# from: Geany
+#. DLG_Styles_ModifyCharacter
+#: po/tmp/ap_String_Id.h
+msgid "Character"
+msgstr "Buschtaaw"
+
+# from: KDE Frameworks
+#. MENU_LABEL_EDIT_CLEAR
+#: po/tmp/ap_String_Id.h
+msgid "Cle&ar"
+msgstr "Eidelmaachen"
+
+# from: KDE Frameworks
+#. DLG_Tab_Button_Clear
+#: po/tmp/ap_String_Id.h
+msgid "Clear"
+msgstr "Eidelmaachen"
+
+# from: LibreOffice
+#. DLG_ListRevisions_Column3Label
+#: po/tmp/ap_String_Id.h
+msgid "Comment"
+msgstr "Kommentar"
+
+# from: LibreOffice
+#. TOC_TocHeading
+#: po/tmp/ap_String_Id.h
+msgid "Contents"
+msgstr "Inhalt"
+
+# from: Geany
+#. TOOLBAR_LABEL_EDIT_COPY
+#. TOOLBAR_STATUSLINE_EDIT_COPY
+#. TOOLBAR_TOOLTIP_EDIT_COPY
+#: po/tmp/ap_String_Id.h
+msgid "Copy"
+msgstr "Kopéieren"
+
+# from: Geany
+#. MENU_LABEL_EDIT_CUT
+#: po/tmp/ap_String_Id.h
+msgid "Cu&t"
+msgstr "Ausschneiden"
+
+# from: Geany
+#. TOOLBAR_LABEL_EDIT_CUT
+#. TOOLBAR_STATUSLINE_EDIT_CUT
+#. TOOLBAR_TOOLTIP_EDIT_CUT
+#: po/tmp/ap_String_Id.h
+msgid "Cut"
+msgstr "Ausschneiden"
+
+# from: LibreOffice
+#. FIELD_Document_Date
+#. DLG_ListRevisions_Column2Label
+#: po/tmp/ap_String_Id.h
+msgid "Date"
+msgstr "Datum"
+
+# from: LibreOffice
+#. DLG_Tab_Radio_Decimal
+#: po/tmp/ap_String_Id.h
+msgid "Decimal"
+msgstr "Dezimal"
+
+# from: Geany
+#. TOOLBAR_LABEL_UNINDENT
+#. TOOLBAR_STATUSLINE_UNINDENT
+#. TOOLBAR_TOOLTIP_UNINDENT
+#: po/tmp/ap_String_Id.h
+msgid "Decrease indent"
+msgstr "Manner arécken"
+
+# from: KDE Frameworks
+#. DLG_Styles_Delete
+#. MENU_STATUSLINE_TABLE_DELETE
+#. DLG_Delete
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Delete"
+msgstr "Läschen"
+
+# from: LibreOffice
+#. FIELD_Document_Description
+#: po/tmp/ap_String_Id.h
+msgid "Description"
+msgstr "Beschreiwung"
+
+# from: LibreOffice
+#. DLG_Options_Label_SpellDictionaries
+#: po/tmp/ap_String_Id.h
+msgid "Dictionaries"
+msgstr "Dictionnairen"
+
+# from: Geany
+#. FIELD_Type_Document
+#: po/tmp/ap_String_Id.h
+msgid "Document"
+msgstr "Dokument"
+
+# from: Geany
+#. DLG_Options_Label_Documents
+#: po/tmp/ap_String_Id.h
+msgid "Documents"
+msgstr "Dokumenter"
+
+# from: LibreOffice
+#. DLG_Para_SpacingDouble
+#: po/tmp/ap_String_Id.h
+msgid "Double"
+msgstr "Duebel"
+
+# from: Geany
+#. MENU_LABEL_INSERT_FILE
+#: po/tmp/ap_String_Id.h
+msgid "F&ile"
+msgstr "Fichier"
+
+# from: Geany
+#. MENU_LABEL_FORMAT
+#: po/tmp/ap_String_Id.h
+msgid "F&ormat"
+msgstr "Formateiren"
+
+# from: Firefox
+#. MENU_LABEL_VIEW_FULLSCREEN
+#: po/tmp/ap_String_Id.h
+msgid "F&ull Screen"
+msgstr "Vollbild"
+
+# from: Geany
+#. DLG_FR_FindTitle
+#: po/tmp/ap_String_Id.h
+msgid "Find"
+msgstr "Fannen"
+
+# from: LibreOffice
+#. DLG_Styles_ModifyFont
+#. TOOLBAR_LABEL_FMT_FONT
+#. TOOLBAR_STATUSLINE_FMT_FONT
+#. TOOLBAR_TOOLTIP_FMT_FONT
+#. DLG_UFS_FontTitle
+#. DLG_UFS_FontTab
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Font"
+msgstr "Schrëft"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_COLOR_FORE
+#. TOOLBAR_STATUSLINE_COLOR_FORE
+#. TOOLBAR_TOOLTIP_COLOR_FORE
+#: po/tmp/ap_String_Id.h
+msgid "Font color"
+msgstr "Schrëftfaarf"
+
+# from: Geany
+#. DLG_Styles_ModifyFormat
+#. TB_Format
+#: po/tmp/ap_String_Id.h
+msgid "Format"
+msgstr "Formateiren"
+
+# from: Firefox
+#. TOOLBAR_LABEL_VIEW_FULL_SCREEN
+#. TOOLBAR_STATUSLINE_VIEW_FULL_SCREEN
+#. TOOLBAR_TOOLTIP_VIEW_FULL_SCREEN
+#: po/tmp/ap_String_Id.h
+msgid "Full Screen"
+msgstr "Vollbild"
+
+# from: Geany
+#. DLG_FormatTOC_General
+#. DLG_Options_Label_General
+#. DLG_MetaData_TAB_General
+#. DLG_Image_DescTabLabel
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "General"
+msgstr "Allgemeng"
+
+# from: Geany
+#. DLG_Goto_Title
+#: po/tmp/ap_String_Id.h
+msgid "Go to"
+msgstr "Goen"
+
+# from: Geany
+#. TOOLBAR_LABEL_HELP
+#. TOOLBAR_STATUSLINE_HELP
+#. TOOLBAR_TOOLTIP_HELP
+#: po/tmp/ap_String_Id.h
+msgid "Help"
+msgstr "Hëllef"
+
+# from: LibreOffice
+#. DLG_Options_Label_Ignore
+#: po/tmp/ap_String_Id.h
+msgid "Ignore"
+msgstr "Ignoréieren"
+
+# from: Geany
+#. TOOLBAR_LABEL_INDENT
+#. TOOLBAR_STATUSLINE_INDENT
+#. TOOLBAR_TOOLTIP_INDENT
+#: po/tmp/ap_String_Id.h
+msgid "Increase indent"
+msgstr "Méi arécken"
+
+# from: Geany
+#. DLG_Para_LabelIndentation
+#: po/tmp/ap_String_Id.h
+msgid "Indentation"
+msgstr "Aréckung"
+
+# from: Geany
+#. InsertModeFieldINS
+#. DLG_Break_Insert
+#. MENU_STATUSLINE_TABLE_INSERT
+#. DLG_IP_Button_Label
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Insert"
+msgstr "Afügen"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FMT_ITALIC
+#. TOOLBAR_STATUSLINE_FMT_ITALIC
+#. TOOLBAR_TOOLTIP_FMT_ITALIC
+#. DLG_UFS_StyleItalic
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Italic"
+msgstr "Kursiv"
+
+# from: LibreOffice
+#. DLG_Styles_ModifyLanguage
+#. DLG_Options_Label_Language
+#: po/tmp/ap_String_Id.h
+msgid "Language"
+msgstr "Sprooch"
+
+# from: Geany
+#. DLG_Para_AlignLeft
+#. DLG_Tab_Radio_Left
+#. DLG_PageNumbers_Left
+#. TOOLBAR_LABEL_ALIGN_LEFT
+#: po/tmp/ap_String_Id.h
+msgid "Left"
+msgstr "Lenks"
+
+# from: Geany
+#. DLG_WordCount_Lines
+#: po/tmp/ap_String_Id.h
+msgid "Lines:"
+msgstr "Zeilen:"
+
+# from: LibreOffice
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_CONTACT_NAME
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_EVENT_NAME
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_LOCATION_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_CONTACT_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_EVENT_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_LOCATION_NAME
+#: po/tmp/ap_String_Id.h
+msgid "Name"
+msgstr "Numm"
+
+# from: Geany
+#. TOOLBAR_LABEL_FILE_NEW
+#: po/tmp/ap_String_Id.h
+msgid "New"
+msgstr "Nei"
+
+# from: LibreOffice
+#. DLG_NEW_Title
+#: po/tmp/ap_String_Id.h
+msgid "New Document"
+msgstr "Neit Dokument"
+
+# from: Geany
+#. DLG_Tab_Radio_NoAlign
+#. DLG_BorderShading_Border_Style_None
+#: po/tmp/ap_String_Id.h
+msgid "None"
+msgstr "Ouni"
+
+# from: Geany
+#. TOOLBAR_LABEL_FILE_OPEN
+#: po/tmp/ap_String_Id.h
+msgid "Open"
+msgstr "Opmaachen"
+
+# from: Geany
+#. DLG_Options_TabLabel_Other
+#: po/tmp/ap_String_Id.h
+msgid "Other"
+msgstr "Anerer"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FMT_OVERLINE
+#. TOOLBAR_STATUSLINE_FMT_OVERLINE
+#. TOOLBAR_TOOLTIP_FMT_OVERLINE
+#. DLG_UFS_OverlineCheck
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Overline"
+msgstr "Iwwersträichen"
+
+# from: Geany
+#. MENU_LABEL_FILE_PROPERTIES
+#: po/tmp/ap_String_Id.h
+msgid "P&roperties"
+msgstr "Eegenschaften"
+
+# from: LibreOffice
+#. DLG_PageSetup_Page
+#: po/tmp/ap_String_Id.h
+msgid "Page"
+msgstr "Säit"
+
+# from: LibreOffice
+#. BREAK_Page
+#: po/tmp/ap_String_Id.h
+msgid "Page Break"
+msgstr "Seitenumbruch"
+
+# from: Geany
+#. MENU_LABEL_FILE_PAGESETUP
+#: po/tmp/ap_String_Id.h
+msgid "Page Set&up"
+msgstr "Saitenastellungen"
+
+# from: Geany
+#. DLG_PageSetup_Title
+#: po/tmp/ap_String_Id.h
+msgid "Page Setup"
+msgstr "Saitenastellungen"
+
+# from: LibreOffice
+#. DLG_Styles_ModifyParagraph
+#. DLG_Para_ParaTitle
+#: po/tmp/ap_String_Id.h
+msgid "Paragraph"
+msgstr "Paragraphe"
+
+# from: Geany
+#. TOOLBAR_LABEL_EDIT_PASTE
+#. TOOLBAR_STATUSLINE_EDIT_PASTE
+#. TOOLBAR_TOOLTIP_EDIT_PASTE
+#: po/tmp/ap_String_Id.h
+msgid "Paste"
+msgstr "Afügen"
+
+# from: LibreOffice
+#. DLG_Goto_Label_Position
+#. DLG_PageNumbers_Position_No_Colon
+#: po/tmp/ap_String_Id.h
+msgid "Position"
+msgstr "Positioun"
+
+# from: Geany
+#. MENU_LABEL_TOOLS_OPTIONS
+#: po/tmp/ap_String_Id.h
+msgid "Pr&eferences"
+msgstr "Astellungen"
+
+# from: Geany
+#. DLG_Options_OptionsTitle
+#: po/tmp/ap_String_Id.h
+msgid "Preferences"
+msgstr "Astellungen"
+
+# from: LibreOffice
+#. DLG_Styles_ModifyPreview
+#. DLG_Para_LabelPreview
+#. DLG_Column_Preview
+#. DLG_FormatFrame_Preview
+#. DLG_FormatTable_Preview
+#. DLG_BorderShading_Preview
+#. DLG_Lists_Preview
+#. DLG_PageNumbers_Preview
+#. DLG_Zoom_PreviewFrame
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Preview"
+msgstr "Iwwersiicht"
+
+# from: Geany
+#. TOOLBAR_LABEL_FILE_PRINT
+#. DLG_UP_PrintTitle
+#. DLG_UP_PrintButton
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Print"
+msgstr "Drécken"
+
+# from: Geany
+#. MENU_LABEL_EDIT_REPLACE
+#: po/tmp/ap_String_Id.h
+msgid "R&eplace"
+msgstr "Ersetzen"
+
+# from: Geany
+#. DLG_FR_ReplaceWithLabel
+#: po/tmp/ap_String_Id.h
+msgid "Re&place with:"
+msgstr "Ersetzen duerch:"
+
+# from: KDE Frameworks
+#. MENU_LABEL_FILE_REVERT
+#: po/tmp/ap_String_Id.h
+msgid "Re&vert"
+msgstr "Zerécksetzen"
+
+# from: Geany
+#. MENU_LABEL_FILE_RECENT
+#: po/tmp/ap_String_Id.h
+msgid "Recent &Files"
+msgstr "Fir d'läscht opgemaach"
+
+# from: Geany
+#. TOOLBAR_LABEL_EDIT_REDO
+#: po/tmp/ap_String_Id.h
+msgid "Redo"
+msgstr "Widderhuelen"
+
+# from: LibreOffice
+#. DLG_Styles_RemoveButton
+#: po/tmp/ap_String_Id.h
+msgid "Remove"
+msgstr "Ewechmaachen"
+
+# from: Geany
+#. DLG_FR_ReplaceTitle
+#. DLG_Annotation_Replace_LBL
+#: po/tmp/ap_String_Id.h
+msgid "Replace"
+msgstr "Ersetzen"
+
+# from: Geany
+#. DLG_FR_ReplaceAllButton
+#: po/tmp/ap_String_Id.h
+msgid "Replace &All"
+msgstr "Alleguer ersetzen"
+
+# from: Geany
+#. DLG_Para_AlignRight
+#. DLG_Tab_Radio_Right
+#. DLG_PageNumbers_Right
+#. TOOLBAR_LABEL_ALIGN_RIGHT
+#: po/tmp/ap_String_Id.h
+msgid "Right"
+msgstr "Riets"
+
+# from: LibreOffice
+#. DLG_FormatTable_Apply_To_Row
+#: po/tmp/ap_String_Id.h
+msgid "Row"
+msgstr "Zeil"
+
+# from: Geany
+#. DLG_Options_Btn_Save
+#: po/tmp/ap_String_Id.h
+msgid "Sa&ve"
+msgstr "Späicheren"
+
+# from: Geany
+#. TOOLBAR_LABEL_FILE_SAVE
+#: po/tmp/ap_String_Id.h
+msgid "Save"
+msgstr "Späicheren"
+
+# from: Geany
+#. MENU_STATUSLINE_TABLE_SELECT
+#. DLG_Select
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Select"
+msgstr "Auswielen"
+
+# from: Geany
+#. MENU_LABEL_EDIT_SELECTALL
+#: po/tmp/ap_String_Id.h
+msgid "Select A&ll"
+msgstr "Alles Auswielen"
+
+# from: LibreOffice
+#. DLG_FormatTable_Apply_To_Selection
+#. DLG_UP_Selection
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Selection"
+msgstr "Auswiel"
+
+# from: Geany
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_SETTINGS
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_SETTINGS
+#: po/tmp/ap_String_Id.h
+msgid "Settings"
+msgstr "Astellungen"
+
+# from: Firefox
+#. TOOLBAR_LABEL_VIEW_SHOWPARA
+#: po/tmp/ap_String_Id.h
+msgid "Show All"
+msgstr "All weisen"
+
+# from: LibreOffice
+#. DLG_Para_LabelSpacing
+#: po/tmp/ap_String_Id.h
+msgid "Spacing"
+msgstr "Ofstand "
+
+# from: LibreOffice
+#. DLG_Spell_SpellTitle
+#. DLG_Options_TabLabel_Spelling
+#: po/tmp/ap_String_Id.h
+msgid "Spelling"
+msgstr "Orthographie"
+
+# from: LibreOffice
+#. TB_Standard
+#: po/tmp/ap_String_Id.h
+msgid "Standard"
+msgstr "Standard"
+
+# from: LibreOffice
+#. MENU_LABEL_TABLE
+#: po/tmp/ap_String_Id.h
+msgid "T&able"
+msgstr "Tabell"
+
+# from: LibreOffice
+#. DLG_FormatTable_Apply_To_Table
+#. MENU_STATUSLINE_TABLE
+#. TB_Table
+#. TB_Rows_x_Cols_Table
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Table"
+msgstr "Tabell"
+
+# from: Geany
+#. DLG_Styles_ModifyTabs
+#. DLG_Tab_TabTitle
+#: po/tmp/ap_String_Id.h
+msgid "Tabs"
+msgstr "Tabs"
+
+# from: LibreOffice
+#. DLG_Options_Label_Text
+#: po/tmp/ap_String_Id.h
+msgid "Text"
+msgstr "Text"
+
+# from: LibreOffice
+#. MENU_LABEL_INSERT_TEXTBOX
+#. MENU_LABEL_FMT_FRAME
+#: po/tmp/ap_String_Id.h
+msgid "Text Box"
+msgstr "Textfeld"
+
+# from: LibreOffice
+#. FIELD_Document_Title
+#. DLG_Goto_Column_Title
+#: po/tmp/ap_String_Id.h
+msgid "Title"
+msgstr "Titel"
+
+# from: Geany
+#. DLG_PageNumbers_Header
+#: po/tmp/ap_String_Id.h
+msgid "Top"
+msgstr "Uewen"
+
+# from: LibreOffice
+#. DLG_Styles_List
+#: po/tmp/ap_String_Id.h
+msgid "Type"
+msgstr "Typ"
+
+# from: Geany
+#. DLG_Lists_Type
+#: po/tmp/ap_String_Id.h
+msgid "Type:"
+msgstr "Typ:"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FMT_UNDERLINE
+#. TOOLBAR_STATUSLINE_FMT_UNDERLINE
+#. TOOLBAR_TOOLTIP_FMT_UNDERLINE
+#. DLG_UFS_UnderlineCheck
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Underline"
+msgstr "Ënnerstrach"
+
+# from: Geany
+#. TOOLBAR_LABEL_EDIT_UNDO
+#: po/tmp/ap_String_Id.h
+msgid "Undo"
+msgstr "Réckgängeg"
+
+# from: LibreOffice
+#. DLG_RDF_Editor_ShowAll
+#. DLG_Update
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Update"
+msgstr "Updaten"
+
+# from: LibreOffice
+#. FIELD_Application_Version
+#. DLG_History_Version_Version
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Version"
+msgstr "Versioun"
+
+# from: Geany
+#. DLG_Options_TabLabel_View
+#: po/tmp/ap_String_Id.h
+msgid "View"
+msgstr "Usicht"
+
+# from: Geany
+#. DLG_WordCount_WordCountTitle
+#. FIELD_Numbers_WordCount
+#: po/tmp/ap_String_Id.h
+msgid "Word Count"
+msgstr "Wierder zielen"
+
+# from: Geany
+#. DLG_WordCount_Words
+#: po/tmp/ap_String_Id.h
+msgid "Words:"
+msgstr "Wierder:"
+
+# from: Geany
+#. DLG_FormatTOC_None
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_FormatTOC_None"
+msgid "None"
+msgstr "Ouni"
+
+# from: Geany
+#. DLG_Lists_Style_none
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Lists_Style_none"
+msgid "None"
+msgstr "Ouni"
+
+# from: Geany
+#. DLG_Lists_Type_none
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Lists_Type_none"
+msgid "None"
+msgstr "Ouni"
+
+# from: Geany
+#. DLG_Styles_DefNone
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Styles_DefNone"
+msgid "None"
+msgstr "Ouni"
+
+# from: Geany
+#. DLG_Tab_Radio_None
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Tab_Radio_None"
+msgid "None"
+msgstr "Ouni"
+
+# from: LibreOffice
+#. DLG_Zoom_100
+#: po/tmp/xap_String_Id.h
+msgid "&100%"
+msgstr "100%"
+
+# from: LibreOffice
+#. DLG_Zoom_200
+#: po/tmp/xap_String_Id.h
+msgid "&200%"
+msgstr "200%"
+
+# from: LibreOffice
+#. LANG_SQ_AL
+#: po/tmp/xap_String_Id.h
+msgid "Albanian"
+msgstr "Albanesch"
+
+# from: Geany
+#. LANG_AR
+#: po/tmp/xap_String_Id.h
+msgid "Arabic"
+msgstr "Arabesch"
+
+# from: Geany
+#. LANG_HY_AM
+#: po/tmp/xap_String_Id.h
+msgid "Armenian"
+msgstr "Armenesch"
+
+# from: LibreOffice
+#. LANG_AS_IN
+#: po/tmp/xap_String_Id.h
+msgid "Assamese"
+msgstr "Assamesesch"
+
+# from: LibreOffice
+#. LANG_AST_ES
+#: po/tmp/xap_String_Id.h
+msgid "Asturian"
+msgstr "Asturesch"
+
+# from: LibreOffice
+#. LANG_EU_ES
+#: po/tmp/xap_String_Id.h
+msgid "Basque"
+msgstr "Baskesch"
+
+# from: LibreOffice
+#. LANG_BE_BY
+#: po/tmp/xap_String_Id.h
+msgid "Belarusian"
+msgstr "Wäissrussesch"
+
+# from: LibreOffice
+#. LANG_BN_IN
+#: po/tmp/xap_String_Id.h
+msgid "Bengali"
+msgstr "Bengalesch"
+
+# from: LibreOffice
+#. LANG_BS_BA
+#: po/tmp/xap_String_Id.h
+msgid "Bosnian"
+msgstr "Bosnesch"
+
+# from: LibreOffice
+#. LANG_BR_FR
+#: po/tmp/xap_String_Id.h
+msgid "Breton"
+msgstr "Bretonesch"
+
+# from: LibreOffice
+#. LANG_BG_BG
+#: po/tmp/xap_String_Id.h
+msgid "Bulgarian"
+msgstr "Bulgaresch"
+
+# from: LibreOffice
+#. DLG_Cancel
+#: po/tmp/xap_String_Id.h
+msgid "Cancel"
+msgstr "Ofbriechen"
+
+# from: LibreOffice
+#. LANG_CA_ES
+#: po/tmp/xap_String_Id.h
+msgid "Catalan"
+msgstr "Katalanesch"
+
+# from: Geany
+#. STYLE_DELIM_CHAPTER
+#: po/tmp/xap_String_Id.h
+msgid "Chapter"
+msgstr "Kapitel"
+
+# from: Geany
+#. DLG_Close
+#: po/tmp/xap_String_Id.h
+msgid "Close"
+msgstr "Zoumaachen"
+
+# from: LibreOffice
+#. DLG_UP_Color
+#: po/tmp/xap_String_Id.h
+msgid "Color"
+msgstr "Faarf"
+
+# from: LibreOffice
+#. LANG_HR_HR
+#: po/tmp/xap_String_Id.h
+msgid "Croatian"
+msgstr "Kroatesch"
+
+# from: LibreOffice
+#. LANG_CS_CZ
+#: po/tmp/xap_String_Id.h
+msgid "Czech"
+msgstr "Tschechesch"
+
+# from: LibreOffice
+#. LANG_DA_DK
+#: po/tmp/xap_String_Id.h
+msgid "Danish"
+msgstr "Dänesch"
+
+# from: Geany
+#. DLG_UFS_EncodingLabel
+#: po/tmp/xap_String_Id.h
+msgid "Encoding:"
+msgstr "Encodage:"
+
+# from: LibreOffice
+#. LANG_EN_ZA
+#: po/tmp/xap_String_Id.h
+msgid "English (South Africa)"
+msgstr "Englesch (Südafrika)"
+
+# from: LibreOffice
+#. DLG_Password_Title
+#: po/tmp/xap_String_Id.h
+msgid "Enter Password"
+msgstr "Passwuert aginn"
+
+# from: LibreOffice
+#. LANG_EO
+#: po/tmp/xap_String_Id.h
+msgid "Esperanto"
+msgstr "Esperanto"
+
+# from: LibreOffice
+#. LANG_ET
+#: po/tmp/xap_String_Id.h
+msgid "Estonian"
+msgstr "Estnesch"
+
+# from: Geany
+#. DLG_FOSA_ExportTitle
+#: po/tmp/xap_String_Id.h
+msgid "Export File"
+msgstr "Fichier exportéiren"
+
+# from: Geany
+#. DLG_UP_File
+#: po/tmp/xap_String_Id.h
+msgid "File"
+msgstr "Fichier"
+
+# from: LibreOffice
+#. LANG_FI_FI
+#: po/tmp/xap_String_Id.h
+msgid "Finnish"
+msgstr "Finnesch"
+
+# from: LibreOffice
+#. LANG_FR_FR
+#: po/tmp/xap_String_Id.h
+msgid "French (France)"
+msgstr "Franséisch (Frankräich)"
+
+# from: LibreOffice
+#. LANG_GL
+#: po/tmp/xap_String_Id.h
+msgid "Galician"
+msgstr "Galizesch"
+
+# from: Geany
+#. LANG_KA_GE
+#: po/tmp/xap_String_Id.h
+msgid "Georgian"
+msgstr "Georgesch"
+
+# from: LibreOffice
+#. LANG_DE_AT
+#: po/tmp/xap_String_Id.h
+msgid "German (Austria)"
+msgstr "Däitsch (Éisterräich)"
+
+# from: LibreOffice
+#. LANG_DE_DE
+#: po/tmp/xap_String_Id.h
+msgid "German (Germany)"
+msgstr "Däitsch (Däitschland)"
+
+# from: LibreOffice
+#. LANG_DE_CH
+#: po/tmp/xap_String_Id.h
+msgid "German (Switzerland)"
+msgstr "Däitsch (Schwäiz)"
+
+# from: Geany
+#. LANG_EL_GR
+#: po/tmp/xap_String_Id.h
+msgid "Greek"
+msgstr "Griichesch"
+
+# from: Geany
+#. LANG_HE_IL
+#: po/tmp/xap_String_Id.h
+msgid "Hebrew"
+msgstr "Hebräesch"
+
+# from: LibreOffice
+#. DLG_Image_Height
+#: po/tmp/xap_String_Id.h
+msgid "Height:"
+msgstr "Héicht:"
+
+# from: LibreOffice
+#. DLG_IP_Height_Label
+#: po/tmp/xap_String_Id.h
+msgid "Height: "
+msgstr "Héicht:"
+
+# from: LibreOffice
+#. LANG_HI_IN
+#: po/tmp/xap_String_Id.h
+msgid "Hindi"
+msgstr "Hindi"
+
+# from: LibreOffice
+#. LANG_HU_HU
+#: po/tmp/xap_String_Id.h
+msgid "Hungarian"
+msgstr "Ungaresch"
+
+# from: LibreOffice
+#. LANG_IS_IS
+#: po/tmp/xap_String_Id.h
+msgid "Icelandic"
+msgstr "Islännesch"
+
+# from: LibreOffice
+#. LANG_ID_ID
+#: po/tmp/xap_String_Id.h
+msgid "Indonesian"
+msgstr "Indonesesch"
+
+# from: LibreOffice
+#. LANG_GA_IE
+#: po/tmp/xap_String_Id.h
+msgid "Irish"
+msgstr "Iresch"
+
+# from: Geany
+#. LANG_JA_JP
+#: po/tmp/xap_String_Id.h
+msgid "Japanese"
+msgstr "Japanesch"
+
+# from: LibreOffice
+#. LANG_KN_IN
+#: po/tmp/xap_String_Id.h
+msgid "Kannada"
+msgstr "Kannada"
+
+# from: LibreOffice
+#. LANG_KK_KZ
+#: po/tmp/xap_String_Id.h
+msgid "Kazakh"
+msgstr "Kasachesch"
+
+# from: LibreOffice
+#. LANG_KM_KH
+#: po/tmp/xap_String_Id.h
+msgid "Khmer"
+msgstr "Khmer"
+
+# from: Geany
+#. LANG_KO
+#: po/tmp/xap_String_Id.h
+msgid "Korean"
+msgstr "Koreanesch"
+
+# from: LibreOffice
+#. LANG_LO_LA
+#: po/tmp/xap_String_Id.h
+msgid "Lao"
+msgstr "Laotesch"
+
+# from: LibreOffice
+#. LANG_LV_LV
+#: po/tmp/xap_String_Id.h
+msgid "Latvian"
+msgstr "Lettesch"
+
+# from: LibreOffice
+#. LANG_LT_LT
+#: po/tmp/xap_String_Id.h
+msgid "Lithuanian"
+msgstr "Litauesch"
+
+# from: LibreOffice
+#. LANG_MK
+#: po/tmp/xap_String_Id.h
+msgid "Macedonian"
+msgstr "Mazedonesch"
+
+# from: LibreOffice
+#. LANG_MR_IN
+#: po/tmp/xap_String_Id.h
+msgid "Marathi"
+msgstr "Marathesch"
+
+# from: LibreOffice
+#. LANG_MN_MN
+#: po/tmp/xap_String_Id.h
+msgid "Mongolian"
+msgstr "Mongolesch"
+
+# from: Geany
+#. DLG_PLUGIN_MANAGER_NAME
+#: po/tmp/xap_String_Id.h
+msgid "Name:"
+msgstr "Numm:"
+
+# from: LibreOffice
+#. DLG_MB_No
+#: po/tmp/xap_String_Id.h
+msgid "No"
+msgstr "Nee"
+
+# from: LibreOffice
+#. STYLE_NORMAL
+#: po/tmp/xap_String_Id.h
+msgid "Normal"
+msgstr "Normal"
+
+# from: LibreOffice
+#. DLG_OK
+#: po/tmp/xap_String_Id.h
+msgid "OK"
+msgstr "OK"
+
+# from: LibreOffice
+#. LANG_OC_FR
+#: po/tmp/xap_String_Id.h
+msgid "Occitan"
+msgstr "Okzitanesch"
+
+# from: Geany
+#. DLG_FOSA_OpenTitle
+#: po/tmp/xap_String_Id.h
+msgid "Open File"
+msgstr "Fichier opmaachen"
+
+# from: LibreOffice
+#. DLG_Password_Password
+#: po/tmp/xap_String_Id.h
+msgid "Password:"
+msgstr "Passwuert:"
+
+# from: LibreOffice
+#. LANG_PL_PL
+#: po/tmp/xap_String_Id.h
+msgid "Polish"
+msgstr "Polnisch"
+
+# from: LibreOffice
+#. LANG_PT_BR
+#: po/tmp/xap_String_Id.h
+msgid "Portuguese (Brazil)"
+msgstr "Portugisesch (Brasilien)"
+
+# from: LibreOffice
+#. LANG_PT_PT
+#: po/tmp/xap_String_Id.h
+msgid "Portuguese (Portugal)"
+msgstr "Portugisesch (Portugal)"
+
+# from: LibreOffice
+#. DLG_Restore
+#. DLG_History_Restore
+#: po/tmp/xap_String_Id.h
+msgid "Restore"
+msgstr "Wiederherstellen"
+
+# from: Geany
+#. LANG_RO_RO
+#: po/tmp/xap_String_Id.h
+msgid "Romanian"
+msgstr "Rumänesch"
+
+# from: LibreOffice
+#. LANG_RU_RU
+#: po/tmp/xap_String_Id.h
+msgid "Russian"
+msgstr "Russesch"
+
+# from: Geany
+#. STYLE_DELIM_SECTION
+#: po/tmp/xap_String_Id.h
+msgid "Section"
+msgstr "Sectioun"
+
+# from: LibreOffice
+#. LANG_SK_SK
+#: po/tmp/xap_String_Id.h
+msgid "Slovak"
+msgstr "Slowakesch"
+
+# from: LibreOffice
+#. LANG_SL_SI
+#: po/tmp/xap_String_Id.h
+msgid "Slovenian"
+msgstr "Slovenesch"
+
+# from: LibreOffice
+#. LANG_ES_ES
+#: po/tmp/xap_String_Id.h
+msgid "Spanish (Spain)"
+msgstr "Spuenesch (Spuenien)"
+
+# from: Geany
+#. TB_Font_Symbol
+#: po/tmp/xap_String_Id.h
+msgid "Symbols"
+msgstr "Symboler"
+
+# from: LibreOffice
+#. LANG_SYR
+#: po/tmp/xap_String_Id.h
+msgid "Syriac"
+msgstr "Syresch"
+
+# from: LibreOffice
+#. LANG_TL_PH
+#: po/tmp/xap_String_Id.h
+msgid "Tagalog"
+msgstr "Tagalog"
+
+# from: LibreOffice
+#. LANG_TA_IN
+#: po/tmp/xap_String_Id.h
+msgid "Tamil"
+msgstr "Tamil"
+
+# from: LibreOffice
+#. LANG_TE_IN
+#: po/tmp/xap_String_Id.h
+msgid "Telugu"
+msgstr "Telugu"
+
+# from: Geany
+#. LANG_TH_TH
+#: po/tmp/xap_String_Id.h
+msgid "Thai"
+msgstr "Thai"
+
+# from: Geany
+#. LANG_TR_TR
+#: po/tmp/xap_String_Id.h
+msgid "Turkish"
+msgstr "Türkesch"
+
+# from: LibreOffice
+#. LANG_UK_UA
+#: po/tmp/xap_String_Id.h
+msgid "Ukrainian"
+msgstr "Ukrainesch"
+
+# from: KDE Frameworks
+#. DLG_PLUGIN_MANAGER_VERSION
+#. DLG_History_Version
+#: po/tmp/xap_String_Id.h
+msgid "Version:"
+msgstr "Versioun:"
+
+# from: Geany
+#. LANG_VI_VN
+#: po/tmp/xap_String_Id.h
+msgid "Vietnamese"
+msgstr "Vietnamesesch"
+
+# from: LibreOffice
+#. LANG_CY_GB
+#: po/tmp/xap_String_Id.h
+msgid "Welsh"
+msgstr "Walisesch"
+
+# from: LibreOffice
+#. DLG_Image_Width
+#: po/tmp/xap_String_Id.h
+msgid "Width:"
+msgstr "Breet:"
+
+# from: LibreOffice
+#. DLG_IP_Width_Label
+#: po/tmp/xap_String_Id.h
+msgid "Width:  "
+msgstr "Breet:"
+
+# from: LibreOffice
+#. DLG_MB_Yes
+#: po/tmp/xap_String_Id.h
+msgid "Yes"
+msgstr "Jo"
+
+# from: LibreOffice
+#. LANG_ZU
+#: po/tmp/xap_String_Id.h
+msgid "Zulu"
+msgstr "Zulu"
+
+# from: LibreOffice
+#. DLG_UnixMB_No
+#: po/tmp/xap_String_Id.h
+msgid "_No"
+msgstr "Nee"
+
+# from: LibreOffice
+#. DLG_UnixMB_Yes
+#: po/tmp/xap_String_Id.h
+msgid "_Yes"
+msgstr "Jo"
+
+# from: LibreOffice
+#. DLG_Unit_cm
+#: po/tmp/xap_String_Id.h
+msgid "cm"
+msgstr "cm"
+
+# from: LibreOffice
+#. DLG_Unit_inch
+#: po/tmp/xap_String_Id.h
+msgid "inch"
+msgstr "zoll"
+
+# from: LibreOffice
+#. DLG_Unit_mm
+#: po/tmp/xap_String_Id.h
+msgid "mm"
+msgstr "mm"
+
+# from: Geany
+#. STYLE_NONE
+#: po/tmp/xap_String_Id.h
+msgctxt "STYLE_NONE"
+msgid "None"
+msgstr "Ouni"

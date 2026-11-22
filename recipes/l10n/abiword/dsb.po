@@ -1,0 +1,2721 @@
+# abiword in dsb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: dsb\n"
+
+# from: LibreOffice
+#. DLG_Spell_AddToDict
+#. MENU_LABEL_SPELL_ADD
+#: po/tmp/ap_String_Id.h
+msgid "&Add"
+msgstr "Pśidaś"
+
+# from: LibreOffice
+#. DLG_Options_Label_ViewAll
+#: po/tmp/ap_String_Id.h
+msgid "&All"
+msgstr "Wše"
+
+# from: LibreOffice
+#. DLG_ApplyButton
+#: po/tmp/ap_String_Id.h
+msgid "&Apply"
+msgstr "Nałožyś"
+
+# from: LibreOffice
+#. DLG_Para_LabelBefore
+#: po/tmp/ap_String_Id.h
+msgid "&Before:"
+msgstr "Pśed:"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_BOLD
+#: po/tmp/ap_String_Id.h
+msgid "&Bold"
+msgstr "Tucny"
+
+# from: LibreOffice
+#. DLG_PageSetup_Bottom
+#: po/tmp/ap_String_Id.h
+msgid "&Bottom:"
+msgstr "Dołojce:"
+
+# from: LibreOffice
+#. MENU_LABEL_TABLE_SELECT_CELL
+#: po/tmp/ap_String_Id.h
+msgid "&Cell"
+msgstr "Cela"
+
+# from: LibreOffice
+#. MENU_LABEL_ALIGN_CENTER
+#: po/tmp/ap_String_Id.h
+msgid "&Center"
+msgstr "Centrěrowany"
+
+# from: LibreOffice
+#. DLG_CloseButton
+#. MENU_LABEL_FILE_CLOSE
+#: po/tmp/ap_String_Id.h
+msgid "&Close"
+msgstr "Zacyniś"
+
+# from: LibreOffice
+#. MENU_LABEL_TABLE_DELETE_COLUMNS
+#: po/tmp/ap_String_Id.h
+msgid "&Column"
+msgstr "Słup"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_COLUMNS
+#: po/tmp/ap_String_Id.h
+msgid "&Columns"
+msgstr "Słupy"
+
+# from: LibreOffice
+#. MENU_LABEL_EDIT_COPY
+#: po/tmp/ap_String_Id.h
+msgid "&Copy"
+msgstr "Kopěrowaś"
+
+# from: LibreOffice
+#. MENU_LABEL_TABLE_DELETE
+#: po/tmp/ap_String_Id.h
+msgid "&Delete"
+msgstr "Wulašowaś"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_DOCUMENT
+#: po/tmp/ap_String_Id.h
+msgid "&Document"
+msgstr "Dokument"
+
+# from: LibreOffice
+#. MENU_LABEL_WINDOW
+#: po/tmp/ap_String_Id.h
+msgid "&Documents"
+msgstr "Dokumenty"
+
+# from: LibreOffice
+#. DLG_Options_Btn_IgnoreEdit
+#. MENU_LABEL_EDIT
+#: po/tmp/ap_String_Id.h
+msgid "&Edit"
+msgstr "Wobbźěłaś"
+
+# from: LibreOffice
+#. DLG_Field_Fields_No_Colon
+#: po/tmp/ap_String_Id.h
+msgid "&Fields"
+msgstr "Póla"
+
+# from: LibreOffice
+#. DLG_RDF_Editor_Menu_File
+#. MENU_LABEL_FILE
+#: po/tmp/ap_String_Id.h
+msgid "&File"
+msgstr "Dataja"
+
+# from: LibreOffice
+#. MENU_LABEL_EDIT_FIND
+#: po/tmp/ap_String_Id.h
+msgid "&Find"
+msgstr "Pytaś"
+
+# from: LibreOffice
+#. DLG_FR_FindNextButton
+#: po/tmp/ap_String_Id.h
+msgid "&Find Next"
+msgstr "Pśiducy pytaś"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_FONT
+#: po/tmp/ap_String_Id.h
+msgid "&Font"
+msgstr "Pismo"
+
+# from: LibreOffice
+#. MENU_LABEL_TABLE_FORMAT
+#: po/tmp/ap_String_Id.h
+msgid "&Format"
+msgstr "Format"
+
+# from: LibreOffice
+#. DLG_PageSetup_Height
+#: po/tmp/ap_String_Id.h
+msgid "&Height:"
+msgstr "Wusokosć:"
+
+# from: LibreOffice
+#. DLG_HelpButton
+#. MENU_LABEL_HELP
+#: po/tmp/ap_String_Id.h
+msgid "&Help"
+msgstr "Pomoc"
+
+# from: LibreOffice
+#. MENU_LABEL_INSERT_HYPERLINK
+#: po/tmp/ap_String_Id.h
+msgid "&Hyperlink"
+msgstr "Hyperwótkaz"
+
+# from: LibreOffice
+#. DLG_Spell_Ignore
+#: po/tmp/ap_String_Id.h
+msgid "&Ignore"
+msgstr "Ignorěrowaś"
+
+# from: LibreOffice
+#. MENU_LABEL_SPELL_IGNOREALL
+#: po/tmp/ap_String_Id.h
+msgid "&Ignore All"
+msgstr "Wšykne ignorěrowaś"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_IMAGE
+#. MENU_LABEL_FMT_POSIMAGE
+#: po/tmp/ap_String_Id.h
+msgid "&Image"
+msgstr "Wobraz"
+
+# from: LibreOffice
+#. DLG_InsertButton
+#. MENU_LABEL_INSERT
+#. MENU_LABEL_TABLE_INSERT
+#. DLG_Insert
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "&Insert"
+msgstr "Zasajźiś"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_ITALIC
+#: po/tmp/ap_String_Id.h
+msgid "&Italic"
+msgstr "Kursiwny"
+
+# from: LibreOffice
+#. DLG_PageSetup_Landscape
+#: po/tmp/ap_String_Id.h
+msgid "&Landscape"
+msgstr "Prěcny format"
+
+# from: LibreOffice
+#. MENU_LABEL_TOOLS_LANGUAGE
+#: po/tmp/ap_String_Id.h
+msgid "&Language"
+msgstr "Rěc"
+
+# from: LibreOffice
+#. MENU_LABEL_ALIGN_LEFT
+#: po/tmp/ap_String_Id.h
+msgid "&Left"
+msgstr "Nalěwo"
+
+# from: LibreOffice
+#. DLG_Para_LabelLeft
+#. DLG_PageSetup_Left
+#: po/tmp/ap_String_Id.h
+msgid "&Left:"
+msgstr "Nalěwo:"
+
+# from: LibreOffice
+#. DLG_FR_MatchCase
+#: po/tmp/ap_String_Id.h
+msgid "&Match case"
+msgstr "Na wjelikopisanje źiwaś"
+
+# from: LibreOffice
+#. DLG_Goto_Label_Name
+#: po/tmp/ap_String_Id.h
+msgid "&Name:"
+msgstr "Mě:"
+
+# from: LibreOffice
+#. MENU_LABEL_FILE_NEW
+#: po/tmp/ap_String_Id.h
+msgid "&New"
+msgstr "Nowy"
+
+# from: Firefox
+#. MENU_LABEL_WINDOW_NEW
+#: po/tmp/ap_String_Id.h
+msgid "&New Window"
+msgstr "Nowe wokno"
+
+# from: LibreOffice
+#. DLG_Break_NextPage
+#: po/tmp/ap_String_Id.h
+msgid "&Next page"
+msgstr "Pśiducy bok"
+
+# from: LibreOffice
+#. DLG_Goto_Label_Number
+#: po/tmp/ap_String_Id.h
+msgid "&Number:"
+msgstr "Licba:"
+
+# from: LibreOffice
+#. MENU_LABEL_FILE_OPEN
+#: po/tmp/ap_String_Id.h
+msgid "&Open"
+msgstr "Wócyniś"
+
+# from: LibreOffice
+#. DLG_MailMerge_OpenFile
+#: po/tmp/ap_String_Id.h
+msgid "&Open File"
+msgstr "Dataju wócyniś"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_OVERLINE
+#: po/tmp/ap_String_Id.h
+msgid "&Overline"
+msgstr "Nadšmarnuś"
+
+# from: LibreOffice
+#. MENU_LABEL_VIEW_ZOOM_WIDTH
+#: po/tmp/ap_String_Id.h
+msgid "&Page Width"
+msgstr "Šyrokosć boka"
+
+# from: LibreOffice
+#. DLG_Break_PageBreak
+#: po/tmp/ap_String_Id.h
+msgid "&Page break"
+msgstr "Łamanje boka"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_PARAGRAPH
+#: po/tmp/ap_String_Id.h
+msgid "&Paragraph"
+msgstr "Wótstawk"
+
+# from: LibreOffice
+#. MENU_LABEL_EDIT_PASTE
+#: po/tmp/ap_String_Id.h
+msgid "&Paste"
+msgstr "Zasajźiś"
+
+# from: Firefox
+#. MENU_LABEL_TOOLS_PLUGINS
+#: po/tmp/ap_String_Id.h
+msgid "&Plugins"
+msgstr "Tykace"
+
+# from: LibreOffice
+#. DLG_PageSetup_Portrait
+#: po/tmp/ap_String_Id.h
+msgid "&Portrait"
+msgstr "Wusoki format"
+
+# from: LibreOffice
+#. MENU_LABEL_FILE_PRINT
+#: po/tmp/ap_String_Id.h
+msgid "&Print"
+msgstr "Śišćaś"
+
+# from: LibreOffice
+#. MENU_LABEL_EDIT_REDO
+#: po/tmp/ap_String_Id.h
+msgid "&Redo"
+msgstr "Wóspjetowaś"
+
+# from: LibreOffice
+#. DLG_FR_ReplaceButton
+#: po/tmp/ap_String_Id.h
+msgid "&Replace"
+msgstr "Wuměniś"
+
+# from: LibreOffice
+#. DLG_Options_Btn_IgnoreReset
+#: po/tmp/ap_String_Id.h
+msgid "&Reset"
+msgstr "Slědk stajiś"
+
+# from: LibreOffice
+#. MENU_LABEL_ALIGN_RIGHT
+#: po/tmp/ap_String_Id.h
+msgid "&Right"
+msgstr "Napšawo"
+
+# from: LibreOffice
+#. DLG_Para_LabelRight
+#. DLG_PageSetup_Right
+#: po/tmp/ap_String_Id.h
+msgid "&Right:"
+msgstr "Napšawo:"
+
+# from: LibreOffice
+#. MENU_LABEL_TABLE_DELETE_ROWS
+#. MENU_LABEL_TABLE_SELECT_ROW
+#: po/tmp/ap_String_Id.h
+msgid "&Row"
+msgstr "Smužka"
+
+# from: LibreOffice
+#. MENU_LABEL_FILE_SAVE
+#: po/tmp/ap_String_Id.h
+msgid "&Save"
+msgstr "Składowaś"
+
+# from: LibreOffice
+#. MENU_LABEL_TABLE_SELECT
+#: po/tmp/ap_String_Id.h
+msgid "&Select"
+msgstr "Wuběrk"
+
+# from: LibreOffice
+#. MENU_LABEL_TOOLS_SPELLING
+#: po/tmp/ap_String_Id.h
+msgid "&Spelling"
+msgstr "Pšawopis"
+
+# from: LibreOffice
+#. DLG_FormatTOC_StartAt
+#: po/tmp/ap_String_Id.h
+msgid "&Start at:"
+msgstr "Zachopiś wót:"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_SUBSCRIPT
+#: po/tmp/ap_String_Id.h
+msgid "&Subscript"
+msgstr "Nižejstajony"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_TABLE
+#. MENU_LABEL_TABLE_INSERT_TABLE
+#. MENU_LABEL_TABLE_DELETE_TABLE
+#. MENU_LABEL_TABLE_SELECT_TABLE
+#: po/tmp/ap_String_Id.h
+msgid "&Table"
+msgstr "Tabela"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_TABS
+#: po/tmp/ap_String_Id.h
+msgid "&Tabs"
+msgstr "Tabulatory"
+
+# from: Firefox
+#. MENU_LABEL_VIEW_TOOLBARS
+#: po/tmp/ap_String_Id.h
+msgid "&Toolbars"
+msgstr "Symbolowe rědki"
+
+# from: Firefox
+#. MENU_LABEL_TOOLS
+#: po/tmp/ap_String_Id.h
+msgid "&Tools"
+msgstr "Rědy"
+
+# from: LibreOffice
+#. DLG_PageSetup_Top
+#: po/tmp/ap_String_Id.h
+msgid "&Top:"
+msgstr "Górjejce:"
+
+# from: LibreOffice
+#. DLG_RDF_Editor_Menu_Triple
+#: po/tmp/ap_String_Id.h
+msgid "&Triple"
+msgstr "Tšojny"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_UNDERLINE
+#: po/tmp/ap_String_Id.h
+msgid "&Underline"
+msgstr "Pódšmarnuś"
+
+# from: LibreOffice
+#. MENU_LABEL_EDIT_UNDO
+#: po/tmp/ap_String_Id.h
+msgid "&Undo"
+msgstr "Anulěrowaś"
+
+# from: LibreOffice
+#. MENU_LABEL_VIEW
+#. DLG_MW_ViewButton
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "&View"
+msgstr "Naglěd"
+
+# from: LibreOffice
+#. DLG_PageSetup_Width
+#: po/tmp/ap_String_Id.h
+msgid "&Width:"
+msgstr "Šyrokosć:"
+
+# from: Firefox
+#. MENU_LABEL_VIEW_ZOOM_MENU
+#. MENU_LABEL_VIEW_ZOOM
+#: po/tmp/ap_String_Id.h
+msgid "&Zoom"
+msgstr "Skalěrowaś"
+
+# from: LibreOffice
+#. DLG_PageFormat_A0
+#: po/tmp/ap_String_Id.h
+msgid "A0"
+msgstr "A0"
+
+# from: LibreOffice
+#. DLG_PageFormat_A1
+#: po/tmp/ap_String_Id.h
+msgid "A1"
+msgstr "A1"
+
+# from: LibreOffice
+#. DLG_PageFormat_A10
+#: po/tmp/ap_String_Id.h
+msgid "A10"
+msgstr "A10"
+
+# from: LibreOffice
+#. DLG_PageFormat_A2
+#: po/tmp/ap_String_Id.h
+msgid "A2"
+msgstr "A2"
+
+# from: LibreOffice
+#. DLG_PageFormat_A3
+#: po/tmp/ap_String_Id.h
+msgid "A3"
+msgstr "A3"
+
+# from: LibreOffice
+#. DLG_PageFormat_A4
+#: po/tmp/ap_String_Id.h
+msgid "A4"
+msgstr "A4"
+
+# from: LibreOffice
+#. DLG_PageFormat_A5
+#: po/tmp/ap_String_Id.h
+msgid "A5"
+msgstr "A5"
+
+# from: LibreOffice
+#. DLG_PageFormat_A6
+#: po/tmp/ap_String_Id.h
+msgid "A6"
+msgstr "A6"
+
+# from: LibreOffice
+#. DLG_PageFormat_A7
+#: po/tmp/ap_String_Id.h
+msgid "A7"
+msgstr "A7"
+
+# from: LibreOffice
+#. DLG_PageFormat_A8
+#: po/tmp/ap_String_Id.h
+msgid "A8"
+msgstr "A8"
+
+# from: LibreOffice
+#. DLG_PageFormat_A9
+#: po/tmp/ap_String_Id.h
+msgid "A9"
+msgstr "A9"
+
+# from: Firefox
+#. FIELD_DateTime_AMPM
+#: po/tmp/ap_String_Id.h
+msgid "AM/PM"
+msgstr "AM/PM"
+
+# from: LibreOffice
+#. MENU_LABEL_RDF_ADV
+#: po/tmp/ap_String_Id.h
+msgid "Advanced"
+msgstr "Rozšyrjone"
+
+# from: LibreOffice
+#. DLG_Para_LabelAfter
+#: po/tmp/ap_String_Id.h
+msgid "Aft&er:"
+msgstr "Za:"
+
+# from: LibreOffice
+#. DLG_Para_LabelAlignment
+#: po/tmp/ap_String_Id.h
+msgid "Ali&gnment:"
+msgstr "Wusměrjenje:"
+
+# from: LibreOffice
+#. DLG_PageNumbers_Alignment_No_Colon
+#: po/tmp/ap_String_Id.h
+msgid "Alignment"
+msgstr "Wusměrjenje"
+
+# from: LibreOffice
+#. DLG_Tab_Label_Alignment
+#. DLG_PageNumbers_Alignment
+#: po/tmp/ap_String_Id.h
+msgid "Alignment:"
+msgstr "Wusměrjenje:"
+
+# from: LibreOffice
+#. DLG_Styles_LBL_All
+#. DLG_UP_All
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "All"
+msgstr "Wše"
+
+# from: LibreOffice
+#. FIELD_Application
+#: po/tmp/ap_String_Id.h
+msgid "Application"
+msgstr "Nałoženje"
+
+# from: LibreOffice
+#. DLG_Options_Btn_Apply
+#. DLG_Apply
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Apply"
+msgstr "Nałožyś"
+
+# from: LibreOffice
+#. DLG_Para_SpacingAtLeast
+#: po/tmp/ap_String_Id.h
+msgid "At least"
+msgstr "Nanejmjenjej"
+
+# from: LibreOffice
+#. FIELD_Document_Creator
+#. DLG_Goto_Column_Author
+#: po/tmp/ap_String_Id.h
+msgid "Author"
+msgstr "Awtor"
+
+# from: LibreOffice
+#. DLG_MetaData_Author_LBL
+#. DLG_Annotation_Author_LBL
+#. DLG_PLUGIN_MANAGER_AUTHOR
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Author:"
+msgstr "Awtor: "
+
+# from: LibreOffice
+#. DLG_Para_LabelBy
+#: po/tmp/ap_String_Id.h
+msgid "B&y:"
+msgstr "Wó:"
+
+# from: Firefox
+#. DLG_PageFormat_B4
+#: po/tmp/ap_String_Id.h
+msgid "B4"
+msgstr "B4"
+
+# from: Firefox
+#. DLG_PageFormat_B5
+#: po/tmp/ap_String_Id.h
+msgid "B5"
+msgstr "B5"
+
+# from: LibreOffice
+#. DLG_FormatFrame_Background
+#. DLG_FormatTable_Background
+#: po/tmp/ap_String_Id.h
+msgid "Background"
+msgstr "Slězyna"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FMT_BOLD
+#. TOOLBAR_STATUSLINE_FMT_BOLD
+#. TOOLBAR_TOOLTIP_FMT_BOLD
+#. DLG_UFS_StyleBold
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Bold"
+msgstr "Tucny"
+
+# from: LibreOffice
+#. DLG_FormatFrame_Borders
+#. DLG_FormatTable_Borders
+#. DLG_BorderShading_Borders
+#: po/tmp/ap_String_Id.h
+msgid "Borders"
+msgstr "Ramiki"
+
+# from: LibreOffice
+#. DLG_PageNumbers_Footer
+#: po/tmp/ap_String_Id.h
+msgid "Bottom"
+msgstr "Dołojce"
+
+# from: LibreOffice
+#. DLG_Lists_Type_bullet
+#: po/tmp/ap_String_Id.h
+msgid "Bullet"
+msgstr "Naliceńske znamuško"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_LISTS_BULLETS
+#. TOOLBAR_STATUSLINE_LISTS_BULLETS
+#. TOOLBAR_TOOLTIP_LISTS_BULLETS
+#: po/tmp/ap_String_Id.h
+msgid "Bullets"
+msgstr "Naliceńske znamuška"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_BULLETS
+#: po/tmp/ap_String_Id.h
+msgid "Bullets and &Numbering"
+msgstr "Naliceńske znamuška a numerěrowanje"
+
+# from: LibreOffice
+#. DLG_Lists_Title
+#: po/tmp/ap_String_Id.h
+msgid "Bullets and Numbering"
+msgstr "Naliceńske znamuška a numerěrowanje"
+
+# from: LibreOffice
+#. MENU_LABEL_HELP_CREDITS
+#: po/tmp/ap_String_Id.h
+msgid "C&redits"
+msgstr "Źěkowanje"
+
+# from: LibreOffice
+#. FIELD_Document_Type
+#: po/tmp/ap_String_Id.h
+msgid "Category"
+msgstr "Kategorija"
+
+# from: LibreOffice
+#. DLG_MetaData_Category_LBL
+#: po/tmp/ap_String_Id.h
+msgid "Category:"
+msgstr "Kategorija:"
+
+# from: LibreOffice
+#. DLG_Tab_Radio_Center
+#. DLG_PageNumbers_Center
+#. TOOLBAR_LABEL_ALIGN_CENTER
+#: po/tmp/ap_String_Id.h
+msgid "Center"
+msgstr "Centrěrowany"
+
+# from: LibreOffice
+#. DLG_Para_AlignCentered
+#: po/tmp/ap_String_Id.h
+msgid "Centered"
+msgstr "Centrěrowany"
+
+# from: LibreOffice
+#. DLG_Styles_ModifyCharacter
+#: po/tmp/ap_String_Id.h
+msgid "Character"
+msgstr "Znamuško"
+
+# from: Firefox
+#. MENU_LABEL_TOOLS_SPELL
+#: po/tmp/ap_String_Id.h
+msgid "Check &Spelling"
+msgstr "Pšawopis kontrolěrowaś"
+
+# from: LibreOffice
+#. DLG_Options_Label_GrammarCheck
+#: po/tmp/ap_String_Id.h
+msgid "Check &grammar as you type"
+msgstr "Gramatiku pśi pisanju kontrolěrowaś"
+
+# from: Firefox
+#. MENU_LABEL_HELP_CHECKVER
+#: po/tmp/ap_String_Id.h
+msgid "Check for &Updates"
+msgstr "Za aktualizacijami pytaś"
+
+# from: LibreOffice
+#. DLG_Options_Label_SpellCheckAsType
+#: po/tmp/ap_String_Id.h
+msgid "Check s&pelling as you type"
+msgstr "Pšawopis pśi pisanju kontrolěrowaś"
+
+# from: LibreOffice
+#. MENU_LABEL_EDIT_CLEAR
+#: po/tmp/ap_String_Id.h
+msgid "Cle&ar"
+msgstr "Wulašowaś"
+
+# from: LibreOffice
+#. DLG_Tab_Button_Clear
+#: po/tmp/ap_String_Id.h
+msgid "Clear"
+msgstr "Wulašowaś"
+
+# from: LibreOffice
+#. DLG_Tab_Button_ClearAll
+#: po/tmp/ap_String_Id.h
+msgid "Clear &All"
+msgstr "Wšykno lašowaś"
+
+# from: LibreOffice
+#. MENU_LABEL_TABLE_SELECT_COLUMN
+#: po/tmp/ap_String_Id.h
+msgid "Co&lumn"
+msgstr "Słup"
+
+# from: LibreOffice
+#. DLG_FormatFrame_Color
+#. DLG_FormatTable_Color
+#. DLG_BorderShading_Color
+#. DLG_UFS_ColorLabel
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Color:"
+msgstr "Barwa:"
+
+# from: LibreOffice
+#. DLG_FormatTable_Apply_To_Column
+#: po/tmp/ap_String_Id.h
+msgid "Column"
+msgstr "Słup"
+
+# from: LibreOffice
+#. DLG_Column_ColumnTitle
+#: po/tmp/ap_String_Id.h
+msgid "Columns"
+msgstr "Słupy"
+
+# from: LibreOffice
+#. DLG_ListRevisions_Column3Label
+#: po/tmp/ap_String_Id.h
+msgid "Comment"
+msgstr "Komentar"
+
+# from: LibreOffice
+#. DLG_Break_Continuous
+#: po/tmp/ap_String_Id.h
+msgid "Con&tinuous"
+msgstr "Běžny"
+
+# from: LibreOffice
+#. TOC_TocHeading
+#: po/tmp/ap_String_Id.h
+msgid "Contents"
+msgstr "Wopśimjeśe"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_EDIT_COPY
+#. TOOLBAR_STATUSLINE_EDIT_COPY
+#. TOOLBAR_TOOLTIP_EDIT_COPY
+#: po/tmp/ap_String_Id.h
+msgid "Copy"
+msgstr "Kopěrowaś"
+
+# from: LibreOffice
+#. MENU_LABEL_EDIT_COPYIMAGE
+#: po/tmp/ap_String_Id.h
+msgid "Copy Image"
+msgstr "Wobraz kopěrowaś"
+
+# from: LibreOffice
+#. DLG_MetaData_Coverage_LBL
+#: po/tmp/ap_String_Id.h
+msgid "Coverage:"
+msgstr "Pókšyśe:"
+
+# from: LibreOffice
+#. MENU_LABEL_EDIT_CUT
+#: po/tmp/ap_String_Id.h
+msgid "Cu&t"
+msgstr "Wurězaś"
+
+# from: LibreOffice
+#. DLG_PageFormat_Custom
+#: po/tmp/ap_String_Id.h
+msgid "Custom"
+msgstr "Swójski"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_EDIT_CUT
+#. TOOLBAR_STATUSLINE_EDIT_CUT
+#. TOOLBAR_TOOLTIP_EDIT_CUT
+#: po/tmp/ap_String_Id.h
+msgid "Cut"
+msgstr "Wurězaś"
+
+# from: LibreOffice
+#. DLG_PageFormat_DLEnvelope
+#: po/tmp/ap_String_Id.h
+msgid "DL Envelope"
+msgstr "Wobalka DL"
+
+# from: LibreOffice
+#. FIELD_Document_Date
+#. DLG_ListRevisions_Column2Label
+#: po/tmp/ap_String_Id.h
+msgid "Date"
+msgstr "Datum"
+
+# from: LibreOffice
+#. DLG_Options_Btn_Default
+#: po/tmp/ap_String_Id.h
+msgid "De&faults"
+msgstr "Standardy"
+
+# from: LibreOffice
+#. DLG_Tab_Radio_Decimal
+#: po/tmp/ap_String_Id.h
+msgid "Decimal"
+msgstr "Decimalny"
+
+# from: LibreOffice
+#. DLG_Styles_Delete
+#. MENU_STATUSLINE_TABLE_DELETE
+#. DLG_Delete
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Delete"
+msgstr "Wulašowaś"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_DELETE_COLUMN
+#: po/tmp/ap_String_Id.h
+msgid "Delete column"
+msgstr "Słup wulašowaś"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_DELETE_ROW
+#: po/tmp/ap_String_Id.h
+msgid "Delete row"
+msgstr "Smužku wulašowaś"
+
+# from: LibreOffice
+#. FIELD_Document_Description
+#: po/tmp/ap_String_Id.h
+msgid "Description"
+msgstr "Wopisanje"
+
+# from: LibreOffice
+#. DLG_MetaData_Description_LBL
+#. DLG_Annotation_Description_LBL
+#. DLG_PLUGIN_MANAGER_DESC
+#. DLG_Image_LblDescription
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Description:"
+msgstr "Wopisanje:"
+
+# from: Firefox
+#. DLG_FormatTOC_LayoutDetails
+#: po/tmp/ap_String_Id.h
+msgid "Details"
+msgstr "Drobnostki"
+
+# from: LibreOffice
+#. DLG_Options_Label_SpellDictionaries
+#: po/tmp/ap_String_Id.h
+msgid "Dictionaries"
+msgstr "Słowniki"
+
+# from: LibreOffice
+#. FIELD_Type_Document
+#: po/tmp/ap_String_Id.h
+msgid "Document"
+msgstr "Dokument"
+
+# from: LibreOffice
+#. DLG_Options_Label_Documents
+#: po/tmp/ap_String_Id.h
+msgid "Documents"
+msgstr "Dokumenty"
+
+# from: LibreOffice
+#. DLG_FormatTOC_Dot
+#. DLG_Tab_Radio_Dot
+#: po/tmp/ap_String_Id.h
+msgid "Dots"
+msgstr "Dypki"
+
+# from: LibreOffice
+#. DLG_Para_SpacingDouble
+#: po/tmp/ap_String_Id.h
+msgid "Double"
+msgstr "Dwójny"
+
+# from: LibreOffice
+#. MENU_LABEL_INSERT_FILE
+#: po/tmp/ap_String_Id.h
+msgid "F&ile"
+msgstr "Dataja"
+
+# from: LibreOffice
+#. MENU_LABEL_FORMAT
+#: po/tmp/ap_String_Id.h
+msgid "F&ormat"
+msgstr "Format"
+
+# from: Firefox
+#. MENU_LABEL_VIEW_FULLSCREEN
+#: po/tmp/ap_String_Id.h
+msgid "F&ull Screen"
+msgstr "Połna wobrazowka"
+
+# from: LibreOffice
+#. FIELD_Application_Filename
+#: po/tmp/ap_String_Id.h
+msgid "File Name"
+msgstr "Datajowe mě"
+
+# from: LibreOffice
+#. DLG_FR_FindTitle
+#: po/tmp/ap_String_Id.h
+msgid "Find"
+msgstr "Pytaś"
+
+# from: LibreOffice
+#. DLG_Styles_ModifyFont
+#. TOOLBAR_LABEL_FMT_FONT
+#. TOOLBAR_STATUSLINE_FMT_FONT
+#. TOOLBAR_TOOLTIP_FMT_FONT
+#. DLG_UFS_FontTitle
+#. DLG_UFS_FontTab
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Font"
+msgstr "Pismo"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FMT_SIZE
+#. TOOLBAR_STATUSLINE_FMT_SIZE
+#. TOOLBAR_TOOLTIP_FMT_SIZE
+#: po/tmp/ap_String_Id.h
+msgid "Font Size"
+msgstr "Wjelikosć pisma"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_COLOR_FORE
+#. TOOLBAR_STATUSLINE_COLOR_FORE
+#. TOOLBAR_TOOLTIP_COLOR_FORE
+#: po/tmp/ap_String_Id.h
+msgid "Font color"
+msgstr "Pismowa barwa"
+
+# from: LibreOffice
+#. DLG_Lists_Font
+#. DLG_UFS_FontLabel
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Font:"
+msgstr "Pismo:"
+
+# from: LibreOffice
+#. MENU_LABEL_INSERT_FOOTER
+#: po/tmp/ap_String_Id.h
+msgid "Footer"
+msgstr "Nogowa smužka"
+
+# from: LibreOffice
+#. DLG_Styles_ModifyFormat
+#. TB_Format
+#: po/tmp/ap_String_Id.h
+msgid "Format"
+msgstr "Format"
+
+# from: LibreOffice
+#. DLG_Lists_Format
+#. DLG_DocComparison_Fmt
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Format:"
+msgstr "Format:"
+
+# from: Firefox
+#. TOOLBAR_LABEL_VIEW_FULL_SCREEN
+#. TOOLBAR_STATUSLINE_VIEW_FULL_SCREEN
+#. TOOLBAR_TOOLTIP_VIEW_FULL_SCREEN
+#: po/tmp/ap_String_Id.h
+msgid "Full Screen"
+msgstr "Połna wobrazowka"
+
+# from: LibreOffice
+#. DLG_FormatTOC_General
+#. DLG_Options_Label_General
+#. DLG_MetaData_TAB_General
+#. DLG_Image_DescTabLabel
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "General"
+msgstr "Powšykne"
+
+# from: LibreOffice
+#. MENU_LABEL_INSERT_HEADER
+#: po/tmp/ap_String_Id.h
+msgid "Header"
+msgstr "Głowowa smužka"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_HELP
+#. TOOLBAR_STATUSLINE_HELP
+#. TOOLBAR_TOOLTIP_HELP
+#: po/tmp/ap_String_Id.h
+msgid "Help"
+msgstr "Pomoc"
+
+# from: LibreOffice
+#. DLG_Options_Label_Hide
+#: po/tmp/ap_String_Id.h
+msgid "Hide"
+msgstr "Schowaś"
+
+# from: LibreOffice
+#. DLG_Spell_IgnoreAll
+#: po/tmp/ap_String_Id.h
+msgid "I&gnore All"
+msgstr "Wšykne ignorěrowaś"
+
+# from: LibreOffice
+#. DLG_FormatTOC_Indent
+#: po/tmp/ap_String_Id.h
+msgid "I&ndent:"
+msgstr "Zasunjenje:"
+
+# from: LibreOffice
+#. DLG_Goto_Column_ID
+#: po/tmp/ap_String_Id.h
+msgid "ID"
+msgstr "ID"
+
+# from: LibreOffice
+#. DLG_Options_Label_Icons
+#: po/tmp/ap_String_Id.h
+msgid "Icons"
+msgstr "Symbole"
+
+# from: LibreOffice
+#. DLG_Options_Label_Ignore
+#: po/tmp/ap_String_Id.h
+msgid "Ignore"
+msgstr "Ignorěrowaś"
+
+# from: LibreOffice
+#. InsertModeFieldINS
+#. DLG_Break_Insert
+#. MENU_STATUSLINE_TABLE_INSERT
+#. DLG_IP_Button_Label
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Insert"
+msgstr "Zasajźiś"
+
+# from: LibreOffice
+#. MENU_LABEL_TABLE_INSERTCOLUMN
+#: po/tmp/ap_String_Id.h
+msgid "Insert &Columns"
+msgstr "Słupy zasajźiś"
+
+# from: LibreOffice
+#. MENU_LABEL_TABLE_INSERTROW
+#: po/tmp/ap_String_Id.h
+msgid "Insert &Rows"
+msgstr "Smužki zasajźiś"
+
+# from: LibreOffice
+#. MENU_LABEL_TABLE_INSERTTABLE
+#: po/tmp/ap_String_Id.h
+msgid "Insert &Table"
+msgstr "Tabelu zasajźiś"
+
+# from: LibreOffice
+#. DLG_InsertTable_TableTitle
+#. MENU_STATUSLINE_TABLE_INSERT_TABLE
+#. MENU_STATUSLINE_TABLE_INSERTTABLE
+#: po/tmp/ap_String_Id.h
+msgid "Insert Table"
+msgstr "Tabelu zasajźiś"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FMT_ITALIC
+#. TOOLBAR_STATUSLINE_FMT_ITALIC
+#. TOOLBAR_TOOLTIP_FMT_ITALIC
+#. DLG_UFS_StyleItalic
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Italic"
+msgstr "Kursiwny"
+
+# from: LibreOffice
+#. DLG_Para_AlignJustified
+#: po/tmp/ap_String_Id.h
+msgid "Justified"
+msgstr "Blokowa sajźba"
+
+# from: LibreOffice
+#. DLG_MetaData_Keywords_LBL
+#: po/tmp/ap_String_Id.h
+msgid "Keywords:"
+msgstr "Klucowe słowa:"
+
+# from: LibreOffice
+#. DLG_Styles_ModifyLanguage
+#. DLG_Options_Label_Language
+#: po/tmp/ap_String_Id.h
+msgid "Language"
+msgstr "Rěc"
+
+# from: LibreOffice
+#. DLG_Para_AlignLeft
+#. DLG_Tab_Radio_Left
+#. DLG_PageNumbers_Left
+#. TOOLBAR_LABEL_ALIGN_LEFT
+#: po/tmp/ap_String_Id.h
+msgid "Left"
+msgstr "Nalěwo"
+
+# from: LibreOffice
+#. DLG_PageFormat_Legal
+#: po/tmp/ap_String_Id.h
+msgid "Legal"
+msgstr "Legal"
+
+# from: LibreOffice
+#. DLG_PageFormat_Letter
+#: po/tmp/ap_String_Id.h
+msgid "Letter"
+msgstr "List"
+
+# from: LibreOffice
+#. DLG_FormatTOC_Level1
+#: po/tmp/ap_String_Id.h
+msgid "Level 1"
+msgstr "Rownina 1"
+
+# from: LibreOffice
+#. DLG_FormatTOC_Level2
+#: po/tmp/ap_String_Id.h
+msgid "Level 2"
+msgstr "Rownina 2"
+
+# from: LibreOffice
+#. DLG_Goto_Target_Line
+#: po/tmp/ap_String_Id.h
+msgid "Line:"
+msgstr "Linija:"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_MERGE_CELLS
+#. TOOLBAR_STATUSLINE_MERGE_CELLS
+#. TOOLBAR_TOOLTIP_MERGE_CELLS
+#: po/tmp/ap_String_Id.h
+msgid "Merge cells"
+msgstr "Cele zwězaś"
+
+# from: LibreOffice
+#. DLG_Styles_Modify
+#: po/tmp/ap_String_Id.h
+msgid "Modify..."
+msgstr "Změniś..."
+
+# from: LibreOffice
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_CONTACT_NAME
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_EVENT_NAME
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_LOCATION_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_CONTACT_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_EVENT_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_LOCATION_NAME
+#: po/tmp/ap_String_Id.h
+msgid "Name"
+msgstr "Mě"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FILE_NEW
+#: po/tmp/ap_String_Id.h
+msgid "New"
+msgstr "Nowy"
+
+# from: Thunderbird
+#. DLG_RDF_Insert_NewContact
+#: po/tmp/ap_String_Id.h
+msgid "New Contact"
+msgstr "Nowy kontakt"
+
+# from: LibreOffice
+#. DLG_NEW_Title
+#: po/tmp/ap_String_Id.h
+msgid "New Document"
+msgstr "Nowy dokument"
+
+# from: LibreOffice
+#. DLG_Styles_New
+#: po/tmp/ap_String_Id.h
+msgid "New..."
+msgstr "Nowy..."
+
+# from: LibreOffice
+#. DLG_Tab_Radio_NoAlign
+#. DLG_BorderShading_Border_Style_None
+#: po/tmp/ap_String_Id.h
+msgid "None"
+msgstr "Žeden"
+
+# from: LibreOffice
+#. DLG_Column_Number
+#: po/tmp/ap_String_Id.h
+msgid "Number of columns"
+msgstr "Licba słupow"
+
+# from: LibreOffice
+#. DLG_InsertTable_NumCols
+#: po/tmp/ap_String_Id.h
+msgid "Number of columns:"
+msgstr "Licba słupow:"
+
+# from: LibreOffice
+#. DLG_InsertTable_NumRows
+#: po/tmp/ap_String_Id.h
+msgid "Number of rows:"
+msgstr "Licba smužkow:"
+
+# from: LibreOffice
+#. DLG_Styles_ModifyNumbering
+#. TOOLBAR_LABEL_LISTS_NUMBERS
+#. TOOLBAR_STATUSLINE_LISTS_NUMBERS
+#. TOOLBAR_TOOLTIP_LISTS_NUMBERS
+#: po/tmp/ap_String_Id.h
+msgid "Numbering"
+msgstr "Numerěrowanje"
+
+# from: LibreOffice
+#. DLG_RDF_Query_Column_Object
+#: po/tmp/ap_String_Id.h
+msgid "Object"
+msgstr "Objekt"
+
+# from: LibreOffice
+#. MENU_LABEL_FILE_IMPORT
+#: po/tmp/ap_String_Id.h
+msgid "Op&en Copy"
+msgstr "Kopiju wócyniś"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FILE_OPEN
+#: po/tmp/ap_String_Id.h
+msgid "Open"
+msgstr "Wócyniś"
+
+# from: LibreOffice
+#. DLG_PageSetup_Orient
+#: po/tmp/ap_String_Id.h
+msgid "Orientation"
+msgstr "Wusměrjenje"
+
+# from: LibreOffice
+#. DLG_Options_TabLabel_Other
+#: po/tmp/ap_String_Id.h
+msgid "Other"
+msgstr "Dalšne"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FMT_OVERLINE
+#. TOOLBAR_STATUSLINE_FMT_OVERLINE
+#. TOOLBAR_TOOLTIP_FMT_OVERLINE
+#. DLG_UFS_OverlineCheck
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Overline"
+msgstr "Nadšmarnuś"
+
+# from: LibreOffice
+#. InsertModeFieldOVR
+#: po/tmp/ap_String_Id.h
+msgid "Overwrite"
+msgstr "Pśepisaś"
+
+# from: LibreOffice
+#. MENU_LABEL_FILE_PROPERTIES
+#: po/tmp/ap_String_Id.h
+msgid "P&roperties"
+msgstr "Kakosći"
+
+# from: LibreOffice
+#. DLG_PageSetup_Page
+#: po/tmp/ap_String_Id.h
+msgid "Page"
+msgstr "Bok"
+
+# from: LibreOffice
+#. BREAK_Page
+#: po/tmp/ap_String_Id.h
+msgid "Page Break"
+msgstr "Łamanje boka"
+
+# from: LibreOffice
+#. DLG_Goto_Target_Page
+#: po/tmp/ap_String_Id.h
+msgid "Page:"
+msgstr "Bok:"
+
+# from: LibreOffice
+#. DLG_WordCount_Pages
+#: po/tmp/ap_String_Id.h
+msgid "Pages:"
+msgstr "Boki:"
+
+# from: LibreOffice
+#. DLG_PageSetup_Paper
+#: po/tmp/ap_String_Id.h
+msgid "Paper"
+msgstr "Papjera"
+
+# from: LibreOffice
+#. DLG_Styles_ModifyParagraph
+#. DLG_Para_ParaTitle
+#: po/tmp/ap_String_Id.h
+msgid "Paragraph"
+msgstr "Wótstawk"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_EDIT_PASTE
+#. TOOLBAR_STATUSLINE_EDIT_PASTE
+#. TOOLBAR_TOOLTIP_EDIT_PASTE
+#: po/tmp/ap_String_Id.h
+msgid "Paste"
+msgstr "Zasajźiś"
+
+# from: Firefox
+#. DLG_MetaData_TAB_Permission
+#: po/tmp/ap_String_Id.h
+msgid "Permissions"
+msgstr "Pšawa"
+
+# from: LibreOffice
+#. DLG_Goto_Label_Position
+#. DLG_PageNumbers_Position_No_Colon
+#: po/tmp/ap_String_Id.h
+msgid "Position"
+msgstr "Pozicija"
+
+# from: LibreOffice
+#. DLG_Tab_Label_Position
+#. DLG_PageNumbers_Position
+#: po/tmp/ap_String_Id.h
+msgid "Position:"
+msgstr "Pozicija:"
+
+# from: Firefox
+#. MENU_LABEL_TOOLS_OPTIONS
+#: po/tmp/ap_String_Id.h
+msgid "Pr&eferences"
+msgstr "Nastajenja"
+
+# from: Firefox
+#. DLG_Options_OptionsTitle
+#: po/tmp/ap_String_Id.h
+msgid "Preferences"
+msgstr "Nastajenja"
+
+# from: LibreOffice
+#. DLG_Styles_ModifyPreview
+#. DLG_Para_LabelPreview
+#. DLG_Column_Preview
+#. DLG_FormatFrame_Preview
+#. DLG_FormatTable_Preview
+#. DLG_BorderShading_Preview
+#. DLG_Lists_Preview
+#. DLG_PageNumbers_Preview
+#. DLG_Zoom_PreviewFrame
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Preview"
+msgstr "Pśeglěd"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FILE_PRINT
+#. DLG_UP_PrintTitle
+#. DLG_UP_PrintButton
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Print"
+msgstr "Śišćaś"
+
+# from: Firefox
+#. MENU_LABEL_FILE_PRINT_PREVIEW
+#: po/tmp/ap_String_Id.h
+msgid "Print P&review"
+msgstr "Śišćarski pśeglěd"
+
+# from: Firefox
+#. TOOLBAR_LABEL_FILE_PRINT_PREVIEW
+#: po/tmp/ap_String_Id.h
+msgid "Print Preview"
+msgstr "Śišćarski pśeglěd"
+
+# from: LibreOffice
+#. FIELD_Document_Publisher
+#: po/tmp/ap_String_Id.h
+msgid "Publisher"
+msgstr "Wudawaŕ"
+
+# from: LibreOffice
+#. DLG_MetaData_Publisher_LBL
+#: po/tmp/ap_String_Id.h
+msgid "Publisher:"
+msgstr "Wudawaŕ:"
+
+# from: LibreOffice
+#. MENU_LABEL_EDIT_REPLACE
+#: po/tmp/ap_String_Id.h
+msgid "R&eplace"
+msgstr "Wuměniś"
+
+# from: LibreOffice
+#. DLG_FR_ReplaceWithLabel
+#: po/tmp/ap_String_Id.h
+msgid "Re&place with:"
+msgstr "Wuměniś z:"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_EDIT_REDO
+#: po/tmp/ap_String_Id.h
+msgid "Redo"
+msgstr "Wóspjetowaś"
+
+# from: LibreOffice
+#. DLG_MetaData_Relation_LBL
+#: po/tmp/ap_String_Id.h
+msgid "Relation:"
+msgstr "Relacija:"
+
+# from: LibreOffice
+#. DLG_Styles_RemoveButton
+#: po/tmp/ap_String_Id.h
+msgid "Remove"
+msgstr "Wótwónoźeś"
+
+# from: LibreOffice
+#. DLG_FR_ReplaceTitle
+#. DLG_Annotation_Replace_LBL
+#: po/tmp/ap_String_Id.h
+msgid "Replace"
+msgstr "Wuměniś"
+
+# from: LibreOffice
+#. DLG_FR_ReplaceAllButton
+#: po/tmp/ap_String_Id.h
+msgid "Replace &All"
+msgstr "Wšykne wuměniś"
+
+# from: LibreOffice
+#. DLG_Para_AlignRight
+#. DLG_Tab_Radio_Right
+#. DLG_PageNumbers_Right
+#. TOOLBAR_LABEL_ALIGN_RIGHT
+#: po/tmp/ap_String_Id.h
+msgid "Right"
+msgstr "Napšawo"
+
+# from: LibreOffice
+#. DLG_MetaData_Rights_LBL
+#: po/tmp/ap_String_Id.h
+msgid "Rights:"
+msgstr "Pšawa:"
+
+# from: LibreOffice
+#. DLG_FormatTable_Apply_To_Row
+#: po/tmp/ap_String_Id.h
+msgid "Row"
+msgstr "Smužka"
+
+# from: LibreOffice
+#. MENU_LABEL_TABLE_SPLIT_CELLS
+#: po/tmp/ap_String_Id.h
+msgid "S&plit Cells"
+msgstr "Cele źěliś"
+
+# from: LibreOffice
+#. DLG_Options_Btn_Save
+#: po/tmp/ap_String_Id.h
+msgid "Sa&ve"
+msgstr "Składowaś"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FILE_SAVE
+#: po/tmp/ap_String_Id.h
+msgid "Save"
+msgstr "Składowaś"
+
+# from: Firefox
+#. MENU_LABEL_FILE_SAVEAS
+#: po/tmp/ap_String_Id.h
+msgid "Save &As"
+msgstr "Składowaś ako"
+
+# from: Firefox
+#. TOOLBAR_LABEL_FILE_SAVEAS
+#: po/tmp/ap_String_Id.h
+msgid "Save As"
+msgstr "Składowaś ako"
+
+# from: LibreOffice
+#. DLG_PageSetup_Scale
+#: po/tmp/ap_String_Id.h
+msgid "Scale"
+msgstr "Skalěrowanje"
+
+# from: LibreOffice
+#. MENU_STATUSLINE_TABLE_SELECT
+#. DLG_Select
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Select"
+msgstr "Wuběrk"
+
+# from: LibreOffice
+#. MENU_LABEL_EDIT_SELECTALL
+#: po/tmp/ap_String_Id.h
+msgid "Select A&ll"
+msgstr "Wše wubraś"
+
+# from: LibreOffice
+#. DLG_FormatTable_Apply_To_Selection
+#. DLG_UP_Selection
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Selection"
+msgstr "Wuběrk"
+
+# from: LibreOffice
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_SETTINGS
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_SETTINGS
+#: po/tmp/ap_String_Id.h
+msgid "Settings"
+msgstr "Nastajenja"
+
+# from: LibreOffice
+#. DLG_BorderShading_Shading
+#: po/tmp/ap_String_Id.h
+msgid "Shading"
+msgstr "Wósenjenje"
+
+# from: LibreOffice
+#. DLG_Options_Label_Show
+#. DLG_Show
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Show"
+msgstr "Pokazaś"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_VIEW_SHOWPARA
+#: po/tmp/ap_String_Id.h
+msgid "Show All"
+msgstr "Wše pokazaś"
+
+# from: LibreOffice
+#. DLG_Options_Label_ViewShowHide
+#: po/tmp/ap_String_Id.h
+msgid "Show..."
+msgstr "Pokazaś..."
+
+# from: LibreOffice
+#. TB_Simple
+#: po/tmp/ap_String_Id.h
+msgid "Simple"
+msgstr "Jadnory"
+
+# from: LibreOffice
+#. DLG_Para_SpacingSingle
+#: po/tmp/ap_String_Id.h
+msgid "Single"
+msgstr "Jadnory"
+
+# from: LibreOffice
+#. DLG_MetaData_Source_LBL
+#: po/tmp/ap_String_Id.h
+msgid "Source:"
+msgstr "Žrědło:"
+
+# from: LibreOffice
+#. DLG_Para_LabelSpacing
+#: po/tmp/ap_String_Id.h
+msgid "Spacing"
+msgstr "Wótkłon"
+
+# from: LibreOffice
+#. DLG_Spell_SpellTitle
+#. DLG_Options_TabLabel_Spelling
+#: po/tmp/ap_String_Id.h
+msgid "Spelling"
+msgstr "Pšawopis"
+
+# from: LibreOffice
+#. DLG_SplitCellsTitle
+#. DLG_SplitCells_Frame
+#. MENU_STATUSLINE_TABLE_SPLIT_CELLS
+#: po/tmp/ap_String_Id.h
+msgid "Split Cells"
+msgstr "Cele źěliś"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_SPLIT_CELLS
+#: po/tmp/ap_String_Id.h
+msgid "Split cells"
+msgstr "Cele źěliś"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_STYLE
+#: po/tmp/ap_String_Id.h
+msgid "St&yle"
+msgstr "Formatowa pśedłoga"
+
+# from: LibreOffice
+#. TB_Standard
+#: po/tmp/ap_String_Id.h
+msgid "Standard"
+msgstr "Standard"
+
+# from: LibreOffice
+#. DLG_Options_Label_ViewStandardTB
+#: po/tmp/ap_String_Id.h
+msgid "Standard Toolbar"
+msgstr "Standardna symbolowa rědka"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FMT_STYLE
+#. TOOLBAR_STATUSLINE_FMT_STYLE
+#. TOOLBAR_TOOLTIP_FMT_STYLE
+#: po/tmp/ap_String_Id.h
+msgid "Style"
+msgstr "Formatowa pśedłoga"
+
+# from: LibreOffice
+#. DLG_BorderShading_Border_Style
+#. DLG_Lists_Style
+#. DLG_UFS_StyleLabel
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Style:"
+msgstr "Stil:"
+
+# from: LibreOffice
+#. DLG_Stylist_Styles
+#: po/tmp/ap_String_Id.h
+msgid "Styles"
+msgstr "Pśedłogi"
+
+# from: LibreOffice
+#. DLG_MetaData_Subject_LBL
+#: po/tmp/ap_String_Id.h
+msgid "Subject:"
+msgstr "Tema:"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FMT_SUBSCRIPT
+#. TOOLBAR_STATUSLINE_FMT_SUBSCRIPT
+#. TOOLBAR_TOOLTIP_FMT_SUBSCRIPT
+#. DLG_UFS_SubScript
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Subscript"
+msgstr "Nižejstajony"
+
+# from: LibreOffice
+#. MENU_LABEL_FMT_SUPERSCRIPT
+#: po/tmp/ap_String_Id.h
+msgid "Supe&rscript"
+msgstr "Wušej stajony"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FMT_SUPERSCRIPT
+#. TOOLBAR_STATUSLINE_FMT_SUPERSCRIPT
+#. TOOLBAR_TOOLTIP_FMT_SUPERSCRIPT
+#. DLG_UFS_SuperScript
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Superscript"
+msgstr "Wušej stajony"
+
+# from: LibreOffice
+#. MENU_LABEL_TABLE
+#: po/tmp/ap_String_Id.h
+msgid "T&able"
+msgstr "Tabela"
+
+# from: LibreOffice
+#. DLG_FormatTable_Apply_To_Table
+#. MENU_STATUSLINE_TABLE
+#. TB_Table
+#. TB_Rows_x_Cols_Table
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Table"
+msgstr "Tabela"
+
+# from: LibreOffice
+#. DLG_Styles_ModifyTabs
+#. DLG_Tab_TabTitle
+#: po/tmp/ap_String_Id.h
+msgid "Tabs"
+msgstr "Tabulatory"
+
+# from: LibreOffice
+#. DLG_Options_Label_Text
+#: po/tmp/ap_String_Id.h
+msgid "Text"
+msgstr "Tekst"
+
+# from: LibreOffice
+#. MENU_LABEL_INSERT_TEXTBOX
+#. MENU_LABEL_FMT_FRAME
+#: po/tmp/ap_String_Id.h
+msgid "Text Box"
+msgstr "Tekstowe pólo"
+
+# from: LibreOffice
+#. DLG_FormatTable_Thickness
+#. DLG_BorderShading_Thickness
+#: po/tmp/ap_String_Id.h
+msgid "Thickness:"
+msgstr "Tłustosć:"
+
+# from: LibreOffice
+#. FIELD_Document_Title
+#. DLG_Goto_Column_Title
+#: po/tmp/ap_String_Id.h
+msgid "Title"
+msgstr "Titel"
+
+# from: LibreOffice
+#. DLG_MetaData_Title_LBL
+#. DLG_Annotation_Title_LBL
+#. DLG_Image_LblTitle
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Title:"
+msgstr "Titel:"
+
+# from: Firefox
+#. DLG_Options_Label_Toolbars
+#: po/tmp/ap_String_Id.h
+msgid "Toolbars"
+msgstr "Symbolowe rědki"
+
+# from: LibreOffice
+#. DLG_PageNumbers_Header
+#: po/tmp/ap_String_Id.h
+msgid "Top"
+msgstr "Górjejce"
+
+# from: LibreOffice
+#. DLG_Styles_List
+#: po/tmp/ap_String_Id.h
+msgid "Type"
+msgstr "Typ"
+
+# from: LibreOffice
+#. DLG_Lists_Type
+#: po/tmp/ap_String_Id.h
+msgid "Type:"
+msgstr "Typ:"
+
+# from: LibreOffice
+#. DLG_ToggleCase_UpperCase
+#: po/tmp/ap_String_Id.h
+msgid "UPPERCASE"
+msgstr "WJELIKOPISANJE"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FMT_UNDERLINE
+#. TOOLBAR_STATUSLINE_FMT_UNDERLINE
+#. TOOLBAR_TOOLTIP_FMT_UNDERLINE
+#. DLG_UFS_UnderlineCheck
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Underline"
+msgstr "Pódšmarnuś"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_EDIT_UNDO
+#: po/tmp/ap_String_Id.h
+msgid "Undo"
+msgstr "Anulěrowaś"
+
+# from: LibreOffice
+#. DLG_RDF_Editor_ShowAll
+#. DLG_Update
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Update"
+msgstr "Aktualizěrowaś"
+
+# from: LibreOffice
+#. DLG_Options_Label_UI
+#: po/tmp/ap_String_Id.h
+msgid "User Interface"
+msgstr "Wužywaŕski pówjerch"
+
+# from: LibreOffice
+#. FIELD_Application_Version
+#. DLG_History_Version_Version
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Version"
+msgstr "Wersija"
+
+# from: LibreOffice
+#. DLG_Options_TabLabel_View
+#: po/tmp/ap_String_Id.h
+msgid "View"
+msgstr "Naglěd"
+
+# from: LibreOffice
+#. DLG_Options_Label_Visible
+#: po/tmp/ap_String_Id.h
+msgid "Visible"
+msgstr "Widobny"
+
+# from: Firefox
+#. TOOLBAR_LABEL_ZOOM
+#. TOOLBAR_STATUSLINE_ZOOM
+#. TOOLBAR_TOOLTIP_ZOOM
+#. DLG_Zoom_ZoomTitle
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Zoom"
+msgstr "Skalěrowaś"
+
+# from: LibreOffice
+#. DLG_ToggleCase_LowerCase
+#: po/tmp/ap_String_Id.h
+msgid "lowercase"
+msgstr "małopisanje"
+
+# from: LibreOffice
+#. DLG_Options_Label_Minutes
+#: po/tmp/ap_String_Id.h
+msgid "minutes"
+msgstr "minuty"
+
+# from: LibreOffice
+#. DLG_FormatTOC_None
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_FormatTOC_None"
+msgid "None"
+msgstr "Žeden"
+
+# from: LibreOffice
+#. DLG_Lists_Style_none
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Lists_Style_none"
+msgid "None"
+msgstr "Žeden"
+
+# from: LibreOffice
+#. DLG_Lists_Type_none
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Lists_Type_none"
+msgid "None"
+msgstr "Žeden"
+
+# from: LibreOffice
+#. DLG_Styles_DefNone
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Styles_DefNone"
+msgid "None"
+msgstr "Žeden"
+
+# from: LibreOffice
+#. DLG_Tab_Radio_None
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Tab_Radio_None"
+msgid "None"
+msgstr "Žeden"
+
+# from: LibreOffice
+#. DLG_Zoom_100
+#: po/tmp/xap_String_Id.h
+msgid "&100%"
+msgstr "100%"
+
+# from: LibreOffice
+#. DLG_Zoom_200
+#: po/tmp/xap_String_Id.h
+msgid "&200%"
+msgstr "200%"
+
+# from: LibreOffice
+#. DLG_Zoom_75
+#: po/tmp/xap_String_Id.h
+msgid "&75%"
+msgstr "75%"
+
+# from: LibreOffice
+#. DLG_UFS_Effects_None
+#: po/tmp/xap_String_Id.h
+msgid "(None)"
+msgstr "(Žedno)"
+
+# from: LibreOffice
+#. LANG_AK_GH
+#: po/tmp/xap_String_Id.h
+msgid "Akan"
+msgstr "Akańšćina"
+
+# from: LibreOffice
+#. LANG_SQ_AL
+#: po/tmp/xap_String_Id.h
+msgid "Albanian"
+msgstr "Albanšćina"
+
+# from: LibreOffice
+#. DLG_FOSA_ALLDOCS
+#: po/tmp/xap_String_Id.h
+msgid "All Documents"
+msgstr "Wšykne dokumenty"
+
+# from: LibreOffice
+#. LANG_AM_ET
+#: po/tmp/xap_String_Id.h
+msgid "Amharic"
+msgstr "Amharšćina"
+
+# from: LibreOffice
+#. LANG_AR
+#: po/tmp/xap_String_Id.h
+msgid "Arabic"
+msgstr "Arabšćina"
+
+# from: LibreOffice
+#. LANG_AR_EG
+#: po/tmp/xap_String_Id.h
+msgid "Arabic (Egypt)"
+msgstr "Arabšćina (Egyptojska)"
+
+# from: LibreOffice
+#. LANG_AR_SA
+#: po/tmp/xap_String_Id.h
+msgid "Arabic (Saudi Arabia)"
+msgstr "Arabšćina (Saudi-Arabska)"
+
+# from: LibreOffice
+#. LANG_HY_AM
+#: po/tmp/xap_String_Id.h
+msgid "Armenian"
+msgstr "Armeńšćina"
+
+# from: LibreOffice
+#. LANG_AS_IN
+#: po/tmp/xap_String_Id.h
+msgid "Assamese"
+msgstr "Asamšćina"
+
+# from: LibreOffice
+#. LANG_AST_ES
+#: po/tmp/xap_String_Id.h
+msgid "Asturian"
+msgstr "Asturišćina"
+
+# from: LibreOffice
+#. LANG_EU_ES
+#: po/tmp/xap_String_Id.h
+msgid "Basque"
+msgstr "Baskišćina"
+
+# from: LibreOffice
+#. LANG_BE_BY
+#: po/tmp/xap_String_Id.h
+msgid "Belarusian"
+msgstr "Běłorušćina"
+
+# from: LibreOffice
+#. LANG_BN_IN
+#: po/tmp/xap_String_Id.h
+msgid "Bengali"
+msgstr "Bengalšćina"
+
+# from: LibreOffice
+#. DLG_UP_BlackWhite
+#: po/tmp/xap_String_Id.h
+msgid "Black & White"
+msgstr "Carny a běły"
+
+# from: LibreOffice
+#. DLG_UFS_StyleBoldItalic
+#: po/tmp/xap_String_Id.h
+msgid "Bold Italic"
+msgstr "Tucny kursiwny"
+
+# from: LibreOffice
+#. LANG_BS_BA
+#: po/tmp/xap_String_Id.h
+msgid "Bosnian"
+msgstr "Bosnišćina"
+
+# from: LibreOffice
+#. LANG_BR_FR
+#: po/tmp/xap_String_Id.h
+msgid "Breton"
+msgstr "Bretońšćina"
+
+# from: LibreOffice
+#. LANG_BG_BG
+#: po/tmp/xap_String_Id.h
+msgid "Bulgarian"
+msgstr "Bulgaršćina"
+
+# from: LibreOffice
+#. DLG_Cancel
+#: po/tmp/xap_String_Id.h
+msgid "Cancel"
+msgstr "Pśetergnuś"
+
+# from: LibreOffice
+#. LANG_CA_ES
+#: po/tmp/xap_String_Id.h
+msgid "Catalan"
+msgstr "Katalańšćina"
+
+# from: LibreOffice
+#. LANG_ZH_HK
+#: po/tmp/xap_String_Id.h
+msgid "Chinese (Hong Kong)"
+msgstr "Chinšćina (Hongkong)"
+
+# from: LibreOffice
+#. LANG_ZH_SG
+#: po/tmp/xap_String_Id.h
+msgid "Chinese (Singapore)"
+msgstr "Chinšćina (Singapur)"
+
+# from: LibreOffice
+#. DLG_Close
+#: po/tmp/xap_String_Id.h
+msgid "Close"
+msgstr "Zacyniś"
+
+# from: LibreOffice
+#. DLG_UP_Collate
+#: po/tmp/xap_String_Id.h
+msgid "Collate"
+msgstr "Sortěrowaś"
+
+# from: LibreOffice
+#. DLG_UP_Color
+#: po/tmp/xap_String_Id.h
+msgid "Color"
+msgstr "Barwa"
+
+# from: LibreOffice
+#. DLG_Compare
+#: po/tmp/xap_String_Id.h
+msgid "Compare"
+msgstr "Pśirownaś"
+
+# from: LibreOffice
+#. DLG_DocComparison_Content
+#: po/tmp/xap_String_Id.h
+msgid "Content:"
+msgstr "Wopśimjeśe:"
+
+# from: LibreOffice
+#. LANG_COP_EG
+#: po/tmp/xap_String_Id.h
+msgid "Coptic"
+msgstr "Koptišćina"
+
+# from: LibreOffice
+#. LANG_KW_GB
+#: po/tmp/xap_String_Id.h
+msgid "Cornish"
+msgstr "Kornišćina"
+
+# from: LibreOffice
+#. DLG_History_Created
+#: po/tmp/xap_String_Id.h
+msgid "Created:"
+msgstr "Napórany:"
+
+# from: LibreOffice
+#. LANG_HR_HR
+#: po/tmp/xap_String_Id.h
+msgid "Croatian"
+msgstr "Chorwatšćina"
+
+# from: LibreOffice
+#. LANG_CS_CZ
+#: po/tmp/xap_String_Id.h
+msgid "Czech"
+msgstr "Češćina"
+
+# from: LibreOffice
+#. LANG_DA_DK
+#: po/tmp/xap_String_Id.h
+msgid "Danish"
+msgstr "Dańšćina"
+
+# from: LibreOffice
+#. DLG_UENC_EncTitle
+#: po/tmp/xap_String_Id.h
+msgid "Encoding"
+msgstr "Koděrowanje"
+
+# from: LibreOffice
+#. LANG_EN_AU
+#: po/tmp/xap_String_Id.h
+msgid "English (Australia)"
+msgstr "Engelšćina (Awstralska)"
+
+# from: LibreOffice
+#. LANG_EN_CA
+#: po/tmp/xap_String_Id.h
+msgid "English (Canada)"
+msgstr "Engelšćina (Kanada)"
+
+# from: LibreOffice
+#. LANG_EN_IE
+#: po/tmp/xap_String_Id.h
+msgid "English (Ireland)"
+msgstr "Engelšćina (Irska)"
+
+# from: LibreOffice
+#. LANG_EN_NZ
+#: po/tmp/xap_String_Id.h
+msgid "English (New Zealand)"
+msgstr "Engelšćina (Nowoseelandska)"
+
+# from: LibreOffice
+#. LANG_EN_ZA
+#: po/tmp/xap_String_Id.h
+msgid "English (South Africa)"
+msgstr "Engelšćina (Pódpołdnjowa Afrika)"
+
+# from: LibreOffice
+#. LANG_EN_GB
+#: po/tmp/xap_String_Id.h
+msgid "English (UK)"
+msgstr "Engelšćina (Zjadnośone kralojstwo)"
+
+# from: LibreOffice
+#. DLG_Password_Title
+#: po/tmp/xap_String_Id.h
+msgid "Enter Password"
+msgstr "Gronidło zapódaś"
+
+# from: LibreOffice
+#. LANG_EO
+#: po/tmp/xap_String_Id.h
+msgid "Esperanto"
+msgstr "Esperanto"
+
+# from: LibreOffice
+#. LANG_ET
+#: po/tmp/xap_String_Id.h
+msgid "Estonian"
+msgstr "Estnišćina"
+
+# from: LibreOffice
+#. DLG_UP_File
+#: po/tmp/xap_String_Id.h
+msgid "File"
+msgstr "Dataja"
+
+# from: LibreOffice
+#. LANG_FI_FI
+#: po/tmp/xap_String_Id.h
+msgid "Finnish"
+msgstr "Finšćina"
+
+# from: LibreOffice
+#. LANG_FR_BE
+#: po/tmp/xap_String_Id.h
+msgid "French (Belgium)"
+msgstr "Francojšćina (Belgiska)"
+
+# from: LibreOffice
+#. LANG_FR_CA
+#: po/tmp/xap_String_Id.h
+msgid "French (Canada)"
+msgstr "Francojšćina (Kanada)"
+
+# from: LibreOffice
+#. LANG_FR_FR
+#: po/tmp/xap_String_Id.h
+msgid "French (France)"
+msgstr "Francojšćina (Francojska)"
+
+# from: LibreOffice
+#. LANG_FR_CH
+#: po/tmp/xap_String_Id.h
+msgid "French (Switzerland)"
+msgstr "Francojšćina (Šwicarska)"
+
+# from: LibreOffice
+#. LANG_FY_NL
+#: po/tmp/xap_String_Id.h
+msgid "Frisian"
+msgstr "Frizišćina"
+
+# from: LibreOffice
+#. LANG_GL
+#: po/tmp/xap_String_Id.h
+msgid "Galician"
+msgstr "Galicišćina"
+
+# from: LibreOffice
+#. LANG_LG
+#: po/tmp/xap_String_Id.h
+msgid "Ganda"
+msgstr "Gandašćina"
+
+# from: LibreOffice
+#. LANG_KA_GE
+#: po/tmp/xap_String_Id.h
+msgid "Georgian"
+msgstr "Georgišćina"
+
+# from: LibreOffice
+#. LANG_DE_AT
+#: po/tmp/xap_String_Id.h
+msgid "German (Austria)"
+msgstr "Nimšćina (Awstriska)"
+
+# from: LibreOffice
+#. LANG_DE_DE
+#: po/tmp/xap_String_Id.h
+msgid "German (Germany)"
+msgstr "Nimšćina (Nimska)"
+
+# from: LibreOffice
+#. LANG_DE_CH
+#: po/tmp/xap_String_Id.h
+msgid "German (Switzerland)"
+msgstr "Nimšćina (Šwicarska)"
+
+# from: LibreOffice
+#. DLG_UP_Grayscale
+#: po/tmp/xap_String_Id.h
+msgid "Grayscale"
+msgstr "Nuanse šerosći"
+
+# from: LibreOffice
+#. LANG_EL_GR
+#: po/tmp/xap_String_Id.h
+msgid "Greek"
+msgstr "Grichišćina"
+
+# from: LibreOffice
+#. LANG_HA_NG
+#: po/tmp/xap_String_Id.h
+msgid "Hausa (Nigeria)"
+msgstr "Hausa (Nigerija)"
+
+# from: LibreOffice
+#. LANG_HAW_US
+#: po/tmp/xap_String_Id.h
+msgid "Hawaiian"
+msgstr "Hawaiišćina"
+
+# from: LibreOffice
+#. LANG_HE_IL
+#: po/tmp/xap_String_Id.h
+msgid "Hebrew"
+msgstr "Hebrejšćina"
+
+# from: LibreOffice
+#. DLG_Image_Height
+#: po/tmp/xap_String_Id.h
+msgid "Height:"
+msgstr "Wusokosć:"
+
+# from: LibreOffice
+#. DLG_IP_Height_Label
+#: po/tmp/xap_String_Id.h
+msgid "Height: "
+msgstr "Wusokosć:"
+
+# from: LibreOffice
+#. DLG_UFS_HiddenCheck
+#: po/tmp/xap_String_Id.h
+msgid "Hidden"
+msgstr "Schowany"
+
+# from: LibreOffice
+#. LANG_HI_IN
+#: po/tmp/xap_String_Id.h
+msgid "Hindi"
+msgstr "Hindišćina"
+
+# from: LibreOffice
+#. LANG_HU_HU
+#: po/tmp/xap_String_Id.h
+msgid "Hungarian"
+msgstr "Hungoršćina"
+
+# from: LibreOffice
+#. LANG_IS_IS
+#: po/tmp/xap_String_Id.h
+msgid "Icelandic"
+msgstr "Islandšćina"
+
+# from: LibreOffice
+#. DLG_History_Id
+#: po/tmp/xap_String_Id.h
+msgid "Identifier:"
+msgstr "Identifikator:"
+
+# from: LibreOffice
+#. DLG_Image_ImageSize
+#: po/tmp/xap_String_Id.h
+msgid "Image Size"
+msgstr "Wobrazowa wjelikosć"
+
+# from: LibreOffice
+#. LANG_ID_ID
+#: po/tmp/xap_String_Id.h
+msgid "Indonesian"
+msgstr "Indonešćina"
+
+# from: LibreOffice
+#. LANG_IA
+#: po/tmp/xap_String_Id.h
+msgid "Interlingua"
+msgstr "Interlingua"
+
+# from: LibreOffice
+#. LANG_GA_IE
+#: po/tmp/xap_String_Id.h
+msgid "Irish"
+msgstr "Iršćina"
+
+# from: LibreOffice
+#. LANG_JA_JP
+#: po/tmp/xap_String_Id.h
+msgid "Japanese"
+msgstr "Japańšćina"
+
+# from: LibreOffice
+#. LANG_KN_IN
+#: po/tmp/xap_String_Id.h
+msgid "Kannada"
+msgstr "Kannadašćina"
+
+# from: LibreOffice
+#. LANG_KK_KZ
+#: po/tmp/xap_String_Id.h
+msgid "Kazakh"
+msgstr "Kazachšćina"
+
+# from: LibreOffice
+#. LANG_KM_KH
+#: po/tmp/xap_String_Id.h
+msgid "Khmer"
+msgstr "Khmeršćina"
+
+# from: LibreOffice
+#. LANG_LO_LA
+#: po/tmp/xap_String_Id.h
+msgid "Lao"
+msgstr "Laošćina"
+
+# from: LibreOffice
+#. LANG_LA_IT
+#: po/tmp/xap_String_Id.h
+msgid "Latin"
+msgstr "Łatyńšćina"
+
+# from: LibreOffice
+#. LANG_LV_LV
+#: po/tmp/xap_String_Id.h
+msgid "Latvian"
+msgstr "Letišćina"
+
+# from: LibreOffice
+#. LANG_LT_LT
+#: po/tmp/xap_String_Id.h
+msgid "Lithuanian"
+msgstr "Litawšćina"
+
+# from: LibreOffice
+#. LANG_JBO
+#: po/tmp/xap_String_Id.h
+msgid "Lojban"
+msgstr "Ložban"
+
+# from: LibreOffice
+#. DLG_UFS_Effects_LowerCase
+#: po/tmp/xap_String_Id.h
+msgid "Lowercase"
+msgstr "Małe pismiki"
+
+# from: LibreOffice
+#. LANG_MK
+#: po/tmp/xap_String_Id.h
+msgid "Macedonian"
+msgstr "Makedońšćina"
+
+# from: LibreOffice
+#. LANG_MI_NZ
+#: po/tmp/xap_String_Id.h
+msgid "Maori"
+msgstr "Maorišćina"
+
+# from: LibreOffice
+#. LANG_MR_IN
+#: po/tmp/xap_String_Id.h
+msgid "Marathi"
+msgstr "Marathišćina"
+
+# from: LibreOffice
+#. LANG_MN_MN
+#: po/tmp/xap_String_Id.h
+msgid "Mongolian"
+msgstr "Mongolšćina"
+
+# from: LibreOffice
+#. DLG_PLUGIN_MANAGER_NAME
+#: po/tmp/xap_String_Id.h
+msgid "Name:"
+msgstr "Mě:"
+
+# from: LibreOffice
+#. DLG_MB_No
+#: po/tmp/xap_String_Id.h
+msgid "No"
+msgstr "Ně"
+
+# from: LibreOffice
+#. STYLE_NORMAL
+#: po/tmp/xap_String_Id.h
+msgid "Normal"
+msgstr "Normalny"
+
+# from: LibreOffice
+#. DLG_PLUGIN_MANAGER_NOT_AVAILABLE
+#: po/tmp/xap_String_Id.h
+msgid "Not available"
+msgstr "Njejo k dispoziciji"
+
+# from: LibreOffice
+#. DLG_OK
+#: po/tmp/xap_String_Id.h
+msgid "OK"
+msgstr "W pórěźe"
+
+# from: LibreOffice
+#. LANG_OC_FR
+#: po/tmp/xap_String_Id.h
+msgid "Occitan"
+msgstr "Okcitańšćina"
+
+# from: LibreOffice
+#. DLG_FOSA_OpenTitle
+#: po/tmp/xap_String_Id.h
+msgid "Open File"
+msgstr "Dataju wócyniś"
+
+# from: LibreOffice
+#. TB_Zoom_PageWidth
+#: po/tmp/xap_String_Id.h
+msgid "Page Width"
+msgstr "Šyrokosć boka"
+
+# from: LibreOffice
+#. DLG_Password_Password
+#: po/tmp/xap_String_Id.h
+msgid "Password:"
+msgstr "Gronidło:"
+
+# from: LibreOffice
+#. LANG_PL_PL
+#: po/tmp/xap_String_Id.h
+msgid "Polish"
+msgstr "Pólšćina"
+
+# from: LibreOffice
+#. LANG_PT_BR
+#: po/tmp/xap_String_Id.h
+msgid "Portuguese (Brazil)"
+msgstr "Portugišćina (Brazilska)"
+
+# from: LibreOffice
+#. LANG_PT_PT
+#: po/tmp/xap_String_Id.h
+msgid "Portuguese (Portugal)"
+msgstr "Portugišćina (Portugal)"
+
+# from: LibreOffice
+#. DLG_UP_Printer
+#: po/tmp/xap_String_Id.h
+msgid "Printer"
+msgstr "Śišćak"
+
+# from: LibreOffice
+#. DLG_UFS_StyleRegular
+#: po/tmp/xap_String_Id.h
+msgid "Regular"
+msgstr "Normalny"
+
+# from: LibreOffice
+#. DLG_Restore
+#. DLG_History_Restore
+#: po/tmp/xap_String_Id.h
+msgid "Restore"
+msgstr "Wótnowiś"
+
+# from: LibreOffice
+#. LANG_RU_RU
+#: po/tmp/xap_String_Id.h
+msgid "Russian"
+msgstr "Rušćina"
+
+# from: LibreOffice
+#. LANG_SC_IT
+#: po/tmp/xap_String_Id.h
+msgid "Sardinian"
+msgstr "Sardinišćina"
+
+# from: LibreOffice
+#. DLG_UFS_SizeLabel
+#: po/tmp/xap_String_Id.h
+msgid "Size:"
+msgstr "Wjelikosć:"
+
+# from: LibreOffice
+#. LANG_SK_SK
+#: po/tmp/xap_String_Id.h
+msgid "Slovak"
+msgstr "Słowakšćina"
+
+# from: LibreOffice
+#. LANG_SL_SI
+#: po/tmp/xap_String_Id.h
+msgid "Slovenian"
+msgstr "Słowjeńšćina"
+
+# from: LibreOffice
+#. LANG_ES_MX
+#: po/tmp/xap_String_Id.h
+msgid "Spanish (Mexico)"
+msgstr "Špańšćina (Mexiko)"
+
+# from: LibreOffice
+#. LANG_ES_ES
+#: po/tmp/xap_String_Id.h
+msgid "Spanish (Spain)"
+msgstr "Špańšćina (Špańska)"
+
+# from: LibreOffice
+#. DLG_DocComparison_Styles
+#: po/tmp/xap_String_Id.h
+msgid "Styles:"
+msgstr "Formatowe pśedłogi:"
+
+# from: LibreOffice
+#. TB_Font_Symbol
+#: po/tmp/xap_String_Id.h
+msgid "Symbols"
+msgstr "Symbole"
+
+# from: LibreOffice
+#. LANG_SYR
+#: po/tmp/xap_String_Id.h
+msgid "Syriac"
+msgstr "Syriske"
+
+# from: LibreOffice
+#. LANG_TL_PH
+#: po/tmp/xap_String_Id.h
+msgid "Tagalog"
+msgstr "Tagalog"
+
+# from: LibreOffice
+#. LANG_TA_IN
+#: po/tmp/xap_String_Id.h
+msgid "Tamil"
+msgstr "Tamilšćina"
+
+# from: LibreOffice
+#. LANG_TE_IN
+#: po/tmp/xap_String_Id.h
+msgid "Telugu"
+msgstr "Telugušćina"
+
+# from: LibreOffice
+#. LANG_TH_TH
+#: po/tmp/xap_String_Id.h
+msgid "Thai"
+msgstr "Thailandšćina"
+
+# from: LibreOffice
+#. LANG_TR_TR
+#: po/tmp/xap_String_Id.h
+msgid "Turkish"
+msgstr "Turkojšćina"
+
+# from: LibreOffice
+#. LANG_UK_UA
+#: po/tmp/xap_String_Id.h
+msgid "Ukrainian"
+msgstr "Ukrainšćina"
+
+# from: LibreOffice
+#. LANG_UR_PK
+#: po/tmp/xap_String_Id.h
+msgid "Urdu (Pakistan)"
+msgstr "Urdušćina (Pakistan)"
+
+# from: LibreOffice
+#. DLG_PLUGIN_MANAGER_VERSION
+#. DLG_History_Version
+#: po/tmp/xap_String_Id.h
+msgid "Version:"
+msgstr "Wersija:"
+
+# from: LibreOffice
+#. LANG_VI_VN
+#: po/tmp/xap_String_Id.h
+msgid "Vietnamese"
+msgstr "Vietnamšćina"
+
+# from: LibreOffice
+#. LANG_CY_GB
+#: po/tmp/xap_String_Id.h
+msgid "Welsh"
+msgstr "Kymrišćina"
+
+# from: LibreOffice
+#. DLG_Image_Width
+#: po/tmp/xap_String_Id.h
+msgid "Width:"
+msgstr "Šyrokosć:"
+
+# from: LibreOffice
+#. DLG_IP_Width_Label
+#: po/tmp/xap_String_Id.h
+msgid "Width:  "
+msgstr "Šyrokosć:"
+
+# from: LibreOffice
+#. DLG_MB_Yes
+#: po/tmp/xap_String_Id.h
+msgid "Yes"
+msgstr "Jo"
+
+# from: LibreOffice
+#. LANG_ZU
+#: po/tmp/xap_String_Id.h
+msgid "Zulu"
+msgstr "Zulušćina"
+
+# from: LibreOffice
+#. DLG_UnixMB_No
+#: po/tmp/xap_String_Id.h
+msgid "_No"
+msgstr "Ně"
+
+# from: LibreOffice
+#. DLG_UnixMB_Yes
+#: po/tmp/xap_String_Id.h
+msgid "_Yes"
+msgstr "Jo"
+
+# from: LibreOffice
+#. DLG_Unit_cm
+#: po/tmp/xap_String_Id.h
+msgid "cm"
+msgstr "cm"
+
+# from: LibreOffice
+#. DLG_Unit_inch
+#: po/tmp/xap_String_Id.h
+msgid "inch"
+msgstr "col"
+
+# from: LibreOffice
+#. DLG_Unit_mm
+#: po/tmp/xap_String_Id.h
+msgid "mm"
+msgstr "mm"
+
+# from: LibreOffice
+#. DLG_Unit_points
+#: po/tmp/xap_String_Id.h
+msgid "points"
+msgstr "dypki"
+
+# from: LibreOffice
+#. STYLE_NONE
+#: po/tmp/xap_String_Id.h
+msgctxt "STYLE_NONE"
+msgid "None"
+msgstr "Žeden"

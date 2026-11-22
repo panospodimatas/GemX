@@ -1,0 +1,682 @@
+# abiword in no: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: no\n"
+
+# from: Gnumeric
+#. MENU_LABEL_TABLE_FORMAT
+#: po/tmp/ap_String_Id.h
+msgid "&Format"
+msgstr "Format"
+
+# from: LibreOffice
+#. DLG_RDF_Editor_Menu_Triple
+#: po/tmp/ap_String_Id.h
+msgid "&Triple"
+msgstr "Trippel"
+
+# from: GTK 3
+#. DLG_PageFormat_A0
+#: po/tmp/ap_String_Id.h
+msgid "A0"
+msgstr "A0"
+
+# from: GTK 3
+#. DLG_PageFormat_A1
+#: po/tmp/ap_String_Id.h
+msgid "A1"
+msgstr "A1"
+
+# from: GTK 3
+#. DLG_PageFormat_A10
+#: po/tmp/ap_String_Id.h
+msgid "A10"
+msgstr "A10"
+
+# from: GTK 3
+#. DLG_PageFormat_A2
+#: po/tmp/ap_String_Id.h
+msgid "A2"
+msgstr "A2"
+
+# from: GTK 3
+#. DLG_PageFormat_A3
+#: po/tmp/ap_String_Id.h
+msgid "A3"
+msgstr "A3"
+
+# from: GTK 3
+#. DLG_PageFormat_A4
+#: po/tmp/ap_String_Id.h
+msgid "A4"
+msgstr "A4"
+
+# from: GTK 3
+#. DLG_PageFormat_A5
+#: po/tmp/ap_String_Id.h
+msgid "A5"
+msgstr "A5"
+
+# from: GTK 3
+#. DLG_PageFormat_A6
+#: po/tmp/ap_String_Id.h
+msgid "A6"
+msgstr "A6"
+
+# from: GTK 3
+#. DLG_PageFormat_A7
+#: po/tmp/ap_String_Id.h
+msgid "A7"
+msgstr "A7"
+
+# from: GTK 3
+#. DLG_PageFormat_A8
+#: po/tmp/ap_String_Id.h
+msgid "A8"
+msgstr "A8"
+
+# from: GTK 3
+#. DLG_PageFormat_A9
+#: po/tmp/ap_String_Id.h
+msgid "A9"
+msgstr "A9"
+
+# from: GTK 3
+#. MENU_LABEL_RDF_ADV
+#: po/tmp/ap_String_Id.h
+msgid "Advanced"
+msgstr "Avansert"
+
+# from: LibreOffice
+#. FIELD_Document_Creator
+#. DLG_Goto_Column_Author
+#: po/tmp/ap_String_Id.h
+msgid "Author"
+msgstr "Forfatter"
+
+# from: GTK 3
+#. DLG_PageFormat_B0
+#: po/tmp/ap_String_Id.h
+msgid "B0"
+msgstr "B0"
+
+# from: GTK 3
+#. DLG_PageFormat_B1
+#: po/tmp/ap_String_Id.h
+msgid "B1"
+msgstr "B1"
+
+# from: GTK 3
+#. DLG_PageFormat_B10
+#: po/tmp/ap_String_Id.h
+msgid "B10"
+msgstr "B10"
+
+# from: GTK 3
+#. DLG_PageFormat_B2
+#: po/tmp/ap_String_Id.h
+msgid "B2"
+msgstr "B2"
+
+# from: GTK 3
+#. DLG_PageFormat_B3
+#: po/tmp/ap_String_Id.h
+msgid "B3"
+msgstr "B3"
+
+# from: GTK 3
+#. DLG_PageFormat_B4
+#: po/tmp/ap_String_Id.h
+msgid "B4"
+msgstr "B4"
+
+# from: GTK 3
+#. DLG_PageFormat_B5
+#: po/tmp/ap_String_Id.h
+msgid "B5"
+msgstr "B5"
+
+# from: GTK 3
+#. DLG_PageFormat_B6
+#: po/tmp/ap_String_Id.h
+msgid "B6"
+msgstr "B6"
+
+# from: GTK 3
+#. DLG_PageFormat_B7
+#: po/tmp/ap_String_Id.h
+msgid "B7"
+msgstr "B7"
+
+# from: GTK 3
+#. DLG_PageFormat_B8
+#: po/tmp/ap_String_Id.h
+msgid "B8"
+msgstr "B8"
+
+# from: GTK 3
+#. DLG_PageFormat_B9
+#: po/tmp/ap_String_Id.h
+msgid "B9"
+msgstr "B9"
+
+# from: LibreOffice
+#. DLG_Lists_Title
+#: po/tmp/ap_String_Id.h
+msgid "Bullets and Numbering"
+msgstr "Punkttegn og nummerering"
+
+# from: GTK 3
+#. DLG_PageFormat_C0
+#: po/tmp/ap_String_Id.h
+msgid "C0"
+msgstr "C0"
+
+# from: GTK 3
+#. DLG_PageFormat_C1
+#: po/tmp/ap_String_Id.h
+msgid "C1"
+msgstr "C1"
+
+# from: GTK 3
+#. DLG_PageFormat_C10
+#: po/tmp/ap_String_Id.h
+msgid "C10"
+msgstr "C10"
+
+# from: GTK 3
+#. DLG_PageFormat_C2
+#: po/tmp/ap_String_Id.h
+msgid "C2"
+msgstr "C2"
+
+# from: GTK 3
+#. DLG_PageFormat_C3
+#: po/tmp/ap_String_Id.h
+msgid "C3"
+msgstr "C3"
+
+# from: GTK 3
+#. DLG_PageFormat_C4
+#: po/tmp/ap_String_Id.h
+msgid "C4"
+msgstr "C4"
+
+# from: GTK 3
+#. DLG_PageFormat_C5
+#: po/tmp/ap_String_Id.h
+msgid "C5"
+msgstr "C5"
+
+# from: GTK 3
+#. DLG_PageFormat_C6
+#: po/tmp/ap_String_Id.h
+msgid "C6"
+msgstr "C6"
+
+# from: GTK 3
+#. DLG_PageFormat_C7
+#: po/tmp/ap_String_Id.h
+msgid "C7"
+msgstr "C7"
+
+# from: GTK 3
+#. DLG_PageFormat_C8
+#: po/tmp/ap_String_Id.h
+msgid "C8"
+msgstr "C8"
+
+# from: GTK 3
+#. DLG_PageFormat_C9
+#: po/tmp/ap_String_Id.h
+msgid "C9"
+msgstr "C9"
+
+# from: LibreOffice
+#. FIELD_Document_Type
+#: po/tmp/ap_String_Id.h
+msgid "Category"
+msgstr "Kategori"
+
+# from: Thunderbird
+#. MENU_LABEL_RDF_SEMITEM_NEW_CONTACT
+#: po/tmp/ap_String_Id.h
+msgid "Contact"
+msgstr "Kontakt"
+
+# from: GTK 3
+#. DLG_RDF_SemanticItemInsert_Column_Refdlg
+#: po/tmp/ap_String_Id.h
+msgid "Contacts"
+msgstr "Kontakter"
+
+# from: GTK 3
+#. DLG_PageFormat_Custom
+#: po/tmp/ap_String_Id.h
+msgid "Custom"
+msgstr "Egendefinert"
+
+# from: GTK 3
+#. DLG_PageFormat_DLEnvelope
+#: po/tmp/ap_String_Id.h
+msgid "DL Envelope"
+msgstr "DL konvolutt"
+
+# from: GNOME Settings
+#. DLG_FormatTOC_LayoutDetails
+#: po/tmp/ap_String_Id.h
+msgid "Details"
+msgstr "Informasjon"
+
+# from: Xfce xfce4-panel
+#. DLG_FormatTOC_Dot
+#. DLG_Tab_Radio_Dot
+#: po/tmp/ap_String_Id.h
+msgid "Dots"
+msgstr "Prikker"
+
+# from: Xfce thunar
+#. TB_Embedded
+#: po/tmp/ap_String_Id.h
+msgid "Embedded"
+msgstr "Innebygd"
+
+# from: GTK 3
+#. DLG_PageFormat_Folio
+#: po/tmp/ap_String_Id.h
+msgid "Folio"
+msgstr "Folie"
+
+# from: Gnumeric
+#. MENU_LABEL_FMT_EMBED
+#: po/tmp/ap_String_Id.h
+msgid "Format Ob&ject"
+msgstr "Formater objekt"
+
+# from: GTK 3
+#. DLG_Goto_Column_ID
+#: po/tmp/ap_String_Id.h
+msgid "ID"
+msgstr "ID"
+
+# from: Gnumeric
+#. TOOLBAR_LABEL_ALIGN_JUSTIFY
+#: po/tmp/ap_String_Id.h
+msgid "Justify"
+msgstr "Juster"
+
+# from: GTK 3
+#. DLG_Options_Label_Layout
+#: po/tmp/ap_String_Id.h
+msgid "Layout"
+msgstr "Utforming"
+
+# from: GNOME libadwaita
+#. DLG_PageFormat_Legal
+#: po/tmp/ap_String_Id.h
+msgid "Legal"
+msgstr "Juridisk"
+
+# from: LibreOffice
+#. DLG_PageFormat_Letter
+#: po/tmp/ap_String_Id.h
+msgid "Letter"
+msgstr "Brev"
+
+# from: LibreOffice
+#. DLG_Goto_Target_Line
+#: po/tmp/ap_String_Id.h
+msgid "Line:"
+msgstr "Linje:"
+
+# from: GTK 3
+#. TOOLBAR_LABEL_MENU
+#. TOOLBAR_STATUSLINE_MENU
+#. TOOLBAR_TOOLTIP_MENU
+#: po/tmp/ap_String_Id.h
+msgid "Menu"
+msgstr "Meny"
+
+# from: GTK 3
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_CONTACT_NAME
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_EVENT_NAME
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_LOCATION_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_CONTACT_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_EVENT_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_LOCATION_NAME
+#: po/tmp/ap_String_Id.h
+msgid "Name"
+msgstr "Navn"
+
+# from: Thunderbird
+#. DLG_RDF_Insert_NewContact
+#: po/tmp/ap_String_Id.h
+msgid "New Contact"
+msgstr "Ny kontakt"
+
+# from: GTK 3
+#. DLG_RDF_Query_Column_Object
+#: po/tmp/ap_String_Id.h
+msgid "Object"
+msgstr "Objekt"
+
+# from: Gnumeric
+#. DLG_BorderShading_Offset
+#: po/tmp/ap_String_Id.h
+msgid "Offset:"
+msgstr "Avstand:"
+
+# from: GNOME Settings
+#. DLG_PageSetup_Orient
+#: po/tmp/ap_String_Id.h
+msgid "Orientation"
+msgstr "Retning"
+
+# from: Xfce thunar
+#. InsertModeFieldOVR
+#: po/tmp/ap_String_Id.h
+msgid "Overwrite"
+msgstr "Overskriv"
+
+# from: LibreOffice
+#. BREAK_Page
+#: po/tmp/ap_String_Id.h
+msgid "Page Break"
+msgstr "Sideskift"
+
+# from: Gnumeric
+#. DLG_Goto_Target_Page
+#: po/tmp/ap_String_Id.h
+msgid "Page:"
+msgstr "Side:"
+
+# from: GTK 3
+#. DLG_PageSetup_Paper
+#: po/tmp/ap_String_Id.h
+msgid "Paper"
+msgstr "Papir:"
+
+# from: LibreOffice
+#. DLG_MetaData_Relation_LBL
+#: po/tmp/ap_String_Id.h
+msgid "Relation:"
+msgstr "Rrelasjon:"
+
+# from: LibreOffice
+#. DLG_MetaData_Rights_LBL
+#: po/tmp/ap_String_Id.h
+msgid "Rights:"
+msgstr "Rettigheter:"
+
+# from: LibreOffice
+#. MENU_LABEL_TABLE_SPLIT_CELLS
+#: po/tmp/ap_String_Id.h
+msgid "S&plit Cells"
+msgstr "Del celler"
+
+# from: Gnumeric
+#. DLG_PageSetup_Scale
+#: po/tmp/ap_String_Id.h
+msgid "Scale"
+msgstr "Skaler"
+
+# from: Gnumeric
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_SETTINGS
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_SETTINGS
+#: po/tmp/ap_String_Id.h
+msgid "Settings"
+msgstr "Innstillinger"
+
+# from: LibreOffice
+#. DLG_BorderShading_Shading
+#: po/tmp/ap_String_Id.h
+msgid "Shading"
+msgstr "Skyggelegging"
+
+# from: Gnumeric
+#. DLG_Para_SpacingSingle
+#: po/tmp/ap_String_Id.h
+msgid "Single"
+msgstr "Enkel"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_SPLIT_CELLS
+#: po/tmp/ap_String_Id.h
+msgid "Split cells"
+msgstr "Del celler"
+
+# from: GTK 3
+#. TB_Standard
+#: po/tmp/ap_String_Id.h
+msgid "Standard"
+msgstr "Vanlig"
+
+# from: Xfce thunar
+#. DLG_ToggleCase_TitleCase
+#. DLG_UFS_Effects_TitleCase
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Title Case"
+msgstr "Første Bokstav Stor"
+
+# from: Gnumeric
+#. TOOLBAR_LABEL_ZOOM
+#. TOOLBAR_STATUSLINE_ZOOM
+#. TOOLBAR_TOOLTIP_ZOOM
+#. DLG_Zoom_ZoomTitle
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Zoom"
+msgstr "Zoom"
+
+# from: GTK 3
+#. DLG_FormatTOC_None
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_FormatTOC_None"
+msgid "None"
+msgstr "Ingen"
+
+# from: GTK 3
+#. DLG_Lists_Style_none
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Lists_Style_none"
+msgid "None"
+msgstr "Ingen"
+
+# from: GTK 3
+#. DLG_Lists_Type_none
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Lists_Type_none"
+msgid "None"
+msgstr "Ingen"
+
+# from: Thunderbird
+#. DLG_RDF_Query_Column_Subject
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_RDF_Query_Column_Subject"
+msgid "Subject"
+msgstr "Emne"
+
+# from: GTK 3
+#. DLG_Styles_DefNone
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Styles_DefNone"
+msgid "None"
+msgstr "Ingen"
+
+# from: GTK 3
+#. DLG_Tab_Radio_None
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Tab_Radio_None"
+msgid "None"
+msgstr "Ingen"
+
+# from: Thunderbird
+#. FIELD_Document_Subject
+#: po/tmp/ap_String_Id.h
+msgctxt "FIELD_Document_Subject"
+msgid "Subject"
+msgstr "Emne"
+
+# from: Xfce xfwm4
+#. DLG_Image_PlacementTabLabel
+#: po/tmp/xap_String_Id.h
+msgid "&Placement"
+msgstr "Plassering"
+
+# from: GTK 3
+#. DLG_UFS_Effects_None
+#: po/tmp/xap_String_Id.h
+msgid "(None)"
+msgstr "(Ingen)"
+
+# from: LibreOffice
+#. LANG_AM_ET
+#: po/tmp/xap_String_Id.h
+msgid "Amharic"
+msgstr "Amharisk"
+
+# from: LibreOffice
+#. LANG_AS_IN
+#: po/tmp/xap_String_Id.h
+msgid "Assamese"
+msgstr "Assamesisk"
+
+# from: LibreOffice
+#. LANG_AST_ES
+#: po/tmp/xap_String_Id.h
+msgid "Asturian"
+msgstr "Asturisk"
+
+# from: LibreOffice
+#. LANG_BS_BA
+#: po/tmp/xap_String_Id.h
+msgid "Bosnian"
+msgstr "Bosnisk"
+
+# from: Gnumeric
+#. TB_ClearBackground
+#: po/tmp/xap_String_Id.h
+msgid "Clear Background"
+msgstr "Tøm bakgrunn"
+
+# from: GTK 3
+#. LANG_COP_EG
+#: po/tmp/xap_String_Id.h
+msgid "Coptic"
+msgstr "Koptisk"
+
+# from: Debian Installer
+#. LANG_NL_NL
+#: po/tmp/xap_String_Id.h
+msgid "Dutch"
+msgstr "Nederlandsk"
+
+# from: LibreOffice
+#. LANG_GL
+#: po/tmp/xap_String_Id.h
+msgid "Galician"
+msgstr "Galisisk"
+
+# from: LibreOffice
+#. LANG_LG
+#: po/tmp/xap_String_Id.h
+msgid "Ganda"
+msgstr "Ganda"
+
+# from: LibreOffice
+#. DLG_Image_ImageSize
+#: po/tmp/xap_String_Id.h
+msgid "Image Size"
+msgstr "Bildestørrelse"
+
+# from: Debian Installer
+#. LANG_IT_IT
+#: po/tmp/xap_String_Id.h
+msgid "Italian"
+msgstr "Italiensk"
+
+# from: LibreOffice
+#. LANG_KK_KZ
+#: po/tmp/xap_String_Id.h
+msgid "Kazakh"
+msgstr "Kasakhisk"
+
+# from: GTK 3
+#. LANG_KM_KH
+#: po/tmp/xap_String_Id.h
+msgid "Khmer"
+msgstr "Khmer"
+
+# from: GTK 3
+#. LANG_LA_IT
+#: po/tmp/xap_String_Id.h
+msgid "Latin"
+msgstr "Latin"
+
+# from: LibreOffice
+#. LANG_JBO
+#: po/tmp/xap_String_Id.h
+msgid "Lojban"
+msgstr "Lojban"
+
+# from: LibreOffice
+#. DLG_UFS_Effects_LowerCase
+#: po/tmp/xap_String_Id.h
+msgid "Lowercase"
+msgstr "Små bokstaver"
+
+# from: Debian Installer
+#. LANG_NE_NP
+#: po/tmp/xap_String_Id.h
+msgid "Nepali"
+msgstr "nepalsk"
+
+# from: Gnumeric
+#. STYLE_NORMAL
+#: po/tmp/xap_String_Id.h
+msgid "Normal"
+msgstr "Normal"
+
+# from: Gnumeric
+#. DLG_PLUGIN_MANAGER_DETAILS
+#: po/tmp/xap_String_Id.h
+msgid "Plugin Details"
+msgstr "Detaljer om tillegg"
+
+# from: LibreOffice
+#. LANG_RU_RU
+#: po/tmp/xap_String_Id.h
+msgid "Russian"
+msgstr "Russisk"
+
+# from: Gnumeric
+#. DLG_FOSA_ExtensionDoesNotMatch
+#: po/tmp/xap_String_Id.h
+msgid "The given file extension does not match the chosen file type. Do you want to use this name anyway?"
+msgstr "Filnavnet er ikke riktig for denne filtypen. Vil du bruke dette navnet likevel?"
+
+# from: LibreOffice
+#. LANG_UR_PK
+#: po/tmp/xap_String_Id.h
+msgid "Urdu (Pakistan)"
+msgstr "Urdu (Pakistan)"
+
+# from: LibreOffice
+#. LANG_ZU
+#: po/tmp/xap_String_Id.h
+msgid "Zulu"
+msgstr "Zulu"
+
+# from: Gnumeric
+#. DLG_Unit_points
+#: po/tmp/xap_String_Id.h
+msgid "points"
+msgstr "punkter"
+
+# from: GTK 3
+#. STYLE_NONE
+#: po/tmp/xap_String_Id.h
+msgctxt "STYLE_NONE"
+msgid "None"
+msgstr "Ingen"

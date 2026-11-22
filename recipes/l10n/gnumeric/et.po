@@ -1,0 +1,1187 @@
+# gnumeric in et: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: et\n"
+
+# from: Geany
+#: ../plugins/excel/ms-excel-util.c:698
+#: ../plugins/openoffice/openoffice-read.c:6197 ../src/print-info.c:674
+msgid "TAB"
+msgstr "TAB"
+
+# from: Xfce thunar
+#: ../plugins/excelplugins/excelplugins.c:614
+#: ../src/widgets/gnm-expr-entry.c:883
+msgid "%s: %s"
+msgstr "%s: %s"
+
+# from: LibreOffice
+#: ../schemas/org.gnome.gnumeric.dialogs.gschema.xml.in.in.h:90
+msgid "Paper orientation"
+msgstr "Paberi suund"
+
+# from: GTK 3
+#. xgettext: This refers to a "none underline"
+#: ../src/dialogs/dialog-cell-format.c:71
+#: ../src/dialogs/dialog-cell-format.c:867
+msgctxt "underline"
+msgid "None"
+msgstr "Puudub"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-cell-format.c:72
+#: ../src/dialogs/dialog-cell-format.c:868
+msgctxt "underline"
+msgid "Single"
+msgstr "Ühekordne"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-cell-format.c:73
+#: ../src/dialogs/dialog-cell-format.c:869
+msgctxt "underline"
+msgid "Double"
+msgstr "Topelt"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-data-slicer.c:140
+msgid "Filter"
+msgstr "Filter"
+
+# from: AbiWord
+#. end sub menu
+#. Row specific (Note some labels duplicate col labels)
+#: ../src/dialogs/dialog-data-slicer.c:141 ../src/sheet-control-gui.c:2352
+#: ../src/tools/analysis-tools.c:220 ../src/tools/analysis-tools.c:2896
+msgid "Row"
+msgstr "Rida"
+
+# from: AbiWord
+#. end sub menu
+#. Column specific (Note some labels duplicate row labels)
+#: ../src/dialogs/dialog-data-slicer.c:142 ../src/sheet-control-gui.c:2344
+#: ../src/tools/analysis-tools.c:220 ../src/tools/analysis-tools.c:2897
+msgid "Column"
+msgstr "Veerg"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "TRUE"
+msgstr "TRUE"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "FALSE"
+msgstr "FALSE"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-doc-metadata.c:1335
+#: ../src/dialogs/dialog-doc-metadata.c:2231
+msgid "Keywords"
+msgstr "Märksõnad"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/dialog-doc-metadata.c:1854
+msgid "Integer"
+msgstr "Täisarv"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-doc-metadata.c:1879
+msgid "Date & Time"
+msgstr "Kuupäev ja kellaaeg"
+
+# from: GTK 3
+#. IMPORTANT: OBEY THE ORDER 0 - 3 - 2 - 1
+#: ../src/dialogs/dialog-doc-metadata.c:2227
+#: ../src/dialogs/doc-meta-data.ui.h:14 ../src/dialogs/hf-config.ui.h:18
+msgid "File"
+msgstr "Fail"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-doc-metadata.c:2229
+#: ../src/dialogs/doc-meta-data.ui.h:35
+msgid "Properties"
+msgstr "Omadused"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-function-select.c:517
+msgid "In Use"
+msgstr "Kasutusel"
+
+# from: KDE Frameworks
+#. Not translated
+#: ../src/dialogs/dialog-function-select.c:823
+msgid "See also: "
+msgstr "Vaata ka:"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-password.c:59
+msgid "Password:"
+msgstr "Parool:"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:273 ../src/gui-file.c:784
+msgid "Cancel"
+msgstr "Loobu"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:274
+msgid "Add"
+msgstr "Lisa"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-preferences.c:1161
+msgid "Correct _TWo INitial CApitals"
+msgstr "KAhe SUure algustähe parandamine"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-quit.c:115
+msgid "unknown"
+msgstr "tundmatu"
+
+# from: GTK 3
+#.
+#. * xgettext: This is a time format for
+#. * g_date_time_format used in locales that use a
+#. * 24 hour clock.  You probably do not need to change
+#. * this.  The default will show things like "09:50"
+#. * and "21:50".
+#.
+#: ../src/dialogs/dialog-recent.c:205
+msgid "%H:%M"
+msgstr "%H:%M"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-sheet-compare.c:205
+msgid "Font color"
+msgstr "Fondi värv"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:210 ../src/wbc-gtk-actions.c:3677
+msgid "Strikethrough"
+msgstr "Läbikriipsutus"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:212
+#: ../src/dialogs/dialog-sheet-compare.c:266
+msgid "Size"
+msgstr "Suurus"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:218
+msgid "Indentation"
+msgstr "Taane"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:219
+msgid "Rotation"
+msgstr "Pööramine"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/dialog-sheet-compare.c:224
+msgid "Locked"
+msgstr "Lukustatud"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-sheet-compare.c:225
+msgid "Hidden"
+msgstr "Peidetud"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-sheet-compare.c:228
+msgid "Hyperlink"
+msgstr "Hüperlink"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-sheet-compare.c:255
+msgid "Cells"
+msgstr "Lahtrid"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:263
+msgid "Various"
+msgstr "Mitmesugust"
+
+# from: Firefox
+#: ../src/dialogs/dialog-sheet-compare.c:272
+msgid "Added"
+msgstr "Lisatud"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:274
+msgid "Changed"
+msgstr "Muutumisel"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "Yes"
+msgstr "Jah"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "No"
+msgstr "Ei"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:380
+#: ../src/dialogs/dialog-sheet-compare.c:395
+msgid "Center"
+msgstr "Keskele"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:381
+msgid "Fill"
+msgstr "Rööpne"
+
+# from: AbiWord
+#: ../src/dialogs/dialog-sheet-compare.c:382
+#: ../src/dialogs/dialog-sheet-compare.c:396 ../src/wbc-gtk-actions.c:3716
+msgid "Justify"
+msgstr "Rööpjoondus"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:384
+#: ../src/dialogs/dialog-sheet-compare.c:397 ../src/wbc-gtk-actions.c:3705
+msgid "Distributed"
+msgstr "Jaotatud"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-sheet-compare.c:526
+msgid "Unavailable"
+msgstr "Pole saadaval"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:721
+#: ../src/dialogs/search-replace.ui.h:6
+msgid "Location"
+msgstr "Asukoht"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:740
+msgid "New"
+msgstr "Uus"
+
+# from: LibreOffice
+#. Translators: Table header for column with number of "Rows"
+#: ../src/dialogs/dialog-sheet-order.c:742
+msgctxt "sheetlist"
+msgid "Rows"
+msgstr "Read"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-solver.c:552 ../src/tools/gnm-solver.c:1688
+msgid "Optimal"
+msgstr "Optimaalne"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:590
+msgid "Ready"
+msgstr "Valmis"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-solver.c:593
+msgid "Preparing"
+msgstr "Ettevalmistamine"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:603
+msgid "Done"
+msgstr "Valmis"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-solver.c:607 ../src/gui-util.c:1068
+msgid "Error"
+msgstr "Viga"
+
+# from: AbiWord
+#. Group by Columns
+#: ../src/dialogs/anova-one.ui.h:5 ../src/dialogs/chi-squared.ui.h:5
+#: ../src/dialogs/correlation.ui.h:6 ../src/dialogs/covariance.ui.h:6
+#: ../src/dialogs/descriptive-stats.ui.h:6
+#: ../src/dialogs/fourier-analysis.ui.h:5 ../src/dialogs/frequency.ui.h:6
+#: ../src/dialogs/histogram.ui.h:6 ../src/dialogs/normality-tests.ui.h:6
+#: ../src/dialogs/one-mean-test.ui.h:5
+#: ../src/dialogs/principal-components.ui.h:6 ../src/dialogs/rank.ui.h:6
+#: ../src/dialogs/sampling.ui.h:6 ../src/dialogs/sign-test.ui.h:5
+msgctxt "groupby"
+msgid "_Columns"
+msgstr "Veerud"
+
+# from: LibreOffice
+#. Group by Rows
+#: ../src/dialogs/anova-one.ui.h:7 ../src/dialogs/chi-squared.ui.h:7
+#: ../src/dialogs/correlation.ui.h:8 ../src/dialogs/covariance.ui.h:8
+#: ../src/dialogs/descriptive-stats.ui.h:8 ../src/dialogs/exp-smoothing.ui.h:7
+#: ../src/dialogs/fourier-analysis.ui.h:7 ../src/dialogs/frequency.ui.h:8
+#: ../src/dialogs/histogram.ui.h:8 ../src/dialogs/moving-averages.ui.h:7
+#: ../src/dialogs/normality-tests.ui.h:8 ../src/dialogs/one-mean-test.ui.h:7
+#: ../src/dialogs/principal-components.ui.h:8 ../src/dialogs/rank.ui.h:8
+#: ../src/dialogs/sampling.ui.h:8 ../src/dialogs/sign-test.ui.h:7
+msgctxt "groupby"
+msgid "_Rows"
+msgstr "Read"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/autofilter-top10.ui.h:5
+msgid "Items"
+msgstr "Esemed"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/cell-format-cond.ui.h:2
+msgid "E_xpand"
+msgstr "Paisuta"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:3
+msgid "Condition:"
+msgstr "Tingimus:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:13
+msgid "_Edit Style"
+msgstr "Redigeeri stiili..."
+
+# from: AbiWord
+#: ../src/dialogs/cell-format.ui.h:3
+msgid "Numbers"
+msgstr "Numbrid"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:8 ../src/dialogs/dialog-stf-export.ui.h:16
+msgid "Custom"
+msgstr "Kohandatud"
+
+# from: GTK 3
+#. Cell border
+#: ../src/dialogs/cell-format.ui.h:47
+msgctxt "border"
+msgid "None"
+msgstr "Puudub"
+
+# from: GTK 3
+#. Cell border line
+#: ../src/dialogs/cell-format.ui.h:55
+msgctxt "line"
+msgid "None"
+msgstr "Puudub"
+
+# from: AbiWord
+#. Group Columns
+#: ../src/dialogs/colrow.ui.h:3
+msgctxt "group"
+msgid "_Columns"
+msgstr "Veerud"
+
+# from: LibreOffice
+#. Group Rows
+#: ../src/dialogs/colrow.ui.h:5
+msgctxt "group"
+msgid "_Rows"
+msgstr "Read"
+
+# from: LibreOffice
+#: ../src/dialogs/dao.ui.h:1
+msgid "Values"
+msgstr "Väärtustest"
+
+# from: AbiWord
+#: ../src/dialogs/data-slicer.ui.h:4
+msgid "_Style"
+msgstr "Stiil"
+
+# from: GTK 3
+#: ../src/dialogs/data-slicer.ui.h:6
+msgid "_Layout"
+msgstr "Paigutus"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf-export.ui.h:5
+msgid "Always"
+msgstr "Alati"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf-export.ui.h:6
+msgid "Never"
+msgstr "Mitte kunagi"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:7
+msgid "Space"
+msgstr "Tühik"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:8
+msgid "Tab"
+msgstr "Tab"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:18
+msgid "Escape"
+msgstr "Escape"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:9
+msgid "F_inish"
+msgstr "Lõpeta"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf.ui.h:32
+msgid "Main"
+msgstr "Peamine"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:35
+msgid "_Space"
+msgstr "Tühik"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:36
+msgid "_Tab"
+msgstr "Tab"
+
+# from: AbiWord
+#. Columns in imported text
+#: ../src/dialogs/dialog-stf.ui.h:56
+msgctxt "import"
+msgid "Columns"
+msgstr "Veerud"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf.ui.h:57
+msgid "Fixed"
+msgstr "Fikseeritud"
+
+# from: AbiWord
+#: ../src/dialogs/doc-meta-data.ui.h:1
+msgid "Document Properties"
+msgstr "Dokumendi omadused"
+
+# from: AbiWord
+#: ../src/dialogs/doc-meta-data.ui.h:15
+msgid "Title:"
+msgstr "Tiitel:"
+
+# from: AbiWord
+#: ../src/dialogs/doc-meta-data.ui.h:16
+msgid "Subject:"
+msgstr "Teema:"
+
+# from: Geany
+#: ../src/dialogs/doc-meta-data.ui.h:19
+msgid "Company:"
+msgstr "Firma:"
+
+# from: LibreOffice
+#: ../src/dialogs/doc-meta-data.ui.h:21
+msgid "Comments:"
+msgstr "Märkused:"
+
+# from: Geany
+#: ../src/dialogs/doc-meta-data.ui.h:33
+msgid "Type: "
+msgstr "Tüüp:"
+
+# from: AbiWord
+#. Group by Columns
+#: ../src/dialogs/exp-smoothing.ui.h:5 ../src/dialogs/moving-averages.ui.h:5
+msgctxt "groupby"
+msgid "C_olumns"
+msgstr "Veerud"
+
+# from: Firefox
+#: ../src/dialogs/exp-smoothing.ui.h:22 ../src/dialogs/moving-averages.ui.h:22
+msgid "n"
+msgstr "V"
+
+# from: AbiWord
+#: ../src/dialogs/fill-series.ui.h:4 ../src/wbc-gtk-actions.c:2491
+msgid "_Column"
+msgstr "Veerg"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:6
+msgid "_Linear"
+msgstr "Lineaarne"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:9
+msgid "_Start value:"
+msgstr "Algväärtus:"
+
+# from: LibreOffice
+#: ../src/dialogs/frequency.ui.h:15
+msgid "C_ategories"
+msgstr "Kategooriad"
+
+# from: LibreOffice
+#: ../src/dialogs/goto.ui.h:3
+msgid "Columns:"
+msgstr "Veerud:"
+
+# from: GTK 3
+#: ../src/dialogs/hf-config.ui.h:14
+msgid "Pages"
+msgstr "Leheküljed"
+
+# from: KDE Dolphin
+#: ../src/dialogs/hf-config.ui.h:20
+msgid "Path"
+msgstr "Asukoht"
+
+# from: LibreOffice
+#: ../src/dialogs/kaplan-meier.ui.h:6 ../src/print.c:1544
+msgid "to:"
+msgstr "Alus:"
+
+# from: GTK 3
+#. Cell operation while paste
+#: ../src/dialogs/paste-special.ui.h:16
+msgctxt "operation"
+msgid "_None"
+msgstr "Puudub"
+
+# from: GTK 3
+#. Region operation while paste
+#: ../src/dialogs/paste-special.ui.h:23
+msgctxt "operation"
+msgid "None"
+msgstr "Puudub"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:6
+msgid "Top margin:"
+msgstr "ülemine veeris: "
+
+# from: AbiWord
+#: ../src/dialogs/print.ui.h:7
+msgid "Header:"
+msgstr "Päis:"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:8
+msgid "Left margin:"
+msgstr "Vasak veeris: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:9
+msgid "Right margin:"
+msgstr "parem veeris: "
+
+# from: AbiWord
+#: ../src/dialogs/print.ui.h:10
+msgid "Footer:"
+msgstr "Jalus:"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:11
+msgid "Bottom margin:"
+msgstr "alumine veeris: "
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:17
+msgid "Portrait"
+msgstr "Püstine"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:18
+msgid "Reverse portrait"
+msgstr "Ümberpööratud püstine"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:19
+msgid "Landscape"
+msgstr "Rõhtne"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:20
+msgid "Reverse landscape"
+msgstr "Ümberpööratud rõhtne"
+
+# from: GNOME Settings
+#: ../src/dialogs/print.ui.h:31
+msgid "Scale"
+msgstr "Kogu pilt nähtaval"
+
+# from: KDE Frameworks
+#: ../src/dialogs/print.ui.h:34
+msgid "Configure"
+msgstr "Seadistamine"
+
+# from: GTK 3
+#: ../src/dialogs/quit.ui.h:12
+msgid "Save"
+msgstr "Salvesta"
+
+# from: KDE Frameworks
+#: ../src/dialogs/quit.ui.h:13
+msgid "Save document"
+msgstr "Dokumendi salvestamine"
+
+# from: Geany
+#: ../src/dialogs/quit.ui.h:15 ../src/dialogs/recent.ui.h:5
+msgid "Document"
+msgstr "Dokument"
+
+# from: GNOME Settings
+#: ../src/dialogs/recent.ui.h:6
+msgid "Last Used"
+msgstr "Viimati kasutatud"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:9
+msgid "_Query"
+msgstr "Päring"
+
+# from: Xfce thunar
+#: ../src/dialogs/search-replace.ui.h:11
+msgid "Search & Replace"
+msgstr "Otsi ja asenda"
+
+# from: GTK 3
+#: ../src/dialogs/search-replace.ui.h:26
+msgid "Ra_nge"
+msgstr "Vahemik"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:41 ../src/dialogs/search.ui.h:40
+msgid "Re_gular expression"
+msgstr "Regulaaravaldis"
+
+# from: Geany
+#: ../src/dialogs/search.ui.h:6
+msgid "_Search for:"
+msgstr "Otsi:"
+
+# from: AbiWord
+#: ../src/dialogs/search.ui.h:27
+msgid "_Results"
+msgstr "Tulemused"
+
+# from: LibreOffice
+#: ../src/dialogs/search.ui.h:42
+msgid "_Number"
+msgstr "Arv"
+
+# from: GTK 3
+#: ../src/dialogs/sheetobject-size.ui.h:9
+msgid "_Name:"
+msgstr "Nimi:"
+
+# from: AbiWord
+#: ../src/dialogs/sheet-compare.ui.h:1
+msgid "Compare"
+msgstr "Võrdlemine"
+
+# from: AbiWord
+#: ../src/dialogs/sheet-compare.ui.h:7 ../src/dialogs/solver.ui.h:46
+msgid "Results"
+msgstr "Tulemused"
+
+# from: Xfce thunar
+#: ../src/dialogs/sheet-order.ui.h:4
+msgid "Du_plicate"
+msgstr "Klooni"
+
+# from: AbiWord
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:3
+msgctxt "sheetsize"
+msgid "Columns"
+msgstr "Veerud"
+
+# from: LibreOffice
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:5
+msgctxt "sheetsize"
+msgid "Rows"
+msgstr "Read"
+
+# from: AbiWord
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:5
+msgctxt "shuffle"
+msgid "_Columns"
+msgstr "Veerud"
+
+# from: LibreOffice
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:7
+msgctxt "shuffle"
+msgid "_Rows"
+msgstr "Read"
+
+# from: LibreOffice
+#: ../src/dialogs/shuffle.ui.h:8
+msgid "_Area"
+msgstr "Ala"
+
+# from: Geany
+#: ../src/dialogs/simulation.ui.h:4 ../src/tools/gnm-solver.c:1701
+#: ../src/tools/gnm-solver.c:1842
+msgid "Variables"
+msgstr "Muutujad"
+
+# from: KDE KIO
+#: ../src/dialogs/so-button.ui.h:3 ../src/dialogs/so-checkbox.ui.h:3
+#: ../src/dialogs/so-frame.ui.h:2 ../src/dialogs/so-radiobutton.ui.h:3
+msgid "Label:"
+msgstr "Nimi:"
+
+# from: AbiWord
+#: ../src/dialogs/so-list.ui.h:1
+msgid "List Properties"
+msgstr "Nimekirja omadused"
+
+# from: AbiWord
+#: ../src/dialogs/so-list.ui.h:5
+msgid "_Content:"
+msgstr "Sisu:"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/solver.ui.h:4 ../src/tools/gnm-solver.c:441
+#: ../src/tools/gnm-solver.c:467
+msgid "Int"
+msgstr "Täisarv"
+
+# from: GNOME Settings
+#: ../src/dialogs/solver.ui.h:21
+msgid "Model"
+msgstr "Mudel"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:25
+msgid "Re_place"
+msgstr "Asenda"
+
+# from: Geany
+#: ../src/dialogs/solver.ui.h:35
+msgid "P_rogram"
+msgstr "Programm"
+
+# from: LibreOffice
+#: ../src/dialogs/so-scrollbar.ui.h:6
+msgid "Increment:"
+msgstr "Kasv:"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/so-scrollbar.ui.h:8
+msgid "_Horizontal"
+msgstr "Horisontaalne"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/so-scrollbar.ui.h:9
+msgid "_Vertical"
+msgstr "Vertikaalne"
+
+# from: LibreOffice
+#: ../src/dialogs/tabulate.ui.h:11
+msgid "_Visual"
+msgstr "Visuaalne"
+
+# from: AbiWord
+#: ../src/gnm-graph-window.c:172
+msgid "100%"
+msgstr "100%"
+
+# from: LibreOffice
+#: ../src/gnm-graph-window.c:174
+msgid "150%"
+msgstr "150%"
+
+# from: AbiWord
+#: ../src/gnm-graph-window.c:175
+msgid "200%"
+msgstr "200%"
+
+# from: GTK 3
+#. xgettext: If possible try to use the same mnemonic for
+#. * Advanced and Simple
+#: ../src/gui-file.c:208 ../src/gui-file.c:338
+msgid "Advanc_ed"
+msgstr "Laiendatud"
+
+# from: GTK 3
+#: ../src/gui-file.c:211
+msgid "Simpl_e"
+msgstr "Lihtne"
+
+# from: Xfce thunar
+#: ../src/gui-file.c:373
+msgid "Text Files"
+msgstr "Tekstifailid"
+
+# from: LibreOffice
+#: ../src/gui-file.c:649 ../src/gui-file.c:666
+msgid "Untitled"
+msgstr "Nimetu"
+
+# from: Geany
+#: ../src/gui-file.c:783
+msgid "Overwrite"
+msgstr "Kirjuta üle"
+
+# from: GTK 3
+#: ../src/gui-util.c:1058
+msgid "Question"
+msgstr "Küsimus"
+
+# from: GTK 3
+#: ../src/gui-util.c:1063
+msgid "Warning"
+msgstr "Hoiatus"
+
+# from: GTK 3
+#: ../src/gui-util.h:150
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "Ava"
+
+# from: GTK 3
+#: ../src/gui-util.h:153
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "Salvesta"
+
+# from: GTK 3
+#: ../src/gui-util.h:156
+msgctxt "Stock label"
+msgid "Save _As"
+msgstr "Salvesta kui"
+
+# from: GTK 3
+#: ../src/gui-util.h:159
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "Loobu"
+
+# from: GTK 3
+#: ../src/gui-util.h:162
+msgctxt "Stock label"
+msgid "_OK"
+msgstr "Olgu"
+
+# from: GTK 3
+#: ../src/item-bar.c:858
+msgid "Width:"
+msgstr "Laius:"
+
+# from: KDE Dolphin
+#: ../src/item-bar.c:858
+msgid "Height"
+msgstr "Kõrgus"
+
+# from: Geany
+#: ../src/libgnumeric.c:149 ../src/libgnumeric.c:155
+msgid "DIR"
+msgstr "KAT"
+
+# from: GNOME Settings
+#: ../src/main-application.c:127 ../src/ssconvert.c:1153 ../src/ssdiff.c:936
+#: ../src/ssgrep.c:436 ../src/ssindex.c:259
+msgid "%s\nRun '%s --help' to see a full list of available command line options.\n"
+msgstr "%s\nKõigi saadaolevate käsureavõtmete vaatamiseks käivita '%s --help'.\n"
+
+# from: AbiWord
+#: ../src/print-info.c:638
+msgid "File Name"
+msgstr "Failinimi"
+
+# from: KDE Dolphin
+#: ../src/print-info.c:650
+msgid "Path "
+msgstr "Asukoht"
+
+# from: AbiWord
+#: ../src/print-info.c:666 ../src/widgets/gnm-fontbutton.c:464
+msgid "Title"
+msgstr "Tiitel"
+
+# from: GTK 3
+#: ../src/print.c:1331
+msgid "Preparing to print"
+msgstr "Printimiseks ettevalmistumine"
+
+# from: LibreOffice
+#: ../src/print.c:1518
+msgid "Current _selection only"
+msgstr "Ainult valikust"
+
+# from: LibreOffice
+#: ../src/print.c:1533
+msgid "from:"
+msgstr "Alates"
+
+# from: GTK 3
+#: ../src/print.c:1891
+msgid "Print to File"
+msgstr "Printimine faili"
+
+# from: LibreOffice
+#: ../src/sheet-control-gui.c:2286
+msgid "Edit Co_mment..."
+msgstr "Muuda kommentaari..."
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2319
+msgid "Up"
+msgstr "Ülesnool"
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2322
+msgid "Down"
+msgstr "Allanool"
+
+# from: GTK 3
+#: ../src/sheet-object.c:280 ../src/wbc-gtk-actions.c:2029
+msgid "Print"
+msgstr "Printimine"
+
+# from: Geany
+#: ../src/sheet-object-component.c:191
+msgid "Save as"
+msgstr "Salvesta kui"
+
+# from: GTK 3
+#: ../src/sheet-object-graph.c:399
+msgid "Open in _New Window"
+msgstr "Ava uues aknas"
+
+# from: AbiWord
+#. Translators: Series as "Columns"
+#: ../src/sheet-object-graph.c:769
+msgctxt "graph"
+msgid "Columns"
+msgstr "Veerud"
+
+# from: LibreOffice
+#. Translators: Series as "Rows"
+#: ../src/sheet-object-graph.c:771
+msgctxt "graph"
+msgid "Rows"
+msgstr "Read"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1163
+msgid "Timeout"
+msgstr "Aegumine"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1657
+msgid "Target"
+msgstr "Sihtmärk"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1661
+msgid "Status"
+msgstr "Olek"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1674
+msgid "Minimize"
+msgstr "Akna minimeerimine"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1677
+msgid "Maximize"
+msgstr "Akna maksimeerimine"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1747
+msgid "Condition"
+msgstr "Tingimus"
+
+# from: Geany
+#: ../src/tools/gnm-solver.c:1946
+msgid "Program"
+msgstr "Programm"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:1980
+msgid "_New"
+msgstr "Uus"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2023
+msgid "Print Pre_view"
+msgstr "Printimise eelvaade"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2044
+msgid "_Close"
+msgstr "Sulge"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2051
+msgid "_Quit"
+msgstr "Lõpeta"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2069
+msgid "_Modify"
+msgstr "Muuda"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2102
+msgid "_Object"
+msgstr "Objekt"
+
+# from: AbiWord
+#: ../src/wbc-gtk-actions.c:2122
+msgid "_Cells"
+msgstr "Lahtrid"
+
+# from: AbiWord
+#: ../src/wbc-gtk-actions.c:2125
+msgid "_Text"
+msgstr "Tekst"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2225
+msgid "_Functions"
+msgstr "Funktsioonid"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2306
+msgid "Re_name..."
+msgstr "Muuda nime…"
+
+# from: AbiWord
+#: ../src/wbc-gtk-actions.c:2343
+msgid "F_ull Screen"
+msgstr "Täisekraan"
+
+# from: Xfce xfce4-settings
+#: ../src/wbc-gtk-actions.c:2504
+msgid "Arra_y"
+msgstr "Massiiv"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2607
+msgid "S_earch..."
+msgstr "Otsing"
+
+# from: Xfce thunar
+#: ../src/wbc-gtk-actions.c:2629
+msgid "Preferences..."
+msgstr "Eelistused..."
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2698
+msgid "_New..."
+msgstr "Uus..."
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2704
+msgid "_From File..."
+msgstr "Failist..."
+
+# from: AbiWord
+#: ../src/wbc-gtk-actions.c:2743
+msgid "Current _Date"
+msgstr "Tänane kuupäev"
+
+# from: AbiWord
+#: ../src/wbc-gtk-actions.c:2750
+msgid "Current _Time"
+msgstr "Praegune kellaaeg"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2786
+msgid "_Format..."
+msgstr "Vormindus..."
+
+# from: AbiWord
+#: ../src/wbc-gtk-actions.c:2918
+msgid "_View..."
+msgstr "Vaata..."
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3278
+msgid "_Refresh"
+msgstr "Värskenda"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3675
+msgid "_Strikethrough"
+msgstr "Läbikriipsutus"
+
+# from: AbiWord
+#: ../src/wbc-gtk-actions.c:3683
+msgid "Su_perscript"
+msgstr "Ülapaigutus"
+
+# from: AbiWord
+#: ../src/wbc-gtk-actions.c:3685
+msgid "Superscript"
+msgstr "Ülapaigutus"
+
+# from: AbiWord
+#: ../src/wbc-gtk-actions.c:3691
+msgid "Subscrip_t"
+msgstr "Alapaigutus"
+
+# from: AbiWord
+#: ../src/wbc-gtk-actions.c:3693
+msgid "Subscript"
+msgstr "Alapaigutus"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3740 ../src/wbc-gtk-actions.c:3741
+msgid "Horizontal Alignment"
+msgstr "Horisontaalne joondus"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:522
+msgid "Select"
+msgstr "Vali"
+
+# from: AbiWord
+#: ../src/wbc-gtk.c:3618
+msgid "Hide"
+msgstr "Peida"
+
+# from: AbiWord
+#: ../src/wbc-gtk.c:3684
+msgid "Standard Toolbar"
+msgstr "Standardne tööriistariba"
+
+# from: AbiWord
+#: ../src/wbc-gtk.c:3685
+msgid "Format Toolbar"
+msgstr "Vormindusriba"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:372 ../src/widgets/gnm-fontbutton.c:482
+msgid "Sans 12"
+msgstr "Sans 12"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:466 ../src/widgets/gnm-fontbutton.c:593
+msgid "Pick a Font"
+msgstr "Kirjatüübi valimine"
+
+# from: Xfce thunar
+#: ../src/widgets/gnm-fontbutton.c:546
+msgid "Show size"
+msgstr "Näita suurust"
+
+# from: GNOME Settings
+#: ../src/widgets/gnm-text-view.c:323
+msgid "Thin"
+msgstr "Peenike"
+
+# from: Xfce xfce4-settings
+#: ../src/widgets/gnm-text-view.c:325
+msgid "Light"
+msgstr "Hele"
+
+# from: GTK 3
+#: ../src/widgets/gnm-text-view.c:327
+msgid "Medium"
+msgstr "Keskmine"
+
+# from: LibreOffice
+#: ../src/widgets/gnm-text-view.c:328
+msgid "Semibold"
+msgstr "Poolpaks"

@@ -1,0 +1,1019 @@
+# abiword in be: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: be\n"
+
+# from: GTK 3
+#. DLG_ApplyButton
+#: po/tmp/ap_String_Id.h
+msgid "&Apply"
+msgstr "Ужыць"
+
+# from: Geany
+#. MENU_LABEL_TABLE_FORMAT
+#: po/tmp/ap_String_Id.h
+msgid "&Format"
+msgstr "Фармат"
+
+# from: LibreOffice
+#. DLG_FormatTOC_StartAt
+#: po/tmp/ap_String_Id.h
+msgid "&Start at:"
+msgstr "Пачаць ад:"
+
+# from: LibreOffice
+#. DLG_RDF_Editor_Menu_Triple
+#: po/tmp/ap_String_Id.h
+msgid "&Triple"
+msgstr "Патройныя"
+
+# from: GTK 3
+#. DLG_PageFormat_A0
+#: po/tmp/ap_String_Id.h
+msgid "A0"
+msgstr "A0"
+
+# from: GTK 3
+#. DLG_PageFormat_A1
+#: po/tmp/ap_String_Id.h
+msgid "A1"
+msgstr "A1"
+
+# from: GTK 3
+#. DLG_PageFormat_A10
+#: po/tmp/ap_String_Id.h
+msgid "A10"
+msgstr "A10"
+
+# from: GTK 3
+#. DLG_PageFormat_A2
+#: po/tmp/ap_String_Id.h
+msgid "A2"
+msgstr "A2"
+
+# from: GTK 3
+#. DLG_PageFormat_A3
+#: po/tmp/ap_String_Id.h
+msgid "A3"
+msgstr "A3"
+
+# from: GTK 3
+#. DLG_PageFormat_A4
+#: po/tmp/ap_String_Id.h
+msgid "A4"
+msgstr "A4"
+
+# from: GTK 3
+#. DLG_PageFormat_A5
+#: po/tmp/ap_String_Id.h
+msgid "A5"
+msgstr "A5"
+
+# from: GTK 3
+#. DLG_PageFormat_A6
+#: po/tmp/ap_String_Id.h
+msgid "A6"
+msgstr "A6"
+
+# from: GTK 3
+#. DLG_PageFormat_A7
+#: po/tmp/ap_String_Id.h
+msgid "A7"
+msgstr "A7"
+
+# from: GTK 3
+#. DLG_PageFormat_A8
+#: po/tmp/ap_String_Id.h
+msgid "A8"
+msgstr "A8"
+
+# from: GTK 3
+#. DLG_PageFormat_A9
+#: po/tmp/ap_String_Id.h
+msgid "A9"
+msgstr "A9"
+
+# from: GTK 3
+#. MENU_LABEL_RDF_ADV
+#: po/tmp/ap_String_Id.h
+msgid "Advanced"
+msgstr "Дадаткова"
+
+# from: KDE Frameworks
+#. DLG_Styles_LBL_All
+#. DLG_UP_All
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "All"
+msgstr "Усе"
+
+# from: GTK 3
+#. DLG_Options_Btn_Apply
+#. DLG_Apply
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Apply"
+msgstr "Ужыць"
+
+# from: KDE Dolphin
+#. FIELD_Document_Creator
+#. DLG_Goto_Column_Author
+#: po/tmp/ap_String_Id.h
+msgid "Author"
+msgstr "Стваральнік"
+
+# from: Geany
+#. DLG_Options_Label_AutoSaveUnderline
+#: po/tmp/ap_String_Id.h
+msgid "Auto &Save"
+msgstr "Аўтазахаванне"
+
+# from: GTK 3
+#. DLG_PageFormat_B0
+#: po/tmp/ap_String_Id.h
+msgid "B0"
+msgstr "B0"
+
+# from: GTK 3
+#. DLG_PageFormat_B1
+#: po/tmp/ap_String_Id.h
+msgid "B1"
+msgstr "B1"
+
+# from: GTK 3
+#. DLG_PageFormat_B10
+#: po/tmp/ap_String_Id.h
+msgid "B10"
+msgstr "B10"
+
+# from: GTK 3
+#. DLG_PageFormat_B2
+#: po/tmp/ap_String_Id.h
+msgid "B2"
+msgstr "B2"
+
+# from: GTK 3
+#. DLG_PageFormat_B3
+#: po/tmp/ap_String_Id.h
+msgid "B3"
+msgstr "B3"
+
+# from: GTK 3
+#. DLG_PageFormat_B4
+#: po/tmp/ap_String_Id.h
+msgid "B4"
+msgstr "B4"
+
+# from: GTK 3
+#. DLG_PageFormat_B5
+#: po/tmp/ap_String_Id.h
+msgid "B5"
+msgstr "B5"
+
+# from: GTK 3
+#. DLG_PageFormat_B6
+#: po/tmp/ap_String_Id.h
+msgid "B6"
+msgstr "B6"
+
+# from: GTK 3
+#. DLG_PageFormat_B7
+#: po/tmp/ap_String_Id.h
+msgid "B7"
+msgstr "B7"
+
+# from: GTK 3
+#. DLG_PageFormat_B8
+#: po/tmp/ap_String_Id.h
+msgid "B8"
+msgstr "B8"
+
+# from: GTK 3
+#. DLG_PageFormat_B9
+#: po/tmp/ap_String_Id.h
+msgid "B9"
+msgstr "B9"
+
+# from: GTK 3
+#. TOOLBAR_LABEL_FMT_BOLD
+#. TOOLBAR_STATUSLINE_FMT_BOLD
+#. TOOLBAR_TOOLTIP_FMT_BOLD
+#. DLG_UFS_StyleBold
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Bold"
+msgstr "Тоўсты"
+
+# from: LibreOffice
+#. DLG_Lists_Title
+#: po/tmp/ap_String_Id.h
+msgid "Bullets and Numbering"
+msgstr "Маркеры і нумарацыя"
+
+# from: GTK 3
+#. DLG_PageFormat_C0
+#: po/tmp/ap_String_Id.h
+msgid "C0"
+msgstr "C0"
+
+# from: GTK 3
+#. DLG_PageFormat_C1
+#: po/tmp/ap_String_Id.h
+msgid "C1"
+msgstr "C1"
+
+# from: GTK 3
+#. DLG_PageFormat_C10
+#: po/tmp/ap_String_Id.h
+msgid "C10"
+msgstr "C10"
+
+# from: GTK 3
+#. DLG_PageFormat_C2
+#: po/tmp/ap_String_Id.h
+msgid "C2"
+msgstr "C2"
+
+# from: GTK 3
+#. DLG_PageFormat_C3
+#: po/tmp/ap_String_Id.h
+msgid "C3"
+msgstr "C3"
+
+# from: GTK 3
+#. DLG_PageFormat_C4
+#: po/tmp/ap_String_Id.h
+msgid "C4"
+msgstr "C4"
+
+# from: GTK 3
+#. DLG_PageFormat_C5
+#: po/tmp/ap_String_Id.h
+msgid "C5"
+msgstr "C5"
+
+# from: GTK 3
+#. DLG_PageFormat_C6
+#: po/tmp/ap_String_Id.h
+msgid "C6"
+msgstr "C6"
+
+# from: GTK 3
+#. DLG_PageFormat_C7
+#: po/tmp/ap_String_Id.h
+msgid "C7"
+msgstr "C7"
+
+# from: GTK 3
+#. DLG_PageFormat_C8
+#: po/tmp/ap_String_Id.h
+msgid "C8"
+msgstr "C8"
+
+# from: GTK 3
+#. DLG_PageFormat_C9
+#: po/tmp/ap_String_Id.h
+msgid "C9"
+msgstr "C9"
+
+# from: LibreOffice
+#. FIELD_Document_Type
+#: po/tmp/ap_String_Id.h
+msgid "Category"
+msgstr "Катэгорыя"
+
+# from: LibreOffice
+#. DLG_Options_Label_GrammarCheck
+#: po/tmp/ap_String_Id.h
+msgid "Check &grammar as you type"
+msgstr "Правяраць правапіс падчас уводу тэксту"
+
+# from: Firefox
+#. MENU_LABEL_HELP_CHECKVER
+#: po/tmp/ap_String_Id.h
+msgid "Check for &Updates"
+msgstr "Знайсці абнаўленні"
+
+# from: LibreOffice
+#. DLG_FormatTable_Apply_To_Column
+#: po/tmp/ap_String_Id.h
+msgid "Column"
+msgstr "Слупок"
+
+# from: KDE Frameworks
+#. DLG_ListRevisions_Column3Label
+#: po/tmp/ap_String_Id.h
+msgid "Comment"
+msgstr "Каментар"
+
+# from: Thunderbird
+#. MENU_LABEL_RDF_SEMITEM_NEW_CONTACT
+#: po/tmp/ap_String_Id.h
+msgid "Contact"
+msgstr "Кантакт"
+
+# from: GTK 3
+#. DLG_RDF_SemanticItemInsert_Column_Refdlg
+#: po/tmp/ap_String_Id.h
+msgid "Contacts"
+msgstr "Кантакты"
+
+# from: Xfce thunar
+#. TOC_TocHeading
+#: po/tmp/ap_String_Id.h
+msgid "Contents"
+msgstr "Змест"
+
+# from: LibreOffice
+#. MENU_LABEL_EDIT_COPYIMAGE
+#: po/tmp/ap_String_Id.h
+msgid "Copy Image"
+msgstr "Капіраваць відарыс"
+
+# from: KDE KIO
+#. MENU_LABEL_RDF_SEMITEM_NEW
+#: po/tmp/ap_String_Id.h
+msgid "Create New"
+msgstr "Стварыць"
+
+# from: GTK 3
+#. DLG_PageFormat_Custom
+#: po/tmp/ap_String_Id.h
+msgid "Custom"
+msgstr "Адвольны"
+
+# from: GTK 3
+#. DLG_PageFormat_DLEnvelope
+#: po/tmp/ap_String_Id.h
+msgid "DL Envelope"
+msgstr "Канверт DL"
+
+# from: KDE Frameworks
+#. FIELD_Document_Description
+#: po/tmp/ap_String_Id.h
+msgid "Description"
+msgstr "Апісанне"
+
+# from: KDE Frameworks
+#. DLG_FormatTOC_LayoutDetails
+#: po/tmp/ap_String_Id.h
+msgid "Details"
+msgstr "Падрабязнасці"
+
+# from: LibreOffice
+#. DLG_Options_Label_SpellDictionaries
+#: po/tmp/ap_String_Id.h
+msgid "Dictionaries"
+msgstr "Слоўнікі"
+
+# from: KDE Dolphin
+#. DLG_FormatTOC_DispStyle
+#: po/tmp/ap_String_Id.h
+msgid "Display style:"
+msgstr "Стыль паказу: "
+
+# from: Geany
+#. DLG_Options_Label_Documents
+#: po/tmp/ap_String_Id.h
+msgid "Documents"
+msgstr "Дакументы"
+
+# from: Xfce xfce4-panel
+#. DLG_FormatTOC_Dot
+#. DLG_Tab_Radio_Dot
+#: po/tmp/ap_String_Id.h
+msgid "Dots"
+msgstr "Кропкі"
+
+# from: GNOME Settings
+#. TB_Extra
+#: po/tmp/ap_String_Id.h
+msgid "Extra"
+msgstr "Дадатковая"
+
+# from: GTK 3
+#. DLG_PageFormat_Folio
+#: po/tmp/ap_String_Id.h
+msgid "Folio"
+msgstr "Folio"
+
+# from: GTK 3
+#. DLG_Styles_ModifyFont
+#. TOOLBAR_LABEL_FMT_FONT
+#. TOOLBAR_STATUSLINE_FMT_FONT
+#. TOOLBAR_TOOLTIP_FMT_FONT
+#. DLG_UFS_FontTitle
+#. DLG_UFS_FontTab
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Font"
+msgstr "Шрыфт"
+
+# from: Geany
+#. DLG_Lists_Font
+#. DLG_UFS_FontLabel
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Font:"
+msgstr "Шрыфт:"
+
+# from: KDE Frameworks
+#. TOOLBAR_LABEL_VIEW_FULL_SCREEN
+#. TOOLBAR_STATUSLINE_VIEW_FULL_SCREEN
+#. TOOLBAR_TOOLTIP_VIEW_FULL_SCREEN
+#: po/tmp/ap_String_Id.h
+msgid "Full Screen"
+msgstr "На ўвесь экран"
+
+# from: Geany
+#. DLG_Goto_Title
+#: po/tmp/ap_String_Id.h
+msgid "Go to"
+msgstr "Перайсці да"
+
+# from: LibreOffice
+#. DLG_FormatTOC_Indent
+#: po/tmp/ap_String_Id.h
+msgid "I&ndent:"
+msgstr "Водступ:"
+
+# from: GTK 3
+#. DLG_Goto_Column_ID
+#: po/tmp/ap_String_Id.h
+msgid "ID"
+msgstr "Ідэнтыфікатар"
+
+# from: GTK 3
+#. TOOLBAR_LABEL_FMT_ITALIC
+#. TOOLBAR_STATUSLINE_FMT_ITALIC
+#. TOOLBAR_TOOLTIP_FMT_ITALIC
+#. DLG_UFS_StyleItalic
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Italic"
+msgstr "Курсіў"
+
+# from: GNOME libadwaita
+#. DLG_PageFormat_Legal
+#: po/tmp/ap_String_Id.h
+msgid "Legal"
+msgstr "Прававыя звесткі"
+
+# from: LibreOffice
+#. DLG_PageFormat_Letter
+#: po/tmp/ap_String_Id.h
+msgid "Letter"
+msgstr "Letter"
+
+# from: LibreOffice
+#. DLG_FormatTOC_Level1
+#: po/tmp/ap_String_Id.h
+msgid "Level 1"
+msgstr "Узровень 1"
+
+# from: LibreOffice
+#. DLG_FormatTOC_Level2
+#: po/tmp/ap_String_Id.h
+msgid "Level 2"
+msgstr "Узровень 2"
+
+# from: LibreOffice
+#. DLG_Goto_Target_Line
+#: po/tmp/ap_String_Id.h
+msgid "Line:"
+msgstr "Радок:"
+
+# from: GTK 3
+#. TOOLBAR_LABEL_MENU
+#. TOOLBAR_STATUSLINE_MENU
+#. TOOLBAR_TOOLTIP_MENU
+#: po/tmp/ap_String_Id.h
+msgid "Menu"
+msgstr "Меню"
+
+# from: GTK 3
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_CONTACT_NAME
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_EVENT_NAME
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_LOCATION_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_CONTACT_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_EVENT_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_LOCATION_NAME
+#: po/tmp/ap_String_Id.h
+msgid "Name"
+msgstr "Назва"
+
+# from: GTK 3
+#. DLG_RDF_Query_Column_Object
+#: po/tmp/ap_String_Id.h
+msgid "Object"
+msgstr "Аб'ект"
+
+# from: KDE Frameworks
+#. DLG_PageSetup_Orient
+#: po/tmp/ap_String_Id.h
+msgid "Orientation"
+msgstr "Арыентацыя"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FMT_OVERLINE
+#. TOOLBAR_STATUSLINE_FMT_OVERLINE
+#. TOOLBAR_TOOLTIP_FMT_OVERLINE
+#. DLG_UFS_OverlineCheck
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Overline"
+msgstr "Надкрэсленне"
+
+# from: Geany
+#. InsertModeFieldOVR
+#: po/tmp/ap_String_Id.h
+msgid "Overwrite"
+msgstr "Перапісаць?"
+
+# from: LibreOffice
+#. BREAK_Page
+#: po/tmp/ap_String_Id.h
+msgid "Page Break"
+msgstr "Разрыў старонкі"
+
+# from: LibreOffice
+#. DLG_Goto_Target_Page
+#: po/tmp/ap_String_Id.h
+msgid "Page:"
+msgstr "Старонка:"
+
+# from: GTK 3
+#. DLG_PageSetup_Paper
+#: po/tmp/ap_String_Id.h
+msgid "Paper"
+msgstr "Папера"
+
+# from: GTK 3
+#. DLG_Styles_ModifyPreview
+#. DLG_Para_LabelPreview
+#. DLG_Column_Preview
+#. DLG_FormatFrame_Preview
+#. DLG_FormatTable_Preview
+#. DLG_BorderShading_Preview
+#. DLG_Lists_Preview
+#. DLG_PageNumbers_Preview
+#. DLG_Zoom_PreviewFrame
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Preview"
+msgstr "Папярэдні прагляд"
+
+# from: LibreOffice
+#. DLG_FormatTable_Apply_To_Row
+#: po/tmp/ap_String_Id.h
+msgid "Row"
+msgstr "Радок"
+
+# from: GNOME Settings
+#. DLG_PageSetup_Scale
+#: po/tmp/ap_String_Id.h
+msgid "Scale"
+msgstr "Маштабаванне"
+
+# from: GTK 3
+#. TOOLBAR_TOOLTIP_FMT_CHOOSE
+#: po/tmp/ap_String_Id.h
+msgid "Select Font"
+msgstr "Выбраць шрыфт"
+
+# from: GTK 3
+#. DLG_FormatTable_Apply_To_Selection
+#. DLG_UP_Selection
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Selection"
+msgstr "Вылучанае"
+
+# from: Geany
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_SETTINGS
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_SETTINGS
+#: po/tmp/ap_String_Id.h
+msgid "Settings"
+msgstr "Наладкі"
+
+# from: LibreOffice
+#. DLG_BorderShading_Shading
+#: po/tmp/ap_String_Id.h
+msgid "Shading"
+msgstr "Зацяненне"
+
+# from: GTK 3
+#. TB_Simple
+#: po/tmp/ap_String_Id.h
+msgid "Simple"
+msgstr "Просты"
+
+# from: GTK 3
+#. TB_Standard
+#: po/tmp/ap_String_Id.h
+msgid "Standard"
+msgstr "Стандартна"
+
+# from: GTK 3
+#. DLG_BorderShading_Border_Style
+#. DLG_Lists_Style
+#. DLG_UFS_StyleLabel
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Style:"
+msgstr "Стыль:"
+
+# from: GTK 3
+#. TOOLBAR_LABEL_FMT_SUBSCRIPT
+#. TOOLBAR_STATUSLINE_FMT_SUBSCRIPT
+#. TOOLBAR_TOOLTIP_FMT_SUBSCRIPT
+#. DLG_UFS_SubScript
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Subscript"
+msgstr "Падрадковы"
+
+# from: GTK 3
+#. TOOLBAR_LABEL_FMT_SUPERSCRIPT
+#. TOOLBAR_STATUSLINE_FMT_SUPERSCRIPT
+#. TOOLBAR_TOOLTIP_FMT_SUPERSCRIPT
+#. DLG_UFS_SuperScript
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Superscript"
+msgstr "Надрадковы"
+
+# from: LibreOffice
+#. MENU_LABEL_INSERT_TEXTBOX
+#. MENU_LABEL_FMT_FRAME
+#: po/tmp/ap_String_Id.h
+msgid "Text Box"
+msgstr "Text Box"
+
+# from: LibreOffice
+#. DLG_FormatTable_Thickness
+#. DLG_BorderShading_Thickness
+#: po/tmp/ap_String_Id.h
+msgid "Thickness:"
+msgstr "Таўшчыня:"
+
+# from: GTK 3
+#. DLG_PageNumbers_Header
+#: po/tmp/ap_String_Id.h
+msgid "Top"
+msgstr "Уверх"
+
+# from: GTK 3
+#. TOOLBAR_LABEL_FMT_UNDERLINE
+#. TOOLBAR_STATUSLINE_FMT_UNDERLINE
+#. TOOLBAR_TOOLTIP_FMT_UNDERLINE
+#. DLG_UFS_UnderlineCheck
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Underline"
+msgstr "Падкрэсліванне"
+
+# from: KDE Dolphin
+#. FIELD_Application_Version
+#. DLG_History_Version_Version
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Version"
+msgstr "Версія"
+
+# from: KDE Dolphin
+#. TOOLBAR_LABEL_ZOOM
+#. TOOLBAR_STATUSLINE_ZOOM
+#. TOOLBAR_TOOLTIP_ZOOM
+#. DLG_Zoom_ZoomTitle
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Zoom"
+msgstr "Маштаб"
+
+# from: GTK 3
+#. DLG_FormatTOC_None
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_FormatTOC_None"
+msgid "None"
+msgstr "Няма"
+
+# from: GTK 3
+#. DLG_Lists_Style_none
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Lists_Style_none"
+msgid "None"
+msgstr "Няма"
+
+# from: GTK 3
+#. DLG_Lists_Type_none
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Lists_Type_none"
+msgid "None"
+msgstr "Няма"
+
+# from: KDE KIO
+#. DLG_RDF_Query_Column_Subject
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_RDF_Query_Column_Subject"
+msgid "Subject"
+msgstr "Тэма"
+
+# from: GTK 3
+#. DLG_Styles_DefNone
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Styles_DefNone"
+msgid "None"
+msgstr "Няма"
+
+# from: GTK 3
+#. DLG_Tab_Radio_None
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Tab_Radio_None"
+msgid "None"
+msgstr "Няма"
+
+# from: KDE KIO
+#. FIELD_Document_Subject
+#: po/tmp/ap_String_Id.h
+msgctxt "FIELD_Document_Subject"
+msgid "Subject"
+msgstr "Тэма"
+
+# from: Xfce xfwm4
+#. DLG_Image_PlacementTabLabel
+#: po/tmp/xap_String_Id.h
+msgid "&Placement"
+msgstr "Размяшчэнне"
+
+# from: GTK 3
+#. DLG_UFS_Effects_None
+#: po/tmp/xap_String_Id.h
+msgid "(None)"
+msgstr "(Няма)"
+
+# from: LibreOffice
+#. LANG_AK_GH
+#: po/tmp/xap_String_Id.h
+msgid "Akan"
+msgstr "Акан"
+
+# from: LibreOffice
+#. LANG_AM_ET
+#: po/tmp/xap_String_Id.h
+msgid "Amharic"
+msgstr "Амхарская"
+
+# from: GTK 3
+#. LANG_AR
+#: po/tmp/xap_String_Id.h
+msgid "Arabic"
+msgstr "Арабскае"
+
+# from: LibreOffice
+#. LANG_AST_ES
+#: po/tmp/xap_String_Id.h
+msgid "Asturian"
+msgstr "Asturian"
+
+# from: GTK 3
+#. LANG_BN_IN
+#: po/tmp/xap_String_Id.h
+msgid "Bengali"
+msgstr "Бенгальскае"
+
+# from: LibreOffice
+#. LANG_BS_BA
+#: po/tmp/xap_String_Id.h
+msgid "Bosnian"
+msgstr "Bosnian"
+
+# from: Geany
+#. STYLE_DELIM_CHAPTER
+#: po/tmp/xap_String_Id.h
+msgid "Chapter"
+msgstr "Глава"
+
+# from: LibreOffice
+#. DLG_Compare
+#: po/tmp/xap_String_Id.h
+msgid "Compare"
+msgstr "Параўнаць"
+
+# from: KDE KIO
+#. DLG_DocComparison_Content
+#: po/tmp/xap_String_Id.h
+msgid "Content:"
+msgstr "Змесціва:"
+
+# from: GTK 3
+#. LANG_COP_EG
+#: po/tmp/xap_String_Id.h
+msgid "Coptic"
+msgstr "Копцкае"
+
+# from: KDE Dolphin
+#. DLG_History_Version_Started
+#: po/tmp/xap_String_Id.h
+msgid "Created"
+msgstr "Створана"
+
+# from: KDE KIO
+#. DLG_History_Created
+#: po/tmp/xap_String_Id.h
+msgid "Created:"
+msgstr "Дата стварэння:"
+
+# from: Debian Installer
+#. LANG_NL_NL
+#: po/tmp/xap_String_Id.h
+msgid "Dutch"
+msgstr "Галандская"
+
+# from: LibreOffice
+#. LANG_GL
+#: po/tmp/xap_String_Id.h
+msgid "Galician"
+msgstr "Galician"
+
+# from: LibreOffice
+#. LANG_LG
+#: po/tmp/xap_String_Id.h
+msgid "Ganda"
+msgstr "Ганда"
+
+# from: LibreOffice
+#. LANG_HAW_US
+#: po/tmp/xap_String_Id.h
+msgid "Hawaiian"
+msgstr "Hawaiian"
+
+# from: LibreOffice
+#. DLG_History_Id
+#: po/tmp/xap_String_Id.h
+msgid "Identifier:"
+msgstr "Ідэнтыфікатар:"
+
+# from: LibreOffice
+#. DLG_Image_ImageSize
+#: po/tmp/xap_String_Id.h
+msgid "Image Size"
+msgstr "Памер відарыса"
+
+# from: Debian Installer
+#. LANG_IT_IT
+#: po/tmp/xap_String_Id.h
+msgid "Italian"
+msgstr "Італьянская"
+
+# from: GTK 3
+#. LANG_KN_IN
+#: po/tmp/xap_String_Id.h
+msgid "Kannada"
+msgstr "Канада"
+
+# from: LibreOffice
+#. LANG_KK_KZ
+#: po/tmp/xap_String_Id.h
+msgid "Kazakh"
+msgstr "Казахская"
+
+# from: GTK 3
+#. LANG_KM_KH
+#: po/tmp/xap_String_Id.h
+msgid "Khmer"
+msgstr "Кхмерскае"
+
+# from: GTK 3
+#. LANG_LO_LA
+#: po/tmp/xap_String_Id.h
+msgid "Lao"
+msgstr "Лаоскае"
+
+# from: GTK 3
+#. LANG_LA_IT
+#: po/tmp/xap_String_Id.h
+msgid "Latin"
+msgstr "Лацініца"
+
+# from: LibreOffice
+#. LANG_JBO
+#: po/tmp/xap_String_Id.h
+msgid "Lojban"
+msgstr "Lojban"
+
+# from: LibreOffice
+#. DLG_UFS_Effects_LowerCase
+#: po/tmp/xap_String_Id.h
+msgid "Lowercase"
+msgstr "Малыя літары"
+
+# from: LibreOffice
+#. LANG_MI_NZ
+#: po/tmp/xap_String_Id.h
+msgid "Maori"
+msgstr "Маоры"
+
+# from: LibreOffice
+#. LANG_MR_IN
+#: po/tmp/xap_String_Id.h
+msgid "Marathi"
+msgstr "Marathi"
+
+# from: GTK 3
+#. LANG_MN_MN
+#: po/tmp/xap_String_Id.h
+msgid "Mongolian"
+msgstr "Старамангольскае"
+
+# from: Debian Installer
+#. LANG_NE_NP
+#: po/tmp/xap_String_Id.h
+msgid "Nepali"
+msgstr "Непалі"
+
+# from: GTK 3
+#. DLG_PLUGIN_MANAGER_NOT_AVAILABLE
+#: po/tmp/xap_String_Id.h
+msgid "Not available"
+msgstr "Недаступна"
+
+# from: LibreOffice
+#. LANG_OC_FR
+#: po/tmp/xap_String_Id.h
+msgid "Occitan"
+msgstr "Аксітанская"
+
+# from: GTK 3
+#. DLG_Restore
+#. DLG_History_Restore
+#: po/tmp/xap_String_Id.h
+msgid "Restore"
+msgstr "Аднавіць"
+
+# from: LibreOffice
+#. LANG_RU_RU
+#: po/tmp/xap_String_Id.h
+msgid "Russian"
+msgstr "Руская"
+
+# from: Geany
+#. STYLE_DELIM_SECTION
+#: po/tmp/xap_String_Id.h
+msgid "Section"
+msgstr "Раздзел"
+
+# from: GTK 3
+#. DLG_UFS_Effects_SmallCaps
+#: po/tmp/xap_String_Id.h
+msgid "Small Capitals"
+msgstr "Малыя пачатковыя"
+
+# from: LibreOffice
+#. DLG_DocComparison_Styles
+#: po/tmp/xap_String_Id.h
+msgid "Styles:"
+msgstr "Стылі:"
+
+# from: GTK 3
+#. TB_Font_Symbol
+#: po/tmp/xap_String_Id.h
+msgid "Symbols"
+msgstr "Сімвалы"
+
+# from: GTK 3
+#. LANG_SYR
+#: po/tmp/xap_String_Id.h
+msgid "Syriac"
+msgstr "Сірыйскае"
+
+# from: GTK 3
+#. LANG_TL_PH
+#: po/tmp/xap_String_Id.h
+msgid "Tagalog"
+msgstr "Тагальскае"
+
+# from: GTK 3
+#. LANG_TA_IN
+#: po/tmp/xap_String_Id.h
+msgid "Tamil"
+msgstr "Тамільскае"
+
+# from: GTK 3
+#. LANG_TE_IN
+#: po/tmp/xap_String_Id.h
+msgid "Telugu"
+msgstr "Тэлугу"
+
+# from: LibreOffice
+#. LANG_UR_PK
+#: po/tmp/xap_String_Id.h
+msgid "Urdu (Pakistan)"
+msgstr "Урду (Пакістан)"
+
+# from: KDE Frameworks
+#. DLG_PLUGIN_MANAGER_VERSION
+#. DLG_History_Version
+#: po/tmp/xap_String_Id.h
+msgid "Version:"
+msgstr "Версія:"
+
+# from: LibreOffice
+#. LANG_ZU
+#: po/tmp/xap_String_Id.h
+msgid "Zulu"
+msgstr "Zulu"
+
+# from: GTK 3
+#. STYLE_NONE
+#: po/tmp/xap_String_Id.h
+msgctxt "STYLE_NONE"
+msgid "None"
+msgstr "Няма"

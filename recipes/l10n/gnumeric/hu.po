@@ -1,0 +1,28 @@
+# gnumeric in hu: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "TRUE"
+msgstr "IGAZ"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "FALSE"
+msgstr "HAMIS"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-sheet-compare.c:531
+msgid "%d pixel"
+msgid_plural "%d pixels"
+msgstr[0] "%d képpont"
+msgstr[1] "%d képpont"
+
+# from: GNOME libadwaita
+#: ../src/item-bar.c:858
+msgid "Height"
+msgstr "Magasság"

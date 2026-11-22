@@ -1,0 +1,1069 @@
+# abiword in cnr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cnr\n"
+
+# from: KDE Frameworks
+#. DLG_Spell_AddToDict
+#. MENU_LABEL_SPELL_ADD
+#: po/tmp/ap_String_Id.h
+msgid "&Add"
+msgstr "Dodaj"
+
+# from: KDE Frameworks
+#. DLG_Options_Label_ViewAll
+#: po/tmp/ap_String_Id.h
+msgid "&All"
+msgstr "sve"
+
+# from: KDE Frameworks
+#. DLG_ApplyButton
+#: po/tmp/ap_String_Id.h
+msgid "&Apply"
+msgstr "Primijeni"
+
+# from: KDE Frameworks
+#. MENU_LABEL_FMT_BOLD
+#: po/tmp/ap_String_Id.h
+msgid "&Bold"
+msgstr "podebljani"
+
+# from: KDE Frameworks
+#. DLG_CloseButton
+#. MENU_LABEL_FILE_CLOSE
+#: po/tmp/ap_String_Id.h
+msgid "&Close"
+msgstr "Zatvori"
+
+# from: KDE Dolphin
+#. MENU_LABEL_FMT_COLUMNS
+#: po/tmp/ap_String_Id.h
+msgid "&Columns"
+msgstr "Kolone"
+
+# from: KDE Frameworks
+#. MENU_LABEL_EDIT_COPY
+#: po/tmp/ap_String_Id.h
+msgid "&Copy"
+msgstr "Kopiraj"
+
+# from: KDE Frameworks
+#. MENU_LABEL_TABLE_DELETE
+#: po/tmp/ap_String_Id.h
+msgid "&Delete"
+msgstr "Obriši"
+
+# from: KDE Dolphin
+#. MENU_LABEL_FMT_DOCUMENT
+#: po/tmp/ap_String_Id.h
+msgid "&Document"
+msgstr "dokument|/|$[svojstva naredbeno 'detalji:\ndokument' spiskovno 'dopunski detalji: dokument']"
+
+# from: KDE KIO
+#. MENU_LABEL_WINDOW
+#: po/tmp/ap_String_Id.h
+msgid "&Documents"
+msgstr "Dokumenti"
+
+# from: KDE Frameworks
+#. DLG_Options_Btn_IgnoreEdit
+#. MENU_LABEL_EDIT
+#: po/tmp/ap_String_Id.h
+msgid "&Edit"
+msgstr "Uređivanje"
+
+# from: KDE Frameworks
+#. DLG_RDF_Editor_Menu_File
+#. MENU_LABEL_FILE
+#: po/tmp/ap_String_Id.h
+msgid "&File"
+msgstr "Fajl"
+
+# from: KDE Frameworks
+#. MENU_LABEL_EDIT_FIND
+#: po/tmp/ap_String_Id.h
+msgid "&Find"
+msgstr "Nađi"
+
+# from: KDE Frameworks
+#. DLG_FR_FindNextButton
+#: po/tmp/ap_String_Id.h
+msgid "&Find Next"
+msgstr "Nađi sljedeće"
+
+# from: KDE Frameworks
+#. MENU_LABEL_FMT_FONT
+#: po/tmp/ap_String_Id.h
+msgid "&Font"
+msgstr "Font"
+
+# from: KDE Frameworks
+#. DLG_HelpButton
+#. MENU_LABEL_HELP
+#: po/tmp/ap_String_Id.h
+msgid "&Help"
+msgstr "Pomoć"
+
+# from: KDE Dolphin
+#. MENU_LABEL_FMT_IMAGE
+#. MENU_LABEL_FMT_POSIMAGE
+#: po/tmp/ap_String_Id.h
+msgid "&Image"
+msgstr "slika|/|$[svojstva naredbeno 'detalji:\nslika' spiskovno 'dopunski detalji: slika']"
+
+# from: KDE Frameworks
+#. DLG_InsertButton
+#. MENU_LABEL_INSERT
+#. MENU_LABEL_TABLE_INSERT
+#. DLG_Insert
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "&Insert"
+msgstr "Umetni"
+
+# from: KDE Frameworks
+#. MENU_LABEL_FMT_ITALIC
+#: po/tmp/ap_String_Id.h
+msgid "&Italic"
+msgstr "kurzivni"
+
+# from: KDE Frameworks
+#. MENU_LABEL_ALIGN_LEFT
+#: po/tmp/ap_String_Id.h
+msgid "&Left"
+msgstr "lijevo"
+
+# from: KDE Dolphin
+#. DLG_FR_MatchCase
+#: po/tmp/ap_String_Id.h
+msgid "&Match case"
+msgstr "Poklopi veličinu"
+
+# from: KDE Frameworks
+#. DLG_Goto_Label_Name
+#: po/tmp/ap_String_Id.h
+msgid "&Name:"
+msgstr "Ime: "
+
+# from: KDE Frameworks
+#. MENU_LABEL_FILE_NEW
+#: po/tmp/ap_String_Id.h
+msgid "&New"
+msgstr "Novo"
+
+# from: KDE Dolphin
+#. MENU_LABEL_WINDOW_NEW
+#: po/tmp/ap_String_Id.h
+msgid "&New Window"
+msgstr "Novi prozor"
+
+# from: KDE KIO
+#. MENU_LABEL_FILE_OPEN
+#: po/tmp/ap_String_Id.h
+msgid "&Open"
+msgstr "Otvori"
+
+# from: KDE Frameworks
+#. MENU_LABEL_EDIT_PASTE
+#: po/tmp/ap_String_Id.h
+msgid "&Paste"
+msgstr "Nalijepi"
+
+# from: KDE Dolphin
+#. MENU_LABEL_FILE_PRINT
+#: po/tmp/ap_String_Id.h
+msgid "&Print"
+msgstr "Štampanje"
+
+# from: KDE Frameworks
+#. MENU_LABEL_FILE_EXIT
+#: po/tmp/ap_String_Id.h
+msgid "&Quit"
+msgstr "Napusti"
+
+# from: KDE Frameworks
+#. MENU_LABEL_EDIT_REDO
+#: po/tmp/ap_String_Id.h
+msgid "&Redo"
+msgstr "Ponovi"
+
+# from: KDE KIO
+#. DLG_FR_ReplaceButton
+#: po/tmp/ap_String_Id.h
+msgid "&Replace"
+msgstr "Zamijeni"
+
+# from: KDE Frameworks
+#. DLG_Options_Btn_IgnoreReset
+#: po/tmp/ap_String_Id.h
+msgid "&Reset"
+msgstr "Resetuj"
+
+# from: KDE Frameworks
+#. MENU_LABEL_ALIGN_RIGHT
+#: po/tmp/ap_String_Id.h
+msgid "&Right"
+msgstr "desno"
+
+# from: KDE Frameworks
+#. MENU_LABEL_FILE_SAVE
+#: po/tmp/ap_String_Id.h
+msgid "&Save"
+msgstr "Sačuvaj"
+
+# from: KDE Dolphin
+#. MENU_LABEL_TABLE_SELECT
+#: po/tmp/ap_String_Id.h
+msgid "&Select"
+msgstr "Izaberi"
+
+# from: KDE Frameworks
+#. MENU_LABEL_TOOLS
+#: po/tmp/ap_String_Id.h
+msgid "&Tools"
+msgstr "Alatke"
+
+# from: KDE Frameworks
+#. MENU_LABEL_EDIT_UNDO
+#: po/tmp/ap_String_Id.h
+msgid "&Undo"
+msgstr "Opozovi"
+
+# from: KDE Frameworks
+#. MENU_LABEL_VIEW
+#. DLG_MW_ViewButton
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "&View"
+msgstr "Prikaz"
+
+# from: KDE Dolphin
+#. MENU_LABEL_TOOLS_WORDCOUNT
+#: po/tmp/ap_String_Id.h
+msgid "&Word Count"
+msgstr "broj riječi|/|$[svojstva naredbeno 'detalji:\nbroj riječi' spiskovno 'dopunski detalji: broj riječi']"
+
+# from: KDE Dolphin
+#. MENU_LABEL_VIEW_ZOOM_MENU
+#. MENU_LABEL_VIEW_ZOOM
+#: po/tmp/ap_String_Id.h
+msgid "&Zoom"
+msgstr "Uveličanje"
+
+# from: KDE Frameworks
+#. DLG_Styles_LBL_All
+#. DLG_UP_All
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "All"
+msgstr "sve"
+
+# from: KDE KIO
+#. FIELD_Application
+#: po/tmp/ap_String_Id.h
+msgid "Application"
+msgstr "Program"
+
+# from: KDE Frameworks
+#. DLG_Options_Btn_Apply
+#. DLG_Apply
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Apply"
+msgstr "Primijeni"
+
+# from: KDE Dolphin
+#. DLG_FormatTable_Apply_To
+#: po/tmp/ap_String_Id.h
+msgid "Apply to:"
+msgstr "Primijeni na:"
+
+# from: KDE Dolphin
+#. FIELD_Document_Creator
+#. DLG_Goto_Column_Author
+#: po/tmp/ap_String_Id.h
+msgid "Author"
+msgstr "autor"
+
+# from: KDE Frameworks
+#. TOOLBAR_LABEL_FMT_BOLD
+#. TOOLBAR_STATUSLINE_FMT_BOLD
+#. TOOLBAR_TOOLTIP_FMT_BOLD
+#. DLG_UFS_StyleBold
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Bold"
+msgstr "podebljani"
+
+# from: KDE Dolphin
+#. MENU_LABEL_INSERT_BOOKMARK
+#: po/tmp/ap_String_Id.h
+msgid "Boo&kmark"
+msgstr "Obilježivač"
+
+# from: KDE Dolphin
+#. DLG_Goto_Target_Bookmark
+#: po/tmp/ap_String_Id.h
+msgid "Bookmark"
+msgstr "Obilježivač"
+
+# from: KDE Frameworks
+#. DLG_PageNumbers_Footer
+#: po/tmp/ap_String_Id.h
+msgid "Bottom"
+msgstr "dno"
+
+# from: KDE Frameworks
+#. MENU_LABEL_EDIT_CLEAR
+#: po/tmp/ap_String_Id.h
+msgid "Cle&ar"
+msgstr "Očisti"
+
+# from: KDE Frameworks
+#. DLG_Tab_Button_Clear
+#: po/tmp/ap_String_Id.h
+msgid "Clear"
+msgstr "Očisti"
+
+# from: KDE Dolphin
+#. DLG_Column_ColumnTitle
+#: po/tmp/ap_String_Id.h
+msgid "Columns"
+msgstr "Kolone"
+
+# from: KDE Frameworks
+#. DLG_ListRevisions_Column3Label
+#: po/tmp/ap_String_Id.h
+msgid "Comment"
+msgstr "komentar"
+
+# from: KDE Frameworks
+#. TOOLBAR_LABEL_EDIT_COPY
+#. TOOLBAR_STATUSLINE_EDIT_COPY
+#. TOOLBAR_TOOLTIP_EDIT_COPY
+#: po/tmp/ap_String_Id.h
+msgid "Copy"
+msgstr "Kopiraj"
+
+# from: KDE KIO
+#. MENU_LABEL_RDF_SEMITEM_NEW
+#: po/tmp/ap_String_Id.h
+msgid "Create New"
+msgstr "Napravi"
+
+# from: KDE Frameworks
+#. MENU_LABEL_EDIT_CUT
+#: po/tmp/ap_String_Id.h
+msgid "Cu&t"
+msgstr "Isijeci"
+
+# from: KDE Frameworks
+#. TOOLBAR_LABEL_EDIT_CUT
+#. TOOLBAR_STATUSLINE_EDIT_CUT
+#. TOOLBAR_TOOLTIP_EDIT_CUT
+#: po/tmp/ap_String_Id.h
+msgid "Cut"
+msgstr "Isijeci"
+
+# from: KDE KIO
+#. FIELD_Document_Date
+#. DLG_ListRevisions_Column2Label
+#: po/tmp/ap_String_Id.h
+msgid "Date"
+msgstr "datum"
+
+# from: KDE Frameworks
+#. DLG_Options_Btn_Default
+#: po/tmp/ap_String_Id.h
+msgid "De&faults"
+msgstr "Podrazumijevano"
+
+# from: KDE Frameworks
+#. DLG_Styles_Delete
+#. MENU_STATUSLINE_TABLE_DELETE
+#. DLG_Delete
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Delete"
+msgstr "Obriši"
+
+# from: KDE Frameworks
+#. FIELD_Document_Description
+#: po/tmp/ap_String_Id.h
+msgid "Description"
+msgstr "Opis"
+
+# from: KDE Frameworks
+#. DLG_FormatTOC_LayoutDetails
+#: po/tmp/ap_String_Id.h
+msgid "Details"
+msgstr "Detalji"
+
+# from: KDE Dolphin
+#. DLG_FormatTOC_DispStyle
+#: po/tmp/ap_String_Id.h
+msgid "Display style:"
+msgstr "Stil prikaza: "
+
+# from: KDE Dolphin
+#. FIELD_Type_Document
+#: po/tmp/ap_String_Id.h
+msgid "Document"
+msgstr "dokument|/|$[svojstva naredbeno 'detalji:\ndokument' spiskovno 'dopunski detalji: dokument']"
+
+# from: KDE KIO
+#. DLG_Options_Label_Documents
+#: po/tmp/ap_String_Id.h
+msgid "Documents"
+msgstr "Dokumenti"
+
+# from: KDE Frameworks
+#. MENU_LABEL_INSERT_FILE
+#: po/tmp/ap_String_Id.h
+msgid "F&ile"
+msgstr "Fajl"
+
+# from: KDE Frameworks
+#. MENU_LABEL_VIEW_FULLSCREEN
+#: po/tmp/ap_String_Id.h
+msgid "F&ull Screen"
+msgstr "Cio ekran"
+
+# from: KDE Frameworks
+#. DLG_FR_FindTitle
+#: po/tmp/ap_String_Id.h
+msgid "Find"
+msgstr "Nađi"
+
+# from: KDE Frameworks
+#. DLG_Styles_ModifyFont
+#. TOOLBAR_LABEL_FMT_FONT
+#. TOOLBAR_STATUSLINE_FMT_FONT
+#. TOOLBAR_TOOLTIP_FMT_FONT
+#. DLG_UFS_FontTitle
+#. DLG_UFS_FontTab
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Font"
+msgstr "Font"
+
+# from: KDE Frameworks
+#. DLG_Lists_Font
+#. DLG_UFS_FontLabel
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Font:"
+msgstr "Font:"
+
+# from: KDE Frameworks
+#. TOOLBAR_LABEL_VIEW_FULL_SCREEN
+#. TOOLBAR_STATUSLINE_VIEW_FULL_SCREEN
+#. TOOLBAR_TOOLTIP_VIEW_FULL_SCREEN
+#: po/tmp/ap_String_Id.h
+msgid "Full Screen"
+msgstr "Cio ekran"
+
+# from: KDE KIO
+#. DLG_FormatTOC_General
+#. DLG_Options_Label_General
+#. DLG_MetaData_TAB_General
+#. DLG_Image_DescTabLabel
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "General"
+msgstr "Opšte"
+
+# from: KDE Frameworks
+#. TOOLBAR_LABEL_HELP
+#. TOOLBAR_STATUSLINE_HELP
+#. TOOLBAR_TOOLTIP_HELP
+#: po/tmp/ap_String_Id.h
+msgid "Help"
+msgstr "Pomoć"
+
+# from: KDE KIO
+#. DLG_Options_Label_Hide
+#: po/tmp/ap_String_Id.h
+msgid "Hide"
+msgstr "Sakrij"
+
+# from: KDE Dolphin
+#. DLG_Options_Label_Icons
+#: po/tmp/ap_String_Id.h
+msgid "Icons"
+msgstr "Ikonice"
+
+# from: KDE Frameworks
+#. InsertModeFieldINS
+#. DLG_Break_Insert
+#. MENU_STATUSLINE_TABLE_INSERT
+#. DLG_IP_Button_Label
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Insert"
+msgstr "Umetni"
+
+# from: KDE Frameworks
+#. TOOLBAR_LABEL_FMT_ITALIC
+#. TOOLBAR_STATUSLINE_FMT_ITALIC
+#. TOOLBAR_TOOLTIP_FMT_ITALIC
+#. DLG_UFS_StyleItalic
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Italic"
+msgstr "kurzivni"
+
+# from: KDE Frameworks
+#. DLG_Para_AlignLeft
+#. DLG_Tab_Radio_Left
+#. DLG_PageNumbers_Left
+#. TOOLBAR_LABEL_ALIGN_LEFT
+#: po/tmp/ap_String_Id.h
+msgid "Left"
+msgstr "lijevo"
+
+# from: KDE Dolphin
+#. FIELD_Numbers_LineCount
+#: po/tmp/ap_String_Id.h
+msgid "Line Count"
+msgstr "broj redova|/|$[svojstva naredbeno 'detalji:\nbroj redova' spiskovno 'dopunski detalji: broj redova']"
+
+# from: KDE Frameworks
+#. TOOLBAR_LABEL_MENU
+#. TOOLBAR_STATUSLINE_MENU
+#. TOOLBAR_TOOLTIP_MENU
+#: po/tmp/ap_String_Id.h
+msgid "Menu"
+msgstr "Meni"
+
+# from: KDE KIO
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_CONTACT_NAME
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_EVENT_NAME
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_LOCATION_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_CONTACT_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_EVENT_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_LOCATION_NAME
+#: po/tmp/ap_String_Id.h
+msgid "Name"
+msgstr "Ime"
+
+# from: KDE Frameworks
+#. TOOLBAR_LABEL_FILE_NEW
+#: po/tmp/ap_String_Id.h
+msgid "New"
+msgstr "Novo"
+
+# from: KDE Frameworks
+#. DLG_Styles_New
+#: po/tmp/ap_String_Id.h
+msgid "New..."
+msgstr "Nova…"
+
+# from: KDE Frameworks
+#. DLG_Tab_Radio_NoAlign
+#. DLG_BorderShading_Border_Style_None
+#: po/tmp/ap_String_Id.h
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE KIO
+#. TOOLBAR_LABEL_FILE_OPEN
+#: po/tmp/ap_String_Id.h
+msgid "Open"
+msgstr "Otvori"
+
+# from: KDE Frameworks
+#. DLG_NEW_Open
+#. MENU_STATUSLINE_FILE_OPEN
+#. TOOLBAR_STATUSLINE_FILE_OPEN
+#. TOOLBAR_TOOLTIP_FILE_OPEN
+#: po/tmp/ap_String_Id.h
+msgid "Open an existing document"
+msgstr "Otvori postojeći dokument"
+
+# from: KDE Frameworks
+#. DLG_PageSetup_Orient
+#: po/tmp/ap_String_Id.h
+msgid "Orientation"
+msgstr "Usmjerenje"
+
+# from: KDE Frameworks
+#. DLG_Options_TabLabel_Other
+#: po/tmp/ap_String_Id.h
+msgid "Other"
+msgstr "drugi"
+
+# from: KDE Frameworks
+#. InsertModeFieldOVR
+#: po/tmp/ap_String_Id.h
+msgid "Overwrite"
+msgstr "Prebriši"
+
+# from: KDE Frameworks
+#. MENU_LABEL_FILE_PROPERTIES
+#: po/tmp/ap_String_Id.h
+msgid "P&roperties"
+msgstr "Svojstva"
+
+# from: KDE Frameworks
+#. TOOLBAR_LABEL_EDIT_PASTE
+#. TOOLBAR_STATUSLINE_EDIT_PASTE
+#. TOOLBAR_TOOLTIP_EDIT_PASTE
+#: po/tmp/ap_String_Id.h
+msgid "Paste"
+msgstr "Nalijepi"
+
+# from: KDE KIO
+#. DLG_MetaData_TAB_Permission
+#: po/tmp/ap_String_Id.h
+msgid "Permissions"
+msgstr "Dozvole"
+
+# from: KDE Dolphin
+#. DLG_Styles_ModifyPreview
+#. DLG_Para_LabelPreview
+#. DLG_Column_Preview
+#. DLG_FormatFrame_Preview
+#. DLG_FormatTable_Preview
+#. DLG_BorderShading_Preview
+#. DLG_Lists_Preview
+#. DLG_PageNumbers_Preview
+#. DLG_Zoom_PreviewFrame
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Preview"
+msgstr "Pregled"
+
+# from: KDE Dolphin
+#. TOOLBAR_LABEL_FILE_PRINT
+#. DLG_UP_PrintTitle
+#. DLG_UP_PrintButton
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Print"
+msgstr "Štampanje"
+
+# from: KDE Frameworks
+#. MENU_LABEL_FILE_PRINT_PREVIEW
+#: po/tmp/ap_String_Id.h
+msgid "Print P&review"
+msgstr "Pregled pred štampanje"
+
+# from: KDE Frameworks
+#. TOOLBAR_LABEL_FILE_PRINT_PREVIEW
+#: po/tmp/ap_String_Id.h
+msgid "Print Preview"
+msgstr "Pregled pred štampanje"
+
+# from: KDE Dolphin
+#. FIELD_Document_Publisher
+#: po/tmp/ap_String_Id.h
+msgid "Publisher"
+msgstr "izdavač"
+
+# from: KDE KIO
+#. MENU_LABEL_EDIT_REPLACE
+#: po/tmp/ap_String_Id.h
+msgid "R&eplace"
+msgstr "Zamijeni"
+
+# from: KDE Frameworks
+#. MENU_LABEL_FILE_REVERT
+#: po/tmp/ap_String_Id.h
+msgid "Re&vert"
+msgstr "Vrati"
+
+# from: KDE Frameworks
+#. MENU_LABEL_FILE_RECENT
+#: po/tmp/ap_String_Id.h
+msgid "Recent &Files"
+msgstr "Nedavni fajlovi"
+
+# from: KDE Frameworks
+#. TOOLBAR_LABEL_EDIT_REDO
+#: po/tmp/ap_String_Id.h
+msgid "Redo"
+msgstr "Ponovi"
+
+# from: KDE Frameworks
+#. DLG_Styles_RemoveButton
+#: po/tmp/ap_String_Id.h
+msgid "Remove"
+msgstr "Ukloni"
+
+# from: KDE KIO
+#. DLG_FR_ReplaceTitle
+#. DLG_Annotation_Replace_LBL
+#: po/tmp/ap_String_Id.h
+msgid "Replace"
+msgstr "Zamijeni"
+
+# from: KDE KIO
+#. DLG_FR_ReplaceAllButton
+#: po/tmp/ap_String_Id.h
+msgid "Replace &All"
+msgstr "Zamijeni sve"
+
+# from: KDE Frameworks
+#. DLG_Para_AlignRight
+#. DLG_Tab_Radio_Right
+#. DLG_PageNumbers_Right
+#. TOOLBAR_LABEL_ALIGN_RIGHT
+#: po/tmp/ap_String_Id.h
+msgid "Right"
+msgstr "desno"
+
+# from: KDE Frameworks
+#. DLG_Options_Btn_Save
+#: po/tmp/ap_String_Id.h
+msgid "Sa&ve"
+msgstr "Sačuvaj"
+
+# from: KDE Frameworks
+#. TOOLBAR_LABEL_FILE_SAVE
+#: po/tmp/ap_String_Id.h
+msgid "Save"
+msgstr "Sačuvaj"
+
+# from: KDE KIO
+#. MENU_LABEL_FILE_SAVEAS
+#: po/tmp/ap_String_Id.h
+msgid "Save &As"
+msgstr "Sačuvaj kao"
+
+# from: KDE KIO
+#. TOOLBAR_LABEL_FILE_SAVEAS
+#: po/tmp/ap_String_Id.h
+msgid "Save As"
+msgstr "Sačuvaj kao"
+
+# from: KDE Dolphin
+#. MENU_STATUSLINE_TABLE_SELECT
+#. DLG_Select
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Select"
+msgstr "Izaberi"
+
+# from: KDE Frameworks
+#. MENU_LABEL_EDIT_SELECTALL
+#: po/tmp/ap_String_Id.h
+msgid "Select A&ll"
+msgstr "Izaberi sve"
+
+# from: KDE Frameworks
+#. TOOLBAR_TOOLTIP_FMT_CHOOSE
+#: po/tmp/ap_String_Id.h
+msgid "Select Font"
+msgstr "Izbor fonta"
+
+# from: KDE Dolphin
+#. DLG_FormatTable_Apply_To_Selection
+#. DLG_UP_Selection
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Selection"
+msgstr "Izbor"
+
+# from: KDE Frameworks
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_SETTINGS
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_SETTINGS
+#: po/tmp/ap_String_Id.h
+msgid "Settings"
+msgstr "Podešavanje"
+
+# from: KDE Dolphin
+#. FIELD_Document_Title
+#. DLG_Goto_Column_Title
+#: po/tmp/ap_String_Id.h
+msgid "Title"
+msgstr "naslov|/|$[svojstva naredbeno 'detalji:\nnaslov' spiskovno 'dopunski detalji: naslov']"
+
+# from: KDE Frameworks
+#. DLG_PageNumbers_Header
+#: po/tmp/ap_String_Id.h
+msgid "Top"
+msgstr "vrh"
+
+# from: KDE KIO
+#. DLG_Styles_List
+#: po/tmp/ap_String_Id.h
+msgid "Type"
+msgstr "Tip"
+
+# from: KDE KIO
+#. DLG_Lists_Type
+#: po/tmp/ap_String_Id.h
+msgid "Type:"
+msgstr "Tip:"
+
+# from: KDE Frameworks
+#. TOOLBAR_LABEL_EDIT_UNDO
+#: po/tmp/ap_String_Id.h
+msgid "Undo"
+msgstr "Opozovi"
+
+# from: KDE Dolphin
+#. FIELD_Application_Version
+#. DLG_History_Version_Version
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Version"
+msgstr "Verzija"
+
+# from: KDE Frameworks
+#. DLG_Options_TabLabel_View
+#: po/tmp/ap_String_Id.h
+msgid "View"
+msgstr "Prikaz"
+
+# from: KDE Dolphin
+#. DLG_WordCount_WordCountTitle
+#. FIELD_Numbers_WordCount
+#: po/tmp/ap_String_Id.h
+msgid "Word Count"
+msgstr "broj riječi|/|$[svojstva naredbeno 'detalji:\nbroj riječi' spiskovno 'dopunski detalji: broj riječi']"
+
+# from: KDE Dolphin
+#. TOOLBAR_LABEL_ZOOM
+#. TOOLBAR_STATUSLINE_ZOOM
+#. TOOLBAR_TOOLTIP_ZOOM
+#. DLG_Zoom_ZoomTitle
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Zoom"
+msgstr "Uveličanje"
+
+# from: KDE Frameworks
+#. DLG_FormatTOC_None
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_FormatTOC_None"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+#. DLG_Lists_Style_none
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Lists_Style_none"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+#. DLG_Lists_Type_none
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Lists_Type_none"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE KIO
+#. DLG_RDF_Query_Column_Subject
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_RDF_Query_Column_Subject"
+msgid "Subject"
+msgstr "Predmet"
+
+# from: KDE Frameworks
+#. DLG_Styles_DefNone
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Styles_DefNone"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+#. DLG_Tab_Radio_None
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Tab_Radio_None"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE KIO
+#. FIELD_Document_Subject
+#: po/tmp/ap_String_Id.h
+msgctxt "FIELD_Document_Subject"
+msgid "Subject"
+msgstr "Predmet"
+
+# from: KDE Frameworks
+#. LANG_AR
+#: po/tmp/xap_String_Id.h
+msgid "Arabic"
+msgstr "arapski"
+
+# from: KDE Frameworks
+#. LANG_HY_AM
+#: po/tmp/xap_String_Id.h
+msgid "Armenian"
+msgstr "jermenski"
+
+# from: KDE Frameworks
+#. LANG_BN_IN
+#: po/tmp/xap_String_Id.h
+msgid "Bengali"
+msgstr "bengalski"
+
+# from: KDE Frameworks
+#. DLG_Cancel
+#: po/tmp/xap_String_Id.h
+msgid "Cancel"
+msgstr "Odustani"
+
+# from: KDE Frameworks
+#. DLG_Close
+#: po/tmp/xap_String_Id.h
+msgid "Close"
+msgstr "Zatvori"
+
+# from: KDE KIO
+#. DLG_DocComparison_Content
+#: po/tmp/xap_String_Id.h
+msgid "Content:"
+msgstr "Sadržaj:"
+
+# from: KDE Frameworks
+#. LANG_COP_EG
+#: po/tmp/xap_String_Id.h
+msgid "Coptic"
+msgstr "koptski"
+
+# from: KDE Dolphin
+#. DLG_History_Version_Started
+#: po/tmp/xap_String_Id.h
+msgid "Created"
+msgstr "stvoreno|/|$[svojstva naredbeno 'detalji:\nstvoreno' spiskovno 'dopunski detalji: stvoreno']"
+
+# from: KDE KIO
+#. DLG_History_Created
+#: po/tmp/xap_String_Id.h
+msgid "Created:"
+msgstr "Stvaranje:"
+
+# from: KDE KIO
+#. DLG_UFS_EncodingLabel
+#: po/tmp/xap_String_Id.h
+msgid "Encoding:"
+msgstr "Kodiranje:"
+
+# from: KDE Frameworks
+#. DLG_UP_File
+#: po/tmp/xap_String_Id.h
+msgid "File"
+msgstr "Fajl"
+
+# from: KDE Frameworks
+#. LANG_KA_GE
+#: po/tmp/xap_String_Id.h
+msgid "Georgian"
+msgstr "gruzijski"
+
+# from: KDE Frameworks
+#. LANG_HE_IL
+#: po/tmp/xap_String_Id.h
+msgid "Hebrew"
+msgstr "hebrejski"
+
+# from: KDE Frameworks
+#. LANG_KN_IN
+#: po/tmp/xap_String_Id.h
+msgid "Kannada"
+msgstr "kanada"
+
+# from: KDE Frameworks
+#. LANG_KM_KH
+#: po/tmp/xap_String_Id.h
+msgid "Khmer"
+msgstr "kmerski"
+
+# from: KDE Frameworks
+#. LANG_LO_LA
+#: po/tmp/xap_String_Id.h
+msgid "Lao"
+msgstr "laoćanski"
+
+# from: KDE Frameworks
+#. LANG_MN_MN
+#: po/tmp/xap_String_Id.h
+msgid "Mongolian"
+msgstr "mongolski"
+
+# from: KDE Frameworks
+#. DLG_PLUGIN_MANAGER_NAME
+#: po/tmp/xap_String_Id.h
+msgid "Name:"
+msgstr "Ime: "
+
+# from: KDE Frameworks
+#. STYLE_NORMAL
+#: po/tmp/xap_String_Id.h
+msgid "Normal"
+msgstr "normalni"
+
+# from: KDE Frameworks
+#. DLG_OK
+#: po/tmp/xap_String_Id.h
+msgid "OK"
+msgstr "U redu"
+
+# from: KDE Frameworks
+#. DLG_Password_Password
+#: po/tmp/xap_String_Id.h
+msgid "Password:"
+msgstr "Lozinka:"
+
+# from: KDE Dolphin
+#. STYLE_PLAIN_TEXT
+#: po/tmp/xap_String_Id.h
+msgid "Plain Text"
+msgstr "običan tekst"
+
+# from: KDE Frameworks
+#. DLG_UFS_SizeLabel
+#: po/tmp/xap_String_Id.h
+msgid "Size:"
+msgstr "Veličina:"
+
+# from: KDE Frameworks
+#. TB_Font_Symbol
+#: po/tmp/xap_String_Id.h
+msgid "Symbols"
+msgstr "simboli"
+
+# from: KDE Frameworks
+#. LANG_SYR
+#: po/tmp/xap_String_Id.h
+msgid "Syriac"
+msgstr "sirijski"
+
+# from: KDE Frameworks
+#. LANG_TL_PH
+#: po/tmp/xap_String_Id.h
+msgid "Tagalog"
+msgstr "tagalog"
+
+# from: KDE Frameworks
+#. LANG_TA_IN
+#: po/tmp/xap_String_Id.h
+msgid "Tamil"
+msgstr "tamilski"
+
+# from: KDE Frameworks
+#. LANG_TE_IN
+#: po/tmp/xap_String_Id.h
+msgid "Telugu"
+msgstr "telugu"
+
+# from: KDE Frameworks
+#. LANG_TH_TH
+#: po/tmp/xap_String_Id.h
+msgid "Thai"
+msgstr "tajlandski"
+
+# from: KDE Frameworks
+#. DLG_PLUGIN_MANAGER_VERSION
+#. DLG_History_Version
+#: po/tmp/xap_String_Id.h
+msgid "Version:"
+msgstr "Izdanje:"
+
+# from: KDE KIO
+#. DLG_MB_Yes
+#: po/tmp/xap_String_Id.h
+msgid "Yes"
+msgstr "da"
+
+# from: KDE KIO
+#. DLG_UnixMB_Yes
+#: po/tmp/xap_String_Id.h
+msgid "_Yes"
+msgstr "da"
+
+# from: KDE Frameworks
+#. STYLE_NONE
+#: po/tmp/xap_String_Id.h
+msgctxt "STYLE_NONE"
+msgid "None"
+msgstr "nijedna"

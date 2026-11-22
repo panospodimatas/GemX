@@ -1,0 +1,366 @@
+# abiword in fi: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fi\n"
+
+# from: GTK 3
+#. DLG_ApplyButton
+#: po/tmp/ap_String_Id.h
+msgid "&Apply"
+msgstr "Toteuta"
+
+# from: Geany
+#. MENU_LABEL_WINDOW
+#: po/tmp/ap_String_Id.h
+msgid "&Documents"
+msgstr "Asiakirjat"
+
+# from: Geany
+#. MENU_LABEL_TABLE_FORMAT
+#: po/tmp/ap_String_Id.h
+msgid "&Format"
+msgstr "Muotoile"
+
+# from: Gnumeric
+#. DLG_Options_Label_AutoSaveInterval
+#: po/tmp/ap_String_Id.h
+msgid "&Interval:"
+msgstr "Väli:"
+
+# from: LibreOffice
+#. DLG_FormatTOC_StartAt
+#: po/tmp/ap_String_Id.h
+msgid "&Start at:"
+msgstr "Aloita kohdasta:"
+
+# from: LibreOffice
+#. DLG_RDF_Editor_Menu_Triple
+#: po/tmp/ap_String_Id.h
+msgid "&Triple"
+msgstr "Kolminkertainen"
+
+# from: GTK 3
+#. MENU_LABEL_RDF_ADV
+#: po/tmp/ap_String_Id.h
+msgid "Advanced"
+msgstr "Lisäasetukset"
+
+# from: Geany
+#. DLG_Options_Label_AutoSaveUnderline
+#: po/tmp/ap_String_Id.h
+msgid "Auto &Save"
+msgstr "Automaattitallennus"
+
+# from: LibreOffice
+#. DLG_Options_Label_GrammarCheck
+#: po/tmp/ap_String_Id.h
+msgid "Check &grammar as you type"
+msgstr "Tarkista kielioppi kirjoittaessa"
+
+# from: Firefox
+#. MENU_LABEL_HELP_CHECKVER
+#: po/tmp/ap_String_Id.h
+msgid "Check for &Updates"
+msgstr "Hae päivityksiä"
+
+# from: Thunderbird
+#. MENU_LABEL_RDF_SEMITEM_NEW_CONTACT
+#: po/tmp/ap_String_Id.h
+msgid "Contact"
+msgstr "Yhteystieto"
+
+# from: LibreOffice
+#. MENU_LABEL_EDIT_COPYIMAGE
+#: po/tmp/ap_String_Id.h
+msgid "Copy Image"
+msgstr "Kopioi kuva"
+
+# from: GTK 3
+#. DLG_PageFormat_Custom
+#: po/tmp/ap_String_Id.h
+msgid "Custom"
+msgstr "Mukautettu"
+
+# from: Gnumeric
+#. MENU_LABEL_EDIT_CUTEMBED
+#: po/tmp/ap_String_Id.h
+msgid "Cut Object"
+msgstr "Leikkaa objekti"
+
+# from: GTK 3
+#. DLG_PageFormat_DLEnvelope
+#: po/tmp/ap_String_Id.h
+msgid "DL Envelope"
+msgstr "DL-kirjekuori"
+
+# from: Gnumeric
+#. MENU_LABEL_EDIT_DELETEEMBED
+#: po/tmp/ap_String_Id.h
+msgid "Delete Object"
+msgstr "Poista objekti"
+
+# from: Xfce xfce4-panel
+#. DLG_FormatTOC_Dot
+#. DLG_Tab_Radio_Dot
+#: po/tmp/ap_String_Id.h
+msgid "Dots"
+msgstr "Pisteet"
+
+# from: Xfce thunar
+#. TB_Embedded
+#: po/tmp/ap_String_Id.h
+msgid "Embedded"
+msgstr "Upotettu"
+
+# from: GTK 3
+#. DLG_PageFormat_Folio
+#: po/tmp/ap_String_Id.h
+msgid "Folio"
+msgstr "Folio"
+
+# from: Gnumeric
+#. MENU_LABEL_FMT_EMBED
+#: po/tmp/ap_String_Id.h
+msgid "Format Ob&ject"
+msgstr "Muotoile objekti"
+
+# from: Gnumeric
+#. TOOLBAR_LABEL_VIEW_FULL_SCREEN
+#. TOOLBAR_STATUSLINE_VIEW_FULL_SCREEN
+#. TOOLBAR_TOOLTIP_VIEW_FULL_SCREEN
+#: po/tmp/ap_String_Id.h
+msgid "Full Screen"
+msgstr "Kokoruutu"
+
+# from: Gnumeric
+#. DLG_FormatTOC_Indent
+#: po/tmp/ap_String_Id.h
+msgid "I&ndent:"
+msgstr "Sisennä:"
+
+# from: GNOME libadwaita
+#. DLG_PageFormat_Legal
+#: po/tmp/ap_String_Id.h
+msgid "Legal"
+msgstr "Lainopillinen"
+
+# from: LibreOffice
+#. DLG_PageFormat_Letter
+#: po/tmp/ap_String_Id.h
+msgid "Letter"
+msgstr "Letter"
+
+# from: LibreOffice
+#. DLG_Goto_Target_Line
+#: po/tmp/ap_String_Id.h
+msgid "Line:"
+msgstr "Viiva:"
+
+# from: Gnumeric
+#. DLG_Lists_PageProperties
+#: po/tmp/ap_String_Id.h
+msgid "List Properties"
+msgstr "Luettelon ominaisuudet"
+
+# from: Thunderbird
+#. DLG_RDF_Insert_NewContact
+#: po/tmp/ap_String_Id.h
+msgid "New Contact"
+msgstr "Uusi yhteyshenkilö"
+
+# from: Gnumeric
+#. DLG_BorderShading_Offset
+#: po/tmp/ap_String_Id.h
+msgid "Offset:"
+msgstr "Poikkeama:"
+
+# from: Xfce thunar
+#. InsertModeFieldOVR
+#: po/tmp/ap_String_Id.h
+msgid "Overwrite"
+msgstr "Korvaa"
+
+# from: Gnumeric
+#. DLG_Goto_Target_Page
+#: po/tmp/ap_String_Id.h
+msgid "Page:"
+msgstr "Sivu:"
+
+# from: Geany
+#. MENU_LABEL_FILE_RECENT
+#: po/tmp/ap_String_Id.h
+msgid "Recent &Files"
+msgstr "Viimeisimmät tiedostot"
+
+# from: GTK 3
+#. TOOLBAR_TOOLTIP_FMT_CHOOSE
+#: po/tmp/ap_String_Id.h
+msgid "Select Font"
+msgstr "Valitse fontti"
+
+# from: LibreOffice
+#. DLG_BorderShading_Shading
+#: po/tmp/ap_String_Id.h
+msgid "Shading"
+msgstr "Sävytyksenä"
+
+# from: Xfce thunar
+#. DLG_ToggleCase_TitleCase
+#. DLG_UFS_Effects_TitleCase
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Title Case"
+msgstr "Otsikkotyylin Aakkoset"
+
+# from: GTK 3
+#. DLG_FormatTOC_None
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_FormatTOC_None"
+msgid "None"
+msgstr "Ei mitään"
+
+# from: GTK 3
+#. DLG_Lists_Style_none
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Lists_Style_none"
+msgid "None"
+msgstr "Ei mitään"
+
+# from: GTK 3
+#. DLG_Lists_Type_none
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Lists_Type_none"
+msgid "None"
+msgstr "Ei mitään"
+
+# from: Thunderbird
+#. DLG_RDF_Query_Column_Subject
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_RDF_Query_Column_Subject"
+msgid "Subject"
+msgstr "Aiheen mukaan"
+
+# from: GTK 3
+#. DLG_Styles_DefNone
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Styles_DefNone"
+msgid "None"
+msgstr "Ei mitään"
+
+# from: GTK 3
+#. DLG_Tab_Radio_None
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Tab_Radio_None"
+msgid "None"
+msgstr "Ei mitään"
+
+# from: Thunderbird
+#. FIELD_Document_Subject
+#: po/tmp/ap_String_Id.h
+msgctxt "FIELD_Document_Subject"
+msgid "Subject"
+msgstr "Aiheen mukaan"
+
+# from: Xfce xfwm4
+#. DLG_Image_PlacementTabLabel
+#: po/tmp/xap_String_Id.h
+msgid "&Placement"
+msgstr "Sijoittelu"
+
+# from: GTK 3
+#. DLG_UFS_Effects_None
+#: po/tmp/xap_String_Id.h
+msgid "(None)"
+msgstr "(ei mikään)"
+
+# from: Geany
+#. LANG_AR
+#: po/tmp/xap_String_Id.h
+msgid "Arabic"
+msgstr "Arabialainen"
+
+# from: LibreOffice
+#. LANG_BS_BA
+#: po/tmp/xap_String_Id.h
+msgid "Bosnian"
+msgstr "bosnia"
+
+# from: Geany
+#. STYLE_DELIM_CHAPTER
+#: po/tmp/xap_String_Id.h
+msgid "Chapter"
+msgstr "Luku"
+
+# from: Gnumeric
+#. TB_ClearBackground
+#: po/tmp/xap_String_Id.h
+msgid "Clear Background"
+msgstr "Tyhjennä tausta"
+
+# from: Xfce thunar
+#. DLG_DocComparison_Content
+#: po/tmp/xap_String_Id.h
+msgid "Content:"
+msgstr "Sisältö:"
+
+# from: LibreOffice
+#. DLG_History_Id
+#: po/tmp/xap_String_Id.h
+msgid "Identifier:"
+msgstr "Tunnus:"
+
+# from: LibreOffice
+#. DLG_Image_ImageSize
+#: po/tmp/xap_String_Id.h
+msgid "Image Size"
+msgstr "Kuvan koko"
+
+# from: GTK 3
+#. DLG_OK
+#: po/tmp/xap_String_Id.h
+msgid "OK"
+msgstr "OK"
+
+# from: Gnumeric
+#. DLG_PLUGIN_MANAGER_DETAILS
+#: po/tmp/xap_String_Id.h
+msgid "Plugin Details"
+msgstr "Liitännäisten yksityiskohdat"
+
+# from: Gnumeric
+#. DLG_DocComparison_Results
+#: po/tmp/xap_String_Id.h
+msgid "Results"
+msgstr "Tulokset"
+
+# from: Geany
+#. STYLE_DELIM_SECTION
+#: po/tmp/xap_String_Id.h
+msgid "Section"
+msgstr "Kappale"
+
+# from: LibreOffice
+#. DLG_DocComparison_Styles
+#: po/tmp/xap_String_Id.h
+msgid "Styles:"
+msgstr "Mallit:"
+
+# from: LibreOffice
+#. LANG_TL_PH
+#: po/tmp/xap_String_Id.h
+msgid "Tagalog"
+msgstr "tagalog"
+
+# from: Gnumeric
+#. DLG_FOSA_ExtensionDoesNotMatch
+#: po/tmp/xap_String_Id.h
+msgid "The given file extension does not match the chosen file type. Do you want to use this name anyway?"
+msgstr "Annettu tiedostopääte ei sovi valitulle tiedostotyypille. Haluatko käyttää tätä nimeä joka tapauksessa?"
+
+# from: GTK 3
+#. STYLE_NONE
+#: po/tmp/xap_String_Id.h
+msgctxt "STYLE_NONE"
+msgid "None"
+msgstr "Ei mitään"

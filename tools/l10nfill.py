@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""
+l10nfill.py - a ported program's translations filled from the free desktops' translators (the user, 2026-11-22): for
+each language GemX speaks (gem/lang), the entries the program's own catalogue lacks -- no language, an entry left
+empty or fuzzy -- that a donor has word for word (tools/podonor.py's matching and donors; the program itself never its
+own donor) are kept in recipes/l10n/PROGRAM/LL.po, each marked "# from: DONOR"; the rest stay the program's or
+English.  The system's assembly (tools/userland.py) merges them in:
+    Gnumeric    its catalogue gnumeric-VERSION.mo: the package's entries and the additions
+    AbiWord     its strings/LL.strings: the package's .po and the additions (abiword.py's abi_strings; the additions
+                keep the .po's "#. ID" and "#:" lines, which it reads)
+
+    py -I tools/l10nfill.py make PROGRAM [--po LL=LABEL=PATH ...] [--donors FILE]   the additions (the donors' catalogues)
+"""
+import glob
+import os
+import re
+import struct
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+L10N = os.path.join(ROOT, 'recipes', 'l10n')
+PROGRAMS = {
+    # name: (pkg source, the .po file of a language, the donor label it is itself)
+    'gnumeric': ('gnumeric', lambda src, ll: os.path.join(src, 'po', {'no': 'nb'}.get(ll, ll) + '.po'), 'Gnumeric'),
+    'abiword': ('abiword', lambda src, ll: abi_po(src, ll), 'AbiWord'),
+}
+
+
+def abi_po(src, ll):
+    """AbiWord's .po of language ll as tools/abiword.py picks it: LL, LL-LL, then any LL-*.po ("el-GR")"""
+    cands = ({'no': ['nb-NO']}.get(ll) or [ll, '%s-%s' % (ll, ll.upper())]) + sorted(
+        os.path.basename(p)[:-3] for p in glob.glob(os.path.join(src, 'po', ll + '-*.po')))
+    for c in cands:
+        p = os.path.join(src, 'po', c + '.po')
+        if os.path.exists(p):
+            return p
+    return os.path.join(src, 'po', ll + '.po')
+TEMPLATE = {'gnumeric': 'de', 'abiword': 'de'}       # the catalogue whose entries (all of them) stand for the program's
+
+
+def langs():
+    return sorted(d for d in os.listdir(os.path.join(ROOT, 'gem', 'lang')) if os.path.isdir(os.path.join(ROOT, 'gem', 'lang', d)))
+
+
+def blocks(path):
+    """a .po's entries as text blocks with their parsed id, context and strings"""
+    import podonor
+    text = open(path, encoding='utf-8', errors='replace').read().replace('\r\n', '\n')
+    out = []
+    for b in re.split(r'\n\s*\n', text):
+        if 'msgid ' not in b:
+            continue
+        tmp = os.path.join(os.environ.get('TEMP', '/tmp'), 'l10nfill-one.po')
+        open(tmp, 'w', encoding='utf-8').write(b + '\n')
+        es = podonor.parse(tmp)
+        if es:
+            out.append((b, es[0]))
+    return out
+
+
+def make(prog, extra):
+    import pkg
+    import podonor
+    srcname, po_of, self_label = PROGRAMS[prog]
+    src = pkg.unpack(srcname)
+    template = blocks(po_of(src, TEMPLATE[prog]))
+    os.makedirs(os.path.join(L10N, prog), exist_ok=True)
+    for ll in langs():
+        tabs = [t for t in podonor.donor_tables(ll, [e for e in extra if e[0] == ll]) if t[0] != self_label]
+        own = {}
+        p = po_of(src, ll)
+        if os.path.exists(p):
+            for e in podonor.parse(p):
+                if e['id'] and not e['fuzzy'] and e['str'] and all(e['str'].values()):
+                    own[(e['ctx'], e['id'], e['plural'])] = True
+        adds = []
+        for b, e in template:
+            if not e['id'] or (e['ctx'], e['id'], e['plural']) in own:
+                continue
+            k = (podonor.norm(e['id']), podonor.norm(e['plural']) if e['plural'] else None)
+            for label, t, n in tabs:
+                d = t.get(k)
+                if not d or (e['plural'] and len(d['str']) != len(e['str'])):
+                    continue
+                if sorted(podonor.FMT.findall(e['id'])) != sorted(podonor.FMT.findall(d['str'][0])):
+                    continue
+                strs = {i: podonor.clean(s) for i, s in d['str'].items()}
+                if any(not s.strip() for s in strs.values()):
+                    continue
+                keep = [l for l in b.split('\n') if l.startswith('#.') or l.startswith('#:')]
+                ent = ['# from: %s' % label] + keep
+                if e['ctx'] is not None:
+                    ent.append('msgctxt "%s"' % e['ctx'])
+                ent.append('msgid "%s"' % e['id'])
+                if e['plural'] is not None:
+                    ent.append('msgid_plural "%s"' % e['plural'])
+                    ent += ['msgstr[%d] "%s"' % (i, strs[i]) for i in sorted(strs)]
+                else:
+                    ent.append('msgstr "%s"' % strs[0])
+                adds.append('\n'.join(ent))
+                break
+        out = os.path.join(L10N, prog, ll + '.po')
+        if adds:
+            head = ('# %s in %s: the entries its own catalogue lacks, from the free desktops\' translators (tools/l10nfill.py)\n'
+                    '# SPDX-License-Identifier: GPL-2.0-or-later\nmsgid ""\nmsgstr ""\n'
+                    '"Content-Type: text/plain; charset=UTF-8\\n"\n"Language: %s\\n"') % (prog, ll, ll)
+            open(out, 'w', encoding='utf-8', newline='\n').write('\n\n'.join([head] + adds) + '\n')
+        elif os.path.exists(out):
+            os.remove(out)
+        print('l10nfill: %s %s: %d entries added (its own: %d)' % (prog, ll, len(adds), len(own)), flush=True)
+
+
+# ---- the assembly's side ----------------------------------------------------------------------------------------
+
+def read_mo(path):
+    """a .mo's entries {key: value} (keys as msgfmt writes them: context EOT original, plurals NUL-joined)"""
+    data = open(path, 'rb').read()
+    magic = struct.unpack('<I', data[:4])[0]
+    e = '<' if magic == 0x950412de else '>'
+    n, oo, to = struct.unpack(e + 'III', data[8:20])
+    out = {}
+    for i in range(n):
+        ol, op = struct.unpack(e + 'II', data[oo + 8 * i:oo + 8 * i + 8])
+        tl, tp = struct.unpack(e + 'II', data[to + 8 * i:to + 8 * i + 8])
+        out[data[op:op + ol].decode('utf-8', 'replace')] = data[tp:tp + tl].decode('utf-8', 'replace')
+    return out
+
+
+def gnumeric_mo(pkg_dir, ll, work):
+    """the merged gnumeric-VERSION.mo of language ll in work (None: no additions): (path, the catalogue's name)"""
+    import mkmo
+    add = os.path.join(L10N, 'gnumeric', ll + '.po')
+    if not os.path.exists(add):
+        return None
+    names = [os.path.basename(p) for p in glob.glob(os.path.join(pkg_dir, 'usr', 'share', 'locale', '*', 'LC_MESSAGES',
+                                                                   'gnumeric-*.mo')) if 'functions' not in p]
+    if not names:
+        return None
+    name = names[0]
+    own = os.path.join(pkg_dir, 'usr', 'share', 'locale', {'no': 'nb'}.get(ll, ll), 'LC_MESSAGES', name)
+    pairs = read_mo(own) if os.path.exists(own) else {'': 'Content-Type: text/plain; charset=UTF-8\nLanguage: %s\n' % ll}
+    for k, v in mkmo.parse(add).items():
+        if k and not pairs.get(k):
+            pairs[k] = v
+    out = os.path.join(work, 'gnumeric', ll, name)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    mkmo.write(pairs, out)
+    return out, name
+
+
+def abiword_po(ll, work):
+    """the merged .po of language ll for abi_strings (the package's own and the additions), None: no additions"""
+    import pkg
+    add = os.path.join(L10N, 'abiword', ll + '.po')
+    srcname, po_of, _ = PROGRAMS['abiword']
+    own = po_of(pkg.unpack(srcname), ll)
+    if not os.path.exists(add) and not os.path.exists(own):
+        return None
+    text = open(own, encoding='utf-8', errors='replace').read() if os.path.exists(own) else ''
+    if os.path.exists(add):                 # (a language GemX speaks AbiWord's package has no .strings of: its own)
+        text += '\n\n' + open(add, encoding='utf-8').read()
+    out = os.path.join(work, 'abiword', ll + '.po')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, 'w', encoding='utf-8', newline='\n').write(text)
+    return out
+
+
+def main(argv):
+    if len(argv) >= 2 and argv[0] == 'make' and argv[1] in PROGRAMS:
+        extra, i = [], 2
+        while i < len(argv):
+            if argv[i] == '--po':
+                ll, label, p = argv[i + 1].split('=', 2)
+                extra.append((ll, label, p))
+                i += 2
+            elif argv[i] == '--donors':           # a file of LL=LABEL=PATH lines
+                for line in open(argv[i + 1], encoding='utf-8'):
+                    if line.strip():
+                        ll, label, p = line.strip().split('=', 2)
+                        extra.append((ll, label, p))
+                i += 2
+            else:
+                i += 1
+        make(argv[1], extra)
+        return 0
+    sys.exit(__doc__)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

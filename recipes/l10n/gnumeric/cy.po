@@ -1,0 +1,2418 @@
+# gnumeric in cy: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cy\n"
+
+# from: LibreOffice
+#: ../gnumeric.desktop.in.h:2
+msgid "Spreadsheet"
+msgstr "Taenlen"
+
+# from: LibreOffice
+#: ../plugins/fn-complex/plugin.xml.in.h:3
+msgid "Complex"
+msgstr "Cymhleth"
+
+# from: LibreOffice
+#: ../plugins/fn-database/plugin.xml.in.h:3 ../plugins/gda/plugin.xml.in.h:1
+msgid "Database"
+msgstr "Cronfa Ddata"
+
+# from: LibreOffice
+#: ../plugins/fn-derivatives/plugin.xml.in.h:3
+#: ../plugins/fn-financial/plugin.xml.in.h:3
+#: ../plugins/sample_datasource/plugin.xml.in.h:3
+msgid "Finance"
+msgstr "Cyllid"
+
+# from: LibreOffice
+#: ../plugins/fn-info/functions.c:1409 ../src/dialogs/dialog-cell-format.c:880
+#: ../src/dialogs/dialog-cell-format.c:2354
+#: ../src/dialogs/dialog-cell-format.c:2362 ../src/wbc-gtk-actions.c:3801
+msgid "Automatic"
+msgstr "Awtomatig"
+
+# from: LibreOffice
+#: ../plugins/fn-info/functions.c:1409
+msgid "Manual"
+msgstr "Gyda llaw"
+
+# from: GTK 3
+#: ../plugins/fn-info/plugin.xml.in.h:3 ../src/gui-util.c:1053
+msgid "Information"
+msgstr "Gwybodaeth"
+
+# from: LibreOffice
+#. ----------------------------------------
+#: ../plugins/mps/mps.c:590 ../src/tools/gnm-solver.c:1879
+msgid "Constraint"
+msgstr "Cyfyngiad"
+
+# from: LibreOffice
+#: ../plugins/mps/mps.c:591 ../plugins/mps/mps.c:653
+#: ../src/dialogs/dialog-doc-metadata.c:1909
+#: ../src/dialogs/dialog-simulation.c:218 ../src/tools/gnm-solver.c:1659
+#: ../src/tools/gnm-solver.c:1704 ../src/tools/gnm-solver.c:1748
+msgid "Value"
+msgstr "Gwerth"
+
+# from: KDE KIO
+#: ../plugins/mps/mps.c:592 ../src/dialogs/dialog-formula-guru.c:895
+#: ../src/dialogs/dialog-search.c:437 ../src/tools/gnm-solver.c:1660
+msgid "Type"
+msgstr "Math"
+
+# from: LibreOffice
+#: ../plugins/openoffice/openoffice-read.c:2429
+#: ../plugins/openoffice/openoffice-write.c:5248
+#: ../plugins/openoffice/openoffice-write.c:5260 ../src/ssgrep.c:352
+msgid "cell"
+msgstr "cell"
+
+# from: GNOME Settings
+#: ../plugins/python-loader/py-console.c:213
+msgid "C_ommand:"
+msgstr "Gorchymyn:"
+
+# from: GTK 3
+#: ../schemas/org.gnome.gnumeric.dialogs.gschema.xml.in.in.h:88
+msgid "Paper"
+msgstr "Papur"
+
+# from: LibreOffice
+#: ../schemas/org.gnome.gnumeric.dialogs.gschema.xml.in.in.h:90
+msgid "Paper orientation"
+msgstr "Cyfeiriadedd papur"
+
+# from: GTK 3
+#: ../src/cmd-edit.c:304 ../src/cmd-edit.c:371
+msgid "Paste"
+msgstr "Gludo"
+
+# from: GTK 3
+#: ../src/commands.c:1589 ../src/commands.c:1590 ../src/sheet.c:4942
+msgid "Clear"
+msgstr "Clirio"
+
+# from: KDE KIO
+#: ../src/commands.c:2158 ../src/dialogs/dialog-preferences.c:1224
+msgid "Sorting"
+msgstr "Didoli"
+
+# from: GTK 3
+#: ../src/commands.c:4853 ../src/commands.c:5924
+#: ../src/dialogs/dialog-doc-metadata.c:1902
+#: ../src/dialogs/dialog-formula-guru.c:891
+#: ../src/dialogs/dialog-function-select.c:1279
+#: ../src/dialogs/dialog-scenarios.c:521 ../src/dialogs/dialog-simulation.c:213
+#: ../src/dialogs/dialog-zoom.c:194 ../src/format-template.c:216
+msgid "Name"
+msgstr "Enw"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-about.c:67
+msgid "Translation"
+msgstr "Cyfieithiad"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-analysis-tool-kaplan-meier.c:527
+#: ../src/wbc-gtk-actions.c:1028
+msgid "Group"
+msgstr "Grŵp"
+
+# from: GLib
+#: ../src/dialogs/dialog-autoformat.c:68
+msgid "Jan"
+msgstr "Ion"
+
+# from: GLib
+#: ../src/dialogs/dialog-autoformat.c:68
+msgid "Feb"
+msgstr "Chw"
+
+# from: GLib
+#: ../src/dialogs/dialog-autoformat.c:68
+msgid "Mar"
+msgstr "Maw"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-autoformat.c:68 ../src/dialogs/dialog-autoformat.c:72
+#: ../src/tools/analysis-anova.c:558
+#: ../src/tools/analysis-wilcoxon-mann-whitney.c:144
+msgid "Total"
+msgstr "Cyfanswm"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-autoformat.c:69
+msgid "North"
+msgstr "Gogledd"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-autoformat.c:70
+msgid "South"
+msgstr "De"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-autoformat.c:71
+msgid "2"
+msgstr "2"
+
+# from: GTK 3
+#. xgettext: This refers to a "none underline"
+#: ../src/dialogs/dialog-cell-format.c:71
+#: ../src/dialogs/dialog-cell-format.c:867
+msgctxt "underline"
+msgid "None"
+msgstr "Dim"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:72
+#: ../src/dialogs/dialog-cell-format.c:868
+msgctxt "underline"
+msgid "Single"
+msgstr "Sengl"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:73
+#: ../src/dialogs/dialog-cell-format.c:869
+msgctxt "underline"
+msgid "Double"
+msgstr "Dwbl"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:469 ../src/dialogs/dialog-search.c:389
+#: ../src/func.c:1097 ../src/wbc-gtk-actions.c:3417
+msgid "Number"
+msgstr "Rhif"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-cell-format.c:1726 ../src/dialogs/data-slicer.ui.h:2
+msgid "Source"
+msgstr "Tarddiad"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-cell-format.c:1747
+#: ../src/dialogs/doc-meta-data.ui.h:34 ../src/dialogs/so-radiobutton.ui.h:4
+msgid "Value:"
+msgstr "Gwerth:"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:2354
+#: ../src/dialogs/cell-format-cond.ui.h:8 ../src/dialogs/cell-format.ui.h:57
+msgid "Border"
+msgstr "Border"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:2358
+#: ../src/dialogs/cell-format-cond.ui.h:9 ../src/dialogs/cell-format.ui.h:90
+#: ../src/wbc-gtk-actions.c:3849 ../src/wbc-gtk-actions.c:3850
+msgid "Background"
+msgstr "Cefndir"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:2362
+#: ../src/dialogs/dialog-sheet-compare.c:203
+msgid "Pattern"
+msgstr "Patrwm"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-sort.c:1007
+msgid "Header"
+msgstr "Pennyn"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-data-slicer.c:140
+msgid "Filter"
+msgstr "Hidl"
+
+# from: LibreOffice
+#. end sub menu
+#. Row specific (Note some labels duplicate col labels)
+#: ../src/dialogs/dialog-data-slicer.c:141 ../src/sheet-control-gui.c:2352
+#: ../src/tools/analysis-tools.c:220 ../src/tools/analysis-tools.c:2896
+msgid "Row"
+msgstr "Rhes"
+
+# from: LibreOffice
+#. end sub menu
+#. Column specific (Note some labels duplicate row labels)
+#: ../src/dialogs/dialog-data-slicer.c:142 ../src/sheet-control-gui.c:2344
+#: ../src/tools/analysis-tools.c:220 ../src/tools/analysis-tools.c:2897
+msgid "Column"
+msgstr "Colofn"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-data-slicer.c:143 ../src/dialogs/dialog-stf.ui.h:31
+msgid "Data"
+msgstr "Data"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-delete-cells.c:122
+#: ../src/dialogs/scenario-manager.ui.h:4 ../src/wbc-gtk-actions.c:334
+#: ../src/wbc-gtk-actions.c:348
+msgid "Delete"
+msgstr "Dileu"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "TRUE"
+msgstr "TRUE"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "FALSE"
+msgstr "FALSE"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-doc-metadata.c:711
+msgid "Unknown"
+msgstr "Anhysbys"
+
+# from: GTK 3
+#. IMPORTANT: OBEY THE ORDER 0 - 3 - 2 - 1
+#: ../src/dialogs/dialog-doc-metadata.c:2227
+#: ../src/dialogs/doc-meta-data.ui.h:14 ../src/dialogs/hf-config.ui.h:18
+msgid "File"
+msgstr "Ffeil"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-doc-metadata.c:2229
+#: ../src/dialogs/doc-meta-data.ui.h:35
+msgid "Properties"
+msgstr "Priodweddau"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-doc-metadata.c:2230
+#: ../src/dialogs/dialog-function-select.c:1284
+#: ../src/dialogs/dialog-plugin-manager.c:710
+#: ../src/dialogs/dialog-sheet-compare.c:713
+#: ../src/dialogs/doc-meta-data.ui.h:29 ../src/ssconvert.c:370
+msgid "Description"
+msgstr "Disgrifiad"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-function-select.c:511
+msgid "Recently Used"
+msgstr "Defnyddiwyd yn Ddiweddar"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-goto-cell.c:387 ../src/dialogs/dialog-search.c:437
+#: ../src/dialogs/hf-config.ui.h:22 ../src/dialogs/tabulate.ui.h:3
+#: ../src/sheet-control-gui.c:2333 ../src/tools/gnm-solver.c:1658
+#: ../src/tools/gnm-solver.c:1703 ../src/tools/gnm-solver.c:1844
+msgid "Cell"
+msgstr "Cell"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-insert-cells.c:123 ../src/wbc-gtk.c:516
+msgid "Insert"
+msgstr "Mewnosod"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-password.c:59
+msgid "Password:"
+msgstr "Cyfrinair:"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:273 ../src/gui-file.c:784
+msgid "Cancel"
+msgstr "Diddymu"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:274
+msgid "Add"
+msgstr "Ychwanegu"
+
+# from: Xfce libxfce4ui
+#: ../src/dialogs/dialog-plugin-manager.c:686
+msgid "Active"
+msgstr "Gweithredol"
+
+# from: Xfce libxfce4ui
+#. Translate these?
+#: ../src/dialogs/dialog-plugin-manager.c:714 ../src/ssconvert.c:97
+#: ../src/ssconvert.c:120 ../src/ssconvert.c:369
+msgid "ID"
+msgstr "Rhif adnabod"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-plugin-manager.c:733
+msgid "Directory"
+msgstr "Cyfeiriadur"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-preferences.c:1161
+msgid "Correct _TWo INitial CApitals"
+msgstr "Cywiro DWy BRif LYthyren"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-preferences.c:1215
+#: ../src/dialogs/dialog-sheet-compare.c:206
+#: ../src/dialogs/cell-format-cond.ui.h:7 ../src/dialogs/cell-format.ui.h:38
+#: ../src/widgets/gnm-fontbutton.c:1158
+msgid "Font"
+msgstr "Ffont"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-preferences.c:1216
+msgid "Files"
+msgstr "Ffeiliau"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-preferences.c:1217
+msgid "Tools"
+msgstr "Offer"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-preferences.c:1218
+msgid "Undo"
+msgstr "Dadwneud"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-preferences.c:1219
+msgid "Windows"
+msgstr "Ffenestri"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-preferences.c:1225
+msgid "Screen"
+msgstr "Sgrin"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-printer-setup.c:787
+msgid "points"
+msgstr "pwyntiau"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-printer-setup.c:791
+msgid "inches"
+msgstr "modfedd"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-printer-setup.c:795
+msgid "mm"
+msgstr "mm"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-quit.c:115
+msgid "unknown"
+msgstr "anhysbys"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-random-generator.c:108
+#: ../src/dialogs/search-replace.ui.h:28 ../src/dialogs/search.ui.h:17
+#: ../src/widgets/gnm-text-view.c:326
+msgid "Normal"
+msgstr "Normal"
+
+# from: Firefox
+#: ../src/dialogs/dialog-random-generator.c:118
+msgid "Beta"
+msgstr "Beta"
+
+# from: Firefox
+#: ../src/dialogs/dialog-random-generator.c:130
+msgid "F"
+msgstr "F"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-random-generator.c:132
+msgid "Gamma"
+msgstr "Gama"
+
+# from: GTK 3
+#.
+#. * xgettext: This is a time format for
+#. * g_date_time_format used in locales that use a
+#. * 24 hour clock.  You probably do not need to change
+#. * this.  The default will show things like "09:50"
+#. * and "21:50".
+#.
+#: ../src/dialogs/dialog-recent.c:205
+msgid "%H:%M"
+msgstr "%H:%M"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-search.c:372
+msgid "Comment"
+msgstr "Sylw"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-search.c:437 ../src/dialogs/dialog-so-styled.c:223
+msgid "Content"
+msgstr "Cynnwys"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:205
+msgid "Font color"
+msgstr "Lliw ffont"
+
+# from: GTK 3
+#. ALSO "<control>2"
+#: ../src/dialogs/dialog-sheet-compare.c:207 ../src/wbc-gtk-actions.c:3632
+#: ../src/widgets/gnm-text-view.c:329
+msgid "Bold"
+msgstr "Bras"
+
+# from: GTK 3
+#. ALSO "<control>3"
+#: ../src/dialogs/dialog-sheet-compare.c:208 ../src/wbc-gtk-actions.c:3640
+msgid "Italic"
+msgstr "Italig"
+
+# from: GTK 3
+#. ALSO "<control>4"
+#: ../src/dialogs/dialog-sheet-compare.c:209 ../src/wbc-gtk-actions.c:3648
+msgid "Underline"
+msgstr "Tanlinellu"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:210 ../src/wbc-gtk-actions.c:3677
+msgid "Strikethrough"
+msgstr "Taro drwodd"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:212
+#: ../src/dialogs/dialog-sheet-compare.c:266
+msgid "Size"
+msgstr "Maint"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:214 ../src/dialogs/data-slicer.ui.h:7
+#: ../src/dialogs/dialog-stf.ui.h:60
+msgid "Format"
+msgstr "Fformat"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:219
+msgid "Rotation"
+msgstr "Cylchdro"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:220 ../src/wbc-gtk-actions.c:2779
+msgid "Direction"
+msgstr "Cyfeiriad"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:224
+msgid "Locked"
+msgstr "Wedi cloi"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:225
+msgid "Hidden"
+msgstr "C-udd"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:228
+msgid "Hyperlink"
+msgstr "Hyperddolen"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:256
+msgid "Formatting"
+msgstr "Fformatio"
+
+# from: Firefox
+#: ../src/dialogs/dialog-sheet-compare.c:272
+msgid "Added"
+msgstr "Ychwanegwyd"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:274
+msgid "Changed"
+msgstr "Wedi newid"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "Yes"
+msgstr "Ie"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "No"
+msgstr "Na"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:377 ../src/wbc-gtk-actions.c:3411
+msgid "General"
+msgstr "Cyffredinol"
+
+# from: GTK 3
+#. start sub menu
+#: ../src/dialogs/dialog-sheet-compare.c:378 ../src/dialogs/cell-format.ui.h:42
+#: ../src/sheet-control-gui.c:2313 ../src/wbc-gtk-actions.c:3862
+msgid "Left"
+msgstr "Chwith"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:379 ../src/dialogs/cell-format.ui.h:43
+#: ../src/sheet-control-gui.c:2316 ../src/wbc-gtk-actions.c:3864
+msgid "Right"
+msgstr "Dde"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:380
+#: ../src/dialogs/dialog-sheet-compare.c:395
+msgid "Center"
+msgstr "Canoli"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:381
+msgid "Fill"
+msgstr "Llenwi"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:384
+#: ../src/dialogs/dialog-sheet-compare.c:397 ../src/wbc-gtk-actions.c:3705
+msgid "Distributed"
+msgstr "Dosbarthiad"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:393
+#: ../src/dialogs/autofilter-top10.ui.h:3 ../src/dialogs/cell-format.ui.h:40
+msgid "Top"
+msgstr "Top"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:394
+#: ../src/dialogs/autofilter-top10.ui.h:4 ../src/dialogs/cell-format.ui.h:44
+#: ../src/wbc-gtk-actions.c:3870
+msgid "Bottom"
+msgstr "Gwaelod"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:403 ../src/dialogs/cell-format.ui.h:45
+#: ../src/widgets/gnm-text-view.c:281
+msgid "None"
+msgstr "Dim"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:403 ../src/widgets/gnm-text-view.c:282
+msgid "Single"
+msgstr "Sengl"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:403 ../src/widgets/gnm-text-view.c:283
+msgid "Double"
+msgstr "Dwbl"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:408
+#: ../src/dialogs/dialog-stf-export.ui.h:19 ../src/sheet-object-graph.c:767
+msgid "Auto"
+msgstr "Awto"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:721
+#: ../src/dialogs/search-replace.ui.h:6
+msgid "Location"
+msgstr "Lleoliad"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:740
+msgid "New"
+msgstr "Newydd"
+
+# from: LibreOffice
+#. Translators: Table header for column with number of "Rows"
+#: ../src/dialogs/dialog-sheet-order.c:742
+msgctxt "sheetlist"
+msgid "Rows"
+msgstr "Rhesi"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-sheet-order.c:1496
+#: ../src/dialogs/dialog-sheet-order.c:1507
+msgid "Default"
+msgstr "Rhagosodol"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-simulation.c:234 ../src/wbc-gtk.c:4060
+msgid "Average"
+msgstr "Cyfartaledd"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-solver.c:552 ../src/tools/gnm-solver.c:1688
+msgid "Optimal"
+msgstr "Gorau"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-solver.c:590
+msgid "Ready"
+msgstr "Parod"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-solver.c:593
+msgid "Preparing"
+msgstr "Wrthi'n paratoi"
+
+# from: Debian apt
+#: ../src/dialogs/dialog-solver.c:603
+msgid "Done"
+msgstr " Wedi Gorffen"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-solver.c:607 ../src/gui-util.c:1068
+msgid "Error"
+msgstr "Gwall"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.c:588
+msgid "Export"
+msgstr "Allforio"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-main-page.c:384 ../src/wbc-gtk-actions.c:3361
+msgid "Line"
+msgstr "Llinell"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-main-page.c:396
+msgid "Text"
+msgstr "Testun"
+
+# from: KDE Frameworks
+#: ../src/dialogs/advanced-filter.ui.h:5 ../src/dialogs/anova-one.ui.h:10
+#: ../src/dialogs/anova-two.ui.h:6 ../src/dialogs/chi-squared.ui.h:10
+#: ../src/dialogs/consolidate.ui.h:12 ../src/dialogs/correlation.ui.h:10
+#: ../src/dialogs/covariance.ui.h:10 ../src/dialogs/descriptive-stats.ui.h:10
+#: ../src/dialogs/exp-smoothing.ui.h:14 ../src/dialogs/fourier-analysis.ui.h:9
+#: ../src/dialogs/moving-averages.ui.h:13
+#: ../src/dialogs/normality-tests.ui.h:10 ../src/dialogs/one-mean-test.ui.h:10
+#: ../src/dialogs/principal-components.ui.h:10
+#: ../src/dialogs/random-generation-cor.ui.h:5 ../src/dialogs/rank.ui.h:10
+#: ../src/dialogs/sign-test.ui.h:10 ../src/dialogs/variance-tests.ui.h:5
+#: ../src/dialogs/wilcoxon-mann-whitney.ui.h:5
+msgid "Input"
+msgstr "Mewnbwn"
+
+# from: LibreOffice
+#. Group by Columns
+#: ../src/dialogs/anova-one.ui.h:5 ../src/dialogs/chi-squared.ui.h:5
+#: ../src/dialogs/correlation.ui.h:6 ../src/dialogs/covariance.ui.h:6
+#: ../src/dialogs/descriptive-stats.ui.h:6
+#: ../src/dialogs/fourier-analysis.ui.h:5 ../src/dialogs/frequency.ui.h:6
+#: ../src/dialogs/histogram.ui.h:6 ../src/dialogs/normality-tests.ui.h:6
+#: ../src/dialogs/one-mean-test.ui.h:5
+#: ../src/dialogs/principal-components.ui.h:6 ../src/dialogs/rank.ui.h:6
+#: ../src/dialogs/sampling.ui.h:6 ../src/dialogs/sign-test.ui.h:5
+msgctxt "groupby"
+msgid "_Columns"
+msgstr "Colofnau"
+
+# from: LibreOffice
+#. Group by Rows
+#: ../src/dialogs/anova-one.ui.h:7 ../src/dialogs/chi-squared.ui.h:7
+#: ../src/dialogs/correlation.ui.h:8 ../src/dialogs/covariance.ui.h:8
+#: ../src/dialogs/descriptive-stats.ui.h:8 ../src/dialogs/exp-smoothing.ui.h:7
+#: ../src/dialogs/fourier-analysis.ui.h:7 ../src/dialogs/frequency.ui.h:8
+#: ../src/dialogs/histogram.ui.h:8 ../src/dialogs/moving-averages.ui.h:7
+#: ../src/dialogs/normality-tests.ui.h:8 ../src/dialogs/one-mean-test.ui.h:7
+#: ../src/dialogs/principal-components.ui.h:8 ../src/dialogs/rank.ui.h:8
+#: ../src/dialogs/sampling.ui.h:8 ../src/dialogs/sign-test.ui.h:7
+msgctxt "groupby"
+msgid "_Rows"
+msgstr "Rhesi"
+
+# from: KDE KIO
+#: ../src/dialogs/anova-one.ui.h:12 ../src/dialogs/anova-two.ui.h:8
+#: ../src/dialogs/chi-squared.ui.h:14 ../src/dialogs/exp-smoothing.ui.h:26
+#: ../src/dialogs/fill-series.ui.h:18 ../src/dialogs/fourier-analysis.ui.h:11
+#: ../src/dialogs/moving-averages.ui.h:25
+#: ../src/dialogs/random-generation-cor.ui.h:7
+#: ../src/dialogs/random-generation.ui.h:7 ../src/dialogs/rank.ui.h:14
+#: ../src/dialogs/scenario-manager.ui.h:11 ../src/dialogs/sheet-compare.ui.h:6
+#: ../src/dialogs/simulation.ui.h:11 ../src/dialogs/solver.ui.h:34
+msgid "Options"
+msgstr "Dewisiadau"
+
+# from: LibreOffice
+#: ../src/dialogs/anova-two.ui.h:5 ../src/dialogs/descriptive-stats.ui.h:19
+#: ../src/dialogs/random-generation.ui.h:6 ../src/dialogs/sampling.ui.h:21
+msgid "1"
+msgstr "1"
+
+# from: LibreOffice
+#: ../src/dialogs/autofilter-expression.ui.h:4
+msgid "_Or"
+msgstr "Neu"
+
+# from: LibreOffice
+#: ../src/dialogs/autofilter-top10.ui.h:5
+msgid "Items"
+msgstr "Eitemau"
+
+# from: LibreOffice
+#: ../src/dialogs/autoformat.ui.h:2
+msgid "C_ategory:"
+msgstr "Categori:"
+
+# from: KDE Frameworks
+#: ../src/dialogs/autoformat.ui.h:3
+msgid "_Settings"
+msgstr "Gosodiadau"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:10 ../src/dialogs/cell-format.ui.h:19
+msgid "_Left"
+msgstr "Chwith"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:11 ../src/dialogs/cell-format.ui.h:25
+msgid "_Right"
+msgstr "Dde"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:12 ../src/dialogs/cell-format.ui.h:29
+msgid "_Top"
+msgstr "Top"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:13 ../src/dialogs/cell-format.ui.h:31
+msgid "_Bottom"
+msgstr "Gwaelod"
+
+# from: LibreOffice
+#: ../src/dialogs/autoformat.ui.h:15
+msgid "Preview"
+msgstr "Rhagolwg"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:16
+msgid "Name:"
+msgstr "Enw:"
+
+# from: LibreOffice
+#: ../src/dialogs/autoformat.ui.h:17 ../src/dialogs/doc-meta-data.ui.h:17
+msgid "Author:"
+msgstr "Awdur: "
+
+# from: LibreOffice
+#: ../src/dialogs/autoformat.ui.h:18 ../src/dialogs/doc-meta-data.ui.h:20
+#: ../src/dialogs/function-select.ui.h:3
+msgid "Category:"
+msgstr "Categori:"
+
+# from: GNOME Settings
+#: ../src/dialogs/autoformat.ui.h:19
+msgid "Description:"
+msgstr "Disgrifiad:"
+
+# from: GNOME Settings
+#: ../src/dialogs/autosave.ui.h:3
+msgid "_minutes"
+msgstr "munud"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:2
+msgid "E_xpand"
+msgstr "Ehangu"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:3
+msgid "Condition:"
+msgstr "Amod:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:6 ../src/dialogs/cell-format.ui.h:37
+msgid "Alignment"
+msgstr "Aliniad"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:13
+msgid "_Edit Style"
+msgstr "Golygu Arddull"
+
+# from: KDE KIO
+#: ../src/dialogs/cell-format.ui.h:5 ../src/dialogs/hf-config.ui.h:8
+#: ../src/wbc-gtk-actions.c:3448
+msgid "Date"
+msgstr "Dyddiad"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:6 ../src/dialogs/hf-config.ui.h:10
+#: ../src/tools/analysis-exp-smoothing.c:735
+#: ../src/tools/analysis-exp-smoothing.c:1058
+#: ../src/tools/analysis-kaplan-meier.c:121 ../src/wbc-gtk-actions.c:3454
+msgid "Time"
+msgstr "Amser"
+
+# from: GNOME Settings
+#: ../src/dialogs/cell-format.ui.h:8 ../src/dialogs/dialog-stf-export.ui.h:16
+msgid "Custom"
+msgstr "Addasedig"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:20
+msgid "_General"
+msgstr "Cyffredinol"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:22
+msgid "_Indent:"
+msgstr "Mewnoliad:"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:24
+msgid "Ce_nter"
+msgstr "Canoli"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:26
+msgid "_Fill"
+msgstr "Llenwi"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:28
+msgid "D_istributed"
+msgstr "Dosbarthiad"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:30
+msgid "C_enter"
+msgstr "Canoli"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:33
+msgid "_Distributed"
+msgstr "Dosbarthiad"
+
+# from: GTK 3
+#. Cell border
+#: ../src/dialogs/cell-format.ui.h:47
+msgctxt "border"
+msgid "None"
+msgstr "Dim"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:48
+msgid "Outline"
+msgstr "Amlinell"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:50
+msgid "Inside"
+msgstr "Mewn"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:53
+msgid "Style:"
+msgstr "Arddull:"
+
+# from: GTK 3
+#. Cell border line
+#: ../src/dialogs/cell-format.ui.h:55
+msgctxt "line"
+msgid "None"
+msgstr "Dim"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:56
+msgid "C_olor:"
+msgstr "Lliw:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:61
+msgid "Solid"
+msgstr "Solet"
+
+# from: KDE KIO
+#: ../src/dialogs/cell-format.ui.h:92
+msgid "Hi_de"
+msgstr "%Cuddio"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:98
+msgid "Con_dition:"
+msgstr "Amod:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:102
+msgid "Ac_tion:"
+msgstr "Gweithred: "
+
+# from: GNOME Settings
+#: ../src/dialogs/cell-format.ui.h:103
+msgid "Titl_e:"
+msgstr "Teitl:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:104
+msgid "_Message:"
+msgstr "Neges:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-sort.ui.h:4
+msgid "Locale:"
+msgstr "Locale:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-sort.ui.h:9 ../src/dialogs/so-scrollbar.ui.h:3
+msgid "Direction:"
+msgstr "Cyfeiriad:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-sort.ui.h:10
+msgid "Range:"
+msgstr "Ystod:"
+
+# from: LibreOffice
+#. Group Columns
+#: ../src/dialogs/colrow.ui.h:3
+msgctxt "group"
+msgid "_Columns"
+msgstr "Colofnau"
+
+# from: LibreOffice
+#. Group Rows
+#: ../src/dialogs/colrow.ui.h:5
+msgctxt "group"
+msgid "_Rows"
+msgstr "Rhesi"
+
+# from: KDE KIO
+#: ../src/dialogs/col-width.ui.h:4 ../src/dialogs/row-height.ui.h:4
+#: ../src/dialogs/sheetobject-size.ui.h:15
+msgid "x"
+msgstr "x"
+
+# from: LibreOffice
+#: ../src/dialogs/dao.ui.h:1
+msgid "Values"
+msgstr "Gwerthoedd"
+
+# from: LibreOffice
+#: ../src/dialogs/data-slicer.ui.h:3
+msgid "_Format"
+msgstr "Fformat"
+
+# from: LibreOffice
+#: ../src/dialogs/data-slicer.ui.h:4
+msgid "_Style"
+msgstr "Arddull"
+
+# from: GTK 3
+#: ../src/dialogs/data-slicer.ui.h:6
+msgid "_Layout"
+msgstr "Cynllun"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.ui.h:5
+msgid "Always"
+msgstr "Bob tro"
+
+# from: Firefox
+#: ../src/dialogs/dialog-stf-export.ui.h:6
+msgid "Never"
+msgstr "Byth"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:7
+msgid "Space"
+msgstr "Gofod"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:8
+msgid "Tab"
+msgstr "Tab"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:25 ../src/dialogs/quit.ui.h:2
+msgid "Select _All"
+msgstr "Dewis Popeth"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.ui.h:39
+msgid "_Locale"
+msgstr "Locale"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.ui.h:41
+msgid "_Format:"
+msgstr "Fformat:"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.ui.h:42 ../src/dialogs/dialog-stf.ui.h:1
+msgid "\""
+msgstr "\""
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.ui.h:43 ../src/dialogs/dialog-stf.ui.h:2
+msgid "'"
+msgstr "'"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf.ui.h:9
+msgid "F_inish"
+msgstr "Gorffen"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-stf.ui.h:11
+msgid "Encoding:"
+msgstr "Amgôdiad:"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:35
+msgid "_Space"
+msgstr "Gofod"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:36
+msgid "_Tab"
+msgstr "Tab"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf.ui.h:41
+msgid "C_ustom"
+msgstr "Addasedig"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:53
+msgid "_Clear"
+msgstr "Clirio"
+
+# from: LibreOffice
+#. Columns in imported text
+#: ../src/dialogs/dialog-stf.ui.h:56
+msgctxt "import"
+msgid "Columns"
+msgstr "Colofnau"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf.ui.h:57
+msgid "Fixed"
+msgstr "Gosodedig"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-zoom.ui.h:1 ../src/wbc-gtk-actions.c:4127
+#: ../src/wbc-gtk-actions.c:4146
+msgid "Zoom"
+msgstr "Chwyddo"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-zoom.ui.h:15
+msgid "Sheets"
+msgstr "Dalenni"
+
+# from: GNOME Settings
+#: ../src/dialogs/doc-meta-data.ui.h:15
+msgid "Title:"
+msgstr "Teitl:"
+
+# from: LibreOffice
+#: ../src/dialogs/doc-meta-data.ui.h:16
+msgid "Subject:"
+msgstr "Pwnc:"
+
+# from: GNOME Settings
+#: ../src/dialogs/doc-meta-data.ui.h:18
+msgid "Manager:"
+msgstr "Rheolwr:"
+
+# from: GNOME Settings
+#: ../src/dialogs/doc-meta-data.ui.h:19
+msgid "Company:"
+msgstr "Cwmni:"
+
+# from: LibreOffice
+#: ../src/dialogs/doc-meta-data.ui.h:21
+msgid "Comments:"
+msgstr "Nodiadau:"
+
+# from: GTK 3
+#: ../src/dialogs/doc-meta-data.ui.h:32
+msgid "Name: "
+msgstr "Enw:"
+
+# from: KDE KIO
+#: ../src/dialogs/doc-meta-data.ui.h:33
+msgid "Type: "
+msgstr "Math:"
+
+# from: LibreOffice
+#: ../src/dialogs/doc-meta-data.ui.h:44
+msgid "A_utomatic"
+msgstr "Awtomatig"
+
+# from: LibreOffice
+#: ../src/dialogs/doc-meta-data.ui.h:45
+msgid "_Manual"
+msgstr "Gyda llaw"
+
+# from: LibreOffice
+#. Group by Columns
+#: ../src/dialogs/exp-smoothing.ui.h:5 ../src/dialogs/moving-averages.ui.h:5
+msgctxt "groupby"
+msgid "C_olumns"
+msgstr "Colofnau"
+
+# from: Firefox
+#: ../src/dialogs/exp-smoothing.ui.h:22 ../src/dialogs/moving-averages.ui.h:22
+msgid "n"
+msgstr "D"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:3 ../src/wbc-gtk-actions.c:2134
+#: ../src/wbc-gtk-actions.c:2497
+msgid "_Row"
+msgstr "Rhes"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:4 ../src/wbc-gtk-actions.c:2491
+msgid "_Column"
+msgstr "Colofn"
+
+# from: KDE KIO
+#: ../src/dialogs/fill-series.ui.h:5
+msgid "Type:"
+msgstr "Math:"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:6
+msgid "_Linear"
+msgstr "Llinellog"
+
+# from: KDE KIO
+#: ../src/dialogs/fill-series.ui.h:8
+msgid "_Date"
+msgstr "Dyddiad"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:9
+msgid "_Start value:"
+msgstr "Gwerth cychwyn:"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:14
+msgid "D_ay"
+msgstr "Diwrnod"
+
+# from: Firefox
+#: ../src/dialogs/fill-series.ui.h:16
+msgid "_Month"
+msgstr "Mis"
+
+# from: Firefox
+#: ../src/dialogs/fill-series.ui.h:17
+msgid "_Year"
+msgstr "Blwyddyn"
+
+# from: KDE Frameworks
+#: ../src/dialogs/frequency.ui.h:10 ../src/dialogs/histogram.ui.h:10
+#: ../src/dialogs/kaplan-meier.ui.h:7 ../src/dialogs/mean-tests.ui.h:5
+#: ../src/dialogs/regression.ui.h:8 ../src/dialogs/sampling.ui.h:10
+#: ../src/dialogs/sign-test-two.ui.h:5
+msgid "_Input"
+msgstr "Mewnbwn"
+
+# from: LibreOffice
+#: ../src/dialogs/frequency.ui.h:15
+msgid "C_ategories"
+msgstr "Categorïau"
+
+# from: LibreOffice
+#: ../src/dialogs/goto.ui.h:3
+msgid "Columns:"
+msgstr "Colofnau:"
+
+# from: LibreOffice
+#: ../src/dialogs/hf-config.ui.h:12 ../src/dialogs/print.ui.h:21
+msgid "Page"
+msgstr "Tudalen"
+
+# from: GTK 3
+#: ../src/dialogs/hf-config.ui.h:14
+msgid "Pages"
+msgstr "Tudalennau"
+
+# from: KDE KIO
+#: ../src/dialogs/hyperlink.ui.h:2
+msgid "T_ype:"
+msgstr "Math:"
+
+# from: LibreOffice
+#: ../src/dialogs/hyperlink.ui.h:5
+msgid "_Subject:"
+msgstr "Pwnc:"
+
+# from: LibreOffice
+#: ../src/dialogs/hyperlink.ui.h:7
+msgid "_File:"
+msgstr "Ffeil:"
+
+# from: LibreOffice
+#: ../src/dialogs/kaplan-meier.ui.h:6 ../src/print.c:1544
+msgid "to:"
+msgstr "i:"
+
+# from: KDE KIO
+#: ../src/dialogs/kaplan-meier.ui.h:16 ../src/dialogs/regression.ui.h:13
+#: ../src/dialogs/sampling.ui.h:23
+msgid "O_ptions"
+msgstr "Dewisiadau"
+
+# from: GTK 3
+#: ../src/dialogs/mean-tests.ui.h:14
+msgid "_Unknown"
+msgstr "Anhysbys"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:1
+msgid "Paste Special"
+msgstr "Gludo Arbennig"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:4 ../src/wbc-gtk-actions.c:2397
+#: ../src/wbc-gtk-actions.c:2485
+msgid "_All"
+msgstr "Y Cyfan"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:5
+msgid "Cont_ent"
+msgstr "Cynnwys"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:9
+msgid "_Formats"
+msgstr "Fformatau"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:11 ../src/wbc-gtk-actions.c:2408
+msgid "Co_mments"
+msgstr "Sylwadau"
+
+# from: GTK 3
+#. Cell operation while paste
+#: ../src/dialogs/paste-special.ui.h:16
+msgctxt "operation"
+msgid "_None"
+msgstr "Dim"
+
+# from: GTK 3
+#: ../src/dialogs/paste-special.ui.h:17
+msgid "A_dd"
+msgstr "Ychwanegu"
+
+# from: GTK 3
+#. Region operation while paste
+#: ../src/dialogs/paste-special.ui.h:23
+msgctxt "operation"
+msgid "None"
+msgstr "Dim"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:1
+msgid "Page Setup"
+msgstr "Gosodiad Tudalen"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:6
+msgid "Top margin:"
+msgstr "Ymyl uchaf: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:8
+msgid "Left margin:"
+msgstr "Ymyl chwith: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:9
+msgid "Right margin:"
+msgstr "Ymyl de: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:11
+msgid "Bottom margin:"
+msgstr "Ymyl gwaelod: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:15
+msgid "_Horizontally"
+msgstr "Llorweddol"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:16
+msgid "_Vertically"
+msgstr "Fertigol"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:17
+msgid "Portrait"
+msgstr "Portread"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:19
+msgid "Landscape"
+msgstr "Tirlun"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:31
+msgid "Scale"
+msgstr "Graddfa"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:34
+msgid "Configure"
+msgstr "Ffurfweddu"
+
+# from: Firefox
+#: ../src/dialogs/print.ui.h:46
+msgid "_Black and white"
+msgstr "Du a gwyn"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:50
+msgid "Co_mments:"
+msgstr "Nodiadau:"
+
+# from: LibreOffice
+#: ../src/dialogs/quit.ui.h:6
+msgid "_Discard All"
+msgstr "Dileu'r Cyfan"
+
+# from: GTK 3
+#: ../src/dialogs/quit.ui.h:12
+msgid "Save"
+msgstr "Cadw"
+
+# from: LibreOffice
+#: ../src/dialogs/quit.ui.h:15 ../src/dialogs/recent.ui.h:5
+msgid "Document"
+msgstr "Dogfen"
+
+# from: KDE KIO
+#: ../src/dialogs/scenario-add.ui.h:4
+msgid "Comment:"
+msgstr "Sylwad:"
+
+# from: LibreOffice
+#: ../src/dialogs/scenario-manager.ui.h:3
+msgid "Show"
+msgstr "Dangos"
+
+# from: KDE Frameworks
+#: ../src/dialogs/scenario-manager.ui.h:8 ../src/dialogs/workbook-attr.ui.h:5
+msgid "View"
+msgstr "Golwg"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:9
+msgid "_Query"
+msgstr "Ymholiad"
+
+# from: GTK 3
+#: ../src/dialogs/search-replace.ui.h:12 ../src/dialogs/search.ui.h:1
+msgid "Search"
+msgstr "Chwilio"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:13
+msgid "_Search for"
+msgstr "Chwilio am"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:21
+msgid "Scope"
+msgstr "Cwmpas"
+
+# from: GTK 3
+#: ../src/dialogs/search-replace.ui.h:26
+msgid "Ra_nge"
+msgstr "Amrediad"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:36 ../src/dialogs/search.ui.h:23
+msgid "_Comments"
+msgstr "Sylwadau"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:41 ../src/dialogs/search.ui.h:40
+msgid "Re_gular expression"
+msgstr "Mynegiad rheolaidd"
+
+# from: GTK 3
+#: ../src/dialogs/search-replace.ui.h:52 ../src/dialogs/search.ui.h:43
+#: ../templates/autoformat/autoformat.General.advanced.xml.in.h:1
+msgid "Advanced"
+msgstr "Uwch"
+
+# from: LibreOffice
+#: ../src/dialogs/search.ui.h:6
+msgid "_Search for:"
+msgstr "Chwilio am:"
+
+# from: GTK 3
+#: ../src/dialogs/search.ui.h:15
+msgid "_Range"
+msgstr "Amrediad"
+
+# from: LibreOffice
+#: ../src/dialogs/search.ui.h:29
+msgid "Miscellaneous"
+msgstr "Amrywiol"
+
+# from: LibreOffice
+#: ../src/dialogs/search.ui.h:42
+msgid "_Number"
+msgstr "Rhif"
+
+# from: GTK 3
+#: ../src/dialogs/sheetobject-size.ui.h:9
+msgid "_Name:"
+msgstr "Enw:"
+
+# from: LibreOffice
+#: ../src/dialogs/sheet-compare.ui.h:1
+msgid "Compare"
+msgstr "Cymharu"
+
+# from: GTK 3
+#: ../src/dialogs/sheet-order.ui.h:2 ../src/wbc-gtk-actions.c:2098
+#: ../src/wbc-gtk-actions.c:2280
+msgid "_Insert"
+msgstr "Mewnosod"
+
+# from: LibreOffice
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:3
+msgctxt "sheetsize"
+msgid "Columns"
+msgstr "Colofnau"
+
+# from: LibreOffice
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:5
+msgctxt "sheetsize"
+msgid "Rows"
+msgstr "Rhesi"
+
+# from: LibreOffice
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:5
+msgctxt "shuffle"
+msgid "_Columns"
+msgstr "Colofnau"
+
+# from: LibreOffice
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:7
+msgctxt "shuffle"
+msgid "_Rows"
+msgstr "Rhesi"
+
+# from: LibreOffice
+#: ../src/dialogs/shuffle.ui.h:8
+msgid "_Area"
+msgstr "Ardal"
+
+# from: KDE KIO
+#: ../src/dialogs/so-button.ui.h:3 ../src/dialogs/so-checkbox.ui.h:3
+#: ../src/dialogs/so-frame.ui.h:2 ../src/dialogs/so-radiobutton.ui.h:3
+msgid "Label:"
+msgstr "Llabed:"
+
+# from: LibreOffice
+#: ../src/dialogs/so-list.ui.h:2
+msgid "_Link:"
+msgstr "Dolen:"
+
+# from: KDE KIO
+#: ../src/dialogs/so-list.ui.h:5
+msgid "_Content:"
+msgstr "Cynnwys:"
+
+# from: LibreOffice
+#: ../src/dialogs/solver.ui.h:14
+msgid "Parameters"
+msgstr "Paramedrau"
+
+# from: KDE KIO
+#: ../src/dialogs/solver.ui.h:23
+msgid "_Type:"
+msgstr "Math:"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:25
+msgid "Re_place"
+msgstr "Amnewid"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:40
+msgid "_Name: "
+msgstr "Enw:"
+
+# from: LibreOffice
+#: ../src/dialogs/so-scrollbar.ui.h:6
+msgid "Increment:"
+msgstr "Cynyddiad:"
+
+# from: LibreOffice
+#: ../src/dialogs/so-scrollbar.ui.h:7
+msgid "Page:"
+msgstr "Tudalen:"
+
+# from: LibreOffice
+#: ../src/dialogs/so-scrollbar.ui.h:8
+msgid "_Horizontal"
+msgstr "Llorweddol"
+
+# from: LibreOffice
+#: ../src/dialogs/so-scrollbar.ui.h:9
+msgid "_Vertical"
+msgstr "Fertigol"
+
+# from: LibreOffice
+#: ../src/dialogs/tabulate.ui.h:4
+msgid "Minimum"
+msgstr "Lleiafswm"
+
+# from: LibreOffice
+#: ../src/dialogs/tabulate.ui.h:5
+msgid "Maximum"
+msgstr "Uchafswm"
+
+# from: LibreOffice
+#: ../src/dialogs/tabulate.ui.h:11
+msgid "_Visual"
+msgstr "­Gweledol"
+
+# from: GTK 3
+#: ../src/dialogs/workbook-attr.ui.h:7
+msgid "Pa_ssword:"
+msgstr "Cyfrinair:"
+
+# from: LibreOffice
+#: ../src/func.c:1105
+msgid "Area"
+msgstr "Ardal"
+
+# from: LibreOffice
+#. Missing values will be NULL.
+#: ../src/func.c:1112
+msgid "Any"
+msgstr "Unrhyw"
+
+# from: LibreOffice
+#: ../src/gnm-graph-window.c:172
+msgid "100%"
+msgstr "100%"
+
+# from: LibreOffice
+#: ../src/gnm-graph-window.c:174
+msgid "150%"
+msgstr "150%"
+
+# from: LibreOffice
+#: ../src/gnm-graph-window.c:175
+msgid "200%"
+msgstr "200%"
+
+# from: GTK 3
+#. xgettext: If possible try to use the same mnemonic for
+#. * Advanced and Simple
+#: ../src/gui-file.c:208 ../src/gui-file.c:338
+msgid "Advanc_ed"
+msgstr "Uwch"
+
+# from: GTK 3
+#: ../src/gui-file.c:211
+msgid "Simpl_e"
+msgstr "Syml"
+
+# from: KDE KIO
+#: ../src/gui-file.c:365 ../src/gui-file.c:582
+msgid "All Files"
+msgstr "Holl Ffeiliau"
+
+# from: LibreOffice
+#: ../src/gui-file.c:378 ../src/gui-file.c:587
+msgid "Spreadsheets"
+msgstr "Taenlenni"
+
+# from: KDE KIO
+#: ../src/gui-file.c:402 ../src/gui-file.c:611
+msgid "File _type:"
+msgstr "Math ffeil:"
+
+# from: LibreOffice
+#: ../src/gui-file.c:649 ../src/gui-file.c:666
+msgid "Untitled"
+msgstr "Dideitl"
+
+# from: LibreOffice
+#: ../src/gui-file.c:783
+msgid "Overwrite"
+msgstr "Trosysgrifo"
+
+# from: GTK 3
+#: ../src/gui-util.c:1058
+msgid "Question"
+msgstr "Cwestiwn"
+
+# from: GTK 3
+#: ../src/gui-util.c:1063
+msgid "Warning"
+msgstr "Rhybudd"
+
+# from: GTK 3
+#: ../src/gui-util.h:150
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "Agor"
+
+# from: GTK 3
+#: ../src/gui-util.h:153
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "Cadw"
+
+# from: GTK 3
+#: ../src/gui-util.h:156
+msgctxt "Stock label"
+msgid "Save _As"
+msgstr "Cadw Fel"
+
+# from: GTK 3
+#: ../src/gui-util.h:159
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "Diddymu"
+
+# from: GTK 3
+#: ../src/gui-util.h:162
+msgctxt "Stock label"
+msgid "_OK"
+msgstr "Iawn"
+
+# from: GTK 3
+#: ../src/item-bar.c:858
+msgid "Width:"
+msgstr "Lled:"
+
+# from: LibreOffice
+#: ../src/item-bar.c:858
+msgid "Height"
+msgstr "Uchder"
+
+# from: KDE Frameworks
+#: ../src/item-cursor.c:819
+msgid "_Move"
+msgstr "Symud"
+
+# from: GTK 3
+#: ../src/item-cursor.c:822 ../src/sheet-control-gui.c:2247
+#: ../src/sheet-object.c:258 ../src/sheet-object.c:277
+#: ../src/wbc-gtk-actions.c:2080
+msgid "_Copy"
+msgstr "Copïo"
+
+# from: GTK 3
+#: ../src/item-cursor.c:843
+msgid "C_ancel"
+msgstr "Diddymu"
+
+# from: LibreOffice
+#: ../src/print-info.c:638
+msgid "File Name"
+msgstr "Enw Ffeil"
+
+# from: LibreOffice
+#: ../src/print-info.c:666 ../src/widgets/gnm-fontbutton.c:464
+msgid "Title"
+msgstr "Teitl"
+
+# from: LibreOffice
+#: ../src/print.c:1518
+msgid "Current _selection only"
+msgstr "Dewis presennol yn unig"
+
+# from: LibreOffice
+#: ../src/print.c:1533
+msgid "from:"
+msgstr "oddi wrth:"
+
+# from: GTK 3
+#: ../src/print.c:1891
+msgid "Print to File"
+msgstr "Argraffu i Ffeil"
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2245 ../src/sheet-object.c:276
+#: ../src/wbc-gtk-actions.c:2256
+msgid "Cu_t"
+msgstr "Torri"
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2249 ../src/wbc-gtk-actions.c:2263
+msgid "_Paste"
+msgstr "Gludo"
+
+# from: LibreOffice
+#: ../src/sheet-control-gui.c:2251
+msgid "Paste _Special"
+msgstr "Gludo Arbennig"
+
+# from: LibreOffice
+#: ../src/sheet-control-gui.c:2286
+msgid "Edit Co_mment..."
+msgstr "Golygu Sylw..."
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2319
+msgid "Up"
+msgstr "Fyny"
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2322
+msgid "Down"
+msgstr "Lawr"
+
+# from: KDE KIO
+#: ../src/sheet-control-gui.c:2347 ../src/sheet-control-gui.c:2355
+#: ../src/wbc-gtk-actions.c:2825 ../src/wbc-gtk-actions.c:2859
+msgid "_Hide"
+msgstr "%Cuddio"
+
+# from: GTK 3
+#: ../src/sheet-object.c:278 ../src/wbc-gtk-actions.c:2066
+msgid "_Delete"
+msgstr "Dileu"
+
+# from: GTK 3
+#: ../src/sheet-object.c:280 ../src/wbc-gtk-actions.c:2029
+msgid "Print"
+msgstr "Argraffu"
+
+# from: LibreOffice
+#: ../src/sheet-object-component.c:191
+msgid "Save as"
+msgstr "Cadw fel"
+
+# from: KDE KIO
+#: ../src/sheet-object-graph.c:399
+msgid "Open in _New Window"
+msgstr "Agor yn Ffenestr Newydd"
+
+# from: LibreOffice
+#. Translators: Series as "Columns"
+#: ../src/sheet-object-graph.c:769
+msgctxt "graph"
+msgid "Columns"
+msgstr "Colofnau"
+
+# from: LibreOffice
+#. Translators: Series as "Rows"
+#: ../src/sheet-object-graph.c:771
+msgctxt "graph"
+msgid "Rows"
+msgstr "Rhesi"
+
+# from: LibreOffice
+#: ../src/sheet-object-widget.c:402 ../src/wbc-gtk-actions.c:3319
+msgid "Frame"
+msgstr "Ffrâm"
+
+# from: LibreOffice
+#: ../src/sheet-object-widget.c:898 ../src/wbc-gtk-actions.c:3385
+#: ../templates/autoformat/autoformat.3D.button.xml.in.h:1
+msgid "Button"
+msgstr "Botwm"
+
+# from: GTK 3
+#: ../src/sheet-view.c:419
+msgid "Copy"
+msgstr "Copïo"
+
+# from: GTK 3
+#: ../src/sheet-view.c:444 ../src/sheet-view.c:447
+msgid "Cut"
+msgstr "Torri"
+
+# from: LibreOffice
+#: ../src/sheet.c:5365
+msgid "Insert Columns"
+msgstr "Mewnosod Colofnau"
+
+# from: LibreOffice
+#: ../src/sheet.c:5401
+msgid "Insert Rows"
+msgstr "Mewnosod Rhesi"
+
+# from: LibreOffice
+#: ../src/sheet.c:5419
+msgid "Delete Rows"
+msgstr "Dileu Rhesi"
+
+# from: LibreOffice
+#: ../src/tools/analysis-tools.c:4058
+msgid "Point"
+msgstr "Pwynt"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1163
+msgid "Timeout"
+msgstr "Terfyn amser"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1657
+msgid "Target"
+msgstr "Targed"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1661
+msgid "Status"
+msgstr "Statws"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1674
+msgid "Minimize"
+msgstr "Lleihau"
+
+# from: GNOME Settings
+#: ../src/tools/gnm-solver.c:1677
+msgid "Maximize"
+msgstr "Ehangu"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1747
+msgid "Condition"
+msgstr "Amod"
+
+# from: LibreOffice
+#: ../src/tools/simulation.c:249
+msgid "Mode"
+msgstr "Modd"
+
+# from: GTK 3
+#: ../src/tools/simulation.c:254
+msgid "Range"
+msgstr "Amrediad"
+
+# from: LibreOffice
+#: ../src/tools/simulation.c:255 ../src/wbc-gtk.c:4061
+msgid "Count"
+msgstr "Cyfrif"
+
+# from: Firefox
+#: ../src/tools/simulation.c:340
+msgid "Report"
+msgstr "Adrodd"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:1243
+msgid "Sort"
+msgstr "Trefnu"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:1660
+msgid "Format as Number"
+msgstr "Fformatio fel Rhif"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:1677
+msgid "Format as Currency"
+msgstr "Fformatio fel Arian"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:1691 ../src/wbc-gtk-actions.c:1698
+msgid "Format as Percentage"
+msgstr "Fformatio fel Canran"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:1971
+msgid "_File"
+msgstr "Ffeil"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:1976
+msgid "New From Template"
+msgstr "Newydd o Dempled"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:1980
+msgid "_New"
+msgstr "Newydd"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:2017
+msgid "Page Set_up..."
+msgstr "Gosodiad Tudalen…"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2023
+msgid "Print Pre_view"
+msgstr "Rhagolwg Argraffu"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2024
+msgid "Print preview"
+msgstr "Rhagolwg argraffu"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2044
+msgid "_Close"
+msgstr "Cau"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2051
+msgid "_Quit"
+msgstr "Gadael"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2058
+msgid "_Edit"
+msgstr "Golygu"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2062
+msgid "C_lear"
+msgstr "Clirio"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2069
+msgid "_Modify"
+msgstr "Newid"
+
+# from: GNOME Settings
+#: ../src/wbc-gtk-actions.c:2075
+msgid "_Select"
+msgstr "Dewis"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2088
+msgid "_View"
+msgstr "Golwg"
+
+# from: GNOME Settings
+#: ../src/wbc-gtk-actions.c:2091
+msgid "_Windows"
+msgstr "Ffenestri"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:2094
+msgid "_Toolbars"
+msgstr "Barrau Offer"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2102
+msgid "_Object"
+msgstr "Gwrthrych"
+
+# from: KDE KIO
+#: ../src/wbc-gtk-actions.c:2105
+msgid "S_pecial"
+msgstr "Arbennig"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2119
+msgid "F_ormat"
+msgstr "Fformat"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2125
+msgid "_Text"
+msgstr "Testun"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2128 ../src/wbc-gtk-actions.c:3646
+msgid "_Underline"
+msgstr "Tanlinellu"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2131
+msgid "C_olumn"
+msgstr "Colofn"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2141
+msgid "_Tools"
+msgstr "Offer"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2188
+msgid "_Data"
+msgstr "Data"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2191
+msgid "_Filter"
+msgstr "Hidl"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2194
+msgid "F_ill"
+msgstr "Llenwi"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2213
+msgid "_Help"
+msgstr "Cymorth"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2218 ../src/wbc-gtk-actions.c:2414
+msgid "_Contents"
+msgstr "Cynnwys"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2225
+msgid "_Functions"
+msgstr "Swyddogaethau"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2246
+msgid "_About"
+msgstr "Ynghylch"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2301
+msgid "_Remove"
+msgstr "Tynnu"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2306
+msgid "Re_name..."
+msgstr "Ailenwi..."
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:2343
+msgid "F_ull Screen"
+msgstr "Sgrin Lawn"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2446 ../src/wbc-gtk-actions.c:2685
+msgid "_Rows"
+msgstr "Rhesi"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2453 ../src/wbc-gtk-actions.c:2678
+msgid "_Columns"
+msgstr "Colofnau"
+
+# from: Debian apt
+#: ../src/wbc-gtk-actions.c:2510
+msgid "_Depends"
+msgstr "Dibynnu"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2571
+msgid "Repeat"
+msgstr "Ailadrodd"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2607
+msgid "S_earch..."
+msgstr "Chwilio..."
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2629
+msgid "Preferences..."
+msgstr "Dewisiadau..."
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2648
+msgid "Zoom _In"
+msgstr "Chwyddo"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2655
+msgid "Zoom _Out"
+msgstr "Crebachu"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2698
+msgid "_New..."
+msgstr "Newydd..."
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2704
+msgid "_From File..."
+msgstr "O Ffeil..."
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2786
+msgid "_Format..."
+msgstr "Fformat..."
+
+# from: KDE KIO
+#: ../src/wbc-gtk-actions.c:2923
+msgid "_Add..."
+msgstr "Ychwanegu..."
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3278
+msgid "_Refresh"
+msgstr "Diweddaru"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3291 ../src/wbc-gtk.c:4057
+#: ../src/workbook-view.c:855
+msgid "Sum"
+msgstr "Swm"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3331
+msgid "Scrollbar"
+msgstr "Bar sgrolio"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3349
+#: ../templates/autoformat/autoformat.3D.list.xml.in.h:1
+msgid "List"
+msgstr "Rhestr"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3355
+msgid "Combo Box"
+msgstr "Blwch Cyfun"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3367
+msgid "Arrow"
+msgstr "Saeth"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3373
+msgid "Rectangle"
+msgstr "Petryal"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3379
+msgid "Ellipse"
+msgstr "Elips"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3423
+msgid "Currency"
+msgstr "Arian"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3442
+msgid "Scientific"
+msgstr "Gwyddonol"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3578
+msgid "_Center"
+msgstr "Canoli"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3608
+msgid "Align _Top"
+msgstr "Alinio'r Brig"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3609
+msgid "Align Top"
+msgstr "Alinio'r Brig"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3620
+msgid "Align _Bottom"
+msgstr "Alinio'r Gwaelod"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3621
+msgid "Align Bottom"
+msgstr "Alinio'r Gwaelod"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3630
+msgid "_Bold"
+msgstr "Bras"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3638
+msgid "_Italic"
+msgstr "Italig"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3675
+msgid "_Strikethrough"
+msgstr "Taro drwodd"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3683
+msgid "Su_perscript"
+msgstr "Uwchysgrif"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3685
+msgid "Superscript"
+msgstr "Uwchysgrif"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3691
+msgid "Subscrip_t"
+msgstr "Isysgrif"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3693
+msgid "Subscript"
+msgstr "Isysgrif"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3740 ../src/wbc-gtk-actions.c:3741
+msgid "Horizontal Alignment"
+msgstr "Alinio Llorweddol"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3751 ../src/wbc-gtk-actions.c:3752
+msgid "Vertical Alignment"
+msgstr "Aliniad Fertigol"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3969 ../src/wbc-gtk-actions.c:3970
+msgid "Borders"
+msgstr "Borderi"
+
+# from: GNOME Settings
+#: ../src/wbc-gtk-actions.c:4125
+msgid "_Zoom"
+msgstr "Chwyddo"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:519
+msgid "Remove"
+msgstr "Tynnu"
+
+# from: KDE KIO
+#: ../src/wbc-gtk.c:520
+msgid "Rename"
+msgstr "Ail-enwi"
+
+# from: GNOME Settings
+#: ../src/wbc-gtk.c:522
+msgid "Select"
+msgstr "Dewis"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:1744
+msgid "_Redo"
+msgstr "Ail-wneud"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:1745
+msgid "_Undo"
+msgstr "Dadwneud"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:1790
+msgid "Discard"
+msgstr "Hepgor"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:2909 ../src/wbc-gtk.c:2916
+msgid "_Discard"
+msgstr "Hepgor"
+
+# from: LibreOffice
+#: ../src/wbc-gtk.c:2914 ../src/wbc-gtk.c:2929
+msgid "_Accept"
+msgstr "Derbyn"
+
+# from: KDE KIO
+#: ../src/wbc-gtk.c:3618
+msgid "Hide"
+msgstr "%Cuddio"
+
+# from: LibreOffice
+#: ../src/wbc-gtk.c:3684
+msgid "Standard Toolbar"
+msgstr "Bar Offer Safonol"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:372 ../src/widgets/gnm-fontbutton.c:482
+msgid "Sans 12"
+msgstr "Sans 12"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:466 ../src/widgets/gnm-fontbutton.c:593
+msgid "Pick a Font"
+msgstr "Dewiswch Ffont"
+
+# from: LibreOffice
+#: ../src/widgets/gnm-text-view.c:325
+msgid "Light"
+msgstr "Golau"
+
+# from: GTK 3
+#: ../src/widgets/gnm-text-view.c:327
+msgid "Medium"
+msgstr "Canolig"
+
+# from: LibreOffice
+#: ../src/widgets/gnm-text-view.c:328
+msgid "Semibold"
+msgstr "Hanner Trwm"
+
+# from: GTK 3
+#: ../src/workbook-cmd-format.c:96
+msgid "Increase Indent"
+msgstr "Cynyddu Mewnoliad"
+
+# from: GTK 3
+#: ../src/workbook-cmd-format.c:113
+msgid "Decrease Indent"
+msgstr "Lleihau Mewnoliad"
+
+# from: GNOME Settings
+#: ../src/workbook-control.c:360
+msgid "Address"
+msgstr "Cyfeiriad"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Classical.simple.xml.in.h:1
+#: ../templates/autoformat/autoformat.Financial.basic.xml.in.h:1
+#: ../templates/autoformat/autoformat.List.simple.xml.in.h:1
+msgid "Simple"
+msgstr "Syml"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.Colourful.black.xml.in.h:1
+msgid "Black"
+msgstr "Du"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.Colourful.blue.xml.in.h:1
+msgid "Blue"
+msgstr "Glas"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.Colourful.orange.xml.in.h:1
+msgid "Orange"
+msgstr "Oren"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.Financial.modern.xml.in.h:1
+msgid "Modern"
+msgstr "Modern"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.Financial.purple.xml.in.h:1
+msgid "Purple"
+msgstr "Porffor"
+
+# from: GNOME Settings
+#: ../templates/autoformat/autoformat.General.basic.xml.in.h:1
+#: ../templates/autoformat/autoformat.List.basic.xml.in.h:1
+msgid "Basic"
+msgstr "Sylfaenol"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.General.empty.xml.in.h:1
+msgid "Empty"
+msgstr "Gwag"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.General.table.xml.in.h:1
+msgid "Table"
+msgstr "Tabl"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.List.green.xml.in.h:1
+msgid "Green"
+msgstr "Gwyrdd"

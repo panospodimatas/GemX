@@ -1,0 +1,1792 @@
+# gnumeric in ro: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+# from: GTK 3
+#: ../gnumeric.desktop.in.h:2
+msgid "Spreadsheet"
+msgstr "Foaie de calcul"
+
+# from: Geany
+#: ../plugins/excel/ms-excel-util.c:698
+#: ../plugins/openoffice/openoffice-read.c:6197 ../src/print-info.c:674
+msgid "TAB"
+msgstr "TAB"
+
+# from: GLib
+#: ../plugins/excel/ms-excel-util.c:704
+#: ../plugins/openoffice/openoffice-read.c:6275
+#: ../plugins/openoffice/openoffice-read.c:6280 ../src/print-info.c:680
+msgid "PATH"
+msgstr "CALE"
+
+# from: Xfce thunar
+#: ../plugins/excelplugins/excelplugins.c:614
+#: ../src/widgets/gnm-expr-entry.c:883
+msgid "%s: %s"
+msgstr "%s: %s"
+
+# from: LibreOffice
+#: ../plugins/fn-complex/plugin.xml.in.h:3
+msgid "Complex"
+msgstr "Complex"
+
+# from: LibreOffice
+#: ../plugins/fn-derivatives/plugin.xml.in.h:3
+#: ../plugins/fn-financial/plugin.xml.in.h:3
+#: ../plugins/sample_datasource/plugin.xml.in.h:3
+msgid "Finance"
+msgstr "Finanțe"
+
+# from: GNOME Settings
+#: ../plugins/fn-info/functions.c:1409
+msgid "Manual"
+msgstr "Manual"
+
+# from: GTK 3
+#: ../plugins/fn-info/plugin.xml.in.h:3 ../src/gui-util.c:1053
+msgid "Information"
+msgstr "Informații"
+
+# from: GTK 3
+#: ../plugins/fn-r/plugin.xml.in.h:3 ../plugins/fn-stat/plugin.xml.in.h:2
+#: ../src/dialogs/dialog-doc-metadata.c:2228
+#: ../src/dialogs/descriptive-stats.ui.h:20
+#: ../src/dialogs/doc-meta-data.ui.h:42
+msgid "Statistics"
+msgstr "Statistici"
+
+# from: LibreOffice
+#: ../plugins/openoffice/openoffice-read.c:2429
+#: ../plugins/openoffice/openoffice-write.c:5248
+#: ../plugins/openoffice/openoffice-write.c:5260 ../src/ssgrep.c:352
+msgid "cell"
+msgstr "celulă"
+
+# from: Geany
+#: ../plugins/python-loader/py-console.c:213
+msgid "C_ommand:"
+msgstr "Comandă:"
+
+# from: GTK 3
+#: ../schemas/org.gnome.gnumeric.dialogs.gschema.xml.in.in.h:88
+msgid "Paper"
+msgstr "Hârtie"
+
+# from: LibreOffice
+#: ../schemas/org.gnome.gnumeric.dialogs.gschema.xml.in.in.h:90
+msgid "Paper orientation"
+msgstr "Orientarea hârtiei"
+
+# from: Xfce xfce4-panel
+#: ../src/commands.c:2158 ../src/dialogs/dialog-preferences.c:1224
+msgid "Sorting"
+msgstr "Se sortează"
+
+# from: Geany
+#: ../src/dialogs/dialog-about.c:60
+msgid "Features"
+msgstr "Funcții"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-analysis-tool-kaplan-meier.c:541
+msgid "From"
+msgstr "De la"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-analysis-tool-kaplan-meier.c:553
+msgid "To"
+msgstr "La"
+
+# from: GLib
+#: ../src/dialogs/dialog-autoformat.c:68
+msgid "Mar"
+msgstr "Mar"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-autoformat.c:68 ../src/dialogs/dialog-autoformat.c:72
+#: ../src/tools/analysis-anova.c:558
+#: ../src/tools/analysis-wilcoxon-mann-whitney.c:144
+msgid "Total"
+msgstr "Total"
+
+# from: GTK 3
+#. xgettext: This refers to a "none underline"
+#: ../src/dialogs/dialog-cell-format.c:71
+#: ../src/dialogs/dialog-cell-format.c:867
+msgctxt "underline"
+msgid "None"
+msgstr "Niciunul"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:72
+#: ../src/dialogs/dialog-cell-format.c:868
+msgctxt "underline"
+msgid "Single"
+msgstr "Simplu"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/dialog-cell-format.c:73
+#: ../src/dialogs/dialog-cell-format.c:869
+msgctxt "underline"
+msgid "Double"
+msgstr "Double"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:1726 ../src/dialogs/data-slicer.ui.h:2
+msgid "Source"
+msgstr "Sursă"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-cell-format.c:1747
+#: ../src/dialogs/doc-meta-data.ui.h:34 ../src/dialogs/so-radiobutton.ui.h:4
+msgid "Value:"
+msgstr "Valoare:"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-cell-sort.c:144
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-sort.c:1007
+msgid "Header"
+msgstr "Antet"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-data-slicer.c:140
+msgid "Filter"
+msgstr "Filtru"
+
+# from: LibreOffice
+#. end sub menu
+#. Row specific (Note some labels duplicate col labels)
+#: ../src/dialogs/dialog-data-slicer.c:141 ../src/sheet-control-gui.c:2352
+#: ../src/tools/analysis-tools.c:220 ../src/tools/analysis-tools.c:2896
+msgid "Row"
+msgstr "Rând"
+
+# from: LibreOffice
+#. end sub menu
+#. Column specific (Note some labels duplicate row labels)
+#: ../src/dialogs/dialog-data-slicer.c:142 ../src/sheet-control-gui.c:2344
+#: ../src/tools/analysis-tools.c:220 ../src/tools/analysis-tools.c:2897
+msgid "Column"
+msgstr "Coloană"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-data-slicer.c:143 ../src/dialogs/dialog-stf.ui.h:31
+msgid "Data"
+msgstr "Date"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-doc-metadata.c:711
+msgid "Unknown"
+msgstr "Necunoscut"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-doc-metadata.c:1879
+msgid "Date & Time"
+msgstr "Data și ora"
+
+# from: GTK 3
+#. IMPORTANT: OBEY THE ORDER 0 - 3 - 2 - 1
+#: ../src/dialogs/dialog-doc-metadata.c:2227
+#: ../src/dialogs/doc-meta-data.ui.h:14 ../src/dialogs/hf-config.ui.h:18
+msgid "File"
+msgstr "Fișier"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-doc-metadata.c:2229
+#: ../src/dialogs/doc-meta-data.ui.h:35
+msgid "Properties"
+msgstr "Proprietăți"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-password.c:59
+msgid "Password:"
+msgstr "Parolă:"
+
+# from: Geany
+#: ../src/dialogs/dialog-plugin-manager.c:267
+msgid "Select Directory"
+msgstr "Selectați dosar"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:273 ../src/gui-file.c:784
+msgid "Cancel"
+msgstr "Anulează"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:274
+msgid "Add"
+msgstr "Adaugă"
+
+# from: Geany
+#: ../src/dialogs/dialog-plugin-manager.c:686
+msgid "Active"
+msgstr "Activ"
+
+# from: GTK 3
+#. Translate these?
+#: ../src/dialogs/dialog-plugin-manager.c:714 ../src/ssconvert.c:97
+#: ../src/ssconvert.c:120 ../src/ssconvert.c:369
+msgid "ID"
+msgstr "ID"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-preferences.c:1161
+msgid "Correct _TWo INitial CApitals"
+msgstr "Corectează cuvintele care încep cu DOuă MAjuscule"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-preferences.c:1216
+msgid "Files"
+msgstr "Fișiere"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-preferences.c:1217
+msgid "Tools"
+msgstr "Unelte"
+
+# from: GNOME Shell
+#: ../src/dialogs/dialog-preferences.c:1219
+msgid "Windows"
+msgstr "Ferestre"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-preferences.c:1225
+msgid "Screen"
+msgstr "Ecran"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-printer-setup.c:791
+msgid "inches"
+msgstr "țoli"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-quit.c:115
+msgid "unknown"
+msgstr "necunoscut"
+
+# from: Firefox
+#: ../src/dialogs/dialog-random-generator.c:118
+msgid "Beta"
+msgstr "Beta"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-random-generator.c:130
+msgid "F"
+msgstr "V"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-random-generator.c:132
+msgid "Gamma"
+msgstr "Gamma"
+
+# from: GTK 3
+#.
+#. * xgettext: This is a time format for
+#. * g_date_time_format used in locales that use a
+#. * 24 hour clock.  You probably do not need to change
+#. * this.  The default will show things like "09:50"
+#. * and "21:50".
+#.
+#: ../src/dialogs/dialog-recent.c:205
+msgid "%H:%M"
+msgstr "%H:%M"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:205
+msgid "Font color"
+msgstr "Culoarea fontului"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:210 ../src/wbc-gtk-actions.c:3677
+msgid "Strikethrough"
+msgstr "Tăiat"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:212
+#: ../src/dialogs/dialog-sheet-compare.c:266
+msgid "Size"
+msgstr "Dimensiune"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:219
+msgid "Rotation"
+msgstr "Rotație"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:220 ../src/wbc-gtk-actions.c:2779
+msgid "Direction"
+msgstr "Direcție"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-sheet-compare.c:224
+msgid "Locked"
+msgstr "Blocat"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:225
+msgid "Hidden"
+msgstr "Ascuns"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:228
+msgid "Hyperlink"
+msgstr "Hyperlink (Hiperlegătură)"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:256
+msgid "Formatting"
+msgstr "Formatare"
+
+# from: Firefox
+#: ../src/dialogs/dialog-sheet-compare.c:272
+msgid "Added"
+msgstr "Adăugat"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:274
+msgid "Changed"
+msgstr "Modificat"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "Yes"
+msgstr "Da"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "No"
+msgstr "Nu"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:380
+#: ../src/dialogs/dialog-sheet-compare.c:395
+msgid "Center"
+msgstr "Centru"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:381
+msgid "Fill"
+msgstr "Umple"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:384
+#: ../src/dialogs/dialog-sheet-compare.c:397 ../src/wbc-gtk-actions.c:3705
+msgid "Distributed"
+msgstr "Distribuit"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:408
+#: ../src/dialogs/dialog-stf-export.ui.h:19 ../src/sheet-object-graph.c:767
+msgid "Auto"
+msgstr "Automat"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:526
+msgid "Unavailable"
+msgstr "Indisponibil"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:721
+#: ../src/dialogs/search-replace.ui.h:6
+msgid "Location"
+msgstr "Locație"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:740
+msgid "New"
+msgstr "Nou"
+
+# from: GTK 3
+#. xgettext : "Lock" is short for locked.  Keep this short.
+#: ../src/dialogs/dialog-sheet-order.c:706
+msgid "Lock"
+msgstr "Blochează"
+
+# from: LibreOffice
+#. Translators: Table header for column with number of "Rows"
+#: ../src/dialogs/dialog-sheet-order.c:742
+msgctxt "sheetlist"
+msgid "Rows"
+msgstr "Rânduri"
+
+# from: Xfce thunar
+#: ../src/dialogs/dialog-sheet-order.c:773
+msgid "New Name"
+msgstr "Nume nou"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-order.c:1496
+#: ../src/dialogs/dialog-sheet-order.c:1507
+msgid "Default"
+msgstr "Implicit"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-solver.c:552 ../src/tools/gnm-solver.c:1688
+msgid "Optimal"
+msgstr "Optim"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:590
+msgid "Ready"
+msgstr "Pregătită"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-solver.c:593
+msgid "Preparing"
+msgstr "Se pregătește"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:603
+msgid "Done"
+msgstr "Gata"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-solver.c:607 ../src/gui-util.c:1068
+msgid "Error"
+msgstr "Eroare"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:610
+msgid "Cancelled"
+msgstr "Anulată"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf-export.c:588
+msgid "Export"
+msgstr "Exportă"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-main-page.c:396
+msgid "Text"
+msgstr "Text"
+
+# from: LibreOffice
+#. Group by Columns
+#: ../src/dialogs/anova-one.ui.h:5 ../src/dialogs/chi-squared.ui.h:5
+#: ../src/dialogs/correlation.ui.h:6 ../src/dialogs/covariance.ui.h:6
+#: ../src/dialogs/descriptive-stats.ui.h:6
+#: ../src/dialogs/fourier-analysis.ui.h:5 ../src/dialogs/frequency.ui.h:6
+#: ../src/dialogs/histogram.ui.h:6 ../src/dialogs/normality-tests.ui.h:6
+#: ../src/dialogs/one-mean-test.ui.h:5
+#: ../src/dialogs/principal-components.ui.h:6 ../src/dialogs/rank.ui.h:6
+#: ../src/dialogs/sampling.ui.h:6 ../src/dialogs/sign-test.ui.h:5
+msgctxt "groupby"
+msgid "_Columns"
+msgstr "Coloane"
+
+# from: LibreOffice
+#. Group by Rows
+#: ../src/dialogs/anova-one.ui.h:7 ../src/dialogs/chi-squared.ui.h:7
+#: ../src/dialogs/correlation.ui.h:8 ../src/dialogs/covariance.ui.h:8
+#: ../src/dialogs/descriptive-stats.ui.h:8 ../src/dialogs/exp-smoothing.ui.h:7
+#: ../src/dialogs/fourier-analysis.ui.h:7 ../src/dialogs/frequency.ui.h:8
+#: ../src/dialogs/histogram.ui.h:8 ../src/dialogs/moving-averages.ui.h:7
+#: ../src/dialogs/normality-tests.ui.h:8 ../src/dialogs/one-mean-test.ui.h:7
+#: ../src/dialogs/principal-components.ui.h:8 ../src/dialogs/rank.ui.h:8
+#: ../src/dialogs/sampling.ui.h:8 ../src/dialogs/sign-test.ui.h:7
+msgctxt "groupby"
+msgid "_Rows"
+msgstr "Rânduri"
+
+# from: LibreOffice
+#: ../src/dialogs/autofilter-expression.ui.h:4
+msgid "_Or"
+msgstr "Sau"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/autofilter-top10.ui.h:5
+msgid "Items"
+msgstr "Elemente"
+
+# from: LibreOffice
+#: ../src/dialogs/autoformat.ui.h:2
+msgid "C_ategory:"
+msgstr "Categorie:"
+
+# from: Geany
+#: ../src/dialogs/autoformat.ui.h:3
+msgid "_Settings"
+msgstr "Setări"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:16
+msgid "Name:"
+msgstr "Nume:"
+
+# from: LibreOffice
+#: ../src/dialogs/autoformat.ui.h:17 ../src/dialogs/doc-meta-data.ui.h:17
+msgid "Author:"
+msgstr "Autor: "
+
+# from: LibreOffice
+#: ../src/dialogs/autoformat.ui.h:18 ../src/dialogs/doc-meta-data.ui.h:20
+#: ../src/dialogs/function-select.ui.h:3
+msgid "Category:"
+msgstr "Categorie:"
+
+# from: Xfce thunar
+#: ../src/dialogs/autoformat.ui.h:19
+msgid "Description:"
+msgstr "Descriere:"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/cell-format-cond.ui.h:2
+msgid "E_xpand"
+msgstr "Extindere"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:3
+msgid "Condition:"
+msgstr "Condiție:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:13
+msgid "_Edit Style"
+msgstr "Editare stil"
+
+# from: GNOME Settings
+#: ../src/dialogs/cell-format.ui.h:3
+msgid "Numbers"
+msgstr "Numere"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:22
+msgid "_Indent:"
+msgstr "Indentarea:"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:24
+msgid "Ce_nter"
+msgstr "Centru"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:28
+msgid "D_istributed"
+msgstr "Distribuit"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:33
+msgid "_Distributed"
+msgstr "Distribuit"
+
+# from: GTK 3
+#. Cell border
+#: ../src/dialogs/cell-format.ui.h:47
+msgctxt "border"
+msgid "None"
+msgstr "Niciunul"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:53
+msgid "Style:"
+msgstr "Stil:"
+
+# from: GTK 3
+#. Cell border line
+#: ../src/dialogs/cell-format.ui.h:55
+msgctxt "line"
+msgid "None"
+msgstr "Niciunul"
+
+# from: Xfce xfdesktop
+#: ../src/dialogs/cell-format.ui.h:56
+msgid "C_olor:"
+msgstr "Culoare:"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/cell-format.ui.h:58
+msgid "<b>Background</b>"
+msgstr "<b>Fundal:</b>"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:91
+msgid "_Lock"
+msgstr "Blochează"
+
+# from: GNOME Shell
+#: ../src/dialogs/cell-format.ui.h:92
+msgid "Hi_de"
+msgstr "Ascunde"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:98
+msgid "Con_dition:"
+msgstr "Condiție:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:102
+msgid "Ac_tion:"
+msgstr "Acțiune: "
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/cell-format.ui.h:103
+msgid "Titl_e:"
+msgstr "Titlu:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:104
+msgid "_Message:"
+msgstr "Mesaj:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-sort.ui.h:4
+msgid "Locale:"
+msgstr "Regionale:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-sort.ui.h:9 ../src/dialogs/so-scrollbar.ui.h:3
+msgid "Direction:"
+msgstr "Direcție:"
+
+# from: Geany
+#: ../src/dialogs/cell-sort.ui.h:10
+msgid "Range:"
+msgstr "Interval:"
+
+# from: LibreOffice
+#. Group Columns
+#: ../src/dialogs/colrow.ui.h:3
+msgctxt "group"
+msgid "_Columns"
+msgstr "Coloane"
+
+# from: LibreOffice
+#. Group Rows
+#: ../src/dialogs/colrow.ui.h:5
+msgctxt "group"
+msgid "_Rows"
+msgstr "Rânduri"
+
+# from: Firefox
+#: ../src/dialogs/col-width.ui.h:4 ../src/dialogs/row-height.ui.h:4
+#: ../src/dialogs/sheetobject-size.ui.h:15
+msgid "x"
+msgstr "x"
+
+# from: Geany
+#: ../src/dialogs/data-slicer.ui.h:3
+msgid "_Format"
+msgstr "Format"
+
+# from: GTK 3
+#: ../src/dialogs/data-slicer.ui.h:6
+msgid "_Layout"
+msgstr "Aspect"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:7
+msgid "Space"
+msgstr "Bara de spațiu"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:8
+msgid "Tab"
+msgstr "Tab"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:18
+msgid "Escape"
+msgstr "Escape"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf-export.ui.h:21
+msgid "Preserve"
+msgstr "Păstrează"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.ui.h:39
+msgid "_Locale"
+msgstr "Localizare"
+
+# from: Xfce thunar
+#: ../src/dialogs/dialog-stf-export.ui.h:41
+msgid "_Format:"
+msgstr "Format:"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:9
+msgid "F_inish"
+msgstr "Finalizează"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf.ui.h:14
+msgid "_Unix (LF)"
+msgstr "Unix (LF)"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf.ui.h:32
+msgid "Main"
+msgstr "Principal"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:35
+msgid "_Space"
+msgstr "Bara de spațiu"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:36
+msgid "_Tab"
+msgstr "Tab"
+
+# from: LibreOffice
+#. Columns in imported text
+#: ../src/dialogs/dialog-stf.ui.h:56
+msgctxt "import"
+msgid "Columns"
+msgstr "Coloane"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf.ui.h:57
+msgid "Fixed"
+msgstr "Fixat"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/doc-meta-data.ui.h:15
+msgid "Title:"
+msgstr "Titlu:"
+
+# from: LibreOffice
+#: ../src/dialogs/doc-meta-data.ui.h:16
+msgid "Subject:"
+msgstr "Subiect:"
+
+# from: Geany
+#: ../src/dialogs/doc-meta-data.ui.h:19
+msgid "Company:"
+msgstr "Companie:"
+
+# from: LibreOffice
+#: ../src/dialogs/doc-meta-data.ui.h:21
+msgid "Comments:"
+msgstr "Note:"
+
+# from: GTK 3
+#: ../src/dialogs/doc-meta-data.ui.h:32
+msgid "Name: "
+msgstr "Nume:"
+
+# from: GTK 3
+#: ../src/dialogs/doc-meta-data.ui.h:33
+msgid "Type: "
+msgstr "Tip:"
+
+# from: GNOME Settings
+#: ../src/dialogs/doc-meta-data.ui.h:44
+msgid "A_utomatic"
+msgstr "Automat"
+
+# from: GNOME Settings
+#: ../src/dialogs/doc-meta-data.ui.h:45
+msgid "_Manual"
+msgstr "Manual"
+
+# from: LibreOffice
+#. Group by Columns
+#: ../src/dialogs/exp-smoothing.ui.h:5 ../src/dialogs/moving-averages.ui.h:5
+msgctxt "groupby"
+msgid "C_olumns"
+msgstr "Coloane"
+
+# from: Firefox
+#: ../src/dialogs/exp-smoothing.ui.h:22 ../src/dialogs/moving-averages.ui.h:22
+msgid "n"
+msgstr "n"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:4 ../src/wbc-gtk-actions.c:2491
+msgid "_Column"
+msgstr "Coloană"
+
+# from: GTK 3
+#: ../src/dialogs/fill-series.ui.h:5
+msgid "Type:"
+msgstr "Tip:"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:6
+msgid "_Linear"
+msgstr "Liniar"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:9
+msgid "_Start value:"
+msgstr "Valoarea de început:"
+
+# from: GNOME Settings
+#: ../src/dialogs/fill-series.ui.h:14
+msgid "D_ay"
+msgstr "Zi"
+
+# from: GNOME Settings
+#: ../src/dialogs/fill-series.ui.h:16
+msgid "_Month"
+msgstr "Lună"
+
+# from: GNOME Settings
+#: ../src/dialogs/fill-series.ui.h:17
+msgid "_Year"
+msgstr "An"
+
+# from: GNOME Settings
+#: ../src/dialogs/frequency.ui.h:10 ../src/dialogs/histogram.ui.h:10
+#: ../src/dialogs/kaplan-meier.ui.h:7 ../src/dialogs/mean-tests.ui.h:5
+#: ../src/dialogs/regression.ui.h:8 ../src/dialogs/sampling.ui.h:10
+#: ../src/dialogs/sign-test-two.ui.h:5
+msgid "_Input"
+msgstr "Intrare"
+
+# from: LibreOffice
+#: ../src/dialogs/frequency.ui.h:15
+msgid "C_ategories"
+msgstr "Categorii"
+
+# from: GNOME Settings
+#: ../src/dialogs/frequency.ui.h:22 ../src/dialogs/histogram.ui.h:35
+#: ../src/dialogs/kaplan-meier.ui.h:17 ../src/dialogs/mean-tests.ui.h:23
+#: ../src/dialogs/regression.ui.h:14 ../src/dialogs/sampling.ui.h:24
+#: ../src/dialogs/sign-test-two.ui.h:12
+msgid "_Output"
+msgstr "Ieșire"
+
+# from: LibreOffice
+#: ../src/dialogs/goto.ui.h:3
+msgid "Columns:"
+msgstr "Coloane:"
+
+# from: GTK 3
+#: ../src/dialogs/hf-config.ui.h:14
+msgid "Pages"
+msgstr "Pagini"
+
+# from: GTK 3
+#: ../src/dialogs/hf-config.ui.h:20
+msgid "Path"
+msgstr "Cale"
+
+# from: GTK 3
+#: ../src/dialogs/hyperlink.ui.h:2
+msgid "T_ype:"
+msgstr "Tip:"
+
+# from: LibreOffice
+#: ../src/dialogs/hyperlink.ui.h:5
+msgid "_Subject:"
+msgstr "Subiect:"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/hyperlink.ui.h:7
+msgid "_File:"
+msgstr "Fișier:"
+
+# from: LibreOffice
+#: ../src/dialogs/kaplan-meier.ui.h:6 ../src/print.c:1544
+msgid "to:"
+msgstr "la:"
+
+# from: Geany
+#: ../src/dialogs/kaplan-meier.ui.h:16 ../src/dialogs/regression.ui.h:13
+#: ../src/dialogs/sampling.ui.h:23
+msgid "O_ptions"
+msgstr "Opțiuni"
+
+# from: GTK 3
+#: ../src/dialogs/mean-tests.ui.h:14
+msgid "_Unknown"
+msgstr "Necunoscut"
+
+# from: Xfce thunar
+#. start sub menu
+#: ../src/dialogs/merge.ui.h:2 ../src/sheet-control-gui.c:2334
+msgid "_Merge"
+msgstr "Fuzionare"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:1
+msgid "Paste Special"
+msgstr "Lipire specială"
+
+# from: Xfce thunar
+#: ../src/dialogs/paste-special.ui.h:2
+msgid "Paste _Link"
+msgstr "Lipește legătura"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:5
+msgid "Cont_ent"
+msgstr "Conținutul"
+
+# from: GTK 3
+#. Cell operation while paste
+#: ../src/dialogs/paste-special.ui.h:16
+msgctxt "operation"
+msgid "_None"
+msgstr "Niciunul"
+
+# from: GTK 3
+#: ../src/dialogs/paste-special.ui.h:17
+msgid "A_dd"
+msgstr "Adaugă"
+
+# from: GTK 3
+#. Region operation while paste
+#: ../src/dialogs/paste-special.ui.h:23
+msgctxt "operation"
+msgid "None"
+msgstr "Niciunul"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:1
+msgid "Page Setup"
+msgstr "Opțiuni pagină"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:6
+msgid "Top margin:"
+msgstr "Marginea de sus: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:8
+msgid "Left margin:"
+msgstr "Marginea din stânga: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:9
+msgid "Right margin:"
+msgstr "Marginea din dreapta: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:11
+msgid "Bottom margin:"
+msgstr "Marginea de jos: "
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:17
+msgid "Portrait"
+msgstr "Portret"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:18
+msgid "Reverse portrait"
+msgstr "Portret inversat"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:19
+msgid "Landscape"
+msgstr "Peisaj"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:20
+msgid "Reverse landscape"
+msgstr "Peisaj inversat"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:34
+msgid "Configure"
+msgstr "Configurează"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:50
+msgid "Co_mments:"
+msgstr "Note:"
+
+# from: LibreOffice
+#: ../src/dialogs/quit.ui.h:6
+msgid "_Discard All"
+msgstr "Abandonează-le pe toate"
+
+# from: GTK 3
+#: ../src/dialogs/quit.ui.h:15 ../src/dialogs/recent.ui.h:5
+msgid "Document"
+msgstr "Document"
+
+# from: GNOME Settings
+#: ../src/dialogs/recent.ui.h:6
+msgid "Last Used"
+msgstr "Ultima utilizare"
+
+# from: Xfce thunar
+#: ../src/dialogs/scenario-add.ui.h:4
+msgid "Comment:"
+msgstr "Comentariu:"
+
+# from: Xfce xfwm4
+#: ../src/dialogs/scenario-manager.ui.h:3
+msgid "Show"
+msgstr "Afișează"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:9
+msgid "_Query"
+msgstr "Interogare"
+
+# from: Xfce thunar
+#: ../src/dialogs/search-replace.ui.h:11
+msgid "Search & Replace"
+msgstr "Căutare și înlocuire"
+
+# from: GTK 3
+#: ../src/dialogs/search-replace.ui.h:26
+msgid "Ra_nge"
+msgstr "Interval"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:41 ../src/dialogs/search.ui.h:40
+msgid "Re_gular expression"
+msgstr "Expresie regulată"
+
+# from: Geany
+#: ../src/dialogs/search.ui.h:6
+msgid "_Search for:"
+msgstr "Caută după:"
+
+# from: GTK 3
+#: ../src/dialogs/sheetobject-size.ui.h:9
+msgid "_Name:"
+msgstr "Nume:"
+
+# from: LibreOffice
+#: ../src/dialogs/sheet-compare.ui.h:1
+msgid "Compare"
+msgstr "Compară"
+
+# from: Xfce thunar
+#: ../src/dialogs/sheet-order.ui.h:4
+msgid "Du_plicate"
+msgstr "Duplicare"
+
+# from: LibreOffice
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:3
+msgctxt "sheetsize"
+msgid "Columns"
+msgstr "Coloane"
+
+# from: LibreOffice
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:5
+msgctxt "sheetsize"
+msgid "Rows"
+msgstr "Rânduri"
+
+# from: LibreOffice
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:5
+msgctxt "shuffle"
+msgid "_Columns"
+msgstr "Coloane"
+
+# from: LibreOffice
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:7
+msgctxt "shuffle"
+msgid "_Rows"
+msgstr "Rânduri"
+
+# from: LibreOffice
+#: ../src/dialogs/shuffle.ui.h:8
+msgid "_Area"
+msgstr "Suprafață"
+
+# from: Geany
+#: ../src/dialogs/simulation.ui.h:4 ../src/tools/gnm-solver.c:1701
+#: ../src/tools/gnm-solver.c:1842
+msgid "Variables"
+msgstr "Variabile"
+
+# from: LibreOffice
+#: ../src/dialogs/so-button.ui.h:3 ../src/dialogs/so-checkbox.ui.h:3
+#: ../src/dialogs/so-frame.ui.h:2 ../src/dialogs/so-radiobutton.ui.h:3
+msgid "Label:"
+msgstr "Etichetă:"
+
+# from: LibreOffice
+#: ../src/dialogs/so-list.ui.h:2
+msgid "_Link:"
+msgstr "Link (Legătură):"
+
+# from: Xfce thunar
+#: ../src/dialogs/so-list.ui.h:5
+msgid "_Content:"
+msgstr "Conținut:"
+
+# from: LibreOffice
+#: ../src/dialogs/solver.ui.h:14
+msgid "Parameters"
+msgstr "Parametrii"
+
+# from: GNOME Settings
+#: ../src/dialogs/solver.ui.h:21
+msgid "Model"
+msgstr "Model"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:23
+msgid "_Type:"
+msgstr "Tip:"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:25
+msgid "Re_place"
+msgstr "Înlocuiește"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:35
+msgid "P_rogram"
+msgstr "Program"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:40
+msgid "_Name: "
+msgstr "Nume:"
+
+# from: LibreOffice
+#: ../src/dialogs/so-scrollbar.ui.h:6
+msgid "Increment:"
+msgstr "Incrementează:"
+
+# from: LibreOffice
+#: ../src/dialogs/so-scrollbar.ui.h:7
+msgid "Page:"
+msgstr "Pagina:"
+
+# from: GTK 3
+#: ../src/dialogs/so-scrollbar.ui.h:8
+msgid "_Horizontal"
+msgstr "Orizontal"
+
+# from: GTK 3
+#: ../src/dialogs/so-scrollbar.ui.h:9
+msgid "_Vertical"
+msgstr "Vertical"
+
+# from: LibreOffice
+#: ../src/dialogs/tabulate.ui.h:4
+msgid "Minimum"
+msgstr "Minim"
+
+# from: LibreOffice
+#: ../src/dialogs/tabulate.ui.h:5
+msgid "Maximum"
+msgstr "Maxim"
+
+# from: GTK 3
+#: ../src/dialogs/tabulate.ui.h:11
+msgid "_Visual"
+msgstr "Vizual"
+
+# from: GTK 3
+#: ../src/dialogs/workbook-attr.ui.h:7
+msgid "Pa_ssword:"
+msgstr "Parolă:"
+
+# from: LibreOffice
+#: ../src/func.c:1105
+msgid "Area"
+msgstr "Suprafață"
+
+# from: GNOME Settings
+#: ../src/gnm-graph-window.c:172
+msgid "100%"
+msgstr "100%"
+
+# from: LibreOffice
+#: ../src/gnm-graph-window.c:174
+msgid "150%"
+msgstr "150%"
+
+# from: LibreOffice
+#: ../src/gnm-graph-window.c:175
+msgid "200%"
+msgstr "200%"
+
+# from: GTK 3
+#. xgettext: If possible try to use the same mnemonic for
+#. * Advanced and Simple
+#: ../src/gui-file.c:208 ../src/gui-file.c:338
+msgid "Advanc_ed"
+msgstr "Avansat"
+
+# from: GTK 3
+#: ../src/gui-file.c:211
+msgid "Simpl_e"
+msgstr "Simplu"
+
+# from: Xfce thunar
+#: ../src/gui-file.c:365 ../src/gui-file.c:582
+msgid "All Files"
+msgstr "Toate fișierele"
+
+# from: Xfce thunar
+#: ../src/gui-file.c:373
+msgid "Text Files"
+msgstr "Fișiere text"
+
+# from: LibreOffice
+#: ../src/gui-file.c:378 ../src/gui-file.c:587
+msgid "Spreadsheets"
+msgstr "Foi de calcul"
+
+# from: LibreOffice
+#: ../src/gui-file.c:402 ../src/gui-file.c:611
+msgid "File _type:"
+msgstr "Tip fișier:"
+
+# from: LibreOffice
+#: ../src/gui-file.c:649 ../src/gui-file.c:666
+msgid "Untitled"
+msgstr "Neintitulat"
+
+# from: Xfce thunar
+#: ../src/gui-file.c:783
+msgid "Overwrite"
+msgstr "Suprascrie"
+
+# from: GTK 3
+#: ../src/gui-util.c:1058
+msgid "Question"
+msgstr "Întrebare"
+
+# from: GTK 3
+#: ../src/gui-util.c:1063
+msgid "Warning"
+msgstr "Avertisment"
+
+# from: GTK 3
+#: ../src/gui-util.h:150
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "Deschide"
+
+# from: GTK 3
+#: ../src/gui-util.h:153
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "Salvează"
+
+# from: GTK 3
+#: ../src/gui-util.h:156
+msgctxt "Stock label"
+msgid "Save _As"
+msgstr "Salvează ca"
+
+# from: GTK 3
+#: ../src/gui-util.h:159
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "Anulează"
+
+# from: GTK 3
+#: ../src/gui-util.h:162
+msgctxt "Stock label"
+msgid "_OK"
+msgstr "OK"
+
+# from: GTK 3
+#: ../src/item-bar.c:858
+msgid "Width:"
+msgstr "Lățime:"
+
+# from: GNOME libadwaita
+#: ../src/item-bar.c:858
+msgid "Height"
+msgstr "Înălțime"
+
+# from: Xfce thunar
+#: ../src/print-info.c:638
+msgid "File Name"
+msgstr "Nume de fișier"
+
+# from: GTK 3
+#: ../src/print-info.c:650
+msgid "Path "
+msgstr "Cale"
+
+# from: Xfce xfwm4
+#: ../src/print-info.c:666 ../src/widgets/gnm-fontbutton.c:464
+msgid "Title"
+msgstr "Titlu"
+
+# from: GTK 3
+#: ../src/print.c:1331
+msgid "Preparing to print"
+msgstr "Se pregătește tipărirea"
+
+# from: LibreOffice
+#: ../src/print.c:1518
+msgid "Current _selection only"
+msgstr "Numai selecția curentă"
+
+# from: LibreOffice
+#: ../src/print.c:1533
+msgid "from:"
+msgstr "de la:"
+
+# from: GTK 3
+#: ../src/print.c:1891
+msgid "Print to File"
+msgstr "Tipărește în fișier"
+
+# from: LibreOffice
+#: ../src/sheet-control-gui.c:2286
+msgid "Edit Co_mment..."
+msgstr "Editare comentariu..."
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2319
+msgid "Up"
+msgstr "Sus"
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2322
+msgid "Down"
+msgstr "Jos"
+
+# from: Geany
+#: ../src/sheet-object-component.c:191
+msgid "Save as"
+msgstr "Salvează ca"
+
+# from: GTK 3
+#: ../src/sheet-object-graph.c:399
+msgid "Open in _New Window"
+msgstr "Deschide într-o fereastră nouă"
+
+# from: LibreOffice
+#. Translators: Series as "Columns"
+#: ../src/sheet-object-graph.c:769
+msgctxt "graph"
+msgid "Columns"
+msgstr "Coloane"
+
+# from: LibreOffice
+#. Translators: Series as "Rows"
+#: ../src/sheet-object-graph.c:771
+msgctxt "graph"
+msgid "Rows"
+msgstr "Rânduri"
+
+# from: LibreOffice
+#: ../src/tools/analysis-tools.c:4058
+msgid "Point"
+msgstr "Punct"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1163
+msgid "Timeout"
+msgstr "Limită de timp"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1657
+msgid "Target"
+msgstr "Țintă"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1661
+msgid "Status"
+msgstr "Stare"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1674
+msgid "Minimize"
+msgstr "Minimizează"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1677
+msgid "Maximize"
+msgstr "Maximizează"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1747
+msgid "Condition"
+msgstr "Condiție"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1946
+msgid "Program"
+msgstr "Program"
+
+# from: GTK 3
+#: ../src/tools/simulation.c:249
+msgid "Mode"
+msgstr "Mod"
+
+# from: GTK 3
+#: ../src/tools/simulation.c:254
+msgid "Range"
+msgstr "Interval"
+
+# from: Firefox
+#: ../src/tools/simulation.c:340
+msgid "Report"
+msgstr "Raportează"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:1976
+msgid "New From Template"
+msgstr "Nou din șablon"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:2017
+msgid "Page Set_up..."
+msgstr "Aranjare în pagină…"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2023
+msgid "Print Pre_view"
+msgstr "Previzualizare tipărire"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2051
+msgid "_Quit"
+msgstr "Ieșire"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2069
+msgid "_Modify"
+msgstr "Modifică"
+
+# from: GNOME Shell
+#: ../src/wbc-gtk-actions.c:2091
+msgid "_Windows"
+msgstr "Ferestre"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:2094
+msgid "_Toolbars"
+msgstr "Bare de instrumente"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2102
+msgid "_Object"
+msgstr "Obiect"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2125
+msgid "_Text"
+msgstr "Text"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2128 ../src/wbc-gtk-actions.c:3646
+msgid "_Underline"
+msgstr "Subliniat"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2148
+msgid "_Statistics"
+msgstr "Statistici"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2194
+msgid "F_ill"
+msgstr "Umple"
+
+# from: Xfce thunar
+#: ../src/wbc-gtk-actions.c:2218 ../src/wbc-gtk-actions.c:2414
+msgid "_Contents"
+msgstr "Conținut"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2225
+msgid "_Functions"
+msgstr "Funcții"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2246
+msgid "_About"
+msgstr "Despre"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2306
+msgid "Re_name..."
+msgstr "Redenumire…"
+
+# from: GNOME Settings
+#: ../src/wbc-gtk-actions.c:2343
+msgid "F_ull Screen"
+msgstr "Ecran complet"
+
+# from: Xfce xfce4-settings
+#: ../src/wbc-gtk-actions.c:2504
+msgid "Arra_y"
+msgstr "Matrice"
+
+# from: Debian apt
+#: ../src/wbc-gtk-actions.c:2510
+msgid "_Depends"
+msgstr "Depinde"
+
+# from: GNOME Settings
+#: ../src/wbc-gtk-actions.c:2516
+msgid "_Inputs"
+msgstr "Intrări"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2571
+msgid "Repeat"
+msgstr "Repetă"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2607
+msgid "S_earch..."
+msgstr "Caută..."
+
+# from: Xfce thunar
+#: ../src/wbc-gtk-actions.c:2629
+msgid "Preferences..."
+msgstr "Preferințe…"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2648
+msgid "Zoom _In"
+msgstr "Mărește"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2655
+msgid "Zoom _Out"
+msgstr "Micșorează"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2698
+msgid "_New..."
+msgstr "Nou..."
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2704
+msgid "_From File..."
+msgstr "Din fișier..."
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2786
+msgid "_Format..."
+msgstr "Format..."
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2923
+msgid "_Add..."
+msgstr "Adaugă..."
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3278
+msgid "_Refresh"
+msgstr "Reîmprospătează"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3331
+msgid "Scrollbar"
+msgstr "Bară de derulare"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3423
+msgid "Currency"
+msgstr "Monedă"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3442
+msgid "Scientific"
+msgstr "Științific"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3608
+msgid "Align _Top"
+msgstr "Aliniază în sus"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3609
+msgid "Align Top"
+msgstr "Aliniază în sus"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3620
+msgid "Align _Bottom"
+msgstr "Aliniază jos"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3621
+msgid "Align Bottom"
+msgstr "Aliniază jos"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3630
+msgid "_Bold"
+msgstr "Aldin"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3638
+msgid "_Italic"
+msgstr "Cursiv"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3675
+msgid "_Strikethrough"
+msgstr "Tăiat"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3683
+msgid "Su_perscript"
+msgstr "Indice superior"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3685
+msgid "Superscript"
+msgstr "Indice superior"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3691
+msgid "Subscrip_t"
+msgstr "Indice inferior"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3693
+msgid "Subscript"
+msgstr "Indice inferior"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3740 ../src/wbc-gtk-actions.c:3741
+msgid "Horizontal Alignment"
+msgstr "Aliniere orizontală"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3751 ../src/wbc-gtk-actions.c:3752
+msgid "Vertical Alignment"
+msgstr "Aliniere verticală"
+
+# from: GNOME Settings
+#: ../src/wbc-gtk-actions.c:4125
+msgid "_Zoom"
+msgstr "Lupă"
+
+# from: Xfce thunar
+#: ../src/wbc-gtk.c:518
+msgid "Duplicate"
+msgstr "Duplicare"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:520
+msgid "Rename"
+msgstr "Redenumește"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:522
+msgid "Select"
+msgstr "Selectează"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:2909 ../src/wbc-gtk.c:2916
+msgid "_Discard"
+msgstr "Renunță"
+
+# from: LibreOffice
+#: ../src/wbc-gtk.c:2914 ../src/wbc-gtk.c:2929
+msgid "_Accept"
+msgstr "Acceptă"
+
+# from: GNOME Shell
+#: ../src/wbc-gtk.c:3618
+msgid "Hide"
+msgstr "Ascunde"
+
+# from: LibreOffice
+#: ../src/wbc-gtk.c:3684
+msgid "Standard Toolbar"
+msgstr "Bară de instrumente standard (Bară de unelte standard)"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:4237
+msgid "Open %s"
+msgstr "Deschide %s"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:372 ../src/widgets/gnm-fontbutton.c:482
+msgid "Sans 12"
+msgstr "Sans 12"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:466 ../src/widgets/gnm-fontbutton.c:593
+msgid "Pick a Font"
+msgstr "Alegeți un font"
+
+# from: Xfce thunar
+#: ../src/widgets/gnm-fontbutton.c:546
+msgid "Show size"
+msgstr "Afișează dimensiunea"
+
+# from: GNOME Settings
+#: ../src/widgets/gnm-text-view.c:323
+msgid "Thin"
+msgstr "Subțire"
+
+# from: Xfce xfce4-settings
+#: ../src/widgets/gnm-text-view.c:325
+msgid "Light"
+msgstr "Luminoasă"
+
+# from: GTK 3
+#: ../src/widgets/gnm-text-view.c:327
+msgid "Medium"
+msgstr "Medie"
+
+# from: LibreOffice
+#: ../src/widgets/gnm-text-view.c:328
+msgid "Semibold"
+msgstr "Semialdin"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Classical.simple.xml.in.h:1
+#: ../templates/autoformat/autoformat.Financial.basic.xml.in.h:1
+#: ../templates/autoformat/autoformat.List.simple.xml.in.h:1
+msgid "Simple"
+msgstr "Simplu"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Colourful.black.xml.in.h:1
+msgid "Black"
+msgstr "Negru"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Colourful.blue.xml.in.h:1
+msgid "Blue"
+msgstr "Albastru"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Colourful.orange.xml.in.h:1
+msgid "Orange"
+msgstr "Portocaliu"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.Financial.modern.xml.in.h:1
+msgid "Modern"
+msgstr "Modern"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Financial.purple.xml.in.h:1
+msgid "Purple"
+msgstr "Violet"
+
+# from: Geany
+#: ../templates/autoformat/autoformat.General.basic.xml.in.h:1
+#: ../templates/autoformat/autoformat.List.basic.xml.in.h:1
+msgid "Basic"
+msgstr "Fundamental"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.General.empty.xml.in.h:1
+msgid "Empty"
+msgstr "Gol"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.General.table.xml.in.h:1
+msgid "Table"
+msgstr "Tabel"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.List.green.xml.in.h:1
+msgid "Green"
+msgstr "Verde"

@@ -1,0 +1,1276 @@
+# abiword in he: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: he\n"
+
+# from: GTK 3
+#. DLG_Para_LabelAt
+#: po/tmp/ap_String_Id.h
+msgid "&At:"
+msgstr "ב:"
+
+# from: Geany
+#. MENU_LABEL_TABLE_FORMAT
+#: po/tmp/ap_String_Id.h
+msgid "&Format"
+msgstr "תבנית"
+
+# from: GTK 3
+#. DLG_PageFormat_A0
+#: po/tmp/ap_String_Id.h
+msgid "A0"
+msgstr "A0"
+
+# from: GTK 3
+#. DLG_PageFormat_A1
+#: po/tmp/ap_String_Id.h
+msgid "A1"
+msgstr "A1"
+
+# from: GTK 3
+#. DLG_PageFormat_A10
+#: po/tmp/ap_String_Id.h
+msgid "A10"
+msgstr "A10"
+
+# from: GTK 3
+#. DLG_PageFormat_A2
+#: po/tmp/ap_String_Id.h
+msgid "A2"
+msgstr "A2"
+
+# from: GTK 3
+#. DLG_PageFormat_A3
+#: po/tmp/ap_String_Id.h
+msgid "A3"
+msgstr "A3"
+
+# from: GTK 3
+#. DLG_PageFormat_A4
+#: po/tmp/ap_String_Id.h
+msgid "A4"
+msgstr "A4"
+
+# from: GTK 3
+#. DLG_PageFormat_A5
+#: po/tmp/ap_String_Id.h
+msgid "A5"
+msgstr "A5"
+
+# from: GTK 3
+#. DLG_PageFormat_A6
+#: po/tmp/ap_String_Id.h
+msgid "A6"
+msgstr "A6"
+
+# from: GTK 3
+#. DLG_PageFormat_A7
+#: po/tmp/ap_String_Id.h
+msgid "A7"
+msgstr "A7"
+
+# from: GTK 3
+#. DLG_PageFormat_A8
+#: po/tmp/ap_String_Id.h
+msgid "A8"
+msgstr "A8"
+
+# from: GTK 3
+#. DLG_PageFormat_A9
+#: po/tmp/ap_String_Id.h
+msgid "A9"
+msgstr "A9"
+
+# from: Firefox
+#. FIELD_DateTime_AMPM
+#: po/tmp/ap_String_Id.h
+msgid "AM/PM"
+msgstr "AM/PM"
+
+# from: GTK 3
+#. MENU_LABEL_RDF_ADV
+#: po/tmp/ap_String_Id.h
+msgid "Advanced"
+msgstr "מתקדם"
+
+# from: KDE Dolphin
+#. FIELD_Document_Creator
+#. DLG_Goto_Column_Author
+#: po/tmp/ap_String_Id.h
+msgid "Author"
+msgstr "יוצר/ת"
+
+# from: GTK 3
+#. DLG_PageFormat_B0
+#: po/tmp/ap_String_Id.h
+msgid "B0"
+msgstr "B0"
+
+# from: GTK 3
+#. DLG_PageFormat_B1
+#: po/tmp/ap_String_Id.h
+msgid "B1"
+msgstr "B1"
+
+# from: GTK 3
+#. DLG_PageFormat_B10
+#: po/tmp/ap_String_Id.h
+msgid "B10"
+msgstr "B10"
+
+# from: GTK 3
+#. DLG_PageFormat_B2
+#: po/tmp/ap_String_Id.h
+msgid "B2"
+msgstr "B2"
+
+# from: GTK 3
+#. DLG_PageFormat_B3
+#: po/tmp/ap_String_Id.h
+msgid "B3"
+msgstr "B3"
+
+# from: GTK 3
+#. DLG_PageFormat_B4
+#: po/tmp/ap_String_Id.h
+msgid "B4"
+msgstr "B4"
+
+# from: GTK 3
+#. DLG_PageFormat_B5
+#: po/tmp/ap_String_Id.h
+msgid "B5"
+msgstr "B5"
+
+# from: GTK 3
+#. DLG_PageFormat_B6
+#: po/tmp/ap_String_Id.h
+msgid "B6"
+msgstr "B6"
+
+# from: GTK 3
+#. DLG_PageFormat_B7
+#: po/tmp/ap_String_Id.h
+msgid "B7"
+msgstr "B7"
+
+# from: GTK 3
+#. DLG_PageFormat_B8
+#: po/tmp/ap_String_Id.h
+msgid "B8"
+msgstr "B8"
+
+# from: GTK 3
+#. DLG_PageFormat_B9
+#: po/tmp/ap_String_Id.h
+msgid "B9"
+msgstr "B9"
+
+# from: GTK 3
+#. DLG_PageNumbers_Footer
+#: po/tmp/ap_String_Id.h
+msgid "Bottom"
+msgstr "תחתון"
+
+# from: LibreOffice
+#. DLG_Lists_Title
+#: po/tmp/ap_String_Id.h
+msgid "Bullets and Numbering"
+msgstr "תבליטים ומספורים"
+
+# from: GTK 3
+#. DLG_PageFormat_C0
+#: po/tmp/ap_String_Id.h
+msgid "C0"
+msgstr "C0"
+
+# from: GTK 3
+#. DLG_PageFormat_C1
+#: po/tmp/ap_String_Id.h
+msgid "C1"
+msgstr "C1"
+
+# from: GTK 3
+#. DLG_PageFormat_C10
+#: po/tmp/ap_String_Id.h
+msgid "C10"
+msgstr "C10"
+
+# from: GTK 3
+#. DLG_PageFormat_C2
+#: po/tmp/ap_String_Id.h
+msgid "C2"
+msgstr "C2"
+
+# from: GTK 3
+#. DLG_PageFormat_C3
+#: po/tmp/ap_String_Id.h
+msgid "C3"
+msgstr "C3"
+
+# from: GTK 3
+#. DLG_PageFormat_C4
+#: po/tmp/ap_String_Id.h
+msgid "C4"
+msgstr "C4"
+
+# from: GTK 3
+#. DLG_PageFormat_C5
+#: po/tmp/ap_String_Id.h
+msgid "C5"
+msgstr "C5"
+
+# from: GTK 3
+#. DLG_PageFormat_C6
+#: po/tmp/ap_String_Id.h
+msgid "C6"
+msgstr "C6"
+
+# from: GTK 3
+#. DLG_PageFormat_C7
+#: po/tmp/ap_String_Id.h
+msgid "C7"
+msgstr "C7"
+
+# from: GTK 3
+#. DLG_PageFormat_C8
+#: po/tmp/ap_String_Id.h
+msgid "C8"
+msgstr "C8"
+
+# from: GTK 3
+#. DLG_PageFormat_C9
+#: po/tmp/ap_String_Id.h
+msgid "C9"
+msgstr "C9"
+
+# from: LibreOffice
+#. FIELD_Document_Type
+#: po/tmp/ap_String_Id.h
+msgid "Category"
+msgstr "קטגוריה"
+
+# from: GTK 3
+#. DLG_RDF_SemanticItemInsert_Column_Refdlg
+#: po/tmp/ap_String_Id.h
+msgid "Contacts"
+msgstr "אנשי קשר"
+
+# from: Gnumeric
+#. TOC_TocHeading
+#: po/tmp/ap_String_Id.h
+msgid "Contents"
+msgstr "תכנים"
+
+# from: LibreOffice
+#. DLG_MetaData_Coverage_LBL
+#: po/tmp/ap_String_Id.h
+msgid "Coverage:"
+msgstr "כיסוי:"
+
+# from: KDE KIO
+#. MENU_LABEL_RDF_SEMITEM_NEW
+#: po/tmp/ap_String_Id.h
+msgid "Create New"
+msgstr "יצירת חדש"
+
+# from: Xfce thunar
+#. DLG_NEW_Create
+#: po/tmp/ap_String_Id.h
+msgid "Create a new document from a template"
+msgstr "צור מסמך חדש מתבנית"
+
+# from: GTK 3
+#. DLG_PageFormat_Custom
+#: po/tmp/ap_String_Id.h
+msgid "Custom"
+msgstr "התאמה אישית"
+
+# from: GTK 3
+#. DLG_PageFormat_DLEnvelope
+#: po/tmp/ap_String_Id.h
+msgid "DL Envelope"
+msgstr "מעטפת DL"
+
+# from: Xfce xfce4-panel
+#. DLG_Tab_Radio_Decimal
+#: po/tmp/ap_String_Id.h
+msgid "Decimal"
+msgstr "עשרוני"
+
+# from: Geany
+#. TOOLBAR_LABEL_UNINDENT
+#. TOOLBAR_STATUSLINE_UNINDENT
+#. TOOLBAR_TOOLTIP_UNINDENT
+#: po/tmp/ap_String_Id.h
+msgid "Decrease indent"
+msgstr "הזחה החוּצה"
+
+# from: Gnumeric
+#. MENU_LABEL_EDIT_DELETEEMBED
+#: po/tmp/ap_String_Id.h
+msgid "Delete Object"
+msgstr "מחק אובייקט"
+
+# from: KDE Frameworks
+#. DLG_FormatTOC_LayoutDetails
+#: po/tmp/ap_String_Id.h
+msgid "Details"
+msgstr "פרטים"
+
+# from: LibreOffice
+#. DLG_Options_Label_SpellDictionaries
+#: po/tmp/ap_String_Id.h
+msgid "Dictionaries"
+msgstr "מילונים"
+
+# from: Xfce xfce4-panel
+#. DLG_FormatTOC_Dot
+#. DLG_Tab_Radio_Dot
+#: po/tmp/ap_String_Id.h
+msgid "Dots"
+msgstr "נקודות"
+
+# from: Xfce thunar
+#. TB_Embedded
+#: po/tmp/ap_String_Id.h
+msgid "Embedded"
+msgstr "מוטבע"
+
+# from: GTK 3
+#. DLG_PageFormat_Folio
+#: po/tmp/ap_String_Id.h
+msgid "Folio"
+msgstr "פוליו"
+
+# from: Gnumeric
+#. TOOLBAR_LABEL_VIEW_FULL_SCREEN
+#. TOOLBAR_STATUSLINE_VIEW_FULL_SCREEN
+#. TOOLBAR_TOOLTIP_VIEW_FULL_SCREEN
+#: po/tmp/ap_String_Id.h
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+# from: Geany
+#. DLG_Goto_Title
+#: po/tmp/ap_String_Id.h
+msgid "Go to"
+msgstr "קפיצה אל"
+
+# from: Gnumeric
+#. DLG_FormatTOC_Indent
+#: po/tmp/ap_String_Id.h
+msgid "I&ndent:"
+msgstr "הזחה:"
+
+# from: GTK 3
+#. DLG_Goto_Column_ID
+#: po/tmp/ap_String_Id.h
+msgid "ID"
+msgstr "מזהה"
+
+# from: Geany
+#. TOOLBAR_LABEL_INDENT
+#. TOOLBAR_STATUSLINE_INDENT
+#. TOOLBAR_TOOLTIP_INDENT
+#: po/tmp/ap_String_Id.h
+msgid "Increase indent"
+msgstr "הזחה פנימה"
+
+# from: Geany
+#. DLG_Para_LabelIndentation
+#: po/tmp/ap_String_Id.h
+msgid "Indentation"
+msgstr "הזחה"
+
+# from: GTK 3
+#. DLG_Options_Label_Layout
+#: po/tmp/ap_String_Id.h
+msgid "Layout"
+msgstr "פריסה"
+
+# from: GNOME libadwaita
+#. DLG_PageFormat_Legal
+#: po/tmp/ap_String_Id.h
+msgid "Legal"
+msgstr "משפטי"
+
+# from: LibreOffice
+#. DLG_PageFormat_Letter
+#: po/tmp/ap_String_Id.h
+msgid "Letter"
+msgstr "מכתב"
+
+# from: KDE Dolphin
+#. FIELD_Numbers_LineCount
+#: po/tmp/ap_String_Id.h
+msgid "Line Count"
+msgstr "מספר שורות"
+
+# from: Geany
+#. DLG_WordCount_Lines
+#: po/tmp/ap_String_Id.h
+msgid "Lines:"
+msgstr "שורות:"
+
+# from: GTK 3
+#. TOOLBAR_LABEL_MENU
+#. TOOLBAR_STATUSLINE_MENU
+#. TOOLBAR_TOOLTIP_MENU
+#: po/tmp/ap_String_Id.h
+msgid "Menu"
+msgstr "תפריט"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_MERGE_CELLS
+#. TOOLBAR_STATUSLINE_MERGE_CELLS
+#. TOOLBAR_TOOLTIP_MERGE_CELLS
+#: po/tmp/ap_String_Id.h
+msgid "Merge cells"
+msgstr "Merge Cells"
+
+# from: LibreOffice
+#. DLG_Styles_Modify
+#: po/tmp/ap_String_Id.h
+msgid "Modify..."
+msgstr "שינוי…"
+
+# from: GTK 3
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_CONTACT_NAME
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_EVENT_NAME
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_LOCATION_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_CONTACT_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_EVENT_NAME
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_LOCATION_NAME
+#: po/tmp/ap_String_Id.h
+msgid "Name"
+msgstr "שם"
+
+# from: GTK 3
+#. TOOLBAR_LABEL_FILE_NEW
+#: po/tmp/ap_String_Id.h
+msgid "New"
+msgstr "חדש"
+
+# from: LibreOffice
+#. DLG_NEW_Title
+#: po/tmp/ap_String_Id.h
+msgid "New Document"
+msgstr "מסמך חדש"
+
+# from: GTK 3
+#. DLG_Tab_Radio_NoAlign
+#. DLG_BorderShading_Border_Style_None
+#: po/tmp/ap_String_Id.h
+msgid "None"
+msgstr "ללא"
+
+# from: Xfce exo
+#. DLG_Column_Number
+#: po/tmp/ap_String_Id.h
+msgid "Number of columns"
+msgstr "מספר העמודות"
+
+# from: LibreOffice
+#. DLG_InsertTable_NumCols
+#: po/tmp/ap_String_Id.h
+msgid "Number of columns:"
+msgstr "מספר העמודות:"
+
+# from: Xfce xfce4-panel
+#. DLG_InsertTable_NumRows
+#: po/tmp/ap_String_Id.h
+msgid "Number of rows:"
+msgstr "מספר שורות:"
+
+# from: Xfce thunar
+#. DLG_Styles_ModifyNumbering
+#. TOOLBAR_LABEL_LISTS_NUMBERS
+#. TOOLBAR_STATUSLINE_LISTS_NUMBERS
+#. TOOLBAR_TOOLTIP_LISTS_NUMBERS
+#: po/tmp/ap_String_Id.h
+msgid "Numbering"
+msgstr "מספור"
+
+# from: Gnumeric
+#. FIELD_Type_Numbers
+#: po/tmp/ap_String_Id.h
+msgid "Numbers"
+msgstr "מספרים"
+
+# from: GTK 3
+#. DLG_RDF_Query_Column_Object
+#: po/tmp/ap_String_Id.h
+msgid "Object"
+msgstr "עצם"
+
+# from: GTK 3
+#. TOOLBAR_LABEL_FILE_OPEN
+#: po/tmp/ap_String_Id.h
+msgid "Open"
+msgstr "פתיחה"
+
+# from: KDE Frameworks
+#. DLG_PageSetup_Orient
+#: po/tmp/ap_String_Id.h
+msgid "Orientation"
+msgstr "כיוון"
+
+# from: Geany
+#. DLG_Options_TabLabel_Other
+#: po/tmp/ap_String_Id.h
+msgid "Other"
+msgstr "אחר"
+
+# from: LibreOffice
+#. TOOLBAR_LABEL_FMT_OVERLINE
+#. TOOLBAR_STATUSLINE_FMT_OVERLINE
+#. TOOLBAR_TOOLTIP_FMT_OVERLINE
+#. DLG_UFS_OverlineCheck
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Overline"
+msgstr "קו עליון"
+
+# from: KDE Frameworks
+#. InsertModeFieldOVR
+#: po/tmp/ap_String_Id.h
+msgid "Overwrite"
+msgstr "שכתוב"
+
+# from: GTK 3
+#. MENU_LABEL_FILE_PROPERTIES
+#: po/tmp/ap_String_Id.h
+msgid "P&roperties"
+msgstr "מאפיינים"
+
+# from: Gnumeric
+#. DLG_PageSetup_Page
+#: po/tmp/ap_String_Id.h
+msgid "Page"
+msgstr "עמוד"
+
+# from: LibreOffice
+#. BREAK_Page
+#: po/tmp/ap_String_Id.h
+msgid "Page Break"
+msgstr "מעבר עמוד"
+
+# from: GTK 3
+#. DLG_PageSetup_Title
+#: po/tmp/ap_String_Id.h
+msgid "Page Setup"
+msgstr "הגדרות עמוד"
+
+# from: Gnumeric
+#. DLG_Goto_Target_Page
+#: po/tmp/ap_String_Id.h
+msgid "Page:"
+msgstr "עמוד:"
+
+# from: GTK 3
+#. DLG_WordCount_Pages
+#: po/tmp/ap_String_Id.h
+msgid "Pages:"
+msgstr "דפים:"
+
+# from: GTK 3
+#. DLG_PageSetup_Paper
+#: po/tmp/ap_String_Id.h
+msgid "Paper"
+msgstr "נייר"
+
+# from: Geany
+#. DLG_Styles_ModifyParagraph
+#. DLG_Para_ParaTitle
+#: po/tmp/ap_String_Id.h
+msgid "Paragraph"
+msgstr "פסקה"
+
+# from: LibreOffice
+#. DLG_Goto_Label_Position
+#. DLG_PageNumbers_Position_No_Colon
+#: po/tmp/ap_String_Id.h
+msgid "Position"
+msgstr "הצבה"
+
+# from: Geany
+#. DLG_Tab_Label_Position
+#. DLG_PageNumbers_Position
+#: po/tmp/ap_String_Id.h
+msgid "Position:"
+msgstr "מיקום:"
+
+# from: GTK 3
+#. DLG_Styles_ModifyPreview
+#. DLG_Para_LabelPreview
+#. DLG_Column_Preview
+#. DLG_FormatFrame_Preview
+#. DLG_FormatTable_Preview
+#. DLG_BorderShading_Preview
+#. DLG_Lists_Preview
+#. DLG_PageNumbers_Preview
+#. DLG_Zoom_PreviewFrame
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Preview"
+msgstr "תצוגה מקדימה"
+
+# from: GTK 3
+#. MENU_LABEL_FILE_REVERT
+#: po/tmp/ap_String_Id.h
+msgid "Re&vert"
+msgstr "החזרה"
+
+# from: Geany
+#. MENU_LABEL_FILE_RECENT
+#: po/tmp/ap_String_Id.h
+msgid "Recent &Files"
+msgstr "קבצים אחרונים"
+
+# from: LibreOffice
+#. DLG_MetaData_Relation_LBL
+#: po/tmp/ap_String_Id.h
+msgid "Relation:"
+msgstr "קשר:"
+
+# from: GNOME Settings
+#. DLG_PageSetup_Scale
+#: po/tmp/ap_String_Id.h
+msgid "Scale"
+msgstr "קנה מידה"
+
+# from: GTK 3
+#. TOOLBAR_TOOLTIP_FMT_CHOOSE
+#: po/tmp/ap_String_Id.h
+msgid "Select Font"
+msgstr "בחירת גופן"
+
+# from: Geany
+#. MENU_LABEL_RDF_SEMITEM_STYLESHEET_SETTINGS
+#. MENU_STATUSLINE_RDF_SEMITEM_STYLESHEET_SETTINGS
+#: po/tmp/ap_String_Id.h
+msgid "Settings"
+msgstr "תכונות"
+
+# from: LibreOffice
+#. DLG_BorderShading_Shading
+#: po/tmp/ap_String_Id.h
+msgid "Shading"
+msgstr "הצללה"
+
+# from: LibreOffice
+#. DLG_Spell_SpellTitle
+#. DLG_Options_TabLabel_Spelling
+#: po/tmp/ap_String_Id.h
+msgid "Spelling"
+msgstr "איות"
+
+# from: LibreOffice
+#. DLG_Options_Label_ViewStandardTB
+#: po/tmp/ap_String_Id.h
+msgid "Standard Toolbar"
+msgstr "סרגל כלים רגיל"
+
+# from: Xfce thunar
+#. DLG_ToggleCase_TitleCase
+#. DLG_UFS_Effects_TitleCase
+#: po/tmp/ap_String_Id.h po/tmp/xap_String_Id.h
+msgid "Title Case"
+msgstr "גודל אותיות כותרת"
+
+# from: Gnumeric
+#. DLG_Options_Label_Toolbars
+#: po/tmp/ap_String_Id.h
+msgid "Toolbars"
+msgstr "סרגלי כלים"
+
+# from: GTK 3
+#. DLG_PageNumbers_Header
+#: po/tmp/ap_String_Id.h
+msgid "Top"
+msgstr "עליון"
+
+# from: Geany
+#. DLG_WordCount_Words
+#: po/tmp/ap_String_Id.h
+msgid "Words:"
+msgstr "מילים:"
+
+# from: Xfce thunar
+#. DLG_ToggleCase_LowerCase
+#: po/tmp/ap_String_Id.h
+msgid "lowercase"
+msgstr "אותיות קטנות"
+
+# from: GTK 3
+#. DLG_FormatTOC_None
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_FormatTOC_None"
+msgid "None"
+msgstr "ללא"
+
+# from: GTK 3
+#. DLG_Lists_Style_none
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Lists_Style_none"
+msgid "None"
+msgstr "ללא"
+
+# from: GTK 3
+#. DLG_Lists_Type_none
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Lists_Type_none"
+msgid "None"
+msgstr "ללא"
+
+# from: KDE KIO
+#. DLG_RDF_Query_Column_Subject
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_RDF_Query_Column_Subject"
+msgid "Subject"
+msgstr "נושא"
+
+# from: GTK 3
+#. DLG_Styles_DefNone
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Styles_DefNone"
+msgid "None"
+msgstr "ללא"
+
+# from: GTK 3
+#. DLG_Tab_Radio_None
+#: po/tmp/ap_String_Id.h
+msgctxt "DLG_Tab_Radio_None"
+msgid "None"
+msgstr "ללא"
+
+# from: KDE KIO
+#. FIELD_Document_Subject
+#: po/tmp/ap_String_Id.h
+msgctxt "FIELD_Document_Subject"
+msgid "Subject"
+msgstr "נושא"
+
+# from: Gnumeric
+#. DLG_Zoom_100
+#: po/tmp/xap_String_Id.h
+msgid "&100%"
+msgstr "100%"
+
+# from: Gnumeric
+#. DLG_Zoom_200
+#: po/tmp/xap_String_Id.h
+msgid "&200%"
+msgstr "200%"
+
+# from: LibreOffice
+#. DLG_Zoom_75
+#: po/tmp/xap_String_Id.h
+msgid "&75%"
+msgstr "75%"
+
+# from: Xfce xfwm4
+#. DLG_Image_PlacementTabLabel
+#: po/tmp/xap_String_Id.h
+msgid "&Placement"
+msgstr "מיקום"
+
+# from: GTK 3
+#. DLG_UFS_Effects_None
+#: po/tmp/xap_String_Id.h
+msgid "(None)"
+msgstr "(ללא)"
+
+# from: GTK 3
+#. DLG_ABOUT_Title
+#: po/tmp/xap_String_Id.h
+msgid "About %s"
+msgstr "על אודות %s"
+
+# from: LibreOffice
+#. LANG_AK_GH
+#: po/tmp/xap_String_Id.h
+msgid "Akan"
+msgstr "אקאן"
+
+# from: LibreOffice
+#. LANG_SQ_AL
+#: po/tmp/xap_String_Id.h
+msgid "Albanian"
+msgstr "אלבנית"
+
+# from: LibreOffice
+#. DLG_FOSA_ALLDOCS
+#: po/tmp/xap_String_Id.h
+msgid "All Documents"
+msgstr "כל המסמכים"
+
+# from: LibreOffice
+#. LANG_AM_ET
+#: po/tmp/xap_String_Id.h
+msgid "Amharic"
+msgstr "אמהרית"
+
+# from: GTK 3
+#. LANG_AR
+#: po/tmp/xap_String_Id.h
+msgid "Arabic"
+msgstr "ערבית"
+
+# from: LibreOffice
+#. LANG_AR_EG
+#: po/tmp/xap_String_Id.h
+msgid "Arabic (Egypt)"
+msgstr "ערבית (מצרים)‏"
+
+# from: LibreOffice
+#. LANG_AR_SA
+#: po/tmp/xap_String_Id.h
+msgid "Arabic (Saudi Arabia)"
+msgstr "ערבית (ערב הסעודית)‏"
+
+# from: GTK 3
+#. LANG_HY_AM
+#: po/tmp/xap_String_Id.h
+msgid "Armenian"
+msgstr "ארמנית"
+
+# from: LibreOffice
+#. LANG_AS_IN
+#: po/tmp/xap_String_Id.h
+msgid "Assamese"
+msgstr "אסאמית"
+
+# from: LibreOffice
+#. LANG_AST_ES
+#: po/tmp/xap_String_Id.h
+msgid "Asturian"
+msgstr "אסטורית"
+
+# from: LibreOffice
+#. LANG_EU_ES
+#: po/tmp/xap_String_Id.h
+msgid "Basque"
+msgstr "בסקית"
+
+# from: LibreOffice
+#. LANG_BE_BY
+#: po/tmp/xap_String_Id.h
+msgid "Belarusian"
+msgstr "בלארוסית"
+
+# from: GTK 3
+#. LANG_BN_IN
+#: po/tmp/xap_String_Id.h
+msgid "Bengali"
+msgstr "בנגלית"
+
+# from: LibreOffice
+#. DLG_UP_BlackWhite
+#: po/tmp/xap_String_Id.h
+msgid "Black & White"
+msgstr "שחור ולבן"
+
+# from: LibreOffice
+#. DLG_UFS_StyleBoldItalic
+#: po/tmp/xap_String_Id.h
+msgid "Bold Italic"
+msgstr "נטוי מודגש"
+
+# from: LibreOffice
+#. LANG_BS_BA
+#: po/tmp/xap_String_Id.h
+msgid "Bosnian"
+msgstr "בוסנית"
+
+# from: LibreOffice
+#. LANG_BR_FR
+#: po/tmp/xap_String_Id.h
+msgid "Breton"
+msgstr "ברטונית"
+
+# from: LibreOffice
+#. LANG_BG_BG
+#: po/tmp/xap_String_Id.h
+msgid "Bulgarian"
+msgstr "בולגרית"
+
+# from: GTK 3
+#. DLG_Cancel
+#: po/tmp/xap_String_Id.h
+msgid "Cancel"
+msgstr "ביטול"
+
+# from: LibreOffice
+#. LANG_CA_ES
+#: po/tmp/xap_String_Id.h
+msgid "Catalan"
+msgstr "קטלאנית"
+
+# from: Geany
+#. STYLE_DELIM_CHAPTER
+#: po/tmp/xap_String_Id.h
+msgid "Chapter"
+msgstr "פרק"
+
+# from: LibreOffice
+#. LANG_ZH_HK
+#: po/tmp/xap_String_Id.h
+msgid "Chinese (Hong Kong)"
+msgstr "סינית (הונג-קונג)‏"
+
+# from: LibreOffice
+#. LANG_ZH_SG
+#: po/tmp/xap_String_Id.h
+msgid "Chinese (Singapore)"
+msgstr "סינית (סינגפור)‏"
+
+# from: Gnumeric
+#. TB_ClearBackground
+#: po/tmp/xap_String_Id.h
+msgid "Clear Background"
+msgstr "נקה רקע"
+
+# from: GTK 3
+#. DLG_Close
+#: po/tmp/xap_String_Id.h
+msgid "Close"
+msgstr "סגירה"
+
+# from: GTK 3
+#. DLG_UP_Collate
+#: po/tmp/xap_String_Id.h
+msgid "Collate"
+msgstr "איסוף"
+
+# from: LibreOffice
+#. DLG_Compare
+#: po/tmp/xap_String_Id.h
+msgid "Compare"
+msgstr "השוואה"
+
+# from: KDE KIO
+#. DLG_DocComparison_Content
+#: po/tmp/xap_String_Id.h
+msgid "Content:"
+msgstr "תוכן:"
+
+# from: GTK 3
+#. DLG_UP_Copies
+#: po/tmp/xap_String_Id.h
+msgid "Copies: "
+msgstr "עותקים:"
+
+# from: GTK 3
+#. LANG_COP_EG
+#: po/tmp/xap_String_Id.h
+msgid "Coptic"
+msgstr "קופטי"
+
+# from: LibreOffice
+#. LANG_KW_GB
+#: po/tmp/xap_String_Id.h
+msgid "Cornish"
+msgstr "קורנית"
+
+# from: KDE Dolphin
+#. DLG_History_Version_Started
+#: po/tmp/xap_String_Id.h
+msgid "Created"
+msgstr "תאריך יצירה"
+
+# from: KDE KIO
+#. DLG_History_Created
+#: po/tmp/xap_String_Id.h
+msgid "Created:"
+msgstr "יצירה:"
+
+# from: LibreOffice
+#. LANG_HR_HR
+#: po/tmp/xap_String_Id.h
+msgid "Croatian"
+msgstr "קרואטית"
+
+# from: LibreOffice
+#. LANG_CS_CZ
+#: po/tmp/xap_String_Id.h
+msgid "Czech"
+msgstr "צ׳כית"
+
+# from: LibreOffice
+#. LANG_DA_DK
+#: po/tmp/xap_String_Id.h
+msgid "Danish"
+msgstr "דנית"
+
+# from: Debian Installer
+#. LANG_NL_NL
+#: po/tmp/xap_String_Id.h
+msgid "Dutch"
+msgstr "הולנדית"
+
+# from: LibreOffice
+#. DLG_UENC_EncTitle
+#: po/tmp/xap_String_Id.h
+msgid "Encoding"
+msgstr "קידוד"
+
+# from: Geany
+#. DLG_UFS_EncodingLabel
+#: po/tmp/xap_String_Id.h
+msgid "Encoding:"
+msgstr "קידוד:"
+
+# from: LibreOffice
+#. LANG_EN_AU
+#: po/tmp/xap_String_Id.h
+msgid "English (Australia)"
+msgstr "אנגלית (אוסטרליה)‏"
+
+# from: LibreOffice
+#. LANG_EN_CA
+#: po/tmp/xap_String_Id.h
+msgid "English (Canada)"
+msgstr "אנגלית (קנדה)‏"
+
+# from: LibreOffice
+#. LANG_EN_IE
+#: po/tmp/xap_String_Id.h
+msgid "English (Ireland)"
+msgstr "אנגלית (אירלנד)"
+
+# from: LibreOffice
+#. LANG_EN_NZ
+#: po/tmp/xap_String_Id.h
+msgid "English (New Zealand)"
+msgstr "אנגלית (ניו זילנד)‏"
+
+# from: LibreOffice
+#. LANG_FY_NL
+#: po/tmp/xap_String_Id.h
+msgid "Frisian"
+msgstr "פריזית"
+
+# from: LibreOffice
+#. LANG_GL
+#: po/tmp/xap_String_Id.h
+msgid "Galician"
+msgstr "גליסית"
+
+# from: LibreOffice
+#. LANG_LG
+#: po/tmp/xap_String_Id.h
+msgid "Ganda"
+msgstr "לוגנדה"
+
+# from: LibreOffice
+#. LANG_HA_NG
+#: po/tmp/xap_String_Id.h
+msgid "Hausa (Nigeria)"
+msgstr "האוסה (ניגריה)"
+
+# from: LibreOffice
+#. LANG_HAW_US
+#: po/tmp/xap_String_Id.h
+msgid "Hawaiian"
+msgstr "הוואית"
+
+# from: LibreOffice
+#. LANG_HI_IN
+#: po/tmp/xap_String_Id.h
+msgid "Hindi"
+msgstr "הינדי"
+
+# from: LibreOffice
+#. DLG_Image_ImageSize
+#: po/tmp/xap_String_Id.h
+msgid "Image Size"
+msgstr "גודל תמונה"
+
+# from: LibreOffice
+#. LANG_IA
+#: po/tmp/xap_String_Id.h
+msgid "Interlingua"
+msgstr "אינטרנלינגואה"
+
+# from: Debian Installer
+#. LANG_IT_IT
+#: po/tmp/xap_String_Id.h
+msgid "Italian"
+msgstr "איטלקית"
+
+# from: GTK 3
+#. LANG_KN_IN
+#: po/tmp/xap_String_Id.h
+msgid "Kannada"
+msgstr "קאנאדה"
+
+# from: LibreOffice
+#. LANG_KK_KZ
+#: po/tmp/xap_String_Id.h
+msgid "Kazakh"
+msgstr "קזחית"
+
+# from: GTK 3
+#. LANG_KM_KH
+#: po/tmp/xap_String_Id.h
+msgid "Khmer"
+msgstr "חמרי"
+
+# from: GTK 3
+#. LANG_LO_LA
+#: po/tmp/xap_String_Id.h
+msgid "Lao"
+msgstr "לאי"
+
+# from: GTK 3
+#. LANG_LA_IT
+#: po/tmp/xap_String_Id.h
+msgid "Latin"
+msgstr "לטיני"
+
+# from: LibreOffice
+#. LANG_LT_LT
+#: po/tmp/xap_String_Id.h
+msgid "Lithuanian"
+msgstr "ליטאית"
+
+# from: LibreOffice
+#. LANG_JBO
+#: po/tmp/xap_String_Id.h
+msgid "Lojban"
+msgstr "לוז׳באן"
+
+# from: LibreOffice
+#. DLG_UFS_Effects_LowerCase
+#: po/tmp/xap_String_Id.h
+msgid "Lowercase"
+msgstr "אותיות קטנות"
+
+# from: LibreOffice
+#. LANG_MK
+#: po/tmp/xap_String_Id.h
+msgid "Macedonian"
+msgstr "מקדונית"
+
+# from: LibreOffice
+#. LANG_MI_NZ
+#: po/tmp/xap_String_Id.h
+msgid "Maori"
+msgstr "מאורית"
+
+# from: LibreOffice
+#. LANG_MR_IN
+#: po/tmp/xap_String_Id.h
+msgid "Marathi"
+msgstr "מרטהי (הודו)‏"
+
+# from: GTK 3
+#. LANG_MN_MN
+#: po/tmp/xap_String_Id.h
+msgid "Mongolian"
+msgstr "מונגולי"
+
+# from: Debian Installer
+#. LANG_NE_NP
+#: po/tmp/xap_String_Id.h
+msgid "Nepali"
+msgstr "נפאלית"
+
+# from: LibreOffice
+#. LANG_OC_FR
+#: po/tmp/xap_String_Id.h
+msgid "Occitan"
+msgstr "אוקסיטנית"
+
+# from: Gnumeric
+#. DLG_PLUGIN_MANAGER_DETAILS
+#: po/tmp/xap_String_Id.h
+msgid "Plugin Details"
+msgstr "פרטי התוסף"
+
+# from: Gnumeric
+#. DLG_PLUGIN_MANAGER_LIST
+#: po/tmp/xap_String_Id.h
+msgid "Plugin List"
+msgstr "רשימת התוספים"
+
+# from: LibreOffice
+#. LANG_RU_RU
+#: po/tmp/xap_String_Id.h
+msgid "Russian"
+msgstr "רוסית"
+
+# from: LibreOffice
+#. LANG_SC_IT
+#: po/tmp/xap_String_Id.h
+msgid "Sardinian"
+msgstr "סרדו"
+
+# from: Geany
+#. STYLE_DELIM_SECTION
+#: po/tmp/xap_String_Id.h
+msgid "Section"
+msgstr "בחירה"
+
+# from: LibreOffice
+#. LANG_SK_SK
+#: po/tmp/xap_String_Id.h
+msgid "Slovak"
+msgstr "סלובקית"
+
+# from: GTK 3
+#. DLG_UFS_Effects_SmallCaps
+#: po/tmp/xap_String_Id.h
+msgid "Small Capitals"
+msgstr "אותיות גדולות בקטן"
+
+# from: GTK 3
+#. TB_Font_Symbol
+#: po/tmp/xap_String_Id.h
+msgid "Symbols"
+msgstr "סמלים"
+
+# from: GTK 3
+#. LANG_SYR
+#: po/tmp/xap_String_Id.h
+msgid "Syriac"
+msgstr "סורי"
+
+# from: GTK 3
+#. LANG_TL_PH
+#: po/tmp/xap_String_Id.h
+msgid "Tagalog"
+msgstr "טגלוג"
+
+# from: GTK 3
+#. LANG_TA_IN
+#: po/tmp/xap_String_Id.h
+msgid "Tamil"
+msgstr "טמיל"
+
+# from: GTK 3
+#. LANG_TE_IN
+#: po/tmp/xap_String_Id.h
+msgid "Telugu"
+msgstr "טלוגו"
+
+# from: LibreOffice
+#. LANG_UR_PK
+#: po/tmp/xap_String_Id.h
+msgid "Urdu (Pakistan)"
+msgstr "אורדו (פקיסטן)‏"
+
+# from: LibreOffice
+#. LANG_ZU
+#: po/tmp/xap_String_Id.h
+msgid "Zulu"
+msgstr "זולו"
+
+# from: GTK 3
+#. STYLE_NONE
+#: po/tmp/xap_String_Id.h
+msgctxt "STYLE_NONE"
+msgid "None"
+msgstr "ללא"

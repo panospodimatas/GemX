@@ -1,0 +1,1253 @@
+# gnumeric in lb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lb\n"
+
+# from: LibreOffice
+#: ../gnumeric.desktop.in.h:2
+msgid "Spreadsheet"
+msgstr "Tabell"
+
+# from: Geany
+#: ../plugins/excel/ms-excel-util.c:698
+#: ../plugins/openoffice/openoffice-read.c:6197 ../src/print-info.c:674
+msgid "TAB"
+msgstr "Tabulator"
+
+# from: LibreOffice
+#: ../plugins/fn-database/plugin.xml.in.h:3 ../plugins/gda/plugin.xml.in.h:1
+msgid "Database"
+msgstr "Datebank"
+
+# from: LibreOffice
+#: ../plugins/fn-info/functions.c:1409 ../src/dialogs/dialog-cell-format.c:880
+#: ../src/dialogs/dialog-cell-format.c:2354
+#: ../src/dialogs/dialog-cell-format.c:2362 ../src/wbc-gtk-actions.c:3801
+msgid "Automatic"
+msgstr "Automatesch"
+
+# from: LibreOffice
+#: ../plugins/fn-info/functions.c:1409
+msgid "Manual"
+msgstr "Manuell"
+
+# from: Geany
+#: ../plugins/fn-info/plugin.xml.in.h:3 ../src/gui-util.c:1053
+msgid "Information"
+msgstr "Informatioun"
+
+# from: LibreOffice
+#: ../plugins/mps/mps.c:592 ../src/dialogs/dialog-formula-guru.c:895
+#: ../src/dialogs/dialog-search.c:437 ../src/tools/gnm-solver.c:1660
+msgid "Type"
+msgstr "Typ"
+
+# from: Geany
+#: ../plugins/python-loader/py-console.c:213
+msgid "C_ommand:"
+msgstr "Commande:"
+
+# from: Geany
+#: ../src/cmd-edit.c:304 ../src/cmd-edit.c:371
+msgid "Paste"
+msgstr "Afügen"
+
+# from: KDE Frameworks
+#: ../src/commands.c:1589 ../src/commands.c:1590 ../src/sheet.c:4942
+msgid "Clear"
+msgstr "Eidelmaachen"
+
+# from: LibreOffice
+#: ../src/commands.c:4853 ../src/commands.c:5924
+#: ../src/dialogs/dialog-doc-metadata.c:1902
+#: ../src/dialogs/dialog-formula-guru.c:891
+#: ../src/dialogs/dialog-function-select.c:1279
+#: ../src/dialogs/dialog-scenarios.c:521 ../src/dialogs/dialog-simulation.c:213
+#: ../src/dialogs/dialog-zoom.c:194 ../src/format-template.c:216
+msgid "Name"
+msgstr "Numm"
+
+# from: Geany
+#: ../src/dialogs/dialog-about.c:60
+msgid "Features"
+msgstr "Fonctiounen"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-analysis-tool-kaplan-meier.c:527
+#: ../src/wbc-gtk-actions.c:1028
+msgid "Group"
+msgstr "Grupp"
+
+# from: Geany
+#. xgettext: This refers to a "none underline"
+#: ../src/dialogs/dialog-cell-format.c:71
+#: ../src/dialogs/dialog-cell-format.c:867
+msgctxt "underline"
+msgid "None"
+msgstr "Ouni"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:73
+#: ../src/dialogs/dialog-cell-format.c:869
+msgctxt "underline"
+msgid "Double"
+msgstr "Duebel"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:469 ../src/dialogs/dialog-search.c:389
+#: ../src/func.c:1097 ../src/wbc-gtk-actions.c:3417
+msgid "Number"
+msgstr "Nummer"
+
+# from: Geany
+#: ../src/dialogs/dialog-cell-format.c:2358
+#: ../src/dialogs/cell-format-cond.ui.h:9 ../src/dialogs/cell-format.ui.h:90
+#: ../src/wbc-gtk-actions.c:3849 ../src/wbc-gtk-actions.c:3850
+msgid "Background"
+msgstr "Hannergrond"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-data-slicer.c:140
+msgid "Filter"
+msgstr "Filter"
+
+# from: LibreOffice
+#. end sub menu
+#. Row specific (Note some labels duplicate col labels)
+#: ../src/dialogs/dialog-data-slicer.c:141 ../src/sheet-control-gui.c:2352
+#: ../src/tools/analysis-tools.c:220 ../src/tools/analysis-tools.c:2896
+msgid "Row"
+msgstr "Zeil"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-data-slicer.c:143 ../src/dialogs/dialog-stf.ui.h:31
+msgid "Data"
+msgstr "Daten"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-delete-cells.c:122
+#: ../src/dialogs/scenario-manager.ui.h:4 ../src/wbc-gtk-actions.c:334
+#: ../src/wbc-gtk-actions.c:348
+msgid "Delete"
+msgstr "Läschen"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "TRUE"
+msgstr "RICHTEG"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "FALSE"
+msgstr "FALSCH"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:711
+msgid "Unknown"
+msgstr "Onbekannt"
+
+# from: Geany
+#. IMPORTANT: OBEY THE ORDER 0 - 3 - 2 - 1
+#: ../src/dialogs/dialog-doc-metadata.c:2227
+#: ../src/dialogs/doc-meta-data.ui.h:14 ../src/dialogs/hf-config.ui.h:18
+msgid "File"
+msgstr "Fichier"
+
+# from: Geany
+#: ../src/dialogs/dialog-doc-metadata.c:2229
+#: ../src/dialogs/doc-meta-data.ui.h:35
+msgid "Properties"
+msgstr "Eegenschaften"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:2230
+#: ../src/dialogs/dialog-function-select.c:1284
+#: ../src/dialogs/dialog-plugin-manager.c:710
+#: ../src/dialogs/dialog-sheet-compare.c:713
+#: ../src/dialogs/doc-meta-data.ui.h:29 ../src/ssconvert.c:370
+msgid "Description"
+msgstr "Beschreiwung"
+
+# from: Geany
+#: ../src/dialogs/dialog-insert-cells.c:123 ../src/wbc-gtk.c:516
+msgid "Insert"
+msgstr "Afügen"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-password.c:59
+msgid "Password:"
+msgstr "Passwuert:"
+
+# from: Geany
+#: ../src/dialogs/dialog-plugin-manager.c:267
+msgid "Select Directory"
+msgstr "Ordner auswielen"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-plugin-manager.c:273 ../src/gui-file.c:784
+msgid "Cancel"
+msgstr "Ofbriechen"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-plugin-manager.c:274
+msgid "Add"
+msgstr "Bäisetzen"
+
+# from: Geany
+#: ../src/dialogs/dialog-plugin-manager.c:686
+msgid "Active"
+msgstr "Aktiv"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-preferences.c:1215
+#: ../src/dialogs/dialog-sheet-compare.c:206
+#: ../src/dialogs/cell-format-cond.ui.h:7 ../src/dialogs/cell-format.ui.h:38
+#: ../src/widgets/gnm-fontbutton.c:1158
+msgid "Font"
+msgstr "Schrëft"
+
+# from: Geany
+#: ../src/dialogs/dialog-preferences.c:1216
+msgid "Files"
+msgstr "Fichieren"
+
+# from: Geany
+#: ../src/dialogs/dialog-preferences.c:1217
+msgid "Tools"
+msgstr "Geschir"
+
+# from: Geany
+#: ../src/dialogs/dialog-preferences.c:1218
+msgid "Undo"
+msgstr "Réckgängeg"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-printer-setup.c:795
+msgid "mm"
+msgstr "mm"
+
+# from: Geany
+#: ../src/dialogs/dialog-quit.c:115
+msgid "unknown"
+msgstr "onbekannt"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-random-generator.c:108
+#: ../src/dialogs/search-replace.ui.h:28 ../src/dialogs/search.ui.h:17
+#: ../src/widgets/gnm-text-view.c:326
+msgid "Normal"
+msgstr "Normal"
+
+# from: Firefox
+#: ../src/dialogs/dialog-random-generator.c:130
+msgid "F"
+msgstr "F"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-random-generator.c:132
+msgid "Gamma"
+msgstr "Gamma"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-search.c:372
+msgid "Comment"
+msgstr "Kommentar"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:205
+msgid "Font color"
+msgstr "Schrëftfaarf"
+
+# from: LibreOffice
+#. ALSO "<control>2"
+#: ../src/dialogs/dialog-sheet-compare.c:207 ../src/wbc-gtk-actions.c:3632
+#: ../src/widgets/gnm-text-view.c:329
+msgid "Bold"
+msgstr "Fett"
+
+# from: LibreOffice
+#. ALSO "<control>3"
+#: ../src/dialogs/dialog-sheet-compare.c:208 ../src/wbc-gtk-actions.c:3640
+msgid "Italic"
+msgstr "Kursiv"
+
+# from: LibreOffice
+#. ALSO "<control>4"
+#: ../src/dialogs/dialog-sheet-compare.c:209 ../src/wbc-gtk-actions.c:3648
+msgid "Underline"
+msgstr "Ënnerstrach"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:210 ../src/wbc-gtk-actions.c:3677
+msgid "Strikethrough"
+msgstr "Duerchgestrach"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:212
+#: ../src/dialogs/dialog-sheet-compare.c:266
+msgid "Size"
+msgstr "Gréisst"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:214 ../src/dialogs/data-slicer.ui.h:7
+#: ../src/dialogs/dialog-stf.ui.h:60
+msgid "Format"
+msgstr "Formateiren"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:218
+msgid "Indentation"
+msgstr "Aréckung"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:220 ../src/wbc-gtk-actions.c:2779
+msgid "Direction"
+msgstr "Richtung"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:274
+msgid "Changed"
+msgstr "Geännert"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "Yes"
+msgstr "Jo"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "No"
+msgstr "Nee"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:377 ../src/wbc-gtk-actions.c:3411
+msgid "General"
+msgstr "Allgemeng"
+
+# from: Geany
+#. start sub menu
+#: ../src/dialogs/dialog-sheet-compare.c:378 ../src/dialogs/cell-format.ui.h:42
+#: ../src/sheet-control-gui.c:2313 ../src/wbc-gtk-actions.c:3862
+msgid "Left"
+msgstr "Lenks"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:379 ../src/dialogs/cell-format.ui.h:43
+#: ../src/sheet-control-gui.c:2316 ../src/wbc-gtk-actions.c:3864
+msgid "Right"
+msgstr "Riets"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:380
+#: ../src/dialogs/dialog-sheet-compare.c:395
+msgid "Center"
+msgstr "Mëtt"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:393
+#: ../src/dialogs/autofilter-top10.ui.h:3 ../src/dialogs/cell-format.ui.h:40
+msgid "Top"
+msgstr "Uewen"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:394
+#: ../src/dialogs/autofilter-top10.ui.h:4 ../src/dialogs/cell-format.ui.h:44
+#: ../src/wbc-gtk-actions.c:3870
+msgid "Bottom"
+msgstr "Ënnen"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:403 ../src/dialogs/cell-format.ui.h:45
+#: ../src/widgets/gnm-text-view.c:281
+msgid "None"
+msgstr "Ouni"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:403 ../src/widgets/gnm-text-view.c:283
+msgid "Double"
+msgstr "Duebel"
+
+# from: Firefox
+#: ../src/dialogs/dialog-sheet-compare.c:721
+#: ../src/dialogs/search-replace.ui.h:6
+msgid "Location"
+msgstr "Standuert"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:740
+msgid "New"
+msgstr "Nei"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-order.c:1496
+#: ../src/dialogs/dialog-sheet-order.c:1507
+msgid "Default"
+msgstr "Standard"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-simulation.c:234 ../src/wbc-gtk.c:4060
+msgid "Average"
+msgstr "Moyenne"
+
+# from: Geany
+#: ../src/dialogs/dialog-solver.c:607 ../src/gui-util.c:1068
+msgid "Error"
+msgstr "Feeler"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf-export.c:588
+msgid "Export"
+msgstr "Exportéiren"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf-main-page.c:384 ../src/wbc-gtk-actions.c:3361
+msgid "Line"
+msgstr "Zeil"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-main-page.c:396
+msgid "Text"
+msgstr "Text"
+
+# from: Geany
+#: ../src/dialogs/anova-one.ui.h:9 ../src/dialogs/anova-two.ui.h:3
+#: ../src/dialogs/chi-squared.ui.h:9 ../src/dialogs/correlation.ui.h:4
+#: ../src/dialogs/covariance.ui.h:4 ../src/dialogs/descriptive-stats.ui.h:4
+#: ../src/dialogs/exp-smoothing.ui.h:8 ../src/dialogs/fourier-analysis.ui.h:8
+#: ../src/dialogs/frequency.ui.h:4 ../src/dialogs/histogram.ui.h:4
+#: ../src/dialogs/mean-tests.ui.h:4 ../src/dialogs/moving-averages.ui.h:8
+#: ../src/dialogs/normality-tests.ui.h:4 ../src/dialogs/one-mean-test.ui.h:9
+#: ../src/dialogs/principal-components.ui.h:4 ../src/dialogs/rank.ui.h:4
+#: ../src/dialogs/regression.ui.h:7 ../src/dialogs/sampling.ui.h:4
+#: ../src/dialogs/sign-test-two.ui.h:4 ../src/dialogs/sign-test.ui.h:9
+#: ../src/dialogs/variance-tests.ui.h:4
+#: ../src/dialogs/wilcoxon-mann-whitney.ui.h:4
+msgid "_Labels"
+msgstr "Label"
+
+# from: Geany
+#: ../src/dialogs/anova-one.ui.h:12 ../src/dialogs/anova-two.ui.h:8
+#: ../src/dialogs/chi-squared.ui.h:14 ../src/dialogs/exp-smoothing.ui.h:26
+#: ../src/dialogs/fill-series.ui.h:18 ../src/dialogs/fourier-analysis.ui.h:11
+#: ../src/dialogs/moving-averages.ui.h:25
+#: ../src/dialogs/random-generation-cor.ui.h:7
+#: ../src/dialogs/random-generation.ui.h:7 ../src/dialogs/rank.ui.h:14
+#: ../src/dialogs/scenario-manager.ui.h:11 ../src/dialogs/sheet-compare.ui.h:6
+#: ../src/dialogs/simulation.ui.h:11 ../src/dialogs/solver.ui.h:34
+msgid "Options"
+msgstr "Optiounen"
+
+# from: LibreOffice
+#: ../src/dialogs/autofilter-expression.ui.h:4
+msgid "_Or"
+msgstr "Oder"
+
+# from: Geany
+#: ../src/dialogs/autoformat.ui.h:3
+msgid "_Settings"
+msgstr "Astellungen"
+
+# from: Geany
+#: ../src/dialogs/autoformat.ui.h:10 ../src/dialogs/cell-format.ui.h:19
+msgid "_Left"
+msgstr "Lenks"
+
+# from: Geany
+#: ../src/dialogs/autoformat.ui.h:11 ../src/dialogs/cell-format.ui.h:25
+msgid "_Right"
+msgstr "Riets"
+
+# from: Geany
+#: ../src/dialogs/autoformat.ui.h:12 ../src/dialogs/cell-format.ui.h:29
+msgid "_Top"
+msgstr "Uewen"
+
+# from: Geany
+#: ../src/dialogs/autoformat.ui.h:13 ../src/dialogs/cell-format.ui.h:31
+msgid "_Bottom"
+msgstr "Ënnen"
+
+# from: LibreOffice
+#: ../src/dialogs/autoformat.ui.h:15
+msgid "Preview"
+msgstr "Iwwersiicht"
+
+# from: Geany
+#: ../src/dialogs/autoformat.ui.h:16
+msgid "Name:"
+msgstr "Numm:"
+
+# from: LibreOffice
+#: ../src/dialogs/autoformat.ui.h:17 ../src/dialogs/doc-meta-data.ui.h:17
+msgid "Author:"
+msgstr "Auteur : "
+
+# from: Geany
+#: ../src/dialogs/autosave.ui.h:1
+msgid "Auto Save"
+msgstr "Automatesch späicheren"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:6 ../src/dialogs/cell-format.ui.h:37
+msgid "Alignment"
+msgstr "Ausriichten"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:5 ../src/dialogs/hf-config.ui.h:8
+#: ../src/wbc-gtk-actions.c:3448
+msgid "Date"
+msgstr "Datum"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:6 ../src/dialogs/hf-config.ui.h:10
+#: ../src/tools/analysis-exp-smoothing.c:735
+#: ../src/tools/analysis-exp-smoothing.c:1058
+#: ../src/tools/analysis-kaplan-meier.c:121 ../src/wbc-gtk-actions.c:3454
+msgid "Time"
+msgstr "Zäit"
+
+# from: Geany
+#: ../src/dialogs/cell-format.ui.h:20
+msgid "_General"
+msgstr "Allgemeng"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:24
+msgid "Ce_nter"
+msgstr "Mëtt"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:30
+msgid "C_enter"
+msgstr "Mëtt"
+
+# from: Geany
+#. Cell border
+#: ../src/dialogs/cell-format.ui.h:47
+msgctxt "border"
+msgid "None"
+msgstr "Ouni"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:48
+msgid "Outline"
+msgstr "Konturen"
+
+# from: Geany
+#. Cell border line
+#: ../src/dialogs/cell-format.ui.h:55
+msgctxt "line"
+msgid "None"
+msgstr "Ouni"
+
+# from: Geany
+#: ../src/dialogs/cell-sort.ui.h:10
+msgid "Range:"
+msgstr "Beräich:"
+
+# from: Firefox
+#: ../src/dialogs/col-width.ui.h:4 ../src/dialogs/row-height.ui.h:4
+#: ../src/dialogs/sheetobject-size.ui.h:15
+msgid "x"
+msgstr "A"
+
+# from: Geany
+#: ../src/dialogs/data-slicer.ui.h:3
+msgid "_Format"
+msgstr "Formateiren"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.ui.h:7
+msgid "Space"
+msgstr "Kosmos"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf-export.ui.h:25 ../src/dialogs/quit.ui.h:2
+msgid "Select _All"
+msgstr "Alles Auswielen"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.ui.h:42 ../src/dialogs/dialog-stf.ui.h:1
+msgid "\""
+msgstr "\""
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf.ui.h:9
+msgid "F_inish"
+msgstr "Fäerdeg"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf.ui.h:11
+msgid "Encoding:"
+msgstr "Encodage:"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf.ui.h:14
+msgid "_Unix (LF)"
+msgstr "Unix (LF)"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf.ui.h:35
+msgid "_Space"
+msgstr "Kosmos"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-stf.ui.h:53
+msgid "_Clear"
+msgstr "Eidelmaachen"
+
+# from: Geany
+#: ../src/dialogs/doc-meta-data.ui.h:19
+msgid "Company:"
+msgstr "Firma:"
+
+# from: Geany
+#: ../src/dialogs/doc-meta-data.ui.h:32
+msgid "Name: "
+msgstr "Numm:"
+
+# from: Geany
+#: ../src/dialogs/doc-meta-data.ui.h:33
+msgid "Type: "
+msgstr "Typ:"
+
+# from: LibreOffice
+#: ../src/dialogs/doc-meta-data.ui.h:44
+msgid "A_utomatic"
+msgstr "Automatesch"
+
+# from: LibreOffice
+#: ../src/dialogs/doc-meta-data.ui.h:45
+msgid "_Manual"
+msgstr "Manuell"
+
+# from: Firefox
+#: ../src/dialogs/exp-smoothing.ui.h:22 ../src/dialogs/moving-averages.ui.h:22
+msgid "n"
+msgstr "n"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:3 ../src/wbc-gtk-actions.c:2134
+#: ../src/wbc-gtk-actions.c:2497
+msgid "_Row"
+msgstr "Zeil"
+
+# from: Geany
+#: ../src/dialogs/fill-series.ui.h:5
+msgid "Type:"
+msgstr "Typ:"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:8
+msgid "_Date"
+msgstr "Datum"
+
+# from: Firefox
+#: ../src/dialogs/fill-series.ui.h:14
+msgid "D_ay"
+msgstr "Dag"
+
+# from: Firefox
+#: ../src/dialogs/fill-series.ui.h:16
+msgid "_Month"
+msgstr "Mount"
+
+# from: Firefox
+#: ../src/dialogs/fill-series.ui.h:17
+msgid "_Year"
+msgstr "Joer"
+
+# from: LibreOffice
+#: ../src/dialogs/frequency.ui.h:15
+msgid "C_ategories"
+msgstr "Kategorien"
+
+# from: LibreOffice
+#: ../src/dialogs/hf-config.ui.h:12 ../src/dialogs/print.ui.h:21
+msgid "Page"
+msgstr "Säit"
+
+# from: LibreOffice
+#: ../src/dialogs/hf-config.ui.h:14
+msgid "Pages"
+msgstr "Säiten"
+
+# from: Geany
+#: ../src/dialogs/hyperlink.ui.h:2
+msgid "T_ype:"
+msgstr "Typ:"
+
+# from: Geany
+#: ../src/dialogs/kaplan-meier.ui.h:16 ../src/dialogs/regression.ui.h:13
+#: ../src/dialogs/sampling.ui.h:23
+msgid "O_ptions"
+msgstr "Optiounen"
+
+# from: LibreOffice
+#: ../src/dialogs/mean-tests.ui.h:14
+msgid "_Unknown"
+msgstr "Onbekannt"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:4 ../src/wbc-gtk-actions.c:2397
+#: ../src/wbc-gtk-actions.c:2485
+msgid "_All"
+msgstr "All"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:11 ../src/wbc-gtk-actions.c:2408
+msgid "Co_mments"
+msgstr "Kommentaren"
+
+# from: Geany
+#. Cell operation while paste
+#: ../src/dialogs/paste-special.ui.h:16
+msgctxt "operation"
+msgid "_None"
+msgstr "Ouni"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:17
+msgid "A_dd"
+msgstr "Bäisetzen"
+
+# from: Geany
+#. Region operation while paste
+#: ../src/dialogs/paste-special.ui.h:23
+msgctxt "operation"
+msgid "None"
+msgstr "Ouni"
+
+# from: Geany
+#: ../src/dialogs/plugin-manager.ui.h:1
+msgid "Plugin Manager"
+msgstr "PlugIn Manager"
+
+# from: Geany
+#: ../src/dialogs/print.ui.h:1
+msgid "Page Setup"
+msgstr "Saitenastellungen"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:17
+msgid "Portrait"
+msgstr "Portrait"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:19
+msgid "Landscape"
+msgstr "Landschaft"
+
+# from: Geany
+#: ../src/dialogs/quit.ui.h:12
+msgid "Save"
+msgstr "Späicheren"
+
+# from: Geany
+#: ../src/dialogs/quit.ui.h:15 ../src/dialogs/recent.ui.h:5
+msgid "Document"
+msgstr "Dokument"
+
+# from: Geany
+#: ../src/dialogs/scenario-manager.ui.h:8 ../src/dialogs/workbook-attr.ui.h:5
+msgid "View"
+msgstr "Usicht"
+
+# from: Geany
+#: ../src/dialogs/search-replace.ui.h:12 ../src/dialogs/search.ui.h:1
+msgid "Search"
+msgstr "Sichen"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:26
+msgid "Ra_nge"
+msgstr "Beräich"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:36 ../src/dialogs/search.ui.h:23
+msgid "_Comments"
+msgstr "Kommentaren"
+
+# from: Geany
+#: ../src/dialogs/search.ui.h:6
+msgid "_Search for:"
+msgstr "Sichen:"
+
+# from: LibreOffice
+#: ../src/dialogs/search.ui.h:15
+msgid "_Range"
+msgstr "Beräich"
+
+# from: Geany
+#: ../src/dialogs/search.ui.h:29
+msgid "Miscellaneous"
+msgstr "Verschiddenes"
+
+# from: LibreOffice
+#: ../src/dialogs/search.ui.h:42
+msgid "_Number"
+msgstr "Nummer"
+
+# from: Geany
+#: ../src/dialogs/sheetobject-size.ui.h:9
+msgid "_Name:"
+msgstr "Numm:"
+
+# from: Geany
+#: ../src/dialogs/sheet-order.ui.h:2 ../src/wbc-gtk-actions.c:2098
+#: ../src/wbc-gtk-actions.c:2280
+msgid "_Insert"
+msgstr "Afügen"
+
+# from: Geany
+#: ../src/dialogs/simulation.ui.h:4 ../src/tools/gnm-solver.c:1701
+#: ../src/tools/gnm-solver.c:1842
+msgid "Variables"
+msgstr "Variabelen"
+
+# from: Geany
+#: ../src/dialogs/solver.ui.h:23
+msgid "_Type:"
+msgstr "Typ:"
+
+# from: Geany
+#: ../src/dialogs/solver.ui.h:25
+msgid "Re_place"
+msgstr "Ersetzen"
+
+# from: Geany
+#: ../src/dialogs/solver.ui.h:40
+msgid "_Name: "
+msgstr "Numm:"
+
+# from: LibreOffice
+#: ../src/dialogs/so-scrollbar.ui.h:8
+msgid "_Horizontal"
+msgstr "Horizontal"
+
+# from: LibreOffice
+#: ../src/dialogs/tabulate.ui.h:4
+msgid "Minimum"
+msgstr "Minimum"
+
+# from: LibreOffice
+#: ../src/dialogs/tabulate.ui.h:5
+msgid "Maximum"
+msgstr "Maximum"
+
+# from: LibreOffice
+#: ../src/dialogs/workbook-attr.ui.h:7
+msgid "Pa_ssword:"
+msgstr "Passwuert:"
+
+# from: LibreOffice
+#: ../src/gnm-graph-window.c:172
+msgid "100%"
+msgstr "100%"
+
+# from: LibreOffice
+#: ../src/gnm-graph-window.c:175
+msgid "200%"
+msgstr "200%"
+
+# from: LibreOffice
+#: ../src/gui-file.c:378 ../src/gui-file.c:587
+msgid "Spreadsheets"
+msgstr "Tabellen"
+
+# from: LibreOffice
+#: ../src/gui-file.c:649 ../src/gui-file.c:666
+msgid "Untitled"
+msgstr "Ouni Numm"
+
+# from: Geany
+#: ../src/gui-util.c:1058
+msgid "Question"
+msgstr "Fro"
+
+# from: Geany
+#: ../src/gui-util.c:1063
+msgid "Warning"
+msgstr "Warnung"
+
+# from: Geany
+#: ../src/gui-util.h:150
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "Opmaachen"
+
+# from: Geany
+#: ../src/gui-util.h:153
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "Späicheren"
+
+# from: LibreOffice
+#: ../src/gui-util.h:159
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "Ofbriechen"
+
+# from: LibreOffice
+#: ../src/gui-util.h:162
+msgctxt "Stock label"
+msgid "_OK"
+msgstr "OK"
+
+# from: LibreOffice
+#: ../src/item-bar.c:858
+msgid "Width:"
+msgstr "Breet:"
+
+# from: Geany
+#: ../src/item-cursor.c:822 ../src/sheet-control-gui.c:2247
+#: ../src/sheet-object.c:258 ../src/sheet-object.c:277
+#: ../src/wbc-gtk-actions.c:2080
+msgid "_Copy"
+msgstr "Kopéieren"
+
+# from: LibreOffice
+#: ../src/item-cursor.c:843
+msgid "C_ancel"
+msgstr "Ofbriechen"
+
+# from: LibreOffice
+#: ../src/print-info.c:666 ../src/widgets/gnm-fontbutton.c:464
+msgid "Title"
+msgstr "Titel"
+
+# from: Geany
+#: ../src/sheet-control-gui.c:2245 ../src/sheet-object.c:276
+#: ../src/wbc-gtk-actions.c:2256
+msgid "Cu_t"
+msgstr "Ausschneiden"
+
+# from: Geany
+#: ../src/sheet-control-gui.c:2249 ../src/wbc-gtk-actions.c:2263
+msgid "_Paste"
+msgstr "Afügen"
+
+# from: Geany
+#: ../src/sheet-control-gui.c:2319
+msgid "Up"
+msgstr "Erop"
+
+# from: KDE Frameworks
+#: ../src/sheet-object.c:278 ../src/wbc-gtk-actions.c:2066
+msgid "_Delete"
+msgstr "Läschen"
+
+# from: Geany
+#: ../src/sheet-object.c:280 ../src/wbc-gtk-actions.c:2029
+msgid "Print"
+msgstr "Drécken"
+
+# from: Geany
+#: ../src/sheet-object-component.c:191
+msgid "Save as"
+msgstr "Späicheren als"
+
+# from: LibreOffice
+#: ../src/sheet-object-widget.c:898 ../src/wbc-gtk-actions.c:3385
+#: ../templates/autoformat/autoformat.3D.button.xml.in.h:1
+msgid "Button"
+msgstr "Knäppchen"
+
+# from: Geany
+#: ../src/sheet-view.c:419
+msgid "Copy"
+msgstr "Kopéieren"
+
+# from: Geany
+#: ../src/sheet-view.c:444 ../src/sheet-view.c:447
+msgid "Cut"
+msgstr "Ausschneiden"
+
+# from: LibreOffice
+#: ../src/tools/analysis-tools.c:4058
+msgid "Point"
+msgstr "Punkt"
+
+# from: Geany
+#: ../src/tools/gnm-solver.c:1661
+msgid "Status"
+msgstr "Status"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1677
+msgid "Maximize"
+msgstr "Maximéieren"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1747
+msgid "Condition"
+msgstr "Konditioun"
+
+# from: LibreOffice
+#: ../src/tools/simulation.c:249
+msgid "Mode"
+msgstr "Modus"
+
+# from: LibreOffice
+#: ../src/tools/simulation.c:254
+msgid "Range"
+msgstr "Beräich"
+
+# from: LibreOffice
+#: ../src/tools/simulation.c:255 ../src/wbc-gtk.c:4061
+msgid "Count"
+msgstr "Unzuel"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:1243
+msgid "Sort"
+msgstr "Zortéieren"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:1971
+msgid "_File"
+msgstr "Fichier"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:1980
+msgid "_New"
+msgstr "Nei"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:2017
+msgid "Page Set_up..."
+msgstr "Säitenastellungen…"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2044
+msgid "_Close"
+msgstr "Zoumaachen"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2046
+msgid "Close the current file"
+msgstr "Aktuellen Fichier zoumaachen"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2051
+msgid "_Quit"
+msgstr "Ophalen"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2058
+msgid "_Edit"
+msgstr "Beaarbeschten"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2062
+msgid "C_lear"
+msgstr "Eidelmaachen"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2069
+msgid "_Modify"
+msgstr "Veränneren"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2075
+msgid "_Select"
+msgstr "Auswielen"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2088
+msgid "_View"
+msgstr "Usicht"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2119
+msgid "F_ormat"
+msgstr "Formateiren"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2125
+msgid "_Text"
+msgstr "Text"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2128 ../src/wbc-gtk-actions.c:3646
+msgid "_Underline"
+msgstr "Ënnerstrach"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2141
+msgid "_Tools"
+msgstr "Geschir"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2188
+msgid "_Data"
+msgstr "Daten"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2191
+msgid "_Filter"
+msgstr "Filter"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2213
+msgid "_Help"
+msgstr "Hëllef"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2218 ../src/wbc-gtk-actions.c:2414
+msgid "_Contents"
+msgstr "Inhalt"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2225
+msgid "_Functions"
+msgstr "Fonctiounen"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2301
+msgid "_Remove"
+msgstr "Ewechmaachen"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:2343
+msgid "F_ull Screen"
+msgstr "Vollbild"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2648
+msgid "Zoom _In"
+msgstr "Eran zoomen"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2655
+msgid "Zoom _Out"
+msgstr "Eraus zoomen"
+
+# from: Ubuntu Ubiquity
+#: ../src/wbc-gtk-actions.c:2923
+msgid "_Add..."
+msgstr "Bäifügen..."
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:3278
+msgid "_Refresh"
+msgstr "Nei lueden"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3349
+#: ../templates/autoformat/autoformat.3D.list.xml.in.h:1
+msgid "List"
+msgstr "Lëscht"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3367
+msgid "Arrow"
+msgstr "Feiler"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3373
+msgid "Rectangle"
+msgstr "Rechteck"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3379
+msgid "Ellipse"
+msgstr "Ellipse"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3423
+msgid "Currency"
+msgstr "Währung"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3578
+msgid "_Center"
+msgstr "Mëtt"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3630
+msgid "_Bold"
+msgstr "Fett"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3638
+msgid "_Italic"
+msgstr "Kursiv"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3675
+msgid "_Strikethrough"
+msgstr "Duerchgestrach"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3969 ../src/wbc-gtk-actions.c:3970
+msgid "Borders"
+msgstr "Konturen"
+
+# from: LibreOffice
+#: ../src/wbc-gtk.c:519
+msgid "Remove"
+msgstr "Ewechmaachen"
+
+# from: Geany
+#: ../src/wbc-gtk.c:520
+msgid "Rename"
+msgstr "Ëmbenennen"
+
+# from: Geany
+#: ../src/wbc-gtk.c:522
+msgid "Select"
+msgstr "Auswielen"
+
+# from: Geany
+#: ../src/wbc-gtk.c:1744
+msgid "_Redo"
+msgstr "Widderhuelen"
+
+# from: Geany
+#: ../src/wbc-gtk.c:1745
+msgid "_Undo"
+msgstr "Réckgängeg"
+
+# from: Geany
+#: ../src/workbook-cmd-format.c:96
+msgid "Increase Indent"
+msgstr "Méi arécken"
+
+# from: Geany
+#: ../src/workbook-cmd-format.c:113
+msgid "Decrease Indent"
+msgstr "Manner arécken"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.Colourful.black.xml.in.h:1
+msgid "Black"
+msgstr "Schwaarz"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.Colourful.blue.xml.in.h:1
+msgid "Blue"
+msgstr "Blo"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.Colourful.orange.xml.in.h:1
+msgid "Orange"
+msgstr "Orange"
+
+# from: Geany
+#: ../templates/autoformat/autoformat.General.basic.xml.in.h:1
+#: ../templates/autoformat/autoformat.List.basic.xml.in.h:1
+msgid "Basic"
+msgstr "Einfach"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.General.table.xml.in.h:1
+msgid "Table"
+msgstr "Tabell"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.List.green.xml.in.h:1
+msgid "Green"
+msgstr "Gréng"

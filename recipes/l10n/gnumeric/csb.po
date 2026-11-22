@@ -1,0 +1,622 @@
+# gnumeric in csb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: csb\n"
+
+# from: KDE KIO
+#: ../plugins/fn-info/plugin.xml.in.h:3 ../src/gui-util.c:1053
+msgid "Information"
+msgstr "Wëdowiédzô"
+
+# from: Ubuntu Ubiquity
+#: ../plugins/mps/mps.c:592 ../src/dialogs/dialog-formula-guru.c:895
+#: ../src/dialogs/dialog-search.c:437 ../src/tools/gnm-solver.c:1660
+msgid "Type"
+msgstr "Ôrt"
+
+# from: KDE Frameworks
+#: ../src/cmd-edit.c:304 ../src/cmd-edit.c:371
+msgid "Paste"
+msgstr "Wlepi"
+
+# from: KDE Frameworks
+#: ../src/commands.c:1589 ../src/commands.c:1590 ../src/sheet.c:4942
+msgid "Clear"
+msgstr "Wëczëszczë"
+
+# from: KDE KIO
+#: ../src/commands.c:2158 ../src/dialogs/dialog-preferences.c:1224
+msgid "Sorting"
+msgstr "Zortowanié"
+
+# from: Firefox
+#: ../src/commands.c:4853 ../src/commands.c:5924
+#: ../src/dialogs/dialog-doc-metadata.c:1902
+#: ../src/dialogs/dialog-formula-guru.c:891
+#: ../src/dialogs/dialog-function-select.c:1279
+#: ../src/dialogs/dialog-scenarios.c:521 ../src/dialogs/dialog-simulation.c:213
+#: ../src/dialogs/dialog-zoom.c:194 ../src/format-template.c:216
+msgid "Name"
+msgstr "Miono"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-about.c:66
+msgid "Documentation"
+msgstr "Dokùmentacëjô"
+
+# from: KDE Frameworks
+#. xgettext: This refers to a "none underline"
+#: ../src/dialogs/dialog-cell-format.c:71
+#: ../src/dialogs/dialog-cell-format.c:867
+msgctxt "underline"
+msgid "None"
+msgstr "Felëjë"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-cell-format.c:1726 ../src/dialogs/data-slicer.ui.h:2
+msgid "Source"
+msgstr "Zdrój"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-data-slicer.c:140
+msgid "Filter"
+msgstr "Filter"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-delete-cells.c:122
+#: ../src/dialogs/scenario-manager.ui.h:4 ../src/wbc-gtk-actions.c:334
+#: ../src/wbc-gtk-actions.c:348
+msgid "Delete"
+msgstr "Rëmôj"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-doc-metadata.c:711
+msgid "Unknown"
+msgstr "NIeznóny"
+
+# from: KDE Frameworks
+#. IMPORTANT: OBEY THE ORDER 0 - 3 - 2 - 1
+#: ../src/dialogs/dialog-doc-metadata.c:2227
+#: ../src/dialogs/doc-meta-data.ui.h:14 ../src/dialogs/hf-config.ui.h:18
+msgid "File"
+msgstr "Lopk"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-doc-metadata.c:2229
+#: ../src/dialogs/doc-meta-data.ui.h:35
+msgid "Properties"
+msgstr "Swòjizna"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-doc-metadata.c:2230
+#: ../src/dialogs/dialog-function-select.c:1284
+#: ../src/dialogs/dialog-plugin-manager.c:710
+#: ../src/dialogs/dialog-sheet-compare.c:713
+#: ../src/dialogs/doc-meta-data.ui.h:29 ../src/ssconvert.c:370
+msgid "Description"
+msgstr "Òpisënk"
+
+# from: Ubuntu Ubiquity
+#: ../src/dialogs/dialog-password.c:59
+msgid "Password:"
+msgstr "Parola:"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-plugin-manager.c:273 ../src/gui-file.c:784
+msgid "Cancel"
+msgstr "Anulëjë"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-plugin-manager.c:733
+msgid "Directory"
+msgstr "Katalog"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-preferences.c:1217
+msgid "Tools"
+msgstr "Nôrzãdza"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-preferences.c:1218
+msgid "Undo"
+msgstr "Copni"
+
+# from: Ubuntu Ubiquity
+#: ../src/dialogs/dialog-quit.c:115
+msgid "unknown"
+msgstr "nieznóny"
+
+# from: Firefox
+#: ../src/dialogs/dialog-random-generator.c:130
+msgid "F"
+msgstr "k"
+
+# from: Ubuntu Ubiquity
+#: ../src/dialogs/dialog-sheet-compare.c:212
+#: ../src/dialogs/dialog-sheet-compare.c:266
+msgid "Size"
+msgstr "Miara"
+
+# from: Firefox
+#: ../src/dialogs/dialog-sheet-compare.c:272
+msgid "Added"
+msgstr "Dodóné"
+
+# from: Firefox
+#: ../src/dialogs/dialog-sheet-compare.c:377 ../src/wbc-gtk-actions.c:3411
+msgid "General"
+msgstr "Òglowé"
+
+# from: KDE Frameworks
+#. start sub menu
+#: ../src/dialogs/dialog-sheet-compare.c:378 ../src/dialogs/cell-format.ui.h:42
+#: ../src/sheet-control-gui.c:2313 ../src/wbc-gtk-actions.c:3862
+msgid "Left"
+msgstr "Lewò"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-sheet-compare.c:379 ../src/dialogs/cell-format.ui.h:43
+#: ../src/sheet-control-gui.c:2316 ../src/wbc-gtk-actions.c:3864
+msgid "Right"
+msgstr "Prawò"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-sheet-compare.c:393
+#: ../src/dialogs/autofilter-top10.ui.h:3 ../src/dialogs/cell-format.ui.h:40
+msgid "Top"
+msgstr "Góra"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-sheet-compare.c:394
+#: ../src/dialogs/autofilter-top10.ui.h:4 ../src/dialogs/cell-format.ui.h:44
+#: ../src/wbc-gtk-actions.c:3870
+msgid "Bottom"
+msgstr "Dół"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-sheet-compare.c:403 ../src/dialogs/cell-format.ui.h:45
+#: ../src/widgets/gnm-text-view.c:281
+msgid "None"
+msgstr "Felëjë"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-sheet-compare.c:721
+#: ../src/dialogs/search-replace.ui.h:6
+msgid "Location"
+msgstr "Pòłożenié"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-sheet-compare.c:740
+msgid "New"
+msgstr "Nowi"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-sheet-order.c:1496
+#: ../src/dialogs/dialog-sheet-order.c:1507
+msgid "Default"
+msgstr "Domëszlné"
+
+# from: Firefox
+#: ../src/dialogs/dialog-solver.c:603
+msgid "Done"
+msgstr "Parôt"
+
+# from: KDE Frameworks
+#: ../src/dialogs/advanced-filter.ui.h:5 ../src/dialogs/anova-one.ui.h:10
+#: ../src/dialogs/anova-two.ui.h:6 ../src/dialogs/chi-squared.ui.h:10
+#: ../src/dialogs/consolidate.ui.h:12 ../src/dialogs/correlation.ui.h:10
+#: ../src/dialogs/covariance.ui.h:10 ../src/dialogs/descriptive-stats.ui.h:10
+#: ../src/dialogs/exp-smoothing.ui.h:14 ../src/dialogs/fourier-analysis.ui.h:9
+#: ../src/dialogs/moving-averages.ui.h:13
+#: ../src/dialogs/normality-tests.ui.h:10 ../src/dialogs/one-mean-test.ui.h:10
+#: ../src/dialogs/principal-components.ui.h:10
+#: ../src/dialogs/random-generation-cor.ui.h:5 ../src/dialogs/rank.ui.h:10
+#: ../src/dialogs/sign-test.ui.h:10 ../src/dialogs/variance-tests.ui.h:5
+#: ../src/dialogs/wilcoxon-mann-whitney.ui.h:5
+msgid "Input"
+msgstr "Nowô skrodzënô"
+
+# from: KDE Dolphin
+#. Group by Columns
+#: ../src/dialogs/anova-one.ui.h:5 ../src/dialogs/chi-squared.ui.h:5
+#: ../src/dialogs/correlation.ui.h:6 ../src/dialogs/covariance.ui.h:6
+#: ../src/dialogs/descriptive-stats.ui.h:6
+#: ../src/dialogs/fourier-analysis.ui.h:5 ../src/dialogs/frequency.ui.h:6
+#: ../src/dialogs/histogram.ui.h:6 ../src/dialogs/normality-tests.ui.h:6
+#: ../src/dialogs/one-mean-test.ui.h:5
+#: ../src/dialogs/principal-components.ui.h:6 ../src/dialogs/rank.ui.h:6
+#: ../src/dialogs/sampling.ui.h:6 ../src/dialogs/sign-test.ui.h:5
+msgctxt "groupby"
+msgid "_Columns"
+msgstr "Kòlumnë"
+
+# from: KDE KIO
+#: ../src/dialogs/anova-one.ui.h:12 ../src/dialogs/anova-two.ui.h:8
+#: ../src/dialogs/chi-squared.ui.h:14 ../src/dialogs/exp-smoothing.ui.h:26
+#: ../src/dialogs/fill-series.ui.h:18 ../src/dialogs/fourier-analysis.ui.h:11
+#: ../src/dialogs/moving-averages.ui.h:25
+#: ../src/dialogs/random-generation-cor.ui.h:7
+#: ../src/dialogs/random-generation.ui.h:7 ../src/dialogs/rank.ui.h:14
+#: ../src/dialogs/scenario-manager.ui.h:11 ../src/dialogs/sheet-compare.ui.h:6
+#: ../src/dialogs/simulation.ui.h:11 ../src/dialogs/solver.ui.h:34
+msgid "Options"
+msgstr "Òptacëje"
+
+# from: KDE Frameworks
+#: ../src/dialogs/autoformat.ui.h:3
+msgid "_Settings"
+msgstr "Nastôwë"
+
+# from: KDE Frameworks
+#: ../src/dialogs/autoformat.ui.h:10 ../src/dialogs/cell-format.ui.h:19
+msgid "_Left"
+msgstr "Lewò"
+
+# from: KDE Frameworks
+#: ../src/dialogs/autoformat.ui.h:11 ../src/dialogs/cell-format.ui.h:25
+msgid "_Right"
+msgstr "Prawò"
+
+# from: KDE Frameworks
+#: ../src/dialogs/autoformat.ui.h:12 ../src/dialogs/cell-format.ui.h:29
+msgid "_Top"
+msgstr "Góra"
+
+# from: KDE Frameworks
+#: ../src/dialogs/autoformat.ui.h:13 ../src/dialogs/cell-format.ui.h:31
+msgid "_Bottom"
+msgstr "Dół"
+
+# from: KDE Dolphin
+#: ../src/dialogs/autoformat.ui.h:15
+msgid "Preview"
+msgstr "Pòdzérk"
+
+# from: Firefox
+#: ../src/dialogs/cell-format.ui.h:20
+msgid "_General"
+msgstr "Òglowé"
+
+# from: KDE Frameworks
+#. Cell border
+#: ../src/dialogs/cell-format.ui.h:47
+msgctxt "border"
+msgid "None"
+msgstr "Felëjë"
+
+# from: KDE Frameworks
+#. Cell border line
+#: ../src/dialogs/cell-format.ui.h:55
+msgctxt "line"
+msgid "None"
+msgstr "Felëjë"
+
+# from: KDE Dolphin
+#. Group Columns
+#: ../src/dialogs/colrow.ui.h:3
+msgctxt "group"
+msgid "_Columns"
+msgstr "Kòlumnë"
+
+# from: Firefox
+#: ../src/dialogs/col-width.ui.h:4 ../src/dialogs/row-height.ui.h:4
+#: ../src/dialogs/sheetobject-size.ui.h:15
+msgid "x"
+msgstr "m"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-stf-export.ui.h:25 ../src/dialogs/quit.ui.h:2
+msgid "Select _All"
+msgstr "Zaznaczë wszëtkò"
+
+# from: Firefox
+#: ../src/dialogs/dialog-stf.ui.h:9
+msgid "F_inish"
+msgstr "Zakùńczë"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-stf.ui.h:53
+msgid "_Clear"
+msgstr "Wëczëszczë"
+
+# from: KDE Dolphin
+#. Columns in imported text
+#: ../src/dialogs/dialog-stf.ui.h:56
+msgctxt "import"
+msgid "Columns"
+msgstr "Kòlumnë"
+
+# from: Firefox
+#: ../src/dialogs/dialog-zoom.ui.h:1 ../src/wbc-gtk-actions.c:4127
+#: ../src/wbc-gtk-actions.c:4146
+msgid "Zoom"
+msgstr "Zwikszë"
+
+# from: KDE Dolphin
+#. Group by Columns
+#: ../src/dialogs/exp-smoothing.ui.h:5 ../src/dialogs/moving-averages.ui.h:5
+msgctxt "groupby"
+msgid "C_olumns"
+msgstr "Kòlumnë"
+
+# from: Firefox
+#: ../src/dialogs/exp-smoothing.ui.h:22 ../src/dialogs/moving-averages.ui.h:22
+msgid "n"
+msgstr "n"
+
+# from: KDE Frameworks
+#: ../src/dialogs/frequency.ui.h:10 ../src/dialogs/histogram.ui.h:10
+#: ../src/dialogs/kaplan-meier.ui.h:7 ../src/dialogs/mean-tests.ui.h:5
+#: ../src/dialogs/regression.ui.h:8 ../src/dialogs/sampling.ui.h:10
+#: ../src/dialogs/sign-test-two.ui.h:5
+msgid "_Input"
+msgstr "Nowô skrodzënô"
+
+# from: KDE KIO
+#: ../src/dialogs/kaplan-meier.ui.h:16 ../src/dialogs/regression.ui.h:13
+#: ../src/dialogs/sampling.ui.h:23
+msgid "O_ptions"
+msgstr "Òptacëje"
+
+# from: KDE KIO
+#: ../src/dialogs/mean-tests.ui.h:14
+msgid "_Unknown"
+msgstr "NIeznóny"
+
+# from: KDE Frameworks
+#. Cell operation while paste
+#: ../src/dialogs/paste-special.ui.h:16
+msgctxt "operation"
+msgid "_None"
+msgstr "Felëjë"
+
+# from: KDE Frameworks
+#. Region operation while paste
+#: ../src/dialogs/paste-special.ui.h:23
+msgctxt "operation"
+msgid "None"
+msgstr "Felëjë"
+
+# from: KDE Frameworks
+#: ../src/dialogs/quit.ui.h:12
+msgid "Save"
+msgstr "Zapiszë"
+
+# from: KDE Frameworks
+#: ../src/dialogs/scenario-manager.ui.h:8 ../src/dialogs/workbook-attr.ui.h:5
+msgid "View"
+msgstr "Wëzdrzatk"
+
+# from: KDE Dolphin
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:3
+msgctxt "sheetsize"
+msgid "Columns"
+msgstr "Kòlumnë"
+
+# from: KDE Dolphin
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:5
+msgctxt "shuffle"
+msgid "_Columns"
+msgstr "Kòlumnë"
+
+# from: KDE KIO
+#: ../src/dialogs/solver.ui.h:25
+msgid "Re_place"
+msgstr "Zastãpi"
+
+# from: Ubuntu Ubiquity
+#: ../src/dialogs/workbook-attr.ui.h:7
+msgid "Pa_ssword:"
+msgstr "Parola:"
+
+# from: Firefox
+#: ../src/gui-util.h:150
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "Òtemkni"
+
+# from: KDE Frameworks
+#: ../src/gui-util.h:153
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "Zapiszë"
+
+# from: KDE Dolphin
+#: ../src/gui-util.h:159
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "Anulëjë"
+
+# from: KDE Frameworks
+#: ../src/item-cursor.c:819
+msgid "_Move"
+msgstr "Przeniesë"
+
+# from: KDE Frameworks
+#: ../src/item-cursor.c:822 ../src/sheet-control-gui.c:2247
+#: ../src/sheet-object.c:258 ../src/sheet-object.c:277
+#: ../src/wbc-gtk-actions.c:2080
+msgid "_Copy"
+msgstr "Kòpérëjë"
+
+# from: KDE Dolphin
+#: ../src/item-cursor.c:843
+msgid "C_ancel"
+msgstr "Anulëjë"
+
+# from: KDE Frameworks
+#: ../src/sheet-control-gui.c:2245 ../src/sheet-object.c:276
+#: ../src/wbc-gtk-actions.c:2256
+msgid "Cu_t"
+msgstr "Wëtni"
+
+# from: KDE Frameworks
+#: ../src/sheet-control-gui.c:2249 ../src/wbc-gtk-actions.c:2263
+msgid "_Paste"
+msgstr "Wlepi"
+
+# from: KDE Frameworks
+#: ../src/sheet-control-gui.c:2319
+msgid "Up"
+msgstr "W górã"
+
+# from: KDE KIO
+#: ../src/sheet-object.c:278 ../src/wbc-gtk-actions.c:2066
+msgid "_Delete"
+msgstr "Rëmôj"
+
+# from: KDE Dolphin
+#: ../src/sheet-object-graph.c:399
+msgid "Open in _New Window"
+msgstr "Òtemkni w nowim òknie"
+
+# from: KDE Dolphin
+#. Translators: Series as "Columns"
+#: ../src/sheet-object-graph.c:769
+msgctxt "graph"
+msgid "Columns"
+msgstr "Kòlumnë"
+
+# from: KDE Frameworks
+#: ../src/sheet-view.c:419
+msgid "Copy"
+msgstr "Kòpérëjë"
+
+# from: KDE Frameworks
+#: ../src/sheet-view.c:444 ../src/sheet-view.c:447
+msgid "Cut"
+msgstr "Wëtni"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:1243
+msgid "Sort"
+msgstr "Zortëjë"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:1971
+msgid "_File"
+msgstr "Lopk"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:1980
+msgid "_New"
+msgstr "Nowi"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:2017
+msgid "Page Set_up..."
+msgstr "Nastawë stronë…"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2023
+msgid "Print Pre_view"
+msgstr "Pòdzérk wëdrëkù"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2044
+msgid "_Close"
+msgstr "Zamkni"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2051
+msgid "_Quit"
+msgstr "Zakùńczë"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2058
+msgid "_Edit"
+msgstr "Edicëjô"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2062
+msgid "C_lear"
+msgstr "Wëczëszczë"
+
+# from: KDE Dolphin
+#: ../src/wbc-gtk-actions.c:2075
+msgid "_Select"
+msgstr "Wëbierzë"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2088
+msgid "_View"
+msgstr "Wëzdrzatk"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:2094
+msgid "_Toolbars"
+msgstr "Lëstew nôrzãdłów"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2141
+msgid "_Tools"
+msgstr "Nôrzãdza"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2191
+msgid "_Filter"
+msgstr "Filter"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2213
+msgid "_Help"
+msgstr "Pòmòc"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:2343
+msgid "F_ull Screen"
+msgstr "Fùlekranowi trib"
+
+# from: KDE Dolphin
+#: ../src/wbc-gtk-actions.c:2453 ../src/wbc-gtk-actions.c:2678
+msgid "_Columns"
+msgstr "Kòlumnë"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2648
+msgid "Zoom _In"
+msgstr "Zwikszë"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2655
+msgid "Zoom _Out"
+msgstr "Zmiészë"
+
+# from: Ubuntu Ubiquity
+#: ../src/wbc-gtk-actions.c:2923
+msgid "_Add..."
+msgstr "Dodôj..."
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:4125
+msgid "_Zoom"
+msgstr "Zwikszë"
+
+# from: KDE KIO
+#: ../src/wbc-gtk.c:520
+msgid "Rename"
+msgstr "Zmieni miono"
+
+# from: KDE Dolphin
+#: ../src/wbc-gtk.c:522
+msgid "Select"
+msgstr "Wëbierzë"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk.c:1744
+msgid "_Redo"
+msgstr "Doprowôdzë nazôd"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk.c:1745
+msgid "_Undo"
+msgstr "Copni"
+
+# from: KDE Dolphin
+#: ../src/widgets/gnm-text-view.c:327
+msgid "Medium"
+msgstr "Strzédny"

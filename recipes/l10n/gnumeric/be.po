@@ -1,0 +1,2817 @@
+# gnumeric in be: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: be\n"
+
+# from: GTK 3
+#: ../gnumeric.desktop.in.h:2
+msgid "Spreadsheet"
+msgstr "Табліца"
+
+# from: Geany
+#: ../plugins/excel/ms-excel-util.c:698
+#: ../plugins/openoffice/openoffice-read.c:6197 ../src/print-info.c:674
+msgid "TAB"
+msgstr "ТАБ"
+
+# from: GLib
+#: ../plugins/excel/ms-excel-util.c:703
+#: ../plugins/openoffice/openoffice-read.c:6277
+#: ../plugins/openoffice/openoffice-read.c:6284 ../src/print-info.c:679
+#: ../src/ssgrep.c:75
+msgid "FILE"
+msgstr "ФАЙЛ"
+
+# from: GLib
+#: ../plugins/excel/ms-excel-util.c:704
+#: ../plugins/openoffice/openoffice-read.c:6275
+#: ../plugins/openoffice/openoffice-read.c:6280 ../src/print-info.c:680
+msgid "PATH"
+msgstr "ШЛЯХ"
+
+# from: LibreOffice
+#: ../plugins/fn-complex/plugin.xml.in.h:3
+msgid "Complex"
+msgstr "Складаныя"
+
+# from: LibreOffice
+#: ../plugins/fn-database/plugin.xml.in.h:3 ../plugins/gda/plugin.xml.in.h:1
+msgid "Database"
+msgstr "База даных"
+
+# from: LibreOffice
+#: ../plugins/fn-derivatives/plugin.xml.in.h:3
+#: ../plugins/fn-financial/plugin.xml.in.h:3
+#: ../plugins/sample_datasource/plugin.xml.in.h:3
+msgid "Finance"
+msgstr "Фінансы"
+
+# from: GNOME Settings
+#: ../plugins/fn-info/functions.c:1409 ../src/dialogs/dialog-cell-format.c:880
+#: ../src/dialogs/dialog-cell-format.c:2354
+#: ../src/dialogs/dialog-cell-format.c:2362 ../src/wbc-gtk-actions.c:3801
+msgid "Automatic"
+msgstr "Аўтаматычна"
+
+# from: GNOME Settings
+#: ../plugins/fn-info/functions.c:1409
+msgid "Manual"
+msgstr "Уручную"
+
+# from: GTK 3
+#: ../plugins/fn-info/plugin.xml.in.h:3 ../src/gui-util.c:1053
+msgid "Information"
+msgstr "Інфармацыя"
+
+# from: GTK 3
+#: ../plugins/fn-r/plugin.xml.in.h:3 ../plugins/fn-stat/plugin.xml.in.h:2
+#: ../src/dialogs/dialog-doc-metadata.c:2228
+#: ../src/dialogs/descriptive-stats.ui.h:20
+#: ../src/dialogs/doc-meta-data.ui.h:42
+msgid "Statistics"
+msgstr "Статыстыка"
+
+# from: GNOME Settings
+#: ../plugins/fn-string/plugin.xml.in.h:3
+#: ../src/dialogs/dialog-doc-metadata.c:1853 ../src/dialogs/dialog-search.c:387
+#: ../src/func.c:1099
+msgid "String"
+msgstr "Струна"
+
+# from: LibreOffice
+#. ----------------------------------------
+#: ../plugins/mps/mps.c:590 ../src/tools/gnm-solver.c:1879
+msgid "Constraint"
+msgstr "Абмежаванне"
+
+# from: GTK 3
+#: ../plugins/mps/mps.c:591 ../plugins/mps/mps.c:653
+#: ../src/dialogs/dialog-doc-metadata.c:1909
+#: ../src/dialogs/dialog-simulation.c:218 ../src/tools/gnm-solver.c:1659
+#: ../src/tools/gnm-solver.c:1704 ../src/tools/gnm-solver.c:1748
+msgid "Value"
+msgstr "Значэнне"
+
+# from: GTK 3
+#: ../plugins/mps/mps.c:592 ../src/dialogs/dialog-formula-guru.c:895
+#: ../src/dialogs/dialog-search.c:437 ../src/tools/gnm-solver.c:1660
+msgid "Type"
+msgstr "Тып"
+
+# from: LibreOffice
+#: ../plugins/openoffice/openoffice-read.c:2429
+#: ../plugins/openoffice/openoffice-write.c:5248
+#: ../plugins/openoffice/openoffice-write.c:5260 ../src/ssgrep.c:352
+msgid "cell"
+msgstr "ячэйка"
+
+# from: Geany
+#: ../plugins/python-loader/py-console.c:213
+msgid "C_ommand:"
+msgstr "Каманда:"
+
+# from: GNOME Settings
+#: ../plugins/python-loader/py-gnumeric.c:285
+msgid "Unknown error"
+msgstr "Невядомая памылка"
+
+# from: GTK 3
+#: ../schemas/org.gnome.gnumeric.dialogs.gschema.xml.in.in.h:88
+msgid "Paper"
+msgstr "Папера"
+
+# from: LibreOffice
+#: ../schemas/org.gnome.gnumeric.dialogs.gschema.xml.in.in.h:90
+msgid "Paper orientation"
+msgstr "Арыентацыя паперы"
+
+# from: GTK 3
+#: ../src/cmd-edit.c:304 ../src/cmd-edit.c:371
+msgid "Paste"
+msgstr "Уставіць"
+
+# from: GTK 3
+#: ../src/commands.c:1589 ../src/commands.c:1590 ../src/sheet.c:4942
+msgid "Clear"
+msgstr "Ачысціць"
+
+# from: Geany
+#: ../src/commands.c:1621
+msgid "all"
+msgstr "усё"
+
+# from: KDE KIO
+#: ../src/commands.c:2158 ../src/dialogs/dialog-preferences.c:1224
+msgid "Sorting"
+msgstr "Сартаванне"
+
+# from: GTK 3
+#: ../src/commands.c:4853 ../src/commands.c:5924
+#: ../src/dialogs/dialog-doc-metadata.c:1902
+#: ../src/dialogs/dialog-formula-guru.c:891
+#: ../src/dialogs/dialog-function-select.c:1279
+#: ../src/dialogs/dialog-scenarios.c:521 ../src/dialogs/dialog-simulation.c:213
+#: ../src/dialogs/dialog-zoom.c:194 ../src/format-template.c:216
+msgid "Name"
+msgstr "Назва"
+
+# from: Geany
+#: ../src/dialogs/dialog-about.c:60
+msgid "Features"
+msgstr "Магчымасці"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-about.c:66
+msgid "Documentation"
+msgstr "Дакументацыя"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-about.c:67
+msgid "Translation"
+msgstr "Пераклад"
+
+# from: Geany
+#: ../src/dialogs/dialog-analysis-tool-kaplan-meier.c:527
+#: ../src/wbc-gtk-actions.c:1028
+msgid "Group"
+msgstr "Група"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-analysis-tool-kaplan-meier.c:541
+msgid "From"
+msgstr "З"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-analysis-tool-kaplan-meier.c:553
+msgid "To"
+msgstr "Да"
+
+# from: GLib
+#: ../src/dialogs/dialog-autoformat.c:68
+msgid "Jan"
+msgstr "сту"
+
+# from: GLib
+#: ../src/dialogs/dialog-autoformat.c:68
+msgid "Feb"
+msgstr "лют"
+
+# from: GLib
+#: ../src/dialogs/dialog-autoformat.c:68
+msgid "Mar"
+msgstr "сак"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-autoformat.c:68 ../src/dialogs/dialog-autoformat.c:72
+#: ../src/tools/analysis-anova.c:558
+#: ../src/tools/analysis-wilcoxon-mann-whitney.c:144
+msgid "Total"
+msgstr "Агулам"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/dialog-autoformat.c:69
+msgid "North"
+msgstr "Паўночны"
+
+# from: Geany
+#: ../src/dialogs/dialog-autoformat.c:69
+msgid "6"
+msgstr "6"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/dialog-autoformat.c:70
+msgid "South"
+msgstr "Паўднёвы"
+
+# from: Xfce xfdesktop
+#: ../src/dialogs/dialog-autoformat.c:70
+msgid "12"
+msgstr "12"
+
+# from: Geany
+#: ../src/dialogs/dialog-autoformat.c:70
+msgid "4"
+msgstr "4"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/dialog-autoformat.c:71
+msgid "West"
+msgstr "Заходні"
+
+# from: Geany
+#: ../src/dialogs/dialog-autoformat.c:71
+msgid "8"
+msgstr "8"
+
+# from: Geany
+#: ../src/dialogs/dialog-autoformat.c:71
+msgid "2"
+msgstr "2"
+
+# from: GTK 3
+#. xgettext: This refers to a "none underline"
+#: ../src/dialogs/dialog-cell-format.c:71
+#: ../src/dialogs/dialog-cell-format.c:867
+msgctxt "underline"
+msgid "None"
+msgstr "Няма"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:72
+#: ../src/dialogs/dialog-cell-format.c:868
+msgctxt "underline"
+msgid "Single"
+msgstr "Адзінарны"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/dialog-cell-format.c:73
+#: ../src/dialogs/dialog-cell-format.c:869
+msgctxt "underline"
+msgid "Double"
+msgstr "Падвойная"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:469 ../src/dialogs/dialog-search.c:389
+#: ../src/func.c:1097 ../src/wbc-gtk-actions.c:3417
+msgid "Number"
+msgstr "Лік"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-cell-format.c:1726 ../src/dialogs/data-slicer.ui.h:2
+msgid "Source"
+msgstr "Зыходны элемент"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-cell-format.c:1747
+#: ../src/dialogs/doc-meta-data.ui.h:34 ../src/dialogs/so-radiobutton.ui.h:4
+msgid "Value:"
+msgstr "Значэнне:"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:2354
+#: ../src/dialogs/cell-format-cond.ui.h:8 ../src/dialogs/cell-format.ui.h:57
+msgid "Border"
+msgstr "Мяжа"
+
+# from: Geany
+#: ../src/dialogs/dialog-cell-format.c:2358
+#: ../src/dialogs/cell-format-cond.ui.h:9 ../src/dialogs/cell-format.ui.h:90
+#: ../src/wbc-gtk-actions.c:3849 ../src/wbc-gtk-actions.c:3850
+msgid "Background"
+msgstr "Фон"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-format.c:2362
+#: ../src/dialogs/dialog-sheet-compare.c:203
+msgid "Pattern"
+msgstr "Узор"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-cell-sort.c:144
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-cell-sort.c:1007
+msgid "Header"
+msgstr "Калонтытул верхні"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-data-slicer.c:140
+msgid "Filter"
+msgstr "Фільтр:"
+
+# from: LibreOffice
+#. end sub menu
+#. Row specific (Note some labels duplicate col labels)
+#: ../src/dialogs/dialog-data-slicer.c:141 ../src/sheet-control-gui.c:2352
+#: ../src/tools/analysis-tools.c:220 ../src/tools/analysis-tools.c:2896
+msgid "Row"
+msgstr "Радок"
+
+# from: LibreOffice
+#. end sub menu
+#. Column specific (Note some labels duplicate row labels)
+#: ../src/dialogs/dialog-data-slicer.c:142 ../src/sheet-control-gui.c:2344
+#: ../src/tools/analysis-tools.c:220 ../src/tools/analysis-tools.c:2897
+msgid "Column"
+msgstr "Слупок"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-data-slicer.c:143 ../src/dialogs/dialog-stf.ui.h:31
+msgid "Data"
+msgstr "Даныя"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-delete-cells.c:122
+#: ../src/dialogs/scenario-manager.ui.h:4 ../src/wbc-gtk-actions.c:334
+#: ../src/wbc-gtk-actions.c:348
+msgid "Delete"
+msgstr "Выдаліць"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "TRUE"
+msgstr "ПРАУДА"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-doc-metadata.c:505
+msgid "FALSE"
+msgstr "ХЛУСНЯ"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-doc-metadata.c:711
+msgid "Unknown"
+msgstr "Невядома"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/dialog-doc-metadata.c:1854
+msgid "Integer"
+msgstr "Цэлы"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-doc-metadata.c:1879
+msgid "Date & Time"
+msgstr "Дата і час"
+
+# from: GTK 3
+#. IMPORTANT: OBEY THE ORDER 0 - 3 - 2 - 1
+#: ../src/dialogs/dialog-doc-metadata.c:2227
+#: ../src/dialogs/doc-meta-data.ui.h:14 ../src/dialogs/hf-config.ui.h:18
+msgid "File"
+msgstr "Файл"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-doc-metadata.c:2229
+#: ../src/dialogs/doc-meta-data.ui.h:35
+msgid "Properties"
+msgstr "Уласцівасці"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-doc-metadata.c:2230
+#: ../src/dialogs/dialog-function-select.c:1284
+#: ../src/dialogs/dialog-plugin-manager.c:710
+#: ../src/dialogs/dialog-sheet-compare.c:713
+#: ../src/dialogs/doc-meta-data.ui.h:29 ../src/ssconvert.c:370
+msgid "Description"
+msgstr "Апісанне"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-function-select.c:769
+msgid "Arguments:"
+msgstr "Аргументы:"
+
+# from: KDE Frameworks
+#. Not translated
+#: ../src/dialogs/dialog-function-select.c:823
+msgid "See also: "
+msgstr "Таксама глядзіце:"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-function-select.c:840
+msgid ", "
+msgstr ", "
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-goto-cell.c:387 ../src/dialogs/dialog-search.c:437
+#: ../src/dialogs/hf-config.ui.h:22 ../src/dialogs/tabulate.ui.h:3
+#: ../src/sheet-control-gui.c:2333 ../src/tools/gnm-solver.c:1658
+#: ../src/tools/gnm-solver.c:1703 ../src/tools/gnm-solver.c:1844
+msgid "Cell"
+msgstr "Ячэйка"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-insert-cells.c:123 ../src/wbc-gtk.c:516
+msgid "Insert"
+msgstr "Insert"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-password.c:59
+msgid "Password:"
+msgstr "Пароль:"
+
+# from: Geany
+#: ../src/dialogs/dialog-plugin-manager.c:267
+msgid "Select Directory"
+msgstr "Выбраць каталог"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:273 ../src/gui-file.c:784
+msgid "Cancel"
+msgstr "Скасаваць"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-plugin-manager.c:274
+msgid "Add"
+msgstr "Дадаць"
+
+# from: Geany
+#: ../src/dialogs/dialog-plugin-manager.c:686
+msgid "Active"
+msgstr "Актыўны"
+
+# from: GTK 3
+#. Translate these?
+#: ../src/dialogs/dialog-plugin-manager.c:714 ../src/ssconvert.c:97
+#: ../src/ssconvert.c:120 ../src/ssconvert.c:369
+msgid "ID"
+msgstr "Ідэнтыфікатар"
+
+# from: KDE KIO
+#: ../src/dialogs/dialog-plugin-manager.c:733
+msgid "Directory"
+msgstr "Каталог"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-preferences.c:1161
+msgid "Correct _TWo INitial CApitals"
+msgstr "Выпраўляць ДЗве ВЯлікія літары на пачатку слова"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-preferences.c:1215
+#: ../src/dialogs/dialog-sheet-compare.c:206
+#: ../src/dialogs/cell-format-cond.ui.h:7 ../src/dialogs/cell-format.ui.h:38
+#: ../src/widgets/gnm-fontbutton.c:1158
+msgid "Font"
+msgstr "Шрыфт"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-preferences.c:1216
+msgid "Files"
+msgstr "Файлы"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-preferences.c:1217
+msgid "Tools"
+msgstr "Інструменты"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-preferences.c:1218
+msgid "Undo"
+msgstr "Адрабіць"
+
+# from: GNOME Shell
+#: ../src/dialogs/dialog-preferences.c:1219
+msgid "Windows"
+msgstr "Вокны"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-preferences.c:1225
+msgid "Screen"
+msgstr "Экран"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-printer-setup.c:787
+msgid "points"
+msgstr "пункты"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-printer-setup.c:791
+msgid "inches"
+msgstr "цалі"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-printer-setup.c:795
+msgid "mm"
+msgstr "мм"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-quit.c:115
+msgid "unknown"
+msgstr "невядома"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-random-generator.c:108
+#: ../src/dialogs/search-replace.ui.h:28 ../src/dialogs/search.ui.h:17
+#: ../src/widgets/gnm-text-view.c:326
+msgid "Normal"
+msgstr "Звычайны"
+
+# from: Firefox
+#: ../src/dialogs/dialog-random-generator.c:118
+msgid "Beta"
+msgstr "Бэта"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-random-generator.c:130
+msgid "F"
+msgstr "П"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-random-generator.c:132
+msgid "Gamma"
+msgstr "Гама"
+
+# from: GTK 3
+#.
+#. * xgettext: This is a time format for
+#. * g_date_time_format used in locales that use a
+#. * 24 hour clock.  You probably do not need to change
+#. * this.  The default will show things like "09:50"
+#. * and "21:50".
+#.
+#: ../src/dialogs/dialog-recent.c:205
+msgid "%H:%M"
+msgstr "%H:%M"
+
+# from: KDE Frameworks
+#: ../src/dialogs/dialog-search.c:372
+msgid "Comment"
+msgstr "Каментар"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-search.c:437 ../src/dialogs/dialog-so-styled.c:223
+msgid "Content"
+msgstr "Змест"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:205
+msgid "Font color"
+msgstr "Колер шрыфту"
+
+# from: GTK 3
+#. ALSO "<control>2"
+#: ../src/dialogs/dialog-sheet-compare.c:207 ../src/wbc-gtk-actions.c:3632
+#: ../src/widgets/gnm-text-view.c:329
+msgid "Bold"
+msgstr "Тоўсты"
+
+# from: GTK 3
+#. ALSO "<control>3"
+#: ../src/dialogs/dialog-sheet-compare.c:208 ../src/wbc-gtk-actions.c:3640
+msgid "Italic"
+msgstr "Курсіў"
+
+# from: GTK 3
+#. ALSO "<control>4"
+#: ../src/dialogs/dialog-sheet-compare.c:209 ../src/wbc-gtk-actions.c:3648
+msgid "Underline"
+msgstr "Падкрэсліванне"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:210 ../src/wbc-gtk-actions.c:3677
+msgid "Strikethrough"
+msgstr "Закрэсліванне"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:212
+#: ../src/dialogs/dialog-sheet-compare.c:266
+msgid "Size"
+msgstr "Памер"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:214 ../src/dialogs/data-slicer.ui.h:7
+#: ../src/dialogs/dialog-stf.ui.h:60
+msgid "Format"
+msgstr "Фармат"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:218
+msgid "Indentation"
+msgstr "Водступы"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:219
+msgid "Rotation"
+msgstr "Паварот"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:220 ../src/wbc-gtk-actions.c:2779
+msgid "Direction"
+msgstr "Напрамак"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-sheet-compare.c:224
+msgid "Locked"
+msgstr "Заблакавана"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:225
+msgid "Hidden"
+msgstr "Схаваны"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:228
+msgid "Hyperlink"
+msgstr "Гіперспасылка"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:256
+msgid "Formatting"
+msgstr "Фарматаванне"
+
+# from: Geany
+#: ../src/dialogs/dialog-sheet-compare.c:263
+msgid "Various"
+msgstr "Рознае"
+
+# from: Firefox
+#: ../src/dialogs/dialog-sheet-compare.c:272
+msgid "Added"
+msgstr "Дададзена"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:274
+msgid "Changed"
+msgstr "Зменена"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "Yes"
+msgstr "Так"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:358
+msgid "No"
+msgstr "Не"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:377 ../src/wbc-gtk-actions.c:3411
+msgid "General"
+msgstr "Агульныя"
+
+# from: GTK 3
+#. start sub menu
+#: ../src/dialogs/dialog-sheet-compare.c:378 ../src/dialogs/cell-format.ui.h:42
+#: ../src/sheet-control-gui.c:2313 ../src/wbc-gtk-actions.c:3862
+msgid "Left"
+msgstr "Улева"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:379 ../src/dialogs/cell-format.ui.h:43
+#: ../src/sheet-control-gui.c:2316 ../src/wbc-gtk-actions.c:3864
+msgid "Right"
+msgstr "Управа"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:380
+#: ../src/dialogs/dialog-sheet-compare.c:395
+msgid "Center"
+msgstr "Пасярэдзіне"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:381
+msgid "Fill"
+msgstr "Запоўніць па шырыні"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:384
+#: ../src/dialogs/dialog-sheet-compare.c:397 ../src/wbc-gtk-actions.c:3705
+msgid "Distributed"
+msgstr "Размеркаванне"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:393
+#: ../src/dialogs/autofilter-top10.ui.h:3 ../src/dialogs/cell-format.ui.h:40
+msgid "Top"
+msgstr "Уверх"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:394
+#: ../src/dialogs/autofilter-top10.ui.h:4 ../src/dialogs/cell-format.ui.h:44
+#: ../src/wbc-gtk-actions.c:3870
+msgid "Bottom"
+msgstr "Уніз"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:403 ../src/dialogs/cell-format.ui.h:45
+#: ../src/widgets/gnm-text-view.c:281
+msgid "None"
+msgstr "Няма"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:403 ../src/widgets/gnm-text-view.c:282
+msgid "Single"
+msgstr "Адзінарны"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/dialog-sheet-compare.c:403 ../src/widgets/gnm-text-view.c:283
+msgid "Double"
+msgstr "Падвойная"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-sheet-compare.c:408
+#: ../src/dialogs/dialog-stf-export.ui.h:19 ../src/sheet-object-graph.c:767
+msgid "Auto"
+msgstr "Аўта"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:526
+msgid "Unavailable"
+msgstr "Недаступна"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:721
+#: ../src/dialogs/search-replace.ui.h:6
+msgid "Location"
+msgstr "Размяшчэнне"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-compare.c:740
+msgid "New"
+msgstr "Новы"
+
+# from: GTK 3
+#. xgettext : "Lock" is short for locked.  Keep this short.
+#: ../src/dialogs/dialog-sheet-order.c:706
+msgid "Lock"
+msgstr "Заблакаваць"
+
+# from: LibreOffice
+#. Translators: Table header for column with number of "Rows"
+#: ../src/dialogs/dialog-sheet-order.c:742
+msgctxt "sheetlist"
+msgid "Rows"
+msgstr "Радкі"
+
+# from: Xfce thunar
+#: ../src/dialogs/dialog-sheet-order.c:773
+msgid "New Name"
+msgstr "Новая назва"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-sheet-order.c:1496
+#: ../src/dialogs/dialog-sheet-order.c:1507
+msgid "Default"
+msgstr "Прадвызначаная"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-simulation.c:234 ../src/wbc-gtk.c:4060
+msgid "Average"
+msgstr "Сярэдняе"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-solver.c:552 ../src/tools/gnm-solver.c:1688
+msgid "Optimal"
+msgstr "Аптымальна"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:590
+msgid "Ready"
+msgstr "Гатовы"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-solver.c:593
+msgid "Preparing"
+msgstr "Падрыхтоўка"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:603
+msgid "Done"
+msgstr "Гатова"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-solver.c:607 ../src/gui-util.c:1068
+msgid "Error"
+msgstr "Памылка"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-solver.c:610
+msgid "Cancelled"
+msgstr "Скасавана"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf-export.c:588
+msgid "Export"
+msgstr "Экспарт"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf-main-page.c:384 ../src/wbc-gtk-actions.c:3361
+msgid "Line"
+msgstr "Радок"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-main-page.c:396
+msgid "Text"
+msgstr "Тэкст"
+
+# from: KDE Frameworks
+#: ../src/dialogs/advanced-filter.ui.h:5 ../src/dialogs/anova-one.ui.h:10
+#: ../src/dialogs/anova-two.ui.h:6 ../src/dialogs/chi-squared.ui.h:10
+#: ../src/dialogs/consolidate.ui.h:12 ../src/dialogs/correlation.ui.h:10
+#: ../src/dialogs/covariance.ui.h:10 ../src/dialogs/descriptive-stats.ui.h:10
+#: ../src/dialogs/exp-smoothing.ui.h:14 ../src/dialogs/fourier-analysis.ui.h:9
+#: ../src/dialogs/moving-averages.ui.h:13
+#: ../src/dialogs/normality-tests.ui.h:10 ../src/dialogs/one-mean-test.ui.h:10
+#: ../src/dialogs/principal-components.ui.h:10
+#: ../src/dialogs/random-generation-cor.ui.h:5 ../src/dialogs/rank.ui.h:10
+#: ../src/dialogs/sign-test.ui.h:10 ../src/dialogs/variance-tests.ui.h:5
+#: ../src/dialogs/wilcoxon-mann-whitney.ui.h:5
+msgid "Input"
+msgstr "Увод"
+
+# from: GNOME Settings
+#: ../src/dialogs/advanced-filter.ui.h:6 ../src/dialogs/anova-one.ui.h:13
+#: ../src/dialogs/anova-two.ui.h:9 ../src/dialogs/chi-squared.ui.h:15
+#: ../src/dialogs/consolidate.ui.h:13 ../src/dialogs/correlation.ui.h:11
+#: ../src/dialogs/covariance.ui.h:11 ../src/dialogs/descriptive-stats.ui.h:21
+#: ../src/dialogs/exp-smoothing.ui.h:27 ../src/dialogs/fill-series.ui.h:19
+#: ../src/dialogs/fourier-analysis.ui.h:12
+#: ../src/dialogs/moving-averages.ui.h:26
+#: ../src/dialogs/normality-tests.ui.h:18 ../src/dialogs/one-mean-test.ui.h:14
+#: ../src/dialogs/principal-components.ui.h:11
+#: ../src/dialogs/random-generation-cor.ui.h:8
+#: ../src/dialogs/random-generation.ui.h:8 ../src/dialogs/rank.ui.h:15
+#: ../src/dialogs/sign-test.ui.h:16 ../src/dialogs/simulation.ui.h:19
+#: ../src/dialogs/variance-tests.ui.h:9
+#: ../src/dialogs/wilcoxon-mann-whitney.ui.h:6
+msgid "Output"
+msgstr "Выхад"
+
+# from: LibreOffice
+#. Group by Columns
+#: ../src/dialogs/anova-one.ui.h:5 ../src/dialogs/chi-squared.ui.h:5
+#: ../src/dialogs/correlation.ui.h:6 ../src/dialogs/covariance.ui.h:6
+#: ../src/dialogs/descriptive-stats.ui.h:6
+#: ../src/dialogs/fourier-analysis.ui.h:5 ../src/dialogs/frequency.ui.h:6
+#: ../src/dialogs/histogram.ui.h:6 ../src/dialogs/normality-tests.ui.h:6
+#: ../src/dialogs/one-mean-test.ui.h:5
+#: ../src/dialogs/principal-components.ui.h:6 ../src/dialogs/rank.ui.h:6
+#: ../src/dialogs/sampling.ui.h:6 ../src/dialogs/sign-test.ui.h:5
+msgctxt "groupby"
+msgid "_Columns"
+msgstr "Слупкі"
+
+# from: LibreOffice
+#. Group by Rows
+#: ../src/dialogs/anova-one.ui.h:7 ../src/dialogs/chi-squared.ui.h:7
+#: ../src/dialogs/correlation.ui.h:8 ../src/dialogs/covariance.ui.h:8
+#: ../src/dialogs/descriptive-stats.ui.h:8 ../src/dialogs/exp-smoothing.ui.h:7
+#: ../src/dialogs/fourier-analysis.ui.h:7 ../src/dialogs/frequency.ui.h:8
+#: ../src/dialogs/histogram.ui.h:8 ../src/dialogs/moving-averages.ui.h:7
+#: ../src/dialogs/normality-tests.ui.h:8 ../src/dialogs/one-mean-test.ui.h:7
+#: ../src/dialogs/principal-components.ui.h:8 ../src/dialogs/rank.ui.h:8
+#: ../src/dialogs/sampling.ui.h:8 ../src/dialogs/sign-test.ui.h:7
+msgctxt "groupby"
+msgid "_Rows"
+msgstr "Радкі"
+
+# from: Geany
+#: ../src/dialogs/anova-one.ui.h:9 ../src/dialogs/anova-two.ui.h:3
+#: ../src/dialogs/chi-squared.ui.h:9 ../src/dialogs/correlation.ui.h:4
+#: ../src/dialogs/covariance.ui.h:4 ../src/dialogs/descriptive-stats.ui.h:4
+#: ../src/dialogs/exp-smoothing.ui.h:8 ../src/dialogs/fourier-analysis.ui.h:8
+#: ../src/dialogs/frequency.ui.h:4 ../src/dialogs/histogram.ui.h:4
+#: ../src/dialogs/mean-tests.ui.h:4 ../src/dialogs/moving-averages.ui.h:8
+#: ../src/dialogs/normality-tests.ui.h:4 ../src/dialogs/one-mean-test.ui.h:9
+#: ../src/dialogs/principal-components.ui.h:4 ../src/dialogs/rank.ui.h:4
+#: ../src/dialogs/regression.ui.h:7 ../src/dialogs/sampling.ui.h:4
+#: ../src/dialogs/sign-test-two.ui.h:4 ../src/dialogs/sign-test.ui.h:9
+#: ../src/dialogs/variance-tests.ui.h:4
+#: ../src/dialogs/wilcoxon-mann-whitney.ui.h:4
+msgid "_Labels"
+msgstr "Меткі"
+
+# from: Geany
+#: ../src/dialogs/anova-one.ui.h:12 ../src/dialogs/anova-two.ui.h:8
+#: ../src/dialogs/chi-squared.ui.h:14 ../src/dialogs/exp-smoothing.ui.h:26
+#: ../src/dialogs/fill-series.ui.h:18 ../src/dialogs/fourier-analysis.ui.h:11
+#: ../src/dialogs/moving-averages.ui.h:25
+#: ../src/dialogs/random-generation-cor.ui.h:7
+#: ../src/dialogs/random-generation.ui.h:7 ../src/dialogs/rank.ui.h:14
+#: ../src/dialogs/scenario-manager.ui.h:11 ../src/dialogs/sheet-compare.ui.h:6
+#: ../src/dialogs/simulation.ui.h:11 ../src/dialogs/solver.ui.h:34
+msgid "Options"
+msgstr "Налады"
+
+# from: Geany
+#: ../src/dialogs/anova-two.ui.h:5 ../src/dialogs/descriptive-stats.ui.h:19
+#: ../src/dialogs/random-generation.ui.h:6 ../src/dialogs/sampling.ui.h:21
+msgid "1"
+msgstr "1"
+
+# from: LibreOffice
+#: ../src/dialogs/autofilter-expression.ui.h:4
+msgid "_Or"
+msgstr "Або"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/autofilter-top10.ui.h:5
+msgid "Items"
+msgstr "Элементы"
+
+# from: LibreOffice
+#: ../src/dialogs/autoformat.ui.h:2
+msgid "C_ategory:"
+msgstr "Катэгорыя:"
+
+# from: Geany
+#: ../src/dialogs/autoformat.ui.h:3
+msgid "_Settings"
+msgstr "Наладкі"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:10 ../src/dialogs/cell-format.ui.h:19
+msgid "_Left"
+msgstr "Улева"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:11 ../src/dialogs/cell-format.ui.h:25
+msgid "_Right"
+msgstr "Управа"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:12 ../src/dialogs/cell-format.ui.h:29
+msgid "_Top"
+msgstr "Уверх"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:13 ../src/dialogs/cell-format.ui.h:31
+msgid "_Bottom"
+msgstr "Уніз"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:15
+msgid "Preview"
+msgstr "Папярэдні прагляд"
+
+# from: GTK 3
+#: ../src/dialogs/autoformat.ui.h:16
+msgid "Name:"
+msgstr "Назва:"
+
+# from: LibreOffice
+#: ../src/dialogs/autoformat.ui.h:17 ../src/dialogs/doc-meta-data.ui.h:17
+msgid "Author:"
+msgstr "Аўтар: "
+
+# from: LibreOffice
+#: ../src/dialogs/autoformat.ui.h:18 ../src/dialogs/doc-meta-data.ui.h:20
+#: ../src/dialogs/function-select.ui.h:3
+msgid "Category:"
+msgstr "Катэгорыя:"
+
+# from: Xfce thunar
+#: ../src/dialogs/autoformat.ui.h:19
+msgid "Description:"
+msgstr "Апісанне:"
+
+# from: Geany
+#: ../src/dialogs/autosave.ui.h:1
+msgid "Auto Save"
+msgstr "Аўтазахаванне"
+
+# from: LibreOffice
+#: ../src/dialogs/autosave.ui.h:3
+msgid "_minutes"
+msgstr "мінуты"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/cell-format-cond.ui.h:2
+msgid "E_xpand"
+msgstr "Пашыральнік"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:3
+msgid "Condition:"
+msgstr "Умова:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:6 ../src/dialogs/cell-format.ui.h:37
+msgid "Alignment"
+msgstr "Выраўноўванне"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format-cond.ui.h:13
+msgid "_Edit Style"
+msgstr "Правіць стыль"
+
+# from: GNOME Settings
+#: ../src/dialogs/cell-format.ui.h:3
+msgid "Numbers"
+msgstr "Лікі"
+
+# from: KDE KIO
+#: ../src/dialogs/cell-format.ui.h:5 ../src/dialogs/hf-config.ui.h:8
+#: ../src/wbc-gtk-actions.c:3448
+msgid "Date"
+msgstr "Дата"
+
+# from: GNOME Settings
+#: ../src/dialogs/cell-format.ui.h:6 ../src/dialogs/hf-config.ui.h:10
+#: ../src/tools/analysis-exp-smoothing.c:735
+#: ../src/tools/analysis-exp-smoothing.c:1058
+#: ../src/tools/analysis-kaplan-meier.c:121 ../src/wbc-gtk-actions.c:3454
+msgid "Time"
+msgstr "Час"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:8 ../src/dialogs/dialog-stf-export.ui.h:16
+msgid "Custom"
+msgstr "Адвольны"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:20
+msgid "_General"
+msgstr "Агульныя"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:22
+msgid "_Indent:"
+msgstr "Водступ:"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:24
+msgid "Ce_nter"
+msgstr "Пасярэдзіне"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:26
+msgid "_Fill"
+msgstr "Запоўніць па шырыні"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:28
+msgid "D_istributed"
+msgstr "Размеркаванне"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:30
+msgid "C_enter"
+msgstr "Пасярэдзіне"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:33
+msgid "_Distributed"
+msgstr "Размеркаванне"
+
+# from: GTK 3
+#. Cell border
+#: ../src/dialogs/cell-format.ui.h:47
+msgctxt "border"
+msgid "None"
+msgstr "Няма"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:48
+msgid "Outline"
+msgstr "Контур"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:50
+msgid "Inside"
+msgstr "Усярэдзіне"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:53
+msgid "Style:"
+msgstr "Стыль:"
+
+# from: GTK 3
+#. Cell border line
+#: ../src/dialogs/cell-format.ui.h:55
+msgctxt "line"
+msgid "None"
+msgstr "Няма"
+
+# from: Geany
+#: ../src/dialogs/cell-format.ui.h:56
+msgid "C_olor:"
+msgstr "Колер:"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/cell-format.ui.h:58
+msgid "<b>Background</b>"
+msgstr "<b>Фон</b>"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:61
+msgid "Solid"
+msgstr "Суцэльны"
+
+# from: GTK 3
+#: ../src/dialogs/cell-format.ui.h:91
+msgid "_Lock"
+msgstr "Заблакаваць"
+
+# from: KDE KIO
+#: ../src/dialogs/cell-format.ui.h:92
+msgid "Hi_de"
+msgstr "Схаваць"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:98
+msgid "Con_dition:"
+msgstr "Умова:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:102
+msgid "Ac_tion:"
+msgstr "Дзеянне: "
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/cell-format.ui.h:103
+msgid "Titl_e:"
+msgstr "Загаловак:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-format.ui.h:104
+msgid "_Message:"
+msgstr "Message:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-sort.ui.h:4
+msgid "Locale:"
+msgstr "Лакалізацыя:"
+
+# from: LibreOffice
+#: ../src/dialogs/cell-sort.ui.h:9 ../src/dialogs/so-scrollbar.ui.h:3
+msgid "Direction:"
+msgstr "Напрамак:"
+
+# from: Geany
+#: ../src/dialogs/cell-sort.ui.h:10
+msgid "Range:"
+msgstr "Інтэрвал:"
+
+# from: LibreOffice
+#. Group Columns
+#: ../src/dialogs/colrow.ui.h:3
+msgctxt "group"
+msgid "_Columns"
+msgstr "Слупкі"
+
+# from: LibreOffice
+#. Group Rows
+#: ../src/dialogs/colrow.ui.h:5
+msgctxt "group"
+msgid "_Rows"
+msgstr "Радкі"
+
+# from: KDE KIO
+#: ../src/dialogs/col-width.ui.h:4 ../src/dialogs/row-height.ui.h:4
+#: ../src/dialogs/sheetobject-size.ui.h:15
+msgid "x"
+msgstr "x"
+
+# from: LibreOffice
+#: ../src/dialogs/dao.ui.h:1
+msgid "Values"
+msgstr "Значэнні"
+
+# from: Geany
+#: ../src/dialogs/data-slicer.ui.h:3
+msgid "_Format"
+msgstr "Фармат"
+
+# from: GNOME Settings
+#: ../src/dialogs/data-slicer.ui.h:4
+msgid "_Style"
+msgstr "Стыль"
+
+# from: GTK 3
+#: ../src/dialogs/data-slicer.ui.h:6
+msgid "_Layout"
+msgstr "Размяшчэнне"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:5
+msgid "Always"
+msgstr "Заўсёды"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf-export.ui.h:6
+msgid "Never"
+msgstr "Ніколі"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:7
+msgid "Space"
+msgstr "Прабел"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:8
+msgid "Tab"
+msgstr "Tab"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:18
+msgid "Escape"
+msgstr "Escape"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf-export.ui.h:21
+msgid "Preserve"
+msgstr "Не змяняць"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf-export.ui.h:25 ../src/dialogs/quit.ui.h:2
+msgid "Select _All"
+msgstr "Вылучыць усё"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.ui.h:39
+msgid "_Locale"
+msgstr "Лакаль"
+
+# from: Xfce thunar
+#: ../src/dialogs/dialog-stf-export.ui.h:41
+msgid "_Format:"
+msgstr "Фармат:"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.ui.h:42 ../src/dialogs/dialog-stf.ui.h:1
+msgid "\""
+msgstr "\""
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf-export.ui.h:43 ../src/dialogs/dialog-stf.ui.h:2
+msgid "'"
+msgstr "'"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:9
+msgid "F_inish"
+msgstr "Скончыць"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf.ui.h:11
+msgid "Encoding:"
+msgstr "Кадыроўка:"
+
+# from: Geany
+#: ../src/dialogs/dialog-stf.ui.h:14
+msgid "_Unix (LF)"
+msgstr "Unix (LF)"
+
+# from: GNOME Settings
+#: ../src/dialogs/dialog-stf.ui.h:32
+msgid "Main"
+msgstr "Асноўная"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:35
+msgid "_Space"
+msgstr "Прабел"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:36
+msgid "_Tab"
+msgstr "Tab"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:41
+msgid "C_ustom"
+msgstr "Адвольны"
+
+# from: GTK 3
+#: ../src/dialogs/dialog-stf.ui.h:53
+msgid "_Clear"
+msgstr "Ачысціць"
+
+# from: LibreOffice
+#. Columns in imported text
+#: ../src/dialogs/dialog-stf.ui.h:56
+msgctxt "import"
+msgid "Columns"
+msgstr "Слупкі"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-stf.ui.h:57
+msgid "Fixed"
+msgstr "Фіксаваная"
+
+# from: KDE Dolphin
+#: ../src/dialogs/dialog-zoom.ui.h:1 ../src/wbc-gtk-actions.c:4127
+#: ../src/wbc-gtk-actions.c:4146
+msgid "Zoom"
+msgstr "Маштаб"
+
+# from: LibreOffice
+#: ../src/dialogs/dialog-zoom.ui.h:15
+msgid "Sheets"
+msgstr "Аркушы"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/doc-meta-data.ui.h:15
+msgid "Title:"
+msgstr "Загаловак:"
+
+# from: LibreOffice
+#: ../src/dialogs/doc-meta-data.ui.h:16
+msgid "Subject:"
+msgstr "Тэма:"
+
+# from: Geany
+#: ../src/dialogs/doc-meta-data.ui.h:19
+msgid "Company:"
+msgstr "Кампанія:"
+
+# from: LibreOffice
+#: ../src/dialogs/doc-meta-data.ui.h:21
+msgid "Comments:"
+msgstr "Каментарыі:"
+
+# from: GTK 3
+#: ../src/dialogs/doc-meta-data.ui.h:32
+msgid "Name: "
+msgstr "Назва:"
+
+# from: GTK 3
+#: ../src/dialogs/doc-meta-data.ui.h:33
+msgid "Type: "
+msgstr "Тып:"
+
+# from: GNOME Settings
+#: ../src/dialogs/doc-meta-data.ui.h:44
+msgid "A_utomatic"
+msgstr "Аўтаматычна"
+
+# from: GNOME Settings
+#: ../src/dialogs/doc-meta-data.ui.h:45
+msgid "_Manual"
+msgstr "Уручную"
+
+# from: LibreOffice
+#. Group by Columns
+#: ../src/dialogs/exp-smoothing.ui.h:5 ../src/dialogs/moving-averages.ui.h:5
+msgctxt "groupby"
+msgid "C_olumns"
+msgstr "Слупкі"
+
+# from: Firefox
+#: ../src/dialogs/exp-smoothing.ui.h:22 ../src/dialogs/moving-averages.ui.h:22
+msgid "n"
+msgstr "т"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:3 ../src/wbc-gtk-actions.c:2134
+#: ../src/wbc-gtk-actions.c:2497
+msgid "_Row"
+msgstr "Радок"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:4 ../src/wbc-gtk-actions.c:2491
+msgid "_Column"
+msgstr "Слупок"
+
+# from: GTK 3
+#: ../src/dialogs/fill-series.ui.h:5
+msgid "Type:"
+msgstr "Тып:"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:6
+msgid "_Linear"
+msgstr "Лінейны"
+
+# from: KDE KIO
+#: ../src/dialogs/fill-series.ui.h:8
+msgid "_Date"
+msgstr "Дата"
+
+# from: LibreOffice
+#: ../src/dialogs/fill-series.ui.h:9
+msgid "_Start value:"
+msgstr "Пачатковае значэнне:"
+
+# from: GNOME Settings
+#: ../src/dialogs/fill-series.ui.h:14
+msgid "D_ay"
+msgstr "Дзень"
+
+# from: GNOME Settings
+#: ../src/dialogs/fill-series.ui.h:16
+msgid "_Month"
+msgstr "Месяц"
+
+# from: GNOME Settings
+#: ../src/dialogs/fill-series.ui.h:17
+msgid "_Year"
+msgstr "Год"
+
+# from: KDE Frameworks
+#: ../src/dialogs/frequency.ui.h:10 ../src/dialogs/histogram.ui.h:10
+#: ../src/dialogs/kaplan-meier.ui.h:7 ../src/dialogs/mean-tests.ui.h:5
+#: ../src/dialogs/regression.ui.h:8 ../src/dialogs/sampling.ui.h:10
+#: ../src/dialogs/sign-test-two.ui.h:5
+msgid "_Input"
+msgstr "Увод"
+
+# from: LibreOffice
+#: ../src/dialogs/frequency.ui.h:15
+msgid "C_ategories"
+msgstr "Катэгорыі"
+
+# from: GNOME Settings
+#: ../src/dialogs/frequency.ui.h:22 ../src/dialogs/histogram.ui.h:35
+#: ../src/dialogs/kaplan-meier.ui.h:17 ../src/dialogs/mean-tests.ui.h:23
+#: ../src/dialogs/regression.ui.h:14 ../src/dialogs/sampling.ui.h:24
+#: ../src/dialogs/sign-test-two.ui.h:12
+msgid "_Output"
+msgstr "Выхад"
+
+# from: KDE Frameworks
+#: ../src/dialogs/goto.ui.h:1
+msgid "Go To..."
+msgstr "Перайсці да…"
+
+# from: LibreOffice
+#: ../src/dialogs/goto.ui.h:3
+msgid "Columns:"
+msgstr "Слупкі:"
+
+# from: LibreOffice
+#: ../src/dialogs/hf-config.ui.h:12 ../src/dialogs/print.ui.h:21
+msgid "Page"
+msgstr "Старонка"
+
+# from: GTK 3
+#: ../src/dialogs/hf-config.ui.h:14
+msgid "Pages"
+msgstr "Старонкі"
+
+# from: GTK 3
+#: ../src/dialogs/hf-config.ui.h:20
+msgid "Path"
+msgstr "Шлях"
+
+# from: GTK 3
+#: ../src/dialogs/hyperlink.ui.h:2
+msgid "T_ype:"
+msgstr "Тып:"
+
+# from: LibreOffice
+#: ../src/dialogs/hyperlink.ui.h:5
+msgid "_Subject:"
+msgstr "Тэма:"
+
+# from: Xfce xfce4-panel
+#: ../src/dialogs/hyperlink.ui.h:7
+msgid "_File:"
+msgstr "Файл:"
+
+# from: LibreOffice
+#: ../src/dialogs/kaplan-meier.ui.h:6 ../src/print.c:1544
+msgid "to:"
+msgstr "да:"
+
+# from: Geany
+#: ../src/dialogs/kaplan-meier.ui.h:16 ../src/dialogs/regression.ui.h:13
+#: ../src/dialogs/sampling.ui.h:23
+msgid "O_ptions"
+msgstr "Налады"
+
+# from: GTK 3
+#: ../src/dialogs/mean-tests.ui.h:14
+msgid "_Unknown"
+msgstr "Невядома"
+
+# from: KDE Frameworks
+#: ../src/dialogs/mean-tests.ui.h:22 ../src/dialogs/sign-test-two.ui.h:11
+msgid "_Test"
+msgstr "Праверыць"
+
+# from: Geany
+#: ../src/dialogs/moving-averages.ui.h:18
+msgid "3"
+msgstr "3"
+
+# from: KDE Frameworks
+#: ../src/dialogs/normality-tests.ui.h:17 ../src/dialogs/one-mean-test.ui.h:13
+#: ../src/dialogs/sign-test.ui.h:15 ../src/dialogs/variance-tests.ui.h:8
+msgid "Test"
+msgstr "Праверыць"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:1
+msgid "Paste Special"
+msgstr "Уставіць спецыяльнае"
+
+# from: KDE Frameworks
+#: ../src/dialogs/paste-special.ui.h:4 ../src/wbc-gtk-actions.c:2397
+#: ../src/wbc-gtk-actions.c:2485
+msgid "_All"
+msgstr "Усе"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:5
+msgid "Cont_ent"
+msgstr "Змест"
+
+# from: GNOME Settings
+#: ../src/dialogs/paste-special.ui.h:9
+msgid "_Formats"
+msgstr "Фарматы"
+
+# from: LibreOffice
+#: ../src/dialogs/paste-special.ui.h:11 ../src/wbc-gtk-actions.c:2408
+msgid "Co_mments"
+msgstr "Каментарыі"
+
+# from: GTK 3
+#. Cell operation while paste
+#: ../src/dialogs/paste-special.ui.h:16
+msgctxt "operation"
+msgid "_None"
+msgstr "Няма"
+
+# from: GTK 3
+#: ../src/dialogs/paste-special.ui.h:17
+msgid "A_dd"
+msgstr "Дадаць"
+
+# from: GTK 3
+#. Region operation while paste
+#: ../src/dialogs/paste-special.ui.h:23
+msgctxt "operation"
+msgid "None"
+msgstr "Няма"
+
+# from: Geany
+#: ../src/dialogs/plugin-manager.ui.h:1
+msgid "Plugin Manager"
+msgstr "Кіраванне ўбудовамі"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:1
+msgid "Page Setup"
+msgstr "Наладка старонкі"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:6
+msgid "Top margin:"
+msgstr "Поле зверху: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:8
+msgid "Left margin:"
+msgstr "Поле злева: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:9
+msgid "Right margin:"
+msgstr "Поле справа: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:11
+msgid "Bottom margin:"
+msgstr "Поле знізу: "
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:15
+msgid "_Horizontally"
+msgstr "Гарызантальна"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:16
+msgid "_Vertically"
+msgstr "Вертыкальна"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:17
+msgid "Portrait"
+msgstr "Кніжная"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:18
+msgid "Reverse portrait"
+msgstr "Адваротная кніжная"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:19
+msgid "Landscape"
+msgstr "Альбомная"
+
+# from: GTK 3
+#: ../src/dialogs/print.ui.h:20
+msgid "Reverse landscape"
+msgstr "Адваротная альбомная"
+
+# from: GNOME Settings
+#: ../src/dialogs/print.ui.h:31
+msgid "Scale"
+msgstr "Маштабаванне"
+
+# from: KDE Frameworks
+#: ../src/dialogs/print.ui.h:34
+msgid "Configure"
+msgstr "Наладжванне"
+
+# from: Firefox
+#: ../src/dialogs/print.ui.h:46
+msgid "_Black and white"
+msgstr "Чорна-белы"
+
+# from: LibreOffice
+#: ../src/dialogs/print.ui.h:50
+msgid "Co_mments:"
+msgstr "Каментарыі:"
+
+# from: KDE Dolphin
+#: ../src/dialogs/print.ui.h:56
+msgid "Apply _to:"
+msgstr "Ужыць да:"
+
+# from: LibreOffice
+#: ../src/dialogs/quit.ui.h:6
+msgid "_Discard All"
+msgstr "Адхіліць усё"
+
+# from: GTK 3
+#: ../src/dialogs/quit.ui.h:12
+msgid "Save"
+msgstr "Захаваць"
+
+# from: KDE Frameworks
+#: ../src/dialogs/quit.ui.h:13
+msgid "Save document"
+msgstr "Захаваць дакумент"
+
+# from: GTK 3
+#: ../src/dialogs/quit.ui.h:15 ../src/dialogs/recent.ui.h:5
+msgid "Document"
+msgstr "Дакумент"
+
+# from: GNOME Settings
+#: ../src/dialogs/recent.ui.h:6
+msgid "Last Used"
+msgstr "Апошняе выкарыстанне"
+
+# from: GNOME Settings
+#: ../src/dialogs/sampling.ui.h:20
+msgid "_Random"
+msgstr "Выпадковы"
+
+# from: KDE KIO
+#: ../src/dialogs/scenario-add.ui.h:4
+msgid "Comment:"
+msgstr "Каментар:"
+
+# from: Xfce xfwm4
+#: ../src/dialogs/scenario-manager.ui.h:3
+msgid "Show"
+msgstr "Паказаць"
+
+# from: Geany
+#: ../src/dialogs/scenario-manager.ui.h:8 ../src/dialogs/workbook-attr.ui.h:5
+msgid "View"
+msgstr "Выгляд"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:9
+msgid "_Query"
+msgstr "Запыт"
+
+# from: Xfce thunar
+#: ../src/dialogs/search-replace.ui.h:11
+msgid "Search & Replace"
+msgstr "Пошук і замена"
+
+# from: GTK 3
+#: ../src/dialogs/search-replace.ui.h:12 ../src/dialogs/search.ui.h:1
+msgid "Search"
+msgstr "Пошук"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:13
+msgid "_Search for"
+msgstr "Знайсці"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:21
+msgid "Scope"
+msgstr "Абсяг"
+
+# from: GTK 3
+#: ../src/dialogs/search-replace.ui.h:26
+msgid "Ra_nge"
+msgstr "Дыяпазон"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:36 ../src/dialogs/search.ui.h:23
+msgid "_Comments"
+msgstr "Каментарыі"
+
+# from: LibreOffice
+#: ../src/dialogs/search-replace.ui.h:41 ../src/dialogs/search.ui.h:40
+msgid "Re_gular expression"
+msgstr "Рэгулярны выраз"
+
+# from: GTK 3
+#: ../src/dialogs/search-replace.ui.h:52 ../src/dialogs/search.ui.h:43
+#: ../templates/autoformat/autoformat.General.advanced.xml.in.h:1
+msgid "Advanced"
+msgstr "Дадаткова"
+
+# from: Geany
+#: ../src/dialogs/search.ui.h:6
+msgid "_Search for:"
+msgstr "Шукаць:"
+
+# from: GTK 3
+#: ../src/dialogs/search.ui.h:15
+msgid "_Range"
+msgstr "Дыяпазон"
+
+# from: GTK 3
+#: ../src/dialogs/search.ui.h:29
+msgid "Miscellaneous"
+msgstr "Рознае"
+
+# from: LibreOffice
+#: ../src/dialogs/search.ui.h:42
+msgid "_Number"
+msgstr "Лік"
+
+# from: GTK 3
+#: ../src/dialogs/sheetobject-size.ui.h:9
+msgid "_Name:"
+msgstr "Назва:"
+
+# from: LibreOffice
+#: ../src/dialogs/sheet-compare.ui.h:1
+msgid "Compare"
+msgstr "Параўнаць"
+
+# from: GTK 3
+#: ../src/dialogs/sheet-order.ui.h:2 ../src/wbc-gtk-actions.c:2098
+#: ../src/wbc-gtk-actions.c:2280
+msgid "_Insert"
+msgstr "Insert"
+
+# from: LibreOffice
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:3
+msgctxt "sheetsize"
+msgid "Columns"
+msgstr "Слупкі"
+
+# from: LibreOffice
+#. Number of
+#: ../src/dialogs/sheet-resize.ui.h:5
+msgctxt "sheetsize"
+msgid "Rows"
+msgstr "Радкі"
+
+# from: LibreOffice
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:5
+msgctxt "shuffle"
+msgid "_Columns"
+msgstr "Слупкі"
+
+# from: LibreOffice
+#. Shuffle metod: Columns
+#: ../src/dialogs/shuffle.ui.h:7
+msgctxt "shuffle"
+msgid "_Rows"
+msgstr "Радкі"
+
+# from: LibreOffice
+#: ../src/dialogs/shuffle.ui.h:8
+msgid "_Area"
+msgstr "Вобласць"
+
+# from: Geany
+#: ../src/dialogs/simulation.ui.h:4 ../src/tools/gnm-solver.c:1701
+#: ../src/tools/gnm-solver.c:1842
+msgid "Variables"
+msgstr "Пераменныя"
+
+# from: GNOME Settings
+#: ../src/dialogs/simulation.ui.h:18 ../src/tools/analysis-anova.c:460
+msgid "Summary"
+msgstr "Зводка"
+
+# from: KDE KIO
+#: ../src/dialogs/so-button.ui.h:3 ../src/dialogs/so-checkbox.ui.h:3
+#: ../src/dialogs/so-frame.ui.h:2 ../src/dialogs/so-radiobutton.ui.h:3
+msgid "Label:"
+msgstr "Адмеціна:"
+
+# from: LibreOffice
+#: ../src/dialogs/so-list.ui.h:2
+msgid "_Link:"
+msgstr "Спасылка:"
+
+# from: KDE KIO
+#: ../src/dialogs/so-list.ui.h:5
+msgid "_Content:"
+msgstr "Змесціва:"
+
+# from: Xfce xfce4-settings
+#: ../src/dialogs/solver.ui.h:4 ../src/tools/gnm-solver.c:441
+#: ../src/tools/gnm-solver.c:467
+msgid "Int"
+msgstr "Цэлы"
+
+# from: LibreOffice
+#: ../src/dialogs/solver.ui.h:14
+msgid "Parameters"
+msgstr "Параметры"
+
+# from: GNOME Settings
+#: ../src/dialogs/solver.ui.h:21
+msgid "Model"
+msgstr "Мадэль"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:23
+msgid "_Type:"
+msgstr "Тып:"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:25
+msgid "Re_place"
+msgstr "Замяніць"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:35
+msgid "P_rogram"
+msgstr "Праграма"
+
+# from: GTK 3
+#: ../src/dialogs/solver.ui.h:40
+msgid "_Name: "
+msgstr "Назва:"
+
+# from: LibreOffice
+#: ../src/dialogs/so-scrollbar.ui.h:6
+msgid "Increment:"
+msgstr "Прырост:"
+
+# from: LibreOffice
+#: ../src/dialogs/so-scrollbar.ui.h:7
+msgid "Page:"
+msgstr "Старонка:"
+
+# from: GTK 3
+#: ../src/dialogs/so-scrollbar.ui.h:8
+msgid "_Horizontal"
+msgstr "Гарызантальны"
+
+# from: GTK 3
+#: ../src/dialogs/so-scrollbar.ui.h:9
+msgid "_Vertical"
+msgstr "Вертыкальны"
+
+# from: LibreOffice
+#: ../src/dialogs/tabulate.ui.h:4
+msgid "Minimum"
+msgstr "Мінімум"
+
+# from: LibreOffice
+#: ../src/dialogs/tabulate.ui.h:5
+msgid "Maximum"
+msgstr "Максімум"
+
+# from: GTK 3
+#: ../src/dialogs/tabulate.ui.h:11
+msgid "_Visual"
+msgstr "Візуальны"
+
+# from: GTK 3
+#: ../src/dialogs/workbook-attr.ui.h:7
+msgid "Pa_ssword:"
+msgstr "Пароль:"
+
+# from: Xfce xfce4-settings
+#: ../src/func.c:1101
+msgid "Boolean"
+msgstr "Лагічнае"
+
+# from: LibreOffice
+#: ../src/func.c:1105
+msgid "Area"
+msgstr "Вобласць"
+
+# from: LibreOffice
+#. Missing values will be NULL.
+#: ../src/func.c:1112
+msgid "Any"
+msgstr "Любы"
+
+# from: GNOME Settings
+#: ../src/gnm-graph-window.c:172
+msgid "100%"
+msgstr "100%"
+
+# from: LibreOffice
+#: ../src/gnm-graph-window.c:174
+msgid "150%"
+msgstr "150%"
+
+# from: LibreOffice
+#: ../src/gnm-graph-window.c:175
+msgid "200%"
+msgstr "200%"
+
+# from: GTK 3
+#. xgettext: If possible try to use the same mnemonic for
+#. * Advanced and Simple
+#: ../src/gui-file.c:208 ../src/gui-file.c:338
+msgid "Advanc_ed"
+msgstr "Дадаткова"
+
+# from: GTK 3
+#: ../src/gui-file.c:211
+msgid "Simpl_e"
+msgstr "Просты"
+
+# from: KDE KIO
+#: ../src/gui-file.c:365 ../src/gui-file.c:582
+msgid "All Files"
+msgstr "Усе файлы"
+
+# from: Xfce thunar
+#: ../src/gui-file.c:373
+msgid "Text Files"
+msgstr "Тэкставыя файлы"
+
+# from: LibreOffice
+#: ../src/gui-file.c:378 ../src/gui-file.c:587
+msgid "Spreadsheets"
+msgstr "Электронныя табліцы"
+
+# from: KDE KIO
+#: ../src/gui-file.c:402 ../src/gui-file.c:611
+msgid "File _type:"
+msgstr "Тып файла:"
+
+# from: LibreOffice
+#: ../src/gui-file.c:649 ../src/gui-file.c:666
+msgid "Untitled"
+msgstr "Без назвы"
+
+# from: Geany
+#: ../src/gui-file.c:783
+msgid "Overwrite"
+msgstr "Перапісаць?"
+
+# from: GTK 3
+#: ../src/gui-util.c:1058
+msgid "Question"
+msgstr "Пытанне"
+
+# from: GTK 3
+#: ../src/gui-util.c:1063
+msgid "Warning"
+msgstr "Папярэджанне"
+
+# from: GTK 3
+#: ../src/gui-util.h:150
+msgctxt "Stock label"
+msgid "_Open"
+msgstr "Адкрыць"
+
+# from: GTK 3
+#: ../src/gui-util.h:153
+msgctxt "Stock label"
+msgid "_Save"
+msgstr "Захаваць"
+
+# from: GTK 3
+#: ../src/gui-util.h:156
+msgctxt "Stock label"
+msgid "Save _As"
+msgstr "Захаваць як"
+
+# from: GTK 3
+#: ../src/gui-util.h:159
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "Скасаваць"
+
+# from: GTK 3
+#: ../src/gui-util.h:162
+msgctxt "Stock label"
+msgid "_OK"
+msgstr "Добра"
+
+# from: GTK 3
+#: ../src/item-bar.c:858
+msgid "Width:"
+msgstr "Шырыня:"
+
+# from: KDE Dolphin
+#: ../src/item-bar.c:858
+msgid "Height"
+msgstr "Вышыня"
+
+# from: GTK 3
+#: ../src/item-cursor.c:819
+msgid "_Move"
+msgstr "Перамясціць"
+
+# from: GTK 3
+#: ../src/item-cursor.c:822 ../src/sheet-control-gui.c:2247
+#: ../src/sheet-object.c:258 ../src/sheet-object.c:277
+#: ../src/wbc-gtk-actions.c:2080
+msgid "_Copy"
+msgstr "Капіяваць"
+
+# from: GTK 3
+#: ../src/item-cursor.c:843
+msgid "C_ancel"
+msgstr "Скасаваць"
+
+# from: Xfce thunar
+#: ../src/print-info.c:638
+msgid "File Name"
+msgstr "Назва файла"
+
+# from: GTK 3
+#: ../src/print-info.c:650
+msgid "Path "
+msgstr "Шлях"
+
+# from: KDE Dolphin
+#: ../src/print-info.c:666 ../src/widgets/gnm-fontbutton.c:464
+msgid "Title"
+msgstr "Назва"
+
+# from: GTK 3
+#: ../src/print.c:1331
+msgid "Preparing to print"
+msgstr "Падрыхтоўка да друку"
+
+# from: LibreOffice
+#: ../src/print.c:1518
+msgid "Current _selection only"
+msgstr "Толькі ў пазначаным"
+
+# from: LibreOffice
+#: ../src/print.c:1533
+msgid "from:"
+msgstr "ад:"
+
+# from: GTK 3
+#: ../src/print.c:1891
+msgid "Print to File"
+msgstr "Друкаваць у файл"
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2245 ../src/sheet-object.c:276
+#: ../src/wbc-gtk-actions.c:2256
+msgid "Cu_t"
+msgstr "Выразаць"
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2249 ../src/wbc-gtk-actions.c:2263
+msgid "_Paste"
+msgstr "Уставіць"
+
+# from: LibreOffice
+#: ../src/sheet-control-gui.c:2251
+msgid "Paste _Special"
+msgstr "Уставіць спецыяльнае"
+
+# from: LibreOffice
+#: ../src/sheet-control-gui.c:2286
+msgid "Edit Co_mment..."
+msgstr "Правіць Каментарый..."
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2319
+msgid "Up"
+msgstr "Уверх"
+
+# from: GTK 3
+#: ../src/sheet-control-gui.c:2322
+msgid "Down"
+msgstr "Уніз"
+
+# from: KDE KIO
+#: ../src/sheet-control-gui.c:2347 ../src/sheet-control-gui.c:2355
+#: ../src/wbc-gtk-actions.c:2825 ../src/wbc-gtk-actions.c:2859
+msgid "_Hide"
+msgstr "Схаваць"
+
+# from: GTK 3
+#: ../src/sheet-object.c:278 ../src/wbc-gtk-actions.c:2066
+msgid "_Delete"
+msgstr "Выдаліць"
+
+# from: GTK 3
+#: ../src/sheet-object.c:280 ../src/wbc-gtk-actions.c:2029
+msgid "Print"
+msgstr "Друк"
+
+# from: Geany
+#: ../src/sheet-object-component.c:191
+msgid "Save as"
+msgstr "Захаваць як"
+
+# from: GTK 3
+#: ../src/sheet-object-graph.c:399
+msgid "Open in _New Window"
+msgstr "Адкрыць у новым акне"
+
+# from: LibreOffice
+#. Translators: Series as "Columns"
+#: ../src/sheet-object-graph.c:769
+msgctxt "graph"
+msgid "Columns"
+msgstr "Слупкі"
+
+# from: LibreOffice
+#. Translators: Series as "Rows"
+#: ../src/sheet-object-graph.c:771
+msgctxt "graph"
+msgid "Rows"
+msgstr "Радкі"
+
+# from: LibreOffice
+#: ../src/sheet-object-widget.c:402 ../src/wbc-gtk-actions.c:3319
+msgid "Frame"
+msgstr "Рамка"
+
+# from: LibreOffice
+#: ../src/sheet-object-widget.c:898 ../src/wbc-gtk-actions.c:3385
+#: ../templates/autoformat/autoformat.3D.button.xml.in.h:1
+msgid "Button"
+msgstr "Кнопка"
+
+# from: GTK 3
+#: ../src/sheet-view.c:419
+msgid "Copy"
+msgstr "Капіяваць"
+
+# from: GTK 3
+#: ../src/sheet-view.c:444 ../src/sheet-view.c:447
+msgid "Cut"
+msgstr "Выразаць"
+
+# from: LibreOffice
+#: ../src/sheet.c:5365
+msgid "Insert Columns"
+msgstr "Уставіць Слупкі"
+
+# from: LibreOffice
+#: ../src/sheet.c:5401
+msgid "Insert Rows"
+msgstr "Уставіць радкі"
+
+# from: LibreOffice
+#: ../src/sheet.c:5419
+msgid "Delete Rows"
+msgstr "Выдаліць Радкі"
+
+# from: LibreOffice
+#: ../src/tools/analysis-tools.c:4058
+msgid "Point"
+msgstr "Пункт"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1163
+msgid "Timeout"
+msgstr "Тайм-аўт"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1657
+msgid "Target"
+msgstr "Мэта"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1661
+msgid "Status"
+msgstr "Статус"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1674
+msgid "Minimize"
+msgstr "Згарнуць"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1677
+msgid "Maximize"
+msgstr "Разгарнуць"
+
+# from: LibreOffice
+#: ../src/tools/gnm-solver.c:1747
+msgid "Condition"
+msgstr "Умова"
+
+# from: GTK 3
+#: ../src/tools/gnm-solver.c:1946
+msgid "Program"
+msgstr "Праграма"
+
+# from: GTK 3
+#: ../src/tools/simulation.c:249
+msgid "Mode"
+msgstr "Рэжым"
+
+# from: GTK 3
+#: ../src/tools/simulation.c:254
+msgid "Range"
+msgstr "Дыяпазон"
+
+# from: GTK 3
+#: ../src/tools/simulation.c:255 ../src/wbc-gtk.c:4061
+msgid "Count"
+msgstr "Лічыльнік"
+
+# from: Firefox
+#: ../src/tools/simulation.c:340
+msgid "Report"
+msgstr "Паведаміць"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:1243
+msgid "Sort"
+msgstr "Упарадкаваць"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:1660
+msgid "Format as Number"
+msgstr "Фармат - лік"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:1677
+msgid "Format as Currency"
+msgstr "Фармат - грашовы"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:1691 ../src/wbc-gtk-actions.c:1698
+msgid "Format as Percentage"
+msgstr "Фармат - працэнты"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:1971
+msgid "_File"
+msgstr "Файл"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:1976
+msgid "New From Template"
+msgstr "Новы з шаблону"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:1980
+msgid "_New"
+msgstr "Новы"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:2017
+msgid "Page Set_up..."
+msgstr "Наладзіць старонку…"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2023
+msgid "Print Pre_view"
+msgstr "Папярэдні прагляд друку"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2024
+msgid "Print preview"
+msgstr "Папярэдні прагляд друку"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2044
+msgid "_Close"
+msgstr "Закрыць"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2046
+msgid "Close the current file"
+msgstr "Закрыць цяперашні файл"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2051
+msgid "_Quit"
+msgstr "Выйсці"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2058
+msgid "_Edit"
+msgstr "Рэдагаваць"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2062
+msgid "C_lear"
+msgstr "Ачысціць"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2069
+msgid "_Modify"
+msgstr "Правіць"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2075
+msgid "_Select"
+msgstr "Выбраць"
+
+# from: Xfce thunar
+#: ../src/wbc-gtk-actions.c:2082
+msgid "Copy the selection"
+msgstr "Скапіяваць вылучанае"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2088
+msgid "_View"
+msgstr "Выгляд"
+
+# from: GNOME Shell
+#: ../src/wbc-gtk-actions.c:2091
+msgid "_Windows"
+msgstr "Вокны"
+
+# from: Firefox
+#: ../src/wbc-gtk-actions.c:2094
+msgid "_Toolbars"
+msgstr "Паліцы прылад"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2102
+msgid "_Object"
+msgstr "Аб'ект"
+
+# from: KDE KIO
+#: ../src/wbc-gtk-actions.c:2105
+msgid "S_pecial"
+msgstr "Адмысловы"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2119
+msgid "F_ormat"
+msgstr "Фармат"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2125
+msgid "_Text"
+msgstr "Тэкст"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2128 ../src/wbc-gtk-actions.c:3646
+msgid "_Underline"
+msgstr "Падкрэсліванне"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2131
+msgid "C_olumn"
+msgstr "Слупок"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2141
+msgid "_Tools"
+msgstr "Інструменты"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2148
+msgid "_Statistics"
+msgstr "Статыстыка"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2188
+msgid "_Data"
+msgstr "Даныя"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2191
+msgid "_Filter"
+msgstr "Фільтр:"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2194
+msgid "F_ill"
+msgstr "Запоўніць па шырыні"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2213
+msgid "_Help"
+msgstr "Даведка"
+
+# from: Xfce thunar
+#: ../src/wbc-gtk-actions.c:2218 ../src/wbc-gtk-actions.c:2414
+msgid "_Contents"
+msgstr "Змест"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2225
+msgid "_Functions"
+msgstr "Функцыі"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2246
+msgid "_About"
+msgstr "Аб праграме"
+
+# from: Xfce thunar
+#: ../src/wbc-gtk-actions.c:2258
+msgid "Cut the selection"
+msgstr "Выразаць вылучанае"
+
+# from: Xfce thunar
+#: ../src/wbc-gtk-actions.c:2265
+msgid "Paste the clipboard"
+msgstr "Уставіць з буфера абмену"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2301
+msgid "_Remove"
+msgstr "Выдаліць"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2306
+msgid "Re_name..."
+msgstr "Перайменаваць…"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2343
+msgid "F_ull Screen"
+msgstr "На ўвесь экран"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2446 ../src/wbc-gtk-actions.c:2685
+msgid "_Rows"
+msgstr "Радкі"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2453 ../src/wbc-gtk-actions.c:2678
+msgid "_Columns"
+msgstr "Слупкі"
+
+# from: Xfce xfce4-settings
+#: ../src/wbc-gtk-actions.c:2504
+msgid "Arra_y"
+msgstr "Масіў"
+
+# from: GNOME Settings
+#: ../src/wbc-gtk-actions.c:2516
+msgid "_Inputs"
+msgstr "Уваходы"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2571
+msgid "Repeat"
+msgstr "Паўтарыць"
+
+# from: KDE Frameworks
+#: ../src/wbc-gtk-actions.c:2607
+msgid "S_earch..."
+msgstr "Пошук…"
+
+# from: Xfce thunar
+#: ../src/wbc-gtk-actions.c:2629
+msgid "Preferences..."
+msgstr "Налады..."
+
+# from: KDE Frameworks
+#. dubious
+#: ../src/wbc-gtk-actions.c:2642
+msgid "_Zoom..."
+msgstr "Маштабаванне…"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2648
+msgid "Zoom _In"
+msgstr "Павялічыць"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:2655
+msgid "Zoom _Out"
+msgstr "Паменшыць"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:2698
+msgid "_New..."
+msgstr "Новы"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2704
+msgid "_From File..."
+msgstr "З файла..."
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:2786
+msgid "_Format..."
+msgstr "Фармат..."
+
+# from: KDE KIO
+#: ../src/wbc-gtk-actions.c:2923
+msgid "_Add..."
+msgstr "Дадаць..."
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3278
+msgid "_Refresh"
+msgstr "Абнавіць"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3291 ../src/wbc-gtk.c:4057
+#: ../src/workbook-view.c:855
+msgid "Sum"
+msgstr "Сума"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3331
+msgid "Scrollbar"
+msgstr "Паласа Пракруткі"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3349
+#: ../templates/autoformat/autoformat.3D.list.xml.in.h:1
+msgid "List"
+msgstr "Спіс"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3355
+msgid "Combo Box"
+msgstr "Комба-бокс"
+
+# from: Xfce xfce4-panel
+#: ../src/wbc-gtk-actions.c:3367
+msgid "Arrow"
+msgstr "Стрэлка"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3373
+msgid "Rectangle"
+msgstr "Прамавугольнік"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3379
+msgid "Ellipse"
+msgstr "Эліпс"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3423
+msgid "Currency"
+msgstr "Грашовы"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3442
+msgid "Scientific"
+msgstr "Навуковы"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3578
+msgid "_Center"
+msgstr "Пасярэдзіне"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3608
+msgid "Align _Top"
+msgstr "Раўнаванне зверху"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3609
+msgid "Align Top"
+msgstr "Раўнаванне зверху"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3620
+msgid "Align _Bottom"
+msgstr "Раўнаванне знізу"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3621
+msgid "Align Bottom"
+msgstr "Раўнаванне знізу"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3630
+msgid "_Bold"
+msgstr "Тоўсты"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3638
+msgid "_Italic"
+msgstr "Курсіў"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3675
+msgid "_Strikethrough"
+msgstr "Закрэсліванне"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3683
+msgid "Su_perscript"
+msgstr "Надрадковы"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3685
+msgid "Superscript"
+msgstr "Надрадковы"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3691
+msgid "Subscrip_t"
+msgstr "Падрадковы"
+
+# from: GTK 3
+#: ../src/wbc-gtk-actions.c:3693
+msgid "Subscript"
+msgstr "Падрадковы"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3740 ../src/wbc-gtk-actions.c:3741
+msgid "Horizontal Alignment"
+msgstr "Гарызантальнае Раўнаванне"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3751 ../src/wbc-gtk-actions.c:3752
+msgid "Vertical Alignment"
+msgstr "Вертыкальнае Раўнаванне"
+
+# from: Geany
+#: ../src/wbc-gtk-actions.c:3874
+msgid "Top and Bottom"
+msgstr "Па гарызанталі"
+
+# from: LibreOffice
+#: ../src/wbc-gtk-actions.c:3969 ../src/wbc-gtk-actions.c:3970
+msgid "Borders"
+msgstr "Межы"
+
+# from: KDE Dolphin
+#: ../src/wbc-gtk-actions.c:4125
+msgid "_Zoom"
+msgstr "Маштаб"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:519
+msgid "Remove"
+msgstr "Выдаліць"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:520
+msgid "Rename"
+msgstr "Змяніць назву"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:522
+msgid "Select"
+msgstr "Выбраць"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:1744
+msgid "_Redo"
+msgstr "Паўтарыць"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:1745
+msgid "_Undo"
+msgstr "Адрабіць"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:1790
+msgid "Discard"
+msgstr "Адкінуць"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:2909 ../src/wbc-gtk.c:2916
+msgid "_Discard"
+msgstr "Адкінуць"
+
+# from: LibreOffice
+#: ../src/wbc-gtk.c:2914 ../src/wbc-gtk.c:2929
+msgid "_Accept"
+msgstr "Прыняць"
+
+# from: KDE KIO
+#: ../src/wbc-gtk.c:3618
+msgid "Hide"
+msgstr "Схаваць"
+
+# from: LibreOffice
+#: ../src/wbc-gtk.c:3684
+msgid "Standard Toolbar"
+msgstr "Класічны Інтэрфейс"
+
+# from: GTK 3
+#: ../src/wbc-gtk.c:4237
+msgid "Open %s"
+msgstr "Адкрыць %s"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:372 ../src/widgets/gnm-fontbutton.c:482
+msgid "Sans 12"
+msgstr "Sans 12"
+
+# from: GTK 3
+#: ../src/widgets/gnm-fontbutton.c:466 ../src/widgets/gnm-fontbutton.c:593
+msgid "Pick a Font"
+msgstr "Выберыце шрыфт"
+
+# from: GNOME Settings
+#: ../src/widgets/gnm-text-view.c:323
+msgid "Thin"
+msgstr "Тонкая"
+
+# from: LibreOffice
+#: ../src/widgets/gnm-text-view.c:325
+msgid "Light"
+msgstr "Светлы"
+
+# from: GTK 3
+#: ../src/widgets/gnm-text-view.c:327
+msgid "Medium"
+msgstr "Сярэдні"
+
+# from: LibreOffice
+#: ../src/widgets/gnm-text-view.c:328
+msgid "Semibold"
+msgstr "Паўтлусты"
+
+# from: GTK 3
+#: ../src/workbook-cmd-format.c:96
+msgid "Increase Indent"
+msgstr "Павялічыць водступ"
+
+# from: GTK 3
+#: ../src/workbook-cmd-format.c:113
+msgid "Decrease Indent"
+msgstr "Паменшыць водступ"
+
+# from: GTK 3
+#: ../src/workbook-control.c:360
+msgid "Address"
+msgstr "Адрас"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Classical.simple.xml.in.h:1
+#: ../templates/autoformat/autoformat.Financial.basic.xml.in.h:1
+#: ../templates/autoformat/autoformat.List.simple.xml.in.h:1
+msgid "Simple"
+msgstr "Просты"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Colourful.black.xml.in.h:1
+msgid "Black"
+msgstr "Чорны"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Colourful.blue.xml.in.h:1
+msgid "Blue"
+msgstr "Сіні"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Colourful.orange.xml.in.h:1
+msgid "Orange"
+msgstr "Аранжавы"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.Financial.modern.xml.in.h:1
+msgid "Modern"
+msgstr "Сучасны"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.Financial.purple.xml.in.h:1
+msgid "Purple"
+msgstr "Фіялетавы"
+
+# from: Geany
+#: ../templates/autoformat/autoformat.General.basic.xml.in.h:1
+#: ../templates/autoformat/autoformat.List.basic.xml.in.h:1
+msgid "Basic"
+msgstr "Базавы"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.General.empty.xml.in.h:1
+msgid "Empty"
+msgstr "Пусты"
+
+# from: LibreOffice
+#: ../templates/autoformat/autoformat.General.table.xml.in.h:1
+msgid "Table"
+msgstr "Табліца"
+
+# from: GTK 3
+#: ../templates/autoformat/autoformat.List.green.xml.in.h:1
+msgid "Green"
+msgstr "Зялёны"
