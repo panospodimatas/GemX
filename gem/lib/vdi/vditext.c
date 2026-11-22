@@ -1231,7 +1231,7 @@ static const uint16_t atari_low[32] = {
 
 /* a byte that is no part of UTF-8 -- an old program's own strings, in
  * GemX's 8-bit set (a ported program built with a PC code page): that
- * page's character (CODEPAGE, 858 by default; D75, the user's 2026-11-22).
+ * page's character (CODEPAGE, 858 by default; D33, the user's 2026-11-22).
  * The Atari programs' bytes never come here: GEM68 makes them UTF-8. */
 static unsigned legacy(unsigned b)
 {

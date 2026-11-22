@@ -812,7 +812,7 @@ short ot_lang_changed(void);         /* GemX: GEM.PRG's LANG chosen again: every
 long ot_key_unicode(void);
 long ot_key_char(short key);
 /* the 8-bit set a key's byte is given in (80h-FFh as Unicode): CODEPAGE's PC code page unless a program asks
- * for another (GEM68: the Atari programs' set) (D75) */
+ * for another (GEM68: the Atari programs' set) (D33) */
 void ot_key_set(const uint16_t *high);
 /* GemX (N9e): a VNC viewer's input, given to GEM.PRG -- VNCSRV.PRG's alone (/System/GEM/libexec): kind 1 a key
  * (a the key word, b the shift keys, uc its character's Unicode), kind 3 the pointer (a, b where, c the

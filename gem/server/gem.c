@@ -1216,7 +1216,7 @@ static void lang_from_settings(void)
         snprintf(lang, sizeof(lang), "%s.UTF-8", loc);
         setenv("LANG", lang, 1);
     }
-    /* the locale's 8-bit sets (D75; the user, 2026-11-22): GemX's PC code page, the Atari programs' set */
+    /* the locale's 8-bit sets (D33; the user, 2026-11-22): GemX's PC code page, the Atari programs' set */
     unsigned pc;
     const char *atari;
     char cps[8];

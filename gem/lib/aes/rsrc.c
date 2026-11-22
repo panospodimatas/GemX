@@ -82,7 +82,7 @@ static void *at(unsigned long off)
     return off && off < rs.size ? rs.file + off : NULL;
 }
 
-/* the file's character set (D75): a file keeps its origin's -- an ST's the
+/* the file's character set (D33): a file keeps its origin's -- an ST's the
  * Atari's (ATARICP, GemX's names, ST by default), a PC's GemX's PC code
  * page (CODEPAGE, 858 by default) */
 static const uint16_t *file_page(int be)

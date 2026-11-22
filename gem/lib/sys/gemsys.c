@@ -470,7 +470,7 @@ const char *gemsys_own_path(void)
 
 /* the bare-metal edition's countries (its ctrycodes.h), by its keyboards' names
  * (bios/keyb_LL.h; SF, SG the Swiss French and German, SA Arabic); GemX's own layouts
- * (tools/genkbd.py, D75) by TOS.HYP's _AKP numbers, and the four it has none for (Albanian,
+ * (tools/genkbd.py, D33) by TOS.HYP's _AKP numbers, and the four it has none for (Albanian,
  * Icelandic, Canadian French, Latin American: its 45 is Laos) GemX's from 64 */
 static const struct { unsigned char code; const char *name; } k[] = {
     { 0, "US" }, { 1, "DE" }, { 2, "FR" }, { 3, "UK" }, { 4, "ES" }, { 5, "IT" }, { 6, "SE" },
@@ -546,7 +546,7 @@ long gemsys_idt_get(void)
     return Ssystem(S_GETCOOKIE, 0x5F494454L, (long)&v) ? -1 : v;  /* '_IDT' */
 }
 
-/* each language's two 8-bit sets (D75): GemX's PC code page and the Atari programs' -- the language's own Atari
+/* each language's two 8-bit sets (D33): GemX's PC code page and the Atari programs' -- the language's own Atari
  * set if one holds its letters (own), else the Atari ST's (the user, 2026-11-22: "if there is no Atari codepage
  * choose Atari ST", and Settings says so); by the language, the United States's English apart */
 static const struct { const char *ll; unsigned pc; const char *atari; int own; } lang_sets[] = {

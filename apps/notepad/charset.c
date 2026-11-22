@@ -5,7 +5,7 @@
  * option any later version.  See doc/license.txt for details.
  *
  * Text is UTF-8 (D20).  A document can be shown in, and converted to, an eight-bit set as Notepad++ does
- * (the user, 2026-11-22): GemX's PC code pages (D75: 858 Western Europe, 437 the United States, 737 Greek, 866
+ * (the user, 2026-11-22): GemX's PC code pages (D33: 858 Western Europe, 437 the United States, 737 Greek, 866
  * Russian, 852 Central Europe, 857 Turkish, 720 Arabic, 1125 Ukrainian, 1131 Belarusian, 855 Cyrillic, 775
  * Baltic, 861 Icelandic, 862 Hebrew, 853 South Europe) and the Atari programs' sets (ST, GR, RU, L2, TR).  The
  * tables are GemX's one copy, gem/lib/vdi/codepages.h.  A file that is not UTF-8 is read in its default set:

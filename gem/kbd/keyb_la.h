@@ -1,7 +1,7 @@
 /*
  * keyb_la.h - Latin American keyboard layout (GemX, tools/genkbd.py: do not edit, change genkbd.py)
  *
- * Its characters in code page 858 (D75, 2026-11-22).
+ * Its characters in code page 858 (D33, 2026-11-22).
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.

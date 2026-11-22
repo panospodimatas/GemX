@@ -16,7 +16,7 @@
 #   - The Console (bash): cat > a file, Compose ' e and the Greek layout's a typed, the file read back;
 #     its cursor's blink from INPUT.INF at its start (off), then on again (setinput 3 yes).
 #   - An AES dialog's field (tests/gem/fieldt.c, form_do): Compose ' e, Greek a, Return -- "éα".
-#   - A key's byte in GemX's PC code page (tests/gem/keybyte.c, D75): Compose's € D5h in 858, the Arabic
+#   - A key's byte in GemX's PC code page (tests/gem/keybyte.c, D33): Compose's € D5h in 858, the Arabic
 #     layout's alef 9Fh in 720 (the layouts' Atari sets have neither there), the Ukrainian layout's й A9h in
 #     1125 (tools/genkbd.py's), GEM.PRG started in ar_SA and uk_UA; GEM.PRG's CODEPAGE and ATARICP from the locale.
 # Screenshots are kept in out\gem0n.
@@ -219,7 +219,7 @@ def main(argv):
               mm and re.match(r'^é[Ͱ-Ͽ]$', mm.group(1)) and mm.group(2) == '2', text[-300:])
         end_session(out)
 
-        # ---- a key's byte in GemX's PC code page (D75): 858's euro, 720's alef (the layouts' sets have neither) ----
+        # ---- a key's byte in GemX's PC code page (D33): 858's euro, 720's alef (the layouts' sets have neither) ----
         # (the page from the locale GEM.PRG starts in, as a person's session has it: GEM.PRG takes no program arguments)
         for page, lang, what, want_word, want_u, typing in (
                 ('858', '', "Compose's euro", 0xD5, 0x20AC, lambda: compose('e', 'equal')),

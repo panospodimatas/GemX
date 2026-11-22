@@ -681,7 +681,7 @@ int main(int argc, char **argv)
     G.cs = atari_set_high(set ? set : "ST");
     if (!G.cs)
         G.cs = atari_set_high("ST");
-    ot_key_set(G.cs);                       /* the keys' bytes in the Atari's set, not GemX's PC code page (D75) */
+    ot_key_set(G.cs);                       /* the keys' bytes in the Atari's set, not GemX's PC code page (D33) */
     G.start_us = g68_now_us();
     snprintf(G.prog, sizeof(G.prog), "%s", argv[1]);
     snprintf(G.dir, sizeof(G.dir), "%s", G.prog);

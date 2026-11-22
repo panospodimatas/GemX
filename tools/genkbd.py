@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 """
-genkbd.py - GemX's own keyboard layouts as EmuTOS-style tables, gem/kbd/keyb_XX.h (2026-11-22, D75: every language
+genkbd.py - GemX's own keyboard layouts as EmuTOS-style tables, gem/kbd/keyb_XX.h (2026-11-22, D33: every language
 GemX speaks has its keyboard); tools/mkkbd.py makes them .KBD files as it does EmuTOS's
 
 A layout is written here as its four rows of keys -- each a string of characters, the keys in the order of a PC's
@@ -13,7 +13,7 @@ rows on the ST's scan codes:
 plain and with Shift; AltGr's characters (the ST's Alternate) as {key's US character: character}; the characters
 in DEAD the dead keys (their tables made from Unicode's composition: each letter the accent makes one of in the
 layout's set).  A layout with another script is a dual one (DUAL_KEYBOARD: Control+Shift its other half, as GR's
-and RU's): its US half, its own in the alternate tables.  The bytes are in the layout's PC code page (D75), the one
+and RU's): its US half, its own in the alternate tables.  The bytes are in the layout's PC code page (D33), the one
 gem/server/keyb.c reads them in (keyb.c's set_of_layout); a character the page has not is no character.
 
     py -I tools/genkbd.py             gem/kbd/keyb_XX.h for every layout here
@@ -191,7 +191,7 @@ def write(code, d):
     norm, shft, caps, alts, dead = build(code, d)
     lc = code.lower()
     out = ('/*\n * keyb_%s.h - %s keyboard layout (GemX, tools/genkbd.py: do not edit, change genkbd.py)\n'
-           ' *\n * Its characters in code page %d (D75, 2026-11-22).\n *\n'
+           ' *\n * Its characters in code page %d (D33, 2026-11-22).\n *\n'
            ' * This file is distributed under the GPL, version 2 or at your\n'
            ' * option any later version.  See doc/license.txt for details.\n */\n\n') % (lc, d['name'], d['page'])
     out += c_table('keytbl_%s_norm' % lc, norm) + c_table('keytbl_%s_shft' % lc, shft) + \

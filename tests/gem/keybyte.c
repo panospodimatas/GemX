@@ -1,5 +1,5 @@
 /* keybyte.c - the gem0n gate's: each key's word as evnt_keybd gives it, its byte in GemX's PC code page
- * (CODEPAGE, D75), and its character (ot_key_unicode)
+ * (CODEPAGE, D33), and its character (ot_key_unicode)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

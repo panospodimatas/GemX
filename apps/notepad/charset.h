@@ -24,7 +24,7 @@ const char *charset_atari(int k);
 int charset_region(int k);
 int charset_of_id(const char *id);
 
-/* a file's that is not UTF-8 (D75): one in ~/Atari, the Atari C:, the Atari programs' set (ATARICP); any
+/* a file's that is not UTF-8 (D33): one in ~/Atari, the Atari C:, the Atari programs' set (ATARICP); any
  * other GemX's PC code page (CODEPAGE) */
 int charset_default(const char *path);
 

@@ -262,7 +262,7 @@ static const char *const scr_modes[] = { NULL, "640 x 480", "800 x 600", "1024 x
  * (include/biosdefs.h: 1000h 24 hours, 100h the day first, 200h the year first, the low byte the
  * separator), a number's decimal mark and thousands' separator, money's sign and where it goes (0 before,
  * 1 before with a blank, 2 after with a blank) -- and its usual keyboard, the bare-metal edition's name for it.  Its
- * 8-bit sets, GemX's PC code page and the Atari programs', are gemsys_codepages' (D75) */
+ * 8-bit sets, GemX's PC code page and the Atari programs', are gemsys_codepages' (D33) */
 static const struct locale locales[] = {
     { "en_US", "English (United States)", 0x002F, ".", ",", "$", 0, "US" },
     { "en_GB", "English (United Kingdom)", 0x112F, ".", ",", "\xC2\xA3", 0, "UK" },
@@ -366,7 +366,7 @@ static const struct locale locales[] = {
 };
 #define NLOCALES        (int)(sizeof(locales) / sizeof(locales[0]))
 
-/* the code pages' and the Atari sets' names gemsys gives in English, for desktop.po (D75) */
+/* the code pages' and the Atari sets' names gemsys gives in English, for desktop.po (D33) */
 static const char *const set_words[] __attribute__((unused)) = {
     N_("United States"), N_("Western Europe"), N_("Greek"), N_("Russian"), N_("Central Europe"), N_("Turkish"),
     N_("Arabic"), N_("Latin 2"), N_("Baltic"), N_("South Europe"), N_("Cyrillic"), N_("Icelandic"), N_("Hebrew"),
@@ -505,7 +505,7 @@ static void kbd_name(const char *kn, char *out, size_t n)
     snprintf(out, n, "%.39s", gemsys_keyb_long_name(kn));
 }
 
-/* the locale now: its name and formats, its 8-bit sets -- GemX's PC code page, the Atari programs' (D75) */
+/* the locale now: its name and formats, its 8-bit sets -- GemX's PC code page, the Atari programs' (D33) */
 static void locale_texts(void)
 {
     const struct locale *l = locale_of(choice.locale);
@@ -514,7 +514,7 @@ static void locale_texts(void)
     int own = gemsys_codepages(choice.locale, &pc, &atari);
     snprintf(st_locale_s, sizeof(st_locale_s), "%s", l ? l->name : choice.locale);
     snprintf(st_cps_s[0], sizeof(st_cps_s[0]), "PC  %u  %s", pc, _(gemsys_pc_page_name(pc)));
-    snprintf(st_cps_s[1], sizeof(st_cps_s[1]), "Atari  %s  %s", atari,     /* the ST's standing in: said (D75) */
+    snprintf(st_cps_s[1], sizeof(st_cps_s[1]), "Atari  %s  %s", atari,     /* the ST's standing in: said (D33) */
              own ? _(gemsys_atari_set_name(atari)) : _("Atari ST (no Atari set for this language)"));
     snprintf(st_cps_s[2], sizeof(st_cps_s[2]), "%s", _("Text and file names: UTF-8"));
     sample(choice.country);
@@ -651,7 +651,7 @@ static int paged_popup(short o, const char *const *names, int n, int cur)
     return -1;
 }
 
-/* the locale (D75, 2026-11-22: 47 languages, 99 locales): the language, then its country when it has more than
+/* the locale (D33, 2026-11-22: 47 languages, 99 locales): the language, then its country when it has more than
  * one -- a locale's index, -1 none chosen */
 static int locale_choose(void)
 {
@@ -1234,7 +1234,7 @@ static short settings_handler(DIALOG *d, EVNT *e, short obj, short clicks, void 
             char lang[16], cps[8];
             unsigned pc;
             const char *atari;
-            gemsys_codepages(l->loc, &pc, &atari);  /* its 8-bit sets: GemX's PC code page, the Atari programs' (D75) */
+            gemsys_codepages(l->loc, &pc, &atari);  /* its 8-bit sets: GemX's PC code page, the Atari programs' (D33) */
             snprintf(choice.locale, sizeof(choice.locale), "%s", l->loc);
             snprintf(choice.language, sizeof(choice.language), "%.*s", (int)strcspn(l->loc, "_"), l->loc);
             snprintf(choice.ataricp, sizeof(choice.ataricp), "%s", atari);
@@ -1376,7 +1376,7 @@ void settings(void)
                     break;
                 }
     }
-    {                                           /* the locale's 8-bit sets, always (D75) */
+    {                                           /* the locale's 8-bit sets, always (D33) */
         unsigned pc;
         const char *a;
         gemsys_codepages(choice.locale, &pc, &a);

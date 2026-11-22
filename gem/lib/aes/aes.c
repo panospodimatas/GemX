@@ -242,7 +242,7 @@ static void desk_redraw(const char *msg)
 /* evnt_multi's: the server holds it until what it waits for comes; intout
  * as GEM's (which, x, y, buttons, shift keys, key, clicks), a message's 16
  * bytes into buf. */
-/* a key's byte (D75; the user, 2026-11-22): the server's word carries the layout's Atari byte and the key's
+/* a key's byte (D33; the user, 2026-11-22): the server's word carries the layout's Atari byte and the key's
  * Unicode; a program gets the byte in its own 8-bit set -- GemX's PC code page (CODEPAGE), or the one it
  * asked for (ot_key_set: GEM68's Atari set) -- 0 if that set has none of it */
 static const uint16_t *key_high;
@@ -278,7 +278,7 @@ static short multi(const short *in16, short *out7, void *buf)
                in16[7], in16[8]);
     server(25, in16, 16, NULL, 0, out, msg, 16);
     if (out[0] & MU_KEYBD)
-        out[5] = key_byte(out[5]);          /* its byte in this program's 8-bit set (D75) */
+        out[5] = key_byte(out[5]);          /* its byte in this program's 8-bit set (D33) */
     memcpy(out7, out, 7 * sizeof(short));
     if ((out[0] & (MU_KEYBD | MU_BUTTON | MU_M1 | MU_M2)) && getenv("AESTRACE")) {
         if (out[0] & MU_KEYBD)

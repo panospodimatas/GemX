@@ -159,7 +159,7 @@ def main(argv):
         shot('textmix')
         base0.ssh('touch /tmp/textmix.done', timeout=30)
 
-        # a language of 2026-11-22 with a three-letter code (D75): Upper Sorbian, its catalogue's words at once
+        # a language of 2026-11-22 with a three-letter code (D33): Upper Sorbian, its catalogue's words at once
         po = open(os.path.join(REPO, 'gem', 'lang', 'hsb', 'desktop.po'), encoding='utf-8').read()
         want = [(re.search(r'^msgid "%s"\nmsgstr "(.*)"$' % w, po, re.M).group(1) or w)   # (no donor's: English)
                 for w in ('File', 'Cancel')]

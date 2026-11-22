@@ -5,7 +5,7 @@
  * SDL's own build, unpatched, takes it as its private driver
  * (SDL_VIDEO_DRIVER_PRIVATE, PRIVATE_bootstrap, the first SDL tries).  A
  * key past ASCII comes from GemX's AES as its Unicode (ot_key_char; a
- * byte past 0x7F GemX's PC code page's, CODEPAGE, D75) as text.
+ * byte past 0x7F GemX's PC code page's, CODEPAGE, D33) as text.
  *
  * The program is a GEM program of its own (AES.SLB, VDI.SLB).  An SDL
  * window is an AES window, its work area the window's pixels: a

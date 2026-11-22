@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
  * From the NetBSD edition (N7d).  The AES gives a key as its ST scan code (high byte) and
- * its character (low byte) in GemX's PC code page (CODEPAGE, D75), and
+ * its character (low byte) in GemX's PC code page (CODEPAGE, D33), and
  * (N7j) the character as Unicode beside it, which is what GDK takes
  * (ot_key_char: a byte past 0x7F the code page's).  The scan code is the
  * key's hardware keycode, made the key's own where GEM changed it (the

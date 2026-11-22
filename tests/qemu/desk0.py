@@ -302,7 +302,7 @@ def main(argv):
         at = len(text)
         click(cx + cw // 2, cy + 4 * 24 + 12)       # Locale, the fifth category
         text = wait_for(r'^DESKTOP: settings: 4 shown', 15, at)
-        # the locale's code pages (D75): GemX's PC one and the Atari programs' (the gate's locale: 437 or 858, ST)
+        # the locale's code pages (D33): GemX's PC one and the Atari programs' (the gate's locale: 437 or 858, ST)
         cps = re.findall(r'^DESKTOP: settings: .*; code pages: (PC  \d+  [^|]+) \| (Atari  \S+  [^|]+) \| (.+)$', text, re.M)
         time.sleep(0.5 * base0.SLOW)
         grab('locale')

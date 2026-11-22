@@ -14,7 +14,7 @@
  * hands it a document's path; each one named is opened in a tab.  Text is
  * UTF-8 (D20); a file that is not is read in its default eight-bit set --
  * in ~/Atari the Atari programs' (ATARICP), elsewhere GemX's PC code page
- * (CODEPAGE; D75) -- and written back in it.  As Notepad++ (the user,
+ * (CODEPAGE; D33) -- and written back in it.  As Notepad++ (the user,
  * 2026-11-22): Encoding > Show as reads the file again in another set,
  * Encoding > Convert to keeps the text and writes it in another set from
  * the next save (characters the set has not said first); the set is on the
@@ -756,7 +756,7 @@ static void i_open(App *app, const char *name)
     text[len] = '\0';
     if (len >= 3 && (unsigned char)text[0] == 0xEF && (unsigned char)text[1] == 0xBB && (unsigned char)text[2] == 0xBF)
         bom = 1;
-    /* its encoding: the one remembered for it, else UTF-8 if it is, else its default eight-bit set (D75) */
+    /* its encoding: the one remembered for it, else UTF-8 if it is, else its default eight-bit set (D33) */
     enc = i_enc_remembered(path);
     if (enc < 0)
         enc = charset_is_utf8(text + bom * 3, len - (size_t)bom * 3) ? CS_UTF8 : charset_default(path);
@@ -796,7 +796,7 @@ static bool_t i_write(App *app, const char *path)
         len = SCI(SCI_GETLENGTH, 0, 0);
     }
     SCI(SCI_GETTEXT, len + 1, text);
-    if (d->enc != CS_UTF8) {                        /* the document's eight-bit set (D75) */
+    if (d->enc != CS_UTF8) {                        /* the document's eight-bit set (D33) */
         size_t blen = 0;
         long lost = 0;
         char *bytes = charset_encode(d->enc, text, (size_t)len, &blen, &lost);

@@ -454,7 +454,7 @@ static void set_of_layout(const char *n)
         { "GR", "GR" }, { "RU", "RU" }, { "CZ", "L2" }, { "HU", "L2" }, { "PL", "L2" }, { "RO", "L2" },
         { "TR", "TR" },
     };
-    /* GemX's own layouts (tools/genkbd.py, 2026-11-22): their bytes in a PC code page (D75) */
+    /* GemX's own layouts (tools/genkbd.py, 2026-11-22): their bytes in a PC code page (D33) */
     static const struct { const char *kbd; unsigned pc; } pcs[] = {
         { "UA", 1125 }, { "BY", 1131 }, { "BG", 866 }, { "RS", 855 }, { "MK", 855 }, { "IL", 862 }, { "SK", 852 },
         { "HR", 852 }, { "AL", 852 }, { "EE", 775 }, { "LV", 775 }, { "LT", 775 }, { "IS", 861 }, { "BE", 858 },

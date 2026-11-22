@@ -1015,7 +1015,7 @@ static void key(short k, short ks)
     if (ascii) {
         if (ascii < 0x80) {
             con_send(&ascii, 1);
-        } else {                            /* the key's byte: GemX's PC code page's character, in UTF-8 (D75) */
+        } else {                            /* the key's byte: GemX's PC code page's character, in UTF-8 (D33) */
             static const uint16_t *set;
             if (!set)
                 set = codepage_now();

@@ -58,7 +58,7 @@ TXT_UTF8            UTF-8
 TXT_UTF8_BOM        UTF-8 with BOM
 TXT_TEXT            Text
 
-/* Encoding (D75: UTF-8, the PC code pages, the Atari sets; as Notepad++) */
+/* Encoding (D33: UTF-8, the PC code pages, the Atari sets; as Notepad++) */
 TXT_ENCODING        Encoding
 TXT_SHOW_AS         Show as
 TXT_CONVERT_TO      Convert to

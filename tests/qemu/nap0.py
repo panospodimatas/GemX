@@ -15,7 +15,7 @@
 #     changes; its closer ends it;
 #   - Notepad (/Applications/Notepad.gbx, Scintilla 5.6.7 on its own NAppGUI platform): a file named on
 #     its command line opened, its menus in GEM's bar, Ctrl+End and words typed, Ctrl+S saved (read over
-#     SSH), Ctrl+Q ends it.  Its encodings (D75, as Notepad++): a file remembered as CP737 and one in ~/Atari in
+#     SSH), Ctrl+Q ends it.  Its encodings (D33, as Notepad++): a file remembered as CP737 and one in ~/Atari in
 #     the Atari ST's set opened in them; Encoding > Convert to > UTF-8 and Ctrl+S (the file read back);
 #     Encoding > Show as > PC 437, remembered (GEM.PRG's GEMTRACE_MENU: the titles' and the rows' places).
 #   - NetSurf (/Applications/NetSurf.gbx, the bare-metal edition's browser over NAppGUI, its engine libnsembed): a page
@@ -237,7 +237,7 @@ def main(argv):
         text = wait_log('notepad.out', r'^GEM: ended', 30)
         check('Notepad: Ctrl+Q ends it', re.search(r'^GEM: ended', text, re.M), text[-300:])
 
-        # Notepad's encodings (D75, as Notepad++): a file remembered as CP737 (Greek's PC page), one in ~/Atari
+        # Notepad's encodings (D33, as Notepad++): a file remembered as CP737 (Greek's PC page), one in ~/Atari
         # in the Atari ST's set (not UTF-8: its default there); Encoding > Convert to > UTF-8 and Ctrl+S, the
         # file read back; Encoding > Show as > PC 437 for the other, remembered
         base0.ssh(r"printf '\202\234\240\230\n' > /tmp/np-gr.txt; mkdir -p ~/Atari ~/.config/gemx; "
