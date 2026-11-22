@@ -159,3 +159,47 @@ msgstr "Файл"
 
 msgid "Exit"
 msgstr "Выход"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Подключено к сети"
+
+msgid "Not connected to a network"
+msgstr "Нет подключения к сети"
+
+msgid "wired"
+msgstr "проводная"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "не подключено"
+
+msgid "no address"
+msgstr "нет адреса"
+
+msgid "signal"
+msgstr "сигнал"
+
+msgid "Gateway:"
+msgstr "Шлюз:"
+
+msgid "Name servers:"
+msgstr "DNS-серверы:"
+
+msgid "am"
+msgstr "AM"
+
+msgid "pm"
+msgstr "PM"
+
+msgid "Volume"
+msgstr "Громкость"
+
+msgid "Mute"
+msgstr "Без звука"
+
+msgid "No sound device"
+msgstr "Нет звукового устройства"

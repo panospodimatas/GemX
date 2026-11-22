@@ -159,3 +159,47 @@ msgstr "Dosya"
 
 msgid "Exit"
 msgstr "Çıkış"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Ağa bağlı"
+
+msgid "Not connected to a network"
+msgstr "Bir ağa bağlı değil"
+
+msgid "wired"
+msgstr "kablolu"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "bağlı değil"
+
+msgid "no address"
+msgstr "adres yok"
+
+msgid "signal"
+msgstr "sinyal"
+
+msgid "Gateway:"
+msgstr "Ağ geçidi:"
+
+msgid "Name servers:"
+msgstr "Ad sunucuları:"
+
+msgid "am"
+msgstr "ÖÖ"
+
+msgid "pm"
+msgstr "ÖS"
+
+msgid "Volume"
+msgstr "Ses düzeyi"
+
+msgid "Mute"
+msgstr "Sessiz"
+
+msgid "No sound device"
+msgstr "Ses aygıtı yok"

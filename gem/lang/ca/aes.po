@@ -159,3 +159,47 @@ msgstr "Fitxer"
 
 msgid "Exit"
 msgstr "Surt"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Connectat a la xarxa"
+
+msgid "Not connected to a network"
+msgstr "No connectat a cap xarxa"
+
+msgid "wired"
+msgstr "per cable"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "no connectat"
+
+msgid "no address"
+msgstr "sense adreça"
+
+msgid "signal"
+msgstr "senyal"
+
+msgid "Gateway:"
+msgstr "Passarel·la:"
+
+msgid "Name servers:"
+msgstr "Servidors de noms:"
+
+msgid "am"
+msgstr "a. m."
+
+msgid "pm"
+msgstr "p. m."
+
+msgid "Volume"
+msgstr "Volum"
+
+msgid "Mute"
+msgstr "Silencia"
+
+msgid "No sound device"
+msgstr "Cap dispositiu de so"

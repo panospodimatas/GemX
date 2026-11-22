@@ -13,6 +13,11 @@
 #     (on a later page of Asia's zones, "More..." clicked), an admin's password typed: admind's TIMEZONE --
 #     /etc/localtime Asia/Tokyo, date's zone JST, the box showing Tokyo with JST and UTC+09:00; then UTC again
 #     (the password not asked twice): no zone, date's UTC.
+#   - the menu bar's right, the system's (2026-11-22): the keyboard, the network's icon, the sound's icon and the
+#     time, in that order, apart; the time date's (24 hours or 12, as _IDT says), following the zone set; the
+#     network's icon wired, the mouse resting on it: its details (the address, the gateway, the name servers),
+#     closed when it leaves; the sound's icon clicked (HD Audio, as snd0's): its control, the slider's middle
+#     clicked -- 50% (within 2), SOUND.INF keeping it -- Mute -- muted, kept -- a press outside closing it.
 # Screenshots are kept in out\desk0.
 import os, re, shutil, sys, time
 
@@ -53,7 +58,8 @@ def main(argv):
     kh = os.path.join(base0.OUT, 'known_hosts')
     if os.path.exists(kh):
         os.remove(kh)
-    m = base0.Machine(disk, 130, gem=True)
+    wav = os.path.join(OUT, 'desk0.wav')
+    m = base0.Machine(disk, 130, gem=True, wav=wav)     # (a sound card for the bar's sound control)
 
     def log_text():
         return base0.ssh('cat %s' % LOG, timeout=30)[1]
@@ -74,6 +80,31 @@ def main(argv):
         p = os.path.join(OUT, name + '.ppm')
         m.screendump(p)
         base0.png_from_ppm(p, os.path.join(OUT, name + '.png'))
+
+    def grab(name):
+        """the screen as it is, the pointer where it is (a shot moves it away)"""
+        p = os.path.join(OUT, name + '.ppm')
+        m.screendump(p)
+        base0.png_from_ppm(p, os.path.join(OUT, name + '.png'))
+
+    def same_time(shown, hhmm):
+        """the bar's time "16:42" or "4:42 pm" (its am and pm the language's) the same as date's 16:42"""
+        if not hhmm or ':' not in hhmm:
+            return False
+        h, mi = (int(v) for v in hhmm.split(':'))
+        return shown == hhmm or shown.startswith('%d:%02d ' % (h % 12 or 12, mi))
+
+    def bar_time(after=0, secs=10):
+        """the bar's last time and date's, once they agree (the bar looks each second)"""
+        shown, d = '?', ''
+        for _ in range(secs * base0.SLOW):
+            d = base0.ssh('date +%H:%M', timeout=30)[1].strip()
+            clocks = re.findall(r'^GEM: the clock says (.+)$', log_text()[after:], re.M)
+            shown = clocks[-1] if clocks else '?'
+            if same_time(shown, d):
+                break
+            time.sleep(1)
+        return shown, d
 
     def click(x, y):
         m.pointer(x, y)
@@ -148,6 +179,71 @@ def main(argv):
               text[-500:])
         if 'Home' not in icons:
             sys.exit('desk0: FAILED: no Home icon')
+
+        # ---- the menu bar's right: the keyboard, the network, the sound, the time ----
+        bar = re.findall(r"^GEM: the bar's right: keyboard at (\d+) \((\d+) wide\), network at (\d+), sound at (\d+), "
+                         r"time at (\d+) \((\d+) wide\)$", text, re.M)
+        kx, kw, nx, sx, cx0, cw0 = map(int, bar[-1]) if bar else (0,) * 6
+        shown, d = bar_time()
+        text = log_text()
+        nets = re.findall(r'^GEM: the network indicator says (.+)$', text, re.M)
+        sounds = re.findall(r'^GEM: the sound: (.+)$', text, re.M)
+        shot('bar')
+        check("the bar's right: the keyboard at %d, the network at %d, the sound at %d, the time at %d; the time %s "
+              "(date %s), the network %s, the sound %s" % (kx, nx, sx, cx0, shown, d, nets[-1] if nets else '?',
+                                                           sounds[-1] if sounds else '?'),
+              bar and kw > 0 and kx + kw + 14 <= nx and nx + 16 + 14 <= sx and sx + 16 + 14 <= cx0 and
+              cx0 + cw0 <= 1024 - 8 and same_time(shown, d) and nets and nets[-1] == 'wired' and sounds and
+              'Playback' in sounds[-1], text[-600:])
+        at = len(text)
+        m.pointer(nx + 8, 10)                   # the mouse resting on the network's icon
+        text = wait_for(r"^GEM: the network's details at ", 15, at)
+        time.sleep(0.5 * base0.SLOW)
+        grab('network')
+        det = re.search(r"^GEM: the network's details at (\d+),(\d+) (\d+)x(\d+): (.*)$", text[at:], re.M)
+        dt = det.group(5) if det else ''
+        check("the network's icon, the mouse resting on it: its details (%s)" % dt,
+              det and dt.startswith('Connected to the network') and re.search(r'\(wired\): 10\.0\.2\.15/24', dt) and
+              'Gateway: 10.0.2.2' in dt and 'Name servers: ' in dt, text[at:][-400:])
+        at = len(text)
+        m.pointer(500, 400)
+        text = wait_for(r"^GEM: the network's details closed", 10, at)
+        check("the mouse off the icon: the details closed",
+              re.search(r"^GEM: the network's details closed", text[at:], re.M), text[at:][-300:])
+        at = len(text)
+        click(sx + 8, 10)                       # the sound's icon
+        text = wait_for(r"^GEM: the sound's control (at|not opened)", 15, at)
+        sc = re.search(r"^GEM: the sound's control at (\d+),(\d+) (\d+)x(\d+): track at (\d+),(\d+) (\d+)x(\d+), "
+                       r"Mute at (\d+),(\d+); (.*), mute (\w+)$", text[at:], re.M)
+        time.sleep(0.5 * base0.SLOW)
+        grab('sound')
+        check("the sound's icon clicked: its control (%s, mute %s)" % (sc.group(11) if sc else '?',
+                                                                     sc.group(12) if sc else '?'),
+              sc and sc.group(11).startswith('Volume ') and sc.group(12) == 'off', text[at:][-400:])
+        if sc:
+            trx, tr_y, trw, trh, mux, muy = (int(v) for v in sc.groups()[4:10])
+            at = len(text)
+            click(trx + trw // 2, tr_y + trh // 2)
+            text = wait_for(r'^GEM: the sound level: \d+%', 10, at)
+            inf = base0.ssh('cat ~/.config/gemx/SOUND.INF', timeout=30)[1]
+            # the middle within 2% (the tablet's scale can put the pointer a pixel off the track's middle)
+            lm = re.search(r'^GEM: the sound level: (\d+)%$', text[at:], re.M)
+            lv = int(lm.group(1)) if lm else -1
+            check("the slider's middle clicked: %d%%, SOUND.INF keeping it" % lv,
+                  48 <= lv <= 52 and ('volume = %d' % lv) in inf, text[at:][-300:] + inf)
+            at = len(text)
+            click(mux, muy)
+            text = wait_for(r'^GEM: the sound muted', 10, at)
+            time.sleep(0.5 * base0.SLOW)
+            grab('sound-muted')
+            inf = base0.ssh('cat ~/.config/gemx/SOUND.INF', timeout=30)[1]
+            check('Mute: muted, kept', re.search(r'^GEM: the sound muted: %d%%, muted$' % lv, text[at:], re.M) and
+                  'mute = 1' in inf, text[at:][-300:] + inf)
+            at = len(text)
+            click(500, 400)
+            text = wait_for(r"^GEM: the sound's control closed", 10, at)
+            check("a press outside: the control closed",
+                  re.search(r"^GEM: the sound's control closed", text[at:], re.M), text[at:][-300:])
 
         # ---- File > Compress ----
         at = len(text)
@@ -240,6 +336,9 @@ def main(argv):
                 text = wait_for(r'^DESKTOP: settings: the time zone box: ', 60, at)
         box = re.findall(r'^DESKTOP: settings: the time zone box: (.*)$', text, re.M)
         r, out = base0.ssh('readlink /var/db/gem/localtime; date +%Z', timeout=30)
+        shown, d = bar_time(at)
+        check("the bar's time Tokyo's: %s (date %s)" % (shown, d), same_time(shown, d) and out.split()[-1:] == ['JST'],
+              out)
         shot('tokyo')
         check('Asia, then Tokyo (page %d of its zones), the password: /etc/localtime %s, the box "%s"'
               % (pages, ' / '.join(out.split()), box[-1] if box else '?'),
@@ -262,6 +361,8 @@ def main(argv):
         m.ended(60)
     finally:
         m.kill()
+        if os.path.exists(wav):
+            os.remove(wav)
     print('desk0: %d of %d checks passed' % (sum(checks), len(checks)))
     if not all(checks):
         sys.exit(1)

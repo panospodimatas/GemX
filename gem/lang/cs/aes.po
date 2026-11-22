@@ -159,3 +159,47 @@ msgstr "Soubor"
 
 msgid "Exit"
 msgstr "Konec"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Připojeno k síti"
+
+msgid "Not connected to a network"
+msgstr "Nepřipojeno k síti"
+
+msgid "wired"
+msgstr "kabel"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "nepřipojeno"
+
+msgid "no address"
+msgstr "bez adresy"
+
+msgid "signal"
+msgstr "signál"
+
+msgid "Gateway:"
+msgstr "Brána:"
+
+msgid "Name servers:"
+msgstr "Jmenné servery:"
+
+msgid "am"
+msgstr "dop."
+
+msgid "pm"
+msgstr "odp."
+
+msgid "Volume"
+msgstr "Hlasitost"
+
+msgid "Mute"
+msgstr "Ztlumit"
+
+msgid "No sound device"
+msgstr "Žádné zvukové zařízení"

@@ -159,3 +159,47 @@ msgstr "Tiedosto"
 
 msgid "Exit"
 msgstr "Lopeta"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Yhdistetty verkkoon"
+
+msgid "Not connected to a network"
+msgstr "Ei yhteyttä verkkoon"
+
+msgid "wired"
+msgstr "langallinen"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "ei yhteyttä"
+
+msgid "no address"
+msgstr "ei osoitetta"
+
+msgid "signal"
+msgstr "signaali"
+
+msgid "Gateway:"
+msgstr "Yhdyskäytävä:"
+
+msgid "Name servers:"
+msgstr "Nimipalvelimet:"
+
+msgid "am"
+msgstr "ap."
+
+msgid "pm"
+msgstr "ip."
+
+msgid "Volume"
+msgstr "Äänenvoimakkuus"
+
+msgid "Mute"
+msgstr "Mykistä"
+
+msgid "No sound device"
+msgstr "Ei äänilaitetta"

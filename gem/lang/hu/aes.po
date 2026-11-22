@@ -159,3 +159,47 @@ msgstr "Fájl"
 
 msgid "Exit"
 msgstr "Kilépés"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Csatlakozva a hálózathoz"
+
+msgid "Not connected to a network"
+msgstr "Nincs hálózati kapcsolat"
+
+msgid "wired"
+msgstr "vezetékes"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "nincs kapcsolat"
+
+msgid "no address"
+msgstr "nincs cím"
+
+msgid "signal"
+msgstr "jel"
+
+msgid "Gateway:"
+msgstr "Átjáró:"
+
+msgid "Name servers:"
+msgstr "Névkiszolgálók:"
+
+msgid "am"
+msgstr "de."
+
+msgid "pm"
+msgstr "du."
+
+msgid "Volume"
+msgstr "Hangerő"
+
+msgid "Mute"
+msgstr "Némítás"
+
+msgid "No sound device"
+msgstr "Nincs hangeszköz"

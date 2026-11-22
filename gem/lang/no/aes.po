@@ -159,3 +159,47 @@ msgstr "Fil"
 
 msgid "Exit"
 msgstr "Avslutt"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Koblet til nettverket"
+
+msgid "Not connected to a network"
+msgstr "Ikke koblet til et nettverk"
+
+msgid "wired"
+msgstr "kablet"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "ikke tilkoblet"
+
+msgid "no address"
+msgstr "ingen adresse"
+
+msgid "signal"
+msgstr "signal"
+
+msgid "Gateway:"
+msgstr "Gateway:"
+
+msgid "Name servers:"
+msgstr "Navnetjenere:"
+
+msgid "am"
+msgstr "a.m."
+
+msgid "pm"
+msgstr "p.m."
+
+msgid "Volume"
+msgstr "Volum"
+
+msgid "Mute"
+msgstr "Demp"
+
+msgid "No sound device"
+msgstr "Ingen lydenhet"

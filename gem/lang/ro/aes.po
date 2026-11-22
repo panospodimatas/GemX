@@ -159,3 +159,47 @@ msgstr "Fișier"
 
 msgid "Exit"
 msgstr "Ieșire"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Conectat la rețea"
+
+msgid "Not connected to a network"
+msgstr "Neconectat la o rețea"
+
+msgid "wired"
+msgstr "prin cablu"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "neconectat"
+
+msgid "no address"
+msgstr "fără adresă"
+
+msgid "signal"
+msgstr "semnal"
+
+msgid "Gateway:"
+msgstr "Gateway:"
+
+msgid "Name servers:"
+msgstr "Servere de nume:"
+
+msgid "am"
+msgstr "a.m."
+
+msgid "pm"
+msgstr "p.m."
+
+msgid "Volume"
+msgstr "Volum"
+
+msgid "Mute"
+msgstr "Fără sunet"
+
+msgid "No sound device"
+msgstr "Niciun dispozitiv audio"

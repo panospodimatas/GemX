@@ -96,6 +96,9 @@ const char *gemsys_own_path(void);
 void gemsys_keyb_name(char *n);
 long gemsys_keyb_set(const char *n);
 long gemsys_idt_set(long idt);
+/* _IDT now: the date and time format (bit 12: a 24-hour clock; bits 8-9 the date's order; the low byte its
+ * separator); -1 none set */
+long gemsys_idt_get(void);
 /* Ctrl+Shift's chords let go, counted (Ssystem 'KS'); a dual keyboard's halves switched by them (on), or not;
  * a layout's name in its own language ("Deutsch (QWERTZ)"), its short name if not known */
 long gemsys_keyb_chords(void);
