@@ -1,18 +1,18 @@
-# app3.py - gate app3 (X11b2): Pages -- AbiWord 3.0.8 and wv 1.2.9 (the NetBSD edition's N17b2 gate on GemX)
+# app3.py - gate app3 (X11b2): AbiWord 3.0.8 and wv 1.2.9 (the NetBSD edition's N17b2 gate on GemX)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tests\qemu\app3.py [DISK]
 #
 # A copy of the base0 disk boots with a display.  As the gate person, over SSH:
-#   - /Applications/Pages.gbx: Pages.prg a link to /System/bin/abiword, its .inf and icon;
+#   - /Applications/AbiWord.gbx: AbiWord.prg a link to /System/bin/abiword, its .inf and icon;
 #   - abiword --version: 3.0.8; its data (.ui files, the strings in GemX's languages, the templates);
 #   - conversions with no display (abiword --to): an HTML page with a heading, bold words and a table made .docx
 #     (the OpenXML plugin), the .docx made .odt (OpenDocument), the .odt made text again -- the words and the
 #     table's cells kept, the bold and the table through the .odt's HTML; the font the document asks for;
 #   - a Word 97 file (AbiWord's own test/wp/Word97Test.doc) read through wv, as text;
 #   - the .odt as PDF (Cairo);
-#   - the program under GEM.PRG /X: the document as .abw opened in Pages' window (screenshot), words typed at its
+#   - the program under GEM.PRG /X: the document as .abw opened in AbiWord's window (screenshot), words typed at its
 #     end, Ctrl+S saves (read back by a conversion), Ctrl+Q ends it and GEM.PRG /X with it.
 # Screenshots in out\app3.
 import os, re, shutil, subprocess, sys, time
@@ -81,9 +81,9 @@ def main(argv):
     try:
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
-        r, out = base0.ssh('B=/Applications/Pages.gbx; ls -l $B/Pages.prg; cat $B/Pages.inf; ls $B/RESOURCE', timeout=30)
-        check('/Applications/Pages.gbx: Pages.prg (AbiWord), its .inf and icon',
-              r == 0 and '-> /System/bin/abiword' in out and 'name = Pages' in out and 'abiword.ico' in out, out[-300:])
+        r, out = base0.ssh('B=/Applications/AbiWord.gbx; ls -l $B/AbiWord.prg; cat $B/AbiWord.inf; ls $B/RESOURCE', timeout=30)
+        check('/Applications/AbiWord.gbx: AbiWord.prg, its .inf and icon',
+              r == 0 and '-> /System/bin/abiword' in out and 'name = AbiWord' in out and 'abiword.ico' in out, out[-300:])
 
         r, out = base0.ssh('abiword --version 2>&1; S=/System/share/abiword-3.0; set -- $S/ui/*.ui; echo ui $#; '
                            'set -- $S/templates/*.awt*; echo templates $#; ls $S/strings', timeout=60)
@@ -135,7 +135,7 @@ def main(argv):
                 break
         time.sleep(5 * base0.SLOW)
         n = shot('pages')
-        check("Pages' window drawn on the display (%d colours)" % n, n > 30)
+        check("AbiWord's window drawn on the display (%d colours)" % n, n > 30)
         m.keys('ctrl', 'end')
         time.sleep(0.5)
         m.keys('ret')
@@ -160,7 +160,7 @@ def main(argv):
             if re.search(r'^GEM: ended', text, re.M):
                 break
         open(os.path.join(OUT, 'pages.out.log'), 'w', encoding='utf-8').write(text)
-        check('Ctrl+Q: Pages ended, GEM.PRG /X with it', re.search(r'^GEM: ended$', text, re.M), text[-600:])
+        check('Ctrl+Q: AbiWord ended, GEM.PRG /X with it', re.search(r'^GEM: ended$', text, re.M), text[-600:])
         base0.ssh('poweroff')
         m.ended(60)
     finally:

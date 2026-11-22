@@ -333,19 +333,21 @@ def add_gemx_nappgui(st):
 # Desktop opens it in a Console window, which closes when it ends
 LINK_BUNDLES = [('Midnight Commander', 'System/bin/mc', 'org.midnight-commander.mc', 'mc', 'console',
                  'Midnight Commander, GNU mc (GPL-3.0-or-later), in a Console window'),
-                ('Numbers', 'System/bin/gnumeric', 'org.gnome.gnumeric', 'gnumeric', None,
-                 'Numbers: Gnumeric 1.12.61 on goffice 0.10.61 (GPL-2.0-or-later); xlsx, ods, csv (D23)'),
-                ('Mail', 'System/bin/claws-mail', 'org.claws-mail.claws-mail', 'claws', None,
-                 'Mail: Claws Mail 4.3.1 (GPL-3.0-or-later) on GnuTLS and libetpan; IMAP, POP3, SMTP, HTML (D23)'),
-                ('Pages', 'System/bin/abiword', 'com.abisource.abiword', 'abiword', None,
-                 'Pages: AbiWord 3.0.8 with wv 1.2.9 (GPL-2.0-or-later); docx, odt, rtf, doc (D23)'),
+                # (the ported programs keep their own names, the user's decision of 2026-11-22: GemX's own apps are
+                # named for what they do, a port is called what it is)
+                ('Gnumeric', 'System/bin/gnumeric', 'org.gnome.gnumeric', 'gnumeric', None,
+                 'Gnumeric 1.12.61 on goffice 0.10.61 (GPL-2.0-or-later); xlsx, ods, csv (D23)'),
+                ('Claws Mail', 'System/bin/claws-mail', 'org.claws-mail.claws-mail', 'claws', None,
+                 'Claws Mail 4.3.1 (GPL-3.0-or-later) on GnuTLS and libetpan; IMAP, POP3, SMTP, HTML (D23)'),
+                ('AbiWord', 'System/bin/abiword', 'com.abisource.abiword', 'abiword', None,
+                 'AbiWord 3.0.8 with wv 1.2.9 (GPL-2.0-or-later); docx, odt, rtf, doc (D23)'),
                 ('NetsurfWPE', 'System/bin/netsurf-wpe', 'org.gemx.netsurf-wpe', 'netsurf-wpe', None,
                  "NetsurfWPE: NetSurf 3.11's GTK 3 front end with WPE WebKit 2.54 as its engine (D20; GPL-2.0, LGPL-2.1)")]
 
 
 # the documents each opens (its NAME.inf's types: the Desktop opens them with it, X11f0)
-LINK_TYPES = {'Pages': '*.doc,*.docx,*.odt,*.rtf,*.abw,*.wpd', 'Numbers': '*.xls,*.xlsx,*.ods,*.csv,*.gnumeric',
-              'Mail': '*.eml'}
+LINK_TYPES = {'AbiWord': '*.doc,*.docx,*.odt,*.rtf,*.abw,*.wpd', 'Gnumeric': '*.xls,*.xlsx,*.ods,*.csv,*.gnumeric',
+              'Claws Mail': '*.eml'}
 
 
 def add_link_bundles(st):

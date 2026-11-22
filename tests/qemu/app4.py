@@ -1,4 +1,4 @@
-# app4.py - gate app4 (X11c): Mail -- Claws Mail 4.3.1 on GnuTLS and libetpan (the NetBSD edition's N17c gate on GemX)
+# app4.py - gate app4 (X11c): Claws Mail 4.3.1 on GnuTLS and libetpan (the NetBSD edition's N17c gate on GemX)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -7,7 +7,7 @@
 # A copy of the base0 disk boots with a display.  Here a mail server (tests\qemu\mailsim.py: IMAP, SMTP and a web
 # server that only watches) at 10.0.2.2, its INBOX holding a plain message and an HTML one (bold words, a table,
 # an image on the watching web server).  As the gate person, over SSH:
-#   - /Applications/Mail.gbx: Mail.prg a link to /System/bin/claws-mail, its .inf and icon;
+#   - /Applications/Claws Mail.gbx: Claws Mail.prg a link to /System/bin/claws-mail, its .inf and icon;
 #   - claws-mail --version: 4.3.1; the litehtml viewer plugin; GnuTLS's library;
 #   - an account written as the wizard would leave it (~/.claws-mail: accountrc, passwordstorerc, folderlist.xml),
 #     then the program under GEM.PRG /X: it logs in over IMAP and makes its folders there; INBOX clicked open
@@ -141,9 +141,9 @@ def main(argv):
     try:
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
-        r, out = base0.ssh('B=/Applications/Mail.gbx; ls -l $B/Mail.prg; cat $B/Mail.inf; ls $B/RESOURCE', timeout=30)
-        check('/Applications/Mail.gbx: Mail.prg (Claws Mail), its .inf and icon',
-              r == 0 and '-> /System/bin/claws-mail' in out and 'name = Mail' in out and 'claws.ico' in out, out[-300:])
+        r, out = base0.ssh('B="/Applications/Claws Mail.gbx"; ls -l "$B/Claws Mail.prg"; cat "$B/Claws Mail.inf"; ls "$B/RESOURCE"', timeout=30)
+        check('/Applications/Claws Mail.gbx: Claws Mail.prg, its .inf and icon',
+              r == 0 and '-> /System/bin/claws-mail' in out and 'name = Claws Mail' in out and 'claws.ico' in out, out[-300:])
 
         r, out = base0.ssh('claws-mail --version 2>&1; ls /System/lib/claws-mail/plugins; ls /System/lib/libgnutls*',
                            timeout=60)
@@ -164,7 +164,7 @@ def main(argv):
         base0.ssh('cd /tmp; (%s /X /System/bin/claws-mail +--debug > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, log),
                   timeout=30)
         ok = wait_log(r'^imap login ok', 120)
-        check('Mail logged in over IMAP', ok, sim.text()[-600:])
+        check('Claws Mail logged in over IMAP', ok, sim.text()[-600:])
         # INBOX opened from the folder list (the account's tree, under the local Mailbox's)
         wait_log(r'^imap SUBSCRIBE Drafts', 60)
         time.sleep(3 * base0.SLOW)
@@ -177,7 +177,7 @@ def main(argv):
             n = shot('mail-inbox')
             if n > 30:
                 break
-        check("INBOX listed in Mail's window (%d colours)" % n, ok and n > 30, sim.text()[-600:])
+        check("INBOX listed in Claws Mail's window (%d colours)" % n, ok and n > 30, sim.text()[-600:])
         # the HTML message (UID 2), clicked, shown by the litehtml viewer: the first row or the second, as the list
         # is sorted (by date, oldest first on a fresh disk)
         ok = False
@@ -191,7 +191,7 @@ def main(argv):
         shot('mail-html')
         check('the HTML message fetched and shown', ok, sim.text()[-600:])
         r, out = base0.ssh('grep -a "(from file .*litehtml_viewer.so) loaded" %s' % log, timeout=30)
-        check('the litehtml viewer plugin loaded in Mail', r == 0 and 'litehtml_viewer.so' in out, out[-300:])
+        check('the litehtml viewer plugin loaded in Claws Mail', r == 0 and 'litehtml_viewer.so' in out, out[-300:])
         check("remote content off: the message's image never asked for", not sim.http, ' '.join(sim.http))
 
         # a message to the person's own address: a mailto: link given to the running program (claws-mail --compose,
@@ -220,7 +220,7 @@ def main(argv):
             if re.search(r'^GEM: ended', text, re.M):
                 break
             shot('mail-quit')
-        check('Ctrl+Q: Mail ended, GEM.PRG /X with it', re.search(r'^GEM: ended$', text, re.M), text[-600:])
+        check('Ctrl+Q: Claws Mail ended, GEM.PRG /X with it', re.search(r'^GEM: ended$', text, re.M), text[-600:])
         base0.ssh('poweroff')
         m.ended(60)
     finally:

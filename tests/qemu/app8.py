@@ -5,7 +5,7 @@
 #   py -I tests\qemu\app8.py [DISK]
 #
 # A copy of the base0 disk boots with a display.  As the gate person, over SSH and at the keyboard and mouse:
-#   - /Applications/Preview.gbx: Preview.prg, its .inf (its types: PDF and pictures) and icon; Pages', Numbers',
+#   - /Applications/Preview.gbx: Preview.prg, its .inf (its types: PDF and pictures) and icon; AbiWord's, Gnumeric's,
 #     Calendar's, Contacts' and Notepad's .inf files their types too;
 #   - Preview under GEM.PRG /X with a PDF of several pages (AbiWord's, made here): opened fitted to the window's
 #     width (screenshot), Page Down: page 2, Ctrl+0: 100%; a PNG: fitted into the window (screenshot); an SVG
@@ -93,9 +93,9 @@ def main(argv):
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
         r, out = base0.ssh('B=/Applications; ls $B/Preview.gbx $B/Preview.gbx/RESOURCE; '
-                           'grep -h "^types" $B/Preview.gbx/Preview.inf $B/Pages.gbx/Pages.inf $B/Numbers.gbx/Numbers.inf '
+                           'grep -h "^types" $B/Preview.gbx/Preview.inf $B/AbiWord.gbx/AbiWord.inf $B/Gnumeric.gbx/Gnumeric.inf '
                            '$B/Calendar.gbx/Calendar.inf $B/Contacts.gbx/Contacts.inf $B/Notepad.gbx/Notepad.inf', timeout=30)
-        check('/Applications/Preview.gbx (its types PDF and pictures); Pages, Numbers, Calendar, Contacts, Notepad typed too',
+        check('/Applications/Preview.gbx (its types PDF and pictures); AbiWord, Gnumeric, Calendar, Contacts, Notepad typed too',
               r == 0 and 'Preview.prg' in out and 'Preview.ico' in out and 'types = *.pdf,*.png' in out
               and '*.docx' in out and '*.xlsx' in out and 'types = *.ics' in out and 'types = *.vcf' in out
               and '*.txt' in out, out)
@@ -145,10 +145,10 @@ def main(argv):
                   % (GEM, DESKTOP, log), timeout=30)
         text = wait_log(log, r'^DESKTOP: icon Applications at', 90)
         opens = dict(re.findall(r'^DESKTOP: bundle (\S+) opens (.+)$', text, re.M))
-        check('the Desktop: each bundle with types said to open them (Preview: PDF; Calendar: .ics; Pages: .docx)',
+        check('the Desktop: each bundle with types said to open them (Preview: PDF; Calendar: .ics; AbiWord: .docx)',
               '*.pdf' in opens.get('/Applications/Preview.gbx/Preview.prg', '') and
               opens.get('/Applications/Calendar.gbx/Calendar.prg') == '*.ics' and
-              '*.docx' in opens.get('/Applications/Pages.gbx/Pages.prg', ''), '\n'.join('%s: %s' % kv for kv in opens.items()))
+              '*.docx' in opens.get('/Applications/AbiWord.gbx/AbiWord.prg', ''), '\n'.join('%s: %s' % kv for kv in opens.items()))
         icons = dict((nm, (int(x), int(y))) for nm, x, y in re.findall(r'^DESKTOP: icon (.+) at (\d+),(\d+)$', text, re.M))
         found = None
         if 'Home' in icons:

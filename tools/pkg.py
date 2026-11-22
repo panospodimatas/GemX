@@ -319,7 +319,7 @@ RECIPES = {
     'dicts': {'style': 'custom', 'pin': ('libreoffice-26.8.3', 'dictionaries')},
     # X11d0: IANA's time zones, compiled, in /usr/share/zoneinfo (musl's /etc/localtime, libical's zones)
     'tzdata': {'style': 'custom', 'pin': ('tzdata', 'tzdata-')},
-    # ---- X11b: Numbers -- goffice and Gnumeric (D23; the NetBSD edition's N17b1): GTK 3, no Python, Perl or databases ----
+    # ---- X11b: goffice and Gnumeric (D23; the NetBSD edition's N17b1): GTK 3, no Python, Perl or databases ----
     'goffice': {'style': 'autoconf', 'configure': ['--disable-static', '--disable-introspection', '--with-gtk',
                                                   '--without-lasem', '--with-config-backend=keyfile',
                                                   ] + INTLTOOL,
@@ -336,7 +336,7 @@ RECIPES = {
                                'PERL=' + os.path.join(hostw.HOST, 'bin', 'intltool-perl').replace(chr(92), '/'),
                                'HELP_LINGUAS='],     # (GNOME Help's translations: no itstool, no Yelp)
                  'deps': ['goffice']},
-    # ---- X11b2: Pages -- wv and AbiWord without configure (tools/abiword.py; the NetBSD edition's N17b2) ----
+    # ---- X11b2: wv and AbiWord without configure (tools/abiword.py; the NetBSD edition's N17b2) ----
     'wv': {'style': 'custom', 'deps': ['libgsf', 'libxml2', 'glib']},
     'abiword': {'style': 'custom', 'deps': ['wv', 'goffice', 'enchant', 'librsvg', 'libxslt', 'fribidi', 'gtk3',
                                             'libjpeg-turbo', 'libpng']},
@@ -377,7 +377,7 @@ RECIPES = {
         '--without-lz4', '--without-zstd', '--without-lzo2', '--without-libb2', '--without-nettle',
         '--without-mbedtls', '--without-cng', '--enable-acl', '--enable-xattr'],
         'deps': ['zlib-ng', 'bzip2', 'xz', 'openssl', 'acl', 'attr']},
-    # ---- X11c: Mail -- Claws Mail 4.3.1 on GnuTLS (nettle, GMP) and libetpan; the NetBSD edition's N17c ----
+    # ---- X11c: Claws Mail 4.3.1 on GnuTLS (nettle, GMP) and libetpan; the NetBSD edition's N17c ----
     # GMP's C alone (pkgsrc's generic MPN_PATH, as the NetBSD edition's); its table generators built for the host and run
     'gmp': {'style': 'autoconf', 'pre': 'm4', 'configure': ['--disable-static', '--disable-assembly', '--disable-cxx',
                                                            '--without-readline']},

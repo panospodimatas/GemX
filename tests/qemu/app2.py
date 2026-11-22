@@ -1,16 +1,16 @@
-# app2.py - gate app2 (X11b): Numbers -- Gnumeric 1.12.61 on goffice 0.10.61 (the NetBSD edition's N17b1 gate on GemX)
+# app2.py - gate app2 (X11b): Gnumeric 1.12.61 on goffice 0.10.61 (the NetBSD edition's N17b1 gate on GemX)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tests\qemu\app2.py [DISK]
 #
 # A copy of the base0 disk boots with a display.  As the gate person, over SSH:
-#   - /Applications/Numbers.gbx: Numbers.prg a link to /System/bin/gnumeric, its .inf and icon;
+#   - /Applications/Gnumeric.gbx: Gnumeric.prg a link to /System/bin/gnumeric, its .inf and icon;
 #   - ssconvert's exporters: Excel (xlsx), ODF (ods), PDF, CSV -- the plugins loaded;
 #   - a CSV with formulas (SUM, PMT of fn-financial, CONCATENATE of fn-string) made .xlsx, the .xlsx made .ods,
 #     the .ods made CSV again, recalculated: 2000, -536.82, GemX; the formulas themselves kept through xlsx and
 #     ods (the .ods as Gnumeric's uncompressed XML); the .ods as PDF (goffice and cairo);
-#   - the program under GEM.PRG /X: the .ods made a .gnumeric opened in Numbers' window (screenshot), a formula
+#   - the program under GEM.PRG /X: the .ods made a .gnumeric opened in Gnumeric's window (screenshot), a formula
 #     typed after the last cell (Ctrl+End, Down, "=b5/0.5", Return), Ctrl+S saves it (read back by ssconvert:
 #     4000), Ctrl+Q ends it and GEM.PRG /X with it.
 # Screenshots in out\app2.
@@ -78,10 +78,10 @@ def main(argv):
     try:
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
-        r, out = base0.ssh('B=/Applications/Numbers.gbx; ls -l $B/Numbers.prg; cat $B/Numbers.inf; ls $B/RESOURCE',
+        r, out = base0.ssh('B=/Applications/Gnumeric.gbx; ls -l $B/Gnumeric.prg; cat $B/Gnumeric.inf; ls $B/RESOURCE',
                            timeout=30)
-        check('/Applications/Numbers.gbx: Numbers.prg (Gnumeric), its .inf and icon',
-              r == 0 and '-> /System/bin/gnumeric' in out and 'name = Numbers' in out and 'gnumeric.ico' in out, out[-300:])
+        check('/Applications/Gnumeric.gbx: Gnumeric.prg, its .inf and icon',
+              r == 0 and '-> /System/bin/gnumeric' in out and 'name = Gnumeric' in out and 'gnumeric.ico' in out, out[-300:])
 
         r, out = base0.ssh('ssconvert --list-exporters 2>&1', timeout=60)
         ids = re.findall(r'^(Gnumeric_\S+)', out, re.M)
@@ -121,7 +121,7 @@ def main(argv):
                 break
         time.sleep(5 * base0.SLOW)
         n = shot('numbers')
-        check("Numbers' window drawn on the display (%d colours)" % n, n > 40)
+        check("Gnumeric's window drawn on the display (%d colours)" % n, n > 40)
         m.keys('ctrl', 'end')
         time.sleep(0.5)
         m.keys('down')
@@ -149,7 +149,7 @@ def main(argv):
             if re.search(r'^GEM: ended', text, re.M):
                 break
         open(os.path.join(OUT, 'numbers.out.log'), 'w', encoding='utf-8').write(text)
-        check('Ctrl+Q: Numbers ended, GEM.PRG /X with it', re.search(r'^GEM: ended$', text, re.M), text[-600:])
+        check('Ctrl+Q: Gnumeric ended, GEM.PRG /X with it', re.search(r'^GEM: ended$', text, re.M), text[-600:])
         base0.ssh('poweroff')
         m.ended(60)
     finally:
