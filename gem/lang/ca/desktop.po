@@ -1,4 +1,4 @@
-# GemX (C9b5c) -- the desktop domain in Catalan: the Desktop's strings (first the bare-metal edition's), translated.
+# GemX -- the desktop domain in Catalan: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -6,887 +6,990 @@ msgstr ""
 "Language: ca\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# from: GTK 3
 msgid "Desktop"
 msgstr "Escriptori"
 
 msgid "Console"
-msgstr "Consola"
+msgstr ""
 
+# from: GTK 3
 msgid "Trash"
 msgstr "Paperera"
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d element"
-msgstr[1] " %d elements"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][No hi ha més finestres:|tanqueu-ne una primer.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Una carpeta no es pot|posar dins de si mateixa.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Allà ja hi ha un element|amb aquest nom.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][No s'ha pogut moure|ni copiar allà.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "Voleu instal·lar %s?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "Voleu substituir %s per aquesta versió?"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Remove %s?"
-msgstr "Voleu eliminar %s?"
+msgstr "Suprimeix %s?"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Cancel·la"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Elimina"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "Instal·la"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Les aplicacions s'instal·len|i s'eliminen al mateix|equip.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][Una aplicació és una carpeta:|un fitxer no s'instal·la.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][La carpeta d'una aplicació|conté el seu programa, amb el|mateix nom que la carpeta|(NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][No s'ha pogut instal·lar.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][Voleu eliminar %.30s?|La seva configuració i fitxers|a C:\\USER\\APPS\\ es conserven,|tret que ho elimineu tot.][Cancel·la|Elimina|Elimina-ho tot]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][No s'ha pogut eliminar.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][La paperera està buida.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Voleu buidar la paperera?|S'eliminarà %d element.][Cancel·la|Elimina]"
-msgstr[1] "[2][Voleu buidar la paperera?|S'eliminaran %d elements.][Cancel·la|Elimina]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Un programa GEM d'Atari ST|s'executa amb GEM68, que|arribarà en una versió|posterior.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][No s'ha pogut iniciar|el programa.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][No s'ha pogut iniciar la|finestra de consola.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Cap aplicació no obre|aquest document.][ OK ]"
+msgstr ""
 
+# from: Geany
 msgid "Appearance"
 msgstr "Aparença"
 
+# from: GTK 3
 msgid "Theme"
 msgstr "Tema"
 
 msgid "Light or dark"
-msgstr "Clar o fosc"
+msgstr ""
 
+# from: Gnumeric
 msgid "Light"
-msgstr "Clar"
+msgstr "Fina"
 
+# from: GNOME Settings
 msgid "Dark"
 msgstr "Fosc"
 
+# from: GTK 3
 msgid "OK"
 msgstr "D'acord"
 
+# from: GTK 3
 msgid "Default"
 msgstr "Per defecte"
 
+# from: GTK 3
 msgid "Blue"
 msgstr "Blau"
 
+# from: GNOME Settings
 msgid "Teal"
 msgstr "Verd blavós"
 
+# from: GTK 3
 msgid "Green"
 msgstr "Verd"
 
+# from: GTK 3
 msgid "Yellow"
 msgstr "Groc"
 
+# from: GTK 3
 msgid "Orange"
 msgstr "Taronja"
 
+# from: GTK 3
 msgid "Red"
 msgstr "Vermell"
 
+# from: GNOME Settings
 msgid "Pink"
 msgstr "Rosa"
 
+# from: GTK 3
 msgid "Purple"
-msgstr "Morat"
+msgstr "Porpra"
 
+# from: GNOME Settings
 msgid "Slate"
 msgstr "Pissarra"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Color d'èmfasi"
+msgstr "Accent"
 
+# from: GTK 3
 msgid "Greek"
 msgstr "Grec"
 
+# from: LibreOffice
 msgid "Russian"
-msgstr "Rus"
+msgstr "rus"
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
+# from: Geany
 msgid "Turkish"
 msgstr "Turc"
 
+# from: LibreOffice
 msgid "Number:"
 msgstr "Nombre:"
 
 msgid "Money:"
-msgstr "Diners:"
+msgstr ""
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Data i hora:"
 
 msgid "Its address by DHCP, when it starts."
-msgstr "La seva adreça per DHCP, en iniciar-se."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "Els detalls es mostraran en una versió posterior."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "Color de 32 bits"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "Segons l'ASSIGN.SYS de GEM"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Encara no disponible: el servidor de so arribarà en una versió posterior."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Encara no disponible: la impressió arribarà en una versió posterior."
+msgstr ""
 
+# from: GTK 3
 msgid "Network"
 msgstr "Xarxa"
 
+# from: Gnumeric
 msgid "Screen"
 msgstr "Pantalla"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "So"
 
+# from: Gnumeric
 msgid "Locale"
-msgstr "Regió i idioma"
+msgstr "Localització"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Teclat"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Impressores"
 
+# from: Thunderbird
 msgid "Connection"
 msgstr "Connexió"
 
 msgid "The machine's name"
-msgstr "El nom de l'equip"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Estableix"
 
+# from: GTK 3
 msgid "Now"
 msgstr "Ara"
 
 msgid "At GEM's next start"
-msgstr "En el proper inici de GEM"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "El framebuffer del firmware, la pantalla GEM de GemX."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "GEMVDI.PRG l'aplica quan GEM torni a iniciar-se."
+msgstr ""
 
 msgid "The sound server"
-msgstr "El servidor de so"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "El tema, clar o fosc, i el color d'èmfasi."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Aparença…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Idioma i regió"
+msgstr ""
 
+# from: Gnumeric
 msgid "Formats"
 msgstr "Formats"
 
 msgid "The Atari ST programs' character set"
-msgstr "Joc de caràcters dels programes d'Atari ST"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "Els programes que s'iniciïn a partir d'ara els faran servir."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Teclats"
+msgstr ""
 
+# from: Gnumeric
 msgid "Add…"
 msgstr "Afegeix…"
 
 msgid "The one chosen is in force, for every program."
-msgstr "El triat s’aplica de seguida, a tots els programes."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Maj: el teclat següent."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Proveu-ho:"
+msgstr ""
 
+# from: GTK 3
 msgid "Close"
 msgstr "Tanca"
 
+# from: Geany
 msgid "Settings"
-msgstr "Configuració"
+msgstr "Ajusts"
 
+# from: GTK 3
 msgid "File"
 msgstr "Fitxer"
 
+# from: Geany
 msgid "View"
 msgstr "Visualitza"
 
+# from: Geany
 msgid "Options"
 msgstr "Opcions"
 
 msgid "Information…"
-msgstr "Informació…"
+msgstr ""
 
+# from: GTK 3
 msgid "Open"
 msgstr "Obre"
 
 msgid "Info/Rename…"
-msgstr "Info/Canvia el nom…"
+msgstr ""
 
 msgid "New Folder…"
-msgstr "Carpeta nova…"
+msgstr ""
 
+# from: Xfce libxfce4ui
 msgid "Close window"
 msgstr "Tanca la finestra"
 
+# from: Gnumeric
 msgid "Format…"
 msgstr "Formata…"
 
 msgid "To Output"
-msgstr "Vés a la sortida"
+msgstr ""
 
+# from: GTK 3
 msgid "Quit"
 msgstr "Surt"
 
 msgid "Show contents"
-msgstr "Mostra el contingut"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Buida la paperera"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Mostra com a icones"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Mostra com a text"
+msgstr ""
 
+# from: Geany
 msgid "Sort by Name"
 msgstr "Ordena per nom"
 
 msgid "Sort by Date"
-msgstr "Ordena per data"
+msgstr ""
 
 msgid "Sort by Size"
-msgstr "Ordena per mida"
+msgstr ""
 
 msgid "Sort by Type"
-msgstr "Ordena per tipus"
+msgstr ""
 
+# from: Firefox
 msgid "Settings…"
-msgstr "Configuració…"
+msgstr "Paràmetres…"
 
 msgid "Print queue…"
-msgstr "Cua d'impressió…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Introdueix ordres"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|l'Escriptori GEM||GemX i GEM, 64 bits,|per a la Raspberry Pi][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][No hi ha cap sortida per|mostrar: no hi ha cap consola|oberta.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Voleu sortir de l'Escriptori?|Es tancaran tots els programes.][Surt|Cancel·la]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Seleccioneu primer un|fitxer o una carpeta.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][Les unitats i la paperera|no tenen cap nom per canviar.][ OK ]"
+msgstr ""
 
+# from: GTK 3
 msgid "Type:"
 msgstr "Tipus:"
 
+# from: GTK 3
 msgid "Application"
 msgstr "Aplicació"
 
+# from: Xfce exo
 msgid "Folder"
 msgstr "Carpeta"
 
+# from: GTK 3
 msgid "Program"
 msgstr "Programa"
 
 msgid "In:"
-msgstr "A:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "Conté %d element"
-msgstr[1] "Conté %d elements"
+msgstr[0] ""
+msgstr[1] ""
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Mida:"
 
+# from: GNOME Settings
 msgid "bytes"
 msgstr "bytes"
 
+# from: Geany
 msgid "Changed:"
-msgstr "Modificat:"
+msgstr "Canvi:"
 
 msgid "Info/Rename"
-msgstr "Info/Canvia el nom"
+msgstr ""
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Nom:"
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Aquest no és un nom vàlid|per a un fitxer.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][No s'ha pogut canviar el nom.][ OK ]"
+msgstr ""
 
+# from: Xfce Thunar
 msgid "New Folder"
 msgstr "Carpeta nova"
 
 msgid "Name of the new folder:"
-msgstr "Nom de la carpeta nova:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Aquest no és un nom vàlid|per a una carpeta.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][No s'ha pogut crear la|carpeta.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "Info d'esciptori…"
+msgstr ""
 
+# from: Gnumeric
 msgid "Search…"
 msgstr "Cerca…"
 
 msgid "New folder…"
-msgstr "Carpeta nova…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Tanca carpeta"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Tanca finestra superior"
+msgstr ""
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
-msgstr "Cicla finestres"
+msgstr "Recorre les finestres"
 
 msgid "Select all items"
-msgstr "Selecciona tots elements"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Màscara de fitxer…"
+msgstr ""
 
+# from: LibreOffice
 msgid "Delete…"
 msgstr "Suprimeix…"
 
 msgid "Shut down"
-msgstr "Apaga"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Mostra com a icones"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Mostra com a text"
+msgstr ""
 
+# from: Thunderbird
 msgid "Sort by name"
 msgstr "Ordena per nom"
 
 msgid "Sort by type"
-msgstr "Ordena per tipus"
+msgstr ""
 
+# from: Thunderbird
 msgid "Sort by size"
 msgstr "Ordena per mida"
 
+# from: Thunderbird
 msgid "Sort by date"
 msgstr "Ordena per data"
 
 msgid "No sort"
-msgstr "No ordena"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Adapta mida"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Estableix fons…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Instal·la icona…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Instal·la aplicació…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Instal·la dispositius"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Elimina icona d'escriptori"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Estableix preferències…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Configuració d'escriptori…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Canvia resolució…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr "Llegeix fitxer .INF…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Desa escriptori…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Confirma còpies:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Confirma supressions:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Confirma sobreescritures:"
+msgstr ""
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Sí"
 
+# from: GTK 3
 msgid "No"
 msgstr "No"
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "Nom dels fitxers (* i ? valen per qualsevol caràcter):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][Cap fitxer no es diu|%.40s a %.40s.][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Obriu primer la finestra|d'una carpeta.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "Fitxers que es mostren (* i ? valen per qualsevol caràcter):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Aturar?|Tots els programes s'acaben|i el Pi es reinicia.][Cancel·la|Atura]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][Copiar %d element?][Cancel·la|Copia]"
-msgstr[1] "[2][Copiar %d elements?][Cancel·la|Copia]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][Posar %d element|a la paperera?][Cancel·la|Elimina]"
-msgstr[1] "[2][Posar %d elements|a la paperera?][Cancel·la|Elimina]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][%.30s ja hi és.|El voleu substituir?][Omet|Substitueix]"
+msgstr ""
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Impressora"
 
+# from: Xfce Thunar
 msgid "Icon:"
 msgstr "Icona:"
 
+# from: GNOME Shell
 msgid "Window"
 msgstr "Finestra"
 
+# from: Gnumeric
 msgid "Auto"
-msgstr "Auto"
+msgstr "Automàtic"
 
+# from: Gnumeric
 msgid "Normal"
 msgstr "Normal"
 
 msgid "Boot status:"
-msgstr "Estat d'arrenc.:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Dir predeterm.:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Paràmetre:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Camí compl."
+msgstr ""
 
+# from: LibreOffice
 msgid "File name"
-msgstr "Nom fitxer"
+msgstr "Nom del fitxer"
 
 msgid "Arguments: ___________"
-msgstr "Arguments: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Tipus de document: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Instal·la com: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Disc dur"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Disquet"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Disc extraïble"
+msgstr ""
 
+# from: GTK 3
 msgid "Document"
 msgstr "Document"
 
 msgid "RAM disk"
-msgstr "Disc RAM"
+msgstr ""
 
+# from: GTK 3
 msgid "System"
 msgstr "Sistema"
 
+# from: GTK 3
 msgid "CD-ROM"
 msgstr "CD-ROM"
 
 msgid "Icon label:"
-msgstr "Etiqueta de la icona:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Fitxers anomenats:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Visor per defecte"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][La impressió arriba en una|versió posterior.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Seleccioneu primer|un programa.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Seleccioneu primer|una icona.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][No s'ha pogut desar|l'escriptori.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][No s'ha pogut llegir|aquest fitxer.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][%.30s ja no hi és.|Voleu treure la icona?][Cancel·la|Elimina]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (predeterminada)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Encara cap: cerqueu-ne una o escriviu la seva adreça a sota."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "La cua: %d treballs"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "La cua: buida"
+msgstr ""
 
+# from: Firefox
 msgid "Make default"
-msgstr "Predeterminar"
+msgstr "Fes que sigui el navegador per defecte"
 
+# from: GNOME Settings
 msgid "Test page"
 msgstr "Pàgina de prova"
 
+# from: Geany
 msgid "Find…"
-msgstr "Cerca…"
+msgstr "Troba…"
 
+# from: LibreOffice
 msgid "Address:"
 msgstr "Adreça:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Afegeix"
 
 msgid "Nine printers already."
-msgstr "Ja hi ha nou impressores."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Afegida %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "Una pàgina de prova a la cua per a %.60s."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "Cap impressora no ha respost a la xarxa."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Escriviu una adreça: ipp://host/ipp/print, socket://host"
+msgstr ""
 
+# from: GTK 3
 msgid "Job"
-msgstr "Treball"
+msgstr "Tasca"
 
+# from: GTK 3
 msgid "State"
 msgstr "Estat"
 
+# from: GTK 3
 msgid "Pages"
 msgstr "Pàgines"
 
 msgid "printing"
-msgstr "imprimint"
+msgstr ""
 
 msgid "held"
-msgstr "retingut"
+msgstr ""
 
 msgid "failed"
-msgstr "fallit"
+msgstr ""
 
 msgid "queued"
-msgstr "a la cua"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Res per imprimir."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "Hi ha més treballs després d'aquests."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "Cancel·la el treball"
+msgstr ""
 
+# from: Xfce Thunar
 msgid "Retry"
-msgstr "Torna-ho a provar"
+msgstr "Torna a intentar"
 
 msgid "Print queue"
-msgstr "Cua d'impressió"
+msgstr ""
 
 msgid "channels"
-msgstr "canals"
+msgstr ""
 
+# from: LibreOffice
 msgid "of"
 msgstr "de"
 
 msgid "streams playing"
-msgstr "fluxos sonant"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "En marxa: SOUND.PRG mescla el so dels programes."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Aturat: l'engega el primer programa que fa so."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Sortida: la presa d'auriculars."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Sortida: cap (no hi ha presa d'auriculars aquí)."
+msgstr ""
 
 # a script opened: shown, edited or run
+# from: Gnumeric
 msgid "Show"
 msgstr "Mostra"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "Edita"
 
+# from: Geany
 msgid "Run"
 msgstr "Executa"
 
+# from: GTK 3
 msgid "Previous"
 msgstr "Anterior"
 
+# from: GTK 3
 msgid "Next"
 msgstr "Següent"
 
+# from: Geany
 msgid "Page %d of %d"
 msgstr "Pàgina %d de %d"
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Un script de shell: mostrar-lo, editar-lo o executar-lo?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Un fitxer per lots: mostrar-lo, editar-lo o executar-lo?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][%s no està instal·lat:|és el que executa aquest script.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Notepad no està|instal·lat.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Un programa va en una carpeta|pròpia: C:\\APPS\\%.30s.|El voleu instal·lar com a aplicació?][Cancel·la|Instal·la]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][%.30s ja està instal·lat.|El voleu substituir?][Cancel·la|Substitueix]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][C:\\APPS\\%.30s|està instal·lat.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][%.30s no és una aplicació:|això és una carpeta NAME.gbx|amb NAME.PRG, una carpeta|que el conté, o un programa.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][%.30s és una aplicació.|La voleu instal·lar a Aplicacions|o obrir-la on és?][Cancel·la|Obre|Instal·la]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][%.30s no pot ser|el nom d'una aplicació.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][No s'ha pogut instal·lar|%.30s a C:\\APPS.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s no està signat:|res no diu qui l'ha fet, ni|que sigui tal com el van fer.|Voleu instal·lar-lo igualment?][Cancel·la|Instal·la]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s està signat amb una|clau en què aquest ordinador|no confia. Voleu instal·lar-lo?][Cancel·la|Instal·la]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][%.30s no coincideix amb|la seva signatura: s'ha canviat|després de signar-lo. No|s'ha instal·lat.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][%.30s necessita un GemX|més nou: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX ver. π (%s),|revisió %s||L'escriptori GEM, 64 bits,|per al Raspberry Pi 3][ OK |Crèdits]"
+msgstr ""
 
+# from: GTK 3
 msgid "Credits"
 msgstr "Crèdits"
 
 msgid "Keep in Dock"
-msgstr "Mantén al Dock"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Treu del Dock"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Color de l'escriptori"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "Per defecte del tema"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "Verd ST apagat"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Blau pissarra"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Gris acer"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Blau marí fosc"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "Verd ST clàssic"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "Versió %s, revisió %s"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "L'escriptori GEM, de 64 bits, sobre NetBSD"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Inici de sessió remot (SSH)"
+msgstr ""
 
+# from: GNOME Settings
 msgid "On"
 msgstr "Activat"
 
+# from: GNOME Settings
 msgid "Off"
 msgstr "Desactivat"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Zona horària"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "De la màquina, per a tothom: es demana la contrasenya d'un administrador."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "per canviar la zona horària de la màquina"
+msgstr ""
 
+# from: GNOME Settings
 msgid "More…"
 msgstr "Més…"
 
 msgid "Compress"
-msgstr "Comprimeix"
+msgstr ""
 
+# from: GTK 3
 msgid "Archive"
 msgstr "Arxiu"
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Seleccioneu primer fitxers|o carpetes en una finestra.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][No hi ha arxivador (bsdtar)|en aquesta màquina.][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][No s'ha creat l'arxiu.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Pàgines de codis"
+msgstr ""
 
 msgid "United States"
-msgstr "Estats Units"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "Europa occidental"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Europa central"
+msgstr ""
 
+# from: GTK 3
 msgid "Arabic"
 msgstr "Àrab"
 
 msgid "Text and file names: UTF-8"
-msgstr "Textos i noms de fitxer: UTF-8"
+msgstr ""
 
+# from: Geany
 msgid "Baltic"
 msgstr "Bàltic"
 
 msgid "South Europe"
-msgstr "Europa del sud"
+msgstr ""
 
+# from: GTK 3
 msgid "Cyrillic"
 msgstr "Ciríl·lic"
 
+# from: LibreOffice
 msgid "Icelandic"
-msgstr "Islandès"
+msgstr "islandès"
 
+# from: GTK 3
 msgid "Hebrew"
 msgstr "Hebreu"
 
+# from: LibreOffice
 msgid "Ukrainian"
-msgstr "Ucraïnès"
+msgstr "ucraïnès"
 
+# from: LibreOffice
 msgid "Belarusian"
-msgstr "Bielorús"
+msgstr "bielorús"
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (sense joc Atari per a aquesta llengua)"
+msgstr ""

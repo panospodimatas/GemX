@@ -1,4 +1,4 @@
-# GemX (C9b4c) -- the aes domain in Hungarian: the AES's strings, translated (first for the bare-metal edition).
+# GemX -- the aes domain in Hungarian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,199 +7,223 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "This file was not found."
-msgstr "Ez a fájl nem található."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Ez a mappa nem található."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Túl sok fájl van|megnyitva."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "A fájl nem írható|vagy nem érhető el."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Ehhez nincs elég|memória."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "A környezet hibás."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Ez nem olyan program, amit|ez a rendszer futtat."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Nincs ilyen meghajtó."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Az aktuális mappa|nem távolítható el."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Nincs több fájl."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "Hiba történt|a GEMDOS-ban."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(GEMDOS-hiba %d)][Mégse]"
+msgstr ""
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Mégse"
 
+# from: GTK 3
 msgid "OK"
 msgstr "OK"
 
+# from: Geany
 msgid "Directory:"
-msgstr "Mappa:"
+msgstr "Könyvtár:"
 
 msgid "Selection:"
-msgstr "Kijelölés:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Válasszon fájlt"
+msgstr ""
 
+# from: GTK 3
 msgid "Font"
-msgstr "Betűtípus"
+msgstr "Betűkészlet"
 
+# from: GNOME Settings
 msgid "Set"
-msgstr "Beállít"
+msgstr "Beállítás"
 
+# from: Xfce Settings
 msgid "Fonts"
-msgstr "Betűtípusok"
+msgstr "Betűkészletek"
 
 msgid "Printer:"
-msgstr "Nyomtató:"
+msgstr ""
 
+# from: Gnumeric
 msgid "File:"
 msgstr "Fájl:"
 
+# from: Firefox
 msgid "Choose..."
-msgstr "Választás..."
+msgstr "Tallózás..."
 
+# from: GTK 3
 msgid "Pages:"
 msgstr "Oldalak:"
 
+# from: Gnumeric
 msgid "All"
-msgstr "Mind"
+msgstr "Minden"
 
+# from: Gnumeric
 msgid "From"
 msgstr "Ettől"
 
 msgid "to"
-msgstr "eddig"
+msgstr ""
 
+# from: GTK 3
 msgid "Copies:"
-msgstr "Példányok:"
+msgstr "Példányszám:"
 
 msgid "Paper:"
-msgstr "Papír:"
+msgstr ""
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "Tájolás:"
 
+# from: GTK 3
 msgid "Portrait"
 msgstr "Álló"
 
+# from: GTK 3
 msgid "Landscape"
 msgstr "Fekvő"
 
 msgid "Colour:"
-msgstr "Szín:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Színes"
+msgstr ""
 
 msgid "Grey"
-msgstr "Szürke"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Minőség:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Kétoldalas:"
+msgstr ""
 
 msgid "One side"
-msgstr "Egyoldalas"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Kétoldalas, hosszú él"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Kétoldalas, rövid él"
+msgstr ""
 
+# from: GTK 3
 msgid "Print"
 msgstr "Nyomtatás"
 
 msgid "Page setup"
-msgstr "Oldalbeállítás"
+msgstr ""
 
 msgid "PDF file"
-msgstr "PDF-fájl"
+msgstr ""
 
 msgid "No printer"
-msgstr "Nincs nyomtató"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Nyomtatás PDF-fájlba"
+msgstr ""
 
+# from: GTK 3
 msgid "Calculator"
 msgstr "Számológép"
 
+# from: GTK 3
 msgid " Calculator "
 msgstr " Számológép "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "A(z) %s névjegye..."
+msgstr ""
 
 msgid "Console"
-msgstr "Konzol"
+msgstr ""
 
+# from: GTK 3
 msgid "File"
 msgstr "Fájl"
 
+# from: GNOME libadwaita
 msgid "Exit"
 msgstr "Kilépés"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
 msgid "Connected to the network"
-msgstr "Csatlakozva a hálózathoz"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Nincs hálózati kapcsolat"
+msgstr ""
 
 msgid "wired"
-msgstr "vezetékes"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
 msgid "not connected"
-msgstr "nincs kapcsolat"
+msgstr ""
 
 msgid "no address"
-msgstr "nincs cím"
+msgstr ""
 
 msgid "signal"
-msgstr "jel"
+msgstr ""
 
+# from: Debian Installer
 msgid "Gateway:"
 msgstr "Átjáró:"
 
 msgid "Name servers:"
-msgstr "Névkiszolgálók:"
+msgstr ""
 
 msgid "am"
-msgstr "de."
+msgstr ""
 
 msgid "pm"
-msgstr "du."
+msgstr ""
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Hangerő"
 
+# from: GNOME Settings
 msgid "Mute"
 msgstr "Némítás"
 
 msgid "No sound device"
-msgstr "Nincs hangeszköz"
+msgstr ""

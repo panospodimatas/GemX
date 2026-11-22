@@ -1,4 +1,4 @@
-# GemX (C9b4c) -- the aes domain in Turkish: the AES's strings, translated (first for the bare-metal edition).
+# GemX -- the aes domain in Turkish: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,199 +7,223 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "This file was not found."
-msgstr "Bu dosya bulunamadı."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Bu klasör bulunamadı."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Çok fazla dosya açık."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Dosyaya yazılamıyor|veya erişilemiyor."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Bunun için yeterli|bellek yok."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Ortam hatalı."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Bu sistem bu programı|çalıştıramaz."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Böyle bir sürücü yok."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Geçerli klasör|silinemez."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Başka dosya yok."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "GEMDOS'ta bir hata|oluştu."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(GEMDOS hatası %d)][İptal]"
+msgstr ""
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "İptal"
 
+# from: GTK 3
 msgid "OK"
 msgstr "Tamam"
 
+# from: Geany
 msgid "Directory:"
-msgstr "Klasör:"
+msgstr "Dizin:"
 
 msgid "Selection:"
-msgstr "Seçim:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Bir dosya seçin"
+msgstr ""
 
+# from: GTK 3
 msgid "Font"
-msgstr "Yazı tipi"
+msgstr "Yazı Tipi"
 
+# from: GNOME Settings
 msgid "Set"
-msgstr "Ayarla"
+msgstr "Belirle"
 
+# from: Xfce Settings
 msgid "Fonts"
-msgstr "Yazı tipleri"
+msgstr "Yazı Tipleri"
 
 msgid "Printer:"
-msgstr "Yazıcı:"
+msgstr ""
 
+# from: Gnumeric
 msgid "File:"
 msgstr "Dosya:"
 
+# from: Firefox
 msgid "Choose..."
 msgstr "Seç..."
 
+# from: GTK 3
 msgid "Pages:"
 msgstr "Sayfalar:"
 
+# from: Gnumeric
 msgid "All"
-msgstr "Tümü"
+msgstr "Hepsi"
 
+# from: GNOME Settings
 msgid "From"
-msgstr "Başlangıç"
+msgstr "Şu Zamandan"
 
 msgid "to"
-msgstr "bitiş"
+msgstr ""
 
+# from: GTK 3
 msgid "Copies:"
-msgstr "Kopya:"
+msgstr "Kopyalar:"
 
 msgid "Paper:"
-msgstr "Kağıt:"
+msgstr ""
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "Yön:"
 
+# from: GTK 3
 msgid "Portrait"
 msgstr "Dikey"
 
+# from: GTK 3
 msgid "Landscape"
 msgstr "Yatay"
 
 msgid "Colour:"
-msgstr "Renk:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Renkli"
+msgstr ""
 
 msgid "Grey"
-msgstr "Gri"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Kalite:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Yüzler:"
+msgstr ""
 
 msgid "One side"
-msgstr "Tek yüz"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Çift yüz, uzun kenar"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Çift yüz, kısa kenar"
+msgstr ""
 
+# from: GTK 3
 msgid "Print"
 msgstr "Yazdır"
 
 msgid "Page setup"
-msgstr "Sayfa yapısı"
+msgstr ""
 
 msgid "PDF file"
-msgstr "PDF dosyası"
+msgstr ""
 
 msgid "No printer"
-msgstr "Yazıcı yok"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "PDF dosyasına yazdır"
+msgstr ""
 
+# from: GTK 3
 msgid "Calculator"
-msgstr "Hesap makinesi"
+msgstr "Hesap Makinesi"
 
+# from: GTK 3
 msgid " Calculator "
-msgstr " Hesap makinesi "
+msgstr " Hesap Makinesi "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "%s hakkında..."
+msgstr ""
 
 msgid "Console"
-msgstr "Konsol"
+msgstr ""
 
+# from: GTK 3
 msgid "File"
 msgstr "Dosya"
 
+# from: GNOME libadwaita
 msgid "Exit"
-msgstr "Çıkış"
+msgstr "Çık"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
 msgid "Connected to the network"
-msgstr "Ağa bağlı"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Bir ağa bağlı değil"
+msgstr ""
 
 msgid "wired"
-msgstr "kablolu"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr "Kablosuz"
 
 msgid "not connected"
-msgstr "bağlı değil"
+msgstr ""
 
 msgid "no address"
-msgstr "adres yok"
+msgstr ""
 
 msgid "signal"
-msgstr "sinyal"
+msgstr ""
 
+# from: Debian Installer
 msgid "Gateway:"
 msgstr "Ağ geçidi:"
 
 msgid "Name servers:"
-msgstr "Ad sunucuları:"
+msgstr ""
 
 msgid "am"
-msgstr "ÖÖ"
+msgstr ""
 
 msgid "pm"
-msgstr "ÖS"
+msgstr ""
 
+# from: GTK 3
 msgid "Volume"
-msgstr "Ses düzeyi"
+msgstr "Ses"
 
+# from: GNOME Settings
 msgid "Mute"
-msgstr "Sessiz"
+msgstr "Kıs"
 
 msgid "No sound device"
-msgstr "Ses aygıtı yok"
+msgstr ""

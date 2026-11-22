@@ -122,8 +122,10 @@ def main(argv):
         check("setlang el_GR: written, GEM.PRG's LANG, every program told", 'SETLANG: el_GR.UTF-8' in out, out)
         log(r'^GTKGEM: language el_GR.UTF-8, 0 told$', 40)
         text = log(r'^DESKTOP: language el_GR.UTF-8', 20)
-        check("the Desktop: its words and the AES's in Greek at once (desktop.mo, aes.mo)",
-              found(r'^DESKTOP: language el_GR.UTF-8: "Αρχείο", "Άκυρο"$', text), text[-600:])
+        po = open(os.path.join(REPO, 'gem', 'lang', 'el', 'desktop.po'), encoding='utf-8').read()
+        el = [(re.search(r'^msgid "%s"\nmsgstr "(.*)"$' % w, po, re.M).group(1) or w) for w in ('File', 'Cancel')]
+        check("the Desktop: its words and the AES's in Greek at once (desktop.mo, aes.mo: \"%s\", \"%s\")" % tuple(el),
+              found(r'^DESKTOP: language el_GR.UTF-8: "%s", "%s"$' % tuple(re.escape(w) for w in el), text), text[-600:])
         check("Notepad: told (AP_LANG, NAppGUI's backend)", found(r'^NAPPGUI: language "el"$', text), text[-600:])
         check('Geany: told (no one asked: next start)', found(r'^GTKGEM: language el_GR.UTF-8, 0 told$', text),
               text[-600:])
@@ -159,7 +161,8 @@ def main(argv):
 
         # a language of 2026-11-22 with a three-letter code (D75): Upper Sorbian, its catalogue's words at once
         po = open(os.path.join(REPO, 'gem', 'lang', 'hsb', 'desktop.po'), encoding='utf-8').read()
-        want = [re.search(r'^msgid "%s"\nmsgstr "(.*)"$' % w, po, re.M).group(1) for w in ('File', 'Cancel')]
+        want = [(re.search(r'^msgid "%s"\nmsgstr "(.*)"$' % w, po, re.M).group(1) or w)   # (no donor's: English)
+                for w in ('File', 'Cancel')]
         r, out = base0.ssh('%ssetlang hsb_DE' % T, timeout=30)
         text = log(r'^DESKTOP: language hsb_DE.UTF-8', 20)
         check('the Desktop in Upper Sorbian at once, hsb_DE ("%s", "%s")' % tuple(want),

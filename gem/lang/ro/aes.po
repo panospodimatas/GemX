@@ -1,4 +1,4 @@
-# GemX (C9b4c) -- the aes domain in Romanian: the AES's strings, translated (first for the bare-metal edition).
+# GemX -- the aes domain in Romanian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,199 +7,223 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "This file was not found."
-msgstr "Acest fișier nu a fost|găsit."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Acest dosar nu a fost|găsit."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Prea multe fișiere|sunt deschise."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Fișierul nu poate fi|scris sau accesat."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Nu este destulă|memorie pentru asta."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Mediul este greșit."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Acesta nu este un program|pe care sistemul îl rulează."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Această unitate nu există."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Dosarul curent nu|poate fi șters."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Nu mai sunt fișiere."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "A apărut o eroare|în GEMDOS."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(eroare GEMDOS %d)][Anulare]"
+msgstr ""
 
+# from: GTK 3
 msgid "Cancel"
-msgstr "Anulare"
+msgstr "Anulează"
 
+# from: GTK 3
 msgid "OK"
 msgstr "OK"
 
+# from: Geany
 msgid "Directory:"
 msgstr "Dosar:"
 
 msgid "Selection:"
-msgstr "Selecție:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Alegeți un fișier"
+msgstr ""
 
+# from: GTK 3
 msgid "Font"
 msgstr "Font"
 
+# from: GNOME Settings
 msgid "Set"
-msgstr "Setează"
+msgstr "Stabilește"
 
+# from: Xfce Settings
 msgid "Fonts"
 msgstr "Fonturi"
 
 msgid "Printer:"
-msgstr "Imprimantă:"
+msgstr ""
 
+# from: Xfce Panel
 msgid "File:"
 msgstr "Fișier:"
 
+# from: Firefox
 msgid "Choose..."
 msgstr "Alege..."
 
+# from: GTK 3
 msgid "Pages:"
 msgstr "Pagini:"
 
+# from: Gnumeric
 msgid "All"
-msgstr "Toate"
+msgstr "Totul"
 
+# from: GNOME Settings
 msgid "From"
 msgstr "De la"
 
 msgid "to"
-msgstr "la"
+msgstr ""
 
+# from: GTK 3
 msgid "Copies:"
-msgstr "Copii:"
+msgstr "Cópii:"
 
 msgid "Paper:"
-msgstr "Hârtie:"
+msgstr ""
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "Orientare:"
 
+# from: GTK 3
 msgid "Portrait"
 msgstr "Portret"
 
+# from: GTK 3
 msgid "Landscape"
 msgstr "Peisaj"
 
 msgid "Colour:"
-msgstr "Culoare:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Color"
+msgstr ""
 
 msgid "Grey"
-msgstr "Gri"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Calitate:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Fețe:"
+msgstr ""
 
 msgid "One side"
-msgstr "O față"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Față-verso, latura lungă"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Față-verso, latura scurtă"
+msgstr ""
 
+# from: GTK 3
 msgid "Print"
 msgstr "Tipărire"
 
 msgid "Page setup"
-msgstr "Configurare pagină"
+msgstr ""
 
 msgid "PDF file"
-msgstr "Fișier PDF"
+msgstr ""
 
 msgid "No printer"
-msgstr "Nicio imprimantă"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Tipărire într-un fișier PDF"
+msgstr ""
 
+# from: GTK 3
 msgid "Calculator"
 msgstr "Calculator"
 
+# from: GTK 3
 msgid " Calculator "
 msgstr " Calculator "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "Despre %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Consolă"
+msgstr ""
 
+# from: GTK 3
 msgid "File"
 msgstr "Fișier"
 
+# from: GNOME libadwaita
 msgid "Exit"
-msgstr "Ieșire"
+msgstr "Închide"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
 msgid "Connected to the network"
-msgstr "Conectat la rețea"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Neconectat la o rețea"
+msgstr ""
 
 msgid "wired"
-msgstr "prin cablu"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
 msgid "not connected"
-msgstr "neconectat"
+msgstr ""
 
 msgid "no address"
-msgstr "fără adresă"
+msgstr ""
 
 msgid "signal"
-msgstr "semnal"
+msgstr ""
 
+# from: Debian Installer
 msgid "Gateway:"
-msgstr "Gateway:"
+msgstr "Poarta de acces (pasarela):"
 
 msgid "Name servers:"
-msgstr "Servere de nume:"
+msgstr ""
 
 msgid "am"
-msgstr "a.m."
+msgstr ""
 
 msgid "pm"
-msgstr "p.m."
+msgstr ""
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Volum"
 
+# from: GNOME Settings
 msgid "Mute"
-msgstr "Fără sunet"
+msgstr "Mut"
 
 msgid "No sound device"
-msgstr "Niciun dispozitiv audio"
+msgstr ""

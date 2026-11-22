@@ -1,4 +1,4 @@
-# GemX (C9b5c) -- the desktop domain in German: the Desktop's strings (first the bare-metal edition's), translated.
+# GemX -- the desktop domain in German: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -6,887 +6,990 @@ msgstr ""
 "Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# from: GTK 3
 msgid "Desktop"
-msgstr "Desktop"
+msgstr "Schreibtisch"
 
 msgid "Console"
-msgstr "Konsole"
+msgstr ""
 
+# from: GTK 3
 msgid "Trash"
 msgstr "Papierkorb"
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d Objekt"
-msgstr[1] " %d Objekte"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][Keine weiteren Fenster:|erst eines schließen.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Ein Ordner kann nicht in|sich selbst gelegt werden.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Dort gibt es schon ein|Objekt dieses Namens.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][Es konnte nicht dorthin|verschoben oder kopiert|werden.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "%s installieren?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "%s durch diese Version ersetzen?"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Remove %s?"
 msgstr "%s entfernen?"
 
+# from: GTK 3
 msgid "Cancel"
-msgstr "Abbruch"
+msgstr "Abbrechen"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Entfernen"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "Installieren"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Anwendungen werden nur am|Gerät selbst installiert|und entfernt.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][Eine Anwendung ist ein|Ordner: eine Datei wird|nicht installiert.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][Der Ordner einer Anwendung|enthält ihr Programm, so|benannt wie der Ordner|(NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][Es konnte nicht|installiert werden.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][%.30s entfernen?|Seine Einstellungen und|Dateien in C:\\USER\\APPS\\|bleiben, außer Sie|entfernen alles.][Abbruch|Entfernen|Alles]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][Es konnte nicht|entfernt werden.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][Der Papierkorb ist leer.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Papierkorb leeren?|Sein %d Objekt wird|gelöscht.][Abbruch|Löschen]"
-msgstr[1] "[2][Papierkorb leeren?|Seine %d Objekte werden|gelöscht.][Abbruch|Löschen]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Ein Atari-ST-GEM-Programm|läuft unter GEM68, das in|einer späteren Version|kommt.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][Das Programm konnte|nicht gestartet werden.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][Das Konsolenfenster konnte|nicht gestartet werden.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Keine Anwendung öffnet|dieses Dokument.][ OK ]"
+msgstr ""
 
+# from: Geany
 msgid "Appearance"
-msgstr "Erscheinungsbild"
+msgstr "Aussehen"
 
+# from: GTK 3
 msgid "Theme"
 msgstr "Thema"
 
 msgid "Light or dark"
-msgstr "Hell oder dunkel"
+msgstr ""
 
+# from: Gnumeric
 msgid "Light"
-msgstr "Hell"
+msgstr "Leicht"
 
+# from: GNOME Settings
 msgid "Dark"
 msgstr "Dunkel"
 
+# from: GTK 3
 msgid "OK"
 msgstr "OK"
 
+# from: GTK 3
 msgid "Default"
 msgstr "Standard"
 
+# from: GTK 3
 msgid "Blue"
 msgstr "Blau"
 
+# from: GNOME Settings
 msgid "Teal"
-msgstr "Petrol"
+msgstr "Blaugrün"
 
+# from: GTK 3
 msgid "Green"
 msgstr "Grün"
 
+# from: GTK 3
 msgid "Yellow"
 msgstr "Gelb"
 
+# from: GTK 3
 msgid "Orange"
 msgstr "Orange"
 
+# from: GTK 3
 msgid "Red"
 msgstr "Rot"
 
+# from: GNOME Settings
 msgid "Pink"
 msgstr "Rosa"
 
+# from: GTK 3
 msgid "Purple"
 msgstr "Lila"
 
+# from: GNOME Settings
 msgid "Slate"
-msgstr "Schiefer"
+msgstr "Schiefergrau"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Akzentfarbe"
+msgstr "Akzent"
 
+# from: GTK 3
 msgid "Greek"
 msgstr "Griechisch"
 
+# from: LibreOffice
 msgid "Russian"
 msgstr "Russisch"
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
+# from: Geany
 msgid "Turkish"
 msgstr "Türkisch"
 
+# from: LibreOffice
 msgid "Number:"
-msgstr "Zahl:"
+msgstr "Anzahl:"
 
 msgid "Money:"
-msgstr "Geld:"
+msgstr ""
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Datum und Uhrzeit:"
 
 msgid "Its address by DHCP, when it starts."
-msgstr "Die Adresse per DHCP, beim Start."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "Einzelheiten zeigt eine spätere Version."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "32-Bit-Farbe"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "Wie GEMs ASSIGN.SYS es sagt"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Noch nicht da: der Sound-Server kommt in einer späteren Version."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Noch nicht da: Drucken kommt in einer späteren Version."
+msgstr ""
 
+# from: GTK 3
 msgid "Network"
 msgstr "Netzwerk"
 
+# from: Gnumeric
 msgid "Screen"
 msgstr "Bildschirm"
 
+# from: GNOME Settings
 msgid "Sound"
-msgstr "Ton"
+msgstr "Audio"
 
+# from: Gnumeric
 msgid "Locale"
-msgstr "Region und Sprache"
+msgstr "Sprachumgebung"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Tastatur"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Drucker"
 
+# from: Thunderbird
 msgid "Connection"
 msgstr "Verbindung"
 
 msgid "The machine's name"
-msgstr "Der Name des Rechners"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Set"
-msgstr "Setzen"
+msgstr "Festlegen"
 
+# from: GTK 3
 msgid "Now"
 msgstr "Jetzt"
 
 msgid "At GEM's next start"
-msgstr "Beim nächsten Start von GEM"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "Der Bildspeicher der Firmware, GemX' GEM-Bildschirm."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "GEMVDI.PRG setzt ihn beim nächsten Start von GEM."
+msgstr ""
 
 msgid "The sound server"
-msgstr "Der Klangserver"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "Das Design, hell oder dunkel, und die Akzentfarbe."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Erscheinungsbild…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Sprache und Region"
+msgstr ""
 
+# from: Gnumeric
 msgid "Formats"
 msgstr "Formate"
 
 msgid "The Atari ST programs' character set"
-msgstr "Zeichensatz der Atari-ST-Programme"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "Ab jetzt gestartete Programme verwenden sie."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Tastaturen"
+msgstr ""
 
+# from: Gnumeric
 msgid "Add…"
-msgstr "Hinzufügen…"
+msgstr "Hinzufügen …"
 
 msgid "The one chosen is in force, for every program."
-msgstr "Die gewählte gilt sofort, für jedes Programm."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Strg+Umschalt: die nächste Tastatur."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Ausprobieren:"
+msgstr ""
 
+# from: GTK 3
 msgid "Close"
 msgstr "Schließen"
 
+# from: Geany
 msgid "Settings"
 msgstr "Einstellungen"
 
+# from: GTK 3
 msgid "File"
 msgstr "Datei"
 
+# from: Geany
 msgid "View"
 msgstr "Ansicht"
 
+# from: Geany
 msgid "Options"
 msgstr "Optionen"
 
 msgid "Information…"
-msgstr "Information…"
+msgstr ""
 
+# from: GTK 3
 msgid "Open"
 msgstr "Öffnen"
 
 msgid "Info/Rename…"
-msgstr "Info/Umbenennen…"
+msgstr ""
 
 msgid "New Folder…"
-msgstr "Neuer Ordner…"
+msgstr ""
 
+# from: Xfce libxfce4ui
 msgid "Close window"
 msgstr "Fenster schließen"
 
+# from: Gnumeric
 msgid "Format…"
-msgstr "Formatieren…"
+msgstr "Format …"
 
 msgid "To Output"
-msgstr "Zur Ausgabe"
+msgstr ""
 
+# from: GTK 3
 msgid "Quit"
 msgstr "Beenden"
 
 msgid "Show contents"
-msgstr "Inhalt zeigen"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Papierkorb leeren"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Als Symbole zeigen"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Als Text zeigen"
+msgstr ""
 
+# from: Geany
 msgid "Sort by Name"
-msgstr "Nach Name sortieren"
+msgstr "Nach Namen sortieren"
 
 msgid "Sort by Date"
-msgstr "Nach Datum sortieren"
+msgstr ""
 
 msgid "Sort by Size"
-msgstr "Nach Größe sortieren"
+msgstr ""
 
 msgid "Sort by Type"
-msgstr "Nach Typ sortieren"
+msgstr ""
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Einstellungen…"
 
 msgid "Print queue…"
-msgstr "Druckwarteschlange…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Befehle eingeben"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|der GEM-Desktop||GemX und GEM, 64 Bit,|für den Raspberry Pi][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][Keine Ausgabe vorhanden:|keine Konsole ist offen.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Desktop beenden?|Alle Programme werden beendet.][Beenden|Abbrechen]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Wählen Sie zuerst eine Datei|oder einen Ordner.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][Laufwerke und der Papierkorb|haben keinen Namen zum Ändern.][ OK ]"
+msgstr ""
 
+# from: GTK 3
 msgid "Type:"
 msgstr "Typ:"
 
+# from: GTK 3
 msgid "Application"
 msgstr "Anwendung"
 
+# from: Xfce exo
 msgid "Folder"
 msgstr "Ordner"
 
+# from: GTK 3
 msgid "Program"
 msgstr "Programm"
 
 msgid "In:"
-msgstr "In:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "Enthält %d Objekt"
-msgstr[1] "Enthält %d Objekte"
+msgstr[0] ""
+msgstr[1] ""
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Größe:"
 
+# from: GNOME Settings
 msgid "bytes"
-msgstr "Bytes"
+msgstr "Byte"
 
+# from: Geany
 msgid "Changed:"
-msgstr "Geändert:"
+msgstr "Geändert"
 
 msgid "Info/Rename"
-msgstr "Info/Umbenennen"
+msgstr ""
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Name:"
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Das ist kein gültiger|Dateiname.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][Es konnte nicht umbenannt|werden.][ OK ]"
+msgstr ""
 
+# from: Xfce Thunar
 msgid "New Folder"
 msgstr "Neuer Ordner"
 
 msgid "Name of the new folder:"
-msgstr "Name des neuen Ordners:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Das ist kein gültiger|Ordnername.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][Der Ordner konnte nicht|angelegt werden.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "Desktop-Info…"
+msgstr ""
 
+# from: Gnumeric
 msgid "Search…"
-msgstr "Suche…"
+msgstr "Suchen …"
 
 msgid "New folder…"
-msgstr "Neuer Ordner…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Schließe Ordner"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Schließe Fenster"
+msgstr ""
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
-msgstr "Wechsle Fenster"
+msgstr "Fenster durchwechseln"
 
 msgid "Select all items"
-msgstr "Alles auswählen"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Dateimaske setzen…"
+msgstr ""
 
+# from: LibreOffice
 msgid "Delete…"
-msgstr "Löschen…"
+msgstr "Löschen"
 
 msgid "Shut down"
-msgstr "Herunterfahren"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Als Icons"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Als Text"
+msgstr ""
 
+# from: Thunderbird
 msgid "Sort by name"
-msgstr "Nach Namen"
+msgstr "Nach Name sortieren"
 
 msgid "Sort by type"
-msgstr "Nach Typ"
+msgstr ""
 
+# from: Thunderbird
 msgid "Sort by size"
-msgstr "Nach Größe"
+msgstr "Nach Größe sortieren"
 
+# from: Thunderbird
 msgid "Sort by date"
-msgstr "Nach Datum"
+msgstr "Nach Datum sortieren"
 
 msgid "No sort"
-msgstr "Unsortiert"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Einpassen"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Hintergrund…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Icon anmelden…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Anwendung anmelden…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Laufwerke anmelden"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Desktopicon löschen"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Voreinstellungen…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Desktop einstellen…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Auflösung wechseln…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr ".INF-Datei lesen…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Desktop sichern…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Kopierbestätigung:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Löschbestätigung:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Überschreibbestätigung:"
+msgstr ""
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Ja"
 
+# from: GTK 3
 msgid "No"
 msgstr "Nein"
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "Name der Dateien (* und ? stehen für beliebige Zeichen):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][Keine Datei heißt %.40s|in %.40s.][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Öffnen Sie zuerst das|Fenster eines Ordners.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "Angezeigte Dateien (* und ? stehen für beliebige Zeichen):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Herunterfahren?|Alle Programme werden beendet,|dann startet der Pi neu.][Abbruch|Beenden]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][%d Objekt kopieren?][Abbruch|Kopieren]"
-msgstr[1] "[2][%d Objekte kopieren?][Abbruch|Kopieren]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][%d Objekt in den Papierkorb|legen?][Abbruch|Löschen]"
-msgstr[1] "[2][%d Objekte in den Papierkorb|legen?][Abbruch|Löschen]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][%.30s ist schon da.|Ersetzen?][Überspringen|Ersetzen]"
+msgstr ""
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Drucker"
 
+# from: Xfce Thunar
 msgid "Icon:"
-msgstr "Icon:"
+msgstr "Symbol:"
 
+# from: GNOME Shell
 msgid "Window"
 msgstr "Fenster"
 
+# from: Gnumeric
 msgid "Auto"
-msgstr "Auto"
+msgstr "Automatisch"
 
+# from: Gnumeric
 msgid "Normal"
 msgstr "Normal"
 
 msgid "Boot status:"
-msgstr "Bootstatus:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Startordner:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Parameter:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Voller Pfad"
+msgstr ""
 
+# from: LibreOffice
 msgid "File name"
-msgstr "Dateiname"
+msgstr "Dateiname:"
 
 msgid "Arguments: ___________"
-msgstr "Argumente: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Dokumenttyp: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Anmelden als: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Festplatte"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Diskette"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Wechseldatenträger"
+msgstr ""
 
+# from: GTK 3
 msgid "Document"
 msgstr "Dokument"
 
 msgid "RAM disk"
-msgstr "RAM-Disk"
+msgstr ""
 
+# from: GTK 3
 msgid "System"
 msgstr "System"
 
+# from: GTK 3
 msgid "CD-ROM"
 msgstr "CD-ROM"
 
 msgid "Icon label:"
-msgstr "Symbolname:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Dateien namens:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Standardbetrachter"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][Drucken kommt in einer|späteren Version.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Wählen Sie zuerst|ein Programm.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Wählen Sie zuerst|ein Symbol.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][Der Desktop konnte nicht|gesichert werden.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][Die Datei konnte nicht|gelesen werden.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][%.30s gibt es nicht|mehr. Symbol entfernen?][Abbruch|Entfernen]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (Standard)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Noch keiner: einen suchen oder unten seine Adresse eingeben."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "Die Warteschlange: %d Aufträge"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "Die Warteschlange: leer"
+msgstr ""
 
+# from: Firefox
 msgid "Make default"
-msgstr "Als Standard"
+msgstr "Als Standard festlegen"
 
+# from: GNOME Settings
 msgid "Test page"
 msgstr "Testseite"
 
+# from: Geany
 msgid "Find…"
 msgstr "Suchen…"
 
+# from: LibreOffice
 msgid "Address:"
 msgstr "Adresse:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Hinzufügen"
 
 msgid "Nine printers already."
-msgstr "Schon neun Drucker."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Hinzugefügt %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "Eine Testseite für %.60s in der Warteschlange."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "Kein Drucker hat im Netzwerk geantwortet."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Adresse eingeben: ipp://host/ipp/print, socket://host"
+msgstr ""
 
+# from: GTK 3
 msgid "Job"
 msgstr "Auftrag"
 
+# from: GTK 3
 msgid "State"
 msgstr "Status"
 
+# from: GTK 3
 msgid "Pages"
 msgstr "Seiten"
 
 msgid "printing"
-msgstr "druckt"
+msgstr ""
 
 msgid "held"
-msgstr "angehalten"
+msgstr ""
 
 msgid "failed"
-msgstr "fehlgeschlagen"
+msgstr ""
 
 msgid "queued"
-msgstr "wartet"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Nichts zu drucken."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "Weitere Aufträge warten nach diesen."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "Auftrag abbrechen"
+msgstr ""
 
+# from: Xfce Thunar
 msgid "Retry"
 msgstr "Wiederholen"
 
 msgid "Print queue"
-msgstr "Druckwarteschlange"
+msgstr ""
 
 msgid "channels"
-msgstr "Kanäle"
+msgstr ""
 
+# from: LibreOffice
 msgid "of"
-msgstr "von"
+msgstr "von:"
 
 msgid "streams playing"
-msgstr "Streams spielen"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "Läuft: SOUND.PRG mischt den Ton der Programme."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Läuft nicht: das erste Programm, das Ton abspielt, startet es."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Ausgabe: die Kopfhörerbuchse."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Ausgabe: keine (keine Kopfhörerbuchse hier)."
+msgstr ""
 
 # a script opened: shown, edited or run
+# from: Gnumeric
 msgid "Show"
 msgstr "Anzeigen"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "Bearbeiten"
 
+# from: Geany
 msgid "Run"
 msgstr "Ausführen"
 
+# from: GTK 3
 msgid "Previous"
-msgstr "Zurück"
+msgstr "Vorheriger"
 
+# from: GTK 3
 msgid "Next"
 msgstr "Weiter"
 
+# from: Geany
 msgid "Page %d of %d"
 msgstr "Seite %d von %d"
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Ein Shell-Skript: anzeigen, bearbeiten oder ausführen?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Eine Batchdatei: anzeigen, bearbeiten oder ausführen?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][%s ist nicht installiert:|es führt dieses Skript aus.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Notepad ist nicht|installiert.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Ein Programm gehört in einen|eigenen Ordner: C:\\APPS\\%.30s.|Als Anwendung installieren?][Abbruch|Installieren]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][%.30s ist schon installiert.|Ersetzen?][Abbruch|Ersetzen]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][C:\\APPS\\%.30s|ist installiert.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][%.30s ist keine Anwendung:|das ist ein Ordner NAME.gbx|mit NAME.PRG, ein Ordner|damit, oder ein Programm.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][%.30s ist eine Anwendung.|In Programme installieren,|oder dort öffnen, wo sie ist?][Abbruch|Öffnen|Installieren]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][%.30s kann nicht der|Name einer Anwendung sein.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][%.30s konnte nicht in|C:\\APPS installiert werden.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s ist nicht signiert:|nichts sagt, wer es gemacht hat,|oder dass es so ist, wie gemacht.|Trotzdem installieren?][Abbruch|Installieren]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s ist mit einem Schlüssel|signiert, dem dieser Computer|nicht vertraut. Trotzdem installieren?][Abbruch|Installieren]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][%.30s passt nicht zu seiner|Signatur: es wurde nach dem|Signieren geändert. Es wird|nicht installiert.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][%.30s braucht ein neueres|GemX: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX Ver. π (%s),|Revision %s||Der GEM-Desktop, 64 Bit,|für den Raspberry Pi 3][ OK |Danksagung]"
+msgstr ""
 
+# from: GTK 3
 msgid "Credits"
-msgstr "Danksagung"
+msgstr "Mitwirkende"
 
 msgid "Keep in Dock"
-msgstr "Im Dock behalten"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Aus dem Dock entfernen"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Schreibtischfarbe"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "Vorgabe des Themas"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "Gedämpftes ST-Grün"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Schieferblau"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Stahlgrau"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Mitternachtsblau"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "Klassisches ST-Grün"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "Version %s, Revision %s"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "Der GEM-Desktop, 64 Bit, auf NetBSD"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Fernanmeldung (SSH)"
+msgstr ""
 
+# from: GNOME Settings
 msgid "On"
-msgstr "Ein"
+msgstr "An"
 
+# from: GNOME Settings
 msgid "Off"
 msgstr "Aus"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Zeitzone"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "Die des Rechners, für alle: das Passwort eines Admins wird verlangt."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "um die Zeitzone des Rechners zu ändern"
+msgstr ""
 
+# from: GNOME Settings
 msgid "More…"
-msgstr "Mehr…"
+msgstr "Mehr …"
 
 msgid "Compress"
-msgstr "Komprimieren"
+msgstr ""
 
+# from: GTK 3
 msgid "Archive"
 msgstr "Archiv"
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Wählen Sie zuerst Dateien|oder Ordner in einem Fenster.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][Kein Archivprogramm (bsdtar)|auf diesem Rechner.][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][Das Archiv wurde nicht|erstellt.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Codepages"
+msgstr ""
 
 msgid "United States"
-msgstr "Vereinigte Staaten"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "Westeuropa"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Mitteleuropa"
+msgstr ""
 
+# from: GTK 3
 msgid "Arabic"
 msgstr "Arabisch"
 
 msgid "Text and file names: UTF-8"
-msgstr "Texte und Dateinamen: UTF-8"
+msgstr ""
 
+# from: Geany
 msgid "Baltic"
 msgstr "Baltisch"
 
 msgid "South Europe"
-msgstr "Südeuropa"
+msgstr ""
 
+# from: GTK 3
 msgid "Cyrillic"
 msgstr "Kyrillisch"
 
+# from: LibreOffice
 msgid "Icelandic"
 msgstr "Isländisch"
 
+# from: GTK 3
 msgid "Hebrew"
 msgstr "Hebräisch"
 
+# from: LibreOffice
 msgid "Ukrainian"
 msgstr "Ukrainisch"
 
+# from: LibreOffice
 msgid "Belarusian"
 msgstr "Belarussisch"
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (kein Atari-Zeichensatz für diese Sprache)"
+msgstr ""

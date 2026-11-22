@@ -1,4 +1,4 @@
-# GemX (C9b4c) -- the aes domain in Arabic: the AES's strings, translated (first for the bare-metal edition).
+# GemX -- the aes domain in Arabic: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,199 +7,223 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "This file was not found."
-msgstr "لم يُعثر على هذا الملف."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "لم يُعثر على هذا المجلد."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "الملفات المفتوحة|كثيرة جدًا."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "لا يمكن الكتابة في الملف|أو الوصول إليه."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "لا تكفي الذاكرة|لهذا."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "البيئة غير صحيحة."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "ليس هذا برنامجًا|يستطيع هذا النظام تشغيله."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "لا يوجد مثل هذا المحرك."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "لا يمكن حذف|المجلد الحالي."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "لا توجد ملفات أخرى."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "حدث خطأ|في GEMDOS."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(خطأ GEMDOS %d)][إلغاء]"
+msgstr ""
 
+# from: GTK 3
 msgid "Cancel"
-msgstr "إلغاء"
+msgstr "ألغِ"
 
+# from: GTK 3
 msgid "OK"
-msgstr "موافق"
+msgstr "نعم"
 
+# from: Geany
 msgid "Directory:"
-msgstr "المجلد:"
+msgstr "الدليل:"
 
 msgid "Selection:"
-msgstr "الاختيار:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "اختر ملفًا"
+msgstr ""
 
+# from: GTK 3
 msgid "Font"
-msgstr "الخط"
+msgstr "الخطّ"
 
+# from: AbiWord
 msgid "Set"
-msgstr "تعيين"
+msgstr "حدد"
 
+# from: Xfce Settings
 msgid "Fonts"
-msgstr "الخطوط"
+msgstr "خطوط"
 
 msgid "Printer:"
-msgstr "الطابعة:"
+msgstr ""
 
+# from: Gnumeric
 msgid "File:"
-msgstr "الملف:"
+msgstr "ملف:"
 
+# from: Firefox
 msgid "Choose..."
 msgstr "اختر..."
 
+# from: GTK 3
 msgid "Pages:"
-msgstr "الصفحات:"
+msgstr "صفحات:"
 
+# from: Gnumeric
 msgid "All"
 msgstr "الكل"
 
+# from: GNOME Settings
 msgid "From"
 msgstr "من"
 
+# from: AbiWord
 msgid "to"
 msgstr "إلى"
 
+# from: GTK 3
 msgid "Copies:"
-msgstr "النسخ:"
+msgstr "نُسَخ:"
 
 msgid "Paper:"
-msgstr "الورق:"
+msgstr ""
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "الاتجاه:"
 
+# from: GTK 3
 msgid "Portrait"
-msgstr "طولي"
+msgstr "طوليّ"
 
+# from: GTK 3
 msgid "Landscape"
-msgstr "عرضي"
+msgstr "عرضيّ"
 
 msgid "Colour:"
-msgstr "اللون:"
+msgstr ""
 
 msgid "Colour"
-msgstr "ملون"
+msgstr ""
 
 msgid "Grey"
-msgstr "رمادي"
+msgstr ""
 
 msgid "Quality:"
-msgstr "الجودة:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "الوجهان:"
+msgstr ""
 
 msgid "One side"
-msgstr "وجه واحد"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "وجهان، الحافة الطويلة"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "وجهان، الحافة القصيرة"
+msgstr ""
 
+# from: GTK 3
 msgid "Print"
-msgstr "طباعة"
+msgstr "اطبع"
 
 msgid "Page setup"
-msgstr "إعداد الصفحة"
+msgstr ""
 
 msgid "PDF file"
-msgstr "ملف PDF"
+msgstr ""
 
 msgid "No printer"
-msgstr "لا توجد طابعة"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "طباعة إلى ملف PDF"
+msgstr ""
 
+# from: GTK 3
 msgid "Calculator"
-msgstr "الآلة الحاسبة"
+msgstr "الحاسبة"
 
+# from: GTK 3
 msgid " Calculator "
-msgstr " الآلة الحاسبة "
+msgstr " الحاسبة "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "حول %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "وحدة التحكم"
+msgstr ""
 
+# from: GTK 3
 msgid "File"
 msgstr "ملف"
 
 msgid "Exit"
-msgstr "خروج"
+msgstr ""
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
 msgid "Connected to the network"
-msgstr "متصل بالشبكة"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "غير متصل بشبكة"
+msgstr ""
 
 msgid "wired"
-msgstr "سلكي"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr "واي فاي"
 
 msgid "not connected"
-msgstr "غير متصل"
+msgstr ""
 
 msgid "no address"
-msgstr "بلا عنوان"
+msgstr ""
 
 msgid "signal"
-msgstr "الإشارة"
+msgstr ""
 
+# from: Debian Installer
 msgid "Gateway:"
-msgstr "البوابة:"
+msgstr "البوّابة:"
 
 msgid "Name servers:"
-msgstr "خوادم الأسماء:"
+msgstr ""
 
 msgid "am"
-msgstr "ص"
+msgstr ""
 
 msgid "pm"
-msgstr "م"
+msgstr ""
 
+# from: GTK 3
 msgid "Volume"
-msgstr "مستوى الصوت"
+msgstr "شدة الصوت"
 
+# from: Firefox
 msgid "Mute"
-msgstr "كتم الصوت"
+msgstr "اكتم الصوت"
 
 msgid "No sound device"
-msgstr "لا يوجد جهاز صوت"
+msgstr ""

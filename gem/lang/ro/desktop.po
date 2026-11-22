@@ -1,4 +1,4 @@
-# GemX (C9b5c) -- the desktop domain in Romanian: the Desktop's strings (first the bare-metal edition's), translated.
+# GemX -- the desktop domain in Romanian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -6,887 +6,983 @@ msgstr ""
 "Language: ro\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# from: GTK 3
 msgid "Desktop"
 msgstr "Desktop"
 
 msgid "Console"
-msgstr "Consolă"
+msgstr ""
 
+# from: GTK 3
 msgid "Trash"
-msgstr "Coș"
+msgstr "Gunoi"
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d element"
-msgstr[1] " Elemente: %d"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][Nu se mai pot deschide|ferestre: închideți|mai întâi una.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Un dosar nu poate fi pus|în el însuși.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Acolo există deja un|element cu acest nume.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][Nu a putut fi mutat|sau copiat acolo.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "Instalați %s?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "Înlocuiți %s cu această versiune?"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Remove %s?"
-msgstr "Eliminați %s?"
+msgstr "Se elimină %s?"
 
+# from: GTK 3
 msgid "Cancel"
-msgstr "Anulare"
+msgstr "Anulează"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Elimină"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "Instalează"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Aplicațiile se instalează|și se elimină doar|pe calculatorul însuși.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][O aplicație este un dosar:|un fișier nu se instalează.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][Dosarul unei aplicații|conține programul ei, cu|același nume ca dosarul|(NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][Nu a putut fi instalat.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][Eliminați %.30s?|Setările și fișierele sale|din C:\\USER\\APPS\\ rămân,|dacă nu eliminați tot.][Anulare|Elimină|Elimină tot]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][Nu a putut fi eliminat.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][Coșul este gol.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Goliți coșul?|%d element va fi șters.][Anulare|Șterge]"
-msgstr[1] "[2][Goliți coșul?|Elementele din el (%d)|vor fi șterse.][Anulare|Șterge]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Un program GEM pentru Atari ST|rulează sub GEM68, care|vine într-o versiune|ulterioară.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][Programul nu a putut fi|pornit.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][Fereastra consolei nu a|putut fi pornită.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Nicio aplicație nu|deschide acest document.][ OK ]"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Appearance"
 msgstr "Aspect"
 
+# from: GTK 3
 msgid "Theme"
 msgstr "Temă"
 
 msgid "Light or dark"
-msgstr "Luminoasă sau întunecată"
+msgstr ""
 
+# from: Xfce Settings
 msgid "Light"
 msgstr "Luminoasă"
 
+# from: GNOME Settings
 msgid "Dark"
-msgstr "Întunecată"
+msgstr "Întunecos"
 
+# from: GTK 3
 msgid "OK"
 msgstr "OK"
 
+# from: GTK 3
 msgid "Default"
 msgstr "Implicit"
 
+# from: GTK 3
 msgid "Blue"
 msgstr "Albastru"
 
+# from: GNOME Settings
 msgid "Teal"
 msgstr "Turcoaz"
 
+# from: GTK 3
 msgid "Green"
 msgstr "Verde"
 
+# from: GTK 3
 msgid "Yellow"
 msgstr "Galben"
 
+# from: GTK 3
 msgid "Orange"
 msgstr "Portocaliu"
 
+# from: GTK 3
 msgid "Red"
 msgstr "Roșu"
 
+# from: GNOME Settings
 msgid "Pink"
 msgstr "Roz"
 
+# from: GTK 3
 msgid "Purple"
 msgstr "Violet"
 
+# from: GNOME Settings
 msgid "Slate"
-msgstr "Ardezie"
+msgstr "Gri"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Culoare de accent"
+msgstr "Accent"
 
+# from: GTK 3
 msgid "Greek"
 msgstr "Greacă"
 
+# from: LibreOffice
 msgid "Russian"
 msgstr "Rusă"
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
+# from: Geany
 msgid "Turkish"
 msgstr "Turcă"
 
+# from: LibreOffice
 msgid "Number:"
 msgstr "Număr:"
 
 msgid "Money:"
-msgstr "Bani:"
+msgstr ""
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Data și ora:"
 
 msgid "Its address by DHCP, when it starts."
-msgstr "Adresa prin DHCP, la pornire."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "Detaliile vor fi afișate într-o versiune ulterioară."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "Culoare pe 32 de biți"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "Conform ASSIGN.SYS al GEM"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Încă nu există: serverul de sunet vine într-o versiune ulterioară."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Încă nu există: tipărirea vine într-o versiune ulterioară."
+msgstr ""
 
+# from: GTK 3
 msgid "Network"
 msgstr "Rețea"
 
+# from: GNOME Settings
 msgid "Screen"
 msgstr "Ecran"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Sunet"
 
+# from: LibreOffice
 msgid "Locale"
-msgstr "Regiune și limbă"
+msgstr "Localizare"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Tastatură"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Imprimante"
 
 msgid "Connection"
-msgstr "Conexiune"
+msgstr ""
 
 msgid "The machine's name"
-msgstr "Numele calculatorului"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Set"
-msgstr "Setează"
+msgstr "Stabilește"
 
+# from: GTK 3
 msgid "Now"
 msgstr "Acum"
 
 msgid "At GEM's next start"
-msgstr "La următoarea pornire a GEM"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "Framebuffer-ul firmware-ului, ecranul GEM al GemX."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "GEMVDI.PRG îl setează când GEM pornește din nou."
+msgstr ""
 
 msgid "The sound server"
-msgstr "Serverul de sunet"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "Tema, luminoasă sau întunecată, și culoarea de accent."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Aspect…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Limbă și regiune"
+msgstr ""
 
+# from: Gnumeric
 msgid "Formats"
-msgstr "Formate"
+msgstr "Formatări"
 
 msgid "The Atari ST programs' character set"
-msgstr "Setul de caractere al programelor Atari ST"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "Programele pornite de acum înainte le folosesc."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Tastaturi"
+msgstr ""
 
+# from: LibreOffice
 msgid "Add…"
 msgstr "Adaugă…"
 
 msgid "The one chosen is in force, for every program."
-msgstr "Cea aleasă se aplică imediat, pentru toate programele."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Shift: tastatura următoare."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Încercați:"
+msgstr ""
 
+# from: GTK 3
 msgid "Close"
 msgstr "Închide"
 
+# from: Geany
 msgid "Settings"
 msgstr "Setări"
 
+# from: GTK 3
 msgid "File"
 msgstr "Fișier"
 
+# from: Geany
 msgid "View"
 msgstr "Vizualizare"
 
+# from: Geany
 msgid "Options"
 msgstr "Opțiuni"
 
 msgid "Information…"
-msgstr "Informații…"
+msgstr ""
 
+# from: GTK 3
 msgid "Open"
 msgstr "Deschide"
 
 msgid "Info/Rename…"
-msgstr "Informații/Redenumire…"
+msgstr ""
 
 msgid "New Folder…"
-msgstr "Dosar nou…"
+msgstr ""
 
+# from: Xfce libxfce4ui
 msgid "Close window"
 msgstr "Închide fereastra"
 
+# from: LibreOffice
 msgid "Format…"
-msgstr "Formatare…"
+msgstr "Format…"
 
 msgid "To Output"
-msgstr "La ieșire"
+msgstr ""
 
+# from: GTK 3
 msgid "Quit"
 msgstr "Ieșire"
 
 msgid "Show contents"
-msgstr "Afișează conținutul"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Golește coșul"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Afișează ca pictograme"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Afișează ca text"
+msgstr ""
 
+# from: Geany
 msgid "Sort by Name"
 msgstr "Sortează după nume"
 
 msgid "Sort by Date"
-msgstr "Sortează după dată"
+msgstr ""
 
 msgid "Sort by Size"
-msgstr "Sortează după mărime"
+msgstr ""
 
 msgid "Sort by Type"
-msgstr "Sortează după tip"
+msgstr ""
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Setări…"
 
 msgid "Print queue…"
-msgstr "Coadă de tipărire…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Introducere comenzi"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|Desktopul GEM||GemX și GEM, pe 64 de biți,|pentru Raspberry Pi][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][Nu există ieșire de afișat:|nicio consolă nu e deschisă.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Ieșiți din Desktop?|Toate programele vor fi|închise.][Ieșire|Anulare]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Mai întâi alegeți un fișier|sau un dosar.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][O unitate și coșul nu au|un nume de schimbat.][ OK ]"
+msgstr ""
 
+# from: GTK 3
 msgid "Type:"
 msgstr "Tip:"
 
+# from: GTK 3
 msgid "Application"
 msgstr "Aplicație"
 
+# from: Xfce exo
 msgid "Folder"
 msgstr "Dosar"
 
+# from: GTK 3
 msgid "Program"
 msgstr "Program"
 
 msgid "In:"
-msgstr "În:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "Conține %d element"
-msgstr[1] "Conține elemente: %d"
+msgstr[0] ""
+msgstr[1] ""
 
+# from: GTK 3
 msgid "Size:"
-msgstr "Mărime:"
+msgstr "Dimensiune:"
 
+# from: GNOME Settings
 msgid "bytes"
-msgstr "octeți"
+msgstr "bytes"
 
 msgid "Changed:"
-msgstr "Modificat:"
+msgstr ""
 
 msgid "Info/Rename"
-msgstr "Informații/Redenumire"
+msgstr ""
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Nume:"
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Acesta nu este un nume|valid de fișier.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][Nu a putut fi redenumit.][ OK ]"
+msgstr ""
 
+# from: Xfce Thunar
 msgid "New Folder"
 msgstr "Dosar nou"
 
 msgid "Name of the new folder:"
-msgstr "Numele dosarului nou:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Acesta nu este un nume|valid de dosar.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][Dosarul nu a putut fi|creat.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "Info despre birou…"
+msgstr ""
 
+# from: LibreOffice
 msgid "Search…"
-msgstr "Căutaţi…"
+msgstr "Caută…"
 
 msgid "New folder…"
-msgstr "Dosar nou…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Închideţi dosarul"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Înch. fereastra de sus"
+msgstr ""
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
-msgstr "Ciclul ferestrelor"
+msgstr "Parcurge ciclic ferestrele"
 
 msgid "Select all items"
-msgstr "Selectaţi toate"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Setaţi masca de fişier…"
+msgstr ""
 
+# from: LibreOffice
 msgid "Delete…"
-msgstr "Ştergeţi…"
+msgstr "Șterge…"
 
 msgid "Shut down"
-msgstr "Opriţi"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Afişaţi ca icoane"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Afişaţi ca text"
+msgstr ""
 
 msgid "Sort by name"
-msgstr "Sortaţi după nume"
+msgstr ""
 
 msgid "Sort by type"
-msgstr "Sortaţi după tip"
+msgstr ""
 
 msgid "Sort by size"
-msgstr "Sortaţi după mărime"
+msgstr ""
 
 msgid "Sort by date"
-msgstr "Sortaţi după dată"
+msgstr ""
 
 msgid "No sort"
-msgstr "Nu sortaţi"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Fereastra ideală"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Setaţi fundalul…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Instalaţi icoana…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Instalaţi aplicaţia…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Instalaţi dispozitive"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Eliminaţi icoana de pe birou"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Setaţi preferinţele…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Configuraţie de birou…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Schimbaţi rezoluţia…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr "Citiţi fişierul .INF…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Salvare birou…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Confirmaţi ştergerile:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Confirmer effacement:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Confirmaţi suprascrierile:"
+msgstr ""
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Da"
 
+# from: GTK 3
 msgid "No"
 msgstr "Nu"
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "Numele fișierelor (* și ? înlocuiesc orice):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][Niciun fișier nu se numește|%.40s în %.40s.][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Deschideți întâi fereastra|unui dosar.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "Fișierele afișate (* și ? înlocuiesc orice):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Oprire?|Toate programele se închid,|apoi Pi-ul repornește.][Anulare|Oprire]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][Copiați %d element?][Anulare|Copiere]"
-msgstr[1] "[2][Copiați elementele (%d)?][Anulare|Copiere]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][Mutați %d element în coș?][Anulare|Șterge]"
-msgstr[1] "[2][Mutați elementele (%d)|în coș?][Anulare|Șterge]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][%.30s există deja aici.|Îl înlocuiți?][Omitere|Înlocuire]"
+msgstr ""
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Imprimantă"
 
+# from: Xfce Thunar
 msgid "Icon:"
-msgstr "Icoana:"
+msgstr "Pictogramă:"
 
+# from: GNOME Shell
 msgid "Window"
-msgstr "Fereastra"
+msgstr "Fereastră"
 
+# from: LibreOffice
 msgid "Auto"
-msgstr "Auto"
+msgstr "Automat"
 
+# from: Gnumeric
 msgid "Normal"
-msgstr "Normală"
+msgstr "Normal"
 
 msgid "Boot status:"
-msgstr "Starea de boot:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Dir implicit:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Parametru:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Calea"
+msgstr ""
 
+# from: LibreOffice
 msgid "File name"
-msgstr "Nume"
+msgstr "Nume fișier"
 
 msgid "Arguments: ___________"
-msgstr "Argumente: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Tipul de document: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Instalaţi ca: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Disc dur"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Dischetă"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Disc amovibil"
+msgstr ""
 
+# from: GTK 3
 msgid "Document"
 msgstr "Document"
 
 msgid "RAM disk"
-msgstr "Disc RAM"
+msgstr ""
 
+# from: GTK 3
 msgid "System"
 msgstr "Sistem"
 
+# from: GTK 3
 msgid "CD-ROM"
 msgstr "CD-ROM"
 
 msgid "Icon label:"
-msgstr "Eticheta pictogramei:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Fișierele numite:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Vizualizator implicit"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][Tipărirea vine într-o|versiune ulterioară.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Selectați întâi|un program.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Selectați întâi|o pictogramă.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][Desktopul nu a putut|fi salvat.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][Fișierul nu a putut|fi citit.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][%.30s nu mai există.|Eliminați pictograma?][Anulare|Elimină]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (implicită)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Niciuna încă: căutați una sau scrieți adresa ei mai jos."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "Coada: %d lucrări"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "Coada: goală"
+msgstr ""
 
+# from: Firefox
 msgid "Make default"
-msgstr "Fă implicită"
+msgstr "Setează ca implicit"
 
+# from: GNOME Settings
 msgid "Test page"
 msgstr "Pagină de test"
 
 msgid "Find…"
-msgstr "Caută…"
+msgstr ""
 
+# from: LibreOffice
 msgid "Address:"
 msgstr "Adresă:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Adaugă"
 
 msgid "Nine printers already."
-msgstr "Deja nouă imprimante."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Adăugată %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "O pagină de test în coadă pentru %.60s."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "Nicio imprimantă nu a răspuns în rețea."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Scrieți o adresă: ipp://host/ipp/print, socket://host"
+msgstr ""
 
+# from: GTK 3
 msgid "Job"
-msgstr "Lucrare"
+msgstr "Sarcină"
 
+# from: GTK 3
 msgid "State"
 msgstr "Stare"
 
+# from: GTK 3
 msgid "Pages"
 msgstr "Pagini"
 
 msgid "printing"
-msgstr "se tipărește"
+msgstr ""
 
 msgid "held"
-msgstr "reținută"
+msgstr ""
 
 msgid "failed"
-msgstr "eșuată"
+msgstr ""
 
 msgid "queued"
-msgstr "în coadă"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Nimic de tipărit."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "Mai multe lucrări așteaptă după acestea."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "Anulează lucrarea"
+msgstr ""
 
+# from: Xfce Thunar
 msgid "Retry"
 msgstr "Reîncearcă"
 
 msgid "Print queue"
-msgstr "Coadă de tipărire"
+msgstr ""
 
 msgid "channels"
-msgstr "canale"
+msgstr ""
 
+# from: LibreOffice
 msgid "of"
 msgstr "din"
 
 msgid "streams playing"
-msgstr "fluxuri redate"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "Pornit: SOUND.PRG mixează sunetul programelor."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Oprit: îl pornește primul program care redă sunet."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Ieșire: mufa de căști."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Ieșire: niciuna (nu există mufă de căști aici)."
+msgstr ""
 
 # a script opened: shown, edited or run
+# from: Xfce xfwm4
 msgid "Show"
 msgstr "Afișează"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "Editează"
 
+# from: Geany
 msgid "Run"
 msgstr "Rulează"
 
+# from: GTK 3
 msgid "Previous"
-msgstr "Anterioara"
+msgstr "Precedent"
 
+# from: GTK 3
 msgid "Next"
-msgstr "Următoarea"
+msgstr "Înainte"
 
 msgid "Page %d of %d"
-msgstr "Pagina %d din %d"
+msgstr ""
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Un script shell: îl afișați, îl editați sau îl rulați?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Un fișier batch: îl afișați, îl editați sau îl rulați?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][%s nu este instalat:|el rulează acest script.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Notepad nu este|instalat.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Un program stă într-un dosar|al lui: C:\\APPS\\%.30s.|Îl instalați ca aplicație?][Anulare|Instalează]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][%.30s este deja instalat.|Îl înlocuiți?][Anulare|Înlocuire]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][C:\\APPS\\%.30s|este instalat.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][%.30s nu este o aplicație:|aceasta e un dosar NAME.gbx|cu NAME.PRG, un dosar care|îl conține, sau un program.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][%.30s este o aplicație.|O instalați în Aplicații,|sau o deschideți acolo unde e?][Anulare|Deschide|Instalează]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][%.30s nu poate fi|numele unei aplicații.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][%.30s nu a putut fi|instalat în C:\\APPS.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s nu este semnat:|nimic nu spune cine l-a făcut,|nici că e așa cum a fost făcut.|Îl instalați totuși?][Anulare|Instalează]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s este semnat cu o cheie|în care acest calculator nu|are încredere. Îl instalați totuși?][Anulare|Instalează]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][%.30s nu se potrivește cu|semnătura sa: a fost schimbat|după semnare. Nu a fost|instalat.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][%.30s are nevoie de un|GemX mai nou: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX ver. π (%s),|revizia %s||Desktopul GEM, pe 64 de biți,|pentru Raspberry Pi 3][ OK |Mulțumiri]"
+msgstr ""
 
+# from: GTK 3
 msgid "Credits"
-msgstr "Mulțumiri"
+msgstr "Autori"
 
 msgid "Keep in Dock"
-msgstr "Păstrează în Dock"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Elimină din Dock"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Culoarea biroului"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "Implicit temei"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "Verde ST estompat"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Albastru ardezie"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Gri oțel"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Bleumarin"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "Verde ST clasic"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "Versiunea %s, revizia %s"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "Biroul GEM, pe 64 de biți, pe NetBSD"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Autentificare la distanță (SSH)"
+msgstr ""
 
+# from: GNOME Settings
 msgid "On"
 msgstr "Pornit"
 
+# from: GNOME Settings
 msgid "Off"
 msgstr "Oprit"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Fus orar"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "Al mașinii, pentru toți: se cere parola unui administrator."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "pentru a schimba fusul orar al mașinii"
+msgstr ""
 
+# from: GNOME Settings
 msgid "More…"
-msgstr "Mai multe…"
+msgstr "Mai mult…"
 
 msgid "Compress"
-msgstr "Comprimă"
+msgstr ""
 
+# from: GTK 3
 msgid "Archive"
 msgstr "Arhivă"
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Selectați întâi fișiere|sau dosare într-o fereastră.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][Niciun arhivator (bsdtar)|pe această mașină.][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][Arhiva nu a fost creată.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Pagini de cod"
+msgstr ""
 
 msgid "United States"
-msgstr "Statele Unite"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "Europa de Vest"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Europa Centrală"
+msgstr ""
 
+# from: GTK 3
 msgid "Arabic"
 msgstr "Arabă"
 
 msgid "Text and file names: UTF-8"
-msgstr "Texte și nume de fișiere: UTF-8"
+msgstr ""
 
+# from: Geany
 msgid "Baltic"
-msgstr "Baltic"
+msgstr "Baltică"
 
 msgid "South Europe"
-msgstr "Europa de Sud"
+msgstr ""
 
+# from: GTK 3
 msgid "Cyrillic"
 msgstr "Chirilic"
 
+# from: LibreOffice
 msgid "Icelandic"
 msgstr "Islandeză"
 
+# from: GTK 3
 msgid "Hebrew"
 msgstr "Ebraică"
 
+# from: LibreOffice
 msgid "Ukrainian"
 msgstr "Ucraineană"
 
+# from: LibreOffice
 msgid "Belarusian"
-msgstr "Belarusă"
+msgstr "Bielorusă"
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (nu există set Atari pentru această limbă)"
+msgstr ""

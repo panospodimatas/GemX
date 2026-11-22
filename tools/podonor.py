@@ -107,7 +107,7 @@ def donor_tables(ll, extra):
             src = pkg.unpack(name)
         except BaseException:
             continue
-        p = os.path.join(src, 'po', ll + '.po')
+        p = os.path.join(src, 'po', {'no': 'nb'}.get(ll, ll) + '.po')     # (GemX's "no" is Norwegian Bokmål)
         if os.path.exists(p):
             tabs.append((label, p))
     for e_ll, label, p in extra:

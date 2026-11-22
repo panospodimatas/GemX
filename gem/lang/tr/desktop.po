@@ -1,4 +1,4 @@
-# GemX (C9b5c) -- the desktop domain in Turkish: the Desktop's strings (first the bare-metal edition's), translated.
+# GemX -- the desktop domain in Turkish: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -6,887 +6,986 @@ msgstr ""
 "Language: tr\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# from: GTK 3
 msgid "Desktop"
 msgstr "Masaüstü"
 
 msgid "Console"
-msgstr "Konsol"
+msgstr ""
 
+# from: GTK 3
 msgid "Trash"
-msgstr "Çöp Kutusu"
+msgstr "Çöp"
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d öğe"
-msgstr[1] " %d öğe"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][Başka pencere açılamaz:|önce birini kapatın.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Bir klasör kendi içine|konulamaz.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Orada bu adda bir öğe|zaten var.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][Oraya taşınamadı|veya kopyalanamadı.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "%s yüklensin mi?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "%s bu sürümle değiştirilsin mi?"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Remove %s?"
 msgstr "%s kaldırılsın mı?"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "İptal"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Kaldır"
 
+# from: GNOME Shell
 msgid "Install"
-msgstr "Yükle"
+msgstr "Kur"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Uygulamalar yalnızca|makinenin kendisinde|yüklenir ve kaldırılır.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][Uygulama bir klasördür:|dosya yüklenmez.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][Uygulama klasöründe,|klasörle aynı adı taşıyan|programı bulunur|(NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][Yüklenemedi.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][%.30s kaldırılsın mı?|Ayarları ve C:\\USER\\APPS\\|içindeki dosyaları, tümünü|kaldırmadıkça korunur.][İptal|Kaldır|Tümünü kaldır]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][Kaldırılamadı.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][Çöp kutusu boş.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Çöp kutusu boşaltılsın mı?|İçindeki %d öğe silinecek.][İptal|Sil]"
-msgstr[1] "[2][Çöp kutusu boşaltılsın mı?|İçindeki %d öğe silinecek.][İptal|Sil]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Bir Atari ST GEM programı,|sonraki bir sürümde gelecek|olan GEM68 altında çalışır.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][Program başlatılamadı.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][Konsol penceresi|başlatılamadı.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Bu belgeyi açan bir|uygulama yok.][ OK ]"
+msgstr ""
 
+# from: Geany
 msgid "Appearance"
-msgstr "Görünüş"
+msgstr "Görünüm"
 
+# from: GTK 3
 msgid "Theme"
 msgstr "Tema"
 
 msgid "Light or dark"
-msgstr "Açık veya koyu"
+msgstr ""
 
+# from: Xfce Settings
 msgid "Light"
-msgstr "Açık"
+msgstr "Aydınlık"
 
+# from: GNOME Settings
 msgid "Dark"
 msgstr "Koyu"
 
+# from: GTK 3
 msgid "OK"
 msgstr "Tamam"
 
+# from: GTK 3
 msgid "Default"
-msgstr "Varsayılan"
+msgstr "Öntanımlı"
 
+# from: GTK 3
 msgid "Blue"
 msgstr "Mavi"
 
+# from: GNOME Settings
 msgid "Teal"
-msgstr "Turkuaz"
+msgstr "Ördekbaşı"
 
+# from: GTK 3
 msgid "Green"
 msgstr "Yeşil"
 
+# from: GTK 3
 msgid "Yellow"
 msgstr "Sarı"
 
+# from: GTK 3
 msgid "Orange"
 msgstr "Turuncu"
 
+# from: GTK 3
 msgid "Red"
 msgstr "Kırmızı"
 
+# from: GNOME Settings
 msgid "Pink"
 msgstr "Pembe"
 
+# from: GTK 3
 msgid "Purple"
 msgstr "Mor"
 
+# from: GNOME Settings
 msgid "Slate"
-msgstr "Arduvaz"
+msgstr "Kayrak"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Vurgu rengi"
+msgstr "Aksan"
 
+# from: GTK 3
 msgid "Greek"
-msgstr "Yunanca"
+msgstr "Yunan"
 
+# from: LibreOffice
 msgid "Russian"
 msgstr "Rusça"
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
+# from: Geany
 msgid "Turkish"
 msgstr "Türkçe"
 
+# from: LibreOffice
 msgid "Number:"
 msgstr "Sayı:"
 
 msgid "Money:"
-msgstr "Para:"
+msgstr ""
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Tarih ve saat:"
 
 msgid "Its address by DHCP, when it starts."
-msgstr "Adresini açılışta DHCP ile alır."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "Ayrıntıları sonraki bir sürümde gösterilecek."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "32 bit renk"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "GEM'in ASSIGN.SYS dosyasına göre"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Henüz yok: ses sunucusu sonraki bir sürümde gelecek."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Henüz yok: yazdırma sonraki bir sürümde gelecek."
+msgstr ""
 
+# from: GTK 3
 msgid "Network"
 msgstr "Ağ"
 
+# from: GNOME Settings
 msgid "Screen"
 msgstr "Ekran"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Ses"
 
+# from: LibreOffice
 msgid "Locale"
-msgstr "Bölge ve dil"
+msgstr "Yerel"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Klavye"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Yazıcılar"
 
 msgid "Connection"
-msgstr "Bağlantı"
+msgstr ""
 
 msgid "The machine's name"
-msgstr "Bilgisayarın adı"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Set"
-msgstr "Ayarla"
+msgstr "Belirle"
 
+# from: GTK 3
 msgid "Now"
 msgstr "Şimdi"
 
 msgid "At GEM's next start"
-msgstr "GEM bir sonraki başladığında"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "Donanım yazılımının çerçeve arabelleği, GemX'in GEM ekranı."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "GEMVDI.PRG bunu GEM yeniden başladığında ayarlar."
+msgstr ""
 
 msgid "The sound server"
-msgstr "Ses sunucusu"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "Açık veya koyu tema ve vurgu rengi."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Görünüş…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Dil ve bölge"
+msgstr ""
 
+# from: Gnumeric
 msgid "Formats"
-msgstr "Biçimler"
+msgstr "Biçemler"
 
 msgid "The Atari ST programs' character set"
-msgstr "Atari ST programlarının karakter kümesi"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "Bundan sonra başlatılan programlar bunları kullanır."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Klavyeler"
+msgstr ""
 
+# from: Gnumeric
 msgid "Add…"
 msgstr "Ekle…"
 
 msgid "The one chosen is in force, for every program."
-msgstr "Seçilen hemen, tüm programlar için geçerli olur."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Shift: sonraki klavye."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Deneyin:"
+msgstr ""
 
+# from: GTK 3
 msgid "Close"
 msgstr "Kapat"
 
+# from: Geany
 msgid "Settings"
 msgstr "Ayarlar"
 
+# from: GTK 3
 msgid "File"
 msgstr "Dosya"
 
+# from: Geany
 msgid "View"
 msgstr "Görünüm"
 
+# from: Geany
 msgid "Options"
 msgstr "Seçenekler"
 
 msgid "Information…"
-msgstr "Bilgi…"
+msgstr ""
 
+# from: GTK 3
 msgid "Open"
 msgstr "Aç"
 
 msgid "Info/Rename…"
-msgstr "Bilgi/Yeniden adlandır…"
+msgstr ""
 
 msgid "New Folder…"
-msgstr "Yeni klasör…"
+msgstr ""
 
+# from: Xfce libxfce4ui
 msgid "Close window"
 msgstr "Pencereyi kapat"
 
+# from: LibreOffice
 msgid "Format…"
-msgstr "Biçimlendir…"
+msgstr "Biçim…"
 
 msgid "To Output"
-msgstr "Çıktıya git"
+msgstr ""
 
+# from: GTK 3
 msgid "Quit"
-msgstr "Çıkış"
+msgstr "Çık"
 
 msgid "Show contents"
-msgstr "İçeriği göster"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Çöp kutusunu boşalt"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Simge olarak göster"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Metin olarak göster"
+msgstr ""
 
+# from: Geany
 msgid "Sort by Name"
-msgstr "Ada göre sırala"
+msgstr "İsme Göre Sırala"
 
 msgid "Sort by Date"
-msgstr "Tarihe göre sırala"
+msgstr ""
 
 msgid "Sort by Size"
-msgstr "Boyuta göre sırala"
+msgstr ""
 
 msgid "Sort by Type"
-msgstr "Türe göre sırala"
+msgstr ""
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Ayarlar…"
 
 msgid "Print queue…"
-msgstr "Yazdırma kuyruğu…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Komut gir"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|GEM Masaüstü||Raspberry Pi için|64 bit GemX ve GEM][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][Gösterilecek çıktı yok:|açık konsol yok.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Masaüstünden çıkılsın mı?|Tüm programlar kapatılır.][Çıkış|İptal]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Önce bir dosya veya|klasör seçin.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][Sürücülerin ve çöp kutusunun|değiştirilecek adı yoktur.][ OK ]"
+msgstr ""
 
+# from: GTK 3
 msgid "Type:"
 msgstr "Tür:"
 
+# from: GTK 3
 msgid "Application"
 msgstr "Uygulama"
 
+# from: Xfce exo
 msgid "Folder"
 msgstr "Klasör"
 
+# from: GTK 3
 msgid "Program"
-msgstr "Program"
+msgstr "Uygulama"
 
 msgid "In:"
-msgstr "Konum:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "%d öğe içerir"
-msgstr[1] "%d öğe içerir"
+msgstr[0] ""
+msgstr[1] ""
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Boyut:"
 
+# from: GNOME Settings
 msgid "bytes"
 msgstr "bayt"
 
+# from: Geany
 msgid "Changed:"
-msgstr "Değiştirildi:"
+msgstr "Değiştirme:"
 
 msgid "Info/Rename"
-msgstr "Bilgi/Yeniden adlandır"
+msgstr ""
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Ad:"
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Bu geçerli bir dosya adı|değil.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][Yeniden adlandırılamadı.][ OK ]"
+msgstr ""
 
+# from: Xfce Thunar
 msgid "New Folder"
-msgstr "Yeni klasör"
+msgstr "Yeni Klasör"
 
 msgid "Name of the new folder:"
-msgstr "Yeni klasörün adı:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Bu geçerli bir klasör adı|değil.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][Klasör oluşturulamadı.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "Masaüstü bilgisi…"
+msgstr ""
 
+# from: LibreOffice
 msgid "Search…"
-msgstr "Arama…"
+msgstr "Ara…"
 
 msgid "New folder…"
-msgstr "Yeni klasör…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Klasörü kapat"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Pencereyi kapat"
+msgstr ""
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
-msgstr "Pencereleri değiştir"
+msgstr "Pencereler arasında geçiş"
 
 msgid "Select all items"
-msgstr "Her şeyi seçin"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Dosya maskesini ayarla …"
+msgstr ""
 
+# from: LibreOffice
 msgid "Delete…"
-msgstr "Sil …"
+msgstr "Sil…"
 
 msgid "Shut down"
-msgstr "Kapat"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Simge olarak"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Metin olarak"
+msgstr ""
 
 msgid "Sort by name"
-msgstr "İsme göre sırala"
+msgstr ""
 
 msgid "Sort by type"
-msgstr "Türe göre sırala"
+msgstr ""
 
 msgid "Sort by size"
-msgstr "Boyuta göre sırala"
+msgstr ""
 
 msgid "Sort by date"
-msgstr "Tarihe göre sırala"
+msgstr ""
 
 msgid "No sort"
-msgstr "Sıralama"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Sığdır"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Arka fon belirle…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Simge yükle…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Uygulama kur…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Cihaz kur"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Masaüstü simgesini kaldır"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Tercihler…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Masaüstünü ayarla…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Çözünürlüğü değiştir…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr ".INF dosyasını okuyun…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Masaüstünü kaydet…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Kopyalama onayı:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Silme onayı:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Üzerine yazma onayı:"
+msgstr ""
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Evet"
 
+# from: GTK 3
 msgid "No"
 msgstr "Hayır"
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "Dosyaların adı (* ve ? her şeyin yerine geçer):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][%.40s adlı dosya yok|(%.40s).][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Önce bir klasörün|penceresini açın.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "Gösterilen dosyalar (* ve ? her şeyin yerine geçer):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Kapatılsın mı?|Tüm programlar kapanır,|sonra Pi yeniden başlar.][İptal|Kapat]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][%d öğe kopyalansın mı?][İptal|Kopyala]"
-msgstr[1] "[2][%d öğe kopyalansın mı?][İptal|Kopyala]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][%d öğe çöp kutusuna|taşınsın mı?][İptal|Sil]"
-msgstr[1] "[2][%d öğe çöp kutusuna|taşınsın mı?][İptal|Sil]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][%.30s zaten burada.|Değiştirilsin mi?][Atla|Değiştir]"
+msgstr ""
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Yazıcı"
 
+# from: Xfce Thunar
 msgid "Icon:"
 msgstr "Simge:"
 
+# from: GNOME Shell
 msgid "Window"
 msgstr "Pencere"
 
+# from: LibreOffice
 msgid "Auto"
 msgstr "Otomatik"
 
+# from: Gnumeric
 msgid "Normal"
 msgstr "Normal"
 
 msgid "Boot status:"
-msgstr "Önyükleme:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Vars. dizin:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Parametre:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Tam yol"
+msgstr ""
 
+# from: LibreOffice
 msgid "File name"
 msgstr "Dosya adı"
 
 msgid "Arguments: ___________"
-msgstr "Argümanlar: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Döküman türü: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Olarak yükle: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Sabit disk"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Disket"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Çıkarılabilir disk"
+msgstr ""
 
+# from: GTK 3
 msgid "Document"
 msgstr "Belge"
 
 msgid "RAM disk"
-msgstr "RAM disk"
+msgstr ""
 
+# from: GTK 3
 msgid "System"
 msgstr "Sistem"
 
+# from: GTK 3
 msgid "CD-ROM"
 msgstr "CD-ROM"
 
 msgid "Icon label:"
-msgstr "Simge etiketi:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Şu adlı dosyalar:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Varsayılan görüntüleyici"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][Yazdırma daha sonraki|bir sürümde gelecek.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Önce bir program seçin.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Önce bir simge seçin.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][Masaüstü kaydedilemedi.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][Bu dosya okunamadı.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][%.30s artık yok.|Simgesi kaldırılsın mı?][İptal|Kaldır]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (varsayılan)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Henüz yok: bir tane bulun ya da adresini aşağıya yazın."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "Kuyruk: %d iş"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "Kuyruk: boş"
+msgstr ""
 
+# from: Firefox
 msgid "Make default"
 msgstr "Varsayılan yap"
 
+# from: GNOME Settings
 msgid "Test page"
-msgstr "Deneme sayfası"
+msgstr "Sınama sayfası"
 
+# from: Geany
 msgid "Find…"
-msgstr "Bul…"
+msgstr "Ara…"
 
+# from: LibreOffice
 msgid "Address:"
 msgstr "Adres:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Ekle"
 
 msgid "Nine printers already."
-msgstr "Zaten dokuz yazıcı var."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Eklendi %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "%.60s için bir deneme sayfası kuyrukta."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "Ağda hiçbir yazıcı yanıt vermedi."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Bir adres yazın: ipp://host/ipp/print, socket://host"
+msgstr ""
 
+# from: GTK 3
 msgid "Job"
-msgstr "İş"
+msgstr "Görev"
 
+# from: GTK 3
 msgid "State"
 msgstr "Durum"
 
+# from: GTK 3
 msgid "Pages"
-msgstr "Sayfa"
+msgstr "Sayfalar"
 
 msgid "printing"
-msgstr "yazdırılıyor"
+msgstr ""
 
 msgid "held"
-msgstr "bekletiliyor"
+msgstr ""
 
 msgid "failed"
-msgstr "başarısız"
+msgstr ""
 
 msgid "queued"
-msgstr "kuyrukta"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Yazdırılacak bir şey yok."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "Bunlardan sonra başka işler bekliyor."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "İşi iptal et"
+msgstr ""
 
+# from: Xfce Thunar
 msgid "Retry"
-msgstr "Yeniden dene"
+msgstr "Yeniden Dene"
 
 msgid "Print queue"
-msgstr "Yazdırma kuyruğu"
+msgstr ""
 
 msgid "channels"
-msgstr "kanal"
+msgstr ""
 
+# from: LibreOffice
 msgid "of"
 msgstr "/"
 
 msgid "streams playing"
-msgstr "akış çalıyor"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "Çalışıyor: SOUND.PRG programların sesini karıştırır."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Çalışmıyor: ses çalan ilk program onu başlatır."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Çıkış: kulaklık girişi."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Çıkış: yok (burada kulaklık girişi yok)."
+msgstr ""
 
 # a script opened: shown, edited or run
+# from: Xfce xfwm4
 msgid "Show"
 msgstr "Göster"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "Düzenle"
 
+# from: Geany
 msgid "Run"
 msgstr "Çalıştır"
 
+# from: GTK 3
 msgid "Previous"
 msgstr "Önceki"
 
+# from: GTK 3
 msgid "Next"
 msgstr "Sonraki"
 
+# from: Geany
 msgid "Page %d of %d"
 msgstr "Sayfa %d / %d"
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Bir kabuk betiği: gösterilsin mi, düzenlensin mi, çalıştırılsın mı?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Bir toplu iş dosyası: gösterilsin mi, düzenlensin mi, çalıştırılsın mı?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][%s kurulu değil:|bu betiği o çalıştırır.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Notepad kurulu|değil.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Bir program kendi klasöründe|durur: C:\\APPS\\%.30s.|Uygulama olarak yüklensin mi?][İptal|Yükle]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][%.30s zaten yüklü.|Değiştirilsin mi?][İptal|Değiştir]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][C:\\APPS\\%.30s|yüklendi.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][%.30s bir uygulama değil:|uygulama, NAME.PRG içeren bir|NAME.gbx klasörü, onu içeren|bir klasör ya da bir programdır.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][%.30s bir uygulama.|Uygulamalar'a yüklensin mi,|yoksa olduğu yerde mi açılsın?][İptal|Aç|Yükle]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][%.30s bir uygulamanın|adı olamaz.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][%.30s, C:\\APPS içine|yüklenemedi.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s imzalı değil:|onu kimin yaptığını ya da|yapıldığı gibi olduğunu|hiçbir şey söylemiyor. Yine de yüklensin mi?][İptal|Yükle]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s bu bilgisayarın|güvenmediği bir anahtarla|imzalanmış. Yine de yüklensin mi?][İptal|Yükle]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][%.30s imzasıyla|eşleşmiyor: imzalandıktan|sonra değiştirilmiş.|Yüklenmedi.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][%.30s daha yeni bir|GemX gerektiriyor: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX sür. π (%s),|revizyon %s||GEM masaüstü, 64 bit,|Raspberry Pi 3 için][ OK |Emeği geçenler]"
+msgstr ""
 
+# from: GTK 3
 msgid "Credits"
-msgstr "Emeği geçenler"
+msgstr "Hazırlayanlar"
 
 msgid "Keep in Dock"
-msgstr "Dock'ta Tut"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Dock'tan Kaldır"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Masaüstü rengi"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "Temanın varsayılanı"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "Soluk ST yeşili"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Arduvaz mavisi"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Çelik grisi"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Gece mavisi"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "Klasik ST yeşili"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "Sürüm %s, revizyon %s"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "GEM masaüstü, 64 bit, NetBSD üzerinde"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Uzaktan oturum açma (SSH)"
+msgstr ""
 
+# from: GNOME Settings
 msgid "On"
 msgstr "Açık"
 
+# from: GNOME Settings
 msgid "Off"
 msgstr "Kapalı"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Saat dilimi"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "Makinenin, herkes için: bir yöneticinin parolası istenir."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "makinenin saat dilimini değiştirmek için"
+msgstr ""
 
+# from: GNOME Settings
 msgid "More…"
-msgstr "Daha fazla…"
+msgstr "Daha Çok…"
 
 msgid "Compress"
-msgstr "Sıkıştır"
+msgstr ""
 
+# from: GTK 3
 msgid "Archive"
 msgstr "Arşiv"
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Önce bir pencerede dosya|veya klasör seçin.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][Bu makinede arşivleyici|(bsdtar) yok.][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][Arşiv oluşturulamadı.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Kod sayfaları"
+msgstr ""
 
 msgid "United States"
-msgstr "Amerika Birleşik Devletleri"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "Batı Avrupa"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Orta Avrupa"
+msgstr ""
 
+# from: GTK 3
 msgid "Arabic"
-msgstr "Arapça"
+msgstr "Arap"
 
 msgid "Text and file names: UTF-8"
-msgstr "Metinler ve dosya adları: UTF-8"
+msgstr ""
 
+# from: Geany
 msgid "Baltic"
 msgstr "Baltık"
 
 msgid "South Europe"
-msgstr "Güney Avrupa"
+msgstr ""
 
+# from: GTK 3
 msgid "Cyrillic"
 msgstr "Kiril"
 
+# from: LibreOffice
 msgid "Icelandic"
 msgstr "İzlandaca"
 
+# from: GTK 3
 msgid "Hebrew"
-msgstr "İbranice"
+msgstr "İbrani"
 
+# from: LibreOffice
 msgid "Ukrainian"
-msgstr "Ukraynaca"
+msgstr "Ukrayna"
 
+# from: LibreOffice
 msgid "Belarusian"
-msgstr "Belarusça"
+msgstr "Beyaz Rusya"
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (bu dil için Atari kümesi yok)"
+msgstr ""

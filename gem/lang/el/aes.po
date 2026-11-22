@@ -1,4 +1,4 @@
-# GemX -- the aes domain (the bare-metal edition: GEMDOS for its DOS) in Greek (G7b, design.md D75).
+# GemX -- the aes domain in Greek: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,228 +7,257 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "This file was not found."
-msgstr "Το αρχείο δεν βρέθηκε."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Ο φάκελος δεν βρέθηκε."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Πάρα πολλά αρχεία|είναι ανοιχτά."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Το αρχείο δεν μπορεί|να γραφτεί ή να βρεθεί."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Δεν υπάρχει αρκετή|μνήμη γι' αυτό."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Λάθος περιβάλλον."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Δεν είναι πρόγραμμα που|τρέχει αυτό το σύστημα."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Η μονάδα δεν υπάρχει."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Ο τρέχων φάκελος δεν|μπορεί να αφαιρεθεί."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Δεν υπάρχουν άλλα αρχεία."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "Συνέβη σφάλμα|στο GEMDOS."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(σφάλμα GEMDOS %d)][Άκυρο]"
+msgstr ""
 
+# from: GTK 3
 msgid "Cancel"
-msgstr "Άκυρο"
+msgstr "Ακύρωση"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Εντάξει"
 
+# from: Geany
 msgid "Directory:"
-msgstr "Κατάλογος:"
+msgstr "Φάκελος:"
 
 msgid "Selection:"
-msgstr "Επιλογή:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Επιλέξτε αρχείο"
+msgstr ""
 
+# from: GTK 3
 msgid "Font"
 msgstr "Γραμματοσειρά"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Ορισμός"
 
+# from: Xfce Settings
 msgid "Fonts"
 msgstr "Γραμματοσειρές"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
-msgstr "Εκτυπωτής:"
+msgstr ""
 
+# from: Gnumeric
 msgid "File:"
 msgstr "Αρχείο:"
 
+# from: Firefox
 msgid "Choose..."
 msgstr "Επιλογή..."
 
+# from: GTK 3
 msgid "Pages:"
 msgstr "Σελίδες:"
 
+# from: Gnumeric
 msgid "All"
-msgstr "Όλες"
+msgstr "Όλα"
 
+# from: Gnumeric
 msgid "From"
 msgstr "Από"
 
 msgid "to"
-msgstr "έως"
+msgstr ""
 
+# from: GTK 3
 msgid "Copies:"
 msgstr "Αντίγραφα:"
 
 msgid "Paper:"
-msgstr "Χαρτί:"
+msgstr ""
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "Προσανατολισμός:"
 
+# from: GTK 3
 msgid "Portrait"
-msgstr "Κατακόρυφα"
+msgstr "Κάθετος"
 
+# from: GTK 3
 msgid "Landscape"
-msgstr "Οριζόντια"
+msgstr "Οριζόντιος"
 
 msgid "Colour:"
-msgstr "Χρώμα:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Έγχρωμα"
+msgstr ""
 
 msgid "Grey"
-msgstr "Ασπρόμαυρα"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Ποιότητα:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Όψεις:"
+msgstr ""
 
 msgid "One side"
-msgstr "Μία όψη"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Δύο όψεις, μακριά πλευρά"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Δύο όψεις, κοντή πλευρά"
+msgstr ""
 
+# from: GTK 3
 msgid "Print"
 msgstr "Εκτύπωση"
 
 msgid "Page setup"
-msgstr "Διαμόρφωση σελίδας"
+msgstr ""
 
 msgid "PDF file"
-msgstr "Αρχείο PDF"
+msgstr ""
 
 msgid "No printer"
-msgstr "Χωρίς εκτυπωτή"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Εκτύπωση σε αρχείο PDF"
+msgstr ""
 
+# from: GTK 3
 msgid "Calculator"
 msgstr "Αριθμομηχανή"
 
+# from: GTK 3
 msgid " Calculator "
 msgstr " Αριθμομηχανή "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "Σχετικά με το %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Κονσόλα"
+msgstr ""
 
+# from: GTK 3
 msgid "File"
 msgstr "Αρχείο"
 
+# from: GNOME libadwaita
 msgid "Exit"
 msgstr "Έξοδος"
 
 # a NAppGUI program's name menu (nappgui/src/osgui/gemx/osmenu.c)
 msgid "About this program…"
-msgstr "Σχετικά με το πρόγραμμα…"
+msgstr ""
 
+# from: GTK 3
 msgid "Quit"
-msgstr "Τερματισμός"
+msgstr "Έξοδος"
 
 msgid "This program"
-msgstr "Αυτό το πρόγραμμα"
+msgstr ""
 
 msgid "No colour"
-msgstr "Χωρίς χρώμα"
+msgstr ""
 
+# from: Gnumeric
 msgid "Style"
 msgstr "Στυλ"
 
+# from: GTK 3
 msgid "Size"
 msgstr "Μέγεθος"
 
+# from: GNOME Shell
 msgid "New Window"
-msgstr "Νέο παράθυρο"
+msgstr "Νέο Παράθυρο"
 
 msgid "New EmuCon Window"
-msgstr "Νέο παράθυρο EmuCon"
+msgstr ""
 
+# from: GTK 3
 msgid "Close"
 msgstr "Κλείσιμο"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
 msgid "Connected to the network"
-msgstr "Συνδεδεμένο στο δίκτυο"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Χωρίς σύνδεση σε δίκτυο"
+msgstr ""
 
 msgid "wired"
-msgstr "ενσύρματο"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
 msgid "not connected"
-msgstr "χωρίς σύνδεση"
+msgstr ""
 
 msgid "no address"
-msgstr "χωρίς διεύθυνση"
+msgstr ""
 
 msgid "signal"
-msgstr "σήμα"
+msgstr ""
 
+# from: Debian Installer
 msgid "Gateway:"
-msgstr "Πύλη:"
+msgstr "Πύλη δικτύου:"
 
 msgid "Name servers:"
-msgstr "Διακομιστές ονομάτων:"
+msgstr ""
 
 msgid "am"
-msgstr "π.μ."
+msgstr ""
 
 msgid "pm"
-msgstr "μ.μ."
+msgstr ""
 
+# from: GTK 3
 msgid "Volume"
-msgstr "Ένταση"
+msgstr "Ένταση ήχου"
 
+# from: GNOME Settings
 msgid "Mute"
 msgstr "Σίγαση"
 
 msgid "No sound device"
-msgstr "Καμία συσκευή ήχου"
+msgstr ""

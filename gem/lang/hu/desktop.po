@@ -1,4 +1,4 @@
-# GemX (C9b5c) -- the desktop domain in Hungarian: the Desktop's strings (first the bare-metal edition's), translated.
+# GemX -- the desktop domain in Hungarian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -6,887 +6,990 @@ msgstr ""
 "Language: hu\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# from: GTK 3
 msgid "Desktop"
 msgstr "Asztal"
 
 msgid "Console"
-msgstr "Konzol"
+msgstr ""
 
+# from: GTK 3
 msgid "Trash"
-msgstr "Lomtár"
+msgstr "Kuka"
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d elem"
-msgstr[1] " %d elem"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][Nincs több ablak: előbb|zárjon be egyet.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Egy mappa nem helyezhető|önmagába.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Ott már van egy ilyen|nevű elem.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][Nem sikerült oda áthelyezni|vagy másolni.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "%s telepítése?"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "%s cseréje erre a verzióra?"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Remove %s?"
-msgstr "%s eltávolítása?"
+msgstr "Eltávolítja ezt: „%s”?"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Mégse"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Eltávolítás"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "Telepítés"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Alkalmazásokat csak magán|a gépen lehet telepíteni|és eltávolítani.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][Az alkalmazás egy mappa:|fájl nem telepíthető.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][Az alkalmazás mappája|tartalmazza a programját,|amely a mappa nevét viseli|(NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][Nem sikerült telepíteni.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][%.30s eltávolítása?|Beállításai és fájljai a|C:\\USER\\APPS\\ mappában|megmaradnak, hacsak nem|távolít el mindent.][Mégse|Eltávolítás|Mindent]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][Nem sikerült eltávolítani.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][A Lomtár üres.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Kiüríti a Lomtárt?|Benne %d elem törlődik.][Mégse|Törlés]"
-msgstr[1] "[2][Kiüríti a Lomtárt?|Benne %d elem törlődik.][Mégse|Törlés]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Egy Atari ST GEM-program|a GEM68 alatt fut, amely egy|későbbi verzióban érkezik.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][A programot nem sikerült|elindítani.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][A konzolablakot nem|sikerült elindítani.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Egyik alkalmazás sem nyitja|meg ezt a dokumentumot.][ OK ]"
+msgstr ""
 
+# from: Geany
 msgid "Appearance"
 msgstr "Megjelenés"
 
+# from: GTK 3
 msgid "Theme"
 msgstr "Téma"
 
 msgid "Light or dark"
-msgstr "Világos vagy sötét"
+msgstr ""
 
+# from: Gnumeric
 msgid "Light"
-msgstr "Világos"
+msgstr "Könnyű"
 
+# from: GNOME Settings
 msgid "Dark"
 msgstr "Sötét"
 
+# from: GTK 3
 msgid "OK"
 msgstr "OK"
 
+# from: GTK 3
 msgid "Default"
 msgstr "Alapértelmezett"
 
+# from: GTK 3
 msgid "Blue"
 msgstr "Kék"
 
+# from: GNOME Settings
 msgid "Teal"
-msgstr "Kékeszöld"
+msgstr "Récezöld"
 
+# from: GTK 3
 msgid "Green"
 msgstr "Zöld"
 
+# from: GTK 3
 msgid "Yellow"
 msgstr "Sárga"
 
+# from: GTK 3
 msgid "Orange"
 msgstr "Narancs"
 
+# from: GTK 3
 msgid "Red"
-msgstr "Piros"
+msgstr "Vörös"
 
+# from: GNOME Settings
 msgid "Pink"
 msgstr "Rózsaszín"
 
+# from: GTK 3
 msgid "Purple"
 msgstr "Lila"
 
+# from: GNOME Settings
 msgid "Slate"
-msgstr "Palaszürke"
+msgstr "Palakék"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Kiemelőszín"
+msgstr "Ékezet"
 
+# from: GTK 3
 msgid "Greek"
 msgstr "Görög"
 
+# from: LibreOffice
 msgid "Russian"
 msgstr "Orosz"
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
+# from: Geany
 msgid "Turkish"
 msgstr "Török"
 
+# from: LibreOffice
 msgid "Number:"
 msgstr "Szám:"
 
 msgid "Money:"
-msgstr "Pénz:"
+msgstr ""
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Dátum és idő:"
 
 msgid "Its address by DHCP, when it starts."
-msgstr "A címét DHCP-n kapja, induláskor."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "A részleteket egy későbbi verzió mutatja."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "32 bites szín"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "Ahogy a GEM ASSIGN.SYS fájlja megadja"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Még nincs kész: a hangkiszolgáló egy későbbi verzióban érkezik."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Még nincs kész: a nyomtatás egy későbbi verzióban érkezik."
+msgstr ""
 
+# from: GTK 3
 msgid "Network"
 msgstr "Hálózat"
 
+# from: Gnumeric
 msgid "Screen"
 msgstr "Képernyő"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Hang"
 
+# from: Gnumeric
 msgid "Locale"
-msgstr "Terület és nyelv"
+msgstr "Területi beállítás"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Billentyűzet"
 
+# from: GNOME Settings
 msgid "Printers"
-msgstr "Nyomtatók"
+msgstr "Nyom­tatók"
 
+# from: Thunderbird
 msgid "Connection"
 msgstr "Kapcsolat"
 
 msgid "The machine's name"
-msgstr "A gép neve"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Set"
-msgstr "Beállít"
+msgstr "Beállítás"
 
+# from: GTK 3
 msgid "Now"
-msgstr "Most"
+msgstr "Azonnal"
 
 msgid "At GEM's next start"
-msgstr "A GEM következő indításakor"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "A firmware képpuffere, a GemX GEM-képernyője."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "A GEMVDI.PRG állítja be, amikor a GEM újraindul."
+msgstr ""
 
 msgid "The sound server"
-msgstr "A hangkiszolgáló"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "A téma, világos vagy sötét, és a kiemelőszín."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Megjelenés…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Nyelv és terület"
+msgstr ""
 
+# from: Gnumeric
 msgid "Formats"
 msgstr "Formátumok"
 
 msgid "The Atari ST programs' character set"
-msgstr "Az Atari ST programok karakterkészlete"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "Az ezután indított programok ezeket használják."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Billentyűzetek"
+msgstr ""
 
+# from: Gnumeric
 msgid "Add…"
 msgstr "Hozzáadás…"
 
 msgid "The one chosen is in force, for every program."
-msgstr "A kiválasztott azonnal érvényes, minden programban."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Shift: a következő billentyűzet."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Próbálja ki:"
+msgstr ""
 
+# from: GTK 3
 msgid "Close"
 msgstr "Bezárás"
 
+# from: Geany
 msgid "Settings"
 msgstr "Beállítások"
 
+# from: GTK 3
 msgid "File"
 msgstr "Fájl"
 
+# from: Geany
 msgid "View"
 msgstr "Nézet"
 
+# from: Geany
 msgid "Options"
-msgstr "Opciók"
+msgstr "Beállítások"
 
 msgid "Information…"
-msgstr "Információ…"
+msgstr ""
 
+# from: GTK 3
 msgid "Open"
 msgstr "Megnyitás"
 
 msgid "Info/Rename…"
-msgstr "Infó/átnevezés…"
+msgstr ""
 
 msgid "New Folder…"
-msgstr "Új mappa…"
+msgstr ""
 
+# from: Xfce libxfce4ui
 msgid "Close window"
 msgstr "Ablak bezárása"
 
+# from: Gnumeric
 msgid "Format…"
 msgstr "Formázás…"
 
 msgid "To Output"
-msgstr "Ugrás a kimenetre"
+msgstr ""
 
+# from: GTK 3
 msgid "Quit"
 msgstr "Kilépés"
 
 msgid "Show contents"
-msgstr "Tartalom megjelenítése"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Lomtár ürítése"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Megjelenítés ikonként"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Megjelenítés szövegként"
+msgstr ""
 
+# from: Geany
 msgid "Sort by Name"
-msgstr "Rendezés név szerint"
+msgstr "Rendezés név alapján"
 
 msgid "Sort by Date"
-msgstr "Rendezés dátum szerint"
+msgstr ""
 
 msgid "Sort by Size"
-msgstr "Rendezés méret szerint"
+msgstr ""
 
 msgid "Sort by Type"
-msgstr "Rendezés típus szerint"
+msgstr ""
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Beállítások…"
 
 msgid "Print queue…"
-msgstr "Nyomtatási sor…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Parancsok bevitele"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|a GEM Asztal||GemX és GEM, 64 bites,|a Raspberry Pi számára][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][Nincs megjeleníthető kimenet:|nincs nyitott konzol.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Kilép az Asztalból?|Minden program leáll.][Kilépés|Mégse]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Előbb jelöljön ki egy fájlt|vagy mappát.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][A meghajtók és a Lomtár|neve nem módosítható.][ OK ]"
+msgstr ""
 
+# from: GTK 3
 msgid "Type:"
 msgstr "Típus:"
 
+# from: GTK 3
 msgid "Application"
 msgstr "Alkalmazás"
 
+# from: Xfce exo
 msgid "Folder"
 msgstr "Mappa"
 
+# from: GTK 3
 msgid "Program"
 msgstr "Program"
 
 msgid "In:"
-msgstr "Hely:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "%d elemet tartalmaz"
-msgstr[1] "%d elemet tartalmaz"
+msgstr[0] ""
+msgstr[1] ""
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Méret:"
 
+# from: GNOME Settings
 msgid "bytes"
 msgstr "bájt"
 
+# from: Geany
 msgid "Changed:"
-msgstr "Módosítva:"
+msgstr "Változtatva:"
 
 msgid "Info/Rename"
-msgstr "Infó/átnevezés"
+msgstr ""
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Név:"
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Ez nem érvényes fájlnév.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][Nem sikerült átnevezni.][ OK ]"
+msgstr ""
 
+# from: Xfce Thunar
 msgid "New Folder"
 msgstr "Új mappa"
 
 msgid "Name of the new folder:"
-msgstr "Az új mappa neve:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Ez nem érvényes mappanév.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][Nem sikerült létrehozni|a mappát.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "Névjegy…"
+msgstr ""
 
+# from: Gnumeric
 msgid "Search…"
 msgstr "Keresés…"
 
 msgid "New folder…"
-msgstr "Új mappa…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Mappa bezárása"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Ablak bezárása"
+msgstr ""
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
-msgstr "Ablakváltás"
+msgstr "Ablakok közti lépkedés"
 
 msgid "Select all items"
-msgstr "Összes kijelölése"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Fájl maszk beállítás"
+msgstr ""
 
+# from: LibreOffice
 msgid "Delete…"
 msgstr "Törlés…"
 
 msgid "Shut down"
-msgstr "Leállítás"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Ikonként mutat"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Szövegként mutat"
+msgstr ""
 
+# from: Thunderbird
 msgid "Sort by name"
-msgstr "Rendezés: Név"
+msgstr "Rendezés név szerint"
 
 msgid "Sort by type"
-msgstr "Rendezés: Típus"
+msgstr ""
 
+# from: Thunderbird
 msgid "Sort by size"
-msgstr "Rendezés: Méret"
+msgstr "Rendezés méret szerint"
 
+# from: Thunderbird
 msgid "Sort by date"
-msgstr "Rendezés: Dátum"
+msgstr "Rendezés dátum szerint"
 
 msgid "No sort"
-msgstr "Nincs rendezés"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Átméretezés"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Háttér beállítása…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Ikon telepítése…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Program telepítése…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Eszköz telepítése.."
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Ikon eltávolítása…"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Beállítások…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Asztal beállítása…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Képernyő beállítása…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr ".INF fájl olvasása…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Asztal mentése…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Másolás megerősítése:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Törlés megerősítése:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Felülírás megerősítése:"
+msgstr ""
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Igen"
 
+# from: GTK 3
 msgid "No"
 msgstr "Nem"
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "A fájlok neve (a * és a ? bármit helyettesít):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][Nincs %.40s nevű fájl|itt: %.40s.][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Előbb nyisson meg egy|mappaablakot.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "A megjelenített fájlok (a * és a ? bármit helyettesít):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Leállítás?|Minden program bezárul,|majd a Pi újraindul.][Mégse|Leállítás]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][Átmásol %d elemet?][Mégse|Másolás]"
-msgstr[1] "[2][Átmásol %d elemet?][Mégse|Másolás]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][Áthelyez %d elemet|ide: Lomtár?][Mégse|Törlés]"
-msgstr[1] "[2][Áthelyez %d elemet|ide: Lomtár?][Mégse|Törlés]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][%.30s már létezik itt.|Lecseréli?][Kihagyás|Csere]"
+msgstr ""
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Nyomtató"
 
+# from: Xfce Thunar
 msgid "Icon:"
 msgstr "Ikon:"
 
+# from: GNOME Shell
 msgid "Window"
 msgstr "Ablak"
 
+# from: Gnumeric
 msgid "Auto"
-msgstr "Auto"
+msgstr "Automatikus"
 
+# from: Gnumeric
 msgid "Normal"
 msgstr "Normál"
 
 msgid "Boot status:"
-msgstr "Indítás:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Mappa:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Paraméter:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Útvonal"
+msgstr ""
 
+# from: LibreOffice
 msgid "File name"
 msgstr "Fájlnév"
 
 msgid "Arguments: ___________"
-msgstr "Paraméterek: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Dokumentum típusa: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Telepítés, mint: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Merevlemez"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Hajlékonylemez"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Cserélhető lemez"
+msgstr ""
 
+# from: GTK 3
 msgid "Document"
 msgstr "Dokumentum"
 
 msgid "RAM disk"
-msgstr "RAM-lemez"
+msgstr ""
 
+# from: GTK 3
 msgid "System"
 msgstr "Rendszer"
 
+# from: GTK 3
 msgid "CD-ROM"
 msgstr "CD-ROM"
 
 msgid "Icon label:"
-msgstr "Ikon felirata:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Fájlok neve:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Alapértelmezett megjelenítő"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][A nyomtatás egy későbbi|verzióban érkezik.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Előbb válasszon ki|egy programot.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Előbb válasszon ki|egy ikont.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][Az asztal nem menthető.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][A fájl nem olvasható.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][%.30s már nem létezik.|Eltávolítja az ikonját?][Mégse|Eltávolítás]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (alapértelmezett)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Még nincs: keress egyet, vagy írd be lent a címét."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "A sor: %d feladat"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "A sor: üres"
+msgstr ""
 
+# from: Firefox
 msgid "Make default"
-msgstr "Alapértelmezett"
+msgstr "Beállítás alapértelmezettként"
 
+# from: GNOME Settings
 msgid "Test page"
 msgstr "Tesztoldal"
 
+# from: Geany
 msgid "Find…"
 msgstr "Keresés…"
 
+# from: LibreOffice
 msgid "Address:"
 msgstr "Cím:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Hozzáadás"
 
 msgid "Nine printers already."
-msgstr "Már kilenc nyomtató van."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Hozzáadva %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "Tesztoldal a sorban: %.60s."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "Egy nyomtató sem válaszolt a hálózaton."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Írj be egy címet: ipp://host/ipp/print, socket://host"
+msgstr ""
 
+# from: GTK 3
 msgid "Job"
 msgstr "Feladat"
 
+# from: GTK 3
 msgid "State"
 msgstr "Állapot"
 
+# from: GTK 3
 msgid "Pages"
 msgstr "Oldalak"
 
 msgid "printing"
-msgstr "nyomtat"
+msgstr ""
 
 msgid "held"
-msgstr "visszatartva"
+msgstr ""
 
 msgid "failed"
-msgstr "sikertelen"
+msgstr ""
 
 msgid "queued"
-msgstr "sorban"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Nincs mit nyomtatni."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "Ezek után további feladatok várnak."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "Feladat törlése"
+msgstr ""
 
+# from: Xfce Thunar
 msgid "Retry"
 msgstr "Újra"
 
 msgid "Print queue"
-msgstr "Nyomtatási sor"
+msgstr ""
 
 msgid "channels"
-msgstr "csatorna"
+msgstr ""
 
+# from: LibreOffice
 msgid "of"
-msgstr "/"
+msgstr "értéke:"
 
 msgid "streams playing"
-msgstr "folyam szól"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "Fut: a SOUND.PRG keveri a programok hangját."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Nem fut: az első hangot lejátszó program indítja el."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Kimenet: a fejhallgató-csatlakozó."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Kimenet: nincs (itt nincs fejhallgató-csatlakozó)."
+msgstr ""
 
 # a script opened: shown, edited or run
+# from: Gnumeric
 msgid "Show"
 msgstr "Megjelenítés"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "Szerkesztés"
 
+# from: Geany
 msgid "Run"
 msgstr "Futtatás"
 
+# from: GTK 3
 msgid "Previous"
 msgstr "Előző"
 
+# from: GTK 3
 msgid "Next"
 msgstr "Következő"
 
+# from: Geany
 msgid "Page %d of %d"
 msgstr "%d. oldal / %d"
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Héjszkript: megjelenítés, szerkesztés vagy futtatás?"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Kötegfájl: megjelenítés, szerkesztés vagy futtatás?"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][A(z) %s nincs telepítve:|ez futtatja ezt a szkriptet.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][A Notepad nincs|telepítve.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Egy program saját mappába|kerül: C:\\APPS\\%.30s.|Telepíti alkalmazásként?][Mégse|Telepítés]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][%.30s már telepítve van.|Lecseréli?][Mégse|Csere]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][C:\\APPS\\%.30s|telepítve.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][%.30s nem alkalmazás:|az egy NAME.gbx mappa a|NAME.PRG fájllal, egy mappa|vele, vagy egy program.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][%.30s egy alkalmazás.|Telepíti az Alkalmazásokba,|vagy megnyitja ott, ahol van?][Mégse|Megnyitás|Telepítés]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][%.30s nem lehet|egy alkalmazás neve.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][%.30s nem telepíthető|ide: C:\\APPS.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s nincs aláírva:|semmi sem mondja meg, ki készítette,|sem azt, hogy olyan, amilyennek készült.|Mégis telepíti?][Mégse|Telepítés]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][%.30s olyan kulccsal van|aláírva, amelyben ez a gép|nem bízik. Mégis telepíti?][Mégse|Telepítés]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][%.30s nem egyezik az|aláírásával: aláírás után|megváltoztatták. Nincs|telepítve.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][%.30s újabb GemX-et|igényel: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX ver. π (%s),|%s. kiadás||A GEM asztal, 64 bites,|a Raspberry Pi 3-hoz][ OK |Köszönet]"
+msgstr ""
 
+# from: GTK 3
 msgid "Credits"
 msgstr "Köszönet"
 
 msgid "Keep in Dock"
-msgstr "Megtartás a Dockban"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Eltávolítás a Dockból"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Asztal színe"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "A téma alapértelmezése"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "Tompa ST-zöld"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Palakék"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Acélszürke"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Éjkék"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "Klasszikus ST-zöld"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "%s verzió, %s revízió"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "A GEM asztal, 64 bites, NetBSD-n"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Távoli bejelentkezés (SSH)"
+msgstr ""
 
+# from: GNOME Settings
 msgid "On"
 msgstr "Be"
 
+# from: GNOME Settings
 msgid "Off"
 msgstr "Ki"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Időzóna"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "A gépé, mindenkinek: egy rendszergazda jelszava szükséges."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "a gép időzónájának módosításához"
+msgstr ""
 
+# from: GNOME Settings
 msgid "More…"
-msgstr "Több…"
+msgstr "Tovább…"
 
 msgid "Compress"
-msgstr "Tömörítés"
+msgstr ""
 
+# from: GTK 3
 msgid "Archive"
 msgstr "Archívum"
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Először jelöljön ki fájlokat|vagy mappákat egy ablakban.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][Nincs archiváló (bsdtar)|ezen a gépen.][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][Az archívum nem készült el.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Kódlapok"
+msgstr ""
 
 msgid "United States"
-msgstr "Egyesült Államok"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "Nyugat-Európa"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Közép-Európa"
+msgstr ""
 
+# from: GTK 3
 msgid "Arabic"
 msgstr "Arab"
 
 msgid "Text and file names: UTF-8"
-msgstr "Szövegek és fájlnevek: UTF-8"
+msgstr ""
 
+# from: Geany
 msgid "Baltic"
 msgstr "Balti"
 
 msgid "South Europe"
-msgstr "Dél-Európa"
+msgstr ""
 
+# from: GTK 3
 msgid "Cyrillic"
 msgstr "Cirill"
 
+# from: LibreOffice
 msgid "Icelandic"
 msgstr "Izlandi"
 
+# from: GTK 3
 msgid "Hebrew"
 msgstr "Héber"
 
+# from: LibreOffice
 msgid "Ukrainian"
 msgstr "Ukrán"
 
+# from: LibreOffice
 msgid "Belarusian"
 msgstr "Belarusz"
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (ehhez a nyelvhez nincs Atari-készlet)"
+msgstr ""

@@ -1,4 +1,4 @@
-# GemX (C9b4c) -- the aes domain in Czech: the AES's strings, translated (first for the bare-metal edition).
+# GemX -- the aes domain in Czech: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,199 +7,223 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "This file was not found."
-msgstr "Tento soubor nebyl|nalezen."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Tato složka nebyla|nalezena."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Je otevřeno příliš mnoho|souborů."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Soubor nelze zapsat|ani otevřít."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Na to není dost|paměti."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Prostředí je chybné."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Toto není program, který|tento systém spustí."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Taková jednotka neexistuje."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Aktuální složku nelze|odstranit."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Další soubory nejsou."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "V GEMDOSu došlo|k chybě."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(chyba GEMDOSu %d)][Zrušit]"
+msgstr ""
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Zrušit"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Budiž"
 
+# from: Geany
 msgid "Directory:"
-msgstr "Složka:"
+msgstr "Adresář:"
 
 msgid "Selection:"
-msgstr "Výběr:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Vyberte soubor"
+msgstr ""
 
+# from: GTK 3
 msgid "Font"
-msgstr "Písmo"
+msgstr "Font"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Nastavit"
 
+# from: Xfce Settings
 msgid "Fonts"
 msgstr "Písma"
 
 msgid "Printer:"
-msgstr "Tiskárna:"
+msgstr ""
 
+# from: Gnumeric
 msgid "File:"
 msgstr "Soubor:"
 
+# from: Firefox
 msgid "Choose..."
-msgstr "Vybrat..."
+msgstr "Vybrat jazyky..."
 
+# from: GTK 3
 msgid "Pages:"
-msgstr "Stránky:"
+msgstr "Strany:"
 
+# from: Gnumeric
 msgid "All"
 msgstr "Vše"
 
+# from: Gnumeric
 msgid "From"
 msgstr "Od"
 
 msgid "to"
-msgstr "do"
+msgstr ""
 
+# from: GTK 3
 msgid "Copies:"
 msgstr "Kopie:"
 
 msgid "Paper:"
-msgstr "Papír:"
+msgstr ""
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "Orientace:"
 
+# from: GTK 3
 msgid "Portrait"
 msgstr "Na výšku"
 
+# from: GTK 3
 msgid "Landscape"
 msgstr "Na šířku"
 
 msgid "Colour:"
-msgstr "Barva:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Barevně"
+msgstr ""
 
 msgid "Grey"
-msgstr "Šedá"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Kvalita:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Strany:"
+msgstr ""
 
 msgid "One side"
-msgstr "Jednostranně"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Oboustranně, delší okraj"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Oboustranně, kratší okraj"
+msgstr ""
 
+# from: GTK 3
 msgid "Print"
 msgstr "Tisk"
 
 msgid "Page setup"
-msgstr "Vzhled stránky"
+msgstr ""
 
 msgid "PDF file"
-msgstr "Soubor PDF"
+msgstr ""
 
 msgid "No printer"
-msgstr "Žádná tiskárna"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Tisk do souboru PDF"
+msgstr ""
 
+# from: GTK 3
 msgid "Calculator"
 msgstr "Kalkulačka"
 
+# from: GTK 3
 msgid " Calculator "
 msgstr " Kalkulačka "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "O programu %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Konzole"
+msgstr ""
 
+# from: GTK 3
 msgid "File"
 msgstr "Soubor"
 
+# from: GNOME libadwaita
 msgid "Exit"
-msgstr "Konec"
+msgstr "Ukončit"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
 msgid "Connected to the network"
-msgstr "Připojeno k síti"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Nepřipojeno k síti"
+msgstr ""
 
 msgid "wired"
-msgstr "kabel"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
 msgid "not connected"
-msgstr "nepřipojeno"
+msgstr ""
 
 msgid "no address"
-msgstr "bez adresy"
+msgstr ""
 
 msgid "signal"
-msgstr "signál"
+msgstr ""
 
+# from: Debian Installer
 msgid "Gateway:"
 msgstr "Brána:"
 
 msgid "Name servers:"
-msgstr "Jmenné servery:"
+msgstr ""
 
 msgid "am"
-msgstr "dop."
+msgstr ""
 
 msgid "pm"
-msgstr "odp."
+msgstr ""
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Hlasitost"
 
+# from: GNOME Settings
 msgid "Mute"
-msgstr "Ztlumit"
+msgstr "Ztišit"
 
 msgid "No sound device"
-msgstr "Žádné zvukové zařízení"
+msgstr ""

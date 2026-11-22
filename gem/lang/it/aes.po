@@ -1,4 +1,4 @@
-# GemX (C9b4c) -- the aes domain in Italian: the AES's strings, translated (first for the bare-metal edition).
+# GemX -- the aes domain in Italian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,199 +7,223 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "This file was not found."
-msgstr "Questo file non è stato|trovato."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Questa cartella non è|stata trovata."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Troppi file aperti."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Il file non può essere|scritto o raggiunto."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Memoria insufficiente|per questa operazione."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "L'ambiente non è valido."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Questo non è un programma|eseguibile da questo sistema."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Questa unità non esiste."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "La cartella attuale|non può essere rimossa."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Non ci sono altri file."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "Si è verificato un errore|in GEMDOS."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(errore GEMDOS %d)][Annulla]"
+msgstr ""
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Annulla"
 
+# from: GTK 3
 msgid "OK"
 msgstr "OK"
 
+# from: Geany
 msgid "Directory:"
-msgstr "Cartella:"
+msgstr "Directory:"
 
 msgid "Selection:"
-msgstr "Selezione:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Scegli un file"
+msgstr ""
 
+# from: GTK 3
 msgid "Font"
-msgstr "Carattere"
+msgstr "Tipo di carattere"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Imposta"
 
+# from: Xfce Settings
 msgid "Fonts"
 msgstr "Caratteri"
 
 msgid "Printer:"
-msgstr "Stampante:"
+msgstr ""
 
+# from: Gnumeric
 msgid "File:"
 msgstr "File:"
 
+# from: Firefox
 msgid "Choose..."
 msgstr "Scegli..."
 
+# from: GTK 3
 msgid "Pages:"
 msgstr "Pagine:"
 
+# from: Gnumeric
 msgid "All"
-msgstr "Tutte"
+msgstr "Tutto"
 
+# from: GNOME Settings
 msgid "From"
-msgstr "Da"
+msgstr "Dalle"
 
 msgid "to"
-msgstr "a"
+msgstr ""
 
+# from: GTK 3
 msgid "Copies:"
 msgstr "Copie:"
 
 msgid "Paper:"
-msgstr "Carta:"
+msgstr ""
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "Orientamento:"
 
+# from: GTK 3
 msgid "Portrait"
 msgstr "Verticale"
 
+# from: GTK 3
 msgid "Landscape"
 msgstr "Orizzontale"
 
 msgid "Colour:"
-msgstr "Colore:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Colore"
+msgstr ""
 
 msgid "Grey"
-msgstr "Grigi"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Qualità:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Lati:"
+msgstr ""
 
 msgid "One side"
-msgstr "Un lato"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Fronte-retro, lato lungo"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Fronte-retro, lato corto"
+msgstr ""
 
+# from: GTK 3
 msgid "Print"
 msgstr "Stampa"
 
 msgid "Page setup"
-msgstr "Imposta pagina"
+msgstr ""
 
 msgid "PDF file"
-msgstr "File PDF"
+msgstr ""
 
 msgid "No printer"
-msgstr "Nessuna stampante"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Stampa su file PDF"
+msgstr ""
 
+# from: GTK 3
 msgid "Calculator"
 msgstr "Calcolatrice"
 
+# from: GTK 3
 msgid " Calculator "
 msgstr " Calcolatrice "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "Informazioni su %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Console"
+msgstr ""
 
+# from: GTK 3
 msgid "File"
 msgstr "File"
 
+# from: GNOME libadwaita
 msgid "Exit"
 msgstr "Esci"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
 msgid "Connected to the network"
-msgstr "Connesso alla rete"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Non connesso a una rete"
+msgstr ""
 
 msgid "wired"
-msgstr "cablata"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
 msgid "not connected"
-msgstr "non connessa"
+msgstr ""
 
 msgid "no address"
-msgstr "nessun indirizzo"
+msgstr ""
 
 msgid "signal"
-msgstr "segnale"
+msgstr ""
 
+# from: Debian Installer
 msgid "Gateway:"
 msgstr "Gateway:"
 
 msgid "Name servers:"
-msgstr "Server dei nomi:"
+msgstr ""
 
 msgid "am"
-msgstr "AM"
+msgstr ""
 
 msgid "pm"
-msgstr "PM"
+msgstr ""
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Volume"
 
+# from: GNOME Settings
 msgid "Mute"
-msgstr "Muto"
+msgstr "Silenzia"
 
 msgid "No sound device"
-msgstr "Nessun dispositivo audio"
+msgstr ""

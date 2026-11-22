@@ -1,4 +1,4 @@
-# GemX (C9b5c) -- the desktop domain in Greek: the Desktop's strings (first the bare-metal edition's), translated.
+# GemX -- the desktop domain in Greek: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -6,929 +6,1040 @@ msgstr ""
 "Language: el\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# from: GTK 3
 msgid "Desktop"
 msgstr "Επιφάνεια εργασίας"
 
 msgid "Console"
-msgstr "Κονσόλα"
+msgstr ""
 
+# from: GTK 3
 msgid "Calendar"
 msgstr "Ημερολόγιο"
 
+# from: GTK 3
 msgid "Contacts"
 msgstr "Επαφές"
 
+# from: GNOME Shell
 msgid "Reminders"
 msgstr "Υπενθυμίσεις"
 
+# from: LibreOffice
 msgid "Notes"
 msgstr "Σημειώσεις"
 
+# from: GTK 3
 msgid "Preview"
 msgstr "Προεπισκόπηση"
 
 msgid "Activity"
-msgstr "Δραστηριότητα"
+msgstr ""
 
+# from: LibreOffice
 msgid "Screenshot"
 msgstr "Στιγμιότυπο"
 
+# from: LibreOffice
 msgid "Archives"
 msgstr "Αρχειοθήκες"
 
 msgid "Movies"
-msgstr "Ταινίες"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Music"
 msgstr "Μουσική"
 
+# from: GTK 3
 msgid "Trash"
-msgstr "Κάδος"
+msgstr "Απορρίμματα"
 
 msgid " %d item"
 msgid_plural " %d items"
-msgstr[0] " %d στοιχείο"
-msgstr[1] " %d στοιχεία"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][No more windows: close one|first.][ OK ]"
-msgstr "[1][Δεν υπάρχουν άλλα|παράθυρα: κλείστε ένα|πρώτα.][ OK ]"
+msgstr ""
 
 msgid "[1][A folder cannot be put|into itself.][ OK ]"
-msgstr "[1][Ένας φάκελος δεν μπαίνει|μέσα στον εαυτό του.][ OK ]"
+msgstr ""
 
 msgid "[1][There is already an item|of that name there.][ OK ]"
-msgstr "[1][Υπάρχει ήδη στοιχείο|με αυτό το όνομα εκεί.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be moved|or copied there.][ OK ]"
-msgstr "[1][Δεν ήταν δυνατή η|μετακίνηση ή η αντιγραφή|εκεί.][ OK ]"
+msgstr ""
 
 msgid "Install %s?"
-msgstr "Εγκατάσταση του %s;"
+msgstr ""
 
 msgid "Replace %s with this version?"
-msgstr "Αντικατάσταση του %s με αυτή την έκδοση;"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Remove %s?"
-msgstr "Αφαίρεση του %s;"
+msgstr "Αφαίρεση «%s»;"
 
+# from: GTK 3
 msgid "Cancel"
-msgstr "Άκυρο"
+msgstr "Ακύρωση"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Αφαίρεση"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "Εγκατάσταση"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
-msgstr "[1][Οι εφαρμογές|εγκαθίστανται και|αφαιρούνται μόνο στο|ίδιο το μηχάνημα.][ OK ]"
+msgstr ""
 
 msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
-msgstr "[1][Μια εφαρμογή είναι|φάκελος: ένα αρχείο|δεν εγκαθίσταται.][ OK ]"
+msgstr ""
 
 msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
-msgstr "[1][Ο φάκελος μιας εφαρμογής|περιέχει το πρόγραμμά της,|με το όνομα του φακέλου|(NAME\\NAME.PRG).][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be installed.][ OK ]"
-msgstr "[1][Δεν ήταν δυνατή|η εγκατάσταση.][ OK ]"
+msgstr ""
 
 msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
-msgstr "[2][Αφαίρεση του %.30s;|Οι ρυθμίσεις και αρχεία|του στο C:\\USER\\APPS\\|μένουν, εκτός αν|τα αφαιρέσετε όλα.][Άκυρο|Αφαίρεση|Όλα]"
+msgstr ""
 
 msgid "[1][It could not be removed.][ OK ]"
-msgstr "[1][Δεν ήταν δυνατή|η αφαίρεση.][ OK ]"
+msgstr ""
 
 msgid "[1][The trash is empty.][ OK ]"
-msgstr "[1][Ο κάδος είναι άδειος.][ OK ]"
+msgstr ""
 
 msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
 msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
-msgstr[0] "[2][Άδειασμα του κάδου;|Το %d στοιχείο του θα|διαγραφεί.][Άκυρο|Διαγραφή]"
-msgstr[1] "[2][Άδειασμα του κάδου;|Τα %d στοιχεία του θα|διαγραφούν.][Άκυρο|Διαγραφή]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
-msgstr "[1][Ένα πρόγραμμα GEM του Atari|ST τρέχει στο GEM68, που|έρχεται σε επόμενη έκδοση.][ OK ]"
+msgstr ""
 
 msgid "[1][The program could not|be started.][ OK ]"
-msgstr "[1][Το πρόγραμμα δεν|ξεκίνησε.][ OK ]"
+msgstr ""
 
 msgid "[1][The console window could|not be started.][ OK ]"
-msgstr "[1][Το παράθυρο κονσόλας|δεν ξεκίνησε.][ OK ]"
+msgstr ""
 
 msgid "[1][No application opens|this document.][ OK ]"
-msgstr "[1][Καμία εφαρμογή δεν|ανοίγει αυτό το έγγραφο.][ OK ]"
+msgstr ""
 
+# from: Geany
 msgid "Appearance"
 msgstr "Εμφάνιση"
 
+# from: Xfce Settings
 msgid "Theme"
 msgstr "Θέμα"
 
 msgid "Light or dark"
-msgstr "Φωτεινό ή σκοτεινό"
+msgstr ""
 
+# from: Gnumeric
 msgid "Light"
-msgstr "Φωτεινό"
+msgstr "Ελαφρό"
 
+# from: GNOME Settings
 msgid "Dark"
-msgstr "Σκοτεινό"
+msgstr "Σκούρο"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Εντάξει"
 
+# from: GTK 3
 msgid "Default"
-msgstr "Του θέματος"
+msgstr "Προεπιλεγμένο"
 
+# from: Gnumeric
 msgid "Blue"
 msgstr "Μπλε"
 
+# from: GNOME Settings
 msgid "Teal"
-msgstr "Κυανό"
+msgstr "Γαλαζοπράσινο"
 
+# from: GTK 3
 msgid "Green"
 msgstr "Πράσινο"
 
+# from: GTK 3
 msgid "Yellow"
 msgstr "Κίτρινο"
 
+# from: GTK 3
 msgid "Orange"
 msgstr "Πορτοκαλί"
 
+# from: GTK 3
 msgid "Red"
 msgstr "Κόκκινο"
 
+# from: GNOME Settings
 msgid "Pink"
 msgstr "Ροζ"
 
+# from: GTK 3
 msgid "Purple"
 msgstr "Μωβ"
 
+# from: GNOME Settings
 msgid "Slate"
-msgstr "Γκρι"
+msgstr "Σκούρο γκρι"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Χρώμα έμφασης"
+msgstr "Τόνος"
 
+# from: GTK 3
 msgid "Greek"
 msgstr "Ελληνικά"
 
+# from: LibreOffice
 msgid "Russian"
-msgstr "Ρωσικά"
+msgstr "Ρώσικα"
 
 msgid "Latin 2"
-msgstr "Latin 2"
+msgstr ""
 
+# from: Geany
 msgid "Turkish"
-msgstr "Τουρκικά"
+msgstr "Τουρκική"
 
+# from: LibreOffice
 msgid "Number:"
 msgstr "Αριθμός:"
 
 msgid "Money:"
-msgstr "Χρήματα:"
+msgstr ""
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Ημερομηνία και ώρα:"
 
 msgid "Its address by DHCP, when it starts."
-msgstr "Η διεύθυνσή του μέσω DHCP, κατά την εκκίνηση."
+msgstr ""
 
 msgid "Its details are shown in a later version."
-msgstr "Οι λεπτομέρειες θα φαίνονται σε επόμενη έκδοση."
+msgstr ""
 
 msgid "32-bit colour"
-msgstr "χρώμα 32 bit"
+msgstr ""
 
 msgid "As GEM's ASSIGN.SYS says"
-msgstr "Όπως ορίζει το ASSIGN.SYS του GEM"
+msgstr ""
 
 msgid "Not there yet: the sound server comes in a later version."
-msgstr "Όχι ακόμη: ο διακομιστής ήχου έρχεται σε επόμενη έκδοση."
+msgstr ""
 
 msgid "Not there yet: printing comes in a later version."
-msgstr "Όχι ακόμη: η εκτύπωση έρχεται σε επόμενη έκδοση."
+msgstr ""
 
+# from: GTK 3
 msgid "Network"
 msgstr "Δίκτυο"
 
+# from: Gnumeric
 msgid "Screen"
 msgstr "Οθόνη"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Ήχος"
 
+# from: Gnumeric
 msgid "Locale"
-msgstr "Τοπικές ρυθμίσεις"
+msgstr "Τοπικά"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Πληκτρολόγιο"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Εκτυπωτές"
 
+# from: Thunderbird
 msgid "Connection"
 msgstr "Σύνδεση"
 
 msgid "The machine's name"
-msgstr "Το όνομα του μηχανήματος"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Ορισμός"
 
+# from: GTK 3
 msgid "Now"
 msgstr "Τώρα"
 
 msgid "At GEM's next start"
-msgstr "Στην επόμενη εκκίνηση του GEM"
+msgstr ""
 
 msgid "The firmware's framebuffer, GemX's GEM screen."
-msgstr "Η μνήμη οθόνης του υλικολογισμικού, η οθόνη GEM του GemX."
+msgstr ""
 
 msgid "GEMVDI.PRG sets it when GEM starts again."
-msgstr "Το GEMVDI.PRG το ορίζει όταν ξεκινήσει ξανά το GEM."
+msgstr ""
 
 msgid "The sound server"
-msgstr "Ο διακομιστής ήχου"
+msgstr ""
 
 msgid "The theme, light or dark, and the accent."
-msgstr "Το θέμα, φωτεινό ή σκοτεινό, και το χρώμα έμφασης."
+msgstr ""
 
 msgid "Appearance…"
-msgstr "Εμφάνιση…"
+msgstr ""
 
 msgid "Language and region"
-msgstr "Γλώσσα και περιοχή"
+msgstr ""
 
+# from: Gnumeric
 msgid "Formats"
-msgstr "Μορφές"
+msgstr "Μορφοποιήσεις"
 
 msgid "The Atari ST programs' character set"
-msgstr "Το σύνολο χαρακτήρων των προγραμμάτων Atari ST"
+msgstr ""
 
 msgid "Programs started from now on use these."
-msgstr "Τα προγράμματα που ξεκινούν από τώρα τις χρησιμοποιούν."
+msgstr ""
 
 msgid "Keyboards"
-msgstr "Πληκτρολόγια"
+msgstr ""
 
+# from: Gnumeric
 msgid "Add…"
 msgstr "Προσθήκη…"
 
 msgid "The one chosen is in force, for every program."
-msgstr "Αυτό που επιλέγεται ισχύει αμέσως, για κάθε πρόγραμμα."
+msgstr ""
 
 msgid "Ctrl+Shift: the next keyboard."
-msgstr "Ctrl+Shift: το επόμενο πληκτρολόγιο."
+msgstr ""
 
 msgid "Try it:"
-msgstr "Δοκιμάστε:"
+msgstr ""
 
+# from: GTK 3
 msgid "Close"
 msgstr "Κλείσιμο"
 
+# from: Geany
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
+# from: GTK 3
 msgid "File"
 msgstr "Αρχείο"
 
+# from: Geany
 msgid "View"
 msgstr "Προβολή"
 
+# from: Geany
 msgid "Options"
 msgstr "Επιλογές"
 
 msgid "Information…"
-msgstr "Πληροφορίες…"
+msgstr ""
 
+# from: GTK 3
 msgid "Open"
 msgstr "Άνοιγμα"
 
 msgid "Info/Rename…"
-msgstr "Πληροφορίες/Μετονομασία…"
+msgstr ""
 
 msgid "New Folder…"
-msgstr "Νέος φάκελος…"
+msgstr ""
 
+# from: Xfce libxfce4ui
 msgid "Close window"
 msgstr "Κλείσιμο παραθύρου"
 
+# from: Gnumeric
 msgid "Format…"
 msgstr "Μορφοποίηση…"
 
 msgid "To Output"
-msgstr "Στην έξοδο"
+msgstr ""
 
+# from: GTK 3
 msgid "Quit"
 msgstr "Έξοδος"
 
 msgid "Show contents"
-msgstr "Εμφάνιση περιεχομένων"
+msgstr ""
 
 msgid "Empty trash"
-msgstr "Άδειασμα κάδου"
+msgstr ""
 
 msgid "Show as Icons"
-msgstr "Εμφάνιση ως εικονίδια"
+msgstr ""
 
 msgid "Show as Text"
-msgstr "Εμφάνιση ως κείμενο"
+msgstr ""
 
+# from: Geany
 msgid "Sort by Name"
 msgstr "Ταξινόμηση κατά όνομα"
 
 msgid "Sort by Date"
-msgstr "Ταξινόμηση κατά ημερομηνία"
+msgstr ""
 
 msgid "Sort by Size"
-msgstr "Ταξινόμηση κατά μέγεθος"
+msgstr ""
 
 msgid "Sort by Type"
-msgstr "Ταξινόμηση κατά τύπο"
+msgstr ""
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Ρυθμίσεις…"
 
 msgid "Print queue…"
-msgstr "Ουρά εκτύπωσης…"
+msgstr ""
 
 msgid "Enter Commands"
-msgstr "Εισαγωγή εντολών"
+msgstr ""
 
 msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
-msgstr "[0][GemX|το GEM Desktop||GemX και GEM 64-bit|για το Raspberry Pi][ OK ]"
+msgstr ""
 
 msgid "[1][There is no output to show:|no console is open.][ OK ]"
-msgstr "[1][Δεν υπάρχει έξοδος:|κανένα τερματικό δεν είναι ανοιχτό.][ OK ]"
+msgstr ""
 
 msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
-msgstr "[2][Έξοδος από την επιφάνεια εργασίας;|Όλα τα προγράμματα τερματίζονται.][Έξοδος|Άκυρο]"
+msgstr ""
 
 msgid "[1][Select a file or a folder|first.][ OK ]"
-msgstr "[1][Επιλέξτε πρώτα ένα αρχείο|ή φάκελο.][ OK ]"
+msgstr ""
 
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
-msgstr "[0][Οι μονάδες και ο κάδος|δεν έχουν όνομα προς αλλαγή.][ OK ]"
+msgstr ""
 
+# from: GTK 3
 msgid "Type:"
 msgstr "Τύπος:"
 
+# from: GTK 3
 msgid "Application"
 msgstr "Εφαρμογή"
 
+# from: Xfce exo
 msgid "Folder"
 msgstr "Φάκελος"
 
+# from: GTK 3
 msgid "Program"
 msgstr "Πρόγραμμα"
 
 msgid "In:"
-msgstr "Σε:"
+msgstr ""
 
 msgid "Holds %d item"
 msgid_plural "Holds %d items"
-msgstr[0] "Περιέχει %d στοιχείο"
-msgstr[1] "Περιέχει %d στοιχεία"
+msgstr[0] ""
+msgstr[1] ""
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Μέγεθος:"
 
+# from: GNOME Settings
 msgid "bytes"
-msgstr "byte"
+msgstr "bytes"
 
+# from: Geany
 msgid "Changed:"
-msgstr "Τροποποιήθηκε:"
+msgstr "Αλλαγμένο:"
 
 msgid "Info/Rename"
-msgstr "Πληροφορίες/Μετονομασία"
+msgstr ""
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Όνομα:"
 
 msgid "[1][That is not a name a file|can have.][ OK ]"
-msgstr "[1][Αυτό δεν είναι έγκυρο|όνομα αρχείου.][ OK ]"
+msgstr ""
 
 msgid "[1][It could not be renamed.][ OK ]"
-msgstr "[1][Δεν ήταν δυνατή η|μετονομασία.][ OK ]"
+msgstr ""
 
+# from: Xfce Thunar
 msgid "New Folder"
 msgstr "Νέος φάκελος"
 
 msgid "Name of the new folder:"
-msgstr "Όνομα του νέου φακέλου:"
+msgstr ""
 
 msgid "[1][That is not a name a folder|can have.][ OK ]"
-msgstr "[1][Αυτό δεν είναι έγκυρο|όνομα φακέλου.][ OK ]"
+msgstr ""
 
 msgid "[1][The folder could not be made.][ OK ]"
-msgstr "[1][Δεν ήταν δυνατή η|δημιουργία του φακέλου.][ OK ]"
+msgstr ""
 
 msgid "Desktop info…"
-msgstr "Πληροφορίες Επιφάνειας εργασίας…"
+msgstr ""
 
+# from: Gnumeric
 msgid "Search…"
-msgstr "Αναζήτηση…"
+msgstr "­Αναζήτηση…"
 
 msgid "New folder…"
-msgstr "Νέος φάκελος…"
+msgstr ""
 
 msgid "Close folder"
-msgstr "Κλείσιμο φακέλου"
+msgstr ""
 
 msgid "Close top window"
-msgstr "Κλείσιμο παραθύρου"
+msgstr ""
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
-msgstr "Επόμενο παράθυρο"
+msgstr "Εναλλαγή παραθύρων"
 
 msgid "Select all items"
-msgstr "Επιλογή όλων"
+msgstr ""
 
 msgid "Set file mask…"
-msgstr "Ορισμός μάσκας αρχείου…"
+msgstr ""
 
+# from: LibreOffice
 msgid "Delete…"
 msgstr "Διαγραφή…"
 
 msgid "Shut down"
-msgstr "Τερματισμός"
+msgstr ""
 
 msgid "Show as icons"
-msgstr "Εμφάνιση ως εικονίδια"
+msgstr ""
 
 msgid "Show as text"
-msgstr "Εμφάνιση ως κείμενο"
+msgstr ""
 
+# from: Thunderbird
 msgid "Sort by name"
 msgstr "Ταξινόμηση κατά όνομα"
 
 msgid "Sort by type"
-msgstr "Ταξινόμηση κατά τύπο"
+msgstr ""
 
+# from: Thunderbird
 msgid "Sort by size"
 msgstr "Ταξινόμηση κατά μέγεθος"
 
+# from: Thunderbird
 msgid "Sort by date"
 msgstr "Ταξινόμηση κατά ημερομηνία"
 
 msgid "No sort"
-msgstr "Χωρίς ταξινόμηση"
+msgstr ""
 
 msgid "Size to fit"
-msgstr "Αυτόματο μέγεθος"
+msgstr ""
 
 msgid "Set background…"
-msgstr "Ορισμός φόντου…"
+msgstr ""
 
 msgid "Install icon…"
-msgstr "Εγκατάσταση εικονιδίου…"
+msgstr ""
 
 msgid "Install application…"
-msgstr "Εγκατάσταση εφαρμογής…"
+msgstr ""
 
 msgid "Install devices"
-msgstr "Εγκατάσταση συσκευών"
+msgstr ""
 
 msgid "Remove desktop icon"
-msgstr "Διαγραφή εικονιδίου"
+msgstr ""
 
 msgid "Set preferences…"
-msgstr "Προτιμήσεις…"
+msgstr ""
 
 msgid "Desktop configuration…"
-msgstr "Διαμόρφωση επιφάνειας εργασίας…"
+msgstr ""
 
 msgid "Change resolution…"
-msgstr "Αλλαγή ανάλυσης…"
+msgstr ""
 
 msgid "Read .INF file…"
-msgstr "Ανάγνωση αρχείου .INF…"
+msgstr ""
 
 msgid "Save desktop…"
-msgstr "Αποθήκευση επιφάνειας εργασίας…"
+msgstr ""
 
 msgid "Confirm copies:"
-msgstr "Επιβεβαίωση αντιγραφών:"
+msgstr ""
 
 msgid "Confirm deletes:"
-msgstr "Επιβεβαίωση διαγραφών:"
+msgstr ""
 
 msgid "Confirm overwrites:"
-msgstr "Επιβεβαίωση αντικαταστάσεων:"
+msgstr ""
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Ναι"
 
+# from: GTK 3
 msgid "No"
 msgstr "Όχι"
 
 msgid "Find the files named (* and ? stand for any):"
-msgstr "Τα ονόματα των αρχείων (τα * και ? σημαίνουν οτιδήποτε):"
+msgstr ""
 
 msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
-msgstr "[1][Κανένα αρχείο δεν λέγεται|%.40s στο %.40s.][ OK ]"
+msgstr ""
 
 msgid "[1][Open a folder's window|first.][ OK ]"
-msgstr "[1][Ανοίξτε πρώτα το παράθυρο|ενός φακέλου.][ OK ]"
+msgstr ""
 
 msgid "Show the files named (* and ? stand for any):"
-msgstr "Τα αρχεία που φαίνονται (τα * και ? σημαίνουν οτιδήποτε):"
+msgstr ""
 
 msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
-msgstr "[2][Τερματισμός;|Όλα τα προγράμματα κλείνουν|και το Pi ξεκινά ξανά.][Άκυρο|Τερματισμός]"
+msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"
 msgid_plural "[2][Copy %d items?][Cancel|Copy]"
-msgstr[0] "[2][Αντιγραφή %d στοιχείου;][Άκυρο|Αντιγραφή]"
-msgstr[1] "[2][Αντιγραφή %d στοιχείων;][Άκυρο|Αντιγραφή]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][Put %d item in the trash?][Cancel|Delete]"
 msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
-msgstr[0] "[2][Να μπει %d στοιχείο|στον κάδο;][Άκυρο|Διαγραφή]"
-msgstr[1] "[2][Να μπουν %d στοιχεία|στον κάδο;][Άκυρο|Διαγραφή]"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
-msgstr "[2][Το %.30s υπάρχει ήδη.|Αντικατάσταση;][Παράλειψη|Αντικατάσταση]"
+msgstr ""
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Εκτυπωτής"
 
+# from: Xfce Thunar
 msgid "Icon:"
 msgstr "Εικονίδιο:"
 
+# from: GNOME Shell
 msgid "Window"
 msgstr "Παράθυρο"
 
+# from: Gnumeric
 msgid "Auto"
-msgstr "Αυτόματη"
+msgstr "Αυτόματα"
 
+# from: Gnumeric
 msgid "Normal"
 msgstr "Κανονική"
 
 msgid "Boot status:"
-msgstr "Εκκίνηση:"
+msgstr ""
 
 msgid "Default dir:"
-msgstr "Κατάλογος:"
+msgstr ""
 
 msgid "Parameter:"
-msgstr "Παράμετρος:"
+msgstr ""
 
 msgid "Full path"
-msgstr "Διαδρομή"
+msgstr ""
 
+# from: LibreOffice
 msgid "File name"
-msgstr "Αρχείο"
+msgstr "Όνομα αρχείου"
 
 msgid "Arguments: ___________"
-msgstr "Παράμετροι: ___________"
+msgstr ""
 
 msgid "Document type: ___"
-msgstr "Τύπος εγγράφου: ___"
+msgstr ""
 
 msgid "Install as: F__"
-msgstr "Εγκατάσταση ως: F__"
+msgstr ""
 
 msgid "Hard disk"
-msgstr "Σκληρός δίσκος"
+msgstr ""
 
 msgid "Floppy disk"
-msgstr "Δισκέτα"
+msgstr ""
 
 msgid "Removable disk"
-msgstr "Αφαιρούμενος δίσκος"
+msgstr ""
 
+# from: GTK 3
 msgid "Document"
 msgstr "Έγγραφο"
 
 msgid "RAM disk"
-msgstr "Δίσκος RAM"
+msgstr ""
 
+# from: GNOME Settings
 msgid "System"
 msgstr "Σύστημα"
 
+# from: GTK 3
 msgid "CD-ROM"
 msgstr "CD-ROM"
 
 msgid "Icon label:"
-msgstr "Όνομα εικονιδίου:"
+msgstr ""
 
 msgid "Files named:"
-msgstr "Αρχεία με όνομα:"
+msgstr ""
 
 msgid "Default viewer"
-msgstr "Προεπιλεγμένο πρόγραμμα προβολής"
+msgstr ""
 
 msgid "[1][Printing comes in a later|version.][ OK ]"
-msgstr "[1][Η εκτύπωση έρχεται σε|επόμενη έκδοση.][ OK ]"
+msgstr ""
 
 msgid "[1][Select a program first.][ OK ]"
-msgstr "[1][Επιλέξτε πρώτα ένα|πρόγραμμα.][ OK ]"
+msgstr ""
 
 msgid "[1][Select an icon first.][ OK ]"
-msgstr "[1][Επιλέξτε πρώτα ένα|εικονίδιο.][ OK ]"
+msgstr ""
 
 msgid "[1][The desktop could not|be saved.][ OK ]"
-msgstr "[1][Η επιφάνεια εργασίας δεν|αποθηκεύτηκε.][ OK ]"
+msgstr ""
 
 msgid "[1][That file could not be read.][ OK ]"
-msgstr "[1][Το αρχείο δεν μπόρεσε|να διαβαστεί.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
-msgstr "[2][Το %.30s δεν υπάρχει πια.|Αφαίρεση του εικονιδίου;][Άκυρο|Αφαίρεση]"
+msgstr ""
 
 # C9f3, C9f2: the Printers page, the print queue, the Sound page
 msgid " (default)"
-msgstr " (προεπιλογή)"
+msgstr ""
 
 msgid "None yet: find one, or type its address below."
-msgstr "Κανένας ακόμη: βρείτε έναν ή γράψτε τη διεύθυνση."
+msgstr ""
 
 msgid "The queue: %d jobs"
-msgstr "Η ουρά: %d εργασίες"
+msgstr ""
 
 msgid "The queue: empty"
-msgstr "Η ουρά: κενή"
+msgstr ""
 
+# from: Firefox
 msgid "Make default"
-msgstr "Προεπιλογή"
+msgstr "Ορισμός ως προεπιλογή"
 
+# from: GNOME Settings
 msgid "Test page"
 msgstr "Δοκιμαστική σελίδα"
 
+# from: Geany
 msgid "Find…"
-msgstr "Εύρεση…"
+msgstr "Αναζήτηση…"
 
+# from: LibreOffice
 msgid "Address:"
 msgstr "Διεύθυνση:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Προσθήκη"
 
 msgid "Nine printers already."
-msgstr "Υπάρχουν ήδη εννέα εκτυπωτές."
+msgstr ""
 
 msgid "Added %.40s: %.60s"
-msgstr "Προστέθηκε ο %.40s: %.60s"
+msgstr ""
 
 msgid "A test page queued for %.60s."
-msgstr "Δοκιμαστική σελίδα στην ουρά για τον %.60s."
+msgstr ""
 
 msgid "No printers answered on the network."
-msgstr "Κανένας εκτυπωτής δεν απάντησε στο δίκτυο."
+msgstr ""
 
 msgid "Type an address: ipp://host/ipp/print, socket://host"
-msgstr "Γράψτε μια διεύθυνση: ipp://host/ipp/print, socket://host"
+msgstr ""
 
+# from: GTK 3
 msgid "Job"
-msgstr "Εργασία"
+msgstr "Εκτύπωση"
 
+# from: GTK 3
 msgid "State"
 msgstr "Κατάσταση"
 
+# from: GTK 3
 msgid "Pages"
 msgstr "Σελίδες"
 
 msgid "printing"
-msgstr "εκτυπώνεται"
+msgstr ""
 
 msgid "held"
-msgstr "σε αναμονή"
+msgstr ""
 
 msgid "failed"
-msgstr "απέτυχε"
+msgstr ""
 
 msgid "queued"
-msgstr "στην ουρά"
+msgstr ""
 
 msgid "Nothing to print."
-msgstr "Τίποτα για εκτύπωση."
+msgstr ""
 
 msgid "More jobs wait after these."
-msgstr "Περισσότερες εργασίες περιμένουν μετά από αυτές."
+msgstr ""
 
 msgid "Cancel job"
-msgstr "Ακύρωση εργασίας"
+msgstr ""
 
+# from: Xfce Thunar
 msgid "Retry"
-msgstr "Ξανά"
+msgstr "Προσπάθεια ξανά"
 
 msgid "Print queue"
-msgstr "Ουρά εκτύπωσης"
+msgstr ""
 
 msgid "channels"
-msgstr "κανάλια"
+msgstr ""
 
+# from: LibreOffice
 msgid "of"
-msgstr "από"
+msgstr "του"
 
 msgid "streams playing"
-msgstr "ροές παίζουν"
+msgstr ""
 
 msgid "Running: SOUND.PRG mixes the programs' sound."
-msgstr "Σε λειτουργία: το SOUND.PRG μιξάρει τον ήχο των προγραμμάτων."
+msgstr ""
 
 msgid "Not running: the first program that plays sound starts it."
-msgstr "Δεν τρέχει: το ξεκινά το πρώτο πρόγραμμα που παίζει ήχο."
+msgstr ""
 
 msgid "Output: the headphone jack."
-msgstr "Έξοδος: η υποδοχή ακουστικών."
+msgstr ""
 
 msgid "Output: none (no headphone jack here)."
-msgstr "Έξοδος: καμία (δεν υπάρχει υποδοχή ακουστικών εδώ)."
+msgstr ""
 
 # a script opened: shown, edited or run
+# from: Gnumeric
 msgid "Show"
-msgstr "Προβολή"
+msgstr "Εμφάνιση"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "Επεξεργασία"
 
+# from: Geany
 msgid "Run"
 msgstr "Εκτέλεση"
 
+# from: GTK 3
 msgid "Previous"
-msgstr "Προηγούμενη"
+msgstr "Προηγούμενο"
 
+# from: GTK 3
 msgid "Next"
-msgstr "Επόμενη"
+msgstr "Επόμενο"
 
+# from: Geany
 msgid "Page %d of %d"
 msgstr "Σελίδα %d από %d"
 
 msgid "A shell script: show it, edit it or run it?"
-msgstr "Σενάριο κελύφους: προβολή, επεξεργασία ή εκτέλεση;"
+msgstr ""
 
 msgid "A batch file: show it, edit it or run it?"
-msgstr "Αρχείο δέσμης: προβολή, επεξεργασία ή εκτέλεση;"
+msgstr ""
 
 msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
-msgstr "[1][Το %s δεν είναι εγκατεστημένο:|αυτό εκτελεί το σενάριο.][ OK ]"
+msgstr ""
 
 msgid "[1][Notepad is not|installed.][ OK ]"
-msgstr "[1][Το Notepad δεν είναι|εγκατεστημένο.][ OK ]"
+msgstr ""
 
 # installing applications in C:\APPS (2026-10-24)
 msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Ένα πρόγραμμα μπαίνει σε δικό|του φάκελο: C:\\APPS\\%.30s.|Εγκατάσταση ως εφαρμογή;][Άκυρο|Εγκατάσταση]"
+msgstr ""
 
 msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
-msgstr "[2][Το %.30s είναι ήδη|εγκατεστημένο. Αντικατάσταση;][Άκυρο|Αντικατάσταση]"
+msgstr ""
 
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
-msgstr "[1][Το C:\\APPS\\%.30s|εγκαταστάθηκε.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
-msgstr "[1][Το %.30s δεν είναι εφαρμογή:|εφαρμογή είναι ένας φάκελος|NAME.gbx με το NAME.PRG, ένας|φάκελος με αυτό, ή ένα πρόγραμμα.][ OK ]"
+msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
-msgstr "[2][Το %.30s είναι εφαρμογή.|Εγκατάσταση στις Εφαρμογές,|ή άνοιγμα εκεί που βρίσκεται;][Άκυρο|Άνοιγμα|Εγκατάσταση]"
+msgstr ""
 
 msgid "[1][%.30s cannot be|an application's name.][ OK ]"
-msgstr "[1][Το %.30s δεν μπορεί να είναι|όνομα εφαρμογής.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
-msgstr "[1][Το %.30s δεν μπόρεσε να|εγκατασταθεί στο C:\\APPS.][ OK ]"
+msgstr ""
 
 msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
-msgstr "[3][Το %.30s δεν είναι υπογεγραμμένο:|τίποτα δεν λέει ποιος το έφτιαξε,|ούτε ότι είναι όπως το έφτιαξε.|Εγκατάσταση παρ' όλα αυτά;][Άκυρο|Εγκατάσταση]"
+msgstr ""
 
 msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
-msgstr "[3][Το %.30s έχει υπογραφεί με κλειδί|που αυτός ο υπολογιστής|δεν εμπιστεύεται.|Εγκατάσταση παρ' όλα αυτά;][Άκυρο|Εγκατάσταση]"
+msgstr ""
 
 msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
-msgstr "[3][Το %.30s δεν ταιριάζει με|την υπογραφή του: άλλαξε|μετά την υπογραφή. Δεν|εγκαταστάθηκε.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
-msgstr "[1][Το %.30s χρειάζεται νεότερο|GemX: %.10s.][ OK ]"
+msgstr ""
 
 # Desk > About: the version and the credits
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
-msgstr "[0][GemX έκδ. π (%s),|αναθεώρηση %s||Η επιφάνεια εργασίας GEM, 64 bit,|για το Raspberry Pi 3][ OK |Ευχαριστίες]"
+msgstr ""
 
+# from: GTK 3
 msgid "Credits"
-msgstr "Ευχαριστίες"
+msgstr "Μνεία"
 
 msgid "Keep in Dock"
-msgstr "Διατήρηση στο Dock"
+msgstr ""
 
 msgid "Remove from Dock"
-msgstr "Αφαίρεση από το Dock"
+msgstr ""
 
 msgid "[2][A program goes in a folder of|its own: /Applications/%.30s.|Install it as an application?][Cancel|Install]"
-msgstr "[2][Ένα πρόγραμμα μπαίνει σε δικό|του φάκελο: /Applications/%.30s.|Να εγκατασταθεί ως εφαρμογή;][Άκυρο|Εγκατάσταση]"
+msgstr ""
 
 msgid "[1][/Applications/%.30s|is installed.][ OK ]"
-msgstr "[1][Το /Applications/%.30s|εγκαταστάθηκε.][ OK ]"
+msgstr ""
 
 msgid "[1][%.30s could not be|installed in /Applications.][ OK ]"
-msgstr "[1][Το %.30s δεν μπόρεσε|να εγκατασταθεί στο /Applications.][ OK ]"
+msgstr ""
 
 msgid "Text size"
-msgstr "Μέγεθος κειμένου"
+msgstr ""
 
 msgid "Desktop colour"
-msgstr "Χρώμα επιφάνειας εργασίας"
+msgstr ""
 
 msgid "Theme's default"
-msgstr "Προεπιλογή του θέματος"
+msgstr ""
 
 msgid "Muted ST green"
-msgstr "Απαλό πράσινο ST"
+msgstr ""
 
 msgid "Slate blue"
-msgstr "Μπλε σχιστόλιθου"
+msgstr ""
 
 msgid "Steel grey"
-msgstr "Γκρι ατσαλιού"
+msgstr ""
 
 msgid "Midnight navy"
-msgstr "Μπλε του μεσονυχτίου"
+msgstr ""
 
 msgid "Classic ST green"
-msgstr "Κλασικό πράσινο ST"
+msgstr ""
 
 msgid "Version %s, revision %s"
-msgstr "Έκδοση %s, αναθεώρηση %s"
+msgstr ""
 
 msgid "The GEM Desktop, 64-bit, on NetBSD"
-msgstr "Η επιφάνεια εργασίας GEM, 64 bit, στο NetBSD"
+msgstr ""
 
 msgid "Remote login (SSH)"
-msgstr "Απομακρυσμένη σύνδεση (SSH)"
+msgstr ""
 
+# from: GNOME Settings
 msgid "On"
-msgstr "Ενεργή"
+msgstr "Ενεργό"
 
+# from: GNOME Settings
 msgid "Off"
-msgstr "Ανενεργή"
+msgstr "Ανενεργό"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
-msgstr "Ζώνη ώρας"
+msgstr ""
 
 msgid "The machine's, for everyone: an admin's password is asked."
-msgstr "Του μηχανήματος, για όλους: ζητείται ο κωδικός ενός διαχειριστή."
+msgstr ""
 
 msgid "to change the machine's time zone"
-msgstr "για να αλλάξει η ζώνη ώρας του μηχανήματος"
+msgstr ""
 
+# from: GNOME Settings
 msgid "More…"
 msgstr "Περισσότερα…"
 
 msgid "Compress"
-msgstr "Συμπίεση"
+msgstr ""
 
+# from: GTK 3
 msgid "Archive"
-msgstr "Αρχείο"
+msgstr "Αρχειοθήκη"
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
-msgstr "[1][Επιλέξτε πρώτα αρχεία|ή φακέλους σε ένα παράθυρο.][ OK ]"
+msgstr ""
 
 msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
-msgstr "[1][Δεν υπάρχει πρόγραμμα|αρχειοθέτησης (bsdtar).][ OK ]"
+msgstr ""
 
 msgid "[1][The archive was not made.][ OK ]"
-msgstr "[1][Το αρχείο δεν δημιουργήθηκε.][ OK ]"
+msgstr ""
 
 msgid "Code pages"
-msgstr "Κωδικοσελίδες"
+msgstr ""
 
 msgid "United States"
-msgstr "Ηνωμένες Πολιτείες"
+msgstr ""
 
 msgid "Western Europe"
-msgstr "Δυτική Ευρώπη"
+msgstr ""
 
 msgid "Central Europe"
-msgstr "Κεντρική Ευρώπη"
+msgstr ""
 
+# from: GTK 3
 msgid "Arabic"
 msgstr "Αραβικά"
 
 msgid "Text and file names: UTF-8"
-msgstr "Κείμενα και ονόματα αρχείων: UTF-8"
+msgstr ""
 
+# from: Geany
 msgid "Baltic"
-msgstr "Βαλτικά"
+msgstr "Βαλτική"
 
 msgid "South Europe"
-msgstr "Νότια Ευρώπη"
+msgstr ""
 
+# from: GTK 3
 msgid "Cyrillic"
 msgstr "Κυριλλικά"
 
+# from: LibreOffice
 msgid "Icelandic"
 msgstr "Ισλανδικά"
 
+# from: GTK 3
 msgid "Hebrew"
 msgstr "Εβραϊκά"
 
+# from: LibreOffice
 msgid "Ukrainian"
 msgstr "Ουκρανικά"
 
+# from: LibreOffice
 msgid "Belarusian"
-msgstr "Λευκορωσικά"
+msgstr "Λευκορώσικα"
 
 msgid "Atari ST (no Atari set for this language)"
-msgstr "Atari ST (δεν υπάρχει σύνολο Atari για αυτή τη γλώσσα)"
+msgstr ""

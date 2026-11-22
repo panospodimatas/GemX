@@ -1,4 +1,4 @@
-# GemX (C9b4c) -- the aes domain in Russian: the AES's strings, translated (first for the bare-metal edition).
+# GemX -- the aes domain in Russian: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,199 +7,223 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "This file was not found."
-msgstr "Этот файл не найден."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Эта папка не найдена."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Открыто слишком много|файлов."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Файл нельзя записать|или открыть."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Для этого не хватает|памяти."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Окружение неверно."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Это не программа, которую|запускает эта система."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Такого диска нет."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Текущую папку нельзя|удалить."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Больше нет файлов."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "Произошла ошибка|в GEMDOS."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(ошибка GEMDOS %d)][Отмена]"
+msgstr ""
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Отмена"
 
+# from: GTK 3
 msgid "OK"
 msgstr "OK"
 
+# from: Geany
 msgid "Directory:"
-msgstr "Папка:"
+msgstr "Каталог:"
 
 msgid "Selection:"
-msgstr "Выбор:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Выберите файл"
+msgstr ""
 
+# from: GTK 3
 msgid "Font"
 msgstr "Шрифт"
 
+# from: GNOME Settings
 msgid "Set"
-msgstr "Задать"
+msgstr "Установить"
 
+# from: Xfce Settings
 msgid "Fonts"
 msgstr "Шрифты"
 
 msgid "Printer:"
-msgstr "Принтер:"
+msgstr ""
 
+# from: Gnumeric
 msgid "File:"
 msgstr "Файл:"
 
+# from: Firefox
 msgid "Choose..."
 msgstr "Выбрать..."
 
+# from: GTK 3
 msgid "Pages:"
 msgstr "Страницы:"
 
+# from: Gnumeric
 msgid "All"
 msgstr "Все"
 
+# from: Gnumeric
 msgid "From"
 msgstr "С"
 
 msgid "to"
-msgstr "по"
+msgstr ""
 
+# from: GTK 3
 msgid "Copies:"
-msgstr "Копии:"
+msgstr "Копий:"
 
 msgid "Paper:"
-msgstr "Бумага:"
+msgstr ""
 
+# from: GTK 3
 msgid "Orientation:"
-msgstr "Ориентация:"
+msgstr "Положение:"
 
+# from: GTK 3
 msgid "Portrait"
-msgstr "Книжная"
+msgstr "Портретное"
 
+# from: GTK 3
 msgid "Landscape"
-msgstr "Альбомная"
+msgstr "Ландшафтное"
 
 msgid "Colour:"
-msgstr "Цвет:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Цветная"
+msgstr ""
 
 msgid "Grey"
-msgstr "Оттенки серого"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Качество:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Стороны:"
+msgstr ""
 
 msgid "One side"
-msgstr "Одна сторона"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Обе, по длинному краю"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Обе, по короткому краю"
+msgstr ""
 
+# from: GTK 3
 msgid "Print"
 msgstr "Печать"
 
 msgid "Page setup"
-msgstr "Параметры страницы"
+msgstr ""
 
 msgid "PDF file"
-msgstr "Файл PDF"
+msgstr ""
 
 msgid "No printer"
-msgstr "Нет принтера"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Печать в файл PDF"
+msgstr ""
 
+# from: GTK 3
 msgid "Calculator"
 msgstr "Калькулятор"
 
+# from: GTK 3
 msgid " Calculator "
 msgstr " Калькулятор "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "О программе %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Консоль"
+msgstr ""
 
+# from: GTK 3
 msgid "File"
 msgstr "Файл"
 
+# from: GNOME libadwaita
 msgid "Exit"
-msgstr "Выход"
+msgstr "Выйти"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
 msgid "Connected to the network"
-msgstr "Подключено к сети"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Нет подключения к сети"
+msgstr ""
 
 msgid "wired"
-msgstr "проводная"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
 msgid "not connected"
-msgstr "не подключено"
+msgstr ""
 
 msgid "no address"
-msgstr "нет адреса"
+msgstr ""
 
 msgid "signal"
-msgstr "сигнал"
+msgstr ""
 
+# from: Debian Installer
 msgid "Gateway:"
 msgstr "Шлюз:"
 
 msgid "Name servers:"
-msgstr "DNS-серверы:"
+msgstr ""
 
 msgid "am"
-msgstr "AM"
+msgstr ""
 
 msgid "pm"
-msgstr "PM"
+msgstr ""
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Громкость"
 
+# from: GNOME Settings
 msgid "Mute"
-msgstr "Без звука"
+msgstr "Отключить звук"
 
 msgid "No sound device"
-msgstr "Нет звукового устройства"
+msgstr ""

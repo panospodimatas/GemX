@@ -1,4 +1,4 @@
-# GemX (C9b4c) -- the aes domain in Finnish: the AES's strings, translated (first for the bare-metal edition).
+# GemX -- the aes domain in Finnish: the free desktops' translators' words (# from:), the rest English
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""
@@ -7,199 +7,221 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "This file was not found."
-msgstr "Tiedostoa ei löytynyt."
+msgstr ""
 
 msgid "This folder was not found."
-msgstr "Kansiota ei löytynyt."
+msgstr ""
 
 msgid "Too many files are open."
-msgstr "Liian monta tiedostoa|on auki."
+msgstr ""
 
 msgid "The file may not be|written or reached."
-msgstr "Tiedostoon ei voi|kirjoittaa tai päästä."
+msgstr ""
 
 msgid "There is not enough|memory for this."
-msgstr "Muistia ei ole|tarpeeksi tähän."
+msgstr ""
 
 msgid "The environment is wrong."
-msgstr "Ympäristö on virheellinen."
+msgstr ""
 
 msgid "This is not a program|this system can run."
-msgstr "Tämä ei ole ohjelma, jota|tämä järjestelmä ajaa."
+msgstr ""
 
 msgid "There is no such drive."
-msgstr "Tällaista asemaa ei ole."
+msgstr ""
 
 msgid "The current folder|cannot be removed."
-msgstr "Nykyistä kansiota|ei voi poistaa."
+msgstr ""
 
 msgid "There are no more files."
-msgstr "Tiedostoja ei ole enempää."
+msgstr ""
 
 msgid "An error happened|in GEMDOS."
-msgstr "GEMDOSissa tapahtui|virhe."
+msgstr ""
 
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
-msgstr "[1][%s|(GEMDOS-virhe %d)][Peru]"
+msgstr ""
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Peru"
 
+# from: GTK 3
 msgid "OK"
 msgstr "OK"
 
+# from: Geany
 msgid "Directory:"
 msgstr "Kansio:"
 
 msgid "Selection:"
-msgstr "Valinta:"
+msgstr ""
 
 msgid "Select a file"
-msgstr "Valitse tiedosto"
+msgstr ""
 
+# from: GTK 3
 msgid "Font"
-msgstr "Kirjasin"
+msgstr "Fontti"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Aseta"
 
+# from: Xfce Settings
 msgid "Fonts"
-msgstr "Kirjasimet"
+msgstr "Fontit"
 
 msgid "Printer:"
-msgstr "Tulostin:"
+msgstr ""
 
+# from: Gnumeric
 msgid "File:"
 msgstr "Tiedosto:"
 
+# from: Firefox
 msgid "Choose..."
 msgstr "Valitse..."
 
+# from: GTK 3
 msgid "Pages:"
 msgstr "Sivut:"
 
+# from: Gnumeric
 msgid "All"
 msgstr "Kaikki"
 
+# from: Gnumeric
 msgid "From"
-msgstr "Sivusta"
+msgstr "Mistä"
 
 msgid "to"
-msgstr "sivuun"
+msgstr ""
 
+# from: GTK 3
 msgid "Copies:"
-msgstr "Kopiot:"
+msgstr "Kopioita:"
 
 msgid "Paper:"
-msgstr "Paperi:"
+msgstr ""
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "Suunta:"
 
+# from: GTK 3
 msgid "Portrait"
 msgstr "Pysty"
 
+# from: GTK 3
 msgid "Landscape"
 msgstr "Vaaka"
 
 msgid "Colour:"
-msgstr "Väri:"
+msgstr ""
 
 msgid "Colour"
-msgstr "Väri"
+msgstr ""
 
 msgid "Grey"
-msgstr "Harmaa"
+msgstr ""
 
 msgid "Quality:"
-msgstr "Laatu:"
+msgstr ""
 
 msgid "Sides:"
-msgstr "Puolet:"
+msgstr ""
 
 msgid "One side"
-msgstr "Yksipuolinen"
+msgstr ""
 
 msgid "Both, long edge"
-msgstr "Kaksipuolinen, pitkä reuna"
+msgstr ""
 
 msgid "Both, short edge"
-msgstr "Kaksipuolinen, lyhyt reuna"
+msgstr ""
 
+# from: GTK 3
 msgid "Print"
 msgstr "Tulosta"
 
 msgid "Page setup"
-msgstr "Sivun asetukset"
+msgstr ""
 
 msgid "PDF file"
-msgstr "PDF-tiedosto"
+msgstr ""
 
 msgid "No printer"
-msgstr "Ei tulostinta"
+msgstr ""
 
 msgid "Print to a PDF file"
-msgstr "Tulosta PDF-tiedostoon"
+msgstr ""
 
 msgid "Calculator"
-msgstr "Laskin"
+msgstr ""
 
 msgid " Calculator "
-msgstr " Laskin "
+msgstr ""
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
-msgstr "Tietoja: %s..."
+msgstr ""
 
 msgid "Console"
-msgstr "Konsoli"
+msgstr ""
 
+# from: GTK 3
 msgid "File"
 msgstr "Tiedosto"
 
+# from: GNOME libadwaita
 msgid "Exit"
 msgstr "Lopeta"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
 msgid "Connected to the network"
-msgstr "Yhdistetty verkkoon"
+msgstr ""
 
 msgid "Not connected to a network"
-msgstr "Ei yhteyttä verkkoon"
+msgstr ""
 
 msgid "wired"
-msgstr "langallinen"
+msgstr ""
 
+# from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
 msgid "not connected"
-msgstr "ei yhteyttä"
+msgstr ""
 
 msgid "no address"
-msgstr "ei osoitetta"
+msgstr ""
 
 msgid "signal"
-msgstr "signaali"
+msgstr ""
 
+# from: Debian Installer
 msgid "Gateway:"
-msgstr "Yhdyskäytävä:"
+msgstr "Yhdyskäytävä eli reititin:"
 
 msgid "Name servers:"
-msgstr "Nimipalvelimet:"
+msgstr ""
 
 msgid "am"
-msgstr "ap."
+msgstr ""
 
 msgid "pm"
-msgstr "ip."
+msgstr ""
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Äänenvoimakkuus"
 
+# from: GNOME Settings
 msgid "Mute"
 msgstr "Mykistä"
 
 msgid "No sound device"
-msgstr "Ei äänilaitetta"
+msgstr ""
