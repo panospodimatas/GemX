@@ -117,9 +117,11 @@ RECIPES = {
         '--privsepuser=_dhcpcd', '--enable-privsep', '--without-libpcap'], 'in_tree': True,
         'deps': ['fortify-headers']},
     # cports' options, but e2fsprogs' own libuuid and libblkid (no util-linux in the base) and no
-    # FUSE; the host tools pin the same source (mke2fs.exe)
-    'e2fsprogs': {'style': 'autoconf', 'pin': ('host', 'e2fsprogs-1.47.4'), 'configure': [*NLS_ON, 
-        '--enable-elf-shlibs', '--enable-symlink-install', '--enable-relative-symlinks', '--disable-rpath',
+    # FUSE; the host tools pin the same source (mke2fs.exe).  Its own two asked for by name: on a rebuild configure
+    # finds the first build's in the sysroot, takes them as the system's and leaves them out (and puts -LD:/... among
+    # e2fsck's prerequisites, which make reads as a target pattern)
+    'e2fsprogs': {'style': 'autoconf', 'pin': ('host', 'e2fsprogs-1.47.4'), 'configure': [*NLS_ON,
+        '--enable-libuuid', '--enable-libblkid', '--enable-elf-shlibs', '--enable-symlink-install', '--enable-relative-symlinks', '--disable-rpath',
         '--disable-fsck', '--disable-uuidd', '--disable-fuse2fs', '--with-root-prefix=/usr',
         '--sbindir=/usr/bin', '--without-udev-rules-dir', '--without-crond-dir', '--without-systemd-unit-dir',
         'e2fsprogs_cv_struct_st_flags=no'],
