@@ -7,68 +7,75 @@ msgstr ""
 
 #. Movies
 msgid "TXT_MOVIES"
-msgstr "Ταινίες"
+msgstr ""
 
+# from: GTK 3
 #. File
 msgid "TXT_FILE"
 msgstr "Αρχείο"
 
 #. Playback
 msgid "TXT_PLAYBACK"
-msgstr "Αναπαραγωγή"
+msgstr ""
 
+# from: Geany
 #. Open...
 msgid "TXT_OPEN_DOTS"
 msgstr "Άνοιγμα..."
 
+# from: GTK 3
 #. Quit
 msgid "TXT_QUIT"
 msgstr "Έξοδος"
 
 #. Play / Pause
 msgid "TXT_PLAY_PAUSE"
-msgstr "Αναπαραγωγή / Παύση"
+msgstr ""
 
 #. Forward 10 seconds
 msgid "TXT_FORWARD"
-msgstr "Μπροστά 10 δευτερόλεπτα"
+msgstr ""
 
 #. Back 10 seconds
 msgid "TXT_BACK"
-msgstr "Πίσω 10 δευτερόλεπτα"
+msgstr ""
 
 #. Louder
 msgid "TXT_LOUDER"
-msgstr "Δυνατότερα"
+msgstr ""
 
 #. Softer
 msgid "TXT_SOFTER"
-msgstr "Σιγανότερα"
+msgstr ""
 
+# from: GTK 3
 #. Open
 msgid "TXT_OPEN"
 msgstr "Άνοιγμα"
 
+# from: GTK 3
 #. Play
 msgid "TXT_PLAY"
 msgstr "Αναπαραγωγή"
 
+# from: GTK 3
 #. Pause
 msgid "TXT_PAUSE"
-msgstr "Παύση"
+msgstr "Στάση (Pause)"
 
 #. %s - Movies
 msgid "TXT_TITLE"
-msgstr "%s - Ταινίες"
+msgstr ""
 
 #. Open a film or a song: File > Open, or a document given to Movies.
 msgid "TXT_NOTHING"
-msgstr "Ανοίξτε μια ταινία ή ένα τραγούδι: Αρχείο > Άνοιγμα, ή ένα έγγραφο που δίνεται στις Ταινίες."
+msgstr ""
 
 #. %s could not be played: %s
 msgid "TXT_NOT_PLAYED"
-msgstr "Το %s δεν παίχτηκε: %s"
+msgstr ""
 
+# from: GTK 3
 #. OK
 msgid "TXT_OK"
 msgstr "Εντάξει"

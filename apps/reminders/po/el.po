@@ -5,118 +5,134 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: el\n"
 
+# from: GNOME Shell
 #. Reminders
 msgid "TXT_REMINDERS"
 msgstr "Υπενθυμίσεις"
 
+# from: GTK 3
 #. File
 msgid "TXT_FILE"
 msgstr "Αρχείο"
 
+# from: GTK 3
 #. Edit
 msgid "TXT_EDIT"
 msgstr "Επεξεργασία"
 
 #. New reminder
 msgid "TXT_NEW_REMINDER"
-msgstr "Νέα υπενθύμιση"
+msgstr ""
 
+# from: GTK 3
 #. Quit
 msgid "TXT_QUIT"
 msgstr "Έξοδος"
 
+# from: GTK 3
 #. Save
 msgid "TXT_SAVE"
 msgstr "Αποθήκευση"
 
 #. Delete reminder
 msgid "TXT_DELETE_REMINDER"
-msgstr "Διαγραφή υπενθύμισης"
+msgstr ""
 
 #. Done / not done
 msgid "TXT_TOGGLE_DONE"
-msgstr "Έγινε / δεν έγινε"
+msgstr ""
 
 #. Show the ones done
 msgid "TXT_SHOW_DONE"
-msgstr "Να φαίνονται όσες έγιναν"
+msgstr ""
 
+# from: GTK 3
 #. New
 msgid "TXT_NEW"
-msgstr "Νέα"
+msgstr "Νέο"
 
+# from: GTK 3
 #. Delete
 msgid "TXT_DELETE"
 msgstr "Διαγραφή"
 
+# from: Gnumeric
 #. Title:
 msgid "TXT_TITLE"
 msgstr "Τίτλος:"
 
 #. Due:
 msgid "TXT_DUE"
-msgstr "Προθεσμία:"
+msgstr ""
 
 #. On a day
 msgid "TXT_DUE_CHECK"
-msgstr "Σε μέρα"
+msgstr ""
 
 #. YYYY-MM-DD, and HH:MM or nothing for the whole day
 msgid "TXT_DUE_HINT"
-msgstr "ΕΕΕΕ-ΜΜ-ΗΗ, και ΩΩ:ΛΛ ή τίποτα για όλη τη μέρα"
+msgstr ""
 
+# from: GTK 3
 #. Priority:
 msgid "TXT_PRIORITY"
 msgstr "Προτεραιότητα:"
 
+# from: GTK 3
 #. None
 msgid "TXT_NONE"
 msgstr "Καμία"
 
+# from: GTK 3
 #. High
 msgid "TXT_HIGH"
 msgstr "Υψηλή"
 
+# from: GTK 3
 #. Medium
 msgid "TXT_MEDIUM"
-msgstr "Μέτρια"
+msgstr "Μεσαία"
 
+# from: GTK 3
 #. Low
 msgid "TXT_LOW"
 msgstr "Χαμηλή"
 
 #. Notes:
 msgid "TXT_NOTES"
-msgstr "Σημειώσεις:"
+msgstr ""
 
 #. New reminder
 msgid "TXT_UNTITLED"
-msgstr "Νέα υπενθύμιση"
+msgstr ""
 
 #. %d to do
 msgid "TXT_COUNT"
-msgstr "%d να γίνουν"
+msgstr ""
 
+# from: GNOME Settings
 #. today
 msgid "TXT_TODAY"
 msgstr "σήμερα"
 
+# from: GTK 3
 #. OK
 msgid "TXT_OK"
 msgstr "Εντάξει"
 
+# from: GTK 3
 #. Cancel
 msgid "TXT_CANCEL"
-msgstr "Άκυρο"
+msgstr "Ακύρωση"
 
 #. Delete "%s"?
 msgid "TXT_DELETE_ASK"
-msgstr "Διαγραφή του «%s»;"
+msgstr ""
 
 #. A day is written YYYY-MM-DD and a time HH:MM (or nothing).
 msgid "TXT_BAD_DUE"
-msgstr "Η μέρα γράφεται ΕΕΕΕ-ΜΜ-ΗΗ και η ώρα ΩΩ:ΛΛ (ή τίποτα)."
+msgstr ""
 
 #. The reminder could not be saved.
 msgid "TXT_NOT_SAVED"
-msgstr "Η υπενθύμιση δεν αποθηκεύτηκε."
+msgstr ""

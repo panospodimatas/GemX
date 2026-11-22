@@ -7,296 +7,337 @@ msgstr ""
 
 #. Notepad
 msgid "TXT_NOTEPAD"
-msgstr "Σημειωματάριο"
+msgstr ""
 
 #. %s - Notepad
 msgid "TXT_TITLE"
-msgstr "%s - Σημειωματάριο"
+msgstr ""
 
+# from: GTK 3
 #. File
 msgid "TXT_FILE"
 msgstr "Αρχείο"
 
+# from: GTK 3
 #. Edit
 msgid "TXT_EDIT"
 msgstr "Επεξεργασία"
 
+# from: Geany
 #. View
 msgid "TXT_VIEW"
 msgstr "Προβολή"
 
+# from: GTK 3
 #. New
 msgid "TXT_NEW"
 msgstr "Νέο"
 
+# from: Geany
 #. Open...
 msgid "TXT_OPEN_DOTS"
 msgstr "Άνοιγμα..."
 
+# from: GTK 3
 #. Save
 msgid "TXT_SAVE"
 msgstr "Αποθήκευση"
 
 #. Save as...
 msgid "TXT_SAVE_AS_DOTS"
-msgstr "Αποθήκευση ως..."
+msgstr ""
 
+# from: GTK 3
 #. Close
 msgid "TXT_CLOSE"
 msgstr "Κλείσιμο"
 
+# from: GTK 3
 #. Quit
 msgid "TXT_QUIT"
-msgstr "Τερματισμός"
+msgstr "Έξοδος"
 
+# from: GTK 3
 #. Undo
 msgid "TXT_UNDO"
 msgstr "Αναίρεση"
 
+# from: GTK 3
 #. Redo
 msgid "TXT_REDO"
 msgstr "Ακύρωση αναίρεσης"
 
+# from: GTK 3
 #. Cut
 msgid "TXT_CUT"
 msgstr "Αποκοπή"
 
+# from: GTK 3
 #. Copy
 msgid "TXT_COPY"
 msgstr "Αντιγραφή"
 
+# from: GTK 3
 #. Paste
 msgid "TXT_PASTE"
 msgstr "Επικόλληση"
 
+# from: GTK 3
 #. Select all
 msgid "TXT_SELECT_ALL"
 msgstr "Επιλογή όλων"
 
+# from: Geany
 #. Find...
 msgid "TXT_FIND_DOTS"
-msgstr "Εύρεση..."
+msgstr "Αναζήτηση..."
 
 #. Find next
 msgid "TXT_FIND_NEXT"
-msgstr "Εύρεση επόμενου"
+msgstr ""
 
+# from: Geany
 #. Replace...
 msgid "TXT_REPLACE_DOTS"
 msgstr "Αντικατάσταση..."
 
 #. Go to line...
 msgid "TXT_GOTO_DOTS"
-msgstr "Μετάβαση σε γραμμή..."
+msgstr ""
 
 #. Line numbers
 msgid "TXT_LINE_NUMBERS"
-msgstr "Αριθμοί γραμμών"
+msgstr ""
 
 #. Word wrap
 msgid "TXT_WORD_WRAP"
-msgstr "Αναδίπλωση λέξεων"
+msgstr ""
 
 #. Next document
 msgid "TXT_NEXT_DOC"
-msgstr "Επόμενο έγγραφο"
+msgstr ""
 
+# from: GTK 3
 #. OK
 msgid "TXT_OK"
-msgstr "OK"
+msgstr "Εντάξει"
 
+# from: GTK 3
 #. Cancel
 msgid "TXT_CANCEL"
-msgstr "Άκυρο"
+msgstr "Ακύρωση"
 
+# from: GTK 3
 #. Find
 msgid "TXT_FIND"
 msgstr "Εύρεση"
 
+# from: LibreOffice
 #. Find:
 msgid "TXT_FIND_LABEL"
 msgstr "Εύρεση:"
 
+# from: GTK 3
 #. Replace
 msgid "TXT_REPLACE"
 msgstr "Αντικατάσταση"
 
 #. Replace all
 msgid "TXT_REPLACE_ALL"
-msgstr "Αντικατάσταση όλων"
+msgstr ""
 
+# from: Geany
 #. Replace with:
 msgid "TXT_REPLACE_WITH"
 msgstr "Αντικατάσταση με:"
 
+# from: LibreOffice
 #. Match case
 msgid "TXT_MATCH_CASE"
-msgstr "Διάκριση πεζών-κεφαλαίων"
+msgstr "Συμφωνία πεζών-κεφαλαίων"
 
+# from: LibreOffice
 #. Whole words
 msgid "TXT_WHOLE_WORDS"
 msgstr "Ολόκληρες λέξεις"
 
+# from: Xfce thunar
 #. Go
 msgid "TXT_GO"
 msgstr "Μετάβαση"
 
 #. Go to line
 msgid "TXT_GOTO"
-msgstr "Μετάβαση σε γραμμή"
+msgstr ""
 
 #. Line (1 to %ld):
 msgid "TXT_LINE_PROMPT"
-msgstr "Γραμμή (1 έως %ld):"
+msgstr ""
 
+# from: GTK 3
 #. Open
 msgid "TXT_OPEN"
 msgstr "Άνοιγμα"
 
+# from: Geany
 #. Save as
 msgid "TXT_SAVE_AS"
 msgstr "Αποθήκευση ως"
 
+# from: Geany
 #. Don't save
 msgid "TXT_DONT_SAVE"
-msgstr "Χωρίς αποθήκευση"
+msgstr "Απόρριψη"
 
 #. Save the changes to %s?
 msgid "TXT_SAVE_CHANGES"
-msgstr "Αποθήκευση των αλλαγών στο %s;"
+msgstr ""
 
 #. %s could not be read.
 msgid "TXT_NOT_READ"
-msgstr "Δεν ήταν δυνατή η ανάγνωση του %s."
+msgstr ""
 
 #. %s could not be written.
 msgid "TXT_NOT_WRITTEN"
-msgstr "Δεν ήταν δυνατή η εγγραφή του %s."
+msgstr ""
 
 #. "%s" is not there.
 msgid "TXT_NOT_THERE"
-msgstr "Το «%s» δεν βρέθηκε."
+msgstr ""
 
 #. %ld replaced.
 msgid "TXT_REPLACED"
-msgstr "Αντικαταστάθηκαν: %ld."
+msgstr ""
 
 #. Untitled %u
 msgid "TXT_UNTITLED"
-msgstr "Χωρίς τίτλο %u"
+msgstr ""
 
 #. Line %ld, column %ld    %s    %s    %s
 msgid "TXT_STATUS"
-msgstr "Γραμμή %ld, στήλη %ld    %s    %s    %s"
+msgstr ""
 
 #. UTF-8
 msgid "TXT_UTF8"
-msgstr "UTF-8"
+msgstr ""
 
 #. UTF-8 with BOM
 msgid "TXT_UTF8_BOM"
-msgstr "UTF-8 με BOM"
+msgstr ""
 
+# from: GTK 3
 #. Text
 msgid "TXT_TEXT"
 msgstr "Κείμενο"
 
+# from: LibreOffice
 #. Encoding
 msgid "TXT_ENCODING"
 msgstr "Κωδικοποίηση"
 
 #. Show as
 msgid "TXT_SHOW_AS"
-msgstr "Εμφάνιση ως"
+msgstr ""
 
 #. Convert to
 msgid "TXT_CONVERT_TO"
-msgstr "Μετατροπή σε"
+msgstr ""
 
+# from: GTK 3
 #. Convert
 msgid "TXT_CONVERT"
 msgstr "Μετατροπή"
 
 #. Read again
 msgid "TXT_READ_AGAIN"
-msgstr "Νέα ανάγνωση"
+msgstr ""
 
 #. Save anyway
 msgid "TXT_SAVE_ANYWAY"
-msgstr "Αποθήκευση έτσι κι αλλιώς"
+msgstr ""
 
 #. Reading %s again as %s loses the changes not saved.
 msgid "TXT_SHOW_AS_LOSE"
-msgstr "Η νέα ανάγνωση του %s ως %s χάνει τις αλλαγές που δεν αποθηκεύτηκαν."
+msgstr ""
 
 #. %ld characters cannot be written in %s: they become ?.
 msgid "TXT_CANT_HOLD"
-msgstr "%ld χαρακτήρες δεν γράφονται σε %s: γίνονται ?."
+msgstr ""
 
 #. PC %u, %s
 msgid "TXT_CS_PC"
-msgstr "PC %u, %s"
+msgstr ""
 
 #. Atari %s, %s
 msgid "TXT_CS_ATARI"
-msgstr "Atari %s, %s"
+msgstr ""
 
 #. Western Europe
 msgid "TXT_CS_WESTERN"
-msgstr "Δυτική Ευρώπη"
+msgstr ""
 
 #. United States
 msgid "TXT_CS_US"
-msgstr "Ηνωμένες Πολιτείες"
+msgstr ""
 
+# from: GTK 3
 #. Greek
 msgid "TXT_CS_GREEK"
 msgstr "Ελληνικά"
 
+# from: LibreOffice
 #. Russian
 msgid "TXT_CS_RUSSIAN"
-msgstr "Ρωσικά"
+msgstr "Ρώσικα"
 
 #. Central Europe
 msgid "TXT_CS_CENTRAL"
-msgstr "Κεντρική Ευρώπη"
+msgstr ""
 
+# from: Geany
 #. Turkish
 msgid "TXT_CS_TURKISH"
-msgstr "Τουρκικά"
+msgstr "Τουρκική"
 
+# from: GTK 3
 #. Arabic
 msgid "TXT_CS_ARABIC"
 msgstr "Αραβικά"
 
 #. Latin 2
 msgid "TXT_CS_LATIN2"
-msgstr "Latin 2"
+msgstr ""
 
+# from: Geany
 #. Baltic
 msgid "TXT_CS_BALTIC"
-msgstr "Βαλτικά"
+msgstr "Βαλτική"
 
 #. South Europe
 msgid "TXT_CS_SOUTH"
-msgstr "Νότια Ευρώπη"
+msgstr ""
 
+# from: GTK 3
 #. Cyrillic
 msgid "TXT_CS_CYRILLIC"
 msgstr "Κυριλλικά"
 
+# from: LibreOffice
 #. Icelandic
 msgid "TXT_CS_ICELANDIC"
 msgstr "Ισλανδικά"
 
+# from: GTK 3
 #. Hebrew
 msgid "TXT_CS_HEBREW"
 msgstr "Εβραϊκά"
 
+# from: LibreOffice
 #. Ukrainian
 msgid "TXT_CS_UKRAINIAN"
 msgstr "Ουκρανικά"
 
+# from: LibreOffice
 #. Belarusian
 msgid "TXT_CS_BELARUSIAN"
-msgstr "Λευκορωσικά"
+msgstr "Λευκορώσικα"

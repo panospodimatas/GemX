@@ -5,278 +5,323 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: el\n"
 
+# from: GTK 3
 #. Calendar
 msgid "TXT_CALENDAR"
 msgstr "Ημερολόγιο"
 
+# from: GTK 3
 #. File
 msgid "TXT_FILE"
 msgstr "Αρχείο"
 
+# from: GTK 3
 #. Edit
 msgid "TXT_EDIT"
 msgstr "Επεξεργασία"
 
+# from: Geany
 #. View
 msgid "TXT_VIEW"
 msgstr "Προβολή"
 
 #. New event...
 msgid "TXT_NEW_EVENT_DOTS"
-msgstr "Νέο γεγονός..."
+msgstr ""
 
+# from: LibreOffice
 #. Import...
 msgid "TXT_IMPORT_DOTS"
 msgstr "Εισαγωγή..."
 
+# from: LibreOffice
 #. Export...
 msgid "TXT_EXPORT_DOTS"
 msgstr "Εξαγωγή..."
 
+# from: GTK 3
 #. Quit
 msgid "TXT_QUIT"
 msgstr "Έξοδος"
 
 #. Edit event...
 msgid "TXT_EDIT_EVENT_DOTS"
-msgstr "Επεξεργασία γεγονότος..."
+msgstr ""
 
 #. Delete event
 msgid "TXT_DELETE_EVENT"
-msgstr "Διαγραφή γεγονότος"
+msgstr ""
 
+# from: GNOME Settings
 #. Today
 msgid "TXT_TODAY"
 msgstr "Σήμερα"
 
+# from: GNOME Shell
 #. Previous month
 msgid "TXT_PREV_MONTH"
 msgstr "Προηγούμενος μήνας"
 
+# from: GNOME Shell
 #. Next month
 msgid "TXT_NEXT_MONTH"
 msgstr "Επόμενος μήνας"
 
+# from: GLib
 #. January
 msgid "TXT_M1"
 msgstr "Ιανουάριος"
 
+# from: GLib
 #. February
 msgid "TXT_M2"
 msgstr "Φεβρουάριος"
 
+# from: GLib
 #. March
 msgid "TXT_M3"
 msgstr "Μάρτιος"
 
+# from: GLib
 #. April
 msgid "TXT_M4"
 msgstr "Απρίλιος"
 
+# from: GLib
 #. May
 msgid "TXT_M5"
 msgstr "Μάιος"
 
+# from: GLib
 #. June
 msgid "TXT_M6"
 msgstr "Ιούνιος"
 
+# from: GLib
 #. July
 msgid "TXT_M7"
 msgstr "Ιούλιος"
 
+# from: GLib
 #. August
 msgid "TXT_M8"
 msgstr "Αύγουστος"
 
+# from: GLib
 #. September
 msgid "TXT_M9"
 msgstr "Σεπτέμβριος"
 
+# from: GLib
 #. October
 msgid "TXT_M10"
 msgstr "Οκτώβριος"
 
+# from: GLib
 #. November
 msgid "TXT_M11"
 msgstr "Νοέμβριος"
 
+# from: GLib
 #. December
 msgid "TXT_M12"
 msgstr "Δεκέμβριος"
 
+# from: GLib
 #. Mon
 msgid "TXT_D1"
 msgstr "Δευ"
 
+# from: GLib
 #. Tue
 msgid "TXT_D2"
 msgstr "Τρί"
 
+# from: GLib
 #. Wed
 msgid "TXT_D3"
 msgstr "Τετ"
 
+# from: GLib
 #. Thu
 msgid "TXT_D4"
 msgstr "Πέμ"
 
+# from: GLib
 #. Fri
 msgid "TXT_D5"
 msgstr "Παρ"
 
+# from: GLib
 #. Sat
 msgid "TXT_D6"
 msgstr "Σάβ"
 
+# from: GLib
 #. Sun
 msgid "TXT_D7"
 msgstr "Κυρ"
 
 #. %s %d
 msgid "TXT_MONTH_YEAR"
-msgstr "%s %d"
+msgstr ""
 
 #. No events
 msgid "TXT_NO_EVENTS"
-msgstr "Κανένα γεγονός"
+msgstr ""
 
 #. All day
 msgid "TXT_ALL_DAY"
-msgstr "Ολοήμερο"
+msgstr ""
 
 #. +%d more
 msgid "TXT_MORE"
-msgstr "+%d ακόμη"
+msgstr ""
 
+# from: GTK 3
 #. New
 msgid "TXT_NEW"
 msgstr "Νέο"
 
+# from: GTK 3
 #. Edit
 msgid "TXT_EDIT_BUTTON"
-msgstr "Αλλαγή"
+msgstr "Επεξεργασία"
 
+# from: GTK 3
 #. Delete
 msgid "TXT_DELETE"
 msgstr "Διαγραφή"
 
 #. Time zone: %s
 msgid "TXT_ZONE"
-msgstr "Ζώνη ώρας: %s"
+msgstr ""
 
 #. New event
 msgid "TXT_NEW_EVENT"
-msgstr "Νέο γεγονός"
+msgstr ""
 
+# from: LibreOffice
 #. Event
 msgid "TXT_EVENT"
-msgstr "Γεγονός"
+msgstr "Συμβάν"
 
+# from: Gnumeric
 #. Title:
 msgid "TXT_TITLE_LABEL"
 msgstr "Τίτλος:"
 
+# from: Geany
 #. Location:
 msgid "TXT_LOCATION_LABEL"
-msgstr "Τόπος:"
+msgstr "Τοποθεσία:"
 
 #. All-day
 msgid "TXT_ALL_DAY_CHECK"
-msgstr "Ολοήμερο"
+msgstr ""
 
 #. Starts:
 msgid "TXT_STARTS_LABEL"
-msgstr "Αρχίζει:"
+msgstr ""
 
 #. Ends:
 msgid "TXT_ENDS_LABEL"
-msgstr "Τελειώνει:"
+msgstr ""
 
+# from: LibreOffice
 #. Repeat:
 msgid "TXT_REPEAT_LABEL"
-msgstr "Επανάληψη:"
+msgstr "Επανάληψη: "
 
 #. Notes:
 msgid "TXT_NOTES_LABEL"
-msgstr "Σημειώσεις:"
+msgstr ""
 
+# from: Gnumeric
 #. Never
 msgid "TXT_NEVER"
 msgstr "Ποτέ"
 
+# from: LibreOffice
 #. Every day
 msgid "TXT_DAILY"
-msgstr "Κάθε μέρα"
+msgstr "Κάθε ημέρα"
 
+# from: LibreOffice
 #. Every week
 msgid "TXT_WEEKLY"
 msgstr "Κάθε εβδομάδα"
 
+# from: LibreOffice
 #. Every month
 msgid "TXT_MONTHLY"
 msgstr "Κάθε μήνα"
 
 #. Every year
 msgid "TXT_YEARLY"
-msgstr "Κάθε χρόνο"
+msgstr ""
 
 #. As it was (%s)
 msgid "TXT_CUSTOM"
-msgstr "Όπως ήταν (%s)"
+msgstr ""
 
+# from: GTK 3
 #. Save
 msgid "TXT_SAVE"
 msgstr "Αποθήκευση"
 
+# from: GTK 3
 #. Cancel
 msgid "TXT_CANCEL"
-msgstr "Άκυρο"
+msgstr "Ακύρωση"
 
+# from: GTK 3
 #. OK
 msgid "TXT_OK"
 msgstr "Εντάξει"
 
 #. New event
 msgid "TXT_UNTITLED_EVENT"
-msgstr "Νέο γεγονός"
+msgstr ""
 
 #. A date is written YYYY-MM-DD and a time HH:MM.
 msgid "TXT_BAD_DATE"
-msgstr "Η ημερομηνία γράφεται ΕΕΕΕ-ΜΜ-ΗΗ και η ώρα ΩΩ:ΛΛ."
+msgstr ""
 
 #. The event ends before it starts.
 msgid "TXT_BAD_END"
-msgstr "Το γεγονός τελειώνει πριν αρχίσει."
+msgstr ""
 
 #. Delete "%s"?
 msgid "TXT_DELETE_ASK"
-msgstr "Διαγραφή του «%s»;"
+msgstr ""
 
 #. Delete "%s" and every time it repeats?
 msgid "TXT_DELETE_SERIES"
-msgstr "Διαγραφή του «%s» και όλων των επαναλήψεών του;"
+msgstr ""
 
+# from: GNOME Settings
 #. Import
 msgid "TXT_IMPORT"
 msgstr "Εισαγωγή"
 
+# from: Geany
 #. Export
 msgid "TXT_EXPORT"
 msgstr "Εξαγωγή"
 
 #. %d events imported from %s.
 msgid "TXT_IMPORTED"
-msgstr "Εισήχθησαν %d γεγονότα από το %s."
+msgstr ""
 
 #. %d events exported to %s.
 msgid "TXT_EXPORTED"
-msgstr "Εξήχθησαν %d γεγονότα στο %s."
+msgstr ""
 
 #. %s could not be read as a calendar.
 msgid "TXT_NOT_READ"
-msgstr "Το %s δεν διαβάστηκε ως ημερολόγιο."
+msgstr ""
 
 #. The event could not be saved.
 msgid "TXT_NOT_SAVED"
-msgstr "Το γεγονός δεν αποθηκεύτηκε."
+msgstr ""

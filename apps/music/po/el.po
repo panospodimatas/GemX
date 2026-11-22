@@ -5,102 +5,111 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: el\n"
 
+# from: GNOME Settings
 #. Music
 msgid "TXT_MUSIC"
 msgstr "Μουσική"
 
+# from: GTK 3
 #. File
 msgid "TXT_FILE"
 msgstr "Αρχείο"
 
 #. Playback
 msgid "TXT_PLAYBACK"
-msgstr "Αναπαραγωγή"
+msgstr ""
 
+# from: Geany
 #. Open...
 msgid "TXT_OPEN_DOTS"
 msgstr "Άνοιγμα..."
 
 #. Reload the songs
 msgid "TXT_RELOAD"
-msgstr "Νέα ανάγνωση των τραγουδιών"
+msgstr ""
 
+# from: GTK 3
 #. Quit
 msgid "TXT_QUIT"
 msgstr "Έξοδος"
 
 #. Play / Pause
 msgid "TXT_PLAY_PAUSE"
-msgstr "Αναπαραγωγή / Παύση"
+msgstr ""
 
 #. Next song
 msgid "TXT_NEXT"
-msgstr "Επόμενο τραγούδι"
+msgstr ""
 
 #. Previous song
 msgid "TXT_PREVIOUS"
-msgstr "Προηγούμενο τραγούδι"
+msgstr ""
 
 #. Forward 10 seconds
 msgid "TXT_FORWARD"
-msgstr "Μπροστά 10 δευτερόλεπτα"
+msgstr ""
 
 #. Back 10 seconds
 msgid "TXT_BACK"
-msgstr "Πίσω 10 δευτερόλεπτα"
+msgstr ""
 
 #. Louder
 msgid "TXT_LOUDER"
-msgstr "Δυνατότερα"
+msgstr ""
 
 #. Softer
 msgid "TXT_SOFTER"
-msgstr "Σιγανότερα"
+msgstr ""
 
+# from: Gnumeric
 #. Title
 msgid "TXT_COL_TITLE"
 msgstr "Τίτλος"
 
 #. Artist
 msgid "TXT_COL_ARTIST"
-msgstr "Καλλιτέχνης"
+msgstr ""
 
 #. Album
 msgid "TXT_COL_ALBUM"
-msgstr "Άλμπουμ"
+msgstr ""
 
+# from: Gnumeric
 #. Time
 msgid "TXT_COL_TIME"
-msgstr "Διάρκεια"
+msgstr "Ώρα"
 
+# from: GTK 3
 #. Open
 msgid "TXT_OPEN"
 msgstr "Άνοιγμα"
 
+# from: GTK 3
 #. Play
 msgid "TXT_PLAY"
 msgstr "Αναπαραγωγή"
 
+# from: GTK 3
 #. Pause
 msgid "TXT_PAUSE"
-msgstr "Παύση"
+msgstr "Στάση (Pause)"
 
 #. |<
 msgid "TXT_PREV_BTN"
-msgstr "|<"
+msgstr ""
 
 #. >|
 msgid "TXT_NEXT_BTN"
-msgstr ">|"
+msgstr ""
 
 #. %s - Music
 msgid "TXT_TITLE"
-msgstr "%s - Μουσική"
+msgstr ""
 
 #. %s, by %s
 msgid "TXT_NOW_BY"
-msgstr "%s, από %s"
+msgstr ""
 
 #. Your songs are those in Music, in your home folder. Double-click one to play it.
 msgid "TXT_NOTHING"
-msgstr "Τα τραγούδια σας είναι όσα βρίσκονται στον φάκελο Music του προσωπικού σας φακέλου. Κάντε διπλό κλικ σε ένα για να παίξει."
+msgstr ""

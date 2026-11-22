@@ -7,84 +7,94 @@ msgstr ""
 
 #. Activity
 msgid "TXT_ACTIVITY"
-msgstr "Δραστηριότητα"
+msgstr ""
 
+# from: GTK 3
 #. File
 msgid "TXT_FILE"
 msgstr "Αρχείο"
 
 #. Process
 msgid "TXT_PROCESS"
-msgstr "Διεργασία"
+msgstr ""
 
+# from: GTK 3
 #. Quit
 msgid "TXT_QUIT"
 msgstr "Έξοδος"
 
 #. Quit process...
 msgid "TXT_QUIT_PROC"
-msgstr "Τερματισμός διεργασίας..."
+msgstr ""
 
 #. Force quit process...
 msgid "TXT_FORCE_PROC"
-msgstr "Αναγκαστικός τερματισμός..."
+msgstr ""
 
+# from: GTK 3
 #. Find
 msgid "TXT_FIND"
-msgstr "Αναζήτηση"
+msgstr "Εύρεση"
 
+# from: LibreOffice
 #. Find:
 msgid "TXT_FILTER"
-msgstr "Αναζήτηση:"
+msgstr "Εύρεση:"
 
 #. Process
 msgid "TXT_COL_NAME"
-msgstr "Διεργασία"
+msgstr ""
 
+# from: Xfce xfce4-session
 #. PID
 msgid "TXT_COL_PID"
 msgstr "PID"
 
 #. % CPU
 msgid "TXT_COL_CPU"
-msgstr "% CPU"
+msgstr ""
 
+# from: GNOME Settings
 #. Memory
 msgid "TXT_COL_MEM"
 msgstr "Μνήμη"
 
+# from: Thunderbird
 #. Threads
 msgid "TXT_COL_THREADS"
 msgstr "Νήματα"
 
+# from: GTK 3
 #. Quit
 msgid "TXT_QUIT_BUTTON"
-msgstr "Τερματισμός"
+msgstr "Έξοδος"
 
 #. Force quit
 msgid "TXT_FORCE_BUTTON"
-msgstr "Αναγκαστικός τερματισμός"
+msgstr ""
 
 #. CPU %d%%  -  memory %s of %s  -  %d processes  -  up %s
 msgid "TXT_SUMMARY"
-msgstr "CPU %d%%  -  μνήμη %s από %s  -  %d διεργασίες  -  σε λειτουργία %s"
+msgstr ""
 
 #. Quit "%s" (%d)? It is asked to end, and may save what it has first.
 msgid "TXT_QUIT_ASK"
-msgstr "Τερματισμός του «%s» (%d); Του ζητείται να τελειώσει, και μπορεί πρώτα να αποθηκεύσει."
+msgstr ""
 
 #. Force "%s" (%d) to quit? It ends at once: what it has not saved is lost.
 msgid "TXT_FORCE_ASK"
-msgstr "Αναγκαστικός τερματισμός του «%s» (%d); Τελειώνει αμέσως: ό,τι δεν έχει αποθηκεύσει χάνεται."
+msgstr ""
 
+# from: GTK 3
 #. Cancel
 msgid "TXT_CANCEL"
-msgstr "Άκυρο"
+msgstr "Ακύρωση"
 
+# from: GTK 3
 #. OK
 msgid "TXT_OK"
 msgstr "Εντάξει"
 
 #. %s (%d) could not be ended: %s
 msgid "TXT_NOT_ENDED"
-msgstr "Το %s (%d) δεν τερματίστηκε: %s"
+msgstr ""

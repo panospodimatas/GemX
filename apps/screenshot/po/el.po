@@ -5,58 +5,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: el\n"
 
+# from: LibreOffice
 #. Screenshot
 msgid "TXT_SCREENSHOT"
 msgstr "Στιγμιότυπο"
 
+# from: GTK 3
 #. File
 msgid "TXT_FILE"
 msgstr "Αρχείο"
 
 #. Take screenshot
 msgid "TXT_TAKE_MENU"
-msgstr "Λήψη στιγμιότυπου"
+msgstr ""
 
+# from: GTK 3
 #. Quit
 msgid "TXT_QUIT"
 msgstr "Έξοδος"
 
 #. Take:
 msgid "TXT_WHAT"
-msgstr "Λήψη:"
+msgstr ""
 
 #. The whole screen
 msgid "TXT_WHOLE"
-msgstr "Ολόκληρη η οθόνη"
+msgstr ""
 
 #. The front window
 msgid "TXT_WINDOW"
-msgstr "Το μπροστινό παράθυρο"
+msgstr ""
 
 #. Wait 5 seconds first
 msgid "TXT_WAIT"
-msgstr "Αναμονή 5 δευτερολέπτων πρώτα"
+msgstr ""
 
+# from: GNOME Shell
 #. Take
 msgid "TXT_TAKE"
-msgstr "Λήψη"
+msgstr "Κάντε"
 
 #. Open in Preview
 msgid "TXT_SHOW"
-msgstr "Άνοιγμα στην Προεπισκόπηση"
+msgstr ""
 
 #. Pictures are kept in %s.
 msgid "TXT_WHERE"
-msgstr "Οι εικόνες φυλάσσονται στο %s."
+msgstr ""
 
 #. Saved: %s (%dx%d)
 msgid "TXT_SAVED"
-msgstr "Αποθηκεύτηκε: %s (%dx%d)"
+msgstr ""
 
 #. Not saved: %s
 msgid "TXT_NOT_SAVED"
-msgstr "Δεν αποθηκεύτηκε: %s"
+msgstr ""
 
 #. Screenshot %s.png
 msgid "TXT_NAME"
-msgstr "Στιγμιότυπο %s.png"
+msgstr ""

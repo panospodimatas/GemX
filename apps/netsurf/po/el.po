@@ -7,48 +7,55 @@ msgstr ""
 
 #. NetSurf
 msgid "TXT_NETSURF"
-msgstr "NetSurf"
+msgstr ""
 
+# from: LibreOffice
 #. Navigate
 msgid "TXT_NAVIGATE"
-msgstr "Πλοήγηση"
+msgstr "Περιήγηση"
 
 #. Open file...
 msgid "TXT_OPEN_FILE_DOTS"
-msgstr "Άνοιγμα αρχείου..."
+msgstr ""
 
 #. Open location
 msgid "TXT_OPEN_LOCATION"
-msgstr "Άνοιγμα διεύθυνσης"
+msgstr ""
 
+# from: GTK 3
 #. Quit
 msgid "TXT_QUIT"
-msgstr "Τερματισμός"
+msgstr "Έξοδος"
 
+# from: GTK 3
 #. Back
 msgid "TXT_BACK"
 msgstr "Πίσω"
 
+# from: GTK 3
 #. Forward
 msgid "TXT_FORWARD"
-msgstr "Εμπρός"
+msgstr "Μπροστά"
 
+# from: Geany
 #. Reload
 msgid "TXT_RELOAD"
-msgstr "Ανανέωση"
+msgstr "Επαναφόρτωση"
 
+# from: GTK 3
 #. Stop
 msgid "TXT_STOP"
 msgstr "Διακοπή"
 
+# from: GTK 3
 #. Home
 msgid "TXT_HOME"
-msgstr "Αρχική"
+msgstr "Προσωπικός φάκελος"
 
 #. Open file
 msgid "TXT_OPEN_FILE"
-msgstr "Άνοιγμα αρχείου"
+msgstr ""
 
 #. NetSurf did not start (%d)
 msgid "TXT_NOT_STARTED"
-msgstr "Το NetSurf δεν ξεκίνησε (%d)"
+msgstr ""

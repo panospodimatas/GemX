@@ -5,70 +5,81 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: el\n"
 
+# from: LibreOffice
 #. Notes
 msgid "TXT_NOTES"
 msgstr "Σημειώσεις"
 
+# from: GTK 3
 #. File
 msgid "TXT_FILE"
 msgstr "Αρχείο"
 
+# from: GTK 3
 #. Edit
 msgid "TXT_EDIT"
 msgstr "Επεξεργασία"
 
 #. New note
 msgid "TXT_NEW_NOTE"
-msgstr "Νέα σημείωση"
+msgstr ""
 
+# from: GTK 3
 #. Quit
 msgid "TXT_QUIT"
 msgstr "Έξοδος"
 
+# from: GTK 3
 #. Save
 msgid "TXT_SAVE"
 msgstr "Αποθήκευση"
 
 #. Delete note
 msgid "TXT_DELETE_NOTE"
-msgstr "Διαγραφή σημείωσης"
+msgstr ""
 
+# from: GTK 3
 #. Find
 msgid "TXT_FIND"
-msgstr "Αναζήτηση"
+msgstr "Εύρεση"
 
+# from: Xfce thunar
 #. Search:
 msgid "TXT_SEARCH"
 msgstr "Αναζήτηση:"
 
+# from: GTK 3
 #. New
 msgid "TXT_NEW"
-msgstr "Νέα"
+msgstr "Νέο"
 
+# from: GTK 3
 #. Delete
 msgid "TXT_DELETE"
 msgstr "Διαγραφή"
 
 #. New note
 msgid "TXT_UNTITLED"
-msgstr "Νέα σημείωση"
+msgstr ""
 
 #. %d notes in %s
 msgid "TXT_COUNT"
-msgstr "%d σημειώσεις στο %s"
+msgstr ""
 
+# from: GTK 3
 #. OK
 msgid "TXT_OK"
 msgstr "Εντάξει"
 
+# from: GTK 3
 #. Cancel
 msgid "TXT_CANCEL"
-msgstr "Άκυρο"
+msgstr "Ακύρωση"
 
 #. Delete "%s"?
 msgid "TXT_DELETE_ASK"
-msgstr "Διαγραφή του «%s»;"
+msgstr ""
 
 #. The note could not be saved.
 msgid "TXT_NOT_SAVED"
-msgstr "Η σημείωση δεν αποθηκεύτηκε."
+msgstr ""
