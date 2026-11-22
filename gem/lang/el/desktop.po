@@ -908,3 +908,27 @@ msgstr "Αραβικά"
 
 msgid "Text and file names: UTF-8"
 msgstr "Κείμενα και ονόματα αρχείων: UTF-8"
+
+msgid "Baltic"
+msgstr "Βαλτικά"
+
+msgid "South Europe"
+msgstr "Νότια Ευρώπη"
+
+msgid "Cyrillic"
+msgstr "Κυριλλικά"
+
+msgid "Icelandic"
+msgstr "Ισλανδικά"
+
+msgid "Hebrew"
+msgstr "Εβραϊκά"
+
+msgid "Ukrainian"
+msgstr "Ουκρανικά"
+
+msgid "Belarusian"
+msgstr "Λευκορωσικά"
+
+msgid "Atari ST (no Atari set for this language)"
+msgstr "Atari ST (δεν υπάρχει σύνολο Atari για αυτή τη γλώσσα)"

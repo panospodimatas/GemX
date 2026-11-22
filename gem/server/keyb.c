@@ -454,11 +454,20 @@ static void set_of_layout(const char *n)
         { "GR", "GR" }, { "RU", "RU" }, { "CZ", "L2" }, { "HU", "L2" }, { "PL", "L2" }, { "RO", "L2" },
         { "TR", "TR" },
     };
+    /* GemX's own layouts (tools/genkbd.py, 2026-11-22): their bytes in a PC code page (D75) */
+    static const struct { const char *kbd; unsigned pc; } pcs[] = {
+        { "UA", 1125 }, { "BY", 1131 }, { "BG", 866 }, { "RS", 855 }, { "MK", 855 }, { "IL", 862 }, { "SK", 852 },
+        { "HR", 852 }, { "AL", 852 }, { "EE", 775 }, { "LV", 775 }, { "LT", 775 }, { "IS", 861 }, { "BE", 858 },
+        { "CF", 858 }, { "LA", 858 },
+    };
     cur_arabic = !strcmp(n, "SA");
     cur_set = atari_set_high("ST");
     for (size_t k = 0; k < sizeof(sets) / sizeof(sets[0]); k++)
         if (!strcmp(n, sets[k].kbd))
             cur_set = atari_set_high(sets[k].set);
+    for (size_t k = 0; k < sizeof(pcs) / sizeof(pcs[0]); k++)
+        if (!strcmp(n, pcs[k].kbd))
+            cur_set = codepage_high(pcs[k].pc);
 }
 
 static uint32_t unicode_of(int byte)

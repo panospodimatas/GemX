@@ -1,0 +1,206 @@
+# GemX -- the aes domain in Lower Sorbian: the AES's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: dsb\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
+
+msgid "This file was not found."
+msgstr "Toś ta dataja njejo se|namakała."
+
+msgid "This folder was not found."
+msgstr "Toś ten zarědnik njejo se|namakał."
+
+msgid "Too many files are open."
+msgstr "Pśewjele datajow jo|wócynjonych."
+
+msgid "The file may not be|written or reached."
+msgstr "Do dataje njesmějo se pisaś|abo njedajo se dojśpiś."
+
+msgid "There is not enough|memory for this."
+msgstr "Za to njejo dosć|składa."
+
+msgid "The environment is wrong."
+msgstr "Wokolina jo wopacna."
+
+msgid "This is not a program|this system can run."
+msgstr "To njejo program, kótaryž|toś ten system wuwjeźo."
+
+msgid "There is no such drive."
+msgstr "Take běgadło njeeksistěrujo."
+
+msgid "The current folder|cannot be removed."
+msgstr "Aktualny zarědnik njedajo|se wótwónoźeś."
+
+msgid "There are no more files."
+msgstr "Dalšne dataje njejsu."
+
+msgid "An error happened|in GEMDOS."
+msgstr "W GEMDOS jo zmólka|nastała."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(GEMDOS-zmólka %d)][Pśetergnuś]"
+
+msgid "Cancel"
+msgstr "Pśetergnuś"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Directory:"
+msgstr "Zapis:"
+
+msgid "Selection:"
+msgstr "Wuběrk:"
+
+msgid "Select a file"
+msgstr "Dataju wubraś"
+
+msgid "Font"
+msgstr "Pismo"
+
+msgid "Set"
+msgstr "Nastajiś"
+
+msgid "Fonts"
+msgstr "Pisma"
+
+# the print dialog (pdlg.c, D117)
+msgid "Printer:"
+msgstr "Śišćak:"
+
+msgid "File:"
+msgstr "Dataja:"
+
+msgid "Choose..."
+msgstr "Wubraś..."
+
+msgid "Pages:"
+msgstr "Boki:"
+
+msgid "All"
+msgstr "Wšykne"
+
+msgid "From"
+msgstr "Wót"
+
+msgid "to"
+msgstr "do"
+
+msgid "Copies:"
+msgstr "Kopije:"
+
+msgid "Paper:"
+msgstr "Papjera:"
+
+msgid "Orientation:"
+msgstr "Wusměrjenje:"
+
+msgid "Portrait"
+msgstr "Wusoki format"
+
+msgid "Landscape"
+msgstr "Pśecny format"
+
+msgid "Colour:"
+msgstr "Barwa:"
+
+msgid "Colour"
+msgstr "Barwny"
+
+msgid "Grey"
+msgstr "Šere tony"
+
+msgid "Quality:"
+msgstr "Kwalita:"
+
+msgid "Sides:"
+msgstr "Boki łopjena:"
+
+msgid "One side"
+msgstr "Jadnostronski"
+
+msgid "Both, long edge"
+msgstr "Dwójostronski, dłujka kšomka"
+
+msgid "Both, short edge"
+msgstr "Dwójostronski, krotka kšomka"
+
+msgid "Print"
+msgstr "Śišćaś"
+
+msgid "Page setup"
+msgstr "Nastajenje boka"
+
+msgid "PDF file"
+msgstr "PDF-dataja"
+
+msgid "No printer"
+msgstr "Žeden śišćak"
+
+msgid "Print to a PDF file"
+msgstr "Do PDF-dataje śišćaś"
+
+msgid "Calculator"
+msgstr "Wóblicak"
+
+msgid " Calculator "
+msgstr " Wóblicak "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "Wó %s..."
+
+msgid "Console"
+msgstr "Konsola"
+
+msgid "File"
+msgstr "Dataja"
+
+msgid "Exit"
+msgstr "Skóńcyś"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Ze syśu zwězany"
+
+msgid "Not connected to a network"
+msgstr "Z žednej syśu zwězany"
+
+msgid "wired"
+msgstr "kabel"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "njezwězany"
+
+msgid "no address"
+msgstr "žedna adresa"
+
+msgid "signal"
+msgstr "signal"
+
+msgid "Gateway:"
+msgstr "Wrota:"
+
+msgid "Name servers:"
+msgstr "Mjenjowe serwery:"
+
+msgid "am"
+msgstr "dopł."
+
+msgid "pm"
+msgstr "wótpł."
+
+msgid "Volume"
+msgstr "Głosnosć"
+
+msgid "Mute"
+msgstr "Bźez zuka"
+
+msgid "No sound device"
+msgstr "Žeden awdiorěd"

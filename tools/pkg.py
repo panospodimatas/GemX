@@ -1102,7 +1102,13 @@ DICTS = [('ar', 'ar', 'ar'), ('ca', 'dictionaries/ca', 'ca'), ('cs_CZ', 'cs_CZ',
          ('fr_FR', 'dictionaries/fr', 'fr_FR'), ('hu_HU', 'hu_HU', 'hu_HU'), ('it_IT', 'it_IT', 'it_IT'),
          ('nl_NL', 'nl_NL', 'nl_NL'), ('no', 'nb_NO', 'nb_NO'), ('no', 'nn_NO', 'nn_NO'), ('pl_PL', 'pl_PL', 'pl_PL'),
          ('pt_PT', 'pt_PT', 'pt_PT'), ('pt_BR', 'pt_BR', 'pt_BR'), ('ro', 'ro_RO', 'ro_RO'), ('ru_RU', 'ru_RU', 'ru_RU'),
-         ('sv_SE', 'dictionaries/sv_SE', 'sv_SE'), ('tr_TR', 'tr_TR', 'tr_TR')]
+         ('sv_SE', 'dictionaries/sv_SE', 'sv_SE'), ('tr_TR', 'tr_TR', 'tr_TR'),
+         # the languages added on 2026-11-22 (D75) that LibreOffice has a dictionary for
+         ('uk_UA', 'uk_UA', 'uk_UA'), ('be_BY', 'be-official', 'be_BY'), ('bg_BG', 'bg_BG', 'bg_BG'),
+         ('sr', 'sr', 'sr_RS'), ('hr_HR', 'hr_HR', 'hr_HR'), ('bs_BA', 'bs_BA', 'bs_BA'), ('sl_SI', 'sl_SI', 'sl_SI'),
+         ('sk_SK', 'sk_SK', 'sk_SK'), ('sq_AL', 'sq_AL', 'sq_AL'), ('et_EE', 'et_EE', 'et_EE'),
+         ('lv_LV', 'lv_LV', 'lv_LV'), ('lt_LT', 'lt', 'lt_LT'), ('is', 'is', 'is_IS'), ('gl', 'gl_ES', 'gl_ES'),
+         ('he_IL', 'he_IL', 'he_IL')]
 
 
 def build_dicts(src, obj, dest, env, runner):

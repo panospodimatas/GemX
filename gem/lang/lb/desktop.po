@@ -1,0 +1,892 @@
+# GemX -- the desktop domain in Luxembourgish: the Desktop's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lb\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Console"
+msgstr "Konsol"
+
+msgid "Trash"
+msgstr "Pabeierkuerf"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d Element"
+msgstr[1] " %d Elementer"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][Keng weider Fënsteren:|maacht fir d'éischt eng zou.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][En Dossier kann net a sech|selwer geluecht ginn.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Do gëtt et schonn en|Element mat deem Numm.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][Et konnt net dohinner|geréckelt oder kopéiert|ginn.][ OK ]"
+
+msgid "Install %s?"
+msgstr "%s installéieren?"
+
+msgid "Replace %s with this version?"
+msgstr "%s duerch dës Versioun ersetzen?"
+
+msgid "Remove %s?"
+msgstr "%s ewechhuelen?"
+
+msgid "Cancel"
+msgstr "Ofbriechen"
+
+msgid "Remove"
+msgstr "Ewechhuelen"
+
+msgid "Install"
+msgstr "Installéieren"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Applikatioune ginn nëmmen um|Apparat selwer installéiert|an ewechgeholl.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Eng Applikatioun ass en|Dossier: e Fichier gëtt net|installéiert.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][Den Dossier vun enger Applikatioun|enthält hiert Programm, genee|esou genannt wéi den Dossier|(NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][Et konnt net|installéiert ginn.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][%.30s ewechhuelen?|Seng Astellungen a Fichieren|an C:\\USER\\APPS\\ bleiwen,|ausser Dir huelt alles|ewech.][Ofbriechen|Ewechhuelen|Alles]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][Et konnt net|ewechgeholl ginn.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][De Pabeierkuerf ass eidel.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Pabeierkuerf eidel maachen?|Säin %d Element gëtt|geläscht.][Ofbriechen|Läschen]"
+msgstr[1] "[2][Pabeierkuerf eidel maachen?|Seng %d Elementer ginn|geläscht.][Ofbriechen|Läschen]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][En Atari-ST-GEM-Programm|leeft ënner GEM68, dat an|enger spéiderer Versioun|kënnt.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][D'Programm konnt net|gestart ginn.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][D'Konsolefënster konnt|net gestart ginn.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Keng Applikatioun mécht|dëst Dokument op.][ OK ]"
+
+msgid "Appearance"
+msgstr "Ausgesinn"
+
+msgid "Theme"
+msgstr "Thema"
+
+msgid "Light or dark"
+msgstr "Hell oder däischter"
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "Dark"
+msgstr "Däischter"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Blue"
+msgstr "Blo"
+
+msgid "Teal"
+msgstr "Petrol"
+
+msgid "Green"
+msgstr "Gréng"
+
+msgid "Yellow"
+msgstr "Giel"
+
+msgid "Orange"
+msgstr "Orange"
+
+msgid "Red"
+msgstr "Rout"
+
+msgid "Pink"
+msgstr "Rosa"
+
+msgid "Purple"
+msgstr "Lila"
+
+msgid "Slate"
+msgstr "Schifer"
+
+msgid "Accent"
+msgstr "Akzentfaarf"
+
+msgid "Greek"
+msgstr "Griichesch"
+
+msgid "Russian"
+msgstr "Russesch"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Tierkesch"
+
+msgid "Number:"
+msgstr "Zuel:"
+
+msgid "Money:"
+msgstr "Suen:"
+
+msgid "Date and time:"
+msgstr "Datum an Zäit:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "D'Adress iwwer DHCP, beim Start."
+
+msgid "Its details are shown in a later version."
+msgstr "Detailer weist eng spéider Versioun."
+
+msgid "32-bit colour"
+msgstr "32-Bit-Faarf"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Wéi d'ASSIGN.SYS vu GEM et seet"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Nach net do: de Sound-Server kënnt an enger spéiderer Versioun."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Nach net do: Drécken kënnt an enger spéiderer Versioun."
+
+msgid "Network"
+msgstr "Netzwierk"
+
+msgid "Screen"
+msgstr "Bildschierm"
+
+msgid "Sound"
+msgstr "Toun"
+
+msgid "Locale"
+msgstr "Regioun a Sprooch"
+
+msgid "Keyboard"
+msgstr "Tastatur"
+
+msgid "Printers"
+msgstr "Drécker"
+
+msgid "Connection"
+msgstr "Verbindung"
+
+msgid "The machine's name"
+msgstr "Den Numm vum Computer"
+
+msgid "Set"
+msgstr "Setzen"
+
+msgid "Now"
+msgstr "Elo"
+
+msgid "At GEM's next start"
+msgstr "Beim nächste Start vu GEM"
+
+msgid "The firmware's framebuffer, GemX's GEM screen."
+msgstr "De Bildspäicher vun der Firmware, dem GemX säi GEM-Bildschierm."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG setzt en beim nächste Start vu GEM."
+
+msgid "The sound server"
+msgstr "De Sound-Server"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "D'Thema, hell oder däischter, an d'Akzentfaarf."
+
+msgid "Appearance…"
+msgstr "Ausgesinn…"
+
+msgid "Language and region"
+msgstr "Sprooch a Regioun"
+
+msgid "Formats"
+msgstr "Formater"
+
+msgid "The Atari ST programs' character set"
+msgstr "Zeechesaz vun den Atari-ST-Programmer"
+
+msgid "Programs started from now on use these."
+msgstr "Programmer, déi vun elo un gestart ginn, benotzen dës."
+
+msgid "Keyboards"
+msgstr "Tastaturen"
+
+msgid "Add…"
+msgstr "Derbäisetzen…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "Déi gewielt gëllt direkt, fir all Programm."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Shift: déi nächst Tastatur."
+
+msgid "Try it:"
+msgstr "Ausprobéieren:"
+
+msgid "Close"
+msgstr "Zoumaachen"
+
+msgid "Settings"
+msgstr "Astellungen"
+
+msgid "File"
+msgstr "Fichier"
+
+msgid "View"
+msgstr "Usiicht"
+
+msgid "Options"
+msgstr "Optiounen"
+
+msgid "Information…"
+msgstr "Informatioun…"
+
+msgid "Open"
+msgstr "Opmaachen"
+
+msgid "Info/Rename…"
+msgstr "Info/Ëmbenennen…"
+
+msgid "New Folder…"
+msgstr "Neien Dossier…"
+
+msgid "Close window"
+msgstr "Fënster zoumaachen"
+
+msgid "Format…"
+msgstr "Formatéieren…"
+
+msgid "To Output"
+msgstr "Bei d'Ausgab"
+
+msgid "Quit"
+msgstr "Ophalen"
+
+msgid "Show contents"
+msgstr "Inhalt weisen"
+
+msgid "Empty trash"
+msgstr "Pabeierkuerf eidel maachen"
+
+msgid "Show as Icons"
+msgstr "Als Symboler weisen"
+
+msgid "Show as Text"
+msgstr "Als Text weisen"
+
+msgid "Sort by Name"
+msgstr "No Numm sortéieren"
+
+msgid "Sort by Date"
+msgstr "No Datum sortéieren"
+
+msgid "Sort by Size"
+msgstr "No Gréisst sortéieren"
+
+msgid "Sort by Type"
+msgstr "No Typ sortéieren"
+
+msgid "Settings…"
+msgstr "Astellungen…"
+
+msgid "Print queue…"
+msgstr "Dréckschlaang…"
+
+msgid "Enter Commands"
+msgstr "Befeeler aginn"
+
+msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][GemX|den GEM-Desktop||GemX a GEM, 64 Bit,|fir de Raspberry Pi][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][Keng Ausgab do:|keng Konsol ass op.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Desktop ophalen?|All Programmer ginn ofgeschloss.][Ophalen|Ofbriechen]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Wielt fir d'éischt e Fichier|oder en Dossier.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][Lafwierker an de Pabeierkuerf|hu keen Numm fir z'änneren.][ OK ]"
+
+msgid "Type:"
+msgstr "Typ:"
+
+msgid "Application"
+msgstr "Applikatioun"
+
+msgid "Folder"
+msgstr "Dossier"
+
+msgid "Program"
+msgstr "Programm"
+
+msgid "In:"
+msgstr "An:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Enthält %d Element"
+msgstr[1] "Enthält %d Elementer"
+
+msgid "Size:"
+msgstr "Gréisst:"
+
+msgid "bytes"
+msgstr "Bytes"
+
+msgid "Changed:"
+msgstr "Geännert:"
+
+msgid "Info/Rename"
+msgstr "Info/Ëmbenennen"
+
+msgid "Name:"
+msgstr "Numm:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][Dat ass kee gültegen|Fichiersnumm.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][Et konnt net ëmbenannt|ginn.][ OK ]"
+
+msgid "New Folder"
+msgstr "Neien Dossier"
+
+msgid "Name of the new folder:"
+msgstr "Numm vum neien Dossier:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][Dat ass kee gültegen|Dossiersnumm.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][Den Dossier konnt net|ugeluecht ginn.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "Desktop-Info…"
+
+msgid "Search…"
+msgstr "Sichen…"
+
+msgid "New folder…"
+msgstr "Neien Dossier…"
+
+msgid "Close folder"
+msgstr "Dossier zoumaachen"
+
+msgid "Close top window"
+msgstr "Iewescht Fënster zoumaachen"
+
+msgid "Cycle windows"
+msgstr "Fënstere wiesselen"
+
+msgid "Select all items"
+msgstr "Alles auswielen"
+
+msgid "Set file mask…"
+msgstr "Fichiersmask setzen…"
+
+msgid "Delete…"
+msgstr "Läschen…"
+
+msgid "Shut down"
+msgstr "Ausschalten"
+
+msgid "Show as icons"
+msgstr "Als Symboler"
+
+msgid "Show as text"
+msgstr "Als Text"
+
+msgid "Sort by name"
+msgstr "No Numm"
+
+msgid "Sort by type"
+msgstr "No Typ"
+
+msgid "Sort by size"
+msgstr "No Gréisst"
+
+msgid "Sort by date"
+msgstr "No Datum"
+
+msgid "No sort"
+msgstr "Onsortéiert"
+
+msgid "Size to fit"
+msgstr "Upassen"
+
+msgid "Set background…"
+msgstr "Hannergrond…"
+
+msgid "Install icon…"
+msgstr "Symbol umellen…"
+
+msgid "Install application…"
+msgstr "Applikatioun umellen…"
+
+msgid "Install devices"
+msgstr "Lafwierker umellen"
+
+msgid "Remove desktop icon"
+msgstr "Desktopsymbol läschen"
+
+msgid "Set preferences…"
+msgstr "Virastellungen…"
+
+msgid "Desktop configuration…"
+msgstr "Desktop astellen…"
+
+msgid "Change resolution…"
+msgstr "Opléisung wiesselen…"
+
+msgid "Read .INF file…"
+msgstr ".INF-Fichier liesen…"
+
+msgid "Save desktop…"
+msgstr "Desktop späicheren…"
+
+msgid "Confirm copies:"
+msgstr "Kopie bestätegen:"
+
+msgid "Confirm deletes:"
+msgstr "Läsche bestätegen:"
+
+msgid "Confirm overwrites:"
+msgstr "Iwwerschreiwe bestätegen:"
+
+msgid "Yes"
+msgstr "Jo"
+
+msgid "No"
+msgstr "Neen"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Numm vun de Fichieren (* an ? stinn fir all Zeechen):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Kee Fichier heescht %.40s|an %.40s.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Maacht fir d'éischt d'Fënster|vun engem Dossier op.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Gewisen Fichieren (* an ? stinn fir all Zeechen):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Ausschalten?|All Programmer ginn ofgeschloss,|duerno start de Pi nei.][Ofbriechen|Ausschalten]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][%d Element kopéieren?][Ofbriechen|Kopéieren]"
+msgstr[1] "[2][%d Elementer kopéieren?][Ofbriechen|Kopéieren]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][%d Element an de|Pabeierkuerf leeën?][Ofbriechen|Läschen]"
+msgstr[1] "[2][%d Elementer an de|Pabeierkuerf leeën?][Ofbriechen|Läschen]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s ass schonn do.|Ersetzen?][Ausloossen|Ersetzen]"
+
+msgid "Printer"
+msgstr "Drécker"
+
+msgid "Icon:"
+msgstr "Symbol:"
+
+msgid "Window"
+msgstr "Fënster"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Boot status:"
+msgstr "Bootstatus:"
+
+msgid "Default dir:"
+msgstr "Startdossier:"
+
+msgid "Parameter:"
+msgstr "Parameter:"
+
+msgid "Full path"
+msgstr "Voll Pad"
+
+msgid "File name"
+msgstr "Fichiersnumm"
+
+msgid "Arguments: ___________"
+msgstr "Argumenter: ___________"
+
+msgid "Document type: ___"
+msgstr "Dokumenttyp: ___"
+
+msgid "Install as: F__"
+msgstr "Umellen als: F__"
+
+msgid "Hard disk"
+msgstr "Festplack"
+
+msgid "Floppy disk"
+msgstr "Disquette"
+
+msgid "Removable disk"
+msgstr "Wiesseldatenträger"
+
+msgid "Document"
+msgstr "Dokument"
+
+msgid "RAM disk"
+msgstr "RAM-Disk"
+
+msgid "System"
+msgstr "System"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Symbolnumm:"
+
+msgid "Files named:"
+msgstr "Fichiere mam Numm:"
+
+msgid "Default viewer"
+msgstr "Standardbetruechter"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][Drécken kënnt an enger|spéiderer Versioun.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Wielt fir d'éischt|e Programm.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Wielt fir d'éischt|e Symbol.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Den Desktop konnt net|gespäichert ginn.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][De Fichier konnt net|gelies ginn.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s gëtt et net|méi. Symbol ewechhuelen?][Ofbriechen|Ewechhuelen]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (Standard)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Nach keen: sicht een, oder gitt seng Adress hei ënnen an."
+
+msgid "The queue: %d jobs"
+msgstr "D'Waardeschlaang: %d Opträg"
+
+msgid "The queue: empty"
+msgstr "D'Waardeschlaang: eidel"
+
+msgid "Make default"
+msgstr "Als Standard"
+
+msgid "Test page"
+msgstr "Testsäit"
+
+msgid "Find…"
+msgstr "Sichen…"
+
+msgid "Address:"
+msgstr "Adress:"
+
+msgid "Add"
+msgstr "Derbäisetzen"
+
+msgid "Nine printers already."
+msgstr "Schonn néng Drécker."
+
+msgid "Added %.40s: %.60s"
+msgstr "Derbäigesat %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "Eng Testsäit fir %.60s an der Waardeschlaang."
+
+msgid "No printers answered on the network."
+msgstr "Keen Drécker huet am Netzwierk geäntwert."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Gitt eng Adress an: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Optrag"
+
+msgid "State"
+msgstr "Status"
+
+msgid "Pages"
+msgstr "Säiten"
+
+msgid "printing"
+msgstr "dréckt"
+
+msgid "held"
+msgstr "ugehalen"
+
+msgid "failed"
+msgstr "feelgeschloen"
+
+msgid "queued"
+msgstr "waart"
+
+msgid "Nothing to print."
+msgstr "Näischt ze drécken."
+
+msgid "More jobs wait after these."
+msgstr "Weider Opträg waarden no dësen."
+
+msgid "Cancel job"
+msgstr "Optrag ofbriechen"
+
+msgid "Retry"
+msgstr "Nach eng Kéier"
+
+msgid "Print queue"
+msgstr "Dréckschlaang"
+
+msgid "channels"
+msgstr "Kanäl"
+
+msgid "of"
+msgstr "vun"
+
+msgid "streams playing"
+msgstr "Streams spillen"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Leeft: SOUND.PRG mëscht den Toun vun de Programmer."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Leeft net: dat éischt Programm, dat Toun ofspillt, start et."
+
+msgid "Output: the headphone jack."
+msgstr "Ausgab: d'Kopfhörerbuchs."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Ausgab: keng (keng Kopfhörerbuchs hei)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Weisen"
+
+msgid "Edit"
+msgstr "Beaarbechten"
+
+msgid "Run"
+msgstr "Ausféieren"
+
+msgid "Previous"
+msgstr "Zréck"
+
+msgid "Next"
+msgstr "Weider"
+
+msgid "Page %d of %d"
+msgstr "Säit %d vun %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "E Shell-Skript: weisen, beaarbechten oder ausféieren?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "E Batch-Fichier: weisen, beaarbechten oder ausféieren?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s ass net installéiert:|et féiert dëse Skript aus.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad ass net|installéiert.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][E Programm gehéiert an en|eegenen Dossier: C:\\APPS\\%.30s.|Als Applikatioun installéieren?][Ofbriechen|Ariichten]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s ass schonn installéiert.|Ersetzen?][Ofbriechen|Ersetzen]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|ass installéiert.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s ass keng Applikatioun:|dat ass en Dossier NAME.gbx|mat NAME.PRG, en Dossier|domat, oder e Programm.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s ass eng Applikatioun.|An Applikatiounen installéieren,|oder do opmaachen, wou se ass?][Ofbriechen|Opmaachen|Ariichten]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s kann net den|Numm vun enger Applikatioun|sinn.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][%.30s konnt net an|C:\\APPS installéiert ginn.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s ass net signéiert:|näischt seet, wien et gemaach|huet, oder datt et esou ass,|wéi et gemaach gouf.|Trotzdeem installéieren?][Ofbriechen|Ariichten]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s ass mat engem Schlëssel|signéiert, deem dëse Computer|net vertraut. Trotzdeem|installéieren?][Ofbriechen|Ariichten]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s passt net zu senger|Signatur: et gouf nom|Signéieren geännert. Et gëtt|net installéiert.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
+msgstr "[1][%.30s brauch e méi neit|GemX: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][GemX Vers. π (%s),|Revisioun %s||Den GEM-Desktop, 64 Bit,|fir de Raspberry Pi 3][ OK |Crédits]"
+
+msgid "Credits"
+msgstr "Crédits"
+
+msgid "Keep in Dock"
+msgstr "Am Dock halen"
+
+msgid "Remove from Dock"
+msgstr "Aus dem Dock ewechhuelen"
+
+msgid "Desktop colour"
+msgstr "Desktopfaarf"
+
+msgid "Theme's default"
+msgstr "Standard vum Thema"
+
+msgid "Muted ST green"
+msgstr "Gedämpft ST-Gréng"
+
+msgid "Slate blue"
+msgstr "Schiferblo"
+
+msgid "Steel grey"
+msgstr "Stolgro"
+
+msgid "Midnight navy"
+msgstr "Mëttnuechtsblo"
+
+msgid "Classic ST green"
+msgstr "Klassescht ST-Gréng"
+
+msgid "Version %s, revision %s"
+msgstr "Versioun %s, Revisioun %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "Den GEM-Desktop, 64 Bit, op NetBSD"
+
+msgid "Remote login (SSH)"
+msgstr "Fernumeldung (SSH)"
+
+msgid "On"
+msgstr "Un"
+
+msgid "Off"
+msgstr "Aus"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Zäitzon"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "Déi vum Computer, fir jiddereen: d'Passwuert vun engem Admin gëtt gefrot."
+
+msgid "to change the machine's time zone"
+msgstr "fir d'Zäitzon vum Computer z'änneren"
+
+msgid "More…"
+msgstr "Méi…"
+
+msgid "Compress"
+msgstr "Kompriméieren"
+
+msgid "Archive"
+msgstr "Archiv"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Wielt fir d'éischt Fichieren|oder Dossieren an enger Fënster.][ OK ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][Keen Archivprogramm (bsdtar)|op dësem Computer.][ OK ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][D'Archiv gouf net|erstallt.][ OK ]"
+
+msgid "Code pages"
+msgstr "Codesäiten"
+
+msgid "United States"
+msgstr "Vereenegt Staaten"
+
+msgid "Western Europe"
+msgstr "Westeuropa"
+
+msgid "Central Europe"
+msgstr "Mëtteleuropa"
+
+msgid "Arabic"
+msgstr "Arabesch"
+
+msgid "Text and file names: UTF-8"
+msgstr "Texter a Fichiersnimm: UTF-8"
+
+msgid "Baltic"
+msgstr "Baltesch"
+
+msgid "South Europe"
+msgstr "Südeuropa"
+
+msgid "Cyrillic"
+msgstr "Kyrillesch"
+
+msgid "Icelandic"
+msgstr "Islännesch"
+
+msgid "Hebrew"
+msgstr "Hebräesch"
+
+msgid "Ukrainian"
+msgstr "Ukrainesch"
+
+msgid "Belarusian"
+msgstr "Belarussesch"
+
+msgid "Atari ST (no Atari set for this language)"
+msgstr "Atari ST (keen Atari-Zeechesaz fir dës Sprooch)"

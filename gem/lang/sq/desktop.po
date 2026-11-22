@@ -1,0 +1,892 @@
+# GemX -- the desktop domain in Albanian: the Desktop's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sq\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Desktop"
+msgstr "Desktopi"
+
+msgid "Console"
+msgstr "Konsola"
+
+msgid "Trash"
+msgstr "Koshi"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d objekt"
+msgstr[1] " %d objekte"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][Nuk ka më dritare:|mbyllni njërën më parë.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Një dosje nuk mund të|vendoset brenda vetes.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Atje ka tashmë një objekt|me këtë emër.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][Nuk mund të zhvendosej|ose të kopjohej atje.][ OK ]"
+
+msgid "Install %s?"
+msgstr "Të instalohet %s?"
+
+msgid "Replace %s with this version?"
+msgstr "Të zëvendësohet %s me këtë version?"
+
+msgid "Remove %s?"
+msgstr "Të hiqet %s?"
+
+msgid "Cancel"
+msgstr "Anulo"
+
+msgid "Remove"
+msgstr "Hiq"
+
+msgid "Install"
+msgstr "Instalo"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Aplikacionet instalohen dhe|hiqen vetëm në vetë|kompjuterin.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Një aplikacion është dosje:|një skedar nuk instalohet.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][Dosja e një aplikacioni|përmban programin e tij, me|të njëjtin emër si dosja|(NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][Nuk mund të instalohej.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][Të hiqet %.30s?|Cilësimet dhe skedarët e tij|në C:\\USER\\APPS\\ ruhen,|përveç nëse hiqni gjithçka.][Anulo|Hiq|Hiq gjithçka]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][Nuk mund të hiqej.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][Koshi është bosh.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Të zbrazet koshi?|%d objekt do të|fshihet.][Anulo|Fshi]"
+msgstr[1] "[2][Të zbrazet koshi?|%d objekte do të|fshihen.][Anulo|Fshi]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Një program GEM i Atari ST|punon nën GEM68, që vjen|në një version të mëvonshëm.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][Programi nuk mund të|nisej.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][Dritarja e konsolës nuk|mund të nisej.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Asnjë aplikacion nuk e hap|këtë dokument.][ OK ]"
+
+msgid "Appearance"
+msgstr "Paraqitja"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Light or dark"
+msgstr "E çelët ose e errët"
+
+msgid "Light"
+msgstr "E çelët"
+
+msgid "Dark"
+msgstr "E errët"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Default"
+msgstr "Parazgjedhje"
+
+msgid "Blue"
+msgstr "Blu"
+
+msgid "Teal"
+msgstr "Blu-jeshile"
+
+msgid "Green"
+msgstr "Jeshile"
+
+msgid "Yellow"
+msgstr "E verdhë"
+
+msgid "Orange"
+msgstr "Portokalli"
+
+msgid "Red"
+msgstr "E kuqe"
+
+msgid "Pink"
+msgstr "Rozë"
+
+msgid "Purple"
+msgstr "Vjollcë"
+
+msgid "Slate"
+msgstr "Gri plumbi"
+
+msgid "Accent"
+msgstr "Ngjyra e theksimit"
+
+msgid "Greek"
+msgstr "Greqisht"
+
+msgid "Russian"
+msgstr "Rusisht"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Turqisht"
+
+msgid "Number:"
+msgstr "Numri:"
+
+msgid "Money:"
+msgstr "Monedha:"
+
+msgid "Date and time:"
+msgstr "Data dhe ora:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "Adresa e tij me DHCP, kur niset."
+
+msgid "Its details are shown in a later version."
+msgstr "Hollësitë shfaqen në një version të mëvonshëm."
+
+msgid "32-bit colour"
+msgstr "Ngjyra 32-bit"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Sipas ASSIGN.SYS të GEM"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Ende jo: serveri i zërit vjen në një version të mëvonshëm."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Ende jo: printimi vjen në një version të mëvonshëm."
+
+msgid "Network"
+msgstr "Rrjeti"
+
+msgid "Screen"
+msgstr "Ekrani"
+
+msgid "Sound"
+msgstr "Zëri"
+
+msgid "Locale"
+msgstr "Rajoni dhe gjuha"
+
+msgid "Keyboard"
+msgstr "Tastiera"
+
+msgid "Printers"
+msgstr "Printerët"
+
+msgid "Connection"
+msgstr "Lidhja"
+
+msgid "The machine's name"
+msgstr "Emri i kompjuterit"
+
+msgid "Set"
+msgstr "Vendos"
+
+msgid "Now"
+msgstr "Tani"
+
+msgid "At GEM's next start"
+msgstr "Në nisjen e ardhshme të GEM"
+
+msgid "The firmware's framebuffer, GemX's GEM screen."
+msgstr "Buferi i ekranit i firmware-it, ekrani GEM i GemX."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG e vendos kur GEM niset sërish."
+
+msgid "The sound server"
+msgstr "Serveri i zërit"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "Tema, e çelët ose e errët, dhe ngjyra e theksimit."
+
+msgid "Appearance…"
+msgstr "Paraqitja…"
+
+msgid "Language and region"
+msgstr "Gjuha dhe rajoni"
+
+msgid "Formats"
+msgstr "Formatet"
+
+msgid "The Atari ST programs' character set"
+msgstr "Grupi i karaktereve i programeve Atari ST"
+
+msgid "Programs started from now on use these."
+msgstr "Programet që nisen tani e tutje i përdorin këto."
+
+msgid "Keyboards"
+msgstr "Tastierat"
+
+msgid "Add…"
+msgstr "Shto…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "E zgjedhura vlen menjëherë, për çdo program."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Shift: tastiera tjetër."
+
+msgid "Try it:"
+msgstr "Provojeni:"
+
+msgid "Close"
+msgstr "Mbyll"
+
+msgid "Settings"
+msgstr "Cilësimet"
+
+msgid "File"
+msgstr "Skedar"
+
+msgid "View"
+msgstr "Pamja"
+
+msgid "Options"
+msgstr "Opsionet"
+
+msgid "Information…"
+msgstr "Informacion…"
+
+msgid "Open"
+msgstr "Hap"
+
+msgid "Info/Rename…"
+msgstr "Info/Riemërto…"
+
+msgid "New Folder…"
+msgstr "Dosje e re…"
+
+msgid "Close window"
+msgstr "Mbyll dritaren"
+
+msgid "Format…"
+msgstr "Formato…"
+
+msgid "To Output"
+msgstr "Te dalja"
+
+msgid "Quit"
+msgstr "Dil"
+
+msgid "Show contents"
+msgstr "Shfaq përmbajtjen"
+
+msgid "Empty trash"
+msgstr "Zbraz koshin"
+
+msgid "Show as Icons"
+msgstr "Shfaq si ikona"
+
+msgid "Show as Text"
+msgstr "Shfaq si tekst"
+
+msgid "Sort by Name"
+msgstr "Rendit sipas emrit"
+
+msgid "Sort by Date"
+msgstr "Rendit sipas datës"
+
+msgid "Sort by Size"
+msgstr "Rendit sipas madhësisë"
+
+msgid "Sort by Type"
+msgstr "Rendit sipas llojit"
+
+msgid "Settings…"
+msgstr "Cilësimet…"
+
+msgid "Print queue…"
+msgstr "Radha e printimit…"
+
+msgid "Enter Commands"
+msgstr "Fut komanda"
+
+msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][GemX|Desktopi GEM||GemX dhe GEM, 64-bit,|për Raspberry Pi][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][Nuk ka dalje për të shfaqur:|asnjë konsolë nuk është hapur.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Të dilet nga Desktopi?|Çdo program do të mbyllet.][Dil|Anulo]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Zgjidhni më parë një|skedar ose një dosje.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][Njësitë e diskut dhe koshi|nuk kanë emër për t'u ndryshuar.][ OK ]"
+
+msgid "Type:"
+msgstr "Lloji:"
+
+msgid "Application"
+msgstr "Aplikacion"
+
+msgid "Folder"
+msgstr "Dosje"
+
+msgid "Program"
+msgstr "Program"
+
+msgid "In:"
+msgstr "Në:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Përmban %d objekt"
+msgstr[1] "Përmban %d objekte"
+
+msgid "Size:"
+msgstr "Madhësia:"
+
+msgid "bytes"
+msgstr "bajte"
+
+msgid "Changed:"
+msgstr "Ndryshuar më:"
+
+msgid "Info/Rename"
+msgstr "Info/Riemërto"
+
+msgid "Name:"
+msgstr "Emri:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][Ky nuk është emër i vlefshëm|skedari.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][Nuk mund të riemërtohej.][ OK ]"
+
+msgid "New Folder"
+msgstr "Dosje e re"
+
+msgid "Name of the new folder:"
+msgstr "Emri i dosjes së re:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][Ky nuk është emër i vlefshëm|dosjeje.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][Dosja nuk mund të|krijohej.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "Info për desktopin…"
+
+msgid "Search…"
+msgstr "Kërko…"
+
+msgid "New folder…"
+msgstr "Dosje e re…"
+
+msgid "Close folder"
+msgstr "Mbyll dosjen"
+
+msgid "Close top window"
+msgstr "Mbyll dritaren e sipërme"
+
+msgid "Cycle windows"
+msgstr "Kalo nëpër dritare"
+
+msgid "Select all items"
+msgstr "Përzgjidh të gjitha"
+
+msgid "Set file mask…"
+msgstr "Vendos maskën e skedarëve…"
+
+msgid "Delete…"
+msgstr "Fshi…"
+
+msgid "Shut down"
+msgstr "Fik"
+
+msgid "Show as icons"
+msgstr "Si ikona"
+
+msgid "Show as text"
+msgstr "Si tekst"
+
+msgid "Sort by name"
+msgstr "Sipas emrit"
+
+msgid "Sort by type"
+msgstr "Sipas llojit"
+
+msgid "Sort by size"
+msgstr "Sipas madhësisë"
+
+msgid "Sort by date"
+msgstr "Sipas datës"
+
+msgid "No sort"
+msgstr "Pa renditje"
+
+msgid "Size to fit"
+msgstr "Përshtat madhësinë"
+
+msgid "Set background…"
+msgstr "Sfondi…"
+
+msgid "Install icon…"
+msgstr "Instalo ikonë…"
+
+msgid "Install application…"
+msgstr "Instalo aplikacion…"
+
+msgid "Install devices"
+msgstr "Instalo njësitë"
+
+msgid "Remove desktop icon"
+msgstr "Hiq ikonën e desktopit"
+
+msgid "Set preferences…"
+msgstr "Preferencat…"
+
+msgid "Desktop configuration…"
+msgstr "Konfigurimi i desktopit…"
+
+msgid "Change resolution…"
+msgstr "Ndrysho rezolucionin…"
+
+msgid "Read .INF file…"
+msgstr "Lexo skedarin .INF…"
+
+msgid "Save desktop…"
+msgstr "Ruaj desktopin…"
+
+msgid "Confirm copies:"
+msgstr "Konfirmo kopjimet:"
+
+msgid "Confirm deletes:"
+msgstr "Konfirmo fshirjet:"
+
+msgid "Confirm overwrites:"
+msgstr "Konfirmo mbishkrimet:"
+
+msgid "Yes"
+msgstr "Po"
+
+msgid "No"
+msgstr "Jo"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Gjej skedarët me emrin (* dhe ? zëvendësojnë çdo shenjë):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Asnjë skedar me emrin %.40s|në %.40s.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Hapni më parë dritaren|e një dosjeje.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Shfaq skedarët me emrin (* dhe ? zëvendësojnë çdo shenjë):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Të fiket?|Çdo program do të mbyllet,|pastaj Pi riniset.][Anulo|Fik]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][Të kopjohet %d objekt?][Anulo|Kopjo]"
+msgstr[1] "[2][Të kopjohen %d objekte?][Anulo|Kopjo]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][Të hidhet %d objekt|në kosh?][Anulo|Fshi]"
+msgstr[1] "[2][Të hidhen %d objekte|në kosh?][Anulo|Fshi]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s ekziston tashmë.|Të zëvendësohet?][Kapërce|Zëvendëso]"
+
+msgid "Printer"
+msgstr "Printeri"
+
+msgid "Icon:"
+msgstr "Ikona:"
+
+msgid "Window"
+msgstr "Dritarja"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Boot status:"
+msgstr "Gjendja në nisje:"
+
+msgid "Default dir:"
+msgstr "Dosja fillestare:"
+
+msgid "Parameter:"
+msgstr "Parametri:"
+
+msgid "Full path"
+msgstr "Shtegu i plotë"
+
+msgid "File name"
+msgstr "Emri i skedarit"
+
+msgid "Arguments: ___________"
+msgstr "Argumentet: ___________"
+
+msgid "Document type: ___"
+msgstr "Lloji i dokumentit: ___"
+
+msgid "Install as: F__"
+msgstr "Instalo si: F__"
+
+msgid "Hard disk"
+msgstr "Disk i ngurtë"
+
+msgid "Floppy disk"
+msgstr "Disketë"
+
+msgid "Removable disk"
+msgstr "Disk i lëvizshëm"
+
+msgid "Document"
+msgstr "Dokument"
+
+msgid "RAM disk"
+msgstr "Disk RAM"
+
+msgid "System"
+msgstr "Sistemi"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Etiketa e ikonës:"
+
+msgid "Files named:"
+msgstr "Skedarët me emër:"
+
+msgid "Default viewer"
+msgstr "Shikuesi i parazgjedhur"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][Printimi vjen në një|version të mëvonshëm.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Zgjidhni më parë|një program.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Zgjidhni më parë|një ikonë.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Desktopi nuk mund të|ruhej.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][Ai skedar nuk mund të|lexohej.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s nuk ekziston më.|Të hiqet ikona e tij?][Anulo|Hiq]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (i parazgjedhur)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Ende asnjë: gjeni një, ose shkruani adresën e tij më poshtë."
+
+msgid "The queue: %d jobs"
+msgstr "Radha: %d punë"
+
+msgid "The queue: empty"
+msgstr "Radha: bosh"
+
+msgid "Make default"
+msgstr "Bëje parazgjedhje"
+
+msgid "Test page"
+msgstr "Faqe prove"
+
+msgid "Find…"
+msgstr "Gjej…"
+
+msgid "Address:"
+msgstr "Adresa:"
+
+msgid "Add"
+msgstr "Shto"
+
+msgid "Nine printers already."
+msgstr "Tashmë ka nëntë printerë."
+
+msgid "Added %.40s: %.60s"
+msgstr "U shtua %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "Një faqe prove u vu në radhë për %.60s."
+
+msgid "No printers answered on the network."
+msgstr "Asnjë printer nuk u përgjigj në rrjet."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Shkruani një adresë: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Puna"
+
+msgid "State"
+msgstr "Gjendja"
+
+msgid "Pages"
+msgstr "Faqet"
+
+msgid "printing"
+msgstr "po printohet"
+
+msgid "held"
+msgstr "pezulluar"
+
+msgid "failed"
+msgstr "dështoi"
+
+msgid "queued"
+msgstr "në radhë"
+
+msgid "Nothing to print."
+msgstr "Asgjë për të printuar."
+
+msgid "More jobs wait after these."
+msgstr "Punë të tjera presin pas këtyre."
+
+msgid "Cancel job"
+msgstr "Anulo punën"
+
+msgid "Retry"
+msgstr "Riprovo"
+
+msgid "Print queue"
+msgstr "Radha e printimit"
+
+msgid "channels"
+msgstr "kanale"
+
+msgid "of"
+msgstr "nga"
+
+msgid "streams playing"
+msgstr "rrjedha në luajtje"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Në punë: SOUND.PRG përzien zërin e programeve."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Jo në punë: e nis programi i parë që luan zë."
+
+msgid "Output: the headphone jack."
+msgstr "Dalja: foleja e kufjeve."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Dalja: asnjë (këtu nuk ka fole kufjesh)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Shfaq"
+
+msgid "Edit"
+msgstr "Përpuno"
+
+msgid "Run"
+msgstr "Ekzekuto"
+
+msgid "Previous"
+msgstr "Mbrapa"
+
+msgid "Next"
+msgstr "Përpara"
+
+msgid "Page %d of %d"
+msgstr "Faqja %d nga %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Një skript shell: të shfaqet, të përpunohet apo të ekzekutohet?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Një skedar batch: të shfaqet, të përpunohet apo të ekzekutohet?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s nuk është i instaluar:|ai e ekzekuton këtë skript.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad nuk është|i instaluar.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Një program shkon në dosjen|e vet: C:\\APPS\\%.30s.|Të instalohet si aplikacion?][Anulo|Instalo]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s është instaluar tashmë.|Të zëvendësohet?][Anulo|Zëvendëso]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|u instalua.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s nuk është aplikacion:|i tillë është një paketë NAME.gbx|me NAME.PRG, një dosje|me të, ose një program.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s është aplikacion.|Të instalohet te Aplikacionet,|apo të hapet aty ku është?][Anulo|Hap|Instalo]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s nuk mund të jetë|emër aplikacioni.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][%.30s nuk mund të|instalohej në C:\\APPS.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s nuk është i nënshkruar:|asgjë nuk tregon kush e bëri,|as që është ashtu siç e bënë.|Të instalohet gjithsesi?][Anulo|Instalo]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s është nënshkruar me|një çelës që ky kompjuter|nuk e beson.|Të instalohet gjithsesi?][Anulo|Instalo]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s nuk përputhet me|nënshkrimin e vet: u ndryshua|pasi u nënshkrua.|Nuk instalohet.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
+msgstr "[1][%.30s kërkon një GemX|më të ri: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][GemX ver. π (%s),|rishikimi %s||Desktopi GEM, 64-bit,|për Raspberry Pi 3][ OK |Mirënjohje]"
+
+msgid "Credits"
+msgstr "Mirënjohje"
+
+msgid "Keep in Dock"
+msgstr "Mbaje në Dock"
+
+msgid "Remove from Dock"
+msgstr "Hiqe nga Dock"
+
+msgid "Desktop colour"
+msgstr "Ngjyra e desktopit"
+
+msgid "Theme's default"
+msgstr "Parazgjedhja e temës"
+
+msgid "Muted ST green"
+msgstr "Jeshile ST e zbehtë"
+
+msgid "Slate blue"
+msgstr "Blu plumbi"
+
+msgid "Steel grey"
+msgstr "Gri çeliku"
+
+msgid "Midnight navy"
+msgstr "Blu e mesnatës"
+
+msgid "Classic ST green"
+msgstr "Jeshile ST klasike"
+
+msgid "Version %s, revision %s"
+msgstr "Versioni %s, rishikimi %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "Desktopi GEM, 64-bit, në NetBSD"
+
+msgid "Remote login (SSH)"
+msgstr "Hyrje në distancë (SSH)"
+
+msgid "On"
+msgstr "Aktiv"
+
+msgid "Off"
+msgstr "Joaktiv"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Zona kohore"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "E kompjuterit, për të gjithë: kërkohet fjalëkalimi i një administratori."
+
+msgid "to change the machine's time zone"
+msgstr "për të ndryshuar zonën kohore të kompjuterit"
+
+msgid "More…"
+msgstr "Më shumë…"
+
+msgid "Compress"
+msgstr "Ngjesh"
+
+msgid "Archive"
+msgstr "Arkiv"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Zgjidhni më parë skedarë|ose dosje në një dritare.][ OK ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][Nuk ka arkivues (bsdtar)|në këtë kompjuter.][ OK ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][Arkivi nuk u krijua.][ OK ]"
+
+msgid "Code pages"
+msgstr "Faqet e kodit"
+
+msgid "United States"
+msgstr "Shtetet e Bashkuara"
+
+msgid "Western Europe"
+msgstr "Evropa Perëndimore"
+
+msgid "Central Europe"
+msgstr "Evropa Qendrore"
+
+msgid "Arabic"
+msgstr "Arabisht"
+
+msgid "Text and file names: UTF-8"
+msgstr "Teksti dhe emrat e skedarëve: UTF-8"
+
+msgid "Baltic"
+msgstr "Baltike"
+
+msgid "South Europe"
+msgstr "Evropa Jugore"
+
+msgid "Cyrillic"
+msgstr "Cirilike"
+
+msgid "Icelandic"
+msgstr "Islandisht"
+
+msgid "Hebrew"
+msgstr "Hebraisht"
+
+msgid "Ukrainian"
+msgstr "Ukrainisht"
+
+msgid "Belarusian"
+msgstr "Bjellorusisht"
+
+msgid "Atari ST (no Atari set for this language)"
+msgstr "Atari ST (asnjë grup Atari për këtë gjuhë)"

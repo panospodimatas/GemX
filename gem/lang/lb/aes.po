@@ -1,0 +1,206 @@
+# GemX -- the aes domain in Luxembourgish: the AES's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lb\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "This file was not found."
+msgstr "Dëse Fichier gouf net|fonnt."
+
+msgid "This folder was not found."
+msgstr "Dësen Dossier gouf net|fonnt."
+
+msgid "Too many files are open."
+msgstr "Ze vill Fichiere sinn|op."
+
+msgid "The file may not be|written or reached."
+msgstr "De Fichier kann net beschriwwen|oder erreecht ginn."
+
+msgid "There is not enough|memory for this."
+msgstr "Dofir ass net genuch|Späicher fräi."
+
+msgid "The environment is wrong."
+msgstr "D'Ëmfeld ass falsch."
+
+msgid "This is not a program|this system can run."
+msgstr "Dëst ass kee Programm, deen|dëse System ausféiere kann."
+
+msgid "There is no such drive."
+msgstr "Dëst Lafwierk gëtt et|net."
+
+msgid "The current folder|cannot be removed."
+msgstr "Den aktuellen Dossier kann|net ewechgeholl ginn."
+
+msgid "There are no more files."
+msgstr "Et gëtt keng weider|Fichieren."
+
+msgid "An error happened|in GEMDOS."
+msgstr "Am GEMDOS ass e Feeler|geschitt."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(GEMDOS-Feeler %d)][Ofbriechen]"
+
+msgid "Cancel"
+msgstr "Ofbriechen"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Directory:"
+msgstr "Verzeechnes:"
+
+msgid "Selection:"
+msgstr "Auswiel:"
+
+msgid "Select a file"
+msgstr "Fichier auswielen"
+
+msgid "Font"
+msgstr "Schrëft"
+
+msgid "Set"
+msgstr "Setzen"
+
+msgid "Fonts"
+msgstr "Schrëften"
+
+# the print dialog (pdlg.c, D117)
+msgid "Printer:"
+msgstr "Drécker:"
+
+msgid "File:"
+msgstr "Fichier:"
+
+msgid "Choose..."
+msgstr "Wielen..."
+
+msgid "Pages:"
+msgstr "Säiten:"
+
+msgid "All"
+msgstr "All"
+
+msgid "From"
+msgstr "Vun"
+
+msgid "to"
+msgstr "bis"
+
+msgid "Copies:"
+msgstr "Kopien:"
+
+msgid "Paper:"
+msgstr "Pabeier:"
+
+msgid "Orientation:"
+msgstr "Orientéierung:"
+
+msgid "Portrait"
+msgstr "Héichformat"
+
+msgid "Landscape"
+msgstr "Breetformat"
+
+msgid "Colour:"
+msgstr "Faarf:"
+
+msgid "Colour"
+msgstr "Faarf"
+
+msgid "Grey"
+msgstr "Gro"
+
+msgid "Quality:"
+msgstr "Qualitéit:"
+
+msgid "Sides:"
+msgstr "Säiten:"
+
+msgid "One side"
+msgstr "Eesäiteg"
+
+msgid "Both, long edge"
+msgstr "Zweesäiteg, laang Kant"
+
+msgid "Both, short edge"
+msgstr "Zweesäiteg, kuerz Kant"
+
+msgid "Print"
+msgstr "Drécken"
+
+msgid "Page setup"
+msgstr "Säit ariichten"
+
+msgid "PDF file"
+msgstr "PDF-Fichier"
+
+msgid "No printer"
+msgstr "Keen Drécker"
+
+msgid "Print to a PDF file"
+msgstr "An e PDF-Fichier drécken"
+
+msgid "Calculator"
+msgstr "Rechner"
+
+msgid " Calculator "
+msgstr " Rechner "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "Iwwer %s..."
+
+msgid "Console"
+msgstr "Konsol"
+
+msgid "File"
+msgstr "Fichier"
+
+msgid "Exit"
+msgstr "Ophalen"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Mam Netzwierk verbonnen"
+
+msgid "Not connected to a network"
+msgstr "Mat kengem Netzwierk verbonnen"
+
+msgid "wired"
+msgstr "Kabel"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "net verbonnen"
+
+msgid "no address"
+msgstr "keng Adress"
+
+msgid "signal"
+msgstr "Signal"
+
+msgid "Gateway:"
+msgstr "Gateway:"
+
+msgid "Name servers:"
+msgstr "Nummserver:"
+
+msgid "am"
+msgstr "AM"
+
+msgid "pm"
+msgstr "PM"
+
+msgid "Volume"
+msgstr "Lautstäerkt"
+
+msgid "Mute"
+msgstr "Stomm"
+
+msgid "No sound device"
+msgstr "Keen Audioapparat"

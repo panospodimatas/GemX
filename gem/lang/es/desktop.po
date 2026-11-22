@@ -866,3 +866,27 @@ msgstr "Árabe"
 
 msgid "Text and file names: UTF-8"
 msgstr "Textos y nombres de archivo: UTF-8"
+
+msgid "Baltic"
+msgstr "Báltico"
+
+msgid "South Europe"
+msgstr "Europa del sur"
+
+msgid "Cyrillic"
+msgstr "Cirílico"
+
+msgid "Icelandic"
+msgstr "Islandés"
+
+msgid "Hebrew"
+msgstr "Hebreo"
+
+msgid "Ukrainian"
+msgstr "Ucraniano"
+
+msgid "Belarusian"
+msgstr "Bielorruso"
+
+msgid "Atari ST (no Atari set for this language)"
+msgstr "Atari ST (no hay juego Atari para este idioma)"

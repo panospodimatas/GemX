@@ -1,0 +1,206 @@
+# GemX -- the aes domain in Silesian: the AES's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: szl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "This file was not found."
+msgstr "Niy szło znojś|tego zbioru."
+
+msgid "This folder was not found."
+msgstr "Niy szło znojś|tego katalogu."
+
+msgid "Too many files are open."
+msgstr "Za moc zbiorōw je|ôtwartych."
+
+msgid "The file may not be|written or reached."
+msgstr "Do zbioru niy idzie|zapisać ani sie dostać."
+
+msgid "There is not enough|memory for this."
+msgstr "Za mało pamiyńci|na to."
+
+msgid "The environment is wrong."
+msgstr "Strzodowisko je złe."
+
+msgid "This is not a program|this system can run."
+msgstr "To niy je program, kery|tyn systym uruchōmi."
+
+msgid "There is no such drive."
+msgstr "Niy ma takigo napyndu."
+
+msgid "The current folder|cannot be removed."
+msgstr "Terŏźnego katalogu|niy idzie wyciepnōńć."
+
+msgid "There are no more files."
+msgstr "Niy ma wiyncyj zbiorōw."
+
+msgid "An error happened|in GEMDOS."
+msgstr "We GEMDOS-ie stoł sie|feler."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(feler GEMDOS %d)][Pociep]"
+
+msgid "Cancel"
+msgstr "Pociep"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Directory:"
+msgstr "Katalog:"
+
+msgid "Selection:"
+msgstr "Ôbiōr:"
+
+msgid "Select a file"
+msgstr "Ôbier zbiōr"
+
+msgid "Font"
+msgstr "Czcionka"
+
+msgid "Set"
+msgstr "Nasztaluj"
+
+msgid "Fonts"
+msgstr "Czcionki"
+
+# the print dialog (pdlg.c, D117)
+msgid "Printer:"
+msgstr "Durkarka:"
+
+msgid "File:"
+msgstr "Zbiōr:"
+
+msgid "Choose..."
+msgstr "Ôbier..."
+
+msgid "Pages:"
+msgstr "Strōny:"
+
+msgid "All"
+msgstr "Wszyjske"
+
+msgid "From"
+msgstr "Ôd"
+
+msgid "to"
+msgstr "do"
+
+msgid "Copies:"
+msgstr "Kopije:"
+
+msgid "Paper:"
+msgstr "Papiōr:"
+
+msgid "Orientation:"
+msgstr "Ôrijyntacyjo:"
+
+msgid "Portrait"
+msgstr "Piōnowo"
+
+msgid "Landscape"
+msgstr "Poziōmo"
+
+msgid "Colour:"
+msgstr "Farba:"
+
+msgid "Colour"
+msgstr "Farbowo"
+
+msgid "Grey"
+msgstr "Ôdciynie szarości"
+
+msgid "Quality:"
+msgstr "Jakość:"
+
+msgid "Sides:"
+msgstr "Strōny arkusza:"
+
+msgid "One side"
+msgstr "Jednostrōnnie"
+
+msgid "Both, long edge"
+msgstr "Dwustrōnnie, dugo krawyndź"
+
+msgid "Both, short edge"
+msgstr "Dwustrōnnie, krōtko krawyndź"
+
+msgid "Print"
+msgstr "Durkuj"
+
+msgid "Page setup"
+msgstr "Sztelōnki strōny"
+
+msgid "PDF file"
+msgstr "Zbiōr PDF"
+
+msgid "No printer"
+msgstr "Niy ma durkarki"
+
+msgid "Print to a PDF file"
+msgstr "Durkuj do zbioru PDF"
+
+msgid "Calculator"
+msgstr "Kalkulatōr"
+
+msgid " Calculator "
+msgstr " Kalkulatōr "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "Ô programie %s..."
+
+msgid "Console"
+msgstr "Kōnsola"
+
+msgid "File"
+msgstr "Zbiōr"
+
+msgid "Exit"
+msgstr "Zakōńcz"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Połōnczōno z necym"
+
+msgid "Not connected to a network"
+msgstr "Niy ma połōnczynio z necym"
+
+msgid "wired"
+msgstr "kablowe"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "niypołōnczōne"
+
+msgid "no address"
+msgstr "niy ma adresy"
+
+msgid "signal"
+msgstr "sygnał"
+
+msgid "Gateway:"
+msgstr "Bramka:"
+
+msgid "Name servers:"
+msgstr "Serwery mian:"
+
+msgid "am"
+msgstr "AM"
+
+msgid "pm"
+msgstr "PM"
+
+msgid "Volume"
+msgstr "Głośność"
+
+msgid "Mute"
+msgstr "Wycisz"
+
+msgid "No sound device"
+msgstr "Niy ma klangowego urzōndzynio"

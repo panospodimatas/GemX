@@ -1,0 +1,205 @@
+# GemX -- the aes domain in Lithuanian: the AES's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lt\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "This file was not found."
+msgstr "Šis failas nerastas."
+
+msgid "This folder was not found."
+msgstr "Šis aplankas nerastas."
+
+msgid "Too many files are open."
+msgstr "Atverta per daug|failų."
+
+msgid "The file may not be|written or reached."
+msgstr "Į failą negalima rašyti|arba jo pasiekti."
+
+msgid "There is not enough|memory for this."
+msgstr "Tam nepakanka|atminties."
+
+msgid "The environment is wrong."
+msgstr "Aplinka netinkama."
+
+msgid "This is not a program|this system can run."
+msgstr "Tai ne programa, kurią ši|sistema gali paleisti."
+
+msgid "There is no such drive."
+msgstr "Tokio disko nėra."
+
+msgid "The current folder|cannot be removed."
+msgstr "Dabartinio aplanko negalima|pašalinti."
+
+msgid "There are no more files."
+msgstr "Daugiau failų nėra."
+
+msgid "An error happened|in GEMDOS."
+msgstr "GEMDOS įvyko|klaida."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(GEMDOS klaida %d)][Atšaukti]"
+
+msgid "Cancel"
+msgstr "Atšaukti"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Directory:"
+msgstr "Katalogas:"
+
+msgid "Selection:"
+msgstr "Pasirinkta:"
+
+msgid "Select a file"
+msgstr "Pasirinkite failą"
+
+msgid "Font"
+msgstr "Šriftas"
+
+msgid "Set"
+msgstr "Nustatyti"
+
+msgid "Fonts"
+msgstr "Šriftai"
+
+# the print dialog (pdlg.c, D117)
+msgid "Printer:"
+msgstr "Spausdintuvas:"
+
+msgid "File:"
+msgstr "Failas:"
+
+msgid "Choose..."
+msgstr "Pasirinkti..."
+
+msgid "Pages:"
+msgstr "Puslapiai:"
+
+msgid "All"
+msgstr "Visi"
+
+msgid "From"
+msgstr "Nuo"
+
+msgid "to"
+msgstr "iki"
+
+msgid "Copies:"
+msgstr "Kopijos:"
+
+msgid "Paper:"
+msgstr "Popierius:"
+
+msgid "Orientation:"
+msgstr "Padėtis:"
+
+msgid "Portrait"
+msgstr "Stačias"
+
+msgid "Landscape"
+msgstr "Gulsčias"
+
+msgid "Colour:"
+msgstr "Spalva:"
+
+msgid "Colour"
+msgstr "Spalvotai"
+
+msgid "Grey"
+msgstr "Pilkai"
+
+msgid "Quality:"
+msgstr "Kokybė:"
+
+msgid "Sides:"
+msgstr "Pusės:"
+
+msgid "One side"
+msgstr "Vienpusis"
+
+msgid "Both, long edge"
+msgstr "Dvipusis, ilgasis kraštas"
+
+msgid "Both, short edge"
+msgstr "Dvipusis, trumpasis kraštas"
+
+msgid "Print"
+msgstr "Spausdinti"
+
+msgid "Page setup"
+msgstr "Puslapio sąranka"
+
+msgid "PDF file"
+msgstr "PDF failas"
+
+msgid "No printer"
+msgstr "Nėra spausdintuvo"
+
+msgid "Print to a PDF file"
+msgstr "Spausdinti į PDF failą"
+
+msgid "Calculator"
+msgstr "Skaičiuotuvas"
+
+msgid " Calculator "
+msgstr " Skaičiuotuvas "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "Apie %s..."
+
+msgid "Console"
+msgstr "Konsolė"
+
+msgid "File"
+msgstr "Failas"
+
+msgid "Exit"
+msgstr "Išeiti"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+msgid "Connected to the network"
+msgstr "Prisijungta prie tinklo"
+
+msgid "Not connected to a network"
+msgstr "Neprisijungta prie tinklo"
+
+msgid "wired"
+msgstr "laidinis"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "neprisijungta"
+
+msgid "no address"
+msgstr "nėra adreso"
+
+msgid "signal"
+msgstr "signalas"
+
+msgid "Gateway:"
+msgstr "Tinklų sietuvas:"
+
+msgid "Name servers:"
+msgstr "Vardų serveriai:"
+
+msgid "am"
+msgstr "priešpiet"
+
+msgid "pm"
+msgstr "popiet"
+
+msgid "Volume"
+msgstr "Garsumas"
+
+msgid "Mute"
+msgstr "Nutildyti"
+
+msgid "No sound device"
+msgstr "Nėra garso įrenginio"

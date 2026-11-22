@@ -1,0 +1,892 @@
+# GemX -- the desktop domain in Macedonian: the Desktop's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mk\n"
+"Plural-Forms: nplurals=2; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : 1;\n"
+
+msgid "Desktop"
+msgstr "Работна површина"
+
+msgid "Console"
+msgstr "Конзола"
+
+msgid "Trash"
+msgstr "Корпа"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d ставка"
+msgstr[1] " %d ставки"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][Нема повеќе прозорци:|прво затворете еден.][ Во ред ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Папка не може да се стави|во самата себе.][ Во ред ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Таму веќе има ставка|со тоа име.][ Во ред ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][Не можеше да се премести|или копира таму.][ Во ред ]"
+
+msgid "Install %s?"
+msgstr "Да се инсталира %s?"
+
+msgid "Replace %s with this version?"
+msgstr "Да се замени %s со оваа верзија?"
+
+msgid "Remove %s?"
+msgstr "Да се отстрани %s?"
+
+msgid "Cancel"
+msgstr "Откажи"
+
+msgid "Remove"
+msgstr "Отстрани"
+
+msgid "Install"
+msgstr "Инсталирај"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Апликациите се инсталираат|и отстрануваат само на|самиот компјутер.][ Во ред ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Апликацијата е папка:|датотека не се инсталира.][ Во ред ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][Папката на апликацијата|ја содржи нејзината програма,|именувана како папката|(NAME\\NAME.PRG).][ Во ред ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][Не можеше да се инсталира.][ Во ред ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][Да се отстрани %.30s?|Поставките и датотеките во|C:\\USER\\APPS\\ остануваат,|освен ако не отстраните сè.][Откажи|Отстрани|Отстрани сè]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][Не можеше да се отстрани.][ Во ред ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][Корпата е празна.][ Во ред ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Да се испразни корпата?|%d ставка ќе биде|избришана.][Откажи|Избриши]"
+msgstr[1] "[2][Да се испразни корпата?|%d ставки ќе бидат|избришани.][Откажи|Избриши]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Atari ST GEM програма работи|под GEM68, кој доаѓа|во подоцнежна верзија.][ Во ред ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][Програмата не можеше|да се стартува.][ Во ред ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][Прозорецот на конзолата|не можеше да се стартува.][ Во ред ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Ниедна апликација не го|отвора овој документ.][ Во ред ]"
+
+msgid "Appearance"
+msgstr "Изглед"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Light or dark"
+msgstr "Светла или темна"
+
+msgid "Light"
+msgstr "Светла"
+
+msgid "Dark"
+msgstr "Темна"
+
+msgid "OK"
+msgstr "Во ред"
+
+msgid "Default"
+msgstr "Стандардно"
+
+msgid "Blue"
+msgstr "Сина"
+
+msgid "Teal"
+msgstr "Тиркизна"
+
+msgid "Green"
+msgstr "Зелена"
+
+msgid "Yellow"
+msgstr "Жолта"
+
+msgid "Orange"
+msgstr "Портокалова"
+
+msgid "Red"
+msgstr "Црвена"
+
+msgid "Pink"
+msgstr "Розова"
+
+msgid "Purple"
+msgstr "Виолетова"
+
+msgid "Slate"
+msgstr "Графитна"
+
+msgid "Accent"
+msgstr "Акцентна боја"
+
+msgid "Greek"
+msgstr "Грчки"
+
+msgid "Russian"
+msgstr "Руски"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Турски"
+
+msgid "Number:"
+msgstr "Број:"
+
+msgid "Money:"
+msgstr "Пари:"
+
+msgid "Date and time:"
+msgstr "Датум и време:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "Адресата преку DHCP, при стартување."
+
+msgid "Its details are shown in a later version."
+msgstr "Деталите ќе ги прикаже подоцнежна верзија."
+
+msgid "32-bit colour"
+msgstr "32-битна боја"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Како што вели ASSIGN.SYS на GEM"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Сè уште не: звучниот сервер доаѓа во подоцнежна верзија."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Сè уште не: печатењето доаѓа во подоцнежна верзија."
+
+msgid "Network"
+msgstr "Мрежа"
+
+msgid "Screen"
+msgstr "Екран"
+
+msgid "Sound"
+msgstr "Звук"
+
+msgid "Locale"
+msgstr "Регион и јазик"
+
+msgid "Keyboard"
+msgstr "Тастатура"
+
+msgid "Printers"
+msgstr "Печатачи"
+
+msgid "Connection"
+msgstr "Врска"
+
+msgid "The machine's name"
+msgstr "Име на компјутерот"
+
+msgid "Set"
+msgstr "Постави"
+
+msgid "Now"
+msgstr "Сега"
+
+msgid "At GEM's next start"
+msgstr "При следното стартување на GEM"
+
+msgid "The firmware's framebuffer, GemX's GEM screen."
+msgstr "Фрејмбаферот на фирмверот, GEM екранот на GemX."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG го поставува при следното стартување на GEM."
+
+msgid "The sound server"
+msgstr "Звучниот сервер"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "Темата, светла или темна, и акцентната боја."
+
+msgid "Appearance…"
+msgstr "Изглед…"
+
+msgid "Language and region"
+msgstr "Јазик и регион"
+
+msgid "Formats"
+msgstr "Формати"
+
+msgid "The Atari ST programs' character set"
+msgstr "Знаковно множество на програмите за Atari ST"
+
+msgid "Programs started from now on use these."
+msgstr "Програмите стартувани отсега ги користат овие."
+
+msgid "Keyboards"
+msgstr "Тастатури"
+
+msgid "Add…"
+msgstr "Додај…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "Избраната важи веднаш, за секоја програма."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Shift: следната тастатура."
+
+msgid "Try it:"
+msgstr "Пробајте:"
+
+msgid "Close"
+msgstr "Затвори"
+
+msgid "Settings"
+msgstr "Поставки"
+
+msgid "File"
+msgstr "Датотека"
+
+msgid "View"
+msgstr "Приказ"
+
+msgid "Options"
+msgstr "Опции"
+
+msgid "Information…"
+msgstr "Информации…"
+
+msgid "Open"
+msgstr "Отвори"
+
+msgid "Info/Rename…"
+msgstr "Инфо/Преименувај…"
+
+msgid "New Folder…"
+msgstr "Нова папка…"
+
+msgid "Close window"
+msgstr "Затвори прозорец"
+
+msgid "Format…"
+msgstr "Форматирај…"
+
+msgid "To Output"
+msgstr "Кон излезот"
+
+msgid "Quit"
+msgstr "Излез"
+
+msgid "Show contents"
+msgstr "Прикажи содржина"
+
+msgid "Empty trash"
+msgstr "Испразни корпа"
+
+msgid "Show as Icons"
+msgstr "Прикажи како икони"
+
+msgid "Show as Text"
+msgstr "Прикажи како текст"
+
+msgid "Sort by Name"
+msgstr "Подреди по име"
+
+msgid "Sort by Date"
+msgstr "Подреди по датум"
+
+msgid "Sort by Size"
+msgstr "Подреди по големина"
+
+msgid "Sort by Type"
+msgstr "Подреди по тип"
+
+msgid "Settings…"
+msgstr "Поставки…"
+
+msgid "Print queue…"
+msgstr "Редица за печатење…"
+
+msgid "Enter Commands"
+msgstr "Внеси наредби"
+
+msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][GemX|GEM работна површина||GemX и GEM, 64-битни,|за Raspberry Pi][ Во ред ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][Нема излез за прикажување:|ниедна конзола не е отворена.][ Во ред ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Да се излезе од работната|површина? Сите програми|ќе бидат завршени.][Излез|Откажи]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Прво изберете датотека|или папка.][ Во ред ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][Дискот и корпата немаат|име што може да се смени.][ Во ред ]"
+
+msgid "Type:"
+msgstr "Тип:"
+
+msgid "Application"
+msgstr "Апликација"
+
+msgid "Folder"
+msgstr "Папка"
+
+msgid "Program"
+msgstr "Програма"
+
+msgid "In:"
+msgstr "Во:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Содржи %d ставка"
+msgstr[1] "Содржи %d ставки"
+
+msgid "Size:"
+msgstr "Големина:"
+
+msgid "bytes"
+msgstr "бајти"
+
+msgid "Changed:"
+msgstr "Изменето:"
+
+msgid "Info/Rename"
+msgstr "Инфо/Преименувај"
+
+msgid "Name:"
+msgstr "Име:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][Тоа не е важечко име|за датотека.][ Во ред ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][Не можеше да се преименува.][ Во ред ]"
+
+msgid "New Folder"
+msgstr "Нова папка"
+
+msgid "Name of the new folder:"
+msgstr "Име на новата папка:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][Тоа не е важечко име|за папка.][ Во ред ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][Папката не можеше|да се создаде.][ Во ред ]"
+
+msgid "Desktop info…"
+msgstr "Информации за работната површина…"
+
+msgid "Search…"
+msgstr "Барај…"
+
+msgid "New folder…"
+msgstr "Нова папка…"
+
+msgid "Close folder"
+msgstr "Затвори папка"
+
+msgid "Close top window"
+msgstr "Затвори го горниот прозорец"
+
+msgid "Cycle windows"
+msgstr "Менувај прозорци"
+
+msgid "Select all items"
+msgstr "Избери ги сите ставки"
+
+msgid "Set file mask…"
+msgstr "Постави маска за датотеки…"
+
+msgid "Delete…"
+msgstr "Избриши…"
+
+msgid "Shut down"
+msgstr "Исклучи"
+
+msgid "Show as icons"
+msgstr "Прикажи како икони"
+
+msgid "Show as text"
+msgstr "Прикажи како текст"
+
+msgid "Sort by name"
+msgstr "Подреди по име"
+
+msgid "Sort by type"
+msgstr "Подреди по тип"
+
+msgid "Sort by size"
+msgstr "Подреди по големина"
+
+msgid "Sort by date"
+msgstr "Подреди по датум"
+
+msgid "No sort"
+msgstr "Без подредување"
+
+msgid "Size to fit"
+msgstr "Прилагоди големина"
+
+msgid "Set background…"
+msgstr "Постави позадина…"
+
+msgid "Install icon…"
+msgstr "Инсталирај икона…"
+
+msgid "Install application…"
+msgstr "Инсталирај апликација…"
+
+msgid "Install devices"
+msgstr "Инсталирај дискови"
+
+msgid "Remove desktop icon"
+msgstr "Отстрани икона од работната површина"
+
+msgid "Set preferences…"
+msgstr "Претпочитани поставки…"
+
+msgid "Desktop configuration…"
+msgstr "Конфигурација на работната површина…"
+
+msgid "Change resolution…"
+msgstr "Промени резолуција…"
+
+msgid "Read .INF file…"
+msgstr "Вчитај .INF датотека…"
+
+msgid "Save desktop…"
+msgstr "Зачувај работна површина…"
+
+msgid "Confirm copies:"
+msgstr "Потврди копирање:"
+
+msgid "Confirm deletes:"
+msgstr "Потврди бришење:"
+
+msgid "Confirm overwrites:"
+msgstr "Потврди презапишување:"
+
+msgid "Yes"
+msgstr "Да"
+
+msgid "No"
+msgstr "Не"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Барај датотеки со име (* и ? значат било што):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Нема датотека %.40s|во %.40s.][ Во ред ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Прво отворете прозорец|на папка.][ Во ред ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Прикажи датотеки со име (* и ? значат било што):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Да се исклучи?|Сите програми ќе бидат завршени,|потоа Pi се рестартира.][Откажи|Исклучи]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][Да се копира %d ставка?][Откажи|Копирај]"
+msgstr[1] "[2][Да се копираат %d ставки?][Откажи|Копирај]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][Да се премести %d ставка|во корпата?][Откажи|Избриши]"
+msgstr[1] "[2][Да се преместат %d ставки|во корпата?][Откажи|Избриши]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s веќе постои.|Да се замени?][Прескокни|Замени]"
+
+msgid "Printer"
+msgstr "Печатач"
+
+msgid "Icon:"
+msgstr "Икона:"
+
+msgid "Window"
+msgstr "Прозорец"
+
+msgid "Auto"
+msgstr "Автоматски"
+
+msgid "Normal"
+msgstr "Нормално"
+
+msgid "Boot status:"
+msgstr "Статус при подигање:"
+
+msgid "Default dir:"
+msgstr "Почетна папка:"
+
+msgid "Parameter:"
+msgstr "Параметар:"
+
+msgid "Full path"
+msgstr "Целосна патека"
+
+msgid "File name"
+msgstr "Име на датотека"
+
+msgid "Arguments: ___________"
+msgstr "Аргументи: ___________"
+
+msgid "Document type: ___"
+msgstr "Тип на документ: ___"
+
+msgid "Install as: F__"
+msgstr "Инсталирај како: F__"
+
+msgid "Hard disk"
+msgstr "Тврд диск"
+
+msgid "Floppy disk"
+msgstr "Дискета"
+
+msgid "Removable disk"
+msgstr "Отстранлив диск"
+
+msgid "Document"
+msgstr "Документ"
+
+msgid "RAM disk"
+msgstr "RAM диск"
+
+msgid "System"
+msgstr "Систем"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Натпис на иконата:"
+
+msgid "Files named:"
+msgstr "Датотеки со име:"
+
+msgid "Default viewer"
+msgstr "Стандарден прегледувач"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][Печатењето доаѓа во|подоцнежна верзија.][ Во ред ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Прво изберете|програма.][ Во ред ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Прво изберете|икона.][ Во ред ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Работната површина не|можеше да се зачува.][ Во ред ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][Таа датотека не можеше|да се прочита.][ Во ред ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s повеќе не постои.|Да се отстрани иконата?][Откажи|Отстрани]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (стандардно)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Сè уште нема: најдете печатач или внесете ја неговата адреса подолу."
+
+msgid "The queue: %d jobs"
+msgstr "Редица (задачи): %d"
+
+msgid "The queue: empty"
+msgstr "Редица: празна"
+
+msgid "Make default"
+msgstr "Постави како стандарден"
+
+msgid "Test page"
+msgstr "Пробна страница"
+
+msgid "Find…"
+msgstr "Најди…"
+
+msgid "Address:"
+msgstr "Адреса:"
+
+msgid "Add"
+msgstr "Додај"
+
+msgid "Nine printers already."
+msgstr "Веќе има девет печатачи."
+
+msgid "Added %.40s: %.60s"
+msgstr "Додаден %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "Пробна страница е во редицата за %.60s."
+
+msgid "No printers answered on the network."
+msgstr "Ниеден печатач не одговори на мрежата."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Внесете адреса: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Задача"
+
+msgid "State"
+msgstr "Состојба"
+
+msgid "Pages"
+msgstr "Страници"
+
+msgid "printing"
+msgstr "се печати"
+
+msgid "held"
+msgstr "задржано"
+
+msgid "failed"
+msgstr "неуспешно"
+
+msgid "queued"
+msgstr "во редица"
+
+msgid "Nothing to print."
+msgstr "Нема ништо за печатење."
+
+msgid "More jobs wait after these."
+msgstr "По овие чекаат уште задачи."
+
+msgid "Cancel job"
+msgstr "Откажи задача"
+
+msgid "Retry"
+msgstr "Обиди се повторно"
+
+msgid "Print queue"
+msgstr "Редица за печатење"
+
+msgid "channels"
+msgstr "канали"
+
+msgid "of"
+msgstr "од"
+
+msgid "streams playing"
+msgstr "потоци се репродуцираат"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Работи: SOUND.PRG го меша звукот на програмите."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Не работи: го стартува првата програма што пушта звук."
+
+msgid "Output: the headphone jack."
+msgstr "Излез: приклучокот за слушалки."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Излез: нема (тука нема приклучок за слушалки)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Прикажи"
+
+msgid "Edit"
+msgstr "Уреди"
+
+msgid "Run"
+msgstr "Изврши"
+
+msgid "Previous"
+msgstr "Претходна"
+
+msgid "Next"
+msgstr "Следна"
+
+msgid "Page %d of %d"
+msgstr "Страница %d од %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Скрипта за школка: да се прикаже, уреди или изврши?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Пакетна датотека: да се прикаже, уреди или изврши?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s не е инсталиран:|тој ја извршува оваа скрипта.][ Во ред ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad не е|инсталиран.][ Во ред ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Програмата оди во сопствена|папка: C:\\APPS\\%.30s.|Да се инсталира како апликација?][Откажи|Инсталирај]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s е веќе инсталиран.|Да се замени?][Откажи|Замени]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|е инсталиран.][ Во ред ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s не е апликација:|тоа е пакет NAME.gbx|со NAME.PRG, папка што|го содржи, или програма.][ Во ред ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s е апликација.|Да се инсталира во Апликации|или да се отвори каде што е?][Откажи|Отвори|Инсталирај]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s не може да биде|име на апликација.][ Во ред ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][%.30s не можеше да се|инсталира во C:\\APPS.][ Во ред ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s не е потпишан:|ништо не кажува кој го направил,|ниту дека е непроменет.|Сепак да се инсталира?][Откажи|Инсталирај]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s е потпишан со клуч|на кој овој компјутер не му|верува. Сепак да се инсталира?][Откажи|Инсталирај]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s не се совпаѓа со|својот потпис: бил изменет|по потпишувањето. Не е|инсталиран.][ Во ред ]"
+
+msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
+msgstr "[1][%.30s бара понов|GemX: %.10s.][ Во ред ]"
+
+# Desk > About: the version and the credits
+msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][GemX вер. π (%s),|ревизија %s||GEM работна површина, 64-битна,|за Raspberry Pi 3][ Во ред |Заслуги]"
+
+msgid "Credits"
+msgstr "Заслуги"
+
+msgid "Keep in Dock"
+msgstr "Задржи во Dock"
+
+msgid "Remove from Dock"
+msgstr "Отстрани од Dock"
+
+msgid "Desktop colour"
+msgstr "Боја на работната површина"
+
+msgid "Theme's default"
+msgstr "Стандардно за темата"
+
+msgid "Muted ST green"
+msgstr "Пригушена ST зелена"
+
+msgid "Slate blue"
+msgstr "Графитно сина"
+
+msgid "Steel grey"
+msgstr "Челично сива"
+
+msgid "Midnight navy"
+msgstr "Полноќно сина"
+
+msgid "Classic ST green"
+msgstr "Класична ST зелена"
+
+msgid "Version %s, revision %s"
+msgstr "Верзија %s, ревизија %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "GEM работна површина, 64-битна, на NetBSD"
+
+msgid "Remote login (SSH)"
+msgstr "Далечинска најава (SSH)"
+
+msgid "On"
+msgstr "Вклучено"
+
+msgid "Off"
+msgstr "Исклучено"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Временска зона"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "За целиот компјутер, за сите: се бара лозинка на администратор."
+
+msgid "to change the machine's time zone"
+msgstr "за да се смени временската зона на компјутерот"
+
+msgid "More…"
+msgstr "Повеќе…"
+
+msgid "Compress"
+msgstr "Компресирај"
+
+msgid "Archive"
+msgstr "Архива"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Прво изберете датотеки|или папки во прозорец.][ Во ред ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][Нема архивер (bsdtar)|на овој компјутер.][ Во ред ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][Архивата не е создадена.][ Во ред ]"
+
+msgid "Code pages"
+msgstr "Кодни страници"
+
+msgid "United States"
+msgstr "Соединети Држави"
+
+msgid "Western Europe"
+msgstr "Западна Европа"
+
+msgid "Central Europe"
+msgstr "Централна Европа"
+
+msgid "Arabic"
+msgstr "Арапски"
+
+msgid "Text and file names: UTF-8"
+msgstr "Текст и имиња на датотеки: UTF-8"
+
+msgid "Baltic"
+msgstr "Балтички"
+
+msgid "South Europe"
+msgstr "Јужна Европа"
+
+msgid "Cyrillic"
+msgstr "Кирилица"
+
+msgid "Icelandic"
+msgstr "Исландски"
+
+msgid "Hebrew"
+msgstr "Хебрејски"
+
+msgid "Ukrainian"
+msgstr "Украински"
+
+msgid "Belarusian"
+msgstr "Белоруски"
+
+msgid "Atari ST (no Atari set for this language)"
+msgstr "Atari ST (нема Atari множество за овој јазик)"

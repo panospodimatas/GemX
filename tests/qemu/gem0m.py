@@ -157,6 +157,18 @@ def main(argv):
         shot('textmix')
         base0.ssh('touch /tmp/textmix.done', timeout=30)
 
+        # a language of 2026-11-22 with a three-letter code (D75): Upper Sorbian, its catalogue's words at once
+        po = open(os.path.join(REPO, 'gem', 'lang', 'hsb', 'desktop.po'), encoding='utf-8').read()
+        want = [re.search(r'^msgid "%s"\nmsgstr "(.*)"$' % w, po, re.M).group(1) for w in ('File', 'Cancel')]
+        r, out = base0.ssh('%ssetlang hsb_DE' % T, timeout=30)
+        text = log(r'^DESKTOP: language hsb_DE.UTF-8', 20)
+        check('the Desktop in Upper Sorbian at once, hsb_DE ("%s", "%s")' % tuple(want),
+              'SETLANG: hsb_DE.UTF-8' in out and
+              found(r'^DESKTOP: language hsb_DE.UTF-8: "%s", "%s"$' % tuple(re.escape(w) for w in want), text),
+              out + text[-600:])
+        time.sleep(4)
+        shot('sorbian')
+
         base0.ssh(KILL % '*/GEM.PRG', timeout=30)
         text = log(r'^GEM: ended|^GEM: quit', 40)
         check('the session ended', found(r'^GEM: ended|^GEM: quit', text), text[-300:])

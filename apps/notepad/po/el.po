@@ -272,3 +272,31 @@ msgstr "Αραβικά"
 #. Latin 2
 msgid "TXT_CS_LATIN2"
 msgstr "Latin 2"
+
+#. Baltic
+msgid "TXT_CS_BALTIC"
+msgstr "Βαλτικά"
+
+#. South Europe
+msgid "TXT_CS_SOUTH"
+msgstr "Νότια Ευρώπη"
+
+#. Cyrillic
+msgid "TXT_CS_CYRILLIC"
+msgstr "Κυριλλικά"
+
+#. Icelandic
+msgid "TXT_CS_ICELANDIC"
+msgstr "Ισλανδικά"
+
+#. Hebrew
+msgid "TXT_CS_HEBREW"
+msgstr "Εβραϊκά"
+
+#. Ukrainian
+msgid "TXT_CS_UKRAINIAN"
+msgstr "Ουκρανικά"
+
+#. Belarusian
+msgid "TXT_CS_BELARUSIAN"
+msgstr "Λευκορωσικά"

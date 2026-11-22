@@ -1,0 +1,205 @@
+# GemX -- the aes domain in Icelandic: the AES's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: is\n"
+"Plural-Forms: nplurals=2; plural=(n%10!=1 || n%100==11);\n"
+
+msgid "This file was not found."
+msgstr "Þessi skrá fannst ekki."
+
+msgid "This folder was not found."
+msgstr "Þessi mappa fannst ekki."
+
+msgid "Too many files are open."
+msgstr "Of margar skrár eru|opnar."
+
+msgid "The file may not be|written or reached."
+msgstr "Ekki má skrifa í skrána|eða komast að henni."
+
+msgid "There is not enough|memory for this."
+msgstr "Ekki er nægt minni|fyrir þetta."
+
+msgid "The environment is wrong."
+msgstr "Umhverfið er rangt."
+
+msgid "This is not a program|this system can run."
+msgstr "Þetta er ekki forrit sem|þetta kerfi getur keyrt."
+
+msgid "There is no such drive."
+msgstr "Ekkert slíkt drif er til."
+
+msgid "The current folder|cannot be removed."
+msgstr "Ekki er hægt að fjarlægja|núverandi möppu."
+
+msgid "There are no more files."
+msgstr "Það eru ekki fleiri skrár."
+
+msgid "An error happened|in GEMDOS."
+msgstr "Villa kom upp|í GEMDOS."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(GEMDOS-villa %d)][Hætta við]"
+
+msgid "Cancel"
+msgstr "Hætta við"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Directory:"
+msgstr "Mappa:"
+
+msgid "Selection:"
+msgstr "Val:"
+
+msgid "Select a file"
+msgstr "Veldu skrá"
+
+msgid "Font"
+msgstr "Leturgerð"
+
+msgid "Set"
+msgstr "Stilla"
+
+msgid "Fonts"
+msgstr "Leturgerðir"
+
+# the print dialog (pdlg.c, D117)
+msgid "Printer:"
+msgstr "Prentari:"
+
+msgid "File:"
+msgstr "Skrá:"
+
+msgid "Choose..."
+msgstr "Velja..."
+
+msgid "Pages:"
+msgstr "Síður:"
+
+msgid "All"
+msgstr "Allar"
+
+msgid "From"
+msgstr "Frá"
+
+msgid "to"
+msgstr "til"
+
+msgid "Copies:"
+msgstr "Afrit:"
+
+msgid "Paper:"
+msgstr "Pappír:"
+
+msgid "Orientation:"
+msgstr "Snúningur:"
+
+msgid "Portrait"
+msgstr "Langsnið"
+
+msgid "Landscape"
+msgstr "Þversnið"
+
+msgid "Colour:"
+msgstr "Litur:"
+
+msgid "Colour"
+msgstr "Í lit"
+
+msgid "Grey"
+msgstr "Grátóna"
+
+msgid "Quality:"
+msgstr "Gæði:"
+
+msgid "Sides:"
+msgstr "Hliðar:"
+
+msgid "One side"
+msgstr "Einhliða"
+
+msgid "Both, long edge"
+msgstr "Báðum megin, langbrún"
+
+msgid "Both, short edge"
+msgstr "Báðum megin, skammbrún"
+
+msgid "Print"
+msgstr "Prenta"
+
+msgid "Page setup"
+msgstr "Síðuuppsetning"
+
+msgid "PDF file"
+msgstr "PDF-skrá"
+
+msgid "No printer"
+msgstr "Enginn prentari"
+
+msgid "Print to a PDF file"
+msgstr "Prenta í PDF-skrá"
+
+msgid "Calculator"
+msgstr "Reiknivél"
+
+msgid " Calculator "
+msgstr " Reiknivél "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "Um %s..."
+
+msgid "Console"
+msgstr "Útstöð"
+
+msgid "File"
+msgstr "Skrá"
+
+msgid "Exit"
+msgstr "Hætta"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+msgid "Connected to the network"
+msgstr "Tengt við netið"
+
+msgid "Not connected to a network"
+msgstr "Ekki tengt við net"
+
+msgid "wired"
+msgstr "snúrutengt"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "ekki tengt"
+
+msgid "no address"
+msgstr "ekkert vistfang"
+
+msgid "signal"
+msgstr "merki"
+
+msgid "Gateway:"
+msgstr "Gátt:"
+
+msgid "Name servers:"
+msgstr "Nafnaþjónar:"
+
+msgid "am"
+msgstr "f.h."
+
+msgid "pm"
+msgstr "e.h."
+
+msgid "Volume"
+msgstr "Hljóðstyrkur"
+
+msgid "Mute"
+msgstr "Þagga"
+
+msgid "No sound device"
+msgstr "Ekkert hljóðtæki"

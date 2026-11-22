@@ -103,7 +103,7 @@ typedef struct _app_t {
     Tabs *tabs;
     Label *status;
     MenuItem *m_lines, *m_wrap;
-    MenuItem *m_show[16], *m_conv[16], *m_conv_bom;     /* Encoding's: Show as, Convert to (charset.c's sets) */
+    MenuItem *m_show[24], *m_conv[24], *m_conv_bom;     /* Encoding's: Show as, Convert to (charset.c's sets) */
     Doc docs[DOCS_MAX];
     uint32_t ndocs, cur, untitled;
     bool_t lines, wrap, trace, status_due;
@@ -542,7 +542,9 @@ static void i_title(App *app)
 static const char *i_cs_label(int k, int bom, char *out, size_t n)
 {
     const char *const region[] = { NULL, TXT_CS_WESTERN, TXT_CS_US, TXT_CS_GREEK, TXT_CS_RUSSIAN,
-                                   TXT_CS_CENTRAL, TXT_CS_TURKISH, TXT_CS_ARABIC, TXT_CS_LATIN2 };   /* (ResIds) */
+                                   TXT_CS_CENTRAL, TXT_CS_TURKISH, TXT_CS_ARABIC, TXT_CS_LATIN2, TXT_CS_BALTIC,
+                                   TXT_CS_SOUTH, TXT_CS_CYRILLIC, TXT_CS_ICELANDIC, TXT_CS_HEBREW, TXT_CS_UKRAINIAN,
+                                   TXT_CS_BELARUSIAN };   /* (ResIds) */
     int r = charset_region(k);
     if (k == CS_UTF8)
         snprintf(out, n, "%s", gui_text(bom ? TXT_UTF8_BOM : TXT_UTF8));
@@ -1119,7 +1121,7 @@ static void i_mConvert(App *app, Event *e);
 static void i_enc_marks(App *app)
 {
     Doc *d = i_doc(app);
-    for (int k = 0; k < charset_count() && k < 16; k++) {
+    for (int k = 0; k < charset_count() && k < 24; k++) {
         if (app->m_show[k])
             menuitem_state(app->m_show[k], k == d->enc && !(k == CS_UTF8 && d->bom) ? ekGUI_ON : ekGUI_OFF);
         if (app->m_conv[k])
@@ -1133,7 +1135,7 @@ static void i_enc_marks(App *app)
 static void i_enc_labels(App *app)
 {
     char cs[64];
-    for (int k = 0; k < charset_count() && k < 16; k++) {
+    for (int k = 0; k < charset_count() && k < 24; k++) {
         i_cs_label(k, 0, cs, sizeof(cs));
         if (app->m_show[k])
             menuitem_text(app->m_show[k], cs);
@@ -1151,7 +1153,7 @@ static void i_mShowAs(App *app, Event *e)
     Doc *d = i_doc(app);
     int k = -1;
     char cs[64], msg[PATH_MAX_ + 160];
-    for (int i = 0; i < charset_count() && i < 16; i++)
+    for (int i = 0; i < charset_count() && i < 24; i++)
         if (app->m_show[i] == it)
             k = i;
     if (k < 0)
@@ -1213,7 +1215,7 @@ static void i_mConvert(App *app, Event *e)
     MenuItem *it = event_sender(e, MenuItem);
     Doc *d = i_doc(app);
     int k = -1, bom = 0;
-    for (int i = 0; i < charset_count() && i < 16; i++)
+    for (int i = 0; i < charset_count() && i < 24; i++)
         if (app->m_conv[i] == it || app->m_show[i] == it)
             k = i;
     if (it == app->m_conv_bom)
@@ -1313,7 +1315,7 @@ static Menu *i_menubar(App *app)
     i_item(view, TXT_NEXT_DOC, L(i_mNextDoc), ekKEY_TAB, CTRL);
 
     /* Encoding: Show as and Convert to, UTF-8, the PC code pages, the Atari sets (charset.c's order) */
-    for (int k = 0; k < charset_count() && k < 16; k++) {
+    for (int k = 0; k < charset_count() && k < 24; k++) {
         if (k == CS_UTF8 + 1 || (charset_atari(k) && !charset_atari(k - 1))) {
             i_sep(show);
             i_sep(conv);

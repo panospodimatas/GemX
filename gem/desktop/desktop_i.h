@@ -177,7 +177,7 @@ enum { PUT_AS_DRIVES, PUT_COPY, PUT_MOVE };
  * the boot takes LANG from it (bios/rpi64_ui.c).  The others wait for their parts of the system. */
 
 enum { SC_NETWORK, SC_SCREEN, SC_SOUND, SC_APPEAR, SC_LOCALE, SC_KEYBOARD, SC_PRINTERS, SC_DESKTOP, SC_USERS, SC_N };
-struct desk_choice { char language[4], locale[8], keyboard[9], keyboards[80], ataricp[4]; unsigned country, codepage; };
+struct desk_choice { char language[4], locale[16], keyboard[9], keyboards[80], ataricp[4]; unsigned country, codepage; };
 
 /* ---- the menu bar -------------------------------------------------------------------- */
 

@@ -512,6 +512,18 @@ const char *gemsys_keyb_long_name(const char *n)
         { "CZ", "\xC4\x8C" "e\xC5\xA1tina" }, { "HU", "Magyar" }, { "RO", "Rom\xC3\xA2n\xC4\x83" },
         { "RU", "\xD0\xA0\xD1\x83\xD1\x81\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB9" }, { "TR", "T\xC3\xBCrk\xC3\xA7" "e" },
         { "SA", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9" },
+        /* GemX's own (tools/genkbd.py, 2026-11-22) */
+        { "UA", "\xD0\xA3\xD0\xBA\xD1\x80\xD0\xB0\xD1\x97\xD0\xBD\xD1\x81\xD1\x8C\xD0\xBA\xD0\xB0" },
+        { "BY", "\xD0\x91\xD0\xB5\xD0\xBB\xD0\xB0\xD1\x80\xD1\x83\xD1\x81\xD0\xBA\xD0\xB0\xD1\x8F" },
+        { "BG", "\xD0\x91\xD1\x8A\xD0\xBB\xD0\xB3\xD0\xB0\xD1\x80\xD1\x81\xD0\xBA\xD0\xB8 "
+                "(\xD1\x84\xD0\xBE\xD0\xBD\xD0\xB5\xD1\x82\xD0\xB8\xD1\x87\xD0\xBD\xD0\xB0)" },
+        { "RS", "\xD0\xA1\xD1\x80\xD0\xBF\xD1\x81\xD0\xBA\xD0\xB8" },
+        { "MK", "\xD0\x9C\xD0\xB0\xD0\xBA\xD0\xB5\xD0\xB4\xD0\xBE\xD0\xBD\xD1\x81\xD0\xBA\xD0\xB8" },
+        { "IL", "\xD7\xA2\xD7\x91\xD7\xA8\xD7\x99\xD7\xAA" },
+        { "SK", "Sloven\xC4\x8Dina" }, { "HR", "Hrvatski, sloven\xC5\xA1\xC4\x8Dina, bosanski" },
+        { "AL", "Shqip" }, { "EE", "Eesti" }, { "LV", "Latvie\xC5\xA1u" }, { "LT", "Lietuvi\xC5\xB3" },
+        { "IS", "\xC3\x8Dslenska" }, { "BE", "Belge (AZERTY)" }, { "CF", "Fran\xC3\xA7" "ais (Canada)" },
+        { "LA", "Espa\xC3\xB1ol (Latinoam\xC3\xA9rica)" },
     };
     for (unsigned i = 0; i < sizeof(known) / sizeof(known[0]); i++)
         if (!strcmp(known[i].kn, n))
@@ -530,28 +542,43 @@ long gemsys_idt_get(void)
     return Ssystem(S_GETCOOKIE, 0x5F494454L, (long)&v) ? -1 : v;  /* '_IDT' */
 }
 
-/* each language's two 8-bit sets: GemX's PC code page and the Atari programs' (D75) -- by the language, the
- * United States's English apart */
-static const struct { const char *ll; unsigned pc; const char *atari; } lang_sets[] = {
-    { "el", 737, "GR" }, { "ru", 866, "RU" }, { "cs", 852, "L2" }, { "hu", 852, "L2" }, { "pl", 852, "L2" },
-    { "ro", 852, "L2" }, { "tr", 857, "TR" }, { "ar", 720, "ST" },
+/* each language's two 8-bit sets (D75): GemX's PC code page and the Atari programs' -- the language's own Atari
+ * set if one holds its letters (own), else the Atari ST's (the user, 2026-11-22: "if there is no Atari codepage
+ * choose Atari ST", and Settings says so); by the language, the United States's English apart */
+static const struct { const char *ll; unsigned pc; const char *atari; int own; } lang_sets[] = {
+    /* the Western languages: 858 (850 with the euro), the ST's set theirs */
+    { "en", 858, "ST", 1 }, { "de", 858, "ST", 1 }, { "fr", 858, "ST", 1 }, { "es", 858, "ST", 1 },
+    { "it", 858, "ST", 1 }, { "pt", 858, "ST", 1 }, { "nl", 858, "ST", 1 }, { "sv", 858, "ST", 1 },
+    { "da", 858, "ST", 1 }, { "no", 858, "ST", 1 }, { "fi", 858, "ST", 1 }, { "ca", 858, "ST", 1 },
+    { "ga", 858, "ST", 1 }, { "eu", 858, "ST", 1 }, { "gl", 858, "ST", 1 }, { "lb", 858, "ST", 1 },
+    { "cy", 858, "ST", 0 },                     /* (Welsh's w and y with circumflex: neither set) */
+    { "he", 862, "ST", 1 },                     /* the ST's set has Hebrew's letters */
+    { "el", 737, "GR", 1 }, { "tr", 857, "TR", 1 }, { "ar", 720, "ST", 0 },
+    /* the Slavic languages */
+    { "ru", 866, "RU", 1 }, { "bg", 866, "RU", 1 }, { "uk", 1125, "ST", 0 }, { "rue", 1125, "ST", 0 },
+    { "be", 1131, "ST", 0 }, { "sr", 855, "ST", 0 }, { "mk", 855, "ST", 0 },
+    { "cs", 852, "L2", 1 }, { "sk", 852, "L2", 1 }, { "pl", 852, "L2", 1 }, { "sl", 852, "L2", 1 },
+    { "hr", 852, "L2", 1 }, { "bs", 852, "L2", 1 }, { "cnr", 852, "L2", 1 }, { "hsb", 852, "L2", 1 },
+    { "dsb", 852, "L2", 1 }, { "csb", 852, "ST", 0 }, { "szl", 852, "ST", 0 },
+    /* the others */
+    { "hu", 852, "L2", 1 }, { "ro", 852, "L2", 1 }, { "sq", 852, "L2", 1 }, { "et", 775, "ST", 0 },
+    { "lv", 775, "ST", 0 }, { "lt", 775, "ST", 0 }, { "is", 861, "ST", 0 }, { "mt", 853, "ST", 0 },
 };
 
-void gemsys_codepages(const char *locale, unsigned *pc, const char **atari)
+int gemsys_codepages(const char *locale, unsigned *pc, const char **atari)
 {
-    *pc = 858;                                  /* the Western languages': 850 with the euro */
+    *pc = 858;                                  /* a language not listed: the Western languages' */
     *atari = "ST";
     if (!locale || !locale[0] || !locale[1])
-        return;
-    if (!strncmp(locale, "en_US", 5)) {
-        *pc = 437;
-        return;
-    }
+        return 0;
+    size_t n = strcspn(locale, "_.@");          /* its language: "el" of "el_GR.UTF-8", "hsb" of "hsb_DE" */
     for (size_t k = 0; k < sizeof(lang_sets) / sizeof(lang_sets[0]); k++)
-        if (!strncmp(locale, lang_sets[k].ll, 2)) {
-            *pc = lang_sets[k].pc;
+        if (strlen(lang_sets[k].ll) == n && !strncmp(locale, lang_sets[k].ll, n)) {
+            *pc = !strncmp(locale, "en_US", 5) ? 437 : lang_sets[k].pc;
             *atari = lang_sets[k].atari;
+            return lang_sets[k].own;
         }
+    return 0;
 }
 
 const char *gemsys_pc_page_name(unsigned pc)
@@ -564,14 +591,28 @@ const char *gemsys_pc_page_name(unsigned pc)
         return "Arabic";
     case 737:
         return "Greek";
+    case 775:
+        return "Baltic";
     case 852:
         return "Central Europe";
+    case 853:
+        return "South Europe";
+    case 855:
+        return "Cyrillic";
     case 857:
         return "Turkish";
     case 858:
         return "Western Europe";
+    case 861:
+        return "Icelandic";
+    case 862:
+        return "Hebrew";
     case 866:
         return "Russian";
+    case 1125:
+        return "Ukrainian";
+    case 1131:
+        return "Belarusian";
     }
     snprintf(n, sizeof(n), "%u", pc);
     return n;

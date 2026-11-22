@@ -176,7 +176,7 @@ void appearance(void)
 /* ---- the language and the keyboard (G7d, D75) ------------------------------------ */
 
 #define LANGS_MAX       8
-#define KBDS_MAX        24                  /* the layouts there are: the bare-metal edition's 22 */
+#define KBDS_MAX        40                  /* the layouts there are: the bare-metal edition's 22, GemX's 16 */
 #define KBD_ROWS        7                   /* the person's, at most (C9b5c) */
 
 /* the languages the system speaks: English, and each with a catalogue,
@@ -201,7 +201,10 @@ static int lang_present(const char *ll)
 static int keyboards(char names[][9], int max)
 {
     static const char *const gemx[] = { "US", "UK", "DE", "SG", "FR", "SF", "GR", "ES", "IT", "PT", "NL",
-                                          "SE", "NO", "DK", "FI", "PL", "CZ", "HU", "RO", "RU", "TR", "SA" };
+                                          "SE", "NO", "DK", "FI", "PL", "CZ", "HU", "RO", "RU", "TR", "SA",
+                                          /* GemX's own (tools/genkbd.py, 2026-11-22) */
+                                          "BE", "CF", "LA", "IS", "EE", "LV", "LT", "SK", "HR", "AL", "UA", "BY",
+                                          "BG", "RS", "MK", "IL" };
     int n = 0;
     for (size_t k = 0; k < sizeof(gemx) / sizeof(gemx[0]) && n < max; k++)
         snprintf(names[n++], 9, "%s", gemx[k]);
@@ -263,47 +266,119 @@ static const char *const scr_modes[] = { NULL, "640 x 480", "800 x 600", "1024 x
 static const struct locale locales[] = {
     { "en_US", "English (United States)", 0x002F, ".", ",", "$", 0, "US" },
     { "en_GB", "English (United Kingdom)", 0x112F, ".", ",", "\xC2\xA3", 0, "UK" },
+    { "en_IE", "English (Ireland)", 0x112F, ".", ",", "\xE2\x82\xAC", 0, "UK" },
+    { "en_CA", "English (Canada)", 0x022D, ".", ",", "$", 0, "US" },
     { "en_AU", "English (Australia)", 0x012F, ".", ",", "$", 0, "US" },
-    { "el_GR", "\xCE\x95\xCE\xBB\xCE\xBB\xCE\xB7\xCE\xBD\xCE\xB9\xCE\xBA\xCE\xAC (\xCE\x95\xCE\xBB\xCE\xBB\xCE\xAC\xCE\xB4\xCE\xB1)",
-      0x112F, ",", ".", "\xE2\x82\xAC", 2, "GR" },
+    { "en_NZ", "English (New Zealand)", 0x012F, ".", ",", "$", 0, "US" },
+    { "el_GR", "\xCE\x95\xCE\xBB\xCE\xBB\xCE\xB7\xCE\xBD\xCE\xB9\xCE\xBA\xCE\xAC (\xCE\x95\xCE\xBB\xCE\xBB\xCE\xAC\xCE\xB4\xCE\xB1)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "GR" },
+    { "el_CY", "\xCE\x95\xCE\xBB\xCE\xBB\xCE\xB7\xCE\xBD\xCE\xB9\xCE\xBA\xCE\xAC (\xCE\x9A\xCF\x8D\xCF\x80\xCF\x81\xCE\xBF\xCF\x82)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "GR" },
     { "de_DE", "Deutsch (Deutschland)", 0x112E, ",", ".", "\xE2\x82\xAC", 2, "DE" },
+    { "de_AT", "Deutsch (\xC3\x96sterreich)", 0x112E, ",", " ", "\xE2\x82\xAC", 1, "DE" },
     { "de_CH", "Deutsch (Schweiz)", 0x112E, ".", "\xE2\x80\x99", "CHF", 1, "SG" },
     { "fr_FR", "Fran\xC3\xA7" "ais (France)", 0x112F, ",", " ", "\xE2\x82\xAC", 2, "FR" },
-    { "fr_BE", "Fran\xC3\xA7" "ais (Belgique)", 0x112F, ",", " ", "\xE2\x82\xAC", 2, "FR" },
-    { "fr_CA", "Fran\xC3\xA7" "ais (Canada)", 0x122D, ",", " ", "$", 2, "US" },
+    { "fr_BE", "Fran\xC3\xA7" "ais (Belgique)", 0x112F, ",", " ", "\xE2\x82\xAC", 2, "BE" },
+    { "fr_CH", "Fran\xC3\xA7" "ais (Suisse)", 0x112E, ".", "\xE2\x80\x99", "CHF", 1, "SF" },
+    { "fr_CA", "Fran\xC3\xA7" "ais (Canada)", 0x122D, ",", " ", "$", 2, "CF" },
     { "nl_NL", "Nederlands (Nederland)", 0x112D, ",", ".", "\xE2\x82\xAC", 1, "NL" },
+    { "nl_BE", "Nederlands (Belgi\xC3\xAB)", 0x112F, ",", ".", "\xE2\x82\xAC", 1, "BE" },
     { "es_ES", "Espa\xC3\xB1ol (Espa\xC3\xB1" "a)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "ES" },
-    { "es_MX", "Espa\xC3\xB1ol (M\xC3\xA9xico)", 0x112F, ".", ",", "$", 0, "ES" },
+    { "es_MX", "Espa\xC3\xB1ol (M\xC3\xA9xico)", 0x112F, ".", ",", "$", 0, "LA" },
+    { "es_US", "Espa\xC3\xB1ol (Estados Unidos)", 0x002F, ".", ",", "$", 0, "LA" },
+    { "es_AR", "Espa\xC3\xB1ol (Argentina)", 0x112F, ",", ".", "$", 1, "LA" },
+    { "es_BO", "Espa\xC3\xB1ol (Bolivia)", 0x112F, ",", ".", "Bs", 1, "LA" },
+    { "es_CL", "Espa\xC3\xB1ol (Chile)", 0x112D, ",", ".", "$", 1, "LA" },
+    { "es_CO", "Espa\xC3\xB1ol (Colombia)", 0x112F, ",", ".", "$", 1, "LA" },
+    { "es_CR", "Espa\xC3\xB1ol (Costa Rica)", 0x112F, ",", " ", "\xE2\x82\xA1", 0, "LA" },
+    { "es_CU", "Espa\xC3\xB1ol (Cuba)", 0x112F, ",", ".", "$", 1, "LA" },
+    { "es_DO", "Espa\xC3\xB1ol (Rep\xC3\xBA" "blica Dominicana)", 0x112F, ".", ",", "RD$", 0, "LA" },
+    { "es_EC", "Espa\xC3\xB1ol (Ecuador)", 0x112F, ",", ".", "$", 1, "LA" },
+    { "es_SV", "Espa\xC3\xB1ol (El Salvador)", 0x112F, ".", ",", "$", 0, "LA" },
+    { "es_GT", "Espa\xC3\xB1ol (Guatemala)", 0x112F, ".", ",", "Q", 0, "LA" },
+    { "es_HN", "Espa\xC3\xB1ol (Honduras)", 0x112F, ".", ",", "L", 0, "LA" },
+    { "es_NI", "Espa\xC3\xB1ol (Nicaragua)", 0x112F, ".", ",", "C$", 0, "LA" },
+    { "es_PA", "Espa\xC3\xB1ol (Panam\xC3\xA1)", 0x112F, ".", ",", "B/.", 0, "LA" },
+    { "es_PY", "Espa\xC3\xB1ol (Paraguay)", 0x112F, ",", ".", "Gs.", 1, "LA" },
+    { "es_PE", "Espa\xC3\xB1ol (Per\xC3\xBA)", 0x112F, ".", ",", "S/", 1, "LA" },
+    { "es_PR", "Espa\xC3\xB1ol (Puerto Rico)", 0x012F, ".", ",", "$", 0, "LA" },
+    { "es_UY", "Espa\xC3\xB1ol (Uruguay)", 0x112F, ",", ".", "$", 1, "LA" },
+    { "es_VE", "Espa\xC3\xB1ol (Venezuela)", 0x112F, ",", ".", "Bs.S", 1, "LA" },
+    { "ca_ES", "Catal\xC3\xA0 (Espanya)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "ES" },
+    { "ca_AD", "Catal\xC3\xA0 (Andorra)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "ES" },
+    { "eu_ES", "Euskara (Espainia)", 0x122F, ",", ".", "\xE2\x82\xAC", 2, "ES" },
+    { "gl_ES", "Galego (Espa\xC3\xB1" "a)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "ES" },
     { "it_IT", "Italiano (Italia)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "IT" },
+    { "it_CH", "Italiano (Svizzera)", 0x112E, ".", "\xE2\x80\x99", "CHF", 1, "SG" },
     { "pt_PT", "Portugu\xC3\xAAs (Portugal)", 0x112F, ",", " ", "\xE2\x82\xAC", 2, "PT" },
     { "pt_BR", "Portugu\xC3\xAAs (Brasil)", 0x112F, ",", ".", "R$", 1, "PT" },
     { "da_DK", "Dansk (Danmark)", 0x112E, ",", ".", "kr.", 2, "DK" },
     { "sv_SE", "Svenska (Sverige)", 0x122D, ",", " ", "kr", 2, "SE" },
-    { "no_NO", "Norsk bokm\xC3\xA5l (Norge)", 0x112E, ",", " ", "kr", 1, "NO" },  /* "no": the bare-metal edition's, its catalogues' */
+    { "sv_FI", "Svenska (Finland)", 0x112E, ",", " ", "\xE2\x82\xAC", 2, "FI" },
+    { "no_NO", "Norsk bokm\xC3\xA5l (Norge)", 0x112E, ",", " ", "kr", 1, "NO" },
     { "fi_FI", "Suomi (Suomi)", 0x112E, ",", " ", "\xE2\x82\xAC", 2, "FI" },
-    { "ca_ES", "Catal\xC3\xA0 (Espanya)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "ES" },
+    { "is_IS", "\xC3\x8Dslenska (\xC3\x8Dsland)", 0x112E, ",", ".", "kr.", 2, "IS" },
+    { "ga_IE", "Gaeilge (\xC3\x89ire)", 0x112F, ".", ",", "\xE2\x82\xAC", 0, "UK" },
+    { "cy_GB", "Cymraeg (Y Deyrnas Unedig)", 0x112F, ".", ",", "\xC2\xA3", 0, "UK" },
+    { "lb_LU", "L\xC3\xABtzebuergesch (L\xC3\xABtzebuerg)", 0x112E, ",", ".", "\xE2\x82\xAC", 2, "SF" },
+    { "mt_MT", "Malti (Malta)", 0x112F, ".", ",", "\xE2\x82\xAC", 0, "UK" },
+    { "et_EE", "Eesti (Eesti)", 0x112E, ",", " ", "\xE2\x82\xAC", 2, "EE" },
+    { "lv_LV", "Latvie\xC5\xA1u (Latvija)", 0x112E, ",", " ", "\xE2\x82\xAC", 2, "LV" },
+    { "lt_LT", "Lietuvi\xC5\xB3 (Lietuva)", 0x122D, ",", " ", "\xE2\x82\xAC", 2, "LT" },
     { "cs_CZ", "\xC4\x8C" "e\xC5\xA1tina (\xC4\x8C" "esko)", 0x112E, ",", " ", "K\xC4\x8D", 2, "CZ" },
-    { "ro_RO", "Rom\xC3\xA2n\xC4\x83 (Rom\xC3\xA2nia)", 0x112E, ",", ".", "lei", 2, "RO" },
+    { "sk_SK", "Sloven\xC4\x8Dina (Slovensko)", 0x112E, ",", " ", "\xE2\x82\xAC", 2, "SK" },
     { "pl_PL", "Polski (Polska)", 0x112E, ",", " ", "z\xC5\x82", 2, "PL" },
+    { "csb_PL", "Kasz\xC3\xAB" "bsczi (P\xC3\xB2lsk\xC3\xB4)", 0x112E, ",", " ", "z\xC5\x82", 2, "PL" },
+    { "szl_PL", "\xC5\x9Al\xC5\x8Dnsk\xC5\x8F g\xC5\x8F" "dka (Polska)", 0x112E, ",", " ", "z\xC5\x82", 2, "PL" },
+    { "hsb_DE", "Hornjoserb\xC5\xA1\xC4\x87ina (N\xC4\x9Bmska)", 0x112E, ",", ".", "\xE2\x82\xAC", 2, "DE" },
+    { "dsb_DE", "Dolnoserb\xC5\xA1\xC4\x87ina (Nimska)", 0x112E, ",", ".", "\xE2\x82\xAC", 2, "DE" },
     { "hu_HU", "Magyar (Magyarorsz\xC3\xA1g)", 0x122E, ",", " ", "Ft", 2, "HU" },
+    { "ro_RO", "Rom\xC3\xA2n\xC4\x83 (Rom\xC3\xA2nia)", 0x112E, ",", ".", "lei", 2, "RO" },
+    { "sl_SI", "Sloven\xC5\xA1\xC4\x8Dina (Slovenija)", 0x112E, ",", ".", "\xE2\x82\xAC", 2, "HR" },
+    { "hr_HR", "Hrvatski (Hrvatska)", 0x112E, ",", ".", "\xE2\x82\xAC", 2, "HR" },
+    { "bs_BA", "Bosanski (Bosna i Hercegovina)", 0x112E, ",", ".", "KM", 2, "HR" },
+    { "cnr_ME", "Crnogorski (Crna Gora)", 0x112E, ",", ".", "\xE2\x82\xAC", 2, "HR" },
+    { "sr_RS", "\xD0\xA1\xD1\x80\xD0\xBF\xD1\x81\xD0\xBA\xD0\xB8 (\xD0\xA1\xD1\x80\xD0\xB1\xD0\xB8\xD1\x98\xD0\xB0)", 0x112E, ",", ".", "\xD0\xB4\xD0\xB8\xD0\xBD.", 2, "RS" },
+    { "mk_MK", "\xD0\x9C\xD0\xB0\xD0\xBA\xD0\xB5\xD0\xB4\xD0\xBE\xD0\xBD\xD1\x81\xD0\xBA\xD0\xB8 (\xD0\xA1\xD0\xB5\xD0\xB2\xD0\xB5\xD1\x80\xD0\xBD\xD0\xB0 \xD0\x9C\xD0\xB0\xD0\xBA\xD0\xB5\xD0\xB4\xD0\xBE\xD0\xBD\xD0\xB8\xD1\x98\xD0\xB0)", 0x112E, ",", ".", "\xD0\xB4\xD0\xB5\xD0\xBD", 2, "MK" },
+    { "bg_BG", "\xD0\x91\xD1\x8A\xD0\xBB\xD0\xB3\xD0\xB0\xD1\x80\xD1\x81\xD0\xBA\xD0\xB8 (\xD0\x91\xD1\x8A\xD0\xBB\xD0\xB3\xD0\xB0\xD1\x80\xD0\xB8\xD1\x8F)", 0x112E, ",", " ", "\xD0\xBB\xD0\xB2.", 2, "BG" },
+    { "sq_AL", "Shqip (Shqip\xC3\xABri)", 0x112E, ",", " ", "Lek\xC3\xAB", 2, "AL" },
+    { "ru_RU", "\xD0\xA0\xD1\x83\xD1\x81\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB9 (\xD0\xA0\xD0\xBE\xD1\x81\xD1\x81\xD0\xB8\xD1\x8F)", 0x112E, ",", " ", "\xE2\x82\xBD", 2, "RU" },
+    { "uk_UA", "\xD0\xA3\xD0\xBA\xD1\x80\xD0\xB0\xD1\x97\xD0\xBD\xD1\x81\xD1\x8C\xD0\xBA\xD0\xB0 (\xD0\xA3\xD0\xBA\xD1\x80\xD0\xB0\xD1\x97\xD0\xBD\xD0\xB0)", 0x112E, ",", " ", "\xE2\x82\xB4", 2, "UA" },
+    { "rue_UA", "\xD0\xA0\xD1\x83\xD1\x81\xD0\xB8\xD0\xBD\xD1\x8C\xD1\x81\xD0\xBA\xD1\x8B\xD0\xB9 (\xD0\xA3\xD0\xBA\xD1\x80\xD0\xB0\xD1\x97\xD0\xBD\xD0\xB0)", 0x112E, ",", " ", "\xE2\x82\xB4", 2, "UA" },
+    { "be_BY", "\xD0\x91\xD0\xB5\xD0\xBB\xD0\xB0\xD1\x80\xD1\x83\xD1\x81\xD0\xBA\xD0\xB0\xD1\x8F (\xD0\x91\xD0\xB5\xD0\xBB\xD0\xB0\xD1\x80\xD1\x83\xD1\x81\xD1\x8C)", 0x112E, ",", " ", "Br", 2, "BY" },
     { "tr_TR", "T\xC3\xBCrk\xC3\xA7" "e (T\xC3\xBCrkiye)", 0x112E, ",", ".", "\xE2\x82\xBA", 0, "TR" },
-    { "ru_RU", "\xD0\xA0\xD1\x83\xD1\x81\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB9 (\xD0\xA0\xD0\xBE\xD1\x81\xD1\x81\xD0\xB8\xD1\x8F)",
-      0x112E, ",", " ", "\xE2\x82\xBD", 2, "RU" },
-    { "ar_SA", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD8\xA7\xD9\x84\xD8\xB3\xD8\xB9\xD9\x88\xD8\xAF\xD9\x8A\xD8\xA9)",
-      0x112F, ".", ",", "\xD8\xB1.\xD8\xB3", 2, "SA" },
+    { "he_IL", "\xD7\xA2\xD7\x91\xD7\xA8\xD7\x99\xD7\xAA (\xD7\x99\xD7\xA9\xD7\xA8\xD7\x90\xD7\x9C)", 0x112E, ".", ",", "\xE2\x82\xAA", 2, "IL" },
+    { "ar_SA", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD8\xA7\xD9\x84\xD8\xB3\xD8\xB9\xD9\x88\xD8\xAF\xD9\x8A\xD8\xA9)", 0x112F, ".", ",", "\xD8\xB1.\xD8\xB3", 2, "SA" },
+    { "ar_AE", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD8\xA7\xD9\x84\xD8\xA5\xD9\x85\xD8\xA7\xD8\xB1\xD8\xA7\xD8\xAA)", 0x112F, ".", ",", "\xD8\xAF.\xD8\xA5", 2, "SA" },
+    { "ar_BH", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD8\xA7\xD9\x84\xD8\xA8\xD8\xAD\xD8\xB1\xD9\x8A\xD9\x86)", 0x112F, ".", ",", "\xD8\xAF.\xD8\xA8", 2, "SA" },
+    { "ar_DZ", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD8\xA7\xD9\x84\xD8\xAC\xD8\xB2\xD8\xA7\xD8\xA6\xD8\xB1)", 0x112F, ",", ".", "\xD8\xAF.\xD8\xAC", 2, "SA" },
+    { "ar_EG", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD9\x85\xD8\xB5\xD8\xB1)", 0x112F, ".", ",", "\xD8\xAC.\xD9\x85", 2, "SA" },
+    { "ar_IQ", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA7\xD9\x82)", 0x112F, ".", ",", "\xD8\xAF.\xD8\xB9", 2, "SA" },
+    { "ar_JO", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD8\xA7\xD9\x84\xD8\xA3\xD8\xB1\xD8\xAF\xD9\x86)", 0x112F, ".", ",", "\xD8\xAF.\xD8\xA3", 2, "SA" },
+    { "ar_KW", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD8\xA7\xD9\x84\xD9\x83\xD9\x88\xD9\x8A\xD8\xAA)", 0x112F, ".", ",", "\xD8\xAF.\xD9\x83", 2, "SA" },
+    { "ar_LB", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD9\x84\xD8\xA8\xD9\x86\xD8\xA7\xD9\x86)", 0x112F, ".", ",", "\xD9\x84.\xD9\x84", 2, "SA" },
+    { "ar_LY", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD9\x84\xD9\x8A\xD8\xA8\xD9\x8A\xD8\xA7)", 0x112F, ",", ".", "\xD8\xAF.\xD9\x84", 2, "SA" },
+    { "ar_MA", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD8\xA7\xD9\x84\xD9\x85\xD8\xBA\xD8\xB1\xD8\xA8)", 0x112F, ",", ".", "\xD8\xAF.\xD9\x85", 2, "SA" },
+    { "ar_OM", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD8\xB9\xD9\x8F\xD9\x85\xD8\xA7\xD9\x86)", 0x112F, ".", ",", "\xD8\xB1.\xD8\xB9", 2, "SA" },
+    { "ar_QA", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD9\x82\xD8\xB7\xD8\xB1)", 0x112F, ".", ",", "\xD8\xB1.\xD9\x82", 2, "SA" },
+    { "ar_SD", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD8\xA7\xD9\x84\xD8\xB3\xD9\x88\xD8\xAF\xD8\xA7\xD9\x86)", 0x112F, ".", ",", "\xD8\xAC.\xD8\xB3", 2, "SA" },
+    { "ar_SY", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD8\xB3\xD9\x88\xD8\xB1\xD9\x8A\xD8\xA7)", 0x112F, ".", ",", "\xD9\x84.\xD8\xB3", 2, "SA" },
+    { "ar_TN", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD8\xAA\xD9\x88\xD9\x86\xD8\xB3)", 0x112F, ",", ".", "\xD8\xAF.\xD8\xAA", 2, "SA" },
+    { "ar_YE", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD8\xA7\xD9\x84\xD9\x8A\xD9\x85\xD9\x86)", 0x112F, ".", ",", "\xD8\xB1.\xD9\x8A", 2, "SA" },
 };
 #define NLOCALES        (int)(sizeof(locales) / sizeof(locales[0]))
 
 /* the code pages' and the Atari sets' names gemsys gives in English, for desktop.po (D75) */
 static const char *const set_words[] __attribute__((unused)) = {
     N_("United States"), N_("Western Europe"), N_("Greek"), N_("Russian"), N_("Central Europe"), N_("Turkish"),
-    N_("Arabic"), N_("Latin 2"),
+    N_("Arabic"), N_("Latin 2"), N_("Baltic"), N_("South Europe"), N_("Cyrillic"), N_("Icelandic"), N_("Hebrew"),
+    N_("Ukrainian"), N_("Belarusian"),
 };
 
+/* a locale's entry: by its name ("el_GR", "hsb_DE"), LANG's too ("el_GR.UTF-8") */
 const struct locale *locale_of(const char *loc)
 {
+    size_t n = strcspn(loc, ".@");
     for (int k = 0; k < NLOCALES; k++)
-        if (!strncmp(locales[k].loc, loc, 5))
+        if (strlen(locales[k].loc) == n && !strncmp(locales[k].loc, loc, n))
             return &locales[k];
     return NULL;
 }
@@ -322,7 +397,7 @@ static int choice_entry(void *c, const char *section, const char *k, const char 
     if (!strcmp(k, "language"))
         snprintf(choice.language, sizeof(choice.language), "%.3s", v);
     else if (!strcmp(k, "locale"))
-        snprintf(choice.locale, sizeof(choice.locale), "%.5s", v);
+        snprintf(choice.locale, sizeof(choice.locale), "%.*s", (int)strcspn(v, ".@ "), v);
     else if (!strcmp(k, "ataricp"))
         snprintf(choice.ataricp, sizeof(choice.ataricp), "%.2s", v);
     else if (!strcmp(k, "keyboards"))
@@ -436,10 +511,11 @@ static void locale_texts(void)
     const struct locale *l = locale_of(choice.locale);
     unsigned pc;
     const char *atari;
-    gemsys_codepages(choice.locale, &pc, &atari);
+    int own = gemsys_codepages(choice.locale, &pc, &atari);
     snprintf(st_locale_s, sizeof(st_locale_s), "%s", l ? l->name : choice.locale);
     snprintf(st_cps_s[0], sizeof(st_cps_s[0]), "PC  %u  %s", pc, _(gemsys_pc_page_name(pc)));
-    snprintf(st_cps_s[1], sizeof(st_cps_s[1]), "Atari  %s  %s", atari, _(gemsys_atari_set_name(atari)));
+    snprintf(st_cps_s[1], sizeof(st_cps_s[1]), "Atari  %s  %s", atari,     /* the ST's standing in: said (D75) */
+             own ? _(gemsys_atari_set_name(atari)) : _("Atari ST (no Atari set for this language)"));
     snprintf(st_cps_s[2], sizeof(st_cps_s[2]), "%s", _("Text and file names: UTF-8"));
     sample(choice.country);
 }
@@ -527,7 +603,7 @@ static int set_popup(short o, const char *const *names, int n, int cur)
         n = 38;
     short w = st[o].ob_width, ih = 16;
     pop[0] = (OBJECT){ -1, 1, (short)n, G_BOX, 0, 0, { .index = 0xFF1100L }, 0, 0, w, (short)(n * ih) };
-    static char lines[38][52];
+    static char lines[38][96];                  /* (a name in Cyrillic or Arabic: two bytes a letter) */
     for (int k = 0; k < n; k++) {
         snprintf(lines[k], sizeof(lines[k]), "  %s", names[k]);
         pop[1 + k] = (OBJECT){ (short)(k + 1 < n ? k + 2 : 0), -1, -1, G_STRING,
@@ -553,6 +629,63 @@ static int set_popup(short o, const char *const *names, int n, int cur)
     }
     short r = form_popup(pop, ox, py);
     return r >= 1 && r <= n ? r - 1 : -1;
+}
+
+/* set_popup with pages of 31 and "More..." when there are more than 32 names: the name chosen's index, -1 none */
+static int paged_popup(short o, const char *const *names, int n, int cur)
+{
+    const char *page[32];
+    for (int at = 0; at < n;) {
+        int more = n - at > 32, rows = more ? 31 : n - at;
+        for (int k = 0; k < rows; k++)
+            page[k] = names[at + k];
+        if (more)
+            page[rows] = _("More\xE2\x80\xA6");
+        int c = set_popup(o, page, rows + more, cur >= at && cur < at + rows ? cur - at : -1);
+        if (c < 0)
+            return -1;
+        if (c < rows)
+            return at + c;
+        at += rows;                             /* "More...": the next page */
+    }
+    return -1;
+}
+
+/* the locale (D75, 2026-11-22: 47 languages, 99 locales): the language, then its country when it has more than
+ * one -- a locale's index, -1 none chosen */
+static int locale_choose(void)
+{
+    static char lname[NLOCALES][48];
+    const char *names[NLOCALES];
+    int first[NLOCALES], nl = 0, cur = 0;
+    for (int k = 0; k < NLOCALES; k++) {        /* the table is grouped by language: each group's first */
+        size_t ll = strcspn(locales[k].loc, "_");
+        if (k && !strncmp(locales[k - 1].loc, locales[k].loc, ll) && locales[k - 1].loc[ll] == '_')
+            continue;
+        size_t w = strcspn(locales[k].name, "(");      /* its name without its country: "Deutsch" */
+        while (w && locales[k].name[w - 1] == ' ')
+            w--;
+        snprintf(lname[nl], sizeof(lname[nl]), "%.*s", (int)w, locales[k].name);
+        names[nl] = lname[nl];
+        if (!strncmp(choice.locale, locales[k].loc, ll) && choice.locale[ll] == '_')
+            cur = nl;
+        first[nl++] = k;
+    }
+    int g = paged_popup(st_locale, names, nl, cur);
+    if (g < 0)
+        return -1;
+    int a = first[g], b = g + 1 < nl ? first[g + 1] : NLOCALES;
+    if (b - a == 1)
+        return a;
+    const char *cn[NLOCALES];
+    int cc = 0;
+    for (int k = a; k < b; k++) {
+        cn[k - a] = locales[k].name;
+        if (!strcmp(locales[k].loc, choice.locale))
+            cc = k - a;
+    }
+    int c = paged_popup(st_locale, cn, b - a, cc);
+    return c < 0 ? -1 : a + c;
 }
 
 /* the list's rows from kmine[]: the person's layouts, the one in force selected (C9b5c) */
@@ -1095,14 +1228,7 @@ static short settings_handler(DIALOG *d, EVNT *e, short obj, short clicks, void 
         return 1;
     }
     if (obj == st_locale) {
-        const char *names[NLOCALES];
-        int cur = 0;
-        for (int k = 0; k < NLOCALES; k++) {
-            names[k] = locales[k].name;
-            if (!strncmp(locales[k].loc, choice.locale, 5))
-                cur = k;
-        }
-        int k = set_popup(st_locale, names, NLOCALES, cur);
+        int k = locale_choose();
         if (k >= 0) {
             const struct locale *l = &locales[k];
             char lang[16], cps[8];
@@ -1110,7 +1236,7 @@ static short settings_handler(DIALOG *d, EVNT *e, short obj, short clicks, void 
             const char *atari;
             gemsys_codepages(l->loc, &pc, &atari);  /* its 8-bit sets: GemX's PC code page, the Atari programs' (D75) */
             snprintf(choice.locale, sizeof(choice.locale), "%s", l->loc);
-            snprintf(choice.language, sizeof(choice.language), "%.2s", l->loc);
+            snprintf(choice.language, sizeof(choice.language), "%.*s", (int)strcspn(l->loc, "_"), l->loc);
             snprintf(choice.ataricp, sizeof(choice.ataricp), "%s", atari);
             choice.codepage = pc;
             snprintf(cps, sizeof(cps), "%u", pc);
@@ -1147,7 +1273,7 @@ static short settings_handler(DIALOG *d, EVNT *e, short obj, short clicks, void 
                 if (!in)
                     which[n] = k, names[n++] = st_kname[k];
             }
-            int a = nkmine < KBD_ROWS && n ? set_popup(st_kadd, names, n, -1) : -1;
+            int a = nkmine < KBD_ROWS && n ? paged_popup(st_kadd, names, n, -1) : -1;
             if (a < 0) {
                 set_redraw(st_page[SC_KEYBOARD]);
                 return 1;
@@ -1233,16 +1359,19 @@ void settings(void)
     choice_read();
     if (!choice.language[0]) {
         const char *l = getenv("LANG");
-        snprintf(choice.language, sizeof(choice.language), "%.2s", l && l[0] && strcmp(l, "C") ? l : "en");
+        snprintf(choice.language, sizeof(choice.language), "%.*s", l && l[0] && strcmp(l, "C") ? (int)strcspn(l, "_.@") : 2,
+                 l && l[0] && strcmp(l, "C") ? l : "en");
     }
     if (!choice.keyboard[0])
         gemsys_keyb_name(choice.keyboard);          /* the bare-metal edition's, its _AKP cookie's */
     if (!choice.locale[0]) {
         const char *l = getenv("LANG");
-        snprintf(choice.locale, sizeof(choice.locale), "%.5s", l && strlen(l) >= 5 && l[2] == '_' ? l : "en_GB");
+        snprintf(choice.locale, sizeof(choice.locale), "%.*s", l && strchr(l, '_') ? (int)strcspn(l, ".@") : 5,
+                 l && strchr(l, '_') ? l : "en_GB");
         if (!locale_of(choice.locale))
             for (int k = 0; k < NLOCALES; k++)
-                if (!strncmp(locales[k].loc, choice.language, 2)) {
+                if (!strncmp(locales[k].loc, choice.language, strlen(choice.language)) &&
+                    locales[k].loc[strlen(choice.language)] == '_') {
                     snprintf(choice.locale, sizeof(choice.locale), "%s", locales[k].loc);
                     break;
                 }

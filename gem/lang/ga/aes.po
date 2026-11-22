@@ -1,0 +1,206 @@
+# GemX -- the aes domain in Irish: the AES's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ga\n"
+"Plural-Forms: nplurals=5; plural=(n==1 ? 0 : n==2 ? 1 : n<7 ? 2 : n<11 ? 3 : 4);\n"
+
+msgid "This file was not found."
+msgstr "Níor aimsíodh an comhad|seo."
+
+msgid "This folder was not found."
+msgstr "Níor aimsíodh an fillteán|seo."
+
+msgid "Too many files are open."
+msgstr "Tá an iomarca comhad|ar oscailt."
+
+msgid "The file may not be|written or reached."
+msgstr "Ní féidir scríobh chuig an|gcomhad ná teacht air."
+
+msgid "There is not enough|memory for this."
+msgstr "Níl go leor cuimhne|ann chuige seo."
+
+msgid "The environment is wrong."
+msgstr "Tá an timpeallacht mícheart."
+
+msgid "This is not a program|this system can run."
+msgstr "Ní clár é seo is féidir leis|an gcóras seo a rith."
+
+msgid "There is no such drive."
+msgstr "Níl a leithéid de thiomántán|ann."
+
+msgid "The current folder|cannot be removed."
+msgstr "Ní féidir an fillteán reatha|a bhaint."
+
+msgid "There are no more files."
+msgstr "Níl a thuilleadh comhad|ann."
+
+msgid "An error happened|in GEMDOS."
+msgstr "Tharla earráid|in GEMDOS."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(earráid GEMDOS %d)][Cealaigh]"
+
+msgid "Cancel"
+msgstr "Cealaigh"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Directory:"
+msgstr "Comhadlann:"
+
+msgid "Selection:"
+msgstr "Roghnúchán:"
+
+msgid "Select a file"
+msgstr "Roghnaigh comhad"
+
+msgid "Font"
+msgstr "Cló"
+
+msgid "Set"
+msgstr "Socraigh"
+
+msgid "Fonts"
+msgstr "Clónna"
+
+# the print dialog (pdlg.c, D117)
+msgid "Printer:"
+msgstr "Printéir:"
+
+msgid "File:"
+msgstr "Comhad:"
+
+msgid "Choose..."
+msgstr "Roghnaigh..."
+
+msgid "Pages:"
+msgstr "Leathanaigh:"
+
+msgid "All"
+msgstr "Uile"
+
+msgid "From"
+msgstr "Ó"
+
+msgid "to"
+msgstr "go"
+
+msgid "Copies:"
+msgstr "Cóipeanna:"
+
+msgid "Paper:"
+msgstr "Páipéar:"
+
+msgid "Orientation:"
+msgstr "Treoshuíomh:"
+
+msgid "Portrait"
+msgstr "Portráid"
+
+msgid "Landscape"
+msgstr "Tírdhreach"
+
+msgid "Colour:"
+msgstr "Dath:"
+
+msgid "Colour"
+msgstr "Dath"
+
+msgid "Grey"
+msgstr "Liath"
+
+msgid "Quality:"
+msgstr "Cáilíocht:"
+
+msgid "Sides:"
+msgstr "Taobhanna:"
+
+msgid "One side"
+msgstr "Taobh amháin"
+
+msgid "Both, long edge"
+msgstr "Dhá thaobh, imeall fada"
+
+msgid "Both, short edge"
+msgstr "Dhá thaobh, imeall gearr"
+
+msgid "Print"
+msgstr "Priontáil"
+
+msgid "Page setup"
+msgstr "Socrú leathanaigh"
+
+msgid "PDF file"
+msgstr "Comhad PDF"
+
+msgid "No printer"
+msgstr "Gan printéir"
+
+msgid "Print to a PDF file"
+msgstr "Priontáil go comhad PDF"
+
+msgid "Calculator"
+msgstr "Áireamhán"
+
+msgid " Calculator "
+msgstr " Áireamhán "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "Maidir le %s..."
+
+msgid "Console"
+msgstr "Consól"
+
+msgid "File"
+msgstr "Comhad"
+
+msgid "Exit"
+msgstr "Scoir"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Ceangailte leis an líonra"
+
+msgid "Not connected to a network"
+msgstr "Gan cheangal le líonra"
+
+msgid "wired"
+msgstr "sreangaithe"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "gan cheangal"
+
+msgid "no address"
+msgstr "gan seoladh"
+
+msgid "signal"
+msgstr "comhartha"
+
+msgid "Gateway:"
+msgstr "Geata:"
+
+msgid "Name servers:"
+msgstr "Freastalaithe ainmneacha:"
+
+msgid "am"
+msgstr "r.n."
+
+msgid "pm"
+msgstr "i.n."
+
+msgid "Volume"
+msgstr "Airde"
+
+msgid "Mute"
+msgstr "Balbhaigh"
+
+msgid "No sound device"
+msgstr "Gan ghléas fuaime"

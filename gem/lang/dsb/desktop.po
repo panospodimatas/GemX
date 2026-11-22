@@ -1,0 +1,902 @@
+# GemX -- the desktop domain in Lower Sorbian: the Desktop's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: dsb\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
+
+msgid "Desktop"
+msgstr "Źěłowy pówjerch"
+
+msgid "Console"
+msgstr "Konsola"
+
+msgid "Trash"
+msgstr "Papjernik"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d element"
+msgstr[1] " %d elementa"
+msgstr[2] " %d elementy"
+msgstr[3] " %d elementow"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][Žedne dalšne wokna: zacyńśo|nejpjerwjej jadno.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Zarědnik njedajo se do|samogo sebje położyś.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Tam južo element z tym|mjenjom eksistěrujo.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][Njedajo se tam pśesunuś|abo kopěrowaś.][ OK ]"
+
+msgid "Install %s?"
+msgstr "%s instalěrowaś?"
+
+msgid "Replace %s with this version?"
+msgstr "%s pśez toś tu wersiju wuměniś?"
+
+msgid "Remove %s?"
+msgstr "%s wótwónoźeś?"
+
+msgid "Cancel"
+msgstr "Pśetergnuś"
+
+msgid "Remove"
+msgstr "Wótwónoźeś"
+
+msgid "Install"
+msgstr "Instalěrowaś"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Nałoženja se jano na|samem rěźe instalěruju|a wótwónožuju.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Nałoženje jo zarědnik:|dataja se njeinstalěrujo.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][Zarědnik nałoženja wopśimujo|jogo program, pómjenjony|ako zarědnik|(NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][Instalacija njejo se|raźiła.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][%.30s wótwónoźeś?|Jogo nastajenja a dataje w|C:\\USER\\APPS\\ wóstanu,|joli njewótwónoźijośo wšykno.][Pśetergnuś|Wótwónoźeś|Wšykno]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][Wótwónoźenje njejo se|raźiło.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][Papjernik jo prozny.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Papjernik wuprozniś?|Jogo %d element se|wulašujo.][Pśetergnuś|Lašowaś]"
+msgstr[1] "[2][Papjernik wuprozniś?|Jogo %d elementa se|wulašujotej.][Pśetergnuś|Lašowaś]"
+msgstr[2] "[2][Papjernik wuprozniś?|Jogo %d elementy se|wulašuju.][Pśetergnuś|Lašowaś]"
+msgstr[3] "[2][Papjernik wuprozniś?|Jogo %d elementow se|wulašujo.][Pśetergnuś|Lašowaś]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][GEM-program za Atari ST|běžy pód GEM68, kótaryž|pśidu w pózdźejšej wersiji.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][Program njedajo se|startowaś.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][Konsolowe wokno njedajo se|startowaś.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Žedno nałoženje toś ten|dokument njewócynja.][ OK ]"
+
+msgid "Appearance"
+msgstr "Zwenkowny naglěd"
+
+msgid "Theme"
+msgstr "Drastwa"
+
+msgid "Light or dark"
+msgstr "Swětły abo śamny"
+
+msgid "Light"
+msgstr "Swětły"
+
+msgid "Dark"
+msgstr "Śamny"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Blue"
+msgstr "Módra"
+
+msgid "Teal"
+msgstr "Módrozelena"
+
+msgid "Green"
+msgstr "Zelena"
+
+msgid "Yellow"
+msgstr "Žołta"
+
+msgid "Orange"
+msgstr "Oranžowa"
+
+msgid "Red"
+msgstr "Cerwjena"
+
+msgid "Pink"
+msgstr "Rožowa"
+
+msgid "Purple"
+msgstr "Fijałkowa"
+
+msgid "Slate"
+msgstr "Šiferowa"
+
+msgid "Accent"
+msgstr "Akcentowa barwa"
+
+msgid "Greek"
+msgstr "Grichišćina"
+
+msgid "Russian"
+msgstr "Rušćina"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Turkojšćina"
+
+msgid "Number:"
+msgstr "Licba:"
+
+msgid "Money:"
+msgstr "Pjenjeze:"
+
+msgid "Date and time:"
+msgstr "Datum a cas:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "Adresa pśez DHCP pśi starśe."
+
+msgid "Its details are shown in a later version."
+msgstr "Drobnosći pokažo pózdźejša wersija."
+
+msgid "32-bit colour"
+msgstr "32-bitowa barwa"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Ako dataja ASSIGN.SYS systema GEM groni"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Hyšći njejo k dispoziciji: zukowy serwer pśidu w pózdźejšej wersiji."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Hyšći njejo k dispoziciji: śišćanje pśidu w pózdźejšej wersiji."
+
+msgid "Network"
+msgstr "Seś"
+
+msgid "Screen"
+msgstr "Wobrazowka"
+
+msgid "Sound"
+msgstr "Zuk"
+
+msgid "Locale"
+msgstr "Region a rěc"
+
+msgid "Keyboard"
+msgstr "Tastatura"
+
+msgid "Printers"
+msgstr "Śišćaki"
+
+msgid "Connection"
+msgstr "Zwisk"
+
+msgid "The machine's name"
+msgstr "Mě licadła"
+
+msgid "Set"
+msgstr "Nastajiś"
+
+msgid "Now"
+msgstr "Něnto"
+
+msgid "At GEM's next start"
+msgstr "Pśi pśiducem starśe GEM"
+
+msgid "The firmware's framebuffer, GemX's GEM screen."
+msgstr "Wobrazowy skład firmwary, wobrazowka GEM systema GemX."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG to nastajijo, gaž GEM znowego startujo."
+
+msgid "The sound server"
+msgstr "Zukowy serwer"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "Drastwa, swětła abo śamna, a akcentowa barwa."
+
+msgid "Appearance…"
+msgstr "Zwenkowny naglěd…"
+
+msgid "Language and region"
+msgstr "Rěc a region"
+
+msgid "Formats"
+msgstr "Formaty"
+
+msgid "The Atari ST programs' character set"
+msgstr "Znamuškowa sajźba programow za Atari ST"
+
+msgid "Programs started from now on use these."
+msgstr "Programy, kótarež se wót něnto startuju, je wužywaju."
+
+msgid "Keyboards"
+msgstr "Tastatury"
+
+msgid "Add…"
+msgstr "Pśidaś…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "Wubrana ned płaśi, za kuždy program."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Shift: pśiduca tastatura."
+
+msgid "Try it:"
+msgstr "Wopytajśo:"
+
+msgid "Close"
+msgstr "Zacyniś"
+
+msgid "Settings"
+msgstr "Nastajenja"
+
+msgid "File"
+msgstr "Dataja"
+
+msgid "View"
+msgstr "Naglěd"
+
+msgid "Options"
+msgstr "Opcije"
+
+msgid "Information…"
+msgstr "Informacije…"
+
+msgid "Open"
+msgstr "Wócyniś"
+
+msgid "Info/Rename…"
+msgstr "Info/pśemjeniś…"
+
+msgid "New Folder…"
+msgstr "Nowy zarědnik…"
+
+msgid "Close window"
+msgstr "Wokno zacyniś"
+
+msgid "Format…"
+msgstr "Formatěrowaś…"
+
+msgid "To Output"
+msgstr "K wudaśeju"
+
+msgid "Quit"
+msgstr "Skóńcyś"
+
+msgid "Show contents"
+msgstr "Wopśimjeśe pokazaś"
+
+msgid "Empty trash"
+msgstr "Papjernik wuprozniś"
+
+msgid "Show as Icons"
+msgstr "Ako symbole pokazaś"
+
+msgid "Show as Text"
+msgstr "Ako tekst pokazaś"
+
+msgid "Sort by Name"
+msgstr "Pó mjenju sortěrowaś"
+
+msgid "Sort by Date"
+msgstr "Pó datumje sortěrowaś"
+
+msgid "Sort by Size"
+msgstr "Pó wjelikosći sortěrowaś"
+
+msgid "Sort by Type"
+msgstr "Pó typje sortěrowaś"
+
+msgid "Settings…"
+msgstr "Nastajenja…"
+
+msgid "Print queue…"
+msgstr "Śišćaŕski cakański rěd…"
+
+msgid "Enter Commands"
+msgstr "Pśikaze zapódaś"
+
+msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][GemX|źěłowy pówjerch GEM||GemX a GEM, 64-bitowy,|za Raspberry Pi][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][Njejo wudaśe k pokazanju:|žedna konsola njejo wócynjona.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Źěłowy pówjerch skóńcyś?|Kuždy program se skóńcyjo.][Skóńcyś|Pśetergnuś]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Wubjeŕśo nejpjerwjej dataju|abo zarědnik.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][Běgadła a papjernik njamaju|mě, kótarež dajo se změniś.][ OK ]"
+
+msgid "Type:"
+msgstr "Typ:"
+
+msgid "Application"
+msgstr "Nałoženje"
+
+msgid "Folder"
+msgstr "Zarědnik"
+
+msgid "Program"
+msgstr "Program"
+
+msgid "In:"
+msgstr "Městno:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Wopśimujo %d element"
+msgstr[1] "Wopśimujo %d elementa"
+msgstr[2] "Wopśimujo %d elementy"
+msgstr[3] "Wopśimujo %d elementow"
+
+msgid "Size:"
+msgstr "Wjelikosć:"
+
+msgid "bytes"
+msgstr "bajtow"
+
+msgid "Changed:"
+msgstr "Změnjone:"
+
+msgid "Info/Rename"
+msgstr "Info/pśemjeniś"
+
+msgid "Name:"
+msgstr "Mě:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][To njejo płaśiwe mě|za dataju.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][Pśemjenjenje njejo se|raźiło.][ OK ]"
+
+msgid "New Folder"
+msgstr "Nowy zarědnik"
+
+msgid "Name of the new folder:"
+msgstr "Mě nowego zarědnika:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][To njejo płaśiwe mě|za zarědnik.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][Zarědnik njedajo se|napóraś.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "Info wó źěłowem pówjerchu…"
+
+msgid "Search…"
+msgstr "Pytaś…"
+
+msgid "New folder…"
+msgstr "Nowy zarědnik…"
+
+msgid "Close folder"
+msgstr "Zarědnik zacyniś"
+
+msgid "Close top window"
+msgstr "Górne wokno zacyniś"
+
+msgid "Cycle windows"
+msgstr "Wokna měniś"
+
+msgid "Select all items"
+msgstr "Wšykno wubraś"
+
+msgid "Set file mask…"
+msgstr "Datajowu masku nastajiś…"
+
+msgid "Delete…"
+msgstr "Lašowaś…"
+
+msgid "Shut down"
+msgstr "Wušaltowaś"
+
+msgid "Show as icons"
+msgstr "Ako symbole"
+
+msgid "Show as text"
+msgstr "Ako tekst"
+
+msgid "Sort by name"
+msgstr "Pó mjenju"
+
+msgid "Sort by type"
+msgstr "Pó typje"
+
+msgid "Sort by size"
+msgstr "Pó wjelikosći"
+
+msgid "Sort by date"
+msgstr "Pó datumje"
+
+msgid "No sort"
+msgstr "Bźez sortěrowanja"
+
+msgid "Size to fit"
+msgstr "Wjelikosć pśiměriś"
+
+msgid "Set background…"
+msgstr "Slězyny nastajiś…"
+
+msgid "Install icon…"
+msgstr "Symbol instalěrowaś…"
+
+msgid "Install application…"
+msgstr "Nałoženje instalěrowaś…"
+
+msgid "Install devices"
+msgstr "Rědy instalěrowaś"
+
+msgid "Remove desktop icon"
+msgstr "Symbol ze źěłowego pówjercha wótwónoźeś"
+
+msgid "Set preferences…"
+msgstr "Nastajenja…"
+
+msgid "Desktop configuration…"
+msgstr "Konfiguracija źěłowego pówjercha…"
+
+msgid "Change resolution…"
+msgstr "Rozeznaśe změniś…"
+
+msgid "Read .INF file…"
+msgstr "Dataju .INF cytaś…"
+
+msgid "Save desktop…"
+msgstr "Źěłowy pówjerch składowaś…"
+
+msgid "Confirm copies:"
+msgstr "Kopěrowanje wobkšuśiś:"
+
+msgid "Confirm deletes:"
+msgstr "Lašowanje wobkšuśiś:"
+
+msgid "Confirm overwrites:"
+msgstr "Pśepisanje wobkšuśiś:"
+
+msgid "Yes"
+msgstr "Jo"
+
+msgid "No"
+msgstr "Ně"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Dataje z mjenim pytaś (* a ? stoje za libowólne znamuška):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Žedna dataja z mjenim %.40s|w %.40s njejo.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Wócyńśo nejpjerwjej wokno|zarědnika.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Dataje z mjenim pokazaś (* a ? stoje za libowólne znamuška):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Wušaltowaś?|Kuždy program se skóńcyjo,|pótom se Pi znowego startujo.][Pśetergnuś|Wušaltowaś]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][%d element kopěrowaś?][Pśetergnuś|Kopěrowaś]"
+msgstr[1] "[2][%d elementa kopěrowaś?][Pśetergnuś|Kopěrowaś]"
+msgstr[2] "[2][%d elementy kopěrowaś?][Pśetergnuś|Kopěrowaś]"
+msgstr[3] "[2][%d elementow kopěrowaś?][Pśetergnuś|Kopěrowaś]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][%d element do papjernika|położyś?][Pśetergnuś|Lašowaś]"
+msgstr[1] "[2][%d elementa do papjernika|położyś?][Pśetergnuś|Lašowaś]"
+msgstr[2] "[2][%d elementy do papjernika|położyś?][Pśetergnuś|Lašowaś]"
+msgstr[3] "[2][%d elementow do papjernika|położyś?][Pśetergnuś|Lašowaś]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s tam južo jo.|Wuměniś?][Pśeskócyś|Wuměniś]"
+
+msgid "Printer"
+msgstr "Śišćak"
+
+msgid "Icon:"
+msgstr "Symbol:"
+
+msgid "Window"
+msgstr "Wokno"
+
+msgid "Auto"
+msgstr "Awtomatiski"
+
+msgid "Normal"
+msgstr "Normalnje"
+
+msgid "Boot status:"
+msgstr "Startowy status:"
+
+msgid "Default dir:"
+msgstr "Zarědnik:"
+
+msgid "Parameter:"
+msgstr "Parameter:"
+
+msgid "Full path"
+msgstr "Połna sćažka"
+
+msgid "File name"
+msgstr "Datajowe mě"
+
+msgid "Arguments: ___________"
+msgstr "Argumenty: ___________"
+
+msgid "Document type: ___"
+msgstr "Typ dokumenta: ___"
+
+msgid "Install as: F__"
+msgstr "Instalěrowaś ako: F__"
+
+msgid "Hard disk"
+msgstr "Kruta plata"
+
+msgid "Floppy disk"
+msgstr "Disketa"
+
+msgid "Removable disk"
+msgstr "Wuměnjajobny datowy nosak"
+
+msgid "Document"
+msgstr "Dokument"
+
+msgid "RAM disk"
+msgstr "RAM-disk"
+
+msgid "System"
+msgstr "System"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Pómjenjenje symbola:"
+
+msgid "Files named:"
+msgstr "Dataje z mjenim:"
+
+msgid "Default viewer"
+msgstr "Standardny wobglědowak"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][Śišćanje pśidu w pózdźejšej|wersiji.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Wubjeŕśo nejpjerwjej program.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Wubjeŕśo nejpjerwjej symbol.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Źěłowy pówjerch njedajo se|składowaś.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][Toś ta dataja njedajo se|cytaś.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s južo njeeksistěrujo.|Jogo symbol wótwónoźeś?][Pśetergnuś|Wótwónoźeś]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (standard)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Hyšći žeden: pytajśo jaden abo zapódajśo jogo adresu dołojce."
+
+msgid "The queue: %d jobs"
+msgstr "Cakański rěd: %d nadawkow"
+
+msgid "The queue: empty"
+msgstr "Cakański rěd: prozny"
+
+msgid "Make default"
+msgstr "Ako standard"
+
+msgid "Test page"
+msgstr "Testowy bok"
+
+msgid "Find…"
+msgstr "Pytaś…"
+
+msgid "Address:"
+msgstr "Adresa:"
+
+msgid "Add"
+msgstr "Pśidaś"
+
+msgid "Nine printers already."
+msgstr "Južo źewjeś śišćakow."
+
+msgid "Added %.40s: %.60s"
+msgstr "Pśidany %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "Testowy bok za %.60s jo w cakańskem rěźe."
+
+msgid "No printers answered on the network."
+msgstr "Žeden śišćak njejo w syśi wótegronił."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Zapódajśo adresu: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Nadawk"
+
+msgid "State"
+msgstr "Status"
+
+msgid "Pages"
+msgstr "Boki"
+
+msgid "printing"
+msgstr "śišća se"
+
+msgid "held"
+msgstr "zaźaržany"
+
+msgid "failed"
+msgstr "njeraźony"
+
+msgid "queued"
+msgstr "caka"
+
+msgid "Nothing to print."
+msgstr "Nic k śišćanju."
+
+msgid "More jobs wait after these."
+msgstr "Za toś tymi cakaju dalšne nadawki."
+
+msgid "Cancel job"
+msgstr "Nadawk pśetergnuś"
+
+msgid "Retry"
+msgstr "Znowego wopytaś"
+
+msgid "Print queue"
+msgstr "Śišćaŕski cakański rěd"
+
+msgid "channels"
+msgstr "kanale"
+
+msgid "of"
+msgstr "z"
+
+msgid "streams playing"
+msgstr "grajucych kšuźelow"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Běžy: SOUND.PRG měšajo zuk programow."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Njeběžy: prědny program, kótaryž zuk wótgrawa, jen startujo."
+
+msgid "Output: the headphone jack."
+msgstr "Wudaśe: pśizamk za słuchadła."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Wudaśe: žedne (how pśizamk za słuchadła njejo)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Pokazaś"
+
+msgid "Edit"
+msgstr "Wobźěłaś"
+
+msgid "Run"
+msgstr "Wuwjasć"
+
+msgid "Previous"
+msgstr "Pjerwjejšny"
+
+msgid "Next"
+msgstr "Pśiducy"
+
+msgid "Page %d of %d"
+msgstr "Bok %d z %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Shellowy skript: pokazaś, wobźěłaś abo wuwjasć?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Batchowa dataja: pokazaś, wobźěłaś abo wuwjasć?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s njejo instalěrowany:|wón toś ten skript wuwjeźo.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad njejo|instalěrowany.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Program słuša do swójskego|zarědnika: C:\\APPS\\%.30s.|Ako nałoženje instalěrowaś?][Pśetergnuś|Instalěrowaś]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s jo južo instalěrowany.|Wuměniś?][Pśetergnuś|Wuměniś]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|jo instalěrowany.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s njejo žedno nałoženje:|to jo paket NAME.gbx|z NAME.PRG, zarědnik z nim|abo program.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s jo nałoženje.|Do Nałoženjow instalěrowaś|abo tam wócyniś, źož jo?][Pśetergnuś|Wócyniś|Instalěrowaś]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s njamóžo mě|nałoženja byś.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][%.30s njedajo se do|C:\\APPS instalěrowaś.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s njejo signěrowany:|nic njegroni, chto jo jen cynił,|abo až jo taki, ako jo był cynjony.|Weto instalěrowaś?][Pśetergnuś|Instalěrowaś]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s jo z klucom signěrowany,|kótaremuž toś to licadło|njedowěri. Weto instalěrowaś?][Pśetergnuś|Instalěrowaś]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s swójej signaturje|njewótpowědujo: jo był pó|signěrowanju změnjony. Njejo|se instalěrował.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
+msgstr "[1][%.30s trjeba nowšy|GemX: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][GemX wer. π (%s),|rewizija %s||Źěłowy pówjerch GEM, 64-bitowy,|za Raspberry Pi 3][ OK |Źěkowanje]"
+
+msgid "Credits"
+msgstr "Źěkowanje"
+
+msgid "Keep in Dock"
+msgstr "W Docku wobchowaś"
+
+msgid "Remove from Dock"
+msgstr "Z Docka wótwónoźeś"
+
+msgid "Desktop colour"
+msgstr "Barwa źěłowego pówjercha"
+
+msgid "Theme's default"
+msgstr "Standard drastwy"
+
+msgid "Muted ST green"
+msgstr "Změkcona zelena ST"
+
+msgid "Slate blue"
+msgstr "Šiferowa módra"
+
+msgid "Steel grey"
+msgstr "Wóclowa šera"
+
+msgid "Midnight navy"
+msgstr "Połnocna módra"
+
+msgid "Classic ST green"
+msgstr "Klasiska zelena ST"
+
+msgid "Version %s, revision %s"
+msgstr "Wersija %s, rewizija %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "Źěłowy pówjerch GEM, 64-bitowy, na NetBSD"
+
+msgid "Remote login (SSH)"
+msgstr "Zdalone pśizjawjenje (SSH)"
+
+msgid "On"
+msgstr "Zašaltowany"
+
+msgid "Off"
+msgstr "Wušaltowany"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Casowe pasmo"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "Licadła, za wšych: se administratorowe gesło pomina."
+
+msgid "to change the machine's time zone"
+msgstr "aby se casowe pasmo licadła změniło"
+
+msgid "More…"
+msgstr "Wěcej…"
+
+msgid "Compress"
+msgstr "Komprimowaś"
+
+msgid "Archive"
+msgstr "Archiw"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Wubjeŕśo nejpjerwjej dataje|abo zarědniki we woknje.][ OK ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][Žeden archiwowak (bsdtar)|na toś tom licadle.][ OK ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][Archiw njejo se napórał.][ OK ]"
+
+msgid "Code pages"
+msgstr "Kodowe boki"
+
+msgid "United States"
+msgstr "Zjadnośone staty"
+
+msgid "Western Europe"
+msgstr "Pódwjacorna Europa"
+
+msgid "Central Europe"
+msgstr "Srjejźna Europa"
+
+msgid "Arabic"
+msgstr "Arabšćina"
+
+msgid "Text and file names: UTF-8"
+msgstr "Teksty a datajowe mjenja: UTF-8"
+
+msgid "Baltic"
+msgstr "Baltiske"
+
+msgid "South Europe"
+msgstr "Pódpołdnjowa Europa"
+
+msgid "Cyrillic"
+msgstr "Kyriliske"
+
+msgid "Icelandic"
+msgstr "Islandšćina"
+
+msgid "Hebrew"
+msgstr "Hebrejšćina"
+
+msgid "Ukrainian"
+msgstr "Ukrainšćina"
+
+msgid "Belarusian"
+msgstr "Běłorušćina"
+
+msgid "Atari ST (no Atari set for this language)"
+msgstr "Atari ST (žedna Atari-sajźba za toś tu rěc)"

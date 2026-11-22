@@ -1,0 +1,902 @@
+# GemX -- the desktop domain in Maltese: the Desktop's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mt\n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==0 || (n%100>1 && n%100<11) ? 1 : (n%100>10 && n%100<20) ? 2 : 3);\n"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Console"
+msgstr "Console"
+
+msgid "Trash"
+msgstr "Barmil"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d oġġett"
+msgstr[1] " %d oġġetti"
+msgstr[2] " %d oġġett"
+msgstr[3] " %d oġġett"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][M'hemmx aktar twieqi: agħlaq|waħda l-ewwel.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Folder ma jistax jitqiegħed|ġewwa fih innifsu.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Diġà hemm oġġett b'dak|l-isem hemmhekk.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][Ma setax jiġi mċaqlaq|jew ikkupjat hemm.][ OK ]"
+
+msgid "Install %s?"
+msgstr "Installa %s?"
+
+msgid "Replace %s with this version?"
+msgstr "Ibdel %s b'din il-verżjoni?"
+
+msgid "Remove %s?"
+msgstr "Neħħi %s?"
+
+msgid "Cancel"
+msgstr "Ikkanċella"
+
+msgid "Remove"
+msgstr "Neħħi"
+
+msgid "Install"
+msgstr "Installa"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][L-applikazzjonijiet jiġu installati|u mneħħija fuq il-magna|nnifisha.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Applikazzjoni hija folder:|fajl ma jiġix installat.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][Il-folder ta' applikazzjoni fih|il-programm tagħha, bl-istess|isem tal-folder (NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][Ma setax jiġi installat.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][Neħħi %.30s?|Is-settings u l-fajls tiegħu|f'C:\\USER\\APPS\\ jinżammu,|sakemm ma tneħħix kollox.][Ikkanċella|Neħħi|Neħħi kollox]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][Ma setax jitneħħa.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][Il-barmil huwa vojt.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Battal il-barmil?|%d oġġett se jitħassar.][Ikkanċella|Ħassar]"
+msgstr[1] "[2][Battal il-barmil?|%d oġġetti se jitħassru.][Ikkanċella|Ħassar]"
+msgstr[2] "[2][Battal il-barmil?|%d oġġett se jitħassru.][Ikkanċella|Ħassar]"
+msgstr[3] "[2][Battal il-barmil?|%d oġġett se jitħassru.][Ikkanċella|Ħassar]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Programm GEM tal-Atari ST|jaħdem taħt GEM68, li|jiġi f'verżjoni aktar 'il quddiem.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][Il-programm ma setax|jinbeda.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][It-tieqa tal-console|ma setgħetx tinbeda.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][L-ebda applikazzjoni ma tiftaħ|dan id-dokument.][ OK ]"
+
+msgid "Appearance"
+msgstr "Dehra"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Light or dark"
+msgstr "Ċar jew skur"
+
+msgid "Light"
+msgstr "Ċar"
+
+msgid "Dark"
+msgstr "Skur"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Default"
+msgstr "Prestabbilit"
+
+msgid "Blue"
+msgstr "Blu"
+
+msgid "Teal"
+msgstr "Blu-aħdar"
+
+msgid "Green"
+msgstr "Aħdar"
+
+msgid "Yellow"
+msgstr "Isfar"
+
+msgid "Orange"
+msgstr "Oranġjo"
+
+msgid "Red"
+msgstr "Aħmar"
+
+msgid "Pink"
+msgstr "Roża"
+
+msgid "Purple"
+msgstr "Vjola"
+
+msgid "Slate"
+msgstr "Ardesija"
+
+msgid "Accent"
+msgstr "Kulur tal-enfasi"
+
+msgid "Greek"
+msgstr "Grieg"
+
+msgid "Russian"
+msgstr "Russu"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Tork"
+
+msgid "Number:"
+msgstr "Numru:"
+
+msgid "Money:"
+msgstr "Flus:"
+
+msgid "Date and time:"
+msgstr "Data u ħin:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "L-indirizz tiegħu bid-DHCP, meta jibda."
+
+msgid "Its details are shown in a later version."
+msgstr "Id-dettalji tiegħu jintwerew f'verżjoni aktar 'il quddiem."
+
+msgid "32-bit colour"
+msgstr "Kulur ta' 32 bit"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Kif jgħid l-ASSIGN.SYS ta' GEM"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Għadu mhux hawn: is-server tal-ħoss jiġi f'verżjoni aktar 'il quddiem."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Għadu mhux hawn: l-ipprintjar jiġi f'verżjoni aktar 'il quddiem."
+
+msgid "Network"
+msgstr "Netwerk"
+
+msgid "Screen"
+msgstr "Skrin"
+
+msgid "Sound"
+msgstr "Ħoss"
+
+msgid "Locale"
+msgstr "Reġjun u lingwa"
+
+msgid "Keyboard"
+msgstr "Tastiera"
+
+msgid "Printers"
+msgstr "Printers"
+
+msgid "Connection"
+msgstr "Konnessjoni"
+
+msgid "The machine's name"
+msgstr "L-isem tal-magna"
+
+msgid "Set"
+msgstr "Issettja"
+
+msgid "Now"
+msgstr "Issa"
+
+msgid "At GEM's next start"
+msgstr "Meta GEM jibda d-darba li jmiss"
+
+msgid "The firmware's framebuffer, GemX's GEM screen."
+msgstr "Il-framebuffer tal-firmware, l-iskrin GEM ta' GemX."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG jissettjah meta GEM jerġa' jibda."
+
+msgid "The sound server"
+msgstr "Is-server tal-ħoss"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "It-tema, ċara jew skura, u l-kulur tal-enfasi."
+
+msgid "Appearance…"
+msgstr "Dehra…"
+
+msgid "Language and region"
+msgstr "Lingwa u reġjun"
+
+msgid "Formats"
+msgstr "Formati"
+
+msgid "The Atari ST programs' character set"
+msgstr "Is-sett ta' karattri tal-programmi tal-Atari ST"
+
+msgid "Programs started from now on use these."
+msgstr "Il-programmi li jinbdew minn issa 'l quddiem jużaw dawn."
+
+msgid "Keyboards"
+msgstr "Tastieri"
+
+msgid "Add…"
+msgstr "Żid…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "Dik magħżula hija fis-seħħ, għal kull programm."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Shift: it-tastiera li jmiss."
+
+msgid "Try it:"
+msgstr "Ipprova:"
+
+msgid "Close"
+msgstr "Agħlaq"
+
+msgid "Settings"
+msgstr "Issettjar"
+
+msgid "File"
+msgstr "Fajl"
+
+msgid "View"
+msgstr "Ara"
+
+msgid "Options"
+msgstr "Għażliet"
+
+msgid "Information…"
+msgstr "Informazzjoni…"
+
+msgid "Open"
+msgstr "Iftaħ"
+
+msgid "Info/Rename…"
+msgstr "Info/Semmi mill-ġdid…"
+
+msgid "New Folder…"
+msgstr "Folder Ġdid…"
+
+msgid "Close window"
+msgstr "Agħlaq it-tieqa"
+
+msgid "Format…"
+msgstr "Ifformattja…"
+
+msgid "To Output"
+msgstr "Għall-Output"
+
+msgid "Quit"
+msgstr "Oħroġ"
+
+msgid "Show contents"
+msgstr "Uri l-kontenut"
+
+msgid "Empty trash"
+msgstr "Battal il-barmil"
+
+msgid "Show as Icons"
+msgstr "Uri bħala Ikoni"
+
+msgid "Show as Text"
+msgstr "Uri bħala Test"
+
+msgid "Sort by Name"
+msgstr "Issortja skont l-Isem"
+
+msgid "Sort by Date"
+msgstr "Issortja skont id-Data"
+
+msgid "Sort by Size"
+msgstr "Issortja skont id-Daqs"
+
+msgid "Sort by Type"
+msgstr "Issortja skont it-Tip"
+
+msgid "Settings…"
+msgstr "Issettjar…"
+
+msgid "Print queue…"
+msgstr "Kju tal-ipprintjar…"
+
+msgid "Enter Commands"
+msgstr "Daħħal Kmandi"
+
+msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][GemX|id-Desktop GEM||GemX u GEM, 64 bit,|għar-Raspberry Pi][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][M'hemmx output x'jintwera:|l-ebda console miftuħa.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Toħroġ mid-Desktop?|Kull programm jintemm.][Oħroġ|Ikkanċella]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Agħżel fajl jew folder|l-ewwel.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][Drajv u l-barmil m'għandhomx|isem x'jinbidel.][ OK ]"
+
+msgid "Type:"
+msgstr "Tip:"
+
+msgid "Application"
+msgstr "Applikazzjoni"
+
+msgid "Folder"
+msgstr "Folder"
+
+msgid "Program"
+msgstr "Programm"
+
+msgid "In:"
+msgstr "Fi:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Fih %d oġġett"
+msgstr[1] "Fih %d oġġetti"
+msgstr[2] "Fih %d oġġett"
+msgstr[3] "Fih %d oġġett"
+
+msgid "Size:"
+msgstr "Daqs:"
+
+msgid "bytes"
+msgstr "bytes"
+
+msgid "Changed:"
+msgstr "Mibdul:"
+
+msgid "Info/Rename"
+msgstr "Info/Semmi mill-ġdid"
+
+msgid "Name:"
+msgstr "Isem:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][Dak mhuwiex isem validu|għal fajl.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][Ma setax jissemma mill-ġdid.][ OK ]"
+
+msgid "New Folder"
+msgstr "Folder Ġdid"
+
+msgid "Name of the new folder:"
+msgstr "Isem il-folder il-ġdid:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][Dak mhuwiex isem validu|għal folder.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][Il-folder ma setax|jinħoloq.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "Info dwar id-desktop…"
+
+msgid "Search…"
+msgstr "Fittex…"
+
+msgid "New folder…"
+msgstr "Folder ġdid…"
+
+msgid "Close folder"
+msgstr "Agħlaq il-folder"
+
+msgid "Close top window"
+msgstr "Agħlaq it-tieqa ta' fuq"
+
+msgid "Cycle windows"
+msgstr "Aqleb bejn it-twieqi"
+
+msgid "Select all items"
+msgstr "Agħżel l-oġġetti kollha"
+
+msgid "Set file mask…"
+msgstr "Issettja l-maskra tal-fajls…"
+
+msgid "Delete…"
+msgstr "Ħassar…"
+
+msgid "Shut down"
+msgstr "Itfi"
+
+msgid "Show as icons"
+msgstr "Bħala ikoni"
+
+msgid "Show as text"
+msgstr "Bħala test"
+
+msgid "Sort by name"
+msgstr "Skont l-isem"
+
+msgid "Sort by type"
+msgstr "Skont it-tip"
+
+msgid "Sort by size"
+msgstr "Skont id-daqs"
+
+msgid "Sort by date"
+msgstr "Skont id-data"
+
+msgid "No sort"
+msgstr "Mingħajr issortjar"
+
+msgid "Size to fit"
+msgstr "Daqs xieraq"
+
+msgid "Set background…"
+msgstr "Issettja l-isfond…"
+
+msgid "Install icon…"
+msgstr "Installa ikona…"
+
+msgid "Install application…"
+msgstr "Installa applikazzjoni…"
+
+msgid "Install devices"
+msgstr "Installa apparati"
+
+msgid "Remove desktop icon"
+msgstr "Neħħi l-ikona tad-desktop"
+
+msgid "Set preferences…"
+msgstr "Issettja l-preferenzi…"
+
+msgid "Desktop configuration…"
+msgstr "Konfigurazzjoni tad-desktop…"
+
+msgid "Change resolution…"
+msgstr "Ibdel ir-riżoluzzjoni…"
+
+msgid "Read .INF file…"
+msgstr "Aqra fajl .INF…"
+
+msgid "Save desktop…"
+msgstr "Salva d-desktop…"
+
+msgid "Confirm copies:"
+msgstr "Ikkonferma l-kopji:"
+
+msgid "Confirm deletes:"
+msgstr "Ikkonferma t-tħassir:"
+
+msgid "Confirm overwrites:"
+msgstr "Ikkonferma l-kitba fuq:"
+
+msgid "Yes"
+msgstr "Iva"
+
+msgid "No"
+msgstr "Le"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Sib il-fajls bl-isem (* u ? ifissru kwalunkwe):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][L-ebda fajl ma jismu %.40s|f'%.40s.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Iftaħ it-tieqa ta' folder|l-ewwel.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Uri l-fajls bl-isem (* u ? ifissru kwalunkwe):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Titfi?|Kull programm jintemm,|imbagħad il-Pi jerġa' jibda.][Ikkanċella|Itfi]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][Tikkopja %d oġġett?][Ikkanċella|Ikkopja]"
+msgstr[1] "[2][Tikkopja %d oġġetti?][Ikkanċella|Ikkopja]"
+msgstr[2] "[2][Tikkopja %d oġġett?][Ikkanċella|Ikkopja]"
+msgstr[3] "[2][Tikkopja %d oġġett?][Ikkanċella|Ikkopja]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][Tpoġġi %d oġġett fil-barmil?][Ikkanċella|Ħassar]"
+msgstr[1] "[2][Tpoġġi %d oġġetti fil-barmil?][Ikkanċella|Ħassar]"
+msgstr[2] "[2][Tpoġġi %d oġġett fil-barmil?][Ikkanċella|Ħassar]"
+msgstr[3] "[2][Tpoġġi %d oġġett fil-barmil?][Ikkanċella|Ħassar]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s diġà hemm.|Tibdlu?][Aqbeż|Ibdel]"
+
+msgid "Printer"
+msgstr "Printer"
+
+msgid "Icon:"
+msgstr "Ikona:"
+
+msgid "Window"
+msgstr "Tieqa"
+
+msgid "Auto"
+msgstr "Awto"
+
+msgid "Normal"
+msgstr "Normali"
+
+msgid "Boot status:"
+msgstr "Status tal-bidu:"
+
+msgid "Default dir:"
+msgstr "Direttorju:"
+
+msgid "Parameter:"
+msgstr "Parametru:"
+
+msgid "Full path"
+msgstr "Mogħdija sħiħa"
+
+msgid "File name"
+msgstr "Isem il-fajl"
+
+msgid "Arguments: ___________"
+msgstr "Argumenti: ___________"
+
+msgid "Document type: ___"
+msgstr "Tip ta' dokument: ___"
+
+msgid "Install as: F__"
+msgstr "Installa bħala: F__"
+
+msgid "Hard disk"
+msgstr "Diska iebsa"
+
+msgid "Floppy disk"
+msgstr "Diska flopi"
+
+msgid "Removable disk"
+msgstr "Diska li tinqala'"
+
+msgid "Document"
+msgstr "Dokument"
+
+msgid "RAM disk"
+msgstr "Diska RAM"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Tikketta tal-ikona:"
+
+msgid "Files named:"
+msgstr "Fajls bl-isem:"
+
+msgid "Default viewer"
+msgstr "Programm tal-wiri prestabbilit"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][L-ipprintjar jiġi f'verżjoni|aktar 'il quddiem.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Agħżel programm l-ewwel.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Agħżel ikona l-ewwel.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Id-desktop ma setax|jiġi salvat.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][Dak il-fajl ma setax jinqara.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s m'għadux|hemm. Tneħħi l-ikona tiegħu?][Ikkanċella|Neħħi]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (prestabbilit)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "L-ebda wieħed s'issa: sib wieħed, jew ikteb l-indirizz tiegħu hawn taħt."
+
+msgid "The queue: %d jobs"
+msgstr "Il-kju: %d xogħol"
+
+msgid "The queue: empty"
+msgstr "Il-kju: vojt"
+
+msgid "Make default"
+msgstr "Agħmel prestabbilit"
+
+msgid "Test page"
+msgstr "Paġna tat-test"
+
+msgid "Find…"
+msgstr "Sib…"
+
+msgid "Address:"
+msgstr "Indirizz:"
+
+msgid "Add"
+msgstr "Żid"
+
+msgid "Nine printers already."
+msgstr "Diġà disa' printers."
+
+msgid "Added %.40s: %.60s"
+msgstr "Miżjud %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "Paġna tat-test fil-kju għal %.60s."
+
+msgid "No printers answered on the network."
+msgstr "L-ebda printer ma wieġeb fuq in-netwerk."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Ikteb indirizz: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Xogħol"
+
+msgid "State"
+msgstr "Stat"
+
+msgid "Pages"
+msgstr "Paġni"
+
+msgid "printing"
+msgstr "qed jipprintja"
+
+msgid "held"
+msgstr "miżmum"
+
+msgid "failed"
+msgstr "falla"
+
+msgid "queued"
+msgstr "fil-kju"
+
+msgid "Nothing to print."
+msgstr "Xejn x'tipprintja."
+
+msgid "More jobs wait after these."
+msgstr "Aktar xogħlijiet jistennew wara dawn."
+
+msgid "Cancel job"
+msgstr "Ikkanċella x-xogħol"
+
+msgid "Retry"
+msgstr "Erġa' pprova"
+
+msgid "Print queue"
+msgstr "Kju tal-ipprintjar"
+
+msgid "channels"
+msgstr "kanali"
+
+msgid "of"
+msgstr "minn"
+
+msgid "streams playing"
+msgstr "flussi qed idoqqu"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Għaddej: SOUND.PRG iħallat il-ħoss tal-programmi."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Mhux għaddej: l-ewwel programm li jdoqq il-ħoss jibdih."
+
+msgid "Output: the headphone jack."
+msgstr "Output: il-jack tal-headphones."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Output: xejn (l-ebda jack tal-headphones hawn)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Uri"
+
+msgid "Edit"
+msgstr "Editja"
+
+msgid "Run"
+msgstr "Ħaddem"
+
+msgid "Previous"
+msgstr "Ta' qabel"
+
+msgid "Next"
+msgstr "Li jmiss"
+
+msgid "Page %d of %d"
+msgstr "Paġna %d minn %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Skript tal-shell: turih, teditjah jew tħaddmu?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Fajl batch: turih, teditjah jew tħaddmu?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s mhux installat:|huwa dak li jħaddem dan l-iskript.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad mhux|installat.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Programm imur f'folder|tiegħu: C:\\APPS\\%.30s.|Tinstallah bħala applikazzjoni?][Ikkanċella|Installa]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s diġà installat.|Tibdlu?][Ikkanċella|Ibdel]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|huwa installat.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s mhux applikazzjoni:|dik hija pakkett NAME.gbx|li fih NAME.PRG, folder|li fih dan, jew programm.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s hija applikazzjoni.|Tinstallaha f'Applikazzjonijiet,|jew tiftaħha fejn qiegħda?][Ikkanċella|Iftaħ|Installa]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s ma jistax ikun|isem ta' applikazzjoni.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][%.30s ma setax jiġi|installat f'C:\\APPS.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s mhux iffirmat:|xejn ma jgħid min għamlu, jew|li hu kif għamluh.|Tinstallah xorta waħda?][Ikkanċella|Installa]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s huwa ffirmat b'ċavetta|li dan il-kompjuter ma jafdax.|Tinstallah xorta waħda?][Ikkanċella|Installa]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s ma jaqbilx mal-firma|tiegħu: inbidel wara li ġie|ffirmat. Mhux se jiġi|installat.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
+msgstr "[1][%.30s jeħtieġ GemX aktar|ġdid: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][GemX ver. π (%s),|reviżjoni %s||Id-Desktop GEM, 64 bit,|għar-Raspberry Pi 3][ OK |Krediti]"
+
+msgid "Credits"
+msgstr "Krediti"
+
+msgid "Keep in Dock"
+msgstr "Żomm fid-Dock"
+
+msgid "Remove from Dock"
+msgstr "Neħħi mid-Dock"
+
+msgid "Desktop colour"
+msgstr "Kulur tad-desktop"
+
+msgid "Theme's default"
+msgstr "Prestabbilit tat-tema"
+
+msgid "Muted ST green"
+msgstr "Aħdar ST baxx"
+
+msgid "Slate blue"
+msgstr "Blu ardesija"
+
+msgid "Steel grey"
+msgstr "Griż azzar"
+
+msgid "Midnight navy"
+msgstr "Blu skur ta' nofsillejl"
+
+msgid "Classic ST green"
+msgstr "Aħdar ST klassiku"
+
+msgid "Version %s, revision %s"
+msgstr "Verżjoni %s, reviżjoni %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "Id-Desktop GEM, 64 bit, fuq NetBSD"
+
+msgid "Remote login (SSH)"
+msgstr "Login mill-bogħod (SSH)"
+
+msgid "On"
+msgstr "Mixgħul"
+
+msgid "Off"
+msgstr "Mitfi"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Żona tal-ħin"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "Tal-magna, għal kulħadd: tintalab il-password ta' amministratur."
+
+msgid "to change the machine's time zone"
+msgstr "biex tibdel iż-żona tal-ħin tal-magna"
+
+msgid "More…"
+msgstr "Aktar…"
+
+msgid "Compress"
+msgstr "Ikkompressa"
+
+msgid "Archive"
+msgstr "Arkivju"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Agħżel fajls jew folders|f'tieqa l-ewwel.][ OK ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][L-ebda arkivjatur (bsdtar)|fuq din il-magna.][ OK ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][L-arkivju ma nħoloqx.][ OK ]"
+
+msgid "Code pages"
+msgstr "Paġni tal-kodiċi"
+
+msgid "United States"
+msgstr "Stati Uniti"
+
+msgid "Western Europe"
+msgstr "Ewropa tal-Punent"
+
+msgid "Central Europe"
+msgstr "Ewropa Ċentrali"
+
+msgid "Arabic"
+msgstr "Għarbi"
+
+msgid "Text and file names: UTF-8"
+msgstr "Test u ismijiet tal-fajls: UTF-8"
+
+msgid "Baltic"
+msgstr "Baltiku"
+
+msgid "South Europe"
+msgstr "Ewropa t'Isfel"
+
+msgid "Cyrillic"
+msgstr "Ċirilliku"
+
+msgid "Icelandic"
+msgstr "Iżlandiż"
+
+msgid "Hebrew"
+msgstr "Ebrajk"
+
+msgid "Ukrainian"
+msgstr "Ukren"
+
+msgid "Belarusian"
+msgstr "Belarussu"
+
+msgid "Atari ST (no Atari set for this language)"
+msgstr "Atari ST (l-ebda sett Atari għal din il-lingwa)"

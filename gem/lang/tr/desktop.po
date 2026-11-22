@@ -866,3 +866,27 @@ msgstr "Arapça"
 
 msgid "Text and file names: UTF-8"
 msgstr "Metinler ve dosya adları: UTF-8"
+
+msgid "Baltic"
+msgstr "Baltık"
+
+msgid "South Europe"
+msgstr "Güney Avrupa"
+
+msgid "Cyrillic"
+msgstr "Kiril"
+
+msgid "Icelandic"
+msgstr "İzlandaca"
+
+msgid "Hebrew"
+msgstr "İbranice"
+
+msgid "Ukrainian"
+msgstr "Ukraynaca"
+
+msgid "Belarusian"
+msgstr "Belarusça"
+
+msgid "Atari ST (no Atari set for this language)"
+msgstr "Atari ST (bu dil için Atari kümesi yok)"

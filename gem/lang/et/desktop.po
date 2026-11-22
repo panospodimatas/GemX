@@ -1,0 +1,892 @@
+# GemX -- the desktop domain in Estonian: the Desktop's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: et\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Desktop"
+msgstr "Töölaud"
+
+msgid "Console"
+msgstr "Konsool"
+
+msgid "Trash"
+msgstr "Prügikast"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d üksus"
+msgstr[1] " %d üksust"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][Rohkem aknaid pole: sulgege|esmalt mõni.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Kausta ei saa panna|iseenda sisse.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Seal on juba sama nimega|üksus.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][Seda ei saanud sinna|teisaldada ega kopeerida.][ OK ]"
+
+msgid "Install %s?"
+msgstr "Kas paigaldada %s?"
+
+msgid "Replace %s with this version?"
+msgstr "Kas asendada %s selle versiooniga?"
+
+msgid "Remove %s?"
+msgstr "Kas eemaldada %s?"
+
+msgid "Cancel"
+msgstr "Loobu"
+
+msgid "Remove"
+msgstr "Eemalda"
+
+msgid "Install"
+msgstr "Paigalda"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Rakendusi paigaldatakse ja|eemaldatakse ainult|seadmes endas.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Rakendus on kaust:|faili ei paigaldata.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][Rakenduse kaustas on selle|programm, mille nimi on|sama mis kaustal|(NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][Seda ei saanud|paigaldada.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][Kas eemaldada %.30s?|Selle sätted ja failid kaustas|C:\\USER\\APPS\\ jäävad alles,|kui te ei eemalda kõike.][Loobu|Eemalda|Eemalda kõik]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][Seda ei saanud|eemaldada.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][Prügikast on tühi.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Kas tühjendada prügikast?|Selle %d üksus|kustutatakse.][Loobu|Kustuta]"
+msgstr[1] "[2][Kas tühjendada prügikast?|Selle %d üksust|kustutatakse.][Loobu|Kustuta]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Atari ST GEM-programm|töötab GEM68 all, mis|tuleb hilisemas versioonis.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][Programmi ei saanud|käivitada.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][Konsooliakent ei saanud|käivitada.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Ükski rakendus ei ava|seda dokumenti.][ OK ]"
+
+msgid "Appearance"
+msgstr "Välimus"
+
+msgid "Theme"
+msgstr "Teema"
+
+msgid "Light or dark"
+msgstr "Hele või tume"
+
+msgid "Light"
+msgstr "Hele"
+
+msgid "Dark"
+msgstr "Tume"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Default"
+msgstr "Vaikimisi"
+
+msgid "Blue"
+msgstr "Sinine"
+
+msgid "Teal"
+msgstr "Sinakasroheline"
+
+msgid "Green"
+msgstr "Roheline"
+
+msgid "Yellow"
+msgstr "Kollane"
+
+msgid "Orange"
+msgstr "Oranž"
+
+msgid "Red"
+msgstr "Punane"
+
+msgid "Pink"
+msgstr "Roosa"
+
+msgid "Purple"
+msgstr "Lilla"
+
+msgid "Slate"
+msgstr "Kiltkivihall"
+
+msgid "Accent"
+msgstr "Rõhuvärv"
+
+msgid "Greek"
+msgstr "Kreeka"
+
+msgid "Russian"
+msgstr "Vene"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Türgi"
+
+msgid "Number:"
+msgstr "Arv:"
+
+msgid "Money:"
+msgstr "Raha:"
+
+msgid "Date and time:"
+msgstr "Kuupäev ja kellaaeg:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "Aadress DHCP kaudu käivitumisel."
+
+msgid "Its details are shown in a later version."
+msgstr "Üksikasjad näitab hilisem versioon."
+
+msgid "32-bit colour"
+msgstr "32-bitine värv"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Nagu GEM-i ASSIGN.SYS ütleb"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Veel pole: heliserver tuleb hilisemas versioonis."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Veel pole: printimine tuleb hilisemas versioonis."
+
+msgid "Network"
+msgstr "Võrk"
+
+msgid "Screen"
+msgstr "Ekraan"
+
+msgid "Sound"
+msgstr "Heli"
+
+msgid "Locale"
+msgstr "Piirkond ja keel"
+
+msgid "Keyboard"
+msgstr "Klaviatuur"
+
+msgid "Printers"
+msgstr "Printerid"
+
+msgid "Connection"
+msgstr "Ühendus"
+
+msgid "The machine's name"
+msgstr "Masina nimi"
+
+msgid "Set"
+msgstr "Määra"
+
+msgid "Now"
+msgstr "Kohe"
+
+msgid "At GEM's next start"
+msgstr "GEM-i järgmisel käivitumisel"
+
+msgid "The firmware's framebuffer, GemX's GEM screen."
+msgstr "Püsivara kaadripuhver, GemX-i GEM-i ekraan."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG määrab selle GEM-i järgmisel käivitumisel."
+
+msgid "The sound server"
+msgstr "Heliserver"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "Teema, hele või tume, ja rõhuvärv."
+
+msgid "Appearance…"
+msgstr "Välimus…"
+
+msgid "Language and region"
+msgstr "Keel ja piirkond"
+
+msgid "Formats"
+msgstr "Vormingud"
+
+msgid "The Atari ST programs' character set"
+msgstr "Atari ST programmide märgistik"
+
+msgid "Programs started from now on use these."
+msgstr "Nüüdsest käivitatud programmid kasutavad neid."
+
+msgid "Keyboards"
+msgstr "Klaviatuurid"
+
+msgid "Add…"
+msgstr "Lisa…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "Valitud klaviatuur kehtib kohe, iga programmi jaoks."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Shift: järgmine klaviatuur."
+
+msgid "Try it:"
+msgstr "Proovi:"
+
+msgid "Close"
+msgstr "Sulge"
+
+msgid "Settings"
+msgstr "Sätted"
+
+msgid "File"
+msgstr "Fail"
+
+msgid "View"
+msgstr "Vaade"
+
+msgid "Options"
+msgstr "Valikud"
+
+msgid "Information…"
+msgstr "Teave…"
+
+msgid "Open"
+msgstr "Ava"
+
+msgid "Info/Rename…"
+msgstr "Teave/nimeta ümber…"
+
+msgid "New Folder…"
+msgstr "Uus kaust…"
+
+msgid "Close window"
+msgstr "Sulge aken"
+
+msgid "Format…"
+msgstr "Vorminda…"
+
+msgid "To Output"
+msgstr "Väljundisse"
+
+msgid "Quit"
+msgstr "Välju"
+
+msgid "Show contents"
+msgstr "Näita sisu"
+
+msgid "Empty trash"
+msgstr "Tühjenda prügikast"
+
+msgid "Show as Icons"
+msgstr "Näita ikoonidena"
+
+msgid "Show as Text"
+msgstr "Näita tekstina"
+
+msgid "Sort by Name"
+msgstr "Sordi nime järgi"
+
+msgid "Sort by Date"
+msgstr "Sordi kuupäeva järgi"
+
+msgid "Sort by Size"
+msgstr "Sordi suuruse järgi"
+
+msgid "Sort by Type"
+msgstr "Sordi tüübi järgi"
+
+msgid "Settings…"
+msgstr "Sätted…"
+
+msgid "Print queue…"
+msgstr "Prindijärjekord…"
+
+msgid "Enter Commands"
+msgstr "Sisesta käske"
+
+msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][GemX|GEM-i töölaud||GemX ja GEM, 64-bitine,|Raspberry Pi jaoks][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][Pole väljundit, mida näidata:|ükski konsool pole avatud.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Kas väljuda töölaualt?|Kõik programmid lõpetatakse.][Välju|Loobu]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Valige esmalt fail või|kaust.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][Kettal ja prügikastil pole|nime, mida muuta.][ OK ]"
+
+msgid "Type:"
+msgstr "Tüüp:"
+
+msgid "Application"
+msgstr "Rakendus"
+
+msgid "Folder"
+msgstr "Kaust"
+
+msgid "Program"
+msgstr "Programm"
+
+msgid "In:"
+msgstr "Asukoht:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Sisaldab %d üksust"
+msgstr[1] "Sisaldab %d üksust"
+
+msgid "Size:"
+msgstr "Suurus:"
+
+msgid "bytes"
+msgstr "baiti"
+
+msgid "Changed:"
+msgstr "Muudetud:"
+
+msgid "Info/Rename"
+msgstr "Teave/nimeta ümber"
+
+msgid "Name:"
+msgstr "Nimi:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][See pole sobiv failinimi.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][Seda ei saanud ümber|nimetada.][ OK ]"
+
+msgid "New Folder"
+msgstr "Uus kaust"
+
+msgid "Name of the new folder:"
+msgstr "Uue kausta nimi:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][See pole sobiv kausta nimi.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][Kausta ei saanud luua.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "Töölaua teave…"
+
+msgid "Search…"
+msgstr "Otsi…"
+
+msgid "New folder…"
+msgstr "Uus kaust…"
+
+msgid "Close folder"
+msgstr "Sulge kaust"
+
+msgid "Close top window"
+msgstr "Sulge pealmine aken"
+
+msgid "Cycle windows"
+msgstr "Vaheta aknaid"
+
+msgid "Select all items"
+msgstr "Vali kõik üksused"
+
+msgid "Set file mask…"
+msgstr "Määra failimask…"
+
+msgid "Delete…"
+msgstr "Kustuta…"
+
+msgid "Shut down"
+msgstr "Lülita välja"
+
+msgid "Show as icons"
+msgstr "Näita ikoonidena"
+
+msgid "Show as text"
+msgstr "Näita tekstina"
+
+msgid "Sort by name"
+msgstr "Sordi nime järgi"
+
+msgid "Sort by type"
+msgstr "Sordi tüübi järgi"
+
+msgid "Sort by size"
+msgstr "Sordi suuruse järgi"
+
+msgid "Sort by date"
+msgstr "Sordi kuupäeva järgi"
+
+msgid "No sort"
+msgstr "Sortimata"
+
+msgid "Size to fit"
+msgstr "Sobita suurus"
+
+msgid "Set background…"
+msgstr "Määra taust…"
+
+msgid "Install icon…"
+msgstr "Paigalda ikoon…"
+
+msgid "Install application…"
+msgstr "Paigalda rakendus…"
+
+msgid "Install devices"
+msgstr "Paigalda seadmed"
+
+msgid "Remove desktop icon"
+msgstr "Eemalda töölauaikoon"
+
+msgid "Set preferences…"
+msgstr "Eelistused…"
+
+msgid "Desktop configuration…"
+msgstr "Töölaua häälestus…"
+
+msgid "Change resolution…"
+msgstr "Muuda eraldusvõimet…"
+
+msgid "Read .INF file…"
+msgstr "Loe .INF-faili…"
+
+msgid "Save desktop…"
+msgstr "Salvesta töölaud…"
+
+msgid "Confirm copies:"
+msgstr "Kopeerimise kinnitus:"
+
+msgid "Confirm deletes:"
+msgstr "Kustutamise kinnitus:"
+
+msgid "Confirm overwrites:"
+msgstr "Ülekirjutamise kinnitus:"
+
+msgid "Yes"
+msgstr "Jah"
+
+msgid "No"
+msgstr "Ei"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Otsi faile nimega (* ja ? tähistavad mis tahes märke):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Ühegi faili nimi pole %.40s|kaustas %.40s.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Avage esmalt kausta|aken.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Näita faile nimega (* ja ? tähistavad mis tahes märke):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Kas lülitada välja?|Kõik programmid lõpetatakse,|seejärel Pi taaskäivitub.][Loobu|Lülita välja]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][Kas kopeerida %d üksus?][Loobu|Kopeeri]"
+msgstr[1] "[2][Kas kopeerida %d üksust?][Loobu|Kopeeri]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][Kas panna %d üksus|prügikasti?][Loobu|Kustuta]"
+msgstr[1] "[2][Kas panna %d üksust|prügikasti?][Loobu|Kustuta]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s on juba olemas.|Kas asendada?][Jäta vahele|Asenda]"
+
+msgid "Printer"
+msgstr "Printer"
+
+msgid "Icon:"
+msgstr "Ikoon:"
+
+msgid "Window"
+msgstr "Aken"
+
+msgid "Auto"
+msgstr "Automaatne"
+
+msgid "Normal"
+msgstr "Tavaline"
+
+msgid "Boot status:"
+msgstr "Alglaadimise olek:"
+
+msgid "Default dir:"
+msgstr "Vaikekaust:"
+
+msgid "Parameter:"
+msgstr "Parameeter:"
+
+msgid "Full path"
+msgstr "Täielik tee"
+
+msgid "File name"
+msgstr "Failinimi"
+
+msgid "Arguments: ___________"
+msgstr "Argumendid: ___________"
+
+msgid "Document type: ___"
+msgstr "Dokumendi tüüp: ___"
+
+msgid "Install as: F__"
+msgstr "Paigalda kui: F__"
+
+msgid "Hard disk"
+msgstr "Kõvaketas"
+
+msgid "Floppy disk"
+msgstr "Diskett"
+
+msgid "Removable disk"
+msgstr "Eemaldatav ketas"
+
+msgid "Document"
+msgstr "Dokument"
+
+msgid "RAM disk"
+msgstr "RAM-ketas"
+
+msgid "System"
+msgstr "Süsteem"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Ikooni silt:"
+
+msgid "Files named:"
+msgstr "Failid nimega:"
+
+msgid "Default viewer"
+msgstr "Vaikimisi vaatur"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][Printimine tuleb hilisemas|versioonis.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Valige esmalt programm.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Valige esmalt ikoon.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Töölauda ei saanud|salvestada.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][Seda faili ei saanud lugeda.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s pole enam|olemas. Kas eemaldada ikoon?][Loobu|Eemalda]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (vaikimisi)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Veel pole: otsige üks või sisestage selle aadress allpool."
+
+msgid "The queue: %d jobs"
+msgstr "Järjekord: %d tööd"
+
+msgid "The queue: empty"
+msgstr "Järjekord: tühi"
+
+msgid "Make default"
+msgstr "Määra vaikeprinteriks"
+
+msgid "Test page"
+msgstr "Testlehekülg"
+
+msgid "Find…"
+msgstr "Otsi…"
+
+msgid "Address:"
+msgstr "Aadress:"
+
+msgid "Add"
+msgstr "Lisa"
+
+msgid "Nine printers already."
+msgstr "Juba üheksa printerit."
+
+msgid "Added %.40s: %.60s"
+msgstr "Lisatud %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "Testlehekülg on järjekorras printerile %.60s."
+
+msgid "No printers answered on the network."
+msgstr "Ükski printer võrgus ei vastanud."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Sisestage aadress: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Töö"
+
+msgid "State"
+msgstr "Olek"
+
+msgid "Pages"
+msgstr "Leheküljed"
+
+msgid "printing"
+msgstr "prindib"
+
+msgid "held"
+msgstr "peatatud"
+
+msgid "failed"
+msgstr "nurjus"
+
+msgid "queued"
+msgstr "ootel"
+
+msgid "Nothing to print."
+msgstr "Pole midagi printida."
+
+msgid "More jobs wait after these."
+msgstr "Pärast neid ootab veel töid."
+
+msgid "Cancel job"
+msgstr "Tühista töö"
+
+msgid "Retry"
+msgstr "Proovi uuesti"
+
+msgid "Print queue"
+msgstr "Prindijärjekord"
+
+msgid "channels"
+msgstr "kanalit"
+
+msgid "of"
+msgstr "/"
+
+msgid "streams playing"
+msgstr "voogu mängib"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Töötab: SOUND.PRG segab programmide heli."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Ei tööta: esimene heli esitav programm käivitab selle."
+
+msgid "Output: the headphone jack."
+msgstr "Väljund: kõrvaklappide pesa."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Väljund: puudub (siin pole kõrvaklappide pesa)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Näita"
+
+msgid "Edit"
+msgstr "Redigeeri"
+
+msgid "Run"
+msgstr "Käivita"
+
+msgid "Previous"
+msgstr "Eelmine"
+
+msgid "Next"
+msgstr "Järgmine"
+
+msgid "Page %d of %d"
+msgstr "Lehekülg %d / %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Shelliskript: kas näidata, redigeerida või käivitada?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Pakkfail: kas näidata, redigeerida või käivitada?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s pole paigaldatud:|see käivitab selle skripti.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad pole|paigaldatud.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Programm kuulub omaette|kausta: C:\\APPS\\%.30s.|Kas paigaldada rakendusena?][Loobu|Paigalda]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s on juba paigaldatud.|Kas asendada?][Loobu|Asenda]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|on paigaldatud.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s pole rakendus:|see on kimp NAME.gbx, milles|on NAME.PRG, seda sisaldav|kaust või programm.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s on rakendus.|Kas paigaldada rakendustesse|või avada seal, kus see on?][Loobu|Ava|Paigalda]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s ei saa olla|rakenduse nimi.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][%.30s ei saanud|paigaldada kausta C:\\APPS.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s pole allkirjastatud:|miski ei ütle, kes selle tegi|või et see on muutmata.|Kas paigaldada ikkagi?][Loobu|Paigalda]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s on allkirjastatud|võtmega, mida see arvuti|ei usalda.|Kas paigaldada ikkagi?][Loobu|Paigalda]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s ei vasta oma|allkirjale: seda muudeti|pärast allkirjastamist.|Seda ei paigaldata.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
+msgstr "[1][%.30s vajab uuemat|GemX-i: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][GemX ver. π (%s),|redaktsioon %s||GEM-i töölaud, 64-bitine,|Raspberry Pi 3 jaoks][ OK |Autorid]"
+
+msgid "Credits"
+msgstr "Autorid"
+
+msgid "Keep in Dock"
+msgstr "Hoia dokis"
+
+msgid "Remove from Dock"
+msgstr "Eemalda dokist"
+
+msgid "Desktop colour"
+msgstr "Töölaua värv"
+
+msgid "Theme's default"
+msgstr "Teema vaikevärv"
+
+msgid "Muted ST green"
+msgstr "Summutatud ST roheline"
+
+msgid "Slate blue"
+msgstr "Kiltkivisinine"
+
+msgid "Steel grey"
+msgstr "Terashall"
+
+msgid "Midnight navy"
+msgstr "Kesköösinine"
+
+msgid "Classic ST green"
+msgstr "Klassikaline ST roheline"
+
+msgid "Version %s, revision %s"
+msgstr "Versioon %s, redaktsioon %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "GEM-i töölaud, 64-bitine, NetBSD-l"
+
+msgid "Remote login (SSH)"
+msgstr "Kaugsisselogimine (SSH)"
+
+msgid "On"
+msgstr "Sees"
+
+msgid "Off"
+msgstr "Väljas"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Ajavöönd"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "Masina oma, kõigile: küsitakse administraatori parooli."
+
+msgid "to change the machine's time zone"
+msgstr "masina ajavööndi muutmiseks"
+
+msgid "More…"
+msgstr "Rohkem…"
+
+msgid "Compress"
+msgstr "Paki"
+
+msgid "Archive"
+msgstr "Arhiiv"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Valige esmalt aknas failid|või kaustad.][ OK ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][Selles masinas pole|arhiivijat (bsdtar).][ OK ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][Arhiivi ei loodud.][ OK ]"
+
+msgid "Code pages"
+msgstr "Koodilehed"
+
+msgid "United States"
+msgstr "Ameerika Ühendriigid"
+
+msgid "Western Europe"
+msgstr "Lääne-Euroopa"
+
+msgid "Central Europe"
+msgstr "Kesk-Euroopa"
+
+msgid "Arabic"
+msgstr "Araabia"
+
+msgid "Text and file names: UTF-8"
+msgstr "Tekst ja failinimed: UTF-8"
+
+msgid "Baltic"
+msgstr "Balti"
+
+msgid "South Europe"
+msgstr "Lõuna-Euroopa"
+
+msgid "Cyrillic"
+msgstr "Kirillitsa"
+
+msgid "Icelandic"
+msgstr "Islandi"
+
+msgid "Hebrew"
+msgstr "Heebrea"
+
+msgid "Ukrainian"
+msgstr "Ukraina"
+
+msgid "Belarusian"
+msgstr "Valgevene"
+
+msgid "Atari ST (no Atari set for this language)"
+msgstr "Atari ST (selle keele jaoks pole Atari märgistikku)"

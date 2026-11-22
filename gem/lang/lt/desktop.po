@@ -1,0 +1,897 @@
+# GemX -- the desktop domain in Lithuanian: the Desktop's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lt\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Desktop"
+msgstr "Darbalaukis"
+
+msgid "Console"
+msgstr "Konsolė"
+
+msgid "Trash"
+msgstr "Šiukšlinė"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d elementas"
+msgstr[1] " %d elementai"
+msgstr[2] " %d elementų"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][Daugiau langų nėra: pirma|užverkite kurį nors.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Aplanko negalima įdėti|į jį patį.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Ten jau yra elementas|tokiu pavadinimu.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][Nepavyko to ten perkelti|ar nukopijuoti.][ OK ]"
+
+msgid "Install %s?"
+msgstr "Įdiegti %s?"
+
+msgid "Replace %s with this version?"
+msgstr "Pakeisti %s šia versija?"
+
+msgid "Remove %s?"
+msgstr "Šalinti %s?"
+
+msgid "Cancel"
+msgstr "Atšaukti"
+
+msgid "Remove"
+msgstr "Šalinti"
+
+msgid "Install"
+msgstr "Įdiegti"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Programos įdiegiamos ir|šalinamos tik pačiame|įrenginyje.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Programa yra aplankas:|failas neįdiegiamas.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][Programos aplanke yra jos|programa, pavadinta taip|pat kaip aplankas|(NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][Nepavyko įdiegti.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][Šalinti %.30s?|Jos nustatymai ir failai|aplanke C:\\USER\\APPS\\|lieka, nebent šalinate|viską.][Atšaukti|Šalinti|Viską]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][Nepavyko pašalinti.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][Šiukšlinė tuščia.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Išvalyti šiukšlinę?|Jos %d elementas bus|ištrintas.][Atšaukti|Ištrinti]"
+msgstr[1] "[2][Išvalyti šiukšlinę?|Jos %d elementai bus|ištrinti.][Atšaukti|Ištrinti]"
+msgstr[2] "[2][Išvalyti šiukšlinę?|Jos %d elementų bus|ištrinta.][Atšaukti|Ištrinti]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Atari ST GEM programa|veikia GEM68, kuri bus|vėlesnėje versijoje.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][Programos nepavyko|paleisti.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][Konsolės lango nepavyko|paleisti.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Jokia programa neatveria|šio dokumento.][ OK ]"
+
+msgid "Appearance"
+msgstr "Išvaizda"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Light or dark"
+msgstr "Šviesi ar tamsi"
+
+msgid "Light"
+msgstr "Šviesi"
+
+msgid "Dark"
+msgstr "Tamsi"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Default"
+msgstr "Numatytoji"
+
+msgid "Blue"
+msgstr "Mėlyna"
+
+msgid "Teal"
+msgstr "Žalsvai mėlyna"
+
+msgid "Green"
+msgstr "Žalia"
+
+msgid "Yellow"
+msgstr "Geltona"
+
+msgid "Orange"
+msgstr "Oranžinė"
+
+msgid "Red"
+msgstr "Raudona"
+
+msgid "Pink"
+msgstr "Rožinė"
+
+msgid "Purple"
+msgstr "Violetinė"
+
+msgid "Slate"
+msgstr "Skalūno pilka"
+
+msgid "Accent"
+msgstr "Akcento spalva"
+
+msgid "Greek"
+msgstr "Graikų"
+
+msgid "Russian"
+msgstr "Rusų"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Turkų"
+
+msgid "Number:"
+msgstr "Skaičius:"
+
+msgid "Money:"
+msgstr "Pinigai:"
+
+msgid "Date and time:"
+msgstr "Data ir laikas:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "Adresas per DHCP, paleidžiant."
+
+msgid "Its details are shown in a later version."
+msgstr "Išsamią informaciją rodys vėlesnė versija."
+
+msgid "32-bit colour"
+msgstr "32 bitų spalvos"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Kaip nurodo GEM ASSIGN.SYS"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Dar nėra: garso serveris bus vėlesnėje versijoje."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Dar nėra: spausdinimas bus vėlesnėje versijoje."
+
+msgid "Network"
+msgstr "Tinklas"
+
+msgid "Screen"
+msgstr "Ekranas"
+
+msgid "Sound"
+msgstr "Garsas"
+
+msgid "Locale"
+msgstr "Regionas ir kalba"
+
+msgid "Keyboard"
+msgstr "Klaviatūra"
+
+msgid "Printers"
+msgstr "Spausdintuvai"
+
+msgid "Connection"
+msgstr "Ryšys"
+
+msgid "The machine's name"
+msgstr "Kompiuterio vardas"
+
+msgid "Set"
+msgstr "Nustatyti"
+
+msgid "Now"
+msgstr "Dabar"
+
+msgid "At GEM's next start"
+msgstr "Kitą kartą paleidus GEM"
+
+msgid "The firmware's framebuffer, GemX's GEM screen."
+msgstr "Programinės aparatinės įrangos kadrų buferis, GemX GEM ekranas."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG jį nustato kitą kartą paleidus GEM."
+
+msgid "The sound server"
+msgstr "Garso serveris"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "Tema, šviesi ar tamsi, ir akcento spalva."
+
+msgid "Appearance…"
+msgstr "Išvaizda…"
+
+msgid "Language and region"
+msgstr "Kalba ir regionas"
+
+msgid "Formats"
+msgstr "Formatai"
+
+msgid "The Atari ST programs' character set"
+msgstr "Atari ST programų simbolių rinkinys"
+
+msgid "Programs started from now on use these."
+msgstr "Nuo šiol paleistos programos naudoja šiuos."
+
+msgid "Keyboards"
+msgstr "Klaviatūros"
+
+msgid "Add…"
+msgstr "Pridėti…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "Pasirinkta galioja iš karto visoms programoms."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Shift: kita klaviatūra."
+
+msgid "Try it:"
+msgstr "Išbandykite:"
+
+msgid "Close"
+msgstr "Užverti"
+
+msgid "Settings"
+msgstr "Nustatymai"
+
+msgid "File"
+msgstr "Failas"
+
+msgid "View"
+msgstr "Rodymas"
+
+msgid "Options"
+msgstr "Parinktys"
+
+msgid "Information…"
+msgstr "Informacija…"
+
+msgid "Open"
+msgstr "Atverti"
+
+msgid "Info/Rename…"
+msgstr "Informacija/pervardyti…"
+
+msgid "New Folder…"
+msgstr "Naujas aplankas…"
+
+msgid "Close window"
+msgstr "Užverti langą"
+
+msgid "Format…"
+msgstr "Formatuoti…"
+
+msgid "To Output"
+msgstr "Į išvestį"
+
+msgid "Quit"
+msgstr "Išeiti"
+
+msgid "Show contents"
+msgstr "Rodyti turinį"
+
+msgid "Empty trash"
+msgstr "Išvalyti šiukšlinę"
+
+msgid "Show as Icons"
+msgstr "Rodyti piktogramomis"
+
+msgid "Show as Text"
+msgstr "Rodyti tekstu"
+
+msgid "Sort by Name"
+msgstr "Rikiuoti pagal pavadinimą"
+
+msgid "Sort by Date"
+msgstr "Rikiuoti pagal datą"
+
+msgid "Sort by Size"
+msgstr "Rikiuoti pagal dydį"
+
+msgid "Sort by Type"
+msgstr "Rikiuoti pagal tipą"
+
+msgid "Settings…"
+msgstr "Nustatymai…"
+
+msgid "Print queue…"
+msgstr "Spausdinimo eilė…"
+
+msgid "Enter Commands"
+msgstr "Įvesti komandas"
+
+msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][GemX|GEM darbalaukis||GemX ir GEM, 64 bitų,|skirta Raspberry Pi][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][Nėra išvesties, kurią rodyti:|neatverta jokia konsolė.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Išeiti iš darbalaukio?|Visos programos bus baigtos.][Išeiti|Atšaukti]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Pirma pasirinkite failą|ar aplanką.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][Diskas ir šiukšlinė neturi|keičiamo pavadinimo.][ OK ]"
+
+msgid "Type:"
+msgstr "Tipas:"
+
+msgid "Application"
+msgstr "Taikomoji programa"
+
+msgid "Folder"
+msgstr "Aplankas"
+
+msgid "Program"
+msgstr "Programa"
+
+msgid "In:"
+msgstr "Vieta:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Turi %d elementą"
+msgstr[1] "Turi %d elementus"
+msgstr[2] "Turi %d elementų"
+
+msgid "Size:"
+msgstr "Dydis:"
+
+msgid "bytes"
+msgstr "baitai"
+
+msgid "Changed:"
+msgstr "Pakeista:"
+
+msgid "Info/Rename"
+msgstr "Informacija/pervardyti"
+
+msgid "Name:"
+msgstr "Pavadinimas:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][Tai netinkamas failo|pavadinimas.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][Nepavyko pervardyti.][ OK ]"
+
+msgid "New Folder"
+msgstr "Naujas aplankas"
+
+msgid "Name of the new folder:"
+msgstr "Naujo aplanko pavadinimas:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][Tai netinkamas aplanko|pavadinimas.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][Nepavyko sukurti aplanko.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "Darbalaukio informacija…"
+
+msgid "Search…"
+msgstr "Ieškoti…"
+
+msgid "New folder…"
+msgstr "Naujas aplankas…"
+
+msgid "Close folder"
+msgstr "Užverti aplanką"
+
+msgid "Close top window"
+msgstr "Užverti viršutinį langą"
+
+msgid "Cycle windows"
+msgstr "Perjungti langus"
+
+msgid "Select all items"
+msgstr "Pasirinkti visus elementus"
+
+msgid "Set file mask…"
+msgstr "Nustatyti failų kaukę…"
+
+msgid "Delete…"
+msgstr "Ištrinti…"
+
+msgid "Shut down"
+msgstr "Išjungti"
+
+msgid "Show as icons"
+msgstr "Rodyti piktogramomis"
+
+msgid "Show as text"
+msgstr "Rodyti tekstu"
+
+msgid "Sort by name"
+msgstr "Rikiuoti pagal pavadinimą"
+
+msgid "Sort by type"
+msgstr "Rikiuoti pagal tipą"
+
+msgid "Sort by size"
+msgstr "Rikiuoti pagal dydį"
+
+msgid "Sort by date"
+msgstr "Rikiuoti pagal datą"
+
+msgid "No sort"
+msgstr "Nerikiuoti"
+
+msgid "Size to fit"
+msgstr "Pritaikyti dydį"
+
+msgid "Set background…"
+msgstr "Nustatyti foną…"
+
+msgid "Install icon…"
+msgstr "Įdiegti piktogramą…"
+
+msgid "Install application…"
+msgstr "Įdiegti programą…"
+
+msgid "Install devices"
+msgstr "Įdiegti įrenginius"
+
+msgid "Remove desktop icon"
+msgstr "Šalinti darbalaukio piktogramą"
+
+msgid "Set preferences…"
+msgstr "Nuostatos…"
+
+msgid "Desktop configuration…"
+msgstr "Darbalaukio konfigūracija…"
+
+msgid "Change resolution…"
+msgstr "Keisti skyrą…"
+
+msgid "Read .INF file…"
+msgstr "Skaityti .INF failą…"
+
+msgid "Save desktop…"
+msgstr "Įrašyti darbalaukį…"
+
+msgid "Confirm copies:"
+msgstr "Patvirtinti kopijavimą:"
+
+msgid "Confirm deletes:"
+msgstr "Patvirtinti trynimą:"
+
+msgid "Confirm overwrites:"
+msgstr "Patvirtinti perrašymą:"
+
+msgid "Yes"
+msgstr "Taip"
+
+msgid "No"
+msgstr "Ne"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Rasti failus pavadinimu (* ir ? reiškia bet ką):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Nėra failo %.40s|aplanke %.40s.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Pirma atverkite aplanko|langą.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Rodyti failus pavadinimu (* ir ? reiškia bet ką):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Išjungti?|Visos programos bus baigtos,|tada Pi pasileis iš naujo.][Atšaukti|Išjungti]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][Kopijuoti %d elementą?][Atšaukti|Kopijuoti]"
+msgstr[1] "[2][Kopijuoti %d elementus?][Atšaukti|Kopijuoti]"
+msgstr[2] "[2][Kopijuoti %d elementų?][Atšaukti|Kopijuoti]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][Perkelti %d elementą|į šiukšlinę?][Atšaukti|Ištrinti]"
+msgstr[1] "[2][Perkelti %d elementus|į šiukšlinę?][Atšaukti|Ištrinti]"
+msgstr[2] "[2][Perkelti %d elementų|į šiukšlinę?][Atšaukti|Ištrinti]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s jau yra.|Pakeisti?][Praleisti|Pakeisti]"
+
+msgid "Printer"
+msgstr "Spausdintuvas"
+
+msgid "Icon:"
+msgstr "Piktograma:"
+
+msgid "Window"
+msgstr "Langas"
+
+msgid "Auto"
+msgstr "Automatiškai"
+
+msgid "Normal"
+msgstr "Įprastas"
+
+msgid "Boot status:"
+msgstr "Paleidimo būsena:"
+
+msgid "Default dir:"
+msgstr "Numatytasis aplankas:"
+
+msgid "Parameter:"
+msgstr "Parametras:"
+
+msgid "Full path"
+msgstr "Visas kelias"
+
+msgid "File name"
+msgstr "Failo pavadinimas"
+
+msgid "Arguments: ___________"
+msgstr "Argumentai: ___________"
+
+msgid "Document type: ___"
+msgstr "Dokumento tipas: ___"
+
+msgid "Install as: F__"
+msgstr "Įdiegti kaip: F__"
+
+msgid "Hard disk"
+msgstr "Standusis diskas"
+
+msgid "Floppy disk"
+msgstr "Diskelis"
+
+msgid "Removable disk"
+msgstr "Keičiamasis diskas"
+
+msgid "Document"
+msgstr "Dokumentas"
+
+msgid "RAM disk"
+msgstr "RAM diskas"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Piktogramos pavadinimas:"
+
+msgid "Files named:"
+msgstr "Failai pavadinimu:"
+
+msgid "Default viewer"
+msgstr "Numatytoji peržiūros programa"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][Spausdinimas bus vėlesnėje|versijoje.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Pirma pasirinkite programą.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Pirma pasirinkite|piktogramą.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Nepavyko įrašyti|darbalaukio.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][Nepavyko perskaityti failo.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s nebėra.|Šalinti jo piktogramą?][Atšaukti|Šalinti]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (numatytasis)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Dar nėra: suraskite arba žemiau įveskite jo adresą."
+
+msgid "The queue: %d jobs"
+msgstr "Eilė: užduočių %d"
+
+msgid "The queue: empty"
+msgstr "Eilė: tuščia"
+
+msgid "Make default"
+msgstr "Padaryti numatytuoju"
+
+msgid "Test page"
+msgstr "Bandomasis puslapis"
+
+msgid "Find…"
+msgstr "Rasti…"
+
+msgid "Address:"
+msgstr "Adresas:"
+
+msgid "Add"
+msgstr "Pridėti"
+
+msgid "Nine printers already."
+msgstr "Jau devyni spausdintuvai."
+
+msgid "Added %.40s: %.60s"
+msgstr "Pridėta %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "Bandomasis puslapis įtrauktas į %.60s eilę."
+
+msgid "No printers answered on the network."
+msgstr "Tinkle neatsakė joks spausdintuvas."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Įveskite adresą: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Užduotis"
+
+msgid "State"
+msgstr "Būsena"
+
+msgid "Pages"
+msgstr "Puslapiai"
+
+msgid "printing"
+msgstr "spausdinama"
+
+msgid "held"
+msgstr "sulaikyta"
+
+msgid "failed"
+msgstr "nepavyko"
+
+msgid "queued"
+msgstr "eilėje"
+
+msgid "Nothing to print."
+msgstr "Nėra ką spausdinti."
+
+msgid "More jobs wait after these."
+msgstr "Po šių laukia daugiau užduočių."
+
+msgid "Cancel job"
+msgstr "Atšaukti užduotį"
+
+msgid "Retry"
+msgstr "Bandyti dar kartą"
+
+msgid "Print queue"
+msgstr "Spausdinimo eilė"
+
+msgid "channels"
+msgstr "kanalai"
+
+msgid "of"
+msgstr "/"
+
+msgid "streams playing"
+msgstr "srautai groja"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Veikia: SOUND.PRG maišo programų garsą."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Neveikia: jį paleidžia pirmoji garsą grojanti programa."
+
+msgid "Output: the headphone jack."
+msgstr "Išvestis: ausinių lizdas."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Išvestis: nėra (čia nėra ausinių lizdo)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Rodyti"
+
+msgid "Edit"
+msgstr "Redaguoti"
+
+msgid "Run"
+msgstr "Vykdyti"
+
+msgid "Previous"
+msgstr "Ankstesnis"
+
+msgid "Next"
+msgstr "Kitas"
+
+msgid "Page %d of %d"
+msgstr "Puslapis %d iš %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Apvalkalo scenarijus: rodyti, redaguoti ar vykdyti?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Paketinis failas: rodyti, redaguoti ar vykdyti?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s neįdiegtas:|jis vykdo šį scenarijų.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad|neįdiegtas.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Programa turi būti atskirame|aplanke: C:\\APPS\\%.30s.|Įdiegti ją kaip programą?][Atšaukti|Įdiegti]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s jau įdiegta.|Pakeisti?][Atšaukti|Pakeisti]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|įdiegta.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s nėra programa:|tai paketas NAME.gbx su|NAME.PRG, jį turintis|aplankas arba programa.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s yra programa.|Įdiegti ją į programas|ar atverti ten, kur ji yra?][Atšaukti|Atverti|Įdiegti]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s negali būti|programos pavadinimas.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][%.30s nepavyko įdiegti|į C:\\APPS.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s nepasirašyta:|niekas nenurodo, kas ją sukūrė|ar kad ji nepakeista.|Vis tiek įdiegti?][Atšaukti|Įdiegti]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s pasirašyta raktu,|kuriuo šis kompiuteris|nepasitiki.|Vis tiek įdiegti?][Atšaukti|Įdiegti]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s neatitinka savo|parašo: ji pakeista po|pasirašymo. Ji|neįdiegiama.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
+msgstr "[1][%.30s reikia naujesnės|GemX versijos: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][GemX ver. π (%s),|revizija %s||GEM darbalaukis, 64 bitų,|skirta Raspberry Pi 3][ OK |Padėkos]"
+
+msgid "Credits"
+msgstr "Padėkos"
+
+msgid "Keep in Dock"
+msgstr "Laikyti Dock juostoje"
+
+msgid "Remove from Dock"
+msgstr "Šalinti iš Dock juostos"
+
+msgid "Desktop colour"
+msgstr "Darbalaukio spalva"
+
+msgid "Theme's default"
+msgstr "Temos numatytoji"
+
+msgid "Muted ST green"
+msgstr "Prislopinta ST žalia"
+
+msgid "Slate blue"
+msgstr "Skalūno mėlyna"
+
+msgid "Steel grey"
+msgstr "Plieno pilka"
+
+msgid "Midnight navy"
+msgstr "Vidurnakčio mėlyna"
+
+msgid "Classic ST green"
+msgstr "Klasikinė ST žalia"
+
+msgid "Version %s, revision %s"
+msgstr "Versija %s, revizija %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "GEM darbalaukis, 64 bitų, NetBSD sistemoje"
+
+msgid "Remote login (SSH)"
+msgstr "Nuotolinis prisijungimas (SSH)"
+
+msgid "On"
+msgstr "Įjungta"
+
+msgid "Off"
+msgstr "Išjungta"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Laiko juosta"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "Kompiuterio, visiems: prašoma administratoriaus slaptažodžio."
+
+msgid "to change the machine's time zone"
+msgstr "kad pakeistumėte kompiuterio laiko juostą"
+
+msgid "More…"
+msgstr "Daugiau…"
+
+msgid "Compress"
+msgstr "Suglaudinti"
+
+msgid "Archive"
+msgstr "Archyvas"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Pirma lange pasirinkite|failus ar aplankus.][ OK ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][Šiame kompiuteryje nėra|archyvavimo programos|(bsdtar).][ OK ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][Archyvas nesukurtas.][ OK ]"
+
+msgid "Code pages"
+msgstr "Kodų lentelės"
+
+msgid "United States"
+msgstr "Jungtinės Amerikos Valstijos"
+
+msgid "Western Europe"
+msgstr "Vakarų Europa"
+
+msgid "Central Europe"
+msgstr "Vidurio Europa"
+
+msgid "Arabic"
+msgstr "Arabų"
+
+msgid "Text and file names: UTF-8"
+msgstr "Tekstas ir failų pavadinimai: UTF-8"
+
+msgid "Baltic"
+msgstr "Baltų"
+
+msgid "South Europe"
+msgstr "Pietų Europa"
+
+msgid "Cyrillic"
+msgstr "Kirilica"
+
+msgid "Icelandic"
+msgstr "Islandų"
+
+msgid "Hebrew"
+msgstr "Hebrajų"
+
+msgid "Ukrainian"
+msgstr "Ukrainiečių"
+
+msgid "Belarusian"
+msgstr "Baltarusių"
+
+msgid "Atari ST (no Atari set for this language)"
+msgstr "Atari ST (šiai kalbai nėra Atari simbolių rinkinio)"

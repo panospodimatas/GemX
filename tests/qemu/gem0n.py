@@ -17,7 +17,8 @@
 #     its cursor's blink from INPUT.INF at its start (off), then on again (setinput 3 yes).
 #   - An AES dialog's field (tests/gem/fieldt.c, form_do): Compose ' e, Greek a, Return -- "éα".
 #   - A key's byte in GemX's PC code page (tests/gem/keybyte.c, D75): Compose's € D5h in 858, the Arabic
-#     layout's alef 9Fh in 720 (the layouts' Atari sets have neither there); GEM.PRG's CODEPAGE and ATARICP.
+#     layout's alef 9Fh in 720 (the layouts' Atari sets have neither there), the Ukrainian layout's й A9h in
+#     1125 (tools/genkbd.py's); GEM.PRG's CODEPAGE and ATARICP.
 # Screenshots are kept in out\gem0n.
 import os, re, shutil, sys, time
 
@@ -223,7 +224,11 @@ def main(argv):
                 ('858', "Compose's euro", 0xD5, 0x20AC, lambda: compose('e', 'equal')),
                 ('720', "the Arabic layout's alef", 0x9F, 0x0627, lambda: (setinput('kbd', 'SA'), time.sleep(1),
                                                                           m.keys('h'), setinput('kbd', 'US'),
-                                                                          time.sleep(1)))):
+                                                                          time.sleep(1))),
+                # a layout of GemX's own (tools/genkbd.py, its bytes in 1125): the Ukrainian half's q, й
+                ('1125', "the Ukrainian layout's й (GemX's own layout)", 0xA9, 0x0439,
+                 lambda: (setinput('kbd', 'UA'), time.sleep(1), greek_half(), m.keys('q'), greek_half(),
+                          setinput('kbd', 'US'), time.sleep(1)))):
             out = '/tmp/gem0n-keybyte-%s.out' % page
             start('%s /X %skeybyte %s' % (GEM, T, page), out)
             text = log(out, r'^KEYBYTE: ready', 60)

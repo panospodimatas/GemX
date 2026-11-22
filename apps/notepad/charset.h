@@ -12,7 +12,8 @@
 #define CS_UTF8         0               /* the first: UTF-8 */
 
 /* the regions the sets are named for (the menu's words, notepad.c's) */
-enum { CSR_NONE, CSR_WESTERN, CSR_US, CSR_GREEK, CSR_RUSSIAN, CSR_CENTRAL, CSR_TURKISH, CSR_ARABIC, CSR_LATIN2 };
+enum { CSR_NONE, CSR_WESTERN, CSR_US, CSR_GREEK, CSR_RUSSIAN, CSR_CENTRAL, CSR_TURKISH, CSR_ARABIC, CSR_LATIN2,
+       CSR_BALTIC, CSR_SOUTH, CSR_CYRILLIC, CSR_ICELANDIC, CSR_HEBREW, CSR_UKRAINIAN, CSR_BELARUSIAN };
 
 /* how many encodings; k's id ("UTF-8", "CP737", "ATARI-GR"), its PC page (0 none), its Atari set ("GR", NULL
  * none) and its region; an id's k, -1 none */

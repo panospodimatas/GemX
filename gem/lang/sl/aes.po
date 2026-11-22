@@ -1,0 +1,206 @@
+# GemX -- the aes domain in Slovenian: the AES's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sl\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
+
+msgid "This file was not found."
+msgstr "Te datoteke ni bilo|mogoče najti."
+
+msgid "This folder was not found."
+msgstr "Te mape ni bilo|mogoče najti."
+
+msgid "Too many files are open."
+msgstr "Odprtih je preveč|datotek."
+
+msgid "The file may not be|written or reached."
+msgstr "V datoteko ni mogoče|pisati ali do nje dostopati."
+
+msgid "There is not enough|memory for this."
+msgstr "Za to ni dovolj|pomnilnika."
+
+msgid "The environment is wrong."
+msgstr "Okolje je napačno."
+
+msgid "This is not a program|this system can run."
+msgstr "To ni program, ki bi ga|ta sistem lahko zagnal."
+
+msgid "There is no such drive."
+msgstr "Takega pogona ni."
+
+msgid "The current folder|cannot be removed."
+msgstr "Trenutne mape ni mogoče|odstraniti."
+
+msgid "There are no more files."
+msgstr "Ni več datotek."
+
+msgid "An error happened|in GEMDOS."
+msgstr "V GEMDOS je prišlo|do napake."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(napaka GEMDOS %d)][Prekliči]"
+
+msgid "Cancel"
+msgstr "Prekliči"
+
+msgid "OK"
+msgstr "V redu"
+
+msgid "Directory:"
+msgstr "Mapa:"
+
+msgid "Selection:"
+msgstr "Izbor:"
+
+msgid "Select a file"
+msgstr "Izberite datoteko"
+
+msgid "Font"
+msgstr "Pisava"
+
+msgid "Set"
+msgstr "Nastavi"
+
+msgid "Fonts"
+msgstr "Pisave"
+
+# the print dialog (pdlg.c, D117)
+msgid "Printer:"
+msgstr "Tiskalnik:"
+
+msgid "File:"
+msgstr "Datoteka:"
+
+msgid "Choose..."
+msgstr "Izberi..."
+
+msgid "Pages:"
+msgstr "Strani:"
+
+msgid "All"
+msgstr "Vse"
+
+msgid "From"
+msgstr "Od"
+
+msgid "to"
+msgstr "do"
+
+msgid "Copies:"
+msgstr "Kopije:"
+
+msgid "Paper:"
+msgstr "Papir:"
+
+msgid "Orientation:"
+msgstr "Usmerjenost:"
+
+msgid "Portrait"
+msgstr "Pokončno"
+
+msgid "Landscape"
+msgstr "Ležeče"
+
+msgid "Colour:"
+msgstr "Barva:"
+
+msgid "Colour"
+msgstr "Barvno"
+
+msgid "Grey"
+msgstr "Sivinsko"
+
+msgid "Quality:"
+msgstr "Kakovost:"
+
+msgid "Sides:"
+msgstr "Strani lista:"
+
+msgid "One side"
+msgstr "Enostransko"
+
+msgid "Both, long edge"
+msgstr "Obojestransko, dolgi rob"
+
+msgid "Both, short edge"
+msgstr "Obojestransko, kratki rob"
+
+msgid "Print"
+msgstr "Natisni"
+
+msgid "Page setup"
+msgstr "Priprava strani"
+
+msgid "PDF file"
+msgstr "Datoteka PDF"
+
+msgid "No printer"
+msgstr "Ni tiskalnika"
+
+msgid "Print to a PDF file"
+msgstr "Natisni v datoteko PDF"
+
+msgid "Calculator"
+msgstr "Računalo"
+
+msgid " Calculator "
+msgstr " Računalo "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "O programu %s..."
+
+msgid "Console"
+msgstr "Konzola"
+
+msgid "File"
+msgstr "Datoteka"
+
+msgid "Exit"
+msgstr "Izhod"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Povezano z omrežjem"
+
+msgid "Not connected to a network"
+msgstr "Ni povezave z omrežjem"
+
+msgid "wired"
+msgstr "žično"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "ni povezano"
+
+msgid "no address"
+msgstr "ni naslova"
+
+msgid "signal"
+msgstr "signal"
+
+msgid "Gateway:"
+msgstr "Prehod:"
+
+msgid "Name servers:"
+msgstr "Imenski strežniki:"
+
+msgid "am"
+msgstr "dop."
+
+msgid "pm"
+msgstr "pop."
+
+msgid "Volume"
+msgstr "Glasnost"
+
+msgid "Mute"
+msgstr "Utišaj"
+
+msgid "No sound device"
+msgstr "Ni zvočne naprave"

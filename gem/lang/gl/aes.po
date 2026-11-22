@@ -1,0 +1,206 @@
+# GemX -- the aes domain in Galician: the AES's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: gl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "This file was not found."
+msgstr "Non se atopou este|ficheiro."
+
+msgid "This folder was not found."
+msgstr "Non se atopou este|cartafol."
+
+msgid "Too many files are open."
+msgstr "Hai demasiados ficheiros|abertos."
+
+msgid "The file may not be|written or reached."
+msgstr "Non se pode escribir no|ficheiro nin acceder a el."
+
+msgid "There is not enough|memory for this."
+msgstr "Non hai memoria abonda|para isto."
+
+msgid "The environment is wrong."
+msgstr "O ambiente é incorrecto."
+
+msgid "This is not a program|this system can run."
+msgstr "Este non é un programa que|este sistema poida executar."
+
+msgid "There is no such drive."
+msgstr "Non existe esa unidade."
+
+msgid "The current folder|cannot be removed."
+msgstr "Non se pode eliminar o|cartafol actual."
+
+msgid "There are no more files."
+msgstr "Non hai máis ficheiros."
+
+msgid "An error happened|in GEMDOS."
+msgstr "Produciuse un erro|en GEMDOS."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(erro de GEMDOS %d)][Cancelar]"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "OK"
+msgstr "Aceptar"
+
+msgid "Directory:"
+msgstr "Directorio:"
+
+msgid "Selection:"
+msgstr "Selección:"
+
+msgid "Select a file"
+msgstr "Seleccione un ficheiro"
+
+msgid "Font"
+msgstr "Tipo de letra"
+
+msgid "Set"
+msgstr "Definir"
+
+msgid "Fonts"
+msgstr "Tipos de letra"
+
+# the print dialog (pdlg.c, D117)
+msgid "Printer:"
+msgstr "Impresora:"
+
+msgid "File:"
+msgstr "Ficheiro:"
+
+msgid "Choose..."
+msgstr "Escoller..."
+
+msgid "Pages:"
+msgstr "Páxinas:"
+
+msgid "All"
+msgstr "Todas"
+
+msgid "From"
+msgstr "Desde"
+
+msgid "to"
+msgstr "ata"
+
+msgid "Copies:"
+msgstr "Copias:"
+
+msgid "Paper:"
+msgstr "Papel:"
+
+msgid "Orientation:"
+msgstr "Orientación:"
+
+msgid "Portrait"
+msgstr "Vertical"
+
+msgid "Landscape"
+msgstr "Horizontal"
+
+msgid "Colour:"
+msgstr "Cor:"
+
+msgid "Colour"
+msgstr "Cor"
+
+msgid "Grey"
+msgstr "Gris"
+
+msgid "Quality:"
+msgstr "Calidade:"
+
+msgid "Sides:"
+msgstr "Caras:"
+
+msgid "One side"
+msgstr "Unha cara"
+
+msgid "Both, long edge"
+msgstr "Dúas caras, bordo longo"
+
+msgid "Both, short edge"
+msgstr "Dúas caras, bordo curto"
+
+msgid "Print"
+msgstr "Imprimir"
+
+msgid "Page setup"
+msgstr "Configurar páxina"
+
+msgid "PDF file"
+msgstr "Ficheiro PDF"
+
+msgid "No printer"
+msgstr "Sen impresora"
+
+msgid "Print to a PDF file"
+msgstr "Imprimir nun ficheiro PDF"
+
+msgid "Calculator"
+msgstr "Calculadora"
+
+msgid " Calculator "
+msgstr " Calculadora "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "Sobre %s..."
+
+msgid "Console"
+msgstr "Consola"
+
+msgid "File"
+msgstr "Ficheiro"
+
+msgid "Exit"
+msgstr "Saír"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Conectado á rede"
+
+msgid "Not connected to a network"
+msgstr "Non conectado a ningunha rede"
+
+msgid "wired"
+msgstr "con cable"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "non conectado"
+
+msgid "no address"
+msgstr "sen enderezo"
+
+msgid "signal"
+msgstr "sinal"
+
+msgid "Gateway:"
+msgstr "Pasarela:"
+
+msgid "Name servers:"
+msgstr "Servidores de nomes:"
+
+msgid "am"
+msgstr "a.m."
+
+msgid "pm"
+msgstr "p.m."
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Mute"
+msgstr "Silenciar"
+
+msgid "No sound device"
+msgstr "Sen dispositivo de son"

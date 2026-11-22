@@ -1,0 +1,206 @@
+# GemX -- the aes domain in Basque: the AES's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: eu\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "This file was not found."
+msgstr "Ez da fitxategi hau|aurkitu."
+
+msgid "This folder was not found."
+msgstr "Ez da karpeta hau|aurkitu."
+
+msgid "Too many files are open."
+msgstr "Fitxategi gehiegi daude|irekita."
+
+msgid "The file may not be|written or reached."
+msgstr "Ezin da fitxategian idatzi|edo hura atzitu."
+
+msgid "There is not enough|memory for this."
+msgstr "Ez dago behar adina|memoria horretarako."
+
+msgid "The environment is wrong."
+msgstr "Ingurunea okerra da."
+
+msgid "This is not a program|this system can run."
+msgstr "Hau ez da sistema honek|exekuta dezakeen programa."
+
+msgid "There is no such drive."
+msgstr "Ez dago halako unitaterik."
+
+msgid "The current folder|cannot be removed."
+msgstr "Uneko karpeta ezin da|kendu."
+
+msgid "There are no more files."
+msgstr "Ez dago fitxategi gehiagorik."
+
+msgid "An error happened|in GEMDOS."
+msgstr "Errore bat gertatu da|GEMDOSen."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(GEMDOS errorea %d)][Utzi]"
+
+msgid "Cancel"
+msgstr "Utzi"
+
+msgid "OK"
+msgstr "Ados"
+
+msgid "Directory:"
+msgstr "Direktorioa:"
+
+msgid "Selection:"
+msgstr "Hautapena:"
+
+msgid "Select a file"
+msgstr "Hautatu fitxategi bat"
+
+msgid "Font"
+msgstr "Letra-tipoa"
+
+msgid "Set"
+msgstr "Ezarri"
+
+msgid "Fonts"
+msgstr "Letra-tipoak"
+
+# the print dialog (pdlg.c, D117)
+msgid "Printer:"
+msgstr "Inprimagailua:"
+
+msgid "File:"
+msgstr "Fitxategia:"
+
+msgid "Choose..."
+msgstr "Aukeratu..."
+
+msgid "Pages:"
+msgstr "Orriak:"
+
+msgid "All"
+msgstr "Denak"
+
+msgid "From"
+msgstr "Nondik"
+
+msgid "to"
+msgstr "nora"
+
+msgid "Copies:"
+msgstr "Kopiak:"
+
+msgid "Paper:"
+msgstr "Papera:"
+
+msgid "Orientation:"
+msgstr "Orientazioa:"
+
+msgid "Portrait"
+msgstr "Bertikala"
+
+msgid "Landscape"
+msgstr "Horizontala"
+
+msgid "Colour:"
+msgstr "Kolorea:"
+
+msgid "Colour"
+msgstr "Kolorea"
+
+msgid "Grey"
+msgstr "Grisa"
+
+msgid "Quality:"
+msgstr "Kalitatea:"
+
+msgid "Sides:"
+msgstr "Aldeak:"
+
+msgid "One side"
+msgstr "Alde bat"
+
+msgid "Both, long edge"
+msgstr "Bi aldeak, ertz luzea"
+
+msgid "Both, short edge"
+msgstr "Bi aldeak, ertz laburra"
+
+msgid "Print"
+msgstr "Inprimatu"
+
+msgid "Page setup"
+msgstr "Orrialde-konfigurazioa"
+
+msgid "PDF file"
+msgstr "PDF fitxategia"
+
+msgid "No printer"
+msgstr "Inprimagailurik ez"
+
+msgid "Print to a PDF file"
+msgstr "Inprimatu PDF fitxategi batera"
+
+msgid "Calculator"
+msgstr "Kalkulagailua"
+
+msgid " Calculator "
+msgstr " Kalkulagailua "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "%s(r)i buruz..."
+
+msgid "Console"
+msgstr "Kontsola"
+
+msgid "File"
+msgstr "Fitxategia"
+
+msgid "Exit"
+msgstr "Irten"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Sarera konektatuta"
+
+msgid "Not connected to a network"
+msgstr "Ez dago sarera konektatuta"
+
+msgid "wired"
+msgstr "kablebidezkoa"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "konektatu gabe"
+
+msgid "no address"
+msgstr "helbiderik ez"
+
+msgid "signal"
+msgstr "seinalea"
+
+msgid "Gateway:"
+msgstr "Atebidea:"
+
+msgid "Name servers:"
+msgstr "Izen-zerbitzariak:"
+
+msgid "am"
+msgstr "AM"
+
+msgid "pm"
+msgstr "PM"
+
+msgid "Volume"
+msgstr "Bolumena"
+
+msgid "Mute"
+msgstr "Mututu"
+
+msgid "No sound device"
+msgstr "Soinu-gailurik ez"

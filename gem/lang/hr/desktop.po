@@ -1,0 +1,897 @@
+# GemX -- the desktop domain in Croatian: the Desktop's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hr\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Desktop"
+msgstr "Radna površina"
+
+msgid "Console"
+msgstr "Konzola"
+
+msgid "Trash"
+msgstr "Smeće"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d stavka"
+msgstr[1] " %d stavke"
+msgstr[2] " %d stavki"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][Nema više prozora:|najprije zatvorite jedan.][ U redu ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Mapa se ne može staviti|u samu sebe.][ U redu ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Tamo već postoji stavka|s tim imenom.][ U redu ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][Premještanje ili kopiranje|onamo nije uspjelo.][ U redu ]"
+
+msgid "Install %s?"
+msgstr "Instalirati %s?"
+
+msgid "Replace %s with this version?"
+msgstr "Zamijeniti %s ovom verzijom?"
+
+msgid "Remove %s?"
+msgstr "Ukloniti %s?"
+
+msgid "Cancel"
+msgstr "Odustani"
+
+msgid "Remove"
+msgstr "Ukloni"
+
+msgid "Install"
+msgstr "Instaliraj"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Aplikacije se instaliraju|i uklanjaju samo na|samom računalu.][ U redu ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Aplikacija je mapa:|datoteka se ne instalira.][ U redu ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][Mapa aplikacije sadrži|njezin program, nazvan|kao i mapa|(NAME\\NAME.PRG).][ U redu ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][Instalacija nije uspjela.][ U redu ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][Ukloniti %.30s?|Postavke i datoteke u|C:\\USER\\APPS\\ ostaju,|osim ako ne uklonite sve.][Odustani|Ukloni|Ukloni sve]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][Uklanjanje nije uspjelo.][ U redu ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][Smeće je prazno.][ U redu ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Isprazniti smeće?|%d stavka bit će|izbrisana.][Odustani|Izbriši]"
+msgstr[1] "[2][Isprazniti smeće?|%d stavke bit će|izbrisane.][Odustani|Izbriši]"
+msgstr[2] "[2][Isprazniti smeće?|%d stavki bit će|izbrisano.][Odustani|Izbriši]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Atari ST GEM program radi|pod GEM68, koji dolazi|u kasnijoj verziji.][ U redu ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][Program se nije mogao|pokrenuti.][ U redu ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][Prozor konzole nije se|mogao pokrenuti.][ U redu ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Nijedna aplikacija ne|otvara ovaj dokument.][ U redu ]"
+
+msgid "Appearance"
+msgstr "Izgled"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Light or dark"
+msgstr "Svijetla ili tamna"
+
+msgid "Light"
+msgstr "Svijetla"
+
+msgid "Dark"
+msgstr "Tamna"
+
+msgid "OK"
+msgstr "U redu"
+
+msgid "Default"
+msgstr "Zadano"
+
+msgid "Blue"
+msgstr "Plava"
+
+msgid "Teal"
+msgstr "Plavozelena"
+
+msgid "Green"
+msgstr "Zelena"
+
+msgid "Yellow"
+msgstr "Žuta"
+
+msgid "Orange"
+msgstr "Narančasta"
+
+msgid "Red"
+msgstr "Crvena"
+
+msgid "Pink"
+msgstr "Ružičasta"
+
+msgid "Purple"
+msgstr "Ljubičasta"
+
+msgid "Slate"
+msgstr "Škriljasta"
+
+msgid "Accent"
+msgstr "Boja naglaska"
+
+msgid "Greek"
+msgstr "Grčki"
+
+msgid "Russian"
+msgstr "Ruski"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Turski"
+
+msgid "Number:"
+msgstr "Broj:"
+
+msgid "Money:"
+msgstr "Novac:"
+
+msgid "Date and time:"
+msgstr "Datum i vrijeme:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "Adresa putem DHCP-a, pri pokretanju."
+
+msgid "Its details are shown in a later version."
+msgstr "Pojedinosti prikazuje kasnija verzija."
+
+msgid "32-bit colour"
+msgstr "32-bitna boja"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Kako navodi GEM-ov ASSIGN.SYS"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Još nije dostupno: poslužitelj zvuka dolazi u kasnijoj verziji."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Još nije dostupno: ispis dolazi u kasnijoj verziji."
+
+msgid "Network"
+msgstr "Mreža"
+
+msgid "Screen"
+msgstr "Zaslon"
+
+msgid "Sound"
+msgstr "Zvuk"
+
+msgid "Locale"
+msgstr "Regija i jezik"
+
+msgid "Keyboard"
+msgstr "Tipkovnica"
+
+msgid "Printers"
+msgstr "Pisači"
+
+msgid "Connection"
+msgstr "Veza"
+
+msgid "The machine's name"
+msgstr "Ime računala"
+
+msgid "Set"
+msgstr "Postavi"
+
+msgid "Now"
+msgstr "Sada"
+
+msgid "At GEM's next start"
+msgstr "Pri sljedećem pokretanju GEM-a"
+
+msgid "The firmware's framebuffer, GemX's GEM screen."
+msgstr "Okvirni međuspremnik firmvera, GEM zaslon GemX-a."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG ga postavlja pri sljedećem pokretanju GEM-a."
+
+msgid "The sound server"
+msgstr "Poslužitelj zvuka"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "Tema, svijetla ili tamna, i boja naglaska."
+
+msgid "Appearance…"
+msgstr "Izgled…"
+
+msgid "Language and region"
+msgstr "Jezik i regija"
+
+msgid "Formats"
+msgstr "Formati"
+
+msgid "The Atari ST programs' character set"
+msgstr "Skup znakova programa za Atari ST"
+
+msgid "Programs started from now on use these."
+msgstr "Programi pokrenuti od sada koriste ove postavke."
+
+msgid "Keyboards"
+msgstr "Tipkovnice"
+
+msgid "Add…"
+msgstr "Dodaj…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "Odabrana vrijedi odmah, za svaki program."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Shift: sljedeća tipkovnica."
+
+msgid "Try it:"
+msgstr "Isprobajte:"
+
+msgid "Close"
+msgstr "Zatvori"
+
+msgid "Settings"
+msgstr "Postavke"
+
+msgid "File"
+msgstr "Datoteka"
+
+msgid "View"
+msgstr "Prikaz"
+
+msgid "Options"
+msgstr "Mogućnosti"
+
+msgid "Information…"
+msgstr "Informacije…"
+
+msgid "Open"
+msgstr "Otvori"
+
+msgid "Info/Rename…"
+msgstr "Info/Preimenuj…"
+
+msgid "New Folder…"
+msgstr "Nova mapa…"
+
+msgid "Close window"
+msgstr "Zatvori prozor"
+
+msgid "Format…"
+msgstr "Formatiraj…"
+
+msgid "To Output"
+msgstr "Na izlaz"
+
+msgid "Quit"
+msgstr "Izlaz"
+
+msgid "Show contents"
+msgstr "Prikaži sadržaj"
+
+msgid "Empty trash"
+msgstr "Isprazni smeće"
+
+msgid "Show as Icons"
+msgstr "Prikaži kao ikone"
+
+msgid "Show as Text"
+msgstr "Prikaži kao tekst"
+
+msgid "Sort by Name"
+msgstr "Poredaj po imenu"
+
+msgid "Sort by Date"
+msgstr "Poredaj po datumu"
+
+msgid "Sort by Size"
+msgstr "Poredaj po veličini"
+
+msgid "Sort by Type"
+msgstr "Poredaj po vrsti"
+
+msgid "Settings…"
+msgstr "Postavke…"
+
+msgid "Print queue…"
+msgstr "Red ispisa…"
+
+msgid "Enter Commands"
+msgstr "Unos naredbi"
+
+msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][GemX|GEM radna površina||GemX i GEM, 64-bitni,|za Raspberry Pi][ U redu ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][Nema izlaza za prikaz:|nijedna konzola nije otvorena.][ U redu ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Izaći iz radne površine?|Svi programi bit će završeni.][Izlaz|Odustani]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Najprije odaberite datoteku|ili mapu.][ U redu ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][Pogon i smeće nemaju|ime koje se može promijeniti.][ U redu ]"
+
+msgid "Type:"
+msgstr "Vrsta:"
+
+msgid "Application"
+msgstr "Aplikacija"
+
+msgid "Folder"
+msgstr "Mapa"
+
+msgid "Program"
+msgstr "Program"
+
+msgid "In:"
+msgstr "U:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Sadrži %d stavku"
+msgstr[1] "Sadrži %d stavke"
+msgstr[2] "Sadrži %d stavki"
+
+msgid "Size:"
+msgstr "Veličina:"
+
+msgid "bytes"
+msgstr "bajtova"
+
+msgid "Changed:"
+msgstr "Promijenjeno:"
+
+msgid "Info/Rename"
+msgstr "Info/Preimenuj"
+
+msgid "Name:"
+msgstr "Ime:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][To nije valjano ime|datoteke.][ U redu ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][Preimenovanje nije uspjelo.][ U redu ]"
+
+msgid "New Folder"
+msgstr "Nova mapa"
+
+msgid "Name of the new folder:"
+msgstr "Ime nove mape:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][To nije valjano ime|mape.][ U redu ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][Mapa se nije mogla stvoriti.][ U redu ]"
+
+msgid "Desktop info…"
+msgstr "Podaci o radnoj površini…"
+
+msgid "Search…"
+msgstr "Traži…"
+
+msgid "New folder…"
+msgstr "Nova mapa…"
+
+msgid "Close folder"
+msgstr "Zatvori mapu"
+
+msgid "Close top window"
+msgstr "Zatvori gornji prozor"
+
+msgid "Cycle windows"
+msgstr "Izmjenjuj prozore"
+
+msgid "Select all items"
+msgstr "Odaberi sve stavke"
+
+msgid "Set file mask…"
+msgstr "Postavi masku datoteka…"
+
+msgid "Delete…"
+msgstr "Izbriši…"
+
+msgid "Shut down"
+msgstr "Isključi"
+
+msgid "Show as icons"
+msgstr "Prikaži kao ikone"
+
+msgid "Show as text"
+msgstr "Prikaži kao tekst"
+
+msgid "Sort by name"
+msgstr "Poredaj po imenu"
+
+msgid "Sort by type"
+msgstr "Poredaj po vrsti"
+
+msgid "Sort by size"
+msgstr "Poredaj po veličini"
+
+msgid "Sort by date"
+msgstr "Poredaj po datumu"
+
+msgid "No sort"
+msgstr "Bez poretka"
+
+msgid "Size to fit"
+msgstr "Prilagodi veličinu"
+
+msgid "Set background…"
+msgstr "Postavi pozadinu…"
+
+msgid "Install icon…"
+msgstr "Instaliraj ikonu…"
+
+msgid "Install application…"
+msgstr "Instaliraj aplikaciju…"
+
+msgid "Install devices"
+msgstr "Instaliraj pogone"
+
+msgid "Remove desktop icon"
+msgstr "Ukloni ikonu s radne površine"
+
+msgid "Set preferences…"
+msgstr "Preferencije…"
+
+msgid "Desktop configuration…"
+msgstr "Konfiguracija radne površine…"
+
+msgid "Change resolution…"
+msgstr "Promijeni razlučivost…"
+
+msgid "Read .INF file…"
+msgstr "Učitaj .INF datoteku…"
+
+msgid "Save desktop…"
+msgstr "Spremi radnu površinu…"
+
+msgid "Confirm copies:"
+msgstr "Potvrdi kopiranje:"
+
+msgid "Confirm deletes:"
+msgstr "Potvrdi brisanje:"
+
+msgid "Confirm overwrites:"
+msgstr "Potvrdi prepisivanje:"
+
+msgid "Yes"
+msgstr "Da"
+
+msgid "No"
+msgstr "Ne"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Traži datoteke s imenom (* i ? zamjenjuju bilo što):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Nema datoteke %.40s|u %.40s.][ U redu ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Najprije otvorite prozor|mape.][ U redu ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Prikaži datoteke s imenom (* i ? zamjenjuju bilo što):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Isključiti?|Svi programi bit će završeni,|zatim se Pi ponovno pokreće.][Odustani|Isključi]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][Kopirati %d stavku?][Odustani|Kopiraj]"
+msgstr[1] "[2][Kopirati %d stavke?][Odustani|Kopiraj]"
+msgstr[2] "[2][Kopirati %d stavki?][Odustani|Kopiraj]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][Premjestiti %d stavku|u smeće?][Odustani|Izbriši]"
+msgstr[1] "[2][Premjestiti %d stavke|u smeće?][Odustani|Izbriši]"
+msgstr[2] "[2][Premjestiti %d stavki|u smeće?][Odustani|Izbriši]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s već postoji.|Zamijeniti?][Preskoči|Zamijeni]"
+
+msgid "Printer"
+msgstr "Pisač"
+
+msgid "Icon:"
+msgstr "Ikona:"
+
+msgid "Window"
+msgstr "Prozor"
+
+msgid "Auto"
+msgstr "Automatski"
+
+msgid "Normal"
+msgstr "Normalno"
+
+msgid "Boot status:"
+msgstr "Status pokretanja:"
+
+msgid "Default dir:"
+msgstr "Početna mapa:"
+
+msgid "Parameter:"
+msgstr "Parametar:"
+
+msgid "Full path"
+msgstr "Puna putanja"
+
+msgid "File name"
+msgstr "Ime datoteke"
+
+msgid "Arguments: ___________"
+msgstr "Argumenti: ___________"
+
+msgid "Document type: ___"
+msgstr "Vrsta dokumenta: ___"
+
+msgid "Install as: F__"
+msgstr "Instaliraj kao: F__"
+
+msgid "Hard disk"
+msgstr "Tvrdi disk"
+
+msgid "Floppy disk"
+msgstr "Disketa"
+
+msgid "Removable disk"
+msgstr "Izmjenjivi disk"
+
+msgid "Document"
+msgstr "Dokument"
+
+msgid "RAM disk"
+msgstr "RAM disk"
+
+msgid "System"
+msgstr "Sustav"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Natpis ikone:"
+
+msgid "Files named:"
+msgstr "Datoteke s imenom:"
+
+msgid "Default viewer"
+msgstr "Zadani preglednik"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][Ispis dolazi u kasnijoj|verziji.][ U redu ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Najprije odaberite|program.][ U redu ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Najprije odaberite|ikonu.][ U redu ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Radna površina nije se|mogla spremiti.][ U redu ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][Ta se datoteka nije|mogla pročitati.][ U redu ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s više ne postoji.|Ukloniti ikonu?][Odustani|Ukloni]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (zadano)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Još nijedan: potražite pisač ili upišite njegovu adresu ispod."
+
+msgid "The queue: %d jobs"
+msgstr "Red čekanja (zadaci): %d"
+
+msgid "The queue: empty"
+msgstr "Red čekanja: prazan"
+
+msgid "Make default"
+msgstr "Postavi kao zadano"
+
+msgid "Test page"
+msgstr "Probna stranica"
+
+msgid "Find…"
+msgstr "Pronađi…"
+
+msgid "Address:"
+msgstr "Adresa:"
+
+msgid "Add"
+msgstr "Dodaj"
+
+msgid "Nine printers already."
+msgstr "Već ima devet pisača."
+
+msgid "Added %.40s: %.60s"
+msgstr "Dodano %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "Probna stranica u redu čekanja za %.60s."
+
+msgid "No printers answered on the network."
+msgstr "Nijedan pisač nije odgovorio na mreži."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Upišite adresu: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Zadatak"
+
+msgid "State"
+msgstr "Stanje"
+
+msgid "Pages"
+msgstr "Stranice"
+
+msgid "printing"
+msgstr "ispisuje se"
+
+msgid "held"
+msgstr "zadržano"
+
+msgid "failed"
+msgstr "neuspjelo"
+
+msgid "queued"
+msgstr "u redu čekanja"
+
+msgid "Nothing to print."
+msgstr "Nema ničega za ispis."
+
+msgid "More jobs wait after these."
+msgstr "Nakon ovih čeka još zadataka."
+
+msgid "Cancel job"
+msgstr "Otkaži zadatak"
+
+msgid "Retry"
+msgstr "Pokušaj ponovno"
+
+msgid "Print queue"
+msgstr "Red ispisa"
+
+msgid "channels"
+msgstr "kanala"
+
+msgid "of"
+msgstr "od"
+
+msgid "streams playing"
+msgstr "tokova se reproducira"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Radi: SOUND.PRG miješa zvuk programa."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Ne radi: pokreće ga prvi program koji reproducira zvuk."
+
+msgid "Output: the headphone jack."
+msgstr "Izlaz: priključak za slušalice."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Izlaz: nema (ovdje nema priključka za slušalice)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Prikaži"
+
+msgid "Edit"
+msgstr "Uredi"
+
+msgid "Run"
+msgstr "Pokreni"
+
+msgid "Previous"
+msgstr "Prethodno"
+
+msgid "Next"
+msgstr "Sljedeće"
+
+msgid "Page %d of %d"
+msgstr "Stranica %d od %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Skripta ljuske: prikazati je, urediti ili pokrenuti?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Skupna datoteka: prikazati je, urediti ili pokrenuti?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s nije instaliran:|on pokreće ovu skriptu.][ U redu ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad nije|instaliran.][ U redu ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Program ide u vlastitu mapu:|C:\\APPS\\%.30s.|Instalirati ga kao aplikaciju?][Odustani|Instaliraj]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s je već instaliran.|Zamijeniti ga?][Odustani|Zamijeni]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|je instaliran.][ U redu ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s nije aplikacija:|to je paket NAME.gbx|s NAME.PRG, mapa koja|ga sadrži ili program.][ U redu ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s je aplikacija.|Instalirati je u Aplikacije|ili otvoriti gdje jest?][Odustani|Otvori|Instaliraj]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s ne može biti|ime aplikacije.][ U redu ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][%.30s nije se moglo|instalirati u C:\\APPS.][ U redu ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s nije potpisan:|ništa ne govori tko ga je izradio|ni da je onakav kakav je izrađen.|Ipak ga instalirati?][Odustani|Instaliraj]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s je potpisan ključem|kojem ovo računalo ne vjeruje.|Ipak ga instalirati?][Odustani|Instaliraj]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s ne odgovara svom|potpisu: promijenjen je|nakon potpisivanja. Nije|instaliran.][ U redu ]"
+
+msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
+msgstr "[1][%.30s treba noviji|GemX: %.10s.][ U redu ]"
+
+# Desk > About: the version and the credits
+msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][GemX ver. π (%s),|revizija %s||GEM radna površina, 64-bitna,|za Raspberry Pi 3][ U redu |Zasluge]"
+
+msgid "Credits"
+msgstr "Zasluge"
+
+msgid "Keep in Dock"
+msgstr "Zadrži u Docku"
+
+msgid "Remove from Dock"
+msgstr "Ukloni iz Docka"
+
+msgid "Desktop colour"
+msgstr "Boja radne površine"
+
+msgid "Theme's default"
+msgstr "Zadano u temi"
+
+msgid "Muted ST green"
+msgstr "Prigušena ST zelena"
+
+msgid "Slate blue"
+msgstr "Škriljasto plava"
+
+msgid "Steel grey"
+msgstr "Čelično siva"
+
+msgid "Midnight navy"
+msgstr "Ponoćno plava"
+
+msgid "Classic ST green"
+msgstr "Klasična ST zelena"
+
+msgid "Version %s, revision %s"
+msgstr "Verzija %s, revizija %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "GEM radna površina, 64-bitna, na NetBSD-u"
+
+msgid "Remote login (SSH)"
+msgstr "Udaljena prijava (SSH)"
+
+msgid "On"
+msgstr "Uključeno"
+
+msgid "Off"
+msgstr "Isključeno"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Vremenska zona"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "Za cijelo računalo, za sve: traži se lozinka administratora."
+
+msgid "to change the machine's time zone"
+msgstr "za promjenu vremenske zone računala"
+
+msgid "More…"
+msgstr "Više…"
+
+msgid "Compress"
+msgstr "Sažmi"
+
+msgid "Archive"
+msgstr "Arhiva"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Najprije odaberite datoteke|ili mape u prozoru.][ U redu ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][Na ovom računalu nema|arhivera (bsdtar).][ U redu ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][Arhiva nije stvorena.][ U redu ]"
+
+msgid "Code pages"
+msgstr "Kodne stranice"
+
+msgid "United States"
+msgstr "Sjedinjene Države"
+
+msgid "Western Europe"
+msgstr "Zapadna Europa"
+
+msgid "Central Europe"
+msgstr "Srednja Europa"
+
+msgid "Arabic"
+msgstr "Arapski"
+
+msgid "Text and file names: UTF-8"
+msgstr "Tekst i imena datoteka: UTF-8"
+
+msgid "Baltic"
+msgstr "Baltički"
+
+msgid "South Europe"
+msgstr "Južna Europa"
+
+msgid "Cyrillic"
+msgstr "Ćirilica"
+
+msgid "Icelandic"
+msgstr "Islandski"
+
+msgid "Hebrew"
+msgstr "Hebrejski"
+
+msgid "Ukrainian"
+msgstr "Ukrajinski"
+
+msgid "Belarusian"
+msgstr "Bjeloruski"
+
+msgid "Atari ST (no Atari set for this language)"
+msgstr "Atari ST (nema Atari skupa znakova za ovaj jezik)"

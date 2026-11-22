@@ -1,0 +1,205 @@
+# GemX -- the aes domain in Belarusian: the AES's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: be\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "This file was not found."
+msgstr "Файл не знойдзены."
+
+msgid "This folder was not found."
+msgstr "Папка не знойдзена."
+
+msgid "Too many files are open."
+msgstr "Адкрыта занадта шмат|файлаў."
+
+msgid "The file may not be|written or reached."
+msgstr "Файл нельга запісаць|або адкрыць."
+
+msgid "There is not enough|memory for this."
+msgstr "Для гэтага не хапае|памяці."
+
+msgid "The environment is wrong."
+msgstr "Няправільнае асяроддзе."
+
+msgid "This is not a program|this system can run."
+msgstr "Гэта праграма не можа|працаваць у гэтай сістэме."
+
+msgid "There is no such drive."
+msgstr "Такога дыска няма."
+
+msgid "The current folder|cannot be removed."
+msgstr "Бягучую папку нельга|выдаліць."
+
+msgid "There are no more files."
+msgstr "Больш файлаў няма."
+
+msgid "An error happened|in GEMDOS."
+msgstr "У GEMDOS адбылася|памылка."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(памылка GEMDOS %d)][Скасаваць]"
+
+msgid "Cancel"
+msgstr "Скасаваць"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Directory:"
+msgstr "Каталог:"
+
+msgid "Selection:"
+msgstr "Выбар:"
+
+msgid "Select a file"
+msgstr "Выберыце файл"
+
+msgid "Font"
+msgstr "Шрыфт"
+
+msgid "Set"
+msgstr "Усталяваць"
+
+msgid "Fonts"
+msgstr "Шрыфты"
+
+# the print dialog (pdlg.c, D117)
+msgid "Printer:"
+msgstr "Прынтар:"
+
+msgid "File:"
+msgstr "Файл:"
+
+msgid "Choose..."
+msgstr "Выбраць..."
+
+msgid "Pages:"
+msgstr "Старонкі:"
+
+msgid "All"
+msgstr "Усе"
+
+msgid "From"
+msgstr "Ад"
+
+msgid "to"
+msgstr "да"
+
+msgid "Copies:"
+msgstr "Копіі:"
+
+msgid "Paper:"
+msgstr "Папера:"
+
+msgid "Orientation:"
+msgstr "Арыентацыя:"
+
+msgid "Portrait"
+msgstr "Кніжная"
+
+msgid "Landscape"
+msgstr "Альбомная"
+
+msgid "Colour:"
+msgstr "Колер:"
+
+msgid "Colour"
+msgstr "Каляровы"
+
+msgid "Grey"
+msgstr "Адценні шэрага"
+
+msgid "Quality:"
+msgstr "Якасць:"
+
+msgid "Sides:"
+msgstr "Бакі:"
+
+msgid "One side"
+msgstr "Адзін бок"
+
+msgid "Both, long edge"
+msgstr "Абодва, доўгі край"
+
+msgid "Both, short edge"
+msgstr "Абодва, кароткі край"
+
+msgid "Print"
+msgstr "Друк"
+
+msgid "Page setup"
+msgstr "Параметры старонкі"
+
+msgid "PDF file"
+msgstr "Файл PDF"
+
+msgid "No printer"
+msgstr "Няма прынтара"
+
+msgid "Print to a PDF file"
+msgstr "Друкаваць у файл PDF"
+
+msgid "Calculator"
+msgstr "Калькулятар"
+
+msgid " Calculator "
+msgstr " Калькулятар "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "Пра %s..."
+
+msgid "Console"
+msgstr "Кансоль"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Exit"
+msgstr "Выхад"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+msgid "Connected to the network"
+msgstr "Падключана да сеткі"
+
+msgid "Not connected to a network"
+msgstr "Не падключана да сеткі"
+
+msgid "wired"
+msgstr "праваднае"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "не падключана"
+
+msgid "no address"
+msgstr "няма адраса"
+
+msgid "signal"
+msgstr "сігнал"
+
+msgid "Gateway:"
+msgstr "Шлюз:"
+
+msgid "Name servers:"
+msgstr "Серверы імёнаў:"
+
+msgid "am"
+msgstr "AM"
+
+msgid "pm"
+msgstr "PM"
+
+msgid "Volume"
+msgstr "Гучнасць"
+
+msgid "Mute"
+msgstr "Выключыць гук"
+
+msgid "No sound device"
+msgstr "Няма гукавой прылады"

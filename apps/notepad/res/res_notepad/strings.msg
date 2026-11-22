@@ -77,3 +77,10 @@ TXT_CS_CENTRAL      Central Europe
 TXT_CS_TURKISH      Turkish
 TXT_CS_ARABIC       Arabic
 TXT_CS_LATIN2       Latin 2
+TXT_CS_BALTIC       Baltic
+TXT_CS_SOUTH        South Europe
+TXT_CS_CYRILLIC     Cyrillic
+TXT_CS_ICELANDIC    Icelandic
+TXT_CS_HEBREW       Hebrew
+TXT_CS_UKRAINIAN    Ukrainian
+TXT_CS_BELARUSIAN   Belarusian

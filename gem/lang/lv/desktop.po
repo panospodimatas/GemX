@@ -1,0 +1,897 @@
+# GemX -- the desktop domain in Latvian: the Desktop's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lv\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);\n"
+
+msgid "Desktop"
+msgstr "Darbvirsma"
+
+msgid "Console"
+msgstr "Konsole"
+
+msgid "Trash"
+msgstr "Miskaste"
+
+msgid " %d item"
+msgid_plural " %d items"
+msgstr[0] " %d vienums"
+msgstr[1] " %d vienumi"
+msgstr[2] " %d vienumu"
+
+msgid "[1][No more windows: close one|first.][ OK ]"
+msgstr "[1][Vairāk logu nav: vispirms|aizveriet kādu.][ OK ]"
+
+msgid "[1][A folder cannot be put|into itself.][ OK ]"
+msgstr "[1][Mapi nevar ievietot|tajā pašā mapē.][ OK ]"
+
+msgid "[1][There is already an item|of that name there.][ OK ]"
+msgstr "[1][Tur jau ir vienums ar|tādu nosaukumu.][ OK ]"
+
+msgid "[1][It could not be moved|or copied there.][ OK ]"
+msgstr "[1][To nevarēja tur|pārvietot vai kopēt.][ OK ]"
+
+msgid "Install %s?"
+msgstr "Instalēt %s?"
+
+msgid "Replace %s with this version?"
+msgstr "Aizstāt %s ar šo versiju?"
+
+msgid "Remove %s?"
+msgstr "Noņemt %s?"
+
+msgid "Cancel"
+msgstr "Atcelt"
+
+msgid "Remove"
+msgstr "Noņemt"
+
+msgid "Install"
+msgstr "Instalēt"
+
+msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
+msgstr "[1][Lietotnes instalē un|noņem tikai pašā|ierīcē.][ OK ]"
+
+msgid "[1][An application is a folder:|a file is not installed.][ OK ]"
+msgstr "[1][Lietotne ir mape:|fails netiek instalēts.][ OK ]"
+
+msgid "[1][An application's folder holds|its program, named as the|folder is (NAME\\NAME.PRG).][ OK ]"
+msgstr "[1][Lietotnes mapē ir tās|programma, nosaukta tāpat|kā mape (NAME\\NAME.PRG).][ OK ]"
+
+msgid "[1][It could not be installed.][ OK ]"
+msgstr "[1][To nevarēja instalēt.][ OK ]"
+
+msgid "[2][Remove %.30s?|Its settings and files in|C:\\USER\\APPS\\ are kept|unless you remove all.][Cancel|Remove|Remove all]"
+msgstr "[2][Noņemt %.30s?|Tās iestatījumi un faili|mapē C:\\USER\\APPS\\ paliek,|ja vien nenoņemat visu.][Atcelt|Noņemt|Noņemt visu]"
+
+msgid "[1][It could not be removed.][ OK ]"
+msgstr "[1][To nevarēja noņemt.][ OK ]"
+
+msgid "[1][The trash is empty.][ OK ]"
+msgstr "[1][Miskaste ir tukša.][ OK ]"
+
+msgid "[2][Empty the trash?|Its %d item will be|deleted.][Cancel|Delete]"
+msgid_plural "[2][Empty the trash?|Its %d items will be|deleted.][Cancel|Delete]"
+msgstr[0] "[2][Iztukšot miskasti?|Tās %d vienums tiks|dzēsts.][Atcelt|Dzēst]"
+msgstr[1] "[2][Iztukšot miskasti?|Tās %d vienumi tiks|dzēsti.][Atcelt|Dzēst]"
+msgstr[2] "[2][Iztukšot miskasti?|Tās %d vienumu tiks|dzēsts.][Atcelt|Dzēst]"
+
+msgid "[1][An Atari ST GEM program|runs under GEM68, which|comes in a later version.][ OK ]"
+msgstr "[1][Atari ST GEM programma|darbojas GEM68, kas būs|pieejams vēlākā versijā.][ OK ]"
+
+msgid "[1][The program could not|be started.][ OK ]"
+msgstr "[1][Programmu nevarēja|palaist.][ OK ]"
+
+msgid "[1][The console window could|not be started.][ OK ]"
+msgstr "[1][Konsoles logu nevarēja|palaist.][ OK ]"
+
+msgid "[1][No application opens|this document.][ OK ]"
+msgstr "[1][Neviena lietotne neatver|šo dokumentu.][ OK ]"
+
+msgid "Appearance"
+msgstr "Izskats"
+
+msgid "Theme"
+msgstr "Motīvs"
+
+msgid "Light or dark"
+msgstr "Gaišs vai tumšs"
+
+msgid "Light"
+msgstr "Gaišs"
+
+msgid "Dark"
+msgstr "Tumšs"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Default"
+msgstr "Noklusējums"
+
+msgid "Blue"
+msgstr "Zils"
+
+msgid "Teal"
+msgstr "Zilganzaļš"
+
+msgid "Green"
+msgstr "Zaļš"
+
+msgid "Yellow"
+msgstr "Dzeltens"
+
+msgid "Orange"
+msgstr "Oranžs"
+
+msgid "Red"
+msgstr "Sarkans"
+
+msgid "Pink"
+msgstr "Rozā"
+
+msgid "Purple"
+msgstr "Violets"
+
+msgid "Slate"
+msgstr "Šīferpelēks"
+
+msgid "Accent"
+msgstr "Akcenta krāsa"
+
+msgid "Greek"
+msgstr "Grieķu"
+
+msgid "Russian"
+msgstr "Krievu"
+
+msgid "Latin 2"
+msgstr "Latin 2"
+
+msgid "Turkish"
+msgstr "Turku"
+
+msgid "Number:"
+msgstr "Skaitlis:"
+
+msgid "Money:"
+msgstr "Nauda:"
+
+msgid "Date and time:"
+msgstr "Datums un laiks:"
+
+msgid "Its address by DHCP, when it starts."
+msgstr "Adrese no DHCP, startējot."
+
+msgid "Its details are shown in a later version."
+msgstr "Sīkāka informācija būs vēlākā versijā."
+
+msgid "32-bit colour"
+msgstr "32 bitu krāsas"
+
+msgid "As GEM's ASSIGN.SYS says"
+msgstr "Kā norādīts GEM ASSIGN.SYS"
+
+msgid "Not there yet: the sound server comes in a later version."
+msgstr "Vēl nav: skaņas serveris būs vēlākā versijā."
+
+msgid "Not there yet: printing comes in a later version."
+msgstr "Vēl nav: drukāšana būs vēlākā versijā."
+
+msgid "Network"
+msgstr "Tīkls"
+
+msgid "Screen"
+msgstr "Ekrāns"
+
+msgid "Sound"
+msgstr "Skaņa"
+
+msgid "Locale"
+msgstr "Reģions un valoda"
+
+msgid "Keyboard"
+msgstr "Tastatūra"
+
+msgid "Printers"
+msgstr "Printeri"
+
+msgid "Connection"
+msgstr "Savienojums"
+
+msgid "The machine's name"
+msgstr "Datora nosaukums"
+
+msgid "Set"
+msgstr "Iestatīt"
+
+msgid "Now"
+msgstr "Tagad"
+
+msgid "At GEM's next start"
+msgstr "Nākamajā GEM startēšanā"
+
+msgid "The firmware's framebuffer, GemX's GEM screen."
+msgstr "Aparātprogrammatūras kadrbuferis, GemX GEM ekrāns."
+
+msgid "GEMVDI.PRG sets it when GEM starts again."
+msgstr "GEMVDI.PRG to iestata nākamajā GEM startēšanā."
+
+msgid "The sound server"
+msgstr "Skaņas serveris"
+
+msgid "The theme, light or dark, and the accent."
+msgstr "Motīvs, gaišs vai tumšs, un akcenta krāsa."
+
+msgid "Appearance…"
+msgstr "Izskats…"
+
+msgid "Language and region"
+msgstr "Valoda un reģions"
+
+msgid "Formats"
+msgstr "Formāti"
+
+msgid "The Atari ST programs' character set"
+msgstr "Atari ST programmu rakstzīmju kopa"
+
+msgid "Programs started from now on use these."
+msgstr "No šī brīža palaistās programmas izmanto šos."
+
+msgid "Keyboards"
+msgstr "Tastatūras"
+
+msgid "Add…"
+msgstr "Pievienot…"
+
+msgid "The one chosen is in force, for every program."
+msgstr "Izvēlētā darbojas uzreiz visās programmās."
+
+msgid "Ctrl+Shift: the next keyboard."
+msgstr "Ctrl+Shift: nākamā tastatūra."
+
+msgid "Try it:"
+msgstr "Izmēģiniet:"
+
+msgid "Close"
+msgstr "Aizvērt"
+
+msgid "Settings"
+msgstr "Iestatījumi"
+
+msgid "File"
+msgstr "Fails"
+
+msgid "View"
+msgstr "Skats"
+
+msgid "Options"
+msgstr "Opcijas"
+
+msgid "Information…"
+msgstr "Informācija…"
+
+msgid "Open"
+msgstr "Atvērt"
+
+msgid "Info/Rename…"
+msgstr "Info/pārdēvēt…"
+
+msgid "New Folder…"
+msgstr "Jauna mape…"
+
+msgid "Close window"
+msgstr "Aizvērt logu"
+
+msgid "Format…"
+msgstr "Formatēt…"
+
+msgid "To Output"
+msgstr "Uz izvadi"
+
+msgid "Quit"
+msgstr "Iziet"
+
+msgid "Show contents"
+msgstr "Rādīt saturu"
+
+msgid "Empty trash"
+msgstr "Iztukšot miskasti"
+
+msgid "Show as Icons"
+msgstr "Rādīt kā ikonas"
+
+msgid "Show as Text"
+msgstr "Rādīt kā tekstu"
+
+msgid "Sort by Name"
+msgstr "Kārtot pēc nosaukuma"
+
+msgid "Sort by Date"
+msgstr "Kārtot pēc datuma"
+
+msgid "Sort by Size"
+msgstr "Kārtot pēc izmēra"
+
+msgid "Sort by Type"
+msgstr "Kārtot pēc tipa"
+
+msgid "Settings…"
+msgstr "Iestatījumi…"
+
+msgid "Print queue…"
+msgstr "Drukas rinda…"
+
+msgid "Enter Commands"
+msgstr "Ievadīt komandas"
+
+msgid "[0][GemX|the GEM Desktop||GemX and GEM, 64-bit,|for the Raspberry Pi][ OK ]"
+msgstr "[0][GemX|GEM darbvirsma||GemX un GEM, 64 bitu,|Raspberry Pi datoram][ OK ]"
+
+msgid "[1][There is no output to show:|no console is open.][ OK ]"
+msgstr "[1][Nav izvades, ko rādīt:|neviena konsole nav atvērta.][ OK ]"
+
+msgid "[2][Quit the Desktop?|Every program is ended.][Quit|Cancel]"
+msgstr "[2][Iziet no darbvirsmas?|Visas programmas tiks beigtas.][Iziet|Atcelt]"
+
+msgid "[1][Select a file or a folder|first.][ OK ]"
+msgstr "[1][Vispirms atlasiet failu|vai mapi.][ OK ]"
+
+msgid "[0][A drive and the trash have|no name to change.][ OK ]"
+msgstr "[0][Diskam un miskastei nav|maināma nosaukuma.][ OK ]"
+
+msgid "Type:"
+msgstr "Tips:"
+
+msgid "Application"
+msgstr "Lietotne"
+
+msgid "Folder"
+msgstr "Mape"
+
+msgid "Program"
+msgstr "Programma"
+
+msgid "In:"
+msgstr "Atrašanās vieta:"
+
+msgid "Holds %d item"
+msgid_plural "Holds %d items"
+msgstr[0] "Satur %d vienumu"
+msgstr[1] "Satur %d vienumus"
+msgstr[2] "Satur %d vienumu"
+
+msgid "Size:"
+msgstr "Izmērs:"
+
+msgid "bytes"
+msgstr "baiti"
+
+msgid "Changed:"
+msgstr "Mainīts:"
+
+msgid "Info/Rename"
+msgstr "Info/pārdēvēt"
+
+msgid "Name:"
+msgstr "Nosaukums:"
+
+msgid "[1][That is not a name a file|can have.][ OK ]"
+msgstr "[1][Tas nav derīgs faila|nosaukums.][ OK ]"
+
+msgid "[1][It could not be renamed.][ OK ]"
+msgstr "[1][To nevarēja pārdēvēt.][ OK ]"
+
+msgid "New Folder"
+msgstr "Jauna mape"
+
+msgid "Name of the new folder:"
+msgstr "Jaunās mapes nosaukums:"
+
+msgid "[1][That is not a name a folder|can have.][ OK ]"
+msgstr "[1][Tas nav derīgs mapes|nosaukums.][ OK ]"
+
+msgid "[1][The folder could not be made.][ OK ]"
+msgstr "[1][Mapi nevarēja izveidot.][ OK ]"
+
+msgid "Desktop info…"
+msgstr "Darbvirsmas informācija…"
+
+msgid "Search…"
+msgstr "Meklēt…"
+
+msgid "New folder…"
+msgstr "Jauna mape…"
+
+msgid "Close folder"
+msgstr "Aizvērt mapi"
+
+msgid "Close top window"
+msgstr "Aizvērt augšējo logu"
+
+msgid "Cycle windows"
+msgstr "Pārslēgt logus"
+
+msgid "Select all items"
+msgstr "Atlasīt visus vienumus"
+
+msgid "Set file mask…"
+msgstr "Iestatīt failu masku…"
+
+msgid "Delete…"
+msgstr "Dzēst…"
+
+msgid "Shut down"
+msgstr "Izslēgt"
+
+msgid "Show as icons"
+msgstr "Rādīt kā ikonas"
+
+msgid "Show as text"
+msgstr "Rādīt kā tekstu"
+
+msgid "Sort by name"
+msgstr "Kārtot pēc nosaukuma"
+
+msgid "Sort by type"
+msgstr "Kārtot pēc tipa"
+
+msgid "Sort by size"
+msgstr "Kārtot pēc izmēra"
+
+msgid "Sort by date"
+msgstr "Kārtot pēc datuma"
+
+msgid "No sort"
+msgstr "Nekārtot"
+
+msgid "Size to fit"
+msgstr "Pielāgot izmēru"
+
+msgid "Set background…"
+msgstr "Iestatīt fonu…"
+
+msgid "Install icon…"
+msgstr "Instalēt ikonu…"
+
+msgid "Install application…"
+msgstr "Instalēt lietotni…"
+
+msgid "Install devices"
+msgstr "Instalēt ierīces"
+
+msgid "Remove desktop icon"
+msgstr "Noņemt darbvirsmas ikonu"
+
+msgid "Set preferences…"
+msgstr "Preferences…"
+
+msgid "Desktop configuration…"
+msgstr "Darbvirsmas konfigurācija…"
+
+msgid "Change resolution…"
+msgstr "Mainīt izšķirtspēju…"
+
+msgid "Read .INF file…"
+msgstr "Lasīt .INF failu…"
+
+msgid "Save desktop…"
+msgstr "Saglabāt darbvirsmu…"
+
+msgid "Confirm copies:"
+msgstr "Apstiprināt kopēšanu:"
+
+msgid "Confirm deletes:"
+msgstr "Apstiprināt dzēšanu:"
+
+msgid "Confirm overwrites:"
+msgstr "Apstiprināt pārrakstīšanu:"
+
+msgid "Yes"
+msgstr "Jā"
+
+msgid "No"
+msgstr "Nē"
+
+msgid "Find the files named (* and ? stand for any):"
+msgstr "Atrast failus ar nosaukumu (* un ? aizstāj jebko):"
+
+msgid "[1][No file is named %.40s|in %.40s.][ OK ]"
+msgstr "[1][Nav faila %.40s|mapē %.40s.][ OK ]"
+
+msgid "[1][Open a folder's window|first.][ OK ]"
+msgstr "[1][Vispirms atveriet mapes|logu.][ OK ]"
+
+msgid "Show the files named (* and ? stand for any):"
+msgstr "Rādīt failus ar nosaukumu (* un ? aizstāj jebko):"
+
+msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgstr "[2][Izslēgt?|Visas programmas tiks beigtas,|tad Pi restartēsies.][Atcelt|Izslēgt]"
+
+msgid "[2][Copy %d item?][Cancel|Copy]"
+msgid_plural "[2][Copy %d items?][Cancel|Copy]"
+msgstr[0] "[2][Kopēt %d vienumu?][Atcelt|Kopēt]"
+msgstr[1] "[2][Kopēt %d vienumus?][Atcelt|Kopēt]"
+msgstr[2] "[2][Kopēt %d vienumu?][Atcelt|Kopēt]"
+
+msgid "[2][Put %d item in the trash?][Cancel|Delete]"
+msgid_plural "[2][Put %d items in the trash?][Cancel|Delete]"
+msgstr[0] "[2][Ievietot %d vienumu|miskastē?][Atcelt|Dzēst]"
+msgstr[1] "[2][Ievietot %d vienumus|miskastē?][Atcelt|Dzēst]"
+msgstr[2] "[2][Ievietot %d vienumu|miskastē?][Atcelt|Dzēst]"
+
+msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
+msgstr "[2][%.30s jau ir tur.|Aizstāt to?][Izlaist|Aizstāt]"
+
+msgid "Printer"
+msgstr "Printeris"
+
+msgid "Icon:"
+msgstr "Ikona:"
+
+msgid "Window"
+msgstr "Logs"
+
+msgid "Auto"
+msgstr "Automātiski"
+
+msgid "Normal"
+msgstr "Parasts"
+
+msgid "Boot status:"
+msgstr "Sāknēšanas statuss:"
+
+msgid "Default dir:"
+msgstr "Noklusējuma mape:"
+
+msgid "Parameter:"
+msgstr "Parametrs:"
+
+msgid "Full path"
+msgstr "Pilns ceļš"
+
+msgid "File name"
+msgstr "Faila nosaukums"
+
+msgid "Arguments: ___________"
+msgstr "Argumenti: ___________"
+
+msgid "Document type: ___"
+msgstr "Dokumenta tips: ___"
+
+msgid "Install as: F__"
+msgstr "Instalēt kā: F__"
+
+msgid "Hard disk"
+msgstr "Cietais disks"
+
+msgid "Floppy disk"
+msgstr "Diskete"
+
+msgid "Removable disk"
+msgstr "Noņemams disks"
+
+msgid "Document"
+msgstr "Dokuments"
+
+msgid "RAM disk"
+msgstr "RAM disks"
+
+msgid "System"
+msgstr "Sistēma"
+
+msgid "CD-ROM"
+msgstr "CD-ROM"
+
+msgid "Icon label:"
+msgstr "Ikonas nosaukums:"
+
+msgid "Files named:"
+msgstr "Faili ar nosaukumu:"
+
+msgid "Default viewer"
+msgstr "Noklusējuma skatītājs"
+
+msgid "[1][Printing comes in a later|version.][ OK ]"
+msgstr "[1][Drukāšana būs pieejama|vēlākā versijā.][ OK ]"
+
+msgid "[1][Select a program first.][ OK ]"
+msgstr "[1][Vispirms atlasiet|programmu.][ OK ]"
+
+msgid "[1][Select an icon first.][ OK ]"
+msgstr "[1][Vispirms atlasiet ikonu.][ OK ]"
+
+msgid "[1][The desktop could not|be saved.][ OK ]"
+msgstr "[1][Darbvirsmu nevarēja|saglabāt.][ OK ]"
+
+msgid "[1][That file could not be read.][ OK ]"
+msgstr "[1][Šo failu nevarēja nolasīt.][ OK ]"
+
+msgid "[2][%.30s is not there any|more. Remove its icon?][Cancel|Remove]"
+msgstr "[2][%.30s vairs nav|tur. Noņemt tā ikonu?][Atcelt|Noņemt]"
+
+# C9f3, C9f2: the Printers page, the print queue, the Sound page
+msgid " (default)"
+msgstr " (noklusējums)"
+
+msgid "None yet: find one, or type its address below."
+msgstr "Vēl neviena: atrodiet kādu vai ievadiet tā adresi zemāk."
+
+msgid "The queue: %d jobs"
+msgstr "Rinda: %d darbi"
+
+msgid "The queue: empty"
+msgstr "Rinda: tukša"
+
+msgid "Make default"
+msgstr "Iestatīt kā noklusējumu"
+
+msgid "Test page"
+msgstr "Testa lapa"
+
+msgid "Find…"
+msgstr "Atrast…"
+
+msgid "Address:"
+msgstr "Adrese:"
+
+msgid "Add"
+msgstr "Pievienot"
+
+msgid "Nine printers already."
+msgstr "Jau deviņi printeri."
+
+msgid "Added %.40s: %.60s"
+msgstr "Pievienots %.40s: %.60s"
+
+msgid "A test page queued for %.60s."
+msgstr "Testa lapa ievietota rindā printerim %.60s."
+
+msgid "No printers answered on the network."
+msgstr "Tīklā neatbildēja neviens printeris."
+
+msgid "Type an address: ipp://host/ipp/print, socket://host"
+msgstr "Ievadiet adresi: ipp://host/ipp/print, socket://host"
+
+msgid "Job"
+msgstr "Darbs"
+
+msgid "State"
+msgstr "Statuss"
+
+msgid "Pages"
+msgstr "Lapas"
+
+msgid "printing"
+msgstr "drukā"
+
+msgid "held"
+msgstr "aizturēts"
+
+msgid "failed"
+msgstr "neizdevās"
+
+msgid "queued"
+msgstr "rindā"
+
+msgid "Nothing to print."
+msgstr "Nav ko drukāt."
+
+msgid "More jobs wait after these."
+msgstr "Pēc šiem gaida vēl darbi."
+
+msgid "Cancel job"
+msgstr "Atcelt darbu"
+
+msgid "Retry"
+msgstr "Mēģināt vēlreiz"
+
+msgid "Print queue"
+msgstr "Drukas rinda"
+
+msgid "channels"
+msgstr "kanāli"
+
+msgid "of"
+msgstr "/"
+
+msgid "streams playing"
+msgstr "straumes atskaņo"
+
+msgid "Running: SOUND.PRG mixes the programs' sound."
+msgstr "Darbojas: SOUND.PRG miksē programmu skaņu."
+
+msgid "Not running: the first program that plays sound starts it."
+msgstr "Nedarbojas: to palaiž pirmā programma, kas atskaņo skaņu."
+
+msgid "Output: the headphone jack."
+msgstr "Izvade: austiņu ligzda."
+
+msgid "Output: none (no headphone jack here)."
+msgstr "Izvade: nav (šeit nav austiņu ligzdas)."
+
+# a script opened: shown, edited or run
+msgid "Show"
+msgstr "Rādīt"
+
+msgid "Edit"
+msgstr "Rediģēt"
+
+msgid "Run"
+msgstr "Palaist"
+
+msgid "Previous"
+msgstr "Iepriekšējā"
+
+msgid "Next"
+msgstr "Nākamā"
+
+msgid "Page %d of %d"
+msgstr "Lapa %d no %d"
+
+msgid "A shell script: show it, edit it or run it?"
+msgstr "Čaulas skripts: rādīt, rediģēt vai palaist?"
+
+msgid "A batch file: show it, edit it or run it?"
+msgstr "Pakešfails: rādīt, rediģēt vai palaist?"
+
+msgid "[1][%s is not installed:|it is what runs this script.][ OK ]"
+msgstr "[1][%s nav instalēts:|tas palaiž šo skriptu.][ OK ]"
+
+msgid "[1][Notepad is not|installed.][ OK ]"
+msgstr "[1][Notepad nav|instalēts.][ OK ]"
+
+# installing applications in C:\APPS (2026-10-24)
+msgid "[2][A program goes in a folder of|its own: C:\\APPS\\%.30s.|Install it as an application?][Cancel|Install]"
+msgstr "[2][Programmai jābūt savā mapē:|C:\\APPS\\%.30s.|Instalēt to kā lietotni?][Atcelt|Instalēt]"
+
+msgid "[2][%.30s is installed already.|Replace it?][Cancel|Replace]"
+msgstr "[2][%.30s jau ir instalēta.|Aizstāt to?][Atcelt|Aizstāt]"
+
+msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
+msgstr "[1][C:\\APPS\\%.30s|ir instalēta.][ OK ]"
+
+msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgstr "[1][%.30s nav lietotne:|tā ir pakete NAME.gbx ar|NAME.PRG, mape ar to|vai programma.][ OK ]"
+
+msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"
+msgstr "[2][%.30s ir lietotne.|Instalēt to lietotnēs|vai atvērt, kur tā ir?][Atcelt|Atvērt|Instalēt]"
+
+msgid "[1][%.30s cannot be|an application's name.][ OK ]"
+msgstr "[1][%.30s nevar būt|lietotnes nosaukums.][ OK ]"
+
+msgid "[1][%.30s could not be|installed in C:\\APPS.][ OK ]"
+msgstr "[1][%.30s nevarēja instalēt|mapē C:\\APPS.][ OK ]"
+
+msgid "[3][%.30s is not signed:|nothing says who made it, or|that it is as they made it.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s nav parakstīta:|nekas neliecina, kas to radīja|vai ka tā nav mainīta.|Tomēr instalēt?][Atcelt|Instalēt]"
+
+msgid "[3][%.30s is signed by a key|this computer does not trust.|Install it all the same?][Cancel|Install]"
+msgstr "[3][%.30s ir parakstīta ar|atslēgu, kurai šis dators|neuzticas.|Tomēr instalēt?][Atcelt|Instalēt]"
+
+msgid "[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"
+msgstr "[3][%.30s neatbilst savam|parakstam: tā tika mainīta|pēc parakstīšanas. Tā|netiek instalēta.][ OK ]"
+
+msgid "[1][%.30s needs a later|GemX: %.10s.][ OK ]"
+msgstr "[1][%.30s nepieciešama jaunāka|GemX versija: %.10s.][ OK ]"
+
+# Desk > About: the version and the credits
+msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
+msgstr "[0][GemX ver. π (%s),|revīzija %s||GEM darbvirsma, 64 bitu,|Raspberry Pi 3 datoram][ OK |Pateicības]"
+
+msgid "Credits"
+msgstr "Pateicības"
+
+msgid "Keep in Dock"
+msgstr "Paturēt dokā"
+
+msgid "Remove from Dock"
+msgstr "Noņemt no doka"
+
+msgid "Desktop colour"
+msgstr "Darbvirsmas krāsa"
+
+msgid "Theme's default"
+msgstr "Motīva noklusējums"
+
+msgid "Muted ST green"
+msgstr "Klusināti ST zaļš"
+
+msgid "Slate blue"
+msgstr "Šīferzils"
+
+msgid "Steel grey"
+msgstr "Tērauda pelēks"
+
+msgid "Midnight navy"
+msgstr "Pusnakts zils"
+
+msgid "Classic ST green"
+msgstr "Klasiskais ST zaļš"
+
+msgid "Version %s, revision %s"
+msgstr "Versija %s, revīzija %s"
+
+msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgstr "GEM darbvirsma, 64 bitu, uz NetBSD"
+
+msgid "Remote login (SSH)"
+msgstr "Attālā pieteikšanās (SSH)"
+
+msgid "On"
+msgstr "Ieslēgts"
+
+msgid "Off"
+msgstr "Izslēgts"
+
+# the time zone (Settings, Locale) and File > Compress
+msgid "Time zone"
+msgstr "Laika josla"
+
+msgid "The machine's, for everyone: an admin's password is asked."
+msgstr "Datora, visiem: tiek prasīta administratora parole."
+
+msgid "to change the machine's time zone"
+msgstr "lai mainītu datora laika joslu"
+
+msgid "More…"
+msgstr "Vairāk…"
+
+msgid "Compress"
+msgstr "Saspiest"
+
+msgid "Archive"
+msgstr "Arhīvs"
+
+msgid "[1][Select files or folders|in a window first.][ OK ]"
+msgstr "[1][Vispirms atlasiet failus|vai mapes logā.][ OK ]"
+
+msgid "[1][No archiver (bsdtar)|on this machine.][ OK ]"
+msgstr "[1][Šajā datorā nav|arhivētāja (bsdtar).][ OK ]"
+
+msgid "[1][The archive was not made.][ OK ]"
+msgstr "[1][Arhīvs netika izveidots.][ OK ]"
+
+msgid "Code pages"
+msgstr "Kodu lapas"
+
+msgid "United States"
+msgstr "Amerikas Savienotās Valstis"
+
+msgid "Western Europe"
+msgstr "Rietumeiropa"
+
+msgid "Central Europe"
+msgstr "Centrāleiropa"
+
+msgid "Arabic"
+msgstr "Arābu"
+
+msgid "Text and file names: UTF-8"
+msgstr "Teksts un failu nosaukumi: UTF-8"
+
+msgid "Baltic"
+msgstr "Baltijas"
+
+msgid "South Europe"
+msgstr "Dienvideiropa"
+
+msgid "Cyrillic"
+msgstr "Kirilica"
+
+msgid "Icelandic"
+msgstr "Islandiešu"
+
+msgid "Hebrew"
+msgstr "Ivrits"
+
+msgid "Ukrainian"
+msgstr "Ukraiņu"
+
+msgid "Belarusian"
+msgstr "Baltkrievu"
+
+msgid "Atari ST (no Atari set for this language)"
+msgstr "Atari ST (šai valodai nav Atari rakstzīmju kopas)"

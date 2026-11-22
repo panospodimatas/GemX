@@ -1,0 +1,206 @@
+# GemX -- the aes domain in Welsh: the AES's strings, translated.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cy\n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==2 ? 1 : (n != 8 && n != 11) ? 2 : 3);\n"
+
+msgid "This file was not found."
+msgstr "Ni chafwyd hyd i'r ffeil|hon."
+
+msgid "This folder was not found."
+msgstr "Ni chafwyd hyd i'r ffolder|hon."
+
+msgid "Too many files are open."
+msgstr "Mae gormod o ffeiliau|ar agor."
+
+msgid "The file may not be|written or reached."
+msgstr "Ni ellir ysgrifennu i'r|ffeil na'i chyrraedd."
+
+msgid "There is not enough|memory for this."
+msgstr "Does dim digon o gof|ar gyfer hyn."
+
+msgid "The environment is wrong."
+msgstr "Mae'r amgylchedd yn anghywir."
+
+msgid "This is not a program|this system can run."
+msgstr "Nid yw hon yn rhaglen y gall|y system hon ei rhedeg."
+
+msgid "There is no such drive."
+msgstr "Does dim gyriant o'r fath."
+
+msgid "The current folder|cannot be removed."
+msgstr "Ni ellir tynnu'r ffolder|gyfredol."
+
+msgid "There are no more files."
+msgstr "Does dim rhagor o ffeiliau."
+
+msgid "An error happened|in GEMDOS."
+msgstr "Digwyddodd gwall|yn GEMDOS."
+
+msgid "[1][%s|(GEMDOS error %d)][Cancel]"
+msgstr "[1][%s|(gwall GEMDOS %d)][Diddymu]"
+
+msgid "Cancel"
+msgstr "Diddymu"
+
+msgid "OK"
+msgstr "Iawn"
+
+msgid "Directory:"
+msgstr "Cyfeiriadur:"
+
+msgid "Selection:"
+msgstr "Dewis:"
+
+msgid "Select a file"
+msgstr "Dewis ffeil"
+
+msgid "Font"
+msgstr "Ffont"
+
+msgid "Set"
+msgstr "Gosod"
+
+msgid "Fonts"
+msgstr "Ffontiau"
+
+# the print dialog (pdlg.c, D117)
+msgid "Printer:"
+msgstr "Argraffydd:"
+
+msgid "File:"
+msgstr "Ffeil:"
+
+msgid "Choose..."
+msgstr "Dewis..."
+
+msgid "Pages:"
+msgstr "Tudalennau:"
+
+msgid "All"
+msgstr "Y cyfan"
+
+msgid "From"
+msgstr "O"
+
+msgid "to"
+msgstr "i"
+
+msgid "Copies:"
+msgstr "Copïau:"
+
+msgid "Paper:"
+msgstr "Papur:"
+
+msgid "Orientation:"
+msgstr "Cyfeiriadedd:"
+
+msgid "Portrait"
+msgstr "Portread"
+
+msgid "Landscape"
+msgstr "Tirlun"
+
+msgid "Colour:"
+msgstr "Lliw:"
+
+msgid "Colour"
+msgstr "Lliw"
+
+msgid "Grey"
+msgstr "Llwyd"
+
+msgid "Quality:"
+msgstr "Ansawdd:"
+
+msgid "Sides:"
+msgstr "Ochrau:"
+
+msgid "One side"
+msgstr "Un ochr"
+
+msgid "Both, long edge"
+msgstr "Dwy ochr, ymyl hir"
+
+msgid "Both, short edge"
+msgstr "Dwy ochr, ymyl fer"
+
+msgid "Print"
+msgstr "Argraffu"
+
+msgid "Page setup"
+msgstr "Gosod tudalen"
+
+msgid "PDF file"
+msgstr "Ffeil PDF"
+
+msgid "No printer"
+msgstr "Dim argraffydd"
+
+msgid "Print to a PDF file"
+msgstr "Argraffu i ffeil PDF"
+
+msgid "Calculator"
+msgstr "Cyfrifiannell"
+
+msgid " Calculator "
+msgstr " Cyfrifiannell "
+
+# the console window's menu bar (gem/console/console.c)
+msgid "About %s..."
+msgstr "Ynghylch %s..."
+
+msgid "Console"
+msgstr "Consol"
+
+msgid "File"
+msgstr "Ffeil"
+
+msgid "Exit"
+msgstr "Gadael"
+
+# the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
+
+msgid "Connected to the network"
+msgstr "Wedi cysylltu â'r rhwydwaith"
+
+msgid "Not connected to a network"
+msgstr "Heb gysylltu â rhwydwaith"
+
+msgid "wired"
+msgstr "gwifrog"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "not connected"
+msgstr "heb gysylltu"
+
+msgid "no address"
+msgstr "dim cyfeiriad"
+
+msgid "signal"
+msgstr "signal"
+
+msgid "Gateway:"
+msgstr "Porth:"
+
+msgid "Name servers:"
+msgstr "Gweinyddion enwau:"
+
+msgid "am"
+msgstr "yb"
+
+msgid "pm"
+msgstr "yh"
+
+msgid "Volume"
+msgstr "Lefel sain"
+
+msgid "Mute"
+msgstr "Distewi"
+
+msgid "No sound device"
+msgstr "Dim dyfais sain"

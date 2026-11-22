@@ -6,7 +6,8 @@
  *
  * Text is UTF-8 (D20).  A document can be shown in, and converted to, an eight-bit set as Notepad++ does
  * (the user, 2026-11-22): GemX's PC code pages (D75: 858 Western Europe, 437 the United States, 737 Greek, 866
- * Russian, 852 Central Europe, 857 Turkish, 720 Arabic) and the Atari programs' sets (ST, GR, RU, L2, TR).  The
+ * Russian, 852 Central Europe, 857 Turkish, 720 Arabic, 1125 Ukrainian, 1131 Belarusian, 855 Cyrillic, 775
+ * Baltic, 861 Icelandic, 862 Hebrew, 853 South Europe) and the Atari programs' sets (ST, GR, RU, L2, TR).  The
  * tables are GemX's one copy, gem/lib/vdi/codepages.h.  A file that is not UTF-8 is read in its default set:
  * one in ~/Atari (the Atari C:) the Atari programs' (ATARICP), any other GemX's PC code page (CODEPAGE).
  */
@@ -26,6 +27,9 @@ static const struct {
     { "CP858", 858, NULL, CSR_WESTERN }, { "CP437", 437, NULL, CSR_US }, { "CP737", 737, NULL, CSR_GREEK },
     { "CP866", 866, NULL, CSR_RUSSIAN }, { "CP852", 852, NULL, CSR_CENTRAL }, { "CP857", 857, NULL, CSR_TURKISH },
     { "CP720", 720, NULL, CSR_ARABIC },
+    { "CP1125", 1125, NULL, CSR_UKRAINIAN }, { "CP1131", 1131, NULL, CSR_BELARUSIAN },
+    { "CP855", 855, NULL, CSR_CYRILLIC }, { "CP775", 775, NULL, CSR_BALTIC }, { "CP861", 861, NULL, CSR_ICELANDIC },
+    { "CP862", 862, NULL, CSR_HEBREW }, { "CP853", 853, NULL, CSR_SOUTH },
     { "ATARI-ST", 0, "ST", CSR_NONE }, { "ATARI-GR", 0, "GR", CSR_GREEK }, { "ATARI-RU", 0, "RU", CSR_RUSSIAN },
     { "ATARI-L2", 0, "L2", CSR_LATIN2 }, { "ATARI-TR", 0, "TR", CSR_TURKISH },
 };

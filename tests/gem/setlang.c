@@ -13,6 +13,7 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <aes.h>
 
 int main(int argc, char **argv)
@@ -34,10 +35,11 @@ int main(int argc, char **argv)
         appl_exit();
         return 1;
     }
-    fprintf(f, "# the language and locale chosen in the Desktop (the gate's)\nlanguage = %.2s\nlocale = %.5s\n",
-            argv[1], argv[1]);
+    int ll = (int)strcspn(argv[1], "_");        /* "el" of "el_GR", "hsb" of "hsb_DE" */
+    fprintf(f, "# the language and locale chosen in the Desktop (the gate's)\nlanguage = %.*s\nlocale = %.15s\n",
+            ll < 4 ? ll : 3, argv[1], argv[1]);
     fclose(f);
-    snprintf(lang, sizeof(lang), "%.5s.UTF-8", argv[1]);
+    snprintf(lang, sizeof(lang), "%.15s.UTF-8", argv[1]);
     snprintf(env, sizeof(env), "LANG=%s", lang);
     shel_write(SWM_ENVIRON, ENVIRON_CHANGE, 0, env, NULL);
     setenv("LANG", lang, 1);
