@@ -26,7 +26,18 @@ PROGRAMS = {
     # name: (pkg source, the .po file of a language, the donor label it is itself)
     'gnumeric': ('gnumeric', lambda src, ll: os.path.join(src, 'po', {'no': 'nb'}.get(ll, ll) + '.po'), 'Gnumeric'),
     'abiword': ('abiword', lambda src, ll: abi_po(src, ll), 'AbiWord'),
+    'claws': ('claws', lambda src, ll: region_po(src, ll), 'Claws Mail'),     # (GPL-3+: filled, never a donor)
 }
+MO = {'gnumeric': 'gnumeric-*.mo', 'claws': 'claws-mail.mo'}    # the gettext programs' catalogues (the package's names)
+
+
+def region_po(src, ll):
+    """a .po named by the language or by language and region ("el_GR", "pt_PT"; Norwegian "nb")"""
+    for c in [{'no': 'nb'}.get(ll, ll)] + sorted(os.path.basename(p)[:-3] for p in glob.glob(os.path.join(src, 'po', ll + '_*.po'))):
+        p = os.path.join(src, 'po', c + '.po')
+        if os.path.exists(p):
+            return p
+    return os.path.join(src, 'po', ll + '.po')
 
 
 def abi_po(src, ll):
@@ -38,7 +49,9 @@ def abi_po(src, ll):
         if os.path.exists(p):
             return p
     return os.path.join(src, 'po', ll + '.po')
-TEMPLATE = {'gnumeric': 'de', 'abiword': 'de'}       # the catalogue whose entries (all of them) stand for the program's
+
+
+TEMPLATE = {'gnumeric': 'de', 'abiword': 'de', 'claws': 'de'}   # the catalogue whose entries stand for the program's
 
 
 def langs():
@@ -129,26 +142,30 @@ def read_mo(path):
     return out
 
 
-def gnumeric_mo(pkg_dir, ll, work):
-    """the merged gnumeric-VERSION.mo of language ll in work (None: no additions): (path, the catalogue's name)"""
+def program_mo(prog, pkg_dir, ll, work):
+    """a gettext program's (MO's) merged catalogue of language ll in work, None with no additions: (the file, its
+    place under the locale folder: the package's own folder for the language -- "el_GR" -- or GemX's "ll")"""
     import mkmo
-    add = os.path.join(L10N, 'gnumeric', ll + '.po')
+    add = os.path.join(L10N, prog, ll + '.po')
     if not os.path.exists(add):
         return None
-    names = [os.path.basename(p) for p in glob.glob(os.path.join(pkg_dir, 'usr', 'share', 'locale', '*', 'LC_MESSAGES',
-                                                                   'gnumeric-*.mo')) if 'functions' not in p]
+    loc = os.path.join(pkg_dir, 'usr', 'share', 'locale')
+    names = [os.path.basename(p) for p in glob.glob(os.path.join(loc, '*', 'LC_MESSAGES', MO[prog])) if 'functions' not in p]
     if not names:
         return None
     name = names[0]
-    own = os.path.join(pkg_dir, 'usr', 'share', 'locale', {'no': 'nb'}.get(ll, ll), 'LC_MESSAGES', name)
-    pairs = read_mo(own) if os.path.exists(own) else {'': 'Content-Type: text/plain; charset=UTF-8\nLanguage: %s\n' % ll}
+    dirs = [{'no': 'nb'}.get(ll, ll)] + sorted(os.path.basename(p) for p in glob.glob(os.path.join(loc, ll + '_*')))
+    own_dir = next((d for d in dirs if os.path.exists(os.path.join(loc, d, 'LC_MESSAGES', name))), None)
+    own = os.path.join(loc, own_dir, 'LC_MESSAGES', name) if own_dir else None
+    pairs = read_mo(own) if own else {'': 'Content-Type: text/plain; charset=UTF-8\nLanguage: %s\n' % ll}
     for k, v in mkmo.parse(add).items():
         if k and not pairs.get(k):
             pairs[k] = v
-    out = os.path.join(work, 'gnumeric', ll, name)
+    target = own_dir if own_dir and own_dir.split('_')[0] == ll else ll    # ("nb" is not GemX's: its "no")
+    out = os.path.join(work, prog, target, name)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     mkmo.write(pairs, out)
-    return out, name
+    return out, '%s/LC_MESSAGES/%s' % (target, name)
 
 
 def abiword_po(ll, work):

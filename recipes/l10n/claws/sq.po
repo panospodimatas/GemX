@@ -1,0 +1,21 @@
+# claws in sq: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sq\n"
+
+# from: LibreOffice
+#: src/exphtmldlg.c:639
+msgid "Format"
+msgstr "Formati"
+
+# from: KDE Frameworks
+#: src/plugins/managesieve/sieve_editor.c:81 src/summaryview.c:5825
+msgid "_Filter"
+msgstr "Filtroji"
+
+# from: Xfce thunar
+#: src/prefs_other.c:435
+msgid "Current"
+msgstr "E tanishme"

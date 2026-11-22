@@ -1,0 +1,71 @@
+# claws in da: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: da\n"
+
+# from: Geany
+#: src/foldersel.c:349
+msgid "Don't save"
+msgstr "Gem ikke"
+
+# from: LibreOffice
+#: src/grouplistdialog.c:359
+msgid "read-only"
+msgstr "skrivebeskyttet"
+
+# from: GNOME Shell
+#: src/mimeview.c:1857
+msgid "Ignore"
+msgstr "Ignorér"
+
+# from: GLib
+#: src/plugins/bogofilter/bogofilter_gtk.c:181
+#: src/plugins/bsfilter/bsfilter_gtk.c:162
+#: src/plugins/spamassassin/spamassassin_gtk.c:381 src/prefs_account.c:1720
+#: src/prefs_compose_writing.c:207
+msgid "KiB"
+msgstr "KiB"
+
+# from: LibreOffice
+#: src/prefs_account.c:4167
+msgctxt "Preferences menu item"
+msgid "Send"
+msgstr "Send"
+
+# from: Xfce thunar
+#: src/prefs_other.c:435
+msgid "Current"
+msgstr "Nuværende"
+
+# from: Geany
+#: src/summaryview.c:2884
+msgctxt "Column Header"
+msgid "_Mark"
+msgstr "Mærk"
+
+# from: GTK 3
+#: src/textview.c:2715
+msgid "Zoom _In"
+msgstr "Zoom ind"
+
+# from: GTK 3
+#: src/textview.c:2724
+msgid "Zoom _Out"
+msgstr "Zoom ud"
+
+# from: GTK 3
+#: src/textview.c:3103
+msgid "Co_py URL"
+msgstr "Kopiér URL"
+
+# from: GTK 3
+#: src/uri_opener.c:70
+msgid "C_opy URL"
+msgstr "Kopiér URL"
+
+# from: Gnumeric
+#: src/wizard.c:1201 src/wizard.c:1646
+msgid "File:"
+msgstr "Fil:"

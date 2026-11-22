@@ -1,0 +1,32 @@
+# claws in hu: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+# from: Geany
+#: src/foldersel.c:349
+msgid "Don't save"
+msgstr "Ne mentse"
+
+# from: Geany
+#: src/mainwindow.c:702
+msgid "_Mark"
+msgstr "Kijelölés"
+
+# from: GTK 3
+#: src/prefs_account.c:1657 src/prefs_account.c:2287
+msgid "Select"
+msgstr "Kiválasztás"
+
+# from: LibreOffice
+#: src/prefs_account.c:4167
+msgctxt "Preferences menu item"
+msgid "Send"
+msgstr "Küldés"
+
+# from: GTK 3
+#: src/uri_opener.c:70
+msgid "C_opy URL"
+msgstr "URL másolása"

@@ -1,0 +1,3189 @@
+# claws in eu: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: eu\n"
+
+# from: GTK 3
+#: src/account.c:780 src/addressbook.c:1153 src/foldersel.c:347
+#: src/plugins/managesieve/sieve_manager.c:754
+msgid "_New"
+msgstr "Berria"
+
+# from: GTK 3
+#: src/account.c:788 src/addrduplicates.c:391 src/addressbook.c:399
+#: src/addressbook.c:429 src/addressbook.c:454 src/addressbook.c:471
+#: src/addressbook.c:1147 src/compose.c:615 src/gtk/quicksearch.c:941
+#: src/mainwindow.c:517 src/messageview.c:213
+#: src/plugins/fancy/fancy_prefs.c:290
+#: src/plugins/managesieve/sieve_editor.c:82
+#: src/plugins/managesieve/sieve_manager.c:760 src/prefs_account.c:2039
+#: src/prefs_account.c:2546 src/prefs_message.c:151 src/prefs_summaries.c:427
+#: src/prefs_summaries.c:521
+msgid "_Edit"
+msgstr "Editatu"
+
+# from: GTK 3
+#: src/account.c:796 src/addrcustomattr.c:162 src/addrcustomattr.c:188
+#: src/addrcustomattr.c:493 src/addrduplicates.c:395 src/addrduplicates.c:791
+#: src/addressbook.c:1476 src/addressbook.c:1484 src/addressbook.c:2962
+#: src/addressbook.c:2990 src/addressbook.c:2997 src/editaddress.c:1325
+#: src/editaddress.c:1553 src/editaddress_other_attributes_ldap.c:431
+#: src/edittags.c:234 src/edittags.c:270 src/edittags.c:584 src/mh_gtk.c:207
+#: src/plugins/managesieve/sieve_manager.c:766 src/prefs_actions.c:724
+#: src/prefs_actions.c:746 src/prefs_customheader.c:255
+#: src/prefs_filtering.c:472 src/prefs_filtering.c:1196
+#: src/prefs_filtering.c:1216 src/prefs_template.c:315 src/prefs_template.c:898
+#: src/prefs_template.c:911 src/prefs_toolbar.c:1010 src/ssl_manager.c:209
+#: src/ssl_manager.c:451
+msgid "D_elete"
+msgstr "Ezabatu"
+
+# from: GTK 3
+#: src/account.c:804 src/addressbook.c:426 src/addressbook.c:462
+#: src/addressbook.c:478 src/compose.c:644 src/mainwindow.c:551
+#: src/messageview.c:229 src/plugins/managesieve/sieve_editor.c:96
+msgid "_Copy"
+msgstr "Kopiatu"
+
+# from: GTK 3
+#: src/account.c:812 src/editaddress.c:1324 src/gtk/foldersort.c:318
+#: src/prefs_actions.c:401 src/prefs_customheader.c:288
+#: src/prefs_display_header.c:390 src/prefs_filtering_action.c:620
+#: src/prefs_filtering.c:538 src/prefs_folder_column.c:316
+#: src/prefs_matcher.c:831 src/prefs_summary_column.c:330
+#: src/prefs_summary_open.c:294 src/prefs_template.c:373
+#: src/prefs_toolbar.c:1058
+msgid "_Down"
+msgstr "Behera"
+
+# from: GTK 3
+#: src/account.c:820 src/editaddress.c:1323 src/gtk/foldersort.c:312
+#: src/prefs_actions.c:393 src/prefs_customheader.c:282
+#: src/prefs_display_header.c:384 src/prefs_filtering_action.c:615
+#: src/prefs_filtering.c:530 src/prefs_folder_column.c:312
+#: src/prefs_matcher.c:826 src/prefs_summary_column.c:326
+#: src/prefs_summary_open.c:288 src/prefs_template.c:365
+#: src/prefs_toolbar.c:1054
+msgid "_Up"
+msgstr "Gora"
+
+# from: GTK 3
+#: src/account.c:840 src/action.c:1409 src/addrduplicates.c:399
+#: src/addrduplicates.c:841 src/addressadd.c:599 src/addressbook.c:420
+#: src/addressbook.c:1430 src/addressbook.c:3265 src/addressbook.c:3317
+#: src/addressbook.c:4186 src/addressbook.c:4191 src/addressbook.c:4307
+#: src/addrindex.c:1837 src/alertpanel.c:139 src/alertpanel.c:203
+#: src/browseldap.c:301 src/compose.c:636 src/compose.c:10989
+#: src/edittags.c:589 src/exphtmldlg.c:193 src/exphtmldlg.c:295
+#: src/expldifdlg.c:323 src/gtk/about.c:931 src/gtk/icon_legend.c:184
+#: src/gtk/pluginwindow.c:391 src/gtk/prefswindow.c:512
+#: src/gtk/sslcertwindow.c:374 src/importldif.c:438 src/inc.c:844
+#: src/message_search.c:238 src/message_search.c:320 src/messageview.c:226
+#: src/mimeview.c:1873 src/mimeview.c:1890
+#: src/plugins/managesieve/sieve_editor.c:88
+#: src/plugins/managesieve/sieve_editor.c:632
+#: src/plugins/managesieve/sieve_manager.c:786
+#: src/plugins/pdf_viewer/poppler_viewer.c:1234
+#: src/plugins/pgpcore/sgpgme.c:1000 src/prefs_actions.c:915
+#: src/prefs_actions.c:920 src/prefs_actions.c:946 src/prefs_actions.c:1314
+#: src/prefs_filtering.c:1469 src/prefs_filtering.c:1493
+#: src/prefs_filtering.c:1516 src/prefs_matcher.c:2167 src/prefs_template.c:566
+#: src/prefs_template.c:591 src/prefs_template.c:596 src/prefs_themes.c:696
+#: src/ssl_manager.c:218 src/summary_search.c:495 src/summary_search.c:785
+msgid "_Close"
+msgstr "Itxi"
+
+# from: GTK 3
+#: src/account.c:1141 src/addrcustomattr.c:162 src/addrcustomattr.c:188
+#: src/addrcustomattr.c:496 src/addrduplicates.c:147 src/addrduplicates.c:791
+#: src/addressadd.c:299 src/addressbook.c:1476 src/addressbook.c:1484
+#: src/addressbook.c:2962 src/addressbook.c:2975 src/addressbook.c:2989
+#: src/addressbook.c:2996 src/addressbook_foldersel.c:210 src/addrgather.c:554
+#: src/compose.c:3712 src/compose.c:3844 src/compose.c:5152 src/compose.c:5189
+#: src/compose.c:5226 src/compose.c:5269 src/compose.c:5833 src/compose.c:6131
+#: src/compose.c:9563 src/compose.c:10768 src/compose.c:10773
+#: src/compose.c:10847 src/compose.c:11884 src/compose.c:12401
+#: src/editaddress.c:172 src/editaddress.c:815 src/editbook.c:196
+#: src/editgroup.c:405 src/editjpilot.c:305 src/editldap_basedn.c:238
+#: src/editldap.c:362 src/edittags.c:234 src/edittags.c:270 src/editvcard.c:203
+#: src/exphtmldlg.c:608 src/exphtmldlg.c:683 src/expldifdlg.c:673
+#: src/expldifdlg.c:749 src/export.c:174 src/foldersel.c:349
+#: src/folderview.c:2505 src/folderview.c:2563 src/grouplistdialog.c:241
+#: src/gtk/foldersort.c:244 src/gtk/gtkaspell.c:1504 src/gtk/inputdialog.c:376
+#: src/gtk/prefswindow.c:507 src/gtk/progressdialog.c:93 src/imap.c:1243
+#: src/imap_gtk.c:369 src/imap_gtk.c:519 src/imap_gtk.c:579 src/import.c:177
+#: src/importldif.c:925 src/importldif.c:991 src/importmutt.c:250
+#: src/importpine.c:249 src/inc.c:893 src/main.c:2197 src/mainwindow.c:3998
+#: src/mbox.c:549 src/messageview.c:2080 src/messageview.c:2091
+#: src/mh_gtk.c:207 src/mh_gtk.c:376 src/mimeview.c:1857 src/mimeview.c:2298
+#: src/news.c:407 src/news_gtk.c:252 src/password_gtk.c:215
+#: src/plugins/archive/archiver_gtk.c:117
+#: src/plugins/archive/archiver_gtk.c:575
+#: src/plugins/archive/archiver_gtk.c:622
+#: src/plugins/archive/archiver_gtk.c:945
+#: src/plugins/archive/archiver_gtk.c:1042
+#: src/plugins/att_remover/att_remover.c:383
+#: src/plugins/att_remover/att_remover.c:425
+#: src/plugins/attachwarner/attachwarner.c:218
+#: src/plugins/clamd/clamav_plugin_gtk.c:92
+#: src/plugins/keyword_warner/keyword_warner.c:196
+#: src/plugins/mailmbox/plugin_gtk.c:302 src/plugins/mailmbox/plugin_gtk.c:336
+#: src/plugins/managesieve/sieve_editor.c:336
+#: src/plugins/managesieve/sieve_editor.c:435
+#: src/plugins/managesieve/sieve_editor.c:632
+#: src/plugins/managesieve/sieve_manager.c:330
+#: src/plugins/notification/notification_foldercheck.c:585
+#: src/plugins/notification/notification_trayicon.c:550
+#: src/plugins/pgpcore/passphrase.c:122 src/plugins/pgpcore/select-keys.c:500
+#: src/plugins/rssyl/rssyl_cb_menu.c:189 src/plugins/rssyl/rssyl_cb_menu.c:356
+#: src/plugins/rssyl/rssyl_feed_props.c:477
+#: src/plugins/rssyl/rssyl_subscribe_gtk.c:46
+#: src/plugins/vcalendar/vcalendar.c:122 src/plugins/vcalendar/vcalendar.c:1063
+#: src/plugins/vcalendar/vcal_folder.c:2028
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:933 src/prefs_actions.c:219
+#: src/prefs_actions.c:724 src/prefs_actions.c:746 src/prefs_customheader.c:176
+#: src/prefs_customheader.c:695 src/prefs_display_header.c:245
+#: src/prefs_filtering_action.c:392 src/prefs_filtering.c:351
+#: src/prefs_filtering.c:1196 src/prefs_filtering.c:1216
+#: src/prefs_folder_column.c:341 src/prefs_folder_item.c:1811
+#: src/prefs_matcher.c:572 src/prefs_summaries.c:321
+#: src/prefs_summary_column.c:355 src/prefs_summary_open.c:180
+#: src/prefs_template.c:398 src/prefs_template.c:898 src/prefs_template.c:911
+#: src/prefs_themes.c:577 src/send_message.c:300 src/ssl_manager.c:451
+#: src/summaryview.c:1334 src/summaryview.c:4561 src/summaryview.c:5030
+#: src/summaryview.c:5086 src/summaryview.c:5825 src/textview.c:3114
+#: src/toolbar.c:3107 src/wizard.c:1833
+msgid "_Cancel"
+msgstr "Utzi"
+
+# from: GTK 3
+#: src/account.c:1141 src/addrcustomattr.c:218 src/addressbook.c:430
+#: src/addressbook.c:455 src/addressbook.c:472 src/addressbook.c:1150
+#: src/edittags.c:297 src/imap_gtk.c:369
+#: src/plugins/archive/archiver_gtk.c:1309
+#: src/plugins/att_remover/att_remover.c:425
+#: src/plugins/mailmbox/plugin_gtk.c:336
+#: src/plugins/managesieve/sieve_manager.c:330
+#: src/plugins/rssyl/rssyl_cb_menu.c:189
+#: src/plugins/vcalendar/vcal_folder.c:2028 src/prefs_actions.c:1105
+#: src/prefs_customheader.c:695 src/prefs_display_header.c:327
+#: src/prefs_filtering.c:1689 src/prefs_template.c:1104 src/summaryview.c:4561
+msgid "_Delete"
+msgstr "Ezabatu"
+
+# from: LibreOffice
+#: src/account.c:1614
+msgctxt "Accounts List Get Column Name"
+msgid "G"
+msgstr "G"
+
+# from: GTK 3
+#: src/account.c:1627 src/addrduplicates.c:470 src/addressadd.c:220
+#: src/addressbook.c:126 src/compose.c:7511 src/editaddress.c:1478
+#: src/editaddress.c:1500 src/editaddress.c:1519
+#: src/editaddress_other_attributes_ldap.c:369
+#: src/editaddress_other_attributes_ldap.c:389 src/editbook.c:168
+#: src/editgroup.c:286 src/editjpilot.c:255 src/editldap.c:426
+#: src/editvcard.c:171 src/importmutt.c:221 src/importpine.c:220
+#: src/mimeview.c:311 src/plugins/managesieve/sieve_manager.c:470
+#: src/plugins/pdf_viewer/poppler_viewer.c:1866
+#: src/plugins/pgpcore/select-keys.c:466 src/prefs_filtering.c:384
+#: src/prefs_filtering.c:1861 src/prefs_summaries.c:544 src/prefs_template.c:77
+#: src/prefs_themes.c:1071
+msgid "Name"
+msgstr "Izena"
+
+# from: Gnumeric
+#: src/action.c:1003 src/compose.c:5302 src/compose.c:5307 src/compose.c:9728
+#: src/compose.c:9771 src/ldaputil.c:334
+#: src/plugins/bogofilter/bogofilter.c:861
+#: src/plugins/tnef_parse/tnef_parse.c:76
+#: src/plugins/vcalendar/vcal_folder.c:1821
+#: src/plugins/vcalendar/vcal_folder.c:1825
+#: src/plugins/vcalendar/vcal_folder.c:1843
+#: src/plugins/vcalendar/vcal_folder.c:1846 src/privacy.c:64
+msgid "Unknown error"
+msgstr "Errore ezezaguna"
+
+# from: GNOME Settings
+#: src/action.c:1224 src/action.c:1398
+msgid "Completed"
+msgstr "Osatuta"
+
+# from: GTK 3
+#: src/action.c:1372
+msgid "_Execute"
+msgstr "Exekutatu"
+
+# from: GTK 3
+#: src/action.c:1407 src/message_search.c:244 src/summary_search.c:501
+msgid "_Stop"
+msgstr "Gelditu"
+
+# from: Geany
+#: src/addr_compl.c:698 src/addressbook.c:5016
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:323
+msgid "Group"
+msgstr "Taldea"
+
+# from: GTK 3
+#: src/addrcustomattr.c:199 src/compose.c:9846 src/exphtmldlg.c:181
+#: src/expldifdlg.c:191 src/expldifdlg.c:247 src/file_checker.c:83
+#: src/file_checker.c:107 src/folderview.c:887 src/folderview.c:1115
+#: src/folderview.c:2551 src/folderview.c:2673 src/inc.c:1676 src/main.c:405
+#: src/mainwindow.c:2864 src/mainwindow.c:2869 src/mainwindow.c:4201
+#: src/message_search.c:335 src/mimeview.c:1826
+#: src/plugins/libravatar/libravatar_prefs.c:179
+#: src/plugins/pgpcore/pgp_viewer.c:181 src/plugins/pgpcore/select-keys.c:710
+#: src/plugins/pgpcore/sgpgme.c:1084 src/plugins/pgpcore/sgpgme.c:1207
+#: src/plugins/vcalendar/vcalendar.c:966 src/prefs_migration.c:62
+#: src/prefs_themes.c:508 src/prefs_themes.c:564 src/summary_search.c:797
+#: src/summaryview.c:1334 src/summaryview.c:1943 src/summaryview.c:1991
+#: src/summaryview.c:2028 src/summaryview.c:2076 src/summaryview.c:2110
+#: src/summaryview.c:2144 src/summaryview.c:2178 src/summaryview.c:2208
+#: src/summaryview.c:4275 src/summaryview.c:4321 src/summaryview.c:6092
+#: src/toolbar.c:3087
+msgid "_No"
+msgstr "Ez"
+
+# from: GTK 3
+#: src/addrcustomattr.c:199 src/compose.c:9846 src/compose.c:12401
+#: src/exphtmldlg.c:181 src/expldifdlg.c:191 src/expldifdlg.c:247
+#: src/file_checker.c:83 src/file_checker.c:107 src/folderview.c:887
+#: src/folderview.c:1115 src/folderview.c:2551 src/folderview.c:2673
+#: src/inc.c:1676 src/main.c:405 src/mainwindow.c:2864 src/mainwindow.c:2869
+#: src/message_search.c:335 src/mimeview.c:1827
+#: src/plugins/libravatar/libravatar_prefs.c:179
+#: src/plugins/pgpcore/select-keys.c:710 src/plugins/pgpcore/sgpgme.c:1084
+#: src/plugins/pgpcore/sgpgme.c:1207 src/plugins/vcalendar/vcalendar.c:123
+#: src/plugins/vcalendar/vcalendar.c:966 src/prefs_migration.c:62
+#: src/prefs_themes.c:508 src/prefs_themes.c:564 src/summary_search.c:797
+#: src/summaryview.c:1334 src/summaryview.c:1943 src/summaryview.c:1991
+#: src/summaryview.c:2028 src/summaryview.c:2076 src/summaryview.c:2110
+#: src/summaryview.c:2144 src/summaryview.c:2178 src/summaryview.c:2208
+#: src/summaryview.c:4275 src/summaryview.c:4321 src/summaryview.c:5086
+#: src/summaryview.c:6092 src/toolbar.c:3087
+msgid "_Yes"
+msgstr "Bai"
+
+# from: LibreOffice
+#: src/addrcustomattr.c:219 src/edittags.c:298 src/prefs_actions.c:1106
+#: src/prefs_filtering.c:1690 src/prefs_template.c:1105
+msgid "Delete _all"
+msgstr "Ezabatu dena"
+
+# from: GTK 3
+#: src/addrcustomattr.c:490 src/editaddress.c:1327 src/editaddress.c:1559
+#: src/editaddress_other_attributes_ldap.c:437 src/editgroup.c:344
+#: src/edittags.c:579 src/prefs_actions.c:320 src/prefs_customheader.c:248
+#: src/prefs_display_header.c:320 src/prefs_display_header.c:371
+#: src/prefs_filtering_action.c:580 src/prefs_filtering.c:455
+#: src/prefs_folder_column.c:271 src/prefs_matcher.c:791
+#: src/prefs_summary_column.c:285 src/prefs_summary_open.c:240
+#: src/prefs_template.c:298 src/prefs_toolbar.c:998
+msgid "_Add"
+msgstr "Gehitu"
+
+# from: GTK 3
+#: src/addrcustomattr.c:497 src/addressadd.c:300
+#: src/addressbook_foldersel.c:211 src/addrgather.c:555 src/alertpanel.c:385
+#: src/compose.c:9564 src/editaddress.c:172 src/editaddress.c:816
+#: src/editbook.c:197 src/editgroup.c:406 src/editjpilot.c:306
+#: src/editldap_basedn.c:239 src/editldap.c:363 src/editvcard.c:204
+#: src/export.c:175 src/foldersel.c:350 src/grouplistdialog.c:243
+#: src/gtk/foldersort.c:245 src/gtk/gtkaspell.c:1506 src/gtk/inputdialog.c:378
+#: src/gtk/prefswindow.c:508 src/import.c:178 src/importmutt.c:251
+#: src/importpine.c:250 src/main.c:2197 src/password_gtk.c:217
+#: src/plugins/archive/archiver_gtk.c:575
+#: src/plugins/archive/archiver_gtk.c:622
+#: src/plugins/archive/archiver_gtk.c:749
+#: src/plugins/archive/archiver_gtk.c:1044
+#: src/plugins/att_remover/att_remover.c:384
+#: src/plugins/managesieve/sieve_editor.c:633
+#: src/plugins/notification/notification_foldercheck.c:586
+#: src/plugins/notification/notification_trayicon.c:550
+#: src/plugins/pgpcore/passphrase.c:123
+#: src/plugins/rssyl/rssyl_feed_props.c:483
+#: src/plugins/rssyl/rssyl_subscribe_gtk.c:47
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1804
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1928 src/prefs_actions.c:220
+#: src/prefs_customheader.c:177 src/prefs_display_header.c:246
+#: src/prefs_filtering_action.c:393 src/prefs_filtering.c:352
+#: src/prefs_folder_column.c:342 src/prefs_matcher.c:573
+#: src/prefs_summaries.c:322 src/prefs_summary_column.c:356
+#: src/prefs_summary_open.c:181 src/prefs_template.c:399
+msgid "_OK"
+msgstr "Ados"
+
+# from: GTK 3
+#: src/addrduplicates.c:147 src/addressbook.c:1158 src/compose.c:671
+#: src/messageview.c:232 src/plugins/managesieve/sieve_editor.c:102
+msgid "_Find"
+msgstr "Aurkitu"
+
+# from: GTK 3
+#: src/addrduplicates.c:442 src/addressadd.c:233
+#: src/plugins/pgpcore/select-keys.c:472 src/prefs_summaries.c:545
+#: src/toolbar.c:539
+msgid "Address"
+msgstr "Helbidea"
+
+# from: Firefox
+#: src/addrduplicates.c:839
+msgid "Delete address"
+msgstr "Ezabatu helbidea"
+
+# from: LibreOffice
+#: src/addressbook.c:398
+msgid "_Book"
+msgstr "Liburua"
+
+# from: GTK 3
+#: src/addressbook.c:400 src/compose.c:620 src/mainwindow.c:520
+#: src/messageview.c:216
+msgid "_Tools"
+msgstr "Tresnak"
+
+# from: KDE KIO
+#: src/addressbook.c:404 src/addressbook.c:458
+msgid "New _Folder"
+msgstr "Karpeta berria"
+
+# from: GTK 3
+#: src/addressbook.c:419 src/compose.c:632 src/editaddress.c:1326
+#: src/editaddress.c:1556 src/editaddress_other_attributes_ldap.c:434
+#: src/plugins/managesieve/sieve_editor.c:85
+#: src/plugins/managesieve/sieve_editor.c:435
+#: src/plugins/managesieve/sieve_editor.c:634 src/wizard.c:1832
+msgid "_Save"
+msgstr "Gorde"
+
+# from: GTK 3
+#: src/addressbook.c:423 src/addressbook.c:469 src/messageview.c:230
+msgid "_Select all"
+msgstr "Hautatu dena"
+
+# from: GTK 3
+#: src/addressbook.c:425 src/addressbook.c:461 src/addressbook.c:477
+msgid "C_ut"
+msgstr "Moztu"
+
+# from: GTK 3
+#: src/addressbook.c:427 src/addressbook.c:463 src/addressbook.c:479
+#: src/compose.c:645 src/plugins/managesieve/sieve_editor.c:97
+msgid "_Paste"
+msgstr "Itsatsi"
+
+# from: Gnumeric
+#: src/addressbook.c:436 src/addressbook.c:485
+msgid "_Merge"
+msgstr "Batu"
+
+# from: GTK 3
+#: src/addressbook.c:497 src/crash.c:460 src/crash.c:479 src/importldif.c:114
+#: src/plugins/pgpcore/select-keys.c:249 src/plugins/pgpcore/sgpgme.c:330
+#: src/plugins/pgpcore/sgpgme.c:358 src/plugins/vcalendar/day-view.c:405
+#: src/plugins/vcalendar/month-view.c:423 src/prefs_themes.c:896
+#: src/prefs_themes.c:928 src/prefs_themes.c:929
+msgid "Unknown"
+msgstr "Ezezaguna"
+
+# from: KDE Frameworks
+#: src/addressbook.c:504 src/addressbook.c:523 src/importldif.c:121
+msgid "Success"
+msgstr "Arrakasta"
+
+# from: Debian apt
+#: src/addressbook.c:512 src/importldif.c:129
+msgid "Error writing to file"
+msgstr "Errorea fitxategian idaztean"
+
+# from: GTK 3
+#: src/addressbook.c:1101 src/editldap.c:777
+msgid "Search"
+msgstr "Bilatu"
+
+# from: GTK 3
+#: src/addressbook.c:2961 src/addressbook.c:2989 src/addressbook.c:2996
+#: src/plugins/archive/archiver_prefs.c:430 src/prefs_filtering_action.c:171
+#: src/toolbar.c:506
+msgid "Delete"
+msgstr "Ezabatu"
+
+# from: Geany
+#: src/addressbook.c:4968 src/prefs_send.c:220
+msgid "Interface"
+msgstr "Interfazea"
+
+# from: Xfce exo
+#: src/addressbook.c:5028 src/exporthtml.c:874 src/folderview.c:365
+#: src/folderview.c:453 src/prefs_account.c:3487 src/prefs_folder_column.c:77
+msgid "Folder"
+msgstr "Karpeta"
+
+# from: GTK 3
+#: src/addrgather.c:585 src/exphtmldlg.c:640 src/expldifdlg.c:705
+#: src/importldif.c:967
+msgid "Finish"
+msgstr "Amaituta"
+
+# from: GTK 3
+#: src/alertpanel.c:167 src/compose.c:5865 src/compose.c:6443
+#: src/compose.c:12401 src/file_checker.c:83 src/file_checker.c:107
+#: src/messageview.c:861 src/mimeview.c:1890 src/plugins/pgpcore/sgpgme.c:996
+#: src/plugins/vcalendar/vcalendar.c:122 src/summaryview.c:5086
+msgid "Warning"
+msgstr "Abisua"
+
+# from: GTK 3
+#: src/alertpanel.c:180 src/alertpanel.c:203 src/compose.c:5833 src/inc.c:734
+#: src/plugins/pgpcore/sgpgme.c:342 src/plugins/pgpcore/sgpgme.c:497
+msgid "Error"
+msgstr "Errorea"
+
+# from: KDE Dolphin
+#: src/common/plugin.c:70
+msgid "Nothing"
+msgstr "Ezer ez"
+
+# from: Debian apt
+#: src/common/ssl_certificate.c:635
+msgid "Internal error"
+msgstr "Barne errorea"
+
+# from: GLib
+#: src/common/utils.c:4104
+msgctxt "Complete day name for use by strftime"
+msgid "Sunday"
+msgstr "Igandea"
+
+# from: GLib
+#: src/common/utils.c:4105
+msgctxt "Complete day name for use by strftime"
+msgid "Monday"
+msgstr "Astelehena"
+
+# from: GLib
+#: src/common/utils.c:4106
+msgctxt "Complete day name for use by strftime"
+msgid "Tuesday"
+msgstr "Asteartea"
+
+# from: GLib
+#: src/common/utils.c:4107
+msgctxt "Complete day name for use by strftime"
+msgid "Wednesday"
+msgstr "Asteazkena"
+
+# from: GLib
+#: src/common/utils.c:4108
+msgctxt "Complete day name for use by strftime"
+msgid "Thursday"
+msgstr "Osteguna"
+
+# from: GLib
+#: src/common/utils.c:4109
+msgctxt "Complete day name for use by strftime"
+msgid "Friday"
+msgstr "Ostirala"
+
+# from: GLib
+#: src/common/utils.c:4110
+msgctxt "Complete day name for use by strftime"
+msgid "Saturday"
+msgstr "Larunbata"
+
+# from: GLib
+#: src/common/utils.c:4112
+msgctxt "Complete month name for use by strftime"
+msgid "January"
+msgstr "Urtarrila"
+
+# from: GLib
+#: src/common/utils.c:4113
+msgctxt "Complete month name for use by strftime"
+msgid "February"
+msgstr "Otsaila"
+
+# from: GLib
+#: src/common/utils.c:4114
+msgctxt "Complete month name for use by strftime"
+msgid "March"
+msgstr "Martxoa"
+
+# from: GLib
+#: src/common/utils.c:4115
+msgctxt "Complete month name for use by strftime"
+msgid "April"
+msgstr "Apirila"
+
+# from: GLib
+#: src/common/utils.c:4116
+msgctxt "Complete month name for use by strftime"
+msgid "May"
+msgstr "Maiatza"
+
+# from: GLib
+#: src/common/utils.c:4117
+msgctxt "Complete month name for use by strftime"
+msgid "June"
+msgstr "Ekaina"
+
+# from: GLib
+#: src/common/utils.c:4118
+msgctxt "Complete month name for use by strftime"
+msgid "July"
+msgstr "Uztaila"
+
+# from: GLib
+#: src/common/utils.c:4119
+msgctxt "Complete month name for use by strftime"
+msgid "August"
+msgstr "Abuztua"
+
+# from: GLib
+#: src/common/utils.c:4120
+msgctxt "Complete month name for use by strftime"
+msgid "September"
+msgstr "Iraila"
+
+# from: GLib
+#: src/common/utils.c:4121
+msgctxt "Complete month name for use by strftime"
+msgid "October"
+msgstr "Urria"
+
+# from: GLib
+#: src/common/utils.c:4122
+msgctxt "Complete month name for use by strftime"
+msgid "November"
+msgstr "Azaroa"
+
+# from: GLib
+#: src/common/utils.c:4123
+msgctxt "Complete month name for use by strftime"
+msgid "December"
+msgstr "Abendua"
+
+# from: GLib
+#: src/common/utils.c:4125
+msgctxt "Abbr. day name for use by strftime"
+msgid "Sun"
+msgstr "Ig."
+
+# from: GLib
+#: src/common/utils.c:4126
+msgctxt "Abbr. day name for use by strftime"
+msgid "Mon"
+msgstr "Al."
+
+# from: GLib
+#: src/common/utils.c:4127
+msgctxt "Abbr. day name for use by strftime"
+msgid "Tue"
+msgstr "Ar."
+
+# from: GLib
+#: src/common/utils.c:4128
+msgctxt "Abbr. day name for use by strftime"
+msgid "Wed"
+msgstr "Az."
+
+# from: GLib
+#: src/common/utils.c:4129
+msgctxt "Abbr. day name for use by strftime"
+msgid "Thu"
+msgstr "Og."
+
+# from: GLib
+#: src/common/utils.c:4130
+msgctxt "Abbr. day name for use by strftime"
+msgid "Fri"
+msgstr "Or."
+
+# from: GLib
+#: src/common/utils.c:4131
+msgctxt "Abbr. day name for use by strftime"
+msgid "Sat"
+msgstr "Lr."
+
+# from: GLib
+#: src/common/utils.c:4133
+msgctxt "Abbr. month name for use by strftime"
+msgid "Jan"
+msgstr "Urt."
+
+# from: GLib
+#: src/common/utils.c:4134
+msgctxt "Abbr. month name for use by strftime"
+msgid "Feb"
+msgstr "Ots."
+
+# from: GLib
+#: src/common/utils.c:4135
+msgctxt "Abbr. month name for use by strftime"
+msgid "Mar"
+msgstr "Mar."
+
+# from: GLib
+#: src/common/utils.c:4136
+msgctxt "Abbr. month name for use by strftime"
+msgid "Apr"
+msgstr "Apr."
+
+# from: GLib
+#: src/common/utils.c:4137
+msgctxt "Abbr. month name for use by strftime"
+msgid "May"
+msgstr "Maiatza"
+
+# from: GLib
+#: src/common/utils.c:4138
+msgctxt "Abbr. month name for use by strftime"
+msgid "Jun"
+msgstr "Eka."
+
+# from: GLib
+#: src/common/utils.c:4139
+msgctxt "Abbr. month name for use by strftime"
+msgid "Jul"
+msgstr "Uzt."
+
+# from: GLib
+#: src/common/utils.c:4140
+msgctxt "Abbr. month name for use by strftime"
+msgid "Aug"
+msgstr "Abu."
+
+# from: GLib
+#: src/common/utils.c:4141
+msgctxt "Abbr. month name for use by strftime"
+msgid "Sep"
+msgstr "Ira."
+
+# from: GLib
+#: src/common/utils.c:4142
+msgctxt "Abbr. month name for use by strftime"
+msgid "Oct"
+msgstr "Urr."
+
+# from: GLib
+#: src/common/utils.c:4143
+msgctxt "Abbr. month name for use by strftime"
+msgid "Nov"
+msgstr "Aza."
+
+# from: GLib
+#: src/common/utils.c:4144
+msgctxt "Abbr. month name for use by strftime"
+msgid "Dec"
+msgstr "Abe."
+
+# from: GLib
+#: src/common/utils.c:4155
+msgctxt "For use by strftime (morning)"
+msgid "AM"
+msgstr "AM"
+
+# from: GLib
+#: src/common/utils.c:4156
+msgctxt "For use by strftime (afternoon)"
+msgid "PM"
+msgstr "PM"
+
+# from: Gnumeric
+#: src/compose.c:602
+msgid "_Add..."
+msgstr "Gehitu…"
+
+# from: GTK 3
+#: src/compose.c:603 src/editgroup.c:373 src/mh_gtk.c:376
+#: src/plugins/mailmbox/plugin_gtk.c:302 src/plugins/rssyl/rssyl_cb_menu.c:356
+#: src/prefs_actions.c:336 src/prefs_display_header.c:377
+#: src/prefs_filtering_action.c:591 src/prefs_folder_column.c:278
+#: src/prefs_matcher.c:802 src/prefs_summary_column.c:292
+#: src/prefs_summary_open.c:246 src/prefs_themes.c:1179
+msgid "_Remove"
+msgstr "Kendu"
+
+# from: Xfce thunar
+#: src/compose.c:605 src/folderview.c:258
+msgid "_Properties..."
+msgstr "Propietateak..."
+
+# from: LibreOffice
+#: src/compose.c:617
+msgid "_Spelling"
+msgstr "Ortografia"
+
+# from: Geany
+#: src/compose.c:619 src/compose.c:686
+msgid "_Options"
+msgstr "Aukerak"
+
+# from: GTK 3
+#: src/compose.c:621 src/mainwindow.c:522 src/messageview.c:217
+msgid "_Help"
+msgstr "Laguntza"
+
+# from: LibreOffice
+#: src/compose.c:623
+msgid "S_end"
+msgstr "Bidali"
+
+# from: GTK 3
+#: src/compose.c:634
+msgid "_Print"
+msgstr "Inprimatu"
+
+# from: GTK 3
+#: src/compose.c:639 src/plugins/managesieve/sieve_editor.c:91
+msgid "_Undo"
+msgstr "Desegin"
+
+# from: GTK 3
+#: src/compose.c:640 src/plugins/managesieve/sieve_editor.c:92
+msgid "_Redo"
+msgstr "Berregin"
+
+# from: GTK 3
+#: src/compose.c:643 src/plugins/managesieve/sieve_editor.c:95
+msgid "Cu_t"
+msgstr "Moztu"
+
+# from: GTK 3
+#: src/compose.c:652 src/mainwindow.c:552
+#: src/plugins/managesieve/sieve_editor.c:99
+msgid "Select _all"
+msgstr "Hautatu dena"
+
+# from: GTK 3
+#: src/compose.c:654
+msgid "A_dvanced"
+msgstr "Aurreratua"
+
+# from: Xfce xfce4-session
+#: src/compose.c:696
+msgid "_Priority"
+msgstr "Lehentasuna"
+
+# from: Geany
+#: src/compose.c:704 src/mainwindow.c:620 src/messageview.c:274
+msgid "Baltic"
+msgstr "Baltikoa"
+
+# from: GTK 3
+#: src/compose.c:705 src/mainwindow.c:621 src/messageview.c:275
+msgid "Hebrew"
+msgstr "Hebreera"
+
+# from: GTK 3
+#: src/compose.c:706 src/mainwindow.c:622 src/messageview.c:276
+msgid "Arabic"
+msgstr "Arabiera"
+
+# from: GTK 3
+#: src/compose.c:707 src/mainwindow.c:623 src/messageview.c:277
+msgid "Cyrillic"
+msgstr "Zirilikoa"
+
+# from: Geany
+#: src/compose.c:708 src/mainwindow.c:624 src/messageview.c:278
+msgid "Japanese"
+msgstr "Japoniarra"
+
+# from: Debian Installer
+#: src/compose.c:709 src/mainwindow.c:625 src/messageview.c:279
+msgid "Chinese"
+msgstr "Txinera"
+
+# from: Geany
+#: src/compose.c:710 src/mainwindow.c:626 src/messageview.c:280
+msgid "Korean"
+msgstr "Korearra"
+
+# from: GTK 3
+#: src/compose.c:711 src/mainwindow.c:627 src/messageview.c:281
+msgid "Thai"
+msgstr "Thailandiera"
+
+# from: GNOME Shell
+#: src/compose.c:716
+msgid "_Template"
+msgstr "Txantiloia"
+
+# from: GTK 3
+#: src/compose.c:718 src/mainwindow.c:766 src/messageview.c:339
+msgid "Actio_ns"
+msgstr "Ekintzak"
+
+# from: GTK 3
+#: src/compose.c:722 src/mainwindow.c:820 src/messageview.c:343
+msgid "_About"
+msgstr "Honi buruz"
+
+# from: LibreOffice
+#: src/compose.c:729
+msgid "Si_gn"
+msgstr "Sinatu"
+
+# from: Gnumeric
+#: src/compose.c:738 src/compose.c:748
+msgid "_Normal"
+msgstr "Arrunta"
+
+# from: Gnumeric
+#: src/compose.c:739 src/mainwindow.c:668 src/messageview.c:306
+#: src/summaryview.c:429
+msgid "_All"
+msgstr "Denak"
+
+# from: GTK 3
+#: src/compose.c:747
+msgid "Hi_gh"
+msgstr "Altua"
+
+# from: GTK 3
+#: src/compose.c:749
+msgid "Lo_w"
+msgstr "Baxua"
+
+# from: Gnumeric
+#: src/compose.c:755 src/mainwindow.c:885 src/messageview.c:356
+msgid "_Automatic"
+msgstr "Automatikoa"
+
+# from: LibreOffice
+#: src/compose.c:757 src/mainwindow.c:887 src/messageview.c:358
+msgid "Unicode (_UTF-8)"
+msgstr "Unicode (UTF-8)"
+
+# from: LibreOffice
+#: src/compose.c:764 src/mainwindow.c:894 src/messageview.c:365
+msgid "Greek (ISO-8859-_7)"
+msgstr "Grekoa (ISO-8859-7)"
+
+# from: LibreOffice
+#: src/compose.c:769 src/mainwindow.c:899 src/messageview.c:370
+msgid "Turkish (ISO-8859-_9)"
+msgstr "Turkiera (ISO-8859-9)"
+
+# from: GTK 3
+#: src/compose.c:3713 src/compose.c:10847 src/compose.c:11884
+msgid "_Insert"
+msgstr "Txertatu"
+
+# from: LibreOffice
+#: src/compose.c:5150 src/compose.c:5187 src/compose.c:5225 src/compose.c:5268
+#: src/toolbar.c:496 src/toolbar.c:529
+msgid "Send"
+msgstr "Bidali"
+
+# from: LibreOffice
+#: src/compose.c:5152 src/compose.c:5189 src/compose.c:5226 src/compose.c:5269
+#: src/compose.c:5834 src/folderview.c:2563 src/messageview.c:862
+#: src/plugins/attachwarner/attachwarner.c:219
+#: src/plugins/keyword_warner/keyword_warner.c:197 src/toolbar.c:3107
+msgid "_Send"
+msgstr "Bidali"
+
+# from: KDE Frameworks
+#: src/compose.c:6131
+msgid "C_ontinue"
+msgstr "Jarraitu"
+
+# from: GTK 3
+#: src/compose.c:7505 src/mimeview.c:310
+#: src/plugins/att_remover/att_remover.c:302
+#: src/plugins/pgpcore/select-keys.c:454 src/prefs_matcher.c:640
+#: src/prefs_summaries.c:700 src/prefs_summary_column.c:84
+#: src/summaryview.c:468
+msgid "Size"
+msgstr "Tamaina"
+
+# from: LibreOffice
+#: src/compose.c:7598 src/editjpilot.c:277 src/editldap.c:514
+#: src/editvcard.c:193 src/export.c:161 src/import.c:164 src/importmutt.c:240
+#: src/importpine.c:239 src/plugins/archive/archiver_gtk.c:1077
+#: src/plugins/bogofilter/bogofilter_gtk.c:213
+#: src/plugins/bogofilter/bogofilter_gtk.c:236
+#: src/plugins/bsfilter/bsfilter_gtk.c:180
+#: src/plugins/clamd/clamav_plugin_gtk.c:295
+#: src/plugins/spamassassin/spamassassin_gtk.c:429 src/prefs_summaries.c:468
+msgid "_Browse"
+msgstr "Arakatu"
+
+# from: Gnumeric
+#: src/compose.c:8068
+msgid "Hea_der"
+msgstr "Goiburua"
+
+# from: KDE KIO
+#: src/compose.c:8087
+msgid "Othe_rs"
+msgstr "Besteak"
+
+# from: Gnumeric
+#: src/compose.c:8102
+msgid "S_ubject:"
+msgstr "Gaia:"
+
+# from: GTK 3
+#: src/compose.c:8780 src/plugins/archive/archiver_gtk.c:1176
+msgid "_None"
+msgstr "Bat ere ez"
+
+# from: GTK 3
+#: src/compose.c:9489
+msgid "Properties"
+msgstr "Propietateak"
+
+# from: LibreOffice
+#: src/compose.c:9540
+msgid "Encoding"
+msgstr "Kodeketa"
+
+# from: GTK 3
+#: src/compose.c:9560
+msgid "Path"
+msgstr "Bide-izena"
+
+# from: LibreOffice
+#: src/compose.c:9561
+msgid "File name"
+msgstr "Fitxategi-izena"
+
+# from: GTK 3
+#: src/compose.c:10768 src/plugins/managesieve/sieve_editor.c:435
+msgid "_Discard"
+msgstr "Baztertu"
+
+# from: Geany
+#: src/compose.c:10773
+msgid "_Don't save"
+msgstr "Ez gorde"
+
+# from: GTK 3
+#: src/compose.c:10847 src/prefs_actions.c:328 src/prefs_filtering_action.c:585
+#: src/prefs_filtering.c:463 src/prefs_matcher.c:796 src/prefs_template.c:306
+#: src/prefs_toolbar.c:1004
+msgid "_Replace"
+msgstr "Ordeztu"
+
+# from: GNOME Settings
+#: src/compose.c:11884
+msgid "_Attach"
+msgstr "Erantsi"
+
+# from: GTK 3
+#: src/crash.c:255 src/expldifdlg.c:202 src/printing.c:507 src/toolbar.c:549
+#: src/uri_opener.c:224
+msgid "Close"
+msgstr "Itxi"
+
+# from: LibreOffice
+#: src/crash.c:260
+msgid "Save..."
+msgstr "Gorde..."
+
+# from: GTK 3
+#: src/editaddress.c:820 src/prefs_folder_item.c:1811
+msgid "Discard"
+msgstr "Baztertu"
+
+# from: GTK 3
+#: src/editaddress.c:821
+msgid "Apply"
+msgstr "Aplikatu"
+
+# from: Xfce thunar
+#: src/editaddress.c:1096 src/editaddress.c:1098 src/expldifdlg.c:508
+#: src/exporthtml.c:751 src/ldif.c:751
+msgid "Display Name"
+msgstr "Bistaratzeko izena"
+
+# from: GTK 3
+#: src/editaddress.c:1483 src/editaddress.c:1510 src/editaddress.c:1529
+#: src/editaddress_other_attributes_ldap.c:374
+#: src/editaddress_other_attributes_ldap.c:411 src/prefs_customheader.c:216
+msgid "Value"
+msgstr "Balioa"
+
+# from: LibreOffice
+#: src/editaddress.c:1597
+msgid "_User Data"
+msgstr "Erabiltzaile-datuak"
+
+# from: GTK 3
+#: src/editbook.c:181 src/editjpilot.c:268 src/editvcard.c:184
+#: src/importmutt.c:231 src/importpine.c:230 src/prefs_account.c:2508
+msgid "File"
+msgstr "Fitxategia"
+
+# from: GNOME Settings
+#: src/editldap_basedn.c:171 src/editldap.c:439 src/prefs_account.c:3255
+#: src/prefs_proxy.c:100
+msgid "Hostname"
+msgstr "Ostalari-izena"
+
+# from: GNOME Settings
+#: src/editldap_basedn.c:180 src/editldap.c:456
+#: src/plugins/clamd/clamav_plugin_gtk.c:379 src/prefs_account.c:3262
+#: src/prefs_proxy.c:107 src/ssl_manager.c:117
+msgid "Port"
+msgstr "Ataka"
+
+# from: KDE Frameworks
+#: src/editldap.c:585
+msgid " Defaults "
+msgstr "Lehenespenak"
+
+# from: Gnumeric
+#: src/editldap.c:776 src/prefs_account.c:4131
+msgid "Basic"
+msgstr "Oinarrizkoa"
+
+# from: Xfce thunar
+#: src/exphtmldlg.c:180
+msgid "Create directory"
+msgstr "Sortu direktorioa"
+
+# from: LibreOffice
+#: src/exphtmldlg.c:392 src/expldifdlg.c:406 src/export.c:167 src/import.c:170
+#: src/importldif.c:567
+msgid "B_rowse"
+msgstr "Arakatu"
+
+# from: GTK 3
+#: src/exphtmldlg.c:448 src/gtk/colorlabel.c:369 src/gtk/colorlabel.c:495
+#: src/gtk/gtkaspell.c:1560 src/gtk/gtkaspell.c:2195 src/gtk/menu.c:126
+#: src/mainwindow.c:1176 src/plugins/archive/archiver_prefs.c:312
+#: src/plugins/libravatar/libravatar_prefs.c:319 src/prefs_account.c:1143
+#: src/prefs_toolbar.c:770 src/prefs_toolbar.c:1420 src/summaryview.c:6268
+msgid "None"
+msgstr "Bat ere ez"
+
+# from: GTK 3
+#: src/exphtmldlg.c:449 src/prefs_folder_item.c:531
+#: src/prefs_folder_item.c:1239 src/prefs_folder_item.c:1270
+#: src/prefs_other.c:323 src/prefs_other.c:436
+msgid "Default"
+msgstr "Lehenetsia"
+
+# from: GNOME Settings
+#: src/exphtmldlg.c:450 src/plugins/pgpcore/select-keys.c:242
+#: src/plugins/pgpcore/sgpgme.c:338 src/plugins/pgpcore/sgpgme.c:354
+msgid "Full"
+msgstr "Osoa"
+
+# from: GTK 3
+#: src/exphtmldlg.c:451
+msgid "Custom"
+msgstr "Pertsonalizatua"
+
+# from: GTK 3
+#: src/exphtmldlg.c:606 src/expldifdlg.c:671 src/importldif.c:923
+#: src/message_search.c:228 src/summary_search.c:485 src/wizard.c:1830
+msgid "_Previous"
+msgstr "Aurrekoa"
+
+# from: GTK 3
+#: src/exphtmldlg.c:607 src/expldifdlg.c:672 src/importldif.c:924
+#: src/message_search.c:233 src/summary_search.c:490 src/wizard.c:1831
+msgid "_Next"
+msgstr "Hurrengoa"
+
+# from: Geany
+#: src/exphtmldlg.c:639
+msgid "Format"
+msgstr "Formatua"
+
+# from: Xfce libxfce4ui
+#: src/expldifdlg.c:190
+msgid "Create Directory"
+msgstr "Sortu direktorioa"
+
+# from: GNOME Settings
+#: src/exporthtml.c:757
+msgid "Full Name"
+msgstr "Izen osoa"
+
+# from: LibreOffice
+#: src/exporthtml.c:761 src/importldif.c:966
+#: src/plugins/archive/archiver_gtk.c:772
+msgid "Attributes"
+msgstr "Atributuak"
+
+# from: GTK 3
+#: src/folder.c:1604 src/prefs_folder_item.c:327
+msgid "Trash"
+msgstr "Zakarrontzia"
+
+# from: Geany
+#: src/foldersel.c:349
+msgid "Don't save"
+msgstr "Ez gorde"
+
+# from: Debian Installer
+#: src/folderview.c:259
+msgid "Process_ing..."
+msgstr "Prozesatzen..."
+
+# from: GTK 3
+#: src/folderview.c:407 src/folderview.c:454
+#: src/plugins/notification/notification_lcdproc.c:141
+#: src/prefs_folder_column.c:78 src/prefs_matcher.c:401 src/summaryview.c:6536
+msgid "New"
+msgstr "Berria"
+
+# from: Gnumeric
+#: src/folderview.c:409 src/plugins/notification/notification_lcdproc.c:149
+#: src/prefs_folder_column.c:80
+msgid "Total"
+msgstr "Guztira"
+
+# from: GTK 3
+#: src/grouplistdialog.c:201
+msgid " Search "
+msgstr "Bilatu"
+
+# from: Geany
+#: src/grouplistdialog.c:216 src/prefs_send.c:188
+msgid "Messages"
+msgstr "Mezuak"
+
+# from: GTK 3
+#: src/grouplistdialog.c:217 src/plugins/att_remover/att_remover.c:301
+msgid "Type"
+msgstr "Mota"
+
+# from: GTK 3
+#: src/grouplistdialog.c:239
+msgid "_Refresh"
+msgstr "Freskatu"
+
+# from: LibreOffice
+#: src/grouplistdialog.c:359
+msgid "read-only"
+msgstr "irakurtzeko soilik"
+
+# from: GTK 3
+#: src/grouplistdialog.c:361 src/plugins/att_remover/att_remover.c:299
+#: src/plugins/vcalendar/vcal_manager.c:114
+#: src/plugins/vcalendar/vcal_manager.c:148
+msgid "unknown"
+msgstr "ezezaguna"
+
+# from: KDE Dolphin
+#: src/gtk/about.c:348
+msgid "Icons"
+msgstr "Ikonoak"
+
+# from: Geany
+#: src/gtk/about.c:367
+msgid "Contributors"
+msgstr "Laguntzaileak"
+
+# from: Geany
+#: src/gtk/about.c:891
+msgid "_Info"
+msgstr "Informazioa"
+
+# from: Geany
+#: src/gtk/about.c:903
+msgid "_Features"
+msgstr "Ezaugarriak"
+
+# from: GTK 3
+#: src/gtk/about.c:909
+msgid "_License"
+msgstr "Lizentzia"
+
+# from: GNOME Settings
+#: src/gtk/about.c:917
+msgid "_Release Notes"
+msgstr "Argitalpen-oharrak"
+
+# from: GTK 3
+#: src/gtk/about.c:923
+msgid "_Statistics"
+msgstr "Estatistikak"
+
+# from: GTK 3
+#: src/gtk/colorlabel.c:38 src/prefs_common.c:369
+msgid "Orange"
+msgstr "Laranja"
+
+# from: GTK 3
+#: src/gtk/colorlabel.c:39 src/prefs_common.c:373
+msgid "Red"
+msgstr "Gorria"
+
+# from: GNOME Settings
+#: src/gtk/colorlabel.c:40 src/prefs_common.c:377
+msgid "Pink"
+msgstr "Arrosa"
+
+# from: LibreOffice
+#: src/gtk/colorlabel.c:41 src/prefs_common.c:381
+msgid "Sky blue"
+msgstr "Zeru-urdina"
+
+# from: GTK 3
+#: src/gtk/colorlabel.c:42 src/prefs_common.c:385
+msgid "Blue"
+msgstr "Urdina"
+
+# from: GTK 3
+#: src/gtk/colorlabel.c:43 src/prefs_common.c:389
+msgid "Green"
+msgstr "Berdea"
+
+# from: GTK 3
+#: src/gtk/colorlabel.c:44 src/prefs_common.c:393
+msgid "Brown"
+msgstr "Marroia"
+
+# from: KDE Dolphin
+#: src/gtk/colorlabel.c:45 src/prefs_common.c:397
+msgid "Grey"
+msgstr "Grisa"
+
+# from: LibreOffice
+#: src/gtk/colorlabel.c:50 src/prefs_common.c:417
+msgid "Gold"
+msgstr "Urrea"
+
+# from: LibreOffice
+#: src/gtk/colorlabel.c:52 src/prefs_common.c:425
+msgid "Magenta"
+msgstr "Magenta"
+
+# from: GNOME Settings
+#: src/gtk/gtkaspell.c:1794 src/gtk/gtkaspell.c:1931
+msgid "More..."
+msgstr "Gehiago…"
+
+# from: LibreOffice
+#: src/gtk/gtkaspell.c:1885
+msgid "Replace with..."
+msgstr "Ordeztu honekin..."
+
+# from: LibreOffice
+#: src/gtk/gtkaspell.c:1920
+msgid "(no suggestions)"
+msgstr "(iradokizunik ez)"
+
+# from: Gnumeric
+#: src/gtk/headers.h:9 src/prefs_filtering_action.c:1225
+#: src/prefs_matcher.c:645 src/prefs_matcher.c:2218 src/prefs_summaries.c:701
+#: src/prefs_summary_column.c:83 src/quote_fmt.c:48 src/summaryview.c:467
+msgid "Date"
+msgstr "Data"
+
+# from: Geany
+#: src/gtk/headers.h:9
+msgid "Date:"
+msgstr "Data:"
+
+# from: Gnumeric
+#: src/gtk/headers.h:10 src/gtk/quicksearch.c:857
+#: src/prefs_filtering_action.c:1222 src/prefs_matcher.c:2215
+#: src/prefs_summaries.c:703 src/prefs_summary_column.c:81 src/quote_fmt.c:49
+#: src/summaryview.c:465
+msgid "From"
+msgstr "Nondik"
+
+# from: Gnumeric
+#: src/gtk/headers.h:13 src/gtk/quicksearch.c:863
+#: src/prefs_filtering_action.c:1223 src/prefs_matcher.c:2216
+#: src/prefs_summaries.c:704 src/prefs_summary_column.c:82 src/quote_fmt.c:56
+#: src/summaryview.c:466
+msgid "To"
+msgstr "Nora"
+
+# from: KDE KIO
+#: src/gtk/headers.h:19 src/gtk/quicksearch.c:851
+#: src/prefs_filtering_action.c:1221 src/prefs_matcher.c:2214
+#: src/prefs_summaries.c:705 src/prefs_summary_column.c:80 src/quote_fmt.c:55
+#: src/summaryview.c:464
+msgid "Subject"
+msgstr "Gaia"
+
+# from: Gnumeric
+#: src/gtk/headers.h:19 src/plugins/pdf_viewer/poppler_viewer.c:709
+#: src/summary_search.c:435
+msgid "Subject:"
+msgstr "Gaia:"
+
+# from: Gnumeric
+#: src/gtk/headers.h:20 src/plugins/rssyl/rssyl_feed_props.c:416
+msgid "Comments"
+msgstr "Iruzkinak"
+
+# from: Gnumeric
+#: src/gtk/headers.h:20
+msgid "Comments:"
+msgstr "Iruzkinak:"
+
+# from: Gnumeric
+#: src/gtk/headers.h:21
+msgid "Keywords"
+msgstr "Gako-hitzak"
+
+# from: LibreOffice
+#: src/gtk/headers.h:21 src/plugins/pdf_viewer/poppler_viewer.c:711
+msgid "Keywords:"
+msgstr "Gako-hitzak:"
+
+# from: GTK 3
+#: src/gtk/headers.h:37 src/gtk/progressdialog.c:143
+#: src/gtk/sslcertwindow.c:188 src/prefs_summaries.c:709
+#: src/prefs_summary_column.c:78 src/prefs_themes.c:1109 src/ssl_manager.c:124
+#: src/summaryview.c:2894
+msgid "Status"
+msgstr "Egoera"
+
+# from: LibreOffice
+#: src/gtk/headers.h:37
+msgid "Status:"
+msgstr "Egoera:"
+
+# from: GNOME Shell
+#: src/gtk/headers.h:46 src/prefs_account.c:1270
+msgid "Organization"
+msgstr "Erakundea"
+
+# from: KDE KIO
+#: src/gtk/headers.h:46
+msgid "Organization:"
+msgstr "Erakundea:"
+
+# from: Geany
+#: src/gtk/pluginwindow.c:303 src/plugins/acpi_notifier/acpi_notifier.c:775
+#: src/plugins/address_keeper/address_keeper_prefs.c:280
+#: src/plugins/archive/archiver_prefs.c:105
+#: src/plugins/attachwarner/attachwarner_prefs.c:234
+#: src/plugins/bogofilter/bogofilter_gtk.c:482
+#: src/plugins/bsfilter/bsfilter_gtk.c:399
+#: src/plugins/clamd/clamav_plugin_gtk.c:537
+#: src/plugins/fancy/fancy_prefs.c:105
+#: src/plugins/fetchinfo/fetchinfo_plugin_gtk.c:181
+#: src/plugins/keyword_warner/keyword_warner_prefs.c:234
+#: src/plugins/libravatar/libravatar_prefs.c:567
+#: src/plugins/litehtml_viewer/lh_prefs.c:73
+#: src/plugins/managesieve/sieve_prefs.c:423
+#: src/plugins/notification/notification_prefs.c:420
+#: src/plugins/notification/notification_prefs.c:436
+#: src/plugins/notification/notification_prefs.c:455
+#: src/plugins/notification/notification_prefs.c:473
+#: src/plugins/notification/notification_prefs.c:491
+#: src/plugins/notification/notification_prefs.c:509
+#: src/plugins/notification/notification_prefs.c:527
+#: src/plugins/notification/notification_prefs.c:545
+#: src/plugins/notification/notification_prefs.c:563
+#: src/plugins/pgpcore/prefs_gpg.c:687 src/plugins/pgpcore/prefs_gpg.c:707
+#: src/plugins/rssyl/rssyl_prefs.c:66
+#: src/plugins/spam_report/spam_report_prefs.c:82
+#: src/plugins/spamassassin/spamassassin_gtk.c:665
+#: src/plugins/vcalendar/vcal_prefs.c:775 src/prefs_toolbar.c:924
+msgid "Plugins"
+msgstr "Pluginak"
+
+# from: LibreOffice
+#: src/gtk/pluginwindow.c:338
+msgid "_Load..."
+msgstr "Kargatu..."
+
+# from: Gnumeric
+#: src/gtk/pluginwindow.c:353 src/prefs_summaries.c:271
+msgid "Description"
+msgstr "Azalpena"
+
+# from: GTK 3
+#: src/gtk/prefswindow.c:506 src/gtk/prefswindow.c:511
+#: src/plugins/archive/archiver_gtk.c:944
+#: src/plugins/clamd/clamav_plugin_gtk.c:91
+msgid "_Apply"
+msgstr "Aplikatu"
+
+# from: Gnumeric
+#: src/gtk/progressdialog.c:87 src/mainwindow.c:848
+msgid "_Hide"
+msgstr "Ezkutatu"
+
+# from: Firefox
+#: src/gtk/progressdialog.c:135 src/plugins/managesieve/sieve_manager.c:694
+#: src/prefs_account.c:4130 src/prefs_account.c:4148 src/prefs_account.c:4166
+#: src/prefs_account.c:4185 src/prefs_account.c:4204 src/prefs_account.c:4222
+#: src/prefs_account.c:4240 src/prefs_account.c:4259 src/prefs_account.c:4342
+#: src/prefs_account.c:4360 src/prefs_filtering_action.c:1380
+#: src/prefs_filtering.c:395 src/prefs_filtering.c:1870
+msgid "Account"
+msgstr "Kontua"
+
+# from: KDE KIO
+#: src/gtk/quicksearch.c:899
+msgid "Sticky"
+msgstr "Itsaskorra"
+
+# from: GTK 3
+#: src/gtk/quicksearch.c:932 src/gtk/quicksearch.c:997
+#: src/gtk/quicksearch.c:1026 src/plugins/libravatar/libravatar_prefs.c:256
+#: src/prefs_actions.c:344 src/prefs_filtering.c:479 src/prefs_template.c:323
+#: src/summary_search.c:317
+msgid "C_lear"
+msgstr "Garbitu"
+
+# from: GTK 3
+#: src/gtk/quicksearch.c:951 src/gtk/quicksearch.c:995
+#: src/gtk/quicksearch.c:1024 src/prefs_actions.c:352
+#: src/prefs_filtering_action.c:562 src/prefs_matcher.c:774
+#: src/prefs_summaries.c:561 src/prefs_template.c:331 src/quote_fmt.c:526
+#: src/ssl_manager.c:214
+msgid "_Information"
+msgstr "Informazioa"
+
+# from: GTK 3
+#: src/gtk/quicksearch.c:996 src/gtk/quicksearch.c:1025
+#: src/gtk/quicksearch.c:1031
+msgid "E_dit"
+msgstr "Editatu"
+
+# from: KDE KIO
+#: src/gtk/sslcertwindow.c:186
+msgid "Owner"
+msgstr "Jabea"
+
+# from: GTK 3
+#: src/gtk/sslcertwindow.c:194 src/gtk/sslcertwindow.c:233
+msgid "Name: "
+msgstr "Izena:"
+
+# from: KDE KIO
+#: src/gtk/sslcertwindow.c:207 src/gtk/sslcertwindow.c:246
+msgid "Organization: "
+msgstr "Erakundea:"
+
+# from: KDE KIO
+#: src/gtk/sslcertwindow.c:220 src/gtk/sslcertwindow.c:259
+msgid "Location: "
+msgstr "Kokalekua:"
+
+# from: LibreOffice
+#: src/gtk/sslcertwindow.c:419 src/gtk/sslcertwindow.c:469
+#: src/gtk/sslcertwindow.c:533
+msgid "Correct"
+msgstr "Zuzendu"
+
+# from: Gnumeric
+#: src/gtk/sslcertwindow.c:490
+msgid "_Accept"
+msgstr "Onartu"
+
+# from: KDE Dolphin
+#: src/headerview.c:95
+msgid "Tags:"
+msgstr "Etiketak:"
+
+# from: Geany
+#: src/image_viewer.c:314 src/mimeview.c:2616
+#: src/plugins/pdf_viewer/poppler_viewer.c:705
+msgid "Filename:"
+msgstr "Fitxategi-izena:"
+
+# from: GTK 3
+#: src/imap_gtk.c:519
+msgid "_Search"
+msgstr "Bilatu"
+
+# from: Gnumeric
+#: src/importldif.c:555
+msgid "File Name"
+msgstr "Fitxategi-izena"
+
+# from: GTK 3
+#: src/importldif.c:702
+msgid "R"
+msgstr "R"
+
+# from: GTK 3
+#: src/importldif.c:707 src/summaryview.c:462
+msgid "S"
+msgstr "S"
+
+# from: GTK 3
+#: src/importldif.c:747
+msgid "Attribute"
+msgstr "Atributua"
+
+# from: Gnumeric
+#: src/importldif.c:783
+msgid " Modify "
+msgstr "Aldatu"
+
+# from: Xfce xfce4-session
+#: src/importldif.c:927
+msgid "Proceed"
+msgstr "Aurrera"
+
+# from: Gnumeric
+#: src/inc.c:686 src/inc.c:740
+msgid "Cancelled"
+msgstr "Bertan behera utzita"
+
+# from: GNOME Settings
+#: src/inc.c:717
+msgid "Connection failed"
+msgstr "Konexioak huts egin du"
+
+# from: Gnumeric
+#: src/inc.c:727 src/prefs_matcher.c:406 src/prefs_summaries.c:712
+#: src/prefs_summary_column.c:87 src/summaryview.c:2890 src/summaryview.c:6562
+msgid "Locked"
+msgstr "Blokeatuta"
+
+# from: Gnumeric
+#: src/inc.c:737
+msgid "Timeout"
+msgstr "Denbora-muga"
+
+# from: Geany
+#: src/inc.c:1639 src/plugins/notification/notification_prefs.c:1104
+#: src/plugins/notification/notification_prefs.c:1395
+#: src/plugins/notification/notification_prefs.c:1701
+#: src/plugins/spamassassin/spamassassin_gtk.c:402 src/prefs_account.c:1890
+#: src/prefs_other.c:482 src/prefs_receive.c:203 src/prefs_summaries.c:618
+msgid "seconds"
+msgstr "segundo"
+
+# from: GNOME Settings
+#: src/inc.c:1649 src/inc.c:1659
+msgid "minute"
+msgid_plural "minutes"
+msgstr[0] "minutu"
+msgstr[1] "minutu"
+
+# from: GNOME Settings
+#: src/inc.c:1652
+msgid "hour"
+msgid_plural "hours"
+msgstr[0] "ordu"
+msgstr[1] "ordu"
+
+# from: GLib
+#: src/main.c:2091 src/main.c:2094
+msgid "Unknown option %s"
+msgstr "%s aukera ezezaguna"
+
+# from: GTK 3
+#: src/mainwindow.c:516 src/messageview.c:212
+msgid "_File"
+msgstr "Fitxategia"
+
+# from: Geany
+#: src/mainwindow.c:518 src/messageview.c:214 src/summaryview.c:443
+msgid "_View"
+msgstr "Ikusi"
+
+# from: GNOME Settings
+#: src/mainwindow.c:521
+msgid "_Configuration"
+msgstr "Konfigurazioa"
+
+# from: KDE Frameworks
+#: src/mainwindow.c:544 src/messageview.c:224
+msgid "_Print..."
+msgstr "Inprimatu..."
+
+# from: GNOME libadwaita
+#: src/mainwindow.c:548
+msgid "E_xit"
+msgstr "Irten"
+
+# from: Geany
+#: src/mainwindow.c:561
+msgid "_Toolbar"
+msgstr "Tresna-barra"
+
+# from: GTK 3
+#: src/mainwindow.c:570
+msgid "La_yout"
+msgstr "Diseinua"
+
+# from: Gnumeric
+#: src/mainwindow.c:572
+msgid "_Sort"
+msgstr "Ordenatu"
+
+# from: Geany
+#: src/mainwindow.c:579 src/messageview.c:235
+msgid "_Go to"
+msgstr "Joan hona"
+
+# from: LibreOffice
+#: src/mainwindow.c:610 src/messageview.c:264 src/printing.c:481
+msgid "Previous page"
+msgstr "Aurreko orrialdea"
+
+# from: LibreOffice
+#: src/mainwindow.c:611 src/messageview.c:265 src/printing.c:487
+msgid "Next page"
+msgstr "Hurrengo orrialdea"
+
+# from: GTK 3
+#: src/mainwindow.c:641 src/messageview.c:293 src/toolbar.c:503
+msgid "Open"
+msgstr "Ireki"
+
+# from: Xfce xfce4-settings
+#: src/mainwindow.c:643 src/messageview.c:295
+msgid "Open with..."
+msgstr "Ireki honekin..."
+
+# from: GTK 3
+#: src/mainwindow.c:674 src/messageview.c:311 src/summaryview.c:433
+#: src/toolbar.c:2490
+msgid "_Forward"
+msgstr "Aurrera"
+
+# from: LibreOffice
+#: src/mainwindow.c:679
+msgid "Post"
+msgstr "Bidali"
+
+# from: GTK 3
+#: src/mainwindow.c:681
+msgid "Help"
+msgstr "Laguntza"
+
+# from: LibreOffice
+#: src/mainwindow.c:693
+msgid "M_ove..."
+msgstr "Mugitu..."
+
+# from: KDE Dolphin
+#: src/mainwindow.c:694
+msgid "_Copy..."
+msgstr "Kopiatu…"
+
+# from: KDE Dolphin
+#: src/mainwindow.c:696
+msgid "_Delete..."
+msgstr "Ezabatu…"
+
+# from: Geany
+#: src/mainwindow.c:702
+msgid "_Mark"
+msgstr "Markatu"
+
+# from: GTK 3
+#: src/mainwindow.c:722 src/prefs_filtering_action.c:175 src/toolbar.c:516
+msgid "Lock"
+msgstr "Blokeatu"
+
+# from: GTK 3
+#: src/mainwindow.c:723 src/prefs_filtering_action.c:176 src/toolbar.c:517
+msgid "Unlock"
+msgstr "Desblokeatu"
+
+# from: KDE KIO
+#: src/mainwindow.c:726 src/summaryview.c:438
+msgid "Ta_gs"
+msgstr "Etiketak"
+
+# from: LibreOffice
+#: src/mainwindow.c:749 src/mainwindow.c:756 src/messageview.c:322
+#: src/messageview.c:329
+msgid "_Automatically"
+msgstr "Automatikoki"
+
+# from: GTK 3
+#: src/mainwindow.c:776
+msgid "E_xecute"
+msgstr "Exekutatu"
+
+# from: Gnumeric
+#: src/mainwindow.c:802
+msgid "P_references..."
+msgstr "Hobespenak…"
+
+# from: Gnumeric
+#: src/mainwindow.c:813
+msgid "_Manual"
+msgstr "Eskuz"
+
+# from: Xfce thunar
+#: src/mainwindow.c:825
+msgid "Men_ubar"
+msgstr "Menu-barra"
+
+# from: GTK 3
+#: src/mainwindow.c:835
+msgid "_Fullscreen"
+msgstr "Pantaila osoa"
+
+# from: Xfce thunar
+#: src/mainwindow.c:844
+msgid "Text be_side icons"
+msgstr "Testua ikonoen ondoan"
+
+# from: Geany
+#: src/mainwindow.c:846
+msgid "_Text only"
+msgstr "Testua soilik"
+
+# from: GTK 3
+#: src/mainwindow.c:853
+msgid "_Standard"
+msgstr "Arrunta"
+
+# from: GTK 3
+#: src/mainwindow.c:879 src/prefs_summaries.c:721
+msgid "Ascending"
+msgstr "Gorantz"
+
+# from: GTK 3
+#: src/mainwindow.c:880 src/prefs_summaries.c:722
+msgid "Descending"
+msgstr "Beherantz"
+
+# from: Gnumeric
+#: src/mainwindow.c:2451 src/mainwindow.c:2458 src/mainwindow.c:2501
+#: src/mainwindow.c:2534 src/mainwindow.c:2566 src/mainwindow.c:2611
+#: src/plugins/notification/notification_trayicon.c:372
+#: src/plugins/rssyl/opml_import.c:69 src/prefs_folder_item.c:1135
+msgid "Untitled"
+msgstr "Izengabea"
+
+# from: GNOME libadwaita
+#: src/mainwindow.c:3997 src/plugins/notification/notification_trayicon.c:549
+msgid "Exit"
+msgstr "Irten"
+
+# from: GTK 3
+#: src/mainwindow.c:3998
+msgid "_Quit"
+msgstr "Irten"
+
+# from: Xfce thunar
+#: src/matcher.c:527 src/matcher.c:532 src/matcher.c:551 src/matcher.c:556
+#: src/message_search.c:215 src/prefs_matcher.c:748 src/summary_search.c:458
+msgid "Case sensitive"
+msgstr "Bereizi maiuskulak/minuskulak"
+
+# from: Debian apt
+#: src/matcher.c:2264 src/matcher.c:2265 src/matcher.c:2266 src/matcher.c:2267
+#: src/matcher.c:2268 src/matcher.c:2269 src/matcher.c:2270 src/matcher.c:2271
+msgid "(none)"
+msgstr "(bat ere ez)"
+
+# from: Gnumeric
+#: src/mbox.c:549 src/mimeview.c:1826 src/prefs_themes.c:577
+msgid "Overwrite"
+msgstr "Gainidatzi"
+
+# from: GTK 3
+#: src/mimeview.c:227 src/prefs_actions.c:1314
+msgid "_Open"
+msgstr "Ireki"
+
+# from: Xfce xfce4-settings
+#: src/mimeview.c:229
+msgid "Open _with..."
+msgstr "Ireki honekin..."
+
+# from: GTK 3
+#: src/mimeview.c:231 src/prefs_filtering_action.c:170
+msgid "Copy"
+msgstr "Kopiatu"
+
+# from: KDE Frameworks
+#: src/mimeview.c:309
+msgid "MIME Type"
+msgstr "MIME-mota"
+
+# from: GNOME Shell
+#: src/mimeview.c:1857
+msgid "Ignore"
+msgstr "Ez ikusi egin"
+
+# from: Geany
+#: src/mimeview.c:2052 src/plugins/fancy/fancy_viewer.c:815
+#: src/summaryview.c:5018
+msgid "Save as"
+msgstr "Gorde honela"
+
+# from: GTK 3
+#: src/mimeview.c:2601
+msgid "Type:"
+msgstr "Mota:"
+
+# from: GTK 3
+#: src/mimeview.c:2602 src/plugins/pdf_viewer/poppler_viewer.c:706
+#: src/summaryview.c:2784
+msgid "Size:"
+msgstr "Tamaina:"
+
+# from: Gnumeric
+#: src/mimeview.c:2616 src/plugins/vcalendar/vcalendar.c:1248
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1623
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1633
+msgid "Description:"
+msgstr "Azalpena:"
+
+# from: LibreOffice
+#: src/plugins/acpi_notifier/acpi_notifier.c:303
+#: src/plugins/acpi_notifier/acpi_notifier.c:309
+#: src/plugins/acpi_notifier/acpi_notifier.c:315
+msgid "off"
+msgstr "desaktibatuta"
+
+# from: LibreOffice
+#: src/plugins/acpi_notifier/acpi_notifier.c:307
+#: src/plugins/acpi_notifier/acpi_notifier.c:313
+#: src/plugins/acpi_notifier/acpi_notifier.c:319
+msgid "on"
+msgstr "aktibatuta"
+
+# from: GNOME Settings
+#: src/plugins/acpi_notifier/acpi_notifier.c:340
+#: src/plugins/acpi_notifier/acpi_notifier.c:349
+#: src/plugins/acpi_notifier/acpi_notifier.c:364
+msgid "LED "
+msgstr "LED"
+
+# from: LibreOffice
+#: src/plugins/address_keeper/address_keeper_prefs.c:126
+#: src/plugins/bogofilter/bogofilter_gtk.c:262
+#: src/plugins/bsfilter/bsfilter_gtk.c:200
+#: src/plugins/spamassassin/spamassassin_gtk.c:458
+#: src/prefs_filtering_action.c:548 src/prefs_filtering_action.c:555
+#: src/prefs_matcher.c:688
+msgid "Select..."
+msgstr "Hautatu..."
+
+# from: Gnumeric
+#: src/plugins/archive/archiver_gtk.c:776
+msgid "Values"
+msgstr "Balioak"
+
+# from: GTK 3
+#: src/plugins/archive/archiver_gtk.c:786
+msgid "Archive"
+msgstr "Artxiboa"
+
+# from: GTK 3
+#: src/plugins/archive/archiver_gtk.c:837
+#: src/plugins/archive/archiver_gtk.c:845
+#: src/plugins/archive/archiver_gtk.c:853
+#: src/plugins/pdf_viewer/poppler_viewer.c:725 src/prefs_folder_item.c:533
+#: src/prefs_folder_item.c:1241 src/prefs_folder_item.c:1272
+msgid "Yes"
+msgstr "Bai"
+
+# from: GTK 3
+#: src/plugins/archive/archiver_gtk.c:837
+#: src/plugins/archive/archiver_gtk.c:845
+#: src/plugins/archive/archiver_gtk.c:853
+#: src/plugins/pdf_viewer/poppler_viewer.c:728 src/prefs_folder_item.c:532
+#: src/prefs_folder_item.c:1240 src/prefs_folder_item.c:1271
+#: src/prefs_summaries.c:447
+msgid "No"
+msgstr "Ez"
+
+# from: GTK 3
+#: src/plugins/archive/archiver_gtk.c:1094
+#: src/plugins/archive/archiver_prefs.c:224
+#: src/plugins/pgpcore/select-keys.c:496
+msgid "_Select"
+msgstr "Hautatu"
+
+# from: GTK 3
+#: src/plugins/archive/archiver_gtk.c:1301
+msgid "R_ename"
+msgstr "Aldatu izena"
+
+# from: GTK 3
+#: src/plugins/archive/archiver_prefs.c:424
+msgid "Rename"
+msgstr "Aldatu izena"
+
+# from: GTK 3
+#: src/plugins/att_remover/att_remover.c:359
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:339
+msgid "Remove"
+msgstr "Kendu"
+
+# from: Gnumeric
+#: src/plugins/bogofilter/bogofilter.c:109
+#: src/plugins/bogofilter/bogofilter_gtk.c:258
+#: src/plugins/bogofilter/bogofilter_gtk.c:331
+#: src/plugins/bogofilter/bogofilter_gtk.c:408
+#: src/plugins/bsfilter/bsfilter.c:106 src/plugins/bsfilter/bsfilter_gtk.c:196
+#: src/plugins/bsfilter/bsfilter_gtk.c:265
+#: src/plugins/bsfilter/bsfilter_gtk.c:325
+#: src/plugins/spamassassin/spamassassin.c:121
+#: src/plugins/spamassassin/spamassassin_gtk.c:454
+#: src/plugins/spamassassin/spamassassin_gtk.c:503
+#: src/plugins/spamassassin/spamassassin_gtk.c:630 src/prefs_matcher.c:684
+#: src/prefs_matcher.c:715 src/prefs_matcher.c:1658 src/prefs_matcher.c:1665
+#: src/prefs_matcher.c:1673 src/prefs_matcher.c:1675 src/prefs_matcher.c:2585
+#: src/prefs_matcher.c:2589
+msgid "Any"
+msgstr "Edozein"
+
+# from: GLib
+#: src/plugins/bogofilter/bogofilter_gtk.c:181
+#: src/plugins/bsfilter/bsfilter_gtk.c:162
+#: src/plugins/spamassassin/spamassassin_gtk.c:381 src/prefs_account.c:1720
+#: src/prefs_compose_writing.c:207
+msgid "KiB"
+msgstr "KiB"
+
+# from: GLib
+#: src/plugins/clamd/clamav_plugin_gtk.c:272
+msgid "MB"
+msgstr "MB"
+
+# from: GNOME Settings
+#: src/plugins/clamd/clamav_plugin_gtk.c:306
+msgid "Automatic configuration"
+msgstr "Konfigurazio automatikoa"
+
+# from: LibreOffice
+#: src/plugins/clamd/clamav_plugin_gtk.c:329
+msgid "Br_owse"
+msgstr "Arakatu"
+
+# from: GTK 3
+#: src/plugins/clamd/clamav_plugin_gtk.c:348
+msgid "Find and _Replace"
+msgstr "Bilatu eta ordeztu"
+
+# from: LibreOffice
+#: src/plugins/fancy/fancy_prefs.c:284
+#: src/plugins/notification/notification_prefs.c:1374
+#: src/plugins/pgpcore/prefs_gpg.c:208 src/plugins/rssyl/rssyl_prefs.c:182
+#: src/prefs_account.c:1620 src/prefs_account.c:1742 src/prefs_account.c:2540
+#: src/prefs_customheader.c:227
+msgid "Bro_wse"
+msgstr "Arakatu"
+
+# from: Firefox
+#: src/plugins/fancy/fancy_viewer.c:905
+msgid "Copy Link"
+msgstr "Kopiatu lotura"
+
+# from: Firefox
+#: src/plugins/fancy/fancy_viewer.c:931
+msgid "Copy Image"
+msgstr "Kopiatu irudia"
+
+# from: GTK 3
+#: src/plugins/libravatar/libravatar_prefs.c:485
+msgid "Network"
+msgstr "Sarea"
+
+# from: GTK 3
+#: src/plugins/litehtml_viewer/lh_widget.cpp:91
+msgid "Open Link"
+msgstr "Ireki esteka"
+
+# from: GNOME Settings
+#: src/plugins/managesieve/managesieve.c:675
+msgid "Disconnected"
+msgstr "Deskonektatuta"
+
+# from: Gnumeric
+#: src/plugins/managesieve/sieve_editor.c:81 src/summaryview.c:5825
+msgid "_Filter"
+msgstr "Iragazi"
+
+# from: GTK 3
+#: src/plugins/managesieve/sieve_editor.c:87
+msgid "Re_vert"
+msgstr "Leheneratu"
+
+# from: GTK 3
+#: src/plugins/managesieve/sieve_editor.c:336
+msgid "_Revert"
+msgstr "Leheneratu"
+
+# from: Firefox
+#: src/plugins/managesieve/sieve_editor.c:371
+msgid "Saving..."
+msgstr "Gordetzen…"
+
+# from: KDE Dolphin
+#: src/plugins/managesieve/sieve_editor.c:745
+#: src/plugins/pdf_viewer/poppler_viewer.c:1338
+msgid "Loading..."
+msgstr "Zamatzen…"
+
+# from: Geany
+#: src/plugins/managesieve/sieve_manager.c:483
+msgid "Active"
+msgstr "Aktiboa"
+
+# from: Ubuntu Ubiquity
+#: src/plugins/managesieve/sieve_manager.c:631
+msgid "Connecting..."
+msgstr "Konektatzen..."
+
+# from: GTK 3
+#: src/plugins/managesieve/sieve_manager.c:772
+msgid "_Rename"
+msgstr "Aldatu izena"
+
+# from: GTK 3
+#: src/plugins/managesieve/sieve_prefs.c:199 src/prefs_account.c:2049
+msgid "Authentication"
+msgstr "Autentifikazioa"
+
+# from: Xfce xfce4-panel
+#: src/plugins/managesieve/sieve_prefs.c:236
+#: src/plugins/vcalendar/vcal_prefs.c:392
+#: src/plugins/vcalendar/vcal_prefs.c:511 src/prefs_account.c:1464
+#: src/prefs_account.c:2099
+msgid "User ID"
+msgstr "Erabiltzaile-IDa"
+
+# from: GTK 3
+#: src/plugins/managesieve/sieve_prefs.c:246
+#: src/plugins/rssyl/rssyl_feed_props.c:378
+#: src/plugins/vcalendar/vcal_prefs.c:400
+#: src/plugins/vcalendar/vcal_prefs.c:519 src/prefs_account.c:1469
+#: src/prefs_account.c:2122 src/prefs_account.c:3063 src/prefs_account.c:3091
+#: src/prefs_account.c:3286 src/prefs_proxy.c:134
+msgid "Password"
+msgstr "Pasahitza"
+
+# from: Gnumeric
+#: src/plugins/managesieve/sieve_prefs.c:271 src/prefs_account.c:1791
+#: src/prefs_account.c:2076 src/prefs_send.c:261 src/prefs_send.c:328
+#: src/prefs_themes.c:1198
+msgid "Automatic"
+msgstr "Automatikoa"
+
+# from: LibreOffice
+#: src/plugins/newmail/newmail.c:176
+msgid "Log file"
+msgstr "Egunkari-fitxategia"
+
+# from: Xfce xfdesktop
+#: src/plugins/notification/notification_banner.c:360
+msgid "Folder:"
+msgstr "Karpeta:"
+
+# from: GTK 3
+#: src/plugins/notification/notification_prefs.c:475
+msgid "Popup"
+msgstr "Bistaratu"
+
+# from: Geany
+#: src/plugins/notification/notification_prefs.c:493 src/prefs_actions.c:264
+#: src/prefs_receive.c:155
+msgid "Command"
+msgstr "Komandoa"
+
+# from: GNOME Settings
+#: src/plugins/notification/notification_prefs.c:511
+msgid "LCD"
+msgstr "LCD"
+
+# from: GNOME Shell
+#: src/plugins/notification/notification_prefs.c:565
+msgid "Indicator"
+msgstr "Adierazlea"
+
+# from: Gnumeric
+#: src/plugins/notification/notification_prefs.c:808
+#: src/plugins/pgpcore/select-keys.c:236 src/plugins/pgpcore/sgpgme.c:334
+#: src/prefs_receive.c:231
+msgid "Never"
+msgstr "Inoiz ere ez"
+
+# from: GTK 3
+#: src/plugins/notification/notification_prefs.c:810 src/prefs_receive.c:229
+#: src/prefs_summaries.c:590 src/prefs_summaries.c:643
+msgid "Always"
+msgstr "Beti"
+
+# from: Gnumeric
+#: src/plugins/notification/notification_prefs.c:958
+#: src/plugins/notification/notification_prefs.c:1168
+msgid "Foreground"
+msgstr "Aurreko planoa"
+
+# from: Geany
+#: src/plugins/notification/notification_prefs.c:967
+#: src/plugins/notification/notification_prefs.c:1180
+#: src/prefs_msg_colors.c:251 src/prefs_msg_colors.c:265
+#: src/prefs_msg_colors.c:279
+msgid "Background"
+msgstr "Atzeko planoa"
+
+# from: Gnumeric
+#: src/plugins/notification/notification_prefs.c:971
+#: src/plugins/notification/notification_prefs.c:1186
+msgid "Background color"
+msgstr "Atzeko planoaren kolorea"
+
+# from: Gnumeric
+#: src/plugins/notification/notification_prefs.c:1263
+msgid "Done"
+msgstr "Eginda"
+
+# from: Xfce xfce4-settings
+#: src/plugins/notification/notification_prefs.c:1321
+msgid "Select command"
+msgstr "Hautatu komandoa"
+
+# from: KDE KIO
+#: src/plugins/notification/notification_prefs.c:1367 src/prefs_receive.c:268
+msgid "Command to execute"
+msgstr "Exekutatu beharreko komandoa"
+
+# from: LibreOffice
+#: src/plugins/notification/notification_trayicon.c:124
+msgid "_Email"
+msgstr "Posta elektronikoa"
+
+# from: Firefox
+#: src/plugins/notification/notification_trayicon.c:132
+msgid "_Work Offline"
+msgstr "Lan egin lineaz kanpo"
+
+# from: Gnumeric
+#: src/plugins/pdf_viewer/poppler_viewer.c:708
+msgid "Title:"
+msgstr "Titulua:"
+
+# from: Gnumeric
+#: src/plugins/pdf_viewer/poppler_viewer.c:710
+msgid "Author:"
+msgstr "Egilea:"
+
+# from: KDE KIO
+#: src/plugins/pdf_viewer/poppler_viewer.c:716
+msgid "Created:"
+msgstr "Sorrera:"
+
+# from: KDE KIO
+#: src/plugins/pdf_viewer/poppler_viewer.c:720
+msgid "Modified:"
+msgstr "Aldatua:"
+
+# from: Gnumeric
+#: src/plugins/pdf_viewer/poppler_viewer.c:723
+msgid "Format:"
+msgstr "Formatua:"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1979
+msgid "First Page"
+msgstr "Lehen orrialdea"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1982
+msgid "Previous Page"
+msgstr "Aurreko orrialdea"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1985
+msgid "Next Page"
+msgstr "Hurrengo orrialdea"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1988
+msgid "Last Page"
+msgstr "Azken orrialdea"
+
+# from: GTK 3
+#: src/plugins/pdf_viewer/poppler_viewer.c:1991
+msgid "Zoom In"
+msgstr "Zooma handiagotu"
+
+# from: GTK 3
+#: src/plugins/pdf_viewer/poppler_viewer.c:1993
+msgid "Zoom Out"
+msgstr "Txikiagotu"
+
+# from: GNOME libadwaita
+#: src/plugins/pdf_viewer/poppler_viewer.c:2002
+msgid "Rotate Left"
+msgstr "Biratu ezkerrera"
+
+# from: GNOME libadwaita
+#: src/plugins/pdf_viewer/poppler_viewer.c:2005
+msgid "Rotate Right"
+msgstr "Biratu eskuinera"
+
+# from: GTK 3
+#: src/plugins/pdf_viewer/poppler_viewer.c:2008
+msgid "Print Document"
+msgstr "Inprimatu dokumentua"
+
+# from: LibreOffice
+#: src/plugins/pdf_viewer/poppler_viewer.c:2018
+msgid "Zoom Factor"
+msgstr "Zoom-faktorea"
+
+# from: Debian Installer
+#: src/plugins/pgpcore/passphrase.c:85 src/plugins/pgpcore/prefs_gpg.c:147
+msgid "Passphrase"
+msgstr "Pasaesaldia"
+
+# from: LibreOffice
+#: src/plugins/pgpcore/pgp_viewer.c:198 src/plugins/pgpcore/pgp_viewer.c:305
+msgid "or"
+msgstr "edo"
+
+# from: Gnumeric
+#: src/plugins/pgpcore/prefs_gpg.c:182 src/plugins/rssyl/rssyl_feed_props.c:459
+#: src/plugins/rssyl/rssyl_prefs.c:150 src/prefs_account.c:1883
+#: src/prefs_account.c:2188 src/prefs_receive.c:190
+msgid "minutes"
+msgstr "minutu"
+
+# from: Geany
+#: src/plugins/pgpcore/select-keys.c:497
+msgid "_Other"
+msgstr "Bestelakoa"
+
+# from: GTK 3
+#: src/plugins/python/python_plugin.c:525
+#: src/plugins/rssyl/rssyl_feed_props.c:466
+msgid "Refresh"
+msgstr "Freskatu"
+
+# from: LibreOffice
+#: src/plugins/python/python_plugin.c:527 src/prefs_account.c:3052
+#: src/prefs_account.c:3080 src/prefs_account.c:3509 src/wizard.c:1217
+#: src/wizard.c:1659
+msgid "Browse"
+msgstr "Arakatu"
+
+# from: Gnumeric
+#: src/plugins/python/python_plugin.c:635
+#: src/plugins/python/python_plugin.c:722
+msgid "Python"
+msgstr "Python"
+
+# from: Gnumeric
+#: src/plugins/rssyl/rssyl_add_item.c:300
+msgctxt "Empty RSS feed title placeholder"
+msgid "(empty)"
+msgstr "(hutsik)"
+
+# from: LibreOffice
+#: src/plugins/rssyl/rssyl_feed_props.c:375
+msgid "User name"
+msgstr "Erabiltzaile-izena"
+
+# from: Gnumeric
+#: src/plugins/rssyl/rssyl_feed_props.c:439
+msgid "Items"
+msgstr "Elementuak"
+
+# from: GTK 3
+#: src/plugins/rssyl/rssyl_gtk.c:46
+msgid "Rena_me..."
+msgstr "Aldatu izena…"
+
+# from: GTK 3
+#: src/plugins/spam_report/spam_report_prefs.c:138
+msgid "Enabled"
+msgstr "Gaituta"
+
+# from: GTK 3
+#: src/plugins/spam_report/spam_report_prefs.c:171 src/wizard.c:1580
+msgid "Username:"
+msgstr "Erabiltzaile-izena:"
+
+# from: GTK 3
+#: src/plugins/spam_report/spam_report_prefs.c:182 src/wizard.c:1227
+#: src/wizard.c:1595 src/wizard.c:1669
+msgid "Password:"
+msgstr "Pasahitza:"
+
+# from: LibreOffice
+#: src/plugins/spamassassin/spamassassin_gtk.c:281
+msgid "Transport"
+msgstr "Garraioa"
+
+# from: KDE KIO
+#: src/plugins/spamassassin/spamassassin_gtk.c:306
+msgid "User"
+msgstr "Erabiltzailea"
+
+# from: GTK 3
+#: src/plugins/vcalendar/day-view.c:599 src/plugins/vcalendar/month-view.c:688
+msgid "Start"
+msgstr "Hasi"
+
+# from: Gnumeric
+#: src/plugins/vcalendar/day-view.c:612 src/plugins/vcalendar/month-view.c:701
+msgid "Show"
+msgstr "Erakutsi"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:108
+msgid "Monday"
+msgstr "Astelehena"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:109
+msgid "Tuesday"
+msgstr "Asteartea"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:110
+msgid "Wednesday"
+msgstr "Asteazkena"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:111
+msgid "Thursday"
+msgstr "Osteguna"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:112
+msgid "Friday"
+msgstr "Ostirala"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:113
+msgid "Saturday"
+msgstr "Larunbata"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:114
+msgid "Sunday"
+msgstr "Igandea"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:117
+msgid "January"
+msgstr "Urtarrila"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:118
+msgid "February"
+msgstr "Otsaila"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:119
+msgid "March"
+msgstr "Martxoa"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:120
+msgid "April"
+msgstr "Apirila"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:121
+msgid "May"
+msgstr "Maiatza"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:122
+msgid "June"
+msgstr "Ekaina"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:123
+msgid "July"
+msgstr "Uztaila"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:124
+msgid "August"
+msgstr "Abuztua"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:125
+msgid "September"
+msgstr "Iraila"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:126
+msgid "October"
+msgstr "Urria"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:127
+msgid "November"
+msgstr "Azaroa"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:128
+msgid "December"
+msgstr "Abendua"
+
+# from: KDE Frameworks
+#: src/plugins/vcalendar/month-view.c:874
+msgid "Previous month"
+msgstr "Aurreko hilabetea"
+
+# from: KDE Frameworks
+#: src/plugins/vcalendar/month-view.c:893
+msgid "Next month"
+msgstr "Hurrengo hilabetea"
+
+# from: GTK 3
+#: src/plugins/vcalendar/plugin.c:106
+msgid "Calendar"
+msgstr "Egutegia"
+
+# from: Gnumeric
+#: src/plugins/vcalendar/vcalendar.c:386
+msgid "Accept"
+msgstr "Onartu"
+
+# from: KDE KIO
+#: src/plugins/vcalendar/vcalendar.c:1244
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1622
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1632
+msgid "Location:"
+msgstr "Kokalekua:"
+
+# from: Gnumeric
+#: src/plugins/vcalendar/vcalendar.c:1251
+msgid "Action:"
+msgstr "Ekintza:"
+
+# from: GTK 3
+#: src/plugins/vcalendar/vcal_folder.c:168
+msgid "_Rename..."
+msgstr "Aldatu izena…"
+
+# from: LibreOffice
+#: src/plugins/vcalendar/vcal_folder.c:170
+msgid "_List view"
+msgstr "Zerrenda ikuspegia"
+
+# from: GNOME Settings
+#: src/plugins/vcalendar/vcal_folder.c:1502
+msgid "today"
+msgstr "gaur"
+
+# from: KDE Frameworks
+#: src/plugins/vcalendar/vcal_manager.c:586
+msgid "Today"
+msgstr "Gaur"
+
+# from: KDE Frameworks
+#: src/plugins/vcalendar/vcal_manager.c:589
+msgid "Tomorrow"
+msgstr "Bihar"
+
+# from: Gnumeric
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:338
+msgid "Add..."
+msgstr "Gehitu…"
+
+# from: Firefox
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1116
+msgid "Available"
+msgstr "Erabilgarri"
+
+# from: Xfce xfce4-settings
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1621
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1645
+msgid "Time:"
+msgstr "Denbora:"
+
+# from: GNOME Settings
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1768
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "ordu %d"
+msgstr[1] "%d ordu"
+
+# from: Gnumeric
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1771
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "minutu %d"
+msgstr[1] "%d minutu"
+
+# from: GNOME Shell
+#: src/plugins/vcalendar/vcal_prefs.c:301
+msgid "Reminders"
+msgstr "Oroigarriak"
+
+# from: GTK 3
+#: src/prefs_account.c:1328 src/wizard.c:1541
+msgid "Cancel"
+msgstr "Utzi"
+
+# from: GTK 3
+#: src/prefs_account.c:1657 src/prefs_account.c:2287
+msgid "Select"
+msgstr "Hautatu"
+
+# from: Gnumeric
+#: src/prefs_account.c:1793
+msgid "Plain text"
+msgstr "Testu soila"
+
+# from: Geany
+#: src/prefs_account.c:1864
+msgid "Use global settings"
+msgstr "Erabili ezarpen orokorrak"
+
+# from: Gnumeric
+#: src/prefs_account.c:2020 src/prefs_customheader.c:207
+#: src/prefs_matcher.c:633 src/prefs_matcher.c:2014 src/prefs_matcher.c:2042
+msgid "Header"
+msgstr "Goiburua"
+
+# from: GTK 3
+#: src/prefs_account.c:2738 src/prefs_filtering_action.c:183
+#: src/prefs_folder_item.c:1647 src/prefs_quote.c:149 src/toolbar.c:504
+msgid "Forward"
+msgstr "Aurrera"
+
+# from: GTK 3
+#: src/prefs_account.c:3277 src/prefs_proxy.c:125
+msgid "Username"
+msgstr "Erabiltzaile-izena:"
+
+# from: LibreOffice
+#: src/prefs_account.c:4167
+msgctxt "Preferences menu item"
+msgid "Send"
+msgstr "Bidali"
+
+# from: Geany
+#: src/prefs_account.c:4223 src/prefs_folder_item.c:1957 src/prefs_quote.c:238
+msgid "Templates"
+msgstr "Txantiloiak"
+
+# from: GNOME Settings
+#: src/prefs_account.c:4343 src/prefs_proxy.c:237
+msgid "Proxy"
+msgstr "Proxya"
+
+# from: GTK 3
+#: src/prefs_account.c:4361
+msgid "Advanced"
+msgstr "Aurreratua"
+
+# from: GTK 3
+#: src/prefs_actions.c:383 src/prefs_filtering.c:510 src/prefs_template.c:355
+msgid "_Top"
+msgstr "Goian"
+
+# from: GTK 3
+#: src/prefs_actions.c:411 src/prefs_filtering.c:558 src/prefs_template.c:383
+msgid "_Bottom"
+msgstr "Behean"
+
+# from: GTK 3
+#: src/prefs_actions.c:1019 src/prefs_themes.c:1170
+msgid "Actions"
+msgstr "Ekintzak"
+
+# from: Gnumeric
+#: src/prefs_actions.c:1107 src/prefs_filtering.c:1691
+#: src/prefs_template.c:1106
+msgid "D_uplicate"
+msgstr "Bikoiztu"
+
+# from: GTK 3
+#: src/prefs_compose_writing.c:242 src/toolbar.c:532
+msgid "Insert"
+msgstr "Txertatu"
+
+# from: GNOME Settings
+#: src/prefs_compose_writing.c:243 src/toolbar.c:533
+msgid "Attach"
+msgstr "Erantsi"
+
+# from: Gnumeric
+#: src/prefs_customheader.c:182
+msgid "Custom header configuration"
+msgstr "Goiburu pertsonalizatuaren konfigurazioa"
+
+# from: GTK 3
+#: src/prefs_filtering_action.c:169
+msgid "Move"
+msgstr "Mugitu"
+
+# from: Gnumeric
+#: src/prefs_filtering_action.c:172
+msgid "Hide"
+msgstr "Ezkutatu"
+
+# from: Geany
+#: src/prefs_filtering_action.c:173 src/prefs_summaries.c:708
+#: src/prefs_summary_column.c:77 src/toolbar.c:514
+msgid "Mark"
+msgstr "Markatu"
+
+# from: GTK 3
+#: src/prefs_filtering_action.c:181 src/prefs_filtering_action.c:1395
+#: src/toolbar.c:240 src/toolbar.c:508 src/toolbar.c:2509
+msgid "Execute"
+msgstr "Exekutatu"
+
+# from: KDE KIO
+#: src/prefs_filtering_action.c:188 src/prefs_filtering_action.c:189
+#: src/prefs_filtering_action.c:190 src/prefs_matcher.c:643
+#: src/prefs_summary_column.c:88 src/summaryview.c:472
+msgid "Tags"
+msgstr "Etiketak"
+
+# from: GTK 3
+#: src/prefs_filtering_action.c:430 src/prefs_filtering.c:423
+msgid "Action"
+msgstr "Ekintza"
+
+# from: KDE KIO
+#: src/prefs_filtering_action.c:1389
+msgid "Destination"
+msgstr "Helburua"
+
+# from: GTK 3
+#: src/prefs_filtering_action.c:1392
+msgid "Color"
+msgstr "Kolorea"
+
+# from: Gnumeric
+#: src/prefs_filtering.c:265 src/prefs_filtering.c:853
+#: src/prefs_filtering.c:969
+msgctxt "Filtering Account Menu"
+msgid "All"
+msgstr "Denak"
+
+# from: Gnumeric
+#: src/prefs_filtering.c:405
+msgid "Condition"
+msgstr "Baldintza"
+
+# from: Geany
+#: src/prefs_filtering.c:1849
+msgid "Enable"
+msgstr "Gaitu"
+
+# from: Gnumeric
+#: src/prefs_folder_item.c:322
+msgid "Normal"
+msgstr "Arrunta"
+
+# from: Gnumeric
+#: src/prefs_folder_item.c:407
+msgid "Result"
+msgstr "Emaitza"
+
+# from: GTK 3
+#: src/prefs_folder_item.c:1924
+msgid "General"
+msgstr "Orokorra"
+
+# from: KDE Dolphin
+#: src/prefs_fonts.c:127
+msgid "Small"
+msgstr "Txikia"
+
+# from: GTK 3
+#: src/prefs_fonts.c:147
+msgid "Bold"
+msgstr "Lodia"
+
+# from: GTK 3
+#: src/prefs_fonts.c:251 src/prefs_msg_colors.c:581 src/prefs_summaries.c:951
+#: src/prefs_themes.c:426
+msgid "Display"
+msgstr "Pantaila"
+
+# from: Xfce xfce4-settings
+#: src/prefs_fonts.c:252
+msgid "Fonts"
+msgstr "Letra-tipoak"
+
+# from: GTK 3
+#: src/prefs_gtk.c:910 src/toolbar.c:259 src/toolbar.c:527
+msgid "Preferences"
+msgstr "Hobespenak"
+
+# from: KDE Dolphin
+#: src/prefs_image_viewer.c:99
+msgid "Height"
+msgstr "Altuera"
+
+# from: GTK 3
+#: src/prefs_image_viewer.c:105
+msgid "Width"
+msgstr "Zabalera"
+
+# from: Xfce xfce4-settings
+#: src/prefs_image_viewer.c:173
+msgid "Image Viewer"
+msgstr "Irudi-ikustailea"
+
+# from: LibreOffice
+#: src/prefs_logging.c:156 src/prefs_logging.c:262
+msgid "lines"
+msgstr "marrak"
+
+# from: GTK 3
+#: src/prefs_logging.c:226
+msgid "Low"
+msgstr "Baxua"
+
+# from: GTK 3
+#: src/prefs_logging.c:227
+msgid "Medium"
+msgstr "Tartekoa"
+
+# from: GTK 3
+#: src/prefs_logging.c:228
+msgid "High"
+msgstr "Altua"
+
+# from: Geany
+#: src/prefs_logging.c:410 src/prefs_msg_colors.c:143 src/prefs_other.c:735
+msgid "Other"
+msgstr "Bestelakoa"
+
+# from: GNOME Settings
+#: src/prefs_matcher.c:362
+msgid "bytes"
+msgstr "byte"
+
+# from: Gnumeric
+#: src/prefs_matcher.c:368
+msgid "contains"
+msgstr "hau dauka"
+
+# from: Gnumeric
+#: src/prefs_matcher.c:403 src/summaryview.c:6550
+msgid "Deleted"
+msgstr "Ezabatuta"
+
+# from: LibreOffice
+#: src/prefs_matcher.c:413
+msgid "set"
+msgstr "ezarri"
+
+# from: LibreOffice
+#: src/prefs_matcher.c:418
+msgid "yes"
+msgstr "bai"
+
+# from: Debian Installer
+#: src/prefs_matcher.c:419
+msgid "no"
+msgstr "ez"
+
+# from: GTK 3
+#: src/prefs_matcher.c:636
+msgid "Flags"
+msgstr "Banderak"
+
+# from: Gnumeric
+#: src/prefs_matcher.c:715 src/prefs_matcher.c:1655 src/prefs_matcher.c:1670
+#: src/prefs_matcher.c:2582
+msgctxt "Filtering Matcher Menu"
+msgid "All"
+msgstr "Denak"
+
+# from: Geany
+#: src/prefs_matcher.c:845
+msgid "all"
+msgstr "guztiak"
+
+# from: LibreOffice
+#: src/prefs_matcher.c:2013 src/prefs_matcher.c:2059
+msgid "in"
+msgstr "in"
+
+# from: GTK 3
+#: src/prefs_matcher.c:2041
+msgid "Name:"
+msgstr "Izena:"
+
+# from: GTK 3
+#: src/prefs_matcher.c:2049
+msgid "Label"
+msgstr "Etiketa"
+
+# from: GTK 3
+#: src/prefs_matcher.c:2054
+msgid "Value:"
+msgstr "Balioa:"
+
+# from: Gnumeric
+#: src/prefs_matcher.c:2070
+msgid "points"
+msgstr "puntu"
+
+# from: LibreOffice
+#: src/prefs_message.c:193 src/prefs_message.c:226
+msgid "pixels"
+msgstr "pixel"
+
+# from: Gnumeric
+#: src/prefs_message.c:213
+msgid "Step"
+msgstr "Urratsa"
+
+# from: GTK 3
+#: src/prefs_msg_colors.c:188 src/prefs_msg_colors.c:206
+#: src/prefs_msg_colors.c:224
+msgid "Text"
+msgstr "Testua"
+
+# from: LibreOffice
+#: src/prefs_msg_colors.c:582
+msgid "Colors"
+msgstr "Koloreak"
+
+# from: GNOME Settings
+#: src/prefs_other.c:420
+msgid "Keyboard shortcuts"
+msgstr "Laster-teklak"
+
+# from: Xfce thunar
+#: src/prefs_other.c:435
+msgid "Current"
+msgstr "Unekoa"
+
+# from: GTK 3
+#: src/prefs_other.c:736
+msgid "Miscellaneous"
+msgstr "Bestelakoak"
+
+# from: LibreOffice
+#: src/prefs_send.c:264
+msgid "Unicode (UTF-8)"
+msgstr "Unicode (UTF-8)"
+
+# from: LibreOffice
+#: src/prefs_send.c:272
+msgid "Baltic (ISO-8859-4)"
+msgstr "Baltikoa (ISO-8859-4)"
+
+# from: LibreOffice
+#: src/prefs_send.c:274
+msgid "Greek (ISO-8859-7)"
+msgstr "Grekoa (ISO-8859-7)"
+
+# from: LibreOffice
+#: src/prefs_send.c:276
+msgid "Hebrew (ISO-8859-8)"
+msgstr "Hebreera (ISO-8859-8)"
+
+# from: LibreOffice
+#: src/prefs_send.c:277
+msgid "Hebrew (Windows-1255)"
+msgstr "Hebreera (Windows-1255)"
+
+# from: LibreOffice
+#: src/prefs_send.c:279
+msgid "Arabic (ISO-8859-6)"
+msgstr "Arabiera (ISO-8859-6)"
+
+# from: LibreOffice
+#: src/prefs_send.c:280
+msgid "Arabic (Windows-1256)"
+msgstr "Arabiera (Windows-1256)"
+
+# from: LibreOffice
+#: src/prefs_send.c:282
+msgid "Turkish (ISO-8859-9)"
+msgstr "Turkiera (ISO-8859-9)"
+
+# from: LibreOffice
+#: src/prefs_send.c:284
+msgid "Cyrillic (ISO-8859-5)"
+msgstr "Zirilikoa (ISO-8859-5)"
+
+# from: LibreOffice
+#: src/prefs_send.c:285
+msgid "Cyrillic (KOI8-R)"
+msgstr "Zirilikoa (KOI8-R)"
+
+# from: LibreOffice
+#: src/prefs_send.c:287
+msgid "Cyrillic (KOI8-U)"
+msgstr "Zirilikoa (KOI8-U)"
+
+# from: LibreOffice
+#: src/prefs_send.c:288
+msgid "Cyrillic (Windows-1251)"
+msgstr "Zirilikoa (Windows-1251)"
+
+# from: LibreOffice
+#: src/prefs_send.c:290
+msgid "Japanese (ISO-2022-JP)"
+msgstr "Japoniera (ISO-2022-JP)"
+
+# from: LibreOffice
+#: src/prefs_send.c:292
+msgid "Japanese (EUC-JP)"
+msgstr "Japoniera (EUC-JP)"
+
+# from: LibreOffice
+#: src/prefs_send.c:305
+msgid "Korean (EUC-KR)"
+msgstr "Koreera (EUC-KR)"
+
+# from: LibreOffice
+#: src/prefs_send.c:308
+msgid "Thai (Windows-874)"
+msgstr "Thailandiera (Windows-874)"
+
+# from: LibreOffice
+#: src/prefs_spelling.c:139
+msgid "Dictionary"
+msgstr "Hiztegia"
+
+# from: LibreOffice
+#: src/prefs_summaries.c:307
+msgid "Example"
+msgstr "Adibidea"
+
+# from: Xfce xfce4-panel
+#: src/prefs_summaries.c:673
+msgid "Show tooltips"
+msgstr "Erakutsi argibideak"
+
+# from: KDE Frameworks
+#: src/prefs_summaries.c:683 src/quote_fmt.c:541
+msgid "Defaults"
+msgstr "Lehenespenak"
+
+# from: LibreOffice
+#: src/prefs_summaries.c:691
+msgid "Sort by"
+msgstr "Ordenatu honen arabera"
+
+# from: Gnumeric
+#: src/prefs_summaries.c:699 src/prefs_summary_column.c:85
+msgid "Number"
+msgstr "Zenbakia"
+
+# from: GNOME Shell
+#: src/prefs_template.c:1251
+msgid "Template"
+msgstr "Txantiloia"
+
+# from: Firefox
+#: src/prefs_themes.c:427
+msgid "Themes"
+msgstr "Itxurak"
+
+# from: GTK 3
+#: src/prefs_themes.c:1034
+msgid "Selector"
+msgstr "Hautatzailea"
+
+# from: GTK 3
+#: src/prefs_themes.c:1062
+msgid "Information"
+msgstr "Informazioa"
+
+# from: KDE Dolphin
+#: src/prefs_themes.c:1077
+msgid "Author"
+msgstr "Egilea"
+
+# from: KDE KIO
+#: src/prefs_themes.c:1083
+msgid "URL"
+msgstr "URLa"
+
+# from: GTK 3
+#: src/prefs_themes.c:1121
+msgid "Preview"
+msgstr "Aurrebista"
+
+# from: Geany
+#: src/prefs_toolbar.c:925 src/toolbar.c:282
+msgid "Separator"
+msgstr "Bereizlea"
+
+# from: GTK 3
+#: src/prefs_toolbar.c:962 src/prefs_toolbar.c:1338
+msgid "Icon"
+msgstr "Ikonoa"
+
+# from: Gnumeric
+#: src/prefs_toolbar.c:1216 src/prefs_toolbar.c:1230 src/prefs_toolbar.c:1244
+msgid "Toolbars"
+msgstr "Tresna-barrak"
+
+# from: Gnumeric
+#: src/printing.c:435
+msgid "Print preview"
+msgstr "Inprimatzeko aurrebista"
+
+# from: LibreOffice
+#: src/printing.c:479
+msgid "First page"
+msgstr "Lehen orrialdea"
+
+# from: LibreOffice
+#: src/printing.c:489
+msgid "Last page"
+msgstr "Azken orrialdea"
+
+# from: GNOME Settings
+#: src/printing.c:499
+msgid "Zoom in"
+msgstr "Handiagotu"
+
+# from: GNOME Settings
+#: src/printing.c:501
+msgid "Zoom out"
+msgstr "Txikiagotu"
+
+# from: Gnumeric
+#: src/quote_fmt.c:85
+msgid "tab"
+msgstr "tabulazioa"
+
+# from: GNOME Settings
+#: src/send_message.c:360
+msgid "Connecting"
+msgstr "Konektatzen"
+
+# from: Gnumeric
+#: src/summary_search.c:447
+msgid "Condition:"
+msgstr "Baldintza:"
+
+# from: Geany
+#: src/summaryview.c:2884
+msgctxt "Column Header"
+msgid "_Mark"
+msgstr "Markatu"
+
+# from: Gnumeric
+#: src/summaryview.c:5029
+msgid "_Append"
+msgstr "Erantsi"
+
+# from: Gnumeric
+#: src/summaryview.c:5029
+msgid "_Overwrite"
+msgstr "Gainidatzi"
+
+# from: Xfce xfce4-panel
+#: src/summaryview.c:5822
+msgid "Filtering"
+msgstr "Iragazketa"
+
+# from: GNOME Settings
+#: src/summaryview.c:6574
+msgid "Encrypted"
+msgstr "Zifratua"
+
+# from: KDE Dolphin
+#: src/textview.c:2230
+msgid "Tags: "
+msgstr "Etiketak:"
+
+# from: GTK 3
+#: src/textview.c:2715
+msgid "Zoom _In"
+msgstr "Zooma handiagotu"
+
+# from: GTK 3
+#: src/textview.c:2724
+msgid "Zoom _Out"
+msgstr "Txikiagotu"
+
+# from: GTK 3
+#: src/textview.c:3103
+msgid "Co_py URL"
+msgstr "Kopiatu URLa"
+
+# from: GTK 3
+#: src/toolbar.c:256 src/toolbar.c:524
+msgid "Print"
+msgstr "Inprimatu"
+
+# from: LibreOffice
+#: src/toolbar.c:275 src/toolbar.c:543 src/toolbar.c:2573
+msgid "Sign"
+msgstr "Sinatu"
+
+# from: Xfce libxfce4ui
+#: src/toolbar.c:281 src/toolbar.c:2348
+msgid "Close window"
+msgstr "Itxi leihoa"
+
+# from: GTK 3
+#: src/toolbar.c:449 src/toolbar.c:505
+msgctxt "Toolbar"
+msgid "Trash"
+msgstr "Zakarrontzia"
+
+# from: LibreOffice
+#: src/toolbar.c:495
+msgid "Get"
+msgstr "Eskuratu"
+
+# from: Gnumeric
+#: src/toolbar.c:501
+msgid "All"
+msgstr "Denak"
+
+# from: Gnumeric
+#: src/toolbar.c:502
+msgid "List"
+msgstr "Zerrenda"
+
+# from: GTK 3
+#: src/toolbar.c:510
+msgid "Next"
+msgstr "Hurrengoa"
+
+# from: KDE KIO
+#: src/toolbar.c:520
+msgid "Read"
+msgstr "Irakurri"
+
+# from: KDE Dolphin
+#: src/toolbar.c:526
+msgid "Folders"
+msgstr "Karpetak"
+
+# from: GTK 3
+#: src/toolbar.c:536
+msgid "Edit"
+msgstr "Editatu"
+
+# from: GTK 3
+#: src/toolbar.c:546 src/toolbar.c:547
+msgid "Stop"
+msgstr "Gelditu"
+
+# from: GTK 3
+#: src/uri_opener.c:70
+msgid "C_opy URL"
+msgstr "Kopiatu URLa"
+
+# from: GTK 3
+#: src/uri_opener.c:243
+msgid "Select All"
+msgstr "Hautatu dena"
+
+# from: Ubuntu Ubiquity
+#: src/wizard.c:968
+msgid "Your name:"
+msgstr "Zure izena:"
+
+# from: Gnumeric
+#: src/wizard.c:1201 src/wizard.c:1646
+msgid "File:"
+msgstr "Fitxategia:"

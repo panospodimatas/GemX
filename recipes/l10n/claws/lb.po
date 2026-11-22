@@ -1,0 +1,1340 @@
+# claws in lb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lb\n"
+
+# from: Geany
+#: src/account.c:780 src/addressbook.c:1153 src/foldersel.c:347
+#: src/plugins/managesieve/sieve_manager.c:754
+msgid "_New"
+msgstr "Nei"
+
+# from: Geany
+#: src/account.c:788 src/addrduplicates.c:391 src/addressbook.c:399
+#: src/addressbook.c:429 src/addressbook.c:454 src/addressbook.c:471
+#: src/addressbook.c:1147 src/compose.c:615 src/gtk/quicksearch.c:941
+#: src/mainwindow.c:517 src/messageview.c:213
+#: src/plugins/fancy/fancy_prefs.c:290
+#: src/plugins/managesieve/sieve_editor.c:82
+#: src/plugins/managesieve/sieve_manager.c:760 src/prefs_account.c:2039
+#: src/prefs_account.c:2546 src/prefs_message.c:151 src/prefs_summaries.c:427
+#: src/prefs_summaries.c:521
+msgid "_Edit"
+msgstr "Beaarbeschten"
+
+# from: KDE Frameworks
+#: src/account.c:796 src/addrcustomattr.c:162 src/addrcustomattr.c:188
+#: src/addrcustomattr.c:493 src/addrduplicates.c:395 src/addrduplicates.c:791
+#: src/addressbook.c:1476 src/addressbook.c:1484 src/addressbook.c:2962
+#: src/addressbook.c:2990 src/addressbook.c:2997 src/editaddress.c:1325
+#: src/editaddress.c:1553 src/editaddress_other_attributes_ldap.c:431
+#: src/edittags.c:234 src/edittags.c:270 src/edittags.c:584 src/mh_gtk.c:207
+#: src/plugins/managesieve/sieve_manager.c:766 src/prefs_actions.c:724
+#: src/prefs_actions.c:746 src/prefs_customheader.c:255
+#: src/prefs_filtering.c:472 src/prefs_filtering.c:1196
+#: src/prefs_filtering.c:1216 src/prefs_template.c:315 src/prefs_template.c:898
+#: src/prefs_template.c:911 src/prefs_toolbar.c:1010 src/ssl_manager.c:209
+#: src/ssl_manager.c:451
+msgid "D_elete"
+msgstr "Läschen"
+
+# from: Geany
+#: src/account.c:804 src/addressbook.c:426 src/addressbook.c:462
+#: src/addressbook.c:478 src/compose.c:644 src/mainwindow.c:551
+#: src/messageview.c:229 src/plugins/managesieve/sieve_editor.c:96
+msgid "_Copy"
+msgstr "Kopéieren"
+
+# from: Geany
+#: src/account.c:820 src/editaddress.c:1323 src/gtk/foldersort.c:312
+#: src/prefs_actions.c:393 src/prefs_customheader.c:282
+#: src/prefs_display_header.c:384 src/prefs_filtering_action.c:615
+#: src/prefs_filtering.c:530 src/prefs_folder_column.c:312
+#: src/prefs_matcher.c:826 src/prefs_summary_column.c:326
+#: src/prefs_summary_open.c:288 src/prefs_template.c:365
+#: src/prefs_toolbar.c:1054
+msgid "_Up"
+msgstr "Erop"
+
+# from: Geany
+#: src/account.c:840 src/action.c:1409 src/addrduplicates.c:399
+#: src/addrduplicates.c:841 src/addressadd.c:599 src/addressbook.c:420
+#: src/addressbook.c:1430 src/addressbook.c:3265 src/addressbook.c:3317
+#: src/addressbook.c:4186 src/addressbook.c:4191 src/addressbook.c:4307
+#: src/addrindex.c:1837 src/alertpanel.c:139 src/alertpanel.c:203
+#: src/browseldap.c:301 src/compose.c:636 src/compose.c:10989
+#: src/edittags.c:589 src/exphtmldlg.c:193 src/exphtmldlg.c:295
+#: src/expldifdlg.c:323 src/gtk/about.c:931 src/gtk/icon_legend.c:184
+#: src/gtk/pluginwindow.c:391 src/gtk/prefswindow.c:512
+#: src/gtk/sslcertwindow.c:374 src/importldif.c:438 src/inc.c:844
+#: src/message_search.c:238 src/message_search.c:320 src/messageview.c:226
+#: src/mimeview.c:1873 src/mimeview.c:1890
+#: src/plugins/managesieve/sieve_editor.c:88
+#: src/plugins/managesieve/sieve_editor.c:632
+#: src/plugins/managesieve/sieve_manager.c:786
+#: src/plugins/pdf_viewer/poppler_viewer.c:1234
+#: src/plugins/pgpcore/sgpgme.c:1000 src/prefs_actions.c:915
+#: src/prefs_actions.c:920 src/prefs_actions.c:946 src/prefs_actions.c:1314
+#: src/prefs_filtering.c:1469 src/prefs_filtering.c:1493
+#: src/prefs_filtering.c:1516 src/prefs_matcher.c:2167 src/prefs_template.c:566
+#: src/prefs_template.c:591 src/prefs_template.c:596 src/prefs_themes.c:696
+#: src/ssl_manager.c:218 src/summary_search.c:495 src/summary_search.c:785
+msgid "_Close"
+msgstr "Zoumaachen"
+
+# from: LibreOffice
+#: src/account.c:1141 src/addrcustomattr.c:162 src/addrcustomattr.c:188
+#: src/addrcustomattr.c:496 src/addrduplicates.c:147 src/addrduplicates.c:791
+#: src/addressadd.c:299 src/addressbook.c:1476 src/addressbook.c:1484
+#: src/addressbook.c:2962 src/addressbook.c:2975 src/addressbook.c:2989
+#: src/addressbook.c:2996 src/addressbook_foldersel.c:210 src/addrgather.c:554
+#: src/compose.c:3712 src/compose.c:3844 src/compose.c:5152 src/compose.c:5189
+#: src/compose.c:5226 src/compose.c:5269 src/compose.c:5833 src/compose.c:6131
+#: src/compose.c:9563 src/compose.c:10768 src/compose.c:10773
+#: src/compose.c:10847 src/compose.c:11884 src/compose.c:12401
+#: src/editaddress.c:172 src/editaddress.c:815 src/editbook.c:196
+#: src/editgroup.c:405 src/editjpilot.c:305 src/editldap_basedn.c:238
+#: src/editldap.c:362 src/edittags.c:234 src/edittags.c:270 src/editvcard.c:203
+#: src/exphtmldlg.c:608 src/exphtmldlg.c:683 src/expldifdlg.c:673
+#: src/expldifdlg.c:749 src/export.c:174 src/foldersel.c:349
+#: src/folderview.c:2505 src/folderview.c:2563 src/grouplistdialog.c:241
+#: src/gtk/foldersort.c:244 src/gtk/gtkaspell.c:1504 src/gtk/inputdialog.c:376
+#: src/gtk/prefswindow.c:507 src/gtk/progressdialog.c:93 src/imap.c:1243
+#: src/imap_gtk.c:369 src/imap_gtk.c:519 src/imap_gtk.c:579 src/import.c:177
+#: src/importldif.c:925 src/importldif.c:991 src/importmutt.c:250
+#: src/importpine.c:249 src/inc.c:893 src/main.c:2197 src/mainwindow.c:3998
+#: src/mbox.c:549 src/messageview.c:2080 src/messageview.c:2091
+#: src/mh_gtk.c:207 src/mh_gtk.c:376 src/mimeview.c:1857 src/mimeview.c:2298
+#: src/news.c:407 src/news_gtk.c:252 src/password_gtk.c:215
+#: src/plugins/archive/archiver_gtk.c:117
+#: src/plugins/archive/archiver_gtk.c:575
+#: src/plugins/archive/archiver_gtk.c:622
+#: src/plugins/archive/archiver_gtk.c:945
+#: src/plugins/archive/archiver_gtk.c:1042
+#: src/plugins/att_remover/att_remover.c:383
+#: src/plugins/att_remover/att_remover.c:425
+#: src/plugins/attachwarner/attachwarner.c:218
+#: src/plugins/clamd/clamav_plugin_gtk.c:92
+#: src/plugins/keyword_warner/keyword_warner.c:196
+#: src/plugins/mailmbox/plugin_gtk.c:302 src/plugins/mailmbox/plugin_gtk.c:336
+#: src/plugins/managesieve/sieve_editor.c:336
+#: src/plugins/managesieve/sieve_editor.c:435
+#: src/plugins/managesieve/sieve_editor.c:632
+#: src/plugins/managesieve/sieve_manager.c:330
+#: src/plugins/notification/notification_foldercheck.c:585
+#: src/plugins/notification/notification_trayicon.c:550
+#: src/plugins/pgpcore/passphrase.c:122 src/plugins/pgpcore/select-keys.c:500
+#: src/plugins/rssyl/rssyl_cb_menu.c:189 src/plugins/rssyl/rssyl_cb_menu.c:356
+#: src/plugins/rssyl/rssyl_feed_props.c:477
+#: src/plugins/rssyl/rssyl_subscribe_gtk.c:46
+#: src/plugins/vcalendar/vcalendar.c:122 src/plugins/vcalendar/vcalendar.c:1063
+#: src/plugins/vcalendar/vcal_folder.c:2028
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:933 src/prefs_actions.c:219
+#: src/prefs_actions.c:724 src/prefs_actions.c:746 src/prefs_customheader.c:176
+#: src/prefs_customheader.c:695 src/prefs_display_header.c:245
+#: src/prefs_filtering_action.c:392 src/prefs_filtering.c:351
+#: src/prefs_filtering.c:1196 src/prefs_filtering.c:1216
+#: src/prefs_folder_column.c:341 src/prefs_folder_item.c:1811
+#: src/prefs_matcher.c:572 src/prefs_summaries.c:321
+#: src/prefs_summary_column.c:355 src/prefs_summary_open.c:180
+#: src/prefs_template.c:398 src/prefs_template.c:898 src/prefs_template.c:911
+#: src/prefs_themes.c:577 src/send_message.c:300 src/ssl_manager.c:451
+#: src/summaryview.c:1334 src/summaryview.c:4561 src/summaryview.c:5030
+#: src/summaryview.c:5086 src/summaryview.c:5825 src/textview.c:3114
+#: src/toolbar.c:3107 src/wizard.c:1833
+msgid "_Cancel"
+msgstr "Ofbriechen"
+
+# from: KDE Frameworks
+#: src/account.c:1141 src/addrcustomattr.c:218 src/addressbook.c:430
+#: src/addressbook.c:455 src/addressbook.c:472 src/addressbook.c:1150
+#: src/edittags.c:297 src/imap_gtk.c:369
+#: src/plugins/archive/archiver_gtk.c:1309
+#: src/plugins/att_remover/att_remover.c:425
+#: src/plugins/mailmbox/plugin_gtk.c:336
+#: src/plugins/managesieve/sieve_manager.c:330
+#: src/plugins/rssyl/rssyl_cb_menu.c:189
+#: src/plugins/vcalendar/vcal_folder.c:2028 src/prefs_actions.c:1105
+#: src/prefs_customheader.c:695 src/prefs_display_header.c:327
+#: src/prefs_filtering.c:1689 src/prefs_template.c:1104 src/summaryview.c:4561
+msgid "_Delete"
+msgstr "Läschen"
+
+# from: LibreOffice
+#: src/account.c:1627 src/addrduplicates.c:470 src/addressadd.c:220
+#: src/addressbook.c:126 src/compose.c:7511 src/editaddress.c:1478
+#: src/editaddress.c:1500 src/editaddress.c:1519
+#: src/editaddress_other_attributes_ldap.c:369
+#: src/editaddress_other_attributes_ldap.c:389 src/editbook.c:168
+#: src/editgroup.c:286 src/editjpilot.c:255 src/editldap.c:426
+#: src/editvcard.c:171 src/importmutt.c:221 src/importpine.c:220
+#: src/mimeview.c:311 src/plugins/managesieve/sieve_manager.c:470
+#: src/plugins/pdf_viewer/poppler_viewer.c:1866
+#: src/plugins/pgpcore/select-keys.c:466 src/prefs_filtering.c:384
+#: src/prefs_filtering.c:1861 src/prefs_summaries.c:544 src/prefs_template.c:77
+#: src/prefs_themes.c:1071
+msgid "Name"
+msgstr "Numm"
+
+# from: Firefox
+#: src/action.c:1407 src/message_search.c:244 src/summary_search.c:501
+msgid "_Stop"
+msgstr "Stopp"
+
+# from: LibreOffice
+#: src/addr_compl.c:698 src/addressbook.c:5016
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:323
+msgid "Group"
+msgstr "Grupp"
+
+# from: LibreOffice
+#: src/addrcustomattr.c:199 src/compose.c:9846 src/exphtmldlg.c:181
+#: src/expldifdlg.c:191 src/expldifdlg.c:247 src/file_checker.c:83
+#: src/file_checker.c:107 src/folderview.c:887 src/folderview.c:1115
+#: src/folderview.c:2551 src/folderview.c:2673 src/inc.c:1676 src/main.c:405
+#: src/mainwindow.c:2864 src/mainwindow.c:2869 src/mainwindow.c:4201
+#: src/message_search.c:335 src/mimeview.c:1826
+#: src/plugins/libravatar/libravatar_prefs.c:179
+#: src/plugins/pgpcore/pgp_viewer.c:181 src/plugins/pgpcore/select-keys.c:710
+#: src/plugins/pgpcore/sgpgme.c:1084 src/plugins/pgpcore/sgpgme.c:1207
+#: src/plugins/vcalendar/vcalendar.c:966 src/prefs_migration.c:62
+#: src/prefs_themes.c:508 src/prefs_themes.c:564 src/summary_search.c:797
+#: src/summaryview.c:1334 src/summaryview.c:1943 src/summaryview.c:1991
+#: src/summaryview.c:2028 src/summaryview.c:2076 src/summaryview.c:2110
+#: src/summaryview.c:2144 src/summaryview.c:2178 src/summaryview.c:2208
+#: src/summaryview.c:4275 src/summaryview.c:4321 src/summaryview.c:6092
+#: src/toolbar.c:3087
+msgid "_No"
+msgstr "Nee"
+
+# from: LibreOffice
+#: src/addrcustomattr.c:199 src/compose.c:9846 src/compose.c:12401
+#: src/exphtmldlg.c:181 src/expldifdlg.c:191 src/expldifdlg.c:247
+#: src/file_checker.c:83 src/file_checker.c:107 src/folderview.c:887
+#: src/folderview.c:1115 src/folderview.c:2551 src/folderview.c:2673
+#: src/inc.c:1676 src/main.c:405 src/mainwindow.c:2864 src/mainwindow.c:2869
+#: src/message_search.c:335 src/mimeview.c:1827
+#: src/plugins/libravatar/libravatar_prefs.c:179
+#: src/plugins/pgpcore/select-keys.c:710 src/plugins/pgpcore/sgpgme.c:1084
+#: src/plugins/pgpcore/sgpgme.c:1207 src/plugins/vcalendar/vcalendar.c:123
+#: src/plugins/vcalendar/vcalendar.c:966 src/prefs_migration.c:62
+#: src/prefs_themes.c:508 src/prefs_themes.c:564 src/summary_search.c:797
+#: src/summaryview.c:1334 src/summaryview.c:1943 src/summaryview.c:1991
+#: src/summaryview.c:2028 src/summaryview.c:2076 src/summaryview.c:2110
+#: src/summaryview.c:2144 src/summaryview.c:2178 src/summaryview.c:2208
+#: src/summaryview.c:4275 src/summaryview.c:4321 src/summaryview.c:5086
+#: src/summaryview.c:6092 src/toolbar.c:3087
+msgid "_Yes"
+msgstr "Jo"
+
+# from: LibreOffice
+#: src/addrcustomattr.c:490 src/editaddress.c:1327 src/editaddress.c:1559
+#: src/editaddress_other_attributes_ldap.c:437 src/editgroup.c:344
+#: src/edittags.c:579 src/prefs_actions.c:320 src/prefs_customheader.c:248
+#: src/prefs_display_header.c:320 src/prefs_display_header.c:371
+#: src/prefs_filtering_action.c:580 src/prefs_filtering.c:455
+#: src/prefs_folder_column.c:271 src/prefs_matcher.c:791
+#: src/prefs_summary_column.c:285 src/prefs_summary_open.c:240
+#: src/prefs_template.c:298 src/prefs_toolbar.c:998
+msgid "_Add"
+msgstr "Bäisetzen"
+
+# from: LibreOffice
+#: src/addrcustomattr.c:497 src/addressadd.c:300
+#: src/addressbook_foldersel.c:211 src/addrgather.c:555 src/alertpanel.c:385
+#: src/compose.c:9564 src/editaddress.c:172 src/editaddress.c:816
+#: src/editbook.c:197 src/editgroup.c:406 src/editjpilot.c:306
+#: src/editldap_basedn.c:239 src/editldap.c:363 src/editvcard.c:204
+#: src/export.c:175 src/foldersel.c:350 src/grouplistdialog.c:243
+#: src/gtk/foldersort.c:245 src/gtk/gtkaspell.c:1506 src/gtk/inputdialog.c:378
+#: src/gtk/prefswindow.c:508 src/import.c:178 src/importmutt.c:251
+#: src/importpine.c:250 src/main.c:2197 src/password_gtk.c:217
+#: src/plugins/archive/archiver_gtk.c:575
+#: src/plugins/archive/archiver_gtk.c:622
+#: src/plugins/archive/archiver_gtk.c:749
+#: src/plugins/archive/archiver_gtk.c:1044
+#: src/plugins/att_remover/att_remover.c:384
+#: src/plugins/managesieve/sieve_editor.c:633
+#: src/plugins/notification/notification_foldercheck.c:586
+#: src/plugins/notification/notification_trayicon.c:550
+#: src/plugins/pgpcore/passphrase.c:123
+#: src/plugins/rssyl/rssyl_feed_props.c:483
+#: src/plugins/rssyl/rssyl_subscribe_gtk.c:47
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1804
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1928 src/prefs_actions.c:220
+#: src/prefs_customheader.c:177 src/prefs_display_header.c:246
+#: src/prefs_filtering_action.c:393 src/prefs_filtering.c:352
+#: src/prefs_folder_column.c:342 src/prefs_matcher.c:573
+#: src/prefs_summaries.c:322 src/prefs_summary_column.c:356
+#: src/prefs_summary_open.c:181 src/prefs_template.c:399
+msgid "_OK"
+msgstr "OK"
+
+# from: Geany
+#: src/addrduplicates.c:147 src/addressbook.c:1158 src/compose.c:671
+#: src/messageview.c:232 src/plugins/managesieve/sieve_editor.c:102
+msgid "_Find"
+msgstr "Fannen"
+
+# from: LibreOffice
+#: src/addressbook.c:398
+msgid "_Book"
+msgstr "Buch"
+
+# from: Geany
+#: src/addressbook.c:400 src/compose.c:620 src/mainwindow.c:520
+#: src/messageview.c:216
+msgid "_Tools"
+msgstr "Geschir"
+
+# from: Geany
+#: src/addressbook.c:419 src/compose.c:632 src/editaddress.c:1326
+#: src/editaddress.c:1556 src/editaddress_other_attributes_ldap.c:434
+#: src/plugins/managesieve/sieve_editor.c:85
+#: src/plugins/managesieve/sieve_editor.c:435
+#: src/plugins/managesieve/sieve_editor.c:634 src/wizard.c:1832
+msgid "_Save"
+msgstr "Späicheren"
+
+# from: Geany
+#: src/addressbook.c:425 src/addressbook.c:461 src/addressbook.c:477
+msgid "C_ut"
+msgstr "Ausschneiden"
+
+# from: Geany
+#: src/addressbook.c:427 src/addressbook.c:463 src/addressbook.c:479
+#: src/compose.c:645 src/plugins/managesieve/sieve_editor.c:97
+msgid "_Paste"
+msgstr "Afügen"
+
+# from: LibreOffice
+#: src/addressbook.c:497 src/crash.c:460 src/crash.c:479 src/importldif.c:114
+#: src/plugins/pgpcore/select-keys.c:249 src/plugins/pgpcore/sgpgme.c:330
+#: src/plugins/pgpcore/sgpgme.c:358 src/plugins/vcalendar/day-view.c:405
+#: src/plugins/vcalendar/month-view.c:423 src/prefs_themes.c:896
+#: src/prefs_themes.c:928 src/prefs_themes.c:929
+msgid "Unknown"
+msgstr "Onbekannt"
+
+# from: Geany
+#: src/addressbook.c:1101 src/editldap.c:777
+msgid "Search"
+msgstr "Sichen"
+
+# from: KDE Frameworks
+#: src/addressbook.c:2961 src/addressbook.c:2989 src/addressbook.c:2996
+#: src/plugins/archive/archiver_prefs.c:430 src/prefs_filtering_action.c:171
+#: src/toolbar.c:506
+msgid "Delete"
+msgstr "Läschen"
+
+# from: LibreOffice
+#: src/addressbook.c:5028 src/exporthtml.c:874 src/folderview.c:365
+#: src/folderview.c:453 src/prefs_account.c:3487 src/prefs_folder_column.c:77
+msgid "Folder"
+msgstr "Dossier"
+
+# from: LibreOffice
+#: src/addrgather.c:585 src/exphtmldlg.c:640 src/expldifdlg.c:705
+#: src/importldif.c:967
+msgid "Finish"
+msgstr "Fäerdeg"
+
+# from: Geany
+#: src/alertpanel.c:167 src/compose.c:5865 src/compose.c:6443
+#: src/compose.c:12401 src/file_checker.c:83 src/file_checker.c:107
+#: src/messageview.c:861 src/mimeview.c:1890 src/plugins/pgpcore/sgpgme.c:996
+#: src/plugins/vcalendar/vcalendar.c:122 src/summaryview.c:5086
+msgid "Warning"
+msgstr "Warnung"
+
+# from: Geany
+#: src/alertpanel.c:180 src/alertpanel.c:203 src/compose.c:5833 src/inc.c:734
+#: src/plugins/pgpcore/sgpgme.c:342 src/plugins/pgpcore/sgpgme.c:497
+msgid "Error"
+msgstr "Feeler"
+
+# from: Ubuntu Ubiquity
+#: src/compose.c:602
+msgid "_Add..."
+msgstr "Bäifügen..."
+
+# from: LibreOffice
+#: src/compose.c:603 src/editgroup.c:373 src/mh_gtk.c:376
+#: src/plugins/mailmbox/plugin_gtk.c:302 src/plugins/rssyl/rssyl_cb_menu.c:356
+#: src/prefs_actions.c:336 src/prefs_display_header.c:377
+#: src/prefs_filtering_action.c:591 src/prefs_folder_column.c:278
+#: src/prefs_matcher.c:802 src/prefs_summary_column.c:292
+#: src/prefs_summary_open.c:246 src/prefs_themes.c:1179
+msgid "_Remove"
+msgstr "Ewechmaachen"
+
+# from: LibreOffice
+#: src/compose.c:605 src/folderview.c:258
+msgid "_Properties..."
+msgstr "Eegeschaften..."
+
+# from: LibreOffice
+#: src/compose.c:617
+msgid "_Spelling"
+msgstr "Orthographie"
+
+# from: Geany
+#: src/compose.c:619 src/compose.c:686
+msgid "_Options"
+msgstr "Optiounen"
+
+# from: Geany
+#: src/compose.c:621 src/mainwindow.c:522 src/messageview.c:217
+msgid "_Help"
+msgstr "Hëllef"
+
+# from: Geany
+#: src/compose.c:634
+msgid "_Print"
+msgstr "Drécken"
+
+# from: Geany
+#: src/compose.c:639 src/plugins/managesieve/sieve_editor.c:91
+msgid "_Undo"
+msgstr "Réckgängeg"
+
+# from: Geany
+#: src/compose.c:640 src/plugins/managesieve/sieve_editor.c:92
+msgid "_Redo"
+msgstr "Widderhuelen"
+
+# from: Geany
+#: src/compose.c:643 src/plugins/managesieve/sieve_editor.c:95
+msgid "Cu_t"
+msgstr "Ausschneiden"
+
+# from: Geany
+#: src/compose.c:704 src/mainwindow.c:620 src/messageview.c:274
+msgid "Baltic"
+msgstr "Baltesch"
+
+# from: Geany
+#: src/compose.c:705 src/mainwindow.c:621 src/messageview.c:275
+msgid "Hebrew"
+msgstr "Hebräesch"
+
+# from: Geany
+#: src/compose.c:706 src/mainwindow.c:622 src/messageview.c:276
+msgid "Arabic"
+msgstr "Arabesch"
+
+# from: Geany
+#: src/compose.c:707 src/mainwindow.c:623 src/messageview.c:277
+msgid "Cyrillic"
+msgstr "Kyrillesch"
+
+# from: Geany
+#: src/compose.c:708 src/mainwindow.c:624 src/messageview.c:278
+msgid "Japanese"
+msgstr "Japanesch"
+
+# from: Geany
+#: src/compose.c:710 src/mainwindow.c:626 src/messageview.c:280
+msgid "Korean"
+msgstr "Koreanesch"
+
+# from: Geany
+#: src/compose.c:711 src/mainwindow.c:627 src/messageview.c:281
+msgid "Thai"
+msgstr "Thai"
+
+# from: LibreOffice
+#: src/compose.c:738 src/compose.c:748
+msgid "_Normal"
+msgstr "Normal"
+
+# from: LibreOffice
+#: src/compose.c:739 src/mainwindow.c:668 src/messageview.c:306
+#: src/summaryview.c:429
+msgid "_All"
+msgstr "All"
+
+# from: LibreOffice
+#: src/compose.c:755 src/mainwindow.c:885 src/messageview.c:356
+msgid "_Automatic"
+msgstr "Automatesch"
+
+# from: Geany
+#: src/compose.c:3713 src/compose.c:10847 src/compose.c:11884
+msgid "_Insert"
+msgstr "Afügen"
+
+# from: LibreOffice
+#: src/compose.c:7505 src/mimeview.c:310
+#: src/plugins/att_remover/att_remover.c:302
+#: src/plugins/pgpcore/select-keys.c:454 src/prefs_matcher.c:640
+#: src/prefs_summaries.c:700 src/prefs_summary_column.c:84
+#: src/summaryview.c:468
+msgid "Size"
+msgstr "Gréisst"
+
+# from: LibreOffice
+#: src/compose.c:7598 src/editjpilot.c:277 src/editldap.c:514
+#: src/editvcard.c:193 src/export.c:161 src/import.c:164 src/importmutt.c:240
+#: src/importpine.c:239 src/plugins/archive/archiver_gtk.c:1077
+#: src/plugins/bogofilter/bogofilter_gtk.c:213
+#: src/plugins/bogofilter/bogofilter_gtk.c:236
+#: src/plugins/bsfilter/bsfilter_gtk.c:180
+#: src/plugins/clamd/clamav_plugin_gtk.c:295
+#: src/plugins/spamassassin/spamassassin_gtk.c:429 src/prefs_summaries.c:468
+msgid "_Browse"
+msgstr "Duerchsichen"
+
+# from: Geany
+#: src/compose.c:8780 src/plugins/archive/archiver_gtk.c:1176
+msgid "_None"
+msgstr "Ouni"
+
+# from: Geany
+#: src/compose.c:9489
+msgid "Properties"
+msgstr "Eegenschaften"
+
+# from: Geany
+#: src/compose.c:10773
+msgid "_Don't save"
+msgstr "Net späicheren"
+
+# from: Geany
+#: src/compose.c:10847 src/prefs_actions.c:328 src/prefs_filtering_action.c:585
+#: src/prefs_filtering.c:463 src/prefs_matcher.c:796 src/prefs_template.c:306
+#: src/prefs_toolbar.c:1004
+msgid "_Replace"
+msgstr "Ersetzen"
+
+# from: Geany
+#: src/crash.c:255 src/expldifdlg.c:202 src/printing.c:507 src/toolbar.c:549
+#: src/uri_opener.c:224
+msgid "Close"
+msgstr "Zoumaachen"
+
+# from: LibreOffice
+#: src/editaddress.c:821
+msgid "Apply"
+msgstr "Uwennnen"
+
+# from: Geany
+#: src/editbook.c:181 src/editjpilot.c:268 src/editvcard.c:184
+#: src/importmutt.c:231 src/importpine.c:230 src/prefs_account.c:2508
+msgid "File"
+msgstr "Fichier"
+
+# from: Geany
+#: src/editldap.c:776 src/prefs_account.c:4131
+msgid "Basic"
+msgstr "Einfach"
+
+# from: LibreOffice
+#: src/exphtmldlg.c:392 src/expldifdlg.c:406 src/export.c:167 src/import.c:170
+#: src/importldif.c:567
+msgid "B_rowse"
+msgstr "Duerchsichen"
+
+# from: Geany
+#: src/exphtmldlg.c:448 src/gtk/colorlabel.c:369 src/gtk/colorlabel.c:495
+#: src/gtk/gtkaspell.c:1560 src/gtk/gtkaspell.c:2195 src/gtk/menu.c:126
+#: src/mainwindow.c:1176 src/plugins/archive/archiver_prefs.c:312
+#: src/plugins/libravatar/libravatar_prefs.c:319 src/prefs_account.c:1143
+#: src/prefs_toolbar.c:770 src/prefs_toolbar.c:1420 src/summaryview.c:6268
+msgid "None"
+msgstr "Ouni"
+
+# from: LibreOffice
+#: src/exphtmldlg.c:449 src/prefs_folder_item.c:531
+#: src/prefs_folder_item.c:1239 src/prefs_folder_item.c:1270
+#: src/prefs_other.c:323 src/prefs_other.c:436
+msgid "Default"
+msgstr "Standard"
+
+# from: Geany
+#: src/exphtmldlg.c:606 src/expldifdlg.c:671 src/importldif.c:923
+#: src/message_search.c:228 src/summary_search.c:485 src/wizard.c:1830
+msgid "_Previous"
+msgstr "Vireg"
+
+# from: Geany
+#: src/exphtmldlg.c:607 src/expldifdlg.c:672 src/importldif.c:924
+#: src/message_search.c:233 src/summary_search.c:490 src/wizard.c:1831
+msgid "_Next"
+msgstr "Nächsten"
+
+# from: Geany
+#: src/exphtmldlg.c:639
+msgid "Format"
+msgstr "Formateiren"
+
+# from: Geany
+#: src/foldersel.c:349
+msgid "Don't save"
+msgstr "Net späicheren"
+
+# from: Geany
+#: src/folderview.c:407 src/folderview.c:454
+#: src/plugins/notification/notification_lcdproc.c:141
+#: src/prefs_folder_column.c:78 src/prefs_matcher.c:401 src/summaryview.c:6536
+msgid "New"
+msgstr "Nei"
+
+# from: Geany
+#: src/grouplistdialog.c:201
+msgid " Search "
+msgstr "Sichen"
+
+# from: Geany
+#: src/grouplistdialog.c:216 src/prefs_send.c:188
+msgid "Messages"
+msgstr "Messagen"
+
+# from: LibreOffice
+#: src/grouplistdialog.c:217 src/plugins/att_remover/att_remover.c:301
+msgid "Type"
+msgstr "Typ"
+
+# from: Geany
+#: src/grouplistdialog.c:239
+msgid "_Refresh"
+msgstr "Nei lueden"
+
+# from: Geany
+#: src/grouplistdialog.c:361 src/plugins/att_remover/att_remover.c:299
+#: src/plugins/vcalendar/vcal_manager.c:114
+#: src/plugins/vcalendar/vcal_manager.c:148
+msgid "unknown"
+msgstr "onbekannt"
+
+# from: Geany
+#: src/gtk/about.c:367
+msgid "Contributors"
+msgstr "Kollaborateuren"
+
+# from: Geany
+#: src/gtk/about.c:891
+msgid "_Info"
+msgstr "Info"
+
+# from: Geany
+#: src/gtk/about.c:903
+msgid "_Features"
+msgstr "Fonctiounen"
+
+# from: Geany
+#: src/gtk/about.c:909
+msgid "_License"
+msgstr "Lizenz"
+
+# from: LibreOffice
+#: src/gtk/colorlabel.c:38 src/prefs_common.c:369
+msgid "Orange"
+msgstr "Orange"
+
+# from: LibreOffice
+#: src/gtk/colorlabel.c:39 src/prefs_common.c:373
+msgid "Red"
+msgstr "Rout"
+
+# from: LibreOffice
+#: src/gtk/colorlabel.c:42 src/prefs_common.c:385
+msgid "Blue"
+msgstr "Blo"
+
+# from: LibreOffice
+#: src/gtk/colorlabel.c:43 src/prefs_common.c:389
+msgid "Green"
+msgstr "Gréng"
+
+# from: LibreOffice
+#: src/gtk/colorlabel.c:44 src/prefs_common.c:393
+msgid "Brown"
+msgstr "Brong"
+
+# from: LibreOffice
+#: src/gtk/colorlabel.c:52 src/prefs_common.c:425
+msgid "Magenta"
+msgstr "Magenta"
+
+# from: LibreOffice
+#: src/gtk/gtkaspell.c:1794 src/gtk/gtkaspell.c:1931
+msgid "More..."
+msgstr "Méi..."
+
+# from: LibreOffice
+#: src/gtk/headers.h:9 src/prefs_filtering_action.c:1225
+#: src/prefs_matcher.c:645 src/prefs_matcher.c:2218 src/prefs_summaries.c:701
+#: src/prefs_summary_column.c:83 src/quote_fmt.c:48 src/summaryview.c:467
+msgid "Date"
+msgstr "Datum"
+
+# from: Geany
+#: src/gtk/headers.h:9
+msgid "Date:"
+msgstr "Datum:"
+
+# from: LibreOffice
+#: src/gtk/headers.h:20 src/plugins/rssyl/rssyl_feed_props.c:416
+msgid "Comments"
+msgstr "Kommentaren"
+
+# from: Geany
+#: src/gtk/headers.h:37 src/gtk/progressdialog.c:143
+#: src/gtk/sslcertwindow.c:188 src/prefs_summaries.c:709
+#: src/prefs_summary_column.c:78 src/prefs_themes.c:1109 src/ssl_manager.c:124
+#: src/summaryview.c:2894
+msgid "Status"
+msgstr "Status"
+
+# from: Geany
+#: src/gtk/pluginwindow.c:303 src/plugins/acpi_notifier/acpi_notifier.c:775
+#: src/plugins/address_keeper/address_keeper_prefs.c:280
+#: src/plugins/archive/archiver_prefs.c:105
+#: src/plugins/attachwarner/attachwarner_prefs.c:234
+#: src/plugins/bogofilter/bogofilter_gtk.c:482
+#: src/plugins/bsfilter/bsfilter_gtk.c:399
+#: src/plugins/clamd/clamav_plugin_gtk.c:537
+#: src/plugins/fancy/fancy_prefs.c:105
+#: src/plugins/fetchinfo/fetchinfo_plugin_gtk.c:181
+#: src/plugins/keyword_warner/keyword_warner_prefs.c:234
+#: src/plugins/libravatar/libravatar_prefs.c:567
+#: src/plugins/litehtml_viewer/lh_prefs.c:73
+#: src/plugins/managesieve/sieve_prefs.c:423
+#: src/plugins/notification/notification_prefs.c:420
+#: src/plugins/notification/notification_prefs.c:436
+#: src/plugins/notification/notification_prefs.c:455
+#: src/plugins/notification/notification_prefs.c:473
+#: src/plugins/notification/notification_prefs.c:491
+#: src/plugins/notification/notification_prefs.c:509
+#: src/plugins/notification/notification_prefs.c:527
+#: src/plugins/notification/notification_prefs.c:545
+#: src/plugins/notification/notification_prefs.c:563
+#: src/plugins/pgpcore/prefs_gpg.c:687 src/plugins/pgpcore/prefs_gpg.c:707
+#: src/plugins/rssyl/rssyl_prefs.c:66
+#: src/plugins/spam_report/spam_report_prefs.c:82
+#: src/plugins/spamassassin/spamassassin_gtk.c:665
+#: src/plugins/vcalendar/vcal_prefs.c:775 src/prefs_toolbar.c:924
+msgid "Plugins"
+msgstr "Plugins"
+
+# from: LibreOffice
+#: src/gtk/pluginwindow.c:353 src/prefs_summaries.c:271
+msgid "Description"
+msgstr "Beschreiwung"
+
+# from: LibreOffice
+#: src/gtk/prefswindow.c:506 src/gtk/prefswindow.c:511
+#: src/plugins/archive/archiver_gtk.c:944
+#: src/plugins/clamd/clamav_plugin_gtk.c:91
+msgid "_Apply"
+msgstr "Uwennnen"
+
+# from: KDE Frameworks
+#: src/gtk/quicksearch.c:932 src/gtk/quicksearch.c:997
+#: src/gtk/quicksearch.c:1026 src/plugins/libravatar/libravatar_prefs.c:256
+#: src/prefs_actions.c:344 src/prefs_filtering.c:479 src/prefs_template.c:323
+#: src/summary_search.c:317
+msgid "C_lear"
+msgstr "Eidelmaachen"
+
+# from: Geany
+#: src/gtk/quicksearch.c:951 src/gtk/quicksearch.c:995
+#: src/gtk/quicksearch.c:1024 src/prefs_actions.c:352
+#: src/prefs_filtering_action.c:562 src/prefs_matcher.c:774
+#: src/prefs_summaries.c:561 src/prefs_template.c:331 src/quote_fmt.c:526
+#: src/ssl_manager.c:214
+msgid "_Information"
+msgstr "Informatioun"
+
+# from: Geany
+#: src/gtk/quicksearch.c:996 src/gtk/quicksearch.c:1025
+#: src/gtk/quicksearch.c:1031
+msgid "E_dit"
+msgstr "Beaarbeschten"
+
+# from: Geany
+#: src/gtk/sslcertwindow.c:194 src/gtk/sslcertwindow.c:233
+msgid "Name: "
+msgstr "Numm:"
+
+# from: Geany
+#: src/image_viewer.c:314 src/mimeview.c:2616
+#: src/plugins/pdf_viewer/poppler_viewer.c:705
+msgid "Filename:"
+msgstr "Numm vum Fichier:"
+
+# from: Geany
+#: src/imap_gtk.c:519
+msgid "_Search"
+msgstr "Sichen"
+
+# from: Firefox
+#: src/importldif.c:702
+msgid "R"
+msgstr "R"
+
+# from: Firefox
+#: src/importldif.c:707 src/summaryview.c:462
+msgid "S"
+msgstr "S"
+
+# from: LibreOffice
+#: src/importldif.c:783
+msgid " Modify "
+msgstr "Veränneren"
+
+# from: Geany
+#: src/inc.c:1639 src/plugins/notification/notification_prefs.c:1104
+#: src/plugins/notification/notification_prefs.c:1395
+#: src/plugins/notification/notification_prefs.c:1701
+#: src/plugins/spamassassin/spamassassin_gtk.c:402 src/prefs_account.c:1890
+#: src/prefs_other.c:482 src/prefs_receive.c:203 src/prefs_summaries.c:618
+msgid "seconds"
+msgstr "sekonnen"
+
+# from: Geany
+#: src/mainwindow.c:516 src/messageview.c:212
+msgid "_File"
+msgstr "Fichier"
+
+# from: Geany
+#: src/mainwindow.c:518 src/messageview.c:214 src/summaryview.c:443
+msgid "_View"
+msgstr "Usicht"
+
+# from: LibreOffice
+#: src/mainwindow.c:544 src/messageview.c:224
+msgid "_Print..."
+msgstr "Printen..."
+
+# from: Geany
+#: src/mainwindow.c:561
+msgid "_Toolbar"
+msgstr "Geschirleescht"
+
+# from: Firefox
+#: src/mainwindow.c:572
+msgid "_Sort"
+msgstr "Zortéieren"
+
+# from: Geany
+#: src/mainwindow.c:579 src/messageview.c:235
+msgid "_Go to"
+msgstr "Goen"
+
+# from: Geany
+#: src/mainwindow.c:641 src/messageview.c:293 src/toolbar.c:503
+msgid "Open"
+msgstr "Opmaachen"
+
+# from: KDE Frameworks
+#: src/mainwindow.c:674 src/messageview.c:311 src/summaryview.c:433
+#: src/toolbar.c:2490
+msgid "_Forward"
+msgstr "No Vir"
+
+# from: Geany
+#: src/mainwindow.c:681
+msgid "Help"
+msgstr "Hëllef"
+
+# from: Geany
+#: src/mainwindow.c:702
+msgid "_Mark"
+msgstr "Markéieren"
+
+# from: LibreOffice
+#: src/mainwindow.c:813
+msgid "_Manual"
+msgstr "Manuell"
+
+# from: Geany
+#: src/mainwindow.c:835
+msgid "_Fullscreen"
+msgstr "Vollbildschierm"
+
+# from: LibreOffice
+#: src/mainwindow.c:853
+msgid "_Standard"
+msgstr "Standard"
+
+# from: LibreOffice
+#: src/mainwindow.c:2451 src/mainwindow.c:2458 src/mainwindow.c:2501
+#: src/mainwindow.c:2534 src/mainwindow.c:2566 src/mainwindow.c:2611
+#: src/plugins/notification/notification_trayicon.c:372
+#: src/plugins/rssyl/opml_import.c:69 src/prefs_folder_item.c:1135
+msgid "Untitled"
+msgstr "Ouni Numm"
+
+# from: KDE Frameworks
+#: src/mainwindow.c:3998
+msgid "_Quit"
+msgstr "Ophalen"
+
+# from: Geany
+#: src/matcher.c:527 src/matcher.c:532 src/matcher.c:551 src/matcher.c:556
+#: src/message_search.c:215 src/prefs_matcher.c:748 src/summary_search.c:458
+msgid "Case sensitive"
+msgstr "Grouss an Klengschreiwung ënnerscheeden"
+
+# from: Geany
+#: src/mimeview.c:227 src/prefs_actions.c:1314
+msgid "_Open"
+msgstr "Opmaachen"
+
+# from: Geany
+#: src/mimeview.c:231 src/prefs_filtering_action.c:170
+msgid "Copy"
+msgstr "Kopéieren"
+
+# from: LibreOffice
+#: src/mimeview.c:1857
+msgid "Ignore"
+msgstr "Ignoréieren"
+
+# from: Geany
+#: src/mimeview.c:2052 src/plugins/fancy/fancy_viewer.c:815
+#: src/summaryview.c:5018
+msgid "Save as"
+msgstr "Späicheren als"
+
+# from: Geany
+#: src/mimeview.c:2601
+msgid "Type:"
+msgstr "Typ:"
+
+# from: LibreOffice
+#: src/plugins/acpi_notifier/acpi_notifier.c:307
+#: src/plugins/acpi_notifier/acpi_notifier.c:313
+#: src/plugins/acpi_notifier/acpi_notifier.c:319
+msgid "on"
+msgstr "den"
+
+# from: LibreOffice
+#: src/plugins/archive/archiver_gtk.c:837
+#: src/plugins/archive/archiver_gtk.c:845
+#: src/plugins/archive/archiver_gtk.c:853
+#: src/plugins/pdf_viewer/poppler_viewer.c:725 src/prefs_folder_item.c:533
+#: src/prefs_folder_item.c:1241 src/prefs_folder_item.c:1272
+msgid "Yes"
+msgstr "Jo"
+
+# from: LibreOffice
+#: src/plugins/archive/archiver_gtk.c:837
+#: src/plugins/archive/archiver_gtk.c:845
+#: src/plugins/archive/archiver_gtk.c:853
+#: src/plugins/pdf_viewer/poppler_viewer.c:728 src/prefs_folder_item.c:532
+#: src/prefs_folder_item.c:1240 src/prefs_folder_item.c:1271
+#: src/prefs_summaries.c:447
+msgid "No"
+msgstr "Nee"
+
+# from: Geany
+#: src/plugins/archive/archiver_gtk.c:1094
+#: src/plugins/archive/archiver_prefs.c:224
+#: src/plugins/pgpcore/select-keys.c:496
+msgid "_Select"
+msgstr "Auswielen"
+
+# from: Geany
+#: src/plugins/archive/archiver_gtk.c:1301
+msgid "R_ename"
+msgstr "Ëmbenennen"
+
+# from: Geany
+#: src/plugins/archive/archiver_prefs.c:424
+msgid "Rename"
+msgstr "Ëmbenennen"
+
+# from: LibreOffice
+#: src/plugins/att_remover/att_remover.c:359
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:339
+msgid "Remove"
+msgstr "Ewechmaachen"
+
+# from: LibreOffice
+#: src/plugins/clamd/clamav_plugin_gtk.c:272
+msgid "MB"
+msgstr "MB"
+
+# from: LibreOffice
+#: src/plugins/clamd/clamav_plugin_gtk.c:329
+msgid "Br_owse"
+msgstr "Duerchsichen"
+
+# from: LibreOffice
+#: src/plugins/fancy/fancy_prefs.c:284
+#: src/plugins/notification/notification_prefs.c:1374
+#: src/plugins/pgpcore/prefs_gpg.c:208 src/plugins/rssyl/rssyl_prefs.c:182
+#: src/prefs_account.c:1620 src/prefs_account.c:1742 src/prefs_account.c:2540
+#: src/prefs_customheader.c:227
+msgid "Bro_wse"
+msgstr "Duerchsichen"
+
+# from: Firefox
+#: src/plugins/litehtml_viewer/lh_widget.cpp:91
+msgid "Open Link"
+msgstr "Link opmaachen"
+
+# from: LibreOffice
+#: src/plugins/managesieve/sieve_editor.c:81 src/summaryview.c:5825
+msgid "_Filter"
+msgstr "Filter"
+
+# from: KDE Frameworks
+#: src/plugins/managesieve/sieve_editor.c:87
+msgid "Re_vert"
+msgstr "Zerécksetzen"
+
+# from: KDE Frameworks
+#: src/plugins/managesieve/sieve_editor.c:336
+msgid "_Revert"
+msgstr "Zerécksetzen"
+
+# from: Geany
+#: src/plugins/managesieve/sieve_manager.c:483
+msgid "Active"
+msgstr "Aktiv"
+
+# from: Ubuntu Ubiquity
+#: src/plugins/managesieve/sieve_manager.c:631
+msgid "Connecting..."
+msgstr "Verbannen..."
+
+# from: Geany
+#: src/plugins/managesieve/sieve_manager.c:772
+msgid "_Rename"
+msgstr "Ëmbenennen"
+
+# from: Ubuntu Ubiquity
+#: src/plugins/managesieve/sieve_prefs.c:246
+#: src/plugins/rssyl/rssyl_feed_props.c:378
+#: src/plugins/vcalendar/vcal_prefs.c:400
+#: src/plugins/vcalendar/vcal_prefs.c:519 src/prefs_account.c:1469
+#: src/prefs_account.c:2122 src/prefs_account.c:3063 src/prefs_account.c:3091
+#: src/prefs_account.c:3286 src/prefs_proxy.c:134
+msgid "Password"
+msgstr "Passwuert"
+
+# from: LibreOffice
+#: src/plugins/managesieve/sieve_prefs.c:271 src/prefs_account.c:1791
+#: src/prefs_account.c:2076 src/prefs_send.c:261 src/prefs_send.c:328
+#: src/prefs_themes.c:1198
+msgid "Automatic"
+msgstr "Automatesch"
+
+# from: Geany
+#: src/plugins/notification/notification_prefs.c:493 src/prefs_actions.c:264
+#: src/prefs_receive.c:155
+msgid "Command"
+msgstr "Commande"
+
+# from: Geany
+#: src/plugins/notification/notification_prefs.c:967
+#: src/plugins/notification/notification_prefs.c:1180
+#: src/prefs_msg_colors.c:251 src/prefs_msg_colors.c:265
+#: src/prefs_msg_colors.c:279
+msgid "Background"
+msgstr "Hannergrond"
+
+# from: Firefox
+#: src/plugins/notification/notification_trayicon.c:132
+msgid "_Work Offline"
+msgstr "Offline schaffen"
+
+# from: LibreOffice
+#: src/plugins/pdf_viewer/poppler_viewer.c:710
+msgid "Author:"
+msgstr "Auteur : "
+
+# from: LibreOffice
+#: src/plugins/pdf_viewer/poppler_viewer.c:720
+msgid "Modified:"
+msgstr "Verännert:"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1979
+msgid "First Page"
+msgstr "Éischt Säit"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1982
+msgid "Previous Page"
+msgstr "Säit virdrunn"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1985
+msgid "Next Page"
+msgstr "Nächst Säit"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1988
+msgid "Last Page"
+msgstr "Lescht Säit"
+
+# from: Geany
+#: src/plugins/pdf_viewer/poppler_viewer.c:1991
+msgid "Zoom In"
+msgstr "Eran zoomen"
+
+# from: Geany
+#: src/plugins/pdf_viewer/poppler_viewer.c:1993
+msgid "Zoom Out"
+msgstr "Eraus zoomen"
+
+# from: LibreOffice
+#: src/plugins/pdf_viewer/poppler_viewer.c:2008
+msgid "Print Document"
+msgstr "Dokument drécken"
+
+# from: Geany
+#: src/plugins/pgpcore/select-keys.c:497
+msgid "_Other"
+msgstr "Anerer"
+
+# from: Geany
+#: src/plugins/python/python_plugin.c:525
+#: src/plugins/rssyl/rssyl_feed_props.c:466
+msgid "Refresh"
+msgstr "Nei lueden"
+
+# from: LibreOffice
+#: src/plugins/python/python_plugin.c:527 src/prefs_account.c:3052
+#: src/prefs_account.c:3080 src/prefs_account.c:3509 src/wizard.c:1217
+#: src/wizard.c:1659
+msgid "Browse"
+msgstr "Duerchsichen"
+
+# from: LibreOffice
+#: src/plugins/spam_report/spam_report_prefs.c:182 src/wizard.c:1227
+#: src/wizard.c:1595 src/wizard.c:1669
+msgid "Password:"
+msgstr "Passwuert:"
+
+# from: LibreOffice
+#: src/plugins/vcalendar/plugin.c:106
+msgid "Calendar"
+msgstr "Kalenner"
+
+# from: Ubuntu Ubiquity
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:338
+msgid "Add..."
+msgstr "Bäifügen..."
+
+# from: LibreOffice
+#: src/prefs_account.c:1328 src/wizard.c:1541
+msgid "Cancel"
+msgstr "Ofbriechen"
+
+# from: Geany
+#: src/prefs_account.c:1657 src/prefs_account.c:2287
+msgid "Select"
+msgstr "Auswielen"
+
+# from: KDE Frameworks
+#: src/prefs_account.c:2738 src/prefs_filtering_action.c:183
+#: src/prefs_folder_item.c:1647 src/prefs_quote.c:149 src/toolbar.c:504
+msgid "Forward"
+msgstr "No Vir"
+
+# from: Geany
+#: src/prefs_account.c:4223 src/prefs_folder_item.c:1957 src/prefs_quote.c:238
+msgid "Templates"
+msgstr "Virlagen"
+
+# from: Geany
+#: src/prefs_actions.c:383 src/prefs_filtering.c:510 src/prefs_template.c:355
+msgid "_Top"
+msgstr "Uewen"
+
+# from: Geany
+#: src/prefs_actions.c:411 src/prefs_filtering.c:558 src/prefs_template.c:383
+msgid "_Bottom"
+msgstr "Ënnen"
+
+# from: Geany
+#: src/prefs_compose_writing.c:242 src/toolbar.c:532
+msgid "Insert"
+msgstr "Afügen"
+
+# from: Geany
+#: src/prefs_filtering_action.c:173 src/prefs_summaries.c:708
+#: src/prefs_summary_column.c:77 src/toolbar.c:514
+msgid "Mark"
+msgstr "Markéieren"
+
+# from: Geany
+#: src/prefs_filtering_action.c:430 src/prefs_filtering.c:423
+msgid "Action"
+msgstr "Aktioun"
+
+# from: LibreOffice
+#: src/prefs_filtering_action.c:1392
+msgid "Color"
+msgstr "Faarf"
+
+# from: LibreOffice
+#: src/prefs_filtering.c:265 src/prefs_filtering.c:853
+#: src/prefs_filtering.c:969
+msgctxt "Filtering Account Menu"
+msgid "All"
+msgstr "All"
+
+# from: LibreOffice
+#: src/prefs_filtering.c:405
+msgid "Condition"
+msgstr "Konditioun"
+
+# from: Geany
+#: src/prefs_filtering.c:1849
+msgid "Enable"
+msgstr "Aschalten"
+
+# from: LibreOffice
+#: src/prefs_folder_item.c:322
+msgid "Normal"
+msgstr "Normal"
+
+# from: Geany
+#: src/prefs_folder_item.c:1924
+msgid "General"
+msgstr "Allgemeng"
+
+# from: LibreOffice
+#: src/prefs_fonts.c:147
+msgid "Bold"
+msgstr "Fett"
+
+# from: Geany
+#: src/prefs_fonts.c:251 src/prefs_msg_colors.c:581 src/prefs_summaries.c:951
+#: src/prefs_themes.c:426
+msgid "Display"
+msgstr "Uweisen"
+
+# from: Geany
+#: src/prefs_gtk.c:910 src/toolbar.c:259 src/toolbar.c:527
+msgid "Preferences"
+msgstr "Astellungen"
+
+# from: Geany
+#: src/prefs_logging.c:410 src/prefs_msg_colors.c:143 src/prefs_other.c:735
+msgid "Other"
+msgstr "Anerer"
+
+# from: LibreOffice
+#: src/prefs_matcher.c:715 src/prefs_matcher.c:1655 src/prefs_matcher.c:1670
+#: src/prefs_matcher.c:2582
+msgctxt "Filtering Matcher Menu"
+msgid "All"
+msgstr "All"
+
+# from: Geany
+#: src/prefs_matcher.c:2041
+msgid "Name:"
+msgstr "Numm:"
+
+# from: Geany
+#: src/prefs_matcher.c:2049
+msgid "Label"
+msgstr "Label"
+
+# from: LibreOffice
+#: src/prefs_msg_colors.c:188 src/prefs_msg_colors.c:206
+#: src/prefs_msg_colors.c:224
+msgid "Text"
+msgstr "Text"
+
+# from: Geany
+#: src/prefs_other.c:736
+msgid "Miscellaneous"
+msgstr "Verschiddenes"
+
+# from: LibreOffice
+#: src/prefs_summaries.c:307
+msgid "Example"
+msgstr "Beispill"
+
+# from: LibreOffice
+#: src/prefs_summaries.c:699 src/prefs_summary_column.c:85
+msgid "Number"
+msgstr "Nummer"
+
+# from: Geany
+#: src/prefs_themes.c:1062
+msgid "Information"
+msgstr "Informatioun"
+
+# from: LibreOffice
+#: src/prefs_themes.c:1077
+msgid "Author"
+msgstr "Auteur"
+
+# from: LibreOffice
+#: src/prefs_themes.c:1083
+msgid "URL"
+msgstr "URL"
+
+# from: LibreOffice
+#: src/prefs_themes.c:1121
+msgid "Preview"
+msgstr "Iwwersiicht"
+
+# from: Geany
+#: src/summaryview.c:2884
+msgctxt "Column Header"
+msgid "_Mark"
+msgstr "Markéieren"
+
+# from: Geany
+#: src/textview.c:2715
+msgid "Zoom _In"
+msgstr "Eran zoomen"
+
+# from: Geany
+#: src/textview.c:2724
+msgid "Zoom _Out"
+msgstr "Eraus zoomen"
+
+# from: Geany
+#: src/toolbar.c:256 src/toolbar.c:524
+msgid "Print"
+msgstr "Drécken"
+
+# from: LibreOffice
+#: src/toolbar.c:501
+msgid "All"
+msgstr "All"
+
+# from: LibreOffice
+#: src/toolbar.c:502
+msgid "List"
+msgstr "Lëscht"
+
+# from: Geany
+#: src/toolbar.c:510
+msgid "Next"
+msgstr "Nächsten"
+
+# from: Geany
+#: src/toolbar.c:536
+msgid "Edit"
+msgstr "Beaarbeschten"
+
+# from: Firefox
+#: src/toolbar.c:546 src/toolbar.c:547
+msgid "Stop"
+msgstr "Stopp"
+
+# from: Geany
+#: src/uri_opener.c:243
+msgid "Select All"
+msgstr "Alles Auswielen"
+
+# from: Ubuntu Ubiquity
+#: src/wizard.c:968
+msgid "Your name:"
+msgstr "Ären Numm:"

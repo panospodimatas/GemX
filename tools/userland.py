@@ -131,16 +131,16 @@ def foreign_locale(rel):
 
 
 def l10n_fill(st, name, dest):
-    """Gnumeric's and AbiWord's translations filled from the free desktops' translators (tools/l10nfill.py,
-    recipes/l10n; the user, 2026-11-22): each language GemX speaks with additions gets its catalogue merged -- the
-    package's own entries and the additions -- over the package's"""
+    """Gnumeric's, Claws Mail's and AbiWord's translations filled from the free desktops' translators
+    (tools/l10nfill.py, recipes/l10n; the user, 2026-11-22): each language GemX speaks with additions gets its
+    catalogue merged -- the package's own entries and the additions -- over the package's"""
     import l10nfill
     work = os.path.join(PKG, '..', 'l10nfill')
     for ll in l10nfill.langs():
-        if name == 'gnumeric':
-            r = l10nfill.gnumeric_mo(dest, ll, work)
+        if name in l10nfill.MO:
+            r = l10nfill.program_mo(name, dest, ll, work)
             if r:
-                st.put_file(r[0], 'System/share/locale/%s/LC_MESSAGES/%s' % (ll, r[1]), name)
+                st.put_file(r[0], 'System/share/locale/' + r[1], name)
         else:
             po = l10nfill.abiword_po(ll, work)
             if po:
@@ -164,7 +164,7 @@ def add_package(st, name):
             rel = slot_path(os.path.relpath(p, dest))
             if rel and not foreign_locale(rel):
                 st.put_file(p, rel, name)
-    if name in ('gnumeric', 'abiword'):
+    if name in ('gnumeric', 'abiword', 'claws'):
         l10n_fill(st, name, dest)
     for line in json.load(open(meta))['links']:
         _, path, target = line.split(' ', 2)

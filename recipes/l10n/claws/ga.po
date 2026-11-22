@@ -1,0 +1,2830 @@
+# claws in ga: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ga\n"
+
+# from: GTK 3
+#: src/account.c:780 src/addressbook.c:1153 src/foldersel.c:347
+#: src/plugins/managesieve/sieve_manager.c:754
+msgid "_New"
+msgstr "Nua"
+
+# from: GTK 3
+#: src/account.c:788 src/addrduplicates.c:391 src/addressbook.c:399
+#: src/addressbook.c:429 src/addressbook.c:454 src/addressbook.c:471
+#: src/addressbook.c:1147 src/compose.c:615 src/gtk/quicksearch.c:941
+#: src/mainwindow.c:517 src/messageview.c:213
+#: src/plugins/fancy/fancy_prefs.c:290
+#: src/plugins/managesieve/sieve_editor.c:82
+#: src/plugins/managesieve/sieve_manager.c:760 src/prefs_account.c:2039
+#: src/prefs_account.c:2546 src/prefs_message.c:151 src/prefs_summaries.c:427
+#: src/prefs_summaries.c:521
+msgid "_Edit"
+msgstr "Cuir in eagar"
+
+# from: GTK 3
+#: src/account.c:796 src/addrcustomattr.c:162 src/addrcustomattr.c:188
+#: src/addrcustomattr.c:493 src/addrduplicates.c:395 src/addrduplicates.c:791
+#: src/addressbook.c:1476 src/addressbook.c:1484 src/addressbook.c:2962
+#: src/addressbook.c:2990 src/addressbook.c:2997 src/editaddress.c:1325
+#: src/editaddress.c:1553 src/editaddress_other_attributes_ldap.c:431
+#: src/edittags.c:234 src/edittags.c:270 src/edittags.c:584 src/mh_gtk.c:207
+#: src/plugins/managesieve/sieve_manager.c:766 src/prefs_actions.c:724
+#: src/prefs_actions.c:746 src/prefs_customheader.c:255
+#: src/prefs_filtering.c:472 src/prefs_filtering.c:1196
+#: src/prefs_filtering.c:1216 src/prefs_template.c:315 src/prefs_template.c:898
+#: src/prefs_template.c:911 src/prefs_toolbar.c:1010 src/ssl_manager.c:209
+#: src/ssl_manager.c:451
+msgid "D_elete"
+msgstr "Scrios"
+
+# from: GTK 3
+#: src/account.c:804 src/addressbook.c:426 src/addressbook.c:462
+#: src/addressbook.c:478 src/compose.c:644 src/mainwindow.c:551
+#: src/messageview.c:229 src/plugins/managesieve/sieve_editor.c:96
+msgid "_Copy"
+msgstr "Cóipeáil"
+
+# from: GTK 3
+#: src/account.c:812 src/editaddress.c:1324 src/gtk/foldersort.c:318
+#: src/prefs_actions.c:401 src/prefs_customheader.c:288
+#: src/prefs_display_header.c:390 src/prefs_filtering_action.c:620
+#: src/prefs_filtering.c:538 src/prefs_folder_column.c:316
+#: src/prefs_matcher.c:831 src/prefs_summary_column.c:330
+#: src/prefs_summary_open.c:294 src/prefs_template.c:373
+#: src/prefs_toolbar.c:1058
+msgid "_Down"
+msgstr "Down"
+
+# from: GTK 3
+#: src/account.c:820 src/editaddress.c:1323 src/gtk/foldersort.c:312
+#: src/prefs_actions.c:393 src/prefs_customheader.c:282
+#: src/prefs_display_header.c:384 src/prefs_filtering_action.c:615
+#: src/prefs_filtering.c:530 src/prefs_folder_column.c:312
+#: src/prefs_matcher.c:826 src/prefs_summary_column.c:326
+#: src/prefs_summary_open.c:288 src/prefs_template.c:365
+#: src/prefs_toolbar.c:1054
+msgid "_Up"
+msgstr "Up"
+
+# from: GTK 3
+#: src/account.c:840 src/action.c:1409 src/addrduplicates.c:399
+#: src/addrduplicates.c:841 src/addressadd.c:599 src/addressbook.c:420
+#: src/addressbook.c:1430 src/addressbook.c:3265 src/addressbook.c:3317
+#: src/addressbook.c:4186 src/addressbook.c:4191 src/addressbook.c:4307
+#: src/addrindex.c:1837 src/alertpanel.c:139 src/alertpanel.c:203
+#: src/browseldap.c:301 src/compose.c:636 src/compose.c:10989
+#: src/edittags.c:589 src/exphtmldlg.c:193 src/exphtmldlg.c:295
+#: src/expldifdlg.c:323 src/gtk/about.c:931 src/gtk/icon_legend.c:184
+#: src/gtk/pluginwindow.c:391 src/gtk/prefswindow.c:512
+#: src/gtk/sslcertwindow.c:374 src/importldif.c:438 src/inc.c:844
+#: src/message_search.c:238 src/message_search.c:320 src/messageview.c:226
+#: src/mimeview.c:1873 src/mimeview.c:1890
+#: src/plugins/managesieve/sieve_editor.c:88
+#: src/plugins/managesieve/sieve_editor.c:632
+#: src/plugins/managesieve/sieve_manager.c:786
+#: src/plugins/pdf_viewer/poppler_viewer.c:1234
+#: src/plugins/pgpcore/sgpgme.c:1000 src/prefs_actions.c:915
+#: src/prefs_actions.c:920 src/prefs_actions.c:946 src/prefs_actions.c:1314
+#: src/prefs_filtering.c:1469 src/prefs_filtering.c:1493
+#: src/prefs_filtering.c:1516 src/prefs_matcher.c:2167 src/prefs_template.c:566
+#: src/prefs_template.c:591 src/prefs_template.c:596 src/prefs_themes.c:696
+#: src/ssl_manager.c:218 src/summary_search.c:495 src/summary_search.c:785
+msgid "_Close"
+msgstr "Dún"
+
+# from: GTK 3
+#: src/account.c:1141 src/addrcustomattr.c:162 src/addrcustomattr.c:188
+#: src/addrcustomattr.c:496 src/addrduplicates.c:147 src/addrduplicates.c:791
+#: src/addressadd.c:299 src/addressbook.c:1476 src/addressbook.c:1484
+#: src/addressbook.c:2962 src/addressbook.c:2975 src/addressbook.c:2989
+#: src/addressbook.c:2996 src/addressbook_foldersel.c:210 src/addrgather.c:554
+#: src/compose.c:3712 src/compose.c:3844 src/compose.c:5152 src/compose.c:5189
+#: src/compose.c:5226 src/compose.c:5269 src/compose.c:5833 src/compose.c:6131
+#: src/compose.c:9563 src/compose.c:10768 src/compose.c:10773
+#: src/compose.c:10847 src/compose.c:11884 src/compose.c:12401
+#: src/editaddress.c:172 src/editaddress.c:815 src/editbook.c:196
+#: src/editgroup.c:405 src/editjpilot.c:305 src/editldap_basedn.c:238
+#: src/editldap.c:362 src/edittags.c:234 src/edittags.c:270 src/editvcard.c:203
+#: src/exphtmldlg.c:608 src/exphtmldlg.c:683 src/expldifdlg.c:673
+#: src/expldifdlg.c:749 src/export.c:174 src/foldersel.c:349
+#: src/folderview.c:2505 src/folderview.c:2563 src/grouplistdialog.c:241
+#: src/gtk/foldersort.c:244 src/gtk/gtkaspell.c:1504 src/gtk/inputdialog.c:376
+#: src/gtk/prefswindow.c:507 src/gtk/progressdialog.c:93 src/imap.c:1243
+#: src/imap_gtk.c:369 src/imap_gtk.c:519 src/imap_gtk.c:579 src/import.c:177
+#: src/importldif.c:925 src/importldif.c:991 src/importmutt.c:250
+#: src/importpine.c:249 src/inc.c:893 src/main.c:2197 src/mainwindow.c:3998
+#: src/mbox.c:549 src/messageview.c:2080 src/messageview.c:2091
+#: src/mh_gtk.c:207 src/mh_gtk.c:376 src/mimeview.c:1857 src/mimeview.c:2298
+#: src/news.c:407 src/news_gtk.c:252 src/password_gtk.c:215
+#: src/plugins/archive/archiver_gtk.c:117
+#: src/plugins/archive/archiver_gtk.c:575
+#: src/plugins/archive/archiver_gtk.c:622
+#: src/plugins/archive/archiver_gtk.c:945
+#: src/plugins/archive/archiver_gtk.c:1042
+#: src/plugins/att_remover/att_remover.c:383
+#: src/plugins/att_remover/att_remover.c:425
+#: src/plugins/attachwarner/attachwarner.c:218
+#: src/plugins/clamd/clamav_plugin_gtk.c:92
+#: src/plugins/keyword_warner/keyword_warner.c:196
+#: src/plugins/mailmbox/plugin_gtk.c:302 src/plugins/mailmbox/plugin_gtk.c:336
+#: src/plugins/managesieve/sieve_editor.c:336
+#: src/plugins/managesieve/sieve_editor.c:435
+#: src/plugins/managesieve/sieve_editor.c:632
+#: src/plugins/managesieve/sieve_manager.c:330
+#: src/plugins/notification/notification_foldercheck.c:585
+#: src/plugins/notification/notification_trayicon.c:550
+#: src/plugins/pgpcore/passphrase.c:122 src/plugins/pgpcore/select-keys.c:500
+#: src/plugins/rssyl/rssyl_cb_menu.c:189 src/plugins/rssyl/rssyl_cb_menu.c:356
+#: src/plugins/rssyl/rssyl_feed_props.c:477
+#: src/plugins/rssyl/rssyl_subscribe_gtk.c:46
+#: src/plugins/vcalendar/vcalendar.c:122 src/plugins/vcalendar/vcalendar.c:1063
+#: src/plugins/vcalendar/vcal_folder.c:2028
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:933 src/prefs_actions.c:219
+#: src/prefs_actions.c:724 src/prefs_actions.c:746 src/prefs_customheader.c:176
+#: src/prefs_customheader.c:695 src/prefs_display_header.c:245
+#: src/prefs_filtering_action.c:392 src/prefs_filtering.c:351
+#: src/prefs_filtering.c:1196 src/prefs_filtering.c:1216
+#: src/prefs_folder_column.c:341 src/prefs_folder_item.c:1811
+#: src/prefs_matcher.c:572 src/prefs_summaries.c:321
+#: src/prefs_summary_column.c:355 src/prefs_summary_open.c:180
+#: src/prefs_template.c:398 src/prefs_template.c:898 src/prefs_template.c:911
+#: src/prefs_themes.c:577 src/send_message.c:300 src/ssl_manager.c:451
+#: src/summaryview.c:1334 src/summaryview.c:4561 src/summaryview.c:5030
+#: src/summaryview.c:5086 src/summaryview.c:5825 src/textview.c:3114
+#: src/toolbar.c:3107 src/wizard.c:1833
+msgid "_Cancel"
+msgstr "Cealaigh"
+
+# from: GTK 3
+#: src/account.c:1141 src/addrcustomattr.c:218 src/addressbook.c:430
+#: src/addressbook.c:455 src/addressbook.c:472 src/addressbook.c:1150
+#: src/edittags.c:297 src/imap_gtk.c:369
+#: src/plugins/archive/archiver_gtk.c:1309
+#: src/plugins/att_remover/att_remover.c:425
+#: src/plugins/mailmbox/plugin_gtk.c:336
+#: src/plugins/managesieve/sieve_manager.c:330
+#: src/plugins/rssyl/rssyl_cb_menu.c:189
+#: src/plugins/vcalendar/vcal_folder.c:2028 src/prefs_actions.c:1105
+#: src/prefs_customheader.c:695 src/prefs_display_header.c:327
+#: src/prefs_filtering.c:1689 src/prefs_template.c:1104 src/summaryview.c:4561
+msgid "_Delete"
+msgstr "Scrios"
+
+# from: LibreOffice
+#: src/account.c:1614
+msgctxt "Accounts List Get Column Name"
+msgid "G"
+msgstr "U"
+
+# from: GTK 3
+#: src/account.c:1627 src/addrduplicates.c:470 src/addressadd.c:220
+#: src/addressbook.c:126 src/compose.c:7511 src/editaddress.c:1478
+#: src/editaddress.c:1500 src/editaddress.c:1519
+#: src/editaddress_other_attributes_ldap.c:369
+#: src/editaddress_other_attributes_ldap.c:389 src/editbook.c:168
+#: src/editgroup.c:286 src/editjpilot.c:255 src/editldap.c:426
+#: src/editvcard.c:171 src/importmutt.c:221 src/importpine.c:220
+#: src/mimeview.c:311 src/plugins/managesieve/sieve_manager.c:470
+#: src/plugins/pdf_viewer/poppler_viewer.c:1866
+#: src/plugins/pgpcore/select-keys.c:466 src/prefs_filtering.c:384
+#: src/prefs_filtering.c:1861 src/prefs_summaries.c:544 src/prefs_template.c:77
+#: src/prefs_themes.c:1071
+msgid "Name"
+msgstr "Ainm"
+
+# from: GNOME Settings
+#: src/account.c:1643 src/ssl_manager.c:109
+msgid "Server"
+msgstr "Freastalaí"
+
+# from: Gnumeric
+#: src/action.c:1003 src/compose.c:5302 src/compose.c:5307 src/compose.c:9728
+#: src/compose.c:9771 src/ldaputil.c:334
+#: src/plugins/bogofilter/bogofilter.c:861
+#: src/plugins/tnef_parse/tnef_parse.c:76
+#: src/plugins/vcalendar/vcal_folder.c:1821
+#: src/plugins/vcalendar/vcal_folder.c:1825
+#: src/plugins/vcalendar/vcal_folder.c:1843
+#: src/plugins/vcalendar/vcal_folder.c:1846 src/privacy.c:64
+msgid "Unknown error"
+msgstr "Earráid anaithnid"
+
+# from: Firefox
+#: src/action.c:1224 src/action.c:1398
+msgid "Completed"
+msgstr "Críochnaithe"
+
+# from: GTK 3
+#: src/action.c:1372
+msgid "_Execute"
+msgstr "Rith"
+
+# from: GTK 3
+#: src/action.c:1407 src/message_search.c:244 src/summary_search.c:501
+msgid "_Stop"
+msgstr "Stad"
+
+# from: Gnumeric
+#: src/addr_compl.c:698 src/addressbook.c:5016
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:323
+msgid "Group"
+msgstr "Grúpa"
+
+# from: GTK 3
+#: src/addrcustomattr.c:199 src/compose.c:9846 src/exphtmldlg.c:181
+#: src/expldifdlg.c:191 src/expldifdlg.c:247 src/file_checker.c:83
+#: src/file_checker.c:107 src/folderview.c:887 src/folderview.c:1115
+#: src/folderview.c:2551 src/folderview.c:2673 src/inc.c:1676 src/main.c:405
+#: src/mainwindow.c:2864 src/mainwindow.c:2869 src/mainwindow.c:4201
+#: src/message_search.c:335 src/mimeview.c:1826
+#: src/plugins/libravatar/libravatar_prefs.c:179
+#: src/plugins/pgpcore/pgp_viewer.c:181 src/plugins/pgpcore/select-keys.c:710
+#: src/plugins/pgpcore/sgpgme.c:1084 src/plugins/pgpcore/sgpgme.c:1207
+#: src/plugins/vcalendar/vcalendar.c:966 src/prefs_migration.c:62
+#: src/prefs_themes.c:508 src/prefs_themes.c:564 src/summary_search.c:797
+#: src/summaryview.c:1334 src/summaryview.c:1943 src/summaryview.c:1991
+#: src/summaryview.c:2028 src/summaryview.c:2076 src/summaryview.c:2110
+#: src/summaryview.c:2144 src/summaryview.c:2178 src/summaryview.c:2208
+#: src/summaryview.c:4275 src/summaryview.c:4321 src/summaryview.c:6092
+#: src/toolbar.c:3087
+msgid "_No"
+msgstr "Níl"
+
+# from: GTK 3
+#: src/addrcustomattr.c:199 src/compose.c:9846 src/compose.c:12401
+#: src/exphtmldlg.c:181 src/expldifdlg.c:191 src/expldifdlg.c:247
+#: src/file_checker.c:83 src/file_checker.c:107 src/folderview.c:887
+#: src/folderview.c:1115 src/folderview.c:2551 src/folderview.c:2673
+#: src/inc.c:1676 src/main.c:405 src/mainwindow.c:2864 src/mainwindow.c:2869
+#: src/message_search.c:335 src/mimeview.c:1827
+#: src/plugins/libravatar/libravatar_prefs.c:179
+#: src/plugins/pgpcore/select-keys.c:710 src/plugins/pgpcore/sgpgme.c:1084
+#: src/plugins/pgpcore/sgpgme.c:1207 src/plugins/vcalendar/vcalendar.c:123
+#: src/plugins/vcalendar/vcalendar.c:966 src/prefs_migration.c:62
+#: src/prefs_themes.c:508 src/prefs_themes.c:564 src/summary_search.c:797
+#: src/summaryview.c:1334 src/summaryview.c:1943 src/summaryview.c:1991
+#: src/summaryview.c:2028 src/summaryview.c:2076 src/summaryview.c:2110
+#: src/summaryview.c:2144 src/summaryview.c:2178 src/summaryview.c:2208
+#: src/summaryview.c:4275 src/summaryview.c:4321 src/summaryview.c:5086
+#: src/summaryview.c:6092 src/toolbar.c:3087
+msgid "_Yes"
+msgstr "Tá"
+
+# from: LibreOffice
+#: src/addrcustomattr.c:219 src/edittags.c:298 src/prefs_actions.c:1106
+#: src/prefs_filtering.c:1690 src/prefs_template.c:1105
+msgid "Delete _all"
+msgstr "Scrios uile"
+
+# from: GTK 3
+#: src/addrcustomattr.c:490 src/editaddress.c:1327 src/editaddress.c:1559
+#: src/editaddress_other_attributes_ldap.c:437 src/editgroup.c:344
+#: src/edittags.c:579 src/prefs_actions.c:320 src/prefs_customheader.c:248
+#: src/prefs_display_header.c:320 src/prefs_display_header.c:371
+#: src/prefs_filtering_action.c:580 src/prefs_filtering.c:455
+#: src/prefs_folder_column.c:271 src/prefs_matcher.c:791
+#: src/prefs_summary_column.c:285 src/prefs_summary_open.c:240
+#: src/prefs_template.c:298 src/prefs_toolbar.c:998
+msgid "_Add"
+msgstr "Cuir Leis"
+
+# from: GTK 3
+#: src/addrcustomattr.c:497 src/addressadd.c:300
+#: src/addressbook_foldersel.c:211 src/addrgather.c:555 src/alertpanel.c:385
+#: src/compose.c:9564 src/editaddress.c:172 src/editaddress.c:816
+#: src/editbook.c:197 src/editgroup.c:406 src/editjpilot.c:306
+#: src/editldap_basedn.c:239 src/editldap.c:363 src/editvcard.c:204
+#: src/export.c:175 src/foldersel.c:350 src/grouplistdialog.c:243
+#: src/gtk/foldersort.c:245 src/gtk/gtkaspell.c:1506 src/gtk/inputdialog.c:378
+#: src/gtk/prefswindow.c:508 src/import.c:178 src/importmutt.c:251
+#: src/importpine.c:250 src/main.c:2197 src/password_gtk.c:217
+#: src/plugins/archive/archiver_gtk.c:575
+#: src/plugins/archive/archiver_gtk.c:622
+#: src/plugins/archive/archiver_gtk.c:749
+#: src/plugins/archive/archiver_gtk.c:1044
+#: src/plugins/att_remover/att_remover.c:384
+#: src/plugins/managesieve/sieve_editor.c:633
+#: src/plugins/notification/notification_foldercheck.c:586
+#: src/plugins/notification/notification_trayicon.c:550
+#: src/plugins/pgpcore/passphrase.c:123
+#: src/plugins/rssyl/rssyl_feed_props.c:483
+#: src/plugins/rssyl/rssyl_subscribe_gtk.c:47
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1804
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1928 src/prefs_actions.c:220
+#: src/prefs_customheader.c:177 src/prefs_display_header.c:246
+#: src/prefs_filtering_action.c:393 src/prefs_filtering.c:352
+#: src/prefs_folder_column.c:342 src/prefs_matcher.c:573
+#: src/prefs_summaries.c:322 src/prefs_summary_column.c:356
+#: src/prefs_summary_open.c:181 src/prefs_template.c:399
+msgid "_OK"
+msgstr "Tá go Maith"
+
+# from: GTK 3
+#: src/addrduplicates.c:147 src/addressbook.c:1158 src/compose.c:671
+#: src/messageview.c:232 src/plugins/managesieve/sieve_editor.c:102
+msgid "_Find"
+msgstr "Aimsigh"
+
+# from: Gnumeric
+#: src/addrduplicates.c:442 src/addressadd.c:233
+#: src/plugins/pgpcore/select-keys.c:472 src/prefs_summaries.c:545
+#: src/toolbar.c:539
+msgid "Address"
+msgstr "Seoladh"
+
+# from: LibreOffice
+#: src/addressbook.c:398
+msgid "_Book"
+msgstr "Leabhar"
+
+# from: Gnumeric
+#: src/addressbook.c:400 src/compose.c:620 src/mainwindow.c:520
+#: src/messageview.c:216
+msgid "_Tools"
+msgstr "Uirlisí"
+
+# from: KDE KIO
+#: src/addressbook.c:404 src/addressbook.c:458
+msgid "New _Folder"
+msgstr "Fillteán Nua"
+
+# from: GTK 3
+#: src/addressbook.c:419 src/compose.c:632 src/editaddress.c:1326
+#: src/editaddress.c:1556 src/editaddress_other_attributes_ldap.c:434
+#: src/plugins/managesieve/sieve_editor.c:85
+#: src/plugins/managesieve/sieve_editor.c:435
+#: src/plugins/managesieve/sieve_editor.c:634 src/wizard.c:1832
+msgid "_Save"
+msgstr "Sábháil"
+
+# from: GTK 3
+#: src/addressbook.c:423 src/addressbook.c:469 src/messageview.c:230
+msgid "_Select all"
+msgstr "Roghnaigh uile"
+
+# from: GTK 3
+#: src/addressbook.c:425 src/addressbook.c:461 src/addressbook.c:477
+msgid "C_ut"
+msgstr "Gearr"
+
+# from: GTK 3
+#: src/addressbook.c:427 src/addressbook.c:463 src/addressbook.c:479
+#: src/compose.c:645 src/plugins/managesieve/sieve_editor.c:97
+msgid "_Paste"
+msgstr "Greamaigh"
+
+# from: GTK 3
+#: src/addressbook.c:497 src/crash.c:460 src/crash.c:479 src/importldif.c:114
+#: src/plugins/pgpcore/select-keys.c:249 src/plugins/pgpcore/sgpgme.c:330
+#: src/plugins/pgpcore/sgpgme.c:358 src/plugins/vcalendar/day-view.c:405
+#: src/plugins/vcalendar/month-view.c:423 src/prefs_themes.c:896
+#: src/prefs_themes.c:928 src/prefs_themes.c:929
+msgid "Unknown"
+msgstr "Anaithnid"
+
+# from: Debian apt
+#: src/addressbook.c:512 src/importldif.c:129
+msgid "Error writing to file"
+msgstr "Earráid ag scríobh chuig comhad"
+
+# from: GTK 3
+#: src/addressbook.c:1101 src/editldap.c:777
+msgid "Search"
+msgstr "Cuardaigh"
+
+# from: GTK 3
+#: src/addressbook.c:2961 src/addressbook.c:2989 src/addressbook.c:2996
+#: src/plugins/archive/archiver_prefs.c:430 src/prefs_filtering_action.c:171
+#: src/toolbar.c:506
+msgid "Delete"
+msgstr "Scrios"
+
+# from: KDE Dolphin
+#: src/addressbook.c:4968 src/prefs_send.c:220
+msgid "Interface"
+msgstr "Comhéadan"
+
+# from: LibreOffice
+#: src/addressbook.c:5028 src/exporthtml.c:874 src/folderview.c:365
+#: src/folderview.c:453 src/prefs_account.c:3487 src/prefs_folder_column.c:77
+msgid "Folder"
+msgstr "Fillteán"
+
+# from: Thunderbird
+#: src/addressbook_foldersel.c:201 src/exphtmldlg.c:374 src/expldifdlg.c:388
+#: src/exporthtml.c:974 src/importldif.c:541
+msgid "Address Book"
+msgstr "Leabhar Seoltaí"
+
+# from: KDE Dolphin
+#: src/addrgather.c:585 src/exphtmldlg.c:640 src/expldifdlg.c:705
+#: src/importldif.c:967
+msgid "Finish"
+msgstr "Críochnaigh"
+
+# from: GTK 3
+#: src/alertpanel.c:167 src/compose.c:5865 src/compose.c:6443
+#: src/compose.c:12401 src/file_checker.c:83 src/file_checker.c:107
+#: src/messageview.c:861 src/mimeview.c:1890 src/plugins/pgpcore/sgpgme.c:996
+#: src/plugins/vcalendar/vcalendar.c:122 src/summaryview.c:5086
+msgid "Warning"
+msgstr "Rabhadh"
+
+# from: GTK 3
+#: src/alertpanel.c:180 src/alertpanel.c:203 src/compose.c:5833 src/inc.c:734
+#: src/plugins/pgpcore/sgpgme.c:342 src/plugins/pgpcore/sgpgme.c:497
+msgid "Error"
+msgstr "Earráid"
+
+# from: KDE Dolphin
+#: src/common/plugin.c:70
+msgid "Nothing"
+msgstr "Ní rud ar bith"
+
+# from: Debian apt
+#: src/common/ssl_certificate.c:635
+msgid "Internal error"
+msgstr "Earráid inmheánach"
+
+# from: GLib
+#: src/common/utils.c:4104
+msgctxt "Complete day name for use by strftime"
+msgid "Sunday"
+msgstr "Dé Domhnaigh"
+
+# from: GLib
+#: src/common/utils.c:4105
+msgctxt "Complete day name for use by strftime"
+msgid "Monday"
+msgstr "Dé Luain"
+
+# from: GLib
+#: src/common/utils.c:4106
+msgctxt "Complete day name for use by strftime"
+msgid "Tuesday"
+msgstr "Dé Máirt"
+
+# from: GLib
+#: src/common/utils.c:4107
+msgctxt "Complete day name for use by strftime"
+msgid "Wednesday"
+msgstr "Dé Céadaoin"
+
+# from: GLib
+#: src/common/utils.c:4108
+msgctxt "Complete day name for use by strftime"
+msgid "Thursday"
+msgstr "Déardaoin"
+
+# from: GLib
+#: src/common/utils.c:4109
+msgctxt "Complete day name for use by strftime"
+msgid "Friday"
+msgstr "Dé hAoine"
+
+# from: GLib
+#: src/common/utils.c:4110
+msgctxt "Complete day name for use by strftime"
+msgid "Saturday"
+msgstr "Dé Sathairn"
+
+# from: GLib
+#: src/common/utils.c:4112
+msgctxt "Complete month name for use by strftime"
+msgid "January"
+msgstr "Eanáir"
+
+# from: GLib
+#: src/common/utils.c:4113
+msgctxt "Complete month name for use by strftime"
+msgid "February"
+msgstr "Feabhra"
+
+# from: GLib
+#: src/common/utils.c:4114
+msgctxt "Complete month name for use by strftime"
+msgid "March"
+msgstr "Márta"
+
+# from: GLib
+#: src/common/utils.c:4115
+msgctxt "Complete month name for use by strftime"
+msgid "April"
+msgstr "Aibreán"
+
+# from: GLib
+#: src/common/utils.c:4116
+msgctxt "Complete month name for use by strftime"
+msgid "May"
+msgstr "Bealtaine"
+
+# from: GLib
+#: src/common/utils.c:4117
+msgctxt "Complete month name for use by strftime"
+msgid "June"
+msgstr "Meitheamh"
+
+# from: GLib
+#: src/common/utils.c:4118
+msgctxt "Complete month name for use by strftime"
+msgid "July"
+msgstr "Iúil"
+
+# from: GLib
+#: src/common/utils.c:4119
+msgctxt "Complete month name for use by strftime"
+msgid "August"
+msgstr "Lúnasa"
+
+# from: GLib
+#: src/common/utils.c:4120
+msgctxt "Complete month name for use by strftime"
+msgid "September"
+msgstr "Meán Fómhair"
+
+# from: GLib
+#: src/common/utils.c:4121
+msgctxt "Complete month name for use by strftime"
+msgid "October"
+msgstr "Deireadh Fómhair"
+
+# from: GLib
+#: src/common/utils.c:4122
+msgctxt "Complete month name for use by strftime"
+msgid "November"
+msgstr "Samhain"
+
+# from: GLib
+#: src/common/utils.c:4123
+msgctxt "Complete month name for use by strftime"
+msgid "December"
+msgstr "Nollaig"
+
+# from: GLib
+#: src/common/utils.c:4125
+msgctxt "Abbr. day name for use by strftime"
+msgid "Sun"
+msgstr "Domh"
+
+# from: GLib
+#: src/common/utils.c:4126
+msgctxt "Abbr. day name for use by strftime"
+msgid "Mon"
+msgstr "Luan"
+
+# from: GLib
+#: src/common/utils.c:4127
+msgctxt "Abbr. day name for use by strftime"
+msgid "Tue"
+msgstr "Máirt"
+
+# from: GLib
+#: src/common/utils.c:4128
+msgctxt "Abbr. day name for use by strftime"
+msgid "Wed"
+msgstr "Céad"
+
+# from: GLib
+#: src/common/utils.c:4129
+msgctxt "Abbr. day name for use by strftime"
+msgid "Thu"
+msgstr "Déar"
+
+# from: GLib
+#: src/common/utils.c:4130
+msgctxt "Abbr. day name for use by strftime"
+msgid "Fri"
+msgstr "Aoine"
+
+# from: GLib
+#: src/common/utils.c:4131
+msgctxt "Abbr. day name for use by strftime"
+msgid "Sat"
+msgstr "Sath"
+
+# from: GLib
+#: src/common/utils.c:4133
+msgctxt "Abbr. month name for use by strftime"
+msgid "Jan"
+msgstr "Ean"
+
+# from: GLib
+#: src/common/utils.c:4134
+msgctxt "Abbr. month name for use by strftime"
+msgid "Feb"
+msgstr "Feabh"
+
+# from: GLib
+#: src/common/utils.c:4135
+msgctxt "Abbr. month name for use by strftime"
+msgid "Mar"
+msgstr "Márta"
+
+# from: GLib
+#: src/common/utils.c:4136
+msgctxt "Abbr. month name for use by strftime"
+msgid "Apr"
+msgstr "Aib"
+
+# from: GLib
+#: src/common/utils.c:4137
+msgctxt "Abbr. month name for use by strftime"
+msgid "May"
+msgstr "Bealtaine"
+
+# from: GLib
+#: src/common/utils.c:4138
+msgctxt "Abbr. month name for use by strftime"
+msgid "Jun"
+msgstr "Meith"
+
+# from: GLib
+#: src/common/utils.c:4139
+msgctxt "Abbr. month name for use by strftime"
+msgid "Jul"
+msgstr "Iúil"
+
+# from: GLib
+#: src/common/utils.c:4140
+msgctxt "Abbr. month name for use by strftime"
+msgid "Aug"
+msgstr "Lún"
+
+# from: GLib
+#: src/common/utils.c:4141
+msgctxt "Abbr. month name for use by strftime"
+msgid "Sep"
+msgstr "MFómh"
+
+# from: GLib
+#: src/common/utils.c:4142
+msgctxt "Abbr. month name for use by strftime"
+msgid "Oct"
+msgstr "DFómh"
+
+# from: GLib
+#: src/common/utils.c:4143
+msgctxt "Abbr. month name for use by strftime"
+msgid "Nov"
+msgstr "Samh"
+
+# from: GLib
+#: src/common/utils.c:4144
+msgctxt "Abbr. month name for use by strftime"
+msgid "Dec"
+msgstr "Noll"
+
+# from: GLib
+#: src/common/utils.c:4155
+msgctxt "For use by strftime (morning)"
+msgid "AM"
+msgstr "AM"
+
+# from: GLib
+#: src/common/utils.c:4156
+msgctxt "For use by strftime (afternoon)"
+msgid "PM"
+msgstr "PM"
+
+# from: Gnumeric
+#: src/compose.c:602
+msgid "_Add..."
+msgstr "Cuir Leis..."
+
+# from: GTK 3
+#: src/compose.c:603 src/editgroup.c:373 src/mh_gtk.c:376
+#: src/plugins/mailmbox/plugin_gtk.c:302 src/plugins/rssyl/rssyl_cb_menu.c:356
+#: src/prefs_actions.c:336 src/prefs_display_header.c:377
+#: src/prefs_filtering_action.c:591 src/prefs_folder_column.c:278
+#: src/prefs_matcher.c:802 src/prefs_summary_column.c:292
+#: src/prefs_summary_open.c:246 src/prefs_themes.c:1179
+msgid "_Remove"
+msgstr "Bain"
+
+# from: LibreOffice
+#: src/compose.c:605 src/folderview.c:258
+msgid "_Properties..."
+msgstr "Airíonna..."
+
+# from: LibreOffice
+#: src/compose.c:617
+msgid "_Spelling"
+msgstr "Litriú"
+
+# from: Gnumeric
+#: src/compose.c:619 src/compose.c:686
+msgid "_Options"
+msgstr "Roghanna"
+
+# from: GTK 3
+#: src/compose.c:621 src/mainwindow.c:522 src/messageview.c:217
+msgid "_Help"
+msgstr "Cabhair"
+
+# from: LibreOffice
+#: src/compose.c:623
+msgid "S_end"
+msgstr "Seol"
+
+# from: GTK 3
+#: src/compose.c:634
+msgid "_Print"
+msgstr "Priontáil"
+
+# from: GTK 3
+#: src/compose.c:639 src/plugins/managesieve/sieve_editor.c:91
+msgid "_Undo"
+msgstr "Cealaigh"
+
+# from: GTK 3
+#: src/compose.c:640 src/plugins/managesieve/sieve_editor.c:92
+msgid "_Redo"
+msgstr "Athfheidhmigh"
+
+# from: GTK 3
+#: src/compose.c:643 src/plugins/managesieve/sieve_editor.c:95
+msgid "Cu_t"
+msgstr "Gearr"
+
+# from: GTK 3
+#: src/compose.c:652 src/mainwindow.c:552
+#: src/plugins/managesieve/sieve_editor.c:99
+msgid "Select _all"
+msgstr "Roghnaigh uile"
+
+# from: GNOME Settings
+#: src/compose.c:654
+msgid "A_dvanced"
+msgstr "Casta"
+
+# from: LibreOffice
+#: src/compose.c:705 src/mainwindow.c:621 src/messageview.c:275
+msgid "Hebrew"
+msgstr "Eabhrais"
+
+# from: LibreOffice
+#: src/compose.c:706 src/mainwindow.c:622 src/messageview.c:276
+msgid "Arabic"
+msgstr "Araibis"
+
+# from: LibreOffice
+#: src/compose.c:707 src/mainwindow.c:623 src/messageview.c:277
+msgid "Cyrillic"
+msgstr "Coireallach"
+
+# from: LibreOffice
+#: src/compose.c:708 src/mainwindow.c:624 src/messageview.c:278
+msgid "Japanese"
+msgstr "Seapáinis"
+
+# from: Debian Installer
+#: src/compose.c:709 src/mainwindow.c:625 src/messageview.c:279
+msgid "Chinese"
+msgstr "Síneach"
+
+# from: Debian Installer
+#: src/compose.c:710 src/mainwindow.c:626 src/messageview.c:280
+msgid "Korean"
+msgstr "Cóiréach"
+
+# from: LibreOffice
+#: src/compose.c:711 src/mainwindow.c:627 src/messageview.c:281
+msgid "Thai"
+msgstr "Téalainnis"
+
+# from: KDE KIO
+#: src/compose.c:718 src/mainwindow.c:766 src/messageview.c:339
+msgid "Actio_ns"
+msgstr "Gníomhartha"
+
+# from: GTK 3
+#: src/compose.c:722 src/mainwindow.c:820 src/messageview.c:343
+msgid "_About"
+msgstr "Maidir Leis Seo"
+
+# from: LibreOffice
+#: src/compose.c:729
+msgid "Si_gn"
+msgstr "Sínigh"
+
+# from: Gnumeric
+#: src/compose.c:738 src/compose.c:748
+msgid "_Normal"
+msgstr "Gnáth"
+
+# from: Gnumeric
+#: src/compose.c:739 src/mainwindow.c:668 src/messageview.c:306
+#: src/summaryview.c:429
+msgid "_All"
+msgstr "Uile"
+
+# from: GTK 3
+#: src/compose.c:747
+msgid "Hi_gh"
+msgstr "Ard"
+
+# from: GTK 3
+#: src/compose.c:749
+msgid "Lo_w"
+msgstr "Íseal"
+
+# from: GNOME Settings
+#: src/compose.c:755 src/mainwindow.c:885 src/messageview.c:356
+msgid "_Automatic"
+msgstr "Uathoibríoch"
+
+# from: LibreOffice
+#: src/compose.c:757 src/mainwindow.c:887 src/messageview.c:358
+msgid "Unicode (_UTF-8)"
+msgstr "Unicode (UTF-8)"
+
+# from: LibreOffice
+#: src/compose.c:764 src/mainwindow.c:894 src/messageview.c:365
+msgid "Greek (ISO-8859-_7)"
+msgstr "Gréigis (ISO-8859-7)"
+
+# from: LibreOffice
+#: src/compose.c:769 src/mainwindow.c:899 src/messageview.c:370
+msgid "Turkish (ISO-8859-_9)"
+msgstr "Tuircis (ISO-8859-9)"
+
+# from: GTK 3
+#: src/compose.c:3713 src/compose.c:10847 src/compose.c:11884
+msgid "_Insert"
+msgstr "Insert"
+
+# from: LibreOffice
+#: src/compose.c:5150 src/compose.c:5187 src/compose.c:5225 src/compose.c:5268
+#: src/toolbar.c:496 src/toolbar.c:529
+msgid "Send"
+msgstr "Seol"
+
+# from: LibreOffice
+#: src/compose.c:5152 src/compose.c:5189 src/compose.c:5226 src/compose.c:5269
+#: src/compose.c:5834 src/folderview.c:2563 src/messageview.c:862
+#: src/plugins/attachwarner/attachwarner.c:219
+#: src/plugins/keyword_warner/keyword_warner.c:197 src/toolbar.c:3107
+msgid "_Send"
+msgstr "Seol"
+
+# from: KDE KIO
+#: src/compose.c:6131
+msgid "C_ontinue"
+msgstr "Lean ar Aghaidh"
+
+# from: KDE KIO
+#: src/compose.c:7505 src/mimeview.c:310
+#: src/plugins/att_remover/att_remover.c:302
+#: src/plugins/pgpcore/select-keys.c:454 src/prefs_matcher.c:640
+#: src/prefs_summaries.c:700 src/prefs_summary_column.c:84
+#: src/summaryview.c:468
+msgid "Size"
+msgstr "Méid"
+
+# from: LibreOffice
+#: src/compose.c:7598 src/editjpilot.c:277 src/editldap.c:514
+#: src/editvcard.c:193 src/export.c:161 src/import.c:164 src/importmutt.c:240
+#: src/importpine.c:239 src/plugins/archive/archiver_gtk.c:1077
+#: src/plugins/bogofilter/bogofilter_gtk.c:213
+#: src/plugins/bogofilter/bogofilter_gtk.c:236
+#: src/plugins/bsfilter/bsfilter_gtk.c:180
+#: src/plugins/clamd/clamav_plugin_gtk.c:295
+#: src/plugins/spamassassin/spamassassin_gtk.c:429 src/prefs_summaries.c:468
+msgid "_Browse"
+msgstr "Brabhsáil"
+
+# from: LibreOffice
+#: src/compose.c:8068
+msgid "Hea_der"
+msgstr "Ceanntásc"
+
+# from: KDE KIO
+#: src/compose.c:8087
+msgid "Othe_rs"
+msgstr "Eile"
+
+# from: Gnumeric
+#: src/compose.c:8102
+msgid "S_ubject:"
+msgstr "Ábhar:"
+
+# from: GTK 3
+#: src/compose.c:8780 src/plugins/archive/archiver_gtk.c:1176
+msgid "_None"
+msgstr "Neamhní"
+
+# from: GTK 3
+#: src/compose.c:9489
+msgid "Properties"
+msgstr "Airíonna"
+
+# from: LibreOffice
+#: src/compose.c:9540
+msgid "Encoding"
+msgstr "Ionchódú"
+
+# from: Gnumeric
+#: src/compose.c:9560
+msgid "Path"
+msgstr "Conair"
+
+# from: LibreOffice
+#: src/compose.c:9561
+msgid "File name"
+msgstr "Ainm comhaid"
+
+# from: GTK 3
+#: src/compose.c:10768 src/plugins/managesieve/sieve_editor.c:435
+msgid "_Discard"
+msgstr "Cuir i Leataobh"
+
+# from: GTK 3
+#: src/compose.c:10847 src/prefs_actions.c:328 src/prefs_filtering_action.c:585
+#: src/prefs_filtering.c:463 src/prefs_matcher.c:796 src/prefs_template.c:306
+#: src/prefs_toolbar.c:1004
+msgid "_Replace"
+msgstr "Ionadaigh"
+
+# from: GTK 3
+#: src/crash.c:255 src/expldifdlg.c:202 src/printing.c:507 src/toolbar.c:549
+#: src/uri_opener.c:224
+msgid "Close"
+msgstr "Dún"
+
+# from: LibreOffice
+#: src/crash.c:260
+msgid "Save..."
+msgstr "Sábháil..."
+
+# from: GTK 3
+#: src/editaddress.c:820 src/prefs_folder_item.c:1811
+msgid "Discard"
+msgstr "Cuir i Leataobh"
+
+# from: GTK 3
+#: src/editaddress.c:821
+msgid "Apply"
+msgstr "Cuir i bhFeidhm"
+
+# from: Gnumeric
+#: src/editaddress.c:1483 src/editaddress.c:1510 src/editaddress.c:1529
+#: src/editaddress_other_attributes_ldap.c:374
+#: src/editaddress_other_attributes_ldap.c:411 src/prefs_customheader.c:216
+msgid "Value"
+msgstr "Luach"
+
+# from: LibreOffice
+#: src/editaddress.c:1597
+msgid "_User Data"
+msgstr "Sonraí Úsáideora"
+
+# from: GTK 3
+#: src/editbook.c:181 src/editjpilot.c:268 src/editvcard.c:184
+#: src/importmutt.c:231 src/importpine.c:230 src/prefs_account.c:2508
+msgid "File"
+msgstr "Comhad"
+
+# from: GNOME Settings
+#: src/editgroup.c:321 src/exporthtml.c:587
+msgid "Group Name"
+msgstr "Ainm Grúpa"
+
+# from: GNOME Settings
+#: src/editldap.c:468 src/prefs_account.c:4260
+msgid "TLS"
+msgstr "TLS"
+
+# from: LibreOffice
+#: src/editldap.c:585
+msgid " Defaults "
+msgstr "Réamhshocruithe"
+
+# from: GNOME Settings
+#: src/editldap.c:727 src/prefs_account.c:1476 src/prefs_account.c:2135
+#: src/prefs_account.c:3067 src/prefs_account.c:3095 src/prefs_account.c:3296
+#: src/prefs_proxy.c:144
+msgid "Show password"
+msgstr "Taispeáin focal faire"
+
+# from: LibreOffice
+#: src/editldap.c:776 src/prefs_account.c:4131
+msgid "Basic"
+msgstr "Bunúsach"
+
+# from: LibreOffice
+#: src/exphtmldlg.c:392 src/expldifdlg.c:406 src/export.c:167 src/import.c:170
+#: src/importldif.c:567
+msgid "B_rowse"
+msgstr "Brabhsáil"
+
+# from: GTK 3
+#: src/exphtmldlg.c:448 src/gtk/colorlabel.c:369 src/gtk/colorlabel.c:495
+#: src/gtk/gtkaspell.c:1560 src/gtk/gtkaspell.c:2195 src/gtk/menu.c:126
+#: src/mainwindow.c:1176 src/plugins/archive/archiver_prefs.c:312
+#: src/plugins/libravatar/libravatar_prefs.c:319 src/prefs_account.c:1143
+#: src/prefs_toolbar.c:770 src/prefs_toolbar.c:1420 src/summaryview.c:6268
+msgid "None"
+msgstr "Neamhní"
+
+# from: GTK 3
+#: src/exphtmldlg.c:449 src/prefs_folder_item.c:531
+#: src/prefs_folder_item.c:1239 src/prefs_folder_item.c:1270
+#: src/prefs_other.c:323 src/prefs_other.c:436
+msgid "Default"
+msgstr "Réamhshocraithe"
+
+# from: GNOME Settings
+#: src/exphtmldlg.c:450 src/plugins/pgpcore/select-keys.c:242
+#: src/plugins/pgpcore/sgpgme.c:338 src/plugins/pgpcore/sgpgme.c:354
+msgid "Full"
+msgstr "Lán"
+
+# from: GTK 3
+#: src/exphtmldlg.c:451
+msgid "Custom"
+msgstr "Saincheaptha"
+
+# from: GTK 3
+#: src/exphtmldlg.c:606 src/expldifdlg.c:671 src/importldif.c:923
+#: src/message_search.c:228 src/summary_search.c:485 src/wizard.c:1830
+msgid "_Previous"
+msgstr "Roimhe Seo"
+
+# from: GTK 3
+#: src/exphtmldlg.c:607 src/expldifdlg.c:672 src/importldif.c:924
+#: src/message_search.c:233 src/summary_search.c:490 src/wizard.c:1831
+msgid "_Next"
+msgstr "Ar Aghaidh"
+
+# from: Gnumeric
+#: src/exphtmldlg.c:639
+msgid "Format"
+msgstr "Formáid"
+
+# from: GNOME Settings
+#: src/exporthtml.c:757
+msgid "Full Name"
+msgstr "Ainm Iomlán"
+
+# from: LibreOffice
+#: src/exporthtml.c:761 src/importldif.c:966
+#: src/plugins/archive/archiver_gtk.c:772
+msgid "Attributes"
+msgstr "Tréithe"
+
+# from: GTK 3
+#: src/folder.c:1604 src/prefs_folder_item.c:327
+msgid "Trash"
+msgstr "Bruscar"
+
+# from: Debian Installer
+#: src/folderview.c:259
+msgid "Process_ing..."
+msgstr "Á Phróiseáil..."
+
+# from: GTK 3
+#: src/folderview.c:407 src/folderview.c:454
+#: src/plugins/notification/notification_lcdproc.c:141
+#: src/prefs_folder_column.c:78 src/prefs_matcher.c:401 src/summaryview.c:6536
+msgid "New"
+msgstr "Nua"
+
+# from: Gnumeric
+#: src/folderview.c:409 src/plugins/notification/notification_lcdproc.c:149
+#: src/prefs_folder_column.c:80
+msgid "Total"
+msgstr "Iomlán"
+
+# from: GTK 3
+#: src/grouplistdialog.c:201
+msgid " Search "
+msgstr "Cuardaigh"
+
+# from: Gnumeric
+#: src/grouplistdialog.c:217 src/plugins/att_remover/att_remover.c:301
+msgid "Type"
+msgstr "Cineál"
+
+# from: GTK 3
+#: src/grouplistdialog.c:239
+msgid "_Refresh"
+msgstr "Athnuaigh"
+
+# from: LibreOffice
+#: src/grouplistdialog.c:359
+msgid "read-only"
+msgstr "léite amháin"
+
+# from: GTK 3
+#: src/grouplistdialog.c:361 src/plugins/att_remover/att_remover.c:299
+#: src/plugins/vcalendar/vcal_manager.c:114
+#: src/plugins/vcalendar/vcal_manager.c:148
+msgid "unknown"
+msgstr "anaithnid"
+
+# from: KDE Dolphin
+#: src/gtk/about.c:348
+msgid "Icons"
+msgstr "Deilbhíní"
+
+# from: LibreOffice
+#: src/gtk/about.c:891
+msgid "_Info"
+msgstr "Eolas"
+
+# from: GTK 3
+#: src/gtk/about.c:909
+msgid "_License"
+msgstr "Ceadúnas"
+
+# from: LibreOffice
+#: src/gtk/about.c:917
+msgid "_Release Notes"
+msgstr "Nótaí Eisiúna"
+
+# from: GTK 3
+#: src/gtk/colorlabel.c:38 src/prefs_common.c:369
+msgid "Orange"
+msgstr "Oráiste"
+
+# from: KDE Dolphin
+#: src/gtk/colorlabel.c:39 src/prefs_common.c:373
+msgid "Red"
+msgstr "Dearg"
+
+# from: LibreOffice
+#: src/gtk/colorlabel.c:40 src/prefs_common.c:377
+msgid "Pink"
+msgstr "Bándearg"
+
+# from: LibreOffice
+#: src/gtk/colorlabel.c:41 src/prefs_common.c:381
+msgid "Sky blue"
+msgstr "Spéirghorm"
+
+# from: Gnumeric
+#: src/gtk/colorlabel.c:42 src/prefs_common.c:385
+msgid "Blue"
+msgstr "Gorm"
+
+# from: Gnumeric
+#: src/gtk/colorlabel.c:43 src/prefs_common.c:389
+msgid "Green"
+msgstr "Glas"
+
+# from: KDE Dolphin
+#: src/gtk/colorlabel.c:44 src/prefs_common.c:393
+msgid "Brown"
+msgstr "Donn"
+
+# from: KDE Dolphin
+#: src/gtk/colorlabel.c:45 src/prefs_common.c:397
+msgid "Grey"
+msgstr "Liath"
+
+# from: LibreOffice
+#: src/gtk/colorlabel.c:50 src/prefs_common.c:417
+msgid "Gold"
+msgstr "Ór"
+
+# from: LibreOffice
+#: src/gtk/colorlabel.c:52 src/prefs_common.c:425
+msgid "Magenta"
+msgstr "Maigeanta"
+
+# from: GNOME Settings
+#: src/gtk/gtkaspell.c:1794 src/gtk/gtkaspell.c:1931
+msgid "More..."
+msgstr "Tuilleadh…"
+
+# from: LibreOffice
+#: src/gtk/gtkaspell.c:1885
+msgid "Replace with..."
+msgstr "Ionadaigh le..."
+
+# from: LibreOffice
+#: src/gtk/gtkaspell.c:1920
+msgid "(no suggestions)"
+msgstr "(níl aon mholadh)"
+
+# from: Gnumeric
+#: src/gtk/headers.h:9 src/prefs_filtering_action.c:1225
+#: src/prefs_matcher.c:645 src/prefs_matcher.c:2218 src/prefs_summaries.c:701
+#: src/prefs_summary_column.c:83 src/quote_fmt.c:48 src/summaryview.c:467
+msgid "Date"
+msgstr "Dáta"
+
+# from: LibreOffice
+#: src/gtk/headers.h:9
+msgid "Date:"
+msgstr "Dáta: "
+
+# from: LibreOffice
+#: src/gtk/headers.h:18 src/prefs_filtering_action.c:1228
+#: src/prefs_matcher.c:2221 src/quote_fmt.c:59
+msgid "References"
+msgstr "Tagairtí"
+
+# from: KDE KIO
+#: src/gtk/headers.h:19 src/gtk/quicksearch.c:851
+#: src/prefs_filtering_action.c:1221 src/prefs_matcher.c:2214
+#: src/prefs_summaries.c:705 src/prefs_summary_column.c:80 src/quote_fmt.c:55
+#: src/summaryview.c:464
+msgid "Subject"
+msgstr "Faighteoir"
+
+# from: Gnumeric
+#: src/gtk/headers.h:19 src/plugins/pdf_viewer/poppler_viewer.c:709
+#: src/summary_search.c:435
+msgid "Subject:"
+msgstr "Ábhar:"
+
+# from: LibreOffice
+#: src/gtk/headers.h:20 src/plugins/rssyl/rssyl_feed_props.c:416
+msgid "Comments"
+msgstr "Nótaí"
+
+# from: LibreOffice
+#: src/gtk/headers.h:20
+msgid "Comments:"
+msgstr "Nótaí:"
+
+# from: LibreOffice
+#: src/gtk/headers.h:21 src/plugins/pdf_viewer/poppler_viewer.c:711
+msgid "Keywords:"
+msgstr "Lorgfhocail:"
+
+# from: LibreOffice
+#: src/gtk/headers.h:37 src/gtk/progressdialog.c:143
+#: src/gtk/sslcertwindow.c:188 src/prefs_summaries.c:709
+#: src/prefs_summary_column.c:78 src/prefs_themes.c:1109 src/ssl_manager.c:124
+#: src/summaryview.c:2894
+msgid "Status"
+msgstr "Stádas"
+
+# from: LibreOffice
+#: src/gtk/headers.h:37
+msgid "Status:"
+msgstr "Stádas:"
+
+# from: KDE KIO
+#: src/gtk/headers.h:46
+msgid "Organization:"
+msgstr "Eagras:"
+
+# from: Debian apt
+#: src/gtk/menu.c:138
+msgid "Warning:"
+msgstr "Rabhadh:"
+
+# from: Debian apt
+#: src/gtk/pluginwindow.c:166
+msgid "Error: "
+msgstr "Earráid:"
+
+# from: Firefox
+#: src/gtk/pluginwindow.c:303 src/plugins/acpi_notifier/acpi_notifier.c:775
+#: src/plugins/address_keeper/address_keeper_prefs.c:280
+#: src/plugins/archive/archiver_prefs.c:105
+#: src/plugins/attachwarner/attachwarner_prefs.c:234
+#: src/plugins/bogofilter/bogofilter_gtk.c:482
+#: src/plugins/bsfilter/bsfilter_gtk.c:399
+#: src/plugins/clamd/clamav_plugin_gtk.c:537
+#: src/plugins/fancy/fancy_prefs.c:105
+#: src/plugins/fetchinfo/fetchinfo_plugin_gtk.c:181
+#: src/plugins/keyword_warner/keyword_warner_prefs.c:234
+#: src/plugins/libravatar/libravatar_prefs.c:567
+#: src/plugins/litehtml_viewer/lh_prefs.c:73
+#: src/plugins/managesieve/sieve_prefs.c:423
+#: src/plugins/notification/notification_prefs.c:420
+#: src/plugins/notification/notification_prefs.c:436
+#: src/plugins/notification/notification_prefs.c:455
+#: src/plugins/notification/notification_prefs.c:473
+#: src/plugins/notification/notification_prefs.c:491
+#: src/plugins/notification/notification_prefs.c:509
+#: src/plugins/notification/notification_prefs.c:527
+#: src/plugins/notification/notification_prefs.c:545
+#: src/plugins/notification/notification_prefs.c:563
+#: src/plugins/pgpcore/prefs_gpg.c:687 src/plugins/pgpcore/prefs_gpg.c:707
+#: src/plugins/rssyl/rssyl_prefs.c:66
+#: src/plugins/spam_report/spam_report_prefs.c:82
+#: src/plugins/spamassassin/spamassassin_gtk.c:665
+#: src/plugins/vcalendar/vcal_prefs.c:775 src/prefs_toolbar.c:924
+msgid "Plugins"
+msgstr "Forlíontáin"
+
+# from: LibreOffice
+#: src/gtk/pluginwindow.c:338
+msgid "_Load..."
+msgstr "Luchtaigh..."
+
+# from: KDE Frameworks
+#: src/gtk/pluginwindow.c:353 src/prefs_summaries.c:271
+msgid "Description"
+msgstr "Cur Síos"
+
+# from: GTK 3
+#: src/gtk/prefswindow.c:506 src/gtk/prefswindow.c:511
+#: src/plugins/archive/archiver_gtk.c:944
+#: src/plugins/clamd/clamav_plugin_gtk.c:91
+msgid "_Apply"
+msgstr "Cuir i bhFeidhm"
+
+# from: Gnumeric
+#: src/gtk/progressdialog.c:87 src/mainwindow.c:848
+msgid "_Hide"
+msgstr "Folaigh"
+
+# from: Firefox
+#: src/gtk/progressdialog.c:135 src/plugins/managesieve/sieve_manager.c:694
+#: src/prefs_account.c:4130 src/prefs_account.c:4148 src/prefs_account.c:4166
+#: src/prefs_account.c:4185 src/prefs_account.c:4204 src/prefs_account.c:4222
+#: src/prefs_account.c:4240 src/prefs_account.c:4259 src/prefs_account.c:4342
+#: src/prefs_account.c:4360 src/prefs_filtering_action.c:1380
+#: src/prefs_filtering.c:395 src/prefs_filtering.c:1870
+msgid "Account"
+msgstr "Cuntas"
+
+# from: KDE KIO
+#: src/gtk/quicksearch.c:899
+msgid "Sticky"
+msgstr "Greamaitheach"
+
+# from: GTK 3
+#: src/gtk/quicksearch.c:932 src/gtk/quicksearch.c:997
+#: src/gtk/quicksearch.c:1026 src/plugins/libravatar/libravatar_prefs.c:256
+#: src/prefs_actions.c:344 src/prefs_filtering.c:479 src/prefs_template.c:323
+#: src/summary_search.c:317
+msgid "C_lear"
+msgstr "Glan"
+
+# from: GTK 3
+#: src/gtk/quicksearch.c:951 src/gtk/quicksearch.c:995
+#: src/gtk/quicksearch.c:1024 src/prefs_actions.c:352
+#: src/prefs_filtering_action.c:562 src/prefs_matcher.c:774
+#: src/prefs_summaries.c:561 src/prefs_template.c:331 src/quote_fmt.c:526
+#: src/ssl_manager.c:214
+msgid "_Information"
+msgstr "Eolas"
+
+# from: GTK 3
+#: src/gtk/quicksearch.c:996 src/gtk/quicksearch.c:1025
+#: src/gtk/quicksearch.c:1031
+msgid "E_dit"
+msgstr "Cuir in eagar"
+
+# from: KDE KIO
+#: src/gtk/sslcertwindow.c:186
+msgid "Owner"
+msgstr "Úinéir"
+
+# from: GTK 3
+#: src/gtk/sslcertwindow.c:194 src/gtk/sslcertwindow.c:233
+msgid "Name: "
+msgstr "Ainm:"
+
+# from: KDE KIO
+#: src/gtk/sslcertwindow.c:207 src/gtk/sslcertwindow.c:246
+msgid "Organization: "
+msgstr "Eagras:"
+
+# from: KDE KIO
+#: src/gtk/sslcertwindow.c:220 src/gtk/sslcertwindow.c:259
+msgid "Location: "
+msgstr "Suíomh:"
+
+# from: LibreOffice
+#: src/gtk/sslcertwindow.c:419 src/gtk/sslcertwindow.c:469
+#: src/gtk/sslcertwindow.c:533
+msgid "Correct"
+msgstr "Ceartaigh"
+
+# from: LibreOffice
+#: src/gtk/sslcertwindow.c:490
+msgid "_Accept"
+msgstr "Glac Leo"
+
+# from: KDE Dolphin
+#: src/headerview.c:95
+msgid "Tags:"
+msgstr "Clibeanna:"
+
+# from: Debian apt
+#: src/image_viewer.c:100
+msgid "Error:"
+msgstr "Earráid:"
+
+# from: GTK 3
+#: src/imap_gtk.c:519
+msgid "_Search"
+msgstr "Cuardaigh"
+
+# from: Gnumeric
+#: src/importldif.c:555
+msgid "File Name"
+msgstr "Ainm Comhaid"
+
+# from: LibreOffice
+#: src/importldif.c:702
+msgid "R"
+msgstr "D"
+
+# from: GNOME Shell
+#: src/importldif.c:707 src/summaryview.c:462
+msgid "S"
+msgstr "D"
+
+# from: LibreOffice
+#: src/importldif.c:747
+msgid "Attribute"
+msgstr "Tréithe"
+
+# from: LibreOffice
+#: src/importldif.c:783
+msgid " Modify "
+msgstr "Athraigh"
+
+# from: GNOME Shell
+#: src/inc.c:717
+msgid "Connection failed"
+msgstr "Theip an ceangal"
+
+# from: LibreOffice
+#: src/inc.c:727 src/prefs_matcher.c:406 src/prefs_summaries.c:712
+#: src/prefs_summary_column.c:87 src/summaryview.c:2890 src/summaryview.c:6562
+msgid "Locked"
+msgstr "Faoi ghlas"
+
+# from: LibreOffice
+#: src/inc.c:737
+msgid "Timeout"
+msgstr "Am críochnaithe"
+
+# from: GLib
+#: src/main.c:2091 src/main.c:2094
+msgid "Unknown option %s"
+msgstr "Rogha anaithnid %s"
+
+# from: GTK 3
+#: src/mainwindow.c:516 src/messageview.c:212
+msgid "_File"
+msgstr "Comhad"
+
+# from: Gnumeric
+#: src/mainwindow.c:518 src/messageview.c:214 src/summaryview.c:443
+msgid "_View"
+msgstr "Amharc"
+
+# from: LibreOffice
+#: src/mainwindow.c:544 src/messageview.c:224
+msgid "_Print..."
+msgstr "Priontáil..."
+
+# from: LibreOffice
+#: src/mainwindow.c:561
+msgid "_Toolbar"
+msgstr "Barra Uirlisí"
+
+# from: Gnumeric
+#: src/mainwindow.c:572
+msgid "_Sort"
+msgstr "Sórtáil"
+
+# from: LibreOffice
+#: src/mainwindow.c:610 src/messageview.c:264 src/printing.c:481
+msgid "Previous page"
+msgstr "An leathanach roimhe seo"
+
+# from: LibreOffice
+#: src/mainwindow.c:611 src/messageview.c:265 src/printing.c:487
+msgid "Next page"
+msgstr "An chéad leathanach eile"
+
+# from: Thunderbird
+#: src/mainwindow.c:636
+msgid "Open in new _window"
+msgstr "Oscail i bhfuinneog nua"
+
+# from: GTK 3
+#: src/mainwindow.c:641 src/messageview.c:293 src/toolbar.c:503
+msgid "Open"
+msgstr "Oscail"
+
+# from: GTK 3
+#: src/mainwindow.c:674 src/messageview.c:311 src/summaryview.c:433
+#: src/toolbar.c:2490
+msgid "_Forward"
+msgstr "Forward"
+
+# from: LibreOffice
+#: src/mainwindow.c:679
+msgid "Post"
+msgstr "Postáil"
+
+# from: GTK 3
+#: src/mainwindow.c:681
+msgid "Help"
+msgstr "Cabhair"
+
+# from: LibreOffice
+#: src/mainwindow.c:693
+msgid "M_ove..."
+msgstr "Bog..."
+
+# from: KDE Dolphin
+#: src/mainwindow.c:694
+msgid "_Copy..."
+msgstr "Cóipeáil…"
+
+# from: KDE Dolphin
+#: src/mainwindow.c:696
+msgid "_Delete..."
+msgstr "Scrios…"
+
+# from: LibreOffice
+#: src/mainwindow.c:702
+msgid "_Mark"
+msgstr "Marc"
+
+# from: GTK 3
+#: src/mainwindow.c:722 src/prefs_filtering_action.c:175 src/toolbar.c:516
+msgid "Lock"
+msgstr "Cuir Faoi Ghlas"
+
+# from: GTK 3
+#: src/mainwindow.c:723 src/prefs_filtering_action.c:176 src/toolbar.c:517
+msgid "Unlock"
+msgstr "Díghlasáil"
+
+# from: KDE KIO
+#: src/mainwindow.c:726 src/summaryview.c:438
+msgid "Ta_gs"
+msgstr "Clibeanna"
+
+# from: LibreOffice
+#: src/mainwindow.c:749 src/mainwindow.c:756 src/messageview.c:322
+#: src/messageview.c:329
+msgid "_Automatically"
+msgstr "Go hUathoibríoch"
+
+# from: GTK 3
+#: src/mainwindow.c:776
+msgid "E_xecute"
+msgstr "Rith"
+
+# from: LibreOffice
+#: src/mainwindow.c:802
+msgid "P_references..."
+msgstr "Sainroghanna..."
+
+# from: Gnumeric
+#: src/mainwindow.c:813
+msgid "_Manual"
+msgstr "De Láimh"
+
+# from: GTK 3
+#: src/mainwindow.c:835
+msgid "_Fullscreen"
+msgstr "Lánscáileán"
+
+# from: LibreOffice
+#: src/mainwindow.c:846
+msgid "_Text only"
+msgstr "Téacs amháin"
+
+# from: GTK 3
+#: src/mainwindow.c:853
+msgid "_Standard"
+msgstr "Caighdeánach"
+
+# from: GTK 3
+#: src/mainwindow.c:879 src/prefs_summaries.c:721
+msgid "Ascending"
+msgstr "Ardaitheach"
+
+# from: GTK 3
+#: src/mainwindow.c:880 src/prefs_summaries.c:722
+msgid "Descending"
+msgstr "Íslitheach"
+
+# from: LibreOffice
+#: src/mainwindow.c:2451 src/mainwindow.c:2458 src/mainwindow.c:2501
+#: src/mainwindow.c:2534 src/mainwindow.c:2566 src/mainwindow.c:2611
+#: src/plugins/notification/notification_trayicon.c:372
+#: src/plugins/rssyl/opml_import.c:69 src/prefs_folder_item.c:1135
+msgid "Untitled"
+msgstr "Gan Teideal"
+
+# from: GTK 3
+#: src/mainwindow.c:3998
+msgid "_Quit"
+msgstr "Scoir"
+
+# from: Debian apt
+#: src/matcher.c:2264 src/matcher.c:2265 src/matcher.c:2266 src/matcher.c:2267
+#: src/matcher.c:2268 src/matcher.c:2269 src/matcher.c:2270 src/matcher.c:2271
+msgid "(none)"
+msgstr "(níl aon)"
+
+# from: LibreOffice
+#: src/mbox.c:549 src/mimeview.c:1826 src/prefs_themes.c:577
+msgid "Overwrite"
+msgstr "Forscríobh"
+
+# from: GTK 3
+#: src/mimeview.c:227 src/prefs_actions.c:1314
+msgid "_Open"
+msgstr "Oscail"
+
+# from: GTK 3
+#: src/mimeview.c:231 src/prefs_filtering_action.c:170
+msgid "Copy"
+msgstr "Cóipeáil"
+
+# from: LibreOffice
+#: src/mimeview.c:1857
+msgid "Ignore"
+msgstr "Déan neamhshuim"
+
+# from: LibreOffice
+#: src/mimeview.c:2052 src/plugins/fancy/fancy_viewer.c:815
+#: src/summaryview.c:5018
+msgid "Save as"
+msgstr "Sábháil mar"
+
+# from: Gnumeric
+#: src/mimeview.c:2601
+msgid "Type:"
+msgstr "Cineál:"
+
+# from: GTK 3
+#: src/mimeview.c:2602 src/plugins/pdf_viewer/poppler_viewer.c:706
+#: src/summaryview.c:2784
+msgid "Size:"
+msgstr "Méid:"
+
+# from: LibreOffice
+#: src/mimeview.c:2616 src/plugins/vcalendar/vcalendar.c:1248
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1623
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1633
+msgid "Description:"
+msgstr "Cur Síos:"
+
+# from: LibreOffice
+#: src/plugins/acpi_notifier/acpi_notifier.c:303
+#: src/plugins/acpi_notifier/acpi_notifier.c:309
+#: src/plugins/acpi_notifier/acpi_notifier.c:315
+msgid "off"
+msgstr "múchta"
+
+# from: LibreOffice
+#: src/plugins/acpi_notifier/acpi_notifier.c:307
+#: src/plugins/acpi_notifier/acpi_notifier.c:313
+#: src/plugins/acpi_notifier/acpi_notifier.c:319
+msgid "on"
+msgstr "ar"
+
+# from: GNOME Settings
+#: src/plugins/acpi_notifier/acpi_notifier.c:340
+#: src/plugins/acpi_notifier/acpi_notifier.c:349
+#: src/plugins/acpi_notifier/acpi_notifier.c:364
+msgid "LED "
+msgstr "LED"
+
+# from: LibreOffice
+#: src/plugins/address_keeper/address_keeper_prefs.c:126
+#: src/plugins/bogofilter/bogofilter_gtk.c:262
+#: src/plugins/bsfilter/bsfilter_gtk.c:200
+#: src/plugins/spamassassin/spamassassin_gtk.c:458
+#: src/prefs_filtering_action.c:548 src/prefs_filtering_action.c:555
+#: src/prefs_matcher.c:688
+msgid "Select..."
+msgstr "Roghnaigh..."
+
+# from: Gnumeric
+#: src/plugins/archive/archiver_gtk.c:776
+msgid "Values"
+msgstr "Luachaí"
+
+# from: GTK 3
+#: src/plugins/archive/archiver_gtk.c:837
+#: src/plugins/archive/archiver_gtk.c:845
+#: src/plugins/archive/archiver_gtk.c:853
+#: src/plugins/pdf_viewer/poppler_viewer.c:725 src/prefs_folder_item.c:533
+#: src/prefs_folder_item.c:1241 src/prefs_folder_item.c:1272
+msgid "Yes"
+msgstr "Tá"
+
+# from: GTK 3
+#: src/plugins/archive/archiver_gtk.c:837
+#: src/plugins/archive/archiver_gtk.c:845
+#: src/plugins/archive/archiver_gtk.c:853
+#: src/plugins/pdf_viewer/poppler_viewer.c:728 src/prefs_folder_item.c:532
+#: src/prefs_folder_item.c:1240 src/prefs_folder_item.c:1271
+#: src/prefs_summaries.c:447
+msgid "No"
+msgstr "Níl"
+
+# from: GTK 3
+#: src/plugins/archive/archiver_gtk.c:1094
+#: src/plugins/archive/archiver_prefs.c:224
+#: src/plugins/pgpcore/select-keys.c:496
+msgid "_Select"
+msgstr "Roghnaigh"
+
+# from: GTK 3
+#: src/plugins/archive/archiver_gtk.c:1301
+msgid "R_ename"
+msgstr "Athainmnigh"
+
+# from: GTK 3
+#: src/plugins/archive/archiver_prefs.c:424
+msgid "Rename"
+msgstr "Athainmnigh"
+
+# from: GTK 3
+#: src/plugins/att_remover/att_remover.c:359
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:339
+msgid "Remove"
+msgstr "Bain"
+
+# from: LibreOffice
+#: src/plugins/bogofilter/bogofilter.c:109
+#: src/plugins/bogofilter/bogofilter_gtk.c:258
+#: src/plugins/bogofilter/bogofilter_gtk.c:331
+#: src/plugins/bogofilter/bogofilter_gtk.c:408
+#: src/plugins/bsfilter/bsfilter.c:106 src/plugins/bsfilter/bsfilter_gtk.c:196
+#: src/plugins/bsfilter/bsfilter_gtk.c:265
+#: src/plugins/bsfilter/bsfilter_gtk.c:325
+#: src/plugins/spamassassin/spamassassin.c:121
+#: src/plugins/spamassassin/spamassassin_gtk.c:454
+#: src/plugins/spamassassin/spamassassin_gtk.c:503
+#: src/plugins/spamassassin/spamassassin_gtk.c:630 src/prefs_matcher.c:684
+#: src/prefs_matcher.c:715 src/prefs_matcher.c:1658 src/prefs_matcher.c:1665
+#: src/prefs_matcher.c:1673 src/prefs_matcher.c:1675 src/prefs_matcher.c:2585
+#: src/prefs_matcher.c:2589
+msgid "Any"
+msgstr "Aon"
+
+# from: LibreOffice
+#: src/plugins/clamd/clamav_plugin_gtk.c:272
+msgid "MB"
+msgstr "MB"
+
+# from: LibreOffice
+#: src/plugins/clamd/clamav_plugin_gtk.c:329
+msgid "Br_owse"
+msgstr "Brabhsáil"
+
+# from: GTK 3
+#: src/plugins/clamd/clamav_plugin_gtk.c:348
+msgid "Find and _Replace"
+msgstr "Aimsigh agus Ionadaigh"
+
+# from: LibreOffice
+#: src/plugins/fancy/fancy_prefs.c:284
+#: src/plugins/notification/notification_prefs.c:1374
+#: src/plugins/pgpcore/prefs_gpg.c:208 src/plugins/rssyl/rssyl_prefs.c:182
+#: src/prefs_account.c:1620 src/prefs_account.c:1742 src/prefs_account.c:2540
+#: src/prefs_customheader.c:227
+msgid "Bro_wse"
+msgstr "Brabhsáil"
+
+# from: Firefox
+#: src/plugins/fancy/fancy_viewer.c:905
+msgid "Copy Link"
+msgstr "Cóipeáil an Nasc"
+
+# from: LibreOffice
+#: src/plugins/fancy/fancy_viewer.c:931
+msgid "Copy Image"
+msgstr "Cóipeáil Íomhá"
+
+# from: GTK 3
+#: src/plugins/libravatar/libravatar_prefs.c:485
+msgid "Network"
+msgstr "Líonra"
+
+# from: GTK 3
+#: src/plugins/litehtml_viewer/lh_widget.cpp:91
+msgid "Open Link"
+msgstr "Oscail Nasc"
+
+# from: KDE Frameworks
+#: src/plugins/managesieve/sieve_editor.c:81 src/summaryview.c:5825
+msgid "_Filter"
+msgstr "Scagaire"
+
+# from: GTK 3
+#: src/plugins/managesieve/sieve_editor.c:87
+msgid "Re_vert"
+msgstr "Fill"
+
+# from: GTK 3
+#: src/plugins/managesieve/sieve_editor.c:336
+msgid "_Revert"
+msgstr "Fill"
+
+# from: KDE Dolphin
+#: src/plugins/managesieve/sieve_editor.c:745
+#: src/plugins/pdf_viewer/poppler_viewer.c:1338
+msgid "Loading..."
+msgstr "Ag lódáil…"
+
+# from: GNOME Settings
+#: src/plugins/managesieve/sieve_manager.c:483
+msgid "Active"
+msgstr "Gníomhach"
+
+# from: Ubuntu Ubiquity
+#: src/plugins/managesieve/sieve_manager.c:631
+msgid "Connecting..."
+msgstr "Ag ceangal..."
+
+# from: GTK 3
+#: src/plugins/managesieve/sieve_manager.c:772
+msgid "_Rename"
+msgstr "Athainmnigh"
+
+# from: GTK 3
+#: src/plugins/managesieve/sieve_prefs.c:199 src/prefs_account.c:2049
+msgid "Authentication"
+msgstr "Fíordheimhniú"
+
+# from: GTK 3
+#: src/plugins/managesieve/sieve_prefs.c:246
+#: src/plugins/rssyl/rssyl_feed_props.c:378
+#: src/plugins/vcalendar/vcal_prefs.c:400
+#: src/plugins/vcalendar/vcal_prefs.c:519 src/prefs_account.c:1469
+#: src/prefs_account.c:2122 src/prefs_account.c:3063 src/prefs_account.c:3091
+#: src/prefs_account.c:3286 src/prefs_proxy.c:134
+msgid "Password"
+msgstr "Focal faire"
+
+# from: GNOME Settings
+#: src/plugins/managesieve/sieve_prefs.c:271 src/prefs_account.c:1791
+#: src/prefs_account.c:2076 src/prefs_send.c:261 src/prefs_send.c:328
+#: src/prefs_themes.c:1198
+msgid "Automatic"
+msgstr "Uathoibríoch"
+
+# from: LibreOffice
+#: src/plugins/newmail/newmail.c:176
+msgid "Log file"
+msgstr "Logchomhad"
+
+# from: LibreOffice
+#: src/plugins/notification/notification_prefs.c:493 src/prefs_actions.c:264
+#: src/prefs_receive.c:155
+msgid "Command"
+msgstr "Ordú"
+
+# from: GNOME Settings
+#: src/plugins/notification/notification_prefs.c:511
+msgid "LCD"
+msgstr "LCD"
+
+# from: GNOME Settings
+#: src/plugins/notification/notification_prefs.c:808
+#: src/plugins/pgpcore/select-keys.c:236 src/plugins/pgpcore/sgpgme.c:334
+#: src/prefs_receive.c:231
+msgid "Never"
+msgstr "Riamh"
+
+# from: LibreOffice
+#: src/plugins/notification/notification_prefs.c:810 src/prefs_receive.c:229
+#: src/prefs_summaries.c:590 src/prefs_summaries.c:643
+msgid "Always"
+msgstr "I gCónaí"
+
+# from: GNOME Settings
+#: src/plugins/notification/notification_prefs.c:967
+#: src/plugins/notification/notification_prefs.c:1180
+#: src/prefs_msg_colors.c:251 src/prefs_msg_colors.c:265
+#: src/prefs_msg_colors.c:279
+msgid "Background"
+msgstr "Cúlra"
+
+# from: GNOME Settings
+#: src/plugins/notification/notification_prefs.c:1263
+msgid "Done"
+msgstr "Críochnaithe"
+
+# from: KDE KIO
+#: src/plugins/notification/notification_prefs.c:1367 src/prefs_receive.c:268
+msgid "Command to execute"
+msgstr "Ordú le rith"
+
+# from: LibreOffice
+#: src/plugins/notification/notification_trayicon.c:124
+msgid "_Email"
+msgstr "Ríomhphost"
+
+# from: Firefox
+#: src/plugins/notification/notification_trayicon.c:132
+msgid "_Work Offline"
+msgstr "Oibrigh As Líne"
+
+# from: Gnumeric
+#: src/plugins/pdf_viewer/poppler_viewer.c:708
+msgid "Title:"
+msgstr "Teideal:"
+
+# from: Gnumeric
+#: src/plugins/pdf_viewer/poppler_viewer.c:710
+msgid "Author:"
+msgstr "Údar:"
+
+# from: KDE KIO
+#: src/plugins/pdf_viewer/poppler_viewer.c:716
+msgid "Created:"
+msgstr "Cruthaithe:"
+
+# from: KDE KIO
+#: src/plugins/pdf_viewer/poppler_viewer.c:720
+msgid "Modified:"
+msgstr "Athraithe:"
+
+# from: Gnumeric
+#: src/plugins/pdf_viewer/poppler_viewer.c:723
+msgid "Format:"
+msgstr "Formáid:"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1979
+msgid "First Page"
+msgstr "An Chéad Leathanach"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1982
+msgid "Previous Page"
+msgstr "Leathanach Roimhe"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1985
+msgid "Next Page"
+msgstr "An Chéad Leathanach Eile"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1988
+msgid "Last Page"
+msgstr "An Leathanach Deireanach"
+
+# from: GTK 3
+#: src/plugins/pdf_viewer/poppler_viewer.c:1991
+msgid "Zoom In"
+msgstr "Súmáil Isteach"
+
+# from: GTK 3
+#: src/plugins/pdf_viewer/poppler_viewer.c:1993
+msgid "Zoom Out"
+msgstr "Súmáil Amach"
+
+# from: LibreOffice
+#: src/plugins/pdf_viewer/poppler_viewer.c:2008
+msgid "Print Document"
+msgstr "Priontáil an cháipéis"
+
+# from: LibreOffice
+#: src/plugins/pdf_viewer/poppler_viewer.c:2018
+msgid "Zoom Factor"
+msgstr "Fachtóir Zúmála"
+
+# from: Debian Installer
+#: src/plugins/pgpcore/passphrase.c:85 src/plugins/pgpcore/prefs_gpg.c:147
+msgid "Passphrase"
+msgstr "Frása Faire"
+
+# from: LibreOffice
+#: src/plugins/pgpcore/pgp_viewer.c:198 src/plugins/pgpcore/pgp_viewer.c:305
+msgid "or"
+msgstr "nó"
+
+# from: Gnumeric
+#: src/plugins/pgpcore/prefs_gpg.c:182 src/plugins/rssyl/rssyl_feed_props.c:459
+#: src/plugins/rssyl/rssyl_prefs.c:150 src/prefs_account.c:1883
+#: src/prefs_account.c:2188 src/prefs_receive.c:190
+msgid "minutes"
+msgstr "nóimeád"
+
+# from: Debian apt
+#: src/plugins/pgpcore/select-keys.c:233 src/plugins/pgpcore/sgpgme.c:332
+msgid "Undefined"
+msgstr "Gan Sainmhíniú"
+
+# from: KDE Frameworks
+#: src/plugins/pgpcore/select-keys.c:497
+msgid "_Other"
+msgstr "Eile"
+
+# from: GTK 3
+#: src/plugins/python/python_plugin.c:525
+#: src/plugins/rssyl/rssyl_feed_props.c:466
+msgid "Refresh"
+msgstr "Athnuaigh"
+
+# from: LibreOffice
+#: src/plugins/python/python_plugin.c:527 src/prefs_account.c:3052
+#: src/prefs_account.c:3080 src/prefs_account.c:3509 src/wizard.c:1217
+#: src/wizard.c:1659
+msgid "Browse"
+msgstr "Brabhsáil"
+
+# from: Gnumeric
+#: src/plugins/python/python_plugin.c:635
+#: src/plugins/python/python_plugin.c:722
+msgid "Python"
+msgstr "Python"
+
+# from: LibreOffice
+#: src/plugins/rssyl/rssyl_feed_props.c:375
+msgid "User name"
+msgstr "Ainm úsáideora"
+
+# from: LibreOffice
+#: src/plugins/rssyl/rssyl_feed_props.c:439
+msgid "Items"
+msgstr "Míreanna"
+
+# from: GTK 3
+#: src/plugins/rssyl/rssyl_gtk.c:46
+msgid "Rena_me..."
+msgstr "Athainmnigh…"
+
+# from: GNOME Settings
+#: src/plugins/spam_report/spam_report_prefs.c:138
+msgid "Enabled"
+msgstr "Cumasaithe"
+
+# from: GTK 3
+#: src/plugins/spam_report/spam_report_prefs.c:171 src/wizard.c:1580
+msgid "Username:"
+msgstr "Ainm Úsáideora:"
+
+# from: GTK 3
+#: src/plugins/spam_report/spam_report_prefs.c:182 src/wizard.c:1227
+#: src/wizard.c:1595 src/wizard.c:1669
+msgid "Password:"
+msgstr "Focal Faire:"
+
+# from: LibreOffice
+#: src/plugins/spamassassin/spamassassin_gtk.c:281
+msgid "Transport"
+msgstr "Iompar"
+
+# from: KDE KIO
+#: src/plugins/spamassassin/spamassassin_gtk.c:306
+msgid "User"
+msgstr "Úsáideoir"
+
+# from: GTK 3
+#: src/plugins/vcalendar/day-view.c:599 src/plugins/vcalendar/month-view.c:688
+msgid "Start"
+msgstr "Tosaigh"
+
+# from: LibreOffice
+#: src/plugins/vcalendar/day-view.c:612 src/plugins/vcalendar/month-view.c:701
+msgid "Show"
+msgstr "Taispeáin"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:108
+msgid "Monday"
+msgstr "Dé Luain"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:109
+msgid "Tuesday"
+msgstr "Dé Máirt"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:110
+msgid "Wednesday"
+msgstr "Dé Céadaoin"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:111
+msgid "Thursday"
+msgstr "Déardaoin"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:112
+msgid "Friday"
+msgstr "Dé hAoine"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:113
+msgid "Saturday"
+msgstr "Dé Sathairn"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:114
+msgid "Sunday"
+msgstr "Dé Domhnaigh"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:117
+msgid "January"
+msgstr "Eanáir"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:118
+msgid "February"
+msgstr "Feabhra"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:119
+msgid "March"
+msgstr "Márta"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:120
+msgid "April"
+msgstr "Aibreán"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:121
+msgid "May"
+msgstr "Bealtaine"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:122
+msgid "June"
+msgstr "Meitheamh"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:123
+msgid "July"
+msgstr "Iúil"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:124
+msgid "August"
+msgstr "Lúnasa"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:125
+msgid "September"
+msgstr "Meán Fómhair"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:126
+msgid "October"
+msgstr "Deireadh Fómhair"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:127
+msgid "November"
+msgstr "Samhain"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:128
+msgid "December"
+msgstr "Nollaig"
+
+# from: GNOME Shell
+#: src/plugins/vcalendar/month-view.c:874
+msgid "Previous month"
+msgstr "An mhí roimhe seo"
+
+# from: GNOME Shell
+#: src/plugins/vcalendar/month-view.c:893
+msgid "Next month"
+msgstr "An chéad mhí eile"
+
+# from: GNOME Settings
+#: src/plugins/vcalendar/plugin.c:106
+msgid "Calendar"
+msgstr "Féilire"
+
+# from: LibreOffice
+#: src/plugins/vcalendar/vcalendar.c:386
+msgid "Accept"
+msgstr "Glac Leo"
+
+# from: KDE KIO
+#: src/plugins/vcalendar/vcalendar.c:1244
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1622
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1632
+msgid "Location:"
+msgstr "Suíomh:"
+
+# from: Debian apt
+#: src/plugins/vcalendar/vcalendar.c:1245
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1620
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1631
+msgid "Summary:"
+msgstr "Achoimre:"
+
+# from: GNOME Settings
+#: src/plugins/vcalendar/vcalendar.c:1251
+msgid "Action:"
+msgstr "Gníomh:"
+
+# from: GTK 3
+#: src/plugins/vcalendar/vcal_folder.c:168
+msgid "_Rename..."
+msgstr "Athainmnigh…"
+
+# from: LibreOffice
+#: src/plugins/vcalendar/vcal_folder.c:170
+msgid "_List view"
+msgstr "Amharc liosta"
+
+# from: GNOME Settings
+#: src/plugins/vcalendar/vcal_folder.c:1502
+msgid "today"
+msgstr "inniu"
+
+# from: KDE Frameworks
+#: src/plugins/vcalendar/vcal_manager.c:586
+msgid "Today"
+msgstr "Inniu"
+
+# from: Gnumeric
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:338
+msgid "Add..."
+msgstr "Cuir Leis..."
+
+# from: GTK 3
+#: src/prefs_account.c:1328 src/wizard.c:1541
+msgid "Cancel"
+msgstr "Cealaigh"
+
+# from: GTK 3
+#: src/prefs_account.c:1657 src/prefs_account.c:2287
+msgid "Select"
+msgstr "Roghnaigh"
+
+# from: LibreOffice
+#: src/prefs_account.c:2020 src/prefs_customheader.c:207
+#: src/prefs_matcher.c:633 src/prefs_matcher.c:2014 src/prefs_matcher.c:2042
+msgid "Header"
+msgstr "Ceanntásc"
+
+# from: GTK 3
+#: src/prefs_account.c:2738 src/prefs_filtering_action.c:183
+#: src/prefs_folder_item.c:1647 src/prefs_quote.c:149 src/toolbar.c:504
+msgid "Forward"
+msgstr "Forward"
+
+# from: GTK 3
+#: src/prefs_account.c:3277 src/prefs_proxy.c:125
+msgid "Username"
+msgstr "Ainm úsáideora"
+
+# from: LibreOffice
+#: src/prefs_account.c:4167
+msgctxt "Preferences menu item"
+msgid "Send"
+msgstr "Seol"
+
+# from: LibreOffice
+#: src/prefs_account.c:4223 src/prefs_folder_item.c:1957 src/prefs_quote.c:238
+msgid "Templates"
+msgstr "Teimpléid"
+
+# from: GNOME Settings
+#: src/prefs_account.c:4241
+msgid "Privacy"
+msgstr "Príobháid­eachas"
+
+# from: GNOME Settings
+#: src/prefs_account.c:4343 src/prefs_proxy.c:237
+msgid "Proxy"
+msgstr "Seachfhreastalaí"
+
+# from: GNOME Settings
+#: src/prefs_account.c:4361
+msgid "Advanced"
+msgstr "Casta"
+
+# from: GTK 3
+#: src/prefs_actions.c:383 src/prefs_filtering.c:510 src/prefs_template.c:355
+msgid "_Top"
+msgstr "Barr:"
+
+# from: GTK 3
+#: src/prefs_actions.c:411 src/prefs_filtering.c:558 src/prefs_template.c:383
+msgid "_Bottom"
+msgstr "Bun:"
+
+# from: KDE KIO
+#: src/prefs_actions.c:1019 src/prefs_themes.c:1170
+msgid "Actions"
+msgstr "Gníomhartha"
+
+# from: GTK 3
+#: src/prefs_compose_writing.c:242 src/toolbar.c:532
+msgid "Insert"
+msgstr "Insert"
+
+# from: Gnumeric
+#: src/prefs_filtering_action.c:169
+msgid "Move"
+msgstr "Bog"
+
+# from: Gnumeric
+#: src/prefs_filtering_action.c:172
+msgid "Hide"
+msgstr "Folaigh"
+
+# from: LibreOffice
+#: src/prefs_filtering_action.c:173 src/prefs_summaries.c:708
+#: src/prefs_summary_column.c:77 src/toolbar.c:514
+msgid "Mark"
+msgstr "Marc"
+
+# from: GTK 3
+#: src/prefs_filtering_action.c:181 src/prefs_filtering_action.c:1395
+#: src/toolbar.c:240 src/toolbar.c:508 src/toolbar.c:2509
+msgid "Execute"
+msgstr "Rith"
+
+# from: KDE KIO
+#: src/prefs_filtering_action.c:188 src/prefs_filtering_action.c:189
+#: src/prefs_filtering_action.c:190 src/prefs_matcher.c:643
+#: src/prefs_summary_column.c:88 src/summaryview.c:472
+msgid "Tags"
+msgstr "Clibeanna"
+
+# from: KDE Frameworks
+#: src/prefs_filtering_action.c:430 src/prefs_filtering.c:423
+msgid "Action"
+msgstr "Gníomh"
+
+# from: KDE KIO
+#: src/prefs_filtering_action.c:1389
+msgid "Destination"
+msgstr "Comhad Sprice"
+
+# from: GTK 3
+#: src/prefs_filtering_action.c:1392
+msgid "Color"
+msgstr "Dath"
+
+# from: Gnumeric
+#: src/prefs_filtering.c:265 src/prefs_filtering.c:853
+#: src/prefs_filtering.c:969
+msgctxt "Filtering Account Menu"
+msgid "All"
+msgstr "Uile"
+
+# from: LibreOffice
+#: src/prefs_filtering.c:405
+msgid "Condition"
+msgstr "Coinníoll"
+
+# from: GNOME Settings
+#: src/prefs_filtering.c:1849
+msgid "Enable"
+msgstr "Cumasaigh"
+
+# from: Gnumeric
+#: src/prefs_folder_item.c:322
+msgid "Normal"
+msgstr "Gnáth"
+
+# from: Gnumeric
+#: src/prefs_folder_item.c:1924
+msgid "General"
+msgstr "Ginearálta"
+
+# from: KDE Dolphin
+#: src/prefs_fonts.c:127
+msgid "Small"
+msgstr "Beag"
+
+# from: GTK 3
+#: src/prefs_fonts.c:147
+msgid "Bold"
+msgstr "Trom"
+
+# from: GTK 3
+#: src/prefs_fonts.c:251 src/prefs_msg_colors.c:581 src/prefs_summaries.c:951
+#: src/prefs_themes.c:426
+msgid "Display"
+msgstr "Display"
+
+# from: LibreOffice
+#: src/prefs_fonts.c:252
+msgid "Fonts"
+msgstr "Clófhoirne"
+
+# from: GTK 3
+#: src/prefs_gtk.c:910 src/toolbar.c:259 src/toolbar.c:527
+msgid "Preferences"
+msgstr "Sainroghanna"
+
+# from: KDE Dolphin
+#: src/prefs_image_viewer.c:99
+msgid "Height"
+msgstr "Airde"
+
+# from: KDE Dolphin
+#: src/prefs_image_viewer.c:105
+msgid "Width"
+msgstr "Leithead"
+
+# from: LibreOffice
+#: src/prefs_logging.c:156 src/prefs_logging.c:262
+msgid "lines"
+msgstr "línte"
+
+# from: GTK 3
+#: src/prefs_logging.c:226
+msgid "Low"
+msgstr "Íseal"
+
+# from: GTK 3
+#: src/prefs_logging.c:227
+msgid "Medium"
+msgstr "Measartha"
+
+# from: GTK 3
+#: src/prefs_logging.c:228
+msgid "High"
+msgstr "Ard"
+
+# from: KDE Frameworks
+#: src/prefs_logging.c:410 src/prefs_msg_colors.c:143 src/prefs_other.c:735
+msgid "Other"
+msgstr "Eile"
+
+# from: GNOME Settings
+#: src/prefs_matcher.c:362
+msgid "bytes"
+msgstr "beart"
+
+# from: LibreOffice
+#: src/prefs_matcher.c:413
+msgid "set"
+msgstr "socraigh"
+
+# from: LibreOffice
+#: src/prefs_matcher.c:418
+msgid "yes"
+msgstr "tá"
+
+# from: Debian Installer
+#: src/prefs_matcher.c:419
+msgid "no"
+msgstr "níl"
+
+# from: LibreOffice
+#: src/prefs_matcher.c:636
+msgid "Flags"
+msgstr "Bratacha"
+
+# from: Gnumeric
+#: src/prefs_matcher.c:715 src/prefs_matcher.c:1655 src/prefs_matcher.c:1670
+#: src/prefs_matcher.c:2582
+msgctxt "Filtering Matcher Menu"
+msgid "All"
+msgstr "Uile"
+
+# from: Gnumeric
+#: src/prefs_matcher.c:845
+msgid "all"
+msgstr "uile"
+
+# from: LibreOffice
+#: src/prefs_matcher.c:2013 src/prefs_matcher.c:2059
+msgid "in"
+msgstr "in"
+
+# from: GTK 3
+#: src/prefs_matcher.c:2041
+msgid "Name:"
+msgstr "Ainm:"
+
+# from: LibreOffice
+#: src/prefs_matcher.c:2049
+msgid "Label"
+msgstr "Lipéad"
+
+# from: GTK 3
+#: src/prefs_matcher.c:2054
+msgid "Value:"
+msgstr "Luach:"
+
+# from: LibreOffice
+#: src/prefs_matcher.c:2070
+msgid "points"
+msgstr "pointe"
+
+# from: LibreOffice
+#: src/prefs_message.c:193 src/prefs_message.c:226
+msgid "pixels"
+msgstr "picteilín"
+
+# from: Gnumeric
+#: src/prefs_msg_colors.c:188 src/prefs_msg_colors.c:206
+#: src/prefs_msg_colors.c:224
+msgid "Text"
+msgstr "Téacs"
+
+# from: GNOME Settings
+#: src/prefs_msg_colors.c:582
+msgid "Colors"
+msgstr "Dathanna"
+
+# from: GTK 3
+#: src/prefs_other.c:736
+msgid "Miscellaneous"
+msgstr "Socruithe Éagsúla"
+
+# from: LibreOffice
+#: src/prefs_receive.c:218
+msgid "Dialogs"
+msgstr "Dialóga"
+
+# from: LibreOffice
+#: src/prefs_send.c:264
+msgid "Unicode (UTF-8)"
+msgstr "Unicode (UTF-8)"
+
+# from: LibreOffice
+#: src/prefs_send.c:272
+msgid "Baltic (ISO-8859-4)"
+msgstr "Baltach (ISO-8859-4)"
+
+# from: LibreOffice
+#: src/prefs_send.c:274
+msgid "Greek (ISO-8859-7)"
+msgstr "Gréigis (ISO-8859-7)"
+
+# from: LibreOffice
+#: src/prefs_send.c:276
+msgid "Hebrew (ISO-8859-8)"
+msgstr "Eabhrais (ISO-8859-8)"
+
+# from: LibreOffice
+#: src/prefs_send.c:277
+msgid "Hebrew (Windows-1255)"
+msgstr "Eabhrais (Windows-1255)"
+
+# from: LibreOffice
+#: src/prefs_send.c:279
+msgid "Arabic (ISO-8859-6)"
+msgstr "Araibis (ISO-8859-6)"
+
+# from: LibreOffice
+#: src/prefs_send.c:280
+msgid "Arabic (Windows-1256)"
+msgstr "Araibis (Windows-1256)"
+
+# from: LibreOffice
+#: src/prefs_send.c:282
+msgid "Turkish (ISO-8859-9)"
+msgstr "Tuircis (ISO-8859-9)"
+
+# from: LibreOffice
+#: src/prefs_send.c:284
+msgid "Cyrillic (ISO-8859-5)"
+msgstr "Coireallach (ISO-8859-5)"
+
+# from: LibreOffice
+#: src/prefs_send.c:285
+msgid "Cyrillic (KOI8-R)"
+msgstr "Coireallach (KOI8-R)"
+
+# from: LibreOffice
+#: src/prefs_send.c:287
+msgid "Cyrillic (KOI8-U)"
+msgstr "Coireallach (KOI8-U)"
+
+# from: LibreOffice
+#: src/prefs_send.c:288
+msgid "Cyrillic (Windows-1251)"
+msgstr "Coireallach (Windows-1251)"
+
+# from: LibreOffice
+#: src/prefs_send.c:290
+msgid "Japanese (ISO-2022-JP)"
+msgstr "Seapáinis (ISO-2022-JP)"
+
+# from: LibreOffice
+#: src/prefs_send.c:292
+msgid "Japanese (EUC-JP)"
+msgstr "Seapáinis (EUC-JP)"
+
+# from: LibreOffice
+#: src/prefs_send.c:305
+msgid "Korean (EUC-KR)"
+msgstr "Cóiréis (EUC-KR)"
+
+# from: LibreOffice
+#: src/prefs_send.c:308
+msgid "Thai (Windows-874)"
+msgstr "Téalainnis (Windows-874)"
+
+# from: LibreOffice
+#: src/prefs_spelling.c:139
+msgid "Dictionary"
+msgstr "Foclóir"
+
+# from: LibreOffice
+#: src/prefs_summaries.c:307
+msgid "Example"
+msgstr "Sampla"
+
+# from: LibreOffice
+#: src/prefs_summaries.c:683 src/quote_fmt.c:541
+msgid "Defaults"
+msgstr "Réamhshocruithe"
+
+# from: LibreOffice
+#: src/prefs_summaries.c:691
+msgid "Sort by"
+msgstr "Sórtáil de réir"
+
+# from: Gnumeric
+#: src/prefs_summaries.c:699 src/prefs_summary_column.c:85
+msgid "Number"
+msgstr "Uimhir"
+
+# from: GTK 3
+#: src/prefs_themes.c:1062
+msgid "Information"
+msgstr "Eolas"
+
+# from: KDE Dolphin
+#: src/prefs_themes.c:1077
+msgid "Author"
+msgstr "Údar"
+
+# from: KDE KIO
+#: src/prefs_themes.c:1083
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+#: src/prefs_themes.c:1121
+msgid "Preview"
+msgstr "Réamhamharc"
+
+# from: LibreOffice
+#: src/prefs_toolbar.c:925 src/toolbar.c:282
+msgid "Separator"
+msgstr "Deighilteoir"
+
+# from: LibreOffice
+#: src/prefs_toolbar.c:962 src/prefs_toolbar.c:1338
+msgid "Icon"
+msgstr "Deilbhín"
+
+# from: Firefox
+#: src/prefs_toolbar.c:1216 src/prefs_toolbar.c:1230 src/prefs_toolbar.c:1244
+msgid "Toolbars"
+msgstr "Barraí Uirlisí"
+
+# from: LibreOffice
+#: src/printing.c:435
+msgid "Print preview"
+msgstr "Réamhamharc priontála"
+
+# from: LibreOffice
+#: src/printing.c:479
+msgid "First page"
+msgstr "An chéad leathanach"
+
+# from: LibreOffice
+#: src/printing.c:489
+msgid "Last page"
+msgstr "Leathanach deireanach"
+
+# from: GNOME Settings
+#: src/printing.c:499
+msgid "Zoom in"
+msgstr "Súmáil isteach"
+
+# from: GNOME Settings
+#: src/printing.c:501
+msgid "Zoom out"
+msgstr "Súmáil amach"
+
+# from: GNOME Settings
+#: src/send_message.c:360
+msgid "Connecting"
+msgstr "Ag ceangal"
+
+# from: LibreOffice
+#: src/summary_search.c:447
+msgid "Condition:"
+msgstr "Coinníoll:"
+
+# from: LibreOffice
+#: src/summaryview.c:2884
+msgctxt "Column Header"
+msgid "_Mark"
+msgstr "Marc"
+
+# from: LibreOffice
+#: src/summaryview.c:5029
+msgid "_Overwrite"
+msgstr "Forscríobh"
+
+# from: LibreOffice
+#: src/summaryview.c:5822
+msgid "Filtering"
+msgstr "Scagadh"
+
+# from: KDE Dolphin
+#: src/textview.c:2230
+msgid "Tags: "
+msgstr "Clibeanna:"
+
+# from: GTK 3
+#: src/textview.c:2715
+msgid "Zoom _In"
+msgstr "Súmáil Isteach"
+
+# from: GTK 3
+#: src/textview.c:2724
+msgid "Zoom _Out"
+msgstr "Súmáil Amach"
+
+# from: GTK 3
+#: src/textview.c:3103
+msgid "Co_py URL"
+msgstr "Cóipeáil URL"
+
+# from: GTK 3
+#: src/toolbar.c:256 src/toolbar.c:524
+msgid "Print"
+msgstr "Priontáil"
+
+# from: LibreOffice
+#: src/toolbar.c:275 src/toolbar.c:543 src/toolbar.c:2573
+msgid "Sign"
+msgstr "Sínigh"
+
+# from: GTK 3
+#: src/toolbar.c:449 src/toolbar.c:505
+msgctxt "Toolbar"
+msgid "Trash"
+msgstr "Bruscar"
+
+# from: LibreOffice
+#: src/toolbar.c:495
+msgid "Get"
+msgstr "Faigh"
+
+# from: Gnumeric
+#: src/toolbar.c:501
+msgid "All"
+msgstr "Uile"
+
+# from: Gnumeric
+#: src/toolbar.c:502
+msgid "List"
+msgstr "Liosta"
+
+# from: GTK 3
+#: src/toolbar.c:510
+msgid "Next"
+msgstr "Ar Aghaidh"
+
+# from: KDE KIO
+#: src/toolbar.c:520
+msgid "Read"
+msgstr "Léigh"
+
+# from: KDE Dolphin
+#: src/toolbar.c:526
+msgid "Folders"
+msgstr "Fillteáin"
+
+# from: GTK 3
+#: src/toolbar.c:536
+msgid "Edit"
+msgstr "Cuir in eagar"
+
+# from: GTK 3
+#: src/toolbar.c:546 src/toolbar.c:547
+msgid "Stop"
+msgstr "Stad"
+
+# from: GTK 3
+#: src/uri_opener.c:70
+msgid "C_opy URL"
+msgstr "Cóipeáil URL"
+
+# from: GTK 3
+#: src/uri_opener.c:243
+msgid "Select All"
+msgstr "Roghnaigh Uile"
+
+# from: Ubuntu Ubiquity
+#: src/wizard.c:968
+msgid "Your name:"
+msgstr "D'ainm:"
+
+# from: Gnumeric
+#: src/wizard.c:1201 src/wizard.c:1646
+msgid "File:"
+msgstr "Comhad:"

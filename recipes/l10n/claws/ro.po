@@ -1,0 +1,26 @@
+# claws in ro: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+# from: Geany
+#: src/foldersel.c:349
+msgid "Don't save"
+msgstr "Nu salva"
+
+# from: GTK 3
+#: src/prefs_actions.c:383 src/prefs_filtering.c:510 src/prefs_template.c:355
+msgid "_Top"
+msgstr "Sus de tot"
+
+# from: GTK 3
+#: src/prefs_actions.c:411 src/prefs_filtering.c:558 src/prefs_template.c:383
+msgid "_Bottom"
+msgstr "Jos de tot"
+
+# from: Xfce thunar
+#: src/prefs_other.c:435
+msgid "Current"
+msgstr "Curentă"

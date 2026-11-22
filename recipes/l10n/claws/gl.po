@@ -1,0 +1,3193 @@
+# claws in gl: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: gl\n"
+
+# from: GTK 3
+#: src/account.c:780 src/addressbook.c:1153 src/foldersel.c:347
+#: src/plugins/managesieve/sieve_manager.c:754
+msgid "_New"
+msgstr "Novo"
+
+# from: GTK 3
+#: src/account.c:788 src/addrduplicates.c:391 src/addressbook.c:399
+#: src/addressbook.c:429 src/addressbook.c:454 src/addressbook.c:471
+#: src/addressbook.c:1147 src/compose.c:615 src/gtk/quicksearch.c:941
+#: src/mainwindow.c:517 src/messageview.c:213
+#: src/plugins/fancy/fancy_prefs.c:290
+#: src/plugins/managesieve/sieve_editor.c:82
+#: src/plugins/managesieve/sieve_manager.c:760 src/prefs_account.c:2039
+#: src/prefs_account.c:2546 src/prefs_message.c:151 src/prefs_summaries.c:427
+#: src/prefs_summaries.c:521
+msgid "_Edit"
+msgstr "Editar"
+
+# from: GTK 3
+#: src/account.c:796 src/addrcustomattr.c:162 src/addrcustomattr.c:188
+#: src/addrcustomattr.c:493 src/addrduplicates.c:395 src/addrduplicates.c:791
+#: src/addressbook.c:1476 src/addressbook.c:1484 src/addressbook.c:2962
+#: src/addressbook.c:2990 src/addressbook.c:2997 src/editaddress.c:1325
+#: src/editaddress.c:1553 src/editaddress_other_attributes_ldap.c:431
+#: src/edittags.c:234 src/edittags.c:270 src/edittags.c:584 src/mh_gtk.c:207
+#: src/plugins/managesieve/sieve_manager.c:766 src/prefs_actions.c:724
+#: src/prefs_actions.c:746 src/prefs_customheader.c:255
+#: src/prefs_filtering.c:472 src/prefs_filtering.c:1196
+#: src/prefs_filtering.c:1216 src/prefs_template.c:315 src/prefs_template.c:898
+#: src/prefs_template.c:911 src/prefs_toolbar.c:1010 src/ssl_manager.c:209
+#: src/ssl_manager.c:451
+msgid "D_elete"
+msgstr "Eliminar"
+
+# from: GTK 3
+#: src/account.c:804 src/addressbook.c:426 src/addressbook.c:462
+#: src/addressbook.c:478 src/compose.c:644 src/mainwindow.c:551
+#: src/messageview.c:229 src/plugins/managesieve/sieve_editor.c:96
+msgid "_Copy"
+msgstr "Copiar"
+
+# from: GTK 3
+#: src/account.c:812 src/editaddress.c:1324 src/gtk/foldersort.c:318
+#: src/prefs_actions.c:401 src/prefs_customheader.c:288
+#: src/prefs_display_header.c:390 src/prefs_filtering_action.c:620
+#: src/prefs_filtering.c:538 src/prefs_folder_column.c:316
+#: src/prefs_matcher.c:831 src/prefs_summary_column.c:330
+#: src/prefs_summary_open.c:294 src/prefs_template.c:373
+#: src/prefs_toolbar.c:1058
+msgid "_Down"
+msgstr "Abaixo"
+
+# from: GTK 3
+#: src/account.c:820 src/editaddress.c:1323 src/gtk/foldersort.c:312
+#: src/prefs_actions.c:393 src/prefs_customheader.c:282
+#: src/prefs_display_header.c:384 src/prefs_filtering_action.c:615
+#: src/prefs_filtering.c:530 src/prefs_folder_column.c:312
+#: src/prefs_matcher.c:826 src/prefs_summary_column.c:326
+#: src/prefs_summary_open.c:288 src/prefs_template.c:365
+#: src/prefs_toolbar.c:1054
+msgid "_Up"
+msgstr "Arriba"
+
+# from: GTK 3
+#: src/account.c:840 src/action.c:1409 src/addrduplicates.c:399
+#: src/addrduplicates.c:841 src/addressadd.c:599 src/addressbook.c:420
+#: src/addressbook.c:1430 src/addressbook.c:3265 src/addressbook.c:3317
+#: src/addressbook.c:4186 src/addressbook.c:4191 src/addressbook.c:4307
+#: src/addrindex.c:1837 src/alertpanel.c:139 src/alertpanel.c:203
+#: src/browseldap.c:301 src/compose.c:636 src/compose.c:10989
+#: src/edittags.c:589 src/exphtmldlg.c:193 src/exphtmldlg.c:295
+#: src/expldifdlg.c:323 src/gtk/about.c:931 src/gtk/icon_legend.c:184
+#: src/gtk/pluginwindow.c:391 src/gtk/prefswindow.c:512
+#: src/gtk/sslcertwindow.c:374 src/importldif.c:438 src/inc.c:844
+#: src/message_search.c:238 src/message_search.c:320 src/messageview.c:226
+#: src/mimeview.c:1873 src/mimeview.c:1890
+#: src/plugins/managesieve/sieve_editor.c:88
+#: src/plugins/managesieve/sieve_editor.c:632
+#: src/plugins/managesieve/sieve_manager.c:786
+#: src/plugins/pdf_viewer/poppler_viewer.c:1234
+#: src/plugins/pgpcore/sgpgme.c:1000 src/prefs_actions.c:915
+#: src/prefs_actions.c:920 src/prefs_actions.c:946 src/prefs_actions.c:1314
+#: src/prefs_filtering.c:1469 src/prefs_filtering.c:1493
+#: src/prefs_filtering.c:1516 src/prefs_matcher.c:2167 src/prefs_template.c:566
+#: src/prefs_template.c:591 src/prefs_template.c:596 src/prefs_themes.c:696
+#: src/ssl_manager.c:218 src/summary_search.c:495 src/summary_search.c:785
+msgid "_Close"
+msgstr "Pechar"
+
+# from: GTK 3
+#: src/account.c:1141 src/addrcustomattr.c:162 src/addrcustomattr.c:188
+#: src/addrcustomattr.c:496 src/addrduplicates.c:147 src/addrduplicates.c:791
+#: src/addressadd.c:299 src/addressbook.c:1476 src/addressbook.c:1484
+#: src/addressbook.c:2962 src/addressbook.c:2975 src/addressbook.c:2989
+#: src/addressbook.c:2996 src/addressbook_foldersel.c:210 src/addrgather.c:554
+#: src/compose.c:3712 src/compose.c:3844 src/compose.c:5152 src/compose.c:5189
+#: src/compose.c:5226 src/compose.c:5269 src/compose.c:5833 src/compose.c:6131
+#: src/compose.c:9563 src/compose.c:10768 src/compose.c:10773
+#: src/compose.c:10847 src/compose.c:11884 src/compose.c:12401
+#: src/editaddress.c:172 src/editaddress.c:815 src/editbook.c:196
+#: src/editgroup.c:405 src/editjpilot.c:305 src/editldap_basedn.c:238
+#: src/editldap.c:362 src/edittags.c:234 src/edittags.c:270 src/editvcard.c:203
+#: src/exphtmldlg.c:608 src/exphtmldlg.c:683 src/expldifdlg.c:673
+#: src/expldifdlg.c:749 src/export.c:174 src/foldersel.c:349
+#: src/folderview.c:2505 src/folderview.c:2563 src/grouplistdialog.c:241
+#: src/gtk/foldersort.c:244 src/gtk/gtkaspell.c:1504 src/gtk/inputdialog.c:376
+#: src/gtk/prefswindow.c:507 src/gtk/progressdialog.c:93 src/imap.c:1243
+#: src/imap_gtk.c:369 src/imap_gtk.c:519 src/imap_gtk.c:579 src/import.c:177
+#: src/importldif.c:925 src/importldif.c:991 src/importmutt.c:250
+#: src/importpine.c:249 src/inc.c:893 src/main.c:2197 src/mainwindow.c:3998
+#: src/mbox.c:549 src/messageview.c:2080 src/messageview.c:2091
+#: src/mh_gtk.c:207 src/mh_gtk.c:376 src/mimeview.c:1857 src/mimeview.c:2298
+#: src/news.c:407 src/news_gtk.c:252 src/password_gtk.c:215
+#: src/plugins/archive/archiver_gtk.c:117
+#: src/plugins/archive/archiver_gtk.c:575
+#: src/plugins/archive/archiver_gtk.c:622
+#: src/plugins/archive/archiver_gtk.c:945
+#: src/plugins/archive/archiver_gtk.c:1042
+#: src/plugins/att_remover/att_remover.c:383
+#: src/plugins/att_remover/att_remover.c:425
+#: src/plugins/attachwarner/attachwarner.c:218
+#: src/plugins/clamd/clamav_plugin_gtk.c:92
+#: src/plugins/keyword_warner/keyword_warner.c:196
+#: src/plugins/mailmbox/plugin_gtk.c:302 src/plugins/mailmbox/plugin_gtk.c:336
+#: src/plugins/managesieve/sieve_editor.c:336
+#: src/plugins/managesieve/sieve_editor.c:435
+#: src/plugins/managesieve/sieve_editor.c:632
+#: src/plugins/managesieve/sieve_manager.c:330
+#: src/plugins/notification/notification_foldercheck.c:585
+#: src/plugins/notification/notification_trayicon.c:550
+#: src/plugins/pgpcore/passphrase.c:122 src/plugins/pgpcore/select-keys.c:500
+#: src/plugins/rssyl/rssyl_cb_menu.c:189 src/plugins/rssyl/rssyl_cb_menu.c:356
+#: src/plugins/rssyl/rssyl_feed_props.c:477
+#: src/plugins/rssyl/rssyl_subscribe_gtk.c:46
+#: src/plugins/vcalendar/vcalendar.c:122 src/plugins/vcalendar/vcalendar.c:1063
+#: src/plugins/vcalendar/vcal_folder.c:2028
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:933 src/prefs_actions.c:219
+#: src/prefs_actions.c:724 src/prefs_actions.c:746 src/prefs_customheader.c:176
+#: src/prefs_customheader.c:695 src/prefs_display_header.c:245
+#: src/prefs_filtering_action.c:392 src/prefs_filtering.c:351
+#: src/prefs_filtering.c:1196 src/prefs_filtering.c:1216
+#: src/prefs_folder_column.c:341 src/prefs_folder_item.c:1811
+#: src/prefs_matcher.c:572 src/prefs_summaries.c:321
+#: src/prefs_summary_column.c:355 src/prefs_summary_open.c:180
+#: src/prefs_template.c:398 src/prefs_template.c:898 src/prefs_template.c:911
+#: src/prefs_themes.c:577 src/send_message.c:300 src/ssl_manager.c:451
+#: src/summaryview.c:1334 src/summaryview.c:4561 src/summaryview.c:5030
+#: src/summaryview.c:5086 src/summaryview.c:5825 src/textview.c:3114
+#: src/toolbar.c:3107 src/wizard.c:1833
+msgid "_Cancel"
+msgstr "Cancelar"
+
+# from: GTK 3
+#: src/account.c:1141 src/addrcustomattr.c:218 src/addressbook.c:430
+#: src/addressbook.c:455 src/addressbook.c:472 src/addressbook.c:1150
+#: src/edittags.c:297 src/imap_gtk.c:369
+#: src/plugins/archive/archiver_gtk.c:1309
+#: src/plugins/att_remover/att_remover.c:425
+#: src/plugins/mailmbox/plugin_gtk.c:336
+#: src/plugins/managesieve/sieve_manager.c:330
+#: src/plugins/rssyl/rssyl_cb_menu.c:189
+#: src/plugins/vcalendar/vcal_folder.c:2028 src/prefs_actions.c:1105
+#: src/prefs_customheader.c:695 src/prefs_display_header.c:327
+#: src/prefs_filtering.c:1689 src/prefs_template.c:1104 src/summaryview.c:4561
+msgid "_Delete"
+msgstr "Eliminar"
+
+# from: LibreOffice
+#: src/account.c:1614
+msgctxt "Accounts List Get Column Name"
+msgid "G"
+msgstr "G"
+
+# from: GTK 3
+#: src/account.c:1627 src/addrduplicates.c:470 src/addressadd.c:220
+#: src/addressbook.c:126 src/compose.c:7511 src/editaddress.c:1478
+#: src/editaddress.c:1500 src/editaddress.c:1519
+#: src/editaddress_other_attributes_ldap.c:369
+#: src/editaddress_other_attributes_ldap.c:389 src/editbook.c:168
+#: src/editgroup.c:286 src/editjpilot.c:255 src/editldap.c:426
+#: src/editvcard.c:171 src/importmutt.c:221 src/importpine.c:220
+#: src/mimeview.c:311 src/plugins/managesieve/sieve_manager.c:470
+#: src/plugins/pdf_viewer/poppler_viewer.c:1866
+#: src/plugins/pgpcore/select-keys.c:466 src/prefs_filtering.c:384
+#: src/prefs_filtering.c:1861 src/prefs_summaries.c:544 src/prefs_template.c:77
+#: src/prefs_themes.c:1071
+msgid "Name"
+msgstr "Nome"
+
+# from: Gnumeric
+#: src/action.c:1003 src/compose.c:5302 src/compose.c:5307 src/compose.c:9728
+#: src/compose.c:9771 src/ldaputil.c:334
+#: src/plugins/bogofilter/bogofilter.c:861
+#: src/plugins/tnef_parse/tnef_parse.c:76
+#: src/plugins/vcalendar/vcal_folder.c:1821
+#: src/plugins/vcalendar/vcal_folder.c:1825
+#: src/plugins/vcalendar/vcal_folder.c:1843
+#: src/plugins/vcalendar/vcal_folder.c:1846 src/privacy.c:64
+msgid "Unknown error"
+msgstr "Erro descoñecido"
+
+# from: GNOME Settings
+#: src/action.c:1224 src/action.c:1398
+msgid "Completed"
+msgstr "Rematado"
+
+# from: GTK 3
+#: src/action.c:1372
+msgid "_Execute"
+msgstr "Executar"
+
+# from: GTK 3
+#: src/action.c:1407 src/message_search.c:244 src/summary_search.c:501
+msgid "_Stop"
+msgstr "Deter"
+
+# from: Geany
+#: src/addr_compl.c:698 src/addressbook.c:5016
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:323
+msgid "Group"
+msgstr "Grupo"
+
+# from: GTK 3
+#: src/addrcustomattr.c:199 src/compose.c:9846 src/exphtmldlg.c:181
+#: src/expldifdlg.c:191 src/expldifdlg.c:247 src/file_checker.c:83
+#: src/file_checker.c:107 src/folderview.c:887 src/folderview.c:1115
+#: src/folderview.c:2551 src/folderview.c:2673 src/inc.c:1676 src/main.c:405
+#: src/mainwindow.c:2864 src/mainwindow.c:2869 src/mainwindow.c:4201
+#: src/message_search.c:335 src/mimeview.c:1826
+#: src/plugins/libravatar/libravatar_prefs.c:179
+#: src/plugins/pgpcore/pgp_viewer.c:181 src/plugins/pgpcore/select-keys.c:710
+#: src/plugins/pgpcore/sgpgme.c:1084 src/plugins/pgpcore/sgpgme.c:1207
+#: src/plugins/vcalendar/vcalendar.c:966 src/prefs_migration.c:62
+#: src/prefs_themes.c:508 src/prefs_themes.c:564 src/summary_search.c:797
+#: src/summaryview.c:1334 src/summaryview.c:1943 src/summaryview.c:1991
+#: src/summaryview.c:2028 src/summaryview.c:2076 src/summaryview.c:2110
+#: src/summaryview.c:2144 src/summaryview.c:2178 src/summaryview.c:2208
+#: src/summaryview.c:4275 src/summaryview.c:4321 src/summaryview.c:6092
+#: src/toolbar.c:3087
+msgid "_No"
+msgstr "Non"
+
+# from: GTK 3
+#: src/addrcustomattr.c:199 src/compose.c:9846 src/compose.c:12401
+#: src/exphtmldlg.c:181 src/expldifdlg.c:191 src/expldifdlg.c:247
+#: src/file_checker.c:83 src/file_checker.c:107 src/folderview.c:887
+#: src/folderview.c:1115 src/folderview.c:2551 src/folderview.c:2673
+#: src/inc.c:1676 src/main.c:405 src/mainwindow.c:2864 src/mainwindow.c:2869
+#: src/message_search.c:335 src/mimeview.c:1827
+#: src/plugins/libravatar/libravatar_prefs.c:179
+#: src/plugins/pgpcore/select-keys.c:710 src/plugins/pgpcore/sgpgme.c:1084
+#: src/plugins/pgpcore/sgpgme.c:1207 src/plugins/vcalendar/vcalendar.c:123
+#: src/plugins/vcalendar/vcalendar.c:966 src/prefs_migration.c:62
+#: src/prefs_themes.c:508 src/prefs_themes.c:564 src/summary_search.c:797
+#: src/summaryview.c:1334 src/summaryview.c:1943 src/summaryview.c:1991
+#: src/summaryview.c:2028 src/summaryview.c:2076 src/summaryview.c:2110
+#: src/summaryview.c:2144 src/summaryview.c:2178 src/summaryview.c:2208
+#: src/summaryview.c:4275 src/summaryview.c:4321 src/summaryview.c:5086
+#: src/summaryview.c:6092 src/toolbar.c:3087
+msgid "_Yes"
+msgstr "Si"
+
+# from: LibreOffice
+#: src/addrcustomattr.c:219 src/edittags.c:298 src/prefs_actions.c:1106
+#: src/prefs_filtering.c:1690 src/prefs_template.c:1105
+msgid "Delete _all"
+msgstr "Eliminar todo"
+
+# from: GTK 3
+#: src/addrcustomattr.c:490 src/editaddress.c:1327 src/editaddress.c:1559
+#: src/editaddress_other_attributes_ldap.c:437 src/editgroup.c:344
+#: src/edittags.c:579 src/prefs_actions.c:320 src/prefs_customheader.c:248
+#: src/prefs_display_header.c:320 src/prefs_display_header.c:371
+#: src/prefs_filtering_action.c:580 src/prefs_filtering.c:455
+#: src/prefs_folder_column.c:271 src/prefs_matcher.c:791
+#: src/prefs_summary_column.c:285 src/prefs_summary_open.c:240
+#: src/prefs_template.c:298 src/prefs_toolbar.c:998
+msgid "_Add"
+msgstr "Engadir"
+
+# from: GTK 3
+#: src/addrcustomattr.c:497 src/addressadd.c:300
+#: src/addressbook_foldersel.c:211 src/addrgather.c:555 src/alertpanel.c:385
+#: src/compose.c:9564 src/editaddress.c:172 src/editaddress.c:816
+#: src/editbook.c:197 src/editgroup.c:406 src/editjpilot.c:306
+#: src/editldap_basedn.c:239 src/editldap.c:363 src/editvcard.c:204
+#: src/export.c:175 src/foldersel.c:350 src/grouplistdialog.c:243
+#: src/gtk/foldersort.c:245 src/gtk/gtkaspell.c:1506 src/gtk/inputdialog.c:378
+#: src/gtk/prefswindow.c:508 src/import.c:178 src/importmutt.c:251
+#: src/importpine.c:250 src/main.c:2197 src/password_gtk.c:217
+#: src/plugins/archive/archiver_gtk.c:575
+#: src/plugins/archive/archiver_gtk.c:622
+#: src/plugins/archive/archiver_gtk.c:749
+#: src/plugins/archive/archiver_gtk.c:1044
+#: src/plugins/att_remover/att_remover.c:384
+#: src/plugins/managesieve/sieve_editor.c:633
+#: src/plugins/notification/notification_foldercheck.c:586
+#: src/plugins/notification/notification_trayicon.c:550
+#: src/plugins/pgpcore/passphrase.c:123
+#: src/plugins/rssyl/rssyl_feed_props.c:483
+#: src/plugins/rssyl/rssyl_subscribe_gtk.c:47
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1804
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1928 src/prefs_actions.c:220
+#: src/prefs_customheader.c:177 src/prefs_display_header.c:246
+#: src/prefs_filtering_action.c:393 src/prefs_filtering.c:352
+#: src/prefs_folder_column.c:342 src/prefs_matcher.c:573
+#: src/prefs_summaries.c:322 src/prefs_summary_column.c:356
+#: src/prefs_summary_open.c:181 src/prefs_template.c:399
+msgid "_OK"
+msgstr "Aceptar"
+
+# from: GTK 3
+#: src/addrduplicates.c:147 src/addressbook.c:1158 src/compose.c:671
+#: src/messageview.c:232 src/plugins/managesieve/sieve_editor.c:102
+msgid "_Find"
+msgstr "Buscar"
+
+# from: GTK 3
+#: src/addrduplicates.c:442 src/addressadd.c:233
+#: src/plugins/pgpcore/select-keys.c:472 src/prefs_summaries.c:545
+#: src/toolbar.c:539
+msgid "Address"
+msgstr "Enderezo"
+
+# from: AbiWord
+#: src/addressadd.c:213
+msgid "Contact"
+msgstr "Contacto"
+
+# from: LibreOffice
+#: src/addressbook.c:398
+msgid "_Book"
+msgstr "Libro"
+
+# from: GTK 3
+#: src/addressbook.c:400 src/compose.c:620 src/mainwindow.c:520
+#: src/messageview.c:216
+msgid "_Tools"
+msgstr "Ferramentas"
+
+# from: KDE KIO
+#: src/addressbook.c:404 src/addressbook.c:458
+msgid "New _Folder"
+msgstr "Novo cartafol"
+
+# from: GTK 3
+#: src/addressbook.c:419 src/compose.c:632 src/editaddress.c:1326
+#: src/editaddress.c:1556 src/editaddress_other_attributes_ldap.c:434
+#: src/plugins/managesieve/sieve_editor.c:85
+#: src/plugins/managesieve/sieve_editor.c:435
+#: src/plugins/managesieve/sieve_editor.c:634 src/wizard.c:1832
+msgid "_Save"
+msgstr "Gardar"
+
+# from: GTK 3
+#: src/addressbook.c:423 src/addressbook.c:469 src/messageview.c:230
+msgid "_Select all"
+msgstr "Seleccionar todo"
+
+# from: GTK 3
+#: src/addressbook.c:425 src/addressbook.c:461 src/addressbook.c:477
+msgid "C_ut"
+msgstr "Cortar"
+
+# from: GTK 3
+#: src/addressbook.c:427 src/addressbook.c:463 src/addressbook.c:479
+#: src/compose.c:645 src/plugins/managesieve/sieve_editor.c:97
+msgid "_Paste"
+msgstr "Pegar"
+
+# from: AbiWord
+#: src/addressbook.c:436 src/addressbook.c:485
+msgid "_Merge"
+msgstr "Combinar"
+
+# from: GTK 3
+#: src/addressbook.c:497 src/crash.c:460 src/crash.c:479 src/importldif.c:114
+#: src/plugins/pgpcore/select-keys.c:249 src/plugins/pgpcore/sgpgme.c:330
+#: src/plugins/pgpcore/sgpgme.c:358 src/plugins/vcalendar/day-view.c:405
+#: src/plugins/vcalendar/month-view.c:423 src/prefs_themes.c:896
+#: src/prefs_themes.c:928 src/prefs_themes.c:929
+msgid "Unknown"
+msgstr "Descoñecido"
+
+# from: KDE Frameworks
+#: src/addressbook.c:504 src/addressbook.c:523 src/importldif.c:121
+msgid "Success"
+msgstr "Ben"
+
+# from: Debian apt
+#: src/addressbook.c:512 src/importldif.c:129
+msgid "Error writing to file"
+msgstr "Produciuse un erro ao escribir nun ficheiro"
+
+# from: GTK 3
+#: src/addressbook.c:1101 src/editldap.c:777
+msgid "Search"
+msgstr "Buscar"
+
+# from: GTK 3
+#: src/addressbook.c:2961 src/addressbook.c:2989 src/addressbook.c:2996
+#: src/plugins/archive/archiver_prefs.c:430 src/prefs_filtering_action.c:171
+#: src/toolbar.c:506
+msgid "Delete"
+msgstr "Eliminar"
+
+# from: Geany
+#: src/addressbook.c:4968 src/prefs_send.c:220
+msgid "Interface"
+msgstr "Interface"
+
+# from: Xfce exo
+#: src/addressbook.c:5028 src/exporthtml.c:874 src/folderview.c:365
+#: src/folderview.c:453 src/prefs_account.c:3487 src/prefs_folder_column.c:77
+msgid "Folder"
+msgstr "Cartafol"
+
+# from: GTK 3
+#: src/addrgather.c:585 src/exphtmldlg.c:640 src/expldifdlg.c:705
+#: src/importldif.c:967
+msgid "Finish"
+msgstr "Rematar"
+
+# from: GTK 3
+#: src/alertpanel.c:167 src/compose.c:5865 src/compose.c:6443
+#: src/compose.c:12401 src/file_checker.c:83 src/file_checker.c:107
+#: src/messageview.c:861 src/mimeview.c:1890 src/plugins/pgpcore/sgpgme.c:996
+#: src/plugins/vcalendar/vcalendar.c:122 src/summaryview.c:5086
+msgid "Warning"
+msgstr "Aviso"
+
+# from: GTK 3
+#: src/alertpanel.c:180 src/alertpanel.c:203 src/compose.c:5833 src/inc.c:734
+#: src/plugins/pgpcore/sgpgme.c:342 src/plugins/pgpcore/sgpgme.c:497
+msgid "Error"
+msgstr "Erro"
+
+# from: KDE Dolphin
+#: src/common/plugin.c:70
+msgid "Nothing"
+msgstr "Nada"
+
+# from: Debian apt
+#: src/common/ssl_certificate.c:635
+msgid "Internal error"
+msgstr "Produciuse un erro interno"
+
+# from: GLib
+#: src/common/utils.c:4104
+msgctxt "Complete day name for use by strftime"
+msgid "Sunday"
+msgstr "Domingo"
+
+# from: GLib
+#: src/common/utils.c:4105
+msgctxt "Complete day name for use by strftime"
+msgid "Monday"
+msgstr "Luns"
+
+# from: GLib
+#: src/common/utils.c:4106
+msgctxt "Complete day name for use by strftime"
+msgid "Tuesday"
+msgstr "Martes"
+
+# from: GLib
+#: src/common/utils.c:4107
+msgctxt "Complete day name for use by strftime"
+msgid "Wednesday"
+msgstr "Mércores"
+
+# from: GLib
+#: src/common/utils.c:4108
+msgctxt "Complete day name for use by strftime"
+msgid "Thursday"
+msgstr "Xoves"
+
+# from: GLib
+#: src/common/utils.c:4109
+msgctxt "Complete day name for use by strftime"
+msgid "Friday"
+msgstr "Venres"
+
+# from: GLib
+#: src/common/utils.c:4110
+msgctxt "Complete day name for use by strftime"
+msgid "Saturday"
+msgstr "Sábado"
+
+# from: GLib
+#: src/common/utils.c:4112
+msgctxt "Complete month name for use by strftime"
+msgid "January"
+msgstr "Xaneiro"
+
+# from: GLib
+#: src/common/utils.c:4113
+msgctxt "Complete month name for use by strftime"
+msgid "February"
+msgstr "Febreiro"
+
+# from: GLib
+#: src/common/utils.c:4114
+msgctxt "Complete month name for use by strftime"
+msgid "March"
+msgstr "Marzo"
+
+# from: GLib
+#: src/common/utils.c:4115
+msgctxt "Complete month name for use by strftime"
+msgid "April"
+msgstr "Abril"
+
+# from: GLib
+#: src/common/utils.c:4116
+msgctxt "Complete month name for use by strftime"
+msgid "May"
+msgstr "Maio"
+
+# from: GLib
+#: src/common/utils.c:4117
+msgctxt "Complete month name for use by strftime"
+msgid "June"
+msgstr "Xuño"
+
+# from: GLib
+#: src/common/utils.c:4118
+msgctxt "Complete month name for use by strftime"
+msgid "July"
+msgstr "Xullo"
+
+# from: GLib
+#: src/common/utils.c:4119
+msgctxt "Complete month name for use by strftime"
+msgid "August"
+msgstr "Agosto"
+
+# from: GLib
+#: src/common/utils.c:4120
+msgctxt "Complete month name for use by strftime"
+msgid "September"
+msgstr "Setembro"
+
+# from: GLib
+#: src/common/utils.c:4121
+msgctxt "Complete month name for use by strftime"
+msgid "October"
+msgstr "Outubro"
+
+# from: GLib
+#: src/common/utils.c:4122
+msgctxt "Complete month name for use by strftime"
+msgid "November"
+msgstr "Novembro"
+
+# from: GLib
+#: src/common/utils.c:4123
+msgctxt "Complete month name for use by strftime"
+msgid "December"
+msgstr "Decembro"
+
+# from: GLib
+#: src/common/utils.c:4125
+msgctxt "Abbr. day name for use by strftime"
+msgid "Sun"
+msgstr "Dom"
+
+# from: GLib
+#: src/common/utils.c:4126
+msgctxt "Abbr. day name for use by strftime"
+msgid "Mon"
+msgstr "Lun"
+
+# from: GLib
+#: src/common/utils.c:4127
+msgctxt "Abbr. day name for use by strftime"
+msgid "Tue"
+msgstr "Mar"
+
+# from: GLib
+#: src/common/utils.c:4128
+msgctxt "Abbr. day name for use by strftime"
+msgid "Wed"
+msgstr "Mer"
+
+# from: GLib
+#: src/common/utils.c:4129
+msgctxt "Abbr. day name for use by strftime"
+msgid "Thu"
+msgstr "Xov"
+
+# from: GLib
+#: src/common/utils.c:4130
+msgctxt "Abbr. day name for use by strftime"
+msgid "Fri"
+msgstr "Ven"
+
+# from: GLib
+#: src/common/utils.c:4131
+msgctxt "Abbr. day name for use by strftime"
+msgid "Sat"
+msgstr "Sáb"
+
+# from: GLib
+#: src/common/utils.c:4133
+msgctxt "Abbr. month name for use by strftime"
+msgid "Jan"
+msgstr "Xan"
+
+# from: GLib
+#: src/common/utils.c:4134
+msgctxt "Abbr. month name for use by strftime"
+msgid "Feb"
+msgstr "Feb"
+
+# from: GLib
+#: src/common/utils.c:4135
+msgctxt "Abbr. month name for use by strftime"
+msgid "Mar"
+msgstr "Mar"
+
+# from: GLib
+#: src/common/utils.c:4136
+msgctxt "Abbr. month name for use by strftime"
+msgid "Apr"
+msgstr "Abr"
+
+# from: GLib
+#: src/common/utils.c:4137
+msgctxt "Abbr. month name for use by strftime"
+msgid "May"
+msgstr "Maio"
+
+# from: GLib
+#: src/common/utils.c:4138
+msgctxt "Abbr. month name for use by strftime"
+msgid "Jun"
+msgstr "Xuño"
+
+# from: GLib
+#: src/common/utils.c:4139
+msgctxt "Abbr. month name for use by strftime"
+msgid "Jul"
+msgstr "Xul"
+
+# from: GLib
+#: src/common/utils.c:4140
+msgctxt "Abbr. month name for use by strftime"
+msgid "Aug"
+msgstr "Ago"
+
+# from: GLib
+#: src/common/utils.c:4141
+msgctxt "Abbr. month name for use by strftime"
+msgid "Sep"
+msgstr "Sep"
+
+# from: GLib
+#: src/common/utils.c:4142
+msgctxt "Abbr. month name for use by strftime"
+msgid "Oct"
+msgstr "Out"
+
+# from: GLib
+#: src/common/utils.c:4143
+msgctxt "Abbr. month name for use by strftime"
+msgid "Nov"
+msgstr "Nov"
+
+# from: GLib
+#: src/common/utils.c:4144
+msgctxt "Abbr. month name for use by strftime"
+msgid "Dec"
+msgstr "Dec"
+
+# from: GLib
+#: src/common/utils.c:4155
+msgctxt "For use by strftime (morning)"
+msgid "AM"
+msgstr "AM"
+
+# from: GLib
+#: src/common/utils.c:4156
+msgctxt "For use by strftime (afternoon)"
+msgid "PM"
+msgstr "PM"
+
+# from: Gnumeric
+#: src/compose.c:602
+msgid "_Add..."
+msgstr "Engadir..."
+
+# from: GTK 3
+#: src/compose.c:603 src/editgroup.c:373 src/mh_gtk.c:376
+#: src/plugins/mailmbox/plugin_gtk.c:302 src/plugins/rssyl/rssyl_cb_menu.c:356
+#: src/prefs_actions.c:336 src/prefs_display_header.c:377
+#: src/prefs_filtering_action.c:591 src/prefs_folder_column.c:278
+#: src/prefs_matcher.c:802 src/prefs_summary_column.c:292
+#: src/prefs_summary_open.c:246 src/prefs_themes.c:1179
+msgid "_Remove"
+msgstr "Eliminar"
+
+# from: Xfce thunar
+#: src/compose.c:605 src/folderview.c:258
+msgid "_Properties..."
+msgstr "Propiedades..."
+
+# from: AbiWord
+#: src/compose.c:617
+msgid "_Spelling"
+msgstr "Ortografía"
+
+# from: Geany
+#: src/compose.c:619 src/compose.c:686
+msgid "_Options"
+msgstr "Opcións"
+
+# from: GTK 3
+#: src/compose.c:621 src/mainwindow.c:522 src/messageview.c:217
+msgid "_Help"
+msgstr "Axuda"
+
+# from: LibreOffice
+#: src/compose.c:623
+msgid "S_end"
+msgstr "Enviar"
+
+# from: GTK 3
+#: src/compose.c:634
+msgid "_Print"
+msgstr "Imprimir"
+
+# from: GTK 3
+#: src/compose.c:639 src/plugins/managesieve/sieve_editor.c:91
+msgid "_Undo"
+msgstr "Desfacer"
+
+# from: GTK 3
+#: src/compose.c:640 src/plugins/managesieve/sieve_editor.c:92
+msgid "_Redo"
+msgstr "Refacer"
+
+# from: GTK 3
+#: src/compose.c:643 src/plugins/managesieve/sieve_editor.c:95
+msgid "Cu_t"
+msgstr "Cortar"
+
+# from: GTK 3
+#: src/compose.c:652 src/mainwindow.c:552
+#: src/plugins/managesieve/sieve_editor.c:99
+msgid "Select _all"
+msgstr "Seleccionar todo"
+
+# from: GTK 3
+#: src/compose.c:654
+msgid "A_dvanced"
+msgstr "Avanzadas"
+
+# from: Xfce xfce4-session
+#: src/compose.c:696
+msgid "_Priority"
+msgstr "Prioridade"
+
+# from: Geany
+#: src/compose.c:704 src/mainwindow.c:620 src/messageview.c:274
+msgid "Baltic"
+msgstr "Báltico"
+
+# from: GTK 3
+#: src/compose.c:705 src/mainwindow.c:621 src/messageview.c:275
+msgid "Hebrew"
+msgstr "Hebreo"
+
+# from: GTK 3
+#: src/compose.c:706 src/mainwindow.c:622 src/messageview.c:276
+msgid "Arabic"
+msgstr "Arábico"
+
+# from: GTK 3
+#: src/compose.c:707 src/mainwindow.c:623 src/messageview.c:277
+msgid "Cyrillic"
+msgstr "Cirílico"
+
+# from: Geany
+#: src/compose.c:708 src/mainwindow.c:624 src/messageview.c:278
+msgid "Japanese"
+msgstr "Xaponés"
+
+# from: Debian Installer
+#: src/compose.c:709 src/mainwindow.c:625 src/messageview.c:279
+msgid "Chinese"
+msgstr "Chinés"
+
+# from: Geany
+#: src/compose.c:710 src/mainwindow.c:626 src/messageview.c:280
+msgid "Korean"
+msgstr "Coreano"
+
+# from: GTK 3
+#: src/compose.c:711 src/mainwindow.c:627 src/messageview.c:281
+msgid "Thai"
+msgstr "Thai"
+
+# from: GNOME Shell
+#: src/compose.c:716
+msgid "_Template"
+msgstr "Modelo"
+
+# from: GTK 3
+#: src/compose.c:718 src/mainwindow.c:766 src/messageview.c:339
+msgid "Actio_ns"
+msgstr "Accións"
+
+# from: GTK 3
+#: src/compose.c:722 src/mainwindow.c:820 src/messageview.c:343
+msgid "_About"
+msgstr "Sobre"
+
+# from: LibreOffice
+#: src/compose.c:729
+msgid "Si_gn"
+msgstr "Asinar"
+
+# from: AbiWord
+#: src/compose.c:738 src/compose.c:748
+msgid "_Normal"
+msgstr "Normal"
+
+# from: Gnumeric
+#: src/compose.c:739 src/mainwindow.c:668 src/messageview.c:306
+#: src/summaryview.c:429
+msgid "_All"
+msgstr "Todo"
+
+# from: GTK 3
+#: src/compose.c:747
+msgid "Hi_gh"
+msgstr "Alto"
+
+# from: GTK 3
+#: src/compose.c:749
+msgid "Lo_w"
+msgstr "Baixo"
+
+# from: Gnumeric
+#: src/compose.c:755 src/mainwindow.c:885 src/messageview.c:356
+msgid "_Automatic"
+msgstr "Automático"
+
+# from: LibreOffice
+#: src/compose.c:757 src/mainwindow.c:887 src/messageview.c:358
+msgid "Unicode (_UTF-8)"
+msgstr "Unicode (UTF-8)"
+
+# from: LibreOffice
+#: src/compose.c:764 src/mainwindow.c:894 src/messageview.c:365
+msgid "Greek (ISO-8859-_7)"
+msgstr "Grego (ISO-8859-7)"
+
+# from: LibreOffice
+#: src/compose.c:769 src/mainwindow.c:899 src/messageview.c:370
+msgid "Turkish (ISO-8859-_9)"
+msgstr "Turco (ISO-8859-9)"
+
+# from: GTK 3
+#: src/compose.c:3713 src/compose.c:10847 src/compose.c:11884
+msgid "_Insert"
+msgstr "Inserir"
+
+# from: LibreOffice
+#: src/compose.c:5150 src/compose.c:5187 src/compose.c:5225 src/compose.c:5268
+#: src/toolbar.c:496 src/toolbar.c:529
+msgid "Send"
+msgstr "Enviar"
+
+# from: LibreOffice
+#: src/compose.c:5152 src/compose.c:5189 src/compose.c:5226 src/compose.c:5269
+#: src/compose.c:5834 src/folderview.c:2563 src/messageview.c:862
+#: src/plugins/attachwarner/attachwarner.c:219
+#: src/plugins/keyword_warner/keyword_warner.c:197 src/toolbar.c:3107
+msgid "_Send"
+msgstr "Enviar"
+
+# from: KDE Frameworks
+#: src/compose.c:6131
+msgid "C_ontinue"
+msgstr "Continuar"
+
+# from: GTK 3
+#: src/compose.c:7505 src/mimeview.c:310
+#: src/plugins/att_remover/att_remover.c:302
+#: src/plugins/pgpcore/select-keys.c:454 src/prefs_matcher.c:640
+#: src/prefs_summaries.c:700 src/prefs_summary_column.c:84
+#: src/summaryview.c:468
+msgid "Size"
+msgstr "Tamaño"
+
+# from: LibreOffice
+#: src/compose.c:7598 src/editjpilot.c:277 src/editldap.c:514
+#: src/editvcard.c:193 src/export.c:161 src/import.c:164 src/importmutt.c:240
+#: src/importpine.c:239 src/plugins/archive/archiver_gtk.c:1077
+#: src/plugins/bogofilter/bogofilter_gtk.c:213
+#: src/plugins/bogofilter/bogofilter_gtk.c:236
+#: src/plugins/bsfilter/bsfilter_gtk.c:180
+#: src/plugins/clamd/clamav_plugin_gtk.c:295
+#: src/plugins/spamassassin/spamassassin_gtk.c:429 src/prefs_summaries.c:468
+msgid "_Browse"
+msgstr "Explorar"
+
+# from: Gnumeric
+#: src/compose.c:8068
+msgid "Hea_der"
+msgstr "Cabeceira"
+
+# from: KDE KIO
+#: src/compose.c:8087
+msgid "Othe_rs"
+msgstr "Outros"
+
+# from: Gnumeric
+#: src/compose.c:8102
+msgid "S_ubject:"
+msgstr "Asunto:"
+
+# from: AbiWord
+#: src/compose.c:8477
+msgid "_From:"
+msgstr "De: "
+
+# from: GTK 3
+#: src/compose.c:8780 src/plugins/archive/archiver_gtk.c:1176
+msgid "_None"
+msgstr "Ningún"
+
+# from: GTK 3
+#: src/compose.c:9489
+msgid "Properties"
+msgstr "Propiedades"
+
+# from: AbiWord
+#: src/compose.c:9540
+msgid "Encoding"
+msgstr "Codificación"
+
+# from: GTK 3
+#: src/compose.c:9560
+msgid "Path"
+msgstr "Ruta"
+
+# from: LibreOffice
+#: src/compose.c:9561
+msgid "File name"
+msgstr "Nome de ficheiro"
+
+# from: GTK 3
+#: src/compose.c:10768 src/plugins/managesieve/sieve_editor.c:435
+msgid "_Discard"
+msgstr "Descartar"
+
+# from: Geany
+#: src/compose.c:10773
+msgid "_Don't save"
+msgstr "Non gardar"
+
+# from: GTK 3
+#: src/compose.c:10847 src/prefs_actions.c:328 src/prefs_filtering_action.c:585
+#: src/prefs_filtering.c:463 src/prefs_matcher.c:796 src/prefs_template.c:306
+#: src/prefs_toolbar.c:1004
+msgid "_Replace"
+msgstr "Substituír"
+
+# from: GNOME Settings
+#: src/compose.c:11884
+msgid "_Attach"
+msgstr "Aenxar"
+
+# from: GTK 3
+#: src/crash.c:255 src/expldifdlg.c:202 src/printing.c:507 src/toolbar.c:549
+#: src/uri_opener.c:224
+msgid "Close"
+msgstr "Pechar"
+
+# from: LibreOffice
+#: src/crash.c:260
+msgid "Save..."
+msgstr "Gardar..."
+
+# from: GTK 3
+#: src/editaddress.c:820 src/prefs_folder_item.c:1811
+msgid "Discard"
+msgstr "Descartar"
+
+# from: GTK 3
+#: src/editaddress.c:821
+msgid "Apply"
+msgstr "Aplicar"
+
+# from: Xfce thunar
+#: src/editaddress.c:1096 src/editaddress.c:1098 src/expldifdlg.c:508
+#: src/exporthtml.c:751 src/ldif.c:751
+msgid "Display Name"
+msgstr "Nome"
+
+# from: GTK 3
+#: src/editaddress.c:1483 src/editaddress.c:1510 src/editaddress.c:1529
+#: src/editaddress_other_attributes_ldap.c:374
+#: src/editaddress_other_attributes_ldap.c:411 src/prefs_customheader.c:216
+msgid "Value"
+msgstr "Valor"
+
+# from: LibreOffice
+#: src/editaddress.c:1597
+msgid "_User Data"
+msgstr "Datos do usuario"
+
+# from: GTK 3
+#: src/editbook.c:181 src/editjpilot.c:268 src/editvcard.c:184
+#: src/importmutt.c:231 src/importpine.c:230 src/prefs_account.c:2508
+msgid "File"
+msgstr "Ficheiro"
+
+# from: GNOME Settings
+#: src/editldap_basedn.c:171 src/editldap.c:439 src/prefs_account.c:3255
+#: src/prefs_proxy.c:100
+msgid "Hostname"
+msgstr "Nome de equipo"
+
+# from: GNOME Settings
+#: src/editldap_basedn.c:180 src/editldap.c:456
+#: src/plugins/clamd/clamav_plugin_gtk.c:379 src/prefs_account.c:3262
+#: src/prefs_proxy.c:107 src/ssl_manager.c:117
+msgid "Port"
+msgstr "Porto"
+
+# from: AbiWord
+#: src/editldap.c:585
+msgid " Defaults "
+msgstr "Predeterminados"
+
+# from: Geany
+#: src/editldap.c:776 src/prefs_account.c:4131
+msgid "Basic"
+msgstr "Basic"
+
+# from: Xfce thunar
+#: src/exphtmldlg.c:180
+msgid "Create directory"
+msgstr "Crear directorio"
+
+# from: LibreOffice
+#: src/exphtmldlg.c:392 src/expldifdlg.c:406 src/export.c:167 src/import.c:170
+#: src/importldif.c:567
+msgid "B_rowse"
+msgstr "Explorar"
+
+# from: AbiWord
+#: src/exphtmldlg.c:441 src/plugins/fancy/fancy_prefs.c:276
+msgid "Stylesheet"
+msgstr "Folla de estilo"
+
+# from: GTK 3
+#: src/exphtmldlg.c:448 src/gtk/colorlabel.c:369 src/gtk/colorlabel.c:495
+#: src/gtk/gtkaspell.c:1560 src/gtk/gtkaspell.c:2195 src/gtk/menu.c:126
+#: src/mainwindow.c:1176 src/plugins/archive/archiver_prefs.c:312
+#: src/plugins/libravatar/libravatar_prefs.c:319 src/prefs_account.c:1143
+#: src/prefs_toolbar.c:770 src/prefs_toolbar.c:1420 src/summaryview.c:6268
+msgid "None"
+msgstr "Ningún"
+
+# from: GTK 3
+#: src/exphtmldlg.c:449 src/prefs_folder_item.c:531
+#: src/prefs_folder_item.c:1239 src/prefs_folder_item.c:1270
+#: src/prefs_other.c:323 src/prefs_other.c:436
+msgid "Default"
+msgstr "Por omisión"
+
+# from: GNOME Settings
+#: src/exphtmldlg.c:450 src/plugins/pgpcore/select-keys.c:242
+#: src/plugins/pgpcore/sgpgme.c:338 src/plugins/pgpcore/sgpgme.c:354
+msgid "Full"
+msgstr "Completo"
+
+# from: GTK 3
+#: src/exphtmldlg.c:451
+msgid "Custom"
+msgstr "Personalizado"
+
+# from: GTK 3
+#: src/exphtmldlg.c:606 src/expldifdlg.c:671 src/importldif.c:923
+#: src/message_search.c:228 src/summary_search.c:485 src/wizard.c:1830
+msgid "_Previous"
+msgstr "Anterior"
+
+# from: GTK 3
+#: src/exphtmldlg.c:607 src/expldifdlg.c:672 src/importldif.c:924
+#: src/message_search.c:233 src/summary_search.c:490 src/wizard.c:1831
+msgid "_Next"
+msgstr "Seguinte"
+
+# from: Geany
+#: src/exphtmldlg.c:639
+msgid "Format"
+msgstr "Formato"
+
+# from: Xfce libxfce4ui
+#: src/expldifdlg.c:190
+msgid "Create Directory"
+msgstr "Crear un cartafol"
+
+# from: GNOME Settings
+#: src/exporthtml.c:757
+msgid "Full Name"
+msgstr "Nome completo"
+
+# from: LibreOffice
+#: src/exporthtml.c:761 src/importldif.c:966
+#: src/plugins/archive/archiver_gtk.c:772
+msgid "Attributes"
+msgstr "Atributos"
+
+# from: GTK 3
+#: src/folder.c:1604 src/prefs_folder_item.c:327
+msgid "Trash"
+msgstr "Lixo"
+
+# from: Geany
+#: src/foldersel.c:349
+msgid "Don't save"
+msgstr "Non gardar"
+
+# from: Debian Installer
+#: src/folderview.c:259
+msgid "Process_ing..."
+msgstr "Estase a procesar..."
+
+# from: GTK 3
+#: src/folderview.c:407 src/folderview.c:454
+#: src/plugins/notification/notification_lcdproc.c:141
+#: src/prefs_folder_column.c:78 src/prefs_matcher.c:401 src/summaryview.c:6536
+msgid "New"
+msgstr "Novo"
+
+# from: Gnumeric
+#: src/folderview.c:409 src/plugins/notification/notification_lcdproc.c:149
+#: src/prefs_folder_column.c:80
+msgid "Total"
+msgstr "Total"
+
+# from: GTK 3
+#: src/grouplistdialog.c:201
+msgid " Search "
+msgstr "Buscar"
+
+# from: Geany
+#: src/grouplistdialog.c:216 src/prefs_send.c:188
+msgid "Messages"
+msgstr "Mensaxes"
+
+# from: GTK 3
+#: src/grouplistdialog.c:217 src/plugins/att_remover/att_remover.c:301
+msgid "Type"
+msgstr "Tipo"
+
+# from: GTK 3
+#: src/grouplistdialog.c:239
+msgid "_Refresh"
+msgstr "Actualizar"
+
+# from: LibreOffice
+#: src/grouplistdialog.c:359
+msgid "read-only"
+msgstr "só permite lectura"
+
+# from: GTK 3
+#: src/grouplistdialog.c:361 src/plugins/att_remover/att_remover.c:299
+#: src/plugins/vcalendar/vcal_manager.c:114
+#: src/plugins/vcalendar/vcal_manager.c:148
+msgid "unknown"
+msgstr "descoñecido"
+
+# from: AbiWord
+#: src/gtk/about.c:348
+msgid "Icons"
+msgstr "Iconas"
+
+# from: Geany
+#: src/gtk/about.c:367
+msgid "Contributors"
+msgstr "Contribuíntes"
+
+# from: Geany
+#: src/gtk/about.c:891
+msgid "_Info"
+msgstr "Información"
+
+# from: Geany
+#: src/gtk/about.c:903
+msgid "_Features"
+msgstr "Características"
+
+# from: GTK 3
+#: src/gtk/about.c:909
+msgid "_License"
+msgstr "Licenza"
+
+# from: GNOME Settings
+#: src/gtk/about.c:917
+msgid "_Release Notes"
+msgstr "Notas de lanzamento"
+
+# from: GTK 3
+#: src/gtk/about.c:923
+msgid "_Statistics"
+msgstr "Estatísticas"
+
+# from: GTK 3
+#: src/gtk/colorlabel.c:38 src/prefs_common.c:369
+msgid "Orange"
+msgstr "Laranxa"
+
+# from: GTK 3
+#: src/gtk/colorlabel.c:39 src/prefs_common.c:373
+msgid "Red"
+msgstr "Vermello"
+
+# from: GNOME Settings
+#: src/gtk/colorlabel.c:40 src/prefs_common.c:377
+msgid "Pink"
+msgstr "Rosa"
+
+# from: LibreOffice
+#: src/gtk/colorlabel.c:41 src/prefs_common.c:381
+msgid "Sky blue"
+msgstr "Azul celeste"
+
+# from: GTK 3
+#: src/gtk/colorlabel.c:42 src/prefs_common.c:385
+msgid "Blue"
+msgstr "Azul"
+
+# from: GTK 3
+#: src/gtk/colorlabel.c:43 src/prefs_common.c:389
+msgid "Green"
+msgstr "Verde"
+
+# from: GTK 3
+#: src/gtk/colorlabel.c:44 src/prefs_common.c:393
+msgid "Brown"
+msgstr "Marrón"
+
+# from: LibreOffice
+#: src/gtk/colorlabel.c:50 src/prefs_common.c:417
+msgid "Gold"
+msgstr "Ouro"
+
+# from: LibreOffice
+#: src/gtk/colorlabel.c:52 src/prefs_common.c:425
+msgid "Magenta"
+msgstr "Maxenta"
+
+# from: GNOME Settings
+#: src/gtk/gtkaspell.c:1794 src/gtk/gtkaspell.c:1931
+msgid "More..."
+msgstr "Máis…"
+
+# from: LibreOffice
+#: src/gtk/gtkaspell.c:1885
+msgid "Replace with..."
+msgstr "Substituír por..."
+
+# from: LibreOffice
+#: src/gtk/gtkaspell.c:1920
+msgid "(no suggestions)"
+msgstr "(sen suxestións)"
+
+# from: Gnumeric
+#: src/gtk/headers.h:9 src/prefs_filtering_action.c:1225
+#: src/prefs_matcher.c:645 src/prefs_matcher.c:2218 src/prefs_summaries.c:701
+#: src/prefs_summary_column.c:83 src/quote_fmt.c:48 src/summaryview.c:467
+msgid "Date"
+msgstr "Data"
+
+# from: Geany
+#: src/gtk/headers.h:9
+msgid "Date:"
+msgstr "Data:"
+
+# from: Gnumeric
+#: src/gtk/headers.h:10 src/gtk/quicksearch.c:857
+#: src/prefs_filtering_action.c:1222 src/prefs_matcher.c:2215
+#: src/prefs_summaries.c:703 src/prefs_summary_column.c:81 src/quote_fmt.c:49
+#: src/summaryview.c:465
+msgid "From"
+msgstr "De"
+
+# from: AbiWord
+#: src/gtk/headers.h:10 src/summary_search.c:423
+msgid "From:"
+msgstr "De: "
+
+# from: Gnumeric
+#: src/gtk/headers.h:13 src/gtk/quicksearch.c:863
+#: src/prefs_filtering_action.c:1223 src/prefs_matcher.c:2216
+#: src/prefs_summaries.c:704 src/prefs_summary_column.c:82 src/quote_fmt.c:56
+#: src/summaryview.c:466
+msgid "To"
+msgstr "iba"
+
+# from: LibreOffice
+#: src/gtk/headers.h:18 src/prefs_filtering_action.c:1228
+#: src/prefs_matcher.c:2221 src/quote_fmt.c:59
+msgid "References"
+msgstr "Referencias"
+
+# from: AbiWord
+#: src/gtk/headers.h:19 src/gtk/quicksearch.c:851
+#: src/prefs_filtering_action.c:1221 src/prefs_matcher.c:2214
+#: src/prefs_summaries.c:705 src/prefs_summary_column.c:80 src/quote_fmt.c:55
+#: src/summaryview.c:464
+msgid "Subject"
+msgstr "Asunto"
+
+# from: Gnumeric
+#: src/gtk/headers.h:19 src/plugins/pdf_viewer/poppler_viewer.c:709
+#: src/summary_search.c:435
+msgid "Subject:"
+msgstr "Asunto:"
+
+# from: Gnumeric
+#: src/gtk/headers.h:20 src/plugins/rssyl/rssyl_feed_props.c:416
+msgid "Comments"
+msgstr "Comentarios"
+
+# from: Gnumeric
+#: src/gtk/headers.h:20
+msgid "Comments:"
+msgstr "Comentarios:"
+
+# from: Gnumeric
+#: src/gtk/headers.h:21
+msgid "Keywords"
+msgstr "Palabras clave"
+
+# from: AbiWord
+#: src/gtk/headers.h:21 src/plugins/pdf_viewer/poppler_viewer.c:711
+msgid "Keywords:"
+msgstr "Palabras chave:"
+
+# from: GTK 3
+#: src/gtk/headers.h:37 src/gtk/progressdialog.c:143
+#: src/gtk/sslcertwindow.c:188 src/prefs_summaries.c:709
+#: src/prefs_summary_column.c:78 src/prefs_themes.c:1109 src/ssl_manager.c:124
+#: src/summaryview.c:2894
+msgid "Status"
+msgstr "Estado"
+
+# from: LibreOffice
+#: src/gtk/headers.h:37
+msgid "Status:"
+msgstr "Estado:"
+
+# from: GNOME Shell
+#: src/gtk/headers.h:46 src/prefs_account.c:1270
+msgid "Organization"
+msgstr "Organización"
+
+# from: KDE KIO
+#: src/gtk/headers.h:46
+msgid "Organization:"
+msgstr "Organización:"
+
+# from: Geany
+#: src/gtk/pluginwindow.c:303 src/plugins/acpi_notifier/acpi_notifier.c:775
+#: src/plugins/address_keeper/address_keeper_prefs.c:280
+#: src/plugins/archive/archiver_prefs.c:105
+#: src/plugins/attachwarner/attachwarner_prefs.c:234
+#: src/plugins/bogofilter/bogofilter_gtk.c:482
+#: src/plugins/bsfilter/bsfilter_gtk.c:399
+#: src/plugins/clamd/clamav_plugin_gtk.c:537
+#: src/plugins/fancy/fancy_prefs.c:105
+#: src/plugins/fetchinfo/fetchinfo_plugin_gtk.c:181
+#: src/plugins/keyword_warner/keyword_warner_prefs.c:234
+#: src/plugins/libravatar/libravatar_prefs.c:567
+#: src/plugins/litehtml_viewer/lh_prefs.c:73
+#: src/plugins/managesieve/sieve_prefs.c:423
+#: src/plugins/notification/notification_prefs.c:420
+#: src/plugins/notification/notification_prefs.c:436
+#: src/plugins/notification/notification_prefs.c:455
+#: src/plugins/notification/notification_prefs.c:473
+#: src/plugins/notification/notification_prefs.c:491
+#: src/plugins/notification/notification_prefs.c:509
+#: src/plugins/notification/notification_prefs.c:527
+#: src/plugins/notification/notification_prefs.c:545
+#: src/plugins/notification/notification_prefs.c:563
+#: src/plugins/pgpcore/prefs_gpg.c:687 src/plugins/pgpcore/prefs_gpg.c:707
+#: src/plugins/rssyl/rssyl_prefs.c:66
+#: src/plugins/spam_report/spam_report_prefs.c:82
+#: src/plugins/spamassassin/spamassassin_gtk.c:665
+#: src/plugins/vcalendar/vcal_prefs.c:775 src/prefs_toolbar.c:924
+msgid "Plugins"
+msgstr "Plugins"
+
+# from: LibreOffice
+#: src/gtk/pluginwindow.c:338
+msgid "_Load..."
+msgstr "Cargar…"
+
+# from: Gnumeric
+#: src/gtk/pluginwindow.c:353 src/prefs_summaries.c:271
+msgid "Description"
+msgstr "Descrición"
+
+# from: GTK 3
+#: src/gtk/prefswindow.c:506 src/gtk/prefswindow.c:511
+#: src/plugins/archive/archiver_gtk.c:944
+#: src/plugins/clamd/clamav_plugin_gtk.c:91
+msgid "_Apply"
+msgstr "Aplicar"
+
+# from: Gnumeric
+#: src/gtk/progressdialog.c:87 src/mainwindow.c:848
+msgid "_Hide"
+msgstr "Ocultar"
+
+# from: Firefox
+#: src/gtk/progressdialog.c:135 src/plugins/managesieve/sieve_manager.c:694
+#: src/prefs_account.c:4130 src/prefs_account.c:4148 src/prefs_account.c:4166
+#: src/prefs_account.c:4185 src/prefs_account.c:4204 src/prefs_account.c:4222
+#: src/prefs_account.c:4240 src/prefs_account.c:4259 src/prefs_account.c:4342
+#: src/prefs_account.c:4360 src/prefs_filtering_action.c:1380
+#: src/prefs_filtering.c:395 src/prefs_filtering.c:1870
+msgid "Account"
+msgstr "Conta"
+
+# from: KDE KIO
+#: src/gtk/quicksearch.c:899
+msgid "Sticky"
+msgstr "Pegañento"
+
+# from: GTK 3
+#: src/gtk/quicksearch.c:932 src/gtk/quicksearch.c:997
+#: src/gtk/quicksearch.c:1026 src/plugins/libravatar/libravatar_prefs.c:256
+#: src/prefs_actions.c:344 src/prefs_filtering.c:479 src/prefs_template.c:323
+#: src/summary_search.c:317
+msgid "C_lear"
+msgstr "Limpar"
+
+# from: GTK 3
+#: src/gtk/quicksearch.c:951 src/gtk/quicksearch.c:995
+#: src/gtk/quicksearch.c:1024 src/prefs_actions.c:352
+#: src/prefs_filtering_action.c:562 src/prefs_matcher.c:774
+#: src/prefs_summaries.c:561 src/prefs_template.c:331 src/quote_fmt.c:526
+#: src/ssl_manager.c:214
+msgid "_Information"
+msgstr "Información"
+
+# from: GTK 3
+#: src/gtk/quicksearch.c:996 src/gtk/quicksearch.c:1025
+#: src/gtk/quicksearch.c:1031
+msgid "E_dit"
+msgstr "Editar"
+
+# from: KDE KIO
+#: src/gtk/sslcertwindow.c:186
+msgid "Owner"
+msgstr "Dona"
+
+# from: GTK 3
+#: src/gtk/sslcertwindow.c:194 src/gtk/sslcertwindow.c:233
+msgid "Name: "
+msgstr "Nome:"
+
+# from: KDE KIO
+#: src/gtk/sslcertwindow.c:207 src/gtk/sslcertwindow.c:246
+msgid "Organization: "
+msgstr "Organización:"
+
+# from: Geany
+#: src/gtk/sslcertwindow.c:220 src/gtk/sslcertwindow.c:259
+msgid "Location: "
+msgstr "Localización:"
+
+# from: LibreOffice
+#: src/gtk/sslcertwindow.c:419 src/gtk/sslcertwindow.c:469
+#: src/gtk/sslcertwindow.c:533
+msgid "Correct"
+msgstr "Corrixir"
+
+# from: Gnumeric
+#: src/gtk/sslcertwindow.c:490
+msgid "_Accept"
+msgstr "Aceptar"
+
+# from: Geany
+#: src/image_viewer.c:314 src/mimeview.c:2616
+#: src/plugins/pdf_viewer/poppler_viewer.c:705
+msgid "Filename:"
+msgstr "Nome do ficheiro:"
+
+# from: GTK 3
+#: src/imap_gtk.c:519
+msgid "_Search"
+msgstr "Buscar"
+
+# from: Gnumeric
+#: src/importldif.c:555
+msgid "File Name"
+msgstr "Nome de ficheiro"
+
+# from: GTK 3
+#: src/importldif.c:702
+msgid "R"
+msgstr "R"
+
+# from: GTK 3
+#: src/importldif.c:707 src/summaryview.c:462
+msgid "S"
+msgstr "S"
+
+# from: GTK 3
+#: src/importldif.c:747
+msgid "Attribute"
+msgstr "Atributo"
+
+# from: Gnumeric
+#: src/importldif.c:783
+msgid " Modify "
+msgstr "Modificar"
+
+# from: Xfce xfce4-session
+#: src/importldif.c:927
+msgid "Proceed"
+msgstr "Continuar"
+
+# from: Gnumeric
+#: src/inc.c:686 src/inc.c:740
+msgid "Cancelled"
+msgstr "Cancelado"
+
+# from: GNOME Settings
+#: src/inc.c:717
+msgid "Connection failed"
+msgstr "A conexión fallou"
+
+# from: GNOME Settings
+#: src/inc.c:727 src/prefs_matcher.c:406 src/prefs_summaries.c:712
+#: src/prefs_summary_column.c:87 src/summaryview.c:2890 src/summaryview.c:6562
+msgid "Locked"
+msgstr "Bloqueado"
+
+# from: Gnumeric
+#: src/inc.c:737
+msgid "Timeout"
+msgstr "Tempo de espera"
+
+# from: Geany
+#: src/inc.c:1639 src/plugins/notification/notification_prefs.c:1104
+#: src/plugins/notification/notification_prefs.c:1395
+#: src/plugins/notification/notification_prefs.c:1701
+#: src/plugins/spamassassin/spamassassin_gtk.c:402 src/prefs_account.c:1890
+#: src/prefs_other.c:482 src/prefs_receive.c:203 src/prefs_summaries.c:618
+msgid "seconds"
+msgstr "segundos"
+
+# from: GNOME Settings
+#: src/inc.c:1649 src/inc.c:1659
+msgid "minute"
+msgid_plural "minutes"
+msgstr[0] "minuto"
+msgstr[1] "minutos"
+
+# from: GNOME Settings
+#: src/inc.c:1652
+msgid "hour"
+msgid_plural "hours"
+msgstr[0] "hora"
+msgstr[1] "horas"
+
+# from: GLib
+#: src/main.c:2091 src/main.c:2094
+msgid "Unknown option %s"
+msgstr "Opción %s descoñecida"
+
+# from: GTK 3
+#: src/mainwindow.c:516 src/messageview.c:212
+msgid "_File"
+msgstr "Ficheiro"
+
+# from: Geany
+#: src/mainwindow.c:518 src/messageview.c:214 src/summaryview.c:443
+msgid "_View"
+msgstr "Ver"
+
+# from: GNOME Settings
+#: src/mainwindow.c:521
+msgid "_Configuration"
+msgstr "Configuración"
+
+# from: Geany
+#: src/mainwindow.c:544 src/messageview.c:224
+msgid "_Print..."
+msgstr "Imprimir..."
+
+# from: GNOME libadwaita
+#: src/mainwindow.c:548
+msgid "E_xit"
+msgstr "Saír"
+
+# from: Geany
+#: src/mainwindow.c:561
+msgid "_Toolbar"
+msgstr "Barra de ferramentas"
+
+# from: GTK 3
+#: src/mainwindow.c:570
+msgid "La_yout"
+msgstr "Disposición"
+
+# from: Gnumeric
+#: src/mainwindow.c:572
+msgid "_Sort"
+msgstr "Ordenar"
+
+# from: Geany
+#: src/mainwindow.c:579 src/messageview.c:235
+msgid "_Go to"
+msgstr "Ir a"
+
+# from: LibreOffice
+#: src/mainwindow.c:610 src/messageview.c:264 src/printing.c:481
+msgid "Previous page"
+msgstr "Páxina anterior"
+
+# from: AbiWord
+#: src/mainwindow.c:611 src/messageview.c:265 src/printing.c:487
+msgid "Next page"
+msgstr "Páxina seguinte"
+
+# from: GTK 3
+#: src/mainwindow.c:641 src/messageview.c:293 src/toolbar.c:503
+msgid "Open"
+msgstr "Abrir"
+
+# from: Xfce xfce4-settings
+#: src/mainwindow.c:643 src/messageview.c:295
+msgid "Open with..."
+msgstr "Abrir con..."
+
+# from: GTK 3
+#: src/mainwindow.c:674 src/messageview.c:311 src/summaryview.c:433
+#: src/toolbar.c:2490
+msgid "_Forward"
+msgstr "Adiante"
+
+# from: LibreOffice
+#: src/mainwindow.c:679
+msgid "Post"
+msgstr "Enviar"
+
+# from: GTK 3
+#: src/mainwindow.c:681
+msgid "Help"
+msgstr "Axuda"
+
+# from: LibreOffice
+#: src/mainwindow.c:693
+msgid "M_ove..."
+msgstr "Mover..."
+
+# from: KDE Dolphin
+#: src/mainwindow.c:694
+msgid "_Copy..."
+msgstr "Copiar…"
+
+# from: KDE Dolphin
+#: src/mainwindow.c:696
+msgid "_Delete..."
+msgstr "Eliminar…"
+
+# from: Geany
+#: src/mainwindow.c:702
+msgid "_Mark"
+msgstr "Marcar"
+
+# from: GTK 3
+#: src/mainwindow.c:722 src/prefs_filtering_action.c:175 src/toolbar.c:516
+msgid "Lock"
+msgstr "Bloquear"
+
+# from: GTK 3
+#: src/mainwindow.c:723 src/prefs_filtering_action.c:176 src/toolbar.c:517
+msgid "Unlock"
+msgstr "Desbloquear"
+
+# from: KDE KIO
+#: src/mainwindow.c:726 src/summaryview.c:438
+msgid "Ta_gs"
+msgstr "Etiquetas"
+
+# from: LibreOffice
+#: src/mainwindow.c:749 src/mainwindow.c:756 src/messageview.c:322
+#: src/messageview.c:329
+msgid "_Automatically"
+msgstr "Automaticamente"
+
+# from: GTK 3
+#: src/mainwindow.c:776
+msgid "E_xecute"
+msgstr "Executar"
+
+# from: Gnumeric
+#: src/mainwindow.c:802
+msgid "P_references..."
+msgstr "Preferencias..."
+
+# from: Gnumeric
+#: src/mainwindow.c:813
+msgid "_Manual"
+msgstr "Manual"
+
+# from: Xfce thunar
+#: src/mainwindow.c:825
+msgid "Men_ubar"
+msgstr "Barra do menú"
+
+# from: AbiWord
+#: src/mainwindow.c:828
+msgid "Status _bar"
+msgstr "Barra de estado"
+
+# from: GTK 3
+#: src/mainwindow.c:835
+msgid "_Fullscreen"
+msgstr "Pantalla completa"
+
+# from: Xfce thunar
+#: src/mainwindow.c:844
+msgid "Text be_side icons"
+msgstr "Texto a carón das iconas"
+
+# from: Geany
+#: src/mainwindow.c:846
+msgid "_Text only"
+msgstr "Só texto"
+
+# from: GTK 3
+#: src/mainwindow.c:853
+msgid "_Standard"
+msgstr "Estándar"
+
+# from: GTK 3
+#: src/mainwindow.c:879 src/prefs_summaries.c:721
+msgid "Ascending"
+msgstr "Ascendente"
+
+# from: GTK 3
+#: src/mainwindow.c:880 src/prefs_summaries.c:722
+msgid "Descending"
+msgstr "Descendente"
+
+# from: LibreOffice
+#: src/mainwindow.c:2451 src/mainwindow.c:2458 src/mainwindow.c:2501
+#: src/mainwindow.c:2534 src/mainwindow.c:2566 src/mainwindow.c:2611
+#: src/plugins/notification/notification_trayicon.c:372
+#: src/plugins/rssyl/opml_import.c:69 src/prefs_folder_item.c:1135
+msgid "Untitled"
+msgstr "Sen título"
+
+# from: Gnumeric
+#: src/mainwindow.c:2864
+msgid "Don't quit"
+msgstr "Non saír"
+
+# from: GNOME libadwaita
+#: src/mainwindow.c:3997 src/plugins/notification/notification_trayicon.c:549
+msgid "Exit"
+msgstr "Saír"
+
+# from: GTK 3
+#: src/mainwindow.c:3998
+msgid "_Quit"
+msgstr "Saír"
+
+# from: Geany
+#: src/matcher.c:527 src/matcher.c:532 src/matcher.c:551 src/matcher.c:556
+#: src/message_search.c:215 src/prefs_matcher.c:748 src/summary_search.c:458
+msgid "Case sensitive"
+msgstr "Diferenciar entre maiúsculas e minúsculas"
+
+# from: Gnumeric
+#: src/matcher.c:2264 src/matcher.c:2265 src/matcher.c:2266 src/matcher.c:2267
+#: src/matcher.c:2268 src/matcher.c:2269 src/matcher.c:2270 src/matcher.c:2271
+msgid "(none)"
+msgstr "(ningún)"
+
+# from: AbiWord
+#: src/mbox.c:549 src/mimeview.c:1826 src/prefs_themes.c:577
+msgid "Overwrite"
+msgstr "Sobrescribir"
+
+# from: GTK 3
+#: src/mimeview.c:227 src/prefs_actions.c:1314
+msgid "_Open"
+msgstr "Abrir"
+
+# from: Xfce xfce4-settings
+#: src/mimeview.c:229
+msgid "Open _with..."
+msgstr "Abrir con..."
+
+# from: GTK 3
+#: src/mimeview.c:231 src/prefs_filtering_action.c:170
+msgid "Copy"
+msgstr "Copiar"
+
+# from: KDE Frameworks
+#: src/mimeview.c:309
+msgid "MIME Type"
+msgstr "Tipo MIME"
+
+# from: AbiWord
+#: src/mimeview.c:1857
+msgid "Ignore"
+msgstr "Ignorar"
+
+# from: Geany
+#: src/mimeview.c:2052 src/plugins/fancy/fancy_viewer.c:815
+#: src/summaryview.c:5018
+msgid "Save as"
+msgstr "Gardar como"
+
+# from: GTK 3
+#: src/mimeview.c:2601
+msgid "Type:"
+msgstr "Tipo:"
+
+# from: GTK 3
+#: src/mimeview.c:2602 src/plugins/pdf_viewer/poppler_viewer.c:706
+#: src/summaryview.c:2784
+msgid "Size:"
+msgstr "Tamaño:"
+
+# from: Gnumeric
+#: src/mimeview.c:2616 src/plugins/vcalendar/vcalendar.c:1248
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1623
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1633
+msgid "Description:"
+msgstr "Descrición:"
+
+# from: LibreOffice
+#: src/plugins/acpi_notifier/acpi_notifier.c:303
+#: src/plugins/acpi_notifier/acpi_notifier.c:309
+#: src/plugins/acpi_notifier/acpi_notifier.c:315
+msgid "off"
+msgstr "desactivado"
+
+# from: LibreOffice
+#: src/plugins/acpi_notifier/acpi_notifier.c:307
+#: src/plugins/acpi_notifier/acpi_notifier.c:313
+#: src/plugins/acpi_notifier/acpi_notifier.c:319
+msgid "on"
+msgstr "activado"
+
+# from: GNOME Settings
+#: src/plugins/acpi_notifier/acpi_notifier.c:340
+#: src/plugins/acpi_notifier/acpi_notifier.c:349
+#: src/plugins/acpi_notifier/acpi_notifier.c:364
+msgid "LED "
+msgstr "LED"
+
+# from: LibreOffice
+#: src/plugins/address_keeper/address_keeper_prefs.c:126
+#: src/plugins/bogofilter/bogofilter_gtk.c:262
+#: src/plugins/bsfilter/bsfilter_gtk.c:200
+#: src/plugins/spamassassin/spamassassin_gtk.c:458
+#: src/prefs_filtering_action.c:548 src/prefs_filtering_action.c:555
+#: src/prefs_matcher.c:688
+msgid "Select..."
+msgstr "Seleccionar..."
+
+# from: Gnumeric
+#: src/plugins/archive/archiver_gtk.c:776
+msgid "Values"
+msgstr "Valores"
+
+# from: GTK 3
+#: src/plugins/archive/archiver_gtk.c:786
+msgid "Archive"
+msgstr "Arquivo"
+
+# from: GTK 3
+#: src/plugins/archive/archiver_gtk.c:837
+#: src/plugins/archive/archiver_gtk.c:845
+#: src/plugins/archive/archiver_gtk.c:853
+#: src/plugins/pdf_viewer/poppler_viewer.c:725 src/prefs_folder_item.c:533
+#: src/prefs_folder_item.c:1241 src/prefs_folder_item.c:1272
+msgid "Yes"
+msgstr "Si"
+
+# from: GTK 3
+#: src/plugins/archive/archiver_gtk.c:837
+#: src/plugins/archive/archiver_gtk.c:845
+#: src/plugins/archive/archiver_gtk.c:853
+#: src/plugins/pdf_viewer/poppler_viewer.c:728 src/prefs_folder_item.c:532
+#: src/prefs_folder_item.c:1240 src/prefs_folder_item.c:1271
+#: src/prefs_summaries.c:447
+msgid "No"
+msgstr "Non"
+
+# from: GTK 3
+#: src/plugins/archive/archiver_gtk.c:1094
+#: src/plugins/archive/archiver_prefs.c:224
+#: src/plugins/pgpcore/select-keys.c:496
+msgid "_Select"
+msgstr "Seleccionar"
+
+# from: GTK 3
+#: src/plugins/archive/archiver_gtk.c:1301
+msgid "R_ename"
+msgstr "Renomear"
+
+# from: GTK 3
+#: src/plugins/archive/archiver_prefs.c:424
+msgid "Rename"
+msgstr "Renomear"
+
+# from: GTK 3
+#: src/plugins/att_remover/att_remover.c:359
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:339
+msgid "Remove"
+msgstr "Eliminar"
+
+# from: Gnumeric
+#: src/plugins/bogofilter/bogofilter.c:109
+#: src/plugins/bogofilter/bogofilter_gtk.c:258
+#: src/plugins/bogofilter/bogofilter_gtk.c:331
+#: src/plugins/bogofilter/bogofilter_gtk.c:408
+#: src/plugins/bsfilter/bsfilter.c:106 src/plugins/bsfilter/bsfilter_gtk.c:196
+#: src/plugins/bsfilter/bsfilter_gtk.c:265
+#: src/plugins/bsfilter/bsfilter_gtk.c:325
+#: src/plugins/spamassassin/spamassassin.c:121
+#: src/plugins/spamassassin/spamassassin_gtk.c:454
+#: src/plugins/spamassassin/spamassassin_gtk.c:503
+#: src/plugins/spamassassin/spamassassin_gtk.c:630 src/prefs_matcher.c:684
+#: src/prefs_matcher.c:715 src/prefs_matcher.c:1658 src/prefs_matcher.c:1665
+#: src/prefs_matcher.c:1673 src/prefs_matcher.c:1675 src/prefs_matcher.c:2585
+#: src/prefs_matcher.c:2589
+msgid "Any"
+msgstr "Calquera"
+
+# from: GLib
+#: src/plugins/bogofilter/bogofilter_gtk.c:181
+#: src/plugins/bsfilter/bsfilter_gtk.c:162
+#: src/plugins/spamassassin/spamassassin_gtk.c:381 src/prefs_account.c:1720
+#: src/prefs_compose_writing.c:207
+msgid "KiB"
+msgstr "KiB"
+
+# from: GLib
+#: src/plugins/clamd/clamav_plugin_gtk.c:272
+msgid "MB"
+msgstr "MB"
+
+# from: GNOME Settings
+#: src/plugins/clamd/clamav_plugin_gtk.c:306
+msgid "Automatic configuration"
+msgstr "Configuración automática"
+
+# from: LibreOffice
+#: src/plugins/clamd/clamav_plugin_gtk.c:329
+msgid "Br_owse"
+msgstr "Explorar"
+
+# from: GTK 3
+#: src/plugins/clamd/clamav_plugin_gtk.c:348
+msgid "Find and _Replace"
+msgstr "Buscar e substituír"
+
+# from: LibreOffice
+#: src/plugins/fancy/fancy_prefs.c:284
+#: src/plugins/notification/notification_prefs.c:1374
+#: src/plugins/pgpcore/prefs_gpg.c:208 src/plugins/rssyl/rssyl_prefs.c:182
+#: src/prefs_account.c:1620 src/prefs_account.c:1742 src/prefs_account.c:2540
+#: src/prefs_customheader.c:227
+msgid "Bro_wse"
+msgstr "Explorar"
+
+# from: Firefox
+#: src/plugins/fancy/fancy_viewer.c:905
+msgid "Copy Link"
+msgstr "Copiar ligazón"
+
+# from: AbiWord
+#: src/plugins/fancy/fancy_viewer.c:921
+msgid "Save Image As"
+msgstr "Gardar imaxe como"
+
+# from: AbiWord
+#: src/plugins/fancy/fancy_viewer.c:931
+msgid "Copy Image"
+msgstr "Copiar imaxe"
+
+# from: GTK 3
+#: src/plugins/libravatar/libravatar_prefs.c:485
+msgid "Network"
+msgstr "Rede"
+
+# from: GTK 3
+#: src/plugins/litehtml_viewer/lh_widget.cpp:91
+msgid "Open Link"
+msgstr "Abrir ligazón"
+
+# from: GNOME Settings
+#: src/plugins/managesieve/managesieve.c:675
+msgid "Disconnected"
+msgstr "Desconectado"
+
+# from: Gnumeric
+#: src/plugins/managesieve/sieve_editor.c:81 src/summaryview.c:5825
+msgid "_Filter"
+msgstr "Filtrar"
+
+# from: GTK 3
+#: src/plugins/managesieve/sieve_editor.c:87
+msgid "Re_vert"
+msgstr "Recuperar"
+
+# from: GTK 3
+#: src/plugins/managesieve/sieve_editor.c:336
+msgid "_Revert"
+msgstr "Recuperar"
+
+# from: Firefox
+#: src/plugins/managesieve/sieve_editor.c:371
+msgid "Saving..."
+msgstr "Gardando…"
+
+# from: KDE Dolphin
+#: src/plugins/managesieve/sieve_editor.c:745
+#: src/plugins/pdf_viewer/poppler_viewer.c:1338
+msgid "Loading..."
+msgstr "Cargando…"
+
+# from: Geany
+#: src/plugins/managesieve/sieve_manager.c:483
+msgid "Active"
+msgstr "Activo"
+
+# from: Ubuntu Ubiquity
+#: src/plugins/managesieve/sieve_manager.c:631
+msgid "Connecting..."
+msgstr "Conectando…"
+
+# from: GTK 3
+#: src/plugins/managesieve/sieve_manager.c:772
+msgid "_Rename"
+msgstr "Renomear"
+
+# from: GTK 3
+#: src/plugins/managesieve/sieve_prefs.c:199 src/prefs_account.c:2049
+msgid "Authentication"
+msgstr "Autenticación"
+
+# from: Xfce xfce4-panel
+#: src/plugins/managesieve/sieve_prefs.c:236
+#: src/plugins/vcalendar/vcal_prefs.c:392
+#: src/plugins/vcalendar/vcal_prefs.c:511 src/prefs_account.c:1464
+#: src/prefs_account.c:2099
+msgid "User ID"
+msgstr "ID do usuario"
+
+# from: GTK 3
+#: src/plugins/managesieve/sieve_prefs.c:246
+#: src/plugins/rssyl/rssyl_feed_props.c:378
+#: src/plugins/vcalendar/vcal_prefs.c:400
+#: src/plugins/vcalendar/vcal_prefs.c:519 src/prefs_account.c:1469
+#: src/prefs_account.c:2122 src/prefs_account.c:3063 src/prefs_account.c:3091
+#: src/prefs_account.c:3286 src/prefs_proxy.c:134
+msgid "Password"
+msgstr "Contrasinal"
+
+# from: Gnumeric
+#: src/plugins/managesieve/sieve_prefs.c:271 src/prefs_account.c:1791
+#: src/prefs_account.c:2076 src/prefs_send.c:261 src/prefs_send.c:328
+#: src/prefs_themes.c:1198
+msgid "Automatic"
+msgstr "Automático"
+
+# from: LibreOffice
+#: src/plugins/newmail/newmail.c:176
+msgid "Log file"
+msgstr "Ficheiro de rexistro"
+
+# from: Xfce xfdesktop
+#: src/plugins/notification/notification_banner.c:360
+msgid "Folder:"
+msgstr "Cartafol:"
+
+# from: GTK 3
+#: src/plugins/notification/notification_prefs.c:475
+msgid "Popup"
+msgstr "Abrir"
+
+# from: Geany
+#: src/plugins/notification/notification_prefs.c:493 src/prefs_actions.c:264
+#: src/prefs_receive.c:155
+msgid "Command"
+msgstr "Orde"
+
+# from: GNOME Settings
+#: src/plugins/notification/notification_prefs.c:511
+msgid "LCD"
+msgstr "LCD"
+
+# from: GNOME Shell
+#: src/plugins/notification/notification_prefs.c:565
+msgid "Indicator"
+msgstr "Indicador"
+
+# from: Gnumeric
+#: src/plugins/notification/notification_prefs.c:808
+#: src/plugins/pgpcore/select-keys.c:236 src/plugins/pgpcore/sgpgme.c:334
+#: src/prefs_receive.c:231
+msgid "Never"
+msgstr "Nunca"
+
+# from: GTK 3
+#: src/plugins/notification/notification_prefs.c:810 src/prefs_receive.c:229
+#: src/prefs_summaries.c:590 src/prefs_summaries.c:643
+msgid "Always"
+msgstr "Sempre"
+
+# from: Geany
+#: src/plugins/notification/notification_prefs.c:967
+#: src/plugins/notification/notification_prefs.c:1180
+#: src/prefs_msg_colors.c:251 src/prefs_msg_colors.c:265
+#: src/prefs_msg_colors.c:279
+msgid "Background"
+msgstr "Fondo"
+
+# from: Gnumeric
+#: src/plugins/notification/notification_prefs.c:1263
+msgid "Done"
+msgstr "Feito"
+
+# from: Xfce xfce4-settings
+#: src/plugins/notification/notification_prefs.c:1321
+msgid "Select command"
+msgstr "Seleccionar orde"
+
+# from: KDE KIO
+#: src/plugins/notification/notification_prefs.c:1367 src/prefs_receive.c:268
+msgid "Command to execute"
+msgstr "A orde que se vai executar"
+
+# from: LibreOffice
+#: src/plugins/notification/notification_trayicon.c:124
+msgid "_Email"
+msgstr "Correo electrónico"
+
+# from: Firefox
+#: src/plugins/notification/notification_trayicon.c:132
+msgid "_Work Offline"
+msgstr "Traballar sen conexión"
+
+# from: Gnumeric
+#: src/plugins/pdf_viewer/poppler_viewer.c:708
+msgid "Title:"
+msgstr "Título:"
+
+# from: Gnumeric
+#: src/plugins/pdf_viewer/poppler_viewer.c:710
+msgid "Author:"
+msgstr "Autor:"
+
+# from: AbiWord
+#: src/plugins/pdf_viewer/poppler_viewer.c:716
+msgid "Created:"
+msgstr "Creado:"
+
+# from: Geany
+#: src/plugins/pdf_viewer/poppler_viewer.c:720
+msgid "Modified:"
+msgstr "Modificado:"
+
+# from: AbiWord
+#: src/plugins/pdf_viewer/poppler_viewer.c:723
+msgid "Format:"
+msgstr "Formato:"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1979
+msgid "First Page"
+msgstr "Primeira páxina"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1982
+msgid "Previous Page"
+msgstr "Páxina anterior"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1985
+msgid "Next Page"
+msgstr "Seguinte páxina"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1988
+msgid "Last Page"
+msgstr "Última páxina"
+
+# from: GTK 3
+#: src/plugins/pdf_viewer/poppler_viewer.c:1991
+msgid "Zoom In"
+msgstr "Ampliar"
+
+# from: GTK 3
+#: src/plugins/pdf_viewer/poppler_viewer.c:1993
+msgid "Zoom Out"
+msgstr "Reducir"
+
+# from: GNOME libadwaita
+#: src/plugins/pdf_viewer/poppler_viewer.c:2002
+msgid "Rotate Left"
+msgstr "Rotar á esquerda"
+
+# from: GNOME libadwaita
+#: src/plugins/pdf_viewer/poppler_viewer.c:2005
+msgid "Rotate Right"
+msgstr "Rotar á dereita"
+
+# from: GTK 3
+#: src/plugins/pdf_viewer/poppler_viewer.c:2008
+msgid "Print Document"
+msgstr "Imprimir documento"
+
+# from: AbiWord
+#: src/plugins/pdf_viewer/poppler_viewer.c:2016
+msgid "Page Number"
+msgstr "Número de páxina"
+
+# from: LibreOffice
+#: src/plugins/pdf_viewer/poppler_viewer.c:2018
+msgid "Zoom Factor"
+msgstr "Factor de ampliación"
+
+# from: Debian Installer
+#: src/plugins/pgpcore/passphrase.c:85 src/plugins/pgpcore/prefs_gpg.c:147
+msgid "Passphrase"
+msgstr "Contrasinal"
+
+# from: LibreOffice
+#: src/plugins/pgpcore/pgp_viewer.c:198 src/plugins/pgpcore/pgp_viewer.c:305
+msgid "or"
+msgstr "ou"
+
+# from: Gnumeric
+#: src/plugins/pgpcore/prefs_gpg.c:182 src/plugins/rssyl/rssyl_feed_props.c:459
+#: src/plugins/rssyl/rssyl_prefs.c:150 src/prefs_account.c:1883
+#: src/prefs_account.c:2188 src/prefs_receive.c:190
+msgid "minutes"
+msgstr "minutos"
+
+# from: Gnumeric
+#: src/plugins/pgpcore/select-keys.c:233 src/plugins/pgpcore/sgpgme.c:332
+msgid "Undefined"
+msgstr "Non definido"
+
+# from: Geany
+#: src/plugins/pgpcore/select-keys.c:497
+msgid "_Other"
+msgstr "Outro"
+
+# from: GTK 3
+#: src/plugins/python/python_plugin.c:525
+#: src/plugins/rssyl/rssyl_feed_props.c:466
+msgid "Refresh"
+msgstr "Actualizar"
+
+# from: LibreOffice
+#: src/plugins/python/python_plugin.c:527 src/prefs_account.c:3052
+#: src/prefs_account.c:3080 src/prefs_account.c:3509 src/wizard.c:1217
+#: src/wizard.c:1659
+msgid "Browse"
+msgstr "Explorar"
+
+# from: Gnumeric
+#: src/plugins/python/python_plugin.c:635
+#: src/plugins/python/python_plugin.c:722
+msgid "Python"
+msgstr "Python"
+
+# from: Gnumeric
+#: src/plugins/rssyl/rssyl_add_item.c:300
+msgctxt "Empty RSS feed title placeholder"
+msgid "(empty)"
+msgstr "(baleiro)"
+
+# from: LibreOffice
+#: src/plugins/rssyl/rssyl_feed_props.c:375
+msgid "User name"
+msgstr "Nome de usuario"
+
+# from: Xfce xfce4-panel
+#: src/plugins/rssyl/rssyl_feed_props.c:439
+msgid "Items"
+msgstr "Elementos"
+
+# from: GTK 3
+#: src/plugins/rssyl/rssyl_gtk.c:46
+msgid "Rena_me..."
+msgstr "Renomear…"
+
+# from: GTK 3
+#: src/plugins/spam_report/spam_report_prefs.c:138
+msgid "Enabled"
+msgstr "Activado"
+
+# from: GTK 3
+#: src/plugins/spam_report/spam_report_prefs.c:171 src/wizard.c:1580
+msgid "Username:"
+msgstr "Nome de usuario:"
+
+# from: GTK 3
+#: src/plugins/spam_report/spam_report_prefs.c:182 src/wizard.c:1227
+#: src/wizard.c:1595 src/wizard.c:1669
+msgid "Password:"
+msgstr "Contrasinal:"
+
+# from: LibreOffice
+#: src/plugins/spamassassin/spamassassin_gtk.c:281
+msgid "Transport"
+msgstr "Transporte"
+
+# from: KDE KIO
+#: src/plugins/spamassassin/spamassassin_gtk.c:306
+msgid "User"
+msgstr "Persoa usuaria"
+
+# from: GTK 3
+#: src/plugins/vcalendar/day-view.c:599 src/plugins/vcalendar/month-view.c:688
+msgid "Start"
+msgstr "Iniciar"
+
+# from: AbiWord
+#: src/plugins/vcalendar/day-view.c:612 src/plugins/vcalendar/month-view.c:701
+msgid "Show"
+msgstr "Amosar"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:108
+msgid "Monday"
+msgstr "Luns"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:109
+msgid "Tuesday"
+msgstr "Martes"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:110
+msgid "Wednesday"
+msgstr "Mércores"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:111
+msgid "Thursday"
+msgstr "Xoves"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:112
+msgid "Friday"
+msgstr "Venres"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:113
+msgid "Saturday"
+msgstr "Sábado"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:114
+msgid "Sunday"
+msgstr "Domingo"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:117
+msgid "January"
+msgstr "Xaneiro"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:118
+msgid "February"
+msgstr "Febreiro"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:119
+msgid "March"
+msgstr "Marzo"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:120
+msgid "April"
+msgstr "Abril"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:121
+msgid "May"
+msgstr "Maio"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:122
+msgid "June"
+msgstr "Xuño"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:123
+msgid "July"
+msgstr "Xullo"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:124
+msgid "August"
+msgstr "Agosto"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:125
+msgid "September"
+msgstr "Setembro"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:126
+msgid "October"
+msgstr "Outubro"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:127
+msgid "November"
+msgstr "Novembro"
+
+# from: GLib
+#: src/plugins/vcalendar/month-view.c:128
+msgid "December"
+msgstr "Decembro"
+
+# from: KDE Frameworks
+#: src/plugins/vcalendar/month-view.c:874
+msgid "Previous month"
+msgstr "Mes anterior"
+
+# from: KDE Frameworks
+#: src/plugins/vcalendar/month-view.c:893
+msgid "Next month"
+msgstr "Seguinte mes"
+
+# from: GTK 3
+#: src/plugins/vcalendar/plugin.c:106
+msgid "Calendar"
+msgstr "Calendario"
+
+# from: Gnumeric
+#: src/plugins/vcalendar/vcalendar.c:386
+msgid "Accept"
+msgstr "Aceptar"
+
+# from: Geany
+#: src/plugins/vcalendar/vcalendar.c:1244
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1622
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1632
+msgid "Location:"
+msgstr "Localización:"
+
+# from: Gnumeric
+#: src/plugins/vcalendar/vcalendar.c:1251
+msgid "Action:"
+msgstr "Acción:"
+
+# from: GTK 3
+#: src/plugins/vcalendar/vcal_folder.c:168
+msgid "_Rename..."
+msgstr "Renomear…"
+
+# from: LibreOffice
+#: src/plugins/vcalendar/vcal_folder.c:170
+msgid "_List view"
+msgstr "Ver como lista"
+
+# from: GNOME Settings
+#: src/plugins/vcalendar/vcal_folder.c:1502
+msgid "today"
+msgstr "hoxe"
+
+# from: KDE Frameworks
+#: src/plugins/vcalendar/vcal_manager.c:586
+msgid "Today"
+msgstr "Hoxe"
+
+# from: KDE Frameworks
+#: src/plugins/vcalendar/vcal_manager.c:589
+msgid "Tomorrow"
+msgstr "Mañá"
+
+# from: Gnumeric
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:338
+msgid "Add..."
+msgstr "Engadir..."
+
+# from: Xfce xfce4-settings
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1621
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1645
+msgid "Time:"
+msgstr "Tempo:"
+
+# from: GNOME Settings
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1768
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d hora"
+msgstr[1] "%d horas"
+
+# from: Gnumeric
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1771
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d minuto"
+msgstr[1] "%d minutos"
+
+# from: GNOME Shell
+#: src/plugins/vcalendar/vcal_prefs.c:301
+msgid "Reminders"
+msgstr "Recordatorios"
+
+# from: GTK 3
+#: src/prefs_account.c:1328 src/wizard.c:1541
+msgid "Cancel"
+msgstr "Cancelar"
+
+# from: GTK 3
+#: src/prefs_account.c:1657 src/prefs_account.c:2287
+msgid "Select"
+msgstr "Seleccionar"
+
+# from: Geany
+#: src/prefs_account.c:1864
+msgid "Use global settings"
+msgstr "Usar as propiedades globais"
+
+# from: Gnumeric
+#: src/prefs_account.c:2020 src/prefs_customheader.c:207
+#: src/prefs_matcher.c:633 src/prefs_matcher.c:2014 src/prefs_matcher.c:2042
+msgid "Header"
+msgstr "Cabeceira"
+
+# from: GTK 3
+#: src/prefs_account.c:2738 src/prefs_filtering_action.c:183
+#: src/prefs_folder_item.c:1647 src/prefs_quote.c:149 src/toolbar.c:504
+msgid "Forward"
+msgstr "Adiante"
+
+# from: GTK 3
+#: src/prefs_account.c:3277 src/prefs_proxy.c:125
+msgid "Username"
+msgstr "Nome de usuario"
+
+# from: LibreOffice
+#: src/prefs_account.c:4167
+msgctxt "Preferences menu item"
+msgid "Send"
+msgstr "Enviar"
+
+# from: Geany
+#: src/prefs_account.c:4223 src/prefs_folder_item.c:1957 src/prefs_quote.c:238
+msgid "Templates"
+msgstr "Modelos"
+
+# from: GNOME Settings
+#: src/prefs_account.c:4343 src/prefs_proxy.c:237
+msgid "Proxy"
+msgstr "Proxy"
+
+# from: GTK 3
+#: src/prefs_account.c:4361
+msgid "Advanced"
+msgstr "Avanzadas"
+
+# from: GTK 3
+#: src/prefs_actions.c:383 src/prefs_filtering.c:510 src/prefs_template.c:355
+msgid "_Top"
+msgstr "Inicio"
+
+# from: GTK 3
+#: src/prefs_actions.c:411 src/prefs_filtering.c:558 src/prefs_template.c:383
+msgid "_Bottom"
+msgstr "Final"
+
+# from: GTK 3
+#: src/prefs_actions.c:1019 src/prefs_themes.c:1170
+msgid "Actions"
+msgstr "Accións"
+
+# from: Gnumeric
+#: src/prefs_actions.c:1107 src/prefs_filtering.c:1691
+#: src/prefs_template.c:1106
+msgid "D_uplicate"
+msgstr "Duplicar"
+
+# from: GTK 3
+#: src/prefs_compose_writing.c:242 src/toolbar.c:532
+msgid "Insert"
+msgstr "Inserir"
+
+# from: GNOME Settings
+#: src/prefs_compose_writing.c:243 src/toolbar.c:533
+msgid "Attach"
+msgstr "Aenxar"
+
+# from: GTK 3
+#: src/prefs_filtering_action.c:169
+msgid "Move"
+msgstr "Mover"
+
+# from: Gnumeric
+#: src/prefs_filtering_action.c:172
+msgid "Hide"
+msgstr "Ocultar"
+
+# from: Geany
+#: src/prefs_filtering_action.c:173 src/prefs_summaries.c:708
+#: src/prefs_summary_column.c:77 src/toolbar.c:514
+msgid "Mark"
+msgstr "Marcar"
+
+# from: GTK 3
+#: src/prefs_filtering_action.c:181 src/prefs_filtering_action.c:1395
+#: src/toolbar.c:240 src/toolbar.c:508 src/toolbar.c:2509
+msgid "Execute"
+msgstr "Executar"
+
+# from: KDE KIO
+#: src/prefs_filtering_action.c:188 src/prefs_filtering_action.c:189
+#: src/prefs_filtering_action.c:190 src/prefs_matcher.c:643
+#: src/prefs_summary_column.c:88 src/summaryview.c:472
+msgid "Tags"
+msgstr "Etiquetas"
+
+# from: GTK 3
+#: src/prefs_filtering_action.c:430 src/prefs_filtering.c:423
+msgid "Action"
+msgstr "Acción"
+
+# from: KDE KIO
+#: src/prefs_filtering_action.c:1389
+msgid "Destination"
+msgstr "Destino"
+
+# from: GTK 3
+#: src/prefs_filtering_action.c:1392
+msgid "Color"
+msgstr "Cor"
+
+# from: Gnumeric
+#: src/prefs_filtering.c:265 src/prefs_filtering.c:853
+#: src/prefs_filtering.c:969
+msgctxt "Filtering Account Menu"
+msgid "All"
+msgstr "Todo"
+
+# from: Gnumeric
+#: src/prefs_filtering.c:405
+msgid "Condition"
+msgstr "Condición"
+
+# from: Geany
+#: src/prefs_filtering.c:1849
+msgid "Enable"
+msgstr "Activar"
+
+# from: AbiWord
+#: src/prefs_folder_item.c:322
+msgid "Normal"
+msgstr "Normal"
+
+# from: GTK 3
+#: src/prefs_folder_item.c:1924
+msgid "General"
+msgstr "Xeral"
+
+# from: KDE Dolphin
+#: src/prefs_fonts.c:127
+msgid "Small"
+msgstr "Pequeno"
+
+# from: GTK 3
+#: src/prefs_fonts.c:147
+msgid "Bold"
+msgstr "Negra"
+
+# from: GTK 3
+#: src/prefs_fonts.c:251 src/prefs_msg_colors.c:581 src/prefs_summaries.c:951
+#: src/prefs_themes.c:426
+msgid "Display"
+msgstr "Pantalla"
+
+# from: Xfce xfce4-settings
+#: src/prefs_fonts.c:252
+msgid "Fonts"
+msgstr "Tipos de letra"
+
+# from: GTK 3
+#: src/prefs_gtk.c:910 src/toolbar.c:259 src/toolbar.c:527
+msgid "Preferences"
+msgstr "Preferencias"
+
+# from: Gnumeric
+#: src/prefs_image_viewer.c:99
+msgid "Height"
+msgstr "Altura"
+
+# from: GTK 3
+#: src/prefs_image_viewer.c:105
+msgid "Width"
+msgstr "Anchura"
+
+# from: LibreOffice
+#: src/prefs_logging.c:156 src/prefs_logging.c:262
+msgid "lines"
+msgstr "liñas"
+
+# from: GTK 3
+#: src/prefs_logging.c:226
+msgid "Low"
+msgstr "Baixo"
+
+# from: GTK 3
+#: src/prefs_logging.c:227
+msgid "Medium"
+msgstr "Medio"
+
+# from: GTK 3
+#: src/prefs_logging.c:228
+msgid "High"
+msgstr "Alto"
+
+# from: Geany
+#: src/prefs_logging.c:410 src/prefs_msg_colors.c:143 src/prefs_other.c:735
+msgid "Other"
+msgstr "Outro"
+
+# from: GNOME Settings
+#: src/prefs_matcher.c:362
+msgid "bytes"
+msgstr "bytes"
+
+# from: Gnumeric
+#: src/prefs_matcher.c:368
+msgid "contains"
+msgstr "contén"
+
+# from: Gnumeric
+#: src/prefs_matcher.c:403 src/summaryview.c:6550
+msgid "Deleted"
+msgstr "Eliminado"
+
+# from: LibreOffice
+#: src/prefs_matcher.c:413
+msgid "set"
+msgstr "estabelecer"
+
+# from: LibreOffice
+#: src/prefs_matcher.c:418
+msgid "yes"
+msgstr "si"
+
+# from: Debian Installer
+#: src/prefs_matcher.c:419
+msgid "no"
+msgstr "non"
+
+# from: GTK 3
+#: src/prefs_matcher.c:636
+msgid "Flags"
+msgstr "Bandeiras"
+
+# from: Gnumeric
+#: src/prefs_matcher.c:715 src/prefs_matcher.c:1655 src/prefs_matcher.c:1670
+#: src/prefs_matcher.c:2582
+msgctxt "Filtering Matcher Menu"
+msgid "All"
+msgstr "Todo"
+
+# from: Geany
+#: src/prefs_matcher.c:845
+msgid "all"
+msgstr "Todo"
+
+# from: LibreOffice
+#: src/prefs_matcher.c:2013 src/prefs_matcher.c:2059
+msgid "in"
+msgstr "pol"
+
+# from: GTK 3
+#: src/prefs_matcher.c:2041
+msgid "Name:"
+msgstr "Nome:"
+
+# from: GTK 3
+#: src/prefs_matcher.c:2049
+msgid "Label"
+msgstr "Etiqueta"
+
+# from: GTK 3
+#: src/prefs_matcher.c:2054
+msgid "Value:"
+msgstr "Valor:"
+
+# from: Gnumeric
+#: src/prefs_matcher.c:2070
+msgid "points"
+msgstr "puntos"
+
+# from: LibreOffice
+#: src/prefs_message.c:193 src/prefs_message.c:226
+msgid "pixels"
+msgstr "píxeles"
+
+# from: GTK 3
+#: src/prefs_msg_colors.c:188 src/prefs_msg_colors.c:206
+#: src/prefs_msg_colors.c:224
+msgid "Text"
+msgstr "Texto"
+
+# from: LibreOffice
+#: src/prefs_msg_colors.c:582
+msgid "Colors"
+msgstr "Cores"
+
+# from: GNOME Settings
+#: src/prefs_other.c:420
+msgid "Keyboard shortcuts"
+msgstr "Atallos de teclado"
+
+# from: Xfce thunar
+#: src/prefs_other.c:435
+msgid "Current"
+msgstr "Actual"
+
+# from: GTK 3
+#: src/prefs_other.c:736
+msgid "Miscellaneous"
+msgstr "Miscelánea"
+
+# from: LibreOffice
+#: src/prefs_receive.c:218
+msgid "Dialogs"
+msgstr "Caixas de diálogo"
+
+# from: LibreOffice
+#: src/prefs_send.c:264
+msgid "Unicode (UTF-8)"
+msgstr "Unicode (UTF-8)"
+
+# from: LibreOffice
+#: src/prefs_send.c:272
+msgid "Baltic (ISO-8859-4)"
+msgstr "Báltico (ISO-8859-4)"
+
+# from: LibreOffice
+#: src/prefs_send.c:274
+msgid "Greek (ISO-8859-7)"
+msgstr "Grego (ISO-8859-7)"
+
+# from: LibreOffice
+#: src/prefs_send.c:276
+msgid "Hebrew (ISO-8859-8)"
+msgstr "Hebreo (ISO-8859-8)"
+
+# from: LibreOffice
+#: src/prefs_send.c:277
+msgid "Hebrew (Windows-1255)"
+msgstr "Hebreo (Windows-1255)"
+
+# from: LibreOffice
+#: src/prefs_send.c:279
+msgid "Arabic (ISO-8859-6)"
+msgstr "Árabe (ISO-8859-6)"
+
+# from: LibreOffice
+#: src/prefs_send.c:280
+msgid "Arabic (Windows-1256)"
+msgstr "Árabe (Windows-1256)"
+
+# from: LibreOffice
+#: src/prefs_send.c:282
+msgid "Turkish (ISO-8859-9)"
+msgstr "Turco (ISO-8859-9)"
+
+# from: LibreOffice
+#: src/prefs_send.c:284
+msgid "Cyrillic (ISO-8859-5)"
+msgstr "Cirílico (ISO-8859-5)"
+
+# from: LibreOffice
+#: src/prefs_send.c:285
+msgid "Cyrillic (KOI8-R)"
+msgstr "Cirílico (KOI8-R)"
+
+# from: LibreOffice
+#: src/prefs_send.c:287
+msgid "Cyrillic (KOI8-U)"
+msgstr "Cirílico (KOI8-U)"
+
+# from: LibreOffice
+#: src/prefs_send.c:288
+msgid "Cyrillic (Windows-1251)"
+msgstr "Cirílico (Windows-1251)"
+
+# from: LibreOffice
+#: src/prefs_send.c:290
+msgid "Japanese (ISO-2022-JP)"
+msgstr "Xaponés (ISO-2022-JP)"
+
+# from: LibreOffice
+#: src/prefs_send.c:292
+msgid "Japanese (EUC-JP)"
+msgstr "Xaponés (EUC-JP)"
+
+# from: LibreOffice
+#: src/prefs_send.c:305
+msgid "Korean (EUC-KR)"
+msgstr "Coreano (EUC-KR)"
+
+# from: LibreOffice
+#: src/prefs_send.c:308
+msgid "Thai (Windows-874)"
+msgstr "Tailandés (Windows-874)"
+
+# from: LibreOffice
+#: src/prefs_spelling.c:139
+msgid "Dictionary"
+msgstr "Dicionario"
+
+# from: AbiWord
+#: src/prefs_spelling.c:309
+msgid "Spell Checking"
+msgstr "Verificación ortográfica"
+
+# from: LibreOffice
+#: src/prefs_summaries.c:307
+msgid "Example"
+msgstr "Exemplo"
+
+# from: Xfce xfce4-panel
+#: src/prefs_summaries.c:673
+msgid "Show tooltips"
+msgstr "Amosar as suxestións de ferramentas"
+
+# from: AbiWord
+#: src/prefs_summaries.c:683 src/quote_fmt.c:541
+msgid "Defaults"
+msgstr "Predeterminados"
+
+# from: LibreOffice
+#: src/prefs_summaries.c:691
+msgid "Sort by"
+msgstr "Ordenar por"
+
+# from: Gnumeric
+#: src/prefs_summaries.c:699 src/prefs_summary_column.c:85
+msgid "Number"
+msgstr "Número"
+
+# from: GNOME Shell
+#: src/prefs_template.c:1251
+msgid "Template"
+msgstr "Modelo"
+
+# from: Firefox
+#: src/prefs_themes.c:427
+msgid "Themes"
+msgstr "Temas"
+
+# from: GTK 3
+#: src/prefs_themes.c:1034
+msgid "Selector"
+msgstr "Selector"
+
+# from: GTK 3
+#: src/prefs_themes.c:1062
+msgid "Information"
+msgstr "Información"
+
+# from: AbiWord
+#: src/prefs_themes.c:1077
+msgid "Author"
+msgstr "Autor"
+
+# from: KDE KIO
+#: src/prefs_themes.c:1083
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+#: src/prefs_themes.c:1121
+msgid "Preview"
+msgstr "Vista previa"
+
+# from: Geany
+#: src/prefs_toolbar.c:925 src/toolbar.c:282
+msgid "Separator"
+msgstr "Separador"
+
+# from: GTK 3
+#: src/prefs_toolbar.c:962 src/prefs_toolbar.c:1338
+msgid "Icon"
+msgstr "Icona"
+
+# from: Gnumeric
+#: src/prefs_toolbar.c:1216 src/prefs_toolbar.c:1230 src/prefs_toolbar.c:1244
+msgid "Toolbars"
+msgstr "Barras de ferramentas"
+
+# from: AbiWord
+#: src/prefs_wrapping.c:153
+msgid "Wrapping"
+msgstr "Axuste de liña"
+
+# from: Gnumeric
+#: src/printing.c:435
+msgid "Print preview"
+msgstr "Vista previa da impresión"
+
+# from: LibreOffice
+#: src/printing.c:479
+msgid "First page"
+msgstr "Primeira páxina"
+
+# from: LibreOffice
+#: src/printing.c:489
+msgid "Last page"
+msgstr "Última páxina"
+
+# from: GNOME Settings
+#: src/printing.c:499
+msgid "Zoom in"
+msgstr "Ampliar"
+
+# from: GNOME Settings
+#: src/printing.c:501
+msgid "Zoom out"
+msgstr "Afastar"
+
+# from: Gnumeric
+#: src/quote_fmt.c:85
+msgid "tab"
+msgstr "lapela"
+
+# from: GNOME Settings
+#: src/send_message.c:360
+msgid "Connecting"
+msgstr "Conectando"
+
+# from: Gnumeric
+#: src/summary_search.c:447
+msgid "Condition:"
+msgstr "Condición:"
+
+# from: Geany
+#: src/summaryview.c:2884
+msgctxt "Column Header"
+msgid "_Mark"
+msgstr "Marcar"
+
+# from: Gnumeric
+#: src/summaryview.c:5029
+msgid "_Append"
+msgstr "Engadir"
+
+# from: AbiWord
+#: src/summaryview.c:5029
+msgid "_Overwrite"
+msgstr "Sobrescribir"
+
+# from: Xfce xfce4-panel
+#: src/summaryview.c:5822
+msgid "Filtering"
+msgstr "Filtrado"
+
+# from: GNOME Settings
+#: src/summaryview.c:6574
+msgid "Encrypted"
+msgstr "Cifrado"
+
+# from: GTK 3
+#: src/textview.c:2715
+msgid "Zoom _In"
+msgstr "Ampliar"
+
+# from: GTK 3
+#: src/textview.c:2724
+msgid "Zoom _Out"
+msgstr "Reducir"
+
+# from: GTK 3
+#: src/textview.c:3103
+msgid "Co_py URL"
+msgstr "Copiar URL"
+
+# from: GTK 3
+#: src/toolbar.c:256 src/toolbar.c:524
+msgid "Print"
+msgstr "Imprimir"
+
+# from: LibreOffice
+#: src/toolbar.c:275 src/toolbar.c:543 src/toolbar.c:2573
+msgid "Sign"
+msgstr "Asinar"
+
+# from: Xfce libxfce4ui
+#: src/toolbar.c:281 src/toolbar.c:2348
+msgid "Close window"
+msgstr "Pechar a xanela"
+
+# from: GTK 3
+#: src/toolbar.c:449 src/toolbar.c:505
+msgctxt "Toolbar"
+msgid "Trash"
+msgstr "Lixo"
+
+# from: LibreOffice
+#: src/toolbar.c:495
+msgid "Get"
+msgstr "Obter"
+
+# from: Gnumeric
+#: src/toolbar.c:501
+msgid "All"
+msgstr "Todo"
+
+# from: Gnumeric
+#: src/toolbar.c:502
+msgid "List"
+msgstr "Lista"
+
+# from: GTK 3
+#: src/toolbar.c:510
+msgid "Next"
+msgstr "Seguinte"
+
+# from: KDE KIO
+#: src/toolbar.c:520
+msgid "Read"
+msgstr "Lectura"
+
+# from: KDE Dolphin
+#: src/toolbar.c:526
+msgid "Folders"
+msgstr "Cartafoles"
+
+# from: GTK 3
+#: src/toolbar.c:536
+msgid "Edit"
+msgstr "Editar"
+
+# from: GTK 3
+#: src/toolbar.c:546 src/toolbar.c:547
+msgid "Stop"
+msgstr "Deter"
+
+# from: GTK 3
+#: src/uri_opener.c:70
+msgid "C_opy URL"
+msgstr "Copiar URL"
+
+# from: GTK 3
+#: src/uri_opener.c:243
+msgid "Select All"
+msgstr "Seleccionar todo"
+
+# from: Ubuntu Ubiquity
+#: src/wizard.c:968
+msgid "Your name:"
+msgstr "O seu nome:"
+
+# from: Gnumeric
+#: src/wizard.c:1201 src/wizard.c:1646
+msgid "File:"
+msgstr "Ficheiro:"

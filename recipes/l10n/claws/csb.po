@@ -1,0 +1,771 @@
+# claws in csb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: csb\n"
+
+# from: KDE Frameworks
+#: src/account.c:780 src/addressbook.c:1153 src/foldersel.c:347
+#: src/plugins/managesieve/sieve_manager.c:754
+msgid "_New"
+msgstr "Nowi"
+
+# from: KDE Frameworks
+#: src/account.c:788 src/addrduplicates.c:391 src/addressbook.c:399
+#: src/addressbook.c:429 src/addressbook.c:454 src/addressbook.c:471
+#: src/addressbook.c:1147 src/compose.c:615 src/gtk/quicksearch.c:941
+#: src/mainwindow.c:517 src/messageview.c:213
+#: src/plugins/fancy/fancy_prefs.c:290
+#: src/plugins/managesieve/sieve_editor.c:82
+#: src/plugins/managesieve/sieve_manager.c:760 src/prefs_account.c:2039
+#: src/prefs_account.c:2546 src/prefs_message.c:151 src/prefs_summaries.c:427
+#: src/prefs_summaries.c:521
+msgid "_Edit"
+msgstr "Edicëjô"
+
+# from: KDE KIO
+#: src/account.c:796 src/addrcustomattr.c:162 src/addrcustomattr.c:188
+#: src/addrcustomattr.c:493 src/addrduplicates.c:395 src/addrduplicates.c:791
+#: src/addressbook.c:1476 src/addressbook.c:1484 src/addressbook.c:2962
+#: src/addressbook.c:2990 src/addressbook.c:2997 src/editaddress.c:1325
+#: src/editaddress.c:1553 src/editaddress_other_attributes_ldap.c:431
+#: src/edittags.c:234 src/edittags.c:270 src/edittags.c:584 src/mh_gtk.c:207
+#: src/plugins/managesieve/sieve_manager.c:766 src/prefs_actions.c:724
+#: src/prefs_actions.c:746 src/prefs_customheader.c:255
+#: src/prefs_filtering.c:472 src/prefs_filtering.c:1196
+#: src/prefs_filtering.c:1216 src/prefs_template.c:315 src/prefs_template.c:898
+#: src/prefs_template.c:911 src/prefs_toolbar.c:1010 src/ssl_manager.c:209
+#: src/ssl_manager.c:451
+msgid "D_elete"
+msgstr "Rëmôj"
+
+# from: KDE Frameworks
+#: src/account.c:804 src/addressbook.c:426 src/addressbook.c:462
+#: src/addressbook.c:478 src/compose.c:644 src/mainwindow.c:551
+#: src/messageview.c:229 src/plugins/managesieve/sieve_editor.c:96
+msgid "_Copy"
+msgstr "Kòpérëjë"
+
+# from: KDE Frameworks
+#: src/account.c:820 src/editaddress.c:1323 src/gtk/foldersort.c:312
+#: src/prefs_actions.c:393 src/prefs_customheader.c:282
+#: src/prefs_display_header.c:384 src/prefs_filtering_action.c:615
+#: src/prefs_filtering.c:530 src/prefs_folder_column.c:312
+#: src/prefs_matcher.c:826 src/prefs_summary_column.c:326
+#: src/prefs_summary_open.c:288 src/prefs_template.c:365
+#: src/prefs_toolbar.c:1054
+msgid "_Up"
+msgstr "W górã"
+
+# from: KDE Frameworks
+#: src/account.c:840 src/action.c:1409 src/addrduplicates.c:399
+#: src/addrduplicates.c:841 src/addressadd.c:599 src/addressbook.c:420
+#: src/addressbook.c:1430 src/addressbook.c:3265 src/addressbook.c:3317
+#: src/addressbook.c:4186 src/addressbook.c:4191 src/addressbook.c:4307
+#: src/addrindex.c:1837 src/alertpanel.c:139 src/alertpanel.c:203
+#: src/browseldap.c:301 src/compose.c:636 src/compose.c:10989
+#: src/edittags.c:589 src/exphtmldlg.c:193 src/exphtmldlg.c:295
+#: src/expldifdlg.c:323 src/gtk/about.c:931 src/gtk/icon_legend.c:184
+#: src/gtk/pluginwindow.c:391 src/gtk/prefswindow.c:512
+#: src/gtk/sslcertwindow.c:374 src/importldif.c:438 src/inc.c:844
+#: src/message_search.c:238 src/message_search.c:320 src/messageview.c:226
+#: src/mimeview.c:1873 src/mimeview.c:1890
+#: src/plugins/managesieve/sieve_editor.c:88
+#: src/plugins/managesieve/sieve_editor.c:632
+#: src/plugins/managesieve/sieve_manager.c:786
+#: src/plugins/pdf_viewer/poppler_viewer.c:1234
+#: src/plugins/pgpcore/sgpgme.c:1000 src/prefs_actions.c:915
+#: src/prefs_actions.c:920 src/prefs_actions.c:946 src/prefs_actions.c:1314
+#: src/prefs_filtering.c:1469 src/prefs_filtering.c:1493
+#: src/prefs_filtering.c:1516 src/prefs_matcher.c:2167 src/prefs_template.c:566
+#: src/prefs_template.c:591 src/prefs_template.c:596 src/prefs_themes.c:696
+#: src/ssl_manager.c:218 src/summary_search.c:495 src/summary_search.c:785
+msgid "_Close"
+msgstr "Zamkni"
+
+# from: KDE Dolphin
+#: src/account.c:1141 src/addrcustomattr.c:162 src/addrcustomattr.c:188
+#: src/addrcustomattr.c:496 src/addrduplicates.c:147 src/addrduplicates.c:791
+#: src/addressadd.c:299 src/addressbook.c:1476 src/addressbook.c:1484
+#: src/addressbook.c:2962 src/addressbook.c:2975 src/addressbook.c:2989
+#: src/addressbook.c:2996 src/addressbook_foldersel.c:210 src/addrgather.c:554
+#: src/compose.c:3712 src/compose.c:3844 src/compose.c:5152 src/compose.c:5189
+#: src/compose.c:5226 src/compose.c:5269 src/compose.c:5833 src/compose.c:6131
+#: src/compose.c:9563 src/compose.c:10768 src/compose.c:10773
+#: src/compose.c:10847 src/compose.c:11884 src/compose.c:12401
+#: src/editaddress.c:172 src/editaddress.c:815 src/editbook.c:196
+#: src/editgroup.c:405 src/editjpilot.c:305 src/editldap_basedn.c:238
+#: src/editldap.c:362 src/edittags.c:234 src/edittags.c:270 src/editvcard.c:203
+#: src/exphtmldlg.c:608 src/exphtmldlg.c:683 src/expldifdlg.c:673
+#: src/expldifdlg.c:749 src/export.c:174 src/foldersel.c:349
+#: src/folderview.c:2505 src/folderview.c:2563 src/grouplistdialog.c:241
+#: src/gtk/foldersort.c:244 src/gtk/gtkaspell.c:1504 src/gtk/inputdialog.c:376
+#: src/gtk/prefswindow.c:507 src/gtk/progressdialog.c:93 src/imap.c:1243
+#: src/imap_gtk.c:369 src/imap_gtk.c:519 src/imap_gtk.c:579 src/import.c:177
+#: src/importldif.c:925 src/importldif.c:991 src/importmutt.c:250
+#: src/importpine.c:249 src/inc.c:893 src/main.c:2197 src/mainwindow.c:3998
+#: src/mbox.c:549 src/messageview.c:2080 src/messageview.c:2091
+#: src/mh_gtk.c:207 src/mh_gtk.c:376 src/mimeview.c:1857 src/mimeview.c:2298
+#: src/news.c:407 src/news_gtk.c:252 src/password_gtk.c:215
+#: src/plugins/archive/archiver_gtk.c:117
+#: src/plugins/archive/archiver_gtk.c:575
+#: src/plugins/archive/archiver_gtk.c:622
+#: src/plugins/archive/archiver_gtk.c:945
+#: src/plugins/archive/archiver_gtk.c:1042
+#: src/plugins/att_remover/att_remover.c:383
+#: src/plugins/att_remover/att_remover.c:425
+#: src/plugins/attachwarner/attachwarner.c:218
+#: src/plugins/clamd/clamav_plugin_gtk.c:92
+#: src/plugins/keyword_warner/keyword_warner.c:196
+#: src/plugins/mailmbox/plugin_gtk.c:302 src/plugins/mailmbox/plugin_gtk.c:336
+#: src/plugins/managesieve/sieve_editor.c:336
+#: src/plugins/managesieve/sieve_editor.c:435
+#: src/plugins/managesieve/sieve_editor.c:632
+#: src/plugins/managesieve/sieve_manager.c:330
+#: src/plugins/notification/notification_foldercheck.c:585
+#: src/plugins/notification/notification_trayicon.c:550
+#: src/plugins/pgpcore/passphrase.c:122 src/plugins/pgpcore/select-keys.c:500
+#: src/plugins/rssyl/rssyl_cb_menu.c:189 src/plugins/rssyl/rssyl_cb_menu.c:356
+#: src/plugins/rssyl/rssyl_feed_props.c:477
+#: src/plugins/rssyl/rssyl_subscribe_gtk.c:46
+#: src/plugins/vcalendar/vcalendar.c:122 src/plugins/vcalendar/vcalendar.c:1063
+#: src/plugins/vcalendar/vcal_folder.c:2028
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:933 src/prefs_actions.c:219
+#: src/prefs_actions.c:724 src/prefs_actions.c:746 src/prefs_customheader.c:176
+#: src/prefs_customheader.c:695 src/prefs_display_header.c:245
+#: src/prefs_filtering_action.c:392 src/prefs_filtering.c:351
+#: src/prefs_filtering.c:1196 src/prefs_filtering.c:1216
+#: src/prefs_folder_column.c:341 src/prefs_folder_item.c:1811
+#: src/prefs_matcher.c:572 src/prefs_summaries.c:321
+#: src/prefs_summary_column.c:355 src/prefs_summary_open.c:180
+#: src/prefs_template.c:398 src/prefs_template.c:898 src/prefs_template.c:911
+#: src/prefs_themes.c:577 src/send_message.c:300 src/ssl_manager.c:451
+#: src/summaryview.c:1334 src/summaryview.c:4561 src/summaryview.c:5030
+#: src/summaryview.c:5086 src/summaryview.c:5825 src/textview.c:3114
+#: src/toolbar.c:3107 src/wizard.c:1833
+msgid "_Cancel"
+msgstr "Anulëjë"
+
+# from: KDE KIO
+#: src/account.c:1141 src/addrcustomattr.c:218 src/addressbook.c:430
+#: src/addressbook.c:455 src/addressbook.c:472 src/addressbook.c:1150
+#: src/edittags.c:297 src/imap_gtk.c:369
+#: src/plugins/archive/archiver_gtk.c:1309
+#: src/plugins/att_remover/att_remover.c:425
+#: src/plugins/mailmbox/plugin_gtk.c:336
+#: src/plugins/managesieve/sieve_manager.c:330
+#: src/plugins/rssyl/rssyl_cb_menu.c:189
+#: src/plugins/vcalendar/vcal_folder.c:2028 src/prefs_actions.c:1105
+#: src/prefs_customheader.c:695 src/prefs_display_header.c:327
+#: src/prefs_filtering.c:1689 src/prefs_template.c:1104 src/summaryview.c:4561
+msgid "_Delete"
+msgstr "Rëmôj"
+
+# from: Firefox
+#: src/account.c:1614
+msgctxt "Accounts List Get Column Name"
+msgid "G"
+msgstr "B"
+
+# from: Firefox
+#: src/account.c:1627 src/addrduplicates.c:470 src/addressadd.c:220
+#: src/addressbook.c:126 src/compose.c:7511 src/editaddress.c:1478
+#: src/editaddress.c:1500 src/editaddress.c:1519
+#: src/editaddress_other_attributes_ldap.c:369
+#: src/editaddress_other_attributes_ldap.c:389 src/editbook.c:168
+#: src/editgroup.c:286 src/editjpilot.c:255 src/editldap.c:426
+#: src/editvcard.c:171 src/importmutt.c:221 src/importpine.c:220
+#: src/mimeview.c:311 src/plugins/managesieve/sieve_manager.c:470
+#: src/plugins/pdf_viewer/poppler_viewer.c:1866
+#: src/plugins/pgpcore/select-keys.c:466 src/prefs_filtering.c:384
+#: src/prefs_filtering.c:1861 src/prefs_summaries.c:544 src/prefs_template.c:77
+#: src/prefs_themes.c:1071
+msgid "Name"
+msgstr "Miono"
+
+# from: KDE Dolphin
+#: src/action.c:1407 src/message_search.c:244 src/summary_search.c:501
+msgid "_Stop"
+msgstr "Stop"
+
+# from: KDE Frameworks
+#: src/addressbook.c:400 src/compose.c:620 src/mainwindow.c:520
+#: src/messageview.c:216
+msgid "_Tools"
+msgstr "Nôrzãdza"
+
+# from: KDE Frameworks
+#: src/addressbook.c:419 src/compose.c:632 src/editaddress.c:1326
+#: src/editaddress.c:1556 src/editaddress_other_attributes_ldap.c:434
+#: src/plugins/managesieve/sieve_editor.c:85
+#: src/plugins/managesieve/sieve_editor.c:435
+#: src/plugins/managesieve/sieve_editor.c:634 src/wizard.c:1832
+msgid "_Save"
+msgstr "Zapiszë"
+
+# from: KDE Frameworks
+#: src/addressbook.c:425 src/addressbook.c:461 src/addressbook.c:477
+msgid "C_ut"
+msgstr "Wëtni"
+
+# from: KDE Frameworks
+#: src/addressbook.c:427 src/addressbook.c:463 src/addressbook.c:479
+#: src/compose.c:645 src/plugins/managesieve/sieve_editor.c:97
+msgid "_Paste"
+msgstr "Wlepi"
+
+# from: KDE KIO
+#: src/addressbook.c:497 src/crash.c:460 src/crash.c:479 src/importldif.c:114
+#: src/plugins/pgpcore/select-keys.c:249 src/plugins/pgpcore/sgpgme.c:330
+#: src/plugins/pgpcore/sgpgme.c:358 src/plugins/vcalendar/day-view.c:405
+#: src/plugins/vcalendar/month-view.c:423 src/prefs_themes.c:896
+#: src/prefs_themes.c:928 src/prefs_themes.c:929
+msgid "Unknown"
+msgstr "NIeznóny"
+
+# from: KDE KIO
+#: src/addressbook.c:2961 src/addressbook.c:2989 src/addressbook.c:2996
+#: src/plugins/archive/archiver_prefs.c:430 src/prefs_filtering_action.c:171
+#: src/toolbar.c:506
+msgid "Delete"
+msgstr "Rëmôj"
+
+# from: Firefox
+#: src/addrgather.c:585 src/exphtmldlg.c:640 src/expldifdlg.c:705
+#: src/importldif.c:967
+msgid "Finish"
+msgstr "Zakùńczë"
+
+# from: Ubuntu Ubiquity
+#: src/compose.c:602
+msgid "_Add..."
+msgstr "Dodôj..."
+
+# from: KDE KIO
+#: src/compose.c:619 src/compose.c:686
+msgid "_Options"
+msgstr "Òptacëje"
+
+# from: KDE Frameworks
+#: src/compose.c:621 src/mainwindow.c:522 src/messageview.c:217
+msgid "_Help"
+msgstr "Pòmòc"
+
+# from: KDE Frameworks
+#: src/compose.c:639 src/plugins/managesieve/sieve_editor.c:91
+msgid "_Undo"
+msgstr "Copni"
+
+# from: KDE Frameworks
+#: src/compose.c:640 src/plugins/managesieve/sieve_editor.c:92
+msgid "_Redo"
+msgstr "Doprowôdzë nazôd"
+
+# from: KDE Frameworks
+#: src/compose.c:643 src/plugins/managesieve/sieve_editor.c:95
+msgid "Cu_t"
+msgstr "Wëtni"
+
+# from: KDE KIO
+#: src/compose.c:718 src/mainwindow.c:766 src/messageview.c:339
+msgid "Actio_ns"
+msgstr "Dzejania"
+
+# from: KDE KIO
+#: src/compose.c:6131
+msgid "C_ontinue"
+msgstr "Biéj dali"
+
+# from: Ubuntu Ubiquity
+#: src/compose.c:7505 src/mimeview.c:310
+#: src/plugins/att_remover/att_remover.c:302
+#: src/plugins/pgpcore/select-keys.c:454 src/prefs_matcher.c:640
+#: src/prefs_summaries.c:700 src/prefs_summary_column.c:84
+#: src/summaryview.c:468
+msgid "Size"
+msgstr "Miara"
+
+# from: KDE Frameworks
+#: src/compose.c:8780 src/plugins/archive/archiver_gtk.c:1176
+msgid "_None"
+msgstr "Felëjë"
+
+# from: KDE Dolphin
+#: src/compose.c:9489
+msgid "Properties"
+msgstr "Swòjizna"
+
+# from: KDE KIO
+#: src/compose.c:10847 src/prefs_actions.c:328 src/prefs_filtering_action.c:585
+#: src/prefs_filtering.c:463 src/prefs_matcher.c:796 src/prefs_template.c:306
+#: src/prefs_toolbar.c:1004
+msgid "_Replace"
+msgstr "Zastãpi"
+
+# from: KDE Frameworks
+#: src/crash.c:255 src/expldifdlg.c:202 src/printing.c:507 src/toolbar.c:549
+#: src/uri_opener.c:224
+msgid "Close"
+msgstr "Zamkni"
+
+# from: KDE Frameworks
+#: src/editbook.c:181 src/editjpilot.c:268 src/editvcard.c:184
+#: src/importmutt.c:231 src/importpine.c:230 src/prefs_account.c:2508
+msgid "File"
+msgstr "Lopk"
+
+# from: KDE Frameworks
+#: src/exphtmldlg.c:448 src/gtk/colorlabel.c:369 src/gtk/colorlabel.c:495
+#: src/gtk/gtkaspell.c:1560 src/gtk/gtkaspell.c:2195 src/gtk/menu.c:126
+#: src/mainwindow.c:1176 src/plugins/archive/archiver_prefs.c:312
+#: src/plugins/libravatar/libravatar_prefs.c:319 src/prefs_account.c:1143
+#: src/prefs_toolbar.c:770 src/prefs_toolbar.c:1420 src/summaryview.c:6268
+msgid "None"
+msgstr "Felëjë"
+
+# from: KDE Frameworks
+#: src/exphtmldlg.c:449 src/prefs_folder_item.c:531
+#: src/prefs_folder_item.c:1239 src/prefs_folder_item.c:1270
+#: src/prefs_other.c:323 src/prefs_other.c:436
+msgid "Default"
+msgstr "Domëszlné"
+
+# from: Firefox
+#: src/exphtmldlg.c:607 src/expldifdlg.c:672 src/importldif.c:924
+#: src/message_search.c:233 src/summary_search.c:490 src/wizard.c:1831
+msgid "_Next"
+msgstr "Wprzódk"
+
+# from: KDE Dolphin
+#: src/folder.c:1604 src/prefs_folder_item.c:327
+msgid "Trash"
+msgstr "Kòsz"
+
+# from: KDE Frameworks
+#: src/folderview.c:407 src/folderview.c:454
+#: src/plugins/notification/notification_lcdproc.c:141
+#: src/prefs_folder_column.c:78 src/prefs_matcher.c:401 src/summaryview.c:6536
+msgid "New"
+msgstr "Nowi"
+
+# from: Ubuntu Ubiquity
+#: src/grouplistdialog.c:217 src/plugins/att_remover/att_remover.c:301
+msgid "Type"
+msgstr "Ôrt"
+
+# from: Ubuntu Ubiquity
+#: src/grouplistdialog.c:361 src/plugins/att_remover/att_remover.c:299
+#: src/plugins/vcalendar/vcal_manager.c:114
+#: src/plugins/vcalendar/vcal_manager.c:148
+msgid "unknown"
+msgstr "nieznóny"
+
+# from: KDE Dolphin
+#: src/gtk/about.c:348
+msgid "Icons"
+msgstr "Ikònë"
+
+# from: Firefox
+#: src/gtk/pluginwindow.c:303 src/plugins/acpi_notifier/acpi_notifier.c:775
+#: src/plugins/address_keeper/address_keeper_prefs.c:280
+#: src/plugins/archive/archiver_prefs.c:105
+#: src/plugins/attachwarner/attachwarner_prefs.c:234
+#: src/plugins/bogofilter/bogofilter_gtk.c:482
+#: src/plugins/bsfilter/bsfilter_gtk.c:399
+#: src/plugins/clamd/clamav_plugin_gtk.c:537
+#: src/plugins/fancy/fancy_prefs.c:105
+#: src/plugins/fetchinfo/fetchinfo_plugin_gtk.c:181
+#: src/plugins/keyword_warner/keyword_warner_prefs.c:234
+#: src/plugins/libravatar/libravatar_prefs.c:567
+#: src/plugins/litehtml_viewer/lh_prefs.c:73
+#: src/plugins/managesieve/sieve_prefs.c:423
+#: src/plugins/notification/notification_prefs.c:420
+#: src/plugins/notification/notification_prefs.c:436
+#: src/plugins/notification/notification_prefs.c:455
+#: src/plugins/notification/notification_prefs.c:473
+#: src/plugins/notification/notification_prefs.c:491
+#: src/plugins/notification/notification_prefs.c:509
+#: src/plugins/notification/notification_prefs.c:527
+#: src/plugins/notification/notification_prefs.c:545
+#: src/plugins/notification/notification_prefs.c:563
+#: src/plugins/pgpcore/prefs_gpg.c:687 src/plugins/pgpcore/prefs_gpg.c:707
+#: src/plugins/rssyl/rssyl_prefs.c:66
+#: src/plugins/spam_report/spam_report_prefs.c:82
+#: src/plugins/spamassassin/spamassassin_gtk.c:665
+#: src/plugins/vcalendar/vcal_prefs.c:775 src/prefs_toolbar.c:924
+msgid "Plugins"
+msgstr "Dodôwczi"
+
+# from: KDE Frameworks
+#: src/gtk/pluginwindow.c:353 src/prefs_summaries.c:271
+msgid "Description"
+msgstr "Òpisënk"
+
+# from: KDE Frameworks
+#: src/gtk/quicksearch.c:932 src/gtk/quicksearch.c:997
+#: src/gtk/quicksearch.c:1026 src/plugins/libravatar/libravatar_prefs.c:256
+#: src/prefs_actions.c:344 src/prefs_filtering.c:479 src/prefs_template.c:323
+#: src/summary_search.c:317
+msgid "C_lear"
+msgstr "Wëczëszczë"
+
+# from: KDE KIO
+#: src/gtk/quicksearch.c:951 src/gtk/quicksearch.c:995
+#: src/gtk/quicksearch.c:1024 src/prefs_actions.c:352
+#: src/prefs_filtering_action.c:562 src/prefs_matcher.c:774
+#: src/prefs_summaries.c:561 src/prefs_template.c:331 src/quote_fmt.c:526
+#: src/ssl_manager.c:214
+msgid "_Information"
+msgstr "Wëdowiédzô"
+
+# from: KDE Frameworks
+#: src/gtk/quicksearch.c:996 src/gtk/quicksearch.c:1025
+#: src/gtk/quicksearch.c:1031
+msgid "E_dit"
+msgstr "Edicëjô"
+
+# from: KDE KIO
+#: src/gtk/sslcertwindow.c:220 src/gtk/sslcertwindow.c:259
+msgid "Location: "
+msgstr "Lokalizacëjô:"
+
+# from: Firefox
+#: src/importldif.c:702
+msgid "R"
+msgstr "p"
+
+# from: Firefox
+#: src/importldif.c:707 src/summaryview.c:462
+msgid "S"
+msgstr "W"
+
+# from: KDE Frameworks
+#: src/mainwindow.c:516 src/messageview.c:212
+msgid "_File"
+msgstr "Lopk"
+
+# from: KDE Frameworks
+#: src/mainwindow.c:518 src/messageview.c:214 src/summaryview.c:443
+msgid "_View"
+msgstr "Wëzdrzatk"
+
+# from: Firefox
+#: src/mainwindow.c:544 src/messageview.c:224
+msgid "_Print..."
+msgstr "Drëkùjë…"
+
+# from: Firefox
+#: src/mainwindow.c:572
+msgid "_Sort"
+msgstr "Zortëjë"
+
+# from: Firefox
+#: src/mainwindow.c:641 src/messageview.c:293 src/toolbar.c:503
+msgid "Open"
+msgstr "Òtemkni"
+
+# from: KDE Frameworks
+#: src/mainwindow.c:674 src/messageview.c:311 src/summaryview.c:433
+#: src/toolbar.c:2490
+msgid "_Forward"
+msgstr "W przódk"
+
+# from: KDE Frameworks
+#: src/mainwindow.c:681
+msgid "Help"
+msgstr "Pòmòc"
+
+# from: Firefox
+#: src/mainwindow.c:726 src/summaryview.c:438
+msgid "Ta_gs"
+msgstr "Znakòwniczi"
+
+# from: KDE Dolphin
+#: src/mainwindow.c:879 src/prefs_summaries.c:721
+msgid "Ascending"
+msgstr "Roscąco"
+
+# from: KDE KIO
+#: src/mainwindow.c:880 src/prefs_summaries.c:722
+msgid "Descending"
+msgstr "Malijąco"
+
+# from: KDE Frameworks
+#: src/mainwindow.c:3998
+msgid "_Quit"
+msgstr "Zakùńczë"
+
+# from: Firefox
+#: src/mimeview.c:227 src/prefs_actions.c:1314
+msgid "_Open"
+msgstr "Òtemkni"
+
+# from: KDE Frameworks
+#: src/mimeview.c:231 src/prefs_filtering_action.c:170
+msgid "Copy"
+msgstr "Kòpérëjë"
+
+# from: KDE Dolphin
+#: src/plugins/archive/archiver_gtk.c:1094
+#: src/plugins/archive/archiver_prefs.c:224
+#: src/plugins/pgpcore/select-keys.c:496
+msgid "_Select"
+msgstr "Wëbierzë"
+
+# from: KDE KIO
+#: src/plugins/archive/archiver_gtk.c:1301
+msgid "R_ename"
+msgstr "Zmieni miono"
+
+# from: KDE KIO
+#: src/plugins/archive/archiver_prefs.c:424
+msgid "Rename"
+msgstr "Zmieni miono"
+
+# from: Firefox
+#: src/plugins/fancy/fancy_viewer.c:931
+msgid "Copy Image"
+msgstr "Kòpérëjë òbrôzk"
+
+# from: Firefox
+#: src/plugins/litehtml_viewer/lh_widget.cpp:91
+msgid "Open Link"
+msgstr "Òtemkni lënk"
+
+# from: KDE Frameworks
+#: src/plugins/managesieve/sieve_editor.c:81 src/summaryview.c:5825
+msgid "_Filter"
+msgstr "Filter"
+
+# from: KDE Frameworks
+#: src/plugins/managesieve/sieve_editor.c:87
+msgid "Re_vert"
+msgstr "Doprowôdzë nazôd"
+
+# from: KDE Frameworks
+#: src/plugins/managesieve/sieve_editor.c:336
+msgid "_Revert"
+msgstr "Doprowôdzë nazôd"
+
+# from: Ubuntu Ubiquity
+#: src/plugins/managesieve/sieve_manager.c:631
+msgid "Connecting..."
+msgstr "Sparłãczenié..."
+
+# from: KDE KIO
+#: src/plugins/managesieve/sieve_manager.c:772
+msgid "_Rename"
+msgstr "Zmieni miono"
+
+# from: Ubuntu Ubiquity
+#: src/plugins/managesieve/sieve_prefs.c:246
+#: src/plugins/rssyl/rssyl_feed_props.c:378
+#: src/plugins/vcalendar/vcal_prefs.c:400
+#: src/plugins/vcalendar/vcal_prefs.c:519 src/prefs_account.c:1469
+#: src/prefs_account.c:2122 src/prefs_account.c:3063 src/prefs_account.c:3091
+#: src/prefs_account.c:3286 src/prefs_proxy.c:134
+msgid "Password"
+msgstr "Parola"
+
+# from: Firefox
+#: src/plugins/notification/notification_prefs.c:1263
+msgid "Done"
+msgstr "Parôt"
+
+# from: Firefox
+#: src/plugins/notification/notification_trayicon.c:132
+msgid "_Work Offline"
+msgstr "Robi offline"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1979
+msgid "First Page"
+msgstr "Pierszô starna"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1982
+msgid "Previous Page"
+msgstr "Pòprzédnô starna"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1985
+msgid "Next Page"
+msgstr "Zôstnô starna"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1988
+msgid "Last Page"
+msgstr "Slédnô starna"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1991
+msgid "Zoom In"
+msgstr "Zwikszë"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1993
+msgid "Zoom Out"
+msgstr "Zmiészë"
+
+# from: KDE KIO
+#: src/plugins/spam_report/spam_report_prefs.c:171 src/wizard.c:1580
+msgid "Username:"
+msgstr "Miono brëkòwnika:"
+
+# from: Ubuntu Ubiquity
+#: src/plugins/spam_report/spam_report_prefs.c:182 src/wizard.c:1227
+#: src/wizard.c:1595 src/wizard.c:1669
+msgid "Password:"
+msgstr "Parola:"
+
+# from: KDE KIO
+#: src/plugins/vcalendar/vcalendar.c:1244
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1622
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1632
+msgid "Location:"
+msgstr "Lokalizacëjô:"
+
+# from: KDE Dolphin
+#: src/plugins/vcalendar/vcal_manager.c:586
+msgid "Today"
+msgstr "Dzysô"
+
+# from: Ubuntu Ubiquity
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:338
+msgid "Add..."
+msgstr "Dodôj..."
+
+# from: KDE Dolphin
+#: src/prefs_account.c:1328 src/wizard.c:1541
+msgid "Cancel"
+msgstr "Anulëjë"
+
+# from: KDE Dolphin
+#: src/prefs_account.c:1657 src/prefs_account.c:2287
+msgid "Select"
+msgstr "Wëbierzë"
+
+# from: KDE Frameworks
+#: src/prefs_account.c:2738 src/prefs_filtering_action.c:183
+#: src/prefs_folder_item.c:1647 src/prefs_quote.c:149 src/toolbar.c:504
+msgid "Forward"
+msgstr "W przódk"
+
+# from: KDE Frameworks
+#: src/prefs_actions.c:383 src/prefs_filtering.c:510 src/prefs_template.c:355
+msgid "_Top"
+msgstr "Góra"
+
+# from: KDE Frameworks
+#: src/prefs_actions.c:411 src/prefs_filtering.c:558 src/prefs_template.c:383
+msgid "_Bottom"
+msgstr "Dół"
+
+# from: KDE KIO
+#: src/prefs_actions.c:1019 src/prefs_themes.c:1170
+msgid "Actions"
+msgstr "Dzejania"
+
+# from: KDE Frameworks
+#: src/prefs_filtering_action.c:169
+msgid "Move"
+msgstr "Przeniesë"
+
+# from: Firefox
+#: src/prefs_filtering_action.c:188 src/prefs_filtering_action.c:189
+#: src/prefs_filtering_action.c:190 src/prefs_matcher.c:643
+#: src/prefs_summary_column.c:88 src/summaryview.c:472
+msgid "Tags"
+msgstr "Znakòwniczi"
+
+# from: KDE Frameworks
+#: src/prefs_filtering_action.c:430 src/prefs_filtering.c:423
+msgid "Action"
+msgstr "Dzejanié"
+
+# from: KDE KIO
+#: src/prefs_filtering_action.c:1389
+msgid "Destination"
+msgstr "Przeznaczenié"
+
+# from: Firefox
+#: src/prefs_filtering.c:1849
+msgid "Enable"
+msgstr "Włączë"
+
+# from: Firefox
+#: src/prefs_folder_item.c:1924
+msgid "General"
+msgstr "Òglowé"
+
+# from: KDE Dolphin
+#: src/prefs_fonts.c:127
+msgid "Small"
+msgstr "Môłi"
+
+# from: KDE Dolphin
+#: src/prefs_logging.c:227
+msgid "Medium"
+msgstr "Strzédny"
+
+# from: KDE KIO
+#: src/prefs_themes.c:1062
+msgid "Information"
+msgstr "Wëdowiédzô"
+
+# from: KDE Dolphin
+#: src/prefs_themes.c:1121
+msgid "Preview"
+msgstr "Pòdzérk"
+
+# from: Firefox
+#: src/prefs_toolbar.c:1216 src/prefs_toolbar.c:1230 src/prefs_toolbar.c:1244
+msgid "Toolbars"
+msgstr "Lëstew nôrzãdłów"
+
+# from: KDE Frameworks
+#: src/textview.c:2715
+msgid "Zoom _In"
+msgstr "Zwikszë"
+
+# from: KDE Frameworks
+#: src/textview.c:2724
+msgid "Zoom _Out"
+msgstr "Zmiészë"
+
+# from: KDE Dolphin
+#: src/toolbar.c:449 src/toolbar.c:505
+msgctxt "Toolbar"
+msgid "Trash"
+msgstr "Kòsz"
+
+# from: Firefox
+#: src/toolbar.c:510
+msgid "Next"
+msgstr "Wprzódk"
+
+# from: KDE Dolphin
+#: src/toolbar.c:526
+msgid "Folders"
+msgstr "Katalodżi"
+
+# from: KDE Frameworks
+#: src/toolbar.c:536
+msgid "Edit"
+msgstr "Edicëjô"
+
+# from: KDE Dolphin
+#: src/toolbar.c:546 src/toolbar.c:547
+msgid "Stop"
+msgstr "Stop"
+
+# from: KDE Frameworks
+#: src/uri_opener.c:243
+msgid "Select All"
+msgstr "Zaznaczë wszëtkò"
+
+# from: Ubuntu Ubiquity
+#: src/wizard.c:968
+msgid "Your name:"
+msgstr "Twòjé miono:"

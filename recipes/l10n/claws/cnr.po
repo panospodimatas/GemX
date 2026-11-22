@@ -1,0 +1,1181 @@
+# claws in cnr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cnr\n"
+
+# from: KDE Frameworks
+#: src/account.c:780 src/addressbook.c:1153 src/foldersel.c:347
+#: src/plugins/managesieve/sieve_manager.c:754
+msgid "_New"
+msgstr "Novo"
+
+# from: KDE Frameworks
+#: src/account.c:788 src/addrduplicates.c:391 src/addressbook.c:399
+#: src/addressbook.c:429 src/addressbook.c:454 src/addressbook.c:471
+#: src/addressbook.c:1147 src/compose.c:615 src/gtk/quicksearch.c:941
+#: src/mainwindow.c:517 src/messageview.c:213
+#: src/plugins/fancy/fancy_prefs.c:290
+#: src/plugins/managesieve/sieve_editor.c:82
+#: src/plugins/managesieve/sieve_manager.c:760 src/prefs_account.c:2039
+#: src/prefs_account.c:2546 src/prefs_message.c:151 src/prefs_summaries.c:427
+#: src/prefs_summaries.c:521
+msgid "_Edit"
+msgstr "Uređivanje"
+
+# from: KDE Frameworks
+#: src/account.c:796 src/addrcustomattr.c:162 src/addrcustomattr.c:188
+#: src/addrcustomattr.c:493 src/addrduplicates.c:395 src/addrduplicates.c:791
+#: src/addressbook.c:1476 src/addressbook.c:1484 src/addressbook.c:2962
+#: src/addressbook.c:2990 src/addressbook.c:2997 src/editaddress.c:1325
+#: src/editaddress.c:1553 src/editaddress_other_attributes_ldap.c:431
+#: src/edittags.c:234 src/edittags.c:270 src/edittags.c:584 src/mh_gtk.c:207
+#: src/plugins/managesieve/sieve_manager.c:766 src/prefs_actions.c:724
+#: src/prefs_actions.c:746 src/prefs_customheader.c:255
+#: src/prefs_filtering.c:472 src/prefs_filtering.c:1196
+#: src/prefs_filtering.c:1216 src/prefs_template.c:315 src/prefs_template.c:898
+#: src/prefs_template.c:911 src/prefs_toolbar.c:1010 src/ssl_manager.c:209
+#: src/ssl_manager.c:451
+msgid "D_elete"
+msgstr "Obriši"
+
+# from: KDE Frameworks
+#: src/account.c:804 src/addressbook.c:426 src/addressbook.c:462
+#: src/addressbook.c:478 src/compose.c:644 src/mainwindow.c:551
+#: src/messageview.c:229 src/plugins/managesieve/sieve_editor.c:96
+msgid "_Copy"
+msgstr "Kopiraj"
+
+# from: KDE Frameworks
+#: src/account.c:820 src/editaddress.c:1323 src/gtk/foldersort.c:312
+#: src/prefs_actions.c:393 src/prefs_customheader.c:282
+#: src/prefs_display_header.c:384 src/prefs_filtering_action.c:615
+#: src/prefs_filtering.c:530 src/prefs_folder_column.c:312
+#: src/prefs_matcher.c:826 src/prefs_summary_column.c:326
+#: src/prefs_summary_open.c:288 src/prefs_template.c:365
+#: src/prefs_toolbar.c:1054
+msgid "_Up"
+msgstr "Gore"
+
+# from: KDE Frameworks
+#: src/account.c:840 src/action.c:1409 src/addrduplicates.c:399
+#: src/addrduplicates.c:841 src/addressadd.c:599 src/addressbook.c:420
+#: src/addressbook.c:1430 src/addressbook.c:3265 src/addressbook.c:3317
+#: src/addressbook.c:4186 src/addressbook.c:4191 src/addressbook.c:4307
+#: src/addrindex.c:1837 src/alertpanel.c:139 src/alertpanel.c:203
+#: src/browseldap.c:301 src/compose.c:636 src/compose.c:10989
+#: src/edittags.c:589 src/exphtmldlg.c:193 src/exphtmldlg.c:295
+#: src/expldifdlg.c:323 src/gtk/about.c:931 src/gtk/icon_legend.c:184
+#: src/gtk/pluginwindow.c:391 src/gtk/prefswindow.c:512
+#: src/gtk/sslcertwindow.c:374 src/importldif.c:438 src/inc.c:844
+#: src/message_search.c:238 src/message_search.c:320 src/messageview.c:226
+#: src/mimeview.c:1873 src/mimeview.c:1890
+#: src/plugins/managesieve/sieve_editor.c:88
+#: src/plugins/managesieve/sieve_editor.c:632
+#: src/plugins/managesieve/sieve_manager.c:786
+#: src/plugins/pdf_viewer/poppler_viewer.c:1234
+#: src/plugins/pgpcore/sgpgme.c:1000 src/prefs_actions.c:915
+#: src/prefs_actions.c:920 src/prefs_actions.c:946 src/prefs_actions.c:1314
+#: src/prefs_filtering.c:1469 src/prefs_filtering.c:1493
+#: src/prefs_filtering.c:1516 src/prefs_matcher.c:2167 src/prefs_template.c:566
+#: src/prefs_template.c:591 src/prefs_template.c:596 src/prefs_themes.c:696
+#: src/ssl_manager.c:218 src/summary_search.c:495 src/summary_search.c:785
+msgid "_Close"
+msgstr "Zatvori"
+
+# from: KDE Frameworks
+#: src/account.c:1141 src/addrcustomattr.c:162 src/addrcustomattr.c:188
+#: src/addrcustomattr.c:496 src/addrduplicates.c:147 src/addrduplicates.c:791
+#: src/addressadd.c:299 src/addressbook.c:1476 src/addressbook.c:1484
+#: src/addressbook.c:2962 src/addressbook.c:2975 src/addressbook.c:2989
+#: src/addressbook.c:2996 src/addressbook_foldersel.c:210 src/addrgather.c:554
+#: src/compose.c:3712 src/compose.c:3844 src/compose.c:5152 src/compose.c:5189
+#: src/compose.c:5226 src/compose.c:5269 src/compose.c:5833 src/compose.c:6131
+#: src/compose.c:9563 src/compose.c:10768 src/compose.c:10773
+#: src/compose.c:10847 src/compose.c:11884 src/compose.c:12401
+#: src/editaddress.c:172 src/editaddress.c:815 src/editbook.c:196
+#: src/editgroup.c:405 src/editjpilot.c:305 src/editldap_basedn.c:238
+#: src/editldap.c:362 src/edittags.c:234 src/edittags.c:270 src/editvcard.c:203
+#: src/exphtmldlg.c:608 src/exphtmldlg.c:683 src/expldifdlg.c:673
+#: src/expldifdlg.c:749 src/export.c:174 src/foldersel.c:349
+#: src/folderview.c:2505 src/folderview.c:2563 src/grouplistdialog.c:241
+#: src/gtk/foldersort.c:244 src/gtk/gtkaspell.c:1504 src/gtk/inputdialog.c:376
+#: src/gtk/prefswindow.c:507 src/gtk/progressdialog.c:93 src/imap.c:1243
+#: src/imap_gtk.c:369 src/imap_gtk.c:519 src/imap_gtk.c:579 src/import.c:177
+#: src/importldif.c:925 src/importldif.c:991 src/importmutt.c:250
+#: src/importpine.c:249 src/inc.c:893 src/main.c:2197 src/mainwindow.c:3998
+#: src/mbox.c:549 src/messageview.c:2080 src/messageview.c:2091
+#: src/mh_gtk.c:207 src/mh_gtk.c:376 src/mimeview.c:1857 src/mimeview.c:2298
+#: src/news.c:407 src/news_gtk.c:252 src/password_gtk.c:215
+#: src/plugins/archive/archiver_gtk.c:117
+#: src/plugins/archive/archiver_gtk.c:575
+#: src/plugins/archive/archiver_gtk.c:622
+#: src/plugins/archive/archiver_gtk.c:945
+#: src/plugins/archive/archiver_gtk.c:1042
+#: src/plugins/att_remover/att_remover.c:383
+#: src/plugins/att_remover/att_remover.c:425
+#: src/plugins/attachwarner/attachwarner.c:218
+#: src/plugins/clamd/clamav_plugin_gtk.c:92
+#: src/plugins/keyword_warner/keyword_warner.c:196
+#: src/plugins/mailmbox/plugin_gtk.c:302 src/plugins/mailmbox/plugin_gtk.c:336
+#: src/plugins/managesieve/sieve_editor.c:336
+#: src/plugins/managesieve/sieve_editor.c:435
+#: src/plugins/managesieve/sieve_editor.c:632
+#: src/plugins/managesieve/sieve_manager.c:330
+#: src/plugins/notification/notification_foldercheck.c:585
+#: src/plugins/notification/notification_trayicon.c:550
+#: src/plugins/pgpcore/passphrase.c:122 src/plugins/pgpcore/select-keys.c:500
+#: src/plugins/rssyl/rssyl_cb_menu.c:189 src/plugins/rssyl/rssyl_cb_menu.c:356
+#: src/plugins/rssyl/rssyl_feed_props.c:477
+#: src/plugins/rssyl/rssyl_subscribe_gtk.c:46
+#: src/plugins/vcalendar/vcalendar.c:122 src/plugins/vcalendar/vcalendar.c:1063
+#: src/plugins/vcalendar/vcal_folder.c:2028
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:933 src/prefs_actions.c:219
+#: src/prefs_actions.c:724 src/prefs_actions.c:746 src/prefs_customheader.c:176
+#: src/prefs_customheader.c:695 src/prefs_display_header.c:245
+#: src/prefs_filtering_action.c:392 src/prefs_filtering.c:351
+#: src/prefs_filtering.c:1196 src/prefs_filtering.c:1216
+#: src/prefs_folder_column.c:341 src/prefs_folder_item.c:1811
+#: src/prefs_matcher.c:572 src/prefs_summaries.c:321
+#: src/prefs_summary_column.c:355 src/prefs_summary_open.c:180
+#: src/prefs_template.c:398 src/prefs_template.c:898 src/prefs_template.c:911
+#: src/prefs_themes.c:577 src/send_message.c:300 src/ssl_manager.c:451
+#: src/summaryview.c:1334 src/summaryview.c:4561 src/summaryview.c:5030
+#: src/summaryview.c:5086 src/summaryview.c:5825 src/textview.c:3114
+#: src/toolbar.c:3107 src/wizard.c:1833
+msgid "_Cancel"
+msgstr "Odustani"
+
+# from: KDE Frameworks
+#: src/account.c:1141 src/addrcustomattr.c:218 src/addressbook.c:430
+#: src/addressbook.c:455 src/addressbook.c:472 src/addressbook.c:1150
+#: src/edittags.c:297 src/imap_gtk.c:369
+#: src/plugins/archive/archiver_gtk.c:1309
+#: src/plugins/att_remover/att_remover.c:425
+#: src/plugins/mailmbox/plugin_gtk.c:336
+#: src/plugins/managesieve/sieve_manager.c:330
+#: src/plugins/rssyl/rssyl_cb_menu.c:189
+#: src/plugins/vcalendar/vcal_folder.c:2028 src/prefs_actions.c:1105
+#: src/prefs_customheader.c:695 src/prefs_display_header.c:327
+#: src/prefs_filtering.c:1689 src/prefs_template.c:1104 src/summaryview.c:4561
+msgid "_Delete"
+msgstr "Obriši"
+
+# from: KDE KIO
+#: src/account.c:1627 src/addrduplicates.c:470 src/addressadd.c:220
+#: src/addressbook.c:126 src/compose.c:7511 src/editaddress.c:1478
+#: src/editaddress.c:1500 src/editaddress.c:1519
+#: src/editaddress_other_attributes_ldap.c:369
+#: src/editaddress_other_attributes_ldap.c:389 src/editbook.c:168
+#: src/editgroup.c:286 src/editjpilot.c:255 src/editldap.c:426
+#: src/editvcard.c:171 src/importmutt.c:221 src/importpine.c:220
+#: src/mimeview.c:311 src/plugins/managesieve/sieve_manager.c:470
+#: src/plugins/pdf_viewer/poppler_viewer.c:1866
+#: src/plugins/pgpcore/select-keys.c:466 src/prefs_filtering.c:384
+#: src/prefs_filtering.c:1861 src/prefs_summaries.c:544 src/prefs_template.c:77
+#: src/prefs_themes.c:1071
+msgid "Name"
+msgstr "Ime"
+
+# from: KDE Frameworks
+#: src/action.c:1407 src/message_search.c:244 src/summary_search.c:501
+msgid "_Stop"
+msgstr "Zaustavi"
+
+# from: KDE KIO
+#: src/addr_compl.c:698 src/addressbook.c:5016
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:323
+msgid "Group"
+msgstr "Grupa"
+
+# from: KDE KIO
+#: src/addrcustomattr.c:199 src/compose.c:9846 src/compose.c:12401
+#: src/exphtmldlg.c:181 src/expldifdlg.c:191 src/expldifdlg.c:247
+#: src/file_checker.c:83 src/file_checker.c:107 src/folderview.c:887
+#: src/folderview.c:1115 src/folderview.c:2551 src/folderview.c:2673
+#: src/inc.c:1676 src/main.c:405 src/mainwindow.c:2864 src/mainwindow.c:2869
+#: src/message_search.c:335 src/mimeview.c:1827
+#: src/plugins/libravatar/libravatar_prefs.c:179
+#: src/plugins/pgpcore/select-keys.c:710 src/plugins/pgpcore/sgpgme.c:1084
+#: src/plugins/pgpcore/sgpgme.c:1207 src/plugins/vcalendar/vcalendar.c:123
+#: src/plugins/vcalendar/vcalendar.c:966 src/prefs_migration.c:62
+#: src/prefs_themes.c:508 src/prefs_themes.c:564 src/summary_search.c:797
+#: src/summaryview.c:1334 src/summaryview.c:1943 src/summaryview.c:1991
+#: src/summaryview.c:2028 src/summaryview.c:2076 src/summaryview.c:2110
+#: src/summaryview.c:2144 src/summaryview.c:2178 src/summaryview.c:2208
+#: src/summaryview.c:4275 src/summaryview.c:4321 src/summaryview.c:5086
+#: src/summaryview.c:6092 src/toolbar.c:3087
+msgid "_Yes"
+msgstr "da"
+
+# from: KDE Frameworks
+#: src/addrcustomattr.c:490 src/editaddress.c:1327 src/editaddress.c:1559
+#: src/editaddress_other_attributes_ldap.c:437 src/editgroup.c:344
+#: src/edittags.c:579 src/prefs_actions.c:320 src/prefs_customheader.c:248
+#: src/prefs_display_header.c:320 src/prefs_display_header.c:371
+#: src/prefs_filtering_action.c:580 src/prefs_filtering.c:455
+#: src/prefs_folder_column.c:271 src/prefs_matcher.c:791
+#: src/prefs_summary_column.c:285 src/prefs_summary_open.c:240
+#: src/prefs_template.c:298 src/prefs_toolbar.c:998
+msgid "_Add"
+msgstr "Dodaj"
+
+# from: KDE Frameworks
+#: src/addrcustomattr.c:497 src/addressadd.c:300
+#: src/addressbook_foldersel.c:211 src/addrgather.c:555 src/alertpanel.c:385
+#: src/compose.c:9564 src/editaddress.c:172 src/editaddress.c:816
+#: src/editbook.c:197 src/editgroup.c:406 src/editjpilot.c:306
+#: src/editldap_basedn.c:239 src/editldap.c:363 src/editvcard.c:204
+#: src/export.c:175 src/foldersel.c:350 src/grouplistdialog.c:243
+#: src/gtk/foldersort.c:245 src/gtk/gtkaspell.c:1506 src/gtk/inputdialog.c:378
+#: src/gtk/prefswindow.c:508 src/import.c:178 src/importmutt.c:251
+#: src/importpine.c:250 src/main.c:2197 src/password_gtk.c:217
+#: src/plugins/archive/archiver_gtk.c:575
+#: src/plugins/archive/archiver_gtk.c:622
+#: src/plugins/archive/archiver_gtk.c:749
+#: src/plugins/archive/archiver_gtk.c:1044
+#: src/plugins/att_remover/att_remover.c:384
+#: src/plugins/managesieve/sieve_editor.c:633
+#: src/plugins/notification/notification_foldercheck.c:586
+#: src/plugins/notification/notification_trayicon.c:550
+#: src/plugins/pgpcore/passphrase.c:123
+#: src/plugins/rssyl/rssyl_feed_props.c:483
+#: src/plugins/rssyl/rssyl_subscribe_gtk.c:47
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1804
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1928 src/prefs_actions.c:220
+#: src/prefs_customheader.c:177 src/prefs_display_header.c:246
+#: src/prefs_filtering_action.c:393 src/prefs_filtering.c:352
+#: src/prefs_folder_column.c:342 src/prefs_matcher.c:573
+#: src/prefs_summaries.c:322 src/prefs_summary_column.c:356
+#: src/prefs_summary_open.c:181 src/prefs_template.c:399
+msgid "_OK"
+msgstr "U redu"
+
+# from: KDE Frameworks
+#: src/addrduplicates.c:147 src/addressbook.c:1158 src/compose.c:671
+#: src/messageview.c:232 src/plugins/managesieve/sieve_editor.c:102
+msgid "_Find"
+msgstr "Nađi"
+
+# from: KDE Frameworks
+#: src/addressbook.c:400 src/compose.c:620 src/mainwindow.c:520
+#: src/messageview.c:216
+msgid "_Tools"
+msgstr "Alatke"
+
+# from: KDE KIO
+#: src/addressbook.c:404 src/addressbook.c:458
+msgid "New _Folder"
+msgstr "nova‑fascikla"
+
+# from: KDE Frameworks
+#: src/addressbook.c:419 src/compose.c:632 src/editaddress.c:1326
+#: src/editaddress.c:1556 src/editaddress_other_attributes_ldap.c:434
+#: src/plugins/managesieve/sieve_editor.c:85
+#: src/plugins/managesieve/sieve_editor.c:435
+#: src/plugins/managesieve/sieve_editor.c:634 src/wizard.c:1832
+msgid "_Save"
+msgstr "Sačuvaj"
+
+# from: KDE Frameworks
+#: src/addressbook.c:425 src/addressbook.c:461 src/addressbook.c:477
+msgid "C_ut"
+msgstr "Isijeci"
+
+# from: KDE Frameworks
+#: src/addressbook.c:427 src/addressbook.c:463 src/addressbook.c:479
+#: src/compose.c:645 src/plugins/managesieve/sieve_editor.c:97
+msgid "_Paste"
+msgstr "Nalijepi"
+
+# from: KDE Frameworks
+#: src/addressbook.c:497 src/crash.c:460 src/crash.c:479 src/importldif.c:114
+#: src/plugins/pgpcore/select-keys.c:249 src/plugins/pgpcore/sgpgme.c:330
+#: src/plugins/pgpcore/sgpgme.c:358 src/plugins/vcalendar/day-view.c:405
+#: src/plugins/vcalendar/month-view.c:423 src/prefs_themes.c:896
+#: src/prefs_themes.c:928 src/prefs_themes.c:929
+msgid "Unknown"
+msgstr "nepoznato"
+
+# from: KDE Frameworks
+#: src/addressbook.c:504 src/addressbook.c:523 src/importldif.c:121
+msgid "Success"
+msgstr "Uspjeh"
+
+# from: KDE Dolphin
+#: src/addressbook.c:1101 src/editldap.c:777
+msgid "Search"
+msgstr "Traži"
+
+# from: KDE Frameworks
+#: src/addressbook.c:2961 src/addressbook.c:2989 src/addressbook.c:2996
+#: src/plugins/archive/archiver_prefs.c:430 src/prefs_filtering_action.c:171
+#: src/toolbar.c:506
+msgid "Delete"
+msgstr "Obriši"
+
+# from: KDE Dolphin
+#: src/addressbook.c:4968 src/prefs_send.c:220
+msgid "Interface"
+msgstr "Sučelje"
+
+# from: KDE Frameworks
+#: src/addrgather.c:585 src/exphtmldlg.c:640 src/expldifdlg.c:705
+#: src/importldif.c:967
+msgid "Finish"
+msgstr "Završi"
+
+# from: KDE Frameworks
+#: src/alertpanel.c:167 src/compose.c:5865 src/compose.c:6443
+#: src/compose.c:12401 src/file_checker.c:83 src/file_checker.c:107
+#: src/messageview.c:861 src/mimeview.c:1890 src/plugins/pgpcore/sgpgme.c:996
+#: src/plugins/vcalendar/vcalendar.c:122 src/summaryview.c:5086
+msgid "Warning"
+msgstr "Upozorenje"
+
+# from: KDE Frameworks
+#: src/alertpanel.c:180 src/alertpanel.c:203 src/compose.c:5833 src/inc.c:734
+#: src/plugins/pgpcore/sgpgme.c:342 src/plugins/pgpcore/sgpgme.c:497
+msgid "Error"
+msgstr "Greška"
+
+# from: KDE Dolphin
+#: src/common/plugin.c:70
+msgid "Nothing"
+msgstr "ništa"
+
+# from: KDE KIO
+#: src/compose.c:602
+msgid "_Add..."
+msgstr "Dodaj..."
+
+# from: KDE Frameworks
+#: src/compose.c:603 src/editgroup.c:373 src/mh_gtk.c:376
+#: src/plugins/mailmbox/plugin_gtk.c:302 src/plugins/rssyl/rssyl_cb_menu.c:356
+#: src/prefs_actions.c:336 src/prefs_display_header.c:377
+#: src/prefs_filtering_action.c:591 src/prefs_folder_column.c:278
+#: src/prefs_matcher.c:802 src/prefs_summary_column.c:292
+#: src/prefs_summary_open.c:246 src/prefs_themes.c:1179
+msgid "_Remove"
+msgstr "Ukloni"
+
+# from: KDE KIO
+#: src/compose.c:619 src/compose.c:686
+msgid "_Options"
+msgstr "Opcije"
+
+# from: KDE Frameworks
+#: src/compose.c:621 src/mainwindow.c:522 src/messageview.c:217
+msgid "_Help"
+msgstr "Pomoć"
+
+# from: KDE Dolphin
+#: src/compose.c:634
+msgid "_Print"
+msgstr "Štampanje"
+
+# from: KDE Frameworks
+#: src/compose.c:639 src/plugins/managesieve/sieve_editor.c:91
+msgid "_Undo"
+msgstr "Opozovi"
+
+# from: KDE Frameworks
+#: src/compose.c:640 src/plugins/managesieve/sieve_editor.c:92
+msgid "_Redo"
+msgstr "Ponovi"
+
+# from: KDE Frameworks
+#: src/compose.c:643 src/plugins/managesieve/sieve_editor.c:95
+msgid "Cu_t"
+msgstr "Isijeci"
+
+# from: KDE Frameworks
+#: src/compose.c:705 src/mainwindow.c:621 src/messageview.c:275
+msgid "Hebrew"
+msgstr "hebrejski"
+
+# from: KDE Frameworks
+#: src/compose.c:706 src/mainwindow.c:622 src/messageview.c:276
+msgid "Arabic"
+msgstr "arapski"
+
+# from: KDE Frameworks
+#: src/compose.c:707 src/mainwindow.c:623 src/messageview.c:277
+msgid "Cyrillic"
+msgstr "ćirilički"
+
+# from: KDE Frameworks
+#: src/compose.c:711 src/mainwindow.c:627 src/messageview.c:281
+msgid "Thai"
+msgstr "tajlandski"
+
+# from: KDE KIO
+#: src/compose.c:718 src/mainwindow.c:766 src/messageview.c:339
+msgid "Actio_ns"
+msgstr "Radnje"
+
+# from: KDE Frameworks
+#: src/compose.c:722 src/mainwindow.c:820 src/messageview.c:343
+msgid "_About"
+msgstr "O programu"
+
+# from: KDE Frameworks
+#: src/compose.c:738 src/compose.c:748
+msgid "_Normal"
+msgstr "normalni"
+
+# from: KDE Frameworks
+#: src/compose.c:739 src/mainwindow.c:668 src/messageview.c:306
+#: src/summaryview.c:429
+msgid "_All"
+msgstr "sve"
+
+# from: KDE Frameworks
+#: src/compose.c:3713 src/compose.c:10847 src/compose.c:11884
+msgid "_Insert"
+msgstr "Umetni"
+
+# from: KDE Frameworks
+#: src/compose.c:6131
+msgid "C_ontinue"
+msgstr "Nastavi"
+
+# from: KDE Frameworks
+#: src/compose.c:7505 src/mimeview.c:310
+#: src/plugins/att_remover/att_remover.c:302
+#: src/plugins/pgpcore/select-keys.c:454 src/prefs_matcher.c:640
+#: src/prefs_summaries.c:700 src/prefs_summary_column.c:84
+#: src/summaryview.c:468
+msgid "Size"
+msgstr "Veličina"
+
+# from: KDE KIO
+#: src/compose.c:8087
+msgid "Othe_rs"
+msgstr "Ostali"
+
+# from: KDE Frameworks
+#: src/compose.c:8780 src/plugins/archive/archiver_gtk.c:1176
+msgid "_None"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+#: src/compose.c:9489
+msgid "Properties"
+msgstr "Svojstva"
+
+# from: KDE Dolphin
+#: src/compose.c:9560
+msgid "Path"
+msgstr "putanja|/|$[svojstva naredbeno 'detalji:\nputanja' spiskovno 'dopunski detalji: putanja']"
+
+# from: KDE Frameworks
+#: src/compose.c:10768 src/plugins/managesieve/sieve_editor.c:435
+msgid "_Discard"
+msgstr "Odbaci"
+
+# from: KDE KIO
+#: src/compose.c:10847 src/prefs_actions.c:328 src/prefs_filtering_action.c:585
+#: src/prefs_filtering.c:463 src/prefs_matcher.c:796 src/prefs_template.c:306
+#: src/prefs_toolbar.c:1004
+msgid "_Replace"
+msgstr "Zamijeni"
+
+# from: KDE Frameworks
+#: src/crash.c:255 src/expldifdlg.c:202 src/printing.c:507 src/toolbar.c:549
+#: src/uri_opener.c:224
+msgid "Close"
+msgstr "Zatvori"
+
+# from: KDE Frameworks
+#: src/editaddress.c:820 src/prefs_folder_item.c:1811
+msgid "Discard"
+msgstr "Odbaci"
+
+# from: KDE Frameworks
+#: src/editaddress.c:821
+msgid "Apply"
+msgstr "Primijeni"
+
+# from: KDE Frameworks
+#: src/editbook.c:181 src/editjpilot.c:268 src/editvcard.c:184
+#: src/importmutt.c:231 src/importpine.c:230 src/prefs_account.c:2508
+msgid "File"
+msgstr "Fajl"
+
+# from: KDE Frameworks
+#: src/editldap.c:585
+msgid " Defaults "
+msgstr "Podrazumijevano"
+
+# from: KDE Frameworks
+#: src/exphtmldlg.c:448 src/gtk/colorlabel.c:369 src/gtk/colorlabel.c:495
+#: src/gtk/gtkaspell.c:1560 src/gtk/gtkaspell.c:2195 src/gtk/menu.c:126
+#: src/mainwindow.c:1176 src/plugins/archive/archiver_prefs.c:312
+#: src/plugins/libravatar/libravatar_prefs.c:319 src/prefs_account.c:1143
+#: src/prefs_toolbar.c:770 src/prefs_toolbar.c:1420 src/summaryview.c:6268
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+#: src/exphtmldlg.c:449 src/prefs_folder_item.c:531
+#: src/prefs_folder_item.c:1239 src/prefs_folder_item.c:1270
+#: src/prefs_other.c:323 src/prefs_other.c:436
+msgid "Default"
+msgstr "podrazumijevani"
+
+# from: KDE Frameworks
+#: src/exphtmldlg.c:607 src/expldifdlg.c:672 src/importldif.c:924
+#: src/message_search.c:233 src/summary_search.c:490 src/wizard.c:1831
+msgid "_Next"
+msgstr "Sljedeće"
+
+# from: KDE KIO
+#: src/folder.c:1604 src/prefs_folder_item.c:327
+msgid "Trash"
+msgstr "Smeće"
+
+# from: KDE Frameworks
+#: src/folderview.c:407 src/folderview.c:454
+#: src/plugins/notification/notification_lcdproc.c:141
+#: src/prefs_folder_column.c:78 src/prefs_matcher.c:401 src/summaryview.c:6536
+msgid "New"
+msgstr "Novo"
+
+# from: KDE Dolphin
+#: src/grouplistdialog.c:201
+msgid " Search "
+msgstr "Traži"
+
+# from: KDE KIO
+#: src/grouplistdialog.c:217 src/plugins/att_remover/att_remover.c:301
+msgid "Type"
+msgstr "Tip"
+
+# from: KDE Frameworks
+#: src/grouplistdialog.c:239
+msgid "_Refresh"
+msgstr "Osvježi"
+
+# from: KDE Dolphin
+#: src/gtk/about.c:348
+msgid "Icons"
+msgstr "Ikonice"
+
+# from: KDE Dolphin
+#: src/gtk/colorlabel.c:38 src/prefs_common.c:369
+msgid "Orange"
+msgstr "Narandžasta"
+
+# from: KDE Dolphin
+#: src/gtk/colorlabel.c:39 src/prefs_common.c:373
+msgid "Red"
+msgstr "Crvena"
+
+# from: KDE Dolphin
+#: src/gtk/colorlabel.c:42 src/prefs_common.c:385
+msgid "Blue"
+msgstr "Plava"
+
+# from: KDE Dolphin
+#: src/gtk/colorlabel.c:43 src/prefs_common.c:389
+msgid "Green"
+msgstr "Zelena"
+
+# from: KDE Dolphin
+#: src/gtk/colorlabel.c:44 src/prefs_common.c:393
+msgid "Brown"
+msgstr "Smeđa"
+
+# from: KDE Dolphin
+#: src/gtk/colorlabel.c:45 src/prefs_common.c:397
+msgid "Grey"
+msgstr "Siva"
+
+# from: KDE KIO
+#: src/gtk/headers.h:9 src/prefs_filtering_action.c:1225
+#: src/prefs_matcher.c:645 src/prefs_matcher.c:2218 src/prefs_summaries.c:701
+#: src/prefs_summary_column.c:83 src/quote_fmt.c:48 src/summaryview.c:467
+msgid "Date"
+msgstr "datum"
+
+# from: KDE KIO
+#: src/gtk/headers.h:19 src/gtk/quicksearch.c:851
+#: src/prefs_filtering_action.c:1221 src/prefs_matcher.c:2214
+#: src/prefs_summaries.c:705 src/prefs_summary_column.c:80 src/quote_fmt.c:55
+#: src/summaryview.c:464
+msgid "Subject"
+msgstr "Predmet"
+
+# from: KDE KIO
+#: src/gtk/headers.h:46
+msgid "Organization:"
+msgstr "Organizacija:"
+
+# from: KDE Frameworks
+#: src/gtk/pluginwindow.c:353 src/prefs_summaries.c:271
+msgid "Description"
+msgstr "Opis"
+
+# from: KDE Frameworks
+#: src/gtk/prefswindow.c:506 src/gtk/prefswindow.c:511
+#: src/plugins/archive/archiver_gtk.c:944
+#: src/plugins/clamd/clamav_plugin_gtk.c:91
+msgid "_Apply"
+msgstr "Primijeni"
+
+# from: KDE KIO
+#: src/gtk/progressdialog.c:87 src/mainwindow.c:848
+msgid "_Hide"
+msgstr "Sakrij"
+
+# from: KDE KIO
+#: src/gtk/quicksearch.c:899
+msgid "Sticky"
+msgstr "ljepljiva"
+
+# from: KDE Frameworks
+#: src/gtk/quicksearch.c:932 src/gtk/quicksearch.c:997
+#: src/gtk/quicksearch.c:1026 src/plugins/libravatar/libravatar_prefs.c:256
+#: src/prefs_actions.c:344 src/prefs_filtering.c:479 src/prefs_template.c:323
+#: src/summary_search.c:317
+msgid "C_lear"
+msgstr "Očisti"
+
+# from: KDE Frameworks
+#: src/gtk/quicksearch.c:951 src/gtk/quicksearch.c:995
+#: src/gtk/quicksearch.c:1024 src/prefs_actions.c:352
+#: src/prefs_filtering_action.c:562 src/prefs_matcher.c:774
+#: src/prefs_summaries.c:561 src/prefs_template.c:331 src/quote_fmt.c:526
+#: src/ssl_manager.c:214
+msgid "_Information"
+msgstr "Informacija"
+
+# from: KDE Frameworks
+#: src/gtk/quicksearch.c:996 src/gtk/quicksearch.c:1025
+#: src/gtk/quicksearch.c:1031
+msgid "E_dit"
+msgstr "Uređivanje"
+
+# from: KDE KIO
+#: src/gtk/sslcertwindow.c:186
+msgid "Owner"
+msgstr "Vlasnik"
+
+# from: KDE Frameworks
+#: src/gtk/sslcertwindow.c:194 src/gtk/sslcertwindow.c:233
+msgid "Name: "
+msgstr "Ime: "
+
+# from: KDE KIO
+#: src/gtk/sslcertwindow.c:207 src/gtk/sslcertwindow.c:246
+msgid "Organization: "
+msgstr "Organizacija:"
+
+# from: KDE KIO
+#: src/gtk/sslcertwindow.c:220 src/gtk/sslcertwindow.c:259
+msgid "Location: "
+msgstr "Lokacija:"
+
+# from: KDE Dolphin
+#: src/headerview.c:95
+msgid "Tags:"
+msgstr "Oznake:"
+
+# from: KDE Dolphin
+#: src/imap_gtk.c:519
+msgid "_Search"
+msgstr "Traži"
+
+# from: KDE Frameworks
+#: src/mainwindow.c:516 src/messageview.c:212
+msgid "_File"
+msgstr "Fajl"
+
+# from: KDE Frameworks
+#: src/mainwindow.c:518 src/messageview.c:214 src/summaryview.c:443
+msgid "_View"
+msgstr "Prikaz"
+
+# from: KDE Frameworks
+#: src/mainwindow.c:544 src/messageview.c:224
+msgid "_Print..."
+msgstr "Štampaj…"
+
+# from: KDE KIO
+#: src/mainwindow.c:641 src/messageview.c:293 src/toolbar.c:503
+msgid "Open"
+msgstr "Otvori"
+
+# from: KDE Frameworks
+#: src/mainwindow.c:674 src/messageview.c:311 src/summaryview.c:433
+#: src/toolbar.c:2490
+msgid "_Forward"
+msgstr "Naprijed"
+
+# from: KDE Frameworks
+#: src/mainwindow.c:681
+msgid "Help"
+msgstr "Pomoć"
+
+# from: KDE Dolphin
+#: src/mainwindow.c:694
+msgid "_Copy..."
+msgstr "Kopiraj…"
+
+# from: KDE Dolphin
+#: src/mainwindow.c:696
+msgid "_Delete..."
+msgstr "Obriši…"
+
+# from: KDE KIO
+#: src/mainwindow.c:726 src/summaryview.c:438
+msgid "Ta_gs"
+msgstr "Oznake"
+
+# from: KDE KIO
+#: src/mainwindow.c:879 src/prefs_summaries.c:721
+msgid "Ascending"
+msgstr "rastuće"
+
+# from: KDE KIO
+#: src/mainwindow.c:880 src/prefs_summaries.c:722
+msgid "Descending"
+msgstr "opadajuće"
+
+# from: KDE Frameworks
+#: src/mainwindow.c:3998
+msgid "_Quit"
+msgstr "Napusti"
+
+# from: KDE Frameworks
+#: src/mbox.c:549 src/mimeview.c:1826 src/prefs_themes.c:577
+msgid "Overwrite"
+msgstr "Prebriši"
+
+# from: KDE KIO
+#: src/mimeview.c:227 src/prefs_actions.c:1314
+msgid "_Open"
+msgstr "Otvori"
+
+# from: KDE Frameworks
+#: src/mimeview.c:231 src/prefs_filtering_action.c:170
+msgid "Copy"
+msgstr "Kopiraj"
+
+# from: KDE Frameworks
+#: src/mimeview.c:309
+msgid "MIME Type"
+msgstr "MIME tip"
+
+# from: KDE KIO
+#: src/mimeview.c:2601
+msgid "Type:"
+msgstr "Tip:"
+
+# from: KDE Frameworks
+#: src/mimeview.c:2602 src/plugins/pdf_viewer/poppler_viewer.c:706
+#: src/summaryview.c:2784
+msgid "Size:"
+msgstr "Veličina:"
+
+# from: KDE KIO
+#: src/plugins/archive/archiver_gtk.c:837
+#: src/plugins/archive/archiver_gtk.c:845
+#: src/plugins/archive/archiver_gtk.c:853
+#: src/plugins/pdf_viewer/poppler_viewer.c:725 src/prefs_folder_item.c:533
+#: src/prefs_folder_item.c:1241 src/prefs_folder_item.c:1272
+msgid "Yes"
+msgstr "da"
+
+# from: KDE Dolphin
+#: src/plugins/archive/archiver_gtk.c:1094
+#: src/plugins/archive/archiver_prefs.c:224
+#: src/plugins/pgpcore/select-keys.c:496
+msgid "_Select"
+msgstr "Izaberi"
+
+# from: KDE KIO
+#: src/plugins/archive/archiver_gtk.c:1301
+msgid "R_ename"
+msgstr "Preimenuj"
+
+# from: KDE KIO
+#: src/plugins/archive/archiver_prefs.c:424
+msgid "Rename"
+msgstr "Preimenuj"
+
+# from: KDE Frameworks
+#: src/plugins/att_remover/att_remover.c:359
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:339
+msgid "Remove"
+msgstr "Ukloni"
+
+# from: KDE KIO
+#: src/plugins/libravatar/libravatar_prefs.c:485
+msgid "Network"
+msgstr "Mreža"
+
+# from: KDE Frameworks
+#: src/plugins/managesieve/sieve_editor.c:81 src/summaryview.c:5825
+msgid "_Filter"
+msgstr "Filter"
+
+# from: KDE Frameworks
+#: src/plugins/managesieve/sieve_editor.c:87
+msgid "Re_vert"
+msgstr "Vrati"
+
+# from: KDE Frameworks
+#: src/plugins/managesieve/sieve_editor.c:336
+msgid "_Revert"
+msgstr "Vrati"
+
+# from: KDE Dolphin
+#: src/plugins/managesieve/sieve_editor.c:745
+#: src/plugins/pdf_viewer/poppler_viewer.c:1338
+msgid "Loading..."
+msgstr "Učitavam…"
+
+# from: KDE KIO
+#: src/plugins/managesieve/sieve_manager.c:772
+msgid "_Rename"
+msgstr "Preimenuj"
+
+# from: KDE Frameworks
+#: src/plugins/managesieve/sieve_prefs.c:246
+#: src/plugins/rssyl/rssyl_feed_props.c:378
+#: src/plugins/vcalendar/vcal_prefs.c:400
+#: src/plugins/vcalendar/vcal_prefs.c:519 src/prefs_account.c:1469
+#: src/prefs_account.c:2122 src/prefs_account.c:3063 src/prefs_account.c:3091
+#: src/prefs_account.c:3286 src/prefs_proxy.c:134
+msgid "Password"
+msgstr "Lozinka"
+
+# from: KDE KIO
+#: src/plugins/notification/notification_prefs.c:1367 src/prefs_receive.c:268
+msgid "Command to execute"
+msgstr "Naredba za izvršavanje"
+
+# from: KDE KIO
+#: src/plugins/pdf_viewer/poppler_viewer.c:716
+msgid "Created:"
+msgstr "Stvaranje:"
+
+# from: KDE KIO
+#: src/plugins/pdf_viewer/poppler_viewer.c:720
+msgid "Modified:"
+msgstr "Izmjena:"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1979
+msgid "First Page"
+msgstr "Prva stranica"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1982
+msgid "Previous Page"
+msgstr "Prethodna stranica"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1985
+msgid "Next Page"
+msgstr "Sljedeća stranica"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1988
+msgid "Last Page"
+msgstr "Posljednja stranica"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1991
+msgid "Zoom In"
+msgstr "Uveličaj"
+
+# from: KDE Frameworks
+#: src/plugins/pdf_viewer/poppler_viewer.c:1993
+msgid "Zoom Out"
+msgstr "Umanji"
+
+# from: KDE Frameworks
+#: src/plugins/pgpcore/select-keys.c:497
+msgid "_Other"
+msgstr "drugi"
+
+# from: KDE Frameworks
+#: src/plugins/python/python_plugin.c:525
+#: src/plugins/rssyl/rssyl_feed_props.c:466
+msgid "Refresh"
+msgstr "Osvježi"
+
+# from: KDE Frameworks
+#: src/plugins/rssyl/rssyl_gtk.c:46
+msgid "Rena_me..."
+msgstr "Preimenuj…"
+
+# from: KDE Frameworks
+#: src/plugins/spam_report/spam_report_prefs.c:171 src/wizard.c:1580
+msgid "Username:"
+msgstr "Korisničko ime:"
+
+# from: KDE Frameworks
+#: src/plugins/spam_report/spam_report_prefs.c:182 src/wizard.c:1227
+#: src/wizard.c:1595 src/wizard.c:1669
+msgid "Password:"
+msgstr "Lozinka:"
+
+# from: KDE KIO
+#: src/plugins/spamassassin/spamassassin_gtk.c:306
+msgid "User"
+msgstr "Korisnik"
+
+# from: KDE Frameworks
+#: src/plugins/vcalendar/month-view.c:874
+msgid "Previous month"
+msgstr "Prethodni mjesec"
+
+# from: KDE Frameworks
+#: src/plugins/vcalendar/month-view.c:893
+msgid "Next month"
+msgstr "Sljedeći mjesec"
+
+# from: KDE KIO
+#: src/plugins/vcalendar/vcalendar.c:1244
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1622
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:1632
+msgid "Location:"
+msgstr "Lokacija:"
+
+# from: KDE Frameworks
+#: src/plugins/vcalendar/vcal_folder.c:168
+msgid "_Rename..."
+msgstr "Preimenuj…"
+
+# from: KDE Frameworks
+#: src/plugins/vcalendar/vcal_manager.c:586
+msgid "Today"
+msgstr "Danas"
+
+# from: KDE Frameworks
+#: src/plugins/vcalendar/vcal_manager.c:589
+msgid "Tomorrow"
+msgstr "Sutra"
+
+# from: KDE KIO
+#: src/plugins/vcalendar/vcal_meeting_gtk.c:338
+msgid "Add..."
+msgstr "Dodaj..."
+
+# from: KDE Frameworks
+#: src/prefs_account.c:1328 src/wizard.c:1541
+msgid "Cancel"
+msgstr "Odustani"
+
+# from: KDE Dolphin
+#: src/prefs_account.c:1657 src/prefs_account.c:2287
+msgid "Select"
+msgstr "Izaberi"
+
+# from: KDE Frameworks
+#: src/prefs_account.c:2738 src/prefs_filtering_action.c:183
+#: src/prefs_folder_item.c:1647 src/prefs_quote.c:149 src/toolbar.c:504
+msgid "Forward"
+msgstr "Naprijed"
+
+# from: KDE Frameworks
+#: src/prefs_actions.c:383 src/prefs_filtering.c:510 src/prefs_template.c:355
+msgid "_Top"
+msgstr "vrh"
+
+# from: KDE Frameworks
+#: src/prefs_actions.c:411 src/prefs_filtering.c:558 src/prefs_template.c:383
+msgid "_Bottom"
+msgstr "dno"
+
+# from: KDE KIO
+#: src/prefs_actions.c:1019 src/prefs_themes.c:1170
+msgid "Actions"
+msgstr "Radnje"
+
+# from: KDE Frameworks
+#: src/prefs_compose_writing.c:242 src/toolbar.c:532
+msgid "Insert"
+msgstr "Umetni"
+
+# from: KDE Frameworks
+#: src/prefs_filtering_action.c:169
+msgid "Move"
+msgstr "Potez"
+
+# from: KDE KIO
+#: src/prefs_filtering_action.c:172
+msgid "Hide"
+msgstr "Sakrij"
+
+# from: KDE KIO
+#: src/prefs_filtering_action.c:188 src/prefs_filtering_action.c:189
+#: src/prefs_filtering_action.c:190 src/prefs_matcher.c:643
+#: src/prefs_summary_column.c:88 src/summaryview.c:472
+msgid "Tags"
+msgstr "Oznake"
+
+# from: KDE Frameworks
+#: src/prefs_filtering_action.c:430 src/prefs_filtering.c:423
+msgid "Action"
+msgstr "radnja"
+
+# from: KDE KIO
+#: src/prefs_filtering_action.c:1389
+msgid "Destination"
+msgstr "Odredište"
+
+# from: KDE Frameworks
+#: src/prefs_filtering.c:265 src/prefs_filtering.c:853
+#: src/prefs_filtering.c:969
+msgctxt "Filtering Account Menu"
+msgid "All"
+msgstr "sve"
+
+# from: KDE Frameworks
+#: src/prefs_folder_item.c:322
+msgid "Normal"
+msgstr "normalni"
+
+# from: KDE KIO
+#: src/prefs_folder_item.c:1924
+msgid "General"
+msgstr "Opšte"
+
+# from: KDE Dolphin
+#: src/prefs_fonts.c:127
+msgid "Small"
+msgstr "Malo"
+
+# from: KDE Frameworks
+#: src/prefs_fonts.c:147
+msgid "Bold"
+msgstr "podebljani"
+
+# from: KDE Dolphin
+#: src/prefs_image_viewer.c:99
+msgid "Height"
+msgstr "visina|/|$[svojstva naredbeno 'detalji:\nvisina' spiskovno 'dopunski detalji: visina']"
+
+# from: KDE Dolphin
+#: src/prefs_image_viewer.c:105
+msgid "Width"
+msgstr "širina|/|$[svojstva naredbeno 'detalji:\nširina' spiskovno 'dopunski detalji: širina']"
+
+# from: KDE Dolphin
+#: src/prefs_logging.c:227
+msgid "Medium"
+msgstr "Srednje"
+
+# from: KDE Frameworks
+#: src/prefs_logging.c:410 src/prefs_msg_colors.c:143 src/prefs_other.c:735
+msgid "Other"
+msgstr "drugi"
+
+# from: KDE Frameworks
+#: src/prefs_matcher.c:715 src/prefs_matcher.c:1655 src/prefs_matcher.c:1670
+#: src/prefs_matcher.c:2582
+msgctxt "Filtering Matcher Menu"
+msgid "All"
+msgstr "sve"
+
+# from: KDE Frameworks
+#: src/prefs_matcher.c:2041
+msgid "Name:"
+msgstr "Ime: "
+
+# from: KDE Frameworks
+#: src/prefs_summaries.c:683 src/quote_fmt.c:541
+msgid "Defaults"
+msgstr "Podrazumijevano"
+
+# from: KDE Frameworks
+#: src/prefs_themes.c:1062
+msgid "Information"
+msgstr "Informacija"
+
+# from: KDE Dolphin
+#: src/prefs_themes.c:1077
+msgid "Author"
+msgstr "autor"
+
+# from: KDE KIO
+#: src/prefs_themes.c:1083
+msgid "URL"
+msgstr "URL"
+
+# from: KDE Dolphin
+#: src/prefs_themes.c:1121
+msgid "Preview"
+msgstr "Pregled"
+
+# from: KDE Frameworks
+#: src/summaryview.c:5029
+msgid "_Overwrite"
+msgstr "Prebriši"
+
+# from: KDE Dolphin
+#: src/textview.c:2230
+msgid "Tags: "
+msgstr "Oznake:"
+
+# from: KDE Frameworks
+#: src/textview.c:2715
+msgid "Zoom _In"
+msgstr "Uveličaj"
+
+# from: KDE Frameworks
+#: src/textview.c:2724
+msgid "Zoom _Out"
+msgstr "Umanji"
+
+# from: KDE Dolphin
+#: src/toolbar.c:256 src/toolbar.c:524
+msgid "Print"
+msgstr "Štampanje"
+
+# from: KDE KIO
+#: src/toolbar.c:449 src/toolbar.c:505
+msgctxt "Toolbar"
+msgid "Trash"
+msgstr "Smeće"
+
+# from: KDE Frameworks
+#: src/toolbar.c:501
+msgid "All"
+msgstr "sve"
+
+# from: KDE Frameworks
+#: src/toolbar.c:510
+msgid "Next"
+msgstr "Sljedeće"
+
+# from: KDE KIO
+#: src/toolbar.c:520
+msgid "Read"
+msgstr "čitanje"
+
+# from: KDE Dolphin
+#: src/toolbar.c:526
+msgid "Folders"
+msgstr "Fascikle"
+
+# from: KDE Frameworks
+#: src/toolbar.c:536
+msgid "Edit"
+msgstr "Uređivanje"
+
+# from: KDE Frameworks
+#: src/toolbar.c:546 src/toolbar.c:547
+msgid "Stop"
+msgstr "Zaustavi"
+
+# from: KDE Frameworks
+#: src/uri_opener.c:243
+msgid "Select All"
+msgstr "Izaberi sve"
