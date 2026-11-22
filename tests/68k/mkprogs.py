@@ -6,7 +6,8 @@ HELLO.TOS   Cconws: text with VT52's reverse video and an Atari character
 FILES.TOS   Fcreate, Fwrite, Fclose, Fopen, Fread, compared, Fdelete; Fsfirst
             on its own folder; says "FILES ok" or "FILES bad n"
 SYS.TOS     Getrez, Super and the 200 Hz counter at 4BAh moving, Malloc(-1),
-            Malloc and Mfree, the cookie jar's _MCH; says "SYS ok" or "SYS bad n"
+            Malloc and Mfree, the cookie jar's _MCH, a Supexec'd routine waiting for
+            the counter to move 8 ticks; says "SYS ok" or "SYS bad n"
 FALCON.TOS  a Falcon030: the cookie jar (_CPU 30, _MCH, _VDO, _FPU), ramtop and
             phystop, Mxalloc in ST-RAM and in Fast RAM, a 68020 instruction
             (EXTB.L), the 68881 and the Falcon's video calls (FMOVE.L, FMUL.X); says "FALCON ok" or
@@ -23,6 +24,8 @@ ESCAPE.TOS  C: and nothing more: through C:/OUTSIDE (the gate's link to ~/Docume
             says "ESCAPE ok" or "ESCAPE bad n"
 NVDI.PRG    NVDI 5's font calls as Atari's binding reads them (see nvdi()); says "NVDI ok" or
             "NVDI bad <letter>"
+GDOS.PRG    C:'s ASSIGN.SYS's fonts as GDOS gives them, and the printer's workstation (see gdos()); says
+            "GDOS ok" or "GDOS bad <letter>"
 GEMWIN.PRG  appl_init; form_alert; graf_handle, v_opnvwk; a window, its work
             area filled white, "Atari on GemX" by v_gtext; evnt_keybd;
             closed, appl_exit
@@ -223,8 +226,24 @@ def sys_tos():
     p.moveq(6, 7)
     p.tst_l_d0()
     p.b('ne', 'bad')
+    # Supexec(waiter): a routine waiting in supervisor mode for _hz_200 to move 8 ticks -- the clocks go on while it
+    # runs (GEMBENCH times its tests so: its times added up from test to test, 2026-11-22); it answers 1
+    p.pea_pc('waiter')
+    p.move_w_imm_push(38)
+    p.trap(14)
+    p.addq_l_sp(6)
+    p.moveq(7, 7)
+    p.cmp_l_imm_d0(1)
+    p.b('ne', 'bad')
     gemdos_print(p, 'ok')
     pterm(p, 0)
+    p.label('waiter')
+    p.raw(0x2038, 0x04BA)                   # move.l $4ba.w,d0
+    p.raw(0x5080)                           # addq.l #8,d0
+    p.raw(0xB0B8, 0x04BA)                   # .wait: cmp.l $4ba.w,d0
+    p.raw(0x62FA)                           # bhi.s .wait
+    p.raw(0x7001)                           # moveq #1,d0
+    p.raw(0x4E75)                           # rts
     p.label('bad')
     p.raw(0x0607, ord('0'))
     p.raw(0x13C7)
@@ -851,6 +870,124 @@ def escape():
     return p.tos()
 
 
+def gdos():
+    r"""GDOS.PRG: under C:\ASSIGN.SYS (the gate's: PATH C:\GDOS\, GATE.FNT, a font of id 77) vst_load_fonts gives
+    its one font, vqt_name(2) is it (77), vqt_fontinfo's last character 255 at most; v_opnwk(21), the printer, opens
+    -- the PDF file's when none is set up -- its pixel its own (not the screen's 372 um, which a program reckons its
+    dots per inch from); says "GDOS ok" or "GDOS bad <step's letter>"
+    """
+    p = Program()
+    step = [0]
+
+    def chk():
+        step[0] += 1
+        p.moveq(step[0], 7)
+
+    def aes(op, nin, nout, nai):
+        for k, v in enumerate((op, nin, nout, nai, 0)):
+            p.move_w_imm_abs(v, f'control+{2 * k}')
+        p.move_l_imm_dn('aespb', 1)
+        p.move_w_imm_dn(200, 0)
+        p.trap(2)
+
+    def vdi(op, npts, nint, sub=0):
+        for k, v in ((0, op), (1, npts), (3, nint), (5, sub)):
+            p.move_w_imm_abs(v, f'contrl+{2 * k}')
+        p.move_l_imm_dn('vdipb', 1)
+        p.move_w_imm_dn(0x73, 0)
+        p.trap(2)
+
+    aes(10, 0, 1, 0)                        # appl_init
+    aes(77, 0, 5, 0)                        # graf_handle -> the VDI's handle
+    p.move_w_abs_abs('intout', 'contrl+12')
+    for k in range(10):                     # v_opnvwk(1 ... 1, 2)
+        p.move_w_imm_abs(1, f'vintin+{2 * k}')
+    p.move_w_imm_abs(2, 'vintin+20')
+    vdi(100, 0, 11)
+    p.move_w_abs_abs('contrl+12', 'screen')
+    chk()                                   # vst_load_fonts(0): ASSIGN.SYS's one font
+    p.move_w_imm_abs(0, 'vintin')
+    vdi(119, 0, 1)
+    p.move_w_abs_d0('vintout')
+    p.cmp_w_imm_d0(1)
+    p.b('ne', 'bad')
+    chk()                                   # vqt_name(2): its id, 77
+    p.move_w_imm_abs(2, 'vintin')
+    vdi(130, 0, 1)
+    p.move_w_abs_d0('vintout')
+    p.cmp_w_imm_d0(77)
+    p.b('ne', 'bad')
+    chk()                                   # vst_font(77), vqt_fontinfo: its own last character, 255 at most
+    p.move_w_imm_abs(77, 'vintin')
+    vdi(21, 0, 1)
+    vdi(131, 0, 0)
+    p.move_w_abs_d0('vintout+2')
+    p.cmp_w_imm_d0(255)
+    p.b('hi', 'bad')
+    chk()                                   # v_opnwk(21): the printer's workstation
+    p.move_w_imm_abs(21, 'vintin')
+    vdi(1, 0, 11)
+    p.move_w_abs_d0('contrl+12')
+    p.tst_w_d0()
+    p.b('le', 'bad')
+    chk()                                   # its pixel's micrometres its own: not 372
+    p.move_w_abs_d0('vintout+6')
+    p.cmp_w_imm_d0(372)
+    p.b('eq', 'bad')
+    chk()
+    p.tst_w_d0()
+    p.b('le', 'bad')
+    vdi(2, 0, 0)                            # v_clswk: nothing printed, nothing made
+    p.move_w_abs_abs('screen', 'contrl+12')
+    vdi(101, 0, 0)                          # v_clsvwk
+    aes(19, 0, 1, 0)                        # appl_exit
+    gemdos_print(p, 'ok')
+    pterm(p, 0)
+    p.label('bad')
+    p.raw(0x0607, ord('@'))                 # addi.b #'@',d7: step 1 A, 2 B ...
+    p.raw(0x13C7)                           # move.b d7,letter
+    p.abs32('letter')
+    gemdos_print(p, 'badmsg')
+    pterm(p, 1)
+    p.even()
+    p.label('aespb')
+    p.dc_l('control', 'global', 'intin', 'intout', 'addrin', 'addrout')
+    p.label('vdipb')
+    p.dc_l('contrl', 'vintin', 'ptsin', 'vintout', 'ptsout')
+    for name, size in (('control', 10), ('global', 32), ('intin', 32), ('intout', 32), ('addrin', 16),
+                       ('addrout', 16), ('contrl', 32), ('vintin', 256), ('ptsin', 64), ('vintout', 256),
+                       ('ptsout', 64), ('screen', 2)):
+        p.label(name)
+        p.ds_b(size)
+    p.label('ok')
+    p.asciz('GDOS ok\r\n')
+    p.label('badmsg')
+    p.asciz(b'GDOS bad ')
+    p.code[-1:] = b''                       # the letter goes where the NUL was
+    p.label('letter')
+    p.asciz(b'?\r\n')
+    p.even()
+    return p.tos()
+
+
+def gate_fnt():
+    """GATE.FNT: a GDOS bitmap font, a PC's (Intel words) -- id 77, 10 points, "GateFont", characters 32-90, each a
+    box 8 pixels wide in a form 10 rows high (the gem68 gate's C:\\GDOS\\, for GDOS.PRG)"""
+    import struct
+    first, last, h = 32, 90, 10
+    n = last - first + 1
+    form_w = (n + 1) // 2 * 2               # bytes a row: 8 pixels a character, even
+    off_at = 88
+    dat_at = off_at + 2 * (n + 1)
+    hdr = struct.pack('<HH32sHHHHHHHHHHHHHHHH', 77, 10, b'GateFont'.ljust(32, b'\0'), first, last, 8, 7, 4, 2, 2,
+                      8, 8, 0, 0, 1, 1, 0x5555, 0x5555, 0)
+    hdr += struct.pack('<IIIHHI', 0, off_at, dat_at, form_w, h, 0)
+    assert len(hdr) == 88, len(hdr)
+    offs = struct.pack('<%dH' % (n + 1), *[8 * i for i in range(n + 1)])
+    form = bytes([0xFF if r in (0, h - 1) else 0x81 for r in range(h) for _ in range(form_w)])
+    return hdr + offs + form
+
+
 def nvdi():
     r"""NVDI.PRG: NVDI 5's font calls as Atari's binding reads them (gemlib's n_*.c), what Papyrus lays its text out
     with: the NVDI cookie (5.00 or later); vst_name "Arial" a font of its own (Liberation Sans by the alias);
@@ -953,6 +1090,11 @@ def nvdi():
     p.raw(0x2040)                           # movea.l d0,a0
     p.raw(0x4A50)                           # tst.w (a0): H's top row, its two stems
     p.b('eq', 'bad')
+    chk()                                   # vqt_fontinfo: its last character the Atari's 255 at most, not -1
+    vdi(131, 0, 0)
+    p.move_w_abs_d0('vintout+2')
+    p.cmp_w_imm_d0(255)
+    p.b('hi', 'bad')
     vdi(101, 0, 0)                          # v_clsvwk
     aes(19, 0, 1, 0)                        # appl_exit
     gemdos_print(p, 'ok')
@@ -989,7 +1131,7 @@ if __name__ == '__main__':
     out.mkdir(parents=True, exist_ok=True)
     progs = (('HELLO.TOS', hello), ('FILES.TOS', files), ('SYS.TOS', sys_tos), ('FALCON.TOS', falcon),
              ('SPEED.TOS', speed), ('GEMWIN.PRG', gemwin), ('TONE68.TOS', tone68), ('DIR.TOS', dir_tos),
-             ('MINT68.TOS', mint68), ('ESCAPE.TOS', escape), ('NVDI.PRG', nvdi))
+             ('MINT68.TOS', mint68), ('ESCAPE.TOS', escape), ('NVDI.PRG', nvdi), ('GDOS.PRG', gdos))
     for name, make in progs:
         (out / name).write_bytes(make())
     print(f'mkprogs: {len(progs)} programs in {out}')

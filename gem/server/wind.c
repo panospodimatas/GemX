@@ -829,6 +829,7 @@ static void upd_note(void)
 
 static void let_go(struct lock *l, int kind)
 {
+    int was = l->owner;
     l->owner = -1, l->count = 0;
     grant(l, kind);
     if (l == &upd)
@@ -838,6 +839,11 @@ static void let_go(struct lock *l, int kind)
         if (wind_press(deferred.x, deferred.y) && drag.kind && !(gs->mbutton & 1))
             wind_release();                     /* the button let go meanwhile: the drag ends at once */
     }
+    /* the pointer resting on a title while a program held the screen (an editor holding it for its cursor, HiSoft
+     * BASIC's): its menu now that it lets go, as TOS's screen manager opens it -- not only when the pointer moves
+     * again (a program's lock, never the server's own: a menu closing must not open one again) */
+    if (l == &upd && was > 0 && upd.owner < 0 && mctrl.owner < 0 && gs->my < WF_MENU_H - 1)
+        menu_motion(gs->mx, gs->my);
 }
 
 static int update(int i, int16_t mode)
@@ -1071,6 +1077,10 @@ static void set(int i, struct gem_slot *s)
             r.w = 3 * WF_BOX;
         if (r.h < 3 * WF_BOX)
             r.h = 3 * WF_BOX;
+        if (!memcmp(&r, &old, sizeof(r)))
+            break;                          /* where it is, as it is: nothing redrawn, as TOS's (Papyrus sets it after
+                                             * each change of its text, and inverts its selection again for each
+                                             * WM_REDRAW: a redraw too many left it inverted where it was not) */
         w->prev = old;
         w->cur = r;
         if (w->open) {

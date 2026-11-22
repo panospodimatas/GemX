@@ -103,6 +103,8 @@ wait ^G5F: press ctrl-1$
 chord ctrl-1
 wait ^G5F: press ctrl-q$
 chord ctrl-q
+wait ^G5F: click open again$
+click left
 wait ^G5G: type a name$
 typed menus\r
 wait ^G5G: click a name$

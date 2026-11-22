@@ -166,8 +166,26 @@ def main(argv):
         base0.ssh('cd /tmp; (%s /X %s/NVDI.PRG > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, ATARI, log), timeout=30)
         text = wait_log(log, r'^GEM: ended', 60)
         check("NVDI.PRG: NVDI 5's font calls as Atari's binding reads them -- the cookie, Arial (Liberation Sans), "
-              "vst_arbpt32's fix31, vqt_advance32's ptsout[4..5], v_getbitmap_info's words and its bitmap",
+              "vst_arbpt32's fix31, vqt_advance32's ptsout[4..5], v_getbitmap_info's words and its bitmap, "
+              "vqt_fontinfo's last character 255 at most",
               'NVDI ok' in text, text[-500:])
+
+        # GDOS (2026-11-22): under C:\ASSIGN.SYS a program's fonts its fonts, as GDOS gives them (Timeworks Publisher's
+        # FONTWID.PRG); the printer's workstation opens with its own pixel size, none set up (the PDF file's), nothing
+        # made when nothing is printed
+        sys.path.insert(0, os.path.join(REPO, 'tests', '68k'))
+        import mkprogs  # noqa: E402
+        base0.ssh('mkdir -p %s/GDOS; rm -f ~/Documents/PRINT.PDF' % ATARI, timeout=30)
+        pim0.put(mkprogs.gate_fnt(), ATARI + '/GDOS/GATE.FNT', '644')
+        pim0.put(b'; the gem68 gate\'s GDOS\r\npath = C:\\GDOS\\\r\n01p SCREEN.SYS\r\nGATE.FNT\r\n21 PRINTER.SYS\r\n'
+                 b'GATE.FNT\r\n', ATARI + '/ASSIGN.SYS', '644')
+        log = '/tmp/gdos.out'
+        base0.ssh('cd /tmp; (%s /X %s/GDOS.PRG > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, ATARI, log), timeout=30)
+        text = wait_log(log, r'^GEM: ended', 60)
+        r, out = base0.ssh('rm -rf %s/ASSIGN.SYS %s/GDOS; ls ~/Documents/PRINT.PDF 2>&1' % (ATARI, ATARI), timeout=30)
+        check("GDOS.PRG: C:\\ASSIGN.SYS's font alone (GATE.FNT, its id 77), vqt_fontinfo 255 at most; v_opnwk(21) "
+              "the printer's, its pixel not the screen's 372 um, nothing made",
+              'GDOS ok' in text and 'No such file' in out, text[-500:] + out[-200:])
         base0.ssh('poweroff')
         m.ended(60)
     finally:

@@ -99,6 +99,10 @@ void vqt_extent(short handle, const char *string, short *extent);
 short vqt_width(short handle, short character, short *cell_width, short *left_delta,
                 short *right_delta);
 short vst_load_fonts(short handle, short reserved);
+/* GemX (GEM68): a GDOS's fonts instead of the system's -- the .FNT files names[] in dir, as an Atari's
+ * C:\ASSIGN.SYS names them; before the first vst_load_fonts */
+void vdi_gdos_fonts(const char *dir, const char *const *names, int n);
+void vdi_ws_gdos(short handle);             /* that workstation a GDOS program's: vst_load_fonts counts its fonts */
 void vst_unload_fonts(short handle, short reserved);
 short vqt_name(short handle, short element, char *name);
 short vqt_xname(short handle, short element, char *family, char *style, short *weight, short *width,

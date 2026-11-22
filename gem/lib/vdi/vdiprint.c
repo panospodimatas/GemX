@@ -521,6 +521,7 @@ struct prn_job {
     const struct paper *paper;
     cairo_surface_t *rec, *pdf;
     int pages, drawn;
+    int discard;                        /* to_file with no page: nothing written, no file made */
     short copies, sides;
     char printer[64], uri[256], title[120];
     short pens[PENS][3];
@@ -529,6 +530,10 @@ struct prn_job {
 static cairo_status_t pdf_write(void *closure, const unsigned char *data, unsigned int length)
 {
     struct prn_job *j = closure;
+    if (!j->f && j->discard)
+        return CAIRO_STATUS_SUCCESS;
+    if (!j->f && !(j->f = fopen(j->data, "wb")))   /* the PDF file's: made at its first page */
+        return CAIRO_STATUS_WRITE_ERROR;
     return fwrite(data, 1, length, j->f) == length ? CAIRO_STATUS_SUCCESS : CAIRO_STATUS_WRITE_ERROR;
 }
 
@@ -778,14 +783,19 @@ short vdi_prn_open(short device, const short *in, short *io, const PRN_SETTINGS 
     int deflt, n = load(list, VDI_PRINTERS, &deflt, &d);
     PRN_SETTINGS def;
     if (!s) {                               /* v_opnwk: the device's printer, the last settings */
-        if (device == 21 && !n)
-            return 0;                       /* no printer */
         if (device > 21 && device - 22 >= n)
             return 0;
         settings_of(&def, list, n, deflt, &d);
-        int i = device == 21 ? deflt : device - 22;
-        def.printer_id = i + 1;
-        copy(def.device, sizeof(def.device), list[i].name);
+        if (device == 21 && !n) {           /* no printer: the PDF file's -- a program that only measures with
+                                             * it (Timeworks Publisher's FONTWID.PRG) opens it, nothing made
+                                             * unless it prints a page */
+            def.printer_id = 0;
+            def.device[0] = 0;
+        } else {
+            int i = device == 21 ? deflt : device - 22;
+            def.printer_id = i + 1;
+            copy(def.device, sizeof(def.device), list[i].name);
+        }
         s = &def;
     }
     const VDI_PRINTER *p = NULL;
@@ -835,9 +845,8 @@ short vdi_prn_open(short device, const short *in, short *io, const PRN_SETTINGS 
         snprintf(deflt, sizeof(deflt), "%s/Documents/PRINT.PDF", home && *home ? home : "");
         const char *file = s->device[0] ? s->device : deflt;
         copy(j->data, sizeof(j->data), file);
-        j->f = fopen(file, "wb");
     }
-    if (!j->f) {
+    if (!j->f && !j->to_file) {
         free(j);
         return 0;
     }
@@ -853,8 +862,10 @@ short vdi_prn_open(short device, const short *in, short *io, const PRN_SETTINGS 
     if (!w) {
         if (j->pdf)
             cairo_surface_destroy(j->pdf);
-        fclose(j->f);
-        remove(j->data);
+        if (j->f) {
+            fclose(j->f);
+            remove(j->data);
+        }
         free(j);
         return 0;
     }
@@ -883,6 +894,7 @@ static void prn_close(struct ws *w)
 {
     struct prn_job *j = w->prn;
     page_out(w);
+    j->discard = j->to_file && !j->pages;
     if (j->pdf) {
         cairo_surface_finish(j->pdf);
         cairo_surface_destroy(j->pdf);
@@ -890,8 +902,11 @@ static void prn_close(struct ws *w)
     cairo_destroy(w->cr);
     w->cr = NULL;
     cairo_surface_destroy(j->rec);
-    int bad = ferror(j->f) != 0;
-    bad |= fclose(j->f) != 0;
+    int bad = 0;
+    if (j->f) {
+        bad = ferror(j->f) != 0;
+        bad |= fclose(j->f) != 0;
+    }
     if (!j->to_file) {
         if (!j->pages || bad) {
             remove(j->data);

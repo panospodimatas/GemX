@@ -448,12 +448,57 @@ static const struct fnt *fnt_points(const struct font *f, int points)
 
 /* ---- loading: vst_load_fonts ------------------------------------------------- */
 
-/* vst_load_fonts' directories, each ending in '\\': GEMVDI's PATH, ';'
+/* a GDOS's fonts (vdi_gdos_fonts): its PATH and the .FNT files its ASSIGN.SYS names; gdos_n < 0 none */
+#define GDOS_FONTS      64
+static char gdos_dir[128];
+static char gdos_names[GDOS_FONTS][16];
+static int gdos_n = -1;
+
+/* GEM68 (2026-11-22): an Atari program's C:\ASSIGN.SYS read, its fonts its workstations' -- the .FNT files it names
+ * in its PATH, as GDOS loads them, not the system's 56 (Timeworks Publisher's FONTWID.PRG keeps a table of about
+ * twenty and measures each font vst_load_fonts gives).  They come first in the table, the system's after them with
+ * ids from 1000 (GDOS's are its fonts' own: Swiss 2, Dutch 14), which the AES's own workstation still finds; a
+ * workstation marked so (vdi_ws_gdos) counts only them.  Before the first vst_load_fonts; dir a folder of this
+ * system's, names the files' (any case). */
+void vdi_gdos_fonts(const char *dir, const char *const *names, int n)
+{
+    snprintf(gdos_dir, sizeof(gdos_dir), "%s%s", dir, dir[0] && dir[strlen(dir) - 1] != '/' ? "/" : "");
+    gdos_n = 0;
+    for (int i = 0; i < n && gdos_n < GDOS_FONTS; i++)
+        snprintf(gdos_names[gdos_n++], sizeof(gdos_names[0]), "%s", names[i]);
+}
+
+static int ngdos;                           /* the GDOS's fonts loaded: fonts[1..ngdos] */
+
+void vdi_ws_gdos(short handle)
+{
+    struct ws *w = vdi_ws_of(handle);
+    if (w)
+        w->gdos = 1;
+}
+
+/* a new font's id: its place in the table; the system's from 1000 beside a GDOS's */
+static short new_id(void)
+{
+    return (short)(nfonts + 1 + (gdos_n >= 0 ? 1000 : 0));
+}
+
+static int gdos_named(const char *nm)
+{
+    for (int i = 0; i < gdos_n; i++)
+        if (!strcasecmp(gdos_names[i], nm))
+            return 1;
+    return 0;
+}
+
+/* vst_load_fonts' directories, each ending in '\\': a GDOS's PATH (vdi_gdos_fonts), GEMVDI's PATH, ';'
  * between them, else font_dirs. */
 static int load_dirs(char dirs[4][64])
 {
     const struct gemvdi_state *gv = vdi_gemvdi();
     int n = 0;
+    if (gdos_n >= 0)
+        snprintf(dirs[n++], 64, "%s", gdos_dir);    /* the GDOS's PATH first (its .FNT files only) */
     if (gv && gv->font_path[0]) {
         const char *s = gv->font_path;
         while (*s && n < 4) {
@@ -468,7 +513,7 @@ static int load_dirs(char dirs[4][64])
         }
         return n;
     }
-    for (unsigned d = 0; d < sizeof(font_dirs) / sizeof(font_dirs[0]); d++)
+    for (unsigned d = 0; d < sizeof(font_dirs) / sizeof(font_dirs[0]) && n < 3; d++)
         snprintf(dirs[n++], 64, "%s", font_dirs[d]);
     /* the person's own, ~/Fonts (2026-11-21): fonts they add, never the system's -- after it, so a family's style in
      * both is the system's */
@@ -503,7 +548,7 @@ static void aliases(void)
             if (strcmp(fonts[k].family, font_alias[a].family) || fonts[k].nbm)
                 continue;
             struct font *f = &fonts[nfonts];
-            if (font_probe(f, (short)(nfonts + 1), fonts[k].path, fonts[k].index, fonts[k].bpath[0] ? fonts[k].bpath : NULL))
+            if (font_probe(f, new_id(), fonts[k].path, fonts[k].index, fonts[k].bpath[0] ? fonts[k].bpath : NULL))
                 continue;
             snprintf(f->family, sizeof(f->family), "%s", font_alias[a].name);
             char full[120];
@@ -538,8 +583,8 @@ static int load_fonts(void)
             snprintf(pat, sizeof(pat), "%.63s%s", dirs[d], kinds[kk]);
             for (long r = Fsfirst(pat, 0); r >= 0 && n < MAX_FONTS; r = Fsnext()) {
                 const char *nm = dta.dta_name;
-                if (strlen(nm) < 5 || !strcmp(nm, "UNIFONT.OTF"))
-                    continue;           /* the system font */
+                if (strlen(nm) < 5 || !strcmp(nm, "UNIFONT.OTF") || (gdos_n >= 0 && d == 0))
+                    continue;           /* the system font; the GDOS's folder: its .FNT files only */
                 snprintf(names[n++], sizeof(names[0]), "%s", nm);
             }
         }
@@ -577,7 +622,7 @@ static int load_fonts(void)
                 }
                 for (long ii = ninst ? 1 : 0; ii <= ninst && !room(); ii++) {
                     long index = ii << 16 | fi;
-                    if (font_probe(&fonts[nfonts], (short)(nfonts + 1), p, index, index ? NULL : b))
+                    if (font_probe(&fonts[nfonts], new_id(), p, index, index ? NULL : b))
                         continue;
                     int dup = 0;            /* a family's style seen in an earlier folder: that one */
                     for (int k = 1; k < nfonts; k++)
@@ -592,7 +637,8 @@ static int load_fonts(void)
         snprintf(pat, sizeof(pat), "%.63s*.FNT", dirs[d]);
         n = 0;
         for (long r = Fsfirst(pat, 0); r >= 0 && n < MAX_FONTS; r = Fsnext())
-            snprintf(names[n++], sizeof(names[0]), "%s", dta.dta_name);
+            if (gdos_n < 0 || (d == 0 && gdos_named(dta.dta_name)))
+                snprintf(names[n++], sizeof(names[0]), "%s", dta.dta_name);
         for (int i = 0; i < n; i++)
             for (int j = i + 1; j < n; j++)
                 if (strcmp(names[j], names[i]) < 0) {
@@ -624,6 +670,8 @@ static int load_fonts(void)
                 f->nbm = 1;
             }
         }
+        if (gdos_n >= 0 && d == 0)
+            ngdos = nfonts - 1;                 /* the GDOS's: fonts[1..ngdos] */
     }
     free(names);
     aliases();
@@ -1092,6 +1140,8 @@ void vdi_text(struct ws *w, short op, short sub, short *c, short *in, short *pt,
     }
     case 119:                                       /* vst_load_fonts */
         io[0] = (short)load_fonts();
+        if (w->gdos && gdos_n >= 0)
+            io[0] = (short)ngdos;                   /* a program's under a GDOS: its fonts alone */
         w->t_loaded = io[0];                        /* vq_extnd(0)'s work_out[10] counts them (D118) */
         c[4] = 1;
         break;

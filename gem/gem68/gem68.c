@@ -67,35 +67,64 @@ static int is_ram(uint32_t a)
     return a < RAMTOP && !(a >= IO_BASE && a < FASTRAM);
 }
 
+/* GEM68WATCH=ADDR (hex), a debugging aid: each read and write of the long there, its value and the PC, on stderr */
+static uint32_t watch_at = 1;               /* (1: not yet asked; 0: none) */
+
+static void watched(const char *how, unsigned int a, int size, unsigned int v)
+{
+    if (watch_at == 1) {
+        const char *w = getenv("GEM68WATCH");
+        watch_at = w ? (uint32_t)strtoul(w, NULL, 16) & ~1u : 0;
+    }
+    if (watch_at && a < watch_at + 4 && a + (unsigned)size > watch_at)
+        fprintf(stderr, "GEM68: %s.%d %06X = %X at PC %06X\n", how, size, a, v,
+                (unsigned)m68k_get_reg(NULL, M68K_REG_PPC));
+}
+
 unsigned int m68k_read_memory_8(unsigned int a)
 {
-    return is_ram(a) ? G.mem[a] : 0xFF;
+    unsigned int v = is_ram(a) ? G.mem[a] : 0xFF;
+    if (watch_at)
+        watched("read", a, 1, v);
+    return v;
 }
 
 unsigned int m68k_read_memory_16(unsigned int a)
 {
-    return is_ram(a) ? rw(a) : 0xFFFF;
+    unsigned int v = is_ram(a) ? rw(a) : 0xFFFF;
+    if (watch_at)
+        watched("read", a, 2, v);
+    return v;
 }
 
 unsigned int m68k_read_memory_32(unsigned int a)
 {
-    return is_ram(a) ? rl(a) : 0xFFFFFFFFu;
+    unsigned int v = is_ram(a) ? rl(a) : 0xFFFFFFFFu;
+    if (watch_at)
+        watched("read", a, 4, v);
+    return v;
 }
 
 void m68k_write_memory_8(unsigned int a, unsigned int v)
 {
+    if (watch_at)
+        watched("write", a, 1, v);
     if (is_ram(a))
         G.mem[a] = (uint8_t)v;
 }
 
 void m68k_write_memory_16(unsigned int a, unsigned int v)
 {
+    if (watch_at)
+        watched("write", a, 2, v);
     if (is_ram(a))
         ww(a, (uint16_t)v);
 }
 
 void m68k_write_memory_32(unsigned int a, unsigned int v)
 {
+    if (watch_at)
+        watched("write", a, 4, v);
     if (is_ram(a))
         wl(a, v);
 }
@@ -360,8 +389,12 @@ uint32_t g68_call(uint32_t addr, uint32_t arg)
     m68k_set_reg(M68K_REG_A7, sp);
     m68k_set_reg(M68K_REG_PC, addr);
     calling = 1;
-    for (int k = 0; calling && !G.ended && k < 100000; k++)
+    for (int k = 0; calling && !G.ended && k < 100000; k++) {
         m68k_execute(10000);
+        g68_tick();                         /* the clocks on meanwhile: a Supexec'd routine waiting for _hz_200 to
+                                             * move (GEMBENCH times each test so) saw it stand still, ran until
+                                             * this loop gave up, and its times added up from test to test */
+    }
     uint32_t d0 = m68k_get_reg(NULL, M68K_REG_D0);
     m68k_set_context(saved);
     return d0;

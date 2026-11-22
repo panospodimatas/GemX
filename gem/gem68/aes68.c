@@ -546,6 +546,32 @@ static short geneva_format(int print, uint32_t buf, uint32_t fmt, uint32_t args)
     return 1;
 }
 
+static void gdos_assign(void);
+
+/* WF_NEWDESK's tree, a 68k program's (2026-11-22): the desktop the program's while it runs, as on TOS -- GEM.PRG
+ * told so (the Desktop's "1": no tree of the AES's), and its WM_REDRAW for the desktop (handle 0) answered here, the
+ * tree drawn in the desktop's visible rectangles, never given the program, which TOS never sends it (Timeworks
+ * Publisher's tool box and story list: wiped when its full-screen window closed) */
+static uint32_t desk68;
+static short desk68_root;
+
+static void desk68_draw(const short *m)
+{
+    OBJECT *t = shadow(desk68);
+    if (!t)
+        return;
+    short x, y, w, h;
+    wind_get(0, WF_FIRSTXYWH, &x, &y, &w, &h);
+    for (int k = 0; k < 256 && w > 0 && h > 0; k++) {
+        short x0 = x > m[4] ? x : m[4], y0 = y > m[5] ? y : m[5];
+        short x1 = x + w < m[4] + m[6] ? x + w : m[4] + m[6], y1 = y + h < m[5] + m[7] ? y + h : m[5] + m[7];
+        if (x1 > x0 && y1 > y0)
+            objc_draw(t, desk68_root, MAX_DEPTH, x0, y0, (short)(x1 - x0), (short)(y1 - y0));
+        wind_get(0, WF_NEXTXYWH, &x, &y, &w, &h);
+    }
+    unshadow(t);
+}
+
 void aes68(uint32_t pb)
 {
     uint32_t a_c = rl(pb), a_g = rl(pb + 4), a_in = rl(pb + 8), a_out = rl(pb + 12), a_ai = rl(pb + 16),
@@ -553,6 +579,10 @@ void aes68(uint32_t pb)
     if (!a_c)
         return;
     global_at = A(a_g);
+    gdos_assign();                          /* (before the AES draws: its fonts loaded with the GDOS's) */
+    static short tos_form;
+    if (!tos_form)
+        tos_form = ot_form_redraws(1);      /* FMD_FINISH tells the windows under it, as TOS's form_dial */
     short op = (short)rw(a_c);
     short in[40] = { 0 }, io[40] = { 0 };
     uint32_t ai68[8] = { 0 };
@@ -630,6 +660,10 @@ void aes68(uint32_t pb)
         if (in[1] == WF_NAME || in[1] == WF_INFO) {
             to_utf8((uint32_t)(uint16_t)in[2] << 16 | (uint16_t)in[3], s1, 128);
             put_ptr(in + 2, s1);
+        } else if (in[1] == WF_NEWDESK && in[0] == 0) {
+            desk68 = (uint32_t)(uint16_t)in[2] << 16 | (uint16_t)in[3];
+            desk68_root = in[4];
+            in[2] = (short)(desk68 != 0), in[3] = in[4] = in[5] = 0;    /* GEM.PRG: the desktop this program's, or not */
         } else if (in[1] == WF_NEWDESK) {
             io[0] = 1;
             done = 1;
@@ -749,8 +783,47 @@ void aes68(uint32_t pb)
     if (!done) {
         short ctl[5] = { op, 16, (short)rw(a_c + 4), 4, (short)rw(a_c + 8) };
         AESPB apb = { ctl, NULL, in, io, ai, ao };
-        aes(&apb);
+        static int atrace = -1;             /* GEM68TRACE=3: the AES's calls too, and the messages they give; 4 each
+                                             * call as it begins as well (one that waits seen) */
+        if (atrace < 0)
+            atrace = getenv("GEM68TRACE") ? atoi(getenv("GEM68TRACE")) : 0;
+        if (atrace >= 4)
+            fprintf(stderr, "GEM68: AES %d begins (in %d %d %d %d %d)\n", op, in[0], in[1], in[2], in[3], in[4]);
+        /* AES 4's window messages (WM_UNTOPPED, WM_ONTOP, WM_BOTTOMED) only to a program that knows AES 4 -- one that
+         * asked appl_getinfo or told shel_write(9) the messages it understands; TOS 1-3's programs never had them
+         * (Alice Pascal: "Error: Code not handled" for WM_ONTOP at its start, 2026-11-22) */
+        static int aes4;
+        if (op == 130 || (op == 121 && in[0] == 9))
+            aes4 = 1;
+        for (;;) {
+            aes(&apb);
+            int got = op == 23 || (op == 25 && (io[0] & MU_MESAG));
+            if (got && !aes4 && (msg[0] == 30 || msg[0] == 31 || msg[0] == 33)) {
+                if (op == 25 && (io[0] & ~MU_MESAG)) {
+                    io[0] &= ~MU_MESAG;
+                    break;
+                }
+                continue;
+            }
+            if (desk68 && got && msg[0] == WM_REDRAW && msg[3] == 0) {
+                desk68_draw(msg);           /* the program's desk, drawn here; the message not its */
+                if (op == 25 && (io[0] & ~MU_MESAG)) {
+                    io[0] &= ~MU_MESAG;
+                    break;
+                }
+                continue;
+            }
+            break;
+        }
         aes_out = ctl[2];
+        atrace = atrace >= 3 ? atrace : 0;
+        if (atrace && !(op == 25 && io[0] == MU_TIMER))
+            fprintf(stderr, "GEM68: AES %d (in %d %d %d %d %d; %d %d) -> %d %d %d%s\n", op, in[0], in[1], in[2], in[3],
+                    in[4], in[14], in[15], io[0], io[1], io[2],
+                    (op == 23 || (op == 25 && (io[0] & MU_MESAG))) ? " msg" : "");
+        if (atrace && (op == 23 || (op == 25 && (io[0] & MU_MESAG))))
+            fprintf(stderr, "GEM68:   msg %d %d %d %d %d %d %d %d\n", msg[0], msg[1], msg[2], msg[3], msg[4], msg[5],
+                    msg[6], msg[7]);
         if (op == 20)
             io[0] = key_set(io[0]);
         else if (op == 25 && (io[0] & MU_KEYBD))
@@ -874,6 +947,64 @@ static char outline_flags[4096], devinfo[3][256];
 static short errvar;
 static uint8_t fontheader[420];
 
+/* GDOS's fonts (2026-11-22): C:\ASSIGN.SYS, if the person has one, read once before the first vst_load_fonts --
+ * its PATH and the font files it names under its devices -- and those the workstations' fonts (vdi_gdos_fonts),
+ * as GDOS loads them; none: the system's */
+static int gdos_on;                         /* C:\ASSIGN.SYS's fonts given the VDI */
+
+static void gdos_assign(void)
+{
+    static int done;
+    if (done)
+        return;
+    done = 1;
+    char p[700];
+    snprintf(p, sizeof(p), "%s/ASSIGN.SYS", gem68_croot());
+    FILE *f = fopen(p, "r");
+    if (!f) {
+        snprintf(p, sizeof(p), "%s/assign.sys", gem68_croot());
+        f = fopen(p, "r");
+    }
+    if (!f)
+        return;
+    char line[256], dir[700] = "", names[64][16];
+    const char *np[64];
+    int n = 0;
+    while (fgets(line, sizeof(line), f)) {
+        char *s = line;
+        while (*s == ' ' || *s == '\t')
+            s++;
+        char *e = s + strcspn(s, ";\r\n");
+        *e = 0;
+        while (e > s && (e[-1] == ' ' || e[-1] == '\t'))
+            *--e = 0;
+        if (!*s)
+            continue;
+        if (!strncasecmp(s, "path", 4) && strchr(s, '=')) {
+            char *q = strchr(s, '=') + 1;
+            while (*q == ' ')
+                q++;
+            gem68_path(q, dir, sizeof(dir));
+            continue;
+        }
+        if ((*s >= '0' && *s <= '9') || strlen(s) >= sizeof(names[0]))
+            continue;                       /* a device's line (01p SCREEN.SYS): its fonts follow it */
+        int seen = 0;
+        for (int i = 0; i < n; i++)
+            seen |= !strcasecmp(names[i], s);
+        if (!seen && n < 64) {
+            snprintf(names[n], sizeof(names[0]), "%s", s);
+            np[n] = names[n];
+            n++;
+        }
+    }
+    fclose(f);
+    if (dir[0]) {
+        vdi_gdos_fonts(dir, np, n);
+        gdos_on = 1;
+    }
+}
+
 void vdi68(uint32_t pb)
 {
     uint32_t a_c = rl(pb), a_in = rl(pb + 4), a_pt = rl(pb + 8), a_io = rl(pb + 12), a_po = rl(pb + 16);
@@ -893,6 +1024,7 @@ void vdi68(uint32_t pb)
     short *turned[2] = { NULL, NULL };
     uint32_t form_at[2] = { 0, 0 };
     size_t form_words[2] = { 0, 0 };
+    gdos_assign();                          /* C:\ASSIGN.SYS's fonts, if it has one: before the first font loaded */
     switch (op) {
     case 8: case 116:
         for (int k = 0; k < nin; k++)
@@ -1112,6 +1244,10 @@ void vdi68(uint32_t pb)
         io[10] = (short)(at >> 16), io[11] = (short)at;
         nio = 12;
     }
+    /* vqt_fontinfo: the Atari's 256 characters at most (point_of maps them), not Unicode's 65535 -- read as -1, a loop
+     * over a font's characters never ended (Timeworks Publisher's FONTWID.PRG wrote its width table for ever) */
+    if (op == 131 && nio > 1 && (uint16_t)io[1] > 255)
+        io[1] = 255;
     for (int k = 0; k < nio && a_io; k++)
         ww(a_io + 2u * k, (uint16_t)io[k]);
     for (int k = 0; k < 2 * npo && a_po; k++)
@@ -1121,9 +1257,9 @@ void vdi68(uint32_t pb)
     if (vtrace < 0)
         vtrace = getenv("GEM68TRACE") && atoi(getenv("GEM68TRACE")) >= 2;
     if (vtrace && op != 8 && op != 116)
-        fprintf(stderr, "GEM68: VDI %d/%d (in %d: %d %d; pts %d: %d %d) -> out %d: %d %d\n", op, c[5], nin,
-                nin ? in[0] : 0, nin > 1 ? in[1] : 0, npt, npt ? pt[0] : 0, npt ? pt[1] : 0, nio, nio ? io[0] : 0,
-                nio > 1 ? io[1] : 0);
+        fprintf(stderr, "GEM68: VDI %d/%d (in %d: %d %d; pts %d: %d %d %d %d) -> out %d: %d %d\n", op, c[5], nin,
+                nin ? in[0] : 0, nin > 1 ? in[1] : 0, npt, npt ? pt[0] : 0, npt ? pt[1] : 0, npt > 1 ? pt[2] : 0,
+                npt > 1 ? pt[3] : 0, nio, nio ? io[0] : 0, nio > 1 ? io[1] : 0);
     if (vtrace && op == 239 && nio >= 12)
         fprintf(stderr, "GEM68:   bitmap %dx%d adv %d/%d off %d.%d/%d.%d at %x\n", io[0], io[1], io[2], io[4], io[6],
                 (uint16_t)io[7], io[8], (uint16_t)io[9], (unsigned)((uint16_t)io[10] << 16 | (uint16_t)io[11]));
@@ -1135,12 +1271,15 @@ void vdi68(uint32_t pb)
                 po[5], po[6], po[7], po[8], po[9]);
     if (op == 1 || op == 100)
         ww(a_c + 12, (uint16_t)c[6]);
+    if ((op == 1 || op == 100) && c[5] == 0 && c[6] > 0 && gdos_on)
+        vdi_ws_gdos(c[6]);                  /* the program's workstation: the GDOS's fonts its */
     if ((op == 1 || op == 100) && nio > 13 && a_io)
         ww(a_io + 2u * 13, 16);
     /* a pixel's size: the ST high resolution's square 372 um, not the screen's 265 -- the same square pixel to a
      * program drawing circles, and the size the ST's files were made at (1st Word Plus's IMG pictures, which it
-     * shows only at their own pixel size) */
-    if ((op == 1 || op == 100) && nio > 4 && a_io)
+     * shows only at their own pixel size) -- the screen's only: a printer's its own (Timeworks Publisher's
+     * FONTWID.PRG reckons the printer's dots per inch from it: "Error in DPI" at 372 um) */
+    if ((op == 100 || (op == 1 && nin > 0 && in[0] >= 1 && in[0] <= 10)) && nio > 4 && a_io)
         ww(a_io + 2u * 3, 372), ww(a_io + 2u * 4, 372);
     if (op == 102 && in[0] == 1 && nio > 4 && a_io)
         ww(a_io + 2u * 4, 4);

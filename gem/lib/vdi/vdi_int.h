@@ -57,6 +57,7 @@ struct ws {
     /* text (vditext.c) */
     int      t_font;                /* index in the font table */
     short    t_loaded;              /* the fonts vst_load_fonts added for it (D118) */
+    short    gdos;                  /* a GEM68 program's under its C:\ASSIGN.SYS: only the GDOS's fonts counted */
     double   t_size;                /* the em's pixels */
     short    t_rotation, t_color, t_effects, t_halign, t_valign;
     /* input (vdiinput.c): each device's mode, 1 request, 2 sample */

@@ -91,6 +91,17 @@ void aes_screen_back(void)
     free(kept[nkept].pixels);
 }
 
+/* GemX (2026-11-22): FMD_FINISH also asks GEM.PRG to have the area redrawn -- the windows' owners a WM_REDRAW --
+ * though what was under it is put back, as TOS's form_dial does: a GEM68 program waits for it (Timeworks Publisher
+ * after its file selector, evnt_mesag for the redraw before it loads the document) */
+static int tos_redraws;
+
+short ot_form_redraws(short on)
+{
+    tos_redraws = on != 0;
+    return 1;
+}
+
 short aes_form_dial(short flag, short lx, short ly, short lw, short lh, short x, short y, short w, short h)
 {
     switch (flag) {
@@ -107,8 +118,13 @@ short aes_form_dial(short flag, short lx, short ly, short lw, short lh, short x,
         if (!nkept) {                       /* nothing kept: drawn again, as GEM's FMD_FINISH */
             short in[4] = { x, y, w, h };
             aes_server(51, in, 4, NULL, 0);
-        } else
+        } else {
             aes_screen_back();
+            if (tos_redraws) {              /* (and told, as TOS's: an outline's room too) */
+                short in[4] = { (short)(x - 3), (short)(y - 3), (short)(w + 6), (short)(h + 6) };
+                aes_server(51, in, 4, NULL, 0);
+            }
+        }
         break;
     }
     return 1;

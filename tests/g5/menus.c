@@ -345,6 +345,30 @@ int main(void)
     check(!one && got && m[3] == T_FILE && m[4] == QUIT,
           "an item's key: Ctrl+Q chooses Quit (MN_SELECTED), Ctrl+1 nothing (its code Ctrl+Q's, a digit no letter)");
 
+    /* a title pointed at while the program holds the screen: not opened then, opened once it lets go, the pointer
+     * still -- as TOS's screen manager does (HiSoft BASIC's editor holds it for its cursor: its menus opened only
+     * when the pointer came while it did not, 2026-11-22) */
+    mouse_to(300, 300);
+    evnt_timer(300);
+    wind_update(BEG_UPDATE);
+    mouse_to(120, 8);
+    evnt_timer(500);
+    int held_dark = dark(100, 3, 148, 15);
+    wind_update(END_UPDATE);
+    evnt_timer(500);
+    int let_dark = dark(100, 3, 148, 15);
+    mouse_to(120, 19 + 8);                       /* onto "Open..." */
+    printf("G5F: click open again\n");
+    got = wait_msg(MN_SELECTED, m, 5000);
+    released();
+    if (got)
+        menu_tnormal(menu, m[3], 1);
+    printf("G5F = held: title dark %d while held, %d after; got %d item %d\n", held_dark, let_dark, got,
+           got ? m[4] : -1);
+    check(held_dark < 300 && let_dark > 300 && got && m[3] == T_FILE && m[4] == OPEN,
+          "a title pointed at while the screen is held: its menu opens when the program lets go");
+    evnt_timer(200);
+
     /* the bar hidden */
     menu_bar(menu, MENU_HIDE);
     evnt_timer(200);

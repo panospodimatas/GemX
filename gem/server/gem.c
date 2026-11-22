@@ -205,11 +205,34 @@ static void try_event(int i);
 static int buttons_wanted(const int16_t *intin, int16_t b);
 
 /* a message into a program's queue, as appl_write puts one: 16 bytes */
+#ifndef WM_REDRAW
+#define WM_REDRAW       20
+#endif
+
 void gem_message(int to, const int16_t m[8])
 {
     if (!alive(to) || to == 0 || GEM_QUEUE - gs->slot[to].qlen < 16)
         return;
     struct gem_slot *d = &gs->slot[to];
+    /* a window's WM_REDRAW while one of the server's for it waits: that one made the rectangle of both, as TOS's
+     * AES merges them -- not two redraws of the same part (a program inverting its selection in each) */
+    if (m[0] == WM_REDRAW && m[1] == 0 && d->qlen % 16 == 0)   /* (whole messages only: appl_write's any length) */
+        for (uint32_t at = 0; at + 16 <= d->qlen; at += 16) {
+            int16_t q[8];
+            uint8_t *qb = (uint8_t *)q;
+            for (uint32_t k = 0; k < 16; k++)
+                qb[k] = d->queue[(d->qhead + at + k) % GEM_QUEUE];
+            if (q[0] != WM_REDRAW || q[1] != 0 || q[3] != m[3])
+                continue;
+            int x0 = q[4] < m[4] ? q[4] : m[4], y0 = q[5] < m[5] ? q[5] : m[5];
+            int x1 = q[4] + q[6] > m[4] + m[6] ? q[4] + q[6] : m[4] + m[6];
+            int y1 = q[5] + q[7] > m[5] + m[7] ? q[5] + q[7] : m[5] + m[7];
+            q[4] = (int16_t)x0, q[5] = (int16_t)y0, q[6] = (int16_t)(x1 - x0), q[7] = (int16_t)(y1 - y0);
+            for (uint32_t k = 0; k < 16; k++)
+                d->queue[(d->qhead + at + k) % GEM_QUEUE] = qb[k];
+            try_event(to);
+            return;
+        }
     const uint8_t *b = (const uint8_t *)m;
     for (uint32_t k = 0; k < 16; k++)
         d->queue[(d->qhead + d->qlen + k) % GEM_QUEUE] = b[k];

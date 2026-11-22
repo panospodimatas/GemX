@@ -164,8 +164,9 @@ static void name_of(int i)
 static void desk_menu(short first, short desk)
 {
     name_of(owner);
-    if (owner == wind_desk_owner())
-        snprintf(prog_name, sizeof(prog_name), "\x02 %s ", "Desk");
+    if (owner == wind_desk_owner() && !gs->slot[owner].title[0])
+        snprintf(prog_name, sizeof(prog_name), "\x02 %s ", "Desk");    /* (the Desktop's; a GEM68 program's own
+                                                                         * desk keeps its "NAME (68K)") */
     short ih = ob_head(tree, desk) > 0 && tree[ob_head(tree, desk)].ob_height > 0 ? tree[ob_head(tree, desk)].ob_height : 18;
     short iw = tree[desk].ob_width > 208 ? tree[desk].ob_width : 208;
     short second = ob_next(tree, first), old_next_x = -1;

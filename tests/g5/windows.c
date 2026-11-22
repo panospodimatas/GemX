@@ -239,6 +239,27 @@ int main(void)
     GRECT now = rect(h1, WF_CURRXYWH), prev = rect(h1, WF_PREVXYWH);
     check(!memcmp(&now, &to, sizeof(to)) && !memcmp(&prev, &c1, sizeof(c1)),
           "wind_set(WF_CURRXYWH): moved; WF_PREVXYWH where it was");
+    /* where it is again: nothing redrawn, as TOS's; made bigger: its old and new places redrawn in ONE WM_REDRAW,
+     * the server's while one of its waits merged into it, as TOS's AES does (Papyrus inverted its selection again for
+     * each, 2026-11-22) */
+    wait_msg(-1, -1, m, 300);
+    wind_set_grect(h1, WF_CURRXYWH, &to);
+    int same = wait_msg(WM_REDRAW, h1, m, 600);
+    GRECT big = { to.g_x, to.g_y, (short)(to.g_w + 40), (short)(to.g_h + 30) };
+    wind_set_grect(h1, WF_CURRXYWH, &big);
+    GRECT bwork = rect(h1, WF_WORKXYWH), u = { 0, 0, 0, 0 };
+    evnt_timer(300);                            /* (both sent before it asks) */
+    int nrd = 0;
+    while (wait_msg(WM_REDRAW, h1, m, 400)) {
+        nrd++;
+        u = (GRECT){ m[4], m[5], m[6], m[7] };
+    }
+    printf("G5E = redraws: same place %d, bigger %d (%d %d %d %d, work %d %d %d %d)\n", same, nrd, u.g_x, u.g_y, u.g_w,
+           u.g_h, bwork.g_x, bwork.g_y, bwork.g_w, bwork.g_h);
+    check(!same && nrd == 1 && !memcmp(&u, &bwork, sizeof(u)),
+          "wind_set(WF_CURRXYWH): the same place, no WM_REDRAW; bigger, one, its old and new parts merged");
+    wind_set_grect(h1, WF_CURRXYWH, &to);
+    wait_msg(-1, -1, m, 300);
     w1 = rect(h1, WF_WORKXYWH);
 
     /* its own window on top: the keys its, whichever program registered last */
