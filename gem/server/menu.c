@@ -1453,7 +1453,7 @@ static void show_box(int lv, short box, short x, short y)
             GRECT ir;
             const char *s = (tree[it].ob_type & 0xFF) == G_STRING && tree[it].ob_spec.free_string ?
                             tree[it].ob_spec.free_string : "";
-            while (*s == ' ')
+            while (*s == ' ' || (*s > 0 && *s < ' '))      /* (the words: a submenu's mark, \1, left out) */
                 s++;
             ob_rect(tree, it, &ir);
             n += snprintf(line + n, sizeof(line) - (size_t)n, " \"%.40s\" %d,%d;", s, x + ir.g_x + ir.g_w / 2,

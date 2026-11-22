@@ -243,7 +243,7 @@ def main(argv):
         base0.ssh(r"printf '\202\234\240\230\n' > /tmp/np-gr.txt; mkdir -p ~/Atari ~/.config/gemx; "
                   r"printf 'Gr\201\236\n' > ~/Atari/np-st.txt; printf 'CP737\t/tmp/np-gr.txt\n' > ~/.config/gemx/NOTEPAD.ENC",
                   timeout=30)
-        start(NOTEPAD + ' +/tmp/np-gr.txt ~/Atari/np-st.txt', 'notepad2.out')
+        start(NOTEPAD + ' +/tmp/np-gr.txt +/home/gate/Atari/np-st.txt', 'notepad2.out')   # (a program's arguments: +)
         text = wait_log('notepad2.out', r'^NOTEPAD: ready', 90)
         encs = re.findall(r'^NOTEPAD: encoding (\S+)$', text, re.M)
         check('Notepad: the remembered CP737 file and the ~/Atari one in the Atari ST set (%s)' % ', '.join(encs),
@@ -256,7 +256,8 @@ def main(argv):
               re.search(r'^NOTEPAD: converted to UTF-8$', text, re.M), text[-600:])
         m.keys('ctrl', 's')
         text = wait_log('notepad2.out', r'^NOTEPAD: saved in ', 20)
-        r, saved = base0.ssh('cat ~/Atari/np-st.txt', timeout=30)
+        r, saved = base0.ssh('od -An -tx1 ~/Atari/np-st.txt', timeout=30)    # (its bytes: ST's if not converted)
+        saved = bytes.fromhex(''.join(saved.split())).decode('utf-8', 'replace') if r == 0 else saved
         check('Notepad: saved in UTF-8, the ST\'s ü and ß kept (%r)' % saved.strip(),
               re.search(r'^NOTEPAD: saved in UTF-8$', text, re.M) and saved.strip() == 'Grüß', text[-300:])
         m.keys('ctrl', 'tab')                       # the Greek file
