@@ -1,0 +1,42 @@
+# bash (bash) in eu: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: eu\n"
+
+# from: LibreOffice
+msgid " line "
+msgstr "lerroa"
+
+# from: Gnumeric
+msgid "'\n\n"
+msgstr "'"
+
+# from: KDE Frameworks
+msgid "Continue"
+msgstr "Jarraitu"
+
+# from: Gnumeric
+msgid "Done"
+msgstr "Eginda"
+
+# from: GTK 3
+msgid "Quit"
+msgstr "Irten"
+
+# from: Gnumeric
+msgid "Running"
+msgstr "Exekutatzen"
+
+# from: GNOME Settings
+msgid "Stopped"
+msgstr "Geldituta"
+
+# from: Gnumeric
+msgid "Unknown error"
+msgstr "Errore ezezaguna"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "ezezaguna"

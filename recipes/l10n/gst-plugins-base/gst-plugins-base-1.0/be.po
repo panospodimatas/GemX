@@ -1,0 +1,18 @@
+# gst-plugins-base (gst-plugins-base-1.0) in be: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: be\n"
+
+# from: GTK 3
+msgid "Paused"
+msgstr "Прыпынена"
+
+# from: GLib
+msgid "Print version information and exit"
+msgstr "Вывесці звесткі пра версію і выйсці"
+
+# from: GTK 3
+msgid "Volume"
+msgstr "Гучнасць"

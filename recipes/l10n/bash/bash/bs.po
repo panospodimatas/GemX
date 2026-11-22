@@ -1,0 +1,42 @@
+# bash (bash) in bs: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bs\n"
+
+# from: LibreOffice
+msgid " line "
+msgstr "linija"
+
+# from: Gnumeric
+msgid "'\n\n"
+msgstr "'"
+
+# from: KDE Frameworks
+msgid "Continue"
+msgstr "Nastavi"
+
+# from: Gnumeric
+msgid "Done"
+msgstr "Urađeno"
+
+# from: GTK 3
+msgid "Quit"
+msgstr "Izlaz"
+
+# from: Gnumeric
+msgid "Running"
+msgstr "Radim"
+
+# from: GNOME Settings
+msgid "Stopped"
+msgstr "Zaustavljen"
+
+# from: Gnumeric
+msgid "Unknown error"
+msgstr "Nepoznata greška"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "nepoznato"

@@ -1,0 +1,26 @@
+# bash (bash) in szl: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: szl\n"
+
+# from: LibreOffice
+msgid " line "
+msgstr "linijo"
+
+# from: LibreOffice
+msgid "'\n\n"
+msgstr "'"
+
+# from: LibreOffice
+msgid "Continue"
+msgstr "Dalij"
+
+# from: Firefox
+msgid "Done"
+msgstr "Fertich"
+
+# from: LibreOffice
+msgid "unknown"
+msgstr "niyznōme"

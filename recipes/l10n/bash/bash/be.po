@@ -1,0 +1,38 @@
+# bash (bash) in be: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: be\n"
+
+# from: LibreOffice
+msgid " line "
+msgstr "радок"
+
+# from: LibreOffice
+msgid "'\n\n"
+msgstr "'"
+
+# from: KDE Frameworks
+msgid "Continue"
+msgstr "Працягнуць"
+
+# from: GNOME Settings
+msgid "Done"
+msgstr "Гатова"
+
+# from: GTK 3
+msgid "Quit"
+msgstr "Выйсці"
+
+# from: GNOME Settings
+msgid "Stopped"
+msgstr "Спынена"
+
+# from: GNOME Settings
+msgid "Unknown error"
+msgstr "Невядомая памылка"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "невядома"

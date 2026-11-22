@@ -1,0 +1,30 @@
+# bash (bash) in hsb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hsb\n"
+
+# from: LibreOffice
+msgid " line "
+msgstr "linka"
+
+# from: LibreOffice
+msgid "'\n\n"
+msgstr "'"
+
+# from: KDE KIO
+msgid "Continue"
+msgstr "Pokročować"
+
+# from: Firefox
+msgid "Done"
+msgstr "Dokónčene"
+
+# from: KDE Frameworks
+msgid "Quit"
+msgstr "Kónc"
+
+# from: LibreOffice
+msgid "unknown"
+msgstr "njeznaty"

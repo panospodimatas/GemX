@@ -1,0 +1,26 @@
+# bash (bash) in dsb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: dsb\n"
+
+# from: LibreOffice
+msgid " line "
+msgstr "smužka"
+
+# from: LibreOffice
+msgid "'\n\n"
+msgstr "'"
+
+# from: LibreOffice
+msgid "Continue"
+msgstr "Pókšacowaś"
+
+# from: Firefox
+msgid "Done"
+msgstr "Dokóńcony"
+
+# from: LibreOffice
+msgid "unknown"
+msgstr "njeznaty"

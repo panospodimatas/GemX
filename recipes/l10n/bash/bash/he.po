@@ -1,0 +1,38 @@
+# bash (bash) in he: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: he\n"
+
+# from: LibreOffice
+msgid " line "
+msgstr "שורה"
+
+# from: Gnumeric
+msgid "'\n\n"
+msgstr "'"
+
+# from: KDE Frameworks
+msgid "Continue"
+msgstr "המשך"
+
+# from: GNOME Settings
+msgid "Done"
+msgstr "סיום"
+
+# from: GTK 3
+msgid "Quit"
+msgstr "יציאה"
+
+# from: GNOME Settings
+msgid "Stopped"
+msgstr "נעצרה"
+
+# from: Gnumeric
+msgid "Unknown error"
+msgstr "שגיאה לא ידועה"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "לא ידוע"

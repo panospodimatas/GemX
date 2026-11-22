@@ -13,6 +13,8 @@ English.  The system's assembly (tools/userland.py) merges them in:
 
     py -I tools/l10nfill.py make PROGRAM [--po LL=LABEL=PATH ...] [--donors FILE]   the additions (the donors' catalogues)
     PROGRAM: gnumeric, abiword, claws, geany, mc, gtk3, glib, netsurf
+    py -I tools/l10nfill.py make-mo PACKAGE [--donors FILE]          any package, from the catalogues it installs
+    py -I tools/l10nfill.py make-src PACKAGE DOMAIN [--donors FILE]  any package, from its source's po/
 """
 import glob
 import os
@@ -248,11 +250,38 @@ def key_parts(k):
 
 def make_mo(pkgname, pkg_dir, extra, self_label=None):
     """the additions of every domain pkg_dir installs, for every language GemX speaks"""
-    import podonor
     for dom, folders in sorted(pkg_domains(pkg_dir).items()):
+        fill_domain(pkgname, dom, {d: read_mo(p) for d, p in folders.items()}, extra, self_label)
+
+
+def make_src(pkgname, dom, extra, self_label=None):
+    """the additions of a package's domain from its source's po/*.po -- for one built without its translations
+    until now (bash, GStreamer: built again with them, it installs DOMAIN.mo)"""
+    import mkmo
+    import pkg
+    src = pkg.unpack(pkgname)
+    cats = {}
+    tmp = os.path.join(os.environ.get('TEMP', '/tmp'), 'l10nfill-src.po')
+    for p in glob.glob(os.path.join(src, 'po', '*.po')):
+        raw = open(p, 'rb').read()          # (in the charset its header names: bash's older ones are not UTF-8)
+        m = re.search(rb'charset=([-\w]+)', raw)
+        try:
+            text = raw.decode(m.group(1).decode() if m else 'utf-8')
+        except (LookupError, UnicodeDecodeError):
+            text = raw.decode('utf-8', 'replace')
+        open(tmp, 'w', encoding='utf-8').write(text)
+        cats[os.path.basename(p)[:-3]] = mkmo.parse(tmp)
+    fill_domain(pkgname, dom, cats, extra, self_label)
+
+
+def fill_domain(pkgname, dom, cats, extra, self_label=None):
+    """the additions of one domain: cats {locale folder: {key: translation}} (all of them together: its English)"""
+    import podonor
+    if True:
+        folders = cats
         allkeys = {}
-        for d, p in folders.items():
-            for k, v in read_mo(p).items():
+        for d, pairs in cats.items():
+            for k, v in pairs.items():
                 if k:
                     allkeys.setdefault(k, v.count('\0') + 1)
         os.makedirs(os.path.join(L10N, pkgname, dom), exist_ok=True)
@@ -260,7 +289,7 @@ def make_mo(pkgname, pkg_dir, extra, self_label=None):
         for ll in langs():
             tabs = [t for t in podonor.donor_tables(ll, [e for e in extra if e[0] == ll]) if t[0] != self_label]
             od = own_folder(folders, ll)
-            own = read_mo(folders[od]) if od else {}
+            own = folders[od] if od else {}
             adds = []
             for k, nforms in sorted(allkeys.items()):
                 if own.get(k):
@@ -400,6 +429,14 @@ def main(argv):
                 if line.strip():
                     extra.append(tuple(line.strip().split('=', 2)))
         make_mo(argv[1], os.path.join(pkg.DEST, argv[1]), extra)       # (out/pkg/NAME: the package built)
+        return 0
+    if len(argv) >= 3 and argv[0] == 'make-src':     # make-src PACKAGE DOMAIN [--donors FILE]: from its source's po/
+        extra = []
+        if '--donors' in argv:
+            for line in open(argv[argv.index('--donors') + 1], encoding='utf-8'):
+                if line.strip():
+                    extra.append(tuple(line.strip().split('=', 2)))
+        make_src(argv[1], argv[2], extra)
         return 0
     if len(argv) >= 2 and argv[0] == 'make' and argv[1] == 'netsurf':
         extra = []

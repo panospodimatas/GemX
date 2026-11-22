@@ -1,0 +1,22 @@
+# gstreamer (gstreamer-1.0) in he: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: he\n"
+
+# from: KDE KIO
+msgid ", "
+msgstr ", "
+
+# from: GTK 3
+msgid "Make all warnings fatal"
+msgstr "Make all warnings fatal"
+
+# from: Gnumeric
+msgid "comment"
+msgstr "הערה"
+
+# from: GLib
+msgid "deprecated"
+msgstr "מיושן"

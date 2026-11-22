@@ -1,0 +1,38 @@
+# bash (bash) in is: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: is\n"
+
+# from: LibreOffice
+msgid " line "
+msgstr "lína"
+
+# from: LibreOffice
+msgid "'\n\n"
+msgstr "'"
+
+# from: KDE Frameworks
+msgid "Continue"
+msgstr "Halda áfram"
+
+# from: GNOME Settings
+msgid "Done"
+msgstr "Lokið"
+
+# from: GTK 3
+msgid "Quit"
+msgstr "Hætta"
+
+# from: GNOME Settings
+msgid "Stopped"
+msgstr "Stöðvað"
+
+# from: GNOME Settings
+msgid "Unknown error"
+msgstr "Óþekkt villa"
+
+# from: GTK 3
+msgid "unknown"
+msgstr "óþekkt"

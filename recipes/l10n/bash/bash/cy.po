@@ -1,0 +1,30 @@
+# bash (bash) in cy: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cy\n"
+
+# from: LibreOffice
+msgid " line "
+msgstr "llinell"
+
+# from: LibreOffice
+msgid "'\n\n"
+msgstr "'"
+
+# from: KDE KIO
+msgid "Continue"
+msgstr "Parhau"
+
+# from: Debian apt
+msgid "Done"
+msgstr " Wedi Gorffen"
+
+# from: GTK 3
+msgid "Quit"
+msgstr "Gadael"
+
+# from: LibreOffice
+msgid "unknown"
+msgstr "anhysbys"

@@ -1,0 +1,22 @@
+# gstreamer (gstreamer-1.0) in ga: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ga\n"
+
+# from: KDE KIO
+msgid ", "
+msgstr ", "
+
+# from: Gnumeric
+msgid "LEVEL"
+msgstr "LEIBHÉAL"
+
+# from: GTK 3
+msgid "Make all warnings fatal"
+msgstr "Déan marfach gach rabhadh"
+
+# from: Gnumeric
+msgid "date"
+msgstr "dáta"
