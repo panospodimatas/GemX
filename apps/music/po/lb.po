@@ -1,0 +1,114 @@
+# res_music, lb: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lb\n"
+
+#. Music
+msgid "TXT_MUSIC"
+msgstr ""
+
+# from: Geany
+#. File
+msgid "TXT_FILE"
+msgstr "Fichier"
+
+#. Playback
+msgid "TXT_PLAYBACK"
+msgstr ""
+
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr ""
+
+#. Reload the songs
+msgid "TXT_RELOAD"
+msgstr ""
+
+# from: KDE Frameworks
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Ophalen"
+
+#. Play / Pause
+msgid "TXT_PLAY_PAUSE"
+msgstr ""
+
+#. Next song
+msgid "TXT_NEXT"
+msgstr ""
+
+#. Previous song
+msgid "TXT_PREVIOUS"
+msgstr ""
+
+#. Forward 10 seconds
+msgid "TXT_FORWARD"
+msgstr ""
+
+#. Back 10 seconds
+msgid "TXT_BACK"
+msgstr ""
+
+#. Louder
+msgid "TXT_LOUDER"
+msgstr ""
+
+#. Softer
+msgid "TXT_SOFTER"
+msgstr ""
+
+# from: LibreOffice
+#. Title
+msgid "TXT_COL_TITLE"
+msgstr "Titel"
+
+#. Artist
+msgid "TXT_COL_ARTIST"
+msgstr ""
+
+#. Album
+msgid "TXT_COL_ALBUM"
+msgstr ""
+
+# from: LibreOffice
+#. Time
+msgid "TXT_COL_TIME"
+msgstr "Zäit"
+
+# from: Geany
+#. Open
+msgid "TXT_OPEN"
+msgstr "Opmaachen"
+
+# from: LibreOffice
+#. Play
+msgid "TXT_PLAY"
+msgstr "Liesen"
+
+# from: Firefox
+#. Pause
+msgid "TXT_PAUSE"
+msgstr "Paus"
+
+#. |<
+msgid "TXT_PREV_BTN"
+msgstr ""
+
+#. >|
+msgid "TXT_NEXT_BTN"
+msgstr ""
+
+#. %s - Music
+msgid "TXT_TITLE"
+msgstr ""
+
+#. %s, by %s
+msgid "TXT_NOW_BY"
+msgstr ""
+
+#. Your songs are those in Music, in your home folder. Double-click one to play it.
+msgid "TXT_NOTHING"
+msgstr ""

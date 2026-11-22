@@ -1,0 +1,63 @@
+# res_netsurf, cnr: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cnr\n"
+
+#. NetSurf
+msgid "TXT_NETSURF"
+msgstr ""
+
+# from: KDE KIO
+#. Navigate
+msgid "TXT_NAVIGATE"
+msgstr "Navigacija"
+
+#. Open file...
+msgid "TXT_OPEN_FILE_DOTS"
+msgstr ""
+
+#. Open location
+msgid "TXT_OPEN_LOCATION"
+msgstr ""
+
+# from: KDE Frameworks
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Napusti"
+
+# from: KDE Frameworks
+#. Back
+msgid "TXT_BACK"
+msgstr "Nazad"
+
+# from: KDE Frameworks
+#. Forward
+msgid "TXT_FORWARD"
+msgstr "Naprijed"
+
+# from: KDE KIO
+#. Reload
+msgid "TXT_RELOAD"
+msgstr "Učitaj ponovo"
+
+# from: KDE Frameworks
+#. Stop
+msgid "TXT_STOP"
+msgstr "Zaustavi"
+
+# from: KDE Frameworks
+#. Home
+msgid "TXT_HOME"
+msgstr "Domaća"
+
+# from: KDE Frameworks
+#. Open file
+msgid "TXT_OPEN_FILE"
+msgstr "Otvori fajl"
+
+#. NetSurf did not start (%d)
+msgid "TXT_NOT_STARTED"
+msgstr ""

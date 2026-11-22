@@ -1,0 +1,106 @@
+# res_preview, sk: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sk\n"
+
+# from: GTK 3
+#. Preview
+msgid "TXT_PREVIEW"
+msgstr "Náhľad"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Súbor"
+
+# from: Geany
+#. View
+msgid "TXT_VIEW"
+msgstr "Zobraziť"
+
+# from: KDE Frameworks
+#. Go
+msgid "TXT_GO"
+msgstr "Prejsť na"
+
+# from: Geany
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr "Otvoriť..."
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Ukončiť"
+
+# from: GNOME Settings
+#. Zoom in
+msgid "TXT_ZOOM_IN"
+msgstr "Zväčšiť"
+
+# from: GNOME Settings
+#. Zoom out
+msgid "TXT_ZOOM_OUT"
+msgstr "Zmenšiť"
+
+#. Actual size
+msgid "TXT_ACTUAL"
+msgstr ""
+
+#. Fit
+msgid "TXT_FIT"
+msgstr ""
+
+# from: LibreOffice
+#. Next page
+msgid "TXT_NEXT"
+msgstr "Ďalšia strana"
+
+# from: LibreOffice
+#. Previous page
+msgid "TXT_PREV"
+msgstr "Predchádzajúca strana"
+
+# from: LibreOffice
+#. First page
+msgid "TXT_FIRST"
+msgstr "Prvá strana"
+
+# from: LibreOffice
+#. Last page
+msgid "TXT_LAST"
+msgstr "Posledná strana"
+
+# from: GTK 3
+#. Open
+msgid "TXT_OPEN"
+msgstr "Otvoriť"
+
+# from: Geany
+#. Page %d of %d
+msgid "TXT_PAGE_OF"
+msgstr "Strana %d z %d"
+
+#. %s - Preview
+msgid "TXT_TITLE"
+msgstr ""
+
+#. Open a PDF or a picture: File > Open, or a document given to Preview.
+msgid "TXT_NOTHING"
+msgstr ""
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "Ok"
+
+#. %s could not be read: %s
+msgid "TXT_NOT_READ"
+msgstr ""
+
+#. %s is locked with a password.
+msgid "TXT_LOCKED"
+msgstr ""

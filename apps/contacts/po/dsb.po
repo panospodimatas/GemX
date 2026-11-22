@@ -1,0 +1,170 @@
+# res_contacts, dsb: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: dsb\n"
+
+#. Contacts
+msgid "TXT_CONTACTS"
+msgstr ""
+
+# from: LibreOffice
+#. File
+msgid "TXT_FILE"
+msgstr "Dataja"
+
+# from: LibreOffice
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Wobbźěłaś"
+
+#. New contact
+msgid "TXT_NEW_CONTACT"
+msgstr ""
+
+# from: LibreOffice
+#. Import...
+msgid "TXT_IMPORT_DOTS"
+msgstr "Importěrowaś..."
+
+# from: LibreOffice
+#. Export...
+msgid "TXT_EXPORT_DOTS"
+msgstr "Eksportěrowaś..."
+
+#. Quit
+msgid "TXT_QUIT"
+msgstr ""
+
+# from: LibreOffice
+#. Save
+msgid "TXT_SAVE"
+msgstr "Składowaś"
+
+#. Delete contact
+msgid "TXT_DELETE_CONTACT"
+msgstr ""
+
+# from: LibreOffice
+#. Find
+msgid "TXT_FIND"
+msgstr "Pytaś"
+
+# from: LibreOffice
+#. Search:
+msgid "TXT_SEARCH"
+msgstr "Pytaś:"
+
+# from: LibreOffice
+#. New
+msgid "TXT_NEW"
+msgstr "Nowy"
+
+# from: LibreOffice
+#. Delete
+msgid "TXT_DELETE"
+msgstr "Wulašowaś"
+
+#. Revert
+msgid "TXT_REVERT"
+msgstr ""
+
+#. First name:
+msgid "TXT_GIVEN"
+msgstr ""
+
+#. Last name:
+msgid "TXT_FAMILY"
+msgstr ""
+
+#. Company:
+msgid "TXT_ORG"
+msgstr ""
+
+#. Job title:
+msgid "TXT_TITLE"
+msgstr ""
+
+# from: LibreOffice
+#. Email:
+msgid "TXT_EMAIL"
+msgstr "E-mail:"
+
+#. Phone:
+msgid "TXT_PHONE"
+msgstr ""
+
+# from: LibreOffice
+#. Address:
+msgid "TXT_ADDRESS"
+msgstr "Adresa:"
+
+#. Birthday:
+msgid "TXT_BIRTHDAY"
+msgstr ""
+
+#. Notes:
+msgid "TXT_NOTES"
+msgstr ""
+
+#. No name
+msgid "TXT_NO_NAME"
+msgstr ""
+
+#. %d contacts
+msgid "TXT_COUNT"
+msgstr ""
+
+#. Street, city, region, postal code, country: a line each
+msgid "TXT_ADDRESS_HINT"
+msgstr ""
+
+#. YYYY-MM-DD
+msgid "TXT_BIRTHDAY_HINT"
+msgstr ""
+
+# from: LibreOffice
+#. OK
+msgid "TXT_OK"
+msgstr "W pórěźe"
+
+# from: LibreOffice
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Pśetergnuś"
+
+#. Delete "%s"?
+msgid "TXT_DELETE_ASK"
+msgstr ""
+
+# from: LibreOffice
+#. Import
+msgid "TXT_IMPORT"
+msgstr "Importěrowaś"
+
+# from: LibreOffice
+#. Export
+msgid "TXT_EXPORT"
+msgstr "Eksportěrowaś"
+
+#. %d contacts imported from %s.
+msgid "TXT_IMPORTED"
+msgstr ""
+
+#. %d contacts exported to %s.
+msgid "TXT_EXPORTED"
+msgstr ""
+
+#. %s could not be read as vCards.
+msgid "TXT_NOT_READ"
+msgstr ""
+
+#. The contact could not be saved.
+msgid "TXT_NOT_SAVED"
+msgstr ""
+
+#. A birthday is written YYYY-MM-DD (or --MM-DD without a year).
+msgid "TXT_BAD_BIRTHDAY"
+msgstr ""

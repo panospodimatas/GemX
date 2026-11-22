@@ -1,0 +1,139 @@
+# res_reminders, sv: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sv\n"
+
+# from: GNOME Shell
+#. Reminders
+msgid "TXT_REMINDERS"
+msgstr "Påminnelser"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Fil"
+
+# from: GTK 3
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Redigera"
+
+#. New reminder
+msgid "TXT_NEW_REMINDER"
+msgstr ""
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Avsluta"
+
+# from: GTK 3
+#. Save
+msgid "TXT_SAVE"
+msgstr "Spara"
+
+#. Delete reminder
+msgid "TXT_DELETE_REMINDER"
+msgstr ""
+
+#. Done / not done
+msgid "TXT_TOGGLE_DONE"
+msgstr ""
+
+#. Show the ones done
+msgid "TXT_SHOW_DONE"
+msgstr ""
+
+# from: GTK 3
+#. New
+msgid "TXT_NEW"
+msgstr "Ny"
+
+# from: GTK 3
+#. Delete
+msgid "TXT_DELETE"
+msgstr "Ta bort"
+
+# from: Gnumeric
+#. Title:
+msgid "TXT_TITLE"
+msgstr "Titel:"
+
+#. Due:
+msgid "TXT_DUE"
+msgstr ""
+
+#. On a day
+msgid "TXT_DUE_CHECK"
+msgstr ""
+
+#. YYYY-MM-DD, and HH:MM or nothing for the whole day
+msgid "TXT_DUE_HINT"
+msgstr ""
+
+# from: GTK 3
+#. Priority:
+msgid "TXT_PRIORITY"
+msgstr "Prioritet:"
+
+# from: GTK 3
+#. None
+msgid "TXT_NONE"
+msgstr "Inget"
+
+# from: GTK 3
+#. High
+msgid "TXT_HIGH"
+msgstr "Hög"
+
+# from: GTK 3
+#. Medium
+msgid "TXT_MEDIUM"
+msgstr "Medel"
+
+# from: GTK 3
+#. Low
+msgid "TXT_LOW"
+msgstr "Låg"
+
+#. Notes:
+msgid "TXT_NOTES"
+msgstr ""
+
+#. New reminder
+msgid "TXT_UNTITLED"
+msgstr ""
+
+#. %d to do
+msgid "TXT_COUNT"
+msgstr ""
+
+# from: GNOME Settings
+#. today
+msgid "TXT_TODAY"
+msgstr "i dag"
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "OK"
+
+# from: GTK 3
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Avbryt"
+
+#. Delete "%s"?
+msgid "TXT_DELETE_ASK"
+msgstr ""
+
+#. A day is written YYYY-MM-DD and a time HH:MM (or nothing).
+msgid "TXT_BAD_DUE"
+msgstr ""
+
+#. The reminder could not be saved.
+msgid "TXT_NOT_SAVED"
+msgstr ""

@@ -1,0 +1,107 @@
+# res_preview, hu: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+# from: GTK 3
+#. Preview
+msgid "TXT_PREVIEW"
+msgstr "Előnézet"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Fájl"
+
+# from: Geany
+#. View
+msgid "TXT_VIEW"
+msgstr "Nézet"
+
+# from: Xfce thunar
+#. Go
+msgid "TXT_GO"
+msgstr "Ugrás"
+
+# from: Geany
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr "Megnyitás..."
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Kilépés"
+
+# from: GNOME Settings
+#. Zoom in
+msgid "TXT_ZOOM_IN"
+msgstr "Nagyítás"
+
+# from: GNOME Settings
+#. Zoom out
+msgid "TXT_ZOOM_OUT"
+msgstr "Kicsinyítés"
+
+#. Actual size
+msgid "TXT_ACTUAL"
+msgstr ""
+
+# from: Gnumeric
+#. Fit
+msgid "TXT_FIT"
+msgstr "Igazítás"
+
+# from: LibreOffice
+#. Next page
+msgid "TXT_NEXT"
+msgstr "Következő oldal"
+
+# from: LibreOffice
+#. Previous page
+msgid "TXT_PREV"
+msgstr "Előző oldal"
+
+# from: LibreOffice
+#. First page
+msgid "TXT_FIRST"
+msgstr "Első oldal"
+
+# from: LibreOffice
+#. Last page
+msgid "TXT_LAST"
+msgstr "Utolsó oldal"
+
+# from: GTK 3
+#. Open
+msgid "TXT_OPEN"
+msgstr "Megnyitás"
+
+# from: Geany
+#. Page %d of %d
+msgid "TXT_PAGE_OF"
+msgstr "%d. oldal / %d"
+
+#. %s - Preview
+msgid "TXT_TITLE"
+msgstr ""
+
+#. Open a PDF or a picture: File > Open, or a document given to Preview.
+msgid "TXT_NOTHING"
+msgstr ""
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "OK"
+
+#. %s could not be read: %s
+msgid "TXT_NOT_READ"
+msgstr ""
+
+#. %s is locked with a password.
+msgid "TXT_LOCKED"
+msgstr ""

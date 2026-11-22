@@ -1,0 +1,104 @@
+# res_preview, sr: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sr\n"
+
+# from: GTK 3
+#. Preview
+msgid "TXT_PREVIEW"
+msgstr "Претпреглед"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Датотека"
+
+# from: Geany
+#. View
+msgid "TXT_VIEW"
+msgstr "Преглед"
+
+# from: KDE Frameworks
+#. Go
+msgid "TXT_GO"
+msgstr "Кретање"
+
+# from: Geany
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr "Отвори..."
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Изађи"
+
+# from: GNOME Settings
+#. Zoom in
+msgid "TXT_ZOOM_IN"
+msgstr "Увећај"
+
+# from: GNOME Settings
+#. Zoom out
+msgid "TXT_ZOOM_OUT"
+msgstr "Умањи"
+
+#. Actual size
+msgid "TXT_ACTUAL"
+msgstr ""
+
+# from: Gnumeric
+#. Fit
+msgid "TXT_FIT"
+msgstr "Испуни"
+
+# from: AbiWord
+#. Next page
+msgid "TXT_NEXT"
+msgstr "Следећа страна"
+
+#. Previous page
+msgid "TXT_PREV"
+msgstr ""
+
+#. First page
+msgid "TXT_FIRST"
+msgstr ""
+
+#. Last page
+msgid "TXT_LAST"
+msgstr ""
+
+# from: GTK 3
+#. Open
+msgid "TXT_OPEN"
+msgstr "Отвори"
+
+# from: Geany
+#. Page %d of %d
+msgid "TXT_PAGE_OF"
+msgstr "Страна %d од %d"
+
+#. %s - Preview
+msgid "TXT_TITLE"
+msgstr ""
+
+#. Open a PDF or a picture: File > Open, or a document given to Preview.
+msgid "TXT_NOTHING"
+msgstr ""
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "У реду"
+
+#. %s could not be read: %s
+msgid "TXT_NOT_READ"
+msgstr ""
+
+#. %s is locked with a password.
+msgid "TXT_LOCKED"
+msgstr ""

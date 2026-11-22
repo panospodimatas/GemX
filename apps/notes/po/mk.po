@@ -1,0 +1,84 @@
+# res_notes, mk: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mk\n"
+
+# from: LibreOffice
+#. Notes
+msgid "TXT_NOTES"
+msgstr "Белешки"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Датотека"
+
+# from: Gnumeric
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Уреди"
+
+#. New note
+msgid "TXT_NEW_NOTE"
+msgstr ""
+
+# from: KDE Frameworks
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Напушти"
+
+# from: KDE Frameworks
+#. Save
+msgid "TXT_SAVE"
+msgstr "Зачувај"
+
+#. Delete note
+msgid "TXT_DELETE_NOTE"
+msgstr ""
+
+#. Find
+msgid "TXT_FIND"
+msgstr ""
+
+#. Search:
+msgid "TXT_SEARCH"
+msgstr ""
+
+# from: KDE Frameworks
+#. New
+msgid "TXT_NEW"
+msgstr "Нова"
+
+# from: Gnumeric
+#. Delete
+msgid "TXT_DELETE"
+msgstr "Избриши"
+
+#. New note
+msgid "TXT_UNTITLED"
+msgstr ""
+
+#. %d notes in %s
+msgid "TXT_COUNT"
+msgstr ""
+
+# from: GNOME Shell
+#. OK
+msgid "TXT_OK"
+msgstr "Во ред"
+
+# from: Gnumeric
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Прекини"
+
+#. Delete "%s"?
+msgid "TXT_DELETE_ASK"
+msgstr ""
+
+#. The note could not be saved.
+msgid "TXT_NOT_SAVED"
+msgstr ""

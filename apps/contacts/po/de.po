@@ -1,0 +1,174 @@
+# res_contacts, de: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+# from: GTK 3
+#. Contacts
+msgid "TXT_CONTACTS"
+msgstr "Kontakte"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Datei"
+
+# from: GTK 3
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Bearbeiten"
+
+#. New contact
+msgid "TXT_NEW_CONTACT"
+msgstr ""
+
+# from: LibreOffice
+#. Import...
+msgid "TXT_IMPORT_DOTS"
+msgstr "Import..."
+
+# from: LibreOffice
+#. Export...
+msgid "TXT_EXPORT_DOTS"
+msgstr "Exportieren..."
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Beenden"
+
+# from: GTK 3
+#. Save
+msgid "TXT_SAVE"
+msgstr "Speichern"
+
+#. Delete contact
+msgid "TXT_DELETE_CONTACT"
+msgstr ""
+
+# from: GTK 3
+#. Find
+msgid "TXT_FIND"
+msgstr "Suchen"
+
+# from: Xfce thunar
+#. Search:
+msgid "TXT_SEARCH"
+msgstr "Suche:"
+
+# from: GTK 3
+#. New
+msgid "TXT_NEW"
+msgstr "Neu"
+
+# from: GTK 3
+#. Delete
+msgid "TXT_DELETE"
+msgstr "Löschen"
+
+# from: GTK 3
+#. Revert
+msgid "TXT_REVERT"
+msgstr "Zurücksetzen"
+
+#. First name:
+msgid "TXT_GIVEN"
+msgstr ""
+
+#. Last name:
+msgid "TXT_FAMILY"
+msgstr ""
+
+# from: Geany
+#. Company:
+msgid "TXT_ORG"
+msgstr "Firma:"
+
+#. Job title:
+msgid "TXT_TITLE"
+msgstr ""
+
+# from: LibreOffice
+#. Email:
+msgid "TXT_EMAIL"
+msgstr "E-Mail:"
+
+#. Phone:
+msgid "TXT_PHONE"
+msgstr ""
+
+# from: LibreOffice
+#. Address:
+msgid "TXT_ADDRESS"
+msgstr "Adresse:"
+
+#. Birthday:
+msgid "TXT_BIRTHDAY"
+msgstr ""
+
+#. Notes:
+msgid "TXT_NOTES"
+msgstr ""
+
+#. No name
+msgid "TXT_NO_NAME"
+msgstr ""
+
+#. %d contacts
+msgid "TXT_COUNT"
+msgstr ""
+
+#. Street, city, region, postal code, country: a line each
+msgid "TXT_ADDRESS_HINT"
+msgstr ""
+
+#. YYYY-MM-DD
+msgid "TXT_BIRTHDAY_HINT"
+msgstr ""
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "OK"
+
+# from: GTK 3
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Abbrechen"
+
+#. Delete "%s"?
+msgid "TXT_DELETE_ASK"
+msgstr ""
+
+# from: GNOME Settings
+#. Import
+msgid "TXT_IMPORT"
+msgstr "Importieren"
+
+# from: Geany
+#. Export
+msgid "TXT_EXPORT"
+msgstr "Exportieren"
+
+#. %d contacts imported from %s.
+msgid "TXT_IMPORTED"
+msgstr ""
+
+#. %d contacts exported to %s.
+msgid "TXT_EXPORTED"
+msgstr ""
+
+#. %s could not be read as vCards.
+msgid "TXT_NOT_READ"
+msgstr ""
+
+#. The contact could not be saved.
+msgid "TXT_NOT_SAVED"
+msgstr ""
+
+#. A birthday is written YYYY-MM-DD (or --MM-DD without a year).
+msgid "TXT_BAD_BIRTHDAY"
+msgstr ""

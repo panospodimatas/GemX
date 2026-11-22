@@ -1,0 +1,105 @@
+# res_preview, ro: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+# from: GTK 3
+#. Preview
+msgid "TXT_PREVIEW"
+msgstr "Previzualizează"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Fișier"
+
+# from: Geany
+#. View
+msgid "TXT_VIEW"
+msgstr "Vizualizare"
+
+# from: Xfce thunar
+#. Go
+msgid "TXT_GO"
+msgstr "Navigare"
+
+# from: LibreOffice
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr "Deschide..."
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Ieșire"
+
+# from: GNOME Settings
+#. Zoom in
+msgid "TXT_ZOOM_IN"
+msgstr "Mărește"
+
+# from: GNOME Settings
+#. Zoom out
+msgid "TXT_ZOOM_OUT"
+msgstr "Micșorează"
+
+#. Actual size
+msgid "TXT_ACTUAL"
+msgstr ""
+
+#. Fit
+msgid "TXT_FIT"
+msgstr ""
+
+# from: LibreOffice
+#. Next page
+msgid "TXT_NEXT"
+msgstr "Pagina următoare"
+
+# from: LibreOffice
+#. Previous page
+msgid "TXT_PREV"
+msgstr "Pagina precedentă"
+
+# from: LibreOffice
+#. First page
+msgid "TXT_FIRST"
+msgstr "Prima pagină"
+
+# from: LibreOffice
+#. Last page
+msgid "TXT_LAST"
+msgstr "Ultima pagină"
+
+# from: GTK 3
+#. Open
+msgid "TXT_OPEN"
+msgstr "Deschide"
+
+#. Page %d of %d
+msgid "TXT_PAGE_OF"
+msgstr ""
+
+#. %s - Preview
+msgid "TXT_TITLE"
+msgstr ""
+
+#. Open a PDF or a picture: File > Open, or a document given to Preview.
+msgid "TXT_NOTHING"
+msgstr ""
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "OK"
+
+#. %s could not be read: %s
+msgid "TXT_NOT_READ"
+msgstr ""
+
+#. %s is locked with a password.
+msgid "TXT_LOCKED"
+msgstr ""

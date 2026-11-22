@@ -1,0 +1,99 @@
+# res_preview, szl: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: szl\n"
+
+# from: LibreOffice
+#. Preview
+msgid "TXT_PREVIEW"
+msgstr "Podglōnd"
+
+# from: LibreOffice
+#. File
+msgid "TXT_FILE"
+msgstr "Zbiōr"
+
+# from: LibreOffice
+#. View
+msgid "TXT_VIEW"
+msgstr "Widok"
+
+#. Go
+msgid "TXT_GO"
+msgstr ""
+
+# from: LibreOffice
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr "Ôtwōrz..."
+
+#. Quit
+msgid "TXT_QUIT"
+msgstr ""
+
+#. Zoom in
+msgid "TXT_ZOOM_IN"
+msgstr ""
+
+#. Zoom out
+msgid "TXT_ZOOM_OUT"
+msgstr ""
+
+#. Actual size
+msgid "TXT_ACTUAL"
+msgstr ""
+
+#. Fit
+msgid "TXT_FIT"
+msgstr ""
+
+# from: LibreOffice
+#. Next page
+msgid "TXT_NEXT"
+msgstr "Nastympno strōna"
+
+# from: LibreOffice
+#. Previous page
+msgid "TXT_PREV"
+msgstr "Piyrwyjszo strōna"
+
+#. First page
+msgid "TXT_FIRST"
+msgstr ""
+
+#. Last page
+msgid "TXT_LAST"
+msgstr ""
+
+# from: LibreOffice
+#. Open
+msgid "TXT_OPEN"
+msgstr "Ôtwōrz"
+
+#. Page %d of %d
+msgid "TXT_PAGE_OF"
+msgstr ""
+
+#. %s - Preview
+msgid "TXT_TITLE"
+msgstr ""
+
+#. Open a PDF or a picture: File > Open, or a document given to Preview.
+msgid "TXT_NOTHING"
+msgstr ""
+
+# from: LibreOffice
+#. OK
+msgid "TXT_OK"
+msgstr "OK"
+
+#. %s could not be read: %s
+msgid "TXT_NOT_READ"
+msgstr ""
+
+#. %s is locked with a password.
+msgid "TXT_LOCKED"
+msgstr ""

@@ -1,0 +1,132 @@
+# res_reminders, lb: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lb\n"
+
+#. Reminders
+msgid "TXT_REMINDERS"
+msgstr ""
+
+# from: Geany
+#. File
+msgid "TXT_FILE"
+msgstr "Fichier"
+
+# from: Geany
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Beaarbeschten"
+
+#. New reminder
+msgid "TXT_NEW_REMINDER"
+msgstr ""
+
+# from: KDE Frameworks
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Ophalen"
+
+# from: Geany
+#. Save
+msgid "TXT_SAVE"
+msgstr "Späicheren"
+
+#. Delete reminder
+msgid "TXT_DELETE_REMINDER"
+msgstr ""
+
+#. Done / not done
+msgid "TXT_TOGGLE_DONE"
+msgstr ""
+
+#. Show the ones done
+msgid "TXT_SHOW_DONE"
+msgstr ""
+
+# from: Geany
+#. New
+msgid "TXT_NEW"
+msgstr "Nei"
+
+# from: KDE Frameworks
+#. Delete
+msgid "TXT_DELETE"
+msgstr "Läschen"
+
+#. Title:
+msgid "TXT_TITLE"
+msgstr ""
+
+#. Due:
+msgid "TXT_DUE"
+msgstr ""
+
+#. On a day
+msgid "TXT_DUE_CHECK"
+msgstr ""
+
+#. YYYY-MM-DD, and HH:MM or nothing for the whole day
+msgid "TXT_DUE_HINT"
+msgstr ""
+
+#. Priority:
+msgid "TXT_PRIORITY"
+msgstr ""
+
+# from: Geany
+#. None
+msgid "TXT_NONE"
+msgstr "Ouni"
+
+#. High
+msgid "TXT_HIGH"
+msgstr ""
+
+#. Medium
+msgid "TXT_MEDIUM"
+msgstr ""
+
+#. Low
+msgid "TXT_LOW"
+msgstr ""
+
+#. Notes:
+msgid "TXT_NOTES"
+msgstr ""
+
+#. New reminder
+msgid "TXT_UNTITLED"
+msgstr ""
+
+#. %d to do
+msgid "TXT_COUNT"
+msgstr ""
+
+#. today
+msgid "TXT_TODAY"
+msgstr ""
+
+# from: LibreOffice
+#. OK
+msgid "TXT_OK"
+msgstr "OK"
+
+# from: LibreOffice
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Ofbriechen"
+
+#. Delete "%s"?
+msgid "TXT_DELETE_ASK"
+msgstr ""
+
+#. A day is written YYYY-MM-DD and a time HH:MM (or nothing).
+msgid "TXT_BAD_DUE"
+msgstr ""
+
+#. The reminder could not be saved.
+msgid "TXT_NOT_SAVED"
+msgstr ""

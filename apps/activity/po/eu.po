@@ -1,0 +1,100 @@
+# res_activity, eu: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: eu\n"
+
+#. Activity
+msgid "TXT_ACTIVITY"
+msgstr ""
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Fitxategia"
+
+#. Process
+msgid "TXT_PROCESS"
+msgstr ""
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Irten"
+
+#. Quit process...
+msgid "TXT_QUIT_PROC"
+msgstr ""
+
+#. Force quit process...
+msgid "TXT_FORCE_PROC"
+msgstr ""
+
+# from: GTK 3
+#. Find
+msgid "TXT_FIND"
+msgstr "Aurkitu"
+
+# from: LibreOffice
+#. Find:
+msgid "TXT_FILTER"
+msgstr "Bilatu:"
+
+#. Process
+msgid "TXT_COL_NAME"
+msgstr ""
+
+# from: Xfce xfce4-session
+#. PID
+msgid "TXT_COL_PID"
+msgstr "PID"
+
+#. % CPU
+msgid "TXT_COL_CPU"
+msgstr ""
+
+# from: GNOME Settings
+#. Memory
+msgid "TXT_COL_MEM"
+msgstr "Memoria"
+
+#. Threads
+msgid "TXT_COL_THREADS"
+msgstr ""
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT_BUTTON"
+msgstr "Irten"
+
+#. Force quit
+msgid "TXT_FORCE_BUTTON"
+msgstr ""
+
+#. CPU %d%%  -  memory %s of %s  -  %d processes  -  up %s
+msgid "TXT_SUMMARY"
+msgstr ""
+
+#. Quit "%s" (%d)? It is asked to end, and may save what it has first.
+msgid "TXT_QUIT_ASK"
+msgstr ""
+
+#. Force "%s" (%d) to quit? It ends at once: what it has not saved is lost.
+msgid "TXT_FORCE_ASK"
+msgstr ""
+
+# from: GTK 3
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Utzi"
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "Ados"
+
+#. %s (%d) could not be ended: %s
+msgid "TXT_NOT_ENDED"
+msgstr ""

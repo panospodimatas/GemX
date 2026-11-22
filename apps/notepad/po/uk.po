@@ -1,0 +1,344 @@
+# res_notepad, uk: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk\n"
+
+#. Notepad
+msgid "TXT_NOTEPAD"
+msgstr ""
+
+#. %s - Notepad
+msgid "TXT_TITLE"
+msgstr ""
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Файл"
+
+# from: GTK 3
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Редагувати"
+
+# from: Geany
+#. View
+msgid "TXT_VIEW"
+msgstr "Вигляд"
+
+# from: GTK 3
+#. New
+msgid "TXT_NEW"
+msgstr "Створити"
+
+# from: Geany
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr "Відкрити..."
+
+# from: GTK 3
+#. Save
+msgid "TXT_SAVE"
+msgstr "Зберегти"
+
+#. Save as...
+msgid "TXT_SAVE_AS_DOTS"
+msgstr ""
+
+# from: GTK 3
+#. Close
+msgid "TXT_CLOSE"
+msgstr "Закрити"
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Вийти"
+
+# from: GTK 3
+#. Undo
+msgid "TXT_UNDO"
+msgstr "Повернути"
+
+# from: GTK 3
+#. Redo
+msgid "TXT_REDO"
+msgstr "Повторити"
+
+# from: GTK 3
+#. Cut
+msgid "TXT_CUT"
+msgstr "Вирізати"
+
+# from: GTK 3
+#. Copy
+msgid "TXT_COPY"
+msgstr "Копіювати"
+
+# from: GTK 3
+#. Paste
+msgid "TXT_PASTE"
+msgstr "Вставити"
+
+# from: GTK 3
+#. Select all
+msgid "TXT_SELECT_ALL"
+msgstr "Вибрати все"
+
+# from: Geany
+#. Find...
+msgid "TXT_FIND_DOTS"
+msgstr "Знайти..."
+
+#. Find next
+msgid "TXT_FIND_NEXT"
+msgstr ""
+
+# from: Geany
+#. Replace...
+msgid "TXT_REPLACE_DOTS"
+msgstr "Замінити..."
+
+#. Go to line...
+msgid "TXT_GOTO_DOTS"
+msgstr ""
+
+#. Line numbers
+msgid "TXT_LINE_NUMBERS"
+msgstr ""
+
+#. Word wrap
+msgid "TXT_WORD_WRAP"
+msgstr ""
+
+#. Next document
+msgid "TXT_NEXT_DOC"
+msgstr ""
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "Гаразд"
+
+# from: GTK 3
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Скасувати"
+
+# from: GTK 3
+#. Find
+msgid "TXT_FIND"
+msgstr "Знайти"
+
+# from: LibreOffice
+#. Find:
+msgid "TXT_FIND_LABEL"
+msgstr "Знайти:"
+
+# from: GTK 3
+#. Replace
+msgid "TXT_REPLACE"
+msgstr "Замінити"
+
+#. Replace all
+msgid "TXT_REPLACE_ALL"
+msgstr ""
+
+# from: Geany
+#. Replace with:
+msgid "TXT_REPLACE_WITH"
+msgstr "Заміняти на:"
+
+# from: KDE Dolphin
+#. Match case
+msgid "TXT_MATCH_CASE"
+msgstr "З урахуванням регістру"
+
+# from: LibreOffice
+#. Whole words
+msgid "TXT_WHOLE_WORDS"
+msgstr "Цілі слова"
+
+# from: KDE Frameworks
+#. Go
+msgid "TXT_GO"
+msgstr "Перехід"
+
+#. Go to line
+msgid "TXT_GOTO"
+msgstr ""
+
+#. Line (1 to %ld):
+msgid "TXT_LINE_PROMPT"
+msgstr ""
+
+# from: GTK 3
+#. Open
+msgid "TXT_OPEN"
+msgstr "Відкрити"
+
+# from: Geany
+#. Save as
+msgid "TXT_SAVE_AS"
+msgstr "Зберегти як"
+
+# from: Geany
+#. Don't save
+msgid "TXT_DONT_SAVE"
+msgstr "Не зберігати"
+
+#. Save the changes to %s?
+msgid "TXT_SAVE_CHANGES"
+msgstr ""
+
+#. %s could not be read.
+msgid "TXT_NOT_READ"
+msgstr ""
+
+#. %s could not be written.
+msgid "TXT_NOT_WRITTEN"
+msgstr ""
+
+#. "%s" is not there.
+msgid "TXT_NOT_THERE"
+msgstr ""
+
+#. %ld replaced.
+msgid "TXT_REPLACED"
+msgstr ""
+
+#. Untitled %u
+msgid "TXT_UNTITLED"
+msgstr ""
+
+#. Line %ld, column %ld    %s    %s    %s
+msgid "TXT_STATUS"
+msgstr ""
+
+#. UTF-8
+msgid "TXT_UTF8"
+msgstr ""
+
+#. UTF-8 with BOM
+msgid "TXT_UTF8_BOM"
+msgstr ""
+
+# from: GTK 3
+#. Text
+msgid "TXT_TEXT"
+msgstr "Текст"
+
+# from: LibreOffice
+#. Encoding
+msgid "TXT_ENCODING"
+msgstr "Кодування"
+
+#. Show as
+msgid "TXT_SHOW_AS"
+msgstr ""
+
+#. Convert to
+msgid "TXT_CONVERT_TO"
+msgstr ""
+
+# from: GTK 3
+#. Convert
+msgid "TXT_CONVERT"
+msgstr "Перетворити"
+
+#. Read again
+msgid "TXT_READ_AGAIN"
+msgstr ""
+
+#. Save anyway
+msgid "TXT_SAVE_ANYWAY"
+msgstr ""
+
+#. Reading %s again as %s loses the changes not saved.
+msgid "TXT_SHOW_AS_LOSE"
+msgstr ""
+
+#. %ld characters cannot be written in %s: they become ?.
+msgid "TXT_CANT_HOLD"
+msgstr ""
+
+#. PC %u, %s
+msgid "TXT_CS_PC"
+msgstr ""
+
+#. Atari %s, %s
+msgid "TXT_CS_ATARI"
+msgstr ""
+
+#. Western Europe
+msgid "TXT_CS_WESTERN"
+msgstr ""
+
+#. United States
+msgid "TXT_CS_US"
+msgstr ""
+
+# from: GTK 3
+#. Greek
+msgid "TXT_CS_GREEK"
+msgstr "грецька"
+
+# from: LibreOffice
+#. Russian
+msgid "TXT_CS_RUSSIAN"
+msgstr "Російська"
+
+#. Central Europe
+msgid "TXT_CS_CENTRAL"
+msgstr ""
+
+# from: Geany
+#. Turkish
+msgid "TXT_CS_TURKISH"
+msgstr "Турецьке"
+
+# from: GTK 3
+#. Arabic
+msgid "TXT_CS_ARABIC"
+msgstr "арабська"
+
+#. Latin 2
+msgid "TXT_CS_LATIN2"
+msgstr ""
+
+# from: Geany
+#. Baltic
+msgid "TXT_CS_BALTIC"
+msgstr "Балтійське"
+
+#. South Europe
+msgid "TXT_CS_SOUTH"
+msgstr ""
+
+# from: GTK 3
+#. Cyrillic
+msgid "TXT_CS_CYRILLIC"
+msgstr "кирилиця"
+
+# from: LibreOffice
+#. Icelandic
+msgid "TXT_CS_ICELANDIC"
+msgstr "Ісландська"
+
+# from: GTK 3
+#. Hebrew
+msgid "TXT_CS_HEBREW"
+msgstr "іврит"
+
+# from: LibreOffice
+#. Ukrainian
+msgid "TXT_CS_UKRAINIAN"
+msgstr "Українська"
+
+# from: LibreOffice
+#. Belarusian
+msgid "TXT_CS_BELARUSIAN"
+msgstr "Білоруська"

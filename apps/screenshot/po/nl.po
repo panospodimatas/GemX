@@ -1,0 +1,67 @@
+# res_screenshot, nl: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+
+# from: LibreOffice
+#. Screenshot
+msgid "TXT_SCREENSHOT"
+msgstr "Schermafbeelding"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Bestand"
+
+#. Take screenshot
+msgid "TXT_TAKE_MENU"
+msgstr ""
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Afsluiten"
+
+#. Take:
+msgid "TXT_WHAT"
+msgstr ""
+
+#. The whole screen
+msgid "TXT_WHOLE"
+msgstr ""
+
+#. The front window
+msgid "TXT_WINDOW"
+msgstr ""
+
+#. Wait 5 seconds first
+msgid "TXT_WAIT"
+msgstr ""
+
+# from: GNOME Shell
+#. Take
+msgid "TXT_TAKE"
+msgstr "Nemen"
+
+#. Open in Preview
+msgid "TXT_SHOW"
+msgstr ""
+
+#. Pictures are kept in %s.
+msgid "TXT_WHERE"
+msgstr ""
+
+#. Saved: %s (%dx%d)
+msgid "TXT_SAVED"
+msgstr ""
+
+#. Not saved: %s
+msgid "TXT_NOT_SAVED"
+msgstr ""
+
+#. Screenshot %s.png
+msgid "TXT_NAME"
+msgstr ""

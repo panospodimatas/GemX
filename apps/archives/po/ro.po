@@ -1,0 +1,51 @@
+# res_archives, ro: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+# from: LibreOffice
+#. Archives
+msgid "TXT_ARCHIVES"
+msgstr "Arhive"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Fișier"
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Ieșire"
+
+#. Expanding %s...
+msgid "TXT_EXPANDING"
+msgstr ""
+
+#. Compressing %s...
+msgid "TXT_COMPRESSING"
+msgstr ""
+
+#. %s could not be expanded: %s
+msgid "TXT_NOT_EXPANDED"
+msgstr ""
+
+#. %s could not be made: %s
+msgid "TXT_NOT_COMPRESSED"
+msgstr ""
+
+#. %d entries were not taken: they would have gone outside the folder.
+msgid "TXT_REFUSED"
+msgstr ""
+
+#. Give Archives an archive to expand (double-click one in a window), or items to compress.
+msgid "TXT_NOTHING"
+msgstr ""
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "OK"

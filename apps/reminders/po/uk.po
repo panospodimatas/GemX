@@ -1,0 +1,140 @@
+# res_reminders, uk: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk\n"
+
+# from: GNOME Shell
+#. Reminders
+msgid "TXT_REMINDERS"
+msgstr "Нагадування"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Файл"
+
+# from: GTK 3
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Редагувати"
+
+#. New reminder
+msgid "TXT_NEW_REMINDER"
+msgstr ""
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Вийти"
+
+# from: GTK 3
+#. Save
+msgid "TXT_SAVE"
+msgstr "Зберегти"
+
+#. Delete reminder
+msgid "TXT_DELETE_REMINDER"
+msgstr ""
+
+#. Done / not done
+msgid "TXT_TOGGLE_DONE"
+msgstr ""
+
+#. Show the ones done
+msgid "TXT_SHOW_DONE"
+msgstr ""
+
+# from: GTK 3
+#. New
+msgid "TXT_NEW"
+msgstr "Створити"
+
+# from: GTK 3
+#. Delete
+msgid "TXT_DELETE"
+msgstr "Вилучити"
+
+# from: Gnumeric
+#. Title:
+msgid "TXT_TITLE"
+msgstr "Заголовок:"
+
+#. Due:
+msgid "TXT_DUE"
+msgstr ""
+
+#. On a day
+msgid "TXT_DUE_CHECK"
+msgstr ""
+
+#. YYYY-MM-DD, and HH:MM or nothing for the whole day
+msgid "TXT_DUE_HINT"
+msgstr ""
+
+# from: GTK 3
+#. Priority:
+msgid "TXT_PRIORITY"
+msgstr "Пріоритет:"
+
+# from: GTK 3
+#. None
+msgid "TXT_NONE"
+msgstr "Немає"
+
+# from: GTK 3
+#. High
+msgid "TXT_HIGH"
+msgstr "Високий"
+
+# from: GTK 3
+#. Medium
+msgid "TXT_MEDIUM"
+msgstr "Середній"
+
+# from: GTK 3
+#. Low
+msgid "TXT_LOW"
+msgstr "Низький"
+
+# from: KDE Frameworks
+#. Notes:
+msgid "TXT_NOTES"
+msgstr "Примітки:"
+
+#. New reminder
+msgid "TXT_UNTITLED"
+msgstr ""
+
+#. %d to do
+msgid "TXT_COUNT"
+msgstr ""
+
+# from: GNOME Settings
+#. today
+msgid "TXT_TODAY"
+msgstr "сьогодні"
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "Гаразд"
+
+# from: GTK 3
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Скасувати"
+
+#. Delete "%s"?
+msgid "TXT_DELETE_ASK"
+msgstr ""
+
+#. A day is written YYYY-MM-DD and a time HH:MM (or nothing).
+msgid "TXT_BAD_DUE"
+msgstr ""
+
+#. The reminder could not be saved.
+msgid "TXT_NOT_SAVED"
+msgstr ""

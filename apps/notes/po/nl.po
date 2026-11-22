@@ -1,0 +1,86 @@
+# res_notes, nl: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+
+# from: LibreOffice
+#. Notes
+msgid "TXT_NOTES"
+msgstr "Notities"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Bestand"
+
+# from: GTK 3
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Bewerken"
+
+#. New note
+msgid "TXT_NEW_NOTE"
+msgstr ""
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Afsluiten"
+
+# from: GTK 3
+#. Save
+msgid "TXT_SAVE"
+msgstr "Opslaan"
+
+#. Delete note
+msgid "TXT_DELETE_NOTE"
+msgstr ""
+
+# from: GTK 3
+#. Find
+msgid "TXT_FIND"
+msgstr "Zoeken"
+
+# from: Xfce thunar
+#. Search:
+msgid "TXT_SEARCH"
+msgstr "Zoeken:"
+
+# from: GTK 3
+#. New
+msgid "TXT_NEW"
+msgstr "Nieuw"
+
+# from: GTK 3
+#. Delete
+msgid "TXT_DELETE"
+msgstr "Verwijderen"
+
+#. New note
+msgid "TXT_UNTITLED"
+msgstr ""
+
+#. %d notes in %s
+msgid "TXT_COUNT"
+msgstr ""
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "Ok"
+
+# from: GTK 3
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Annuleren"
+
+#. Delete "%s"?
+msgid "TXT_DELETE_ASK"
+msgstr ""
+
+#. The note could not be saved.
+msgid "TXT_NOT_SAVED"
+msgstr ""

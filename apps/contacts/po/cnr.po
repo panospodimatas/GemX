@@ -1,0 +1,167 @@
+# res_contacts, cnr: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cnr\n"
+
+#. Contacts
+msgid "TXT_CONTACTS"
+msgstr ""
+
+# from: KDE Frameworks
+#. File
+msgid "TXT_FILE"
+msgstr "Fajl"
+
+# from: KDE Frameworks
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Uređivanje"
+
+#. New contact
+msgid "TXT_NEW_CONTACT"
+msgstr ""
+
+#. Import...
+msgid "TXT_IMPORT_DOTS"
+msgstr ""
+
+#. Export...
+msgid "TXT_EXPORT_DOTS"
+msgstr ""
+
+# from: KDE Frameworks
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Napusti"
+
+# from: KDE Frameworks
+#. Save
+msgid "TXT_SAVE"
+msgstr "Sačuvaj"
+
+#. Delete contact
+msgid "TXT_DELETE_CONTACT"
+msgstr ""
+
+# from: KDE Frameworks
+#. Find
+msgid "TXT_FIND"
+msgstr "Nađi"
+
+#. Search:
+msgid "TXT_SEARCH"
+msgstr ""
+
+# from: KDE Frameworks
+#. New
+msgid "TXT_NEW"
+msgstr "Novo"
+
+# from: KDE Frameworks
+#. Delete
+msgid "TXT_DELETE"
+msgstr "Obriši"
+
+# from: KDE Frameworks
+#. Revert
+msgid "TXT_REVERT"
+msgstr "Vrati"
+
+#. First name:
+msgid "TXT_GIVEN"
+msgstr ""
+
+#. Last name:
+msgid "TXT_FAMILY"
+msgstr ""
+
+#. Company:
+msgid "TXT_ORG"
+msgstr ""
+
+#. Job title:
+msgid "TXT_TITLE"
+msgstr ""
+
+#. Email:
+msgid "TXT_EMAIL"
+msgstr ""
+
+#. Phone:
+msgid "TXT_PHONE"
+msgstr ""
+
+# from: KDE KIO
+#. Address:
+msgid "TXT_ADDRESS"
+msgstr "Adresa:"
+
+#. Birthday:
+msgid "TXT_BIRTHDAY"
+msgstr ""
+
+# from: KDE Frameworks
+#. Notes:
+msgid "TXT_NOTES"
+msgstr "Bilješke:"
+
+#. No name
+msgid "TXT_NO_NAME"
+msgstr ""
+
+#. %d contacts
+msgid "TXT_COUNT"
+msgstr ""
+
+#. Street, city, region, postal code, country: a line each
+msgid "TXT_ADDRESS_HINT"
+msgstr ""
+
+#. YYYY-MM-DD
+msgid "TXT_BIRTHDAY_HINT"
+msgstr ""
+
+# from: KDE Frameworks
+#. OK
+msgid "TXT_OK"
+msgstr "U redu"
+
+# from: KDE Frameworks
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Odustani"
+
+#. Delete "%s"?
+msgid "TXT_DELETE_ASK"
+msgstr ""
+
+#. Import
+msgid "TXT_IMPORT"
+msgstr ""
+
+#. Export
+msgid "TXT_EXPORT"
+msgstr ""
+
+#. %d contacts imported from %s.
+msgid "TXT_IMPORTED"
+msgstr ""
+
+#. %d contacts exported to %s.
+msgid "TXT_EXPORTED"
+msgstr ""
+
+#. %s could not be read as vCards.
+msgid "TXT_NOT_READ"
+msgstr ""
+
+#. The contact could not be saved.
+msgid "TXT_NOT_SAVED"
+msgstr ""
+
+#. A birthday is written YYYY-MM-DD (or --MM-DD without a year).
+msgid "TXT_BAD_BIRTHDAY"
+msgstr ""

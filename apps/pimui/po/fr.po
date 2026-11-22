@@ -1,0 +1,84 @@
+# res_pimui, fr: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+
+# from: Firefox
+#. Sync now
+msgid "TXT_PIM_SYNC_NOW"
+msgstr "Synchroniser maintenant"
+
+#. Account...
+msgid "TXT_PIM_ACCOUNT_DOTS"
+msgstr ""
+
+# from: Firefox
+#. Account
+msgid "TXT_PIM_ACCOUNT"
+msgstr "Compte"
+
+#. Server:
+msgid "TXT_PIM_SERVER"
+msgstr ""
+
+# from: LibreOffice
+#. User name:
+msgid "TXT_PIM_USER"
+msgstr "Nom d'utilisateur :"
+
+# from: GTK 3
+#. Password:
+msgid "TXT_PIM_PASSWORD"
+msgstr "Mot de passe :"
+
+#. The server's address (https://caldav.example.com, or the calendar's own); with iCloud, Google and the like an app-specific password.
+msgid "TXT_PIM_HINT"
+msgstr ""
+
+# from: GTK 3
+#. Save
+msgid "TXT_PIM_SAVE"
+msgstr "Enregistrer"
+
+# from: GTK 3
+#. Remove
+msgid "TXT_PIM_REMOVE"
+msgstr "Enlever"
+
+# from: GTK 3
+#. Cancel
+msgid "TXT_PIM_CANCEL"
+msgstr "Annuler"
+
+# from: GTK 3
+#. OK
+msgid "TXT_PIM_OK"
+msgstr "Valider"
+
+#. There is no account to sync with: File > Account... first.
+msgid "TXT_PIM_NO_ACCOUNT"
+msgstr ""
+
+#. The sync did not go through: %s
+msgid "TXT_PIM_FAILED"
+msgstr ""
+
+# from: Firefox
+#. Syncing...
+msgid "TXT_PIM_SYNCING"
+msgstr "Synchronisation..."
+
+#. Synced %s: %d got, %d sent
+msgid "TXT_PIM_SYNCED"
+msgstr ""
+
+#. Synced %s: %d got, %d sent, %d changed on both sides (yours kept as .conflict)
+msgid "TXT_PIM_SYNCED_CONFLICT"
+msgstr ""
+
+#. Not synced: %s
+msgid "TXT_PIM_NOT_SYNCED"
+msgstr ""

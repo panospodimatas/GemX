@@ -1,0 +1,99 @@
+# res_preview, cnr: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cnr\n"
+
+# from: KDE Dolphin
+#. Preview
+msgid "TXT_PREVIEW"
+msgstr "Pregled"
+
+# from: KDE Frameworks
+#. File
+msgid "TXT_FILE"
+msgstr "Fajl"
+
+# from: KDE Frameworks
+#. View
+msgid "TXT_VIEW"
+msgstr "Prikaz"
+
+# from: KDE Frameworks
+#. Go
+msgid "TXT_GO"
+msgstr "Kretanje"
+
+# from: KDE Frameworks
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr "Otvori..."
+
+# from: KDE Frameworks
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Napusti"
+
+#. Zoom in
+msgid "TXT_ZOOM_IN"
+msgstr ""
+
+#. Zoom out
+msgid "TXT_ZOOM_OUT"
+msgstr ""
+
+#. Actual size
+msgid "TXT_ACTUAL"
+msgstr ""
+
+#. Fit
+msgid "TXT_FIT"
+msgstr ""
+
+#. Next page
+msgid "TXT_NEXT"
+msgstr ""
+
+#. Previous page
+msgid "TXT_PREV"
+msgstr ""
+
+#. First page
+msgid "TXT_FIRST"
+msgstr ""
+
+#. Last page
+msgid "TXT_LAST"
+msgstr ""
+
+# from: KDE KIO
+#. Open
+msgid "TXT_OPEN"
+msgstr "Otvori"
+
+#. Page %d of %d
+msgid "TXT_PAGE_OF"
+msgstr ""
+
+#. %s - Preview
+msgid "TXT_TITLE"
+msgstr ""
+
+#. Open a PDF or a picture: File > Open, or a document given to Preview.
+msgid "TXT_NOTHING"
+msgstr ""
+
+# from: KDE Frameworks
+#. OK
+msgid "TXT_OK"
+msgstr "U redu"
+
+#. %s could not be read: %s
+msgid "TXT_NOT_READ"
+msgstr ""
+
+#. %s is locked with a password.
+msgid "TXT_LOCKED"
+msgstr ""

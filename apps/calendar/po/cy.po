@@ -1,0 +1,321 @@
+# res_calendar, cy: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cy\n"
+
+# from: LibreOffice
+#. Calendar
+msgid "TXT_CALENDAR"
+msgstr "Calendr"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Ffeil"
+
+# from: GTK 3
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Golygu"
+
+# from: KDE Frameworks
+#. View
+msgid "TXT_VIEW"
+msgstr "Golwg"
+
+#. New event...
+msgid "TXT_NEW_EVENT_DOTS"
+msgstr ""
+
+# from: LibreOffice
+#. Import...
+msgid "TXT_IMPORT_DOTS"
+msgstr "Mewnforio..."
+
+# from: LibreOffice
+#. Export...
+msgid "TXT_EXPORT_DOTS"
+msgstr "Allforio..."
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Gadael"
+
+#. Edit event...
+msgid "TXT_EDIT_EVENT_DOTS"
+msgstr ""
+
+#. Delete event
+msgid "TXT_DELETE_EVENT"
+msgstr ""
+
+# from: LibreOffice
+#. Today
+msgid "TXT_TODAY"
+msgstr "Heddiw"
+
+#. Previous month
+msgid "TXT_PREV_MONTH"
+msgstr ""
+
+#. Next month
+msgid "TXT_NEXT_MONTH"
+msgstr ""
+
+# from: GLib
+#. January
+msgid "TXT_M1"
+msgstr "Ionawr"
+
+# from: GLib
+#. February
+msgid "TXT_M2"
+msgstr "Chwefror"
+
+# from: GLib
+#. March
+msgid "TXT_M3"
+msgstr "Mawrth"
+
+# from: GLib
+#. April
+msgid "TXT_M4"
+msgstr "Ebrill"
+
+# from: GLib
+#. May
+msgid "TXT_M5"
+msgstr "Mai"
+
+# from: GLib
+#. June
+msgid "TXT_M6"
+msgstr "Mehefin"
+
+# from: GLib
+#. July
+msgid "TXT_M7"
+msgstr "Gorffennaf"
+
+#. August
+msgid "TXT_M8"
+msgstr ""
+
+#. September
+msgid "TXT_M9"
+msgstr ""
+
+#. October
+msgid "TXT_M10"
+msgstr ""
+
+#. November
+msgid "TXT_M11"
+msgstr ""
+
+#. December
+msgid "TXT_M12"
+msgstr ""
+
+# from: GLib
+#. Mon
+msgid "TXT_D1"
+msgstr "Llu"
+
+# from: GLib
+#. Tue
+msgid "TXT_D2"
+msgstr "Maw"
+
+# from: GLib
+#. Wed
+msgid "TXT_D3"
+msgstr "Mer"
+
+# from: GLib
+#. Thu
+msgid "TXT_D4"
+msgstr "Iau"
+
+# from: GLib
+#. Fri
+msgid "TXT_D5"
+msgstr "Gwe"
+
+# from: GLib
+#. Sat
+msgid "TXT_D6"
+msgstr "Sad"
+
+# from: GLib
+#. Sun
+msgid "TXT_D7"
+msgstr "Sul"
+
+#. %s %d
+msgid "TXT_MONTH_YEAR"
+msgstr ""
+
+#. No events
+msgid "TXT_NO_EVENTS"
+msgstr ""
+
+#. All day
+msgid "TXT_ALL_DAY"
+msgstr ""
+
+#. +%d more
+msgid "TXT_MORE"
+msgstr ""
+
+# from: GTK 3
+#. New
+msgid "TXT_NEW"
+msgstr "Newydd"
+
+# from: GTK 3
+#. Edit
+msgid "TXT_EDIT_BUTTON"
+msgstr "Golygu"
+
+# from: GTK 3
+#. Delete
+msgid "TXT_DELETE"
+msgstr "Dileu"
+
+#. Time zone: %s
+msgid "TXT_ZONE"
+msgstr ""
+
+#. New event
+msgid "TXT_NEW_EVENT"
+msgstr ""
+
+# from: LibreOffice
+#. Event
+msgid "TXT_EVENT"
+msgstr "Digwyddiad"
+
+# from: GNOME Settings
+#. Title:
+msgid "TXT_TITLE_LABEL"
+msgstr "Teitl:"
+
+# from: GTK 3
+#. Location:
+msgid "TXT_LOCATION_LABEL"
+msgstr "Lleoliad:"
+
+#. All-day
+msgid "TXT_ALL_DAY_CHECK"
+msgstr ""
+
+#. Starts:
+msgid "TXT_STARTS_LABEL"
+msgstr ""
+
+#. Ends:
+msgid "TXT_ENDS_LABEL"
+msgstr ""
+
+# from: LibreOffice
+#. Repeat:
+msgid "TXT_REPEAT_LABEL"
+msgstr "Ailadrodd: "
+
+#. Notes:
+msgid "TXT_NOTES_LABEL"
+msgstr ""
+
+# from: Firefox
+#. Never
+msgid "TXT_NEVER"
+msgstr "Byth"
+
+# from: LibreOffice
+#. Every day
+msgid "TXT_DAILY"
+msgstr "Pob dydd"
+
+# from: LibreOffice
+#. Every week
+msgid "TXT_WEEKLY"
+msgstr "Pob wythnos"
+
+# from: LibreOffice
+#. Every month
+msgid "TXT_MONTHLY"
+msgstr "Pob mis"
+
+#. Every year
+msgid "TXT_YEARLY"
+msgstr ""
+
+#. As it was (%s)
+msgid "TXT_CUSTOM"
+msgstr ""
+
+# from: GTK 3
+#. Save
+msgid "TXT_SAVE"
+msgstr "Cadw"
+
+# from: GTK 3
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Diddymu"
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "Iawn"
+
+#. New event
+msgid "TXT_UNTITLED_EVENT"
+msgstr ""
+
+#. A date is written YYYY-MM-DD and a time HH:MM.
+msgid "TXT_BAD_DATE"
+msgstr ""
+
+#. The event ends before it starts.
+msgid "TXT_BAD_END"
+msgstr ""
+
+#. Delete "%s"?
+msgid "TXT_DELETE_ASK"
+msgstr ""
+
+#. Delete "%s" and every time it repeats?
+msgid "TXT_DELETE_SERIES"
+msgstr ""
+
+# from: GNOME Settings
+#. Import
+msgid "TXT_IMPORT"
+msgstr "Mewnforio"
+
+# from: LibreOffice
+#. Export
+msgid "TXT_EXPORT"
+msgstr "Allforio"
+
+#. %d events imported from %s.
+msgid "TXT_IMPORTED"
+msgstr ""
+
+#. %d events exported to %s.
+msgid "TXT_EXPORTED"
+msgstr ""
+
+#. %s could not be read as a calendar.
+msgid "TXT_NOT_READ"
+msgstr ""
+
+#. The event could not be saved.
+msgid "TXT_NOT_SAVED"
+msgstr ""

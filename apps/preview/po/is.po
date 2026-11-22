@@ -1,0 +1,105 @@
+# res_preview, is: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: is\n"
+
+# from: GTK 3
+#. Preview
+msgid "TXT_PREVIEW"
+msgstr "Forskoða"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Skrá"
+
+# from: KDE Frameworks
+#. View
+msgid "TXT_VIEW"
+msgstr "Skoða"
+
+# from: KDE Frameworks
+#. Go
+msgid "TXT_GO"
+msgstr "Fara"
+
+# from: KDE Frameworks
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr "Opna..."
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Hætta"
+
+# from: GNOME Settings
+#. Zoom in
+msgid "TXT_ZOOM_IN"
+msgstr "Renna að"
+
+# from: GNOME Settings
+#. Zoom out
+msgid "TXT_ZOOM_OUT"
+msgstr "Renna frá"
+
+#. Actual size
+msgid "TXT_ACTUAL"
+msgstr ""
+
+#. Fit
+msgid "TXT_FIT"
+msgstr ""
+
+# from: LibreOffice
+#. Next page
+msgid "TXT_NEXT"
+msgstr "Næsta síða"
+
+# from: LibreOffice
+#. Previous page
+msgid "TXT_PREV"
+msgstr "Fyrri síða"
+
+# from: LibreOffice
+#. First page
+msgid "TXT_FIRST"
+msgstr "Fyrsta síða"
+
+# from: LibreOffice
+#. Last page
+msgid "TXT_LAST"
+msgstr "Seinasta síða"
+
+# from: GTK 3
+#. Open
+msgid "TXT_OPEN"
+msgstr "Opna"
+
+#. Page %d of %d
+msgid "TXT_PAGE_OF"
+msgstr ""
+
+#. %s - Preview
+msgid "TXT_TITLE"
+msgstr ""
+
+#. Open a PDF or a picture: File > Open, or a document given to Preview.
+msgid "TXT_NOTHING"
+msgstr ""
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "Í lagi"
+
+#. %s could not be read: %s
+msgid "TXT_NOT_READ"
+msgstr ""
+
+#. %s is locked with a password.
+msgid "TXT_LOCKED"
+msgstr ""

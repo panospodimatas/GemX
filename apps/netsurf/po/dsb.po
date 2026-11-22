@@ -1,0 +1,61 @@
+# res_netsurf, dsb: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: dsb\n"
+
+#. NetSurf
+msgid "TXT_NETSURF"
+msgstr ""
+
+# from: LibreOffice
+#. Navigate
+msgid "TXT_NAVIGATE"
+msgstr "Nawigěrowaś"
+
+#. Open file...
+msgid "TXT_OPEN_FILE_DOTS"
+msgstr ""
+
+#. Open location
+msgid "TXT_OPEN_LOCATION"
+msgstr ""
+
+#. Quit
+msgid "TXT_QUIT"
+msgstr ""
+
+# from: LibreOffice
+#. Back
+msgid "TXT_BACK"
+msgstr "Slědk"
+
+# from: Firefox
+#. Forward
+msgid "TXT_FORWARD"
+msgstr "Doprědka"
+
+# from: LibreOffice
+#. Reload
+msgid "TXT_RELOAD"
+msgstr "Znowego zacytaś"
+
+# from: LibreOffice
+#. Stop
+msgid "TXT_STOP"
+msgstr "Zastajiś"
+
+# from: Firefox
+#. Home
+msgid "TXT_HOME"
+msgstr "Startowy bok"
+
+#. Open file
+msgid "TXT_OPEN_FILE"
+msgstr ""
+
+#. NetSurf did not start (%d)
+msgid "TXT_NOT_STARTED"
+msgstr ""

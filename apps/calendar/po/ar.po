@@ -1,0 +1,327 @@
+# res_calendar, ar: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+# from: GNOME Settings
+#. Calendar
+msgid "TXT_CALENDAR"
+msgstr "التقويم"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "ملف"
+
+# from: GTK 3
+#. Edit
+msgid "TXT_EDIT"
+msgstr "تحرير"
+
+# from: Geany
+#. View
+msgid "TXT_VIEW"
+msgstr "عرض"
+
+#. New event...
+msgid "TXT_NEW_EVENT_DOTS"
+msgstr ""
+
+# from: LibreOffice
+#. Import...
+msgid "TXT_IMPORT_DOTS"
+msgstr "استورد..."
+
+#. Export...
+msgid "TXT_EXPORT_DOTS"
+msgstr ""
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "أنهِ"
+
+#. Edit event...
+msgid "TXT_EDIT_EVENT_DOTS"
+msgstr ""
+
+#. Delete event
+msgid "TXT_DELETE_EVENT"
+msgstr ""
+
+# from: GNOME Settings
+#. Today
+msgid "TXT_TODAY"
+msgstr "اليوم"
+
+# from: GNOME Shell
+#. Previous month
+msgid "TXT_PREV_MONTH"
+msgstr "الشهر السابق"
+
+# from: GNOME Shell
+#. Next month
+msgid "TXT_NEXT_MONTH"
+msgstr "الشهر التالي"
+
+# from: GLib
+#. January
+msgid "TXT_M1"
+msgstr "يناير"
+
+# from: GLib
+#. February
+msgid "TXT_M2"
+msgstr "فبراير"
+
+# from: GLib
+#. March
+msgid "TXT_M3"
+msgstr "مارس"
+
+# from: GLib
+#. April
+msgid "TXT_M4"
+msgstr "أبريل"
+
+# from: GLib
+#. May
+msgid "TXT_M5"
+msgstr "مايو"
+
+# from: GLib
+#. June
+msgid "TXT_M6"
+msgstr "يونيو"
+
+# from: GLib
+#. July
+msgid "TXT_M7"
+msgstr "يوليو"
+
+# from: GLib
+#. August
+msgid "TXT_M8"
+msgstr "أغسطس"
+
+# from: GLib
+#. September
+msgid "TXT_M9"
+msgstr "سبتمبر"
+
+# from: GLib
+#. October
+msgid "TXT_M10"
+msgstr "أكتوبر"
+
+# from: GLib
+#. November
+msgid "TXT_M11"
+msgstr "نوفمبر"
+
+# from: GLib
+#. December
+msgid "TXT_M12"
+msgstr "ديسمبر"
+
+# from: GLib
+#. Mon
+msgid "TXT_D1"
+msgstr "اثنين"
+
+# from: GLib
+#. Tue
+msgid "TXT_D2"
+msgstr "ثلاثاء"
+
+# from: GLib
+#. Wed
+msgid "TXT_D3"
+msgstr "أربعاء"
+
+# from: GLib
+#. Thu
+msgid "TXT_D4"
+msgstr "خميس"
+
+# from: GLib
+#. Fri
+msgid "TXT_D5"
+msgstr "جمعة"
+
+# from: GLib
+#. Sat
+msgid "TXT_D6"
+msgstr "سبت"
+
+# from: GLib
+#. Sun
+msgid "TXT_D7"
+msgstr "أحد"
+
+#. %s %d
+msgid "TXT_MONTH_YEAR"
+msgstr ""
+
+#. No events
+msgid "TXT_NO_EVENTS"
+msgstr ""
+
+#. All day
+msgid "TXT_ALL_DAY"
+msgstr ""
+
+#. +%d more
+msgid "TXT_MORE"
+msgstr ""
+
+# from: GTK 3
+#. New
+msgid "TXT_NEW"
+msgstr "جديد"
+
+# from: GTK 3
+#. Edit
+msgid "TXT_EDIT_BUTTON"
+msgstr "تحرير"
+
+# from: GTK 3
+#. Delete
+msgid "TXT_DELETE"
+msgstr "احذف"
+
+#. Time zone: %s
+msgid "TXT_ZONE"
+msgstr ""
+
+#. New event
+msgid "TXT_NEW_EVENT"
+msgstr ""
+
+# from: LibreOffice
+#. Event
+msgid "TXT_EVENT"
+msgstr "الحدث"
+
+# from: AbiWord
+#. Title:
+msgid "TXT_TITLE_LABEL"
+msgstr "العنوان:"
+
+# from: Xfce thunar
+#. Location:
+msgid "TXT_LOCATION_LABEL"
+msgstr "موقع:"
+
+#. All-day
+msgid "TXT_ALL_DAY_CHECK"
+msgstr ""
+
+#. Starts:
+msgid "TXT_STARTS_LABEL"
+msgstr ""
+
+#. Ends:
+msgid "TXT_ENDS_LABEL"
+msgstr ""
+
+# from: LibreOffice
+#. Repeat:
+msgid "TXT_REPEAT_LABEL"
+msgstr "كرّر: "
+
+#. Notes:
+msgid "TXT_NOTES_LABEL"
+msgstr ""
+
+# from: GNOME Settings
+#. Never
+msgid "TXT_NEVER"
+msgstr "أبدًا"
+
+# from: LibreOffice
+#. Every day
+msgid "TXT_DAILY"
+msgstr "يوميا"
+
+# from: LibreOffice
+#. Every week
+msgid "TXT_WEEKLY"
+msgstr "أسبوعيا"
+
+# from: LibreOffice
+#. Every month
+msgid "TXT_MONTHLY"
+msgstr "شهريا"
+
+#. Every year
+msgid "TXT_YEARLY"
+msgstr ""
+
+#. As it was (%s)
+msgid "TXT_CUSTOM"
+msgstr ""
+
+# from: GTK 3
+#. Save
+msgid "TXT_SAVE"
+msgstr "احفظ"
+
+# from: GTK 3
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "ألغِ"
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "نعم"
+
+#. New event
+msgid "TXT_UNTITLED_EVENT"
+msgstr ""
+
+#. A date is written YYYY-MM-DD and a time HH:MM.
+msgid "TXT_BAD_DATE"
+msgstr ""
+
+#. The event ends before it starts.
+msgid "TXT_BAD_END"
+msgstr ""
+
+#. Delete "%s"?
+msgid "TXT_DELETE_ASK"
+msgstr ""
+
+#. Delete "%s" and every time it repeats?
+msgid "TXT_DELETE_SERIES"
+msgstr ""
+
+# from: GNOME Settings
+#. Import
+msgid "TXT_IMPORT"
+msgstr "استورد"
+
+# from: Geany
+#. Export
+msgid "TXT_EXPORT"
+msgstr "تصدير"
+
+#. %d events imported from %s.
+msgid "TXT_IMPORTED"
+msgstr ""
+
+#. %d events exported to %s.
+msgid "TXT_EXPORTED"
+msgstr ""
+
+#. %s could not be read as a calendar.
+msgid "TXT_NOT_READ"
+msgstr ""
+
+#. The event could not be saved.
+msgid "TXT_NOT_SAVED"
+msgstr ""

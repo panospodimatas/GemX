@@ -1,0 +1,85 @@
+# res_notes, szl: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: szl\n"
+
+# from: LibreOffice
+#. Notes
+msgid "TXT_NOTES"
+msgstr "Zopiski"
+
+# from: LibreOffice
+#. File
+msgid "TXT_FILE"
+msgstr "Zbiōr"
+
+# from: LibreOffice
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Edycyjo"
+
+#. New note
+msgid "TXT_NEW_NOTE"
+msgstr ""
+
+#. Quit
+msgid "TXT_QUIT"
+msgstr ""
+
+# from: LibreOffice
+#. Save
+msgid "TXT_SAVE"
+msgstr "Spamiyntej"
+
+#. Delete note
+msgid "TXT_DELETE_NOTE"
+msgstr ""
+
+# from: LibreOffice
+#. Find
+msgid "TXT_FIND"
+msgstr "Wyszukowanie"
+
+# from: LibreOffice
+#. Search:
+msgid "TXT_SEARCH"
+msgstr "Szukej:"
+
+# from: LibreOffice
+#. New
+msgid "TXT_NEW"
+msgstr "Nowo"
+
+# from: LibreOffice
+#. Delete
+msgid "TXT_DELETE"
+msgstr "Skasuj"
+
+#. New note
+msgid "TXT_UNTITLED"
+msgstr ""
+
+#. %d notes in %s
+msgid "TXT_COUNT"
+msgstr ""
+
+# from: LibreOffice
+#. OK
+msgid "TXT_OK"
+msgstr "OK"
+
+# from: LibreOffice
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Pociep"
+
+#. Delete "%s"?
+msgid "TXT_DELETE_ASK"
+msgstr ""
+
+#. The note could not be saved.
+msgid "TXT_NOT_SAVED"
+msgstr ""

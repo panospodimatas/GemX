@@ -1,0 +1,117 @@
+# res_music, sq: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sq\n"
+
+# from: KDE KIO
+#. Music
+msgid "TXT_MUSIC"
+msgstr "Muzikë"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "File"
+
+#. Playback
+msgid "TXT_PLAYBACK"
+msgstr ""
+
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr ""
+
+#. Reload the songs
+msgid "TXT_RELOAD"
+msgstr ""
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Dalja"
+
+#. Play / Pause
+msgid "TXT_PLAY_PAUSE"
+msgstr ""
+
+#. Next song
+msgid "TXT_NEXT"
+msgstr ""
+
+#. Previous song
+msgid "TXT_PREVIOUS"
+msgstr ""
+
+#. Forward 10 seconds
+msgid "TXT_FORWARD"
+msgstr ""
+
+#. Back 10 seconds
+msgid "TXT_BACK"
+msgstr ""
+
+#. Louder
+msgid "TXT_LOUDER"
+msgstr ""
+
+#. Softer
+msgid "TXT_SOFTER"
+msgstr ""
+
+# from: KDE Dolphin
+#. Title
+msgid "TXT_COL_TITLE"
+msgstr "Titulli"
+
+# from: KDE Dolphin
+#. Artist
+msgid "TXT_COL_ARTIST"
+msgstr "Artistit"
+
+# from: KDE Dolphin
+#. Album
+msgid "TXT_COL_ALBUM"
+msgstr "Albumit"
+
+# from: Xfce xfce4-panel
+#. Time
+msgid "TXT_COL_TIME"
+msgstr "Kohë"
+
+# from: GTK 3
+#. Open
+msgid "TXT_OPEN"
+msgstr "Hap"
+
+# from: GTK 3
+#. Play
+msgid "TXT_PLAY"
+msgstr "Luaj"
+
+# from: GTK 3
+#. Pause
+msgid "TXT_PAUSE"
+msgstr "Pauzë"
+
+#. |<
+msgid "TXT_PREV_BTN"
+msgstr ""
+
+#. >|
+msgid "TXT_NEXT_BTN"
+msgstr ""
+
+#. %s - Music
+msgid "TXT_TITLE"
+msgstr ""
+
+#. %s, by %s
+msgid "TXT_NOW_BY"
+msgstr ""
+
+#. Your songs are those in Music, in your home folder. Double-click one to play it.
+msgid "TXT_NOTHING"
+msgstr ""

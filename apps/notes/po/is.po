@@ -1,0 +1,86 @@
+# res_notes, is: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: is\n"
+
+# from: LibreOffice
+#. Notes
+msgid "TXT_NOTES"
+msgstr "Athugasemdir"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Skrá"
+
+# from: GTK 3
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Breyta"
+
+#. New note
+msgid "TXT_NEW_NOTE"
+msgstr ""
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Hætta"
+
+# from: GTK 3
+#. Save
+msgid "TXT_SAVE"
+msgstr "Vista"
+
+#. Delete note
+msgid "TXT_DELETE_NOTE"
+msgstr ""
+
+# from: GTK 3
+#. Find
+msgid "TXT_FIND"
+msgstr "Finna"
+
+# from: Xfce xfce4-panel
+#. Search:
+msgid "TXT_SEARCH"
+msgstr "Leita:"
+
+# from: GTK 3
+#. New
+msgid "TXT_NEW"
+msgstr "Nýtt"
+
+# from: GTK 3
+#. Delete
+msgid "TXT_DELETE"
+msgstr "Eyða"
+
+#. New note
+msgid "TXT_UNTITLED"
+msgstr ""
+
+#. %d notes in %s
+msgid "TXT_COUNT"
+msgstr ""
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "Í lagi"
+
+# from: GTK 3
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Hætta við"
+
+#. Delete "%s"?
+msgid "TXT_DELETE_ASK"
+msgstr ""
+
+#. The note could not be saved.
+msgid "TXT_NOT_SAVED"
+msgstr ""

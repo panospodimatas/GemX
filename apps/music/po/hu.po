@@ -1,0 +1,116 @@
+# res_music, hu: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+# from: GNOME Settings
+#. Music
+msgid "TXT_MUSIC"
+msgstr "Zene"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Fájl"
+
+#. Playback
+msgid "TXT_PLAYBACK"
+msgstr ""
+
+# from: Geany
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr "Megnyitás..."
+
+#. Reload the songs
+msgid "TXT_RELOAD"
+msgstr ""
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Kilépés"
+
+#. Play / Pause
+msgid "TXT_PLAY_PAUSE"
+msgstr ""
+
+#. Next song
+msgid "TXT_NEXT"
+msgstr ""
+
+#. Previous song
+msgid "TXT_PREVIOUS"
+msgstr ""
+
+#. Forward 10 seconds
+msgid "TXT_FORWARD"
+msgstr ""
+
+#. Back 10 seconds
+msgid "TXT_BACK"
+msgstr ""
+
+#. Louder
+msgid "TXT_LOUDER"
+msgstr ""
+
+#. Softer
+msgid "TXT_SOFTER"
+msgstr ""
+
+# from: Gnumeric
+#. Title
+msgid "TXT_COL_TITLE"
+msgstr "Cím"
+
+#. Artist
+msgid "TXT_COL_ARTIST"
+msgstr ""
+
+#. Album
+msgid "TXT_COL_ALBUM"
+msgstr ""
+
+# from: Gnumeric
+#. Time
+msgid "TXT_COL_TIME"
+msgstr "Idő"
+
+# from: GTK 3
+#. Open
+msgid "TXT_OPEN"
+msgstr "Megnyitás"
+
+# from: GTK 3
+#. Play
+msgid "TXT_PLAY"
+msgstr "Lejátszás"
+
+# from: GTK 3
+#. Pause
+msgid "TXT_PAUSE"
+msgstr "Pause"
+
+#. |<
+msgid "TXT_PREV_BTN"
+msgstr ""
+
+#. >|
+msgid "TXT_NEXT_BTN"
+msgstr ""
+
+#. %s - Music
+msgid "TXT_TITLE"
+msgstr ""
+
+#. %s, by %s
+msgid "TXT_NOW_BY"
+msgstr ""
+
+#. Your songs are those in Music, in your home folder. Double-click one to play it.
+msgid "TXT_NOTHING"
+msgstr ""

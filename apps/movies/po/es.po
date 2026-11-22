@@ -1,0 +1,82 @@
+# res_movies, es: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+
+#. Movies
+msgid "TXT_MOVIES"
+msgstr ""
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Archivo"
+
+#. Playback
+msgid "TXT_PLAYBACK"
+msgstr ""
+
+# from: Geany
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr "Abrir..."
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Salir"
+
+#. Play / Pause
+msgid "TXT_PLAY_PAUSE"
+msgstr ""
+
+#. Forward 10 seconds
+msgid "TXT_FORWARD"
+msgstr ""
+
+#. Back 10 seconds
+msgid "TXT_BACK"
+msgstr ""
+
+#. Louder
+msgid "TXT_LOUDER"
+msgstr ""
+
+#. Softer
+msgid "TXT_SOFTER"
+msgstr ""
+
+# from: GTK 3
+#. Open
+msgid "TXT_OPEN"
+msgstr "Abrir"
+
+# from: GTK 3
+#. Play
+msgid "TXT_PLAY"
+msgstr "Reproducir"
+
+# from: GTK 3
+#. Pause
+msgid "TXT_PAUSE"
+msgstr "Pausa"
+
+#. %s - Movies
+msgid "TXT_TITLE"
+msgstr ""
+
+#. Open a film or a song: File > Open, or a document given to Movies.
+msgid "TXT_NOTHING"
+msgstr ""
+
+#. %s could not be played: %s
+msgid "TXT_NOT_PLAYED"
+msgstr ""
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "Aceptar"

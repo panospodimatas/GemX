@@ -1,0 +1,105 @@
+# res_preview, hr: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hr\n"
+
+# from: GTK 3
+#. Preview
+msgid "TXT_PREVIEW"
+msgstr "Pregled"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Datoteka"
+
+# from: Gnumeric
+#. View
+msgid "TXT_VIEW"
+msgstr "Pogled"
+
+# from: KDE Frameworks
+#. Go
+msgid "TXT_GO"
+msgstr "Kreni"
+
+# from: KDE Frameworks
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr "Otvoriti..."
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Zatvori"
+
+# from: GNOME Settings
+#. Zoom in
+msgid "TXT_ZOOM_IN"
+msgstr "Približi"
+
+# from: GNOME Settings
+#. Zoom out
+msgid "TXT_ZOOM_OUT"
+msgstr "Udalji"
+
+#. Actual size
+msgid "TXT_ACTUAL"
+msgstr ""
+
+#. Fit
+msgid "TXT_FIT"
+msgstr ""
+
+# from: LibreOffice
+#. Next page
+msgid "TXT_NEXT"
+msgstr "Sljedeća stranica"
+
+# from: LibreOffice
+#. Previous page
+msgid "TXT_PREV"
+msgstr "Prethodna stranica"
+
+# from: LibreOffice
+#. First page
+msgid "TXT_FIRST"
+msgstr "Prva stranica"
+
+# from: LibreOffice
+#. Last page
+msgid "TXT_LAST"
+msgstr "Zadnja stranica"
+
+# from: GTK 3
+#. Open
+msgid "TXT_OPEN"
+msgstr "Otvori"
+
+#. Page %d of %d
+msgid "TXT_PAGE_OF"
+msgstr ""
+
+#. %s - Preview
+msgid "TXT_TITLE"
+msgstr ""
+
+#. Open a PDF or a picture: File > Open, or a document given to Preview.
+msgid "TXT_NOTHING"
+msgstr ""
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "U redu"
+
+#. %s could not be read: %s
+msgid "TXT_NOT_READ"
+msgstr ""
+
+#. %s is locked with a password.
+msgid "TXT_LOCKED"
+msgstr ""

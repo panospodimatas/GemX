@@ -1,0 +1,63 @@
+# res_netsurf, sk: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sk\n"
+
+#. NetSurf
+msgid "TXT_NETSURF"
+msgstr ""
+
+# from: KDE KIO
+#. Navigate
+msgid "TXT_NAVIGATE"
+msgstr "Prejsť"
+
+#. Open file...
+msgid "TXT_OPEN_FILE_DOTS"
+msgstr ""
+
+#. Open location
+msgid "TXT_OPEN_LOCATION"
+msgstr ""
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Ukončiť"
+
+# from: GTK 3
+#. Back
+msgid "TXT_BACK"
+msgstr "Späť"
+
+# from: GTK 3
+#. Forward
+msgid "TXT_FORWARD"
+msgstr "Ďalej"
+
+# from: Geany
+#. Reload
+msgid "TXT_RELOAD"
+msgstr "Znova načítať"
+
+# from: GTK 3
+#. Stop
+msgid "TXT_STOP"
+msgstr "Zastaviť"
+
+# from: GTK 3
+#. Home
+msgid "TXT_HOME"
+msgstr "Domov"
+
+# from: KDE Frameworks
+#. Open file
+msgid "TXT_OPEN_FILE"
+msgstr "Otvoriť súbor"
+
+#. NetSurf did not start (%d)
+msgid "TXT_NOT_STARTED"
+msgstr ""

@@ -1,0 +1,61 @@
+# res_netsurf, lb: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lb\n"
+
+#. NetSurf
+msgid "TXT_NETSURF"
+msgstr ""
+
+#. Navigate
+msgid "TXT_NAVIGATE"
+msgstr ""
+
+#. Open file...
+msgid "TXT_OPEN_FILE_DOTS"
+msgstr ""
+
+#. Open location
+msgid "TXT_OPEN_LOCATION"
+msgstr ""
+
+# from: KDE Frameworks
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Ophalen"
+
+# from: KDE Frameworks
+#. Back
+msgid "TXT_BACK"
+msgstr "Zeréck"
+
+# from: KDE Frameworks
+#. Forward
+msgid "TXT_FORWARD"
+msgstr "No Vir"
+
+# from: Geany
+#. Reload
+msgid "TXT_RELOAD"
+msgstr "Nei lueden"
+
+# from: Firefox
+#. Stop
+msgid "TXT_STOP"
+msgstr "Stopp"
+
+# from: Geany
+#. Home
+msgid "TXT_HOME"
+msgstr "Perséinlechen Ordner"
+
+#. Open file
+msgid "TXT_OPEN_FILE"
+msgstr ""
+
+#. NetSurf did not start (%d)
+msgid "TXT_NOT_STARTED"
+msgstr ""

@@ -1,0 +1,62 @@
+# res_netsurf, fi: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fi\n"
+
+#. NetSurf
+msgid "TXT_NETSURF"
+msgstr ""
+
+# from: LibreOffice
+#. Navigate
+msgid "TXT_NAVIGATE"
+msgstr "Siirry"
+
+#. Open file...
+msgid "TXT_OPEN_FILE_DOTS"
+msgstr ""
+
+#. Open location
+msgid "TXT_OPEN_LOCATION"
+msgstr ""
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Lopeta"
+
+# from: GTK 3
+#. Back
+msgid "TXT_BACK"
+msgstr "Takaisin"
+
+# from: GTK 3
+#. Forward
+msgid "TXT_FORWARD"
+msgstr "Forward"
+
+# from: Geany
+#. Reload
+msgid "TXT_RELOAD"
+msgstr "Lataa uudelleen"
+
+# from: GTK 3
+#. Stop
+msgid "TXT_STOP"
+msgstr "Pysäytä"
+
+# from: GTK 3
+#. Home
+msgid "TXT_HOME"
+msgstr "Koti"
+
+#. Open file
+msgid "TXT_OPEN_FILE"
+msgstr ""
+
+#. NetSurf did not start (%d)
+msgid "TXT_NOT_STARTED"
+msgstr ""

@@ -1,0 +1,63 @@
+# res_netsurf, lt: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lt\n"
+
+#. NetSurf
+msgid "TXT_NETSURF"
+msgstr ""
+
+# from: KDE KIO
+#. Navigate
+msgid "TXT_NAVIGATE"
+msgstr "Naršyti"
+
+#. Open file...
+msgid "TXT_OPEN_FILE_DOTS"
+msgstr ""
+
+#. Open location
+msgid "TXT_OPEN_LOCATION"
+msgstr ""
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Išeiti"
+
+# from: GTK 3
+#. Back
+msgid "TXT_BACK"
+msgstr "Grįžti"
+
+# from: GTK 3
+#. Forward
+msgid "TXT_FORWARD"
+msgstr "Forward"
+
+# from: Geany
+#. Reload
+msgid "TXT_RELOAD"
+msgstr "Įkelti iš naujo"
+
+# from: GTK 3
+#. Stop
+msgid "TXT_STOP"
+msgstr "Sustabdyti"
+
+# from: GTK 3
+#. Home
+msgid "TXT_HOME"
+msgstr "Asmeninis aplankas"
+
+# from: KDE Frameworks
+#. Open file
+msgid "TXT_OPEN_FILE"
+msgstr "Atverti failą"
+
+#. NetSurf did not start (%d)
+msgid "TXT_NOT_STARTED"
+msgstr ""

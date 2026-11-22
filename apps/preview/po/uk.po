@@ -1,0 +1,107 @@
+# res_preview, uk: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk\n"
+
+# from: GTK 3
+#. Preview
+msgid "TXT_PREVIEW"
+msgstr "Перегляд"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Файл"
+
+# from: Geany
+#. View
+msgid "TXT_VIEW"
+msgstr "Вигляд"
+
+# from: KDE Frameworks
+#. Go
+msgid "TXT_GO"
+msgstr "Перехід"
+
+# from: Geany
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr "Відкрити..."
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Вийти"
+
+# from: GNOME Settings
+#. Zoom in
+msgid "TXT_ZOOM_IN"
+msgstr "Наблизити"
+
+# from: GNOME Settings
+#. Zoom out
+msgid "TXT_ZOOM_OUT"
+msgstr "Віддалити"
+
+#. Actual size
+msgid "TXT_ACTUAL"
+msgstr ""
+
+# from: Gnumeric
+#. Fit
+msgid "TXT_FIT"
+msgstr "Вмістити"
+
+# from: LibreOffice
+#. Next page
+msgid "TXT_NEXT"
+msgstr "Наступна сторінка"
+
+# from: LibreOffice
+#. Previous page
+msgid "TXT_PREV"
+msgstr "Попередня сторінка"
+
+# from: LibreOffice
+#. First page
+msgid "TXT_FIRST"
+msgstr "Перша сторінка"
+
+# from: LibreOffice
+#. Last page
+msgid "TXT_LAST"
+msgstr "Остання сторінка"
+
+# from: GTK 3
+#. Open
+msgid "TXT_OPEN"
+msgstr "Відкрити"
+
+# from: Geany
+#. Page %d of %d
+msgid "TXT_PAGE_OF"
+msgstr "Сторінка %d / %d"
+
+#. %s - Preview
+msgid "TXT_TITLE"
+msgstr ""
+
+#. Open a PDF or a picture: File > Open, or a document given to Preview.
+msgid "TXT_NOTHING"
+msgstr ""
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "Гаразд"
+
+#. %s could not be read: %s
+msgid "TXT_NOT_READ"
+msgstr ""
+
+#. %s is locked with a password.
+msgid "TXT_LOCKED"
+msgstr ""

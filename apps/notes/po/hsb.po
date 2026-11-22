@@ -1,0 +1,86 @@
+# res_notes, hsb: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hsb\n"
+
+# from: LibreOffice
+#. Notes
+msgid "TXT_NOTES"
+msgstr "Noticy"
+
+# from: KDE Frameworks
+#. File
+msgid "TXT_FILE"
+msgstr "Dataja"
+
+# from: KDE Frameworks
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Wobdźěłać"
+
+#. New note
+msgid "TXT_NEW_NOTE"
+msgstr ""
+
+# from: KDE Frameworks
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Kónc"
+
+# from: KDE Frameworks
+#. Save
+msgid "TXT_SAVE"
+msgstr "Zawěsćić"
+
+#. Delete note
+msgid "TXT_DELETE_NOTE"
+msgstr ""
+
+# from: LibreOffice
+#. Find
+msgid "TXT_FIND"
+msgstr "Pytać"
+
+# from: LibreOffice
+#. Search:
+msgid "TXT_SEARCH"
+msgstr "Pytać:"
+
+# from: KDE Frameworks
+#. New
+msgid "TXT_NEW"
+msgstr "Stworić"
+
+# from: KDE Dolphin
+#. Delete
+msgid "TXT_DELETE"
+msgstr "Zničić"
+
+#. New note
+msgid "TXT_UNTITLED"
+msgstr ""
+
+#. %d notes in %s
+msgid "TXT_COUNT"
+msgstr ""
+
+# from: LibreOffice
+#. OK
+msgid "TXT_OK"
+msgstr "W porjadku"
+
+# from: KDE Dolphin
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Přetorhnyć"
+
+#. Delete "%s"?
+msgid "TXT_DELETE_ASK"
+msgstr ""
+
+#. The note could not be saved.
+msgid "TXT_NOT_SAVED"
+msgstr ""

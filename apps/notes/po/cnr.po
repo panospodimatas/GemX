@@ -1,0 +1,84 @@
+# res_notes, cnr: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cnr\n"
+
+#. Notes
+msgid "TXT_NOTES"
+msgstr ""
+
+# from: KDE Frameworks
+#. File
+msgid "TXT_FILE"
+msgstr "Fajl"
+
+# from: KDE Frameworks
+#. Edit
+msgid "TXT_EDIT"
+msgstr "Uređivanje"
+
+#. New note
+msgid "TXT_NEW_NOTE"
+msgstr ""
+
+# from: KDE Frameworks
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Napusti"
+
+# from: KDE Frameworks
+#. Save
+msgid "TXT_SAVE"
+msgstr "Sačuvaj"
+
+#. Delete note
+msgid "TXT_DELETE_NOTE"
+msgstr ""
+
+# from: KDE Frameworks
+#. Find
+msgid "TXT_FIND"
+msgstr "Nađi"
+
+#. Search:
+msgid "TXT_SEARCH"
+msgstr ""
+
+# from: KDE Frameworks
+#. New
+msgid "TXT_NEW"
+msgstr "Novo"
+
+# from: KDE Frameworks
+#. Delete
+msgid "TXT_DELETE"
+msgstr "Obriši"
+
+#. New note
+msgid "TXT_UNTITLED"
+msgstr ""
+
+#. %d notes in %s
+msgid "TXT_COUNT"
+msgstr ""
+
+# from: KDE Frameworks
+#. OK
+msgid "TXT_OK"
+msgstr "U redu"
+
+# from: KDE Frameworks
+#. Cancel
+msgid "TXT_CANCEL"
+msgstr "Odustani"
+
+#. Delete "%s"?
+msgid "TXT_DELETE_ASK"
+msgstr ""
+
+#. The note could not be saved.
+msgid "TXT_NOT_SAVED"
+msgstr ""

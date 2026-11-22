@@ -1,0 +1,103 @@
+# res_preview, cy: its words from the free desktops' translators (# from:), the rest English
+# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cy\n"
+
+# from: LibreOffice
+#. Preview
+msgid "TXT_PREVIEW"
+msgstr "Rhagolwg"
+
+# from: GTK 3
+#. File
+msgid "TXT_FILE"
+msgstr "Ffeil"
+
+# from: KDE Frameworks
+#. View
+msgid "TXT_VIEW"
+msgstr "Golwg"
+
+# from: KDE Frameworks
+#. Go
+msgid "TXT_GO"
+msgstr "Mynd"
+
+# from: LibreOffice
+#. Open...
+msgid "TXT_OPEN_DOTS"
+msgstr "Agor..."
+
+# from: GTK 3
+#. Quit
+msgid "TXT_QUIT"
+msgstr "Gadael"
+
+#. Zoom in
+msgid "TXT_ZOOM_IN"
+msgstr ""
+
+#. Zoom out
+msgid "TXT_ZOOM_OUT"
+msgstr ""
+
+#. Actual size
+msgid "TXT_ACTUAL"
+msgstr ""
+
+#. Fit
+msgid "TXT_FIT"
+msgstr ""
+
+# from: LibreOffice
+#. Next page
+msgid "TXT_NEXT"
+msgstr "Tudalen nesaf"
+
+# from: LibreOffice
+#. Previous page
+msgid "TXT_PREV"
+msgstr "Tudalen flaenorol"
+
+# from: LibreOffice
+#. First page
+msgid "TXT_FIRST"
+msgstr "Tudalen gyntaf"
+
+# from: LibreOffice
+#. Last page
+msgid "TXT_LAST"
+msgstr "Tudalen olaf"
+
+# from: GTK 3
+#. Open
+msgid "TXT_OPEN"
+msgstr "Agor"
+
+#. Page %d of %d
+msgid "TXT_PAGE_OF"
+msgstr ""
+
+#. %s - Preview
+msgid "TXT_TITLE"
+msgstr ""
+
+#. Open a PDF or a picture: File > Open, or a document given to Preview.
+msgid "TXT_NOTHING"
+msgstr ""
+
+# from: GTK 3
+#. OK
+msgid "TXT_OK"
+msgstr "Iawn"
+
+#. %s could not be read: %s
+msgid "TXT_NOT_READ"
+msgstr ""
+
+#. %s is locked with a password.
+msgid "TXT_LOCKED"
+msgstr ""
