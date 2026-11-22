@@ -103,6 +103,7 @@ short vst_load_fonts(short handle, short reserved);
  * C:\ASSIGN.SYS names them; before the first vst_load_fonts */
 void vdi_gdos_fonts(const char *dir, const char *const *names, int n);
 void vdi_ws_gdos(short handle);             /* that workstation a GDOS program's: vst_load_fonts counts its fonts */
+void vdi_prn_pdf_default(int on);           /* GEM68: no printer set up, device 21 the PDF file's, not nothing */
 void vst_unload_fonts(short handle, short reserved);
 short vqt_name(short handle, short element, char *name);
 short vqt_xname(short handle, short element, char *family, char *style, short *weight, short *width,

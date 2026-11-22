@@ -776,6 +776,16 @@ static void prn_work_out(struct prn_job *j, short *o)
     o[49] = 1, o[51] = 63, o[53] = 1, o[54] = 1, o[55] = 63, o[56] = 63;
 }
 
+/* GEM68's (2026-11-22): with no printer set up, device 21 the PDF file's instead of nothing -- an Atari program that
+ * only measures with it (Timeworks Publisher's FONTWID.PRG) opens it, nothing made unless it prints a page; GemX's
+ * own programs keep D117's "no printer, no device 21" */
+static int pdf_default;
+
+void vdi_prn_pdf_default(int on)
+{
+    pdf_default = on != 0;
+}
+
 short vdi_prn_open(short device, const short *in, short *io, const PRN_SETTINGS *s)
 {
     VDI_PRINTER list[VDI_PRINTERS];
@@ -785,10 +795,10 @@ short vdi_prn_open(short device, const short *in, short *io, const PRN_SETTINGS 
     if (!s) {                               /* v_opnwk: the device's printer, the last settings */
         if (device > 21 && device - 22 >= n)
             return 0;
+        if (device == 21 && !n && !pdf_default)
+            return 0;                       /* no printer */
         settings_of(&def, list, n, deflt, &d);
-        if (device == 21 && !n) {           /* no printer: the PDF file's -- a program that only measures with
-                                             * it (Timeworks Publisher's FONTWID.PRG) opens it, nothing made
-                                             * unless it prints a page */
+        if (device == 21 && !n) {           /* no printer, GEM68's: the PDF file's (vdi_prn_pdf_default) */
             def.printer_id = 0;
             def.device[0] = 0;
         } else {

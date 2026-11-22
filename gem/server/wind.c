@@ -93,6 +93,9 @@ static short noclip[4];                     /* vs_clip off: its corners unread *
 static struct wrect screen, desk;          /* the screen; the windows' area (the desktop's work area) */
 static struct wrect deskall;                /* the desktop: the screen below the menu bar */
 static int desk_owner = -1;                 /* WF_NEWDESK's program (the Desktop, G6b), -1 none */
+static int desk_prev = -1;                  /* the owner before it (the Desktop, while a GEM68 program has its
+                                             * own desk, 2026-11-22): the desktop its again after */
+static struct wrect desk_prev_area;         /* (its work area then) */
 static struct win win[WMAX];
 static int16_t order[WMAX];                 /* the open windows, the top first */
 static int norder;
@@ -1012,8 +1015,15 @@ static void get(int i, struct gem_slot *s)
 /* the desktop given up: GEM.PRG's own again, the whole of it the work area */
 static void desk_release(void)
 {
-    desk_owner = -1;
-    desk = deskall;
+    if (desk_prev >= 0 && desk_prev != desk_owner && gem_alive(desk_prev)) {
+        desk_owner = desk_prev;             /* the one before it: its desktop again, its work area */
+        desk = desk_prev_area;
+    } else {
+        desk_owner = -1;
+        desk = deskall;
+    }
+    desk_prev = -1;
+    menu_desk_changed();
 }
 
 static void set(int i, struct gem_slot *s)
@@ -1022,8 +1032,14 @@ static void set(int i, struct gem_slot *s)
     int16_t *v = s->intin + 2;
     s->intout[0] = 1;
     if (h == 0 && f == WF_NEWDESK) {            /* the caller the desktop's owner; zeros give it up */
-        if (v[0] || v[1] || v[2] || v[3])
+        if (v[0] || v[1] || v[2] || v[3]) {
+            if (desk_owner >= 0 && desk_owner != i) {
+                desk_prev = desk_owner;     /* kept, to have it back when this one gives it up or ends */
+                desk_prev_area = desk;
+            }
             desk_owner = i;
+            menu_desk_changed();
+        }
         else if (desk_owner == i)
             desk_release();
         redraw(deskall);
@@ -1119,6 +1135,8 @@ static void set(int i, struct gem_slot *s)
 
 void wind_gone(int i)
 {
+    if (desk_prev == i)
+        desk_prev = -1;
     if (desk_owner == i) {
         desk_release();
         redraw(deskall);

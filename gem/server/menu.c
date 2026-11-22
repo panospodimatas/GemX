@@ -179,9 +179,11 @@ static void name_of(int i)
 static void desk_menu(short first, short desk)
 {
     name_of(owner);
-    if (owner == wind_desk_owner() && !gs->slot[owner].title[0])
-        snprintf(prog_name, sizeof(prog_name), "\x02 %s ", "Desk");    /* (the Desktop's; a GEM68 program's own
-                                                                         * desk keeps its "NAME (68K)") */
+    size_t tl = strlen(gs->slot[owner].title);
+    int machine = tl > 0 && gs->slot[owner].title[tl - 1] == ')';     /* "NAME (68K)": another machine's (D130) */
+    if (owner == wind_desk_owner() && !machine)
+        snprintf(prog_name, sizeof(prog_name), "\x02 %s ", "Desk");    /* (the Desktop's; a GEM68 program owning
+                                                                         * the desk keeps its "NAME (68K)") */
     short ih = ob_head(tree, desk) > 0 && tree[ob_head(tree, desk)].ob_height > 0 ? tree[ob_head(tree, desk)].ob_height : 18;
     short iw = tree[desk].ob_width > 208 ? tree[desk].ob_width : 208;
     short second = ob_next(tree, first), old_next_x = -1;
@@ -1357,6 +1359,16 @@ static void draw_bar(void)
 void menu_redraw(void)
 {
     draw_bar();
+}
+
+/* the desktop's owner changed: the bar's first title built again -- "Desk" the Desktop's, a GEM68 program's own
+ * name while it has its own desk (the Desktop's back when that program ends) */
+void menu_desk_changed(void)
+{
+    if (owner >= 0 && tree && open_.title < 0) {
+        build();
+        draw_bar();
+    }
 }
 
 /* obj drawn again in its place: from the box behind it -- the bar for a

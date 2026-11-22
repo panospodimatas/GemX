@@ -1032,6 +1032,7 @@ static void gdos_assign(void)
     if (done)
         return;
     done = 1;
+    vdi_prn_pdf_default(1);                 /* (and the printer: device 21 the PDF file's when none is set up) */
     char p[700];
     snprintf(p, sizeof(p), "%s/ASSIGN.SYS", gem68_croot());
     FILE *f = fopen(p, "r");

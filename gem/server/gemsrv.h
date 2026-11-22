@@ -54,6 +54,7 @@ int menu_owner(void);                       /* the menu bar's owner, -1 none */
 int menu_raise(int p);                      /* p's bar shown (APC_TOP): 1, 0 none */
 void menu_gone(int i);
 void menu_redraw(void);                     /* the bar drawn again */
+void menu_desk_changed(void);               /* the desktop's owner changed: the bar's first title again */
 void menu_keyb_tick(void);                  /* the keyboard in force at the bar's right, again if changed (D104) */
 
 /* shel.c: the scrap, the shell's buffer, programs started (G5g1) */
