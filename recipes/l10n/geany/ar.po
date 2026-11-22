@@ -1,0 +1,208 @@
+# geany in ar: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+# from: Xfce xfce4-settings
+#: data/geany.glade:1622
+msgid "Appearance"
+msgstr "المظهر"
+
+# from: GTK 3
+#: data/geany.glade:3231 data/geany.glade:8987
+msgid "_Width:"
+msgstr "العرض:"
+
+# from: LibreOffice
+#: data/geany.glade:6519 data/geany.glade:8090
+msgid "_Open..."
+msgstr "افتح..."
+
+# from: LibreOffice
+#: data/geany.glade:6563
+msgid "Save _As..."
+msgstr "حفظ باسم..."
+
+# from: LibreOffice
+#: data/geany.glade:6649
+msgid "_Print..."
+msgstr "اطبع..."
+
+# from: GTK 3
+#: data/geany.glade:7019
+msgid "_Decrease Indent"
+msgstr "اخفض المحاذاة"
+
+# from: AbiWord
+#: data/geany.glade:8068
+msgid "_New..."
+msgstr "جديد..."
+
+# from: GTK 3
+#: data/geany.glade:8752
+msgid "_Name:"
+msgstr "الاسم:"
+
+# from: AbiWord
+#: data/geany.glade:8768
+msgid "_Description:"
+msgstr "الوصف:"
+
+# from: GTK 3
+#: data/geany.glade:9739
+msgid "Size:"
+msgstr "الحجم:"
+
+# from: Xfce thunar
+#: data/geany.glade:9755
+msgid "Location:"
+msgstr "موقع:"
+
+# from: Gnumeric
+#: data/geany.glade:9787
+msgid "Encoding:"
+msgstr "ترميز:"
+
+# from: Xfce thunar
+#: data/geany.glade:9803
+msgid "Modified:"
+msgstr "محرر:"
+
+# from: Xfce thunar
+#: data/geany.glade:9835
+msgid "Accessed:"
+msgstr "تم الوصول إليه:"
+
+# from: Gnumeric
+#: src/dialogs.c:419
+msgctxt "Open dialog action"
+msgid "_View"
+msgstr "عرض"
+
+# from: GLib
+#: src/document.c:1935
+msgid "Failed to write file '%s': fwrite() failed: %s"
+msgstr "فشلت في كتابة الملف '%s': فشل fwrite(): %s"
+
+# from: GLib
+#: src/document.c:1949
+msgid "Failed to close file '%s': fclose() failed: %s"
+msgstr "فشلت في غلق الملف '%s': فشل fclose(): %s"
+
+# from: AbiWord
+#: src/document.c:2000 src/document.c:3581
+msgid "_Overwrite"
+msgstr "اطمس"
+
+# from: GNOME Settings
+#: src/highlighting.c:1323
+msgid "Default"
+msgstr "المبدئي"
+
+# from: GTK 3
+#: src/keybindings.c:364
+msgid "Quit"
+msgstr "أنهِ"
+
+# from: Gnumeric
+#: src/libmain.c:122
+msgid "DIR"
+msgstr "DIR"
+
+# from: Gnumeric
+#: src/libmain.c:128 src/libmain.c:142
+msgid "FILE"
+msgstr "FILE"
+
+# from: GTK 3
+#: src/notebook.c:479
+msgid "Open in New _Window"
+msgstr "افتح في نافذة جديدة"
+
+# from: LibreOffice
+#: src/search.c:347
+msgid "Search _backwards"
+msgstr "ابحث للخلف"
+
+# from: LibreOffice
+#: src/search.c:523
+msgid "_Find All"
+msgstr "ابحث عن الكل"
+
+# from: GLib
+#. Translators: this is from glib
+#: src/spawn.c:128
+msgid "Text was empty (or contained only whitespace)"
+msgstr "كان النص فارغا (أو كان يحتوي على فراغ أبيض)"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:87 src/tagmanager/tm_parser.c:182
+#: src/tagmanager/tm_parser.c:422 src/tagmanager/tm_parser.c:591
+#: src/tagmanager/tm_parser.c:654 src/tagmanager/tm_parser.c:1101
+#: src/tagmanager/tm_parser.c:1136
+msgid "Namespaces"
+msgstr "نطاقات الأسماء"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:94 src/tagmanager/tm_parser.c:140
+#: src/tagmanager/tm_parser.c:302 src/tagmanager/tm_parser.c:383
+#: src/tagmanager/tm_parser.c:840 src/tagmanager/tm_parser.c:986
+#: src/tagmanager/tm_parser.c:1065 src/tagmanager/tm_parser.c:1114
+msgid "Macros"
+msgstr "وحدات الماكرو"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:126 src/tagmanager/tm_parser.c:229
+#: src/tagmanager/tm_parser.c:413 src/tagmanager/tm_parser.c:424
+#: src/tagmanager/tm_parser.c:611 src/tagmanager/tm_parser.c:987
+#: src/tagmanager/tm_parser.c:1091 src/tagmanager/tm_parser.c:1221
+msgid "Methods"
+msgstr "الطُرُق"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:165 src/tagmanager/tm_parser.c:301
+#: src/tagmanager/tm_parser.c:596 src/tagmanager/tm_parser.c:1188
+msgid "Labels"
+msgstr "ملصقات"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:348
+msgid "Tables"
+msgstr "جداول"
+
+# from: Firefox
+#: src/tagmanager/tm_parser.c:350
+msgid "Views"
+msgstr "المناظير"
+
+# from: AbiWord
+#: src/tagmanager/tm_parser.c:628
+msgid "Title"
+msgstr "العنوان"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:837
+msgid "Instances"
+msgstr "السيرورات"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:912
+msgid "Copies"
+msgstr "نُسَخْ"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:960
+msgid "Steps"
+msgstr "الخطوات"
+
+# from: AbiWord
+#: src/tagmanager/tm_parser.c:1064
+msgid "Fields"
+msgstr "حقول"
+
+# from: Thunderbird
+#: src/tagmanager/tm_parser.c:1177
+msgid "Tasks"
+msgstr "مهام"

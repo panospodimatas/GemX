@@ -1,0 +1,1316 @@
+# netsurf in he: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: he\n"
+
+# from: GTK 3
+msgctxt "Yes"
+msgid "Yes"
+msgstr "כן"
+
+# from: GTK 3
+msgctxt "No"
+msgid "No"
+msgstr "לא"
+
+# from: LibreOffice
+msgctxt "obj"
+msgid "object"
+msgstr "עצם"
+
+# from: GTK 3
+msgctxt "OK"
+msgid "OK"
+msgstr "אישור"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "כ"
+
+# from: GLib
+msgctxt "kBytes"
+msgid " kB"
+msgstr "ק״ב"
+
+# from: GLib
+msgctxt "MBytes"
+msgid " MB"
+msgstr "מ״ב"
+
+# from: GLib
+msgctxt "GBytes"
+msgid " GB"
+msgstr "ג״ב"
+
+# from: GLib
+msgctxt "KiBytes"
+msgid " KiB"
+msgstr "קי״ב"
+
+# from: GLib
+msgctxt "MiBytes"
+msgid " MiB"
+msgstr "מבי״ב"
+
+# from: GLib
+msgctxt "GiBytes"
+msgid " GiB"
+msgstr "גיב״ב"
+
+# from: GLib
+msgctxt "TiBytes"
+msgid " TiB"
+msgstr "טבי״ב"
+
+# from: GLib
+msgctxt "PiBytes"
+msgid " PiB"
+msgstr "פבי״ב"
+
+# from: GLib
+msgctxt "EiBytes"
+msgid " EiB"
+msgstr "אק״ב"
+
+# from: GNOME Shell
+msgctxt "Form_Submit"
+msgid "Submit"
+msgstr "הגשה"
+
+# from: GTK 3
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "איפוס"
+
+# from: GTK 3
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "בחירה"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "לא ידוע"
+
+# from: Xfce thunar
+msgctxt "Progress"
+msgid "%s of %s"
+msgstr "%s מתוך %s"
+
+# from: GNOME Settings
+msgctxt "ProgressU"
+msgid "%s"
+msgstr "%s"
+
+# from: GNOME Settings
+msgctxt "Processing"
+msgid "Processing"
+msgstr "מעבדת"
+
+# from: GNOME Settings
+msgctxt "Done"
+msgid "Done"
+msgstr "סיום"
+
+# from: GNOME Settings
+msgctxt "Stopped"
+msgid "Stopped"
+msgstr "נעצרה"
+
+# from: GTK 3
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "אישור"
+
+# from: GTK 3
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "אישור"
+
+# from: KDE Dolphin
+msgctxt "HTTP201"
+msgid "Created"
+msgstr "תאריך יצירה"
+
+# from: GNOME Settings
+msgctxt "HTTP302"
+msgid "Found"
+msgstr "נמצא"
+
+# from: KDE Dolphin
+msgctxt "HTTP403"
+msgid "Forbidden"
+msgstr "אסור"
+
+# from: GNOME Settings
+msgctxt "HTTP404"
+msgid "Not found"
+msgstr "לא נמצא"
+
+# from: Gnumeric
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "ספרייה"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "שם"
+
+# from: GTK 3
+msgctxt "FileSize"
+msgid "Size"
+msgstr "גודל"
+
+# from: Gnumeric
+msgctxt "FileDate"
+msgid "Date"
+msgstr "תאריך"
+
+# from: Gnumeric
+msgctxt "FileTime"
+msgid "Time"
+msgstr "זמן"
+
+# from: GTK 3
+msgctxt "FileType"
+msgid "Type"
+msgstr "סוג"
+
+# from: GNOME Settings
+msgctxt "NotFound"
+msgid "Not found"
+msgstr "לא נמצא"
+
+# from: GTK 3
+msgctxt "Next"
+msgid "Next"
+msgstr "הבא"
+
+# from: GTK 3
+msgctxt "Prev"
+msgid "Previous"
+msgstr "הקודם"
+
+# from: GTK 3
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "הצגת הכל"
+
+# from: Gnumeric
+msgctxt "CaseSens"
+msgid "Case Sensitive"
+msgstr "תלוי רישיות"
+
+# from: GNOME Settings
+msgctxt "Host"
+msgid "Host"
+msgstr "מארח"
+
+# from: GTK 3
+msgctxt "Username"
+msgid "Username"
+msgstr "שם משתמש"
+
+# from: GTK 3
+msgctxt "Password"
+msgid "Password"
+msgstr "ססמה"
+
+# from: GTK 3
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "ביטול"
+
+# from: Xfce xfce4-session
+msgctxt "Proceed"
+msgid "Proceed"
+msgstr "המשך"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "הקודם"
+
+# from: Gnumeric
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "קבל"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "דחייה"
+
+# from: GTK 3
+msgctxt "Printer"
+msgid "Printer"
+msgstr "מדפסת"
+
+# from: GTK 3
+msgctxt "Copies"
+msgid "Copies"
+msgstr "עותקים"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "לא ידוע"
+
+# from: GTK 3
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "מחיקה"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "כותרת"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "כתובת"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "שם"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "תוכן"
+
+# from: GTK 3
+msgctxt "TreeviewLabelDomain"
+msgid "Domain"
+msgstr "מתחם"
+
+# from: GTK 3
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "נתיב"
+
+# from: GNOME Settings
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "שימוש אחרון"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "גרסה"
+
+# from: GTK 3
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "סוג"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelIssuer"
+msgid "Issuer"
+msgstr "מנפיק"
+
+# from: Xfce exo
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "תיקייה"
+
+# from: Xfce xfce4-session
+msgctxt "CookieManagerSession"
+msgid "Session"
+msgstr "סשן"
+
+# from: Gnumeric
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "תיעוד"
+
+# from: KDE Frameworks
+msgctxt "DateToday"
+msgid "Today"
+msgstr "היום"
+
+# from: GTK 3
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "אתמול"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "יום ראשון"
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "יום שני"
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "יום שלישי"
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "יום רביעי"
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "יום חמישי"
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "יום שישי"
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "שבת"
+
+# from: Geany
+msgctxt "Info"
+msgid "Info"
+msgstr "מידע"
+
+# from: GTK 3
+msgctxt "Open"
+msgid "Open"
+msgstr "פתיחה"
+
+# from: GTK 3
+msgctxt "Quit"
+msgid "Quit"
+msgstr "יציאה"
+
+# from: Gnumeric
+msgctxt "Page"
+msgid "Page"
+msgstr "עמוד"
+
+# from: GTK 3
+msgctxt "Object"
+msgid "Object"
+msgstr "עצם"
+
+# from: KDE KIO
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "ניווט"
+
+# from: GTK 3
+msgctxt "View"
+msgid "Display"
+msgstr "תצוגה"
+
+# from: GNOME Shell
+msgctxt "Utilities"
+msgid "Utilities"
+msgstr "כלי עזר"
+
+# from: GTK 3
+msgctxt "Help"
+msgid "Help"
+msgstr "עזרה"
+
+# from: Geany
+msgctxt "Export"
+msgid "Export"
+msgstr "יִצּוא"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: GTK 3
+msgctxt "LinkText"
+msgid "Text"
+msgstr "טקסט"
+
+# from: Geany
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "מידע"
+
+# from: GTK 3
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "שמירה"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "הדפסה"
+
+# from: Geany
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "טעינה מחדש"
+
+# from: GTK 3
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "שמירה"
+
+# from: GTK 3
+msgctxt "SelSave"
+msgid "Save"
+msgstr "שמירה"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "תמונות"
+
+# from: Gnumeric
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "סרגלי כלים"
+
+# from: Xfce xfce4-settings
+msgctxt "ToolButtons"
+msgid "Buttons"
+msgstr "כפתורים"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "היסטוריה"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "עוגיות"
+
+# from: GNOME Shell
+msgctxt "Window"
+msgid "Window"
+msgstr "חלון"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "תודות"
+
+# from: Geany
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "סרגל הכלים"
+
+# from: GTK 3
+msgctxt "Selection"
+msgid "Selection"
+msgstr "בחירה"
+
+# from: GTK 3
+msgctxt "Edit"
+msgid "Edit"
+msgstr "עריכה"
+
+# from: GTK 3
+msgctxt "New"
+msgid "New"
+msgstr "חדש"
+
+# from: Xfce xfce4-panel
+msgctxt "Expand"
+msgid "Expand"
+msgstr "הרחב"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "לקבץ"
+
+# from: Xfce thunar
+msgctxt "Tree"
+msgid "Tree"
+msgstr "עץ"
+
+# from: LibreOffice
+msgctxt "TreeExport"
+msgid "Export..."
+msgstr "ייצוא…"
+
+# from: Gnumeric
+msgctxt "Folder"
+msgid "Directory"
+msgstr "ספרייה"
+
+# from: GTK 3
+msgctxt "Link"
+msgid "Address"
+msgstr "כתובת"
+
+# from: Gnumeric
+msgctxt "All"
+msgid "All"
+msgstr "הכול"
+
+# from: Gnumeric
+msgctxt "Folders"
+msgid "Directories"
+msgstr "ספריות"
+
+# from: GNOME Settings
+msgctxt "Links"
+msgid "Addresses"
+msgstr "כתובות"
+
+# from: GNOME Settings
+msgctxt "Languages"
+msgid "Language"
+msgstr "שפה"
+
+# from: Xfce xfce4-settings
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "גופנים"
+
+# from: GTK 3
+msgctxt "Display"
+msgid "Display"
+msgstr "תצוגה"
+
+# from: Xfce thunar
+msgctxt "CloseTab"
+msgid "Close tab"
+msgstr "סגור לשונית"
+
+# from: Xfce libxfce4ui
+msgctxt "CloseWindow"
+msgid "Close window"
+msgstr "סגור חלון"
+
+# from: Geany
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "שמירה בשם"
+
+# from: GTK 3
+msgctxt "About"
+msgid "About"
+msgstr "על אודות"
+
+# from: Geany
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "הדפסה..."
+
+# from: GTK 3
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "גזירה"
+
+# from: GTK 3
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "העתקה"
+
+# from: GTK 3
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "הדבקה"
+
+# from: GTK 3
+msgctxt "SelectAllNS"
+msgid "Select all"
+msgstr "בחירת הכול"
+
+# from: GNOME Settings
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "קנה מידה"
+
+# from: Gnumeric
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "רגיל"
+
+# from: Geany
+msgctxt "Settings"
+msgid "Settings"
+msgstr "תכונות"
+
+# from: GTK 3
+msgctxt "Close"
+msgid "Close"
+msgstr "סגירה"
+
+# from: Gnumeric
+msgctxt "Frame"
+msgid "Frame"
+msgstr "מסגרת"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "ויתור"
+
+# from: Xfce thunar
+msgctxt "gtkSizeInfo"
+msgid "%s of %s"
+msgstr "%s מתוך %s"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "התקדמות"
+
+# from: KDE Frameworks
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "פרטים"
+
+# from: GNOME Settings
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "מהירות"
+
+# from: GTK 3
+msgctxt "gtkError"
+msgid " Error "
+msgstr "שגיאה"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "בוטל"
+
+# from: GTK 3
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "לא ידוע"
+
+# from: KDE Frameworks
+msgctxt "gtkOpenMenu"
+msgid "Open Menu"
+msgstr "פתיחת תפריט"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "קובץ"
+
+# from: GTK 3
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "עריכה"
+
+# from: Geany
+msgctxt "gtkView"
+msgid "_View"
+msgstr "תצוגה"
+
+# from: KDE KIO
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "ניווט"
+
+# from: GTK 3
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "כלים"
+
+# from: GTK 3
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "עזרה"
+
+# from: KDE Dolphin
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "לשונית חדשה"
+
+# from: KDE Dolphin
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "חלון חדש"
+
+# from: Geany
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "פתיחת קובץ"
+
+# from: KDE Frameworks
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "סגירת החלון"
+
+# from: Geany
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "יִצּוא"
+
+# from: Geany
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "הדפסה..."
+
+# from: GTK 3
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "יציאה"
+
+# from: GTK 3
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "גזירה"
+
+# from: GTK 3
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "העתקה"
+
+# from: GTK 3
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "הדבקה"
+
+# from: GTK 3
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "מחיקה"
+
+# from: GTK 3
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "בחירה בהכול"
+
+# from: Geany
+msgctxt "gtkFind"
+msgid "_Find…"
+msgstr "חיפוש..."
+
+# from: GTK 3
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "העדפות"
+
+# from: GTK 3
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "עצירה"
+
+# from: Geany
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "טעינה מחדש"
+
+# from: GNOME Settings
+msgctxt "gtkZoomPlus"
+msgid "Zoom _in"
+msgstr "התקרבות"
+
+# from: GNOME Settings
+msgctxt "gtkZoomMinus"
+msgid "Zoom _out"
+msgstr "התרחקות"
+
+# from: GTK 3
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "מסך מלא"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "מקור הדף"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "תמונות"
+
+# from: Gnumeric
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "סרגלי כלים"
+
+# from: Geany
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "טאב"
+
+# from: Xfce thunar
+msgctxt "gtkStatusBar"
+msgid "_Status Bar"
+msgstr "שורת מצב"
+
+# from: KDE Dolphin
+msgctxt "gtkDeveloper"
+msgid "De_veloper"
+msgstr "מפתח"
+
+# from: GTK 3
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "הקודם"
+
+# from: GTK 3
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "קדימה"
+
+# from: GTK 3
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "תיקיית הבית"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "הוספה לסימניות…"
+
+# from: Xfce thunar
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "פתח מיקום..."
+
+# from: Xfce thunar
+msgctxt "gtkCloseTab"
+msgid "_Close tab"
+msgstr "סגור לשונית"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "פתיחת קישור בלשונית חדשה"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "פתיחת קישור בחלון חדש"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "חיפוש בדף"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "הדגשת כל המופעים"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "התאמת רישיות"
+
+# from: GNOME Settings
+msgctxt "preferencesMainTabtitle"
+msgid "Main"
+msgstr "ראשי"
+
+# from: Geany
+msgctxt "preferencesStartup"
+msgid "<b>Startup</b>"
+msgstr "<b>אתחול</b>"
+
+# from: Gnumeric
+msgctxt "preferencesStartupPage"
+msgid "Page:"
+msgstr "עמוד:"
+
+# from: Geany
+msgctxt "preferencesSearch"
+msgid "<b>Search</b>"
+msgstr "<b>חיפוש</b>"
+
+# from: Geany
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "מיקום:"
+
+# from: GNOME Settings
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "מראה"
+
+# from: KDE Dolphin
+msgctxt "preferencesTabsAlways"
+msgid "Always show tab bar"
+msgstr "תמיד להציג שורת לשוניות"
+
+# from: Geany
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "מיקום:"
+
+# from: GNOME Shell
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "חלון"
+
+# from: GTK 3
+msgctxt "preferencesDeveloperViewTab"
+msgid "Tab"
+msgstr "Tab"
+
+# from: Geany
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "עורך"
+
+# from: Geany
+msgctxt "preferencesToolbar"
+msgid "<b>Toolbar</b>"
+msgstr "<b>סרגל הכלים</b>"
+
+# from: GTK 3
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "ברירת מחדל"
+
+# from: GTK 3
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "עליון"
+
+# from: GTK 3
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "שמאלה"
+
+# from: GTK 3
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "תחתון"
+
+# from: GTK 3
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "ימינה"
+
+# from: Geany
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "רק טקסט"
+
+# from: Gnumeric
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "תוכן"
+
+# from: Gnumeric
+msgctxt "preferencesControl"
+msgid "<b>Control</b>"
+msgstr "<b>בקרה</b>"
+
+# from: Geany
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "לאפשר שמירה אוטומטית"
+
+# from: Geany
+msgctxt "preferencesFonts"
+msgid "<b>Fonts</b>"
+msgstr "<b>גופנים</b>"
+
+# from: GTK 3
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "ברירת מחדל"
+
+# from: GTK 3
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "גודל"
+
+# from: GTK 3
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "תצוגה מקדימה"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeSerif"
+msgid "Serif"
+msgstr "מעוטר"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeMonospace"
+msgid "Monospace"
+msgstr "רוחב אחיד"
+
+# from: Xfce xfce4-panel
+msgctxt "preferencesGeneral"
+msgid "<b>General</b>"
+msgstr "<b>כללי</b>"
+
+# from: GTK 3
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "רשת"
+
+# from: GNOME Settings
+msgctxt "preferencesProxyHost"
+msgid "Host"
+msgstr "מארח"
+
+# from: GTK 3
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "שם משתמש"
+
+# from: GTK 3
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "ססמה"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Xfce xfdesktop
+msgctxt "preferencesAppearance"
+msgid "<b>Appearance</b>"
+msgstr "<b>מראה</b>"
+
+# from: Gnumeric
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "מקור"
+
+# from: GTK 3
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "עצם"
+
+# from: KDE KIO
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "קישור"
+
+# from: GTK 3
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "בחירה"
+
+# from: GNOME Settings
+msgctxt "con_cache"
+msgid "Cache"
+msgstr "מטמון"
+
+# from: Gnumeric
+msgctxt "con_content"
+msgid "Content"
+msgstr "תוכן"
+
+# from: Xfce xfce4-settings
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "גופנים"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "תמונות"
+
+# from: Geany
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "ממשק"
+
+# from: GNOME Settings
+msgctxt "con_lang"
+msgid "Language"
+msgstr "שפה"
+
+# from: GNOME Settings
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "זיכרון"
+
+# from: GNOME Settings
+msgctxt "con_secure"
+msgid "Security"
+msgstr "אבטחה"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "ערכות נושא"
+
+# from: GTK 3
+msgctxt "con_general"
+msgid "General"
+msgstr "כללי"
+
+# from: Xfce xfce4-settings
+msgctxt "con_rendering"
+msgid "Rendering"
+msgstr "מימוש"
+
+# from: GTK 3
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "מתקדם"
+
+# from: GTK 3
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "העדפות"
+
+# from: KDE KIO
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "כתובת"
+
+# from: Gnumeric
+msgctxt "Scripting"
+msgid "Scripting"
+msgstr "תסרוט"
+
+# from: GTK 3
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "שונות"
+
+# from: Gnumeric
+msgctxt "Screen"
+msgid "Screen"
+msgstr "מסך"
+
+# from: GTK 3
+msgctxt "Theme"
+msgid "Theme"
+msgstr "ערכת עיצוב"
+
+# from: GTK 3
+msgctxt "Animations"
+msgid "Animations"
+msgstr "הנפשות"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "ללא"
+
+# from: Xfce xfdesktop
+msgctxt "Scaled"
+msgid "Scaled"
+msgstr "מותאם"
+
+# from: GTK 3
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "הבחנה"
+
+# from: Xfce xfce4-settings
+msgctxt "DPI"
+msgid "DPI"
+msgstr "DPI"
+
+# from: KDE Frameworks
+msgctxt "FontSerif"
+msgid "Serif"
+msgstr "מעוטר"
+
+# from: GTK 3
+msgctxt "Default"
+msgid "Default"
+msgstr "ברירת מחדל"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "גודל גופן"
+
+# from: Gnumeric
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "מינימום"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "נק׳"
+
+# from: GTK 3
+msgctxt "Size"
+msgid "Size"
+msgstr "גודל"
+
+# from: KDE Dolphin
+msgctxt "Duration"
+msgid "Duration"
+msgstr "משך"
+
+# from: KDE KIO
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "הורדות"
+
+# from: Geany
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "לוח העריכה"
+
+# from: Geany
+msgctxt "Enable"
+msgid "Enable"
+msgstr "לאפשר שמירה אוטומטית"
+
+# from: KDE KIO
+msgctxt "Sticky"
+msgid "Sticky"
+msgstr "דביק"
+
+# from: Xfce xfce4-panel
+msgctxt "Behaviour"
+msgid "Behaviour"
+msgstr "התנהגות"
+
+# from: Xfce xfwm4
+msgctxt "Margins"
+msgid "Margins"
+msgstr "שוליים"
+
+# from: GTK 3
+msgctxt "Top"
+msgid "Top"
+msgstr "עליון"
+
+# from: GTK 3
+msgctxt "Left"
+msgid "Left"
+msgstr "שמאלה"
+
+# from: GTK 3
+msgctxt "Right"
+msgid "Right"
+msgstr "ימינה"
+
+# from: GTK 3
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "תחתון"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "מילימטר"
+
+# from: LibreOffice
+msgctxt "Scaling"
+msgid "Scaling"
+msgstr "שינוי קנה מידה"
+
+# from: GNOME Settings
+msgctxt "Scale"
+msgid "Scale"
+msgstr "קנה מידה"
+
+# from: GNOME Settings
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "מראה"

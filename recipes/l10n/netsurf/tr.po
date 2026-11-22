@@ -1,0 +1,1266 @@
+# netsurf in tr: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+# from: GTK 3
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Evet"
+
+# from: GTK 3
+msgctxt "No"
+msgid "No"
+msgstr "Hayır"
+
+# from: LibreOffice
+msgctxt "obj"
+msgid "object"
+msgstr "nesne"
+
+# from: GTK 3
+msgctxt "OK"
+msgid "OK"
+msgstr "Tamam"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "M"
+
+# from: GLib
+msgctxt "kBytes"
+msgid " kB"
+msgstr "kB"
+
+# from: GLib
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: GLib
+msgctxt "GBytes"
+msgid " GB"
+msgstr "GB"
+
+# from: GLib
+msgctxt "KiBytes"
+msgid " KiB"
+msgstr "KiB"
+
+# from: GLib
+msgctxt "MiBytes"
+msgid " MiB"
+msgstr "MiB"
+
+# from: GLib
+msgctxt "GiBytes"
+msgid " GiB"
+msgstr "GiB"
+
+# from: GLib
+msgctxt "TiBytes"
+msgid " TiB"
+msgstr "TiB"
+
+# from: GLib
+msgctxt "PiBytes"
+msgid " PiB"
+msgstr "PiB"
+
+# from: GLib
+msgctxt "EiBytes"
+msgid " EiB"
+msgstr "EiB"
+
+# from: GNOME Shell
+msgctxt "Form_Submit"
+msgid "Submit"
+msgstr "Gönder"
+
+# from: GTK 3
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Sıfırla"
+
+# from: GTK 3
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Seç"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Bilinmeyen"
+
+# from: Xfce thunar
+msgctxt "Progress"
+msgid "%s of %s"
+msgstr "%s / %s"
+
+# from: GNOME Settings
+msgctxt "ProgressU"
+msgid "%s"
+msgstr "%s"
+
+# from: GNOME Settings
+msgctxt "Processing"
+msgid "Processing"
+msgstr "İşleniyor"
+
+# from: LibreOffice
+msgctxt "Formatting"
+msgid "Formatting"
+msgstr "Biçimlendirme"
+
+# from: GNOME Settings
+msgctxt "Done"
+msgid "Done"
+msgstr "Bitti"
+
+# from: GNOME Settings
+msgctxt "Stopped"
+msgid "Stopped"
+msgstr "Durduruldu"
+
+# from: GTK 3
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "Tamam"
+
+# from: GTK 3
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "Tamam"
+
+# from: GNOME Settings
+msgctxt "HTTP302"
+msgid "Found"
+msgstr "Bulundu"
+
+# from: GNOME Settings
+msgctxt "HTTP404"
+msgid "Not found"
+msgstr "Bulunamadı"
+
+# from: Gnumeric
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Dizin"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "Ad"
+
+# from: GTK 3
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Boyut"
+
+# from: Gnumeric
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Tarih"
+
+# from: Gnumeric
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Zaman"
+
+# from: GTK 3
+msgctxt "FileType"
+msgid "Type"
+msgstr "Tür"
+
+# from: GNOME Settings
+msgctxt "NotFound"
+msgid "Not found"
+msgstr "Bulunamadı"
+
+# from: GTK 3
+msgctxt "Next"
+msgid "Next"
+msgstr "Sonraki"
+
+# from: GTK 3
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Önceki"
+
+# from: GTK 3
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Tümünü Göster"
+
+# from: Gnumeric
+msgctxt "CaseSens"
+msgid "Case Sensitive"
+msgstr "Harf Büyüklüğüne Duyarlı"
+
+# from: GNOME Settings
+msgctxt "Host"
+msgid "Host"
+msgstr "Ana Makine"
+
+# from: GTK 3
+msgctxt "Username"
+msgid "Username"
+msgstr "Kullanıcı Adı"
+
+# from: GTK 3
+msgctxt "Password"
+msgid "Password"
+msgstr "Parola"
+
+# from: GTK 3
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "İptal"
+
+# from: Xfce xfce4-session
+msgctxt "Proceed"
+msgid "Proceed"
+msgstr "İlerle"
+
+# from: Debian apt
+msgctxt "TimeoutTitle"
+msgid "Connection timed out"
+msgstr "Bağlantı zaman aşımına uğradı"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Geri"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Kabul Et"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Reddet"
+
+# from: GTK 3
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Yazıcı"
+
+# from: GTK 3
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Kopyalar"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Bilinmeyen"
+
+# from: GTK 3
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Sil"
+
+# from: Xfce xfwm4
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Başlık"
+
+# from: GNOME Shell
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Ad"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "İçerik"
+
+# from: GTK 3
+msgctxt "TreeviewLabelDomain"
+msgid "Domain"
+msgstr "Alan"
+
+# from: GTK 3
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "Yol"
+
+# from: GNOME Settings
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Son kullanım"
+
+# from: GNOME Shell
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Sürüm"
+
+# from: GTK 3
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Tür"
+
+# from: Xfce exo
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Klasör"
+
+# from: Xfce xfce4-session
+msgctxt "CookieManagerSession"
+msgid "Session"
+msgstr "Oturum"
+
+# from: GNOME Settings
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Bugün"
+
+# from: GTK 3
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Dün"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "Pazar"
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "Pazartesi"
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "Salı"
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "Çarşamba"
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "Perşembe"
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "Cuma"
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "Cumartesi"
+
+# from: Geany
+msgctxt "Info"
+msgid "Info"
+msgstr "Bilgi"
+
+# from: GTK 3
+msgctxt "Open"
+msgid "Open"
+msgstr "Aç"
+
+# from: GTK 3
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Çık"
+
+# from: Gnumeric
+msgctxt "Page"
+msgid "Page"
+msgstr "Sayfa"
+
+# from: GTK 3
+msgctxt "Object"
+msgid "Object"
+msgstr "Nesne"
+
+# from: LibreOffice
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Gezinme"
+
+# from: GTK 3
+msgctxt "View"
+msgid "Display"
+msgstr "Göster"
+
+# from: GNOME Shell
+msgctxt "Utilities"
+msgid "Utilities"
+msgstr "Araçlar"
+
+# from: GTK 3
+msgctxt "Help"
+msgid "Help"
+msgstr "Yardım"
+
+# from: Geany
+msgctxt "Export"
+msgid "Export"
+msgstr "Dışa aktar"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: GTK 3
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Metin"
+
+# from: Geany
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Bilgi"
+
+# from: GTK 3
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Kaydet"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Yazdır"
+
+# from: Geany
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Tekrar Yükle"
+
+# from: GTK 3
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Kaydet"
+
+# from: GTK 3
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Kaydet"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Görüntüler"
+
+# from: Firefox
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Araç çubukları"
+
+# from: Xfce xfce4-settings
+msgctxt "ToolButtons"
+msgid "Buttons"
+msgstr "Düğmeler"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Geçmiş"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Çerezler"
+
+# from: GNOME Shell
+msgctxt "Window"
+msgid "Window"
+msgstr "Pencere"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Hazırlayanlar"
+
+# from: Geany
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "Araç Çubuğu"
+
+# from: GTK 3
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Seçim"
+
+# from: GTK 3
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Düzenle"
+
+# from: GTK 3
+msgctxt "New"
+msgid "New"
+msgstr "Yeni"
+
+# from: Xfce xfce4-panel
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Genişlet"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Daralt"
+
+# from: Xfce thunar
+msgctxt "Tree"
+msgid "Tree"
+msgstr "Ağaç"
+
+# from: LibreOffice
+msgctxt "TreeExport"
+msgid "Export..."
+msgstr "Dışa Aktar..."
+
+# from: Gnumeric
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Dizin"
+
+# from: GTK 3
+msgctxt "Link"
+msgid "Address"
+msgstr "Adres"
+
+# from: Gnumeric
+msgctxt "All"
+msgid "All"
+msgstr "Hepsi"
+
+# from: Gnumeric
+msgctxt "Folders"
+msgid "Directories"
+msgstr "Dizinler"
+
+# from: GNOME Settings
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Adresler"
+
+# from: GNOME Settings
+msgctxt "Languages"
+msgid "Language"
+msgstr "Dil"
+
+# from: Xfce xfce4-settings
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Yazı Tipleri"
+
+# from: GTK 3
+msgctxt "Display"
+msgid "Display"
+msgstr "Göster"
+
+# from: Xfce thunar
+msgctxt "CloseTab"
+msgid "Close tab"
+msgstr "Sekmeyi kapat"
+
+# from: Xfce libxfce4ui
+msgctxt "CloseWindow"
+msgid "Close window"
+msgstr "Pencereyi kapat"
+
+# from: Geany
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Farklı kaydet"
+
+# from: GTK 3
+msgctxt "About"
+msgid "About"
+msgstr "Hakkında"
+
+# from: Geany
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Yazdır..."
+
+# from: GTK 3
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Kes"
+
+# from: GTK 3
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Kopyala"
+
+# from: GTK 3
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Yapıştır"
+
+# from: GTK 3
+msgctxt "SelectAllNS"
+msgid "Select all"
+msgstr "Tümünü seç"
+
+# from: Gnumeric
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Oran"
+
+# from: Gnumeric
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Normal"
+
+# from: Geany
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Ayarlar"
+
+# from: LibreOffice
+msgctxt "CopyClip"
+msgid "Copy to clipboard"
+msgstr "Panoya kopyala"
+
+# from: GTK 3
+msgctxt "Close"
+msgid "Close"
+msgstr "Kapat"
+
+# from: Gnumeric
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Çerçeve"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Vazgeç"
+
+# from: Xfce thunar
+msgctxt "gtkSizeInfo"
+msgid "%s of %s"
+msgstr "%s / %s"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "İlerleme"
+
+# from: GNOME Settings
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Ayrıntılar"
+
+# from: GNOME Settings
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Hız"
+
+# from: GTK 3
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Hata"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "İptal edildi"
+
+# from: GTK 3
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "bilinmeyen"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Dosya"
+
+# from: GTK 3
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Düzenle"
+
+# from: Geany
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Görünüm"
+
+# from: LibreOffice
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Gezinme"
+
+# from: GTK 3
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Araçlar"
+
+# from: GTK 3
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Yardım"
+
+# from: GNOME libadwaita
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Yeni Sekme"
+
+# from: GNOME Shell
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Yeni Pencere"
+
+# from: Geany
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Dosya Aç"
+
+# from: Xfce thunar
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Pencereyi Kapat"
+
+# from: Geany
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Dışa aktar"
+
+# from: Geany
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Yazdır..."
+
+# from: GTK 3
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Çık"
+
+# from: GTK 3
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Kes"
+
+# from: GTK 3
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Kopyala"
+
+# from: GTK 3
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Yapıştır"
+
+# from: GTK 3
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Sil"
+
+# from: GTK 3
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Tümünü Seç"
+
+# from: Geany
+msgctxt "gtkFind"
+msgid "_Find…"
+msgstr "Ara..."
+
+# from: GTK 3
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Tercihler"
+
+# from: GTK 3
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Durdur"
+
+# from: Geany
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Tekrar Yükle"
+
+# from: GNOME Settings
+msgctxt "gtkZoomPlus"
+msgid "Zoom _in"
+msgstr "Yakınlaştır"
+
+# from: GNOME Settings
+msgctxt "gtkZoomMinus"
+msgid "Zoom _out"
+msgstr "Uzaklaştır"
+
+# from: GTK 3
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "Tam Ekran"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Sayfa kaynağı"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Görüntüler"
+
+# from: Firefox
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Araç çubukları"
+
+# from: Geany
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Sekmeler"
+
+# from: Xfce thunar
+msgctxt "gtkStatusBar"
+msgid "_Status Bar"
+msgstr "Durum Çubuğu"
+
+# from: GTK 3
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Geri"
+
+# from: GTK 3
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "İleri"
+
+# from: GTK 3
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Ev"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Yer İmlerine Ekle..."
+
+# from: Xfce thunar
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Konum Aç..."
+
+# from: Xfce thunar
+msgctxt "gtkCloseTab"
+msgid "_Close tab"
+msgstr "Sekmeyi kapat"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Yeni sekmede aç"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Yeni pencerede aç"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Sayfada bul"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Tümünü vurgula"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Büyük - Küçük Harf Duyarlı"
+
+# from: GNOME Settings
+msgctxt "preferencesMainTabtitle"
+msgid "Main"
+msgstr "Birincil"
+
+# from: Geany
+msgctxt "preferencesStartup"
+msgid "<b>Startup</b>"
+msgstr "<b>Başlangıç</b>"
+
+# from: LibreOffice
+msgctxt "preferencesStartupPage"
+msgid "Page:"
+msgstr "Sayfa:"
+
+# from: Geany
+msgctxt "preferencesSearch"
+msgid "<b>Search</b>"
+msgstr "<b>Arama</b>"
+
+# from: Geany
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Konum:"
+
+# from: Geany
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Görünüm"
+
+# from: Geany
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Konum:"
+
+# from: GNOME Shell
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Pencere"
+
+# from: GTK 3
+msgctxt "preferencesDeveloperViewTab"
+msgid "Tab"
+msgstr "Sekme"
+
+# from: Geany
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Düzenleyici"
+
+# from: Geany
+msgctxt "preferencesToolbar"
+msgid "<b>Toolbar</b>"
+msgstr "<b>Araç çubuğu</b>"
+
+# from: GTK 3
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Öntanımlı"
+
+# from: GTK 3
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Üst"
+
+# from: GTK 3
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Sol"
+
+# from: GTK 3
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Alt"
+
+# from: GTK 3
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Sağ"
+
+# from: Geany
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Sadece yazı"
+
+# from: Gnumeric
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "İçerik"
+
+# from: Geany
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Etkinleştir"
+
+# from: Geany
+msgctxt "preferencesFonts"
+msgid "<b>Fonts</b>"
+msgstr "<b>Yazıtipi</b>"
+
+# from: GTK 3
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Öntanımlı"
+
+# from: GTK 3
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Boyut"
+
+# from: GTK 3
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Ön İzle"
+
+# from: Xfce xfce4-panel
+msgctxt "preferencesGeneral"
+msgid "<b>General</b>"
+msgstr "<b>Genel</b>"
+
+# from: GTK 3
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Ağ"
+
+# from: GNOME Settings
+msgctxt "preferencesProxyHost"
+msgid "Host"
+msgstr "Ana Makine"
+
+# from: GTK 3
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Kullanıcı Adı"
+
+# from: GTK 3
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Parola"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Xfce xfdesktop
+msgctxt "preferencesAppearance"
+msgid "<b>Appearance</b>"
+msgstr "<b>Görünüm</b>"
+
+# from: Gnumeric
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Kaynak"
+
+# from: GTK 3
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "Nesne"
+
+# from: Xfce thunar
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Bağ"
+
+# from: GTK 3
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Seçim"
+
+# from: GNOME Settings
+msgctxt "con_cache"
+msgid "Cache"
+msgstr "Önbellek"
+
+# from: Gnumeric
+msgctxt "con_content"
+msgid "Content"
+msgstr "İçerik"
+
+# from: Xfce xfce4-settings
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Yazı Tipleri"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Görüntüler"
+
+# from: Geany
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "Arayüz"
+
+# from: GNOME Settings
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Dil"
+
+# from: GNOME Settings
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "Bellek"
+
+# from: GNOME Settings
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Güvenlik"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Temalar"
+
+# from: GTK 3
+msgctxt "con_general"
+msgid "General"
+msgstr "Genel"
+
+# from: Xfce xfce4-settings
+msgctxt "con_rendering"
+msgid "Rendering"
+msgstr "İşleyici"
+
+# from: GTK 3
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Gelişmiş"
+
+# from: GTK 3
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Tercihler"
+
+# from: GNOME Shell
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Diğer"
+
+# from: GNOME Settings
+msgctxt "Screen"
+msgid "Screen"
+msgstr "Ekran"
+
+# from: GTK 3
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Tema"
+
+# from: GTK 3
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Canlandırmalar"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "Hiçbiri"
+
+# from: Xfce xfdesktop
+msgctxt "Scaled"
+msgid "Scaled"
+msgstr "Ölçeklenmiş"
+
+# from: GTK 3
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Çözünürlük"
+
+# from: Xfce xfce4-settings
+msgctxt "DPI"
+msgid "DPI"
+msgstr "DPI"
+
+# from: GTK 3
+msgctxt "Default"
+msgid "Default"
+msgstr "Öntanımlı"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Yazı tipi boyutu"
+
+# from: Gnumeric
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Asgari"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "nk"
+
+# from: GTK 3
+msgctxt "Size"
+msgid "Size"
+msgstr "Boyut"
+
+# from: GNOME Settings
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Süre"
+
+# from: LibreOffice
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "İndirmeler"
+
+# from: Geany
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "Pano"
+
+# from: Geany
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Etkinleştir"
+
+# from: Xfce xfce4-panel
+msgctxt "Behaviour"
+msgid "Behaviour"
+msgstr "Davranış"
+
+# from: Xfce xfwm4
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Boşluklar"
+
+# from: GTK 3
+msgctxt "Top"
+msgid "Top"
+msgstr "Üst"
+
+# from: GTK 3
+msgctxt "Left"
+msgid "Left"
+msgstr "Sol"
+
+# from: GTK 3
+msgctxt "Right"
+msgid "Right"
+msgstr "Sağ"
+
+# from: GTK 3
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Alt"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: LibreOffice
+msgctxt "Scaling"
+msgid "Scaling"
+msgstr "Ölçeklendirme"
+
+# from: Gnumeric
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Oran"
+
+# from: Geany
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Görünüm"

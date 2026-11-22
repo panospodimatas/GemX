@@ -1,0 +1,1101 @@
+# netsurf in sq: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sq\n"
+
+# from: GTK 3
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Po"
+
+# from: GTK 3
+msgctxt "No"
+msgid "No"
+msgstr "Jo"
+
+# from: GTK 3
+msgctxt "OK"
+msgid "OK"
+msgstr "OK"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "B"
+
+# from: LibreOffice
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: LibreOffice
+msgctxt "GBytes"
+msgid " GB"
+msgstr "GB"
+
+# from: KDE Dolphin
+msgctxt "MiBytes"
+msgid " MiB"
+msgstr " MiB"
+
+# from: KDE Frameworks
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Riktheji te parazgjedhjet"
+
+# from: KDE Dolphin
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Përzgjidh"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Nuk njihet"
+
+# from: Xfce thunar
+msgctxt "Progress"
+msgid "%s of %s"
+msgstr "%s e %s"
+
+# from: Firefox
+msgctxt "Done"
+msgid "Done"
+msgstr "U bë"
+
+# from: GTK 3
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "OK"
+
+# from: GTK 3
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "OK"
+
+# from: KDE Dolphin
+msgctxt "HTTP201"
+msgid "Created"
+msgstr "Datës së krijimit"
+
+# from: KDE Dolphin
+msgctxt "HTTP403"
+msgid "Forbidden"
+msgstr "Ndalohet"
+
+# from: KDE KIO
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Drejtori"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "Emri"
+
+# from: GTK 3
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Madhësia"
+
+# from: KDE KIO
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Datë"
+
+# from: Xfce xfce4-panel
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Kohë"
+
+# from: KDE KIO
+msgctxt "FileType"
+msgid "Type"
+msgstr "Lloj"
+
+# from: GTK 3
+msgctxt "Next"
+msgid "Next"
+msgstr "Në vijim"
+
+# from: GTK 3
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Paraardhëse"
+
+# from: LibreOffice
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Trego të gjitha dritare"
+
+# from: Xfce xfce4-panel
+msgctxt "Username"
+msgid "Username"
+msgstr "Emër përdoruesi"
+
+# from: KDE Frameworks
+msgctxt "Password"
+msgid "Password"
+msgstr "Fjalëkalimi"
+
+# from: GNOME Settings
+msgctxt "Login"
+msgid "Login"
+msgstr "Hyrja"
+
+# from: GTK 3
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Anullo"
+
+# from: Xfce xfce4-session
+msgctxt "Proceed"
+msgid "Proceed"
+msgstr "Bëje"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Mbrapa"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Prano"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Refuzo"
+
+# from: GTK 3
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Printuesi"
+
+# from: GTK 3
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Kopjet"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Nuk njihet"
+
+# from: GTK 3
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Fshi"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Titulli"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Emri"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "Shtegu"
+
+# from: Firefox
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Përdorur së fundi më"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Versioni"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Lloj"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelIssuer"
+msgid "Issuer"
+msgstr "Lëshues"
+
+# from: Xfce exo
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Dosje"
+
+# from: Xfce xfce4-session
+msgctxt "CookieManagerSession"
+msgid "Session"
+msgstr "Sesion"
+
+# from: KDE Dolphin
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "Dokumentacion"
+
+# from: KDE Frameworks
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Sot"
+
+# from: KDE Frameworks
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Dje"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "e diel "
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "e hënë "
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "e martë "
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "e mërkurë "
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "e enjte "
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "e premte "
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "e shtunë"
+
+# from: GTK 3
+msgctxt "Open"
+msgid "Open"
+msgstr "Hap"
+
+# from: GTK 3
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Dalja"
+
+# from: LibreOffice
+msgctxt "Page"
+msgid "Page"
+msgstr "Faqja"
+
+# from: KDE KIO
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Lëvizni"
+
+# from: Xfce thunar
+msgctxt "View"
+msgid "Display"
+msgstr "Shfaqje"
+
+# from: Xfce xfce4-settings
+msgctxt "Utilities"
+msgid "Utilities"
+msgstr "Të dobishme"
+
+# from: GTK 3
+msgctxt "Help"
+msgid "Help"
+msgstr "Ndihmë"
+
+# from: LibreOffice
+msgctxt "Export"
+msgid "Export"
+msgstr "Eksporto"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: GNOME Settings
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Tekst"
+
+# from: GTK 3
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Ruaj"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Printo"
+
+# from: KDE KIO
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Ringarkoje"
+
+# from: GTK 3
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Ruaj"
+
+# from: GTK 3
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Ruaj"
+
+# from: GNOME Settings
+msgctxt "Images"
+msgid "Images"
+msgstr "Figura"
+
+# from: Firefox
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Panele"
+
+# from: Xfce xfce4-settings
+msgctxt "ToolButtons"
+msgid "Buttons"
+msgstr "Butona"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Historik"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "“Cookies”"
+
+# from: Xfce thunar
+msgctxt "Window"
+msgid "Window"
+msgstr "Dritare"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Falenderime"
+
+# from: LibreOffice
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Përzgjedhje"
+
+# from: GTK 3
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Ndrysho"
+
+# from: GTK 3
+msgctxt "New"
+msgid "New"
+msgstr "I ri"
+
+# from: Xfce xfce4-panel
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Zgjeroje"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Ngushto"
+
+# from: Xfce thunar
+msgctxt "Tree"
+msgid "Tree"
+msgstr "Pema"
+
+# from: KDE KIO
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Drejtori"
+
+# from: GNOME Settings
+msgctxt "Link"
+msgid "Address"
+msgstr "Adresa"
+
+# from: KDE Frameworks
+msgctxt "All"
+msgid "All"
+msgstr "Të Gjitha"
+
+# from: Firefox
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Adresa"
+
+# from: LibreOffice
+msgctxt "Languages"
+msgid "Language"
+msgstr "Gjuha"
+
+# from: GNOME Settings
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Llojet e gërmave"
+
+# from: Xfce thunar
+msgctxt "Display"
+msgid "Display"
+msgstr "Shfaqje"
+
+# from: Xfce thunar
+msgctxt "CloseTab"
+msgid "Close tab"
+msgstr "Mbylle skedën"
+
+# from: Xfce libxfce4ui
+msgctxt "CloseWindow"
+msgid "Close window"
+msgstr "Mbylle dritaren"
+
+# from: LibreOffice
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Ruaj si"
+
+# from: GTK 3
+msgctxt "About"
+msgid "About"
+msgstr "Informacione"
+
+# from: KDE Frameworks
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Shtyp..."
+
+# from: GTK 3
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Preje"
+
+# from: GTK 3
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Kopjo"
+
+# from: GTK 3
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Ngjite"
+
+# from: LibreOffice
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Shkalla"
+
+# from: KDE Frameworks
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Normal"
+
+# from: KDE Frameworks
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Rregullime"
+
+# from: GTK 3
+msgctxt "Close"
+msgid "Close"
+msgstr "Mbyll"
+
+# from: LibreOffice
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Kornizë"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Ndërprerje"
+
+# from: Xfce thunar
+msgctxt "gtkSizeInfo"
+msgid "%s of %s"
+msgstr "%s e %s"
+
+# from: KDE KIO
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Hollësi"
+
+# from: Firefox
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Shpejtësi"
+
+# from: GTK 3
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Gabim"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "U anulua"
+
+# from: Xfce thunar
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "e panjohur"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "File"
+
+# from: GTK 3
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Ndrysho"
+
+# from: KDE Frameworks
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Shiheni"
+
+# from: KDE KIO
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Lëvizni"
+
+# from: KDE Frameworks
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Mjete"
+
+# from: GTK 3
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Ndihmë"
+
+# from: KDE Dolphin
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Skedë e re"
+
+# from: KDE Dolphin
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Dritare e Re"
+
+# from: GNOME Settings
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Hap file"
+
+# from: Xfce thunar
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Mbylle Dritaren"
+
+# from: LibreOffice
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Eksporto"
+
+# from: KDE Frameworks
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Shtyp..."
+
+# from: GTK 3
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Dalja"
+
+# from: GTK 3
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Preje"
+
+# from: GTK 3
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Kopjo"
+
+# from: GTK 3
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Ngjite"
+
+# from: GTK 3
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Fshi"
+
+# from: GTK 3
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Zgjidh gjithçka"
+
+# from: GTK 3
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Preferimet"
+
+# from: GTK 3
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Ndalo"
+
+# from: KDE KIO
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Ringarkoje"
+
+# from: GTK 3
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "Ekran i plotë"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Burim Faqeje"
+
+# from: GNOME Settings
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Figura"
+
+# from: Firefox
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Panele"
+
+# from: Firefox
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Skeda"
+
+# from: Xfce thunar
+msgctxt "gtkStatusBar"
+msgid "_Status Bar"
+msgstr "Shtyllë Gjendjesh"
+
+# from: KDE Dolphin
+msgctxt "gtkDeveloper"
+msgid "De_veloper"
+msgstr "Zhvillues"
+
+# from: GTK 3
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Mbrapa"
+
+# from: GTK 3
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Vazhdo"
+
+# from: GTK 3
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Shtëpia"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Shto në shënjues"
+
+# from: Thunderbird
+msgctxt "gtkShowCookies"
+msgid "Show _Cookies…"
+msgstr "Shfaqni Cookie-t…"
+
+# from: Xfce thunar
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Hapni Vendndodhje…"
+
+# from: Xfce thunar
+msgctxt "gtkCloseTab"
+msgid "_Close tab"
+msgstr "Mbylle skedën"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Hape Lidhjen në Skedë të Re"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Hape Lidhjen në Dritare të Re"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Gjej në faqe"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Theksoji Krejt"
+
+# from: Firefox
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Siç është shkruar"
+
+# from: GTK 3
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Pozicioni:"
+
+# from: GNOME Settings
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Paraqitja"
+
+# from: LibreOffice
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Pozicioni:"
+
+# from: Xfce thunar
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Dritare"
+
+# from: GTK 3
+msgctxt "preferencesDeveloperViewTab"
+msgid "Tab"
+msgstr "Tab"
+
+# from: LibreOffice
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Editues"
+
+# from: KDE Frameworks
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "I Parazgjedhur"
+
+# from: GTK 3
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Në krye"
+
+# from: GTK 3
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Majtas"
+
+# from: GTK 3
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Në fund"
+
+# from: GTK 3
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Djathtas"
+
+# from: LibreOffice
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Vetëm tekst"
+
+# from: Xfce xfce4-settings
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Aktivizoje"
+
+# from: KDE Frameworks
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "I Parazgjedhur"
+
+# from: GTK 3
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Madhësia"
+
+# from: KDE Dolphin
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Parapamje"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeSerif"
+msgid "Serif"
+msgstr "Serif"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeMonospace"
+msgid "Monospace"
+msgstr "Monospace"
+
+# from: Thunderbird
+msgctxt "preferencesPrivacyTabtitle"
+msgid "Privacy"
+msgstr "Privatësi"
+
+# from: GNOME Settings
+msgctxt "preferencesGeneral"
+msgid "<b>General</b>"
+msgstr "<b>Të përgjithshme</b>"
+
+# from: GTK 3
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Rrjeti"
+
+# from: Xfce xfce4-panel
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Emër përdoruesi"
+
+# from: KDE Frameworks
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Fjalëkalimi"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Xfce xfdesktop
+msgctxt "preferencesAppearance"
+msgid "<b>Appearance</b>"
+msgstr "<b>Dukje</b>"
+
+# from: KDE KIO
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Burim"
+
+# from: KDE KIO
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Lidhje"
+
+# from: LibreOffice
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Përzgjedhje"
+
+# from: Thunderbird
+msgctxt "con_connect"
+msgid "Connection"
+msgstr "Lidhje"
+
+# from: GNOME Settings
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Llojet e gërmave"
+
+# from: GNOME Settings
+msgctxt "con_image"
+msgid "Images"
+msgstr "Figura"
+
+# from: GNOME Settings
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "Interfaqja"
+
+# from: LibreOffice
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Gjuha"
+
+# from: Xfce libxfce4ui
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "Kujtesë"
+
+# from: Xfce thunar
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Siguri"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Tema"
+
+# from: GTK 3
+msgctxt "con_general"
+msgid "General"
+msgstr "Të përgjithshme"
+
+# from: GTK 3
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Detajuar"
+
+# from: GTK 3
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Preferimet"
+
+# from: KDE KIO
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Të ndryshme"
+
+# from: GNOME Settings
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Tema"
+
+# from: Xfce libxfce4ui
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Animacione"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "Asnjë"
+
+# from: Xfce xfdesktop
+msgctxt "Scaled"
+msgid "Scaled"
+msgstr "Përshkallëzuar"
+
+# from: GTK 3
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Cilësia"
+
+# from: Xfce xfce4-settings
+msgctxt "DPI"
+msgid "DPI"
+msgstr "DPI"
+
+# from: KDE Frameworks
+msgctxt "FontSerif"
+msgid "Serif"
+msgstr "Serif"
+
+# from: KDE Frameworks
+msgctxt "Default"
+msgid "Default"
+msgstr "I Parazgjedhur"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Madhësia e fontit"
+
+# from: LibreOffice
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Minimum"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "pt"
+
+# from: GTK 3
+msgctxt "Size"
+msgid "Size"
+msgstr "Madhësia"
+
+# from: KDE Dolphin
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Zgjatjes"
+
+# from: KDE KIO
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Shkarkime"
+
+# from: Firefox
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "E papastër"
+
+# from: Xfce xfce4-settings
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Aktivizoje"
+
+# from: KDE KIO
+msgctxt "Sticky"
+msgid "Sticky"
+msgstr "Ngjitëse"
+
+# from: Xfce xfce4-panel
+msgctxt "Behaviour"
+msgid "Behaviour"
+msgstr "Sjellje"
+
+# from: Xfce xfwm4
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Mënjana"
+
+# from: GTK 3
+msgctxt "Top"
+msgid "Top"
+msgstr "Në krye"
+
+# from: GTK 3
+msgctxt "Left"
+msgid "Left"
+msgstr "Majtas"
+
+# from: GTK 3
+msgctxt "Right"
+msgid "Right"
+msgstr "Djathtas"
+
+# from: GTK 3
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Në fund"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: LibreOffice
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Shkalla"
+
+# from: GNOME Settings
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Paraqitja"

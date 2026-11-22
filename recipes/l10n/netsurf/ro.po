@@ -1,0 +1,1251 @@
+# netsurf in ro: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+# from: GTK 3
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Da"
+
+# from: GTK 3
+msgctxt "No"
+msgid "No"
+msgstr "Nu"
+
+# from: LibreOffice
+msgctxt "obj"
+msgid "object"
+msgstr "obiect"
+
+# from: GTK 3
+msgctxt "OK"
+msgid "OK"
+msgstr "OK"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "B"
+
+# from: GLib
+msgctxt "kBytes"
+msgid " kB"
+msgstr "kB"
+
+# from: GLib
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: GLib
+msgctxt "GBytes"
+msgid " GB"
+msgstr "GB"
+
+# from: GLib
+msgctxt "KiBytes"
+msgid " KiB"
+msgstr "KiB"
+
+# from: GLib
+msgctxt "MiBytes"
+msgid " MiB"
+msgstr "MiB"
+
+# from: GLib
+msgctxt "GiBytes"
+msgid " GiB"
+msgstr "GiB"
+
+# from: GLib
+msgctxt "TiBytes"
+msgid " TiB"
+msgstr "TiB"
+
+# from: GLib
+msgctxt "PiBytes"
+msgid " PiB"
+msgstr "PiB"
+
+# from: GLib
+msgctxt "EiBytes"
+msgid " EiB"
+msgstr "EiB"
+
+# from: GNOME Shell
+msgctxt "Form_Submit"
+msgid "Submit"
+msgstr "Continuă"
+
+# from: GTK 3
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Restabilește"
+
+# from: GTK 3
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Selectează"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Necunoscut"
+
+# from: Xfce thunar
+msgctxt "Progress"
+msgid "%s of %s"
+msgstr "%s din %s"
+
+# from: GNOME Settings
+msgctxt "ProgressU"
+msgid "%s"
+msgstr "%s"
+
+# from: GNOME Settings
+msgctxt "Processing"
+msgid "Processing"
+msgstr "Se procesează"
+
+# from: LibreOffice
+msgctxt "Formatting"
+msgid "Formatting"
+msgstr "Formatare"
+
+# from: GNOME Settings
+msgctxt "Done"
+msgid "Done"
+msgstr "Gata"
+
+# from: GNOME Settings
+msgctxt "Stopped"
+msgid "Stopped"
+msgstr "Oprită"
+
+# from: GTK 3
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "OK"
+
+# from: GTK 3
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "OK"
+
+# from: GNOME Settings
+msgctxt "HTTP302"
+msgid "Found"
+msgstr "Găsit"
+
+# from: GNOME Settings
+msgctxt "HTTP404"
+msgid "Not found"
+msgstr "Negăsit"
+
+# from: Gnumeric
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Director"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "Nume"
+
+# from: GTK 3
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Dimensiune"
+
+# from: Gnumeric
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Dată"
+
+# from: Gnumeric
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Oră"
+
+# from: GTK 3
+msgctxt "FileType"
+msgid "Type"
+msgstr "Tip"
+
+# from: GNOME Settings
+msgctxt "NotFound"
+msgid "Not found"
+msgstr "Negăsit"
+
+# from: GTK 3
+msgctxt "Next"
+msgid "Next"
+msgstr "Înainte"
+
+# from: GTK 3
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Precedent"
+
+# from: GTK 3
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Arată tot"
+
+# from: GNOME Settings
+msgctxt "Host"
+msgid "Host"
+msgstr "Gazdă"
+
+# from: GTK 3
+msgctxt "Username"
+msgid "Username"
+msgstr "Nume de utilizator"
+
+# from: GTK 3
+msgctxt "Password"
+msgid "Password"
+msgstr "Parolă"
+
+# from: GTK 3
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Anulează"
+
+# from: Xfce xfce4-session
+msgctxt "Proceed"
+msgid "Proceed"
+msgstr "Continuă"
+
+# from: Debian apt
+msgctxt "TimeoutTitle"
+msgid "Connection timed out"
+msgstr "Timp de conectare expirat"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Înapoi"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Acceptă"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Respinge"
+
+# from: GTK 3
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Imprimantă"
+
+# from: GTK 3
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Cópii"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Necunoscut"
+
+# from: GTK 3
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Șterge"
+
+# from: Xfce xfwm4
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Titlu"
+
+# from: GNOME Shell
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Nume"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "Conținut"
+
+# from: GTK 3
+msgctxt "TreeviewLabelDomain"
+msgid "Domain"
+msgstr "Domeniu"
+
+# from: GTK 3
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "Cale"
+
+# from: GNOME Settings
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Ultima utilizare"
+
+# from: GNOME Shell
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Versiunea"
+
+# from: GTK 3
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Tip"
+
+# from: Xfce exo
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Dosar"
+
+# from: Xfce xfce4-session
+msgctxt "CookieManagerSession"
+msgid "Session"
+msgstr "Sesiune"
+
+# from: GNOME Settings
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Azi"
+
+# from: GTK 3
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Ieri"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "Duminică"
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "Luni"
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "Marți"
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "Miercuri"
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "Joi"
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "Vineri"
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "Sâmbătă"
+
+# from: Geany
+msgctxt "Info"
+msgid "Info"
+msgstr "Informații"
+
+# from: GTK 3
+msgctxt "Open"
+msgid "Open"
+msgstr "Deschide"
+
+# from: GTK 3
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Ieșire"
+
+# from: Gnumeric
+msgctxt "Page"
+msgid "Page"
+msgstr "Pagină"
+
+# from: GTK 3
+msgctxt "Object"
+msgid "Object"
+msgstr "Obiect"
+
+# from: LibreOffice
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Navighează"
+
+# from: GTK 3
+msgctxt "View"
+msgid "Display"
+msgstr "Afișaj"
+
+# from: GNOME Shell
+msgctxt "Utilities"
+msgid "Utilities"
+msgstr "Utilități"
+
+# from: GTK 3
+msgctxt "Help"
+msgid "Help"
+msgstr "Ajutor"
+
+# from: Geany
+msgctxt "Export"
+msgid "Export"
+msgstr "Exportă"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: GTK 3
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Text"
+
+# from: Geany
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Informații"
+
+# from: GTK 3
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Salvează"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Tipărire"
+
+# from: Geany
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Reîncarcă"
+
+# from: GTK 3
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Salvează"
+
+# from: GTK 3
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Salvează"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Imagini"
+
+# from: Firefox
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Bare de instrumente"
+
+# from: Xfce xfce4-settings
+msgctxt "ToolButtons"
+msgid "Buttons"
+msgstr "Ordinea butoanelor"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Istoric"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Cookie-uri"
+
+# from: GNOME Shell
+msgctxt "Window"
+msgid "Window"
+msgstr "Fereastră"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Autori"
+
+# from: Geany
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "Bară de unelte"
+
+# from: GTK 3
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Selecție"
+
+# from: GTK 3
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Editează"
+
+# from: GTK 3
+msgctxt "New"
+msgid "New"
+msgstr "Nou"
+
+# from: Xfce xfce4-panel
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Extindere"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Restrânge"
+
+# from: Xfce thunar
+msgctxt "Tree"
+msgid "Tree"
+msgstr "Arbore"
+
+# from: LibreOffice
+msgctxt "TreeExport"
+msgid "Export..."
+msgstr "Exportare..."
+
+# from: Gnumeric
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Director"
+
+# from: GTK 3
+msgctxt "Link"
+msgid "Address"
+msgstr "Adresă"
+
+# from: Gnumeric
+msgctxt "All"
+msgid "All"
+msgstr "Totul"
+
+# from: GNOME Settings
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Adrese"
+
+# from: GNOME Settings
+msgctxt "Languages"
+msgid "Language"
+msgstr "Limba"
+
+# from: Xfce xfce4-settings
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Fonturi"
+
+# from: GTK 3
+msgctxt "Display"
+msgid "Display"
+msgstr "Afișaj"
+
+# from: Xfce thunar
+msgctxt "CloseTab"
+msgid "Close tab"
+msgstr "Închide fila"
+
+# from: Xfce libxfce4ui
+msgctxt "CloseWindow"
+msgid "Close window"
+msgstr "Închide fereastra"
+
+# from: Geany
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Salvează ca"
+
+# from: GTK 3
+msgctxt "About"
+msgid "About"
+msgstr "Despre"
+
+# from: LibreOffice
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Tipărire..."
+
+# from: GTK 3
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Taie"
+
+# from: GTK 3
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Copiază"
+
+# from: GTK 3
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Lipește"
+
+# from: GTK 3
+msgctxt "SelectAllNS"
+msgid "Select all"
+msgstr "Selectează tot"
+
+# from: Gnumeric
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Scalare"
+
+# from: Gnumeric
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Normal"
+
+# from: Geany
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Setări"
+
+# from: LibreOffice
+msgctxt "CopyClip"
+msgid "Copy to clipboard"
+msgstr "Copiază în clipboard"
+
+# from: GTK 3
+msgctxt "Close"
+msgid "Close"
+msgstr "Închide"
+
+# from: Gnumeric
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Cadru"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Întrerupe"
+
+# from: Xfce thunar
+msgctxt "gtkSizeInfo"
+msgid "%s of %s"
+msgstr "%s din %s"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "Progres"
+
+# from: GNOME Settings
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Detalii"
+
+# from: GNOME Settings
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Viteza"
+
+# from: GTK 3
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Eroare"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Anulat"
+
+# from: GTK 3
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "necunoscut"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Fișier"
+
+# from: GTK 3
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Editează"
+
+# from: Geany
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Vizualizare"
+
+# from: LibreOffice
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Navighează"
+
+# from: GTK 3
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Unelte"
+
+# from: GTK 3
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Ajutor"
+
+# from: GNOME libadwaita
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Filă nouă"
+
+# from: GNOME Shell
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Fereastră nouă"
+
+# from: Geany
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Deschide fișier"
+
+# from: Xfce thunar
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Închide fereastra"
+
+# from: Geany
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Exportă"
+
+# from: LibreOffice
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Tipărire..."
+
+# from: GTK 3
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Ieșire"
+
+# from: GTK 3
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Taie"
+
+# from: GTK 3
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Copiază"
+
+# from: GTK 3
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Lipește"
+
+# from: GTK 3
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Șterge"
+
+# from: GTK 3
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Selectează tot"
+
+# from: GTK 3
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Preferințe"
+
+# from: GTK 3
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Stop"
+
+# from: Geany
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Reîncarcă"
+
+# from: GNOME Settings
+msgctxt "gtkZoomPlus"
+msgid "Zoom _in"
+msgstr "Mărește"
+
+# from: GNOME Settings
+msgctxt "gtkZoomMinus"
+msgid "Zoom _out"
+msgstr "Micșorează"
+
+# from: GTK 3
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "Pe tot ecranul"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Sursa paginii"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Imagini"
+
+# from: Firefox
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Bare de instrumente"
+
+# from: Geany
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Tab-uri"
+
+# from: Xfce thunar
+msgctxt "gtkStatusBar"
+msgid "_Status Bar"
+msgstr "Bara de stare"
+
+# from: GTK 3
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Înapoi"
+
+# from: GTK 3
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Înainte"
+
+# from: GTK 3
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Home"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Adaugă la semne de carte..."
+
+# from: Xfce thunar
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Deschide locația…"
+
+# from: Xfce thunar
+msgctxt "gtkCloseTab"
+msgid "_Close tab"
+msgstr "Închide fila"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Deschide linkul într-o filă nouă"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Deschide linkul într-o fereastră nouă"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Caută în pagină"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Evidențiază-le pe toate"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Potrivește majusculele/minusculele"
+
+# from: GNOME Settings
+msgctxt "preferencesMainTabtitle"
+msgid "Main"
+msgstr "Principal"
+
+# from: Geany
+msgctxt "preferencesStartup"
+msgid "<b>Startup</b>"
+msgstr "<b>Pornire</b>"
+
+# from: LibreOffice
+msgctxt "preferencesStartupPage"
+msgid "Page:"
+msgstr "Pagina:"
+
+# from: Geany
+msgctxt "preferencesSearch"
+msgid "<b>Search</b>"
+msgstr "<b>Căutare</b>"
+
+# from: Xfce thunar
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Adresă:"
+
+# from: GNOME Settings
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Aspect"
+
+# from: LibreOffice
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Poziție:"
+
+# from: GNOME Shell
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Fereastră"
+
+# from: GTK 3
+msgctxt "preferencesDeveloperViewTab"
+msgid "Tab"
+msgstr "Tab"
+
+# from: Geany
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Editor"
+
+# from: Geany
+msgctxt "preferencesToolbar"
+msgid "<b>Toolbar</b>"
+msgstr "<b>Bară de unelte</b>"
+
+# from: GTK 3
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Implicit"
+
+# from: GTK 3
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Sus de tot"
+
+# from: GTK 3
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Stânga"
+
+# from: GTK 3
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Jos de tot"
+
+# from: GTK 3
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Dreapta"
+
+# from: LibreOffice
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Doar text"
+
+# from: Gnumeric
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "Conținut"
+
+# from: Geany
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Activează"
+
+# from: Geany
+msgctxt "preferencesFonts"
+msgid "<b>Fonts</b>"
+msgstr "<b>Font-uri</b>"
+
+# from: GTK 3
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Implicit"
+
+# from: GTK 3
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Dimensiune"
+
+# from: GTK 3
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Previzualizează"
+
+# from: Xfce xfce4-panel
+msgctxt "preferencesGeneral"
+msgid "<b>General</b>"
+msgstr "<b>General</b>"
+
+# from: GTK 3
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Rețea"
+
+# from: GNOME Settings
+msgctxt "preferencesProxyHost"
+msgid "Host"
+msgstr "Gazdă"
+
+# from: GTK 3
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Nume de utilizator"
+
+# from: GTK 3
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Parolă"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Xfce xfdesktop
+msgctxt "preferencesAppearance"
+msgid "<b>Appearance</b>"
+msgstr "<b>Aspect</b>"
+
+# from: LibreOffice
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Sursă"
+
+# from: GTK 3
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "Obiect"
+
+# from: Xfce thunar
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Legătură"
+
+# from: GTK 3
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Selecție"
+
+# from: GNOME Settings
+msgctxt "con_cache"
+msgid "Cache"
+msgstr "Cache"
+
+# from: Gnumeric
+msgctxt "con_content"
+msgid "Content"
+msgstr "Conținut"
+
+# from: Xfce xfce4-settings
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Fonturi"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Imagini"
+
+# from: Geany
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "Interfață"
+
+# from: GNOME Settings
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Limba"
+
+# from: GNOME Settings
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "Memoria"
+
+# from: GNOME Settings
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Securitate"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Teme"
+
+# from: GTK 3
+msgctxt "con_general"
+msgid "General"
+msgstr "Generice"
+
+# from: Xfce xfce4-settings
+msgctxt "con_rendering"
+msgid "Rendering"
+msgstr "Redarea fonturilor"
+
+# from: GTK 3
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Avansat"
+
+# from: GTK 3
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Preferințe"
+
+# from: GNOME Shell
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Altele"
+
+# from: GNOME Settings
+msgctxt "Screen"
+msgid "Screen"
+msgstr "Ecran"
+
+# from: GTK 3
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Temă"
+
+# from: GTK 3
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Animații"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "Niciunul"
+
+# from: Xfce xfdesktop
+msgctxt "Scaled"
+msgid "Scaled"
+msgstr "Scalată"
+
+# from: GTK 3
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Rezoluție"
+
+# from: Xfce xfce4-settings
+msgctxt "DPI"
+msgid "DPI"
+msgstr "DPI"
+
+# from: GTK 3
+msgctxt "Default"
+msgid "Default"
+msgstr "Implicit"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Mărimea fontului (scrisului)"
+
+# from: LibreOffice
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Minim"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "pt"
+
+# from: GTK 3
+msgctxt "Size"
+msgid "Size"
+msgstr "Dimensiune"
+
+# from: GNOME Settings
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Durata"
+
+# from: LibreOffice
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Descărcări"
+
+# from: Firefox
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "Clipboard"
+
+# from: Geany
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Activează"
+
+# from: Xfce xfce4-panel
+msgctxt "Behaviour"
+msgid "Behaviour"
+msgstr "Comportament"
+
+# from: Xfce xfwm4
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Margini"
+
+# from: GTK 3
+msgctxt "Top"
+msgid "Top"
+msgstr "Sus de tot"
+
+# from: GTK 3
+msgctxt "Left"
+msgid "Left"
+msgstr "Stânga"
+
+# from: GTK 3
+msgctxt "Right"
+msgid "Right"
+msgstr "Dreapta"
+
+# from: GTK 3
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Jos de tot"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: LibreOffice
+msgctxt "Scaling"
+msgid "Scaling"
+msgstr "Scalare"
+
+# from: Gnumeric
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Scalare"
+
+# from: GNOME Settings
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Aspect"

@@ -1,0 +1,103 @@
+# geany in sl: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sl\n"
+
+# from: GNOME Settings
+#: data/geany.glade:1622
+msgid "Appearance"
+msgstr "Videz"
+
+# from: GTK 3
+#: data/geany.glade:3231 data/geany.glade:8987
+msgid "_Width:"
+msgstr "Širina:"
+
+# from: GTK 3
+#: data/geany.glade:8752
+msgid "_Name:"
+msgstr "Ime:"
+
+# from: Gnumeric
+#: data/geany.glade:8768
+msgid "_Description:"
+msgstr "Opis:"
+
+# from: Gnumeric
+#: src/dialogs.c:419
+msgctxt "Open dialog action"
+msgid "_View"
+msgstr "Pogled"
+
+# from: Gnumeric
+#: src/document.c:2000 src/document.c:3581
+msgid "_Overwrite"
+msgstr "Prepiši"
+
+# from: Gnumeric
+#: src/libmain.c:122
+msgid "DIR"
+msgstr "MAPA"
+
+# from: GLib
+#: src/libmain.c:128 src/libmain.c:142
+msgid "FILE"
+msgstr "DATOTEKA"
+
+# from: GTK 3
+#: src/notebook.c:479
+msgid "Open in New _Window"
+msgstr "Odpri v novem oknu"
+
+# from: GLib
+#. Translators: this is from glib
+#: src/spawn.c:128
+msgid "Text was empty (or contained only whitespace)"
+msgstr "Besedilo je bilo prazno (ali pa vsebuje le presledne znake)"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:288
+msgid "Strings"
+msgstr "Nizi"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:628
+msgid "Title"
+msgstr "Naziv"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:837
+msgid "Instances"
+msgstr "Primeri"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:843
+msgid "Signals"
+msgstr "Signali"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:912
+msgid "Copies"
+msgstr "Kopije"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:1064
+msgid "Fields"
+msgstr "Polja"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:1319
+msgid "Resources"
+msgstr "Viri"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:1322
+msgid "Variable"
+msgstr "Spremenljivka"
+
+# from: GNOME Settings
+#: src/tagmanager/tm_parser.c:1324
+msgid "Outputs"
+msgstr "Izhodi"

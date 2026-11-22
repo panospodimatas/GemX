@@ -1,0 +1,1321 @@
+# netsurf in cs: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+
+# from: GTK 3
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Ano"
+
+# from: GTK 3
+msgctxt "No"
+msgid "No"
+msgstr "Ne"
+
+# from: LibreOffice
+msgctxt "obj"
+msgid "object"
+msgstr "objekt"
+
+# from: GTK 3
+msgctxt "OK"
+msgid "OK"
+msgstr "Budiž"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "B"
+
+# from: GLib
+msgctxt "kBytes"
+msgid " kB"
+msgstr "kB"
+
+# from: GLib
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: GLib
+msgctxt "GBytes"
+msgid " GB"
+msgstr "GB"
+
+# from: GLib
+msgctxt "KiBytes"
+msgid " KiB"
+msgstr "KiB"
+
+# from: GLib
+msgctxt "MiBytes"
+msgid " MiB"
+msgstr "MiB"
+
+# from: GLib
+msgctxt "GiBytes"
+msgid " GiB"
+msgstr "GiB"
+
+# from: GLib
+msgctxt "TiBytes"
+msgid " TiB"
+msgstr "TiB"
+
+# from: GLib
+msgctxt "PiBytes"
+msgid " PiB"
+msgstr "PiB"
+
+# from: GLib
+msgctxt "EiBytes"
+msgid " EiB"
+msgstr "EiB"
+
+# from: GNOME Shell
+msgctxt "Form_Submit"
+msgid "Submit"
+msgstr "Odeslat"
+
+# from: GTK 3
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Původní"
+
+# from: GTK 3
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Vybrat"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Neznámé"
+
+# from: Xfce thunar
+msgctxt "Progress"
+msgid "%s of %s"
+msgstr "%s z %s"
+
+# from: GNOME Settings
+msgctxt "ProgressU"
+msgid "%s"
+msgstr "%s"
+
+# from: GNOME Settings
+msgctxt "Processing"
+msgid "Processing"
+msgstr "Zpracovává se"
+
+# from: Gnumeric
+msgctxt "Formatting"
+msgid "Formatting"
+msgstr "Formátování"
+
+# from: Gnumeric
+msgctxt "Done"
+msgid "Done"
+msgstr "Dokončeno"
+
+# from: GNOME Settings
+msgctxt "Stopped"
+msgid "Stopped"
+msgstr "Zastaveno"
+
+# from: GTK 3
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "Budiž"
+
+# from: GTK 3
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "Budiž"
+
+# from: GNOME Settings
+msgctxt "HTTP302"
+msgid "Found"
+msgstr "Nalezeno"
+
+# from: GNOME Settings
+msgctxt "HTTP404"
+msgid "Not found"
+msgstr "Nenalezeno"
+
+# from: Gnumeric
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Složka"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "Název"
+
+# from: GTK 3
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Velikost"
+
+# from: Gnumeric
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Datum"
+
+# from: Gnumeric
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Čas"
+
+# from: GTK 3
+msgctxt "FileType"
+msgid "Type"
+msgstr "Typ"
+
+# from: GNOME Settings
+msgctxt "NotFound"
+msgid "Not found"
+msgstr "Nenalezeno"
+
+# from: GTK 3
+msgctxt "Next"
+msgid "Next"
+msgstr "Následující"
+
+# from: GTK 3
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Předchozí"
+
+# from: GTK 3
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Zobrazit všechny"
+
+# from: Gnumeric
+msgctxt "CaseSens"
+msgid "Case Sensitive"
+msgstr "Rozlišovat velikost písmen"
+
+# from: GNOME Settings
+msgctxt "Host"
+msgid "Host"
+msgstr "Hostitel"
+
+# from: GTK 3
+msgctxt "Username"
+msgid "Username"
+msgstr "Uživatelské jméno"
+
+# from: GTK 3
+msgctxt "Password"
+msgid "Password"
+msgstr "Heslo"
+
+# from: Thunderbird
+msgctxt "Login"
+msgid "Login"
+msgstr "Přihlašovací údaje"
+
+# from: GTK 3
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Zrušit"
+
+# from: Xfce xfce4-session
+msgctxt "Proceed"
+msgid "Proceed"
+msgstr "Provést"
+
+# from: Debian apt
+msgctxt "TimeoutTitle"
+msgid "Connection timed out"
+msgstr "Čas spojení vypršel"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Zpět"
+
+# from: Gnumeric
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Přijmout"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Odmítnout"
+
+# from: GTK 3
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Tiskárna"
+
+# from: GTK 3
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Kopie"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Neznámé"
+
+# from: Gnumeric
+msgctxt "TreeUnused"
+msgid "Unused"
+msgstr "Nepoužito"
+
+# from: GTK 3
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Smazat"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Záhlaví"
+
+# from: GNOME Shell
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "Adresa URL"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Název"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "Obsah"
+
+# from: GTK 3
+msgctxt "TreeviewLabelDomain"
+msgid "Domain"
+msgstr "Doména"
+
+# from: GTK 3
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "Cesta"
+
+# from: GNOME Settings
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Naposledy použito"
+
+# from: GNOME Shell
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Verze"
+
+# from: GTK 3
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Typ"
+
+# from: Xfce exo
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Složka"
+
+# from: Xfce xfce4-session
+msgctxt "CookieManagerSession"
+msgid "Session"
+msgstr "Relace"
+
+# from: Gnumeric
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "Dokumentace"
+
+# from: GNOME Settings
+msgctxt "DateToday"
+msgid "Today"
+msgstr "dnes"
+
+# from: GTK 3
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Včera"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "neděle"
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "pondělí"
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "úterý"
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "středa"
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "čtvrtek"
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "pátek"
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "sobota"
+
+# from: Geany
+msgctxt "Info"
+msgid "Info"
+msgstr "Informace"
+
+# from: GTK 3
+msgctxt "Open"
+msgid "Open"
+msgstr "Otevřít"
+
+# from: GTK 3
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Ukončit"
+
+# from: Gnumeric
+msgctxt "Page"
+msgid "Page"
+msgstr "Stránka"
+
+# from: GTK 3
+msgctxt "Object"
+msgid "Object"
+msgstr "Objekt"
+
+# from: LibreOffice
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Navigovat"
+
+# from: GTK 3
+msgctxt "View"
+msgid "Display"
+msgstr "Displej"
+
+# from: GNOME Shell
+msgctxt "Utilities"
+msgid "Utilities"
+msgstr "Pomůcky"
+
+# from: GTK 3
+msgctxt "Help"
+msgid "Help"
+msgstr "Nápověda"
+
+# from: Geany
+msgctxt "Export"
+msgid "Export"
+msgstr "Export"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: GTK 3
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Text"
+
+# from: Geany
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Informace"
+
+# from: GTK 3
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Uložit"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Tisk"
+
+# from: Geany
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Znovu načíst soubor"
+
+# from: GTK 3
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Uložit"
+
+# from: GTK 3
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Uložit"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Obrázky"
+
+# from: Gnumeric
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Nástrojové lišty"
+
+# from: Xfce xfce4-settings
+msgctxt "ToolButtons"
+msgid "Buttons"
+msgstr "Tlačítka"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Historie"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Cookies"
+
+# from: GNOME Shell
+msgctxt "Window"
+msgid "Window"
+msgstr "Okno"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Zásluhy"
+
+# from: Geany
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "Panel nástrojů"
+
+# from: GTK 3
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Výběr"
+
+# from: GTK 3
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Upravit"
+
+# from: GTK 3
+msgctxt "New"
+msgid "New"
+msgstr "Nový"
+
+# from: Gnumeric
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Rozbalit"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Sbalit"
+
+# from: Xfce thunar
+msgctxt "Tree"
+msgid "Tree"
+msgstr "Strom"
+
+# from: LibreOffice
+msgctxt "TreeExport"
+msgid "Export..."
+msgstr "Exportovat..."
+
+# from: Gnumeric
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Složka"
+
+# from: GTK 3
+msgctxt "Link"
+msgid "Address"
+msgstr "Adresa"
+
+# from: Gnumeric
+msgctxt "All"
+msgid "All"
+msgstr "Vše"
+
+# from: Gnumeric
+msgctxt "Folders"
+msgid "Directories"
+msgstr "Složky"
+
+# from: GNOME Settings
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Adresy"
+
+# from: GNOME Settings
+msgctxt "Languages"
+msgid "Language"
+msgstr "Jazyk"
+
+# from: Xfce xfce4-settings
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Písma"
+
+# from: GTK 3
+msgctxt "Display"
+msgid "Display"
+msgstr "Displej"
+
+# from: Xfce thunar
+msgctxt "CloseTab"
+msgid "Close tab"
+msgstr "Zavřít kartu"
+
+# from: Xfce libxfce4ui
+msgctxt "CloseWindow"
+msgid "Close window"
+msgstr "Zavřít okno"
+
+# from: Geany
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Uložit jako"
+
+# from: GTK 3
+msgctxt "About"
+msgid "About"
+msgstr "O aplikaci"
+
+# from: Geany
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Vytisknout..."
+
+# from: GTK 3
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Vyjmout"
+
+# from: GTK 3
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Kopírovat"
+
+# from: GTK 3
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Vložit"
+
+# from: GTK 3
+msgctxt "SelectAllNS"
+msgid "Select all"
+msgstr "Vybrat vše"
+
+# from: Gnumeric
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Měřítko"
+
+# from: Gnumeric
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Normální"
+
+# from: Geany
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Nastavení"
+
+# from: Thunderbird
+msgctxt "LinkNewTab"
+msgid "Open in new tab"
+msgstr "Otevřít v novém panelu"
+
+# from: Thunderbird
+msgctxt "LinkNewWin"
+msgid "Open in new window"
+msgstr "Otevřít v novém okně"
+
+# from: LibreOffice
+msgctxt "CopyClip"
+msgid "Copy to clipboard"
+msgstr "Kopírovat do schránky"
+
+# from: GTK 3
+msgctxt "Close"
+msgid "Close"
+msgstr "Zavřít"
+
+# from: Gnumeric
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Rámec"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Přerušit"
+
+# from: Xfce thunar
+msgctxt "gtkSizeInfo"
+msgid "%s of %s"
+msgstr "%s z %s"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "Pokrok"
+
+# from: GNOME Settings
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Podrobnosti"
+
+# from: GNOME Settings
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Rychlost"
+
+# from: GTK 3
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Chyba"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Zrušeno"
+
+# from: GTK 3
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "neznámé"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Soubor"
+
+# from: GTK 3
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Upravit"
+
+# from: Geany
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Zobrazit"
+
+# from: LibreOffice
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Navigovat"
+
+# from: GTK 3
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Nástroje"
+
+# from: GTK 3
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Nápověda"
+
+# from: GNOME libadwaita
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Nová karta"
+
+# from: GNOME Shell
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Nové okno"
+
+# from: Geany
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Otevřít soubor"
+
+# from: Xfce thunar
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Zavřít okno"
+
+# from: Geany
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Export"
+
+# from: Geany
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Vytisknout..."
+
+# from: GTK 3
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Ukončit"
+
+# from: GTK 3
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Vyjmout"
+
+# from: GTK 3
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Kopírovat"
+
+# from: GTK 3
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Vložit"
+
+# from: GTK 3
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Smazat"
+
+# from: GTK 3
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Vybrat vše"
+
+# from: Geany
+msgctxt "gtkFind"
+msgid "_Find…"
+msgstr "Najít..."
+
+# from: GTK 3
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Předvolby"
+
+# from: GTK 3
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Zastavit"
+
+# from: Geany
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Znovu načíst soubor"
+
+# from: GNOME Settings
+msgctxt "gtkZoomPlus"
+msgid "Zoom _in"
+msgstr "Přiblížit"
+
+# from: GNOME Settings
+msgctxt "gtkZoomMinus"
+msgid "Zoom _out"
+msgstr "Oddálit"
+
+# from: GTK 3
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "Celá obrazovka"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Zdrojový kód stránky"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Obrázky"
+
+# from: Gnumeric
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Nástrojové lišty"
+
+# from: Geany
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Tabelátory"
+
+# from: Thunderbird
+msgctxt "gtkMenuBar"
+msgid "_Menu Bar"
+msgstr "Hlavní nabídka"
+
+# from: Xfce thunar
+msgctxt "gtkStatusBar"
+msgid "_Status Bar"
+msgstr "Stavový řádek"
+
+# from: GTK 3
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Zpět"
+
+# from: GTK 3
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Vpřed"
+
+# from: GTK 3
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Domů"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Přidat k záložkám..."
+
+# from: Thunderbird
+msgctxt "gtkShowCookies"
+msgid "Show _Cookies…"
+msgstr "Správce cookies…"
+
+# from: Xfce thunar
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Otevřít umístění..."
+
+# from: Xfce thunar
+msgctxt "gtkCloseTab"
+msgid "_Close tab"
+msgstr "Zavřít kartu"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Otevřít odkaz v novém panelu"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Otevřít odkaz v novém okně"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Najít na stránce"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Zvýraznit vše"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Rozlišovat velikost"
+
+# from: Gnumeric
+msgctxt "preferencesMainTabtitle"
+msgid "Main"
+msgstr "Hlavní"
+
+# from: Geany
+msgctxt "preferencesStartup"
+msgid "<b>Startup</b>"
+msgstr "<b>Při spuštění</b>"
+
+# from: Gnumeric
+msgctxt "preferencesStartupPage"
+msgid "Page:"
+msgstr "Stránka:"
+
+# from: Geany
+msgctxt "preferencesSearch"
+msgid "<b>Search</b>"
+msgstr "<b>Hledání</b>"
+
+# from: Geany
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Umístění:"
+
+# from: Geany
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Vzhled"
+
+# from: Geany
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Pozice:"
+
+# from: GNOME Shell
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Okno"
+
+# from: GTK 3
+msgctxt "preferencesDeveloperViewTab"
+msgid "Tab"
+msgstr "Tabulátor"
+
+# from: Geany
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Okno editoru"
+
+# from: Geany
+msgctxt "preferencesToolbar"
+msgid "<b>Toolbar</b>"
+msgstr "<b>Panel nástrojů</b>"
+
+# from: GTK 3
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Výchozí"
+
+# from: GTK 3
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Nahoru"
+
+# from: GTK 3
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Vlevo"
+
+# from: GTK 3
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Dolů"
+
+# from: GTK 3
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Vpravo"
+
+# from: Geany
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Pouze text"
+
+# from: Gnumeric
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "Obsah"
+
+# from: Gnumeric
+msgctxt "preferencesControl"
+msgid "<b>Control</b>"
+msgstr "<b>Řízení</b>"
+
+# from: Geany
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Povolit"
+
+# from: Geany
+msgctxt "preferencesFonts"
+msgid "<b>Fonts</b>"
+msgstr "<b>Písma</b>"
+
+# from: GTK 3
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Výchozí"
+
+# from: GTK 3
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Velikost"
+
+# from: GTK 3
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Náhled"
+
+# from: Thunderbird
+msgctxt "preferencesPrivacyTabtitle"
+msgid "Privacy"
+msgstr "Soukromí"
+
+# from: Xfce xfce4-panel
+msgctxt "preferencesGeneral"
+msgid "<b>General</b>"
+msgstr "<b>Obecné</b>"
+
+# from: GTK 3
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Síť"
+
+# from: GNOME Settings
+msgctxt "preferencesProxyHost"
+msgid "Host"
+msgstr "Hostitel"
+
+# from: GTK 3
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Uživatelské jméno"
+
+# from: GTK 3
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Heslo"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Xfce xfdesktop
+msgctxt "preferencesAppearance"
+msgid "<b>Appearance</b>"
+msgstr "<b>Vzhled</b>"
+
+# from: Gnumeric
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Zdroj"
+
+# from: GTK 3
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "Objekt"
+
+# from: Xfce thunar
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Odkaz"
+
+# from: GTK 3
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Výběr"
+
+# from: GNOME Settings
+msgctxt "con_cache"
+msgid "Cache"
+msgstr "Mezipaměť"
+
+# from: Thunderbird
+msgctxt "con_connect"
+msgid "Connection"
+msgstr "Připojení"
+
+# from: Gnumeric
+msgctxt "con_content"
+msgid "Content"
+msgstr "Obsah"
+
+# from: Xfce xfce4-settings
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Písma"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Obrázky"
+
+# from: Geany
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "Rozhraní"
+
+# from: GNOME Settings
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Jazyk"
+
+# from: GNOME Settings
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "Paměť"
+
+# from: GNOME Settings
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Zabezpečení"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Motivy vzhledu"
+
+# from: GTK 3
+msgctxt "con_general"
+msgid "General"
+msgstr "Obecné"
+
+# from: Xfce xfce4-settings
+msgctxt "con_rendering"
+msgid "Rendering"
+msgstr "Vykreslování"
+
+# from: GTK 3
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Pokročilé"
+
+# from: GTK 3
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Předvolby"
+
+# from: GNOME Shell
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "Adresa URL"
+
+# from: Gnumeric
+msgctxt "Scripting"
+msgid "Scripting"
+msgstr "Skriptování"
+
+# from: GTK 3
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Různé"
+
+# from: Gnumeric
+msgctxt "Screen"
+msgid "Screen"
+msgstr "Obrazovka"
+
+# from: GTK 3
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Motiv"
+
+# from: GTK 3
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Animace"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "Žádné"
+
+# from: Xfce xfdesktop
+msgctxt "Scaled"
+msgid "Scaled"
+msgstr "Škálovat"
+
+# from: GTK 3
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Rozlišení"
+
+# from: Xfce xfce4-settings
+msgctxt "DPI"
+msgid "DPI"
+msgstr "DPI"
+
+# from: GTK 3
+msgctxt "Default"
+msgid "Default"
+msgstr "Výchozí"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Velikost písma"
+
+# from: Gnumeric
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Minimum"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "pt"
+
+# from: GTK 3
+msgctxt "Size"
+msgid "Size"
+msgstr "Velikost"
+
+# from: GNOME Settings
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Trvání"
+
+# from: LibreOffice
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Stažení"
+
+# from: Geany
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "Schránka"
+
+# from: Geany
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Povolit"
+
+# from: Xfce xfce4-panel
+msgctxt "Behaviour"
+msgid "Behaviour"
+msgstr "Chování"
+
+# from: Xfce xfwm4
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Okraje"
+
+# from: GTK 3
+msgctxt "Top"
+msgid "Top"
+msgstr "Nahoru"
+
+# from: GTK 3
+msgctxt "Left"
+msgid "Left"
+msgstr "Vlevo"
+
+# from: GTK 3
+msgctxt "Right"
+msgid "Right"
+msgstr "Vpravo"
+
+# from: GTK 3
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Dolů"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: LibreOffice
+msgctxt "Scaling"
+msgid "Scaling"
+msgstr "Škálování"
+
+# from: Gnumeric
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Měřítko"
+
+# from: Geany
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Vzhled"

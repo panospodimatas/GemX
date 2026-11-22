@@ -1,0 +1,36 @@
+# geany in tr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+# from: Xfce xfwm4
+#: src/tagmanager/tm_parser.c:628
+msgid "Title"
+msgstr "Başlık"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:837
+msgid "Instances"
+msgstr "Örnekler"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:843
+msgid "Signals"
+msgstr "Sinyaller"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:1319
+msgid "Resources"
+msgstr "Kaynaklar"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:1322
+msgid "Variable"
+msgstr "Değişken"
+
+# from: GNOME Settings
+#: src/tagmanager/tm_parser.c:1324
+msgid "Outputs"
+msgstr "Çıktılar"

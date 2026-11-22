@@ -1,0 +1,363 @@
+# geany in csb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: csb\n"
+
+# from: KDE Frameworks
+#: data/geany.glade:305 data/geany.glade:6720
+msgid "_Edit"
+msgstr "Edicëjô"
+
+# from: KDE Frameworks
+#: data/geany.glade:727 src/filetypes.c:144 src/filetypes.c:1560
+msgid "None"
+msgstr "Felëjë"
+
+# from: KDE Frameworks
+#: data/geany.glade:747 data/geany.glade:1701 data/geany.glade:2109
+msgid "Left"
+msgstr "Lewò"
+
+# from: KDE Frameworks
+#: data/geany.glade:750 data/geany.glade:1717 data/geany.glade:1802
+#: data/geany.glade:2126
+msgid "Right"
+msgstr "Prawò"
+
+# from: KDE Frameworks
+#: data/geany.glade:753
+msgid "Top"
+msgstr "Góra"
+
+# from: KDE Frameworks
+#: data/geany.glade:756 data/geany.glade:1787
+msgid "Bottom"
+msgstr "Dół"
+
+# from: Firefox
+#: data/geany.glade:1224
+msgid "Startup"
+msgstr "Zrëszanié"
+
+# from: Firefox
+#: data/geany.glade:1519 src/prefs.c:1699
+msgid "General"
+msgstr "Òglowé"
+
+# from: Firefox
+#: data/geany.glade:1607 src/stash.c:1223
+msgid "Name"
+msgstr "Miono"
+
+# from: Firefox
+#: data/geany.glade:3357 data/geany.glade:7711 data/geany.glade:9117
+msgid "_Tabs"
+msgstr "Kôrtë"
+
+# from: KDE Frameworks
+#: data/geany.glade:5182 src/keybindings.c:323 src/prefs.c:1709
+msgid "Tools"
+msgstr "Nôrzãdza"
+
+# from: KDE Dolphin
+#: data/geany.glade:6307 src/prefs.c:1719 src/vte.c:377
+msgid "Terminal"
+msgstr "Terminal"
+
+# from: KDE Frameworks
+#: data/geany.glade:6485
+msgid "_File"
+msgstr "Lopk"
+
+# from: KDE KIO
+#: data/geany.glade:6585 src/callbacks.c:352 src/document.c:1603
+#: src/document.c:3580 src/sidebar.c:1322
+msgid "_Reload"
+msgstr "Zladëjë znowa"
+
+# from: Firefox
+#: data/geany.glade:6649
+msgid "_Print..."
+msgstr "Drëkùjë…"
+
+# from: KDE Frameworks
+#: data/geany.glade:7258
+msgid "Find _Next"
+msgstr "Nalezë zôstne"
+
+# from: KDE Frameworks
+#: data/geany.glade:7267
+msgid "Find _Previous"
+msgstr "Nalezë pòprzedni"
+
+# from: KDE Frameworks
+#: data/geany.glade:7471
+msgid "_View"
+msgstr "Wëzdrzatk"
+
+# from: KDE Frameworks
+#: data/geany.glade:7589
+msgid "Show _Toolbar"
+msgstr "Pòkôżë listew nôrzãdzów"
+
+# from: KDE Frameworks
+#: data/geany.glade:8109
+msgid "_Close"
+msgstr "Zamkni"
+
+# from: KDE Frameworks
+#: data/geany.glade:8166
+msgid "_Tools"
+msgstr "Nôrzãdza"
+
+# from: KDE Frameworks
+#: data/geany.glade:8235 data/geany.glade:8242
+msgid "_Help"
+msgstr "Pòmòc"
+
+# from: KDE KIO
+#: data/geany.glade:9755
+msgid "Location:"
+msgstr "Lokalizacëjô:"
+
+# from: KDE Frameworks
+#: src/build.c:1787
+msgid "Reset"
+msgstr "Doprowôdzë nazôd"
+
+# from: KDE Dolphin
+#: src/dialogs.c:347
+msgid "Show _hidden files"
+msgstr "Wëskrzëni zataconé lopczi"
+
+# from: KDE Frameworks
+#: src/dialogs.c:419
+msgctxt "Open dialog action"
+msgid "_View"
+msgstr "Wëzdrzatk"
+
+# from: Firefox
+#: src/dialogs.c:626 src/dialogs.c:630
+msgid "Save File"
+msgstr "Zapiszë lopk"
+
+# from: KDE KIO
+#: src/dialogs.c:639
+msgid "R_ename"
+msgstr "Zmieni miono"
+
+# from: KDE KIO
+#: src/dialogs.c:761
+msgid "Information"
+msgstr "Wëdowiédzô"
+
+# from: Ubuntu Ubiquity
+#: src/dialogs.c:1223 src/dialogs.c:1224 src/dialogs.c:1225 src/dialogs.c:1231
+#: src/dialogs.c:1232 src/dialogs.c:1233 src/symbols.c:2044 src/symbols.c:2060
+#: src/ui_utils.c:288
+msgid "unknown"
+msgstr "nieznóny"
+
+# from: Firefox
+#: src/document.c:1188
+msgid "Tabs"
+msgstr "Kôrtë"
+
+# from: KDE Frameworks
+#: src/highlighting.c:1323
+msgid "Default"
+msgstr "Domëszlné"
+
+# from: KDE Frameworks
+#: src/keybindings.c:310 src/tagmanager/tm_parser.c:906
+msgid "File"
+msgstr "Lopk"
+
+# from: KDE Dolphin
+#: src/keybindings.c:313
+msgid "Select"
+msgstr "Wëbierzë"
+
+# from: KDE Frameworks
+#: src/keybindings.c:316
+msgid "Settings"
+msgstr "Nastôwë"
+
+# from: KDE Frameworks
+#: src/keybindings.c:319
+msgid "View"
+msgstr "Wëzdrzatk"
+
+# from: KDE Frameworks
+#: src/keybindings.c:324 src/keybindings.c:722
+msgid "Help"
+msgstr "Pòmòc"
+
+# from: KDE Frameworks
+#: src/keybindings.c:335 src/keybindings.c:369
+msgid "New"
+msgstr "Nowi"
+
+# from: Firefox
+#: src/keybindings.c:337 src/keybindings.c:373
+msgid "Open"
+msgstr "Òtemkni"
+
+# from: KDE Frameworks
+#: src/keybindings.c:342
+msgid "Save"
+msgstr "Zapiszë"
+
+# from: KDE Dolphin
+#: src/keybindings.c:349 src/tagmanager/tm_parser.c:190
+#: src/tagmanager/tm_parser.c:541 src/tagmanager/tm_parser.c:661
+#: src/tagmanager/tm_parser.c:765
+msgid "Properties"
+msgstr "Swòjizna"
+
+# from: KDE Frameworks
+#: src/keybindings.c:353 src/keybindings.c:378
+msgid "Close"
+msgstr "Zamkni"
+
+# from: KDE Frameworks
+#: src/keybindings.c:364
+msgid "Quit"
+msgstr "Zakùńczë"
+
+# from: KDE Frameworks
+#: src/keybindings.c:383
+msgid "Undo"
+msgstr "Copni"
+
+# from: KDE Frameworks
+#: src/keybindings.c:385
+msgid "Redo"
+msgstr "Doprowôdzë nazôd"
+
+# from: KDE Frameworks
+#: src/keybindings.c:431
+msgid "Cut"
+msgstr "Wëtni"
+
+# from: KDE Frameworks
+#: src/keybindings.c:433
+msgid "Copy"
+msgstr "Kòpérëjë"
+
+# from: KDE Frameworks
+#: src/keybindings.c:435
+msgid "Paste"
+msgstr "Wlepi"
+
+# from: KDE Frameworks
+#: src/keybindings.c:446
+msgid "Select All"
+msgstr "Zaznaczë wszëtkò"
+
+# from: KDE Frameworks
+#: src/keybindings.c:537
+msgid "Find Next"
+msgstr "Nalezë zôstne"
+
+# from: KDE Frameworks
+#: src/keybindings.c:539
+msgid "Find Previous"
+msgstr "Nalezë pòprzedni"
+
+# from: KDE KIO
+#: src/keybindings.c:546 src/search.c:639
+msgid "Replace"
+msgstr "Zastãpi"
+
+# from: KDE Frameworks
+#: src/keybindings.c:615
+msgid "Zoom In"
+msgstr "Zwikszë"
+
+# from: KDE Frameworks
+#: src/keybindings.c:617
+msgid "Zoom Out"
+msgstr "Zmiészë"
+
+# from: KDE Frameworks
+#: src/log.c:187
+msgid "Cl_ear"
+msgstr "Wëczëszczë"
+
+# from: KDE Frameworks
+#: src/msgwindow.c:658
+msgid "C_opy"
+msgstr "Kòpérëjë"
+
+# from: KDE Dolphin
+#: src/notebook.c:479
+msgid "Open in New _Window"
+msgstr "Òtemkni w nowim òknie"
+
+# from: Firefox
+#: src/plugins.c:1854
+msgid "Plugins"
+msgstr "Dodôwczi"
+
+# from: KDE Frameworks
+#: src/prefs.c:290
+msgid "Action"
+msgstr "Dzejanié"
+
+# from: KDE Frameworks
+#: src/prefs.c:295
+msgid "Shortcut"
+msgstr "Skrodzëna"
+
+# from: KDE KIO
+#: src/project.c:799 src/search.c:656
+msgid "_Replace"
+msgstr "Zastãpi"
+
+# from: Firefox
+#: src/search.c:490
+msgid "_Next"
+msgstr "Wprzódk"
+
+# from: Firefox
+#: src/tagmanager/tm_parser.c:350
+msgid "Views"
+msgstr "Wëzdrzatczi"
+
+# from: KDE Frameworks
+#: plugins/classbuilder.c:507
+msgid "Global"
+msgstr "Òglowi"
+
+# from: KDE KIO
+#: plugins/classbuilder.c:533
+msgid "Options"
+msgstr "Òptacëje"
+
+# from: KDE KIO
+#: plugins/filebrowser.c:684
+msgid "Show _Hidden Files"
+msgstr "Wëskrzëni zataconé lopczi"
+
+# from: KDE Frameworks
+#: plugins/filebrowser.c:914
+msgid "Up"
+msgstr "W górã"
+
+# from: KDE Frameworks
+#: plugins/filebrowser.c:924
+msgid "Home"
+msgstr "Domôcô starna"
+
+# from: KDE Dolphin
+#: plugins/filebrowser.c:1279
+msgid "Show hidden files"
+msgstr "Wëskrzëni zataconé lopczi"
+
+# from: Firefox
+#: plugins/saveactions.c:1351 plugins/saveactions.c:1411
+msgid "_Enable"
+msgstr "Włączë"

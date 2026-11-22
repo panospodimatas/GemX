@@ -1,0 +1,1052 @@
+# geany in hsb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hsb\n"
+
+# from: LibreOffice
+#: data/geany.glade:147
+msgid "_Hide Toolbar"
+msgstr "Symbolowu lajstu schować"
+
+# from: KDE Frameworks
+#: data/geany.glade:305 data/geany.glade:6720
+msgid "_Edit"
+msgstr "Wobdźěłać"
+
+# from: LibreOffice
+#: data/geany.glade:313 data/geany.glade:6935
+msgid "_Format"
+msgstr "Format"
+
+# from: LibreOffice
+#: data/geany.glade:319
+msgid "I_nsert"
+msgstr "Zasadźić"
+
+# from: LibreOffice
+#: data/geany.glade:357 data/geany.glade:7373
+msgid "_More"
+msgstr "Wjace"
+
+# from: KDE Dolphin
+#: data/geany.glade:470 data/geany.glade:7237
+msgid "_Search"
+msgstr "Pytać"
+
+# from: KDE Frameworks
+#: data/geany.glade:727 src/filetypes.c:144 src/filetypes.c:1560
+msgid "None"
+msgstr "Žane"
+
+# from: LibreOffice
+#: data/geany.glade:730
+msgid "Basic"
+msgstr "Zakładny"
+
+# from: KDE Frameworks
+#: data/geany.glade:747 data/geany.glade:1701 data/geany.glade:2109
+msgid "Left"
+msgstr "Nalěwo"
+
+# from: KDE Frameworks
+#: data/geany.glade:750 data/geany.glade:1717 data/geany.glade:1802
+#: data/geany.glade:2126
+msgid "Right"
+msgstr "Naprawo"
+
+# from: KDE Frameworks
+#: data/geany.glade:753
+msgid "Top"
+msgstr "Horjeka"
+
+# from: KDE Frameworks
+#: data/geany.glade:756 data/geany.glade:1787
+msgid "Bottom"
+msgstr "Deleka"
+
+# from: Firefox
+#: data/geany.glade:762 src/keybindings.c:527
+msgid "Preferences"
+msgstr "Nastajenja"
+
+# from: Firefox
+#: data/geany.glade:1224
+msgid "Startup"
+msgstr "Startować"
+
+# from: LibreOffice
+#: data/geany.glade:1506
+msgid "Miscellaneous"
+msgstr "Dalše"
+
+# from: LibreOffice
+#: data/geany.glade:1519 src/prefs.c:1699
+msgid "General"
+msgstr "Powšitkowne"
+
+# from: KDE KIO
+#: data/geany.glade:1607 src/stash.c:1223
+msgid "Name"
+msgstr "Mjeno"
+
+# from: LibreOffice
+#: data/geany.glade:1622
+msgid "Appearance"
+msgstr "Zwonkowne"
+
+# from: Firefox
+#: data/geany.glade:1667
+msgid "Show sidebar"
+msgstr "Bóčnicu pokazać"
+
+# from: LibreOffice
+#: data/geany.glade:1691 data/geany.glade:1777
+msgid "Position:"
+msgstr "Pozicija:"
+
+# from: LibreOffice
+#: data/geany.glade:2633
+msgid "_Text only"
+msgstr "Jenož tekst"
+
+# from: LibreOffice
+#: data/geany.glade:2803 src/prefs.c:1703
+msgid "Toolbar"
+msgstr "Symbolowa lajsta"
+
+# from: Firefox
+#: data/geany.glade:3078 data/geany.glade:9377 plugins/saveactions.c:1484
+msgid "Disabled"
+msgstr "Znjemóžnjeny"
+
+# from: LibreOffice
+#: data/geany.glade:3112
+msgid "Always"
+msgstr "Přeco"
+
+# from: LibreOffice
+#: data/geany.glade:3231 data/geany.glade:8987
+msgid "_Width:"
+msgstr "Šěrokosć:"
+
+# from: LibreOffice
+#: data/geany.glade:3357 data/geany.glade:7711 data/geany.glade:9117
+msgid "_Tabs"
+msgstr "Tabulatory (↹)"
+
+# from: KDE KIO
+#: data/geany.glade:3398 data/geany.glade:4167 data/geany.glade:9139
+#: data/geany.glade:9714
+msgid "Type:"
+msgstr "Družina:"
+
+# from: LibreOffice
+#: data/geany.glade:4152
+msgid "Color:"
+msgstr "Barba:"
+
+# from: LibreOffice
+#: data/geany.glade:4223
+msgid "Line"
+msgstr "Linija"
+
+# from: LibreOffice
+#: data/geany.glade:4239
+msgid "Background"
+msgstr "Pozadk"
+
+# from: Firefox
+#: data/geany.glade:4266
+msgid "Enabled"
+msgstr "Zmóžnjeny"
+
+# from: LibreOffice
+#: data/geany.glade:4370
+msgid "Display"
+msgstr "Pokazać"
+
+# from: LibreOffice
+#: data/geany.glade:4386 data/geany.glade:9477 src/keybindings.c:311
+#: src/prefs.c:1705
+msgid "Editor"
+msgstr "Wudawaćel"
+
+# from: KDE Frameworks
+#: data/geany.glade:5182 src/keybindings.c:323 src/prefs.c:1709
+msgid "Tools"
+msgstr "Nastroje"
+
+# from: LibreOffice
+#: data/geany.glade:5403
+msgid "Date:"
+msgstr "Datum: "
+
+# from: LibreOffice
+#: data/geany.glade:5512 src/prefs.c:1711
+msgid "Templates"
+msgstr "Dokumentowe předłohi"
+
+# from: LibreOffice
+#: data/geany.glade:5934 src/prefs.c:1715
+msgid "Printing"
+msgstr "Ćišćenje"
+
+# from: LibreOffice
+#: data/geany.glade:5969
+msgid "Font:"
+msgstr "Pismo:"
+
+# from: KDE Dolphin
+#: data/geany.glade:6307 src/prefs.c:1719 src/vte.c:377
+msgid "Terminal"
+msgstr "Terminal"
+
+# from: KDE Frameworks
+#: data/geany.glade:6485
+msgid "_File"
+msgstr "Dataja"
+
+# from: LibreOffice
+#: data/geany.glade:6519 data/geany.glade:8090
+msgid "_Open..."
+msgstr "Wočinić..."
+
+# from: LibreOffice
+#: data/geany.glade:6563
+msgid "Save _As..."
+msgstr "Składować jako…"
+
+# from: KDE Dolphin
+#: data/geany.glade:6585 src/callbacks.c:352 src/document.c:1603
+#: src/document.c:3580 src/sidebar.c:1322
+msgid "_Reload"
+msgstr "Znowa začitać"
+
+# from: LibreOffice
+#: data/geany.glade:6649
+msgid "_Print..."
+msgstr "Ćišćeć…"
+
+# from: LibreOffice
+#: data/geany.glade:7008
+msgid "_Increase Indent"
+msgstr "Zasunjenje powjetšić"
+
+# from: LibreOffice
+#: data/geany.glade:7019
+msgid "_Decrease Indent"
+msgstr "Zasunjenje pomjeńšić"
+
+# from: Firefox
+#: data/geany.glade:7209
+msgid "Preference_s"
+msgstr "Nastajenja"
+
+# from: KDE Frameworks
+#: data/geany.glade:7258
+msgid "Find _Next"
+msgstr "Přichodny namakać"
+
+# from: KDE Frameworks
+#: data/geany.glade:7267
+msgid "Find _Previous"
+msgstr "Předchadny namakać"
+
+# from: KDE Frameworks
+#: data/geany.glade:7471
+msgid "_View"
+msgstr "Napohlad"
+
+# from: KDE Frameworks
+#: data/geany.glade:7589
+msgid "Show _Toolbar"
+msgstr "Nastrojowy pas pokazać"
+
+# from: KDE Dolphin
+#: data/geany.glade:7649
+msgid "_Document"
+msgstr "Dokument"
+
+# from: LibreOffice
+#: data/geany.glade:7769
+msgid "_1"
+msgstr "1"
+
+# from: LibreOffice
+#: data/geany.glade:7778
+msgid "_2"
+msgstr "2"
+
+# from: LibreOffice
+#: data/geany.glade:8060
+msgid "_Project"
+msgstr "Projekt"
+
+# from: LibreOffice
+#: data/geany.glade:8068
+msgid "_New..."
+msgstr "Nowy…"
+
+# from: KDE Frameworks
+#: data/geany.glade:8109
+msgid "_Close"
+msgstr "Začinić"
+
+# from: KDE Frameworks
+#: data/geany.glade:8166
+msgid "_Tools"
+msgstr "Nastroje"
+
+# from: KDE Dolphin
+#: data/geany.glade:8213
+msgid "_Word Count"
+msgstr "Ličba słowow"
+
+# from: KDE Frameworks
+#: data/geany.glade:8235 data/geany.glade:8242
+msgid "_Help"
+msgstr "Pomoc"
+
+# from: LibreOffice
+#: data/geany.glade:8279
+msgid "_Website"
+msgstr "Websydło"
+
+# from: LibreOffice
+#: data/geany.glade:8417 src/sidebar.c:115 src/tagmanager/tm_parser.c:1473
+msgid "Symbols"
+msgstr "Symbole"
+
+# from: LibreOffice
+#: data/geany.glade:8475
+msgid "Documents"
+msgstr "Dokumenty"
+
+# from: LibreOffice
+#: data/geany.glade:8534
+msgid "Status"
+msgstr "Status"
+
+# from: KDE KIO
+#: data/geany.glade:8752
+msgid "_Name:"
+msgstr "Mjeno:"
+
+# from: LibreOffice
+#: data/geany.glade:8768
+msgid "_Description:"
+msgstr "Wopisanje:"
+
+# from: LibreOffice
+#: data/geany.glade:8940 src/keybindings.c:321
+msgid "Project"
+msgstr "Projekt"
+
+# from: LibreOffice
+#: data/geany.glade:9393
+msgid "Custom"
+msgstr "Swójski"
+
+# from: KDE KIO
+#: data/geany.glade:9739
+msgid "Size:"
+msgstr "Wulkosć:"
+
+# from: KDE KIO
+#: data/geany.glade:9755
+msgid "Location:"
+msgstr "Městno:"
+
+# from: KDE KIO
+#: data/geany.glade:9787
+msgid "Encoding:"
+msgstr "Koděrowanje:"
+
+# from: KDE KIO
+#: data/geany.glade:9803
+msgid "Modified:"
+msgstr "Změnjene:"
+
+# from: KDE KIO
+#: data/geany.glade:9835
+msgid "Accessed:"
+msgstr "Wopytane:"
+
+# from: KDE KIO
+#: data/geany.glade:10034
+msgid "Owner:"
+msgstr "Wobsydnik:"
+
+# from: KDE KIO
+#: data/geany.glade:10046
+msgid "Group:"
+msgstr "Skupina:"
+
+# from: LibreOffice
+#: src/about.c:286
+msgid "Info"
+msgstr "Info"
+
+# from: LibreOffice
+#: src/about.c:435
+msgid "Credits"
+msgstr "Dźakprajenje"
+
+# from: LibreOffice
+#: src/build.c:1784 src/tools.c:394 src/tagmanager/tm_parser.c:261
+msgid "Label"
+msgstr "Popis"
+
+# from: LibreOffice
+#: src/build.c:1785 src/tools.c:379 src/tagmanager/tm_parser.c:253
+msgid "Command"
+msgstr "Přikaz"
+
+# from: KDE Frameworks
+#: src/build.c:1787
+msgid "Reset"
+msgstr "Stary staw"
+
+# from: KDE Dolphin
+#: src/dialogs.c:254 src/filetypes.c:477 src/tagmanager/tm_parser.c:97
+#: src/tagmanager/tm_parser.c:129 src/tagmanager/tm_parser.c:167
+#: src/tagmanager/tm_parser.c:290 src/tagmanager/tm_parser.c:768
+#: src/tagmanager/tm_parser.c:891 src/tagmanager/tm_parser.c:1143
+#: src/tagmanager/tm_parser.c:1180
+msgid "Other"
+msgstr "Druhe"
+
+# from: LibreOffice
+#: src/dialogs.c:340
+msgid "_More Options"
+msgstr "Dalše nastajenja"
+
+# from: KDE Dolphin
+#: src/dialogs.c:347
+msgid "Show _hidden files"
+msgstr "Schowane dataje pokazać"
+
+# from: LibreOffice
+#: src/dialogs.c:411 src/dialogs.c:415
+msgid "Open File"
+msgstr "Dataju wočinić"
+
+# from: KDE Frameworks
+#: src/dialogs.c:419
+msgctxt "Open dialog action"
+msgid "_View"
+msgstr "Napohlad"
+
+# from: Firefox
+#: src/dialogs.c:626 src/dialogs.c:630
+msgid "Save File"
+msgstr "Dataju składować"
+
+# from: KDE KIO
+#: src/dialogs.c:639
+msgid "R_ename"
+msgstr "Hinak pomjenować"
+
+# from: LibreOffice
+#: src/dialogs.c:752
+msgid "Error"
+msgstr "Zmylk"
+
+# from: LibreOffice
+#: src/dialogs.c:758
+msgid "Warning"
+msgstr "Warnowanje"
+
+# from: KDE KIO
+#: src/dialogs.c:761
+msgid "Information"
+msgstr "informacija"
+
+# from: LibreOffice
+#: src/dialogs.c:1223 src/dialogs.c:1224 src/dialogs.c:1225 src/dialogs.c:1231
+#: src/dialogs.c:1232 src/dialogs.c:1233 src/symbols.c:2044 src/symbols.c:2060
+#: src/ui_utils.c:288
+msgid "unknown"
+msgstr "njeznaty"
+
+# from: LibreOffice
+#: src/document.c:1188
+msgid "Tabs"
+msgstr "Tabulatory (↹)"
+
+# from: LibreOffice
+#: src/document.c:2000 src/document.c:3581
+msgid "_Overwrite"
+msgstr "Přepisać"
+
+# from: LibreOffice
+#: src/encodings.c:84 src/encodings.c:85
+msgid "Greek"
+msgstr "Gjekšćina"
+
+# from: LibreOffice
+#: src/encodings.c:88 src/encodings.c:89 src/encodings.c:90 src/encodings.c:91
+msgid "Western"
+msgstr "Zapadny"
+
+# from: LibreOffice
+#: src/encodings.c:99 src/encodings.c:100 src/encodings.c:102
+#: src/encodings.c:103 src/encodings.c:104
+msgid "Cyrillic"
+msgstr "Kyriliski"
+
+# from: LibreOffice
+#: src/encodings.c:109 src/encodings.c:110 src/encodings.c:111
+msgid "Arabic"
+msgstr "Arabšćina"
+
+# from: LibreOffice
+#: src/encodings.c:112 src/encodings.c:114 src/encodings.c:115
+msgid "Hebrew"
+msgstr "Hebrejšćina"
+
+# from: LibreOffice
+#: src/encodings.c:118
+msgid "Armenian"
+msgstr "Armenšćina"
+
+# from: LibreOffice
+#: src/encodings.c:119
+msgid "Georgian"
+msgstr "Georgišćina"
+
+# from: LibreOffice
+#: src/encodings.c:120
+msgid "Thai"
+msgstr "Thaišćina"
+
+# from: LibreOffice
+#: src/encodings.c:121 src/encodings.c:122 src/encodings.c:123
+msgid "Turkish"
+msgstr "Turkowšćina"
+
+# from: LibreOffice
+#: src/encodings.c:124 src/encodings.c:125 src/encodings.c:126
+msgid "Vietnamese"
+msgstr "Vietnamšćina"
+
+# from: LibreOffice
+#: src/encodings.c:128 src/encodings.c:129 src/encodings.c:130
+#: src/encodings.c:131 src/encodings.c:132 src/encodings.c:133
+#: src/encodings.c:134 src/encodings.c:135 src/encodings.c:571
+msgid "Unicode"
+msgstr "Unicode"
+
+# from: LibreOffice
+#: src/encodings.c:145 src/encodings.c:146 src/encodings.c:147
+#: src/encodings.c:148
+msgid "Japanese"
+msgstr "Japanšćina"
+
+# from: LibreOffice
+#: src/encodings.c:454
+msgid "_Unicode"
+msgstr "Unicode"
+
+# from: LibreOffice
+#: src/filetypes.c:1281 src/project.c:372
+msgid "All files"
+msgstr "Wšě dataje"
+
+# from: KDE Frameworks
+#: src/highlighting.c:1323
+msgid "Default"
+msgstr "Standard"
+
+# from: KDE Frameworks
+#: src/keybindings.c:310 src/tagmanager/tm_parser.c:906
+msgid "File"
+msgstr "Dataja"
+
+# from: Firefox
+#: src/keybindings.c:312
+msgid "Clipboard"
+msgstr "Mjezyskład"
+
+# from: KDE Dolphin
+#: src/keybindings.c:313
+msgid "Select"
+msgstr "Wuzwolić"
+
+# from: LibreOffice
+#: src/keybindings.c:314
+msgid "Format"
+msgstr "Format"
+
+# from: LibreOffice
+#: src/keybindings.c:315
+msgid "Insert"
+msgstr "Zasadźić"
+
+# from: KDE Frameworks
+#: src/keybindings.c:316
+msgid "Settings"
+msgstr "Nastajenja"
+
+# from: KDE Dolphin
+#: src/keybindings.c:317
+msgid "Search"
+msgstr "Pytać"
+
+# from: KDE Frameworks
+#: src/keybindings.c:319
+msgid "View"
+msgstr "Napohlad"
+
+# from: KDE Dolphin
+#: src/keybindings.c:320 src/tagmanager/tm_parser.c:943
+msgid "Document"
+msgstr "Dokument"
+
+# from: KDE Frameworks
+#: src/keybindings.c:324 src/keybindings.c:722
+msgid "Help"
+msgstr "Pomoc"
+
+# from: LibreOffice
+#: src/keybindings.c:325
+msgid "Focus"
+msgstr "Fokus"
+
+# from: KDE Frameworks
+#: src/keybindings.c:335 src/keybindings.c:369
+msgid "New"
+msgstr "Stworić"
+
+# from: KDE KIO
+#: src/keybindings.c:337 src/keybindings.c:373
+msgid "Open"
+msgstr "Wočinić"
+
+# from: KDE Frameworks
+#: src/keybindings.c:342
+msgid "Save"
+msgstr "Zawěsćić"
+
+# from: LibreOffice
+#: src/keybindings.c:344 src/toolbar.c:58
+msgid "Save as"
+msgstr "Składować jako"
+
+# from: KDE KIO
+#: src/keybindings.c:349 src/tagmanager/tm_parser.c:190
+#: src/tagmanager/tm_parser.c:541 src/tagmanager/tm_parser.c:661
+#: src/tagmanager/tm_parser.c:765
+msgid "Properties"
+msgstr "Swójstwa"
+
+# from: LibreOffice
+#: src/keybindings.c:351
+msgid "Print"
+msgstr "Ćišćeć"
+
+# from: KDE Frameworks
+#: src/keybindings.c:353 src/keybindings.c:378
+msgid "Close"
+msgstr "Začinić"
+
+# from: KDE Frameworks
+#: src/keybindings.c:364
+msgid "Quit"
+msgstr "Kónc"
+
+# from: KDE Frameworks
+#: src/keybindings.c:383
+msgid "Undo"
+msgstr "Wróćo"
+
+# from: KDE Frameworks
+#: src/keybindings.c:385
+msgid "Redo"
+msgstr "Znowa činić"
+
+# from: KDE Frameworks
+#: src/keybindings.c:431
+msgid "Cut"
+msgstr "Wutřihać"
+
+# from: KDE Frameworks
+#: src/keybindings.c:433
+msgid "Copy"
+msgstr "Kopěrować"
+
+# from: KDE Frameworks
+#: src/keybindings.c:435
+msgid "Paste"
+msgstr "Zasunyć"
+
+# from: KDE Frameworks
+#: src/keybindings.c:446
+msgid "Select All"
+msgstr "Wšitko wubrać"
+
+# from: LibreOffice
+#: src/keybindings.c:535 src/search.c:471
+msgid "Find"
+msgstr "Pytać"
+
+# from: KDE Frameworks
+#: src/keybindings.c:537
+msgid "Find Next"
+msgstr "Přichodny namakać"
+
+# from: KDE Frameworks
+#: src/keybindings.c:539
+msgid "Find Previous"
+msgstr "Předchadny namakać"
+
+# from: KDE KIO
+#: src/keybindings.c:546 src/search.c:639
+msgid "Replace"
+msgstr "Narunać"
+
+# from: KDE Frameworks
+#: src/keybindings.c:615
+msgid "Zoom In"
+msgstr "Powjetšić"
+
+# from: KDE Frameworks
+#: src/keybindings.c:617
+msgid "Zoom Out"
+msgstr "Pomjeńšić"
+
+# from: LibreOffice
+#: src/keybindings.c:710
+msgid "Run"
+msgstr "Wuwjesć"
+
+# from: KDE Frameworks
+#: src/log.c:187
+msgid "Cl_ear"
+msgstr "Wuprózdnić"
+
+# from: KDE Frameworks
+#: src/msgwindow.c:658
+msgid "C_opy"
+msgstr "Kopěrować"
+
+# from: KDE Dolphin
+#: src/notebook.c:479
+msgid "Open in New _Window"
+msgstr "W nowym woknje wočinić"
+
+# from: LibreOffice
+#: src/plugins.c:1729
+msgid "Active"
+msgstr "Aktiwny"
+
+# from: Firefox
+#: src/plugins.c:1854
+msgid "Plugins"
+msgstr "Tykače"
+
+# from: KDE Frameworks
+#: src/prefs.c:290
+msgid "Action"
+msgstr "Akcija"
+
+# from: KDE Frameworks
+#: src/prefs.c:295
+msgid "Shortcut"
+msgstr "Skrótšenka"
+
+# from: Firefox
+#: src/prefs.c:1582
+msgid "_Allow"
+msgstr "Dowolić"
+
+# from: KDE KIO
+#: src/project.c:192 plugins/classbuilder.c:465 plugins/classbuilder.c:475
+msgid "Name:"
+msgstr "Mjeno:"
+
+# from: KDE KIO
+#: src/project.c:799 src/search.c:656
+msgid "_Replace"
+msgstr "Narunać"
+
+# from: LibreOffice
+#: src/search.c:347
+msgid "Search _backwards"
+msgstr "Dozady pytać"
+
+# from: LibreOffice
+#: src/search.c:484
+msgid "_Previous"
+msgstr "Předchadny"
+
+# from: LibreOffice
+#: src/search.c:490
+msgid "_Next"
+msgstr "Dale"
+
+# from: LibreOffice
+#: src/search.c:495 src/search.c:669 src/search.c:914
+msgid "_Search for:"
+msgstr "Pytać za:"
+
+# from: LibreOffice
+#: src/search.c:523
+msgid "_Find All"
+msgstr "Wšě pytać"
+
+# from: LibreOffice
+#: src/search.c:539
+msgid "_Mark"
+msgstr "Marka"
+
+# from: LibreOffice
+#: src/search.c:672
+msgid "Replace wit_h:"
+msgstr "Wuměnić z:"
+
+# from: LibreOffice
+#: src/search.c:721
+msgid "Re_place All"
+msgstr "Wšě wuměnić"
+
+# from: KDE KIO
+#: src/search.c:977
+msgid "E_ncoding:"
+msgstr "Koděrowanje:"
+
+# from: LibreOffice
+#: src/search.c:1818
+msgid "Searching..."
+msgstr "Pyta so..."
+
+# from: LibreOffice
+#: src/stash.c:1230
+msgid "Value"
+msgstr "Hódnota"
+
+# from: Firefox
+#: src/symbols.c:2232
+msgid "Sort by _Name"
+msgstr "Po mjenje sortěrować"
+
+# from: LibreOffice
+#: src/toolbar.c:584
+msgid "Separator"
+msgstr "Dźělatko"
+
+# from: LibreOffice
+#: src/tools.c:376
+msgid "ID"
+msgstr "ID"
+
+# from: KDE Dolphin
+#: src/tools.c:693
+msgid "Word Count"
+msgstr "Ličba słowow"
+
+# from: LibreOffice
+#: src/tools.c:716
+msgid "Range:"
+msgstr "Wobłuk:"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:87 src/tagmanager/tm_parser.c:182
+#: src/tagmanager/tm_parser.c:422 src/tagmanager/tm_parser.c:591
+#: src/tagmanager/tm_parser.c:654 src/tagmanager/tm_parser.c:1101
+#: src/tagmanager/tm_parser.c:1136
+msgid "Namespaces"
+msgstr "Mjenowe rumy"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:89 src/tagmanager/tm_parser.c:124
+#: src/tagmanager/tm_parser.c:183 src/tagmanager/tm_parser.c:469
+#: src/tagmanager/tm_parser.c:609 src/tagmanager/tm_parser.c:655
+#: src/tagmanager/tm_parser.c:708 src/tagmanager/tm_parser.c:762
+#: src/tagmanager/tm_parser.c:846 src/tagmanager/tm_parser.c:1009
+#: src/tagmanager/tm_parser.c:1138
+msgid "Interfaces"
+msgstr "Tykački"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:90 src/tagmanager/tm_parser.c:148
+#: src/tagmanager/tm_parser.c:164 src/tagmanager/tm_parser.c:185
+#: src/tagmanager/tm_parser.c:230 src/tagmanager/tm_parser.c:345
+#: src/tagmanager/tm_parser.c:380 src/tagmanager/tm_parser.c:448
+#: src/tagmanager/tm_parser.c:470 src/tagmanager/tm_parser.c:523
+#: src/tagmanager/tm_parser.c:540 src/tagmanager/tm_parser.c:557
+#: src/tagmanager/tm_parser.c:592 src/tagmanager/tm_parser.c:657
+#: src/tagmanager/tm_parser.c:724 src/tagmanager/tm_parser.c:764
+#: src/tagmanager/tm_parser.c:784 src/tagmanager/tm_parser.c:890
+#: src/tagmanager/tm_parser.c:983 src/tagmanager/tm_parser.c:1008
+#: src/tagmanager/tm_parser.c:1043 src/tagmanager/tm_parser.c:1063
+#: src/tagmanager/tm_parser.c:1102 src/tagmanager/tm_parser.c:1113
+#: src/tagmanager/tm_parser.c:1139 src/tagmanager/tm_parser.c:1176
+#: src/tagmanager/tm_parser.c:1200 src/tagmanager/tm_parser.c:1242
+#: src/tagmanager/tm_parser.c:1303
+msgid "Functions"
+msgstr "Funkcije"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:94 src/tagmanager/tm_parser.c:140
+#: src/tagmanager/tm_parser.c:302 src/tagmanager/tm_parser.c:383
+#: src/tagmanager/tm_parser.c:840 src/tagmanager/tm_parser.c:986
+#: src/tagmanager/tm_parser.c:1065 src/tagmanager/tm_parser.c:1114
+msgid "Macros"
+msgstr "Makra"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:126 src/tagmanager/tm_parser.c:229
+#: src/tagmanager/tm_parser.c:413 src/tagmanager/tm_parser.c:424
+#: src/tagmanager/tm_parser.c:611 src/tagmanager/tm_parser.c:987
+#: src/tagmanager/tm_parser.c:1091 src/tagmanager/tm_parser.c:1221
+msgid "Methods"
+msgstr "Metody"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:254
+msgid "Environment"
+msgstr "Wokolina"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:313
+msgid "Keys"
+msgstr "Tasty"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:348
+msgid "Tables"
+msgstr "Tabele"
+
+# from: Firefox
+#: src/tagmanager/tm_parser.c:350
+msgid "Views"
+msgstr "Napohlady"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:384 src/tagmanager/tm_parser.c:467
+#: src/tagmanager/tm_parser.c:554 src/tagmanager/tm_parser.c:706
+msgid "Module"
+msgstr "Modul"
+
+# from: KDE Dolphin
+#: src/tagmanager/tm_parser.c:628
+msgid "Title"
+msgstr "Titl"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:837
+msgid "Instances"
+msgstr "Instancy"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:909
+msgid "Paragraph"
+msgstr "Wotstawk"
+
+# from: KDE KIO
+#: src/tagmanager/tm_parser.c:910
+msgid "Group"
+msgstr "Skupina"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:911 src/tagmanager/tm_parser.c:1320
+msgid "Data"
+msgstr "Daty"
+
+# from: Firefox
+#: src/tagmanager/tm_parser.c:912
+msgid "Copies"
+msgstr "Kopije"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:960
+msgid "Steps"
+msgstr "Kroki"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:1064
+msgid "Fields"
+msgstr "Pola"
+
+# from: KDE KIO
+#: plugins/classbuilder.c:471 plugins/classbuilder.c:473
+msgid "Class"
+msgstr "Klasa"
+
+# from: KDE Frameworks
+#: plugins/classbuilder.c:507
+msgid "Global"
+msgstr "Globalnje"
+
+# from: LibreOffice
+#: plugins/classbuilder.c:533
+msgid "Options"
+msgstr "Nastajenja"
+
+# from: LibreOffice
+#: plugins/htmlchars.c:294
+msgid "Punctuation characters"
+msgstr "Interpunkciske znamješka"
+
+# from: LibreOffice
+#: plugins/htmlchars.c:486
+msgid "Special Characters"
+msgstr "Wosebite znamješka"
+
+# from: LibreOffice
+#: plugins/htmlchars.c:488
+msgid "_Insert"
+msgstr "Zasadźić"
+
+# from: LibreOffice
+#: plugins/htmlchars.c:511
+msgid "Character"
+msgstr "Znamješko"
+
+# from: LibreOffice
+#: plugins/export.c:36
+msgid "Export"
+msgstr "Eksportować"
+
+# from: LibreOffice
+#: plugins/export.c:746
+msgid "_Export"
+msgstr "Eksportować"
+
+# from: KDE KIO
+#: plugins/filebrowser.c:684
+msgid "Show _Hidden Files"
+msgstr "chowane dataje pokazować"
+
+# from: KDE Frameworks
+#: plugins/filebrowser.c:914
+msgid "Up"
+msgstr "Horje"
+
+# from: KDE KIO
+#: plugins/filebrowser.c:919
+msgid "Refresh"
+msgstr "Ponowić"
+
+# from: KDE Frameworks
+#: plugins/filebrowser.c:924
+msgid "Home"
+msgstr "Domjacy zapisk"
+
+# from: LibreOffice
+#: plugins/filebrowser.c:943
+msgid "Filter:"
+msgstr "Filter:"
+
+# from: KDE Dolphin
+#: plugins/filebrowser.c:1279
+msgid "Show hidden files"
+msgstr "Schowane dataje pokazać"
+
+# from: LibreOffice
+#: plugins/saveactions.c:1351 plugins/saveactions.c:1411
+msgid "_Enable"
+msgstr "Zmóžnić"

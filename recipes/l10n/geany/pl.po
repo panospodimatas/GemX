@@ -1,0 +1,97 @@
+# geany in pl: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pl\n"
+
+# from: GTK 3
+#: data/geany.glade:3231 data/geany.glade:8987
+msgid "_Width:"
+msgstr "Szerokość:"
+
+# from: GTK 3
+#: data/geany.glade:8752
+msgid "_Name:"
+msgstr "Nazwa:"
+
+# from: Gnumeric
+#: data/geany.glade:8768
+msgid "_Description:"
+msgstr "Opis:"
+
+# from: Gnumeric
+#: src/dialogs.c:419
+msgctxt "Open dialog action"
+msgid "_View"
+msgstr "Widok"
+
+# from: Gnumeric
+#: src/document.c:2000 src/document.c:3581
+msgid "_Overwrite"
+msgstr "Zastąp"
+
+# from: GTK 3
+#: src/highlighting.c:1323
+msgid "Default"
+msgstr "Domyślne"
+
+# from: GTK 3
+#: src/notebook.c:479
+msgid "Open in New _Window"
+msgstr "Otwórz w nowym oknie"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:288
+msgid "Strings"
+msgstr "Ciągi"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:628
+msgid "Title"
+msgstr "Tytuł"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:837
+msgid "Instances"
+msgstr "Instancje"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:843
+msgid "Signals"
+msgstr "Sygnały"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:912
+msgid "Copies"
+msgstr "Kopie"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:960
+msgid "Steps"
+msgstr "Kroki"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:1064
+msgid "Fields"
+msgstr "Pole"
+
+# from: Thunderbird
+#: src/tagmanager/tm_parser.c:1177
+msgid "Tasks"
+msgstr "Zadania"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:1319
+msgid "Resources"
+msgstr "Zasoby"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:1322
+msgid "Variable"
+msgstr "Zmienna"
+
+# from: GNOME Settings
+#: src/tagmanager/tm_parser.c:1324
+msgid "Outputs"
+msgstr "Wyjścia"

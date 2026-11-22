@@ -1,0 +1,1006 @@
+# netsurf in mk: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mk\n"
+
+# from: KDE KIO
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Да"
+
+# from: GNOME Settings
+msgctxt "No"
+msgid "No"
+msgstr "Не"
+
+# from: GNOME Shell
+msgctxt "OK"
+msgid "OK"
+msgstr "Во ред"
+
+# from: Firefox
+msgctxt "Bytes"
+msgid " B"
+msgstr "О"
+
+# from: LibreOffice
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: LibreOffice
+msgctxt "GBytes"
+msgid " GB"
+msgstr "GB"
+
+# from: KDE Frameworks
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Ресетирај"
+
+# from: Gnumeric
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Одбери"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Непознато"
+
+# from: GNOME Settings
+msgctxt "Processing"
+msgid "Processing"
+msgstr "Процесира"
+
+# from: Firefox
+msgctxt "Done"
+msgid "Done"
+msgstr "Готово"
+
+# from: GNOME Settings
+msgctxt "Stopped"
+msgid "Stopped"
+msgstr "Запрен"
+
+# from: GNOME Shell
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "Во ред"
+
+# from: GNOME Shell
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "Во ред"
+
+# from: KDE Dolphin
+msgctxt "HTTP403"
+msgid "Forbidden"
+msgstr "Забрането"
+
+# from: Gnumeric
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Директориум"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "Име"
+
+# from: GTK 3
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Големина"
+
+# from: Gnumeric
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Датум"
+
+# from: Gnumeric
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Време"
+
+# from: Gnumeric
+msgctxt "FileType"
+msgid "Type"
+msgstr "Тип"
+
+# from: Firefox
+msgctxt "Next"
+msgid "Next"
+msgstr "Напред"
+
+# from: LibreOffice
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Прикажи ги сите"
+
+# from: Gnumeric
+msgctxt "CaseSens"
+msgid "Case Sensitive"
+msgstr "Разликувај мали-големи букви"
+
+# from: GNOME Settings
+msgctxt "Username"
+msgid "Username"
+msgstr "Корисничко име"
+
+# from: GNOME Settings
+msgctxt "Password"
+msgid "Password"
+msgstr "Лозинка"
+
+# from: Gnumeric
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Прекини"
+
+# from: KDE Frameworks
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Назад"
+
+# from: Gnumeric
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Прифати"
+
+# from: GNOME Shell
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Одбиј"
+
+# from: GTK 3
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Печатач"
+
+# from: GTK 3
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Копии"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Непознато"
+
+# from: Gnumeric
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Избриши"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Титула"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Име"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "Содржина"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "Патека"
+
+# from: Firefox
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Последен пат користена"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Верзија"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Тип"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelIssuer"
+msgid "Issuer"
+msgstr "Издавач"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Папка"
+
+# from: Gnumeric
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "Документација"
+
+# from: KDE Dolphin
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Денес"
+
+# from: KDE Dolphin
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Вчера"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "недела"
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "понеделник"
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "вторник"
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "среда"
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "четврток"
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "петок"
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "сабота"
+
+# from: KDE KIO
+msgctxt "Open"
+msgid "Open"
+msgstr "Отворање"
+
+# from: KDE Frameworks
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Напушти"
+
+# from: Gnumeric
+msgctxt "Page"
+msgid "Page"
+msgstr "Страница"
+
+# from: KDE KIO
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Навигирај"
+
+# from: GNOME Settings
+msgctxt "View"
+msgid "Display"
+msgstr "Приказ"
+
+# from: Gnumeric
+msgctxt "Help"
+msgid "Help"
+msgstr "Помош"
+
+# from: Gnumeric
+msgctxt "Export"
+msgid "Export"
+msgstr "Извези"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Gnumeric
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Текст"
+
+# from: KDE Frameworks
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Зачувај"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Печати"
+
+# from: KDE KIO
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Превчитај"
+
+# from: KDE Frameworks
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Зачувај"
+
+# from: KDE Frameworks
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Зачувај"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Слики"
+
+# from: Gnumeric
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Ленти со алатки"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Историја"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Колачиња"
+
+# from: Firefox
+msgctxt "Window"
+msgid "Window"
+msgstr "Прозорец"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Заслуги"
+
+# from: KDE Dolphin
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Избор"
+
+# from: Gnumeric
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Уреди"
+
+# from: KDE Frameworks
+msgctxt "New"
+msgid "New"
+msgstr "Нова"
+
+# from: LibreOffice
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Проширување"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Затворање"
+
+# from: Gnumeric
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Директориум"
+
+# from: Gnumeric
+msgctxt "Link"
+msgid "Address"
+msgstr "Адреса"
+
+# from: Gnumeric
+msgctxt "All"
+msgid "All"
+msgstr "Сите"
+
+# from: Gnumeric
+msgctxt "Folders"
+msgid "Directories"
+msgstr "Директориуми"
+
+# from: Firefox
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Адреси"
+
+# from: GNOME Settings
+msgctxt "Languages"
+msgid "Language"
+msgstr "Јазик"
+
+# from: Firefox
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Фонтови"
+
+# from: GNOME Settings
+msgctxt "Display"
+msgid "Display"
+msgstr "Приказ"
+
+# from: LibreOffice
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Зачувување како"
+
+# from: Gnumeric
+msgctxt "About"
+msgid "About"
+msgstr "За"
+
+# from: LibreOffice
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Печати..."
+
+# from: Gnumeric
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Сечи"
+
+# from: Gnumeric
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Копирај"
+
+# from: Gnumeric
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Вметни"
+
+# from: GNOME Settings
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Размер"
+
+# from: Gnumeric
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Нормално"
+
+# from: KDE Frameworks
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Поставувања"
+
+# from: KDE Frameworks
+msgctxt "Close"
+msgid "Close"
+msgstr "Затвори"
+
+# from: Gnumeric
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Рамка"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Прекини"
+
+# from: KDE KIO
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Детали"
+
+# from: GNOME Settings
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Брзина"
+
+# from: GNOME Shell
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Грешка"
+
+# from: GNOME Settings
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Прекинато"
+
+# from: LibreOffice
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "непознато"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Датотека"
+
+# from: Gnumeric
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Уреди"
+
+# from: Gnumeric
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Поглед"
+
+# from: KDE KIO
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Навигирај"
+
+# from: Gnumeric
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Алатки"
+
+# from: Gnumeric
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Помош"
+
+# from: KDE Dolphin
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Ново ливче"
+
+# from: KDE Dolphin
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Нов прозорец"
+
+# from: Firefox
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Отвори датотека"
+
+# from: Firefox
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Затвори го прозорецот"
+
+# from: Gnumeric
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Извези"
+
+# from: LibreOffice
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Печати..."
+
+# from: KDE Frameworks
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Напушти"
+
+# from: Gnumeric
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Сечи"
+
+# from: Gnumeric
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Копирај"
+
+# from: Gnumeric
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Вметни"
+
+# from: Gnumeric
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Избриши"
+
+# from: Gnumeric
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Одбери сѐ"
+
+# from: Firefox
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Преференции"
+
+# from: KDE KIO
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Запри"
+
+# from: KDE KIO
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Превчитај"
+
+# from: GNOME Settings
+msgctxt "gtkZoomPlus"
+msgid "Zoom _in"
+msgstr "Зумирај"
+
+# from: GNOME Settings
+msgctxt "gtkZoomMinus"
+msgid "Zoom _out"
+msgstr "Одзумирај"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Изворен код"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Слики"
+
+# from: Gnumeric
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Ленти со алатки"
+
+# from: Firefox
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Јазичиња"
+
+# from: KDE Dolphin
+msgctxt "gtkDeveloper"
+msgid "De_veloper"
+msgstr "Развивач"
+
+# from: KDE Frameworks
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Назад"
+
+# from: KDE Frameworks
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Напред"
+
+# from: KDE Frameworks
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Дома"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Додај во обележувачи..."
+
+# from: Firefox
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Отвори локација…"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Отвори во ново јазиче"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Отвори во нов прозорец"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Најди во страница"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Означи сѐ"
+
+# from: Firefox
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Токму така"
+
+# from: Gnumeric
+msgctxt "preferencesStartupPage"
+msgid "Page:"
+msgstr "Страница:"
+
+# from: GTK 3
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Локација:"
+
+# from: Firefox
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Изглед"
+
+# from: Firefox
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Прозорец"
+
+# from: Gnumeric
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Стадтардно"
+
+# from: KDE Frameworks
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Горе"
+
+# from: KDE Frameworks
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Лево"
+
+# from: KDE Frameworks
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Долу"
+
+# from: KDE Frameworks
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Десно"
+
+# from: Gnumeric
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "Содржина"
+
+# from: Firefox
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Овозможи"
+
+# from: Gnumeric
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Стадтардно"
+
+# from: GTK 3
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Големина"
+
+# from: KDE Dolphin
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Преглед"
+
+# from: KDE KIO
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Мрежа"
+
+# from: GNOME Settings
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Корисничко име"
+
+# from: GNOME Settings
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Лозинка"
+
+# from: GNOME Settings
+msgctxt "preferencesProxyTypeSystem"
+msgid "System settings"
+msgstr "Системски поставувања"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Gnumeric
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Извор"
+
+# from: KDE KIO
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Врска"
+
+# from: KDE Dolphin
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Избор"
+
+# from: GNOME Settings
+msgctxt "con_connect"
+msgid "Connection"
+msgstr "Врска"
+
+# from: Gnumeric
+msgctxt "con_content"
+msgid "Content"
+msgstr "Содржина"
+
+# from: Firefox
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Фонтови"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Слики"
+
+# from: GNOME Settings
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "Интерфејс"
+
+# from: GNOME Settings
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Јазик"
+
+# from: GNOME Settings
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "Меморија"
+
+# from: GNOME Settings
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Безбедност"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Теми"
+
+# from: GTK 3
+msgctxt "con_general"
+msgid "General"
+msgstr "Општо"
+
+# from: GTK 3
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Напредно"
+
+# from: Firefox
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Преференции"
+
+# from: KDE KIO
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: Gnumeric
+msgctxt "Scripting"
+msgid "Scripting"
+msgstr "Скриптирање"
+
+# from: Gnumeric
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Разно"
+
+# from: Gnumeric
+msgctxt "Screen"
+msgid "Screen"
+msgstr "Екран"
+
+# from: LibreOffice
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Анимации"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "Ништо"
+
+# from: GNOME Settings
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Резолуција"
+
+# from: Gnumeric
+msgctxt "Default"
+msgid "Default"
+msgstr "Стадтардно"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Големина на фонтот"
+
+# from: GNOME Settings
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Минимум"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "точки"
+
+# from: GTK 3
+msgctxt "Size"
+msgid "Size"
+msgstr "Големина"
+
+# from: LibreOffice
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Траење"
+
+# from: Firefox
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Преземања"
+
+# from: Firefox
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Овозможи"
+
+# from: KDE KIO
+msgctxt "Sticky"
+msgid "Sticky"
+msgstr "Лепливо"
+
+# from: LibreOffice
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Маргини"
+
+# from: KDE Frameworks
+msgctxt "Top"
+msgid "Top"
+msgstr "Горе"
+
+# from: KDE Frameworks
+msgctxt "Left"
+msgid "Left"
+msgstr "Лево"
+
+# from: KDE Frameworks
+msgctxt "Right"
+msgid "Right"
+msgstr "Десно"
+
+# from: KDE Frameworks
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Долу"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: GNOME Settings
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Размер"
+
+# from: Firefox
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Изглед"

@@ -1,0 +1,76 @@
+# geany in be: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: be\n"
+
+# from: GNOME Settings
+#: data/geany.glade:1622
+msgid "Appearance"
+msgstr "Выгляд"
+
+# from: GTK 3
+#: data/geany.glade:3231 data/geany.glade:8987
+msgid "_Width:"
+msgstr "Шырыня:"
+
+# from: GTK 3
+#: data/geany.glade:8752
+msgid "_Name:"
+msgstr "Назва:"
+
+# from: Xfce thunar
+#: data/geany.glade:8768
+msgid "_Description:"
+msgstr "Апісанне:"
+
+# from: GLib
+#: src/libmain.c:128 src/libmain.c:142
+msgid "FILE"
+msgstr "ФАЙЛ"
+
+# from: GTK 3
+#: src/notebook.c:479
+msgid "Open in New _Window"
+msgstr "Адкрыць у новым акне"
+
+# from: KDE Dolphin
+#: src/tagmanager/tm_parser.c:628
+msgid "Title"
+msgstr "Назва"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:837
+msgid "Instances"
+msgstr "Экзэмпляры"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:843
+msgid "Signals"
+msgstr "Сігналы"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:912
+msgid "Copies"
+msgstr "Копіі"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:1064
+msgid "Fields"
+msgstr "Палі"
+
+# from: Thunderbird
+#: src/tagmanager/tm_parser.c:1177
+msgid "Tasks"
+msgstr "Задачы"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:1319
+msgid "Resources"
+msgstr "Крыніцы"
+
+# from: GNOME Settings
+#: src/tagmanager/tm_parser.c:1324
+msgid "Outputs"
+msgstr "Выхады"

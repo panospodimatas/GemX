@@ -1,0 +1,1304 @@
+# geany in no: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: no\n"
+
+# from: LibreOffice
+#: data/geany.glade:147
+msgid "_Hide Toolbar"
+msgstr "Skjul Verktøylinje"
+
+# from: GTK 3
+#: data/geany.glade:305 data/geany.glade:6720
+msgid "_Edit"
+msgstr "Rediger"
+
+# from: Gnumeric
+#: data/geany.glade:313 data/geany.glade:6935
+msgid "_Format"
+msgstr "Format"
+
+# from: GTK 3
+#: data/geany.glade:319
+msgid "I_nsert"
+msgstr "Sett inn"
+
+# from: LibreOffice
+#: data/geany.glade:357 data/geany.glade:7373
+msgid "_More"
+msgstr "Mer"
+
+# from: GTK 3
+#: data/geany.glade:470 data/geany.glade:7237
+msgid "_Search"
+msgstr "Søk"
+
+# from: GTK 3
+#: data/geany.glade:727 src/filetypes.c:144 src/filetypes.c:1560
+msgid "None"
+msgstr "Ingen"
+
+# from: Gnumeric
+#: data/geany.glade:730
+msgid "Basic"
+msgstr "Grunnleggende"
+
+# from: GTK 3
+#: data/geany.glade:747 data/geany.glade:1701 data/geany.glade:2109
+msgid "Left"
+msgstr "Venstre"
+
+# from: GTK 3
+#: data/geany.glade:750 data/geany.glade:1717 data/geany.glade:1802
+#: data/geany.glade:2126
+msgid "Right"
+msgstr "Høyre"
+
+# from: GTK 3
+#: data/geany.glade:753
+msgid "Top"
+msgstr "Topp"
+
+# from: GTK 3
+#: data/geany.glade:756 data/geany.glade:1787
+msgid "Bottom"
+msgstr "Bunn"
+
+# from: GTK 3
+#: data/geany.glade:762 src/keybindings.c:527
+msgid "Preferences"
+msgstr "Brukervalg"
+
+# from: Xfce xfce4-session
+#: data/geany.glade:1013
+msgid "<b>Shutdown</b>"
+msgstr "<b>Skru av</b>"
+
+# from: Firefox
+#: data/geany.glade:1224
+msgid "Startup"
+msgstr "Startside"
+
+# from: GTK 3
+#: data/geany.glade:1506
+msgid "Miscellaneous"
+msgstr "Forskjellig"
+
+# from: GTK 3
+#: data/geany.glade:1519 src/prefs.c:1699
+msgid "General"
+msgstr "Generelt"
+
+# from: GTK 3
+#: data/geany.glade:1607 src/stash.c:1223
+msgid "Name"
+msgstr "Navn"
+
+# from: GNOME Settings
+#: data/geany.glade:1622
+msgid "Appearance"
+msgstr "Utseende"
+
+# from: Firefox
+#: data/geany.glade:1667
+msgid "Show sidebar"
+msgstr "Vis sidestolpe"
+
+# from: LibreOffice
+#: data/geany.glade:1691 data/geany.glade:1777
+msgid "Position:"
+msgstr "Posisjon:"
+
+# from: LibreOffice
+#: data/geany.glade:2633
+msgid "_Text only"
+msgstr "Bare tekst"
+
+# from: LibreOffice
+#: data/geany.glade:2803 src/prefs.c:1703
+msgid "Toolbar"
+msgstr "Verktøylinje"
+
+# from: GTK 3
+#: data/geany.glade:3078 data/geany.glade:9377 plugins/saveactions.c:1484
+msgid "Disabled"
+msgstr "Slått av"
+
+# from: GTK 3
+#: data/geany.glade:3112
+msgid "Always"
+msgstr "Alltid"
+
+# from: Gnumeric
+#: data/geany.glade:3152
+msgid "Features"
+msgstr "Funksjonalitet"
+
+# from: GTK 3
+#: data/geany.glade:3231 data/geany.glade:8987
+msgid "_Width:"
+msgstr "Bredde:"
+
+# from: LibreOffice
+#: data/geany.glade:3357 data/geany.glade:7711 data/geany.glade:9117
+msgid "_Tabs"
+msgstr "Faner"
+
+# from: GTK 3
+#: data/geany.glade:3398 data/geany.glade:4167 data/geany.glade:9139
+#: data/geany.glade:9714
+msgid "Type:"
+msgstr "Type:"
+
+# from: GTK 3
+#: data/geany.glade:4137 data/geany.glade:9364
+msgid "Column:"
+msgstr "Kolonne:"
+
+# from: Gnumeric
+#: data/geany.glade:4152
+msgid "Color:"
+msgstr "Farge:"
+
+# from: Gnumeric
+#: data/geany.glade:4223
+msgid "Line"
+msgstr "Linje"
+
+# from: Gnumeric
+#: data/geany.glade:4239
+msgid "Background"
+msgstr "Bakgrunn"
+
+# from: GTK 3
+#: data/geany.glade:4266
+msgid "Enabled"
+msgstr "Slått av"
+
+# from: GTK 3
+#: data/geany.glade:4370
+msgid "Display"
+msgstr "Skjerm"
+
+# from: LibreOffice
+#: data/geany.glade:4386 data/geany.glade:9477 src/keybindings.c:311
+#: src/prefs.c:1705
+msgid "Editor"
+msgstr "Editor"
+
+# from: GTK 3
+#: data/geany.glade:4859 data/geany.glade:9593 src/prefs.c:1707
+#: src/tagmanager/tm_parser.c:485 plugins/filebrowser.c:1163
+msgid "Files"
+msgstr "Filer"
+
+# from: GTK 3
+#: data/geany.glade:5182 src/keybindings.c:323 src/prefs.c:1709
+msgid "Tools"
+msgstr "Verktøy"
+
+# from: Gnumeric
+#: data/geany.glade:5329
+msgid "Company:"
+msgstr "Firma:"
+
+# from: LibreOffice
+#: data/geany.glade:5403
+msgid "Date:"
+msgstr "Dato: "
+
+# from: Xfce thunar
+#: data/geany.glade:5512 src/prefs.c:1711
+msgid "Templates"
+msgstr "Maler"
+
+# from: GNOME Settings
+#: data/geany.glade:5593
+msgid "C_hange"
+msgstr "Endre"
+
+# from: Gnumeric
+#: data/geany.glade:5672
+msgid "Command:"
+msgstr "Kommando:"
+
+# from: GTK 3
+#: data/geany.glade:5934 src/prefs.c:1715
+msgid "Printing"
+msgstr "Skriver ut"
+
+# from: Xfce xfce4-panel
+#: data/geany.glade:5969
+msgid "Font:"
+msgstr "Skrift:"
+
+# from: Xfce thunar
+#: data/geany.glade:6307 src/prefs.c:1719 src/vte.c:377
+msgid "Terminal"
+msgstr "Terminal"
+
+# from: GTK 3
+#: data/geany.glade:6485
+msgid "_File"
+msgstr "Fil"
+
+# from: LibreOffice
+#: data/geany.glade:6519 data/geany.glade:8090
+msgid "_Open..."
+msgstr "Åpne..."
+
+# from: GNOME libadwaita
+#: data/geany.glade:6563
+msgid "Save _As..."
+msgstr "Lagre som…"
+
+# from: Xfce thunar
+#: data/geany.glade:6585 src/callbacks.c:352 src/document.c:1603
+#: src/document.c:3580 src/sidebar.c:1322
+msgid "_Reload"
+msgstr "Oppdater"
+
+# from: GTK 3
+#: data/geany.glade:6642
+msgid "Page Set_up"
+msgstr "Sideoppsett"
+
+# from: LibreOffice
+#: data/geany.glade:6649
+msgid "_Print..."
+msgstr "Skriv ut …"
+
+# from: Xfce xfce4-panel
+#: data/geany.glade:6687 src/notebook.c:510
+msgid "C_lose All"
+msgstr "Lukk alle"
+
+# from: GTK 3
+#: data/geany.glade:7008
+msgid "_Increase Indent"
+msgstr "Rykk inn mer"
+
+# from: GTK 3
+#: data/geany.glade:7019
+msgid "_Decrease Indent"
+msgstr "Rykk inn mindre"
+
+# from: GTK 3
+#: data/geany.glade:7209
+msgid "Preference_s"
+msgstr "Brukervalg"
+
+# from: LibreOffice
+#: data/geany.glade:7258
+msgid "Find _Next"
+msgstr "Finn neste"
+
+# from: LibreOffice
+#: data/geany.glade:7267
+msgid "Find _Previous"
+msgstr "Finn forrige"
+
+# from: Gnumeric
+#: data/geany.glade:7471
+msgid "_View"
+msgstr "Vis"
+
+# from: GTK 3
+#: data/geany.glade:7561
+msgid "Full_screen"
+msgstr "Fullskjerm"
+
+# from: LibreOffice
+#: data/geany.glade:7589
+msgid "Show _Toolbar"
+msgstr "Vis Verktøylinje"
+
+# from: GTK 3
+#: data/geany.glade:7649
+msgid "_Document"
+msgstr "Dokument"
+
+# from: Gnumeric
+#: data/geany.glade:7769
+msgid "_1"
+msgstr "1"
+
+# from: Gnumeric
+#: data/geany.glade:7778
+msgid "_2"
+msgstr "2"
+
+# from: Gnumeric
+#: data/geany.glade:7788
+msgid "_3"
+msgstr "3"
+
+# from: Gnumeric
+#: data/geany.glade:7798
+msgid "_4"
+msgstr "4"
+
+# from: Gnumeric
+#: data/geany.glade:7819
+msgid "_6"
+msgstr "6"
+
+# from: Gnumeric
+#: data/geany.glade:7839
+msgid "_8"
+msgstr "8"
+
+# from: LibreOffice
+#: data/geany.glade:8060
+msgid "_Project"
+msgstr "Prosjekt"
+
+# from: Gnumeric
+#: data/geany.glade:8068
+msgid "_New..."
+msgstr "Ny …"
+
+# from: GTK 3
+#: data/geany.glade:8109
+msgid "_Close"
+msgstr "Lukk"
+
+# from: GTK 3
+#: data/geany.glade:8166
+msgid "_Tools"
+msgstr "Verktøy"
+
+# from: GTK 3
+#: data/geany.glade:8235 data/geany.glade:8242
+msgid "_Help"
+msgstr "Hjelp"
+
+# from: GNOME Settings
+#: data/geany.glade:8255
+msgid "Keyboard _Shortcuts"
+msgstr "Tastatursnarveier"
+
+# from: GTK 3
+#: data/geany.glade:8279
+msgid "_Website"
+msgstr "Nettsted"
+
+# from: GTK 3
+#: data/geany.glade:8417 src/sidebar.c:115 src/tagmanager/tm_parser.c:1473
+msgid "Symbols"
+msgstr "Symboler"
+
+# from: LibreOffice
+#: data/geany.glade:8475
+msgid "Documents"
+msgstr "Dokumenter"
+
+# from: GTK 3
+#: data/geany.glade:8534
+msgid "Status"
+msgstr "Status"
+
+# from: GTK 3
+#: data/geany.glade:8752
+msgid "_Name:"
+msgstr "Navn:"
+
+# from: Gnumeric
+#: data/geany.glade:8768
+msgid "_Description:"
+msgstr "Beskrivelse:"
+
+# from: LibreOffice
+#: data/geany.glade:8940 src/keybindings.c:321
+msgid "Project"
+msgstr "Prosjekt"
+
+# from: Xfce xfce4-settings
+#: data/geany.glade:9352
+msgid "Display:"
+msgstr "Skjerm:"
+
+# from: GTK 3
+#: data/geany.glade:9393
+msgid "Custom"
+msgstr "Egendefinert"
+
+# from: GTK 3
+#: data/geany.glade:9739
+msgid "Size:"
+msgstr "Størrelse:"
+
+# from: Xfce thunar
+#: data/geany.glade:9755
+msgid "Location:"
+msgstr "Plassering:"
+
+# from: Gnumeric
+#: data/geany.glade:9787
+msgid "Encoding:"
+msgstr "Koding:"
+
+# from: Xfce thunar
+#: data/geany.glade:9803
+msgid "Modified:"
+msgstr "Endret:"
+
+# from: Xfce thunar
+#: data/geany.glade:9835
+msgid "Accessed:"
+msgstr "Aksessert:"
+
+# from: Xfce thunar
+#: data/geany.glade:10034
+msgid "Owner:"
+msgstr "Eier:"
+
+# from: Xfce thunar
+#: data/geany.glade:10046
+msgid "Group:"
+msgstr "Gruppe:"
+
+# from: LibreOffice
+#: src/about.c:286
+msgid "Info"
+msgstr "Info"
+
+# from: Xfce libxfce4ui
+#: src/about.c:358
+msgid "Translators"
+msgstr "Oversettere"
+
+# from: GTK 3
+#: src/about.c:435
+msgid "Credits"
+msgstr "Bidragsytere"
+
+# from: GTK 3
+#: src/about.c:452
+msgid "License"
+msgstr "Lisens"
+
+# from: GTK 3
+#: src/build.c:1784 src/tools.c:394 src/tagmanager/tm_parser.c:261
+msgid "Label"
+msgstr "Etikett"
+
+# from: GNOME Settings
+#: src/build.c:1785 src/tools.c:379 src/tagmanager/tm_parser.c:253
+msgid "Command"
+msgstr "Kommando"
+
+# from: GTK 3
+#: src/build.c:1787
+msgid "Reset"
+msgstr "Nullstill"
+
+# from: GTK 3
+#: src/build.c:2404 src/build.c:2434 src/build.c:2636
+msgid "_Execute"
+msgstr "Kjør"
+
+# from: GNOME Settings
+#: src/dialogs.c:254 src/filetypes.c:477 src/tagmanager/tm_parser.c:97
+#: src/tagmanager/tm_parser.c:129 src/tagmanager/tm_parser.c:167
+#: src/tagmanager/tm_parser.c:290 src/tagmanager/tm_parser.c:768
+#: src/tagmanager/tm_parser.c:891 src/tagmanager/tm_parser.c:1143
+#: src/tagmanager/tm_parser.c:1180
+msgid "Other"
+msgstr "Andre"
+
+# from: GNOME libadwaita
+#: src/dialogs.c:340
+msgid "_More Options"
+msgstr "Flere valg"
+
+# from: GLib
+#: src/dialogs.c:347
+msgid "Show _hidden files"
+msgstr "Vis skjulte filer"
+
+# from: LibreOffice
+#: src/dialogs.c:411 src/dialogs.c:415
+msgid "Open File"
+msgstr "Åpne fil"
+
+# from: Gnumeric
+#: src/dialogs.c:419
+msgctxt "Open dialog action"
+msgid "_View"
+msgstr "Vis"
+
+# from: Firefox
+#: src/dialogs.c:626 src/dialogs.c:630
+msgid "Save File"
+msgstr "Lagre filen"
+
+# from: GTK 3
+#: src/dialogs.c:639
+msgid "R_ename"
+msgstr "Endre navn"
+
+# from: GTK 3
+#: src/dialogs.c:752
+msgid "Error"
+msgstr "Feil"
+
+# from: GTK 3
+#: src/dialogs.c:755 src/dialogs.c:819 src/dialogs.c:1342 src/search.c:1206
+#: plugins/saveactions.c:503
+msgid "Question"
+msgstr "Spørsmål"
+
+# from: GTK 3
+#: src/dialogs.c:758
+msgid "Warning"
+msgstr "Advarsel"
+
+# from: GTK 3
+#: src/dialogs.c:761
+msgid "Information"
+msgstr "Informasjon"
+
+# from: GTK 3
+#: src/dialogs.c:1223 src/dialogs.c:1224 src/dialogs.c:1225 src/dialogs.c:1231
+#: src/dialogs.c:1232 src/dialogs.c:1233 src/symbols.c:2044 src/symbols.c:2060
+#: src/ui_utils.c:288
+msgid "unknown"
+msgstr "ukjent"
+
+# from: LibreOffice
+#: src/document.c:1188
+msgid "Tabs"
+msgstr "Faner"
+
+# from: Xfce thunar
+#: src/document.c:2000 src/document.c:3581
+msgid "_Overwrite"
+msgstr "Overskriv"
+
+# from: GTK 3
+#: src/encodings.c:84 src/encodings.c:85
+msgid "Greek"
+msgstr "Gresk"
+
+# from: LibreOffice
+#: src/encodings.c:88 src/encodings.c:89 src/encodings.c:90 src/encodings.c:91
+msgid "Western"
+msgstr "Vestlig"
+
+# from: GTK 3
+#: src/encodings.c:99 src/encodings.c:100 src/encodings.c:102
+#: src/encodings.c:103 src/encodings.c:104
+msgid "Cyrillic"
+msgstr "Kyrillisk"
+
+# from: Debian Installer
+#: src/encodings.c:107
+msgid "Romanian"
+msgstr "Rumensk"
+
+# from: GTK 3
+#: src/encodings.c:109 src/encodings.c:110 src/encodings.c:111
+msgid "Arabic"
+msgstr "Arabisk"
+
+# from: GTK 3
+#: src/encodings.c:112 src/encodings.c:114 src/encodings.c:115
+msgid "Hebrew"
+msgstr "Hebraisk"
+
+# from: GTK 3
+#: src/encodings.c:118
+msgid "Armenian"
+msgstr "Armensk"
+
+# from: GTK 3
+#: src/encodings.c:119
+msgid "Georgian"
+msgstr "Georgisk"
+
+# from: GTK 3
+#: src/encodings.c:120
+msgid "Thai"
+msgstr "Thai"
+
+# from: LibreOffice
+#: src/encodings.c:121 src/encodings.c:122 src/encodings.c:123
+msgid "Turkish"
+msgstr "Tyrkisk"
+
+# from: LibreOffice
+#: src/encodings.c:124 src/encodings.c:125 src/encodings.c:126
+msgid "Vietnamese"
+msgstr "Vietnamesisk"
+
+# from: LibreOffice
+#: src/encodings.c:128 src/encodings.c:129 src/encodings.c:130
+#: src/encodings.c:131 src/encodings.c:132 src/encodings.c:133
+#: src/encodings.c:134 src/encodings.c:135 src/encodings.c:571
+msgid "Unicode"
+msgstr "Unicode"
+
+# from: LibreOffice
+#: src/encodings.c:145 src/encodings.c:146 src/encodings.c:147
+#: src/encodings.c:148
+msgid "Japanese"
+msgstr "Japansk"
+
+# from: Debian Installer
+#: src/encodings.c:149 src/encodings.c:150 src/encodings.c:151
+#: src/encodings.c:152
+msgid "Korean"
+msgstr "Koreansk"
+
+# from: LibreOffice
+#: src/encodings.c:454
+msgid "_Unicode"
+msgstr "Unicode"
+
+# from: GNOME Settings
+#: src/filetypes.c:1281 src/project.c:372
+msgid "All files"
+msgstr "Alle filer"
+
+# from: GTK 3
+#: src/highlighting.c:1323
+msgid "Default"
+msgstr "Forvalg"
+
+# from: GTK 3
+#: src/keybindings.c:310 src/tagmanager/tm_parser.c:906
+msgid "File"
+msgstr "Fil"
+
+# from: Firefox
+#: src/keybindings.c:312
+msgid "Clipboard"
+msgstr "Utklippstavle"
+
+# from: GTK 3
+#: src/keybindings.c:313
+msgid "Select"
+msgstr "Velg"
+
+# from: Gnumeric
+#: src/keybindings.c:314
+msgid "Format"
+msgstr "Format"
+
+# from: GTK 3
+#: src/keybindings.c:315
+msgid "Insert"
+msgstr "Sett inn"
+
+# from: Gnumeric
+#: src/keybindings.c:316
+msgid "Settings"
+msgstr "Innstillinger"
+
+# from: GTK 3
+#: src/keybindings.c:317
+msgid "Search"
+msgstr "Søk"
+
+# from: Gnumeric
+#: src/keybindings.c:319
+msgid "View"
+msgstr "Vis"
+
+# from: GTK 3
+#: src/keybindings.c:320 src/tagmanager/tm_parser.c:943
+msgid "Document"
+msgstr "Dokument"
+
+# from: GTK 3
+#: src/keybindings.c:324 src/keybindings.c:722
+msgid "Help"
+msgstr "Hjelp"
+
+# from: Xfce xfwm4
+#: src/keybindings.c:325
+msgid "Focus"
+msgstr "Fokus"
+
+# from: GTK 3
+#: src/keybindings.c:335 src/keybindings.c:369
+msgid "New"
+msgstr "Ny"
+
+# from: GTK 3
+#: src/keybindings.c:337 src/keybindings.c:373
+msgid "Open"
+msgstr "Åpne"
+
+# from: GTK 3
+#: src/keybindings.c:342
+msgid "Save"
+msgstr "Lagre"
+
+# from: Gnumeric
+#: src/keybindings.c:344 src/toolbar.c:58
+msgid "Save as"
+msgstr "Lagre som"
+
+# from: GTK 3
+#: src/keybindings.c:349 src/tagmanager/tm_parser.c:190
+#: src/tagmanager/tm_parser.c:541 src/tagmanager/tm_parser.c:661
+#: src/tagmanager/tm_parser.c:765
+msgid "Properties"
+msgstr "Egenskaper"
+
+# from: GTK 3
+#: src/keybindings.c:351
+msgid "Print"
+msgstr "Skriv ut"
+
+# from: GTK 3
+#: src/keybindings.c:353 src/keybindings.c:378
+msgid "Close"
+msgstr "Lukk"
+
+# from: GTK 3
+#: src/keybindings.c:364
+msgid "Quit"
+msgstr "Avslutt"
+
+# from: GTK 3
+#: src/keybindings.c:383
+msgid "Undo"
+msgstr "Angre"
+
+# from: GTK 3
+#: src/keybindings.c:385
+msgid "Redo"
+msgstr "Gjenopprett"
+
+# from: GTK 3
+#: src/keybindings.c:431
+msgid "Cut"
+msgstr "Klipp ut"
+
+# from: GTK 3
+#: src/keybindings.c:433
+msgid "Copy"
+msgstr "Kopier"
+
+# from: GTK 3
+#: src/keybindings.c:435
+msgid "Paste"
+msgstr "Lim inn"
+
+# from: GTK 3
+#: src/keybindings.c:446
+msgid "Select All"
+msgstr "Velg alt"
+
+# from: GTK 3
+#: src/keybindings.c:535 src/search.c:471
+msgid "Find"
+msgstr "Finn"
+
+# from: LibreOffice
+#: src/keybindings.c:537
+msgid "Find Next"
+msgstr "Finn neste"
+
+# from: LibreOffice
+#: src/keybindings.c:539
+msgid "Find Previous"
+msgstr "Finn forrige"
+
+# from: GTK 3
+#: src/keybindings.c:546 src/search.c:639
+msgid "Replace"
+msgstr "Erstatt"
+
+# from: GTK 3
+#: src/keybindings.c:608
+msgid "Fullscreen"
+msgstr "Fullskjerm"
+
+# from: GNOME libadwaita
+#: src/keybindings.c:613
+msgid "Toggle Sidebar"
+msgstr "Sidelinje"
+
+# from: GTK 3
+#: src/keybindings.c:615
+msgid "Zoom In"
+msgstr "Zoom inn"
+
+# from: GTK 3
+#: src/keybindings.c:617
+msgid "Zoom Out"
+msgstr "Zoom ut"
+
+# from: LibreOffice
+#: src/keybindings.c:710
+msgid "Run"
+msgstr "Kjør"
+
+# from: GNOME Settings
+#: src/keybindings.c:1000
+msgid "Keyboard Shortcuts"
+msgstr "Tastatursnarveier"
+
+# from: Gnumeric
+#: src/libmain.c:122
+msgid "DIR"
+msgstr "KAT"
+
+# from: GLib
+#: src/libmain.c:128 src/libmain.c:142
+msgid "FILE"
+msgstr "FIL"
+
+# from: GTK 3
+#: src/log.c:187
+msgid "Cl_ear"
+msgstr "Tøm"
+
+# from: GTK 3
+#: src/msgwindow.c:658
+msgid "C_opy"
+msgstr "Kopier"
+
+# from: GTK 3
+#: src/notebook.c:479
+msgid "Open in New _Window"
+msgstr "Åpne i nytt vindu"
+
+# from: Gnumeric
+#: src/plugins.c:1219
+msgid "_Plugin Manager"
+msgstr "Tilleggshåndterer"
+
+# from: Gnumeric
+#: src/plugins.c:1729
+msgid "Active"
+msgstr "Aktiv"
+
+# from: Firefox
+#: src/plugins.c:1854
+msgid "Plugins"
+msgstr "Programtillegg"
+
+# from: GTK 3
+#: src/prefs.c:290
+msgid "Action"
+msgstr "Handling"
+
+# from: GNOME Settings
+#: src/prefs.c:295
+msgid "Shortcut"
+msgstr "Snarvei"
+
+# from: GNOME Shell
+#: src/prefs.c:1582
+msgid "_Allow"
+msgstr "Tillat"
+
+# from: GTK 3
+#: src/project.c:181
+msgid "C_reate"
+msgstr "Lag"
+
+# from: GTK 3
+#: src/project.c:192 plugins/classbuilder.c:465 plugins/classbuilder.c:475
+msgid "Name:"
+msgstr "Navn:"
+
+# from: GTK 3
+#: src/project.c:799 src/search.c:656
+msgid "_Replace"
+msgstr "Erstatt"
+
+# from: LibreOffice
+#: src/search.c:347
+msgid "Search _backwards"
+msgstr "Søk bakover"
+
+# from: Xfce thunar
+#: src/search.c:353 src/search.c:1007
+msgid "C_ase sensitive"
+msgstr "Skill mellom store/små bokstaver"
+
+# from: GTK 3
+#: src/search.c:484
+msgid "_Previous"
+msgstr "Forrige"
+
+# from: GTK 3
+#: src/search.c:490
+msgid "_Next"
+msgstr "Neste"
+
+# from: Gnumeric
+#: src/search.c:495 src/search.c:669 src/search.c:914
+msgid "_Search for:"
+msgstr "Søk etter:"
+
+# from: LibreOffice
+#: src/search.c:523
+msgid "_Find All"
+msgstr "Søk etter alle"
+
+# from: LibreOffice
+#: src/search.c:539
+msgid "_Mark"
+msgstr "Marker"
+
+# from: LibreOffice
+#: src/search.c:672
+msgid "Replace wit_h:"
+msgstr "Erstatt med:"
+
+# from: Xfce thunar
+#: src/search.c:721
+msgid "Re_place All"
+msgstr "Erstatt alle:"
+
+# from: Gnumeric
+#: src/search.c:863
+msgid "all"
+msgstr "alle"
+
+# from: Gnumeric
+#: src/search.c:977
+msgid "E_ncoding:"
+msgstr "Koding:"
+
+# from: LibreOffice
+#: src/search.c:1818
+msgid "Searching..."
+msgstr "Søker..."
+
+# from: GLib
+#. Translators: this is from glib
+#: src/spawn.c:128
+msgid "Text was empty (or contained only whitespace)"
+msgstr "Teksten var tom (eller inneholdt kun blanke tegn)"
+
+# from: GTK 3
+#: src/stash.c:1230
+msgid "Value"
+msgstr "Verdi"
+
+# from: Firefox
+#: src/symbols.c:2232
+msgid "Sort by _Name"
+msgstr "Sorter etter navn"
+
+# from: Gnumeric
+#: src/toolbar.c:61
+msgid "Close the current file"
+msgstr "Lukk aktiv fil"
+
+# from: Xfce xfce4-panel
+#: src/toolbar.c:584
+msgid "Separator"
+msgstr "Skille"
+
+# from: GTK 3
+#: src/tools.c:376
+msgid "ID"
+msgstr "ID"
+
+# from: Gnumeric
+#: src/tools.c:716
+msgid "Range:"
+msgstr "Område:"
+
+# from: Gnumeric
+#: src/ui_utils.c:264
+msgid "TAB"
+msgstr "FANE"
+
+# from: Xfce xfce4-panel
+#: src/ui_utils.c:2217
+msgid "Close All"
+msgstr "Lukk alle"
+
+# from: Gnumeric
+#: src/utils.c:367
+msgid "Unix (LF)"
+msgstr "Unix (LF)"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:87 src/tagmanager/tm_parser.c:182
+#: src/tagmanager/tm_parser.c:422 src/tagmanager/tm_parser.c:591
+#: src/tagmanager/tm_parser.c:654 src/tagmanager/tm_parser.c:1101
+#: src/tagmanager/tm_parser.c:1136
+msgid "Namespaces"
+msgstr "Navnerom"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:89 src/tagmanager/tm_parser.c:124
+#: src/tagmanager/tm_parser.c:183 src/tagmanager/tm_parser.c:469
+#: src/tagmanager/tm_parser.c:609 src/tagmanager/tm_parser.c:655
+#: src/tagmanager/tm_parser.c:708 src/tagmanager/tm_parser.c:762
+#: src/tagmanager/tm_parser.c:846 src/tagmanager/tm_parser.c:1009
+#: src/tagmanager/tm_parser.c:1138
+msgid "Interfaces"
+msgstr "Grensesnitt"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:90 src/tagmanager/tm_parser.c:148
+#: src/tagmanager/tm_parser.c:164 src/tagmanager/tm_parser.c:185
+#: src/tagmanager/tm_parser.c:230 src/tagmanager/tm_parser.c:345
+#: src/tagmanager/tm_parser.c:380 src/tagmanager/tm_parser.c:448
+#: src/tagmanager/tm_parser.c:470 src/tagmanager/tm_parser.c:523
+#: src/tagmanager/tm_parser.c:540 src/tagmanager/tm_parser.c:557
+#: src/tagmanager/tm_parser.c:592 src/tagmanager/tm_parser.c:657
+#: src/tagmanager/tm_parser.c:724 src/tagmanager/tm_parser.c:764
+#: src/tagmanager/tm_parser.c:784 src/tagmanager/tm_parser.c:890
+#: src/tagmanager/tm_parser.c:983 src/tagmanager/tm_parser.c:1008
+#: src/tagmanager/tm_parser.c:1043 src/tagmanager/tm_parser.c:1063
+#: src/tagmanager/tm_parser.c:1102 src/tagmanager/tm_parser.c:1113
+#: src/tagmanager/tm_parser.c:1139 src/tagmanager/tm_parser.c:1176
+#: src/tagmanager/tm_parser.c:1200 src/tagmanager/tm_parser.c:1242
+#: src/tagmanager/tm_parser.c:1303
+msgid "Functions"
+msgstr "Funksjoner"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:94 src/tagmanager/tm_parser.c:140
+#: src/tagmanager/tm_parser.c:302 src/tagmanager/tm_parser.c:383
+#: src/tagmanager/tm_parser.c:840 src/tagmanager/tm_parser.c:986
+#: src/tagmanager/tm_parser.c:1065 src/tagmanager/tm_parser.c:1114
+msgid "Macros"
+msgstr "Makroer"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:95 src/tagmanager/tm_parser.c:187
+#: src/tagmanager/tm_parser.c:231 src/tagmanager/tm_parser.c:351
+#: src/tagmanager/tm_parser.c:474 src/tagmanager/tm_parser.c:543
+#: src/tagmanager/tm_parser.c:593 src/tagmanager/tm_parser.c:613
+#: src/tagmanager/tm_parser.c:659 src/tagmanager/tm_parser.c:710
+#: src/tagmanager/tm_parser.c:766 src/tagmanager/tm_parser.c:785
+#: src/tagmanager/tm_parser.c:985 src/tagmanager/tm_parser.c:1013
+#: src/tagmanager/tm_parser.c:1045 src/tagmanager/tm_parser.c:1092
+#: src/tagmanager/tm_parser.c:1115 src/tagmanager/tm_parser.c:1141
+#: src/tagmanager/tm_parser.c:1178 src/tagmanager/tm_parser.c:1189
+#: src/tagmanager/tm_parser.c:1202 src/tagmanager/tm_parser.c:1243
+#: src/tagmanager/tm_parser.c:1265 src/tagmanager/tm_parser.c:1283
+#: src/tagmanager/tm_parser.c:1304
+msgid "Variables"
+msgstr "Variabler"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:126 src/tagmanager/tm_parser.c:229
+#: src/tagmanager/tm_parser.c:413 src/tagmanager/tm_parser.c:424
+#: src/tagmanager/tm_parser.c:611 src/tagmanager/tm_parser.c:987
+#: src/tagmanager/tm_parser.c:1091 src/tagmanager/tm_parser.c:1221
+msgid "Methods"
+msgstr "Metoder"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:165 src/tagmanager/tm_parser.c:301
+#: src/tagmanager/tm_parser.c:596 src/tagmanager/tm_parser.c:1188
+msgid "Labels"
+msgstr "Etiketter"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:254
+msgid "Environment"
+msgstr "Miljø"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:288
+msgid "Strings"
+msgstr "Strenger"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:313
+msgid "Keys"
+msgstr "Taster"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:348
+msgid "Tables"
+msgstr "Tabeller"
+
+# from: Firefox
+#: src/tagmanager/tm_parser.c:350
+msgid "Views"
+msgstr "Visning"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:384 src/tagmanager/tm_parser.c:467
+#: src/tagmanager/tm_parser.c:554 src/tagmanager/tm_parser.c:706
+msgid "Module"
+msgstr "Modul"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:628
+msgid "Title"
+msgstr "Tittel"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:837
+msgid "Instances"
+msgstr "Instanser"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:843
+msgid "Signals"
+msgstr "Signaler"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:905
+msgid "Program"
+msgstr "Program"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:909
+msgid "Paragraph"
+msgstr "Avsnitt"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:910
+msgid "Group"
+msgstr "Grupper"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:911 src/tagmanager/tm_parser.c:1320
+msgid "Data"
+msgstr "Data"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:912
+msgid "Copies"
+msgstr "Kopier"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:960
+msgid "Steps"
+msgstr "Trinn"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:1064
+msgid "Fields"
+msgstr "Felt"
+
+# from: Thunderbird
+#: src/tagmanager/tm_parser.c:1177
+msgid "Tasks"
+msgstr "Oppgaver"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:1319
+msgid "Resources"
+msgstr "Ressurser"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:1322
+msgid "Variable"
+msgstr "Variabel"
+
+# from: GNOME Settings
+#: src/tagmanager/tm_parser.c:1324
+msgid "Outputs"
+msgstr "Utganger"
+
+# from: Gnumeric
+#: plugins/classbuilder.c:533
+msgid "Options"
+msgstr "Alternativer"
+
+# from: LibreOffice
+#: plugins/htmlchars.c:294
+msgid "Punctuation characters"
+msgstr "Tegnsettingstegn"
+
+# from: LibreOffice
+#: plugins/htmlchars.c:486
+msgid "Special Characters"
+msgstr "Spesialtegn"
+
+# from: GTK 3
+#: plugins/htmlchars.c:488
+msgid "_Insert"
+msgstr "Sett inn"
+
+# from: LibreOffice
+#: plugins/htmlchars.c:511
+msgid "Character"
+msgstr "Tegn"
+
+# from: Gnumeric
+#: plugins/export.c:36
+msgid "Export"
+msgstr "Eksporter"
+
+# from: Gnumeric
+#: plugins/export.c:746
+msgid "_Export"
+msgstr "Eksporter"
+
+# from: Xfce thunar
+#: plugins/filebrowser.c:49
+msgid "File Browser"
+msgstr "Filbehandler"
+
+# from: GTK 3
+#: plugins/filebrowser.c:684
+msgid "Show _Hidden Files"
+msgstr "Vis skjulte filer"
+
+# from: GTK 3
+#: plugins/filebrowser.c:914
+msgid "Up"
+msgstr "Opp"
+
+# from: GTK 3
+#: plugins/filebrowser.c:919
+msgid "Refresh"
+msgstr "Oppdater"
+
+# from: GTK 3
+#: plugins/filebrowser.c:924
+msgid "Home"
+msgstr "Hjem"
+
+# from: Xfce xfce4-settings
+#: plugins/filebrowser.c:943
+msgid "Filter:"
+msgstr "Filter:"
+
+# from: GLib
+#: plugins/filebrowser.c:1279
+msgid "Show hidden files"
+msgstr "Vis skjulte filer"
+
+# from: Gnumeric
+#: plugins/saveactions.c:1077 plugins/saveactions.c:1081
+msgid "Select Directory"
+msgstr "Velg katalog"
+
+# from: Gnumeric
+#: plugins/saveactions.c:1343
+msgid "Auto Save"
+msgstr "Autolagre"
+
+# from: GNOME Settings
+#: plugins/saveactions.c:1351 plugins/saveactions.c:1411
+msgid "_Enable"
+msgstr "Slå på"
+
+# from: GNOME Settings
+#: plugins/saveactions.c:1367
+msgid "seconds"
+msgstr "sekunder"
+
+# from: Gnumeric
+#: plugins/splitwindow.c:416
+msgid "_Top and Bottom"
+msgstr "Topp og bunn"
+
+# from: Gnumeric
+#: plugins/splitwindow.c:434
+msgid "Top and Bottom"
+msgstr "Topp og bunn"

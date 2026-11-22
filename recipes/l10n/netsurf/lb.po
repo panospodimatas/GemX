@@ -1,0 +1,676 @@
+# netsurf in lb: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lb\n"
+
+# from: LibreOffice
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Jo"
+
+# from: LibreOffice
+msgctxt "No"
+msgid "No"
+msgstr "Nee"
+
+# from: LibreOffice
+msgctxt "OK"
+msgid "OK"
+msgstr "OK"
+
+# from: Firefox
+msgctxt "Bytes"
+msgid " B"
+msgstr "B"
+
+# from: LibreOffice
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: LibreOffice
+msgctxt "GBytes"
+msgid " GB"
+msgstr "GB"
+
+# from: KDE Frameworks
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Zerécksetzen"
+
+# from: Geany
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Auswielen"
+
+# from: LibreOffice
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Onbekannt"
+
+# from: LibreOffice
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "OK"
+
+# from: LibreOffice
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "OK"
+
+# from: LibreOffice
+msgctxt "FileName"
+msgid "Name"
+msgstr "Numm"
+
+# from: LibreOffice
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Gréisst"
+
+# from: LibreOffice
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Datum"
+
+# from: LibreOffice
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Zäit"
+
+# from: LibreOffice
+msgctxt "FileType"
+msgid "Type"
+msgstr "Typ"
+
+# from: Geany
+msgctxt "Next"
+msgid "Next"
+msgstr "Nächsten"
+
+# from: Geany
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Vireg"
+
+# from: Firefox
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "All weisen"
+
+# from: Ubuntu Ubiquity
+msgctxt "Password"
+msgid "Password"
+msgstr "Passwuert"
+
+# from: LibreOffice
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Ofbriechen"
+
+# from: KDE Frameworks
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Zeréck"
+
+# from: LibreOffice
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Onbekannt"
+
+# from: KDE Frameworks
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Läschen"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Titel"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Numm"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Versioun"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Typ"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Dossier"
+
+# from: Geany
+msgctxt "Info"
+msgid "Info"
+msgstr "Info"
+
+# from: Geany
+msgctxt "Open"
+msgid "Open"
+msgstr "Opmaachen"
+
+# from: KDE Frameworks
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Ophalen"
+
+# from: LibreOffice
+msgctxt "Page"
+msgid "Page"
+msgstr "Säit"
+
+# from: Geany
+msgctxt "View"
+msgid "Display"
+msgstr "Uweisen"
+
+# from: Geany
+msgctxt "Help"
+msgid "Help"
+msgstr "Hëllef"
+
+# from: Geany
+msgctxt "Export"
+msgid "Export"
+msgstr "Exportéiren"
+
+# from: LibreOffice
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Text"
+
+# from: Geany
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Info"
+
+# from: Geany
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Späicheren"
+
+# from: Geany
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Drécken"
+
+# from: Geany
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Nei lueden"
+
+# from: Geany
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Späicheren"
+
+# from: Geany
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Späicheren"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Biller"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Historique"
+
+# from: Firefox
+msgctxt "Window"
+msgid "Window"
+msgstr "Fënster"
+
+# from: Geany
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Credits"
+
+# from: Geany
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "Geschirleescht"
+
+# from: LibreOffice
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Auswiel"
+
+# from: Geany
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Beaarbeschten"
+
+# from: Geany
+msgctxt "New"
+msgid "New"
+msgstr "Nei"
+
+# from: LibreOffice
+msgctxt "All"
+msgid "All"
+msgstr "All"
+
+# from: Firefox
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Adressen"
+
+# from: LibreOffice
+msgctxt "Languages"
+msgid "Language"
+msgstr "Sprooch"
+
+# from: Geany
+msgctxt "Display"
+msgid "Display"
+msgstr "Uweisen"
+
+# from: Geany
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Späicheren als"
+
+# from: LibreOffice
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Printen..."
+
+# from: Geany
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Ausschneiden"
+
+# from: Geany
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Kopéieren"
+
+# from: Geany
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Afügen"
+
+# from: LibreOffice
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Normal"
+
+# from: Geany
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Astellungen"
+
+# from: Geany
+msgctxt "Close"
+msgid "Close"
+msgstr "Zoumaachen"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Ofbriechen"
+
+# from: Geany
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Feeler"
+
+# from: Geany
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "onbekannt"
+
+# from: Geany
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Fichier"
+
+# from: Geany
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Beaarbeschten"
+
+# from: Geany
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Usicht"
+
+# from: Geany
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Geschir"
+
+# from: Geany
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Hëllef"
+
+# from: Firefox
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Neien Tab"
+
+# from: Firefox
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Nei Fënster"
+
+# from: Geany
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Fichier opmaachen"
+
+# from: Firefox
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Fënster zoumaachen"
+
+# from: Geany
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Exportéiren"
+
+# from: LibreOffice
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Printen..."
+
+# from: KDE Frameworks
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Ophalen"
+
+# from: Geany
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Ausschneiden"
+
+# from: Geany
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Kopéieren"
+
+# from: Geany
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Afügen"
+
+# from: KDE Frameworks
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Läschen"
+
+# from: Geany
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Alles Auswielen"
+
+# from: Geany
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Astellungen"
+
+# from: Firefox
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Stopp"
+
+# from: Geany
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Nei lueden"
+
+# from: Geany
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "Vollbildschierm"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Quellcode vun der Säit"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Biller"
+
+# from: Geany
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Tabs"
+
+# from: KDE Frameworks
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Zeréck"
+
+# from: KDE Frameworks
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "No Vir"
+
+# from: Geany
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Perséinlechen Ordner"
+
+# from: Firefox
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Adress opmaachen…"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Link an enger neier Fënster opmaachen"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Op der Säit fannen"
+
+# from: Geany
+msgctxt "preferencesStartup"
+msgid "<b>Startup</b>"
+msgstr "<b>Starten</b>"
+
+# from: Geany
+msgctxt "preferencesSearch"
+msgid "<b>Search</b>"
+msgstr "<b>Sichen</b>"
+
+# from: Firefox
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Fënster"
+
+# from: Geany
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Editor"
+
+# from: Geany
+msgctxt "preferencesToolbar"
+msgid "<b>Toolbar</b>"
+msgstr "<b>Geschirleescht</b>"
+
+# from: LibreOffice
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Standard"
+
+# from: Geany
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Uewen"
+
+# from: Geany
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Lenks"
+
+# from: Geany
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Ënnen"
+
+# from: Geany
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Riets"
+
+# from: Geany
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Aschalten"
+
+# from: Geany
+msgctxt "preferencesFonts"
+msgid "<b>Fonts</b>"
+msgstr "<b>Schrëften</b>"
+
+# from: LibreOffice
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Standard"
+
+# from: LibreOffice
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Gréisst"
+
+# from: LibreOffice
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Iwwersiicht"
+
+# from: Ubuntu Ubiquity
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Passwuert"
+
+# from: LibreOffice
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Auswiel"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Biller"
+
+# from: LibreOffice
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Sprooch"
+
+# from: Firefox
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Sécherheet"
+
+# from: Geany
+msgctxt "con_general"
+msgid "General"
+msgstr "Allgemeng"
+
+# from: Geany
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Astellungen"
+
+# from: LibreOffice
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: Geany
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Verschiddenes"
+
+# from: Geany
+msgctxt "None"
+msgid "None"
+msgstr "Ouni"
+
+# from: LibreOffice
+msgctxt "Default"
+msgid "Default"
+msgstr "Standard"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Schrëftgréisst"
+
+# from: LibreOffice
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Minimum"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "pt"
+
+# from: LibreOffice
+msgctxt "Size"
+msgid "Size"
+msgstr "Gréisst"
+
+# from: Geany
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "Zwëschenspäicher"
+
+# from: Geany
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Aschalten"
+
+# from: Geany
+msgctxt "Top"
+msgid "Top"
+msgstr "Uewen"
+
+# from: Geany
+msgctxt "Left"
+msgid "Left"
+msgstr "Lenks"
+
+# from: Geany
+msgctxt "Right"
+msgid "Right"
+msgstr "Riets"
+
+# from: Geany
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Ënnen"
+
+# from: LibreOffice
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"

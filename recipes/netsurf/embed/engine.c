@@ -400,14 +400,13 @@ API int nsembed_init(const char *resources, const char *home)
 	if (getenv("NETSURF_LOG") != NULL)
 		nsoption_set_bool(suppress_curl_debug, false);	/* and curl's own words */
 	{
-		/* NetSurf's words in the language LANG names (de/Messages ..., the NetBSD edition's folders), else English */
+		/* NetSurf's words in the language LANG names (de/Messages ..., the NetBSD edition's folders; "hsb" of
+		 * "hsb_DE.UTF-8" too, GemX's languages of 2026-11-22), else English */
 		const char *lang = getenv("LANG");
-		char ll[3] = { 0, 0, 0 };
+		char ll[8] = { 0 };
 
-		if (lang != NULL && lang[0] && lang[1]) {
-			ll[0] = (char)(lang[0] | 0x20);
-			ll[1] = (char)(lang[1] | 0x20);
-		}
+		for (int k = 0; lang != NULL && k < 7 && lang[k] && lang[k] != '_' && lang[k] != '.' && lang[k] != '@'; k++)
+			ll[k] = (char)(lang[k] | 0x20);
 		snprintf(path, sizeof(path), "%s%s/Messages", ot_resources, ll);
 		if (!ll[0] || access(path, R_OK) != 0)
 			snprintf(path, sizeof(path), "%sMessages", ot_resources);

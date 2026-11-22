@@ -1,0 +1,216 @@
+# geany in eu: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: eu\n"
+
+# from: Gnumeric
+#: data/geany.glade:730
+msgid "Basic"
+msgstr "Oinarrizkoa"
+
+# from: GNOME Settings
+#: data/geany.glade:1622
+msgid "Appearance"
+msgstr "Itxura"
+
+# from: GTK 3
+#: data/geany.glade:3231 data/geany.glade:8987
+msgid "_Width:"
+msgstr "Zabalera:"
+
+# from: GTK 3
+#: data/geany.glade:4370
+msgid "Display"
+msgstr "Pantaila"
+
+# from: Gnumeric
+#: data/geany.glade:6435 src/prefs.c:1717
+msgid "Various"
+msgstr "Hainbat"
+
+# from: KDE Frameworks
+#: data/geany.glade:6519 data/geany.glade:8090
+msgid "_Open..."
+msgstr "Ireki..."
+
+# from: KDE Frameworks
+#: data/geany.glade:6563
+msgid "Save _As..."
+msgstr "Gorde honela..."
+
+# from: KDE Frameworks
+#: data/geany.glade:6649
+msgid "_Print..."
+msgstr "Inprimatu..."
+
+# from: KDE Frameworks
+#: data/geany.glade:7245
+msgid "_Find..."
+msgstr "Aurkitu..."
+
+# from: KDE Frameworks
+#: data/geany.glade:7291
+msgid "_Replace..."
+msgstr "Ordeztu…"
+
+# from: KDE Frameworks
+#: data/geany.glade:7360
+msgid "_Go to Line..."
+msgstr "Joan lerrora…"
+
+# from: Gnumeric
+#: data/geany.glade:8068
+msgid "_New..."
+msgstr "Berria…"
+
+# from: GTK 3
+#: data/geany.glade:8752
+msgid "_Name:"
+msgstr "Izena:"
+
+# from: Gnumeric
+#: data/geany.glade:8768
+msgid "_Description:"
+msgstr "Azalpena:"
+
+# from: Xfce xfce4-settings
+#: data/geany.glade:9352
+msgid "Display:"
+msgstr "Pantaila:"
+
+# from: GTK 3
+#: data/geany.glade:9739
+msgid "Size:"
+msgstr "Tamaina:"
+
+# from: KDE KIO
+#: data/geany.glade:9755
+msgid "Location:"
+msgstr "Kokalekua:"
+
+# from: Gnumeric
+#: data/geany.glade:9787
+msgid "Encoding:"
+msgstr "Kodeketa:"
+
+# from: KDE KIO
+#: data/geany.glade:9803
+msgid "Modified:"
+msgstr "Aldatua:"
+
+# from: KDE KIO
+#: data/geany.glade:9835
+msgid "Accessed:"
+msgstr "Atzitua:"
+
+# from: Gnumeric
+#: src/dialogs.c:419
+msgctxt "Open dialog action"
+msgid "_View"
+msgstr "Ikusi"
+
+# from: Gnumeric
+#: src/document.c:2000 src/document.c:3581
+msgid "_Overwrite"
+msgstr "Gainidatzi"
+
+# from: Gnumeric
+#: src/libmain.c:122
+msgid "DIR"
+msgstr "DIR"
+
+# from: GLib
+#: src/libmain.c:128 src/libmain.c:142
+msgid "FILE"
+msgstr "FITXATEGIA"
+
+# from: GTK 3
+#: src/notebook.c:479
+msgid "Open in New _Window"
+msgstr "Ireki leiho berrian"
+
+# from: Xfce thunar
+#: src/search.c:353 src/search.c:1007
+msgid "C_ase sensitive"
+msgstr "Bereizi maiuskulak/minuskulak"
+
+# from: LibreOffice
+#: src/search.c:523
+msgid "_Find All"
+msgstr "Bilatu denak"
+
+# from: GLib
+#. Translators: this is from glib
+#: src/spawn.c:128
+msgid "Text was empty (or contained only whitespace)"
+msgstr "Testua hutsik dago (edo zuriuneak bakarrik ditu)"
+
+# from: Gnumeric
+#: src/ui_utils.c:264
+msgid "TAB"
+msgstr "TAB"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:87 src/tagmanager/tm_parser.c:182
+#: src/tagmanager/tm_parser.c:422 src/tagmanager/tm_parser.c:591
+#: src/tagmanager/tm_parser.c:654 src/tagmanager/tm_parser.c:1101
+#: src/tagmanager/tm_parser.c:1136
+msgid "Namespaces"
+msgstr "Leku-izenak"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:288
+msgid "Strings"
+msgstr "Karaktere-kateak"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:628
+msgid "Title"
+msgstr "Titulua"
+
+# from: KDE Frameworks
+#: src/tagmanager/tm_parser.c:712
+msgid "Components"
+msgstr "Osagaiak"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:837
+msgid "Instances"
+msgstr "Instantziak"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:843
+msgid "Signals"
+msgstr "Seinaleak"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:912
+msgid "Copies"
+msgstr "Kopiak"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:1064
+msgid "Fields"
+msgstr "Eremuak"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:1319
+msgid "Resources"
+msgstr "Baliabideak"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:1322
+msgid "Variable"
+msgstr "Aldakorra"
+
+# from: GNOME Settings
+#: src/tagmanager/tm_parser.c:1324
+msgid "Outputs"
+msgstr "Irteerak"
+
+# from: Gnumeric
+#: plugins/splitwindow.c:434
+msgid "Top and Bottom"
+msgstr "Goiko eta beheko ertza"

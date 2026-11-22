@@ -1,0 +1,1336 @@
+# netsurf in sl: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sl\n"
+
+# from: GTK 3
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Da"
+
+# from: GTK 3
+msgctxt "No"
+msgid "No"
+msgstr "Ne"
+
+# from: LibreOffice
+msgctxt "obj"
+msgid "object"
+msgstr "predmet"
+
+# from: GTK 3
+msgctxt "OK"
+msgid "OK"
+msgstr "V redu"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "B"
+
+# from: GLib
+msgctxt "kBytes"
+msgid " kB"
+msgstr "kB"
+
+# from: GLib
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: GLib
+msgctxt "GBytes"
+msgid " GB"
+msgstr "GB"
+
+# from: GLib
+msgctxt "KiBytes"
+msgid " KiB"
+msgstr "KiB"
+
+# from: GLib
+msgctxt "MiBytes"
+msgid " MiB"
+msgstr "MiB"
+
+# from: GLib
+msgctxt "GiBytes"
+msgid " GiB"
+msgstr "GiB"
+
+# from: GLib
+msgctxt "TiBytes"
+msgid " TiB"
+msgstr "TiB"
+
+# from: GLib
+msgctxt "PiBytes"
+msgid " PiB"
+msgstr "PiB"
+
+# from: GLib
+msgctxt "EiBytes"
+msgid " EiB"
+msgstr "EiB"
+
+# from: GNOME Shell
+msgctxt "Form_Submit"
+msgid "Submit"
+msgstr "Pošlji"
+
+# from: GTK 3
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Ponastavi"
+
+# from: GTK 3
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Izberi"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Neznano"
+
+# from: Xfce thunar
+msgctxt "Progress"
+msgid "%s of %s"
+msgstr "%s od %s"
+
+# from: GNOME Settings
+msgctxt "ProgressU"
+msgid "%s"
+msgstr "%s"
+
+# from: GNOME Settings
+msgctxt "Processing"
+msgid "Processing"
+msgstr "Izvajanje"
+
+# from: Gnumeric
+msgctxt "Formatting"
+msgid "Formatting"
+msgstr "Oblikovanje"
+
+# from: Gnumeric
+msgctxt "Done"
+msgid "Done"
+msgstr "Končano"
+
+# from: GNOME Settings
+msgctxt "Stopped"
+msgid "Stopped"
+msgstr "Zaustavljeno"
+
+# from: GTK 3
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "V redu"
+
+# from: GTK 3
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "V redu"
+
+# from: KDE Dolphin
+msgctxt "HTTP201"
+msgid "Created"
+msgstr "Ustvarjeno"
+
+# from: GNOME Settings
+msgctxt "HTTP302"
+msgid "Found"
+msgstr "Najdeno"
+
+# from: KDE Dolphin
+msgctxt "HTTP403"
+msgid "Forbidden"
+msgstr "Prepovedano"
+
+# from: GNOME Settings
+msgctxt "HTTP404"
+msgid "Not found"
+msgstr "Predmeta ni mogoče najti"
+
+# from: Gnumeric
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Mapa"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "Ime"
+
+# from: GTK 3
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Velikost"
+
+# from: Gnumeric
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Datum"
+
+# from: Gnumeric
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Čas"
+
+# from: GTK 3
+msgctxt "FileType"
+msgid "Type"
+msgstr "Vrsta"
+
+# from: GNOME Settings
+msgctxt "NotFound"
+msgid "Not found"
+msgstr "Predmeta ni mogoče najti"
+
+# from: GTK 3
+msgctxt "Next"
+msgid "Next"
+msgstr "Naslednji"
+
+# from: GTK 3
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Predhodni"
+
+# from: GTK 3
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Pokaži vse"
+
+# from: Gnumeric
+msgctxt "CaseSens"
+msgid "Case Sensitive"
+msgstr "Razlikovanje velikosti črk"
+
+# from: GNOME Settings
+msgctxt "Host"
+msgid "Host"
+msgstr "Gostitelj"
+
+# from: GTK 3
+msgctxt "Username"
+msgid "Username"
+msgstr "Uporabniško ime"
+
+# from: GTK 3
+msgctxt "Password"
+msgid "Password"
+msgstr "Geslo"
+
+# from: GTK 3
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Prekliči"
+
+# from: Xfce xfce4-session
+msgctxt "Proceed"
+msgid "Proceed"
+msgstr "Nadaljuj"
+
+# from: Debian apt
+msgctxt "TimeoutTitle"
+msgid "Connection timed out"
+msgstr "Povezava je zakasnela"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Nazaj"
+
+# from: Gnumeric
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Sprejmi"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Zavrni"
+
+# from: GTK 3
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Tiskalnik"
+
+# from: GTK 3
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Kopije"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Neznano"
+
+# from: Gnumeric
+msgctxt "TreeUnused"
+msgid "Unused"
+msgstr "Neporabljeno"
+
+# from: GTK 3
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Izbriši"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Naziv"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Ime"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "Vsebina"
+
+# from: GTK 3
+msgctxt "TreeviewLabelDomain"
+msgid "Domain"
+msgstr "Domena"
+
+# from: GTK 3
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "Pot"
+
+# from: GNOME Settings
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Nazadnje uporabljeno"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Različica"
+
+# from: GTK 3
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Vrsta"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelIssuer"
+msgid "Issuer"
+msgstr "Izdajatelj"
+
+# from: Xfce exo
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Mapa"
+
+# from: Xfce xfce4-session
+msgctxt "CookieManagerSession"
+msgid "Session"
+msgstr "Seja"
+
+# from: Gnumeric
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "Dokumentacija"
+
+# from: KDE Frameworks
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Danes"
+
+# from: GTK 3
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Včeraj"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "nedeljo"
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "ponedeljek"
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "torek"
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "sreda"
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "četrtek"
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "petek"
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "sobota"
+
+# from: Geany
+msgctxt "Info"
+msgid "Info"
+msgstr "Info"
+
+# from: GTK 3
+msgctxt "Open"
+msgid "Open"
+msgstr "Odpri"
+
+# from: GTK 3
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Končaj"
+
+# from: Gnumeric
+msgctxt "Page"
+msgid "Page"
+msgstr "Stran"
+
+# from: GTK 3
+msgctxt "Object"
+msgid "Object"
+msgstr "Predmet"
+
+# from: KDE KIO
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Krmarjenje"
+
+# from: GTK 3
+msgctxt "View"
+msgid "Display"
+msgstr "Prikaz"
+
+# from: GNOME Shell
+msgctxt "Utilities"
+msgid "Utilities"
+msgstr "Pripomočki"
+
+# from: GTK 3
+msgctxt "Help"
+msgid "Help"
+msgstr "Pomoč"
+
+# from: Geany
+msgctxt "Export"
+msgid "Export"
+msgstr "Izvozi"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: GTK 3
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Besedilo"
+
+# from: Geany
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Info"
+
+# from: GTK 3
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Shrani"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Natisni"
+
+# from: Geany
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Ponovno odpri"
+
+# from: GTK 3
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Shrani"
+
+# from: GTK 3
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Shrani"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Slike"
+
+# from: Gnumeric
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Orodne vrstice"
+
+# from: Xfce xfce4-settings
+msgctxt "ToolButtons"
+msgid "Buttons"
+msgstr "Gumbi"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Zgodovina"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Piškotke"
+
+# from: GNOME Shell
+msgctxt "Window"
+msgid "Window"
+msgstr "Okno"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Zasluge"
+
+# from: Geany
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "Orodna vrstica"
+
+# from: GTK 3
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Izbira"
+
+# from: GTK 3
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Uredi"
+
+# from: GTK 3
+msgctxt "New"
+msgid "New"
+msgstr "Novo"
+
+# from: Gnumeric
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Razširi"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Strni"
+
+# from: Xfce thunar
+msgctxt "Tree"
+msgid "Tree"
+msgstr "Drevo"
+
+# from: LibreOffice
+msgctxt "TreeExport"
+msgid "Export..."
+msgstr "Izvozi ..."
+
+# from: Gnumeric
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Mapa"
+
+# from: GTK 3
+msgctxt "Link"
+msgid "Address"
+msgstr "Naslov"
+
+# from: Gnumeric
+msgctxt "All"
+msgid "All"
+msgstr "Vse"
+
+# from: Gnumeric
+msgctxt "Folders"
+msgid "Directories"
+msgstr "Mape"
+
+# from: GNOME Settings
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Naslovi"
+
+# from: GNOME Settings
+msgctxt "Languages"
+msgid "Language"
+msgstr "Jezik"
+
+# from: Xfce xfce4-settings
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Pisave"
+
+# from: GTK 3
+msgctxt "Display"
+msgid "Display"
+msgstr "Prikaz"
+
+# from: Xfce thunar
+msgctxt "CloseTab"
+msgid "Close tab"
+msgstr "Zapri zavihek"
+
+# from: Xfce libxfce4ui
+msgctxt "CloseWindow"
+msgid "Close window"
+msgstr "Zapri okno"
+
+# from: Geany
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Shrani kot"
+
+# from: GTK 3
+msgctxt "About"
+msgid "About"
+msgstr "O programu"
+
+# from: Geany
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Natisni"
+
+# from: GTK 3
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Izreži"
+
+# from: GTK 3
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Kopiraj"
+
+# from: GTK 3
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Prilepi"
+
+# from: GTK 3
+msgctxt "SelectAllNS"
+msgid "Select all"
+msgstr "Izberi vse"
+
+# from: Gnumeric
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Prilagodi velikost"
+
+# from: Gnumeric
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Običajno-"
+
+# from: Geany
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Nastavitve"
+
+# from: LibreOffice
+msgctxt "CopyClip"
+msgid "Copy to clipboard"
+msgstr "Kopiraj na odložišče"
+
+# from: GTK 3
+msgctxt "Close"
+msgid "Close"
+msgstr "Zapri"
+
+# from: Gnumeric
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Okvir"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Prekini"
+
+# from: Xfce thunar
+msgctxt "gtkSizeInfo"
+msgid "%s of %s"
+msgstr "%s od %s"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "Napredek"
+
+# from: KDE Frameworks
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Podrobnosti"
+
+# from: GNOME Settings
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Hitrost"
+
+# from: GTK 3
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Napaka"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Preklicano"
+
+# from: GTK 3
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "neznano"
+
+# from: KDE Frameworks
+msgctxt "gtkOpenMenu"
+msgid "Open Menu"
+msgstr "Odpri meni"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Datoteka"
+
+# from: GTK 3
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Uredi"
+
+# from: Geany
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Pogled"
+
+# from: KDE KIO
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Krmarjenje"
+
+# from: GTK 3
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Orodja"
+
+# from: GTK 3
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Pomoč"
+
+# from: KDE Dolphin
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Nov zavihek"
+
+# from: KDE Dolphin
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Novo okno"
+
+# from: Geany
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Odpri datoteko"
+
+# from: KDE Frameworks
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Zapri okno"
+
+# from: Geany
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Izvozi"
+
+# from: Geany
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Natisni"
+
+# from: GTK 3
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Končaj"
+
+# from: GTK 3
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Izreži"
+
+# from: GTK 3
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Kopiraj"
+
+# from: GTK 3
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Prilepi"
+
+# from: GTK 3
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Izbriši"
+
+# from: GTK 3
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Izberi vse"
+
+# from: Geany
+msgctxt "gtkFind"
+msgid "_Find…"
+msgstr "Najdi..."
+
+# from: GTK 3
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Možnosti"
+
+# from: GTK 3
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Zaustavi"
+
+# from: Geany
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Ponovno odpri"
+
+# from: GNOME Settings
+msgctxt "gtkZoomPlus"
+msgid "Zoom _in"
+msgstr "Približaj"
+
+# from: GNOME Settings
+msgctxt "gtkZoomMinus"
+msgid "Zoom _out"
+msgstr "Oddalji"
+
+# from: GTK 3
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "Celozaslonski način"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Izvorna koda strani"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Slike"
+
+# from: Gnumeric
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Orodne vrstice"
+
+# from: Geany
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Razmaki"
+
+# from: Xfce thunar
+msgctxt "gtkStatusBar"
+msgid "_Status Bar"
+msgstr "Vrstica stanja"
+
+# from: KDE Dolphin
+msgctxt "gtkDeveloper"
+msgid "De_veloper"
+msgstr "Razvijalec"
+
+# from: GTK 3
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Nazaj"
+
+# from: GTK 3
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Naprej"
+
+# from: GTK 3
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Osebna mapa"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Dodaj k zaznamkom ..."
+
+# from: Xfce thunar
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Odpri mesto ..."
+
+# from: Xfce thunar
+msgctxt "gtkCloseTab"
+msgid "_Close tab"
+msgstr "Zapri zavihek"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Odpri povezavo v novem zavihku"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Odpri povezavo v novem oknu"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Najdi na strani"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Označi vse"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Razlikuj velike in male črke"
+
+# from: Gnumeric
+msgctxt "preferencesMainTabtitle"
+msgid "Main"
+msgstr "Glavno"
+
+# from: Geany
+msgctxt "preferencesStartup"
+msgid "<b>Startup</b>"
+msgstr "<b>Zagon</b>"
+
+# from: Gnumeric
+msgctxt "preferencesStartupPage"
+msgid "Page:"
+msgstr "Stran:"
+
+# from: Geany
+msgctxt "preferencesSearch"
+msgid "<b>Search</b>"
+msgstr "<b>Išči</b>"
+
+# from: Geany
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "<b>Pot:</b>"
+
+# from: GNOME Settings
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Videz"
+
+# from: KDE Dolphin
+msgctxt "preferencesTabsAlways"
+msgid "Always show tab bar"
+msgstr "Vedno prikazuj vrstico z zavihki"
+
+# from: Geany
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Položaj:"
+
+# from: GNOME Shell
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Okno"
+
+# from: GTK 3
+msgctxt "preferencesDeveloperViewTab"
+msgid "Tab"
+msgstr "Tabulator"
+
+# from: Geany
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Urejevalnik"
+
+# from: Geany
+msgctxt "preferencesToolbar"
+msgid "<b>Toolbar</b>"
+msgstr "<b>Orodna vrstica</b>"
+
+# from: GTK 3
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Privzeto"
+
+# from: GTK 3
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Zgoraj"
+
+# from: GTK 3
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Levo"
+
+# from: GTK 3
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Dno"
+
+# from: GTK 3
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Desno"
+
+# from: Geany
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Samo besedilo"
+
+# from: Gnumeric
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "Vsebina"
+
+# from: Gnumeric
+msgctxt "preferencesControl"
+msgid "<b>Control</b>"
+msgstr "<b>Nadzor</b>"
+
+# from: Geany
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Omogoči"
+
+# from: Geany
+msgctxt "preferencesFonts"
+msgid "<b>Fonts</b>"
+msgstr "<b>Nabori znakov</b>"
+
+# from: GTK 3
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Privzeto"
+
+# from: GTK 3
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Velikost"
+
+# from: GTK 3
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Predogled"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeSerif"
+msgid "Serif"
+msgstr "Z nastavki"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeMonospace"
+msgid "Monospace"
+msgstr "Enoširinska"
+
+# from: Xfce xfce4-panel
+msgctxt "preferencesGeneral"
+msgid "<b>General</b>"
+msgstr "<b>Splošno</b>"
+
+# from: GTK 3
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Omrežje"
+
+# from: GNOME Settings
+msgctxt "preferencesProxyHost"
+msgid "Host"
+msgstr "Gostitelj"
+
+# from: GTK 3
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Uporabniško ime"
+
+# from: GTK 3
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Geslo"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Xfce xfdesktop
+msgctxt "preferencesAppearance"
+msgid "<b>Appearance</b>"
+msgstr "<b>Videz</b>"
+
+# from: Gnumeric
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Vir"
+
+# from: GTK 3
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "Predmet"
+
+# from: KDE KIO
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Povezava"
+
+# from: GTK 3
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Izbira"
+
+# from: GNOME Settings
+msgctxt "con_cache"
+msgid "Cache"
+msgstr "Predpomnilnik"
+
+# from: Gnumeric
+msgctxt "con_content"
+msgid "Content"
+msgstr "Vsebina"
+
+# from: Xfce xfce4-settings
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Pisave"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Slike"
+
+# from: Geany
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "Vmesnik"
+
+# from: GNOME Settings
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Jezik"
+
+# from: GNOME Settings
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "Pomnilnik"
+
+# from: GNOME Settings
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Varnost"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Teme"
+
+# from: GTK 3
+msgctxt "con_general"
+msgid "General"
+msgstr "Splošno"
+
+# from: Xfce xfce4-settings
+msgctxt "con_rendering"
+msgid "Rendering"
+msgstr "Izrisovanje"
+
+# from: GTK 3
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Napredno"
+
+# from: GTK 3
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Možnosti"
+
+# from: KDE KIO
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: Gnumeric
+msgctxt "Scripting"
+msgid "Scripting"
+msgstr "Skriptni programi"
+
+# from: GTK 3
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Razno"
+
+# from: Gnumeric
+msgctxt "Screen"
+msgid "Screen"
+msgstr "Zaslon"
+
+# from: GTK 3
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Tema"
+
+# from: GTK 3
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Animacije"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "Brez"
+
+# from: Xfce xfdesktop
+msgctxt "Scaled"
+msgid "Scaled"
+msgstr "Prilagojeno"
+
+# from: GTK 3
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Ločljivost"
+
+# from: Xfce xfce4-settings
+msgctxt "DPI"
+msgid "DPI"
+msgstr "DPI"
+
+# from: KDE Frameworks
+msgctxt "FontSerif"
+msgid "Serif"
+msgstr "Z nastavki"
+
+# from: GTK 3
+msgctxt "Default"
+msgid "Default"
+msgstr "Privzeto"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Velikost pisave"
+
+# from: Gnumeric
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Najmanjša vrednost"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "tč"
+
+# from: GTK 3
+msgctxt "Size"
+msgid "Size"
+msgstr "Velikost"
+
+# from: KDE Dolphin
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Trajanje"
+
+# from: KDE KIO
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Prejemi"
+
+# from: Geany
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "Odložišče"
+
+# from: Geany
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Omogoči"
+
+# from: KDE KIO
+msgctxt "Sticky"
+msgid "Sticky"
+msgstr "Lepljivo"
+
+# from: Xfce xfce4-panel
+msgctxt "Behaviour"
+msgid "Behaviour"
+msgstr "Obnašanje"
+
+# from: Xfce xfwm4
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Odmiki"
+
+# from: GTK 3
+msgctxt "Top"
+msgid "Top"
+msgstr "Zgoraj"
+
+# from: GTK 3
+msgctxt "Left"
+msgid "Left"
+msgstr "Levo"
+
+# from: GTK 3
+msgctxt "Right"
+msgid "Right"
+msgstr "Desno"
+
+# from: GTK 3
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Dno"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: LibreOffice
+msgctxt "Scaling"
+msgid "Scaling"
+msgstr "Spreminjanje merila"
+
+# from: Gnumeric
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Prilagodi velikost"
+
+# from: GNOME Settings
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Videz"

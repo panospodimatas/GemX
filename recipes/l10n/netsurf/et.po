@@ -1,0 +1,1261 @@
+# netsurf in et: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: et\n"
+
+# from: GTK 3
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Jah"
+
+# from: GTK 3
+msgctxt "No"
+msgid "No"
+msgstr "Ei"
+
+# from: LibreOffice
+msgctxt "obj"
+msgid "object"
+msgstr "objekt"
+
+# from: GTK 3
+msgctxt "OK"
+msgid "OK"
+msgstr "Olgu"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "B:"
+
+# from: LibreOffice
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: LibreOffice
+msgctxt "GBytes"
+msgid " GB"
+msgstr "GB"
+
+# from: KDE Dolphin
+msgctxt "MiBytes"
+msgid " MiB"
+msgstr " MiB"
+
+# from: Geany
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Lähtesta"
+
+# from: GTK 3
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Vali"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Teadmata"
+
+# from: Xfce thunar
+msgctxt "Progress"
+msgid "%s of %s"
+msgstr "%s / %s"
+
+# from: AbiWord
+msgctxt "ProgressU"
+msgid "%s"
+msgstr "%s"
+
+# from: GNOME Settings
+msgctxt "Processing"
+msgid "Processing"
+msgstr "Töötlemine"
+
+# from: GNOME Settings
+msgctxt "Done"
+msgid "Done"
+msgstr "Valmis"
+
+# from: GNOME Settings
+msgctxt "Stopped"
+msgid "Stopped"
+msgstr "Seisma jäetud"
+
+# from: GTK 3
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "Olgu"
+
+# from: GTK 3
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "Olgu"
+
+# from: AbiWord
+msgctxt "HTTP201"
+msgid "Created"
+msgstr "Loodud"
+
+# from: KDE Dolphin
+msgctxt "HTTP403"
+msgid "Forbidden"
+msgstr "Keelatud"
+
+# from: Gnumeric
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Kataloog"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "Nimi"
+
+# from: GTK 3
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Suurus"
+
+# from: Gnumeric
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Kuupäev"
+
+# from: Gnumeric
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Aeg"
+
+# from: Gnumeric
+msgctxt "FileType"
+msgid "Type"
+msgstr "Tüüp"
+
+# from: GTK 3
+msgctxt "Next"
+msgid "Next"
+msgstr "Järgmine"
+
+# from: GTK 3
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Eelmine"
+
+# from: AbiWord
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Näita kõiki"
+
+# from: Gnumeric
+msgctxt "CaseSens"
+msgid "Case Sensitive"
+msgstr "Tõstutundlik"
+
+# from: GTK 3
+msgctxt "Username"
+msgid "Username"
+msgstr "Kasutajanimi"
+
+# from: GTK 3
+msgctxt "Password"
+msgid "Password"
+msgstr "Parool"
+
+# from: GTK 3
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Loobu"
+
+# from: Xfce xfce4-session
+msgctxt "Proceed"
+msgid "Proceed"
+msgstr "Jätka"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Eelmine"
+
+# from: Gnumeric
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Nõustu"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Hülga"
+
+# from: GTK 3
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Printer"
+
+# from: GTK 3
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Koopiad"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Teadmata"
+
+# from: AbiWord
+msgctxt "TreeVersion"
+msgid "Version: %s"
+msgstr "Versioon: %s"
+
+# from: GTK 3
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Kustuta"
+
+# from: AbiWord
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Tiitel"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Nimi"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "Sisu"
+
+# from: GTK 3
+msgctxt "TreeviewLabelDomain"
+msgid "Domain"
+msgstr "Domeen"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "Asukoht"
+
+# from: GNOME Settings
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Viimati kasutatud"
+
+# from: AbiWord
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Versioon"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Tüüp"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelIssuer"
+msgid "Issuer"
+msgstr "Väljaandja"
+
+# from: Xfce exo
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Kaust"
+
+# from: Xfce xfce4-session
+msgctxt "CookieManagerSession"
+msgid "Session"
+msgstr "Sessioon"
+
+# from: Gnumeric
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "Dokumenteerimine"
+
+# from: KDE Dolphin
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Täna"
+
+# from: GTK 3
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Eile"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "Pühapäev"
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "Esmaspäev"
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "Teisipäev"
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "Kolmapäev"
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "Neljapäev"
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "Reede"
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "Laupäev"
+
+# from: Geany
+msgctxt "Info"
+msgid "Info"
+msgstr "Info"
+
+# from: GTK 3
+msgctxt "Open"
+msgid "Open"
+msgstr "Ava"
+
+# from: GTK 3
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Lõpeta"
+
+# from: Gnumeric
+msgctxt "Page"
+msgid "Page"
+msgstr "Lehekülg"
+
+# from: LibreOffice
+msgctxt "Object"
+msgid "Object"
+msgstr "Objekt"
+
+# from: KDE KIO
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Liigu"
+
+# from: GTK 3
+msgctxt "View"
+msgid "Display"
+msgstr "Kuva"
+
+# from: Xfce xfce4-settings
+msgctxt "Utilities"
+msgid "Utilities"
+msgstr "Vahendid"
+
+# from: GTK 3
+msgctxt "Help"
+msgid "Help"
+msgstr "Abi"
+
+# from: Geany
+msgctxt "Export"
+msgid "Export"
+msgstr "Ekspordi"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Gnumeric
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Tekst"
+
+# from: Geany
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Info"
+
+# from: GTK 3
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Salvesta"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Printimine"
+
+# from: Geany
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Lae uuesti"
+
+# from: GTK 3
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Salvesta"
+
+# from: GTK 3
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Salvesta"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Pildid"
+
+# from: Gnumeric
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Tööriistaribad..."
+
+# from: Xfce xfce4-settings
+msgctxt "ToolButtons"
+msgid "Buttons"
+msgstr "Nupud"
+
+# from: AbiWord
+msgctxt "ToolStatus"
+msgid "Status bar"
+msgstr "Olekuriba"
+
+# from: GNOME Settings
+msgctxt "History"
+msgid "History"
+msgstr "Ajalugu"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Küpsised"
+
+# from: Xfce thunar
+msgctxt "Window"
+msgid "Window"
+msgstr "Aken"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Autorid"
+
+# from: Geany
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "Tööriistariba"
+
+# from: GTK 3
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Valik"
+
+# from: GTK 3
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Redigeeri"
+
+# from: GTK 3
+msgctxt "New"
+msgid "New"
+msgstr "Uus"
+
+# from: Xfce xfce4-panel
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Paisuta"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Ahenda"
+
+# from: Xfce thunar
+msgctxt "Tree"
+msgid "Tree"
+msgstr "Kataloogipuu"
+
+# from: Gnumeric
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Kataloog"
+
+# from: Gnumeric
+msgctxt "Link"
+msgid "Address"
+msgstr "Aadress"
+
+# from: Gnumeric
+msgctxt "All"
+msgid "All"
+msgstr "Kõik"
+
+# from: Gnumeric
+msgctxt "Folders"
+msgid "Directories"
+msgstr "Kataloogid"
+
+# from: GNOME Settings
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Aadressid"
+
+# from: AbiWord
+msgctxt "Languages"
+msgid "Language"
+msgstr "Keel"
+
+# from: Xfce xfce4-settings
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Fondid"
+
+# from: GTK 3
+msgctxt "Display"
+msgid "Display"
+msgstr "Kuva"
+
+# from: Xfce thunar
+msgctxt "CloseTab"
+msgid "Close tab"
+msgstr "Sulge kaart"
+
+# from: Xfce libxfce4ui
+msgctxt "CloseWindow"
+msgid "Close window"
+msgstr "Sulge aken"
+
+# from: Geany
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Salvesta kui"
+
+# from: GTK 3
+msgctxt "About"
+msgid "About"
+msgstr "Programmist lähemalt"
+
+# from: Geany
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Prindi..."
+
+# from: GTK 3
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Lõika"
+
+# from: GTK 3
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Kopeeri"
+
+# from: GTK 3
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Aseta"
+
+# from: GTK 3
+msgctxt "SelectAllNS"
+msgid "Select all"
+msgstr "Vali kõik"
+
+# from: GNOME Settings
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Kogu pilt nähtaval"
+
+# from: Gnumeric
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Normaalne"
+
+# from: Geany
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Seadistused"
+
+# from: LibreOffice
+msgctxt "CopyClip"
+msgid "Copy to clipboard"
+msgstr "Kopeeri lõikepuhvrisse"
+
+# from: GTK 3
+msgctxt "Close"
+msgid "Close"
+msgstr "Sulge"
+
+# from: Gnumeric
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Raam"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Katkesta"
+
+# from: Xfce thunar
+msgctxt "gtkSizeInfo"
+msgid "%s of %s"
+msgstr "%s / %s"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "Progress"
+
+# from: KDE Frameworks
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Üksikasjad"
+
+# from: Firefox
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Kiirus"
+
+# from: GTK 3
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Viga"
+
+# from: GNOME Settings
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Katkestatud"
+
+# from: GTK 3
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "tundmatu"
+
+# from: KDE Frameworks
+msgctxt "gtkOpenMenu"
+msgid "Open Menu"
+msgstr "Ava menüü"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Fail"
+
+# from: GTK 3
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Redigeeri"
+
+# from: Geany
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Vaade"
+
+# from: KDE KIO
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Liigu"
+
+# from: GTK 3
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Tööriistad"
+
+# from: GTK 3
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Abi"
+
+# from: KDE Dolphin
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Uus kaart"
+
+# from: AbiWord
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Uus aken"
+
+# from: Geany
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Ava fail"
+
+# from: KDE Frameworks
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Sulge aken"
+
+# from: Geany
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Ekspordi"
+
+# from: Geany
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Prindi..."
+
+# from: GTK 3
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Lõpeta"
+
+# from: GTK 3
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Lõika"
+
+# from: GTK 3
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Kopeeri"
+
+# from: GTK 3
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Aseta"
+
+# from: GTK 3
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Kustuta"
+
+# from: GTK 3
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Vali kõik"
+
+# from: Geany
+msgctxt "gtkFind"
+msgid "_Find…"
+msgstr "Otsi..."
+
+# from: GTK 3
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Eelistused"
+
+# from: GTK 3
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Peata"
+
+# from: Geany
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Lae uuesti"
+
+# from: GNOME Settings
+msgctxt "gtkZoomPlus"
+msgid "Zoom _in"
+msgstr "Suurendamine"
+
+# from: GNOME Settings
+msgctxt "gtkZoomMinus"
+msgid "Zoom _out"
+msgstr "Vähendamine"
+
+# from: GTK 3
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "Täisekraan"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Veebilehe lähtekood"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Pildid"
+
+# from: Gnumeric
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Tööriistaribad..."
+
+# from: Geany
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Tabeldusmärgid"
+
+# from: Thunderbird
+msgctxt "gtkMenuBar"
+msgid "_Menu Bar"
+msgstr "Menüüriba"
+
+# from: Xfce thunar
+msgctxt "gtkStatusBar"
+msgid "_Status Bar"
+msgstr "Olekuriba"
+
+# from: KDE Dolphin
+msgctxt "gtkDeveloper"
+msgid "De_veloper"
+msgstr "Arendaja"
+
+# from: GTK 3
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Eelmine"
+
+# from: GTK 3
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Edasi"
+
+# from: GTK 3
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Home"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Lisa järjehoidjatesse..."
+
+# from: Xfce thunar
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Ava asukoht..."
+
+# from: Xfce thunar
+msgctxt "gtkCloseTab"
+msgid "_Close tab"
+msgstr "Sulge kaart"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Ava link uuel kaardil"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Ava link uues aknas"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Otsi lehelt"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Too kõik esile"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Tõstutundlik"
+
+# from: GNOME Settings
+msgctxt "preferencesMainTabtitle"
+msgid "Main"
+msgstr "Peamine"
+
+# from: Geany
+msgctxt "preferencesStartup"
+msgid "<b>Startup</b>"
+msgstr "<b>Käivitamine</b>"
+
+# from: Gnumeric
+msgctxt "preferencesStartupPage"
+msgid "Page:"
+msgstr "Lehekülg:"
+
+# from: Geany
+msgctxt "preferencesSearch"
+msgid "<b>Search</b>"
+msgstr "<b>Otsimine</b>"
+
+# from: Geany
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Asukoht:"
+
+# from: Geany
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Välimus"
+
+# from: Geany
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Asukoht:"
+
+# from: Xfce thunar
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Aken"
+
+# from: GTK 3
+msgctxt "preferencesDeveloperViewTab"
+msgid "Tab"
+msgstr "Tab"
+
+# from: Geany
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Redaktor"
+
+# from: Geany
+msgctxt "preferencesToolbar"
+msgid "<b>Toolbar</b>"
+msgstr "<b>Tööriistariba</b>"
+
+# from: Geany
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Vaikimisi"
+
+# from: GTK 3
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Üles"
+
+# from: GTK 3
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Vasakule nool"
+
+# from: GTK 3
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Alla"
+
+# from: GTK 3
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Paremale nool"
+
+# from: Geany
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Ainult tekst"
+
+# from: Gnumeric
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "Sisu"
+
+# from: Gnumeric
+msgctxt "preferencesControl"
+msgid "<b>Control</b>"
+msgstr "<b>Juhtelement</b>"
+
+# from: Geany
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Luba"
+
+# from: Geany
+msgctxt "preferencesFonts"
+msgid "<b>Fonts</b>"
+msgstr "<b>Kirjatüübid</b>"
+
+# from: Geany
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Vaikimisi"
+
+# from: GTK 3
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Suurus"
+
+# from: GTK 3
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Eelvaade"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeSerif"
+msgid "Serif"
+msgstr "Serif"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeMonospace"
+msgid "Monospace"
+msgstr "Monospace"
+
+# from: GNOME Settings
+msgctxt "preferencesPrivacyTabtitle"
+msgid "Privacy"
+msgstr "Privaatsus"
+
+# from: Xfce xfce4-panel
+msgctxt "preferencesGeneral"
+msgid "<b>General</b>"
+msgstr "<b>Üldised valikud</b>"
+
+# from: GTK 3
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Võrk"
+
+# from: GTK 3
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Kasutajanimi"
+
+# from: GTK 3
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Parool"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Xfce xfdesktop
+msgctxt "preferencesAppearance"
+msgid "<b>Appearance</b>"
+msgstr "<b>Välimus</b>"
+
+# from: Gnumeric
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Allikas"
+
+# from: LibreOffice
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "Objekt"
+
+# from: KDE KIO
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Viit"
+
+# from: GTK 3
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Valik"
+
+# from: Gnumeric
+msgctxt "con_content"
+msgid "Content"
+msgstr "Sisu"
+
+# from: Xfce xfce4-settings
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Fondid"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Pildid"
+
+# from: Geany
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "Kasutajaliides"
+
+# from: AbiWord
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Keel"
+
+# from: GNOME Settings
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "Mälu"
+
+# from: GNOME Settings
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Turvalisus"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Teemad"
+
+# from: GTK 3
+msgctxt "con_general"
+msgid "General"
+msgstr "Üldine"
+
+# from: Xfce xfce4-settings
+msgctxt "con_rendering"
+msgid "Rendering"
+msgstr "Esitusviis"
+
+# from: GTK 3
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Laiendatud"
+
+# from: GTK 3
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Eelistused"
+
+# from: KDE KIO
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: Gnumeric
+msgctxt "Scripting"
+msgid "Scripting"
+msgstr "Skriptimine"
+
+# from: GTK 3
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Mitmesugust"
+
+# from: Gnumeric
+msgctxt "Screen"
+msgid "Screen"
+msgstr "Ekraan"
+
+# from: Xfce xfce4-settings
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Teema"
+
+# from: GTK 3
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Animatsioonid"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "Puudub"
+
+# from: Xfce xfdesktop
+msgctxt "Scaled"
+msgid "Scaled"
+msgstr "Muudetud mõõtmetega"
+
+# from: GTK 3
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Lahutus"
+
+# from: Xfce xfce4-settings
+msgctxt "DPI"
+msgid "DPI"
+msgstr "DPI ehk punkte tolli  kohta"
+
+# from: KDE Frameworks
+msgctxt "FontSerif"
+msgid "Serif"
+msgstr "Serif"
+
+# from: Geany
+msgctxt "Default"
+msgid "Default"
+msgstr "Vaikimisi"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Fondi suurus"
+
+# from: Gnumeric
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Miinimum"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "punkti"
+
+# from: GTK 3
+msgctxt "Size"
+msgid "Size"
+msgstr "Suurus"
+
+# from: KDE Dolphin
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Kestus"
+
+# from: KDE KIO
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Allalaadimised"
+
+# from: Geany
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "Lõikepuhver"
+
+# from: Geany
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Luba"
+
+# from: KDE KIO
+msgctxt "Sticky"
+msgid "Sticky"
+msgstr "Kleepuv"
+
+# from: Xfce xfce4-panel
+msgctxt "Behaviour"
+msgid "Behaviour"
+msgstr "Käitumine"
+
+# from: Xfce xfwm4
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Veerised"
+
+# from: GTK 3
+msgctxt "Top"
+msgid "Top"
+msgstr "Üles"
+
+# from: GTK 3
+msgctxt "Left"
+msgid "Left"
+msgstr "Vasakule nool"
+
+# from: GTK 3
+msgctxt "Right"
+msgid "Right"
+msgstr "Paremale nool"
+
+# from: GTK 3
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Alla"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: GNOME Settings
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Kogu pilt nähtaval"
+
+# from: Geany
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Välimus"

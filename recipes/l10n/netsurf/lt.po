@@ -1,0 +1,1326 @@
+# netsurf in lt: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lt\n"
+
+# from: GTK 3
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Taip"
+
+# from: GTK 3
+msgctxt "No"
+msgid "No"
+msgstr "Ne"
+
+# from: GTK 3
+msgctxt "OK"
+msgid "OK"
+msgstr "Gerai"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "B"
+
+# from: GLib
+msgctxt "kBytes"
+msgid " kB"
+msgstr "kB"
+
+# from: GLib
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: GLib
+msgctxt "GBytes"
+msgid " GB"
+msgstr "GB"
+
+# from: GLib
+msgctxt "KiBytes"
+msgid " KiB"
+msgstr "KiB"
+
+# from: GLib
+msgctxt "MiBytes"
+msgid " MiB"
+msgstr "MiB"
+
+# from: GLib
+msgctxt "GiBytes"
+msgid " GiB"
+msgstr "GiB"
+
+# from: GLib
+msgctxt "TiBytes"
+msgid " TiB"
+msgstr "TiB"
+
+# from: GLib
+msgctxt "PiBytes"
+msgid " PiB"
+msgstr "PiB"
+
+# from: GLib
+msgctxt "EiBytes"
+msgid " EiB"
+msgstr "EiB"
+
+# from: GNOME Shell
+msgctxt "Form_Submit"
+msgid "Submit"
+msgstr "Pateikti"
+
+# from: GTK 3
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Atstatyti"
+
+# from: GTK 3
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Pasirinkti"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Nežinomas"
+
+# from: Xfce thunar
+msgctxt "Progress"
+msgid "%s of %s"
+msgstr "%s iš %s"
+
+# from: GNOME Settings
+msgctxt "ProgressU"
+msgid "%s"
+msgstr "%s"
+
+# from: GNOME Settings
+msgctxt "Processing"
+msgid "Processing"
+msgstr "Apdorojamas"
+
+# from: Gnumeric
+msgctxt "Done"
+msgid "Done"
+msgstr "Baigta"
+
+# from: GNOME Settings
+msgctxt "Stopped"
+msgid "Stopped"
+msgstr "Sustabdytas"
+
+# from: GTK 3
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "Gerai"
+
+# from: GTK 3
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "Gerai"
+
+# from: KDE Dolphin
+msgctxt "HTTP201"
+msgid "Created"
+msgstr "Sukurta"
+
+# from: GNOME Settings
+msgctxt "HTTP302"
+msgid "Found"
+msgstr "Rasta"
+
+# from: KDE Dolphin
+msgctxt "HTTP403"
+msgid "Forbidden"
+msgstr "Uždrausta"
+
+# from: GNOME Settings
+msgctxt "HTTP404"
+msgid "Not found"
+msgstr "Nerasta"
+
+# from: Gnumeric
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Katalogas"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "Pavadinimas"
+
+# from: GTK 3
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Dydis"
+
+# from: Gnumeric
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Data"
+
+# from: Gnumeric
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Laikas"
+
+# from: GTK 3
+msgctxt "FileType"
+msgid "Type"
+msgstr "Tipas"
+
+# from: GNOME Settings
+msgctxt "NotFound"
+msgid "Not found"
+msgstr "Nerasta"
+
+# from: GTK 3
+msgctxt "Next"
+msgid "Next"
+msgstr "Kitas"
+
+# from: GTK 3
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Ankstesnis"
+
+# from: GTK 3
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Rodyti viską"
+
+# from: Gnumeric
+msgctxt "CaseSens"
+msgid "Case Sensitive"
+msgstr "Skirti raidžių dydį"
+
+# from: GNOME Settings
+msgctxt "Host"
+msgid "Host"
+msgstr "Kompiuterio pavadinimas"
+
+# from: GTK 3
+msgctxt "Username"
+msgid "Username"
+msgstr "Naudotojo vardas"
+
+# from: GTK 3
+msgctxt "Password"
+msgid "Password"
+msgstr "Slaptažodis"
+
+# from: GTK 3
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Atsisakyti"
+
+# from: Xfce xfce4-session
+msgctxt "Proceed"
+msgid "Proceed"
+msgstr "Tęsti"
+
+# from: Debian apt
+msgctxt "TimeoutTitle"
+msgid "Connection timed out"
+msgstr "Prisijungimo laiko limitas baigėsi"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Grįžti"
+
+# from: Gnumeric
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Priimti"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Atmesti"
+
+# from: GTK 3
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Spausdintuvas"
+
+# from: GTK 3
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Kopijos"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Nežinomas"
+
+# from: Gnumeric
+msgctxt "TreeUnused"
+msgid "Unused"
+msgstr "Nenaudojama"
+
+# from: GTK 3
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Ištrinti"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Antraštė"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Pavadinimas"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "Turinys"
+
+# from: GTK 3
+msgctxt "TreeviewLabelDomain"
+msgid "Domain"
+msgstr "Sritis"
+
+# from: GTK 3
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "Kelias"
+
+# from: GNOME Settings
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Paskutinį kartą naudota"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Versija"
+
+# from: GTK 3
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Tipas"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelIssuer"
+msgid "Issuer"
+msgstr "Išdavėjas"
+
+# from: Xfce exo
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Aplankas"
+
+# from: Xfce xfce4-session
+msgctxt "CookieManagerSession"
+msgid "Session"
+msgstr "Seansas"
+
+# from: Gnumeric
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "Dokumentacija"
+
+# from: KDE Frameworks
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Šiandien"
+
+# from: GTK 3
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Vakar"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "Sekmadienis"
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "Pirmadienis"
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "Antradienis"
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "Trečiadienis"
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "Ketvirtadienis"
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "Penktadienis"
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "Šeštadienis"
+
+# from: Geany
+msgctxt "Info"
+msgid "Info"
+msgstr "Informacija"
+
+# from: GTK 3
+msgctxt "Open"
+msgid "Open"
+msgstr "Atverti"
+
+# from: GTK 3
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Išeiti"
+
+# from: Gnumeric
+msgctxt "Page"
+msgid "Page"
+msgstr "Puslapis"
+
+# from: GTK 3
+msgctxt "Object"
+msgid "Object"
+msgstr "Objektas"
+
+# from: KDE KIO
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Naršyti"
+
+# from: GTK 3
+msgctxt "View"
+msgid "Display"
+msgstr "Displėjus"
+
+# from: GNOME Shell
+msgctxt "Utilities"
+msgid "Utilities"
+msgstr "Įrankiai"
+
+# from: GTK 3
+msgctxt "Help"
+msgid "Help"
+msgstr "Pagalba"
+
+# from: Geany
+msgctxt "Export"
+msgid "Export"
+msgstr "Eksportas"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: GTK 3
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Tekstas"
+
+# from: Geany
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Informacija"
+
+# from: GTK 3
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Įrašyti"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Spausdinti"
+
+# from: Geany
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Įkelti iš naujo"
+
+# from: GTK 3
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Įrašyti"
+
+# from: GTK 3
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Įrašyti"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Paveikslai"
+
+# from: Gnumeric
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Įrankių juostos"
+
+# from: Xfce xfce4-settings
+msgctxt "ToolButtons"
+msgid "Buttons"
+msgstr "Mygtukai"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Žurnalas"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Slapukai"
+
+# from: GNOME Shell
+msgctxt "Window"
+msgid "Window"
+msgstr "Langas"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Padėkos"
+
+# from: Geany
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "Įrankių juosta"
+
+# from: GTK 3
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Pasirinkimas"
+
+# from: GTK 3
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Keisti"
+
+# from: GTK 3
+msgctxt "New"
+msgid "New"
+msgstr "Naujas"
+
+# from: Gnumeric
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Išplėsti"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Suskleisti"
+
+# from: Xfce thunar
+msgctxt "Tree"
+msgid "Tree"
+msgstr "Medis"
+
+# from: LibreOffice
+msgctxt "TreeExport"
+msgid "Export..."
+msgstr "Eksportuoti…"
+
+# from: Gnumeric
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Katalogas"
+
+# from: GTK 3
+msgctxt "Link"
+msgid "Address"
+msgstr "Adresas"
+
+# from: Gnumeric
+msgctxt "All"
+msgid "All"
+msgstr "Visus"
+
+# from: Gnumeric
+msgctxt "Folders"
+msgid "Directories"
+msgstr "Katalogai"
+
+# from: GNOME Settings
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Adresai"
+
+# from: GNOME Settings
+msgctxt "Languages"
+msgid "Language"
+msgstr "Kalba"
+
+# from: Xfce xfce4-settings
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Šriftai"
+
+# from: GTK 3
+msgctxt "Display"
+msgid "Display"
+msgstr "Displėjus"
+
+# from: Xfce thunar
+msgctxt "CloseTab"
+msgid "Close tab"
+msgstr "Užverti kortelę"
+
+# from: Xfce libxfce4ui
+msgctxt "CloseWindow"
+msgid "Close window"
+msgstr "Užverti langą"
+
+# from: Geany
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Išsaugoti kaip"
+
+# from: GTK 3
+msgctxt "About"
+msgid "About"
+msgstr "Apie"
+
+# from: Geany
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Spausdinti..."
+
+# from: GTK 3
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Iškirpti"
+
+# from: GTK 3
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Kopijuoti"
+
+# from: GTK 3
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Įdėti"
+
+# from: GTK 3
+msgctxt "SelectAllNS"
+msgid "Select all"
+msgstr "Pažymėti viską"
+
+# from: Gnumeric
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Taisyti mastelį"
+
+# from: Gnumeric
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Normalus"
+
+# from: Geany
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Nustatymai"
+
+# from: GTK 3
+msgctxt "Close"
+msgid "Close"
+msgstr "Užverti"
+
+# from: Gnumeric
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Rėmelis"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Nutraukti"
+
+# from: Xfce thunar
+msgctxt "gtkSizeInfo"
+msgid "%s of %s"
+msgstr "%s iš %s"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "Progresas"
+
+# from: KDE Frameworks
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Išsamiau"
+
+# from: GNOME Settings
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Greitis"
+
+# from: GTK 3
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Klaida"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Atsisakyta"
+
+# from: GTK 3
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "nežinoma"
+
+# from: KDE Frameworks
+msgctxt "gtkOpenMenu"
+msgid "Open Menu"
+msgstr "Atverti meniu"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Failas"
+
+# from: GTK 3
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Keisti"
+
+# from: Geany
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Rodymas"
+
+# from: KDE KIO
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Naršyti"
+
+# from: GTK 3
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Įrankiai"
+
+# from: GTK 3
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Pagalba"
+
+# from: KDE Dolphin
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Nauja kortelė"
+
+# from: KDE Dolphin
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Naujas langas"
+
+# from: Geany
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Atverti failą"
+
+# from: KDE Frameworks
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Užverti langą"
+
+# from: Geany
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Eksportas"
+
+# from: Geany
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Spausdinti..."
+
+# from: GTK 3
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Išeiti"
+
+# from: GTK 3
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Iškirpti"
+
+# from: GTK 3
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Kopijuoti"
+
+# from: GTK 3
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Įdėti"
+
+# from: GTK 3
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Ištrinti"
+
+# from: GTK 3
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Pažymėti viską"
+
+# from: Geany
+msgctxt "gtkFind"
+msgid "_Find…"
+msgstr "Ieškoti..."
+
+# from: GTK 3
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Nustatymai"
+
+# from: GTK 3
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Sustabdyti"
+
+# from: Geany
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Įkelti iš naujo"
+
+# from: GNOME Settings
+msgctxt "gtkZoomPlus"
+msgid "Zoom _in"
+msgstr "Pritraukti"
+
+# from: GNOME Settings
+msgctxt "gtkZoomMinus"
+msgid "Zoom _out"
+msgstr "Atitraukti"
+
+# from: GTK 3
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "Visame ekrane"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Pirminis tekstas"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Paveikslai"
+
+# from: Gnumeric
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Įrankių juostos"
+
+# from: Geany
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Tabuliavimas"
+
+# from: KDE Dolphin
+msgctxt "gtkDeveloper"
+msgid "De_veloper"
+msgstr "Programuotojas"
+
+# from: GTK 3
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Grįžti"
+
+# from: GTK 3
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Forward"
+
+# from: GTK 3
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Asmeninis aplankas"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Pridėti žymelę…"
+
+# from: Thunderbird
+msgctxt "gtkShowCookies"
+msgid "Show _Cookies…"
+msgstr "Rodyti slapukus…"
+
+# from: Xfce thunar
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Atverti vietą..."
+
+# from: Xfce thunar
+msgctxt "gtkCloseTab"
+msgid "_Close tab"
+msgstr "Užverti kortelę"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Atverti saitą naujoje kortelėje"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Atverti saitą naujame lange"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Paieška tinklalapyje"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Viską paryškinti"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Skirti raidžių lygį"
+
+# from: Gnumeric
+msgctxt "preferencesMainTabtitle"
+msgid "Main"
+msgstr "Pagrindinis"
+
+# from: Geany
+msgctxt "preferencesStartup"
+msgid "<b>Startup</b>"
+msgstr "<b>Paleidimas</b>"
+
+# from: Gnumeric
+msgctxt "preferencesStartupPage"
+msgid "Page:"
+msgstr "Puslapis:"
+
+# from: Geany
+msgctxt "preferencesSearch"
+msgid "<b>Search</b>"
+msgstr "<b>Paieška</b>"
+
+# from: Geany
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Vieta:"
+
+# from: Geany
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Išvaizda"
+
+# from: KDE Dolphin
+msgctxt "preferencesTabsAlways"
+msgid "Always show tab bar"
+msgstr "Visada rodyti kortelių juostą"
+
+# from: Geany
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Padėtis:"
+
+# from: GNOME Shell
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Langas"
+
+# from: GTK 3
+msgctxt "preferencesDeveloperViewTab"
+msgid "Tab"
+msgstr "Tab"
+
+# from: Geany
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Redaktorius"
+
+# from: Geany
+msgctxt "preferencesToolbar"
+msgid "<b>Toolbar</b>"
+msgstr "<b>Įrankių juosta</b>"
+
+# from: GTK 3
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Numatyta"
+
+# from: GTK 3
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Viršus"
+
+# from: GTK 3
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Kairėn"
+
+# from: GTK 3
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Apačia"
+
+# from: GTK 3
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Dešinėn"
+
+# from: Geany
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Tik tekstas"
+
+# from: Gnumeric
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "Turinys"
+
+# from: Gnumeric
+msgctxt "preferencesControl"
+msgid "<b>Control</b>"
+msgstr "<b>Valdymas</b>"
+
+# from: Geany
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Įjungti"
+
+# from: Geany
+msgctxt "preferencesFonts"
+msgid "<b>Fonts</b>"
+msgstr "<b>Šriftai</b>"
+
+# from: GTK 3
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Numatyta"
+
+# from: GTK 3
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Dydis"
+
+# from: GTK 3
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Peržiūra"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeSerif"
+msgid "Serif"
+msgstr "Serifinis"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeMonospace"
+msgid "Monospace"
+msgstr "Lygiaplotis"
+
+# from: Thunderbird
+msgctxt "preferencesPrivacyTabtitle"
+msgid "Privacy"
+msgstr "Privatumas"
+
+# from: Xfce xfce4-panel
+msgctxt "preferencesGeneral"
+msgid "<b>General</b>"
+msgstr "<b>Bendra</b>"
+
+# from: GTK 3
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Tinklas"
+
+# from: GNOME Settings
+msgctxt "preferencesProxyHost"
+msgid "Host"
+msgstr "Kompiuterio pavadinimas"
+
+# from: GTK 3
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Naudotojo vardas"
+
+# from: GTK 3
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Slaptažodis"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Xfce xfdesktop
+msgctxt "preferencesAppearance"
+msgid "<b>Appearance</b>"
+msgstr "<b>Išvaizda</b>"
+
+# from: Gnumeric
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Pradinis"
+
+# from: GTK 3
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "Objektas"
+
+# from: KDE KIO
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Nuoroda"
+
+# from: GTK 3
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Pasirinkimas"
+
+# from: GNOME Settings
+msgctxt "con_cache"
+msgid "Cache"
+msgstr "Podėlis"
+
+# from: Thunderbird
+msgctxt "con_connect"
+msgid "Connection"
+msgstr "Ryšys"
+
+# from: Gnumeric
+msgctxt "con_content"
+msgid "Content"
+msgstr "Turinys"
+
+# from: Xfce xfce4-settings
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Šriftai"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Paveikslai"
+
+# from: Geany
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "Sąsaja"
+
+# from: GNOME Settings
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Kalba"
+
+# from: GNOME Settings
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "Atmintis"
+
+# from: GNOME Settings
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Sauga"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Grafiniai apvalkalai"
+
+# from: GTK 3
+msgctxt "con_general"
+msgid "General"
+msgstr "Bendra"
+
+# from: Xfce xfce4-settings
+msgctxt "con_rendering"
+msgid "Rendering"
+msgstr "Atvaizdavimas"
+
+# from: GTK 3
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Išsamiau"
+
+# from: GTK 3
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Nustatymai"
+
+# from: KDE KIO
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: Gnumeric
+msgctxt "Scripting"
+msgid "Scripting"
+msgstr "Scenarijai"
+
+# from: GTK 3
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Įvairūs"
+
+# from: Gnumeric
+msgctxt "Screen"
+msgid "Screen"
+msgstr "Ekranas"
+
+# from: GTK 3
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Tema"
+
+# from: GTK 3
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Animacijos"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "Nėra"
+
+# from: Xfce xfdesktop
+msgctxt "Scaled"
+msgid "Scaled"
+msgstr "Mastelinis"
+
+# from: GTK 3
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Skiriamoji geba"
+
+# from: Xfce xfce4-settings
+msgctxt "DPI"
+msgid "DPI"
+msgstr "DPI"
+
+# from: KDE Frameworks
+msgctxt "FontSerif"
+msgid "Serif"
+msgstr "Serifinis"
+
+# from: GTK 3
+msgctxt "Default"
+msgid "Default"
+msgstr "Numatyta"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Šrifto dydis"
+
+# from: Gnumeric
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Minimumas"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "pt"
+
+# from: GTK 3
+msgctxt "Size"
+msgid "Size"
+msgstr "Dydis"
+
+# from: KDE Dolphin
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Trukmė"
+
+# from: KDE KIO
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Atsiuntimai"
+
+# from: Geany
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "Iškarpinė"
+
+# from: Geany
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Įjungti"
+
+# from: KDE KIO
+msgctxt "Sticky"
+msgid "Sticky"
+msgstr "Lipni"
+
+# from: Xfce xfce4-panel
+msgctxt "Behaviour"
+msgid "Behaviour"
+msgstr "Elgsena"
+
+# from: Xfce xfwm4
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Paraštės"
+
+# from: GTK 3
+msgctxt "Top"
+msgid "Top"
+msgstr "Viršus"
+
+# from: GTK 3
+msgctxt "Left"
+msgid "Left"
+msgstr "Kairėn"
+
+# from: GTK 3
+msgctxt "Right"
+msgid "Right"
+msgstr "Dešinėn"
+
+# from: GTK 3
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Apačia"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: Gnumeric
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Taisyti mastelį"
+
+# from: Geany
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Išvaizda"

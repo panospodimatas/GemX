@@ -1,0 +1,644 @@
+# geany in bg: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bg\n"
+
+# from: LibreOffice
+#: data/geany.glade:147
+msgid "_Hide Toolbar"
+msgstr "Скриване на лентата с инструменти"
+
+# from: GTK 3
+#: data/geany.glade:319
+msgid "I_nsert"
+msgstr "Insert"
+
+# from: KDE Frameworks
+#: data/geany.glade:357 data/geany.glade:7373
+msgid "_More"
+msgstr "Допълнителни"
+
+# from: Xfce xfce4-session
+#: data/geany.glade:1013
+msgid "<b>Shutdown</b>"
+msgstr "<b>Изключване</b>"
+
+# from: KDE KIO
+#: data/geany.glade:1224
+msgid "Startup"
+msgstr "Начално стартиране"
+
+# from: GTK 3
+#: data/geany.glade:1506
+msgid "Miscellaneous"
+msgstr "Допълнителни"
+
+# from: GTK 3
+#: data/geany.glade:1607 src/stash.c:1223
+msgid "Name"
+msgstr "Име"
+
+# from: GNOME Settings
+#: data/geany.glade:1622
+msgid "Appearance"
+msgstr "Външен вид"
+
+# from: Firefox
+#: data/geany.glade:1667
+msgid "Show sidebar"
+msgstr "Странична лента"
+
+# from: LibreOffice
+#: data/geany.glade:1691 data/geany.glade:1777
+msgid "Position:"
+msgstr "Позиция:"
+
+# from: LibreOffice
+#: data/geany.glade:2633
+msgid "_Text only"
+msgstr "Само текст"
+
+# from: GTK 3
+#: data/geany.glade:3112
+msgid "Always"
+msgstr "Винаги"
+
+# from: Xfce xfce4-panel
+#: data/geany.glade:3152
+msgid "Features"
+msgstr "Функции"
+
+# from: GTK 3
+#: data/geany.glade:3231 data/geany.glade:8987
+msgid "_Width:"
+msgstr "Широчина"
+
+# from: LibreOffice
+#: data/geany.glade:3357 data/geany.glade:7711 data/geany.glade:9117
+msgid "_Tabs"
+msgstr "Табулатори"
+
+# from: GTK 3
+#: data/geany.glade:4137 data/geany.glade:9364
+msgid "Column:"
+msgstr "Колона:"
+
+# from: Gnumeric
+#: data/geany.glade:4152
+msgid "Color:"
+msgstr "Цвят:"
+
+# from: GTK 3
+#: data/geany.glade:4266
+msgid "Enabled"
+msgstr "Включен"
+
+# from: GTK 3
+#: data/geany.glade:4370
+msgid "Display"
+msgstr "Дисплей"
+
+# from: LibreOffice
+#: data/geany.glade:5403
+msgid "Date:"
+msgstr "Дата: "
+
+# from: GNOME Settings
+#: data/geany.glade:5593
+msgid "C_hange"
+msgstr "Смяна"
+
+# from: Gnumeric
+#: data/geany.glade:5672
+msgid "Command:"
+msgstr "Команда:"
+
+# from: GTK 3
+#: data/geany.glade:5934 src/prefs.c:1715
+msgid "Printing"
+msgstr "Отпечатване"
+
+# from: Gnumeric
+#: data/geany.glade:5969
+msgid "Font:"
+msgstr "Шрифт:"
+
+# from: KDE Frameworks
+#: data/geany.glade:6519 data/geany.glade:8090
+msgid "_Open..."
+msgstr "Отваряне…"
+
+# from: KDE Frameworks
+#: data/geany.glade:6563
+msgid "Save _As..."
+msgstr "Запазване като…"
+
+# from: GTK 3
+#: data/geany.glade:6642
+msgid "Page Set_up"
+msgstr "Настройки на листите"
+
+# from: KDE Frameworks
+#: data/geany.glade:6649
+msgid "_Print..."
+msgstr "Отпечатване…"
+
+# from: GTK 3
+#: data/geany.glade:7209
+msgid "Preference_s"
+msgstr "Настройки"
+
+# from: KDE Frameworks
+#: data/geany.glade:7245
+msgid "_Find..."
+msgstr "Търсене…"
+
+# from: KDE Frameworks
+#: data/geany.glade:7291
+msgid "_Replace..."
+msgstr "Замяна…"
+
+# from: KDE Frameworks
+#: data/geany.glade:7360
+msgid "_Go to Line..."
+msgstr "Отиване на ред…"
+
+# from: Gnumeric
+#: data/geany.glade:7769
+msgid "_1"
+msgstr "1"
+
+# from: Gnumeric
+#: data/geany.glade:7778
+msgid "_2"
+msgstr "2"
+
+# from: Gnumeric
+#: data/geany.glade:7788
+msgid "_3"
+msgstr "3"
+
+# from: Gnumeric
+#: data/geany.glade:7798
+msgid "_4"
+msgstr "4"
+
+# from: KDE Dolphin
+#: data/geany.glade:7809
+msgid "_5"
+msgstr "5"
+
+# from: Gnumeric
+#: data/geany.glade:7819
+msgid "_6"
+msgstr "6"
+
+# from: Gnumeric
+#: data/geany.glade:7839
+msgid "_8"
+msgstr "8"
+
+# from: KDE Frameworks
+#: data/geany.glade:8068
+msgid "_New..."
+msgstr "Нова…"
+
+# from: KDE KIO
+#: data/geany.glade:8475
+msgid "Documents"
+msgstr "Документи"
+
+# from: GTK 3
+#: data/geany.glade:8752
+msgid "_Name:"
+msgstr "Име:"
+
+# from: Gnumeric
+#: data/geany.glade:8768
+msgid "_Description:"
+msgstr "Описание:"
+
+# from: LibreOffice
+#: data/geany.glade:8940 src/keybindings.c:321
+msgid "Project"
+msgstr "Проект"
+
+# from: Xfce xfce4-settings
+#: data/geany.glade:9352
+msgid "Display:"
+msgstr "Дисплей"
+
+# from: GTK 3
+#: data/geany.glade:9393
+msgid "Custom"
+msgstr "Друг цвят"
+
+# from: GTK 3
+#: data/geany.glade:9739
+msgid "Size:"
+msgstr "Размер:"
+
+# from: KDE KIO
+#: data/geany.glade:9755
+msgid "Location:"
+msgstr "Местоположение:"
+
+# from: Gnumeric
+#: data/geany.glade:9787
+msgid "Encoding:"
+msgstr "Кодиране:"
+
+# from: KDE KIO
+#: data/geany.glade:9803
+msgid "Modified:"
+msgstr "Последна промяна:"
+
+# from: KDE KIO
+#: data/geany.glade:9835
+msgid "Accessed:"
+msgstr "Последен достъп:"
+
+# from: GTK 3
+#: src/build.c:1787
+msgid "Reset"
+msgstr "Нулиране"
+
+# from: GTK 3
+#: src/build.c:2404 src/build.c:2434 src/build.c:2636
+msgid "_Execute"
+msgstr "Изпълняване"
+
+# from: GNOME libadwaita
+#: src/dialogs.c:340
+msgid "_More Options"
+msgstr "Повече настройки"
+
+# from: Gnumeric
+#: src/dialogs.c:419
+msgctxt "Open dialog action"
+msgid "_View"
+msgstr "Преглед"
+
+# from: GTK 3
+#: src/dialogs.c:639
+msgid "R_ename"
+msgstr "Преименуване"
+
+# from: KDE Frameworks
+#: src/document.c:2000 src/document.c:3581
+msgid "_Overwrite"
+msgstr "Презаписване"
+
+# from: GTK 3
+#: src/highlighting.c:1323
+msgid "Default"
+msgstr "Стандартен"
+
+# from: GTK 3
+#: src/keybindings.c:310 src/tagmanager/tm_parser.c:906
+msgid "File"
+msgstr "Файл"
+
+# from: Firefox
+#: src/keybindings.c:312
+msgid "Clipboard"
+msgstr "Клипборд"
+
+# from: GTK 3
+#: src/keybindings.c:313
+msgid "Select"
+msgstr "Избор"
+
+# from: Gnumeric
+#: src/keybindings.c:314
+msgid "Format"
+msgstr "Форматиране"
+
+# from: GTK 3
+#: src/keybindings.c:315
+msgid "Insert"
+msgstr "Insert"
+
+# from: Gnumeric
+#: src/keybindings.c:316
+msgid "Settings"
+msgstr "Настройки"
+
+# from: GTK 3
+#: src/keybindings.c:317
+msgid "Search"
+msgstr "Търсене"
+
+# from: GTK 3
+#: src/keybindings.c:320 src/tagmanager/tm_parser.c:943
+msgid "Document"
+msgstr "Документ"
+
+# from: GTK 3
+#: src/keybindings.c:324 src/keybindings.c:722
+msgid "Help"
+msgstr "Помощ"
+
+# from: Xfce xfwm4
+#: src/keybindings.c:325
+msgid "Focus"
+msgstr "Фокус"
+
+# from: GTK 3
+#: src/keybindings.c:364
+msgid "Quit"
+msgstr "Спиране на програмата"
+
+# from: GTK 3
+#: src/keybindings.c:433
+msgid "Copy"
+msgstr "Копиране"
+
+# from: GNOME Settings
+#: src/keybindings.c:1000
+msgid "Keyboard Shortcuts"
+msgstr "Клавишни комбинации"
+
+# from: GLib
+#: src/libmain.c:128 src/libmain.c:142
+msgid "FILE"
+msgstr "ФАЙЛ"
+
+# from: GTK 3
+#: src/log.c:187
+msgid "Cl_ear"
+msgstr "Изчистване"
+
+# from: GTK 3
+#: src/msgwindow.c:658
+msgid "C_opy"
+msgstr "Копиране"
+
+# from: GTK 3
+#: src/notebook.c:479
+msgid "Open in New _Window"
+msgstr "Отваряне в нов прозорец"
+
+# from: Gnumeric
+#: src/plugins.c:1219
+msgid "_Plugin Manager"
+msgstr "Мениджър на Plugin-и"
+
+# from: Gnumeric
+#: src/plugins.c:1729
+msgid "Active"
+msgstr "Активен"
+
+# from: GNOME Shell
+#: src/prefs.c:1582
+msgid "_Allow"
+msgstr "Позволяване"
+
+# from: LibreOffice
+#: src/search.c:347
+msgid "Search _backwards"
+msgstr "Търсене назад"
+
+# from: Xfce thunar
+#: src/search.c:353 src/search.c:1007
+msgid "C_ase sensitive"
+msgstr "Разграничаване на малки и главни букви"
+
+# from: Gnumeric
+#: src/search.c:495 src/search.c:669 src/search.c:914
+msgid "_Search for:"
+msgstr "Търсене за:"
+
+# from: LibreOffice
+#: src/search.c:523
+msgid "_Find All"
+msgstr "Търсене - всички"
+
+# from: LibreOffice
+#: src/search.c:672
+msgid "Replace wit_h:"
+msgstr "Замяна с:"
+
+# from: KDE KIO
+#: src/search.c:721
+msgid "Re_place All"
+msgstr "Замяна на всички"
+
+# from: Gnumeric
+#: src/search.c:863
+msgid "all"
+msgstr "всичко"
+
+# from: Gnumeric
+#: src/search.c:977
+msgid "E_ncoding:"
+msgstr "Кодиране:"
+
+# from: KDE Dolphin
+#: src/search.c:1818
+msgid "Searching..."
+msgstr "Търсене…"
+
+# from: GLib
+#. Translators: this is from glib
+#: src/spawn.c:128
+msgid "Text was empty (or contained only whitespace)"
+msgstr "Текстът е празен (или съдържа само празни знаци)"
+
+# from: GTK 3
+#: src/stash.c:1230
+msgid "Value"
+msgstr "Стойност"
+
+# from: KDE KIO
+#: src/symbols.c:2232
+msgid "Sort by _Name"
+msgstr "Сортиране по име"
+
+# from: KDE Frameworks
+#: src/toolbar.c:82
+msgid "Print document"
+msgstr "Отпечатване на документа"
+
+# from: Xfce xfce4-panel
+#: src/toolbar.c:584
+msgid "Separator"
+msgstr "Разделител"
+
+# from: Xfce thunar
+#: src/toolbar.c:585
+msgid "--- Separator ---"
+msgstr "--- Разделител ---"
+
+# from: GTK 3
+#: src/tools.c:376
+msgid "ID"
+msgstr "Идентификатор"
+
+# from: Xfce xfce4-panel
+#: src/ui_utils.c:2217
+msgid "Close All"
+msgstr "Затваряне на всички"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:165 src/tagmanager/tm_parser.c:301
+#: src/tagmanager/tm_parser.c:596 src/tagmanager/tm_parser.c:1188
+msgid "Labels"
+msgstr "Етикети"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:288
+msgid "Strings"
+msgstr "Низове"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:348
+msgid "Tables"
+msgstr "Таблици"
+
+# from: Firefox
+#: src/tagmanager/tm_parser.c:350
+msgid "Views"
+msgstr "Изгледи"
+
+# from: KDE Dolphin
+#: src/tagmanager/tm_parser.c:628
+msgid "Title"
+msgstr "Заглавие"
+
+# from: KDE Frameworks
+#: src/tagmanager/tm_parser.c:712
+msgid "Components"
+msgstr "Компоненти"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:837
+msgid "Instances"
+msgstr "Екземпляри"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:843
+msgid "Signals"
+msgstr "Сигнали"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:905
+msgid "Program"
+msgstr "Програма"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:909
+msgid "Paragraph"
+msgstr "Абзац"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:910
+msgid "Group"
+msgstr "Групиране"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:911 src/tagmanager/tm_parser.c:1320
+msgid "Data"
+msgstr "Данни"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:912
+msgid "Copies"
+msgstr "Разпечатки"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:960
+msgid "Steps"
+msgstr "Стъпки"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:1064
+msgid "Fields"
+msgstr "Полета"
+
+# from: Thunderbird
+#: src/tagmanager/tm_parser.c:1177
+msgid "Tasks"
+msgstr "Задачи"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:1319
+msgid "Resources"
+msgstr "Ресурси"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:1322
+msgid "Variable"
+msgstr "Променлива"
+
+# from: GNOME Settings
+#: src/tagmanager/tm_parser.c:1324
+msgid "Outputs"
+msgstr "Изходи"
+
+# from: KDE KIO
+#: plugins/classbuilder.c:471 plugins/classbuilder.c:473
+msgid "Class"
+msgstr "Клас"
+
+# from: Gnumeric
+#: plugins/classbuilder.c:533
+msgid "Options"
+msgstr "Опции"
+
+# from: LibreOffice
+#: plugins/htmlchars.c:486
+msgid "Special Characters"
+msgstr "Специални знаци"
+
+# from: Xfce thunar
+#: plugins/filebrowser.c:49
+msgid "File Browser"
+msgstr "Файлов браузър"
+
+# from: GTK 3
+#: plugins/filebrowser.c:684
+msgid "Show _Hidden Files"
+msgstr "Показване на скритите файлове"
+
+# from: GTK 3
+#: plugins/filebrowser.c:924
+msgid "Home"
+msgstr "Домашна папка"
+
+# from: KDE Frameworks
+#: plugins/filebrowser.c:943
+msgid "Filter:"
+msgstr "Филтър:"
+
+# from: GLib
+#: plugins/filebrowser.c:1279
+msgid "Show hidden files"
+msgstr "Показване на скритите файлове"
+
+# from: Gnumeric
+#: plugins/saveactions.c:1077 plugins/saveactions.c:1081
+msgid "Select Directory"
+msgstr "Избор на папка"
+
+# from: Gnumeric
+#: plugins/saveactions.c:1343
+msgid "Auto Save"
+msgstr "Авоматично запазване"
+
+# from: GNOME Settings
+#: plugins/saveactions.c:1367
+msgid "seconds"
+msgstr "секунди"
+
+# from: Gnumeric
+#: plugins/splitwindow.c:416
+msgid "_Top and Bottom"
+msgstr "Горна и Долна"
+
+# from: Gnumeric
+#: plugins/splitwindow.c:434
+msgid "Top and Bottom"
+msgstr "Горна и Долна"

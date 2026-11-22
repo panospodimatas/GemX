@@ -1,0 +1,102 @@
+# geany in lb: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lb\n"
+
+# from: LibreOffice
+#: data/geany.glade:319
+msgid "I_nsert"
+msgstr "Afügen"
+
+# from: LibreOffice
+#: data/geany.glade:357 data/geany.glade:7373
+msgid "_More"
+msgstr "Méi"
+
+# from: LibreOffice
+#: data/geany.glade:1607 src/stash.c:1223
+msgid "Name"
+msgstr "Numm"
+
+# from: LibreOffice
+#: data/geany.glade:3231 data/geany.glade:8987
+msgid "_Width:"
+msgstr "Breet:"
+
+# from: LibreOffice
+#: data/geany.glade:6563
+msgid "Save _As..."
+msgstr "Späicheren als..."
+
+# from: LibreOffice
+#: data/geany.glade:6649
+msgid "_Print..."
+msgstr "Printen..."
+
+# from: LibreOffice
+#: data/geany.glade:9803
+msgid "Modified:"
+msgstr "Verännert:"
+
+# from: KDE Frameworks
+#: src/build.c:1787
+msgid "Reset"
+msgstr "Zerécksetzen"
+
+# from: KDE Frameworks
+#: src/dialogs.c:419
+msgctxt "Open dialog action"
+msgid "_View"
+msgstr "Usiicht"
+
+# from: LibreOffice
+#: src/highlighting.c:1323
+msgid "Default"
+msgstr "Standard"
+
+# from: KDE Frameworks
+#: src/keybindings.c:364
+msgid "Quit"
+msgstr "Ophalen"
+
+# from: KDE Frameworks
+#: src/log.c:187
+msgid "Cl_ear"
+msgstr "Eidelmaachen"
+
+# from: KDE Frameworks
+#: src/msgwindow.c:658
+msgid "C_opy"
+msgstr "Kopéieren"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:348
+msgid "Tables"
+msgstr "Tabellen"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:628
+msgid "Title"
+msgstr "Titel"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:909
+msgid "Paragraph"
+msgstr "Paragraphe"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:910
+msgid "Group"
+msgstr "Grupp"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:911 src/tagmanager/tm_parser.c:1320
+msgid "Data"
+msgstr "Daten"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:1064
+msgid "Fields"
+msgstr "Felder"

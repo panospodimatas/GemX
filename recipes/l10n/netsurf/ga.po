@@ -1,0 +1,1131 @@
+# netsurf in ga: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ga\n"
+
+# from: GTK 3
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Tá"
+
+# from: GTK 3
+msgctxt "No"
+msgid "No"
+msgstr "Níl"
+
+# from: LibreOffice
+msgctxt "obj"
+msgid "object"
+msgstr "réad"
+
+# from: GTK 3
+msgctxt "OK"
+msgid "OK"
+msgstr "Tá go Maith"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "G"
+
+# from: LibreOffice
+msgctxt "kBytes"
+msgid " kB"
+msgstr "kB"
+
+# from: LibreOffice
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: LibreOffice
+msgctxt "GBytes"
+msgid " GB"
+msgstr "GB"
+
+# from: KDE Dolphin
+msgctxt "MiBytes"
+msgid " MiB"
+msgstr " MiB"
+
+# from: KDE Frameworks
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Athshocraigh"
+
+# from: GTK 3
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Roghnaigh"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Anaithnid"
+
+# from: LibreOffice
+msgctxt "Processing"
+msgid "Processing"
+msgstr "Á Phróiseáil"
+
+# from: LibreOffice
+msgctxt "Formatting"
+msgid "Formatting"
+msgstr "Formáidiú"
+
+# from: GNOME Settings
+msgctxt "Done"
+msgid "Done"
+msgstr "Críochnaithe"
+
+# from: GNOME Settings
+msgctxt "Stopped"
+msgid "Stopped"
+msgstr "Stadta"
+
+# from: GTK 3
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "Tá go Maith"
+
+# from: GTK 3
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "Tá go Maith"
+
+# from: KDE Dolphin
+msgctxt "HTTP201"
+msgid "Created"
+msgstr "Cruthaithe"
+
+# from: KDE Dolphin
+msgctxt "HTTP403"
+msgid "Forbidden"
+msgstr "Toirmiscthe"
+
+# from: Gnumeric
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Comhadlann"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "Ainm"
+
+# from: KDE KIO
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Méid"
+
+# from: Gnumeric
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Dáta"
+
+# from: Gnumeric
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Am"
+
+# from: Gnumeric
+msgctxt "FileType"
+msgid "Type"
+msgstr "Cineál"
+
+# from: GTK 3
+msgctxt "Next"
+msgid "Next"
+msgstr "Ar Aghaidh"
+
+# from: GTK 3
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Roimhe Seo"
+
+# from: LibreOffice
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Taispeáin Uile"
+
+# from: GTK 3
+msgctxt "Username"
+msgid "Username"
+msgstr "Ainm úsáideora"
+
+# from: GTK 3
+msgctxt "Password"
+msgid "Password"
+msgstr "Focal faire"
+
+# from: GTK 3
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Cealaigh"
+
+# from: Debian apt
+msgctxt "TimeoutTitle"
+msgid "Connection timed out"
+msgstr "Chuaigh an nasc amach as an am"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Back"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Glac Leo"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Diúltaigh"
+
+# from: LibreOffice
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Printéir"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Anaithnid"
+
+# from: GTK 3
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Scrios"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Teideal"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Ainm"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "Ábhar"
+
+# from: GTK 3
+msgctxt "TreeviewLabelDomain"
+msgid "Domain"
+msgstr "Fearann"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "Conair"
+
+# from: GNOME Settings
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Úsáid is déanaí"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Leagan"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Cineál"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelIssuer"
+msgid "Issuer"
+msgstr "Eisitheoir"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Fillteán"
+
+# from: KDE Dolphin
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "Doiciméadú"
+
+# from: KDE Frameworks
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Inniu"
+
+# from: GTK 3
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Inné"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "Dé Domhnaigh"
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "Dé Luain"
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "Dé Máirt"
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "Dé Céadaoin"
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "Déardaoin"
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "Dé hAoine"
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "Dé Sathairn"
+
+# from: LibreOffice
+msgctxt "Info"
+msgid "Info"
+msgstr "Eolas"
+
+# from: GTK 3
+msgctxt "Open"
+msgid "Open"
+msgstr "Oscail"
+
+# from: GTK 3
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Scoir"
+
+# from: Gnumeric
+msgctxt "Page"
+msgid "Page"
+msgstr "Leathanach"
+
+# from: LibreOffice
+msgctxt "Object"
+msgid "Object"
+msgstr "Réad"
+
+# from: KDE KIO
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Nascleanúint"
+
+# from: GTK 3
+msgctxt "View"
+msgid "Display"
+msgstr "Display"
+
+# from: GTK 3
+msgctxt "Help"
+msgid "Help"
+msgstr "Cabhair"
+
+# from: LibreOffice
+msgctxt "Export"
+msgid "Export"
+msgstr "Easpórtáil"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Gnumeric
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Téacs"
+
+# from: LibreOffice
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Eolas"
+
+# from: GTK 3
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Sábháil"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Priontáil"
+
+# from: KDE KIO
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Athluchtaigh"
+
+# from: GTK 3
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Sábháil"
+
+# from: GTK 3
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Sábháil"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Íomhánna"
+
+# from: Firefox
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Barraí Uirlisí"
+
+# from: GNOME Settings
+msgctxt "History"
+msgid "History"
+msgstr "Stair"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Fianáin"
+
+# from: Firefox
+msgctxt "Window"
+msgid "Window"
+msgstr "Fuinneog"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Admhálacha"
+
+# from: LibreOffice
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "Barra Uirlisí"
+
+# from: KDE Dolphin
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Roghnúchán"
+
+# from: GTK 3
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Cuir in eagar"
+
+# from: GTK 3
+msgctxt "New"
+msgid "New"
+msgstr "Nua"
+
+# from: LibreOffice
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Leathnaigh"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Laghdaigh"
+
+# from: LibreOffice
+msgctxt "TreeExport"
+msgid "Export..."
+msgstr "Easpórtáil..."
+
+# from: Gnumeric
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Comhadlann"
+
+# from: Gnumeric
+msgctxt "Link"
+msgid "Address"
+msgstr "Seoladh"
+
+# from: Gnumeric
+msgctxt "All"
+msgid "All"
+msgstr "Uile"
+
+# from: Gnumeric
+msgctxt "Folders"
+msgid "Directories"
+msgstr "Comhadlanna"
+
+# from: GNOME Settings
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Seoltaí"
+
+# from: GNOME Settings
+msgctxt "Languages"
+msgid "Language"
+msgstr "Teanga"
+
+# from: LibreOffice
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Clófhoirne"
+
+# from: GTK 3
+msgctxt "Display"
+msgid "Display"
+msgstr "Display"
+
+# from: LibreOffice
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Sábháil mar"
+
+# from: GTK 3
+msgctxt "About"
+msgid "About"
+msgstr "Maidir Leis Seo"
+
+# from: LibreOffice
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Priontáil..."
+
+# from: GTK 3
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Gearr"
+
+# from: GTK 3
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Cóipeáil"
+
+# from: GTK 3
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Greamaigh"
+
+# from: GTK 3
+msgctxt "SelectAllNS"
+msgid "Select all"
+msgstr "Roghnaigh uile"
+
+# from: GNOME Settings
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Scálaigh"
+
+# from: Gnumeric
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Gnáth"
+
+# from: KDE Frameworks
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Socruithe"
+
+# from: Thunderbird
+msgctxt "LinkNewTab"
+msgid "Open in new tab"
+msgstr "Oscail i gcluaisín nua"
+
+# from: Thunderbird
+msgctxt "LinkNewWin"
+msgid "Open in new window"
+msgstr "Oscail i bhfuinneog nua"
+
+# from: LibreOffice
+msgctxt "CopyClip"
+msgid "Copy to clipboard"
+msgstr "Cóipeáil go dtí an ghearrthaisce"
+
+# from: GTK 3
+msgctxt "Close"
+msgid "Close"
+msgstr "Dún"
+
+# from: LibreOffice
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Fráma"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Tobscoir"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "Dul chun cinn"
+
+# from: KDE KIO
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Mionsonraí"
+
+# from: Firefox
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Luas"
+
+# from: GTK 3
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Earráid"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Cealaithe"
+
+# from: GTK 3
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "anaithnid"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Comhad"
+
+# from: GTK 3
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Cuir in eagar"
+
+# from: Gnumeric
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Amharc"
+
+# from: KDE KIO
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Nascleanúint"
+
+# from: Gnumeric
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Uirlisí"
+
+# from: GTK 3
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Cabhair"
+
+# from: KDE Dolphin
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Cluaisín Nua"
+
+# from: KDE Dolphin
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Fuinneog Nua"
+
+# from: LibreOffice
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Oscail Comhad"
+
+# from: Firefox
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Dún an Fhuinneog"
+
+# from: LibreOffice
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Easpórtáil"
+
+# from: LibreOffice
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Priontáil..."
+
+# from: GTK 3
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Scoir"
+
+# from: GTK 3
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Gearr"
+
+# from: GTK 3
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Cóipeáil"
+
+# from: GTK 3
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Greamaigh"
+
+# from: GTK 3
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Scrios"
+
+# from: GTK 3
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Roghnaigh Uile"
+
+# from: KDE Frameworks
+msgctxt "gtkFind"
+msgid "_Find…"
+msgstr "Aimsigh..."
+
+# from: GTK 3
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Sainroghanna"
+
+# from: GTK 3
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Stad"
+
+# from: KDE KIO
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Athluchtaigh"
+
+# from: GNOME Settings
+msgctxt "gtkZoomPlus"
+msgid "Zoom _in"
+msgstr "Súmáil isteach"
+
+# from: GNOME Settings
+msgctxt "gtkZoomMinus"
+msgid "Zoom _out"
+msgstr "Súmáil amach"
+
+# from: GTK 3
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "Lánscáileán"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Foinse an Leathanaigh"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Íomhánna"
+
+# from: Firefox
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Barraí Uirlisí"
+
+# from: LibreOffice
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Táib"
+
+# from: KDE Dolphin
+msgctxt "gtkDeveloper"
+msgid "De_veloper"
+msgstr "Forbróir"
+
+# from: GTK 3
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Back"
+
+# from: GTK 3
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Forward"
+
+# from: GTK 3
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Baile"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Cuir leis na Leabharmharcanna..."
+
+# from: Firefox
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Oscail Suíomh…"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Oscail an Nasc i gCluaisín Nua"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Oscail an Nasc i bhFuinneog Nua"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Aimsigh sa leathanach"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Aibhsigh Uile"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Meaitseáil an Cás"
+
+# from: GNOME Settings
+msgctxt "preferencesMainTabtitle"
+msgid "Main"
+msgstr "Príomhchadhnra"
+
+# from: Gnumeric
+msgctxt "preferencesStartupPage"
+msgid "Page:"
+msgstr "Leathanach:"
+
+# from: KDE KIO
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Suíomh:"
+
+# from: LibreOffice
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Dealramh"
+
+# from: KDE Dolphin
+msgctxt "preferencesTabsAlways"
+msgid "Always show tab bar"
+msgstr "Taispeáin barra na gcluaisíní i gcónaí"
+
+# from: LibreOffice
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Ionad:"
+
+# from: Firefox
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Fuinneog"
+
+# from: GTK 3
+msgctxt "preferencesDeveloperViewTab"
+msgid "Tab"
+msgstr "Tab"
+
+# from: LibreOffice
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Eagarthóir"
+
+# from: GTK 3
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Réamhshocraithe"
+
+# from: GTK 3
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Barr:"
+
+# from: GTK 3
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Left"
+
+# from: GTK 3
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Bun:"
+
+# from: GTK 3
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Right"
+
+# from: LibreOffice
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Téacs amháin"
+
+# from: LibreOffice
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "Ábhar"
+
+# from: GNOME Settings
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Cumasaigh"
+
+# from: GTK 3
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Réamhshocraithe"
+
+# from: KDE KIO
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Méid"
+
+# from: GTK 3
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Réamhamharc"
+
+# from: GNOME Settings
+msgctxt "preferencesPrivacyTabtitle"
+msgid "Privacy"
+msgstr "Príobháid­eachas"
+
+# from: GTK 3
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Líonra"
+
+# from: GTK 3
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Ainm úsáideora"
+
+# from: GTK 3
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Focal faire"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: KDE KIO
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Comhad Foinse"
+
+# from: LibreOffice
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "Réad"
+
+# from: KDE KIO
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Nasc"
+
+# from: KDE Dolphin
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Roghnúchán"
+
+# from: LibreOffice
+msgctxt "con_content"
+msgid "Content"
+msgstr "Ábhar"
+
+# from: LibreOffice
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Clófhoirne"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Íomhánna"
+
+# from: KDE Dolphin
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "Comhéadan"
+
+# from: GNOME Settings
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Teanga"
+
+# from: GNOME Settings
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "Cuimhne"
+
+# from: GNOME Settings
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Slándáil"
+
+# from: Gnumeric
+msgctxt "con_general"
+msgid "General"
+msgstr "Ginearálta"
+
+# from: GNOME Settings
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Casta"
+
+# from: GTK 3
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Sainroghanna"
+
+# from: KDE KIO
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Socruithe Éagsúla"
+
+# from: GNOME Settings
+msgctxt "Screen"
+msgid "Screen"
+msgstr "Scáileán"
+
+# from: GTK 3
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Téama"
+
+# from: LibreOffice
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Beochana"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "Neamhní"
+
+# from: GTK 3
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Taifeach"
+
+# from: LibreOffice
+msgctxt "DPI"
+msgid "DPI"
+msgstr "PSO"
+
+# from: GTK 3
+msgctxt "Default"
+msgid "Default"
+msgstr "Réamhshocraithe"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Clómhéid"
+
+# from: Gnumeric
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Íosluach"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "pt"
+
+# from: KDE KIO
+msgctxt "Size"
+msgid "Size"
+msgstr "Méid"
+
+# from: KDE Dolphin
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Fad"
+
+# from: KDE KIO
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Íoslódálacha"
+
+# from: GNOME Settings
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Cumasaigh"
+
+# from: KDE KIO
+msgctxt "Sticky"
+msgid "Sticky"
+msgstr "Greamaitheach"
+
+# from: LibreOffice
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Imill"
+
+# from: GTK 3
+msgctxt "Top"
+msgid "Top"
+msgstr "Barr:"
+
+# from: GTK 3
+msgctxt "Left"
+msgid "Left"
+msgstr "Left"
+
+# from: GTK 3
+msgctxt "Right"
+msgid "Right"
+msgstr "Right"
+
+# from: GTK 3
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Bun:"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: LibreOffice
+msgctxt "Scaling"
+msgid "Scaling"
+msgstr "Scálú"
+
+# from: GNOME Settings
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Scálaigh"
+
+# from: LibreOffice
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Dealramh"

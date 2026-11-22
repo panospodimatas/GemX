@@ -1,0 +1,1311 @@
+# netsurf in fi: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fi\n"
+
+# from: GTK 3
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Kyllä"
+
+# from: GTK 3
+msgctxt "No"
+msgid "No"
+msgstr "Ei"
+
+# from: GTK 3
+msgctxt "OK"
+msgid "OK"
+msgstr "OK"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "B"
+
+# from: GLib
+msgctxt "kBytes"
+msgid " kB"
+msgstr "kt"
+
+# from: GLib
+msgctxt "MBytes"
+msgid " MB"
+msgstr "Mt"
+
+# from: GLib
+msgctxt "GBytes"
+msgid " GB"
+msgstr "Gt"
+
+# from: GLib
+msgctxt "KiBytes"
+msgid " KiB"
+msgstr "KiB"
+
+# from: GLib
+msgctxt "MiBytes"
+msgid " MiB"
+msgstr "MiB"
+
+# from: GLib
+msgctxt "GiBytes"
+msgid " GiB"
+msgstr "GiB"
+
+# from: GLib
+msgctxt "TiBytes"
+msgid " TiB"
+msgstr "TiB"
+
+# from: GLib
+msgctxt "PiBytes"
+msgid " PiB"
+msgstr "PiB"
+
+# from: GLib
+msgctxt "EiBytes"
+msgid " EiB"
+msgstr "EiB"
+
+# from: GNOME Shell
+msgctxt "Form_Submit"
+msgid "Submit"
+msgstr "Lähetä"
+
+# from: Geany
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Tyhjennä"
+
+# from: GTK 3
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Valitse"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Tuntematon"
+
+# from: Xfce thunar
+msgctxt "Progress"
+msgid "%s of %s"
+msgstr "%s/%s"
+
+# from: GNOME Settings
+msgctxt "ProgressU"
+msgid "%s"
+msgstr "%s"
+
+# from: GNOME Settings
+msgctxt "Processing"
+msgid "Processing"
+msgstr "Käsitellään"
+
+# from: LibreOffice
+msgctxt "Formatting"
+msgid "Formatting"
+msgstr "Muotoilu"
+
+# from: Gnumeric
+msgctxt "Done"
+msgid "Done"
+msgstr "Valmis"
+
+# from: GNOME Settings
+msgctxt "Stopped"
+msgid "Stopped"
+msgstr "Pysäytetty"
+
+# from: GTK 3
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "OK"
+
+# from: GTK 3
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "OK"
+
+# from: GNOME Settings
+msgctxt "HTTP302"
+msgid "Found"
+msgstr "Löytyi"
+
+# from: GNOME Settings
+msgctxt "HTTP404"
+msgid "Not found"
+msgstr "Ei löytynyt"
+
+# from: Gnumeric
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Hakemisto"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "Nimi"
+
+# from: GTK 3
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Koko"
+
+# from: Gnumeric
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Päiväys"
+
+# from: Gnumeric
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Aika"
+
+# from: GTK 3
+msgctxt "FileType"
+msgid "Type"
+msgstr "Tyyppi"
+
+# from: GNOME Settings
+msgctxt "NotFound"
+msgid "Not found"
+msgstr "Ei löytynyt"
+
+# from: GTK 3
+msgctxt "Next"
+msgid "Next"
+msgstr "Seuraava"
+
+# from: GTK 3
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Edellinen"
+
+# from: GTK 3
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Näytä kaikki"
+
+# from: Gnumeric
+msgctxt "CaseSens"
+msgid "Case Sensitive"
+msgstr "Aakkoskoko huomioidaan"
+
+# from: GNOME Settings
+msgctxt "Host"
+msgid "Host"
+msgstr "Palvelin"
+
+# from: GTK 3
+msgctxt "Username"
+msgid "Username"
+msgstr "Käyttäjätunnus"
+
+# from: GTK 3
+msgctxt "Password"
+msgid "Password"
+msgstr "Salasana"
+
+# from: Thunderbird
+msgctxt "Login"
+msgid "Login"
+msgstr "Kirjaudu"
+
+# from: GTK 3
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Peru"
+
+# from: Xfce xfce4-session
+msgctxt "Proceed"
+msgid "Proceed"
+msgstr "Jatka"
+
+# from: Debian apt
+msgctxt "TimeoutTitle"
+msgid "Connection timed out"
+msgstr "Yhteys aikakatkaistiin"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Takaisin"
+
+# from: Gnumeric
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Hyväksy"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Hylkää"
+
+# from: GTK 3
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Tulostin"
+
+# from: GTK 3
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Kopioita"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Tuntematon"
+
+# from: Gnumeric
+msgctxt "TreeUnused"
+msgid "Unused"
+msgstr "Käyttämätön"
+
+# from: GTK 3
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Poista"
+
+# from: Xfce xfwm4
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Otsake"
+
+# from: GNOME Shell
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL-osoite"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Nimi"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "Sisältö"
+
+# from: GTK 3
+msgctxt "TreeviewLabelDomain"
+msgid "Domain"
+msgstr "Toimialue"
+
+# from: GTK 3
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "Polku"
+
+# from: GNOME Settings
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Viimeksi käytetty"
+
+# from: GNOME Shell
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Versio"
+
+# from: GTK 3
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Tyyppi"
+
+# from: Xfce exo
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Kansio"
+
+# from: Xfce xfce4-session
+msgctxt "CookieManagerSession"
+msgid "Session"
+msgstr "Istunto"
+
+# from: Gnumeric
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "Ohjeet"
+
+# from: GNOME Settings
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Tänään"
+
+# from: GTK 3
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Eilen"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "sunnuntai"
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "maanantai"
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "tiistai"
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "keskiviikko"
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "torstai"
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "perjantai"
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "lauantai"
+
+# from: Geany
+msgctxt "Info"
+msgid "Info"
+msgstr "Tietoja"
+
+# from: GTK 3
+msgctxt "Open"
+msgid "Open"
+msgstr "Avaa"
+
+# from: GTK 3
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Lopeta"
+
+# from: Gnumeric
+msgctxt "Page"
+msgid "Page"
+msgstr "Sivu"
+
+# from: GTK 3
+msgctxt "Object"
+msgid "Object"
+msgstr "Objekti"
+
+# from: LibreOffice
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Siirry"
+
+# from: GTK 3
+msgctxt "View"
+msgid "Display"
+msgstr "Display"
+
+# from: GNOME Shell
+msgctxt "Utilities"
+msgid "Utilities"
+msgstr "Apuohjelmat"
+
+# from: GTK 3
+msgctxt "Help"
+msgid "Help"
+msgstr "Ohje"
+
+# from: Geany
+msgctxt "Export"
+msgid "Export"
+msgstr "Vie"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: GTK 3
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Teksti"
+
+# from: Geany
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Tietoja"
+
+# from: GTK 3
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Tallenna"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Tulosta"
+
+# from: Geany
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Lataa uudelleen"
+
+# from: GTK 3
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Tallenna"
+
+# from: GTK 3
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Tallenna"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Kuvat"
+
+# from: Gnumeric
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Työkalupalkit"
+
+# from: Xfce xfce4-settings
+msgctxt "ToolButtons"
+msgid "Buttons"
+msgstr "Painikkeet"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Sivuhistoria"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Evästeet"
+
+# from: GNOME Shell
+msgctxt "Window"
+msgid "Window"
+msgstr "Ikkuna"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Tekijät"
+
+# from: Geany
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "Työkalupalkki"
+
+# from: GTK 3
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Valinta"
+
+# from: GTK 3
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Muokkaa"
+
+# from: GTK 3
+msgctxt "New"
+msgid "New"
+msgstr "Uusi"
+
+# from: Gnumeric
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Laajenna"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Supista"
+
+# from: Xfce thunar
+msgctxt "Tree"
+msgid "Tree"
+msgstr "Kansiopuu"
+
+# from: LibreOffice
+msgctxt "TreeExport"
+msgid "Export..."
+msgstr "Vie..."
+
+# from: Gnumeric
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Hakemisto"
+
+# from: GTK 3
+msgctxt "Link"
+msgid "Address"
+msgstr "Osoite"
+
+# from: Gnumeric
+msgctxt "All"
+msgid "All"
+msgstr "Kaikki"
+
+# from: Gnumeric
+msgctxt "Folders"
+msgid "Directories"
+msgstr "Hakemistot"
+
+# from: GNOME Settings
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Osoitteet"
+
+# from: GNOME Settings
+msgctxt "Languages"
+msgid "Language"
+msgstr "Kieli"
+
+# from: Xfce xfce4-settings
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Fontit"
+
+# from: GTK 3
+msgctxt "Display"
+msgid "Display"
+msgstr "Display"
+
+# from: Xfce thunar
+msgctxt "CloseTab"
+msgid "Close tab"
+msgstr "Sulje välilehti"
+
+# from: Xfce libxfce4ui
+msgctxt "CloseWindow"
+msgid "Close window"
+msgstr "Sulje"
+
+# from: Geany
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Tallenna nimellä"
+
+# from: GTK 3
+msgctxt "About"
+msgid "About"
+msgstr "Tietoja"
+
+# from: LibreOffice
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Tulosta..."
+
+# from: GTK 3
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Leikkaa"
+
+# from: GTK 3
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Kopioi"
+
+# from: GTK 3
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Liitä"
+
+# from: GTK 3
+msgctxt "SelectAllNS"
+msgid "Select all"
+msgstr "Valitse kaikki"
+
+# from: Gnumeric
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Skaalaus"
+
+# from: Gnumeric
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "normaali"
+
+# from: Geany
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Asetukset"
+
+# from: Thunderbird
+msgctxt "LinkNewTab"
+msgid "Open in new tab"
+msgstr "Avaa uudessa välilehdessä"
+
+# from: Thunderbird
+msgctxt "LinkNewWin"
+msgid "Open in new window"
+msgstr "Avaa uudessa ikkunassa"
+
+# from: LibreOffice
+msgctxt "CopyClip"
+msgid "Copy to clipboard"
+msgstr "Kopioi leikepöydälle"
+
+# from: GTK 3
+msgctxt "Close"
+msgid "Close"
+msgstr "Sulje"
+
+# from: Gnumeric
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Kehys"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Peruuta"
+
+# from: Xfce thunar
+msgctxt "gtkSizeInfo"
+msgid "%s of %s"
+msgstr "%s/%s"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "Edistys"
+
+# from: GNOME Settings
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Tiedot"
+
+# from: GNOME Settings
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Nopeus"
+
+# from: GTK 3
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Virhe"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Peruutettu"
+
+# from: GTK 3
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "tuntematon"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Tiedosto"
+
+# from: GTK 3
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Muokkaa"
+
+# from: Geany
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Näytä"
+
+# from: LibreOffice
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Siirry"
+
+# from: Geany
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Työkalut"
+
+# from: GTK 3
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Ohje"
+
+# from: GNOME libadwaita
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Uusi välilehti"
+
+# from: GNOME Shell
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Uusi ikkuna"
+
+# from: Geany
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Avaa tiedosto"
+
+# from: Xfce thunar
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Sulje ikkuna"
+
+# from: Geany
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Vie"
+
+# from: LibreOffice
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Tulosta..."
+
+# from: GTK 3
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Lopeta"
+
+# from: GTK 3
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Leikkaa"
+
+# from: GTK 3
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Kopioi"
+
+# from: GTK 3
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Liitä"
+
+# from: GTK 3
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Poista"
+
+# from: GTK 3
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Valitse kaikki"
+
+# from: GTK 3
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Asetukset"
+
+# from: GTK 3
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Pysäytä"
+
+# from: Geany
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Lataa uudelleen"
+
+# from: GNOME Settings
+msgctxt "gtkZoomPlus"
+msgid "Zoom _in"
+msgstr "Lähennä"
+
+# from: GNOME Settings
+msgctxt "gtkZoomMinus"
+msgid "Zoom _out"
+msgstr "Loitonna"
+
+# from: GTK 3
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "Koko näyttö"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Sivun lähdekoodi"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Kuvat"
+
+# from: Gnumeric
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Työkalupalkit"
+
+# from: Geany
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Sarkaimet"
+
+# from: Thunderbird
+msgctxt "gtkMenuBar"
+msgid "_Menu Bar"
+msgstr "Valikkopalkki"
+
+# from: Xfce thunar
+msgctxt "gtkStatusBar"
+msgid "_Status Bar"
+msgstr "Tilapalkki"
+
+# from: GTK 3
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Takaisin"
+
+# from: GTK 3
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Forward"
+
+# from: GTK 3
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Koti"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Lisää kirjanmerkkeihin..."
+
+# from: Thunderbird
+msgctxt "gtkShowCookies"
+msgid "Show _Cookies…"
+msgstr "Näytä evästeet…"
+
+# from: Xfce thunar
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Avaa sijainti..."
+
+# from: Xfce thunar
+msgctxt "gtkCloseTab"
+msgid "_Close tab"
+msgstr "Sulje välilehti"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Avaa uuteen välilehteen"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Avaa uuteen ikkunaan"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Etsi sivulta"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Korosta kaikki"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Sama kirjainkoko"
+
+# from: Gnumeric
+msgctxt "preferencesMainTabtitle"
+msgid "Main"
+msgstr "Pää"
+
+# from: Geany
+msgctxt "preferencesStartup"
+msgid "<b>Startup</b>"
+msgstr "<b>Käynnistys</b>"
+
+# from: Gnumeric
+msgctxt "preferencesStartupPage"
+msgid "Page:"
+msgstr "Sivu:"
+
+# from: Geany
+msgctxt "preferencesSearch"
+msgid "<b>Search</b>"
+msgstr "<b>Haku</b>"
+
+# from: Xfce thunar
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Sijainti:"
+
+# from: GNOME Settings
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Ulkoasu"
+
+# from: Geany
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Sijainti:"
+
+# from: GNOME Shell
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Ikkuna"
+
+# from: GTK 3
+msgctxt "preferencesDeveloperViewTab"
+msgid "Tab"
+msgstr "Sarkain"
+
+# from: Geany
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Editori"
+
+# from: Geany
+msgctxt "preferencesToolbar"
+msgid "<b>Toolbar</b>"
+msgstr "<b>Työkalupalkki</b>"
+
+# from: GTK 3
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Oletus"
+
+# from: GTK 3
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Ylin"
+
+# from: GTK 3
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Vasen"
+
+# from: GTK 3
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Alin"
+
+# from: GTK 3
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Oikea"
+
+# from: Geany
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Vain teksti"
+
+# from: Gnumeric
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "Sisältö"
+
+# from: Gnumeric
+msgctxt "preferencesControl"
+msgid "<b>Control</b>"
+msgstr "<b>Ohjaus</b>"
+
+# from: Geany
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Käytä"
+
+# from: Geany
+msgctxt "preferencesFonts"
+msgid "<b>Fonts</b>"
+msgstr "<b>Kirjasimet</b>"
+
+# from: GTK 3
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Oletus"
+
+# from: GTK 3
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Koko"
+
+# from: GTK 3
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Esikatselu"
+
+# from: Thunderbird
+msgctxt "preferencesPrivacyTabtitle"
+msgid "Privacy"
+msgstr "Yksityisyys"
+
+# from: Xfce xfce4-panel
+msgctxt "preferencesGeneral"
+msgid "<b>General</b>"
+msgstr "<b>Yleiset</b>"
+
+# from: GTK 3
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Verkko"
+
+# from: GNOME Settings
+msgctxt "preferencesProxyHost"
+msgid "Host"
+msgstr "Palvelin"
+
+# from: GTK 3
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Käyttäjätunnus"
+
+# from: GTK 3
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Salasana"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Xfce xfdesktop
+msgctxt "preferencesAppearance"
+msgid "<b>Appearance</b>"
+msgstr "<b>Ulkoasu</b>"
+
+# from: Gnumeric
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Lähde"
+
+# from: GTK 3
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "Objekti"
+
+# from: Xfce thunar
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Linkki"
+
+# from: GTK 3
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Valinta"
+
+# from: GNOME Settings
+msgctxt "con_cache"
+msgid "Cache"
+msgstr "Välimuisti"
+
+# from: Thunderbird
+msgctxt "con_connect"
+msgid "Connection"
+msgstr "Yhteysasetukset"
+
+# from: Gnumeric
+msgctxt "con_content"
+msgid "Content"
+msgstr "Sisältö"
+
+# from: Xfce xfce4-settings
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Fontit"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Kuvat"
+
+# from: Geany
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "Käyttöliittymä"
+
+# from: GNOME Settings
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Kieli"
+
+# from: GNOME Settings
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "Muisti"
+
+# from: GNOME Settings
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Tietoturva"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Teemat"
+
+# from: GTK 3
+msgctxt "con_general"
+msgid "General"
+msgstr "Yleiset"
+
+# from: Xfce xfce4-settings
+msgctxt "con_rendering"
+msgid "Rendering"
+msgstr "Fonttien piirto"
+
+# from: GTK 3
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Lisäasetukset"
+
+# from: GTK 3
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Asetukset"
+
+# from: GNOME Shell
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL-osoite"
+
+# from: Gnumeric
+msgctxt "Scripting"
+msgid "Scripting"
+msgstr "Komentojonot"
+
+# from: GTK 3
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Lisäasetukset"
+
+# from: Gnumeric
+msgctxt "Screen"
+msgid "Screen"
+msgstr "Näyttö"
+
+# from: GTK 3
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Teema"
+
+# from: GTK 3
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Animaatiot"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "Ei mitään"
+
+# from: Xfce xfdesktop
+msgctxt "Scaled"
+msgid "Scaled"
+msgstr "Säädä kokoa"
+
+# from: GTK 3
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Tarkkuus"
+
+# from: Xfce xfce4-settings
+msgctxt "DPI"
+msgid "DPI"
+msgstr "DPI"
+
+# from: GTK 3
+msgctxt "Default"
+msgid "Default"
+msgstr "Oletus"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Fonttikoko"
+
+# from: Gnumeric
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Minimi"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "pt"
+
+# from: GTK 3
+msgctxt "Size"
+msgid "Size"
+msgstr "Koko"
+
+# from: GNOME Settings
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Kesto"
+
+# from: LibreOffice
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Lataukset"
+
+# from: Geany
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "Leikepöytä"
+
+# from: Geany
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Käytä"
+
+# from: Xfce xfce4-panel
+msgctxt "Behaviour"
+msgid "Behaviour"
+msgstr "Toiminta"
+
+# from: Xfce xfwm4
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Reunukset"
+
+# from: GTK 3
+msgctxt "Top"
+msgid "Top"
+msgstr "Ylin"
+
+# from: GTK 3
+msgctxt "Left"
+msgid "Left"
+msgstr "Vasen"
+
+# from: GTK 3
+msgctxt "Right"
+msgid "Right"
+msgstr "Oikea"
+
+# from: GTK 3
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Alin"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: LibreOffice
+msgctxt "Scaling"
+msgid "Scaling"
+msgstr "Skaalaus"
+
+# from: Gnumeric
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Skaalaus"
+
+# from: GNOME Settings
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Ulkoasu"

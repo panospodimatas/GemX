@@ -1,0 +1,1066 @@
+# netsurf in cy: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cy\n"
+
+# from: GTK 3
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Ie"
+
+# from: GTK 3
+msgctxt "No"
+msgid "No"
+msgstr "Na"
+
+# from: LibreOffice
+msgctxt "obj"
+msgid "object"
+msgstr "gwrthrych"
+
+# from: GTK 3
+msgctxt "OK"
+msgid "OK"
+msgstr "Iawn"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "B"
+
+# from: LibreOffice
+msgctxt "kBytes"
+msgid " kB"
+msgstr "kB"
+
+# from: LibreOffice
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: LibreOffice
+msgctxt "GBytes"
+msgid " GB"
+msgstr "GB"
+
+# from: KDE Frameworks
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Ail-osod"
+
+# from: GNOME Settings
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Dewis"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Anhysbys"
+
+# from: LibreOffice
+msgctxt "Processing"
+msgid "Processing"
+msgstr "Prosesu"
+
+# from: LibreOffice
+msgctxt "Formatting"
+msgid "Formatting"
+msgstr "Fformatio"
+
+# from: Debian apt
+msgctxt "Done"
+msgid "Done"
+msgstr " Wedi Gorffen"
+
+# from: GTK 3
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "Iawn"
+
+# from: GTK 3
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "Iawn"
+
+# from: KDE KIO
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Cyfeiriadur"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "Enw"
+
+# from: GTK 3
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Maint"
+
+# from: KDE KIO
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Dyddiad"
+
+# from: LibreOffice
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Amser"
+
+# from: KDE KIO
+msgctxt "FileType"
+msgid "Type"
+msgstr "Math"
+
+# from: GTK 3
+msgctxt "Next"
+msgid "Next"
+msgstr "Nesaf"
+
+# from: GTK 3
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Blaenorol"
+
+# from: LibreOffice
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Dangos Popeth"
+
+# from: Firefox
+msgctxt "Username"
+msgid "Username"
+msgstr "Enw Defnyddiwr"
+
+# from: LibreOffice
+msgctxt "Password"
+msgid "Password"
+msgstr "Cyfrinair"
+
+# from: GNOME Settings
+msgctxt "Login"
+msgid "Login"
+msgstr "Mewngofnodi"
+
+# from: GTK 3
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Diddymu"
+
+# from: Debian apt
+msgctxt "TimeoutTitle"
+msgid "Connection timed out"
+msgstr "Goramserodd y cysylltiad"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Yn Ôl"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Derbyn"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Gwrthod"
+
+# from: GTK 3
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Argraffydd"
+
+# from: GTK 3
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Copïau"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Anhysbys"
+
+# from: GTK 3
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Dileu"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Teitl"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Enw"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "Cynnwys"
+
+# from: Firefox
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Defnyddiwyd Diwethaf"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Fersiwn"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Math"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelIssuer"
+msgid "Issuer"
+msgstr "Cyhoeddwr"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Ffolder"
+
+# from: LibreOffice
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Heddiw"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "Sul"
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "Llun"
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "Mawrth"
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "Mercher"
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "Iau"
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "Gwener"
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "Sadwrn"
+
+# from: LibreOffice
+msgctxt "Info"
+msgid "Info"
+msgstr "Manylion"
+
+# from: GTK 3
+msgctxt "Open"
+msgid "Open"
+msgstr "Agor"
+
+# from: GTK 3
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Gadael"
+
+# from: LibreOffice
+msgctxt "Page"
+msgid "Page"
+msgstr "Tudalen"
+
+# from: LibreOffice
+msgctxt "Object"
+msgid "Object"
+msgstr "Gwrthrych"
+
+# from: KDE KIO
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Môrlwywio"
+
+# from: LibreOffice
+msgctxt "View"
+msgid "Display"
+msgstr "Dangos"
+
+# from: GTK 3
+msgctxt "Help"
+msgid "Help"
+msgstr "Cymorth"
+
+# from: LibreOffice
+msgctxt "Export"
+msgid "Export"
+msgstr "Allforio"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: LibreOffice
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Testun"
+
+# from: LibreOffice
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Manylion"
+
+# from: GTK 3
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Cadw"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Argraffu"
+
+# from: KDE KIO
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Adlwytho"
+
+# from: GTK 3
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Cadw"
+
+# from: GTK 3
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Cadw"
+
+# from: GNOME Settings
+msgctxt "Images"
+msgid "Images"
+msgstr "Delweddau"
+
+# from: Firefox
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Barrau Offer"
+
+# from: GNOME Settings
+msgctxt "ToolButtons"
+msgid "Buttons"
+msgstr "Botymau"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Hanes"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Cwcis"
+
+# from: Firefox
+msgctxt "Window"
+msgid "Window"
+msgstr "Ffenestr"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Diolchiadau"
+
+# from: LibreOffice
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "Bar Offer"
+
+# from: GTK 3
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Dewis: "
+
+# from: GTK 3
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Golygu"
+
+# from: GTK 3
+msgctxt "New"
+msgid "New"
+msgstr "Newydd"
+
+# from: LibreOffice
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Ehangu"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Cwympo"
+
+# from: LibreOffice
+msgctxt "TreeExport"
+msgid "Export..."
+msgstr "Allforio..."
+
+# from: KDE KIO
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Cyfeiriadur"
+
+# from: GNOME Settings
+msgctxt "Link"
+msgid "Address"
+msgstr "Cyfeiriad"
+
+# from: LibreOffice
+msgctxt "All"
+msgid "All"
+msgstr "Y Cyfan"
+
+# from: Firefox
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Cyfeiriadau"
+
+# from: LibreOffice
+msgctxt "Languages"
+msgid "Language"
+msgstr "Iaith"
+
+# from: LibreOffice
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Ffontiau"
+
+# from: LibreOffice
+msgctxt "Display"
+msgid "Display"
+msgstr "Dangos"
+
+# from: Xfce libxfce4ui
+msgctxt "CloseWindow"
+msgid "Close window"
+msgstr "Cau ffenestr"
+
+# from: LibreOffice
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Cadw fel"
+
+# from: GTK 3
+msgctxt "About"
+msgid "About"
+msgstr "Ynghylch"
+
+# from: LibreOffice
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Argraffu..."
+
+# from: GTK 3
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Torri"
+
+# from: GTK 3
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Copïo"
+
+# from: GTK 3
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Gludo"
+
+# from: LibreOffice
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Graddfa"
+
+# from: LibreOffice
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Normal"
+
+# from: KDE Frameworks
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Gosodiadau"
+
+# from: LibreOffice
+msgctxt "CopyClip"
+msgid "Copy to clipboard"
+msgstr "Copïo i'r clipfwrdd"
+
+# from: GTK 3
+msgctxt "Close"
+msgid "Close"
+msgstr "Cau"
+
+# from: LibreOffice
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Ffrâm"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Atal"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "Cynnydd"
+
+# from: KDE KIO
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Manylion"
+
+# from: Firefox
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Cyflymder"
+
+# from: GTK 3
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Gwall"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Diddymwyd"
+
+# from: LibreOffice
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "anhysbys"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Ffeil"
+
+# from: GTK 3
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Golygu"
+
+# from: KDE Frameworks
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Golwg"
+
+# from: KDE KIO
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Môrlwywio"
+
+# from: KDE Frameworks
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Offer"
+
+# from: GTK 3
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Cymorth"
+
+# from: Firefox
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Tab Newydd"
+
+# from: Firefox
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Ffenestr Newydd"
+
+# from: GNOME Settings
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Agor Ffeil"
+
+# from: Xfce libxfce4ui
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Cau Ffenestr"
+
+# from: LibreOffice
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Allforio"
+
+# from: LibreOffice
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Argraffu..."
+
+# from: GTK 3
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Gadael"
+
+# from: GTK 3
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Torri"
+
+# from: GTK 3
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Copïo"
+
+# from: GTK 3
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Gludo"
+
+# from: GTK 3
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Dileu"
+
+# from: GTK 3
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Dewis Popeth"
+
+# from: GTK 3
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Hoffterau"
+
+# from: GTK 3
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Aros"
+
+# from: KDE KIO
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Adlwytho"
+
+# from: GTK 3
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "Sgrin Lawn"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Cod Gwreiddiol y Dudalen"
+
+# from: GNOME Settings
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Delweddau"
+
+# from: Firefox
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Barrau Offer"
+
+# from: LibreOffice
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Tabiau"
+
+# from: GTK 3
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Yn Ôl"
+
+# from: GTK 3
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Ymlaen"
+
+# from: GTK 3
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Cartref"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Ychwanegu i Nodau Tudalen..."
+
+# from: Firefox
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Agor Lleoliad…"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Agor Dolen mewn Tab Newydd"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Agor Dolen mewn Ffenestr Newydd"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Canfod ar y dudalen"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Amlygu Popeth"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Cydweddu Maint"
+
+# from: LibreOffice
+msgctxt "preferencesStartupPage"
+msgid "Page:"
+msgstr "Tudalen:"
+
+# from: GTK 3
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Lleoliad:"
+
+# from: LibreOffice
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Gwedd"
+
+# from: LibreOffice
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Safle:"
+
+# from: Firefox
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Ffenestr"
+
+# from: GTK 3
+msgctxt "preferencesDeveloperViewTab"
+msgid "Tab"
+msgstr "Tab"
+
+# from: LibreOffice
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Golygydd"
+
+# from: KDE Frameworks
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Rhagosodol"
+
+# from: GTK 3
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Top"
+
+# from: GTK 3
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Chwith"
+
+# from: GTK 3
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Gwaelod"
+
+# from: GTK 3
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Dde"
+
+# from: GNOME Settings
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Testun yn unig"
+
+# from: LibreOffice
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "Cynnwys"
+
+# from: LibreOffice
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Galluogi"
+
+# from: KDE Frameworks
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Rhagosodol"
+
+# from: GTK 3
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Maint"
+
+# from: LibreOffice
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Rhagolwg"
+
+# from: GTK 3
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Rhwydwaith"
+
+# from: Firefox
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Enw Defnyddiwr"
+
+# from: LibreOffice
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Cyfrinair"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: KDE KIO
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Tarddiad"
+
+# from: LibreOffice
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "Gwrthrych"
+
+# from: KDE KIO
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Cyswllt"
+
+# from: GTK 3
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Dewis: "
+
+# from: LibreOffice
+msgctxt "con_content"
+msgid "Content"
+msgstr "Cynnwys"
+
+# from: LibreOffice
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Ffontiau"
+
+# from: GNOME Settings
+msgctxt "con_image"
+msgid "Images"
+msgstr "Delweddau"
+
+# from: LibreOffice
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Iaith"
+
+# from: Xfce libxfce4ui
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "Côf"
+
+# from: LibreOffice
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Diogelwch"
+
+# from: GNOME Settings
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Themâu"
+
+# from: GTK 3
+msgctxt "con_general"
+msgid "General"
+msgstr "Cyffredinol"
+
+# from: GTK 3
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Uwch"
+
+# from: GTK 3
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Hoffterau"
+
+# from: KDE KIO
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: LibreOffice
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Amrywiol"
+
+# from: GNOME Settings
+msgctxt "Screen"
+msgid "Screen"
+msgstr "Sgrin"
+
+# from: GNOME Settings
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Thema"
+
+# from: Xfce libxfce4ui
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Animeiddiadau"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "Dim"
+
+# from: GNOME Settings
+msgctxt "Scaled"
+msgid "Scaled"
+msgstr "Graddio"
+
+# from: LibreOffice
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Cydraniad"
+
+# from: LibreOffice
+msgctxt "DPI"
+msgid "DPI"
+msgstr "DPI"
+
+# from: KDE Frameworks
+msgctxt "Default"
+msgid "Default"
+msgstr "Rhagosodol"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Maint ffont"
+
+# from: LibreOffice
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Lleiafswm"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "pt"
+
+# from: GTK 3
+msgctxt "Size"
+msgid "Size"
+msgstr "Maint"
+
+# from: LibreOffice
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Hyd"
+
+# from: KDE KIO
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Llawrlwythiadau"
+
+# from: Firefox
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "Clipfwrdd"
+
+# from: LibreOffice
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Galluogi"
+
+# from: KDE KIO
+msgctxt "Sticky"
+msgid "Sticky"
+msgstr "Gludiog"
+
+# from: LibreOffice
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Ymylon"
+
+# from: GTK 3
+msgctxt "Top"
+msgid "Top"
+msgstr "Top"
+
+# from: GTK 3
+msgctxt "Left"
+msgid "Left"
+msgstr "Chwith"
+
+# from: GTK 3
+msgctxt "Right"
+msgid "Right"
+msgstr "Dde"
+
+# from: GTK 3
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Gwaelod"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: LibreOffice
+msgctxt "Scaling"
+msgid "Scaling"
+msgstr "Graddio"
+
+# from: LibreOffice
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Graddfa"
+
+# from: LibreOffice
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Gwedd"

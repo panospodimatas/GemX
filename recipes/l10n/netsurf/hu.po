@@ -1,0 +1,1321 @@
+# netsurf in hu: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+# from: GTK 3
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Igen"
+
+# from: GTK 3
+msgctxt "No"
+msgid "No"
+msgstr "Nem"
+
+# from: LibreOffice
+msgctxt "obj"
+msgid "object"
+msgstr "objektum"
+
+# from: GTK 3
+msgctxt "OK"
+msgid "OK"
+msgstr "OK"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "K"
+
+# from: GLib
+msgctxt "kBytes"
+msgid " kB"
+msgstr "kB"
+
+# from: GLib
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: GLib
+msgctxt "GBytes"
+msgid " GB"
+msgstr "GB"
+
+# from: GLib
+msgctxt "KiBytes"
+msgid " KiB"
+msgstr "KiB"
+
+# from: GLib
+msgctxt "MiBytes"
+msgid " MiB"
+msgstr "MiB"
+
+# from: GLib
+msgctxt "GiBytes"
+msgid " GiB"
+msgstr "GiB"
+
+# from: GLib
+msgctxt "TiBytes"
+msgid " TiB"
+msgstr "TiB"
+
+# from: GLib
+msgctxt "PiBytes"
+msgid " PiB"
+msgstr "PiB"
+
+# from: GLib
+msgctxt "EiBytes"
+msgid " EiB"
+msgstr "EiB"
+
+# from: GNOME Shell
+msgctxt "Form_Submit"
+msgid "Submit"
+msgstr "Elküldés"
+
+# from: GTK 3
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Visszaállítás"
+
+# from: GTK 3
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Kiválasztás"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Ismeretlen"
+
+# from: Xfce thunar
+msgctxt "Progress"
+msgid "%s of %s"
+msgstr "%s / %s"
+
+# from: GNOME Settings
+msgctxt "ProgressU"
+msgid "%s"
+msgstr "%s"
+
+# from: GNOME Settings
+msgctxt "Processing"
+msgid "Processing"
+msgstr "Feldolgozás"
+
+# from: Gnumeric
+msgctxt "Formatting"
+msgid "Formatting"
+msgstr "Formázás"
+
+# from: Gnumeric
+msgctxt "Done"
+msgid "Done"
+msgstr "Kész"
+
+# from: GNOME Settings
+msgctxt "Stopped"
+msgid "Stopped"
+msgstr "Leállítva"
+
+# from: GTK 3
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "OK"
+
+# from: GTK 3
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "OK"
+
+# from: GNOME Settings
+msgctxt "HTTP302"
+msgid "Found"
+msgstr "Található"
+
+# from: GNOME Settings
+msgctxt "HTTP404"
+msgid "Not found"
+msgstr "Nem található"
+
+# from: Gnumeric
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Könyvtár"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "Név"
+
+# from: GTK 3
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Méret"
+
+# from: Gnumeric
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Dátum"
+
+# from: Gnumeric
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Idő"
+
+# from: GTK 3
+msgctxt "FileType"
+msgid "Type"
+msgstr "Típus"
+
+# from: GNOME Settings
+msgctxt "NotFound"
+msgid "Not found"
+msgstr "Nem található"
+
+# from: GTK 3
+msgctxt "Next"
+msgid "Next"
+msgstr "Következő"
+
+# from: GTK 3
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Előző"
+
+# from: GTK 3
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Összes megjelenítése"
+
+# from: Gnumeric
+msgctxt "CaseSens"
+msgid "Case Sensitive"
+msgstr "Kis- és nagybetűk megkülönböztetése"
+
+# from: GNOME Settings
+msgctxt "Host"
+msgid "Host"
+msgstr "Gép"
+
+# from: GTK 3
+msgctxt "Username"
+msgid "Username"
+msgstr "Felhasználónév"
+
+# from: GTK 3
+msgctxt "Password"
+msgid "Password"
+msgstr "Jelszó"
+
+# from: Thunderbird
+msgctxt "Login"
+msgid "Login"
+msgstr "Bejelentkezés"
+
+# from: GTK 3
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Mégse"
+
+# from: Xfce xfce4-session
+msgctxt "Proceed"
+msgid "Proceed"
+msgstr "Folytatás"
+
+# from: Debian apt
+msgctxt "TimeoutTitle"
+msgid "Connection timed out"
+msgstr "Időtúllépés a kapcsolatban"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Vissza"
+
+# from: Gnumeric
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Elfogadás"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Elvetés"
+
+# from: GTK 3
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Nyomtató"
+
+# from: GTK 3
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Példányszám"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Ismeretlen"
+
+# from: Gnumeric
+msgctxt "TreeUnused"
+msgid "Unused"
+msgstr "Nem használt"
+
+# from: GTK 3
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Törlés"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Cím"
+
+# from: GNOME Shell
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Név"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "Tartalom"
+
+# from: GTK 3
+msgctxt "TreeviewLabelDomain"
+msgid "Domain"
+msgstr "Tartomány"
+
+# from: GTK 3
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "Útvonal"
+
+# from: GNOME Settings
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Utolsó használat"
+
+# from: GNOME Shell
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Verzió"
+
+# from: GTK 3
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Típus"
+
+# from: Xfce exo
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Mappa"
+
+# from: Xfce xfce4-session
+msgctxt "CookieManagerSession"
+msgid "Session"
+msgstr "Munkamenet"
+
+# from: Gnumeric
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "Dokumentáció"
+
+# from: GNOME Settings
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Ma"
+
+# from: GTK 3
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Tegnap"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "Vasárnap"
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "Hétfő"
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "Kedd"
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "Szerda"
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "Csütörtök"
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "Péntek"
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "Szombat"
+
+# from: Geany
+msgctxt "Info"
+msgid "Info"
+msgstr "Információ"
+
+# from: GTK 3
+msgctxt "Open"
+msgid "Open"
+msgstr "Megnyitás"
+
+# from: GTK 3
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Kilépés"
+
+# from: Gnumeric
+msgctxt "Page"
+msgid "Page"
+msgstr "Oldal"
+
+# from: GTK 3
+msgctxt "Object"
+msgid "Object"
+msgstr "Objektum"
+
+# from: LibreOffice
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Navigálás"
+
+# from: GTK 3
+msgctxt "View"
+msgid "Display"
+msgstr "Kijelző"
+
+# from: GNOME Shell
+msgctxt "Utilities"
+msgid "Utilities"
+msgstr "Segédprogramok"
+
+# from: GTK 3
+msgctxt "Help"
+msgid "Help"
+msgstr "Súgó"
+
+# from: Geany
+msgctxt "Export"
+msgid "Export"
+msgstr "Exportálás"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: GTK 3
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Szöveg"
+
+# from: Geany
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Információ"
+
+# from: GTK 3
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Mentés"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Nyomtatás"
+
+# from: Geany
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Újraolvasás"
+
+# from: GTK 3
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Mentés"
+
+# from: GTK 3
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Mentés"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Képek"
+
+# from: Gnumeric
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Eszköztárak"
+
+# from: Xfce xfce4-settings
+msgctxt "ToolButtons"
+msgid "Buttons"
+msgstr "Gombok"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Előzmények"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Sütik"
+
+# from: GNOME Shell
+msgctxt "Window"
+msgid "Window"
+msgstr "Ablak"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Köszönet"
+
+# from: Geany
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "Eszköztár"
+
+# from: GTK 3
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Kijelölés"
+
+# from: GTK 3
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Szerkesztés"
+
+# from: GTK 3
+msgctxt "New"
+msgid "New"
+msgstr "Új"
+
+# from: Gnumeric
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Kinyitás"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Összecsukás"
+
+# from: Xfce thunar
+msgctxt "Tree"
+msgid "Tree"
+msgstr "Fa"
+
+# from: LibreOffice
+msgctxt "TreeExport"
+msgid "Export..."
+msgstr "Exportálás…"
+
+# from: Gnumeric
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Könyvtár"
+
+# from: GTK 3
+msgctxt "Link"
+msgid "Address"
+msgstr "Cím"
+
+# from: Gnumeric
+msgctxt "All"
+msgid "All"
+msgstr "Minden"
+
+# from: Gnumeric
+msgctxt "Folders"
+msgid "Directories"
+msgstr "Könyvtárak"
+
+# from: GNOME Settings
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Címek"
+
+# from: GNOME Settings
+msgctxt "Languages"
+msgid "Language"
+msgstr "Nyelv"
+
+# from: Xfce xfce4-settings
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Betűkészletek"
+
+# from: GTK 3
+msgctxt "Display"
+msgid "Display"
+msgstr "Kijelző"
+
+# from: Xfce thunar
+msgctxt "CloseTab"
+msgid "Close tab"
+msgstr "Lap bezárása"
+
+# from: Xfce libxfce4ui
+msgctxt "CloseWindow"
+msgid "Close window"
+msgstr "Ablak bezárása"
+
+# from: Geany
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Mentés másként"
+
+# from: GTK 3
+msgctxt "About"
+msgid "About"
+msgstr "Névjegy"
+
+# from: Geany
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Nyomtatás…"
+
+# from: GTK 3
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Kivágás"
+
+# from: GTK 3
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Másolás"
+
+# from: GTK 3
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Beillesztés"
+
+# from: GTK 3
+msgctxt "SelectAllNS"
+msgid "Select all"
+msgstr "Összes kijelölése"
+
+# from: Gnumeric
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Méretezés"
+
+# from: Gnumeric
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Normál"
+
+# from: Geany
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Beállítások"
+
+# from: Thunderbird
+msgctxt "LinkNewTab"
+msgid "Open in new tab"
+msgstr "Megnyitás új lapon"
+
+# from: Thunderbird
+msgctxt "LinkNewWin"
+msgid "Open in new window"
+msgstr "Megnyitás új ablakban"
+
+# from: LibreOffice
+msgctxt "CopyClip"
+msgid "Copy to clipboard"
+msgstr "Másolás vágólapra"
+
+# from: GTK 3
+msgctxt "Close"
+msgid "Close"
+msgstr "Bezárás"
+
+# from: Gnumeric
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Keret"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Megszakítás"
+
+# from: Xfce thunar
+msgctxt "gtkSizeInfo"
+msgid "%s of %s"
+msgstr "%s / %s"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "Folyamat"
+
+# from: GNOME Settings
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Részletek"
+
+# from: GNOME Settings
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Sebesség"
+
+# from: GTK 3
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Hiba"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Megszakítva"
+
+# from: GTK 3
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "ismeretlen"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Fájl"
+
+# from: GTK 3
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Szerkesztés"
+
+# from: Geany
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Nézet"
+
+# from: LibreOffice
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Navigálás"
+
+# from: GTK 3
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Eszközök"
+
+# from: GTK 3
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Súgó"
+
+# from: GNOME libadwaita
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Új lap"
+
+# from: GNOME Shell
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Új ablak"
+
+# from: Geany
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Fájl megnyitása"
+
+# from: Xfce thunar
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Ablak bezárása"
+
+# from: Geany
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Exportálás"
+
+# from: Geany
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Nyomtatás…"
+
+# from: GTK 3
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Kilépés"
+
+# from: GTK 3
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Kivágás"
+
+# from: GTK 3
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Másolás"
+
+# from: GTK 3
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Beillesztés"
+
+# from: GTK 3
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Törlés"
+
+# from: GTK 3
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Összes kijelölése"
+
+# from: Geany
+msgctxt "gtkFind"
+msgid "_Find…"
+msgstr "Keresés…"
+
+# from: GTK 3
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Beállítások"
+
+# from: GTK 3
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Leállítás"
+
+# from: Geany
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Újraolvasás"
+
+# from: GNOME Settings
+msgctxt "gtkZoomPlus"
+msgid "Zoom _in"
+msgstr "Nagyítás"
+
+# from: GNOME Settings
+msgctxt "gtkZoomMinus"
+msgid "Zoom _out"
+msgstr "Kicsinyítés"
+
+# from: GTK 3
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "Teljes képernyő"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Oldal forrása"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Képek"
+
+# from: Gnumeric
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Eszköztárak"
+
+# from: Geany
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Tabulátorok"
+
+# from: Thunderbird
+msgctxt "gtkMenuBar"
+msgid "_Menu Bar"
+msgstr "Menüsor"
+
+# from: Xfce thunar
+msgctxt "gtkStatusBar"
+msgid "_Status Bar"
+msgstr "Állapotsor"
+
+# from: GTK 3
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Vissza"
+
+# from: GTK 3
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Tovább"
+
+# from: GTK 3
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Saját mappa"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Hozzáadás a könyvjelzőkhöz..."
+
+# from: Thunderbird
+msgctxt "gtkShowCookies"
+msgid "Show _Cookies…"
+msgstr "Sütik megtekintése…"
+
+# from: Xfce thunar
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Hely megnyitása…"
+
+# from: Xfce thunar
+msgctxt "gtkCloseTab"
+msgid "_Close tab"
+msgstr "Lap bezárása"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Megnyitás új lapon"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Megnyitás új ablakban"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Keresés az oldalon"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Összes kiemelése"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Kis- és nagybetű"
+
+# from: Gnumeric
+msgctxt "preferencesMainTabtitle"
+msgid "Main"
+msgstr "Fő"
+
+# from: Geany
+msgctxt "preferencesStartup"
+msgid "<b>Startup</b>"
+msgstr "<b>Indulás</b>"
+
+# from: Gnumeric
+msgctxt "preferencesStartupPage"
+msgid "Page:"
+msgstr "Oldal:"
+
+# from: Geany
+msgctxt "preferencesSearch"
+msgid "<b>Search</b>"
+msgstr "Keresés"
+
+# from: Geany
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Hely:"
+
+# from: Geany
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Megjelenés"
+
+# from: Geany
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Helyzet:"
+
+# from: GNOME Shell
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Ablak"
+
+# from: GTK 3
+msgctxt "preferencesDeveloperViewTab"
+msgid "Tab"
+msgstr "Tab"
+
+# from: Geany
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Szerkesztő"
+
+# from: Geany
+msgctxt "preferencesToolbar"
+msgid "<b>Toolbar</b>"
+msgstr "<b>Eszköztár</b>"
+
+# from: GTK 3
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Alapértelmezett"
+
+# from: GTK 3
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Tetejére"
+
+# from: GTK 3
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Balra"
+
+# from: GTK 3
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Aljára"
+
+# from: GTK 3
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Jobbra"
+
+# from: Geany
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Csak szöveg"
+
+# from: Gnumeric
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "Tartalom"
+
+# from: Gnumeric
+msgctxt "preferencesControl"
+msgid "<b>Control</b>"
+msgstr "<b>Vezérlés</b>"
+
+# from: Geany
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Engedélyezés"
+
+# from: Geany
+msgctxt "preferencesFonts"
+msgid "<b>Fonts</b>"
+msgstr "<b>Betűtípusok</b>"
+
+# from: GTK 3
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Alapértelmezett"
+
+# from: GTK 3
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Méret"
+
+# from: GTK 3
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Előnézet"
+
+# from: Thunderbird
+msgctxt "preferencesPrivacyTabtitle"
+msgid "Privacy"
+msgstr "Adatvédelem"
+
+# from: Xfce xfce4-panel
+msgctxt "preferencesGeneral"
+msgid "<b>General</b>"
+msgstr "<b>Általános</b>"
+
+# from: GTK 3
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Hálózat"
+
+# from: GNOME Settings
+msgctxt "preferencesProxyHost"
+msgid "Host"
+msgstr "Gép"
+
+# from: GTK 3
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Felhasználónév"
+
+# from: GTK 3
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Jelszó"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Xfce xfdesktop
+msgctxt "preferencesAppearance"
+msgid "<b>Appearance</b>"
+msgstr "<b>Megjelenés</b>"
+
+# from: Gnumeric
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Forrás"
+
+# from: GTK 3
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "Objektum"
+
+# from: Xfce thunar
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Linkelés"
+
+# from: GTK 3
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Kijelölés"
+
+# from: GNOME Settings
+msgctxt "con_cache"
+msgid "Cache"
+msgstr "Gyorsítótár"
+
+# from: Thunderbird
+msgctxt "con_connect"
+msgid "Connection"
+msgstr "Kapcsolat"
+
+# from: Gnumeric
+msgctxt "con_content"
+msgid "Content"
+msgstr "Tartalom"
+
+# from: Xfce xfce4-settings
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Betűkészletek"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Képek"
+
+# from: Geany
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "Felület"
+
+# from: GNOME Settings
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Nyelv"
+
+# from: GNOME Settings
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "Memória"
+
+# from: GNOME Settings
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Biztonság"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Témák"
+
+# from: GTK 3
+msgctxt "con_general"
+msgid "General"
+msgstr "Általános"
+
+# from: Xfce xfce4-settings
+msgctxt "con_rendering"
+msgid "Rendering"
+msgstr "Megjelenítés"
+
+# from: GTK 3
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Speciális"
+
+# from: GTK 3
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Beállítások"
+
+# from: GNOME Shell
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: Gnumeric
+msgctxt "Scripting"
+msgid "Scripting"
+msgstr "Parancsfájlok"
+
+# from: GTK 3
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Egyebek"
+
+# from: Gnumeric
+msgctxt "Screen"
+msgid "Screen"
+msgstr "Képernyő"
+
+# from: GTK 3
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Téma"
+
+# from: GTK 3
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Animációk"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "Nincs"
+
+# from: Xfce xfdesktop
+msgctxt "Scaled"
+msgid "Scaled"
+msgstr "Átméretezett"
+
+# from: GTK 3
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Felbontás"
+
+# from: Xfce xfce4-settings
+msgctxt "DPI"
+msgid "DPI"
+msgstr "DPI"
+
+# from: GTK 3
+msgctxt "Default"
+msgid "Default"
+msgstr "Alapértelmezett"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Betűméret"
+
+# from: Gnumeric
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Minimum"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "pt"
+
+# from: GTK 3
+msgctxt "Size"
+msgid "Size"
+msgstr "Méret"
+
+# from: GNOME Settings
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Időtartam"
+
+# from: LibreOffice
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Letöltések"
+
+# from: Geany
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "Vágólap"
+
+# from: Geany
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Engedélyezés"
+
+# from: Xfce xfce4-panel
+msgctxt "Behaviour"
+msgid "Behaviour"
+msgstr "Viselkedés"
+
+# from: Xfce xfwm4
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Margók"
+
+# from: GTK 3
+msgctxt "Top"
+msgid "Top"
+msgstr "Tetejére"
+
+# from: GTK 3
+msgctxt "Left"
+msgid "Left"
+msgstr "Balra"
+
+# from: GTK 3
+msgctxt "Right"
+msgid "Right"
+msgstr "Jobbra"
+
+# from: GTK 3
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Aljára"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: LibreOffice
+msgctxt "Scaling"
+msgid "Scaling"
+msgstr "Méretezés"
+
+# from: Gnumeric
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Méretezés"
+
+# from: Geany
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Megjelenés"

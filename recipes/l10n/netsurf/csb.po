@@ -1,0 +1,521 @@
+# netsurf in csb: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: csb\n"
+
+# from: Firefox
+msgctxt "Bytes"
+msgid " B"
+msgstr "ò"
+
+# from: KDE Frameworks
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Doprowôdzë nazôd"
+
+# from: KDE Dolphin
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Wëbierzë"
+
+# from: KDE KIO
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "NIeznóny"
+
+# from: Firefox
+msgctxt "Done"
+msgid "Done"
+msgstr "Parôt"
+
+# from: KDE Dolphin
+msgctxt "HTTP403"
+msgid "Forbidden"
+msgstr "Zakôzóné"
+
+# from: KDE KIO
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Katalog"
+
+# from: Firefox
+msgctxt "FileName"
+msgid "Name"
+msgstr "Miono"
+
+# from: Ubuntu Ubiquity
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Miara"
+
+# from: Ubuntu Ubiquity
+msgctxt "FileType"
+msgid "Type"
+msgstr "Ôrt"
+
+# from: Firefox
+msgctxt "Next"
+msgid "Next"
+msgstr "Wprzódk"
+
+# from: Firefox
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Wëskrzëni wszëtczé"
+
+# from: Ubuntu Ubiquity
+msgctxt "Password"
+msgid "Password"
+msgstr "Parola"
+
+# from: KDE Dolphin
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Anulëjë"
+
+# from: KDE Frameworks
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Nazôd"
+
+# from: KDE KIO
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "NIeznóny"
+
+# from: KDE KIO
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Rëmôj"
+
+# from: Firefox
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Miono"
+
+# from: Firefox
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Wersjô"
+
+# from: Ubuntu Ubiquity
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Ôrt"
+
+# from: KDE Dolphin
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "Dokùmentacëjô"
+
+# from: KDE Dolphin
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Dzysô"
+
+# from: KDE Dolphin
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Wczora"
+
+# from: Firefox
+msgctxt "Open"
+msgid "Open"
+msgstr "Òtemkni"
+
+# from: KDE Frameworks
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Zakùńczë"
+
+# from: KDE KIO
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Nawigùjë"
+
+# from: KDE Frameworks
+msgctxt "Help"
+msgid "Help"
+msgstr "Pòmòc"
+
+# from: KDE Frameworks
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Zapiszë"
+
+# from: KDE KIO
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Zladëjë znowa"
+
+# from: KDE Frameworks
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Zapiszë"
+
+# from: KDE Frameworks
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Zapiszë"
+
+# from: Firefox
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Lëstew nôrzãdłów"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Historiô"
+
+# from: Firefox
+msgctxt "Window"
+msgid "Window"
+msgstr "Òkno"
+
+# from: KDE Dolphin
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Wëbiérk"
+
+# from: KDE Frameworks
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Edicëjô"
+
+# from: KDE Frameworks
+msgctxt "New"
+msgid "New"
+msgstr "Nowi"
+
+# from: KDE KIO
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Katalog"
+
+# from: Ubuntu Ubiquity
+msgctxt "Languages"
+msgid "Language"
+msgstr "Jãzëk"
+
+# from: Firefox
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Drëkùjë…"
+
+# from: KDE Frameworks
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Wëtni"
+
+# from: KDE Frameworks
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Kòpérëjë"
+
+# from: KDE Frameworks
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Wlepi"
+
+# from: KDE Frameworks
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Nastôwë"
+
+# from: KDE Frameworks
+msgctxt "Close"
+msgid "Close"
+msgstr "Zamkni"
+
+# from: KDE KIO
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Detale"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Òprzestóno"
+
+# from: Ubuntu Ubiquity
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "nieznóny"
+
+# from: KDE Frameworks
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Lopk"
+
+# from: KDE Frameworks
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Edicëjô"
+
+# from: KDE Frameworks
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Wëzdrzatk"
+
+# from: KDE KIO
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Nawigùjë"
+
+# from: KDE Frameworks
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Nôrzãdza"
+
+# from: KDE Frameworks
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Pòmòc"
+
+# from: KDE Dolphin
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Nowô kôrta"
+
+# from: KDE Dolphin
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Nowé òkno"
+
+# from: Firefox
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Zamkni òkno"
+
+# from: Firefox
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Drëkùjë…"
+
+# from: KDE Frameworks
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Zakùńczë"
+
+# from: KDE Frameworks
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Wëtni"
+
+# from: KDE Frameworks
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Kòpérëjë"
+
+# from: KDE Frameworks
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Wlepi"
+
+# from: KDE KIO
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Rëmôj"
+
+# from: KDE Frameworks
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Zaznaczë wszëtkò"
+
+# from: KDE Dolphin
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Stop"
+
+# from: KDE KIO
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Zladëjë znowa"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Zdrój stronë"
+
+# from: Firefox
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Lëstew nôrzãdłów"
+
+# from: Firefox
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Kôrtë"
+
+# from: KDE Dolphin
+msgctxt "gtkDeveloper"
+msgid "De_veloper"
+msgstr "Programista"
+
+# from: KDE Frameworks
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Nazôd"
+
+# from: KDE Frameworks
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "W przódk"
+
+# from: KDE Frameworks
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Domôcô starna"
+
+# from: Firefox
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Òtemkni adres…"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Òtemkni lënk w nowi kôrce"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Òtemkni lënk w nowim òknie"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Nalezë na stronie"
+
+# from: Firefox
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Rozeznôwôj wielgòsc lëtrów"
+
+# from: KDE KIO
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Lokalizacëjô:"
+
+# from: Firefox
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Òkno"
+
+# from: KDE Frameworks
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Domëszlné"
+
+# from: KDE Frameworks
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Góra"
+
+# from: KDE Frameworks
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Lewò"
+
+# from: KDE Frameworks
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Dół"
+
+# from: KDE Frameworks
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Prawò"
+
+# from: Firefox
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Włączë"
+
+# from: KDE Frameworks
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Domëszlné"
+
+# from: Ubuntu Ubiquity
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Miara"
+
+# from: KDE Dolphin
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Pòdzérk"
+
+# from: Ubuntu Ubiquity
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Parola"
+
+# from: KDE KIO
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Zdrój"
+
+# from: KDE Dolphin
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Wëbiérk"
+
+# from: Ubuntu Ubiquity
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Jãzëk"
+
+# from: Firefox
+msgctxt "con_general"
+msgid "General"
+msgstr "Òglowé"
+
+# from: KDE Frameworks
+msgctxt "None"
+msgid "None"
+msgstr "Felëjë"
+
+# from: KDE Frameworks
+msgctxt "Default"
+msgid "Default"
+msgstr "Domëszlné"
+
+# from: Ubuntu Ubiquity
+msgctxt "Size"
+msgid "Size"
+msgstr "Miara"
+
+# from: Firefox
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Zladënczi"
+
+# from: Firefox
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Włączë"
+
+# from: KDE Frameworks
+msgctxt "Top"
+msgid "Top"
+msgstr "Góra"
+
+# from: KDE Frameworks
+msgctxt "Left"
+msgid "Left"
+msgstr "Lewò"
+
+# from: KDE Frameworks
+msgctxt "Right"
+msgid "Right"
+msgstr "Prawò"
+
+# from: KDE Frameworks
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Dół"

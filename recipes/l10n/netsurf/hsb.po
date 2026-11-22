@@ -1,0 +1,996 @@
+# netsurf in hsb: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hsb\n"
+
+# from: LibreOffice
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Haj"
+
+# from: LibreOffice
+msgctxt "No"
+msgid "No"
+msgstr "Ně"
+
+# from: LibreOffice
+msgctxt "obj"
+msgid "object"
+msgstr "objekt"
+
+# from: LibreOffice
+msgctxt "OK"
+msgid "OK"
+msgstr "W porjadku"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "B"
+
+# from: LibreOffice
+msgctxt "kBytes"
+msgid " kB"
+msgstr "kB"
+
+# from: LibreOffice
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: LibreOffice
+msgctxt "GBytes"
+msgid " GB"
+msgstr "G"
+
+# from: KDE Frameworks
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Stary staw"
+
+# from: KDE Dolphin
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Wuzwolić"
+
+# from: KDE KIO
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Njeznate"
+
+# from: LibreOffice
+msgctxt "Processing"
+msgid "Processing"
+msgstr "Předźěłowanje"
+
+# from: LibreOffice
+msgctxt "Formatting"
+msgid "Formatting"
+msgstr "Formatěrowanje"
+
+# from: Firefox
+msgctxt "Done"
+msgid "Done"
+msgstr "Dokónčene"
+
+# from: LibreOffice
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "W porjadku"
+
+# from: LibreOffice
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "W porjadku"
+
+# from: KDE Dolphin
+msgctxt "HTTP201"
+msgid "Created"
+msgstr "Wutworjene"
+
+# from: KDE Dolphin
+msgctxt "HTTP403"
+msgid "Forbidden"
+msgstr "Zakazane"
+
+# from: KDE KIO
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Zapisk"
+
+# from: KDE KIO
+msgctxt "FileName"
+msgid "Name"
+msgstr "Mjeno"
+
+# from: KDE KIO
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Wulkosć"
+
+# from: KDE KIO
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Datum"
+
+# from: LibreOffice
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Čas"
+
+# from: KDE KIO
+msgctxt "FileType"
+msgid "Type"
+msgstr "Družina"
+
+# from: LibreOffice
+msgctxt "Next"
+msgid "Next"
+msgstr "Dale"
+
+# from: LibreOffice
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Předchadny"
+
+# from: LibreOffice
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Wšě pokazać"
+
+# from: Firefox
+msgctxt "Username"
+msgid "Username"
+msgstr "Wužiwarske mjeno"
+
+# from: LibreOffice
+msgctxt "Password"
+msgid "Password"
+msgstr "Hesło"
+
+# from: KDE Dolphin
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Přetorhnyć"
+
+# from: KDE Frameworks
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Wróćo"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Akceptować"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Wotpokazać"
+
+# from: LibreOffice
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Ćišćak"
+
+# from: Firefox
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Kopije"
+
+# from: KDE KIO
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Njeznate"
+
+# from: KDE Dolphin
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Zničić"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Titl"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Mjeno"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "Wobsah"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "Puć"
+
+# from: Firefox
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Posledni raz wužity"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Wersija"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Družina"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Rjadowak"
+
+# from: KDE Dolphin
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "Dokumentacija"
+
+# from: KDE Dolphin
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Dźensa"
+
+# from: KDE Dolphin
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Wčera"
+
+# from: LibreOffice
+msgctxt "Info"
+msgid "Info"
+msgstr "Info"
+
+# from: KDE KIO
+msgctxt "Open"
+msgid "Open"
+msgstr "Wočinić"
+
+# from: KDE Frameworks
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Kónc"
+
+# from: LibreOffice
+msgctxt "Page"
+msgid "Page"
+msgstr "Strona"
+
+# from: LibreOffice
+msgctxt "Object"
+msgid "Object"
+msgstr "Objekt"
+
+# from: LibreOffice
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Nawigěrować"
+
+# from: LibreOffice
+msgctxt "View"
+msgid "Display"
+msgstr "Pokazać"
+
+# from: KDE Frameworks
+msgctxt "Help"
+msgid "Help"
+msgstr "Pomoc"
+
+# from: LibreOffice
+msgctxt "Export"
+msgid "Export"
+msgstr "Eksportować"
+
+# from: LibreOffice
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: LibreOffice
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Tekst"
+
+# from: LibreOffice
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Info"
+
+# from: KDE Frameworks
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Zawěsćić"
+
+# from: LibreOffice
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Ćišćeć"
+
+# from: KDE Dolphin
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Znowa začitać"
+
+# from: KDE Frameworks
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Zawěsćić"
+
+# from: KDE Frameworks
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Zawěsćić"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Wobrazy"
+
+# from: Firefox
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Symbolowe lajsty"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Historija"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Placki"
+
+# from: Firefox
+msgctxt "Window"
+msgid "Window"
+msgstr "Wokno"
+
+# from: LibreOffice
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Dźakprajenje"
+
+# from: LibreOffice
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "Symbolowa lajsta"
+
+# from: KDE Dolphin
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Wuzwolenje"
+
+# from: KDE Frameworks
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Wobdźěłać"
+
+# from: KDE Frameworks
+msgctxt "New"
+msgid "New"
+msgstr "Stworić"
+
+# from: LibreOffice
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Pokazać"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Schować"
+
+# from: LibreOffice
+msgctxt "TreeExport"
+msgid "Export..."
+msgstr "Eksportować..."
+
+# from: KDE KIO
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Zapisk"
+
+# from: LibreOffice
+msgctxt "All"
+msgid "All"
+msgstr "Wšě"
+
+# from: Firefox
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Adresy"
+
+# from: LibreOffice
+msgctxt "Languages"
+msgid "Language"
+msgstr "Rěč"
+
+# from: LibreOffice
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Pisma"
+
+# from: LibreOffice
+msgctxt "Display"
+msgid "Display"
+msgstr "Pokazać"
+
+# from: LibreOffice
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Składować jako"
+
+# from: LibreOffice
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Ćišćeć…"
+
+# from: KDE Frameworks
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Wutřihać"
+
+# from: KDE Frameworks
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Kopěrować"
+
+# from: KDE Frameworks
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Zasunyć"
+
+# from: LibreOffice
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Skalowanje"
+
+# from: LibreOffice
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Normalny"
+
+# from: KDE Frameworks
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Nastajenja"
+
+# from: LibreOffice
+msgctxt "CopyClip"
+msgid "Copy to clipboard"
+msgstr "Do mjezyskłada kopěrować"
+
+# from: KDE Frameworks
+msgctxt "Close"
+msgid "Close"
+msgstr "Začinić"
+
+# from: LibreOffice
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Wobłuk"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Přetorhnyć"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "Postup"
+
+# from: KDE KIO
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Detajle"
+
+# from: Firefox
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Spěšnosć"
+
+# from: LibreOffice
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Zmylk"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Přetorhnjeny"
+
+# from: LibreOffice
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "njeznaty"
+
+# from: KDE Frameworks
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Dataja"
+
+# from: KDE Frameworks
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Wobdźěłać"
+
+# from: KDE Frameworks
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Napohlad"
+
+# from: LibreOffice
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Nawigěrować"
+
+# from: KDE Frameworks
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Nastroje"
+
+# from: KDE Frameworks
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Pomoc"
+
+# from: KDE Dolphin
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Nowy jězdnik"
+
+# from: KDE Dolphin
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Nowe wokno"
+
+# from: LibreOffice
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Dataju wočinić"
+
+# from: Firefox
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Wokno začinić"
+
+# from: LibreOffice
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Eksportować"
+
+# from: LibreOffice
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Ćišćeć…"
+
+# from: KDE Frameworks
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Kónc"
+
+# from: KDE Frameworks
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Wutřihać"
+
+# from: KDE Frameworks
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Kopěrować"
+
+# from: KDE Frameworks
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Zasunyć"
+
+# from: KDE Dolphin
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Zničić"
+
+# from: KDE Frameworks
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Wšitko wubrać"
+
+# from: Firefox
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Nastajenja"
+
+# from: KDE KIO
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Zastajić"
+
+# from: KDE Dolphin
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Znowa začitać"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Žórłowy tekst strony"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Wobrazy"
+
+# from: Firefox
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Symbolowe lajsty"
+
+# from: LibreOffice
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Tabulatory (↹)"
+
+# from: KDE Dolphin
+msgctxt "gtkDeveloper"
+msgid "De_veloper"
+msgstr "Wuwiwar"
+
+# from: KDE Frameworks
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Wróćo"
+
+# from: KDE Frameworks
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Doprědka"
+
+# from: KDE Frameworks
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Domjacy zapisk"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Zapołožkam přidać…"
+
+# from: Firefox
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Adresu wočinić…"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Wotkaz w nowym rajtarku wočinić"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Wotkaz w nowym woknje wočinić"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Na stronje pytać"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Wšě wuzběhnyć"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Na wulkopisanje dźiwać"
+
+# from: LibreOffice
+msgctxt "preferencesStartupPage"
+msgid "Page:"
+msgstr "Strona:"
+
+# from: KDE KIO
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Městno:"
+
+# from: LibreOffice
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Zwonkowne"
+
+# from: LibreOffice
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Pozicija:"
+
+# from: Firefox
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Wokno"
+
+# from: LibreOffice
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Wudawaćel"
+
+# from: KDE Frameworks
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Standard"
+
+# from: KDE Frameworks
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Horjeka"
+
+# from: KDE Frameworks
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Nalěwo"
+
+# from: KDE Frameworks
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Deleka"
+
+# from: KDE Frameworks
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Naprawo"
+
+# from: LibreOffice
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Jenož tekst"
+
+# from: LibreOffice
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "Wobsah"
+
+# from: LibreOffice
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Zmóžnić"
+
+# from: KDE Frameworks
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Standard"
+
+# from: KDE KIO
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Wulkosć"
+
+# from: KDE Dolphin
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Přehladka"
+
+# from: Firefox
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Wužiwarske mjeno"
+
+# from: LibreOffice
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Hesło"
+
+# from: LibreOffice
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: KDE KIO
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Žórło"
+
+# from: LibreOffice
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "Objekt"
+
+# from: KDE KIO
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Wotkaz"
+
+# from: KDE Dolphin
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Wuzwolenje"
+
+# from: LibreOffice
+msgctxt "con_content"
+msgid "Content"
+msgstr "Wobsah"
+
+# from: LibreOffice
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Pisma"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Wobrazy"
+
+# from: LibreOffice
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Rěč"
+
+# from: LibreOffice
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Wěstota"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Drasty"
+
+# from: LibreOffice
+msgctxt "con_general"
+msgid "General"
+msgstr "Powšitkowne"
+
+# from: LibreOffice
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Rozšěrjene"
+
+# from: Firefox
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Nastajenja"
+
+# from: KDE KIO
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: LibreOffice
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Dalše"
+
+# from: LibreOffice
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Drasta"
+
+# from: LibreOffice
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Animacije"
+
+# from: KDE Frameworks
+msgctxt "None"
+msgid "None"
+msgstr "Žane"
+
+# from: LibreOffice
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Rozeznaće"
+
+# from: LibreOffice
+msgctxt "DPI"
+msgid "DPI"
+msgstr "DPI"
+
+# from: KDE Frameworks
+msgctxt "Default"
+msgid "Default"
+msgstr "Standard"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Pismowa wulkosć"
+
+# from: LibreOffice
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Minimum"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "pt"
+
+# from: KDE KIO
+msgctxt "Size"
+msgid "Size"
+msgstr "Wulkosć"
+
+# from: KDE Dolphin
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Dołhosć"
+
+# from: LibreOffice
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Sćehnjenja"
+
+# from: Firefox
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "Mjezyskład"
+
+# from: LibreOffice
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Zmóžnić"
+
+# from: KDE KIO
+msgctxt "Sticky"
+msgid "Sticky"
+msgstr "Lěpjate"
+
+# from: LibreOffice
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Kromy"
+
+# from: KDE Frameworks
+msgctxt "Top"
+msgid "Top"
+msgstr "Horjeka"
+
+# from: KDE Frameworks
+msgctxt "Left"
+msgid "Left"
+msgstr "Nalěwo"
+
+# from: KDE Frameworks
+msgctxt "Right"
+msgid "Right"
+msgstr "Naprawo"
+
+# from: KDE Frameworks
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Deleka"
+
+# from: LibreOffice
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: LibreOffice
+msgctxt "Scaling"
+msgid "Scaling"
+msgstr "Skalowanje"
+
+# from: LibreOffice
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Skalowanje"
+
+# from: LibreOffice
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Zwonkowne"

@@ -1,0 +1,638 @@
+# geany in cnr: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cnr\n"
+
+# from: KDE Frameworks
+#: data/geany.glade:305 data/geany.glade:6720
+msgid "_Edit"
+msgstr "Uređivanje"
+
+# from: KDE Frameworks
+#: data/geany.glade:319
+msgid "I_nsert"
+msgstr "Umetni"
+
+# from: KDE Frameworks
+#: data/geany.glade:357 data/geany.glade:7373
+msgid "_More"
+msgstr "Više"
+
+# from: KDE Dolphin
+#: data/geany.glade:470 data/geany.glade:7237
+msgid "_Search"
+msgstr "Traži"
+
+# from: KDE Frameworks
+#: data/geany.glade:727 src/filetypes.c:144 src/filetypes.c:1560
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+#: data/geany.glade:747 data/geany.glade:1701 data/geany.glade:2109
+msgid "Left"
+msgstr "lijevo"
+
+# from: KDE Frameworks
+#: data/geany.glade:750 data/geany.glade:1717 data/geany.glade:1802
+#: data/geany.glade:2126
+msgid "Right"
+msgstr "desno"
+
+# from: KDE Frameworks
+#: data/geany.glade:753
+msgid "Top"
+msgstr "vrh"
+
+# from: KDE Frameworks
+#: data/geany.glade:756 data/geany.glade:1787
+msgid "Bottom"
+msgstr "dno"
+
+# from: KDE KIO
+#: data/geany.glade:1224
+msgid "Startup"
+msgstr "Pokretanje"
+
+# from: KDE KIO
+#: data/geany.glade:1519 src/prefs.c:1699
+msgid "General"
+msgstr "Opšte"
+
+# from: KDE KIO
+#: data/geany.glade:1607 src/stash.c:1223
+msgid "Name"
+msgstr "Ime"
+
+# from: KDE Dolphin
+#: data/geany.glade:2023 data/geany.glade:2819 src/prefs.c:1701
+msgid "Interface"
+msgstr "Sučelje"
+
+# from: KDE Dolphin
+#: data/geany.glade:3078 data/geany.glade:9377 plugins/saveactions.c:1484
+msgid "Disabled"
+msgstr "Isključena"
+
+# from: KDE KIO
+#: data/geany.glade:3398 data/geany.glade:4167 data/geany.glade:9139
+#: data/geany.glade:9714
+msgid "Type:"
+msgstr "Tip:"
+
+# from: KDE Frameworks
+#: data/geany.glade:5182 src/keybindings.c:323 src/prefs.c:1709
+msgid "Tools"
+msgstr "Alatke"
+
+# from: KDE Frameworks
+#: data/geany.glade:5969
+msgid "Font:"
+msgstr "Font:"
+
+# from: KDE KIO
+#: data/geany.glade:6307 src/prefs.c:1719 src/vte.c:377
+msgid "Terminal"
+msgstr "Terminal"
+
+# from: KDE Frameworks
+#: data/geany.glade:6485
+msgid "_File"
+msgstr "Fajl"
+
+# from: KDE Frameworks
+#: data/geany.glade:6519 data/geany.glade:8090
+msgid "_Open..."
+msgstr "Otvori…"
+
+# from: KDE Frameworks
+#: data/geany.glade:6541
+msgid "Recent _Files"
+msgstr "Nedavni fajlovi"
+
+# from: KDE Frameworks
+#: data/geany.glade:6563
+msgid "Save _As..."
+msgstr "Sačuvaj kao…"
+
+# from: KDE KIO
+#: data/geany.glade:6585 src/callbacks.c:352 src/document.c:1603
+#: src/document.c:3580 src/sidebar.c:1322
+msgid "_Reload"
+msgstr "Učitaj ponovo"
+
+# from: KDE Frameworks
+#: data/geany.glade:6649
+msgid "_Print..."
+msgstr "Štampaj…"
+
+# from: KDE Frameworks
+#: data/geany.glade:7245
+msgid "_Find..."
+msgstr "Nađi…"
+
+# from: KDE Frameworks
+#: data/geany.glade:7258
+msgid "Find _Next"
+msgstr "Nađi sljedeće"
+
+# from: KDE Frameworks
+#: data/geany.glade:7267
+msgid "Find _Previous"
+msgstr "Nađi prethodno"
+
+# from: KDE Frameworks
+#: data/geany.glade:7291
+msgid "_Replace..."
+msgstr "Zamijeni…"
+
+# from: KDE Frameworks
+#: data/geany.glade:7360
+msgid "_Go to Line..."
+msgstr "Idi na red…"
+
+# from: KDE Frameworks
+#: data/geany.glade:7471
+msgid "_View"
+msgstr "Prikaz"
+
+# from: KDE Frameworks
+#: data/geany.glade:7589
+msgid "Show _Toolbar"
+msgstr "Prikaži traku alatki"
+
+# from: KDE Dolphin
+#: data/geany.glade:7649
+msgid "_Document"
+msgstr "dokument|/|$[svojstva naredbeno 'detalji:\ndokument' spiskovno 'dopunski detalji: dokument']"
+
+# from: KDE Dolphin
+#: data/geany.glade:7769
+msgid "_1"
+msgstr "1"
+
+# from: KDE Dolphin
+#: data/geany.glade:7778
+msgid "_2"
+msgstr "2"
+
+# from: KDE Dolphin
+#: data/geany.glade:7788
+msgid "_3"
+msgstr "3"
+
+# from: KDE Dolphin
+#: data/geany.glade:7798
+msgid "_4"
+msgstr "4"
+
+# from: KDE Dolphin
+#: data/geany.glade:7809
+msgid "_5"
+msgstr "5"
+
+# from: KDE Frameworks
+#: data/geany.glade:8068
+msgid "_New..."
+msgstr "Nova…"
+
+# from: KDE Frameworks
+#: data/geany.glade:8109
+msgid "_Close"
+msgstr "Zatvori"
+
+# from: KDE Frameworks
+#: data/geany.glade:8166
+msgid "_Tools"
+msgstr "Alatke"
+
+# from: KDE Dolphin
+#: data/geany.glade:8213
+msgid "_Word Count"
+msgstr "broj riječi|/|$[svojstva naredbeno 'detalji:\nbroj riječi' spiskovno 'dopunski detalji: broj riječi']"
+
+# from: KDE Frameworks
+#: data/geany.glade:8235 data/geany.glade:8242
+msgid "_Help"
+msgstr "Pomoć"
+
+# from: KDE Frameworks
+#: data/geany.glade:8417 src/sidebar.c:115 src/tagmanager/tm_parser.c:1473
+msgid "Symbols"
+msgstr "simboli"
+
+# from: KDE KIO
+#: data/geany.glade:8475
+msgid "Documents"
+msgstr "Dokumenti"
+
+# from: KDE Frameworks
+#: data/geany.glade:8752
+msgid "_Name:"
+msgstr "Ime: "
+
+# from: KDE Frameworks
+#: data/geany.glade:9739
+msgid "Size:"
+msgstr "Veličina:"
+
+# from: KDE KIO
+#: data/geany.glade:9755
+msgid "Location:"
+msgstr "Lokacija:"
+
+# from: KDE KIO
+#: data/geany.glade:9787
+msgid "Encoding:"
+msgstr "Kodiranje:"
+
+# from: KDE KIO
+#: data/geany.glade:9803
+msgid "Modified:"
+msgstr "Izmjena:"
+
+# from: KDE KIO
+#: data/geany.glade:9835
+msgid "Accessed:"
+msgstr "Pristup:"
+
+# from: KDE KIO
+#: data/geany.glade:10020
+msgid "Execute:"
+msgstr "Izvršavanje:"
+
+# from: KDE KIO
+#: data/geany.glade:10034
+msgid "Owner:"
+msgstr "Vlasnik:"
+
+# from: KDE KIO
+#: data/geany.glade:10046
+msgid "Group:"
+msgstr "Grupa: "
+
+# from: KDE Frameworks
+#: src/build.c:1787
+msgid "Reset"
+msgstr "Resetuj"
+
+# from: KDE Frameworks
+#: src/dialogs.c:254 src/filetypes.c:477 src/tagmanager/tm_parser.c:97
+#: src/tagmanager/tm_parser.c:129 src/tagmanager/tm_parser.c:167
+#: src/tagmanager/tm_parser.c:290 src/tagmanager/tm_parser.c:768
+#: src/tagmanager/tm_parser.c:891 src/tagmanager/tm_parser.c:1143
+#: src/tagmanager/tm_parser.c:1180
+msgid "Other"
+msgstr "drugi"
+
+# from: KDE Dolphin
+#: src/dialogs.c:347
+msgid "Show _hidden files"
+msgstr "Prikaži skrivene fajlove"
+
+# from: KDE Frameworks
+#: src/dialogs.c:419
+msgctxt "Open dialog action"
+msgid "_View"
+msgstr "Prikaz"
+
+# from: KDE KIO
+#: src/dialogs.c:639
+msgid "R_ename"
+msgstr "Preimenuj"
+
+# from: KDE Frameworks
+#: src/dialogs.c:752
+msgid "Error"
+msgstr "Greška"
+
+# from: KDE Frameworks
+#: src/dialogs.c:755 src/dialogs.c:819 src/dialogs.c:1342 src/search.c:1206
+#: plugins/saveactions.c:503
+msgid "Question"
+msgstr "Pitanje"
+
+# from: KDE Frameworks
+#: src/dialogs.c:758
+msgid "Warning"
+msgstr "Upozorenje"
+
+# from: KDE Frameworks
+#: src/dialogs.c:761
+msgid "Information"
+msgstr "Informacija"
+
+# from: KDE Frameworks
+#: src/document.c:2000 src/document.c:3581
+msgid "_Overwrite"
+msgstr "Prebriši"
+
+# from: KDE Frameworks
+#: src/encodings.c:99 src/encodings.c:100 src/encodings.c:102
+#: src/encodings.c:103 src/encodings.c:104
+msgid "Cyrillic"
+msgstr "ćirilički"
+
+# from: KDE Frameworks
+#: src/encodings.c:109 src/encodings.c:110 src/encodings.c:111
+msgid "Arabic"
+msgstr "arapski"
+
+# from: KDE Frameworks
+#: src/encodings.c:112 src/encodings.c:114 src/encodings.c:115
+msgid "Hebrew"
+msgstr "hebrejski"
+
+# from: KDE Frameworks
+#: src/encodings.c:118
+msgid "Armenian"
+msgstr "jermenski"
+
+# from: KDE Frameworks
+#: src/encodings.c:119
+msgid "Georgian"
+msgstr "gruzijski"
+
+# from: KDE Frameworks
+#: src/encodings.c:120
+msgid "Thai"
+msgstr "tajlandski"
+
+# from: KDE Frameworks
+#: src/highlighting.c:1323
+msgid "Default"
+msgstr "podrazumijevani"
+
+# from: KDE Frameworks
+#: src/keybindings.c:310 src/tagmanager/tm_parser.c:906
+msgid "File"
+msgstr "Fajl"
+
+# from: KDE Dolphin
+#: src/keybindings.c:313
+msgid "Select"
+msgstr "Izaberi"
+
+# from: KDE Frameworks
+#: src/keybindings.c:315
+msgid "Insert"
+msgstr "Umetni"
+
+# from: KDE Frameworks
+#: src/keybindings.c:316
+msgid "Settings"
+msgstr "Podešavanje"
+
+# from: KDE Dolphin
+#: src/keybindings.c:317
+msgid "Search"
+msgstr "Traži"
+
+# from: KDE Frameworks
+#: src/keybindings.c:319
+msgid "View"
+msgstr "Prikaz"
+
+# from: KDE Dolphin
+#: src/keybindings.c:320 src/tagmanager/tm_parser.c:943
+msgid "Document"
+msgstr "dokument|/|$[svojstva naredbeno 'detalji:\ndokument' spiskovno 'dopunski detalji: dokument']"
+
+# from: KDE Frameworks
+#: src/keybindings.c:324 src/keybindings.c:722
+msgid "Help"
+msgstr "Pomoć"
+
+# from: KDE Frameworks
+#: src/keybindings.c:335 src/keybindings.c:369
+msgid "New"
+msgstr "Novo"
+
+# from: KDE KIO
+#: src/keybindings.c:337 src/keybindings.c:373
+msgid "Open"
+msgstr "Otvori"
+
+# from: KDE Frameworks
+#: src/keybindings.c:342
+msgid "Save"
+msgstr "Sačuvaj"
+
+# from: KDE Frameworks
+#: src/keybindings.c:349 src/tagmanager/tm_parser.c:190
+#: src/tagmanager/tm_parser.c:541 src/tagmanager/tm_parser.c:661
+#: src/tagmanager/tm_parser.c:765
+msgid "Properties"
+msgstr "Svojstva"
+
+# from: KDE Dolphin
+#: src/keybindings.c:351
+msgid "Print"
+msgstr "Štampanje"
+
+# from: KDE Frameworks
+#: src/keybindings.c:353 src/keybindings.c:378
+msgid "Close"
+msgstr "Zatvori"
+
+# from: KDE Frameworks
+#: src/keybindings.c:364
+msgid "Quit"
+msgstr "Napusti"
+
+# from: KDE Frameworks
+#: src/keybindings.c:383
+msgid "Undo"
+msgstr "Opozovi"
+
+# from: KDE Frameworks
+#: src/keybindings.c:385
+msgid "Redo"
+msgstr "Ponovi"
+
+# from: KDE Frameworks
+#: src/keybindings.c:431
+msgid "Cut"
+msgstr "Isijeci"
+
+# from: KDE Frameworks
+#: src/keybindings.c:433
+msgid "Copy"
+msgstr "Kopiraj"
+
+# from: KDE Frameworks
+#: src/keybindings.c:435
+msgid "Paste"
+msgstr "Nalijepi"
+
+# from: KDE Frameworks
+#: src/keybindings.c:446
+msgid "Select All"
+msgstr "Izaberi sve"
+
+# from: KDE Frameworks
+#: src/keybindings.c:535 src/search.c:471
+msgid "Find"
+msgstr "Nađi"
+
+# from: KDE Frameworks
+#: src/keybindings.c:537
+msgid "Find Next"
+msgstr "Nađi sljedeće"
+
+# from: KDE Frameworks
+#: src/keybindings.c:539
+msgid "Find Previous"
+msgstr "Nađi prethodno"
+
+# from: KDE KIO
+#: src/keybindings.c:546 src/search.c:639
+msgid "Replace"
+msgstr "Zamijeni"
+
+# from: KDE Frameworks
+#: src/keybindings.c:615
+msgid "Zoom In"
+msgstr "Uveličaj"
+
+# from: KDE Frameworks
+#: src/keybindings.c:617
+msgid "Zoom Out"
+msgstr "Umanji"
+
+# from: KDE Frameworks
+#: src/log.c:187
+msgid "Cl_ear"
+msgstr "Očisti"
+
+# from: KDE Frameworks
+#: src/msgwindow.c:658
+msgid "C_opy"
+msgstr "Kopiraj"
+
+# from: KDE KIO
+#: src/notebook.c:479
+msgid "Open in New _Window"
+msgstr "Otvori u novom prozoru"
+
+# from: KDE Frameworks
+#: src/prefs.c:290
+msgid "Action"
+msgstr "radnja"
+
+# from: KDE Frameworks
+#: src/prefs.c:295
+msgid "Shortcut"
+msgstr "prečica"
+
+# from: KDE Frameworks
+#: src/project.c:192 plugins/classbuilder.c:465 plugins/classbuilder.c:475
+msgid "Name:"
+msgstr "Ime: "
+
+# from: KDE KIO
+#: src/project.c:799 src/search.c:656
+msgid "_Replace"
+msgstr "Zamijeni"
+
+# from: KDE Frameworks
+#: src/search.c:490
+msgid "_Next"
+msgstr "Sljedeće"
+
+# from: KDE KIO
+#: src/search.c:721
+msgid "Re_place All"
+msgstr "Zamijeni sve"
+
+# from: KDE KIO
+#: src/search.c:977
+msgid "E_ncoding:"
+msgstr "Kodiranje:"
+
+# from: KDE Dolphin
+#: src/search.c:1818
+msgid "Searching..."
+msgstr "Tražim…"
+
+# from: KDE KIO
+#: src/symbols.c:2232
+msgid "Sort by _Name"
+msgstr "po imenu"
+
+# from: KDE Frameworks
+#: src/toolbar.c:82
+msgid "Print document"
+msgstr "Štampaj dokument"
+
+# from: KDE Dolphin
+#: src/tools.c:693
+msgid "Word Count"
+msgstr "broj riječi|/|$[svojstva naredbeno 'detalji:\nbroj riječi' spiskovno 'dopunski detalji: broj riječi']"
+
+# from: KDE Dolphin
+#: src/tagmanager/tm_parser.c:628
+msgid "Title"
+msgstr "naslov|/|$[svojstva naredbeno 'detalji:\nnaslov' spiskovno 'dopunski detalji: naslov']"
+
+# from: KDE Frameworks
+#: src/tagmanager/tm_parser.c:712
+msgid "Components"
+msgstr "Komponente"
+
+# from: KDE KIO
+#: src/tagmanager/tm_parser.c:910
+msgid "Group"
+msgstr "Grupa"
+
+# from: KDE KIO
+#: plugins/classbuilder.c:471 plugins/classbuilder.c:473
+msgid "Class"
+msgstr "klasa"
+
+# from: KDE Frameworks
+#: plugins/classbuilder.c:507
+msgid "Global"
+msgstr "globalna"
+
+# from: KDE KIO
+#: plugins/classbuilder.c:533
+msgid "Options"
+msgstr "Opcije"
+
+# from: KDE Frameworks
+#: plugins/htmlchars.c:488
+msgid "_Insert"
+msgstr "Umetni"
+
+# from: KDE KIO
+#: plugins/filebrowser.c:684
+msgid "Show _Hidden Files"
+msgstr "Prikaži skrivene fajlove"
+
+# from: KDE Frameworks
+#: plugins/filebrowser.c:914
+msgid "Up"
+msgstr "Gore"
+
+# from: KDE Frameworks
+#: plugins/filebrowser.c:919
+msgid "Refresh"
+msgstr "Osvježi"
+
+# from: KDE Frameworks
+#: plugins/filebrowser.c:924
+msgid "Home"
+msgstr "Domaća"
+
+# from: KDE Frameworks
+#: plugins/filebrowser.c:943
+msgid "Filter:"
+msgstr "Filter:"
+
+# from: KDE Dolphin
+#: plugins/filebrowser.c:1279
+msgid "Show hidden files"
+msgstr "Prikaži skrivene fajlove"

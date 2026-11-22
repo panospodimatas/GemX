@@ -1,0 +1,373 @@
+# geany in ro: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+# from: LibreOffice
+#: data/geany.glade:147
+msgid "_Hide Toolbar"
+msgstr "Ascunde bara de instrumente"
+
+# from: GTK 3
+#: data/geany.glade:319
+msgid "I_nsert"
+msgstr "Insert"
+
+# from: LibreOffice
+#: data/geany.glade:357 data/geany.glade:7373
+msgid "_More"
+msgstr "Mai multe"
+
+# from: Firefox
+#: data/geany.glade:1224
+msgid "Startup"
+msgstr "Pornire"
+
+# from: GTK 3
+#: data/geany.glade:1506
+msgid "Miscellaneous"
+msgstr "Altele"
+
+# from: GTK 3
+#: data/geany.glade:1607 src/stash.c:1223
+msgid "Name"
+msgstr "Nume"
+
+# from: GNOME Settings
+#: data/geany.glade:1622
+msgid "Appearance"
+msgstr "Aspect"
+
+# from: Firefox
+#: data/geany.glade:1667
+msgid "Show sidebar"
+msgstr "Afișează bara laterală"
+
+# from: LibreOffice
+#: data/geany.glade:1691 data/geany.glade:1777
+msgid "Position:"
+msgstr "Poziție:"
+
+# from: LibreOffice
+#: data/geany.glade:2633
+msgid "_Text only"
+msgstr "Doar text"
+
+# from: GTK 3
+#: data/geany.glade:3112
+msgid "Always"
+msgstr "Întotdeauna"
+
+# from: GTK 3
+#: data/geany.glade:3231 data/geany.glade:8987
+msgid "_Width:"
+msgstr "Lățime:"
+
+# from: GTK 3
+#: data/geany.glade:4137 data/geany.glade:9364
+msgid "Column:"
+msgstr "Coloană:"
+
+# from: Xfce xfdesktop
+#: data/geany.glade:4152
+msgid "Color:"
+msgstr "Culoare:"
+
+# from: GTK 3
+#: data/geany.glade:4266
+msgid "Enabled"
+msgstr "Activat"
+
+# from: Xfce xfce4-panel
+#: data/geany.glade:5969
+msgid "Font:"
+msgstr "Font:"
+
+# from: LibreOffice
+#: data/geany.glade:6519 data/geany.glade:8090
+msgid "_Open..."
+msgstr "Deschide..."
+
+# from: GNOME libadwaita
+#: data/geany.glade:6563
+msgid "Save _As..."
+msgstr "Salvează ca…"
+
+# from: LibreOffice
+#: data/geany.glade:6649
+msgid "_Print..."
+msgstr "Tipărire..."
+
+# from: GTK 3
+#: data/geany.glade:7209
+msgid "Preference_s"
+msgstr "Preferințe"
+
+# from: Gnumeric
+#: data/geany.glade:7769
+msgid "_1"
+msgstr "1"
+
+# from: Gnumeric
+#: data/geany.glade:7778
+msgid "_2"
+msgstr "2"
+
+# from: Gnumeric
+#: data/geany.glade:7798
+msgid "_4"
+msgstr "4"
+
+# from: Gnumeric
+#: data/geany.glade:7819
+msgid "_6"
+msgstr "6"
+
+# from: Gnumeric
+#: data/geany.glade:7839
+msgid "_8"
+msgstr "8"
+
+# from: LibreOffice
+#: data/geany.glade:8068
+msgid "_New..."
+msgstr "Nou..."
+
+# from: GTK 3
+#: data/geany.glade:8752
+msgid "_Name:"
+msgstr "Nume:"
+
+# from: Xfce thunar
+#: data/geany.glade:8768
+msgid "_Description:"
+msgstr "Descriere:"
+
+# from: Xfce xfce4-settings
+#: data/geany.glade:9352
+msgid "Display:"
+msgstr "Ecran:"
+
+# from: GTK 3
+#: data/geany.glade:9393
+msgid "Custom"
+msgstr "Personalizat"
+
+# from: GTK 3
+#: data/geany.glade:9739
+msgid "Size:"
+msgstr "Dimensiune:"
+
+# from: Xfce thunar
+#: data/geany.glade:9755
+msgid "Location:"
+msgstr "Adresă:"
+
+# from: Xfce thunar
+#: data/geany.glade:9803
+msgid "Modified:"
+msgstr "Modificat:"
+
+# from: Xfce thunar
+#: data/geany.glade:9835
+msgid "Accessed:"
+msgstr "Accesat:"
+
+# from: GTK 3
+#: src/build.c:1787
+msgid "Reset"
+msgstr "Restabilește"
+
+# from: GTK 3
+#: src/build.c:2404 src/build.c:2434 src/build.c:2636
+msgid "_Execute"
+msgstr "Execută"
+
+# from: GNOME libadwaita
+#: src/dialogs.c:340
+msgid "_More Options"
+msgstr "Alte opțiuni"
+
+# from: Gnumeric
+#: src/dialogs.c:419
+msgctxt "Open dialog action"
+msgid "_View"
+msgstr "Vizualizare"
+
+# from: Xfce thunar
+#: src/document.c:2000 src/document.c:3581
+msgid "_Overwrite"
+msgstr "Suprascrie"
+
+# from: GTK 3
+#: src/highlighting.c:1323
+msgid "Default"
+msgstr "Implicit"
+
+# from: Firefox
+#: src/keybindings.c:312
+msgid "Clipboard"
+msgstr "Clipboard"
+
+# from: Gnumeric
+#: src/keybindings.c:319
+msgid "View"
+msgstr "Vizualizare"
+
+# from: GTK 3
+#: src/keybindings.c:364
+msgid "Quit"
+msgstr "Ieșire"
+
+# from: GLib
+#: src/libmain.c:128 src/libmain.c:142
+msgid "FILE"
+msgstr "FIȘIER"
+
+# from: GTK 3
+#: src/log.c:187
+msgid "Cl_ear"
+msgstr "Curăță"
+
+# from: GTK 3
+#: src/msgwindow.c:658
+msgid "C_opy"
+msgstr "Copiază"
+
+# from: GTK 3
+#: src/notebook.c:479
+msgid "Open in New _Window"
+msgstr "Deschide într-o fereastră nouă"
+
+# from: GNOME Shell
+#: src/prefs.c:1582
+msgid "_Allow"
+msgstr "Permite"
+
+# from: Gnumeric
+#: src/search.c:863
+msgid "all"
+msgstr "tuturor datelor"
+
+# from: LibreOffice
+#: src/search.c:1818
+msgid "Searching..."
+msgstr "Caută..."
+
+# from: GLib
+#. Translators: this is from glib
+#: src/spawn.c:128
+msgid "Text was empty (or contained only whitespace)"
+msgstr "Textul lipsea (sau conținea doar spațiu gol)"
+
+# from: GTK 3
+#: src/stash.c:1230
+msgid "Value"
+msgstr "Valoare"
+
+# from: Xfce xfce4-panel
+#: src/toolbar.c:584
+msgid "Separator"
+msgstr "Separator"
+
+# from: Xfce thunar
+#: src/toolbar.c:585
+msgid "--- Separator ---"
+msgstr "--- Separator ---"
+
+# from: GTK 3
+#: src/tools.c:376
+msgid "ID"
+msgstr "ID"
+
+# from: Xfce xfce4-panel
+#: src/ui_utils.c:2217
+msgid "Close All"
+msgstr "Închide tot"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:288
+msgid "Strings"
+msgstr "Șiruri"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:348
+msgid "Tables"
+msgstr "Tabele"
+
+# from: Firefox
+#: src/tagmanager/tm_parser.c:350
+msgid "Views"
+msgstr "Vizualizări"
+
+# from: Xfce xfwm4
+#: src/tagmanager/tm_parser.c:628
+msgid "Title"
+msgstr "Titlu"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:837
+msgid "Instances"
+msgstr "Instanțe"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:843
+msgid "Signals"
+msgstr "Semnale"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:905
+msgid "Program"
+msgstr "Program"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:909
+msgid "Paragraph"
+msgstr "Paragraf"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:910
+msgid "Group"
+msgstr "Grupează"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:911 src/tagmanager/tm_parser.c:1320
+msgid "Data"
+msgstr "Date"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:912
+msgid "Copies"
+msgstr "Cópii"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:960
+msgid "Steps"
+msgstr "Etape"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:1064
+msgid "Fields"
+msgstr "Câmpuri"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:1319
+msgid "Resources"
+msgstr "Resurse"
+
+# from: GNOME Settings
+#: src/tagmanager/tm_parser.c:1324
+msgid "Outputs"
+msgstr "Ieșiri"
+
+# from: Gnumeric
+#: plugins/splitwindow.c:416
+msgid "_Top and Bottom"
+msgstr "Bordură sus și jos"
+
+# from: Gnumeric
+#: plugins/splitwindow.c:434
+msgid "Top and Bottom"
+msgstr "Bordură sus și jos"

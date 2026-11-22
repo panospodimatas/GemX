@@ -1,0 +1,1361 @@
+# netsurf in uk: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk\n"
+
+# from: GTK 3
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Так"
+
+# from: GTK 3
+msgctxt "No"
+msgid "No"
+msgstr "Ні"
+
+# from: LibreOffice
+msgctxt "obj"
+msgid "object"
+msgstr "об'єкт"
+
+# from: GTK 3
+msgctxt "OK"
+msgid "OK"
+msgstr "Гаразд"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "B"
+
+# from: GLib
+msgctxt "kBytes"
+msgid " kB"
+msgstr "кБ"
+
+# from: GLib
+msgctxt "MBytes"
+msgid " MB"
+msgstr "МБ"
+
+# from: GLib
+msgctxt "GBytes"
+msgid " GB"
+msgstr "ГБ"
+
+# from: GLib
+msgctxt "KiBytes"
+msgid " KiB"
+msgstr "КіБ"
+
+# from: GLib
+msgctxt "MiBytes"
+msgid " MiB"
+msgstr "МіБ"
+
+# from: GLib
+msgctxt "GiBytes"
+msgid " GiB"
+msgstr "ГіБ"
+
+# from: GLib
+msgctxt "TiBytes"
+msgid " TiB"
+msgstr "ТіБ"
+
+# from: GLib
+msgctxt "PiBytes"
+msgid " PiB"
+msgstr "ПіБ"
+
+# from: GLib
+msgctxt "EiBytes"
+msgid " EiB"
+msgstr "ЕіБ"
+
+# from: GNOME Shell
+msgctxt "Form_Submit"
+msgid "Submit"
+msgstr "Надіслати"
+
+# from: GTK 3
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Скинути"
+
+# from: GTK 3
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Вибрати"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Невідомо"
+
+# from: Xfce thunar
+msgctxt "Progress"
+msgid "%s of %s"
+msgstr "%s з %s"
+
+# from: GNOME Settings
+msgctxt "ProgressU"
+msgid "%s"
+msgstr "%s"
+
+# from: GNOME Settings
+msgctxt "Processing"
+msgid "Processing"
+msgstr "Оброблення"
+
+# from: Gnumeric
+msgctxt "Formatting"
+msgid "Formatting"
+msgstr "Форматування"
+
+# from: Gnumeric
+msgctxt "Done"
+msgid "Done"
+msgstr "Виконано"
+
+# from: GNOME Settings
+msgctxt "Stopped"
+msgid "Stopped"
+msgstr "Зупинено"
+
+# from: GTK 3
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "Гаразд"
+
+# from: GTK 3
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "Гаразд"
+
+# from: KDE Dolphin
+msgctxt "HTTP201"
+msgid "Created"
+msgstr "Дата створення"
+
+# from: GNOME Settings
+msgctxt "HTTP302"
+msgid "Found"
+msgstr "Знайдено"
+
+# from: KDE Dolphin
+msgctxt "HTTP403"
+msgid "Forbidden"
+msgstr "Заборонено"
+
+# from: GNOME Settings
+msgctxt "HTTP404"
+msgid "Not found"
+msgstr "Не знайдено"
+
+# from: Gnumeric
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Каталог"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "Назва"
+
+# from: GTK 3
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Розмір"
+
+# from: Gnumeric
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Дата"
+
+# from: Gnumeric
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Час"
+
+# from: GTK 3
+msgctxt "FileType"
+msgid "Type"
+msgstr "Тип"
+
+# from: GNOME Settings
+msgctxt "NotFound"
+msgid "Not found"
+msgstr "Не знайдено"
+
+# from: GTK 3
+msgctxt "Next"
+msgid "Next"
+msgstr "Далі"
+
+# from: GTK 3
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Попередня"
+
+# from: GTK 3
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Показувати всі"
+
+# from: Gnumeric
+msgctxt "CaseSens"
+msgid "Case Sensitive"
+msgstr "Регістрова чутливість"
+
+# from: GNOME Settings
+msgctxt "Host"
+msgid "Host"
+msgstr "Вузол"
+
+# from: GTK 3
+msgctxt "Username"
+msgid "Username"
+msgstr "Користувач"
+
+# from: GTK 3
+msgctxt "Password"
+msgid "Password"
+msgstr "Пароль"
+
+# from: Thunderbird
+msgctxt "Login"
+msgid "Login"
+msgstr "Ім'я користувача"
+
+# from: GTK 3
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Скасувати"
+
+# from: Xfce xfce4-session
+msgctxt "Proceed"
+msgid "Proceed"
+msgstr "Виконати"
+
+# from: Debian apt
+msgctxt "TimeoutTitle"
+msgid "Connection timed out"
+msgstr "Час очікування з'єднання минув"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Назад"
+
+# from: Gnumeric
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Прийняти"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Відхилити"
+
+# from: GTK 3
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Принтер"
+
+# from: GTK 3
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Копії"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Невідомо"
+
+# from: Gnumeric
+msgctxt "TreeUnused"
+msgid "Unused"
+msgstr "Не використано"
+
+# from: GTK 3
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Вилучити"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Заголовок"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Назва"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "Вміст"
+
+# from: GTK 3
+msgctxt "TreeviewLabelDomain"
+msgid "Domain"
+msgstr "Домен"
+
+# from: GTK 3
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "Шлях"
+
+# from: GNOME Settings
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Востаннє використано"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Версія"
+
+# from: GTK 3
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Тип"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelIssuer"
+msgid "Issuer"
+msgstr "Видавець"
+
+# from: Xfce exo
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Теки"
+
+# from: Xfce xfce4-session
+msgctxt "CookieManagerSession"
+msgid "Session"
+msgstr "Сеанс"
+
+# from: Gnumeric
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "Документація"
+
+# from: KDE Frameworks
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Сьогодні"
+
+# from: GTK 3
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Учора"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "неділя"
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "понеділок"
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "вівторок"
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "середа"
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "четвер"
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "п'ятниця"
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "субота"
+
+# from: Geany
+msgctxt "Info"
+msgid "Info"
+msgstr "Інформація"
+
+# from: GTK 3
+msgctxt "Open"
+msgid "Open"
+msgstr "Відкрити"
+
+# from: GTK 3
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Вийти"
+
+# from: Gnumeric
+msgctxt "Page"
+msgid "Page"
+msgstr "Сторінка"
+
+# from: GTK 3
+msgctxt "Object"
+msgid "Object"
+msgstr "Об'єкт"
+
+# from: KDE KIO
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Навігація"
+
+# from: GTK 3
+msgctxt "View"
+msgid "Display"
+msgstr "Екран"
+
+# from: GNOME Shell
+msgctxt "Utilities"
+msgid "Utilities"
+msgstr "Інструменти"
+
+# from: GTK 3
+msgctxt "Help"
+msgid "Help"
+msgstr "Довідка"
+
+# from: Geany
+msgctxt "Export"
+msgid "Export"
+msgstr "Експорт"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: GTK 3
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Текст"
+
+# from: Geany
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Інформація"
+
+# from: GTK 3
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Зберегти"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Друкувати"
+
+# from: Geany
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Перевідкрити"
+
+# from: GTK 3
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Зберегти"
+
+# from: GTK 3
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Зберегти"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Зображення"
+
+# from: Gnumeric
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Панелі інструментів"
+
+# from: Xfce xfce4-settings
+msgctxt "ToolButtons"
+msgid "Buttons"
+msgstr "Клавіші"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Історія"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Файли cookie"
+
+# from: GNOME Shell
+msgctxt "Window"
+msgid "Window"
+msgstr "Вікно"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Подяки"
+
+# from: Geany
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "Панель інструментів"
+
+# from: GTK 3
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Вибір"
+
+# from: GTK 3
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Редагувати"
+
+# from: GTK 3
+msgctxt "New"
+msgid "New"
+msgstr "Створити"
+
+# from: Gnumeric
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Розгорнути"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Згорнути"
+
+# from: Xfce thunar
+msgctxt "Tree"
+msgid "Tree"
+msgstr "Дерево"
+
+# from: LibreOffice
+msgctxt "TreeExport"
+msgid "Export..."
+msgstr "Експорт..."
+
+# from: Gnumeric
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Каталог"
+
+# from: GTK 3
+msgctxt "Link"
+msgid "Address"
+msgstr "Адреса"
+
+# from: Gnumeric
+msgctxt "All"
+msgid "All"
+msgstr "Все"
+
+# from: Gnumeric
+msgctxt "Folders"
+msgid "Directories"
+msgstr "Каталоги"
+
+# from: GNOME Settings
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Адреси"
+
+# from: GNOME Settings
+msgctxt "Languages"
+msgid "Language"
+msgstr "Мова"
+
+# from: Xfce xfce4-settings
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Шрифти"
+
+# from: GTK 3
+msgctxt "Display"
+msgid "Display"
+msgstr "Екран"
+
+# from: Xfce thunar
+msgctxt "CloseTab"
+msgid "Close tab"
+msgstr "Закрити вкладку"
+
+# from: Geany
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Зберегти як"
+
+# from: GTK 3
+msgctxt "About"
+msgid "About"
+msgstr "Про програму"
+
+# from: Geany
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Друк..."
+
+# from: GTK 3
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Вирізати"
+
+# from: GTK 3
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Копіювати"
+
+# from: GTK 3
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Вставити"
+
+# from: GTK 3
+msgctxt "SelectAllNS"
+msgid "Select all"
+msgstr "Вибрати все"
+
+# from: Gnumeric
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Масштаб"
+
+# from: Gnumeric
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Нормальне"
+
+# from: Geany
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Налаштування"
+
+# from: Thunderbird
+msgctxt "LinkNewTab"
+msgid "Open in new tab"
+msgstr "Відкрити у новій вкладці"
+
+# from: Thunderbird
+msgctxt "LinkNewWin"
+msgid "Open in new window"
+msgstr "Відкрити в новому вікні"
+
+# from: LibreOffice
+msgctxt "CopyClip"
+msgid "Copy to clipboard"
+msgstr "Скопіювати в буфер обміну"
+
+# from: GTK 3
+msgctxt "Close"
+msgid "Close"
+msgstr "Закрити"
+
+# from: Gnumeric
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Кадр"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Перервати"
+
+# from: Xfce thunar
+msgctxt "gtkSizeInfo"
+msgid "%s of %s"
+msgstr "%s з %s"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "Поступ"
+
+# from: KDE Frameworks
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Подробиці"
+
+# from: GNOME Settings
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Швидкість"
+
+# from: GTK 3
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Помилка"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Скасовано"
+
+# from: GTK 3
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "невідомо"
+
+# from: KDE Frameworks
+msgctxt "gtkOpenMenu"
+msgid "Open Menu"
+msgstr "Відкрити меню"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Файл"
+
+# from: GTK 3
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Редагувати"
+
+# from: Geany
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Вигляд"
+
+# from: KDE KIO
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Навігація"
+
+# from: GTK 3
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Засоби"
+
+# from: GTK 3
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Довідка"
+
+# from: KDE Dolphin
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Нова вкладка"
+
+# from: KDE Dolphin
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Нове вікно"
+
+# from: Geany
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Відкрити файл"
+
+# from: KDE Frameworks
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Закрити вікно"
+
+# from: Geany
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Експорт"
+
+# from: Geany
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Друк..."
+
+# from: GTK 3
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Вийти"
+
+# from: GTK 3
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Вирізати"
+
+# from: GTK 3
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Копіювати"
+
+# from: GTK 3
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Вставити"
+
+# from: GTK 3
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Вилучити"
+
+# from: GTK 3
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Виділити все"
+
+# from: Geany
+msgctxt "gtkFind"
+msgid "_Find…"
+msgstr "Знайти..."
+
+# from: GTK 3
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Параметри"
+
+# from: GTK 3
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Стоп"
+
+# from: Geany
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Перевідкрити"
+
+# from: GNOME Settings
+msgctxt "gtkZoomPlus"
+msgid "Zoom _in"
+msgstr "Наблизити"
+
+# from: GNOME Settings
+msgctxt "gtkZoomMinus"
+msgid "Zoom _out"
+msgstr "Віддалити"
+
+# from: GTK 3
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "На весь екран"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Програмний код сторінки"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Зображення"
+
+# from: Gnumeric
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Панелі інструментів"
+
+# from: Geany
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Табуляція"
+
+# from: Thunderbird
+msgctxt "gtkMenuBar"
+msgid "_Menu Bar"
+msgstr "Панель меню"
+
+# from: KDE Dolphin
+msgctxt "gtkDeveloper"
+msgid "De_veloper"
+msgstr "Розробник"
+
+# from: GTK 3
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Назад"
+
+# from: GTK 3
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Forward"
+
+# from: GTK 3
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Домівка"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Додати закладку..."
+
+# from: Thunderbird
+msgctxt "gtkShowCookies"
+msgid "Show _Cookies…"
+msgstr "Показати файли cookie…"
+
+# from: Xfce thunar
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Відкрити адрес..."
+
+# from: Xfce thunar
+msgctxt "gtkCloseTab"
+msgid "_Close tab"
+msgstr "Закрити вкладку"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Відкрити посилання в новій вкладці"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Відкрити посилання в новому вікні"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Знайти на сторінці"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Підсвітити все"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "З урахуванням регістру"
+
+# from: Gnumeric
+msgctxt "preferencesMainTabtitle"
+msgid "Main"
+msgstr "Основне"
+
+# from: Geany
+msgctxt "preferencesStartup"
+msgid "<b>Startup</b>"
+msgstr "<b>Запуск</b>"
+
+# from: Gnumeric
+msgctxt "preferencesStartupPage"
+msgid "Page:"
+msgstr "Сторінка:"
+
+# from: Geany
+msgctxt "preferencesSearch"
+msgid "<b>Search</b>"
+msgstr "<b>Пошук</b>"
+
+# from: Geany
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Шлях:"
+
+# from: Geany
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Знаходження у тексті"
+
+# from: KDE Dolphin
+msgctxt "preferencesTabsAlways"
+msgid "Always show tab bar"
+msgstr "Завжди показувати панель вкладок"
+
+# from: Geany
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Позиція:"
+
+# from: GNOME Shell
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Вікно"
+
+# from: GTK 3
+msgctxt "preferencesDeveloperViewTab"
+msgid "Tab"
+msgstr "Tab"
+
+# from: Geany
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Редактор"
+
+# from: Geany
+msgctxt "preferencesToolbar"
+msgid "<b>Toolbar</b>"
+msgstr "<b>Панель інструментів</b>"
+
+# from: GTK 3
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Типово"
+
+# from: GTK 3
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Вгору"
+
+# from: GTK 3
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Ліворуч"
+
+# from: GTK 3
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Донизу"
+
+# from: GTK 3
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Праворуч"
+
+# from: Geany
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Текст"
+
+# from: Gnumeric
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "Вміст"
+
+# from: Gnumeric
+msgctxt "preferencesControl"
+msgid "<b>Control</b>"
+msgstr "<b>Керування</b>"
+
+# from: Geany
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Увімкнено"
+
+# from: Geany
+msgctxt "preferencesFonts"
+msgid "<b>Fonts</b>"
+msgstr "<b>Шрифти</b>"
+
+# from: GTK 3
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Типово"
+
+# from: GTK 3
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Розмір"
+
+# from: GTK 3
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Перегляд"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeSerif"
+msgid "Serif"
+msgstr "З засічками"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeMonospace"
+msgid "Monospace"
+msgstr "Моноширинний"
+
+# from: Thunderbird
+msgctxt "preferencesPrivacyTabtitle"
+msgid "Privacy"
+msgstr "Приватність"
+
+# from: Xfce xfce4-panel
+msgctxt "preferencesGeneral"
+msgid "<b>General</b>"
+msgstr "<b>Основне</b>"
+
+# from: GTK 3
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Мережа"
+
+# from: GNOME Settings
+msgctxt "preferencesProxyHost"
+msgid "Host"
+msgstr "Вузол"
+
+# from: GTK 3
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Користувач"
+
+# from: GTK 3
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Пароль"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Xfce xfdesktop
+msgctxt "preferencesAppearance"
+msgid "<b>Appearance</b>"
+msgstr "<b>Зовнішній вигляд</b>"
+
+# from: Gnumeric
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Джерело"
+
+# from: GTK 3
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "Об'єкт"
+
+# from: KDE KIO
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Посилання"
+
+# from: GTK 3
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Вибір"
+
+# from: GNOME Settings
+msgctxt "con_cache"
+msgid "Cache"
+msgstr "Кеш"
+
+# from: Thunderbird
+msgctxt "con_connect"
+msgid "Connection"
+msgstr "З’єднання"
+
+# from: Gnumeric
+msgctxt "con_content"
+msgid "Content"
+msgstr "Вміст"
+
+# from: Xfce xfce4-settings
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Шрифти"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Зображення"
+
+# from: Geany
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "Інтерфейс"
+
+# from: GNOME Settings
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Мова"
+
+# from: GNOME Settings
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "Пам'ять"
+
+# from: GNOME Settings
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Безпека"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Теми"
+
+# from: GTK 3
+msgctxt "con_general"
+msgid "General"
+msgstr "Загальне"
+
+# from: Xfce xfce4-settings
+msgctxt "con_rendering"
+msgid "Rendering"
+msgstr "Рендерінг"
+
+# from: GTK 3
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Додатково"
+
+# from: GTK 3
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Параметри"
+
+# from: KDE KIO
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: Gnumeric
+msgctxt "Scripting"
+msgid "Scripting"
+msgstr "Скрипти"
+
+# from: GTK 3
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Додатково"
+
+# from: Gnumeric
+msgctxt "Screen"
+msgid "Screen"
+msgstr "Екран"
+
+# from: GTK 3
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Тема"
+
+# from: GTK 3
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Анімація"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "Немає"
+
+# from: Xfce xfdesktop
+msgctxt "Scaled"
+msgid "Scaled"
+msgstr "Масштабовано"
+
+# from: GTK 3
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Роздільність"
+
+# from: Xfce xfce4-settings
+msgctxt "DPI"
+msgid "DPI"
+msgstr "DPI"
+
+# from: KDE Frameworks
+msgctxt "FontSerif"
+msgid "Serif"
+msgstr "З засічками"
+
+# from: GTK 3
+msgctxt "Default"
+msgid "Default"
+msgstr "Типово"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Розмір шрифту"
+
+# from: Gnumeric
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Мінімум"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "pt"
+
+# from: GTK 3
+msgctxt "Size"
+msgid "Size"
+msgstr "Розмір"
+
+# from: KDE Dolphin
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Тривалість"
+
+# from: KDE KIO
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Завантажене"
+
+# from: Geany
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "Буфер обміну"
+
+# from: Geany
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Увімкнено"
+
+# from: KDE KIO
+msgctxt "Sticky"
+msgid "Sticky"
+msgstr "Біт стійкості"
+
+# from: Xfce xfce4-panel
+msgctxt "Behaviour"
+msgid "Behaviour"
+msgstr "Заголовок"
+
+# from: Xfce xfwm4
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Поля"
+
+# from: GTK 3
+msgctxt "Top"
+msgid "Top"
+msgstr "Вгору"
+
+# from: GTK 3
+msgctxt "Left"
+msgid "Left"
+msgstr "Ліворуч"
+
+# from: GTK 3
+msgctxt "Right"
+msgid "Right"
+msgstr "Праворуч"
+
+# from: GTK 3
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Донизу"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "мм"
+
+# from: LibreOffice
+msgctxt "Scaling"
+msgid "Scaling"
+msgstr "Масштабування"
+
+# from: Gnumeric
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Масштаб"
+
+# from: Geany
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Знаходження у тексті"

@@ -1,0 +1,1286 @@
+# netsurf in lv: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lv\n"
+
+# from: GTK 3
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Jā"
+
+# from: GTK 3
+msgctxt "No"
+msgid "No"
+msgstr "Nē"
+
+# from: GTK 3
+msgctxt "OK"
+msgid "OK"
+msgstr "Labi"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "B"
+
+# from: GLib
+msgctxt "kBytes"
+msgid " kB"
+msgstr "kB"
+
+# from: GLib
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: GLib
+msgctxt "GBytes"
+msgid " GB"
+msgstr "GB"
+
+# from: GLib
+msgctxt "KiBytes"
+msgid " KiB"
+msgstr "KiB"
+
+# from: GLib
+msgctxt "MiBytes"
+msgid " MiB"
+msgstr "MiB"
+
+# from: GLib
+msgctxt "GiBytes"
+msgid " GiB"
+msgstr "GiB"
+
+# from: GLib
+msgctxt "TiBytes"
+msgid " TiB"
+msgstr "TiB"
+
+# from: GLib
+msgctxt "PiBytes"
+msgid " PiB"
+msgstr "PiB"
+
+# from: GLib
+msgctxt "EiBytes"
+msgid " EiB"
+msgstr "EiB"
+
+# from: GTK 3
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Atstatīt"
+
+# from: GTK 3
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Izvēlēties"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Nezināms"
+
+# from: Xfce thunar
+msgctxt "Progress"
+msgid "%s of %s"
+msgstr "%s no %s"
+
+# from: GNOME Settings
+msgctxt "ProgressU"
+msgid "%s"
+msgstr "%s"
+
+# from: GNOME Settings
+msgctxt "Processing"
+msgid "Processing"
+msgstr "Apstrādā"
+
+# from: GNOME Settings
+msgctxt "Done"
+msgid "Done"
+msgstr "Pabeigts"
+
+# from: GNOME Settings
+msgctxt "Stopped"
+msgid "Stopped"
+msgstr "Apturēts"
+
+# from: GTK 3
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "Labi"
+
+# from: GTK 3
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "Labi"
+
+# from: KDE Dolphin
+msgctxt "HTTP201"
+msgid "Created"
+msgstr "Izveidot"
+
+# from: GNOME Settings
+msgctxt "HTTP302"
+msgid "Found"
+msgstr "Atrasts"
+
+# from: KDE Dolphin
+msgctxt "HTTP403"
+msgid "Forbidden"
+msgstr "Aizliegts"
+
+# from: GNOME Settings
+msgctxt "HTTP404"
+msgid "Not found"
+msgstr "Nav atrasts"
+
+# from: KDE KIO
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Mape"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "Nosaukums"
+
+# from: GTK 3
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Izmērs"
+
+# from: KDE KIO
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Datums"
+
+# from: GNOME Settings
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Laiks"
+
+# from: GTK 3
+msgctxt "FileType"
+msgid "Type"
+msgstr "Tips"
+
+# from: GNOME Settings
+msgctxt "NotFound"
+msgid "Not found"
+msgstr "Nav atrasts"
+
+# from: GTK 3
+msgctxt "Next"
+msgid "Next"
+msgstr "Nākamais"
+
+# from: GTK 3
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Iepriekšējais"
+
+# from: GTK 3
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Rādīt visu"
+
+# from: GTK 3
+msgctxt "Username"
+msgid "Username"
+msgstr "Lietotājvārds"
+
+# from: GTK 3
+msgctxt "Password"
+msgid "Password"
+msgstr "Parole"
+
+# from: GTK 3
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Atcelt"
+
+# from: Xfce xfce4-session
+msgctxt "Proceed"
+msgid "Proceed"
+msgstr "Turpināt"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Atpakaļ"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Apstiprināt"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Noraidīt"
+
+# from: GTK 3
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Printeris"
+
+# from: GTK 3
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Kopijas"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Nezināms"
+
+# from: GTK 3
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Dzēst"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Virsraksts"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Nosaukums"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "Saturs"
+
+# from: GTK 3
+msgctxt "TreeviewLabelDomain"
+msgid "Domain"
+msgstr "Domēns"
+
+# from: GTK 3
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "Ceļš"
+
+# from: GNOME Settings
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Pēdējoreiz lietots"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Versija"
+
+# from: GTK 3
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Tips"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelIssuer"
+msgid "Issuer"
+msgstr "Izdevējs"
+
+# from: Xfce exo
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Mape"
+
+# from: Xfce xfce4-session
+msgctxt "CookieManagerSession"
+msgid "Session"
+msgstr "Sesija"
+
+# from: KDE Dolphin
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "Dokumentācija"
+
+# from: KDE Frameworks
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Šodien"
+
+# from: GTK 3
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Vakar"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "Svētdiena"
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "Pirmdiena"
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "Otrdiena"
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "Trešdiena"
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "Ceturdiena"
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "Piektdiena"
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "Sestdiena"
+
+# from: Geany
+msgctxt "Info"
+msgid "Info"
+msgstr "Informācija"
+
+# from: GTK 3
+msgctxt "Open"
+msgid "Open"
+msgstr "Atvērt"
+
+# from: GTK 3
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Iziet"
+
+# from: LibreOffice
+msgctxt "Page"
+msgid "Page"
+msgstr "Lappuse"
+
+# from: GTK 3
+msgctxt "Object"
+msgid "Object"
+msgstr "Objekts"
+
+# from: KDE KIO
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Pārvietoties"
+
+# from: GTK 3
+msgctxt "View"
+msgid "Display"
+msgstr "Displejs"
+
+# from: GNOME Shell
+msgctxt "Utilities"
+msgid "Utilities"
+msgstr "Utilītas"
+
+# from: GTK 3
+msgctxt "Help"
+msgid "Help"
+msgstr "Palīdzība"
+
+# from: Geany
+msgctxt "Export"
+msgid "Export"
+msgstr "Eksportēt"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: GTK 3
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Teksts"
+
+# from: Geany
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Informācija"
+
+# from: GTK 3
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Saglabāt"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Drukāt"
+
+# from: Geany
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Pārlādēt"
+
+# from: GTK 3
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Saglabāt"
+
+# from: GTK 3
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Saglabāt"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Attēli"
+
+# from: Firefox
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Rīkjoslas"
+
+# from: Xfce xfce4-settings
+msgctxt "ToolButtons"
+msgid "Buttons"
+msgstr "Pogas"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Vēsture"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Sīkdatnes"
+
+# from: GNOME Shell
+msgctxt "Window"
+msgid "Window"
+msgstr "Logs"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Veidotāji"
+
+# from: Geany
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "Rīkjosla"
+
+# from: GTK 3
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Izvēlēto"
+
+# from: GTK 3
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Rediģēt"
+
+# from: GTK 3
+msgctxt "New"
+msgid "New"
+msgstr "Jauns"
+
+# from: Xfce xfce4-panel
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Izplest"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Sakļaut"
+
+# from: Xfce thunar
+msgctxt "Tree"
+msgid "Tree"
+msgstr "Koks"
+
+# from: KDE KIO
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Mape"
+
+# from: GTK 3
+msgctxt "Link"
+msgid "Address"
+msgstr "Adrese"
+
+# from: KDE Frameworks
+msgctxt "All"
+msgid "All"
+msgstr "Visas"
+
+# from: GNOME Settings
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Adreses"
+
+# from: GNOME Settings
+msgctxt "Languages"
+msgid "Language"
+msgstr "Valoda"
+
+# from: Xfce xfce4-settings
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Fonti"
+
+# from: GTK 3
+msgctxt "Display"
+msgid "Display"
+msgstr "Displejs"
+
+# from: Xfce thunar
+msgctxt "CloseTab"
+msgid "Close tab"
+msgstr "Aizvērt cilni"
+
+# from: Xfce libxfce4ui
+msgctxt "CloseWindow"
+msgid "Close window"
+msgstr "Aizvērt logu"
+
+# from: Geany
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Saglabāt kā"
+
+# from: GTK 3
+msgctxt "About"
+msgid "About"
+msgstr "Par"
+
+# from: Geany
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Drukāt..."
+
+# from: GTK 3
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Izgriezt"
+
+# from: GTK 3
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Kopēt"
+
+# from: GTK 3
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Ielīmēt"
+
+# from: GTK 3
+msgctxt "SelectAllNS"
+msgid "Select all"
+msgstr "Izvēlēties visu"
+
+# from: GNOME Settings
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Mērogs"
+
+# from: KDE Frameworks
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Normāls"
+
+# from: Geany
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Iestatījumi"
+
+# from: LibreOffice
+msgctxt "CopyClip"
+msgid "Copy to clipboard"
+msgstr "Kopēt uz starpliktuvi"
+
+# from: GTK 3
+msgctxt "Close"
+msgid "Close"
+msgstr "Aizvērt"
+
+# from: LibreOffice
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Ietvars"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Pārtraukt"
+
+# from: Xfce thunar
+msgctxt "gtkSizeInfo"
+msgid "%s of %s"
+msgstr "%s no %s"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "Progress"
+
+# from: KDE Frameworks
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Sīkāka informācija"
+
+# from: GNOME Settings
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Ātrums"
+
+# from: GTK 3
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Kļūda"
+
+# from: GNOME Settings
+msgctxt "gtkComplete"
+msgid " Complete "
+msgstr "Izpildīts"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Atcelta"
+
+# from: GTK 3
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "nezināms"
+
+# from: KDE Frameworks
+msgctxt "gtkOpenMenu"
+msgid "Open Menu"
+msgstr "Atvērt izvēlni"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Datne"
+
+# from: GTK 3
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Rediģēt"
+
+# from: Geany
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Skats"
+
+# from: KDE KIO
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Pārvietoties"
+
+# from: GTK 3
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Rīki"
+
+# from: GTK 3
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Palīdzība"
+
+# from: KDE Dolphin
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Jauna cilne"
+
+# from: KDE Dolphin
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Jauns logs"
+
+# from: Geany
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Atvērt datni"
+
+# from: KDE Frameworks
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Aizvērt logu"
+
+# from: Geany
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Eksportēt"
+
+# from: Geany
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Drukāt..."
+
+# from: GTK 3
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Iziet"
+
+# from: GTK 3
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Izgriezt"
+
+# from: GTK 3
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Kopēt"
+
+# from: GTK 3
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Ielīmēt"
+
+# from: GTK 3
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Dzēst"
+
+# from: GTK 3
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Izvēlēties visu"
+
+# from: Geany
+msgctxt "gtkFind"
+msgid "_Find…"
+msgstr "Atrast..."
+
+# from: GTK 3
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Iestatījumi"
+
+# from: GTK 3
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Apturēt"
+
+# from: Geany
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Pārlādēt"
+
+# from: GNOME Settings
+msgctxt "gtkZoomPlus"
+msgid "Zoom _in"
+msgstr "Tuvināt"
+
+# from: GNOME Settings
+msgctxt "gtkZoomMinus"
+msgid "Zoom _out"
+msgstr "Tālināt"
+
+# from: GTK 3
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "Pilnekrāns"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Lapas pirmkods"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Attēli"
+
+# from: Firefox
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Rīkjoslas"
+
+# from: Geany
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Tabulācijas"
+
+# from: Xfce thunar
+msgctxt "gtkStatusBar"
+msgid "_Status Bar"
+msgstr "Statusa josla"
+
+# from: KDE Dolphin
+msgctxt "gtkDeveloper"
+msgid "De_veloper"
+msgstr "Izstrādātājs"
+
+# from: GTK 3
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Atpakaļ"
+
+# from: GTK 3
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Uz priekšu"
+
+# from: GTK 3
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Mājas"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Pievienot grāmatzīmēm..."
+
+# from: Thunderbird
+msgctxt "gtkShowCookies"
+msgid "Show _Cookies…"
+msgstr "Rādīt sīkfailus…"
+
+# from: Xfce thunar
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Atvērt atrašanās vietu..."
+
+# from: Xfce thunar
+msgctxt "gtkCloseTab"
+msgid "_Close tab"
+msgstr "Aizvērt cilni"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Atvērt saiti jaunā cilnē"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Atvērt saiti jaunā logā"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Atrast lapā"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Izcelt visus"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Reģistrjutīgs"
+
+# from: GNOME Settings
+msgctxt "preferencesMainTabtitle"
+msgid "Main"
+msgstr "Galvenā"
+
+# from: Geany
+msgctxt "preferencesStartup"
+msgid "<b>Startup</b>"
+msgstr "<b>Palaišana</b>"
+
+# from: Geany
+msgctxt "preferencesSearch"
+msgid "<b>Search</b>"
+msgstr "<b>Meklēt</b>"
+
+# from: Geany
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Atrašanās vieta:"
+
+# from: Geany
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Izskats"
+
+# from: KDE Dolphin
+msgctxt "preferencesTabsAlways"
+msgid "Always show tab bar"
+msgstr "Vienmēr rādīt ciļņu joslu"
+
+# from: Geany
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Novietojums:"
+
+# from: GNOME Shell
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Logs"
+
+# from: GTK 3
+msgctxt "preferencesDeveloperViewTab"
+msgid "Tab"
+msgstr "Tab"
+
+# from: Geany
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Redaktors"
+
+# from: Geany
+msgctxt "preferencesToolbar"
+msgid "<b>Toolbar</b>"
+msgstr "<b>Rīkjosla</b>"
+
+# from: GTK 3
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Noklusējuma"
+
+# from: GTK 3
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Augša"
+
+# from: GTK 3
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Pa kreisi"
+
+# from: GTK 3
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Apakša"
+
+# from: GTK 3
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Pa labi"
+
+# from: Geany
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Tikai teksts"
+
+# from: LibreOffice
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "Saturs"
+
+# from: Geany
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Ieslēgt"
+
+# from: Geany
+msgctxt "preferencesFonts"
+msgid "<b>Fonts</b>"
+msgstr "<b>Fonti</b>"
+
+# from: GTK 3
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Noklusējuma"
+
+# from: GTK 3
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Izmērs"
+
+# from: GTK 3
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Priekšskatījums"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeSerif"
+msgid "Serif"
+msgstr "Serifa"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeMonospace"
+msgid "Monospace"
+msgstr "Vienplatuma"
+
+# from: Thunderbird
+msgctxt "preferencesPrivacyTabtitle"
+msgid "Privacy"
+msgstr "Privātums"
+
+# from: Xfce xfce4-panel
+msgctxt "preferencesGeneral"
+msgid "<b>General</b>"
+msgstr "<b>Vispārīgi</b>"
+
+# from: GTK 3
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Tīkls"
+
+# from: GTK 3
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Lietotājvārds"
+
+# from: GTK 3
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Parole"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Xfce xfdesktop
+msgctxt "preferencesAppearance"
+msgid "<b>Appearance</b>"
+msgstr "<b>Izskats</b>"
+
+# from: KDE KIO
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Avots"
+
+# from: GTK 3
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "Objekts"
+
+# from: KDE KIO
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Saite"
+
+# from: GTK 3
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Izvēlēto"
+
+# from: GNOME Settings
+msgctxt "con_cache"
+msgid "Cache"
+msgstr "Kešatmiņa"
+
+# from: Thunderbird
+msgctxt "con_connect"
+msgid "Connection"
+msgstr "Savienojums"
+
+# from: LibreOffice
+msgctxt "con_content"
+msgid "Content"
+msgstr "Saturs"
+
+# from: Xfce xfce4-settings
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Fonti"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Attēli"
+
+# from: Geany
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "Saskarne"
+
+# from: GNOME Settings
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Valoda"
+
+# from: GNOME Settings
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "Atmiņa"
+
+# from: GNOME Settings
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Drošība"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Motīvi"
+
+# from: GTK 3
+msgctxt "con_general"
+msgid "General"
+msgstr "Vispārīgi"
+
+# from: Xfce xfce4-settings
+msgctxt "con_rendering"
+msgid "Rendering"
+msgstr "Renderēšana"
+
+# from: GTK 3
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Paplašināti"
+
+# from: GTK 3
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Iestatījumi"
+
+# from: KDE KIO
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Dažādi"
+
+# from: GNOME Settings
+msgctxt "Screen"
+msgid "Screen"
+msgstr "Ekrāns"
+
+# from: GTK 3
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Motīvs"
+
+# from: GTK 3
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Animācijas"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "Nekas"
+
+# from: Xfce xfdesktop
+msgctxt "Scaled"
+msgid "Scaled"
+msgstr "Mērogots"
+
+# from: GTK 3
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Izšķirtspēja"
+
+# from: Xfce xfce4-settings
+msgctxt "DPI"
+msgid "DPI"
+msgstr "DPI"
+
+# from: KDE Frameworks
+msgctxt "FontSerif"
+msgid "Serif"
+msgstr "Serifa"
+
+# from: GTK 3
+msgctxt "Default"
+msgid "Default"
+msgstr "Noklusējuma"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Fonta izmērs"
+
+# from: LibreOffice
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Minimums"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "pt"
+
+# from: GTK 3
+msgctxt "Size"
+msgid "Size"
+msgstr "Izmērs"
+
+# from: KDE Dolphin
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Ilgums"
+
+# from: KDE KIO
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Lejupielādes"
+
+# from: Geany
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "Starpliktuve"
+
+# from: Geany
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Ieslēgt"
+
+# from: KDE KIO
+msgctxt "Sticky"
+msgid "Sticky"
+msgstr "Lipīgs"
+
+# from: Xfce xfce4-panel
+msgctxt "Behaviour"
+msgid "Behaviour"
+msgstr "Uzvedība"
+
+# from: Xfce xfwm4
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Apmales"
+
+# from: GTK 3
+msgctxt "Top"
+msgid "Top"
+msgstr "Augša"
+
+# from: GTK 3
+msgctxt "Left"
+msgid "Left"
+msgstr "Pa kreisi"
+
+# from: GTK 3
+msgctxt "Right"
+msgid "Right"
+msgstr "Pa labi"
+
+# from: GTK 3
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Apakša"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: GNOME Settings
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Mērogs"
+
+# from: Geany
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Izskats"

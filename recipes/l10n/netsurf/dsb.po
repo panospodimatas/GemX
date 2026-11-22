@@ -1,0 +1,951 @@
+# netsurf in dsb: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: dsb\n"
+
+# from: LibreOffice
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Jo"
+
+# from: LibreOffice
+msgctxt "No"
+msgid "No"
+msgstr "Ně"
+
+# from: LibreOffice
+msgctxt "obj"
+msgid "object"
+msgstr "objekt"
+
+# from: LibreOffice
+msgctxt "OK"
+msgid "OK"
+msgstr "W pórěźe"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "B"
+
+# from: LibreOffice
+msgctxt "kBytes"
+msgid " kB"
+msgstr "kB"
+
+# from: LibreOffice
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: LibreOffice
+msgctxt "GBytes"
+msgid " GB"
+msgstr "GB"
+
+# from: LibreOffice
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Slědk stajiś"
+
+# from: LibreOffice
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Wuběrk"
+
+# from: LibreOffice
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Njeznaty"
+
+# from: LibreOffice
+msgctxt "Processing"
+msgid "Processing"
+msgstr "Pśeźěłowanje"
+
+# from: LibreOffice
+msgctxt "Formatting"
+msgid "Formatting"
+msgstr "Formatěrowanje"
+
+# from: Firefox
+msgctxt "Done"
+msgid "Done"
+msgstr "Dokóńcony"
+
+# from: LibreOffice
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "W pórěźe"
+
+# from: LibreOffice
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "W pórěźe"
+
+# from: LibreOffice
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Zapis"
+
+# from: LibreOffice
+msgctxt "FileName"
+msgid "Name"
+msgstr "Mě"
+
+# from: LibreOffice
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Wjelikosć"
+
+# from: LibreOffice
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Datum"
+
+# from: LibreOffice
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Cas"
+
+# from: LibreOffice
+msgctxt "FileType"
+msgid "Type"
+msgstr "Typ"
+
+# from: LibreOffice
+msgctxt "Next"
+msgid "Next"
+msgstr "Dalej"
+
+# from: LibreOffice
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Pjerwjejšny"
+
+# from: LibreOffice
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Wše pokazaś"
+
+# from: Firefox
+msgctxt "Username"
+msgid "Username"
+msgstr "Wužywaŕske mě"
+
+# from: LibreOffice
+msgctxt "Password"
+msgid "Password"
+msgstr "Gronidło"
+
+# from: LibreOffice
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Pśetergnuś"
+
+# from: LibreOffice
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Slědk"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Akceptěrowaś"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Wótpokazaś"
+
+# from: LibreOffice
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Śišćak"
+
+# from: Firefox
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Kopije"
+
+# from: LibreOffice
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Njeznaty"
+
+# from: LibreOffice
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Wulašowaś"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Titel"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Mě"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "Wopśimjeśe"
+
+# from: Firefox
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Slědny raz wužyty"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Wersija"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Typ"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Zarědnik"
+
+# from: LibreOffice
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Źinsa"
+
+# from: LibreOffice
+msgctxt "Info"
+msgid "Info"
+msgstr "Info"
+
+# from: LibreOffice
+msgctxt "Open"
+msgid "Open"
+msgstr "Wócyniś"
+
+# from: LibreOffice
+msgctxt "Page"
+msgid "Page"
+msgstr "Bok"
+
+# from: LibreOffice
+msgctxt "Object"
+msgid "Object"
+msgstr "Objekt"
+
+# from: LibreOffice
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Nawigěrowaś"
+
+# from: LibreOffice
+msgctxt "View"
+msgid "Display"
+msgstr "Zwobrazniś"
+
+# from: LibreOffice
+msgctxt "Help"
+msgid "Help"
+msgstr "Pomoc"
+
+# from: LibreOffice
+msgctxt "Export"
+msgid "Export"
+msgstr "Eksportěrowaś"
+
+# from: LibreOffice
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: LibreOffice
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Tekst"
+
+# from: LibreOffice
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Info"
+
+# from: LibreOffice
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Składowaś"
+
+# from: LibreOffice
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Śišćaś"
+
+# from: LibreOffice
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Znowego zacytaś"
+
+# from: LibreOffice
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Składowaś"
+
+# from: LibreOffice
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Składowaś"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Wobraze"
+
+# from: Firefox
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Symbolowe rědki"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Historija"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Cookieje"
+
+# from: Firefox
+msgctxt "Window"
+msgid "Window"
+msgstr "Wokno"
+
+# from: LibreOffice
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Źěkowanje"
+
+# from: LibreOffice
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "Symbolowa rědka"
+
+# from: LibreOffice
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Wuběrk"
+
+# from: LibreOffice
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Wobbźěłaś"
+
+# from: LibreOffice
+msgctxt "New"
+msgid "New"
+msgstr "Nowy"
+
+# from: LibreOffice
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Pokazaś"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Schowaś"
+
+# from: LibreOffice
+msgctxt "TreeExport"
+msgid "Export..."
+msgstr "Eksportěrowaś..."
+
+# from: LibreOffice
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Zapis"
+
+# from: LibreOffice
+msgctxt "All"
+msgid "All"
+msgstr "Wše"
+
+# from: Firefox
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Adrese"
+
+# from: LibreOffice
+msgctxt "Languages"
+msgid "Language"
+msgstr "Rěc"
+
+# from: LibreOffice
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Pisma"
+
+# from: LibreOffice
+msgctxt "Display"
+msgid "Display"
+msgstr "Zwobrazniś"
+
+# from: LibreOffice
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Składowaś ako"
+
+# from: LibreOffice
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Śišćaś..."
+
+# from: LibreOffice
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Wurězaś"
+
+# from: LibreOffice
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Kopěrowaś"
+
+# from: LibreOffice
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Zasajźiś"
+
+# from: LibreOffice
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Skalěrowanje"
+
+# from: LibreOffice
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Normalny"
+
+# from: LibreOffice
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Nastajenja"
+
+# from: LibreOffice
+msgctxt "CopyClip"
+msgid "Copy to clipboard"
+msgstr "Do mjazywótkłada kopěrowaś"
+
+# from: LibreOffice
+msgctxt "Close"
+msgid "Close"
+msgstr "Zacyniś"
+
+# from: LibreOffice
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Wobłuk"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Pśetergnuś"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "Póstup"
+
+# from: Firefox
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Drobnostki"
+
+# from: Firefox
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Malsnosć"
+
+# from: LibreOffice
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Zmólka"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Pśetergnjony"
+
+# from: LibreOffice
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "njeznaty"
+
+# from: LibreOffice
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Dataja"
+
+# from: LibreOffice
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Wobbźěłaś"
+
+# from: LibreOffice
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Naglěd"
+
+# from: LibreOffice
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Nawigěrowaś"
+
+# from: Firefox
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Rědy"
+
+# from: LibreOffice
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Pomoc"
+
+# from: Firefox
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Nowy rejtarik"
+
+# from: Firefox
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Nowe wokno"
+
+# from: LibreOffice
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Dataju wócyniś"
+
+# from: Firefox
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Wokno zacyniś"
+
+# from: LibreOffice
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Eksportěrowaś"
+
+# from: LibreOffice
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Śišćaś..."
+
+# from: LibreOffice
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Wurězaś"
+
+# from: LibreOffice
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Kopěrowaś"
+
+# from: LibreOffice
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Zasajźiś"
+
+# from: LibreOffice
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Wulašowaś"
+
+# from: LibreOffice
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Wše wubraś"
+
+# from: Firefox
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Nastajenja"
+
+# from: LibreOffice
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Zastajiś"
+
+# from: LibreOffice
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Znowego zacytaś"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Žrědłowy tekst boka"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Wobraze"
+
+# from: Firefox
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Symbolowe rědki"
+
+# from: LibreOffice
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Tabulatory"
+
+# from: LibreOffice
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Slědk"
+
+# from: Firefox
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Doprědka"
+
+# from: Firefox
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Startowy bok"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Cytańskim znamjenjam pśidaś..."
+
+# from: Firefox
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Adresu wócyniś…"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Wótkaz w nowem rejtariku wócyniś"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Wótkaz w nowem woknje wócyniś"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Na boku pytaś"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Wšykne wuzwignuś"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Na wjelikopisanje źiwaś"
+
+# from: LibreOffice
+msgctxt "preferencesStartupPage"
+msgid "Page:"
+msgstr "Bok:"
+
+# from: LibreOffice
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Městno:"
+
+# from: LibreOffice
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Wenkowny naglěd"
+
+# from: LibreOffice
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Pozicija:"
+
+# from: Firefox
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Wokno"
+
+# from: LibreOffice
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Wudawaŕ"
+
+# from: LibreOffice
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Standard"
+
+# from: LibreOffice
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Górjejce"
+
+# from: LibreOffice
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Nalěwo"
+
+# from: LibreOffice
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Dołojce"
+
+# from: LibreOffice
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Napšawo"
+
+# from: LibreOffice
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Jano tekst"
+
+# from: LibreOffice
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "Wopśimjeśe"
+
+# from: LibreOffice
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Zmóžniś"
+
+# from: LibreOffice
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Standard"
+
+# from: LibreOffice
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Wjelikosć"
+
+# from: LibreOffice
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Pśeglěd"
+
+# from: Firefox
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Wužywaŕske mě"
+
+# from: LibreOffice
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Gronidło"
+
+# from: LibreOffice
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: LibreOffice
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Žrědło"
+
+# from: LibreOffice
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "Objekt"
+
+# from: LibreOffice
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Wótkaz"
+
+# from: LibreOffice
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Wuběrk"
+
+# from: LibreOffice
+msgctxt "con_content"
+msgid "Content"
+msgstr "Wopśimjeśe"
+
+# from: LibreOffice
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Pisma"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Wobraze"
+
+# from: LibreOffice
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Rěc"
+
+# from: LibreOffice
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Wěstota"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Drastwy"
+
+# from: LibreOffice
+msgctxt "con_general"
+msgid "General"
+msgstr "Powšykne"
+
+# from: LibreOffice
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Rozšyrjone"
+
+# from: Firefox
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Nastajenja"
+
+# from: LibreOffice
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: LibreOffice
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Dalšne"
+
+# from: LibreOffice
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Drastwa"
+
+# from: LibreOffice
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Animacije"
+
+# from: LibreOffice
+msgctxt "None"
+msgid "None"
+msgstr "Žeden"
+
+# from: LibreOffice
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Rozeznaśe"
+
+# from: LibreOffice
+msgctxt "DPI"
+msgid "DPI"
+msgstr "DPI"
+
+# from: LibreOffice
+msgctxt "Default"
+msgid "Default"
+msgstr "Standard"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Pismowa wjelikosć"
+
+# from: LibreOffice
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Minimum"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "pt"
+
+# from: LibreOffice
+msgctxt "Size"
+msgid "Size"
+msgstr "Wjelikosć"
+
+# from: LibreOffice
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Cas"
+
+# from: LibreOffice
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Ześěgnjenja"
+
+# from: Firefox
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "Mjazywótkład"
+
+# from: LibreOffice
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Zmóžniś"
+
+# from: LibreOffice
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Kšomy"
+
+# from: LibreOffice
+msgctxt "Top"
+msgid "Top"
+msgstr "Górjejce"
+
+# from: LibreOffice
+msgctxt "Left"
+msgid "Left"
+msgstr "Nalěwo"
+
+# from: LibreOffice
+msgctxt "Right"
+msgid "Right"
+msgstr "Napšawo"
+
+# from: LibreOffice
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Dołojce"
+
+# from: LibreOffice
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: LibreOffice
+msgctxt "Scaling"
+msgid "Scaling"
+msgstr "Skalěrowanje"
+
+# from: LibreOffice
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Skalěrowanje"
+
+# from: LibreOffice
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Wenkowny naglěd"

@@ -1,0 +1,1291 @@
+# netsurf in el: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+
+# from: GTK 3
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Ναι"
+
+# from: GTK 3
+msgctxt "No"
+msgid "No"
+msgstr "Όχι"
+
+# from: LibreOffice
+msgctxt "obj"
+msgid "object"
+msgstr "αντικείμενο"
+
+# from: GTK 3
+msgctxt "OK"
+msgid "OK"
+msgstr "Εντάξει"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "Γαλάζιο"
+
+# from: LibreOffice
+msgctxt "kBytes"
+msgid " kB"
+msgstr "kB"
+
+# from: LibreOffice
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: LibreOffice
+msgctxt "GBytes"
+msgid " GB"
+msgstr "GB"
+
+# from: GNOME Shell
+msgctxt "Form_Submit"
+msgid "Submit"
+msgstr "Υποβολή"
+
+# from: GTK 3
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Επαναφορά"
+
+# from: GTK 3
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Επιλογή"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+# from: Xfce thunar
+msgctxt "Progress"
+msgid "%s of %s"
+msgstr "%s από %s"
+
+# from: GNOME Settings
+msgctxt "ProgressU"
+msgid "%s"
+msgstr "%s"
+
+# from: GNOME Settings
+msgctxt "Processing"
+msgid "Processing"
+msgstr "Επεξεργασία"
+
+# from: LibreOffice
+msgctxt "Formatting"
+msgid "Formatting"
+msgstr "Μορφοποίηση"
+
+# from: Gnumeric
+msgctxt "Done"
+msgid "Done"
+msgstr "Ολοκληρώθηκε"
+
+# from: GNOME Settings
+msgctxt "Stopped"
+msgid "Stopped"
+msgstr "Διακόπηκε"
+
+# from: GTK 3
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "Εντάξει"
+
+# from: GTK 3
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "Εντάξει"
+
+# from: GNOME Settings
+msgctxt "HTTP302"
+msgid "Found"
+msgstr "Βρέθηκε"
+
+# from: GNOME Settings
+msgctxt "HTTP404"
+msgid "Not found"
+msgstr "Δεν βρέθηκε"
+
+# from: Gnumeric
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Κατάλογος"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "Όνομα"
+
+# from: GTK 3
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Μέγεθος"
+
+# from: Gnumeric
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Ημερομηνία"
+
+# from: Gnumeric
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Ώρα"
+
+# from: GTK 3
+msgctxt "FileType"
+msgid "Type"
+msgstr "Τύπος"
+
+# from: GNOME Settings
+msgctxt "NotFound"
+msgid "Not found"
+msgstr "Δεν βρέθηκε"
+
+# from: GTK 3
+msgctxt "Next"
+msgid "Next"
+msgstr "Επόμενο"
+
+# from: GTK 3
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Προηγούμενο"
+
+# from: GTK 3
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Εμφάνιση όλων"
+
+# from: Gnumeric
+msgctxt "CaseSens"
+msgid "Case Sensitive"
+msgstr "Διάκριση πεζών από κεφαλαία"
+
+# from: GNOME Settings
+msgctxt "Host"
+msgid "Host"
+msgstr "Κεντρικός υπολογιστής"
+
+# from: GTK 3
+msgctxt "Username"
+msgid "Username"
+msgstr "Όνομα χρήστη"
+
+# from: GTK 3
+msgctxt "Password"
+msgid "Password"
+msgstr "Κωδικός πρόσβασης"
+
+# from: Thunderbird
+msgctxt "Login"
+msgid "Login"
+msgstr "Σύνδεση"
+
+# from: GTK 3
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+# from: Xfce xfce4-session
+msgctxt "Proceed"
+msgid "Proceed"
+msgstr "Συνέχεια"
+
+# from: Debian apt
+msgctxt "TimeoutTitle"
+msgid "Connection timed out"
+msgstr "Λήξη χρόνου σύνδεσης"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Πίσω"
+
+# from: Gnumeric
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Αποδοχή"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Απόρριψη"
+
+# from: GTK 3
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Εκτυπωτής"
+
+# from: GTK 3
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Αντίγραφα"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+# from: Gnumeric
+msgctxt "TreeUnused"
+msgid "Unused"
+msgstr "Δεν χρησιμοποιείται"
+
+# from: GTK 3
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Διαγραφή"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Τίτλος"
+
+# from: GNOME Shell
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Όνομα"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "Περιεχόμενο"
+
+# from: GTK 3
+msgctxt "TreeviewLabelDomain"
+msgid "Domain"
+msgstr "Τομέας"
+
+# from: GTK 3
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "Διαδρομή"
+
+# from: GNOME Settings
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Τελευταία χρήση"
+
+# from: GNOME Shell
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Έκδοση"
+
+# from: GTK 3
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Τύπος"
+
+# from: Xfce exo
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Φάκελος"
+
+# from: Xfce xfce4-session
+msgctxt "CookieManagerSession"
+msgid "Session"
+msgstr "Συνεδρία"
+
+# from: Gnumeric
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "Τεκμηρίωση"
+
+# from: GNOME Settings
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Σήμερα"
+
+# from: GTK 3
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Χθες"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "Κυριακή"
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "Δευτέρα"
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "Τρίτη"
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "Τετάρτη"
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "Πέμπτη"
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "Παρασκευή"
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "Σάββατο"
+
+# from: Geany
+msgctxt "Info"
+msgid "Info"
+msgstr "Πληροφορίες"
+
+# from: GTK 3
+msgctxt "Open"
+msgid "Open"
+msgstr "Άνοιγμα"
+
+# from: GTK 3
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Έξοδος"
+
+# from: Gnumeric
+msgctxt "Page"
+msgid "Page"
+msgstr "Σελίδα"
+
+# from: GTK 3
+msgctxt "Object"
+msgid "Object"
+msgstr "Αντικείμενο"
+
+# from: LibreOffice
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Περιήγηση"
+
+# from: GTK 3
+msgctxt "View"
+msgid "Display"
+msgstr "Οθόνη"
+
+# from: GNOME Shell
+msgctxt "Utilities"
+msgid "Utilities"
+msgstr "Βοηθήματα"
+
+# from: GTK 3
+msgctxt "Help"
+msgid "Help"
+msgstr "Βοήθεια"
+
+# from: Geany
+msgctxt "Export"
+msgid "Export"
+msgstr "Εξαγωγή"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: GTK 3
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Κείμενο"
+
+# from: Geany
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Πληροφορίες"
+
+# from: GTK 3
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Αποθήκευση"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Εκτύπωση"
+
+# from: Geany
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Επαναφόρτωση"
+
+# from: GTK 3
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Αποθήκευση"
+
+# from: GTK 3
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Αποθήκευση"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Εικόνες"
+
+# from: Gnumeric
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Εργαλειοθήκες"
+
+# from: Xfce xfce4-settings
+msgctxt "ToolButtons"
+msgid "Buttons"
+msgstr "Πλήκτρα"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Ιστορικό"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Cookie"
+
+# from: GNOME Shell
+msgctxt "Window"
+msgid "Window"
+msgstr "Παράθυρο"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Μνεία"
+
+# from: Geany
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "Μπάρα εργαλείων"
+
+# from: GTK 3
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Επιλογή"
+
+# from: GTK 3
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+# from: GTK 3
+msgctxt "New"
+msgid "New"
+msgstr "Νέο"
+
+# from: Gnumeric
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Ανάπτυξη"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Σύμπτυξη"
+
+# from: Xfce thunar
+msgctxt "Tree"
+msgid "Tree"
+msgstr "Δενδρική δομή"
+
+# from: LibreOffice
+msgctxt "TreeExport"
+msgid "Export..."
+msgstr "Εξαγωγή…"
+
+# from: Gnumeric
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Κατάλογος"
+
+# from: GTK 3
+msgctxt "Link"
+msgid "Address"
+msgstr "Διεύθυνση"
+
+# from: Gnumeric
+msgctxt "All"
+msgid "All"
+msgstr "Όλα"
+
+# from: Gnumeric
+msgctxt "Folders"
+msgid "Directories"
+msgstr "Κατάλογοι"
+
+# from: GNOME Settings
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Διευθύνσεις"
+
+# from: GNOME Settings
+msgctxt "Languages"
+msgid "Language"
+msgstr "Γλώσσα"
+
+# from: Xfce xfce4-settings
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Γραμματοσειρές"
+
+# from: GTK 3
+msgctxt "Display"
+msgid "Display"
+msgstr "Οθόνη"
+
+# from: Xfce thunar
+msgctxt "CloseTab"
+msgid "Close tab"
+msgstr "Κλείσιμο καρτέλας"
+
+# from: Xfce libxfce4ui
+msgctxt "CloseWindow"
+msgid "Close window"
+msgstr "Κλείσιμο παραθύρου"
+
+# from: Geany
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Αποθήκευση ως"
+
+# from: GTK 3
+msgctxt "About"
+msgid "About"
+msgstr "Περί"
+
+# from: Geany
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Εκτύπωση..."
+
+# from: GTK 3
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Αποκοπή"
+
+# from: GTK 3
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Αντιγραφή"
+
+# from: GTK 3
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Επικόλληση"
+
+# from: GTK 3
+msgctxt "SelectAllNS"
+msgid "Select all"
+msgstr "Επιλογή όλων"
+
+# from: Gnumeric
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Κλίμακα"
+
+# from: Gnumeric
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Κανονική"
+
+# from: Geany
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+# from: Thunderbird
+msgctxt "LinkNewTab"
+msgid "Open in new tab"
+msgstr "Άνοιγμα σε νέα καρτέλα"
+
+# from: Thunderbird
+msgctxt "LinkNewWin"
+msgid "Open in new window"
+msgstr "Άνοιγμα σε νέο παράθυρο"
+
+# from: LibreOffice
+msgctxt "CopyClip"
+msgid "Copy to clipboard"
+msgstr "Αντιγραφή στο πρόχειρο"
+
+# from: GTK 3
+msgctxt "Close"
+msgid "Close"
+msgstr "Κλείσιμο"
+
+# from: Gnumeric
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Πλαίσιο"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Ματαίωση"
+
+# from: Xfce thunar
+msgctxt "gtkSizeInfo"
+msgid "%s of %s"
+msgstr "%s από %s"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "Πρόοδος"
+
+# from: GNOME Settings
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Λεπτομέρειες"
+
+# from: GNOME Settings
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Ταχύτητα"
+
+# from: GTK 3
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Σφάλμα"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Ακυρώθηκε"
+
+# from: GTK 3
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "άγνωστο"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Αρχείο"
+
+# from: GTK 3
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Επεξεργασία"
+
+# from: Geany
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Προβολή"
+
+# from: LibreOffice
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Περιήγηση"
+
+# from: GTK 3
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Εργαλεία"
+
+# from: GTK 3
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Βοήθεια"
+
+# from: GNOME libadwaita
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Νέα καρτέλα"
+
+# from: GNOME Shell
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Νέο Παράθυρο"
+
+# from: Geany
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Άνοιγμα αρχείου"
+
+# from: Xfce thunar
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Κλείσιμο παράθυρου"
+
+# from: Geany
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Εξαγωγή"
+
+# from: Geany
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Εκτύπωση..."
+
+# from: GTK 3
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Έξοδος"
+
+# from: GTK 3
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Αποκοπή"
+
+# from: GTK 3
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Αντιγραφή"
+
+# from: GTK 3
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Επικόλληση"
+
+# from: GTK 3
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Διαγραφή"
+
+# from: GTK 3
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Επιλογή όλων"
+
+# from: Geany
+msgctxt "gtkFind"
+msgid "_Find…"
+msgstr "Αναζήτηση..."
+
+# from: GTK 3
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Προτιμήσεις"
+
+# from: GTK 3
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Διακοπή"
+
+# from: Geany
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Επαναφόρτωση"
+
+# from: GNOME Settings
+msgctxt "gtkZoomPlus"
+msgid "Zoom _in"
+msgstr "Μεγέθυνση"
+
+# from: GNOME Settings
+msgctxt "gtkZoomMinus"
+msgid "Zoom _out"
+msgstr "Σμίκρυνση"
+
+# from: GTK 3
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "Πλήρης οθόνη"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Πηγαίος κώδικας σελίδας"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Εικόνες"
+
+# from: Gnumeric
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Εργαλειοθήκες"
+
+# from: Geany
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Tabs"
+
+# from: Thunderbird
+msgctxt "gtkMenuBar"
+msgid "_Menu Bar"
+msgstr "Γραμμή μενού"
+
+# from: Xfce thunar
+msgctxt "gtkStatusBar"
+msgid "_Status Bar"
+msgstr "Γραμμή κατάστασης"
+
+# from: GTK 3
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Πίσω"
+
+# from: GTK 3
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Μπροστά"
+
+# from: GTK 3
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Προσωπικός φάκελος"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Προσθήκη στους σελιδοδείκτες..."
+
+# from: Thunderbird
+msgctxt "gtkShowCookies"
+msgid "Show _Cookies…"
+msgstr "Εμφάνιση cookie…"
+
+# from: Xfce thunar
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Άνοιγμα τοποθεσίας..."
+
+# from: Xfce thunar
+msgctxt "gtkCloseTab"
+msgid "_Close tab"
+msgstr "Κλείσιμο καρτέλας"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Άνοιγμα συνδέσμου σε νέα καρτέλα"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Άνοιγμα συνδέσμου σε νέο παράθυρο"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Εύρεση στη σελίδα"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Επισήμανση όλων"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Συμφωνία πεζών/κεφαλαίων"
+
+# from: Gnumeric
+msgctxt "preferencesMainTabtitle"
+msgid "Main"
+msgstr "Κύριο"
+
+# from: Geany
+msgctxt "preferencesStartup"
+msgid "<b>Startup</b>"
+msgstr "<b>Εκκίνηση</b>"
+
+# from: Gnumeric
+msgctxt "preferencesStartupPage"
+msgid "Page:"
+msgstr "Σελίδα:"
+
+# from: Geany
+msgctxt "preferencesSearch"
+msgid "<b>Search</b>"
+msgstr "<b>Αναζήτηση</b>"
+
+# from: Geany
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Τοποθεσία:"
+
+# from: Geany
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+# from: Geany
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Θέση:"
+
+# from: GNOME Shell
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Παράθυρο"
+
+# from: GTK 3
+msgctxt "preferencesDeveloperViewTab"
+msgid "Tab"
+msgstr "Στηλοθέτης"
+
+# from: Geany
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Επεξεργαστής"
+
+# from: Geany
+msgctxt "preferencesToolbar"
+msgid "<b>Toolbar</b>"
+msgstr "<b>Μπάρα εργαλείων</b>"
+
+# from: GTK 3
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Προεπιλεγμένο"
+
+# from: GTK 3
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Αρχή"
+
+# from: GTK 3
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Αριστερό βέλος"
+
+# from: GTK 3
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Τέλος"
+
+# from: GTK 3
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Δεξί βέλος"
+
+# from: Geany
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Μόνο κείμενο"
+
+# from: Gnumeric
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "Περιεχόμενο"
+
+# from: Gnumeric
+msgctxt "preferencesControl"
+msgid "<b>Control</b>"
+msgstr "<b>Έλεγχος:</b>"
+
+# from: Geany
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Ενεργοποίηση"
+
+# from: Geany
+msgctxt "preferencesFonts"
+msgid "<b>Fonts</b>"
+msgstr "<b>Γραμματοσειρές</b>"
+
+# from: GTK 3
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Προεπιλεγμένο"
+
+# from: GTK 3
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Μέγεθος"
+
+# from: GTK 3
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Προεπισκόπηση"
+
+# from: Thunderbird
+msgctxt "preferencesPrivacyTabtitle"
+msgid "Privacy"
+msgstr "Απόρρητο"
+
+# from: Xfce xfce4-panel
+msgctxt "preferencesGeneral"
+msgid "<b>General</b>"
+msgstr "<b>Γενικά</b>"
+
+# from: GTK 3
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Δίκτυο"
+
+# from: GNOME Settings
+msgctxt "preferencesProxyHost"
+msgid "Host"
+msgstr "Κεντρικός υπολογιστής"
+
+# from: GTK 3
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Όνομα χρήστη"
+
+# from: GTK 3
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Κωδικός πρόσβασης"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Xfce xfdesktop
+msgctxt "preferencesAppearance"
+msgid "<b>Appearance</b>"
+msgstr "<b>Εμφάνιση</b>"
+
+# from: Gnumeric
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Πηγή"
+
+# from: GTK 3
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "Αντικείμενο"
+
+# from: Xfce thunar
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Δεσμός"
+
+# from: GTK 3
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Επιλογή"
+
+# from: GNOME Settings
+msgctxt "con_cache"
+msgid "Cache"
+msgstr "Κρυφή μνήμη"
+
+# from: Thunderbird
+msgctxt "con_connect"
+msgid "Connection"
+msgstr "Σύνδεση"
+
+# from: Gnumeric
+msgctxt "con_content"
+msgid "Content"
+msgstr "Περιεχόμενο"
+
+# from: Xfce xfce4-settings
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Γραμματοσειρές"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Εικόνες"
+
+# from: Geany
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "Περιβάλλον εργασίας"
+
+# from: GNOME Settings
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Γλώσσα"
+
+# from: GNOME Settings
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "Μνήμη"
+
+# from: GNOME Settings
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Ασφάλεια"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Θέματα"
+
+# from: GTK 3
+msgctxt "con_general"
+msgid "General"
+msgstr "Γενικά"
+
+# from: Xfce xfce4-settings
+msgctxt "con_rendering"
+msgid "Rendering"
+msgstr "Απόδοση"
+
+# from: GTK 3
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Για προχωρημένους"
+
+# from: GTK 3
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Προτιμήσεις"
+
+# from: GNOME Shell
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: Gnumeric
+msgctxt "Scripting"
+msgid "Scripting"
+msgstr "Δέσμη ενεργειών"
+
+# from: GTK 3
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Διάφορα"
+
+# from: Gnumeric
+msgctxt "Screen"
+msgid "Screen"
+msgstr "Οθόνη"
+
+# from: Xfce xfce4-settings
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Θέμα"
+
+# from: GTK 3
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Κινούμενα εφέ"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "Καμία"
+
+# from: Xfce xfdesktop
+msgctxt "Scaled"
+msgid "Scaled"
+msgstr "Σε κλίμακα"
+
+# from: GTK 3
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Ανάλυση"
+
+# from: Xfce xfce4-settings
+msgctxt "DPI"
+msgid "DPI"
+msgstr "DPI"
+
+# from: GTK 3
+msgctxt "Default"
+msgid "Default"
+msgstr "Προεπιλεγμένο"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Μέγεθος γραμματοσειράς"
+
+# from: Gnumeric
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Ελάχιστο"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "στ"
+
+# from: GTK 3
+msgctxt "Size"
+msgid "Size"
+msgstr "Μέγεθος"
+
+# from: GNOME Settings
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Διάρκεια"
+
+# from: LibreOffice
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Λήψεις"
+
+# from: Geany
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "Πρόχειρο"
+
+# from: Geany
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Ενεργοποίηση"
+
+# from: Xfce xfce4-panel
+msgctxt "Behaviour"
+msgid "Behaviour"
+msgstr "Συμπεριφορά"
+
+# from: Xfce xfwm4
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Περιθώρια"
+
+# from: GTK 3
+msgctxt "Top"
+msgid "Top"
+msgstr "Αρχή"
+
+# from: GTK 3
+msgctxt "Left"
+msgid "Left"
+msgstr "Αριστερό βέλος"
+
+# from: GTK 3
+msgctxt "Right"
+msgid "Right"
+msgstr "Δεξί βέλος"
+
+# from: GTK 3
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Τέλος"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: LibreOffice
+msgctxt "Scaling"
+msgid "Scaling"
+msgstr "Κλιμάκωση"
+
+# from: Gnumeric
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Κλίμακα"
+
+# from: Geany
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Εμφάνιση"

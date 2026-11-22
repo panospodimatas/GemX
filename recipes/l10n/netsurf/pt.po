@@ -1,0 +1,1271 @@
+# netsurf in pt: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt\n"
+
+# from: GTK 3
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Sim"
+
+# from: GTK 3
+msgctxt "No"
+msgid "No"
+msgstr "Não"
+
+# from: LibreOffice
+msgctxt "obj"
+msgid "object"
+msgstr "objeto"
+
+# from: GTK 3
+msgctxt "OK"
+msgid "OK"
+msgstr "Aceitar"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "B"
+
+# from: GLib
+msgctxt "kBytes"
+msgid " kB"
+msgstr "kB"
+
+# from: GLib
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: GLib
+msgctxt "GBytes"
+msgid " GB"
+msgstr "GB"
+
+# from: GLib
+msgctxt "KiBytes"
+msgid " KiB"
+msgstr "KiB"
+
+# from: GLib
+msgctxt "MiBytes"
+msgid " MiB"
+msgstr "MiB"
+
+# from: GLib
+msgctxt "GiBytes"
+msgid " GiB"
+msgstr "GiB"
+
+# from: GLib
+msgctxt "TiBytes"
+msgid " TiB"
+msgstr "TiB"
+
+# from: GLib
+msgctxt "PiBytes"
+msgid " PiB"
+msgstr "PiB"
+
+# from: GLib
+msgctxt "EiBytes"
+msgid " EiB"
+msgstr "EiB"
+
+# from: GNOME Shell
+msgctxt "Form_Submit"
+msgid "Submit"
+msgstr "Submeter"
+
+# from: GTK 3
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Repor"
+
+# from: GTK 3
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Selecionar"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Desconhecido"
+
+# from: Xfce thunar
+msgctxt "Progress"
+msgid "%s of %s"
+msgstr "%s de %s"
+
+# from: GNOME Settings
+msgctxt "ProgressU"
+msgid "%s"
+msgstr "%s"
+
+# from: GNOME Settings
+msgctxt "Processing"
+msgid "Processing"
+msgstr "A processar"
+
+# from: Gnumeric
+msgctxt "Done"
+msgid "Done"
+msgstr "Feito"
+
+# from: GNOME Settings
+msgctxt "Stopped"
+msgid "Stopped"
+msgstr "Parado"
+
+# from: GTK 3
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "Aceitar"
+
+# from: GTK 3
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "Aceitar"
+
+# from: GNOME Settings
+msgctxt "HTTP302"
+msgid "Found"
+msgstr "Encontrado"
+
+# from: GNOME Settings
+msgctxt "HTTP404"
+msgid "Not found"
+msgstr "Não encontrado"
+
+# from: Gnumeric
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Pasta"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "Nome"
+
+# from: GTK 3
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Tamanho"
+
+# from: Gnumeric
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Data"
+
+# from: Gnumeric
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Hora"
+
+# from: GTK 3
+msgctxt "FileType"
+msgid "Type"
+msgstr "Tipo"
+
+# from: GNOME Settings
+msgctxt "NotFound"
+msgid "Not found"
+msgstr "Não encontrado"
+
+# from: GTK 3
+msgctxt "Next"
+msgid "Next"
+msgstr "Seguinte"
+
+# from: GTK 3
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Anterior"
+
+# from: GTK 3
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Mostrar tudo"
+
+# from: Gnumeric
+msgctxt "CaseSens"
+msgid "Case Sensitive"
+msgstr "Sensível a maiúsculas"
+
+# from: GNOME Settings
+msgctxt "Host"
+msgid "Host"
+msgstr "Anfitrião"
+
+# from: GTK 3
+msgctxt "Username"
+msgid "Username"
+msgstr "Utilizador"
+
+# from: GTK 3
+msgctxt "Password"
+msgid "Password"
+msgstr "Palavra-passe"
+
+# from: GTK 3
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Cancelar"
+
+# from: Xfce xfce4-session
+msgctxt "Proceed"
+msgid "Proceed"
+msgstr "Prosseguir"
+
+# from: Debian apt
+msgctxt "TimeoutTitle"
+msgid "Connection timed out"
+msgstr "O tempo da ligação expirou"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Recuar"
+
+# from: Gnumeric
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Aceitar"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Rejeitar"
+
+# from: GTK 3
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Impressora"
+
+# from: GTK 3
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Cópias"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Desconhecido"
+
+# from: Gnumeric
+msgctxt "TreeUnused"
+msgid "Unused"
+msgstr "Não usado"
+
+# from: GTK 3
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Eliminar"
+
+# from: Geany
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Título"
+
+# from: GNOME Shell
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Nome"
+
+# from: Gnumeric
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "Conteúdo"
+
+# from: GTK 3
+msgctxt "TreeviewLabelDomain"
+msgid "Domain"
+msgstr "Domínio"
+
+# from: GTK 3
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "Caminho"
+
+# from: GNOME Settings
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Última utilização"
+
+# from: GNOME Shell
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Versão"
+
+# from: GTK 3
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Tipo"
+
+# from: Xfce exo
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Pasta"
+
+# from: Xfce xfce4-session
+msgctxt "CookieManagerSession"
+msgid "Session"
+msgstr "Sessão"
+
+# from: Gnumeric
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "Documentação"
+
+# from: GNOME Settings
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Hoje"
+
+# from: GTK 3
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Ontem"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "Domingo"
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "2ª feira"
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "3ª feira"
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "4ª feira"
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "5ª feira"
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "6ª feira"
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "Sábado"
+
+# from: Geany
+msgctxt "Info"
+msgid "Info"
+msgstr "Informação"
+
+# from: GTK 3
+msgctxt "Open"
+msgid "Open"
+msgstr "Abrir"
+
+# from: GTK 3
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Sair"
+
+# from: Gnumeric
+msgctxt "Page"
+msgid "Page"
+msgstr "Página"
+
+# from: GTK 3
+msgctxt "Object"
+msgid "Object"
+msgstr "Objeto"
+
+# from: LibreOffice
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Navegar"
+
+# from: GTK 3
+msgctxt "View"
+msgid "Display"
+msgstr "Ecrã"
+
+# from: GNOME Shell
+msgctxt "Utilities"
+msgid "Utilities"
+msgstr "Utilitários"
+
+# from: GTK 3
+msgctxt "Help"
+msgid "Help"
+msgstr "Ajuda"
+
+# from: Geany
+msgctxt "Export"
+msgid "Export"
+msgstr "Exportar"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: GTK 3
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Texto"
+
+# from: Geany
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Informação"
+
+# from: GTK 3
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Gravar"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Imprimir"
+
+# from: Geany
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Recarregar"
+
+# from: GTK 3
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Gravar"
+
+# from: GTK 3
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Gravar"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Imagens"
+
+# from: Gnumeric
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Barras de FerramenTas"
+
+# from: Xfce xfce4-settings
+msgctxt "ToolButtons"
+msgid "Buttons"
+msgstr "Botões"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Histórico"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Cookies"
+
+# from: GNOME Shell
+msgctxt "Window"
+msgid "Window"
+msgstr "Janela"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Créditos"
+
+# from: Geany
+msgctxt "Toolbar"
+msgid "Toolbar"
+msgstr "Barra de ferramentas"
+
+# from: GTK 3
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Seleção"
+
+# from: GTK 3
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Editar"
+
+# from: GTK 3
+msgctxt "New"
+msgid "New"
+msgstr "Novo"
+
+# from: Gnumeric
+msgctxt "Expand"
+msgid "Expand"
+msgstr "EXpandir"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Recolher"
+
+# from: Xfce thunar
+msgctxt "Tree"
+msgid "Tree"
+msgstr "Árvore"
+
+# from: Gnumeric
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Pasta"
+
+# from: GTK 3
+msgctxt "Link"
+msgid "Address"
+msgstr "Endereço"
+
+# from: Gnumeric
+msgctxt "All"
+msgid "All"
+msgstr "Tudo"
+
+# from: Gnumeric
+msgctxt "Folders"
+msgid "Directories"
+msgstr "Pastas"
+
+# from: GNOME Settings
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Endereços"
+
+# from: GNOME Settings
+msgctxt "Languages"
+msgid "Language"
+msgstr "Idioma"
+
+# from: Xfce xfce4-settings
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Tipo de letra"
+
+# from: GTK 3
+msgctxt "Display"
+msgid "Display"
+msgstr "Ecrã"
+
+# from: Xfce thunar
+msgctxt "CloseTab"
+msgid "Close tab"
+msgstr "Fechar separador"
+
+# from: Xfce libxfce4ui
+msgctxt "CloseWindow"
+msgid "Close window"
+msgstr "Fechar janela"
+
+# from: Geany
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Gravar como"
+
+# from: GTK 3
+msgctxt "About"
+msgid "About"
+msgstr "Acerca"
+
+# from: Geany
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Imprimir..."
+
+# from: GTK 3
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Cortar"
+
+# from: GTK 3
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Copiar"
+
+# from: GTK 3
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Colar"
+
+# from: GTK 3
+msgctxt "SelectAllNS"
+msgid "Select all"
+msgstr "Selecionar tudo"
+
+# from: Gnumeric
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Escala"
+
+# from: Gnumeric
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Normal"
+
+# from: Geany
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Preferências"
+
+# from: LibreOffice
+msgctxt "CopyClip"
+msgid "Copy to clipboard"
+msgstr "Copiar para a área de transferência"
+
+# from: GTK 3
+msgctxt "Close"
+msgid "Close"
+msgstr "Fechar"
+
+# from: Gnumeric
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Moldura"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Cancelar"
+
+# from: Xfce thunar
+msgctxt "gtkSizeInfo"
+msgid "%s of %s"
+msgstr "%s de %s"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "Evolução"
+
+# from: GNOME Settings
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Detalhes"
+
+# from: GNOME Settings
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Velocidade"
+
+# from: GTK 3
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Erro"
+
+# from: Firefox
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Cancelada"
+
+# from: GTK 3
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "desconhecido"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Ficheiro"
+
+# from: GTK 3
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Editar"
+
+# from: Geany
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Ver"
+
+# from: LibreOffice
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Navegar"
+
+# from: GTK 3
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Ferramentas"
+
+# from: GTK 3
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Ajuda"
+
+# from: GNOME libadwaita
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Novo separador"
+
+# from: GNOME Shell
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Nova janela"
+
+# from: Geany
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Abrir ficheiro"
+
+# from: Xfce thunar
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Fechar janela"
+
+# from: Geany
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Exportar"
+
+# from: Geany
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Imprimir..."
+
+# from: GTK 3
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Sair"
+
+# from: GTK 3
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Cortar"
+
+# from: GTK 3
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Copiar"
+
+# from: GTK 3
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Colar"
+
+# from: GTK 3
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Eliminar"
+
+# from: GTK 3
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Selecionar tudo"
+
+# from: Geany
+msgctxt "gtkFind"
+msgid "_Find…"
+msgstr "Localizar..."
+
+# from: GTK 3
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Preferências"
+
+# from: GTK 3
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Parar"
+
+# from: Geany
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Recarregar"
+
+# from: GNOME Settings
+msgctxt "gtkZoomPlus"
+msgid "Zoom _in"
+msgstr "Ampliar"
+
+# from: GNOME Settings
+msgctxt "gtkZoomMinus"
+msgid "Zoom _out"
+msgstr "Reduzir"
+
+# from: GTK 3
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "Ecrã completo"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Fonte da página"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Imagens"
+
+# from: Gnumeric
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Barras de FerramenTas"
+
+# from: Geany
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Tabulações"
+
+# from: Xfce thunar
+msgctxt "gtkStatusBar"
+msgid "_Status Bar"
+msgstr "Barra de estado"
+
+# from: GTK 3
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Recuar"
+
+# from: GTK 3
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Avançar"
+
+# from: GTK 3
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Início"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Adicionar aos marcadores..."
+
+# from: Xfce thunar
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Abrir localização..."
+
+# from: Xfce thunar
+msgctxt "gtkCloseTab"
+msgid "_Close tab"
+msgstr "Fechar separador"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Abrir ligação num novo separador"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Abrir ligação numa nova janela"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Localizar na página"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Destacar tudo"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Maiúsculas/minúsculas"
+
+# from: Gnumeric
+msgctxt "preferencesMainTabtitle"
+msgid "Main"
+msgstr "Principal"
+
+# from: Geany
+msgctxt "preferencesStartup"
+msgid "<b>Startup</b>"
+msgstr "<b>Início</b>"
+
+# from: Gnumeric
+msgctxt "preferencesStartupPage"
+msgid "Page:"
+msgstr "Página:"
+
+# from: Geany
+msgctxt "preferencesSearch"
+msgid "<b>Search</b>"
+msgstr "<b>Procurar</b>"
+
+# from: Geany
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Localização:"
+
+# from: Geany
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Aparência"
+
+# from: Geany
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Posição:"
+
+# from: GNOME Shell
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Janela"
+
+# from: GTK 3
+msgctxt "preferencesDeveloperViewTab"
+msgid "Tab"
+msgstr "Tab"
+
+# from: Geany
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Editor"
+
+# from: Geany
+msgctxt "preferencesToolbar"
+msgid "<b>Toolbar</b>"
+msgstr "<b>Barra de ferramentas</b>"
+
+# from: GTK 3
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Predefinição"
+
+# from: GTK 3
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Superior"
+
+# from: GTK 3
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Seta esquerda"
+
+# from: GTK 3
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Inferior"
+
+# from: GTK 3
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Seta direita"
+
+# from: Geany
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Só texto"
+
+# from: Gnumeric
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "Conteúdo"
+
+# from: Gnumeric
+msgctxt "preferencesControl"
+msgid "<b>Control</b>"
+msgstr "<b>Controlo</b>"
+
+# from: Geany
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Activar"
+
+# from: Geany
+msgctxt "preferencesFonts"
+msgid "<b>Fonts</b>"
+msgstr "<b>Tipos de letra</b>"
+
+# from: GTK 3
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Predefinição"
+
+# from: GTK 3
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Tamanho"
+
+# from: GTK 3
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Antever"
+
+# from: Xfce xfce4-panel
+msgctxt "preferencesGeneral"
+msgid "<b>General</b>"
+msgstr "<b>Geral</b>"
+
+# from: GTK 3
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Rede"
+
+# from: GNOME Settings
+msgctxt "preferencesProxyHost"
+msgid "Host"
+msgstr "Anfitrião"
+
+# from: GTK 3
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Utilizador"
+
+# from: GTK 3
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Palavra-passe"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Xfce xfdesktop
+msgctxt "preferencesAppearance"
+msgid "<b>Appearance</b>"
+msgstr "<b>Aparência</b>"
+
+# from: Gnumeric
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Origem"
+
+# from: GTK 3
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "Objeto"
+
+# from: Xfce thunar
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Ligação"
+
+# from: GTK 3
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Seleção"
+
+# from: GNOME Settings
+msgctxt "con_cache"
+msgid "Cache"
+msgstr "Cache"
+
+# from: Gnumeric
+msgctxt "con_content"
+msgid "Content"
+msgstr "Conteúdo"
+
+# from: Xfce xfce4-settings
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Tipo de letra"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Imagens"
+
+# from: Geany
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "Ambiente"
+
+# from: GNOME Settings
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Idioma"
+
+# from: GNOME Settings
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "Memória"
+
+# from: GNOME Settings
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Segurança"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Temas"
+
+# from: GTK 3
+msgctxt "con_general"
+msgid "General"
+msgstr "Geral"
+
+# from: Xfce xfce4-settings
+msgctxt "con_rendering"
+msgid "Rendering"
+msgstr "Processamento"
+
+# from: GTK 3
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Avançado"
+
+# from: GTK 3
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Preferências"
+
+# from: GNOME Shell
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: Gnumeric
+msgctxt "Scripting"
+msgid "Scripting"
+msgstr "Scripting"
+
+# from: GTK 3
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Vários"
+
+# from: Gnumeric
+msgctxt "Screen"
+msgid "Screen"
+msgstr "Ecrã"
+
+# from: GTK 3
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Tema"
+
+# from: GTK 3
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Animações"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "Nenhuma"
+
+# from: Xfce xfdesktop
+msgctxt "Scaled"
+msgid "Scaled"
+msgstr "Escala"
+
+# from: GTK 3
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Resolução"
+
+# from: Xfce xfce4-settings
+msgctxt "DPI"
+msgid "DPI"
+msgstr "PPP"
+
+# from: GTK 3
+msgctxt "Default"
+msgid "Default"
+msgstr "Predefinição"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Tamanho do tipo de letra"
+
+# from: Gnumeric
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Mínimo"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "pt"
+
+# from: GTK 3
+msgctxt "Size"
+msgid "Size"
+msgstr "Tamanho"
+
+# from: GNOME Settings
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Duração"
+
+# from: LibreOffice
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Descargas"
+
+# from: Geany
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "Área de transferência"
+
+# from: Geany
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Activar"
+
+# from: Xfce xfce4-panel
+msgctxt "Behaviour"
+msgid "Behaviour"
+msgstr "Comportamento"
+
+# from: Xfce xfwm4
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Margens"
+
+# from: GTK 3
+msgctxt "Top"
+msgid "Top"
+msgstr "Superior"
+
+# from: GTK 3
+msgctxt "Left"
+msgid "Left"
+msgstr "Seta esquerda"
+
+# from: GTK 3
+msgctxt "Right"
+msgid "Right"
+msgstr "Seta direita"
+
+# from: GTK 3
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Inferior"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: Gnumeric
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Escala"
+
+# from: Geany
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Aparência"

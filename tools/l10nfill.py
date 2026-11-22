@@ -6,11 +6,13 @@ each language GemX speaks (gem/lang), the entries the program's own catalogue la
 empty or fuzzy -- that a donor has word for word (tools/podonor.py's matching and donors; the program itself never its
 own donor) are kept in recipes/l10n/PROGRAM/LL.po, each marked "# from: DONOR"; the rest stay the program's or
 English.  The system's assembly (tools/userland.py) merges them in:
-    Gnumeric    its catalogue gnumeric-VERSION.mo: the package's entries and the additions
+    Gnumeric, Claws Mail, Geany   their gettext catalogue: the package's entries and the additions
+    NetSurf     its Messages (LL/Messages): its own value, else the additions', else English
     AbiWord     its strings/LL.strings: the package's .po and the additions (abiword.py's abi_strings; the additions
                 keep the .po's "#. ID" and "#:" lines, which it reads)
 
     py -I tools/l10nfill.py make PROGRAM [--po LL=LABEL=PATH ...] [--donors FILE]   the additions (the donors' catalogues)
+    PROGRAM: gnumeric, abiword, claws, geany, netsurf
 """
 import glob
 import os
@@ -27,8 +29,77 @@ PROGRAMS = {
     'gnumeric': ('gnumeric', lambda src, ll: os.path.join(src, 'po', {'no': 'nb'}.get(ll, ll) + '.po'), 'Gnumeric'),
     'abiword': ('abiword', lambda src, ll: abi_po(src, ll), 'AbiWord'),
     'claws': ('claws', lambda src, ll: region_po(src, ll), 'Claws Mail'),     # (GPL-3+: filled, never a donor)
+    'geany': ('geany', lambda src, ll: region_po(src, ll), 'Geany'),
 }
-MO = {'gnumeric': 'gnumeric-*.mo', 'claws': 'claws-mail.mo'}    # the gettext programs' catalogues (the package's names)
+MO = {'gnumeric': 'gnumeric-*.mo', 'claws': 'claws-mail.mo', 'geany': 'geany.mo'}   # the gettext programs' catalogues
+NS_LANGS = {'zh': 'zh_CN'}              # (NetSurf's FatMessages: its languages' codes)
+
+
+def ns_messages():
+    """NetSurf's FatMessages, the keys GemX's front end reads ('all' and 'gtk'): {key: {lang: value}}, keys in order"""
+    import pkg
+    vals, order = {}, []
+    for line in open(os.path.join(pkg.unpack('netsurf'), 'netsurf', 'resources', 'FatMessages'), encoding='utf-8'):
+        m = re.match(r'^([a-zA-Z_]+)\.([a-z]+)\.([^:]*):(.*)$', line.rstrip('\n'))
+        if not m or m.group(2) not in ('all', 'gtk'):
+            continue
+        if m.group(3) not in vals:
+            vals[m.group(3)] = {}
+            order.append(m.group(3))
+        vals[m.group(3)].setdefault(m.group(1), m.group(4))
+    return vals, order
+
+
+def make_netsurf(extra):
+    """NetSurf's Messages: for each key NetSurf has not in the language, the donor's words for its English"""
+    import podonor
+    vals, order = ns_messages()
+    os.makedirs(os.path.join(L10N, 'netsurf'), exist_ok=True)
+    for ll in langs():
+        tabs = podonor.donor_tables(ll, [e for e in extra if e[0] == ll])
+        adds = []
+        for key in order:
+            en = vals[key].get('en')
+            if not en or ll in vals[key] or NS_LANGS.get(ll, ll) in vals[key]:
+                continue
+            k = (podonor.norm(en.replace('\\n', '\n')), None)
+            for label, t, n in tabs:
+                d = t.get(k)
+                if d and not d['plural'] and sorted(podonor.FMT.findall(en)) == sorted(podonor.FMT.findall(d['str'][0])):
+                    w = podonor.clean(d['str'][0])
+                    if w.strip() and '\n' not in w and '\\n' not in w:
+                        adds.append('# from: %s\nmsgctxt "%s"\nmsgid "%s"\nmsgstr "%s"' % (label, key, en.replace('"', '\\"'),
+                                                                                           w))
+                        break
+        out = os.path.join(L10N, 'netsurf', ll + '.po')
+        if adds:
+            head = ('# netsurf in %s: its Messages\' keys it lacks, from the free desktops\' translators (tools/l10nfill.py;'
+                    ' msgctxt the key)\n# SPDX-License-Identifier: GPL-2.0-or-later\nmsgid ""\nmsgstr ""\n'
+                    '"Content-Type: text/plain; charset=UTF-8\\n"\n"Language: %s\\n"') % (ll, ll)
+            open(out, 'w', encoding='utf-8', newline='\n').write('\n\n'.join([head] + adds) + '\n')
+        elif os.path.exists(out):
+            os.remove(out)
+        print('l10nfill: netsurf %s: %d keys added' % (ll, len(adds)), flush=True)
+
+
+def netsurf_messages(ll, work):
+    """NetSurf's Messages of language ll in work -- its own value, else the additions', else English -- None when
+    there are no additions (NetSurf's own, tools/netsurf.py's, stands)"""
+    import podonor
+    add = os.path.join(L10N, 'netsurf', ll + '.po')
+    if not os.path.exists(add):
+        return None
+    words = {e['ctx']: e['str'][0] for e in podonor.parse(add) if e['id'] and e['ctx']}
+    vals, order = ns_messages()
+    text = '# NetSurf\'s Messages (%s): its own, the free desktops\' translators\' (tools/l10nfill.py), else English\n' % ll
+    for key in order:
+        v = vals[key].get(NS_LANGS.get(ll, ll), words.get(key, vals[key].get('en')))
+        if v is not None:
+            text += '%s:%s\n' % (key, v)
+    out = os.path.join(work, 'netsurf', ll, 'Messages')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, 'w', encoding='utf-8', newline='\n').write(text)
+    return out
 
 
 def region_po(src, ll):
@@ -51,7 +122,7 @@ def abi_po(src, ll):
     return os.path.join(src, 'po', ll + '.po')
 
 
-TEMPLATE = {'gnumeric': 'de', 'abiword': 'de', 'claws': 'de'}   # the catalogue whose entries stand for the program's
+TEMPLATE = {'gnumeric': 'de', 'abiword': 'de', 'claws': 'de', 'geany': 'de'}   # the catalogue standing for the program's
 
 
 def langs():
@@ -202,6 +273,14 @@ def main(argv):
             else:
                 i += 1
         make(argv[1], extra)
+        return 0
+    if len(argv) >= 2 and argv[0] == 'make' and argv[1] == 'netsurf':
+        extra = []
+        if '--donors' in argv:
+            for line in open(argv[argv.index('--donors') + 1], encoding='utf-8'):
+                if line.strip():
+                    extra.append(tuple(line.strip().split('=', 2)))
+        make_netsurf(extra)
         return 0
     sys.exit(__doc__)
 

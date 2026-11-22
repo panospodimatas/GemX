@@ -1,0 +1,178 @@
+# geany in fi: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fi\n"
+
+# from: GTK 3
+#: data/geany.glade:1607 src/stash.c:1223
+msgid "Name"
+msgstr "Nimi"
+
+# from: GNOME Settings
+#: data/geany.glade:1622
+msgid "Appearance"
+msgstr "Ulkoasu"
+
+# from: GTK 3
+#: data/geany.glade:3231 data/geany.glade:8987
+msgid "_Width:"
+msgstr "Leveys:"
+
+# from: LibreOffice
+#: data/geany.glade:6519 data/geany.glade:8090
+msgid "_Open..."
+msgstr "Avaa..."
+
+# from: GNOME libadwaita
+#: data/geany.glade:6563
+msgid "Save _As..."
+msgstr "Tallenna nimellä…"
+
+# from: LibreOffice
+#: data/geany.glade:6649
+msgid "_Print..."
+msgstr "Tulosta..."
+
+# from: LibreOffice
+#: data/geany.glade:8068
+msgid "_New..."
+msgstr "Uusi..."
+
+# from: GTK 3
+#: data/geany.glade:8752
+msgid "_Name:"
+msgstr "Nimi:"
+
+# from: Gnumeric
+#: data/geany.glade:8768
+msgid "_Description:"
+msgstr "Kuvaus:"
+
+# from: GTK 3
+#: data/geany.glade:9739
+msgid "Size:"
+msgstr "Koko:"
+
+# from: Xfce thunar
+#: data/geany.glade:9755
+msgid "Location:"
+msgstr "Sijainti:"
+
+# from: Gnumeric
+#: data/geany.glade:9787
+msgid "Encoding:"
+msgstr "Merkistökoodaus:"
+
+# from: Xfce thunar
+#: data/geany.glade:9803
+msgid "Modified:"
+msgstr "Muokattu:"
+
+# from: Xfce thunar
+#: data/geany.glade:9835
+msgid "Accessed:"
+msgstr "Käytetty:"
+
+# from: Gnumeric
+#: src/dialogs.c:419
+msgctxt "Open dialog action"
+msgid "_View"
+msgstr "Näkymä"
+
+# from: Xfce thunar
+#: src/document.c:2000 src/document.c:3581
+msgid "_Overwrite"
+msgstr "Korvaa"
+
+# from: GTK 3
+#: src/highlighting.c:1323
+msgid "Default"
+msgstr "Oletus"
+
+# from: GTK 3
+#: src/keybindings.c:364
+msgid "Quit"
+msgstr "Lopeta"
+
+# from: Gnumeric
+#: src/libmain.c:122
+msgid "DIR"
+msgstr "DIR"
+
+# from: GLib
+#: src/libmain.c:128 src/libmain.c:142
+msgid "FILE"
+msgstr "TIEDOSTO"
+
+# from: GTK 3
+#: src/notebook.c:479
+msgid "Open in New _Window"
+msgstr "Avaa uudessa ikkunassa"
+
+# from: GLib
+#. Translators: this is from glib
+#: src/spawn.c:128
+msgid "Text was empty (or contained only whitespace)"
+msgstr "Teksti oli tyhjä (tai sisälsi vain tyhjiä merkkejä)"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:288
+msgid "Strings"
+msgstr "Merkkijonot"
+
+# from: Firefox
+#: src/tagmanager/tm_parser.c:350
+msgid "Views"
+msgstr "Näkymät"
+
+# from: Xfce xfwm4
+#: src/tagmanager/tm_parser.c:628
+msgid "Title"
+msgstr "Otsake"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:837
+msgid "Instances"
+msgstr "Instanssit"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:912
+msgid "Copies"
+msgstr "Kopioita"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:960
+msgid "Steps"
+msgstr "Vaiheet"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:1064
+msgid "Fields"
+msgstr "Kentät"
+
+# from: Thunderbird
+#: src/tagmanager/tm_parser.c:1177
+msgid "Tasks"
+msgstr "Tehtävät"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:1319
+msgid "Resources"
+msgstr "Resurssit"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:1322
+msgid "Variable"
+msgstr "Muuttuja"
+
+# from: GNOME Settings
+#: src/tagmanager/tm_parser.c:1324
+msgid "Outputs"
+msgstr "Ulostulot"
+
+# from: Gnumeric
+#: plugins/splitwindow.c:434
+msgid "Top and Bottom"
+msgstr "Yläreuna ja alareuna"

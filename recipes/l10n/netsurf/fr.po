@@ -1,0 +1,76 @@
+# netsurf in fr: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+
+# from: GLib
+msgctxt "KiBytes"
+msgid " KiB"
+msgstr "Kio"
+
+# from: GLib
+msgctxt "MiBytes"
+msgid " MiB"
+msgstr "Mio"
+
+# from: GLib
+msgctxt "GiBytes"
+msgid " GiB"
+msgstr "Gio"
+
+# from: GLib
+msgctxt "TiBytes"
+msgid " TiB"
+msgstr "Tio"
+
+# from: GLib
+msgctxt "PiBytes"
+msgid " PiB"
+msgstr "Pio"
+
+# from: GLib
+msgctxt "EiBytes"
+msgid " EiB"
+msgstr "Eio"
+
+# from: Debian apt
+msgctxt "TimeoutTitle"
+msgid "Connection timed out"
+msgstr "Délai de connexion dépassé"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Précédent"
+
+# from: Xfce xfce4-session
+msgctxt "CookieManagerSession"
+msgid "Session"
+msgstr "Session"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Cookies"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Rechercher dans la page"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Tout surligner"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Respecter la casse"
+
+# from: LibreOffice
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Téléchargements"

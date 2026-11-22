@@ -1,0 +1,1231 @@
+# geany in is: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: is\n"
+
+# from: LibreOffice
+#: data/geany.glade:147
+msgid "_Hide Toolbar"
+msgstr "Fela verkfærastiku"
+
+# from: GTK 3
+#: data/geany.glade:305 data/geany.glade:6720
+msgid "_Edit"
+msgstr "Breyta"
+
+# from: LibreOffice
+#: data/geany.glade:313 data/geany.glade:6935
+msgid "_Format"
+msgstr "Sníða"
+
+# from: GTK 3
+#: data/geany.glade:319
+msgid "I_nsert"
+msgstr "Setja inn"
+
+# from: KDE Frameworks
+#: data/geany.glade:357 data/geany.glade:7373
+msgid "_More"
+msgstr "Meira..."
+
+# from: GTK 3
+#: data/geany.glade:470 data/geany.glade:7237
+msgid "_Search"
+msgstr "Leita"
+
+# from: GTK 3
+#: data/geany.glade:727 src/filetypes.c:144 src/filetypes.c:1560
+msgid "None"
+msgstr "Ekkert"
+
+# from: Xfce thunar
+#: data/geany.glade:730
+msgid "Basic"
+msgstr "Einfalt"
+
+# from: GTK 3
+#: data/geany.glade:747 data/geany.glade:1701 data/geany.glade:2109
+msgid "Left"
+msgstr "Vinstri"
+
+# from: GTK 3
+#: data/geany.glade:750 data/geany.glade:1717 data/geany.glade:1802
+#: data/geany.glade:2126
+msgid "Right"
+msgstr "Hægri"
+
+# from: GTK 3
+#: data/geany.glade:753
+msgid "Top"
+msgstr "Efst"
+
+# from: GTK 3
+#: data/geany.glade:756 data/geany.glade:1787
+msgid "Bottom"
+msgstr "Neðst"
+
+# from: GTK 3
+#: data/geany.glade:762 src/keybindings.c:527
+msgid "Preferences"
+msgstr "Kjörstillingar"
+
+# from: Xfce xfce4-session
+#: data/geany.glade:1013
+msgid "<b>Shutdown</b>"
+msgstr "<b>Slökkva</b>"
+
+# from: KDE KIO
+#: data/geany.glade:1224
+msgid "Startup"
+msgstr "Ræsing"
+
+# from: GTK 3
+#: data/geany.glade:1506
+msgid "Miscellaneous"
+msgstr "Ýmislegt"
+
+# from: GTK 3
+#: data/geany.glade:1519 src/prefs.c:1699
+msgid "General"
+msgstr "Almennt"
+
+# from: GTK 3
+#: data/geany.glade:1607 src/stash.c:1223
+msgid "Name"
+msgstr "Heiti"
+
+# from: GNOME Settings
+#: data/geany.glade:1622
+msgid "Appearance"
+msgstr "Útlit"
+
+# from: Firefox
+#: data/geany.glade:1667
+msgid "Show sidebar"
+msgstr "Sýna hliðarstiku"
+
+# from: LibreOffice
+#: data/geany.glade:1691 data/geany.glade:1777
+msgid "Position:"
+msgstr "Staðsetning:"
+
+# from: KDE Dolphin
+#: data/geany.glade:2023 data/geany.glade:2819 src/prefs.c:1701
+msgid "Interface"
+msgstr "Viðmót"
+
+# from: LibreOffice
+#: data/geany.glade:2633
+msgid "_Text only"
+msgstr "Texta eingöngu"
+
+# from: GTK 3
+#: data/geany.glade:3078 data/geany.glade:9377 plugins/saveactions.c:1484
+msgid "Disabled"
+msgstr "Óvirkt"
+
+# from: GTK 3
+#: data/geany.glade:3112
+msgid "Always"
+msgstr "Alltaf"
+
+# from: GTK 3
+#: data/geany.glade:3231 data/geany.glade:8987
+msgid "_Width:"
+msgstr "Breidd:"
+
+# from: Firefox
+#: data/geany.glade:3357 data/geany.glade:7711 data/geany.glade:9117
+msgid "_Tabs"
+msgstr "Flipar"
+
+# from: GTK 3
+#: data/geany.glade:3398 data/geany.glade:4167 data/geany.glade:9139
+#: data/geany.glade:9714
+msgid "Type:"
+msgstr "Tegund:"
+
+# from: GTK 3
+#: data/geany.glade:4137 data/geany.glade:9364
+msgid "Column:"
+msgstr "Dálkur:"
+
+# from: GNOME Settings
+#: data/geany.glade:4152
+msgid "Color:"
+msgstr "Litur:"
+
+# from: LibreOffice
+#: data/geany.glade:4223
+msgid "Line"
+msgstr "Lína"
+
+# from: GNOME Settings
+#: data/geany.glade:4239
+msgid "Background"
+msgstr "Bakgrunnur"
+
+# from: GTK 3
+#: data/geany.glade:4266
+msgid "Enabled"
+msgstr "Virkt"
+
+# from: GTK 3
+#: data/geany.glade:4370
+msgid "Display"
+msgstr "Skjár"
+
+# from: LibreOffice
+#: data/geany.glade:4386 data/geany.glade:9477 src/keybindings.c:311
+#: src/prefs.c:1705
+msgid "Editor"
+msgstr "Ritstjóri"
+
+# from: GTK 3
+#: data/geany.glade:4859 data/geany.glade:9593 src/prefs.c:1707
+#: src/tagmanager/tm_parser.c:485 plugins/filebrowser.c:1163
+msgid "Files"
+msgstr "Skrár"
+
+# from: GTK 3
+#: data/geany.glade:5182 src/keybindings.c:323 src/prefs.c:1709
+msgid "Tools"
+msgstr "Verkfæri"
+
+# from: LibreOffice
+#: data/geany.glade:5403
+msgid "Date:"
+msgstr "Dagsetning: "
+
+# from: Xfce thunar
+#: data/geany.glade:5512 src/prefs.c:1711
+msgid "Templates"
+msgstr "Sniðmát"
+
+# from: GNOME Settings
+#: data/geany.glade:5593
+msgid "C_hange"
+msgstr "Breyta"
+
+# from: Xfce thunar
+#: data/geany.glade:5672
+msgid "Command:"
+msgstr "Skipun:"
+
+# from: GTK 3
+#: data/geany.glade:5934 src/prefs.c:1715
+msgid "Printing"
+msgstr "Prentun"
+
+# from: KDE Frameworks
+#: data/geany.glade:5969
+msgid "Font:"
+msgstr "Letur:"
+
+# from: KDE KIO
+#: data/geany.glade:6307 src/prefs.c:1719 src/vte.c:377
+msgid "Terminal"
+msgstr "Skjáhermir"
+
+# from: GTK 3
+#: data/geany.glade:6485
+msgid "_File"
+msgstr "Skrá"
+
+# from: KDE Frameworks
+#: data/geany.glade:6519 data/geany.glade:8090
+msgid "_Open..."
+msgstr "Opna…"
+
+# from: KDE Frameworks
+#: data/geany.glade:6541
+msgid "Recent _Files"
+msgstr "Nýlegar skrár"
+
+# from: KDE Frameworks
+#: data/geany.glade:6563
+msgid "Save _As..."
+msgstr "Vista sem…"
+
+# from: KDE KIO
+#: data/geany.glade:6585 src/callbacks.c:352 src/document.c:1603
+#: src/document.c:3580 src/sidebar.c:1322
+msgid "_Reload"
+msgstr "Endurhlaða"
+
+# from: GTK 3
+#: data/geany.glade:6642
+msgid "Page Set_up"
+msgstr "Uppsetning síðu"
+
+# from: KDE Frameworks
+#: data/geany.glade:6649
+msgid "_Print..."
+msgstr "Prenta…"
+
+# from: Xfce xfce4-panel
+#: data/geany.glade:6687 src/notebook.c:510
+msgid "C_lose All"
+msgstr "Loka öllu"
+
+# from: GTK 3
+#: data/geany.glade:7008
+msgid "_Increase Indent"
+msgstr "Auka inndrátt"
+
+# from: GTK 3
+#: data/geany.glade:7019
+msgid "_Decrease Indent"
+msgstr "Minnka inndrátt"
+
+# from: GTK 3
+#: data/geany.glade:7209
+msgid "Preference_s"
+msgstr "Kjörstillingar"
+
+# from: KDE Frameworks
+#: data/geany.glade:7245
+msgid "_Find..."
+msgstr "Finna…"
+
+# from: KDE Frameworks
+#: data/geany.glade:7258
+msgid "Find _Next"
+msgstr "Finna næsta"
+
+# from: KDE Frameworks
+#: data/geany.glade:7267
+msgid "Find _Previous"
+msgstr "Finna fyrra"
+
+# from: KDE Frameworks
+#: data/geany.glade:7291
+msgid "_Replace..."
+msgstr "Skipta út…"
+
+# from: KDE Frameworks
+#: data/geany.glade:7360
+msgid "_Go to Line..."
+msgstr "Fara í línu…"
+
+# from: KDE Frameworks
+#: data/geany.glade:7471
+msgid "_View"
+msgstr "Skoða"
+
+# from: GTK 3
+#: data/geany.glade:7561
+msgid "Full_screen"
+msgstr "Heilskjár"
+
+# from: KDE Frameworks
+#: data/geany.glade:7589
+msgid "Show _Toolbar"
+msgstr "Sýna tækjastiku"
+
+# from: GTK 3
+#: data/geany.glade:7649
+msgid "_Document"
+msgstr "Skjal"
+
+# from: KDE Dolphin
+#: data/geany.glade:7769
+msgid "_1"
+msgstr "1"
+
+# from: KDE Dolphin
+#: data/geany.glade:7778
+msgid "_2"
+msgstr "2"
+
+# from: KDE Dolphin
+#: data/geany.glade:7788
+msgid "_3"
+msgstr "3"
+
+# from: KDE Dolphin
+#: data/geany.glade:7798
+msgid "_4"
+msgstr "4"
+
+# from: KDE Dolphin
+#: data/geany.glade:7809
+msgid "_5"
+msgstr "5"
+
+# from: LibreOffice
+#: data/geany.glade:8060
+msgid "_Project"
+msgstr "Verkefni"
+
+# from: KDE Frameworks
+#: data/geany.glade:8068
+msgid "_New..."
+msgstr "Nýtt…"
+
+# from: GTK 3
+#: data/geany.glade:8109
+msgid "_Close"
+msgstr "Loka"
+
+# from: GTK 3
+#: data/geany.glade:8166
+msgid "_Tools"
+msgstr "Verkfæri"
+
+# from: KDE Dolphin
+#: data/geany.glade:8213
+msgid "_Word Count"
+msgstr "Orðafjöldi"
+
+# from: GTK 3
+#: data/geany.glade:8235 data/geany.glade:8242
+msgid "_Help"
+msgstr "Hjálp"
+
+# from: GNOME Settings
+#: data/geany.glade:8255
+msgid "Keyboard _Shortcuts"
+msgstr "Flýtilyklar"
+
+# from: GTK 3
+#: data/geany.glade:8279
+msgid "_Website"
+msgstr "Vefsvæði"
+
+# from: GTK 3
+#: data/geany.glade:8417 src/sidebar.c:115 src/tagmanager/tm_parser.c:1473
+msgid "Symbols"
+msgstr "Tákn"
+
+# from: KDE KIO
+#: data/geany.glade:8475
+msgid "Documents"
+msgstr "Skjöl"
+
+# from: GTK 3
+#: data/geany.glade:8534
+msgid "Status"
+msgstr "Staða"
+
+# from: GTK 3
+#: data/geany.glade:8752
+msgid "_Name:"
+msgstr "Nafn:"
+
+# from: Xfce thunar
+#: data/geany.glade:8768
+msgid "_Description:"
+msgstr "Lýsing:"
+
+# from: LibreOffice
+#: data/geany.glade:8940 src/keybindings.c:321
+msgid "Project"
+msgstr "Verkefni"
+
+# from: Xfce xfce4-settings
+#: data/geany.glade:9352
+msgid "Display:"
+msgstr "Skjár:"
+
+# from: GTK 3
+#: data/geany.glade:9393
+msgid "Custom"
+msgstr "Sérsniðið"
+
+# from: GTK 3
+#: data/geany.glade:9739
+msgid "Size:"
+msgstr "Stærð:"
+
+# from: KDE KIO
+#: data/geany.glade:9755
+msgid "Location:"
+msgstr "Staðsetning:"
+
+# from: KDE KIO
+#: data/geany.glade:9787
+msgid "Encoding:"
+msgstr "Kóðun:"
+
+# from: KDE KIO
+#: data/geany.glade:9803
+msgid "Modified:"
+msgstr "Breytt:"
+
+# from: KDE KIO
+#: data/geany.glade:9835
+msgid "Accessed:"
+msgstr "Notað:"
+
+# from: KDE KIO
+#: data/geany.glade:10020
+msgid "Execute:"
+msgstr "Keyra:"
+
+# from: KDE KIO
+#: data/geany.glade:10034
+msgid "Owner:"
+msgstr "Eigandi:"
+
+# from: KDE KIO
+#: data/geany.glade:10046
+msgid "Group:"
+msgstr "Hópur: "
+
+# from: LibreOffice
+#: src/about.c:286
+msgid "Info"
+msgstr "Upplýsingar"
+
+# from: Xfce libxfce4ui
+#: src/about.c:358
+msgid "Translators"
+msgstr "Þýðendur"
+
+# from: GTK 3
+#: src/about.c:435
+msgid "Credits"
+msgstr "Framlög"
+
+# from: GTK 3
+#: src/about.c:452
+msgid "License"
+msgstr "Notkunarleyfi"
+
+# from: GTK 3
+#: src/build.c:1784 src/tools.c:394 src/tagmanager/tm_parser.c:261
+msgid "Label"
+msgstr "Skýring"
+
+# from: GNOME Settings
+#: src/build.c:1785 src/tools.c:379 src/tagmanager/tm_parser.c:253
+msgid "Command"
+msgstr "Skipun"
+
+# from: GTK 3
+#: src/build.c:1787
+msgid "Reset"
+msgstr "Endurstilla"
+
+# from: GTK 3
+#: src/build.c:2404 src/build.c:2434 src/build.c:2636
+msgid "_Execute"
+msgstr "Keyra"
+
+# from: KDE Frameworks
+#: src/dialogs.c:254 src/filetypes.c:477 src/tagmanager/tm_parser.c:97
+#: src/tagmanager/tm_parser.c:129 src/tagmanager/tm_parser.c:167
+#: src/tagmanager/tm_parser.c:290 src/tagmanager/tm_parser.c:768
+#: src/tagmanager/tm_parser.c:891 src/tagmanager/tm_parser.c:1143
+#: src/tagmanager/tm_parser.c:1180
+msgid "Other"
+msgstr "Annað"
+
+# from: LibreOffice
+#: src/dialogs.c:340
+msgid "_More Options"
+msgstr "Fleiri valkostir"
+
+# from: KDE Dolphin
+#: src/dialogs.c:347
+msgid "Show _hidden files"
+msgstr "Sýna faldar skrár"
+
+# from: LibreOffice
+#: src/dialogs.c:411 src/dialogs.c:415
+msgid "Open File"
+msgstr "Opna skrá"
+
+# from: KDE Frameworks
+#: src/dialogs.c:419
+msgctxt "Open dialog action"
+msgid "_View"
+msgstr "Skoða"
+
+# from: Firefox
+#: src/dialogs.c:626 src/dialogs.c:630
+msgid "Save File"
+msgstr "Vista skrá"
+
+# from: GTK 3
+#: src/dialogs.c:639
+msgid "R_ename"
+msgstr "Endurnefna"
+
+# from: GTK 3
+#: src/dialogs.c:752
+msgid "Error"
+msgstr "Villa"
+
+# from: GTK 3
+#: src/dialogs.c:755 src/dialogs.c:819 src/dialogs.c:1342 src/search.c:1206
+#: plugins/saveactions.c:503
+msgid "Question"
+msgstr "Spurning"
+
+# from: GTK 3
+#: src/dialogs.c:758
+msgid "Warning"
+msgstr "Aðvörun"
+
+# from: GTK 3
+#: src/dialogs.c:761
+msgid "Information"
+msgstr "Upplýsingar"
+
+# from: GTK 3
+#: src/dialogs.c:1223 src/dialogs.c:1224 src/dialogs.c:1225 src/dialogs.c:1231
+#: src/dialogs.c:1232 src/dialogs.c:1233 src/symbols.c:2044 src/symbols.c:2060
+#: src/ui_utils.c:288
+msgid "unknown"
+msgstr "óþekkt"
+
+# from: Firefox
+#: src/document.c:1188
+msgid "Tabs"
+msgstr "Flipar"
+
+# from: KDE Frameworks
+#: src/document.c:2000 src/document.c:3581
+msgid "_Overwrite"
+msgstr "Skrifa yfir"
+
+# from: GTK 3
+#: src/encodings.c:84 src/encodings.c:85
+msgid "Greek"
+msgstr "Gríska"
+
+# from: LibreOffice
+#: src/encodings.c:88 src/encodings.c:89 src/encodings.c:90 src/encodings.c:91
+msgid "Western"
+msgstr "Vestrænt"
+
+# from: GTK 3
+#: src/encodings.c:99 src/encodings.c:100 src/encodings.c:102
+#: src/encodings.c:103 src/encodings.c:104
+msgid "Cyrillic"
+msgstr "Kýrílískt"
+
+# from: Debian Installer
+#: src/encodings.c:107
+msgid "Romanian"
+msgstr "Rúmenskt"
+
+# from: GTK 3
+#: src/encodings.c:109 src/encodings.c:110 src/encodings.c:111
+msgid "Arabic"
+msgstr "Arabísk skrift"
+
+# from: GTK 3
+#: src/encodings.c:112 src/encodings.c:114 src/encodings.c:115
+msgid "Hebrew"
+msgstr "Hebresk skrift"
+
+# from: GTK 3
+#: src/encodings.c:118
+msgid "Armenian"
+msgstr "Armensk skrift"
+
+# from: GTK 3
+#: src/encodings.c:119
+msgid "Georgian"
+msgstr "Georgísk skrift"
+
+# from: GTK 3
+#: src/encodings.c:120
+msgid "Thai"
+msgstr "Tælensk skrift"
+
+# from: LibreOffice
+#: src/encodings.c:121 src/encodings.c:122 src/encodings.c:123
+msgid "Turkish"
+msgstr "Tyrkneska"
+
+# from: LibreOffice
+#: src/encodings.c:124 src/encodings.c:125 src/encodings.c:126
+msgid "Vietnamese"
+msgstr "Víetnamska"
+
+# from: LibreOffice
+#: src/encodings.c:128 src/encodings.c:129 src/encodings.c:130
+#: src/encodings.c:131 src/encodings.c:132 src/encodings.c:133
+#: src/encodings.c:134 src/encodings.c:135 src/encodings.c:571
+msgid "Unicode"
+msgstr "Unicode"
+
+# from: LibreOffice
+#: src/encodings.c:145 src/encodings.c:146 src/encodings.c:147
+#: src/encodings.c:148
+msgid "Japanese"
+msgstr "Japanska"
+
+# from: Debian Installer
+#: src/encodings.c:149 src/encodings.c:150 src/encodings.c:151
+#: src/encodings.c:152
+msgid "Korean"
+msgstr "Kóreskt"
+
+# from: LibreOffice
+#: src/encodings.c:454
+msgid "_Unicode"
+msgstr "Unicode"
+
+# from: GNOME Settings
+#: src/filetypes.c:1281 src/project.c:372
+msgid "All files"
+msgstr "Allar skrár"
+
+# from: GTK 3
+#: src/highlighting.c:1323
+msgid "Default"
+msgstr "Sjálfgefið"
+
+# from: GTK 3
+#: src/keybindings.c:310 src/tagmanager/tm_parser.c:906
+msgid "File"
+msgstr "Skrá"
+
+# from: Firefox
+#: src/keybindings.c:312
+msgid "Clipboard"
+msgstr "Klippispjald"
+
+# from: GTK 3
+#: src/keybindings.c:313
+msgid "Select"
+msgstr "Velja"
+
+# from: LibreOffice
+#: src/keybindings.c:314
+msgid "Format"
+msgstr "Sníða"
+
+# from: GTK 3
+#: src/keybindings.c:315
+msgid "Insert"
+msgstr "Setja inn"
+
+# from: KDE Frameworks
+#: src/keybindings.c:316
+msgid "Settings"
+msgstr "Stillingar"
+
+# from: GTK 3
+#: src/keybindings.c:317
+msgid "Search"
+msgstr "Leita"
+
+# from: KDE Frameworks
+#: src/keybindings.c:319
+msgid "View"
+msgstr "Skoða"
+
+# from: GTK 3
+#: src/keybindings.c:320 src/tagmanager/tm_parser.c:943
+msgid "Document"
+msgstr "Skjal"
+
+# from: GTK 3
+#: src/keybindings.c:324 src/keybindings.c:722
+msgid "Help"
+msgstr "Hjálp"
+
+# from: Xfce xfwm4
+#: src/keybindings.c:325
+msgid "Focus"
+msgstr "Virkni"
+
+# from: GTK 3
+#: src/keybindings.c:335 src/keybindings.c:369
+msgid "New"
+msgstr "Nýtt"
+
+# from: GTK 3
+#: src/keybindings.c:337 src/keybindings.c:373
+msgid "Open"
+msgstr "Opna"
+
+# from: GTK 3
+#: src/keybindings.c:342
+msgid "Save"
+msgstr "Vista"
+
+# from: LibreOffice
+#: src/keybindings.c:344 src/toolbar.c:58
+msgid "Save as"
+msgstr "Vista sem"
+
+# from: GTK 3
+#: src/keybindings.c:349 src/tagmanager/tm_parser.c:190
+#: src/tagmanager/tm_parser.c:541 src/tagmanager/tm_parser.c:661
+#: src/tagmanager/tm_parser.c:765
+msgid "Properties"
+msgstr "Eiginleikar"
+
+# from: GTK 3
+#: src/keybindings.c:351
+msgid "Print"
+msgstr "Prenta"
+
+# from: GTK 3
+#: src/keybindings.c:353 src/keybindings.c:378
+msgid "Close"
+msgstr "Loka"
+
+# from: GTK 3
+#: src/keybindings.c:364
+msgid "Quit"
+msgstr "Hætta"
+
+# from: GTK 3
+#: src/keybindings.c:383
+msgid "Undo"
+msgstr "Afturkalla"
+
+# from: GTK 3
+#: src/keybindings.c:385
+msgid "Redo"
+msgstr "Endurtaka"
+
+# from: GTK 3
+#: src/keybindings.c:431
+msgid "Cut"
+msgstr "Klippa"
+
+# from: GTK 3
+#: src/keybindings.c:433
+msgid "Copy"
+msgstr "Afrita"
+
+# from: GTK 3
+#: src/keybindings.c:435
+msgid "Paste"
+msgstr "Líma"
+
+# from: GTK 3
+#: src/keybindings.c:446
+msgid "Select All"
+msgstr "Velja Allt"
+
+# from: GTK 3
+#: src/keybindings.c:535 src/search.c:471
+msgid "Find"
+msgstr "Finna"
+
+# from: KDE Frameworks
+#: src/keybindings.c:537
+msgid "Find Next"
+msgstr "Finna næsta"
+
+# from: KDE Frameworks
+#: src/keybindings.c:539
+msgid "Find Previous"
+msgstr "Finna fyrra"
+
+# from: GTK 3
+#: src/keybindings.c:546 src/search.c:639
+msgid "Replace"
+msgstr "Skipta út"
+
+# from: GTK 3
+#: src/keybindings.c:608
+msgid "Fullscreen"
+msgstr "Heilskjár"
+
+# from: GTK 3
+#: src/keybindings.c:615
+msgid "Zoom In"
+msgstr "Renna að"
+
+# from: GTK 3
+#: src/keybindings.c:617
+msgid "Zoom Out"
+msgstr "Renna frá"
+
+# from: LibreOffice
+#: src/keybindings.c:710
+msgid "Run"
+msgstr "Keyra"
+
+# from: GNOME Settings
+#: src/keybindings.c:1000
+msgid "Keyboard Shortcuts"
+msgstr "Flýtilyklar"
+
+# from: GNOME Shell
+#: src/libmain.c:128 src/libmain.c:142
+msgid "FILE"
+msgstr "SKRÁ"
+
+# from: GTK 3
+#: src/log.c:187
+msgid "Cl_ear"
+msgstr "Hreinsa"
+
+# from: GTK 3
+#: src/msgwindow.c:658
+msgid "C_opy"
+msgstr "Afrita"
+
+# from: GTK 3
+#: src/notebook.c:479
+msgid "Open in New _Window"
+msgstr "Opna í nýjum glugga"
+
+# from: GNOME Settings
+#: src/plugins.c:1729
+msgid "Active"
+msgstr "Virkt"
+
+# from: Firefox
+#: src/plugins.c:1854
+msgid "Plugins"
+msgstr "Tengiforrit"
+
+# from: GTK 3
+#: src/prefs.c:290
+msgid "Action"
+msgstr "Aðgerð"
+
+# from: KDE Frameworks
+#: src/prefs.c:295
+msgid "Shortcut"
+msgstr "Flýtilykill"
+
+# from: GNOME Shell
+#: src/prefs.c:1582
+msgid "_Allow"
+msgstr "Leyfa"
+
+# from: GTK 3
+#: src/project.c:181
+msgid "C_reate"
+msgstr "Búa til"
+
+# from: GTK 3
+#: src/project.c:192 plugins/classbuilder.c:465 plugins/classbuilder.c:475
+msgid "Name:"
+msgstr "Nafn:"
+
+# from: GTK 3
+#: src/project.c:799 src/search.c:656
+msgid "_Replace"
+msgstr "Skipta út"
+
+# from: LibreOffice
+#: src/search.c:347
+msgid "Search _backwards"
+msgstr "Leita afturábak"
+
+# from: GTK 3
+#: src/search.c:484
+msgid "_Previous"
+msgstr "Fyrra"
+
+# from: GTK 3
+#: src/search.c:490
+msgid "_Next"
+msgstr "Næsta"
+
+# from: LibreOffice
+#: src/search.c:495 src/search.c:669 src/search.c:914
+msgid "_Search for:"
+msgstr "Leita að:"
+
+# from: LibreOffice
+#: src/search.c:523
+msgid "_Find All"
+msgstr "Finna allt"
+
+# from: LibreOffice
+#: src/search.c:539
+msgid "_Mark"
+msgstr "Merki"
+
+# from: LibreOffice
+#: src/search.c:672
+msgid "Replace wit_h:"
+msgstr "Skipta út með:"
+
+# from: KDE KIO
+#: src/search.c:721
+msgid "Re_place All"
+msgstr "Skipta út öllu"
+
+# from: KDE KIO
+#: src/search.c:977
+msgid "E_ncoding:"
+msgstr "Kóðun:"
+
+# from: KDE Dolphin
+#: src/search.c:1818
+msgid "Searching..."
+msgstr "Leita…"
+
+# from: GLib
+#. Translators: this is from glib
+#: src/spawn.c:128
+msgid "Text was empty (or contained only whitespace)"
+msgstr "Textinn var tómur (eða innihélt eingöngu orðabil)"
+
+# from: GTK 3
+#: src/stash.c:1230
+msgid "Value"
+msgstr "Gildi"
+
+# from: KDE KIO
+#: src/symbols.c:2232
+msgid "Sort by _Name"
+msgstr "Raða eftir nafni"
+
+# from: KDE Frameworks
+#: src/toolbar.c:82
+msgid "Print document"
+msgstr "Prenta skjalið"
+
+# from: Xfce xfce4-panel
+#: src/toolbar.c:584
+msgid "Separator"
+msgstr "Aðgreinir"
+
+# from: GTK 3
+#: src/tools.c:376
+msgid "ID"
+msgstr "Auðkenni (ID)"
+
+# from: KDE Dolphin
+#: src/tools.c:693
+msgid "Word Count"
+msgstr "Orðafjöldi"
+
+# from: LibreOffice
+#: src/tools.c:716
+msgid "Range:"
+msgstr "Svið:"
+
+# from: Xfce xfce4-panel
+#: src/ui_utils.c:2217
+msgid "Close All"
+msgstr "Loka öllu"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:87 src/tagmanager/tm_parser.c:182
+#: src/tagmanager/tm_parser.c:422 src/tagmanager/tm_parser.c:591
+#: src/tagmanager/tm_parser.c:654 src/tagmanager/tm_parser.c:1101
+#: src/tagmanager/tm_parser.c:1136
+msgid "Namespaces"
+msgstr "Nafnasvið"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:89 src/tagmanager/tm_parser.c:124
+#: src/tagmanager/tm_parser.c:183 src/tagmanager/tm_parser.c:469
+#: src/tagmanager/tm_parser.c:609 src/tagmanager/tm_parser.c:655
+#: src/tagmanager/tm_parser.c:708 src/tagmanager/tm_parser.c:762
+#: src/tagmanager/tm_parser.c:846 src/tagmanager/tm_parser.c:1009
+#: src/tagmanager/tm_parser.c:1138
+msgid "Interfaces"
+msgstr "Viðmót"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:90 src/tagmanager/tm_parser.c:148
+#: src/tagmanager/tm_parser.c:164 src/tagmanager/tm_parser.c:185
+#: src/tagmanager/tm_parser.c:230 src/tagmanager/tm_parser.c:345
+#: src/tagmanager/tm_parser.c:380 src/tagmanager/tm_parser.c:448
+#: src/tagmanager/tm_parser.c:470 src/tagmanager/tm_parser.c:523
+#: src/tagmanager/tm_parser.c:540 src/tagmanager/tm_parser.c:557
+#: src/tagmanager/tm_parser.c:592 src/tagmanager/tm_parser.c:657
+#: src/tagmanager/tm_parser.c:724 src/tagmanager/tm_parser.c:764
+#: src/tagmanager/tm_parser.c:784 src/tagmanager/tm_parser.c:890
+#: src/tagmanager/tm_parser.c:983 src/tagmanager/tm_parser.c:1008
+#: src/tagmanager/tm_parser.c:1043 src/tagmanager/tm_parser.c:1063
+#: src/tagmanager/tm_parser.c:1102 src/tagmanager/tm_parser.c:1113
+#: src/tagmanager/tm_parser.c:1139 src/tagmanager/tm_parser.c:1176
+#: src/tagmanager/tm_parser.c:1200 src/tagmanager/tm_parser.c:1242
+#: src/tagmanager/tm_parser.c:1303
+msgid "Functions"
+msgstr "Föll"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:94 src/tagmanager/tm_parser.c:140
+#: src/tagmanager/tm_parser.c:302 src/tagmanager/tm_parser.c:383
+#: src/tagmanager/tm_parser.c:840 src/tagmanager/tm_parser.c:986
+#: src/tagmanager/tm_parser.c:1065 src/tagmanager/tm_parser.c:1114
+msgid "Macros"
+msgstr "Fjölvar"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:126 src/tagmanager/tm_parser.c:229
+#: src/tagmanager/tm_parser.c:413 src/tagmanager/tm_parser.c:424
+#: src/tagmanager/tm_parser.c:611 src/tagmanager/tm_parser.c:987
+#: src/tagmanager/tm_parser.c:1091 src/tagmanager/tm_parser.c:1221
+msgid "Methods"
+msgstr "Aðferðir"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:254
+msgid "Environment"
+msgstr "Umhverfi"
+
+# from: GNOME Settings
+#: src/tagmanager/tm_parser.c:257 src/tagmanager/tm_parser.c:364
+#: src/tagmanager/tm_parser.c:631
+msgid "Section"
+msgstr "Hluti"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:313
+msgid "Keys"
+msgstr "Lyklar"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:348
+msgid "Tables"
+msgstr "Töflur"
+
+# from: Firefox
+#: src/tagmanager/tm_parser.c:350
+msgid "Views"
+msgstr "Sýn"
+
+# from: KDE Dolphin
+#: src/tagmanager/tm_parser.c:628
+msgid "Title"
+msgstr "Titill"
+
+# from: KDE Frameworks
+#: src/tagmanager/tm_parser.c:712
+msgid "Components"
+msgstr "Einingar"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:837
+msgid "Instances"
+msgstr "Tilvik"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:843
+msgid "Signals"
+msgstr "Merki"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:905
+msgid "Program"
+msgstr "Forrit"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:909
+msgid "Paragraph"
+msgstr "Málsgrein"
+
+# from: KDE KIO
+#: src/tagmanager/tm_parser.c:910
+msgid "Group"
+msgstr "Hópur"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:911 src/tagmanager/tm_parser.c:1320
+msgid "Data"
+msgstr "Gögn"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:912
+msgid "Copies"
+msgstr "Eintök"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:960
+msgid "Steps"
+msgstr "Þrep"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:1064
+msgid "Fields"
+msgstr "Gagnasvið"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:1319
+msgid "Resources"
+msgstr "Tilföng"
+
+# from: KDE KIO
+#: plugins/classbuilder.c:471 plugins/classbuilder.c:473
+msgid "Class"
+msgstr "Flokkur"
+
+# from: KDE Frameworks
+#: plugins/classbuilder.c:507
+msgid "Global"
+msgstr "Altækt"
+
+# from: KDE KIO
+#: plugins/classbuilder.c:533
+msgid "Options"
+msgstr "Valkostir"
+
+# from: LibreOffice
+#: plugins/htmlchars.c:294
+msgid "Punctuation characters"
+msgstr "Greinarmerki"
+
+# from: LibreOffice
+#: plugins/htmlchars.c:486
+msgid "Special Characters"
+msgstr "Sértákn"
+
+# from: GTK 3
+#: plugins/htmlchars.c:488
+msgid "_Insert"
+msgstr "Setja inn"
+
+# from: LibreOffice
+#: plugins/htmlchars.c:511
+msgid "Character"
+msgstr "Stafur"
+
+# from: LibreOffice
+#: plugins/export.c:36
+msgid "Export"
+msgstr "Flytja út"
+
+# from: LibreOffice
+#: plugins/export.c:746
+msgid "_Export"
+msgstr "Flytja út"
+
+# from: GTK 3
+#: plugins/filebrowser.c:684
+msgid "Show _Hidden Files"
+msgstr "Sýna faldar skrár"
+
+# from: GTK 3
+#: plugins/filebrowser.c:914
+msgid "Up"
+msgstr "Upp"
+
+# from: GTK 3
+#: plugins/filebrowser.c:919
+msgid "Refresh"
+msgstr "Endurlesa"
+
+# from: GTK 3
+#: plugins/filebrowser.c:924
+msgid "Home"
+msgstr "Heimasvæði"
+
+# from: KDE Frameworks
+#: plugins/filebrowser.c:943
+msgid "Filter:"
+msgstr "Sía:"
+
+# from: KDE Dolphin
+#: plugins/filebrowser.c:1279
+msgid "Show hidden files"
+msgstr "Sýna faldar skrár"
+
+# from: GNOME Settings
+#: plugins/saveactions.c:1351 plugins/saveactions.c:1411
+msgid "_Enable"
+msgstr "Virkja"

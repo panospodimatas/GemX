@@ -1,0 +1,187 @@
+# geany in uk: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk\n"
+
+# from: Gnumeric
+#: data/geany.glade:7769
+msgid "_1"
+msgstr "1"
+
+# from: Gnumeric
+#: data/geany.glade:7778
+msgid "_2"
+msgstr "2"
+
+# from: Gnumeric
+#: data/geany.glade:7788
+msgid "_3"
+msgstr "3"
+
+# from: Gnumeric
+#: data/geany.glade:7798
+msgid "_4"
+msgstr "4"
+
+# from: KDE Dolphin
+#: data/geany.glade:7809
+msgid "_5"
+msgstr "5"
+
+# from: Gnumeric
+#: data/geany.glade:7819
+msgid "_6"
+msgstr "6"
+
+# from: Gnumeric
+#: data/geany.glade:7839
+msgid "_8"
+msgstr "8"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:87 src/tagmanager/tm_parser.c:182
+#: src/tagmanager/tm_parser.c:422 src/tagmanager/tm_parser.c:591
+#: src/tagmanager/tm_parser.c:654 src/tagmanager/tm_parser.c:1101
+#: src/tagmanager/tm_parser.c:1136
+msgid "Namespaces"
+msgstr "Простори назв"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:89 src/tagmanager/tm_parser.c:124
+#: src/tagmanager/tm_parser.c:183 src/tagmanager/tm_parser.c:469
+#: src/tagmanager/tm_parser.c:609 src/tagmanager/tm_parser.c:655
+#: src/tagmanager/tm_parser.c:708 src/tagmanager/tm_parser.c:762
+#: src/tagmanager/tm_parser.c:846 src/tagmanager/tm_parser.c:1009
+#: src/tagmanager/tm_parser.c:1138
+msgid "Interfaces"
+msgstr "Інтерфейси"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:94 src/tagmanager/tm_parser.c:140
+#: src/tagmanager/tm_parser.c:302 src/tagmanager/tm_parser.c:383
+#: src/tagmanager/tm_parser.c:840 src/tagmanager/tm_parser.c:986
+#: src/tagmanager/tm_parser.c:1065 src/tagmanager/tm_parser.c:1114
+msgid "Macros"
+msgstr "Макроси"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:126 src/tagmanager/tm_parser.c:229
+#: src/tagmanager/tm_parser.c:413 src/tagmanager/tm_parser.c:424
+#: src/tagmanager/tm_parser.c:611 src/tagmanager/tm_parser.c:987
+#: src/tagmanager/tm_parser.c:1091 src/tagmanager/tm_parser.c:1221
+msgid "Methods"
+msgstr "Методи"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:165 src/tagmanager/tm_parser.c:301
+#: src/tagmanager/tm_parser.c:596 src/tagmanager/tm_parser.c:1188
+msgid "Labels"
+msgstr "Вказувати назви шрифтів"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:254
+msgid "Environment"
+msgstr "Середовище"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:288
+msgid "Strings"
+msgstr "Рядки"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:313
+msgid "Keys"
+msgstr "Клавіші"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:348
+msgid "Tables"
+msgstr "Таблиці"
+
+# from: Firefox
+#: src/tagmanager/tm_parser.c:350
+msgid "Views"
+msgstr "Вигляд"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:384 src/tagmanager/tm_parser.c:467
+#: src/tagmanager/tm_parser.c:554 src/tagmanager/tm_parser.c:706
+msgid "Module"
+msgstr "Модуль"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:628
+msgid "Title"
+msgstr "Заголовок"
+
+# from: KDE Frameworks
+#: src/tagmanager/tm_parser.c:712
+msgid "Components"
+msgstr "Компоненти"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:837
+msgid "Instances"
+msgstr "Примірники"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:843
+msgid "Signals"
+msgstr "Сигнали"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:905
+msgid "Program"
+msgstr "Програма"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:909
+msgid "Paragraph"
+msgstr "Абзац"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:910
+msgid "Group"
+msgstr "Згрупувати"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:911 src/tagmanager/tm_parser.c:1320
+msgid "Data"
+msgstr "Дата"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:912
+msgid "Copies"
+msgstr "Копії"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:960
+msgid "Steps"
+msgstr "Кроки"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:1064
+msgid "Fields"
+msgstr "Поля"
+
+# from: Thunderbird
+#: src/tagmanager/tm_parser.c:1177
+msgid "Tasks"
+msgstr "Завдання"
+
+# from: GTK 3
+#: src/tagmanager/tm_parser.c:1319
+msgid "Resources"
+msgstr "Ресурси"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:1322
+msgid "Variable"
+msgstr "Змінна"
+
+# from: GNOME Settings
+#: src/tagmanager/tm_parser.c:1324
+msgid "Outputs"
+msgstr "Виведення"

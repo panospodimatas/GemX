@@ -131,7 +131,7 @@ def foreign_locale(rel):
 
 
 def l10n_fill(st, name, dest):
-    """Gnumeric's, Claws Mail's and AbiWord's translations filled from the free desktops' translators
+    """Gnumeric's, Claws Mail's, Geany's and AbiWord's translations filled from the free desktops' translators
     (tools/l10nfill.py, recipes/l10n; the user, 2026-11-22): each language GemX speaks with additions gets its
     catalogue merged -- the package's own entries and the additions -- over the package's"""
     import l10nfill
@@ -164,7 +164,7 @@ def add_package(st, name):
             rel = slot_path(os.path.relpath(p, dest))
             if rel and not foreign_locale(rel):
                 st.put_file(p, rel, name)
-    if name in ('gnumeric', 'abiword', 'claws'):
+    if name in ('gnumeric', 'abiword', 'claws', 'geany'):
         l10n_fill(st, name, dest)
     for line in json.load(open(meta))['links']:
         _, path, target = line.split(' ', 2)
@@ -407,6 +407,11 @@ def add_gemx_netsurf(st):
         for f in files:
             st.put_file(os.path.join(root, f), 'System/share/netsurf/' + ('' if rel == '.' else rel + '/') + f,
                         'gemx-netsurf')
+    import l10nfill                         # its Messages in every language GemX speaks: the free desktops' words
+    for ll in l10nfill.langs():             # where NetSurf has none (tools/l10nfill.py; the user, 2026-11-22)
+        m = l10nfill.netsurf_messages(ll, os.path.join(PKG, '..', 'l10nfill'))
+        if m:
+            st.put_file(m, 'System/share/netsurf/%s/Messages' % ll, 'gemx-netsurf')
 
 
 def add_gemx_tvision(st):

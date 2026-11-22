@@ -1,0 +1,1238 @@
+# geany in ga: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ga\n"
+
+# from: LibreOffice
+#: data/geany.glade:147
+msgid "_Hide Toolbar"
+msgstr "Folaigh an Barra Uirlisí"
+
+# from: GTK 3
+#: data/geany.glade:305 data/geany.glade:6720
+msgid "_Edit"
+msgstr "Cuir in eagar"
+
+# from: Gnumeric
+#: data/geany.glade:313 data/geany.glade:6935
+msgid "_Format"
+msgstr "Formáid"
+
+# from: GTK 3
+#: data/geany.glade:319
+msgid "I_nsert"
+msgstr "Insert"
+
+# from: KDE KIO
+#: data/geany.glade:357 data/geany.glade:7373
+msgid "_More"
+msgstr "Tuilleadh"
+
+# from: GTK 3
+#: data/geany.glade:470 data/geany.glade:7237
+msgid "_Search"
+msgstr "Cuardaigh"
+
+# from: GTK 3
+#: data/geany.glade:727 src/filetypes.c:144 src/filetypes.c:1560
+msgid "None"
+msgstr "Neamhní"
+
+# from: LibreOffice
+#: data/geany.glade:730
+msgid "Basic"
+msgstr "Bunúsach"
+
+# from: GTK 3
+#: data/geany.glade:747 data/geany.glade:1701 data/geany.glade:2109
+msgid "Left"
+msgstr "Left"
+
+# from: GTK 3
+#: data/geany.glade:750 data/geany.glade:1717 data/geany.glade:1802
+#: data/geany.glade:2126
+msgid "Right"
+msgstr "Right"
+
+# from: GTK 3
+#: data/geany.glade:753
+msgid "Top"
+msgstr "Barr:"
+
+# from: GTK 3
+#: data/geany.glade:756 data/geany.glade:1787
+msgid "Bottom"
+msgstr "Bun:"
+
+# from: GTK 3
+#: data/geany.glade:762 src/keybindings.c:527
+msgid "Preferences"
+msgstr "Sainroghanna"
+
+# from: KDE KIO
+#: data/geany.glade:1224
+msgid "Startup"
+msgstr "Tosaithe"
+
+# from: GTK 3
+#: data/geany.glade:1506
+msgid "Miscellaneous"
+msgstr "Socruithe Éagsúla"
+
+# from: Gnumeric
+#: data/geany.glade:1519 src/prefs.c:1699
+msgid "General"
+msgstr "Ginearálta"
+
+# from: GTK 3
+#: data/geany.glade:1607 src/stash.c:1223
+msgid "Name"
+msgstr "Ainm"
+
+# from: LibreOffice
+#: data/geany.glade:1622
+msgid "Appearance"
+msgstr "Dealramh"
+
+# from: LibreOffice
+#: data/geany.glade:1691 data/geany.glade:1777
+msgid "Position:"
+msgstr "Ionad:"
+
+# from: KDE Dolphin
+#: data/geany.glade:2023 data/geany.glade:2819 src/prefs.c:1701
+msgid "Interface"
+msgstr "Comhéadan"
+
+# from: LibreOffice
+#: data/geany.glade:2633
+msgid "_Text only"
+msgstr "Téacs amháin"
+
+# from: LibreOffice
+#: data/geany.glade:2803 src/prefs.c:1703
+msgid "Toolbar"
+msgstr "Barra Uirlisí"
+
+# from: GTK 3
+#: data/geany.glade:3078 data/geany.glade:9377 plugins/saveactions.c:1484
+msgid "Disabled"
+msgstr "Díchumasaithe"
+
+# from: LibreOffice
+#: data/geany.glade:3112
+msgid "Always"
+msgstr "I gCónaí"
+
+# from: GTK 3
+#: data/geany.glade:3231 data/geany.glade:8987
+msgid "_Width:"
+msgstr "Leithead:"
+
+# from: LibreOffice
+#: data/geany.glade:3357 data/geany.glade:7711 data/geany.glade:9117
+msgid "_Tabs"
+msgstr "Táib"
+
+# from: Gnumeric
+#: data/geany.glade:3398 data/geany.glade:4167 data/geany.glade:9139
+#: data/geany.glade:9714
+msgid "Type:"
+msgstr "Cineál:"
+
+# from: GTK 3
+#: data/geany.glade:4137 data/geany.glade:9364
+msgid "Column:"
+msgstr "Colún:"
+
+# from: Gnumeric
+#: data/geany.glade:4152
+msgid "Color:"
+msgstr "Dath:"
+
+# from: Gnumeric
+#: data/geany.glade:4223
+msgid "Line"
+msgstr "Líne"
+
+# from: GNOME Settings
+#: data/geany.glade:4239
+msgid "Background"
+msgstr "Cúlra"
+
+# from: GNOME Settings
+#: data/geany.glade:4266
+msgid "Enabled"
+msgstr "Cumasaithe"
+
+# from: GTK 3
+#: data/geany.glade:4370
+msgid "Display"
+msgstr "Display"
+
+# from: LibreOffice
+#: data/geany.glade:4386 data/geany.glade:9477 src/keybindings.c:311
+#: src/prefs.c:1705
+msgid "Editor"
+msgstr "Eagarthóir"
+
+# from: Gnumeric
+#: data/geany.glade:4859 data/geany.glade:9593 src/prefs.c:1707
+#: src/tagmanager/tm_parser.c:485 plugins/filebrowser.c:1163
+msgid "Files"
+msgstr "Comhaid"
+
+# from: Gnumeric
+#: data/geany.glade:5182 src/keybindings.c:323 src/prefs.c:1709
+msgid "Tools"
+msgstr "Uirlisí"
+
+# from: LibreOffice
+#: data/geany.glade:5403
+msgid "Date:"
+msgstr "Dáta: "
+
+# from: LibreOffice
+#: data/geany.glade:5512 src/prefs.c:1711
+msgid "Templates"
+msgstr "Teimpléid"
+
+# from: GNOME Settings
+#: data/geany.glade:5593
+msgid "C_hange"
+msgstr "Athraigh"
+
+# from: GNOME Settings
+#: data/geany.glade:5672
+msgid "Command:"
+msgstr "Ordú:"
+
+# from: GTK 3
+#: data/geany.glade:5934 src/prefs.c:1715
+msgid "Printing"
+msgstr "Á Phriontáil"
+
+# from: Gnumeric
+#: data/geany.glade:5969
+msgid "Font:"
+msgstr "Cló:"
+
+# from: KDE KIO
+#: data/geany.glade:6307 src/prefs.c:1719 src/vte.c:377
+msgid "Terminal"
+msgstr "Teirminéal"
+
+# from: GTK 3
+#: data/geany.glade:6485
+msgid "_File"
+msgstr "Comhad"
+
+# from: KDE Frameworks
+#: data/geany.glade:6519 data/geany.glade:8090
+msgid "_Open..."
+msgstr "Oscail..."
+
+# from: KDE KIO
+#: data/geany.glade:6541
+msgid "Recent _Files"
+msgstr "Comhaid Le Déanaí"
+
+# from: KDE Frameworks
+#: data/geany.glade:6563
+msgid "Save _As..."
+msgstr "Sábháil Mar..."
+
+# from: KDE KIO
+#: data/geany.glade:6585 src/callbacks.c:352 src/document.c:1603
+#: src/document.c:3580 src/sidebar.c:1322
+msgid "_Reload"
+msgstr "Athluchtaigh"
+
+# from: GTK 3
+#: data/geany.glade:6642
+msgid "Page Set_up"
+msgstr "Socrú Leathanaigh"
+
+# from: LibreOffice
+#: data/geany.glade:6649
+msgid "_Print..."
+msgstr "Priontáil..."
+
+# from: GTK 3
+#: data/geany.glade:7008
+msgid "_Increase Indent"
+msgstr "Méadaigh Eang"
+
+# from: GTK 3
+#: data/geany.glade:7019
+msgid "_Decrease Indent"
+msgstr "Laghdaigh Eang"
+
+# from: GTK 3
+#: data/geany.glade:7209
+msgid "Preference_s"
+msgstr "Sainroghanna"
+
+# from: KDE Frameworks
+#: data/geany.glade:7245
+msgid "_Find..."
+msgstr "Aimsigh..."
+
+# from: KDE Frameworks
+#: data/geany.glade:7258
+msgid "Find _Next"
+msgstr "An Chéad Cheann Eile"
+
+# from: KDE Frameworks
+#: data/geany.glade:7267
+msgid "Find _Previous"
+msgstr "Roimhe Seo"
+
+# from: Gnumeric
+#: data/geany.glade:7471
+msgid "_View"
+msgstr "Amharc"
+
+# from: GTK 3
+#: data/geany.glade:7561
+msgid "Full_screen"
+msgstr "Lánscáileán"
+
+# from: KDE Frameworks
+#: data/geany.glade:7589
+msgid "Show _Toolbar"
+msgstr "Taispeáin an Barra Uirlisí"
+
+# from: KDE Dolphin
+#: data/geany.glade:7649
+msgid "_Document"
+msgstr "Cáipéis"
+
+# from: Gnumeric
+#: data/geany.glade:7769
+msgid "_1"
+msgstr "1"
+
+# from: Gnumeric
+#: data/geany.glade:7778
+msgid "_2"
+msgstr "2"
+
+# from: Gnumeric
+#: data/geany.glade:7788
+msgid "_3"
+msgstr "3"
+
+# from: Gnumeric
+#: data/geany.glade:7798
+msgid "_4"
+msgstr "4"
+
+# from: KDE Dolphin
+#: data/geany.glade:7809
+msgid "_5"
+msgstr "5"
+
+# from: Gnumeric
+#: data/geany.glade:7819
+msgid "_6"
+msgstr "6"
+
+# from: Gnumeric
+#: data/geany.glade:7839
+msgid "_8"
+msgstr "8"
+
+# from: LibreOffice
+#: data/geany.glade:8060
+msgid "_Project"
+msgstr "Tionscadal"
+
+# from: KDE Frameworks
+#: data/geany.glade:8068
+msgid "_New..."
+msgstr "Nua..."
+
+# from: GTK 3
+#: data/geany.glade:8109
+msgid "_Close"
+msgstr "Dún"
+
+# from: Gnumeric
+#: data/geany.glade:8166
+msgid "_Tools"
+msgstr "Uirlisí"
+
+# from: KDE Dolphin
+#: data/geany.glade:8213
+msgid "_Word Count"
+msgstr "Líon na bhFocal"
+
+# from: GTK 3
+#: data/geany.glade:8235 data/geany.glade:8242
+msgid "_Help"
+msgstr "Cabhair"
+
+# from: GNOME Settings
+#: data/geany.glade:8255
+msgid "Keyboard _Shortcuts"
+msgstr "Aicearraí Méarchláir"
+
+# from: GTK 3
+#: data/geany.glade:8279
+msgid "_Website"
+msgstr "Suíomh Gréasáin"
+
+# from: LibreOffice
+#: data/geany.glade:8417 src/sidebar.c:115 src/tagmanager/tm_parser.c:1473
+msgid "Symbols"
+msgstr "Siombailí"
+
+# from: KDE KIO
+#: data/geany.glade:8475
+msgid "Documents"
+msgstr "Doiciméid"
+
+# from: LibreOffice
+#: data/geany.glade:8534
+msgid "Status"
+msgstr "Stádas"
+
+# from: GTK 3
+#: data/geany.glade:8752
+msgid "_Name:"
+msgstr "Ainm:"
+
+# from: LibreOffice
+#: data/geany.glade:8768
+msgid "_Description:"
+msgstr "Cur Síos:"
+
+# from: LibreOffice
+#: data/geany.glade:8940 src/keybindings.c:321
+msgid "Project"
+msgstr "Tionscadal"
+
+# from: GTK 3
+#: data/geany.glade:9393
+msgid "Custom"
+msgstr "Saincheaptha"
+
+# from: GTK 3
+#: data/geany.glade:9739
+msgid "Size:"
+msgstr "Méid:"
+
+# from: KDE KIO
+#: data/geany.glade:9755
+msgid "Location:"
+msgstr "Suíomh:"
+
+# from: KDE KIO
+#: data/geany.glade:9787
+msgid "Encoding:"
+msgstr "Ionchódú:"
+
+# from: KDE KIO
+#: data/geany.glade:9803
+msgid "Modified:"
+msgstr "Athraithe:"
+
+# from: KDE KIO
+#: data/geany.glade:9835
+msgid "Accessed:"
+msgstr "Rochtain:"
+
+# from: KDE KIO
+#: data/geany.glade:10020
+msgid "Execute:"
+msgstr "Rith:"
+
+# from: KDE KIO
+#: data/geany.glade:10034
+msgid "Owner:"
+msgstr "Úinéir:"
+
+# from: KDE KIO
+#: data/geany.glade:10046
+msgid "Group:"
+msgstr "Grúpa: "
+
+# from: LibreOffice
+#: src/about.c:286
+msgid "Info"
+msgstr "Eolas"
+
+# from: GTK 3
+#: src/about.c:435
+msgid "Credits"
+msgstr "Admhálacha"
+
+# from: GTK 3
+#: src/about.c:452
+msgid "License"
+msgstr "Ceadúnas"
+
+# from: LibreOffice
+#: src/build.c:1784 src/tools.c:394 src/tagmanager/tm_parser.c:261
+msgid "Label"
+msgstr "Lipéad"
+
+# from: LibreOffice
+#: src/build.c:1785 src/tools.c:379 src/tagmanager/tm_parser.c:253
+msgid "Command"
+msgstr "Ordú"
+
+# from: KDE Frameworks
+#: src/build.c:1787
+msgid "Reset"
+msgstr "Athshocraigh"
+
+# from: GTK 3
+#: src/build.c:2404 src/build.c:2434 src/build.c:2636
+msgid "_Execute"
+msgstr "Rith"
+
+# from: KDE Frameworks
+#: src/dialogs.c:254 src/filetypes.c:477 src/tagmanager/tm_parser.c:97
+#: src/tagmanager/tm_parser.c:129 src/tagmanager/tm_parser.c:167
+#: src/tagmanager/tm_parser.c:290 src/tagmanager/tm_parser.c:768
+#: src/tagmanager/tm_parser.c:891 src/tagmanager/tm_parser.c:1143
+#: src/tagmanager/tm_parser.c:1180
+msgid "Other"
+msgstr "Eile"
+
+# from: LibreOffice
+#: src/dialogs.c:340
+msgid "_More Options"
+msgstr "Tuilleadh Roghanna"
+
+# from: KDE Dolphin
+#: src/dialogs.c:347
+msgid "Show _hidden files"
+msgstr "Taispeáin comhaid fholaithe"
+
+# from: LibreOffice
+#: src/dialogs.c:411 src/dialogs.c:415
+msgid "Open File"
+msgstr "Oscail Comhad"
+
+# from: Gnumeric
+#: src/dialogs.c:419
+msgctxt "Open dialog action"
+msgid "_View"
+msgstr "Amharc"
+
+# from: Firefox
+#: src/dialogs.c:626 src/dialogs.c:630
+msgid "Save File"
+msgstr "Sábháil an Comhad"
+
+# from: GTK 3
+#: src/dialogs.c:639
+msgid "R_ename"
+msgstr "Athainmnigh"
+
+# from: GTK 3
+#: src/dialogs.c:752
+msgid "Error"
+msgstr "Earráid"
+
+# from: GTK 3
+#: src/dialogs.c:755 src/dialogs.c:819 src/dialogs.c:1342 src/search.c:1206
+#: plugins/saveactions.c:503
+msgid "Question"
+msgstr "Ceist"
+
+# from: GTK 3
+#: src/dialogs.c:758
+msgid "Warning"
+msgstr "Rabhadh"
+
+# from: GTK 3
+#: src/dialogs.c:761
+msgid "Information"
+msgstr "Eolas"
+
+# from: GTK 3
+#: src/dialogs.c:1223 src/dialogs.c:1224 src/dialogs.c:1225 src/dialogs.c:1231
+#: src/dialogs.c:1232 src/dialogs.c:1233 src/symbols.c:2044 src/symbols.c:2060
+#: src/ui_utils.c:288
+msgid "unknown"
+msgstr "anaithnid"
+
+# from: LibreOffice
+#: src/document.c:1188
+msgid "Tabs"
+msgstr "Táib"
+
+# from: GLib
+#: src/document.c:1935
+msgid "Failed to write file '%s': fwrite() failed: %s"
+msgstr "Theip ar scríobh comhaid '%s': theip fwrite(): %s"
+
+# from: GLib
+#: src/document.c:1949
+msgid "Failed to close file '%s': fclose() failed: %s"
+msgstr "Theip ar dhúnadh comhaid '%s': theip fclose(): %s"
+
+# from: LibreOffice
+#: src/document.c:2000 src/document.c:3581
+msgid "_Overwrite"
+msgstr "Forscríobh"
+
+# from: LibreOffice
+#: src/encodings.c:84 src/encodings.c:85
+msgid "Greek"
+msgstr "Gréigis"
+
+# from: LibreOffice
+#: src/encodings.c:88 src/encodings.c:89 src/encodings.c:90 src/encodings.c:91
+msgid "Western"
+msgstr "Thiar"
+
+# from: LibreOffice
+#: src/encodings.c:99 src/encodings.c:100 src/encodings.c:102
+#: src/encodings.c:103 src/encodings.c:104
+msgid "Cyrillic"
+msgstr "Coireallach"
+
+# from: Debian Installer
+#: src/encodings.c:107
+msgid "Romanian"
+msgstr "Rómánach"
+
+# from: LibreOffice
+#: src/encodings.c:109 src/encodings.c:110 src/encodings.c:111
+msgid "Arabic"
+msgstr "Araibis"
+
+# from: LibreOffice
+#: src/encodings.c:112 src/encodings.c:114 src/encodings.c:115
+msgid "Hebrew"
+msgstr "Eabhrais"
+
+# from: LibreOffice
+#: src/encodings.c:118
+msgid "Armenian"
+msgstr "Airméinis"
+
+# from: LibreOffice
+#: src/encodings.c:119
+msgid "Georgian"
+msgstr "Seoirsis"
+
+# from: LibreOffice
+#: src/encodings.c:120
+msgid "Thai"
+msgstr "Téalainnis"
+
+# from: LibreOffice
+#: src/encodings.c:121 src/encodings.c:122 src/encodings.c:123
+msgid "Turkish"
+msgstr "Tuircis"
+
+# from: LibreOffice
+#: src/encodings.c:124 src/encodings.c:125 src/encodings.c:126
+msgid "Vietnamese"
+msgstr "Vítneamais"
+
+# from: LibreOffice
+#: src/encodings.c:128 src/encodings.c:129 src/encodings.c:130
+#: src/encodings.c:131 src/encodings.c:132 src/encodings.c:133
+#: src/encodings.c:134 src/encodings.c:135 src/encodings.c:571
+msgid "Unicode"
+msgstr "Unicode"
+
+# from: LibreOffice
+#: src/encodings.c:145 src/encodings.c:146 src/encodings.c:147
+#: src/encodings.c:148
+msgid "Japanese"
+msgstr "Seapáinis"
+
+# from: Debian Installer
+#: src/encodings.c:149 src/encodings.c:150 src/encodings.c:151
+#: src/encodings.c:152
+msgid "Korean"
+msgstr "Cóiréach"
+
+# from: LibreOffice
+#: src/encodings.c:454
+msgid "_Unicode"
+msgstr "Unicode"
+
+# from: GNOME Settings
+#: src/filetypes.c:1281 src/project.c:372
+msgid "All files"
+msgstr "Gach comhad"
+
+# from: GTK 3
+#: src/highlighting.c:1323
+msgid "Default"
+msgstr "Réamhshocraithe"
+
+# from: GTK 3
+#: src/keybindings.c:310 src/tagmanager/tm_parser.c:906
+msgid "File"
+msgstr "Comhad"
+
+# from: GTK 3
+#: src/keybindings.c:313
+msgid "Select"
+msgstr "Roghnaigh"
+
+# from: Gnumeric
+#: src/keybindings.c:314
+msgid "Format"
+msgstr "Formáid"
+
+# from: GTK 3
+#: src/keybindings.c:315
+msgid "Insert"
+msgstr "Insert"
+
+# from: KDE Frameworks
+#: src/keybindings.c:316
+msgid "Settings"
+msgstr "Socruithe"
+
+# from: GTK 3
+#: src/keybindings.c:317
+msgid "Search"
+msgstr "Cuardaigh"
+
+# from: Gnumeric
+#: src/keybindings.c:319
+msgid "View"
+msgstr "Amharc"
+
+# from: KDE Dolphin
+#: src/keybindings.c:320 src/tagmanager/tm_parser.c:943
+msgid "Document"
+msgstr "Cáipéis"
+
+# from: GTK 3
+#: src/keybindings.c:324 src/keybindings.c:722
+msgid "Help"
+msgstr "Cabhair"
+
+# from: LibreOffice
+#: src/keybindings.c:325
+msgid "Focus"
+msgstr "Fócas"
+
+# from: GTK 3
+#: src/keybindings.c:335 src/keybindings.c:369
+msgid "New"
+msgstr "Nua"
+
+# from: GTK 3
+#: src/keybindings.c:337 src/keybindings.c:373
+msgid "Open"
+msgstr "Oscail"
+
+# from: GTK 3
+#: src/keybindings.c:342
+msgid "Save"
+msgstr "Sábháil"
+
+# from: LibreOffice
+#: src/keybindings.c:344 src/toolbar.c:58
+msgid "Save as"
+msgstr "Sábháil mar"
+
+# from: Gnumeric
+#: src/keybindings.c:346
+msgid "Save all"
+msgstr "Sábháil gach rud"
+
+# from: GTK 3
+#: src/keybindings.c:349 src/tagmanager/tm_parser.c:190
+#: src/tagmanager/tm_parser.c:541 src/tagmanager/tm_parser.c:661
+#: src/tagmanager/tm_parser.c:765
+msgid "Properties"
+msgstr "Airíonna"
+
+# from: GTK 3
+#: src/keybindings.c:351
+msgid "Print"
+msgstr "Priontáil"
+
+# from: GTK 3
+#: src/keybindings.c:353 src/keybindings.c:378
+msgid "Close"
+msgstr "Dún"
+
+# from: GTK 3
+#: src/keybindings.c:364
+msgid "Quit"
+msgstr "Scoir"
+
+# from: GTK 3
+#: src/keybindings.c:383
+msgid "Undo"
+msgstr "Cealaigh"
+
+# from: GTK 3
+#: src/keybindings.c:385
+msgid "Redo"
+msgstr "Athfheidhmigh"
+
+# from: GTK 3
+#: src/keybindings.c:431
+msgid "Cut"
+msgstr "Gearr"
+
+# from: GTK 3
+#: src/keybindings.c:433
+msgid "Copy"
+msgstr "Cóipeáil"
+
+# from: GTK 3
+#: src/keybindings.c:435
+msgid "Paste"
+msgstr "Greamaigh"
+
+# from: GTK 3
+#: src/keybindings.c:446
+msgid "Select All"
+msgstr "Roghnaigh Uile"
+
+# from: GTK 3
+#: src/keybindings.c:535 src/search.c:471
+msgid "Find"
+msgstr "Aimsigh"
+
+# from: KDE Frameworks
+#: src/keybindings.c:537
+msgid "Find Next"
+msgstr "An Chéad Cheann Eile"
+
+# from: KDE Frameworks
+#: src/keybindings.c:539
+msgid "Find Previous"
+msgstr "Roimhe Seo"
+
+# from: GTK 3
+#: src/keybindings.c:546 src/search.c:639
+msgid "Replace"
+msgstr "Ionadaigh"
+
+# from: GTK 3
+#: src/keybindings.c:608
+msgid "Fullscreen"
+msgstr "Lánscáileán"
+
+# from: GTK 3
+#: src/keybindings.c:615
+msgid "Zoom In"
+msgstr "Súmáil Isteach"
+
+# from: GTK 3
+#: src/keybindings.c:617
+msgid "Zoom Out"
+msgstr "Súmáil Amach"
+
+# from: LibreOffice
+#: src/keybindings.c:710
+msgid "Run"
+msgstr "Rith"
+
+# from: GNOME Settings
+#: src/keybindings.c:1000
+msgid "Keyboard Shortcuts"
+msgstr "Aicearraí Méarchláir"
+
+# from: Gnumeric
+#: src/libmain.c:128 src/libmain.c:142
+msgid "FILE"
+msgstr "COMHAD"
+
+# from: GTK 3
+#: src/log.c:187
+msgid "Cl_ear"
+msgstr "Glan"
+
+# from: GTK 3
+#: src/msgwindow.c:658
+msgid "C_opy"
+msgstr "Cóipeáil"
+
+# from: GTK 3
+#: src/notebook.c:479
+msgid "Open in New _Window"
+msgstr "Oscail i bhFuinneog Nua"
+
+# from: Gnumeric
+#: src/plugins.c:1219
+msgid "_Plugin Manager"
+msgstr "Bainisteoir Plogálaí"
+
+# from: GNOME Settings
+#: src/plugins.c:1729
+msgid "Active"
+msgstr "Gníomhach"
+
+# from: Firefox
+#: src/plugins.c:1854
+msgid "Plugins"
+msgstr "Forlíontáin"
+
+# from: KDE Frameworks
+#: src/prefs.c:290
+msgid "Action"
+msgstr "Gníomh"
+
+# from: KDE Frameworks
+#: src/prefs.c:295
+msgid "Shortcut"
+msgstr "Aicearra"
+
+# from: GTK 3
+#: src/project.c:192 plugins/classbuilder.c:465 plugins/classbuilder.c:475
+msgid "Name:"
+msgstr "Ainm:"
+
+# from: GTK 3
+#: src/project.c:799 src/search.c:656
+msgid "_Replace"
+msgstr "Ionadaigh"
+
+# from: LibreOffice
+#: src/search.c:347
+msgid "Search _backwards"
+msgstr "Cuardaigh ar gcúl"
+
+# from: GTK 3
+#: src/search.c:484
+msgid "_Previous"
+msgstr "Roimhe Seo"
+
+# from: GTK 3
+#: src/search.c:490
+msgid "_Next"
+msgstr "Ar Aghaidh"
+
+# from: LibreOffice
+#: src/search.c:495 src/search.c:669 src/search.c:914
+msgid "_Search for:"
+msgstr "Déan cuardach ar:"
+
+# from: LibreOffice
+#: src/search.c:523
+msgid "_Find All"
+msgstr "Aimsigh Uile"
+
+# from: LibreOffice
+#: src/search.c:539
+msgid "_Mark"
+msgstr "Marc"
+
+# from: LibreOffice
+#: src/search.c:672
+msgid "Replace wit_h:"
+msgstr "Ionadaigh le:"
+
+# from: KDE KIO
+#: src/search.c:721
+msgid "Re_place All"
+msgstr "Ionadaigh Gach Rud"
+
+# from: Gnumeric
+#: src/search.c:863
+msgid "all"
+msgstr "uile"
+
+# from: KDE KIO
+#: src/search.c:977
+msgid "E_ncoding:"
+msgstr "Ionchódú:"
+
+# from: KDE Dolphin
+#: src/search.c:1818
+msgid "Searching..."
+msgstr "Ag cuardach…"
+
+# from: Gnumeric
+#: src/stash.c:1230
+msgid "Value"
+msgstr "Luach"
+
+# from: KDE KIO
+#: src/symbols.c:2232
+msgid "Sort by _Name"
+msgstr "Sórtáil de réir Ainm"
+
+# from: KDE Frameworks
+#: src/toolbar.c:82
+msgid "Print document"
+msgstr "Priontáil an cháipéis"
+
+# from: LibreOffice
+#: src/toolbar.c:584
+msgid "Separator"
+msgstr "Deighilteoir"
+
+# from: Gnumeric
+#: src/tools.c:376
+msgid "ID"
+msgstr "CA"
+
+# from: KDE Dolphin
+#: src/tools.c:693
+msgid "Word Count"
+msgstr "Líon na bhFocal"
+
+# from: Gnumeric
+#: src/tools.c:716
+msgid "Range:"
+msgstr "Raon:"
+
+# from: Gnumeric
+#: src/utils.c:367
+msgid "Unix (LF)"
+msgstr "Unix (LF)"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:87 src/tagmanager/tm_parser.c:182
+#: src/tagmanager/tm_parser.c:422 src/tagmanager/tm_parser.c:591
+#: src/tagmanager/tm_parser.c:654 src/tagmanager/tm_parser.c:1101
+#: src/tagmanager/tm_parser.c:1136
+msgid "Namespaces"
+msgstr "Ainmspásanna"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:89 src/tagmanager/tm_parser.c:124
+#: src/tagmanager/tm_parser.c:183 src/tagmanager/tm_parser.c:469
+#: src/tagmanager/tm_parser.c:609 src/tagmanager/tm_parser.c:655
+#: src/tagmanager/tm_parser.c:708 src/tagmanager/tm_parser.c:762
+#: src/tagmanager/tm_parser.c:846 src/tagmanager/tm_parser.c:1009
+#: src/tagmanager/tm_parser.c:1138
+msgid "Interfaces"
+msgstr "Comhéadain"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:90 src/tagmanager/tm_parser.c:148
+#: src/tagmanager/tm_parser.c:164 src/tagmanager/tm_parser.c:185
+#: src/tagmanager/tm_parser.c:230 src/tagmanager/tm_parser.c:345
+#: src/tagmanager/tm_parser.c:380 src/tagmanager/tm_parser.c:448
+#: src/tagmanager/tm_parser.c:470 src/tagmanager/tm_parser.c:523
+#: src/tagmanager/tm_parser.c:540 src/tagmanager/tm_parser.c:557
+#: src/tagmanager/tm_parser.c:592 src/tagmanager/tm_parser.c:657
+#: src/tagmanager/tm_parser.c:724 src/tagmanager/tm_parser.c:764
+#: src/tagmanager/tm_parser.c:784 src/tagmanager/tm_parser.c:890
+#: src/tagmanager/tm_parser.c:983 src/tagmanager/tm_parser.c:1008
+#: src/tagmanager/tm_parser.c:1043 src/tagmanager/tm_parser.c:1063
+#: src/tagmanager/tm_parser.c:1102 src/tagmanager/tm_parser.c:1113
+#: src/tagmanager/tm_parser.c:1139 src/tagmanager/tm_parser.c:1176
+#: src/tagmanager/tm_parser.c:1200 src/tagmanager/tm_parser.c:1242
+#: src/tagmanager/tm_parser.c:1303
+msgid "Functions"
+msgstr "Feidhmeanna"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:94 src/tagmanager/tm_parser.c:140
+#: src/tagmanager/tm_parser.c:302 src/tagmanager/tm_parser.c:383
+#: src/tagmanager/tm_parser.c:840 src/tagmanager/tm_parser.c:986
+#: src/tagmanager/tm_parser.c:1065 src/tagmanager/tm_parser.c:1114
+msgid "Macros"
+msgstr "Macraí"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:95 src/tagmanager/tm_parser.c:187
+#: src/tagmanager/tm_parser.c:231 src/tagmanager/tm_parser.c:351
+#: src/tagmanager/tm_parser.c:474 src/tagmanager/tm_parser.c:543
+#: src/tagmanager/tm_parser.c:593 src/tagmanager/tm_parser.c:613
+#: src/tagmanager/tm_parser.c:659 src/tagmanager/tm_parser.c:710
+#: src/tagmanager/tm_parser.c:766 src/tagmanager/tm_parser.c:785
+#: src/tagmanager/tm_parser.c:985 src/tagmanager/tm_parser.c:1013
+#: src/tagmanager/tm_parser.c:1045 src/tagmanager/tm_parser.c:1092
+#: src/tagmanager/tm_parser.c:1115 src/tagmanager/tm_parser.c:1141
+#: src/tagmanager/tm_parser.c:1178 src/tagmanager/tm_parser.c:1189
+#: src/tagmanager/tm_parser.c:1202 src/tagmanager/tm_parser.c:1243
+#: src/tagmanager/tm_parser.c:1265 src/tagmanager/tm_parser.c:1283
+#: src/tagmanager/tm_parser.c:1304
+msgid "Variables"
+msgstr "Athrógaí"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:126 src/tagmanager/tm_parser.c:229
+#: src/tagmanager/tm_parser.c:413 src/tagmanager/tm_parser.c:424
+#: src/tagmanager/tm_parser.c:611 src/tagmanager/tm_parser.c:987
+#: src/tagmanager/tm_parser.c:1091 src/tagmanager/tm_parser.c:1221
+msgid "Methods"
+msgstr "Modhanna"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:254
+msgid "Environment"
+msgstr "Timpeallacht"
+
+# from: GNOME Settings
+#: src/tagmanager/tm_parser.c:257 src/tagmanager/tm_parser.c:364
+#: src/tagmanager/tm_parser.c:631
+msgid "Section"
+msgstr "Rannán"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:313
+msgid "Keys"
+msgstr "Eochracha"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:348
+msgid "Tables"
+msgstr "Táblaí"
+
+# from: Firefox
+#: src/tagmanager/tm_parser.c:350
+msgid "Views"
+msgstr "Amhairc"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:384 src/tagmanager/tm_parser.c:467
+#: src/tagmanager/tm_parser.c:554 src/tagmanager/tm_parser.c:706
+msgid "Module"
+msgstr "Modúl"
+
+# from: KDE Dolphin
+#: src/tagmanager/tm_parser.c:628
+msgid "Title"
+msgstr "Teideal"
+
+# from: KDE Frameworks
+#: src/tagmanager/tm_parser.c:712
+msgid "Components"
+msgstr "Baill"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:837
+msgid "Instances"
+msgstr "Áisc"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:909
+msgid "Paragraph"
+msgstr "Alt"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:910
+msgid "Group"
+msgstr "Grúpa"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:911 src/tagmanager/tm_parser.c:1320
+msgid "Data"
+msgstr "Sonraí"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:960
+msgid "Steps"
+msgstr "Céimeanna"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:1064
+msgid "Fields"
+msgstr "Réimsí"
+
+# from: Thunderbird
+#: src/tagmanager/tm_parser.c:1177
+msgid "Tasks"
+msgstr "Tascanna"
+
+# from: GNOME Settings
+#: src/tagmanager/tm_parser.c:1319
+msgid "Resources"
+msgstr "Acmhainní"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:1322
+msgid "Variable"
+msgstr "Athróg"
+
+# from: KDE KIO
+#: plugins/classbuilder.c:471 plugins/classbuilder.c:473
+msgid "Class"
+msgstr "Aicme"
+
+# from: KDE Frameworks
+#: plugins/classbuilder.c:507
+msgid "Global"
+msgstr "Comhchoiteann"
+
+# from: Gnumeric
+#: plugins/classbuilder.c:533
+msgid "Options"
+msgstr "Roghanna"
+
+# from: LibreOffice
+#: plugins/htmlchars.c:294
+msgid "Punctuation characters"
+msgstr "Poncaíocht"
+
+# from: LibreOffice
+#: plugins/htmlchars.c:486
+msgid "Special Characters"
+msgstr "Carachtair Speisialta"
+
+# from: GTK 3
+#: plugins/htmlchars.c:488
+msgid "_Insert"
+msgstr "Insert"
+
+# from: LibreOffice
+#: plugins/htmlchars.c:511
+msgid "Character"
+msgstr "Carachtar"
+
+# from: LibreOffice
+#: plugins/export.c:36
+msgid "Export"
+msgstr "Easpórtáil"
+
+# from: LibreOffice
+#: plugins/export.c:746
+msgid "_Export"
+msgstr "Easpórtáil"
+
+# from: GTK 3
+#: plugins/filebrowser.c:684
+msgid "Show _Hidden Files"
+msgstr "Taispeáin Comhaid Folaithe"
+
+# from: GTK 3
+#: plugins/filebrowser.c:914
+msgid "Up"
+msgstr "Up"
+
+# from: GTK 3
+#: plugins/filebrowser.c:919
+msgid "Refresh"
+msgstr "Athnuaigh"
+
+# from: GTK 3
+#: plugins/filebrowser.c:924
+msgid "Home"
+msgstr "Baile"
+
+# from: LibreOffice
+#: plugins/filebrowser.c:943
+msgid "Filter:"
+msgstr "Scagaire:"
+
+# from: KDE Dolphin
+#: plugins/filebrowser.c:1279
+msgid "Show hidden files"
+msgstr "Taispeáin comhaid fholaithe"
+
+# from: Gnumeric
+#: plugins/saveactions.c:1343
+msgid "Auto Save"
+msgstr "Uath-Shábháil"
+
+# from: GNOME Settings
+#: plugins/saveactions.c:1351 plugins/saveactions.c:1411
+msgid "_Enable"
+msgstr "Cumasaigh"

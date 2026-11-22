@@ -1,0 +1,536 @@
+# netsurf in cnr: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cnr\n"
+
+# from: KDE KIO
+msgctxt "Yes"
+msgid "Yes"
+msgstr "da"
+
+# from: KDE Frameworks
+msgctxt "OK"
+msgid "OK"
+msgstr "U redu"
+
+# from: KDE Dolphin
+msgctxt "MiBytes"
+msgid " MiB"
+msgstr " MiB"
+
+# from: KDE Frameworks
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Resetuj"
+
+# from: KDE Dolphin
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Izaberi"
+
+# from: KDE Frameworks
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "nepoznato"
+
+# from: KDE Frameworks
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "U redu"
+
+# from: KDE Frameworks
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "U redu"
+
+# from: KDE Dolphin
+msgctxt "HTTP403"
+msgid "Forbidden"
+msgstr "zabranjeno"
+
+# from: KDE KIO
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Fascikla"
+
+# from: KDE KIO
+msgctxt "FileName"
+msgid "Name"
+msgstr "Ime"
+
+# from: KDE Frameworks
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Veličina"
+
+# from: KDE KIO
+msgctxt "FileDate"
+msgid "Date"
+msgstr "datum"
+
+# from: KDE KIO
+msgctxt "FileType"
+msgid "Type"
+msgstr "Tip"
+
+# from: KDE Frameworks
+msgctxt "Next"
+msgid "Next"
+msgstr "Sljedeće"
+
+# from: KDE Frameworks
+msgctxt "Password"
+msgid "Password"
+msgstr "Lozinka"
+
+# from: KDE Frameworks
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Odustani"
+
+# from: KDE Frameworks
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Nazad"
+
+# from: KDE Frameworks
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "nepoznato"
+
+# from: KDE Frameworks
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Obriši"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "URL"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Ime"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Verzija"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Tip"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelIssuer"
+msgid "Issuer"
+msgstr "Izdavač"
+
+# from: KDE Dolphin
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "Dokumentacija"
+
+# from: KDE Frameworks
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Danas"
+
+# from: KDE Frameworks
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Juče"
+
+# from: KDE KIO
+msgctxt "Open"
+msgid "Open"
+msgstr "Otvori"
+
+# from: KDE Frameworks
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Napusti"
+
+# from: KDE KIO
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Navigacija"
+
+# from: KDE Frameworks
+msgctxt "Help"
+msgid "Help"
+msgstr "Pomoć"
+
+# from: KDE Frameworks
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Sačuvaj"
+
+# from: KDE Dolphin
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Štampanje"
+
+# from: KDE KIO
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Učitaj ponovo"
+
+# from: KDE Frameworks
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Sačuvaj"
+
+# from: KDE Frameworks
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Sačuvaj"
+
+# from: KDE Dolphin
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Izbor"
+
+# from: KDE Frameworks
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Uređivanje"
+
+# from: KDE Frameworks
+msgctxt "New"
+msgid "New"
+msgstr "Novo"
+
+# from: KDE KIO
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Fascikla"
+
+# from: KDE Frameworks
+msgctxt "All"
+msgid "All"
+msgstr "sve"
+
+# from: KDE Frameworks
+msgctxt "About"
+msgid "About"
+msgstr "O programu"
+
+# from: KDE Frameworks
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Štampaj…"
+
+# from: KDE Frameworks
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Isijeci"
+
+# from: KDE Frameworks
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Kopiraj"
+
+# from: KDE Frameworks
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Nalijepi"
+
+# from: KDE Frameworks
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "normalni"
+
+# from: KDE Frameworks
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Podešavanje"
+
+# from: KDE Frameworks
+msgctxt "Close"
+msgid "Close"
+msgstr "Zatvori"
+
+# from: KDE Frameworks
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Detalji"
+
+# from: KDE Frameworks
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Greška"
+
+# from: KDE Frameworks
+msgctxt "gtkOpenMenu"
+msgid "Open Menu"
+msgstr "Otvori meni"
+
+# from: KDE Frameworks
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Fajl"
+
+# from: KDE Frameworks
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Uređivanje"
+
+# from: KDE Frameworks
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Prikaz"
+
+# from: KDE KIO
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Navigacija"
+
+# from: KDE Frameworks
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Alatke"
+
+# from: KDE Frameworks
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Pomoć"
+
+# from: KDE Dolphin
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Novi jezičak"
+
+# from: KDE Dolphin
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Novi prozor"
+
+# from: KDE Frameworks
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Zatvori prozor"
+
+# from: KDE Frameworks
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Štampaj…"
+
+# from: KDE Frameworks
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Napusti"
+
+# from: KDE Frameworks
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Isijeci"
+
+# from: KDE Frameworks
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Kopiraj"
+
+# from: KDE Frameworks
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Nalijepi"
+
+# from: KDE Frameworks
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Obriši"
+
+# from: KDE Frameworks
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Izaberi sve"
+
+# from: KDE Frameworks
+msgctxt "gtkFind"
+msgid "_Find…"
+msgstr "Nađi…"
+
+# from: KDE Frameworks
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Zaustavi"
+
+# from: KDE KIO
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Učitaj ponovo"
+
+# from: KDE Dolphin
+msgctxt "gtkDeveloper"
+msgid "De_veloper"
+msgstr "Programer"
+
+# from: KDE Frameworks
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Nazad"
+
+# from: KDE Frameworks
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Naprijed"
+
+# from: KDE Frameworks
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Domaća"
+
+# from: KDE KIO
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Lokacija:"
+
+# from: KDE Dolphin
+msgctxt "preferencesTabsAlways"
+msgid "Always show tab bar"
+msgstr "Uvijek prikaži traku jezičaka"
+
+# from: KDE Frameworks
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "podrazumijevani"
+
+# from: KDE Frameworks
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "vrh"
+
+# from: KDE Frameworks
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "lijevo"
+
+# from: KDE Frameworks
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "dno"
+
+# from: KDE Frameworks
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "desno"
+
+# from: KDE Frameworks
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "podrazumijevani"
+
+# from: KDE Frameworks
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Veličina"
+
+# from: KDE Dolphin
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Pregled"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeSerif"
+msgid "Serif"
+msgstr "serifni"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeMonospace"
+msgid "Monospace"
+msgstr "jednoširinski"
+
+# from: KDE KIO
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Mreža"
+
+# from: KDE Frameworks
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Lozinka"
+
+# from: KDE KIO
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Izvor"
+
+# from: KDE KIO
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Veza"
+
+# from: KDE Dolphin
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Izbor"
+
+# from: KDE Dolphin
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "Sučelje"
+
+# from: KDE KIO
+msgctxt "con_general"
+msgid "General"
+msgstr "Opšte"
+
+# from: KDE KIO
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "URL"
+
+# from: KDE Frameworks
+msgctxt "None"
+msgid "None"
+msgstr "nijedna"
+
+# from: KDE Frameworks
+msgctxt "FontSerif"
+msgid "Serif"
+msgstr "serifni"
+
+# from: KDE Frameworks
+msgctxt "Default"
+msgid "Default"
+msgstr "podrazumijevani"
+
+# from: KDE Frameworks
+msgctxt "Size"
+msgid "Size"
+msgstr "Veličina"
+
+# from: KDE KIO
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Preuzimanja"
+
+# from: KDE KIO
+msgctxt "Sticky"
+msgid "Sticky"
+msgstr "ljepljiva"
+
+# from: KDE Frameworks
+msgctxt "Top"
+msgid "Top"
+msgstr "vrh"
+
+# from: KDE Frameworks
+msgctxt "Left"
+msgid "Left"
+msgstr "lijevo"
+
+# from: KDE Frameworks
+msgctxt "Right"
+msgid "Right"
+msgstr "desno"
+
+# from: KDE Frameworks
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "dno"

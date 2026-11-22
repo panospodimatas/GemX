@@ -1,0 +1,1226 @@
+# netsurf in is: its Messages' keys it lacks, from the free desktops' translators (tools/l10nfill.py; msgctxt the key)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: is\n"
+
+# from: GTK 3
+msgctxt "Yes"
+msgid "Yes"
+msgstr "Já"
+
+# from: GTK 3
+msgctxt "No"
+msgid "No"
+msgstr "Nei"
+
+# from: LibreOffice
+msgctxt "obj"
+msgid "object"
+msgstr "hlutur"
+
+# from: GTK 3
+msgctxt "OK"
+msgid "OK"
+msgstr "Í lagi"
+
+# from: LibreOffice
+msgctxt "Bytes"
+msgid " B"
+msgstr "B"
+
+# from: LibreOffice
+msgctxt "kBytes"
+msgid " kB"
+msgstr "kB"
+
+# from: LibreOffice
+msgctxt "MBytes"
+msgid " MB"
+msgstr "MB"
+
+# from: LibreOffice
+msgctxt "GBytes"
+msgid " GB"
+msgstr "GB"
+
+# from: KDE Dolphin
+msgctxt "MiBytes"
+msgid " MiB"
+msgstr " MiB"
+
+# from: GTK 3
+msgctxt "Form_Reset"
+msgid "Reset"
+msgstr "Endurstilla"
+
+# from: GTK 3
+msgctxt "SelectMenu"
+msgid "Select"
+msgstr "Velja"
+
+# from: GTK 3
+msgctxt "EncodingUnk"
+msgid "Unknown"
+msgstr "Óþekkt"
+
+# from: Xfce thunar
+msgctxt "Progress"
+msgid "%s of %s"
+msgstr "%s af %s"
+
+# from: GNOME Settings
+msgctxt "ProgressU"
+msgid "%s"
+msgstr "%s"
+
+# from: GNOME Settings
+msgctxt "Processing"
+msgid "Processing"
+msgstr "Í vinnslu"
+
+# from: GNOME Settings
+msgctxt "Done"
+msgid "Done"
+msgstr "Lokið"
+
+# from: GNOME Settings
+msgctxt "Stopped"
+msgid "Stopped"
+msgstr "Stöðvað"
+
+# from: GTK 3
+msgctxt "HTTP0"
+msgid "OK"
+msgstr "Í lagi"
+
+# from: GTK 3
+msgctxt "HTTP200"
+msgid "OK"
+msgstr "Í lagi"
+
+# from: KDE Dolphin
+msgctxt "HTTP201"
+msgid "Created"
+msgstr "Búið til"
+
+# from: GNOME Settings
+msgctxt "HTTP302"
+msgid "Found"
+msgstr "Fannst"
+
+# from: KDE Dolphin
+msgctxt "HTTP403"
+msgid "Forbidden"
+msgstr "Bannað"
+
+# from: GNOME Settings
+msgctxt "HTTP404"
+msgid "Not found"
+msgstr "Fannst ekki"
+
+# from: KDE KIO
+msgctxt "FileDirectory"
+msgid "Directory"
+msgstr "Mappa"
+
+# from: GTK 3
+msgctxt "FileName"
+msgid "Name"
+msgstr "Heiti"
+
+# from: GTK 3
+msgctxt "FileSize"
+msgid "Size"
+msgstr "Stærð"
+
+# from: KDE KIO
+msgctxt "FileDate"
+msgid "Date"
+msgstr "Dagsetning"
+
+# from: GNOME Settings
+msgctxt "FileTime"
+msgid "Time"
+msgstr "Tími"
+
+# from: GTK 3
+msgctxt "FileType"
+msgid "Type"
+msgstr "Tegund"
+
+# from: GNOME Settings
+msgctxt "NotFound"
+msgid "Not found"
+msgstr "Fannst ekki"
+
+# from: GTK 3
+msgctxt "Next"
+msgid "Next"
+msgstr "Næsta"
+
+# from: GTK 3
+msgctxt "Prev"
+msgid "Previous"
+msgstr "Fyrra"
+
+# from: GTK 3
+msgctxt "ShowAll"
+msgid "Show All"
+msgstr "Birta allt"
+
+# from: GTK 3
+msgctxt "Username"
+msgid "Username"
+msgstr "Notandanafn"
+
+# from: GTK 3
+msgctxt "Password"
+msgid "Password"
+msgstr "Lykilorð"
+
+# from: GTK 3
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Hætta við"
+
+# from: Xfce xfce4-session
+msgctxt "Proceed"
+msgid "Proceed"
+msgstr "Halda áfram"
+
+# from: GTK 3
+msgctxt "Backtoprevious"
+msgid "Back"
+msgstr "Til baka"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Accept"
+msgid "Accept"
+msgstr "Samþykkja"
+
+# from: LibreOffice
+msgctxt "SSL_Certificate_Reject"
+msgid "Reject"
+msgstr "Hafna"
+
+# from: GTK 3
+msgctxt "Printer"
+msgid "Printer"
+msgstr "Prentari"
+
+# from: GTK 3
+msgctxt "Copies"
+msgid "Copies"
+msgstr "Eintök"
+
+# from: GTK 3
+msgctxt "TreeUnknown"
+msgid "Unknown"
+msgstr "Óþekkt"
+
+# from: GTK 3
+msgctxt "TreeDelete"
+msgid "Delete"
+msgstr "Eyða"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelTitle"
+msgid "Title"
+msgstr "Titill"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelURL"
+msgid "URL"
+msgstr "Slóð"
+
+# from: GTK 3
+msgctxt "TreeviewLabelName"
+msgid "Name"
+msgstr "Heiti"
+
+# from: LibreOffice
+msgctxt "TreeviewLabelContent"
+msgid "Content"
+msgstr "Efni"
+
+# from: GTK 3
+msgctxt "TreeviewLabelDomain"
+msgid "Domain"
+msgstr "Lén"
+
+# from: GTK 3
+msgctxt "TreeviewLabelPath"
+msgid "Path"
+msgstr "Slóð"
+
+# from: GNOME Settings
+msgctxt "TreeviewLabelLastUsed"
+msgid "Last used"
+msgstr "Síðast notað"
+
+# from: KDE Dolphin
+msgctxt "TreeviewLabelVersion"
+msgid "Version"
+msgstr "Útgáfa"
+
+# from: GTK 3
+msgctxt "TreeviewLabelType"
+msgid "Type"
+msgstr "Tegund"
+
+# from: KDE KIO
+msgctxt "TreeviewLabelIssuer"
+msgid "Issuer"
+msgstr "Útgefandi"
+
+# from: Xfce exo
+msgctxt "TreeviewLabelFolder"
+msgid "Folder"
+msgstr "Mappa"
+
+# from: Xfce xfce4-session
+msgctxt "CookieManagerSession"
+msgid "Session"
+msgstr "Seta"
+
+# from: KDE Dolphin
+msgctxt "HotlistDocumentation"
+msgid "Documentation"
+msgstr "Handbækur"
+
+# from: KDE Frameworks
+msgctxt "DateToday"
+msgid "Today"
+msgstr "Í dag"
+
+# from: GTK 3
+msgctxt "DateYesterday"
+msgid "Yesterday"
+msgstr "Í gær"
+
+# from: GLib
+msgctxt "Sunday"
+msgid "Sunday"
+msgstr "sunnudagur"
+
+# from: GLib
+msgctxt "Monday"
+msgid "Monday"
+msgstr "mánudagur"
+
+# from: GLib
+msgctxt "Tuesday"
+msgid "Tuesday"
+msgstr "þriðjudagur"
+
+# from: GLib
+msgctxt "Wednesday"
+msgid "Wednesday"
+msgstr "miðvikudagur"
+
+# from: GLib
+msgctxt "Thursday"
+msgid "Thursday"
+msgstr "fimmtudagur"
+
+# from: GLib
+msgctxt "Friday"
+msgid "Friday"
+msgstr "föstudagur"
+
+# from: GLib
+msgctxt "Saturday"
+msgid "Saturday"
+msgstr "laugardagur"
+
+# from: LibreOffice
+msgctxt "Info"
+msgid "Info"
+msgstr "Upplýsingar"
+
+# from: GTK 3
+msgctxt "Open"
+msgid "Open"
+msgstr "Opna"
+
+# from: GTK 3
+msgctxt "Quit"
+msgid "Quit"
+msgstr "Hætta"
+
+# from: LibreOffice
+msgctxt "Page"
+msgid "Page"
+msgstr "Síða"
+
+# from: GTK 3
+msgctxt "Object"
+msgid "Object"
+msgstr "Hlutur"
+
+# from: KDE KIO
+msgctxt "Navigate"
+msgid "Navigate"
+msgstr "Flakka"
+
+# from: GTK 3
+msgctxt "View"
+msgid "Display"
+msgstr "Skjár"
+
+# from: Xfce xfce4-settings
+msgctxt "Utilities"
+msgid "Utilities"
+msgstr "Nytjatól"
+
+# from: GTK 3
+msgctxt "Help"
+msgid "Help"
+msgstr "Hjálp"
+
+# from: LibreOffice
+msgctxt "Export"
+msgid "Export"
+msgstr "Flytja út"
+
+# from: GTK 3
+msgctxt "PDF"
+msgid "PDF"
+msgstr "PDF"
+
+# from: GTK 3
+msgctxt "LinkText"
+msgid "Text"
+msgstr "Texti"
+
+# from: LibreOffice
+msgctxt "ObjInfo"
+msgid "Info"
+msgstr "Upplýsingar"
+
+# from: GTK 3
+msgctxt "ObjSave"
+msgid "Save"
+msgstr "Vista"
+
+# from: GTK 3
+msgctxt "ObjPrint"
+msgid "Print"
+msgstr "Prenta"
+
+# from: KDE KIO
+msgctxt "ObjReload"
+msgid "Reload"
+msgstr "Endurhlaða"
+
+# from: GTK 3
+msgctxt "LinkSave"
+msgid "Save"
+msgstr "Vista"
+
+# from: GTK 3
+msgctxt "SelSave"
+msgid "Save"
+msgstr "Vista"
+
+# from: LibreOffice
+msgctxt "Images"
+msgid "Images"
+msgstr "Myndir"
+
+# from: Firefox
+msgctxt "Toolbars"
+msgid "Toolbars"
+msgstr "Verkfærastikur"
+
+# from: Xfce xfce4-settings
+msgctxt "ToolButtons"
+msgid "Buttons"
+msgstr "Hnappar"
+
+# from: Firefox
+msgctxt "History"
+msgid "History"
+msgstr "Ferill"
+
+# from: Firefox
+msgctxt "Cookies"
+msgid "Cookies"
+msgstr "Vefkökur"
+
+# from: GNOME Shell
+msgctxt "Window"
+msgid "Window"
+msgstr "Gluggi"
+
+# from: GTK 3
+msgctxt "HelpCredits"
+msgid "Credits"
+msgstr "Framlög"
+
+# from: GTK 3
+msgctxt "Selection"
+msgid "Selection"
+msgstr "Valið"
+
+# from: GTK 3
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Breyta"
+
+# from: GTK 3
+msgctxt "New"
+msgid "New"
+msgstr "Nýtt"
+
+# from: Xfce xfce4-panel
+msgctxt "Expand"
+msgid "Expand"
+msgstr "Þenja"
+
+# from: LibreOffice
+msgctxt "Collapse"
+msgid "Collapse"
+msgstr "Fella saman"
+
+# from: Xfce thunar
+msgctxt "Tree"
+msgid "Tree"
+msgstr "Greinar"
+
+# from: KDE KIO
+msgctxt "Folder"
+msgid "Directory"
+msgstr "Mappa"
+
+# from: GTK 3
+msgctxt "Link"
+msgid "Address"
+msgstr "Vistfang"
+
+# from: KDE Frameworks
+msgctxt "All"
+msgid "All"
+msgstr "Allt"
+
+# from: GNOME Settings
+msgctxt "Links"
+msgid "Addresses"
+msgstr "Vistföng"
+
+# from: GNOME Settings
+msgctxt "Languages"
+msgid "Language"
+msgstr "Tungumál"
+
+# from: Xfce xfce4-settings
+msgctxt "Fonts"
+msgid "Fonts"
+msgstr "Leturgerðir"
+
+# from: GTK 3
+msgctxt "Display"
+msgid "Display"
+msgstr "Skjár"
+
+# from: Xfce thunar
+msgctxt "CloseTab"
+msgid "Close tab"
+msgstr "Loka flipa"
+
+# from: Xfce libxfce4ui
+msgctxt "CloseWindow"
+msgid "Close window"
+msgstr "Loka glugga"
+
+# from: LibreOffice
+msgctxt "SaveAsNS"
+msgid "Save as"
+msgstr "Vista sem"
+
+# from: GTK 3
+msgctxt "About"
+msgid "About"
+msgstr "Um hugbúnaðinn"
+
+# from: KDE Frameworks
+msgctxt "PrintNS"
+msgid "Print..."
+msgstr "Prenta…"
+
+# from: GTK 3
+msgctxt "CutNS"
+msgid "Cut"
+msgstr "Klippa"
+
+# from: GTK 3
+msgctxt "CopyNS"
+msgid "Copy"
+msgstr "Afrita"
+
+# from: GTK 3
+msgctxt "PasteNS"
+msgid "Paste"
+msgstr "Líma"
+
+# from: GTK 3
+msgctxt "SelectAllNS"
+msgid "Select all"
+msgstr "Velja allt"
+
+# from: GNOME Settings
+msgctxt "ScaleNS"
+msgid "Scale"
+msgstr "Kvarða"
+
+# from: KDE Frameworks
+msgctxt "ScaleNorm"
+msgid "Normal"
+msgstr "Venjulegt"
+
+# from: KDE Frameworks
+msgctxt "Settings"
+msgid "Settings"
+msgstr "Stillingar"
+
+# from: LibreOffice
+msgctxt "CopyClip"
+msgid "Copy to clipboard"
+msgstr "Afrita á klippispjald"
+
+# from: GTK 3
+msgctxt "Close"
+msgid "Close"
+msgstr "Loka"
+
+# from: LibreOffice
+msgctxt "Frame"
+msgid "Frame"
+msgstr "Rammi"
+
+# from: LibreOffice
+msgctxt "Abort"
+msgid "Abort"
+msgstr "Slíta"
+
+# from: Xfce thunar
+msgctxt "gtkSizeInfo"
+msgid "%s of %s"
+msgstr "%s af %s"
+
+# from: LibreOffice
+msgctxt "gtkProgress"
+msgid "Progress"
+msgstr "Framvinda"
+
+# from: KDE Frameworks
+msgctxt "gtkDetails"
+msgid "Details"
+msgstr "Ítarlegt"
+
+# from: GNOME Settings
+msgctxt "gtkSpeed"
+msgid "Speed"
+msgstr "Hraði"
+
+# from: GTK 3
+msgctxt "gtkError"
+msgid " Error "
+msgstr "Villa"
+
+# from: GNOME Settings
+msgctxt "gtkComplete"
+msgid " Complete "
+msgstr "Fullklárað"
+
+# from: GNOME Settings
+msgctxt "gtkCanceled"
+msgid " Canceled "
+msgstr "Hætt við"
+
+# from: GTK 3
+msgctxt "gtkUnknownSize"
+msgid "unknown"
+msgstr "óþekkt"
+
+# from: KDE Frameworks
+msgctxt "gtkOpenMenu"
+msgid "Open Menu"
+msgstr "Opna Valmynd"
+
+# from: GTK 3
+msgctxt "gtkFile"
+msgid "_File"
+msgstr "Skrá"
+
+# from: GTK 3
+msgctxt "gtkEdit"
+msgid "_Edit"
+msgstr "Breyta"
+
+# from: KDE Frameworks
+msgctxt "gtkView"
+msgid "_View"
+msgstr "Skoða"
+
+# from: KDE KIO
+msgctxt "gtkNavigate"
+msgid "_Navigate"
+msgstr "Flakka"
+
+# from: GTK 3
+msgctxt "gtkTools"
+msgid "_Tools"
+msgstr "Verkfæri"
+
+# from: GTK 3
+msgctxt "gtkHelp"
+msgid "_Help"
+msgstr "Hjálp"
+
+# from: KDE Dolphin
+msgctxt "gtkNewTab"
+msgid "New _Tab"
+msgstr "Nýr flipi"
+
+# from: KDE Dolphin
+msgctxt "gtkNewWindow"
+msgid "_New Window"
+msgstr "Nýr gluggi"
+
+# from: LibreOffice
+msgctxt "gtkOpenFile"
+msgid "_Open File"
+msgstr "Opna skrá"
+
+# from: KDE Frameworks
+msgctxt "gtkCloseWindow"
+msgid "_Close Window"
+msgstr "Loka glugga"
+
+# from: LibreOffice
+msgctxt "gtkExport"
+msgid "Export"
+msgstr "Flytja út"
+
+# from: KDE Frameworks
+msgctxt "gtkPrint"
+msgid "Print…"
+msgstr "Prenta…"
+
+# from: GTK 3
+msgctxt "gtkQuitMenu"
+msgid "_Quit"
+msgstr "Hætta"
+
+# from: GTK 3
+msgctxt "gtkCut"
+msgid "Cu_t"
+msgstr "Klippa"
+
+# from: GTK 3
+msgctxt "gtkCopy"
+msgid "_Copy"
+msgstr "Afrita"
+
+# from: GTK 3
+msgctxt "gtkPaste"
+msgid "_Paste"
+msgstr "Líma"
+
+# from: GTK 3
+msgctxt "gtkDelete"
+msgid "_Delete"
+msgstr "Eyða"
+
+# from: GTK 3
+msgctxt "gtkSelectAll"
+msgid "Select _All"
+msgstr "Velja Allt"
+
+# from: KDE Frameworks
+msgctxt "gtkFind"
+msgid "_Find…"
+msgstr "Finna…"
+
+# from: GTK 3
+msgctxt "gtkPreferences"
+msgid "P_references"
+msgstr "Kjörstillingar"
+
+# from: GTK 3
+msgctxt "gtkStop"
+msgid "_Stop"
+msgstr "Stöðva"
+
+# from: KDE KIO
+msgctxt "gtkReload"
+msgid "_Reload"
+msgstr "Endurhlaða"
+
+# from: GNOME Settings
+msgctxt "gtkZoomPlus"
+msgid "Zoom _in"
+msgstr "Renna að"
+
+# from: GNOME Settings
+msgctxt "gtkZoomMinus"
+msgid "Zoom _out"
+msgstr "Renna frá"
+
+# from: GTK 3
+msgctxt "gtkFullScreen"
+msgid "_Fullscreen"
+msgstr "Heilskjár"
+
+# from: Firefox
+msgctxt "gtkPageSource"
+msgid "Page S_ource"
+msgstr "Frumkóði síðu"
+
+# from: LibreOffice
+msgctxt "gtkImages"
+msgid "_Images"
+msgstr "Myndir"
+
+# from: Firefox
+msgctxt "gtkToolbars"
+msgid "_Toolbars"
+msgstr "Verkfærastikur"
+
+# from: Firefox
+msgctxt "gtkTabs"
+msgid "_Tabs"
+msgstr "Flipar"
+
+# from: KDE Dolphin
+msgctxt "gtkDeveloper"
+msgid "De_veloper"
+msgstr "Forritari"
+
+# from: GTK 3
+msgctxt "gtkBack"
+msgid "_Back"
+msgstr "Til baka"
+
+# from: GTK 3
+msgctxt "gtkForward"
+msgid "_Forward"
+msgstr "Áfram"
+
+# from: GTK 3
+msgctxt "gtkHome"
+msgid "_Home"
+msgstr "Heimasvæði"
+
+# from: LibreOffice
+msgctxt "gtkAddBookMarks"
+msgid "_Add to Bookmarks…"
+msgstr "Bæta við bókamerki..."
+
+# from: Xfce thunar
+msgctxt "gtkOpenLocation"
+msgid "_Open Location…"
+msgstr "Opna staðsetningu..."
+
+# from: Xfce thunar
+msgctxt "gtkCloseTab"
+msgid "_Close tab"
+msgstr "Loka flipa"
+
+# from: Firefox
+msgctxt "gtkOpentab"
+msgid "Open Link in New _Tab"
+msgstr "Opna tengil í nýjum flipa"
+
+# from: Firefox
+msgctxt "gtkOpenwin"
+msgid "Open Link in New _Window"
+msgstr "Opna tengil í nýjum glugga"
+
+# from: Firefox
+msgctxt "gtkFindPlaceholder"
+msgid "Find in page"
+msgstr "Finna á síðu"
+
+# from: Firefox
+msgctxt "gtkFindHighlightAll"
+msgid "Highlight All"
+msgstr "Lita allt"
+
+# from: LibreOffice
+msgctxt "gtkFindMatchCase"
+msgid "Match Case"
+msgstr "Samsvara stafstöðu"
+
+# from: GNOME Settings
+msgctxt "preferencesMainTabtitle"
+msgid "Main"
+msgstr "Aðal"
+
+# from: KDE KIO
+msgctxt "preferencesDownloadsLocation"
+msgid "Location:"
+msgstr "Staðsetning:"
+
+# from: GNOME Settings
+msgctxt "preferencesAppearanceTabtitle"
+msgid "Appearance"
+msgstr "Útlit"
+
+# from: KDE Dolphin
+msgctxt "preferencesTabsAlways"
+msgid "Always show tab bar"
+msgstr "Alltaf sýna flipastikuna"
+
+# from: LibreOffice
+msgctxt "preferencesTabsPosition"
+msgid "Position:"
+msgstr "Staðsetning:"
+
+# from: GNOME Shell
+msgctxt "preferencesDeveloperViewWindow"
+msgid "Window"
+msgstr "Gluggi"
+
+# from: GTK 3
+msgctxt "preferencesDeveloperViewTab"
+msgid "Tab"
+msgstr "Tab"
+
+# from: LibreOffice
+msgctxt "preferencesDeveloperViewEditor"
+msgid "Editor"
+msgstr "Ritstjóri"
+
+# from: GTK 3
+msgctxt "preferencesThemeTypeDefault"
+msgid "Default"
+msgstr "Sjálfgefið"
+
+# from: GTK 3
+msgctxt "preferencesTabLocTop"
+msgid "Top"
+msgstr "Efst"
+
+# from: GTK 3
+msgctxt "preferencesTabLocLeft"
+msgid "Left"
+msgstr "Vinstri"
+
+# from: GTK 3
+msgctxt "preferencesTabLocBottom"
+msgid "Bottom"
+msgstr "Neðst"
+
+# from: GTK 3
+msgctxt "preferencesTabLocRight"
+msgid "Right"
+msgstr "Hægri"
+
+# from: LibreOffice
+msgctxt "preferencesButtonTypeText"
+msgid "Text only"
+msgstr "Texta eingöngu"
+
+# from: LibreOffice
+msgctxt "preferencesContentTabtitle"
+msgid "Content"
+msgstr "Efni"
+
+# from: GNOME Settings
+msgctxt "preferencesAnimationEnable"
+msgid "Enable"
+msgstr "Virkja"
+
+# from: GTK 3
+msgctxt "preferencesFontsDefault"
+msgid "Default"
+msgstr "Sjálfgefið"
+
+# from: GTK 3
+msgctxt "preferencesFontsSize"
+msgid "Size"
+msgstr "Stærð"
+
+# from: GTK 3
+msgctxt "preferencesFontsPreview"
+msgid "_Preview"
+msgstr "Forskoða"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeSerif"
+msgid "Serif"
+msgstr "Broddletur (serif)"
+
+# from: KDE Frameworks
+msgctxt "preferencesFonttypeMonospace"
+msgid "Monospace"
+msgstr "Jafnbreitt (monospace)"
+
+# from: GNOME Settings
+msgctxt "preferencesPrivacyTabtitle"
+msgid "Privacy"
+msgstr "Gagnaleynd"
+
+# from: Xfce xfce4-panel
+msgctxt "preferencesGeneral"
+msgid "<b>General</b>"
+msgstr "<b>Almennt</b>"
+
+# from: GTK 3
+msgctxt "preferencesNetworkTabtitle"
+msgid "Network"
+msgstr "Netkerfi"
+
+# from: GTK 3
+msgctxt "preferencesProxyUsername"
+msgid "Username"
+msgstr "Notandanafn"
+
+# from: GTK 3
+msgctxt "preferencesProxyPassword"
+msgid "Password"
+msgstr "Lykilorð"
+
+# from: GTK 3
+msgctxt "preferencesPDFTabtitle"
+msgid "PDF"
+msgstr "PDF"
+
+# from: Xfce xfdesktop
+msgctxt "preferencesAppearance"
+msgid "<b>Appearance</b>"
+msgstr "<b>Útlit</b>"
+
+# from: KDE KIO
+msgctxt "SaveSource"
+msgid "Source"
+msgstr "Uppruni"
+
+# from: GTK 3
+msgctxt "SaveObject"
+msgid "Object"
+msgstr "Hlutur"
+
+# from: KDE KIO
+msgctxt "SaveLink"
+msgid "Link"
+msgstr "Tengill"
+
+# from: GTK 3
+msgctxt "SaveSelection"
+msgid "Selection"
+msgstr "Valið"
+
+# from: GNOME Settings
+msgctxt "con_cache"
+msgid "Cache"
+msgstr "Skyndiminni"
+
+# from: LibreOffice
+msgctxt "con_content"
+msgid "Content"
+msgstr "Efni"
+
+# from: Xfce xfce4-settings
+msgctxt "con_fonts"
+msgid "Fonts"
+msgstr "Leturgerðir"
+
+# from: LibreOffice
+msgctxt "con_image"
+msgid "Images"
+msgstr "Myndir"
+
+# from: KDE Dolphin
+msgctxt "con_inter"
+msgid "Interface"
+msgstr "Viðmót"
+
+# from: GNOME Settings
+msgctxt "con_lang"
+msgid "Language"
+msgstr "Tungumál"
+
+# from: GNOME Settings
+msgctxt "con_memory"
+msgid "Memory"
+msgstr "Minni"
+
+# from: GNOME Settings
+msgctxt "con_secure"
+msgid "Security"
+msgstr "Öryggi"
+
+# from: Firefox
+msgctxt "con_theme"
+msgid "Themes"
+msgstr "Þemu"
+
+# from: GTK 3
+msgctxt "con_general"
+msgid "General"
+msgstr "Almennt"
+
+# from: Xfce xfce4-settings
+msgctxt "con_rendering"
+msgid "Rendering"
+msgstr "Myndgerð"
+
+# from: GTK 3
+msgctxt "con_advanced"
+msgid "Advanced"
+msgstr "Ítarlegra"
+
+# from: GTK 3
+msgctxt "Preferences"
+msgid "Preferences"
+msgstr "Kjörstillingar"
+
+# from: KDE KIO
+msgctxt "HomePageURL"
+msgid "URL"
+msgstr "Slóð"
+
+# from: GTK 3
+msgctxt "Miscellaneous"
+msgid "Miscellaneous"
+msgstr "Ýmislegt"
+
+# from: GNOME Settings
+msgctxt "Screen"
+msgid "Screen"
+msgstr "Skjár"
+
+# from: GTK 3
+msgctxt "Theme"
+msgid "Theme"
+msgstr "Þema"
+
+# from: GTK 3
+msgctxt "Animations"
+msgid "Animations"
+msgstr "Hreyfingar"
+
+# from: GTK 3
+msgctxt "None"
+msgid "None"
+msgstr "Ekkert"
+
+# from: Xfce xfdesktop
+msgctxt "Scaled"
+msgid "Scaled"
+msgstr "Skalað"
+
+# from: GTK 3
+msgctxt "Resolution"
+msgid "Resolution"
+msgstr "Upplausn"
+
+# from: Xfce xfce4-settings
+msgctxt "DPI"
+msgid "DPI"
+msgstr "PÁT"
+
+# from: KDE Frameworks
+msgctxt "FontSerif"
+msgid "Serif"
+msgstr "Broddletur (serif)"
+
+# from: GTK 3
+msgctxt "Default"
+msgid "Default"
+msgstr "Sjálfgefið"
+
+# from: LibreOffice
+msgctxt "FontSize"
+msgid "Font size"
+msgstr "Leturstærð"
+
+# from: LibreOffice
+msgctxt "Minimum"
+msgid "Minimum"
+msgstr "Lágmark"
+
+# from: LibreOffice
+msgctxt "Pt"
+msgid "pt"
+msgstr "pt"
+
+# from: GTK 3
+msgctxt "Size"
+msgid "Size"
+msgstr "Stærð"
+
+# from: KDE Dolphin
+msgctxt "Duration"
+msgid "Duration"
+msgstr "Tímalengd"
+
+# from: KDE KIO
+msgctxt "Downloads"
+msgid "Downloads"
+msgstr "Sóttar skrár"
+
+# from: Firefox
+msgctxt "Clipboard"
+msgid "Clipboard"
+msgstr "Klippispjald"
+
+# from: GNOME Settings
+msgctxt "Enable"
+msgid "Enable"
+msgstr "Virkja"
+
+# from: KDE KIO
+msgctxt "Sticky"
+msgid "Sticky"
+msgstr "Fest"
+
+# from: Xfce xfce4-panel
+msgctxt "Behaviour"
+msgid "Behaviour"
+msgstr "Hegðun"
+
+# from: Xfce xfwm4
+msgctxt "Margins"
+msgid "Margins"
+msgstr "Spássíur"
+
+# from: GTK 3
+msgctxt "Top"
+msgid "Top"
+msgstr "Efst"
+
+# from: GTK 3
+msgctxt "Left"
+msgid "Left"
+msgstr "Vinstri"
+
+# from: GTK 3
+msgctxt "Right"
+msgid "Right"
+msgstr "Hægri"
+
+# from: GTK 3
+msgctxt "Bottom"
+msgid "Bottom"
+msgstr "Neðst"
+
+# from: GTK 3
+msgctxt "MM"
+msgid "mm"
+msgstr "mm"
+
+# from: GNOME Settings
+msgctxt "Scale"
+msgid "Scale"
+msgstr "Kvarða"
+
+# from: GNOME Settings
+msgctxt "Appearance"
+msgid "Appearance"
+msgstr "Útlit"

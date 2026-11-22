@@ -1,0 +1,31 @@
+# geany in et: the entries its own catalogue lacks, from the free desktops' translators (tools/l10nfill.py)
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: et\n"
+
+# from: AbiWord
+#: src/tagmanager/tm_parser.c:628
+msgid "Title"
+msgstr "Tiitel"
+
+# from: LibreOffice
+#: src/tagmanager/tm_parser.c:837
+msgid "Instances"
+msgstr "Isendid"
+
+# from: AbiWord
+#: src/tagmanager/tm_parser.c:1064
+msgid "Fields"
+msgstr "Väljad"
+
+# from: GNOME Settings
+#: src/tagmanager/tm_parser.c:1319
+msgid "Resources"
+msgstr "Ressursid"
+
+# from: Gnumeric
+#: src/tagmanager/tm_parser.c:1322
+msgid "Variable"
+msgstr "Muutuja"
