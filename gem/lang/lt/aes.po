@@ -205,8 +205,9 @@ msgstr "nėra adreso"
 msgid "signal"
 msgstr "signalas"
 
+# from: Debian Installer
 msgid "Gateway:"
-msgstr "Tinklų sietuvas:"
+msgstr "Tinklų sąsaja (gateway):"
 
 msgid "Name servers:"
 msgstr "Vardų serveriai:"

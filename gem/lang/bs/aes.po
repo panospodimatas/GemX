@@ -199,8 +199,9 @@ msgstr "nema adrese"
 msgid "signal"
 msgstr "signal"
 
+# from: Debian Installer
 msgid "Gateway:"
-msgstr "Mrežni prolaz:"
+msgstr "Gateway:"
 
 msgid "Name servers:"
 msgstr "DNS serveri:"

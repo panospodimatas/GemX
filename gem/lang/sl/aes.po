@@ -206,6 +206,7 @@ msgstr "ni naslova"
 msgid "signal"
 msgstr "signal"
 
+# from: Debian Installer
 msgid "Gateway:"
 msgstr "Prehod:"
 

@@ -203,8 +203,9 @@ msgstr "aadress puudub"
 msgid "signal"
 msgstr "signaal"
 
+# from: Debian Installer
 msgid "Gateway:"
-msgstr "Lüüs:"
+msgstr "Võrguvärav:"
 
 msgid "Name servers:"
 msgstr "Nimeserverid:"

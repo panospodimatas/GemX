@@ -198,8 +198,9 @@ msgstr "dim cyfeiriad"
 msgid "signal"
 msgstr "signal"
 
+# from: Debian Installer
 msgid "Gateway:"
-msgstr "Porth:"
+msgstr "Mynedfa:"
 
 msgid "Name servers:"
 msgstr "Gweinyddion enwau:"

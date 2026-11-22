@@ -51,8 +51,9 @@ msgstr "Pociep"
 msgid "Remove"
 msgstr "Skasuj"
 
+# from: Ubuntu Ubiquity
 msgid "Install"
-msgstr "Zainstaluj"
+msgstr "Instalacyjo"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
 msgstr "[1][Aplikacyje instaluje sie|i wyciepuje ino na samym|urzōndzyniu.][ OK ]"

@@ -206,6 +206,7 @@ msgstr "bez adresy"
 msgid "signal"
 msgstr "signál"
 
+# from: Debian Installer
 msgid "Gateway:"
 msgstr "Brána:"
 

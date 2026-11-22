@@ -207,8 +207,9 @@ msgstr "אין כתובת"
 msgid "signal"
 msgstr "אות"
 
+# from: Debian Installer
 msgid "Gateway:"
-msgstr "שער:"
+msgstr "שער גישה:"
 
 msgid "Name servers:"
 msgstr "שרתי שמות:"

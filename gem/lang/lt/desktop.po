@@ -779,8 +779,9 @@ msgstr "Spausdinimo eilė"
 msgid "channels"
 msgstr "kanalai"
 
+# from: LibreOffice
 msgid "of"
-msgstr "/"
+msgstr "iš"
 
 msgid "streams playing"
 msgstr "srautai groja"

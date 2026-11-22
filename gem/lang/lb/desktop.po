@@ -49,6 +49,7 @@ msgstr "Ofbriechen"
 msgid "Remove"
 msgstr "Ewechmaachen"
 
+# from: Ubuntu Ubiquity
 msgid "Install"
 msgstr "Installéieren"
 
@@ -254,8 +255,9 @@ msgstr "Programmer, déi vun elo un gestart ginn, benotzen dës."
 msgid "Keyboards"
 msgstr "Tastaturen"
 
+# from: Ubuntu Ubiquity
 msgid "Add…"
-msgstr "Derbäisetzen…"
+msgstr "Bäifügen…"
 
 msgid "The one chosen is in force, for every program."
 msgstr "Déi gewielt gëllt direkt, fir all Programm."

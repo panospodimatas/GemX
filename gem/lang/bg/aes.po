@@ -204,6 +204,7 @@ msgstr "няма адрес"
 msgid "signal"
 msgstr "сигнал"
 
+# from: Debian Installer
 msgid "Gateway:"
 msgstr "Шлюз:"
 

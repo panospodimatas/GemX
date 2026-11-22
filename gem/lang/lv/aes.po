@@ -205,6 +205,7 @@ msgstr "nav adreses"
 msgid "signal"
 msgstr "signāls"
 
+# from: Debian Installer
 msgid "Gateway:"
 msgstr "Vārteja:"
 

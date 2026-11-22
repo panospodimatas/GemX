@@ -199,6 +199,7 @@ msgstr "gan seoladh"
 msgid "signal"
 msgstr "comhartha"
 
+# from: Debian Installer
 msgid "Gateway:"
 msgstr "Geata:"
 

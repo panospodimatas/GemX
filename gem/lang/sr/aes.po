@@ -206,6 +206,7 @@ msgstr "нема адресе"
 msgid "signal"
 msgstr "сигнал"
 
+# from: Debian Installer
 msgid "Gateway:"
 msgstr "Мрежни пролаз:"
 

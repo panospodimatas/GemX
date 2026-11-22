@@ -200,8 +200,9 @@ msgstr "pa adresë"
 msgid "signal"
 msgstr "sinjali"
 
+# from: Debian Installer
 msgid "Gateway:"
-msgstr "Porta hyrëse:"
+msgstr "Gateway:"
 
 msgid "Name servers:"
 msgstr "Serverat e emrave:"

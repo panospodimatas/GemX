@@ -51,6 +51,7 @@ msgstr "Anulëjë"
 msgid "Remove"
 msgstr "Rëmôj"
 
+# from: Ubuntu Ubiquity
 msgid "Install"
 msgstr "Instalëjë"
 
@@ -196,6 +197,7 @@ msgstr "Zwãk"
 msgid "Locale"
 msgstr "Regiona ë jãzëk"
 
+# from: Ubuntu Ubiquity
 msgid "Keyboard"
 msgstr "Klawiatura"
 
@@ -247,6 +249,7 @@ msgstr "Programë zrëszóné òd terô bãdą jich ùżiwac."
 msgid "Keyboards"
 msgstr "Klawiaturë"
 
+# from: Ubuntu Ubiquity
 msgid "Add…"
 msgstr "Dodôj…"
 

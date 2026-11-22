@@ -204,8 +204,9 @@ msgstr "ekkert vistfang"
 msgid "signal"
 msgstr "merki"
 
+# from: Debian Installer
 msgid "Gateway:"
-msgstr "Gátt:"
+msgstr "Netgátt (gateway):"
 
 msgid "Name servers:"
 msgstr "Nafnaþjónar:"

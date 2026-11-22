@@ -206,6 +206,7 @@ msgstr "helbiderik ez"
 msgid "signal"
 msgstr "seinalea"
 
+# from: Debian Installer
 msgid "Gateway:"
 msgstr "Atebidea:"
 
