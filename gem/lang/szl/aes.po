@@ -42,9 +42,11 @@ msgstr "We GEMDOS-ie stoł sie|feler."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(feler GEMDOS %d)][Pociep]"
 
+# from: LibreOffice
 msgid "Cancel"
 msgstr "Pociep"
 
+# from: LibreOffice
 msgid "OK"
 msgstr "OK"
 
@@ -57,28 +59,34 @@ msgstr "Ôbiōr:"
 msgid "Select a file"
 msgstr "Ôbier zbiōr"
 
+# from: LibreOffice
 msgid "Font"
-msgstr "Czcionka"
+msgstr "Fōnt"
 
 msgid "Set"
 msgstr "Nasztaluj"
 
+# from: LibreOffice
 msgid "Fonts"
-msgstr "Czcionki"
+msgstr "Fōnty"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
 msgstr "Durkarka:"
 
+# from: LibreOffice
 msgid "File:"
 msgstr "Zbiōr:"
 
+# from: Firefox
 msgid "Choose..."
 msgstr "Ôbier..."
 
+# from: LibreOffice
 msgid "Pages:"
 msgstr "Strōny:"
 
+# from: LibreOffice
 msgid "All"
 msgstr "Wszyjske"
 
@@ -94,12 +102,15 @@ msgstr "Kopije:"
 msgid "Paper:"
 msgstr "Papiōr:"
 
+# from: LibreOffice
 msgid "Orientation:"
-msgstr "Ôrijyntacyjo:"
+msgstr "Ôriyntacyjo:"
 
+# from: LibreOffice
 msgid "Portrait"
 msgstr "Piōnowo"
 
+# from: LibreOffice
 msgid "Landscape"
 msgstr "Poziōmo"
 
@@ -127,8 +138,9 @@ msgstr "Dwustrōnnie, dugo krawyndź"
 msgid "Both, short edge"
 msgstr "Dwustrōnnie, krōtko krawyndź"
 
+# from: LibreOffice
 msgid "Print"
-msgstr "Durkuj"
+msgstr "Wydurkuj"
 
 msgid "Page setup"
 msgstr "Sztelōnki strōny"
@@ -155,6 +167,7 @@ msgstr "Ô programie %s..."
 msgid "Console"
 msgstr "Kōnsola"
 
+# from: LibreOffice
 msgid "File"
 msgstr "Zbiōr"
 
@@ -199,8 +212,9 @@ msgstr "PM"
 msgid "Volume"
 msgstr "Głośność"
 
+# from: Firefox
 msgid "Mute"
-msgstr "Wycisz"
+msgstr "Wyłōncz klang"
 
 msgid "No sound device"
 msgstr "Niy ma klangowego urzōndzynio"

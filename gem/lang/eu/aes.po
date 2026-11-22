@@ -42,12 +42,15 @@ msgstr "Errore bat gertatu da|GEMDOSen."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(GEMDOS errorea %d)][Utzi]"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Utzi"
 
+# from: GTK 3
 msgid "OK"
 msgstr "Ados"
 
+# from: Geany
 msgid "Directory:"
 msgstr "Direktorioa:"
 
@@ -57,12 +60,15 @@ msgstr "Hautapena:"
 msgid "Select a file"
 msgstr "Hautatu fitxategi bat"
 
+# from: GTK 3
 msgid "Font"
 msgstr "Letra-tipoa"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Ezarri"
 
+# from: Xfce Settings
 msgid "Fonts"
 msgstr "Letra-tipoak"
 
@@ -70,36 +76,45 @@ msgstr "Letra-tipoak"
 msgid "Printer:"
 msgstr "Inprimagailua:"
 
+# from: Gnumeric
 msgid "File:"
 msgstr "Fitxategia:"
 
+# from: KDE Dolphin
 msgid "Choose..."
 msgstr "Aukeratu..."
 
+# from: GTK 3
 msgid "Pages:"
-msgstr "Orriak:"
+msgstr "Orrialdeak:"
 
+# from: Gnumeric
 msgid "All"
 msgstr "Denak"
 
+# from: Gnumeric
 msgid "From"
 msgstr "Nondik"
 
 msgid "to"
 msgstr "nora"
 
+# from: GTK 3
 msgid "Copies:"
 msgstr "Kopiak:"
 
 msgid "Paper:"
 msgstr "Papera:"
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "Orientazioa:"
 
+# from: GTK 3
 msgid "Portrait"
 msgstr "Bertikala"
 
+# from: GTK 3
 msgid "Landscape"
 msgstr "Horizontala"
 
@@ -109,6 +124,7 @@ msgstr "Kolorea:"
 msgid "Colour"
 msgstr "Kolorea"
 
+# from: KDE Dolphin
 msgid "Grey"
 msgstr "Grisa"
 
@@ -127,6 +143,7 @@ msgstr "Bi aldeak, ertz luzea"
 msgid "Both, short edge"
 msgstr "Bi aldeak, ertz laburra"
 
+# from: GTK 3
 msgid "Print"
 msgstr "Inprimatu"
 
@@ -142,9 +159,11 @@ msgstr "Inprimagailurik ez"
 msgid "Print to a PDF file"
 msgstr "Inprimatu PDF fitxategi batera"
 
+# from: GTK 3
 msgid "Calculator"
 msgstr "Kalkulagailua"
 
+# from: GTK 3
 msgid " Calculator "
 msgstr " Kalkulagailua "
 
@@ -155,9 +174,11 @@ msgstr "%s(r)i buruz..."
 msgid "Console"
 msgstr "Kontsola"
 
+# from: GTK 3
 msgid "File"
 msgstr "Fitxategia"
 
+# from: GNOME libadwaita
 msgid "Exit"
 msgstr "Irten"
 
@@ -172,8 +193,9 @@ msgstr "Ez dago sarera konektatuta"
 msgid "wired"
 msgstr "kablebidezkoa"
 
+# from: GNOME Settings
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr "Wifia"
 
 msgid "not connected"
 msgstr "konektatu gabe"
@@ -196,9 +218,11 @@ msgstr "AM"
 msgid "pm"
 msgstr "PM"
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Bolumena"
 
+# from: GNOME Settings
 msgid "Mute"
 msgstr "Mututu"
 

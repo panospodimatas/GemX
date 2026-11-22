@@ -42,11 +42,13 @@ msgstr "Villa kom upp|í GEMDOS."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(GEMDOS-villa %d)][Hætta við]"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Hætta við"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Í lagi"
 
 msgid "Directory:"
 msgstr "Mappa:"
@@ -54,15 +56,19 @@ msgstr "Mappa:"
 msgid "Selection:"
 msgstr "Val:"
 
+# from: GNOME Settings
 msgid "Select a file"
 msgstr "Veldu skrá"
 
+# from: GTK 3
 msgid "Font"
-msgstr "Leturgerð"
+msgstr "Letur"
 
+# from: GNOME Settings
 msgid "Set"
-msgstr "Stilla"
+msgstr "Setja"
 
+# from: Xfce Settings
 msgid "Fonts"
 msgstr "Leturgerðir"
 
@@ -70,38 +76,47 @@ msgstr "Leturgerðir"
 msgid "Printer:"
 msgstr "Prentari:"
 
+# from: Xfce Panel
 msgid "File:"
 msgstr "Skrá:"
 
+# from: KDE Dolphin
 msgid "Choose..."
-msgstr "Velja..."
+msgstr "Veldu..."
 
+# from: GTK 3
 msgid "Pages:"
-msgstr "Síður:"
+msgstr "Blaðsíður:"
 
+# from: KDE Frameworks
 msgid "All"
-msgstr "Allar"
+msgstr "Allt"
 
+# from: GNOME Settings
 msgid "From"
 msgstr "Frá"
 
 msgid "to"
 msgstr "til"
 
+# from: GTK 3
 msgid "Copies:"
-msgstr "Afrit:"
+msgstr "Eintök:"
 
 msgid "Paper:"
 msgstr "Pappír:"
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "Snúningur:"
 
+# from: GTK 3
 msgid "Portrait"
-msgstr "Langsnið"
+msgstr "Lóðrétt"
 
+# from: GTK 3
 msgid "Landscape"
-msgstr "Þversnið"
+msgstr "Lárétt"
 
 msgid "Colour:"
 msgstr "Litur:"
@@ -109,8 +124,9 @@ msgstr "Litur:"
 msgid "Colour"
 msgstr "Í lit"
 
+# from: KDE Dolphin
 msgid "Grey"
-msgstr "Grátóna"
+msgstr "Grátt"
 
 msgid "Quality:"
 msgstr "Gæði:"
@@ -127,6 +143,7 @@ msgstr "Báðum megin, langbrún"
 msgid "Both, short edge"
 msgstr "Báðum megin, skammbrún"
 
+# from: GTK 3
 msgid "Print"
 msgstr "Prenta"
 
@@ -142,9 +159,11 @@ msgstr "Enginn prentari"
 msgid "Print to a PDF file"
 msgstr "Prenta í PDF-skrá"
 
+# from: GTK 3
 msgid "Calculator"
 msgstr "Reiknivél"
 
+# from: GTK 3
 msgid " Calculator "
 msgstr " Reiknivél "
 
@@ -155,6 +174,7 @@ msgstr "Um %s..."
 msgid "Console"
 msgstr "Útstöð"
 
+# from: GTK 3
 msgid "File"
 msgstr "Skrá"
 
@@ -171,8 +191,9 @@ msgstr "Ekki tengt við net"
 msgid "wired"
 msgstr "snúrutengt"
 
+# from: GNOME Settings
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr "Þráðlaust net"
 
 msgid "not connected"
 msgstr "ekki tengt"
@@ -195,11 +216,13 @@ msgstr "f.h."
 msgid "pm"
 msgstr "e.h."
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Hljóðstyrkur"
 
+# from: GNOME Settings
 msgid "Mute"
-msgstr "Þagga"
+msgstr "Þagga niður"
 
 msgid "No sound device"
 msgstr "Ekkert hljóðtæki"

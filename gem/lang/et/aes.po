@@ -42,14 +42,17 @@ msgstr "GEMDOS-is tekkis|viga."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(GEMDOS-i viga %d)][Loobu]"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Loobu"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Olgu"
 
+# from: Geany
 msgid "Directory:"
-msgstr "Kataloog:"
+msgstr "Kaustad:"
 
 msgid "Selection:"
 msgstr "Valik:"
@@ -57,12 +60,15 @@ msgstr "Valik:"
 msgid "Select a file"
 msgstr "Vali fail"
 
+# from: GTK 3
 msgid "Font"
-msgstr "Font"
+msgstr "Kirjatüüp"
 
+# from: AbiWord
 msgid "Set"
 msgstr "Määra"
 
+# from: Xfce Settings
 msgid "Fonts"
 msgstr "Fondid"
 
@@ -70,38 +76,47 @@ msgstr "Fondid"
 msgid "Printer:"
 msgstr "Printer:"
 
+# from: Gnumeric
 msgid "File:"
 msgstr "Fail:"
 
+# from: Firefox
 msgid "Choose..."
 msgstr "Vali..."
 
+# from: GTK 3
 msgid "Pages:"
 msgstr "Leheküljed:"
 
+# from: Gnumeric
 msgid "All"
 msgstr "Kõik"
 
 msgid "From"
 msgstr "Alates"
 
+# from: AbiWord
 msgid "to"
 msgstr "kuni"
 
+# from: GTK 3
 msgid "Copies:"
 msgstr "Koopiaid:"
 
 msgid "Paper:"
 msgstr "Paber:"
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "Suund:"
 
+# from: GTK 3
 msgid "Portrait"
-msgstr "Püstpaigutus"
+msgstr "Püstine"
 
+# from: GTK 3
 msgid "Landscape"
-msgstr "Rõhtpaigutus"
+msgstr "Rõhtne"
 
 msgid "Colour:"
 msgstr "Värv:"
@@ -127,8 +142,9 @@ msgstr "Kahepoolne, pikk serv"
 msgid "Both, short edge"
 msgstr "Kahepoolne, lühike serv"
 
+# from: GTK 3
 msgid "Print"
-msgstr "Prindi"
+msgstr "Printimine"
 
 msgid "Page setup"
 msgstr "Lehekülje häälestus"
@@ -142,9 +158,11 @@ msgstr "Printer puudub"
 msgid "Print to a PDF file"
 msgstr "Prindi PDF-faili"
 
+# from: GTK 3
 msgid "Calculator"
 msgstr "Kalkulaator"
 
+# from: GTK 3
 msgid " Calculator "
 msgstr " Kalkulaator "
 
@@ -155,6 +173,7 @@ msgstr "%s teave..."
 msgid "Console"
 msgstr "Konsool"
 
+# from: GTK 3
 msgid "File"
 msgstr "Fail"
 
@@ -171,6 +190,7 @@ msgstr "Pole võrguga ühendatud"
 msgid "wired"
 msgstr "juhtmega"
 
+# from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
@@ -195,11 +215,13 @@ msgstr "EL"
 msgid "pm"
 msgstr "PL"
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Helitugevus"
 
+# from: Firefox
 msgid "Mute"
-msgstr "Vaigista"
+msgstr "Summuta"
 
 msgid "No sound device"
 msgstr "Heliseade puudub"

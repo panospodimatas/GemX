@@ -6,12 +6,14 @@ msgstr ""
 "Language: bg\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# from: GTK 3
 msgid "Desktop"
 msgstr "Работен плот"
 
 msgid "Console"
 msgstr "Конзола"
 
+# from: GTK 3
 msgid "Trash"
 msgstr "Кошче"
 
@@ -38,15 +40,19 @@ msgstr "Да се инсталира ли %s?"
 msgid "Replace %s with this version?"
 msgstr "Да се замени ли %s с тази версия?"
 
+# from: GNOME Settings
 msgid "Remove %s?"
-msgstr "Да се премахне ли %s?"
+msgstr "Премахване на %s?"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Отказ"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Премахване"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "Инсталиране"
 
@@ -88,75 +94,96 @@ msgstr "[1][Прозорецът на конзолата не|можа да бъ
 msgid "[1][No application opens|this document.][ OK ]"
 msgstr "[1][Няма приложение, което|отваря този документ.][ OK ]"
 
+# from: GNOME Settings
 msgid "Appearance"
 msgstr "Външен вид"
 
+# from: GTK 3
 msgid "Theme"
 msgstr "Тема"
 
 msgid "Light or dark"
 msgstr "Светла или тъмна"
 
+# from: Xfce Settings
 msgid "Light"
 msgstr "Светла"
 
+# from: GNOME Settings
 msgid "Dark"
-msgstr "Тъмна"
+msgstr "Тъмен"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Добре"
 
+# from: GTK 3
 msgid "Default"
-msgstr "По подразбиране"
+msgstr "Стандартен"
 
+# from: GTK 3
 msgid "Blue"
-msgstr "Син"
+msgstr "Синьо"
 
+# from: GNOME Settings
 msgid "Teal"
-msgstr "Синьозелен"
+msgstr "Синьо-зелено"
 
+# from: GTK 3
 msgid "Green"
-msgstr "Зелен"
+msgstr "Зелено"
 
+# from: GTK 3
 msgid "Yellow"
-msgstr "Жълт"
+msgstr "Жълто"
 
+# from: GTK 3
 msgid "Orange"
-msgstr "Оранжев"
+msgstr "Оранжево"
 
+# from: GTK 3
 msgid "Red"
-msgstr "Червен"
+msgstr "Червено"
 
+# from: GNOME Settings
 msgid "Pink"
-msgstr "Розов"
+msgstr "Розово"
 
+# from: GTK 3
 msgid "Purple"
-msgstr "Лилав"
+msgstr "Виолетово"
 
+# from: GNOME Settings
 msgid "Slate"
-msgstr "Графитен"
+msgstr "Тъмносиво"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Акцентен цвят"
+msgstr "Ударение"
 
+# from: GTK 3
 msgid "Greek"
-msgstr "Гръцка"
+msgstr "Гръцки"
 
+# from: LibreOffice
 msgid "Russian"
-msgstr "Руска"
+msgstr "Руски"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: Geany
 msgid "Turkish"
-msgstr "Турска"
+msgstr "Турски"
 
+# from: LibreOffice
 msgid "Number:"
-msgstr "Число:"
+msgstr "Брой:"
 
 msgid "Money:"
 msgstr "Пари:"
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Дата и час:"
 
@@ -178,33 +205,42 @@ msgstr "Все още няма: звуковият сървър ще дойде 
 msgid "Not there yet: printing comes in a later version."
 msgstr "Все още няма: печатът ще дойде в по-късна версия."
 
+# from: GTK 3
 msgid "Network"
 msgstr "Мрежа"
 
+# from: Gnumeric
 msgid "Screen"
 msgstr "Екран"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Звук"
 
+# from: LibreOffice
 msgid "Locale"
-msgstr "Регион и език"
+msgstr "Локал"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Клавиатура"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Принтери"
 
+# from: Thunderbird
 msgid "Connection"
 msgstr "Връзка"
 
 msgid "The machine's name"
 msgstr "Име на компютъра"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Задаване"
 
+# from: GTK 3
 msgid "Now"
 msgstr "Сега"
 
@@ -229,6 +265,7 @@ msgstr "Външен вид…"
 msgid "Language and region"
 msgstr "Език и регион"
 
+# from: Gnumeric
 msgid "Formats"
 msgstr "Формати"
 
@@ -241,6 +278,7 @@ msgstr "Програмите, стартирани отсега нататък, 
 msgid "Keyboards"
 msgstr "Клавиатури"
 
+# from: Gnumeric
 msgid "Add…"
 msgstr "Добавяне…"
 
@@ -253,44 +291,54 @@ msgstr "Ctrl+Shift: следващата клавиатура."
 msgid "Try it:"
 msgstr "Опитайте:"
 
+# from: GTK 3
 msgid "Close"
 msgstr "Затваряне"
 
+# from: Gnumeric
 msgid "Settings"
 msgstr "Настройки"
 
+# from: GTK 3
 msgid "File"
 msgstr "Файл"
 
+# from: Geany
 msgid "View"
 msgstr "Изглед"
 
+# from: Gnumeric
 msgid "Options"
 msgstr "Опции"
 
 msgid "Information…"
 msgstr "Информация…"
 
+# from: GTK 3
 msgid "Open"
 msgstr "Отваряне"
 
 msgid "Info/Rename…"
 msgstr "Информация/Преименуване…"
 
+# from: KDE KIO
 msgid "New Folder…"
 msgstr "Нова папка…"
 
+# from: Xfce libxfce4ui
 msgid "Close window"
-msgstr "Затваряне на прозореца"
+msgstr "Затваряне на прозорец"
 
+# from: LibreOffice
 msgid "Format…"
-msgstr "Форматиране…"
+msgstr "Формат…"
 
 msgid "To Output"
 msgstr "Към изхода"
 
+# from: GTK 3
 msgid "Quit"
-msgstr "Изход"
+msgstr "Спиране на програмата"
 
 msgid "Show contents"
 msgstr "Показване на съдържанието"
@@ -304,18 +352,23 @@ msgstr "Показване като икони"
 msgid "Show as Text"
 msgstr "Показване като текст"
 
+# from: KDE KIO
 msgid "Sort by Name"
-msgstr "Подреждане по име"
+msgstr "Сортиране по име"
 
+# from: KDE KIO
 msgid "Sort by Date"
-msgstr "Подреждане по дата"
+msgstr "Сортиране по дата"
 
+# from: KDE KIO
 msgid "Sort by Size"
-msgstr "Подреждане по размер"
+msgstr "Сортиране по размер"
 
+# from: KDE KIO
 msgid "Sort by Type"
-msgstr "Подреждане по тип"
+msgstr "Сортиране по тип"
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Настройки…"
 
@@ -340,15 +393,19 @@ msgstr "[1][Първо изберете файл|или папка.][ OK ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Дисковете и кошчето нямат|име, което да се промени.][ OK ]"
 
+# from: GTK 3
 msgid "Type:"
-msgstr "Тип:"
+msgstr "Вид:"
 
+# from: GTK 3
 msgid "Application"
-msgstr "Приложение"
+msgstr "Програма"
 
+# from: Xfce exo
 msgid "Folder"
 msgstr "Папка"
 
+# from: GTK 3
 msgid "Program"
 msgstr "Програма"
 
@@ -360,11 +417,13 @@ msgid_plural "Holds %d items"
 msgstr[0] "Съдържа %d елемент"
 msgstr[1] "Съдържа %d елемента"
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Размер:"
 
+# from: GNOME Settings
 msgid "bytes"
-msgstr "байта"
+msgstr "байтове"
 
 msgid "Changed:"
 msgstr "Променен:"
@@ -372,6 +431,7 @@ msgstr "Променен:"
 msgid "Info/Rename"
 msgstr "Информация/Преименуване"
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Име:"
 
@@ -381,6 +441,7 @@ msgstr "[1][Това не е допустимо име|за файл.][ OK ]"
 msgid "[1][It could not be renamed.][ OK ]"
 msgstr "[1][Не можа да бъде преименувано.][ OK ]"
 
+# from: KDE KIO
 msgid "New Folder"
 msgstr "Нова папка"
 
@@ -396,6 +457,7 @@ msgstr "[1][Папката не можа да бъде|създадена.][ OK 
 msgid "Desktop info…"
 msgstr "Информация за работния плот…"
 
+# from: KDE Frameworks
 msgid "Search…"
 msgstr "Търсене…"
 
@@ -408,6 +470,7 @@ msgstr "Затваряне на папката"
 msgid "Close top window"
 msgstr "Затваряне на горния прозорец"
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
 msgstr "Превключване на прозорците"
 
@@ -417,6 +480,7 @@ msgstr "Избиране на всичко"
 msgid "Set file mask…"
 msgstr "Маска на файловете…"
 
+# from: KDE Dolphin
 msgid "Delete…"
 msgstr "Изтриване…"
 
@@ -429,17 +493,20 @@ msgstr "Като икони"
 msgid "Show as text"
 msgstr "Като текст"
 
+# from: Thunderbird
 msgid "Sort by name"
-msgstr "По име"
+msgstr "Сортиране по име"
 
 msgid "Sort by type"
 msgstr "По тип"
 
+# from: Thunderbird
 msgid "Sort by size"
-msgstr "По размер"
+msgstr "Сортиране по големина"
 
+# from: Thunderbird
 msgid "Sort by date"
-msgstr "По дата"
+msgstr "Сортиране по дата"
 
 msgid "No sort"
 msgstr "Без подреждане"
@@ -486,9 +553,11 @@ msgstr "Потвърждаване на изтриване:"
 msgid "Confirm overwrites:"
 msgstr "Потвърждаване на презаписване:"
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Да"
 
+# from: GTK 3
 msgid "No"
 msgstr "Не"
 
@@ -520,20 +589,25 @@ msgstr[1] "[2][Преместване на %d елемента|в кошчето
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][%.30s вече съществува.|Да се замени ли?][Пропускане|Замяна]"
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Принтер"
 
+# from: Xfce Thunar
 msgid "Icon:"
 msgstr "Икона:"
 
+# from: GNOME Shell
 msgid "Window"
-msgstr "Прозорец"
+msgstr "Прозорeц"
 
+# from: LibreOffice
 msgid "Auto"
-msgstr "Авто"
+msgstr "Автоматично"
 
+# from: Gnumeric
 msgid "Normal"
-msgstr "Нормален"
+msgstr "Нормално"
 
 msgid "Boot status:"
 msgstr "Състояние при зареждане:"
@@ -547,6 +621,7 @@ msgstr "Параметър:"
 msgid "Full path"
 msgstr "Пълен път"
 
+# from: LibreOffice
 msgid "File name"
 msgstr "Име на файл"
 
@@ -568,15 +643,18 @@ msgstr "Дискета"
 msgid "Removable disk"
 msgstr "Сменяем диск"
 
+# from: GTK 3
 msgid "Document"
 msgstr "Документ"
 
 msgid "RAM disk"
 msgstr "RAM диск"
 
+# from: GTK 3
 msgid "System"
-msgstr "Система"
+msgstr "Системен"
 
+# from: GTK 3
 msgid "CD-ROM"
 msgstr "CD-ROM"
 
@@ -620,18 +698,23 @@ msgstr "Опашка: %d задания"
 msgid "The queue: empty"
 msgstr "Опашка: празна"
 
+# from: Firefox
 msgid "Make default"
-msgstr "Задаване по подразбиране"
+msgstr "Задаване като стандартен"
 
+# from: GNOME Settings
 msgid "Test page"
 msgstr "Пробна страница"
 
+# from: KDE Frameworks
 msgid "Find…"
-msgstr "Намиране…"
+msgstr "Търсене…"
 
+# from: KDE KIO
 msgid "Address:"
 msgstr "Адрес:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Добавяне"
 
@@ -650,14 +733,17 @@ msgstr "Нито един принтер в мрежата не отговори
 msgid "Type an address: ipp://host/ipp/print, socket://host"
 msgstr "Въведете адрес: ipp://host/ipp/print, socket://host"
 
+# from: GTK 3
 msgid "Job"
-msgstr "Задание"
+msgstr "Задача"
 
+# from: GTK 3
 msgid "State"
 msgstr "Състояние"
 
+# from: GTK 3
 msgid "Pages"
-msgstr "Страници"
+msgstr "Страници:"
 
 msgid "printing"
 msgstr "печата се"
@@ -680,6 +766,7 @@ msgstr "След тези чакат още задания."
 msgid "Cancel job"
 msgstr "Отмяна на заданието"
 
+# from: KDE KIO
 msgid "Retry"
 msgstr "Повторен опит"
 
@@ -689,6 +776,7 @@ msgstr "Опашка за печат"
 msgid "channels"
 msgstr "канала"
 
+# from: LibreOffice
 msgid "of"
 msgstr "от"
 
@@ -708,18 +796,23 @@ msgid "Output: none (no headphone jack here)."
 msgstr "Изход: няма (тук няма жак за слушалки)."
 
 # a script opened: shown, edited or run
+# from: Gnumeric
 msgid "Show"
 msgstr "Показване"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "Редактиране"
 
+# from: Geany
 msgid "Run"
-msgstr "Изпълнение"
+msgstr "Изпълни"
 
+# from: GTK 3
 msgid "Previous"
-msgstr "Назад"
+msgstr "Предишен"
 
+# from: GTK 3
 msgid "Next"
 msgstr "Напред"
 
@@ -776,8 +869,9 @@ msgstr "[1][%.30s изисква по-нова|версия на GemX: %.10s.][ 
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX вер. π (%s),|ревизия %s||Работният плот на GEM,|64-битов, за Raspberry Pi 3][ OK |Автори]"
 
+# from: GTK 3
 msgid "Credits"
-msgstr "Автори"
+msgstr "Заслуги"
 
 msgid "Keep in Dock"
 msgstr "Задържане в Dock"
@@ -815,11 +909,13 @@ msgstr "Работният плот на GEM, 64-битов, на NetBSD"
 msgid "Remote login (SSH)"
 msgstr "Отдалечено влизане (SSH)"
 
+# from: GNOME Settings
 msgid "On"
-msgstr "Вкл."
+msgstr "Включване"
 
+# from: GNOME Settings
 msgid "Off"
-msgstr "Изкл."
+msgstr "Изключване"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
@@ -831,12 +927,14 @@ msgstr "За компютъра, за всички: изисква се паро
 msgid "to change the machine's time zone"
 msgstr "за да се промени часовата зона на компютъра"
 
+# from: GNOME Settings
 msgid "More…"
-msgstr "Още…"
+msgstr "Допълнителни…"
 
 msgid "Compress"
 msgstr "Компресиране"
 
+# from: GTK 3
 msgid "Archive"
 msgstr "Архив"
 
@@ -861,32 +959,39 @@ msgstr "Западна Европа"
 msgid "Central Europe"
 msgstr "Централна Европа"
 
+# from: GTK 3
 msgid "Arabic"
-msgstr "Арабска"
+msgstr "Арабски"
 
 msgid "Text and file names: UTF-8"
 msgstr "Текстове и имена на файлове: UTF-8"
 
+# from: Geany
 msgid "Baltic"
-msgstr "Балтийска"
+msgstr "Балтийски"
 
 msgid "South Europe"
 msgstr "Южна Европа"
 
+# from: GTK 3
 msgid "Cyrillic"
 msgstr "Кирилица"
 
+# from: LibreOffice
 msgid "Icelandic"
-msgstr "Исландска"
+msgstr "Исландски"
 
+# from: GTK 3
 msgid "Hebrew"
 msgstr "Иврит"
 
+# from: LibreOffice
 msgid "Ukrainian"
-msgstr "Украинска"
+msgstr "Украински"
 
+# from: LibreOffice
 msgid "Belarusian"
-msgstr "Беларуска"
+msgstr "Белоруски"
 
 msgid "Atari ST (no Atari set for this language)"
 msgstr "Atari ST (няма набор на Atari за този език)"

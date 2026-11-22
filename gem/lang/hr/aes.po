@@ -42,9 +42,11 @@ msgstr "U GEMDOS-u se dogodila|pogreška."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(GEMDOS pogreška %d)][Odustani]"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Odustani"
 
+# from: GTK 3
 msgid "OK"
 msgstr "U redu"
 
@@ -54,15 +56,19 @@ msgstr "Mapa:"
 msgid "Selection:"
 msgstr "Odabir:"
 
+# from: GNOME Settings
 msgid "Select a file"
-msgstr "Odaberite datoteku"
+msgstr "Odaberi datoteku"
 
+# from: GTK 3
 msgid "Font"
-msgstr "Font"
+msgstr "Slova"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Postavi"
 
+# from: Xfce Settings
 msgid "Fonts"
 msgstr "Fontovi"
 
@@ -70,38 +76,47 @@ msgstr "Fontovi"
 msgid "Printer:"
 msgstr "Pisač:"
 
+# from: Gnumeric
 msgid "File:"
-msgstr "Datoteka:"
+msgstr "Popuni"
 
+# from: Firefox
 msgid "Choose..."
-msgstr "Odaberi..."
+msgstr "Odaberi ..."
 
+# from: GTK 3
 msgid "Pages:"
 msgstr "Stranice:"
 
+# from: Gnumeric
 msgid "All"
 msgstr "Sve"
 
+# from: GNOME Settings
 msgid "From"
 msgstr "Od"
 
 msgid "to"
 msgstr "do"
 
+# from: GTK 3
 msgid "Copies:"
 msgstr "Kopije:"
 
 msgid "Paper:"
 msgstr "Papir:"
 
+# from: GTK 3
 msgid "Orientation:"
-msgstr "Usmjerenje:"
+msgstr "Orijentacija:"
 
+# from: GTK 3
 msgid "Portrait"
-msgstr "Okomito"
+msgstr "Uspravno"
 
+# from: GTK 3
 msgid "Landscape"
-msgstr "Vodoravno"
+msgstr "Položeno"
 
 msgid "Colour:"
 msgstr "Boja:"
@@ -127,8 +142,9 @@ msgstr "Obostrano, duži rub"
 msgid "Both, short edge"
 msgstr "Obostrano, kraći rub"
 
+# from: GTK 3
 msgid "Print"
-msgstr "Ispiši"
+msgstr "Ispis"
 
 msgid "Page setup"
 msgstr "Postavljanje stranice"
@@ -142,9 +158,11 @@ msgstr "Nema pisača"
 msgid "Print to a PDF file"
 msgstr "Ispis u PDF datoteku"
 
+# from: GTK 3
 msgid "Calculator"
 msgstr "Kalkulator"
 
+# from: GTK 3
 msgid " Calculator "
 msgstr " Kalkulator "
 
@@ -155,6 +173,7 @@ msgstr "O programu %s..."
 msgid "Console"
 msgstr "Konzola"
 
+# from: GTK 3
 msgid "File"
 msgstr "Datoteka"
 
@@ -171,8 +190,9 @@ msgstr "Nije povezano s mrežom"
 msgid "wired"
 msgstr "žičano"
 
+# from: GNOME Settings
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr "Bežična mreža"
 
 msgid "not connected"
 msgstr "nije povezano"
@@ -195,11 +215,13 @@ msgstr "AM"
 msgid "pm"
 msgstr "PM"
 
+# from: GTK 3
 msgid "Volume"
-msgstr "Glasnoća"
+msgstr "Glasnoća zvuka"
 
+# from: GNOME Settings
 msgid "Mute"
-msgstr "Bez zvuka"
+msgstr "Utišaj"
 
 msgid "No sound device"
 msgstr "Nema zvučnog uređaja"

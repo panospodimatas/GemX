@@ -42,12 +42,15 @@ msgstr "У GEMDOS-у је дошло|до грешке."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(GEMDOS грешка %d)][Откажи]"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Откажи"
 
+# from: GTK 3
 msgid "OK"
 msgstr "У реду"
 
+# from: Geany
 msgid "Directory:"
 msgstr "Фасцикла:"
 
@@ -57,49 +60,62 @@ msgstr "Избор:"
 msgid "Select a file"
 msgstr "Изаберите датотеку"
 
+# from: GTK 3
 msgid "Font"
-msgstr "Фонт"
+msgstr "Слова"
 
+# from: AbiWord
 msgid "Set"
 msgstr "Подеси"
 
+# from: Xfce Settings
 msgid "Fonts"
-msgstr "Фонтови"
+msgstr "Словни ликови"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
 msgstr "Штампач:"
 
+# from: Gnumeric
 msgid "File:"
 msgstr "Датотека:"
 
+# from: KDE Dolphin
 msgid "Choose..."
 msgstr "Изабери..."
 
+# from: GTK 3
 msgid "Pages:"
 msgstr "Странице:"
 
+# from: Gnumeric
 msgid "All"
 msgstr "Све"
 
+# from: Gnumeric
 msgid "From"
 msgstr "Од"
 
+# from: AbiWord
 msgid "to"
 msgstr "до"
 
+# from: GTK 3
 msgid "Copies:"
-msgstr "Копије:"
+msgstr "Примерака:"
 
 msgid "Paper:"
 msgstr "Папир:"
 
+# from: GTK 3
 msgid "Orientation:"
-msgstr "Оријентација:"
+msgstr "Усмерење:"
 
+# from: GTK 3
 msgid "Portrait"
 msgstr "Усправно"
 
+# from: GTK 3
 msgid "Landscape"
 msgstr "Положено"
 
@@ -109,8 +125,9 @@ msgstr "Боја:"
 msgid "Colour"
 msgstr "Боја"
 
+# from: KDE Dolphin
 msgid "Grey"
-msgstr "Сиво"
+msgstr "Сива"
 
 msgid "Quality:"
 msgstr "Квалитет:"
@@ -127,6 +144,7 @@ msgstr "Обострано, дужа ивица"
 msgid "Both, short edge"
 msgstr "Обострано, краћа ивица"
 
+# from: GTK 3
 msgid "Print"
 msgstr "Штампај"
 
@@ -142,11 +160,13 @@ msgstr "Нема штампача"
 msgid "Print to a PDF file"
 msgstr "Штампај у PDF датотеку"
 
+# from: GTK 3
 msgid "Calculator"
-msgstr "Калкулатор"
+msgstr "Дигитрон"
 
+# from: GTK 3
 msgid " Calculator "
-msgstr " Калкулатор "
+msgstr " Дигитрон "
 
 # the console window's menu bar (gem/console/console.c)
 msgid "About %s..."
@@ -155,11 +175,13 @@ msgstr "О програму %s..."
 msgid "Console"
 msgstr "Конзола"
 
+# from: GTK 3
 msgid "File"
 msgstr "Датотека"
 
+# from: GNOME libadwaita
 msgid "Exit"
-msgstr "Излаз"
+msgstr "Изађи"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 msgid "Connected to the network"
@@ -171,8 +193,9 @@ msgstr "Није повезано са мрежом"
 msgid "wired"
 msgstr "жичано"
 
+# from: GNOME Settings
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr "Бежична мрежа"
 
 msgid "not connected"
 msgstr "није повезано"
@@ -195,11 +218,13 @@ msgstr "AM"
 msgid "pm"
 msgstr "PM"
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Јачина звука"
 
+# from: GNOME Settings
 msgid "Mute"
-msgstr "Без звука"
+msgstr "Утишај"
 
 msgid "No sound device"
 msgstr "Нема звучног уређаја"

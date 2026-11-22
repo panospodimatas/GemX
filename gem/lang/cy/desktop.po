@@ -6,12 +6,14 @@ msgstr ""
 "Language: cy\n"
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==2 ? 1 : (n != 8 && n != 11) ? 2 : 3);\n"
 
+# from: GTK 3
 msgid "Desktop"
-msgstr "Bwrdd Gwaith"
+msgstr "Penbwrdd"
 
 msgid "Console"
 msgstr "Consol"
 
+# from: KDE KIO
 msgid "Trash"
 msgstr "Sbwriel"
 
@@ -43,12 +45,15 @@ msgstr "Disodli %s gyda'r fersiwn hwn?"
 msgid "Remove %s?"
 msgstr "Tynnu %s?"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Diddymu"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Tynnu"
 
+# from: GNOME Settings
 msgid "Install"
 msgstr "Gosod"
 
@@ -92,75 +97,95 @@ msgstr "[1][Nid oedd modd cychwyn|ffenestr y consol.][ OK ]"
 msgid "[1][No application opens|this document.][ OK ]"
 msgstr "[1][Does dim cymhwysiad yn agor|y ddogfen hon.][ OK ]"
 
+# from: LibreOffice
 msgid "Appearance"
-msgstr "Ymddangosiad"
+msgstr "Gwedd"
 
+# from: GNOME Settings
 msgid "Theme"
 msgstr "Thema"
 
 msgid "Light or dark"
 msgstr "Golau neu dywyll"
 
+# from: LibreOffice
 msgid "Light"
 msgstr "Golau"
 
+# from: LibreOffice
 msgid "Dark"
 msgstr "Tywyll"
 
+# from: GTK 3
 msgid "OK"
 msgstr "Iawn"
 
+# from: KDE Frameworks
 msgid "Default"
-msgstr "Rhagosodiad"
+msgstr "Rhagosodol"
 
+# from: LibreOffice
 msgid "Blue"
 msgstr "Glas"
 
+# from: LibreOffice
 msgid "Teal"
 msgstr "Gwyrddlas"
 
+# from: LibreOffice
 msgid "Green"
 msgstr "Gwyrdd"
 
+# from: LibreOffice
 msgid "Yellow"
 msgstr "Melyn"
 
+# from: LibreOffice
 msgid "Orange"
 msgstr "Oren"
 
+# from: LibreOffice
 msgid "Red"
 msgstr "Coch"
 
+# from: LibreOffice
 msgid "Pink"
 msgstr "Pinc"
 
+# from: LibreOffice
 msgid "Purple"
 msgstr "Porffor"
 
 msgid "Slate"
 msgstr "Llechen"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Lliw acen"
+msgstr "Acen"
 
+# from: LibreOffice
 msgid "Greek"
 msgstr "Groeg"
 
+# from: LibreOffice
 msgid "Russian"
-msgstr "Rwseg"
+msgstr "Rwsieg"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: LibreOffice
 msgid "Turkish"
-msgstr "Tyrceg"
+msgstr "Twrceg"
 
+# from: LibreOffice
 msgid "Number:"
 msgstr "Rhif:"
 
 msgid "Money:"
 msgstr "Arian:"
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Dyddiad ac amser:"
 
@@ -182,18 +207,23 @@ msgstr "Dim eto: daw'r gweinydd sain mewn fersiwn diweddarach."
 msgid "Not there yet: printing comes in a later version."
 msgstr "Dim eto: daw argraffu mewn fersiwn diweddarach."
 
+# from: GTK 3
 msgid "Network"
 msgstr "Rhwydwaith"
 
+# from: GNOME Settings
 msgid "Screen"
 msgstr "Sgrin"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Sain"
 
+# from: LibreOffice
 msgid "Locale"
-msgstr "Rhanbarth ac iaith"
+msgstr "Locale"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Bysellfwrdd"
 
@@ -209,6 +239,7 @@ msgstr "Enw'r peiriant"
 msgid "Set"
 msgstr "Gosod"
 
+# from: GTK 3
 msgid "Now"
 msgstr "Nawr"
 
@@ -233,6 +264,7 @@ msgstr "Ymddangosiad…"
 msgid "Language and region"
 msgstr "Iaith a rhanbarth"
 
+# from: LibreOffice
 msgid "Formats"
 msgstr "Fformatau"
 
@@ -245,6 +277,7 @@ msgstr "Mae rhaglenni a gychwynnir o hyn ymlaen yn defnyddio'r rhain."
 msgid "Keyboards"
 msgstr "Bysellfyrddau"
 
+# from: KDE KIO
 msgid "Add…"
 msgstr "Ychwanegu…"
 
@@ -257,24 +290,30 @@ msgstr "Ctrl+Shift: y bysellfwrdd nesaf."
 msgid "Try it:"
 msgstr "Rhowch gynnig arni:"
 
+# from: GTK 3
 msgid "Close"
 msgstr "Cau"
 
+# from: KDE Frameworks
 msgid "Settings"
 msgstr "Gosodiadau"
 
+# from: GTK 3
 msgid "File"
 msgstr "Ffeil"
 
+# from: KDE Frameworks
 msgid "View"
 msgstr "Golwg"
 
+# from: KDE KIO
 msgid "Options"
 msgstr "Dewisiadau"
 
 msgid "Information…"
 msgstr "Gwybodaeth…"
 
+# from: GTK 3
 msgid "Open"
 msgstr "Agor"
 
@@ -284,15 +323,18 @@ msgstr "Gwybodaeth/Ailenwi…"
 msgid "New Folder…"
 msgstr "Ffolder Newydd…"
 
+# from: Xfce libxfce4ui
 msgid "Close window"
-msgstr "Cau'r ffenestr"
+msgstr "Cau ffenestr"
 
+# from: LibreOffice
 msgid "Format…"
-msgstr "Fformatio…"
+msgstr "Fformat…"
 
 msgid "To Output"
 msgstr "I'r Allbwn"
 
+# from: GTK 3
 msgid "Quit"
 msgstr "Gadael"
 
@@ -308,18 +350,23 @@ msgstr "Dangos fel Eiconau"
 msgid "Show as Text"
 msgstr "Dangos fel Testun"
 
+# from: KDE KIO
 msgid "Sort by Name"
-msgstr "Trefnu yn ôl Enw"
+msgstr "Didoli gyda Enw"
 
+# from: KDE KIO
 msgid "Sort by Date"
-msgstr "Trefnu yn ôl Dyddiad"
+msgstr "Didoli gyda Dyddiad"
 
+# from: KDE KIO
 msgid "Sort by Size"
-msgstr "Trefnu yn ôl Maint"
+msgstr "Didoli gyda Maint"
 
+# from: KDE KIO
 msgid "Sort by Type"
-msgstr "Trefnu yn ôl Math"
+msgstr "Didoli gyda Math"
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Gosodiadau…"
 
@@ -344,12 +391,15 @@ msgstr "[1][Dewiswch ffeil neu ffolder|yn gyntaf.][ OK ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Does gan yriant a'r sbwriel|ddim enw i'w newid.][ OK ]"
 
+# from: KDE KIO
 msgid "Type:"
 msgstr "Math:"
 
+# from: GTK 3
 msgid "Application"
-msgstr "Cymhwysiad"
+msgstr "Rhaglen"
 
+# from: LibreOffice
 msgid "Folder"
 msgstr "Ffolder"
 
@@ -366,6 +416,7 @@ msgstr[1] "Yn dal %d eitem"
 msgstr[2] "Yn dal %d eitem"
 msgstr[3] "Yn dal %d eitem"
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Maint:"
 
@@ -378,6 +429,7 @@ msgstr "Newidiwyd:"
 msgid "Info/Rename"
 msgstr "Gwybodaeth/Ailenwi"
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Enw:"
 
@@ -387,8 +439,9 @@ msgstr "[1][Nid yw hwnnw'n enw y gall|ffeil ei gael.][ OK ]"
 msgid "[1][It could not be renamed.][ OK ]"
 msgstr "[1][Nid oedd modd ei ailenwi.][ OK ]"
 
+# from: KDE KIO
 msgid "New Folder"
-msgstr "Ffolder Newydd"
+msgstr "Plygell Newydd"
 
 msgid "Name of the new folder:"
 msgstr "Enw'r ffolder newydd:"
@@ -402,6 +455,7 @@ msgstr "[1][Nid oedd modd creu'r ffolder.][ OK ]"
 msgid "Desktop info…"
 msgstr "Gwybodaeth y bwrdd gwaith…"
 
+# from: LibreOffice
 msgid "Search…"
 msgstr "Chwilio…"
 
@@ -414,8 +468,9 @@ msgstr "Cau'r ffolder"
 msgid "Close top window"
 msgstr "Cau'r ffenestr uchaf"
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
-msgstr "Beicio drwy'r ffenestri"
+msgstr "Cylchu trwy ffenestri"
 
 msgid "Select all items"
 msgstr "Dewis pob eitem"
@@ -423,6 +478,7 @@ msgstr "Dewis pob eitem"
 msgid "Set file mask…"
 msgstr "Gosod masg ffeiliau…"
 
+# from: LibreOffice
 msgid "Delete…"
 msgstr "Dileu…"
 
@@ -492,9 +548,11 @@ msgstr "Cadarnhau dileu:"
 msgid "Confirm overwrites:"
 msgstr "Cadarnhau trosysgrifo:"
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Ie"
 
+# from: GTK 3
 msgid "No"
 msgstr "Na"
 
@@ -530,20 +588,24 @@ msgstr[3] "[2][Rhoi %d eitem yn y sbwriel?][Diddymu|Dileu]"
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][Mae %.30s yno'n barod.|Ei ddisodli?][Hepgor|Disodli]"
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Argraffydd"
 
 msgid "Icon:"
 msgstr "Eicon:"
 
+# from: Firefox
 msgid "Window"
 msgstr "Ffenestr"
 
+# from: LibreOffice
 msgid "Auto"
 msgstr "Awto"
 
+# from: LibreOffice
 msgid "Normal"
-msgstr "Arferol"
+msgstr "Normal"
 
 msgid "Boot status:"
 msgstr "Statws cychwyn:"
@@ -557,6 +619,7 @@ msgstr "Paramedr:"
 msgid "Full path"
 msgstr "Llwybr llawn"
 
+# from: LibreOffice
 msgid "File name"
 msgstr "Enw ffeil"
 
@@ -578,12 +641,14 @@ msgstr "Disg hyblyg"
 msgid "Removable disk"
 msgstr "Disg symudadwy"
 
+# from: LibreOffice
 msgid "Document"
 msgstr "Dogfen"
 
 msgid "RAM disk"
 msgstr "Disg RAM"
 
+# from: GTK 3
 msgid "System"
 msgstr "System"
 
@@ -630,8 +695,9 @@ msgstr "Y ciw: %d tasg"
 msgid "The queue: empty"
 msgstr "Y ciw: gwag"
 
+# from: Firefox
 msgid "Make default"
-msgstr "Gwneud yn rhagosodedig"
+msgstr "Gwneud yr Arferol"
 
 msgid "Test page"
 msgstr "Tudalen brawf"
@@ -639,9 +705,11 @@ msgstr "Tudalen brawf"
 msgid "Find…"
 msgstr "Canfod…"
 
+# from: KDE KIO
 msgid "Address:"
 msgstr "Cyfeiriad:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Ychwanegu"
 
@@ -660,12 +728,15 @@ msgstr "Ni atebodd unrhyw argraffydd ar y rhwydwaith."
 msgid "Type an address: ipp://host/ipp/print, socket://host"
 msgstr "Teipiwch gyfeiriad: ipp://host/ipp/print, socket://host"
 
+# from: GTK 3
 msgid "Job"
 msgstr "Tasg"
 
+# from: LibreOffice
 msgid "State"
-msgstr "Cyflwr"
+msgstr "Sir/Talaith"
 
+# from: GTK 3
 msgid "Pages"
 msgstr "Tudalennau"
 
@@ -690,8 +761,9 @@ msgstr "Mae rhagor o dasgau'n aros ar ôl y rhain."
 msgid "Cancel job"
 msgstr "Diddymu'r dasg"
 
+# from: KDE KIO
 msgid "Retry"
-msgstr "Ailgynnig"
+msgstr "Ail-geisio"
 
 msgid "Print queue"
 msgstr "Ciw argraffu"
@@ -699,6 +771,7 @@ msgstr "Ciw argraffu"
 msgid "channels"
 msgstr "sianeli"
 
+# from: LibreOffice
 msgid "of"
 msgstr "o"
 
@@ -718,18 +791,23 @@ msgid "Output: none (no headphone jack here)."
 msgstr "Allbwn: dim (dim soced clustffonau yma)."
 
 # a script opened: shown, edited or run
+# from: LibreOffice
 msgid "Show"
 msgstr "Dangos"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "Golygu"
 
+# from: LibreOffice
 msgid "Run"
 msgstr "Rhedeg"
 
+# from: GTK 3
 msgid "Previous"
 msgstr "Blaenorol"
 
+# from: GTK 3
 msgid "Next"
 msgstr "Nesaf"
 
@@ -786,8 +864,9 @@ msgstr "[1][Mae angen GemX mwy diweddar|ar %.30s: %.10s.][ OK ]"
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX fersiwn π (%s),|adolygiad %s||Bwrdd Gwaith GEM, 64-did,|ar gyfer y Raspberry Pi 3][ OK |Credydau]"
 
+# from: GTK 3
 msgid "Credits"
-msgstr "Credydau"
+msgstr "Diolchiadau"
 
 msgid "Keep in Dock"
 msgstr "Cadw yn y Doc"
@@ -825,11 +904,13 @@ msgstr "Bwrdd Gwaith GEM, 64-did, ar NetBSD"
 msgid "Remote login (SSH)"
 msgstr "Mewngofnodi o bell (SSH)"
 
+# from: LibreOffice
 msgid "On"
 msgstr "Ymlaen"
 
+# from: LibreOffice
 msgid "Off"
-msgstr "I ffwrdd"
+msgstr "Diffodd"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
@@ -841,6 +922,7 @@ msgstr "Un y peiriant, i bawb: gofynnir am gyfrinair gweinyddwr."
 msgid "to change the machine's time zone"
 msgstr "i newid cylchfa amser y peiriant"
 
+# from: LibreOffice
 msgid "More…"
 msgstr "Rhagor…"
 
@@ -871,6 +953,7 @@ msgstr "Gorllewin Ewrop"
 msgid "Central Europe"
 msgstr "Canol Ewrop"
 
+# from: LibreOffice
 msgid "Arabic"
 msgstr "Arabeg"
 
@@ -883,20 +966,25 @@ msgstr "Baltig"
 msgid "South Europe"
 msgstr "De Ewrop"
 
+# from: LibreOffice
 msgid "Cyrillic"
-msgstr "Cyrilig"
+msgstr "Syrilig"
 
+# from: LibreOffice
 msgid "Icelandic"
-msgstr "Islandeg"
+msgstr "Eislandeg"
 
+# from: LibreOffice
 msgid "Hebrew"
 msgstr "Hebraeg"
 
+# from: LibreOffice
 msgid "Ukrainian"
-msgstr "Wcreineg"
+msgstr "Wcraneg"
 
+# from: LibreOffice
 msgid "Belarusian"
-msgstr "Belarwseg"
+msgstr "Byelorwsieg"
 
 msgid "Atari ST (no Atari set for this language)"
 msgstr "Atari ST (dim set Atari ar gyfer yr iaith hon)"

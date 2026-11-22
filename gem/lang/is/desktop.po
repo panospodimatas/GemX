@@ -6,14 +6,16 @@ msgstr ""
 "Language: is\n"
 "Plural-Forms: nplurals=2; plural=(n%10!=1 || n%100==11);\n"
 
+# from: GTK 3
 msgid "Desktop"
 msgstr "Skjáborð"
 
 msgid "Console"
 msgstr "Útstöð"
 
+# from: GTK 3
 msgid "Trash"
-msgstr "Ruslakarfa"
+msgstr "Rusl"
 
 msgid " %d item"
 msgid_plural " %d items"
@@ -41,14 +43,17 @@ msgstr "Skipta %s út fyrir þessa útgáfu?"
 msgid "Remove %s?"
 msgstr "Fjarlægja %s?"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Hætta við"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Fjarlægja"
 
+# from: GNOME Shell
 msgid "Install"
-msgstr "Setja upp"
+msgstr "Setja inn"
 
 msgid "[1][Applications are installed|and removed at the|machine itself.][ OK ]"
 msgstr "[1][Forrit eru sett upp og|fjarlægð á vélinni|sjálfri.][ OK ]"
@@ -88,77 +93,97 @@ msgstr "[1][Ekki tókst að ræsa|útstöðvargluggann.][ OK ]"
 msgid "[1][No application opens|this document.][ OK ]"
 msgstr "[1][Ekkert forrit opnar|þetta skjal.][ OK ]"
 
+# from: GNOME Settings
 msgid "Appearance"
 msgstr "Útlit"
 
+# from: GTK 3
 msgid "Theme"
 msgstr "Þema"
 
 msgid "Light or dark"
 msgstr "Ljóst eða dökkt"
 
+# from: LibreOffice
 msgid "Light"
-msgstr "Ljóst"
+msgstr "Létt"
 
+# from: GNOME Settings
 msgid "Dark"
 msgstr "Dökkt"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Í lagi"
 
+# from: GTK 3
 msgid "Default"
 msgstr "Sjálfgefið"
 
+# from: GTK 3
 msgid "Blue"
 msgstr "Blátt"
 
+# from: LibreOffice
 msgid "Teal"
-msgstr "Blágrænt"
+msgstr "Djúpblágrænt"
 
+# from: GTK 3
 msgid "Green"
 msgstr "Grænt"
 
+# from: GTK 3
 msgid "Yellow"
 msgstr "Gult"
 
+# from: GTK 3
 msgid "Orange"
 msgstr "Appelsínugult"
 
+# from: GTK 3
 msgid "Red"
 msgstr "Rautt"
 
+# from: LibreOffice
 msgid "Pink"
 msgstr "Bleikt"
 
+# from: GTK 3
 msgid "Purple"
 msgstr "Fjólublátt"
 
 msgid "Slate"
 msgstr "Steingrátt"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Áherslulitur"
+msgstr "Áhersla"
 
+# from: GTK 3
 msgid "Greek"
 msgstr "Gríska"
 
+# from: LibreOffice
 msgid "Russian"
 msgstr "Rússneska"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: LibreOffice
 msgid "Turkish"
 msgstr "Tyrkneska"
 
+# from: LibreOffice
 msgid "Number:"
-msgstr "Tala:"
+msgstr "Númer:"
 
 msgid "Money:"
 msgstr "Gjaldmiðill:"
 
+# from: LibreOffice
 msgid "Date and time:"
-msgstr "Dagsetning og tími:"
+msgstr "Dagsetning og tími :"
 
 msgid "Its address by DHCP, when it starts."
 msgstr "Vistfang frá DHCP við ræsingu."
@@ -178,21 +203,26 @@ msgstr "Ekki komið: hljóðþjónninn kemur í síðari útgáfu."
 msgid "Not there yet: printing comes in a later version."
 msgstr "Ekki komið: prentun kemur í síðari útgáfu."
 
+# from: GTK 3
 msgid "Network"
 msgstr "Netkerfi"
 
+# from: GNOME Settings
 msgid "Screen"
 msgstr "Skjár"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Hljóð"
 
 msgid "Locale"
 msgstr "Svæði og tungumál"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Lyklaborð"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Prentarar"
 
@@ -202,9 +232,11 @@ msgstr "Tenging"
 msgid "The machine's name"
 msgstr "Heiti vélarinnar"
 
+# from: GNOME Settings
 msgid "Set"
-msgstr "Stilla"
+msgstr "Setja"
 
+# from: GTK 3
 msgid "Now"
 msgstr "Núna"
 
@@ -229,6 +261,7 @@ msgstr "Útlit…"
 msgid "Language and region"
 msgstr "Tungumál og svæði"
 
+# from: GNOME Settings
 msgid "Formats"
 msgstr "Snið"
 
@@ -241,6 +274,7 @@ msgstr "Forrit sem ræst eru héðan í frá nota þessar stillingar."
 msgid "Keyboards"
 msgstr "Lyklaborð"
 
+# from: KDE KIO
 msgid "Add…"
 msgstr "Bæta við…"
 
@@ -253,42 +287,52 @@ msgstr "Ctrl+Shift: næsta lyklaborð."
 msgid "Try it:"
 msgstr "Prófaðu:"
 
+# from: GTK 3
 msgid "Close"
 msgstr "Loka"
 
+# from: KDE Frameworks
 msgid "Settings"
 msgstr "Stillingar"
 
+# from: GTK 3
 msgid "File"
 msgstr "Skrá"
 
+# from: KDE Frameworks
 msgid "View"
-msgstr "Sýn"
+msgstr "Skoða"
 
+# from: KDE KIO
 msgid "Options"
 msgstr "Valkostir"
 
 msgid "Information…"
 msgstr "Upplýsingar…"
 
+# from: GTK 3
 msgid "Open"
 msgstr "Opna"
 
 msgid "Info/Rename…"
 msgstr "Upplýsingar/endurnefna…"
 
+# from: KDE KIO
 msgid "New Folder…"
 msgstr "Ný mappa…"
 
+# from: Xfce libxfce4ui
 msgid "Close window"
 msgstr "Loka glugga"
 
+# from: LibreOffice
 msgid "Format…"
-msgstr "Forsníða…"
+msgstr "Snið…"
 
 msgid "To Output"
 msgstr "Í úttak"
 
+# from: GTK 3
 msgid "Quit"
 msgstr "Hætta"
 
@@ -304,18 +348,23 @@ msgstr "Sýna sem tákn"
 msgid "Show as Text"
 msgstr "Sýna sem texta"
 
+# from: KDE KIO
 msgid "Sort by Name"
 msgstr "Raða eftir nafni"
 
+# from: KDE KIO
 msgid "Sort by Date"
 msgstr "Raða eftir dagsetningu"
 
+# from: KDE KIO
 msgid "Sort by Size"
 msgstr "Raða eftir stærð"
 
+# from: KDE KIO
 msgid "Sort by Type"
-msgstr "Raða eftir tegund"
+msgstr "Raða eftir gerð"
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Stillingar…"
 
@@ -340,17 +389,21 @@ msgstr "[1][Veldu fyrst skrá eða|möppu.][ OK ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Drif og ruslakarfan hafa|ekkert nafn til að breyta.][ OK ]"
 
+# from: GTK 3
 msgid "Type:"
 msgstr "Tegund:"
 
+# from: GTK 3
 msgid "Application"
 msgstr "Forrit"
 
+# from: Xfce exo
 msgid "Folder"
 msgstr "Mappa"
 
+# from: GTK 3
 msgid "Program"
-msgstr "Keyrsluskrá"
+msgstr "Forrit"
 
 msgid "In:"
 msgstr "Staðsetning:"
@@ -360,9 +413,11 @@ msgid_plural "Holds %d items"
 msgstr[0] "Inniheldur %d atriði"
 msgstr[1] "Inniheldur %d atriði"
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Stærð:"
 
+# from: GNOME Settings
 msgid "bytes"
 msgstr "bæti"
 
@@ -372,6 +427,7 @@ msgstr "Breytt:"
 msgid "Info/Rename"
 msgstr "Upplýsingar/endurnefna"
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Nafn:"
 
@@ -381,6 +437,7 @@ msgstr "[1][Þetta er ekki gilt|skráarheiti.][ OK ]"
 msgid "[1][It could not be renamed.][ OK ]"
 msgstr "[1][Ekki tókst að endurnefna|það.][ OK ]"
 
+# from: KDE KIO
 msgid "New Folder"
 msgstr "Ný mappa"
 
@@ -396,6 +453,7 @@ msgstr "[1][Ekki tókst að búa til|möppuna.][ OK ]"
 msgid "Desktop info…"
 msgstr "Upplýsingar um skjáborð…"
 
+# from: KDE Frameworks
 msgid "Search…"
 msgstr "Leita…"
 
@@ -408,8 +466,9 @@ msgstr "Loka möppu"
 msgid "Close top window"
 msgstr "Loka efsta glugga"
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
-msgstr "Fletta milli glugga"
+msgstr "Fletta í gegnum glugga"
 
 msgid "Select all items"
 msgstr "Velja öll atriði"
@@ -417,6 +476,7 @@ msgstr "Velja öll atriði"
 msgid "Set file mask…"
 msgstr "Stilla skráarsíu…"
 
+# from: KDE Dolphin
 msgid "Delete…"
 msgstr "Eyða…"
 
@@ -486,9 +546,11 @@ msgstr "Staðfesta eyðingu:"
 msgid "Confirm overwrites:"
 msgstr "Staðfesta yfirskrift:"
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Já"
 
+# from: GTK 3
 msgid "No"
 msgstr "Nei"
 
@@ -520,18 +582,22 @@ msgstr[1] "[2][Setja %d atriði í|ruslakörfuna?][Hætta við|Eyða]"
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][%.30s er þegar til.|Skipta því út?][Sleppa|Skipta út]"
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Prentari"
 
+# from: Xfce Thunar
 msgid "Icon:"
-msgstr "Tákn:"
+msgstr "Táknmynd:"
 
+# from: GNOME Shell
 msgid "Window"
 msgstr "Gluggi"
 
 msgid "Auto"
 msgstr "Sjálfvirkt"
 
+# from: KDE Frameworks
 msgid "Normal"
 msgstr "Venjulegt"
 
@@ -547,6 +613,7 @@ msgstr "Færibreyta:"
 msgid "Full path"
 msgstr "Full slóð"
 
+# from: LibreOffice
 msgid "File name"
 msgstr "Skráarheiti"
 
@@ -568,15 +635,18 @@ msgstr "Disklingur"
 msgid "Removable disk"
 msgstr "Útskiptanlegur diskur"
 
+# from: GTK 3
 msgid "Document"
 msgstr "Skjal"
 
 msgid "RAM disk"
 msgstr "RAM-diskur"
 
+# from: GTK 3
 msgid "System"
-msgstr "Kerfi"
+msgstr "Kerfis"
 
+# from: GTK 3
 msgid "CD-ROM"
 msgstr "CD-ROM"
 
@@ -620,18 +690,23 @@ msgstr "Prentröðin: %d verk"
 msgid "The queue: empty"
 msgstr "Prentröðin: tóm"
 
+# from: Firefox
 msgid "Make default"
-msgstr "Gera sjálfgefinn"
+msgstr "Gera sjálfgefið"
 
+# from: GNOME Settings
 msgid "Test page"
-msgstr "Prufusíða"
+msgstr "Prófunarsíða"
 
+# from: KDE Frameworks
 msgid "Find…"
 msgstr "Finna…"
 
+# from: KDE KIO
 msgid "Address:"
 msgstr "Vistfang:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Bæta við"
 
@@ -650,12 +725,15 @@ msgstr "Enginn prentari svaraði á netinu."
 msgid "Type an address: ipp://host/ipp/print, socket://host"
 msgstr "Sláðu inn vistfang: ipp://host/ipp/print, socket://host"
 
+# from: GTK 3
 msgid "Job"
 msgstr "Verk"
 
+# from: GTK 3
 msgid "State"
 msgstr "Staða"
 
+# from: GTK 3
 msgid "Pages"
 msgstr "Síður"
 
@@ -680,6 +758,7 @@ msgstr "Fleiri verk bíða á eftir þessum."
 msgid "Cancel job"
 msgstr "Hætta við verk"
 
+# from: KDE KIO
 msgid "Retry"
 msgstr "Reyna aftur"
 
@@ -689,8 +768,9 @@ msgstr "Prentröð"
 msgid "channels"
 msgstr "rásir"
 
+# from: LibreOffice
 msgid "of"
-msgstr "/"
+msgstr "af"
 
 msgid "streams playing"
 msgstr "straumar í spilun"
@@ -708,18 +788,23 @@ msgid "Output: none (no headphone jack here)."
 msgstr "Úttak: ekkert (ekkert heyrnartólatengi hér)."
 
 # a script opened: shown, edited or run
+# from: Xfce xfwm4
 msgid "Show"
-msgstr "Sýna"
+msgstr "Birta"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "Breyta"
 
+# from: LibreOffice
 msgid "Run"
 msgstr "Keyra"
 
+# from: GTK 3
 msgid "Previous"
-msgstr "Fyrri"
+msgstr "Fyrra"
 
+# from: GTK 3
 msgid "Next"
 msgstr "Næsta"
 
@@ -776,8 +861,9 @@ msgstr "[1][%.30s þarf nýrri útgáfu|af GemX: %.10s.][ OK ]"
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX útg. π (%s),|endurskoðun %s||GEM-skjáborðið, 64-bita,|fyrir Raspberry Pi 3][ OK |Þakkir]"
 
+# from: GTK 3
 msgid "Credits"
-msgstr "Þakkir"
+msgstr "Framlög"
 
 msgid "Keep in Dock"
 msgstr "Halda í Dock"
@@ -815,11 +901,13 @@ msgstr "GEM-skjáborðið, 64-bita, á NetBSD"
 msgid "Remote login (SSH)"
 msgstr "Fjarinnskráning (SSH)"
 
+# from: GNOME Settings
 msgid "On"
-msgstr "Kveikt"
+msgstr "Nota"
 
+# from: GNOME Settings
 msgid "Off"
-msgstr "Slökkt"
+msgstr "Nota ekki"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
@@ -831,12 +919,14 @@ msgstr "Vélarinnar, fyrir alla: beðið er um lykilorð stjórnanda."
 msgid "to change the machine's time zone"
 msgstr "til að breyta tímabelti vélarinnar"
 
+# from: GNOME Settings
 msgid "More…"
 msgstr "Meira…"
 
 msgid "Compress"
 msgstr "Þjappa"
 
+# from: GTK 3
 msgid "Archive"
 msgstr "Safnskrá"
 
@@ -861,8 +951,9 @@ msgstr "Vestur-Evrópa"
 msgid "Central Europe"
 msgstr "Mið-Evrópa"
 
+# from: GTK 3
 msgid "Arabic"
-msgstr "Arabíska"
+msgstr "Arabísk skrift"
 
 msgid "Text and file names: UTF-8"
 msgstr "Texti og skráaheiti: UTF-8"
@@ -873,20 +964,25 @@ msgstr "Eystrasalts"
 msgid "South Europe"
 msgstr "Suður-Evrópa"
 
+# from: GTK 3
 msgid "Cyrillic"
-msgstr "Kyrillískt"
+msgstr "Kýrílískt"
 
+# from: LibreOffice
 msgid "Icelandic"
 msgstr "Íslenska"
 
+# from: GTK 3
 msgid "Hebrew"
-msgstr "Hebreska"
+msgstr "Hebresk skrift"
 
+# from: LibreOffice
 msgid "Ukrainian"
-msgstr "Úkraínska"
+msgstr "Úkraníska"
 
+# from: LibreOffice
 msgid "Belarusian"
-msgstr "Hvítrússneska"
+msgstr "Búlgarskt"
 
 msgid "Atari ST (no Atari set for this language)"
 msgstr "Atari ST (ekkert Atari-stafasett fyrir þetta tungumál)"

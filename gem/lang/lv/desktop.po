@@ -6,12 +6,14 @@ msgstr ""
 "Language: lv\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);\n"
 
+# from: GTK 3
 msgid "Desktop"
 msgstr "Darbvirsma"
 
 msgid "Console"
 msgstr "Konsole"
 
+# from: GTK 3
 msgid "Trash"
 msgstr "Miskaste"
 
@@ -39,15 +41,19 @@ msgstr "Instalēt %s?"
 msgid "Replace %s with this version?"
 msgstr "Aizstāt %s ar šo versiju?"
 
+# from: GNOME Settings
 msgid "Remove %s?"
-msgstr "Noņemt %s?"
+msgstr "Izņemt %s?"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Atcelt"
 
+# from: GTK 3
 msgid "Remove"
-msgstr "Noņemt"
+msgstr "Izņemt"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "Instalēt"
 
@@ -90,75 +96,96 @@ msgstr "[1][Konsoles logu nevarēja|palaist.][ OK ]"
 msgid "[1][No application opens|this document.][ OK ]"
 msgstr "[1][Neviena lietotne neatver|šo dokumentu.][ OK ]"
 
+# from: Geany
 msgid "Appearance"
 msgstr "Izskats"
 
+# from: GTK 3
 msgid "Theme"
 msgstr "Motīvs"
 
 msgid "Light or dark"
 msgstr "Gaišs vai tumšs"
 
+# from: Xfce Settings
 msgid "Light"
-msgstr "Gaišs"
+msgstr "Gaiša"
 
+# from: GNOME Settings
 msgid "Dark"
 msgstr "Tumšs"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Labi"
 
+# from: GTK 3
 msgid "Default"
-msgstr "Noklusējums"
+msgstr "Noklusējuma"
 
+# from: GTK 3
 msgid "Blue"
 msgstr "Zils"
 
+# from: GNOME Settings
 msgid "Teal"
 msgstr "Zilganzaļš"
 
+# from: GTK 3
 msgid "Green"
 msgstr "Zaļš"
 
+# from: GTK 3
 msgid "Yellow"
 msgstr "Dzeltens"
 
+# from: GTK 3
 msgid "Orange"
 msgstr "Oranžs"
 
+# from: GTK 3
 msgid "Red"
 msgstr "Sarkans"
 
+# from: GNOME Settings
 msgid "Pink"
 msgstr "Rozā"
 
+# from: GTK 3
 msgid "Purple"
-msgstr "Violets"
+msgstr "Purpura"
 
+# from: GNOME Settings
 msgid "Slate"
-msgstr "Šīferpelēks"
+msgstr "Šīfera zils"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Akcenta krāsa"
+msgstr "Akcents"
 
+# from: GTK 3
 msgid "Greek"
 msgstr "Grieķu"
 
+# from: LibreOffice
 msgid "Russian"
 msgstr "Krievu"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: Geany
 msgid "Turkish"
 msgstr "Turku"
 
+# from: LibreOffice
 msgid "Number:"
-msgstr "Skaitlis:"
+msgstr "Skaits:"
 
 msgid "Money:"
 msgstr "Nauda:"
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Datums un laiks:"
 
@@ -180,33 +207,41 @@ msgstr "Vēl nav: skaņas serveris būs vēlākā versijā."
 msgid "Not there yet: printing comes in a later version."
 msgstr "Vēl nav: drukāšana būs vēlākā versijā."
 
+# from: GTK 3
 msgid "Network"
 msgstr "Tīkls"
 
+# from: GNOME Settings
 msgid "Screen"
 msgstr "Ekrāns"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Skaņa"
 
 msgid "Locale"
 msgstr "Reģions un valoda"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Tastatūra"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Printeri"
 
+# from: Thunderbird
 msgid "Connection"
 msgstr "Savienojums"
 
 msgid "The machine's name"
 msgstr "Datora nosaukums"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Iestatīt"
 
+# from: GTK 3
 msgid "Now"
 msgstr "Tagad"
 
@@ -231,6 +266,7 @@ msgstr "Izskats…"
 msgid "Language and region"
 msgstr "Valoda un reģions"
 
+# from: GNOME Settings
 msgid "Formats"
 msgstr "Formāti"
 
@@ -243,6 +279,7 @@ msgstr "No šī brīža palaistās programmas izmanto šos."
 msgid "Keyboards"
 msgstr "Tastatūras"
 
+# from: KDE KIO
 msgid "Add…"
 msgstr "Pievienot…"
 
@@ -255,42 +292,52 @@ msgstr "Ctrl+Shift: nākamā tastatūra."
 msgid "Try it:"
 msgstr "Izmēģiniet:"
 
+# from: GTK 3
 msgid "Close"
 msgstr "Aizvērt"
 
+# from: Geany
 msgid "Settings"
 msgstr "Iestatījumi"
 
+# from: GTK 3
 msgid "File"
-msgstr "Fails"
+msgstr "Datne"
 
+# from: Geany
 msgid "View"
 msgstr "Skats"
 
+# from: Geany
 msgid "Options"
 msgstr "Opcijas"
 
 msgid "Information…"
 msgstr "Informācija…"
 
+# from: GTK 3
 msgid "Open"
 msgstr "Atvērt"
 
 msgid "Info/Rename…"
 msgstr "Info/pārdēvēt…"
 
+# from: KDE KIO
 msgid "New Folder…"
 msgstr "Jauna mape…"
 
+# from: Xfce libxfce4ui
 msgid "Close window"
 msgstr "Aizvērt logu"
 
+# from: LibreOffice
 msgid "Format…"
-msgstr "Formatēt…"
+msgstr "Formāts…"
 
 msgid "To Output"
 msgstr "Uz izvadi"
 
+# from: GTK 3
 msgid "Quit"
 msgstr "Iziet"
 
@@ -306,18 +353,23 @@ msgstr "Rādīt kā ikonas"
 msgid "Show as Text"
 msgstr "Rādīt kā tekstu"
 
+# from: Geany
 msgid "Sort by Name"
 msgstr "Kārtot pēc nosaukuma"
 
+# from: KDE KIO
 msgid "Sort by Date"
 msgstr "Kārtot pēc datuma"
 
+# from: KDE KIO
 msgid "Sort by Size"
 msgstr "Kārtot pēc izmēra"
 
+# from: KDE KIO
 msgid "Sort by Type"
 msgstr "Kārtot pēc tipa"
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Iestatījumi…"
 
@@ -342,15 +394,19 @@ msgstr "[1][Vispirms atlasiet failu|vai mapi.][ OK ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Diskam un miskastei nav|maināma nosaukuma.][ OK ]"
 
+# from: GTK 3
 msgid "Type:"
 msgstr "Tips:"
 
+# from: GTK 3
 msgid "Application"
 msgstr "Lietotne"
 
+# from: Xfce exo
 msgid "Folder"
 msgstr "Mape"
 
+# from: GTK 3
 msgid "Program"
 msgstr "Programma"
 
@@ -363,18 +419,22 @@ msgstr[0] "Satur %d vienumu"
 msgstr[1] "Satur %d vienumus"
 msgstr[2] "Satur %d vienumu"
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Izmērs:"
 
+# from: GNOME Settings
 msgid "bytes"
 msgstr "baiti"
 
+# from: Geany
 msgid "Changed:"
 msgstr "Mainīts:"
 
 msgid "Info/Rename"
 msgstr "Info/pārdēvēt"
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Nosaukums:"
 
@@ -384,6 +444,7 @@ msgstr "[1][Tas nav derīgs faila|nosaukums.][ OK ]"
 msgid "[1][It could not be renamed.][ OK ]"
 msgstr "[1][To nevarēja pārdēvēt.][ OK ]"
 
+# from: KDE KIO
 msgid "New Folder"
 msgstr "Jauna mape"
 
@@ -399,6 +460,7 @@ msgstr "[1][Mapi nevarēja izveidot.][ OK ]"
 msgid "Desktop info…"
 msgstr "Darbvirsmas informācija…"
 
+# from: KDE Frameworks
 msgid "Search…"
 msgstr "Meklēt…"
 
@@ -411,8 +473,9 @@ msgstr "Aizvērt mapi"
 msgid "Close top window"
 msgstr "Aizvērt augšējo logu"
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
-msgstr "Pārslēgt logus"
+msgstr "Pārslēgt logus pēc kārtas"
 
 msgid "Select all items"
 msgstr "Atlasīt visus vienumus"
@@ -420,6 +483,7 @@ msgstr "Atlasīt visus vienumus"
 msgid "Set file mask…"
 msgstr "Iestatīt failu masku…"
 
+# from: KDE Dolphin
 msgid "Delete…"
 msgstr "Dzēst…"
 
@@ -489,9 +553,11 @@ msgstr "Apstiprināt dzēšanu:"
 msgid "Confirm overwrites:"
 msgstr "Apstiprināt pārrakstīšanu:"
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Jā"
 
+# from: GTK 3
 msgid "No"
 msgstr "Nē"
 
@@ -525,20 +591,24 @@ msgstr[2] "[2][Ievietot %d vienumu|miskastē?][Atcelt|Dzēst]"
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][%.30s jau ir tur.|Aizstāt to?][Izlaist|Aizstāt]"
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Printeris"
 
+# from: Xfce Thunar
 msgid "Icon:"
 msgstr "Ikona:"
 
+# from: GNOME Shell
 msgid "Window"
 msgstr "Logs"
 
 msgid "Auto"
 msgstr "Automātiski"
 
+# from: KDE Frameworks
 msgid "Normal"
-msgstr "Parasts"
+msgstr "Normāls"
 
 msgid "Boot status:"
 msgstr "Sāknēšanas statuss:"
@@ -552,8 +622,9 @@ msgstr "Parametrs:"
 msgid "Full path"
 msgstr "Pilns ceļš"
 
+# from: LibreOffice
 msgid "File name"
-msgstr "Faila nosaukums"
+msgstr "Datnes nosaukums"
 
 msgid "Arguments: ___________"
 msgstr "Argumenti: ___________"
@@ -573,15 +644,18 @@ msgstr "Diskete"
 msgid "Removable disk"
 msgstr "Noņemams disks"
 
+# from: GTK 3
 msgid "Document"
 msgstr "Dokuments"
 
 msgid "RAM disk"
 msgstr "RAM disks"
 
+# from: GTK 3
 msgid "System"
 msgstr "Sistēma"
 
+# from: GTK 3
 msgid "CD-ROM"
 msgstr "CD-ROM"
 
@@ -625,18 +699,23 @@ msgstr "Rinda: %d darbi"
 msgid "The queue: empty"
 msgstr "Rinda: tukša"
 
+# from: Firefox
 msgid "Make default"
-msgstr "Iestatīt kā noklusējumu"
+msgstr "Padarīt par noklusējuma"
 
+# from: GNOME Settings
 msgid "Test page"
 msgstr "Testa lapa"
 
+# from: Geany
 msgid "Find…"
 msgstr "Atrast…"
 
+# from: KDE KIO
 msgid "Address:"
 msgstr "Adrese:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Pievienot"
 
@@ -655,14 +734,17 @@ msgstr "Tīklā neatbildēja neviens printeris."
 msgid "Type an address: ipp://host/ipp/print, socket://host"
 msgstr "Ievadiet adresi: ipp://host/ipp/print, socket://host"
 
+# from: GTK 3
 msgid "Job"
 msgstr "Darbs"
 
+# from: GTK 3
 msgid "State"
-msgstr "Statuss"
+msgstr "Stāvoklis"
 
+# from: GTK 3
 msgid "Pages"
-msgstr "Lapas"
+msgstr "Lappuses"
 
 msgid "printing"
 msgstr "drukā"
@@ -685,6 +767,7 @@ msgstr "Pēc šiem gaida vēl darbi."
 msgid "Cancel job"
 msgstr "Atcelt darbu"
 
+# from: KDE KIO
 msgid "Retry"
 msgstr "Mēģināt vēlreiz"
 
@@ -694,8 +777,9 @@ msgstr "Drukas rinda"
 msgid "channels"
 msgstr "kanāli"
 
+# from: LibreOffice
 msgid "of"
-msgstr "/"
+msgstr "no"
 
 msgid "streams playing"
 msgstr "straumes atskaņo"
@@ -713,23 +797,29 @@ msgid "Output: none (no headphone jack here)."
 msgstr "Izvade: nav (šeit nav austiņu ligzdas)."
 
 # a script opened: shown, edited or run
+# from: Xfce xfwm4
 msgid "Show"
 msgstr "Rādīt"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "Rediģēt"
 
+# from: Geany
 msgid "Run"
 msgstr "Palaist"
 
+# from: GTK 3
 msgid "Previous"
-msgstr "Iepriekšējā"
+msgstr "Iepriekšējais"
 
+# from: GTK 3
 msgid "Next"
-msgstr "Nākamā"
+msgstr "Nākamais"
 
+# from: Geany
 msgid "Page %d of %d"
-msgstr "Lapa %d no %d"
+msgstr "Lappuse %d no %d"
 
 msgid "A shell script: show it, edit it or run it?"
 msgstr "Čaulas skripts: rādīt, rediģēt vai palaist?"
@@ -781,8 +871,9 @@ msgstr "[1][%.30s nepieciešama jaunāka|GemX versija: %.10s.][ OK ]"
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX ver. π (%s),|revīzija %s||GEM darbvirsma, 64 bitu,|Raspberry Pi 3 datoram][ OK |Pateicības]"
 
+# from: GTK 3
 msgid "Credits"
-msgstr "Pateicības"
+msgstr "Veidotāji"
 
 msgid "Keep in Dock"
 msgstr "Paturēt dokā"
@@ -820,9 +911,11 @@ msgstr "GEM darbvirsma, 64 bitu, uz NetBSD"
 msgid "Remote login (SSH)"
 msgstr "Attālā pieteikšanās (SSH)"
 
+# from: GNOME Settings
 msgid "On"
 msgstr "Ieslēgts"
 
+# from: GNOME Settings
 msgid "Off"
 msgstr "Izslēgts"
 
@@ -836,12 +929,14 @@ msgstr "Datora, visiem: tiek prasīta administratora parole."
 msgid "to change the machine's time zone"
 msgstr "lai mainītu datora laika joslu"
 
+# from: GNOME Settings
 msgid "More…"
 msgstr "Vairāk…"
 
 msgid "Compress"
 msgstr "Saspiest"
 
+# from: GTK 3
 msgid "Archive"
 msgstr "Arhīvs"
 
@@ -866,30 +961,37 @@ msgstr "Rietumeiropa"
 msgid "Central Europe"
 msgstr "Centrāleiropa"
 
+# from: GTK 3
 msgid "Arabic"
 msgstr "Arābu"
 
 msgid "Text and file names: UTF-8"
 msgstr "Teksts un failu nosaukumi: UTF-8"
 
+# from: Geany
 msgid "Baltic"
 msgstr "Baltijas"
 
 msgid "South Europe"
 msgstr "Dienvideiropa"
 
+# from: GTK 3
 msgid "Cyrillic"
 msgstr "Kirilica"
 
+# from: LibreOffice
 msgid "Icelandic"
-msgstr "Islandiešu"
+msgstr "Īslandiešu"
 
+# from: GTK 3
 msgid "Hebrew"
 msgstr "Ivrits"
 
+# from: LibreOffice
 msgid "Ukrainian"
 msgstr "Ukraiņu"
 
+# from: LibreOffice
 msgid "Belarusian"
 msgstr "Baltkrievu"
 

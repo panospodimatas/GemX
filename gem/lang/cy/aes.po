@@ -42,9 +42,11 @@ msgstr "Digwyddodd gwall|yn GEMDOS."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(gwall GEMDOS %d)][Diddymu]"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Diddymu"
 
+# from: GTK 3
 msgid "OK"
 msgstr "Iawn"
 
@@ -57,12 +59,14 @@ msgstr "Dewis:"
 msgid "Select a file"
 msgstr "Dewis ffeil"
 
+# from: GTK 3
 msgid "Font"
 msgstr "Ffont"
 
 msgid "Set"
 msgstr "Gosod"
 
+# from: LibreOffice
 msgid "Fonts"
 msgstr "Ffontiau"
 
@@ -70,17 +74,21 @@ msgstr "Ffontiau"
 msgid "Printer:"
 msgstr "Argraffydd:"
 
+# from: LibreOffice
 msgid "File:"
 msgstr "Ffeil:"
 
+# from: Firefox
 msgid "Choose..."
 msgstr "Dewis..."
 
+# from: LibreOffice
 msgid "Pages:"
-msgstr "Tudalennau:"
+msgstr "Tudalen"
 
+# from: LibreOffice
 msgid "All"
-msgstr "Y cyfan"
+msgstr "Y Cyfan"
 
 msgid "From"
 msgstr "O"
@@ -88,18 +96,22 @@ msgstr "O"
 msgid "to"
 msgstr "i"
 
+# from: GTK 3
 msgid "Copies:"
 msgstr "Copïau:"
 
 msgid "Paper:"
 msgstr "Papur:"
 
+# from: GTK 3
 msgid "Orientation:"
-msgstr "Cyfeiriadedd:"
+msgstr "Gogwydd:"
 
+# from: GTK 3
 msgid "Portrait"
 msgstr "Portread"
 
+# from: GTK 3
 msgid "Landscape"
 msgstr "Tirlun"
 
@@ -127,6 +139,7 @@ msgstr "Dwy ochr, ymyl hir"
 msgid "Both, short edge"
 msgstr "Dwy ochr, ymyl fer"
 
+# from: GTK 3
 msgid "Print"
 msgstr "Argraffu"
 
@@ -155,6 +168,7 @@ msgstr "Ynghylch %s..."
 msgid "Console"
 msgstr "Consol"
 
+# from: GTK 3
 msgid "File"
 msgstr "Ffeil"
 
@@ -196,11 +210,13 @@ msgstr "yb"
 msgid "pm"
 msgstr "yh"
 
+# from: GTK 3
 msgid "Volume"
-msgstr "Lefel sain"
+msgstr "Lefel Sain"
 
+# from: LibreOffice
 msgid "Mute"
-msgstr "Distewi"
+msgstr "Tewi"
 
 msgid "No sound device"
 msgstr "Dim dyfais sain"

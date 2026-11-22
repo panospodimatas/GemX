@@ -6,12 +6,14 @@ msgstr ""
 "Language: lt\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+# from: GTK 3
 msgid "Desktop"
 msgstr "Darbalaukis"
 
 msgid "Console"
 msgstr "Konsolė"
 
+# from: GTK 3
 msgid "Trash"
 msgstr "Šiukšlinė"
 
@@ -39,15 +41,19 @@ msgstr "Įdiegti %s?"
 msgid "Replace %s with this version?"
 msgstr "Pakeisti %s šia versija?"
 
+# from: GNOME Settings
 msgid "Remove %s?"
-msgstr "Šalinti %s?"
+msgstr "Pašalinti %s?"
 
+# from: GTK 3
 msgid "Cancel"
-msgstr "Atšaukti"
+msgstr "Atsisakyti"
 
+# from: GTK 3
 msgid "Remove"
-msgstr "Šalinti"
+msgstr "Pašalinti"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "Įdiegti"
 
@@ -90,75 +96,96 @@ msgstr "[1][Konsolės lango nepavyko|paleisti.][ OK ]"
 msgid "[1][No application opens|this document.][ OK ]"
 msgstr "[1][Jokia programa neatveria|šio dokumento.][ OK ]"
 
+# from: Geany
 msgid "Appearance"
 msgstr "Išvaizda"
 
+# from: GTK 3
 msgid "Theme"
 msgstr "Tema"
 
 msgid "Light or dark"
 msgstr "Šviesi ar tamsi"
 
+# from: Gnumeric
 msgid "Light"
-msgstr "Šviesi"
+msgstr "Lengvas"
 
+# from: GNOME Settings
 msgid "Dark"
 msgstr "Tamsi"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Gerai"
 
+# from: GTK 3
 msgid "Default"
-msgstr "Numatytoji"
+msgstr "Numatyta"
 
+# from: GTK 3
 msgid "Blue"
 msgstr "Mėlyna"
 
+# from: GNOME Settings
 msgid "Teal"
-msgstr "Žalsvai mėlyna"
+msgstr "Žalsva"
 
+# from: GTK 3
 msgid "Green"
 msgstr "Žalia"
 
+# from: GTK 3
 msgid "Yellow"
 msgstr "Geltona"
 
+# from: GTK 3
 msgid "Orange"
 msgstr "Oranžinė"
 
+# from: GTK 3
 msgid "Red"
 msgstr "Raudona"
 
+# from: GNOME Settings
 msgid "Pink"
 msgstr "Rožinė"
 
+# from: GTK 3
 msgid "Purple"
 msgstr "Violetinė"
 
+# from: GNOME Settings
 msgid "Slate"
-msgstr "Skalūno pilka"
+msgstr "Žydra"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Akcento spalva"
+msgstr "Kirtis"
 
+# from: GTK 3
 msgid "Greek"
 msgstr "Graikų"
 
+# from: LibreOffice
 msgid "Russian"
 msgstr "Rusų"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: Geany
 msgid "Turkish"
 msgstr "Turkų"
 
+# from: LibreOffice
 msgid "Number:"
-msgstr "Skaičius:"
+msgstr "Kiekis:"
 
 msgid "Money:"
 msgstr "Pinigai:"
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Data ir laikas:"
 
@@ -180,33 +207,42 @@ msgstr "Dar nėra: garso serveris bus vėlesnėje versijoje."
 msgid "Not there yet: printing comes in a later version."
 msgstr "Dar nėra: spausdinimas bus vėlesnėje versijoje."
 
+# from: GTK 3
 msgid "Network"
 msgstr "Tinklas"
 
+# from: Gnumeric
 msgid "Screen"
 msgstr "Ekranas"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Garsas"
 
+# from: Gnumeric
 msgid "Locale"
-msgstr "Regionas ir kalba"
+msgstr "Lokalė"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Klaviatūra"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Spausdintuvai"
 
+# from: Thunderbird
 msgid "Connection"
 msgstr "Ryšys"
 
 msgid "The machine's name"
 msgstr "Kompiuterio vardas"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Nustatyti"
 
+# from: GTK 3
 msgid "Now"
 msgstr "Dabar"
 
@@ -231,6 +267,7 @@ msgstr "Išvaizda…"
 msgid "Language and region"
 msgstr "Kalba ir regionas"
 
+# from: Gnumeric
 msgid "Formats"
 msgstr "Formatai"
 
@@ -243,6 +280,7 @@ msgstr "Nuo šiol paleistos programos naudoja šiuos."
 msgid "Keyboards"
 msgstr "Klaviatūros"
 
+# from: Gnumeric
 msgid "Add…"
 msgstr "Pridėti…"
 
@@ -255,42 +293,52 @@ msgstr "Ctrl+Shift: kita klaviatūra."
 msgid "Try it:"
 msgstr "Išbandykite:"
 
+# from: GTK 3
 msgid "Close"
 msgstr "Užverti"
 
+# from: Geany
 msgid "Settings"
 msgstr "Nustatymai"
 
+# from: GTK 3
 msgid "File"
 msgstr "Failas"
 
+# from: Geany
 msgid "View"
 msgstr "Rodymas"
 
+# from: Geany
 msgid "Options"
 msgstr "Parinktys"
 
 msgid "Information…"
 msgstr "Informacija…"
 
+# from: GTK 3
 msgid "Open"
 msgstr "Atverti"
 
 msgid "Info/Rename…"
 msgstr "Informacija/pervardyti…"
 
+# from: KDE KIO
 msgid "New Folder…"
 msgstr "Naujas aplankas…"
 
+# from: Xfce libxfce4ui
 msgid "Close window"
 msgstr "Užverti langą"
 
+# from: Gnumeric
 msgid "Format…"
-msgstr "Formatuoti…"
+msgstr "Formatas…"
 
 msgid "To Output"
 msgstr "Į išvestį"
 
+# from: GTK 3
 msgid "Quit"
 msgstr "Išeiti"
 
@@ -306,20 +354,25 @@ msgstr "Rodyti piktogramomis"
 msgid "Show as Text"
 msgstr "Rodyti tekstu"
 
+# from: Geany
 msgid "Sort by Name"
 msgstr "Rikiuoti pagal pavadinimą"
 
+# from: KDE KIO
 msgid "Sort by Date"
 msgstr "Rikiuoti pagal datą"
 
+# from: KDE KIO
 msgid "Sort by Size"
 msgstr "Rikiuoti pagal dydį"
 
+# from: KDE KIO
 msgid "Sort by Type"
 msgstr "Rikiuoti pagal tipą"
 
+# from: Firefox
 msgid "Settings…"
-msgstr "Nustatymai…"
+msgstr "Nuostatos…"
 
 msgid "Print queue…"
 msgstr "Spausdinimo eilė…"
@@ -342,15 +395,19 @@ msgstr "[1][Pirma pasirinkite failą|ar aplanką.][ OK ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Diskas ir šiukšlinė neturi|keičiamo pavadinimo.][ OK ]"
 
+# from: GTK 3
 msgid "Type:"
 msgstr "Tipas:"
 
+# from: GTK 3
 msgid "Application"
-msgstr "Taikomoji programa"
+msgstr "Programa"
 
+# from: Xfce exo
 msgid "Folder"
 msgstr "Aplankas"
 
+# from: GTK 3
 msgid "Program"
 msgstr "Programa"
 
@@ -363,18 +420,22 @@ msgstr[0] "Turi %d elementą"
 msgstr[1] "Turi %d elementus"
 msgstr[2] "Turi %d elementų"
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Dydis:"
 
+# from: GNOME Settings
 msgid "bytes"
 msgstr "baitai"
 
+# from: Geany
 msgid "Changed:"
-msgstr "Pakeista:"
+msgstr "Keista:"
 
 msgid "Info/Rename"
 msgstr "Informacija/pervardyti"
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Pavadinimas:"
 
@@ -384,6 +445,7 @@ msgstr "[1][Tai netinkamas failo|pavadinimas.][ OK ]"
 msgid "[1][It could not be renamed.][ OK ]"
 msgstr "[1][Nepavyko pervardyti.][ OK ]"
 
+# from: KDE KIO
 msgid "New Folder"
 msgstr "Naujas aplankas"
 
@@ -399,6 +461,7 @@ msgstr "[1][Nepavyko sukurti aplanko.][ OK ]"
 msgid "Desktop info…"
 msgstr "Darbalaukio informacija…"
 
+# from: Gnumeric
 msgid "Search…"
 msgstr "Ieškoti…"
 
@@ -411,6 +474,7 @@ msgstr "Užverti aplanką"
 msgid "Close top window"
 msgstr "Užverti viršutinį langą"
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
 msgstr "Perjungti langus"
 
@@ -420,6 +484,7 @@ msgstr "Pasirinkti visus elementus"
 msgid "Set file mask…"
 msgstr "Nustatyti failų kaukę…"
 
+# from: KDE Dolphin
 msgid "Delete…"
 msgstr "Ištrinti…"
 
@@ -489,9 +554,11 @@ msgstr "Patvirtinti trynimą:"
 msgid "Confirm overwrites:"
 msgstr "Patvirtinti perrašymą:"
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Taip"
 
+# from: GTK 3
 msgid "No"
 msgstr "Ne"
 
@@ -525,20 +592,25 @@ msgstr[2] "[2][Perkelti %d elementų|į šiukšlinę?][Atšaukti|Ištrinti]"
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][%.30s jau yra.|Pakeisti?][Praleisti|Pakeisti]"
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Spausdintuvas"
 
+# from: Xfce Thunar
 msgid "Icon:"
 msgstr "Piktograma:"
 
+# from: GNOME Shell
 msgid "Window"
 msgstr "Langas"
 
+# from: Gnumeric
 msgid "Auto"
 msgstr "Automatiškai"
 
+# from: Gnumeric
 msgid "Normal"
-msgstr "Įprastas"
+msgstr "Normalus"
 
 msgid "Boot status:"
 msgstr "Paleidimo būsena:"
@@ -552,8 +624,9 @@ msgstr "Parametras:"
 msgid "Full path"
 msgstr "Visas kelias"
 
+# from: LibreOffice
 msgid "File name"
-msgstr "Failo pavadinimas"
+msgstr "Failo vardas"
 
 msgid "Arguments: ___________"
 msgstr "Argumentai: ___________"
@@ -573,15 +646,18 @@ msgstr "Diskelis"
 msgid "Removable disk"
 msgstr "Keičiamasis diskas"
 
+# from: GTK 3
 msgid "Document"
 msgstr "Dokumentas"
 
 msgid "RAM disk"
 msgstr "RAM diskas"
 
+# from: GTK 3
 msgid "System"
-msgstr "Sistema"
+msgstr "Sistemos numatytasis"
 
+# from: GTK 3
 msgid "CD-ROM"
 msgstr "CD-ROM"
 
@@ -625,18 +701,23 @@ msgstr "Eilė: užduočių %d"
 msgid "The queue: empty"
 msgstr "Eilė: tuščia"
 
+# from: Firefox
 msgid "Make default"
-msgstr "Padaryti numatytuoju"
+msgstr "Paskirti numatytąja"
 
+# from: GNOME Settings
 msgid "Test page"
 msgstr "Bandomasis puslapis"
 
+# from: Geany
 msgid "Find…"
-msgstr "Rasti…"
+msgstr "Ieškoti…"
 
+# from: KDE KIO
 msgid "Address:"
 msgstr "Adresas:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Pridėti"
 
@@ -655,14 +736,17 @@ msgstr "Tinkle neatsakė joks spausdintuvas."
 msgid "Type an address: ipp://host/ipp/print, socket://host"
 msgstr "Įveskite adresą: ipp://host/ipp/print, socket://host"
 
+# from: GTK 3
 msgid "Job"
 msgstr "Užduotis"
 
+# from: GTK 3
 msgid "State"
 msgstr "Būsena"
 
+# from: GTK 3
 msgid "Pages"
-msgstr "Puslapiai"
+msgstr "Puslapiai:"
 
 msgid "printing"
 msgstr "spausdinama"
@@ -685,6 +769,7 @@ msgstr "Po šių laukia daugiau užduočių."
 msgid "Cancel job"
 msgstr "Atšaukti užduotį"
 
+# from: KDE KIO
 msgid "Retry"
 msgstr "Bandyti dar kartą"
 
@@ -713,23 +798,29 @@ msgid "Output: none (no headphone jack here)."
 msgstr "Išvestis: nėra (čia nėra ausinių lizdo)."
 
 # a script opened: shown, edited or run
+# from: Gnumeric
 msgid "Show"
 msgstr "Rodyti"
 
+# from: GTK 3
 msgid "Edit"
-msgstr "Redaguoti"
+msgstr "Keisti"
 
+# from: Geany
 msgid "Run"
 msgstr "Vykdyti"
 
+# from: GTK 3
 msgid "Previous"
 msgstr "Ankstesnis"
 
+# from: GTK 3
 msgid "Next"
 msgstr "Kitas"
 
+# from: Geany
 msgid "Page %d of %d"
-msgstr "Puslapis %d iš %d"
+msgstr "%d puslapis iš %d"
 
 msgid "A shell script: show it, edit it or run it?"
 msgstr "Apvalkalo scenarijus: rodyti, redaguoti ar vykdyti?"
@@ -781,6 +872,7 @@ msgstr "[1][%.30s reikia naujesnės|GemX versijos: %.10s.][ OK ]"
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX ver. π (%s),|revizija %s||GEM darbalaukis, 64 bitų,|skirta Raspberry Pi 3][ OK |Padėkos]"
 
+# from: GTK 3
 msgid "Credits"
 msgstr "Padėkos"
 
@@ -820,9 +912,11 @@ msgstr "GEM darbalaukis, 64 bitų, NetBSD sistemoje"
 msgid "Remote login (SSH)"
 msgstr "Nuotolinis prisijungimas (SSH)"
 
+# from: GNOME Settings
 msgid "On"
 msgstr "Įjungta"
 
+# from: GNOME Settings
 msgid "Off"
 msgstr "Išjungta"
 
@@ -836,12 +930,14 @@ msgstr "Kompiuterio, visiems: prašoma administratoriaus slaptažodžio."
 msgid "to change the machine's time zone"
 msgstr "kad pakeistumėte kompiuterio laiko juostą"
 
+# from: GNOME Settings
 msgid "More…"
 msgstr "Daugiau…"
 
 msgid "Compress"
 msgstr "Suglaudinti"
 
+# from: GTK 3
 msgid "Archive"
 msgstr "Archyvas"
 
@@ -866,30 +962,37 @@ msgstr "Vakarų Europa"
 msgid "Central Europe"
 msgstr "Vidurio Europa"
 
+# from: GTK 3
 msgid "Arabic"
 msgstr "Arabų"
 
 msgid "Text and file names: UTF-8"
 msgstr "Tekstas ir failų pavadinimai: UTF-8"
 
+# from: Geany
 msgid "Baltic"
-msgstr "Baltų"
+msgstr "Baltijos šalių"
 
 msgid "South Europe"
 msgstr "Pietų Europa"
 
+# from: GTK 3
 msgid "Cyrillic"
 msgstr "Kirilica"
 
+# from: LibreOffice
 msgid "Icelandic"
 msgstr "Islandų"
 
+# from: GTK 3
 msgid "Hebrew"
 msgstr "Hebrajų"
 
+# from: LibreOffice
 msgid "Ukrainian"
 msgstr "Ukrainiečių"
 
+# from: LibreOffice
 msgid "Belarusian"
 msgstr "Baltarusių"
 

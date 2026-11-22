@@ -42,14 +42,17 @@ msgstr "GEMDOS radās|kļūda."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(GEMDOS kļūda %d)][Atcelt]"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Atcelt"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Labi"
 
+# from: Geany
 msgid "Directory:"
-msgstr "Direktorijs:"
+msgstr "Datņu katalogs:"
 
 msgid "Selection:"
 msgstr "Atlase:"
@@ -57,12 +60,15 @@ msgstr "Atlase:"
 msgid "Select a file"
 msgstr "Izvēlieties failu"
 
+# from: GTK 3
 msgid "Font"
 msgstr "Fonts"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Iestatīt"
 
+# from: Xfce Settings
 msgid "Fonts"
 msgstr "Fonti"
 
@@ -70,36 +76,45 @@ msgstr "Fonti"
 msgid "Printer:"
 msgstr "Printeris:"
 
+# from: Xfce Panel
 msgid "File:"
 msgstr "Fails:"
 
+# from: KDE Dolphin
 msgid "Choose..."
 msgstr "Izvēlēties..."
 
+# from: GTK 3
 msgid "Pages:"
-msgstr "Lapas:"
+msgstr "Lappuses:"
 
+# from: KDE Frameworks
 msgid "All"
 msgstr "Visas"
 
+# from: GNOME Settings
 msgid "From"
 msgstr "No"
 
 msgid "to"
 msgstr "līdz"
 
+# from: GTK 3
 msgid "Copies:"
 msgstr "Kopijas:"
 
 msgid "Paper:"
 msgstr "Papīrs:"
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "Orientācija:"
 
+# from: GTK 3
 msgid "Portrait"
 msgstr "Portrets"
 
+# from: GTK 3
 msgid "Landscape"
 msgstr "Ainava"
 
@@ -109,8 +124,9 @@ msgstr "Krāsa:"
 msgid "Colour"
 msgstr "Krāsains"
 
+# from: KDE Dolphin
 msgid "Grey"
-msgstr "Pelēktoņu"
+msgstr "Pelēka"
 
 msgid "Quality:"
 msgstr "Kvalitāte:"
@@ -127,6 +143,7 @@ msgstr "Abpusēji, garā mala"
 msgid "Both, short edge"
 msgstr "Abpusēji, īsā mala"
 
+# from: GTK 3
 msgid "Print"
 msgstr "Drukāt"
 
@@ -142,9 +159,11 @@ msgstr "Nav printera"
 msgid "Print to a PDF file"
 msgstr "Drukāt PDF failā"
 
+# from: GTK 3
 msgid "Calculator"
 msgstr "Kalkulators"
 
+# from: GTK 3
 msgid " Calculator "
 msgstr " Kalkulators "
 
@@ -155,9 +174,11 @@ msgstr "Par %s..."
 msgid "Console"
 msgstr "Konsole"
 
+# from: GTK 3
 msgid "File"
-msgstr "Fails"
+msgstr "Datne"
 
+# from: GNOME libadwaita
 msgid "Exit"
 msgstr "Iziet"
 
@@ -171,6 +192,7 @@ msgstr "Nav savienots ar tīklu"
 msgid "wired"
 msgstr "vadu"
 
+# from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
@@ -195,11 +217,13 @@ msgstr "priekšp."
 msgid "pm"
 msgstr "pēcp."
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Skaļums"
 
+# from: GNOME Settings
 msgid "Mute"
-msgstr "Izslēgt skaņu"
+msgstr "Apklusināt"
 
 msgid "No sound device"
 msgstr "Nav skaņas ierīces"

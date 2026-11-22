@@ -42,14 +42,17 @@ msgstr "V GEMDOS je prišlo|do napake."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(napaka GEMDOS %d)][Prekliči]"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Prekliči"
 
+# from: GTK 3
 msgid "OK"
 msgstr "V redu"
 
+# from: Geany
 msgid "Directory:"
-msgstr "Mapa:"
+msgstr "Imenik:"
 
 msgid "Selection:"
 msgstr "Izbor:"
@@ -57,12 +60,15 @@ msgstr "Izbor:"
 msgid "Select a file"
 msgstr "Izberite datoteko"
 
+# from: GTK 3
 msgid "Font"
 msgstr "Pisava"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Nastavi"
 
+# from: Xfce Settings
 msgid "Fonts"
 msgstr "Pisave"
 
@@ -70,36 +76,45 @@ msgstr "Pisave"
 msgid "Printer:"
 msgstr "Tiskalnik:"
 
+# from: Gnumeric
 msgid "File:"
 msgstr "Datoteka:"
 
+# from: KDE Dolphin
 msgid "Choose..."
-msgstr "Izberi..."
+msgstr "Izberi ..."
 
+# from: GTK 3
 msgid "Pages:"
 msgstr "Strani:"
 
+# from: Gnumeric
 msgid "All"
 msgstr "Vse"
 
+# from: Gnumeric
 msgid "From"
 msgstr "Od"
 
 msgid "to"
 msgstr "do"
 
+# from: GTK 3
 msgid "Copies:"
 msgstr "Kopije:"
 
 msgid "Paper:"
 msgstr "Papir:"
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "Usmerjenost:"
 
+# from: GTK 3
 msgid "Portrait"
 msgstr "Pokončno"
 
+# from: GTK 3
 msgid "Landscape"
 msgstr "Ležeče"
 
@@ -109,8 +124,9 @@ msgstr "Barva:"
 msgid "Colour"
 msgstr "Barvno"
 
+# from: KDE Dolphin
 msgid "Grey"
-msgstr "Sivinsko"
+msgstr "Sivo"
 
 msgid "Quality:"
 msgstr "Kakovost:"
@@ -127,6 +143,7 @@ msgstr "Obojestransko, dolgi rob"
 msgid "Both, short edge"
 msgstr "Obojestransko, kratki rob"
 
+# from: GTK 3
 msgid "Print"
 msgstr "Natisni"
 
@@ -142,9 +159,11 @@ msgstr "Ni tiskalnika"
 msgid "Print to a PDF file"
 msgstr "Natisni v datoteko PDF"
 
+# from: GTK 3
 msgid "Calculator"
 msgstr "Računalo"
 
+# from: GTK 3
 msgid " Calculator "
 msgstr " Računalo "
 
@@ -155,9 +174,11 @@ msgstr "O programu %s..."
 msgid "Console"
 msgstr "Konzola"
 
+# from: GTK 3
 msgid "File"
 msgstr "Datoteka"
 
+# from: GNOME libadwaita
 msgid "Exit"
 msgstr "Izhod"
 
@@ -172,8 +193,9 @@ msgstr "Ni povezave z omrežjem"
 msgid "wired"
 msgstr "žično"
 
+# from: GNOME Settings
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr "Omrežje Wi-Fi"
 
 msgid "not connected"
 msgstr "ni povezano"
@@ -196,11 +218,13 @@ msgstr "dop."
 msgid "pm"
 msgstr "pop."
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Glasnost"
 
+# from: GNOME Settings
 msgid "Mute"
-msgstr "Utišaj"
+msgstr "Nemo"
 
 msgid "No sound device"
 msgstr "Ni zvočne naprave"

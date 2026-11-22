@@ -6,12 +6,14 @@ msgstr ""
 "Language: csb\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+# from: Firefox
 msgid "Desktop"
 msgstr "Pùlt"
 
 msgid "Console"
 msgstr "Kònsola"
 
+# from: KDE Dolphin
 msgid "Trash"
 msgstr "Kòsz"
 
@@ -42,8 +44,9 @@ msgstr "Zastãpic %s tą wersëją?"
 msgid "Remove %s?"
 msgstr "Rëmnąc %s?"
 
+# from: KDE Dolphin
 msgid "Cancel"
-msgstr "Òprzestóń"
+msgstr "Anulëjë"
 
 msgid "Remove"
 msgstr "Rëmôj"
@@ -108,8 +111,9 @@ msgstr "Cemny"
 msgid "OK"
 msgstr "OK"
 
+# from: KDE Frameworks
 msgid "Default"
-msgstr "Domëslny"
+msgstr "Domëszlné"
 
 msgid "Blue"
 msgstr "Mòdri"
@@ -255,24 +259,30 @@ msgstr "Ctrl+Shift: nôslédnô klawiatura."
 msgid "Try it:"
 msgstr "Wëpróbùjë:"
 
+# from: KDE Frameworks
 msgid "Close"
 msgstr "Zamkni"
 
+# from: KDE Frameworks
 msgid "Settings"
-msgstr "Ùstawë"
+msgstr "Nastôwë"
 
+# from: KDE Frameworks
 msgid "File"
 msgstr "Lopk"
 
+# from: KDE Frameworks
 msgid "View"
-msgstr "Wid"
+msgstr "Wëzdrzatk"
 
+# from: KDE KIO
 msgid "Options"
-msgstr "Òptacje"
+msgstr "Òptacëje"
 
 msgid "Information…"
 msgstr "Infòrmacje…"
 
+# from: Firefox
 msgid "Open"
 msgstr "Òtemkni"
 
@@ -291,6 +301,7 @@ msgstr "Fòrmatëjë…"
 msgid "To Output"
 msgstr "Przéńdzë do wëjscô"
 
+# from: KDE Frameworks
 msgid "Quit"
 msgstr "Zakùńczë"
 
@@ -318,8 +329,9 @@ msgstr "Sortëjë wedle wiôlgòscë"
 msgid "Sort by Type"
 msgstr "Sortëjë wedle tipù"
 
+# from: Firefox
 msgid "Settings…"
-msgstr "Ùstawë…"
+msgstr "Nastawë…"
 
 msgid "Print queue…"
 msgstr "Kòlejka drëkù…"
@@ -531,6 +543,7 @@ msgstr "Drëkarka"
 msgid "Icon:"
 msgstr "Ikòna:"
 
+# from: Firefox
 msgid "Window"
 msgstr "Òkno"
 
@@ -685,6 +698,7 @@ msgstr "Pò nich czekają dalszé zadania."
 msgid "Cancel job"
 msgstr "Òprzestóń zadanié"
 
+# from: Firefox
 msgid "Retry"
 msgstr "Spróbùjë znowa"
 
@@ -716,8 +730,9 @@ msgstr "Wëjscé: felëje (ni ma tu gniôzda słëchawków)."
 msgid "Show"
 msgstr "Pòkôżë"
 
+# from: KDE Frameworks
 msgid "Edit"
-msgstr "Edëtëjë"
+msgstr "Edicëjô"
 
 msgid "Run"
 msgstr "Zrëszë"
@@ -725,8 +740,9 @@ msgstr "Zrëszë"
 msgid "Previous"
 msgstr "Pòprzédnô"
 
+# from: Firefox
 msgid "Next"
-msgstr "Nôslédnô"
+msgstr "Wprzódk"
 
 msgid "Page %d of %d"
 msgstr "Starna %d z %d"
@@ -820,9 +836,11 @@ msgstr "Pùlt GEM, 64-bitowi, na NetBSD"
 msgid "Remote login (SSH)"
 msgstr "Zdalné logòwanié (SSH)"
 
+# from: Firefox
 msgid "On"
 msgstr "Włączoné"
 
+# from: Firefox
 msgid "Off"
 msgstr "Wëłączoné"
 

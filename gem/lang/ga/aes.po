@@ -42,11 +42,13 @@ msgstr "Tharla earráid|in GEMDOS."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(earráid GEMDOS %d)][Cealaigh]"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Cealaigh"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Tá go Maith"
 
 msgid "Directory:"
 msgstr "Comhadlann:"
@@ -57,28 +59,34 @@ msgstr "Roghnúchán:"
 msgid "Select a file"
 msgstr "Roghnaigh comhad"
 
+# from: GTK 3
 msgid "Font"
 msgstr "Cló"
 
 msgid "Set"
 msgstr "Socraigh"
 
+# from: LibreOffice
 msgid "Fonts"
-msgstr "Clónna"
+msgstr "Clófhoirne"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
 msgstr "Printéir:"
 
+# from: Gnumeric
 msgid "File:"
 msgstr "Comhad:"
 
+# from: KDE Dolphin
 msgid "Choose..."
 msgstr "Roghnaigh..."
 
+# from: LibreOffice
 msgid "Pages:"
 msgstr "Leathanaigh:"
 
+# from: Gnumeric
 msgid "All"
 msgstr "Uile"
 
@@ -94,12 +102,15 @@ msgstr "Cóipeanna:"
 msgid "Paper:"
 msgstr "Páipéar:"
 
+# from: LibreOffice
 msgid "Orientation:"
 msgstr "Treoshuíomh:"
 
+# from: GTK 3
 msgid "Portrait"
 msgstr "Portráid"
 
+# from: GTK 3
 msgid "Landscape"
 msgstr "Tírdhreach"
 
@@ -109,6 +120,7 @@ msgstr "Dath:"
 msgid "Colour"
 msgstr "Dath"
 
+# from: KDE Dolphin
 msgid "Grey"
 msgstr "Liath"
 
@@ -127,6 +139,7 @@ msgstr "Dhá thaobh, imeall fada"
 msgid "Both, short edge"
 msgstr "Dhá thaobh, imeall gearr"
 
+# from: GTK 3
 msgid "Print"
 msgstr "Priontáil"
 
@@ -155,6 +168,7 @@ msgstr "Maidir le %s..."
 msgid "Console"
 msgstr "Consól"
 
+# from: GTK 3
 msgid "File"
 msgstr "Comhad"
 
@@ -172,6 +186,7 @@ msgstr "Gan cheangal le líonra"
 msgid "wired"
 msgstr "sreangaithe"
 
+# from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
@@ -196,9 +211,11 @@ msgstr "r.n."
 msgid "pm"
 msgstr "i.n."
 
+# from: GNOME Shell
 msgid "Volume"
 msgstr "Airde"
 
+# from: LibreOffice
 msgid "Mute"
 msgstr "Balbhaigh"
 

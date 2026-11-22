@@ -42,8 +42,9 @@ msgstr "W GEMDOS-u wëstąpiła|fela."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(fela GEMDOS %d)][Òprzestóń]"
 
+# from: KDE Dolphin
 msgid "Cancel"
-msgstr "Òprzestóń"
+msgstr "Anulëjë"
 
 msgid "OK"
 msgstr "OK"
@@ -73,6 +74,7 @@ msgstr "Drëkarka:"
 msgid "File:"
 msgstr "Lopk:"
 
+# from: Firefox
 msgid "Choose..."
 msgstr "Wëbierzë..."
 
@@ -155,6 +157,7 @@ msgstr "Ò programie %s..."
 msgid "Console"
 msgstr "Kònsola"
 
+# from: KDE Frameworks
 msgid "File"
 msgstr "Lopk"
 
@@ -199,6 +202,7 @@ msgstr "PM"
 msgid "Volume"
 msgstr "Głosnosc"
 
+# from: Firefox
 msgid "Mute"
 msgstr "Wëcëszë"
 

@@ -42,14 +42,17 @@ msgstr "GEMDOS įvyko|klaida."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(GEMDOS klaida %d)][Atšaukti]"
 
+# from: GTK 3
 msgid "Cancel"
-msgstr "Atšaukti"
+msgstr "Atsisakyti"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Gerai"
 
+# from: Geany
 msgid "Directory:"
-msgstr "Katalogas:"
+msgstr "Aplankas:"
 
 msgid "Selection:"
 msgstr "Pasirinkta:"
@@ -57,12 +60,15 @@ msgstr "Pasirinkta:"
 msgid "Select a file"
 msgstr "Pasirinkite failą"
 
+# from: GTK 3
 msgid "Font"
 msgstr "Šriftas"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Nustatyti"
 
+# from: Xfce Settings
 msgid "Fonts"
 msgstr "Šriftai"
 
@@ -70,38 +76,47 @@ msgstr "Šriftai"
 msgid "Printer:"
 msgstr "Spausdintuvas:"
 
+# from: Gnumeric
 msgid "File:"
 msgstr "Failas:"
 
+# from: KDE Dolphin
 msgid "Choose..."
 msgstr "Pasirinkti..."
 
+# from: GTK 3
 msgid "Pages:"
 msgstr "Puslapiai:"
 
+# from: Gnumeric
 msgid "All"
-msgstr "Visi"
+msgstr "Visus"
 
+# from: Gnumeric
 msgid "From"
 msgstr "Nuo"
 
 msgid "to"
 msgstr "iki"
 
+# from: GTK 3
 msgid "Copies:"
 msgstr "Kopijos:"
 
 msgid "Paper:"
 msgstr "Popierius:"
 
+# from: GTK 3
 msgid "Orientation:"
-msgstr "Padėtis:"
+msgstr "Orientacija:"
 
+# from: GTK 3
 msgid "Portrait"
-msgstr "Stačias"
+msgstr "Stačiai"
 
+# from: GTK 3
 msgid "Landscape"
-msgstr "Gulsčias"
+msgstr "Gulsčiai"
 
 msgid "Colour:"
 msgstr "Spalva:"
@@ -109,8 +124,9 @@ msgstr "Spalva:"
 msgid "Colour"
 msgstr "Spalvotai"
 
+# from: KDE Dolphin
 msgid "Grey"
-msgstr "Pilkai"
+msgstr "Pilka"
 
 msgid "Quality:"
 msgstr "Kokybė:"
@@ -127,6 +143,7 @@ msgstr "Dvipusis, ilgasis kraštas"
 msgid "Both, short edge"
 msgstr "Dvipusis, trumpasis kraštas"
 
+# from: GTK 3
 msgid "Print"
 msgstr "Spausdinti"
 
@@ -142,9 +159,11 @@ msgstr "Nėra spausdintuvo"
 msgid "Print to a PDF file"
 msgstr "Spausdinti į PDF failą"
 
+# from: GTK 3
 msgid "Calculator"
 msgstr "Skaičiuotuvas"
 
+# from: GTK 3
 msgid " Calculator "
 msgstr " Skaičiuotuvas "
 
@@ -155,9 +174,11 @@ msgstr "Apie %s..."
 msgid "Console"
 msgstr "Konsolė"
 
+# from: GTK 3
 msgid "File"
 msgstr "Failas"
 
+# from: GNOME libadwaita
 msgid "Exit"
 msgstr "Išeiti"
 
@@ -171,8 +192,9 @@ msgstr "Neprisijungta prie tinklo"
 msgid "wired"
 msgstr "laidinis"
 
+# from: GNOME Settings
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr "Belaidis"
 
 msgid "not connected"
 msgstr "neprisijungta"
@@ -195,9 +217,11 @@ msgstr "priešpiet"
 msgid "pm"
 msgstr "popiet"
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Garsumas"
 
+# from: GNOME Settings
 msgid "Mute"
 msgstr "Nutildyti"
 

@@ -6,12 +6,14 @@ msgstr ""
 "Language: gl\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# from: GTK 3
 msgid "Desktop"
 msgstr "Escritorio"
 
 msgid "Console"
 msgstr "Consola"
 
+# from: GTK 3
 msgid "Trash"
 msgstr "Lixo"
 
@@ -38,15 +40,19 @@ msgstr "Instalar %s?"
 msgid "Replace %s with this version?"
 msgstr "Substituír %s por esta versión?"
 
+# from: GNOME Settings
 msgid "Remove %s?"
-msgstr "Eliminar %s?"
+msgstr "Desexa eliminar %s?"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Cancelar"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Eliminar"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "Instalar"
 
@@ -88,75 +94,96 @@ msgstr "[1][Non se puido iniciar a|xanela da consola.][ OK ]"
 msgid "[1][No application opens|this document.][ OK ]"
 msgstr "[1][Ningunha aplicación abre|este documento.][ OK ]"
 
+# from: GNOME Settings
 msgid "Appearance"
 msgstr "Aparencia"
 
+# from: GTK 3
 msgid "Theme"
 msgstr "Tema"
 
 msgid "Light or dark"
 msgstr "Claro ou escuro"
 
+# from: LibreOffice
 msgid "Light"
 msgstr "Claro"
 
+# from: GNOME Settings
 msgid "Dark"
 msgstr "Escuro"
 
+# from: GTK 3
 msgid "OK"
 msgstr "Aceptar"
 
+# from: GTK 3
 msgid "Default"
-msgstr "Predeterminado"
+msgstr "Por omisión"
 
+# from: GTK 3
 msgid "Blue"
 msgstr "Azul"
 
+# from: GNOME Settings
 msgid "Teal"
-msgstr "Verde azulado"
+msgstr "Turquesa"
 
+# from: GTK 3
 msgid "Green"
 msgstr "Verde"
 
+# from: GTK 3
 msgid "Yellow"
 msgstr "Amarelo"
 
+# from: GTK 3
 msgid "Orange"
 msgstr "Laranxa"
 
+# from: GTK 3
 msgid "Red"
 msgstr "Vermello"
 
+# from: GNOME Settings
 msgid "Pink"
 msgstr "Rosa"
 
+# from: GTK 3
 msgid "Purple"
-msgstr "Púrpura"
+msgstr "Morado"
 
+# from: GNOME Settings
 msgid "Slate"
-msgstr "Lousa"
+msgstr "Pizarra"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Cor de realce"
+msgstr "Destaque"
 
+# from: GTK 3
 msgid "Greek"
 msgstr "Grego"
 
+# from: AbiWord
 msgid "Russian"
 msgstr "Ruso"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: Geany
 msgid "Turkish"
 msgstr "Turco"
 
+# from: AbiWord
 msgid "Number:"
 msgstr "Número:"
 
 msgid "Money:"
 msgstr "Diñeiro:"
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Data e hora:"
 
@@ -178,21 +205,27 @@ msgstr "Aínda non dispoñíbel: o servidor de son chegará nunha versión poste
 msgid "Not there yet: printing comes in a later version."
 msgstr "Aínda non dispoñíbel: a impresión chegará nunha versión posterior."
 
+# from: GTK 3
 msgid "Network"
 msgstr "Rede"
 
+# from: Gnumeric
 msgid "Screen"
 msgstr "Pantalla"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Son"
 
+# from: LibreOffice
 msgid "Locale"
-msgstr "Rexión e idioma"
+msgstr "Configuración rexional"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Teclado"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Impresoras"
 
@@ -202,9 +235,11 @@ msgstr "Conexión"
 msgid "The machine's name"
 msgstr "O nome do equipo"
 
+# from: AbiWord
 msgid "Set"
-msgstr "Definir"
+msgstr "Estabelecer"
 
+# from: GTK 3
 msgid "Now"
 msgstr "Agora"
 
@@ -229,6 +264,7 @@ msgstr "Aparencia…"
 msgid "Language and region"
 msgstr "Idioma e rexión"
 
+# from: Gnumeric
 msgid "Formats"
 msgstr "Formatos"
 
@@ -241,6 +277,7 @@ msgstr "Os programas que se inicien a partir de agora usarán estes."
 msgid "Keyboards"
 msgstr "Teclados"
 
+# from: Gnumeric
 msgid "Add…"
 msgstr "Engadir…"
 
@@ -253,42 +290,52 @@ msgstr "Ctrl+Maiús: o seguinte teclado."
 msgid "Try it:"
 msgstr "Próbeo:"
 
+# from: GTK 3
 msgid "Close"
 msgstr "Pechar"
 
+# from: Geany
 msgid "Settings"
 msgstr "Configuración"
 
+# from: GTK 3
 msgid "File"
 msgstr "Ficheiro"
 
+# from: Geany
 msgid "View"
 msgstr "Ver"
 
+# from: Geany
 msgid "Options"
 msgstr "Opcións"
 
 msgid "Information…"
 msgstr "Información…"
 
+# from: GTK 3
 msgid "Open"
 msgstr "Abrir"
 
 msgid "Info/Rename…"
 msgstr "Info/Renomear…"
 
+# from: KDE KIO
 msgid "New Folder…"
 msgstr "Novo cartafol…"
 
+# from: Xfce libxfce4ui
 msgid "Close window"
-msgstr "Pechar xanela"
+msgstr "Pechar a xanela"
 
+# from: LibreOffice
 msgid "Format…"
-msgstr "Formatar…"
+msgstr "Formatado…"
 
 msgid "To Output"
 msgstr "Ir á saída"
 
+# from: GTK 3
 msgid "Quit"
 msgstr "Saír"
 
@@ -304,18 +351,23 @@ msgstr "Amosar como iconas"
 msgid "Show as Text"
 msgstr "Amosar como texto"
 
+# from: Geany
 msgid "Sort by Name"
 msgstr "Ordenar por nome"
 
+# from: KDE KIO
 msgid "Sort by Date"
-msgstr "Ordenar por data"
+msgstr "Ordenar pola data"
 
+# from: KDE KIO
 msgid "Sort by Size"
-msgstr "Ordenar por tamaño"
+msgstr "Ordenar polo tamaño"
 
+# from: KDE KIO
 msgid "Sort by Type"
 msgstr "Ordenar por tipo"
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Configuración…"
 
@@ -340,15 +392,19 @@ msgstr "[1][Seleccione primeiro un|ficheiro ou un cartafol.][ OK ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][As unidades e o lixo non|teñen un nome que cambiar.][ OK ]"
 
+# from: GTK 3
 msgid "Type:"
 msgstr "Tipo:"
 
+# from: GTK 3
 msgid "Application"
 msgstr "Aplicación"
 
+# from: Xfce exo
 msgid "Folder"
 msgstr "Cartafol"
 
+# from: GTK 3
 msgid "Program"
 msgstr "Programa"
 
@@ -360,18 +416,22 @@ msgid_plural "Holds %d items"
 msgstr[0] "Contén %d elemento"
 msgstr[1] "Contén %d elementos"
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Tamaño:"
 
+# from: GNOME Settings
 msgid "bytes"
 msgstr "bytes"
 
+# from: Geany
 msgid "Changed:"
-msgstr "Modificado:"
+msgstr "Cambiado:"
 
 msgid "Info/Rename"
 msgstr "Info/Renomear"
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Nome:"
 
@@ -381,6 +441,7 @@ msgstr "[1][Ese non é un nome válido|para un ficheiro.][ OK ]"
 msgid "[1][It could not be renamed.][ OK ]"
 msgstr "[1][Non se puido renomear.][ OK ]"
 
+# from: KDE KIO
 msgid "New Folder"
 msgstr "Novo cartafol"
 
@@ -396,6 +457,7 @@ msgstr "[1][Non se puido crear o cartafol.][ OK ]"
 msgid "Desktop info…"
 msgstr "Información do escritorio…"
 
+# from: KDE Frameworks
 msgid "Search…"
 msgstr "Buscar…"
 
@@ -408,8 +470,9 @@ msgstr "Pechar cartafol"
 msgid "Close top window"
 msgstr "Pechar a xanela superior"
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
-msgstr "Alternar xanelas"
+msgstr "Percorrer as xanelas"
 
 msgid "Select all items"
 msgstr "Seleccionar todo"
@@ -417,6 +480,7 @@ msgstr "Seleccionar todo"
 msgid "Set file mask…"
 msgstr "Definir máscara de ficheiros…"
 
+# from: KDE Dolphin
 msgid "Delete…"
 msgstr "Eliminar…"
 
@@ -486,9 +550,11 @@ msgstr "Confirmar eliminacións:"
 msgid "Confirm overwrites:"
 msgstr "Confirmar sobrescrituras:"
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Si"
 
+# from: GTK 3
 msgid "No"
 msgstr "Non"
 
@@ -520,18 +586,23 @@ msgstr[1] "[2][Poñer %d elementos|no lixo?][Cancelar|Eliminar]"
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][%.30s xa está aquí.|Substituílo?][Omitir|Substituír]"
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Impresora"
 
+# from: Xfce Thunar
 msgid "Icon:"
 msgstr "Icona:"
 
+# from: GNOME Shell
 msgid "Window"
 msgstr "Xanela"
 
+# from: Gnumeric
 msgid "Auto"
 msgstr "Auto"
 
+# from: AbiWord
 msgid "Normal"
 msgstr "Normal"
 
@@ -547,6 +618,7 @@ msgstr "Parámetro:"
 msgid "Full path"
 msgstr "Ruta completa"
 
+# from: LibreOffice
 msgid "File name"
 msgstr "Nome de ficheiro"
 
@@ -568,15 +640,18 @@ msgstr "Disquete"
 msgid "Removable disk"
 msgstr "Disco extraíble"
 
+# from: GTK 3
 msgid "Document"
 msgstr "Documento"
 
 msgid "RAM disk"
 msgstr "Disco RAM"
 
+# from: GTK 3
 msgid "System"
 msgstr "Sistema"
 
+# from: GTK 3
 msgid "CD-ROM"
 msgstr "CD-ROM"
 
@@ -620,18 +695,23 @@ msgstr "A cola: %d traballos"
 msgid "The queue: empty"
 msgstr "A cola: baleira"
 
+# from: Firefox
 msgid "Make default"
-msgstr "Predeterminar"
+msgstr "Estabelecer como predeterminado"
 
+# from: GNOME Settings
 msgid "Test page"
 msgstr "Páxina de proba"
 
+# from: Geany
 msgid "Find…"
 msgstr "Buscar…"
 
+# from: KDE KIO
 msgid "Address:"
 msgstr "Enderezo:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Engadir"
 
@@ -650,12 +730,15 @@ msgstr "Ningunha impresora respondeu na rede."
 msgid "Type an address: ipp://host/ipp/print, socket://host"
 msgstr "Escriba un enderezo: ipp://host/ipp/print, socket://host"
 
+# from: GTK 3
 msgid "Job"
 msgstr "Traballo"
 
+# from: GTK 3
 msgid "State"
 msgstr "Estado"
 
+# from: GTK 3
 msgid "Pages"
 msgstr "Páxinas"
 
@@ -680,8 +763,9 @@ msgstr "Hai máis traballos despois destes."
 msgid "Cancel job"
 msgstr "Cancelar traballo"
 
+# from: KDE KIO
 msgid "Retry"
-msgstr "Reintentar"
+msgstr "Intentar de novo"
 
 msgid "Print queue"
 msgstr "Cola de impresión"
@@ -689,6 +773,7 @@ msgstr "Cola de impresión"
 msgid "channels"
 msgstr "canles"
 
+# from: LibreOffice
 msgid "of"
 msgstr "de"
 
@@ -708,21 +793,27 @@ msgid "Output: none (no headphone jack here)."
 msgstr "Saída: ningunha (aquí non hai toma de auriculares)."
 
 # a script opened: shown, edited or run
+# from: AbiWord
 msgid "Show"
 msgstr "Amosar"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "Editar"
 
+# from: Geany
 msgid "Run"
 msgstr "Executar"
 
+# from: GTK 3
 msgid "Previous"
 msgstr "Anterior"
 
+# from: GTK 3
 msgid "Next"
 msgstr "Seguinte"
 
+# from: Geany
 msgid "Page %d of %d"
 msgstr "Páxina %d de %d"
 
@@ -776,6 +867,7 @@ msgstr "[1][%.30s necesita un GemX|máis novo: %.10s.][ OK ]"
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX ver. π (%s),|revisión %s||O escritorio GEM, 64 bits,|para a Raspberry Pi 3][ OK |Créditos]"
 
+# from: GTK 3
 msgid "Credits"
 msgstr "Créditos"
 
@@ -815,9 +907,11 @@ msgstr "O escritorio GEM, de 64 bits, sobre NetBSD"
 msgid "Remote login (SSH)"
 msgstr "Inicio de sesión remoto (SSH)"
 
+# from: GNOME Settings
 msgid "On"
 msgstr "Activado"
 
+# from: GNOME Settings
 msgid "Off"
 msgstr "Desactivado"
 
@@ -831,12 +925,14 @@ msgstr "Da máquina, para todos: pídese o contrasinal dun administrador."
 msgid "to change the machine's time zone"
 msgstr "para cambiar o fuso horario da máquina"
 
+# from: GNOME Settings
 msgid "More…"
 msgstr "Máis…"
 
 msgid "Compress"
 msgstr "Comprimir"
 
+# from: GTK 3
 msgid "Archive"
 msgstr "Arquivo"
 
@@ -861,30 +957,37 @@ msgstr "Europa occidental"
 msgid "Central Europe"
 msgstr "Europa central"
 
+# from: GTK 3
 msgid "Arabic"
-msgstr "Árabe"
+msgstr "Arábico"
 
 msgid "Text and file names: UTF-8"
 msgstr "Textos e nomes de ficheiro: UTF-8"
 
+# from: Geany
 msgid "Baltic"
 msgstr "Báltico"
 
 msgid "South Europe"
 msgstr "Europa do sur"
 
+# from: GTK 3
 msgid "Cyrillic"
 msgstr "Cirílico"
 
+# from: AbiWord
 msgid "Icelandic"
 msgstr "Islandés"
 
+# from: GTK 3
 msgid "Hebrew"
 msgstr "Hebreo"
 
+# from: AbiWord
 msgid "Ukrainian"
-msgstr "Ucraíno"
+msgstr "Ucraniano"
 
+# from: AbiWord
 msgid "Belarusian"
 msgstr "Bielorruso"
 

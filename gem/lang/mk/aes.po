@@ -42,9 +42,11 @@ msgstr "Се појави грешка|во GEMDOS."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(GEMDOS грешка %d)][Откажи]"
 
+# from: Gnumeric
 msgid "Cancel"
-msgstr "Откажи"
+msgstr "Прекини"
 
+# from: GNOME Shell
 msgid "OK"
 msgstr "Во ред"
 
@@ -54,15 +56,18 @@ msgstr "Папка:"
 msgid "Selection:"
 msgstr "Избор:"
 
+# from: Gnumeric
 msgid "Select a file"
-msgstr "Изберете датотека"
+msgstr "Одбери датотека"
 
+# from: GTK 3
 msgid "Font"
 msgstr "Фонт"
 
 msgid "Set"
 msgstr "Постави"
 
+# from: Firefox
 msgid "Fonts"
 msgstr "Фонтови"
 
@@ -70,15 +75,18 @@ msgstr "Фонтови"
 msgid "Printer:"
 msgstr "Печатач:"
 
+# from: Gnumeric
 msgid "File:"
 msgstr "Датотека:"
 
+# from: Firefox
 msgid "Choose..."
-msgstr "Избери..."
+msgstr "Изберете..."
 
 msgid "Pages:"
 msgstr "Страници:"
 
+# from: Gnumeric
 msgid "All"
 msgstr "Сите"
 
@@ -88,18 +96,22 @@ msgstr "Од"
 msgid "to"
 msgstr "до"
 
+# from: GTK 3
 msgid "Copies:"
 msgstr "Копии:"
 
 msgid "Paper:"
 msgstr "Хартија:"
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "Ориентација:"
 
+# from: LibreOffice
 msgid "Portrait"
 msgstr "Портрет"
 
+# from: LibreOffice
 msgid "Landscape"
 msgstr "Пејзаж"
 
@@ -127,6 +139,7 @@ msgstr "Двострано, долг раб"
 msgid "Both, short edge"
 msgstr "Двострано, краток раб"
 
+# from: GTK 3
 msgid "Print"
 msgstr "Печати"
 
@@ -155,6 +168,7 @@ msgstr "За %s..."
 msgid "Console"
 msgstr "Конзола"
 
+# from: GTK 3
 msgid "File"
 msgstr "Датотека"
 
@@ -195,11 +209,13 @@ msgstr "AM"
 msgid "pm"
 msgstr "PM"
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Јачина на звук"
 
+# from: GNOME Settings
 msgid "Mute"
-msgstr "Без звук"
+msgstr "Исклучи го гласот"
 
 msgid "No sound device"
 msgstr "Нема звучен уред"

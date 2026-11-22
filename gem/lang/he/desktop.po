@@ -6,12 +6,14 @@ msgstr ""
 "Language: he\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# from: GTK 3
 msgid "Desktop"
-msgstr "שולחן העבודה"
+msgstr "שולחן עבודה"
 
 msgid "Console"
 msgstr "מסוף"
 
+# from: GTK 3
 msgid "Trash"
 msgstr "אשפה"
 
@@ -38,15 +40,19 @@ msgstr "להתקין את %s?"
 msgid "Replace %s with this version?"
 msgstr "להחליף את %s בגרסה זו?"
 
+# from: GNOME Settings
 msgid "Remove %s?"
 msgstr "להסיר את %s?"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "ביטול"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "הסרה"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "התקנה"
 
@@ -88,75 +94,96 @@ msgstr "[1][לא ניתן היה להפעיל|את חלון המסוף.][ OK ]"
 msgid "[1][No application opens|this document.][ OK ]"
 msgstr "[1][אין יישום שפותח|מסמך זה.][ OK ]"
 
+# from: GNOME Settings
 msgid "Appearance"
 msgstr "מראה"
 
+# from: GTK 3
 msgid "Theme"
-msgstr "ערכת נושא"
+msgstr "ערכת עיצוב"
 
 msgid "Light or dark"
 msgstr "בהירה או כהה"
 
+# from: LibreOffice
 msgid "Light"
-msgstr "בהירה"
+msgstr "קל"
 
+# from: GNOME Settings
 msgid "Dark"
 msgstr "כהה"
 
+# from: GTK 3
 msgid "OK"
 msgstr "אישור"
 
+# from: GTK 3
 msgid "Default"
 msgstr "ברירת מחדל"
 
+# from: GTK 3
 msgid "Blue"
 msgstr "כחול"
 
+# from: GNOME Settings
 msgid "Teal"
-msgstr "כחול-ירקרק"
+msgstr "ירוק־כחול"
 
+# from: GTK 3
 msgid "Green"
 msgstr "ירוק"
 
+# from: GTK 3
 msgid "Yellow"
 msgstr "צהוב"
 
+# from: GTK 3
 msgid "Orange"
 msgstr "כתום"
 
+# from: GTK 3
 msgid "Red"
 msgstr "אדום"
 
+# from: GNOME Settings
 msgid "Pink"
 msgstr "ורוד"
 
+# from: GTK 3
 msgid "Purple"
 msgstr "סגול"
 
+# from: GNOME Settings
 msgid "Slate"
-msgstr "אפור צפחה"
+msgstr "אפור"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "צבע הדגשה"
+msgstr "דגש"
 
+# from: GTK 3
 msgid "Greek"
-msgstr "יוונית"
+msgstr "יווני"
 
+# from: LibreOffice
 msgid "Russian"
 msgstr "רוסית"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: Geany
 msgid "Turkish"
 msgstr "טורקית"
 
+# from: LibreOffice
 msgid "Number:"
 msgstr "מספר:"
 
 msgid "Money:"
 msgstr "מטבע:"
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "תאריך ושעה:"
 
@@ -178,21 +205,27 @@ msgstr "עדיין לא זמין: שרת השמע יגיע בגרסה מאוחר
 msgid "Not there yet: printing comes in a later version."
 msgstr "עדיין לא זמין: ההדפסה תגיע בגרסה מאוחרת יותר."
 
+# from: GTK 3
 msgid "Network"
 msgstr "רשת"
 
+# from: Gnumeric
 msgid "Screen"
 msgstr "מסך"
 
+# from: GNOME Settings
 msgid "Sound"
-msgstr "שמע"
+msgstr "צליל"
 
+# from: LibreOffice
 msgid "Locale"
-msgstr "אזור ושפה"
+msgstr "הגדרות אזוריות"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "מקלדת"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "מדפסות"
 
@@ -202,11 +235,13 @@ msgstr "חיבור"
 msgid "The machine's name"
 msgstr "שם המחשב"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "הגדרה"
 
+# from: GTK 3
 msgid "Now"
-msgstr "עכשיו"
+msgstr "כעת"
 
 msgid "At GEM's next start"
 msgstr "בהפעלה הבאה של GEM"
@@ -229,8 +264,9 @@ msgstr "מראה…"
 msgid "Language and region"
 msgstr "שפה ואזור"
 
+# from: Gnumeric
 msgid "Formats"
-msgstr "תבניות"
+msgstr "מבנים"
 
 msgid "The Atari ST programs' character set"
 msgstr "ערכת התווים של תוכניות Atari ST"
@@ -241,8 +277,9 @@ msgstr "תוכניות שיופעלו מעתה ישתמשו בהן."
 msgid "Keyboards"
 msgstr "מקלדות"
 
+# from: Gnumeric
 msgid "Add…"
-msgstr "הוספה…"
+msgstr "הוסף…"
 
 msgid "The one chosen is in force, for every program."
 msgstr "המקלדת שנבחרה חלה מיד, על כל תוכנית."
@@ -253,42 +290,52 @@ msgstr "Ctrl+Shift: המקלדת הבאה."
 msgid "Try it:"
 msgstr "ניסיון:"
 
+# from: GTK 3
 msgid "Close"
 msgstr "סגירה"
 
+# from: Geany
 msgid "Settings"
-msgstr "הגדרות"
+msgstr "תכונות"
 
+# from: GTK 3
 msgid "File"
 msgstr "קובץ"
 
+# from: Geany
 msgid "View"
 msgstr "תצוגה"
 
+# from: Geany
 msgid "Options"
-msgstr "אפשרויות"
+msgstr "אפשרויות:"
 
 msgid "Information…"
 msgstr "מידע…"
 
+# from: GTK 3
 msgid "Open"
 msgstr "פתיחה"
 
 msgid "Info/Rename…"
 msgstr "מידע/שינוי שם…"
 
+# from: KDE KIO
 msgid "New Folder…"
 msgstr "תיקייה חדשה…"
 
+# from: Xfce libxfce4ui
 msgid "Close window"
-msgstr "סגירת חלון"
+msgstr "סגור חלון"
 
+# from: LibreOffice
 msgid "Format…"
-msgstr "פרמוט…"
+msgstr "עיצוב...‏"
 
 msgid "To Output"
 msgstr "לפלט"
 
+# from: GTK 3
 msgid "Quit"
 msgstr "יציאה"
 
@@ -304,18 +351,23 @@ msgstr "הצגה כסמלים"
 msgid "Show as Text"
 msgstr "הצגה כטקסט"
 
+# from: Geany
 msgid "Sort by Name"
-msgstr "מיון לפי שם"
+msgstr "מיין לפי שם"
 
+# from: KDE KIO
 msgid "Sort by Date"
-msgstr "מיון לפי תאריך"
+msgstr "סידור לפי תאריך"
 
+# from: KDE KIO
 msgid "Sort by Size"
-msgstr "מיון לפי גודל"
+msgstr "סידור לפי גודל"
 
+# from: KDE KIO
 msgid "Sort by Type"
-msgstr "מיון לפי סוג"
+msgstr "סידור לפי סוג"
 
+# from: Firefox
 msgid "Settings…"
 msgstr "הגדרות…"
 
@@ -340,17 +392,21 @@ msgstr "[1][יש לבחור קובץ או תיקייה|תחילה.][ OK ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][לכונן ולאשפה אין|שם שניתן לשנות.][ OK ]"
 
+# from: GTK 3
 msgid "Type:"
 msgstr "סוג:"
 
+# from: GTK 3
 msgid "Application"
 msgstr "יישום"
 
+# from: Xfce exo
 msgid "Folder"
 msgstr "תיקייה"
 
+# from: GTK 3
 msgid "Program"
-msgstr "תוכנית"
+msgstr "תכנית"
 
 msgid "In:"
 msgstr "מיקום:"
@@ -360,18 +416,22 @@ msgid_plural "Holds %d items"
 msgstr[0] "מכיל %d פריט"
 msgstr[1] "מכיל %d פריטים"
 
+# from: GTK 3
 msgid "Size:"
 msgstr "גודל:"
 
+# from: GNOME Settings
 msgid "bytes"
 msgstr "בתים"
 
+# from: Geany
 msgid "Changed:"
-msgstr "שונה:"
+msgstr "שוּנה:"
 
 msgid "Info/Rename"
 msgstr "מידע/שינוי שם"
 
+# from: GTK 3
 msgid "Name:"
 msgstr "שם:"
 
@@ -381,6 +441,7 @@ msgstr "[1][זה אינו שם קובץ|חוקי.][ OK ]"
 msgid "[1][It could not be renamed.][ OK ]"
 msgstr "[1][לא ניתן היה לשנות|את השם.][ OK ]"
 
+# from: KDE KIO
 msgid "New Folder"
 msgstr "תיקייה חדשה"
 
@@ -396,6 +457,7 @@ msgstr "[1][לא ניתן היה ליצור|את התיקייה.][ OK ]"
 msgid "Desktop info…"
 msgstr "מידע על שולחן העבודה…"
 
+# from: KDE Frameworks
 msgid "Search…"
 msgstr "חיפוש…"
 
@@ -408,8 +470,9 @@ msgstr "סגירת תיקייה"
 msgid "Close top window"
 msgstr "סגירת החלון העליון"
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
-msgstr "מעבר בין חלונות"
+msgstr "עבור במחזוריות בין חלונות"
 
 msgid "Select all items"
 msgstr "בחירת כל הפריטים"
@@ -417,6 +480,7 @@ msgstr "בחירת כל הפריטים"
 msgid "Set file mask…"
 msgstr "הגדרת מסנן קבצים…"
 
+# from: KDE Dolphin
 msgid "Delete…"
 msgstr "מחיקה…"
 
@@ -486,9 +550,11 @@ msgstr "אישור מחיקה:"
 msgid "Confirm overwrites:"
 msgstr "אישור דריסה:"
 
+# from: GTK 3
 msgid "Yes"
 msgstr "כן"
 
+# from: GTK 3
 msgid "No"
 msgstr "לא"
 
@@ -520,18 +586,23 @@ msgstr[1] "[2][להעביר %d פריטים|לאשפה?][ביטול|מחיקה]"
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][%.30s כבר קיים.|להחליף אותו?][דילוג|החלפה]"
 
+# from: GTK 3
 msgid "Printer"
 msgstr "מדפסת"
 
+# from: Xfce Thunar
 msgid "Icon:"
-msgstr "סמל:"
+msgstr "איקון:"
 
+# from: GNOME Shell
 msgid "Window"
 msgstr "חלון"
 
+# from: Gnumeric
 msgid "Auto"
 msgstr "אוטומטי"
 
+# from: Gnumeric
 msgid "Normal"
 msgstr "רגיל"
 
@@ -547,6 +618,7 @@ msgstr "פרמטר:"
 msgid "Full path"
 msgstr "נתיב מלא"
 
+# from: LibreOffice
 msgid "File name"
 msgstr "שם קובץ"
 
@@ -568,17 +640,20 @@ msgstr "תקליטון"
 msgid "Removable disk"
 msgstr "כונן נשלף"
 
+# from: GTK 3
 msgid "Document"
 msgstr "מסמך"
 
 msgid "RAM disk"
 msgstr "כונן RAM"
 
+# from: GTK 3
 msgid "System"
 msgstr "מערכת"
 
+# from: GTK 3
 msgid "CD-ROM"
-msgstr "CD-ROM"
+msgstr "תקליטור"
 
 msgid "Icon label:"
 msgstr "תווית סמל:"
@@ -620,18 +695,23 @@ msgstr "התור: %d משימות"
 msgid "The queue: empty"
 msgstr "התור: ריק"
 
+# from: Firefox
 msgid "Make default"
-msgstr "קביעה כברירת מחדל"
+msgstr "הגדרה כדפדפן ברירת המחדל"
 
+# from: GNOME Settings
 msgid "Test page"
-msgstr "דף ניסיון"
+msgstr "דף בדיקה"
 
+# from: Geany
 msgid "Find…"
 msgstr "חיפוש…"
 
+# from: KDE KIO
 msgid "Address:"
 msgstr "כתובת:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "הוספה"
 
@@ -650,14 +730,17 @@ msgstr "אף מדפסת לא ענתה ברשת."
 msgid "Type an address: ipp://host/ipp/print, socket://host"
 msgstr "יש להקליד כתובת: ipp://host/ipp/print, socket://host"
 
+# from: GTK 3
 msgid "Job"
 msgstr "משימה"
 
+# from: GTK 3
 msgid "State"
 msgstr "מצב"
 
+# from: GTK 3
 msgid "Pages"
-msgstr "עמודים"
+msgstr "דפים"
 
 msgid "printing"
 msgstr "בהדפסה"
@@ -680,8 +763,9 @@ msgstr "משימות נוספות ממתינות אחרי אלה."
 msgid "Cancel job"
 msgstr "ביטול משימה"
 
+# from: KDE KIO
 msgid "Retry"
-msgstr "ניסיון חוזר"
+msgstr "לנסות שוב"
 
 msgid "Print queue"
 msgstr "תור הדפסה"
@@ -689,6 +773,7 @@ msgstr "תור הדפסה"
 msgid "channels"
 msgstr "ערוצים"
 
+# from: LibreOffice
 msgid "of"
 msgstr "מתוך"
 
@@ -708,21 +793,27 @@ msgid "Output: none (no headphone jack here)."
 msgstr "פלט: אין (אין כאן שקע אוזניות)."
 
 # a script opened: shown, edited or run
+# from: Gnumeric
 msgid "Show"
-msgstr "הצגה"
+msgstr "הצג"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "עריכה"
 
+# from: Geany
 msgid "Run"
 msgstr "הרצה"
 
+# from: GTK 3
 msgid "Previous"
 msgstr "הקודם"
 
+# from: GTK 3
 msgid "Next"
 msgstr "הבא"
 
+# from: Geany
 msgid "Page %d of %d"
 msgstr "עמוד %d מתוך %d"
 
@@ -776,6 +867,7 @@ msgstr "[1][%.30s דורש גרסה חדשה|יותר של GemX: %.10s.][ OK ]"
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX גרסה π (%s),|רוויזיה %s||שולחן העבודה GEM, 64 סיביות,|עבור Raspberry Pi 3][ OK |תודות]"
 
+# from: GTK 3
 msgid "Credits"
 msgstr "תודות"
 
@@ -815,9 +907,11 @@ msgstr "שולחן העבודה GEM, 64 סיביות, על NetBSD"
 msgid "Remote login (SSH)"
 msgstr "כניסה מרחוק (SSH)"
 
+# from: GNOME Settings
 msgid "On"
-msgstr "פועל"
+msgstr "פעיל"
 
+# from: GNOME Settings
 msgid "Off"
 msgstr "כבוי"
 
@@ -831,12 +925,14 @@ msgstr "של המחשב, לכל המשתמשים: נדרשת סיסמת מנהל
 msgid "to change the machine's time zone"
 msgstr "כדי לשנות את אזור הזמן של המחשב"
 
+# from: GNOME Settings
 msgid "More…"
 msgstr "עוד…"
 
 msgid "Compress"
 msgstr "דחיסה"
 
+# from: GTK 3
 msgid "Archive"
 msgstr "ארכיון"
 
@@ -861,30 +957,37 @@ msgstr "מערב אירופה"
 msgid "Central Europe"
 msgstr "מרכז אירופה"
 
+# from: GTK 3
 msgid "Arabic"
 msgstr "ערבית"
 
 msgid "Text and file names: UTF-8"
 msgstr "טקסט ושמות קבצים: UTF-8"
 
+# from: Geany
 msgid "Baltic"
 msgstr "בלטית"
 
 msgid "South Europe"
 msgstr "דרום אירופה"
 
+# from: GTK 3
 msgid "Cyrillic"
-msgstr "קירילית"
+msgstr "קירילי"
 
+# from: LibreOffice
 msgid "Icelandic"
 msgstr "איסלנדית"
 
+# from: GTK 3
 msgid "Hebrew"
-msgstr "עברית"
+msgstr "עברי"
 
+# from: LibreOffice
 msgid "Ukrainian"
 msgstr "אוקראינית"
 
+# from: LibreOffice
 msgid "Belarusian"
 msgstr "בלארוסית"
 

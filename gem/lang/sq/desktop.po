@@ -6,14 +6,16 @@ msgstr ""
 "Language: sq\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# from: GTK 3
 msgid "Desktop"
-msgstr "Desktopi"
+msgstr "Hapësira e punës"
 
 msgid "Console"
 msgstr "Konsola"
 
+# from: KDE KIO
 msgid "Trash"
-msgstr "Koshi"
+msgstr "Hedhurina"
 
 msgid " %d item"
 msgid_plural " %d items"
@@ -41,12 +43,15 @@ msgstr "Të zëvendësohet %s me këtë version?"
 msgid "Remove %s?"
 msgstr "Të hiqet %s?"
 
+# from: GTK 3
 msgid "Cancel"
-msgstr "Anulo"
+msgstr "Anullo"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Hiq"
 
+# from: GNOME Settings
 msgid "Install"
 msgstr "Instalo"
 
@@ -88,75 +93,94 @@ msgstr "[1][Dritarja e konsolës nuk|mund të nisej.][ OK ]"
 msgid "[1][No application opens|this document.][ OK ]"
 msgstr "[1][Asnjë aplikacion nuk e hap|këtë dokument.][ OK ]"
 
+# from: GNOME Settings
 msgid "Appearance"
 msgstr "Paraqitja"
 
+# from: GNOME Settings
 msgid "Theme"
 msgstr "Tema"
 
 msgid "Light or dark"
 msgstr "E çelët ose e errët"
 
+# from: Xfce Settings
 msgid "Light"
 msgstr "E çelët"
 
+# from: Xfce Settings
 msgid "Dark"
 msgstr "E errët"
 
+# from: GTK 3
 msgid "OK"
 msgstr "OK"
 
+# from: KDE Frameworks
 msgid "Default"
-msgstr "Parazgjedhje"
+msgstr "I Parazgjedhur"
 
+# from: LibreOffice
 msgid "Blue"
 msgstr "Blu"
 
 msgid "Teal"
 msgstr "Blu-jeshile"
 
+# from: KDE Dolphin
 msgid "Green"
-msgstr "Jeshile"
+msgstr "Gjelbër"
 
+# from: LibreOffice
 msgid "Yellow"
 msgstr "E verdhë"
 
+# from: LibreOffice
 msgid "Orange"
 msgstr "Portokalli"
 
+# from: LibreOffice
 msgid "Red"
 msgstr "E kuqe"
 
+# from: LibreOffice
 msgid "Pink"
 msgstr "Rozë"
 
+# from: LibreOffice
 msgid "Purple"
 msgstr "Vjollcë"
 
 msgid "Slate"
 msgstr "Gri plumbi"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Ngjyra e theksimit"
+msgstr "Theks"
 
+# from: LibreOffice
 msgid "Greek"
-msgstr "Greqisht"
+msgstr "Greke"
 
+# from: LibreOffice
 msgid "Russian"
-msgstr "Rusisht"
+msgstr "Ruse"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: LibreOffice
 msgid "Turkish"
-msgstr "Turqisht"
+msgstr "Turke"
 
+# from: LibreOffice
 msgid "Number:"
 msgstr "Numri:"
 
 msgid "Money:"
 msgstr "Monedha:"
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Data dhe ora:"
 
@@ -178,26 +202,30 @@ msgstr "Ende jo: serveri i zërit vjen në një version të mëvonshëm."
 msgid "Not there yet: printing comes in a later version."
 msgstr "Ende jo: printimi vjen në një version të mëvonshëm."
 
+# from: GTK 3
 msgid "Network"
 msgstr "Rrjeti"
 
 msgid "Screen"
 msgstr "Ekrani"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Zëri"
 
 msgid "Locale"
 msgstr "Rajoni dhe gjuha"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Tastiera"
 
 msgid "Printers"
 msgstr "Printerët"
 
+# from: Thunderbird
 msgid "Connection"
-msgstr "Lidhja"
+msgstr "Lidhje"
 
 msgid "The machine's name"
 msgstr "Emri i kompjuterit"
@@ -205,6 +233,7 @@ msgstr "Emri i kompjuterit"
 msgid "Set"
 msgstr "Vendos"
 
+# from: GTK 3
 msgid "Now"
 msgstr "Tani"
 
@@ -241,8 +270,9 @@ msgstr "Programet që nisen tani e tutje i përdorin këto."
 msgid "Keyboards"
 msgstr "Tastierat"
 
+# from: KDE KIO
 msgid "Add…"
-msgstr "Shto…"
+msgstr "Shtoni…"
 
 msgid "The one chosen is in force, for every program."
 msgstr "E zgjedhura vlen menjëherë, për çdo program."
@@ -253,50 +283,61 @@ msgstr "Ctrl+Shift: tastiera tjetër."
 msgid "Try it:"
 msgstr "Provojeni:"
 
+# from: GTK 3
 msgid "Close"
 msgstr "Mbyll"
 
+# from: KDE Frameworks
 msgid "Settings"
-msgstr "Cilësimet"
+msgstr "Rregullime"
 
+# from: GTK 3
 msgid "File"
-msgstr "Skedar"
+msgstr "File"
 
+# from: KDE Frameworks
 msgid "View"
-msgstr "Pamja"
+msgstr "Shiheni"
 
+# from: KDE KIO
 msgid "Options"
-msgstr "Opsionet"
+msgstr "Mundësi"
 
 msgid "Information…"
 msgstr "Informacion…"
 
+# from: GTK 3
 msgid "Open"
 msgstr "Hap"
 
 msgid "Info/Rename…"
 msgstr "Info/Riemërto…"
 
+# from: KDE KIO
 msgid "New Folder…"
-msgstr "Dosje e re…"
+msgstr "Skedar e Re…"
 
+# from: Xfce libxfce4ui
 msgid "Close window"
-msgstr "Mbyll dritaren"
+msgstr "Mbylle dritaren"
 
+# from: LibreOffice
 msgid "Format…"
-msgstr "Formato…"
+msgstr "Formati…"
 
 msgid "To Output"
 msgstr "Te dalja"
 
+# from: GTK 3
 msgid "Quit"
-msgstr "Dil"
+msgstr "Dalja"
 
 msgid "Show contents"
 msgstr "Shfaq përmbajtjen"
 
+# from: GNOME Settings
 msgid "Empty trash"
-msgstr "Zbraz koshin"
+msgstr "Zbrazje koshi"
 
 msgid "Show as Icons"
 msgstr "Shfaq si ikona"
@@ -304,20 +345,25 @@ msgstr "Shfaq si ikona"
 msgid "Show as Text"
 msgstr "Shfaq si tekst"
 
+# from: KDE KIO
 msgid "Sort by Name"
-msgstr "Rendit sipas emrit"
+msgstr "Renditi sipas Emrash"
 
+# from: KDE KIO
 msgid "Sort by Date"
-msgstr "Rendit sipas datës"
+msgstr "Renditi sipas Datash"
 
+# from: KDE KIO
 msgid "Sort by Size"
-msgstr "Rendit sipas madhësisë"
+msgstr "Renditi sipas Madhësish"
 
+# from: KDE KIO
 msgid "Sort by Type"
-msgstr "Rendit sipas llojit"
+msgstr "Renditi sipas Llojesh"
 
+# from: Firefox
 msgid "Settings…"
-msgstr "Cilësimet…"
+msgstr "Rregullime…"
 
 msgid "Print queue…"
 msgstr "Radha e printimit…"
@@ -340,15 +386,19 @@ msgstr "[1][Zgjidhni më parë një|skedar ose një dosje.][ OK ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Njësitë e diskut dhe koshi|nuk kanë emër për t'u ndryshuar.][ OK ]"
 
+# from: KDE KIO
 msgid "Type:"
-msgstr "Lloji:"
+msgstr "Lloj:"
 
+# from: GTK 3
 msgid "Application"
-msgstr "Aplikacion"
+msgstr "Aplikativi"
 
+# from: Xfce exo
 msgid "Folder"
 msgstr "Dosje"
 
+# from: Xfce Session
 msgid "Program"
 msgstr "Program"
 
@@ -360,6 +410,7 @@ msgid_plural "Holds %d items"
 msgstr[0] "Përmban %d objekt"
 msgstr[1] "Përmban %d objekte"
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Madhësia:"
 
@@ -372,6 +423,7 @@ msgstr "Ndryshuar më:"
 msgid "Info/Rename"
 msgstr "Info/Riemërto"
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Emri:"
 
@@ -381,8 +433,9 @@ msgstr "[1][Ky nuk është emër i vlefshëm|skedari.][ OK ]"
 msgid "[1][It could not be renamed.][ OK ]"
 msgstr "[1][Nuk mund të riemërtohej.][ OK ]"
 
+# from: KDE KIO
 msgid "New Folder"
-msgstr "Dosje e re"
+msgstr "Skedar e Re"
 
 msgid "Name of the new folder:"
 msgstr "Emri i dosjes së re:"
@@ -396,6 +449,7 @@ msgstr "[1][Dosja nuk mund të|krijohej.][ OK ]"
 msgid "Desktop info…"
 msgstr "Info për desktopin…"
 
+# from: KDE Frameworks
 msgid "Search…"
 msgstr "Kërko…"
 
@@ -408,8 +462,9 @@ msgstr "Mbyll dosjen"
 msgid "Close top window"
 msgstr "Mbyll dritaren e sipërme"
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
-msgstr "Kalo nëpër dritare"
+msgstr "Cikloji dritaret"
 
 msgid "Select all items"
 msgstr "Përzgjidh të gjitha"
@@ -417,8 +472,9 @@ msgstr "Përzgjidh të gjitha"
 msgid "Set file mask…"
 msgstr "Vendos maskën e skedarëve…"
 
+# from: KDE Dolphin
 msgid "Delete…"
-msgstr "Fshi…"
+msgstr "Fshije…"
 
 msgid "Shut down"
 msgstr "Fik"
@@ -435,11 +491,13 @@ msgstr "Sipas emrit"
 msgid "Sort by type"
 msgstr "Sipas llojit"
 
+# from: Thunderbird
 msgid "Sort by size"
-msgstr "Sipas madhësisë"
+msgstr "Renditi sipas madhësish"
 
+# from: Thunderbird
 msgid "Sort by date"
-msgstr "Sipas datës"
+msgstr "Renditi sipas datash"
 
 msgid "No sort"
 msgstr "Pa renditje"
@@ -486,9 +544,11 @@ msgstr "Konfirmo fshirjet:"
 msgid "Confirm overwrites:"
 msgstr "Konfirmo mbishkrimet:"
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Po"
 
+# from: GTK 3
 msgid "No"
 msgstr "Jo"
 
@@ -520,18 +580,22 @@ msgstr[1] "[2][Të hidhen %d objekte|në kosh?][Anulo|Fshi]"
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][%.30s ekziston tashmë.|Të zëvendësohet?][Kapërce|Zëvendëso]"
 
+# from: GTK 3
 msgid "Printer"
-msgstr "Printeri"
+msgstr "Printuesi"
 
+# from: Xfce Thunar
 msgid "Icon:"
-msgstr "Ikona:"
+msgstr "Ikonë:"
 
+# from: Xfce Thunar
 msgid "Window"
-msgstr "Dritarja"
+msgstr "Dritare"
 
 msgid "Auto"
 msgstr "Auto"
 
+# from: KDE Frameworks
 msgid "Normal"
 msgstr "Normal"
 
@@ -547,6 +611,7 @@ msgstr "Parametri:"
 msgid "Full path"
 msgstr "Shtegu i plotë"
 
+# from: LibreOffice
 msgid "File name"
 msgstr "Emri i skedarit"
 
@@ -568,12 +633,14 @@ msgstr "Disketë"
 msgid "Removable disk"
 msgstr "Disk i lëvizshëm"
 
+# from: KDE Dolphin
 msgid "Document"
-msgstr "Dokument"
+msgstr "të dokumentit"
 
 msgid "RAM disk"
 msgstr "Disk RAM"
 
+# from: GTK 3
 msgid "System"
 msgstr "Sistemi"
 
@@ -620,8 +687,9 @@ msgstr "Radha: %d punë"
 msgid "The queue: empty"
 msgstr "Radha: bosh"
 
+# from: Firefox
 msgid "Make default"
-msgstr "Bëje parazgjedhje"
+msgstr "Vëre Parazgjedhje"
 
 msgid "Test page"
 msgstr "Faqe prove"
@@ -629,9 +697,11 @@ msgstr "Faqe prove"
 msgid "Find…"
 msgstr "Gjej…"
 
+# from: KDE KIO
 msgid "Address:"
-msgstr "Adresa:"
+msgstr "Adresë:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Shto"
 
@@ -650,12 +720,15 @@ msgstr "Asnjë printer nuk u përgjigj në rrjet."
 msgid "Type an address: ipp://host/ipp/print, socket://host"
 msgstr "Shkruani një adresë: ipp://host/ipp/print, socket://host"
 
+# from: GTK 3
 msgid "Job"
-msgstr "Puna"
+msgstr "Puna e printimit"
 
+# from: LibreOffice
 msgid "State"
-msgstr "Gjendja"
+msgstr "Shteti"
 
+# from: LibreOffice
 msgid "Pages"
 msgstr "Faqet"
 
@@ -680,6 +753,7 @@ msgstr "Punë të tjera presin pas këtyre."
 msgid "Cancel job"
 msgstr "Anulo punën"
 
+# from: KDE KIO
 msgid "Retry"
 msgstr "Riprovo"
 
@@ -689,8 +763,9 @@ msgstr "Radha e printimit"
 msgid "channels"
 msgstr "kanale"
 
+# from: LibreOffice
 msgid "of"
-msgstr "nga"
+msgstr "i/e"
 
 msgid "streams playing"
 msgstr "rrjedha në luajtje"
@@ -708,20 +783,25 @@ msgid "Output: none (no headphone jack here)."
 msgstr "Dalja: asnjë (këtu nuk ka fole kufjesh)."
 
 # a script opened: shown, edited or run
+# from: Xfce xfwm4
 msgid "Show"
-msgstr "Shfaq"
+msgstr "Shfaqe"
 
+# from: GTK 3
 msgid "Edit"
-msgstr "Përpuno"
+msgstr "Ndrysho"
 
+# from: LibreOffice
 msgid "Run"
 msgstr "Ekzekuto"
 
+# from: GTK 3
 msgid "Previous"
-msgstr "Mbrapa"
+msgstr "Paraardhëse"
 
+# from: GTK 3
 msgid "Next"
-msgstr "Përpara"
+msgstr "Në vijim"
 
 msgid "Page %d of %d"
 msgstr "Faqja %d nga %d"
@@ -776,8 +856,9 @@ msgstr "[1][%.30s kërkon një GemX|më të ri: %.10s.][ OK ]"
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX ver. π (%s),|rishikimi %s||Desktopi GEM, 64-bit,|për Raspberry Pi 3][ OK |Mirënjohje]"
 
+# from: GTK 3
 msgid "Credits"
-msgstr "Mirënjohje"
+msgstr "Falenderime"
 
 msgid "Keep in Dock"
 msgstr "Mbaje në Dock"
@@ -815,11 +896,13 @@ msgstr "Desktopi GEM, 64-bit, në NetBSD"
 msgid "Remote login (SSH)"
 msgstr "Hyrje në distancë (SSH)"
 
+# from: LibreOffice
 msgid "On"
-msgstr "Aktiv"
+msgstr "Kyçur"
 
+# from: GNOME Settings
 msgid "Off"
-msgstr "Joaktiv"
+msgstr "Çaktivizuar"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
@@ -831,14 +914,16 @@ msgstr "E kompjuterit, për të gjithë: kërkohet fjalëkalimi i një administr
 msgid "to change the machine's time zone"
 msgstr "për të ndryshuar zonën kohore të kompjuterit"
 
+# from: LibreOffice
 msgid "More…"
-msgstr "Më shumë…"
+msgstr "Më tepër…"
 
 msgid "Compress"
 msgstr "Ngjesh"
 
+# from: Thunderbird
 msgid "Archive"
-msgstr "Arkiv"
+msgstr "Arkivoje"
 
 msgid "[1][Select files or folders|in a window first.][ OK ]"
 msgstr "[1][Zgjidhni më parë skedarë|ose dosje në një dritare.][ OK ]"
@@ -861,8 +946,9 @@ msgstr "Evropa Perëndimore"
 msgid "Central Europe"
 msgstr "Evropa Qendrore"
 
+# from: KDE Frameworks
 msgid "Arabic"
-msgstr "Arabisht"
+msgstr "Arabe"
 
 msgid "Text and file names: UTF-8"
 msgstr "Teksti dhe emrat e skedarëve: UTF-8"
@@ -873,20 +959,25 @@ msgstr "Baltike"
 msgid "South Europe"
 msgstr "Evropa Jugore"
 
+# from: KDE Frameworks
 msgid "Cyrillic"
 msgstr "Cirilike"
 
+# from: LibreOffice
 msgid "Icelandic"
-msgstr "Islandisht"
+msgstr "Islandeze"
 
+# from: KDE Frameworks
 msgid "Hebrew"
-msgstr "Hebraisht"
+msgstr "Hebraik"
 
+# from: LibreOffice
 msgid "Ukrainian"
-msgstr "Ukrainisht"
+msgstr "Ukrainase"
 
+# from: LibreOffice
 msgid "Belarusian"
-msgstr "Bjellorusisht"
+msgstr "Bjelloruse"
 
 msgid "Atari ST (no Atari set for this language)"
 msgstr "Atari ST (asnjë grup Atari për këtë gjuhë)"

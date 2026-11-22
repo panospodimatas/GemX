@@ -41,11 +41,13 @@ msgstr "%s duerch dës Versioun ersetzen?"
 msgid "Remove %s?"
 msgstr "%s ewechhuelen?"
 
+# from: LibreOffice
 msgid "Cancel"
 msgstr "Ofbriechen"
 
+# from: LibreOffice
 msgid "Remove"
-msgstr "Ewechhuelen"
+msgstr "Ewechmaachen"
 
 msgid "Install"
 msgstr "Installéieren"
@@ -103,27 +105,34 @@ msgstr "Hell"
 msgid "Dark"
 msgstr "Däischter"
 
+# from: LibreOffice
 msgid "OK"
 msgstr "OK"
 
+# from: LibreOffice
 msgid "Default"
 msgstr "Standard"
 
+# from: LibreOffice
 msgid "Blue"
 msgstr "Blo"
 
 msgid "Teal"
 msgstr "Petrol"
 
+# from: LibreOffice
 msgid "Green"
 msgstr "Gréng"
 
+# from: LibreOffice
 msgid "Yellow"
 msgstr "Giel"
 
+# from: LibreOffice
 msgid "Orange"
 msgstr "Orange"
 
+# from: LibreOffice
 msgid "Red"
 msgstr "Rout"
 
@@ -139,17 +148,20 @@ msgstr "Schifer"
 msgid "Accent"
 msgstr "Akzentfaarf"
 
+# from: Geany
 msgid "Greek"
 msgstr "Griichesch"
 
+# from: LibreOffice
 msgid "Russian"
 msgstr "Russesch"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: Geany
 msgid "Turkish"
-msgstr "Tierkesch"
+msgstr "Türkesch"
 
 msgid "Number:"
 msgstr "Zuel:"
@@ -190,6 +202,7 @@ msgstr "Toun"
 msgid "Locale"
 msgstr "Regioun a Sprooch"
 
+# from: LibreOffice
 msgid "Keyboard"
 msgstr "Tastatur"
 
@@ -253,24 +266,30 @@ msgstr "Ctrl+Shift: déi nächst Tastatur."
 msgid "Try it:"
 msgstr "Ausprobéieren:"
 
+# from: Geany
 msgid "Close"
 msgstr "Zoumaachen"
 
+# from: Geany
 msgid "Settings"
 msgstr "Astellungen"
 
+# from: Geany
 msgid "File"
 msgstr "Fichier"
 
+# from: Geany
 msgid "View"
-msgstr "Usiicht"
+msgstr "Usicht"
 
+# from: Geany
 msgid "Options"
 msgstr "Optiounen"
 
 msgid "Information…"
 msgstr "Informatioun…"
 
+# from: Geany
 msgid "Open"
 msgstr "Opmaachen"
 
@@ -289,6 +308,7 @@ msgstr "Formatéieren…"
 msgid "To Output"
 msgstr "Bei d'Ausgab"
 
+# from: KDE Frameworks
 msgid "Quit"
 msgstr "Ophalen"
 
@@ -304,8 +324,9 @@ msgstr "Als Symboler weisen"
 msgid "Show as Text"
 msgstr "Als Text weisen"
 
+# from: Geany
 msgid "Sort by Name"
-msgstr "No Numm sortéieren"
+msgstr "No Numm sënneren"
 
 msgid "Sort by Date"
 msgstr "No Datum sortéieren"
@@ -340,12 +361,15 @@ msgstr "[1][Wielt fir d'éischt e Fichier|oder en Dossier.][ OK ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Lafwierker an de Pabeierkuerf|hu keen Numm fir z'änneren.][ OK ]"
 
+# from: Geany
 msgid "Type:"
 msgstr "Typ:"
 
+# from: LibreOffice
 msgid "Application"
 msgstr "Applikatioun"
 
+# from: LibreOffice
 msgid "Folder"
 msgstr "Dossier"
 
@@ -372,6 +396,7 @@ msgstr "Geännert:"
 msgid "Info/Rename"
 msgstr "Info/Ëmbenennen"
 
+# from: Geany
 msgid "Name:"
 msgstr "Numm:"
 
@@ -486,11 +511,13 @@ msgstr "Läsche bestätegen:"
 msgid "Confirm overwrites:"
 msgstr "Iwwerschreiwe bestätegen:"
 
+# from: LibreOffice
 msgid "Yes"
 msgstr "Jo"
 
+# from: LibreOffice
 msgid "No"
-msgstr "Neen"
+msgstr "Nee"
 
 msgid "Find the files named (* and ? stand for any):"
 msgstr "Numm vun de Fichieren (* an ? stinn fir all Zeechen):"
@@ -526,12 +553,14 @@ msgstr "Drécker"
 msgid "Icon:"
 msgstr "Symbol:"
 
+# from: Firefox
 msgid "Window"
 msgstr "Fënster"
 
 msgid "Auto"
 msgstr "Auto"
 
+# from: LibreOffice
 msgid "Normal"
 msgstr "Normal"
 
@@ -568,12 +597,14 @@ msgstr "Disquette"
 msgid "Removable disk"
 msgstr "Wiesseldatenträger"
 
+# from: Geany
 msgid "Document"
 msgstr "Dokument"
 
 msgid "RAM disk"
 msgstr "RAM-Disk"
 
+# from: LibreOffice
 msgid "System"
 msgstr "System"
 
@@ -620,8 +651,9 @@ msgstr "D'Waardeschlaang: %d Opträg"
 msgid "The queue: empty"
 msgstr "D'Waardeschlaang: eidel"
 
+# from: Firefox
 msgid "Make default"
-msgstr "Als Standard"
+msgstr "Als Standard festleeën"
 
 msgid "Test page"
 msgstr "Testsäit"
@@ -632,8 +664,9 @@ msgstr "Sichen…"
 msgid "Address:"
 msgstr "Adress:"
 
+# from: LibreOffice
 msgid "Add"
-msgstr "Derbäisetzen"
+msgstr "Bäisetzen"
 
 msgid "Nine printers already."
 msgstr "Schonn néng Drécker."
@@ -656,6 +689,7 @@ msgstr "Optrag"
 msgid "State"
 msgstr "Status"
 
+# from: LibreOffice
 msgid "Pages"
 msgstr "Säiten"
 
@@ -680,8 +714,9 @@ msgstr "Weider Opträg waarden no dësen."
 msgid "Cancel job"
 msgstr "Optrag ofbriechen"
 
+# from: LibreOffice
 msgid "Retry"
-msgstr "Nach eng Kéier"
+msgstr "Widderhuelen"
 
 msgid "Print queue"
 msgstr "Dréckschlaang"
@@ -689,6 +724,7 @@ msgstr "Dréckschlaang"
 msgid "channels"
 msgstr "Kanäl"
 
+# from: LibreOffice
 msgid "of"
 msgstr "vun"
 
@@ -711,18 +747,23 @@ msgstr "Ausgab: keng (keng Kopfhörerbuchs hei)."
 msgid "Show"
 msgstr "Weisen"
 
+# from: Geany
 msgid "Edit"
-msgstr "Beaarbechten"
+msgstr "Beaarbeschten"
 
+# from: Geany
 msgid "Run"
-msgstr "Ausféieren"
+msgstr "Ausféiren"
 
+# from: Geany
 msgid "Previous"
-msgstr "Zréck"
+msgstr "Vireg"
 
+# from: Geany
 msgid "Next"
-msgstr "Weider"
+msgstr "Nächsten"
 
+# from: Geany
 msgid "Page %d of %d"
 msgstr "Säit %d vun %d"
 
@@ -776,8 +817,9 @@ msgstr "[1][%.30s brauch e méi neit|GemX: %.10s.][ OK ]"
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX Vers. π (%s),|Revisioun %s||Den GEM-Desktop, 64 Bit,|fir de Raspberry Pi 3][ OK |Crédits]"
 
+# from: Geany
 msgid "Credits"
-msgstr "Crédits"
+msgstr "Credits"
 
 msgid "Keep in Dock"
 msgstr "Am Dock halen"
@@ -815,9 +857,11 @@ msgstr "Den GEM-Desktop, 64 Bit, op NetBSD"
 msgid "Remote login (SSH)"
 msgstr "Fernumeldung (SSH)"
 
+# from: LibreOffice
 msgid "On"
 msgstr "Un"
 
+# from: LibreOffice
 msgid "Off"
 msgstr "Aus"
 
@@ -831,6 +875,7 @@ msgstr "Déi vum Computer, fir jiddereen: d'Passwuert vun engem Admin gëtt gefr
 msgid "to change the machine's time zone"
 msgstr "fir d'Zäitzon vum Computer z'änneren"
 
+# from: LibreOffice
 msgid "More…"
 msgstr "Méi…"
 
@@ -861,32 +906,39 @@ msgstr "Westeuropa"
 msgid "Central Europe"
 msgstr "Mëtteleuropa"
 
+# from: Geany
 msgid "Arabic"
 msgstr "Arabesch"
 
 msgid "Text and file names: UTF-8"
 msgstr "Texter a Fichiersnimm: UTF-8"
 
+# from: Geany
 msgid "Baltic"
 msgstr "Baltesch"
 
 msgid "South Europe"
 msgstr "Südeuropa"
 
+# from: Geany
 msgid "Cyrillic"
 msgstr "Kyrillesch"
 
+# from: LibreOffice
 msgid "Icelandic"
 msgstr "Islännesch"
 
+# from: Geany
 msgid "Hebrew"
 msgstr "Hebräesch"
 
+# from: LibreOffice
 msgid "Ukrainian"
 msgstr "Ukrainesch"
 
+# from: LibreOffice
 msgid "Belarusian"
-msgstr "Belarussesch"
+msgstr "Wäissrussesch"
 
 msgid "Atari ST (no Atari set for this language)"
 msgstr "Atari ST (keen Atari-Zeechesaz fir dës Sprooch)"

@@ -42,9 +42,11 @@ msgstr "U GEMDOS-u je došlo|do greške."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(GEMDOS greška %d)][Otkaži]"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Cancel"
-msgstr "Otkaži"
+msgstr "Odustani"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "OK"
 msgstr "U redu"
 
@@ -57,6 +59,7 @@ msgstr "Izbor:"
 msgid "Select a file"
 msgstr "Izaberite datoteku"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Font"
 msgstr "Font"
 
@@ -73,14 +76,16 @@ msgstr "Štampač:"
 msgid "File:"
 msgstr "Datoteka:"
 
+# from: KDE Dolphin (sr@ijekavianlatin)
 msgid "Choose..."
 msgstr "Izaberi..."
 
 msgid "Pages:"
 msgstr "Stranice:"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "All"
-msgstr "Sve"
+msgstr "sve"
 
 msgid "From"
 msgstr "Od"
@@ -109,8 +114,9 @@ msgstr "Boja:"
 msgid "Colour"
 msgstr "Boja"
 
+# from: KDE Dolphin (sr@ijekavianlatin)
 msgid "Grey"
-msgstr "Sivo"
+msgstr "Siva"
 
 msgid "Quality:"
 msgstr "Kvalitet:"
@@ -127,8 +133,9 @@ msgstr "Obostrano, duža ivica"
 msgid "Both, short edge"
 msgstr "Obostrano, kraća ivica"
 
+# from: KDE Dolphin (sr@ijekavianlatin)
 msgid "Print"
-msgstr "Štampaj"
+msgstr "Štampanje"
 
 msgid "Page setup"
 msgstr "Podešavanje stranice"
@@ -155,8 +162,9 @@ msgstr "O programu %s..."
 msgid "Console"
 msgstr "Konzola"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "File"
-msgstr "Datoteka"
+msgstr "Fajl"
 
 msgid "Exit"
 msgstr "Izlaz"

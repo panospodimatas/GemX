@@ -6,12 +6,14 @@ msgstr ""
 "Language: eu\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# from: GTK 3
 msgid "Desktop"
 msgstr "Mahaigaina"
 
 msgid "Console"
 msgstr "Kontsola"
 
+# from: GTK 3
 msgid "Trash"
 msgstr "Zakarrontzia"
 
@@ -38,15 +40,19 @@ msgstr "%s instalatu?"
 msgid "Replace %s with this version?"
 msgstr "%s bertsio honekin ordeztu?"
 
+# from: GNOME Settings
 msgid "Remove %s?"
-msgstr "%s kendu?"
+msgstr "Kendu %s?"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Utzi"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Kendu"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "Instalatu"
 
@@ -88,75 +94,96 @@ msgstr "[1][Ezin izan da kontsolaren|leihoa abiarazi.][ OK ]"
 msgid "[1][No application opens|this document.][ OK ]"
 msgstr "[1][Ez dago dokumentu hau|irekitzen duen aplikaziorik.][ OK ]"
 
+# from: GNOME Settings
 msgid "Appearance"
 msgstr "Itxura"
 
+# from: GTK 3
 msgid "Theme"
 msgstr "Gaia"
 
 msgid "Light or dark"
 msgstr "Argia edo iluna"
 
+# from: Gnumeric
 msgid "Light"
 msgstr "Argia"
 
+# from: GNOME Settings
 msgid "Dark"
 msgstr "Iluna"
 
+# from: GTK 3
 msgid "OK"
 msgstr "Ados"
 
+# from: GTK 3
 msgid "Default"
 msgstr "Lehenetsia"
 
+# from: GTK 3
 msgid "Blue"
 msgstr "Urdina"
 
+# from: GNOME Settings
 msgid "Teal"
-msgstr "Berde urdinxka"
+msgstr "Anila"
 
+# from: GTK 3
 msgid "Green"
 msgstr "Berdea"
 
+# from: GTK 3
 msgid "Yellow"
 msgstr "Horia"
 
+# from: GTK 3
 msgid "Orange"
 msgstr "Laranja"
 
+# from: GTK 3
 msgid "Red"
 msgstr "Gorria"
 
+# from: GNOME Settings
 msgid "Pink"
 msgstr "Arrosa"
 
+# from: GTK 3
 msgid "Purple"
 msgstr "Morea"
 
+# from: GNOME Settings
 msgid "Slate"
-msgstr "Arbel-kolorea"
+msgstr "Grisa"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Nabarmentze-kolorea"
+msgstr "Azentua"
 
+# from: GTK 3
 msgid "Greek"
 msgstr "Greziera"
 
+# from: LibreOffice
 msgid "Russian"
 msgstr "Errusiera"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: Geany
 msgid "Turkish"
-msgstr "Turkiera"
+msgstr "Turkiarra"
 
+# from: LibreOffice
 msgid "Number:"
 msgstr "Zenbakia:"
 
 msgid "Money:"
 msgstr "Dirua:"
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Data eta ordua:"
 
@@ -178,21 +205,27 @@ msgstr "Oraindik ez: soinu-zerbitzaria geroko bertsio batean etorriko da."
 msgid "Not there yet: printing comes in a later version."
 msgstr "Oraindik ez: inprimatzea geroko bertsio batean etorriko da."
 
+# from: GTK 3
 msgid "Network"
 msgstr "Sarea"
 
+# from: Gnumeric
 msgid "Screen"
 msgstr "Pantaila"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Soinua"
 
+# from: Gnumeric
 msgid "Locale"
-msgstr "Eskualdea eta hizkuntza"
+msgstr "Konfigurazio lokala"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Teklatua"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Inprimagailuak"
 
@@ -202,9 +235,11 @@ msgstr "Konexioa"
 msgid "The machine's name"
 msgstr "Makinaren izena"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Ezarri"
 
+# from: GTK 3
 msgid "Now"
 msgstr "Orain"
 
@@ -229,6 +264,7 @@ msgstr "Itxura…"
 msgid "Language and region"
 msgstr "Hizkuntza eta eskualdea"
 
+# from: Gnumeric
 msgid "Formats"
 msgstr "Formatuak"
 
@@ -241,6 +277,7 @@ msgstr "Hemendik aurrera abiarazitako programek hauek erabiliko dituzte."
 msgid "Keyboards"
 msgstr "Teklatuak"
 
+# from: Gnumeric
 msgid "Add…"
 msgstr "Gehitu…"
 
@@ -253,42 +290,52 @@ msgstr "Ctrl+Shift: hurrengo teklatua."
 msgid "Try it:"
 msgstr "Probatu:"
 
+# from: GTK 3
 msgid "Close"
 msgstr "Itxi"
 
+# from: Geany
 msgid "Settings"
 msgstr "Ezarpenak"
 
+# from: GTK 3
 msgid "File"
 msgstr "Fitxategia"
 
+# from: Geany
 msgid "View"
 msgstr "Ikusi"
 
+# from: Geany
 msgid "Options"
 msgstr "Aukerak"
 
 msgid "Information…"
 msgstr "Informazioa…"
 
+# from: GTK 3
 msgid "Open"
 msgstr "Ireki"
 
 msgid "Info/Rename…"
 msgstr "Info/Berrizendatu…"
 
+# from: KDE KIO
 msgid "New Folder…"
 msgstr "Karpeta berria…"
 
+# from: Xfce libxfce4ui
 msgid "Close window"
 msgstr "Itxi leihoa"
 
+# from: Gnumeric
 msgid "Format…"
-msgstr "Formateatu…"
+msgstr "Formatua…"
 
 msgid "To Output"
 msgstr "Irteerara"
 
+# from: GTK 3
 msgid "Quit"
 msgstr "Irten"
 
@@ -304,18 +351,23 @@ msgstr "Erakutsi ikono gisa"
 msgid "Show as Text"
 msgstr "Erakutsi testu gisa"
 
+# from: Geany
 msgid "Sort by Name"
 msgstr "Ordenatu izenaren arabera"
 
+# from: KDE KIO
 msgid "Sort by Date"
-msgstr "Ordenatu dataren arabera"
+msgstr "Sailkatu dataren arabera"
 
+# from: KDE KIO
 msgid "Sort by Size"
-msgstr "Ordenatu tamainaren arabera"
+msgstr "Sailkatu neurriaren arabera"
 
+# from: KDE KIO
 msgid "Sort by Type"
-msgstr "Ordenatu motaren arabera"
+msgstr "Sailkatu motaren arabera"
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Ezarpenak…"
 
@@ -340,15 +392,19 @@ msgstr "[1][Hautatu fitxategi edo karpeta|bat lehenengo.][ OK ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Unitateek eta zakarrontziak|ez dute aldatzeko izenik.][ OK ]"
 
+# from: GTK 3
 msgid "Type:"
 msgstr "Mota:"
 
+# from: GTK 3
 msgid "Application"
 msgstr "Aplikazioa"
 
+# from: Xfce exo
 msgid "Folder"
 msgstr "Karpeta"
 
+# from: GTK 3
 msgid "Program"
 msgstr "Programa"
 
@@ -360,9 +416,11 @@ msgid_plural "Holds %d items"
 msgstr[0] "%d elementu du"
 msgstr[1] "%d elementu ditu"
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Tamaina:"
 
+# from: GNOME Settings
 msgid "bytes"
 msgstr "byte"
 
@@ -372,6 +430,7 @@ msgstr "Aldatua:"
 msgid "Info/Rename"
 msgstr "Info/Berrizendatu"
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Izena:"
 
@@ -381,6 +440,7 @@ msgstr "[1][Hori ez da fitxategi-izen|baliozkoa.][ OK ]"
 msgid "[1][It could not be renamed.][ OK ]"
 msgstr "[1][Ezin izan da berrizendatu.][ OK ]"
 
+# from: KDE KIO
 msgid "New Folder"
 msgstr "Karpeta berria"
 
@@ -396,6 +456,7 @@ msgstr "[1][Ezin izan da karpeta sortu.][ OK ]"
 msgid "Desktop info…"
 msgstr "Mahaigainaren informazioa…"
 
+# from: Gnumeric
 msgid "Search…"
 msgstr "Bilatu…"
 
@@ -408,6 +469,7 @@ msgstr "Itxi karpeta"
 msgid "Close top window"
 msgstr "Itxi goiko leihoa"
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
 msgstr "Txandakatu leihoak"
 
@@ -417,6 +479,7 @@ msgstr "Hautatu elementu guztiak"
 msgid "Set file mask…"
 msgstr "Ezarri fitxategi-maskara…"
 
+# from: KDE Dolphin
 msgid "Delete…"
 msgstr "Ezabatu…"
 
@@ -486,9 +549,11 @@ msgstr "Berretsi ezabatzeak:"
 msgid "Confirm overwrites:"
 msgstr "Berretsi gainidazteak:"
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Bai"
 
+# from: GTK 3
 msgid "No"
 msgstr "Ez"
 
@@ -520,20 +585,25 @@ msgstr[1] "[2][%d elementu zakarrontzira|bota?][Utzi|Ezabatu]"
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][%.30s badago jada.|Ordeztu?][Saltatu|Ordeztu]"
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Inprimagailua"
 
+# from: Xfce Thunar
 msgid "Icon:"
 msgstr "Ikonoa:"
 
+# from: GNOME Shell
 msgid "Window"
 msgstr "Leihoa"
 
+# from: Gnumeric
 msgid "Auto"
 msgstr "Auto"
 
+# from: Gnumeric
 msgid "Normal"
-msgstr "Normala"
+msgstr "Arrunta"
 
 msgid "Boot status:"
 msgstr "Abioko egoera:"
@@ -547,6 +617,7 @@ msgstr "Parametroa:"
 msgid "Full path"
 msgstr "Bide-izen osoa"
 
+# from: LibreOffice
 msgid "File name"
 msgstr "Fitxategi-izena"
 
@@ -568,17 +639,20 @@ msgstr "Disketea"
 msgid "Removable disk"
 msgstr "Disko aldagarria"
 
+# from: GTK 3
 msgid "Document"
 msgstr "Dokumentua"
 
 msgid "RAM disk"
 msgstr "RAM diskoa"
 
+# from: GTK 3
 msgid "System"
 msgstr "Sistema"
 
+# from: GTK 3
 msgid "CD-ROM"
-msgstr "CD-ROM"
+msgstr "CD-ROMa"
 
 msgid "Icon label:"
 msgstr "Ikonoaren etiketa:"
@@ -620,18 +694,23 @@ msgstr "Ilara: %d lan"
 msgid "The queue: empty"
 msgstr "Ilara: hutsik"
 
+# from: Firefox
 msgid "Make default"
-msgstr "Ezarri lehenetsi gisa"
+msgstr "Lehenetsi"
 
+# from: GNOME Settings
 msgid "Test page"
-msgstr "Proba-orria"
+msgstr "Probako orria"
 
+# from: KDE Frameworks
 msgid "Find…"
-msgstr "Bilatu…"
+msgstr "Aurkitu…"
 
+# from: KDE KIO
 msgid "Address:"
 msgstr "Helbidea:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Gehitu"
 
@@ -650,14 +729,17 @@ msgstr "Ez du inprimagailurik erantzun sarean."
 msgid "Type an address: ipp://host/ipp/print, socket://host"
 msgstr "Idatzi helbide bat: ipp://host/ipp/print, socket://host"
 
+# from: GTK 3
 msgid "Job"
 msgstr "Lana"
 
+# from: GTK 3
 msgid "State"
 msgstr "Egoera"
 
+# from: GTK 3
 msgid "Pages"
-msgstr "Orriak"
+msgstr "Orrialdeak"
 
 msgid "printing"
 msgstr "inprimatzen"
@@ -680,8 +762,9 @@ msgstr "Lan gehiago daude hauen ondoren zain."
 msgid "Cancel job"
 msgstr "Utzi lana"
 
+# from: KDE KIO
 msgid "Retry"
-msgstr "Saiatu berriro"
+msgstr "Berriz saiatu"
 
 msgid "Print queue"
 msgstr "Inprimatze-ilara"
@@ -689,6 +772,7 @@ msgstr "Inprimatze-ilara"
 msgid "channels"
 msgstr "kanal"
 
+# from: LibreOffice
 msgid "of"
 msgstr "/"
 
@@ -708,23 +792,29 @@ msgid "Output: none (no headphone jack here)."
 msgstr "Irteera: bat ere ez (ez dago entzungailuen konektorerik hemen)."
 
 # a script opened: shown, edited or run
+# from: Gnumeric
 msgid "Show"
 msgstr "Erakutsi"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "Editatu"
 
+# from: Geany
 msgid "Run"
 msgstr "Exekutatu"
 
+# from: GTK 3
 msgid "Previous"
 msgstr "Aurrekoa"
 
+# from: GTK 3
 msgid "Next"
 msgstr "Hurrengoa"
 
+# from: Geany
 msgid "Page %d of %d"
-msgstr "Orria: %d / %d"
+msgstr "Orria: %d/%d"
 
 msgid "A shell script: show it, edit it or run it?"
 msgstr "Shell script bat: erakutsi, editatu edo exekutatu?"
@@ -776,6 +866,7 @@ msgstr "[1][%.30s-(e)k GemX berriago|bat behar du: %.10s.][ OK ]"
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX π bertsioa (%s),|%s berrikuspena||GEM mahaigaina, 64 bit,|Raspberry Pi 3-rako][ OK |Kredituak]"
 
+# from: GTK 3
 msgid "Credits"
 msgstr "Kredituak"
 
@@ -815,9 +906,11 @@ msgstr "GEM mahaigaina, 64 bit, NetBSD gainean"
 msgid "Remote login (SSH)"
 msgstr "Urruneko saio-hasiera (SSH)"
 
+# from: GNOME Settings
 msgid "On"
 msgstr "Aktibatuta"
 
+# from: GNOME Settings
 msgid "Off"
 msgstr "Desaktibatuta"
 
@@ -831,12 +924,14 @@ msgstr "Makinarena, guztientzat: administratzaile baten pasahitza eskatzen da."
 msgid "to change the machine's time zone"
 msgstr "makinaren ordu-zona aldatzeko"
 
+# from: GNOME Settings
 msgid "More…"
 msgstr "Gehiago…"
 
 msgid "Compress"
 msgstr "Konprimitu"
 
+# from: GTK 3
 msgid "Archive"
 msgstr "Artxiboa"
 
@@ -861,30 +956,37 @@ msgstr "Mendebaldeko Europa"
 msgid "Central Europe"
 msgstr "Erdialdeko Europa"
 
+# from: GTK 3
 msgid "Arabic"
 msgstr "Arabiera"
 
 msgid "Text and file names: UTF-8"
 msgstr "Testua eta fitxategi-izenak: UTF-8"
 
+# from: Geany
 msgid "Baltic"
 msgstr "Baltikoa"
 
 msgid "South Europe"
 msgstr "Hegoaldeko Europa"
 
+# from: GTK 3
 msgid "Cyrillic"
 msgstr "Zirilikoa"
 
+# from: LibreOffice
 msgid "Icelandic"
 msgstr "Islandiera"
 
+# from: GTK 3
 msgid "Hebrew"
 msgstr "Hebreera"
 
+# from: LibreOffice
 msgid "Ukrainian"
 msgstr "Ukrainera"
 
+# from: LibreOffice
 msgid "Belarusian"
 msgstr "Bielorrusiera"
 

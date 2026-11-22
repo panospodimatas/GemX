@@ -6,12 +6,14 @@ msgstr ""
 "Language: mk\n"
 "Plural-Forms: nplurals=2; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : 1;\n"
 
+# from: GTK 3
 msgid "Desktop"
 msgstr "Работна површина"
 
 msgid "Console"
 msgstr "Конзола"
 
+# from: KDE KIO
 msgid "Trash"
 msgstr "Корпа"
 
@@ -41,12 +43,15 @@ msgstr "Да се замени %s со оваа верзија?"
 msgid "Remove %s?"
 msgstr "Да се отстрани %s?"
 
+# from: Gnumeric
 msgid "Cancel"
-msgstr "Откажи"
+msgstr "Прекини"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Отстрани"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "Инсталирај"
 
@@ -88,6 +93,7 @@ msgstr "[1][Прозорецот на конзолата|не можеше да 
 msgid "[1][No application opens|this document.][ OK ]"
 msgstr "[1][Ниедна апликација не го|отвора овој документ.][ Во ред ]"
 
+# from: Firefox
 msgid "Appearance"
 msgstr "Изглед"
 
@@ -97,33 +103,42 @@ msgstr "Тема"
 msgid "Light or dark"
 msgstr "Светла или темна"
 
+# from: LibreOffice
 msgid "Light"
-msgstr "Светла"
+msgstr "Светло"
 
+# from: Firefox
 msgid "Dark"
 msgstr "Темна"
 
+# from: GNOME Shell
 msgid "OK"
 msgstr "Во ред"
 
+# from: Gnumeric
 msgid "Default"
-msgstr "Стандардно"
+msgstr "Стадтардно"
 
+# from: LibreOffice
 msgid "Blue"
 msgstr "Сина"
 
 msgid "Teal"
 msgstr "Тиркизна"
 
+# from: Gnumeric
 msgid "Green"
-msgstr "Зелена"
+msgstr "Зелено"
 
+# from: LibreOffice
 msgid "Yellow"
 msgstr "Жолта"
 
+# from: LibreOffice
 msgid "Orange"
 msgstr "Портокалова"
 
+# from: LibreOffice
 msgid "Red"
 msgstr "Црвена"
 
@@ -139,15 +154,18 @@ msgstr "Графитна"
 msgid "Accent"
 msgstr "Акцентна боја"
 
+# from: LibreOffice
 msgid "Greek"
 msgstr "Грчки"
 
+# from: LibreOffice
 msgid "Russian"
 msgstr "Руски"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: LibreOffice
 msgid "Turkish"
 msgstr "Турски"
 
@@ -178,24 +196,31 @@ msgstr "Сè уште не: звучниот сервер доаѓа во под
 msgid "Not there yet: printing comes in a later version."
 msgstr "Сè уште не: печатењето доаѓа во подоцнежна верзија."
 
+# from: KDE KIO
 msgid "Network"
 msgstr "Мрежа"
 
+# from: Gnumeric
 msgid "Screen"
 msgstr "Екран"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Звук"
 
+# from: Gnumeric
 msgid "Locale"
-msgstr "Регион и јазик"
+msgstr "Локале"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Тастатура"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Печатачи"
 
+# from: GNOME Settings
 msgid "Connection"
 msgstr "Врска"
 
@@ -205,6 +230,7 @@ msgstr "Име на компјутерот"
 msgid "Set"
 msgstr "Постави"
 
+# from: GTK 3
 msgid "Now"
 msgstr "Сега"
 
@@ -229,6 +255,7 @@ msgstr "Изглед…"
 msgid "Language and region"
 msgstr "Јазик и регион"
 
+# from: Gnumeric
 msgid "Formats"
 msgstr "Формати"
 
@@ -241,6 +268,7 @@ msgstr "Програмите стартувани отсега ги корист
 msgid "Keyboards"
 msgstr "Тастатури"
 
+# from: Gnumeric
 msgid "Add…"
 msgstr "Додај…"
 
@@ -253,26 +281,32 @@ msgstr "Ctrl+Shift: следната тастатура."
 msgid "Try it:"
 msgstr "Пробајте:"
 
+# from: KDE Frameworks
 msgid "Close"
 msgstr "Затвори"
 
+# from: KDE Frameworks
 msgid "Settings"
-msgstr "Поставки"
+msgstr "Поставувања"
 
+# from: GTK 3
 msgid "File"
 msgstr "Датотека"
 
+# from: Gnumeric
 msgid "View"
-msgstr "Приказ"
+msgstr "Поглед"
 
+# from: Gnumeric
 msgid "Options"
 msgstr "Опции"
 
 msgid "Information…"
 msgstr "Информации…"
 
+# from: KDE KIO
 msgid "Open"
-msgstr "Отвори"
+msgstr "Отворање"
 
 msgid "Info/Rename…"
 msgstr "Инфо/Преименувај…"
@@ -289,8 +323,9 @@ msgstr "Форматирај…"
 msgid "To Output"
 msgstr "Кон излезот"
 
+# from: KDE Frameworks
 msgid "Quit"
-msgstr "Излез"
+msgstr "Напушти"
 
 msgid "Show contents"
 msgstr "Прикажи содржина"
@@ -316,6 +351,7 @@ msgstr "Подреди по големина"
 msgid "Sort by Type"
 msgstr "Подреди по тип"
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Поставки…"
 
@@ -340,12 +376,15 @@ msgstr "[1][Прво изберете датотека|или папка.][ Во
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Дискот и корпата немаат|име што може да се смени.][ Во ред ]"
 
+# from: Gnumeric
 msgid "Type:"
 msgstr "Тип:"
 
+# from: GTK 3
 msgid "Application"
 msgstr "Апликација"
 
+# from: LibreOffice
 msgid "Folder"
 msgstr "Папка"
 
@@ -360,6 +399,7 @@ msgid_plural "Holds %d items"
 msgstr[0] "Содржи %d ставка"
 msgstr[1] "Содржи %d ставки"
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Големина:"
 
@@ -372,6 +412,7 @@ msgstr "Изменето:"
 msgid "Info/Rename"
 msgstr "Инфо/Преименувај"
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Име:"
 
@@ -396,8 +437,9 @@ msgstr "[1][Папката не можеше|да се создаде.][ Во р
 msgid "Desktop info…"
 msgstr "Информации за работната површина…"
 
+# from: LibreOffice
 msgid "Search…"
-msgstr "Барај…"
+msgstr "Барам…"
 
 msgid "New folder…"
 msgstr "Нова папка…"
@@ -486,9 +528,11 @@ msgstr "Потврди бришење:"
 msgid "Confirm overwrites:"
 msgstr "Потврди презапишување:"
 
+# from: KDE KIO
 msgid "Yes"
 msgstr "Да"
 
+# from: GNOME Settings
 msgid "No"
 msgstr "Не"
 
@@ -520,18 +564,21 @@ msgstr[1] "[2][Да се преместат %d ставки|во корпата?
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][%.30s веќе постои.|Да се замени?][Прескокни|Замени]"
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Печатач"
 
 msgid "Icon:"
 msgstr "Икона:"
 
+# from: Firefox
 msgid "Window"
 msgstr "Прозорец"
 
 msgid "Auto"
 msgstr "Автоматски"
 
+# from: Gnumeric
 msgid "Normal"
 msgstr "Нормално"
 
@@ -547,8 +594,9 @@ msgstr "Параметар:"
 msgid "Full path"
 msgstr "Целосна патека"
 
+# from: LibreOffice
 msgid "File name"
-msgstr "Име на датотека"
+msgstr "Име на датотеката"
 
 msgid "Arguments: ___________"
 msgstr "Аргументи: ___________"
@@ -568,12 +616,14 @@ msgstr "Дискета"
 msgid "Removable disk"
 msgstr "Отстранлив диск"
 
+# from: LibreOffice
 msgid "Document"
 msgstr "Документ"
 
 msgid "RAM disk"
 msgstr "RAM диск"
 
+# from: GNOME Settings
 msgid "System"
 msgstr "Систем"
 
@@ -623,15 +673,18 @@ msgstr "Редица: празна"
 msgid "Make default"
 msgstr "Постави како стандарден"
 
+# from: GNOME Settings
 msgid "Test page"
-msgstr "Пробна страница"
+msgstr "Тест страница"
 
 msgid "Find…"
 msgstr "Најди…"
 
+# from: KDE KIO
 msgid "Address:"
 msgstr "Адреса:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Додај"
 
@@ -650,12 +703,15 @@ msgstr "Ниеден печатач не одговори на мрежата."
 msgid "Type an address: ipp://host/ipp/print, socket://host"
 msgstr "Внесете адреса: ipp://host/ipp/print, socket://host"
 
+# from: GTK 3
 msgid "Job"
-msgstr "Задача"
+msgstr "Работа"
 
+# from: LibreOffice
 msgid "State"
-msgstr "Состојба"
+msgstr "Земја"
 
+# from: LibreOffice
 msgid "Pages"
 msgstr "Страници"
 
@@ -680,6 +736,7 @@ msgstr "По овие чекаат уште задачи."
 msgid "Cancel job"
 msgstr "Откажи задача"
 
+# from: GNOME Shell
 msgid "Retry"
 msgstr "Обиди се повторно"
 
@@ -689,6 +746,7 @@ msgstr "Редица за печатење"
 msgid "channels"
 msgstr "канали"
 
+# from: LibreOffice
 msgid "of"
 msgstr "од"
 
@@ -708,9 +766,11 @@ msgid "Output: none (no headphone jack here)."
 msgstr "Излез: нема (тука нема приклучок за слушалки)."
 
 # a script opened: shown, edited or run
+# from: Gnumeric
 msgid "Show"
 msgstr "Прикажи"
 
+# from: Gnumeric
 msgid "Edit"
 msgstr "Уреди"
 
@@ -720,8 +780,9 @@ msgstr "Изврши"
 msgid "Previous"
 msgstr "Претходна"
 
+# from: Firefox
 msgid "Next"
-msgstr "Следна"
+msgstr "Напред"
 
 msgid "Page %d of %d"
 msgstr "Страница %d од %d"
@@ -776,6 +837,7 @@ msgstr "[1][%.30s бара понов|GemX: %.10s.][ Во ред ]"
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX вер. π (%s),|ревизија %s||GEM работна површина, 64-битна,|за Raspberry Pi 3][ Во ред |Заслуги]"
 
+# from: GTK 3
 msgid "Credits"
 msgstr "Заслуги"
 
@@ -815,11 +877,13 @@ msgstr "GEM работна површина, 64-битна, на NetBSD"
 msgid "Remote login (SSH)"
 msgstr "Далечинска најава (SSH)"
 
+# from: LibreOffice
 msgid "On"
-msgstr "Вклучено"
+msgstr "Вкл."
 
+# from: LibreOffice
 msgid "Off"
-msgstr "Исклучено"
+msgstr "Искл."
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
@@ -831,6 +895,7 @@ msgstr "За целиот компјутер, за сите: се бара ло�
 msgid "to change the machine's time zone"
 msgstr "за да се смени временската зона на компјутерот"
 
+# from: GNOME Shell
 msgid "More…"
 msgstr "Повеќе…"
 
@@ -852,8 +917,9 @@ msgstr "[1][Архивата не е создадена.][ Во ред ]"
 msgid "Code pages"
 msgstr "Кодни страници"
 
+# from: GNOME Settings
 msgid "United States"
-msgstr "Соединети Држави"
+msgstr "САД"
 
 msgid "Western Europe"
 msgstr "Западна Европа"
@@ -861,8 +927,9 @@ msgstr "Западна Европа"
 msgid "Central Europe"
 msgstr "Централна Европа"
 
+# from: LibreOffice
 msgid "Arabic"
-msgstr "Арапски"
+msgstr "арапски"
 
 msgid "Text and file names: UTF-8"
 msgstr "Текст и имиња на датотеки: UTF-8"
@@ -876,17 +943,21 @@ msgstr "Јужна Европа"
 msgid "Cyrillic"
 msgstr "Кирилица"
 
+# from: LibreOffice
 msgid "Icelandic"
 msgstr "Исландски"
 
+# from: LibreOffice
 msgid "Hebrew"
 msgstr "Хебрејски"
 
+# from: LibreOffice
 msgid "Ukrainian"
 msgstr "Украински"
 
+# from: LibreOffice
 msgid "Belarusian"
-msgstr "Белоруски"
+msgstr "белоруски"
 
 msgid "Atari ST (no Atari set for this language)"
 msgstr "Atari ST (нема Atari множество за овој јазик)"

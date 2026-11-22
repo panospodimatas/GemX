@@ -6,12 +6,14 @@ msgstr ""
 "Language: et\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# from: GTK 3
 msgid "Desktop"
 msgstr "Töölaud"
 
 msgid "Console"
 msgstr "Konsool"
 
+# from: KDE KIO
 msgid "Trash"
 msgstr "Prügikast"
 
@@ -41,12 +43,15 @@ msgstr "Kas asendada %s selle versiooniga?"
 msgid "Remove %s?"
 msgstr "Kas eemaldada %s?"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Loobu"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Eemalda"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "Paigalda"
 
@@ -88,75 +93,95 @@ msgstr "[1][Konsooliakent ei saanud|käivitada.][ OK ]"
 msgid "[1][No application opens|this document.][ OK ]"
 msgstr "[1][Ükski rakendus ei ava|seda dokumenti.][ OK ]"
 
+# from: Geany
 msgid "Appearance"
 msgstr "Välimus"
 
+# from: Xfce Settings
 msgid "Theme"
 msgstr "Teema"
 
 msgid "Light or dark"
 msgstr "Hele või tume"
 
+# from: Xfce Settings
 msgid "Light"
 msgstr "Hele"
 
+# from: Xfce Settings
 msgid "Dark"
 msgstr "Tume"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Olgu"
 
+# from: Geany
 msgid "Default"
 msgstr "Vaikimisi"
 
+# from: Gnumeric
 msgid "Blue"
-msgstr "Sinine"
+msgstr "sinine"
 
+# from: LibreOffice
 msgid "Teal"
 msgstr "Sinakasroheline"
 
+# from: Gnumeric
 msgid "Green"
-msgstr "Roheline"
+msgstr "roheline"
 
+# from: LibreOffice
 msgid "Yellow"
 msgstr "Kollane"
 
+# from: GTK 3
 msgid "Orange"
 msgstr "Oranž"
 
+# from: LibreOffice
 msgid "Red"
 msgstr "Punane"
 
+# from: LibreOffice
 msgid "Pink"
 msgstr "Roosa"
 
+# from: Gnumeric
 msgid "Purple"
-msgstr "Lilla"
+msgstr "Purpur"
 
 msgid "Slate"
 msgstr "Kiltkivihall"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Rõhuvärv"
+msgstr "Kriips"
 
+# from: Geany
 msgid "Greek"
 msgstr "Kreeka"
 
+# from: LibreOffice
 msgid "Russian"
 msgstr "Vene"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: Geany
 msgid "Turkish"
 msgstr "Türgi"
 
+# from: AbiWord
 msgid "Number:"
-msgstr "Arv:"
+msgstr "Number:"
 
 msgid "Money:"
 msgstr "Raha:"
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Kuupäev ja kellaaeg:"
 
@@ -178,21 +203,26 @@ msgstr "Veel pole: heliserver tuleb hilisemas versioonis."
 msgid "Not there yet: printing comes in a later version."
 msgstr "Veel pole: printimine tuleb hilisemas versioonis."
 
+# from: GTK 3
 msgid "Network"
 msgstr "Võrk"
 
+# from: Gnumeric
 msgid "Screen"
 msgstr "Ekraan"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Heli"
 
 msgid "Locale"
 msgstr "Piirkond ja keel"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Klaviatuur"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Printerid"
 
@@ -202,11 +232,13 @@ msgstr "Ühendus"
 msgid "The machine's name"
 msgstr "Masina nimi"
 
+# from: AbiWord
 msgid "Set"
 msgstr "Määra"
 
+# from: GTK 3
 msgid "Now"
-msgstr "Kohe"
+msgstr "Nüüd"
 
 msgid "At GEM's next start"
 msgstr "GEM-i järgmisel käivitumisel"
@@ -229,8 +261,9 @@ msgstr "Välimus…"
 msgid "Language and region"
 msgstr "Keel ja piirkond"
 
+# from: Gnumeric
 msgid "Formats"
-msgstr "Vormingud"
+msgstr "Formaadid"
 
 msgid "The Atari ST programs' character set"
 msgstr "Atari ST programmide märgistik"
@@ -241,6 +274,7 @@ msgstr "Nüüdsest käivitatud programmid kasutavad neid."
 msgid "Keyboards"
 msgstr "Klaviatuurid"
 
+# from: Gnumeric
 msgid "Add…"
 msgstr "Lisa…"
 
@@ -253,24 +287,30 @@ msgstr "Ctrl+Shift: järgmine klaviatuur."
 msgid "Try it:"
 msgstr "Proovi:"
 
+# from: GTK 3
 msgid "Close"
 msgstr "Sulge"
 
+# from: Geany
 msgid "Settings"
-msgstr "Sätted"
+msgstr "Seadistused"
 
+# from: GTK 3
 msgid "File"
 msgstr "Fail"
 
+# from: Geany
 msgid "View"
 msgstr "Vaade"
 
+# from: Geany
 msgid "Options"
 msgstr "Valikud"
 
 msgid "Information…"
 msgstr "Teave…"
 
+# from: GTK 3
 msgid "Open"
 msgstr "Ava"
 
@@ -280,17 +320,20 @@ msgstr "Teave/nimeta ümber…"
 msgid "New Folder…"
 msgstr "Uus kaust…"
 
+# from: Xfce libxfce4ui
 msgid "Close window"
 msgstr "Sulge aken"
 
+# from: LibreOffice
 msgid "Format…"
-msgstr "Vorminda…"
+msgstr "Vormindus…"
 
 msgid "To Output"
 msgstr "Väljundisse"
 
+# from: GTK 3
 msgid "Quit"
-msgstr "Välju"
+msgstr "Lõpeta"
 
 msgid "Show contents"
 msgstr "Näita sisu"
@@ -304,18 +347,23 @@ msgstr "Näita ikoonidena"
 msgid "Show as Text"
 msgstr "Näita tekstina"
 
+# from: Geany
 msgid "Sort by Name"
-msgstr "Sordi nime järgi"
+msgstr "Sorteeri nime järgi"
 
+# from: KDE KIO
 msgid "Sort by Date"
-msgstr "Sordi kuupäeva järgi"
+msgstr "Sortimine kuupäeva järgi"
 
+# from: KDE KIO
 msgid "Sort by Size"
-msgstr "Sordi suuruse järgi"
+msgstr "Sortimine suuruse järgi"
 
+# from: KDE KIO
 msgid "Sort by Type"
-msgstr "Sordi tüübi järgi"
+msgstr "Sortimine tüübi järgi"
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Sätted…"
 
@@ -340,15 +388,19 @@ msgstr "[1][Valige esmalt fail või|kaust.][ OK ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Kettal ja prügikastil pole|nime, mida muuta.][ OK ]"
 
+# from: Geany
 msgid "Type:"
 msgstr "Tüüp:"
 
+# from: GTK 3
 msgid "Application"
 msgstr "Rakendus"
 
+# from: Xfce exo
 msgid "Folder"
 msgstr "Kaust"
 
+# from: Geany
 msgid "Program"
 msgstr "Programm"
 
@@ -360,18 +412,22 @@ msgid_plural "Holds %d items"
 msgstr[0] "Sisaldab %d üksust"
 msgstr[1] "Sisaldab %d üksust"
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Suurus:"
 
+# from: GNOME Settings
 msgid "bytes"
 msgstr "baiti"
 
+# from: Geany
 msgid "Changed:"
 msgstr "Muudetud:"
 
 msgid "Info/Rename"
 msgstr "Teave/nimeta ümber"
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Nimi:"
 
@@ -381,8 +437,9 @@ msgstr "[1][See pole sobiv failinimi.][ OK ]"
 msgid "[1][It could not be renamed.][ OK ]"
 msgstr "[1][Seda ei saanud ümber|nimetada.][ OK ]"
 
+# from: KDE KIO
 msgid "New Folder"
-msgstr "Uus kaust"
+msgstr "Uus kataloog"
 
 msgid "Name of the new folder:"
 msgstr "Uue kausta nimi:"
@@ -396,8 +453,9 @@ msgstr "[1][Kausta ei saanud luua.][ OK ]"
 msgid "Desktop info…"
 msgstr "Töölaua teave…"
 
+# from: LibreOffice
 msgid "Search…"
-msgstr "Otsi…"
+msgstr "Otsing"
 
 msgid "New folder…"
 msgstr "Uus kaust…"
@@ -408,8 +466,9 @@ msgstr "Sulge kaust"
 msgid "Close top window"
 msgstr "Sulge pealmine aken"
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
-msgstr "Vaheta aknaid"
+msgstr "Lappa aknaid läbi"
 
 msgid "Select all items"
 msgstr "Vali kõik üksused"
@@ -417,8 +476,9 @@ msgstr "Vali kõik üksused"
 msgid "Set file mask…"
 msgstr "Määra failimask…"
 
+# from: KDE Dolphin
 msgid "Delete…"
-msgstr "Kustuta…"
+msgstr "Kustuta …"
 
 msgid "Shut down"
 msgstr "Lülita välja"
@@ -486,9 +546,11 @@ msgstr "Kustutamise kinnitus:"
 msgid "Confirm overwrites:"
 msgstr "Ülekirjutamise kinnitus:"
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Jah"
 
+# from: GTK 3
 msgid "No"
 msgstr "Ei"
 
@@ -520,20 +582,24 @@ msgstr[1] "[2][Kas panna %d üksust|prügikasti?][Loobu|Kustuta]"
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][%.30s on juba olemas.|Kas asendada?][Jäta vahele|Asenda]"
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Printer"
 
+# from: Xfce Thunar
 msgid "Icon:"
 msgstr "Ikoon:"
 
+# from: Xfce Thunar
 msgid "Window"
 msgstr "Aken"
 
 msgid "Auto"
 msgstr "Automaatne"
 
+# from: Gnumeric
 msgid "Normal"
-msgstr "Tavaline"
+msgstr "Normaalne"
 
 msgid "Boot status:"
 msgstr "Alglaadimise olek:"
@@ -547,8 +613,9 @@ msgstr "Parameeter:"
 msgid "Full path"
 msgstr "Täielik tee"
 
+# from: LibreOffice
 msgid "File name"
-msgstr "Failinimi"
+msgstr "Faili nimi"
 
 msgid "Arguments: ___________"
 msgstr "Argumendid: ___________"
@@ -568,15 +635,18 @@ msgstr "Diskett"
 msgid "Removable disk"
 msgstr "Eemaldatav ketas"
 
+# from: Geany
 msgid "Document"
 msgstr "Dokument"
 
 msgid "RAM disk"
 msgstr "RAM-ketas"
 
+# from: GTK 3
 msgid "System"
 msgstr "Süsteem"
 
+# from: GTK 3
 msgid "CD-ROM"
 msgstr "CD-ROM"
 
@@ -620,18 +690,23 @@ msgstr "Järjekord: %d tööd"
 msgid "The queue: empty"
 msgstr "Järjekord: tühi"
 
+# from: Firefox
 msgid "Make default"
-msgstr "Määra vaikeprinteriks"
+msgstr "Määra vaikebrauseriks"
 
+# from: GNOME Settings
 msgid "Test page"
-msgstr "Testlehekülg"
+msgstr "Testleht"
 
+# from: Geany
 msgid "Find…"
 msgstr "Otsi…"
 
+# from: KDE KIO
 msgid "Address:"
 msgstr "Aadress:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Lisa"
 
@@ -650,12 +725,15 @@ msgstr "Ükski printer võrgus ei vastanud."
 msgid "Type an address: ipp://host/ipp/print, socket://host"
 msgstr "Sisestage aadress: ipp://host/ipp/print, socket://host"
 
+# from: GTK 3
 msgid "Job"
 msgstr "Töö"
 
+# from: LibreOffice
 msgid "State"
-msgstr "Olek"
+msgstr "Maakond"
 
+# from: GTK 3
 msgid "Pages"
 msgstr "Leheküljed"
 
@@ -680,6 +758,7 @@ msgstr "Pärast neid ootab veel töid."
 msgid "Cancel job"
 msgstr "Tühista töö"
 
+# from: KDE KIO
 msgid "Retry"
 msgstr "Proovi uuesti"
 
@@ -689,8 +768,9 @@ msgstr "Prindijärjekord"
 msgid "channels"
 msgstr "kanalit"
 
+# from: LibreOffice
 msgid "of"
-msgstr "/"
+msgstr ":"
 
 msgid "streams playing"
 msgstr "voogu mängib"
@@ -708,23 +788,29 @@ msgid "Output: none (no headphone jack here)."
 msgstr "Väljund: puudub (siin pole kõrvaklappide pesa)."
 
 # a script opened: shown, edited or run
+# from: Gnumeric
 msgid "Show"
 msgstr "Näita"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "Redigeeri"
 
+# from: Geany
 msgid "Run"
 msgstr "Käivita"
 
+# from: GTK 3
 msgid "Previous"
 msgstr "Eelmine"
 
+# from: GTK 3
 msgid "Next"
 msgstr "Järgmine"
 
+# from: Geany
 msgid "Page %d of %d"
-msgstr "Lehekülg %d / %d"
+msgstr "Lehekülg %d %d-st"
 
 msgid "A shell script: show it, edit it or run it?"
 msgstr "Shelliskript: kas näidata, redigeerida või käivitada?"
@@ -776,6 +862,7 @@ msgstr "[1][%.30s vajab uuemat|GemX-i: %.10s.][ OK ]"
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX ver. π (%s),|redaktsioon %s||GEM-i töölaud, 64-bitine,|Raspberry Pi 3 jaoks][ OK |Autorid]"
 
+# from: GTK 3
 msgid "Credits"
 msgstr "Autorid"
 
@@ -815,9 +902,11 @@ msgstr "GEM-i töölaud, 64-bitine, NetBSD-l"
 msgid "Remote login (SSH)"
 msgstr "Kaugsisselogimine (SSH)"
 
+# from: GNOME Settings
 msgid "On"
 msgstr "Sees"
 
+# from: GNOME Settings
 msgid "Off"
 msgstr "Väljas"
 
@@ -831,8 +920,9 @@ msgstr "Masina oma, kõigile: küsitakse administraatori parooli."
 msgid "to change the machine's time zone"
 msgstr "masina ajavööndi muutmiseks"
 
+# from: GNOME Settings
 msgid "More…"
-msgstr "Rohkem…"
+msgstr "Veel…"
 
 msgid "Compress"
 msgstr "Paki"
@@ -852,6 +942,7 @@ msgstr "[1][Arhiivi ei loodud.][ OK ]"
 msgid "Code pages"
 msgstr "Koodilehed"
 
+# from: GNOME Settings
 msgid "United States"
 msgstr "Ameerika Ühendriigid"
 
@@ -861,30 +952,37 @@ msgstr "Lääne-Euroopa"
 msgid "Central Europe"
 msgstr "Kesk-Euroopa"
 
+# from: Geany
 msgid "Arabic"
 msgstr "Araabia"
 
 msgid "Text and file names: UTF-8"
 msgstr "Tekst ja failinimed: UTF-8"
 
+# from: Geany
 msgid "Baltic"
 msgstr "Balti"
 
 msgid "South Europe"
 msgstr "Lõuna-Euroopa"
 
+# from: Geany
 msgid "Cyrillic"
 msgstr "Kirillitsa"
 
+# from: AbiWord
 msgid "Icelandic"
 msgstr "Islandi"
 
+# from: Geany
 msgid "Hebrew"
 msgstr "Heebrea"
 
+# from: AbiWord
 msgid "Ukrainian"
 msgstr "Ukraina"
 
+# from: AbiWord
 msgid "Belarusian"
 msgstr "Valgevene"
 

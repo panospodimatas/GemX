@@ -42,11 +42,13 @@ msgstr "W GEMDOS jo zmólka|nastała."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(GEMDOS-zmólka %d)][Pśetergnuś]"
 
+# from: LibreOffice
 msgid "Cancel"
 msgstr "Pśetergnuś"
 
+# from: LibreOffice
 msgid "OK"
-msgstr "OK"
+msgstr "W pórěźe"
 
 msgid "Directory:"
 msgstr "Zapis:"
@@ -57,12 +59,14 @@ msgstr "Wuběrk:"
 msgid "Select a file"
 msgstr "Dataju wubraś"
 
+# from: LibreOffice
 msgid "Font"
 msgstr "Pismo"
 
 msgid "Set"
 msgstr "Nastajiś"
 
+# from: LibreOffice
 msgid "Fonts"
 msgstr "Pisma"
 
@@ -70,17 +74,21 @@ msgstr "Pisma"
 msgid "Printer:"
 msgstr "Śišćak:"
 
+# from: LibreOffice
 msgid "File:"
 msgstr "Dataja:"
 
+# from: Firefox
 msgid "Choose..."
 msgstr "Wubraś..."
 
+# from: LibreOffice
 msgid "Pages:"
 msgstr "Boki:"
 
+# from: LibreOffice
 msgid "All"
-msgstr "Wšykne"
+msgstr "Wše"
 
 msgid "From"
 msgstr "Wót"
@@ -94,14 +102,17 @@ msgstr "Kopije:"
 msgid "Paper:"
 msgstr "Papjera:"
 
+# from: LibreOffice
 msgid "Orientation:"
 msgstr "Wusměrjenje:"
 
+# from: LibreOffice
 msgid "Portrait"
 msgstr "Wusoki format"
 
+# from: LibreOffice
 msgid "Landscape"
-msgstr "Pśecny format"
+msgstr "Prěcny format"
 
 msgid "Colour:"
 msgstr "Barwa:"
@@ -127,6 +138,7 @@ msgstr "Dwójostronski, dłujka kšomka"
 msgid "Both, short edge"
 msgstr "Dwójostronski, krotka kšomka"
 
+# from: LibreOffice
 msgid "Print"
 msgstr "Śišćaś"
 
@@ -155,6 +167,7 @@ msgstr "Wó %s..."
 msgid "Console"
 msgstr "Konsola"
 
+# from: LibreOffice
 msgid "File"
 msgstr "Dataja"
 
@@ -199,8 +212,9 @@ msgstr "wótpł."
 msgid "Volume"
 msgstr "Głosnosć"
 
+# from: LibreOffice
 msgid "Mute"
-msgstr "Bźez zuka"
+msgstr "Nimy"
 
 msgid "No sound device"
 msgstr "Žeden awdiorěd"

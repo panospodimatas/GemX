@@ -6,12 +6,14 @@ msgstr ""
 "Language: bs\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+# from: GTK 3
 msgid "Desktop"
-msgstr "Radna površina"
+msgstr "Desktop"
 
 msgid "Console"
 msgstr "Konzola"
 
+# from: GTK 3
 msgid "Trash"
 msgstr "Smeće"
 
@@ -42,12 +44,15 @@ msgstr "Zamijeniti %s ovom verzijom?"
 msgid "Remove %s?"
 msgstr "Ukloniti %s?"
 
+# from: GTK 3
 msgid "Cancel"
-msgstr "Otkaži"
+msgstr "Obustavi"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Ukloni"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "Instaliraj"
 
@@ -93,72 +98,92 @@ msgstr "[1][Nijedna aplikacija ne|otvara ovaj dokument.][ U redu ]"
 msgid "Appearance"
 msgstr "Izgled"
 
+# from: GTK 3
 msgid "Theme"
 msgstr "Tema"
 
 msgid "Light or dark"
 msgstr "Svijetla ili tamna"
 
+# from: Gnumeric
 msgid "Light"
-msgstr "Svijetla"
+msgstr "Lagano"
 
+# from: Firefox
 msgid "Dark"
 msgstr "Tamna"
 
+# from: GTK 3
 msgid "OK"
-msgstr "U redu"
+msgstr "Uredu"
 
+# from: GTK 3
 msgid "Default"
-msgstr "Zadano"
+msgstr "Zadatno"
 
+# from: Gnumeric
 msgid "Blue"
 msgstr "Plava"
 
+# from: GNOME libadwaita
 msgid "Teal"
-msgstr "Plavozelena"
+msgstr "Modrozelena"
 
+# from: Gnumeric
 msgid "Green"
 msgstr "Zelena"
 
+# from: GNOME libadwaita
 msgid "Yellow"
 msgstr "Žuta"
 
+# from: GTK 3
 msgid "Orange"
 msgstr "Narandžasta"
 
+# from: GNOME libadwaita
 msgid "Red"
 msgstr "Crvena"
 
+# from: GNOME libadwaita
 msgid "Pink"
-msgstr "Ružičasta"
+msgstr "Roza"
 
+# from: Gnumeric
 msgid "Purple"
 msgstr "Ljubičasta"
 
+# from: GNOME libadwaita
 msgid "Slate"
-msgstr "Škriljasta"
+msgstr "Plavosiva"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Boja naglaska"
+msgstr "Naglasak"
 
+# from: AbiWord
 msgid "Greek"
 msgstr "Grčki"
 
+# from: AbiWord
 msgid "Russian"
 msgstr "Ruski"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: AbiWord
 msgid "Turkish"
 msgstr "Turski"
 
+# from: LibreOffice
 msgid "Number:"
 msgstr "Broj:"
 
 msgid "Money:"
 msgstr "Novac:"
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Datum i vrijeme:"
 
@@ -180,21 +205,27 @@ msgstr "Još nije dostupno: server zvuka dolazi u kasnijoj verziji."
 msgid "Not there yet: printing comes in a later version."
 msgstr "Još nije dostupno: štampanje dolazi u kasnijoj verziji."
 
+# from: GTK 3
 msgid "Network"
 msgstr "Mreža"
 
+# from: Gnumeric
 msgid "Screen"
 msgstr "Ekran"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Zvuk"
 
+# from: Gnumeric
 msgid "Locale"
-msgstr "Regija i jezik"
+msgstr "Jezik"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Tastatura"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Štampači"
 
@@ -204,8 +235,9 @@ msgstr "Veza"
 msgid "The machine's name"
 msgstr "Ime računara"
 
+# from: AbiWord
 msgid "Set"
-msgstr "Postavi"
+msgstr "Podesi"
 
 msgid "Now"
 msgstr "Sada"
@@ -231,6 +263,7 @@ msgstr "Izgled…"
 msgid "Language and region"
 msgstr "Jezik i regija"
 
+# from: Gnumeric
 msgid "Formats"
 msgstr "Formati"
 
@@ -243,6 +276,7 @@ msgstr "Programi pokrenuti od sada koriste ove postavke."
 msgid "Keyboards"
 msgstr "Tastature"
 
+# from: Gnumeric
 msgid "Add…"
 msgstr "Dodaj…"
 
@@ -255,24 +289,30 @@ msgstr "Ctrl+Shift: sljedeća tastatura."
 msgid "Try it:"
 msgstr "Isprobajte:"
 
+# from: GTK 3
 msgid "Close"
 msgstr "Zatvori"
 
+# from: Gnumeric
 msgid "Settings"
-msgstr "Postavke"
+msgstr "Podešavanja"
 
+# from: GTK 3
 msgid "File"
 msgstr "Datoteka"
 
+# from: Gnumeric
 msgid "View"
-msgstr "Prikaz"
+msgstr "Pregled"
 
+# from: Gnumeric
 msgid "Options"
-msgstr "Opcije"
+msgstr "Podešavanja"
 
 msgid "Information…"
 msgstr "Informacije…"
 
+# from: GTK 3
 msgid "Open"
 msgstr "Otvori"
 
@@ -285,12 +325,14 @@ msgstr "Novi folder…"
 msgid "Close window"
 msgstr "Zatvori prozor"
 
+# from: Gnumeric
 msgid "Format…"
-msgstr "Formatiraj…"
+msgstr "Oblikuj…"
 
 msgid "To Output"
 msgstr "Na izlaz"
 
+# from: GTK 3
 msgid "Quit"
 msgstr "Izlaz"
 
@@ -306,18 +348,23 @@ msgstr "Prikaži kao ikone"
 msgid "Show as Text"
 msgstr "Prikaži kao tekst"
 
+# from: KDE KIO
 msgid "Sort by Name"
 msgstr "Sortiraj po imenu"
 
+# from: KDE KIO
 msgid "Sort by Date"
 msgstr "Sortiraj po datumu"
 
+# from: KDE KIO
 msgid "Sort by Size"
 msgstr "Sortiraj po veličini"
 
+# from: KDE KIO
 msgid "Sort by Type"
 msgstr "Sortiraj po tipu"
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Postavke…"
 
@@ -342,15 +389,19 @@ msgstr "[1][Prvo odaberite datoteku|ili folder.][ U redu ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Disk i smeće nemaju|ime koje se može promijeniti.][ U redu ]"
 
+# from: Gnumeric
 msgid "Type:"
-msgstr "Tip:"
+msgstr "Vrsta:"
 
+# from: GTK 3
 msgid "Application"
 msgstr "Aplikacija"
 
+# from: LibreOffice
 msgid "Folder"
-msgstr "Folder"
+msgstr "Direktorij"
 
+# from: Gnumeric
 msgid "Program"
 msgstr "Program"
 
@@ -363,9 +414,11 @@ msgstr[0] "Sadrži %d stavku"
 msgstr[1] "Sadrži %d stavke"
 msgstr[2] "Sadrži %d stavki"
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Veličina:"
 
+# from: GNOME Settings
 msgid "bytes"
 msgstr "bajtova"
 
@@ -375,6 +428,7 @@ msgstr "Promijenjeno:"
 msgid "Info/Rename"
 msgstr "Info/Preimenuj"
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Ime:"
 
@@ -384,8 +438,9 @@ msgstr "[1][To nije ispravno ime|datoteke.][ U redu ]"
 msgid "[1][It could not be renamed.][ OK ]"
 msgstr "[1][Preimenovanje nije uspjelo.][ U redu ]"
 
+# from: KDE KIO
 msgid "New Folder"
-msgstr "Novi folder"
+msgstr "Novi Direktorij"
 
 msgid "Name of the new folder:"
 msgstr "Ime novog foldera:"
@@ -399,8 +454,9 @@ msgstr "[1][Folder nije mogao biti|napravljen.][ U redu ]"
 msgid "Desktop info…"
 msgstr "Informacije o radnoj površini…"
 
+# from: Gnumeric
 msgid "Search…"
-msgstr "Traži…"
+msgstr "Potraži…"
 
 msgid "New folder…"
 msgstr "Novi folder…"
@@ -420,6 +476,7 @@ msgstr "Odaberi sve stavke"
 msgid "Set file mask…"
 msgstr "Postavi masku datoteka…"
 
+# from: LibreOffice
 msgid "Delete…"
 msgstr "Izbriši…"
 
@@ -489,9 +546,11 @@ msgstr "Potvrdi brisanje:"
 msgid "Confirm overwrites:"
 msgstr "Potvrdi prepisivanje:"
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Da"
 
+# from: GTK 3
 msgid "No"
 msgstr "Ne"
 
@@ -525,18 +584,22 @@ msgstr[2] "[2][Premjestiti %d stavki|u smeće?][Otkaži|Izbriši]"
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][%.30s već postoji.|Zamijeniti?][Preskoči|Zamijeni]"
 
+# from: AbiWord
 msgid "Printer"
 msgstr "Štampač"
 
 msgid "Icon:"
 msgstr "Ikona:"
 
+# from: Firefox
 msgid "Window"
 msgstr "Prozor"
 
+# from: Gnumeric
 msgid "Auto"
-msgstr "Automatski"
+msgstr "Samostalno"
 
+# from: Gnumeric
 msgid "Normal"
 msgstr "Normalno"
 
@@ -552,8 +615,9 @@ msgstr "Parametar:"
 msgid "Full path"
 msgstr "Puna putanja"
 
+# from: LibreOffice
 msgid "File name"
-msgstr "Ime datoteke"
+msgstr "Naziv datoteke"
 
 msgid "Arguments: ___________"
 msgstr "Argumenti: ___________"
@@ -573,15 +637,18 @@ msgstr "Disketa"
 msgid "Removable disk"
 msgstr "Prenosivi disk"
 
+# from: Gnumeric
 msgid "Document"
 msgstr "Dokument"
 
 msgid "RAM disk"
 msgstr "RAM disk"
 
+# from: GTK 3
 msgid "System"
-msgstr "Sistem"
+msgstr "Sistemski"
 
+# from: GTK 3
 msgid "CD-ROM"
 msgstr "CD-ROM"
 
@@ -625,18 +692,22 @@ msgstr "Red čekanja (zadaci): %d"
 msgid "The queue: empty"
 msgstr "Red čekanja: prazan"
 
+# from: Firefox
 msgid "Make default"
-msgstr "Postavi kao zadani"
+msgstr "Učini glavnim"
 
+# from: GNOME Settings
 msgid "Test page"
-msgstr "Probna stranica"
+msgstr "Test strana"
 
 msgid "Find…"
 msgstr "Pronađi…"
 
+# from: KDE KIO
 msgid "Address:"
 msgstr "Adresa:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Dodaj"
 
@@ -655,12 +726,15 @@ msgstr "Nijedan štampač nije odgovorio na mreži."
 msgid "Type an address: ipp://host/ipp/print, socket://host"
 msgstr "Upišite adresu: ipp://host/ipp/print, socket://host"
 
+# from: GNOME Settings
 msgid "Job"
-msgstr "Zadatak"
+msgstr "Posao"
 
+# from: GTK 3
 msgid "State"
 msgstr "Stanje"
 
+# from: Gnumeric
 msgid "Pages"
 msgstr "Stranice"
 
@@ -685,8 +759,9 @@ msgstr "Nakon ovih čeka još zadataka."
 msgid "Cancel job"
 msgstr "Otkaži zadatak"
 
+# from: KDE KIO
 msgid "Retry"
-msgstr "Pokušaj ponovo"
+msgstr "Pokušajte ponovo"
 
 msgid "Print queue"
 msgstr "Red štampanja"
@@ -694,6 +769,7 @@ msgstr "Red štampanja"
 msgid "channels"
 msgstr "kanala"
 
+# from: LibreOffice
 msgid "of"
 msgstr "od"
 
@@ -713,20 +789,25 @@ msgid "Output: none (no headphone jack here)."
 msgstr "Izlaz: nema (ovdje nema priključka za slušalice)."
 
 # a script opened: shown, edited or run
+# from: Gnumeric
 msgid "Show"
 msgstr "Prikaži"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "Uredi"
 
+# from: LibreOffice
 msgid "Run"
-msgstr "Pokreni"
+msgstr "Izvrši"
 
+# from: GTK 3
 msgid "Previous"
-msgstr "Prethodno"
+msgstr "Prethodna"
 
+# from: GTK 3
 msgid "Next"
-msgstr "Sljedeće"
+msgstr "Sljedeća"
 
 msgid "Page %d of %d"
 msgstr "Stranica %d od %d"
@@ -781,6 +862,7 @@ msgstr "[1][%.30s treba noviji|GemX: %.10s.][ U redu ]"
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX ver. π (%s),|revizija %s||GEM radna površina, 64-bitna,|za Raspberry Pi 3][ U redu |Zasluge]"
 
+# from: GTK 3
 msgid "Credits"
 msgstr "Zasluge"
 
@@ -820,9 +902,11 @@ msgstr "GEM radna površina, 64-bitna, na NetBSD-u"
 msgid "Remote login (SSH)"
 msgstr "Udaljena prijava (SSH)"
 
+# from: GNOME Settings
 msgid "On"
-msgstr "Uključeno"
+msgstr "Uključiti"
 
+# from: GNOME Settings
 msgid "Off"
 msgstr "Isključeno"
 
@@ -836,6 +920,7 @@ msgstr "Za cijeli računar, za sve: traži se lozinka administratora."
 msgid "to change the machine's time zone"
 msgstr "za promjenu vremenske zone računara"
 
+# from: GNOME Settings
 msgid "More…"
 msgstr "Više…"
 
@@ -866,6 +951,7 @@ msgstr "Zapadna Evropa"
 msgid "Central Europe"
 msgstr "Centralna Evropa"
 
+# from: AbiWord
 msgid "Arabic"
 msgstr "Arapski"
 
@@ -878,18 +964,23 @@ msgstr "Baltički"
 msgid "South Europe"
 msgstr "Južna Evropa"
 
+# from: KDE Frameworks
 msgid "Cyrillic"
-msgstr "Ćirilica"
+msgstr "ćirilični"
 
+# from: AbiWord
 msgid "Icelandic"
 msgstr "Islandski"
 
+# from: AbiWord
 msgid "Hebrew"
 msgstr "Hebrejski"
 
+# from: AbiWord
 msgid "Ukrainian"
 msgstr "Ukrajinski"
 
+# from: AbiWord
 msgid "Belarusian"
 msgstr "Bjeloruski"
 

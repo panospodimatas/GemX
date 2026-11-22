@@ -42,11 +42,13 @@ msgstr "U GEMDOS-u je došlo|do greške."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(GEMDOS greška %d)][Otkaži]"
 
+# from: GTK 3
 msgid "Cancel"
-msgstr "Otkaži"
+msgstr "Obustavi"
 
+# from: GTK 3
 msgid "OK"
-msgstr "U redu"
+msgstr "Uredu"
 
 msgid "Directory:"
 msgstr "Folder:"
@@ -57,12 +59,15 @@ msgstr "Odabir:"
 msgid "Select a file"
 msgstr "Odaberite datoteku"
 
+# from: GTK 3
 msgid "Font"
 msgstr "Font"
 
+# from: AbiWord
 msgid "Set"
-msgstr "Postavi"
+msgstr "Podesi"
 
+# from: Firefox
 msgid "Fonts"
 msgstr "Fontovi"
 
@@ -70,18 +75,22 @@ msgstr "Fontovi"
 msgid "Printer:"
 msgstr "Štampač:"
 
+# from: Gnumeric
 msgid "File:"
 msgstr "Datoteka:"
 
+# from: Firefox
 msgid "Choose..."
-msgstr "Odaberi..."
+msgstr "Izaberi..."
 
 msgid "Pages:"
 msgstr "Stranice:"
 
+# from: Gnumeric
 msgid "All"
 msgstr "Sve"
 
+# from: Gnumeric
 msgid "From"
 msgstr "Od"
 
@@ -94,12 +103,15 @@ msgstr "Kopije:"
 msgid "Paper:"
 msgstr "Papir:"
 
+# from: LibreOffice
 msgid "Orientation:"
 msgstr "Orijentacija:"
 
+# from: GTK 3
 msgid "Portrait"
 msgstr "Uspravno"
 
+# from: GTK 3
 msgid "Landscape"
 msgstr "Položeno"
 
@@ -127,6 +139,7 @@ msgstr "Obostrano, duža ivica"
 msgid "Both, short edge"
 msgstr "Obostrano, kraća ivica"
 
+# from: GTK 3
 msgid "Print"
 msgstr "Štampaj"
 
@@ -155,11 +168,13 @@ msgstr "O programu %s..."
 msgid "Console"
 msgstr "Konzola"
 
+# from: GTK 3
 msgid "File"
 msgstr "Datoteka"
 
+# from: GNOME libadwaita
 msgid "Exit"
-msgstr "Izlaz"
+msgstr "Napusti"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 msgid "Connected to the network"
@@ -171,6 +186,7 @@ msgstr "Nije povezano s mrežom"
 msgid "wired"
 msgstr "žičano"
 
+# from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
@@ -195,9 +211,11 @@ msgstr "AM"
 msgid "pm"
 msgstr "PM"
 
+# from: GNOME Shell
 msgid "Volume"
-msgstr "Jačina zvuka"
+msgstr "Jačina"
 
+# from: Firefox
 msgid "Mute"
 msgstr "Bez zvuka"
 

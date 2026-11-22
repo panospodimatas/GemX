@@ -6,14 +6,16 @@ msgstr ""
 "Language: cnr\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+# from: KDE KIO (sr@ijekavianlatin)
 msgid "Desktop"
-msgstr "Radna površina"
+msgstr "Površ"
 
 msgid "Console"
 msgstr "Konzola"
 
+# from: KDE KIO (sr@ijekavianlatin)
 msgid "Trash"
-msgstr "Korpa za otpatke"
+msgstr "Smeće"
 
 msgid " %d item"
 msgid_plural " %d items"
@@ -42,9 +44,11 @@ msgstr "Zamijeniti %s ovom verzijom?"
 msgid "Remove %s?"
 msgstr "Ukloniti %s?"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Cancel"
-msgstr "Otkaži"
+msgstr "Odustani"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Remove"
 msgstr "Ukloni"
 
@@ -105,27 +109,34 @@ msgstr "Svijetla"
 msgid "Dark"
 msgstr "Tamna"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "OK"
 msgstr "U redu"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Default"
-msgstr "Podrazumijevano"
+msgstr "podrazumijevani"
 
+# from: KDE Dolphin (sr@ijekavianlatin)
 msgid "Blue"
 msgstr "Plava"
 
 msgid "Teal"
 msgstr "Plavozelena"
 
+# from: KDE Dolphin (sr@ijekavianlatin)
 msgid "Green"
 msgstr "Zelena"
 
+# from: KDE Dolphin (sr@ijekavianlatin)
 msgid "Yellow"
 msgstr "Žuta"
 
+# from: KDE Dolphin (sr@ijekavianlatin)
 msgid "Orange"
 msgstr "Narandžasta"
 
+# from: KDE Dolphin (sr@ijekavianlatin)
 msgid "Red"
 msgstr "Crvena"
 
@@ -180,6 +191,7 @@ msgstr "Još nije dostupno: server zvuka dolazi u kasnijoj verziji."
 msgid "Not there yet: printing comes in a later version."
 msgstr "Još nije dostupno: štampanje dolazi u kasnijoj verziji."
 
+# from: KDE KIO (sr@ijekavianlatin)
 msgid "Network"
 msgstr "Mreža"
 
@@ -243,6 +255,7 @@ msgstr "Programi pokrenuti od sada koriste ova podešavanja."
 msgid "Keyboards"
 msgstr "Tastature"
 
+# from: KDE KIO (sr@ijekavianlatin)
 msgid "Add…"
 msgstr "Dodaj…"
 
@@ -255,32 +268,39 @@ msgstr "Ctrl+Shift: sljedeća tastatura."
 msgid "Try it:"
 msgstr "Isprobajte:"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Close"
 msgstr "Zatvori"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Settings"
-msgstr "Podešavanja"
+msgstr "Podešavanje"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "File"
-msgstr "Datoteka"
+msgstr "Fajl"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "View"
 msgstr "Prikaz"
 
+# from: KDE KIO (sr@ijekavianlatin)
 msgid "Options"
 msgstr "Opcije"
 
 msgid "Information…"
 msgstr "Informacije…"
 
+# from: KDE KIO (sr@ijekavianlatin)
 msgid "Open"
 msgstr "Otvori"
 
 msgid "Info/Rename…"
 msgstr "Info/Preimenuj…"
 
+# from: KDE KIO (sr@ijekavianlatin)
 msgid "New Folder…"
-msgstr "Novi folder…"
+msgstr "Nova fascikla…"
 
 msgid "Close window"
 msgstr "Zatvori prozor"
@@ -291,8 +311,9 @@ msgstr "Formatiraj…"
 msgid "To Output"
 msgstr "Na izlaz"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Quit"
-msgstr "Izlaz"
+msgstr "Napusti"
 
 msgid "Show contents"
 msgstr "Prikaži sadržaj"
@@ -306,17 +327,21 @@ msgstr "Prikaži kao ikone"
 msgid "Show as Text"
 msgstr "Prikaži kao tekst"
 
+# from: KDE KIO (sr@ijekavianlatin)
 msgid "Sort by Name"
-msgstr "Sortiraj po imenu"
+msgstr "po imenu"
 
+# from: KDE KIO (sr@ijekavianlatin)
 msgid "Sort by Date"
-msgstr "Sortiraj po datumu"
+msgstr "po datumu"
 
+# from: KDE KIO (sr@ijekavianlatin)
 msgid "Sort by Size"
-msgstr "Sortiraj po veličini"
+msgstr "po veličini"
 
+# from: KDE KIO (sr@ijekavianlatin)
 msgid "Sort by Type"
-msgstr "Sortiraj po tipu"
+msgstr "po tipu"
 
 msgid "Settings…"
 msgstr "Podešavanja…"
@@ -342,11 +367,13 @@ msgstr "[1][Prvo izaberite datoteku|ili folder.][ U redu ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Disk i korpa nemaju|ime koje se može promijeniti.][ U redu ]"
 
+# from: KDE KIO (sr@ijekavianlatin)
 msgid "Type:"
 msgstr "Tip:"
 
+# from: KDE KIO (sr@ijekavianlatin)
 msgid "Application"
-msgstr "Aplikacija"
+msgstr "Program"
 
 msgid "Folder"
 msgstr "Folder"
@@ -363,6 +390,7 @@ msgstr[0] "Sadrži %d stavku"
 msgstr[1] "Sadrži %d stavke"
 msgstr[2] "Sadrži %d stavki"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Size:"
 msgstr "Veličina:"
 
@@ -375,6 +403,7 @@ msgstr "Izmijenjeno:"
 msgid "Info/Rename"
 msgstr "Info/Preimenuj"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Name:"
 msgstr "Ime:"
 
@@ -384,8 +413,9 @@ msgstr "[1][To nije važeće ime|datoteke.][ U redu ]"
 msgid "[1][It could not be renamed.][ OK ]"
 msgstr "[1][Preimenovanje nije uspjelo.][ U redu ]"
 
+# from: KDE KIO (sr@ijekavianlatin)
 msgid "New Folder"
-msgstr "Novi folder"
+msgstr "nova‑fascikla"
 
 msgid "Name of the new folder:"
 msgstr "Ime novog foldera:"
@@ -399,6 +429,7 @@ msgstr "[1][Folder nije mogao biti|napravljen.][ U redu ]"
 msgid "Desktop info…"
 msgstr "Informacije o radnoj površini…"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Search…"
 msgstr "Traži…"
 
@@ -420,6 +451,7 @@ msgstr "Izaberi sve stavke"
 msgid "Set file mask…"
 msgstr "Podesi masku datoteka…"
 
+# from: KDE Dolphin (sr@ijekavianlatin)
 msgid "Delete…"
 msgstr "Obriši…"
 
@@ -489,8 +521,9 @@ msgstr "Potvrdi brisanje:"
 msgid "Confirm overwrites:"
 msgstr "Potvrdi prepisivanje:"
 
+# from: KDE KIO (sr@ijekavianlatin)
 msgid "Yes"
-msgstr "Da"
+msgstr "da"
 
 msgid "No"
 msgstr "Ne"
@@ -537,8 +570,9 @@ msgstr "Prozor"
 msgid "Auto"
 msgstr "Automatski"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Normal"
-msgstr "Normalno"
+msgstr "normalni"
 
 msgid "Boot status:"
 msgstr "Status pokretanja:"
@@ -573,8 +607,9 @@ msgstr "Disketa"
 msgid "Removable disk"
 msgstr "Prenosivi disk"
 
+# from: KDE Dolphin (sr@ijekavianlatin)
 msgid "Document"
-msgstr "Dokument"
+msgstr "dokument|/|$[svojstva naredbeno 'detalji:\ndokument' spiskovno 'dopunski detalji: dokument']"
 
 msgid "RAM disk"
 msgstr "RAM disk"
@@ -631,12 +666,15 @@ msgstr "Postavi kao podrazumijevani"
 msgid "Test page"
 msgstr "Probna stranica"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Find…"
-msgstr "Pronađi…"
+msgstr "Nađi…"
 
+# from: KDE KIO (sr@ijekavianlatin)
 msgid "Address:"
 msgstr "Adresa:"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Add"
 msgstr "Dodaj"
 
@@ -685,6 +723,7 @@ msgstr "Nakon ovih čeka još zadataka."
 msgid "Cancel job"
 msgstr "Otkaži zadatak"
 
+# from: KDE KIO (sr@ijekavianlatin)
 msgid "Retry"
 msgstr "Pokušaj ponovo"
 
@@ -716,8 +755,9 @@ msgstr "Izlaz: nema (ovdje nema priključka za slušalice)."
 msgid "Show"
 msgstr "Prikaži"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Edit"
-msgstr "Uredi"
+msgstr "Uređivanje"
 
 msgid "Run"
 msgstr "Pokreni"
@@ -725,6 +765,7 @@ msgstr "Pokreni"
 msgid "Previous"
 msgstr "Prethodno"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Next"
 msgstr "Sljedeće"
 
@@ -866,8 +907,9 @@ msgstr "Zapadna Evropa"
 msgid "Central Europe"
 msgstr "Centralna Evropa"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Arabic"
-msgstr "Arapski"
+msgstr "arapski"
 
 msgid "Text and file names: UTF-8"
 msgstr "Tekst i imena datoteka: UTF-8"
@@ -878,14 +920,16 @@ msgstr "Baltički"
 msgid "South Europe"
 msgstr "Južna Evropa"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Cyrillic"
-msgstr "Ćirilica"
+msgstr "ćirilički"
 
 msgid "Icelandic"
 msgstr "Islandski"
 
+# from: KDE Frameworks (sr@ijekavianlatin)
 msgid "Hebrew"
-msgstr "Hebrejski"
+msgstr "hebrejski"
 
 msgid "Ukrainian"
 msgstr "Ukrajinski"

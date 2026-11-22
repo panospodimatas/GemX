@@ -6,8 +6,9 @@ msgstr ""
 "Language: dsb\n"
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
 
+# from: Firefox
 msgid "Desktop"
-msgstr "Źěłowy pówjerch"
+msgstr "Desktop"
 
 msgid "Console"
 msgstr "Konsola"
@@ -43,12 +44,15 @@ msgstr "%s pśez toś tu wersiju wuměniś?"
 msgid "Remove %s?"
 msgstr "%s wótwónoźeś?"
 
+# from: LibreOffice
 msgid "Cancel"
 msgstr "Pśetergnuś"
 
+# from: LibreOffice
 msgid "Remove"
 msgstr "Wótwónoźeś"
 
+# from: LibreOffice
 msgid "Install"
 msgstr "Instalěrowaś"
 
@@ -92,75 +96,95 @@ msgstr "[1][Konsolowe wokno njedajo se|startowaś.][ OK ]"
 msgid "[1][No application opens|this document.][ OK ]"
 msgstr "[1][Žedno nałoženje toś ten|dokument njewócynja.][ OK ]"
 
+# from: LibreOffice
 msgid "Appearance"
-msgstr "Zwenkowny naglěd"
+msgstr "Wenkowny naglěd"
 
+# from: LibreOffice
 msgid "Theme"
 msgstr "Drastwa"
 
 msgid "Light or dark"
 msgstr "Swětły abo śamny"
 
+# from: LibreOffice
 msgid "Light"
-msgstr "Swětły"
+msgstr "Lažki"
 
+# from: LibreOffice
 msgid "Dark"
 msgstr "Śamny"
 
+# from: LibreOffice
 msgid "OK"
-msgstr "OK"
+msgstr "W pórěźe"
 
+# from: LibreOffice
 msgid "Default"
 msgstr "Standard"
 
+# from: LibreOffice
 msgid "Blue"
-msgstr "Módra"
+msgstr "Módry"
 
+# from: LibreOffice
 msgid "Teal"
-msgstr "Módrozelena"
+msgstr "Módrozeleny"
 
+# from: LibreOffice
 msgid "Green"
-msgstr "Zelena"
+msgstr "Zeleny"
 
+# from: LibreOffice
 msgid "Yellow"
-msgstr "Žołta"
+msgstr "Žołty"
 
+# from: LibreOffice
 msgid "Orange"
-msgstr "Oranžowa"
+msgstr "Oranžowy"
 
+# from: LibreOffice
 msgid "Red"
-msgstr "Cerwjena"
+msgstr "Cerwjeny"
 
+# from: LibreOffice
 msgid "Pink"
-msgstr "Rožowa"
+msgstr "Rožowy"
 
+# from: LibreOffice
 msgid "Purple"
-msgstr "Fijałkowa"
+msgstr "Purpurny"
 
 msgid "Slate"
 msgstr "Šiferowa"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Akcentowa barwa"
+msgstr "Akcent"
 
+# from: LibreOffice
 msgid "Greek"
 msgstr "Grichišćina"
 
+# from: LibreOffice
 msgid "Russian"
 msgstr "Rušćina"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: LibreOffice
 msgid "Turkish"
 msgstr "Turkojšćina"
 
+# from: LibreOffice
 msgid "Number:"
 msgstr "Licba:"
 
 msgid "Money:"
 msgstr "Pjenjeze:"
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Datum a cas:"
 
@@ -191,9 +215,11 @@ msgstr "Wobrazowka"
 msgid "Sound"
 msgstr "Zuk"
 
+# from: LibreOffice
 msgid "Locale"
-msgstr "Region a rěc"
+msgstr "Narodna šema"
 
+# from: LibreOffice
 msgid "Keyboard"
 msgstr "Tastatura"
 
@@ -233,6 +259,7 @@ msgstr "Zwenkowny naglěd…"
 msgid "Language and region"
 msgstr "Rěc a region"
 
+# from: LibreOffice
 msgid "Formats"
 msgstr "Formaty"
 
@@ -245,6 +272,7 @@ msgstr "Programy, kótarež se wót něnto startuju, je wužywaju."
 msgid "Keyboards"
 msgstr "Tastatury"
 
+# from: LibreOffice
 msgid "Add…"
 msgstr "Pśidaś…"
 
@@ -257,24 +285,30 @@ msgstr "Ctrl+Shift: pśiduca tastatura."
 msgid "Try it:"
 msgstr "Wopytajśo:"
 
+# from: LibreOffice
 msgid "Close"
 msgstr "Zacyniś"
 
+# from: LibreOffice
 msgid "Settings"
 msgstr "Nastajenja"
 
+# from: LibreOffice
 msgid "File"
 msgstr "Dataja"
 
+# from: LibreOffice
 msgid "View"
 msgstr "Naglěd"
 
+# from: LibreOffice
 msgid "Options"
-msgstr "Opcije"
+msgstr "Nastajenja"
 
 msgid "Information…"
 msgstr "Informacije…"
 
+# from: LibreOffice
 msgid "Open"
 msgstr "Wócyniś"
 
@@ -287,8 +321,9 @@ msgstr "Nowy zarědnik…"
 msgid "Close window"
 msgstr "Wokno zacyniś"
 
+# from: LibreOffice
 msgid "Format…"
-msgstr "Formatěrowaś…"
+msgstr "Format…"
 
 msgid "To Output"
 msgstr "K wudaśeju"
@@ -308,8 +343,9 @@ msgstr "Ako symbole pokazaś"
 msgid "Show as Text"
 msgstr "Ako tekst pokazaś"
 
+# from: Firefox
 msgid "Sort by Name"
-msgstr "Pó mjenju sortěrowaś"
+msgstr "Pó mjenje sortěrowaś"
 
 msgid "Sort by Date"
 msgstr "Pó datumje sortěrowaś"
@@ -320,6 +356,7 @@ msgstr "Pó wjelikosći sortěrowaś"
 msgid "Sort by Type"
 msgstr "Pó typje sortěrowaś"
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Nastajenja…"
 
@@ -344,12 +381,15 @@ msgstr "[1][Wubjeŕśo nejpjerwjej dataju|abo zarědnik.][ OK ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Běgadła a papjernik njamaju|mě, kótarež dajo se změniś.][ OK ]"
 
+# from: LibreOffice
 msgid "Type:"
 msgstr "Typ:"
 
+# from: LibreOffice
 msgid "Application"
 msgstr "Nałoženje"
 
+# from: LibreOffice
 msgid "Folder"
 msgstr "Zarědnik"
 
@@ -366,6 +406,7 @@ msgstr[1] "Wopśimujo %d elementa"
 msgstr[2] "Wopśimujo %d elementy"
 msgstr[3] "Wopśimujo %d elementow"
 
+# from: LibreOffice
 msgid "Size:"
 msgstr "Wjelikosć:"
 
@@ -378,6 +419,7 @@ msgstr "Změnjone:"
 msgid "Info/Rename"
 msgstr "Info/pśemjeniś"
 
+# from: LibreOffice
 msgid "Name:"
 msgstr "Mě:"
 
@@ -402,6 +444,7 @@ msgstr "[1][Zarědnik njedajo se|napóraś.][ OK ]"
 msgid "Desktop info…"
 msgstr "Info wó źěłowem pówjerchu…"
 
+# from: LibreOffice
 msgid "Search…"
 msgstr "Pytaś…"
 
@@ -423,8 +466,9 @@ msgstr "Wšykno wubraś"
 msgid "Set file mask…"
 msgstr "Datajowu masku nastajiś…"
 
+# from: LibreOffice
 msgid "Delete…"
-msgstr "Lašowaś…"
+msgstr "Wulašowaś…"
 
 msgid "Shut down"
 msgstr "Wušaltowaś"
@@ -492,9 +536,11 @@ msgstr "Lašowanje wobkšuśiś:"
 msgid "Confirm overwrites:"
 msgstr "Pśepisanje wobkšuśiś:"
 
+# from: LibreOffice
 msgid "Yes"
 msgstr "Jo"
 
+# from: LibreOffice
 msgid "No"
 msgstr "Ně"
 
@@ -530,20 +576,24 @@ msgstr[3] "[2][%d elementow do papjernika|położyś?][Pśetergnuś|Lašowaś]"
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][%.30s tam južo jo.|Wuměniś?][Pśeskócyś|Wuměniś]"
 
+# from: LibreOffice
 msgid "Printer"
 msgstr "Śišćak"
 
 msgid "Icon:"
 msgstr "Symbol:"
 
+# from: Firefox
 msgid "Window"
 msgstr "Wokno"
 
+# from: LibreOffice
 msgid "Auto"
 msgstr "Awtomatiski"
 
+# from: LibreOffice
 msgid "Normal"
-msgstr "Normalnje"
+msgstr "Normalny"
 
 msgid "Boot status:"
 msgstr "Startowy status:"
@@ -557,6 +607,7 @@ msgstr "Parameter:"
 msgid "Full path"
 msgstr "Połna sćažka"
 
+# from: LibreOffice
 msgid "File name"
 msgstr "Datajowe mě"
 
@@ -578,12 +629,14 @@ msgstr "Disketa"
 msgid "Removable disk"
 msgstr "Wuměnjajobny datowy nosak"
 
+# from: LibreOffice
 msgid "Document"
 msgstr "Dokument"
 
 msgid "RAM disk"
 msgstr "RAM-disk"
 
+# from: LibreOffice
 msgid "System"
 msgstr "System"
 
@@ -630,8 +683,9 @@ msgstr "Cakański rěd: %d nadawkow"
 msgid "The queue: empty"
 msgstr "Cakański rěd: prozny"
 
+# from: Firefox
 msgid "Make default"
-msgstr "Ako standard"
+msgstr "K standardoju cyniś"
 
 msgid "Test page"
 msgstr "Testowy bok"
@@ -639,9 +693,11 @@ msgstr "Testowy bok"
 msgid "Find…"
 msgstr "Pytaś…"
 
+# from: LibreOffice
 msgid "Address:"
 msgstr "Adresa:"
 
+# from: LibreOffice
 msgid "Add"
 msgstr "Pśidaś"
 
@@ -663,9 +719,11 @@ msgstr "Zapódajśo adresu: ipp://host/ipp/print, socket://host"
 msgid "Job"
 msgstr "Nadawk"
 
+# from: LibreOffice
 msgid "State"
-msgstr "Status"
+msgstr "Zwězkowy kraj"
 
+# from: LibreOffice
 msgid "Pages"
 msgstr "Boki"
 
@@ -690,8 +748,9 @@ msgstr "Za toś tymi cakaju dalšne nadawki."
 msgid "Cancel job"
 msgstr "Nadawk pśetergnuś"
 
+# from: LibreOffice
 msgid "Retry"
-msgstr "Znowego wopytaś"
+msgstr "Wóspjetowaś"
 
 msgid "Print queue"
 msgstr "Śišćaŕski cakański rěd"
@@ -699,6 +758,7 @@ msgstr "Śišćaŕski cakański rěd"
 msgid "channels"
 msgstr "kanale"
 
+# from: LibreOffice
 msgid "of"
 msgstr "z"
 
@@ -718,20 +778,25 @@ msgid "Output: none (no headphone jack here)."
 msgstr "Wudaśe: žedne (how pśizamk za słuchadła njejo)."
 
 # a script opened: shown, edited or run
+# from: LibreOffice
 msgid "Show"
 msgstr "Pokazaś"
 
+# from: LibreOffice
 msgid "Edit"
-msgstr "Wobźěłaś"
+msgstr "Wobbźěłaś"
 
+# from: LibreOffice
 msgid "Run"
 msgstr "Wuwjasć"
 
+# from: LibreOffice
 msgid "Previous"
 msgstr "Pjerwjejšny"
 
+# from: LibreOffice
 msgid "Next"
-msgstr "Pśiducy"
+msgstr "Dalej"
 
 msgid "Page %d of %d"
 msgstr "Bok %d z %d"
@@ -786,6 +851,7 @@ msgstr "[1][%.30s trjeba nowšy|GemX: %.10s.][ OK ]"
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX wer. π (%s),|rewizija %s||Źěłowy pówjerch GEM, 64-bitowy,|za Raspberry Pi 3][ OK |Źěkowanje]"
 
+# from: LibreOffice
 msgid "Credits"
 msgstr "Źěkowanje"
 
@@ -825,9 +891,11 @@ msgstr "Źěłowy pówjerch GEM, 64-bitowy, na NetBSD"
 msgid "Remote login (SSH)"
 msgstr "Zdalone pśizjawjenje (SSH)"
 
+# from: LibreOffice
 msgid "On"
 msgstr "Zašaltowany"
 
+# from: LibreOffice
 msgid "Off"
 msgstr "Wušaltowany"
 
@@ -841,12 +909,14 @@ msgstr "Licadła, za wšych: se administratorowe gesło pomina."
 msgid "to change the machine's time zone"
 msgstr "aby se casowe pasmo licadła změniło"
 
+# from: LibreOffice
 msgid "More…"
 msgstr "Wěcej…"
 
 msgid "Compress"
 msgstr "Komprimowaś"
 
+# from: Thunderbird
 msgid "Archive"
 msgstr "Archiw"
 
@@ -871,6 +941,7 @@ msgstr "Pódwjacorna Europa"
 msgid "Central Europe"
 msgstr "Srjejźna Europa"
 
+# from: LibreOffice
 msgid "Arabic"
 msgstr "Arabšćina"
 
@@ -883,18 +954,23 @@ msgstr "Baltiske"
 msgid "South Europe"
 msgstr "Pódpołdnjowa Europa"
 
+# from: LibreOffice
 msgid "Cyrillic"
 msgstr "Kyriliske"
 
+# from: LibreOffice
 msgid "Icelandic"
 msgstr "Islandšćina"
 
+# from: LibreOffice
 msgid "Hebrew"
 msgstr "Hebrejšćina"
 
+# from: LibreOffice
 msgid "Ukrainian"
 msgstr "Ukrainšćina"
 
+# from: LibreOffice
 msgid "Belarusian"
 msgstr "Běłorušćina"
 

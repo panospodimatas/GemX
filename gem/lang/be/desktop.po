@@ -6,12 +6,14 @@ msgstr ""
 "Language: be\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+# from: GTK 3
 msgid "Desktop"
 msgstr "Працоўны стол"
 
 msgid "Console"
 msgstr "Кансоль"
 
+# from: GTK 3
 msgid "Trash"
 msgstr "Сметніца"
 
@@ -39,15 +41,19 @@ msgstr "Усталяваць %s?"
 msgid "Replace %s with this version?"
 msgstr "Замяніць %s гэтай версіяй?"
 
+# from: GNOME Settings
 msgid "Remove %s?"
-msgstr "Выдаліць %s?"
+msgstr "Выдаліць «%s»?"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Скасаваць"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Выдаліць"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "Усталяваць"
 
@@ -90,75 +96,96 @@ msgstr "[1][Не ўдалося адкрыць акно|кансолі.][ OK ]"
 msgid "[1][No application opens|this document.][ OK ]"
 msgstr "[1][Няма дадатку, які|адкрывае гэты дакумент.][ OK ]"
 
+# from: GNOME Settings
 msgid "Appearance"
-msgstr "Афармленне"
+msgstr "Выгляд"
 
+# from: GTK 3
 msgid "Theme"
 msgstr "Тэма"
 
 msgid "Light or dark"
 msgstr "Светлая ці цёмная"
 
+# from: LibreOffice
 msgid "Light"
-msgstr "Светлая"
+msgstr "Светлы"
 
+# from: GNOME Settings
 msgid "Dark"
-msgstr "Цёмная"
+msgstr "Цёмны"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Добра"
 
+# from: GTK 3
 msgid "Default"
-msgstr "Прадвызначаны"
+msgstr "Прадвызначаная"
 
+# from: GTK 3
 msgid "Blue"
 msgstr "Сіні"
 
+# from: GNOME Settings
 msgid "Teal"
-msgstr "Бірузовы"
+msgstr "Сіне-зялёны"
 
+# from: GTK 3
 msgid "Green"
 msgstr "Зялёны"
 
+# from: GTK 3
 msgid "Yellow"
 msgstr "Жоўты"
 
+# from: GTK 3
 msgid "Orange"
 msgstr "Аранжавы"
 
+# from: GTK 3
 msgid "Red"
 msgstr "Чырвоны"
 
+# from: GNOME Settings
 msgid "Pink"
 msgstr "Ружовы"
 
+# from: GTK 3
 msgid "Purple"
 msgstr "Фіялетавы"
 
+# from: GNOME Settings
 msgid "Slate"
-msgstr "Сланцавы"
+msgstr "Сіне-шэры"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Колер акцэнту"
+msgstr "Націск"
 
+# from: GTK 3
 msgid "Greek"
-msgstr "Грэчаская"
+msgstr "Грэчаскае"
 
+# from: LibreOffice
 msgid "Russian"
 msgstr "Руская"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: Geany
 msgid "Turkish"
 msgstr "Турэцкая"
 
+# from: LibreOffice
 msgid "Number:"
-msgstr "Лік:"
+msgstr "Колькасць:"
 
 msgid "Money:"
 msgstr "Грошы:"
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Дата і час:"
 
@@ -180,33 +207,42 @@ msgstr "Пакуль няма: гукавы сервер з'явіцца ў на
 msgid "Not there yet: printing comes in a later version."
 msgstr "Пакуль няма: друк з'явіцца ў наступнай версіі."
 
+# from: GTK 3
 msgid "Network"
 msgstr "Сетка"
 
+# from: GNOME Settings
 msgid "Screen"
 msgstr "Экран"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Гук"
 
+# from: LibreOffice
 msgid "Locale"
-msgstr "Рэгіён і мова"
+msgstr "Лакаль"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Клавіятура"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Прынтары"
 
+# from: Thunderbird
 msgid "Connection"
 msgstr "Злучэнне"
 
 msgid "The machine's name"
 msgstr "Назва камп'ютара"
 
+# from: GNOME Settings
 msgid "Set"
-msgstr "Усталяваць"
+msgstr "Задаць"
 
+# from: GTK 3
 msgid "Now"
 msgstr "Зараз"
 
@@ -231,6 +267,7 @@ msgstr "Афармленне…"
 msgid "Language and region"
 msgstr "Мова і рэгіён"
 
+# from: GNOME Settings
 msgid "Formats"
 msgstr "Фарматы"
 
@@ -243,6 +280,7 @@ msgstr "Праграмы, запушчаныя з гэтага моманту, �
 msgid "Keyboards"
 msgstr "Клавіятуры"
 
+# from: KDE KIO
 msgid "Add…"
 msgstr "Дадаць…"
 
@@ -255,42 +293,52 @@ msgstr "Ctrl+Shift: наступная клавіятура."
 msgid "Try it:"
 msgstr "Паспрабуйце:"
 
+# from: GTK 3
 msgid "Close"
 msgstr "Закрыць"
 
+# from: Geany
 msgid "Settings"
-msgstr "Налады"
+msgstr "Наладкі"
 
+# from: GTK 3
 msgid "File"
 msgstr "Файл"
 
+# from: Geany
 msgid "View"
 msgstr "Выгляд"
 
+# from: Geany
 msgid "Options"
-msgstr "Параметры"
+msgstr "Налады"
 
 msgid "Information…"
 msgstr "Звесткі…"
 
+# from: GTK 3
 msgid "Open"
 msgstr "Адкрыць"
 
 msgid "Info/Rename…"
 msgstr "Звесткі/Перайменаваць…"
 
+# from: KDE KIO
 msgid "New Folder…"
-msgstr "Новая папка…"
+msgstr "Новы каталог…"
 
+# from: Xfce libxfce4ui
 msgid "Close window"
 msgstr "Закрыць акно"
 
+# from: LibreOffice
 msgid "Format…"
-msgstr "Фарматаваць…"
+msgstr "Фармат…"
 
 msgid "To Output"
 msgstr "Да вываду"
 
+# from: GTK 3
 msgid "Quit"
 msgstr "Выйсці"
 
@@ -306,18 +354,23 @@ msgstr "Паказаць значкамі"
 msgid "Show as Text"
 msgstr "Паказаць тэкстам"
 
+# from: Geany
 msgid "Sort by Name"
-msgstr "Сартаваць па назве"
+msgstr "Сартаваць па імені"
 
+# from: KDE KIO
 msgid "Sort by Date"
 msgstr "Сартаваць па даце"
 
+# from: KDE KIO
 msgid "Sort by Size"
 msgstr "Сартаваць па памеры"
 
+# from: KDE KIO
 msgid "Sort by Type"
-msgstr "Сартаваць па тыпе"
+msgstr "Сартаваць па тыпу"
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Налады…"
 
@@ -342,15 +395,19 @@ msgstr "[1][Спачатку выберыце файл|або папку.][ OK ]
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Дыск і сметніца не маюць|назвы, якую можна змяніць.][ OK ]"
 
+# from: GTK 3
 msgid "Type:"
 msgstr "Тып:"
 
+# from: GTK 3
 msgid "Application"
-msgstr "Дадатак"
+msgstr "Праграма"
 
+# from: Xfce exo
 msgid "Folder"
-msgstr "Папка"
+msgstr "Каталог"
 
+# from: GTK 3
 msgid "Program"
 msgstr "Праграма"
 
@@ -363,18 +420,22 @@ msgstr[0] "Змяшчае %d элемент"
 msgstr[1] "Змяшчае %d элементы"
 msgstr[2] "Змяшчае %d элементаў"
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Памер:"
 
+# from: GNOME Settings
 msgid "bytes"
 msgstr "байтаў"
 
+# from: Geany
 msgid "Changed:"
-msgstr "Зменена:"
+msgstr "Зменены:"
 
 msgid "Info/Rename"
 msgstr "Звесткі/Перайменаваць"
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Назва:"
 
@@ -384,8 +445,9 @@ msgstr "[1][Недапушчальная назва файла.][ OK ]"
 msgid "[1][It could not be renamed.][ OK ]"
 msgstr "[1][Не ўдалося перайменаваць.][ OK ]"
 
+# from: KDE KIO
 msgid "New Folder"
-msgstr "Новая папка"
+msgstr "Новы каталог"
 
 msgid "Name of the new folder:"
 msgstr "Назва новай папкі:"
@@ -399,6 +461,7 @@ msgstr "[1][Не ўдалося стварыць папку.][ OK ]"
 msgid "Desktop info…"
 msgstr "Пра працоўны стол…"
 
+# from: KDE Frameworks
 msgid "Search…"
 msgstr "Пошук…"
 
@@ -411,8 +474,9 @@ msgstr "Закрыць папку"
 msgid "Close top window"
 msgstr "Закрыць верхняе акно"
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
-msgstr "Пераключыць вокны"
+msgstr "Цыклічнае пераключэнне акон"
 
 msgid "Select all items"
 msgstr "Выбраць усё"
@@ -420,6 +484,7 @@ msgstr "Выбраць усё"
 msgid "Set file mask…"
 msgstr "Маска файлаў…"
 
+# from: KDE Dolphin
 msgid "Delete…"
 msgstr "Выдаліць…"
 
@@ -438,11 +503,13 @@ msgstr "Па назве"
 msgid "Sort by type"
 msgstr "Па тыпе"
 
+# from: Thunderbird
 msgid "Sort by size"
-msgstr "Па памеры"
+msgstr "Сартаваць па памеры"
 
+# from: Thunderbird
 msgid "Sort by date"
-msgstr "Па даце"
+msgstr "Сартаваць па датах"
 
 msgid "No sort"
 msgstr "Без сартавання"
@@ -489,9 +556,11 @@ msgstr "Пацвярджаць выдаленне:"
 msgid "Confirm overwrites:"
 msgstr "Пацвярджаць перазапіс:"
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Так"
 
+# from: GTK 3
 msgid "No"
 msgstr "Не"
 
@@ -525,18 +594,23 @@ msgstr[2] "[2][Перамясціць %d элементаў|у сметніцу?
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][%.30s ужо існуе.|Замяніць?][Прапусціць|Замяніць]"
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Прынтар"
 
+# from: Xfce Thunar
 msgid "Icon:"
 msgstr "Значок:"
 
+# from: GNOME Shell
 msgid "Window"
 msgstr "Акно"
 
+# from: LibreOffice
 msgid "Auto"
 msgstr "Аўта"
 
+# from: KDE Frameworks
 msgid "Normal"
 msgstr "Звычайны"
 
@@ -552,6 +626,7 @@ msgstr "Параметр:"
 msgid "Full path"
 msgstr "Поўны шлях"
 
+# from: LibreOffice
 msgid "File name"
 msgstr "Назва файла"
 
@@ -573,15 +648,18 @@ msgstr "Дыскета"
 msgid "Removable disk"
 msgstr "Здымны дыск"
 
+# from: GTK 3
 msgid "Document"
 msgstr "Дакумент"
 
 msgid "RAM disk"
 msgstr "RAM-дыск"
 
+# from: GTK 3
 msgid "System"
-msgstr "Сістэма"
+msgstr "Сістэмны"
 
+# from: GTK 3
 msgid "CD-ROM"
 msgstr "CD-ROM"
 
@@ -625,18 +703,23 @@ msgstr "Чарга: заданняў %d"
 msgid "The queue: empty"
 msgstr "Чарга: пустая"
 
+# from: Firefox
 msgid "Make default"
 msgstr "Зрабіць прадвызначаным"
 
+# from: GNOME Settings
 msgid "Test page"
-msgstr "Тэставая старонка"
+msgstr "Пробная старонка"
 
+# from: Geany
 msgid "Find…"
-msgstr "Знайсці…"
+msgstr "Шукаць"
 
+# from: KDE KIO
 msgid "Address:"
-msgstr "Адрас:"
+msgstr "Адрасы:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Дадаць"
 
@@ -655,12 +738,15 @@ msgstr "Ніводны прынтар у сетцы не адказаў."
 msgid "Type an address: ipp://host/ipp/print, socket://host"
 msgstr "Увядзіце адрас: ipp://host/ipp/print, socket://host"
 
+# from: GTK 3
 msgid "Job"
-msgstr "Заданне"
+msgstr "Задача"
 
+# from: GTK 3
 msgid "State"
 msgstr "Стан"
 
+# from: GTK 3
 msgid "Pages"
 msgstr "Старонкі"
 
@@ -685,6 +771,7 @@ msgstr "Пасля іх чакаюць іншыя заданні."
 msgid "Cancel job"
 msgstr "Скасаваць заданне"
 
+# from: KDE KIO
 msgid "Retry"
 msgstr "Паўтарыць"
 
@@ -694,6 +781,7 @@ msgstr "Чарга друку"
 msgid "channels"
 msgstr "каналаў"
 
+# from: LibreOffice
 msgid "of"
 msgstr "з"
 
@@ -713,21 +801,27 @@ msgid "Output: none (no headphone jack here)."
 msgstr "Выхад: няма (тут няма гнязда навушнікаў)."
 
 # a script opened: shown, edited or run
+# from: Xfce xfwm4
 msgid "Show"
 msgstr "Паказаць"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "Рэдагаваць"
 
+# from: Geany
 msgid "Run"
-msgstr "Выканаць"
+msgstr "Запусціць"
 
+# from: GTK 3
 msgid "Previous"
-msgstr "Назад"
+msgstr "Папярэдні"
 
+# from: GTK 3
 msgid "Next"
-msgstr "Далей"
+msgstr "Да наступнага"
 
+# from: Geany
 msgid "Page %d of %d"
 msgstr "Старонка %d з %d"
 
@@ -781,6 +875,7 @@ msgstr "[1][%.30s патрабуе навейшай|GemX: %.10s.][ OK ]"
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX вер. π (%s),|рэдакцыя %s||Працоўны стол GEM, 64 біты,|для Raspberry Pi 3][ OK |Падзякі]"
 
+# from: GTK 3
 msgid "Credits"
 msgstr "Падзякі"
 
@@ -820,11 +915,13 @@ msgstr "Працоўны стол GEM, 64-бітны, на NetBSD"
 msgid "Remote login (SSH)"
 msgstr "Аддалены ўваход (SSH)"
 
+# from: GNOME Settings
 msgid "On"
-msgstr "Укл."
+msgstr "Уключана"
 
+# from: GNOME Settings
 msgid "Off"
-msgstr "Выкл."
+msgstr "Выключана"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
@@ -836,12 +933,14 @@ msgstr "Для ўсяго камп'ютара і ўсіх: патрэбны па
 msgid "to change the machine's time zone"
 msgstr "каб змяніць часавы пояс камп'ютара"
 
+# from: GNOME Settings
 msgid "More…"
-msgstr "Больш…"
+msgstr "Яшчэ…"
 
 msgid "Compress"
 msgstr "Сціснуць"
 
+# from: GTK 3
 msgid "Archive"
 msgstr "Архіў"
 
@@ -866,30 +965,37 @@ msgstr "Заходняя Еўропа"
 msgid "Central Europe"
 msgstr "Цэнтральная Еўропа"
 
+# from: GTK 3
 msgid "Arabic"
-msgstr "Арабская"
+msgstr "Арабскае"
 
 msgid "Text and file names: UTF-8"
 msgstr "Тэксты і назвы файлаў: UTF-8"
 
+# from: Geany
 msgid "Baltic"
-msgstr "Балтыйская"
+msgstr "Прыбалтыйская"
 
 msgid "South Europe"
 msgstr "Паўднёвая Еўропа"
 
+# from: GTK 3
 msgid "Cyrillic"
 msgstr "Кірыліца"
 
+# from: LibreOffice
 msgid "Icelandic"
-msgstr "Ісландская"
+msgstr "Icelandic"
 
+# from: GTK 3
 msgid "Hebrew"
 msgstr "Іўрыт"
 
+# from: LibreOffice
 msgid "Ukrainian"
-msgstr "Украінская"
+msgstr "Ukrainian"
 
+# from: LibreOffice
 msgid "Belarusian"
 msgstr "Беларуская"
 

@@ -42,11 +42,13 @@ msgstr "W GEMDOS je so zmylk|stał."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(GEMDOS-zmylk %d)][Přetorhnyć]"
 
+# from: KDE Dolphin
 msgid "Cancel"
 msgstr "Přetorhnyć"
 
+# from: LibreOffice
 msgid "OK"
-msgstr "OK"
+msgstr "W porjadku"
 
 msgid "Directory:"
 msgstr "Zapis:"
@@ -57,12 +59,14 @@ msgstr "Wuběr:"
 msgid "Select a file"
 msgstr "Dataju wubrać"
 
+# from: LibreOffice
 msgid "Font"
 msgstr "Pismo"
 
 msgid "Set"
 msgstr "Nastajić"
 
+# from: LibreOffice
 msgid "Fonts"
 msgstr "Pisma"
 
@@ -70,18 +74,23 @@ msgstr "Pisma"
 msgid "Printer:"
 msgstr "Ćišćak:"
 
+# from: LibreOffice
 msgid "File:"
 msgstr "Dataja:"
 
+# from: Firefox
 msgid "Choose..."
 msgstr "Wubrać..."
 
+# from: LibreOffice
 msgid "Pages:"
 msgstr "Strony:"
 
+# from: LibreOffice
 msgid "All"
 msgstr "Wšě"
 
+# from: Thunderbird
 msgid "From"
 msgstr "Wot"
 
@@ -94,12 +103,15 @@ msgstr "Kopije:"
 msgid "Paper:"
 msgstr "Papjera:"
 
+# from: LibreOffice
 msgid "Orientation:"
 msgstr "Wusměrjenje:"
 
+# from: LibreOffice
 msgid "Portrait"
 msgstr "Wysoki format"
 
+# from: LibreOffice
 msgid "Landscape"
 msgstr "Prěčny format"
 
@@ -127,6 +139,7 @@ msgstr "Dwustronski, dołha hrana"
 msgid "Both, short edge"
 msgstr "Dwustronski, krótka hrana"
 
+# from: LibreOffice
 msgid "Print"
 msgstr "Ćišćeć"
 
@@ -155,6 +168,7 @@ msgstr "Wo %s..."
 msgid "Console"
 msgstr "Konsola"
 
+# from: KDE Frameworks
 msgid "File"
 msgstr "Dataja"
 
@@ -199,8 +213,9 @@ msgstr "pop."
 msgid "Volume"
 msgstr "Hłosnosć"
 
+# from: LibreOffice
 msgid "Mute"
-msgstr "Bjez zwuka"
+msgstr "Němy"
 
 msgid "No sound device"
 msgstr "Žadyn awdiograt"

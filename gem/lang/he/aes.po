@@ -42,27 +42,34 @@ msgstr "אירעה שגיאה|ב-GEMDOS."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(שגיאת GEMDOS %d)][ביטול]"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "ביטול"
 
+# from: GTK 3
 msgid "OK"
 msgstr "אישור"
 
+# from: Geany
 msgid "Directory:"
-msgstr "ספרייה:"
+msgstr "תיקייה:"
 
 msgid "Selection:"
 msgstr "בחירה:"
 
+# from: Gnumeric
 msgid "Select a file"
-msgstr "בחירת קובץ"
+msgstr "בחר קובץ"
 
+# from: GTK 3
 msgid "Font"
 msgstr "גופן"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "הגדרה"
 
+# from: Xfce Settings
 msgid "Fonts"
 msgstr "גופנים"
 
@@ -70,36 +77,45 @@ msgstr "גופנים"
 msgid "Printer:"
 msgstr "מדפסת:"
 
+# from: Gnumeric
 msgid "File:"
 msgstr "קובץ:"
 
+# from: KDE Dolphin
 msgid "Choose..."
 msgstr "בחירה..."
 
+# from: GTK 3
 msgid "Pages:"
-msgstr "עמודים:"
+msgstr "דפים:"
 
+# from: Gnumeric
 msgid "All"
 msgstr "הכול"
 
+# from: Gnumeric
 msgid "From"
-msgstr "מעמוד"
+msgstr "מ"
 
 msgid "to"
 msgstr "עד"
 
+# from: GTK 3
 msgid "Copies:"
 msgstr "עותקים:"
 
 msgid "Paper:"
 msgstr "נייר:"
 
+# from: GTK 3
 msgid "Orientation:"
-msgstr "כיוון:"
+msgstr "כיווניות:"
 
+# from: GTK 3
 msgid "Portrait"
 msgstr "לאורך"
 
+# from: GTK 3
 msgid "Landscape"
 msgstr "לרוחב"
 
@@ -109,8 +125,9 @@ msgstr "צבע:"
 msgid "Colour"
 msgstr "צבע"
 
+# from: KDE Dolphin
 msgid "Grey"
-msgstr "גווני אפור"
+msgstr "אפור"
 
 msgid "Quality:"
 msgstr "איכות:"
@@ -127,6 +144,7 @@ msgstr "דו-צדדי, קצה ארוך"
 msgid "Both, short edge"
 msgstr "דו-צדדי, קצה קצר"
 
+# from: GTK 3
 msgid "Print"
 msgstr "הדפסה"
 
@@ -142,9 +160,11 @@ msgstr "אין מדפסת"
 msgid "Print to a PDF file"
 msgstr "הדפסה לקובץ PDF"
 
+# from: GTK 3
 msgid "Calculator"
 msgstr "מחשבון"
 
+# from: GTK 3
 msgid " Calculator "
 msgstr " מחשבון "
 
@@ -155,9 +175,11 @@ msgstr "אודות %s..."
 msgid "Console"
 msgstr "מסוף"
 
+# from: GTK 3
 msgid "File"
 msgstr "קובץ"
 
+# from: GNOME libadwaita
 msgid "Exit"
 msgstr "יציאה"
 
@@ -172,8 +194,9 @@ msgstr "לא מחובר לרשת"
 msgid "wired"
 msgstr "קווי"
 
+# from: GNOME Settings
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr "רשת אלחוטית"
 
 msgid "not connected"
 msgstr "לא מחובר"
@@ -196,9 +219,11 @@ msgstr "לפנה״צ"
 msgid "pm"
 msgstr "אחה״צ"
 
+# from: GTK 3
 msgid "Volume"
 msgstr "עוצמת שמע"
 
+# from: GNOME Settings
 msgid "Mute"
 msgstr "השתקה"
 

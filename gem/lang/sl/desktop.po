@@ -6,14 +6,16 @@ msgstr ""
 "Language: sl\n"
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
 
+# from: GTK 3
 msgid "Desktop"
 msgstr "Namizje"
 
 msgid "Console"
 msgstr "Konzola"
 
+# from: GTK 3
 msgid "Trash"
-msgstr "Koš"
+msgstr "Smeti"
 
 msgid " %d item"
 msgid_plural " %d items"
@@ -40,15 +42,19 @@ msgstr "Želite namestiti %s?"
 msgid "Replace %s with this version?"
 msgstr "Želite %s zamenjati s to različico?"
 
+# from: GNOME Settings
 msgid "Remove %s?"
-msgstr "Želite odstraniti %s?"
+msgstr "Ali želite odstraniti %s?"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Prekliči"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Odstrani"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "Namesti"
 
@@ -92,75 +98,96 @@ msgstr "[1][Okna konzole ni bilo mogoče|zagnati.][ OK ]"
 msgid "[1][No application opens|this document.][ OK ]"
 msgstr "[1][Tega dokumenta ne odpre|nobena aplikacija.][ OK ]"
 
+# from: GNOME Settings
 msgid "Appearance"
 msgstr "Videz"
 
+# from: GTK 3
 msgid "Theme"
 msgstr "Tema"
 
 msgid "Light or dark"
 msgstr "Svetla ali temna"
 
+# from: Gnumeric
 msgid "Light"
-msgstr "Svetla"
+msgstr "Tanko"
 
+# from: GNOME Settings
 msgid "Dark"
-msgstr "Temna"
+msgstr "Temno"
 
+# from: GTK 3
 msgid "OK"
 msgstr "V redu"
 
+# from: GTK 3
 msgid "Default"
 msgstr "Privzeto"
 
+# from: GTK 3
 msgid "Blue"
-msgstr "Modra"
+msgstr "modra"
 
+# from: GNOME Settings
 msgid "Teal"
-msgstr "Modrozelena"
+msgstr "Zelenomodra"
 
+# from: GTK 3
 msgid "Green"
-msgstr "Zelena"
+msgstr "zelena"
 
+# from: GTK 3
 msgid "Yellow"
-msgstr "Rumena"
+msgstr "rumena"
 
+# from: GTK 3
 msgid "Orange"
-msgstr "Oranžna"
+msgstr "oranžna"
 
+# from: GTK 3
 msgid "Red"
-msgstr "Rdeča"
+msgstr "rdeča"
 
+# from: GNOME Settings
 msgid "Pink"
 msgstr "Rožnata"
 
+# from: GTK 3
 msgid "Purple"
-msgstr "Vijolična"
+msgstr "škrlatna"
 
+# from: GNOME Settings
 msgid "Slate"
-msgstr "Skrilasta"
+msgstr "Skrilasto modra"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Barva poudarka"
+msgstr "Naglas"
 
+# from: GTK 3
 msgid "Greek"
-msgstr "Grščina"
+msgstr "grški"
 
+# from: LibreOffice
 msgid "Russian"
-msgstr "Ruščina"
+msgstr "ruski"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: Geany
 msgid "Turkish"
-msgstr "Turščina"
+msgstr "Turško"
 
+# from: LibreOffice
 msgid "Number:"
 msgstr "Število:"
 
 msgid "Money:"
 msgstr "Denar:"
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Datum in čas:"
 
@@ -182,21 +209,27 @@ msgstr "Še ni na voljo: zvočni strežnik pride v poznejši različici."
 msgid "Not there yet: printing comes in a later version."
 msgstr "Še ni na voljo: tiskanje pride v poznejši različici."
 
+# from: GTK 3
 msgid "Network"
 msgstr "Omrežje"
 
+# from: Gnumeric
 msgid "Screen"
 msgstr "Zaslon"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Zvok"
 
+# from: Gnumeric
 msgid "Locale"
-msgstr "Regija in jezik"
+msgstr "Jezikovne nastavitve"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Tipkovnica"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Tiskalniki"
 
@@ -206,9 +239,11 @@ msgstr "Povezava"
 msgid "The machine's name"
 msgstr "Ime računalnika"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Nastavi"
 
+# from: GTK 3
 msgid "Now"
 msgstr "Zdaj"
 
@@ -233,8 +268,9 @@ msgstr "Videz…"
 msgid "Language and region"
 msgstr "Jezik in regija"
 
+# from: Gnumeric
 msgid "Formats"
-msgstr "Oblike zapisa"
+msgstr "Oblikovanje"
 
 msgid "The Atari ST programs' character set"
 msgstr "Nabor znakov programov za Atari ST"
@@ -245,8 +281,9 @@ msgstr "Programi, zagnani od zdaj naprej, jih uporabljajo."
 msgid "Keyboards"
 msgstr "Tipkovnice"
 
+# from: Gnumeric
 msgid "Add…"
-msgstr "Dodaj…"
+msgstr "Dodaj …"
 
 msgid "The one chosen is in force, for every program."
 msgstr "Izbrana velja takoj, za vse programe."
@@ -257,42 +294,52 @@ msgstr "Ctrl+Shift: naslednja tipkovnica."
 msgid "Try it:"
 msgstr "Preizkusite:"
 
+# from: GTK 3
 msgid "Close"
 msgstr "Zapri"
 
+# from: Geany
 msgid "Settings"
 msgstr "Nastavitve"
 
+# from: GTK 3
 msgid "File"
 msgstr "Datoteka"
 
+# from: Geany
 msgid "View"
 msgstr "Pogled"
 
+# from: Geany
 msgid "Options"
 msgstr "Možnosti"
 
 msgid "Information…"
 msgstr "Informacije…"
 
+# from: GTK 3
 msgid "Open"
 msgstr "Odpri"
 
 msgid "Info/Rename…"
 msgstr "Info/preimenuj…"
 
+# from: KDE KIO
 msgid "New Folder…"
 msgstr "Nova mapa…"
 
+# from: Xfce libxfce4ui
 msgid "Close window"
 msgstr "Zapri okno"
 
+# from: Gnumeric
 msgid "Format…"
-msgstr "Formatiraj…"
+msgstr "Oblika …"
 
 msgid "To Output"
 msgstr "Pojdi na izhod"
 
+# from: GTK 3
 msgid "Quit"
 msgstr "Končaj"
 
@@ -308,20 +355,25 @@ msgstr "Pokaži kot ikone"
 msgid "Show as Text"
 msgstr "Pokaži kot besedilo"
 
+# from: Geany
 msgid "Sort by Name"
-msgstr "Razvrsti po imenu"
+msgstr "Uredi po imenu"
 
+# from: KDE KIO
 msgid "Sort by Date"
-msgstr "Razvrsti po datumu"
+msgstr "Uredi po datumu"
 
+# from: KDE KIO
 msgid "Sort by Size"
-msgstr "Razvrsti po velikosti"
+msgstr "Uredi po velikosti"
 
+# from: KDE KIO
 msgid "Sort by Type"
-msgstr "Razvrsti po vrsti"
+msgstr "Uredi po vrsti"
 
+# from: Firefox
 msgid "Settings…"
-msgstr "Nastavitve…"
+msgstr "Nastavitve …"
 
 msgid "Print queue…"
 msgstr "Čakalna vrsta tiskanja…"
@@ -344,15 +396,19 @@ msgstr "[1][Najprej izberite datoteko|ali mapo.][ OK ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Pogon in koš nimata|imena, ki bi ga lahko|spremenili.][ OK ]"
 
+# from: GTK 3
 msgid "Type:"
 msgstr "Vrsta:"
 
+# from: GTK 3
 msgid "Application"
-msgstr "Aplikacija"
+msgstr "Program"
 
+# from: Xfce exo
 msgid "Folder"
 msgstr "Mapa"
 
+# from: GTK 3
 msgid "Program"
 msgstr "Program"
 
@@ -366,18 +422,22 @@ msgstr[1] "Vsebuje %d predmeta"
 msgstr[2] "Vsebuje %d predmete"
 msgstr[3] "Vsebuje %d predmetov"
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Velikost:"
 
+# from: GNOME Settings
 msgid "bytes"
 msgstr "bajtov"
 
+# from: Geany
 msgid "Changed:"
 msgstr "Spremenjeno:"
 
 msgid "Info/Rename"
 msgstr "Info/preimenuj"
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Ime:"
 
@@ -387,6 +447,7 @@ msgstr "[1][Datoteka ne more imeti|takega imena.][ OK ]"
 msgid "[1][It could not be renamed.][ OK ]"
 msgstr "[1][Preimenovanje ni uspelo.][ OK ]"
 
+# from: KDE KIO
 msgid "New Folder"
 msgstr "Nova mapa"
 
@@ -402,8 +463,9 @@ msgstr "[1][Mape ni bilo mogoče|ustvariti.][ OK ]"
 msgid "Desktop info…"
 msgstr "O namizju…"
 
+# from: Gnumeric
 msgid "Search…"
-msgstr "Iskanje…"
+msgstr "Poišči …"
 
 msgid "New folder…"
 msgstr "Nova mapa…"
@@ -414,8 +476,9 @@ msgstr "Zapri mapo"
 msgid "Close top window"
 msgstr "Zapri zgornje okno"
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
-msgstr "Preklopi okna"
+msgstr "Kroženje oken"
 
 msgid "Select all items"
 msgstr "Izberi vse"
@@ -423,8 +486,9 @@ msgstr "Izberi vse"
 msgid "Set file mask…"
 msgstr "Nastavi masko datotek…"
 
+# from: KDE Dolphin
 msgid "Delete…"
-msgstr "Izbriši…"
+msgstr "Izbriši …"
 
 msgid "Shut down"
 msgstr "Izklopi"
@@ -492,9 +556,11 @@ msgstr "Potrdi brisanje:"
 msgid "Confirm overwrites:"
 msgstr "Potrdi prepisovanje:"
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Da"
 
+# from: GTK 3
 msgid "No"
 msgstr "Ne"
 
@@ -530,20 +596,25 @@ msgstr[3] "[2][Želite %d predmetov premakniti|v koš?][Prekliči|Izbriši]"
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][%.30s že obstaja.|Ga želite zamenjati?][Preskoči|Zamenjaj]"
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Tiskalnik"
 
+# from: Xfce Thunar
 msgid "Icon:"
 msgstr "Ikona:"
 
+# from: GNOME Shell
 msgid "Window"
 msgstr "Okno"
 
+# from: Gnumeric
 msgid "Auto"
 msgstr "Samodejno"
 
+# from: Gnumeric
 msgid "Normal"
-msgstr "Običajno"
+msgstr "Običajno-"
 
 msgid "Boot status:"
 msgstr "Stanje ob zagonu:"
@@ -557,6 +628,7 @@ msgstr "Parameter:"
 msgid "Full path"
 msgstr "Polna pot"
 
+# from: LibreOffice
 msgid "File name"
 msgstr "Ime datoteke"
 
@@ -578,15 +650,18 @@ msgstr "Disketa"
 msgid "Removable disk"
 msgstr "Izmenljivi disk"
 
+# from: GTK 3
 msgid "Document"
 msgstr "Dokument"
 
 msgid "RAM disk"
 msgstr "RAM-disk"
 
+# from: GTK 3
 msgid "System"
 msgstr "Sistem"
 
+# from: GTK 3
 msgid "CD-ROM"
 msgstr "CD-ROM"
 
@@ -630,18 +705,23 @@ msgstr "Čakalna vrsta: %d poslov"
 msgid "The queue: empty"
 msgstr "Čakalna vrsta: prazna"
 
+# from: Firefox
 msgid "Make default"
-msgstr "Nastavi kot privzeto"
+msgstr "Nastavi za privzeto"
 
+# from: GNOME Settings
 msgid "Test page"
 msgstr "Preizkusna stran"
 
+# from: Geany
 msgid "Find…"
-msgstr "Poišči…"
+msgstr "Najdi…"
 
+# from: KDE KIO
 msgid "Address:"
 msgstr "Naslov:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Dodaj"
 
@@ -660,12 +740,15 @@ msgstr "V omrežju se ni odzval noben tiskalnik."
 msgid "Type an address: ipp://host/ipp/print, socket://host"
 msgstr "Vnesite naslov: ipp://host/ipp/print, socket://host"
 
+# from: GTK 3
 msgid "Job"
 msgstr "Posel"
 
+# from: GTK 3
 msgid "State"
 msgstr "Stanje"
 
+# from: GTK 3
 msgid "Pages"
 msgstr "Strani"
 
@@ -690,6 +773,7 @@ msgstr "Za temi čakajo še drugi posli."
 msgid "Cancel job"
 msgstr "Prekliči posel"
 
+# from: KDE KIO
 msgid "Retry"
 msgstr "Poskusi znova"
 
@@ -699,6 +783,7 @@ msgstr "Čakalna vrsta tiskanja"
 msgid "channels"
 msgstr "kanali"
 
+# from: LibreOffice
 msgid "of"
 msgstr "od"
 
@@ -718,21 +803,27 @@ msgid "Output: none (no headphone jack here)."
 msgstr "Izhod: brez (tu ni priključka za slušalke)."
 
 # a script opened: shown, edited or run
+# from: Gnumeric
 msgid "Show"
 msgstr "Pokaži"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "Uredi"
 
+# from: Geany
 msgid "Run"
 msgstr "Zaženi"
 
+# from: GTK 3
 msgid "Previous"
-msgstr "Prejšnja"
+msgstr "Predhodni"
 
+# from: GTK 3
 msgid "Next"
-msgstr "Naslednja"
+msgstr "Naslednji"
 
+# from: Geany
 msgid "Page %d of %d"
 msgstr "Stran %d od %d"
 
@@ -786,6 +877,7 @@ msgstr "[1][%.30s potrebuje novejši|GemX: %.10s.][ OK ]"
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX razl. π (%s),|revizija %s||Namizje GEM, 64-bitno,|za Raspberry Pi 3][ OK |Zasluge]"
 
+# from: GTK 3
 msgid "Credits"
 msgstr "Zasluge"
 
@@ -825,11 +917,13 @@ msgstr "Namizje GEM, 64-bitno, na NetBSD"
 msgid "Remote login (SSH)"
 msgstr "Oddaljena prijava (SSH)"
 
+# from: GNOME Settings
 msgid "On"
-msgstr "Vklopljeno"
+msgstr "Omogočeno"
 
+# from: GNOME Settings
 msgid "Off"
-msgstr "Izklopljeno"
+msgstr "Onemogočeno"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
@@ -841,12 +935,14 @@ msgstr "Za ves računalnik in vse: zahtevano je skrbniško geslo."
 msgid "to change the machine's time zone"
 msgstr "za spremembo časovnega pasu računalnika"
 
+# from: GNOME Settings
 msgid "More…"
-msgstr "Več…"
+msgstr "Več …"
 
 msgid "Compress"
 msgstr "Stisni"
 
+# from: GTK 3
 msgid "Archive"
 msgstr "Arhiv"
 
@@ -871,32 +967,39 @@ msgstr "Zahodna Evropa"
 msgid "Central Europe"
 msgstr "Srednja Evropa"
 
+# from: GTK 3
 msgid "Arabic"
-msgstr "Arabščina"
+msgstr "arabski"
 
 msgid "Text and file names: UTF-8"
 msgstr "Besedila in imena datotek: UTF-8"
 
+# from: Geany
 msgid "Baltic"
 msgstr "Baltsko"
 
 msgid "South Europe"
 msgstr "Južna Evropa"
 
+# from: GTK 3
 msgid "Cyrillic"
-msgstr "Cirilica"
+msgstr "cirilica"
 
+# from: LibreOffice
 msgid "Icelandic"
-msgstr "Islandščina"
+msgstr "islandski"
 
+# from: GTK 3
 msgid "Hebrew"
-msgstr "Hebrejščina"
+msgstr "hebrejski"
 
+# from: LibreOffice
 msgid "Ukrainian"
-msgstr "Ukrajinščina"
+msgstr "ukrajinski"
 
+# from: LibreOffice
 msgid "Belarusian"
-msgstr "Beloruščina"
+msgstr "beloruski"
 
 msgid "Atari ST (no Atari set for this language)"
 msgstr "Atari ST (za ta jezik ni nabora Atari)"

@@ -42,12 +42,15 @@ msgstr "У GEMDOS адбылася|памылка."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(памылка GEMDOS %d)][Скасаваць]"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Скасаваць"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Добра"
 
+# from: Geany
 msgid "Directory:"
 msgstr "Каталог:"
 
@@ -57,12 +60,15 @@ msgstr "Выбар:"
 msgid "Select a file"
 msgstr "Выберыце файл"
 
+# from: GTK 3
 msgid "Font"
 msgstr "Шрыфт"
 
+# from: GNOME Settings
 msgid "Set"
-msgstr "Усталяваць"
+msgstr "Задаць"
 
+# from: Xfce Settings
 msgid "Fonts"
 msgstr "Шрыфты"
 
@@ -70,36 +76,45 @@ msgstr "Шрыфты"
 msgid "Printer:"
 msgstr "Прынтар:"
 
+# from: Xfce Panel
 msgid "File:"
 msgstr "Файл:"
 
+# from: KDE Dolphin
 msgid "Choose..."
-msgstr "Выбраць..."
+msgstr "Абраць..."
 
+# from: GTK 3
 msgid "Pages:"
 msgstr "Старонкі:"
 
+# from: KDE Frameworks
 msgid "All"
 msgstr "Усе"
 
+# from: GNOME Settings
 msgid "From"
-msgstr "Ад"
+msgstr "З"
 
 msgid "to"
 msgstr "да"
 
+# from: GTK 3
 msgid "Copies:"
 msgstr "Копіі:"
 
 msgid "Paper:"
 msgstr "Папера:"
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "Арыентацыя:"
 
+# from: GTK 3
 msgid "Portrait"
 msgstr "Кніжная"
 
+# from: GTK 3
 msgid "Landscape"
 msgstr "Альбомная"
 
@@ -127,6 +142,7 @@ msgstr "Абодва, доўгі край"
 msgid "Both, short edge"
 msgstr "Абодва, кароткі край"
 
+# from: GTK 3
 msgid "Print"
 msgstr "Друк"
 
@@ -142,9 +158,11 @@ msgstr "Няма прынтара"
 msgid "Print to a PDF file"
 msgstr "Друкаваць у файл PDF"
 
+# from: GTK 3
 msgid "Calculator"
 msgstr "Калькулятар"
 
+# from: GTK 3
 msgid " Calculator "
 msgstr " Калькулятар "
 
@@ -155,11 +173,13 @@ msgstr "Пра %s..."
 msgid "Console"
 msgstr "Кансоль"
 
+# from: GTK 3
 msgid "File"
 msgstr "Файл"
 
+# from: GNOME libadwaita
 msgid "Exit"
-msgstr "Выхад"
+msgstr "Выйсці"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 msgid "Connected to the network"
@@ -171,6 +191,7 @@ msgstr "Не падключана да сеткі"
 msgid "wired"
 msgstr "праваднае"
 
+# from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
@@ -195,11 +216,13 @@ msgstr "AM"
 msgid "pm"
 msgstr "PM"
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Гучнасць"
 
+# from: GNOME Settings
 msgid "Mute"
-msgstr "Выключыць гук"
+msgstr "Адключыць гук"
 
 msgid "No sound device"
 msgstr "Няма гукавой прылады"

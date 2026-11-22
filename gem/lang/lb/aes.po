@@ -42,14 +42,17 @@ msgstr "Am GEMDOS ass e Feeler|geschitt."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(GEMDOS-Feeler %d)][Ofbriechen]"
 
+# from: LibreOffice
 msgid "Cancel"
 msgstr "Ofbriechen"
 
+# from: LibreOffice
 msgid "OK"
 msgstr "OK"
 
+# from: Geany
 msgid "Directory:"
-msgstr "Verzeechnes:"
+msgstr "Ordner:"
 
 msgid "Selection:"
 msgstr "Auswiel:"
@@ -57,6 +60,7 @@ msgstr "Auswiel:"
 msgid "Select a file"
 msgstr "Fichier auswielen"
 
+# from: LibreOffice
 msgid "Font"
 msgstr "Schrëft"
 
@@ -73,12 +77,14 @@ msgstr "Drécker:"
 msgid "File:"
 msgstr "Fichier:"
 
+# from: Firefox
 msgid "Choose..."
 msgstr "Wielen..."
 
 msgid "Pages:"
 msgstr "Säiten:"
 
+# from: LibreOffice
 msgid "All"
 msgstr "All"
 
@@ -97,11 +103,13 @@ msgstr "Pabeier:"
 msgid "Orientation:"
 msgstr "Orientéierung:"
 
+# from: LibreOffice
 msgid "Portrait"
-msgstr "Héichformat"
+msgstr "Portrait"
 
+# from: LibreOffice
 msgid "Landscape"
-msgstr "Breetformat"
+msgstr "Landschaft"
 
 msgid "Colour:"
 msgstr "Faarf:"
@@ -127,6 +135,7 @@ msgstr "Zweesäiteg, laang Kant"
 msgid "Both, short edge"
 msgstr "Zweesäiteg, kuerz Kant"
 
+# from: Geany
 msgid "Print"
 msgstr "Drécken"
 
@@ -155,6 +164,7 @@ msgstr "Iwwer %s..."
 msgid "Console"
 msgstr "Konsol"
 
+# from: Geany
 msgid "File"
 msgstr "Fichier"
 

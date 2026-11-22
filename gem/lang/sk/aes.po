@@ -42,14 +42,17 @@ msgstr "V systéme GEMDOS nastala|chyba."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(chyba GEMDOS %d)][Zrušiť]"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Zrušiť"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Ok"
 
+# from: Geany
 msgid "Directory:"
-msgstr "Priečinok:"
+msgstr "Adresár:"
 
 msgid "Selection:"
 msgstr "Výber:"
@@ -57,12 +60,15 @@ msgstr "Výber:"
 msgid "Select a file"
 msgstr "Vyberte súbor"
 
+# from: GTK 3
 msgid "Font"
 msgstr "Písmo"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Nastaviť"
 
+# from: Xfce Settings
 msgid "Fonts"
 msgstr "Písma"
 
@@ -70,36 +76,45 @@ msgstr "Písma"
 msgid "Printer:"
 msgstr "Tlačiareň:"
 
+# from: Gnumeric
 msgid "File:"
 msgstr "Súbor:"
 
+# from: KDE Dolphin
 msgid "Choose..."
 msgstr "Vybrať..."
 
+# from: GTK 3
 msgid "Pages:"
-msgstr "Strany:"
+msgstr "Stránky:"
 
+# from: Gnumeric
 msgid "All"
-msgstr "Všetky"
+msgstr "Všetko"
 
+# from: GNOME Settings
 msgid "From"
 msgstr "Od"
 
 msgid "to"
 msgstr "do"
 
+# from: GTK 3
 msgid "Copies:"
 msgstr "Kópie:"
 
 msgid "Paper:"
 msgstr "Papier:"
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "Orientácia:"
 
+# from: GTK 3
 msgid "Portrait"
 msgstr "Na výšku"
 
+# from: GTK 3
 msgid "Landscape"
 msgstr "Na šírku"
 
@@ -109,8 +124,9 @@ msgstr "Farba:"
 msgid "Colour"
 msgstr "Farebne"
 
+# from: KDE Dolphin
 msgid "Grey"
-msgstr "Odtiene sivej"
+msgstr "Grey"
 
 msgid "Quality:"
 msgstr "Kvalita:"
@@ -127,6 +143,7 @@ msgstr "Obojstranne, dlhý okraj"
 msgid "Both, short edge"
 msgstr "Obojstranne, krátky okraj"
 
+# from: GTK 3
 msgid "Print"
 msgstr "Tlačiť"
 
@@ -142,9 +159,11 @@ msgstr "Žiadna tlačiareň"
 msgid "Print to a PDF file"
 msgstr "Tlačiť do súboru PDF"
 
+# from: GTK 3
 msgid "Calculator"
 msgstr "Kalkulačka"
 
+# from: GTK 3
 msgid " Calculator "
 msgstr " Kalkulačka "
 
@@ -155,11 +174,13 @@ msgstr "O programe %s..."
 msgid "Console"
 msgstr "Konzola"
 
+# from: GTK 3
 msgid "File"
 msgstr "Súbor"
 
+# from: GNOME libadwaita
 msgid "Exit"
-msgstr "Skončiť"
+msgstr "Ukončiť"
 
 # the menu bar's right (GEM.PRG, 2026-11-22): the network's details, the time's am and pm
 
@@ -172,6 +193,7 @@ msgstr "Nepripojené k sieti"
 msgid "wired"
 msgstr "káblové"
 
+# from: GNOME Settings
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
@@ -196,9 +218,11 @@ msgstr "dop."
 msgid "pm"
 msgstr "pop."
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Hlasitosť"
 
+# from: GNOME Settings
 msgid "Mute"
 msgstr "Stlmiť"
 

@@ -42,9 +42,11 @@ msgstr "Ndodhi një gabim|në GEMDOS."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(gabim GEMDOS %d)][Anulo]"
 
+# from: GTK 3
 msgid "Cancel"
-msgstr "Anulo"
+msgstr "Anullo"
 
+# from: GTK 3
 msgid "OK"
 msgstr "OK"
 
@@ -57,51 +59,62 @@ msgstr "Zgjedhja:"
 msgid "Select a file"
 msgstr "Zgjidh një skedar"
 
+# from: GTK 3
 msgid "Font"
-msgstr "Shkronja"
+msgstr "Gërmat"
 
 msgid "Set"
 msgstr "Vendos"
 
+# from: GNOME Settings
 msgid "Fonts"
-msgstr "Shkronjat"
+msgstr "Llojet e gërmave"
 
 # the print dialog (pdlg.c, D117)
 msgid "Printer:"
 msgstr "Printeri:"
 
+# from: Xfce Panel
 msgid "File:"
-msgstr "Skedari:"
+msgstr "Kartelë:"
 
+# from: Firefox
 msgid "Choose..."
-msgstr "Zgjidh..."
+msgstr "Zgjidhni..."
 
+# from: GTK 3
 msgid "Pages:"
 msgstr "Faqet:"
 
+# from: KDE Frameworks
 msgid "All"
-msgstr "Të gjitha"
+msgstr "Të Gjitha"
 
+# from: Thunderbird
 msgid "From"
 msgstr "Nga"
 
 msgid "to"
 msgstr "deri"
 
+# from: GTK 3
 msgid "Copies:"
 msgstr "Kopje:"
 
 msgid "Paper:"
 msgstr "Letra:"
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "Orientimi:"
 
+# from: GTK 3
 msgid "Portrait"
-msgstr "Vertikal"
+msgstr "Vertikalisht"
 
+# from: GTK 3
 msgid "Landscape"
-msgstr "Horizontal"
+msgstr "Horizontalisht"
 
 msgid "Colour:"
 msgstr "Ngjyra:"
@@ -109,8 +122,9 @@ msgstr "Ngjyra:"
 msgid "Colour"
 msgstr "Me ngjyra"
 
+# from: KDE Dolphin
 msgid "Grey"
-msgstr "Gri"
+msgstr "Hiri"
 
 msgid "Quality:"
 msgstr "Cilësia:"
@@ -127,6 +141,7 @@ msgstr "Të dyja, buza e gjatë"
 msgid "Both, short edge"
 msgstr "Të dyja, buza e shkurtër"
 
+# from: GTK 3
 msgid "Print"
 msgstr "Printo"
 
@@ -155,8 +170,9 @@ msgstr "Rreth %s..."
 msgid "Console"
 msgstr "Konsola"
 
+# from: GTK 3
 msgid "File"
-msgstr "Skedar"
+msgstr "File"
 
 msgid "Exit"
 msgstr "Dil"
@@ -196,11 +212,13 @@ msgstr "p.d."
 msgid "pm"
 msgstr "m.d."
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Volumi"
 
+# from: Firefox
 msgid "Mute"
-msgstr "Pa zë"
+msgstr "Pa Zë"
 
 msgid "No sound device"
 msgstr "Asnjë pajisje zëri"

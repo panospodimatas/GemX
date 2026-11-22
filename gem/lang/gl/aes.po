@@ -42,14 +42,17 @@ msgstr "Produciuse un erro|en GEMDOS."
 msgid "[1][%s|(GEMDOS error %d)][Cancel]"
 msgstr "[1][%s|(erro de GEMDOS %d)][Cancelar]"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Cancelar"
 
+# from: GTK 3
 msgid "OK"
 msgstr "Aceptar"
 
+# from: Geany
 msgid "Directory:"
-msgstr "Directorio:"
+msgstr "directorio:"
 
 msgid "Selection:"
 msgstr "Selección:"
@@ -57,12 +60,15 @@ msgstr "Selección:"
 msgid "Select a file"
 msgstr "Seleccione un ficheiro"
 
+# from: GTK 3
 msgid "Font"
 msgstr "Tipo de letra"
 
+# from: AbiWord
 msgid "Set"
-msgstr "Definir"
+msgstr "Estabelecer"
 
+# from: Xfce Settings
 msgid "Fonts"
 msgstr "Tipos de letra"
 
@@ -70,38 +76,48 @@ msgstr "Tipos de letra"
 msgid "Printer:"
 msgstr "Impresora:"
 
+# from: Gnumeric
 msgid "File:"
 msgstr "Ficheiro:"
 
+# from: KDE Dolphin
 msgid "Choose..."
 msgstr "Escoller..."
 
+# from: GTK 3
 msgid "Pages:"
 msgstr "Páxinas:"
 
+# from: Gnumeric
 msgid "All"
-msgstr "Todas"
+msgstr "Todo"
 
+# from: Gnumeric
 msgid "From"
-msgstr "Desde"
+msgstr "De"
 
+# from: AbiWord
 msgid "to"
-msgstr "ata"
+msgstr "a"
 
+# from: GTK 3
 msgid "Copies:"
 msgstr "Copias:"
 
 msgid "Paper:"
 msgstr "Papel:"
 
+# from: GTK 3
 msgid "Orientation:"
 msgstr "Orientación:"
 
+# from: GTK 3
 msgid "Portrait"
-msgstr "Vertical"
+msgstr "Retrato"
 
+# from: GTK 3
 msgid "Landscape"
-msgstr "Horizontal"
+msgstr "Paisaxe"
 
 msgid "Colour:"
 msgstr "Cor:"
@@ -127,6 +143,7 @@ msgstr "Dúas caras, bordo longo"
 msgid "Both, short edge"
 msgstr "Dúas caras, bordo curto"
 
+# from: GTK 3
 msgid "Print"
 msgstr "Imprimir"
 
@@ -142,9 +159,11 @@ msgstr "Sen impresora"
 msgid "Print to a PDF file"
 msgstr "Imprimir nun ficheiro PDF"
 
+# from: GTK 3
 msgid "Calculator"
 msgstr "Calculadora"
 
+# from: GTK 3
 msgid " Calculator "
 msgstr " Calculadora "
 
@@ -155,9 +174,11 @@ msgstr "Sobre %s..."
 msgid "Console"
 msgstr "Consola"
 
+# from: GTK 3
 msgid "File"
 msgstr "Ficheiro"
 
+# from: GNOME libadwaita
 msgid "Exit"
 msgstr "Saír"
 
@@ -172,8 +193,9 @@ msgstr "Non conectado a ningunha rede"
 msgid "wired"
 msgstr "con cable"
 
+# from: GNOME Settings
 msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgstr "Wifi"
 
 msgid "not connected"
 msgstr "non conectado"
@@ -196,9 +218,11 @@ msgstr "a.m."
 msgid "pm"
 msgstr "p.m."
 
+# from: GTK 3
 msgid "Volume"
 msgstr "Volume"
 
+# from: GNOME Settings
 msgid "Mute"
 msgstr "Silenciar"
 

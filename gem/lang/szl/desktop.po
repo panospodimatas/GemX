@@ -6,8 +6,9 @@ msgstr ""
 "Language: szl\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+# from: Firefox
 msgid "Desktop"
-msgstr "Pulpit"
+msgstr "Biōrko"
 
 msgid "Console"
 msgstr "Kōnsola"
@@ -42,11 +43,13 @@ msgstr "Zastōmpić %s tōm wersyjōm?"
 msgid "Remove %s?"
 msgstr "Wyciepnōńć %s?"
 
+# from: LibreOffice
 msgid "Cancel"
 msgstr "Pociep"
 
+# from: LibreOffice
 msgid "Remove"
-msgstr "Wyciep"
+msgstr "Skasuj"
 
 msgid "Install"
 msgstr "Zainstaluj"
@@ -99,68 +102,86 @@ msgstr "Motyw"
 msgid "Light or dark"
 msgstr "Jasny abo ciymny"
 
+# from: LibreOffice
 msgid "Light"
 msgstr "Jasny"
 
+# from: Firefox
 msgid "Dark"
-msgstr "Ciymny"
+msgstr "Ćmawy"
 
+# from: LibreOffice
 msgid "OK"
 msgstr "OK"
 
+# from: LibreOffice
 msgid "Default"
-msgstr "Wychodny"
+msgstr "Wychodno"
 
+# from: LibreOffice
 msgid "Blue"
 msgstr "Modry"
 
+# from: LibreOffice
 msgid "Teal"
-msgstr "Morski"
+msgstr "Akwamaryna"
 
+# from: LibreOffice
 msgid "Green"
 msgstr "Zielōny"
 
+# from: LibreOffice
 msgid "Yellow"
 msgstr "Żōłty"
 
+# from: LibreOffice
 msgid "Orange"
-msgstr "Ôranżowy"
+msgstr "Pōmarańczowy"
 
+# from: LibreOffice
 msgid "Red"
-msgstr "Czyrwōny"
+msgstr "Czerwōny"
 
+# from: LibreOffice
 msgid "Pink"
-msgstr "Rōżowy"
+msgstr "Lilowy"
 
+# from: LibreOffice
 msgid "Purple"
-msgstr "Fijołkowy"
+msgstr "Purpurowy"
 
 msgid "Slate"
 msgstr "Łupkowy"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Akcyntowo farba"
+msgstr "Akcynt"
 
+# from: LibreOffice
 msgid "Greek"
 msgstr "Grecki"
 
+# from: LibreOffice
 msgid "Russian"
 msgstr "Ruski"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: LibreOffice
 msgid "Turkish"
 msgstr "Turecki"
 
+# from: LibreOffice
 msgid "Number:"
-msgstr "Liczba:"
+msgstr "Wielość:"
 
 msgid "Money:"
 msgstr "Pijōndze:"
 
+# from: LibreOffice
 msgid "Date and time:"
-msgstr "Datōm i czas:"
+msgstr "Data i godzina:"
 
 msgid "Its address by DHCP, when it starts."
 msgstr "Adresa z DHCP, przi uruchōmiyniu."
@@ -192,8 +213,9 @@ msgstr "Klang"
 msgid "Locale"
 msgstr "Regiōn i gŏdka"
 
+# from: LibreOffice
 msgid "Keyboard"
-msgstr "Klawiatura"
+msgstr "Tastatura"
 
 msgid "Printers"
 msgstr "Durkarki"
@@ -243,6 +265,7 @@ msgstr "Programy uruchōmiōne ôd terŏz bydōm ich używać."
 msgid "Keyboards"
 msgstr "Klawiatury"
 
+# from: LibreOffice
 msgid "Add…"
 msgstr "Przidej…"
 
@@ -255,24 +278,30 @@ msgstr "Ctrl+Shift: nastympno klawiatura."
 msgid "Try it:"
 msgstr "Sprōbuj:"
 
+# from: LibreOffice
 msgid "Close"
 msgstr "Zawrzij"
 
+# from: LibreOffice
 msgid "Settings"
 msgstr "Sztelōnki"
 
+# from: LibreOffice
 msgid "File"
 msgstr "Zbiōr"
 
+# from: LibreOffice
 msgid "View"
 msgstr "Widok"
 
+# from: LibreOffice
 msgid "Options"
 msgstr "Ôpcyje"
 
 msgid "Information…"
 msgstr "Informacyje…"
 
+# from: LibreOffice
 msgid "Open"
 msgstr "Ôtwōrz"
 
@@ -285,8 +314,9 @@ msgstr "Nowy katalog…"
 msgid "Close window"
 msgstr "Zawrzij ôkno"
 
+# from: LibreOffice
 msgid "Format…"
-msgstr "Formatuj…"
+msgstr "Format…"
 
 msgid "To Output"
 msgstr "Idź do wyjścio"
@@ -306,6 +336,7 @@ msgstr "Pokŏż jako ikōny"
 msgid "Show as Text"
 msgstr "Pokŏż jako tekst"
 
+# from: Firefox
 msgid "Sort by Name"
 msgstr "Sortuj podug miana"
 
@@ -318,8 +349,9 @@ msgstr "Sortuj podug srogości"
 msgid "Sort by Type"
 msgstr "Sortuj podug zorty"
 
+# from: Firefox
 msgid "Settings…"
-msgstr "Sztelōnki…"
+msgstr "Nasztalowania…"
 
 msgid "Print queue…"
 msgstr "Kolejka durku…"
@@ -342,12 +374,15 @@ msgstr "[1][Nojprzōd ôbier zbiōr|abo katalog.][ OK ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Napyndy i kosz niy majōm|miana do zmiany.][ OK ]"
 
+# from: LibreOffice
 msgid "Type:"
 msgstr "Zorta:"
 
+# from: LibreOffice
 msgid "Application"
-msgstr "Aplikacyjo"
+msgstr "Program"
 
+# from: LibreOffice
 msgid "Folder"
 msgstr "Katalog"
 
@@ -363,6 +398,7 @@ msgstr[0] "Zawiyrŏ %d elymynt"
 msgstr[1] "Zawiyrŏ %d elymynty"
 msgstr[2] "Zawiyrŏ %d elymyntōw"
 
+# from: LibreOffice
 msgid "Size:"
 msgstr "Srogość:"
 
@@ -375,6 +411,7 @@ msgstr "Zmiyniōne:"
 msgid "Info/Rename"
 msgstr "Info/zmiyń miano"
 
+# from: LibreOffice
 msgid "Name:"
 msgstr "Miano:"
 
@@ -399,6 +436,7 @@ msgstr "[1][Niy szło stworzić|katalogu.][ OK ]"
 msgid "Desktop info…"
 msgstr "Ô pulpicie…"
 
+# from: LibreOffice
 msgid "Search…"
 msgstr "Szukej…"
 
@@ -420,6 +458,7 @@ msgstr "Ôbier wszyjsko"
 msgid "Set file mask…"
 msgstr "Nasztaluj maska zbiorōw…"
 
+# from: LibreOffice
 msgid "Delete…"
 msgstr "Skasuj…"
 
@@ -489,9 +528,11 @@ msgstr "Potwierdzanie kasowanio:"
 msgid "Confirm overwrites:"
 msgstr "Potwierdzanie nadpisowanio:"
 
+# from: LibreOffice
 msgid "Yes"
-msgstr "Ja"
+msgstr "Tak"
 
+# from: LibreOffice
 msgid "No"
 msgstr "Niy"
 
@@ -525,20 +566,23 @@ msgstr[2] "[2][Przeniyś %d elymyntōw do kosza?][Pociep|Skasuj]"
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][%.30s już tu je.|Zastōmpić?][Pōmiń|Zastōmp]"
 
+# from: LibreOffice
 msgid "Printer"
 msgstr "Durkarka"
 
 msgid "Icon:"
 msgstr "Ikōna:"
 
+# from: Firefox
 msgid "Window"
 msgstr "Ôkno"
 
 msgid "Auto"
 msgstr "Autōmatycznie"
 
+# from: LibreOffice
 msgid "Normal"
-msgstr "Normalnie"
+msgstr "Normalno"
 
 msgid "Boot status:"
 msgstr "Sztatus sztartu:"
@@ -552,6 +596,7 @@ msgstr "Parameter:"
 msgid "Full path"
 msgstr "Połno drōga"
 
+# from: LibreOffice
 msgid "File name"
 msgstr "Miano zbioru"
 
@@ -573,12 +618,14 @@ msgstr "Dyskietka"
 msgid "Removable disk"
 msgstr "Wymiynny dysk"
 
+# from: LibreOffice
 msgid "Document"
 msgstr "Dokumynt"
 
 msgid "RAM disk"
 msgstr "Dysk RAM"
 
+# from: LibreOffice
 msgid "System"
 msgstr "Systym"
 
@@ -625,8 +672,9 @@ msgstr "Kolejka: %d zadań"
 msgid "The queue: empty"
 msgstr "Kolejka: prōżno"
 
+# from: Firefox
 msgid "Make default"
-msgstr "Nasztaluj jako wychodno"
+msgstr "Nasztaluj za bazowo"
 
 msgid "Test page"
 msgstr "Testowo strōna"
@@ -634,9 +682,11 @@ msgstr "Testowo strōna"
 msgid "Find…"
 msgstr "Znojdź…"
 
+# from: LibreOffice
 msgid "Address:"
 msgstr "Adresa:"
 
+# from: LibreOffice
 msgid "Add"
 msgstr "Przidej"
 
@@ -658,9 +708,11 @@ msgstr "Wpisz adresa: ipp://host/ipp/print, socket://host"
 msgid "Job"
 msgstr "Zadanie"
 
+# from: LibreOffice
 msgid "State"
 msgstr "Sztand"
 
+# from: LibreOffice
 msgid "Pages"
 msgstr "Strōny"
 
@@ -685,8 +737,9 @@ msgstr "Po nich czekajōm dalsze zadania."
 msgid "Cancel job"
 msgstr "Pociep zadanie"
 
+# from: LibreOffice
 msgid "Retry"
-msgstr "Sprōbuj zaś"
+msgstr "Powtōrz prōba"
 
 msgid "Print queue"
 msgstr "Kolejka durku"
@@ -694,8 +747,9 @@ msgstr "Kolejka durku"
 msgid "channels"
 msgstr "kanały"
 
+# from: LibreOffice
 msgid "of"
-msgstr "z"
+msgstr "srogości"
 
 msgid "streams playing"
 msgstr "grajōncych strumiyni"
@@ -713,20 +767,24 @@ msgid "Output: none (no headphone jack here)."
 msgstr "Wyjście: żŏdne (niy ma sam gniŏzda suchawek)."
 
 # a script opened: shown, edited or run
+# from: LibreOffice
 msgid "Show"
-msgstr "Pokŏż"
+msgstr "Pokazowanie"
 
+# from: LibreOffice
 msgid "Edit"
-msgstr "Edytuj"
+msgstr "Edycyjo"
 
+# from: LibreOffice
 msgid "Run"
-msgstr "Uruchōm"
+msgstr "Ôtwōrz"
 
 msgid "Previous"
 msgstr "Poprzednio"
 
+# from: Firefox
 msgid "Next"
-msgstr "Nastympno"
+msgstr "Dalij"
 
 msgid "Page %d of %d"
 msgstr "Strōna %d z %d"
@@ -820,11 +878,13 @@ msgstr "Pulpit GEM, 64-bitowy, na NetBSD"
 msgid "Remote login (SSH)"
 msgstr "Zdalne logowanie (SSH)"
 
+# from: LibreOffice
 msgid "On"
-msgstr "Załōnczōne"
+msgstr "Włōncz"
 
+# from: LibreOffice
 msgid "Off"
-msgstr "Wyłōnczōne"
+msgstr "Zastawiōny"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
@@ -836,6 +896,7 @@ msgstr "Kōmputra, dlŏ wszyjskich: trza hasła administratora."
 msgid "to change the machine's time zone"
 msgstr "coby zmiynić czasowo strefa kōmputra"
 
+# from: LibreOffice
 msgid "More…"
 msgstr "Wiyncyj…"
 
@@ -866,6 +927,7 @@ msgstr "Zachodnio Europa"
 msgid "Central Europe"
 msgstr "Postrzodkowo Europa"
 
+# from: LibreOffice
 msgid "Arabic"
 msgstr "Arabski"
 
@@ -878,18 +940,23 @@ msgstr "Bałtycke"
 msgid "South Europe"
 msgstr "Połedniowo Europa"
 
+# from: LibreOffice
 msgid "Cyrillic"
-msgstr "Cyrylica"
+msgstr "cyrylica"
 
+# from: LibreOffice
 msgid "Icelandic"
 msgstr "Islandzki"
 
+# from: LibreOffice
 msgid "Hebrew"
 msgstr "Hebrajski"
 
+# from: LibreOffice
 msgid "Ukrainian"
-msgstr "Ukraiński"
+msgstr "Ukrajiński"
 
+# from: LibreOffice
 msgid "Belarusian"
 msgstr "Biołoruski"
 

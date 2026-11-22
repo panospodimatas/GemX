@@ -6,12 +6,14 @@ msgstr ""
 "Language: ga\n"
 "Plural-Forms: nplurals=5; plural=(n==1 ? 0 : n==2 ? 1 : n<7 ? 2 : n<11 ? 3 : 4);\n"
 
+# from: GTK 3
 msgid "Desktop"
 msgstr "Deasc"
 
 msgid "Console"
 msgstr "Consól"
 
+# from: GTK 3
 msgid "Trash"
 msgstr "Bruscar"
 
@@ -44,12 +46,15 @@ msgstr "Cuir an leagan seo in ionad %s?"
 msgid "Remove %s?"
 msgstr "Bain %s?"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Cealaigh"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Bain"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "Suiteáil"
 
@@ -94,75 +99,95 @@ msgstr "[1][Níorbh fhéidir fuinneog an|chonsóil a thosú.][ OK ]"
 msgid "[1][No application opens|this document.][ OK ]"
 msgstr "[1][Ní osclaíonn aon fheidhmchlár|an doiciméad seo.][ OK ]"
 
+# from: LibreOffice
 msgid "Appearance"
-msgstr "Cuma"
+msgstr "Dealramh"
 
+# from: GTK 3
 msgid "Theme"
 msgstr "Téama"
 
 msgid "Light or dark"
 msgstr "Geal nó dorcha"
 
+# from: LibreOffice
 msgid "Light"
-msgstr "Geal"
+msgstr "Éadrom"
 
+# from: LibreOffice
 msgid "Dark"
 msgstr "Dorcha"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Tá go Maith"
 
+# from: GTK 3
 msgid "Default"
-msgstr "Réamhshocrú"
+msgstr "Réamhshocraithe"
 
+# from: Gnumeric
 msgid "Blue"
 msgstr "Gorm"
 
+# from: LibreOffice
 msgid "Teal"
-msgstr "Glasghorm"
+msgstr "Téalghorm"
 
+# from: Gnumeric
 msgid "Green"
 msgstr "Glas"
 
+# from: KDE Dolphin
 msgid "Yellow"
 msgstr "Buí"
 
+# from: GTK 3
 msgid "Orange"
 msgstr "Oráiste"
 
+# from: KDE Dolphin
 msgid "Red"
 msgstr "Dearg"
 
+# from: LibreOffice
 msgid "Pink"
 msgstr "Bándearg"
 
+# from: LibreOffice
 msgid "Purple"
 msgstr "Corcra"
 
 msgid "Slate"
 msgstr "Slinn"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Dath béime"
+msgstr "Aiceann"
 
+# from: LibreOffice
 msgid "Greek"
 msgstr "Gréigis"
 
+# from: LibreOffice
 msgid "Russian"
 msgstr "Rúisis"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: LibreOffice
 msgid "Turkish"
 msgstr "Tuircis"
 
+# from: LibreOffice
 msgid "Number:"
 msgstr "Uimhir:"
 
 msgid "Money:"
 msgstr "Airgead:"
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Dáta agus am:"
 
@@ -184,21 +209,27 @@ msgstr "Níl sé ann fós: tiocfaidh an freastalaí fuaime i leagan níos déana
 msgid "Not there yet: printing comes in a later version."
 msgstr "Níl sé ann fós: tiocfaidh priontáil i leagan níos déanaí."
 
+# from: GTK 3
 msgid "Network"
 msgstr "Líonra"
 
+# from: GNOME Settings
 msgid "Screen"
 msgstr "Scáileán"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Fuaim"
 
+# from: LibreOffice
 msgid "Locale"
-msgstr "Réigiún agus teanga"
+msgstr "Logchaighdeán"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Méarchlár"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Printéirí"
 
@@ -235,8 +266,9 @@ msgstr "Cuma…"
 msgid "Language and region"
 msgstr "Teanga agus réigiún"
 
+# from: Gnumeric
 msgid "Formats"
-msgstr "Formáidí"
+msgstr "Formóidí"
 
 msgid "The Atari ST programs' character set"
 msgstr "Tacar carachtar na gclár Atari ST"
@@ -247,8 +279,9 @@ msgstr "Úsáidfidh cláir a thosófar as seo amach iad seo."
 msgid "Keyboards"
 msgstr "Méarchláir"
 
+# from: Gnumeric
 msgid "Add…"
-msgstr "Cuir leis…"
+msgstr "Cuir Leis…"
 
 msgid "The one chosen is in force, for every program."
 msgstr "Tá an ceann a roghnaíodh i bhfeidhm, do gach clár."
@@ -259,42 +292,51 @@ msgstr "Ctrl+Shift: an chéad mhéarchlár eile."
 msgid "Try it:"
 msgstr "Bain triail as:"
 
+# from: GTK 3
 msgid "Close"
 msgstr "Dún"
 
+# from: KDE Frameworks
 msgid "Settings"
 msgstr "Socruithe"
 
+# from: GTK 3
 msgid "File"
 msgstr "Comhad"
 
+# from: Gnumeric
 msgid "View"
 msgstr "Amharc"
 
+# from: Gnumeric
 msgid "Options"
 msgstr "Roghanna"
 
 msgid "Information…"
 msgstr "Faisnéis…"
 
+# from: GTK 3
 msgid "Open"
 msgstr "Oscail"
 
 msgid "Info/Rename…"
 msgstr "Eolas/Athainmnigh…"
 
+# from: KDE KIO
 msgid "New Folder…"
 msgstr "Fillteán Nua…"
 
 msgid "Close window"
 msgstr "Dún an fhuinneog"
 
+# from: LibreOffice
 msgid "Format…"
-msgstr "Formáidigh…"
+msgstr "Formáid…"
 
 msgid "To Output"
 msgstr "Go dtí an t-aschur"
 
+# from: GTK 3
 msgid "Quit"
 msgstr "Scoir"
 
@@ -310,18 +352,23 @@ msgstr "Taispeáin mar Dheilbhíní"
 msgid "Show as Text"
 msgstr "Taispeáin mar Théacs"
 
+# from: KDE KIO
 msgid "Sort by Name"
 msgstr "Sórtáil de réir Ainm"
 
+# from: KDE KIO
 msgid "Sort by Date"
 msgstr "Sórtáil de réir Dáta"
 
+# from: KDE KIO
 msgid "Sort by Size"
 msgstr "Sórtáil de réir Méide"
 
+# from: KDE KIO
 msgid "Sort by Type"
-msgstr "Sórtáil de réir Cineáil"
+msgstr "Sórtáil de réir Cineál"
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Socruithe…"
 
@@ -346,12 +393,15 @@ msgstr "[1][Roghnaigh comhad nó fillteán|ar dtús.][ OK ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Níl ainm le hathrú ag|tiomántán ná ag an mbruscar.][ OK ]"
 
+# from: Gnumeric
 msgid "Type:"
 msgstr "Cineál:"
 
+# from: GTK 3
 msgid "Application"
 msgstr "Feidhmchlár"
 
+# from: LibreOffice
 msgid "Folder"
 msgstr "Fillteán"
 
@@ -369,9 +419,11 @@ msgstr[2] "Tá %d mhír ann"
 msgstr[3] "Tá %d mír ann"
 msgstr[4] "Tá %d mír ann"
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Méid:"
 
+# from: GNOME Settings
 msgid "bytes"
 msgstr "beart"
 
@@ -381,6 +433,7 @@ msgstr "Athraithe:"
 msgid "Info/Rename"
 msgstr "Eolas/Athainmnigh"
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Ainm:"
 
@@ -390,6 +443,7 @@ msgstr "[1][Ní ainm bailí comhaid é sin.][ OK ]"
 msgid "[1][It could not be renamed.][ OK ]"
 msgstr "[1][Níorbh fhéidir é a athainmniú.][ OK ]"
 
+# from: KDE KIO
 msgid "New Folder"
 msgstr "Fillteán Nua"
 
@@ -405,6 +459,7 @@ msgstr "[1][Níorbh fhéidir an fillteán|a chruthú.][ OK ]"
 msgid "Desktop info…"
 msgstr "Eolas faoin deasc…"
 
+# from: KDE Frameworks
 msgid "Search…"
 msgstr "Cuardaigh…"
 
@@ -426,6 +481,7 @@ msgstr "Roghnaigh gach mír"
 msgid "Set file mask…"
 msgstr "Socraigh masc comhad…"
 
+# from: KDE Dolphin
 msgid "Delete…"
 msgstr "Scrios…"
 
@@ -495,9 +551,11 @@ msgstr "Deimhnigh scriosadh:"
 msgid "Confirm overwrites:"
 msgstr "Deimhnigh forscríobh:"
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Tá"
 
+# from: GTK 3
 msgid "No"
 msgstr "Níl"
 
@@ -535,18 +593,22 @@ msgstr[4] "[2][Cuir %d mír sa bhruscar?][Cealaigh|Scrios]"
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][Tá %.30s ann cheana.|Ionadaigh é?][Léim thar|Ionadaigh]"
 
+# from: LibreOffice
 msgid "Printer"
 msgstr "Printéir"
 
 msgid "Icon:"
 msgstr "Deilbhín:"
 
+# from: Firefox
 msgid "Window"
 msgstr "Fuinneog"
 
+# from: LibreOffice
 msgid "Auto"
 msgstr "Uath"
 
+# from: Gnumeric
 msgid "Normal"
 msgstr "Gnáth"
 
@@ -562,6 +624,7 @@ msgstr "Paraiméadar:"
 msgid "Full path"
 msgstr "Conair iomlán"
 
+# from: LibreOffice
 msgid "File name"
 msgstr "Ainm comhaid"
 
@@ -583,15 +646,18 @@ msgstr "Diosca flapach"
 msgid "Removable disk"
 msgstr "Diosca inbhainte"
 
+# from: KDE Dolphin
 msgid "Document"
-msgstr "Doiciméad"
+msgstr "Cáipéis"
 
 msgid "RAM disk"
 msgstr "Diosca RAM"
 
+# from: GTK 3
 msgid "System"
 msgstr "Córas"
 
+# from: GTK 3
 msgid "CD-ROM"
 msgstr "CD-ROM"
 
@@ -635,20 +701,25 @@ msgstr "An scuaine: %d jab"
 msgid "The queue: empty"
 msgstr "An scuaine: folamh"
 
+# from: Firefox
 msgid "Make default"
-msgstr "Socraigh mar réamhshocrú"
+msgstr "Úsáid mar Réamhshocrú"
 
+# from: GNOME Settings
 msgid "Test page"
 msgstr "Leathanach tástála"
 
+# from: KDE Frameworks
 msgid "Find…"
 msgstr "Aimsigh…"
 
+# from: KDE KIO
 msgid "Address:"
 msgstr "Seoladh:"
 
+# from: GTK 3
 msgid "Add"
-msgstr "Cuir leis"
+msgstr "Cuir Leis"
 
 msgid "Nine printers already."
 msgstr "Naoi bprintéir cheana."
@@ -665,12 +736,15 @@ msgstr "Níor fhreagair aon phrintéir ar an líonra."
 msgid "Type an address: ipp://host/ipp/print, socket://host"
 msgstr "Clóscríobh seoladh: ipp://host/ipp/print, socket://host"
 
+# from: GNOME Settings
 msgid "Job"
 msgstr "Jab"
 
+# from: LibreOffice
 msgid "State"
-msgstr "Staid"
+msgstr "Stát"
 
+# from: LibreOffice
 msgid "Pages"
 msgstr "Leathanaigh"
 
@@ -695,6 +769,7 @@ msgstr "Tá tuilleadh jabanna ag fanacht ina ndiaidh seo."
 msgid "Cancel job"
 msgstr "Cealaigh an jab"
 
+# from: KDE KIO
 msgid "Retry"
 msgstr "Atriail"
 
@@ -704,6 +779,7 @@ msgstr "Scuaine priontála"
 msgid "channels"
 msgstr "cainéil"
 
+# from: LibreOffice
 msgid "of"
 msgstr "as"
 
@@ -723,20 +799,25 @@ msgid "Output: none (no headphone jack here)."
 msgstr "Aschur: dada (níl soicéad cluasán anseo)."
 
 # a script opened: shown, edited or run
+# from: LibreOffice
 msgid "Show"
 msgstr "Taispeáin"
 
+# from: GTK 3
 msgid "Edit"
 msgstr "Cuir in eagar"
 
+# from: LibreOffice
 msgid "Run"
 msgstr "Rith"
 
+# from: GTK 3
 msgid "Previous"
-msgstr "Roimhe"
+msgstr "Roimhe Seo"
 
+# from: GTK 3
 msgid "Next"
-msgstr "Ar aghaidh"
+msgstr "Ar Aghaidh"
 
 msgid "Page %d of %d"
 msgstr "Leathanach %d as %d"
@@ -791,8 +872,9 @@ msgstr "[1][Tá leagan níos déanaí de|GemX ag teastáil ó %.30s: %.10s.][ OK
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX leagan π (%s),|athbhreithniú %s||Deasc GEM, 64 giotán,|don Raspberry Pi 3][ OK |Creidiúintí]"
 
+# from: GTK 3
 msgid "Credits"
-msgstr "Creidiúintí"
+msgstr "Admhálacha"
 
 msgid "Keep in Dock"
 msgstr "Coinnigh sa Duga"
@@ -830,11 +912,13 @@ msgstr "Deasc GEM, 64 giotán, ar NetBSD"
 msgid "Remote login (SSH)"
 msgstr "Logáil isteach cianda (SSH)"
 
+# from: GNOME Settings
 msgid "On"
-msgstr "Air"
+msgstr "Cumasaithe"
 
+# from: GNOME Settings
 msgid "Off"
-msgstr "As"
+msgstr "Díchumasaithe"
 
 # the time zone (Settings, Locale) and File > Compress
 msgid "Time zone"
@@ -846,6 +930,7 @@ msgstr "An ríomhaire, do chách: iarrtar pasfhocal riarthóra."
 msgid "to change the machine's time zone"
 msgstr "chun crios ama an ríomhaire a athrú"
 
+# from: GNOME Settings
 msgid "More…"
 msgstr "Tuilleadh…"
 
@@ -876,6 +961,7 @@ msgstr "Iarthar na hEorpa"
 msgid "Central Europe"
 msgstr "Lár na hEorpa"
 
+# from: LibreOffice
 msgid "Arabic"
 msgstr "Araibis"
 
@@ -888,18 +974,23 @@ msgstr "Baltach"
 msgid "South Europe"
 msgstr "Deisceart na hEorpa"
 
+# from: LibreOffice
 msgid "Cyrillic"
 msgstr "Coireallach"
 
+# from: LibreOffice
 msgid "Icelandic"
 msgstr "Íoslainnis"
 
+# from: LibreOffice
 msgid "Hebrew"
 msgstr "Eabhrais"
 
+# from: LibreOffice
 msgid "Ukrainian"
 msgstr "Úcráinis"
 
+# from: LibreOffice
 msgid "Belarusian"
 msgstr "Bealarúisis"
 

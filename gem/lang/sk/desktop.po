@@ -6,12 +6,14 @@ msgstr ""
 "Language: sk\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
+# from: GTK 3
 msgid "Desktop"
-msgstr "Pracovná plocha"
+msgstr "Plocha"
 
 msgid "Console"
 msgstr "Konzola"
 
+# from: GTK 3
 msgid "Trash"
 msgstr "Kôš"
 
@@ -39,15 +41,19 @@ msgstr "Nainštalovať %s?"
 msgid "Replace %s with this version?"
 msgstr "Nahradiť %s touto verziou?"
 
+# from: GNOME Settings
 msgid "Remove %s?"
 msgstr "Odstrániť %s?"
 
+# from: GTK 3
 msgid "Cancel"
 msgstr "Zrušiť"
 
+# from: GTK 3
 msgid "Remove"
 msgstr "Odstrániť"
 
+# from: GNOME Shell
 msgid "Install"
 msgstr "Inštalovať"
 
@@ -90,75 +96,96 @@ msgstr "[1][Okno konzoly sa nepodarilo|spustiť.][ OK ]"
 msgid "[1][No application opens|this document.][ OK ]"
 msgstr "[1][Tento dokument neotvára|žiadna aplikácia.][ OK ]"
 
+# from: Geany
 msgid "Appearance"
-msgstr "Vzhľad"
+msgstr "Výskyt"
 
+# from: GTK 3
 msgid "Theme"
-msgstr "Motív"
+msgstr "Téma"
 
 msgid "Light or dark"
 msgstr "Svetlý alebo tmavý"
 
+# from: LibreOffice
 msgid "Light"
-msgstr "Svetlý"
+msgstr "Svetlé"
 
+# from: GNOME Settings
 msgid "Dark"
 msgstr "Tmavý"
 
+# from: GTK 3
 msgid "OK"
-msgstr "OK"
+msgstr "Ok"
 
+# from: GTK 3
 msgid "Default"
-msgstr "Predvolené"
+msgstr "Predvolený"
 
+# from: Gnumeric
 msgid "Blue"
 msgstr "Modrá"
 
+# from: GNOME Settings
 msgid "Teal"
-msgstr "Modrozelená"
+msgstr "Tmavá modrozelená"
 
+# from: Gnumeric
 msgid "Green"
 msgstr "Zelená"
 
+# from: GTK 3
 msgid "Yellow"
 msgstr "Žltá"
 
+# from: GTK 3
 msgid "Orange"
 msgstr "Oranžová"
 
+# from: GTK 3
 msgid "Red"
 msgstr "Červená"
 
+# from: GNOME Settings
 msgid "Pink"
 msgstr "Ružová"
 
+# from: GTK 3
 msgid "Purple"
-msgstr "Fialová"
+msgstr "Purpurová"
 
+# from: GNOME Settings
 msgid "Slate"
 msgstr "Bridlicová"
 
+# from: LibreOffice
 msgid "Accent"
-msgstr "Farba zvýraznenia"
+msgstr "Dôraz"
 
+# from: GTK 3
 msgid "Greek"
-msgstr "Gréčtina"
+msgstr "Grécke"
 
+# from: LibreOffice
 msgid "Russian"
-msgstr "Ruština"
+msgstr "ruština"
 
 msgid "Latin 2"
 msgstr "Latin 2"
 
+# from: Geany
 msgid "Turkish"
 msgstr "Turečtina"
 
+# from: LibreOffice
 msgid "Number:"
-msgstr "Číslo:"
+msgstr "Počet:"
 
 msgid "Money:"
 msgstr "Peniaze:"
 
+# from: LibreOffice
 msgid "Date and time:"
 msgstr "Dátum a čas:"
 
@@ -180,35 +207,44 @@ msgstr "Zatiaľ nie je k dispozícii: zvukový server príde v neskoršej verzii
 msgid "Not there yet: printing comes in a later version."
 msgstr "Zatiaľ nie je k dispozícii: tlač príde v neskoršej verzii."
 
+# from: GTK 3
 msgid "Network"
 msgstr "Sieť"
 
+# from: GNOME Settings
 msgid "Screen"
 msgstr "Obrazovka"
 
+# from: GNOME Settings
 msgid "Sound"
 msgstr "Zvuk"
 
+# from: LibreOffice
 msgid "Locale"
-msgstr "Oblasť a jazyk"
+msgstr "Národné prostredie"
 
+# from: GNOME Settings
 msgid "Keyboard"
 msgstr "Klávesnica"
 
+# from: GNOME Settings
 msgid "Printers"
 msgstr "Tlačiarne"
 
+# from: Thunderbird
 msgid "Connection"
 msgstr "Pripojenie"
 
 msgid "The machine's name"
 msgstr "Názov počítača"
 
+# from: GNOME Settings
 msgid "Set"
 msgstr "Nastaviť"
 
+# from: GTK 3
 msgid "Now"
-msgstr "Teraz"
+msgstr "Ihneď"
 
 msgid "At GEM's next start"
 msgstr "Pri ďalšom spustení GEM"
@@ -231,6 +267,7 @@ msgstr "Vzhľad…"
 msgid "Language and region"
 msgstr "Jazyk a oblasť"
 
+# from: Gnumeric
 msgid "Formats"
 msgstr "Formáty"
 
@@ -243,6 +280,7 @@ msgstr "Programy spustené odteraz ich budú používať."
 msgid "Keyboards"
 msgstr "Klávesnice"
 
+# from: Gnumeric
 msgid "Add…"
 msgstr "Pridať…"
 
@@ -255,42 +293,52 @@ msgstr "Ctrl+Shift: ďalšia klávesnica."
 msgid "Try it:"
 msgstr "Vyskúšajte:"
 
+# from: GTK 3
 msgid "Close"
 msgstr "Zavrieť"
 
+# from: Geany
 msgid "Settings"
 msgstr "Nastavenia"
 
+# from: GTK 3
 msgid "File"
 msgstr "Súbor"
 
+# from: Geany
 msgid "View"
 msgstr "Zobraziť"
 
+# from: Geany
 msgid "Options"
 msgstr "Možnosti"
 
 msgid "Information…"
 msgstr "Informácie…"
 
+# from: GTK 3
 msgid "Open"
 msgstr "Otvoriť"
 
 msgid "Info/Rename…"
 msgstr "Info/premenovať…"
 
+# from: KDE KIO
 msgid "New Folder…"
-msgstr "Nový priečinok…"
+msgstr "Nový priečinok"
 
+# from: Xfce libxfce4ui
 msgid "Close window"
-msgstr "Zavrieť okno"
+msgstr "Zatvoriť okno"
 
+# from: LibreOffice
 msgid "Format…"
-msgstr "Formátovať…"
+msgstr "Formát…"
 
 msgid "To Output"
 msgstr "Prejsť na výstup"
 
+# from: GTK 3
 msgid "Quit"
 msgstr "Ukončiť"
 
@@ -306,18 +354,23 @@ msgstr "Zobraziť ako ikony"
 msgid "Show as Text"
 msgstr "Zobraziť ako text"
 
+# from: Geany
 msgid "Sort by Name"
 msgstr "Zoradiť podľa názvu"
 
+# from: KDE KIO
 msgid "Sort by Date"
 msgstr "Zoradiť podľa dátumu"
 
+# from: KDE KIO
 msgid "Sort by Size"
 msgstr "Zoradiť podľa veľkosti"
 
+# from: KDE KIO
 msgid "Sort by Type"
-msgstr "Zoradiť podľa typu"
+msgstr "Zoradiť podľa typu položky"
 
+# from: Firefox
 msgid "Settings…"
 msgstr "Nastavenia…"
 
@@ -342,15 +395,19 @@ msgstr "[1][Najprv vyberte súbor|alebo priečinok.][ OK ]"
 msgid "[0][A drive and the trash have|no name to change.][ OK ]"
 msgstr "[0][Jednotka ani kôš nemajú|názov, ktorý možno zmeniť.][ OK ]"
 
+# from: GTK 3
 msgid "Type:"
 msgstr "Typ:"
 
+# from: GTK 3
 msgid "Application"
 msgstr "Aplikácia"
 
+# from: Xfce exo
 msgid "Folder"
 msgstr "Priečinok"
 
+# from: GTK 3
 msgid "Program"
 msgstr "Program"
 
@@ -363,18 +420,22 @@ msgstr[0] "Obsahuje %d položku"
 msgstr[1] "Obsahuje %d položky"
 msgstr[2] "Obsahuje %d položiek"
 
+# from: GTK 3
 msgid "Size:"
 msgstr "Veľkosť:"
 
+# from: GNOME Settings
 msgid "bytes"
 msgstr "bajtov"
 
+# from: Geany
 msgid "Changed:"
 msgstr "Zmenené:"
 
 msgid "Info/Rename"
 msgstr "Info/premenovať"
 
+# from: GTK 3
 msgid "Name:"
 msgstr "Názov:"
 
@@ -384,6 +445,7 @@ msgstr "[1][Súbor nemôže mať taký|názov.][ OK ]"
 msgid "[1][It could not be renamed.][ OK ]"
 msgstr "[1][Premenovanie sa nepodarilo.][ OK ]"
 
+# from: KDE KIO
 msgid "New Folder"
 msgstr "Nový priečinok"
 
@@ -399,8 +461,9 @@ msgstr "[1][Priečinok sa nepodarilo|vytvoriť.][ OK ]"
 msgid "Desktop info…"
 msgstr "Informácie o ploche…"
 
+# from: KDE Frameworks
 msgid "Search…"
-msgstr "Hľadať…"
+msgstr "Hľadať:"
 
 msgid "New folder…"
 msgstr "Nový priečinok…"
@@ -411,8 +474,9 @@ msgstr "Zavrieť priečinok"
 msgid "Close top window"
 msgstr "Zavrieť horné okno"
 
+# from: Xfce libxfce4ui
 msgid "Cycle windows"
-msgstr "Prepínať okná"
+msgstr "Prechádzať okná"
 
 msgid "Select all items"
 msgstr "Vybrať všetko"
@@ -420,6 +484,7 @@ msgstr "Vybrať všetko"
 msgid "Set file mask…"
 msgstr "Nastaviť masku súborov…"
 
+# from: KDE Dolphin
 msgid "Delete…"
 msgstr "Vymazať…"
 
@@ -489,9 +554,11 @@ msgstr "Potvrdzovať mazanie:"
 msgid "Confirm overwrites:"
 msgstr "Potvrdzovať prepisovanie:"
 
+# from: GTK 3
 msgid "Yes"
 msgstr "Áno"
 
+# from: GTK 3
 msgid "No"
 msgstr "Nie"
 
@@ -525,18 +592,23 @@ msgstr[2] "[2][Presunúť %d položiek do koša?][Zrušiť|Vymazať]"
 msgid "[2][%.30s is there already.|Replace it?][Skip|Replace]"
 msgstr "[2][%.30s tu už je.|Nahradiť?][Preskočiť|Nahradiť]"
 
+# from: GTK 3
 msgid "Printer"
 msgstr "Tlačiareň"
 
+# from: Xfce Thunar
 msgid "Icon:"
-msgstr "Ikona:"
+msgstr "Ikona"
 
+# from: GNOME Shell
 msgid "Window"
 msgstr "Okno"
 
+# from: LibreOffice
 msgid "Auto"
 msgstr "Auto"
 
+# from: Gnumeric
 msgid "Normal"
 msgstr "Normálne"
 
@@ -552,6 +624,7 @@ msgstr "Parameter:"
 msgid "Full path"
 msgstr "Úplná cesta"
 
+# from: LibreOffice
 msgid "File name"
 msgstr "Názov súboru"
 
@@ -573,15 +646,18 @@ msgstr "Disketa"
 msgid "Removable disk"
 msgstr "Vymeniteľný disk"
 
+# from: GTK 3
 msgid "Document"
 msgstr "Dokument"
 
 msgid "RAM disk"
 msgstr "RAM disk"
 
+# from: GTK 3
 msgid "System"
-msgstr "Systém"
+msgstr "Systémová"
 
+# from: GTK 3
 msgid "CD-ROM"
 msgstr "CD-ROM"
 
@@ -625,18 +701,23 @@ msgstr "Front: %d úloh"
 msgid "The queue: empty"
 msgstr "Front: prázdny"
 
+# from: Firefox
 msgid "Make default"
-msgstr "Nastaviť ako predvolenú"
+msgstr "Nastaviť ako predvolený"
 
+# from: GNOME Settings
 msgid "Test page"
-msgstr "Skúšobná strana"
+msgstr "Skúšobná stránka"
 
+# from: Geany
 msgid "Find…"
-msgstr "Hľadať…"
+msgstr "Nájsť…"
 
+# from: KDE KIO
 msgid "Address:"
 msgstr "Adresa:"
 
+# from: GTK 3
 msgid "Add"
 msgstr "Pridať"
 
@@ -655,14 +736,17 @@ msgstr "V sieti neodpovedala žiadna tlačiareň."
 msgid "Type an address: ipp://host/ipp/print, socket://host"
 msgstr "Zadajte adresu: ipp://host/ipp/print, socket://host"
 
+# from: GTK 3
 msgid "Job"
 msgstr "Úloha"
 
+# from: GTK 3
 msgid "State"
 msgstr "Stav"
 
+# from: GTK 3
 msgid "Pages"
-msgstr "Strany"
+msgstr "Stránky"
 
 msgid "printing"
 msgstr "tlačí sa"
@@ -685,8 +769,9 @@ msgstr "Po nich čakajú ďalšie úlohy."
 msgid "Cancel job"
 msgstr "Zrušiť úlohu"
 
+# from: KDE KIO
 msgid "Retry"
-msgstr "Skúsiť znova"
+msgstr "Znovu"
 
 msgid "Print queue"
 msgstr "Front tlače"
@@ -694,8 +779,9 @@ msgstr "Front tlače"
 msgid "channels"
 msgstr "kanály"
 
+# from: LibreOffice
 msgid "of"
-msgstr "z"
+msgstr "hodnota"
 
 msgid "streams playing"
 msgstr "prehrávaných prúdov"
@@ -713,21 +799,27 @@ msgid "Output: none (no headphone jack here)."
 msgstr "Výstup: žiadny (nie je tu konektor slúchadiel)."
 
 # a script opened: shown, edited or run
+# from: Gnumeric
 msgid "Show"
 msgstr "Zobraziť"
 
+# from: GTK 3
 msgid "Edit"
-msgstr "Upraviť"
+msgstr "Úprava"
 
+# from: Geany
 msgid "Run"
 msgstr "Spustiť"
 
+# from: GTK 3
 msgid "Previous"
 msgstr "Predchádzajúca"
 
+# from: GTK 3
 msgid "Next"
-msgstr "Ďalšia"
+msgstr "Nasledujúca"
 
+# from: Geany
 msgid "Page %d of %d"
 msgstr "Strana %d z %d"
 
@@ -781,6 +873,7 @@ msgstr "[1][%.30s potrebuje novší|GemX: %.10s.][ OK ]"
 msgid "[0][GemX ver. π (%s),|revision %s||The GEM Desktop, 64-bit,|for the Raspberry Pi 3][ OK |Credits]"
 msgstr "[0][GemX ver. π (%s),|revízia %s||Pracovná plocha GEM, 64-bitová,|pre Raspberry Pi 3][ OK |Poďakovanie]"
 
+# from: GTK 3
 msgid "Credits"
 msgstr "Poďakovanie"
 
@@ -820,9 +913,11 @@ msgstr "Pracovná plocha GEM, 64-bitová, na NetBSD"
 msgid "Remote login (SSH)"
 msgstr "Vzdialené prihlásenie (SSH)"
 
+# from: GNOME Settings
 msgid "On"
 msgstr "Zapnuté"
 
+# from: GNOME Settings
 msgid "Off"
 msgstr "Vypnuté"
 
@@ -836,12 +931,14 @@ msgstr "Pre celý počítač a všetkých: vyžaduje sa heslo správcu."
 msgid "to change the machine's time zone"
 msgstr "na zmenu časového pásma počítača"
 
+# from: GNOME Settings
 msgid "More…"
 msgstr "Viac…"
 
 msgid "Compress"
 msgstr "Komprimovať"
 
+# from: GTK 3
 msgid "Archive"
 msgstr "Archív"
 
@@ -866,32 +963,39 @@ msgstr "Západná Európa"
 msgid "Central Europe"
 msgstr "Stredná Európa"
 
+# from: GTK 3
 msgid "Arabic"
-msgstr "Arabčina"
+msgstr "Arabské"
 
 msgid "Text and file names: UTF-8"
 msgstr "Texty a názvy súborov: UTF-8"
 
+# from: Geany
 msgid "Baltic"
 msgstr "Baltské"
 
 msgid "South Europe"
 msgstr "Južná Európa"
 
+# from: GTK 3
 msgid "Cyrillic"
-msgstr "Cyrilika"
+msgstr "Azbuka"
 
+# from: LibreOffice
 msgid "Icelandic"
-msgstr "Islandčina"
+msgstr "islandčina"
 
+# from: GTK 3
 msgid "Hebrew"
-msgstr "Hebrejčina"
+msgstr "Hebrejské"
 
+# from: LibreOffice
 msgid "Ukrainian"
-msgstr "Ukrajinčina"
+msgstr "ukrajinčina"
 
+# from: LibreOffice
 msgid "Belarusian"
-msgstr "Bieloruština"
+msgstr "bieloruština"
 
 msgid "Atari ST (no Atari set for this language)"
 msgstr "Atari ST (pre tento jazyk nie je sada Atari)"
