@@ -848,3 +848,21 @@ msgstr "[1][Não há arquivador (bsdtar)|nesta máquina.][ OK ]"
 
 msgid "[1][The archive was not made.][ OK ]"
 msgstr "[1][O arquivo não foi criado.][ OK ]"
+
+msgid "Code pages"
+msgstr "Páginas de código"
+
+msgid "United States"
+msgstr "Estados Unidos"
+
+msgid "Western Europe"
+msgstr "Europa Ocidental"
+
+msgid "Central Europe"
+msgstr "Europa Central"
+
+msgid "Arabic"
+msgstr "Árabe"
+
+msgid "Text and file names: UTF-8"
+msgstr "Textos e nomes de ficheiros: UTF-8"

@@ -302,6 +302,13 @@ def main(argv):
         at = len(text)
         click(cx + cw // 2, cy + 4 * 24 + 12)       # Locale, the fifth category
         text = wait_for(r'^DESKTOP: settings: 4 shown', 15, at)
+        # the locale's code pages (D75): GemX's PC one and the Atari programs' (the gate's locale: 437 or 858, ST)
+        cps = re.findall(r'^DESKTOP: settings: .*; code pages: (PC  \d+  [^|]+) \| (Atari  \S+  [^|]+) \| (.+)$', text, re.M)
+        time.sleep(0.5 * base0.SLOW)
+        grab('locale')
+        check('Settings: the code pages (%s)' % (' | '.join(cps[-1]) if cps else '?'),
+              cps and re.match(r'^PC  (437  United States|858  Western Europe)$', cps[-1][0]) and
+              cps[-1][1] == 'Atari  ST  Atari ST' and 'UTF-8' in cps[-1][2], text[-400:])
         tx, ty, tw, th = map(int, tz.groups()[:4])
         at = len(text)
         click(tx + tw // 2, ty + th // 2)

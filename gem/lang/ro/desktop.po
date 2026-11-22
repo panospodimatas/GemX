@@ -848,3 +848,21 @@ msgstr "[1][Niciun arhivator (bsdtar)|pe această mașină.][ OK ]"
 
 msgid "[1][The archive was not made.][ OK ]"
 msgstr "[1][Arhiva nu a fost creată.][ OK ]"
+
+msgid "Code pages"
+msgstr "Pagini de cod"
+
+msgid "United States"
+msgstr "Statele Unite"
+
+msgid "Western Europe"
+msgstr "Europa de Vest"
+
+msgid "Central Europe"
+msgstr "Europa Centrală"
+
+msgid "Arabic"
+msgstr "Arabă"
+
+msgid "Text and file names: UTF-8"
+msgstr "Texte și nume de fișiere: UTF-8"

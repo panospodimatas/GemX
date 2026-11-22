@@ -170,7 +170,8 @@ enum { PUT_AS_DRIVES, PUT_COPY, PUT_MOVE };
  * Screen, Sound, Appearance, Locale, Keyboard, Printers -- the chosen one's options at its right, as Xfce's
  * settings show theirs; a choice takes effect at once.  Locale: the language (LANG, for the programs
  * started after), the region's formats (C9b5c: the date's and time's the bare-metal edition's _IDT, the numbers' and
- * money's the locale's) and the ST programs' character set (ATARICP); Keyboard: the person's layouts,
+ * money's the locale's) and its 8-bit sets, GemX's PC code page (CODEPAGE) and the Atari programs' (ATARICP)
+ * (D75); Keyboard: the person's layouts,
  * the one chosen in force at once (C9b5c: the bare-metal edition's _AKP, Ssystem S_SETCOOKIE), and a field to try it.
  * Each kept in ~/.config/gemx/LANG.INF: the Desktop puts its layout and formats in force at its start, and
  * the boot takes LANG from it (bios/rpi64_ui.c).  The others wait for their parts of the system. */
@@ -350,7 +351,7 @@ struct locale {
     unsigned short idt;
     const char *dec, *grp, *cur;
     unsigned char curpos;
-    const char *kbd, *atari;
+    const char *kbd;
 };
 const struct locale *locale_of (const char *loc);
 extern struct desk_choice choice;

@@ -530,6 +530,65 @@ long gemsys_idt_get(void)
     return Ssystem(S_GETCOOKIE, 0x5F494454L, (long)&v) ? -1 : v;  /* '_IDT' */
 }
 
+/* each language's two 8-bit sets: GemX's PC code page and the Atari programs' (D75) -- by the language, the
+ * United States's English apart */
+static const struct { const char *ll; unsigned pc; const char *atari; } lang_sets[] = {
+    { "el", 737, "GR" }, { "ru", 866, "RU" }, { "cs", 852, "L2" }, { "hu", 852, "L2" }, { "pl", 852, "L2" },
+    { "ro", 852, "L2" }, { "tr", 857, "TR" }, { "ar", 720, "ST" },
+};
+
+void gemsys_codepages(const char *locale, unsigned *pc, const char **atari)
+{
+    *pc = 858;                                  /* the Western languages': 850 with the euro */
+    *atari = "ST";
+    if (!locale || !locale[0] || !locale[1])
+        return;
+    if (!strncmp(locale, "en_US", 5)) {
+        *pc = 437;
+        return;
+    }
+    for (size_t k = 0; k < sizeof(lang_sets) / sizeof(lang_sets[0]); k++)
+        if (!strncmp(locale, lang_sets[k].ll, 2)) {
+            *pc = lang_sets[k].pc;
+            *atari = lang_sets[k].atari;
+        }
+}
+
+const char *gemsys_pc_page_name(unsigned pc)
+{
+    static char n[12];
+    switch (pc) {
+    case 437:
+        return "United States";
+    case 720:
+        return "Arabic";
+    case 737:
+        return "Greek";
+    case 852:
+        return "Central Europe";
+    case 857:
+        return "Turkish";
+    case 858:
+        return "Western Europe";
+    case 866:
+        return "Russian";
+    }
+    snprintf(n, sizeof(n), "%u", pc);
+    return n;
+}
+
+const char *gemsys_atari_set_name(const char *a)
+{
+    static const struct { const char *n, *name; } sets[] = {
+        { "ST", "Atari ST" }, { "GR", "Greek" }, { "RU", "Russian" }, { "L2", "Latin 2" }, { "TR", "Turkish" },
+        { "KM", "Kamenick\xC3\xBD" },
+    };
+    for (size_t k = 0; k < sizeof(sets) / sizeof(sets[0]); k++)
+        if (!strcmp(sets[k].n, a))
+            return sets[k].name;
+    return a;
+}
+
 void gemsys_keyb_name(char *n)
 {
     long v = 0;

@@ -848,3 +848,21 @@ msgstr "[1][Nincs archiváló (bsdtar)|ezen a gépen.][ OK ]"
 
 msgid "[1][The archive was not made.][ OK ]"
 msgstr "[1][Az archívum nem készült el.][ OK ]"
+
+msgid "Code pages"
+msgstr "Kódlapok"
+
+msgid "United States"
+msgstr "Egyesült Államok"
+
+msgid "Western Europe"
+msgstr "Nyugat-Európa"
+
+msgid "Central Europe"
+msgstr "Közép-Európa"
+
+msgid "Arabic"
+msgstr "Arab"
+
+msgid "Text and file names: UTF-8"
+msgstr "Szövegek és fájlnevek: UTF-8"

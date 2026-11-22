@@ -890,3 +890,21 @@ msgstr "[1][Δεν υπάρχει πρόγραμμα|αρχειοθέτησης 
 
 msgid "[1][The archive was not made.][ OK ]"
 msgstr "[1][Το αρχείο δεν δημιουργήθηκε.][ OK ]"
+
+msgid "Code pages"
+msgstr "Κωδικοσελίδες"
+
+msgid "United States"
+msgstr "Ηνωμένες Πολιτείες"
+
+msgid "Western Europe"
+msgstr "Δυτική Ευρώπη"
+
+msgid "Central Europe"
+msgstr "Κεντρική Ευρώπη"
+
+msgid "Arabic"
+msgstr "Αραβικά"
+
+msgid "Text and file names: UTF-8"
+msgstr "Κείμενα και ονόματα αρχείων: UTF-8"

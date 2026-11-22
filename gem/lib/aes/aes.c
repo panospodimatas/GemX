@@ -242,6 +242,33 @@ static void desk_redraw(const char *msg)
 /* evnt_multi's: the server holds it until what it waits for comes; intout
  * as GEM's (which, x, y, buttons, shift keys, key, clicks), a message's 16
  * bytes into buf. */
+/* a key's byte (D75; the user, 2026-11-22): the server's word carries the layout's Atari byte and the key's
+ * Unicode; a program gets the byte in its own 8-bit set -- GemX's PC code page (CODEPAGE), or the one it
+ * asked for (ot_key_set: GEM68's Atari set) -- 0 if that set has none of it */
+static const uint16_t *key_high;
+static short key_out;                       /* the last key word handed out, its byte remade */
+
+void ot_key_set(const uint16_t *high)
+{
+    key_high = high;
+}
+
+static const uint16_t *key_set(void)
+{
+    if (!key_high)
+        key_high = codepage_now();
+    return key_high;
+}
+
+static short key_byte(short key)
+{
+    unsigned u = gs && me > 0 && gs->slot[me].ukey_word == key ? gs->slot[me].ukey : 0;
+    if (u >= 0x80)
+        key = (short)(((unsigned short)key & 0xFF00) | (unsigned)codepage_byte(key_set(), u));
+    key_out = key;
+    return key;
+}
+
 static short multi(const short *in16, short *out7, void *buf)
 {
     short out[16] = { 0 };
@@ -250,6 +277,8 @@ static short multi(const short *in16, short *out7, void *buf)
         printf("AES: evnt_multi asked: MU_M1 %s %d %d %d %d\n", in16[4] ? "out of" : "into", in16[5], in16[6],
                in16[7], in16[8]);
     server(25, in16, 16, NULL, 0, out, msg, 16);
+    if (out[0] & MU_KEYBD)
+        out[5] = key_byte(out[5]);          /* its byte in this program's 8-bit set (D75) */
     memcpy(out7, out, 7 * sizeof(short));
     if ((out[0] & (MU_KEYBD | MU_BUTTON | MU_M1 | MU_M2)) && getenv("AESTRACE")) {
         if (out[0] & MU_KEYBD)
@@ -421,13 +450,12 @@ long ot_key_unicode(void)
 long ot_key_char(short key)
 {
     int c = key & 0xFF;
-    if (gs && me > 0 && gs->slot[me].ukey_word == key && gs->slot[me].ukey)
+    if (gs && me > 0 && gs->slot[me].ukey && (gs->slot[me].ukey_word == key || key == key_out))
         return (long)gs->slot[me].ukey;
     if (c < 0x80)
         return c;
-    const char *v = getenv("ATARICP");
-    const uint16_t *set = atari_set_high(v && *v ? v : "ST");
-    return set ? set[c - 0x80] : c;
+    const uint16_t *set = key_set();
+    return set[c - 0x80] ? set[c - 0x80] : c;
 }
 
 /* N9e: a VNC viewer's input, to GEM.PRG (VNCSRV.PRG's alone, which GEM.PRG checks) */

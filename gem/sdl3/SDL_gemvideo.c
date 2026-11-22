@@ -4,8 +4,8 @@
  * The bare-metal edition's driver (its SDL video driver, G12, D64), on GemX:
  * SDL's own build, unpatched, takes it as its private driver
  * (SDL_VIDEO_DRIVER_PRIVATE, PRIVATE_bootstrap, the first SDL tries).  A
- * key past ASCII comes from GemX's AES in the layout's Atari character
- * set, a byte a key: its Unicode (ATARICP's set, ST by default) as text.
+ * key past ASCII comes from GemX's AES as its Unicode (ot_key_char; a
+ * byte past 0x7F GemX's PC code page's, CODEPAGE, D75) as text.
  *
  * The program is a GEM program of its own (AES.SLB, VDI.SLB).  An SDL
  * window is an AES window, its work area the window's pixels: a

@@ -848,3 +848,21 @@ msgstr "[1][На этом компьютере нет|архиватора (bsdt
 
 msgid "[1][The archive was not made.][ OK ]"
 msgstr "[1][Архив не создан.][ OK ]"
+
+msgid "Code pages"
+msgstr "Кодовые страницы"
+
+msgid "United States"
+msgstr "США"
+
+msgid "Western Europe"
+msgstr "Западная Европа"
+
+msgid "Central Europe"
+msgstr "Центральная Европа"
+
+msgid "Arabic"
+msgstr "Арабский"
+
+msgid "Text and file names: UTF-8"
+msgstr "Тексты и имена файлов: UTF-8"

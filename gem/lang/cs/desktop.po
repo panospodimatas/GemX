@@ -848,3 +848,21 @@ msgstr "[1][Na tomto počítači není|archivátor (bsdtar).][ OK ]"
 
 msgid "[1][The archive was not made.][ OK ]"
 msgstr "[1][Archiv nebyl vytvořen.][ OK ]"
+
+msgid "Code pages"
+msgstr "Kódové stránky"
+
+msgid "United States"
+msgstr "Spojené státy"
+
+msgid "Western Europe"
+msgstr "Západní Evropa"
+
+msgid "Central Europe"
+msgstr "Střední Evropa"
+
+msgid "Arabic"
+msgstr "Arabština"
+
+msgid "Text and file names: UTF-8"
+msgstr "Texty a názvy souborů: UTF-8"

@@ -1216,7 +1216,15 @@ static void lang_from_settings(void)
         snprintf(lang, sizeof(lang), "%s.UTF-8", loc);
         setenv("LANG", lang, 1);
     }
-    printf("GEM: LANG %s\n", getenv("LANG") ? getenv("LANG") : "(none)");
+    /* the locale's 8-bit sets (D75; the user, 2026-11-22): GemX's PC code page, the Atari programs' set */
+    unsigned pc;
+    const char *atari;
+    char cps[8];
+    gemsys_codepages(getenv("LANG"), &pc, &atari);
+    snprintf(cps, sizeof(cps), "%u", pc);
+    setenv("CODEPAGE", cps, 1);
+    setenv("ATARICP", atari, 1);
+    printf("GEM: LANG %s, CODEPAGE %s, ATARICP %s\n", getenv("LANG") ? getenv("LANG") : "(none)", cps, atari);
     fflush(stdout);
 }
 

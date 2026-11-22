@@ -16,6 +16,8 @@
 #   - The Console (bash): cat > a file, Compose ' e and the Greek layout's a typed, the file read back;
 #     its cursor's blink from INPUT.INF at its start (off), then on again (setinput 3 yes).
 #   - An AES dialog's field (tests/gem/fieldt.c, form_do): Compose ' e, Greek a, Return -- "éα".
+#   - A key's byte in GemX's PC code page (tests/gem/keybyte.c, D75): Compose's € D5h in 858, the Arabic
+#     layout's alef 9Fh in 720 (the layouts' Atari sets have neither there); GEM.PRG's CODEPAGE and ATARICP.
 # Screenshots are kept in out\gem0n.
 import os, re, shutil, sys, time
 
@@ -79,7 +81,7 @@ def main(argv):
     gemx.gem()
     libs = ['-L' + os.path.join(gemx.OUT, 'gem'), '-laes', '-lvdi', '-ltos']
     progs = {n: gemx.program([os.path.join(REPO, 'tests', 'gem', n + '.c')], os.path.join(OUT, n), libs,
-                             flags=gemx.gem_flags()) for n in ('setinput', 'fieldt')}
+                             flags=gemx.gem_flags()) for n in ('setinput', 'fieldt', 'keybyte')}
     disk = os.path.join(base0.OUT, 'run.img')
     shutil.copyfile(src, disk)
     shutil.copy(base0.VARS, os.path.join(base0.OUT, 'efivars.fd'))
@@ -106,7 +108,7 @@ def main(argv):
         check('SSH', base0.ssh_ready())
         m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
         base0.ssh('mkdir -p ~/gemt')
-        check('setinput and fieldt copied', all(gem0a.put(p, 'gemt/' + n) for n, p in progs.items()))
+        check('setinput, fieldt and keybyte copied', all(gem0a.put(p, 'gemt/' + n) for n, p in progs.items()))
         base0.ssh('rm -f ~/.config/gemx/INPUT.INF ~/.config/gemx/LANG.INF /tmp/kb.txt /tmp/con.txt; touch /tmp/kb.txt',
                   timeout=30)
 
@@ -215,6 +217,31 @@ def main(argv):
         check('an AES field: "é" by Compose and a Greek letter, 2 characters in its UTF-8 text',
               mm and re.match(r'^é[Ͱ-Ͽ]$', mm.group(1)) and mm.group(2) == '2', text[-300:])
         end_session(out)
+
+        # ---- a key's byte in GemX's PC code page (D75): 858's euro, 720's alef (the layouts' sets have neither) ----
+        for page, what, want_word, want_u, typing in (
+                ('858', "Compose's euro", 0xD5, 0x20AC, lambda: compose('e', 'equal')),
+                ('720', "the Arabic layout's alef", 0x9F, 0x0627, lambda: (setinput('kbd', 'SA'), time.sleep(1),
+                                                                          m.keys('h'), setinput('kbd', 'US'),
+                                                                          time.sleep(1)))):
+            out = '/tmp/gem0n-keybyte-%s.out' % page
+            start('%s /X %skeybyte %s' % (GEM, T, page), out)
+            text = log(out, r'^KEYBYTE: ready', 60)
+            given = re.search(r'^KEYBYTE: CODEPAGE (\S+), ATARICP (\S+)$', text, re.M)
+            if page == '858':
+                check("GEM.PRG gives every program the locale's sets (CODEPAGE %s, ATARICP %s)" %
+                      (given.group(1) if given else '?', given.group(2) if given else '?'),
+                      given and given.group(1) in ('437', '858') and given.group(2) == 'ST', text[-300:])
+            time.sleep(2)
+            typing()
+            time.sleep(1)
+            m.keys('ret')
+            text = log(out, r'^KEYBYTE: done', 20)
+            keys = [(int(a, 16), int(b, 16)) for a, b in re.findall(r'^KEYBYTE: ([0-9A-F]{4}) U\+([0-9A-F]+)$', text, re.M)]
+            hit = [k for k in keys if k[1] == want_u]
+            check('%s: its byte %02Xh in code page %s' % (what, hit[0][0] & 0xFF if hit else 0, page),
+                  hit and (hit[0][0] & 0xFF) == want_word, text[-300:])
+            end_session(out)
         base0.ssh('poweroff')
         m.ended(60)
     finally:

@@ -848,3 +848,21 @@ msgstr "[1][Bu makinede arşivleyici|(bsdtar) yok.][ OK ]"
 
 msgid "[1][The archive was not made.][ OK ]"
 msgstr "[1][Arşiv oluşturulamadı.][ OK ]"
+
+msgid "Code pages"
+msgstr "Kod sayfaları"
+
+msgid "United States"
+msgstr "Amerika Birleşik Devletleri"
+
+msgid "Western Europe"
+msgstr "Batı Avrupa"
+
+msgid "Central Europe"
+msgstr "Orta Avrupa"
+
+msgid "Arabic"
+msgstr "Arapça"
+
+msgid "Text and file names: UTF-8"
+msgstr "Metinler ve dosya adları: UTF-8"

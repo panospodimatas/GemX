@@ -82,14 +82,16 @@ static void *at(unsigned long off)
     return off && off < rs.size ? rs.file + off : NULL;
 }
 
-/* the file's character set (D75): an ST's file the Atari's (ATARICP,
- * GemX's names, ST by default), a PC's the DOS code page (CODEPAGE,
- * 437 by default) */
+/* the file's character set (D75): a file keeps its origin's -- an ST's the
+ * Atari's (ATARICP, GemX's names, ST by default), a PC's GemX's PC code
+ * page (CODEPAGE, 858 by default) */
 static const uint16_t *file_page(int be)
 {
-    const char *v = getenv(be ? "ATARICP" : "CODEPAGE");
-    const uint16_t *t = !v ? NULL : be ? atari_set_high(v) : codepage_high((unsigned)atoi(v));
-    return t ? t : be ? atari_st_high : cp437_high;
+    if (!be)
+        return codepage_now();
+    const char *v = getenv("ATARICP");
+    const uint16_t *t = v ? atari_set_high(v) : NULL;
+    return t ? t : atari_st_high;
 }
 
 /* s as it is when it reads as UTF-8 (ASCII, or a resource made for

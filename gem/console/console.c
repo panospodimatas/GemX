@@ -37,8 +37,8 @@
  * pseudo-terminal (openpty, as sshd): its own session, the terminal its
  * controlling one, TERM=xterm, in HOME; the window's size is the
  * terminal's (TIOCSWINSZ, which signals SIGWINCH).  A key is sent as an
- * xterm sends it: a character in UTF-8 (the layout's Atari character
- * set's, ATARICP), the arrows, Home, End, Insert, Delete, the page keys
+ * xterm sends it: a character in UTF-8 (the key's Unicode, or its byte in
+ * GemX's PC code page, CODEPAGE), the arrows, Home, End, Insert, Delete, the page keys
  * and F1-F10 as their escape sequences.  Its menu bar: Console (About),
  * File with New Window (another of the user's shell), New EmuCon Window
  * (/bin/emucon, the bare-metal edition's console on the system's paths, D12) and Close.
@@ -1015,14 +1015,10 @@ static void key(short k, short ks)
     if (ascii) {
         if (ascii < 0x80) {
             con_send(&ascii, 1);
-        } else {                            /* the layout's character: its set's Unicode, in UTF-8 */
+        } else {                            /* the key's byte: GemX's PC code page's character, in UTF-8 (D75) */
             static const uint16_t *set;
-            if (!set) {
-                const char *v = getenv("ATARICP");
-                set = v ? atari_set_high(v) : NULL;
-                if (!set)
-                    set = atari_st_high;
-            }
+            if (!set)
+                set = codepage_now();
             char o[4];
             int n = set[ascii - 0x80] ? utf8(set[ascii - 0x80], o) : 0;
             if (n)

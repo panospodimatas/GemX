@@ -99,6 +99,13 @@ long gemsys_idt_set(long idt);
 /* _IDT now: the date and time format (bit 12: a 24-hour clock; bits 8-9 the date's order; the low byte its
  * separator); -1 none set */
 long gemsys_idt_get(void);
+/* a locale's ("el_GR", or LANG's "el_GR.UTF-8") 8-bit sets (D75; the user, 2026-11-22): GemX's, a PC code page
+ * (*pc: 858 Western, 437 the United States, 737 Greek, 866 Russian, 852 Central Europe, 857 Turkish, 720 Arabic),
+ * and the Atari programs' under GEM68 (*atari: ST, GR, RU, L2 or TR) */
+void gemsys_codepages(const char *locale, unsigned *pc, const char **atari);
+/* a PC code page's and an Atari set's names in English (for gettext), the number or the name itself if unknown */
+const char *gemsys_pc_page_name(unsigned pc);
+const char *gemsys_atari_set_name(const char *atari);
 /* Ctrl+Shift's chords let go, counted (Ssystem 'KS'); a dual keyboard's halves switched by them (on), or not;
  * a layout's name in its own language ("Deutsch (QWERTZ)"), its short name if not known */
 long gemsys_keyb_chords(void);

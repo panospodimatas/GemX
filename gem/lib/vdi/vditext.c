@@ -12,7 +12,7 @@
  * grey with light hinting (D23), at 96 dpi: a point is 4/3 of a pixel.
  *
  * A string is code points (intin), which the bindings make of UTF-8 -- a
- * byte outside UTF-8 read in the Atari's character set (ATARICP, ST by
+ * byte outside UTF-8 read in GemX's PC code page (CODEPAGE, 858 by
  * default): an old program's own strings.  The text's height is the font's ascent in pixels (vst_height), or its
  * size in points (vst_point).  In replace mode the text's cell is pen 0
  * behind it, in transparent the glyphs alone.  Effects: bold (the bold
@@ -1229,9 +1229,10 @@ static const uint16_t atari_low[32] = {
     '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 0x0259, 0, 0, 0, 0, 0,
 };
 
-/* a byte that is no part of UTF-8 -- an old program's own strings, in its
- * Atari's character set (CF-Lib's, WinDom's, FlyDials' umlauts): that
- * set's character (ATARICP, GemX's names, ST by default; D75) */
+/* a byte that is no part of UTF-8 -- an old program's own strings, in
+ * GemX's 8-bit set (a ported program built with a PC code page): that
+ * page's character (CODEPAGE, 858 by default; D75, the user's 2026-11-22).
+ * The Atari programs' bytes never come here: GEM68 makes them UTF-8. */
 static unsigned legacy(unsigned b)
 {
     if (b < 0x20)
@@ -1239,12 +1240,8 @@ static unsigned legacy(unsigned b)
     if (b == 0x7F)
         return 0x2302;
     static const uint16_t *set;
-    if (!set) {
-        const char *v = getenv("ATARICP");
-        set = v ? atari_set_high(v) : NULL;
-        if (!set)
-            set = atari_st_high;
-    }
+    if (!set)
+        set = codepage_now();
     return set[b - 0x80] ? set[b - 0x80] : '?';
 }
 

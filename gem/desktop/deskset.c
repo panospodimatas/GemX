@@ -258,55 +258,47 @@ static const char *const scr_modes[] = { NULL, "640 x 480", "800 x 600", "1024 x
  * (LANG, "el_GR.UTF-8"); C9b5c: the region's formats -- the date's and time's as the bare-metal edition's _IDT has them
  * (include/biosdefs.h: 1000h 24 hours, 100h the day first, 200h the year first, the low byte the
  * separator), a number's decimal mark and thousands' separator, money's sign and where it goes (0 before,
- * 1 before with a blank, 2 after with a blank) -- its usual keyboard, the bare-metal edition's name for it; and the Atari
- * ST's character set (the bare-metal edition's) */
+ * 1 before with a blank, 2 after with a blank) -- and its usual keyboard, the bare-metal edition's name for it.  Its
+ * 8-bit sets, GemX's PC code page and the Atari programs', are gemsys_codepages' (D75) */
 static const struct locale locales[] = {
-    { "en_US", "English (United States)", 0x002F, ".", ",", "$", 0, "US", "ST" },
-    { "en_GB", "English (United Kingdom)", 0x112F, ".", ",", "\xC2\xA3", 0, "UK", "ST" },
-    { "en_AU", "English (Australia)", 0x012F, ".", ",", "$", 0, "US", "ST" },
+    { "en_US", "English (United States)", 0x002F, ".", ",", "$", 0, "US" },
+    { "en_GB", "English (United Kingdom)", 0x112F, ".", ",", "\xC2\xA3", 0, "UK" },
+    { "en_AU", "English (Australia)", 0x012F, ".", ",", "$", 0, "US" },
     { "el_GR", "\xCE\x95\xCE\xBB\xCE\xBB\xCE\xB7\xCE\xBD\xCE\xB9\xCE\xBA\xCE\xAC (\xCE\x95\xCE\xBB\xCE\xBB\xCE\xAC\xCE\xB4\xCE\xB1)",
-      0x112F, ",", ".", "\xE2\x82\xAC", 2, "GR", "GR" },
-    { "de_DE", "Deutsch (Deutschland)", 0x112E, ",", ".", "\xE2\x82\xAC", 2, "DE", "ST" },
-    { "de_CH", "Deutsch (Schweiz)", 0x112E, ".", "\xE2\x80\x99", "CHF", 1, "SG", "ST" },
-    { "fr_FR", "Fran\xC3\xA7" "ais (France)", 0x112F, ",", " ", "\xE2\x82\xAC", 2, "FR", "ST" },
-    { "fr_BE", "Fran\xC3\xA7" "ais (Belgique)", 0x112F, ",", " ", "\xE2\x82\xAC", 2, "FR", "ST" },
-    { "fr_CA", "Fran\xC3\xA7" "ais (Canada)", 0x122D, ",", " ", "$", 2, "US", "ST" },
-    { "nl_NL", "Nederlands (Nederland)", 0x112D, ",", ".", "\xE2\x82\xAC", 1, "NL", "ST" },
-    { "es_ES", "Espa\xC3\xB1ol (Espa\xC3\xB1" "a)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "ES", "ST" },
-    { "es_MX", "Espa\xC3\xB1ol (M\xC3\xA9xico)", 0x112F, ".", ",", "$", 0, "ES", "ST" },
-    { "it_IT", "Italiano (Italia)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "IT", "ST" },
-    { "pt_PT", "Portugu\xC3\xAAs (Portugal)", 0x112F, ",", " ", "\xE2\x82\xAC", 2, "PT", "ST" },
-    { "pt_BR", "Portugu\xC3\xAAs (Brasil)", 0x112F, ",", ".", "R$", 1, "PT", "ST" },
-    { "da_DK", "Dansk (Danmark)", 0x112E, ",", ".", "kr.", 2, "DK", "ST" },
-    { "sv_SE", "Svenska (Sverige)", 0x122D, ",", " ", "kr", 2, "SE", "ST" },
-    { "no_NO", "Norsk bokm\xC3\xA5l (Norge)", 0x112E, ",", " ", "kr", 1, "NO", "ST" },  /* "no": the bare-metal edition's, its catalogues' */
-    { "fi_FI", "Suomi (Suomi)", 0x112E, ",", " ", "\xE2\x82\xAC", 2, "FI", "ST" },
-    { "ca_ES", "Catal\xC3\xA0 (Espanya)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "ES", "ST" },
-    { "cs_CZ", "\xC4\x8C" "e\xC5\xA1tina (\xC4\x8C" "esko)", 0x112E, ",", " ", "K\xC4\x8D", 2, "CZ", "L2" },
-    { "ro_RO", "Rom\xC3\xA2n\xC4\x83 (Rom\xC3\xA2nia)", 0x112E, ",", ".", "lei", 2, "RO", "L2" },
-    { "pl_PL", "Polski (Polska)", 0x112E, ",", " ", "z\xC5\x82", 2, "PL", "L2" },
-    { "hu_HU", "Magyar (Magyarorsz\xC3\xA1g)", 0x122E, ",", " ", "Ft", 2, "HU", "L2" },
-    { "tr_TR", "T\xC3\xBCrk\xC3\xA7" "e (T\xC3\xBCrkiye)", 0x112E, ",", ".", "\xE2\x82\xBA", 0, "TR", "TR" },
+      0x112F, ",", ".", "\xE2\x82\xAC", 2, "GR" },
+    { "de_DE", "Deutsch (Deutschland)", 0x112E, ",", ".", "\xE2\x82\xAC", 2, "DE" },
+    { "de_CH", "Deutsch (Schweiz)", 0x112E, ".", "\xE2\x80\x99", "CHF", 1, "SG" },
+    { "fr_FR", "Fran\xC3\xA7" "ais (France)", 0x112F, ",", " ", "\xE2\x82\xAC", 2, "FR" },
+    { "fr_BE", "Fran\xC3\xA7" "ais (Belgique)", 0x112F, ",", " ", "\xE2\x82\xAC", 2, "FR" },
+    { "fr_CA", "Fran\xC3\xA7" "ais (Canada)", 0x122D, ",", " ", "$", 2, "US" },
+    { "nl_NL", "Nederlands (Nederland)", 0x112D, ",", ".", "\xE2\x82\xAC", 1, "NL" },
+    { "es_ES", "Espa\xC3\xB1ol (Espa\xC3\xB1" "a)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "ES" },
+    { "es_MX", "Espa\xC3\xB1ol (M\xC3\xA9xico)", 0x112F, ".", ",", "$", 0, "ES" },
+    { "it_IT", "Italiano (Italia)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "IT" },
+    { "pt_PT", "Portugu\xC3\xAAs (Portugal)", 0x112F, ",", " ", "\xE2\x82\xAC", 2, "PT" },
+    { "pt_BR", "Portugu\xC3\xAAs (Brasil)", 0x112F, ",", ".", "R$", 1, "PT" },
+    { "da_DK", "Dansk (Danmark)", 0x112E, ",", ".", "kr.", 2, "DK" },
+    { "sv_SE", "Svenska (Sverige)", 0x122D, ",", " ", "kr", 2, "SE" },
+    { "no_NO", "Norsk bokm\xC3\xA5l (Norge)", 0x112E, ",", " ", "kr", 1, "NO" },  /* "no": the bare-metal edition's, its catalogues' */
+    { "fi_FI", "Suomi (Suomi)", 0x112E, ",", " ", "\xE2\x82\xAC", 2, "FI" },
+    { "ca_ES", "Catal\xC3\xA0 (Espanya)", 0x112F, ",", ".", "\xE2\x82\xAC", 2, "ES" },
+    { "cs_CZ", "\xC4\x8C" "e\xC5\xA1tina (\xC4\x8C" "esko)", 0x112E, ",", " ", "K\xC4\x8D", 2, "CZ" },
+    { "ro_RO", "Rom\xC3\xA2n\xC4\x83 (Rom\xC3\xA2nia)", 0x112E, ",", ".", "lei", 2, "RO" },
+    { "pl_PL", "Polski (Polska)", 0x112E, ",", " ", "z\xC5\x82", 2, "PL" },
+    { "hu_HU", "Magyar (Magyarorsz\xC3\xA1g)", 0x122E, ",", " ", "Ft", 2, "HU" },
+    { "tr_TR", "T\xC3\xBCrk\xC3\xA7" "e (T\xC3\xBCrkiye)", 0x112E, ",", ".", "\xE2\x82\xBA", 0, "TR" },
     { "ru_RU", "\xD0\xA0\xD1\x83\xD1\x81\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB9 (\xD0\xA0\xD0\xBE\xD1\x81\xD1\x81\xD0\xB8\xD1\x8F)",
-      0x112E, ",", " ", "\xE2\x82\xBD", 2, "RU", "RU" },
+      0x112E, ",", " ", "\xE2\x82\xBD", 2, "RU" },
     { "ar_SA", "\xD8\xA7\xD9\x84\xD8\xB9\xD8\xB1\xD8\xA8\xD9\x8A\xD8\xA9 (\xD8\xA7\xD9\x84\xD8\xB3\xD8\xB9\xD9\x88\xD8\xAF\xD9\x8A\xD8\xA9)",
-      0x112F, ".", ",", "\xD8\xB1.\xD8\xB3", 2, "SA", "ST" },
+      0x112F, ".", ",", "\xD8\xB1.\xD8\xB3", 2, "SA" },
 };
 #define NLOCALES        (int)(sizeof(locales) / sizeof(locales[0]))
 
-/* the bare-metal edition's sets, by name */
-static const char *atari_set_name(const char *a)
-{
-    static const struct { const char *n, *name; } sets[] = {
-        { "ST", "Atari ST" }, { "GR", N_("Greek") }, { "RU", N_("Russian") }, { "L2", N_("Latin 2") },
-        { "TR", N_("Turkish") },
-        { "KM", "Kamenick\xC3\xBD" },
-    };
-    for (size_t k = 0; k < sizeof(sets) / sizeof(sets[0]); k++)
-        if (!strcmp(sets[k].n, a))
-            return sets[k].name;
-    return a;
-}
+/* the code pages' and the Atari sets' names gemsys gives in English, for desktop.po (D75) */
+static const char *const set_words[] __attribute__((unused)) = {
+    N_("United States"), N_("Western Europe"), N_("Greek"), N_("Russian"), N_("Central Europe"), N_("Turkish"),
+    N_("Arabic"), N_("Latin 2"),
+};
 
 const struct locale *locale_of(const char *loc)
 {
@@ -318,7 +310,7 @@ const struct locale *locale_of(const char *loc)
 
 /* ~/.config/gemx/LANG.INF's choices: read, and written whole */
 struct desk_choice
-    choice;                                     /* country, codepage: the bare-metal edition's, read and kept, not used */
+    choice;                                     /* country: the bare-metal edition's, read and kept, not used */
 
 static int choice_entry(void *c, const char *section, const char *k, const char *v, int line)
 {
@@ -438,13 +430,17 @@ static void kbd_name(const char *kn, char *out, size_t n)
     snprintf(out, n, "%.39s", gemsys_keyb_long_name(kn));
 }
 
-/* the locale now: its name and formats, the emulated programs' code pages */
+/* the locale now: its name and formats, its 8-bit sets -- GemX's PC code page, the Atari programs' (D75) */
 static void locale_texts(void)
 {
     const struct locale *l = locale_of(choice.locale);
+    unsigned pc;
+    const char *atari;
+    gemsys_codepages(choice.locale, &pc, &atari);
     snprintf(st_locale_s, sizeof(st_locale_s), "%s", l ? l->name : choice.locale);
-    snprintf(st_cps_s[0], sizeof(st_cps_s[0]), "%-10s %s  %s", "ATARI", choice.ataricp, _(atari_set_name(choice.ataricp)));
-    st_cps_s[1][0] = st_cps_s[2][0] = 0;            /* no DOS86, GEM86 (C9b5a) */
+    snprintf(st_cps_s[0], sizeof(st_cps_s[0]), "PC  %u  %s", pc, _(gemsys_pc_page_name(pc)));
+    snprintf(st_cps_s[1], sizeof(st_cps_s[1]), "Atari  %s  %s", atari, _(gemsys_atari_set_name(atari)));
+    snprintf(st_cps_s[2], sizeof(st_cps_s[2]), "%s", _("Text and file names: UTF-8"));
     sample(choice.country);
 }
 
@@ -1109,10 +1105,15 @@ static short settings_handler(DIALOG *d, EVNT *e, short obj, short clicks, void 
         int k = set_popup(st_locale, names, NLOCALES, cur);
         if (k >= 0) {
             const struct locale *l = &locales[k];
-            char lang[16];
+            char lang[16], cps[8];
+            unsigned pc;
+            const char *atari;
+            gemsys_codepages(l->loc, &pc, &atari);  /* its 8-bit sets: GemX's PC code page, the Atari programs' (D75) */
             snprintf(choice.locale, sizeof(choice.locale), "%s", l->loc);
             snprintf(choice.language, sizeof(choice.language), "%.2s", l->loc);
-            snprintf(choice.ataricp, sizeof(choice.ataricp), "%s", l->atari);
+            snprintf(choice.ataricp, sizeof(choice.ataricp), "%s", atari);
+            choice.codepage = pc;
+            snprintf(cps, sizeof(cps), "%u", pc);
             if (!strstr(choice.keyboards, l->kbd) && strlen(choice.keyboards) + 4 < sizeof(choice.keyboards)) {
                 size_t kl = strlen(choice.keyboards);  /* its keyboard among the person's, not in force (C9b5c) */
                 snprintf(choice.keyboards + kl, sizeof(choice.keyboards) - kl, "%s%s", kl ? "," : "", l->kbd);
@@ -1121,9 +1122,10 @@ static short settings_handler(DIALOG *d, EVNT *e, short obj, short clicks, void 
             gemsys_idt_set(l->idt);                 /* its date and time format: the bare-metal edition's _IDT (C9b5c) */
             snprintf(lang, sizeof(lang), "%s.UTF-8", l->loc);            /* always UTF-8 (D20) */
             tell_programs("LANG", lang);
-            tell_programs("ATARICP", l->atari);                         /* the Atari ST's */
+            tell_programs("CODEPAGE", cps);                             /* GemX's 8-bit set */
+            tell_programs("ATARICP", atari);                            /* the Atari programs' */
             ot_lang_changed();                  /* every program told, this one too: AP_LANG (D105) */
-            printf("DESKTOP: settings: locale %s, the ST's set %s\n", lang, l->atari);
+            printf("DESKTOP: settings: locale %s, the PC code page %u, the ST's set %s\n", lang, pc, atari);
             fflush(stdout);
         }
     } else if (obj == st_kadd || obj == st_krm || obj == st_kup || obj == st_kdn || kbd_row(obj) >= 0) {
@@ -1245,9 +1247,12 @@ void settings(void)
                     break;
                 }
     }
-    if (!choice.ataricp[0]) {
-        const char *a = getenv("ATARICP");
-        snprintf(choice.ataricp, sizeof(choice.ataricp), "%.2s", a && a[0] ? a : "ST");
+    {                                           /* the locale's 8-bit sets, always (D75) */
+        unsigned pc;
+        const char *a;
+        gemsys_codepages(choice.locale, &pc, &a);
+        snprintf(choice.ataricp, sizeof(choice.ataricp), "%.2s", a);
+        choice.codepage = pc;
     }
     st_nl = 0;
     for (size_t k = 0; k < sizeof(langs_known) / sizeof(langs_known[0]) && st_nl < LANGS_MAX; k++)
@@ -1386,7 +1391,7 @@ void settings(void)
     static char s_locale[128], s_formats[96], s_cps[160], s_note[192];
     snprintf(s_locale, sizeof(s_locale), "%s", _("Language and region"));
     snprintf(s_formats, sizeof(s_formats), "%s", _("Formats"));
-    snprintf(s_cps, sizeof(s_cps), "%s", _("The Atari ST programs' character set"));
+    snprintf(s_cps, sizeof(s_cps), "%s", _("Code pages"));
     snprintf(s_note, sizeof(s_note), "%s", _("Programs started from now on use these."));
     short lp = st_page[SC_LOCALE];
     st_add(lp, G_STRING, 0, 0, (OBSPEC){ .free_string = s_locale }, 0, 2, pw, 18);
@@ -1573,8 +1578,9 @@ void settings(void)
                st[st_tz].ob_height, st_tz_s, nst);
         fflush(stdout);
     }
-    printf("DESKTOP: settings: %s, %s, the ST's set %s, keyboard %s\n", cat_words[set_cur], choice.locale,
-           choice.ataricp, choice.keyboard);
+    printf("DESKTOP: settings: %s, %s, the PC code page %u, the ST's set %s, keyboard %s; code pages: %s | %s | %s\n",
+           cat_words[set_cur], choice.locale, choice.codepage, choice.ataricp, choice.keyboard, st_cps_s[0],
+           st_cps_s[1], st_cps_s[2]);
     fflush(stdout);
 }
 

@@ -848,3 +848,21 @@ msgstr "[1][Intet arkivprogram (bsdtar)|på denne maskine.][ OK ]"
 
 msgid "[1][The archive was not made.][ OK ]"
 msgstr "[1][Arkivet blev ikke lavet.][ OK ]"
+
+msgid "Code pages"
+msgstr "Tegntabeller"
+
+msgid "United States"
+msgstr "USA"
+
+msgid "Western Europe"
+msgstr "Vesteuropa"
+
+msgid "Central Europe"
+msgstr "Centraleuropa"
+
+msgid "Arabic"
+msgstr "Arabisk"
+
+msgid "Text and file names: UTF-8"
+msgstr "Tekst og filnavne: UTF-8"

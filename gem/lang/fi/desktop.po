@@ -848,3 +848,21 @@ msgstr "[1][Koneessa ei ole|arkistointiohjelmaa (bsdtar).][ OK ]"
 
 msgid "[1][The archive was not made.][ OK ]"
 msgstr "[1][Arkistoa ei tehty.][ OK ]"
+
+msgid "Code pages"
+msgstr "Merkistöt"
+
+msgid "United States"
+msgstr "Yhdysvallat"
+
+msgid "Western Europe"
+msgstr "Länsi-Eurooppa"
+
+msgid "Central Europe"
+msgstr "Keski-Eurooppa"
+
+msgid "Arabic"
+msgstr "Arabia"
+
+msgid "Text and file names: UTF-8"
+msgstr "Tekstit ja tiedostonimet: UTF-8"
