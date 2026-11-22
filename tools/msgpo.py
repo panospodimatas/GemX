@@ -15,8 +15,9 @@ The key stays when the English is reworded; two equal English words that
 want different translations are two keys.  A .msg's \\n is a line's end.
 
 "packs" makes OUT/res_NAME for the build: RESDIR's files, and LL/strings.msg
-from each PODIR/LL.po, its keys with a translation (the others NAppGUI
-takes from the default pack).  The language folder is the language alone,
+from each PODIR/LL.po, every key: its translation, or the English where
+the .po has none (what NAppGUI would take from the default pack; nrc
+fails a language with a gap, WITH_WARNINGS).  The language folder is the language alone,
 "el": the program asks NAppGUI for LANG's language (el_GR.UTF-8: "el").
 "po" turns a pack someone wrote by hand (RESDIR/LL_cc/strings.msg) into
 its .po, once.
@@ -98,9 +99,8 @@ def packs(resdir, podir, out):
         os.makedirs(os.path.join(dst, ll))
         with open(os.path.join(dst, ll, 'strings.msg'), 'w', encoding='utf-8', newline='\n') as o:
             o.write('/* %s in %s: made by tools/msgpo.py from po/%s */\n\n' % (name, ll, f))
-            for key, _ in base:
-                if tr.get(key):
-                    o.write('%-24s %s\n' % (key, remsg(tr[key])))
+            for key, english in base:      # (no translation: the English, as NAppGUI would take it; nrc fails a gap)
+                o.write('%-24s %s\n' % (key, remsg(tr[key]) if tr.get(key) else english))
     return dst
 
 
