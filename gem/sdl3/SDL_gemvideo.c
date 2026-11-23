@@ -276,6 +276,51 @@ static void GEM_SetWindowSize(SDL_VideoDevice *_this, SDL_Window *window)
     SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_RESIZED, d->work.g_w, d->work.g_h);
 }
 
+/* ---- the pointer (X15d) ----
+ * GEM's pointer is the screen's one: a program that hides its pointer (SDL_HideCursor -- Hatari, a game drawing
+ * its own) hides GEM's while the screen is its own (full screen); in a window GEM's stays, the desktop's too.
+ * graf_mouse's M_OFF and M_ON are counted, so a blit's own pair nests inside. */
+static bool ptr_want_hidden, ptr_hidden, screen_full;
+
+static void pointer_apply(void)
+{
+    bool h = ptr_want_hidden && screen_full;
+    if (h && !ptr_hidden)
+        graf_mouse(M_OFF, NULL);
+    else if (!h && ptr_hidden)
+        graf_mouse(M_ON, NULL);
+    ptr_hidden = h;
+}
+
+static SDL_Cursor *GEM_NewCursor(void)      /* GEM's arrow, whatever SDL asks for: the AES has the one form */
+{
+    return (SDL_Cursor *)SDL_calloc(1, sizeof(SDL_Cursor));
+}
+
+static SDL_Cursor *GEM_CreateCursor(SDL_Surface *surface, int hot_x, int hot_y)
+{
+    (void)surface, (void)hot_x, (void)hot_y;
+    return GEM_NewCursor();
+}
+
+static SDL_Cursor *GEM_CreateSystemCursor(SDL_SystemCursor id)
+{
+    (void)id;
+    return GEM_NewCursor();
+}
+
+static void GEM_FreeCursor(SDL_Cursor *cursor)
+{
+    SDL_free(cursor);
+}
+
+static bool GEM_ShowCursor(SDL_Cursor *cursor)  /* NULL: hidden */
+{
+    ptr_want_hidden = cursor == NULL;
+    pointer_apply();
+    return true;
+}
+
 /* the program's own screen: taken, what was on it kept (form_dial's
  * FMD_START, which keeps 3 pixels round what it is given); given back,
  * the screen as it was put back */
@@ -290,7 +335,11 @@ static void own_screen(SDL_WindowData *d, bool take)
         d->full = true;
         if (ot_screen_own)
             ot_screen_own(1);               /* GEM.PRG shows each frame as it is drawn, the update held all along */
+        screen_full = true;
+        pointer_apply();
     } else {
+        screen_full = false;
+        pointer_apply();                    /* GEM's pointer back before the screen is */
         d->full = false;
         if (ot_screen_own)
             ot_screen_own(0);
@@ -548,6 +597,12 @@ static bool GEM_VideoInit(SDL_VideoDevice *_this)
     mode.h = scr_h;
     if (SDL_AddBasicVideoDisplay(&mode) == 0)
         return false;
+    SDL_Mouse *mouse = SDL_GetMouse();      /* X15d: SDL_HideCursor hides GEM's pointer on a full screen */
+    mouse->CreateCursor = GEM_CreateCursor;
+    mouse->CreateSystemCursor = GEM_CreateSystemCursor;
+    mouse->ShowCursor = GEM_ShowCursor;
+    mouse->FreeCursor = GEM_FreeCursor;
+    SDL_SetDefaultCursor(GEM_NewCursor());
     return true;
 }
 

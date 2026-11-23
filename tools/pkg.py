@@ -185,7 +185,7 @@ RECIPES = {
     # cports' options; no audio or video servers yet: GEM's video driver (X5h, the pre step), dummy and
     # offscreen (KMS: X7); ALSA (X5j: dlopen'd, the default device, dmix)
     'sdl3': {'style': 'cmake', 'pre': 'sdl3_gem', 'deps': ['cairo', 'freetype', 'fribidi', 'libdrm', 'alsa-lib'],
-        'cmake': ['-DCMAKE_BUILD_TYPE=Release', '-DSDL_ALSA=ON', '-DSDL_ALSA_SHARED=ON', '-DSDL_PULSEAUDIO=OFF', '-DSDL_PIPEWIRE=OFF', '-DSDL_JACK=OFF',
+        'cmake': ['-DCMAKE_BUILD_TYPE=Release', '-DSDL_ALSA=ON', '-DSDL_ALSA_SHARED=OFF', '-DSDL_PULSEAUDIO=OFF', '-DSDL_PIPEWIRE=OFF', '-DSDL_JACK=OFF',
         '-DSDL_SNDIO=OFF', '-DSDL_X11=OFF', '-DSDL_WAYLAND=OFF', '-DSDL_KMSDRM=OFF', '-DSDL_OPENGL=OFF',
         '-DSDL_OPENGLES=OFF', '-DSDL_VULKAN=OFF', '-DSDL_DBUS=OFF', '-DSDL_IBUS=OFF', '-DSDL_LIBUDEV=OFF',
         '-DSDL_HIDAPI_LIBUSB=OFF', '-DSDL_LIBURING=OFF', '-DSDL_RPATH=OFF', '-DSDL_TESTS=OFF',

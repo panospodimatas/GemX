@@ -86,7 +86,8 @@ def quit7():
 
 
 def floppy(files, boot=False):
-    """a 720 KB FAT12 floppy as an ST formats one, files [(NAME.EXT, bytes)] in its root"""
+    """a 720 KB FAT12 floppy as an ST formats one, files [(NAME.EXT or FOLDER/NAME.EXT, bytes)]: in its root, or in
+    a folder of the root's (AUTO's)"""
     spc, res, nfat, nroot, total, spf, spt, heads = 2, 1, 2, 112, 1440, 3, 9, 2
     img = bytearray(total * 512)
     bs = bytearray(512)
@@ -111,24 +112,58 @@ def floppy(files, boot=False):
             fat[o] = v & 0xFF
             fat[o + 1] = (fat[o + 1] & 0xF0) | ((v >> 8) & 0x0F)
 
-    root = bytearray(nroot * 32)
     data0 = res + nfat * spf + nroot * 32 // 512
-    clus = 2
-    for k, (name, data) in enumerate(files):
-        base, ext = name.split('.')
+    nxt = [2]
+
+    def entry(name, attr, clus, size):
+        base, _, ext = name.partition('.')
         e = bytearray(32)
         e[0:11] = (base.ljust(8) + ext.ljust(3)).encode('ascii')
-        e[11] = 0x20
+        e[11] = attr
         struct.pack_into('<HH', e, 22, 0x6000, (2026 - 1980) << 9 | 11 << 5 | 23)
-        n = max(1, -(-len(data) // (spc * 512)))
-        struct.pack_into('<HI', e, 26, clus if data else 0, len(data))
-        root[k * 32:k * 32 + 32] = e
-        if data:
-            for c in range(clus, clus + n):
-                fat_set(c, c + 1 if c < clus + n - 1 else 0xFFF)
-            off = (data0 + (clus - 2) * spc) * 512
-            img[off:off + len(data)] = data
-            clus += n
+        struct.pack_into('<HI', e, 26, clus, size)
+        return e
+
+    def put(data):                          # data into the next free clusters, its chain in the FAT: its first
+        if not data:
+            return 0
+        clus = nxt[0]
+        n = -(-len(data) // (spc * 512))
+        assert data0 + (clus - 2 + n) * spc <= total, 'the floppy is full'
+        for c in range(clus, clus + n):
+            fat_set(c, c + 1 if c < clus + n - 1 else 0xFFF)
+        off = (data0 + (clus - 2) * spc) * 512
+        img[off:off + len(data)] = data
+        nxt[0] = clus + n
+        return clus
+
+    root = bytearray(nroot * 32)
+    k = 0
+    dirs = {}                               # FOLDER/NAME.EXT: one folder deep (AUTO's)
+    for name, data in files:
+        if '/' in name:
+            d, f = name.split('/')
+            dirs.setdefault(d, []).append((f, data))
+            continue
+        root[k * 32:k * 32 + 32] = entry(name, 0x20, put(data), len(data))
+        k += 1
+    for d, inside in dirs.items():
+        clus = nxt[0]
+        size = spc * 512                    # one cluster: 32 entries at most
+        assert len(inside) + 2 <= size // 32
+        nxt[0] += 1
+        fat_set(clus, 0xFFF)
+        body = bytearray(size)
+        body[0:32] = entry('.', 0x10, clus, 0)
+        body[0:11] = b'.          '
+        body[32:64] = entry('.', 0x10, 0, 0)
+        body[32:43] = b'..         '
+        for j, (f, data) in enumerate(inside):
+            body[(j + 2) * 32:(j + 3) * 32] = entry(f, 0x20, put(data), len(data))
+        off = (data0 + (clus - 2) * spc) * 512
+        img[off:off + size] = body
+        root[k * 32:k * 32 + 32] = entry(d, 0x10, clus, 0)
+        k += 1
     for f in range(nfat):
         img[(res + f * spf) * 512:(res + (f + 1) * spf) * 512] = fat
     img[(res + nfat * spf) * 512:(res + nfat * spf) * 512 + len(root)] = root
