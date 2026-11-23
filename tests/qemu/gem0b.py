@@ -10,7 +10,8 @@
 # size; DRAW draws three bars and "GemX" through libvdi into the shared screen; GEM.PRG copies
 # the drawn tiles to the display.  QEMU's screendump (QMP) must show the bars in their colours,
 # the text, and the desktop around them (out\gem0b\screen.png kept); when GEM.PRG ends, the
-# console is back.
+# console is back.  Then the screen's mode: the person's SCREEN.INF (Settings, Screen) 1280x1024, and
+# 640x480 asked (GEM_MODE) giving 800x600, the least (the user, 2026-11-23).
 import os, re, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -95,6 +96,35 @@ def main(argv):
         time.sleep(1)
         w2, h2, px2 = m.screendump(os.path.join(OUT, 'after.ppm'))
         check('the console back after GEM.PRG', not near(px2(200, 150), (255, 0, 0)), str(px2(200, 150)))
+        # the screen's mode (the user, 2026-11-23): the one chosen in Settings (SCREEN.INF), never under 800x600
+        for name, prep, want in (('SCREEN.INF 1280x1024', 'mkdir -p ~/.config/gemx; printf "# Settings\\nmode = 1280x1024'
+                                  '\\n" > ~/.config/gemx/SCREEN.INF; ', (1280, 1024)),
+                                 ('640x480 asked: 800x600, the least', 'export GEM_MODE=640x480; ', (800, 600))):
+            ssh('cd /tmp; rm -f /tmp/draw.done; (%s%s /X ~/gemt/draw > /tmp/gem.out 2>&1; echo "GEM.PRG ended with $?" >> '
+                '/tmp/gem.out) </dev/null >/dev/null 2>&1 &' % (prep, GEM))
+            for _ in range(60 * base0.SLOW):
+                time.sleep(1)
+                r, o = ssh('cat /tmp/gem.out')
+                if 'DRAW: drawn' in o or 'ended with' in o:
+                    break
+            for l in o.split('\n'):
+                if l.startswith('GEM: display') or 'the least' in l or 'chosen mode' in l:
+                    print('  ' + l)
+            time.sleep(1.0 * base0.SLOW)
+            w3, h3, px3 = m.screendump(os.path.join(OUT, 'mode.ppm'))
+            if want == (800, 600):
+                base0.png_from_ppm(os.path.join(OUT, 'mode.ppm'), os.path.join(OUT, 'screen-800x600.png'))
+            check('%s: GEM.PRG at %dx%d, the display too' % (name, want[0], want[1]),
+                  'GEM: display /dev/dri/card0, %dx%d' % want in o and (w3, h3) == want and
+                  near(px3(200, 150), (255, 0, 0)), '%dx%d; %s' % (w3, h3, o[-300:]))
+            ssh(': > /tmp/draw.done')
+            for _ in range(30 * base0.SLOW):
+                r, o = ssh('cat /tmp/gem.out')
+                if 'ended with' in o:
+                    break
+                time.sleep(1)
+        check('800x600 the least: said so', 'GEM: 640x480 under the least, 800x600: 800x600' in o, o[-300:])
+        ssh('rm -f ~/.config/gemx/SCREEN.INF')
         ssh('poweroff')
         m.ended(60)
     finally:

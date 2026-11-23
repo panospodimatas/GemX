@@ -248,8 +248,8 @@ static TEDINFO st_wifi_ted, st_wkey_ted;
 static char st_wifi_text[33], st_wifi_tmpl[33], st_wifi_valid[33], st_wkey_text[33], st_wkey_tmpl[33],
     st_wkey_valid[33];
 static char st_net_s[5][96], st_srv_s[3][128], st_scr_now_s[96], st_scr_mode_s[96], st_snd_s[3][160];
-static const char *const scr_modes[] = { NULL, "640 x 480", "800 x 600", "1024 x 768", "1280 x 720", "1280 x 1024",
-                                         "1920 x 1080" };
+static const char *const scr_modes[] = { NULL, "800 x 600", "1024 x 768", "1280 x 720", "1280 x 1024", /* 800x600 */
+                                         "1920 x 1080" };          /* the least (GEM.PRG's display_kms.c) */
 #define NSCR_MODES      (int)(sizeof(scr_modes) / sizeof(scr_modes[0]))
 #define NETWORK_INF     "/etc/network.inf"          /* GemX: the machine's (the Settings overlay), INIT reads it */
 #define SCREEN_INF      pref_path("SCREEN.INF")
