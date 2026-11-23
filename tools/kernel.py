@@ -41,8 +41,19 @@ def version():
     return os.path.basename(tarball())[:-len('.tar.xz')]
 
 
+def patch_hash():
+    """the patches' (and lp64.py's) hash: each set of patches has a tree of its own"""
+    h = hashlib.sha256()
+    for p in patches() + [os.path.join(HERE, 'lp64.py')]:
+        h.update(open(p, 'rb').read())
+    h.update(repr(LP64_HOST).encode())
+    return h.hexdigest()[:16]
+
+
 def srcdir():
-    return os.path.join(SRCROOT, version())
+    """the unpacked tree: D:\\claudelocal\\gemx\\src\\linux-VER-HASH -- one per set of patches, so two
+    worktrees with different patches never unpack over each other's build (X16: one did, mid-build)"""
+    return os.path.join(SRCROOT, version() + '-' + patch_hash()[:8])
 
 
 def patches():
@@ -111,22 +122,24 @@ def links_as_copies(top):
 
 
 def unpack():
-    """The source tree with our patches; redone when the patches change."""
-    h = hashlib.sha256()
-    for p in patches() + [os.path.join(HERE, 'lp64.py')]:
-        h.update(open(p, 'rb').read())
-    h.update(repr(LP64_HOST).encode())
-    stamp = '.gemx-' + h.hexdigest()[:16]
+    """The source tree with our patches (its own folder per set of patches: srcdir)."""
+    stamp = '.gemx-' + patch_hash()
     src = srcdir()
     if os.path.exists(os.path.join(src, stamp)):
         return src
     if os.path.isdir(src):
-        print('kernel: removing the old tree')
+        print('kernel: removing a half-made tree')
         shutil.rmtree(src)
     case_sensitive(SRCROOT)
-    print('kernel: unpacking %s (a few minutes)' % version())
+    print('kernel: unpacking %s into %s (a few minutes)' % (version(), os.path.basename(src)))
+    tmp = src + '.unpack'                   # (the tarball's own folder name stays free for others)
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    case_sensitive(tmp)
     with tarfile.open(tarball()) as t:
-        t.extractall(SRCROOT, filter='tar')
+        t.extractall(tmp, filter='tar')
+    os.rename(os.path.join(tmp, version()), src)
+    os.rmdir(tmp)
     print('kernel: %d symlinks replaced by copies' % links_as_copies(src))
     for p in patches():
         print('kernel: patch %s' % os.path.relpath(p, REPO))
@@ -190,19 +203,22 @@ def configure(machine, cmdline, extra=()):
         m = re.match(r'(CONFIG_\w+)=(.*)', line)
         if m:
             cfg[m.group(1)] = m.group(2)
-    bad = []
+    # what the fragments want, a later fragment's value winning as in the merge (arch-arm.config turns
+    # off what 32-bit ARM hasn't: 64BIT, KASLR, ThinLTO -- X18)
+    want = {}
     for fr in frags:
         for line in open(fr, encoding='utf-8'):
             m = re.match(r'(CONFIG_\w+)=(.*)', line.strip())
-            if not m:
-                continue
-            sym, val = m.groups()
-            got = cfg.get(sym)
-            if val == 'n':
-                if got in ('y', 'm'):
-                    bad.append('%s should be off but is %s' % (sym, got))
-            elif got != val:
-                bad.append('%s=%s wanted, got %s' % (sym, val, got or '(not set)'))
+            if m:
+                want[m.group(1)] = m.group(2)
+    bad = []
+    for sym, val in want.items():
+        got = cfg.get(sym)
+        if val == 'n':
+            if got in ('y', 'm'):
+                bad.append('%s should be off but is %s' % (sym, got))
+        elif got != val:
+            bad.append('%s=%s wanted, got %s' % (sym, val, got or '(not set)'))
     for b in bad:
         print('kernel: ' + b)
     if bad:
@@ -322,12 +338,17 @@ def build(machine, cmdline, ipe_policy=None):
     fw = lambda p: p.replace('\\', '/')
     jobs = str(os.cpu_count() or 4)
     image = arch.A['image_name']            # bzImage, arm64's Image (both UEFI programs: the EFI stub)
-    targets = [image] + (['modules'] if nm else [])
+    dtbs = arch.A.get('dtbs', [])           # the boards' device trees (the 32-bit Pis' firmware loads one, X18)
+    targets = [image] + dtbs + (['modules'] if nm else [])
     start = time.time()
     if make(src, ['-s', 'O=' + fw(obj), '-j' + jobs] + targets):
         die('the build failed')
     took = time.time() - start
     shutil.copyfile(os.path.join(obj, *arch.A['image'].split('/')), os.path.join(out, image))
+    for d in dtbs:
+        os.makedirs(os.path.join(out, 'dtbs'), exist_ok=True)
+        shutil.copyfile(os.path.join(obj, 'arch', arch.A['ksrc'], 'boot', 'dts', *d.split('/')),
+                        os.path.join(out, 'dtbs', os.path.basename(d)))
     if nm:
         modules_install(src, obj, out)
     print('kernel: built in %d s: %s (%d bytes)' % (took, os.path.join(out, image),

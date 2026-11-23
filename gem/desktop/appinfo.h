@@ -21,6 +21,19 @@
 #include <string.h>
 #include <strings.h>
 
+/* a field of the ELF's own width: 4 bytes in a 32-bit one (32-bit ARM's, X18), 8 in a 64-bit one */
+static inline uint64_t appinfo_word(const unsigned char *p, int w)
+{
+    uint32_t a;
+    uint64_t b;
+    if (w == 4) {
+        memcpy(&a, p, 4);
+        return a;
+    }
+    memcpy(&b, p, 8);
+    return b;
+}
+
 /* whether prog uses the AES, as its file says (C9b5a): 1 an ELF that needs AES.SLB (DT_NEEDED), 0 an
  * ELF that does not, -1 not an ELF (an Atari ST program) or not read */
 static inline int appinfo_gem(const char *prog)
@@ -32,36 +45,36 @@ static inline int appinfo_gem(const char *prog)
     int kind = -1;
     uint64_t shoff;
     uint16_t shentsize, shnum;
-    if (fread(eh, 1, 64, f) != 64 || memcmp(eh, "\177ELF", 4) || eh[4] != 2)
+    if (fread(eh, 1, 64, f) != 64 || memcmp(eh, "\177ELF", 4) || (eh[4] != 1 && eh[4] != 2))
         goto out;
     kind = 0;
-    memcpy(&shoff, eh + 0x28, 8);
-    memcpy(&shentsize, eh + 0x3A, 2);
-    memcpy(&shnum, eh + 0x3C, 2);
-    if (shentsize != 64 || !shoff || !shnum || !(sh = malloc((size_t)shnum * 64)) ||
-        fseek(f, (long)shoff, SEEK_SET) || fread(sh, 64, shnum, f) != shnum)
+    const int w = eh[4] == 2 ? 8 : 4;                               /* ELFCLASS64; ELFCLASS32 */
+    const unsigned es = w == 8 ? 64 : 40, ds = 2 * w;               /* a section header's size, a dynamic entry's */
+    shoff = appinfo_word(eh + (w == 8 ? 0x28 : 0x20), w);
+    memcpy(&shentsize, eh + (w == 8 ? 0x3A : 0x2E), 2);
+    memcpy(&shnum, eh + (w == 8 ? 0x3C : 0x30), 2);
+    if (shentsize != es || !shoff || !shnum || !(sh = malloc((size_t)shnum * es)) ||
+        fseek(f, (long)shoff, SEEK_SET) || fread(sh, es, shnum, f) != shnum)
         goto out;
     for (unsigned i = 0; i < shnum && kind == 0; i++) {
         uint32_t type, link;
         uint64_t off, size, so, ss;
-        memcpy(&type, sh + 64 * i + 4, 4);
-        memcpy(&off, sh + 64 * i + 24, 8);
-        memcpy(&size, sh + 64 * i + 32, 8);
-        memcpy(&link, sh + 64 * i + 40, 4);
+        const unsigned char *h = sh + es * i;
+        memcpy(&type, h + 4, 4);
+        off = appinfo_word(h + (w == 8 ? 24 : 16), w);
+        size = appinfo_word(h + (w == 8 ? 32 : 20), w);
+        memcpy(&link, h + (w == 8 ? 40 : 24), 4);
         if (type != 6 || link >= shnum || size > 65536)            /* SHT_DYNAMIC; its strings', sh_link */
             continue;
-        memcpy(&so, sh + 64 * link + 24, 8);
-        memcpy(&ss, sh + 64 * link + 32, 8);
+        so = appinfo_word(sh + es * link + (w == 8 ? 24 : 16), w);
+        ss = appinfo_word(sh + es * link + (w == 8 ? 32 : 20), w);
         if (!ss || ss > 1024 * 1024 || !(dyn = malloc(size)) || !(str = malloc(ss + 1)) ||
             fseek(f, (long)off, SEEK_SET) || fread(dyn, 1, size, f) != size ||
             fseek(f, (long)so, SEEK_SET) || fread(str, 1, ss, f) != ss)
             goto out;
         str[ss] = 0;
-        for (uint64_t k = 0; k + 16 <= size; k += 16) {
-            int64_t tag;
-            uint64_t val;
-            memcpy(&tag, dyn + k, 8);
-            memcpy(&val, dyn + k + 8, 8);
+        for (uint64_t k = 0; k + ds <= size; k += ds) {
+            uint64_t tag = appinfo_word(dyn + k, w), val = appinfo_word(dyn + k + w, w);
             if (!tag)
                 break;
             if (tag == 1 && val < ss) {                             /* DT_NEEDED */

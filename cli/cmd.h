@@ -15,7 +15,7 @@
  #include "nls.h"
 #else
  /* config.h */
-#ifdef __LP64__
+#ifdef __GEMX__
  /* the bare-metal edition (C5): a program in a console window, no screen of its own */
  #define CONF_ATARI_HARDWARE    0
  #define CONF_WITH_TT_SHIFTER   0
@@ -23,7 +23,7 @@
  #define CONF_ATARI_HARDWARE    1
  #define CONF_WITH_TT_SHIFTER   1
 #endif
-#ifdef __LP64__
+#ifdef __GEMX__
  #define MAXPATHLEN      1024    /* PATH_MAX, a name 255 characters */
 #else
  #define MAXPATHLEN      256
@@ -64,7 +64,7 @@ long __xbios(long, long, long, long, long, long);
      (n) == 13 ? __bios((f), (a), (b), (c), (d), 0L) : __xbios((f), (a), (b), (c), (d), 0L))
 #define __OT_TRAP6(n, f, a, b, c, d, e) __gemdos((f), (a), (b), (c), (d), (e), 0L)
 #endif
-#ifdef __LP64__
+#ifdef __GEMX__
 /*
  * The bare-metal edition (C5): OpenCon as a 64-bit program, its console
  * (/System/GEM/bin/EmuCon on GemX).  Each call is its trap (svc
@@ -141,7 +141,7 @@ extern LONG jmp_xbios(WORD, ...);
 #define Malloc(a)           jmp_gemdos_l(0x48,a)
 #define Mfree(a)            jmp_gemdos_p(0x49,a)
 #define Pexec(a,b,c,d)      jmp_gemdos_wppp(0x4b,a,b,c,d)
-#ifdef __LP64__
+#ifdef __GEMX__
 /* OpenCon's own search, every name whole (cmdfind.c); a path's
  * folder as long as it is (FreeMiNT's Dgetcwd; every caller's buffer is
  * MAXPATHLEN bytes, the drive's two first) */
@@ -175,7 +175,7 @@ extern LONG jmp_xbios(WORD, ...);
 
 #define IOBUFSIZE       16384L  /* buffer size */
 
-#ifdef __LP64__
+#ifdef __GEMX__
 #define MAX_LINE_SIZE   1024L   /* a line scrolls sideways in its window */
 #else
 #define MAX_LINE_SIZE   200L    /* must be greater than the largest screen width */
@@ -218,7 +218,7 @@ extern LONG jmp_xbios(WORD, ...);
 /*
  *  typedefs
  */
-#ifdef __LP64__
+#ifdef __GEMX__
 /* OpenCon's own DTA, as Fsfirst's (bdos/bdosdefs.h), with room for
  * any name (cmdfind.c fills it) */
 typedef struct {
@@ -319,7 +319,7 @@ void save_history(const char *line);
 /* cmdexec.c */
 LONG exec_program(WORD argc,char **argv,char *redir_name);
 
-#ifdef __LP64__
+#ifdef __GEMX__
 /* cmdfind.c */
 DTA *cli_dta(void);
 LONG cli_sfirst(const char *spec,WORD attr);

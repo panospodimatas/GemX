@@ -689,14 +689,15 @@ static long tos_dopendir(long upath, int flag)
 
 /*
  * Fselect(timeout, rfds, wfds, xfds): which of the handles in the masks (longs, a bit a handle,
- * 0..63) may be read, written, or have an exception, Linux's select(2) on them; timeout in
+ * 0..63; 0..31 where a long is 32 bits) may be read, written, or have an exception, Linux's select(2) on them; timeout in
  * milliseconds, 0 for none (it waits until one may).  The masks are rewritten, the answer is how
  * many bits are left.  No masks at all: a sleep of timeout ms (GEM's tick).
  */
 static long tos_fselect(unsigned timeout, long urd, long uwr, long uex)
 {
 	const long um[3] = { urd, uwr, uex };
-	uint64_t mask[3] = { 0, 0, 0 };
+	unsigned long mask[3] = { 0, 0, 0 };
+	enum { NH = 8 * sizeof(long) };
 	fd_set sets[3];
 	struct timeval tv;
 	int n;
@@ -708,20 +709,20 @@ static long tos_fselect(unsigned timeout, long urd, long uwr, long uex)
 		return 0;				/* nothing to wait for, for ever */
 	for (int i = 0; i < 3; i++) {
 		FD_ZERO(&sets[i]);
-		for (int fd = 0; fd < 64; fd++)
-			if (mask[i] & (1ULL << fd))
+		for (int fd = 0; fd < NH; fd++)
+			if (mask[i] & (1UL << fd))
 				FD_SET(fd, &sets[i]);
 	}
 	tv.tv_sec = timeout / 1000;
 	tv.tv_usec = (timeout % 1000) * 1000;
-	n = select(64, um[0] ? &sets[0] : NULL, um[1] ? &sets[1] : NULL, um[2] ? &sets[2] : NULL, timeout ? &tv : NULL);
+	n = select(NH, um[0] ? &sets[0] : NULL, um[1] ? &sets[1] : NULL, um[2] ? &sets[2] : NULL, timeout ? &tv : NULL);
 	if (n < 0)
 		return errno == EBADF ? EIHNDL : tos_err(errno);
 	for (int i = 0; i < 3; i++) {
 		mask[i] = 0;
-		for (int fd = 0; fd < 64; fd++)
+		for (int fd = 0; fd < NH; fd++)
 			if (um[i] && FD_ISSET(fd, &sets[i]))
-				mask[i] |= 1ULL << fd;
+				mask[i] |= 1UL << fd;
 		if (um[i] != 0 && tos_copyout(um[i], &mask[i], sizeof(mask[i])))
 			return EIMBA;
 	}

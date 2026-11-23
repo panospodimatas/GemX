@@ -13,7 +13,11 @@
  * MiB holds it, the 2 MiB between ROM and Fast RAM unused (D79, D87). */
 #define MEM_SIZE    0x2000000u
 #define MEM_MASK    0x01FFFFFFu
+#if UINTPTR_MAX > 0xffffffffu
 #define MEM_BASE    0x3A0000000000ull       /* where the 68000's memory is in each GEM68 (Ptrace's) */
+#else
+#define MEM_BASE    0x48000000u             /* (32-bit ARM, X18: above libtos's global memory) */
+#endif
 #define FASTRAM     0x1000000u              /* Fast RAM (the "alternative" RAM), 16 MiB */
 #define RAMTOP      0x2000000u
 #define SYSVARS     0x000400u               /* the system variables, TOS's */

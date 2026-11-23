@@ -85,7 +85,7 @@ static int read_line(const char *path, char *buf, size_t len)
 	return 0;
 }
 
-static long sys_long(const char *disk, const char *dev, const char *file)
+static long long sys_long(const char *disk, const char *dev, const char *file)
 {
 	char path[256], buf[64];
 
@@ -93,7 +93,7 @@ static long sys_long(const char *disk, const char *dev, const char *file)
 		snprintf(path, sizeof(path), "/sys/class/block/%s/%s", dev, file);
 	else
 		snprintf(path, sizeof(path), "/sys/block/%s/%s", disk, file);
-	return read_line(path, buf, sizeof(buf)) == 0 ? atol(buf) : -1;
+	return read_line(path, buf, sizeof(buf)) == 0 ? strtoll(buf, NULL, 10) : -1;	/* (a disk past 1 TB in 512-byte sectors) */
 }
 
 static int in_use(const char *dev);

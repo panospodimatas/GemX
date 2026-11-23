@@ -42,7 +42,7 @@ PRIVATE void outputnl(const char *s);
 PRIVATE LONG outputbuf(const char *s,LONG len,WORD paging);
 PRIVATE LONG output_files(WORD argc,char **argv,WORD paging);
 PRIVATE WORD padname(char *buf,const char *name);
-PRIVATE void show_line(const char *title,unsigned long n);
+PRIVATE void show_line(const char *title,unsigned long long n);
 PRIVATE WORD user_break(void);
 PRIVATE WORD user_input(WORD c);
 
@@ -90,7 +90,7 @@ LOCAL const char * const help_echo[] = { "<string> ...",
     N_("Copy <string> ... to standard output"),
     N_("Strings may be surrounded by \"\""), NULL };
 LOCAL const char * const help_exit[] = { "",
-#ifdef __LP64__
+#ifdef __GEMX__
     "Exit the GemX console", NULL };
 #else
     N_("Exit OpenCon"), NULL };
@@ -629,7 +629,8 @@ PRIVATE LONG run_show(WORD argc,char **argv)
 {
 WORD drive;
 LONG rc;
-unsigned long info[4], bpc;     /* DISKINFO: four longs, 64-bit on GemX */
+unsigned long info[4];          /* DISKINFO: four longs */
+unsigned long long bpc;
 char id[] = "X:";
 
 #ifdef __GEMX__
@@ -644,7 +645,7 @@ char id[] = "X:";
     if (argc > 1)
         Dsetpath(here);
     if (rc == 0) {
-        bpc = info[2] * info[3];    /* bytes per cluster */
+        bpc = (unsigned long long)info[2] * info[3];    /* bytes per cluster (a volume past 4 GB on 32-bit ARM) */
 
         output(_("Allocation info for the volume of "));
         outputnl(argc > 1 ? argv[1] : ".");
@@ -1358,11 +1359,11 @@ char c;
     return c;
 }
 
-PRIVATE void show_line(const char *title,unsigned long n)
+PRIVATE void show_line(const char *title,unsigned long long n)
 {
 char buf[80];
 
-    sprintf(buf,"%s%10lu",title,(unsigned long)n);
+    sprintf(buf,"%s%10llu",title,n);
     outputnl(buf);
 }
 

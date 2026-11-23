@@ -90,7 +90,7 @@ static int fgc = -1, bgc = -1;              /* the colours asked for (0-255, or 
 static int bold, blink;                     /* SGR 1: the foreground's bright ones; 5: the background's (the PC's blink bit) */
 static int cursor_on = 1;
 static int blink_on = 1, blink_hidden;     /* N7j: the cursor blinks (INPUT.INF's blink, AP_INPUT), now off */
-static long blink_at;
+static long long blink_at;
 static int mouse_on;                        /* the program asked for the mouse's reports (xterm 1000, 1002, 1003) */
 static int mouse_btn, mouse_drag, mouse_any, mouse_sgr; /* 1000, 1002, 1003 and 1006 asked for */
 static int fed_x = -1, fed_y = -1, fed_b;   /* the cell and the buttons last reported */
@@ -742,11 +742,11 @@ static int start(const char *path, const char *args)
  * has hung up or failed */
 static long con_bytes;                      /* X11e: read from the program, all told */
 
-static long ms_now(void)
+static long long ms_now(void)              /* (64-bit: a 32-bit long ends after 24 days) */
 {
     struct timespec t;
     clock_gettime(CLOCK_MONOTONIC, &t);
-    return (long)t.tv_sec * 1000 + t.tv_nsec / 1000000;
+    return (long long)t.tv_sec * 1000 + t.tv_nsec / 1000000;
 }
 
 static int pump_read(int rounds)
@@ -785,7 +785,7 @@ static int pump_read(int rounds)
  * so a Console waiting without reading waited for ever, its window frozen (the user's, 2026-11-11) */
 static int reap(int *st, int ms)
 {
-    long until = ms_now() + ms;
+    long long until = ms_now() + ms;
     for (;;) {
         pid_t w = waitpid(child, st, WNOHANG);
         if (w == child || (w < 0 && errno == ECHILD))
@@ -1250,14 +1250,14 @@ int main(int argc, char **argv)
 
     int running = 1, done = 0;
     long n_loops = 0, n_keys = 0, n_buttons = 0, n_msgs = 0, n_timers = 0, n_bytes0 = 0;
-    long said = ms_now();
+    long long said = ms_now();
     while (!done) {
         short m[8], mx, my, mb, ks, kk, cl;
         /* while the program wants the mouse, a button's change at once (bit 8 of the clicks: when the buttons
          * are NOT as they were), the pointer every 20 ms */
         /* X11e: a key's echo or the program's output looked for every 5 ms for a second after either,
          * every 30 ms when it is quiet */
-        static long busy_until;
+        static long long busy_until;
         long wait = ms_now() < busy_until ? 5 : mouse_on ? 20 : 30;
         short ev = evnt_multi(MU_MESAG | MU_KEYBD | MU_TIMER | (mouse_on ? MU_BUTTON : 0), 0x101, 3, last_mb,
                               0, 0, 0, 0, 0, 0, 0, 0, 0, 0, m, (unsigned long)wait, &mx, &my, &mb, &ks, &kk, &cl);

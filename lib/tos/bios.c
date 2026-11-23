@@ -40,8 +40,8 @@ static struct {
 } tos_jar[] = {
 	{ COOKIE('_', 'C', 'P', 'U'), 0 },		/* no 68000 */
 	{ COOKIE('_', 'F', 'P', 'U'), 0 },
-	{ COOKIE('_', 'M', 'C', 'H'), 0xffffffffL },	/* no ST-compatible hardware */
-	{ COOKIE('_', 'V', 'D', 'O'), 0xffffffffL },
+	{ COOKIE('_', 'M', 'C', 'H'), -1L },		/* no ST-compatible hardware (TOS's 0xFFFFFFFF) */
+	{ COOKIE('_', 'V', 'D', 'O'), -1L },
 	{ COOKIE('_', 'S', 'N', 'D'), 0 },
 	{ C_AKP, 0 },					/* USA, the US keyboard */
 	{ C_IDT, 0x122d },				/* 24 hours, year-month-day, '-' */
@@ -110,8 +110,8 @@ long tos_ssystem(const long *a)
 
 /* ---- Keytbl: the layout's tables in the program's memory -------------------------------------------- */
 
-struct tos_keytab {			/* TOS's KEYTAB: three pointers, then the tables */
-	uint64_t unshift, shift, caps;
+struct tos_keytab {			/* TOS's KEYTAB: three pointers (the machine's size), then the tables */
+	UBYTE *unshift, *shift, *caps;
 	UBYTE t[3][128];
 };
 
@@ -130,9 +130,9 @@ static long tos_keytab(void)
 	pthread_mutex_unlock(&TP->tp_lock);
 	if (!k)
 		return 0;
-	k->unshift = (uintptr_t)k->t[0];
-	k->shift = (uintptr_t)k->t[1];
-	k->caps = (uintptr_t)k->t[2];
+	k->unshift = k->t[0];
+	k->shift = k->t[1];
+	k->caps = k->t[2];
 	memcpy(k->t[0], tos_keytbl->norm, 128);
 	memcpy(k->t[1], tos_keytbl->shft, 128);
 	memcpy(k->t[2], tos_keytbl->caps, 128);

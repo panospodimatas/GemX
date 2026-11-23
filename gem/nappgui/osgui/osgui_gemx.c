@@ -502,13 +502,13 @@ static OSWindow *i_target(const int16_t x, const int16_t y)
 /* the clicks so far, as a double click counts them: the presses a short time and a few pixels apart */
 static short i_clicks(const EVNT *ev)
 {
-    static long last_ms = -100000;
+    static long long last_ms = -100000;
     static int16_t last_x = -100, last_y = -100;
     static short count = 0;
     struct timespec ts;
-    long now;
+    long long now;
     clock_gettime(CLOCK_MONOTONIC, &ts);
-    now = (long)(ts.tv_sec * 1000L + ts.tv_nsec / 1000000L);
+    now = (long long)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
     if (!(ev->mbutton & 1))
         return ev->mclicks > 0 ? ev->mclicks : 1;
     if (now - last_ms <= i_DCLICK_MS && ev->mx - last_x < 5 && last_x - ev->mx < 5 && ev->my - last_y < 5 && last_y - ev->my < 5)

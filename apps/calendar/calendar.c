@@ -119,6 +119,11 @@ static void i_crash(int sig, siginfo_t *si, void *ctx)
     fprintf(stderr, "CALENDAR: signal %d at %p\n", sig, si->si_addr);
     i_where("faulted in", (uintptr_t)uc->uc_mcontext.pc);
     i_where("called from", (uintptr_t)uc->uc_mcontext.regs[30]);
+#elif defined(__arm__)
+    uintptr_t *sp = (uintptr_t *)uc->uc_mcontext.arm_sp;
+    fprintf(stderr, "CALENDAR: signal %d at %p\n", sig, si->si_addr);
+    i_where("faulted in", (uintptr_t)uc->uc_mcontext.arm_pc);
+    i_where("called from", (uintptr_t)uc->uc_mcontext.arm_lr);
 #else
     uintptr_t *sp = (uintptr_t *)uc->uc_mcontext.gregs[REG_RSP];
     fprintf(stderr, "CALENDAR: signal %d at %p\n", sig, si->si_addr);

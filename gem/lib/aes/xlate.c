@@ -39,8 +39,13 @@
 #include <gemxsys.h>
 #include "aes_int.h"
 
+#if UINTPTR_MAX > 0xffffffffu                    /* lib/tos/tos.h's TOS_GLOBAL and its size */
 #define GLOBAL_LO   0x70000000UL
 #define GLOBAL_HI   0x80000000UL
+#else                                           /* (32-bit ARM, X18) */
+#define GLOBAL_LO   0x40000000UL
+#define GLOBAL_HI   0x48000000UL
+#endif
 #define BLOCK       (1UL << 20)                 /* the program's global block: 15 copies or so */
 #define STEP        0x10001UL                   /* between two addresses whose halves are alike */
 #define SLOTS       16
@@ -166,11 +171,12 @@ static size_t data_len(uintptr_t p, int kind, const int16_t *msg, size_t max)
 static uintptr_t pointer_at(const int16_t *msg, int k, int *wide)
 {
     uintptr_t st = (uintptr_t)(uint16_t)msg[k] << 16 | (uint16_t)msg[k + 1];
+    *wide = 0;
+#if UINTPTR_MAX > 0xffffffffu
     uintptr_t w = 0;
     if (k + 3 <= 7)
         for (int j = 3; j >= 0; j--)
             w = w << 16 | (uint16_t)msg[k + j];
-    *wide = 0;
     if (w >= 0x100000000ULL && readable(w, 1)) {
         *wide = 1;                              /* a 64-bit program's own memory: only that way fits */
         return w;
@@ -182,6 +188,9 @@ static uintptr_t pointer_at(const int16_t *msg, int k, int *wide)
         return w;
     }
     return 0;
+#else
+    return readable(st, 1) ? st : 0;
+#endif
 }
 
 static void one(int16_t *msg, const struct ptrmsg *t, int k)
@@ -237,7 +246,7 @@ void aes_xlate_in(int16_t *msg)
             uintptr_t o = made[s].orig;
             if (made[s].wide && k + 3 <= 7)
                 for (int j = 0; j < 4; j++)
-                    msg[k + j] = (int16_t)(o >> (16 * j));
+                    msg[k + j] = (int16_t)((uint64_t)o >> (16 * j));
             else {
                 msg[k] = (int16_t)(o >> 16);
                 msg[k + 1] = (int16_t)o;

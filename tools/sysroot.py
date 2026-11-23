@@ -170,9 +170,10 @@ def llvm_src():
     return top
 
 
-def cmake_cross(src, obj, extra, destdir=None, keep=False, env=None):
+def cmake_cross(src, obj, extra, destdir=None, keep=False, env=None, target=None):
     """A CMake build for GEMX_ARCH's linux-musl with llvm-mingw's clang through gxwrap; keep: the build folder
-    kept, so that a long build (devkit's LLVM) goes on where it stopped."""
+    kept, so that a long build (devkit's LLVM) goes on where it stopped; target: another --target (builtins')."""
+    target = target or TARGET
     if os.path.isdir(obj) and not keep:
         shutil.rmtree(obj)
     os.makedirs(obj, exist_ok=True)
@@ -181,8 +182,8 @@ def cmake_cross(src, obj, extra, destdir=None, keep=False, env=None):
     args = [CMAKE, '-G', 'Ninja', '-S', fw(src), '-B', fw(obj), '-DCMAKE_MAKE_PROGRAM=' + fw(NINJA),
             '-DCMAKE_SYSTEM_NAME=Linux', '-DCMAKE_SYSTEM_PROCESSOR=' + arch.A['cmake'], '-DCMAKE_BUILD_TYPE=Release',
             '-DCMAKE_C_COMPILER=' + w('clang'), '-DCMAKE_CXX_COMPILER=' + w('clang'),
-            '-DCMAKE_ASM_COMPILER=' + w('clang'), '-DCMAKE_C_COMPILER_TARGET=' + TARGET,
-            '-DCMAKE_CXX_COMPILER_TARGET=' + TARGET, '-DCMAKE_ASM_COMPILER_TARGET=' + TARGET,
+            '-DCMAKE_ASM_COMPILER=' + w('clang'), '-DCMAKE_C_COMPILER_TARGET=' + target,
+            '-DCMAKE_CXX_COMPILER_TARGET=' + target, '-DCMAKE_ASM_COMPILER_TARGET=' + target,
             '-DCMAKE_SYSROOT=' + fw(SYSROOT), '-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY',
             '-DCMAKE_AR=' + w('llvm-ar'), '-DCMAKE_RANLIB=' + w('llvm-ranlib'), '-DCMAKE_NM=' + w('llvm-nm'),
             # programs the build runs are the host's, never the sysroot's (Poppler found its Linux sed, X11a)
@@ -197,9 +198,20 @@ def builtins():
     """compiler-rt's builtins and crtbegin/crtend, in a clang resource directory inside the
     sysroot (clang -resource-dir=<sysroot>/usr/lib/clang/23 --rtlib=compiler-rt)."""
     top = llvm_src()
+    target, extra = TARGET, []
+    if arch.ARCH == 'arm':
+        # compiler-rt knows 32-bit ARM by the triple's first word: armv6kz is none of its names, so its
+        # full set (arm) for the ARM1176 with VFP, then where clang looks for armv6kz's (X18)
+        target = 'arm-linux-musleabihf'
+        f = '-march=armv6kz -mfpu=vfpv2 -mfloat-abi=hard'
+        # (its new double-precision assembly needs ARMv6T2's movw: the C helpers instead; VFP does them anyway)
+        extra = ['-DCMAKE_C_FLAGS=' + f, '-DCMAKE_ASM_FLAGS=' + f, '-DCOMPILER_RT_ARM_OPTIMIZED_FP=OFF']
     cmake_cross(os.path.join(top, 'compiler-rt', 'lib', 'builtins'), os.path.join(arch.OBJ, 'builtins'),
                 ['-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON', '-DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=ON',
-                 '-DCMAKE_INSTALL_PREFIX=' + RESOURCE.replace('\\', '/')])
+                 '-DCMAKE_INSTALL_PREFIX=' + RESOURCE.replace('\\', '/')] + extra, target=target)
+    if target != TARGET:
+        made = os.path.join(RESOURCE, 'lib', target.replace('-linux-', '-unknown-linux-', 1))
+        shutil.copytree(made, os.path.join(RESOURCE, 'lib', arch.TRIPLE_FULL), dirs_exist_ok=True)
     # the compiler's own headers (stddef.h, stdarg.h, the intrinsics) beside them
     inc = os.path.join(os.path.dirname(hostw.LLVM_MINGW), 'lib', 'clang', LLVM_VER.split('.')[0], 'include')
     shutil.copytree(inc, os.path.join(RESOURCE, 'include'), dirs_exist_ok=True)

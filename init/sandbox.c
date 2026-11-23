@@ -197,6 +197,11 @@ static void landlock(const char *bundle, const char *name, int rights)
 #define SANDBOX_ARCH	AUDIT_ARCH_X86_64
 #elif defined(__aarch64__)
 #define SANDBOX_ARCH	AUDIT_ARCH_AARCH64
+#elif defined(__arm__) && defined(__ARMEL__)
+#define SANDBOX_ARCH	AUDIT_ARCH_ARM
+/* musl names 32-bit ARM's old-time calls by their 32-bit time (its own use the 64-bit ones, denied below) */
+#define SYS_settimeofday	SYS_settimeofday_time32
+#define SYS_clock_settime	SYS_clock_settime32
 #else
 #error "sandbox: the seccomp filter's architecture"
 #endif
@@ -214,6 +219,10 @@ static void seccomp(void)
 		SYS_unshare, SYS_setns, SYS_open_tree, SYS_move_mount, SYS_fsopen, SYS_fsconfig, SYS_fsmount,
 		SYS_fspick, SYS_mount_setattr, SYS_acct, SYS_settimeofday, SYS_clock_settime, SYS_adjtimex,
 		SYS_sethostname, SYS_setdomainname, SYS_quotactl, SYS_lookup_dcookie, SYS_vhangup,
+#ifdef SYS_clock_settime64
+		SYS_clock_settime64, SYS_clock_adjtime64,	/* (32-bit ARM: musl's 64-bit time calls, X18) */
+#endif
+		SYS_clock_adjtime,
 	};
 	enum { N = sizeof(deny) / sizeof(deny[0]) };
 	struct sock_filter f[4 + 2 * N + 1];
