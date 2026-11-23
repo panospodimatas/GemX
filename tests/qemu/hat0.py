@@ -8,7 +8,7 @@
 # A copy of the base0 disk boots with a display, QEMU's virtio keyboard, mouse and tablet; as the first
 # person over SSH:
 #   - hatari --version (2.6.1), hmsa there, EmuTOS's 1 MB image as Hatari's TOS (/System/share/hatari/tos.img);
-#     libSDL2-2.0.so.0 sdl2-compat's, which takes libSDL3.so.0;
+#     libSDL2-2.0.so.0 sdl2-compat's, the running hatari's maps it and libSDL3.so.0;
 #   - under GEM.PRG /X: hatari as an ST (no sound, no confirmation), SDL's "gem" driver: its window on the
 #     display, EmuTOS booted in it -- its desktop's colours on the screen (screendump), the frames moving;
 #     AltGr+N (the user's: a game's disks changed without leaving its screen): the next disk of drive A:'s set
@@ -74,20 +74,21 @@ def main(argv):
         check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
         m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
-        r, out = base0.ssh('hatari --version 2>&1; command -v hmsa; stat -c %s /System/share/hatari/tos.img; '
+        r, out = base0.ssh('hatari --version 2>&1; command -v hmsa; wc -c < /System/share/hatari/tos.img; '
                            'head -c 64 /System/share/hatari/tos.img | od -An -c | tr -d " \\n" | grep -o ETOS')
         check('hatari 2.6.1, hmsa, EmuTOS (1 MB) its TOS', 'Hatari v2.6.1' in out and '/System/bin/hmsa' in out and
               '1048576' in out, out)
-        r, out = base0.ssh('readlink -f /System/lib/libSDL2-2.0.so.0; grep -c libSDL3.so.0 /System/lib/libSDL2-2.0.so.0')
-        check("libSDL2-2.0.so.0 sdl2-compat's, taking libSDL3.so.0", 'libSDL2-2.0.so.0.3200.74' in out and
-              out.split()[-1:] != ['0'], out)
+        r, out = base0.ssh('readlink -f /System/lib/libSDL2-2.0.so.0')
+        check("libSDL2-2.0.so.0 sdl2-compat's (2.32.74)", 'libSDL2-2.0.so.0.3200.74' in out, out)
 
         # under GEM: Hatari's window by SDL3's GEM driver, EmuTOS booting in it; a two-disk set in ~/Games, its first
         # in drive A: (blank ST disks: EmuTOS boots past them)
+        # Hatari's own settings in its configuration (--saveconfig: those before it): an ST, no sound, no question at
+        # the end, no status bar -- GEM.PRG's +arguments are a GEMDOS command line, 125 characters at most
         base0.ssh('mkdir -p ~/Games && head -c 737280 /dev/zero > ~/Games/Test_Disk1.st && '
-                  'cp ~/Games/Test_Disk1.st ~/Games/Test_Disk2.st')
-        start('cd /tmp; SDL_VIDEO_DRIVER=gem %s /X /System/bin/hatari +--machine +st +--sound +off '
-              '+--confirm-quit +false +--statusbar +false +--log-level +info +--disk-a +/home/gate/Games/Test_Disk1.st '
+                  'cp ~/Games/Test_Disk1.st ~/Games/Test_Disk2.st && hatari --machine st --sound off '
+                  '--confirm-quit false --statusbar false --log-level info --saveconfig')
+        start('cd /tmp; SDL_VIDEO_DRIVER=gem %s /X /System/bin/hatari +--disk-a +/home/gate/Games/Test_Disk1.st '
               '+--run-vbls +%d' % (GEM, VBLS), '/tmp/hatari.out')
         text = wait_for('/tmp/hatari.out', r'programs started')
         check('GEM.PRG /X hatari: started', 'programs started' in text, text[-400:])
@@ -97,6 +98,10 @@ def main(argv):
         time.sleep(2)
         shot('emutos2')
         check('the window on the display, EmuTOS drawn in it (%d colours)' % len(cols), len(cols) >= 4)
+        r, out = base0.ssh('for p in /proc/[0-9]*; do [ "$(cat $p/comm 2>/dev/null)" = hatari ] && '
+                           "grep -o 'libSDL[0-9][^ ]*' $p/maps | sort -u; done")
+        check("hatari's SDL 2 calls: sdl2-compat's library, on libSDL3.so.0 (its maps)",
+              'libSDL2-2.0.so.0.3200.74' in out and 'libSDL3.so.0' in out, out)
         # EmuTOS's ST low or medium desktop: its green ground (ST palette, 0x0070 -> 0,~224,0 or the TOS green)
         greens = sum(1 for c in cols if c[1] > 150 and c[0] < 100 and c[2] < 100)
         check("EmuTOS's desktop: its green", greens > 0, str(sorted(cols)[:12]))
@@ -117,17 +122,20 @@ def main(argv):
         # wind_update and form_dial: the program's, then the screen as it was given back) -- GEM's desktop gone
         GEMDESK = (60, 125, 78)             # GEM's desktop green under the window (tos4)
         desk_before = sum(1 for c in [px(x, y) for x in range(0, w, 8) for y in range(0, h, 8)] if c == GEMDESK)
-        start('cd /tmp; SDL_VIDEO_DRIVER=gem %s /X /System/bin/hatari +--machine +st +--sound +off '
-              '+--confirm-quit +false +--statusbar +false +--fullscreen +--run-vbls +%d' % (GEM, VBLS // 2),
+        start('cd /tmp; SDL_VIDEO_DRIVER=gem %s /X /System/bin/hatari +--fullscreen +--run-vbls +%d' % (GEM, VBLS),
               '/tmp/hatari-fs.out')
         text = wait_for('/tmp/hatari-fs.out', r'programs started')
-        time.sleep(12 * base0.SLOW)
-        w2, h2, px2 = shot('fullscreen')
-        desk_full = sum(1 for c in [px2(x, y) for x in range(0, w2, 8) for y in range(0, h2, 8)] if c == GEMDESK)
-        greens = sum(1 for x in range(0, w2, 8) for y in range(0, h2, 8)
-                     if px2(x, y)[1] > 150 and px2(x, y)[0] < 100 and px2(x, y)[2] < 100)
+        t1 = time.time()                    # (EmuTOS's slow boot, no --fast-boot: its desktop some 20 s on)
+        while True:
+            time.sleep(3 * base0.SLOW)
+            w2, h2, px2 = shot('fullscreen')
+            desk_full = sum(1 for c in [px2(x, y) for x in range(0, w2, 8) for y in range(0, h2, 8)] if c == GEMDESK)
+            greens = sum(1 for x in range(0, w2, 8) for y in range(0, h2, 8)
+                         if px2(x, y)[1] > 150 and px2(x, y)[0] < 100 and px2(x, y)[2] < 100)
+            if greens > 1000 or time.time() - t1 > 45 * base0.SLOW:
+                break
         check('--fullscreen: EmuTOS on all of the screen, GEM\'s desktop gone (%d -> %d of its pixels)'
-              % (desk_before, desk_full), desk_before > 50 and desk_full == 0 and greens > 0)
+              % (desk_before, desk_full), desk_before > 50 and desk_full == 0 and greens > 1000)
         text = wait_for('/tmp/hatari-fs.out', r'^ended with', 60)
         open(os.path.join(OUT, 'hatari-fs.out'), 'w', encoding='utf-8').write(text)
         time.sleep(2 * base0.SLOW)

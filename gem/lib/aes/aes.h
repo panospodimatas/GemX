@@ -816,6 +816,8 @@ long ot_key_char(short key);
  * call asks for the PC's own keys too, which an ST hasn't: F11, F12, Print Screen... come as key word 0 after it,
  * and each key's release, key word 0 with PCK_UP (SDL's GEM driver's: Hatari's shortcuts, a game's keys held) */
 long ot_key_pc(void);
+short ot_screen_own(short on);  /* GemX: the screen the program's own (full screen, wind_update held all along):
+                                 * its drawing shown as it is done, not when END_UPDATE lets go (X15b) */
 #define PCK_CODE        0x0000FFFFL
 #define PCK_LSHIFT      0x00010000L
 #define PCK_RSHIFT      0x00020000L

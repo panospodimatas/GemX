@@ -40,6 +40,10 @@
 #include <vdi.h>
 #include "codepages.h"     /* the Atari character sets */
 
+/* GemX calls a libaes may lack: weak, declared before their first use */
+extern long ot_key_pc(void) __attribute__((weak));
+extern short ot_screen_own(short on) __attribute__((weak));   /* (X15b: a libaes without it: shown at each frame's end) */
+
 #define GEM_NAME "gem"
 
 /* evnt_multi's and graf_mkstate's shift state */
@@ -94,6 +98,10 @@ static void blit(SDL_WindowData *d, SDL_Rect r)
         graf_mouse(M_OFF, NULL);
         vro_cpyfm(vh, S_ONLY, pxy, &src, &scr);
         graf_mouse(M_ON, NULL);
+        if (!ot_screen_own) {               /* a libaes without it: the update let go and taken again, the frame shown */
+            wind_update(END_UPDATE);
+            wind_update(BEG_UPDATE);
+        }
         return;
     }
     GRECT want = { (short)(d->work.g_x + r.x), (short)(d->work.g_y + r.y), (short)r.w, (short)r.h }, v;
@@ -280,8 +288,12 @@ static void own_screen(SDL_WindowData *d, bool take)
         wind_update(BEG_MCTRL);
         form_dial(FMD_START, 0, 0, 0, 0, 3, 3, (short)(scr_w - 6), (short)(scr_h - 6));
         d->full = true;
+        if (ot_screen_own)
+            ot_screen_own(1);               /* GEM.PRG shows each frame as it is drawn, the update held all along */
     } else {
         d->full = false;
+        if (ot_screen_own)
+            ot_screen_own(0);
         form_dial(FMD_FINISH, 0, 0, 0, 0, 3, 3, (short)(scr_w - 6), (short)(scr_h - 6));
         wind_update(END_MCTRL);
         wind_update(END_UPDATE);

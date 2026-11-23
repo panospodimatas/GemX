@@ -1362,7 +1362,9 @@ int main(int argc, char **argv)
                 tail[1 + n++] = ' ';
                 memcpy(tail + 1 + n, a, l);
                 n += l;
-            }
+            } else                              /* a GEMDOS command line: 125 characters at most */
+                fprintf(stderr, "GEM: %s's command line too long (125 characters at most): \"%s\" left out\n",
+                        prog, a);
         }
         tail[0] = (char)n;
         tail[1 + n] = '\r';
@@ -1443,7 +1445,8 @@ int main(int argc, char **argv)
             int own = wind_update_owner();
             if (screen_dirty && own > 0 && own < GEM_SLOTS) {
                 const struct gem_slot *o = &gs->slot[own];
-                int waits = __atomic_load_n(&o->state, __ATOMIC_ACQUIRE) == GEM_HELD && o->op >= 20 && o->op <= 25;
+                int waits = (__atomic_load_n(&o->state, __ATOMIC_ACQUIRE) == GEM_HELD && o->op >= 20 && o->op <= 25) ||
+                            __atomic_load_n(&o->screen_own, __ATOMIC_ACQUIRE);   /* X15b: full screen, shown as drawn */
                 int now_held = __atomic_load_n(&screen_dirty->hold, __ATOMIC_ACQUIRE) != 0;
                 if (waits == now_held)
                     gem_screen_hold(!waits);
