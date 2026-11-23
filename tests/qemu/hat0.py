@@ -11,7 +11,9 @@
 #     libSDL2-2.0.so.0 sdl2-compat's, which takes libSDL3.so.0;
 #   - under GEM.PRG /X: hatari as an ST (no sound, no confirmation), SDL's "gem" driver: its window on the
 #     display, EmuTOS booted in it -- its desktop's colours on the screen (screendump), the frames moving;
-#     --run-vbls ending it by itself, GEM.PRG /X with it.
+#     --run-vbls ending it by itself, GEM.PRG /X with it;
+#   - --fullscreen (X15b): SDL3's GEM driver gives Hatari the whole of GEM's screen -- EmuTOS everywhere, none of
+#     GEM's desktop green left -- and back when it ends.
 # Screenshots are kept in out\hat0.
 import os, re, shutil, sys, time
 
@@ -96,6 +98,28 @@ def main(argv):
         open(os.path.join(OUT, 'hatari.out'), 'w', encoding='utf-8').write(text)
         check('--run-vbls %d: Hatari ended by itself, GEM.PRG /X with it' % VBLS,
               re.search(r'^GEM: ended$', text, re.M) and 'ended with 0' in text, text[-500:])
+
+        # full screen (X15b): Hatari's own, which SDL3's GEM driver gives as the whole of GEM's screen (the AES's
+        # wind_update and form_dial: the program's, then the screen as it was given back) -- GEM's desktop gone
+        GEMDESK = (60, 125, 78)             # GEM's desktop green under the window (tos4)
+        desk_before = sum(1 for c in [px(x, y) for x in range(0, w, 8) for y in range(0, h, 8)] if c == GEMDESK)
+        start('cd /tmp; SDL_VIDEO_DRIVER=gem %s /X /System/bin/hatari +--machine +st +--sound +off '
+              '+--confirm-quit +false +--statusbar +false +--fullscreen +--run-vbls +%d' % (GEM, VBLS // 2),
+              '/tmp/hatari-fs.out')
+        text = wait_for('/tmp/hatari-fs.out', r'programs started')
+        time.sleep(12 * base0.SLOW)
+        w2, h2, px2 = shot('fullscreen')
+        desk_full = sum(1 for c in [px2(x, y) for x in range(0, w2, 8) for y in range(0, h2, 8)] if c == GEMDESK)
+        greens = sum(1 for x in range(0, w2, 8) for y in range(0, h2, 8)
+                     if px2(x, y)[1] > 150 and px2(x, y)[0] < 100 and px2(x, y)[2] < 100)
+        check('--fullscreen: EmuTOS on all of the screen, GEM\'s desktop gone (%d -> %d of its pixels)'
+              % (desk_before, desk_full), desk_before > 50 and desk_full == 0 and greens > 0)
+        text = wait_for('/tmp/hatari-fs.out', r'^ended with', 60)
+        open(os.path.join(OUT, 'hatari-fs.out'), 'w', encoding='utf-8').write(text)
+        time.sleep(2 * base0.SLOW)
+        shot('after')
+        check('ended: GEM.PRG /X with it, the screen given back',
+              re.search(r'^GEM: ended$', text, re.M) and 'ended with 0' in text, text[-400:])
         base0.ssh('poweroff')
         m.ended(60)
     finally:
