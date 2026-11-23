@@ -358,9 +358,14 @@ def build(machine, cmdline, ipe_policy=None):
 def modinfo(ko):
     """A module's .modinfo section: (key, value) pairs, in order."""
     data = open(ko, 'rb').read()
-    shoff = struct.unpack_from('<Q', data, 0x28)[0]
-    shentsize, shnum, shstrndx = struct.unpack_from('<HHH', data, 0x3a)
-    secs = [struct.unpack_from('<IIQQQQIIQQ', data, shoff + i * shentsize) for i in range(shnum)]
+    if data[4] == 1:                        # a 32-bit ELF (32-bit ARM's, X18): the same fields, 4-byte ones
+        shoff = struct.unpack_from('<I', data, 0x20)[0]
+        shentsize, shnum, shstrndx = struct.unpack_from('<HHH', data, 0x2e)
+        secs = [struct.unpack_from('<IIIIIIIIII', data, shoff + i * shentsize) for i in range(shnum)]
+    else:
+        shoff = struct.unpack_from('<Q', data, 0x28)[0]
+        shentsize, shnum, shstrndx = struct.unpack_from('<HHH', data, 0x3a)
+        secs = [struct.unpack_from('<IIQQQQIIQQ', data, shoff + i * shentsize) for i in range(shnum)]
     strtab = secs[shstrndx]
     name = lambda s: data[strtab[4] + s[0]:data.index(b'\0', strtab[4] + s[0])].decode()
     for s in secs:

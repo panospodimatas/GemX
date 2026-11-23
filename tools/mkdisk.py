@@ -33,7 +33,7 @@ import hashlib, os, shutil, struct, subprocess, sys, uuid, zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import arch, erofs, fat, hostw, kernel, sysroot  # noqa: E402
+import arch, erofs, fat, fetch, hostw, kernel, sysroot  # noqa: E402
 
 GEMX = hostw.GEMX
 OUT = arch.OUT                              # (GEMX_ARCH's: out, out-aarch64)
@@ -43,7 +43,7 @@ ESP_TYPE = 'C12A7328-F81F-11D2-BA4B-00A0C93EC93B'
 LINUX_FS_TYPE = '0FC63DAF-8483-4772-8E79-3D69D8477DE4'
 
 # every GemX program gets these (plan section 9); _FORTIFY_SOURCE comes with fortify-headers (X2)
-HARDEN = ['-O2', '-Wall', '-Werror', '-fstack-protector-strong', '-fstack-clash-protection',
+HARDEN = ['-O2', '-Wall', '-Werror', '-fstack-protector-strong'] + arch.STACK_CLASH.split() + [
           '-ftrivial-auto-var-init=zero']
 
 
@@ -70,8 +70,10 @@ def static_pie(src, out):
         die('linking %s failed' % out)
 
 
-def write_gpt(disk, parts, total_size):
-    """parts: (type GUID, name, image file); each starts on a 1 MiB boundary (from the NetBSD edition)"""
+def write_gpt(disk, parts, total_size, mbr_fat=None):
+    """parts: (type GUID, name, image file); each starts on a 1 MiB boundary (from the NetBSD edition).
+    mbr_fat: the index of a FAT partition the MBR names too -- a hybrid MBR, for firmware that reads no GPT
+    (the Pi 1 to 3's, X18; Linux takes a hybrid MBR's GPT)"""
     n_entries, entry_size = 128, 128
     first_usable, lba = 2048, 2048
     layout = []
@@ -99,8 +101,13 @@ def write_gpt(disk, parts, total_size):
     with open(disk, 'wb') as f:
         f.truncate(total_sectors * SECTOR)
         mbr = bytearray(SECTOR)                         # the protective MBR
-        mbr[446:462] = struct.pack('<BBBBBBBBII', 0, 0, 2, 0, 0xEE, 0xFF, 0xFF, 0xFF, 1,
-                                   min(total_sectors - 1, 0xFFFFFFFF))
+        if mbr_fat is None:
+            mbr[446:462] = struct.pack('<BBBBBBBBII', 0, 0, 2, 0, 0xEE, 0xFF, 0xFF, 0xFF, 1,
+                                       min(total_sectors - 1, 0xFFFFFFFF))
+        else:                                           # the FAT first (FAT16 LBA, 0Eh), then GPT's own area
+            _, _, _, s, e = layout[mbr_fat]
+            mbr[446:462] = struct.pack('<BBBBBBBBII', 0x80, 0xFE, 0xFF, 0xFF, 0x0E, 0xFE, 0xFF, 0xFF, s, e - s + 1)
+            mbr[462:478] = struct.pack('<BBBBBBBBII', 0, 0, 2, 0, 0xEE, 0xFE, 0xFF, 0xFF, 1, first_usable - 1)
         mbr[510:512] = b'\x55\xaa'
         f.seek(0)
         f.write(mbr)
@@ -133,12 +140,57 @@ def boot0(machine=arch.MACHINE):
     slot = os.path.join(work, 'root.erofs')
     erofs.make(slot, root, 'GemX-A')
     esp = os.path.join(work, 'esp.img')
-    fat.make(esp, 64, 'EFI', {'EFI/BOOT/' + arch.A['efi_boot']: kimg})
+    if arch.A['efi_boot']:
+        fat.make(esp, 64, 'EFI', {'EFI/BOOT/' + arch.A['efi_boot']: kimg})
+    else:
+        fat.make(esp, 64, 'EFI', pi_boot(work, kimg, machine))
     os.makedirs(os.path.join(OUT, 'boot0'), exist_ok=True)
     disk = os.path.join(OUT, 'boot0', 'disk.img')
-    # the slot's partition is 64 MiB, room for X1's verity tree
+    # the slot's partition is 64 MiB, room for X1's verity tree; 256 MiB in all (QEMU's SD cards are a power
+    # of two)
     write_gpt(disk, [(ESP_TYPE, 'EFI', esp, 64 * MB), (LINUX_FS_TYPE, 'GemX-A', slot, 64 * MB)],
-              (1 + 64 + 64 + 1) * MB)
+              (1 + 64 + 64 + 1) * MB if arch.A['efi_boot'] else 256 * MB, mbr_fat=None if arch.A['efi_boot'] else 0)
+
+
+# the 32-bit Pis' config.txt (D36): the firmware starts the kernel in 32-bit mode with the board's mainline
+# device tree (the firmware's own names are the Raspberry Pi kernel's); its rainbow off; the serial line on
+PI_CONFIG = """# config.txt - GemX on the Raspberry Pi 1 B+, 2, 3 A+ and 3 B+ (X18, D36)
+arm_64bit=0
+kernel=zImage
+disable_splash=1
+enable_uart=1
+[board-type=0x3]
+device_tree=bcm2835-rpi-b-plus.dtb
+[board-type=0x2]
+device_tree=bcm2835-rpi-a-plus.dtb
+[board-type=0x4]
+device_tree=bcm2836-rpi-2-b.dtb
+[board-type=0x8]
+device_tree=bcm2837-rpi-3-b.dtb
+[board-type=0xd]
+device_tree=bcm2837-rpi-3-b-plus.dtb
+[board-type=0xe]
+device_tree=bcm2837-rpi-3-a-plus.dtb
+[all]
+"""
+
+
+def pi_boot(work, kimg, machine):
+    """The 32-bit Pis' boot partition (D36): the Raspberry Pi firmware (tools/pins.txt's rpifw), config.txt,
+    the kernel and the boards' device trees, all at its top"""
+    files = {}
+    for folder, url, _a, _h in fetch.pins():
+        if folder == 'rpifw' and not url.endswith(('_cd.elf', '_cd.dat')):    # (the cut-down firmware unused)
+            files[url.rsplit('/', 1)[1]] = fetch.path_of(folder, url)
+    cfg = os.path.join(work, 'config.txt')
+    with open(cfg, 'w', newline='\n') as f:
+        f.write(PI_CONFIG)
+    files['config.txt'] = cfg
+    files['zImage'] = kimg
+    dtbs = os.path.join(OUT, 'kernel', machine, 'dtbs')
+    for d in sorted(os.listdir(dtbs)):
+        files[d] = os.path.join(dtbs, d)
+    return files
 
 
 # ---- X1: ext4 slots with case folding under dm-verity, Data, the D26 tree -------------------------

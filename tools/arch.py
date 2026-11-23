@@ -44,4 +44,7 @@ SUFFIX = '' if ARCH == 'x86_64' else '-' + ARCH
 OBJ = os.path.join(GEMX, 'obj' + SUFFIX)
 OUT = os.path.join(GEMX, 'out' + SUFFIX)
 SYSROOT = os.path.join(GEMX, 'sysroot', ARCH)
+# -fstack-clash-protection where clang has it: not on 32-bit ARM (there the guard page and the canaries,
+# plan section 9; X18)
+STACK_CLASH = '' if ARCH == 'arm' else '-fstack-clash-protection'
 MACHINE = {'x86_64': 'qemu', 'aarch64': 'virt', 'arm': 'rpi'}[ARCH]   # the machine's kernel fragment (arm: the Pi 1 to 3 and QEMU's raspi and virt)
