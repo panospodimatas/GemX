@@ -2,7 +2,8 @@
  * driver or simpledrm on the firmware's frame buffer.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * GEM.PRG is the DRM master: the first connected output at its preferred mode, two dumb buffers
+ * GEM.PRG is the DRM master: the first connected output at the mode the person chose in Settings (SCREEN.INF)
+ * or else its preferred one, never under 800x600; two dumb buffers
  * of XRGB8888 scanned out in turn.  The marked tiles of the screen are copied into the buffer not
  * shown, with the tiles marked the frame before (the other buffer missed those), and the CRTC
  * flipped to it at the next vertical blank: no tearing, no copy while the display reads.  The
@@ -111,7 +112,6 @@ static void keep_screen(unsigned w, unsigned h)
     drmModeFreeFB(f);
 }
 
-/* the output: the first connected connector with modes, its preferred mode, a CRTC that can drive it */
 /* ---- atomic modesetting (X7): the CRTC's primary plane and the properties a commit sets ---------------- */
 
 static int atomic;                      /* commits are atomic (else the legacy calls: SetCrtc, PageFlip) */
@@ -213,6 +213,66 @@ static int atomic_commit(uint32_t fb, int modeset)
     return ret;
 }
 
+/* the mode the person chose (the Desktop's Settings, Screen: ~/.config/gemx/SCREEN.INF's "mode = WxH"), or
+ * GEM_MODE's (WxH, the gates'); 0 when none */
+static int wanted(unsigned *w, unsigned *h)
+{
+    const char *v = getenv("GEM_MODE");
+    if (v && sscanf(v, "%ux%u", w, h) == 2)
+        return 1;
+    char path[512], l[128];
+    const char *home = getenv("HOME");
+    snprintf(path, sizeof(path), "%s/.config/gemx/SCREEN.INF", home && *home ? home : "");
+    FILE *f = fopen(path, "r");
+    int r = 0;
+    while (f && !r && fgets(l, sizeof(l), f)) {
+        char *e = strchr(l, '=');
+        if (!strncmp(l, "mode", 4) && e && sscanf(e + 1, " %ux%u", w, h) == 2)
+            r = 1;
+    }
+    if (f)
+        fclose(f);
+    return r;
+}
+
+/* the connector's mode: the one chosen when the output has it, else its preferred; never smaller than
+ * 800x600 (the user, 2026-11-23), the smallest of the output's modes at least that size taking its place */
+#define MODE_MIN_W      800
+#define MODE_MIN_H      600
+static void pick_mode(drmModeConnectorPtr c)
+{
+    mode = c->modes[0];
+    for (int m = 0; m < c->count_modes; m++)
+        if (c->modes[m].type & DRM_MODE_TYPE_PREFERRED) {
+            mode = c->modes[m];
+            break;
+        }
+    unsigned w, h;
+    if (wanted(&w, &h)) {
+        int m = 0;
+        while (m < c->count_modes && (c->modes[m].hdisplay != w || c->modes[m].vdisplay != h))
+            m++;
+        if (m < c->count_modes)             /* the modes come preferred first, then the higher refresh */
+            mode = c->modes[m];
+        else
+            printf("GEM: the chosen mode %ux%u not among the output's %d: its preferred\n", w, h, c->count_modes);
+    }
+    if (mode.hdisplay < MODE_MIN_W || mode.vdisplay < MODE_MIN_H) {
+        int best = -1;
+        for (int m = 0; m < c->count_modes; m++)
+            if (c->modes[m].hdisplay >= MODE_MIN_W && c->modes[m].vdisplay >= MODE_MIN_H &&
+                (best < 0 || (unsigned)c->modes[m].hdisplay * c->modes[m].vdisplay <
+                             (unsigned)c->modes[best].hdisplay * c->modes[best].vdisplay))
+                best = m;
+        if (best >= 0) {
+            printf("GEM: %ux%u under the least, %ux%u: %ux%u\n", mode.hdisplay, mode.vdisplay, MODE_MIN_W,
+                   MODE_MIN_H, c->modes[best].hdisplay, c->modes[best].vdisplay);
+            mode = c->modes[best];
+        }
+    }
+}
+
+/* the output: the first connected connector with modes, its mode (pick_mode), a CRTC that can drive it */
 static int choose(drmModeResPtr res)
 {
     for (int i = 0; i < res->count_connectors; i++) {
@@ -223,12 +283,7 @@ static int choose(drmModeResPtr res)
             drmModeFreeConnector(c);
             continue;
         }
-        mode = c->modes[0];
-        for (int m = 0; m < c->count_modes; m++)
-            if (c->modes[m].type & DRM_MODE_TYPE_PREFERRED) {
-                mode = c->modes[m];
-                break;
-            }
+        pick_mode(c);
         conn_id = c->connector_id;
         crtc_id = 0;
         drmModeEncoderPtr e = c->encoder_id ? drmModeGetEncoder(fd, c->encoder_id) : NULL;
