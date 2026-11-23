@@ -413,11 +413,22 @@ static int start_prog_in(const char *prog, const char *args0, const char *dir)
     static char line[2 * PBUF], tail[2 * PBUF + 4];
     int ok;
     line[0] = 0;
+    /* X15c (D32): an Atari program on a disk -- A:, a stick: /Media, where nothing is run -- given to GEM68 itself,
+     * its path GEM68's first argument (as binfmt_misc gives one from C:) */
+    const char *run = prog;
+    if (atari_prog(prog) && !strncmp(prog, "/Media/", 7)) {
+        static char q[PBUF + 4], a2[2 * PBUF];
+        q[0] = 0;
+        add_arg(q, sizeof(q), prog);
+        snprintf(a2, sizeof(a2), "%s%s%s", q + 1, args[0] ? " " : "", args);
+        snprintf(args, sizeof(args), "%s", a2);
+        run = "/System/GEM/libexec/GEM68.PRG";
+    }
     if (gui) {
         if (args[0])
             snprintf(line, sizeof(line), " %s", args);
         make_tail(tail, sizeof(tail), line);
-        ok = shel_exec(prog, tail, dir);
+        ok = shel_exec(run, tail, dir);
     } else {
         /* a console program's window waits for a key at its end, so what it printed can be read -- but not
          * the shell (COMSPEC, the GemX console), ended by `exit` or the closer, and the window with it (D130) */
@@ -438,7 +449,7 @@ static int start_prog_in(const char *prog, const char *args0, const char *dir)
             !strcasecmp(binf.kind, "console"))
             shell = 1;
         snprintf(line, sizeof(line), "%s%s", T ? " /T" : "", shell ? "" : " /W");
-        add_arg(line, sizeof(line), prog);
+        add_arg(line, sizeof(line), run);
         if (args[0]) {
             size_t k = strlen(line);
             snprintf(line + k, sizeof(line) - k, " %s", args);
@@ -514,6 +525,139 @@ static int install_or_open(const struct item *it)
     return b;
 }
 
+/* ---- X15c (D32): Atari games -- a disk booted, or a program run, in Hatari full screen (ATARIRUN.PRG) ---- */
+
+#define ATARIRUN "/System/GEM/libexec/ATARIRUN.PRG"
+
+/* an Atari floppy's image (Hatari's: .ST, .MSA, .STX, .DIM) */
+int atari_disk(const char *name)
+{
+    const char *e = ext_of(name);
+    return !strcasecmp(e, "ST") || !strcasecmp(e, "MSA") || !strcasecmp(e, "STX") || !strcasecmp(e, "DIM");
+}
+
+/* an Atari program (GEM68's or Hatari's) */
+int atari_prog(const char *name)
+{
+    const char *e = ext_of(name);
+    return !strcasecmp(e, "PRG") || !strcasecmp(e, "TOS") || !strcasecmp(e, "TTP") || !strcasecmp(e, "APP") ||
+           !strcasecmp(e, "GTP");
+}
+
+/* a disk's boot sector, its 512 bytes: an .ST's first, a .DIM's after its 32-byte header, an .MSA's first track
+ * unpacked (its runs: E5, the byte, a count); 0 none (an .STX: not read here) */
+static int boot_sector(const char *path, unsigned char *bs)
+{
+    FILE *f = fopen(path, "rb");
+    if (!f)
+        return 0;
+    const char *e = ext_of(path);
+    int ok = 0;
+    if (!strcasecmp(e, "ST")) {
+        ok = fread(bs, 1, 512, f) == 512;
+    } else if (!strcasecmp(e, "DIM")) {
+        ok = !fseek(f, 32, SEEK_SET) && fread(bs, 1, 512, f) == 512;
+    } else if (!strcasecmp(e, "MSA")) {
+        unsigned char h[12], t[16384];
+        if (fread(h, 1, 12, f) == 12 && h[0] == 0x0E && h[1] == 0x0F) {
+            unsigned spt = (unsigned)(h[2] << 8 | h[3]), len = (unsigned)(h[10] << 8 | h[11]);
+            if (spt * 512 > sizeof(t) || len > sizeof(t) || fread(t, 1, len, f) != len) {
+                fclose(f);
+                return 0;
+            }
+            if (len == spt * 512) {             /* a track kept as it is */
+                memcpy(bs, t, 512);
+                ok = 1;
+            } else {
+                unsigned i = 0, o = 0;
+                while (i < len && o < 512) {
+                    if (t[i] == 0xE5 && i + 3 < len) {
+                        unsigned n = (unsigned)(t[i + 2] << 8 | t[i + 3]);
+                        while (n-- && o < 512)
+                            bs[o++] = t[i + 1];
+                        i += 4;
+                    } else
+                        bs[o++] = t[i++];
+                }
+                ok = o == 512;
+            }
+        }
+    }
+    fclose(f);
+    return ok;
+}
+
+/* the disk boots: its boot sector's 256 words add up to 1234h (the ST's executable boot sector) */
+static int disk_boots(const char *path)
+{
+    unsigned char bs[512];
+    if (!strcasecmp(ext_of(path), "STX"))
+        return 1;                               /* a copy-protected disk's own format: a game's */
+    if (!boot_sector(path, bs))
+        return 0;
+    unsigned sum = 0;
+    for (int k = 0; k < 512; k += 2)
+        sum += (unsigned)(bs[k] << 8 | bs[k + 1]);
+    return (sum & 0xFFFF) == 0x1234;
+}
+
+/* the item -- an Atari disk, or a program in C: -- in Hatari, the whole screen its, back in GemX at its end */
+void hatari_run(const struct item *it)
+{
+    if (!atari_disk(it->name) && !atari_prog(it->name)) {
+        form_alert(1, _("[1][Hatari runs an Atari disk|(.ST .MSA .STX .DIM) or an|Atari program.][ OK ]"));
+        return;
+    }
+    char p[PBUF], a[PBUF + 4] = "";
+    bare(p, sizeof(p), it->path);
+    add_arg(a, sizeof(a), p);
+    if (T) {
+        printf("DESKTOP: %s in Hatari\n", p);
+        fflush(stdout);
+    }
+    start_prog(ATARIRUN, a + 1);
+}
+
+/* the disk in A: shown: its window */
+static void floppy_show(const char *path)
+{
+    if (floppy_insert(path) == 0) {
+        media_refresh();                            /* its icon, Atari A:, at once */
+        fw_open("/Media/A/");
+    }
+}
+
+/* an Atari disk opened (D32): into drive A:, its window opened -- one that boots (a game, a demo) offered to Hatari
+ * instead; an .STX (a protected disk's own format) is Hatari's alone */
+static void disk_open(const struct item *it)
+{
+    char p[PBUF], al[300];
+    bare(p, sizeof(p), it->path);
+    int stx = !strcasecmp(ext_of(it->name), "STX");
+    if (disk_boots(p)) {
+        if (stx)
+            snprintf(al, sizeof(al), _("[2][%.30s|is an Atari game's disk.|Boot it in Hatari?][Cancel|Boot]"), it->name);
+        else
+            snprintf(al, sizeof(al), _("[2][%.30s|is an Atari disk that boots:|a game or a demo. Boot it|in Hatari, or open it as|drive A:?][Cancel|Drive A:|Boot]"),
+                     it->name);
+        int b = form_alert(stx ? 2 : 3, al), boot = stx ? b == 2 : b == 3;
+        if (T) {
+            printf("DESKTOP: disk %s boots: %s\n", it->name, boot ? "boot" : b == 2 ? "drive A:" : "cancel");
+            fflush(stdout);
+        }
+        if (boot)
+            hatari_run(it);
+        else if (!stx && b == 2)
+            floppy_show(p);
+        return;
+    }
+    if (T) {
+        printf("DESKTOP: disk %s into drive A:\n", it->name);
+        fflush(stdout);
+    }
+    floppy_show(p);
+}
+
 static void start_program(const struct item *it)
 {
     if (it->kind == ICON_PROGRAM) {
@@ -521,6 +665,10 @@ static void start_program(const struct item *it)
         return;
     }
     const char *xt = ext_of(it->name);
+    if (atari_disk(it->name)) {                 /* X15c: an Atari floppy (D32) */
+        disk_open(it);
+        return;
+    }
     if (!strcasecmp(xt, "BAT") || !strcasecmp(xt, "SH")) {     /* a script: shown, edited or run (the user's) */
         script_open(it);
         return;

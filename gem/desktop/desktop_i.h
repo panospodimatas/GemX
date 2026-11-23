@@ -190,7 +190,7 @@ struct desk_choice { char language[4], locale[16], keyboard[9], keyboards[80], a
  * accessories after Desk's items. */
 enum { M_ROOT, M_BAR, M_ACTIVE, T_DESK, T_FILE, T_VIEW, T_OPTIONS, M_SCREEN,
        B_DESK, I_ABOUT, I_LINE,
-       B_FILE, I_OPEN, I_SHOWC, I_INFO, I_SEARCH, I_COMPRESS, I_LINE1, I_NEWF, I_CLOSE, I_CLOSEW, I_CYCLE, I_SELALL, I_MASK, I_LINE2,
+       B_FILE, I_OPEN, I_SHOWC, I_HATARI, I_INFO, I_SEARCH, I_COMPRESS, I_LINE1, I_NEWF, I_CLOSE, I_CLOSEW, I_CYCLE, I_SELALL, I_MASK, I_LINE2,
        I_DELETE, I_LINE3, I_COMMANDS, I_LOGOUT, I_SHUTDOWN, I_LINE4, I_EMPTY,
        B_VIEW, I_VICONS, I_VTEXT, I_LINE5, I_BYNAME, I_BYTYPE, I_BYSIZE, I_BYDATE, I_NOSORT, I_LINE6, I_FIT,
        I_LINE7, I_BACKGRND,
@@ -331,6 +331,12 @@ void add_arg (char *line, size_t n, const char *a);
 int shel_exec (const char *prog, const char *tail, const char *dir);
 int start_prog (const char *prog, const char *args);
 void open_item (struct fwin *w, struct item *it, int show);
+int atari_disk (const char *name);
+int floppy_insert (const char *path);
+void floppy_ejected (void);
+void media_refresh (void);
+int atari_prog (const char *name);
+void hatari_run (const struct item *it);
 int hit_cell (short int x, short int y, short int cx, short int cy);
 int win_hit (const struct fwin *w, GRECT wk, int k, short int mx, short int my);
 short aes_text_width(const char *s);

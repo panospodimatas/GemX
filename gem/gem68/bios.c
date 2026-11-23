@@ -184,10 +184,10 @@ int con_in(int wait)
 
 /* ---- TRAP #13: the BIOS --------------------------------------------------------------- */
 
-/* the drives: C: alone, GEM68's (D31) -- as _drvbits and GEMDOS's Dsetdrv say */
+/* the drives: C:, GEM68's (D31), and A: while a disk is in it (D32) -- as _drvbits and GEMDOS's Dsetdrv say */
 static uint32_t drives(void)
 {
-    return 1u << 2;
+    return gem68_drives();
 }
 
 /* the shift keys, GemX's: the ST's own bits */

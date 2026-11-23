@@ -215,6 +215,9 @@ def gem():
                                               '-lpthread', '-lasound'],
             flags=gem_flags() + m68k_defs + ['-I' + mus, '-I' + gen, '-I' + os.path.join(GEM, 'gem68'),
                                              '-fno-strict-aliasing', '-std=gnu11', '-w'])
+    # ATARIRUN.PRG (X15c, D32): an Atari disk booted, or a program in C: run, in Hatari full screen, held by Landlock
+    program([os.path.join(GEM, 'hatari', 'atarirun.c')], os.path.join(out, 'ATARIRUN.PRG'),
+            ['-L' + out, '-Wl,-rpath-link,' + out, '-laes', '-lvdi', '-ltos'], flags=gem_flags())
     # openurl (X10e, D20): a link opened in the web browser the person chose (~/.config/gemx/WEB.INF)
     program([os.path.join(GEM, 'openurl', 'openurl.c')], os.path.join(out, 'openurl'))
     # the login form (sessiond's, as _gem): LOGIN.PRG

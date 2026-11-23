@@ -18,6 +18,13 @@
  * The Desktop ejects one (a volume dragged onto the Trash) through /run/mediad.sock: "eject /Media/NAME"
  * from the volume's owner, an admin (wheel) or root -- unmounted unless in use, a disc's tray opened; the
  * answer "ok" or why not.  Its lines go to /var/log/mediad.log ("MEDIAD: ...").
+ *
+ * Drive A: (X15c, D32): an Atari floppy's image double-clicked goes into drive A: -- the Desktop sends
+ * "floppy OFFSET" with the image itself, open (SCM_RIGHTS: opened by the person, so theirs to read and, opened
+ * for writing, to write), and it is put on a loop device (the image's sectors from OFFSET, a .DIM's 32-byte
+ * header passed over) and mounted as FAT at /Media/A, the person's, as a stick is; a disk already in A: taken
+ * out first, as an ST's drive takes one disk.  "eject /Media/A" takes it out; the loop device goes with the
+ * mount (autoclear).  /Media/A stays, empty with no disk in (GEM68's Landlock rule is on it).
  */
 #define _GNU_SOURCE
 #include <ctype.h>
@@ -26,6 +33,7 @@
 #include <fcntl.h>
 #include <grp.h>
 #include <linux/cdrom.h>
+#include <linux/loop.h>
 #include <limits.h>
 #include <linux/netlink.h>
 #include <poll.h>
@@ -330,11 +338,14 @@ static void mount_disk(const char *disk)
 		mount_one(disk, disk);
 }
 
+#define FLOPPY	MEDIA "/A"
+
 static int unmount(int k, int flags)
 {
 	if (umount2(mt[k].path, flags) != 0)
 		return -1;
-	rmdir(mt[k].path);
+	if (strcmp(mt[k].path, FLOPPY))		/* (drive A: stays, empty) */
+		rmdir(mt[k].path);
 	say("%s off %s", mt[k].dev, mt[k].path);
 	mt[k] = mt[--nmt];
 	return 0;
@@ -472,17 +483,104 @@ static void uevent(char *buf, size_t n)
 	}
 }
 
-/* "eject /Media/NAME" from its owner, an admin or root */
+/* drive A: (D32): the image open as fd, from its sector at off, on a loop device mounted at /Media/A, the
+ * person's; ans the answer */
+static void floppy(int fd, long off, uid_t who, char *ans, size_t alen)
+{
+	struct stat st;
+	int k = -1, ro, lc, n, ld;
+	uid_t uid;
+	gid_t gid;
+	char dev[32], devpath[48], opts[128];
+
+	person(&uid, &gid);
+	if (who != 0 && who != uid) {			/* the person at the screen's drive */
+		snprintf(ans, alen, "not yours");
+		return;
+	}
+	if (fstat(fd, &st) != 0 || !S_ISREG(st.st_mode) || off < 0 || off >= st.st_size ||
+	    st.st_size - off > 3 * 1024 * 1024) {	/* a floppy's: 2.88 MB at most */
+		snprintf(ans, alen, "not a floppy's image");
+		return;
+	}
+	ro = (fcntl(fd, F_GETFL) & O_ACCMODE) == O_RDONLY;
+	for (int i = 0; i < nmt; i++)
+		if (!strcmp(mt[i].path, FLOPPY))
+			k = i;
+	if (k >= 0 && unmount(k, 0) != 0) {		/* the disk in A: taken out first */
+		snprintf(ans, alen, errno == EBUSY ? "A: in use" : "%s", strerror(errno));
+		return;
+	}
+	lc = open("/dev/loop-control", O_RDWR | O_CLOEXEC);
+	n = lc >= 0 ? ioctl(lc, LOOP_CTL_GET_FREE) : -1;
+	if (lc >= 0)
+		close(lc);
+	if (n < 0) {
+		snprintf(ans, alen, "no loop device: %s", strerror(errno));
+		return;
+	}
+	snprintf(dev, sizeof(dev), "loop%d", n);
+	snprintf(devpath, sizeof(devpath), "/dev/%s", dev);
+	ld = open(devpath, (ro ? O_RDONLY : O_RDWR) | O_CLOEXEC);
+	struct loop_config lcfg = { .fd = (unsigned)fd, .block_size = 512 };
+	lcfg.info.lo_offset = (unsigned long long)off;
+	lcfg.info.lo_flags = LO_FLAGS_AUTOCLEAR | (ro ? LO_FLAGS_READ_ONLY : 0);
+	snprintf((char *)lcfg.info.lo_file_name, sizeof(lcfg.info.lo_file_name), "floppy");
+	if (ld < 0 || ioctl(ld, LOOP_CONFIGURE, &lcfg) != 0) {
+		snprintf(ans, alen, "%s: %s", devpath, strerror(errno));
+		if (ld >= 0)
+			close(ld);
+		return;
+	}
+	/* the kernel refuses a mount of a device open for writing (BLK_DEV_WRITE_MOUNTED off): held read-only
+	 * instead -- the loop device kept (autoclear only at the last close) -- the write one let go */
+	int rd = open(devpath, O_RDONLY | O_CLOEXEC);
+	if (rd >= 0) {
+		close(ld);
+		ld = rd;
+	}
+	mkdir(FLOPPY, 0755);
+	snprintf(opts, sizeof(opts), "uid=%u,gid=%u,fmask=0133,dmask=0022,shortname=mixed,flush", uid, gid);
+	if (mount(devpath, FLOPPY, "vfat", MS_NOSUID | MS_NODEV | MS_NOEXEC | (ro ? MS_RDONLY : 0), opts) != 0) {
+		snprintf(ans, alen, "not an Atari or PC floppy (%s)", strerror(errno));
+		ioctl(ld, LOOP_CLR_FD);
+		close(ld);
+		return;
+	}
+	close(ld);					/* (autoclear: the loop device goes with the mount) */
+	if (nmt < MAXM) {
+		struct mounted *m = &mt[nmt++];
+		snprintf(m->disk, sizeof(m->disk), "%s", dev);
+		snprintf(m->dev, sizeof(m->dev), "%s", dev);
+		snprintf(m->path, sizeof(m->path), FLOPPY);
+		snprintf(m->kind, sizeof(m->kind), "vfat");
+		m->owner = uid;
+	}
+	say("%s (a floppy's image) on " FLOPPY ", uid %u's%s", dev, uid, ro ? ", read-only" : "");
+	snprintf(ans, alen, "ok");
+}
+
+/* "eject /Media/NAME" from its owner, an admin or root; "floppy OFFSET" with an image (D32) */
 static void request(int c)
 {
 	char buf[256], ans[128] = "not a request";
 	struct ucred cr;
 	socklen_t cl = sizeof(cr);
-	ssize_t n = read(c, buf, sizeof(buf) - 1);
+	char cmsg[CMSG_SPACE(sizeof(int))];
+	struct iovec iov = { buf, sizeof(buf) - 1 };
+	struct msghdr mh = { .msg_iov = &iov, .msg_iovlen = 1, .msg_control = cmsg, .msg_controllen = sizeof(cmsg) };
+	ssize_t n = recvmsg(c, &mh, MSG_CMSG_CLOEXEC);
+	int fd = -1;
 
+	struct cmsghdr *h = n >= 0 ? CMSG_FIRSTHDR(&mh) : NULL;	/* (one descriptor: the image's) */
+	if (h && h->cmsg_level == SOL_SOCKET && h->cmsg_type == SCM_RIGHTS && h->cmsg_len == CMSG_LEN(sizeof(int)))
+		memcpy(&fd, CMSG_DATA(h), sizeof(int));
 	buf[n > 0 ? n : 0] = 0;
 	buf[strcspn(buf, "\r\n")] = 0;
-	if (getsockopt(c, SOL_SOCKET, SO_PEERCRED, &cr, &cl) == 0 && !strncmp(buf, "eject ", 6)) {
+	if (fd >= 0 && !strncmp(buf, "floppy ", 7) &&
+	    getsockopt(c, SOL_SOCKET, SO_PEERCRED, &cr, &cl) == 0) {
+		floppy(fd, atol(buf + 7), cr.uid, ans, sizeof(ans));
+	} else if (getsockopt(c, SOL_SOCKET, SO_PEERCRED, &cr, &cl) == 0 && !strncmp(buf, "eject ", 6)) {
 		int k = -1;
 
 		for (int i = 0; i < nmt; i++)
@@ -516,6 +614,8 @@ static void request(int c)
 			}
 		}
 	}
+	if (fd >= 0)
+		close(fd);
 	strcat(ans, "\n");
 	if (write(c, ans, strlen(ans)) < 0)
 		;
@@ -541,6 +641,8 @@ int main(void)
 		return 1;
 	}
 	poll_drives();
+	mkdir(MEDIA, 0755);
+	mkdir(FLOPPY, 0755);				/* drive A:, empty until a disk goes in (D32) */
 	scan();
 	say("ready: %d mounted", nmt);
 	for (;;) {

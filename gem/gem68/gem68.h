@@ -78,6 +78,7 @@ void g68_signals(void);
 int gem68_drive(const char *program);
 uint32_t g68_pexec_load(int mode, const char *path, uint32_t tail, uint32_t env);   /* Pexec 3, 5, 7 */
 const char *gem68_croot(void);
+uint32_t gem68_drives(void);                                  /* _drvbits: C:, A: while a disk is in (D32) */
 const char *gem68_home(void);
 void gem68_name(uint32_t addr, char *out, size_t cap);      /* a name of the program's: its Linux path on C: */
 void gem68_path(const char *name, char *out, size_t cap);     /* a name (UTF-8) as its Linux path on C: */
