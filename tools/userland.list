@@ -145,4 +145,8 @@ libass          /System/lib/libass.so.9
 libplacebo      /System/lib/libplacebo.so.360
 libdisplay-info /System/lib/libdisplay-info.so.3
 mpv             /System/lib/libmpv.so.2
+# X15: Atari games (D32) -- Hatari over SDL 2's calls (sdl2-compat over SDL3), EmuTOS its TOS
+sdl2-compat     /System/lib/libSDL2-2.0.so.0
+emutos          /System/share/hatari/tos.img
+hatari          hatari hmsa
 gemx-gem        /System/GEM/share/keymaps/DE.KBD /System/GEM/libexec/GEM.PRG /System/GEM/lib/libvdi.so.0 /System/GEM/lib/libaes.so.0 /System/GEM/lib/libgem.so.0 /System/GEM/lib/libnappaes.so.0 /System/GEM/lib/libcflib.so.0 /System/GEM/lib/libwindom.so.0 /System/GEM/lib/libflydial.so.0 /System/GEM/lib/libgraphics.so.0
