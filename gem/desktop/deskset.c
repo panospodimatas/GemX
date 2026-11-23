@@ -2,6 +2,7 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #include "desktop_i.h"
+#include <dirent.h>
 #include <ifaddrs.h>
 #include <net/if.h>
 #include <netinet/in.h>
@@ -248,9 +249,8 @@ static TEDINFO st_wifi_ted, st_wkey_ted;
 static char st_wifi_text[33], st_wifi_tmpl[33], st_wifi_valid[33], st_wkey_text[33], st_wkey_tmpl[33],
     st_wkey_valid[33];
 static char st_net_s[5][96], st_srv_s[3][128], st_scr_now_s[96], st_scr_mode_s[96], st_snd_s[3][160];
-static const char *const scr_modes[] = { NULL, "800 x 600", "1024 x 768", "1280 x 720", "1280 x 1024", /* 800x600 */
-                                         "1920 x 1080" };          /* the least (GEM.PRG's display_kms.c) */
-#define NSCR_MODES      (int)(sizeof(scr_modes) / sizeof(scr_modes[0]))
+static const char *scr_modes[32];               /* [0] none chosen; the display's modes (scr_list) */
+static int NSCR_MODES;
 #define NETWORK_INF     "/etc/network.inf"          /* GemX: the machine's (the Settings overlay), INIT reads it */
 #define SCREEN_INF      pref_path("SCREEN.INF")
 #define WEB_INF         pref_path("WEB.INF")       /* N12b3 (D20): the web browser, openurl's */
@@ -845,11 +845,76 @@ static void net_texts(void)
         snprintf(st_net_s[line++], sizeof(st_net_s[0]), "%s %s", _("Wi-Fi network:"), wifi);
 }
 
+/* the modes Settings offers: the display's own (the kernel's list of each connected output's, as GEM.PRG's
+ * display_kms.c chooses among them), 800x600 the least (the user, 2026-11-23), smallest first; a few common
+ * ones when the kernel says none */
+static int scr_cmp(const void *a, const void *b)
+{
+    unsigned aw, ah, bw, bh;
+    sscanf(*(const char *const *)a, "%u x %u", &aw, &ah);
+    sscanf(*(const char *const *)b, "%u x %u", &bw, &bh);
+    return aw * ah != bw * bh ? (aw * ah < bw * bh ? -1 : 1) : (aw != bw ? (aw < bw ? -1 : 1) : 0);
+}
+
+static void scr_list(void)
+{
+    static char names[31][16];
+    if (NSCR_MODES)
+        return;
+    int n = 0;
+    char path[320], l[32];
+    for (int c = 0; c < 8 && !n; c++) {         /* the first card with a connected output, as GEM.PRG's */
+        char card[16];
+        snprintf(card, sizeof(card), "card%d-", c);
+        DIR *d = opendir("/sys/class/drm");
+        struct dirent *e;
+        while (d && (e = readdir(d))) {
+            if (strncmp(e->d_name, card, strlen(card)))
+                continue;
+            snprintf(path, sizeof(path), "/sys/class/drm/%s/status", e->d_name);
+            FILE *f = fopen(path, "r");
+            int on = f && fgets(l, sizeof(l), f) && !strncmp(l, "connected", 9);
+            if (f)
+                fclose(f);
+            if (!on)
+                continue;
+            snprintf(path, sizeof(path), "/sys/class/drm/%s/modes", e->d_name);
+            f = fopen(path, "r");
+            while (f && n < 31 && fgets(l, sizeof(l), f)) {
+                unsigned w, h;
+                char rest = 0;
+                if (sscanf(l, "%ux%u%c", &w, &h, &rest) < 2 || (rest && rest != '\n') || w < 800 || h < 600)
+                    continue;               /* (an interlaced mode's "1920x1080i": not GEM.PRG's) */
+                snprintf(names[n], sizeof(names[n]), "%u x %u", w, h);
+                int dup = 0;
+                for (int j = 1; j <= n; j++)
+                    dup |= !strcmp(scr_modes[j], names[n]);
+                if (!dup) {
+                    scr_modes[n + 1] = names[n];
+                    n++;
+                }
+            }
+            if (f)
+                fclose(f);
+        }
+        if (d)
+            closedir(d);
+    }
+    if (!n) {
+        static const char *const common[] = { "800 x 600", "1024 x 768", "1280 x 1024", "1920 x 1080" };
+        for (; n < 4; n++)
+            scr_modes[n + 1] = common[n];
+    }
+    qsort(scr_modes + 1, (size_t)n, sizeof(scr_modes[0]), scr_cmp);
+    NSCR_MODES = n + 1;
+}
+
 /* Screen: the mode now (the VDI's), the one chosen for GEM's next start (SCREEN.INF) */
 static int scr_choice(void)
 {
     char m[32];
     unsigned w = 0, h = 0;
+    scr_list();
     inf_get(SCREEN_INF, "mode", m, sizeof(m));
     if (sscanf(m, "%ux%u", &w, &h) == 2)
         for (int k = 1; k < NSCR_MODES; k++) {
@@ -1185,7 +1250,8 @@ static short settings_handler(DIALOG *d, EVNT *e, short obj, short clicks, void 
         return 1;
     }
     if (obj == st_scrmode) {
-        const char *names[NSCR_MODES];
+        const char *names[32];
+        scr_list();
         names[0] = _("As GEM's ASSIGN.SYS says");
         for (int k = 1; k < NSCR_MODES; k++)
             names[k] = scr_modes[k];
@@ -1705,6 +1771,9 @@ void settings(void)
         objc_offset(st, st_tz, &qx, &qy);           /* the Locale page's time zone */
         printf("DESKTOP: settings: the time zone at %d,%d %dx%d: %s (%d objects)\n", qx, qy, st[st_tz].ob_width,
                st[st_tz].ob_height, st_tz_s, nst);
+        objc_offset(st, st_scrmode, &qx, &qy);      /* the Screen page's mode (desk0's) */
+        printf("DESKTOP: settings: the screen mode at %d,%d %dx%d: %s\n", qx, qy, st[st_scrmode].ob_width,
+               st[st_scrmode].ob_height, st_scr_mode_s);
         fflush(stdout);
     }
     printf("DESKTOP: settings: %s, %s, the PC code page %u, the ST's set %s, keyboard %s; code pages: %s | %s | %s\n",

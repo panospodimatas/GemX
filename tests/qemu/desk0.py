@@ -18,6 +18,8 @@
 #     network's icon wired, the mouse resting on it: its details (the address, the gateway, the name servers),
 #     closed when it leaves; the sound's icon clicked (HD Audio, as snd0's): its control, the slider's middle
 #     clicked -- 50% (within 2), SOUND.INF keeping it -- Mute -- muted, kept -- a press outside closing it.
+#   - Settings' Screen page (2026-11-23): its mode's popup the display's own modes, 800x600 the least, 1280x1024
+#     and 1920x1080 among them; 1280 x 1024 chosen, SCREEN.INF's "mode = 1280x1024" (gem0b: GEM.PRG reads it).
 # Screenshots are kept in out\desk0.
 import os, re, shutil, sys, time
 
@@ -173,6 +175,7 @@ def main(argv):
         base0.ssh('cd /tmp; (GEMTRACE=1 %s /X %s +/T > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, DESKTOP, LOG),
                   timeout=30)
         text = wait_for(r'^DESKTOP: icon Applications at', 90)
+        text = wait_for(r'^DESKTOP: menu compress at', 30)  # (a busy host: the menus' places a while after the icons)
         time.sleep(1 * base0.SLOW)
         icons = dict((n, (int(x), int(y))) for n, x, y in re.findall(r'^DESKTOP: icon (.+) at (\d+),(\d+)$', text, re.M))
         check('the Desktop: Home on the desk, its menus', 'Home' in icons and rect(text, 'compress') != (0, 0),
@@ -364,6 +367,33 @@ def main(argv):
               re.search(r'^DESKTOP: settings: time zone UTC \(0\)$', text[at:], re.M) and
               not re.search(r'^DESKTOP: password asked', text[at:], re.M) and out.split()[-1:] == ['UTC'],
               text[at:][-400:] + out)
+
+        # ---- Settings: the screen's mode (the user, 2026-11-23): the display's own, 800x600 the least ----
+        sm = re.findall(r'^DESKTOP: settings: the screen mode at (\d+),(\d+) (\d+)x(\d+): (.*)$', text, re.M)
+        at = len(text)
+        click(cx + cw // 2, cy + 1 * 24 + 12)       # Screen, the second category
+        text = wait_for(r'^DESKTOP: settings: 1 shown', 15, at)
+        sx, sy, sw, shh = map(int, sm[-1][:4]) if sm else (0, 0, 0, 0)
+        at = len(text)
+        click(sx + sw // 2, sy + shh // 2)
+        text = wait_for(r'^DESKTOP: popup row \d+: \d+ x \d+$', 20, at)
+        time.sleep(0.5 * base0.SLOW)
+        text = log_text()
+        rows = popup(text, at)
+        shot('screen-modes')
+        sizes = [tuple(map(int, n.split(' x '))) for n in rows if re.match(r'^\d+ x \d+$', n)]
+        check('Screen: the display\'s modes, 800x600 the least (%d: %s ... %s)' % (len(sizes), min(sizes or [0]),
+                                                                                max(sizes or [0])),
+              (800, 600) in sizes and (1280, 1024) in sizes and (1920, 1080) in sizes and
+              all(w >= 800 and h >= 600 for w, h in sizes) and len(sizes) == len(rows) - 1, text[at:][-500:])
+        if '1280 x 1024' in rows:
+            at = len(text)
+            click(*rows['1280 x 1024'])
+            text = wait_for(r"^DESKTOP: settings: screen .* at GEM's next start$", 20, at)
+        r, out = base0.ssh('cat ~/.config/gemx/SCREEN.INF; rm -f ~/.config/gemx/SCREEN.INF', timeout=30)
+        check("Screen: 1280 x 1024 chosen, SCREEN.INF's (GEM.PRG's at its next start)",
+              re.search(r"^DESKTOP: settings: screen 1280 x 1024 at GEM's next start$", text[at:], re.M) and
+              'mode = 1280x1024' in out, text[at:][-300:] + out)
         base0.ssh('poweroff')
         m.ended(60)
     finally:
