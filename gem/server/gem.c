@@ -255,22 +255,28 @@ void gem_cursor_on(void)
 
 struct input {
     int16_t kind, a, b, c;                  /* 1 buttons (a); 2 the mouse (a, b); 3 a key (a, kstate b) */
+    uint32_t pc;                            /* X15: a key's PC key (ot_key_pc), 0 none */
 };
 
 static struct input inq[256];
 static unsigned inq_head, inq_len;
 static mtx_t inq_lock;
 
-static void post(int16_t kind, int16_t a, int16_t b, int16_t c)
+static void post_pc(int16_t kind, int16_t a, int16_t b, int16_t c, uint32_t pc)
 {
     mtx_lock(&inq_lock);
     if (inq_len < 256)
-        inq[(inq_head + inq_len++) % 256] = (struct input){ kind, a, b, c };
+        inq[(inq_head + inq_len++) % 256] = (struct input){ kind, a, b, c, pc };
     mtx_unlock(&inq_lock);
     if (post_fd >= 0) {                     /* the loop woken */
         uint64_t one = 1;
         (void)write(post_fd, &one, sizeof(one));
     }
+}
+
+static void post(int16_t kind, int16_t a, int16_t b, int16_t c)
+{
+    post_pc(kind, a, b, c, 0);
 }
 
 static int (*old_butv)(int);
@@ -382,6 +388,7 @@ static void try_event(int i)
         kstate = (int16_t)(s->keys[s->khead] >> 16);  /* the shift keys at its press, not now */
         s->ukey = s->ukeys[s->khead];                   /* N7j: its character, Unicode (ot_key_unicode) */
         s->ukey_word = key;
+        s->pckey = s->pckeys[s->khead];                 /* X15: its PC key (ot_key_pc) */
         s->khead = (s->khead + 1) % GEM_KEYS;
         s->klen--;
         which |= MU_KEYBD;
@@ -541,10 +548,13 @@ static void take_input(void)
             record(3, (long)e.b << 16 | (uint16_t)e.a);
             int mo = wind_mouse_owner();
             int f = mo >= 0 ? mo : gs->focus;       /* BEG_MCTRL's holder takes the keys too, as MultiTOS's */
-            if (alive(f) && menu_accel(f, e.a, e.b))
+            if (alive(f) && e.a && menu_accel(f, e.a, e.b))
                 break;                              /* a menu item's key: chosen, MN_SELECTED sent (D130) */
+            if (alive(f) && !e.a && !gs->slot[f].pc_wanted)
+                break;                              /* X15: a PC key an ST hasn't, for a program that asked */
             if (alive(f) && gs->slot[f].klen < GEM_KEYS) {
                 struct gem_slot *s = &gs->slot[f];
+                s->pckeys[(s->khead + s->klen) % GEM_KEYS] = e.pc;          /* X15: its PC key */
                 s->ukeys[(s->khead + s->klen) % GEM_KEYS] = (uint16_t)e.c;   /* N7j: its Unicode (BMP) */
                 s->keys[(s->khead + s->klen++) % GEM_KEYS] = (uint32_t)(uint16_t)e.b << 16 | (uint16_t)e.a;
             }
@@ -649,7 +659,7 @@ static void lang_again(void)
  * system's slot) -- a key as the keyboard's (its word, shift keys and character), the pointer where the
  * viewer has it with its buttons; 1 taken, 0 refused */
 #define VNCSRV_PRG  "/System/GEM/libexec/VNCSRV.PRG"
-static void key_typed(int16_t key, int16_t kstate, uint32_t uc);
+static void key_typed_pc(int16_t key, int16_t kstate, uint32_t uc, uint32_t pc);
 static int remote_input(int i, struct gem_slot *s)
 {
     char path[PATH_MAX], link[64];
@@ -663,7 +673,7 @@ static int remote_input(int i, struct gem_slot *s)
     switch (s->intin[0]) {
     case 1: {
         uint32_t uc = (uint32_t)(uint16_t)s->intin[4] << 16 | (uint16_t)s->intin[5];
-        key_typed(s->intin[1], s->intin[2], uc);
+        key_typed_pc(s->intin[1], s->intin[2], uc, 0);
         return 1;
     }
     case 3:
@@ -827,11 +837,17 @@ long ot_key_char(short key)
     return key & 0x7F;
 }
 
-static void key_typed(int16_t key, int16_t kstate, uint32_t uc)
+static void key_typed_pc(int16_t key, int16_t kstate, uint32_t uc, uint32_t pc)
 {
     last_key_word = key;
     last_key_uc = uc;
-    post(3, key, (int16_t)(kstate & 0x0F), (int16_t)(uint16_t)(uc > 0xFFFF ? 0 : uc));
+    post_pc(3, key, (int16_t)(kstate & 0x0F), (int16_t)(uint16_t)(uc > 0xFFFF ? 0 : uc), pc);
+}
+
+/* the keyboard's: the key being read its PC key too (keyb_pc, X15) */
+static void key_typed(int16_t key, int16_t kstate, uint32_t uc)
+{
+    key_typed_pc(key, kstate, uc, keyb_pc());
 }
 
 /* NetBSD edition: SIGTERM, SIGINT, SIGHUP -- the loop ends, the text console given back (display_close) */

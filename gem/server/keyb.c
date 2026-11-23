@@ -132,6 +132,9 @@ static int rep_code = -1;
 static int16_t rep_key, rep_ks;
 static uint32_t rep_uc;
 static int64_t rep_at;
+/* X15: the PC's own modifiers (AltGr apart from Alt, the Windows keys) and the key being given, its Linux keycode
+ * with them (keyb_pc: libaes's ot_key_pc, SDL's GEM driver's) */
+static uint32_t pc_mods, pc_now, rep_pc;
 
 static int64_t now_ms(void)
 {
@@ -438,6 +441,27 @@ int keyb_open(int *out, int max)
     return nfds;
 }
 
+uint32_t keyb_pc(void)
+{
+    return pc_now;
+}
+
+/* a modifier's PCK_ bit (libaes's aes.h), 0 another key */
+static uint32_t pc_mod_bit(unsigned code)
+{
+    switch (code) {
+    case KEY_LEFTSHIFT: return 0x00010000;
+    case KEY_RIGHTSHIFT: return 0x00020000;
+    case KEY_LEFTCTRL: return 0x00040000;
+    case KEY_RIGHTCTRL: return 0x00080000;
+    case KEY_LEFTALT: return 0x00100000;
+    case KEY_RIGHTALT: return 0x00200000;
+    case KEY_LEFTMETA: return 0x00400000;
+    case KEY_RIGHTMETA: return 0x00800000;
+    }
+    return 0;
+}
+
 int16_t keyb_shift(void)
 {
     return (int16_t)shifty;
@@ -566,6 +590,7 @@ static void down(int sc, keyb_fn key)
         rep_key = (int16_t)(scan << 8 | (ascii & 0xff));
         rep_ks = (int16_t)shifty;
         rep_uc = uc;
+        rep_pc = pc_now;
         rep_at = now_ms() + 400;
         key(rep_key, rep_ks, rep_uc);
         return;
@@ -607,11 +632,16 @@ void keyb_read(keyb_fn key)
             for (ssize_t i = 0; i < n / (ssize_t)sizeof(ev[0]); i++) {
                 if (ev[i].type == EV_SYN && ev[i].code == SYN_DROPPED) {     /* events lost: none held */
                     shifty &= MODE_CAPS;
+                    pc_mods = 0;
                     rep_code = -1;
                     continue;
                 }
                 if (ev[i].type != EV_KEY || ev[i].value == 2)      /* evdev's own repeat: GEM repeats itself */
                     continue;
+                uint32_t mb = pc_mod_bit(ev[i].code);               /* X15: the PC's modifiers, as they are */
+                if (mb)
+                    pc_mods = ev[i].value ? pc_mods | mb : pc_mods & ~mb;
+                pc_now = ev[i].code | pc_mods | ((shifty & MODE_CAPS) ? 0x01000000u : 0);
                 unsigned kc = pc_code(ev[i].code);
                 if (getenv("GEMTRACE_INPUT"))      /* each event as it is read, its time and the read's */
                     printf("GEM: key event %u %#x (%u) at %lld.%03ld, read at %lld\n", ev[i].value, kc, ev[i].code,
@@ -622,10 +652,18 @@ void keyb_read(keyb_fn key)
                     continue;
                 }
                 int sc = kc ? st_scan(kc) : 0;
-                if (ev[i].value == 1 && sc)
+                if (ev[i].value == 1 && !sc && !mb && ev[i].code < KEY_MAX)
+                    key(0, (int16_t)shifty, 0);     /* X15: a key an ST hasn't (F11, F12...): word 0, its PC key
+                                                     * for the programs that asked (ot_key_pc) */
+                else if (ev[i].value == 1 && sc)
                     down(sc, key);
                 else if (ev[i].value == 0 && sc)
                     up(sc, key);
+                if (ev[i].value == 0 && !mb && ev[i].code < KEY_MAX) {
+                    pc_now |= 0x80000000u;          /* X15: its release (PCK_UP), for the programs that asked: a
+                                                     * game's key held down, not pressed again and again */
+                    key(0, (int16_t)shifty, 0);
+                }
             }
 }
 
@@ -635,6 +673,7 @@ int64_t keyb_repeat(int64_t now, keyb_fn key)
         return -1;
     now = now_ms();                         /* its own clock: the caller's is the wall clock's ms */
     if (now >= rep_at) {
+        pc_now = rep_pc;
         key(rep_key, rep_ks, rep_uc);
         rep_at = now + 33;
     }

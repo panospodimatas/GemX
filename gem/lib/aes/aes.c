@@ -447,6 +447,15 @@ long ot_key_unicode(void)
     return (long)gs->slot[me].ukey;
 }
 
+/* X15: the last key's PC key (the server's, from evdev); asking says the PC's own keys are wanted too */
+long ot_key_pc(void)
+{
+    if (!gs || me <= 0)
+        return 0;
+    gs->slot[me].pc_wanted = 1;
+    return (long)gs->slot[me].pckey;
+}
+
 long ot_key_char(short key)
 {
     int c = key & 0xFF;

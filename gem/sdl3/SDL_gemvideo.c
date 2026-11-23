@@ -324,8 +324,61 @@ static void GEM_DestroyWindow(SDL_VideoDevice *_this, SDL_Window *window)
 
 /* ---- events ---- */
 
+/* X15: the PC's modifiers as GEM.PRG read them (ot_key_pc's PCK_*), each change a key of SDL's down or up --
+ * AltGr SDL's right Alt (Hatari's shortcuts), the Windows keys its GUI keys */
+static bool pc_keys;                        /* the server gives PC keys: the ST's shift state not used */
+
+static void pc_mods(long pc)
+{
+    static const struct {
+        long bit;
+        unsigned raw;
+        SDL_Scancode sc;
+    } m[] = { { PCK_LSHIFT, 42, SDL_SCANCODE_LSHIFT }, { PCK_RSHIFT, 54, SDL_SCANCODE_RSHIFT },
+              { PCK_LCTRL, 29, SDL_SCANCODE_LCTRL }, { PCK_RCTRL, 97, SDL_SCANCODE_RCTRL },
+              { PCK_LALT, 56, SDL_SCANCODE_LALT }, { PCK_ALTGR, 100, SDL_SCANCODE_RALT },
+              { PCK_LMETA, 125, SDL_SCANCODE_LGUI }, { PCK_RMETA, 126, SDL_SCANCODE_RGUI } };
+    static long last;
+    for (size_t i = 0; i < SDL_arraysize(m); i++)
+        if ((pc ^ last) & m[i].bit)
+            SDL_SendKeyboardKey(0, SDL_DEFAULT_KEYBOARD_ID, m[i].raw, m[i].sc, (pc & m[i].bit) != 0);
+    last = pc & (PCK_LSHIFT | PCK_RSHIFT | PCK_LCTRL | PCK_RCTRL | PCK_LALT | PCK_ALTGR | PCK_LMETA | PCK_RMETA);
+}
+
+/* X15: a key as the PC has it: its Linux keycode SDL's scancode (SDL's own Linux table), pressed or let go -- a
+ * game's key held is held -- and on its press the character GEM made of it, as text */
+static bool pc_key(short k)
+{
+    long pc = ot_key_pc();
+    unsigned code = (unsigned)(pc & PCK_CODE);
+    if (!pc || !code)
+        return false;
+    pc_keys = true;
+    pc_mods(pc);
+    bool down = !(pc & PCK_UP);
+    SDL_Scancode sc = code < SDL_arraysize(linux_scancode_table) ? linux_scancode_table[code] : SDL_SCANCODE_UNKNOWN;
+    if (sc != SDL_SCANCODE_UNKNOWN)
+        SDL_SendKeyboardKey(0, SDL_DEFAULT_KEYBOARD_ID, code, sc, down);
+    if (down && k) {
+        Uint32 u = (Uint32)ot_key_char(k);
+        char *o = utf8;
+        if (u >= 0x800)
+            *o++ = (char)(0xE0 | u >> 12), *o++ = (char)(0x80 | (u >> 6 & 0x3F)), *o++ = (char)(0x80 | (u & 0x3F));
+        else if (u >= 0x80)
+            *o++ = (char)(0xC0 | u >> 6), *o++ = (char)(0x80 | (u & 0x3F));
+        else if (u >= 0x20 && u < 0x7F)
+            *o++ = (char)u;
+        *o = 0;
+        if (utf8[0])
+            SDL_SendKeyboardText(utf8);
+    }
+    return true;
+}
+
 static void key(SDL_VideoDevice *_this, short k)
 {
+    if (pc_key(k))
+        return;
     unsigned scan = ((unsigned)k >> 8) & 0xFF;
     unsigned char c = (unsigned char)k;
     Uint32 u = (Uint32)ot_key_char(k);     /* N7j: the server's character, Unicode (D19's one keyboard path) */
@@ -370,6 +423,8 @@ static void mods(short ks)
     } m[] = { { K_RSHIFT, 0x36, SDL_SCANCODE_RSHIFT }, { K_LSHIFT, 0x2A, SDL_SCANCODE_LSHIFT },
               { K_CTRL, 0x1D, SDL_SCANCODE_LCTRL }, { K_ALT, 0x38, SDL_SCANCODE_LALT } };
     static short last_ks;
+    if (pc_keys)
+        return;                             /* X15: the PC's modifiers given with each key (pc_mods) */
     for (size_t i = 0; i < SDL_arraysize(m); i++)
         if ((ks ^ last_ks) & m[i].bit)
             SDL_SendKeyboardKey(0, SDL_DEFAULT_KEYBOARD_ID, m[i].raw, m[i].sc, (ks & m[i].bit) != 0);
@@ -466,6 +521,7 @@ static bool GEM_VideoInit(SDL_VideoDevice *_this)
     ap = appl_init();
     if (ap < 0)
         return SDL_SetError("no GEM: the AES did not answer appl_init");
+    ot_key_pc();                            /* X15: the PC's keys asked for -- F11, F12..., each key's release */
     short wc, hc, wb, hb, wi[11] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2 }, wo[57];
     vh = graf_handle(&wc, &hc, &wb, &hb);
     v_opnvwk(wi, &vh, wo);

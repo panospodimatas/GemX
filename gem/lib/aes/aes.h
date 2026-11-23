@@ -811,6 +811,22 @@ short ot_lang_changed(void);         /* GemX: GEM.PRG's LANG chosen again: every
  * function key); and a key word's, that key's if it is the last one, else its byte in the program's 8-bit set */
 long ot_key_unicode(void);
 long ot_key_char(short key);
+/* GemX (X15): the PC key of the key evnt_multi or evnt_keybd gave last -- its Linux keycode (PCK_CODE, <linux/
+ * input-event-codes.h>'s KEY_*) and the modifiers as the PC has them, AltGr not Alt (PCK_*) -- 0 none.  The first
+ * call asks for the PC's own keys too, which an ST hasn't: F11, F12, Print Screen... come as key word 0 after it,
+ * and each key's release, key word 0 with PCK_UP (SDL's GEM driver's: Hatari's shortcuts, a game's keys held) */
+long ot_key_pc(void);
+#define PCK_CODE        0x0000FFFFL
+#define PCK_LSHIFT      0x00010000L
+#define PCK_RSHIFT      0x00020000L
+#define PCK_LCTRL       0x00040000L
+#define PCK_RCTRL       0x00080000L
+#define PCK_LALT        0x00100000L
+#define PCK_ALTGR       0x00200000L
+#define PCK_LMETA       0x00400000L
+#define PCK_RMETA       0x00800000L
+#define PCK_CAPS        0x01000000L
+#define PCK_UP          0x80000000L
 /* the 8-bit set a key's byte is given in (80h-FFh as Unicode): CODEPAGE's PC code page unless a program asks
  * for another (GEM68: the Atari programs' set) (D33) */
 void ot_key_set(const uint16_t *high);

@@ -11,7 +11,9 @@
 #     libSDL2-2.0.so.0 sdl2-compat's, which takes libSDL3.so.0;
 #   - under GEM.PRG /X: hatari as an ST (no sound, no confirmation), SDL's "gem" driver: its window on the
 #     display, EmuTOS booted in it -- its desktop's colours on the screen (screendump), the frames moving;
-#     --run-vbls ending it by itself, GEM.PRG /X with it;
+#     AltGr+N (the user's: a game's disks changed without leaving its screen): the next disk of drive A:'s set
+#     (~/Games/Test_Disk1.st, Test_Disk2.st) inserted, as Hatari's log says; --run-vbls ending it by itself,
+#     GEM.PRG /X with it;
 #   - --fullscreen (X15b): SDL3's GEM driver gives Hatari the whole of GEM's screen -- EmuTOS everywhere, none of
 #     GEM's desktop green left -- and back when it ends.
 # Screenshots are kept in out\hat0.
@@ -80,9 +82,13 @@ def main(argv):
         check("libSDL2-2.0.so.0 sdl2-compat's, taking libSDL3.so.0", 'libSDL2-2.0.so.0.3200.74' in out and
               out.split()[-1:] != ['0'], out)
 
-        # under GEM: Hatari's window by SDL3's GEM driver, EmuTOS booting in it
+        # under GEM: Hatari's window by SDL3's GEM driver, EmuTOS booting in it; a two-disk set in ~/Games, its first
+        # in drive A: (blank ST disks: EmuTOS boots past them)
+        base0.ssh('mkdir -p ~/Games && head -c 737280 /dev/zero > ~/Games/Test_Disk1.st && '
+                  'cp ~/Games/Test_Disk1.st ~/Games/Test_Disk2.st')
         start('cd /tmp; SDL_VIDEO_DRIVER=gem %s /X /System/bin/hatari +--machine +st +--sound +off '
-              '+--confirm-quit +false +--statusbar +false +--run-vbls +%d' % (GEM, VBLS), '/tmp/hatari.out')
+              '+--confirm-quit +false +--statusbar +false +--log-level +info +--disk-a +/home/gate/Games/Test_Disk1.st '
+              '+--run-vbls +%d' % (GEM, VBLS), '/tmp/hatari.out')
         text = wait_for('/tmp/hatari.out', r'programs started')
         check('GEM.PRG /X hatari: started', 'programs started' in text, text[-400:])
         time.sleep(12 * base0.SLOW)         # EmuTOS's boot (its logo, the memory test) to its desktop
@@ -94,6 +100,14 @@ def main(argv):
         # EmuTOS's ST low or medium desktop: its green ground (ST palette, 0x0070 -> 0,~224,0 or the TOS green)
         greens = sum(1 for c in cols if c[1] > 150 and c[0] < 100 and c[2] < 100)
         check("EmuTOS's desktop: its green", greens > 0, str(sorted(cols)[:12]))
+        # the set's next disk without leaving the game's screen (the user's, 2026-11-23): AltGr+N -- GEM.PRG's PC
+        # key (ot_key_pc) giving SDL its right Alt, Hatari's shortcut modifier
+        m.pointer(512, 384)
+        m.keys('alt_r', 'n')
+        text = wait_for('/tmp/hatari.out', r"Inserted disk '/home/gate/Games/Test_Disk2\.st' to drive A", 15)
+        check('AltGr+N: the set\'s next disk in drive A:, the game\'s screen kept (Test_Disk2.st)',
+              "Inserted disk '/home/gate/Games/Test_Disk2.st' to drive A" in text, text[-500:])
+        shot('nextdisk')
         text = wait_for('/tmp/hatari.out', r'^ended with', 90)
         open(os.path.join(OUT, 'hatari.out'), 'w', encoding='utf-8').write(text)
         check('--run-vbls %d: Hatari ended by itself, GEM.PRG /X with it' % VBLS,
