@@ -327,6 +327,7 @@ static void GEM_DestroyWindow(SDL_VideoDevice *_this, SDL_Window *window)
 /* X15: the PC's modifiers as GEM.PRG read them (ot_key_pc's PCK_*), each change a key of SDL's down or up --
  * AltGr SDL's right Alt (Hatari's shortcuts), the Windows keys its GUI keys */
 static bool pc_keys;                        /* the server gives PC keys: the ST's shift state not used */
+extern long ot_key_pc(void) __attribute__((weak));     /* (a libaes without it: the ST's keys, as before) */
 
 static void pc_mods(long pc)
 {
@@ -349,7 +350,7 @@ static void pc_mods(long pc)
  * game's key held is held -- and on its press the character GEM made of it, as text */
 static bool pc_key(short k)
 {
-    long pc = ot_key_pc();
+    long pc = ot_key_pc ? ot_key_pc() : 0;
     unsigned code = (unsigned)(pc & PCK_CODE);
     if (!pc || !code)
         return false;
@@ -521,7 +522,8 @@ static bool GEM_VideoInit(SDL_VideoDevice *_this)
     ap = appl_init();
     if (ap < 0)
         return SDL_SetError("no GEM: the AES did not answer appl_init");
-    ot_key_pc();                            /* X15: the PC's keys asked for -- F11, F12..., each key's release */
+    if (ot_key_pc)
+        ot_key_pc();                        /* X15: the PC's keys asked for -- F11, F12..., each key's release */
     short wc, hc, wb, hb, wi[11] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2 }, wo[57];
     vh = graf_handle(&wc, &hc, &wb, &hb);
     v_opnvwk(wi, &vh, wo);
