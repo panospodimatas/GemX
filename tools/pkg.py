@@ -204,6 +204,7 @@ RECIPES = {
                                            '-Dvmwgfx=disabled', '-Dman-pages=disabled', '-Dcairo-tests=disabled'],
                'meson_x86_64': ['-Dintel=enabled'],                       # (the Mac mini's Intel GPU)
                'meson_aarch64': ['-Dintel=disabled', '-Dvc4=enabled'],    # (the Pi 4's VideoCore)
+               'meson_arm': ['-Dintel=disabled', '-Dvc4=enabled'],        # (the 32-bit Pis' VideoCore IV, X18)
                 'deps': ['libpciaccess']},
     # the PCI ids libdrm_intel asks for (mac0's VA-API driver); no scanpci, no zlib'd pci.ids
     'libpciaccess': {'style': 'meson', 'meson': ['-Dzlib=disabled']},
@@ -264,6 +265,7 @@ RECIPES = {
         '-Dvideo-codecs=', '-Dperfetto=false', '-Ddisplay-info=disabled'],
         'meson_x86_64': ['-Dgallium-drivers=crocus,softpipe', '-Dintel-elk=true'],   # (Haswell's crocus)
         'meson_aarch64': ['-Dgallium-drivers=v3d,vc4,softpipe'],                     # (the Pi 4's V3D and VC4)
+        'meson_arm': ['-Dgallium-drivers=vc4,softpipe'],                             # (the Pi 1 to 3's VC4, D37)
         'deps': ['libdrm']},
     # video (cports' options, no X11, GLX or Wayland): VA-API's library and FFmpeg on it (tools/pkg.py's build_ffmpeg)
     'libva': {'style': 'meson', 'meson': ['-Dwith_x11=no', '-Dwith_glx=no', '-Dwith_wayland=no', '-Denable_docs=false'],
