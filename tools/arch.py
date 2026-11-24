@@ -31,4 +31,4 @@ SUFFIX = '' if ARCH == 'x86_64' else '-' + ARCH
 OBJ = os.path.join(GEMX, 'obj' + SUFFIX)
 OUT = os.path.join(GEMX, 'out' + SUFFIX)
 SYSROOT = os.path.join(GEMX, 'sysroot', ARCH)
-MACHINE = 'qemu' if ARCH == 'x86_64' else 'virt'   # the QEMU machine's kernel fragment
+MACHINE = 'pc' if ARCH == 'x86_64' else 'virt'     # the kernel's machine fragment (D8: the PC's one kernel)

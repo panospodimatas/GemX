@@ -11,9 +11,10 @@
 # Windows' per-folder case sensitivity on (the tree has names that differ only in case).
 # patches\linux\*.patch (the kernel's own GemX patches) and patches\kbuild-win\*.patch (what
 # Kbuild needs to run on Windows; nothing in them changes the kernel that is built) are applied
-# whenever they change.  The configuration is allnoconfig + kernel\gemx.config +
+# whenever they change.  The configuration is allnoconfig + kernel\gemx.config + the architecture's +
 # kernel\MACHINE.config + the built-in command line; every symbol the fragments set must keep its
-# value.  The build runs in D:\claudelocal\gemx\obj\kernel\MACHINE (O=) with GNU make, busybox's
+# value.  A machine fragment with a 'gemx-every-driver' line (pc.config: the PC's one kernel, D8) gets
+# a second pass, every_driver(): every driver Linux has for the architecture as a signed module.  The build runs in D:\claudelocal\gemx\obj\kernel\MACHINE (O=) with GNU make, busybox's
 # sh and the llvm-mingw tools through tools/hostw.py's environment; the image and its .config
 # land in D:\claudelocal\gemx\out\kernel\MACHINE.
 import difflib, hashlib, io, os, re, shutil, struct, subprocess, sys, tarfile, time
@@ -41,8 +42,19 @@ def version():
     return os.path.basename(tarball())[:-len('.tar.xz')]
 
 
+def patch_hash():
+    """the patches' (and lp64.py's) hash: each set of patches has a tree of its own"""
+    h = hashlib.sha256()
+    for p in patches() + [os.path.join(HERE, 'lp64.py')]:
+        h.update(open(p, 'rb').read())
+    h.update(repr(LP64_HOST).encode())
+    return h.hexdigest()[:16]
+
+
 def srcdir():
-    return os.path.join(SRCROOT, version())
+    """the unpacked tree: D:\\claudelocal\\gemx\\src\\linux-VER-HASH -- one per set of patches, so two
+    worktrees with different patches never unpack over each other's build (X16: one did, mid-build)"""
+    return os.path.join(SRCROOT, version() + '-' + patch_hash()[:8])
 
 
 def patches():
@@ -110,23 +122,52 @@ def links_as_copies(top):
     return done
 
 
+# Windows caps a command line at 32767 characters.  atomisp (staging's Atom camera driver) names 136
+# include folders, each a full path in the source tree: its compiles came to 35462 (error 87).  Clang's
+# -iprefix says the folder once and -iwithprefixbefore adds each one under it, in the same order.
+# Done to every tree, old or new, and only where it is missing, so the patches' hash -- and with it
+# srcdir's name and every other object -- stays as it is.
+SHORT_INCLUDES = [('drivers/staging/media/atomisp/Makefile', 'atomisp')]
+
+
+def short_includes(src):
+    for rel, var in SHORT_INCLUDES:
+        p = os.path.join(src, rel)
+        if not os.path.exists(p):
+            continue
+        t = open(p, encoding='utf-8', newline='').read()
+        if '-iwithprefixbefore' in t:
+            continue
+        n = t.count('-I$(%s)/' % var)
+        t = t.replace('-I$(%s)/' % var, '-iwithprefixbefore /')
+        old = 'ccflags-y += $(INCLUDES)'
+        if n == 0 or t.count(old) != 1:
+            die('short_includes: %s changed upstream' % rel)
+        t = t.replace(old, 'ccflags-y += -iprefix $(%s) $(INCLUDES)' % var)
+        open(p, 'w', encoding='utf-8', newline='').write(t)
+        print('kernel: %s: %d include folders under one -iprefix' % (rel, n))
+
+
 def unpack():
-    """The source tree with our patches; redone when the patches change."""
-    h = hashlib.sha256()
-    for p in patches() + [os.path.join(HERE, 'lp64.py')]:
-        h.update(open(p, 'rb').read())
-    h.update(repr(LP64_HOST).encode())
-    stamp = '.gemx-' + h.hexdigest()[:16]
+    """The source tree with our patches (its own folder per set of patches: srcdir)."""
+    stamp = '.gemx-' + patch_hash()
     src = srcdir()
     if os.path.exists(os.path.join(src, stamp)):
+        short_includes(src)
         return src
     if os.path.isdir(src):
-        print('kernel: removing the old tree')
+        print('kernel: removing a half-made tree')
         shutil.rmtree(src)
     case_sensitive(SRCROOT)
-    print('kernel: unpacking %s (a few minutes)' % version())
+    print('kernel: unpacking %s into %s (a few minutes)' % (version(), os.path.basename(src)))
+    tmp = src + '.unpack'                   # (the tarball's own folder name stays free for others)
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    case_sensitive(tmp)
     with tarfile.open(tarball()) as t:
-        t.extractall(SRCROOT, filter='tar')
+        t.extractall(tmp, filter='tar')
+    os.rename(os.path.join(tmp, version()), src)
+    os.rmdir(tmp)
     print('kernel: %d symlinks replaced by copies' % links_as_copies(src))
     for p in patches():
         print('kernel: patch %s' % os.path.relpath(p, REPO))
@@ -134,6 +175,7 @@ def unpack():
         if r.returncode:
             die('patch failed: ' + p)
     print('kernel: %d host-program sources rewritten for LP64' % lp64_tree(src))
+    short_includes(src)
     open(os.path.join(src, stamp), 'w').close()
     return src
 
@@ -170,6 +212,123 @@ def fragments(machine, out, cmdline, extra=()):
     return frags
 
 
+# D8 (X16): every driver Linux has for the architecture.  The folders whose Kconfig entries count as
+# drivers: the drivers and sound trees, and the parts of net/ that are the cores of device families
+# (Wi-Fi, Bluetooth, NFC, CAN, 802.15.4) -- their drivers need them.
+DRIVER_DIRS = ['drivers', 'sound', 'net/wireless', 'net/mac80211', 'net/bluetooth', 'net/rfkill', 'net/nfc',
+               'net/can', 'net/ieee802154', 'net/mac802154']
+# fbdev's old card drivers claim the same graphics cards as DRM's (nvidiafb and nouveau, radeonfb and radeon);
+# like the distributions, GemX doesn't load them, so they aren't built.  The console's options stay as the
+# fragments set them.
+NO_MODULES = ['drivers/video/fbdev']
+KEEP = ['drivers/video']
+# tests, debugging aids and build checks are not drivers; evbug logs every key pressed
+DENY = re.compile(r'DEBUG|(^|_)TESTS?($|_)|SELFTEST|KUNIT|COMPILE_TEST|WERROR|FAULT_INJECT|EVBUG|VERBOSE')
+# HD Audio's codecs bind as the controller finds them: built in, never modules (pc.config)
+BUILT_IN = re.compile(r'^SND_HDA_CODEC_')
+
+
+def kconfig_entries(src):
+    """Every config and menuconfig entry in DRIVER_DIRS' Kconfig files: {symbol: (type, prompted,
+    menuconfig, dir, selects)}; entries inside a choice are left out (their defaults pick one)."""
+    found = {}
+    for top in DRIVER_DIRS:
+        for root, dirs, files in os.walk(os.path.join(src, *top.split('/'))):
+            rel = os.path.relpath(root, src).replace('\\', '/')
+            for n in files:
+                if not n.startswith('Kconfig'):
+                    continue
+                cur, choice = None, 0
+                for line in open(os.path.join(root, n), encoding='utf-8', errors='replace'):
+                    s = line.strip()
+                    m = re.match(r'(menuconfig|config)\s+(\w+)$', s)
+                    if m:
+                        cur = [m.group(2), None, False, m.group(1) == 'menuconfig', rel, set()]
+                        if not choice:
+                            found.setdefault(cur[0], cur)
+                        continue
+                    if re.match(r'(choice|endchoice|menu|endmenu|if|endif|comment|source)\b', s):
+                        choice += 1 if s.startswith('choice') else -1 if s.startswith('endchoice') else 0
+                        cur = None
+                        continue
+                    if cur is None:
+                        continue
+                    m = re.match(r'(bool|tristate|def_bool|def_tristate)\b\s*(.*)', s)
+                    if m and cur[1] is None:
+                        cur[1] = m.group(1).replace('def_', '')
+                        # (a prompt in either quotes: IPMI's and some USB gadgets' are in single ones)
+                        cur[2] = cur[2] or (not m.group(1).startswith('def_') and m.group(2)[:1] in ('"', "'"))
+                    elif s.startswith('prompt'):
+                        cur[2] = True
+                    elif s.startswith('select '):
+                        cur[5].add(s.split()[1])
+    return {k: tuple(v[1:]) for k, v in found.items()}
+
+
+def every_driver(src, obj, out, frags):
+    """The second pass for a gemx-every-driver machine: the first pass's .config kept for the rest of
+    the kernel; in DRIVER_DIRS every driver with a prompt a module, every menu of drivers on, everything
+    else there at Kconfig's own default (alldefconfig), and the fragments over it all again."""
+    entries = kconfig_entries(src)
+    inside = lambda d, dirs: any(d == p or d.startswith(p + '/') for p in dirs)
+    mine, off = set(), set()
+    for fr in frags:
+        for line in open(fr, encoding='utf-8'):
+            m = re.match(r'(CONFIG_\w+)=(\w*)', line.strip())
+            if m:
+                mine.add(m.group(1)[7:])
+                if m.group(2) == 'n':
+                    off.add(m.group(1)[7:])
+    lines = []
+    for line in open(os.path.join(obj, '.config'), encoding='utf-8'):
+        m = re.match(r'(?:# )?CONFIG_(\w+)[= ]', line)
+        if m and m.group(1) in entries and not inside(entries[m.group(1)][3], KEEP) and m.group(1) not in mine:
+            continue                        # a driver's symbol: to its default or a module below
+        lines.append(line.rstrip('\n'))
+    # what selects them, through any number of selects (LP5521 selects LP55XX_COMMON, which selects the
+    # firmware helper)
+    grew = True
+    while grew:
+        grew = False
+        for sym, e in entries.items():
+            if sym not in off and e[4] & off:
+                off.add(sym)
+                grew = True
+    nm = nb = 0
+    refused = []
+    for sym, (typ, prompted, menu, d, sel) in sorted(entries.items()):
+        if sym in mine or not prompted or DENY.search(sym) or inside(d, KEEP):
+            continue
+        if sel & off:                       # it would turn on what the fragments keep off (ublk: io_uring)
+            refused.append('%s (%s)' % (sym, ' '.join(sorted(sel & off))))
+            lines.append('CONFIG_%s=n' % sym)     # off, not at its default (DELL_RBU's is m)
+            continue
+        if typ == 'tristate' and not inside(d, NO_MODULES):
+            lines.append('CONFIG_%s=%s' % (sym, 'y' if BUILT_IN.match(sym) else 'm'))
+            nm += 1
+        elif typ == 'bool' and menu:
+            lines.append('CONFIG_%s=y' % sym)
+            nb += 1
+    for fr in frags:
+        lines += [l.rstrip('\n') for l in open(fr, encoding='utf-8')]
+    allc = os.path.join(out, 'allconfig-drivers')
+    open(allc, 'w', newline='\n').write('\n'.join(lines) + '\n')
+    fw = lambda p: p.replace('\\', '/')
+    log = os.path.join(out, 'config-drivers.log')
+    if make(src, ['O=' + fw(obj), 'KCONFIG_ALLCONFIG=' + fw(allc), 'alldefconfig'], log):
+        print(open(log, encoding='utf-8', errors='replace').read()[-3000:])
+        die('the every-driver configuration failed')
+    print('kernel: every driver: %d drivers asked for as modules, %d menus of drivers on' % (nm, nb))
+    if refused:
+        print('kernel: left out, they turn on what GemX keeps off: ' + ', '.join(refused))
+
+
+def every_driver_machine(machine):
+    """kernel\\MACHINE.config asks for every driver (its 'gemx-every-driver' line: the PC's, D8)"""
+    f = os.path.join(REPO, 'kernel', machine + '.config')
+    return os.path.exists(f) and 'gemx-every-driver' in open(f, encoding='utf-8').read()
+
+
 def configure(machine, cmdline, extra=()):
     src = unpack()
     obj = os.path.join(arch.OBJ, 'kernel', machine)
@@ -185,6 +344,8 @@ def configure(machine, cmdline, extra=()):
     if make(src, ['O=' + fw(obj), 'KCONFIG_ALLCONFIG=' + fw(allc), 'allnoconfig'], os.path.join(out, 'config.log')):
         print(open(os.path.join(out, 'config.log'), encoding='utf-8', errors='replace').read()[-3000:])
         die('configuration failed')
+    if every_driver_machine(machine):
+        every_driver(src, obj, out, frags)
     cfg = {}
     for line in open(os.path.join(obj, '.config'), encoding='utf-8'):
         m = re.match(r'(CONFIG_\w+)=(.*)', line)
@@ -308,8 +469,9 @@ def modules(machine):
     modules_install(src, obj, out)
 
 
-def build(machine, cmdline, ipe_policy=None):
-    """bzImage (arm64: Image) with cmdline built in; ipe_policy: IPE's boot policy's text, built in too (X8d: a slot's)"""
+def build(machine, cmdline, ipe_policy=None, with_modules=True):
+    """bzImage (arm64: Image) with cmdline built in; ipe_policy: IPE's boot policy's text, built in too (X8d: a slot's);
+    with_modules False: the image alone (a slot's own kernel; its modules are modules()' already)"""
     extra = []
     if ipe_policy:
         pobj = os.path.join(arch.OBJ, 'kernel', machine)
@@ -322,13 +484,13 @@ def build(machine, cmdline, ipe_policy=None):
     fw = lambda p: p.replace('\\', '/')
     jobs = str(os.cpu_count() or 4)
     image = arch.A['image_name']            # bzImage, arm64's Image (both UEFI programs: the EFI stub)
-    targets = [image] + (['modules'] if nm else [])
+    targets = [image] + (['modules'] if nm and with_modules else [])
     start = time.time()
     if make(src, ['-s', 'O=' + fw(obj), '-j' + jobs] + targets):
         die('the build failed')
     took = time.time() - start
     shutil.copyfile(os.path.join(obj, *arch.A['image'].split('/')), os.path.join(out, image))
-    if nm:
+    if nm and with_modules:
         modules_install(src, obj, out)
     print('kernel: built in %d s: %s (%d bytes)' % (took, os.path.join(out, image),
                                                   os.path.getsize(os.path.join(out, image))))
@@ -356,31 +518,65 @@ def modules_install(src, obj, out):
     /System/Modules with the two files INIT reads (no kmod): modules.alias ("alias PATTERN NAME")
     and modules.dep ("NAME: DEP ...")."""
     dest = os.path.join(out, 'modules')
-    if os.path.isdir(dest):
-        hostw.rmtree(dest)
-    os.makedirs(dest)
+    os.makedirs(dest, exist_ok=True)
     sign = os.path.join(obj, 'scripts', 'sign-file.exe')
     key = os.path.join(obj, 'certs', 'signing_key.pem')
     cert = os.path.join(obj, 'certs', 'signing_key.x509')
-    aliases, deps = [], []
+    zst = 'CONFIG_MODULE_COMPRESS_ZSTD=y\n' in open(os.path.join(obj, '.config'), encoding='utf-8').read()
+    if zst:
+        from compression import zstd       # Python 3.14's own
+    todo = []
     for line in open(os.path.join(obj, 'modules.order'), encoding='utf-8'):
         rel = line.strip()
-        if not rel:
-            continue
-        ko = os.path.join(obj, *rel[:-2].split('/')) + '.ko'
+        if rel:
+            todo.append((rel, os.path.join(obj, *rel[:-2].split('/')) + '.ko'))
+
+    def one(item):
+        """(name, aliases, deps, unpacked size, signed now): a module signed (and compressed) unless the
+        installed one is newer than the build's (D8: thousands of them, each disk would sign them again)"""
+        rel, ko = item
         info = modinfo(ko)
         name = dict(info).get('name', os.path.basename(ko)[:-3]).replace('-', '_')
         signed = os.path.join(dest, name + '.ko')
-        r = subprocess.run([sign, 'sha512', key, cert, ko, signed], env=hostw.env(), capture_output=True, text=True)
-        if r.returncode or not open(signed, 'rb').read().endswith(b'~Module signature appended~\n'):
-            die('signing %s failed: %s' % (rel, r.stdout + r.stderr))
-        aliases += ['alias %s %s' % (v, name) for k, v in info if k == 'alias']
+        final = signed + ('.zst' if zst else '')
+        done = os.path.exists(final) and os.path.getmtime(final) >= os.path.getmtime(ko)
+        size = 0
+        if not done:
+            r = subprocess.run([sign, 'sha512', key, cert, ko, signed], env=hostw.env(), capture_output=True, text=True)
+            if r.returncode or not open(signed, 'rb').read().endswith(b'~Module signature appended~\n'):
+                raise RuntimeError('signing %s failed: %s' % (rel, r.stdout + r.stderr))
+            if zst:                         # D8: signed, then compressed; the kernel unpacks it (MODULE_DECOMPRESS)
+                data = open(signed, 'rb').read()
+                open(final + '.tmp', 'wb').write(zstd.compress(data, level=19))
+                os.replace(final + '.tmp', final)
+                os.remove(signed)
+                size = len(data)
         dep = [d.replace('-', '_') for d in dict(info).get('depends', '').split(',') if d]
-        deps.append('%s:%s' % (name, ''.join(' ' + d for d in dep)))
+        return (name, ['alias %s %s' % (v, name) for k, v in info if k == 'alias'],
+                '%s:%s' % (name, ''.join(' ' + d for d in dep)), size, not done)
+
+    import concurrent.futures
+    try:
+        with concurrent.futures.ThreadPoolExecutor(os.cpu_count() or 4) as ex:
+            results = list(ex.map(one, todo))
+    except RuntimeError as e:
+        die(str(e))
+    aliases = [a for r in results for a in r[1]]
+    deps = [r[2] for r in results]
+    keep = set(r[0] + ('.ko.zst' if zst else '.ko') for r in results) | {'modules.alias', 'modules.dep'}
+    for n in os.listdir(dest):              # modules no longer built
+        if n not in keep:
+            os.remove(os.path.join(dest, n))
     open(os.path.join(dest, 'modules.alias'), 'w', newline='\n').write('\n'.join(aliases) + '\n')
     open(os.path.join(dest, 'modules.dep'), 'w', newline='\n').write('\n'.join(deps) + '\n')
-    print('kernel: %d modules signed and installed (%s), %d aliases' % (len(deps), ' '.join(
-        d.split(':')[0] for d in deps), len(aliases)))
+    fresh = sum(1 for r in results if r[4])
+    if len(deps) > 50:
+        size = sum(os.path.getsize(os.path.join(dest, n)) for n in os.listdir(dest))
+        print('kernel: %d modules (%d signed now)%s, %d aliases, %d MB' % (
+            len(deps), fresh, ' zstd-compressed' if zst else '', len(aliases), size >> 20))
+    else:
+        print('kernel: %d modules signed and installed (%s), %d aliases' % (len(deps), ' '.join(
+            d.split(':')[0] for d in deps), len(aliases)))
 
 
 def diff(files):

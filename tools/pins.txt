@@ -3,6 +3,8 @@
 #
 # The kernel (D1): 6.18 LTS; sum from cdn.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc
 linux https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.63.tar.xz sha256:81764a545072d160748beff4d9de2e7d95aa9f16e8261110288f067a2cc61d71
+# Every firmware file Linux loads (D8, X16); sum from cdn.kernel.org/pub/linux/kernel/firmware/sha256sums.asc
+firmware https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-20261019.tar.xz sha256:a10d1ab5baf2c74ba92e8c7cf313e691696c26bddfa6df00db795e48d70cd4ca
 #
 # Recipes (D4): cports at commit 8ffd6bcff0a22f340e0eeb47cd744b9d6071ab49 (2026-11-13)
 cports https://github.com/chimera-linux/cports/archive/8ffd6bcff0a22f340e0eeb47cd744b9d6071ab49.tar.gz sha512:1263bd93a623fe7af4a2ac8adba1ab69efa97a1c0644a2b0a47cbd09c51b6ec0d44f2f30f2ef4dbd3be141c75b2d825ce864b09a6513062efc0345ef6645e408

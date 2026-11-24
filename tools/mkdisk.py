@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tools\mkdisk.py boot0 [MACHINE]
-#       X0w's test disk: the ESP (FAT16, tools/fat.py) with MACHINE's kernel (default qemu, built
+#       X0w's test disk: the ESP (FAT16, tools/fat.py) with MACHINE's kernel (default pc, built
 #       by tools\kernel.py) as EFI\BOOT\BOOTX64.EFI, and slot A (EROFS, tools/erofs.py) holding
 #       /sbin/init = tests/boot/boot0init.c, static-PIE with musl from the sysroot
 #       (tools\sysroot.py); written to D:\claudelocal\gemx\out\boot0\disk.img.
@@ -21,10 +21,11 @@
 #   py -I tools\mkdisk.py dev0 [MACHINE]
 #       base0's disk with the Developer component in the slots (X9e, tools\devkit.py: clang, lld, make,
 #       the SDK) -- dev0's, out\dev0\disk.img.
-#   py -I tools\mkdisk.py mac0 [MACHINE]
-#       base0's disk for the Mac mini 2014's USB stick (mac0, X7's hardware half): its kernel, GEM on with the
+#   py -I tools\mkdisk.py mac0 [qemu [CONSOLE]]
+#       base0's disk for a real PC's USB stick (mac0: the Mac mini 2014, X7's hardware half): GEM on with the
 #       gate person's session, the console on the screen, Data and swap sized for the stick -- out\mac0\disk.img.
-#       With MACHINE (qemu): the same disk with that machine's kernel, out\mac0-MACHINE (mac1's dry run in QEMU).
+#       With qemu: the same disk with the serial console (or CONSOLE), out\mac0-qemu[-CONSOLE] (mac1's dry run,
+#       the user's QEMU image).  Every PC disk has the same kernel (D8: kernel\pc.config, every driver).
 #   py -I tools\mkdisk.py update OUT.UPD [MACHINE]
 #       X8c's update file: the same slot as base0's, GemX UPDATE_VERSION, and a kernel for each
 #       slot, signed (tools\mkupdate.py, the gates' system key) -- upd0's.
@@ -227,7 +228,7 @@ def d26_tree(stage, init=None):
     return spec
 
 
-def disk0(machine='qemu'):
+def disk0(machine=arch.MACHINE):
     """X1's test disk: GPT EFI, GemX-A and GemX-B (ext4 + case folding, dm-verity), GemX-Swap,
     GemX-Data (ext4 + case folding, journal); the kernel's built-in command line sets up the
     verity root of slot A."""
@@ -302,12 +303,13 @@ GATE_PASSWORD = 'gate-Admin-7'
 # the one upd0's update file says -- the same system, newer
 SYSTEM_VERSION = '0.8.0'
 
-# the console: the serial line on QEMU, the screen on a machine with none (the Mac mini)
-CONSOLES = {'macmini2014': 'tty0'}
+# the console: the serial line on QEMU, the screen on a machine with none (mac0's stick: the Mac mini);
+# one kernel for every PC (D8), so the disk chooses it, not the kernel
+CONSOLE = None
 
 
 def console(machine):
-    return CONSOLES.get(machine, arch.A['console'])
+    return CONSOLE or arch.A['console']
 
 
 def screen_options(machine):
@@ -342,7 +344,12 @@ def slot_image(machine, work, version, developer=False):
         die('the userland check failed')
     for f in os.listdir(mods):
         shutil.copyfile(os.path.join(mods, f), os.path.join(stage, 'System', 'Modules', f))
-        spec.append('m /System/Modules/%s 0644 0 0' % f)
+    # D8: with every driver, every firmware file they load (linux-firmware, tools/firmware.py); exact names
+    exact = ['/System/include']
+    if kernel.every_driver_machine(machine):
+        import firmware
+        print('mkdisk: firmware: %d links' % firmware.stage(stage, spec))
+        exact.append('/System/Drivers/Firmware')
     share = os.path.join(stage, 'System', 'GEM', 'share')
     os.makedirs(os.path.join(share, 'keys'), exist_ok=True)
     open(os.path.join(share, 'SystemVersion'), 'w', newline='\n').write(version + '\n')
@@ -356,7 +363,7 @@ def slot_image(machine, work, version, developer=False):
     open(specf, 'w', newline='\n').write('\n'.join(spec) + '\n')
     size_mb = (tree_size(stage) * 13 // 10 // MB + 16 + 7) // 8 * 8
     slot = mke2fs(os.path.join(work, 'slot.ext4'), stage, size_mb, 'GemX-A',
-                  str(uuid.uuid5(uuid.NAMESPACE_URL, 'gemx:slot:' + version)), exact=['/System/include'], spec=specf)
+                  str(uuid.uuid5(uuid.NAMESPACE_URL, 'gemx:slot:' + version)), exact=exact, spec=specf)
     v = verity.make(slot, salt=hashlib.sha256(b'gemx:slot:' + version.encode()).digest())
     print('mkdisk: slot %d MB, GemX %s, %d ELF files checked, %d blocks, root hash %s' % (
         size_mb, version, elves, v['data_blocks'], v['root']))
@@ -382,7 +389,7 @@ def slot_kernel(machine, v, k, out):
               'op=KMODULE dmverity_roothash=sha256:%s action=ALLOW\n'
               'DEFAULT op=FIRMWARE action=DENY\n'
               'op=FIRMWARE dmverity_roothash=sha256:%s action=ALLOW\n' % (v['root'], v['root']))
-    kernel.build(machine, cmdline, ipe_policy=policy)
+    kernel.build(machine, cmdline, ipe_policy=policy, with_modules=False)   # (slot_image installed them)
     shutil.copyfile(os.path.join(OUT, 'kernel', machine, arch.A['image_name']), out)
     return out
 
@@ -465,13 +472,16 @@ def main(argv):
      'mac0': mac0}[argv[0]](*argv[1:])
 
 
-def mac0(m='macmini2014', con=None):
-    """the Mac mini's stick (mac0, mac1); for QEMU 'mac0 qemu' (mac1's dry run), and 'mac0 qemu tty0' with
-    the Mac's screen console (boot2: INIT's lines kept off the screen) -- out/mac0-qemu[-tty0]"""
-    if con:
-        CONSOLES[m] = con
-    return base0(m, name='mac0' if m == 'macmini2014' else 'mac0-' + m + ('-' + con if con else ''), gem=True,
-                 data_mb=1024, swap_mb=512)
+def mac0(target='stick', con=None):
+    """a real PC's stick (mac0, mac1: the Mac mini), the console on its screen; for QEMU 'mac0 qemu' (mac1's
+    dry run, the user's image) with the serial console, and 'mac0 qemu tty0' with the screen's (boot2: INIT's
+    lines kept off the screen) -- out/mac0-qemu[-tty0]"""
+    global CONSOLE
+    if target not in ('stick', 'qemu'):
+        die('mac0: stick or qemu, not ' + target)
+    CONSOLE = con or ('tty0' if target == 'stick' else None)
+    return base0(arch.MACHINE, name='mac0' if target == 'stick' else 'mac0-qemu' + ('-' + con if con else ''),
+                 gem=True, data_mb=1024, swap_mb=512)
 
 
 if __name__ == '__main__':
