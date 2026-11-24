@@ -1322,12 +1322,17 @@ def tool_env():
         'CC': 'clang ' + base, 'CXX': 'clang++ %s -stdlib=libc++ -nostdinc++ -isystem %s' % (
             base, fw(os.path.join(S, 'usr', 'include', 'c++', 'v1'))),
         'CFLAGS': cflags, 'CXXFLAGS': cflags,
-        'LDFLAGS': '-fuse-ld=lld -Wl,-z,relro,-z,now -Wl,--dynamic-linker=' + LOADER,
+        # (32-bit ARM: libtool links a C++ shared library -nostdlib and drops compiler-rt's archive, whose
+        # helpers -- __aeabi_idiv, the ARMv6's division -- the library needs: given to the linker itself, X18)
+        'LDFLAGS': '-fuse-ld=lld -Wl,-z,relro,-z,now -Wl,--dynamic-linker=' + LOADER + (
+            ' -Wl,' + fw(os.path.join(sysroot.RESOURCE, 'lib', arch.TRIPLE_FULL, 'libclang_rt.builtins.a'))
+            if arch.ARCH == 'arm' else ''),
         # LD: libtool asks clang for 'ld' and gets llvm-mingw's Windows linker front end (then no
         # shared libraries); ld.lld is the ELF linker
         'LD': 'ld.lld', 'AR': 'llvm-ar', 'RANLIB': 'llvm-ranlib', 'NM': 'llvm-nm', 'STRIP': 'llvm-strip',
         'OBJCOPY': 'llvm-objcopy', 'OBJDUMP': 'llvm-objdump', 'READELF': 'llvm-readelf',
-        'TMPDIR': fw(os.path.join(GEMX, 'tmp')),        # forward slashes: shell scripts eat backslashes
+        # forward slashes: shell scripts eat backslashes; each architecture's own (two sessions' builds at once)
+        'TMPDIR': fw(os.path.join(GEMX, 'tmp' if arch.ARCH == 'x86_64' else 'tmp-' + arch.ARCH)),
         # programs some packages build to run during the build (ncurses' make_hash ...)
         'BUILD_CC': 'clang', 'CC_FOR_BUILD': 'clang',
         # (NCURSES_STATIC: ncurses' headers would use DLL imports on Windows)
