@@ -125,6 +125,9 @@ RECIPES = {
         '--disable-fsck', '--disable-uuidd', '--disable-fuse2fs', '--with-root-prefix=/usr',
         '--sbindir=/usr/bin', '--without-udev-rules-dir', '--without-crond-dir', '--without-systemd-unit-dir',
         'e2fsprogs_cv_struct_st_flags=no'],
+        # (32-bit ARM: musl 1.2.5's lseek64 is a macro, not a symbol -- configure's link test misses it and the
+        # code falls back to a raw _llseek of the 1990s; off_t is 64-bit in musl anyway, X18)
+        'configure_arm': ['ac_cv_func_lseek64=yes', 'CPPFLAGS=-D_LARGEFILE64_SOURCE'],
         'install': ['-j1', 'install-libs']},
     'dosfstools': {'style': 'autoconf', 'configure': ['--enable-compat-symlinks', '--without-udev',
                                                       '--sbindir=/usr/bin']},
@@ -818,7 +821,7 @@ def build_icu(src, obj, dest, env, runner):
             shutil.copyfile(os.path.join(host, d, 'libsicu%s.a' % n), os.path.join(host, 'lib', 'libicu%s.a' % n))
         runner([make, '-j4'], host, he)
     rel = os.path.relpath(os.path.join(src, 'source'), obj).replace('\\', '/')
-    args = ['--host=' + TARGET, '--build=x86_64-w64-mingw32', '--prefix=/usr', '--libdir=/usr/lib',
+    args = ['--host=' + arch.GNU_TRIPLE, '--build=x86_64-w64-mingw32', '--prefix=/usr', '--libdir=/usr/lib',
             '--with-cross-build=' + fw(host), '--disable-static', '--enable-shared', '--disable-tests',
             '--disable-samples', '--disable-extras', '--disable-layoutex', '--with-data-packaging=archive',
             # (its install-sh is run by make itself, which on Windows cannot start a shell script)
@@ -1292,7 +1295,9 @@ def build_openssl(src, obj, dest, env, runner):
     conf = os.path.join(REPO, 'recipes', 'openssl', 'gemx.conf').replace('\\', '/')
     cfg = [perl, src.replace('\\', '/') + '/Configure', '--config=' + conf, 'gemx-' + arch.ARCH, '--prefix=/usr',
            '--openssldir=/etc/ssl',
-           '--libdir=lib', 'shared', 'no-tests', 'no-docs', 'enable-ec_nistp_64_gcc_128', 'no-zstd', 'no-brotli',
+           '--libdir=lib', 'shared', 'no-tests', 'no-docs', 'no-zstd', 'no-brotli'] + (
+           # (the NIST curves' 128-bit arithmetic: 64-bit machines only, X18)
+           [] if arch.ARCH == 'arm' else ['enable-ec_nistp_64_gcc_128']) + [
            'CC=' + env['CC'], 'AR=llvm-ar', 'RANLIB=llvm-ranlib', 'CFLAGS=' + env['CFLAGS'],
            'LDFLAGS=' + env['LDFLAGS']]
     runner(cfg, obj, e)
@@ -1407,24 +1412,29 @@ def drop_runpath(path):
     True if the file changed."""
     with open(path, 'rb') as f:
         data = bytearray(f.read())
-    if data[:4] != b'\x7fELF' or data[4] != 2:
+    if data[:4] != b'\x7fELF' or data[4] not in (1, 2):
         return False
-    phoff = struct.unpack_from('<Q', data, 32)[0]
-    phentsize, phnum = struct.unpack_from('<HH', data, 54)
+    wide = data[4] == 2                     # (ELF32: 32-bit ARM's, X18)
+    dyn = '<qQ' if wide else '<iI'
+    phoff = struct.unpack_from('<Q' if wide else '<I', data, 32 if wide else 28)[0]
+    phentsize, phnum = struct.unpack_from('<HH', data, 54 if wide else 42)
     for i in range(phnum):
-        p_type, _, off, _, _, size, _, _ = struct.unpack_from('<IIQQQQQQ', data, phoff + i * phentsize)
+        if wide:
+            p_type, _, off, _, _, size, _, _ = struct.unpack_from('<IIQQQQQQ', data, phoff + i * phentsize)
+        else:
+            p_type, off, _, _, size, _, _, _ = struct.unpack_from('<IIIIIIII', data, phoff + i * phentsize)
         if p_type != 2:
             continue
         entries = []
-        for k in range(0, size, 16):
-            tag, val = struct.unpack_from('<qQ', data, off + k)
+        for k in range(0, size, struct.calcsize(dyn)):
+            tag, val = struct.unpack_from(dyn, data, off + k)
             if tag == 0:
                 break
             entries.append((tag, val))
         keep = [e for e in entries if e[0] not in (15, 29)]
         if len(keep) == len(entries):
             return False
-        body = b''.join(struct.pack('<qQ', a, b) for a, b in keep)
+        body = b''.join(struct.pack(dyn, a, b) for a, b in keep)
         data[off:off + size] = body + bytes(size - len(body))      # zeros: DT_NULL entries
         with open(path, 'wb') as f:
             f.write(data)
@@ -1510,8 +1520,8 @@ def build(name, done=None):
         open(os.path.join(hostw.HOST, 'bin', 'intltool-perl'), 'w', newline='\n').write(
             '#!/bin/sh\n[ "$1" = "-e" ] && [ "$2" = "require XML::Parser" ] && exit 0\n'
             'exec "C:/Program Files/Git/usr/bin/perl.exe" "$@"\n')
-        args = ['--host=' + TARGET, '--build=x86_64-w64-mingw32', '--prefix=/usr', '--sysconfdir=/etc',
-                '--localstatedir=/var', '--libdir=/usr/lib'] + r.get('configure', [])
+        args = ['--host=' + arch.GNU_TRIPLE, '--build=x86_64-w64-mingw32', '--prefix=/usr', '--sysconfdir=/etc',
+                '--localstatedir=/var', '--libdir=/usr/lib'] + r.get('configure', []) + r.get('configure_' + arch.ARCH, [])   # (configure_ARCH: one arch's)
         if r.get('pre'):                        # configure's tools from the host (m4_build)
             args += PRE[r['pre']](src, env).get('configure', [])
         if r.get('in_tree'):                    # configure writes into the source tree (dhcpcd)

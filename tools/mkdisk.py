@@ -156,7 +156,7 @@ def boot0(machine=arch.MACHINE):
 # device tree (the firmware's own names are the Raspberry Pi kernel's); its rainbow off; the serial line on
 PI_CONFIG = """# config.txt - GemX on the Raspberry Pi 1 B+, 2, 3 A+ and 3 B+ (X18, D36)
 arm_64bit=0
-kernel=zImage
+kernel=%s
 disable_splash=1
 enable_uart=1
 [board-type=0x3]
@@ -175,18 +175,20 @@ device_tree=bcm2837-rpi-3-a-plus.dtb
 """
 
 
-def pi_boot(work, kimg, machine):
+def pi_boot(work, kimg, machine, kernels=None):
     """The 32-bit Pis' boot partition (D36): the Raspberry Pi firmware (tools/pins.txt's rpifw), config.txt,
-    the kernel and the boards' device trees, all at its top"""
+    the kernel and the boards' device trees, all at its top.  kernels: {name: path} instead of kimg as zImage,
+    the first the one config.txt starts (base0's: each slot's, KERNELA.IMG and KERNELB.IMG)"""
+    kernels = kernels or {'zImage': kimg}
     files = {}
     for folder, url, _a, _h in fetch.pins():
         if folder == 'rpifw' and not url.endswith(('_cd.elf', '_cd.dat')):    # (the cut-down firmware unused)
             files[url.rsplit('/', 1)[1]] = fetch.path_of(folder, url)
     cfg = os.path.join(work, 'config.txt')
     with open(cfg, 'w', newline='\n') as f:
-        f.write(PI_CONFIG)
+        f.write(PI_CONFIG % next(iter(kernels)))
     files['config.txt'] = cfg
-    files['zImage'] = kimg
+    files.update(kernels)
     dtbs = os.path.join(OUT, 'kernel', machine, 'dtbs')
     for d in sorted(os.listdir(dtbs)):
         files[d] = os.path.join(dtbs, d)
@@ -493,20 +495,31 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
     kb = slot_kernel(machine, v, 1, os.path.join(work, 'B.EFI'))
     # the ESP: GemX's boot program (boot/gemxboot.c: the picture, then its kernel) in front of each slot's
     # kernel and of the fallback path's, the picture beside them (init/update.c keeps them so)
-    import efiboot, userland
-    gx = efiboot.build()
+    import userland
     esp = os.path.join(work, 'esp.img')
-    fat.make(esp, 64, 'EFI', {'EFI/BOOT/' + arch.A['efi_boot']: gx, 'EFI/BOOT/KERNEL.EFI': ka,
-                              'EFI/GEMX/A.EFI': gx, 'EFI/GEMX/B.EFI': gx,
-                              'EFI/GEMX/KERNELA.EFI': ka, 'EFI/GEMX/KERNELB.EFI': kb,
-                              'EFI/GEMX/BOOT.IMG': userland.boot_image()})
+    if arch.A['efi_boot']:
+        import efiboot
+        gx = efiboot.build()
+        fat.make(esp, 64, 'EFI', {'EFI/BOOT/' + arch.A['efi_boot']: gx, 'EFI/BOOT/KERNEL.EFI': ka,
+                                  'EFI/GEMX/A.EFI': gx, 'EFI/GEMX/B.EFI': gx,
+                                  'EFI/GEMX/KERNELA.EFI': ka, 'EFI/GEMX/KERNELB.EFI': kb,
+                                  'EFI/GEMX/BOOT.IMG': userland.boot_image()})
+    else:                                   # the 32-bit Pis (D36): the firmware starts slot A's kernel
+        files = pi_boot(work, ka, machine, {'KERNELA.IMG': ka, 'KERNELB.IMG': kb})
+        files['BOOT.IMG'] = userland.boot_image()
+        fat.make(esp, 64, 'EFI', files)
     os.makedirs(out, exist_ok=True)
     # the slots' room: the image and a quarter more (an update may grow), whole MB
     part = os.path.getsize(slot) * 5 // 4 // MB + 8
+    total = (1 + 64 + 2 * part + swap_mb + data_mb + 1) * MB
+    if not arch.A['efi_boot']:              # (QEMU's SD cards are a power of two)
+        total = 1 << (total - 1).bit_length()
     write_gpt(os.path.join(out, 'disk.img'),
               [(ESP_TYPE, 'EFI', esp, 64 * MB), (LINUX_FS_TYPE, 'GemX-A', slot, part * MB),
                (LINUX_FS_TYPE, 'GemX-B', slot, part * MB), (SWAP_TYPE, 'GemX-Swap', swap, swap_mb * MB),
-               (LINUX_FS_TYPE, 'GemX-Data', data, data_mb * MB)], (1 + 64 + 2 * part + swap_mb + data_mb + 1) * MB)
+               (LINUX_FS_TYPE, 'GemX-Data', data, data_mb * MB)], total, mbr_fat=None if arch.A['efi_boot'] else 0)
+    if not arch.A['efi_boot']:              # QEMU starts the kernel itself (no Pi firmware there): A's beside the disk
+        shutil.copyfile(ka, os.path.join(out, 'KERNELA.IMG'))
 
 
 def main(argv):

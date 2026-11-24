@@ -20,7 +20,11 @@ QEMU = os.path.join(QEMU_DIR, 'qemu-system-%s.exe' % ARCH)
 SLOW = 1 if ARCH == 'x86_64' else 6               # (TCG emulating arm64: the waits that much longer)
 VARS = os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if ARCH == 'x86_64' else 'edk2-arm-vars.fd')  # (the firmware's variables, copied per run)
 OUT = os.path.join('D:\\claudelocal', 'gemx', 'out' if ARCH == 'x86_64' else 'out-' + ARCH, 'base0')
-PORT = 2231 if ARCH == "x86_64" else 2241     # (arm64 beside an x86 gate: its own port)
+PORT = {'x86_64': 2231, 'aarch64': 2241}.get(ARCH, 2251)     # (arm64 and arm beside an x86 gate: their own ports)
+# X18: 32-bit ARM on QEMU's virt (a Cortex-A7, virtio on MMIO) or a Pi (raspi2b: the SD card, USB's network);
+# QEMU runs no Pi firmware, so slot A's kernel (beside the disk) and the board's device tree are given to it
+BOARD = os.environ.get('BASE0_BOARD', 'virt') if ARCH == 'arm' else None
+PI_DTB = {'raspi1ap': 'bcm2835-rpi-a-plus.dtb', 'raspi2b': 'bcm2836-rpi-2-b.dtb'}
 SSH = shutil.which('ssh') or r'C:\Program Files\Git\usr\bin\ssh.exe'
 
 checks = []
@@ -45,7 +49,20 @@ class Machine:
             machine = ['-M', 'q35', '-accel', 'whpx,kernel-irqchip=off', '-accel', 'tcg', '-cpu', 'host']
         else:
             machine = ['-M', 'virt', '-accel', 'tcg,thread=multi', '-cpu', 'max,pauth-impdef=on']
-        args = [QEMU, '-name', 'gemx-base0'] + machine + ['-smp', '4', '-m', '1G',
+        net = '-netdev', 'user,id=n0,hostfwd=tcp:127.0.0.1:%d-:22' % PORT + ''.join(',hostfwd=tcp:127.0.0.1:%d-:%d' % f for f in fwd)
+        if ARCH == 'arm':
+            kdir = os.path.dirname(os.path.abspath(disk))
+            args = [QEMU, '-name', 'gemx-base0', '-kernel', f(os.path.join(kdir, 'KERNELA.IMG'))]
+            if BOARD == 'virt':
+                args += ['-M', 'virt', '-accel', 'tcg,thread=multi', '-cpu', 'cortex-a7', '-smp', '4', '-m', '1G',
+                         '-drive', 'file=%s,format=raw,if=none,id=d0' % f(disk), '-device', 'virtio-blk-device,drive=d0',
+                         *net, '-device', 'virtio-net-device,netdev=n0', '-device', 'virtio-rng-device']
+            else:
+                args += ['-M', BOARD, '-accel', 'tcg,thread=multi', '-dtb', f(os.path.join(os.path.dirname(OUT), 'kernel', 'rpi', 'dtbs', PI_DTB[BOARD])),
+                         '-drive', 'file=%s,format=raw,if=sd' % f(disk), *net, '-device', 'usb-net,netdev=n0']
+            args += ['-chardev', 'file,id=s0,path=%s' % f(self.log), '-serial', 'chardev:s0', '-display', 'none', '-no-reboot']
+        else:
+            args = [QEMU, '-name', 'gemx-base0'] + machine + ['-smp', '4', '-m', '1G',
                 '-drive', 'if=pflash,format=raw,readonly=on,file=%s' % f(os.path.join(QEMU_DIR, 'share', 'edk2-%s-code.fd' % ARCH)),
                 '-drive', 'if=pflash,format=raw,file=%s' % f(os.path.join(OUT, 'efivars.fd')),
                 '-drive', 'file=%s,format=raw,if=virtio' % f(disk),
@@ -58,8 +75,13 @@ class Machine:
             with socket.socket() as s:
                 s.bind(('127.0.0.1', 0))
                 self.qmp_port = s.getsockname()[1]
-            args += (['-vga', 'none'] if ARCH == 'x86_64' else []) + ['-device', gpu + ',xres=1024,yres=768', '-device', 'virtio-keyboard-pci',
-                     '-device', 'virtio-mouse-pci', '-device', 'virtio-tablet-pci', '-qmp', 'tcp:127.0.0.1:%d,server=on,wait=off' % self.qmp_port]
+            if ARCH == 'arm':
+                args += ['-device', 'virtio-gpu-device,xres=1024,yres=768', '-device', 'virtio-keyboard-device',
+                         '-device', 'virtio-mouse-device', '-device', 'virtio-tablet-device']
+            else:
+                args += (['-vga', 'none'] if ARCH == 'x86_64' else []) + ['-device', gpu + ',xres=1024,yres=768', '-device', 'virtio-keyboard-pci',
+                         '-device', 'virtio-mouse-pci', '-device', 'virtio-tablet-pci']
+            args += ['-qmp', 'tcp:127.0.0.1:%d,server=on,wait=off' % self.qmp_port]
         else:
             args += ['-vga', vga] if ARCH == 'x86_64' else []     # upd0: 'none', a machine with no display (virt: none)
         if wav:                                 # X5j: HD Audio, its output written to a WAV file
@@ -184,7 +206,7 @@ def ssh(cmd, user='gate', extra=(), timeout=60):
     out\\base0\\known_hosts (made at the first connection)."""
     args = [SSH, '-p', str(PORT), '-i', os.path.join(OUT, 'gate_key'), '-o', 'IdentitiesOnly=yes',
             '-o', 'UserKnownHostsFile=' + os.path.join(OUT, 'known_hosts').replace(os.sep, '/'),
-            '-o', 'StrictHostKeyChecking=accept-new', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10',
+            '-o', 'StrictHostKeyChecking=accept-new', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=%d' % (10 * SLOW),
             '-o', 'LogLevel=ERROR'] + list(extra) + ['%s@127.0.0.1' % user, cmd]
     try:
         r = subprocess.run(args, capture_output=True, text=True, timeout=timeout * SLOW)

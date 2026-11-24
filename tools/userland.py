@@ -77,7 +77,7 @@ def read_list():
         always = w[0] in ('musl', 'llvm-runtime', 'gemx-init')
         if take is not None and PLACED.get(w[0], phase) not in take and not always:
             continue
-        out.append((w[0], [(x if x.startswith('/') else '/System/bin/' + x).replace('-ARCH.', '-%s.' % arch.ARCH)
+        out.append((w[0], [(x if x.startswith('/') else '/System/bin/' + x).replace('-ARCH.', '-%s.' % arch.A.get('musl', arch.ARCH))
                            for x in w[1:]]))          # (ld-musl-ARCH.so.1: GEMX_ARCH's loader)
     return out
 
@@ -468,8 +468,9 @@ def add_gemx_init(st):
     st.put_file(built['mediad'], 'System/libexec/mediad', 'gemx-init')
     st.put_file(built['bootscreen'], 'System/libexec/bootscreen', 'gemx-init')
     st.put_file(boot_image(), 'System/share/boot/boot.img', 'gemx-init')
-    import efiboot                          # (the ESP's boot program; the updater copies it from here)
-    st.put_file(efiboot.build(), 'System/share/boot/GEMXBOOT.EFI', 'gemx-init')
+    if arch.A['efi_boot']:                  # (the ESP's boot program; the updater copies it from here; the
+        import efiboot                      # 32-bit Pis start from their firmware, X18)
+        st.put_file(efiboot.build(), 'System/share/boot/GEMXBOOT.EFI', 'gemx-init')
     st.put_link('System/bin/poweroff', '../libexec/init', 'gemx-init')
     st.put_link('System/bin/reboot', '../libexec/init', 'gemx-init')
     # the machine's time zone (X11d0): /etc/localtime, a link to admind's TIMEZONE setting in Data; none: UTC
@@ -484,20 +485,26 @@ def add_gemx_init(st):
 
 # ---- ELF ----------------------------------------------------------------------------------------
 def elf_info(path):
-    """None for a file that isn't a 64-bit ELF; else {type, interp, needed, soname, rpath}."""
+    """None for a file that isn't an ELF of the machine's class (64-bit; 32-bit on 32-bit ARM, X18); else
+    {type, interp, needed, soname, rpath}."""
     with open(path, 'rb') as f:
         data = f.read()
-    if data[:4] != b'\x7fELF' or data[4] != 2:
+    wide = arch.ARCH != 'arm'
+    if data[:4] != b'\x7fELF' or data[4] != (2 if wide else 1):
         return None
     e_type = struct.unpack_from('<H', data, 16)[0]
-    phoff = struct.unpack_from('<Q', data, 32)[0]
-    phentsize, phnum = struct.unpack_from('<HH', data, 54)
+    phoff = struct.unpack_from('<Q' if wide else '<I', data, 32 if wide else 28)[0]
+    phentsize, phnum = struct.unpack_from('<HH', data, 54 if wide else 42)
     info = {'type': e_type, 'interp': None, 'needed': [], 'soname': None, 'rpath': False, 'wx': False,
             'execstack': False}
     loads, dyn = [], None
     for i in range(phnum):
-        p_type, p_flags, p_offset, p_vaddr, _, p_filesz, _, _ = struct.unpack_from('<IIQQQQQQ', data,
-                                                                                 phoff + i * phentsize)
+        if wide:
+            p_type, p_flags, p_offset, p_vaddr, _, p_filesz, _, _ = struct.unpack_from('<IIQQQQQQ', data,
+                                                                                     phoff + i * phentsize)
+        else:                                           # (ELF32: the flags after the sizes)
+            p_type, p_offset, p_vaddr, _, p_filesz, _, p_flags, _ = struct.unpack_from('<IIIIIIII', data,
+                                                                                     phoff + i * phentsize)
         if p_type == 1 and (p_flags & 3) == 3:         # X8d's W^X: a segment both writable and executable
             info['wx'] = True
         if p_type == 0x6474e551 and p_flags & 1:        # PT_GNU_STACK asking for an executable stack
@@ -511,8 +518,8 @@ def elf_info(path):
     if not dyn:
         return info
     entries, strtab = [], None
-    for k in range(0, dyn[1], 16):
-        tag, val = struct.unpack_from('<qQ', data, dyn[0] + k)
+    for k in range(0, dyn[1], 16 if wide else 8):
+        tag, val = struct.unpack_from('<qQ' if wide else '<iI', data, dyn[0] + k)
         if tag == 0:
             break
         entries.append((tag, val))

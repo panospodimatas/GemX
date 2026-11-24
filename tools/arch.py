@@ -39,6 +39,8 @@ A = _A[ARCH]
 KARCH = A['karch']                          # the kernel's ARCH=
 TRIPLE = A.get('triple', ARCH + '-linux-musl')                      # clang's --target
 TRIPLE_FULL = TRIPLE.replace('-linux-', '-unknown-linux-', 1)      # the normalized one (compiler-rt's folder, clang's .cfg)
+# GNU's name for configure's --host: old config.sub scripts know no armv6kz (X18: libxo's)
+GNU_TRIPLE = 'arm-linux-musleabihf' if ARCH == 'arm' else TRIPLE
 LOADER = 'ld-musl-%s.so.1' % A.get('musl', ARCH)                    # /System/lib's (D26)
 SUFFIX = '' if ARCH == 'x86_64' else '-' + ARCH
 OBJ = os.path.join(GEMX, 'obj' + SUFFIX)
