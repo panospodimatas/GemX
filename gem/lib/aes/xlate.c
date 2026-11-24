@@ -188,8 +188,15 @@ static uintptr_t pointer_at(const int16_t *msg, int k, int *wide)
         return w;
     }
     return 0;
-#else
-    return readable(st, 1) ? st : 0;
+#else                                           /* (32-bit ARM, X18: a native pointer, *(char **)&msg[k], the low word first) */
+    uintptr_t w = (uintptr_t)(uint16_t)msg[k + 1] << 16 | (uint16_t)msg[k];
+    if (readable(st, 1))
+        return st;
+    if (readable(w, 1)) {
+        *wide = 1;
+        return w;
+    }
+    return 0;
 #endif
 }
 
@@ -244,8 +251,8 @@ void aes_xlate_in(int16_t *msg)
     for (unsigned s = 0; s < nslots; s++)
         if (made[s].copy && made[s].copy == a) {
             uintptr_t o = made[s].orig;
-            if (made[s].wide && k + 3 <= 7)
-                for (int j = 0; j < 4; j++)
+            if (made[s].wide && k + (int)sizeof(void *) / 2 - 1 <= 7)
+                for (int j = 0; j < (int)sizeof(void *) / 2; j++)    /* the machine's way: 4 words, 2 on 32-bit ARM */
                     msg[k + j] = (int16_t)((uint64_t)o >> (16 * j));
             else {
                 msg[k] = (int16_t)(o >> 16);

@@ -45,7 +45,7 @@ static int segments(struct dl_phdr_info *info, size_t size, void *arg)
 		if ((ph->p_flags & PF_X) && bp->p_tbase == NULL) {
 			bp->p_tbase = at;
 			bp->p_tlen = (long)ph->p_memsz;
-		} else if ((ph->p_flags & PF_W) && bp->p_dbase == NULL) {
+		} else if (ph->p_flags & PF_W) {	/* the last: .data and .bss (the first, RELRO's) */
 			bp->p_dbase = at;
 			bp->p_dlen = (long)ph->p_filesz;
 			bp->p_bbase = at + ph->p_filesz;
