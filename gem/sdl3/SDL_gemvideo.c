@@ -40,6 +40,10 @@
 #include <vdi.h>
 #include "codepages.h"     /* the Atari character sets */
 
+/* GemX calls a libaes may lack: weak, declared before their first use */
+extern long ot_key_pc(void) __attribute__((weak));
+extern short ot_screen_own(short on) __attribute__((weak));   /* (X15b: a libaes without it: shown at each frame's end) */
+
 #define GEM_NAME "gem"
 
 /* evnt_multi's and graf_mkstate's shift state */
@@ -94,6 +98,10 @@ static void blit(SDL_WindowData *d, SDL_Rect r)
         graf_mouse(M_OFF, NULL);
         vro_cpyfm(vh, S_ONLY, pxy, &src, &scr);
         graf_mouse(M_ON, NULL);
+        if (!ot_screen_own) {               /* a libaes without it: the update let go and taken again, the frame shown */
+            wind_update(END_UPDATE);
+            wind_update(BEG_UPDATE);
+        }
         return;
     }
     GRECT want = { (short)(d->work.g_x + r.x), (short)(d->work.g_y + r.y), (short)r.w, (short)r.h }, v;
@@ -268,6 +276,51 @@ static void GEM_SetWindowSize(SDL_VideoDevice *_this, SDL_Window *window)
     SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_RESIZED, d->work.g_w, d->work.g_h);
 }
 
+/* ---- the pointer (X15d) ----
+ * GEM's pointer is the screen's one: a program that hides its pointer (SDL_HideCursor -- Hatari, a game drawing
+ * its own) hides GEM's while the screen is its own (full screen); in a window GEM's stays, the desktop's too.
+ * graf_mouse's M_OFF and M_ON are counted, so a blit's own pair nests inside. */
+static bool ptr_want_hidden, ptr_hidden, screen_full;
+
+static void pointer_apply(void)
+{
+    bool h = ptr_want_hidden && screen_full;
+    if (h && !ptr_hidden)
+        graf_mouse(M_OFF, NULL);
+    else if (!h && ptr_hidden)
+        graf_mouse(M_ON, NULL);
+    ptr_hidden = h;
+}
+
+static SDL_Cursor *GEM_NewCursor(void)      /* GEM's arrow, whatever SDL asks for: the AES has the one form */
+{
+    return (SDL_Cursor *)SDL_calloc(1, sizeof(SDL_Cursor));
+}
+
+static SDL_Cursor *GEM_CreateCursor(SDL_Surface *surface, int hot_x, int hot_y)
+{
+    (void)surface, (void)hot_x, (void)hot_y;
+    return GEM_NewCursor();
+}
+
+static SDL_Cursor *GEM_CreateSystemCursor(SDL_SystemCursor id)
+{
+    (void)id;
+    return GEM_NewCursor();
+}
+
+static void GEM_FreeCursor(SDL_Cursor *cursor)
+{
+    SDL_free(cursor);
+}
+
+static bool GEM_ShowCursor(SDL_Cursor *cursor)  /* NULL: hidden */
+{
+    ptr_want_hidden = cursor == NULL;
+    pointer_apply();
+    return true;
+}
+
 /* the program's own screen: taken, what was on it kept (form_dial's
  * FMD_START, which keeps 3 pixels round what it is given); given back,
  * the screen as it was put back */
@@ -280,8 +333,16 @@ static void own_screen(SDL_WindowData *d, bool take)
         wind_update(BEG_MCTRL);
         form_dial(FMD_START, 0, 0, 0, 0, 3, 3, (short)(scr_w - 6), (short)(scr_h - 6));
         d->full = true;
+        if (ot_screen_own)
+            ot_screen_own(1);               /* GEM.PRG shows each frame as it is drawn, the update held all along */
+        screen_full = true;
+        pointer_apply();
     } else {
+        screen_full = false;
+        pointer_apply();                    /* GEM's pointer back before the screen is */
         d->full = false;
+        if (ot_screen_own)
+            ot_screen_own(0);
         form_dial(FMD_FINISH, 0, 0, 0, 0, 3, 3, (short)(scr_w - 6), (short)(scr_h - 6));
         wind_update(END_MCTRL);
         wind_update(END_UPDATE);
@@ -324,8 +385,62 @@ static void GEM_DestroyWindow(SDL_VideoDevice *_this, SDL_Window *window)
 
 /* ---- events ---- */
 
+/* X15: the PC's modifiers as GEM.PRG read them (ot_key_pc's PCK_*), each change a key of SDL's down or up --
+ * AltGr SDL's right Alt (Hatari's shortcuts), the Windows keys its GUI keys */
+static bool pc_keys;                        /* the server gives PC keys: the ST's shift state not used */
+extern long ot_key_pc(void) __attribute__((weak));     /* (a libaes without it: the ST's keys, as before) */
+
+static void pc_mods(long pc)
+{
+    static const struct {
+        long bit;
+        unsigned raw;
+        SDL_Scancode sc;
+    } m[] = { { PCK_LSHIFT, 42, SDL_SCANCODE_LSHIFT }, { PCK_RSHIFT, 54, SDL_SCANCODE_RSHIFT },
+              { PCK_LCTRL, 29, SDL_SCANCODE_LCTRL }, { PCK_RCTRL, 97, SDL_SCANCODE_RCTRL },
+              { PCK_LALT, 56, SDL_SCANCODE_LALT }, { PCK_ALTGR, 100, SDL_SCANCODE_RALT },
+              { PCK_LMETA, 125, SDL_SCANCODE_LGUI }, { PCK_RMETA, 126, SDL_SCANCODE_RGUI } };
+    static long last;
+    for (size_t i = 0; i < SDL_arraysize(m); i++)
+        if ((pc ^ last) & m[i].bit)
+            SDL_SendKeyboardKey(0, SDL_DEFAULT_KEYBOARD_ID, m[i].raw, m[i].sc, (pc & m[i].bit) != 0);
+    last = pc & (PCK_LSHIFT | PCK_RSHIFT | PCK_LCTRL | PCK_RCTRL | PCK_LALT | PCK_ALTGR | PCK_LMETA | PCK_RMETA);
+}
+
+/* X15: a key as the PC has it: its Linux keycode SDL's scancode (SDL's own Linux table), pressed or let go -- a
+ * game's key held is held -- and on its press the character GEM made of it, as text */
+static bool pc_key(short k)
+{
+    long pc = ot_key_pc ? ot_key_pc() : 0;
+    unsigned code = (unsigned)(pc & PCK_CODE);
+    if (!pc || !code)
+        return false;
+    pc_keys = true;
+    pc_mods(pc);
+    bool down = !(pc & PCK_UP);
+    SDL_Scancode sc = code < SDL_arraysize(linux_scancode_table) ? linux_scancode_table[code] : SDL_SCANCODE_UNKNOWN;
+    if (sc != SDL_SCANCODE_UNKNOWN)
+        SDL_SendKeyboardKey(0, SDL_DEFAULT_KEYBOARD_ID, code, sc, down);
+    if (down && k) {
+        Uint32 u = (Uint32)ot_key_char(k);
+        char *o = utf8;
+        if (u >= 0x800)
+            *o++ = (char)(0xE0 | u >> 12), *o++ = (char)(0x80 | (u >> 6 & 0x3F)), *o++ = (char)(0x80 | (u & 0x3F));
+        else if (u >= 0x80)
+            *o++ = (char)(0xC0 | u >> 6), *o++ = (char)(0x80 | (u & 0x3F));
+        else if (u >= 0x20 && u < 0x7F)
+            *o++ = (char)u;
+        *o = 0;
+        if (utf8[0])
+            SDL_SendKeyboardText(utf8);
+    }
+    return true;
+}
+
 static void key(SDL_VideoDevice *_this, short k)
 {
+    if (pc_key(k))
+        return;
     unsigned scan = ((unsigned)k >> 8) & 0xFF;
     unsigned char c = (unsigned char)k;
     Uint32 u = (Uint32)ot_key_char(k);     /* N7j: the server's character, Unicode (D19's one keyboard path) */
@@ -370,6 +485,8 @@ static void mods(short ks)
     } m[] = { { K_RSHIFT, 0x36, SDL_SCANCODE_RSHIFT }, { K_LSHIFT, 0x2A, SDL_SCANCODE_LSHIFT },
               { K_CTRL, 0x1D, SDL_SCANCODE_LCTRL }, { K_ALT, 0x38, SDL_SCANCODE_LALT } };
     static short last_ks;
+    if (pc_keys)
+        return;                             /* X15: the PC's modifiers given with each key (pc_mods) */
     for (size_t i = 0; i < SDL_arraysize(m); i++)
         if ((ks ^ last_ks) & m[i].bit)
             SDL_SendKeyboardKey(0, SDL_DEFAULT_KEYBOARD_ID, m[i].raw, m[i].sc, (ks & m[i].bit) != 0);
@@ -466,6 +583,8 @@ static bool GEM_VideoInit(SDL_VideoDevice *_this)
     ap = appl_init();
     if (ap < 0)
         return SDL_SetError("no GEM: the AES did not answer appl_init");
+    if (ot_key_pc)
+        ot_key_pc();                        /* X15: the PC's keys asked for -- F11, F12..., each key's release */
     short wc, hc, wb, hb, wi[11] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2 }, wo[57];
     vh = graf_handle(&wc, &hc, &wb, &hb);
     v_opnvwk(wi, &vh, wo);
@@ -478,6 +597,12 @@ static bool GEM_VideoInit(SDL_VideoDevice *_this)
     mode.h = scr_h;
     if (SDL_AddBasicVideoDisplay(&mode) == 0)
         return false;
+    SDL_Mouse *mouse = SDL_GetMouse();      /* X15d: SDL_HideCursor hides GEM's pointer on a full screen */
+    mouse->CreateCursor = GEM_CreateCursor;
+    mouse->CreateSystemCursor = GEM_CreateSystemCursor;
+    mouse->ShowCursor = GEM_ShowCursor;
+    mouse->FreeCursor = GEM_FreeCursor;
+    SDL_SetDefaultCursor(GEM_NewCursor());
     return true;
 }
 

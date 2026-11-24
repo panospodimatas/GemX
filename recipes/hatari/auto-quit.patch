@@ -1,0 +1,143 @@
+--- a/src/gemdos.c
++++ b/src/gemdos.c
+@@ -163,6 +163,8 @@ static int DTACount;        /* Current DTA cache size */
+ static uint16_t DTAIndex;     /* Circular index into above */
+ static uint16_t CurrentDrive; /* Current drive (0=A,1=B,2=C etc...) */
+ static uint32_t act_pd;       /* Used to get a pointer to the current basepage */
++bool GemDOS_AutoQuit;         /* --auto-quit: the autostarted program's end ends Hatari */
++static uint32_t AutoQuitParent;  /* the basepage that started it (the desktop's), 0 not yet */
+ static uint32_t CallingPC;    /* Program counter from caller */
+ 
+ static uint32_t nSavedPexecParams;
+@@ -2891,6 +2893,15 @@ static int GemDOS_Pexec(uint32_t Params)
+ 	}
+ 	Symbols_ChangeCurrentProgram(sFileName);
+ 
++	/* --auto-quit: the autostarted program, its parent's basepage kept */
++	if (GemDOS_AutoQuit && !AutoQuitParent && INF_GetAutoStart() &&
++	    strcasecmp(pszFileName, INF_GetAutoStart()) == 0)
++	{
++		AutoQuitParent = STMemory_ReadLong(act_pd);
++		Log_Printf(LOG_DEBUG, "Autostarted program %s by basepage 0x%x.\n",
++		           pszFileName, AutoQuitParent);
++	}
++
+ 	/* Prepare stack to run "create basepage": */
+ 	Regs[REG_A7] -= 16;
+ 
+@@ -3348,12 +3359,31 @@ static void GemDOS_TerminateClose(void)
+ 		   closed, unforced, current);
+ }
+ 
++/**
++ * --auto-quit: the program ending now the autostarted one -- its parent the
++ * basepage that Pexec'd it -- Hatari ends with its exit value
++ */
++static void GemDOS_AutoQuitCheck(int exitval)
++{
++	uint32_t basepage;
++
++	if (!GemDOS_AutoQuit || !AutoQuitParent)
++		return;
++	basepage = STMemory_ReadLong(act_pd);
++	if (!STMemory_CheckAreaType(basepage, BASEPAGE_SIZE, ABFLAG_RAM) ||
++	    STMemory_ReadLong(basepage + BASEPAGE_OFFSET_PARENT) != AutoQuitParent)
++		return;
++	Log_Printf(LOG_INFO, "Autostarted program ended (%d), quitting.\n", exitval);
++	Main_SetQuitValue(exitval);
++}
++
+ /**
+  * GEMDOS Pterm0
+  * Call 0x00
+  */
+ static bool GemDOS_Pterm0(uint32_t Params)
+ {
++	GemDOS_AutoQuitCheck(0);
+ 	LOG_TRACE(TRACE_OS_GEMDOS|TRACE_OS_BASE, "GEMDOS 0x00 Pterm0() at PC 0x%X\n",
+ 		  CallingPC);
+ 	GemDOS_TerminateClose();
+@@ -3391,6 +3421,7 @@ static bool GemDOS_Pterm(uint32_t Params)
+ 
+ 	LOG_TRACE(TRACE_OS_GEMDOS|TRACE_OS_BASE, "GEMDOS 0x4C Pterm(%hd) at PC 0x%X\n",
+ 		  nExitVal, CallingPC);
++	GemDOS_AutoQuitCheck((int16_t)nExitVal);
+ 
+ 	GemDOS_TerminateClose();
+ 	Symbols_RemoveCurrentProgram();
+--- a/src/includes/gemdos.h
++++ b/src/includes/gemdos.h
+@@ -33,4 +33,7 @@ extern void GemDOS_Boot(void);
+ extern int GemDOS_LoadAndReloc(const char *psPrgName, uint32_t baseaddr, bool bFullBpSetup);
+ extern void GemDOS_PexecBpCreated(void);
+ 
++/* --auto-quit: Hatari ends when the autostarted program does */
++extern bool GemDOS_AutoQuit;
++
+ #endif /* HATARI_GEMDOS_H */
+--- a/src/includes/inffile.h
++++ b/src/includes/inffile.h
+@@ -14,6 +14,7 @@ typedef enum {
+ } autostart_t;
+ 
+ extern bool INF_SetAutoStart(const char *prgname, int opt_id);
++extern const char *INF_GetAutoStart(void);
+ extern bool INF_SetResolution(const char *resolution, int opt_id);
+ extern void INF_SetVdiMode(int vdi_res);
+ extern int INF_ValidateAutoStart(const char **val, const char **err);
+--- a/src/inffile.c
++++ b/src/inffile.c
+@@ -238,6 +238,15 @@ bool INF_SetAutoStart(const char *name, int opt_id)
+ }
+ 
+ 
++/*-----------------------------------------------------------------------*/
++/**
++ * The TOS name of the program to auto start ("C:\\NAME.PRG"), NULL none.
++ */
++const char *INF_GetAutoStart(void)
++{
++	return TosOverride.prgname;
++}
++
+ /*-----------------------------------------------------------------------*/
+ /**
+  * Set specified TOS resolution override.
+--- a/src/options.c
++++ b/src/options.c
+@@ -37,6 +37,7 @@ const char Options_fileid[] = "Hatari options.c";
+ #include "joy.h"
+ #include "log.h"
+ #include "inffile.h"
++#include "gemdos.h"
+ #include "paths.h"
+ #include "avi_record.h"
+ #include "hatari-glue.h"
+@@ -191,6 +192,7 @@ enum {
+ 	OPT_RTC_YEAR,
+ 	OPT_TIMERD,
+ 	OPT_FASTBOOT,
++	OPT_AUTOQUIT,
+ 
+ 	OPT_MICROPHONE,		/* sound options */
+ 	OPT_SOUND,
+@@ -256,6 +258,8 @@ static const opt_t HatariOptions[] = {
+ 	  "<bool>", "Help skipping stuff on fast machine" },
+ 	{ OPT_AUTOSTART, NULL, "--auto",
+ 	  "<x>", "Atari program autostarting with Atari path" },
++	{ OPT_AUTOQUIT, NULL, "--auto-quit",
++	  "<bool>", "Quit when the autostarted program ends" },
+ 	{ OPT_FF_KEY_REPEAT, NULL, "--fast-forward-key-repeat",
+ 	  "<bool>", "Use keyboard auto repeat in fast forward mode" },
+ 
+@@ -1158,6 +1162,10 @@ bool Opt_ParseParameters(int argc, const char * const argv[])
+ 			}
+ 			break;
+ 
++		case OPT_AUTOQUIT:
++			ok = Opt_Bool(argv[++i], OPT_AUTOQUIT, &GemDOS_AutoQuit);
++			break;
++
+ 		case OPT_FF_KEY_REPEAT:
+ 			ok = Opt_Bool(argv[++i], OPT_FF_KEY_REPEAT, &ConfigureParams.Keyboard.bFastForwardKeyRepeat);
+ 			break;

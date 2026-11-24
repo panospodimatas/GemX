@@ -547,6 +547,16 @@ pkg/hwdata https://github.com/vcrhonek/hwdata/archive/refs/tags/v0.408.tar.gz sh
 pkg/bubblewrap https://github.com/containers/bubblewrap/releases/download/v0.13.1/bubblewrap-0.13.1.tar.xz sha256:0e85c8702248b8dd64144f594147553650cdd0e4c951690345faace79c217c4d
 pkg/libcap https://cdn.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.78.tar.xz sha256:0d621e562fd932ccf67b9660fb018e468a683d7b827541df27813228c996bb11
 pkg/libseccomp https://github.com/seccomp/libseccomp/releases/download/v2.6.1/libseccomp-2.6.1.tar.gz sha512:468404874ee013177f048611a4fefef87f4ee01b83d991f8bf9026c8fdb8506badd613e0355ad8222c5a7f51162b6829de6d72fc53222a56e0e123d5e85f73c4
+# X15a, Atari games (D32): sdl2-compat 2.32.74 (zlib; SDL 2's calls over SDL3, which it dlopens: GEM's window and
+# KMS full screen from the one SDL); sum from cports 8ffd6bc main/sdl2-compat.  Hatari 2.6.1 (GPL-2.0-or-later),
+# framagit's archive; sum from FreeBSD's ports (emulators/hatari distinfo, 2025-08-17), checked on download
+pkg/sdl2-compat https://github.com/libsdl-org/sdl2-compat/releases/download/release-2.32.74/sdl2-compat-2.32.74.tar.gz sha256:ec68abde77e2e459c8abc4f9587b8976b5d2a657b2bfda2fb3a079b0f8924588
+pkg/hatari https://framagit.org/hatari/hatari/-/archive/v2.6.1/hatari-v2.6.1.tar.bz2 sha256:de2fd445c48ab1c79aebdebf722e1c9e6c8b9cc291a777409d8eb01d145da4f1
+# X15a: EmuTOS 1.4 (GPL-2.0-or-later, 2025-06-07): its 1 MB multilingual ROM image, made for Hatari, as the project
+# releases it (no m68k C compiler here to build it), and the release's source beside it; SourceForge's sizes and
+# MD5s checked (371134, b930b7f4...; 1299705, 5b1850d2...), sums recorded by us
+pkg/emutos https://downloads.sourceforge.net/project/emutos/emutos/1.4/emutos-1024k-1.4.zip sha512:890b99fcc383f33ebe40afccabd515d107b6a34a7715374248955db7636456262907d407b4d836cfb2dd94407de5f34670495ce8cc14890d5817c9786f3ead09
+pkg/emutos-src https://downloads.sourceforge.net/project/emutos/emutos/1.4/emutos-src-1.4.tar.gz sha512:f5949cb04d18c079fdd4a68629660608a2a32c5d9083008ed497d575e9ee47790a29af4ea399d8f6cfc3402832b93bda4ba344f1fd53eb5408f1e1ee0b1bef74
 #
 # X18 (D36): the Raspberry Pi firmware 1.20260915 that starts the Pi 1 to 3 (closed, redistributable:
 # LICENCE.broadcom), the boot files only; sums recorded by us

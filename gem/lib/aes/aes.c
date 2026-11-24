@@ -447,6 +447,24 @@ long ot_key_unicode(void)
     return (long)gs->slot[me].ukey;
 }
 
+/* X15: the last key's PC key (the server's, from evdev); asking says the PC's own keys are wanted too */
+/* X15b: a full-screen program's (SDL's GEM driver's): its screen shown as it draws, the update held all along */
+short ot_screen_own(short on)
+{
+    if (!gs || me <= 0)
+        return 0;
+    __atomic_store_n(&gs->slot[me].screen_own, on ? 1 : 0, __ATOMIC_RELEASE);
+    return 1;
+}
+
+long ot_key_pc(void)
+{
+    if (!gs || me <= 0)
+        return 0;
+    gs->slot[me].pc_wanted = 1;
+    return (long)gs->slot[me].pckey;
+}
+
 long ot_key_char(short key)
 {
     int c = key & 0xFF;

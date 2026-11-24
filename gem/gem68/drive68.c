@@ -74,6 +74,7 @@ int gem68_confine(const char *croot, const char *home)
         return -1;
     }
     int bad = allow(rs, croot, FS_C);
+    bad |= allow(rs, "/Media/A", FS_RW);    /* X15c (D32): drive A:, a disk's image mediad mounts there */
     bad |= allow(rs, "/System", FS_RX);
     bad |= allow(rs, "/proc", FS_RO);
     bad |= allow(rs, "/sys", FS_RO);

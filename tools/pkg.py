@@ -188,11 +188,30 @@ RECIPES = {
     # cports' options; no audio or video servers yet: GEM's video driver (X5h, the pre step), dummy and
     # offscreen (KMS: X7); ALSA (X5j: dlopen'd, the default device, dmix)
     'sdl3': {'style': 'cmake', 'pre': 'sdl3_gem', 'deps': ['cairo', 'freetype', 'fribidi', 'libdrm', 'alsa-lib'],
-        'cmake': ['-DCMAKE_BUILD_TYPE=Release', '-DSDL_ALSA=ON', '-DSDL_ALSA_SHARED=ON', '-DSDL_PULSEAUDIO=OFF', '-DSDL_PIPEWIRE=OFF', '-DSDL_JACK=OFF',
+        'cmake': ['-DCMAKE_BUILD_TYPE=Release', '-DSDL_ALSA=ON', '-DSDL_ALSA_SHARED=OFF', '-DSDL_PULSEAUDIO=OFF', '-DSDL_PIPEWIRE=OFF', '-DSDL_JACK=OFF',
         '-DSDL_SNDIO=OFF', '-DSDL_X11=OFF', '-DSDL_WAYLAND=OFF', '-DSDL_KMSDRM=OFF', '-DSDL_OPENGL=OFF',
         '-DSDL_OPENGLES=OFF', '-DSDL_VULKAN=OFF', '-DSDL_DBUS=OFF', '-DSDL_IBUS=OFF', '-DSDL_LIBUDEV=OFF',
         '-DSDL_HIDAPI_LIBUSB=OFF', '-DSDL_LIBURING=OFF', '-DSDL_RPATH=OFF', '-DSDL_TESTS=OFF',
         '-DSDL_TEST_LIBRARY=OFF', '-DSDL_STATIC=OFF', '-DSDL_UNIX_CONSOLE_BUILD=ON']},
+    # ---- X15, Atari games (D32) ----
+    # SDL 2's calls over SDL3 (cports' defaults; no X11): libSDL2-2.0.so.0 dlopens libSDL3.so.0 -- GEM's window (SDL3's GEM
+    # driver) and the full screen from the one SDL
+    'sdl2-compat': {'style': 'cmake', 'deps': ['sdl3'],
+        'cmake': ['-DCMAKE_BUILD_TYPE=Release', '-DSDL2COMPAT_TESTS=OFF', '-DSDL2COMPAT_STATIC=OFF', '-DSDL2COMPAT_X11=OFF']},
+    # Hatari 2.6.1, the Atari ST/STE/TT/Falcon emulator (games boot in it; GEM68 runs GEM programs): SDL 2
+    # (sdl2-compat), zlib (compressed disk images), libpng (screenshots), EmuTOS as its TOS; hmsa (.MSA <-> .ST) kept
+    # for drive A:.  No X11, MIDI (PortMidi), IPF images (CapsImage), udev, disassembler (Capstone), Python tools,
+    # man pages, or the shell helpers wanting mtools, mkdosfs and unzip
+    'hatari': {'style': 'cmake', 'pre': 'hatari_cpu', 'deps': ['sdl2-compat', 'zlib-ng', 'libpng', 'emutos'],
+        'cmake': ['-DCMAKE_BUILD_TYPE=Release', '-DENABLE_MAN_PAGES=0', '-DCMAKE_DISABLE_FIND_PACKAGE_X11=ON',
+                  '-DCMAKE_DISABLE_FIND_PACKAGE_PortMidi=ON', '-DCMAKE_DISABLE_FIND_PACKAGE_CapsImage=ON',
+                  '-DCMAKE_DISABLE_FIND_PACKAGE_Udev=ON', '-DCMAKE_DISABLE_FIND_PACKAGE_Capstone=ON',
+                  '-DCMAKE_DISABLE_FIND_PACKAGE_Readline=ON', '-DCMAKE_DISABLE_FIND_PACKAGE_Python=ON'],
+        'remove': ['usr/bin/' + n for n in ('atari-convert-dir', 'atari-hd-image', 'hatari-prg-args', 'hatari_profile',
+                                             'zip2st')] + ['usr/share/hatari/hconsole']},
+    # EmuTOS 1.4's 1 MB ROM image as Hatari's own TOS (/System/share/hatari/tos.img, where Hatari looks first), its
+    # licence and readme beside it
+    'emutos': {'style': 'custom'},
     # ---- X5: GEM ----
     # sound (cports' options): every program's streams mixed by the default device, dmix (shared memory,
     # no server); libtos's <sound.h> and SDL's ALSA driver dlopen libasound.so.2
@@ -713,6 +732,34 @@ def m4_build(src, env):
                           'CC_FOR_BUILD=' + fw(os.path.join(hostw.LLVM_MINGW, 'x86_64-w64-mingw32-clang.exe'))]}
 
 
+def hatari_cpu(src, env):
+    """X15a: Hatari's 68000-68060 core (WinUAE's), made by two programs of its own at build time -- build68k (the
+    opcode table, cpudefs.c) and gencpu (cpustbl.c, cputbl.h, cpuemu_*.c).  Its CMake runs them in a cross build
+    with `cc` and a shell's redirections; here they are built for the Windows host (llvm-mingw) and run in the
+    source's src/cpu, where the CPU's CMakeLists finds the files they write, and its cross rules are emptied."""
+    cpu = os.path.join(src, 'src', 'cpu')
+    if not os.path.exists(os.path.join(cpu, 'cpuemu_50.c')):
+        hcc = os.path.join(hostw.LLVM_MINGW, 'x86_64-w64-mingw32-clang.exe')
+        tmp = os.path.join(OBJ, 'hatari-gen')
+        os.makedirs(tmp, exist_ok=True)
+        b68k, gen = os.path.join(tmp, 'build68k.exe'), os.path.join(tmp, 'gencpu.exe')
+        run = lambda args: subprocess.run(args, cwd=cpu, check=True)
+        run([hcc, '-O1', '-w', '-I' + cpu, 'build68k.c', 'writelog.c', '-o', b68k])
+        with open(os.path.join(cpu, 'table68k'), 'rb') as i, open(os.path.join(cpu, 'cpudefs.c'), 'wb') as o:
+            subprocess.run([b68k], stdin=i, stdout=o, cwd=cpu, check=True)
+        run([hcc, '-O1', '-w', '-I' + cpu, 'cpudefs.c', 'gencpu.c', 'readcpu.c', '-o', gen])
+        run([gen])
+        print('pkg: hatari: the CPU core generated on the host (%d cpuemu files)' %
+              len([f for f in os.listdir(cpu) if f.startswith('cpuemu_')]))
+    cm = os.path.join(cpu, 'CMakeLists.txt')
+    t = open(cm, encoding='utf-8').read()
+    a, b = t.index('if(CMAKE_CROSSCOMPILING)'), t.index('else()\t# Rules for normal build follow')
+    if 'add_custom_command' in t[a:b]:
+        open(cm, 'w', encoding='utf-8', newline='\n').write(
+            t[:a] + 'if(CMAKE_CROSSCOMPILING)\n\t# GemX: generated on the host before (tools/pkg.py hatari_cpu)\n' + t[b:])
+    return {}
+
+
 def placebo_ff(src, env):
     """X11g: libplacebo's 3rdparty/fast_float (a git submodule: its archive has the folder empty), fast_float 8.0.2's
     archive put there"""
@@ -739,7 +786,15 @@ def hwdata_pnp(src, env):
 
 
 PRE = {'sdl3_gem': sdl3_gem, 'gtk3_gem': gtk3_gem, 'poppler_mkenums': poppler_mkenums, 'm4': m4_build,
-       'placebo_ff': placebo_ff, 'hwdata_pnp': hwdata_pnp}
+       'placebo_ff': placebo_ff, 'hwdata_pnp': hwdata_pnp, 'hatari_cpu': hatari_cpu}
+def build_emutos(src, obj, dest, env, runner):
+    """X15a: EmuTOS 1.4's release image (emutos-1024k) as Hatari's TOS; its source is pinned beside it (emutos-src)"""
+    top = os.path.join(src, 'emutos-1024k-1.4') if os.path.isdir(os.path.join(src, 'emutos-1024k-1.4')) else src
+    put(dest, 'usr/share/hatari/tos.img', open(os.path.join(top, 'etos1024k.img'), 'rb').read())
+    for f in ('doc/license.txt', 'doc/authors.txt', 'readme.txt'):
+        put(dest, 'usr/share/hatari/emutos/' + os.path.basename(f), open(os.path.join(top, *f.split('/')), 'rb').read())
+
+
 def build_ca(src, obj, dest, env, runner):
     put(dest, 'etc/ssl/certs/ca-certificates.crt', open(pin('ca-certificates'), 'rb').read())
     link(dest, 'etc/ssl/cert.pem', 'certs/ca-certificates.crt')
@@ -1239,7 +1294,7 @@ def build_wpa_supplicant(src, obj, dest, env, runner):
         put(dest, 'usr/bin/' + p, open(os.path.join(w, p), 'rb').read())
 
 
-CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-certificates': build_ca,
+CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-certificates': build_ca, 'emutos': build_emutos,
           'ffmpeg': build_ffmpeg, 'wpa_supplicant': build_wpa_supplicant, 'sqlite': build_sqlite,
           'icu': build_icu, 'wpe': build_wpe, 'shared-mime-info': build_mime,
           'librsvg': build_rsvg, 'hunspell': build_hunspell, 'dicts': build_dicts,

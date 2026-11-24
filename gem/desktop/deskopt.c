@@ -345,6 +345,14 @@ static void install_devices(void)
 static char media_seen[1024];
 static int media_first = 1;
 
+/* X15c: the volumes looked at now (a disk put in A: by the Desktop itself) */
+void media_refresh(void)
+{
+    media_seen[0] = 0;
+    media_first = 1;
+    media_tick();
+}
+
 void media_tick(void)
 {
     static int ticks;
@@ -423,6 +431,8 @@ int media_eject(const char *path, const char *label)
     if (!strcmp(ans, "ok")) {
         media_seen[0] = 0;
         media_first = 1;                            /* its icon gone at the next tick */
+        if (!strncmp(path, "/Media/A", 8) && (!path[8] || (path[8] == '/' && !path[9])))
+            floppy_ejected();                       /* X15c: an .MSA's disk packed again */
         return 1;
     }
     char a[200];
@@ -793,6 +803,20 @@ static void menu_chosen(short title, short item)
     case I_COMPRESS:
         compress_items();
         break;
+    case I_HATARI: {                                /* X15c: the selected Atari disk or program, in Hatari */
+        const struct item *sel = NULL;
+        for (int k = 0; k < nd && !sel; k++)
+            if (dicons[k].sel)
+                sel = &dicons[k];
+        for (int k = 0; w && k < w->n && !sel; k++)
+            if (w->it[k].sel)
+                sel = &w->it[k];
+        if (sel)
+            hatari_run(sel);
+        else
+            form_alert(1, _("[1][Select an Atari disk or|program first.][ OK ]"));
+        break;
+    }
     case I_NEWF:
         new_folder();
         break;

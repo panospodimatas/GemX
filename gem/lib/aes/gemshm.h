@@ -59,6 +59,11 @@ struct gem_slot {
     uint32_t         khead, klen;
     uint32_t         ukey;                  /* N7j: the Unicode of the key evnt_multi/evnt_keybd gave last */
     int16_t          ukey_word;             /* N7j: that key's word, to know it again (objc_edit) */
+    uint32_t         pckeys[GEM_KEYS];      /* X15: each key's PC key, its Linux keycode, the modifiers above (PCK_*) */
+    uint32_t         pckey;                 /* X15: the PC key of the key evnt_multi/evnt_keybd gave last (ot_key_pc) */
+    int32_t          pc_wanted;             /* X15: the program asked for PC keys: the PC's own (F11, F12...) its too */
+    int32_t          screen_own;            /* X15b: the screen the program's own (full screen): its drawing shown
+                                             * as it is done, wind_update held or not (ot_screen_own) */
     int64_t          deadline;              /* MU_TIMER's, in the server's ms; -1 none */
     int64_t          first_click;           /* MU_BUTTON: when the first came; -1 none */
     int16_t          clicks;                /* MU_BUTTON: how many so far */
