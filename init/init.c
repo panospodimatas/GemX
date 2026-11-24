@@ -11,7 +11,9 @@
  *      meanwhile (console_to_log), so no text reaches the screen.
  *   2. the modules: every device's MODALIAS matched against /System/Modules/modules.alias, the
  *      module and what it depends on (modules.dep) loaded with finit_module; again while new
- *      devices appear.  No kmod, no helper the kernel starts (CONFIG_MODPROBE_PATH is empty).
+ *      devices appear, and later for each device the kernel adds (its uevents).  No kmod, no helper
+ *      the kernel starts (CONFIG_MODPROBE_PATH is empty).  The firmware the drivers ask for comes
+ *      from /System/Drivers/Firmware (D8).
  *   3. Data (the partition labelled GemX-Data): e2fsck -p, then /var; its folders; the two
  *      overlays, /Applications (/System/GEM/Applications + /var/Applications) and
  *      /System/Settings (the slot's defaults + /var/Settings); /home from /var/home; /tmp and
@@ -52,6 +54,7 @@
 #include <linux/dm-ioctl.h>
 #include <linux/fs.h>
 #include <linux/landlock.h>
+#include <linux/netlink.h>
 #include <arpa/inet.h>
 #include <net/if.h>
 #include <net/route.h>
@@ -347,12 +350,15 @@ static void gem68_format(void)
 
 struct alias {
 	char *pattern, *module;
+	size_t lit;			/* the pattern's plain start ("pci:v", "acpi"): compared before fnmatch */
 };
 
 static struct alias *aliases;
 static int naliases, nloaded;
-static char modaliases[512][160];
-static int nmodaliases;
+static char **seen;			/* the device aliases already matched (each one once: cpu0..cpuN share one) */
+static int nseen, capseen;
+static char **failed;			/* modules that would not load: not tried again */
+static int nfailed, capfailed;
 
 static void load_aliases(void)
 {
@@ -364,15 +370,33 @@ static void load_aliases(void)
 		if (sscanf(line, "alias %299s %99s", pat, mod) != 2)
 			continue;
 		if (naliases == cap) {
-			cap = cap ? cap * 2 : 256;
+			cap = cap ? cap * 2 : 1024;
 			aliases = realloc(aliases, cap * sizeof(*aliases));
 		}
 		aliases[naliases].pattern = strdup(pat);
 		aliases[naliases].module = strdup(mod);
+		aliases[naliases].lit = strcspn(pat, "*?[\\");
 		naliases++;
 	}
 	if (f)
 		fclose(f);
+}
+
+static int in_list(char **list, int n, const char *s)
+{
+	for (int i = 0; i < n; i++)
+		if (!strcmp(list[i], s))
+			return 1;
+	return 0;
+}
+
+static void add_list(char ***list, int *n, int *cap, const char *s)
+{
+	if (*n == *cap) {
+		*cap = *cap ? *cap * 2 : 256;
+		*list = realloc(*list, *cap * sizeof(**list));
+	}
+	(*list)[(*n)++] = strdup(s);
 }
 
 /* "virtio-net" and "virtio_net" are one module (the kernel's rule) */
@@ -450,27 +474,45 @@ static void module_params(const char *name, char *out, size_t len)
 	}
 }
 
+#ifndef MODULE_INIT_COMPRESSED_FILE
+#define MODULE_INIT_COMPRESSED_FILE 4
+#endif
+
 static int load_module(const char *mod, int depth)
 {
 	char name[100], path[200], params[512];
-	int fd, r;
+	int fd, r, flags = 0;
 
 	snprintf(name, sizeof(name), "%s", mod);
 	module_name(name);
-	if (depth > 8 || module_live(name))
+	if (depth > 8 || module_live(name) || in_list(failed, nfailed, name))
 		return 0;
 	load_deps(name, depth);
-	snprintf(path, sizeof(path), MODULES "/%s.ko", name);
-	if ((fd = open(path, O_RDONLY | O_CLOEXEC)) < 0) {
+	/* D8: the PC's modules are zstd-compressed (name.ko.zst), the kernel unpacks them */
+	snprintf(path, sizeof(path), MODULES "/%s.ko.zst", name);
+	if ((fd = open(path, O_RDONLY | O_CLOEXEC)) >= 0)
+		flags = MODULE_INIT_COMPRESSED_FILE;
+	else {
+		snprintf(path, sizeof(path), MODULES "/%s.ko", name);
+		fd = open(path, O_RDONLY | O_CLOEXEC);
+	}
+	if (fd < 0) {
 		say("module %s: %s", name, strerror(errno));
+		add_list(&failed, &nfailed, &capfailed, name);
 		return -1;
 	}
 	module_params(name, params, sizeof(params));
-	r = syscall(SYS_finit_module, fd, params, 0);
+	r = syscall(SYS_finit_module, fd, params, flags);
 	close(fd);
 	if (r && errno != EEXIST) {
+		/* with every driver (D8), a module whose alias matched may find no device of its kind there
+		 * (a laptop's driver on a desktop, a CPU feature's on another CPU), or its device already taken:
+		 * said, not a failed step */
+		int quiet = errno == ENODEV || errno == ENXIO || errno == EBUSY;
 		say("module %s: %s", name, strerror(errno));
-		problems++;
+		add_list(&failed, &nfailed, &capfailed, name);
+		if (!quiet)
+			problems++;
 		return -1;
 	}
 	say("module %s%s%s", name, params[0] ? " " : "", params);
@@ -478,19 +520,70 @@ static int load_module(const char *mod, int depth)
 	return 0;
 }
 
+/* a device's alias (its MODALIAS) against modules.alias: every module it names, once per alias */
+static void match_alias(const char *ma)
+{
+	if (!ma[0] || in_list(seen, nseen, ma))
+		return;
+	add_list(&seen, &nseen, &capseen, ma);
+	for (int a = 0; a < naliases; a++)
+		if (!strncmp(aliases[a].pattern, ma, aliases[a].lit) && fnmatch(aliases[a].pattern, ma, 0) == 0)
+			load_module(aliases[a].module, 0);
+}
+
 static int collect_modalias(const char *path, const struct stat *st, int type, struct FTW *ftw)
 {
+	char ma[512];
+
 	(void)st;
-	if (type == FTW_F && strcmp(path + ftw->base, "modalias") == 0 && nmodaliases < 512 &&
-	    read_file(path, modaliases[nmodaliases], sizeof(modaliases[0])) == 0 && modaliases[nmodaliases][0])
-		nmodaliases++;
+	if (type == FTW_F && strcmp(path + ftw->base, "modalias") == 0 && read_file(path, ma, sizeof(ma)) == 0)
+		match_alias(ma);
 	return 0;
+}
+
+/* the kernel's uevents (netlink), open before the first look at /sys so no device is missed between */
+static int uevents = -1;
+
+static void uevent_socket(void)
+{
+	struct sockaddr_nl a = { .nl_family = AF_NETLINK, .nl_groups = 1 };
+	int size = 4 << 20;
+
+	uevents = socket(AF_NETLINK, SOCK_DGRAM | SOCK_CLOEXEC | SOCK_NONBLOCK, NETLINK_KOBJECT_UEVENT);
+	if (uevents < 0 || bind(uevents, (struct sockaddr *)&a, sizeof(a)) < 0) {
+		say("no uevents: %s", strerror(errno));
+		if (uevents >= 0)
+			close(uevents);
+		uevents = -1;
+		return;
+	}
+	setsockopt(uevents, SOL_SOCKET, SO_RCVBUFFORCE, &size, sizeof(size));
+}
+
+/* devices that came since: an "add" with a MODALIAS brings its module (a USB stick's radio, a game pad, a
+ * USB sound card plugged in later) */
+static void uevents_read(void)
+{
+	char buf[8192];
+	ssize_t n;
+
+	while (uevents >= 0 && (n = recv(uevents, buf, sizeof(buf) - 1, 0)) > 0) {
+		buf[n] = 0;
+		if (strncmp(buf, "add@", 4))
+			continue;
+		for (char *p = buf + strlen(buf) + 1; p < buf + n; p += strlen(p) + 1)
+			if (!strncmp(p, "MODALIAS=", 9))
+				match_alias(p + 9);
+	}
 }
 
 static void modules(void)
 {
 	int before, round = 0;
 
+	/* D8: the firmware files the drivers ask for, from the slot (IPE lets the kernel read them only there) */
+	write_file("/sys/module/firmware_class/parameters/path", "/System/Drivers/Firmware");
+	uevent_socket();
 	load_aliases();
 	if (!naliases) {
 		say("modules: none in " MODULES);
@@ -498,14 +591,10 @@ static void modules(void)
 	}
 	do {
 		before = nloaded;
-		nmodaliases = 0;
 		nftw("/sys/devices", collect_modalias, 32, FTW_PHYS);
-		for (int i = 0; i < nmodaliases; i++)
-			for (int a = 0; a < naliases; a++)
-				if (fnmatch(aliases[a].pattern, modaliases[i], 0) == 0)
-					load_module(aliases[a].module, 0);
-	} while (nloaded > before && ++round < 4);	/* a driver may bring new devices */
-	say("modules: %d loaded for %d devices", nloaded, nmodaliases);
+		uevents_read();
+	} while (nloaded > before && ++round < 8);	/* a driver may bring new devices */
+	say("modules: %d loaded for %d devices", nloaded, nseen);
 }
 
 /* ---- 3. Data, the overlays, /home, /tmp, /Media ----------------------------------------------- */
@@ -1644,7 +1733,7 @@ int main(int argc, char **argv)
 
 	/* reap, restart, answer */
 	for (;;) {
-		struct pollfd p[2] = { { sfd, POLLIN, 0 }, { ctl, POLLIN, 0 } };
+		struct pollfd p[3] = { { sfd, POLLIN, 0 }, { ctl, POLLIN, 0 }, { uevents, POLLIN, 0 } };
 		struct signalfd_siginfo si;
 		time_t now = time(NULL), next = 0;
 		int status;
@@ -1653,7 +1742,9 @@ int main(int argc, char **argv)
 		for (int i = 0; i < NSERVERS; i++)
 			if (servers[i].on && !servers[i].pid && servers[i].again && (!next || servers[i].again < next))
 				next = servers[i].again;
-		poll(p, ctl >= 0 ? 2 : 1, next ? (next > now ? (int)(next - now) * 1000 : 0) : -1);
+		poll(p, 3, next ? (next > now ? (int)(next - now) * 1000 : 0) : -1);	/* (a -1 fd is skipped) */
+		if (p[2].revents & POLLIN)
+			uevents_read();
 		while (read(sfd, &si, sizeof(si)) == sizeof(si)) {
 			if (si.ssi_signo == SIGTERM || si.ssi_signo == SIGINT)
 				stop_all(sfd, RB_AUTOBOOT);

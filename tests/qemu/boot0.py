@@ -7,7 +7,7 @@
 # Boots claudelocal\gemx\out\boot0\disk.img (tools\mkdisk.py boot0) under QEMU (WHPX, 4 CPUs,
 # UEFI from OVMF with a fresh variable store, the disk on virtio), reads the serial line until
 # QEMU ends (process 1 powers the machine off), and checks what boot0init printed and the
-# kernel's configuration (claudelocal\gemx\out\kernel\qemu\config).
+# kernel's configuration (claudelocal\gemx\out\kernel\pc\config).
 import os, re, shutil, subprocess, sys, time
 
 ARCH = os.environ.get('GEMX_ARCH', 'x86_64')     # (X13a: aarch64 boots QEMU's virt machine)
@@ -17,7 +17,7 @@ QEMU = os.path.join(QEMU_DIR, 'qemu-system-%s.exe' % ARCH)
 LOCAL = os.path.join('D:\\claudelocal', 'gemx')
 LOCAL_OUT = os.path.join(LOCAL, 'out' if ARCH == 'x86_64' else 'out-' + ARCH)
 OUT = os.path.join(LOCAL_OUT, 'boot0')
-MACHINE = 'qemu' if ARCH == 'x86_64' else 'virt'
+MACHINE = 'pc' if ARCH == 'x86_64' else 'virt'
 IMAGE = 'bzImage' if ARCH == 'x86_64' else 'Image'
 CPUS = 4
 

@@ -160,7 +160,7 @@ def sections(path):
 
 
 def main(argv):
-    machine = argv[0] if argv else 'qemu'
+    machine = argv[0] if argv else 'pc'
     obj = os.path.join(GEMX, 'obj', 'kernel', machine)
     os.makedirs(OUT, exist_ok=True)
     t0 = time.time()
