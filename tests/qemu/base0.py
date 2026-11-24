@@ -25,6 +25,8 @@ PORT = {'x86_64': 2231, 'aarch64': 2241}.get(ARCH, 2251)     # (arm64 and arm be
 # QEMU runs no Pi firmware, so slot A's kernel (beside the disk) and the board's device tree are given to it
 BOARD = os.environ.get('BASE0_BOARD', 'virt') if ARCH == 'arm' else None
 PI_DTB = {'raspi1ap': 'bcm2835-rpi-a-plus.dtb', 'raspi2b': 'bcm2836-rpi-2-b.dtb'}
+DISK = 'mmcblk0p' if BOARD and BOARD != 'virt' else 'vda'     # (partition N: DISK + N)
+NET_MODULE = 'cdc_ether' if BOARD and BOARD != 'virt' else 'virtio_net'   # (QEMU's usb-net on a Pi)
 SSH = shutil.which('ssh') or r'C:\Program Files\Git\usr\bin\ssh.exe'
 
 checks = []
@@ -227,13 +229,13 @@ def ssh_ready(secs=60):
 def console_checks(t):
     said = lambda pat: re.search(pat, t, re.M)
     check('process 1 is INIT, started', bool(said(r'^GemX INIT: start$')))
-    check('modules loaded by their aliases', bool(said(r'^GemX INIT: module virtio_net$')) and
+    check('modules loaded by their aliases', bool(said(r'^GemX INIT: module %s$' % NET_MODULE)) and
           bool(said(r'^GemX INIT: modules: \d+ loaded')), (said(r'^GemX INIT: modules: .*$') or [''])[0])
     check('modules signed (no taint)', not said(r'module verification failed|tainting kernel'))
-    check('Data checked and on /var', bool(said(r'^GemX INIT: Data: e2fsck -p /dev/vda5: [01]$')) and
-          bool(said(r'^GemX INIT: Data: /dev/vda5 on /var$')))
+    check('Data checked and on /var', bool(said(r'^GemX INIT: Data: e2fsck -p /dev/%s5: [01]$' % DISK)) and
+          bool(said(r'^GemX INIT: Data: /dev/%s5 on /var$' % DISK)))
     check('overlays, /home, /tmp, /Media', bool(said(r'^GemX INIT: overlays /Applications, /System/Settings')))
-    m = said(r'^GemX INIT: swap: (/dev/dm-\d+) through dm-crypt on /dev/vda4, (\d+) MB$')
+    m = said(r'^GemX INIT: swap: (/dev/dm-\d+) through dm-crypt on /dev/%s4, (\d+) MB$' % DISK)
     check('swap through dm-crypt', bool(m), m.group(0)[12:] if m else '')
     check('dhcpcd; SSH on (network.inf on Data); GEM off (GEM.OFF)', bool(said(r'^GemX INIT: dhcpcd; SSH on; GEM off \(GEM\.OFF\)$')))
     check('INIT ready, no step failed', bool(said(r'^GemX INIT: ready$')),
@@ -269,7 +271,7 @@ def boot1(disk):
               'F' in lines[1].split()[0] and 'F' not in lines[2].split()[0], o)
         r, o = ssh('cat /proc/swaps | tail -1; d=$(basename $(tail -1 /proc/swaps | cut -d" " -f1)); '
                    'cat /sys/block/$d/dm/name; ls /sys/block/$d/slaves')
-        check('swap on the dm-crypt device', len(o.split('\n')) == 3 and o.split('\n')[1:] == ['swap', 'vda4'], o)
+        check('swap on the dm-crypt device', len(o.split('\n')) == 3 and o.split('\n')[1:] == ['swap', DISK + '4'], o)
         r, o = ssh('uname -n; grep -c "10.0.2.15" /proc/net/fib_trie; grep nameserver /etc/resolv.conf')
         check('name from network.inf, address by DHCP', o.split('\n')[:2] == ['gemx-base0', '2'] and '10.0.2.3' in o, o)
         r, o = ssh('bash --version | head -1; ssh -V 2>&1; openssl version; dhcpcd --version | head -1; '
@@ -332,7 +334,7 @@ def boot2(disk):
         t = m.text()
         check('boot 2: INIT ready, no step failed', ok and re.search(r'^GemX INIT: ready$', t, re.M) is not None,
               '%.1f s' % (time.time() - m.t0))
-        check('Data clean (e2fsck -p: 0)', re.search(r'^GemX INIT: Data: e2fsck -p /dev/vda5: 0$', t, re.M) is not None)
+        check('Data clean (e2fsck -p: 0)', re.search(r'^GemX INIT: Data: e2fsck -p /dev/%s5: 0$' % DISK, t, re.M) is not None)
         check('the first person not made again', 'first person' not in t)
         up = ssh_ready()
         r, o = ssh('cat ~/hello.txt; id -un') if up else (1, '')
