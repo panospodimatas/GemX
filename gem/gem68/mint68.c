@@ -283,26 +283,28 @@ uint32_t mint68(uint32_t sp, int *done)
 	case 0x140: {			/* Ptrace(req, pid, addr, data): another GEM68's 68000, its memory at MEM_BASE */
 		short req = (int16_t)rw(sp + 2), pid = (int16_t)rw(sp + 4);
 		uint32_t addr = rl(sp + 6), data = rl(sp + 10);
-		if (req == 1 || req == 2) {	/* PT_READ_I, PT_READ_D: a long, big-endian */
-			long w = Ptrace(req, pid, (void *)(uintptr_t)(MEM_BASE + (addr & MEM_MASK & ~7u)), 0);
-			uint8_t b[8];
-			memcpy(b, &w, 8);
-			unsigned o = addr & 7;
-			return o <= 4 ? (uint32_t)b[o] << 24 | (uint32_t)b[o + 1] << 16 | (uint32_t)b[o + 2] << 8 | b[o + 3]
-				      : (uint32_t)-64;
+		/* Ptrace moves the machine's words (8 bytes, 4 on 32-bit ARM): the 68000's long may lie across two */
+		enum { W = sizeof(long) };
+		uintptr_t at = (uintptr_t)(MEM_BASE + (addr & MEM_MASK & ~(uint32_t)(W - 1)));
+		unsigned o = addr & (W - 1);
+		int two = o + 4 > W;
+		long w[2] = { 0, 0 };
+		uint8_t b[2 * W];
+		if (req == 1 || req == 2 || req == 4 || req == 5) {
+			for (int i = 0; i <= two; i++)
+				w[i] = Ptrace(2, pid, (void *)(at + i * W), 0);
+			memcpy(b, w, sizeof(b));
 		}
+		if (req == 1 || req == 2)	/* PT_READ_I, PT_READ_D: a long, big-endian */
+			return (uint32_t)b[o] << 24 | (uint32_t)b[o + 1] << 16 | (uint32_t)b[o + 2] << 8 | b[o + 3];
 		if (req == 4 || req == 5) {	/* PT_WRITE_I, PT_WRITE_D: a long, big-endian, into its memory */
-			uintptr_t at = (uintptr_t)(MEM_BASE + (addr & MEM_MASK & ~7u));
-			long w = Ptrace(2, pid, (void *)at, 0);
-			uint8_t b[8];
-			unsigned o = addr & 7;
-			if (o > 4)
-				return (uint32_t)-64;
-			memcpy(b, &w, 8);
 			b[o] = (uint8_t)(data >> 24), b[o + 1] = (uint8_t)(data >> 16), b[o + 2] = (uint8_t)(data >> 8);
 			b[o + 3] = (uint8_t)data;
-			memcpy(&w, b, 8);
-			return (uint32_t)Ptrace(5, pid, (void *)at, w);
+			memcpy(w, b, sizeof(b));
+			long r = 0;
+			for (int i = 0; i <= two && r >= 0; i++)
+				r = Ptrace(5, pid, (void *)(at + i * W), w[i]);
+			return (uint32_t)r;
 		}
 		return (uint32_t)Ptrace(req, pid, NULL, (long)data);	/* TRACE_ME, CONTINUE, KILL, STEP, ATTACH, DETACH */
 	}
@@ -490,7 +492,7 @@ uint32_t mint68(uint32_t sp, int *done)
 		return (uint32_t)r;
 	}
 	case 0x14C: {			/* Fseek64(high, low, fh, whence, newpos) */
-		long pos = 0;
+		long long pos = 0;
 		r = Fseek64((int32_t)rl(sp + 2), rl(sp + 6), (int16_t)rw(sp + 10), (int16_t)rw(sp + 12), &pos);
 		if (!r && rl(sp + 14))
 			put64(rl(sp + 14), (uint64_t)pos);

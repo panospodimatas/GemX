@@ -31,9 +31,17 @@ static const char *st_way(const short *m, int k)
     return (const char *)(uintptr_t)((uint32_t)(uint16_t)m[k] << 16 | (uint16_t)m[k + 1]);
 }
 
+#if UINTPTR_MAX > 0xffffffffu /* lib/tos/tos.h's TOS_GLOBAL and its size */
+#define GLOBAL_LO 0x70000000UL
+#define GLOBAL_HI 0x80000000UL
+#else    /* (32-bit ARM, X18) */
+#define GLOBAL_LO 0x40000000UL
+#define GLOBAL_HI 0x48000000UL
+#endif
+
 static int global(const char *p)
 {
-    return (uintptr_t)p >= 0x70000000UL && (uintptr_t)p < 0x80000000UL;
+    return (uintptr_t)p >= GLOBAL_LO && (uintptr_t)p < GLOBAL_HI;
 }
 
 int main(void)

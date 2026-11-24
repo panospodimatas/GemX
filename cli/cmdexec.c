@@ -19,7 +19,7 @@ static UWORD old_stdout;
  */
 PRIVATE WORD add_to_path(char *path,const char *name);
 PRIVATE WORD build_cmdline(char *cmdline,WORD argc,char **argv);
-#ifdef __LP64__
+#ifdef __GEMX__
 PRIVATE char *argv_env(const char *path,WORD argc,char **argv);
 #endif
 PRIVATE WORD check_user_path(char *path,const char *name);
@@ -39,7 +39,7 @@ LONG rc;
     if (has_wildcard(argv[0]))
         return EPTHNF;
 
-#ifdef __LP64__
+#ifdef __GEMX__
     /*
      * Arguments that don't fit the command line, or have blanks in
      * them, go in the environment too, as ARGV= (Atari's convention: the
@@ -57,7 +57,7 @@ LONG rc;
     else if (check_user_path(path,argv[0]) < 0)
         return EFILNF;
 
-#ifdef __LP64__
+#ifdef __GEMX__
     if ((UBYTE)cmdline[0] == 127) {
         env = argv_env(path,argc,argv);
         if (!env)
@@ -84,7 +84,7 @@ LONG rc;
     return rc;
 }
 
-#ifdef __LP64__
+#ifdef __GEMX__
 /*
  *  OpenCon's environment, then ARGV= and the arguments, each a string:
  *  argv[0] the program's path
@@ -167,7 +167,7 @@ WORD i, len, blank = 0;
     }
     *p = '\0';
 
-#ifdef __LP64__
+#ifdef __GEMX__
     if (blank || len > MAXCMDLINE) {
         cmdline[MAXCMDLINE+1] = '\0';   /* as much as fits, for the tail's readers */
         return -1;

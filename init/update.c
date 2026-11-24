@@ -1007,6 +1007,8 @@ static int gem_up(void)
 #define FALLBACK_EFI	"EFI/BOOT/BOOTX64.EFI"
 #elif defined(__aarch64__)
 #define FALLBACK_EFI	"EFI/BOOT/BOOTAA64.EFI"
+#elif defined(__arm__)
+#define FALLBACK_EFI	"EFI/BOOT/BOOTARM.EFI"	/* (QEMU's virt with edk2; the Pi 1 to 3 start from config.txt, X18c) */
 #else
 #error "update: UEFI's fallback name for this architecture"
 #endif

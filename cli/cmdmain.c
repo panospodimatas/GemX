@@ -59,7 +59,7 @@ PRIVATE void strip_quotes(int argc,char **argv);
 PRIVATE void getenv(char **ppath, const char *psrch);
 
 int cmdmain(void);      /* called only from cmdasm.S */
-#ifdef __LP64__
+#ifdef __GEMX__
 extern char *ot_command;   /* the bare-metal edition (C9): -c's one command (cmda64.c) */
 PRIVATE LONG last_rc;       /* its code: a program's, or an error's */
 #endif
@@ -84,7 +84,7 @@ WORD argc, rc;
     current_res = original_res;
     original_color3 = Setcolor(3,-1);
 
-#ifdef __LP64__
+#ifdef __GEMX__
     nflops_copy = 0;                        /* no floppies, no Supexec */
     (void)get_nflops;
 #else
@@ -97,7 +97,7 @@ WORD argc, rc;
     if (current_res == ST_LOW)
         change_res(ST_MEDIUM);
 
-#ifdef __LP64__
+#ifdef __GEMX__
     if (!ot_command)
 #endif
     {
@@ -105,8 +105,6 @@ WORD argc, rc;
     enable_cursor();
 #if defined(__GEMX__)
     message("Welcome to EmuCon, GemX's console, version "); messagenl(version);
-#elif defined(__LP64__)
-    message("Welcome to the GemX console, version "); messagenl(version);
 #else
     message(_("Welcome to OpenCon version ")); messagenl(version);
 #endif
@@ -115,7 +113,7 @@ WORD argc, rc;
     }
 
     linewrap = 0;
-#ifdef __LP64__
+#ifdef __GEMX__
     dta = cli_dta();            /* OpenCon's own (cmdfind.c) */
 #else
     dta = (DTA *)Fgetdta();
@@ -141,7 +139,7 @@ WORD argc, rc;
         }
     }
 
-#ifdef __LP64__
+#ifdef __GEMX__
     if (ot_command) {      /* the bare-metal edition (C9): OPENCON.PRG -c command: it, and the end */
         init_screen();
         argc = parse_line(ot_command,arglist,redir_name);
@@ -206,13 +204,13 @@ LONG rc;
             return 1;
     }
     else {
-#ifdef __LP64__
+#ifdef __GEMX__
         strip_quotes(argc,argv);    /* a "quoted name" a word, in ARGV */
 #endif
         rc = exec_program(argc,argv,redir);
     }
 
-#ifdef __LP64__
+#ifdef __GEMX__
     last_rc = rc;
 #endif
 #ifdef __GEMX__

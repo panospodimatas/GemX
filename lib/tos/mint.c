@@ -18,6 +18,8 @@
 #define _GNU_SOURCE
 #include <errno.h>
 #include <fcntl.h>
+#include <limits.h>
+#include <stdint.h>
 #include <poll.h>
 #include <signal.h>
 #include <stdio.h>
@@ -485,6 +487,11 @@ static long maccess(unsigned long addr, unsigned long n, int write)
 	char line[512], perm[8];
 	unsigned long lo, hi, at = addr, end = addr + n;
 
+	if (n > ULONG_MAX - addr) {		/* (a range past the top wraps: never the program's) */
+		if (f)
+			fclose(f);
+		return EIMBA;
+	}
 	if (!f)
 		return tos_err(errno);
 	while (at < end && fgets(line, sizeof(line), f))
@@ -507,6 +514,7 @@ static long psysctl(long uname_, unsigned nl, long uold, long uoldlen, long unew
 	unsigned long len, cap;
 	long v = 0;
 	int is_str = 1, is64 = 0;
+	uint64_t v64 = 0;			/* hw.physmem, hw.usermem: 64-bit on every machine */
 	struct utsname u;
 	struct sysinfo si;
 
@@ -532,8 +540,8 @@ static long psysctl(long uname_, unsigned nl, long uold, long uoldlen, long unew
 		case 2: snprintf(s, sizeof(s), "%s", u.machine); break;
 		case 3: is_str = 0; v = sysconf(_SC_NPROCESSORS_ONLN); break;
 		case 4: is_str = 0; v = 1234; break;
-		case 5: is_str = 0; is64 = 1; v = (long)(si.totalram * si.mem_unit); break;
-		case 6: is_str = 0; is64 = 1; v = (long)((si.totalram - si.sharedram) * si.mem_unit); break;
+		case 5: is_str = 0; is64 = 1; v64 = (uint64_t)si.totalram * si.mem_unit; break;
+		case 6: is_str = 0; is64 = 1; v64 = ((uint64_t)si.totalram - si.sharedram) * si.mem_unit; break;
 		case 7: is_str = 0; v = sysconf(_SC_PAGESIZE); break;
 		default: return EFILNF;
 		}
@@ -546,7 +554,7 @@ static long psysctl(long uname_, unsigned nl, long uold, long uoldlen, long unew
 		if (cap < len)
 			return ERANGE_TOS;
 		int i32 = (int)v;
-		if (tos_copyout(uold, is_str ? (const void *)s : is64 ? (const void *)&v : (const void *)&i32, len))
+		if (tos_copyout(uold, is_str ? (const void *)s : is64 ? (const void *)&v64 : (const void *)&i32, len))
 			return EIMBA;
 	}
 	return tos_copyout(uoldlen, &len, sizeof(len)) ? EIMBA : 0;
@@ -696,7 +704,7 @@ long tos_mint(const long *a)
 			return tos_err(errno);
 		return fstat64_fill(&sb, a[2]);
 	case 0x14c: {			/* Fseek64(high, low, h, whence, newpos) */
-		off_t off = (off_t)((unsigned long)a[1] << 32 | (unsigned long)(unsigned int)a[2]);
+		off_t off = (off_t)((uint64_t)(uint32_t)a[1] << 32 | (uint32_t)a[2]);
 		off_t at = lseek((int)(short)a[3], off, (short)a[4]);
 		if (at < 0)
 			return tos_err(errno);

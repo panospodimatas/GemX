@@ -12,6 +12,8 @@
  */
 #define _GNU_SOURCE
 #include <errno.h>
+#include <limits.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/mman.h>
@@ -47,9 +49,13 @@ static long tos_malloc(long n)
 
 		if (sysinfo(&si))
 			return 0;
-		return (long)((si.freeram + si.bufferram) * si.mem_unit);
+		/* in 64 bits, then no more than a long holds (and, on 32-bit ARM, a quarter of the 2 GB a
+		 * program has: Malloc(Malloc(-1)) must succeed) */
+		uint64_t f = ((uint64_t)si.freeram + si.bufferram) * si.mem_unit;
+		uint64_t cap = sizeof(long) < 8 ? 512u << 20 : (uint64_t)LONG_MAX;
+		return (long)(f < cap ? f : cap);
 	}
-	if (n <= 0 || (unsigned long)n > (1UL << 46))
+	if (n <= 0 || (uint64_t)n > ((uint64_t)1 << (sizeof(long) < 8 ? 30 : 46)))
 		return 0;			/* TOS's answer for no block: NULL */
 	len = page_round((size_t)n);
 	addr = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);

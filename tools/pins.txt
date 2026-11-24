@@ -547,3 +547,12 @@ pkg/hwdata https://github.com/vcrhonek/hwdata/archive/refs/tags/v0.408.tar.gz sh
 pkg/bubblewrap https://github.com/containers/bubblewrap/releases/download/v0.13.1/bubblewrap-0.13.1.tar.xz sha256:0e85c8702248b8dd64144f594147553650cdd0e4c951690345faace79c217c4d
 pkg/libcap https://cdn.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.78.tar.xz sha256:0d621e562fd932ccf67b9660fb018e468a683d7b827541df27813228c996bb11
 pkg/libseccomp https://github.com/seccomp/libseccomp/releases/download/v2.6.1/libseccomp-2.6.1.tar.gz sha512:468404874ee013177f048611a4fefef87f4ee01b83d991f8bf9026c8fdb8506badd613e0355ad8222c5a7f51162b6829de6d72fc53222a56e0e123d5e85f73c4
+#
+# X18 (D36): the Raspberry Pi firmware 1.20260915 that starts the Pi 1 to 3 (closed, redistributable:
+# LICENCE.broadcom), the boot files only; sums recorded by us
+rpifw https://raw.githubusercontent.com/raspberrypi/firmware/1.20260915/boot/bootcode.bin sha512:f21023c417860ed94b844185419213738665fafacce5820e417dc24d04e6a17b9ad121103e3ab544b5f26c2507fc2725f3771eef6b1dfd6d05bf958d7d09c4db
+rpifw https://raw.githubusercontent.com/raspberrypi/firmware/1.20260915/boot/start.elf sha512:bf1bf0d51a8f804b85cda90407286f3682f15416f65ba18bcec86f02dd7e55b15bf69fa79e96e50acba1ee3fd4acd58fd1af8b2b67c6a9e4865311631706b3d7
+rpifw https://raw.githubusercontent.com/raspberrypi/firmware/1.20260915/boot/fixup.dat sha512:89a7cc9c416a78115f03159fb40eba54b162e7c22f3bce6d7af411ace6b47e34bf2ff0db885caab1a84a2b91c32fdf331991058a7a1a61fa372c4aaf2232b88e
+rpifw https://raw.githubusercontent.com/raspberrypi/firmware/1.20260915/boot/start_cd.elf sha512:a9d18c87c2afbdd1f56327e518c651bade2abf7f1a951ca264755fbb274c47066868a4385b22797fc8e38affe38aedb9e6a4a9bc9d3cf582ac22e963b3044b92
+rpifw https://raw.githubusercontent.com/raspberrypi/firmware/1.20260915/boot/fixup_cd.dat sha512:3d54e23d2c7a0a5ed01fe8ad5a00298d84a94c2bf76e73667380c7f7aac6c0a082cff59d2821f0a505e7a4bcbd0a97b30b61bdec6011b8cb481cdf0a2766dfda
+rpifw https://raw.githubusercontent.com/raspberrypi/firmware/1.20260915/boot/LICENCE.broadcom sha512:d67d2c390cb99497f293ab466e5368e0df7704a0007323e8dd7d18eb5a07bb4be771bb112db9453798009a7175654c5ad75f9774e1f0be7c0c5aaf27ccf15b22

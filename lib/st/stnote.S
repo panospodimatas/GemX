@@ -11,7 +11,7 @@
 #define	ST_FLAGS	1
 #endif
 
-	.section .note.gemx.st, "a", @note
+	.section .note.gemx.st, "a", %note	/* (%: ARM's assembler reads @ as a comment) */
 	.p2align 2
 	.long	5			/* the name's size, with its NUL */
 	.long	4			/* the description's: the flags */
@@ -20,4 +20,4 @@
 	.p2align 2
 	.long	ST_FLAGS
 
-	.section .note.GNU-stack, "", @progbits
+	.section .note.GNU-stack, "", %progbits

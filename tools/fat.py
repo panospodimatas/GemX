@@ -4,7 +4,8 @@
 #
 #   py -I tools\fat.py IMAGE SIZE_MB LABEL DEST=SOURCE...     e.g. EFI/BOOT/BOOTX64.EFI=bzImage
 #
-# Short (8.3, upper-case) names only: the ESP holds EFI\BOOT\BOOTX64.EFI and EFI\GEMX\*.EFI.
+# 8.3 names are written as short entries alone, upper-case (the ESP's EFI\BOOT\BOOTX64.EFI ...); a longer
+# name gets VFAT's long entries before a ~N short one (X18: the Pi's LICENCE.broadcom and device trees).
 # 512-byte sectors, 4 sectors (2 KiB) per cluster, two FATs, 512 root entries.  The result is
 # what mkfs.vfat -F 16 makes; OVMF, the Mac mini's firmware and Linux read it.
 import os, struct, sys, time
@@ -15,11 +16,61 @@ CLUSTER = SECTOR * SPC
 ROOT_ENTRIES = 512
 
 
-def _short(name):
+BAD = ' "*+,/:;<=>?[\\]|.'
+
+
+def _is_short(name):
     base, _, ext = name.upper().partition('.')
-    if not (1 <= len(base) <= 8 and len(ext) <= 3) or any(c in base + ext for c in ' "*+,/:;<=>?[\\]|.'):
+    return 1 <= len(base) <= 8 and len(ext) <= 3 and not any(c in base + ext for c in BAD) and name.isascii()
+
+
+def _short(name):
+    if not _is_short(name):
         sys.exit('fat: %r is not an 8.3 name' % name)
+    base, _, ext = name.upper().partition('.')
     return base.ljust(8).encode('ascii') + ext.ljust(3).encode('ascii')
+
+
+def _alias(name, taken):
+    """a long name's ~N short name, unique among taken (Windows' way: six characters of the base, ~N, three of
+    the last extension)"""
+    base, dot, ext = name.upper().rpartition('.') if '.' in name else (name.upper(), '', '')
+    clean = lambda s: ''.join(c if c.isascii() and c not in BAD else '_' for c in s if c not in ' .')
+    base, ext = clean(base), clean(ext)[:3]
+    for n in range(1, 1000000):
+        tail = '~%d' % n
+        s = (base[:8 - len(tail)] + tail).ljust(8).encode('ascii') + ext.ljust(3).encode('ascii')
+        if s not in taken:
+            taken.add(s)
+            return s
+
+
+def _long(name, short11):
+    """VFAT's long entries for name, last first, each with the short name's checksum"""
+    s = 0
+    for b in short11:
+        s = (((s & 1) << 7) + (s >> 1) + b) & 0xFF
+    u = name.encode('utf-16-le')
+    chars = [u[i:i + 2] for i in range(0, len(u), 2)]
+    n = (len(chars) + 12) // 13
+    chars += [b'\0\0'] if len(chars) % 13 else []
+    chars += [b'\xff\xff'] * (n * 13 - len(chars))
+    out = b''
+    for i in range(n, 0, -1):
+        c = chars[(i - 1) * 13:i * 13]
+        out += (bytes([i | (0x40 if i == n else 0)]) + b''.join(c[0:5]) + bytes([0x0F, 0, s]) +
+                b''.join(c[5:11]) + b'\0\0' + b''.join(c[11:13]))
+    return out
+
+
+def _named(name, attr, cluster, size, taken):
+    """the directory entries for one name: a short entry, after long ones when the name is not 8.3"""
+    if _is_short(name):
+        s = _short(name)
+        taken.add(s)
+        return _entry(s, attr, cluster, size)
+    s = _alias(name, taken)
+    return _long(name, s) + _entry(s, attr, cluster, size)
 
 
 def _stamp():
@@ -112,15 +163,19 @@ def make(image, size_mb, label, files):
             return out
 
         root = _entry(label.upper()[:11].ljust(11).encode('ascii'), 0x08, 0, 0)
+        taken = {_short(n) for n, _, _, _ in children('') if _is_short(n)}
         for name, attr, c, size in children(''):
-            root += _entry(_short(name), attr, c, size)
+            root += _named(name, attr, c, size, taken)
+        if len(root) > ROOT_ENTRIES * 32:
+            sys.exit('fat: too many entries in the root')
         f.seek((reserved + 2 * fat_secs) * SECTOR)
         f.write(root)
         for d, c in dir_cluster.items():
             parent = d.rsplit('/', 1)[0] if '/' in d else ''
             data = _entry(b'.          ', 0x10, c, 0) + _entry(b'..         ', 0x10, dir_cluster.get(parent, 0), 0)
+            taken = {_short(n) for n, _, _, _ in children(d) if _is_short(n)}
             for name, attr, cc, size in children(d):
-                data += _entry(_short(name), attr, cc, size)
+                data += _named(name, attr, cc, size, taken)
             if len(data) > CLUSTER:
                 sys.exit('fat: too many entries in ' + d)
             f.seek(offset(c))

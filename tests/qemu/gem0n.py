@@ -132,8 +132,10 @@ def main(argv):
         check('the Greek layout in force', 'SETINPUT: keyboard GR' in o, o)
         time.sleep(1)
         greek_half()
+        time.sleep(3)                       # (Geany relabels its menus for the new layout: slow under TCG, X18)
         for k in ('a', 'b', 'c'):
             m.keys(k)
+        time.sleep(2)
         greek_half()
         o = setinput('kbd', 'SA')
         check('the Arabic layout in force', 'SETINPUT: keyboard SA' in o, o)

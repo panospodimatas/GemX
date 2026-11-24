@@ -315,7 +315,7 @@ char c1, c2;
     return 1;
 }
 
-#ifndef __LP64__
+#ifndef __GEMX__
 PRIVATE LONG getjar(void)
 {
     return *(LONG *)0x5a0;
@@ -327,7 +327,7 @@ PRIVATE LONG getjar(void)
  */
 WORD getcookie(LONG cookie,LONG *pvalue)
 {
-#ifdef __LP64__
+#ifdef __GEMX__
     /* a program does not reach the system's variables */
     (void)cookie;
     (void)pvalue;

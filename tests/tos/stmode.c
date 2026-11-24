@@ -16,6 +16,7 @@
  */
 #include <sys/mman.h>
 #include <limits.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -25,8 +26,13 @@
 
 typedef int LONG;			/* an ST source's LONG: 32 bits */
 
+#if UINTPTR_MAX > 0xffffffffu	/* lib/tos/tos.h's TOS_GLOBAL and its size */
 #define	GLOBAL_LO	0x70000000UL
 #define	GLOBAL_HI	0x80000000UL
+#else				/* (32-bit ARM, X18) */
+#define	GLOBAL_LO	0x40000000UL
+#define	GLOBAL_HI	0x48000000UL
+#endif
 
 extern char **environ;
 static int failed, passed;

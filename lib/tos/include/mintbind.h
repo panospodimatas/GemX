@@ -231,7 +231,7 @@ typedef struct xattr
 #define Fwritev(f, v, n)        gemdos(0x15B, (short)(f), (const void *)(v), (long)(n), 0)
 #define Fstat64(fl, n, s)       gemdos(0x14B, (short)(fl), (const char *)(n), (struct mint_stat *)(s), 0)
 #define Ffstat64(f, s)          gemdos(0x15D, (short)(f), (struct mint_stat *)(s), 0, 0)
-#define Fseek64(h, l, f, w, p)  gemdos6(0x14C, (long)(h), (long)(l), (short)(f), (short)(w), (long *)(p))
+#define Fseek64(h, l, f, w, p)  gemdos6(0x14C, (long)(h), (long)(l), (short)(f), (short)(w), (long long *)(p))
 #define Fchdir(f)               gemdos(0x181, (long)(f), 0, 0, 0)
 #define Ffdopendir(f)           gemdos(0x182, (long)(f), 0, 0, 0)
 #define Fdirfd(d)               gemdos(0x183, (long)(d), 0, 0, 0)
@@ -302,7 +302,7 @@ struct ot_sigframe
                                      * the header, ymm0-15's upper halves; fxsave's alone without AVX */
     struct { int signo, code, pid, pad; unsigned long addr; } info;     /* rsi */
 };
-#else
+#elif defined(__aarch64__)
 struct ot_sigframe
 {
     unsigned long   magic, mask;
@@ -311,6 +311,15 @@ struct ot_sigframe
     __uint128_t     q[32];
     unsigned long   fpsr, fpcr;
     struct { int signo, code, pid, pad; unsigned long addr; } info;     /* x1 */
+};
+#elif defined(__arm__)
+struct ot_sigframe                                      /* (32-bit ARM, X18; the magic's low word) */
+{
+    unsigned long   magic, mask;
+    unsigned long   r[16], cpsr, fault;                 /* r0-r15; the faulting address (FAR) */
+    unsigned long long d[32];                           /* VFP's d0-d31 */
+    unsigned long   fpscr;
+    struct { int signo, code, pid, pad; unsigned long addr; } info;     /* r1 */
 };
 #endif
 

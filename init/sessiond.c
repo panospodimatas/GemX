@@ -33,6 +33,7 @@
 #include <shadow.h>
 #include <signal.h>
 #include <stdarg.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -53,7 +54,11 @@
 #define RUNDIR		"/run/gem"
 #define LOGIN_USER	"_gem"
 #define GLOBAL_FD	9		/* the session's global memory in GEM.PRG and all it starts */
+#if UINTPTR_MAX > 0xffffffffu
 #define GLOBAL_SIZE	(256UL << 20)	/* lib/tos's TOS_GLOBAL_SIZE: the region, made sparse */
+#else
+#define GLOBAL_SIZE	(128UL << 20)	/* (32-bit ARM's, X18) */
+#endif
 
 static void say(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
 

@@ -1,0 +1,20 @@
+GemX (X18): a card with no configuration of its own (virtio-snd, the Raspberry Pi's bcm2835 sound)
+gets dmix as its default device, not plughw: every program's streams mixed, no sound server, as on
+HD Audio (cards/HDA-Intel.conf).  libtos's <sound.h> and SDL open "default".
+--- a/src/conf/pcm/default.conf
++++ b/src/conf/pcm/default.conf
+@@ -34,11 +34,11 @@
+ 			]
+ 		}
+ 		default {
+-			# use plughw as default
++			# GemX: dmix (through plug) as default
+ 			type plug
+ 			slave.pcm {
+-				type hw
+-				card $CARD
++				@func concat
++				strings [ "dmix:CARD=" $CARD ]
+ 			}
+ 			hint.device 0
+ 		}

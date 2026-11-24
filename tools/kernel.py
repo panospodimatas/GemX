@@ -351,19 +351,22 @@ def configure(machine, cmdline, extra=()):
         m = re.match(r'(CONFIG_\w+)=(.*)', line)
         if m:
             cfg[m.group(1)] = m.group(2)
-    bad = []
+    # what the fragments want, a later fragment's value winning as in the merge (arch-arm.config turns
+    # off what 32-bit ARM hasn't: 64BIT, KASLR, ThinLTO -- X18)
+    want = {}
     for fr in frags:
         for line in open(fr, encoding='utf-8'):
             m = re.match(r'(CONFIG_\w+)=(.*)', line.strip())
-            if not m:
-                continue
-            sym, val = m.groups()
-            got = cfg.get(sym)
-            if val == 'n':
-                if got in ('y', 'm'):
-                    bad.append('%s should be off but is %s' % (sym, got))
-            elif got != val:
-                bad.append('%s=%s wanted, got %s' % (sym, val, got or '(not set)'))
+            if m:
+                want[m.group(1)] = m.group(2)
+    bad = []
+    for sym, val in want.items():
+        got = cfg.get(sym)
+        if val == 'n':
+            if got in ('y', 'm'):
+                bad.append('%s should be off but is %s' % (sym, got))
+        elif got != val:
+            bad.append('%s=%s wanted, got %s' % (sym, val, got or '(not set)'))
     for b in bad:
         print('kernel: ' + b)
     if bad:
@@ -484,12 +487,17 @@ def build(machine, cmdline, ipe_policy=None, with_modules=True):
     fw = lambda p: p.replace('\\', '/')
     jobs = str(os.cpu_count() or 4)
     image = arch.A['image_name']            # bzImage, arm64's Image (both UEFI programs: the EFI stub)
-    targets = [image] + (['modules'] if nm and with_modules else [])
+    dtbs = arch.A.get('dtbs', [])           # the boards' device trees (the 32-bit Pis' firmware loads one, X18)
+    targets = [image] + dtbs + (['modules'] if nm and with_modules else [])
     start = time.time()
     if make(src, ['-s', 'O=' + fw(obj), '-j' + jobs] + targets):
         die('the build failed')
     took = time.time() - start
     shutil.copyfile(os.path.join(obj, *arch.A['image'].split('/')), os.path.join(out, image))
+    for d in dtbs:
+        os.makedirs(os.path.join(out, 'dtbs'), exist_ok=True)
+        shutil.copyfile(os.path.join(obj, 'arch', arch.A['ksrc'], 'boot', 'dts', *d.split('/')),
+                        os.path.join(out, 'dtbs', os.path.basename(d)))
     if nm and with_modules:
         modules_install(src, obj, out)
     print('kernel: built in %d s: %s (%d bytes)' % (took, os.path.join(out, image),
@@ -499,9 +507,14 @@ def build(machine, cmdline, ipe_policy=None, with_modules=True):
 def modinfo(ko):
     """A module's .modinfo section: (key, value) pairs, in order."""
     data = open(ko, 'rb').read()
-    shoff = struct.unpack_from('<Q', data, 0x28)[0]
-    shentsize, shnum, shstrndx = struct.unpack_from('<HHH', data, 0x3a)
-    secs = [struct.unpack_from('<IIQQQQIIQQ', data, shoff + i * shentsize) for i in range(shnum)]
+    if data[4] == 1:                        # a 32-bit ELF (32-bit ARM's, X18): the same fields, 4-byte ones
+        shoff = struct.unpack_from('<I', data, 0x20)[0]
+        shentsize, shnum, shstrndx = struct.unpack_from('<HHH', data, 0x2e)
+        secs = [struct.unpack_from('<IIIIIIIIII', data, shoff + i * shentsize) for i in range(shnum)]
+    else:
+        shoff = struct.unpack_from('<Q', data, 0x28)[0]
+        shentsize, shnum, shstrndx = struct.unpack_from('<HHH', data, 0x3a)
+        secs = [struct.unpack_from('<IIQQQQIIQQ', data, shoff + i * shentsize) for i in range(shnum)]
     strtab = secs[shstrndx]
     name = lambda s: data[strtab[4] + s[0]:data.index(b'\0', strtab[4] + s[0])].decode()
     for s in secs:

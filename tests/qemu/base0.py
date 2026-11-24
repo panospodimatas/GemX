@@ -20,7 +20,13 @@ QEMU = os.path.join(QEMU_DIR, 'qemu-system-%s.exe' % ARCH)
 SLOW = 1 if ARCH == 'x86_64' else 6               # (TCG emulating arm64: the waits that much longer)
 VARS = os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if ARCH == 'x86_64' else 'edk2-arm-vars.fd')  # (the firmware's variables, copied per run)
 OUT = os.path.join('D:\\claudelocal', 'gemx', 'out' if ARCH == 'x86_64' else 'out-' + ARCH, 'base0')
-PORT = 2231 if ARCH == "x86_64" else 2241     # (arm64 beside an x86 gate: its own port)
+PORT = {'x86_64': 2231, 'aarch64': 2241}.get(ARCH, 2251)     # (arm64 and arm beside an x86 gate: their own ports)
+# X18: 32-bit ARM on QEMU's virt (a Cortex-A7, virtio on MMIO) or a Pi (raspi2b: the SD card, USB's network);
+# QEMU runs no Pi firmware, so slot A's kernel (beside the disk) and the board's device tree are given to it
+BOARD = os.environ.get('BASE0_BOARD', 'virt') if ARCH == 'arm' else None
+PI_DTB = {'raspi1ap': 'bcm2835-rpi-a-plus.dtb', 'raspi2b': 'bcm2836-rpi-2-b.dtb'}
+DISK = 'mmcblk0p' if BOARD and BOARD != 'virt' else 'vda'     # (partition N: DISK + N)
+NET_MODULE = 'cdc_ether' if BOARD and BOARD != 'virt' else 'virtio_net'   # (QEMU's usb-net on a Pi)
 SSH = shutil.which('ssh') or r'C:\Program Files\Git\usr\bin\ssh.exe'
 
 checks = []
@@ -45,7 +51,23 @@ class Machine:
             machine = ['-M', 'q35', '-accel', 'whpx,kernel-irqchip=off', '-accel', 'tcg', '-cpu', 'host']
         else:
             machine = ['-M', 'virt', '-accel', 'tcg,thread=multi', '-cpu', 'max,pauth-impdef=on']
-        args = [QEMU, '-name', 'gemx-base0'] + machine + ['-smp', '4', '-m', '1G',
+        net = '-netdev', 'user,id=n0,hostfwd=tcp:127.0.0.1:%d-:22' % PORT + ''.join(',hostfwd=tcp:127.0.0.1:%d-:%d' % f for f in fwd)
+        if ARCH == 'arm':
+            kdir = os.path.dirname(os.path.abspath(disk))
+            args = [QEMU, '-name', 'gemx-base0', '-kernel', f(os.path.join(kdir, 'KERNELA.IMG'))]
+            if BOARD == 'virt':
+                # (virtio-gpu and virtio-input are virtio 1.0 devices: QEMU's MMIO transport legacy by default;
+                # highmem off: PCI's configuration space below 4 GB, where a 32-bit kernel reaches it -- snd0's HD Audio)
+                args += ['-M', 'virt,highmem=off', '-accel', 'tcg,thread=multi', '-cpu', 'cortex-a7', '-smp', '4', '-m', '1G',
+                         '-global', 'virtio-mmio.force-legacy=false',
+                         '-drive', 'file=%s,format=raw,if=none,id=d0' % f(disk), '-device', 'virtio-blk-device,drive=d0',
+                         *net, '-device', 'virtio-net-device,netdev=n0', '-device', 'virtio-rng-device']
+            else:
+                args += ['-M', BOARD, '-accel', 'tcg,thread=multi', '-dtb', f(os.path.join(os.path.dirname(OUT), 'kernel', 'rpi', 'dtbs', PI_DTB[BOARD])),
+                         '-drive', 'file=%s,format=raw,if=sd' % f(disk), *net, '-device', 'usb-net,netdev=n0']
+            args += ['-chardev', 'file,id=s0,path=%s' % f(self.log), '-serial', 'chardev:s0', '-display', 'none', '-no-reboot']
+        else:
+            args = [QEMU, '-name', 'gemx-base0'] + machine + ['-smp', '4', '-m', '1G',
                 '-drive', 'if=pflash,format=raw,readonly=on,file=%s' % f(os.path.join(QEMU_DIR, 'share', 'edk2-%s-code.fd' % ARCH)),
                 '-drive', 'if=pflash,format=raw,file=%s' % f(os.path.join(OUT, 'efivars.fd')),
                 '-drive', 'file=%s,format=raw,if=virtio' % f(disk),
@@ -58,8 +80,13 @@ class Machine:
             with socket.socket() as s:
                 s.bind(('127.0.0.1', 0))
                 self.qmp_port = s.getsockname()[1]
-            args += (['-vga', 'none'] if ARCH == 'x86_64' else []) + ['-device', gpu + ',xres=1024,yres=768', '-device', 'virtio-keyboard-pci',
-                     '-device', 'virtio-mouse-pci', '-device', 'virtio-tablet-pci', '-qmp', 'tcp:127.0.0.1:%d,server=on,wait=off' % self.qmp_port]
+            if ARCH == 'arm':
+                args += ['-device', 'virtio-gpu-device,xres=1024,yres=768', '-device', 'virtio-keyboard-device',
+                         '-device', 'virtio-mouse-device', '-device', 'virtio-tablet-device']
+            else:
+                args += (['-vga', 'none'] if ARCH == 'x86_64' else []) + ['-device', gpu + ',xres=1024,yres=768', '-device', 'virtio-keyboard-pci',
+                         '-device', 'virtio-mouse-pci', '-device', 'virtio-tablet-pci']
+            args += ['-qmp', 'tcp:127.0.0.1:%d,server=on,wait=off' % self.qmp_port]
         else:
             args += ['-vga', vga] if ARCH == 'x86_64' else []     # upd0: 'none', a machine with no display (virt: none)
         if wav:                                 # X5j: HD Audio, its output written to a WAV file
@@ -184,7 +211,7 @@ def ssh(cmd, user='gate', extra=(), timeout=60):
     out\\base0\\known_hosts (made at the first connection)."""
     args = [SSH, '-p', str(PORT), '-i', os.path.join(OUT, 'gate_key'), '-o', 'IdentitiesOnly=yes',
             '-o', 'UserKnownHostsFile=' + os.path.join(OUT, 'known_hosts').replace(os.sep, '/'),
-            '-o', 'StrictHostKeyChecking=accept-new', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10',
+            '-o', 'StrictHostKeyChecking=accept-new', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=%d' % (10 * SLOW),
             '-o', 'LogLevel=ERROR'] + list(extra) + ['%s@127.0.0.1' % user, cmd]
     try:
         r = subprocess.run(args, capture_output=True, text=True, timeout=timeout * SLOW)
@@ -205,13 +232,13 @@ def ssh_ready(secs=60):
 def console_checks(t):
     said = lambda pat: re.search(pat, t, re.M)
     check('process 1 is INIT, started', bool(said(r'^GemX INIT: start$')))
-    check('modules loaded by their aliases', bool(said(r'^GemX INIT: module virtio_net$')) and
+    check('modules loaded by their aliases', bool(said(r'^GemX INIT: module %s$' % NET_MODULE)) and
           bool(said(r'^GemX INIT: modules: \d+ loaded')), (said(r'^GemX INIT: modules: .*$') or [''])[0])
     check('modules signed (no taint)', not said(r'module verification failed|tainting kernel'))
-    check('Data checked and on /var', bool(said(r'^GemX INIT: Data: e2fsck -p /dev/vda5: [01]$')) and
-          bool(said(r'^GemX INIT: Data: /dev/vda5 on /var$')))
+    check('Data checked and on /var', bool(said(r'^GemX INIT: Data: e2fsck -p /dev/%s5: [01]$' % DISK)) and
+          bool(said(r'^GemX INIT: Data: /dev/%s5 on /var$' % DISK)))
     check('overlays, /home, /tmp, /Media', bool(said(r'^GemX INIT: overlays /Applications, /System/Settings')))
-    m = said(r'^GemX INIT: swap: (/dev/dm-\d+) through dm-crypt on /dev/vda4, (\d+) MB$')
+    m = said(r'^GemX INIT: swap: (/dev/dm-\d+) through dm-crypt on /dev/%s4, (\d+) MB$' % DISK)
     check('swap through dm-crypt', bool(m), m.group(0)[12:] if m else '')
     check('dhcpcd; SSH on (network.inf on Data); GEM off (GEM.OFF)', bool(said(r'^GemX INIT: dhcpcd; SSH on; GEM off \(GEM\.OFF\)$')))
     check('INIT ready, no step failed', bool(said(r'^GemX INIT: ready$')),
@@ -247,7 +274,7 @@ def boot1(disk):
               'F' in lines[1].split()[0] and 'F' not in lines[2].split()[0], o)
         r, o = ssh('cat /proc/swaps | tail -1; d=$(basename $(tail -1 /proc/swaps | cut -d" " -f1)); '
                    'cat /sys/block/$d/dm/name; ls /sys/block/$d/slaves')
-        check('swap on the dm-crypt device', len(o.split('\n')) == 3 and o.split('\n')[1:] == ['swap', 'vda4'], o)
+        check('swap on the dm-crypt device', len(o.split('\n')) == 3 and o.split('\n')[1:] == ['swap', DISK + '4'], o)
         r, o = ssh('uname -n; grep -c "10.0.2.15" /proc/net/fib_trie; grep nameserver /etc/resolv.conf')
         check('name from network.inf, address by DHCP', o.split('\n')[:2] == ['gemx-base0', '2'] and '10.0.2.3' in o, o)
         r, o = ssh('bash --version | head -1; ssh -V 2>&1; openssl version; dhcpcd --version | head -1; '
@@ -310,7 +337,7 @@ def boot2(disk):
         t = m.text()
         check('boot 2: INIT ready, no step failed', ok and re.search(r'^GemX INIT: ready$', t, re.M) is not None,
               '%.1f s' % (time.time() - m.t0))
-        check('Data clean (e2fsck -p: 0)', re.search(r'^GemX INIT: Data: e2fsck -p /dev/vda5: 0$', t, re.M) is not None)
+        check('Data clean (e2fsck -p: 0)', re.search(r'^GemX INIT: Data: e2fsck -p /dev/%s5: 0$' % DISK, t, re.M) is not None)
         check('the first person not made again', 'first person' not in t)
         up = ssh_ready()
         r, o = ssh('cat ~/hello.txt; id -un') if up else (1, '')

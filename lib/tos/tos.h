@@ -67,9 +67,14 @@ struct tos_dta {
 } __attribute__((packed));
 
 /* ---- the ST address model (D17; X3c): global memory at the same address in every process ---- */
-#define TOS_ST_TOP	0x80000000UL	/* an ST-mode process's top: 2 GB */
+#define TOS_ST_TOP	0x80000000UL	/* an ST-mode process's top: 2 GB (all of 32-bit ARM's, VMSPLIT_2G) */
+#if UINTPTR_MAX > 0xffffffffu
 #define TOS_GLOBAL	0x70000000UL	/* global memory, the session's */
 #define TOS_GLOBAL_SIZE	0x10000000UL	/* 256 MB */
+#else				/* 32-bit ARM (X18): below the PIE program (~0x55000000) and the libraries */
+#define TOS_GLOBAL	0x40000000UL
+#define TOS_GLOBAL_SIZE	0x08000000UL	/* 128 MB: a sixteenth of the 2 GB */
+#endif
 #define TOS_ST_LOW	0x01		/* the ST note's flags: below 2 GB */
 #define TOS_ST_GLOBAL	0x02		/* plain Malloc from global memory */
 

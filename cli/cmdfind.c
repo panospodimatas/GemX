@@ -20,7 +20,7 @@
 #include "cmd.h"
 #include "string.h"
 
-#ifdef __LP64__
+#ifdef __GEMX__
 
 /* FreeMiNT's XATTR, a 68000's layout (mintbind.h's in the SDK) */
 struct xattr {

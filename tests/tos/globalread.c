@@ -16,6 +16,15 @@
 #include <zlib.h>
 
 #include <osbind.h>
+#include <stdint.h>
+
+#if UINTPTR_MAX > 0xffffffffu	/* lib/tos/tos.h's TOS_GLOBAL and its size */
+#define	GLOBAL_LO	0x70000000UL
+#define	GLOBAL_HI	0x80000000UL
+#else				/* (32-bit ARM, X18) */
+#define	GLOBAL_LO	0x40000000UL
+#define	GLOBAL_HI	0x48000000UL
+#endif
 
 int
 main(int argc, char **argv)
@@ -31,13 +40,15 @@ main(int argc, char **argv)
 	if (sqrt(x) < 1.4)
 		return 3;
 	/* native even though an ST-mode program started it: its libraries far above 2 GB */
+#if UINTPTR_MAX > 0xffffffffu	/* (32-bit ARM: every address below 2 GB, ST mode or not) */
 	if ((unsigned long)(void *)sqrt < 0x100000000UL)
 		return 7;
+#endif
 	if (strcmp(g, "ST says hello") != 0)
 		return 4;
 	strcpy(g + 64, "native replies");
 	mine = Mxalloc(4096, 0x28);
-	if (mine == NULL || (unsigned long)mine < 0x70000000UL || (unsigned long)mine >= 0x80000000UL)
+	if (mine == NULL || (unsigned long)mine < GLOBAL_LO || (unsigned long)mine >= GLOBAL_HI)
 		return 5;
 	if (Mfree(mine) != 0)
 		return 6;

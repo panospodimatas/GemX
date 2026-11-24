@@ -117,7 +117,7 @@ static long xbtimer(int t, int ctrl, int data, long vec)
 	ctrl &= 7;
 	if (!ctrl || !vec)
 		return 0;			/* stopped */
-	long ns = (long)prescale[ctrl] * (data & 0xff ? data & 0xff : 256) * 1000000000L / 2457600L;
+	long long ns = (long long)prescale[ctrl] * (data & 0xff ? data & 0xff : 256) * 1000000000LL / 2457600;	/* (32-bit long: overflows) */
 	struct sigevent se = { .sigev_notify = SIGEV_THREAD, .sigev_notify_function = mfp_tick,
 			       .sigev_value.sival_int = t };
 	struct itimerspec it = { { ns / 1000000000L, ns % 1000000000L }, { ns / 1000000000L, ns % 1000000000L } };

@@ -14,7 +14,11 @@
  */
 #include <errno.h>
 #include <fcntl.h>
+#ifndef __USE_TIME_BITS64
+#define __USE_TIME_BITS64
+#endif
 #include <linux/input.h>
+_Static_assert(sizeof(struct input_event) == 2 * sizeof(long) + 8, "input_event as the kernel writes it");
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

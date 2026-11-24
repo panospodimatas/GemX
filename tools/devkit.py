@@ -125,8 +125,8 @@ def llvm():
         hostw.rmtree(out)
     sysroot.cmake_cross(os.path.join(TOP, 'llvm'), CROSS_OBJ, [
         '-DCMAKE_INSTALL_PREFIX=/usr', '-DCMAKE_TRY_COMPILE_TARGET_TYPE=EXECUTABLE',
-        '-DCMAKE_C_FLAGS=-O2 -fstack-protector-strong -fstack-clash-protection ' + rt,
-        '-DCMAKE_CXX_FLAGS=-O2 -fstack-protector-strong -fstack-clash-protection ' + cxx,
+        '-DCMAKE_C_FLAGS=-O2 -fstack-protector-strong %s ' % arch.STACK_CLASH + rt,
+        '-DCMAKE_CXX_FLAGS=-O2 -fstack-protector-strong %s ' % arch.STACK_CLASH + cxx,
         '-DCMAKE_EXE_LINKER_FLAGS=' + ld, '-DCMAKE_SHARED_LINKER_FLAGS=' + ld, '-DCMAKE_MODULE_LINKER_FLAGS=' + ld,
         # (sysroot.cmake_cross drives clang, not clang++: libc++ named at each C++ link's end)
         '-DCMAKE_CXX_STANDARD_LIBRARIES=-lc++',
