@@ -56,8 +56,9 @@ class Machine:
             kdir = os.path.dirname(os.path.abspath(disk))
             args = [QEMU, '-name', 'gemx-base0', '-kernel', f(os.path.join(kdir, 'KERNELA.IMG'))]
             if BOARD == 'virt':
-                # (virtio-gpu and virtio-input are virtio 1.0 devices: QEMU's MMIO transport legacy by default)
-                args += ['-M', 'virt', '-accel', 'tcg,thread=multi', '-cpu', 'cortex-a7', '-smp', '4', '-m', '1G',
+                # (virtio-gpu and virtio-input are virtio 1.0 devices: QEMU's MMIO transport legacy by default;
+                # highmem off: PCI's configuration space below 4 GB, where a 32-bit kernel reaches it -- snd0's HD Audio)
+                args += ['-M', 'virt,highmem=off', '-accel', 'tcg,thread=multi', '-cpu', 'cortex-a7', '-smp', '4', '-m', '1G',
                          '-global', 'virtio-mmio.force-legacy=false',
                          '-drive', 'file=%s,format=raw,if=none,id=d0' % f(disk), '-device', 'virtio-blk-device,drive=d0',
                          *net, '-device', 'virtio-net-device,netdev=n0', '-device', 'virtio-rng-device']

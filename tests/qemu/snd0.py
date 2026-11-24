@@ -120,13 +120,17 @@ def main(argv):
             if p[440] > 100 * noise and p[1000] > 100 * noise:
                 mixed.append(p)
             elif p[600] > 30 * noise:
-                vol.append(p[600])
+                vol.append(max(abs(v) for v in seg))     # its peak
         check('both tones together in the mix, 440 Hz and 1000 Hz far above 700 and 2500 (%d windows of a quarter '
               'second)' % len(mixed), len(mixed) >= 4)
         if len(vol) >= 4:
-            hi, lo = max(vol), min(vol)
-            check('the 600 Hz stream: a quarter volume, about a sixteenth of the power (%.1f times less)'
-                  % (hi / max(lo, 1.0)), 8 < hi / max(lo, 1.0) < 32)
+            # the peaks, the loud windows' median and the quiet ones': a gap in the stream (an emulated
+            # machine's, X18's 32-bit ARM under TCG) leaves a window's peak as it is, not its power
+            cut = (max(vol) * max(min(vol), 1.0)) ** 0.5
+            med = lambda v: sorted(v)[len(v) // 2]
+            hi, lo = med([v for v in vol if v >= cut]), med([v for v in vol if v < cut] or [max(vol)])
+            check('the 600 Hz stream: a quarter volume, its peak a quarter (%.2f times less)'
+                  % (hi / max(lo, 1.0)), 3.5 < hi / max(lo, 1.0) < 4.5)
         else:
             check('the 600 Hz stream heard (%d windows)' % len(vol), False)
     print('snd0: %d of %d checks passed' % (sum(checks), len(checks)))
