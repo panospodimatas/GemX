@@ -277,12 +277,17 @@ def main(argv):
             entered = False
             if cells and at:
                 cx, cy, cw, chh = (int(v) for v in cells[-1])
-                dclick(cx + (at[1] + 2) * cw + cw // 2, cy + at[0] * chh + chh // 2)
-                for _ in range(15):
-                    if re.search(r'^CONSOLE: row \d+: .*(~/Documents|/home/gate/Documents)', mc_text(), re.M):
-                        entered = True
+                # (twice at most: mc takes two clicks 250 ms apart at most as a double click, and an emulated
+                # 32-bit ARM under TCG can be slower than that between them -- the first then selects, X18)
+                for _ in range(2):
+                    dclick(cx + (at[1] + 2) * cw + cw // 2, cy + at[0] * chh + chh // 2)
+                    for _ in range(10):
+                        if re.search(r'^CONSOLE: row \d+: .*(~/Documents|/home/gate/Documents)', mc_text(), re.M):
+                            entered = True
+                            break
+                        time.sleep(1)
+                    if entered:
                         break
-                    time.sleep(1)
             check('mc: a double click on Documents in the left panel entered it', entered, mc_text()[-400:])
             m.keys('f10')
             gone = False
