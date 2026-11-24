@@ -23,6 +23,22 @@
  endif
  
  ifdef CONFIG_BPF
+--- a/scripts/Makefile.build
++++ b/scripts/Makefile.build
+@@ -289,8 +289,11 @@
+ 
+ # To make this rule robust against "Argument list too long" error,
+ # ensure to add $(obj)/ prefix by a shell command.
+-cmd_mod = printf '%s\n' $(call real-search, $*.o, .o, -objs -y -m) | \
+-	$(AWK) '!x[$$0]++ { print("$(obj)/"$$0) }' > $@
++# GemX (the Windows host): the list through make's $(file), not the command line -- Windows caps a
++# command at 32767 characters and amdgpu's objects pass that (error 87); their count stays in the
++# command, so a changed list still makes the .mod again
++cmd_mod = $(file >$@.in,$(subst $(space),$(newline),$(strip $(call real-search, $*.o, .o, -objs -y -m)))) \
++	$(AWK) '!x[$$0]++ { print("$(obj)/"$$0) }' $@.in > $@ $(pound) $(words $(call real-search, $*.o, .o, -objs -y -m))
+ 
+ $(obj)/%.mod: FORCE
+ 	$(call if_changed,mod)
 --- a/scripts/basic/fixdep.c
 +++ b/scripts/basic/fixdep.c
 @@ -234,9 +234,29 @@

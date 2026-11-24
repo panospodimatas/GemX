@@ -111,6 +111,10 @@ int gemx_system(const char *cmd);
 #define pclose(f) gemx_pclose(f)
 #define system(c) gemx_system(c)
 
+/* BSD's bzero (speakup's makemapdata, X16); MinGW's strings.h has only the strcasecmp family */
+static inline void gemx_bzero(void *p, size_t n) { memset(p, 0, n); }
+#define bzero(p, n) gemx_bzero(p, n)
+
 #ifdef __cplusplus
 }
 #endif

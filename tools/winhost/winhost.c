@@ -567,10 +567,19 @@ char *strchrnul(const char *s, int c)
 #undef rename
 int gemx_rename(const char *from, const char *to)
 {
-	if (MoveFileExA(from, to, MOVEFILE_REPLACE_EXISTING | MOVEFILE_COPY_ALLOWED))
-		return 0;
-	errno = GetLastError() == ERROR_FILE_NOT_FOUND ? ENOENT : EACCES;
-	return -1;
+	/* a file just written may be held a moment by another reader (the virus scanner, the indexer): the
+	 * rename is tried again for up to 5 s before it fails (X16: Kconfig's autoconf.h.tmp was left, every
+	 * object then missing generated/autoconf.h) */
+	for (int i = 0; ; i++) {
+		if (MoveFileExA(from, to, MOVEFILE_REPLACE_EXISTING | MOVEFILE_COPY_ALLOWED))
+			return 0;
+		DWORD e = GetLastError();
+		if ((e != ERROR_ACCESS_DENIED && e != ERROR_SHARING_VIOLATION && e != ERROR_LOCK_VIOLATION) || i == 50) {
+			errno = e == ERROR_FILE_NOT_FOUND || e == ERROR_PATH_NOT_FOUND ? ENOENT : EACCES;
+			return -1;
+		}
+		Sleep(100);
+	}
 }
 
 int mprotect(void *addr, size_t len, int prot)
