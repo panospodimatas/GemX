@@ -1077,7 +1077,10 @@ def build_rsvg(src, obj, dest, env, runner):
     so = os.path.join(work, 'librsvg-2.so.2')
     cc = env['CC'].split()
     exe = shutil.which(cc[0], path=env['PATH'])
-    runner([exe] + cc[1:] + env['LDFLAGS'].split() + ['-shared', '-Wl,-soname,librsvg-2.so.2', '-o', so,
+    # (not arm's compiler-rt archive from LDFLAGS: Rust's compiler_builtins, whole in the archive, has the same
+    # __aeabi_idiv and the like, and lld would take compiler-rt's first -- duplicates; X18)
+    ld = [f for f in env['LDFLAGS'].split() if 'libclang_rt.builtins' not in f]
+    runner([exe] + cc[1:] + ld + ['-shared', '-Wl,-soname,librsvg-2.so.2', '-o', so,
            '-Wl,--whole-archive', a, '-Wl,--no-whole-archive', '-Wl,--gc-sections', '-Wl,-Bsymbolic-functions',
            '-Wl,--version-script=' + ver.replace('\\', '/')] + list(dict.fromkeys(libs)), work)
     put(dest, 'usr/lib/librsvg-2.so.2', open(so, 'rb').read())
