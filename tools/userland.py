@@ -51,6 +51,13 @@ def phases():
     return set(v.upper().split(',')) if v else None
 
 
+def skipped():
+    """Packages a slot leaves out within its phases: GEMX_SKIP (wpe,gemx-wpe) -- a new architecture's piece not
+    built yet, its phase's others tried meanwhile (X18: X11 on arm before ARMv7's WebKit).  Gates only."""
+    v = os.environ.get('GEMX_SKIP', '').replace(' ', '')
+    return set(v.split(',')) if v else set()
+
+
 # packages whose line sits outside their phase's section (gemx-gem last in the list: GEM's files after the others')
 PLACED = {'gemx-gem': 'X5'}
 
@@ -76,6 +83,8 @@ def read_list():
             continue
         always = w[0] in ('musl', 'llvm-runtime', 'gemx-init')
         if take is not None and PLACED.get(w[0], phase) not in take and not always:
+            continue
+        if w[0] in skipped():
             continue
         out.append((w[0], [(x if x.startswith('/') else '/System/bin/' + x).replace('-ARCH.', '-%s.' % arch.A.get('musl', arch.ARCH))
                            for x in w[1:]]))          # (ld-musl-ARCH.so.1: GEMX_ARCH's loader)
