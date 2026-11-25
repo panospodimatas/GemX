@@ -936,6 +936,10 @@ def build_wpe(src, obj, dest, env, runner):
     flags = '-O2 -fstack-protector-strong ' + arch.STACK_CLASH
     if arch.ARCH == 'aarch64':
         flags += ' -mno-outline-atomics'           # (HARDEN's: atomics inline on arm64)
+    if arch.ARCH == 'arm':
+        # ARMv7 alone (D37): the Pi 2's Cortex-A7, the Pi 3's A53 running it too -- Thumb-2 for JavaScriptCore's JIT,
+        # NEON, the divide instructions; the ARMv6 sysroot's libraries beneath it run there as they are (X18e)
+        flags += ' -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mthumb'
     args = [sysroot.CMAKE, '-G', 'Ninja', '-S', fw(src), '-B', fw(build), '-DCMAKE_MAKE_PROGRAM=' + fw(sysroot.NINJA),
             '-DCMAKE_SYSTEM_NAME=Linux', '-DCMAKE_SYSTEM_PROCESSOR=' + arch.A['cmake'], '-DCMAKE_BUILD_TYPE=Release',
             '-DCMAKE_C_COMPILER=' + w('clang'), '-DCMAKE_CXX_COMPILER=' + w('clang'), '-DCMAKE_ASM_COMPILER=' + w('clang'),
