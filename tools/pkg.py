@@ -492,6 +492,8 @@ RECIPES = {
         '-Dauto_features=disabled', '-Dautodetect=enabled', '-Disomp4=enabled', '-Dmatroska=enabled',
         '-Daudioparsers=enabled', '-Dwavparse=enabled', '-Did3demux=enabled', '-Dapetag=enabled', '-Daudiofx=enabled',
         '-Dexamples=disabled', '-Dtests=disabled', '-Dnls=enabled', '-Ddoc=disabled', '-Dorc=disabled'],
+        # (the Pis' VideoCore by bcm2835-codec: v4l2h264dec, a stateful memory-to-memory decoder, X18d2)
+        'meson_arm': ['-Dv4l2=enabled', '-Dv4l2-gudev=disabled', '-Dv4l2-libv4l2=disabled'],
         'deps': ['gst-plugins-base']},
     'gst-plugins-bad': {'style': 'meson', 'meson': [
         '-Dauto_features=disabled', '-Dvideoparsers=enabled', '-Ddebugutils=enabled', '-Dsubenc=enabled',
@@ -759,6 +761,8 @@ def build_ffmpeg(src, obj, dest, env, runner):
             '--enable-shared', '--disable-static', '--disable-debug', '--disable-stripping', '--disable-doc',
             '--disable-x86asm', '--disable-autodetect', '--enable-vaapi', '--enable-libdrm', '--enable-zlib',
             '--enable-pthreads', '--disable-ffplay']
+    if arch.ARCH == 'arm':
+        args.append('--enable-v4l2-m2m')    # (the Pis' VideoCore by bcm2835-codec: h264_v4l2m2m and the rest, X18d2)
     runner([os.path.join(hostw.BIN, 'busybox.exe'), 'sh', '-c', '%s/configure %s' % (rel, ' '.join(
         "'%s'" % a for a in args))], obj)
     make = os.path.join(hostw.BIN, 'make.exe')
