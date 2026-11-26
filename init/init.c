@@ -560,8 +560,27 @@ static void uevent_socket(void)
 	setsockopt(uevents, SOL_SOCKET, SO_RCVBUFFORCE, &size, sizeof(size));
 }
 
+/* a display, input or sound device that came after the console was given out (session_devices; sessiond at a
+ * log-in) follows the console: its owner is the display's, /dev/dri/card0's -- _gem's while the login form
+ * shows, the person's in a session, root's before either (then nothing is changed) */
+static void device_follows_console(const char *devname)
+{
+	struct stat st;
+	char path[300];
+
+	if (strncmp(devname, "dri/card", 8) && strncmp(devname, "dri/renderD", 11) &&
+	    strncmp(devname, "input/event", 11) && strncmp(devname, "snd/", 4))
+		return;
+	if (stat("/dev/dri/card0", &st) || st.st_uid == 0)
+		return;
+	snprintf(path, sizeof(path), "/dev/%s", devname);
+	if (chown(path, st.st_uid, st.st_gid) == 0 && chmod(path, 0600) == 0)
+		say("%s for uid %u", path, (unsigned)st.st_uid);
+}
+
 /* devices that came since: an "add" with a MODALIAS brings its module (a USB stick's radio, a game pad, a
- * USB sound card plugged in later) */
+ * USB sound card plugged in later); one with a device file follows the console (devtmpfs made it, root's,
+ * before the kernel sent the uevent) */
 static void uevents_read(void)
 {
 	char buf[8192];
@@ -571,9 +590,12 @@ static void uevents_read(void)
 		buf[n] = 0;
 		if (strncmp(buf, "add@", 4))
 			continue;
-		for (char *p = buf + strlen(buf) + 1; p < buf + n; p += strlen(p) + 1)
+		for (char *p = buf + strlen(buf) + 1; p < buf + n; p += strlen(p) + 1) {
 			if (!strncmp(p, "MODALIAS=", 9))
 				match_alias(p + 9);
+			else if (!strncmp(p, "DEVNAME=", 8))
+				device_follows_console(p + 8);
+		}
 	}
 }
 

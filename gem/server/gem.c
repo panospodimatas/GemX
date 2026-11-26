@@ -550,8 +550,9 @@ static void take_input(void)
             int f = mo >= 0 ? mo : gs->focus;       /* BEG_MCTRL's holder takes the keys too, as MultiTOS's */
             if (alive(f) && e.a && menu_accel(f, e.a, e.b))
                 break;                              /* a menu item's key: chosen, MN_SELECTED sent (D130) */
-            if (alive(f) && !e.a && !gs->slot[f].pc_wanted)
-                break;                              /* X15: a PC key an ST hasn't, for a program that asked */
+            if (alive(f) && !e.a && !e.c && !gs->slot[f].pc_wanted)
+                break;                              /* X15: a PC key an ST hasn't, for a program that asked; a
+                                                     * character with no ST key (a viewer's alpha) still goes */
             if (alive(f) && gs->slot[f].klen < GEM_KEYS) {
                 struct gem_slot *s = &gs->slot[f];
                 s->pckeys[(s->khead + s->klen) % GEM_KEYS] = e.pc;          /* X15: its PC key */

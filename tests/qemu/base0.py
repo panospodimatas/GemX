@@ -42,7 +42,7 @@ class Machine:
     """a QEMU machine from a disk; gem: a display (GPU, virtio-gpu), a virtio keyboard and tablet and QEMU's monitor
     (QMP) for the GEM gates' screendumps, keys and pointer (the NetBSD edition's tests/qemu/machine.py)"""
 
-    def __init__(self, disk, n, gem=False, wav=None, fwd=(), vga='std', extra=(), gpu='virtio-gpu-pci'):
+    def __init__(self, disk, n, gem=False, wav=None, fwd=(), vga='std', extra=(), gpu='virtio-gpu-pci', mem='1G'):
         self.log = os.path.join(OUT, 'serial%d.log' % n)
         if os.path.exists(self.log):
             os.remove(self.log)
@@ -58,7 +58,7 @@ class Machine:
             if BOARD == 'virt':
                 # (virtio-gpu and virtio-input are virtio 1.0 devices: QEMU's MMIO transport legacy by default;
                 # highmem off: PCI's configuration space below 4 GB, where a 32-bit kernel reaches it -- snd0's HD Audio)
-                args += ['-M', 'virt,highmem=off', '-accel', 'tcg,thread=multi', '-cpu', 'cortex-a7', '-smp', '4', '-m', '1G',
+                args += ['-M', 'virt,highmem=off', '-accel', 'tcg,thread=multi', '-cpu', 'cortex-a7', '-smp', '4', '-m', mem,
                          '-global', 'virtio-mmio.force-legacy=false',
                          '-drive', 'file=%s,format=raw,if=none,id=d0' % f(disk), '-device', 'virtio-blk-device,drive=d0',
                          *net, '-device', 'virtio-net-device,netdev=n0', '-device', 'virtio-rng-device']
@@ -67,7 +67,7 @@ class Machine:
                          '-drive', 'file=%s,format=raw,if=sd' % f(disk), *net, '-device', 'usb-net,netdev=n0']
             args += ['-chardev', 'file,id=s0,path=%s' % f(self.log), '-serial', 'chardev:s0', '-display', 'none', '-no-reboot']
         else:
-            args = [QEMU, '-name', 'gemx-base0'] + machine + ['-smp', '4', '-m', '1G',
+            args = [QEMU, '-name', 'gemx-base0'] + machine + ['-smp', '4', '-m', mem,
                 '-drive', 'if=pflash,format=raw,readonly=on,file=%s' % f(os.path.join(QEMU_DIR, 'share', 'edk2-%s-code.fd' % ARCH)),
                 '-drive', 'if=pflash,format=raw,file=%s' % f(os.path.join(OUT, 'efivars.fd')),
                 '-drive', 'file=%s,format=raw,if=virtio' % f(disk),
