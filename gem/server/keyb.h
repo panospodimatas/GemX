@@ -13,6 +13,9 @@ int     keyb_open(int *out, int max);
 typedef void (*keyb_fn)(int16_t key, int16_t kstate, uint32_t uc);
 void    keyb_read(keyb_fn key);
 int16_t keyb_shift(void);               /* the shift keys now, Kbshift's bits */
+/* X15: the PC key of the key being given (inside keyb_fn): its Linux keycode, the PC's modifiers above it
+ * (libaes's PCK_*: AltGr apart from Alt); a key an ST hasn't (F11, F12...) comes as key word 0 */
+uint32_t keyb_pc(void);
 /* the key held repeated when it is time: ms until the next, -1 none held */
 int64_t keyb_repeat(int64_t now, keyb_fn key);
 

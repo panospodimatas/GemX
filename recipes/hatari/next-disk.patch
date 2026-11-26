@@ -1,0 +1,176 @@
+--- a/src/includes/configuration.h
++++ b/src/includes/configuration.h
+@@ -134,6 +134,7 @@
+   SHORTCUT_LOADMEM,
+   SHORTCUT_SAVEMEM,
+   SHORTCUT_INSERTDISKA,
++  SHORTCUT_NEXTDISKA,
+   SHORTCUT_JOY_0,
+   SHORTCUT_JOY_1,
+   SHORTCUT_PAD_A,
+--- a/src/configuration.c
++++ b/src/configuration.c
+@@ -286,6 +286,7 @@
+ 	{ "kLoadMem",    Key_Tag, &ConfigureParams.Shortcut.withModifier[SHORTCUT_LOADMEM] },
+ 	{ "kSaveMem",    Key_Tag, &ConfigureParams.Shortcut.withModifier[SHORTCUT_SAVEMEM] },
+ 	{ "kInsertDiskA",Key_Tag, &ConfigureParams.Shortcut.withModifier[SHORTCUT_INSERTDISKA] },
++	{ "kNextDiskA",  Key_Tag, &ConfigureParams.Shortcut.withModifier[SHORTCUT_NEXTDISKA] },
+ 	{ "kSwitchJoy0", Key_Tag, &ConfigureParams.Shortcut.withModifier[SHORTCUT_JOY_0] },
+ 	{ "kSwitchJoy1", Key_Tag, &ConfigureParams.Shortcut.withModifier[SHORTCUT_JOY_1] },
+ 	{ "kSwitchPadA", Key_Tag, &ConfigureParams.Shortcut.withModifier[SHORTCUT_PAD_A] },
+@@ -315,6 +316,7 @@
+ 	{ "kLoadMem",    Key_Tag, &ConfigureParams.Shortcut.withoutModifier[SHORTCUT_LOADMEM] },
+ 	{ "kSaveMem",    Key_Tag, &ConfigureParams.Shortcut.withoutModifier[SHORTCUT_SAVEMEM] },
+ 	{ "kInsertDiskA",Key_Tag, &ConfigureParams.Shortcut.withoutModifier[SHORTCUT_INSERTDISKA] },
++	{ "kNextDiskA",  Key_Tag, &ConfigureParams.Shortcut.withoutModifier[SHORTCUT_NEXTDISKA] },
+ 	{ "kSwitchJoy0", Key_Tag, &ConfigureParams.Shortcut.withoutModifier[SHORTCUT_JOY_0] },
+ 	{ "kSwitchJoy1", Key_Tag, &ConfigureParams.Shortcut.withoutModifier[SHORTCUT_JOY_1] },
+ 	{ "kSwitchPadA", Key_Tag, &ConfigureParams.Shortcut.withoutModifier[SHORTCUT_PAD_A] },
+@@ -744,6 +746,7 @@
+ 	ConfigureParams.Shortcut.withModifier[SHORTCUT_LOADMEM] = SDLK_l;
+ 	ConfigureParams.Shortcut.withModifier[SHORTCUT_SAVEMEM] = SDLK_k;
+ 	ConfigureParams.Shortcut.withModifier[SHORTCUT_INSERTDISKA] = SDLK_d;
++	ConfigureParams.Shortcut.withModifier[SHORTCUT_NEXTDISKA] = SDLK_n;
+ 	ConfigureParams.Shortcut.withModifier[SHORTCUT_JOY_0] = SDLK_F1;
+ 	ConfigureParams.Shortcut.withModifier[SHORTCUT_JOY_1] = SDLK_F2;
+ 	ConfigureParams.Shortcut.withModifier[SHORTCUT_PAD_A] = SDLK_F3;
+--- a/src/shortcut.c
++++ b/src/shortcut.c
+@@ -28,6 +28,11 @@
+ #include "sdlgui.h"
+ #include "avi_record.h"
+ #include "statusbar.h"
++#include <ctype.h>
++#include <dirent.h>
++#include <stdlib.h>
++#include <string.h>
++#include <strings.h>
+ 
+ static SHORTCUTKEYIDX ShortCutKey = SHORTCUT_NONE;  /* current shortcut key */
+ 
+@@ -275,6 +280,115 @@
+ 
+ /*-----------------------------------------------------------------------*/
+ /**
++ * GemX: the next disk of drive A's set, without leaving the game's screen.
++ * The set is the images in the disk's folder whose names differ from it only
++ * in their digits ("Game (Disk 1).st", "Game (Disk 2).st"; "game_a.msa" and
++ * "game_b.msa" count too, a letter at the name's end alike), taken in their
++ * names' order, the first again after the last.
++ */
++static bool NextDisk_IsImage(const char *n)
++{
++	static const char *const ext[] = { ".st", ".msa", ".stx", ".dim", ".ipf", ".ctr", ".raw", ".zip", ".gz" };
++	const char *dot = strrchr(n, '.');
++	for (size_t i = 0; dot && i < sizeof(ext) / sizeof(ext[0]); i++)
++		if (!strcasecmp(dot, ext[i]))
++			return true;
++	return false;
++}
++
++/* the name without its extension, its digits and a last lone letter: the set's */
++static void NextDisk_Stem(const char *n, char *out, size_t len)
++{
++	const char *dot = strrchr(n, '.');
++	size_t k = 0, end = dot ? (size_t)(dot - n) : strlen(n);
++	if (end >= 2 && isalpha((unsigned char)n[end - 1]) && !isalnum((unsigned char)n[end - 2]))
++		end--;				/* "game_a", "Game B" */
++	for (size_t i = 0; i < end && k + 1 < len; i++)
++		if (!isdigit((unsigned char)n[i]))
++			out[k++] = tolower((unsigned char)n[i]);
++	out[k] = 0;
++}
++
++/* names in their numbers' order: "Disk 2" before "Disk 10" */
++static int NextDisk_Cmp(const void *x, const void *y)
++{
++	const char *a = *(char *const *)x, *b = *(char *const *)y;
++	while (*a && *b)
++	{
++		if (isdigit((unsigned char)*a) && isdigit((unsigned char)*b))
++		{
++			char *ea, *eb;
++			unsigned long na = strtoul(a, &ea, 10), nb = strtoul(b, &eb, 10);
++			if (na != nb)
++				return na < nb ? -1 : 1;
++			a = ea;
++			b = eb;
++			continue;
++		}
++		int ca = tolower((unsigned char)*a++), cb = tolower((unsigned char)*b++);
++		if (ca != cb)
++			return ca - cb;
++	}
++	return (unsigned char)*a - (unsigned char)*b;
++}
++
++static void ShortCut_NextDisk(void)
++{
++	const char *cur = ConfigureParams.DiskImage.szDiskFileName[0];
++	char dir[FILENAME_MAX], stem[FILENAME_MAX], s[FILENAME_MAX], msg[96];
++	char *names[256];
++	int n = 0, at = -1;
++
++	if (!cur[0])
++	{
++		Statusbar_AddMessage("No disk in drive A", 2000);
++		return;
++	}
++	strncpy(dir, cur, sizeof(dir) - 1);
++	dir[sizeof(dir) - 1] = 0;
++	char *slash = strrchr(dir, '/');
++	const char *base = slash ? slash + 1 : cur;
++	if (slash)
++		*slash = 0;
++	else
++		strcpy(dir, ".");
++	NextDisk_Stem(base, stem, sizeof(stem));
++	DIR *d = opendir(dir);
++	struct dirent *e;
++	while (d && n < 256 && (e = readdir(d)))
++	{
++		if (e->d_name[0] == '.' || !NextDisk_IsImage(e->d_name))
++			continue;
++		NextDisk_Stem(e->d_name, s, sizeof(s));
++		if (!strcmp(s, stem))
++			names[n++] = strdup(e->d_name);
++	}
++	if (d)
++		closedir(d);
++	qsort(names, n, sizeof(names[0]), NextDisk_Cmp);
++	for (int i = 0; i < n; i++)
++		if (!strcmp(names[i], base))
++			at = i;
++	if (n < 2 || at < 0)
++		Statusbar_AddMessage("No other disk of this set", 2000);
++	else
++	{
++		char path[FILENAME_MAX];
++		const char *next = names[(at + 1) % n];
++		snprintf(path, sizeof(path), "%s/%s", dir, next);
++		if (Floppy_SetDiskFileName(0, path, NULL))
++		{
++			Floppy_InsertDiskIntoDrive(0);
++			snprintf(msg, sizeof(msg), "Drive A: %s", next);
++			Statusbar_AddMessage(msg, 3000);
++		}
++	}
++	for (int i = 0; i < n; i++)
++		free(names[i]);
++}
++
++/*-----------------------------------------------------------------------*/
++/**
+  * Check to see if pressed any shortcut keys, and call handling function
+  */
+ void ShortCut_ActKey(void)
+@@ -357,6 +471,9 @@
+ 	 case SHORTCUT_INSERTDISKA:
+ 		ShortCut_InsertDisk(0);
+ 		break;
++	 case SHORTCUT_NEXTDISKA:
++		ShortCut_NextDisk();	/* GemX: the set's next disk */
++		break;
+ 	 case SHORTCUT_KEYS:
+ 	 case SHORTCUT_NONE:
+ 		/* ERROR: cannot happen, just make compiler happy */

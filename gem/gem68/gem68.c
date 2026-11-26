@@ -445,7 +445,7 @@ static void setup_os(void)
     wl(SYSVARS + 0x4E, SCREEN);             /* _v_bas_ad */
     ww(SYSVARS + 0x52, 1);                  /* vblsem */
     wb(SYSVARS + 0x4C, 2);                  /* sshiftmd: high resolution */
-    wl(SYSVARS + 0xC2, 0x0004);             /* _drvbits: C: */
+    wl(SYSVARS + 0xC2, gem68_drives());     /* _drvbits: C:, A: while a disk is in (D32) */
     wl(SYSVARS + 0xF2, ROM_BASE);           /* _sysbase */
     wb(SYSVARS + 0x84, 0x07);               /* conterm */
     /* the cookie jar: a Falcon030 -- _CPU 30, _MCH, _VDO 3, _FPU a 68881, _SND the YM2149, the DMA's two ways

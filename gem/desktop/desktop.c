@@ -370,6 +370,7 @@ static const struct mitem_def m_desk[] = {
 static const struct mitem_def m_file[] = {
     { I_OPEN, N_("Open"), NULL, "open", 0 },
     { I_SHOWC, N_("Show contents"), NULL, "showcontents", 0 },     /* a bundle's folder (C12) */
+    { I_HATARI, N_("Run in Hatari"), NULL, "hatari", 0 },         /* an Atari game's disk or program (X15c) */
     { I_INFO, N_("Info/Rename\xE2\x80\xA6"), "Alt+I", "info", 0 },
     { I_SEARCH, N_("Search\xE2\x80\xA6"), NULL, "search", 0 },
     { I_COMPRESS, N_("Compress"), NULL, "compress", 0 },          /* the selected into a .zip beside them */

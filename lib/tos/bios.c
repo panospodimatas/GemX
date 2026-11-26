@@ -40,8 +40,8 @@ static struct {
 } tos_jar[] = {
 	{ COOKIE('_', 'C', 'P', 'U'), 0 },		/* no 68000 */
 	{ COOKIE('_', 'F', 'P', 'U'), 0 },
-	{ COOKIE('_', 'M', 'C', 'H'), -1L },		/* no ST-compatible hardware (TOS's 0xFFFFFFFF) */
-	{ COOKIE('_', 'V', 'D', 'O'), -1L },
+	{ COOKIE('_', 'M', 'C', 'H'), (long)0xffffffffUL },	/* no ST-compatible hardware: TOS's 0xFFFFFFFF on every width */
+	{ COOKIE('_', 'V', 'D', 'O'), (long)0xffffffffUL },
 	{ COOKIE('_', 'S', 'N', 'D'), 0 },
 	{ C_AKP, 0 },					/* USA, the US keyboard */
 	{ C_IDT, 0x122d },				/* 24 hours, year-month-day, '-' */

@@ -85,6 +85,33 @@ size_t from_utf8(const char *in, uint32_t addr, size_t room)
 static char croot[PATH_MAX];                /* C:'s root, a Linux path, no / at its end */
 static char chome[PATH_MAX];                /* the person's home */
 static char cpath[256];                     /* its current path, "\GAMES" ("" its root) */
+/* X15c (D32): drive A:, a floppy's image mediad mounted on /Media/A -- there while a disk is in, its own current
+ * path; the current drive C: (2) or A: (0) */
+#define AROOT "/Media/A"
+static char apath[256];
+static int cur_drv = 2;
+
+/* a disk in A: -- /Media/A a mount point, another file system than /Media's */
+static int a_in(void)
+{
+    struct stat a, m;
+    return stat(AROOT, &a) == 0 && stat("/Media", &m) == 0 && S_ISDIR(a.st_mode) && a.st_dev != m.st_dev;
+}
+
+uint32_t gem68_drives(void)
+{
+    return (1u << 2) | (a_in() ? 1u : 0);
+}
+
+/* a drive's number (0 A:, 2 C:) from GEMDOS's (0 the current, 1 A:, 3 C:); -1 none */
+static int drv_of(uint16_t d)
+{
+    if (d == 0)
+        return cur_drv;
+    if (d == 1 && a_in())
+        return 0;
+    return d == 3 ? 2 : -1;
+}
 
 const char *gem68_croot(void)
 {
@@ -116,7 +143,18 @@ int gem68_drive(const char *program)
     if (!sl)
         return -1;
     *sl = 0;                                /* (its folder) */
-    size_t l = strlen(croot);
+    size_t l = strlen(croot), al = strlen(AROOT);
+    if (!strncmp(prog, AROOT, al) && (prog[al] == '/' || prog[al] == 0) && strlen(prog + al) < sizeof(apath) &&
+        a_in()) {                           /* X15c: a program on the disk in A:, A: its current drive */
+        snprintf(apath, sizeof(apath), "%s", prog + al);
+        for (char *c = apath; *c; c++)
+            if (*c == '/')
+                *c = '\\';
+        cur_drv = 0;
+        snprintf(G.prog, sizeof(G.prog), "A:%s\\%s", apath, sl + 1);
+        snprintf(G.dir, sizeof(G.dir), "%s", prog);
+        return 0;
+    }
     if (strncmp(prog, croot, l) || (prog[l] != '/' && prog[l] != 0) || strlen(prog + l) >= sizeof(cpath))
         return -1;
     /* the current path: where it was started when that is on C: (a shell's folder, as TOS keeps the shell's path for
@@ -136,18 +174,34 @@ int gem68_drive(const char *program)
     return 0;
 }
 
-/* TOS's NAME on C: as its path from C:'s root, "\A\B" ("" the root): "." and ".." resolved */
+/* the drive of TOS's NAME: 0 A: (its letter, a disk in), else 2 C: (any other letter C:'s, as before); none the
+ * current drive */
+static int name_drv(const char *p)
+{
+    if (((p[0] >= 'A' && p[0] <= 'Z') || (p[0] >= 'a' && p[0] <= 'z')) && p[1] == ':')
+        return (p[0] == 'A' || p[0] == 'a') && a_in() ? 0 : 2;
+    return cur_drv;
+}
+
+static const char *drv_root(int d)
+{
+    return d == 0 ? AROOT : croot;
+}
+
+/* TOS's NAME on its drive (C:, or A:) as its path from the drive's root, "\A\B" ("" the root): "." and ".."
+ * resolved */
 static void tos_abs(const char *name, char *out, size_t cap)
 {
     char t[600], *seg[64];
     int n = 0;
     const char *p = name;
+    int d = name_drv(p);
     if (((p[0] >= 'A' && p[0] <= 'Z') || (p[0] >= 'a' && p[0] <= 'z')) && p[1] == ':')
-        p += 2;                             /* (a drive: C:'s, the only one) */
+        p += 2;
     if (*p == '\\' || *p == '/')
         snprintf(t, sizeof(t), "%s", p);
     else
-        snprintf(t, sizeof(t), "%s\\%s", cpath, p);
+        snprintf(t, sizeof(t), "%s\\%s", d == 0 ? apath : cpath, p);
     for (char *s = strtok(t, "\\/"); s && n < 64; s = strtok(NULL, "\\/")) {
         if (!strcmp(s, "."))
             continue;
@@ -169,8 +223,9 @@ static void name_of(uint32_t addr, char *out, size_t cap)
     char t[512], rel[600];
     to_utf8(addr, t, sizeof(t));
     tos_abs(t, rel, sizeof(rel));
-    snprintf(out, cap, "%s%s", croot, rel);
-    for (char *c = out + strlen(croot); *c; c++)
+    const char *root = drv_root(name_drv(t));
+    snprintf(out, cap, "%s%s", root, rel);
+    for (char *c = out + strlen(root); *c; c++)
         if (*c == '\\')
             *c = '/';
 }
@@ -180,20 +235,22 @@ void gem68_path(const char *name, char *out, size_t cap)
 {
     char rel[600];
     tos_abs(name, rel, sizeof(rel));
-    snprintf(out, cap, "%s%s", croot, rel);
-    for (char *c = out + strlen(croot); *c; c++)
+    const char *root = drv_root(name_drv(name));
+    snprintf(out, cap, "%s%s", root, rel);
+    for (char *c = out + strlen(root); *c; c++)
         if (*c == '\\')
             *c = '/';
-    if (!out[strlen(croot)])
-        snprintf(out + strlen(croot), cap - strlen(croot), "/");
+    if (!out[strlen(root)])
+        snprintf(out + strlen(root), cap - strlen(root), "/");
 }
 
 /* a Linux path back as the program sees it: C:\A\B (C:'s root C:\); one outside C: is C:'s root */
 void gem68_cname(const char *path, char *out, size_t cap)
 {
-    size_t l = strlen(croot);
-    const char *rest = !strncmp(path, croot, l) && (path[l] == '/' || !path[l]) ? path + l : "/";
-    snprintf(out, cap, "C:%s", rest[0] ? rest : "/");
+    size_t l = strlen(croot), al = strlen(AROOT);
+    int a = !strncmp(path, AROOT, al) && (path[al] == '/' || !path[al]);
+    const char *rest = a ? path + al : !strncmp(path, croot, l) && (path[l] == '/' || !path[l]) ? path + l : "/";
+    snprintf(out, cap, "%c:%s", a ? 'A' : 'C', rest[0] ? rest : "/");
     for (char *c = out + 2; *c; c++)
         if (*c == '/')
             *c = '\\';
@@ -361,12 +418,16 @@ static uint32_t gemdos_do(uint32_t sp)
     }
     case 0x0B:                              /* Cconis */
         return con_in(-1) > 0 ? 0xFFFFFFFFu : 0;
-    case 0x0E:                              /* Dsetdrv(drive) -> the drives: C: alone (GemX, X12) */
-        return 1u << 2;
+    case 0x0E:                              /* Dsetdrv(drive) -> the drives: C:, A: while a disk is in (D32) */
+        if (rw(sp + 2) == 2 || (rw(sp + 2) == 0 && a_in()))
+            cur_drv = rw(sp + 2);
+        return gem68_drives();
     case 0x10: case 0x11: case 0x12: case 0x13:     /* Cconos, Cprnos, Cauxis, Cauxos */
         return 0xFFFFFFFFu;
-    case 0x19:                              /* Dgetdrv: C: */
-        return 2;
+    case 0x19:                              /* Dgetdrv: C:, or A: */
+        if (cur_drv == 0 && !a_in())
+            cur_drv = 2;                    /* (the disk taken out: C: again) */
+        return (uint32_t)cur_drv;
     case 0x1A:                              /* Fsetdta(dta) */
         dta = rl(sp + 2);
         return 0;
@@ -411,9 +472,10 @@ static uint32_t gemdos_do(uint32_t sp)
         struct statvfs sv;
         uint32_t b = rl(sp + 2);
         uint16_t d = rw(sp + 6);
-        if (d != 0 && d != 3)               /* (0 the current drive, 3 C:) */
+        int dv = drv_of(d);                 /* (0 the current drive, 1 A:, 3 C:) */
+        if (dv < 0)
             return (uint32_t)-46;           /* EDRIVE */
-        if (statvfs(croot, &sv) != 0)
+        if (statvfs(drv_root(dv), &sv) != 0)
             return (uint32_t)-1;
         unsigned long long fr = (unsigned long long)sv.f_bavail * sv.f_frsize / 1024,
                            all = (unsigned long long)sv.f_blocks * sv.f_frsize / 1024;
@@ -427,7 +489,7 @@ static uint32_t gemdos_do(uint32_t sp)
     case 0x3A:                              /* Ddelete */
         name_of(rl(sp + 2), n1, sizeof(n1));
         return ans(Ddelete(n1));
-    case 0x3B: {                            /* Dsetpath: C:'s current path, a folder there */
+    case 0x3B: {                            /* Dsetpath: its drive's current path (C:'s, A:'s), a folder there */
         char t[512], rel[600];
         struct stat st;
         to_utf8(rl(sp + 2), t, sizeof(t));
@@ -435,7 +497,7 @@ static uint32_t gemdos_do(uint32_t sp)
         name_of(rl(sp + 2), n1, sizeof(n1));
         if (stat(n1, &st) != 0 || !S_ISDIR(st.st_mode) || strlen(rel) >= sizeof(cpath))
             return (uint32_t)-34;           /* EPTHNF */
-        snprintf(cpath, sizeof(cpath), "%s", rel);
+        snprintf(name_drv(t) == 0 ? apath : cpath, sizeof(cpath), "%s", rel);
         return 0;
     }
     case 0x3C:                              /* Fcreate(name, attr) */
@@ -513,10 +575,10 @@ static uint32_t gemdos_do(uint32_t sp)
     case 0x46:                              /* Fforce(std, handle) */
         return ans(Fforce((int16_t)rw(sp + 2), (int16_t)rw(sp + 4)));
     case 0x47: {                            /* Dgetpath(buf, drive): C:'s current path */
-        uint16_t d = rw(sp + 6);
-        if (d != 0 && d != 3)               /* (0 the current drive, 3 C:) */
+        int dv = drv_of(rw(sp + 6));        /* (0 the current drive, 1 A:, 3 C:) */
+        if (dv < 0)
             return (uint32_t)-46;           /* EDRIVE */
-        from_utf8(cpath, rl(sp + 2), 128);
+        from_utf8(dv == 0 ? apath : cpath, rl(sp + 2), 128);
         return 0;
     }
     case 0x4B: {                            /* Pexec(mode, name, tail, env): 0 load and go */
@@ -539,6 +601,23 @@ static uint32_t gemdos_do(uint32_t sp)
         for (int i = 0; i < len; i++)
             tail[1 + i] = (char)rb(t + 1 + i);
         tail[1 + len] = 0;
+        if (!strncmp(n1, AROOT "/", sizeof(AROOT))) {
+            /* X15c (D32): a program on A: -- /Media/A, where nothing is run -- given to GEM68 itself, its path
+             * GEM68's first argument (as binfmt_misc gives one from C:) */
+            char t2[400];
+            snprintf(t2, sizeof(t2), " %s%s%s", n1, len ? " " : "", tail + 1);
+            size_t l2 = strlen(t2);
+            char *tl = malloc(l2 + 3);
+            if (!tl)
+                return (uint32_t)-39;       /* ENSMEM */
+            if (l2 <= 125)
+                tl[0] = (char)l2, memcpy(tl + 1, t2, l2 + 1);
+            else
+                tl[0] = (char)0xFF, memcpy(tl + 1, t2 + 1, l2);    /* (MagiC's long line: ARGV=) */
+            r = Pexec(0, "/System/GEM/libexec/GEM68.PRG", tl, NULL);
+            free(tl);
+            return ans(r);
+        }
         return ans(Pexec(0, n1, tail, NULL)); /* an Atari program GEM68 again, in a process of its own */
     }
     case 0x4E: {                            /* Fsfirst(pattern, attr) */

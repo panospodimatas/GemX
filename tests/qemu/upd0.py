@@ -40,6 +40,7 @@ import mkupdate  # noqa: E402
 import p256  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'upd0')
+MEM = '4G'                  # the machine's memory (see boot())
 PW = mkdisk.GATE_PASSWORD
 OLD, NEW = mkdisk.SYSTEM_VERSION, mkdisk.UPDATE_VERSION
 
@@ -124,7 +125,9 @@ def admin(action, timeout=600):
 
 
 def boot(disk, n, gem_display=True):
-    m = base0.Machine(disk, 40 + n, vga='std' if gem_display else 'none')
+    # 4 GB: /tmp (tmpfs, half the memory) holds V2.UPD, the whole system with every driver and the firmware (X16:
+    # 1.2 GB packed); base0's Data is too small for it
+    m = base0.Machine(disk, 40 + n, vga='std' if gem_display else 'none', mem=MEM)
     up = m.wait_for(r'^GemX INIT: ready$', 180) and base0.ssh_ready()
     return m, up
 
@@ -258,7 +261,7 @@ def main(argv):
               where > 0)
 
         # ---- 6. slot B on trial cannot start: its root unreadable, the kernel restarts the machine ----
-        m = base0.Machine(disk, 46)
+        m = base0.Machine(disk, 46, mem=MEM)
         tried = m.wait_for(r'Boot0B00 "GemX B"', 60)
         panicked = m.wait_for(r'Kernel panic', 120)
         check('6: the firmware started GemX-B (BootNext); its root unreadable (verity), the kernel panicked',
