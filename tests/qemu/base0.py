@@ -17,10 +17,13 @@ import json, os, re, shutil, socket, struct, subprocess, sys, time, zlib
 QEMU_DIR = r'C:\Program Files\qemu'
 ARCH = os.environ.get('GEMX_ARCH', 'x86_64')     # (X13b: aarch64 on QEMU's virt machine, under TCG)
 QEMU = os.path.join(QEMU_DIR, 'qemu-system-%s.exe' % ARCH)
-SLOW = 1 if ARCH == 'x86_64' else 6               # (TCG emulating arm64: the waits that much longer)
+# GEMX_CPU=Penryn (x86_64 only): QEMU's TCG emulating that CPU model instead of WHPX -- an instruction the model
+# lacks (SSE4.2, POPCNT, AVX ...) faults instead of running on the host's CPU; its own folder and port
+CPU = os.environ.get('GEMX_CPU') if ARCH == 'x86_64' else None
+SLOW = 6 if ARCH != 'x86_64' else 4 if CPU else 1     # (TCG: the waits that much longer)
 VARS = os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if ARCH == 'x86_64' else 'edk2-arm-vars.fd')  # (the firmware's variables, copied per run)
-OUT = os.path.join('D:\\claudelocal', 'gemx', 'out' if ARCH == 'x86_64' else 'out-' + ARCH, 'base0')
-PORT = {'x86_64': 2231, 'aarch64': 2241}.get(ARCH, 2251)     # (arm64 and arm beside an x86 gate: their own ports)
+OUT = os.path.join('D:\\claudelocal', 'gemx', ('out-cpu' if CPU else 'out') if ARCH == 'x86_64' else 'out-' + ARCH, 'base0')
+PORT = {'x86_64': 2239 if CPU else 2231, 'aarch64': 2241}.get(ARCH, 2251)  # (beside an x86 gate: their own ports)
 # X18: 32-bit ARM on QEMU's virt (a Cortex-A7, virtio on MMIO) or a Pi (raspi2b: the SD card, USB's network);
 # QEMU runs no Pi firmware, so slot A's kernel (beside the disk) and the board's device tree are given to it
 BOARD = os.environ.get('BASE0_BOARD', 'virt') if ARCH == 'arm' else None
@@ -48,7 +51,8 @@ class Machine:
             os.remove(self.log)
         f = lambda p: p.replace(os.sep, '/')
         if ARCH == 'x86_64':
-            machine = ['-M', 'q35', '-accel', 'whpx,kernel-irqchip=off', '-accel', 'tcg', '-cpu', 'host']
+            machine = (['-M', 'q35', '-accel', 'tcg,thread=multi', '-cpu', CPU] if CPU else
+                       ['-M', 'q35', '-accel', 'whpx,kernel-irqchip=off', '-accel', 'tcg', '-cpu', 'host'])
         else:
             machine = ['-M', 'virt', '-accel', 'tcg,thread=multi', '-cpu', 'max,pauth-impdef=on']
         net = '-netdev', 'user,id=n0,hostfwd=tcp:127.0.0.1:%d-:22' % PORT + ''.join(',hostfwd=tcp:127.0.0.1:%d-:%d' % f for f in fwd)

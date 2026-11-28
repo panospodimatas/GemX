@@ -221,7 +221,8 @@ RECIPES = {
     'libdrm': {'style': 'meson', 'meson': ['-Dudev=false', '-Dvalgrind=disabled', '-Dtests=false',
                                            '-Dradeon=disabled', '-Damdgpu=disabled', '-Dnouveau=disabled',
                                            '-Dvmwgfx=disabled', '-Dman-pages=disabled', '-Dcairo-tests=disabled'],
-               'meson_x86_64': ['-Dintel=enabled'],                       # (the Mac mini's Intel GPU)
+               'meson_x86_64': ['-Dintel=enabled', '-Dnouveau=enabled'],  # (the Mac mini's Intel GPU; NVIDIA's: the
+                                                                          # MacBook Air 2010's GeForce 320M)
                'meson_aarch64': ['-Dintel=disabled', '-Dvc4=enabled'],    # (the Pi 4's VideoCore)
                'meson_arm': ['-Dintel=disabled', '-Dvc4=enabled'],        # (the 32-bit Pis' VideoCore IV, X18)
                 'deps': ['libpciaccess']},
@@ -282,7 +283,8 @@ RECIPES = {
         '-Dgallium-extra-hud=false', '-Dmicrosoft-clc=disabled', '-Dmesa-clc=auto', '-Dintel-rt=disabled',
         '-Dzlib=disabled', '-Dspirv-tools=disabled', '-Dexecmem=false', '-Dselinux=false',
         '-Dvideo-codecs=', '-Dperfetto=false', '-Ddisplay-info=disabled'],
-        'meson_x86_64': ['-Dgallium-drivers=crocus,softpipe', '-Dintel-elk=true'],   # (Haswell's crocus)
+        'meson_x86_64': ['-Dgallium-drivers=crocus,nouveau,softpipe', '-Dintel-elk=true'],   # (Haswell's crocus;
+                                                                     # nouveau: NV30 to Ampere, the MacBook Air's 320M an NV50)
         'meson_aarch64': ['-Dgallium-drivers=v3d,vc4,softpipe'],                     # (the Pi 4's V3D and VC4)
         'meson_arm': ['-Dgallium-drivers=vc4,softpipe'],                             # (the Pi 1 to 3's VC4, D37)
         'deps': ['libdrm']},
