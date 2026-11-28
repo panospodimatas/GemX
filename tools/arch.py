@@ -49,5 +49,6 @@ SYSROOT = os.path.join(GEMX, 'sysroot', ARCH)
 # -fstack-clash-protection where clang has it: not on 32-bit ARM (there the guard page and the canaries,
 # plan section 9; X18)
 STACK_CLASH = '' if ARCH == 'arm' else '-fstack-clash-protection'
-# the machine's kernel fragment (x86_64: the PC's one kernel, D8; arm: the Pi 1 to 3 and QEMU's raspi and virt)
-MACHINE = {'x86_64': 'pc', 'aarch64': 'virt', 'arm': 'rpi'}[ARCH]
+# the machine's kernel fragment (x86_64: the PC's one kernel, arm64: every arm64 machine's, D8; arm: the Pi 1 to 3
+# and QEMU's raspi and virt)
+MACHINE = {'x86_64': 'pc', 'aarch64': 'arm64', 'arm': 'rpi'}[ARCH]

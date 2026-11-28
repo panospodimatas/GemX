@@ -22,7 +22,7 @@ QEMU = os.path.join(QEMU_DIR, 'qemu-system-%s.exe' % ARCH)
 LOCAL = os.path.join('D:\\claudelocal', 'gemx')
 LOCAL_OUT = os.path.join(LOCAL, 'out' if ARCH == 'x86_64' else 'out-' + ARCH)
 OUT = os.path.join(LOCAL_OUT, 'boot0')
-MACHINE = {'x86_64': 'pc', 'aarch64': 'virt', 'arm': 'rpi'}[ARCH]
+MACHINE = {'x86_64': 'pc', 'aarch64': 'arm64', 'arm': 'rpi'}[ARCH]
 IMAGE = {'x86_64': 'bzImage', 'aarch64': 'Image', 'arm': 'zImage'}[ARCH]
 CPUS = 1 if BOARD == 'raspi1ap' else 4
 
