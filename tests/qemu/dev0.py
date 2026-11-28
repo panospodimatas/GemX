@@ -23,6 +23,9 @@ import gem0a  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'dev0')
 GEM = '/System/GEM/libexec/GEM.PRG'
+# musl's loader and clang's target: 32-bit ARM's ARMv6 hard-float userland (X18, D35) has its own names
+LOADER = '/System/lib/ld-musl-%s.so.1' % {'arm': 'armhf'}.get(base0.ARCH, base0.ARCH)
+TARGET = {'arm': 'armv6kz-unknown-linux-musleabihf'}.get(base0.ARCH, base0.ARCH + '-unknown-linux-musl')
 
 res = []
 
@@ -44,7 +47,7 @@ def main(argv):
     kh = os.path.join(base0.OUT, 'known_hosts')
     if os.path.exists(kh):
         os.remove(kh)
-    m = base0.Machine(disk, 95, gem=True)
+    m = base0.Machine(disk, 95, gem=True, kernel=os.path.join(os.path.dirname(os.path.abspath(src)), 'KERNELA.IMG'))
     try:
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         base0.ssh('mkdir -p ~/dev', timeout=30)
@@ -54,8 +57,7 @@ def main(argv):
         r, out = base0.ssh('cd ~/dev && cc -O2 -Wall -o hello hello.c && ./hello gate', timeout=120)
         check('HELLO: built on GemX, sum(100) = 5050, gate' in out, 'cc: hello.c compiled, linked and run', out)
         r, out = base0.ssh('cd ~/dev && readelf -l hello | grep interpreter; readelf -d hello | grep NEEDED', timeout=60)
-        check('/System/lib/ld-musl-%s.so.1' % base0.ARCH in out and 'libc.so' in out,
-              "its loader GemX's (/System/lib/ld-musl-%s.so.1), musl its library" % base0.ARCH, out)
+        check(LOADER in out and 'libc.so' in out, "its loader GemX's (%s), musl its library" % LOADER, out)
         r, out = base0.ssh('cd ~/dev && c++ -O2 -std=c++17 -o hellopp hello.cc && ./hellopp', timeout=300)
         check('HELLOPP: gem 2, bsd 1, 3 numbers, caught 1' in out,
               'c++: hello.cc -- the standard library, an exception caught (libc++)', out)
@@ -63,8 +65,8 @@ def main(argv):
         check('HELLO: built on GemX, sum(100) = 5050, made' in out, 'make: GNU make\'s rule, $(CC) cc', out)
         r, out = base0.ssh('cd ~/dev && clang --version; ld.lld --version; cc -c hello.c -o h.o && '
                            'llvm-ar rcs libh.a h.o && llvm-nm libh.a | grep " T main"', timeout=120)
-        check(re.search(r'clang version 23\.', out) and 'Target: %s-unknown-linux-musl' % base0.ARCH in out and 'LLD' in out
-              and ' T main' in out, 'the tools: clang 23 for %s-linux-musl, ld.lld, llvm-ar and llvm-nm' % base0.ARCH, out)
+        check(re.search(r'clang version 23\.', out) and 'Target: ' + TARGET in out and 'LLD' in out
+              and ' T main' in out, 'the tools: clang 23 for %s, ld.lld, llvm-ar and llvm-nm' % TARGET, out)
         r, out = base0.ssh('cd ~/dev && cc -O2 -o gemhello gemhello.c -lgem -laes -lvdi -ltos && echo built', timeout=120)
         check('built' in out, "a GEM program built with GEM's SDK (-lgem -laes -lvdi -ltos)", out)
         base0.ssh('rm -f /tmp/gemhello.done; cd /tmp; (%s /X ~/dev/gemhello > /tmp/gemhello.out 2>&1) '

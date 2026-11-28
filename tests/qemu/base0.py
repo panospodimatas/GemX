@@ -42,7 +42,10 @@ class Machine:
     """a QEMU machine from a disk; gem: a display (GPU, virtio-gpu), a virtio keyboard and tablet and QEMU's monitor
     (QMP) for the GEM gates' screendumps, keys and pointer (the NetBSD edition's tests/qemu/machine.py)"""
 
-    def __init__(self, disk, n, gem=False, wav=None, fwd=(), vga='std', extra=(), gpu='virtio-gpu-pci', mem='1G'):
+    def __init__(self, disk, n, gem=False, wav=None, fwd=(), vga='std', extra=(), gpu='virtio-gpu-pci', mem='1G',
+                 kernel=None):
+        # kernel (32-bit ARM): slot A's kernel when it is not beside the disk -- a gate's copy of another disk, as
+        # dev0's in run.img (each disk's kernel holds its own verity root hash)
         self.log = os.path.join(OUT, 'serial%d.log' % n)
         if os.path.exists(self.log):
             os.remove(self.log)
@@ -54,7 +57,7 @@ class Machine:
         net = '-netdev', 'user,id=n0,hostfwd=tcp:127.0.0.1:%d-:22' % PORT + ''.join(',hostfwd=tcp:127.0.0.1:%d-:%d' % f for f in fwd)
         if ARCH == 'arm':
             kdir = os.path.dirname(os.path.abspath(disk))
-            args = [QEMU, '-name', 'gemx-base0', '-kernel', f(os.path.join(kdir, 'KERNELA.IMG'))]
+            args = [QEMU, '-name', 'gemx-base0', '-kernel', f(kernel or os.path.join(kdir, 'KERNELA.IMG'))]
             if BOARD == 'virt':
                 # (virtio-gpu and virtio-input are virtio 1.0 devices: QEMU's MMIO transport legacy by default;
                 # highmem off: PCI's configuration space below 4 GB, where a 32-bit kernel reaches it -- snd0's HD Audio)

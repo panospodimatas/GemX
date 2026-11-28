@@ -1,0 +1,17 @@
+GemX (X18): musl on a 32-bit CPU has a 64-bit time_t always (musl 1.2) but no glibc __USE_TIME_BITS64, so
+the structures were the old 32-bit ones around musl's 16-byte timespec -- neither the kernel's old layout nor
+its new one.  A 32-bit kernel refuses the old status mmap, alsa-lib fell back to SYNC_PTR with that mixed
+layout, and a plugin's status disagreed with its appl_ptr: "Assertion failed: status->appl_ptr ==
+*pcm->appl.ptr" (snd_pcm_plugin_status) as mpv's Movies and Music drained (app11, app12 on 32-bit ARM).
+The time64 structures and mmap offsets wherever the C library is not glibc (musl; the same on i386, X19).
+--- a/include/sound/uapi/asound.h
++++ b/include/sound/uapi/asound.h
+@@ -299,5 +299,7 @@
+
+-#if (__BITS_PER_LONG == 32 && defined(__USE_TIME_BITS64)) || defined __KERNEL__
++/* GemX: musl's time_t is 64-bit on every CPU (no glibc __USE_TIME_BITS64 there) */
++#if (__BITS_PER_LONG == 32 && (defined(__USE_TIME_BITS64) || \
++     (defined(__linux__) && !defined(__GLIBC__) && !defined(__UCLIBC__)))) || defined __KERNEL__
+ #define __SND_STRUCT_TIME64
+ #endif
+
