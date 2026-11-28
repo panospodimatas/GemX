@@ -493,11 +493,15 @@ def objtool(src, obj):
         objs.append(o)
     open(fstamp, 'w').write(repr(flags))
     exe = os.path.join(out, 'objtool.exe')
-    r = subprocess.run([hostw.CC, '-o', exe] + objs + [
-        os.path.join(hostw.LIB, 'binmode.o'), os.path.join(hostw.LIB, 'libelf.a'), os.path.join(hostw.LIB, 'libwinhost.a')])
+    alias = os.path.join(out, 'objtool')           # the name Kbuild runs
+    libs = [os.path.join(hostw.LIB, 'binmode.o'), os.path.join(hostw.LIB, 'libelf.a'), os.path.join(hostw.LIB, 'libwinhost.a')]
+    # Kbuild makes every object depend on objtool's time (cmd_gen_objtooldep): linking it again on each
+    # configure -- each disk, each update -- compiled the whole kernel again, 3 hours a time
+    if os.path.exists(exe) and os.path.exists(alias) and all(os.path.getmtime(o) <= os.path.getmtime(exe) for o in objs + libs):
+        return
+    r = subprocess.run([hostw.CC, '-o', exe] + objs + libs)
     if r.returncode:
         die('objtool: link failed')
-    alias = os.path.join(out, 'objtool')           # the name Kbuild runs
     if os.path.exists(alias):
         os.remove(alias)
     os.link(exe, alias)
