@@ -404,6 +404,13 @@ def slot_image(machine, work, version, developer=False):
         import firmware
         print('mkdisk: firmware: %d links' % firmware.stage(stage, spec))
         exact.append('/System/Drivers/Firmware')
+        # arm64: every board's device tree, in its vendor's folder (kernel.device_trees)
+        trees = os.path.join(OUT, 'kernel', machine, 'dtbs')
+        if os.path.isdir(trees):
+            dest = os.path.join(stage, 'System', 'Drivers', 'DeviceTrees')
+            shutil.copytree(trees, dest)
+            print('mkdisk: %d device trees' % sum(len(fs) for _, _, fs in os.walk(dest)))
+            exact.append('/System/Drivers/DeviceTrees')
     share = os.path.join(stage, 'System', 'GEM', 'share')
     os.makedirs(os.path.join(share, 'keys'), exist_ok=True)
     open(os.path.join(share, 'SystemVersion'), 'w', newline='\n').write(version + '\n')
@@ -507,22 +514,23 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
     if arch.A['efi_boot']:
         import efiboot
         gx = efiboot.build()
-        fat.make(esp, 64, 'EFI', {'EFI/BOOT/' + arch.A['efi_boot']: gx, 'EFI/BOOT/KERNEL.EFI': ka,
-                                  'EFI/GEMX/A.EFI': gx, 'EFI/GEMX/B.EFI': gx,
-                                  'EFI/GEMX/KERNELA.EFI': ka, 'EFI/GEMX/KERNELB.EFI': kb,
-                                  'EFI/GEMX/BOOT.IMG': userland.boot_image()})
+        files = {'EFI/BOOT/' + arch.A['efi_boot']: gx, 'EFI/BOOT/KERNEL.EFI': ka,
+                 'EFI/GEMX/A.EFI': gx, 'EFI/GEMX/B.EFI': gx,
+                 'EFI/GEMX/KERNELA.EFI': ka, 'EFI/GEMX/KERNELB.EFI': kb,
+                 'EFI/GEMX/BOOT.IMG': userland.boot_image()}
     else:                                   # the 32-bit Pis (D36): the firmware starts slot A's kernel
         files = pi_boot(work, ka, machine, {'KERNELA.IMG': ka, 'KERNELB.IMG': kb})
         files['BOOT.IMG'] = userland.boot_image()
-        fat.make(esp, 64, 'EFI', files)
+    esp_mb = fat.size_mb(files)             # 64 MB; 128 for arm64's kernels with every driver built in (X16)
+    fat.make(esp, esp_mb, 'EFI', files)
     os.makedirs(out, exist_ok=True)
     # the slots' room: the image and a quarter more (an update may grow), whole MB
     part = os.path.getsize(slot) * 5 // 4 // MB + 8
-    total = (1 + 64 + 2 * part + swap_mb + data_mb + 1) * MB
+    total = (1 + esp_mb + 2 * part + swap_mb + data_mb + 1) * MB
     if not arch.A['efi_boot']:              # (QEMU's SD cards are a power of two)
         total = 1 << (total - 1).bit_length()
     write_gpt(os.path.join(out, 'disk.img'),
-              [(ESP_TYPE, 'EFI', esp, 64 * MB), (LINUX_FS_TYPE, 'GemX-A', slot, part * MB),
+              [(ESP_TYPE, 'EFI', esp, esp_mb * MB), (LINUX_FS_TYPE, 'GemX-A', slot, part * MB),
                (LINUX_FS_TYPE, 'GemX-B', slot, part * MB), (SWAP_TYPE, 'GemX-Swap', swap, swap_mb * MB),
                (LINUX_FS_TYPE, 'GemX-Data', data, data_mb * MB)], total, mbr_fat=None if arch.A['efi_boot'] else 0)
     if not arch.A['efi_boot']:              # QEMU starts the kernel itself (no Pi firmware there): A's beside the disk

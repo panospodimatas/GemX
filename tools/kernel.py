@@ -148,12 +148,36 @@ def short_includes(src):
         print('kernel: %s: %d include folders under one -iprefix' % (rel, n))
 
 
+# The device trees' list in each vendor's folder (scripts/Makefile.dtbs, arm64's every board, D8) is one
+# shell command with an echo per board and, through if_changed, the same again in the .cmd file: NXP's
+# freescale folder came to well over 32767 (error 87).  make writes the list itself with $(file ...), no
+# shell; FORCE rewrites it each build (it is read by dtbs_install only).  Same rules as SHORT_INCLUDES.
+DTBS_LIST_OLD = '$(obj)/dtbs-list: $(dtb-y) FORCE\n\t$(call if_changed,gen_order)\n'
+DTBS_LIST_NEW = ('$(obj)/dtbs-list: $(dtb-y) FORCE\n'
+                 '\t$(file >$@)$(foreach m,$(real-prereqs),$(file >>$@,$(if $(filter %/dtbs-list,$m),'
+                 '$(file <$m),$m))) @:\n')
+
+
+def short_lists(src):
+    p = os.path.join(src, 'scripts', 'Makefile.dtbs')
+    if not os.path.exists(p):
+        return
+    t = open(p, encoding='utf-8', newline='').read()
+    if DTBS_LIST_NEW in t:
+        return
+    if t.count(DTBS_LIST_OLD) != 1:
+        die('short_lists: scripts/Makefile.dtbs changed upstream')
+    open(p, 'w', encoding='utf-8', newline='').write(t.replace(DTBS_LIST_OLD, DTBS_LIST_NEW))
+    print('kernel: scripts/Makefile.dtbs: the device trees\' lists written by make, not a shell')
+
+
 def unpack():
     """The source tree with our patches (its own folder per set of patches: srcdir)."""
     stamp = '.gemx-' + patch_hash()
     src = srcdir()
     if os.path.exists(os.path.join(src, stamp)):
         short_includes(src)
+        short_lists(src)
         return src
     if os.path.isdir(src):
         print('kernel: removing a half-made tree')
@@ -176,6 +200,7 @@ def unpack():
             die('patch failed: ' + p)
     print('kernel: %d host-program sources rewritten for LP64' % lp64_tree(src))
     short_includes(src)
+    short_lists(src)
     open(os.path.join(src, stamp), 'w').close()
     return src
 
@@ -226,42 +251,57 @@ KEEP = ['drivers/video']
 DENY = re.compile(r'DEBUG|(^|_)TESTS?($|_)|SELFTEST|KUNIT|COMPILE_TEST|WERROR|FAULT_INJECT|EVBUG|VERBOSE')
 # HD Audio's codecs bind as the controller finds them: built in, never modules (pc.config)
 BUILT_IN = re.compile(r'^SND_HDA_CODEC_')
+# the SoC families an architecture's kernel can run on (arm64's ARCH_* entries): every one turned on, so
+# their clocks, pins, power domains and interrupt controllers are there and every board's device tree is
+# built (the 'dtbs' target builds the trees of the families turned on)
+PLATFORMS = {'arm64': ['arch/arm64/Kconfig.platforms']}
+# On such an architecture a board also needs drivers Kconfig makes bool, not tristate: a SoC's IOMMU (Rockchip's
+# display driver depends on it), PCIe host, pins, clocks, timers, its serial port's console.  Every bool that
+# depends on a SoC family (an ARCH_* in its 'depends on') is turned on, and every bool the kernel's own
+# defconfig for the architecture turns on (what its maintainers found the boards need).
+DEFCONFIG = {'arm64': 'arch/arm64/configs/defconfig'}
 
 
 def kconfig_entries(src):
-    """Every config and menuconfig entry in DRIVER_DIRS' Kconfig files: {symbol: (type, prompted,
-    menuconfig, dir, selects)}; entries inside a choice are left out (their defaults pick one)."""
+    """Every config and menuconfig entry in DRIVER_DIRS' Kconfig files and the architecture's PLATFORMS
+    file: {symbol: (type, prompted, menuconfig, dir, selects, soc)}, soc true when it depends on a SoC family;
+    entries inside a choice are left out (their defaults pick one)."""
     found = {}
+    walks = []
     for top in DRIVER_DIRS:
         for root, dirs, files in os.walk(os.path.join(src, *top.split('/'))):
-            rel = os.path.relpath(root, src).replace('\\', '/')
-            for n in files:
-                if not n.startswith('Kconfig'):
+            walks.append((root, [n for n in files if n.startswith('Kconfig')]))
+    for f in PLATFORMS.get(arch.KARCH, []):
+        walks.append((os.path.join(src, *os.path.dirname(f).split('/')), [os.path.basename(f)]))
+    for root, names in walks:
+        rel = os.path.relpath(root, src).replace('\\', '/')
+        for n in names:
+            cur, choice = None, 0
+            for line in open(os.path.join(root, n), encoding='utf-8', errors='replace'):
+                s = line.strip()
+                m = re.match(r'(menuconfig|config)\s+(\w+)$', s)
+                if m:
+                    cur = [m.group(2), None, False, m.group(1) == 'menuconfig', rel, set(), False]
+                    if not choice:
+                        found.setdefault(cur[0], cur)
                     continue
-                cur, choice = None, 0
-                for line in open(os.path.join(root, n), encoding='utf-8', errors='replace'):
-                    s = line.strip()
-                    m = re.match(r'(menuconfig|config)\s+(\w+)$', s)
-                    if m:
-                        cur = [m.group(2), None, False, m.group(1) == 'menuconfig', rel, set()]
-                        if not choice:
-                            found.setdefault(cur[0], cur)
-                        continue
-                    if re.match(r'(choice|endchoice|menu|endmenu|if|endif|comment|source)\b', s):
-                        choice += 1 if s.startswith('choice') else -1 if s.startswith('endchoice') else 0
-                        cur = None
-                        continue
-                    if cur is None:
-                        continue
-                    m = re.match(r'(bool|tristate|def_bool|def_tristate)\b\s*(.*)', s)
-                    if m and cur[1] is None:
-                        cur[1] = m.group(1).replace('def_', '')
-                        # (a prompt in either quotes: IPMI's and some USB gadgets' are in single ones)
-                        cur[2] = cur[2] or (not m.group(1).startswith('def_') and m.group(2)[:1] in ('"', "'"))
-                    elif s.startswith('prompt'):
-                        cur[2] = True
-                    elif s.startswith('select '):
-                        cur[5].add(s.split()[1])
+                if re.match(r'(choice|endchoice|menu|endmenu|if|endif|comment|source)\b', s):
+                    choice += 1 if s.startswith('choice') else -1 if s.startswith('endchoice') else 0
+                    cur = None
+                    continue
+                if cur is None:
+                    continue
+                m = re.match(r'(bool|tristate|def_bool|def_tristate)\b\s*(.*)', s)
+                if m and cur[1] is None:
+                    cur[1] = m.group(1).replace('def_', '')
+                    # (a prompt in either quotes: IPMI's and some USB gadgets' are in single ones)
+                    cur[2] = cur[2] or (not m.group(1).startswith('def_') and m.group(2)[:1] in ('"', "'"))
+                elif s.startswith('prompt'):
+                    cur[2] = True
+                elif s.startswith('select '):
+                    cur[5].add(s.split()[1])
+                elif s.startswith('depends on') and re.search(r'\bARCH_\w+', s):
+                    cur[6] = True
     return {k: tuple(v[1:]) for k, v in found.items()}
 
 
@@ -294,9 +334,16 @@ def every_driver(src, obj, out, frags):
             if sym not in off and e[4] & off:
                 off.add(sym)
                 grew = True
+    defc = set()
+    if arch.KARCH in DEFCONFIG:
+        for line in open(os.path.join(src, *DEFCONFIG[arch.KARCH].split('/')), encoding='utf-8'):
+            m = re.match(r'CONFIG_(\w+)=y$', line.strip())
+            if m:
+                defc.add(m.group(1))
+    socs = arch.KARCH in PLATFORMS
     nm = nb = 0
     refused = []
-    for sym, (typ, prompted, menu, d, sel) in sorted(entries.items()):
+    for sym, (typ, prompted, menu, d, sel, soc) in sorted(entries.items()):
         if sym in mine or not prompted or DENY.search(sym) or inside(d, KEEP):
             continue
         if sel & off:                       # it would turn on what the fragments keep off (ublk: io_uring)
@@ -306,7 +353,8 @@ def every_driver(src, obj, out, frags):
         if typ == 'tristate' and not inside(d, NO_MODULES):
             lines.append('CONFIG_%s=%s' % (sym, 'y' if BUILT_IN.match(sym) else 'm'))
             nm += 1
-        elif typ == 'bool' and menu:
+        elif typ == 'bool' and (menu or d.startswith('arch/') or sym.startswith('ARCH_')      # a menu of drivers, a SoC
+                                or (socs and (soc or sym in defc))):       # a SoC's own, or the defconfig's
             lines.append('CONFIG_%s=y' % sym)
             nb += 1
     for fr in frags:
@@ -458,7 +506,8 @@ def objtool(src, obj):
 
 def modules(machine):
     """MACHINE's modules built (make modules, incremental) and installed for the slot, before the
-    image: the configuration's command line is the default one until build() sets the slot's."""
+    image: the configuration's command line is the default one until build() sets the slot's.  With
+    every driver on an architecture with PLATFORMS (arm64), every board's device tree too (D8)."""
     src, obj, out, nm = configure(machine, DEFAULT_CMDLINE)
     if not nm:
         return
@@ -467,8 +516,11 @@ def modules(machine):
     # vmlinux first: modpost checks the modules against vmlinux's exports (vmlinux.symvers), which a
     # `make modules` alone leaves as the last build had them -- an option newly built in (the sound core,
     # nf_conntrack) was then "undefined" for its modules
-    if make(src, ['-s', 'O=' + fw(obj), '-j' + str(os.cpu_count() or 4), 'vmlinux', 'modules']):
+    trees = every_driver_machine(machine) and arch.KARCH in PLATFORMS
+    if make(src, ['-s', 'O=' + fw(obj), '-j' + str(os.cpu_count() or 4), 'vmlinux', 'modules'] + (['dtbs'] if trees else [])):
         die('the modules failed')
+    if trees:
+        print('kernel: %d device trees' % device_trees(obj, out))
     modules_install(src, obj, out)
 
 
@@ -502,6 +554,24 @@ def build(machine, cmdline, ipe_policy=None, with_modules=True):
         modules_install(src, obj, out)
     print('kernel: built in %d s: %s (%d bytes)' % (took, os.path.join(out, image),
                                                   os.path.getsize(os.path.join(out, image))))
+
+
+def device_trees(obj, out):
+    """Every board's device tree and overlay the build made (D8 on arm64: /System/Drivers/DeviceTrees),
+    in their vendors' folders, copied to out/MACHINE/dtbs fresh; returns how many."""
+    top = os.path.join(obj, 'arch', arch.A['ksrc'], 'boot', 'dts')
+    dest = os.path.join(out, 'dtbs')
+    if os.path.isdir(dest):
+        shutil.rmtree(dest)
+    n = 0
+    for root, dirs, files in os.walk(top):
+        for f in files:
+            if f.endswith(('.dtb', '.dtbo')):
+                d = os.path.join(dest, os.path.relpath(root, top))
+                os.makedirs(d, exist_ok=True)
+                shutil.copyfile(os.path.join(root, f), os.path.join(d, f))
+                n += 1
+    return n
 
 
 def modinfo(ko):
@@ -565,7 +635,9 @@ def modules_install(src, obj, out):
                 os.remove(signed)
                 size = len(data)
         dep = [d.replace('-', '_') for d in dict(info).get('depends', '').split(',') if d]
-        return (name, ['alias %s %s' % (v, name) for k, v in info if k == 'alias'],
+        # an alias with a space (MediaTek's sound cards name themselves "mt2701 cs42448 soc card") matches
+        # no device's MODALIAS, and INIT's "alias PATTERN NAME" would read its second word as the module
+        return (name, ['alias %s %s' % (v, name) for k, v in info if k == 'alias' and not any(c.isspace() for c in v)],
                 '%s:%s' % (name, ''.join(' ' + d for d in dep)), size, not done)
 
     import concurrent.futures

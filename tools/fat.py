@@ -6,14 +6,31 @@
 #
 # 8.3 names are written as short entries alone, upper-case (the ESP's EFI\BOOT\BOOTX64.EFI ...); a longer
 # name gets VFAT's long entries before a ~N short one (X18: the Pi's LICENCE.broadcom and device trees).
-# 512-byte sectors, 4 sectors (2 KiB) per cluster, two FATs, 512 root entries.  The result is
-# what mkfs.vfat -F 16 makes; OVMF, the Mac mini's firmware and Linux read it.
+# 512-byte sectors, two FATs, 512 root entries; 2 KiB clusters up to 128 MB, twice that for each doubling
+# above (FAT16 has at most 65524 clusters).  The result is what mkfs.vfat -F 16 makes; OVMF, the Mac
+# mini's firmware and Linux read it.  size_mb(files) gives the size such an image needs.
 import os, struct, sys, time
 
 SECTOR = 512
-SPC = 4                                      # sectors per cluster
-CLUSTER = SECTOR * SPC
 ROOT_ENTRIES = 512
+
+
+def size_mb(files, least=64):
+    """the ESP's size for files ({dest: host path}): whole multiples of 64 MB, the least 64, with the files
+    and a quarter more (an update writes a larger kernel in a slot's place; X16's arm64 kernel is 26 MB)"""
+    need = sum(os.path.getsize(s) for s in files.values()) * 5 // 4 + 4 * 1024 * 1024
+    mb = least
+    while mb * 1024 * 1024 < need:
+        mb += 64
+    return mb
+
+
+def _spc(size_mb):
+    """sectors per cluster: 4 (2 KiB) up to 128 MB, doubled for each doubling above"""
+    spc = 4
+    while size_mb > 128 * spc // 4:
+        spc *= 2
+    return spc
 
 
 BAD = ' "*+,/:;<=>?[\\]|.'
@@ -87,6 +104,8 @@ def _entry(name11, attr, cluster, size):
 def make(image, size_mb, label, files):
     """files: {'EFI/BOOT/BOOTX64.EFI': host path, ...}"""
     total = size_mb * 1024 * 1024 // SECTOR
+    SPC = _spc(size_mb)
+    CLUSTER = SECTOR * SPC
     reserved = 4
     root_secs = ROOT_ENTRIES * 32 // SECTOR
     # FAT size: enough 16-bit entries for every data cluster
@@ -112,12 +131,12 @@ def make(image, size_mb, label, files):
     def alloc(nbytes):
         n = max(1, (nbytes + CLUSTER - 1) // CLUSTER)
         first = next_free[0]
+        if first + n > clusters + 2:
+            sys.exit('fat: %s (%d MB) is full' % (image, size_mb))
         for c in range(first, first + n):
             fat[c] = c + 1
         fat[first + n - 1] = 0xFFFF
         next_free[0] += n
-        if next_free[0] > clusters + 2:
-            sys.exit('fat: %s is full' % image)
         return first
 
     dir_cluster = {}

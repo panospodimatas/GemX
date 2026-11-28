@@ -34,7 +34,7 @@ DESKTOP = '/System/GEM/libexec/Desktop.gbx/Desktop.prg'
 CONSOLE = '/Applications/Console.gbx/Console.prg'
 LOG = '/tmp/atarirun.out'
 ATARI = '/home/gate/Atari'
-base0.OUT, base0.PORT = OUT, base0.PORT + 20        # (atarihdd.py's: beside a gate)
+base0.OUT, base0.PORT = OUT, base0.PORT + 5         # (atarihdd.py's: beside a gate)
 
 
 def machine():

@@ -62,7 +62,7 @@ def main(argv):
             os.remove(os.path.join(OUT, n))
     disk = os.path.join(OUT, 'disk.img')
     shutil.copyfile(src, disk)
-    base0.OUT, base0.PORT = OUT, base0.PORT + 20     # (beside a gate: its own folder and port)
+    base0.OUT, base0.PORT = OUT, base0.PORT + 5      # (beside a gate: its own folder and port; +5, never another arch's +10)
     m = base0.Machine(disk, 1)
     try:
         if not (m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()):
