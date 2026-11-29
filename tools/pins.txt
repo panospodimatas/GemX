@@ -510,6 +510,7 @@ rust-1.96.1 https://static.rust-lang.org/dist/rust-std-1.96.1-x86_64-pc-windows-
 rust-1.96.1 https://static.rust-lang.org/dist/rust-mingw-1.96.1-x86_64-pc-windows-gnu.tar.xz sha512:6d053f3f26292f5cfc1af8bd3209bb6f4b434b9dc86fd0627401051904ee03387824ad6ea39eaa33e05e0c3348ac91a5b682d5de297c21f499753b555250a828
 rust-1.96.1 https://static.rust-lang.org/dist/rust-std-1.96.1-x86_64-unknown-linux-musl.tar.xz sha512:71b7646aa9a41300ec98b86ee0a1da217ff05bde6df9fb55727f3e41a057d56e39d5e740fb85be63021b676d5addf2f71f312e5dd9bc1f73bcf63e4e9542337d
 rust-1.96.1 https://static.rust-lang.org/dist/rust-std-1.96.1-aarch64-unknown-linux-musl.tar.xz sha512:90f68858a75cd0024c0635f78d3271509ca5d44d6129af0b9567b2efdfa26457a355c38766888b450b37cd3652511d7cd0eaff47b3fcada53c7426c112751217
+rust-1.96.1 https://static.rust-lang.org/dist/rust-std-1.96.1-arm-unknown-linux-musleabihf.tar.xz sha512:32b2902c07f0be51415e0f3301251d1ca2c6c28461c5a6645c326534b8a241728605c5d9d74abb734e4705d2b8acce0a3dc14df18abfce5d92cba5ba7466ec8a
 # Hunspell's dictionaries, LibreOffice's (each dictionary's own licence beside it on the disk)
 libreoffice-26.8.3 https://download.documentfoundation.org/libreoffice/src/26.8.3/libreoffice-dictionaries-26.8.3.1.tar.xz sha512:8d41f3d0b8c65bdd43054f942c071e45de5f7568b4c1b7d6c367429582500eee34e1cbcc93ef528754dcfb0dbefaed24b418ae3e3a249d426d5597ac65601599
 # X11b: goffice 0.10.61 and Gnumeric 1.12.61, wv 1.2.9, Boost 1.92.0's headers, AbiWord 3.0.8; the NetBSD edition's N17b

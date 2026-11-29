@@ -34,7 +34,7 @@ HOST_OBJ = os.path.join(GEMX, 'obj', 'llvm-host')       # (the tablegen programs
 CROSS_OBJ = os.path.join(arch.OBJ, 'llvm-gemx')
 DEST = os.path.join(arch.OUT, 'devkit')
 LOADER = '/System/lib/' + arch.LOADER
-TARGET = {'x86_64': 'X86', 'aarch64': 'AArch64'}[arch.ARCH]   # LLVM's back end for the machine (X13e)
+TARGET = {'x86_64': 'X86', 'aarch64': 'AArch64', 'arm': 'ARM'}[arch.ARCH]   # LLVM's back end for the machine (X13e; arm X18e)
 CFG = arch.TRIPLE_FULL + '.cfg'
 fw = lambda p: p.replace('\\', '/')
 

@@ -1,0 +1,27 @@
+GemX (X18): dmix's mmap_commit moved its appl_ptr forward, then returned an error when the timer's start or
+the pointer's sync failed (an xrun found there), so a plugin over it (plug's format and rate converters)
+kept its own appl_ptr where it was: the two apart, and that plugin's next status asserted
+"status->appl_ptr == *pcm->appl.ptr" (snd_pcm_plugin_status).  Seen in mpv's Movies paused and resumed
+under QEMU emulating 32-bit ARM, where xruns come; a 700 MHz Pi 1 gets them too.  The frames are not mixed
+yet at that point (sync_area comes after), so the forward is undone and the error returned.
+--- a/src/pcm/pcm_dmix.c
++++ b/src/pcm/pcm_dmix.c
+@@ -814,12 +814,16 @@
+ 		return 0;
+ 	snd_pcm_mmap_appl_forward(pcm, size);
+ 	if (dmix->state == STATE_RUN_PENDING) {
+-		if ((err = snd_pcm_dmix_start_timer(pcm, dmix)) < 0)
++		if ((err = snd_pcm_dmix_start_timer(pcm, dmix)) < 0) {
++			snd_pcm_mmap_appl_backward(pcm, size);	/* GemX: not committed */
+ 			return err;
++		}
+ 	} else if (dmix->state == SND_PCM_STATE_RUNNING ||
+ 		   dmix->state == SND_PCM_STATE_DRAINING) {
+-		if ((err = snd_pcm_dmix_sync_ptr(pcm)) < 0)
++		if ((err = snd_pcm_dmix_sync_ptr(pcm)) < 0) {
++			snd_pcm_mmap_appl_backward(pcm, size);	/* GemX: not committed */
+ 			return err;
++		}
+ 	}
+ 	if (dmix->state == SND_PCM_STATE_RUNNING ||
+ 	    dmix->state == SND_PCM_STATE_DRAINING) {

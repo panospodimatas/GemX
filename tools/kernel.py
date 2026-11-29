@@ -59,7 +59,9 @@ def srcdir():
 
 def patches():
     out = []
-    for sub in ('linux', 'kbuild-win'):
+    # (patches\linux-ARCH: one architecture's alone -- the Pis' VideoCore services, X18d2 -- the others' trees and
+    # their hash untouched)
+    for sub in ('linux', 'linux-' + arch.ARCH, 'kbuild-win'):
         d = os.path.join(REPO, 'patches', sub)
         if os.path.isdir(d):
             out += [os.path.join(d, n) for n in sorted(os.listdir(d)) if n.endswith('.patch')]

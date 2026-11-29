@@ -15,6 +15,9 @@
 #     interpreter's (timed in a run without the compile reports), no JIT pool in the web process.
 # (The NetBSD edition's gate checked the same two views under PaX MPROTECT.)  WebKit's own allocator, libpas, since X14: the
 # JIT about 1.8 times the interpreter's speed (1.6 on musl's malloc).  A screenshot in out\web2.
+# On 32-bit ARM (X18, D37) JavaScriptCore has no JIT by default (upstream's: jitEnabledByDefault() is 64-bit only)
+# and no WebAssembly: the page's loop in the interpreter, its result right, no compile reports, no JIT pool and no
+# mapping both writable and executable; the JIT-off and timing runs would be the same run there and are left out.
 import os, re, shutil, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -28,7 +31,9 @@ import web0  # noqa: E402
 OUT = os.path.join(os.path.dirname(base0.OUT), 'web2')
 GEM = '/System/GEM/libexec/GEM.PRG'
 WEB = '/home/gate/web'
-RESULT = r'^WEBWIN js JIT 999718 ms (\d+) wasm 1783293664$'
+JIT = base0.ARCH != 'arm'               # (32-bit ARM: the interpreter alone, X18)
+RESULT = r'^WEBWIN js JIT 999718 ms (\d+) wasm %s$' % ('1783293664' if JIT else 'none')
+LIMIT = (12 if JIT else 40) * base0.SLOW  # webwin's limit after its 60 s (the interpreter under TCG took 86 s, X18)
 # the web process's anonymous executable mappings, in MB: "addr-addr perms off dev inode" with no path
 # the web process's executable mappings and the JIT's memfd views: "MAP perms start end path"
 MAPS = ("for p in /proc/[0-9]*; do grep -q WPEWebProcess $p/cmdline 2>/dev/null || continue; "
@@ -83,7 +88,7 @@ def main(argv):
     def run(name, env):
         log = '/tmp/%s.out' % name
         base0.ssh('cd /tmp; (env %s %s /X %s/webwin +file://%s/jit.html +%d +640 +420 > %s 2>&1) </dev/null >/dev/null 2>&1 &'
-                  % (env, GEM, WEB, WEB, 12 * base0.SLOW, log), timeout=30)   # (TCG: webwin's limit 60 s + that)
+                  % (env, GEM, WEB, WEB, LIMIT, log), timeout=30)   # (TCG: webwin's limit 60 s + that)
         text = wait_for(log, r'^WEBWIN (js|load failed)')
         maps = base0.ssh(MAPS, timeout=30)[1]
         open(os.path.join(OUT, name + '-maps.log'), 'w', encoding='utf-8').write(maps)
@@ -97,14 +102,23 @@ def main(argv):
         check('INIT ready, SSH; webwin and jit.html in ~/web', up and ok)
 
         log, text, maps, jit_ms = run('jit', 'JSC_reportCompileTimes=true')
-        check("the page with the JIT: the loop's and WebAssembly's results (%s ms)" % jit_ms, jit_ms is not None,
-              text[-600:])
         tiers = set(re.findall(r'^Optimized work#.*? using (\w+) with ', text, re.M))
-        check('the loop compiled by the baseline JIT, DFG and FTL (%s)' % ', '.join(sorted(tiers)),
-              'Baseline' in tiers and 'DFG' in tiers and any(t.startswith('FTL') for t in tiers), text[-800:])
-        v = views(maps)
-        check("the JIT's pool: two views of one memfd, read-execute (%s MB) and read-write (%s MB)"
-              % (v.get('r-xs'), v.get('rw-s')), v.get('r-xs', 0) >= 500 and v.get('rw-s') == v.get('r-xs'), maps[-500:])
+        if not JIT:
+            check("the page in the interpreter: the loop's result, no WebAssembly (%s ms)" % jit_ms,
+                  jit_ms is not None, text[-600:])
+            check('nothing compiled: no JIT on 32-bit ARM (%s)' % (', '.join(sorted(tiers)) or 'no tiers'),
+                  not tiers, text[-800:])
+            check('no JIT pool in the web process (%s)' % (views(maps) or 'no views'), maps and not views(maps),
+                  maps[-500:])
+        else:
+            check("the page with the JIT: the loop's and WebAssembly's results (%s ms)" % jit_ms, jit_ms is not None,
+                  text[-600:])
+            check('the loop compiled by the baseline JIT, DFG and FTL (%s)' % ', '.join(sorted(tiers)),
+                  'Baseline' in tiers and 'DFG' in tiers and any(t.startswith('FTL') for t in tiers), text[-800:])
+            v = views(maps)
+            check("the JIT's pool: two views of one memfd, read-execute (%s MB) and read-write (%s MB)"
+                  % (v.get('r-xs'), v.get('rw-s')), v.get('r-xs', 0) >= 500 and v.get('rw-s') == v.get('r-xs'),
+                  maps[-500:])
         check('no mapping in the web process both writable and executable (%d)' % len(wx(maps)), maps and not wx(maps),
               '\n'.join(wx(maps))[-500:])
         time.sleep(3 * base0.SLOW)
@@ -112,19 +126,20 @@ def main(argv):
         ppm = os.path.join(OUT, 'jit.ppm')
         m.screendump(ppm)
         base0.png_from_ppm(ppm, os.path.join(OUT, 'jit.png'))
-        wait_for(log, r'^GEM: ended', secs=60)
-        # the JIT's time without the compile reports (they are written as the loop runs)
-        log, text, _, jit_ms = run('jit-time', 'JSC_useJIT=true')
-        wait_for(log, r'^GEM: ended', secs=60)
+        wait_for(log, r'^GEM: ended', secs=LIMIT + 60)
+        if JIT:
+            # the JIT's time without the compile reports (they are written as the loop runs)
+            log, text, _, jit_ms = run('jit-time', 'JSC_useJIT=true')
+            wait_for(log, r'^GEM: ended', secs=60)
 
-        log, text, maps, int_ms = run('nojit', 'JSC_useJIT=false')
-        check('the page with the JIT off: the same results (%s ms)' % int_ms, int_ms is not None, text[-600:])
-        # (the NetBSD edition saw 3 times; GemX's WebKit on musl's malloc 1.6 times, on libpas (X14) 1.8)
-        check("the JIT well ahead of the interpreter (%s ms against %s ms)" % (jit_ms, int_ms),
-              jit_ms is not None and int_ms is not None and jit_ms * 1.5 <= int_ms)
-        check("with the JIT off, no JIT pool in the web process (%s)" % (views(maps) or 'no views'),
-              not views(maps), maps[-500:])
-        wait_for(log, r'^GEM: ended', secs=60)
+            log, text, maps, int_ms = run('nojit', 'JSC_useJIT=false')
+            check('the page with the JIT off: the same results (%s ms)' % int_ms, int_ms is not None, text[-600:])
+            # (the NetBSD edition saw 3 times; GemX's WebKit on musl's malloc 1.6 times, on libpas (X14) 1.8)
+            check("the JIT well ahead of the interpreter (%s ms against %s ms)" % (jit_ms, int_ms),
+                  jit_ms is not None and int_ms is not None and jit_ms * 1.5 <= int_ms)
+            check("with the JIT off, no JIT pool in the web process (%s)" % (views(maps) or 'no views'),
+                  not views(maps), maps[-500:])
+            wait_for(log, r'^GEM: ended', secs=60)
         base0.ssh('poweroff')
         m.ended(60)
     finally:

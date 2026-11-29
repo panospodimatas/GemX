@@ -105,14 +105,16 @@ int main(void)
 
     order = g_string_new("");
     GMainLoop *loop = g_main_loop_new(NULL, FALSE);
-    g_timeout_add(50, on_timeout, loop);
+    /* 300 ms: the loop's first pass must come before the timeout is due, or the timeout (the higher priority)
+     * runs first -- under TCG emulating 32-bit ARM that pass alone took over 100 ms (X18) */
+    g_timeout_add(300, on_timeout, loop);
     g_idle_add(on_idle, NULL);
     gint64 t0 = g_get_monotonic_time();
     g_main_loop_run(loop);
     gint64 ms = (g_get_monotonic_time() - t0) / 1000;
-    snprintf(what, sizeof(what), "the main loop: the idle, then the 50 ms timeout (%s, %lld ms)", order->str,
+    snprintf(what, sizeof(what), "the main loop: the idle, then the 300 ms timeout (%s, %lld ms)", order->str,
              (long long)ms);
-    check(!strcmp(order->str, "IT") && ms >= 45 && ms < 2000, what);
+    check(!strcmp(order->str, "IT") && ms >= 290 && ms < 3000, what);
     g_main_loop_unref(loop);
 
     char *path = g_build_filename(g_get_tmp_dir(), "glibt.txt", NULL);

@@ -513,6 +513,8 @@ RECIPES = {
         '-Dauto_features=disabled', '-Dautodetect=enabled', '-Disomp4=enabled', '-Dmatroska=enabled',
         '-Daudioparsers=enabled', '-Dwavparse=enabled', '-Did3demux=enabled', '-Dapetag=enabled', '-Daudiofx=enabled',
         '-Dexamples=disabled', '-Dtests=disabled', '-Dnls=enabled', '-Ddoc=disabled', '-Dorc=disabled'],
+        # (the Pis' VideoCore by bcm2835-codec: v4l2h264dec, a stateful memory-to-memory decoder, X18d2)
+        'meson_arm': ['-Dv4l2=enabled', '-Dv4l2-gudev=disabled', '-Dv4l2-libv4l2=disabled'],
         'deps': ['gst-plugins-base']},
     'gst-plugins-bad': {'style': 'meson', 'meson': [
         '-Dauto_features=disabled', '-Dvideoparsers=enabled', '-Ddebugutils=enabled', '-Dsubenc=enabled',
@@ -816,6 +818,8 @@ def build_ffmpeg(src, obj, dest, env, runner):
             '--enable-shared', '--disable-static', '--disable-debug', '--disable-stripping', '--disable-doc',
             '--disable-x86asm', '--disable-autodetect', '--enable-vaapi', '--enable-libdrm', '--enable-zlib',
             '--enable-pthreads', '--disable-ffplay']
+    if arch.ARCH == 'arm':
+        args.append('--enable-v4l2-m2m')    # (the Pis' VideoCore by bcm2835-codec: h264_v4l2m2m and the rest, X18d2)
     runner([os.path.join(hostw.BIN, 'busybox.exe'), 'sh', '-c', '%s/configure %s' % (rel, ' '.join(
         "'%s'" % a for a in args))], obj)
     make = os.path.join(hostw.BIN, 'make.exe')
@@ -993,6 +997,10 @@ def build_wpe(src, obj, dest, env, runner):
     flags = '-O2 -fstack-protector-strong ' + arch.STACK_CLASH
     if arch.ARCH == 'aarch64':
         flags += ' -mno-outline-atomics'           # (HARDEN's: atomics inline on arm64)
+    if arch.ARCH == 'arm':
+        # ARMv7 alone (D37): the Pi 2's Cortex-A7, the Pi 3's A53 running it too -- Thumb-2 for JavaScriptCore's JIT,
+        # NEON, the divide instructions; the ARMv6 sysroot's libraries beneath it run there as they are (X18e)
+        flags += ' -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mthumb'
     args = [sysroot.CMAKE, '-G', 'Ninja', '-S', fw(src), '-B', fw(build), '-DCMAKE_MAKE_PROGRAM=' + fw(sysroot.NINJA),
             '-DCMAKE_SYSTEM_NAME=Linux', '-DCMAKE_SYSTEM_PROCESSOR=' + arch.A['cmake'], '-DCMAKE_BUILD_TYPE=Release',
             '-DCMAKE_C_COMPILER=' + w('clang'), '-DCMAKE_CXX_COMPILER=' + w('clang'), '-DCMAKE_ASM_COMPILER=' + w('clang'),
@@ -1134,7 +1142,10 @@ def build_rsvg(src, obj, dest, env, runner):
     so = os.path.join(work, 'librsvg-2.so.2')
     cc = env['CC'].split()
     exe = shutil.which(cc[0], path=env['PATH'])
-    runner([exe] + cc[1:] + env['LDFLAGS'].split() + ['-shared', '-Wl,-soname,librsvg-2.so.2', '-o', so,
+    # (not arm's compiler-rt archive from LDFLAGS: Rust's compiler_builtins, whole in the archive, has the same
+    # __aeabi_idiv and the like, and lld would take compiler-rt's first -- duplicates; X18)
+    ld = [f for f in env['LDFLAGS'].split() if 'libclang_rt.builtins' not in f]
+    runner([exe] + cc[1:] + ld + ['-shared', '-Wl,-soname,librsvg-2.so.2', '-o', so,
            '-Wl,--whole-archive', a, '-Wl,--no-whole-archive', '-Wl,--gc-sections', '-Wl,-Bsymbolic-functions',
            '-Wl,--version-script=' + ver.replace('\\', '/')] + list(dict.fromkeys(libs)), work)
     put(dest, 'usr/lib/librsvg-2.so.2', open(so, 'rb').read())

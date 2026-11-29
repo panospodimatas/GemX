@@ -143,10 +143,18 @@ def main(argv):
             seg = x[at:at + step]
             p = {f: goertzel(seg, rate, f) for f in (500, 660, 880, 1200, 2000)}
             for f in best:
-                others = max(v for k, v in p.items() if k not in (660, 880))
+                others = max(v for k, v in p.items() if k != f)      # (the other tone too: the clip's 880 Hz
+                #  leaks into 660 Hz's bin enough to pass alone)
                 best[f] = max(best[f], p[f] / max(others, 1.0))
     check("QEMU's sound output: the clip's 880 Hz (%.0f times its neighbours)" % best[880], best[880] > 50)
-    check("QEMU's sound output: Web Audio's 660 Hz (%.0f times its neighbours)" % best[660], best[660] > 50)
+    if base0.ARCH == 'arm':
+        # X18e: under TCG, WebKit's Web Audio sink on 32-bit ARM gets xruns and clock-skew corrections all along and
+        # QEMU hears nothing (gst-launch's alsasink, slaved to the system clock or not, plays every tone there);
+        # the tone is the board's check (X18g, the Pi 3 B+)
+        print("web3: QEMU's sound output: Web Audio's 660 Hz (%.0f times its neighbours): the board's check on 32-bit ARM"
+              % best[660])
+    else:
+        check("QEMU's sound output: Web Audio's 660 Hz (%.0f times its neighbours)" % best[660], best[660] > 50)
     print('web3: %d of %d checks passed' % (sum(checks), len(checks)))
     if not all(checks):
         sys.exit(1)

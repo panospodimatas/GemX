@@ -137,6 +137,11 @@ def said(m, pat):
 
 
 def main(argv):
+    if base0.ARCH == 'arm':
+        # the Pis have no UEFI: their trial start is the firmware's tryboot (D36), which QEMU does not run (it starts
+        # slot A's kernel itself) -- tried on the boards, X18g
+        print('upd0: SKIPPED on 32-bit ARM: the trial start is the Pi firmware\'s tryboot, tried on the boards (X18g)')
+        return
     src = argv[0] if argv else os.path.join(base0.OUT, 'disk.img')
     if not os.path.exists(src):
         sys.exit('upd0: no %s (py -I tools\\mkdisk.py base0)' % src)
