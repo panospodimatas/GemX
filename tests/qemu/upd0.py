@@ -10,7 +10,10 @@
 # whose public half every slot has as /System/GEM/share/keys/GEMX.PEM).  From V2.UPD's header four small
 # files are made: OTHER.UPD (signed by a key the machine does not trust), SIGNED.UPD (its version changed
 # after signing), SAME.UPD (signed, but GemX 0.8.0: not newer), BIG.UPD (signed, a system larger than the
-# slot).  They go to /tmp over SSH; the gate person (an admin) asks admind's UPDATE, which runs
+# slot).  They go to /tmp over SSH; V2.UPD itself is on a USB stick (tools/fat.py's FAT, UPDATES), which
+# MEDIAD mounts on /Media/UPDATES at every start -- as a person brings an update, and so the machine needs no
+# more memory than any other gate's (the updater reads the file where it is; /tmp is tmpfs, half the memory,
+# and base0's Data too small for 1.2 GB).  The gate person (an admin) asks admind's UPDATE, which runs
 # /System/libexec/update as root.  The machine is started seven times (QEMU ends at each restart; the
 # firmware's variables, efivars.fd, are kept between them):
 #   1. slot A, GemX 0.8.0: the updater made the boot entries Boot0A00 and Boot0B00 and put A first; the
@@ -34,13 +37,16 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, 'tools'))
 import base0  # noqa: E402
+import fat  # noqa: E402
 import gemx  # noqa: E402
 import mkdisk  # noqa: E402
 import mkupdate  # noqa: E402
 import p256  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'upd0')
-MEM = '4G'                  # the machine's memory (see boot())
+STICK = os.path.join(OUT, 'stick.img')
+MEM = '1G'                  # the machine's memory: V2.UPD is on the stick, not in /tmp (see boot())
+UPD = '/Media/UPDATES/V2.UPD'   # V2.UPD on the stick, as MEDIAD mounts it
 PW = mkdisk.GATE_PASSWORD
 OLD, NEW = mkdisk.SYSTEM_VERSION, mkdisk.UPDATE_VERSION
 
@@ -125,10 +131,15 @@ def admin(action, timeout=600):
 
 
 def boot(disk, n, gem_display=True):
-    # 4 GB: /tmp (tmpfs, half the memory) holds V2.UPD, the whole system with every driver and the firmware (X16:
-    # 1.2 GB packed); base0's Data is too small for it
-    m = base0.Machine(disk, 40 + n, vga='std' if gem_display else 'none', mem=MEM)
+    # the stick with V2.UPD (the whole system with every driver and the firmware, X16: 1.2 GB packed) on xHCI;
+    # MEDIAD's mount waited for, the stick being there before INIT
+    m = base0.Machine(disk, 40 + n, vga='std' if gem_display else 'none', mem=MEM,
+                      extra=['-device', 'qemu-xhci,id=xhci', '-drive', 'if=none,id=upd,format=raw,file=' + STICK,
+                             '-device', 'usb-storage,drive=upd,bus=xhci.0,removable=on'])
     up = m.wait_for(r'^GemX INIT: ready$', 180) and base0.ssh_ready()
+    t = time.time() + 40
+    while up and base0.ssh('test -f ' + UPD)[0] != 0 and time.time() < t:
+        time.sleep(2)
     return m, up
 
 
@@ -149,6 +160,8 @@ def main(argv):
     v2 = os.path.join(OUT, 'V2.UPD')
     if not os.path.exists(v2) or os.path.getmtime(v2) < os.path.getmtime(src):
         mkdisk.update(v2)
+    # the stick: made again each time (the gate changes one of V2.UPD's bytes on it and back)
+    fat.make(STICK, (os.path.getsize(v2) >> 20) + 160, 'UPDATES', {'V2.UPD': v2})
     small = small_files(v2)
     for name, data in small.items():
         open(os.path.join(OUT, name), 'wb').write(data)
@@ -175,8 +188,10 @@ def main(argv):
         ok = put_file(admintest, 'admintest') and base0.ssh('chmod 755 ~/admintest')[0] == 0
         for name in small:
             ok &= put_file(os.path.join(OUT, name), '/tmp/' + name)
-        ok &= put_file(v2, '/tmp/V2.UPD')
-        check('1: admintest and the update files in /tmp (V2.UPD %d MB)' % (os.path.getsize(v2) >> 20), ok)
+        r, out = base0.ssh('wc -c < ' + UPD)
+        ok &= r == 0 and out.strip() == str(os.path.getsize(v2))
+        check('1: admintest and the update files in /tmp, V2.UPD (%d MB) on the stick in /Media/UPDATES'
+              % (os.path.getsize(v2) >> 20), ok, out)
         code, out = admin('UPDATE status')
         check('1: update status: running GemX-A, the firmware starts GemX-A',
               code == 0 and 'running: GemX-A' in out and 'the firmware starts: GemX-A' in out, out)
@@ -186,19 +201,20 @@ def main(argv):
                                  ('BIG.UPD', 16, 'does not fit GemX-B')):
             code, out = admin('UPDATE install /tmp/' + name)
             check('1: %s refused (%d): %s' % (name, want, what), code == want and what in out, out)
-        flip = "dd if=/tmp/V2.UPD bs=1 skip=%d count=1 2>/dev/null | od -An -tu1" % flip_at
+        flip = "dd if=/Media/UPDATES/V2.UPD bs=1 skip=%d count=1 2>/dev/null | od -An -tu1" % flip_at
         r, b = base0.ssh(flip, timeout=30)
         byte = int(b.split()[0]) if b.split() else 0
-        base0.ssh("printf \"$(printf '\\\\%%03o' %d)\" | dd of=/tmp/V2.UPD bs=1 seek=%d count=1 conv=notrunc 2>/dev/null"
+        base0.ssh("printf \"$(printf '\\\\%%03o' %d)\" | dd of=/Media/UPDATES/V2.UPD bs=1 seek=%d count=1 conv=notrunc 2>/dev/null"
                   % (byte ^ 0x55, flip_at), timeout=30)
-        code, out = admin('UPDATE install /tmp/V2.UPD')
+        code, out = admin('UPDATE install ' + UPD)
         check('1: V2.UPD with a byte of its packed system changed: refused (15), nothing written',
               code == 15 and 'does not match the signed checksums' in out and 'writing' not in out, out)
-        base0.ssh("printf \"$(printf '\\\\%%03o' %d)\" | dd of=/tmp/V2.UPD bs=1 seek=%d count=1 conv=notrunc 2>/dev/null"
+        base0.ssh("printf \"$(printf '\\\\%%03o' %d)\" | dd of=/Media/UPDATES/V2.UPD bs=1 seek=%d count=1 conv=notrunc 2>/dev/null"
                   % (byte, flip_at), timeout=30)
-        code, out = admin('UPDATE install /tmp/V2.UPD')
+        code, out = admin('UPDATE install ' + UPD)
         check('1: V2.UPD installed into GemX-B, tried at the next start',
-              code == 0 and 'GemX %s is in GemX-B: it is tried at the next start' % NEW in out, out)
+              code == 0 and 'GemX %s is in GemX-B: it is tried at the next start' % NEW in out,
+              'code %d: %s' % (code, out))
         code, out = admin('UPDATE status')
         check('1: update status: next start only GemX-B, a trial', 'next start only: GemX-B' in out and
               'trial: GemX-B, GemX %s, from GemX-A' % NEW in out, out)
@@ -228,10 +244,7 @@ def main(argv):
         r, out = base0.ssh('cat /proc/cmdline; cat /System/GEM/share/SystemVersion', timeout=30)
         check('3: slot A again, GemX %s' % OLD, up and 'PARTLABEL=GemX-A' in out and OLD in out, out)
         code, out = admin('DELETE GEM.OFF')
-        code2, out2 = admin('UPDATE install /tmp/V2.UPD') if base0.ssh('test -f /tmp/V2.UPD')[0] == 0 else (-1, '')
-        if code2 != 0:
-            put_file(v2, '/tmp/V2.UPD')
-            code2, out2 = admin('UPDATE install /tmp/V2.UPD')
+        code2, out2 = admin('UPDATE install ' + UPD)
         check('3: GEM on (GEM.OFF away); V2.UPD into GemX-B again, a trial', code == 0 and code2 == 0, out + out2)
         base0.ssh('poweroff')
         m.ended(90)
@@ -252,10 +265,7 @@ def main(argv):
         # ---- 5. slot A: V2.UPD into B a third time; then B's system damaged on the disk ----
         m, up = boot(disk, 5)
         r, out = base0.ssh('cat /proc/cmdline', timeout=30)
-        code, out2 = admin('UPDATE install /tmp/V2.UPD') if base0.ssh('test -f /tmp/V2.UPD')[0] == 0 else (-1, '')
-        if code != 0:
-            put_file(v2, '/tmp/V2.UPD')
-            code, out2 = admin('UPDATE install /tmp/V2.UPD')
+        code, out2 = admin('UPDATE install ' + UPD)
         check('5: slot A; V2.UPD into GemX-B again, a trial', up and 'PARTLABEL=GemX-A' in out and code == 0,
               out + out2)
         base0.ssh('poweroff')
