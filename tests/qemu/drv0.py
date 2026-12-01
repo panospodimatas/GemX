@@ -22,7 +22,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, 'tools'))
 import arch, base0  # noqa: E402
 
-KOUT = os.path.join(arch.OUT, 'kernel', arch.MACHINE)
+KOUT = os.path.join(os.path.dirname(base0.OUT), 'kernel', arch.MACHINE)  # (beside base0's folder: GEMX_CPU's and GEMX_MEM's own copies)
 # drivers a PC is likely to need, each a module of its own: graphics, wired and wireless network, Bluetooth,
 # sound, storage controllers, input, cameras, Thunderbolt, virtual machines' devices
 WANTED_PC = ['i915', 'xe', 'amdgpu', 'radeon', 'nouveau', 'virtio_gpu', 'vmwgfx', 'e1000e', 'igb', 'igc', 'r8169', 'tg3',

@@ -21,9 +21,12 @@ QEMU = os.path.join(QEMU_DIR, 'qemu-system-%s.exe' % ARCH)
 # lacks (SSE4.2, POPCNT, AVX ...) faults instead of running on the host's CPU; its own folder and port
 CPU = os.environ.get('GEMX_CPU') if ARCH == 'x86_64' else None
 SLOW = 6 if ARCH != 'x86_64' else 4 if CPU else 1     # (TCG: the waits that much longer)
+# GEMX_MEM=512M (x86_64 only): every machine of the gates with that much memory, whatever the gate asks for -- the
+# smallest machine GemX is meant for; its own folder and port, as GEMX_CPU's
+MEM = os.environ.get('GEMX_MEM') if ARCH == 'x86_64' and not CPU else None
 VARS = os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if ARCH == 'x86_64' else 'edk2-arm-vars.fd')  # (the firmware's variables, copied per run)
-OUT = os.path.join('D:\\claudelocal', 'gemx', ('out-cpu' if CPU else 'out') if ARCH == 'x86_64' else 'out-' + ARCH, 'base0')
-PORT = {'x86_64': 2239 if CPU else 2231, 'aarch64': 2241}.get(ARCH, 2251)  # (beside an x86 gate: their own ports)
+OUT = os.path.join('D:\\claudelocal', 'gemx', ('out-cpu' if CPU else 'out-mem' if MEM else 'out') if ARCH == 'x86_64' else 'out-' + ARCH, 'base0')
+PORT = {'x86_64': 2239 if CPU else 2238 if MEM else 2231, 'aarch64': 2241}.get(ARCH, 2251)  # (beside an x86 gate: their own ports)
 # X18: 32-bit ARM on QEMU's virt (a Cortex-A7, virtio on MMIO) or a Pi (raspi2b: the SD card, USB's network);
 # QEMU runs no Pi firmware, so slot A's kernel (beside the disk) and the board's device tree are given to it
 BOARD = os.environ.get('BASE0_BOARD', 'virt') if ARCH == 'arm' else None
@@ -49,6 +52,7 @@ class Machine:
                  kernel=None):
         # kernel (32-bit ARM): slot A's kernel when it is not beside the disk -- a gate's copy of another disk, as
         # dev0's in run.img (each disk's kernel holds its own verity root hash)
+        mem = MEM or mem
         self.log = os.path.join(OUT, 'serial%d.log' % n)
         if os.path.exists(self.log):
             os.remove(self.log)
