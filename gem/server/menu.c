@@ -253,6 +253,10 @@ static void desk_menu(short first, short desk)
     tree[desk].ob_height = y;
     if (acc && tree[desk].ob_width < iw)
         tree[desk].ob_width = iw;
+    /* every item as wide as the box: the program's own (About and its line) were made for a narrower one, and a line
+     * is drawn across its item (objc.c), so it stopped short of the box's edge */
+    for (short c = ob_head(tree, desk); c != NIL && c != desk; c = ob_next(tree, c))
+        tree[c].ob_width = tree[desk].ob_width;
     desk_box = desk;
 }
 
