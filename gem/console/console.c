@@ -1153,6 +1153,9 @@ int main(int argc, char **argv)
         else
             given = atoi(argv[++k]);
     }
+    if (given >= 0)
+        rows = 25;                          /* GEM68's TOS screen: the ST's 80 by 25 (SYSINFO's 25th line scrolled
+                                             * its first away in 24) */
     testing = test;
     char prog[256], args[256] = "";
     if (k < argc) {
@@ -1233,9 +1236,9 @@ int main(int argc, char **argv)
     const char *base = strrchr(prog, '/');
     snprintf(title, sizeof(title), " %s ", base ? base + 1 : prog);
     wind_set_str(win, WF_NAME, title);
-    /* 80 columns by 24 rows where they fit, else what does */
+    /* 80 columns by 24 rows (25: GEM68's TOS screen) where they fit, else what does */
     short ox, oy, ow, oh;
-    wind_calc(WC_BORDER, WKIND, 0, 0, 80 * CW, 24 * CH, &ox, &oy, &ow, &oh);
+    wind_calc(WC_BORDER, WKIND, 0, 0, cols * CW, rows * CH, &ox, &oy, &ow, &oh);
     if (ow > full.g_w)
         ow = full.g_w;
     if (oh > full.g_h)

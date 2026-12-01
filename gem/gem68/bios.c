@@ -94,7 +94,10 @@ void con_parent(const char *path)
     char exe[64], parent[PATH_MAX];
     snprintf(exe, sizeof(exe), "/proc/%d/exe", (int)getppid());
     ssize_t len = readlink(exe, parent, sizeof(parent) - 1);
-    by_gem = len > 8 && !memcmp(parent + len - 8, "/GEM.PRG", 8);
+    /* GEM.PRG's (the Desktop's double click), or another GEM68's -- a program an Atari program ran with Pexec 0
+     * (Pure C's Run: its HELLO.PRG's printf had gone to GEM.PRG's log) */
+    by_gem = (len > 8 && !memcmp(parent + len - 8, "/GEM.PRG", 8)) ||
+             (len > 10 && !memcmp(parent + len - 10, "/GEM68.PRG", 10));
 }
 
 static int asked, saved_in = -1, saved_out = -1;     /* a child's window: the parent's console kept to go back to */
@@ -133,15 +136,20 @@ static int visible(const uint8_t *t, size_t n)
     return seen;
 }
 
-static void console_window(const uint8_t *txt, size_t len)
+/* whether a window may yet be made for this output: GEM.PRG's (or a GEM68's) program, no window of its own, no
+ * terminal, not asked yet */
+static int window_may_come(void)
 {
-    if (asked || G.windowed || isatty(1) || !visible(txt, len))
+    return !asked && by_gem && !G.windowed && !isatty(1);
+}
+
+static void console_window(void)
+{
+    if (!window_may_come())
         return;
     asked = 1;
     if (getenv("GEM68TRACE"))
-        fprintf(stderr, "GEM68: console text, no window of its own; GEM.PRG's: %d\n", by_gem);
-    if (!by_gem)
-        return;                             /* a shell's, a gate's: its output where it was sent */
+        fprintf(stderr, "GEM68: console text, no window of its own: a Console window\n");
     int m, s;
     if (openpty(&m, &s, NULL, NULL, NULL) < 0)
         return;
@@ -173,11 +181,38 @@ static void console_window(const uint8_t *txt, size_t len)
         close(s);
 }
 
+static void con_emit(const uint8_t *s, size_t n);
+
+/* the console's output.  While a window may yet come (window_may_come), what has nothing to see -- VT52's escapes,
+ * a bell, a line's end -- is held, and given to the window first when the first character to see makes it: SYSINFO's
+ * ESC Y before its MEMBOTTOM line had gone to GEM.PRG's log, the line then at the window's top left (2026-12-01) */
 void con_out(const uint8_t *s, size_t n)
+{
+    static uint8_t held[2048];
+    static size_t nheld;
+    if (window_may_come()) {
+        if (!visible(s, n)) {
+            if (nheld + n <= sizeof(held)) {
+                memcpy(held + nheld, s, n);
+                nheld += n;
+                return;
+            }
+            con_emit(held, nheld);          /* (too much to hold: out as before) */
+            nheld = 0;
+            con_emit(s, n);
+            return;
+        }
+        console_window();
+        con_emit(held, nheld);
+        nheld = 0;
+    }
+    con_emit(s, n);
+}
+
+static void con_emit(const uint8_t *s, size_t n)
 {
     static int esc, need;
     static uint8_t args[2];
-    console_window(s, n);
     for (size_t i = 0; i < n; i++) {
         uint8_t c = s[i];
         if (G.plain) {

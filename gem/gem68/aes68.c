@@ -273,6 +273,21 @@ static OBJECT *shadow(uint32_t at)
     return t->o;
 }
 
+/* GEM68TRACE=5: a tree objc_draw draws, object by object */
+static void trace_tree(uint32_t at)
+{
+    static int ttrace = -1;
+    if (ttrace < 0)
+        ttrace = getenv("GEM68TRACE") && atoi(getenv("GEM68TRACE")) >= 5;
+    struct shadow *t = ttrace && at ? shadow_of(A(at)) : NULL;
+    for (int i = 0; t && i < t->n; i++) {
+        OBJECT *o = &t->o[i];
+        fprintf(stderr, "GEM68:   tree %06X #%d type %04X flags %04X state %04X %d,%d %dx%d spec %08X \"%s\"\n",
+                (unsigned)A(at), i, o->ob_type, o->ob_flags, o->ob_state, o->ob_x, o->ob_y, o->ob_width,
+                o->ob_height, (unsigned)t->s[i].spec, t->s[i].text);
+    }
+}
+
 static struct shadow *shadow_native(const OBJECT *o)
 {
     for (int i = 0; i < MAX_TREES; i++)
@@ -660,6 +675,8 @@ void aes68(uint32_t pb)
     case 50: case 54: case 55: case 56: case 75: case 76:
         tree = shadow(ai68[0]);
         ai[0] = tree;
+        if (op == 42)
+            trace_tree(ai68[0]);
         if (op == 30)
             menu_tree = in[0] && tree ? shadow_native(tree) : NULL;
         break;
@@ -858,7 +875,11 @@ void aes68(uint32_t pb)
         break;
     }
     if (!done) {
-        short ctl[5] = { op, 16, (short)rw(a_c + 4), 4, (short)rw(a_c + 8) };
+        /* control[1], the intin words, the program's own: the AES tells some calls of another dialect by it --
+         * appl_getinfo from GEM/3's xgrf_stepcalc (6), form_popup from xfrm_popup -- and a flat 16 made every Atari
+         * program's appl_getinfo(0) GEM/3's: font height 0, Papyrus's popups' text a pixel high (2026-12-01) */
+        short nin = (short)rw(a_c + 2);
+        short ctl[5] = { op, nin < 0 ? 0 : nin > 16 ? 16 : nin, (short)rw(a_c + 4), 4, (short)rw(a_c + 8) };
         AESPB apb = { ctl, NULL, in, io, ai, ao };
         static int atrace = -1;             /* GEM68TRACE=3: the AES's calls too, and the messages they give; 4 each
                                              * call as it begins as well (one that waits seen) */

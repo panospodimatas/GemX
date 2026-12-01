@@ -339,6 +339,20 @@ static void item_keys(void)
             if ((tree[it].ob_type & 0xFF) != G_STRING || !tree[it].ob_spec.free_string)
                 continue;
             const char *s = tree[it].ob_spec.free_string;
+            char sb[256];                       /* GEM68's pictures for an Atari key (U+25C6 the ST font's diamond,
+                                                 * U+21E7 its up arrow) back to the bytes parse_key knows, 07h and
+                                                 * 01h -- at the end only, after the words, so their places stay */
+            size_t sl = strlen(s);
+            while (sl && s[sl - 1] == ' ')
+                sl--;
+            if (sl >= 4 && sl < sizeof(sb) && !memcmp(s + sl - 4, "\xE2\x97\x86", 3)) {
+                memcpy(sb, s, sl - 4);
+                size_t at = sl - 4;
+                if (at >= 3 && !memcmp(sb + at - 3, "\xE2\x87\xA7", 3))
+                    at -= 3, sb[at++] = 0x01;
+                sb[at++] = 0x07, sb[at++] = s[sl - 1], sb[at] = 0;
+                s = sb;
+            }
             size_t lead = 0;
             while (s[lead] == ' ')
                 lead++;
