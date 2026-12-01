@@ -1154,8 +1154,16 @@ static int pdf_ask(char *path, unsigned long room)
         graf_mouse(ARROW, NULL);
         if (!fsel_exinput(dir, file, &button, "Print to PDF") || !button || !file[0])
             return 0;
+        /* the name ends .pdf, whatever was typed or the selector's field cut ("... 1931.pd") */
+        size_t fl = strlen(file);
+        if (fl < 4 || strcasecmp(file + fl - 4, ".pdf")) {
+            char *dot = strrchr(file, '.');
+            if (dot && (!strcasecmp(dot, ".p") || !strcasecmp(dot, ".pd")))
+                *dot = 0;
+            strncat(file, ".pdf", sizeof(file) - strlen(file) - 1);
+        }
         char full[1000], *end = strrchr(dir, '/');
-        snprintf(full, sizeof(full), "%.*s/%s%s", end ? (int)(end - dir) : 0, dir, file, strchr(file, '.') ? "" : ".pdf");
+        snprintf(full, sizeof(full), "%.*s/%s", end ? (int)(end - dir) : 0, dir, file);
         if (!strncmp(full, docs, strlen(docs)) && strlen(full) < room) {
             snprintf(path, room, "%s", full);
             return 1;

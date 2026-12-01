@@ -836,7 +836,7 @@ static void pdf_name(char *out, size_t room)
     struct tm tm;
     localtime_r(&now, &tm);
     char when[32];
-    strftime(when, sizeof(when), "%Y-%m-%d %H.%M.%S", &tm);
+    strftime(when, sizeof(when), "%Y-%m-%d %H%M", &tm);   /* (no dots: a name the file selector's 30 characters keep) */
     for (int k = 1; k < 100; k++) {
         if (k == 1)
             snprintf(out, room, "%s/Documents/%s %s.pdf", home && *home ? home : "", base, when);
