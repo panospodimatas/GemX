@@ -15,10 +15,14 @@
  * Falcon's DMA sound answered but not heard until its sound (C9f).  GemX (tos.hyp coverage):
  * the Falcon's DSP56001 emulated (libtos's dsp.c, Hatari's core), the rest of the XBIOS libtos's.
  */
+#include <fcntl.h>
+#include <limits.h>
 #include <osbind.h>
+#include <pty.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <termios.h>
 #include <time.h>
 #include <unistd.h>
 #include "gem68.h"
@@ -72,7 +76,140 @@ static void put_char(uint8_t c)
 /* the ST's colours as ANSI's: its 0 white, 1 black, then red, green ... as the VDI's */
 static const int vt_ansi[16] = { 7, 0, 1, 2, 4, 6, 3, 5, 7, 0, 1, 2, 4, 6, 3, 5 };
 
+/* A program GEM.PRG started (the Desktop's double click) that writes to the console before it has opened a window
+ * of its own: a TOS program with a .PRG name (SYSINFO.PRG, which calls appl_init and then writes its text), whose
+ * text TOS would put on the screen.
+ * It gets a Console window, as a .TOS does (CONSOLE.PRG /W, D116): a pseudo-terminal, its master the Console's
+ * (/M), its slave the program's console from now on, raw, so its keys come as they are typed.  Its text had gone
+ * to GEM.PRG's log before, the screen showing nothing (the user's, 2026-12-01). */
+#define CONSOLE_APP "/System/GEM/Applications/Console.gbx/Console.prg"
+
+static int by_gem;                          /* GEM.PRG started it (not a shell, not a gate) */
+static char host_path[PATH_MAX];            /* the program's Linux path: the Console's "NAME (68K)" */
+
+/* who started GEM68, read before Landlock confines it (gem68.c): a confined process cannot read another's /proc */
+void con_parent(const char *path)
+{
+    snprintf(host_path, sizeof(host_path), "%s", path);
+    char exe[64], parent[PATH_MAX];
+    snprintf(exe, sizeof(exe), "/proc/%d/exe", (int)getppid());
+    ssize_t len = readlink(exe, parent, sizeof(parent) - 1);
+    /* GEM.PRG's (the Desktop's double click), or another GEM68's -- a program an Atari program ran with Pexec 0
+     * (Pure C's Run: its HELLO.PRG's printf had gone to GEM.PRG's log) */
+    by_gem = (len > 8 && !memcmp(parent + len - 8, "/GEM.PRG", 8)) ||
+             (len > 10 && !memcmp(parent + len - 10, "/GEM68.PRG", 10));
+}
+
+static int asked, saved_in = -1, saved_out = -1;     /* a child's window: the parent's console kept to go back to */
+
+/* a child's end (Pexec 4 and 6, gem68.c): its Console window let go -- the pty's end, which the Console shows as
+ * ended, a key closing it -- and the parent's console back; the next child that writes gets a window of its own */
+void con_child_end(void)
+{
+    if (saved_out >= 0) {
+        dup2(saved_in, 0), dup2(saved_out, 1);
+        close(saved_in), close(saved_out);
+        saved_in = saved_out = -1;
+    }
+    asked = 0;
+}
+
+/* whether the bytes have a character to see: not VT52's escapes alone (a runtime's ESC f, cursor off, at its start --
+ * HiSoft BASIC's, before its GEM window), not a bell or a line's end.  Bconout gives a byte at a time: the escape's
+ * state kept between calls */
+static int visible(const uint8_t *t, size_t n)
+{
+    static int esc, need;
+    int seen = 0;
+    for (size_t i = 0; i < n; i++) {
+        uint8_t c = t[i];
+        if (need)
+            need--;
+        else if (esc) {
+            esc = 0;
+            need = c == 'Y' ? 2 : c == 'b' || c == 'c' ? 1 : 0;
+        } else if (c == 0x1B)
+            esc = 1;
+        else if (c >= 0x20)
+            seen = 1;
+    }
+    return seen;
+}
+
+/* whether a window may yet be made for this output: GEM.PRG's (or a GEM68's) program, no window of its own, no
+ * terminal, not asked yet */
+static int window_may_come(void)
+{
+    return !asked && by_gem && !G.windowed && !isatty(1);
+}
+
+static void console_window(void)
+{
+    if (!window_may_come())
+        return;
+    asked = 1;
+    if (getenv("GEM68TRACE"))
+        fprintf(stderr, "GEM68: console text, no window of its own: a Console window\n");
+    int m, s;
+    if (openpty(&m, &s, NULL, NULL, NULL) < 0)
+        return;
+    struct termios t;
+    if (!tcgetattr(s, &t)) {
+        cfmakeraw(&t);
+        tcsetattr(s, TCSANOW, &t);
+    }
+    pid_t c = fork();
+    if (c == 0) {
+        close(s);
+        char fd[16];
+        snprintf(fd, sizeof(fd), "%d", m);
+        const char *app = getenv("GEM68CONSOLE");      /* (a Console to try, as GEM68TRACE: a test's) */
+        execl(app && *app ? app : CONSOLE_APP, "Console.prg", "/W", "/M", fd, host_path, (char *)NULL);
+        _exit(127);
+    }
+    close(m);
+    if (c < 0) {
+        close(s);
+        return;
+    }
+    if (G.child) {                          /* a child's: the parent's console back at its end */
+        saved_in = dup(0), saved_out = dup(1);
+        fcntl(saved_in, F_SETFD, FD_CLOEXEC), fcntl(saved_out, F_SETFD, FD_CLOEXEC);
+    }
+    dup2(s, 0), dup2(s, 1);                 /* (stderr GEM68's own: its traces where they were) */
+    if (s > 1)
+        close(s);
+}
+
+static void con_emit(const uint8_t *s, size_t n);
+
+/* the console's output.  While a window may yet come (window_may_come), what has nothing to see -- VT52's escapes,
+ * a bell, a line's end -- is held, and given to the window first when the first character to see makes it: SYSINFO's
+ * ESC Y before its MEMBOTTOM line had gone to GEM.PRG's log, the line then at the window's top left (2026-12-01) */
 void con_out(const uint8_t *s, size_t n)
+{
+    static uint8_t held[2048];
+    static size_t nheld;
+    if (window_may_come()) {
+        if (!visible(s, n)) {
+            if (nheld + n <= sizeof(held)) {
+                memcpy(held + nheld, s, n);
+                nheld += n;
+                return;
+            }
+            con_emit(held, nheld);          /* (too much to hold: out as before) */
+            nheld = 0;
+            con_emit(s, n);
+            return;
+        }
+        console_window();
+        con_emit(held, nheld);
+        nheld = 0;
+    }
+    con_emit(s, n);
+}
+
+static void con_emit(const uint8_t *s, size_t n)
 {
     static int esc, need;
     static uint8_t args[2];
@@ -159,6 +296,16 @@ static int raw(void)
 int con_in(int wait)
 {
     flush_out();
+    if (G.connected && !isatty(0)) {        /* no terminal, GEM68 a GEM client: the keys GEM's (aes68.c g68_aes_key) */
+        static long held = -1;              /* a key Bconstat saw, for the read after it */
+        if (held < 0)
+            held = g68_aes_key(wait > 0);
+        if (wait < 0)
+            return held >= 0;
+        long k = held;
+        held = -1;
+        return (int)k;
+    }
     int ready = Cconis() != 0;
     if (wait < 0)
         return ready;

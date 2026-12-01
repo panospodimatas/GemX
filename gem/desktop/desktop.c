@@ -548,7 +548,7 @@ void about(void)
         T->about_shown = 1;
     snprintf(line1, sizeof(line1), "GemX");
     snprintf(line2, sizeof(line2), _("Version %s, revision %s"), ot_version(), ot_revision());
-    snprintf(line3, sizeof(line3), "%s", _("The GEM Desktop, 64-bit, on NetBSD"));
+    snprintf(line3, sizeof(line3), "%s", _("The GEM Desktop on the Linux kernel"));
     short w = 400, h = 140, x, y, bw, bh;
     ndlg = 0;
     short root = dl_add(-1, G_BOX, 0, OS_OUTLINED, (OBSPEC){ .index = (1L << 16) | 0x1100 }, 0, 0, w, h);
@@ -572,7 +572,7 @@ void about(void)
         graf_mouse(M_ON, NULL);
         wind_update(END_UPDATE);
     }
-    printf("DESKTOP: about: %s, %s\n", line2, bee ? "the bee" : "no bee");
+    printf("DESKTOP: about: %s; %s; %s\n", line2, line3, bee ? "the bee" : "no bee");
     fflush(stdout);
     short b = (short)(form_do(dlg, 0) & 0x7FFF);
     form_dial(FMD_FINISH, 0, 0, 0, 0, x, y, bw, bh);

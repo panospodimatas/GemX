@@ -24,6 +24,7 @@
 #define OSAREA      0x000800u               /* GEMDOS's own: the supervisor stack, Line-A's variables */
 #define SSP_TOP     0x008000u               /* the supervisor stack, down from here */
 #define LINEA_VARS  0x009000u               /* Line-A's variables (negative offsets below are its too) */
+#define LINEA_STUBS (ROM_BASE + 0x600)      /* Line-A's routines for A2's table: $A00n, RTS (linea68.c) */
 #define TPA_START   0x010000u               /* programs and their memory */
 #define PHYSTOP     0xE00000u               /* 14 MiB of ST-RAM */
 #define SCREEN      0xD60000u               /* the screen's room (640x480 in 16 bits fits), as Physbase gives it */
@@ -42,6 +43,9 @@ struct g68 {
     const uint16_t *cs;                     /* the Atari's character set's 80h-FFh (ATARICP's) */
     uint64_t start_us;
     int gem;                                /* a GEM program: TRAP #2 answered */
+    int windowed;                           /* it has opened a window (wind_open): its console text not on screen */
+    int child;                              /* a Pexec 4/6 child running (g68_pexec_go): how deep */
+    int connected;                          /* the connection to GEM.PRG made (the first appl_init), kept to the end */
     uint32_t prgflags;                      /* the program's PRGFLAGS (bit 2: Malloc prefers Fast RAM) */
     uint32_t fast_end;                      /* Fast RAM's free room: FASTRAM up to here, Malloc's from the top down */
 };
@@ -62,6 +66,7 @@ static inline void *P(uint32_t a) { return a ? G.mem + A(a) : NULL; }
 uint32_t g68_alloc(uint32_t bytes);         /* ST-RAM: 0 none */
 uint32_t g68_alloc_mode(uint32_t bytes, int mode);     /* Mxalloc's: 0 ST-RAM, 1 Fast RAM, 2 ST preferred, 3 Fast preferred */
 int g68_free(uint32_t addr);
+int g68_shrink(uint32_t blk, uint32_t bytes);   /* Mshrink's */
 uint32_t g68_largest(void);
 uint32_t g68_largest_mode(int mode);
 uint64_t g68_now_us(void);
@@ -81,6 +86,7 @@ void g68_signals(void);
 /* GemX (X12): C:, the program's drive, always ~/Atari: the program in it (0) or not (-1); its root, the home */
 int gem68_drive(const char *program);
 uint32_t g68_pexec_load(int mode, const char *path, uint32_t tail, uint32_t env);   /* Pexec 3, 5, 7 */
+uint32_t g68_pexec_go(int mode, uint32_t bp);   /* Pexec 4, 6: the child run here until its Pterm */
 const char *gem68_croot(void);
 uint32_t gem68_drives(void);                                  /* _drvbits: C:, A: while a disk is in (D32) */
 const char *gem68_home(void);
@@ -94,6 +100,12 @@ uint32_t bios68(uint32_t sp);
 uint32_t xbios68(uint32_t sp);
 uint32_t falcon_sound68(uint32_t sp);       /* sound68.c: XBIOS 0x80-0x8D, the Falcon's DMA sound */
 uint32_t ym68(uint32_t sp);                 /* sound68.c: XBIOS 28-30, 32, the YM2149 */
+void con_parent(const char *path);
+void con_child_end(void);                   /* a child's Console window let go (bios.c) */
+long g68_aes_key(int wait);                 /* a console key from the AES, no terminal (aes68.c) */
+void g68_locks_release(void);               /* the program's wind_update locks let go for a child's run ... */
+void g68_locks_retake(void);                /* ... and taken again (aes68.c) */
+void g68_child_windows(void);               /* the windows a child left open, closed at its end (aes68.c) */                      /* who started it, read before Landlock (bios.c) */
 void con_out(const uint8_t *s, size_t n);   /* the console: VT52 as ANSI, the Atari's set as UTF-8 */
 int con_in(int wait);                       /* a key: TOS's long (scan code << 16 | ASCII), -1 none */
 void to_utf8(uint32_t addr, char *out, size_t cap);     /* a string of the program's, as UTF-8 */

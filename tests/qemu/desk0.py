@@ -18,6 +18,9 @@
 #     network's icon wired, the mouse resting on it: its details (the address, the gateway, the name servers),
 #     closed when it leaves; the sound's icon clicked (HD Audio, as snd0's): its control, the slider's middle
 #     clicked -- 50% (within 2), SOUND.INF keeping it -- Mute -- muted, kept -- a press outside closing it.
+#   - Desk (2026-12-01): its box with the Calculator's name, About's line across the whole box (the dots to its
+#     edge, not to the Desktop's own narrower box's); Desktop info: the About box, "The GEM Desktop on the Linux
+#     kernel", OK.
 #   - Settings' Screen page (2026-11-23): its mode's popup the display's own modes, 800x600 the least, 1280x1024
 #     and 1920x1080 among them; 1280 x 1024 chosen, SCREEN.INF's "mode = 1280x1024" (gem0b: GEM.PRG reads it).
 # Screenshots are kept in out\desk0.
@@ -247,6 +250,32 @@ def main(argv):
             text = wait_for(r"^GEM: the sound's control closed", 10, at)
             check("a press outside: the control closed",
                   re.search(r"^GEM: the sound's control closed", text[at:], re.M), text[at:][-300:])
+
+        # ---- Desk: its line across the whole box (the Calculator's name widens it), and the About box ----
+        at = len(text)
+        t, a = rect(text, 'desk'), rect(text, 'about')
+        m.pointer(*t)
+        time.sleep(1.5 * base0.SLOW)
+        grab('deskmenu')
+        w, h, px = base0.ppm(os.path.join(OUT, 'deskmenu.ppm'))
+        dark = lambda x, y: sum(px(x, y)) < 240
+        ly = a[1] + 18                          # the line: the item after About
+        # the box's right edge: the first column right of About's middle dark from About's row to the next one's
+        edge = next((x for x in range(a[0], min(w, 600)) if all(dark(x, y) for y in range(ly - 8, ly + 9))), 0)
+        dots = [x for x in range(4, edge - 1) if dark(x, ly)]
+        check("Desk's line across its box: the dots to %d, the box's edge at %d" % (dots[-1] if dots else 0, edge),
+              edge and dots and edge - dots[-1] <= 6 and dots[0] <= 12, '')
+        m.pointer(t[0], a[1])
+        time.sleep(0.3)
+        click(*a)
+        text = wait_for(r'^DESKTOP: about: ', 15, at)
+        time.sleep(0.5 * base0.SLOW)
+        grab('about')
+        ab = re.findall(r'^DESKTOP: about: (.*)$', text[at:], re.M)
+        check('Desk > Desktop info: the About box (%s)' % (ab[-1] if ab else '?'),
+              ab and '; The GEM Desktop on the Linux kernel; ' in ab[-1] and 'BSD' not in ab[-1], text[at:][-300:])
+        m.keys('ret')                           # OK, the box's default
+        time.sleep(1 * base0.SLOW)
 
         # ---- File > Compress ----
         at = len(text)

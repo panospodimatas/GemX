@@ -898,7 +898,7 @@ msgstr ""
 msgid "Version %s, revision %s"
 msgstr ""
 
-msgid "The GEM Desktop, 64-bit, on NetBSD"
+msgid "The GEM Desktop on the Linux kernel"
 msgstr ""
 
 msgid "Remote login (SSH)"

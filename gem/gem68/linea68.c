@@ -45,7 +45,7 @@ static uint32_t font_to68(const FONT_HDR *f)
 {
 	int n = f->last_ade - f->first_ade + 2;
 	size_t form = (size_t)f->form_width * f->form_height;
-	uint32_t h = g68_alloc(92 + 2u * (uint32_t)n + (uint32_t)form);
+	uint32_t h = g68_alloc_mode(92 + 2u * (uint32_t)n + (uint32_t)form, 3);	/* GEM68's own: Fast RAM, not a program's TPA */
 	if (!h)
 		return 0;
 	uint32_t off = h + 92, dat = off + 2u * (uint32_t)n;
@@ -194,14 +194,23 @@ void linea(uint16_t op)
 		Setpalette(mono);
 		for (int k = 0; k < 3; k++)
 			font68[k] = font_to68(Fonts[k]);
-		uint32_t tab = LINEA_VARS + 0x100;			/* A1: the fonts; A2: no routines */
+		uint32_t tab = LINEA_VARS + 0x100;			/* A1: the fonts */
 		for (int k = 0; k < 3; k++)
 			wl(tab + 4u * (uint32_t)k, font68[k]);
+		/* A2: the sixteen routines' addresses, as TOS's -- a program may JSR one instead of its $A00n (HiSoft
+		 * BASIC's compiled programs: the empty table sent them to address 0 and a line-F bomb, 2026-12-01);
+		 * each a stub in the ROM, $A00n and RTS, so the call comes here all the same */
+		for (uint32_t k = 0; k < 16; k++) {
+			uint32_t stub = LINEA_STUBS + 4u * k;
+			ww(stub, (uint16_t)(0xA000 | k));
+			ww(stub + 2, 0x4E75);
+			wl(LINEA_VARS + 0x200 + 4u * k, stub);
+		}
 		/* the arrays the variables point to, as TOS's VDI's: CONTRL 16, INTIN 128, PTSIN 256, INTOUT and PTSOUT 16 words */
 		static const struct { int off, words; } arr[] = { { CONTRL, 16 }, { INTIN, 128 }, { PTSIN, 256 },
 								    { INTOUT, 16 }, { PTSOUT, 16 } };
 		for (size_t k = 0; k < sizeof(arr) / sizeof(arr[0]); k++) {
-			uint32_t a = g68_alloc(2u * (uint32_t)arr[k].words);
+			uint32_t a = g68_alloc_mode(2u * (uint32_t)arr[k].words, 3);	/* (Fast RAM, as the fonts) */
 			if (a)
 				memset(G.mem + A(a), 0, 2u * (uint32_t)arr[k].words);
 			wl(V(arr[k].off), a);

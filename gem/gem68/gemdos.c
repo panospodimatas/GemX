@@ -25,6 +25,15 @@
 #include "gem68.h"
 #include "m68k.h"
 
+/* The ST font's pictures below 32 that GEM's strings use, as Unicode's: the arrows (01h Shift in a menu's keys),
+ * 07h's diamond in a box (HiSoft's and Pure C's Alternate, Pure C's folders) as a black diamond, the tick, the note.
+ * GEM's fonts have no glyph for a control character: a missing glyph's box was drawn (2026-12-01).  Only the AES's
+ * strings: the console's 08h is still a backspace */
+static const uint16_t low_glyph[32] = {
+    [0x01] = 0x21E7, [0x02] = 0x21E9, [0x03] = 0x21E8, [0x04] = 0x21E6, [0x07] = 0x25C6, [0x08] = 0x2713,
+    [0x0B] = 0x266A,
+};
+
 /* a string of the program's, the Atari's set, as UTF-8 */
 void to_utf8(uint32_t addr, char *out, size_t cap)
 {
@@ -33,7 +42,7 @@ void to_utf8(uint32_t addr, char *out, size_t cap)
         uint8_t c = rb(a);
         if (!c)
             break;
-        unsigned u = c < 0x80 ? c : G.cs[c - 0x80];
+        unsigned u = c < 0x20 && low_glyph[c] ? low_glyph[c] : c < 0x80 ? c : G.cs[c - 0x80];
         if (!u)
             u = '?';
         if (u < 0x80)
@@ -63,10 +72,14 @@ size_t from_utf8(const char *in, uint32_t addr, size_t room)
         uint8_t b = '?';
         if (u < 0x80)
             b = (uint8_t)u;
-        else
+        else {
             for (int i = 0; i < 128; i++)
                 if (G.cs[i] == u)
                     b = (uint8_t)(0x80 + i);
+            for (int i = 1; i < 32; i++)    /* (the pictures back to their bytes) */
+                if (low_glyph[i] == u)
+                    b = (uint8_t)i;
+        }
         wb(addr + k++, b);
     }
     wb(addr + k, 0);
@@ -306,10 +319,18 @@ uint32_t gemdos68(uint32_t sp)
     static int tracing = -1;
     if (tracing < 0)
         tracing = getenv("GEM68TRACE") != NULL;
+    uint16_t fn = rw(sp);
+    char name[160] = "";
+    if (tracing) {                          /* a call that takes a name: the name too (Fopen, Fcreate, Fsfirst ...) */
+        uint32_t at = fn == 0x3C || fn == 0x3D || fn == 0x3B || fn == 0x39 || fn == 0x3A || fn == 0x41 ||
+                      fn == 0x43 || fn == 0x4E ? rl(sp + 2) : fn == 0x4B || fn == 0x56 ? rl(sp + 4) : 0;
+        for (int k = 0; at && k < (int)sizeof(name) - 1 && rb(at + (uint32_t)k); k++)
+            name[k] = (char)rb(at + (uint32_t)k), name[k + 1] = 0;
+    }
     uint32_t r = gemdos_do(sp);
     if (tracing)
-        fprintf(stderr, "GEM68: GEMDOS %02Xh (%04X %04X %04X %04X %04X) -> %d\n", rw(sp), rw(sp + 2), rw(sp + 4),
-                rw(sp + 6), rw(sp + 8), rw(sp + 10), (int)r);
+        fprintf(stderr, "GEM68: GEMDOS %02Xh (%04X %04X %04X %04X %04X)%s%s%s -> %d\n", fn, rw(sp + 2), rw(sp + 4),
+                rw(sp + 6), rw(sp + 8), rw(sp + 10), name[0] ? " \"" : "", name, name[0] ? "\"" : "", (int)r);
     return r;
 }
 
@@ -564,12 +585,8 @@ static uint32_t gemdos_do(uint32_t sp)
     }
     case 0x49:                              /* Mfree(block) */
         return (uint32_t)g68_free(rl(sp + 2));
-    case 0x4A: {                            /* Mshrink(0, block, size): the program's own block */
-        uint32_t blk = rl(sp + 4), n = rl(sp + 8);
-        if (blk == G.basepage)
-            G.heap_next = blk + n;
-        return 0;
-    }
+    case 0x4A:                              /* Mshrink(0, block, size): a TPA's rest given back (gem68.c) */
+        return (uint32_t)g68_shrink(rl(sp + 4), rl(sp + 8));
     case 0x45:                              /* Fdup */
         return ans(Fdup((int16_t)rw(sp + 2)));
     case 0x46:                              /* Fforce(std, handle) */
@@ -589,8 +606,17 @@ static uint32_t gemdos_do(uint32_t sp)
         }
         if (mode == 5 || mode == 7)         /* a basepage alone */
             return g68_pexec_load(mode, NULL, rl(sp + 8), rl(sp + 12));
+        if (mode == 4 || mode == 6) {       /* go: the basepage (Pexec 3's, 5's, 7's) at 8(sp), run here */
+            uint32_t bp = rl(sp + 8), parent_dta = dta;
+            if (!bp)
+                return (uint32_t)-36;       /* EACCDN */
+            dta = bp + 0x80;                /* the child's DTA its own, the parent's again after */
+            uint32_t code = g68_pexec_go(mode, bp);
+            dta = parent_dta;
+            return code;
+        }
         if (mode != 0)
-            return (uint32_t)-32;           /* EINVFN: 4 and 6 (go) not here yet */
+            return (uint32_t)-32;           /* EINVFN */
         name_of(rl(sp + 4), n1, sizeof(n1));
         uint32_t t = rl(sp + 8);
         char tail[130];
@@ -618,7 +644,12 @@ static uint32_t gemdos_do(uint32_t sp)
             free(tl);
             return ans(r);
         }
-        return ans(Pexec(0, n1, tail, NULL)); /* an Atari program GEM68 again, in a process of its own */
+        if (G.connected)                    /* (the child's Console window gets its keys: the screen let go) */
+            g68_locks_release();
+        r = Pexec(0, n1, tail, NULL);       /* an Atari program GEM68 again, in a process of its own */
+        if (G.connected)
+            g68_locks_retake();
+        return ans(r);
     }
     case 0x4E: {                            /* Fsfirst(pattern, attr) */
         name_of(rl(sp + 2), n1, sizeof(n1));

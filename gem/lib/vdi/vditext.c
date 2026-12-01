@@ -1034,8 +1034,9 @@ void vdi_text(struct ws *w, short op, short sub, short *c, short *in, short *pt,
         if (sub == 10) {
             char *s = utf8_of(in + 2, c[3] - 2);
             struct font *f = font_of(w);
-            if (s && f)
-                draw(w, pt[0], pt[1], s, pt[2] - advance_of(w, f, s), in[0] != 0);
+            if (s && f)                     /* (a width of 0 or less: no justifying, the text as v_gtext draws it --
+                                             * SYSINFO.PRG's headings came out squeezed into a blot, 2026-12-01) */
+                draw(w, pt[0], pt[1], s, pt[2] > 0 ? pt[2] - advance_of(w, f, s) : 0, in[0] != 0);
             free(s);
             vdi_flush(w);
         }
