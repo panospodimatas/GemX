@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * CONSOLE [/T] [/W] [program [arguments]]
+ * CONSOLE [/W] /M fd program
  *
  * A DOS or TOS program -- the bare-metal edition: COMMAND.PRG when none is named (COMSPEC,
  * else C:\COMMAND.PRG); the NetBSD edition: bash, below -- on a pseudo-console of its own (238h,
@@ -18,6 +19,10 @@
  *
  * /T keeps its window, its cells' characters and what it did in
  * "*CONSOLE" (conshm.h) for the Desktop's gate.
+ *
+ * /M fd: a terminal made by the program itself, fd its master (inherited) -- GEM68's, for a TOS program
+ * with a .PRG name that writes before it is a GEM program (gem68/bios.c console_window); the program is
+ * the one that started this (its parent), named only for the title, and its end is the master's EOF.
  *
  * The bare-metal edition (C9b4b): the program is its console (COMSPEC; the NetBSD edition: EmuCon, /bin/emucon) when none is
  * named and COMSPEC says none, on a PTY: of its own (Fopen, its slave
@@ -1137,13 +1142,16 @@ static void another(const char *prog)
 
 int main(int argc, char **argv)
 {
-    int test = 0, wait_key = 0, k = 1;
-    /* its options are /T and /W alone -- a program's path starts with '/' too */
-    for (; k < argc && (!strcasecmp(argv[k], "/T") || !strcasecmp(argv[k], "/W")); k++) {
+    int test = 0, wait_key = 0, k = 1, given = -1;
+    /* its options are /T, /W and /M fd alone -- a program's path starts with '/' too */
+    for (; k < argc && (!strcasecmp(argv[k], "/T") || !strcasecmp(argv[k], "/W") ||
+                        (!strcasecmp(argv[k], "/M") && k + 1 < argc)); k++) {
         if (!strcasecmp(argv[k], "/T"))
             test = 1;
-        else
+        else if (!strcasecmp(argv[k], "/W"))
             wait_key = 1;
+        else
+            given = atoi(argv[++k]);
     }
     testing = test;
     char prog[256], args[256] = "";
@@ -1238,7 +1246,13 @@ int main(int argc, char **argv)
         fflush(stdout);
     }
     layout();
-    if (start(prog, args)) {
+    if (given >= 0) {                       /* /M: the program's own terminal, the program our parent */
+        maker = given;
+        fcntl(maker, F_SETFL, fcntl(maker, F_GETFL) | O_NONBLOCK);
+        fcntl(maker, F_SETFD, FD_CLOEXEC);
+        child = getppid();
+        set_size();
+    } else if (start(prog, args)) {
         form_alert(1, "[1][The program could not|be started.][ OK ]");
         wind_close(win);
         wind_delete(win);

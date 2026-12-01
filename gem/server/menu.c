@@ -82,6 +82,7 @@ static char prog_name[48];                  /* the owner's, for its title */
 static struct {
     short title, box, item;
     uint8_t kind, ch;                       /* 1 Ctrl and a letter, 2 Alt and a letter, 3 a function key (ch its number) */
+    uint8_t shift;                          /* Shift too (an Atari program's up arrow, 01h, before it) */
 } accel[MAXKEYS];
 static int naccel;
 static char *item_text[MAXTEXTS];           /* the rewritten strings, freed with the bar */
@@ -274,11 +275,19 @@ static uint8_t letter_scan(char c)
     return 0;
 }
 
-/* a key as a menu shows it: 1, 2 or 3 and its letter or number, or 0 */
-static int parse_key(const char *k, uint8_t *ch)
+/* a key as a menu shows it: 1, 2 or 3 and its letter or number, or 0; *shift whether Shift is held too.  An Atari
+ * program's glyphs (GEM68 passes the ST's characters below 32 as they are): 07h, the ST font's diamond, is Alternate
+ * (HiSoft's "Find Next  DIAMOND-N"; its Control keys are "^T"); 01h, the up arrow, Shift before it ("Save
+ * UPARROW-DIAMOND-S") -- shown as Alt+N and Shift+Alt+S, a missing glyph's box before (the user's, 2026-12-01) */
+static int parse_key(const char *k, uint8_t *ch, uint8_t *shift)
 {
     int kind = 0;
-    if (k[0] == '^' && k[1] && !k[2]) {
+    *shift = 0;
+    if (k[0] == 0x01 && (k[1] == 0x07 || k[1] == '^'))
+        *shift = 1, k++;
+    if (k[0] == 0x07 && k[1] && !k[2]) {
+        kind = 2, k++;
+    } else if (k[0] == '^' && k[1] && !k[2]) {
         kind = 1, k++;
     } else if (!strncasecmp(k, "Ctrl+", 5)) {
         kind = 1, k += 5;
@@ -307,8 +316,8 @@ struct ikey {
     short item;
     size_t lead, words_end;
     int kind;
-    uint8_t ch;
-    char key[16];                           /* as it is shown */
+    uint8_t ch, shift;
+    char key[24];                           /* as it is shown */
     short wid;                              /* the words' width, in pixels */
 };
 
@@ -339,19 +348,30 @@ static void item_keys(void)
             while (e > lead && s[e - 1] == ' ')
                 e--;
             size_t b = e;
-            while (b > lead && s[b - 1] != ' ')
-                b--;
+            /* an Atari program's key glyph and its letter at the end, however near its words ("Jump to Error
+             * DIAMOND-J", "Preferences...^T"): the key; else the last word, two blanks after the words */
+            int glyph = e >= lead + 3 && (s[e - 2] == 0x07 || s[e - 2] == '^') &&
+                        ((s[e - 1] >= 'A' && s[e - 1] <= 'Z') || (s[e - 1] >= 'a' && s[e - 1] <= 'z'));
+            if (glyph) {
+                b = e - 2;
+                if (b > lead + 1 && s[b - 1] == 0x01)
+                    b--;
+            } else {
+                while (b > lead && s[b - 1] != ' ')
+                    b--;
+            }
             struct ikey *k = &v[nv];
             char raw[16];
             k->kind = 0;
-            k->ch = 0;
-            if (b > lead + 2 && s[b - 1] == ' ' && s[b - 2] == ' ' && e - b < sizeof(raw)) {
+            k->ch = 0, k->shift = 0;
+            if ((glyph || (b > lead + 2 && s[b - 1] == ' ' && s[b - 2] == ' ')) && e - b < sizeof(raw)) {
                 memcpy(raw, s + b, e - b);
                 raw[e - b] = 0;
-                k->kind = parse_key(raw, &k->ch);
+                k->kind = parse_key(raw, &k->ch, &k->shift);
             }
-            if (k->kind == 1)
-                snprintf(k->key, sizeof(k->key), "Ctrl+%c", k->ch);
+            if (k->kind == 1 || (k->kind == 2 && (raw[0] == 0x01 || raw[0] == 0x07)))
+                snprintf(k->key, sizeof(k->key), "%s%s+%c", k->shift ? "Shift+" : "", k->kind == 1 ? "Ctrl" : "Alt",
+                         k->ch);
             else if (k->kind)
                 snprintf(k->key, sizeof(k->key), "%s", raw);
             size_t w = k->kind ? b : e;
@@ -385,7 +405,7 @@ static void item_keys(void)
             if (k->kind && naccel < MAXKEYS) {
                 len += (size_t)sprintf(n + len, "\t%03d%s", col < 1000 ? col : 999, k->key);
                 accel[naccel].title = t, accel[naccel].box = box, accel[naccel].item = k->item;
-                accel[naccel].kind = (uint8_t)k->kind, accel[naccel].ch = k->ch;
+                accel[naccel].kind = (uint8_t)k->kind, accel[naccel].ch = k->ch, accel[naccel].shift = k->shift;
                 naccel++;
             } else {
                 n[len] = 0;
@@ -400,6 +420,40 @@ static void item_keys(void)
                 tree[it].ob_width = need;
         }
     }
+}
+
+/* The titles after the first, each as wide as its words and a blank either side (as the Desktop's, D104), one after
+ * the other: a program made for a fixed 8-pixel font (an Atari program's " File  ", 48 pixels) would otherwise
+ * leave gaps between them in GEM's proportional one.  The drop-downs open under their titles (open_title). */
+static void pack_titles(void)
+{
+    short first = active > 0 ? ob_head(tree, active) : NIL;
+    if (first <= 0)
+        return;
+    short x = (short)(tree[first].ob_x + tree[first].ob_width);
+    for (short c = ob_next(tree, first); c > 0 && c != active; c = ob_next(tree, c)) {
+        const char *s = (tree[c].ob_type & 0xFF) == G_TITLE ? tree[c].ob_spec.free_string : NULL;
+        if (s) {
+            size_t lead = 0, end = strlen(s);
+            while (s[lead] == ' ')
+                lead++;
+            while (end > lead && s[end - 1] == ' ')
+                end--;
+            char *n = ntexts < MAXTEXTS ? malloc(end - lead + 3) : NULL;
+            if (n) {
+                n[0] = ' ';
+                memcpy(n + 1, s + lead, end - lead);
+                n[end - lead + 1] = ' ', n[end - lead + 2] = 0;
+                item_text[ntexts++] = n;
+                tree[c].ob_spec.free_string = n;
+                tree[c].ob_width = (short)(aes_text_width(n) + 2);
+            }
+        }
+        tree[c].ob_x = x;
+        x = (short)(x + tree[c].ob_width);
+    }
+    if (tree[active].ob_width < x)
+        tree[active].ob_width = x;
 }
 
 static void build(void)
@@ -450,6 +504,7 @@ static void build(void)
     short first = ob_head(tree, active), desk = screen_obj > 0 ? nth(screen_obj, 0) : -1;
     if (first > 0 && desk > 0 && owner >= 0)
         desk_menu(first, desk);
+    pack_titles();
     seen = copy->seq;
 }
 
@@ -1642,10 +1697,12 @@ int menu_accel(int slot, int16_t key, int16_t ks)
             int digit = (scan >= 0x02 && scan <= 0x0D) || (scan >= 0x63 && scan <= 0x72);
             hit = (ks & 4) ? ((ascii == code && !digit) || scan == letter_scan((char)accel[k].ch))
                            : (ascii == code && code != 8 && code != 9 && code != 13);
+            if (accel[k].shift && !(ks & 3))
+                hit = 0;
             break;
         }
-        case 2:
-            hit = (ks & 8) && scan == letter_scan((char)accel[k].ch);
+        case 2:                             /* (Shift as the item says: HiSoft's Save is Shift+Alt+S, Save As Alt+S) */
+            hit = (ks & 8) && scan == letter_scan((char)accel[k].ch) && !!(ks & 3) == accel[k].shift;
             break;
         case 3:
             hit = !(ks & 12) && ascii == 0 && scan == 0x3A + accel[k].ch;

@@ -138,9 +138,17 @@ unsigned int m68k_read_disassembler_32(unsigned int a) { return m68k_read_memory
 #define BLOCKS 256
 static struct { uint32_t at, size; } blocks[BLOCKS];
 
+/* TPAs (as TOS's): the program's (TPA_START), and a child's from Pexec 5 or 7 -- the bottom of the free ST-RAM, all
+ * of it the child's until its Mshrink gives the rest back (heap_next), as the program's own; its parent's heap_next
+ * kept, so its Mfree (or Pexec 6's end) gives back its room.  Before, a child's block came from the top like a
+ * Malloc'd one, its Mshrink then set heap_next above heap_end, and the next block went below the child, over its
+ * parent's memory (HiSoft BASIC's Run: Line-A's fonts over its runtime's table, 2026-12-01). */
+static struct { uint32_t bp, prev; } tpa[8];
+static int ntpa;
+
 static uint32_t take_st(uint32_t bytes)
 {
-    if (!bytes || bytes > G.heap_end - G.heap_next)
+    if (!bytes || G.heap_next >= G.heap_end || bytes > G.heap_end - G.heap_next)
         return 0;
     for (int i = 0; i < BLOCKS; i++)
         if (!blocks[i].at) {
@@ -184,8 +192,26 @@ uint32_t g68_alloc(uint32_t bytes)
     return g68_alloc_mode(bytes, 0);
 }
 
+/* Mshrink(block, bytes): a TPA's (the program's, a child's) gives its rest back; a Malloc'd block keeps its room */
+int g68_shrink(uint32_t blk, uint32_t bytes)
+{
+    bytes = (bytes + 15) & ~15u;
+    if (blk == TPA_START || (ntpa && blk == tpa[ntpa - 1].bp)) {
+        G.heap_next = blk + bytes < G.heap_end ? blk + bytes : G.heap_end;     /* (not past what is free) */
+        return 0;
+    }
+    for (int i = 0; i < BLOCKS; i++)
+        if (blocks[i].at == blk)
+            return bytes <= blocks[i].size ? 0 : -67;
+    return -40;                             /* EIMBA */
+}
+
 int g68_free(uint32_t addr)
 {
+    if (ntpa && addr == tpa[ntpa - 1].bp) { /* a child's TPA: its room back to its parent's */
+        G.heap_next = tpa[--ntpa].prev;
+        return 0;
+    }
     for (int i = 0; i < BLOCKS; i++)
         if (blocks[i].at == addr) {
             if (addr == G.heap_end)         /* the lowest: the room back */
@@ -327,6 +353,50 @@ static const char *const exc_name[] = {
     [6] = "CHK", [7] = "TRAPV", [8] = "privilege violation", [9] = "trace", [11] = "line F",
 };
 
+/* MOVE from SR (40C0h-40FFh) in user mode: a 68000's instruction, privileged on the 68030 GEM68 is -- HiSoft BASIC's
+ * runtime saves the flags with MOVE SR,-(A7), so every program it compiled bombed (privilege violation, 2026-12-01).
+ * The SR the exception stacked written where the instruction says, the stacked PC past it: 1 done, 0 not one */
+static int move_from_sr(uint32_t ssp)
+{
+    uint32_t pc = rl(ssp + 2);
+    uint16_t op = rw(pc), sr = rw(ssp);
+    if ((op & 0xFFC0) != 0x40C0 || (sr & 0x2000))
+        return 0;
+    int mode = (op >> 3) & 7, r = op & 7;
+    uint32_t len = 2, ea = 0;
+    uint32_t an = r == 7 ? m68k_get_reg(NULL, M68K_REG_USP) : m68k_get_reg(NULL, (m68k_register_t)(M68K_REG_A0 + r));
+    switch (mode) {
+    case 0:                                 /* Dn: its low word */
+        m68k_set_reg((m68k_register_t)(M68K_REG_D0 + r),
+                     (m68k_get_reg(NULL, (m68k_register_t)(M68K_REG_D0 + r)) & 0xFFFF0000u) | sr);
+        wl(ssp + 2, pc + len);
+        return 1;
+    case 2: ea = an; break;                 /* (An) */
+    case 3: ea = an, an += 2; break;        /* (An)+ */
+    case 4: an -= 2, ea = an; break;        /* -(An) */
+    case 5: ea = an + (uint32_t)(int32_t)(int16_t)rw(pc + 2), len = 4; break;     /* d16(An) */
+    case 7:
+        if (r == 0)
+            ea = (uint32_t)(int32_t)(int16_t)rw(pc + 2), len = 4;                  /* abs.w */
+        else if (r == 1)
+            ea = rl(pc + 2), len = 6;                                               /* abs.l */
+        else
+            return 0;
+        break;
+    default:
+        return 0;
+    }
+    ww(ea, sr);
+    if (mode == 3 || mode == 4) {
+        if (r == 7)
+            m68k_set_reg(M68K_REG_USP, an);
+        else
+            m68k_set_reg((m68k_register_t)(M68K_REG_A0 + r), an);
+    }
+    wl(ssp + 2, pc + len);
+    return 1;
+}
+
 /* Musashi's illegal-instruction callback: GEM68's stubs (an exception's
  * vector, a routine's return), or the program's own ILLEGAL */
 static int illegal_cb(int opcode)
@@ -361,11 +431,34 @@ static int illegal_cb(int opcode)
             rte();
             return 1;
         }
+        if (n == 8 && move_from_sr(ssp)) {  /* a 68000's MOVE from SR, privileged since the 68010 */
+            rte();
+            return 1;
+        }
         uint32_t at = rl(ssp + 2);
         char msg[96];
         int len = snprintf(msg, sizeof(msg), "GEM68: %s (%d bombs) at %06X\r\n",
                            n < 12 && exc_name[n] ? exc_name[n] : "exception", n, (unsigned)at);
         Fwrite(2, len, msg);
+        if (getenv("GEM68TRACE")) {         /* the registers and the user stack, to see how it got there */
+            uint32_t usp = m68k_get_reg(NULL, M68K_REG_USP);
+            fprintf(stderr, "GEM68:   D0-D7");
+            for (int r = M68K_REG_D0; r <= M68K_REG_D7; r++)
+                fprintf(stderr, " %X", m68k_get_reg(NULL, (m68k_register_t)r));
+            fprintf(stderr, "\nGEM68:   A0-A6");
+            for (int r = M68K_REG_A0; r <= M68K_REG_A6; r++)
+                fprintf(stderr, " %X", m68k_get_reg(NULL, (m68k_register_t)r));
+            fprintf(stderr, " USP %X SR %04X; (USP)", usp, rw(ssp));
+            for (int k = 0; k < 8; k++)
+                fprintf(stderr, " %X", rl(usp + 4u * k));
+            fprintf(stderr, "\nGEM68:   code at %06X: %04X %04X %04X %04X", (unsigned)at, rw(at), rw(at + 2), rw(at + 4),
+                    rw(at + 6));
+            uint32_t ret = rl(usp);         /* the code before (USP)'s return address, if it is one */
+            fprintf(stderr, "\nGEM68:   code before %06X:", ret);
+            for (int k = -24; k < 2; k++)
+                fprintf(stderr, " %04X", rw(ret + 2u * (uint32_t)k));
+            fprintf(stderr, "\n");
+        }
         G.exit_code = -n & 0xFF;
         G.ended = 1;
         m68k_end_timeslice();
@@ -388,6 +481,7 @@ uint32_t g68_call(uint32_t addr, uint32_t arg)
     sp -= 4, wl(sp, CALL_RETURN);
     m68k_set_reg(M68K_REG_A7, sp);
     m68k_set_reg(M68K_REG_PC, addr);
+    int was_calling = calling;              /* (a child's run, g68_pexec_go, waits on it too) */
     calling = 1;
     for (int k = 0; calling && !G.ended && k < 100000; k++) {
         m68k_execute(10000);
@@ -397,7 +491,64 @@ uint32_t g68_call(uint32_t addr, uint32_t arg)
     }
     uint32_t d0 = m68k_get_reg(NULL, M68K_REG_D0);
     m68k_set_context(saved);
+    calling = was_calling;
     return d0;
+}
+
+/* Pexec 4 and 6 (go): a program Pexec 3 loaded, or a basepage Pexec 5 or 7 made and the parent filled (HiSoft
+ * BASIC's Run: its compiled program in memory), run here as TOS runs a child -- in the same 68030, the parent
+ * waiting: the child's stack at its block's top with its basepage at 4(sp), the CPU at its text, until its Pterm
+ * (or its RTS, to CALL_RETURN).  Its code, as Pexec's D0; mode 6 gives its block back.  Before, both said EINVFN
+ * and HiSoft BASIC's Run and Pure C's did nothing (the user's, 2026-12-01). */
+uint32_t g68_pexec_go(int mode, uint32_t bp)
+{
+    unsigned size = m68k_context_size();
+    uint8_t *saved = malloc(size);
+    if (!saved)
+        return (uint32_t)-39;               /* ENSMEM */
+    m68k_get_context(saved);
+    uint32_t parent = G.basepage, top = rl(bp + 0x04) & ~1u;
+    int was_calling = calling, parent_code = G.exit_code;
+    uint32_t sp = top;
+    sp -= 4, wl(sp, bp);                    /* 4(sp): the basepage */
+    sp -= 4, wl(sp, CALL_RETURN);           /* (sp): an RTS ends it, as Pterm0 */
+    m68k_set_reg(M68K_REG_A7, sp);
+    m68k_set_reg(M68K_REG_A0, 0);           /* not an accessory */
+    m68k_set_reg(M68K_REG_PC, rl(bp + 0x08));
+    G.basepage = bp;
+    G.exit_code = 0;
+    int parent_windowed = G.windowed;       /* the child's text on screen, as TOS's: a Console window (bios.c) */
+    G.windowed = 0;
+    G.child++;
+    if (G.connected)
+        g68_locks_release();
+    if (getenv("GEM68TRACE"))
+        fprintf(stderr, "GEM68: Pexec %d: basepage %06X, text %06X (%u bytes: %04X %04X %04X %04X), top %06X\n", mode,
+                (unsigned)bp, (unsigned)rl(bp + 8), (unsigned)rl(bp + 12), rw(rl(bp + 8)), rw(rl(bp + 8) + 2),
+                rw(rl(bp + 8) + 4), rw(rl(bp + 8) + 6), (unsigned)top);
+    calling = 1;
+    while (calling && !G.ended) {
+        m68k_execute(20000);
+        g68_tick();
+        g68_signals();
+    }
+    int code = calling ? G.exit_code : 0;   /* (an RTS: 0) */
+    G.ended = 0;                            /* the child's Pterm, not the parent's */
+    G.exit_code = parent_code;
+    con_child_end();
+    if (G.connected) {
+        g68_child_windows();
+        g68_locks_retake();
+    }
+    G.child--;
+    G.windowed = parent_windowed;
+    G.basepage = parent;
+    calling = was_calling;
+    m68k_set_context(saved);
+    free(saved);
+    if (mode == 6)
+        g68_free(bp);
+    return (uint32_t)(int32_t)(int16_t)code;
 }
 
 /* ---- the program ----------------------------------------------------------------- */
@@ -532,10 +683,16 @@ uint32_t g68_pexec_load(int mode, const char *path, uint32_t tail, uint32_t env)
             return (uint32_t)-66;
         }
     }
-    uint32_t want = 256 + tlen + dlen + blen;
-    if (mode != 3)                          /* 5, 7: the largest block, as TOS gives a TPA */
-        want = g68_largest_mode(0);
-    uint32_t bp = want >= 256 ? g68_alloc_mode(want, 0) : 0;
+    uint32_t want = 256 + tlen + dlen + blen, bp = 0;
+    if (mode != 3) {                        /* 5, 7: a TPA, the free ST-RAM's bottom and all of it (see tpa) */
+        uint32_t at = (G.heap_next + 15) & ~15u;
+        if (ntpa < (int)(sizeof(tpa) / sizeof(tpa[0])) && at < G.heap_end && G.heap_end - at >= 256) {
+            bp = at, want = G.heap_end - at;
+            tpa[ntpa].bp = bp, tpa[ntpa].prev = G.heap_next, ntpa++;
+            G.heap_next = G.heap_end;
+        }
+    } else if (want >= 256)
+        bp = g68_alloc_mode(want, 0);
     if (!bp) {
         free(img);
         return (uint32_t)-39;               /* ENSMEM */
@@ -689,6 +846,7 @@ int main(int argc, char **argv)
     if (b)
         *b = 0;
     setup_os();
+    con_parent(argv[1]);
     if (gem68_drive(argv[1])) {             /* (GemX: C:, ~/Atari -- an Atari program in it, or not run) */
         gem68_refuse(argv[1], gem68_croot());
         return 126;

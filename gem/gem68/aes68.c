@@ -33,6 +33,40 @@
 #include "gem68.h"
 #include "m68k.h"
 
+/* the program's wind_update locks.  A child it runs (Pexec 4, 6: HiSoft BASIC's Run, a compiler's) is TOS's: its
+ * text on the screen, its keys from the BIOS -- here a Console window, which gets no key or click while the
+ * parent holds the screen or the mouse; so they are let go for the child's run and taken again after (2026-12-01) */
+static int locks_update, locks_mctrl;
+
+void g68_locks_release(void)
+{
+    for (int k = 0; k < locks_mctrl; k++)
+        wind_update(END_MCTRL);
+    for (int k = 0; k < locks_update; k++)
+        wind_update(END_UPDATE);
+}
+
+/* a child's windows (made while G.child): closed and deleted at its end, if it left them -- its parent's stay */
+static short child_win[16];
+static int nchild_win;
+
+void g68_child_windows(void)
+{
+    for (int k = 0; k < nchild_win; k++) {
+        wind_close(child_win[k]);
+        wind_delete(child_win[k]);
+    }
+    nchild_win = 0;
+}
+
+void g68_locks_retake(void)
+{
+    for (int k = 0; k < locks_update; k++)
+        wind_update(BEG_UPDATE);
+    for (int k = 0; k < locks_mctrl; k++)
+        wind_update(BEG_MCTRL);
+}
+
 #define MAX_OBJS    2048
 #define MAX_TREES   64
 #define TXT         256
@@ -480,6 +514,21 @@ static short key_set(short key)
     return rb(tmp);
 }
 
+/* The console's keys from the AES (bios.c con_in): a program -- or a child it runs, a compiler's "Continue (Y/N)?"
+ * -- that reads the BIOS's keyboard with no terminal, its text drawn on the screen as on TOS; the keys go to
+ * GEM68's own window as any GEM program's.  wait: 1 the next key, waited for; 0 one if there is one.  A TOS key
+ * (scan code in bits 16-23, the character in 0-7), or -1.  Only MU_KEYBD: the parent's messages stay queued. */
+long g68_aes_key(int wait)
+{
+    short m[8], mx, my, mb, ks, k = 0, cl;
+    short ev = evnt_multi(wait ? MU_KEYBD : MU_KEYBD | MU_TIMER, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, m, 0, &mx, &my,
+                          &mb, &ks, &k, &cl);
+    if (!(ev & MU_KEYBD))
+        return -1;
+    k = key_set(k);
+    return (long)((uint16_t)k >> 8) << 16 | (uint8_t)k;
+}
+
 /* Geneva's x_sprintf and x_sscanf for an Atari program: its arguments (args: their address on its stack)
  * as Geneva took them -- %d %u %x %c a word, %ld %lu %lx a long, %s a string's address */
 static short geneva_format(int print, uint32_t buf, uint32_t fmt, uint32_t args)
@@ -603,6 +652,8 @@ void aes68(uint32_t pb)
     OBJECT *tree = NULL;
     int done = 0, aes_out = 1;
     uint32_t ret = 0;
+    if (op == 101)                          /* wind_open: a window of its own (bios.c console_window) */
+        G.windowed = 1;
     switch (op) {
     case 30: case 31: case 32: case 33:
     case 40: case 41: case 42: case 43: case 44: case 45: case 46: case 47:
@@ -744,8 +795,31 @@ void aes68(uint32_t pb)
         io[0] = 1;
         done = 1;
         break;
-    case 19:                                /* appl_exit: what it drew on the desktop redrawn */
+    case 10:                                /* appl_init: GEM68's one connection to GEM.PRG, made at the first and
+                                             * kept until GEM68 ends -- the program's next appl_init (after its
+                                             * appl_exit) and a child's (Pexec 4, 6) get the same ap_id */
+        if (G.connected) {
+            G.gem = 1;
+            io[0] = (short)gl_apid;
+            if (a_g) {
+                ww(a_g, (uint16_t)gl_apversion);
+                ww(a_g + 2, 1);
+                ww(a_g + 4, (uint16_t)gl_apid);
+                ww(a_g + 20, 4);
+                screen_facts();
+                set_global_rsc();
+            }
+            done = 1;
+        }
+        break;
+    case 19:                                /* appl_exit: what it drew on the desktop redrawn; the connection kept.
+                                             * TOS's single program keeps its windows over an appl_exit -- HiSoft
+                                             * BASIC's before it runs what it compiled, appl_init again after; here
+                                             * the connection's end took its window with it (2026-12-01) */
         form_dial(FMD_FINISH, 0, 0, 0, 0, 0, 0, scr_w, scr_h);
+        io[0] = 1;
+        G.gem = 0;
+        done = 1;
         break;
     case 0x7183: case 0x7184:               /* Geneva's x_sprintf, x_sscanf(; buf, fmt, args): the 68000's */
         io[0] = geneva_format(op == 0x7183, ai68[0], ai68[1], ai68[2]);
@@ -827,6 +901,20 @@ void aes68(uint32_t pb)
         if (atrace && (op == 23 || (op == 25 && (io[0] & MU_MESAG))))
             fprintf(stderr, "GEM68:   msg %d %d %d %d %d %d %d %d\n", msg[0], msg[1], msg[2], msg[3], msg[4], msg[5],
                     msg[6], msg[7]);
+        if (G.child && op == 100 && io[0] > 0 && nchild_win < 16)
+            child_win[nchild_win++] = io[0];
+        if (op == 103)
+            for (int k = 0; k < nchild_win; k++)
+                if (child_win[k] == in[0])
+                    child_win[k--] = child_win[--nchild_win];
+        if (op == 107 && io[0] > 0) {       /* wind_update's locks, counted: a child's run lets them go (below) */
+            switch (in[0] & 0xFF) {
+            case END_UPDATE: locks_update -= locks_update > 0; break;
+            case BEG_UPDATE: locks_update++; break;
+            case END_MCTRL: locks_mctrl -= locks_mctrl > 0; break;
+            case BEG_MCTRL: locks_mctrl++; break;
+            }
+        }
         if (op == 20)
             io[0] = key_set(io[0]);
         else if (op == 25 && (io[0] & MU_KEYBD))
@@ -860,7 +948,7 @@ void aes68(uint32_t pb)
             ww(a_g + 20, 4);
             screen_facts();
             set_global_rsc();
-            G.gem = 1;
+            G.gem = 1, G.connected = 1;
         }
     }
     int nout = (int)rw(a_c + 4);

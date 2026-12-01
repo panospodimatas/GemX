@@ -564,12 +564,8 @@ static uint32_t gemdos_do(uint32_t sp)
     }
     case 0x49:                              /* Mfree(block) */
         return (uint32_t)g68_free(rl(sp + 2));
-    case 0x4A: {                            /* Mshrink(0, block, size): the program's own block */
-        uint32_t blk = rl(sp + 4), n = rl(sp + 8);
-        if (blk == G.basepage)
-            G.heap_next = blk + n;
-        return 0;
-    }
+    case 0x4A:                              /* Mshrink(0, block, size): a TPA's rest given back (gem68.c) */
+        return (uint32_t)g68_shrink(rl(sp + 4), rl(sp + 8));
     case 0x45:                              /* Fdup */
         return ans(Fdup((int16_t)rw(sp + 2)));
     case 0x46:                              /* Fforce(std, handle) */
@@ -589,8 +585,17 @@ static uint32_t gemdos_do(uint32_t sp)
         }
         if (mode == 5 || mode == 7)         /* a basepage alone */
             return g68_pexec_load(mode, NULL, rl(sp + 8), rl(sp + 12));
+        if (mode == 4 || mode == 6) {       /* go: the basepage (Pexec 3's, 5's, 7's) at 8(sp), run here */
+            uint32_t bp = rl(sp + 8), parent_dta = dta;
+            if (!bp)
+                return (uint32_t)-36;       /* EACCDN */
+            dta = bp + 0x80;                /* the child's DTA its own, the parent's again after */
+            uint32_t code = g68_pexec_go(mode, bp);
+            dta = parent_dta;
+            return code;
+        }
         if (mode != 0)
-            return (uint32_t)-32;           /* EINVFN: 4 and 6 (go) not here yet */
+            return (uint32_t)-32;           /* EINVFN */
         name_of(rl(sp + 4), n1, sizeof(n1));
         uint32_t t = rl(sp + 8);
         char tail[130];

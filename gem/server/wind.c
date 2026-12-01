@@ -905,6 +905,10 @@ static void get(int i, struct gem_slot *s)
 {
     int h = s->intin[0], f = s->intin[1];
     s->intout[0] = 1;
+    if (f == WF_TOP || f == WF_BOTTOM)
+        h = 0;                                  /* whatever the handle, as TOS: the screen's, not a window's (HiSoft
+                                                 * BASIC asks window 2's top, its own being 1, and waited for ever on
+                                                 * the error -- its Run and Compile did nothing; the user's 2026-12-01) */
     if (h == 0) {                               /* the desktop */
         switch (f) {
         case WF_WORKXYWH:
