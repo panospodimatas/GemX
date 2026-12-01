@@ -1260,6 +1260,11 @@ void vdi68(uint32_t pb)
                 m[j]->fd_w = (short)rw(f + 4), m[j]->fd_h = (short)rw(f + 6);
                 m[j]->fd_wdwidth = (short)rw(f + 8), m[j]->fd_stand = (short)rw(f + 10);
                 m[j]->fd_nplanes = (short)rw(f + 12);
+                /* the screen's own address -- Physbase's and Logbase's SCREEN, _v_bas_ad -- is the screen, as 0 is:
+                 * HiSoft BASIC scrolls its editor with MFDBs at Logbase, and the copy went from the 68000's screen
+                 * block to itself, nowhere to be seen (the user's, 2026-12-01; Line-A's raster copy had it already) */
+                if (addr && (A(addr) == SCREEN || A(addr) == A(rl(0x44E))))
+                    addr = 0;
                 if (addr) {
                     form_at[j] = A(addr);
                     form_words[j] = (size_t)(m[j]->fd_wdwidth > 0 ? m[j]->fd_wdwidth : 0) *
