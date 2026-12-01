@@ -251,8 +251,6 @@ NO_MODULES = ['drivers/video/fbdev']
 KEEP = ['drivers/video']
 # tests, debugging aids and build checks are not drivers; evbug logs every key pressed
 DENY = re.compile(r'DEBUG|(^|_)TESTS?($|_)|SELFTEST|KUNIT|COMPILE_TEST|WERROR|FAULT_INJECT|EVBUG|VERBOSE')
-# HD Audio's codecs bind as the controller finds them: built in, never modules (pc.config)
-BUILT_IN = re.compile(r'^SND_HDA_CODEC_')
 # the SoC families an architecture's kernel can run on (arm64's ARCH_* entries): every one turned on, so
 # their clocks, pins, power domains and interrupt controllers are there and every board's device tree is
 # built (the 'dtbs' target builds the trees of the families turned on)
@@ -353,7 +351,7 @@ def every_driver(src, obj, out, frags):
             lines.append('CONFIG_%s=n' % sym)     # off, not at its default (DELL_RBU's is m)
             continue
         if typ == 'tristate' and not inside(d, NO_MODULES):
-            lines.append('CONFIG_%s=%s' % (sym, 'y' if BUILT_IN.match(sym) else 'm'))
+            lines.append('CONFIG_%s=m' % sym)     # HD Audio's codecs too: INIT loads them before a controller
             nm += 1
         elif typ == 'bool' and (menu or d.startswith('arch/') or sym.startswith('ARCH_')      # a menu of drivers, a SoC
                                 or (socs and (soc or sym in defc))):       # a SoC's own, or the defconfig's

@@ -418,6 +418,10 @@ static int module_live(const char *name)
 
 static int load_module(const char *name, int depth);
 
+/* the ESP's EFI/GEMX/BOOTLOG (a test stick's): each module said before it loads too, so the boot log shows
+ * the one a machine hangs in */
+static int modules_said;
+
 /* modules.dep: "name: dep1 dep2" (names without .ko, made by tools/kernel.py) */
 static void load_deps(const char *name, int depth)
 {
@@ -474,6 +478,33 @@ static void module_params(const char *name, char *out, size_t len)
 	}
 }
 
+/* HD Audio: a controller's driver (Intel HDA, Sound Open Firmware, AVS) binds each codec it finds as it starts,
+ * to the generic codec driver for good when the codec's own isn't there yet -- so every codec module
+ * (snd_hda_codec_*, a few dozen small ones) loads before a controller's does */
+static int hda_controller(const char *name)
+{
+	return !strcmp(name, "snd_hda_intel") || !strncmp(name, "snd_sof_pci", 11) || !strncmp(name, "snd_soc_avs", 11);
+}
+
+static void hda_codecs(int depth)
+{
+	DIR *d = opendir(MODULES);
+	struct dirent *e;
+	char name[100];
+
+	while (d && (e = readdir(d))) {
+		if (strncmp(e->d_name, "snd_hda_codec_", 14))
+			continue;
+		snprintf(name, sizeof(name), "%s", e->d_name);
+		char *dot = strchr(name, '.');
+		if (dot)
+			*dot = 0;
+		load_module(name, depth + 1);
+	}
+	if (d)
+		closedir(d);
+}
+
 #ifndef MODULE_INIT_COMPRESSED_FILE
 #define MODULE_INIT_COMPRESSED_FILE 4
 #endif
@@ -488,6 +519,8 @@ static int load_module(const char *mod, int depth)
 	if (depth > 8 || module_live(name) || in_list(failed, nfailed, name))
 		return 0;
 	load_deps(name, depth);
+	if (hda_controller(name))
+		hda_codecs(depth);
 	/* D8: the PC's modules are zstd-compressed (name.ko.zst), the kernel unpacks them */
 	snprintf(path, sizeof(path), MODULES "/%s.ko.zst", name);
 	if ((fd = open(path, O_RDONLY | O_CLOEXEC)) >= 0)
@@ -502,6 +535,8 @@ static int load_module(const char *mod, int depth)
 		return -1;
 	}
 	module_params(name, params, sizeof(params));
+	if (modules_said)
+		say("module %s: loading", name);
 	r = syscall(SYS_finit_module, fd, params, flags);
 	close(fd);
 	if (r && errno != EEXIST) {
@@ -1568,14 +1603,32 @@ static void bootlog_folder(FILE *out, const char *dir, const char *pattern, cons
 	closedir(d);
 }
 
-/* With Data's db/gem/BOOTLOG: a child mounts the ESP and writes EFI/GEMX/BOOTLOG.TXT every 5 seconds for
- * 3 minutes -- the kernel's log (also /var/log/kernel.log), the modules, the network, DRM, the servers' logs -- each time synced, so a
- * machine that hangs or is switched off still leaves its last state on the stick. */
-static void bootlog(void)
+/* the ESP's EFI/GEMX/BOOTLOG: the boot log from before the modules, Data or not (a machine that hangs in a
+ * driver never reaches Data's switch) */
+static int bootlog_early(void)
+{
+	char dev[64];
+	int on;
+
+	if (find_partition("EFI", dev, sizeof(dev)))
+		return 0;
+	mkdir("/run/esp", 0700);
+	if (mount(dev, "/run/esp", "vfat", MS_RDONLY | MS_NOSUID | MS_NODEV | MS_NOEXEC, "utf8,umask=077"))
+		return 0;
+	on = access("/run/esp/EFI/GEMX/BOOTLOG", F_OK) == 0;
+	umount("/run/esp");
+	return on;
+}
+
+/* With Data's db/gem/BOOTLOG (or early, the ESP's): a child mounts the ESP and writes EFI/GEMX/BOOTLOG.TXT
+ * every 5 seconds for 3 minutes -- the kernel's log (also /var/log/kernel.log), the modules, the network, DRM,
+ * the servers' logs -- each time synced, so a machine that hangs or is switched off still leaves its last
+ * state on the stick. */
+static void bootlog(int early)
 {
 	char dev[64];
 
-	if (access(BOOTLOG_ON, F_OK) || find_partition("EFI", dev, sizeof(dev)))
+	if ((!early && access(BOOTLOG_ON, F_OK)) || find_partition("EFI", dev, sizeof(dev)))
 		return;
 	if (fork() != 0)
 		return;
@@ -1666,6 +1719,13 @@ int main(int argc, char **argv)
 		boot_pid = spawn(bargv);
 	}
 
+	/* the ESP's BOOTLOG: the state on the ESP from here, each module said as it loads */
+	int early = bootlog_early();
+	if (early) {
+		modules_said = 1;
+		bootlog(1);
+	}
+
 	/* 2. the modules */
 	modules();
 
@@ -1675,7 +1735,8 @@ int main(int argc, char **argv)
 
 	/* 4. swap */
 	swap();
-	bootlog();				/* (with Data's BOOTLOG: from here on, the state on the ESP) */
+	if (!early)
+		bootlog(0);			/* (with Data's BOOTLOG: from here on, the state on the ESP) */
 
 	/* the sound cards' mixers up (the cards were found with the modules) */
 	sound_defaults();

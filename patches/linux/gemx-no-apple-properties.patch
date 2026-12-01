@@ -1,0 +1,15 @@
+# gemx-no-apple-properties.patch - Thunderbolt without the EFI stub's Apple device properties (2026-11-30):
+# the stub reads them from Apple's firmware before the kernel's first line, and on the Mac mini 2014 (Macmini7,1)
+# that read never comes back -- a black screen.  pc.config keeps APPLE_PROPERTIES off; Thunderbolt only used
+# them for the host controller's DROM (vendor and model names), which it then reads from the controller's
+# NVM or goes without (eeprom.c tb_drom_host_read).
+--- a/drivers/thunderbolt/Kconfig
++++ b/drivers/thunderbolt/Kconfig
+@@ -2,7 +2,6 @@
+ menuconfig USB4
+ 	tristate "Unified support for USB4 and Thunderbolt"
+ 	depends on PCI
+-	select APPLE_PROPERTIES if EFI_STUB && X86
+ 	select CRC32
+ 	select CRYPTO_LIB_SHA256
+ 	select CRYPTO_LIB_UTILS

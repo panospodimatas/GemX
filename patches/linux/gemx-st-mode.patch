@@ -1,4 +1,4 @@
-# gemx-st-mode.patch - GemX's one kernel patch (plan section 4, D6): an ST-mode program
+# gemx-st-mode.patch - GemX's ST-mode kernel patch (plan section 4, D6): an ST-mode program
 # (ELF note "GemX", type 1, flag 1) lives below 2 GB, as the NetBSD edition's exec_elf.c hook did.
 --- a/include/linux/mm_types.h
 +++ b/include/linux/mm_types.h
