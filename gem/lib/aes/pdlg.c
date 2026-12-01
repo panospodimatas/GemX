@@ -2,9 +2,10 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * A window dialog (wdlg.c) over the printers VDI.SLB knows
- * (v_create_driver_info: /var/db/gem/printers/PRINTERS.INF's, and "PDF file", always):
+ * (v_create_driver_info: "Print to PDF", always and first -- the default unless the machine's
+ * PRINTERS.INF names one of its printers, D47 -- then PRINTERS.INF's):
  * the printer, a popup; the PDF file's name and a button to choose it
- * (the file selector), for "PDF file" alone; then, in the print dialog
+ * (the file selector), for "Print to PDF" alone; then, in the print dialog
  * (PDLG_PRINT), which pages -- all, or from and to -- and how many
  * copies; the paper, a popup of the printer's; portrait or landscape;
  * colour or grey (grey alone for a printer without colour); the quality,
@@ -114,8 +115,8 @@ static void fit(PRN_DIALOG *pd)
             if (strchr("/:*?\"<>|", *q))
                 *q = '_';
         const char *home = getenv("HOME");          /* the person's Documents (N9d) */
-        snprintf(pd->cur.device, sizeof(pd->cur.device), "%s/Documents/%s.PDF", home && *home ? home : "",
-                 base[0] ? base : "PRINT");
+        snprintf(pd->cur.device, sizeof(pd->cur.device), "%s/Documents/%s.pdf", home && *home ? home : "",
+                 base[0] ? base : "Print");
     }
     if (!paper(e, pd->cur.size_id) && e->papers)
         pd->cur.size_id = e->papers->size_id;
@@ -177,7 +178,7 @@ static void show(PRN_DIALOG *pd)
 {
     OBJECT *t = pd->t;
     PRN_ENTRY *e = current(pd);
-    snprintf(pd->prn_s, sizeof(pd->prn_s), " %s", e ? (e->printer_id ? e->name : A_("PDF file")) : A_("No printer"));
+    snprintf(pd->prn_s, sizeof(pd->prn_s), " %s", e ? (e->printer_id ? e->name : A_("Print to PDF")) : A_("No printer"));
     int file = e && !e->printer_id;
     set_hidden(t, N_FILE_L, !file);
     set_hidden(t, N_FILE, !file);
@@ -331,7 +332,7 @@ static void choose_printer(PRN_DIALOG *pd)
         if (e->printer_id == pd->cur.printer_id)
             sel = n;
         ids[n] = e->printer_id;
-        names[n++] = e->printer_id ? e->name : A_("PDF file");
+        names[n++] = e->printer_id ? e->name : A_("Print to PDF");
     }
     int k = popup(pd, N_PRN, names, n, sel);
     if (k < 0 || ids[k] == pd->cur.printer_id)
@@ -396,11 +397,11 @@ static void choose_file(PRN_DIALOG *pd)
     char *slash = strrchr(path, '/');
     if (slash) {
         snprintf(file, sizeof(file), "%s", slash + 1);
-        strcpy(slash + 1, "*.PDF");
+        strcpy(slash + 1, "*.pdf");
     } else {
         const char *home = getenv("HOME");
-        snprintf(path, sizeof(path), "%s/Documents/*.PDF", home && *home ? home : "");
-        snprintf(file, sizeof(file), "PRINT.PDF");
+        snprintf(path, sizeof(path), "%s/Documents/*.pdf", home && *home ? home : "");
+        snprintf(file, sizeof(file), "Print.pdf");
     }
     short button = 0;
     if (!aes_fsel_exinput(path, file, &button, A_("Print to a PDF file")) || !button || !file[0])
@@ -409,7 +410,7 @@ static void choose_file(PRN_DIALOG *pd)
     if (slash)
         slash[1] = 0;
     if (!strchr(file, '.'))
-        strncat(file, ".PDF", sizeof(file) - strlen(file) - 1);
+        strncat(file, ".pdf", sizeof(file) - strlen(file) - 1);
     char full[400];
     snprintf(full, sizeof(full), "%s%s", path, file);
     size_t n = strlen(full) < sizeof(pd->cur.device) - 1 ? strlen(full) : sizeof(pd->cur.device) - 1;

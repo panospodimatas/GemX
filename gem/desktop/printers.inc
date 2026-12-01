@@ -2,8 +2,10 @@
  * its Settings' helpers (st_add, ted, set_popup, set_redraw).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * The printers /var/db/gem/printers/PRINTERS.INF has (the VDI's vq_printers), the default marked; one chosen,
- * it is made the default, removed, or prints a test page (device 22 on).  Find asks the network
+ * "Print to PDF" first -- GemX's own printer, always there, the default unless one of the machine's is (D47) -- then
+ * the printers /var/db/gem/printers/PRINTERS.INF has (the VDI's vq_printers), the default marked; one chosen,
+ * it is made the default, removed (not Print to PDF), or prints a test page (device 22 on; Print to PDF's a PDF in
+ * ~/Documents).  Find asks the network
  * (DNS-SD, progs/print/mdns.c) and adds the one picked; an address typed (ipp://, ipps://,
  * socket://, usb://) is added by Add -- an IPP printer's attributes asked (ipp.c), as PRINTD /ADD
  * does.  Below, the queue: its jobs as /var/spool/gem has them, their state and error, and Print
@@ -32,26 +34,30 @@ static TEDINFO st_prn_ted[PRN_ROWS], st_prn_addr_ted;
 static char st_prn_s[PRN_ROWS][112], st_prn_q[PRN_QROWS + 1][128], st_prn_note[160];
 static char st_prn_addr_text[61], st_prn_addr_tmpl[61], st_prn_addr_valid[61];
 static VDI_PRINTER prn_list[VDI_PRINTERS];
-static short prn_n, prn_def, prn_sel;
+static short prn_n, prn_def, prn_sel;       /* prn_def: -1 Print to PDF; prn_sel a row: 0 Print to PDF, k the printer k-1 */
 
 /* the list and the queue, as they are now */
 static void prn_texts(void)
 {
     prn_n = vq_printers(prn_list, VDI_PRINTERS, &prn_def);
-    if (prn_sel >= prn_n)
-        prn_sel = prn_n ? prn_n - 1 : 0;
+    if (prn_sel > prn_n)
+        prn_sel = prn_n;
     for (int k = 0; k < PRN_ROWS; k++) {
-        if (k < prn_n)
-            snprintf(st_prn_s[k], sizeof(st_prn_s[k]), " %s%s  %.60s", prn_list[k].name,
-                     k == prn_def ? _(" (default)") : "", prn_list[k].uri);
-        else if (k == 0)
+        int i = k - 1;                          /* the printer the row shows, -1 Print to PDF */
+        if (k == 0)
+            snprintf(st_prn_s[k], sizeof(st_prn_s[k]), " %s%s  %s", _("Print to PDF"),
+                     prn_def < 0 ? _(" (default)") : "", _("a PDF file in Documents"));
+        else if (i < prn_n)
+            snprintf(st_prn_s[k], sizeof(st_prn_s[k]), " %s%s  %.60s", prn_list[i].name,
+                     i == prn_def ? _(" (default)") : "", prn_list[i].uri);
+        else if (k == 1)
             snprintf(st_prn_s[k], sizeof(st_prn_s[k]), " %s", _("None yet: find one, or type its address below."));
         else
             st_prn_s[k][0] = 0;
         if (st_prn[k] > 0) {
             st[st_prn[k]].ob_state = (unsigned short)((st[st_prn[k]].ob_state & ~OS_SELECTED) |
-                                                      (k == prn_sel && k < prn_n ? OS_SELECTED : 0));
-            if (k < prn_n || k == 0)
+                                                      (k == prn_sel && i < prn_n ? OS_SELECTED : 0));
+            if (i < prn_n || k <= 1)
                 st[st_prn[k]].ob_flags &= (unsigned short)~OF_HIDETREE;
             else
                 st[st_prn[k]].ob_flags |= OF_HIDETREE;
@@ -156,20 +162,32 @@ static int prn_add(const char *name, const char *uri)
         p.dpi[0] = 300;
     }
     prn_list[prn_n] = p;
-    if (!prn_save(prn_list, (short)(prn_n + 1), prn_n ? prn_def : 0))
+    if (!prn_save(prn_list, (short)(prn_n + 1), prn_def))   /* (the default as it was: Print to PDF stays it) */
         return 0;
     snprintf(st_prn_note, sizeof(st_prn_note), _("Added %.40s: %.60s"), p.name, p.make[0] ? p.make : p.pdl);
     printf("DESKTOP: settings: printer %s added, %s\n", p.name, p.uri);
     fflush(stdout);
-    prn_sel = prn_n;
+    prn_sel = (short)(prn_n + 1);
     return 1;
 }
 
-/* a test page on the chosen printer: device 22 + its place */
+/* a test page on the chosen printer: device 22 + its place; Print to PDF's, a PDF file (v_opnprn, its settings
+ * printer 0 and no file named: ~/Documents/GemX test page <date>.pdf) */
 static void prn_test(void)
 {
-    short in[11] = { (short)(22 + prn_sel), 1, 1, 1, 1, 1, 1, 1, 1, 1, 2 }, wo[57], h = 0;
-    v_opnwk(in, &h, wo);
+    short in[11] = { (short)(22 + prn_sel - 1), 1, 1, 1, 1, 1, 1, 1, 1, 1, 2 }, wo[57], h = 0;
+    if (prn_sel == 0) {
+        PRN_SETTINGS ps;
+        short gw, gh, gbw, gbh, ah = graf_handle(&gw, &gh, &gbw, &gbh);
+        v_read_default_settings(ah, &ps);
+        ps.printer_id = 0;
+        ps.device[0] = 0;
+        vdi_prn_name("GemX test page");
+        h = v_opnprn(ah, &ps, wo);
+        vdi_prn_name(NULL);
+    } else {
+        v_opnwk(in, &h, wo);
+    }
     if (h <= 0)
         return;
     int dpi = 25400 / wo[3], m = dpi / 2;
@@ -181,10 +199,11 @@ static void prn_test(void)
     vst_point(h, 24, &cw, &ch, &bw, &bh);
     vst_alignment(h, 0, 5, &ha, &va);
     char line[160];
-    snprintf(line, sizeof(line), "GemX: a test page for %s", prn_list[prn_sel].name);
+    const char *name = prn_sel ? prn_list[prn_sel - 1].name : VDI_PRINT_TO_PDF;
+    snprintf(line, sizeof(line), "GemX: a test page for %s", name);
     v_gtext(h, (short)(m + dpi / 4), (short)(m + dpi / 4), line);
     vst_point(h, 12, &cw, &ch, &bw, &bh);
-    v_gtext(h, (short)(m + dpi / 4), (short)(m + dpi), prn_list[prn_sel].uri);
+    v_gtext(h, (short)(m + dpi / 4), (short)(m + dpi), prn_sel ? prn_list[prn_sel - 1].uri : "~/Documents");
     static const short pens[6] = { RED, GREEN, BLUE, CYAN, MAGENTA, YELLOW };
     vsf_interior(h, FIS_SOLID);
     for (int k = 0; k < 6; k++) {
@@ -194,7 +213,10 @@ static void prn_test(void)
         v_bar(h, r);
     }
     v_clswk(h);
-    snprintf(st_prn_note, sizeof(st_prn_note), _("A test page queued for %.60s."), prn_list[prn_sel].name);
+    if (prn_sel)
+        snprintf(st_prn_note, sizeof(st_prn_note), _("A test page queued for %.60s."), name);
+    else
+        snprintf(st_prn_note, sizeof(st_prn_note), "%s", _("A test page made in Documents, as a PDF file."));
 }
 
 /* a click on the page's objects: 1 if it was one */
@@ -202,7 +224,7 @@ static int prn_click(short obj)
 {
     for (int k = 0; k < PRN_ROWS; k++)
         if (obj == st_prn[k]) {
-            if (k < prn_n)
+            if (k <= prn_n)
                 prn_sel = (short)k;
             prn_texts();
             set_redraw(st_page[SC_PRINTERS]);
@@ -223,13 +245,16 @@ static int prn_click(short obj)
         return 0;
     st[obj].ob_state &= (unsigned short)~OS_SELECTED;
     st_prn_note[0] = 0;
-    if (which == 0 && prn_sel < prn_n) {
-        prn_save(prn_list, prn_n, prn_sel);
-    } else if (which == 1 && prn_sel < prn_n) {
-        memmove(&prn_list[prn_sel], &prn_list[prn_sel + 1], (size_t)(prn_n - prn_sel - 1) * sizeof(prn_list[0]));
-        short d = prn_def > prn_sel ? (short)(prn_def - 1) : prn_def == prn_sel ? 0 : prn_def;
+    short i = (short)(prn_sel - 1);         /* the chosen row's printer, -1 Print to PDF */
+    if (which == 0 && i < prn_n) {
+        prn_save(prn_list, prn_n, i);
+    } else if (which == 1 && i < 0) {
+        snprintf(st_prn_note, sizeof(st_prn_note), "%s", _("Print to PDF is GemX's own: it stays."));
+    } else if (which == 1 && i < prn_n) {
+        memmove(&prn_list[i], &prn_list[i + 1], (size_t)(prn_n - i - 1) * sizeof(prn_list[0]));
+        short d = prn_def > i ? (short)(prn_def - 1) : prn_def == i ? -1 : prn_def;   /* the default gone: Print to PDF */
         prn_save(prn_list, (short)(prn_n - 1), d);
-    } else if (which == 2 && prn_sel < prn_n) {
+    } else if (which == 2 && i < prn_n) {
         prn_test();
     } else if (which == 3) {
         static struct found f[16];

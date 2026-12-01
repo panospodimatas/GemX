@@ -1135,13 +1135,48 @@ static void own_fonts(const char *dir, int depth)
     }
 }
 
+/* Print to PDF's save dialog (vdi_prn_ask): an Atari program prints on device 21 with no print dialog of its own, so
+ * where the PDF goes is asked at its first page -- the file selector in ~/Documents, the name the VDI made
+ * (PAPYRUS <date> <time>.pdf) to keep or change; Cancel prints nothing.  Only into ~/Documents and its folders: GEM68's
+ * Landlock lets it write nowhere else (drive68.c); without GEM (a TOS program) the VDI's name as it is */
+static int pdf_ask(char *path, unsigned long room)
+{
+    if (!G.connected)
+        return 1;
+    const char *home = getenv("HOME");
+    char docs[600], dir[700], file[200];
+    snprintf(docs, sizeof(docs), "%s/Documents/", home && *home ? home : "");
+    const char *slash = strrchr(path, '/');
+    snprintf(file, sizeof(file), "%s", slash ? slash + 1 : path);
+    snprintf(dir, sizeof(dir), "%s*.pdf", docs);
+    for (;;) {
+        short button = 0;
+        graf_mouse(ARROW, NULL);
+        if (!fsel_exinput(dir, file, &button, "Print to PDF") || !button || !file[0])
+            return 0;
+        char full[1000], *end = strrchr(dir, '/');
+        snprintf(full, sizeof(full), "%.*s/%s%s", end ? (int)(end - dir) : 0, dir, file, strchr(file, '.') ? "" : ".pdf");
+        if (!strncmp(full, docs, strlen(docs)) && strlen(full) < room) {
+            snprintf(path, room, "%s", full);
+            return 1;
+        }
+        form_alert(1, "[1][Atari programs save their PDF|files in Documents or its folders.][ OK ]");
+        snprintf(dir, sizeof(dir), "%s*.pdf", docs);
+    }
+}
+
 static void gdos_assign(void)
 {
     static int done;
     if (done)
         return;
     done = 1;
-    vdi_prn_pdf_default(1);                 /* (and the printer: device 21 the PDF file's when none is set up) */
+    /* the printer: device 21 the default -- Print to PDF unless one is set up (D47) -- its files named after the
+     * Atari program, ~/Documents/PAPYRUS <date>.pdf */
+    const char *slash = strrchr(G.prog, '/'), *bs = strrchr(G.prog, '\\');
+    const char *base = bs && (!slash || bs > slash) ? bs + 1 : slash ? slash + 1 : G.prog;
+    vdi_prn_name(base);
+    vdi_prn_ask(pdf_ask);                   /* Print to PDF: the save dialog at the first page (the user's) */
     char p[700];
     snprintf(p, sizeof(p), "%s/ASSIGN.SYS", gem68_croot());
     FILE *f = fopen(p, "r");

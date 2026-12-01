@@ -10,7 +10,7 @@
  * An ended page is played into the job's output:
  *   PDF        cairo's PDF surface, scaled to points: vectors and the
  *              fonts' own outlines, for a printer that takes PDF and for
- *              "PDF file" (Print to PDF);
+ *              "Print to PDF";
  *   PWG raster the page in bands of 64 lines at the resolution, white
  *              under it, a landscape page turned a quarter to the left,
  *              each line PWG 5102.4's run-length code -- the raster every
@@ -21,14 +21,19 @@
  * Jnnnnn.JOB, a few lines saying where it goes and how (written last, so
  * a .JOB's data is whole), then a byte in /var/spool/gem/PRINTD.FIFO --
  * PRINTD.PRG's, which sends it; with no PRINTD reading it, PRINTD.PRG is
- * started.  "PDF file" writes its file and nothing else (~/Documents/PRINT.PDF
- * when the dialog names none).
+ * started.  "Print to PDF" writes its file and nothing else.
+ *
+ * "Print to PDF" is a printer of GemX's own (D47, 2026-12-01): always there, always first in the print
+ * dialog's list, never removed, and the default printer -- device 21 -- unless PRINTERS.INF's "default"
+ * names one of the machine's.  Its file: the one the print dialog names (~/Documents and the document's
+ * name, pdlg.c), else -- a program printing without the dialog, an Atari program on device 21 --
+ * ~/Documents/<program> <date> <time>.pdf, a new one each time.
  *
  * /var/db/gem/printers/PRINTERS.INF keeps the printers (the machine's, the one user's to change): the default's name and the
  * last settings asked for (v_read_default_settings), then a [section] a
  * printer, its address (uri), what it takes and what it can.  Device 21
- * is the default printer, 22-30 the first to the ninth; no printer: 21
- * opens nothing, as GEM without a printer driver.  v_opnprn opens one by
+ * is the default printer (Print to PDF unless one is named), 22-30 the
+ * first to the ninth of the machine's.  v_opnprn opens one by
  * PRN_SETTINGS (printer_id 0 the PDF file named by device, n the nth
  * printer, its name in device), the print dialog's (lib/aes/pdlg.c);
  * v_create_driver_info tells that dialog the printers, their resolutions
@@ -215,7 +220,7 @@ static int load(VDI_PRINTER *list, int max, int *deflt, struct prn_defaults *d)
 
     memset(d, 0, sizeof(*d));
     d->copies = 1;
-    *deflt = 0;
+    *deflt = -1;                            /* Print to PDF, unless "default" names a printer */
     if (ot_inf_load(PRINTERS_INF, load_entry, &x) == -1)
         return 0;
     for (int i = 0; i < x.n; i++)
@@ -341,7 +346,7 @@ static int has_word(const char *words, const char *w)
     return 0;
 }
 
-/* PRN_SETTINGS as the defaults say: the default printer (none: PDF file) */
+/* PRN_SETTINGS as the defaults say: the default printer (deflt -1: Print to PDF) */
 static void settings_of(PRN_SETTINGS *s, const VDI_PRINTER *list, int n, int deflt, const struct prn_defaults *d)
 {
     memset(s, 0, sizeof(*s));
@@ -365,7 +370,7 @@ static void settings_of(PRN_SETTINGS *s, const VDI_PRINTER *list, int n, int def
         s->printer_id = i + 1;
         copy(s->device, sizeof(s->device), list[i].name);
     } else {
-        s->printer_id = 0;                  /* the PDF file */
+        s->printer_id = 0;                  /* Print to PDF */
     }
     const VDI_PRINTER *p = i >= 0 ? &list[i] : NULL;
     const struct paper *pa = paper_pwg(d->paper);
@@ -481,9 +486,9 @@ DRV_INFO *v_create_driver_info(short handle, short driver_id)
     VDI_PRINTER list[VDI_PRINTERS];
     struct prn_defaults d;
     int deflt, n = load(list, VDI_PRINTERS, &deflt, &d);
+    entry(di, 0, VDI_PRINT_TO_PDF, NULL);   /* always there, the first (D47) */
     for (int i = 0; i < n; i++)
         entry(di, i + 1, list[i].name, &list[i]);
-    entry(di, 0, "PDF file", NULL);         /* always there: Print to PDF */
     return di;
 }
 
@@ -512,16 +517,19 @@ short v_delete_driver_info(short handle, DRV_INFO *di)
 
 enum { OUT_PDF, OUT_PWG };
 
+static int (*prn_ask)(char *path, unsigned long room);  /* vdi_prn_ask's (below) */
+
 struct prn_job {
     int fmt, to_file;
     FILE *f;                            /* the data */
-    char data[160], job[96];            /* their files; to_file: data is the PDF file */
+    char data[512], job[96];            /* their files; to_file: data is the PDF file */
     unsigned num;
     int W, H, dpi, landscape, gray;
     const struct paper *paper;
     cairo_surface_t *rec, *pdf;
     int pages, drawn;
     int discard;                        /* to_file with no page: nothing written, no file made */
+    int ask;                            /* Print to PDF with no name: the save dialog first (vdi_prn_ask) */
     short copies, sides;
     char printer[64], uri[256], title[120];
     short pens[PENS][3];
@@ -674,6 +682,15 @@ static void page_out(struct ws *w)
     struct prn_job *j = w->prn;
     if (!j->drawn)
         return;
+    if (j->ask) {                           /* the first page of Print to PDF with no name: where it goes asked */
+        j->ask = 0;
+        if (!prn_ask(j->data, sizeof(j->data)))
+            j->discard = 1;                 /* cancelled: nothing written, no file made */
+    }
+    if (j->discard && j->to_file) {         /* (the pages after a cancel dropped too) */
+        new_page(w);
+        return;
+    }
     cairo_surface_flush(j->rec);
     if (j->fmt == OUT_PDF) {
         cairo_t *cr = cairo_create(j->pdf);
@@ -776,14 +793,58 @@ static void prn_work_out(struct prn_job *j, short *o)
     o[49] = 1, o[51] = 63, o[53] = 1, o[54] = 1, o[55] = 63, o[56] = 63;
 }
 
-/* GEM68's (2026-11-22): with no printer set up, device 21 the PDF file's instead of nothing -- an Atari program that
- * only measures with it (Timeworks Publisher's FONTWID.PRG) opens it, nothing made unless it prints a page; GemX's
- * own programs keep D117's "no printer, no device 21" */
-static int pdf_default;
-
+/* GEM68's (2026-11-22): device 21 opened with no printer set up.  Since D47 (2026-12-01) device 21 always opens --
+ * Print to PDF when no printer is the default -- for every program; kept for GEM68, which still asks */
 void vdi_prn_pdf_default(int on)
 {
-    pdf_default = on != 0;
+    (void)on;
+}
+
+/* the name a file printed without the print dialog takes its words from: the program's (GEM68 gives the Atari
+ * program's, "PAPYRUS"), else the process's */
+static char prn_program[64];
+
+void vdi_prn_name(const char *program)
+{
+    copy(prn_program, sizeof(prn_program), program ? program : "");
+}
+
+/* the save dialog a program without a print dialog gets for Print to PDF (GEM68's, GEM86's: an Atari or PC GEM
+ * program printing on device 21): asked at the job's first page, the name made up as its start (pdf_name), changed
+ * or kept; 0 cancels, the job's pages then dropped and no file made (the user's, 2026-12-01) */
+static int (*prn_ask)(char *path, unsigned long room);
+
+void vdi_prn_ask(int (*ask)(char *path, unsigned long room))
+{
+    prn_ask = ask;
+}
+
+/* ~/Documents/<program> <date> <time>.pdf, one not there yet (" 2", " 3" ... after it if it is) */
+static void pdf_name(char *out, size_t room)
+{
+    const char *home = getenv("HOME"), *prog = prn_program;
+    char base[64];
+    if (!prog[0]) {
+        extern char *program_invocation_short_name;
+        prog = program_invocation_short_name && *program_invocation_short_name ? program_invocation_short_name : "GEM";
+    }
+    copy(base, sizeof(base), prog);
+    char *dot = strrchr(base, '.');           /* no .PRG, .prg */
+    if (dot && dot != base)
+        *dot = 0;
+    time_t now = time(NULL);
+    struct tm tm;
+    localtime_r(&now, &tm);
+    char when[32];
+    strftime(when, sizeof(when), "%Y-%m-%d %H.%M.%S", &tm);
+    for (int k = 1; k < 100; k++) {
+        if (k == 1)
+            snprintf(out, room, "%s/Documents/%s %s.pdf", home && *home ? home : "", base, when);
+        else
+            snprintf(out, room, "%s/Documents/%s %s %d.pdf", home && *home ? home : "", base, when, k);
+        if (access(out, F_OK))
+            return;
+    }
 }
 
 short vdi_prn_open(short device, const short *in, short *io, const PRN_SETTINGS *s)
@@ -795,10 +856,8 @@ short vdi_prn_open(short device, const short *in, short *io, const PRN_SETTINGS 
     if (!s) {                               /* v_opnwk: the device's printer, the last settings */
         if (device > 21 && device - 22 >= n)
             return 0;
-        if (device == 21 && !n && !pdf_default)
-            return 0;                       /* no printer */
         settings_of(&def, list, n, deflt, &d);
-        if (device == 21 && !n) {           /* no printer, GEM68's: the PDF file's (vdi_prn_pdf_default) */
+        if (device == 21 && deflt < 0) {    /* the default, Print to PDF (D47): a file of its own */
             def.printer_id = 0;
             def.device[0] = 0;
         } else {
@@ -850,11 +909,11 @@ short vdi_prn_open(short device, const short *in, short *io, const PRN_SETTINGS 
         copy(j->uri, sizeof(j->uri), p->uri);
         j->f = spool_file(j, j->fmt == OUT_PDF ? "PDF" : "PWG");
     } else {
-        char deflt[512];                        /* ~/Documents/PRINT.PDF */
-        const char *home = getenv("HOME");
-        snprintf(deflt, sizeof(deflt), "%s/Documents/PRINT.PDF", home && *home ? home : "");
-        const char *file = s->device[0] ? s->device : deflt;
-        copy(j->data, sizeof(j->data), file);
+        char deflt[512];                        /* ~/Documents/<program> <date> <time>.pdf */
+        if (!s->device[0])
+            pdf_name(deflt, sizeof(deflt));
+        copy(j->data, sizeof(j->data), s->device[0] ? s->device : deflt);
+        j->ask = !s->device[0] && prn_ask != NULL;  /* no name: the program's save dialog, if it has one */
     }
     if (!j->f && !j->to_file) {
         free(j);

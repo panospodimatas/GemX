@@ -8,7 +8,7 @@
  *   PRINTD /QUERY uri       a printer's attributes, asked (IPP)
  *   PRINTD /ADD name uri    a printer added to /var/db/gem/printers/PRINTERS.INF (its attributes asked)
  *   PRINTD /REMOVE name     taken out of it
- *   PRINTD /DEFAULT name    the default
+ *   PRINTD /DEFAULT name    the default ("Print to PDF": GemX's own, D47)
  *   PRINTD /LIST            the queue
  *   PRINTD /CANCEL Jnnnnn   a job taken out of the queue
  *   PRINTD /RETRY Jnnnnn    a held or failed job tried again now
@@ -316,9 +316,7 @@ static int add(const char *name, const char *uri)
     }
     if (at == n)
         n++;
-    list[at] = p;
-    if (n == 1)
-        dflt = 0;
+    list[at] = p;                           /* (the default as it was: Print to PDF unless one is named, D47) */
     if (!vs_printers(list, n, dflt)) {
         printf("PRINTD: " PRINT_DIR "/PRINTERS.INF not written\n");
         return 1;
@@ -331,15 +329,20 @@ static int add(const char *name, const char *uri)
 static int remove_printer(const char *name, int make_default)
 {
     VDI_PRINTER list[VDI_PRINTERS];
-    short dflt = 0, n = vq_printers(list, VDI_PRINTERS, &dflt);
+    short dflt = -1, n = vq_printers(list, VDI_PRINTERS, &dflt);
+    if (!strcasecmp(name, VDI_PRINT_TO_PDF)) {  /* GemX's own: made the default, never removed */
+        if (make_default)
+            return vs_printers(list, n, -1) ? 0 : 1;
+        printf("PRINTD: %s is GemX's own: it stays\n", VDI_PRINT_TO_PDF);
+        return 1;
+    }
     for (int k = 0; k < n; k++)
         if (!strcmp(list[k].name, name)) {
             if (make_default)
                 return vs_printers(list, n, (short)k) ? 0 : 1;
             memmove(&list[k], &list[k + 1], (size_t)(n - k - 1) * sizeof(list[0]));
             n--;
-            if (dflt >= k && dflt > 0)
-                dflt--;
+            dflt = dflt == k ? -1 : dflt > k ? (short)(dflt - 1) : dflt;  /* the default gone: Print to PDF */
             return vs_printers(list, n, dflt) ? 0 : 1;
         }
     printf("PRINTD: no printer %s\n", name);

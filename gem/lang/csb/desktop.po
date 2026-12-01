@@ -916,3 +916,15 @@ msgstr ""
 
 msgid "Atari ST (no Atari set for this language)"
 msgstr ""
+
+msgid "Print to PDF"
+msgstr ""
+
+msgid "a PDF file in Documents"
+msgstr ""
+
+msgid "Print to PDF is GemX's own: it stays."
+msgstr ""
+
+msgid "A test page made in Documents, as a PDF file."
+msgstr ""
