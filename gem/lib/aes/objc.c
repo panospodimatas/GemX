@@ -502,7 +502,11 @@ static void text_ul(short x, short y, short w, short h, const char *s, int just,
         vqt_extent(vh, one, ext);
         uw = ext[2];
     }
-    bar(ux, (short)(ty + th - 1), uw, 1, pen, 7);
+    short uy = (short)(ty + th - 1);
+    if (uy > y + h - 3)                         /* inside the frame: an 18-pixel button's last row was its edge, and
+                                                 * the line went under it (Papyrus's questions) */
+        uy = (short)(y + h - 3);
+    bar(ux, uy, uw, 1, pen, 7);
 }
 
 /* a disc of diameter d at x, y, to the pixel */

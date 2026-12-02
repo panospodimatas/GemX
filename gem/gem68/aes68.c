@@ -124,6 +124,7 @@ struct spec {
     char text[TXT], tmplt[TXT], valid[TXT];
     short *img[2];                          /* an icon's mask and data, a BITBLK's data: turned */
     uint32_t spec, code, parm;
+    unsigned short added_state, added_flags;    /* GEM68's own, never written back (cell_shortcuts) */
 };
 
 struct shadow {
@@ -165,6 +166,43 @@ static struct shadow *shadow_of(uint32_t at)
     }
     free_one->at = at;
     return free_one;
+}
+
+/* An exit button's shortcut as Papyrus marks it: a child of its own, a USERDEF one system-font cell wide and a line
+ * or two high, under the letter where the Atari's 8-pixel font puts it, the program drawing the line.  The theme's
+ * font is not 8 pixels a letter, and the line came out beside the letter ("_Cancel").  Here the button gets MagiC's
+ * shortcut instead -- WHITEBAK and the letter's index, the AES underlining it in its own font -- and the child is
+ * hidden; neither is written back to the program's tree (unshadow) */
+static void cell_shortcuts(struct shadow *t)
+{
+    for (int i = 0; i < t->n; i++) {
+        t->s[i].added_state = t->s[i].added_flags = 0;
+    }
+    for (int i = 0; i < t->n; i++) {
+        OBJECT *b = &t->o[i];
+        int k = b->ob_head;
+        if ((b->ob_type & 0xFF) != G_BUTTON || !(b->ob_flags & OF_EXIT) || (b->ob_state & 0xFF40) ||
+            !b->ob_spec.free_string || k < 0 || k != b->ob_tail)
+            continue;
+        OBJECT *u = &t->o[k];
+        if ((u->ob_type & 0xFF) != G_USERDEF || u->ob_width != 8 || u->ob_height < 1 || u->ob_height > 2 ||
+            (u->ob_flags & OF_HIDETREE) || u->ob_y < b->ob_height / 2)
+            continue;
+        int len = 0;                            /* characters, UTF-8 */
+        for (const char *p = b->ob_spec.free_string; *p; p++)
+            len += ((unsigned char)*p & 0xC0) != 0x80;
+        int start = (b->ob_width - 8 * len) / 2, idx = u->ob_x - start;
+        if (idx < 0 || idx % 8 || idx / 8 >= len || idx / 8 > 0x3F)
+            continue;
+        int byte = 0;                           /* the AES's index: the letter's byte in the UTF-8 string */
+        for (const char *p = b->ob_spec.free_string; *p && idx >= 0; p++)
+            if (((unsigned char)*p & 0xC0) != 0x80 && (idx -= 8) < 0)
+                byte = (int)(p - b->ob_spec.free_string);
+        t->s[i].added_state = (unsigned short)(OS_WHITEBAK | byte << 8);
+        t->s[k].added_flags = OF_HIDETREE;
+        b->ob_state |= t->s[i].added_state;
+        u->ob_flags |= OF_HIDETREE;
+    }
 }
 
 static OBJECT *shadow(uint32_t at)
@@ -270,6 +308,7 @@ static OBJECT *shadow(uint32_t at)
         if (o->ob_head < -1 || o->ob_head >= n || o->ob_tail < -1 || o->ob_tail >= n)
             o->ob_head = o->ob_tail = -1;
     }
+    cell_shortcuts(t);
     return t->o;
 }
 
@@ -305,8 +344,8 @@ static void unshadow(const OBJECT *native)
         uint32_t a = t->at + 24u * i;
         const OBJECT *o = &t->o[i];
         ww(a, (uint16_t)o->ob_next), ww(a + 2, (uint16_t)o->ob_head), ww(a + 4, (uint16_t)o->ob_tail);
-        ww(a + 8, (uint16_t)((o->ob_flags & ~0x100u) | (rw(a + 8) & 0x100u)));
-        ww(a + 10, o->ob_state);
+        ww(a + 8, (uint16_t)((o->ob_flags & ~0x100u & ~(unsigned)t->s[i].added_flags) | (rw(a + 8) & 0x100u)));
+        ww(a + 10, (uint16_t)(o->ob_state & ~(unsigned)t->s[i].added_state));
         ww(a + 16, (uint16_t)o->ob_x), ww(a + 18, (uint16_t)o->ob_y);
         ww(a + 20, (uint16_t)o->ob_width), ww(a + 22, (uint16_t)o->ob_height);
         unsigned type = rw(a + 6) & 0xFF;
