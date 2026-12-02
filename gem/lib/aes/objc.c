@@ -958,8 +958,21 @@ static void draw_one(OBJECT *t, short i, short x, short y)
     }
     case G_IMAGE: {
         BITBLK *b = sp.bitblk;
+        /* selected: the theme's selection (GEM's inversion in its own themes) -- also a 3D one, which has no edge
+         * to press: Papyrus's alignment buttons (images, FL3DBAK, a radio group) showed no choice at all */
+        int isel = sel && !sel_done && !gem;
+        if (isel)
+            bar(x, y, w, h, sel_pen(0), 7);
         if (b && b->bi_pdata)
-            image((short)(x + b->bi_x), (short)(y + b->bi_y), b->bi_pdata, b->bi_wb, b->bi_hl, b->bi_color, -1);
+            image((short)(x + b->bi_x), (short)(y + b->bi_y), b->bi_pdata, b->bi_wb, b->bi_hl,
+                  isel ? sel_pen(1) : b->bi_color, -1);
+        if (sel && gem && threed) {
+            vswr_mode(vh, MD_XOR);
+            bar(x, y, w, h, BLACK, 7);
+            vswr_mode(vh, MD_REPLACE);
+        }
+        if (isel)
+            sel = 0;
         break;
     }
     case G_ICON:
