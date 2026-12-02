@@ -259,10 +259,14 @@ def main(argv):
         grab('deskmenu')
         w, h, px = base0.ppm(os.path.join(OUT, 'deskmenu.ppm'))
         dark = lambda x, y: sum(px(x, y)) < 240
-        ly = a[1] + 18                          # the line: the item after About
+        # the line: the item after About, its dots grey (a disabled item's), on the row of that item with the most
+        # (a: About's middle; an item 18 high)
+        grey = lambda x, y: sum(px(x, y)) < 600
+        mid = a[1] + 18
         # the box's right edge: the first column right of About's middle dark from About's row to the next one's
-        edge = next((x for x in range(a[0], min(w, 600)) if all(dark(x, y) for y in range(ly - 8, ly + 9))), 0)
-        dots = [x for x in range(4, edge - 1) if dark(x, ly)]
+        edge = next((x for x in range(a[0], min(w, 600)) if all(dark(x, y) for y in range(mid - 8, mid + 9))), 0)
+        ly = max(range(mid - 6, mid + 6), key=lambda y: sum(1 for x in range(4, max(edge, 5)) if grey(x, y)))
+        dots = [x for x in range(4, edge - 1) if grey(x, ly)]
         check("Desk's line across its box: the dots to %d, the box's edge at %d" % (dots[-1] if dots else 0, edge),
               edge and dots and edge - dots[-1] <= 6 and dots[0] <= 12, '')
         m.pointer(t[0], a[1])
