@@ -129,6 +129,22 @@ static void flatten(void)
     copy->seq++;
 }
 
+/* where GEM.PRG put the titles and their drop-downs (packed against each other, D104), from the copy into the
+ * program's tree: objc_offset on it finds them where they are drawn.  The bar's objects come first in the copy, at
+ * their own numbers. */
+static void placed(OBJECT *tree)
+{
+    short last = ob_last(tree);
+    for (short i = 0; i <= last && (uint32_t)i < copy->n; i++) {
+        unsigned ty = ob_type(tree, i);
+        if (ty == G_TITLE || ty == G_BOX) {
+            tree[i].ob_x = copy->o[i].x;
+            if (ty == G_TITLE)
+                tree[i].ob_width = copy->o[i].w;
+        }
+    }
+}
+
 /* the copy made again and GEM.PRG told, if tree is the bar's */
 static void changed(OBJECT *tree)
 {
@@ -152,7 +168,10 @@ short aes_menu_bar(OBJECT *tree, short show)
     } else if (show == MENU_HIDE) {
         bar = NULL;
     }
-    return aes_server(30, in, 1, NULL, 0);
+    short r = aes_server(30, in, 1, NULL, 0);
+    if (show == MENU_SHOW && bar && copy && r)
+        placed(bar);
+    return r;
 }
 
 short aes_menu_icheck(OBJECT *tree, short item, short check)

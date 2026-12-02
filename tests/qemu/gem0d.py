@@ -30,7 +30,7 @@ PARTS = {   # name: (GEM.PRG's arguments, the checks' prefix, how many, the scri
     'c': ('%s/objects' % T, 'G5C', 18, None),
     'd': ('%s/forms' % T, 'G5D', 10, 'G5D'),
     'e': ('%s/windows %s/winb' % (T, T), 'G5E', 23, 'G5E'),
-    'f': ('/ACC %s/menus' % T, 'G5F', 20, 'G5F'),
+    'f': ('/ACC %s/menus' % T, 'G5F', 21, 'G5F'),
     's': ('%s/spawn' % T, 'G5S', 4, None),
     'w': ('%s/wdlg' % T, 'G5W', 13, 'G5W'),
     'x': ('%s/edit' % T, 'G5E4', 7, 'G5E4'),

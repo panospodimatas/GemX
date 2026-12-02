@@ -54,6 +54,10 @@ static int dark(int x0, int y0, int x1, int y1)  /* pixels darker than a mid gre
     return n;
 }
 
+/* "File"'s left: GEM packs the titles after the first one against each other (D104; the tree had it at 100) and
+ * moves its drop-down as far; menu_bar puts both in the program's tree, so objc_offset finds them */
+static int file_x = 100;
+
 static uint64_t screen(void)
 {
     uint64_t s = 0;
@@ -156,18 +160,25 @@ int main(void)
     evnt_timer(200);
     check(shown && menu_bar(NULL, MENU_INQUIRE) == me && dark(4, 2, 96, 16) > 20,
           "menu_bar: the bar shown, its titles drawn (its name at the left, D123), this program's");
+    short tx, ty, bx, by;
+    objc_offset(menu, T_FILE, &tx, &ty);
+    objc_offset(menu, B_FILE, &bx, &by);
+    file_x = tx;
+    printf("G5F = File at %d, its box at %d, its words' pixels %d\n", tx, bx, dark(tx, 3, tx + 40, 15));
+    check(tx > 8 && tx < 100 && bx == tx && dark(tx, 3, tx + 40, 15) > 20,
+          "menu_bar: the titles packed (D104), their places and their drop-downs' in the program's tree");
 
     /* a title, its menu, an item */
-    mouse_to(120, 8);                            /* onto "File": its menu opens */
+    mouse_to(file_x + 20, 8);                            /* onto "File": its menu opens */
     evnt_timer(300);
-    mouse_to(120, 19 + 8);                       /* onto "Open..." */
+    mouse_to(file_x + 20, 19 + 8);                       /* onto "Open..." */
     printf("G5F: click open\n");
     int got = wait_msg(MN_SELECTED, m, 5000);
     released();
     evnt_timer(100);
-    int inverted = dark(100, 3, 148, 15) > 300;
+    int inverted = dark(file_x, 3, file_x + 48, 15) > 300;
     printf("G5F = open: got %d, title %d, item %d, dark %d, state %d\n", got, got ? m[3] : -1, got ? m[4] : -1,
-           dark(100, 3, 148, 15), menu[T_FILE].ob_state);
+           dark(file_x, 3, file_x + 48, 15), menu[T_FILE].ob_state);
     {
         char prof[100];
         for (int c = 0; c < 99; c++)
@@ -179,7 +190,7 @@ int main(void)
           "a title's menu opened by the mouse, an item clicked: MN_SELECTED, the title left selected");
     menu_tnormal(menu, T_FILE, 1);
     evnt_timer(200);
-    check(dark(100, 3, 148, 15) < 300 && !(menu[T_FILE].ob_state & OS_SELECTED), "menu_tnormal: the title normal again");
+    check(dark(file_x, 3, file_x + 48, 15) < 300 && !(menu[T_FILE].ob_state & OS_SELECTED), "menu_tnormal: the title normal again");
 
     /* the items' states */
     menu_icheck(menu, CHECK, 1);
@@ -188,20 +199,20 @@ int main(void)
     check((menu[CHECK].ob_state & OS_CHECKED) && (menu[DISABLED_].ob_state & OS_DISABLED) &&
               !strcmp(menu[OPEN].ob_spec.free_string, "  Load..."),
           "menu_icheck, menu_ienable, menu_text: the program's tree changed");
-    mouse_to(120, 8);
+    mouse_to(file_x + 20, 8);
     evnt_timer(300);
-    mouse_to(120, 19 + 2 * 16 + 8);              /* onto "Disabled" */
+    mouse_to(file_x + 20, 19 + 2 * 16 + 8);              /* onto "Disabled" */
     printf("G5F: click disabled\n");
     got = wait_msg(MN_SELECTED, m, 1500);
     released();
     evnt_timer(200);
-    int title_dark = dark(100, 3, 148, 15);
+    int title_dark = dark(file_x, 3, file_x + 48, 15);
     printf("G5F = closed: the title's dark pixels %d\n", title_dark);
     check(!got && title_dark < 300,
           "a disabled item: its click selects nothing, the menu closes, its title drawn normal again");
-    mouse_to(120, 8);
+    mouse_to(file_x + 20, 8);
     evnt_timer(300);
-    mouse_to(120, 19 + 16 + 8);                  /* onto "Check me", a tick before it */
+    mouse_to(file_x + 20, 19 + 16 + 8);                  /* onto "Check me", a tick before it */
     printf("G5F: click checked\n");
     got = wait_msg(MN_SELECTED, m, 5000);
     released();
@@ -214,11 +225,11 @@ int main(void)
     short inq = menu_attach(ME_INQUIRE, menu, MORE, &q);
     check(att && inq && q.mn_tree == sub && q.mn_menu == 0 && (menu[MORE].ob_flags & OF_SUBMENU),
           "menu_attach: a submenu attached to an item, and inquired");
-    mouse_to(120, 8);
+    mouse_to(file_x + 20, 8);
     evnt_timer(300);
-    mouse_to(120, 19 + 3 * 16 + 8);              /* onto "More": its submenu opens to its right */
+    mouse_to(file_x + 20, 19 + 3 * 16 + 8);              /* onto "More": its submenu opens to its right */
     evnt_timer(300);
-    mouse_to(100 + 176 + 30, 19 + 3 * 16 + 16 + 8);  /* onto "Green" */
+    mouse_to(file_x + 176 + 30, 19 + 3 * 16 + 16 + 8);  /* onto "Green" */
     printf("G5F: click submenu\n");
     got = wait_msg(MN_SELECTED, m, 5000);
     released();
@@ -351,13 +362,13 @@ int main(void)
     mouse_to(300, 300);
     evnt_timer(300);
     wind_update(BEG_UPDATE);
-    mouse_to(120, 8);
+    mouse_to(file_x + 20, 8);
     evnt_timer(500);
-    int held_dark = dark(100, 3, 148, 15);
+    int held_dark = dark(file_x, 3, file_x + 48, 15);
     wind_update(END_UPDATE);
     evnt_timer(500);
-    int let_dark = dark(100, 3, 148, 15);
-    mouse_to(120, 19 + 8);                       /* onto "Open..." */
+    int let_dark = dark(file_x, 3, file_x + 48, 15);
+    mouse_to(file_x + 20, 19 + 8);                       /* onto "Open..." */
     printf("G5F: click open again\n");
     got = wait_msg(MN_SELECTED, m, 5000);
     released();

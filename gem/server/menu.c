@@ -445,7 +445,9 @@ static void pack_titles(void)
     if (first <= 0)
         return;
     short x = (short)(tree[first].ob_x + tree[first].ob_width);
-    for (short c = ob_next(tree, first); c > 0 && c != active; c = ob_next(tree, c)) {
+    int k = 1;
+    for (short c = ob_next(tree, first); c > 0 && c != active; c = ob_next(tree, c), k++) {
+        short was = tree[c].ob_x;
         const char *s = (tree[c].ob_type & 0xFF) == G_TITLE ? tree[c].ob_spec.free_string : NULL;
         if (s) {
             size_t lead = 0, end = strlen(s);
@@ -465,6 +467,15 @@ static void pack_titles(void)
         }
         tree[c].ob_x = x;
         x = (short)(x + tree[c].ob_width);
+        /* its drop-down moved as far, and both told the program (the copy is its shared memory; AES.SLB's menu_bar
+         * puts them in its tree): objc_offset on its own tree finds them where they are drawn */
+        short box = screen_obj > 0 ? nth(screen_obj, k) : -1;
+        if (box > 0)
+            tree[box].ob_x = (short)(tree[box].ob_x + tree[c].ob_x - was);
+        if (c < nobj && copy)
+            copy->o[c].x = tree[c].ob_x, copy->o[c].w = tree[c].ob_width;
+        if (box > 0 && box < nobj && copy)
+            copy->o[box].x = tree[box].ob_x;
     }
     if (tree[active].ob_width < x)
         tree[active].ob_width = x;
