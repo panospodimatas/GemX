@@ -780,8 +780,13 @@ static void draw_one(OBJECT *t, short i, short x, short y)
         threed = 0;                             /* a flat theme: TOS 4's 3D objects flat, its colours */
     /* the theme's selection, or dimmed text, instead of GEM's inversion and dots */
     short sbg = -1, tover = -1;
-    if (sel && !threed && !gem && type != G_BUTTON && type != G_ICON && type != G_CICON && type != G_IMAGE &&
-        type != G_USERDEF && type != G_EDIT) {
+    /* a hollow, transparent box with no children of its own laid over other objects is a highlight: GEM inverts
+     * what is under it, and so does the theme -- its selection's colour would cover it (Timeworks Publisher's tool
+     * panel: a box over each tool's picture, the chosen tool's a black square) */
+    int overlay = (type == G_IBOX || (type == G_BOX && !((unsigned long)sp.index & 0xF0u) &&
+                                      !((unsigned long)sp.index & 0x80u))) && t[i].ob_head < 0;
+    if (sel && !threed && !gem && !overlay && type != G_BUTTON && type != G_ICON && type != G_CICON &&
+        type != G_IMAGE && type != G_USERDEF && type != G_EDIT) {
         sbg = sel_pen(0);
         tover = sel_pen(1);
     } else if ((state & OS_DISABLED) && !gem) {
@@ -811,7 +816,7 @@ static void draw_one(OBJECT *t, short i, short x, short y)
         short pat = (short)((cw >> 4) & 7), fill = (short)(cw & 15);
         if (sbg >= 0)
             bar(x, y, w, h, sbg, 7);
-        else if (type != G_IBOX) {
+        else if (type != G_IBOX && !overlay) {  /* (a transparent hollow one leaves what is under it, as GEM) */
             if (threed && fill == WHITE && pat == 0)
                 bar(x, y, w, h, (flags & OF_FL3DACT) == OF_FL3DIND ? indbutcol : actbutcol, 7);
             else if (pat == 0)

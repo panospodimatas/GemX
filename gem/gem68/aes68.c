@@ -321,9 +321,10 @@ static void trace_tree(uint32_t at)
     struct shadow *t = ttrace && at ? shadow_of(A(at)) : NULL;
     for (int i = 0; t && i < t->n; i++) {
         OBJECT *o = &t->o[i];
-        fprintf(stderr, "GEM68:   tree %06X #%d type %04X flags %04X state %04X %d,%d %dx%d spec %08X \"%s\"\n",
-                (unsigned)A(at), i, o->ob_type, o->ob_flags, o->ob_state, o->ob_x, o->ob_y, o->ob_width,
-                o->ob_height, (unsigned)t->s[i].spec, t->s[i].text);
+        fprintf(stderr, "GEM68:   tree %06X #%d type %04X flags %04X state %04X %d,%d %dx%d spec %08X \"%s\" "
+                "(next %d head %d tail %d)\n", (unsigned)A(at), i, o->ob_type, o->ob_flags, o->ob_state, o->ob_x,
+                o->ob_y, o->ob_width, o->ob_height, (unsigned)t->s[i].spec, t->s[i].text, o->ob_next, o->ob_head,
+                o->ob_tail);
     }
 }
 
