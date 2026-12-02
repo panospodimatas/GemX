@@ -628,8 +628,38 @@ static void font_call(struct ws *w, short op, short sub, short *c, short *in, sh
 			*(char *)ptr_at(c + 11) = 0;
 		break;
 	}
-	case 233:				/* v_mono_ftext: v_gtext's */
-	case 241: {				/* v_ftext, v_ftext_offset */
+	case 241:				/* v_ftext, v_ftext_offset */
+		f = sized_face(w);
+		if (f && FT_IS_SCALABLE(f) && c[3] > 0) {
+			/* each character where the program measured it: at the advances vqt_advance32 gives (a program
+			 * lays its line out from them -- cairo's own, unhinted, made Papyrus's links wider than it
+			 * measured, and at Whole page the space after each was lost: "updatesin"), or v_ftext_offset's
+			 * offsets from x, y */
+			int n = c[3], offs = c[1] >= 1 + n;
+			long *at = malloc((size_t)n * sizeof(long)), x = 0;
+			if (!at)
+				goto plain;
+			for (int i = 0; i < n; i++) {
+				at[i] = x;
+				if (!FT_Load_Char(f, (FT_ULong)(uint16_t)in[i], FT_LOAD_DEFAULT))
+					x += f->glyph->advance.x;	/* 26.6, vqt_advance's */
+			}
+			short ha = w->t_halign;
+			long shift = offs ? 0 : ha == 1 ? -x / 2 : ha == 2 ? -x : 0;
+			w->t_halign = 0;
+			for (int i = 0; i < n; i++) {
+				short one[16] = { 8, 1, 0, 1, 0, 0, c[6] };
+				short p[2] = { (short)(pt[0] + (offs ? pt[2 + 2 * i] : (short)((at[i] + shift + 32) >> 6))),
+					       (short)(pt[1] + (offs ? pt[3 + 2 * i] : 0)) };
+				vdi_text(w, 8, 0, one, in + i, p, io, po);
+			}
+			w->t_halign = ha;
+			free(at);
+			break;
+		}
+	plain:
+		/* fall through: a bitmap font, v_gtext's */
+	case 233: {				/* v_mono_ftext: v_gtext's */
 		short tc[16] = { 8, 1, 0, c[3], 0, 0, c[6] };
 		vdi_text(w, 8, 0, tc, in, pt, io, po);
 		break;

@@ -502,7 +502,11 @@ static void text_ul(short x, short y, short w, short h, const char *s, int just,
         vqt_extent(vh, one, ext);
         uw = ext[2];
     }
-    bar(ux, (short)(ty + th - 1), uw, 1, pen, 7);
+    short uy = (short)(ty + th - 1);
+    if (uy > y + h - 3)                         /* inside the frame: an 18-pixel button's last row was its edge, and
+                                                 * the line went under it (Papyrus's questions) */
+        uy = (short)(y + h - 3);
+    bar(ux, uy, uw, 1, pen, 7);
 }
 
 /* a disc of diameter d at x, y, to the pixel */
@@ -699,11 +703,45 @@ static int is_popup(unsigned type, unsigned flags, unsigned state)
            (type == G_BOXTEXT || type == G_FBOXTEXT);
 }
 
+/* s cut to w pixels in the system font, an ellipsis where it ends, as a combo box shows a long choice (Papyrus's
+ * font popup: "Liberation Sans Narrow" in 100 pixels ran over the size popup beside it) */
+static const char *fit(const char *s, short w, char *buf, size_t n)
+{
+    short ext[8];
+    text_font(TEXT_SYSTEM);
+    vqt_extent(vh, (char *)s, ext);
+    if (ext[2] <= w)
+        return s;
+    size_t k = strlen(s);
+    if (k > n - 4)
+        k = n - 4;
+    for (;;) {
+        while (k > 0 && ((unsigned char)s[k] & 0xC0) == 0x80)
+            k--;                                /* back to a character's start (UTF-8) */
+        while (k > 0 && s[k - 1] == ' ')
+            k--;
+        memcpy(buf, s, k);
+        memcpy(buf + k, "\xE2\x80\xA6", 4);     /* U+2026 */
+        if (k == 0)
+            return s;                           /* an ellipsis alone says less than the text over the arrow */
+        vqt_extent(vh, buf, ext);
+        if (ext[2] <= w)
+            return buf;
+        k--;
+    }
+}
+
 static void draw_popup(short x, short y, short w, short h, const char *s, int sel, int off)
 {
     short aw = (short)(look_metric(TM_ARROW_W) > 0 ? look_metric(TM_ARROW_W) : 18);   /* the arrow's part */
     if (aw > w / 2)
         aw = (short)(w / 2);
+    char cut[256];
+    /* the text from x + 4 up to the arrow, cut only where it would run into it (its advance's last 2 pixels the
+     * glyph's own spacing): TOS4's arrow a 7-pixel triangle in the middle of its part (tos_popup), so Papyrus's
+     * "100 %" in 56 pixels whole, as before */
+    short end = tos_style() ? (short)(w - aw + (aw - 9) / 2) : (short)(w - aw);
+    s = fit(s, (short)(end - 4 + 2), cut, sizeof(cut));
     struct theme_rgba ink = off ? look()->color[TC_MENU_DISABLED] : look()->color[TC_BUTTON_TEXT];
     if (tos_style()) {                          /* TOS-X4's combo box button: white, GEM's shadow, GEM's arrow */
         tos_popup(box_put, NULL, x, y, w, h, aw, sel, !off);
@@ -742,8 +780,13 @@ static void draw_one(OBJECT *t, short i, short x, short y)
         threed = 0;                             /* a flat theme: TOS 4's 3D objects flat, its colours */
     /* the theme's selection, or dimmed text, instead of GEM's inversion and dots */
     short sbg = -1, tover = -1;
-    if (sel && !threed && !gem && type != G_BUTTON && type != G_ICON && type != G_CICON && type != G_IMAGE &&
-        type != G_USERDEF && type != G_EDIT) {
+    /* a hollow, transparent box with no children of its own laid over other objects is a highlight: GEM inverts
+     * what is under it, and so does the theme -- its selection's colour would cover it (Timeworks Publisher's tool
+     * panel: a box over each tool's picture, the chosen tool's a black square) */
+    int overlay = (type == G_IBOX || (type == G_BOX && !((unsigned long)sp.index & 0xF0u) &&
+                                      !((unsigned long)sp.index & 0x80u))) && t[i].ob_head < 0;
+    if (sel && !threed && !gem && !overlay && type != G_BUTTON && type != G_ICON && type != G_CICON &&
+        type != G_IMAGE && type != G_USERDEF && type != G_EDIT) {
         sbg = sel_pen(0);
         tover = sel_pen(1);
     } else if ((state & OS_DISABLED) && !gem) {
@@ -773,7 +816,7 @@ static void draw_one(OBJECT *t, short i, short x, short y)
         short pat = (short)((cw >> 4) & 7), fill = (short)(cw & 15);
         if (sbg >= 0)
             bar(x, y, w, h, sbg, 7);
-        else if (type != G_IBOX) {
+        else if (type != G_IBOX && !overlay) {  /* (a transparent hollow one leaves what is under it, as GEM) */
             if (threed && fill == WHITE && pat == 0)
                 bar(x, y, w, h, (flags & OF_FL3DACT) == OF_FL3DIND ? indbutcol : actbutcol, 7);
             else if (pat == 0)
@@ -920,8 +963,21 @@ static void draw_one(OBJECT *t, short i, short x, short y)
     }
     case G_IMAGE: {
         BITBLK *b = sp.bitblk;
+        /* selected: the theme's selection (GEM's inversion in its own themes) -- also a 3D one, which has no edge
+         * to press: Papyrus's alignment buttons (images, FL3DBAK, a radio group) showed no choice at all */
+        int isel = sel && !sel_done && !gem;
+        if (isel)
+            bar(x, y, w, h, sel_pen(0), 7);
         if (b && b->bi_pdata)
-            image((short)(x + b->bi_x), (short)(y + b->bi_y), b->bi_pdata, b->bi_wb, b->bi_hl, b->bi_color, -1);
+            image((short)(x + b->bi_x), (short)(y + b->bi_y), b->bi_pdata, b->bi_wb, b->bi_hl,
+                  isel ? sel_pen(1) : b->bi_color, -1);
+        if (sel && gem && threed) {
+            vswr_mode(vh, MD_XOR);
+            bar(x, y, w, h, BLACK, 7);
+            vswr_mode(vh, MD_REPLACE);
+        }
+        if (isel)
+            sel = 0;
         break;
     }
     case G_ICON:

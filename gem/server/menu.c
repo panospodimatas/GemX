@@ -345,12 +345,16 @@ static void item_keys(void)
             size_t sl = strlen(s);
             while (sl && s[sl - 1] == ' ')
                 sl--;
-            if (sl >= 4 && sl < sizeof(sb) && !memcmp(s + sl - 4, "\xE2\x97\x86", 3)) {
-                memcpy(sb, s, sl - 4);
-                size_t at = sl - 4;
-                if (at >= 3 && !memcmp(sb + at - 3, "\xE2\x87\xA7", 3))
+            /* the key at the end: the diamond and its letter (4 bytes), or ^ and its letter; the up arrow before
+             * either Shift (Papyrus's "Save As... UPARROW^S": the arrow had stayed among the words) */
+            size_t kl = sl >= 4 && !memcmp(s + sl - 4, "\xE2\x97\x86", 3) ? 4 : sl >= 2 && s[sl - 2] == '^' ? 2 : 0;
+            int up = kl && sl - kl >= 3 && !memcmp(s + sl - kl - 3, "\xE2\x87\xA7", 3);
+            if ((kl == 4 || up) && sl < sizeof(sb)) {
+                size_t at = sl - kl;
+                memcpy(sb, s, at);
+                if (up)
                     at -= 3, sb[at++] = 0x01;
-                sb[at++] = 0x07, sb[at++] = s[sl - 1], sb[at] = 0;
+                sb[at++] = kl == 4 ? 0x07 : '^', sb[at++] = s[sl - 1], sb[at] = 0;
                 s = sb;
             }
             size_t lead = 0;

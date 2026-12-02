@@ -124,6 +124,7 @@ struct spec {
     char text[TXT], tmplt[TXT], valid[TXT];
     short *img[2];                          /* an icon's mask and data, a BITBLK's data: turned */
     uint32_t spec, code, parm;
+    unsigned short added_state, added_flags;    /* GEM68's own, never written back (cell_shortcuts) */
 };
 
 struct shadow {
@@ -165,6 +166,43 @@ static struct shadow *shadow_of(uint32_t at)
     }
     free_one->at = at;
     return free_one;
+}
+
+/* An exit button's shortcut as Papyrus marks it: a child of its own, a USERDEF one system-font cell wide and a line
+ * or two high, under the letter where the Atari's 8-pixel font puts it, the program drawing the line.  The theme's
+ * font is not 8 pixels a letter, and the line came out beside the letter ("_Cancel").  Here the button gets MagiC's
+ * shortcut instead -- WHITEBAK and the letter's index, the AES underlining it in its own font -- and the child is
+ * hidden; neither is written back to the program's tree (unshadow) */
+static void cell_shortcuts(struct shadow *t)
+{
+    for (int i = 0; i < t->n; i++) {
+        t->s[i].added_state = t->s[i].added_flags = 0;
+    }
+    for (int i = 0; i < t->n; i++) {
+        OBJECT *b = &t->o[i];
+        int k = b->ob_head;
+        if ((b->ob_type & 0xFF) != G_BUTTON || !(b->ob_flags & OF_EXIT) || (b->ob_state & 0xFF40) ||
+            !b->ob_spec.free_string || k < 0 || k != b->ob_tail)
+            continue;
+        OBJECT *u = &t->o[k];
+        if ((u->ob_type & 0xFF) != G_USERDEF || u->ob_width != 8 || u->ob_height < 1 || u->ob_height > 2 ||
+            (u->ob_flags & OF_HIDETREE) || u->ob_y < b->ob_height / 2)
+            continue;
+        int len = 0;                            /* characters, UTF-8 */
+        for (const char *p = b->ob_spec.free_string; *p; p++)
+            len += ((unsigned char)*p & 0xC0) != 0x80;
+        int start = (b->ob_width - 8 * len) / 2, idx = u->ob_x - start;
+        if (idx < 0 || idx % 8 || idx / 8 >= len || idx / 8 > 0x3F)
+            continue;
+        int byte = 0;                           /* the AES's index: the letter's byte in the UTF-8 string */
+        for (const char *p = b->ob_spec.free_string; *p && idx >= 0; p++)
+            if (((unsigned char)*p & 0xC0) != 0x80 && (idx -= 8) < 0)
+                byte = (int)(p - b->ob_spec.free_string);
+        t->s[i].added_state = (unsigned short)(OS_WHITEBAK | byte << 8);
+        t->s[k].added_flags = OF_HIDETREE;
+        b->ob_state |= t->s[i].added_state;
+        u->ob_flags |= OF_HIDETREE;
+    }
 }
 
 static OBJECT *shadow(uint32_t at)
@@ -270,6 +308,7 @@ static OBJECT *shadow(uint32_t at)
         if (o->ob_head < -1 || o->ob_head >= n || o->ob_tail < -1 || o->ob_tail >= n)
             o->ob_head = o->ob_tail = -1;
     }
+    cell_shortcuts(t);
     return t->o;
 }
 
@@ -282,9 +321,10 @@ static void trace_tree(uint32_t at)
     struct shadow *t = ttrace && at ? shadow_of(A(at)) : NULL;
     for (int i = 0; t && i < t->n; i++) {
         OBJECT *o = &t->o[i];
-        fprintf(stderr, "GEM68:   tree %06X #%d type %04X flags %04X state %04X %d,%d %dx%d spec %08X \"%s\"\n",
-                (unsigned)A(at), i, o->ob_type, o->ob_flags, o->ob_state, o->ob_x, o->ob_y, o->ob_width,
-                o->ob_height, (unsigned)t->s[i].spec, t->s[i].text);
+        fprintf(stderr, "GEM68:   tree %06X #%d type %04X flags %04X state %04X %d,%d %dx%d spec %08X \"%s\" "
+                "(next %d head %d tail %d)\n", (unsigned)A(at), i, o->ob_type, o->ob_flags, o->ob_state, o->ob_x,
+                o->ob_y, o->ob_width, o->ob_height, (unsigned)t->s[i].spec, t->s[i].text, o->ob_next, o->ob_head,
+                o->ob_tail);
     }
 }
 
@@ -305,8 +345,8 @@ static void unshadow(const OBJECT *native)
         uint32_t a = t->at + 24u * i;
         const OBJECT *o = &t->o[i];
         ww(a, (uint16_t)o->ob_next), ww(a + 2, (uint16_t)o->ob_head), ww(a + 4, (uint16_t)o->ob_tail);
-        ww(a + 8, (uint16_t)((o->ob_flags & ~0x100u) | (rw(a + 8) & 0x100u)));
-        ww(a + 10, o->ob_state);
+        ww(a + 8, (uint16_t)((o->ob_flags & ~0x100u & ~(unsigned)t->s[i].added_flags) | (rw(a + 8) & 0x100u)));
+        ww(a + 10, (uint16_t)(o->ob_state & ~(unsigned)t->s[i].added_state));
         ww(a + 16, (uint16_t)o->ob_x), ww(a + 18, (uint16_t)o->ob_y);
         ww(a + 20, (uint16_t)o->ob_width), ww(a + 22, (uint16_t)o->ob_height);
         unsigned type = rw(a + 6) & 0xFF;
@@ -1135,13 +1175,56 @@ static void own_fonts(const char *dir, int depth)
     }
 }
 
+/* Print to PDF's save dialog (vdi_prn_ask): an Atari program prints on device 21 with no print dialog of its own, so
+ * where the PDF goes is asked at its first page -- the file selector in ~/Documents, the name the VDI made
+ * (PAPYRUS <date> <time>.pdf) to keep or change; Cancel prints nothing.  Only into ~/Documents and its folders: GEM68's
+ * Landlock lets it write nowhere else (drive68.c); without GEM (a TOS program) the VDI's name as it is */
+static int pdf_ask(char *path, unsigned long room)
+{
+    if (!G.connected)
+        return 1;
+    const char *home = getenv("HOME");
+    char docs[600], dir[700], file[200];
+    snprintf(docs, sizeof(docs), "%s/Documents/", home && *home ? home : "");
+    const char *slash = strrchr(path, '/');
+    snprintf(file, sizeof(file), "%s", slash ? slash + 1 : path);
+    snprintf(dir, sizeof(dir), "%s*.pdf", docs);
+    for (;;) {
+        short button = 0;
+        graf_mouse(ARROW, NULL);
+        if (!fsel_exinput(dir, file, &button, "Print to PDF") || !button || !file[0])
+            return 0;
+        /* the name ends .pdf, whatever was typed or the selector's field cut ("... 1931.pd") */
+        size_t fl = strlen(file);
+        if (fl < 4 || strcasecmp(file + fl - 4, ".pdf")) {
+            char *dot = strrchr(file, '.');
+            if (dot && (!strcasecmp(dot, ".p") || !strcasecmp(dot, ".pd")))
+                *dot = 0;
+            strncat(file, ".pdf", sizeof(file) - strlen(file) - 1);
+        }
+        char full[1000], *end = strrchr(dir, '/');
+        snprintf(full, sizeof(full), "%.*s/%s", end ? (int)(end - dir) : 0, dir, file);
+        if (!strncmp(full, docs, strlen(docs)) && strlen(full) < room) {
+            snprintf(path, room, "%s", full);
+            return 1;
+        }
+        form_alert(1, "[1][Atari programs save their PDF|files in Documents or its folders.][ OK ]");
+        snprintf(dir, sizeof(dir), "%s*.pdf", docs);
+    }
+}
+
 static void gdos_assign(void)
 {
     static int done;
     if (done)
         return;
     done = 1;
-    vdi_prn_pdf_default(1);                 /* (and the printer: device 21 the PDF file's when none is set up) */
+    /* the printer: device 21 the default -- Print to PDF unless one is set up (D47) -- its files named after the
+     * Atari program, ~/Documents/PAPYRUS <date>.pdf */
+    const char *slash = strrchr(G.prog, '/'), *bs = strrchr(G.prog, '\\');
+    const char *base = bs && (!slash || bs > slash) ? bs + 1 : slash ? slash + 1 : G.prog;
+    vdi_prn_name(base);
+    vdi_prn_ask(pdf_ask);                   /* Print to PDF: the save dialog at the first page (the user's) */
     char p[700];
     snprintf(p, sizeof(p), "%s/ASSIGN.SYS", gem68_croot());
     FILE *f = fopen(p, "r");
@@ -1275,7 +1358,21 @@ void vdi68(uint32_t pb)
         }
         MFDB *ps = &src, *pd = &dst;
         if (op == 109 && !form_at[0] && form_at[1] && dst.fd_nplanes != 32) {
-            struct form *k = form_of(form_at[1], dst.fd_w, dst.fd_h, 1);
+            struct form *k = form_of(form_at[1], dst.fd_w, dst.fd_h, 0);
+            if (!k && (k = form_of(form_at[1], dst.fd_w, dst.fd_h, 1)) != NULL) {
+                /* a new copy holds what the program's form holds -- its planes' pens in colour, an untouched form's
+                 * zeros white, as on an Atari -- not zero bytes, black here: Pure C swaps the screen with its user
+                 * screen by three XOR copies (Esc), and the screen went black for good */
+                MFDB plan = dst;
+                plan.fd_addr = dst.fd_stand ? NULL : words_in(form_at[1], form_words[1]);
+                short p[8] = { 0, 0, (short)(dst.fd_w - 1), (short)(dst.fd_h - 1),
+                               0, 0, (short)(dst.fd_w - 1), (short)(dst.fd_h - 1) };
+                if (plan.fd_addr)
+                    vro_cpyfm(c[6], S_ONLY, p, &plan, &k->m);
+                else
+                    vro_cpyfm(c[6], ALL_WHITE, p, &k->m, &k->m);
+                free(plan.fd_addr);
+            }
             if (k)
                 pd = &k->m;
         } else if (op == 109 && form_at[0] && !form_at[1] && form_of(form_at[0], src.fd_w, src.fd_h, 0)) {

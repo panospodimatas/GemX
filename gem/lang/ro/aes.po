@@ -148,7 +148,7 @@ msgstr "Tipărire"
 msgid "Page setup"
 msgstr ""
 
-msgid "PDF file"
+msgid "Print to PDF"
 msgstr ""
 
 msgid "No printer"

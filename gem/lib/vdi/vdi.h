@@ -103,7 +103,10 @@ short vst_load_fonts(short handle, short reserved);
  * C:\ASSIGN.SYS names them; before the first vst_load_fonts */
 void vdi_gdos_fonts(const char *dir, const char *const *names, int n);
 void vdi_ws_gdos(short handle);             /* that workstation a GDOS program's: vst_load_fonts counts its fonts */
-void vdi_prn_pdf_default(int on);           /* GEM68: no printer set up, device 21 the PDF file's, not nothing */
+void vdi_prn_pdf_default(int on);           /* (GEM68's; since D47 device 21 always opens: nothing to do) */
+void vdi_prn_name(const char *program);     /* a file printed without the dialog: ~/Documents/<program> <date>.pdf */
+void vdi_prn_ask(int (*ask)(char *path, unsigned long room));  /* GEM68, GEM86: Print to PDF's save dialog, at the
+                                            * first page; 0 cancels (the pages dropped) */
 void vst_unload_fonts(short handle, short reserved);
 short vqt_name(short handle, short element, char *name);
 short vqt_xname(short handle, short element, char *family, char *style, short *weight, short *width,
@@ -200,7 +203,8 @@ void vdi_mouse_remote(int x, int y, int b);
  * with cairo as it draws the screen, at the printer's resolution; each
  * page ends at v_clrwk or v_form_adv, the last at v_clswk, and goes to the
  * print queue (C:\USER\SPOOL\) as PDF or PWG raster, which PRINTD.PRG
- * sends to the printer -- or, "PDF file", straight into a file.
+ * sends to the printer -- or, "Print to PDF" (D47: GemX's own printer,
+ * always there, the default unless one of the machine's is), into a file.
  * v_opnprn opens one with what the print dialog (pdlg_*) chose. */
 
 /* NVDI's printer settings, which MagiC's print dialog fills (PRN_SETTINGS) */
@@ -306,7 +310,9 @@ typedef struct {
     char media_default[40];
 } VDI_PRINTER;
 #define VDI_PRINTERS    9           /* devices 22-30 */
-short vq_printers(VDI_PRINTER *list, short max, short *deflt);      /* how many; deflt the default's index */
+#define VDI_PRINT_TO_PDF "Print to PDF" /* D47: GemX's own printer, its name (printer_id 0, the default's -1) */
+short vq_printers(VDI_PRINTER *list, short max, short *deflt);      /* how many; deflt the default's index, -1 Print
+                                                                       * to PDF */
 short vs_printers(const VDI_PRINTER *list, short n, short deflt);  /* written: 1, or 0 */
 /* GemX (N11c): what vs_printers writes, as text, for the admin helper where the file is root's: its length, -1 */
 long vs_printers_text(const VDI_PRINTER *list, short n, short deflt, char *buf, long size);

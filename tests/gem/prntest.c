@@ -4,7 +4,7 @@
  * Run by tests/qemu/prt0.py over SSH.  Sets two printers in /var/db/gem/printers/PRINTERS.INF (vs_printers) --
  * "Office", an IPP printer taking PWG raster, colour, both sides; "Laser", a PCL printer without colour --
  * and reads them back; the driver's information for the print dialog; then prints the same two pages four
- * ways: device 21 (the default, Office: PWG raster, A4 at 300 dpi, into the queue), "PDF file"
+ * ways: device 21 (the default, Office: PWG raster, A4 at 300 dpi, into the queue), "Print to PDF"
  * (/tmp/prt/OUT.PDF), Laser in landscape (grey PWG raster), Office on Letter.  Each page: a frame, filled
  * shapes in GEM's pens, a hatch, lines of text in Unifont and Noto Sans (Greek, German), a 32-bit image
  * (vro_cpyfm) and a one-plane one in two pens (vrt_cpyfm), markers.  The gate reads the files back.
@@ -14,6 +14,7 @@
  * ..." for each check, then "PRNTEST done, failures".  The bare-metal edition's PRN: text and USB printers are not
  * here yet.
  */
+#include <dirent.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -228,6 +229,25 @@ static int p2(void)
     return fails;
 }
 
+/* how many PDF files in ~/Documents start with prefix */
+static int pdfs_named(const char *prefix)
+{
+    char dir[512];
+    const char *home = getenv("HOME");
+    snprintf(dir, sizeof(dir), "%s/Documents", home && *home ? home : "");
+    DIR *d = opendir(dir);
+    struct dirent *e;
+    int n = 0;
+    while (d && (e = readdir(d))) {
+        size_t l = strlen(e->d_name);
+        if (!strncmp(e->d_name, prefix, strlen(prefix)) && l > 4 && !strcmp(e->d_name + l - 4, ".pdf"))
+            n++;
+    }
+    if (d)
+        closedir(d);
+    return n;
+}
+
 int main(int argc, char **argv)
 {
     if (argc > 1 && !strcmp(argv[1], "P4")) {      /* a page to Air, PRINTD not held off -- the VDI's */
@@ -379,12 +399,22 @@ int main(int argc, char **argv)
         v_clswk(hh);
     }
     check(12, hh > 0 && !slurp(QUEUE "J00004.JOB", NULL), "nothing drawn: no page, no job");
-    /* 9: no printer, no device 21 */
+    /* 9: no printer (D47): device 21 Print to PDF, the default and the driver information's first; its pages a file
+     * of its own, ~/Documents/prntest <date> <time>.pdf */
     vs_printers(NULL, 0, 0);
+    short d9 = 0;
+    vq_printers(NULL, 9, &d9);
+    DRV_INFO *d2 = v_create_driver_info(0, 21);
+    int first = d2 && d2->printers && d2->printers->printer_id == 0 && !strcmp(d2->printers->name, VDI_PRINT_TO_PDF);
+    v_delete_driver_info(0, d2);
+    int before = pdfs_named("prntest "), after = 0;
     v_opnwk(in, &hh, wo);
-    check(13, hh == 0, "no printer: v_opnwk(21) opens nothing");
-    if (hh > 0)
-        v_clswk(hh);
+    if (hh > 0) {
+        print_two(hh, wo);
+        after = pdfs_named("prntest ");
+    }
+    check(13, hh > 0 && d9 == -1 && first && after == before + 1,
+          "no printer: v_opnwk(21) Print to PDF (the default, first in the list), ~/Documents/prntest <date>.pdf");
     vs_printers(p, 2, 0);
     printf("PRNTEST done, %d\n", fails);
     return fails;

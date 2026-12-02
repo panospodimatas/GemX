@@ -726,7 +726,7 @@ short edit_resized(OBJECT *tree, short obj, short *oldrh, short *newrh);
 short edit_scroll(OBJECT *tree, short obj, short whdl, long yscroll, short xscroll);
 
 /* MagiC's print dialog (D117): the printers VDI.SLB knows
- * (v_create_driver_info), "PDF file" always among them; the settings are
+ * (v_create_driver_info), "Print to PDF" always the first (D47); the settings are
  * <vdi.h>'s PRN_SETTINGS, which v_opnprn opens a printer by.  A
  * program's sub-dialogs (pdlg_add_sub_dialogs) are kept, not shown. */
 typedef struct _prn_dialog PRN_DIALOG;

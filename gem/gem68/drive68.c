@@ -91,6 +91,11 @@ int gem68_confine(const char *croot, const char *home)
     bad |= allow(rs, p, FS_RW);             /* GEM.CFG, the NVRAM */
     snprintf(p, sizeof(p), "%s/Fonts", home);
     bad |= allow(rs, p, FS_RO);             /* the person's fonts (the VDI's, read in this process) */
+    /* ~/Documents: Print to PDF's files (D47) -- its folders listed (the save dialog), a file made and written; no
+     * file in it read, removed or run */
+    snprintf(p, sizeof(p), "%s/Documents", home);
+    bad |= allow(rs, p, LANDLOCK_ACCESS_FS_READ_DIR | LANDLOCK_ACCESS_FS_MAKE_REG | LANDLOCK_ACCESS_FS_WRITE_FILE |
+                        LANDLOCK_ACCESS_FS_TRUNCATE);
     bad |= allow(rs, "/var/db/gem/printers", FS_RO);
     bad |= allow(rs, "/var/spool/gem", FS_RW);
     if (bad) {
