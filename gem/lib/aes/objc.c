@@ -733,7 +733,11 @@ static void draw_popup(short x, short y, short w, short h, const char *s, int se
     if (aw > w / 2)
         aw = (short)(w / 2);
     char cut[256];
-    s = fit(s, (short)(w - aw - 6), cut, sizeof(cut));     /* the text from x + 4 up to the arrow, 2 pixels apart */
+    /* the text from x + 4 up to the arrow, cut only where it would run into it (its advance's last 2 pixels the
+     * glyph's own spacing): TOS4's arrow a 7-pixel triangle in the middle of its part (tos_popup), so Papyrus's
+     * "100 %" in 56 pixels whole, as before */
+    short end = tos_style() ? (short)(w - aw + (aw - 9) / 2) : (short)(w - aw);
+    s = fit(s, (short)(end - 4 + 2), cut, sizeof(cut));
     struct theme_rgba ink = off ? look()->color[TC_MENU_DISABLED] : look()->color[TC_BUTTON_TEXT];
     if (tos_style()) {                          /* TOS-X4's combo box button: white, GEM's shadow, GEM's arrow */
         tos_popup(box_put, NULL, x, y, w, h, aw, sel, !off);
