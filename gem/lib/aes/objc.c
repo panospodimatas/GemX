@@ -699,11 +699,41 @@ static int is_popup(unsigned type, unsigned flags, unsigned state)
            (type == G_BOXTEXT || type == G_FBOXTEXT);
 }
 
+/* s cut to w pixels in the system font, an ellipsis where it ends, as a combo box shows a long choice (Papyrus's
+ * font popup: "Liberation Sans Narrow" in 100 pixels ran over the size popup beside it) */
+static const char *fit(const char *s, short w, char *buf, size_t n)
+{
+    short ext[8];
+    text_font(TEXT_SYSTEM);
+    vqt_extent(vh, (char *)s, ext);
+    if (ext[2] <= w)
+        return s;
+    size_t k = strlen(s);
+    if (k > n - 4)
+        k = n - 4;
+    for (;;) {
+        while (k > 0 && ((unsigned char)s[k] & 0xC0) == 0x80)
+            k--;                                /* back to a character's start (UTF-8) */
+        while (k > 0 && s[k - 1] == ' ')
+            k--;
+        memcpy(buf, s, k);
+        memcpy(buf + k, "\xE2\x80\xA6", 4);     /* U+2026 */
+        if (k == 0)
+            return s;                           /* an ellipsis alone says less than the text over the arrow */
+        vqt_extent(vh, buf, ext);
+        if (ext[2] <= w)
+            return buf;
+        k--;
+    }
+}
+
 static void draw_popup(short x, short y, short w, short h, const char *s, int sel, int off)
 {
     short aw = (short)(look_metric(TM_ARROW_W) > 0 ? look_metric(TM_ARROW_W) : 18);   /* the arrow's part */
     if (aw > w / 2)
         aw = (short)(w / 2);
+    char cut[256];
+    s = fit(s, (short)(w - aw - 6), cut, sizeof(cut));     /* the text from x + 4 up to the arrow, 2 pixels apart */
     struct theme_rgba ink = off ? look()->color[TC_MENU_DISABLED] : look()->color[TC_BUTTON_TEXT];
     if (tos_style()) {                          /* TOS-X4's combo box button: white, GEM's shadow, GEM's arrow */
         tos_popup(box_put, NULL, x, y, w, h, aw, sel, !off);
