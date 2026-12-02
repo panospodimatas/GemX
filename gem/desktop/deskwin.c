@@ -775,10 +775,10 @@ int win_hit(const struct fwin *w, GRECT wk, int k, short mx, short my)
       /* lib/aes: the system font's, Noto Sans 10pt */
 
 /* the dock's icon k's menu, a right click's: Remove from Dock for a kept application, Keep in Dock for one
- * running that is not; the π and the console have none */
+ * running that is not; the π, the Assistant and the console have none */
 void dock_menu(int k)
 {
-    if (k < 2 || k >= ndock || !dock[k].prog[0])
+    if (k <= DOCK_CONSOLE || k >= ndock || !dock[k].prog[0])
         return;
     static OBJECT pop[2];
     static char line[64];
@@ -832,11 +832,16 @@ void desk_click(short mx, short my, short clicks, short ks)
                 short id = dock[k].aes[0] ? appl_find(dock[k].aes) : -1;
                 if (id >= 0)
                     appl_control(id, APC_TOP, NULL);    /* its windows, its bar, its keys (GEM.PRG) */
-                else if (k == 1)
+                else if (k == DOCK_CONSOLE)
                     open_console();                     /* the console: the GemX console in a window */
                 else if (dock[k].prog[0])
                     start_prog(dock[k].prog, "");
-                if (T && k > 1)
+                else if (k == DOCK_ASSISTANT) {         /* Mentor not here yet (X21 planned) */
+                    printf("DESKTOP: the Assistant: not here yet\n");
+                    fflush(stdout);
+                    form_alert(1, _("[1][Mentor, GemX's assistant,|is not here yet.|It comes in a later GemX.][ OK ]"));
+                }
+                if (T && k > DOCK_CONSOLE)
                     T->dock_clicks++;
             }
             return;

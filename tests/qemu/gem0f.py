@@ -8,7 +8,9 @@
 # A copy of the base0 disk boots with a display, QEMU's virtio keyboard, mouse and tablet.  First,
 # as the first person over SSH, GEM.PRG /X starts the Desktop (/System/GEM/libexec/Desktop.gbx/
 # Desktop.prg, its gates' /T):
-#   - TOS4, the theme; the icon theme's pictures all read; the dock's pictures each its own;
+#   - TOS4, the theme; the icon theme's pictures all read; the dock's pictures each its own; the dock begins
+#     with the Desktop, the Assistant (Mentor's owl, X21) and the Console; a click on the Assistant says that
+#     Mentor is not here yet;
 #   - the desktop's icons: the volumes GemX (/), Home, Applications, Atari C: (~/Atari, D31) and the Trash, in place of
 #     the ST's drives;
 #   - a double click on GemX opens a window of / -- D26's four root names alone; ^W closes it;
@@ -97,6 +99,25 @@ def desktop_by_ssh(m):
     pics = re.findall(r"^DESKTOP: the dock's pictures: (.*)$", text, re.M)
     check('the dock: each its own picture (%s)' % (pics[-1] if pics else '-'),
           pics and 'program' not in pics[-1] and 'drawn' not in pics[-1])
+    # X21: the Assistant right after the Desktop (the bee), Mentor's owl its picture; a click says not here yet
+    docks = re.findall(r'^DESKTOP: the dock at y (\d+): (.*)$', text, re.M)
+    slots = [re.match(r'(.*) (\d+)$', p.strip()) for p in docks[-1][1].split(' | ')] if docks else []
+    names = [s.group(1) for s in slots if s]
+    check('the dock: the Desktop, the Assistant, the Console first (%s)' % ', '.join(names[:4]),
+          names[:3] == ['Desktop', 'Assistant', 'Console'])
+    check("the Assistant's picture: Mentor's owl", pics and 'Assistant the owl' in pics[-1])
+    if len(names) > 1 and names[1] == 'Assistant':
+        m.pointer(int(slots[1].group(2)), int(docks[-1][0]))
+        for down in (True, False):
+            m.qmp('input-send-event', events=[{'type': 'btn', 'data': {'down': down, 'button': 'left'}}])
+            time.sleep(0.03)
+        t = wait_for('/tmp/desk.out', r'^DESKTOP: the Assistant: not here yet', secs=20)
+        check('a click on the Assistant: Mentor not here yet, said',
+              re.search(r'^DESKTOP: the Assistant: not here yet', t, re.M), t[-300:])
+        time.sleep(1)
+        shot(m, 'desktop-assistant')
+        m.keys('ret')                           # the alert's OK
+        time.sleep(1)
     icons = dict((n, (int(x), int(y))) for n, x, y in re.findall(r'^DESKTOP: icon (.+) at (\d+),(\d+)$', text, re.M))
     check("the desktop's icons: the volumes GemX, Home, Applications, Atari C: and the Trash (%s)" % ', '.join(icons),
           all(n in icons for n in ('GemX', 'Home', 'Applications', 'Atari C:', 'Trash')))

@@ -190,7 +190,7 @@ short wcell_h(void)                  /* what a window's row of cells takes */
 }
 
 struct desk_dock dock[MAXDOCK];
-int nkept;                           /* the π, the console and the kept ones; the running others after */
+int nkept;                           /* the π, the Assistant, the console and the kept ones; the running others after */
 struct desk_run run[MAXDOCK];
 int nrun;
 int no_label = -1;                   /* the icon just clicked: no name over it until left */

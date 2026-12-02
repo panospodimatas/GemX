@@ -400,6 +400,21 @@ const uint32_t *bee_px(void)
     return state > 0 ? px : NULL;
 }
 
+/* Mentor's owl (X21, 2026-12-02: Athena's bird, the Assistant's picture on the dock): the theme's MENTOR, else
+ * TOS4's, as the bee; NULL when neither is there */
+const uint32_t *mentor_px(void)
+{
+    static uint32_t px[32 * 32];
+    static int state;
+    static char theme[16];
+    if (state && !strcmp(theme, icon_theme))
+        return state > 0 ? px : NULL;
+    snprintf(theme, sizeof(theme), "%s", icon_theme);
+    state = ico_load(icon_path("MENTOR"), 32, px) == 0 ||
+            ico_load("/System/GEM/libexec/Desktop.gbx/RESOURCE/ICONS/TOS4/MENTOR.ICO", 32, px) == 0 ? 1 : -1;
+    return state > 0 ? px : NULL;
+}
+
 /* ---- application bundles, /Applications/NAME.gbx (C12) ------------------------------------------------ */
 
 /* a bundle's picture, its NAME.INF's icon (RESOURCE\ICON, the Desktop's .ICO), read once */

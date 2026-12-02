@@ -82,8 +82,8 @@ static void dock_entry(int k, const char *prog, int kept)
     dock[k].kept = kept;
 }
 
-/* the dock: the π (the Desktop), the console, the kept applications (~/.config/gemx/DESKTOP.INF's DOCK= lines, D59,
- * D116), then the others running (dock_marks), as many as the screen holds */
+/* the dock: the π (the Desktop), the Assistant, the console, the kept applications (~/.config/gemx/DESKTOP.INF's
+ * DOCK= lines, D59, D116), then the others running (dock_marks), as many as the screen holds */
 void dock_layout(void)
 {
     int most = dock_max();
@@ -92,6 +92,17 @@ void dock_layout(void)
     dock[ndock].prog[0] = 0, dock[ndock].aes[0] = 0, dock[ndock].kept = 1;
     const uint32_t *bee = bee_px();             /* the Desktop's: GemX's busy bee; the π drawn here the last resort */
     dock[ndock++].argb = bee ? bee : dock_pi;
+    /* the Assistant, right after the Desktop (X21, the user's 2026-12-02): Mentor's owl; its app when there is
+     * one, else a click says it is not here yet */
+    snprintf(dock[ndock].name, sizeof(dock[ndock].name), "%s", _("Assistant"));
+    dock[ndock].kept = 1;
+    if (access(ASSISTANT_PROG, F_OK) == 0) {
+        join(dock[ndock].prog, sizeof(dock[ndock].prog), ASSISTANT_PROG, "", "");
+        aes_name(ASSISTANT_PROG, dock[ndock].aes);
+    } else
+        dock[ndock].prog[0] = 0, dock[ndock].aes[0] = 0;
+    const uint32_t *owl = mentor_px();
+    dock[ndock++].argb = owl ? owl : icon_ok[ICON_PROGRAM] ? icon_px[ICON_PROGRAM] : dock_pi;
     snprintf(dock[ndock].name, sizeof(dock[ndock].name), "%s", _("Console"));  /* the console window (C9b4b) */
     dock[ndock].prog[0] = 0, dock[ndock].kept = 1;
     if (console_app[0])
@@ -103,8 +114,8 @@ void dock_layout(void)
     FILE *f = fopen(DESK_INF, "r");
     while (f && fgets(line, sizeof(line), f) && ndock < most) {
         line[strcspn(line, "\r\n")] = 0;
-        if (strncasecmp(line, "DOCK=", 5) || access(line + 5, F_OK))
-            continue;
+        if (strncasecmp(line, "DOCK=", 5) || access(line + 5, F_OK) || !strcmp(line + 5, ASSISTANT_PROG))
+            continue;                               /* (the Assistant has its own place) */
         dock_entry(ndock++, line + 5, 1);
     }
     if (f)
@@ -144,6 +155,7 @@ void dock_layout(void)
     for (int k = 0; k < ndock; k++)
         printf("%s %s %s", k ? " |" : "", dock[k].name,
                dock[k].argb == dock_pi ? "drawn" : dock[k].argb == bee_px() ? "the bee" :
+               dock[k].argb == mentor_px() ? "the owl" :
                icon_ok[ICON_PROGRAM] && dock[k].argb == icon_px[ICON_PROGRAM] ?
                "program" : dock[k].argb == dock[k].px ? "its own" : "the theme's");
     printf("\n");

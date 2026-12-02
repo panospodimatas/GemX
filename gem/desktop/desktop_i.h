@@ -54,6 +54,9 @@
 #define MAXITEMS        512                 /* a folder's icons */
 #define MAXWIN          8
 #define MAXDOCK         24                  /* the dock's icons at most; fewer if the screen is narrower */
+#define DOCK_ASSISTANT  1                   /* the dock's fixed ones: the Desktop (0), the Assistant (X21), */
+#define DOCK_CONSOLE    2                   /* the console; the kept applications after */
+#define ASSISTANT_PROG  "/Applications/Assistant.gbx/Assistant.prg"     /* Mentor's app, when there is one (X21) */
 #define PBUF            (PATH_MAX + 16)     /* a path, GEMDOS's longest (C9b5a), and a little */
 #define WKIND           (NAME | CLOSER | FULLER | MOVER | INFO | SIZER | UPARROW | DNARROW | VSLIDE)
 
@@ -247,6 +250,7 @@ extern int icon_ok[ICONS];
 extern char icon_theme[16];
 const char *icon_path (const char *file);
 const uint32_t *bee_px (void);
+const uint32_t *mentor_px (void);
 void draw_image (const uint32_t *img, int w, int h, short x, short y);
 extern struct anode *nodes;
 extern int nnodes;
