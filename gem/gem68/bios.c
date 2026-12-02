@@ -140,7 +140,8 @@ static int visible(const uint8_t *t, size_t n)
  * terminal, not asked yet */
 static int window_may_come(void)
 {
-    return !asked && by_gem && !G.windowed && !isatty(1);
+    const char *app = getenv("GEM68CONSOLE");          /* "-": none, the text on stdout (a gate's log) */
+    return !asked && by_gem && !G.windowed && !isatty(1) && !(app && !strcmp(app, "-"));
 }
 
 static void console_window(void)

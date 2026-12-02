@@ -163,7 +163,7 @@ def main(argv):
               white > 2000 and re.search(r'^GEM: ended$', text, re.M) and 'failed' not in text, text[-500:])
 
         log = '/tmp/nvdi.out'
-        base0.ssh('cd /tmp; (%s /X %s/NVDI.PRG > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, ATARI, log), timeout=30)
+        base0.ssh('cd /tmp; (GEM68CONSOLE=- %s /X %s/NVDI.PRG > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, ATARI, log), timeout=30)
         text = wait_log(log, r'^GEM: ended', 60)
         check("NVDI.PRG: NVDI 5's font calls as Atari's binding reads them -- the cookie, Arial (Liberation Sans), "
               "vst_arbpt32's fix31, vqt_advance32's ptsout[4..5], v_getbitmap_info's words and its bitmap, "
@@ -183,7 +183,7 @@ def main(argv):
 
         def gdos_run(prog):
             log = '/tmp/gdos.out'
-            base0.ssh('cd /tmp; rm -f %s; (%s /X %s > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (log, GEM, prog, log),
+            base0.ssh('cd /tmp; rm -f %s; (GEM68CONSOLE=- %s /X %s > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (log, GEM, prog, log),
                       timeout=30)
             return wait_log(log, r'^GEM: ended', 60)
         own = gdos_run(ATARI + '/GDOS/GDOS.PRG')        # its own folder's GEM font
