@@ -1357,7 +1357,21 @@ void vdi68(uint32_t pb)
         }
         MFDB *ps = &src, *pd = &dst;
         if (op == 109 && !form_at[0] && form_at[1] && dst.fd_nplanes != 32) {
-            struct form *k = form_of(form_at[1], dst.fd_w, dst.fd_h, 1);
+            struct form *k = form_of(form_at[1], dst.fd_w, dst.fd_h, 0);
+            if (!k && (k = form_of(form_at[1], dst.fd_w, dst.fd_h, 1)) != NULL) {
+                /* a new copy holds what the program's form holds -- its planes' pens in colour, an untouched form's
+                 * zeros white, as on an Atari -- not zero bytes, black here: Pure C swaps the screen with its user
+                 * screen by three XOR copies (Esc), and the screen went black for good */
+                MFDB plan = dst;
+                plan.fd_addr = dst.fd_stand ? NULL : words_in(form_at[1], form_words[1]);
+                short p[8] = { 0, 0, (short)(dst.fd_w - 1), (short)(dst.fd_h - 1),
+                               0, 0, (short)(dst.fd_w - 1), (short)(dst.fd_h - 1) };
+                if (plan.fd_addr)
+                    vro_cpyfm(c[6], S_ONLY, p, &plan, &k->m);
+                else
+                    vro_cpyfm(c[6], ALL_WHITE, p, &k->m, &k->m);
+                free(plan.fd_addr);
+            }
             if (k)
                 pd = &k->m;
         } else if (op == 109 && form_at[0] && !form_at[1] && form_of(form_at[0], src.fd_w, src.fd_h, 0)) {
