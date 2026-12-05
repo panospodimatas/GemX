@@ -15,6 +15,18 @@ The Atari's TOS, MiNT and GEM on the Linux kernel:
 
 > 🚧 **There is no releasable distro yet, but it is coming very soon! Stay tuned!**
 
+## 🛡️ Secure by default!
+
+**On the ST, trouble meant a row of little bombs on the screen. GemX keeps the bombs out.**
+
+- 🔒 **The system is sealed.** It lives on a read-only slot that dm-verity checks block by block. Change one byte and GemX simply refuses it. Malware can knock all it likes; nobody opens the door.
+- 🔄 **Updates come signed, and in pairs.** GemX keeps two system slots: an update goes into the spare one and gets a trial start. If it sulks, GemX rolls back to the one that worked. No more "do not turn off your computer" prayers.
+- 🧱 **Apps live in a sandbox.** An installed app gets only the rights it asked for (your files, your media, the network) and nothing more, held there by Landlock and seccomp. A folder it can write to can never run code. Your calculator has no business reading your mail, and now it can't.
+- 🐧 **The kernel is in lockdown.** Only signed modules load, kCFI checks every indirect call, and memory is zeroed and shuffled the way the kernel's hardening folks recommend.
+- 🧪 **Every program is built in armour.** PIE, stack protectors, stack-clash protection, full RELRO, FORTIFY and CFI, on by default. A buffer overflow finds a wall where it used to find a door.
+- 🌐 **The web gets a box of its own.** Each web page runs in WebKit's own sandbox, and its JIT is never writable and executable at once.
+- 🔥 **The firewall says no first.** Nothing comes in but replies, DHCP and ping. SSH and remote screens stay off until an admin says otherwise.
+
 ## 📦 What's inside
 
 ### 🐧 MiNT and beyond:
@@ -53,7 +65,7 @@ GemX hands GEM windows to Mesa on real GPUs and lets the GPU decode your films t
 
 The 68000 was a lovely chip in 1985, and we still send it a card every year!
 
-GemX runs on x86-64 and Arm64 today. i386, PowerPC, 32-bit Arm and both RISC-Vs wait and checking their watches.
+GemX runs on x86-64 and Arm64 today. i386, PowerPC, 32-bit Arm and both RISC-Vs, they wait and checking their watches.
 
 **Full Raspberry Pi support** is on the way. All the models!
 
