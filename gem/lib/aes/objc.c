@@ -178,6 +178,9 @@ short aes_objc_sysvar(short mode, short which, short in1, short in2, short *out1
 /* ---- drawing ------------------------------------------------------------------------ */
 
 static short vh;                            /* the AES's workstation */
+#include "aes_obfont.h"
+int (*aes_obfont_hook)(void *tree, short obj, struct aes_obfont *f);
+static struct aes_obfont own = AES_OBFONT_NONE;   /* the object being drawn's (AES Everywhere A6b) */
 static short cell_w = 8, cell_h = 16;
 
 /* The text's kinds (D53): the system font, Noto Sans 10pt, for strings,
@@ -240,6 +243,14 @@ static short mono_id(short *points)
 
 static void text_font(int kind)
 {
+    if (own.font > 0 && kind != TEXT_GLYPH) {        /* the object's own font (AES Everywhere A6b) */
+        short cw_, ch_, bw_, bh_, ha_, va_;
+        vst_font(vh, own.font);
+        vst_point(vh, own.points > 0 ? own.points : 10, &cw_, &ch_, &bw_, &bh_);
+        vst_effects(vh, own.effects);
+        vst_alignment(vh, 0, 5, &ha_, &va_);
+        return;
+    }
     short cw, ch, bw, bh, pts = 0, mono = kind == TEXT_MONO ? mono_id(&pts) : 0;
     if (mono > 0 && pts > 0) {                      /* the theme's monospace: Fira Code 10pt (D96) */
         vst_font(vh, mono);
@@ -304,7 +315,7 @@ static void frame(short x, short y, short w, short h, int t, short pen)
 
 static void text_at(short x, short y, const char *s, short pen, int replace)
 {
-    vst_color(vh, pen);
+    vst_color(vh, own.ink >= 0 ? own.ink : pen);
     vswr_mode(vh, replace ? MD_REPLACE : MD_TRANS);
     v_gtext(vh, x, y, (char *)s);
     vswr_mode(vh, MD_REPLACE);
@@ -768,7 +779,18 @@ static void draw_tabpage(short x, short y, short w, short h)
         edge3d(x, y, w, h, 0);
 }
 
+static void draw_one_(OBJECT *t, short i, short x, short y);
 static void draw_one(OBJECT *t, short i, short x, short y)
+{
+    static const struct aes_obfont none = AES_OBFONT_NONE;
+    own = none;
+    if (aes_obfont_hook && !aes_obfont_hook(t, i, &own))
+        own = none;
+    draw_one_(t, i, x, y);
+    own = none;
+}
+
+static void draw_one_(OBJECT *t, short i, short x, short y)
 {
     unsigned type = ob_type(t, i), flags = ob_flags(t, i), state = ob_state(t, i);
     OBSPEC sp = ob_spec(t, i);
@@ -792,6 +814,8 @@ static void draw_one(OBJECT *t, short i, short x, short y)
     } else if ((state & OS_DISABLED) && !gem) {
         tover = LOOK_PEN(TC_MENU_DISABLED);
     }
+    if (own.back >= 0 && sbg < 0 && !sel)        /* the object's own ground (AES Everywhere A6b) */
+        sbg = own.back;
     int sel_done = sbg >= 0;
     if (type == OT_G_TAB) {                     /* GemX's, for WinDom's tabs (ot_objc_styled) */
         if (sp.free_string)
@@ -1086,10 +1110,23 @@ static void draw_tree(OBJECT *t, short i, int depth, short px, short py)
         return;
     short x = (short)(px + t[i].ob_x), y = (short)(py + t[i].ob_y);
     draw_one(t, i, x, y);
-    if (depth <= 0)
+    if (depth <= 0 || ob_head(t, i) == NIL)
         return;
+    /* its children: within its box (objc_find finds them only there) and the caller's clip (AES Everywhere A3) */
+    short ox = clip_x, oy = clip_y, ow = clip_w, oh = clip_h;
+    short x1 = x > ox ? x : ox, y1 = y > oy ? y : oy;
+    short x2 = (short)(x + t[i].ob_width < ox + ow ? x + t[i].ob_width : ox + ow);
+    short y2 = (short)(y + t[i].ob_height < oy + oh ? y + t[i].ob_height : oy + oh);
+    if (x2 <= x1 || y2 <= y1)
+        return;
+    short in[4] = { x1, y1, (short)(x2 - 1), (short)(y2 - 1) };
+    clip_x = x1, clip_y = y1, clip_w = (short)(x2 - x1), clip_h = (short)(y2 - y1);
+    vs_clip(vh, 1, in);
     for (short c = ob_head(t, i); c != NIL && c != i; c = ob_next(t, c))
         draw_tree(t, c, depth - 1, x, y);
+    short back[4] = { ox, oy, (short)(ox + ow - 1), (short)(oy + oh - 1) };
+    clip_x = ox, clip_y = oy, clip_w = ow, clip_h = oh;
+    vs_clip(vh, 1, back);
 }
 
 short aes_objc_draw(OBJECT *t, short start, short depth_arg, short cx, short cy, short cw, short ch)

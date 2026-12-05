@@ -1,0 +1,229 @@
+# aesxcl.py - AESXCL for GemX (X22a, D49): AES Everywhere's components -- the VCL's controls as AES objects -- over
+# GemX's libaes, libvdi and libtos
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+#   py -I tools\aesxcl.py [lib|sdk|demos|all]
+#   py -I tools\aesxcl.py aes          libaes.so.0 of this tree alone, beside the build (AESXCL_BUILD's check)
+#
+# AES Everywhere (github.com/panospodimatas/AES-Everywhere, its aesxcl/) at the commit COMMIT pins, taken from a
+# clone of it (AESXCL_REPO, default ClaudeSpace\AES-Everywhere) by git archive, so the clone's state does not
+# matter; AESXCL_TREE instead builds a working folder as it is (AES Everywhere's own work, unpinned).
+#   - libaesxcl.so.0: AESXCL's C (aesxcl/*.c, but the Windows files *_win.c; TCodeEdit's ax_code.c waits for
+#     Scintilla on GemX, A6g), its descriptors (ncomp/) and form files (form/), and its C++Builder layer
+#     (cpp/*.cpp: libc++); GemX's side of it is ax_*_gemx.c (the scrap folder, FreeType's text) and AP_LANG,
+#     AP_THEME in its loop;
+#   - the SDK (/System/GEM/include/aesxcl, -laesxcl): aesxcl.h, aesxcl.hpp, aesxcl_comp.hpp, vcl.h, xfm.h,
+#     tchar.h (a C++Builder project's; axcode.h with TCodeEdit, A6g); bin/aesxcl-cc and aesxcl-c++, cc and c++
+#     with them;
+#   - its demos (aesxcl/demo: FORM1.PRG, LISTS.PRG, LAYOUT.PRG ..., the C++Builder project demo/cpp as
+#     CPPDEMO.PRG) for the gate ax0, each run with AXTRACE=1: "AESXCL: form ...", "AESXCL: control ..." lines
+#     (aesxcl/ax_trace.c, AES Everywhere's doc/a7-plan.md).
+# The AES's additions AESXCL uses are in gem/lib/aes (the editor object's edit_x_* in aesx_edit.h, an object's
+# own font and colours in aes_obfont.h, children drawn within their parent): libaes.so.0 from tools/gemx.py gem.
+# Everything goes to out\gemx\aesxcl (lib, include, bin, demos), or to AESXCL_BUILD's out and obj (a build apart:
+# AES Everywhere's own, which writes nothing of GemX's; 'aes' there gives it this tree's libaes to link with).
+import os, shutil, subprocess, sys, tarfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import gemx, hostw, pkg  # noqa: E402
+
+COMMIT = '4a595bfb83dbff1a1595c548a8b1820d80721262'  # AES Everywhere's commit (branch a3)
+AX_REPO = os.environ.get('AESXCL_REPO', os.path.join(os.path.expanduser('~'), 'ClaudeSpace', 'AES-Everywhere'))
+BUILD = os.environ.get('AESXCL_BUILD')
+OUT = os.path.join(BUILD, 'out') if BUILD else os.path.join(gemx.OUT, 'aesxcl')
+OBJ = os.path.join(BUILD, 'obj') if BUILD else os.path.join(gemx.OBJ, 'aesxcl')
+GEM_OUT = os.path.join(gemx.OUT, 'gem')         # libaes, libvdi (tools/gemx.py gem)
+TOS_OUT = os.path.join(gemx.OUT, 'tos')
+OWN_GEM = os.path.join(OUT, 'gem')              # 'aes': this tree's libaes for a build apart
+SKIP = ('ax_code.c',)                           # TCodeEdit: Scintilla on GemX comes with A6g
+HEADERS = ('aesxcl.h', 'aesxcl.hpp', 'aesxcl_comp.hpp', 'vcl.h', 'form/xfm.h', 'posix/tchar.h')
+DEMOS = ('form1', 'lists', 'layout', 'views', 'tools', 'bars', 'dates', 'canvas', 'paint', 'fonts', 'rsc', 'desc',
+         'lang')
+WARN = ['-Wall', '-Wno-unused-parameter', '-Wno-sign-compare', '-Wno-unused-function', '-Wno-missing-field-initializers',
+        '-Wno-unused-variable', '-Wno-unused-but-set-variable', '-Wno-format-truncation']
+
+
+def say(s):
+    print('aesxcl: ' + s)
+    sys.stdout.flush()
+
+
+def die(s):
+    sys.exit('aesxcl: ' + s)
+
+
+def source():
+    """AES Everywhere's aesxcl/: the pinned commit's (a fresh copy in obj\\src), or AESXCL_TREE's as it is"""
+    tree = os.environ.get('AESXCL_TREE')
+    if tree:
+        say('AES Everywhere from %s (unpinned)' % tree)
+        return os.path.join(tree, 'aesxcl')
+    src = os.path.join(OBJ, 'src')
+    stamp = os.path.join(src, '.commit')
+    if os.path.exists(stamp) and open(stamp).read().strip() == COMMIT:
+        return os.path.join(src, 'aesxcl')
+    if os.path.isdir(src):
+        hostw.rmtree(src)
+    os.makedirs(src)
+    tar = os.path.join(OBJ, 'aesxcl-src.tar')
+    r = subprocess.run(['git', '-C', AX_REPO, 'archive', '--format=tar', '-o', tar, COMMIT, 'aesxcl'],
+                       capture_output=True, text=True)
+    if r.returncode:
+        die('git archive %s of %s: %s (AESXCL_REPO: a clone of AES Everywhere)' % (COMMIT, AX_REPO, r.stderr.strip()))
+    with tarfile.open(tar) as t:
+        t.extractall(src, filter='data')
+    os.remove(tar)
+    open(stamp, 'w').write(COMMIT + '\n')
+    say('AES Everywhere %s' % COMMIT[:12])
+    return os.path.join(src, 'aesxcl')
+
+
+def gem_libs():
+    """where libaes.so and libvdi.so are: this tree's own ('aes') first, then tools/gemx.py's"""
+    for d in (OWN_GEM, GEM_OUT):
+        if os.path.exists(os.path.join(d, 'libaes.so')):
+            return d
+    die('no libaes.so (py -I tools\\gemx.py gem)')
+
+
+def link_dirs():
+    g = gem_libs()
+    return ['-L' + g, '-L' + GEM_OUT, '-L' + TOS_OUT, '-Wl,-rpath-link,' + g, '-Wl,-rpath-link,' + GEM_OUT,
+            '-Wl,-rpath-link,' + TOS_OUT]
+
+
+def aes():
+    """libaes.so.0 of this tree's gem/lib/aes (with AESXCL's additions), beside a build apart: AES Everywhere's
+    check that libaesxcl links against the AES it will have, before tools/gemx.py gem makes the real one"""
+    if not BUILD:
+        die("'aes' is for a build apart (AESXCL_BUILD); GemX's own libaes is tools/gemx.py gem's")
+    env = pkg.tool_env()
+    if not os.path.exists(os.path.join(GEM_OUT, 'libvdi.so')):
+        die('no libvdi.so (py -I tools\\gemx.py gem)')
+    objs = gemx.compile_all(env, [os.path.join(gemx.GEM, *s.split('/')) for s in gemx.AES_SRC],
+                            os.path.join(OBJ, 'libaes'), ['-fPIC'] + gemx.gem_flags())
+    os.makedirs(OWN_GEM, exist_ok=True)
+    so = os.path.join(OWN_GEM, 'libaes.so.0')
+    gemx.cc(env, ['-shared', '-Wl,-soname,libaes.so.0', '-Wl,-z,relro,-z,now', '-Wl,--no-undefined'] + objs +
+            ['-L' + GEM_OUT, '-L' + TOS_OUT, '-lvdi', '-ltos', '-lcairo', '-lm', '-o', so], 'linking libaes.so.0')
+    shutil.copyfile(so, os.path.join(OWN_GEM, 'libaes.so'))
+    say('libaes.so.0 of this tree (%d bytes) in %s' % (os.path.getsize(so), OWN_GEM))
+
+
+def flags(ax):
+    return gemx.gem_flags() + WARN + ['-I' + ax, '-I' + os.path.join(ax, 'form'), '-I' + os.path.join(ax, 'ncomp')]
+
+
+def lib():
+    """libaesxcl.so.0 and its link name"""
+    env = pkg.tool_env()
+    ax = source()
+    obj = os.path.join(OBJ, 'lib')
+    if os.path.isdir(obj):
+        hostw.rmtree(obj)
+    os.makedirs(obj)
+    fl = flags(ax)
+    objs = []
+    srcs = [os.path.join(ax, f) for f in sorted(os.listdir(ax))
+            if f.endswith('.c') and not f.endswith('_win.c') and f not in SKIP]
+    srcs += [os.path.join(ax, d, f) for d in ('ncomp', 'form') for f in sorted(os.listdir(os.path.join(ax, d)))
+             if f.endswith('.c')]
+    for s in srcs:
+        o = os.path.join(obj, os.path.relpath(s, ax).replace(os.sep, '_')[:-2] + '.o')
+        gemx.cc(env, env['CFLAGS'].split() + ['-fPIC'] + fl + ['-c', s, '-o', o], 'aesxcl/' + os.path.relpath(s, ax))
+        objs.append(o)
+    cxx = env['CXX'].split()
+    cxxfl = env['CXXFLAGS'].split() + ['-fPIC', '-std=c++17', '-fdeclspec', '-Wall', '-Wno-unknown-pragmas'] + \
+        [f for f in gemx.gem_flags() if f.startswith('-I') or f.startswith('-D')] + ['-I' + ax]
+    for f in sorted(os.listdir(os.path.join(ax, 'cpp'))):
+        if f.endswith('.cpp'):
+            o = os.path.join(obj, 'cpp_' + f[:-4] + '.o')
+            run(env, cxx + cxxfl + ['-c', os.path.join(ax, 'cpp', f), '-o', o], 'aesxcl/cpp/' + f)
+            objs.append(o)
+    ld = os.path.join(OUT, 'lib')
+    os.makedirs(ld, exist_ok=True)
+    so = os.path.join(ld, 'libaesxcl.so.0')
+    rsp = os.path.join(OBJ, 'libaesxcl.rsp')   # (past Windows' 32 KB command line)
+    open(rsp, 'w', encoding='utf-8').write('\n'.join('"%s"' % o.replace(os.sep, '/') for o in objs) + '\n')
+    run(env, cxx + env['LDFLAGS'].split() + ['-shared', '-Wl,-soname,libaesxcl.so.0', '-Wl,--no-undefined', '@' + rsp] +
+        link_dirs() + ['-laes', '-lvdi', '-ltos', '-lfreetype', '-lm', '-o', so], 'linking libaesxcl.so.0')
+    shutil.copyfile(so, os.path.join(ld, 'libaesxcl.so'))
+    say('libaesxcl.so.0 (%d objects, %d bytes)' % (len(objs), os.path.getsize(so)))
+    return so
+
+
+def run(env, args, what):
+    if subprocess.run([shutil.which(args[0], path=env['PATH'])] + args[1:], env=env).returncode:
+        die(what + ' failed')
+
+
+CC_SH = '''#!/bin/sh
+# %s: %s with AESXCL (AES Everywhere's components, the VCL's controls as AES objects; tools/aesxcl.py)
+exec %s %s-I/System/GEM/include/aesxcl "$@" -laesxcl -laes -lvdi -ltos
+'''
+
+
+def sdk():
+    """the headers (include/aesxcl) and the commands (bin/aesxcl-cc, aesxcl-c++)"""
+    ax = source()
+    inc = os.path.join(OUT, 'include', 'aesxcl')
+    if os.path.isdir(inc):
+        hostw.rmtree(inc)
+    os.makedirs(inc)
+    for h in HEADERS:
+        shutil.copyfile(os.path.join(ax, *h.split('/')), os.path.join(inc, os.path.basename(h)))
+    bd = os.path.join(OUT, 'bin')
+    os.makedirs(bd, exist_ok=True)
+    for name, cc, extra in (('aesxcl-cc', 'cc', ''), ('aesxcl-c++', 'c++', '-std=c++17 -fdeclspec ')):
+        open(os.path.join(bd, name), 'w', encoding='utf-8', newline='\n').write(CC_SH % (name, cc, cc, extra))
+    say('SDK: %d headers, aesxcl-cc, aesxcl-c++' % len(HEADERS))
+
+
+def demos():
+    """AESXCL's demos, GEM programs (demos/NAME.PRG), and the C++Builder project as CPPDEMO.PRG with its form beside it"""
+    env = pkg.tool_env()
+    ax = source()
+    if not os.path.exists(os.path.join(OUT, 'lib', 'libaesxcl.so')):
+        lib()
+    dd = os.path.join(OUT, 'demos')
+    if os.path.isdir(dd):
+        hostw.rmtree(dd)
+    os.makedirs(dd)
+    links = ['-L' + os.path.join(OUT, 'lib'), '-Wl,-rpath-link,' + os.path.join(OUT, 'lib')] + link_dirs()
+    fl = flags(ax)
+    for name in DEMOS:
+        say(name)
+        gemx.cc(env, env['CFLAGS'].split() + ['-fPIE', '-pie'] + env['LDFLAGS'].split() + fl +
+                [os.path.join(ax, 'demo', name + '.c')] + links + ['-laesxcl', '-laes', '-lvdi', '-ltos', '-lm',
+                                                                    '-o', os.path.join(dd, name.upper() + '.PRG')], name)
+    shutil.copytree(os.path.join(ax, 'demo', 'lang'), os.path.join(dd, 'lang'))
+    cxx = env['CXX'].split()
+    cpp = os.path.join(ax, 'demo', 'cpp')
+    say('cppdemo')
+    run(env, cxx + env['CXXFLAGS'].split() + ['-fPIE', '-pie', '-std=c++17', '-fdeclspec'] + env['LDFLAGS'].split() +
+        [f for f in gemx.gem_flags() if f.startswith('-I') or f.startswith('-D')] + ['-I' + ax, '-I' + os.path.join(ax, 'posix')] +
+        [os.path.join(cpp, f) for f in sorted(os.listdir(cpp)) if f.endswith('.cpp')] + links +
+        ['-laesxcl', '-laes', '-lvdi', '-ltos', '-o', os.path.join(dd, 'CPPDEMO.PRG')], 'cppdemo')
+    for f in os.listdir(cpp):
+        if f.endswith('.dfm'):
+            shutil.copyfile(os.path.join(cpp, f), os.path.join(dd, f))
+
+
+def main(argv):
+    what = argv[0] if argv else 'all'
+    if what == 'aes':
+        aes()
+        return
+    if what in ('lib', 'all'):
+        lib()
+    if what in ('sdk', 'all'):
+        sdk()
+    if what in ('demos', 'all'):
+        demos()
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
