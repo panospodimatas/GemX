@@ -1,92 +1,78 @@
 <p align="center"><img src="doc/images/gemx-boot.png" alt="GemX: From MiNT and beyond !" width="100%"></p>
 
-# GemX
+# 🖥️ GemX
 
-The Atari's TOS, MiNT and GEM on the Linux kernel: the TOS layer, GEM, the Desktop
-and its applications, on Linux with musl, built with LLVM, hardened by default,
-several users, preemptive SMP, GPU 3D and accelerated video.
+The Atari's TOS, MiNT and GEM on the Linux kernel:
 
-The plan is `doc/plan.html` (also published as the "GemX Plan" artifact).
+- TOS layer
+- GEM
+- Desktop and its applications
+- Everything runs on Linux kernel with musl, built with LLVM
+- Hardened by default
+- Multiuser
+- Pre-emptive SMP
+- GPU 3D and accelerated video
 
-## What's in the box
+> 🚧 **There is no releasable distro yet, but it is coming very soon! Stay tuned!**
 
-### MiNT: from a Linux-like kernel to the full Linux kernel
+## 📦 What's inside
 
-MiNT spent the nineties bravely pretending to be Unix on a 68030. GemX ends the
-pretending: underneath is the real Linux kernel, so whatever Linux can do (SMP,
-USB, Wi-Fi, namespaces, the works), GemX can switch on. Your Falcon would be
-proud. Or jealous. Probably jealous.
+### 🐧 MiNT and beyond:
 
-### AES, VDI and the Atari libraries at native speed
+**From a Linux-like, to the full Linux kernel!**
 
-No emulator in the middle, no counting cycles, no waiting for the blitter. The
-AES, the VDI, GEMDOS, CF-Lib, WinDom and friends are compiled for your CPU and
-run at whatever gigahertz you paid for. Your dialog boxes will open before you
-have finished clicking.
+MiNT spent the nineties bravely pretending to be Unix on a 68030.
 
-### 3D graphics and video acceleration
+GemX ends this. Underneath is the real Linux kernel, so whatever Linux can do (SMP, USB, Wi-Fi, namespaces, the works), GemX can switch on.
 
-The ST's idea of a graphics card was a shifter and good intentions. GemX hands
-GEM windows to Mesa on real GPUs, and lets the GPU decode your films through
-VA-API: 1080p H.264 at full frame rate while the CPU sits back and sips coffee.
+Your Falcon would be proud. Or jealous. Probably jealous.
 
-### x64, Arm64, i386, PowerPC, Arm32, RISC-V 32, RISC-V 64: not one processor, any processor!
+### ⚡ AES, VDI and the Atari libraries at native speed
 
-The 68000 was a lovely chip in 1985, and we still send it a card every year.
-GemX runs on x86-64 and Arm64 today; i386, PowerPC, 32-bit Arm and both RISC-Vs
-are lined up and checking their watches.
+No emulator in the middle, no counting cycles, no waiting for the blitter.
 
-### Bring your Atari ST or Amiga to the new CPU world with PiStorm
+The AES, the VDI, GEMDOS, CF-Lib, WinDom and friends are compiled for your CPU and run at whatever gigahertz you paid for.
 
-PiStorm swaps your old machine's 68000 for a Raspberry Pi, with the case, the
-keyboard and the nostalgia kept. Supporting it is on the plan. Not yet, but we
-wrote it down, which in project terms is practically a blood oath.
+Your dialog boxes will open before you have finished clicking!
 
-### Native Atari ST programs run too: don't throw your software away
+### 🎮 3D graphics and video acceleration
 
-GEM68 is a Falcon030 inside GemX. Its `C:` drive is the folder `~/Atari`, on
-the Desktop as "Atari C:": copy Atari programs and folders there, run one from
-the Desktop or any shell and it just starts, its windows sitting among
-everyone else's. It behaves as an ST's `C:`, and its programs can't touch your files outside it.
-That floppy you've carried across five house moves? Keep it. It finally has
-somewhere to live.
+The ST's idea of a graphics card was a shifter and good intentions.
 
-## Layout
+GemX hands GEM windows to Mesa on real GPUs and lets the GPU decode your films through VA-API.
 
-- Sources live here (`ClaudeSpace\GemX`, synced). Nothing generated is
-  committed or written here.
-- Everything builds on the Windows host (plan D5, v4); there is no build VM.
-  QEMU only runs the gates.
-- Builds, toolchains, downloads and caches live outside the synced tree, in
-  `D:\claudelocal\gemx\`:
-  - `dl\` — downloaded archives, pinned by checksum
-  - `host\` — host tools: GNU make, busybox-w32, Kbuild's host programs, objtool
-  - `src\` — unpacked sources, in case-sensitive NTFS folders
-  - `sysroot\` — musl, the LLVM libraries and headers
-  - `obj\` — objects
-  - `out\` — the system tree and disk images
+1080p H.264 at full frame rate while the CPU sits back and sips coffee.
 
-## Building
+### 🧠 No single processor. Any processor!
 
-On the Windows host, with Python, Git for Windows and QEMU:
+**x64, Arm64, i386, PowerPC, Arm32, RISC-V 32, RISC-V 64 and ……. 68K at the end!**
 
-    py -I tools\fetch.py                 the pinned downloads (tools\pins.txt)
-    py -I tools\hostw.py all             the host tools
-    py -I tools\sysroot.py all           headers, musl, compiler-rt, libunwind, libc++
-    py -I tools\pkg.py chimerautils bash openssh dhcpcd e2fsprogs dosfstools
-    py -I tools\userland.py check        the listed userland (tools\userland.list)
-    py -I tools\mkdisk.py base0          the kernel, the slot, Data: out\base0\disk.img
-    py -I tests\qemu\base0.py            the gate (tests\qemu has one per phase)
+The 68000 was a lovely chip in 1985, and we still send it a card every year!
 
-The folders: `init/` INIT, the account tool and the settings' defaults;
-`kernel/` configuration fragments; `recipes/` per-package patches (the flags
-are in `tools/pkg.py`, taken from Chimera's cports); `patches/` what the
-Windows host build needs; `tools/` the build; `tests/` the gates.
+GemX runs on x86-64 and Arm64 today. i386, PowerPC, 32-bit Arm and both RISC-Vs wait and checking their watches.
 
-## Licence
+**Full Raspberry Pi support** is on the way. All the models!
 
-GPL-2.0-or-later for GemX's own code. The Linux kernel is GPL-2.0-only;
-musl is MIT; LLVM is Apache-2.0 with LLVM exceptions. In `third_party/`:
-Musashi and FlyDials are MIT; CF-Lib is LGPL-2.1; WinDom is LGPL. Each one
-keeps its own licence file and its README.GemX, which lists the
-patches to it.
+### 🍓 Bring your Atari ST or Amiga to the new CPU world with PiStorm!
+
+PiStorm swaps your old machine's 68000 for a Raspberry Pi, with the case, the keyboard and the nostalgia kept.
+
+But it is only a very good 68k emulator with more memory and graphics support.
+
+Supporting it is on the plan and GemX will run natively on Arm keeping alive all your Atari chips, using them when it is needed (That strange game that runs only in real Atari). Amiga gets a modern OS (yes modern OS based on Atari😎).
+
+It is a blood oath, we wrote it down, and it will happen.
+
+### 💾 GemX runs native Atari ST programs too. Don't throw your software away
+
+GEM68 is a Falcon030 inside GemX.
+
+Its C: drive is the folder ~/Atari, on the Desktop as "Atari C:"
+
+Copy Atari programs and folders there, run one from the Desktop or any shell and it just starts its windows sitting among everyone else's. AES and VDI calls native GemX and only the cpu is emulated. So, legacy programs act as native GemX programs. Not Bad!
+
+That floppy you've carried across five house moves? Keep it. It finally has somewhere to live.
+
+## 📜 Licence
+
+GPL-2.0-or-later for GemX's own code. The Linux kernel is GPL-2.0-only; musl is MIT; LLVM is Apache-2.0 with LLVM exceptions. In `third_party/`: Musashi and FlyDials are MIT; CF-Lib is LGPL-2.1; WinDom is LGPL. Each one keeps its own licence file and its README.GemX, which lists the patches to it.
