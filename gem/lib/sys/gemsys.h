@@ -1,5 +1,5 @@
 /*
- * gemsys.h - what GEM asks of the system, on NetBSD (N6a; from
+ * gemsys.h - what GEM asks of the system, on Linux (N6a; from
  * the bare-metal edition's, C9b3)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
@@ -8,7 +8,7 @@
  * shared state and the screen passed as file descriptors (gemsys.c).  The
  * rest -- shared memory by name (POSIX shm), the program's own path, the
  * keyboard's cookies -- is what the bare-metal edition's VDI.SLB, AES.SLB and GEM.PRG
- * asked of its kernel, now NetBSD's.
+ * asked of its kernel, now Linux's.
  */
 
 #ifndef GEMSYS_H

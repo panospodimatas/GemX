@@ -111,7 +111,7 @@ void fw_load(struct fwin *w, const char *path)
         dir[l - 1] = 0;                             /* opendir's: no trailing \ but a root's */
     /* GemX (D26): the system's disk shows the four root names alone, Linux's folders hidden; Applications is
      * one folder (an overlay: the system's bundles and those installed), AI_APPS itself -- a second folder
-     * only were AI_APPS elsewhere (the NetBSD edition's /Applications) */
+     * only were AI_APPS elsewhere */
     int top = !strcmp(dir, "/"), apps = strcmp(AI_APPS, "/Applications") && !strcmp(dir, "/Applications");
     for (int pass = 0; pass < (apps ? 2 : 1); pass++) {
         const char *from = pass ? AI_APPS : dir;

@@ -1,28 +1,28 @@
-/* GemX -- GEM.PRG: the AES's server, a NetBSD display service (N6a,
+/* GemX -- GEM.PRG: the AES's server, a display service of its own (N6a,
  * plan D16; the bare-metal edition's G5, design.md D41, D50).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * NetBSD edition (N6a): the server listens on an AF_UNIX socket (gemsys.c,
+ * N6a: the server listens on an AF_UNIX socket (gemsys.c,
  * GEM_SOCKET_PATH or $GEM_SOCKET), the one user's programs only
  * (getpeereid).  A connection is given a free slot and two memfds, the
  * shared state and the screen; its bytes are the calls' signals ('A'
  * asked, 'W' the cursor), and an answer is a byte back ('R').  The loop
- * waits on epoll (GemX; the NetBSD edition's kqueue): the socket, each connection,
+ * waits on epoll: the socket, each connection,
  * the input posted (an eventfd), the next held time.  A connection that closes is its
  * program's end, appl_exit or not: its windows, its menu bar and its
  * locks go at once and its slot is free.
  *
- * NetBSD edition (N6b): the screen is shown on the display (display.c: wscons'
- * frame buffer), the screen the display's size; the tiles programs draw
+ * N6b: the screen is shown on the display (display.c: DRM/KMS), the
+ * screen the display's size; the tiles programs draw
  * in are copied to it from the loop, every 16 ms at most.
  *
- * NetBSD edition (N6c): the keys and the mouse are wskbd's and wsmouse's, read by
- * the loop (keyb.c, mouse.c): the keys as the ST's in the layout in force,
+ * N6c: the keys and the mouse are evdev's, read by the loop (keyb.c,
+ * mouse.c): the keys as the ST's in the layout in force,
  * repeated as TOS's; the mouse given to the screen's VDI, which draws the
  * cursor and calls the vectors this sets.
  *
- * NetBSD edition (N6d): every program GEM.PRG starts (Pexec 100: posix_spawn) is
- * watched with a pidfd (GemX; the NetBSD edition's EVFILT_PROC): when it ends it is reaped, the
+ * N6d: every program GEM.PRG starts (Pexec 100: posix_spawn) is
+ * watched with a pidfd: when it ends it is reaped, the
  * program that started it with shel_write gets CH_EXIT (its ap_id, its
  * code), and /X's end and verdict count it -- no polling.  The desk
  * accessories are /System/GEM/share/accessories' programs.
@@ -35,7 +35,7 @@
  * opens at its appl_init); starts the programs named, not waiting for
  * them -- each "+argument" after one on its command line -- or, when none
  * is named, the Desktop (/System/GEM/libexec/Desktop.gbx/DESKTOP.PRG,
- * the NetBSD edition's, N6f); and answers
+ * N6f); and answers
  * what the programs' AES.SLB asks.  With /X it ends when the programs it started have (the
  * gates'), failing if any of them did.  Only one runs: a second finds the
  * first and ends.
@@ -104,10 +104,10 @@
 #define MU_TIMER        0x20
 #define CH_EXIT         90                  /* <aes.h>'s: a program started has ended */
 
-static void kid_seen(long pid, int apid);   /* NetBSD edition (N6d), below */
+static void kid_seen(long pid, int apid);   /* N6d, below */
 
 struct gem_state *gs;
-static int conns[GEM_SLOTS];                /* NetBSD edition: each slot's connection, -1 none (gemsys.c) */
+static int conns[GEM_SLOTS];                /* each slot's connection, -1 none (gemsys.c) */
 static int registered[GEM_SLOTS];           /* between its appl_init and appl_exit */
 static int kq = -1;                         /* the loop's epoll (GemX) */
 static int post_fd = -1;                    /* an eventfd: input posted from the VDI's thread */
@@ -175,7 +175,7 @@ static int64_t now_ms(void)
 static void answer(int i)
 {
     __atomic_store_n(&gs->slot[i].state, GEM_ANSWERED, __ATOMIC_RELEASE);
-    gemsys_answer(conns[i]);                /* its connection's byte (NetBSD edition) */
+    gemsys_answer(conns[i]);                /* its connection's byte */
 }
 
 static int alive(int i)
@@ -447,7 +447,7 @@ static void button(int16_t b)
 {
     int16_t was = gs->mbutton;
     gs->mbutton = b;
-    if (getenv("GEMTRACE_INPUT"))           /* NetBSD edition: each change of the buttons, where, and who has the mouse */
+    if (getenv("GEMTRACE_INPUT"))           /* each change of the buttons, where, and who has the mouse */
         printf("GEM: buttons %d (were %d) at %d %d, focus %d, mouse owner %d\n", b, was, gs->mx, gs->my, gs->focus,
                wind_mouse_owner()), fflush(stdout);
     if (!(b & 1) && wind_release())
@@ -530,7 +530,7 @@ static void take_input(void)
         inq_head = (inq_head + 1) % 256;
         inq_len--;
         mtx_unlock(&inq_lock);
-        gs->kstate = (int16_t)(keyb_shift() & 0x0F);    /* NetBSD edition: the server's keyboard's */
+        gs->kstate = (int16_t)(keyb_shift() & 0x0F);    /* the server's keyboard's */
         switch (e.kind) {
         case 1:
             record(1, e.a);
@@ -656,7 +656,7 @@ static void lang_again(void)
     fflush(stdout);
 }
 
-/* NetBSD edition (N9e): a VNC viewer's input, from VNCSRV.PRG (its program checked: /System/GEM/libexec's, the
+/* N9e: a VNC viewer's input, from VNCSRV.PRG (its program checked: /System/GEM/libexec's, the
  * system's slot) -- a key as the keyboard's (its word, shift keys and character), the pointer where the
  * viewer has it with its buttons; 1 taken, 0 refused */
 #define VNCSRV_PRG  "/System/GEM/libexec/VNCSRV.PRG"
@@ -693,9 +693,9 @@ static void handle(int i)
     struct gem_slot *s = &gs->slot[i];
     memset(s->intout, 0, sizeof(s->intout));
     switch (s->op) {
-    case 10: {                                  /* appl_init: its name, type (its connection, the NetBSD edition's) */
+    case 10: {                                  /* appl_init: its name, type (its connection) */
         registered[i] = 1;
-        kid_seen(s->pid, i);                    /* NetBSD edition: its ap_id, for its parent's CH_EXIT */
+        kid_seen(s->pid, i);                    /* its ap_id, for its parent's CH_EXIT */
         memcpy(s->name, s->data, 8);
         s->name[8] = 0;
         /* a desk accessory GEM.PRG started (/System/GEM/share/accessories, an accessory bundle) is one for
@@ -713,7 +713,7 @@ static void handle(int i)
         wind_gone(i);                           /* its windows, its locks */
         s->intout[0] = 1;
         answer(i);
-        registered[i] = 0;                      /* NetBSD edition: the slot the connection's still, idle */
+        registered[i] = 0;                      /* the slot the connection's still, idle */
         if (gs->focus == i) {
             gs->focus = wind_desk_owner() >= 0 && wind_desk_owner() != i ? (int16_t)wind_desk_owner() : 0;
             wind_refocus();                     /* C9b6c: the top window's owner's, if there is one */
@@ -805,7 +805,7 @@ static void handle(int i)
         lang_again();
         s->intout[0] = 1;
         break;
-    case 143:                                   /* NetBSD edition (N9e): a VNC viewer's input, VNCSRV.PRG's alone */
+    case 143:                                   /* N9e: a VNC viewer's input, VNCSRV.PRG's alone */
         s->intout[0] = (int16_t)remote_input(i, s);
         break;
     case 51:                                    /* form_dial(FMD_FINISH) with nothing kept: drawn again */
@@ -826,7 +826,7 @@ static void handle(int i)
     answer(i);
 }
 
-/* NetBSD edition: a key typed (keyb.c): into the input as the keys' thread put it */
+/* a key typed (keyb.c): into the input as the keys' thread put it */
 /* N7j: the server's own dialogs' objc_edit (libaes's objc.c, built in): the last key typed and its Unicode */
 static int16_t last_key_word;
 static uint32_t last_key_uc;
@@ -851,7 +851,7 @@ static void key_typed(int16_t key, int16_t kstate, uint32_t uc)
     key_typed_pc(key, kstate, uc, keyb_pc());
 }
 
-/* NetBSD edition: SIGTERM, SIGINT, SIGHUP -- the loop ends, the text console given back (display_close) */
+/* SIGTERM, SIGINT, SIGHUP -- the loop ends, the text console given back (display_close) */
 static volatile sig_atomic_t stopping;
 
 static void stop_on(int sig)
@@ -860,7 +860,7 @@ static void stop_on(int sig)
     stopping = 1;
 }
 
-/* NetBSD edition: a program's connection closed -- its end, with appl_exit or without: its menu bar, its
+/* a program's connection closed -- its end, with appl_exit or without: its menu bar, its
  * windows and locks gone at once, its slot free */
 static void gone(int i)
 {
@@ -881,7 +881,7 @@ static void gone(int i)
     __atomic_store_n(&gs->slot[i].state, GEM_FREE, __ATOMIC_RELEASE);
 }
 
-/* NetBSD edition: a new connection, given a free slot (none: closed) */
+/* a new connection, given a free slot (none: closed) */
 static void connected(void)
 {
     int i = 1;
@@ -904,7 +904,7 @@ static void connected(void)
     ep_add(c, i, c);
 }
 
-/* NetBSD edition: a connection's bytes ('A' a call, 'W' the cursor); 0 when it closed */
+/* a connection's bytes ('A' a call, 'W' the cursor); 0 when it closed */
 static int drained(int i)
 {
     char b[64];
@@ -965,7 +965,7 @@ static unsigned long long env_now(const char *path, const char *line)
     return (unsigned long long)(uintptr_t)blk;
 }
 
-/* NetBSD edition (N6d): the programs started, until they end -- who started each (its parent's slot, 0 GEM.PRG),
+/* N6d: the programs started, until they end -- who started each (its parent's slot, 0 GEM.PRG),
  * its ap_id once it registered; their ends from a pidfd each (GemX) */
 int gem_start_parent;                           /* shel.c's: the slot whose shel_write starts the next */
 static struct {
@@ -1066,9 +1066,9 @@ int gem_start_in(const char *path, const char *tail, const char *in)
         printf("GEM: cannot start %s (%ld)\n", path, -pid);
         return 0;
     }
-    if (nchildren < 16 && !gem_start_parent)    /* NetBSD edition: /X's are GEM.PRG's own; a program's are its (CH_EXIT) */
+    if (nchildren < 16 && !gem_start_parent)    /* /X's are GEM.PRG's own; a program's are its (CH_EXIT) */
         children[nchildren++] = pid;
-    kid_started(pid, gem_start_parent);         /* NetBSD edition: watched until it ends (EVFILT_PROC) */
+    kid_started(pid, gem_start_parent);         /* watched until it ends (a pidfd) */
     return 1;
 }
 
@@ -1079,7 +1079,7 @@ int gem_quit;                           /* shel_write(SHW_SHUTDOWN): 1 GEM ended
  * GEM.PRG's children for /X's end: when the programs named have ended, the accessories are ended too.
  * C12: and every bundle of the system's, /Applications/NAME.gbx, whose NAME.INF says kind = accessory
  * (a calculator, Calculator.gbx): its NAME.PRG -- the names and their types in any case. */
-#define ACC_DIR     "/System/GEM/share/accessories"   /* NetBSD edition (plan, section 5) */
+#define ACC_DIR     "/System/GEM/share/accessories"   /* the plan's section 5 */
 #define SYS_APPS    "/Applications"          /* the system's bundles */
 static long acc_pids[8];
 static int naccs;
@@ -1198,7 +1198,7 @@ const char *look_source(char *accent, unsigned n)
     return gs->theme;
 }
 
-/* NetBSD edition (D19, N8d): the person's LANG.INF -- the Desktop's Settings write it -- in their Library */
+/* D19, N8d: the person's LANG.INF -- the Desktop's Settings write it -- in their Library */
 const char *gem_lang_inf(void)
 {
     static char path[512];
@@ -1255,9 +1255,9 @@ int main(int argc, char **argv)
         if (!strcasecmp(argv[k], "/ACC"))       /* /X with the desk accessories (D123): the gates' */
             accs = 1;
     }
-    signal(SIGPIPE, SIG_IGN);                   /* NetBSD edition: a program gone mid-answer is a closed socket, no more */
+    signal(SIGPIPE, SIG_IGN);                   /* a program gone mid-answer is a closed socket, no more */
     lang_from_settings();                       /* every program's LANG, the settings' (D19, N8d) */
-    gs = gemsys_serve();                        /* NetBSD edition: the state's memfd, the socket (gemsys.c) */
+    gs = gemsys_serve();                        /* the state's memfd, the socket (gemsys.c) */
     if (!gs) {
         printf("GEM: already running, or no socket at %s\n", gemsys_socket_path());
         return 1;
@@ -1294,12 +1294,12 @@ int main(int argc, char **argv)
     /* the screen's workstation: VDI.SLB's thread the mouse's and the cursor's */
     mtx_init(&inq_lock, mtx_plain);
     short wi[11] = { 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 2 }, wo[57];
-    unsigned dw, dh;                            /* NetBSD edition (N6b): the display, the screen its size */
+    unsigned dw, dh;                            /* N6b: the display, the screen its size */
     if (display_open(&dw, &dh) == 0)
         gemsys_set_size(dw, dh);
     atexit(display_close);
     {
-        /* NetBSD edition (N7i): without SA_RESTART, so that the loop's wait (kevent) ends with EINTR and the loop sees
+        /* N7i: without SA_RESTART, so that the loop's wait (epoll_wait) ends with EINTR and the loop sees
          * `stopping` at once -- signal()'s SA_RESTART took the wait up again until something else woke it */
         struct sigaction sa;
         memset(&sa, 0, sizeof(sa));
@@ -1404,7 +1404,7 @@ int main(int argc, char **argv)
                     wait = s->first_click + 500 - t;
             }
         }
-        /* NetBSD edition: until a connection, a byte, input, or that time */
+        /* until a connection, a byte, input, or that time */
         struct epoll_event evs[16];
         int n = epoll_wait(kq, evs, 16, wait < 1 ? 1 : (int)wait);
         for (int e = 0; e < n; e++) {
@@ -1439,7 +1439,7 @@ int main(int argc, char **argv)
                 handle(i);
             try_event(i);
         }
-        if (scr && display_active()) {          /* NetBSD edition: the drawn tiles shown; all of a hold's when it ends */
+        if (scr && display_active()) {          /* the drawn tiles shown; all of a hold's when it ends */
             /* N7j: a program holding the screen (BEG_UPDATE) that waits for an event has drawn what it had to:
              * shown now, held again when it goes on -- form_do holds it for its whole dialog, whose typing
              * was otherwise seen only when it ended */

@@ -10,7 +10,7 @@
  * scrap directory, the shell's buffer, the default shell, programs
  * started, appl_control, appl_bvset.
  *
- * Since the NetBSD edition (N6f): paths are the system's ('/' between folders), PATH's
+ * GemX (N6f): paths are the system's ('/' between folders), PATH's
  * folders ':' between them.
  */
 #include <basepage.h>

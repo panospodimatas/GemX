@@ -14,7 +14,7 @@ label        = TOS4
 scheme       = light
 accent       = #101010
 icons        = TOS4
-gtk-theme    = TOS-X4   # NetBSD edition (D18): GTK's programs draw with TOS-X4 itself (themes/gtk/TOS-X4)
+gtk-theme    = TOS-X4   # D18: GTK's programs draw with TOS-X4 itself (themes/gtk/TOS-X4)
 
 font.ui        = Noto Sans 10
 font.mono      = Fira Code 10

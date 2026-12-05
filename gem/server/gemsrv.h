@@ -18,7 +18,7 @@ void gem_cursor_off(void);                  /* around the server's own drawing *
 void gem_cursor_on(void);
 int gem_start(const char *path, const char *tail);  /* a program beside the others: 1 started */
 int gem_start_in(const char *path, const char *tail, const char *in);   /* ... in the folder in (C9b5d) */
-extern int gem_start_parent;                /* NetBSD edition: the slot starting the next (shel_write), 0 GEM.PRG */
+extern int gem_start_parent;                /* the slot starting the next (shel_write), 0 GEM.PRG */
 
 /* wind.c: the windows and the screen manager */
 void wind_init(int w, int h);
@@ -43,7 +43,7 @@ void wind_redraw_screen(void);              /* everything drawn again (a new the
 
 /* menu.c: the menu bar */
 void menu_init(void);
-const char *gem_lang_inf(void);            /* NetBSD edition: the person's LANG.INF, $HOME/.config/gemx's (N8d) */
+const char *gem_lang_inf(void);            /* the person's LANG.INF, $HOME/.config/gemx's (N8d) */
 int menu_call(int i);                       /* menu_bar, menu_register: 1 answered */
 void menu_motion(int16_t x, int16_t y);
 extern int gem_quit;                        /* shel_write(SHW_SHUTDOWN) asked (D128) */

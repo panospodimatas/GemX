@@ -1,7 +1,7 @@
 /*
  * filter-parser.h - in place of bison's header for libnslog's
  * src/filter.c, the bare-metal and NetBSD editions' (N8c): the parser is
- * pkgsrc/netsurf/nslog_filter.c.
+ * recipes/netsurf/nslog_filter.c.
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  */

@@ -543,7 +543,7 @@ static char *read_whole(const char *path)
 }
 
 /*
- * Since the NetBSD edition (D19, N7i): one theme.  A pair's AES theme takes the colours it
+ * GemX (D19, N7i): one theme.  A pair's AES theme takes the colours it
  * does not give itself from its GTK theme -- the standard names gtk.css
  * defines with @define-color (plain #rgb or #rrggbb values; shade() and
  * the like are not followed) -- so that the two halves of a pair cannot

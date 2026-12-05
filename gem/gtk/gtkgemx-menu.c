@@ -1472,7 +1472,7 @@ adopt (GtkWidget *bar)
   g_object_set_data (G_OBJECT (window), "gtkgem-bar", bar);
   gtk_widget_set_no_show_all (bar, TRUE);
   {
-    /* the window gives the bar's height back (NetBSD edition, N8b): a program that sized its window to its content
+    /* the window gives the bar's height back (N8b): a program that sized its window to its content
      * and its bar (NAppGUI) would otherwise keep the bar's room, empty, under its content */
     gint bh = gtk_widget_get_mapped (bar) ? gtk_widget_get_allocated_height (bar) : 0;
     gint w = 0, h = 0;

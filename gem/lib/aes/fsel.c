@@ -19,7 +19,7 @@
  * and a window of its own (fslx_open, fslx_evnt: a window dialog, wdlg.c,
  * in the program's loop) beside fslx_do's form_do.  One at a time.
  *
- * Since the NetBSD edition (N6f): paths are the system's, '/' between folders, no drive
+ * GemX (N6f): paths are the system's, '/' between folders, no drive
  * letters ("/home/name/" and a mask "*.TXT"); a folder in the list has a '/' after it;
  * with no path the current folder's.
  */

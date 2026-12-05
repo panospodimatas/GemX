@@ -444,7 +444,7 @@ def add_gemx_tvision(st):
 
 
 def add_gemx_aesxcl(st):
-    """AESXCL (tools/aesxcl.py, X22, D49): AES Everywhere's components -- the VCL's controls as AES objects --
+    """AESXCL (tools/aesxcl.py, X22, D49): AES-X's components -- the VCL's controls as AES objects --
     libaesxcl.so.0 in /System/GEM/lib, beside libaes; its headers and commands are the devkit's"""
     import aesxcl
     so = os.path.join(aesxcl.OUT, 'lib', 'libaesxcl.so.0')

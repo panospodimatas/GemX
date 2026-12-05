@@ -315,7 +315,7 @@ int kms_open(const char *dev, unsigned *w, unsigned *h)
     if (fd < 0)
         return -1;
     uint64_t dumb = 0;
-    /* the first to open the device is its master; asking for it is root's alone on NetBSD's DRM (Linux 5.6's) */
+    /* the first to open the device is its master; asking for it is root's alone on older kernels' DRM (Linux 5.6's) */
     if (drmGetCap(fd, DRM_CAP_DUMB_BUFFER, &dumb) < 0 || !dumb || (!drmIsMaster(fd) && drmSetMaster(fd) < 0)) {
         printf("GEM: %s: no dumb buffers or not the DRM master (%s): not used\n", dev, strerror(errno));
         goto fail;

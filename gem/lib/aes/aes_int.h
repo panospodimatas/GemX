@@ -175,7 +175,7 @@ short aes_rsrc_rcfix(const void *rc);
 #define AES_LOCALEDIR "/System/share/locale"   /* GemX (D26) */
 #define A_(s)   dgettext("aes", s)
 
-/* xlate.c (NetBSD edition, D17): a message's pointers into global memory on its way out; an echo of one, the
+/* xlate.c (D17): a message's pointers into global memory on its way out; an echo of one, the
  * program's own pointer again on its way in */
 void aes_xlate_out(int16_t *msg);
 void aes_xlate_in(int16_t *msg);

@@ -1,4 +1,4 @@
-NetBSD edition (N8c): PNG and JPEG by stb_image (pkgsrc/netsurf/stbimage.c, the bare-metal edition's),
+NetBSD edition (N8c): PNG and JPEG by stb_image (recipes/netsurf/stbimage.c, the bare-metal edition's),
 not libpng and libjpeg: its handler registered with the others.
 
 --- a/netsurf/content/handlers/image/image.c
@@ -8,7 +8,7 @@ not libpng and libjpeg: its handler registered with the others.
  #include "image/image.h"
  
 +#ifdef WITH_STBIMAGE
-+nserror stbimage_init(void);            /* the NetBSD edition's: pkgsrc/netsurf/stbimage.c */
++nserror stbimage_init(void);            /* recipes/netsurf/stbimage.c */
 +#endif
 +
  /**

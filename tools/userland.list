@@ -11,7 +11,7 @@
 #   gemx-gem      gem/: GEM's libraries and its server, GEM.PRG (tools/gemx.py)
 #   gemx-nappgui  NAppGUI over the AES (tools/nappgui.py, gem/nappgui): libnappgui.so.1, the NAppGUI applications (apps/)
 #   gemx-tvision  Turbo Vision (tools/tvision.py, third_party/tvision): libtvision.so.0, tvdemo, tvedit, tvhello
-#   gemx-aesxcl   AESXCL (tools/aesxcl.py, X22): AES Everywhere's components on the AES, libaesxcl.so.0
+#   gemx-aesxcl   AESXCL (tools/aesxcl.py, X22): AES-X's components on the AES, libaesxcl.so.0
 # Each phase adds its own below (nftables X8; libnl, wpa_supplicant X9).
 
 musl            /System/lib/libc.so /System/lib/ld-musl-ARCH.so.1

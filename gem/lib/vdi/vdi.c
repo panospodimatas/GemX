@@ -151,7 +151,7 @@ const struct gemvdi_state *vdi_gemvdi(void)
     return gv;
 }
 
-/* The device's driver: "SCREEN" (this) or an .SLB's name; NULL: none.  Since the NetBSD edition (N6e): without GEMVDI,
+/* The device's driver: "SCREEN" (this) or an .SLB's name; NULL: none.  GemX (N6e): without GEMVDI,
  * the system's own table -- 1-10 the screen, 21-30 the printers, 31-40 the metafile driver (META.SLB:
  * libmeta.so.0 in VDI_DRIVERS) -- as its ASSIGN.SYS says */
 #define VDI_DRIVERS "/System/GEM/share/vdi"

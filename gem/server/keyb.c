@@ -7,7 +7,7 @@
  * runs (EVIOCGRAB: the console doesn't see them too), read by GEM.PRG's
  * loop.  Linux's key codes are a PC keyboard's set-1 scan codes for the
  * main block and the keypad, other numbers for the keys after an E0
- * prefix: each becomes the NetBSD edition's form (set 1; 0x80 + the code after E0),
+ * prefix: each becomes one set-1 form (0x80 + the code after E0),
  * whatever the keyboard (PS/2, USB, virtio).  That becomes the ST's scan
  * code as the bare-metal edition's USB keyboard made it (bios/rpi64_usbad.c's table): the main block and
  * F1-F10 the same, the keypad the ST's (0x63-0x72), End Undo, the Menu
@@ -381,7 +381,7 @@ static int convert(int *sc)
     return ascii;
 }
 
-/* Linux's code for a key after E0 as set 1's 0x80 + the code (the NetBSD edition's pckbd form), 0 none */
+/* Linux's code for a key after E0 as set 1's 0x80 + the code, 0 none */
 static unsigned pc_code(unsigned code)
 {
     static const struct { uint16_t linux_code; uint8_t pc; } e0[] = {

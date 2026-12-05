@@ -79,7 +79,7 @@ static inline int appinfo_gem(const char *prog)
                 break;
             if (tag == 1 && val < ss) {                             /* DT_NEEDED */
                 static const char *const gem_libs[] = { "libaes.so", "libgem.so", "libgtk-3.so", "libnappgui.so",
-                                                        "libSDL3.so" };     /* the NetBSD edition's (N8b) */
+                                                        "libSDL3.so" };     /* N8b */
                 const char *need = (const char *)str + val;
                 if (!strcasecmp(need, "aes.slb"))
                     kind = 1;

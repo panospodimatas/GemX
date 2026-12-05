@@ -1,4 +1,4 @@
-/* GemX (the NetBSD edition's) -- a bundle's NAME.INF read (first written for the bare-metal edition, its C12): what appinst and the Desktop
+/* GemX -- a bundle's NAME.INF read (first written for the bare-metal edition, its C12): what appinst and the Desktop
  * share.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

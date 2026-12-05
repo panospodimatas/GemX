@@ -1,9 +1,9 @@
-/* GemX (the NetBSD edition's) -- appinst: installs an application in /Applications, as a bundle NAME.gbx (first written for
+/* GemX -- appinst: installs an application in /Applications, as a bundle NAME.gbx (first written for
  * the bare-metal edition as APPINST.PRG; the NetBSD edition's paths, N9b).  /bin/appinst, a command (D10: no extension).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  *   appinst [-y] [-q] SOURCE   SOURCE: a bundle NAME.gbx, a folder NAME holding NAME.PRG, or a
- *                              program NAME.PRG (or a NetBSD program) (appinst.h); into
+ *                              program NAME.PRG (or a Linux program) (appinst.h); into
  *                              /Applications/NAME.gbx, its signature checked.  NAME may be long,
  *                              with spaces: "My big program.prg"
  *   appinst -r [-d] [-q] NAME  /Applications/NAME.gbx into the Trash (~/.local/share/Trash); -d its data,

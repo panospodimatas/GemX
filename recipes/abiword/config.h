@@ -2,8 +2,8 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * What AbiWord's configure.ac defines, answered as its run for NetBSD 11 with GTK 3 would (tools\libs_apps.py
- * build_abiword; pkgsrc's options: Enchant for spelling, no default plugins, no Evolution Data Server): the
+ * What AbiWord's configure.ac defines, answered as its run with GTK 3 would (the NetBSD edition's answers for
+ * NetBSD 11, its tools\libs_apps.py build_abiword, which musl gives the same; pkgsrc's options: Enchant for spelling, no default plugins, no Evolution Data Server): the
  * GTK toolkit on the unix platform, Cairo, GIO, goffice 0.10 (the system's: no goffice-bits), print, spell,
  * status bar, emacs and vi key bindings; no Redland (RDF), libical, Champlain, gcrypt (the OpenDocument
  * plugin's own SHA-1 and Blowfish, as pkgsrc's build has it), introspection or debugging.
@@ -42,7 +42,7 @@
 #define ENABLE_VI_KEYBINDING 1
 #define NDEBUG 1
 
-/* NetBSD 11's answers to the checks configure makes */
+/* the answers to the checks configure makes (musl's, as NetBSD 11's were) */
 #define STDC_HEADERS 1
 #define HAVE_DLFCN_H 1
 #define HAVE_INTTYPES_H 1

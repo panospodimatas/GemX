@@ -248,7 +248,7 @@ static int mouse_thread(void *arg)
         }
         /* a remote viewer's pointer (VNC, the bare-metal edition's 0x23B, its D68; its
          * Sremote 4, C9d): where it is, its buttons' states in turn as
-         * HID$'s; a machine with no mouse of its own has it too.  Since the NetBSD edition:
+         * HID$'s; a machine with no mouse of its own has it too.  GemX:
          * VNC's pointer comes through GEM.PRG (vdi_mouse_remote, N9e) */
         struct {
             int64_t x, y, buttons, changes;

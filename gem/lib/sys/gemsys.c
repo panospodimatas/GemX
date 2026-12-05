@@ -1,5 +1,5 @@
 /*
- * gemsys.c - what GEM asks of the system, on NetBSD (NetBSD edition N6a; from
+ * gemsys.c - what GEM asks of the system, on Linux (N6a; from
  * the bare-metal edition's, C9b3)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
@@ -38,8 +38,8 @@
 
 /* ---- the connection ------------------------------------------------------------ */
 
-/* a memfd's size in whole pages: NetBSD maps one only within its size, the
- * mapping's length rounded up to a page */
+/* a memfd's size in whole pages: a mapping is used only within its file's size,
+ * the mapping's length rounded up to a page */
 static size_t pages(size_t n)
 {
     size_t pg = (size_t)sysconf(_SC_PAGESIZE);

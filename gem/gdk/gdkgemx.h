@@ -40,9 +40,9 @@ typedef void (*GdkGemxClipboardHook) (void);
 
 /* AP_THEME: GEM's theme chosen again (the AES has read it already) -- GTK's follows (D18, N7g) */
 typedef void (*GdkGemxThemeHook) (void);
-/* NetBSD edition (D19, N8d): the language chosen again (AP_LANG) -- libaes has set LANG */
+/* D19, N8d: the language chosen again (AP_LANG) -- libaes has set LANG */
 typedef void (*GdkGemxLangHook) (void);
-/* NetBSD edition (N7j): the double-click speed or the cursor's blink chosen again (AP_INPUT) */
+/* N7j: the double-click speed or the cursor's blink chosen again (AP_INPUT) */
 typedef void (*GdkGemxInputHook) (void);
 
 #ifdef __GDK_TYPES_H__

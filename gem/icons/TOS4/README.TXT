@@ -20,6 +20,6 @@ pointer, drawn for the NetBSD edition and approved by the user (nothing of Atari
 Desktop and the About box's picture in every icon set (a set without one
 takes TOS4's; its 16x16 image is BEE16.txt).  The system applications' own icons (the Console, Notepad,
 Midnight Commander) are beside their sources, icon.txt (mc's in
-pkgsrc/mc), in the same style.
+recipes/mc), in the same style.
 
 Copyright (C) 2026 the GemX project.  GPL-2.0-or-later, as GemX.

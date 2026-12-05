@@ -18,7 +18,7 @@
  *   scheme.c    netsurf: pages -- NetSurf's own (welcome, credits, licence) for its about: ones.
  *
  * The front end's few calls that need the engine's contents (view source, save, print) are patched to
- * call these (pkgsrc/netsurf/patches, under NETSURF_WPE).
+ * call these (recipes/netsurf's patches, under NETSURF_WPE).
  */
 #ifndef NETSURF_WPE_NSWPE_H
 #define NETSURF_WPE_NSWPE_H

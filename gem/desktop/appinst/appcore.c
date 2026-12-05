@@ -1,4 +1,4 @@
-/* GemX (the NetBSD edition's) -- installing applications in /Applications: what APPINST (appinst.c) and the Desktop share
+/* GemX -- installing applications in /Applications: what APPINST (appinst.c) and the Desktop share
  * (appinst.h says what an application is).  First written for the bare-metal edition (its C12); the NetBSD edition's paths (N9b).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -7,8 +7,8 @@
  * swap's).  There are no packages (the user, 2026-11-13: .OTZ dropped): an application arrives as a bundle,
  * a folder or a program -- from a stick, or unpacked from an ordinary archive.
  *
- * Since the NetBSD edition: /Applications is the Data volume's (admind installs into it); the bundle's program is made
- * executable, as a NetBSD program must be; a NetBSD executable (ELF) is a program whatever its name; the
+ * GemX: /Applications is the Data volume's (admind installs into it); the bundle's program is made
+ * executable, as a Linux program must be; an ELF executable is a program whatever its name; the
  * Trash is the Desktop's, ~/.local/share/Trash; an application's data is ~/.local/share/NAME.
  */
 #include <dirent.h>
@@ -40,7 +40,7 @@ int ai_is_program(const char *src)
     for (size_t k = 0; k < sizeof(prog_types) / sizeof(prog_types[0]); k++)
         if (ends_with(src, prog_types[k]))
             return 1;
-    struct stat st;                         /* a NetBSD program, whatever its name */
+    struct stat st;                         /* an ELF program, whatever its name */
     char magic[4] = { 0 };
     FILE *f;
     if (stat(src, &st) || !S_ISREG(st.st_mode) || access(src, X_OK) || !(f = fopen(src, "rb")))

@@ -1,7 +1,7 @@
-/* GemX (the NetBSD edition's) -- installing applications in /Applications: application bundles, NAME.gbx
+/* GemX -- installing applications in /Applications: application bundles, NAME.gbx
  *
  * The interface, the bundles' recognition and NAME.INF's reader (appinf.c), shared by appinst (appinst.c)
- * and the Desktop.  Bundles came from the bare-metal edition (its C12); the NetBSD edition's own since (the user, 2026-11-13: the type
+ * and the Desktop.  Bundles came from the bare-metal edition (its C12); GemX's own since (the user, 2026-11-13: the type
  * .gbx, "GemX bundle", no packages, long names).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

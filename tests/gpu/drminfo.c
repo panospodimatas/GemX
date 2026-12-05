@@ -1,4 +1,4 @@
-/* drminfo - the NetBSD edition's N12: what NetBSD's DRM gives on this machine: the driver, the connectors and
+/* drminfo - the NetBSD edition's N12: what the kernel's DRM gives on this machine: the driver, the connectors and
  * their modes, the CRTCs and planes, whether dumb buffers, PRIME and page flips are there.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *

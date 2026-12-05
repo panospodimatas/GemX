@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-mkmo.py - a .po catalogue as GNU gettext's .mo, for NetBSD's libintl (the NetBSD edition, N8d;
+mkmo.py - a .po catalogue as GNU gettext's .mo, for musl's gettext (the NetBSD edition's, N8d;
 the bare-metal edition's, C9b4c)
 
     py -I tools/mkmo.py IN.po OUT.mo

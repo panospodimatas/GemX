@@ -6,7 +6,7 @@
  * CONSOLE [/W] /M fd program
  *
  * A DOS or TOS program -- the bare-metal edition: COMMAND.PRG when none is named (COMSPEC,
- * else C:\COMMAND.PRG); the NetBSD edition: bash, below -- on a pseudo-console of its own (238h,
+ * else C:\COMMAND.PRG); GemX: bash, below -- on a pseudo-console of its own (238h,
  * D61), as SSHD.PRG runs a session's, in a GEM window: what it prints
  * drawn in cells of the system font (Unifont, 8x16, D97), the keys typed
  * in the window given to it as a keyboard gives them (a character, or 0
@@ -24,7 +24,7 @@
  * with a .PRG name that writes before it is a GEM program (gem68/bios.c console_window); the program is
  * the one that started this (its parent), named only for the title, and its end is the master's EOF.
  *
- * The bare-metal edition (C9b4b): the program is its console (COMSPEC; the NetBSD edition: EmuCon, /bin/emucon) when none is
+ * The bare-metal edition (C9b4b): the program is its console (COMSPEC; GemX: EmuCon, /bin/emucon) when none is
  * named and COMSPEC says none, on a PTY: of its own (Fopen, its slave
  * Fcntl FPTYSLAVE, sized with FPTYSIZE), as SSHD.PRG runs a session's,
  * its size in COLUMNS and LINES too.  A key with no character goes to it
@@ -37,8 +37,8 @@
  * sends them through SSHD.PRG.  Sequences of ANSI's that are not drawn
  * (xterm's modes, OSC strings ...) are skipped, not printed.
  *
- * The NetBSD edition (N6g): the program is the user's shell (SHELL, else
- * /System/bin/bash, a login shell) when none is named, on a NetBSD
+ * GemX (N6g): the program is the user's shell (SHELL, else
+ * /System/bin/bash, a login shell) when none is named, on a
  * pseudo-terminal (openpty, as sshd): its own session, the terminal its
  * controlling one, TERM=xterm, in HOME; the window's size is the
  * terminal's (TIOCSWINSZ, which signals SIGWINCH).  A key is sent as an
@@ -691,7 +691,7 @@ static void set_size(void)
  * in HOME, TERM=xterm and the size said; args its words, split at blanks */
 static int start(const char *path, const char *args)
 {
-    /* openpty (libutil), as sshd: it works with ptyfs and with the BSD ptys alike (/dev/ptmx needs ptyfs) */
+    /* openpty (musl's), as sshd: /dev/ptmx and devpts */
     int slave;
     struct winsize ws = { (unsigned short)rows, (unsigned short)cols, (unsigned short)(cols * CW),
                           (unsigned short)(rows * CH) };
@@ -785,8 +785,8 @@ static int pump_read(int rounds)
 
 /* what the program printed since: read and drawn; 1 while it runs */
 /* the program's end waited for, ms at most, its terminal read meanwhile: 1 when it has ended (st its status).
- * Never a waitpid that blocks: an exiting session leader drains its controlling terminal (NetBSD's exit1,
- * ttywait) -- what bash writes on its way out (readline's reset, "logout") waits for the master to read it,
+ * Never a waitpid that blocks: an exiting session leader could drain its controlling terminal (as the
+ * NetBSD edition's exit1 did, ttywait) -- what bash writes on its way out (readline's reset, "logout") waits for the master to read it,
  * so a Console waiting without reading waited for ever, its window frozen (the user's, 2026-11-11) */
 static int reap(int *st, int ms)
 {
@@ -1072,7 +1072,7 @@ static int emulated(const char *prog, char *out, size_t n)
     return machine;
 }
 
-/* ---- the menu bar (NetBSD edition, N6g) ------------------------------------------------- */
+/* ---- the menu bar (N6g) --------------------------------------------------------------- */
 
 /* Console: About, then the desk accessories; File: New Window, New EmuCon Window, a line, Close */
 enum { CM_ROOT, CM_BAR, CM_ACTIVE, CM_TNAME, CM_TFILE, CM_SCREEN, CM_BNAME, CM_ABOUT, CM_LINE, CM_BFILE, CM_NEW,

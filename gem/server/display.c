@@ -6,7 +6,7 @@
  * program's libvdi marks the tiles it draws in (vdi_mark), the cursor's too.  GEM.PRG copies the
  * marked tiles to the display (display_kms.c).  On Linux every display is a DRM device: a GPU's
  * driver, or simpledrm on the firmware's frame buffer (QEMU's, a machine before its GPU driver
- * loads) -- so there is one way, KMS, where the NetBSD edition had wscons' frame buffer beside it.  While GEM
+ * loads) -- so there is one way, KMS.  While GEM
  * runs, the Linux console of the terminal it runs on is in graphics mode (KD_GRAPHICS: fbcon
  * draws no text and no cursor over the screen) and gets text mode back when it ends.
  * $GEM_DISPLAY names a DRM device; none (a machine without one, the device not the person's, or

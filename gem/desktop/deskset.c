@@ -933,8 +933,8 @@ static void screen_texts(void)
     snprintf(st_scr_mode_s, sizeof(st_scr_mode_s), "%s", k ? scr_modes[k] : _("As GEM's ASSIGN.SYS says"));
 }
 
-/* Sound (D108; the NetBSD edition's N9c): the device NetBSD's kernel plays on, which mixes every program's sound itself
- * (audio(4)) -- the bare-metal edition's SOUND.PRG is gone */
+/* Sound (D108; N9c, X5j): ALSA's default device, whose dmix mixes every program's sound itself
+ * (lib/tos/sound.c) -- the bare-metal edition's SOUND.PRG is gone */
 static void sound_texts(void)
 {
     char dev[64];

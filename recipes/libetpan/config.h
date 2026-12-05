@@ -65,7 +65,7 @@
 /* OpenSSL */
 #define USE_SSL 1
 
-/* iconv in libc; NetBSD 11's prototype is POSIX's (char **), not the const one */
+/* iconv in libc; musl's prototype is POSIX's (char **), not the const one */
 #define HAVE_ICONV 1
 
 /* no Berkeley DB, no lmdb */

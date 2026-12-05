@@ -16,7 +16,7 @@
  *              each line PWG 5102.4's run-length code -- the raster every
  *              IPP Everywhere printer takes, which PRINTD.PRG turns into
  *              Apple's URF, PCL or ESC/P for the printers that want those.
- * A job is two files in /var/spool/gem (NetBSD edition, N9d; the bare-metal edition's
+ * A job is two files in /var/spool/gem (N9d; the bare-metal edition's
  * C:\USER\SPOOL): Jnnnnn.PDF or .PWG, its data, and
  * Jnnnnn.JOB, a few lines saying where it goes and how (written last, so
  * a .JOB's data is whole), then a byte in /var/spool/gem/PRINTD.FIFO --

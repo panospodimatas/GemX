@@ -1312,7 +1312,7 @@ short appl_init(void)
     static int bound;
     if (!bound) {           /* the AES's words, gem/lang's aes.po, in /usr/share/locale (N8d) */
         /* GemX: the messages in the language LANG names -- musl's gettext follows the program's locale, which
-         * stays "C" until set (NetBSD's libintl read LANG itself); the other categories as they are */
+         * stays "C" until set (the NetBSD edition's libintl read LANG itself); the other categories as they are */
         if (!strcmp(setlocale(LC_MESSAGES, NULL), "C"))
             setlocale(LC_MESSAGES, "");
         bindtextdomain("aes", AES_LOCALEDIR);

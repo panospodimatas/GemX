@@ -1,12 +1,12 @@
-/* slb.c - MagiC's shared libraries over NetBSD's dlopen (the NetBSD edition, plan
+/* slb.c - MagiC's shared libraries over musl's dlopen (X3; the NetBSD edition's plan,
  * section 3: "Slbopen and Slbclose over dlopen")
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Slbopen(name, path, min_ver, &sl, &fn): the library NAME found in the
  * folder PATH (path/name as given, then path/libSTEM.so with STEM the
- * name's lower-case stem: "META.SLB" is libmeta.so), else by ld.elf_so's
- * search (/usr/lib, then /etc/ld.so.conf's folders); the handle is
+ * name's lower-case stem: "META.SLB" is libmeta.so), else by the dynamic
+ * loader's own search (musl's: LD_LIBRARY_PATH, then its path file's folders); the handle is
  * dlopen's.  Its version, the library's slb_version if it has one, must
  * be min_ver or more.  *fn, when asked for, is Slbexec: function n of the
  * library's slb_functions table, called with the arguments after nargs.

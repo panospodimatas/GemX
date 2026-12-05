@@ -1,5 +1,5 @@
 NetBSD edition (N12b3, D20): NetsurfWPE, NetSurf's GTK 3 front end with WPE WebKit as its engine
-(pkgsrc/netsurf/wpe), built from the same sources with NETSURF_WPE: the layout's input goes to WebKit,
+(recipes/netsurf/wpe), built from the same sources with NETSURF_WPE: the layout's input goes to WebKit,
 view source, save complete, save as text and print ask WebKit, the window's title and About box name
 NetsurfWPE (NetSurf's interface with the WPE WebKit engine, not an official NetSurf release).  Without
 NETSURF_WPE, netsurf-gtk3 is as it was.
@@ -10,7 +10,7 @@ NETSURF_WPE, netsurf-gtk3 is as it was.
  	g_signal_connect(G_OBJECT(obj), (sig), G_CALLBACK(callback), (ptr))
  
  	/* layout signals */
-+#ifndef NETSURF_WPE	/* NetsurfWPE: the layout's input is WebKit's (pkgsrc/netsurf/wpe) */
++#ifndef NETSURF_WPE	/* NetsurfWPE: the layout's input is WebKit's (recipes/netsurf/wpe) */
  	CONNECT(g->layout, "motion-notify-event",
  			nsgtk_window_motion_notify_event, g);
  	CONNECT(g->layout, "button-press-event",
