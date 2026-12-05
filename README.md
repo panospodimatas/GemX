@@ -1,4 +1,4 @@
-<p align="center"><img src="doc/images/gemx-boot.png" alt="GemX: From MiNT and beyond !" width="100%"></p>
+<p align="center"><img src="doc/images/gemx-boot.png" alt="GemX: From MiNT and beyond !" width="90%"></p>
 
 # 🖥️ GemX
 
@@ -47,7 +47,7 @@ The AES, the VDI, GEMDOS, CF-Lib, WinDom and friends are compiled for your CPU a
 
 Your dialog boxes will open before you have finished clicking!
 
-<p align="center"><img src="doc/images/gemx-desktop.png" alt="The GemX Desktop: a home folder, Preview showing a PDF, the dock" width="100%"></p>
+<p align="center"><img src="doc/images/gemx-desktop.png" alt="The GemX Desktop: a home folder, Preview showing a PDF, the dock" width="90%"></p>
 
 ### 🎮 3D graphics and video acceleration
 
@@ -57,7 +57,7 @@ GemX hands GEM windows to Mesa on real GPUs and lets the GPU decode your films t
 
 1080p H.264 at full frame rate while the CPU sits back and sips coffee.
 
-<p align="center"><img src="doc/images/gemx-gl.png" alt="GL in a GEM window: a spinning cube drawn by the GPU on a Mac mini" width="100%"></p>
+<p align="center"><img src="doc/images/gemx-gl.png" alt="GL in a GEM window: a spinning cube drawn by the GPU on a Mac mini" width="90%"></p>
 
 ### 🧠 No single processor. Any processor!
 
@@ -107,7 +107,7 @@ Copy Atari programs and folders there, run one from the Desktop or any shell and
 
 That floppy you've carried across five house moves? Keep it. It finally has somewhere to live.
 
-<p align="center"><img src="doc/images/gemx-papyrus.png" alt="Papyrus, a 68K Atari program, in a GemX window with its File menu open" width="100%"></p>
+<p align="center"><img src="doc/images/gemx-papyrus.png" alt="Papyrus, a 68K Atari program, in a GemX window with its File menu open" width="90%"></p>
 
 ## 📜 Licence
 
