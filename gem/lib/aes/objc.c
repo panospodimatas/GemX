@@ -180,7 +180,7 @@ short aes_objc_sysvar(short mode, short which, short in1, short in2, short *out1
 static short vh;                            /* the AES's workstation */
 #include "aes_obfont.h"
 int (*aes_obfont_hook)(void *tree, short obj, struct aes_obfont *f);
-static struct aes_obfont own = AES_OBFONT_NONE;   /* the object being drawn's (AES Everywhere A6b) */
+static struct aes_obfont own = AES_OBFONT_NONE;   /* the object being drawn's (AES-X A6b) */
 static short cell_w = 8, cell_h = 16;
 
 /* The text's kinds (D53): the system font, Noto Sans 10pt, for strings,
@@ -243,7 +243,7 @@ static short mono_id(short *points)
 
 static void text_font(int kind)
 {
-    if (own.font > 0 && kind != TEXT_GLYPH) {        /* the object's own font (AES Everywhere A6b) */
+    if (own.font > 0 && kind != TEXT_GLYPH) {        /* the object's own font (AES-X A6b) */
         short cw_, ch_, bw_, bh_, ha_, va_;
         vst_font(vh, own.font);
         vst_point(vh, own.points > 0 ? own.points : 10, &cw_, &ch_, &bw_, &bh_);
@@ -814,7 +814,7 @@ static void draw_one_(OBJECT *t, short i, short x, short y)
     } else if ((state & OS_DISABLED) && !gem) {
         tover = LOOK_PEN(TC_MENU_DISABLED);
     }
-    if (own.back >= 0 && sbg < 0 && !sel)        /* the object's own ground (AES Everywhere A6b) */
+    if (own.back >= 0 && sbg < 0 && !sel)        /* the object's own ground (AES-X A6b) */
         sbg = own.back;
     int sel_done = sbg >= 0;
     if (type == OT_G_TAB) {                     /* GemX's, for WinDom's tabs (ot_objc_styled) */
@@ -1112,7 +1112,7 @@ static void draw_tree(OBJECT *t, short i, int depth, short px, short py)
     draw_one(t, i, x, y);
     if (depth <= 0 || ob_head(t, i) == NIL)
         return;
-    /* its children: within its box (objc_find finds them only there) and the caller's clip (AES Everywhere A3) */
+    /* its children: within its box (objc_find finds them only there) and the caller's clip (AES-X A3) */
     short ox = clip_x, oy = clip_y, ow = clip_w, oh = clip_h;
     short x1 = x > ox ? x : ox, y1 = y > oy ? y : oy;
     short x2 = (short)(x + t[i].ob_width < ox + ow ? x + t[i].ob_width : ox + ow);

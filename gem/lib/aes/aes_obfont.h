@@ -1,4 +1,4 @@
-/* GemX / AES Everywhere (A6b) -- an object's own font and colours: objc_draw asks for each object it draws (a
+/* GemX / AES-X (A6b) -- an object's own font and colours: objc_draw asks for each object it draws (a
  * label's, a button's, a panel's), the native look too (look_win.c); AESXCL answers for its controls (their Font
  * and Color).  No hook, or 0 from it: the AES's own font and colours, as before.  (To go back into GemX at A7.)
  * SPDX-License-Identifier: GPL-2.0-or-later

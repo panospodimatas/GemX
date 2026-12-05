@@ -1,4 +1,4 @@
-# aesxcl.py - AESXCL for GemX (X22a, D49): AES Everywhere's components -- the VCL's controls as AES objects -- over
+# aesxcl.py - AESXCL for GemX (X22a, D49): AES-X's components -- the VCL's controls as AES objects -- over
 # GemX's libaes, libvdi and libtos
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
@@ -6,9 +6,9 @@
 #   py -I tools\aesxcl.py [lib|sdk|demos|all]
 #   py -I tools\aesxcl.py aes          libaes.so.0 of this tree alone, beside the build (AESXCL_BUILD's check)
 #
-# AES Everywhere (github.com/panospodimatas/AES-Everywhere, its aesxcl/) at the commit COMMIT pins, taken from a
-# clone of it (AESXCL_REPO, default ClaudeSpace\AES-Everywhere) by git archive, so the clone's state does not
-# matter; AESXCL_TREE instead builds a working folder as it is (AES Everywhere's own work, unpinned).
+# AES-X (github.com/panospodimatas/AES-X, its aesxcl/) at the commit COMMIT pins, taken from a
+# clone of it (AESXCL_REPO, default ClaudeSpace\AES-X) by git archive, so the clone's state does not
+# matter; AESXCL_TREE instead builds a working folder as it is (AES-X's own work, unpinned).
 #   - libaesxcl.so.0: AESXCL's C (aesxcl/*.c, but the Windows files *_win.c; TCodeEdit's ax_code.c waits for
 #     Scintilla on GemX, A6g), its descriptors (ncomp/) and form files (form/), and its C++Builder layer
 #     (cpp/*.cpp: libc++); GemX's side of it is ax_*_gemx.c (the scrap folder, FreeType's text) and AP_LANG,
@@ -18,11 +18,11 @@
 #     with them;
 #   - its demos (aesxcl/demo: FORM1.PRG, LISTS.PRG, LAYOUT.PRG ..., the C++Builder project demo/cpp as
 #     CPPDEMO.PRG) for the gate ax0, each run with AXTRACE=1: "AESXCL: form ...", "AESXCL: control ..." lines
-#     (aesxcl/ax_trace.c, AES Everywhere's doc/a7-plan.md).
+#     (aesxcl/ax_trace.c, AES-X's doc/a7-plan.md).
 # The AES's additions AESXCL uses are in gem/lib/aes (the editor object's edit_x_* in aesx_edit.h, an object's
 # own font and colours in aes_obfont.h, children drawn within their parent): libaes.so.0 from tools/gemx.py gem.
 # Everything goes to out\gemx\aesxcl (lib, include, bin, demos), or to AESXCL_BUILD's out and obj (a build apart:
-# AES Everywhere's own, which writes nothing of GemX's; 'aes' there gives it this tree's libaes to link with).
+# AES-X's own, which writes nothing of GemX's; 'aes' there gives it this tree's libaes to link with).
 import os, shutil, subprocess, sys, tarfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,8 +30,8 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import gemx, hostw, pkg  # noqa: E402
 
-COMMIT = '4a595bfb83dbff1a1595c548a8b1820d80721262'  # AES Everywhere's commit (branch a3)
-AX_REPO = os.environ.get('AESXCL_REPO', os.path.join(os.path.expanduser('~'), 'ClaudeSpace', 'AES-Everywhere'))
+COMMIT = '194b25f3db0e113bb1bdbe9a29bb6df097b14528'  # AES-X's commit (branch a3; AES Everywhere until 2026-12-05)
+AX_REPO = os.environ.get('AESXCL_REPO', os.path.join(os.path.expanduser('~'), 'ClaudeSpace', 'AES-X'))
 BUILD = os.environ.get('AESXCL_BUILD')
 OUT = os.path.join(BUILD, 'out') if BUILD else os.path.join(gemx.OUT, 'aesxcl')
 OBJ = os.path.join(BUILD, 'obj') if BUILD else os.path.join(gemx.OBJ, 'aesxcl')
@@ -56,10 +56,10 @@ def die(s):
 
 
 def source():
-    """AES Everywhere's aesxcl/: the pinned commit's (a fresh copy in obj\\src), or AESXCL_TREE's as it is"""
+    """AES-X's aesxcl/: the pinned commit's (a fresh copy in obj\\src), or AESXCL_TREE's as it is"""
     tree = os.environ.get('AESXCL_TREE')
     if tree:
-        say('AES Everywhere from %s (unpinned)' % tree)
+        say('AES-X from %s (unpinned)' % tree)
         return os.path.join(tree, 'aesxcl')
     src = os.path.join(OBJ, 'src')
     stamp = os.path.join(src, '.commit')
@@ -72,12 +72,12 @@ def source():
     r = subprocess.run(['git', '-C', AX_REPO, 'archive', '--format=tar', '-o', tar, COMMIT, 'aesxcl'],
                        capture_output=True, text=True)
     if r.returncode:
-        die('git archive %s of %s: %s (AESXCL_REPO: a clone of AES Everywhere)' % (COMMIT, AX_REPO, r.stderr.strip()))
+        die('git archive %s of %s: %s (AESXCL_REPO: a clone of AES-X)' % (COMMIT, AX_REPO, r.stderr.strip()))
     with tarfile.open(tar) as t:
         t.extractall(src, filter='data')
     os.remove(tar)
     open(stamp, 'w').write(COMMIT + '\n')
-    say('AES Everywhere %s' % COMMIT[:12])
+    say('AES-X %s' % COMMIT[:12])
     return os.path.join(src, 'aesxcl')
 
 
@@ -96,7 +96,7 @@ def link_dirs():
 
 
 def aes():
-    """libaes.so.0 of this tree's gem/lib/aes (with AESXCL's additions), beside a build apart: AES Everywhere's
+    """libaes.so.0 of this tree's gem/lib/aes (with AESXCL's additions), beside a build apart: AES-X's
     check that libaesxcl links against the AES it will have, before tools/gemx.py gem makes the real one"""
     if not BUILD:
         die("'aes' is for a build apart (AESXCL_BUILD); GemX's own libaes is tools/gemx.py gem's")
@@ -161,7 +161,7 @@ def run(env, args, what):
 
 
 CC_SH = '''#!/bin/sh
-# %s: %s with AESXCL (AES Everywhere's components, the VCL's controls as AES objects; tools/aesxcl.py)
+# %s: %s with AESXCL (AES-X's components, the VCL's controls as AES objects; tools/aesxcl.py)
 exec %s %s-I/System/GEM/include/aesxcl "$@" -laesxcl -laes -lvdi -ltos
 '''
 
