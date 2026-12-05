@@ -1,6 +1,6 @@
 NetBSD edition (N12): Mesa without LLVM -- no mesa_clc, crocus's one OpenCL helper hand-written
 (src/intel/blorp/gemx, from the bare-metal edition); win_flex's Windows compatibility only for programs for
-Windows; no -mtls-dialect=gnu2 on NetBSD, whose loader has no TLSDESC relocations.  And the
+Windows.  And the
 gemx EGL platform (src/egl/drivers/dri2/platform_gemx.c): GL in GEM windows, a window
 surface's native window a GEM window's handle, its frames put on the window by the program's AES
 library (gem/lib/aes/egl.c, found with dlsym); the GPU's render node, or softpipe.
@@ -24,17 +24,7 @@ library (gem/lib/aes/egl.c, found with dlsym); the GPU's render node, or softpip
  
    # Don't enforce the native platform if none of the undetectable platforms are enabled
    _undetectable_platforms_enabled = []
-@@ -637,7 +638,8 @@
-   # cross-compiling, but because this is just an optimization we can skip it
-   if meson.is_cross_build() and not meson.can_run_host_binaries()
-     warning('cannot auto-detect -mtls-dialect when cross-compiling, using compiler default')
--  elif host_machine.system() == 'freebsd'
-+  elif host_machine.system() == 'freebsd' or host_machine.system() == 'netbsd'
-+    # NetBSD edition: NetBSD's too -- its ld.elf_so has no TLSDESC relocations ("Unsupported relocation type 36")
-     warning('cannot use -mtls-dialect for FreeBSD, using compiler default')
-   else
-     # The way to specify the TLSDESC dialect is architecture-specific.
-@@ -953,7 +955,8 @@
+@@ -953,7 +954,8 @@
    with_drivers_clc = false
  endif
  
@@ -44,17 +34,17 @@ library (gem/lib/aes/egl.c, found with dlsym); the GPU's render node, or softpip
    with_gallium_iris, with_gallium_crocus, with_intel_vk, with_intel_hasvk,
    with_gallium_asahi, with_asahi_vk, with_tools.contains('asahi'),
    with_gallium_panfrost, with_panfrost_vk,
-@@ -2196,7 +2199,8 @@
+@@ -2196,7 +2198,8 @@
    if prog_flex.found()
      # windows compatibility (uses <io.h> instead of <unistd.h> and _isatty,
      # _fileno functions)
 -    prog_flex = [prog_flex, '--wincompat']
-+    # NetBSD edition: Windows' compatibility only for programs for Windows (NetBSD's have <unistd.h>, not <io.h>)
++    # NetBSD edition: Windows' compatibility only for programs for Windows (Linux's have <unistd.h>, not <io.h>)
 +    prog_flex = host_machine.system() == 'windows' ? [prog_flex, '--wincompat'] : [prog_flex]
    else
      prog_flex = [find_program('flex', 'lex', required : needs_flex_bison, disabler : true)]
    endif
-@@ -2209,7 +2213,9 @@
+@@ -2209,7 +2212,9 @@
    # Note that we are using a C99 version here rather than C11,
    # because using a C11 version can cause the MSVC CRT headers to define
    # static_assert to _Static_assert, which breaks other parts of the CRT
