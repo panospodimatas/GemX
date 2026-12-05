@@ -443,6 +443,16 @@ def add_gemx_tvision(st):
                 'gemx-tvision')
 
 
+def add_gemx_aesxcl(st):
+    """AESXCL (tools/aesxcl.py, X22, D49): AES Everywhere's components -- the VCL's controls as AES objects --
+    libaesxcl.so.0 in /System/GEM/lib, beside libaes; its headers and commands are the devkit's"""
+    import aesxcl
+    so = os.path.join(aesxcl.OUT, 'lib', 'libaesxcl.so.0')
+    if not os.path.exists(so):
+        aesxcl.lib()
+    st.put_file(so, 'System/GEM/lib/libaesxcl.so.0', 'gemx-aesxcl')
+
+
 def add_gemx_wpe(st):
     """WPE WebKit on GEM (tools/wpegem.py, X10d): the "gemx" WPEPlatform module in
     /System/lib/wpe-platform-2.0/modules, NetsurfWPE in /System/bin (NetsurfWPE.gbx a link bundle)"""
@@ -578,6 +588,8 @@ def assemble(stage):
             add_gemx_wpe(st)
         elif name == 'gemx-tvision':
             add_gemx_tvision(st)
+        elif name == 'gemx-aesxcl':
+            add_gemx_aesxcl(st)
         elif name not in ('gemx-init', 'llvm-runtime'):
             add_package(st, name)
     if any(n == 'gemx-init' for n, _ in names):

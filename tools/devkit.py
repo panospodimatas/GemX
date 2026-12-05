@@ -242,6 +242,15 @@ def add(stage, spec, gem_out):
                 copy(os.path.join(root, f), rel)
     for n in ('aes', 'vdi', 'gem', 'tos', 'nappaes') + gemlibs.LIBS:
         link('GEM/lib/lib%s.so' % n, 'lib%s.so.0' % n)
+    # AESXCL's SDK (tools/aesxcl.py, X22): <aesxcl.h> in /System/GEM/include/aesxcl, -laesxcl; aesxcl-cc and
+    # aesxcl-c++, cc and c++ with them
+    import aesxcl
+    if not os.path.exists(os.path.join(aesxcl.OUT, 'include', 'aesxcl', 'aesxcl.h')):
+        die('no AESXCL SDK (py -I tools\\aesxcl.py sdk)')
+    tree(os.path.join(aesxcl.OUT, 'include', 'aesxcl'), 'GEM/include/aesxcl')
+    link('GEM/lib/libaesxcl.so', 'libaesxcl.so.0')
+    for n in ('aesxcl-cc', 'aesxcl-c++'):
+        copy(os.path.join(aesxcl.OUT, 'bin', n), 'bin/' + n, 0o755)
     # GNU make
     make = os.path.join(pkg.DEST, 'make', 'usr', 'bin', 'make')
     if not os.path.exists(make):
