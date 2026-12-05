@@ -157,7 +157,9 @@ static int prn_add(const char *name, const char *uri)
         snprintf(st_prn_note, sizeof(st_prn_note), "%.150s", err);
         return 0;
     }
-    if (!ok) {
+    if (!ok && !strncmp(uri, "usb://", 6)) {        /* a USB printer's raw pipes: the language its 1284 ID names */
+        p.dpi[0] = (short)usb_info(uri, p.pdl, sizeof(p.pdl), p.make, sizeof(p.make));
+    } else if (!ok) {
         strcpy(p.pdl, "pcl");
         p.dpi[0] = 300;
     }
@@ -259,7 +261,9 @@ static int prn_click(short obj)
     } else if (which == 3) {
         static struct found f[16];
         graf_mouse(BUSYBEE, NULL);
-        int n = mdns_find(f, 16, 3000, getenv("PRINTD_MDNS"));
+        int n = usb_find(f, 16);            /* the USB printers connected, then the network's */
+        if (n < 16)
+            n += mdns_find(f + n, 16 - n, 3000, getenv("PRINTD_MDNS"));
         graf_mouse(ARROW, NULL);
         if (!n) {
             snprintf(st_prn_note, sizeof(st_prn_note), "%s", _("No printers answered on the network."));

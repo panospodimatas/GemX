@@ -80,12 +80,12 @@ static void say(const char *fmt, ...)
 }
 
 /* the console's devices uid's (0600; root's: 0660): the display (DRM), the keyboards and mice (evdev),
- * the sound (ALSA); /run/gem, GEM.PRG's socket's folder, the session's alone */
+ * the sound (ALSA), the USB printers (usblp, for PRINTD.PRG); /run/gem, GEM.PRG's socket's folder, the session's alone */
 static void spool_to(uid_t uid, gid_t gid);
 
 static void console_to(uid_t uid, gid_t gid)
 {
-	static const char *const dirs[] = { "/dev/dri", "/dev/input", "/dev/snd" };
+	static const char *const dirs[] = { "/dev/dri", "/dev/input", "/dev/snd", "/dev/usb" };
 
 	for (size_t i = 0; i < sizeof(dirs) / sizeof(dirs[0]); i++) {
 		DIR *d = opendir(dirs[i]);
@@ -97,6 +97,8 @@ static void console_to(uid_t uid, gid_t gid)
 				continue;
 			if (!strcmp(dirs[i], "/dev/input") && strncmp(e->d_name, "event", 5))
 				continue;	/* (mice and js: the old interfaces, no one's) */
+			if (!strcmp(dirs[i], "/dev/usb") && strncmp(e->d_name, "lp", 2))
+				continue;	/* (hiddev and the rest: no one's) */
 			snprintf(path, sizeof(path), "%s/%s", dirs[i], e->d_name);
 			if (chown(path, uid, gid) == 0)
 				chmod(path, uid ? 0600 : 0660);

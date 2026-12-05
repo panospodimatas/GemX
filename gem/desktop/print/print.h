@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * link.c   a connection to a printer: TCP (ipp://, socket://), TLS (ipps://,
- *          OpenSSL) or a USB printer's raw port, ulpt(4) (usb://ulptN), the same calls
+ *          OpenSSL) or a USB printer's raw port, usblp's (usb://lpN), the same calls
  * ipp.c    IPP/2.0 over HTTP/1.1 on a link: a printer's attributes
  *          (Get-Printer-Attributes) and a job sent (Print-Job), its state
  * mdns.c   printers found on the network: DNS-SD over multicast DNS,
@@ -36,7 +36,7 @@ int uri_parse(const char *s, struct uri *u);    /* 0, or -1 */
 struct tls;
 struct link {
     int kind;
-    long h;                         /* the socket, or ulpt's descriptor */
+    long h;                         /* the socket, or usblp's descriptor */
     struct tls *tls;                /* LINK_TLS's */
     char err[128];
 };
@@ -79,6 +79,12 @@ struct found {
 /* printers that answer within ms; also asked at extra ("host:port", a responder for unicast
  * queries, the gates'), if not NULL: how many */
 int mdns_find(struct found *list, int max, int ms, const char *extra);
+/* the USB printers connected (usblp's /dev/usb/lpN; link.c): each one's name and make from its IEEE 1284
+ * ID, usb://lpN, what it takes ("pcl" or "escp"): how many */
+int usb_find(struct found *list, int max);
+/* a USB printer's (usb://lpN) language into pdl, its make and model into make (unless NULL; left as it
+ * is when the printer gives none): the resolution to use, 300 or 360 dpi */
+int usb_info(const char *uri, char *pdl, size_t pdl_room, char *make, size_t make_room);
 
 /* ---- raster ----------------------------------------------------------------------------------- */
 #define RAST_URF    1

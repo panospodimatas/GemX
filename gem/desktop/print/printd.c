@@ -4,7 +4,7 @@
  *   PRINTD                  the server: /System/GEM/libexec/PRINTD.PRG, started by the VDI when it has
  *                           queued a job and finds none running
  *   PRINTD /ONCE            the queue sent once, then ended
- *   PRINTD /FIND [host:port]   the printers on the network (mDNS), a line each
+ *   PRINTD /FIND [host:port]   the printers connected by USB and on the network (mDNS), a line each
  *   PRINTD /QUERY uri       a printer's attributes, asked (IPP)
  *   PRINTD /ADD name uri    a printer added to /var/db/gem/printers/PRINTERS.INF (its attributes asked)
  *   PRINTD /REMOVE name     taken out of it
@@ -19,7 +19,7 @@
  * FIFO.  A job goes to its printer's address:
  *   ipp://      IPP Print-Job: PDF, PWG raster, or (a printer of Apple's
  *               raster alone) the raster made URF; ipps:// the same in TLS;
- *   usb://ulptN the printer's raw port (ulpt(4)), as socket://;
+ *   usb://lpN   the printer's raw port (usblp's /dev/usb/lpN), as socket://;
  *   socket://   the printer's own language on TCP 9100: the raster made PCL
  *               or ESC/P 2, PDF as it is for a printer that takes it.
  * Sent: its files deleted, a line in the queue's PRINTD.LOG.  Not: kept,
@@ -307,8 +307,8 @@ static int add(const char *name, const char *uri)
                 printf("PRINTD: %s: %s\n", uri, err);
                 return 1;
             }
-            strcpy(p.pdl, "pcl");           /* a USB printer without IPP: its raw pipes */
-            p.dpi[0] = 300;
+            /* a USB printer without IPP: its raw pipes, in the language its 1284 ID names */
+            p.dpi[0] = (short)usb_info(uri, p.pdl, sizeof(p.pdl), p.make, sizeof(p.make));
         }
     } else {                                /* socket://: PCL, as most printers on 9100 take */
         strcpy(p.pdl, "pcl");
@@ -391,7 +391,9 @@ int main(int argc, char **argv)
     const char *a = argc > 1 ? argv[1] : "";
     if (!strcasecmp(a, "/FIND")) {
         static struct found f[32];
-        int n = mdns_find(f, 32, 3000, argc > 2 ? argv[2] : NULL);
+        int n = usb_find(f, 32);
+        if (n < 32)
+            n += mdns_find(f + n, 32 - n, 3000, argc > 2 ? argv[2] : NULL);
         for (int k = 0; k < n; k++)
             printf("%s|%s|%s|%s|%s|%s\n", f[k].name, f[k].uri, f[k].make, f[k].pdl, f[k].color ? "colour" : "grey",
                    f[k].duplex ? "duplex" : "simplex");

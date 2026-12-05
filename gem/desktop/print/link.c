@@ -4,11 +4,14 @@
  * ipp://host[:631]/path and socket://host[:9100] are TCP connections.  ipps://host[:631]/path is TCP and
  * TLS, OpenSSL (D9) in place of the bare-metal edition's mbedTLS: a printer's certificate is its own, made by
  * itself, signed by no authority -- taken as it is, the connection encrypted (as CUPS's ipps does on first
- * use).  usb://ulptN is NetBSD's ulpt(4), /dev/ulptN: a USB printer's raw pipes, its own language (PCL,
- * ESC/P 2) -- the bare-metal edition's IPP-over-USB channel (its USBPRN:) is not here yet.  An IPP client (ipp.c)
+ * use).  usb://lpN is Linux's usblp, /dev/usb/lpN: a USB printer's raw pipes, its own language (PCL,
+ * ESC/P 2), which its IEEE 1284 ID names (usb_find, usb_info) -- the bare-metal edition's IPP-over-USB channel
+ * (its USBPRN:) is not here yet.  An IPP client (ipp.c)
  * speaks HTTP over any of them.
  */
 #include <arpa/inet.h>
+#include <ctype.h>
+#include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <netdb.h>
@@ -17,6 +20,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <sys/socket.h>
 #include <sys/time.h>
 #include <unistd.h>
@@ -85,7 +89,14 @@ int uri_parse(const char *s, struct uri *u)
     return u->port > 0 && u->port < 65536 ? 0 : -1;
 }
 
-/* usb://ulptN: ulpt(4)'s raw port */
+/* a USB printer's name as usblp gives it, "lpN" (N 0-99): 1, else 0 */
+static int usb_name(const char *h)
+{
+    return h[0] == 'l' && h[1] == 'p' && isdigit((unsigned char)h[2]) &&
+           (!h[3] || (isdigit((unsigned char)h[3]) && !h[4]));
+}
+
+/* usb://lpN: Linux's usblp, /dev/usb/lpN, the printer's raw port */
 static int usb_open(struct link *l, const struct uri *u, int ipp)
 {
     char dev[32];
@@ -93,11 +104,11 @@ static int usb_open(struct link *l, const struct uri *u, int ipp)
         snprintf(l->err, sizeof(l->err), "IPP over USB is not GemX's yet: the printer's raw port only");
         return -1;
     }
-    if (strncmp(u->host, "ulpt", 4) || !u->host[4]) {
-        snprintf(l->err, sizeof(l->err), "not a USB printer's address (usb://ulpt0): %s", u->host);
+    if (!usb_name(u->host)) {
+        snprintf(l->err, sizeof(l->err), "not a USB printer's address (usb://lp0): %s", u->host);
         return -1;
     }
-    snprintf(dev, sizeof(dev), "/dev/%s", u->host);
+    snprintf(dev, sizeof(dev), "/dev/usb/%s", u->host);
     int fd = open(dev, O_RDWR | O_CLOEXEC);
     if (fd < 0) {
         snprintf(l->err, sizeof(l->err), "the USB printer %s is not connected (%d)", dev, errno);
@@ -207,7 +218,7 @@ long link_recv(struct link *l, void *b, size_t n, int timeout_ms)
             snprintf(l->err, sizeof(l->err), "no answer from the printer (%d)", errno);
         return k;
     }
-    struct pollfd pf = { (int)l->h, POLLIN, 0 };          /* ulpt: what the printer says back, if anything */
+    struct pollfd pf = { (int)l->h, POLLIN, 0 };          /* usblp: what the printer says back, if anything */
     if (poll(&pf, 1, timeout_ms) <= 0) {
         snprintf(l->err, sizeof(l->err), "no answer from the USB printer");
         return -1;
@@ -231,4 +242,116 @@ void link_close(struct link *l)
     }
     close((int)l->h);
     l->h = -1;
+}
+
+/* ---- USB printers: usblp's, each /dev/usb/lpN with its IEEE 1284 ID in sysfs ------------------ */
+
+#define USBMISC     "/sys/class/usbmisc"
+
+/* field KEY, or its long form LONG, of a 1284 ID ("MFG:HP;MDL:LaserJet 1020;CMD:PCL,...;") into out ("" none) */
+static void id_field(const char *id, const char *key, const char *lng, char *out, size_t room)
+{
+    out[0] = 0;
+    for (const char *p = id; *p; ) {
+        const char *end = strchr(p, ';');
+        size_t sl = end ? (size_t)(end - p) : strlen(p);
+        const char *colon = memchr(p, ':', sl), *k = p;
+        while (k < p + sl && (*k == ' ' || *k == '\n'))
+            k++;
+        if (colon) {
+            size_t kl = (size_t)(colon - k);
+            if ((kl == strlen(key) && !strncasecmp(k, key, kl)) || (kl == strlen(lng) && !strncasecmp(k, lng, kl))) {
+                snprintf(out, room, "%.*s", (int)(p + sl - colon - 1), colon + 1);
+                return;
+            }
+        }
+        if (!end)
+            return;
+        p = end + 1;
+    }
+}
+
+/* printer lpN's 1284 ID (usblp's ieee1284_id): 0, or -1 (none: not connected, or usblp not loaded) */
+static int usb_id(const char *name, char *id, size_t room)
+{
+    char path[96];
+    snprintf(path, sizeof(path), USBMISC "/%s/device/ieee1284_id", name);
+    FILE *f = fopen(path, "r");
+    if (!f)
+        return -1;
+    size_t n = fread(id, 1, room - 1, f);
+    fclose(f);
+    id[n] = 0;
+    return 0;
+}
+
+/* what a printer whose 1284 command set is cmd takes, of raster.c's raw languages: "escp" for ESC/P 2 alone
+ * (360 dpi), else "pcl" (300 dpi) -- *dpi set */
+static const char *cmd_pdl(const char *cmd, short *dpi)
+{
+    int pcl = 0, escp = 0;
+    for (const char *p = cmd; *p; ) {
+        char t[16];
+        size_t n = 0;
+        for (; *p && *p != ','; p++)
+            if (*p != ' ' && *p != '/' && n < sizeof(t) - 1)
+                t[n++] = (char)toupper((unsigned char)*p);
+        t[n] = 0;
+        if (*p)
+            p++;
+        pcl |= !strncmp(t, "PCL", 3);
+        escp |= !strncmp(t, "ESCP", 4) && strncmp(t, "ESCPAGE", 7);    /* (ESC/Page is not ESC/P) */
+    }
+    *dpi = escp && !pcl ? 360 : 300;
+    return escp && !pcl ? "escp" : "pcl";
+}
+
+/* name and make from a 1284 ID: "MFG MDL" (MDL alone when it starts with MFG), else "USB printer lpN" */
+static void id_name(const char *id, const char *dev, char *out, size_t room)
+{
+    char mfg[64], mdl[96];
+    id_field(id, "MFG", "MANUFACTURER", mfg, sizeof(mfg));
+    id_field(id, "MDL", "MODEL", mdl, sizeof(mdl));
+    if (mdl[0] && (!mfg[0] || !strncasecmp(mdl, mfg, strlen(mfg))))
+        snprintf(out, room, "%s", mdl);
+    else if (mdl[0])
+        snprintf(out, room, "%s %s", mfg, mdl);
+    else
+        snprintf(out, room, "USB printer %s", dev);
+}
+
+int usb_find(struct found *list, int max)
+{
+    DIR *d = opendir(USBMISC);
+    struct dirent *e;
+    int n = 0;
+    while (d && n < max && (e = readdir(d))) {
+        char id[1024];
+        if (!usb_name(e->d_name) || usb_id(e->d_name, id, sizeof(id)))
+            continue;
+        struct found *f = &list[n++];
+        short dpi;
+        memset(f, 0, sizeof(*f));
+        id_name(id, e->d_name, f->name, sizeof(f->name));
+        snprintf(f->make, sizeof(f->make), "%s", f->name);
+        snprintf(f->uri, sizeof(f->uri), "usb://%s", e->d_name);
+        char cmd[256];
+        id_field(id, "CMD", "COMMAND SET", cmd, sizeof(cmd));
+        snprintf(f->pdl, sizeof(f->pdl), "%s", cmd_pdl(cmd, &dpi));
+    }
+    if (d)
+        closedir(d);
+    return n;
+}
+
+int usb_info(const char *uri, char *pdl, size_t pdl_room, char *make, size_t make_room)
+{
+    struct uri u;
+    char id[1024] = "", cmd[256];
+    short dpi;
+    if (!uri_parse(uri, &u) && usb_name(u.host) && !usb_id(u.host, id, sizeof(id)) && make)
+        id_name(id, u.host, make, make_room);
+    id_field(id, "CMD", "COMMAND SET", cmd, sizeof(cmd));
+    snprintf(pdl, pdl_room, "%s", cmd_pdl(cmd, &dpi));
+    return dpi;
 }

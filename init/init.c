@@ -595,8 +595,8 @@ static void uevent_socket(void)
 	setsockopt(uevents, SOL_SOCKET, SO_RCVBUFFORCE, &size, sizeof(size));
 }
 
-/* a display, input or sound device that came after the console was given out (session_devices; sessiond at a
- * log-in) follows the console: its owner is the display's, /dev/dri/card0's -- _gem's while the login form
+/* a display, input, sound or USB printer device that came after the console was given out (session_devices;
+ * sessiond at a log-in) follows the console: its owner is the display's, /dev/dri/card0's -- _gem's while the login form
  * shows, the person's in a session, root's before either (then nothing is changed) */
 static void device_follows_console(const char *devname)
 {
@@ -604,7 +604,7 @@ static void device_follows_console(const char *devname)
 	char path[300];
 
 	if (strncmp(devname, "dri/card", 8) && strncmp(devname, "dri/renderD", 11) &&
-	    strncmp(devname, "input/event", 11) && strncmp(devname, "snd/", 4))
+	    strncmp(devname, "input/event", 11) && strncmp(devname, "snd/", 4) && strncmp(devname, "usb/lp", 6))
 		return;
 	if (stat("/dev/dri/card0", &st) || st.st_uid == 0)
 		return;
@@ -614,7 +614,7 @@ static void device_follows_console(const char *devname)
 }
 
 /* devices that came since: an "add" with a MODALIAS brings its module (a USB stick's radio, a game pad, a
- * USB sound card plugged in later); one with a device file follows the console (devtmpfs made it, root's,
+ * USB sound card or printer plugged in later); one with a device file follows the console (devtmpfs made it, root's,
  * before the kernel sent the uevent) */
 static void uevents_read(void)
 {
@@ -1327,11 +1327,12 @@ static void first_person(void)
 
 /* ---- the session's folder: GEM's socket (D16) -------------------------------------------------- */
 
-/* the display, the input and the sound devices the person's (0600): GEM.PRG runs as them and opens the DRM
- * device and evdev's devices itself (D16) */
+/* the display, the input, the sound and the USB printers' devices the person's (0600): GEM.PRG runs as them
+ * and opens the DRM device and evdev's devices itself (D16); PRINTD.PRG, started by the person's programs,
+ * writes to usblp's /dev/usb/lpN */
 static void session_devices(uid_t uid, gid_t gid)
 {
-	static const char *const dirs[] = { "/dev/dri", "/dev/input", "/dev/snd" };
+	static const char *const dirs[] = { "/dev/dri", "/dev/input", "/dev/snd", "/dev/usb" };
 	int n = 0;
 
 	for (size_t i = 0; i < sizeof(dirs) / sizeof(dirs[0]); i++) {
@@ -1345,6 +1346,8 @@ static void session_devices(uid_t uid, gid_t gid)
 			if (i < 2 && strncmp(e->d_name, "card", 4) && strncmp(e->d_name, "renderD", 7) &&
 			    strncmp(e->d_name, "event", 5))
 				continue;
+			if (i == 3 && strncmp(e->d_name, "lp", 2))
+				continue;	/* (/dev/usb's others, hiddev: no one's) */
 			snprintf(path, sizeof(path), "%s/%s", dirs[i], e->d_name);
 			if (chown(path, uid, gid) == 0 && chmod(path, 0600) == 0)
 				n++;
@@ -1352,7 +1355,7 @@ static void session_devices(uid_t uid, gid_t gid)
 		if (d)
 			closedir(d);
 	}
-	say("%d display, input and sound devices for uid %u", n, (unsigned)uid);
+	say("%d display, input, sound and printer devices for uid %u", n, (unsigned)uid);
 }
 
 /* /run/gem, the session's person's alone (0700): GEM.PRG's socket; the devices theirs.  Until
