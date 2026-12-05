@@ -35,6 +35,8 @@ The AES, the VDI, GEMDOS, CF-Lib, WinDom and friends are compiled for your CPU a
 
 Your dialog boxes will open before you have finished clicking!
 
+<p align="center"><img src="doc/images/gemx-desktop.png" alt="The GemX Desktop: a home folder, Preview showing a PDF, the dock" width="100%"></p>
+
 ### 🎮 3D graphics and video acceleration
 
 The ST's idea of a graphics card was a shifter and good intentions.
@@ -42,6 +44,8 @@ The ST's idea of a graphics card was a shifter and good intentions.
 GemX hands GEM windows to Mesa on real GPUs and lets the GPU decode your films through VA-API.
 
 1080p H.264 at full frame rate while the CPU sits back and sips coffee.
+
+<p align="center"><img src="doc/images/gemx-gl.png" alt="GL in a GEM window: a spinning cube drawn by the GPU on a Mac mini" width="100%"></p>
 
 ### 🧠 No single processor. Any processor!
 
@@ -69,7 +73,7 @@ GEM68 is a Falcon030 inside GemX.
 
 Its C: drive is the folder ~/Atari, on the Desktop as "Atari C:"
 
-Copy Atari programs and folders there, run one from the Desktop or any shell and it just starts its windows sitting among everyone else's. AES and VDI calls native GemX and only the cpu is emulated. So, legacy programs act as native GemX programs. Not Bad!
+Copy Atari programs and folders there, run one from the Desktop or any shell and it just starts its windows sitting among everyone else's. AES and VDI call natively GemX and only the cpu is emulated. So, legacy programs act as native GemX programs. Not Bad!
 
 That floppy you've carried across five house moves? Keep it. It finally has somewhere to live.
 
