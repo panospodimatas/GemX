@@ -13,7 +13,11 @@
 #   wait:MS; key:SSAA[,MODS] (a PC scan code and its character; MODS 4 Control, 8 Alt, 1|2 Shift); type:TEXT;
 #   clickw:X,Y, rclickw, downw, movew, upw (the pointer at the top window's work area's X,Y: the last
 #   "AESXCL: form ... work X,Y ..." line of a form still open); shot:/wshot: (a screenshot); close (the top
-#   window's closer, at its frame's top left).
+#   window's closer, at its frame's top left); grow:DW,DH (its sizer, at the frame's bottom right, dragged);
+#   menu:N (the title, then the item, by AXTRACE's "menu item N ... at ..., title ... at ..." line);
+#   pick:N (the popup's item, once its "popup item N ... at" line comes); dlg:N (the alert's button with
+#   Windows's id N's word -- 1 OK, 2 Cancel, 6 Yes, 7 No -- by GEMTRACE=1's "AES: alert button" line);
+#   file:NAME (after the next step opens the file selector: Escape, the name, Return).
 # Then every expected line must be in the program's output (a line itself, or ~TEXT: a line holding TEXT), none
 # of the absent ones, and the program must have ended ("GEM: ended").  Also: AESXCL's trace -- a form's line
 # and its controls' lines, a menu bar's -- and a screenshot of each case in out\ax0.
@@ -146,12 +150,94 @@ def btn(m, down, button='left'):
     time.sleep(0.15)
 
 
+MENU = re.compile(r'^AESXCL: menu item (\d+) "(?:[^"\\]|\\.)*" at (-?\d+),(-?\d+) (\d+)x(\d+), '
+                  r'title "(?:[^"\\]|\\.)*" at (-?\d+),(-?\d+) (\d+)x(\d+)$', re.M)
+POPUP = r'^AESXCL: popup item %s "(?:[^"\\]|\\.)*" at (-?\d+),(-?\d+) (\d+)x(\d+)$'
+ALERT = r'^AES: alert button \d+ "%s" at (-?\d+),(-?\d+) (\d+)x(\d+)$'
+DLG = {'1': 'OK', '2': 'Cancel', '6': 'Yes', '7': 'No'}       # Windows's button ids, as test.ps1's dlg:N
+
+
+def click_box(m, x, y, w, h, button='left'):
+    m.pointer(x + w // 2, y + h // 2)
+    time.sleep(0.3)
+    btn(m, True, button)
+    time.sleep(0.15)
+    btn(m, False, button)
+
+
+def pending_pattern(p):
+    return POPUP % p['arg'] if p['op'] == 'pick' else ALERT % re.escape(DLG.get(p['arg'], '?'))
+
+
+def arm(log, op, arg):
+    """pick:N, dlg:N and file:NAME wait for what they answer: a popup's, an alert's lines new since now, or the
+    step after (the one that opens the file selector)"""
+    p = {'op': op, 'arg': arg, 'after': 0}
+    if op != 'file':
+        p['seen'] = len(re.findall(pending_pattern(p), log_text(log), re.M | re.I))
+    return p
+
+
+def resolve(m, log, pending, secs):
+    """answer the pending steps whose box is up (secs: how long to look for each)"""
+    for p in list(pending):
+        if p['op'] == 'file':
+            if p['after'] < 1:
+                continue
+            time.sleep(2 * base0.SLOW)                       # the selector open, in its name field (FS_SEL)
+            m.keys('esc')
+            time.sleep(0.2)
+            type_text(m, p['arg'])
+            time.sleep(0.2)
+            m.keys('ret')
+            pending.remove(p)
+            continue
+        pat = pending_pattern(p)
+        for _ in range(max(1, int(secs * 2))):
+            hits = re.findall(pat, log_text(log), re.M | re.I)
+            if len(hits) > p['seen']:
+                click_box(m, *(int(v) for v in hits[-1]))
+                pending.remove(p)
+                break
+            if secs:
+                time.sleep(0.5)
+
+
 def play(m, case, log, unknown):
     """the case's script, step by step, as AESW_INJECT plays it on Windows"""
     n = 0
+    pending = []
     for step in [s for s in case['script'].split(';') if s]:
         op, _, arg = step.partition(':')
-        if op == 'wait':
+        if op in ('pick', 'dlg', 'file'):
+            pending.append(arm(log, op, arg))
+            resolve(m, log, pending, 0)
+            continue
+        if op == 'menu':
+            hits = [h for h in MENU.findall(log_text(log)) if h[0] == arg]
+            if not hits:
+                unknown.append(step + ' (no menu item line)')
+                continue
+            v = [int(x) for x in hits[-1][1:]]
+            click_box(m, *v[4:8])                           # the title: its menu drops
+            time.sleep(0.6)
+            click_box(m, *v[0:4])                           # the item
+        elif op == 'grow':
+            t = top_form(log_text(log))
+            if not t:
+                unknown.append(step + ' (no form open)')
+                continue
+            fx, fy, fw, fh = t[0]
+            dw, dh = (int(v) for v in arg.split(','))
+            x, y = fx + fw - 4, fy + fh - 4                  # the sizer, at the frame's bottom right
+            m.pointer(x, y)
+            time.sleep(0.3)
+            btn(m, True)
+            for k in range(1, 6):
+                m.pointer(x + dw * k // 5, y + dh * k // 5)
+                time.sleep(0.1)
+            btn(m, False)
+        elif op == 'wait':
             time.sleep(int(arg) / 1000.0 * 1.5 * base0.SLOW)
         elif op == 'key':
             if not press(m, arg):
@@ -191,6 +277,13 @@ def play(m, case, log, unknown):
         else:
             unknown.append(step)
         time.sleep(0.15)
+        for p in pending:
+            p['after'] += 1
+        if pending:
+            resolve(m, log, pending, 3)
+    if pending:
+        resolve(m, log, pending, 10)
+    unknown.extend('%s:%s (nothing to answer)' % (p['op'], p['arg']) for p in pending)
 
 
 def run_case(m, case):
@@ -198,7 +291,8 @@ def run_case(m, case):
     log = '/tmp/ax0-%s.out' % name
     # (GEM.PRG /X takes a program's arguments as +ARG: gem/server/gem.c)
     args = ' '.join("'+%s'" % a.replace("'", "'\\''") for a in case['arg'])
-    base0.ssh('rm -f %s; (cd %s && AXTRACE=1 %s /X ./%s %s) </dev/null >%s 2>&1 &' % (log, T, GEM, case['exe'], args, log),
+    env = 'AXTRACE=1' + (' GEMTRACE=1' if 'dlg:' in case['script'] else '')    # (the alert's buttons: dlg:N)
+    base0.ssh('rm -f %s; (cd %s && %s %s /X ./%s %s) </dev/null >%s 2>&1 &' % (log, T, env, GEM, case['exe'], args, log),
               timeout=30)
     if case['script']:
         wait_log(log, r'^AESXCL: form \S+ ".*" at ', 40)
@@ -249,6 +343,29 @@ def testdata():
     return os.path.join(d, 'spike', 'testdata', 'rsc')
 
 
+def names_files():
+    """cfdemo.rsc's binary names files as test.ps1 makes them (ORCS's readers' layouts): .HRD, .DEF, .DFN"""
+    names = [(0, -1, 2, 'MENUTREE'), (1, -1, 3, 'ABOUT'), (2, -1, 3, 'OBJDIAL'), (2, 4, 0, 'RADIO1'),
+             (2, 5, 0, 'RADIO2'), (2, 7, 0, 'CHECKBUT'), (2, 8, 0, 'EXITBUT'), (2, 14, 0, 'EDIT1')]
+    out = {}
+    b = bytearray((0, 1, 0, 1, 0, 1, 0, 0))
+    for tree, ob, kind, name in names:
+        k = 5 if ob >= 0 else 1 if kind == 2 else 0
+        b += bytes((k, 0, 0, tree, 0, max(ob, 0))) + name.encode('ascii') + b'\0'
+    out['hrd'] = bytes(b + bytes((6, 0, 0, 0, 0, 0, 0)))
+    for fmt in ('def', 'dfn'):
+        b = bytearray()
+        for tree, ob, kind, name in names:
+            t = ob < 0
+            if fmt == 'def':
+                r = (0, len(names), 0, 0, 0 if t else tree, tree if t else ob, 0 if t else 1, kind if t else 0)
+            else:
+                r = (len(names), 0, tree if t else ob, 0 if t else tree, kind if t else 0, 0 if t else 1)
+            b += bytes(r) + name.encode('ascii')[:8].ljust(8, b'\0')
+        out[fmt] = bytes(b)
+    return out
+
+
 def main(argv):
     only = None
     if '-only' in argv:
@@ -287,7 +404,13 @@ def main(argv):
         base0.ssh('mkdir -p %s/rsc' % T, timeout=30)
         for f in os.listdir(rsc):
             ok = pim0.put(open(os.path.join(rsc, f), 'rb').read(), '%s/rsc/%s' % (T, f)) and ok
-        check('the demos, lang/, Unit1.dfm and the resources in ~/axdemos', ok)
+        cfdemo = open(os.path.join(rsc, 'cfdemo.rsc'), 'rb').read()
+        for fmt, data in names_files().items():
+            base0.ssh('mkdir -p %s/rscnames/%s' % (T, fmt), timeout=30)
+            ok = pim0.put(cfdemo, '%s/rscnames/%s/names.rsc' % (T, fmt)) and ok
+            ok = pim0.put(data, '%s/rscnames/%s/names.%s' % (T, fmt, fmt)) and ok
+        ok = pim0.put(b'[ax0]\nfile=win.ini\n', '%s/win.ini' % T) and ok     # (dates-dialogs's file:win.ini)
+        check('the demos, lang/, Unit1.dfm, the resources, the names files and win.ini in ~/axdemos', ok)
         r, out = base0.ssh('cd %s && ld=$(ls /System/lib/ld-musl-*.so.1) && for p in *.PRG; do '
                            'echo "$p $($ld --list ./$p 2>&1 | grep -c "not found")"; done' % T, timeout=60)
         check('every demo finds its libraries', r == 0 and not re.search(r' [1-9]', out), out)
