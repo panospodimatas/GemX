@@ -22,7 +22,7 @@ import pkg  # noqa: E402
 
 OUT = os.path.join(gemx.OUT, 'axapps')
 OBJ = os.path.join(gemx.OBJ, 'axapps')
-APPS = ['screenshot', 'activity', 'archives', 'preview', 'calendar', 'contacts', 'reminders', 'notes', 'netsurf']                    # the ones on AESXCL so far (the rest still tools/nappgui.py's)
+APPS = ['screenshot', 'activity', 'archives', 'preview', 'calendar', 'contacts', 'reminders', 'notes', 'netsurf', 'notepad']                    # the ones on AESXCL so far (the rest still tools/nappgui.py's)
 NATURAL = {'netsurf': 'NetSurf'}            # (a name's own capitals)
 TYPES = {'notepad': '*.txt,*.md,*.c,*.h,*.cc,*.cpp,*.py,*.sh,*.inf,*.ini,*.conf,*.log,*.json,*.xml,*.css,*.js',
          'calendar': '*.ics', 'contacts': '*.vcf,*.vcard', 'netsurf': '*.html,*.htm,*.xhtml',
@@ -71,6 +71,9 @@ def pkg_config(*names):
 
 def build(name):
     """apps/NAME as OUT/Name.gbx"""
+    if name == 'notepad':                   # (C++ and Scintilla's sources: tools/axnotepad.py)
+        import axnotepad
+        return axnotepad.build()
     env = pkg.tool_env()
     d = os.path.join(REPO, 'apps', name)
     if not os.path.isdir(d):

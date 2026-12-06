@@ -356,6 +356,8 @@ def add_gemx_nappgui(st):
     else:
         names = [n for n in nappgui.X6_APPS if n in nappgui.APPS]
     names = nappgui.APPS if names is None else names    # (the ones not yet on AESXCL: tools/axapps.py's the rest)
+    if not names:                           # (all on AESXCL by now)
+        return
     apps = nappgui.apps(names)
     bundles = {nappgui.NATURAL.get(n, n.capitalize()) + '.gbx' for n in names}
     for root, dirs, files in os.walk(apps):

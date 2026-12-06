@@ -1,16 +1,15 @@
 // PlatGemX.cxx - Scintilla's platform on GemX: drawing, fonts, windows
 //
 // Scintilla's Platform.h made of what a GemX program has: a Surface is
-// a cairo context -- the one NAppGUI's view hands its OnDraw (NAPPGUI.SLB
-// draws its views with cairo on the bare-metal edition; on the NetBSD edition NAppGUI's
-// GTK backend, dctx_native) -- or an image of its own for a pixmap -- and
+// a cairo context -- the one over the editor's picture, which its AESXCL
+// paint box shows (ScintillaOT.cxx, X22) -- or an image of its own for a pixmap -- and
 // a Font is cairo's scaled font of one of the system's faces, found by
 // fontconfig (D19: one text stack, as Pango finds them; the bare-metal edition
 // read C:\SYSTEM\FONTS): Fira Code, the monospace one, unless Noto Sans
 // is asked for by name.
 // Text is measured and drawn glyph by glyph, each character's advance
 // kept, so that what Scintilla measures is where it draws.  A Window is
-// a NAppGUI View; the list box (autocompletion) and the pop-up menu are
+// the editor (ScintillaOT.cxx's SciView); the list box (autocompletion) and the pop-up menu are
 // there, empty: NOTEPAD.PRG uses neither.
 //
 // The cairo drawing (lines, polygons, rounded and alpha rectangles, the
@@ -142,7 +141,7 @@ public:
 		}
 		if (!face)
 			return;
-		// the size in points, at 96 pixels an inch (NAppGUI's 13 pixels for 10 points)
+		// the size in points, at 96 pixels an inch (13 pixels for 10 points)
 		const double px = fp.size * 96.0 / 72.0;
 		cairo_matrix_t fm, ctm;
 		cairo_matrix_init_scale(&fm, px, px);
@@ -231,7 +230,7 @@ class SurfaceOT : public Surface {
 	cairo_surface_t *surf = nullptr;            // a pixmap's own image, or the one-pixel measuring one
 	bool owned = false;
 	SurfaceMode mode;
-	View *wid = nullptr;
+	void *wid = nullptr;
 
 	void PenColourAlpha(ColourRGBA fore) noexcept {
 		if (context)
@@ -246,7 +245,7 @@ class SurfaceOT : public Surface {
 
 public:
 	SurfaceOT() noexcept = default;
-	SurfaceOT(int width, int height, SurfaceMode mode_, View *wid_) : mode(mode_), wid(wid_) {
+	SurfaceOT(int width, int height, SurfaceMode mode_, void *wid_) : mode(mode_), wid(wid_) {
 		surf = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, width > 0 ? width : 1, height > 0 ? height : 1);
 		context = cairo_create(surf);
 		owned = true;
@@ -258,14 +257,14 @@ public:
 
 	void Init(WindowID wid_) override {
 		Release();
-		wid = static_cast<View *>(wid_);
+		wid = wid_;
 		surf = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, 1, 1);
 		context = cairo_create(surf);
 		owned = true;
 	}
 	void Init(SurfaceID sid, WindowID wid_) override {
 		Release();
-		wid = static_cast<View *>(wid_);
+		wid = wid_;
 		context = cairo_reference(static_cast<cairo_t *>(sid));
 		owned = false;
 		cairo_set_line_width(context, 1);
@@ -692,11 +691,11 @@ std::unique_ptr<Surface> Surface::Allocate(Technology) {
 	return std::make_unique<SurfaceOT>();
 }
 
-// ---- Window: a NAppGUI View ---------------------------------------------------------
+// ---- Window: the editor's ---------------------------------------------------------
 
 namespace {
-View *AsView(WindowID wid) noexcept {
-	return static_cast<View *>(wid);
+void *AsView(WindowID wid) noexcept {
+	return wid;
 }
 }
 
@@ -717,7 +716,7 @@ void Window::SetPositionRelative(PRectangle, const Window *) {}
 PRectangle Window::GetClientPosition() const {
 	if (!wid)
 		return PRectangle(0, 0, 0, 0);
-	real32_t w = 0, h = 0;
+	double w = 0, h = 0;
 	otplat_client_size(AsView(wid), &w, &h);
 	return PRectangle(0, 0, w, h);
 }
@@ -730,9 +729,9 @@ void Window::InvalidateAll() {
 		otplat_invalidate(AsView(wid));
 }
 
-void Window::InvalidateRectangle(PRectangle) {
+void Window::InvalidateRectangle(PRectangle rc) {
 	if (wid)
-		otplat_invalidate(AsView(wid));
+		otplat_invalidate_rect(AsView(wid), rc.left, rc.top, rc.right, rc.bottom);
 }
 
 void Window::SetCursor(Cursor curs) {
@@ -861,7 +860,7 @@ int Platform::DefaultFontSize() {
 }
 
 unsigned int Platform::DoubleClickTime() {
-	return 450;                                 // NAppGUI's (osgui_gemx.c, i_DCLICK_MS)
+	return 450;                                 // (GEM's double click)
 }
 
 void Platform::DebugDisplay(const char *s) noexcept {

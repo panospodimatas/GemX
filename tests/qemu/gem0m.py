@@ -6,15 +6,15 @@
 #   py -I tests\qemu\gem0m.py [DISK]
 #
 # A copy of the base0 disk boots with a display, QEMU's virtio keyboard, mouse and tablet; as the
-# first person over SSH, GEM.PRG /X starts the Desktop (GEM's), Notepad (NAppGUI's, over the AES since
-# 2026-11-17) and Geany (GTK's), GTK_GEMX_MENU_TRACE and NAPPGUI_TRACE set.
+# first person over SSH, GEM.PRG /X starts the Desktop (GEM's), Notepad (AESXCL's since X22: base0.app_prg, with
+# AXAPPS the build since the disk) and Geany (GTK's), GTK_GEMX_MENU_TRACE, NAPPGUI_TRACE and AXTRACE set.
 #   - At the start: GEM.PRG's LANG the settings' (none written: INIT's); TOS4 with TOS-X4 (Geany's); Notepad's
 #     menu bar GEM's.
 #   - The settings, as the Desktop writes them (tests/gem/settheme.c, setlang.c): Platinum with the text
 #     font Noto Sans 12 -- GEM's theme Platinum, Notepad drawn in it again at once (AP_THEME: the AES's look,
-#     NappAES's controls), GTK's Mac-OS-9 and its font Noto Sans 12 in Geany at once; then Greek, el_GR -- the
+#     AESXCL's controls), GTK's Mac-OS-9 and its font Noto Sans 12 in Geany at once; then Greek, el_GR -- the
 #     Desktop's words its catalogue's and the AES's (AP_LANG, gem/lang's .po), Notepad's menus relabelled at
-#     once (NAppGUI's pack from its po/el.po), Geany told and its words GTK's and its own catalogue's at its
+#     once (AESXCL's OnLanguageChange, its pack's po/el.po), Geany told and its words GTK's and its own catalogue's at its
 #     next start: Geany started again by GEM.PRG (tests/gem/launch.c) comes up in Greek.
 #   - One text stack: a Greek line with an Arabic word in a GEM window (libvdi: FreeType, FriBidi) and a
 #     GTK window (Pango: HarfBuzz, FriBidi), the same faces by fontconfig -- the screenshot shows both.
@@ -32,7 +32,6 @@ import base0, gem0a, gem0i, gemx  # noqa: E402
 OUT = os.path.join(os.path.dirname(base0.OUT), 'gem0m')
 GEM = '/System/GEM/libexec/GEM.PRG'
 DESKTOP = '/System/GEM/libexec/Desktop.gbx/Desktop.prg'
-NOTEPAD = '/Applications/Notepad.gbx/Notepad.prg'
 GEANY = '/System/bin/geany'
 T = '~/gemt/'
 LOG = '/tmp/gem0m.out'
@@ -94,13 +93,16 @@ def main(argv):
         check('the test programs copied to ~/gemt', all(gem0a.put(p, 'gemt/' + n) for n, p in progs.items()))
         base0.ssh('rm -f ~/.config/gemx/THEME.INF ~/.config/gemx/LANG.INF; printf "One look, one language\\n" > '
                   '/tmp/gem0m.txt; printf "GemX\\n" > /tmp/np.txt', timeout=30)
-        base0.ssh('cd /tmp; (GTK_GEMX_MENU_TRACE=1 NAPPGUI_TRACE=1 %s /X %s +/T %s +/tmp/np.txt %s +/tmp/gem0m.txt '
-                  '> %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, DESKTOP, NOTEPAD, GEANY, LOG), timeout=30)
+        notepad = base0.app_prg('Notepad')  # (AXAPPS: Notepad on AESXCL, the build since the disk)
+        base0.ssh('cd /tmp; (GTK_GEMX_MENU_TRACE=1 NAPPGUI_TRACE=1 AXTRACE=1 %s /X %s +/T %s +/tmp/np.txt %s '
+                  '+/tmp/gem0m.txt > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, DESKTOP, notepad, GEANY, LOG),
+                  timeout=30)
         log(r'^GTKGEM: theme TOS-X4$', 120)
-        text = log(r'^NAPPGUI: menu bar ', 30)
+        text = log(r'^AESXCL: menu bar "Notepad" ', 30)
         check("GEM.PRG: LANG from the settings (none written: INIT's)", found(r'^GEM: LANG ', text), text[-600:])
         check('Geany: TOS-X4', found(r'^GTKGEM: theme TOS-X4$', text), text[-600:])
-        check("Notepad: over the AES, its menu bar GEM's", found(r'^NAPPGUI: menu bar .*"File"', text), text[-600:])
+        check("Notepad: over the AES, its menu bar GEM's", found(r'^AESXCL: menu bar "Notepad" .*"File"', text),
+              text[-600:])
         time.sleep(8)
         shot('start')
 
@@ -108,10 +110,10 @@ def main(argv):
         r, out = base0.ssh('%ssettheme platinum "Noto Sans 12"' % T, timeout=30)
         check('settheme platinum, Noto Sans 12: written, GEM.PRG told', 'SETTHEME: platinum' in out, out)
         log(r'^GTKGEM: font Noto Sans 12$', 40)
-        text = log(r'^NAPPGUI: theme ', 20)
+        text = log(r'^AESXCL: theme ', 20)
         check('GEM: Platinum', found(r'^GEM: theme platinum', text), text[-600:])
         check("Notepad: drawn again in Platinum at once (the AES's look, AP_THEME)",
-              re.search(r'^NAPPGUI: theme platinum', text, re.M | re.I), text[-600:])
+              re.search(r'^AESXCL: theme platinum', text, re.M | re.I), text[-600:])
         check('Geany: Mac-OS-9 at once', found(r'^GTKGEM: theme Mac-OS-9$', text), text[-600:])
         check('Geany: its text font Noto Sans 12 at once', found(r'^GTKGEM: font Noto Sans 12$', text), text[-600:])
         time.sleep(6)
@@ -126,13 +128,14 @@ def main(argv):
         el = [(re.search(r'^msgid "%s"\nmsgstr "(.*)"$' % w, po, re.M).group(1) or w) for w in ('File', 'Cancel')]
         check("the Desktop: its words and the AES's in Greek at once (desktop.mo, aes.mo: \"%s\", \"%s\")" % tuple(el),
               found(r'^DESKTOP: language el_GR.UTF-8: "%s", "%s"$' % tuple(re.escape(w) for w in el), text), text[-600:])
-        check("Notepad: told (AP_LANG, NAppGUI's backend)", found(r'^NAPPGUI: language "el"$', text), text[-600:])
+        text = log(r'^AESXCL: language "el', 20)  # (after Notepad's menu bar is built again and traced)
+        check("Notepad: told (AP_LANG, AESXCL's)", found(r'^AESXCL: language "el', text), text[-600:])
         check('Geany: told (no one asked: next start)', found(r'^GTKGEM: language el_GR.UTF-8, 0 told$', text),
               text[-600:])
         time.sleep(3)
-        text = log(r'^NAPPGUI: menu bar .*"Αρχείο"', 20)
-        check("Notepad: its menus relabelled at once (po/el.po's pack)", found(r'^NAPPGUI: menu bar .*"Αρχείο"', text),
-              text[-600:])
+        text = log(r'^AESXCL: menu bar "Notepad" .*"Αρχείο"', 20)
+        check("Notepad: its menus relabelled at once (po/el.po's pack)",
+              found(r'^AESXCL: menu bar "Notepad" .*"Αρχείο"', text), text[-600:])
         time.sleep(5)
         shot('greek')
 

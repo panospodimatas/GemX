@@ -1,28 +1,23 @@
 /*
- * otplat.h - Scintilla on NAppGUI: what NOTEPAD.PRG's C and Scintilla's
- * C++ say to each other
+ * otplat.h - Scintilla on AESXCL: what NOTEPAD.PRG's C and Scintilla's C++ say to each other
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
  *
- * A SciView is Scintilla's editor (ScintillaOT.cxx, its platform
- * PlatGemX.cxx) in a NAppGUI View of its own, which it draws and whose
- * mouse, keys, wheel and scroll bars it takes.  The program speaks to it
- * with Scintilla's messages (Scintilla.h's SCI_*) and hears it through
- * one function, Scintilla's notifications (SCN_*).
+ * A SciView is Scintilla's editor (ScintillaOT.cxx, its platform PlatGemX.cxx) in an AESXCL paint box
+ * (AX_PAINTBOX) of its own with two scroll bars (AX_SCROLLBAR) beside it: Scintilla draws with cairo into a
+ * picture of the paint box's size, which the paint box's OnPaint puts on its canvas.  The program gives it the
+ * keys (its form's KeyPreview: sciview_key, sciview_char) and the time (a TTimer: sciview_tick); the mouse is
+ * the paint box's own.  The program speaks to it with Scintilla's messages (Scintilla.h's SCI_*) and hears it
+ * through one function, Scintilla's notifications (SCN_*).
  */
 #ifndef OTPLAT_H
 #define OTPLAT_H
 
 #include <stdint.h>
 #include <stddef.h>
+#include "aesxcl.h"
 #include "Scintilla.h"
-
-/* NAppGUI's (<nappgui.h>), named here alone: Scintilla's C++ has a Window,
- * a Font and a Menu of its own */
-typedef float real32_t;
-typedef struct _view_t View;
-typedef struct _window_t Window;
 
 #ifdef __cplusplus
 extern "C" {
@@ -31,34 +26,45 @@ extern "C" {
 typedef struct _sciview_t SciView;
 typedef void (*FPtr_scinotify)(void *data, SciView *sci, const SCNotification *scn);
 
-/* an editor in a View of its own (sciview_view), to be put in a layout; it
- * ends with its View (the window's, destroyed with it) */
-SciView *sciview_create(void);
+/* an editor in parent (a form, a panel, a tab control's pane): its paint box alClient, its scroll bars at the
+ * right and the bottom, named name ("Editor"), name "VBar", name "HBar" */
+SciView *sciview_create(AxControl *parent, const char *name);
 
-View *sciview_view(SciView *sci);
+/* the editor's end (before ax_done) */
+void sciview_destroy(SciView *sci);
 
-/* a Scintilla message: SCI_*, Scintilla's own meaning */
+/* its paint box */
+AxControl *sciview_control(SciView *sci);
+
+/* a Scintilla message: SCI_*, Scintilla's own meaning; what it changes is drawn at the next tick */
 intptr_t sciview_send(SciView *sci, unsigned int msg, uintptr_t wparam, intptr_t lparam);
 
 /* its notifications, func(data, sci, scn) */
 void sciview_OnNotify(SciView *sci, void *data, FPtr_scinotify func);
 
-/* the time passed: the caret's blink, the scroll while dragging past an edge,
- * the idle styling -- called often (osmain_sync's update) */
+/* the time passed: the caret's blink, the idle styling, what the program's messages changed drawn -- called often
+ * (a TTimer's OnTimer) */
 void sciview_tick(SciView *sci);
 
-/* the keyboard's focus to the editor */
-void sciview_focus(SciView *sci, Window *window);
+/* the editor has the keyboard (its caret shown and blinking), or not */
+void sciview_focus(SciView *sci, int on);
 
-/* the platform's own: the part of the view the editor draws in (its scroll
- * bars off), for Scintilla's Window (PlatGemX.cxx) */
-void otplat_client_size(View *view, real32_t *width, real32_t *height);
+/* a key (GEM's: scan << 8 | ASCII, AESXCL's OnKeyDown) with the shift state (AX_SS*): 1 when it is the editor's
+ * (the arrows, Home, End, Page Up and Down, Delete, Backspace, Return, Tab, Escape, Insert; with Shift, Ctrl, Alt)
+ * and done; 0 for any other (a character, a menu's shortcut) */
+int sciview_key(SciView *sci, uint16_t key, unsigned shift);
 
-/* the platform's own: the view to be drawn again once the editor's work is done */
-void otplat_invalidate(View *view);
+/* a character typed (Unicode, AESXCL's OnKeyPress): put in the text; 1 done */
+int sciview_char(SciView *sci, uint32_t ch);
 
-/* the clipboard, GEM's scrap (SCRAP.TXT, otclip.c): put text there; the
- * text there, malloc'd, its length in *len, or NULL */
+/* the platform's own (PlatGemX.cxx's Window): the size of the part the editor draws in, and what is to be drawn
+ * again once the editor's work is done (all of it, or a rectangle) */
+void otplat_client_size(void *wid, double *width, double *height);
+void otplat_invalidate(void *wid);
+void otplat_invalidate_rect(void *wid, double left, double top, double right, double bottom);
+
+/* the clipboard, AESXCL's (GEM's scrap, otclip.c): put text there; the text there, malloc'd, its length in
+ * *len, or NULL */
 void otplat_clip_put(const char *text, size_t len);
 char *otplat_clip_get(size_t *len);
 

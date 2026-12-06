@@ -1,20 +1,22 @@
-// ScintillaOT.cxx - Scintilla's editor in a NAppGUI View, on GemX
+// ScintillaOT.cxx - Scintilla's editor in an AESXCL paint box, on GemX
 //
 // This file is distributed under the GPL, version 2 or at your
 // option any later version.  See doc/license.txt for details.
 //
 // ScintillaBase, Scintilla's editor, with what it leaves to its platform
-// (as ScintillaGTK and ScintillaQt do theirs): a View with scroll bars
-// (view_custom) that it paints in OnDraw, through the cairo context
-// NAppGUI's view draws with (PlatGemX.cxx's Surface); the left button
-// pressed, dragged and let go; the wheel; the keys -- a character
-// (EvKey's ch, the bare-metal edition's, the keyboard's charset's byte made Unicode)
-// typed as UTF-8, any other key Scintilla's (its key map: arrows, Home,
-// Ctrl+arrows, Backspace, ...); the scroll bars: Scintilla's top line and
-// x offset the view's scroll, a line the vertical bar's step.  The
-// clipboard is GEM's scrap (otclip.c), the timers sciview_tick's, called
-// by the program's update (osmain_sync).  No call tips, no context menu,
-// no autocompletion list: NOTEPAD.PRG uses none.
+// (as ScintillaGTK and ScintillaQt do theirs), on AESXCL's components (X22):
+// a TPaintBox it draws -- Scintilla paints with cairo (PlatGemX.cxx's
+// Surface) into a picture of the paint box's size, the part it said was to
+// be drawn again, and the paint box's OnPaint puts that picture on its
+// canvas (ax_cv_pixels); the left button pressed, dragged and let go (the
+// paint box's OnMouseDown, OnMouseMove, OnMouseUp); the keys the program's
+// form gives it (its KeyPreview: sciview_key, a key of Scintilla's key map --
+// arrows, Home, Ctrl+arrows, Backspace ...; sciview_char, a character typed
+// as UTF-8); two TScrollBars beside it, Scintilla's top line and x offset;
+// the clipboard AESXCL's (otclip.c); the timers sciview_tick's, called by
+// the program's TTimer.  What Scintilla asks of the screen while it works is
+// noted and done once its work is over (Flush).  No call tips, no context
+// menu, no autocompletion list: NOTEPAD.PRG uses none.
 
 #include <cassert>
 #include <cstddef>
@@ -37,8 +39,6 @@
 #include <chrono>
 
 #include <cairo.h>
-#include <nappgui.h>
-#include <draw2d/dctxh.h>
 
 #include "ScintillaTypes.h"
 #include "ScintillaMessages.h"
@@ -82,8 +82,6 @@
 
 #include "otplat.h"
 
-// Scintilla's names first (its Window, Font, Menu, ListBox, not NAppGUI's,
-// which are ::Window ...)
 namespace Scintilla::Internal {
 
 namespace {
@@ -94,66 +92,74 @@ unsigned int Now() noexcept {
 	return static_cast<unsigned int>(ts.tv_sec * 1000U + ts.tv_nsec / 1000000U);
 }
 
-KeyMod KeyModOf(uint32_t m) noexcept {
-	return ModifierFlags((m & ekMKEY_SHIFT) != 0, (m & ekMKEY_CONTROL) != 0, (m & ekMKEY_ALT) != 0);
+KeyMod KeyModOf(unsigned shift, bool ctrl = false) noexcept {
+	return ModifierFlags((shift & AX_SSSHIFT) != 0, ctrl || (shift & AX_SSCTRL) != 0, (shift & AX_SSALT) != 0);
 }
 
-// NAppGUI's keys, Scintilla's: the keys its key map knows, the letters and
-// digits as their capitals (Ctrl+letter)
-int KeyOf(vkey_t key) noexcept {
-	static const struct { vkey_t v; int k; } table[] = {
-		{ekKEY_DOWN, static_cast<int>(Keys::Down)}, {ekKEY_UP, static_cast<int>(Keys::Up)},
-		{ekKEY_LEFT, static_cast<int>(Keys::Left)}, {ekKEY_RIGHT, static_cast<int>(Keys::Right)},
-		{ekKEY_HOME, static_cast<int>(Keys::Home)}, {ekKEY_END, static_cast<int>(Keys::End)},
-		{ekKEY_PAGEUP, static_cast<int>(Keys::Prior)}, {ekKEY_PAGEDOWN, static_cast<int>(Keys::Next)},
-		{ekKEY_SUPR, static_cast<int>(Keys::Delete)}, {ekKEY_INSERT, static_cast<int>(Keys::Insert)},
-		{ekKEY_ESCAPE, static_cast<int>(Keys::Escape)}, {ekKEY_BACK, static_cast<int>(Keys::Back)},
-		{ekKEY_TAB, static_cast<int>(Keys::Tab)}, {ekKEY_RETURN, static_cast<int>(Keys::Return)},
-		{ekKEY_NUMRET, static_cast<int>(Keys::Return)}, {ekKEY_NUMADD, static_cast<int>(Keys::Add)},
-		{ekKEY_NUMMINUS, static_cast<int>(Keys::Subtract)}, {ekKEY_NUMDIV, static_cast<int>(Keys::Divide)},
-		{ekKEY_A, 'A'}, {ekKEY_B, 'B'}, {ekKEY_C, 'C'}, {ekKEY_D, 'D'}, {ekKEY_E, 'E'}, {ekKEY_F, 'F'},
-		{ekKEY_G, 'G'}, {ekKEY_H, 'H'}, {ekKEY_I, 'I'}, {ekKEY_J, 'J'}, {ekKEY_K, 'K'}, {ekKEY_L, 'L'},
-		{ekKEY_M, 'M'}, {ekKEY_N, 'N'}, {ekKEY_O, 'O'}, {ekKEY_P, 'P'}, {ekKEY_Q, 'Q'}, {ekKEY_R, 'R'},
-		{ekKEY_S, 'S'}, {ekKEY_T, 'T'}, {ekKEY_U, 'U'}, {ekKEY_V, 'V'}, {ekKEY_W, 'W'}, {ekKEY_X, 'X'},
-		{ekKEY_Y, 'Y'}, {ekKEY_Z, 'Z'}, {ekKEY_0, '0'}, {ekKEY_1, '1'}, {ekKEY_2, '2'}, {ekKEY_3, '3'},
-		{ekKEY_4, '4'}, {ekKEY_5, '5'}, {ekKEY_6, '6'}, {ekKEY_7, '7'}, {ekKEY_8, '8'}, {ekKEY_9, '9'},
-		{ekKEY_LCURLY, '['}, {ekKEY_RCURLY, ']'}, {ekKEY_MINUS, '-'}, {ekKEY_PLUS, '='},
-	};
-	for (const auto &e : table)
-		if (e.v == key)
-			return e.k;
-	return 0;
+// GEM's keys (the PC's scan codes, as GemX's AES gives them), Scintilla's: 0 none; *ctrl the ST's own codes of
+// keys with Control (gem/server/keyb.c, as TOS has them: Ctrl+Left 73h, Ctrl+Right 74h, Ctrl+End 75h, Ctrl+PgDn
+// 76h, Ctrl+Home 77h, Ctrl+PgUp 84h, Ctrl+Up 8Dh, Ctrl+Down 91h)
+int KeyOf(unsigned scan, unsigned shift, bool *ctrl) noexcept {
+	*ctrl = false;
+	switch (scan) {
+	case 0x48: return static_cast<int>(Keys::Up);
+	case 0x50: return static_cast<int>(Keys::Down);
+	case 0x4B: return static_cast<int>(Keys::Left);
+	case 0x4D: return static_cast<int>(Keys::Right);
+	case 0x47: return static_cast<int>(Keys::Home);
+	case 0x4F: case 0x61: return static_cast<int>(Keys::End);   // (61h: the ST's Undo, a PC's End on GemX)
+	case 0x49: return static_cast<int>(Keys::Prior);
+	case 0x51: return static_cast<int>(Keys::Next);
+	case 0x53: return static_cast<int>(Keys::Delete);
+	case 0x52: return static_cast<int>(Keys::Insert);
+	case 0x01: return static_cast<int>(Keys::Escape);
+	case 0x0E: return static_cast<int>(Keys::Back);
+	case 0x0F: return (shift & AX_SSCTRL) ? 0 : static_cast<int>(Keys::Tab);    // (Ctrl+Tab: the menu's)
+	case 0x1C: case 0x72: return static_cast<int>(Keys::Return);
+	case 0x73: *ctrl = true; return static_cast<int>(Keys::Left);
+	case 0x74: *ctrl = true; return static_cast<int>(Keys::Right);
+	case 0x75: *ctrl = true; return static_cast<int>(Keys::End);
+	case 0x76: *ctrl = true; return static_cast<int>(Keys::Next);
+	case 0x77: *ctrl = true; return static_cast<int>(Keys::Home);
+	case 0x84: *ctrl = true; return static_cast<int>(Keys::Prior);
+	case 0x8D: *ctrl = true; return static_cast<int>(Keys::Up);
+	case 0x91: *ctrl = true; return static_cast<int>(Keys::Down);
+	default: return 0;
+	}
 }
 
 }
 
 class ScintillaOT : public ScintillaBase {
 public:
-	View *view = nullptr;
 	SciView *owner = nullptr;
+	AxControl *pb = nullptr, *vbar = nullptr, *hbar = nullptr;
 	void *notifyData = nullptr;
 	FPtr_scinotify notifyFunc = nullptr;
 	bool capture = false;
-	bool scrolling = false;                 // the scroll bars being set by the editor itself
-	bool drawing = false;                   // in OnDraw
-	bool dueRedraw = false, dueBars = false; // what Flush has to do
-	real32_t barsW = -1, barsH = -1, barsLine = 0, barsChar = 0, shownY = -1, shownX = -1;
-	bool barsH_shown = true;
-	real32_t clientW = 0, clientH = 0;      // the content, as the last OnDraw saw it
+	int busy = 0;                           // in Scintilla's own work: nothing drawn now
+	bool dueBars = false;                   // the scroll bars to be set (Flush)
+	int barsMax = -1, barsPage = -1, barsWidth = -1;
+	bool hShown = true;
+	int clientW = 0, clientH = 0;           // the paint box's size, as Scintilla was last told it
+	cairo_surface_t *back = nullptr;        // Scintilla's picture, the paint box's size
+	int backW = 0, backH = 0;
+	bool dirty = false;                     // a part of it to be drawn again
+	PRectangle rcDirty;
 	unsigned int deadline[static_cast<int>(TickReason::platform) + 1] = {};
 	unsigned int period[static_cast<int>(TickReason::platform) + 1] = {};
 
-	explicit ScintillaOT(View *view_, SciView *owner_) : view(view_), owner(owner_) {
-		wMain = view;
+	explicit ScintillaOT(SciView *owner_) : owner(owner_) {
+		wMain = static_cast<WindowID>(owner_);
 	}
-	~ScintillaOT() override = default;
+	~ScintillaOT() override {
+		if (back)
+			cairo_surface_destroy(back);
+	}
 
 	// ---- what ScintillaBase leaves to its platform ----
 
 	void Initialise() override {}
-
-	// NAppGUI's view draws at once when told to (osgui/gemx: _oswindow_redraw_rect), its scroll bars too:
-	// what Scintilla asks of them while it works or paints is noted, and done once its work is over (Flush)
 	void SetVerticalScrollPos() override {
 		dueBars = true;
 	}
@@ -161,43 +167,12 @@ public:
 		dueBars = true;
 	}
 	bool ModifyScrollBars(Sci::Line nMax, Sci::Line nPage) override {
-		(void)nPage;
-		const real32_t lh = static_cast<real32_t>(vs.lineHeight);
-		const real32_t height = static_cast<real32_t>(nMax + 1) * lh;
-		const real32_t width = static_cast<real32_t>(Wrapping() ? 0 : std::max(scrollWidth, 0));
-		const real32_t charWidth = static_cast<real32_t>(std::max(1.0, vs.styles[StyleDefault].aveCharWidth));
-		const bool changed = width != barsW || height != barsH || lh != barsLine || charWidth != barsChar;
-		barsW = width, barsH = height, barsLine = lh, barsChar = charWidth;
+		const int m = static_cast<int>(nMax), p = static_cast<int>(nPage);
+		const int w = Wrapping() ? 0 : std::max(scrollWidth, 0);
+		const bool changed = m != barsMax || p != barsPage || w != barsWidth;
+		barsMax = m, barsPage = p, barsWidth = w;
 		dueBars = true;
 		return changed;
-	}
-	void Invalidate() {
-		dueRedraw = true;
-	}
-	// the scroll bars and the view brought to what the editor says, once it is done
-	void Flush() {
-		if (drawing)
-			return;
-		if (dueBars) {
-			dueBars = false;
-			const real32_t y = static_cast<real32_t>(topLine) * static_cast<real32_t>(vs.lineHeight);
-			const real32_t x = static_cast<real32_t>(xOffset);
-			scrolling = true;
-			if (barsW >= 0)
-				view_content_size(view, S2Df{barsW, barsH}, S2Df{barsChar, barsLine});
-			if (barsH_shown == Wrapping()) {
-				barsH_shown = !Wrapping();
-				view_scroll_visible(view, barsH_shown, true);
-			}
-			view_scroll_y(view, y);
-			view_scroll_x(view, x);
-			scrolling = false;
-			dueRedraw = true;
-		}
-		if (dueRedraw) {
-			dueRedraw = false;
-			view_update(view);
-		}
 	}
 	void Copy() override {
 		if (!sel.Empty()) {
@@ -213,7 +188,7 @@ public:
 			return;
 		std::string s(text, len);
 		std::free(text);
-		// the scrap's line ends the document's, its bytes UTF-8 (the scrap is UTF-8, D20)
+		// the clipboard's line ends the document's, its bytes UTF-8 (D20)
 		s = Document::TransformLineEnds(s, pdoc->eolMode);
 		UndoGroup ug(pdoc);
 		ClearSelection(multiPasteMode == MultiPaste::Each);
@@ -223,14 +198,13 @@ public:
 	void ClaimSelection() override {}
 	void NotifyChange() override {}
 	void NotifyParent(NotificationData scn) override {
-		scn.nmhdr.hwndFrom = view;
+		scn.nmhdr.hwndFrom = wMain.GetID();
 		scn.nmhdr.idFrom = GetCtrlID();
 		if (notifyFunc)
 			notifyFunc(notifyData, owner, reinterpret_cast<const SCNotification *>(&scn));
 	}
 	void CopyToClipboard(const SelectionText &selectedText) override {
-		std::string s(selectedText.Data(), selectedText.Length());
-		otplat_clip_put(s.data(), s.length());
+		otplat_clip_put(selectedText.Data(), selectedText.Length());
 	}
 	void SetMouseCapture(bool on) override {
 		capture = on;
@@ -250,7 +224,7 @@ public:
 	void CreateCallTipWindow(PRectangle) override {}
 	void AddToPopUp(const char *, int, bool) override {}
 
-	// the timers: a deadline each, sciview_tick looks
+	// the timers: a deadline each, Tick looks
 	bool FineTickerRunning(TickReason reason) override {
 		return period[static_cast<int>(reason)] != 0;
 	}
@@ -262,8 +236,159 @@ public:
 	void FineTickerCancel(TickReason reason) override {
 		period[static_cast<int>(reason)] = 0;
 	}
+
+	sptr_t WndProc(Message iMessage, uptr_t wParam, sptr_t lParam) override {
+		sptr_t r = 0;
+		busy++;
+		try {
+			r = ScintillaBase::WndProc(iMessage, wParam, lParam);
+		} catch (std::bad_alloc &) {
+			errorStatus = Status::BadAlloc;
+		} catch (...) {
+			errorStatus = Status::Failure;
+		}
+		busy--;
+		return r;
+	}
+
+	// ---- the picture: what is to be drawn again, drawn once the work is done ----
+
+	void Invalidate(PRectangle rc) {
+		if (!dirty) {
+			rcDirty = rc;
+			dirty = true;
+			return;
+		}
+		rcDirty.left = std::min(rcDirty.left, rc.left);
+		rcDirty.top = std::min(rcDirty.top, rc.top);
+		rcDirty.right = std::max(rcDirty.right, rc.right);
+		rcDirty.bottom = std::max(rcDirty.bottom, rc.bottom);
+	}
+	void InvalidateAll() {
+		Invalidate(PRectangle(0, 0, static_cast<XYPOSITION>(std::max(clientW, 1)),
+				      static_cast<XYPOSITION>(std::max(clientH, 1))));
+	}
+	// the paint box's size Scintilla's: told when it changed (the form laid out, the window sized)
+	void CheckSize() {
+		const int w = ax_width(pb), h = ax_height(pb);
+		if (w == clientW && h == clientH)
+			return;
+		clientW = w, clientH = h;
+		busy++;
+		ChangeSize();
+		busy--;
+		InvalidateAll();
+	}
+	// Scintilla paints the part to be drawn again into its picture
+	void PaintBack() {
+		if (clientW <= 0 || clientH <= 0)
+			return;
+		if (!back || backW != clientW || backH != clientH) {
+			if (back)
+				cairo_surface_destroy(back);
+			back = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, clientW, clientH);
+			backW = clientW, backH = clientH;
+			cairo_t *cr = cairo_create(back);
+			cairo_set_source_rgb(cr, 1, 1, 1);
+			cairo_paint(cr);
+			cairo_destroy(cr);
+			InvalidateAll();
+		}
+		for (int pass = 0; pass < 3 && dirty; pass++) {
+			const PRectangle rc = rcDirty;
+			dirty = false;
+			busy++;
+			cairo_t *cr = cairo_create(back);
+			cairo_rectangle(cr, rc.left, rc.top, rc.Width(), rc.Height());
+			cairo_clip(cr);
+			paintState = PaintState::painting;
+			rcPaint = rc;
+			const PRectangle rcClient = GetClientRectangle();
+			paintingAllText = rcPaint.Contains(rcClient);
+			try {
+				std::unique_ptr<Surface> surface(Surface::Allocate(Technology::Default));
+				surface->Init(cr, wMain.GetID());
+				Paint(surface.get(), rcPaint);
+				surface->Release();
+			} catch (...) {
+				errorStatus = Status::Failure;
+			}
+			if (paintState == PaintState::abandoned)
+				InvalidateAll();        // the styling reached past what was painted: again
+			paintState = PaintState::notPainting;
+			cairo_destroy(cr);
+			busy--;
+		}
+		cairo_surface_flush(back);
+	}
+	// the paint box's OnPaint: the picture on its canvas
+	void PaintTo(uint32_t *px, int w, int h) {
+		if (!busy) {
+			CheckSize();
+			PaintBack();
+		}
+		if (!px || w <= 0 || h <= 0)
+			return;
+		if (!back) {
+			for (size_t i = 0; i < static_cast<size_t>(w) * static_cast<size_t>(h); i++)
+				px[i] = 0xFFFFFFFFu;
+			return;
+		}
+		const unsigned char *data = cairo_image_surface_get_data(back);
+		const int stride = cairo_image_surface_get_stride(back);
+		const int cw = std::min(w, backW), ch = std::min(h, backH);
+		for (int y = 0; y < h; y++) {
+			uint32_t *row = px + static_cast<size_t>(y) * static_cast<size_t>(w);
+			if (y < ch)
+				std::memcpy(row, data + static_cast<size_t>(y) * static_cast<size_t>(stride),
+					    static_cast<size_t>(cw) * 4);
+			for (int x = y < ch ? cw : 0; x < w; x++)
+				row[x] = 0xFFFFFFFFu;
+		}
+	}
+	// the scroll bars brought to what the editor says
+	void SetBars() {
+		const int top = static_cast<int>(topLine);
+		if (barsMax >= 0) {
+			ax_set_min(vbar, 0);
+			ax_set_page_size(vbar, std::max(barsPage, 1));
+			ax_set_max(vbar, std::max(barsMax, 0));
+			ax_set_large_change(vbar, std::max(barsPage - 1, 1));
+		}
+		ax_set_position(vbar, top);
+		if (hShown == Wrapping()) {
+			hShown = !Wrapping();
+			ax_set_visible(hbar, hShown);
+		}
+		if (hShown) {
+			const PRectangle rcText = GetTextRectangle();
+			const int page = std::max(static_cast<int>(rcText.Width()), 1);
+			const int charW = std::max(1, static_cast<int>(vs.styles[StyleDefault].aveCharWidth));
+			ax_set_min(hbar, 0);
+			ax_set_page_size(hbar, page);
+			ax_set_max(hbar, std::max(barsWidth, page) - 1);
+			ax_set_small_change(hbar, charW);
+			ax_set_large_change(hbar, std::max(page - charW, charW));
+			ax_set_position(hbar, xOffset);
+		}
+	}
+	// what the editor's work left to do: the bars set, the picture drawn and shown
+	void Flush() {
+		if (busy)
+			return;
+		CheckSize();
+		if (dueBars) {
+			dueBars = false;
+			SetBars();
+		}
+		if (dirty && ax_visible(pb)) {
+			PaintBack();
+			ax_repaint(pb);
+		}
+	}
 	void Tick() {
 		const unsigned int now = Now();
+		busy++;
 		for (int r = 0; r <= static_cast<int>(TickReason::platform); r++) {
 			if (period[r] != 0 && static_cast<int>(now - deadline[r]) >= 0) {
 				deadline[r] = now + period[r];
@@ -272,117 +397,82 @@ public:
 		}
 		if (idler.state)
 			IdleWork();
+		busy--;
 		Flush();
 	}
 
-	sptr_t WndProc(Message iMessage, uptr_t wParam, sptr_t lParam) override {
-		sptr_t r = 0;
+	// ---- the paint box's mouse, the form's keys, the bars ----
+
+	void Mouse(int what, int button, unsigned shift, int x, int y) {
+		if (button != AX_MBLEFT)
+			return;
+		const Point pt(static_cast<XYPOSITION>(x), static_cast<XYPOSITION>(y));
+		busy++;
 		try {
-			r = ScintillaBase::WndProc(iMessage, wParam, lParam);
-		} catch (std::bad_alloc &) {
-			errorStatus = Status::BadAlloc;
+			if (what == 0) {
+				SetFocusState(true);
+				ButtonDownWithModifiers(pt, Now(), KeyModOf(shift));
+			} else if (what == 1) {
+				ButtonMoveWithModifiers(pt, Now(), KeyModOf(shift));
+			} else {
+				ButtonUpWithModifiers(pt, Now(), KeyModOf(shift));
+			}
 		} catch (...) {
 			errorStatus = Status::Failure;
 		}
-		return r;
+		busy--;
+		// held past an edge: the scroll there (Scintilla's timer while the button is down, AESXCL's held mouse)
+		if (what == 1 && FineTickerRunning(TickReason::scroll))
+			Tick();
+		else
+			Flush();
 	}
-
-	// ---- the view's events ----
-
-	void Draw(const EvDraw *p) {
-		cairo_t *cr = static_cast<cairo_t *>(dctx_native(p->ctx));
-		if (!cr)
-			return;
-		// NAppGUI's context is the content's, scrolled: the editor scrolls itself
-		drawing = true;
-		cairo_save(cr);
-		cairo_translate(cr, p->x, p->y);
-		if (p->width != clientW || p->height != clientH) {
-			clientW = p->width;
-			clientH = p->height;
-			ChangeSize();
-		}
-		paintState = PaintState::painting;
-		double x1, y1, x2, y2;
-		cairo_clip_extents(cr, &x1, &y1, &x2, &y2);
-		rcPaint = PRectangle(x1, y1, x2, y2);
-		const PRectangle rcClient = GetClientRectangle();
-		paintingAllText = rcPaint.Contains(rcClient);
-		std::unique_ptr<Surface> surface(Surface::Allocate(Technology::Default));
-		surface->Init(cr, view);
-		Paint(surface.get(), rcPaint);
-		surface->Release();
-		cairo_restore(cr);
-		if (paintState == PaintState::abandoned)
-			dueRedraw = true;               // the styling reached past what was painted: again, after
-		paintState = PaintState::notPainting;
-		drawing = false;
-	}
-	void Size() {
-		real32_t w = 0, h = 0;
-		otplat_client_size(view, &w, &h);
-		if (w != clientW || h != clientH) {
-			clientW = w;
-			clientH = h;
-			ChangeSize();
-		}
-	}
-	Point PointOf(const EvMouse *p) const noexcept {
-		// the content's coordinates, the scroll added: the client's
-		V2Df pos;
-		view_viewport(view, &pos, nullptr);
-		return Point(p->x - pos.x, p->y - pos.y);
-	}
-	void Down(const EvMouse *p) {
-		if (p->button != ekGUI_MOUSE_LEFT)
-			return;
-		ButtonDownWithModifiers(PointOf(p), Now(), KeyModOf(p->modifiers));
-	}
-	void Drag(const EvMouse *p) {
-		ButtonMoveWithModifiers(PointOf(p), Now(), KeyModOf(p->modifiers));
-	}
-	void Up(const EvMouse *p) {
-		ButtonUpWithModifiers(PointOf(p), Now(), KeyModOf(p->modifiers));
-	}
-	void Wheel(const EvWheel *p) {
-		// NAppGUI's dy > 0: away from the user, towards the text's top
-		const Sci::Line lines = p->dy > 0 ? -3 : 3;
-		ScrollTo(topLine + lines);
-	}
-	void Key(const EvKey *p) {
-		const bool ctrl = (p->modifiers & ekMKEY_CONTROL) != 0;
-		const bool alt = (p->modifiers & ekMKEY_ALT) != 0;
-		if (p->ch >= 32 && !ctrl && !alt && p->key != ekKEY_TAB && p->key != ekKEY_RETURN &&
-		    p->key != ekKEY_NUMRET && p->key != ekKEY_BACK && p->key != ekKEY_ESCAPE) {
-			char utf8[UTF8MaxBytes + 1];
-			UTF8FromUTF32Character(static_cast<int>(p->ch), utf8);
-			InsertCharacter(std::string_view(utf8, std::strlen(utf8)), CharacterSource::DirectInput);
-			return;
-		}
-		const int key = KeyOf(p->key);
-		if (key == 0)
-			return;
+	int Key(uint16_t key, unsigned shift) {
+		bool ctrl = false;
+		const int k = KeyOf(key >> 8, shift, &ctrl);
+		if (k == 0)
+			return 0;
 		bool consumed = false;
-		KeyDownWithModifiers(static_cast<Keys>(key), KeyModOf(p->modifiers), &consumed);
-	}
-	real32_t Scroll(const EvScroll *p, real32_t wanted) {
-		if (scrolling)
-			return wanted;
-		if (p->orient == ekGUI_VERTICAL) {
-			const real32_t lh = static_cast<real32_t>(std::max(1, vs.lineHeight));
-			const Sci::Line line = static_cast<Sci::Line>(std::floor(wanted / lh + 0.5f));
-			scrolling = true;
-			ScrollTo(line, false);
-			scrolling = false;
-			return static_cast<real32_t>(topLine) * lh;
+		busy++;
+		try {
+			KeyDownWithModifiers(static_cast<Keys>(k), KeyModOf(shift, ctrl), &consumed);
+		} catch (...) {
+			errorStatus = Status::Failure;
 		}
-		scrolling = true;
-		HorizontalScrollTo(static_cast<int>(wanted));
-		scrolling = false;
-		return static_cast<real32_t>(xOffset);
+		busy--;
+		Flush();
+		return 1;
+	}
+	int Char(uint32_t ch) {
+		if (ch < 0x20 || ch == 0x7F || ch > 0x10FFFF)
+			return 0;
+		char utf8[UTF8MaxBytes + 1];
+		UTF8FromUTF32Character(static_cast<int>(ch), utf8);
+		busy++;
+		try {
+			InsertCharacter(std::string_view(utf8, std::strlen(utf8)), CharacterSource::DirectInput);
+		} catch (...) {
+			errorStatus = Status::Failure;
+		}
+		busy--;
+		Flush();
+		return 1;
+	}
+	void Scrolled(bool vertical, int pos) {
+		busy++;
+		if (vertical)
+			ScrollTo(pos, false);
+		else
+			HorizontalScrollTo(pos);
+		busy--;
+		dueBars = false;                // the bar is where the person put it
+		Flush();
 	}
 	void Focus(bool on) {
+		busy++;
 		SetFocusState(on);
+		busy--;
+		Flush();
 	}
 	void End() {
 		Finalise();
@@ -395,103 +485,89 @@ using namespace Scintilla;
 using namespace Scintilla::Internal;
 
 struct _sciview_t {
-	View *view;
 	ScintillaOT *sci;
 };
 
 namespace {
 
-// the view's end, the editor's (the layout's view is the window's, destroyed with it)
-void i_destroy(SciView **s) {
-	if (s && *s) {
-		(*s)->sci->End();
-		delete (*s)->sci;
-		delete *s;
-		*s = nullptr;
-	}
+ScintillaOT *Of(void *data) noexcept {
+	return static_cast<SciView *>(data)->sci;
 }
 
-void i_OnDraw(SciView *s, Event *e) {
-	s->sci->Draw(event_params(e, EvDraw));
+void i_OnPaint(AxControl *c, void *data) {
+	int w = 0, h = 0;
+	uint32_t *px = ax_cv_pixels(ax_canvas(c), &w, &h);
+	Of(data)->PaintTo(px, w, h);
 }
 
-void i_OnSize(SciView *s, Event *e) {
-	(void)e;
-	s->sci->Size();
-	s->sci->Flush();
+void i_OnDown(AxControl *, int button, unsigned shift, int x, int y, void *data) {
+	Of(data)->Mouse(0, button, shift, x, y);
 }
 
-void i_OnDown(SciView *s, Event *e) {
-	s->sci->Down(event_params(e, EvMouse));
-	s->sci->Flush();
+void i_OnMove(AxControl *, int button, unsigned shift, int x, int y, void *data) {
+	Of(data)->Mouse(1, button, shift, x, y);
 }
 
-void i_OnDrag(SciView *s, Event *e) {
-	s->sci->Drag(event_params(e, EvMouse));
-	s->sci->Flush();
+void i_OnUp(AxControl *, int button, unsigned shift, int x, int y, void *data) {
+	Of(data)->Mouse(2, button, shift, x, y);
 }
 
-void i_OnUp(SciView *s, Event *e) {
-	s->sci->Up(event_params(e, EvMouse));
-	s->sci->Flush();
+void i_OnVScroll(AxControl *c, void *data) {
+	Of(data)->Scrolled(true, ax_position(c));
 }
 
-void i_OnWheel(SciView *s, Event *e) {
-	s->sci->Wheel(event_params(e, EvWheel));
-	s->sci->Flush();
+void i_OnHScroll(AxControl *c, void *data) {
+	Of(data)->Scrolled(false, ax_position(c));
 }
 
-void i_OnKeyDown(SciView *s, Event *e) {
-	s->sci->Key(event_params(e, EvKey));
-	s->sci->Flush();
-}
-
-void i_OnFocus(SciView *s, Event *e) {
-	s->sci->Focus(*event_params(e, bool_t) == TRUE);
-	s->sci->Flush();
-}
-
-void i_OnScroll(SciView *s, Event *e) {
-	const EvScroll *p = event_params(e, EvScroll);
-	real32_t *r = event_result(e, real32_t);
-	*r = s->sci->Scroll(p, *r);
-	s->sci->dueBars = false;                // the bar is where the person put it; the view drawn by NAppGUI
+AxControl *i_named(AxKind kind, AxControl *parent, const char *name, const char *suffix) {
+	char n[64];
+	std::snprintf(n, sizeof(n), "%s%s", name, suffix);
+	return ax_create(kind, parent, n);
 }
 
 }
 
-SciView *sciview_create(void) {
+SciView *sciview_create(AxControl *parent, const char *name) {
 	SciView *s = new SciView;
-	s->view = view_custom(TRUE, FALSE);
-	s->sci = new ScintillaOT(s->view, s);
-	SciView *d = s;
-	view_data(s->view, &d, i_destroy, SciView);
-	view_allow_tab(s->view, TRUE);
-	view_OnDraw(s->view, listener(s, i_OnDraw, SciView));
-	view_OnSize(s->view, listener(s, i_OnSize, SciView));
-	view_OnDown(s->view, listener(s, i_OnDown, SciView));
-	view_OnDrag(s->view, listener(s, i_OnDrag, SciView));
-	view_OnUp(s->view, listener(s, i_OnUp, SciView));
-	view_OnWheel(s->view, listener(s, i_OnWheel, SciView));
-	view_OnKeyDown(s->view, listener(s, i_OnKeyDown, SciView));
-	view_OnFocus(s->view, listener(s, i_OnFocus, SciView));
-	view_OnScroll(s->view, listener(s, i_OnScroll, SciView));
+	ScintillaOT *sci = s->sci = new ScintillaOT(s);
+	sci->hbar = i_named(AX_SCROLLBAR, parent, name, "HBar");
+	ax_set_sb_kind(sci->hbar, AX_SBHORIZONTAL);
+	ax_set_align(sci->hbar, AX_ALBOTTOM);
+	ax_set_tab_stop(sci->hbar, 0);
+	ax_on_scroll(sci->hbar, i_OnHScroll, s);
+	sci->vbar = i_named(AX_SCROLLBAR, parent, name, "VBar");
+	ax_set_sb_kind(sci->vbar, AX_SBVERTICAL);
+	ax_set_align(sci->vbar, AX_ALRIGHT);
+	ax_set_tab_stop(sci->vbar, 0);
+	ax_on_scroll(sci->vbar, i_OnVScroll, s);
+	sci->pb = ax_create(AX_PAINTBOX, parent, name);
+	ax_set_align(sci->pb, AX_ALCLIENT);
+	ax_set_tab_stop(sci->pb, 1);
+	ax_on_paint(sci->pb, i_OnPaint, s);
+	ax_on_mouse_down(sci->pb, i_OnDown, s);
+	ax_on_mouse_move(sci->pb, i_OnMove, s);
+	ax_on_mouse_up(sci->pb, i_OnUp, s);
+	sci->clientW = ax_width(sci->pb);
+	sci->clientH = ax_height(sci->pb);
 	return s;
 }
 
-View *sciview_view(SciView *sci) {
-	return sci->view;
+void sciview_destroy(SciView *sci) {
+	if (!sci)
+		return;
+	sci->sci->End();
+	delete sci->sci;
+	delete sci;
+}
+
+AxControl *sciview_control(SciView *sci) {
+	return sci->sci->pb;
 }
 
 intptr_t sciview_send(SciView *sci, unsigned int msg, uintptr_t wparam, intptr_t lparam) {
-	// what it asks of the view done at the next tick, once for all the program's messages
+	// what it asks of the screen done at the next tick, once for all the program's messages
 	return sci->sci->WndProc(static_cast<Message>(msg), wparam, lparam);
-}
-
-void otplat_invalidate(View *view) {
-	SciView *s = view_get_data(view, SciView);
-	if (s && s->sci)
-		s->sci->Invalidate();
 }
 
 void sciview_OnNotify(SciView *sci, void *data, FPtr_scinotify func) {
@@ -503,26 +579,30 @@ void sciview_tick(SciView *sci) {
 	sci->sci->Tick();
 }
 
-void sciview_focus(SciView *sci, ::Window *window) {
-	window_focus(window, guicontrol(sci->view));
+void sciview_focus(SciView *sci, int on) {
+	sci->sci->Focus(on != 0);
 }
 
-void otplat_client_size(View *view, real32_t *width, real32_t *height) {
-	// as the last OnDraw had it, else the view less its scroll bars
-	const SciView *s = view_get_data(view, SciView);
-	if (s && s->sci && s->sci->clientW > 0) {
-		*width = s->sci->clientW;
-		*height = s->sci->clientH;
-		return;
-	}
-	S2Df size{0, 0};
-	view_viewport(view, nullptr, &size);
-	real32_t bw = 0, bh = 0;
-	view_scroll_size(view, &bw, &bh);
-	*width = size.width - bw;
-	*height = size.height - bh;
-	if (*width < 0)
-		*width = 0;
-	if (*height < 0)
-		*height = 0;
+int sciview_key(SciView *sci, uint16_t key, unsigned shift) {
+	return sci->sci->Key(key, shift);
+}
+
+int sciview_char(SciView *sci, uint32_t ch) {
+	return sci->sci->Char(ch);
+}
+
+void otplat_client_size(void *wid, double *width, double *height) {
+	const ScintillaOT *s = wid ? Of(wid) : nullptr;
+	*width = s ? std::max(s->clientW, 0) : 0;
+	*height = s ? std::max(s->clientH, 0) : 0;
+}
+
+void otplat_invalidate(void *wid) {
+	if (wid)
+		Of(wid)->InvalidateAll();
+}
+
+void otplat_invalidate_rect(void *wid, double left, double top, double right, double bottom) {
+	if (wid)
+		Of(wid)->Invalidate(PRectangle(left, top, right, bottom));
 }
