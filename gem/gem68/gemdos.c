@@ -230,7 +230,31 @@ static void tos_abs(const char *name, char *out, size_t cap)
         snprintf(out + strlen(out), cap - strlen(out), "\\%s", seg[k]);
 }
 
-/* a name of the program's (the Atari's set) as the Linux path of its file in C:'s folder */
+/* PATH, with its links followed, still on the drive whose root is ROOT: the longest part of it that is there,
+ * resolved, is ROOT or in it; a link that leads nowhere (its file not made yet) is not followed at all.  Landlock
+ * (drive68.c) lets GEM68 make files in ~/Documents for Print to PDF (D47), so a link in C: to ~/Documents must be
+ * refused here, before a program's Fcreate makes a file there through it. */
+static int on_drive(const char *path, const char *root)
+{
+    char probe[PATH_MAX], real[PATH_MAX], rroot[PATH_MAX];
+    struct stat st;
+    if (!realpath(root, rroot))
+        return 1;                           /* no drive (A: without a disk): libtos answers */
+    snprintf(probe, sizeof(probe), "%s", path);
+    while (!realpath(probe, real)) {
+        if (lstat(probe, &st) == 0 && S_ISLNK(st.st_mode))
+            return 0;                       /* a link to nothing yet: Fcreate would make its file, wherever */
+        char *sl = strrchr(probe, '/');
+        if (!sl || sl == probe)
+            return 1;
+        *sl = 0;
+    }
+    size_t l = strlen(rroot);
+    return !strncmp(real, rroot, l) && (real[l] == '/' || !real[l]);
+}
+
+/* a name of the program's (the Atari's set) as the Linux path of its file in C:'s folder; "" (no file: libtos's
+ * "not found") when a link in C: leads outside it */
 static void name_of(uint32_t addr, char *out, size_t cap)
 {
     char t[512], rel[600];
@@ -241,6 +265,8 @@ static void name_of(uint32_t addr, char *out, size_t cap)
     for (char *c = out + strlen(root); *c; c++)
         if (*c == '\\')
             *c = '/';
+    if (!on_drive(out, root))
+        out[0] = 0;
 }
 
 /* a name in UTF-8 (an AES call's, the file selector's path) as its Linux path on C:, as name_of makes one */
