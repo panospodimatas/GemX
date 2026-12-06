@@ -1,5 +1,6 @@
 /*
- * screenshot.c - SCREENSHOT.PRG, GemX's screenshots (X11f3; D23): GEM's screen, or its front window, as a PNG
+ * screenshot.c - SCREENSHOT.PRG, GemX's screenshots (X11f3; D23; on AESXCL since X22c): GEM's screen, or its
+ * front window, as a PNG
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -15,13 +16,12 @@
  * The menus (GEM's bar, under the program's name):
  *   File: Take screenshot ^T, Quit ^Q
  *
- * Its words are NAppGUI's resources (res/res_screenshot: English, the default, and el), in the person's language.
- * With NAPPGUI_TRACE in the environment (the gates') it says on its standard output what it did ("SCREENSHOT: ...").
+ * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), its words its pack in the bundle (lang/
+ * strings.msg, the English, and lang/po/LL.po), in the person's language and again when it changes.  With AXTRACE
+ * in the environment (the gates') it says on its standard output what it did ("SCREENSHOT: ...").
  */
-#include <nappgui.h>
-#include <osapp/osmain.h>
+#include <aesxcl.h>
 #include <cairo.h>
-#include <ctype.h>
 #include <errno.h>
 #include <limits.h>
 #include <spawn.h>
@@ -33,50 +33,38 @@
 #include <time.h>
 #include <unistd.h>
 #include "gemsys.h"
-#include "res_screenshot.h"
 
-/* the AES's wind_get (aes.h itself names an edit_create of its own, NAppGUI's too) */
+/* the AES's wind_get */
 short wind_get(short handle, short field, short *w1, short *w2, short *w3, short *w4);
 #define WF_CURRXYWH 5
 #define WF_TOP 10
 
 #define PREVIEW "/Applications/Preview.gbx/Preview.prg"
-#define SETTLE 0.6                      /* seconds for the screen to be drawn without Screenshot's window */
+#define SETTLE_MS 600                   /* for the screen to be drawn without Screenshot's window */
+#define TICK_MS 50
 
 extern char **environ;
 
-typedef struct _app_t {
-    Window *window;
-    Menu *menu;
-    PopUp *what;
-    Button *wait, *show;
-    Label *status;
+static struct {
+    AxControl *form, *what, *wait, *where, *status, *take, *show, *timer;
+    AxControl *m_file, *m_take, *m_quit;
     int state;                          /* 0 idle, 1 waiting to take */
-    real64_t at;                        /* when to take (ctime) */
-    bool_t window_mode, quiet;          /* (quiet: -now, no window, ending after) */
-    real64_t now_wait;
+    int left_ms;                        /* until it is taken */
+    int window_mode, quiet;             /* (quiet: -now, no window, ending after) */
+    double now_wait;
     char last[PATH_MAX];
-    bool_t trace;
-    const char_t *lang_mark;
-} App;
+    int trace;
+} app;
 
-static void i_ui_language(void)
+static const char *T(const char *id)
 {
-    const char *l = getenv("LC_ALL");
-    char lang[8] = { 0 };
-    if (!l || !*l)
-        l = getenv("LANG");
-    for (int k = 0; l && l[k] && l[k] != '.' && l[k] != '@' && l[k] != '_' && k < 7; k++)
-        lang[k] = (char)tolower((unsigned char)l[k]);
-    if (!strcmp(lang, "c") || !strcmp(lang, "posix") || !strncmp(lang, "en", 2))
-        lang[0] = 0;
-    gui_language(lang);
+    return ax_tr(id);
 }
 
-static void i_trace(App *app, const char *fmt, ...)
+static void trace(const char *fmt, ...)
 {
     va_list ap;
-    if (!app->trace)
+    if (!app.trace)
         return;
     va_start(ap, fmt);
     printf("SCREENSHOT: ");
@@ -86,15 +74,30 @@ static void i_trace(App *app, const char *fmt, ...)
     va_end(ap);
 }
 
-static void i_pictures(char *dir, size_t n)
+static void pictures(char *dir, size_t n)
 {
     const char *home = getenv("HOME");
     snprintf(dir, n, "%s/Pictures", home && home[0] == '/' ? home : "/tmp");
     mkdir(dir, 0755);
 }
 
+/* the bundle's word pack: lang beside the program */
+static void words(void)
+{
+    char exe[PATH_MAX], dir[PATH_MAX + 8];
+    ssize_t n = readlink("/proc/self/exe", exe, sizeof(exe) - 1);
+    if (n <= 0)
+        return;
+    exe[n] = 0;
+    char *sl = strrchr(exe, '/');
+    if (sl)
+        *sl = 0;
+    snprintf(dir, sizeof(dir), "%s/lang", exe);
+    ax_lang_load(dir);
+}
+
 /* the picture taken: 0, or -1 with WHY */
-static int i_take(App *app, char *why, size_t whyn)
+static int take(char *why, size_t whyn)
 {
     void *fb = NULL;
     unsigned w = 0, h = 0, bits = 0;
@@ -110,7 +113,7 @@ static int i_take(App *app, char *why, size_t whyn)
     }
     cw = (int)w;
     ch = (int)h;
-    if (app->window_mode) {
+    if (app.window_mode) {
         short top = 0, d1, d2, d3, wx, wy, ww, wh;
         if (wind_get(0, WF_TOP, &top, &d1, &d2, &d3) && top > 0 &&
             wind_get(top, WF_CURRXYWH, &wx, &wy, &ww, &wh) && ww > 0 && wh > 0) {
@@ -135,206 +138,172 @@ static int i_take(App *app, char *why, size_t whyn)
     cairo_surface_mark_dirty(s);
     localtime_r(&now, &tm);
     strftime(stamp, sizeof(stamp), "%Y-%m-%d at %H.%M.%S", &tm);
-    snprintf(name, sizeof(name), gui_text(TXT_NAME), stamp);
-    i_pictures(dir, sizeof(dir));
-    snprintf(app->last, sizeof(app->last), "%s/%s", dir, name);
-    cairo_status_t st = cairo_surface_write_to_png(s, app->last);
+    snprintf(name, sizeof(name), T("TXT_NAME"), stamp);
+    pictures(dir, sizeof(dir));
+    snprintf(app.last, sizeof(app.last), "%s/%s", dir, name);
+    cairo_status_t st = cairo_surface_write_to_png(s, app.last);
     cairo_surface_destroy(s);
     if (st != CAIRO_STATUS_SUCCESS) {
         snprintf(why, whyn, "%s", cairo_status_to_string(st));
-        app->last[0] = 0;
+        app.last[0] = 0;
         return -1;
     }
-    i_trace(app, "saved %s %dx%d%s", app->last, cw, ch, app->window_mode ? " (the front window)" : "");
+    trace("saved %s %dx%d%s", app.last, cw, ch, app.window_mode ? " (the front window)" : "");
     return 0;
 }
 
-static void i_done(App *app, int r, const char *why)
+static void done(int r, const char *why)
 {
     char text[PATH_MAX + 128];
     if (r == 0) {                       /* (its size in the line: the PNG's own) */
-        cairo_surface_t *s = cairo_image_surface_create_from_png(app->last);
-        snprintf(text, sizeof(text), gui_text(TXT_SAVED), strrchr(app->last, '/') + 1,
+        cairo_surface_t *s = cairo_image_surface_create_from_png(app.last);
+        snprintf(text, sizeof(text), T("TXT_SAVED"), strrchr(app.last, '/') + 1,
                  cairo_image_surface_get_width(s), cairo_image_surface_get_height(s));
         cairo_surface_destroy(s);
     } else {
-        snprintf(text, sizeof(text), gui_text(TXT_NOT_SAVED), why);
+        snprintf(text, sizeof(text), T("TXT_NOT_SAVED"), why);
     }
-    if (app->window) {
-        label_text(app->status, text);
-        window_show(app->window);
-    }
+    ax_set_caption(app.status, text);
+    ax_show(app.form);
 }
 
-static void i_start(App *app)
+static void start(void)
 {
-    if (app->state)
+    if (app.state)
         return;
-    app->window_mode = popup_get_selected(app->what) == 1;
-    bool_t wait = button_get_state(app->wait) == ekGUI_ON;
-    window_hide(app->window);           /* (not in the picture) */
-    app->state = 1;
-    app->at = -1;
-    app->now_wait = wait ? 5 : 0;
-    i_trace(app, "taking %s%s", app->window_mode ? "the front window" : "the whole screen", wait ? " in 5 seconds" : "");
+    app.window_mode = ax_item_index(app.what) == 1;
+    int wait = ax_checked(app.wait);
+    ax_hide(app.form);                  /* (not in the picture) */
+    app.state = 1;
+    app.left_ms = SETTLE_MS + (wait ? 5000 : 0);
+    trace("taking %s%s", app.window_mode ? "the front window" : "the whole screen", wait ? " in 5 seconds" : "");
 }
 
-static void i_show(App *app)
+static void show_last(void)
 {
-    char *argv[] = { PREVIEW, app->last, NULL };
+    char *argv[] = { PREVIEW, app.last, NULL };
     pid_t pid;
-    if (app->last[0] && posix_spawn(&pid, PREVIEW, NULL, NULL, argv, environ) == 0)
-        i_trace(app, "shown in Preview: %s", app->last);
+    if (app.last[0] && posix_spawn(&pid, PREVIEW, NULL, NULL, argv, environ) == 0)
+        trace("shown in Preview: %s", app.last);
 }
 
-static void i_OnTake(App *app, Event *e) { unref(e); i_start(app); }
-static void i_OnShow(App *app, Event *e) { unref(e); i_show(app); }
-static void i_mQuit(App *app, Event *e) { unref(e); unref(app); osapp_finish(); }
+static void on_take(AxControl *s, void *d) { start(); }
+static void on_show(AxControl *s, void *d) { show_last(); }
+static void on_quit(AxControl *s, void *d) { ax_close(app.form); }
 
-static void i_OnClose(App *app, Event *e)
+static void on_tick(AxControl *s, void *d)
 {
-    unref(app);
-    unref(e);
-    osapp_finish();
+    if (app.state != 1)
+        return;
+    app.left_ms -= TICK_MS;
+    if (app.left_ms > 0)
+        return;
+    char why[200] = "";
+    int r = take(why, sizeof(why));
+    app.state = 0;
+    done(r, why);
 }
 
-static MenuItem *i_item(Menu *menu, const char *text, Listener *l, vkey_t key, uint32_t mod)
+/* the words of everything made here, in the language now (again when it changes) */
+static void relabel(AxControl *s, void *d)
 {
-    MenuItem *it = menuitem_create();
-    menuitem_text(it, text);
-    menuitem_OnClick(it, l);
-    if (key != ekKEY_UNDEF)
-        menuitem_key(it, key, mod);
-    menu_add_item(menu, it);
-    return it;
+    char dir[PATH_MAX], text[PATH_MAX + 64];
+    int i = ax_item_index(app.what);
+    ax_set_caption(app.form, T("TXT_SCREENSHOT"));
+    ax_items_clear(app.what);
+    ax_items_add(app.what, T("TXT_WHOLE"));
+    ax_items_add(app.what, T("TXT_WINDOW"));
+    ax_set_item_index(app.what, i < 0 ? 0 : i);
+    ax_set_caption(ax_find(app.form, "WhatLabel"), T("TXT_WHAT"));
+    ax_set_caption(app.wait, T("TXT_WAIT"));
+    ax_set_caption(app.take, T("TXT_TAKE"));
+    ax_set_caption(app.show, T("TXT_SHOW"));
+    pictures(dir, sizeof(dir));
+    snprintf(text, sizeof(text), T("TXT_WHERE"), dir);
+    ax_set_caption(app.where, text);
+    ax_set_caption(app.m_file, T("TXT_FILE"));
+    ax_set_caption(app.m_take, T("TXT_TAKE_MENU"));
+    ax_set_caption(app.m_quit, T("TXT_QUIT"));
 }
 
-#define L(fn) listener(app, fn, App)
-
-static App *i_create(void)
+static void make_form(void)
 {
-    App *app = heap_new0(App);
-    uint32_t argc = osapp_argc();
-    char arg[64], dir[PATH_MAX], text[PATH_MAX + 64];
-    gui_respack(res_screenshot_respack);
-    i_ui_language();
-    app->trace = getenv("NAPPGUI_TRACE") != NULL;
-    for (uint32_t k = 1; k < argc; k++) {
-        osapp_argv(k, arg, sizeof(arg));
-        if (!strcmp(arg, "-now"))
-            app->quiet = TRUE;
-        else if (!strcmp(arg, "-window"))
-            app->window_mode = TRUE;
-        else if (!strcmp(arg, "-wait") && k + 1 < argc) {
-            osapp_argv(++k, arg, sizeof(arg));
-            app->now_wait = atof(arg);
-        }
-    }
-    if (app->quiet) {                   /* -now: no window; taken at the first rounds, then the end */
-        app->state = 1;
-        app->at = -1;
-        i_trace(app, "taking %s at once", app->window_mode ? "the front window" : "the whole screen");
-        return app;
-    }
+    AxControl *f = app.form = ax_create(AX_FORM, NULL, "ScreenshotForm");
+    ax_set_border_style(f, AX_BSSINGLE);
+    ax_set_client_size(f, 448, 196);
+    ax_set_left(f, 300);
+    ax_set_top(f, 220);
+    AxControl *l = ax_create(AX_LABEL, f, "WhatLabel");
+    ax_set_bounds(l, 14, 17, 90, 20);
+    app.what = ax_create(AX_COMBOBOX, f, "What");
+    ax_set_style(app.what, AX_CSDROPDOWNLIST);
+    ax_set_bounds(app.what, 110, 14, 220, 24);
+    ax_set_focus_control(l, app.what);
+    app.wait = ax_create(AX_CHECKBOX, f, "Wait");
+    ax_set_bounds(app.wait, 14, 48, 420, 22);
+    app.where = ax_create(AX_LABEL, f, "Where");
+    ax_set_bounds(app.where, 14, 80, 420, 20);
+    app.status = ax_create(AX_LABEL, f, "Status");
+    ax_set_bounds(app.status, 14, 110, 420, 20);
+    app.show = ax_create(AX_BUTTON, f, "Show");
+    ax_set_bounds(app.show, 184, 152, 150, 30);
+    ax_on_click(app.show, on_show, NULL);
+    app.take = ax_create(AX_BUTTON, f, "Take");
+    ax_set_bounds(app.take, 344, 152, 90, 30);
+    ax_set_default(app.take, 1);
+    ax_on_click(app.take, on_take, NULL);
 
-    Panel *panel = panel_create();
-    Layout *main = layout_create(1, 5), *row = layout_create(2, 1), *btns = layout_create(3, 1);
-    Label *wl = label_create(), *where = label_create();
-    app->what = popup_create();
-    popup_add_elem(app->what, TXT_WHOLE, NULL);
-    popup_add_elem(app->what, TXT_WINDOW, NULL);
-    label_text(wl, TXT_WHAT);
-    layout_label(row, wl, 0, 0);
-    layout_popup(row, app->what, 1, 0);
-    layout_hmargin(row, 0, 8);
-    app->wait = button_check();
-    button_text(app->wait, TXT_WAIT);
-    Button *take = button_push();
-    button_text(take, TXT_TAKE);
-    button_OnClick(take, L(i_OnTake));
-    app->show = button_push();
-    button_text(app->show, TXT_SHOW);
-    button_OnClick(app->show, L(i_OnShow));
-    layout_button(btns, app->show, 1, 0);
-    layout_button(btns, take, 2, 0);
-    layout_hmargin(btns, 1, 8);
-    layout_hexpand(btns, 0);
-    i_pictures(dir, sizeof(dir));
-    snprintf(text, sizeof(text), gui_text(TXT_WHERE), dir);
-    label_text(where, text);
-    app->status = label_create();
-    label_text(app->status, "Saved: Screenshot 2026-11-17 at 23.59.59.png (9999x9999)");
-    label_text(app->status, "");
-    layout_layout(main, row, 0, 0);
-    layout_button(main, app->wait, 0, 1);
-    layout_label(main, where, 0, 2);
-    layout_label(main, app->status, 0, 3);
-    layout_layout(main, btns, 0, 4);
-    layout_halign(main, 0, 0, ekLEFT);
-    layout_halign(main, 0, 3, ekJUSTIFY);
-    layout_hsize(main, 0, 420);
-    for (uint32_t k = 0; k < 4; k++)
-        layout_vmargin(main, k, 10);
-    layout_margin(main, 14);
-    panel_layout(panel, main);
+    AxControl *menu = ax_create(AX_MAINMENU, f, "MainMenu");
+    app.m_file = ax_create(AX_MENUITEM, menu, "FileMenu");
+    app.m_take = ax_create(AX_MENUITEM, app.m_file, "TakeItem");
+    ax_set_short_cut(app.m_take, "Ctrl+T");
+    ax_on_click(app.m_take, on_take, NULL);
+    app.m_quit = ax_create(AX_MENUITEM, app.m_file, "QuitItem");
+    ax_set_short_cut(app.m_quit, "Ctrl+Q");
+    ax_on_click(app.m_quit, on_quit, NULL);
+    ax_set_menu(f, menu);
 
-    app->window = window_create(ekWINDOW_TITLE | ekWINDOW_CLOSE);
-    window_panel(app->window, panel);
-    window_title(app->window, gui_text(TXT_SCREENSHOT));
-    window_origin(app->window, v2df(300, 220));
-    window_OnClose(app->window, L(i_OnClose));
-    window_defbutton(app->window, take);
-    {
-        Menu *bar = menu_create(), *file = menu_create();
-        MenuItem *it = menuitem_create();
-        i_item(file, TXT_TAKE_MENU, L(i_OnTake), ekKEY_T, ekMKEY_CONTROL);
-        i_item(file, TXT_QUIT, L(i_mQuit), ekKEY_Q, ekMKEY_CONTROL);
-        menuitem_text(it, TXT_FILE);
-        menuitem_submenu(it, &file);
-        menu_add_item(bar, it);
-        app->menu = bar;
-    }
-    osapp_menubar(app->menu, app->window);
-    app->lang_mark = gui_text(TXT_SCREENSHOT);
-    window_show(app->window);
-    i_trace(app, "ready, pictures in %s", dir);
-    return app;
+    app.timer = ax_create(AX_TIMER, f, "Tick");
+    ax_set_interval(app.timer, TICK_MS);
+    ax_on_timer(app.timer, on_tick, NULL);
+    ax_set_enabled(app.timer, 1);
+
+    relabel(NULL, NULL);
+    ax_on_language_change(f, relabel, NULL);
 }
 
-static void i_update(App *app, const real64_t prtime, const real64_t ctime)
+int main(int argc, char **argv)
 {
-    unref(prtime);
-    if (app->state == 1) {
-        if (app->at < 0)
-            app->at = ctime + SETTLE + app->now_wait;   /* (the window gone from the screen first) */
-        if (ctime >= app->at) {
-            char why[200] = "";
-            int r = i_take(app, why, sizeof(why));
-            app->state = 0;
-            if (app->quiet) {
-                if (r)
-                    i_trace(app, "not saved: %s", why);
-                osapp_finish();
-                return;
-            }
-            i_done(app, r, why);
-        }
+    app.trace = getenv("AXTRACE") != NULL || getenv("NAPPGUI_TRACE") != NULL;
+    for (int k = 1; k < argc; k++) {
+        if (!strcmp(argv[k], "-now"))
+            app.quiet = 1;
+        else if (!strcmp(argv[k], "-window"))
+            app.window_mode = 1;
+        else if (!strcmp(argv[k], "-wait") && k + 1 < argc)
+            app.now_wait = atof(argv[++k]);
     }
-    if (app->window && gui_text(TXT_SCREENSHOT) != app->lang_mark) {
-        app->lang_mark = gui_text(TXT_SCREENSHOT);
-        window_title(app->window, gui_text(TXT_SCREENSHOT));
+    if (ax_init(argc, argv) != 0) {
+        fprintf(stderr, "SCREENSHOT: no AES\n");
+        return 1;
     }
+    words();
+    if (app.quiet) {                    /* -now: no window; taken after a moment (and the wait), then the end */
+        char why[200] = "";
+        trace("taking %s at once", app.window_mode ? "the front window" : "the whole screen");
+        usleep((useconds_t)(SETTLE_MS * 1000 + app.now_wait * 1e6));
+        if (take(why, sizeof(why)))
+            trace("not saved: %s", why);
+        trace("ended");
+        ax_done();
+        return 0;
+    }
+    make_form();
+    char dir[PATH_MAX];
+    pictures(dir, sizeof(dir));
+    trace("ready, pictures in %s", dir);
+    ax_run();
+    trace("ended");
+    ax_done();
+    return 0;
 }
-
-static void i_destroy(App **app)
-{
-    App *a = *app;
-    i_trace(a, "ended");
-    if (a->menu)
-        menu_destroy(&a->menu);
-    if (a->window)
-        window_destroy(&a->window);
-    heap_delete(app, App);
-}
-
-osmain_sync(0.05, i_create, i_destroy, i_update, "", App)

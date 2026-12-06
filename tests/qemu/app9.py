@@ -96,7 +96,7 @@ def main(argv):
             time.sleep(0.3)
 
     def start(prg, log, args=''):
-        base0.ssh('cd /tmp; (NAPPGUI_TRACE=1 GTK_GEMX_MENU_TRACE=1 %s /X %s%s > %s 2>&1) </dev/null >/dev/null 2>&1 &'
+        base0.ssh('cd /tmp; (AXTRACE=1 NAPPGUI_TRACE=1 GTK_GEMX_MENU_TRACE=1 %s /X %s%s > %s 2>&1) </dev/null >/dev/null 2>&1 &'
                   % (GEM, prg, args, log), timeout=30)
 
     def alive(pid):
@@ -105,6 +105,7 @@ def main(argv):
     try:
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
+        act, shot_prg = base0.app_prg('Activity'), base0.app_prg('Screenshot')   # (AXAPPS: builds since the disk)
         r, out = base0.ssh('for a in Activity Screenshot; do B=/Applications/$a.gbx; ls $B; cat $B/$a.inf; ls $B/RESOURCE; '
                            'done', timeout=30)
         check('/Applications/Activity.gbx and Screenshot.gbx: their programs, .inf files and icons',
@@ -119,7 +120,7 @@ def main(argv):
         pids = dict(re.findall(r'^(\w+) (\d+)$', out, re.M))
         check('three in the background: a busy loop, a sleep, a sleep ignoring SIGTERM', len(pids) == 3, out)
         log = '/tmp/act.out'
-        start(ACT, log)
+        start(act, log)
         text = wait_log(log, r'^ACTIVITY: busiest sh %s \d+%%$' % pids.get('hog', '-'), 30)
         busy = re.findall(r'^ACTIVITY: busiest sh %s (\d+)%%$' % pids.get('hog', '-'), text, re.M)
         time.sleep(1)
@@ -167,7 +168,7 @@ def main(argv):
 
         # ---- Screenshot ----
         log = '/tmp/shot.out'
-        start(SHOT, log)
+        start(shot_prg, log)
         text = wait_log(log, r'^SCREENSHOT: ready', 40)
         time.sleep(2 * base0.SLOW)
         shot('screenshot-window')
@@ -189,7 +190,7 @@ def main(argv):
         key(('ctrl', 'q'))
         text = wait_log(log, r'^GEM: ended', 30, n0)
         log = '/tmp/shot2.out'
-        start(SHOT, log, ' +-now')
+        start(shot_prg, log, ' +-now')
         text = wait_log(log, r'^GEM: ended', 40)
         check('SCREENSHOT -now: one taken with no window, and it ended',
               re.search(r'^SCREENSHOT: saved /home/gate/Pictures/Screenshot .*\.png 1024x768$', text, re.M)
