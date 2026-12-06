@@ -1,6 +1,5 @@
 /*
- * notepad.c - NOTEPAD.PRG, GemX's text editor: Scintilla in an AESXCL form (X22: AES-X's components; NAppGUI
- * before it)
+ * notepad.c - NOTEPAD.PRG, GemX's text editor: Scintilla in an AESXCL form (X22: AES-X's components)
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
@@ -33,7 +32,7 @@
  * language; chosen again in Settings (AP_LANG), the menus, the title, the tabs and the status line change at once
  * (AESXCL's OnLanguageChange).
  *
- * With AXTRACE or NAPPGUI_TRACE in the environment (the gates', tests/qemu) it says on its standard output what it
+ * With AXTRACE in the environment (the gates', tests/qemu) it says on its standard output what it
  * opened and saved ("NOTEPAD: ...").
  */
 #include <aesxcl.h>
@@ -1440,7 +1439,7 @@ static void i_make_form(void)
 
 int main(int argc, char **argv)
 {
-    app.trace = getenv("AXTRACE") != NULL || getenv("NAPPGUI_TRACE") != NULL;
+    app.trace = getenv("AXTRACE") != NULL;
     if (ax_init(argc, argv) != 0) {
         fprintf(stderr, "NOTEPAD: no AES\n");
         return 1;

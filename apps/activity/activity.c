@@ -18,8 +18,8 @@
  *
  * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), the processes a list view in report style; its
  * words its pack in the bundle (lang/strings.msg, the English, and lang/po/LL.po), in the person's language and
- * again when it changes.  With AXTRACE (or NAPPGUI_TRACE) in the environment (the gates') it says on its standard
- * output what it did ("ACTIVITY: ...").
+ * again when it changes.  With AXTRACE in the environment (the gates') it says on its standard output what it did
+ * ("ACTIVITY: ...").
  */
 #include <aesxcl.h>
 #include <dirent.h>
@@ -327,21 +327,13 @@ static void look(double t)
     }
 }
 
-/* the columns' captions, the sorted one with its arrow */
+/* the columns' captions, the sorted one with its arrow in the header (down: the biggest first) */
 static void columns(void)
 {
-    char text[512] = "";
-    size_t at = 0;
-    for (int k = 0; k < NCOLS; k++)
-        at += (size_t)snprintf(text + at, sizeof(text) - at, "%s%s%s", k ? "\n" : "", T(COL_IDS[k]),
-                               k == app.sort_col ? (app.sort_desc ? " \xE2\x96\xBC" : " \xE2\x96\xB2") : "");
-    int w[NCOLS];
-    for (int k = 0; k < NCOLS; k++)
-        w[k] = ax_sections_count(app.list) > k ? ax_section_width(app.list, k) : COL_W[k];
-    AxValue v = { AXV_STR, 0, 0, text };
-    ax_member_set(app.list, "Columns", NULL, 0, &v);
-    for (int k = 0; k < NCOLS; k++)
-        ax_set_section_width(app.list, k, w[k]);
+    for (int k = 0; k < NCOLS; k++) {
+        ax_set_section_text(app.list, k, T(COL_IDS[k]));
+        ax_set_section_sort(app.list, k, k == app.sort_col ? (app.sort_desc ? -1 : 1) : 0);
+    }
 }
 
 static void on_select(AxControl *s, void *d)
@@ -510,8 +502,10 @@ static void make_form(void)
     ax_set_anchors(app.list, AX_AKLEFT | AX_AKTOP | AX_AKRIGHT | AX_AKBOTTOM);
     ax_set_row_select(app.list, 1);
     ax_set_grid_lines(app.list, 1);
-    for (int k = 0; k < NCOLS; k++)
+    for (int k = 0; k < NCOLS; k++) {
         ax_columns_add(app.list, T(COL_IDS[k]), COL_W[k]);
+        ax_set_section_alignment(app.list, k, k ? AX_TARIGHTJUSTIFY : AX_TALEFTJUSTIFY);  /* (the numbers right) */
+    }
     ax_on_select(app.list, on_select, NULL);
     ax_on_column_click(app.list, on_column, NULL);
 
@@ -539,7 +533,7 @@ static void make_form(void)
 
 int main(int argc, char **argv)
 {
-    app.trace = getenv("AXTRACE") != NULL || getenv("NAPPGUI_TRACE") != NULL;
+    app.trace = getenv("AXTRACE") != NULL;
     app.sort_col = 2;
     app.sort_desc = 1;
     app.hz = (double)sysconf(_SC_CLK_TCK);

@@ -21,7 +21,7 @@
  *
  * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), its words its pack in the bundle (lang/
  * strings.msg, the English, and lang/po/LL.po), in the person's language and again when it changes.  With AXTRACE
- * (or NAPPGUI_TRACE) in the environment (the gates') it says on its standard output what it did ("MUSIC: ...").
+ * in the environment (the gates') it says on its standard output what it did ("MUSIC: ...").
  */
 #include <aesxcl.h>
 #include <dirent.h>
@@ -304,26 +304,21 @@ static void mark_rows(void)
     ax_end_update(app.list);
 }
 
-/* the columns' titles, the sorted one's marked by an arrow */
+/* the columns' titles (made the first time: the time right-aligned), the sorted one's marked by its header's
+ * arrow */
 static void columns(void)
 {
     static const char *const ids[NCOLS] = { "TXT_COL_TITLE", "TXT_COL_ARTIST", "TXT_COL_ALBUM", "TXT_COL_TIME" };
-    int widths[NCOLS];
-    char text[512] = "";
-    size_t at = 0;
-    int had = ax_sections_count(app.list) == NCOLS;
+    static const int w0[NCOLS] = { 230, 150, 150, 60 };
+    if (ax_sections_count(app.list) != NCOLS)
+        for (int k = 0; k < NCOLS; k++) {
+            ax_columns_add(app.list, T(ids[k]), w0[k]);
+            ax_set_section_alignment(app.list, k, k == 3 ? AX_TARIGHTJUSTIFY : AX_TALEFTJUSTIFY);
+        }
     for (int k = 0; k < NCOLS; k++) {
-        static const int w0[NCOLS] = { 230, 150, 150, 60 };
-        widths[k] = had ? ax_section_width(app.list, k) : w0[k];
-        at += (size_t)snprintf(text + at, sizeof(text) - at, "%s%s%s", k ? "\n" : "", T(ids[k]),
-                               k != app.sort_col ? "" : app.sort_desc ? " \xE2\x96\xBC" : " \xE2\x96\xB2");
-        if (at >= sizeof(text))
-            at = sizeof(text) - 1;
+        ax_set_section_text(app.list, k, T(ids[k]));
+        ax_set_section_sort(app.list, k, k != app.sort_col ? 0 : app.sort_desc ? -1 : 1);
     }
-    AxValue v = { AXV_STR, 0, 0, text };
-    ax_member_set(app.list, "Columns", NULL, 0, &v);
-    for (int k = 0; k < NCOLS; k++)
-        ax_set_section_width(app.list, k, widths[k]);
 }
 
 static int selected(void)
@@ -836,7 +831,7 @@ static void make_form(void)
 int main(int argc, char **argv)
 {
     const char *home = getenv("HOME");
-    app.trace = getenv("AXTRACE") != NULL || getenv("NAPPGUI_TRACE") != NULL;
+    app.trace = getenv("AXTRACE") != NULL;
     app.playing = -1;
     app.sort_col = -1;                      /* no column's: artist, album, track and title */
     snprintf(app.music, sizeof(app.music), "%s/Music", home && *home ? home : "/tmp");

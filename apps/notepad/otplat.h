@@ -68,6 +68,9 @@ void otplat_invalidate_rect(void *wid, double left, double top, double right, do
 void otplat_clip_put(const char *text, size_t len);
 char *otplat_clip_get(size_t *len);
 
+/* the AES's double click's time (otclip.c): a press of one click is told that long after it was made (ms) */
+unsigned int otplat_dclick_ms(void);
+
 #ifdef __cplusplus
 }
 #endif

@@ -5,7 +5,7 @@ Vision, WPE's module, libpim): the target's compilers from tools/pkg.py's enviro
                                     at a time; an object newer than its source kept
     link(args, what)                the C++ driver with LDFLAGS and ARGS
 
-(X22: from tools/nappgui.py, which NAppGUI's going took with it.)
+(X22: these were the old toolkit build's, gone with it.)
 
 SPDX-License-Identifier: GPL-2.0-or-later
 """

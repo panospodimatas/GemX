@@ -73,7 +73,7 @@ GemX runs on x86-64 and Arm64 today. i386, PowerPC, 32-bit Arm and both RISC-Vs,
 
 **Single source code. Compile everywhere, run everywhere.**
 
-AES-X takes the AES and the VDI out of the Atari and puts them on every desk. Its AESXCL is a full set of VCL-style components (buttons, grids, tree views, calendars, menus, the lot) built as AES objects, and on each system they wear that system's own theme, so nobody at the party guesses they grew up on an Atari. Write in C, in C++ the C++Builder way, in Pascal the Delphi way (gxPascal) or in Basic the VB6 way (gxBasic): same forms, same components, same source. Windows runs it today, GemX is moving in right now, and Linux, BSD and macOS are queuing politely behind.
+AES-X takes the AES and the VDI out of the Atari and puts them on every desk. Its AESXCL is a full set of VCL-style components (buttons, grids, tree views, calendars, menus, the lot) built as AES objects, and on each system they wear that system's own theme, so nobody at the party guesses they grew up on an Atari. Write in C, in C++ the C++Builder way, in Pascal the Delphi way (gxPascal) or in Basic the VB6 way (gxBasic): same forms, same components, same source. Windows runs it today, and on GemX every application of the system's own is written with it: Notepad, NetSurf, Preview, Movies, Music, Calendar, Contacts, Reminders, Notes, Archives, Activity and Screenshot. Linux, BSD and macOS are queuing politely behind.
 
 **Web is supported! Compile for WebAssembly!**
 

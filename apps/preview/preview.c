@@ -16,14 +16,14 @@
  *   File: Open... ^O, Quit ^Q
  *   View: Zoom in ^+, Zoom out ^-, Actual size ^0, Fit ^9
  *   Go: Next page (Page Down, Space), Previous page (Page Up), First page (Home), Last page (End)
- * The arrow keys scroll the view.
+ * The arrow keys scroll the view, and so does the mouse's wheel (the horizontal one sideways).
  *
  * The view is an AESXCL paint box: the page (or the picture) drawn once at the zoom into a Cairo image, and that
  * put on the paint box's canvas by Cairo (an image surface over the canvas's pixels) where the scroll bars say.
  *
  * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), its words its pack in the bundle (lang/
  * strings.msg, the English, and lang/po/LL.po), in the person's language and again when it changes.  With AXTRACE
- * (or NAPPGUI_TRACE) in the environment (the gates') it says on its standard output what it did ("PREVIEW: ...").
+ * in the environment (the gates') it says on its standard output what it did ("PREVIEW: ...").
  */
 #include <aesxcl.h>
 #include <cairo.h>
@@ -409,6 +409,15 @@ static void on_scroll(AxControl *s, void *d)
     ax_repaint(app.view);
 }
 
+/* the wheel: an arrow key's step a line, the horizontal wheel sideways */
+static void on_wheel(AxControl *s, unsigned shift, int lines, int x, int y, int *handled, void *d)
+{
+    if (shift & AX_SSHWHEEL)
+        scroll_by(lines * STEP, 0);
+    else
+        scroll_by(0, lines * STEP);
+}
+
 /* the form's keys first (KeyPreview): the pages, the zoom, the arrows -- by their scan codes (a PC's set 1, and
  * TOS's own with Control) */
 static void on_key(AxControl *s, uint16_t *key, unsigned shift, void *d)
@@ -593,6 +602,7 @@ static void make_form(void)
 
     app.view = ax_create(AX_PAINTBOX, f, "View");
     ax_on_paint(app.view, on_paint, NULL);
+    ax_on_mouse_wheel(app.view, on_wheel, NULL);
     app.vbar = ax_create(AX_SCROLLBAR, f, "VScroll");
     ax_set_sb_kind(app.vbar, AX_SBVERTICAL);
     ax_set_tab_stop(app.vbar, 0);
@@ -641,7 +651,7 @@ static void make_form(void)
 
 int main(int argc, char **argv)
 {
-    app.trace = getenv("AXTRACE") != NULL || getenv("NAPPGUI_TRACE") != NULL;
+    app.trace = getenv("AXTRACE") != NULL;
     app.argc = argc;
     app.argv = argv;
     app.zoom = 1;

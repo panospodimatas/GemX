@@ -4,12 +4,13 @@
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
  *
- * What NAppGUI's web view was (gem/nappgui/osgui/osweb.c), on AESXCL's components: a TPaintBox the engine draws
+ * A web view on AESXCL's components: a TPaintBox the engine draws
  * in with cairo (over the paint's own pixels), a vertical and a horizontal TScrollBar beside it, the paint box's
  * mouse and keys given to the page, and the engine's news (its title, address, status line, fetching) given to
  * the program's calls.  The program's TTimer calls webview_tick often (every 20 ms): the engine's timers and
- * fetches run there, the page is drawn again when the engine asked, and the mouse resting over the page is told
- * to it (links' pointer and status line).
+ * fetches run there and the page is drawn again when the engine asked.  The mouse moving over the page with no
+ * button held (AESXCL's OnMouseOver) is told to it (links' pointer and status line), and so is its leaving; the
+ * wheel scrolls it.
  */
 #ifndef NETSURF_WEBVIEW_H
 #define NETSURF_WEBVIEW_H
@@ -39,10 +40,9 @@ void webview_tick(WebView *wv);                     /* the engine's turn: often,
 void webview_resized(WebView *wv);                  /* its form was sized again */
 void webview_focus(WebView *wv);                    /* the keys to the page */
 
-/* scrap.c: GEM's side -- the scrap (SCRAP.TXT) and the mouse */
+/* scrap.c: GEM's side -- the scrap (SCRAP.TXT) and the mouse's pointer */
 char *ns_clip_get(void *data, size_t *len);
 void ns_clip_put(void *data, const char *text, size_t len);
-int ns_gem_mouse(short win, int *mx, int *my, int *wx, int *wy);    /* 1: win the top window, no button held */
 void ns_gem_pointer(enum nsembed_pointer shape);
 
 #endif

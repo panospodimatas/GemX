@@ -7,11 +7,11 @@
  *     REMINDERS
  *
  * One window: on the left the reminders, each with its box (ticked: done), the ones to do first by when they are
- * due (the ones done shown only when asked for); on the right the one selected, its title, its day and time (or
- * the whole day), its priority, its notes, and Save.  The reminders are libpim's (lib/pim: a VTODO each under
- * ~/.local/share/gemx/pim/reminders, what the form does not show kept), synced with a CalDAV server's calendar of
- * to-dos (apps/pimui; the calendar's account when they have none of their own).  The folder is read again when it
- * changes (a sync, Calendar's import of an .ics with to-dos).
+ * due (late ones red, the ones done grey and shown only when asked for); on the right the one selected, its
+ * title, its day and time (or the whole day), its priority, its notes, and Save.  The reminders are libpim's
+ * (lib/pim: a VTODO each under ~/.local/share/gemx/pim/reminders, what the form does not show kept), synced with
+ * a CalDAV server's calendar of to-dos (apps/pimui; the calendar's account when they have none of their own).  The
+ * folder is read again when it changes (a sync, Calendar's import of an .ics with to-dos).
  *
  * The menus (GEM's bar, under the program's name):
  *   File: New reminder ^N, Sync now ^R, Account..., Quit ^Q
@@ -19,7 +19,7 @@
  *
  * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), its words its pack in the bundle (lang/
  * strings.msg, the English, and lang/po/LL.po), in the person's language and again when it changes.  With AXTRACE
- * (or NAPPGUI_TRACE) in the environment (the gates') it says on its standard output what it did ("REMINDERS: ...").
+ * in the environment (the gates') it says on its standard output what it did ("REMINDERS: ...").
  */
 #include <aesxcl.h>
 #include <limits.h>
@@ -139,6 +139,15 @@ static void due_text(const PimTodo *t, char *out, size_t n)
         snprintf(out, n, "%s %s", d, h);
 }
 
+/* past its due time (a whole day's: past that day), not done */
+static int late(const PimTodo *t)
+{
+    time_t now = time(NULL);
+    if (!t->has_due || t->done)
+        return 0;
+    return t->due_allday ? t->due + 86400 <= now : t->due <= now;
+}
+
 static void show(const PimTodo *t)
 {
     static const PimTodo none;
@@ -188,6 +197,10 @@ static void fill_list(void)
             snprintf(text, sizeof(text), "%s", t->summary[0] ? t->summary : T("TXT_UNTITLED"));
         ax_items_add(app.list, text);
         ax_set_item_checked(app.list, app.nshown, t->done);
+        if (t->done)
+            ax_set_item_color(app.list, app.nshown, 0x8C8C8C);     /* (grey: rgb 140, 140, 140) */
+        else if (late(t))
+            ax_set_item_color(app.list, app.nshown, 0xC80000);     /* (red: rgb 200, 0, 0) */
         if (app.current[0] && !strcmp(t->uid, app.current))
             sel = app.nshown;
         app.shown[app.nshown++] = k;
@@ -523,7 +536,7 @@ static void make_form(void)
 
 int main(int argc, char **argv)
 {
-    app.trace = getenv("AXTRACE") != NULL || getenv("NAPPGUI_TRACE") != NULL;
+    app.trace = getenv("AXTRACE") != NULL;
     if (ax_init(argc, argv) != 0) {
         fprintf(stderr, "REMINDERS: no AES\n");
         return 1;

@@ -1,15 +1,14 @@
 /*
- * scrap.c - NETSURF.PRG's side of GEM: the clipboard (GEM's scrap), the mouse and its pointer
+ * scrap.c - NETSURF.PRG's side of GEM: the clipboard (GEM's scrap) and the mouse's pointer
  *
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
  *
  * The scrap directory's SCRAP.TXT (scrp_read), as the AES's edit fields
  * and NOTEPAD.PRG have it (apps/notepad/otclip.c): UTF-8, as all text.
- * The mouse where it rests (graf_mkstate: AESXCL's paint box hears of it
- * only with a button held) and the pointer's shape (graf_mouse), for the
- * page's links (webview.c).  Apart from the rest, as <aes.h> is the AES's
- * own and aesxcl.h is kept free of it.
+ * The pointer's shape (graf_mouse), for the page's links (webview.c).
+ * Apart from the rest, as <aes.h> is the AES's own and aesxcl.h is kept
+ * free of it.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -19,7 +18,6 @@
 
 char *ns_clip_get(void *data, size_t *len);
 void ns_clip_put(void *data, const char *text, size_t len);
-int ns_gem_mouse(short win, int *mx, int *my, int *wx, int *wy);
 void ns_gem_pointer(enum nsembed_pointer shape);
 
 static int i_scrap(char *path, size_t size)
@@ -69,20 +67,6 @@ void ns_clip_put(void *data, const char *text, size_t len)
         fwrite(text, 1, len, f);
         fclose(f);
     }
-}
-
-/* the mouse on the screen and the origin of win's work area: 1 when win is the top window, the mouse over it
- * and no button held */
-int ns_gem_mouse(short win, int *mx, int *my, int *wx, int *wy)
-{
-    short top = 0, d1, d2, d3, x, y, b, k, ox, oy, ow, oh;
-    if (win <= 0 || !wind_get(0, WF_TOP, &top, &d1, &d2, &d3) || top != win)
-        return 0;
-    graf_mkstate(&x, &y, &b, &k);
-    if (b != 0 || wind_find(x, y) != win || !wind_get(win, WF_WORKXYWH, &ox, &oy, &ow, &oh))
-        return 0;
-    *mx = x, *my = y, *wx = ox, *wy = oy;
-    return 1;
 }
 
 void ns_gem_pointer(enum nsembed_pointer shape)

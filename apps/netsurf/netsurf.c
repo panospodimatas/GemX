@@ -6,7 +6,7 @@
  *
  * The bare-metal edition's (apps/netsurf), GemX's NetSurf since 2026-11-17: /Applications/NetSurf.gbx/NetSurf.prg,
  * its engine libnsembed.so.0 (recipes/netsurf/embed), in place of NetSurf's GTK 3 front end; on AESXCL (AES-X's
- * components, aesxcl.h) since X22, on NAppGUI before.  Its first page may be a path from the root
+ * components, aesxcl.h) since X22.  Its first page may be a path from the root
  * ("/home/name/page.html"), as its file selector's choice.
  *
  * The window: a row of buttons (back, forward, reload, stop, home) and the address field, the page (webview.c:
@@ -16,7 +16,7 @@
  *   Navigate: Back Alt+Left, Forward Alt+Right, Reload ^R, Stop Esc, Home Alt+Home
  * The engine's timers and fetches run in a TTimer, every 20 ms.  The page it opens first is its argument -- an
  * address or a path (openurl's, the Desktop's WEB.INF browser) -- else about:welcome; "-v" first: NetSurf's
- * log on the standard error.  With AXTRACE (or NAPPGUI_TRACE) in the environment it says on its standard output
+ * log on the standard error.  With AXTRACE in the environment it says on its standard output
  * what it showed ("NETSURF: shown <address> \"<title>\""), for the gates (tests/qemu/app13.py, web1.py).  Its own
  * words -- the menus', the buttons' -- are its pack in the bundle (lang/strings.msg, the English, and lang/po/
  * LL.po), in the person's language, and again when it changes (AP_LANG).
@@ -311,7 +311,7 @@ int main(int argc, char **argv)
     const char *first = NULL;
     int a = 1, e;
 
-    app.trace = getenv("AXTRACE") != NULL || getenv("NAPPGUI_TRACE") != NULL;
+    app.trace = getenv("AXTRACE") != NULL;
     app.shown[0] = app.shown[1] = app.shown[2] = -1;
     /* -v first: NetSurf's log on the standard error (its fetches, curl's words) */
     if (argc > 1 && strcmp(argv[1], "-v") == 0) {

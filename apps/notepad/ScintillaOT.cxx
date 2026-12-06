@@ -9,14 +9,16 @@
 // Surface) into a picture of the paint box's size, the part it said was to
 // be drawn again, and the paint box's OnPaint puts that picture on its
 // canvas (ax_cv_pixels); the left button pressed, dragged and let go (the
-// paint box's OnMouseDown, OnMouseMove, OnMouseUp); the keys the program's
+// paint box's OnMouseDown, OnMouseMove, OnMouseUp; a double click by
+// ax_mouse_clicks), the wheel (OnMouseWheel); the keys the program's
 // form gives it (its KeyPreview: sciview_key, a key of Scintilla's key map --
 // arrows, Home, Ctrl+arrows, Backspace ...; sciview_char, a character typed
 // as UTF-8); two TScrollBars beside it, Scintilla's top line and x offset;
 // the clipboard AESXCL's (otclip.c); the timers sciview_tick's, called by
-// the program's TTimer.  What Scintilla asks of the screen while it works is
-// noted and done once its work is over (Flush).  No call tips, no context
-// menu, no autocompletion list: NOTEPAD.PRG uses none.
+// the program's TTimer (which runs on while a button is held: the scroll
+// past an edge while selecting).  What Scintilla asks of the screen while
+// it works is noted and done once its work is over (Flush).  No call tips,
+// no context menu, no autocompletion list: NOTEPAD.PRG uses none.
 
 #include <cassert>
 #include <cstddef>
@@ -403,29 +405,46 @@ public:
 
 	// ---- the paint box's mouse, the form's keys, the bars ----
 
+	// GEM's double click comes as one press (clicks 2, at once, the first press not told); a press of one
+	// click comes once the double click's time has run out (gem/server/gem.c: 150 + (4 - speed) * 80 ms,
+	// evnt_dclick's speed).  Scintilla counts its double and triple clicks by the presses' times
+	// (ButtonDownWithModifiers: within Platform::DoubleClickTime of the last, near it): a double click is given to it
+	// as its two presses, and a press of one click at the time it was made.
 	void Mouse(int what, int button, unsigned shift, int x, int y) {
 		if (button != AX_MBLEFT)
 			return;
 		const Point pt(static_cast<XYPOSITION>(x), static_cast<XYPOSITION>(y));
+		const unsigned int now = Now();
 		busy++;
 		try {
 			if (what == 0) {
 				SetFocusState(true);
-				ButtonDownWithModifiers(pt, Now(), KeyModOf(shift));
+				if (ax_mouse_clicks() >= 2) {
+					ButtonDownWithModifiers(pt, now - 1, KeyModOf(shift));      // (its first press)
+					ButtonUpWithModifiers(pt, now - 1, KeyModOf(shift));
+					ButtonDownWithModifiers(pt, now, KeyModOf(shift));
+				} else {
+					ButtonDownWithModifiers(pt, now - otplat_dclick_ms(), KeyModOf(shift));
+				}
 			} else if (what == 1) {
-				ButtonMoveWithModifiers(pt, Now(), KeyModOf(shift));
+				ButtonMoveWithModifiers(pt, now, KeyModOf(shift));
 			} else {
-				ButtonUpWithModifiers(pt, Now(), KeyModOf(shift));
+				ButtonUpWithModifiers(pt, now, KeyModOf(shift));
 			}
 		} catch (...) {
 			errorStatus = Status::Failure;
 		}
 		busy--;
-		// held past an edge: the scroll there (Scintilla's timer while the button is down, AESXCL's held mouse)
-		if (what == 1 && FineTickerRunning(TickReason::scroll))
-			Tick();
+		Flush();
+	}
+	// the wheel: Scintilla's lines (SCI_LINESCROLL), 3 a notch (as its Windows platform has them by default); the
+	// horizontal wheel 3 columns a notch
+	void Wheel(unsigned shift, int lines) {
+		if (shift & AX_SSHWHEEL)
+			WndProc(Message::LineScroll, static_cast<uptr_t>(static_cast<sptr_t>(lines) * 3), 0);
 		else
-			Flush();
+			WndProc(Message::LineScroll, 0, static_cast<sptr_t>(lines) * 3);
+		Flush();
 	}
 	int Key(uint16_t key, unsigned shift) {
 		bool ctrl = false;
@@ -512,6 +531,10 @@ void i_OnUp(AxControl *, int button, unsigned shift, int x, int y, void *data) {
 	Of(data)->Mouse(2, button, shift, x, y);
 }
 
+void i_OnWheel(AxControl *, unsigned shift, int lines, int, int, int *, void *data) {
+	Of(data)->Wheel(shift, lines);
+}
+
 void i_OnVScroll(AxControl *c, void *data) {
 	Of(data)->Scrolled(true, ax_position(c));
 }
@@ -548,6 +571,7 @@ SciView *sciview_create(AxControl *parent, const char *name) {
 	ax_on_mouse_down(sci->pb, i_OnDown, s);
 	ax_on_mouse_move(sci->pb, i_OnMove, s);
 	ax_on_mouse_up(sci->pb, i_OnUp, s);
+	ax_on_mouse_wheel(sci->pb, i_OnWheel, s);
 	sci->clientW = ax_width(sci->pb);
 	sci->clientH = ax_height(sci->pb);
 	return s;

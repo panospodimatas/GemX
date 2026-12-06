@@ -4,16 +4,17 @@
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
  *
- * NAppGUI's web view (gem/nappgui/osgui/osweb.c) on AESXCL (webview.h says what it is).  The page's own
- * coordinates are the view's plus its scroll, which is the scroll bars' positions: (0, 0) the page's top left.
- * The engine asks for drawing (redraw: the paint box painted again at the next tick, whole), for its size (the
- * paint box's) and its scroll; it tells the page's whole size (the scroll bars' range).  The paint box's OnPaint
- * gives the engine a cairo context over the paint's pixels (0xAARRGGBB, cairo's ARGB32), white under the page.
- * Its mouse (down, moved with the button held, up) goes to the page; the mouse resting over it is found at each
- * tick (scrap.c: GEM's graf_mkstate) and goes to the page as a move, and the page's pointer shape is GEM's
- * pointer while it is over the page.  Its keys (it has the focus when clicked: TabStop) go to the page first --
- * a form's field, a selection -- and what the page does not take scrolls: the arrows, Page Up and Down, Space,
- * Home and End; Backspace goes back.  The menus' shortcuts (Ctrl and Alt with keys, Escape) are left to them.
+ * A web view on AESXCL (webview.h says what it is).  The page's own coordinates are the view's plus its scroll,
+ * which is the scroll bars' positions: (0, 0) the page's top left.  The engine asks for drawing (redraw: the
+ * paint box painted again at the next tick, whole), for its size (the paint box's) and its scroll; it tells the
+ * page's whole size (the scroll bars' range).  The paint box's OnPaint gives the engine a cairo context over the
+ * paint's pixels (0xAARRGGBB, cairo's ARGB32), white under the page.  Its mouse (down, moved with the button
+ * held, up; the left button or the right) goes to the page; the mouse moving over it with no button held
+ * (OnMouseOver) goes to the page as a move, and the page's pointer shape is GEM's pointer while it is over the
+ * page (the mouse gone from it: the arrow again).  The wheel scrolls it, 3 lines a notch, the horizontal wheel
+ * sideways.  Its keys (it has the focus when clicked: TabStop) go to the page first -- a form's field, a
+ * selection -- and what the page does not take scrolls: the arrows, Page Up and Down, Space, Home and End;
+ * Backspace goes back.  The menus' shortcuts (Ctrl and Alt with keys, Escape) are left to them.
  */
 #include <cairo.h>
 #include <ctype.h>
@@ -29,8 +30,8 @@ struct WebView {
     struct webview_host host;
     int due;                    /* to be drawn again */
     int width, height;          /* the page's whole size */
-    int held;                   /* a button held on the page (its moves come from the paint box) */
-    int over, ox, oy;           /* the mouse resting over the page, where it was last told */
+    int held;                   /* a button held on the page (its moves come from the paint box): 1 left, 2 right */
+    int over;                   /* the mouse over the page (its pointer the page's) */
     enum nsembed_pointer shape; /* the pointer the page asked for */
     int shown_shape;            /* GEM's pointer as last set: -1 not ours */
 };
@@ -161,9 +162,11 @@ static void on_paint(AxControl *s, void *d)
     cairo_surface_destroy(sf);
 }
 
-static int i_buttons(unsigned shift)
+/* AESXCL's button (AX_MBNONE: none) and Shift, Control, Alt as NetSurf's */
+static int i_buttons(int button, unsigned shift)
 {
-    return NSEMBED_BUTTON1 | (shift & AX_SSSHIFT ? NSEMBED_SHIFT : 0) | (shift & AX_SSCTRL ? NSEMBED_CTRL : 0) |
+    int b = button == AX_MBRIGHT ? NSEMBED_BUTTON2 : button == AX_MBNONE ? 0 : NSEMBED_BUTTON1;
+    return b | (shift & AX_SSSHIFT ? NSEMBED_SHIFT : 0) | (shift & AX_SSCTRL ? NSEMBED_CTRL : 0) |
            (shift & AX_SSALT ? NSEMBED_ALT : 0);
 }
 
@@ -171,37 +174,65 @@ static void on_down(AxControl *s, int button, unsigned shift, int x, int y, void
 {
     WebView *wv = d;
     int sx, sy;
-    (void)button;
     ax_set_focus(s);
     if (!wv->ns)
         return;
-    wv->held = 1;
+    wv->held = button == AX_MBRIGHT ? 2 : 1;
     i_scroll_get(wv, &sx, &sy);
     nsembed_focus(wv->ns, 1);
-    nsembed_mouse(wv->ns, NSEMBED_MOUSE_DOWN, i_buttons(shift), x + sx, y + sy);
+    nsembed_mouse(wv->ns, NSEMBED_MOUSE_DOWN, i_buttons(button, shift), x + sx, y + sy);
 }
 
 static void on_move(AxControl *s, int button, unsigned shift, int x, int y, void *d)
 {
     WebView *wv = d;
     int sx, sy;
-    (void)s, (void)button;
+    (void)s;
     if (!wv->ns)
         return;
     i_scroll_get(wv, &sx, &sy);
-    nsembed_mouse(wv->ns, NSEMBED_MOUSE_MOVE, i_buttons(shift), x + sx, y + sy);
+    nsembed_mouse(wv->ns, NSEMBED_MOUSE_MOVE, i_buttons(button, shift), x + sx, y + sy);
 }
 
 static void on_up(AxControl *s, int button, unsigned shift, int x, int y, void *d)
 {
     WebView *wv = d;
     int sx, sy;
-    (void)s, (void)button;
+    (void)s;
     wv->held = 0;
     if (!wv->ns)
         return;
     i_scroll_get(wv, &sx, &sy);
-    nsembed_mouse(wv->ns, NSEMBED_MOUSE_UP, i_buttons(shift), x + sx, y + sy);
+    nsembed_mouse(wv->ns, NSEMBED_MOUSE_UP, i_buttons(button, shift), x + sx, y + sy);
+}
+
+/* the mouse over the page, no button held: told to it as a move (a link's pointer, its address on the status
+ * line), the pointer the page's while it is over it; x = y = -1: the mouse left it (to another control, another
+ * window, or a button pressed) -- a move off the page told, GEM's arrow again */
+static void on_over(AxControl *s, int button, unsigned shift, int x, int y, void *d)
+{
+    WebView *wv = d;
+    int sx, sy;
+    (void)s, (void)button;
+    if (!wv->ns || wv->held)
+        return;
+    if (x == -1 && y == -1) {
+        if (!wv->over)
+            return;
+        wv->over = 0;
+        nsembed_mouse(wv->ns, NSEMBED_MOUSE_MOVE, i_buttons(AX_MBNONE, shift), -1, -1);
+        if (wv->shown_shape != NSEMBED_POINTER_DEFAULT && wv->shown_shape != -1)
+            ns_gem_pointer(NSEMBED_POINTER_DEFAULT);
+        wv->shown_shape = -1;
+        return;
+    }
+    wv->over = 1;
+    i_scroll_get(wv, &sx, &sy);
+    nsembed_mouse(wv->ns, NSEMBED_MOUSE_MOVE, i_buttons(AX_MBNONE, shift), x + sx, y + sy);
+    if ((int)wv->shape != wv->shown_shape) {
+        wv->shown_shape = (int)wv->shape;
+        ns_gem_pointer(wv->shape);
+    }
 }
 
 static void on_scrolled(AxControl *s, void *d)
@@ -222,6 +253,17 @@ static void i_scroll_by(WebView *wv, int dx, int dy)
     if (y > wv->height - h)
         y = wv->height - h;
     h_set_scroll(wv, x < 0 ? 0 : x, y < 0 ? 0 : y);
+}
+
+/* the wheel: 3 lines a notch (the horizontal wheel sideways) */
+static void on_wheel(AxControl *s, unsigned shift, int lines, int x, int y, int *handled, void *d)
+{
+    WebView *wv = d;
+    (void)s, (void)x, (void)y, (void)handled;
+    if (shift & AX_SSHWHEEL)
+        i_scroll_by(wv, lines * 3 * LINE, 0);
+    else
+        i_scroll_by(wv, 0, lines * 3 * LINE);
 }
 
 /* GEM's keys (scan << 8 | ASCII, AESXCL's: a PC's End) as NetSurf's: 0 not one of the page's here */
@@ -350,6 +392,8 @@ WebView *webview_create(AxControl *parent, int left, int top, int width, int hei
     ax_on_mouse_down(wv->box, on_down, wv);
     ax_on_mouse_move(wv->box, on_move, wv);
     ax_on_mouse_up(wv->box, on_up, wv);
+    ax_on_mouse_over(wv->box, on_over, wv);
+    ax_on_mouse_wheel(wv->box, on_wheel, wv);
     ax_on_key_down(wv->box, on_key_down, wv);
     ax_on_key_press(wv->box, on_key_press, wv);
     ax_on_change(wv->hbar, on_scrolled, wv);
@@ -409,42 +453,11 @@ void webview_resized(WebView *wv)
     wv->due = 1;
 }
 
-/* the mouse resting over the page: told to it as a move (a link's pointer, its address on the status line) */
-static void i_hover(WebView *wv)
-{
-    int mx, my, wx, wy, cx, cy, cw, ch, sx, sy;
-    short win = ax_window(ax_form_of(wv->box));
-    int in = 0;
-    if (!wv->held && ns_gem_mouse(win, &mx, &my, &wx, &wy)) {
-        ax_client_rect(wv->box, &cx, &cy, &cw, &ch);
-        mx -= wx + cx;
-        my -= wy + cy;
-        in = mx >= 0 && my >= 0 && mx < cw && my < ch;
-    }
-    if (in) {
-        if (!wv->over || mx != wv->ox || my != wv->oy) {
-            wv->over = 1, wv->ox = mx, wv->oy = my;
-            i_scroll_get(wv, &sx, &sy);
-            nsembed_mouse(wv->ns, NSEMBED_MOUSE_MOVE, 0, mx + sx, my + sy);
-        }
-        if ((int)wv->shape != wv->shown_shape) {
-            wv->shown_shape = (int)wv->shape;
-            ns_gem_pointer(wv->shape);
-        }
-    } else if (wv->over && !wv->held) {     /* (left: GEM's arrow again) */
-        wv->over = 0;
-        if (wv->shown_shape != NSEMBED_POINTER_DEFAULT && wv->shown_shape != -1)
-            ns_gem_pointer(NSEMBED_POINTER_DEFAULT);
-        wv->shown_shape = -1;
-    }
-}
-
 void webview_tick(WebView *wv)
 {
     nsembed_poll();
     if (!wv || !wv->ns)
         return;
-    i_hover(wv);
     if (wv->due) {
         wv->due = 0;
         ax_repaint(wv->box);

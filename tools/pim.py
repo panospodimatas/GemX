@@ -3,7 +3,7 @@ CalDAV/CardDAV sync on libcurl and libxml2 (X11d4); its API alone exported (pim.
 
     py -I tools\\pim.py                     out\\gemx\\pim\\lib: libpim.so.0, libpim.so, pimsync
 
-(X22: from tools/nappgui.py, which NAppGUI's going took with it.)
+(X22: these were the old toolkit build's, gone with it.)
 
 SPDX-License-Identifier: GPL-2.0-or-later
 """
