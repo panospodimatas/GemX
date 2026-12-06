@@ -1,4 +1,4 @@
-# app12.py - gate app12: Music -- the person's songs in a NAppGUI window, libmpv's sound (owed from X11)
+# app12.py - gate app12: Music -- the person's songs in an AESXCL form (X22), libmpv's sound (owed from X11)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -79,13 +79,13 @@ def main(argv):
         r, out = base0.ssh(cmd, timeout=240 * base0.SLOW)
         check('ffmpeg: three songs in ~/Music (FLAC, Ogg Vorbis, AAC; %d s each)' % LEN, r == 0, out[-600:])
 
-        prg = PRG
+        prg = base0.app_prg('Music')                # (AXAPPS: a build since the disk)
         if os.environ.get('APP12_PRG'):           # (a build tried without a new disk)
             import pim0
             pim0.put(open(os.environ['APP12_PRG'], 'rb').read(), '/tmp/Music.prg', '755')
             prg = '/tmp/Music.prg'
         log = '/tmp/music.out'
-        base0.ssh('cd /tmp; (NAPPGUI_TRACE=1 %s /X %s > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, prg, log),
+        base0.ssh('cd /tmp; (AXTRACE=1 NAPPGUI_TRACE=1 %s /X %s > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, prg, log),
                   timeout=30)
         text = wait_log(log, r'^MUSIC: ready', 90)
         rows = re.findall(r'^MUSIC: song (\d+): (.*?) \| (.*?) \| (.*?) \| (\d+) \| ([\d.]+) s$', text, re.M)

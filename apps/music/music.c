@@ -1,30 +1,31 @@
 /*
- * music.c - MUSIC.PRG, GemX's music player (owed from X11; D23): the person's songs in a NAppGUI window, libmpv's
- * sound
+ * music.c - MUSIC.PRG, GemX's music player (owed from X11; D23; on AESXCL since X22): the person's songs in an
+ * AESXCL form, libmpv's sound
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  *     MUSIC [file]
  *
- * One window: the songs of ~/Music (its folders too, four deep) in a list -- title, artist, album, length, read
- * from each file's tags by FFmpeg (libavformat), the file's name when it has none -- sorted by artist, album, track
- * and title, or by the column clicked; under it the song playing, Previous, Play/Pause, Next, where it is (a bar to
- * move through it), its time and the volume.  A double click or Return plays the song chosen; at its end the next
- * one in the list plays, the list's end the end.  A file given (the Desktop's double click) plays at once, the
- * list's own song if it is one.  The sound is mpv's (libmpv: FFmpeg's decoders, ALSA), with no picture.
+ * One window: the songs of ~/Music (its folders too, four deep) in a list (TListView, report style) -- title,
+ * artist, album, length, read from each file's tags by FFmpeg (libavformat), the file's name when it has none --
+ * sorted by artist, album, track and title, or by the column clicked; under it the song playing, Previous,
+ * Play/Pause, Next, where it is (a bar to move through it), its time and the volume.  A double click or Return
+ * plays the song chosen; at its end the next one in the list plays, the list's end the end.  A file given (the
+ * Desktop's double click) plays at once, the list's own song if it is one.  The sound is mpv's (libmpv: FFmpeg's
+ * decoders, ALSA), with no picture.  mpv's thread only sets a flag; a timer (TTimer) reads its events.
  *
  * The menus (GEM's bar, under the program's name):
  *   File: Open... ^O, Reload the songs ^R, Quit ^Q
  *   Playback: Play / Pause (Space), Next ^Right, Previous ^Left, Forward 10 seconds (Right), Back 10 seconds
- *   (Left), Louder (Up), Softer (Down)
+ *   (Left), Louder, Softer
  *
- * Its words are NAppGUI's resources (res/res_music: English, the default, and el), in the person's language.
- * With NAPPGUI_TRACE in the environment (the gates') it says on its standard output what it did ("MUSIC: ...").
+ * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), its words its pack in the bundle (lang/
+ * strings.msg, the English, and lang/po/LL.po), in the person's language and again when it changes.  With AXTRACE
+ * (or NAPPGUI_TRACE) in the environment (the gates') it says on its standard output what it did ("MUSIC: ...").
  */
-#include <nappgui.h>
-#include <osapp/osmain.h>
-#include <ctype.h>
+#include <aesxcl.h>
 #include <dirent.h>
+#include <limits.h>
 #include <mpv/client.h>
 #include <libavformat/avformat.h>
 #include <libavutil/dict.h>
@@ -36,23 +37,22 @@
 #include <strings.h>
 #include <sys/stat.h>
 #include <time.h>
-#include "res_music.h"
+#include <unistd.h>
 
-#define TAG0 1000
+#define TICK_MS 20
+#define POS_MAX 1000                        /* the position bar's steps */
+#define NCOLS 4
 
-typedef struct _song_t {
+typedef struct Song {
     char *path, *title, *artist, *album;
     int track;
     double length;
 } Song;
 
-typedef struct _app_t {
-    Window *window;
-    Menu *menu;
-    TableView *table;
-    Label *now, *time;
-    Button *prev, *play, *next;
-    Slider *pos, *volume;
+static struct {
+    AxControl *form, *list, *bottom, *now, *prev, *play, *next, *pos, *time, *volume, *timer;
+    AxControl *m_file, *m_open, *m_reload, *m_quit, *m_playback, *m_play, *m_next, *m_prev, *m_forward, *m_back,
+              *m_louder, *m_softer;
     mpv_handle *mpv;
     volatile int events_due;                /* (set by mpv's thread) */
     Song *songs;
@@ -62,30 +62,23 @@ typedef struct _app_t {
     int sort_col, sort_desc;
     double duration, at;
     int paused, loaded;
-    bool_t trace, args_due;
-    uint32_t last_row;
-    double last_click;
-    char cell[512];
+    int setting;                            /* (the bars moved by the program: no seek) */
+    int busy;                               /* (the timer's work under way) */
+    double clicked;                         /* (a row's click: its time, for the double click) */
+    const char *arg;
+    int trace, args_due;
     char music[1024];
-} App;
+} app;
 
-static void i_ui_language(void)
+static const char *T(const char *id)
 {
-    const char *l = getenv("LC_ALL");
-    char lang[8] = { 0 };
-    if (!l || !*l)
-        l = getenv("LANG");
-    for (int k = 0; l && l[k] && l[k] != '.' && l[k] != '@' && l[k] != '_' && k < 7; k++)
-        lang[k] = (char)tolower((unsigned char)l[k]);
-    if (!strcmp(lang, "c") || !strcmp(lang, "posix") || !strncmp(lang, "en", 2))
-        lang[0] = 0;
-    gui_language(lang);
+    return ax_tr(id);
 }
 
-static void i_trace(App *app, const char *fmt, ...)
+static void trace(const char *fmt, ...)
 {
     va_list ap;
-    if (!app->trace)
+    if (!app.trace)
         return;
     va_start(ap, fmt);
     printf("MUSIC: ");
@@ -95,11 +88,26 @@ static void i_trace(App *app, const char *fmt, ...)
     va_end(ap);
 }
 
-static double i_now(void)
+static double now_s(void)
 {
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
     return (double)ts.tv_sec + (double)ts.tv_nsec / 1e9;
+}
+
+/* the bundle's word pack: lang beside the program */
+static void words(void)
+{
+    char exe[PATH_MAX], dir[PATH_MAX + 8];
+    ssize_t n = readlink("/proc/self/exe", exe, sizeof(exe) - 1);
+    if (n <= 0)
+        return;
+    exe[n] = 0;
+    char *sl = strrchr(exe, '/');
+    if (sl)
+        *sl = 0;
+    snprintf(dir, sizeof(dir), "%s/lang", exe);
+    ax_lang_load(dir);
 }
 
 /* ---- the songs ---- */
@@ -107,7 +115,7 @@ static double i_now(void)
 static const char *const AUDIO[] = { "mp3", "flac", "ogg", "oga", "opus", "m4a", "aac", "wav", "wma", "aiff", "aif" };
 #define NAUDIO (int)(sizeof(AUDIO) / sizeof(AUDIO[0]))
 
-static int i_is_audio(const char *name)
+static int is_audio(const char *name)
 {
     const char *dot = strrchr(name, '.');
     if (!dot)
@@ -118,7 +126,7 @@ static int i_is_audio(const char *name)
     return 0;
 }
 
-static char *i_tag(AVFormatContext *fc, const char *key)
+static char *tag(AVFormatContext *fc, const char *key)
 {
     AVDictionaryEntry *e = av_dict_get(fc->metadata, key, NULL, 0);
     for (unsigned k = 0; !e && k < fc->nb_streams; k++)     /* Ogg's and Opus's: the stream's */
@@ -127,7 +135,7 @@ static char *i_tag(AVFormatContext *fc, const char *key)
 }
 
 /* a song's tags and length, its file's name for a title it has not */
-static void i_read(Song *s, const char *path)
+static void song_read(Song *s, const char *path)
 {
     AVFormatContext *fc = NULL;
     memset(s, 0, sizeof(*s));
@@ -135,10 +143,10 @@ static void i_read(Song *s, const char *path)
     if (avformat_open_input(&fc, path, NULL, NULL) == 0) {
         if (avformat_find_stream_info(fc, NULL) >= 0 && fc->duration > 0)
             s->length = (double)fc->duration / AV_TIME_BASE;
-        s->title = i_tag(fc, "title");
-        s->artist = i_tag(fc, "artist");
-        s->album = i_tag(fc, "album");
-        char *t = i_tag(fc, "track");
+        s->title = tag(fc, "title");
+        s->artist = tag(fc, "artist");
+        s->album = tag(fc, "album");
+        char *t = tag(fc, "track");
         s->track = t ? atoi(t) : 0;
         free(t);
         avformat_close_input(&fc);
@@ -156,7 +164,7 @@ static void i_read(Song *s, const char *path)
         s->album = strdup("");
 }
 
-static void i_free(Song *s)
+static void song_free(Song *s)
 {
     free(s->path);
     free(s->title);
@@ -165,7 +173,7 @@ static void i_free(Song *s)
     memset(s, 0, sizeof(*s));
 }
 
-static void i_scan(App *app, const char *dir, int depth)
+static void scan(const char *dir, int depth)
 {
     DIR *d = opendir(dir);
     struct dirent *e;
@@ -181,23 +189,23 @@ static void i_scan(App *app, const char *dir, int depth)
             continue;
         if (S_ISDIR(st.st_mode)) {
             if (depth < 4)
-                i_scan(app, p, depth + 1);
-        } else if (S_ISREG(st.st_mode) && i_is_audio(e->d_name)) {
-            if (app->nsongs == app->cap) {
-                int cap = app->cap ? app->cap * 2 : 64;
-                Song *n = realloc(app->songs, (size_t)cap * sizeof(Song));
+                scan(p, depth + 1);
+        } else if (S_ISREG(st.st_mode) && is_audio(e->d_name)) {
+            if (app.nsongs == app.cap) {
+                int cap = app.cap ? app.cap * 2 : 64;
+                Song *n = realloc(app.songs, (size_t)cap * sizeof(Song));
                 if (!n)
                     break;
-                app->songs = n;
-                app->cap = cap;
+                app.songs = n;
+                app.cap = cap;
             }
-            i_read(&app->songs[app->nsongs++], p);
+            song_read(&app.songs[app.nsongs++], p);
         }
     }
     closedir(d);
 }
 
-static int i_text_cmp(const char *a, const char *b)
+static int text_cmp(const char *a, const char *b)
 {
     if (!*a != !*b)                         /* the ones without one last */
         return *a ? -1 : 1;
@@ -206,128 +214,50 @@ static int i_text_cmp(const char *a, const char *b)
 
 static int g_col, g_desc;
 
-static int i_song_cmp(const void *pa, const void *pb)
+static int song_cmp(const void *pa, const void *pb)
 {
     const Song *a = pa, *b = pb;
     int r = 0;
     switch (g_col) {
-    case 0: r = i_text_cmp(a->title, b->title); break;
-    case 2: r = i_text_cmp(a->album, b->album); break;
+    case 0: r = text_cmp(a->title, b->title); break;
+    case 2: r = text_cmp(a->album, b->album); break;
     case 3: r = a->length < b->length ? -1 : a->length > b->length; break;
     default: break;
     }
     if (!r) {                               /* artist, album, track, title */
-        r = i_text_cmp(a->artist, b->artist);
+        r = text_cmp(a->artist, b->artist);
         if (!r)
-            r = i_text_cmp(a->album, b->album);
+            r = text_cmp(a->album, b->album);
         if (!r)
             r = a->track - b->track;
         if (!r)
-            r = i_text_cmp(a->title, b->title);
+            r = text_cmp(a->title, b->title);
         if (!r)
             r = strcmp(a->path, b->path);
     }
     return g_desc ? -r : r;
 }
 
-static void i_sort(App *app)
+static void sort_songs(void)
 {
-    char *cur = app->playing >= 0 && app->playing < app->nsongs ? app->songs[app->playing].path : NULL;
-    g_col = app->sort_col;
-    g_desc = app->sort_desc;
-    qsort(app->songs, (size_t)app->nsongs, sizeof(Song), i_song_cmp);
+    char *cur = app.playing >= 0 && app.playing < app.nsongs ? app.songs[app.playing].path : NULL;
+    g_col = app.sort_col;
+    g_desc = app.sort_desc;
+    qsort(app.songs, (size_t)app.nsongs, sizeof(Song), song_cmp);
     if (cur)                                /* the one playing followed to its new row */
-        for (int k = 0; k < app->nsongs; k++)
-            if (app->songs[k].path == cur)
-                app->playing = k;
+        for (int k = 0; k < app.nsongs; k++)
+            if (app.songs[k].path == cur)
+                app.playing = k;
 }
 
-static Song *i_current(App *app);
-static int i_selected(App *app);
-
-/* the songs read again; the one playing kept playing: its new row, or the extra one when it is gone */
-static void i_load_songs(App *app)
+static Song *current(void)
 {
-    Song *s = i_current(app);
-    char *cur = s ? strdup(s->path) : NULL;
-    int was_extra = s == &app->extra;
-    for (int k = 0; k < app->nsongs; k++)
-        i_free(&app->songs[k]);
-    app->nsongs = 0;
-    app->playing = -1;
-    i_scan(app, app->music, 0);
-    i_sort(app);
-    if (cur) {
-        for (int k = 0; k < app->nsongs && app->playing < 0; k++)
-            if (!strcmp(app->songs[k].path, cur))
-                app->playing = k;
-        if (app->playing < 0) {
-            if (!was_extra) {
-                i_free(&app->extra);
-                i_read(&app->extra, cur);
-            }
-            app->playing = app->nsongs;
-        }
-        free(cur);
-    }
-    tableview_update(app->table);
-    if (app->nsongs && i_selected(app) < 0) {      /* the first chosen: Return or Play plays it */
-        uint32_t r = app->playing >= 0 && app->playing < app->nsongs ? (uint32_t)app->playing : 0;
-        tableview_select(app->table, &r, 1);
-    }
-    i_trace(app, "%d songs in %s", app->nsongs, app->music);
-    for (int k = 0; k < app->nsongs; k++)
-        i_trace(app, "song %d: %s | %s | %s | %d | %.1f s", k, app->songs[k].title, app->songs[k].artist,
-                app->songs[k].album, app->songs[k].track, app->songs[k].length);
+    if (app.playing >= 0 && app.playing < app.nsongs)
+        return &app.songs[app.playing];
+    return app.playing == app.nsongs && app.extra.path ? &app.extra : NULL;
 }
 
-static Song *i_current(App *app)
-{
-    if (app->playing >= 0 && app->playing < app->nsongs)
-        return &app->songs[app->playing];
-    return app->playing == app->nsongs && app->extra.path ? &app->extra : NULL;
-}
-
-/* ---- mpv ---- */
-
-static void i_wakeup(void *data)
-{
-    App *app = data;
-    __atomic_store_n(&app->events_due, 1, __ATOMIC_RELEASE);
-}
-
-static void i_mpv(App *app)
-{
-    app->mpv = mpv_create();
-    if (!app->mpv)
-        return;
-    mpv_set_option_string(app->mpv, "vid", "no");           /* sound alone: no cover art, no window of mpv's */
-    mpv_set_option_string(app->mpv, "audio-display", "no");
-    mpv_set_option_string(app->mpv, "ao", "alsa");
-    mpv_set_option_string(app->mpv, "idle", "yes");
-    mpv_set_option_string(app->mpv, "input-default-bindings", "no");
-    mpv_set_option_string(app->mpv, "config", "no");
-    mpv_set_option_string(app->mpv, "terminal", "no");
-    if (mpv_initialize(app->mpv) < 0) {
-        mpv_destroy(app->mpv);
-        app->mpv = NULL;
-        return;
-    }
-    mpv_observe_property(app->mpv, 1, "time-pos", MPV_FORMAT_DOUBLE);
-    mpv_observe_property(app->mpv, 2, "duration", MPV_FORMAT_DOUBLE);
-    mpv_observe_property(app->mpv, 3, "pause", MPV_FORMAT_FLAG);
-    mpv_observe_property(app->mpv, 4, "volume", MPV_FORMAT_DOUBLE);
-    mpv_set_wakeup_callback(app->mpv, i_wakeup, app);
-}
-
-static void i_cmd(App *app, const char *a, const char *b, const char *c)
-{
-    const char *cmd[] = { a, b, c, NULL };
-    if (app->mpv)
-        mpv_command(app->mpv, cmd);
-}
-
-static void i_hms(double s, char *out, size_t n)
+static void hms(double s, char *out, size_t n)
 {
     int t = s > 0 ? (int)(s + 0.5) : 0;
     if (t >= 3600)
@@ -336,107 +266,255 @@ static void i_hms(double s, char *out, size_t n)
         snprintf(out, n, "%d:%02d", t / 60, t % 60);
 }
 
-static void i_time_line(App *app)
+/* ---- the list ---- */
+
+/* a row's first column: the one playing marked by a bullet (Noto Sans has no note) */
+static void row_title(int k, char *out, size_t n)
 {
-    char a[16], b[16], t[48];
-    i_hms(app->at, a, sizeof(a));
-    i_hms(app->duration, b, sizeof(b));
-    snprintf(t, sizeof(t), "%s / %s", a, b);
-    label_text(app->time, t);
-    slider_value(app->pos, app->duration > 0 ? (real32_t)(app->at / app->duration) : 0);
+    snprintf(out, n, "%s%s", k == app.playing ? "\xE2\x80\xA2 " : "", app.songs[k].title);
 }
 
-static void i_now_line(App *app)
+/* every row's words again (the songs read or sorted) */
+static void fill_list(void)
 {
-    Song *s = i_current(app);
+    char t[600];
+    ax_begin_update(app.list);
+    ax_items_clear(app.list);
+    for (int k = 0; k < app.nsongs; k++) {
+        row_title(k, t, sizeof(t));
+        int i = ax_items_add(app.list, t);
+        ax_set_sub_item(app.list, i, 0, app.songs[k].artist);
+        ax_set_sub_item(app.list, i, 1, app.songs[k].album);
+        hms(app.songs[k].length, t, sizeof(t));
+        ax_set_sub_item(app.list, i, 2, t);
+    }
+    ax_end_update(app.list);
+}
+
+/* the rows' bullets (the one playing changed) */
+static void mark_rows(void)
+{
+    char t[600];
+    ax_begin_update(app.list);
+    for (int k = 0; k < app.nsongs && k < ax_items_count(app.list); k++) {
+        row_title(k, t, sizeof(t));
+        if (strcmp(ax_item(app.list, k), t))
+            ax_set_item(app.list, k, t);
+    }
+    ax_end_update(app.list);
+}
+
+/* the columns' titles, the sorted one's marked by an arrow */
+static void columns(void)
+{
+    static const char *const ids[NCOLS] = { "TXT_COL_TITLE", "TXT_COL_ARTIST", "TXT_COL_ALBUM", "TXT_COL_TIME" };
+    int widths[NCOLS];
+    char text[512] = "";
+    size_t at = 0;
+    int had = ax_sections_count(app.list) == NCOLS;
+    for (int k = 0; k < NCOLS; k++) {
+        static const int w0[NCOLS] = { 230, 150, 150, 60 };
+        widths[k] = had ? ax_section_width(app.list, k) : w0[k];
+        at += (size_t)snprintf(text + at, sizeof(text) - at, "%s%s%s", k ? "\n" : "", T(ids[k]),
+                               k != app.sort_col ? "" : app.sort_desc ? " \xE2\x96\xBC" : " \xE2\x96\xB2");
+        if (at >= sizeof(text))
+            at = sizeof(text) - 1;
+    }
+    AxValue v = { AXV_STR, 0, 0, text };
+    ax_member_set(app.list, "Columns", NULL, 0, &v);
+    for (int k = 0; k < NCOLS; k++)
+        ax_set_section_width(app.list, k, widths[k]);
+}
+
+static int selected(void)
+{
+    int r = ax_item_index(app.list);
+    return r >= 0 && r < app.nsongs ? r : -1;
+}
+
+/* the songs read again; the one playing kept playing: its new row, or the extra one when it is gone */
+static void load_songs(void)
+{
+    Song *s = current();
+    char *cur = s ? strdup(s->path) : NULL;
+    int was_extra = s == &app.extra;
+    for (int k = 0; k < app.nsongs; k++)
+        song_free(&app.songs[k]);
+    app.nsongs = 0;
+    app.playing = -1;
+    scan(app.music, 0);
+    sort_songs();
+    if (cur) {
+        for (int k = 0; k < app.nsongs && app.playing < 0; k++)
+            if (!strcmp(app.songs[k].path, cur))
+                app.playing = k;
+        if (app.playing < 0) {
+            if (!was_extra) {
+                song_free(&app.extra);
+                song_read(&app.extra, cur);
+            }
+            app.playing = app.nsongs;
+        }
+        free(cur);
+    }
+    fill_list();
+    if (app.nsongs)                         /* the first chosen: Return or Play plays it */
+        ax_set_item_index(app.list, app.playing >= 0 && app.playing < app.nsongs ? app.playing : 0);
+    trace("%d songs in %s", app.nsongs, app.music);
+    for (int k = 0; k < app.nsongs; k++)
+        trace("song %d: %s | %s | %s | %d | %.1f s", k, app.songs[k].title, app.songs[k].artist,
+              app.songs[k].album, app.songs[k].track, app.songs[k].length);
+}
+
+/* ---- mpv ---- */
+
+static void on_wakeup(void *data)
+{
+    (void)data;
+    __atomic_store_n(&app.events_due, 1, __ATOMIC_RELEASE);
+}
+
+static void start_mpv(void)
+{
+    app.mpv = mpv_create();
+    if (!app.mpv)
+        return;
+    mpv_set_option_string(app.mpv, "vid", "no");            /* sound alone: no cover art, no window of mpv's */
+    mpv_set_option_string(app.mpv, "audio-display", "no");
+    mpv_set_option_string(app.mpv, "ao", "alsa");
+    mpv_set_option_string(app.mpv, "idle", "yes");
+    mpv_set_option_string(app.mpv, "input-default-bindings", "no");
+    mpv_set_option_string(app.mpv, "config", "no");
+    mpv_set_option_string(app.mpv, "terminal", "no");
+    if (mpv_initialize(app.mpv) < 0) {
+        mpv_destroy(app.mpv);
+        app.mpv = NULL;
+        return;
+    }
+    mpv_observe_property(app.mpv, 1, "time-pos", MPV_FORMAT_DOUBLE);
+    mpv_observe_property(app.mpv, 2, "duration", MPV_FORMAT_DOUBLE);
+    mpv_observe_property(app.mpv, 3, "pause", MPV_FORMAT_FLAG);
+    mpv_observe_property(app.mpv, 4, "volume", MPV_FORMAT_DOUBLE);
+    mpv_set_wakeup_callback(app.mpv, on_wakeup, NULL);
+}
+
+static void cmd(const char *a, const char *b, const char *c)
+{
+    const char *v[] = { a, b, c, NULL };
+    if (app.mpv)
+        mpv_command(app.mpv, v);
+}
+
+static void time_line(void)
+{
+    char a[16], b[16], t[48];
+    hms(app.at, a, sizeof(a));
+    hms(app.duration, b, sizeof(b));
+    snprintf(t, sizeof(t), "%s / %s", a, b);
+    ax_set_caption(app.time, t);
+    app.setting = 1;
+    ax_set_position(app.pos, app.duration > 0 ? (int)(app.at / app.duration * POS_MAX + 0.5) : 0);
+    app.setting = 0;
+}
+
+static void now_line(void)
+{
+    Song *s = current();
     char t[700];
     if (!s)
-        snprintf(t, sizeof(t), "%s", gui_text(TXT_NOTHING));
+        snprintf(t, sizeof(t), "%s", T("TXT_NOTHING"));
     else if (s->artist[0])
-        snprintf(t, sizeof(t), gui_text(TXT_NOW_BY), s->title, s->artist);
+        snprintf(t, sizeof(t), T("TXT_NOW_BY"), s->title, s->artist);
     else
         snprintf(t, sizeof(t), "%s", s->title);
-    label_text(app->now, t);
+    ax_set_caption(app.now, t);
+}
+
+static void title(void)
+{
+    Song *s = current();
+    char t[700];
+    if (s) {
+        snprintf(t, sizeof(t), T("TXT_TITLE"), s->title);
+        ax_set_caption(app.form, t);
+    } else {
+        ax_set_caption(app.form, T("TXT_MUSIC"));
+    }
 }
 
 /* row's song played (nsongs: the extra one) */
-static void i_play_row(App *app, int row)
+static void play_row(int row)
 {
     Song *s;
-    char t[700];
-    app->playing = row;
-    s = i_current(app);
-    if (!s || !app->mpv)
+    app.playing = row;
+    s = current();
+    if (!s || !app.mpv)
         return;
-    const char *cmd[] = { "loadfile", s->path, NULL };
-    app->at = 0;
-    app->duration = s->length;
-    app->loaded = 0;
-    mpv_command(app->mpv, cmd);
-    mpv_set_property_string(app->mpv, "pause", "no");
-    snprintf(t, sizeof(t), gui_text(TXT_TITLE), s->title);
-    window_title(app->window, t);
-    i_now_line(app);
-    i_time_line(app);
-    if (row < app->nsongs) {
-        uint32_t r = (uint32_t)row;
-        tableview_select(app->table, &r, 1);
-        tableview_focus_row(app->table, r, ekCENTER);
-    }
-    tableview_update(app->table);
-    i_trace(app, "play %d: %s", row, s->path);
+    const char *v[] = { "loadfile", s->path, NULL };
+    app.at = 0;
+    app.duration = s->length;
+    app.loaded = 0;
+    mpv_command(app.mpv, v);
+    mpv_set_property_string(app.mpv, "pause", "no");
+    title();
+    now_line();
+    time_line();
+    if (row < app.nsongs)
+        ax_set_item_index(app.list, row);
+    mark_rows();
+    trace("play %d: %s", row, s->path);
 }
 
-static void i_stop(App *app)
+static void stop(void)
 {
-    i_cmd(app, "stop", NULL, NULL);
-    app->playing = -1;
-    app->at = app->duration = 0;
-    window_title(app->window, gui_text(TXT_MUSIC));
-    i_now_line(app);
-    i_time_line(app);
-    tableview_update(app->table);
+    cmd("stop", NULL, NULL);
+    app.playing = -1;
+    app.at = app.duration = 0;
+    title();
+    now_line();
+    time_line();
+    mark_rows();
 }
 
-static void i_next(App *app, int step)
+static void next(int step)
 {
-    int n = app->playing + step;
-    if (app->playing == app->nsongs || app->playing < 0)     /* the extra one, or none: the list from its start */
-        n = step > 0 ? 0 : app->nsongs - 1;
-    if (n < 0 || n >= app->nsongs) {
-        i_trace(app, "the list's end");
-        i_stop(app);
+    int n = app.playing + step;
+    if (app.playing == app.nsongs || app.playing < 0)      /* the extra one, or none: the list from its start */
+        n = step > 0 ? 0 : app.nsongs - 1;
+    if (n < 0 || n >= app.nsongs) {
+        trace("the list's end");
+        stop();
         return;
     }
-    i_play_row(app, n);
+    play_row(n);
 }
 
-static void i_events(App *app)
+static void events(void)
 {
     for (;;) {
-        mpv_event *ev = mpv_wait_event(app->mpv, 0);
+        mpv_event *ev = mpv_wait_event(app.mpv, 0);
         if (ev->event_id == MPV_EVENT_NONE)
             break;
         switch (ev->event_id) {
         case MPV_EVENT_FILE_LOADED: {
-            char *codec = mpv_get_property_string(app->mpv, "audio-codec-name");
-            Song *s = i_current(app);
-            app->loaded = 1;
-            mpv_get_property(app->mpv, "duration", MPV_FORMAT_DOUBLE, &app->duration);
-            i_trace(app, "playing %s: %s by %s, %.1f s, %s", s ? s->path : "?", s ? s->title : "?",
-                    s && s->artist[0] ? s->artist : "-", app->duration, codec ? codec : "none");
+            char *codec = mpv_get_property_string(app.mpv, "audio-codec-name");
+            Song *s = current();
+            app.loaded = 1;
+            mpv_get_property(app.mpv, "duration", MPV_FORMAT_DOUBLE, &app.duration);
+            trace("playing %s: %s by %s, %.1f s, %s", s ? s->path : "?", s ? s->title : "?",
+                  s && s->artist[0] ? s->artist : "-", app.duration, codec ? codec : "none");
             mpv_free(codec);
             break;
         }
         case MPV_EVENT_END_FILE: {
             mpv_event_end_file *ef = ev->data;
             if (ef->reason == MPV_END_FILE_REASON_ERROR) {
-                Song *s = i_current(app);
-                i_trace(app, "not played %s: %s", s ? s->path : "?", mpv_error_string(ef->error));
-                i_next(app, 1);
+                Song *s = current();
+                trace("not played %s: %s", s ? s->path : "?", mpv_error_string(ef->error));
+                next(1);
             } else if (ef->reason == MPV_END_FILE_REASON_EOF) {
-                i_trace(app, "ended %d", app->playing);
-                i_next(app, 1);
+                trace("ended %d", app.playing);
+                next(1);
             }
             break;
         }
@@ -445,21 +523,23 @@ static void i_events(App *app)
             if (!p->data)
                 break;
             if (!strcmp(p->name, "time-pos")) {
-                double was = app->at;
-                app->at = *(double *)p->data;
-                if ((int)was != (int)app->at)
-                    i_trace(app, "at %d s", (int)app->at);
-                i_time_line(app);
+                double was = app.at;
+                app.at = *(double *)p->data;
+                if ((int)was != (int)app.at)
+                    trace("at %d s", (int)app.at);
+                time_line();
             } else if (!strcmp(p->name, "duration")) {
-                app->duration = *(double *)p->data;
-                i_time_line(app);
+                app.duration = *(double *)p->data;
+                time_line();
             } else if (!strcmp(p->name, "pause")) {
-                app->paused = *(int *)p->data;
-                button_text(app->play, app->paused ? TXT_PLAY : TXT_PAUSE);
-                if (app->loaded)
-                    i_trace(app, "%s", app->paused ? "paused" : "resumed");
+                app.paused = *(int *)p->data;
+                ax_set_caption(app.play, T(app.paused ? "TXT_PLAY" : "TXT_PAUSE"));
+                if (app.loaded)
+                    trace("%s", app.paused ? "paused" : "resumed");
             } else if (!strcmp(p->name, "volume")) {
-                slider_value(app->volume, (real32_t)(*(double *)p->data / 100.0));
+                app.setting = 1;
+                ax_set_position(app.volume, (int)(*(double *)p->data + 0.5));
+                app.setting = 0;
             }
             break;
         }
@@ -471,328 +551,318 @@ static void i_events(App *app)
 
 /* ---- the window ---- */
 
-static void i_OnData(App *app, Event *e)
+/* a row clicked; a double click on a row (its click this moment): that song */
+static void on_row_click(AxControl *s, void *d)
 {
-    switch (event_type(e)) {
-    case ekGUI_EVENT_TBL_NROWS: {
-        uint32_t *n = event_result(e, uint32_t);
-        *n = (uint32_t)app->nsongs;
-        break;
-    }
-    case ekGUI_EVENT_TBL_CELL: {
-        const EvTbPos *pos = event_params(e, EvTbPos);
-        EvTbCell *cell = event_result(e, EvTbCell);
-        const Song *s = pos->row < (uint32_t)app->nsongs ? &app->songs[pos->row] : NULL;
-        app->cell[0] = 0;
-        cell->align = pos->col == 3 ? ekRIGHT : ekLEFT;
-        if (s) {
-            switch (pos->col) {
-            case 0:                         /* the one playing marked: a bullet (Noto Sans has no note) */
-                snprintf(app->cell, sizeof(app->cell), "%s%s", (int)pos->row == app->playing ? "\xE2\x80\xA2 " : "",
-                         s->title);
-                break;
-            case 1: snprintf(app->cell, sizeof(app->cell), "%s", s->artist); break;
-            case 2: snprintf(app->cell, sizeof(app->cell), "%s", s->album); break;
-            default: i_hms(s->length, app->cell, sizeof(app->cell)); break;
-            }
-        }
-        cell->text = app->cell;
-        break;
-    }
-    default:
-        break;
+    app.clicked = now_s();
+}
+
+static void on_dbl_click(AxControl *s, void *d)
+{
+    int r = selected();
+    if (r >= 0 && now_s() - app.clicked < 0.25) {
+        app.clicked = 0;
+        play_row(r);
     }
 }
 
-static int i_selected(App *app)
+static void on_column(AxControl *s, void *d)
 {
-    const ArrSt(uint32_t) *sel = tableview_selected(app->table);
-    if (sel && arrst_size(sel, uint32_t)) {
-        uint32_t r = *arrst_get_const(sel, 0, uint32_t);
-        if (r < (uint32_t)app->nsongs)
-            return (int)r;
-    }
-    return -1;
-}
-
-/* a double click (two presses on one row within half a second): that song */
-static void i_OnRowClick(App *app, Event *e)
-{
-    const EvTbRow *p = event_params(e, EvTbRow);
-    double t = i_now();
-    if (p->row == app->last_row && t - app->last_click < 0.5 && p->row < (uint32_t)app->nsongs) {
-        app->last_click = 0;
-        i_play_row(app, (int)p->row);
+    int col = ax_clicked_section(s);
+    if (col < 0 || col >= NCOLS)
         return;
-    }
-    app->last_row = p->row;
-    app->last_click = t;
-}
-
-static void i_OnHeader(App *app, Event *e)
-{
-    const EvButton *p = event_params(e, EvButton);
-    int col = (int)p->index;
-    if (col == app->sort_col)
-        app->sort_desc = !app->sort_desc;
+    if (col == app.sort_col)
+        app.sort_desc = !app.sort_desc;
     else {
-        app->sort_col = col;
-        app->sort_desc = 0;
+        app.sort_col = col;
+        app.sort_desc = 0;
     }
-    for (uint32_t k = 0; k < 4; k++)
-        tableview_header_indicator(app->table, k, k == (uint32_t)col ? (app->sort_desc ? ekINDDOWN_ARROW : ekINDUP_ARROW) : 0);
-    i_sort(app);
-    tableview_update(app->table);
-    i_trace(app, "sorted by column %d%s", col, app->sort_desc ? ", descending" : "");
+    int sel = selected();
+    char *keep = sel >= 0 ? app.songs[sel].path : NULL;
+    sort_songs();
+    fill_list();
+    columns();
+    for (int k = 0; keep && k < app.nsongs; k++)     /* the one chosen stays chosen */
+        if (app.songs[k].path == keep)
+            ax_set_item_index(app.list, k);
+    trace("sorted by column %d%s", col, app.sort_desc ? ", descending" : "");
 }
 
-static void i_mPlay(App *app, Event *e)
+static void on_play(AxControl *s, void *d)
 {
-    unref(e);
-    if (i_current(app))
-        i_cmd(app, "cycle", "pause", NULL);
+    if (current())
+        cmd("cycle", "pause", NULL);
     else {                                  /* none playing: the one chosen, else the first */
-        int r = i_selected(app);
-        if (r >= 0 || app->nsongs)
-            i_play_row(app, r >= 0 ? r : 0);
+        int r = selected();
+        if (r >= 0 || app.nsongs)
+            play_row(r >= 0 ? r : 0);
     }
 }
 
-static void i_mReturn(App *app, Event *e)
+static void on_return(void)
 {
-    int r = i_selected(app);
-    unref(e);
+    int r = selected();
     if (r >= 0)
-        i_play_row(app, r);
+        play_row(r);
 }
 
-static void i_mNext(App *app, Event *e) { unref(e); if (i_current(app)) i_next(app, 1); }
-static void i_mPrev(App *app, Event *e)
+static void on_next(AxControl *s, void *d)
 {
-    unref(e);
-    if (!i_current(app))
-        return;
-    if (app->at > 3)                        /* the song's start first, as a player does */
-        i_cmd(app, "seek", "0", "absolute");
-    else
-        i_next(app, -1);
+    if (current())
+        next(1);
 }
-static void i_mForward(App *app, Event *e) { unref(e); i_cmd(app, "seek", "10", "relative"); }
-static void i_mBack(App *app, Event *e) { unref(e); i_cmd(app, "seek", "-10", "relative"); }
-static void i_mLouder(App *app, Event *e) { unref(e); i_cmd(app, "add", "volume", "10"); }
-static void i_mSofter(App *app, Event *e) { unref(e); i_cmd(app, "add", "volume", "-10"); }
-static void i_mQuit(App *app, Event *e) { unref(e); unref(app); osapp_finish(); }
-static void i_mReload(App *app, Event *e) { unref(e); i_load_songs(app); }
+
+static void on_prev(AxControl *s, void *d)
+{
+    if (!current())
+        return;
+    if (app.at > 3)                         /* the song's start first, as a player does */
+        cmd("seek", "0", "absolute");
+    else
+        next(-1);
+}
+
+static void on_forward(AxControl *s, void *d) { cmd("seek", "10", "relative"); }
+static void on_back(AxControl *s, void *d) { cmd("seek", "-10", "relative"); }
+static void on_louder(AxControl *s, void *d) { cmd("add", "volume", "10"); }
+static void on_softer(AxControl *s, void *d) { cmd("add", "volume", "-10"); }
+static void on_quit(AxControl *s, void *d) { ax_close(app.form); }
+static void on_reload(AxControl *s, void *d) { load_songs(); }
 
 /* a file played: the list's song if it is one, else the extra one (after the list) */
-static void i_open(App *app, const char *path)
+static void open_file(const char *path)
 {
-    char real[2048];
+    char real[PATH_MAX];
     const char *p = realpath(path, real) ? real : path;
-    for (int k = 0; k < app->nsongs; k++) {
-        char r2[2048];
-        if (!strcmp(app->songs[k].path, p) || (realpath(app->songs[k].path, r2) && !strcmp(r2, p))) {
-            i_play_row(app, k);
+    for (int k = 0; k < app.nsongs; k++) {
+        char r2[PATH_MAX];
+        if (!strcmp(app.songs[k].path, p) || (realpath(app.songs[k].path, r2) && !strcmp(r2, p))) {
+            play_row(k);
             return;
         }
     }
-    i_free(&app->extra);
-    i_read(&app->extra, p);
-    i_play_row(app, app->nsongs);
+    song_free(&app.extra);
+    song_read(&app.extra, p);
+    play_row(app.nsongs);
 }
 
-static void i_mOpen(App *app, Event *e)
+static void on_open(AxControl *s, void *d)
 {
-    unref(e);
-    const char_t *path = comwin_open_file(app->window, gui_text(TXT_OPEN), (const char_t **)AUDIO, NAUDIO, NULL, NULL);
-    if (path)
-        i_open(app, path);
+    AxControl *dlg = ax_create(AX_OPENDIALOG, app.form, "OpenDialog");
+    ax_set_title(dlg, T("TXT_OPEN"));
+    ax_set_initial_dir(dlg, app.music);
+    ax_set_options(dlg, AX_OFFILEMUSTEXIST);
+    if (ax_execute(dlg) && ax_file_name(dlg)[0])
+        open_file(ax_file_name(dlg));
+    ax_free(dlg);
 }
 
-static void i_OnPos(App *app, Event *e)
+/* the window's keys (the form's first: KeyPreview): Space, Return, Ctrl+Right and Ctrl+Left, Right and Left
+ * (Up and Down move through the list) */
+static void on_key(AxControl *s, uint16_t *key, unsigned shift, void *d)
 {
-    const EvSlider *p = event_params(e, EvSlider);
-    char s[32];
-    if (app->duration <= 0)
+    int scan = *key >> 8, ctrl = (shift & AX_SSCTRL) != 0;
+    if (shift & AX_SSALT)
         return;
-    snprintf(s, sizeof(s), "%.2f", p->pos * 100.0);
-    i_cmd(app, "seek", s, "absolute-percent");
+    if (scan == 0x74 || (scan == 0x4D && ctrl))             /* (GEM's Ctrl+Right is 74h, Ctrl+Left 73h) */
+        on_next(NULL, NULL);
+    else if (scan == 0x73 || (scan == 0x4B && ctrl))
+        on_prev(NULL, NULL);
+    else if (ctrl)
+        return;
+    else if (scan == 0x39)
+        on_play(NULL, NULL);
+    else if (scan == 0x1C || scan == 0x72)
+        on_return();
+    else if (scan == 0x4D)
+        on_forward(NULL, NULL);
+    else if (scan == 0x4B)
+        on_back(NULL, NULL);
+    else
+        return;
+    *key = 0;
 }
 
-static void i_OnVolume(App *app, Event *e)
+static void on_pos(AxControl *s, void *d)
 {
-    const EvSlider *p = event_params(e, EvSlider);
-    double v = p->pos * 100.0;
-    if (app->mpv)
-        mpv_set_property(app->mpv, "volume", MPV_FORMAT_DOUBLE, &v);
+    char v[32];
+    if (app.setting || app.duration <= 0)
+        return;
+    snprintf(v, sizeof(v), "%.2f", ax_position(s) * 100.0 / POS_MAX);
+    cmd("seek", v, "absolute-percent");
 }
 
-static void i_OnClose(App *app, Event *e)
+static void on_volume(AxControl *s, void *d)
 {
-    unref(app);
-    unref(e);
-    osapp_finish();
+    double v = ax_position(s);
+    if (app.setting || !app.mpv)
+        return;
+    mpv_set_property(app.mpv, "volume", MPV_FORMAT_DOUBLE, &v);
 }
 
-static MenuItem *i_item(Menu *menu, const char *text, Listener *l, vkey_t key, uint32_t mod)
+static void on_tick(AxControl *s, void *d)
 {
-    MenuItem *it = menuitem_create();
-    menuitem_text(it, text);
-    menuitem_OnClick(it, l);
-    if (key != ekKEY_UNDEF)
-        menuitem_key(it, key, mod);
-    menu_add_item(menu, it);
+    if (app.busy)
+        return;
+    app.busy = 1;
+    if (app.args_due) {
+        app.args_due = 0;
+        if (app.arg && app.arg[0])
+            open_file(app.arg);
+    }
+    if (app.mpv && __atomic_exchange_n(&app.events_due, 0, __ATOMIC_ACQ_REL))
+        events();
+    app.busy = 0;
+}
+
+/* the words of everything made here, in the language now (again when it changes) */
+static void relabel(AxControl *s, void *d)
+{
+    title();
+    now_line();
+    columns();
+    ax_set_caption(app.play, T(app.paused || !current() ? "TXT_PLAY" : "TXT_PAUSE"));
+    ax_set_caption(app.prev, T("TXT_PREV_BTN"));
+    ax_set_caption(app.next, T("TXT_NEXT_BTN"));
+    ax_set_caption(app.m_file, T("TXT_FILE"));
+    ax_set_caption(app.m_open, T("TXT_OPEN_DOTS"));
+    ax_set_caption(app.m_reload, T("TXT_RELOAD"));
+    ax_set_caption(app.m_quit, T("TXT_QUIT"));
+    ax_set_caption(app.m_playback, T("TXT_PLAYBACK"));
+    ax_set_caption(app.m_play, T("TXT_PLAY_PAUSE"));
+    ax_set_caption(app.m_next, T("TXT_NEXT"));
+    ax_set_caption(app.m_prev, T("TXT_PREVIOUS"));
+    ax_set_caption(app.m_forward, T("TXT_FORWARD"));
+    ax_set_caption(app.m_back, T("TXT_BACK"));
+    ax_set_caption(app.m_louder, T("TXT_LOUDER"));
+    ax_set_caption(app.m_softer, T("TXT_SOFTER"));
+}
+
+static AxControl *item(AxControl *menu, const char *name, const char *keys, AxNotifyEvent fn)
+{
+    AxControl *it = ax_create(AX_MENUITEM, menu, name);
+    if (keys)
+        ax_set_short_cut(it, keys);
+    if (fn)
+        ax_on_click(it, fn, NULL);
     return it;
 }
 
-static void i_menu_title(Menu *bar, const char *text, Menu *sub)
+static void make_form(void)
 {
-    MenuItem *it = menuitem_create();
-    menuitem_text(it, text);
-    menuitem_submenu(it, &sub);
-    menu_add_item(bar, it);
+    const int W = 622, LIST = 320, BOTTOM = 6 + 20 + 6 + 34;
+    AxControl *f = app.form = ax_create(AX_FORM, NULL, "MusicForm");
+    ax_set_border_style(f, AX_BSSIZEABLE);
+    ax_set_client_size(f, W, 6 + LIST + BOTTOM);
+    ax_set_left(f, 120);
+    ax_set_top(f, 70);
+    ax_set_key_preview(f, 1);
+    ax_on_key_down(f, on_key, NULL);
+
+    /* under the list: the song playing; Previous, Play/Pause, Next, the position, the time, the volume */
+    app.bottom = ax_create(AX_PANEL, f, "Bottom");
+    ax_set_bevel_outer(app.bottom, AX_BVNONE);
+    ax_set_caption(app.bottom, "");
+    ax_set_bounds(app.bottom, 0, 6 + LIST, W, BOTTOM);
+    ax_set_align(app.bottom, AX_ALBOTTOM);
+    app.now = ax_create(AX_LABEL, app.bottom, "Now");
+    ax_set_bounds(app.now, 6, 6, W - 12, 20);
+    ax_set_anchors(app.now, AX_AKLEFT | AX_AKTOP | AX_AKRIGHT);
+    app.prev = ax_create(AX_BUTTON, app.bottom, "Prev");
+    ax_set_bounds(app.prev, 6, 32, 40, 28);
+    ax_on_click(app.prev, on_prev, NULL);
+    app.play = ax_create(AX_BUTTON, app.bottom, "Play");
+    ax_set_bounds(app.play, 6 + 40 + 4, 32, 80, 28);
+    ax_on_click(app.play, on_play, NULL);
+    app.next = ax_create(AX_BUTTON, app.bottom, "Next");
+    ax_set_bounds(app.next, 6 + 40 + 4 + 80 + 4, 32, 40, 28);
+    ax_on_click(app.next, on_next, NULL);
+    app.volume = ax_create(AX_TRACKBAR, app.bottom, "Volume");
+    ax_set_bounds(app.volume, W - 6 - 80, 31, 80, 30);
+    ax_set_anchors(app.volume, AX_AKTOP | AX_AKRIGHT);
+    ax_set_max(app.volume, 100);
+    ax_set_frequency(app.volume, 0);
+    ax_set_position(app.volume, 100);
+    ax_on_change(app.volume, on_volume, NULL);
+    app.time = ax_create(AX_LABEL, app.bottom, "Time");
+    ax_set_bounds(app.time, W - 6 - 80 - 8 - 140, 38, 140, 20);
+    ax_set_anchors(app.time, AX_AKTOP | AX_AKRIGHT);
+    ax_set_alignment(app.time, AX_TACENTER);
+    int px = 6 + 40 + 4 + 80 + 4 + 40 + 8;
+    app.pos = ax_create(AX_TRACKBAR, app.bottom, "Position");
+    ax_set_bounds(app.pos, px, 31, W - px - (6 + 80 + 8 + 140 + 8), 30);
+    ax_set_anchors(app.pos, AX_AKLEFT | AX_AKTOP | AX_AKRIGHT);
+    ax_set_max(app.pos, POS_MAX);
+    ax_set_frequency(app.pos, 0);
+    ax_set_line_size(app.pos, POS_MAX / 50);
+    ax_on_change(app.pos, on_pos, NULL);
+
+    /* the songs */
+    app.list = ax_create(AX_LISTVIEW, f, "Songs");
+    ax_set_bounds(app.list, 6, 6, W - 12, LIST);
+    ax_set_align(app.list, AX_ALCLIENT);
+    ax_set_view_style(app.list, AX_VSREPORT);
+    ax_set_row_select(app.list, 1);
+    ax_set_grid_lines(app.list, 1);
+    ax_on_click(app.list, on_row_click, NULL);
+    ax_on_dbl_click(app.list, on_dbl_click, NULL);
+    ax_on_column_click(app.list, on_column, NULL);
+
+    AxControl *menu = ax_create(AX_MAINMENU, f, "MainMenu");
+    app.m_file = item(menu, "FileMenu", NULL, NULL);
+    app.m_open = item(app.m_file, "OpenItem", "Ctrl+O", on_open);
+    app.m_reload = item(app.m_file, "ReloadItem", "Ctrl+R", on_reload);
+    ax_set_caption(item(app.m_file, "Line1", NULL, NULL), "-");
+    app.m_quit = item(app.m_file, "QuitItem", "Ctrl+Q", on_quit);
+    app.m_playback = item(menu, "PlaybackMenu", NULL, NULL);
+    app.m_play = item(app.m_playback, "PlayItem", NULL, on_play);
+    app.m_next = item(app.m_playback, "NextItem", NULL, on_next);
+    app.m_prev = item(app.m_playback, "PrevItem", NULL, on_prev);
+    app.m_forward = item(app.m_playback, "ForwardItem", NULL, on_forward);
+    app.m_back = item(app.m_playback, "BackItem", NULL, on_back);
+    app.m_louder = item(app.m_playback, "LouderItem", NULL, on_louder);
+    app.m_softer = item(app.m_playback, "SofterItem", NULL, on_softer);
+    ax_set_menu(f, menu);
+
+    app.timer = ax_create(AX_TIMER, f, "Tick");
+    ax_set_interval(app.timer, TICK_MS);
+    ax_on_timer(app.timer, on_tick, NULL);
+    ax_set_enabled(app.timer, 1);
+
+    relabel(NULL, NULL);
+    ax_on_language_change(f, relabel, NULL);
 }
 
-#define L(fn) listener(app, fn, App)
-#define CTRL ekMKEY_CONTROL
-
-static App *i_create(void)
+int main(int argc, char **argv)
 {
-    App *app = heap_new0(App);
-    Panel *panel = panel_create();
-    Layout *main = layout_create(1, 3), *bar = layout_create(6, 1);
-    Menu *mb = menu_create(), *file = menu_create(), *play = menu_create();
     const char *home = getenv("HOME");
-    gui_respack(res_music_respack);
-    i_ui_language();
-    app->trace = getenv("NAPPGUI_TRACE") != NULL;
-    app->playing = -1;
-    app->last_row = UINT32_MAX;
-    app->sort_col = -1;                     /* no column's: artist, album, track and title */
-    snprintf(app->music, sizeof(app->music), "%s/Music", home && *home ? home : "/tmp");
+    app.trace = getenv("AXTRACE") != NULL || getenv("NAPPGUI_TRACE") != NULL;
+    app.playing = -1;
+    app.sort_col = -1;                      /* no column's: artist, album, track and title */
+    snprintf(app.music, sizeof(app.music), "%s/Music", home && *home ? home : "/tmp");
+    if (argc > 1)
+        app.arg = argv[1];
     av_log_set_level(AV_LOG_QUIET);
-
-    app->table = tableview_create();
-    tableview_OnData(app->table, L(i_OnData));
-    tableview_OnRowClick(app->table, L(i_OnRowClick));
-    tableview_OnHeaderClick(app->table, L(i_OnHeader));
-    {
-        const char *heads[4] = { gui_text(TXT_COL_TITLE), gui_text(TXT_COL_ARTIST), gui_text(TXT_COL_ALBUM),
-                                 gui_text(TXT_COL_TIME) };
-        const real32_t widths[4] = { 230, 150, 150, 60 };
-        for (int k = 0; k < 4; k++) {
-            uint32_t c = tableview_add_column_text(app->table);
-            tableview_header_title(app->table, c, heads[k]);
-            tableview_column_width(app->table, c, widths[k]);
-            tableview_header_align(app->table, c, k == 3 ? ekRIGHT : ekLEFT);
-        }
+    if (ax_init(argc, argv) != 0) {
+        fprintf(stderr, "MUSIC: no AES\n");
+        return 1;
     }
-    tableview_header_clickable(app->table, TRUE);
-    tableview_size(app->table, s2df(610, 320));
-    tableview_grid(app->table, FALSE, TRUE);
-    app->now = label_create();
-    label_text(app->now, gui_text(TXT_NOTHING));
-    app->prev = button_push();
-    button_text(app->prev, TXT_PREV_BTN);
-    button_OnClick(app->prev, L(i_mPrev));
-    app->play = button_push();
-    button_text(app->play, TXT_PLAY);
-    button_OnClick(app->play, L(i_mPlay));
-    app->next = button_push();
-    button_text(app->next, TXT_NEXT_BTN);
-    button_OnClick(app->next, L(i_mNext));
-    app->pos = slider_create();
-    slider_OnMoved(app->pos, L(i_OnPos));
-    app->time = label_create();
-    label_text(app->time, "0:00:00 / 0:00:00");
-    app->volume = slider_create();
-    slider_value(app->volume, 1);
-    slider_OnMoved(app->volume, L(i_OnVolume));
-    layout_button(bar, app->prev, 0, 0);
-    layout_button(bar, app->play, 1, 0);
-    layout_button(bar, app->next, 2, 0);
-    layout_slider(bar, app->pos, 3, 0);
-    layout_label(bar, app->time, 4, 0);
-    layout_slider(bar, app->volume, 5, 0);
-    layout_hsize(bar, 5, 80);
-    for (uint32_t k = 0; k < 5; k++)
-        layout_hmargin(bar, k, k < 2 ? 4 : 8);
-    layout_hexpand(bar, 3);
-    layout_tableview(main, app->table, 0, 0);
-    layout_label(main, app->now, 0, 1);
-    layout_layout(main, bar, 0, 2);
-    layout_vmargin(main, 0, 6);
-    layout_vmargin(main, 1, 6);
-    layout_vexpand(main, 0);
-    layout_margin(main, 6);
-    panel_layout(panel, main);
-
-    app->window = window_create(ekWINDOW_STDRES);
-    window_panel(app->window, panel);
-    window_title(app->window, gui_text(TXT_MUSIC));
-    window_origin(app->window, v2df(120, 70));
-    window_OnClose(app->window, L(i_OnClose));
-    window_hotkey(app->window, ekKEY_SPACE, 0, L(i_mPlay));
-    window_hotkey(app->window, ekKEY_RETURN, 0, L(i_mReturn));
-    window_hotkey(app->window, ekKEY_RIGHT, CTRL, L(i_mNext));
-    window_hotkey(app->window, ekKEY_LEFT, CTRL, L(i_mPrev));
-    window_hotkey(app->window, ekKEY_RIGHT, 0, L(i_mForward));
-    window_hotkey(app->window, ekKEY_LEFT, 0, L(i_mBack));
-    i_item(file, TXT_OPEN_DOTS, L(i_mOpen), ekKEY_O, CTRL);
-    i_item(file, TXT_RELOAD, L(i_mReload), ekKEY_R, CTRL);
-    menu_add_item(file, menuitem_separator());
-    i_item(file, TXT_QUIT, L(i_mQuit), ekKEY_Q, CTRL);
-    i_item(play, TXT_PLAY_PAUSE, L(i_mPlay), ekKEY_UNDEF, 0);
-    i_item(play, TXT_NEXT, L(i_mNext), ekKEY_UNDEF, 0);
-    i_item(play, TXT_PREVIOUS, L(i_mPrev), ekKEY_UNDEF, 0);
-    i_item(play, TXT_FORWARD, L(i_mForward), ekKEY_UNDEF, 0);
-    i_item(play, TXT_BACK, L(i_mBack), ekKEY_UNDEF, 0);
-    i_item(play, TXT_LOUDER, L(i_mLouder), ekKEY_UNDEF, 0);
-    i_item(play, TXT_SOFTER, L(i_mSofter), ekKEY_UNDEF, 0);
-    i_menu_title(mb, TXT_FILE, file);
-    i_menu_title(mb, TXT_PLAYBACK, play);
-    app->menu = mb;
-    osapp_menubar(app->menu, app->window);
-    i_mpv(app);
-    i_load_songs(app);
-    i_time_line(app);
-    window_show(app->window);
-    window_focus(app->window, guicontrol(app->table));
-    i_trace(app, "ready%s", app->mpv ? "" : ", no mpv");
-    app->args_due = TRUE;
-    return app;
+    words();
+    make_form();
+    start_mpv();
+    load_songs();
+    time_line();
+    ax_set_focus(app.list);
+    trace("ready%s", app.mpv ? "" : ", no mpv");
+    app.args_due = 1;
+    ax_run();
+    trace("ended");
+    if (app.mpv)
+        mpv_terminate_destroy(app.mpv);
+    for (int k = 0; k < app.nsongs; k++)
+        song_free(&app.songs[k]);
+    free(app.songs);
+    song_free(&app.extra);
+    ax_done();
+    return 0;
 }
-
-static void i_update(App *app, const real64_t prtime, const real64_t ctime)
-{
-    unref(prtime);
-    unref(ctime);
-    if (app->args_due) {
-        char arg[1024];
-        app->args_due = FALSE;
-        if (osapp_argc() > 1) {
-            osapp_argv(1, arg, sizeof(arg));
-            if (arg[0])
-                i_open(app, arg);
-        }
-    }
-    if (app->mpv && __atomic_exchange_n(&app->events_due, 0, __ATOMIC_ACQ_REL))
-        i_events(app);
-}
-
-static void i_destroy(App **app)
-{
-    App *a = *app;
-    i_trace(a, "ended");
-    if (a->mpv)
-        mpv_terminate_destroy(a->mpv);
-    for (int k = 0; k < a->nsongs; k++)
-        i_free(&a->songs[k]);
-    free(a->songs);
-    i_free(&a->extra);
-    menu_destroy(&a->menu);
-    window_destroy(&a->window);
-    heap_delete(app, App);
-}
-
-osmain_sync(0.02, i_create, i_destroy, i_update, "", App)

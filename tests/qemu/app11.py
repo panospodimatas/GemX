@@ -1,4 +1,4 @@
-# app11.py - gate app11 (X11g): Movies -- libmpv's software renderer in a NAppGUI window, ALSA's sound
+# app11.py - gate app11 (X11g): Movies -- libmpv's software renderer in an AESXCL form (X22), ALSA's sound
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -7,7 +7,7 @@
 # A copy of the base0 disk boots with a display and QEMU's HD Audio (its output a WAV file here).  As the gate
 # person, over SSH and at the keyboard:
 #   - /Applications/Movies.gbx: its program, .inf (its types: mp4, mkv, webm ...) and icon; libmpv there;
-#   - GemX's ffmpeg makes /tmp/film.mp4: 6 s (under TCG 6 s times base0.SLOW) of testsrc2 at 320x240 (MPEG-4 part 2) with a 440 Hz tone (AAC);
+#   - GemX's ffmpeg makes /tmp/film.mp4: 8 s (under TCG 8 s times base0.SLOW) of testsrc2 at 320x240 (MPEG-4 part 2) with a 440 Hz tone (AAC);
 #   - Movies under GEM.PRG /X with it: opened (its size, length and codecs), its frames drawn (screenshot:
 #     testsrc2's colours), its time passing; Space: paused, Space: playing again; Left: back to the start; it
 #     plays to its end; Ctrl+Q;
@@ -24,9 +24,9 @@ from web3 import saturated  # noqa: E402
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app11')
 GEM = '/System/GEM/libexec/GEM.PRG'
 PRG = '/Applications/Movies.gbx/Movies.prg'
-# the film's length: 6 s; under TCG (base0.SLOW) longer, so that its end (keep-open: paused there) does not come
-# before the keys' checks
-LEN = 6 * base0.SLOW
+# the film's length: 8 s; under TCG (base0.SLOW) longer, so that its end (keep-open: paused there) does not come
+# before the keys' checks (X22: 6 s was too short for them on a busy host -- the keys came after its end)
+LEN = 8 * base0.SLOW
 
 checks = []
 
@@ -77,13 +77,13 @@ def main(argv):
                            '-y /tmp/film.mp4 && ls -l /tmp/film.mp4' % LEN, timeout=180 * base0.SLOW)
         check('ffmpeg: the film (MPEG-4 part 2 and AAC in MP4, %d s)' % LEN, r == 0 and 'film.mp4' in out, out[-600:])
 
-        prg = PRG
+        prg = base0.app_prg('Movies')                # (AXAPPS: a build since the disk)
         if os.environ.get('APP11_PRG'):           # (a build tried without a new disk)
             import pim0
             pim0.put(open(os.environ['APP11_PRG'], 'rb').read(), '/tmp/Movies.prg', '755')
             prg = '/tmp/Movies.prg'
         log = '/tmp/movies.out'
-        base0.ssh('cd /tmp; (NAPPGUI_TRACE=1 GTK_GEMX_MENU_TRACE=1 %s /X %s +/tmp/film.mp4 > %s 2>&1) '
+        base0.ssh('cd /tmp; (AXTRACE=1 NAPPGUI_TRACE=1 GTK_GEMX_MENU_TRACE=1 %s /X %s +/tmp/film.mp4 > %s 2>&1) '
                   '</dev/null >/dev/null 2>&1 &' % (GEM, prg, log), timeout=30)
         text = wait_log(log, r'^MOVIES: at 2 s', 90)
         op = re.search(r'^MOVIES: opened /tmp/film.mp4: 320x240, ([\d.]+) s, video (.+), audio (\S+)$', text, re.M)
@@ -114,12 +114,12 @@ def main(argv):
         m.keys('left')
         text = wait_log(log, r'^MOVIES: playing from 0\.\d s$', 15, n0)
         check('Left: back to its start', re.search(r'^MOVIES: playing from 0\.\d s$', text[n0:], re.M), text[-300:])
-        text = wait_log(log, r'^MOVIES: at 5 s', 20, n0)
+        text = wait_log(log, r'^MOVIES: at %d s' % (LEN - 1), 20 + LEN, n0)
         time.sleep(2 * base0.SLOW)
         n0 = len(text)
         m.keys('ctrl', 'q')
         text = wait_log(log, r'^GEM: ended', 30, n0)
-        check('played to its end (5 s); Ctrl+Q: Movies ended', re.search(r'^MOVIES: at 5 s', text, re.M) and
+        check('played to its end (%d s); Ctrl+Q: Movies ended' % (LEN - 1), re.search(r'^MOVIES: at %d s' % (LEN - 1), text, re.M) and
               re.search(r'^MOVIES: ended$', text, re.M), text[-300:])
         base0.ssh('poweroff')
         m.ended(60)
