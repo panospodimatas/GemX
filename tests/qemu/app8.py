@@ -80,7 +80,7 @@ def main(argv):
             time.sleep(0.3)
 
     def preview(arg, log):
-        base0.ssh('cd /tmp; (NAPPGUI_TRACE=1 %s /X %s +%s > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, PREVIEW, arg, log),
+        base0.ssh('cd /tmp; (AXTRACE=1 NAPPGUI_TRACE=1 %s /X %s +%s > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, prg, arg, log),
                   timeout=30)
         return wait_log(log, r'^PREVIEW: (opened|not opened)', 60)
 
@@ -92,6 +92,7 @@ def main(argv):
     try:
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
+        prg = base0.app_prg('Preview')              # (AXAPPS: a build since the disk)
         r, out = base0.ssh('B=/Applications; ls $B/Preview.gbx $B/Preview.gbx/RESOURCE; '
                            'grep -h "^types" $B/Preview.gbx/Preview.inf $B/AbiWord.gbx/AbiWord.inf $B/Gnumeric.gbx/Gnumeric.inf '
                            '$B/Calendar.gbx/Calendar.inf $B/Contacts.gbx/Contacts.inf $B/Notepad.gbx/Notepad.inf', timeout=30)

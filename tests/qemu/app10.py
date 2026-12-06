@@ -88,12 +88,12 @@ def main(argv):
         check('archives made: proj.tar.gz (proj beside it), pair.zip, evil.tar, notes.txt.gz',
               ok and 'proj.tar.gz' in out and 'pair.zip' in out, out)
 
-        prg = PRG
+        prg = base0.app_prg('Archives')            # (AXAPPS: a build since the disk)
         if os.environ.get('APP10_PRG'):           # (a build tried without a new disk)
             pim0.put(open(os.environ['APP10_PRG'], 'rb').read(), '/tmp/Archives.prg', '755')
             prg = '/tmp/Archives.prg'
         log = '/tmp/arc.out'
-        base0.ssh('cd /tmp; (NAPPGUI_TRACE=1 %s /X %s +%s/proj.tar.gz +%s/pair.zip +%s/notes.txt.gz +%s/evil.tar > %s 2>&1) '
+        base0.ssh('cd /tmp; (AXTRACE=1 NAPPGUI_TRACE=1 %s /X %s +%s/proj.tar.gz +%s/pair.zip +%s/notes.txt.gz +%s/evil.tar > %s 2>&1) '
                   '</dev/null >/dev/null 2>&1 &' % (GEM, prg, HOME, HOME, HOME, HOME, log), timeout=30)
         text = wait_log(log, r'^ARCHIVES: (expanded|not expanded) %s/evil.tar' % HOME, 60)
         time.sleep(2 * base0.SLOW)
@@ -115,7 +115,7 @@ def main(argv):
               re.search(r'^GEM: ended', text, re.M), text[-300:])
 
         log = '/tmp/arc2.out'
-        base0.ssh('cd /tmp; (NAPPGUI_TRACE=1 %s /X %s +-z +%s/proj +%s/notes.txt > %s 2>&1) </dev/null >/dev/null 2>&1 &'
+        base0.ssh('cd /tmp; (AXTRACE=1 NAPPGUI_TRACE=1 %s /X %s +-z +%s/proj +%s/notes.txt > %s 2>&1) </dev/null >/dev/null 2>&1 &'
                   % (GEM, prg, HOME, HOME, log), timeout=30)
         text = wait_log(log, r'^GEM: ended', 60)
         r, out = base0.ssh('bsdtar -tf ~/Archive.zip | sort', timeout=30)
