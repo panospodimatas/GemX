@@ -34,7 +34,7 @@ OUT = os.path.join(gemx.OUT, 'nappgui')
 OBJ = os.path.join(gemx.OBJ, 'nappgui')
 NRC = os.path.join(hostw.HOST, 'bin', 'nrc.exe')
 APPS = ['notepad',   # (the rest: tools/axapps.py's)
-        'movies', 'music', 'netsurf']  # apps/NAME -> Name.gbx/Name.prg
+        'movies', 'music']  # apps/NAME -> Name.gbx/Name.prg
 NATURAL = {'netsurf': 'NetSurf'}            # (a name's own capitals)
 # the documents each opens, its NAME.inf's types: the Desktop opens them with it (X11f0)
 TYPES = {'notepad': '*.txt,*.md,*.c,*.h,*.cc,*.cpp,*.py,*.sh,*.inf,*.ini,*.conf,*.log,*.json,*.xml,*.css,*.js',

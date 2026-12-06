@@ -10,8 +10,9 @@
 #     the page loaded, its title as its JavaScript set it (fib(20), Greek upper case), the page drawn in
 #     NetSurf's window (its green link block on the screen);
 #   - the link clicked: the second page loaded (the window's input reaching WebKit);
-#   - NetSurf (/Applications/NetSurf.gbx: the bare-metal edition's browser over NAppGUI on the AES, NetSurf's own engine,
-#     since 2026-11-17) started beside it: its page shown, both browsers on the screen;
+#   - NetSurf (/Applications/NetSurf.gbx: the bare-metal edition's browser on the AES, NetSurf's own engine, since
+#     2026-11-17; on AESXCL since X22 -- with AXAPPS the bundle built there, base0.app_prg) started beside it: its
+#     page shown, both browsers on the screen;
 #   - a GTK program's link (tests/gtk/openlink: GIO's default for http) opened in the browser the Desktop's
 #     Settings chose (~/.config/gemx/WEB.INF): NetSurf, then NetsurfWPE (gemx-web.desktop, openurl);
 #   - NetsurfWPE closed by its window's closer: GEM.PRG /X ends, and NetSurf's URL history (shared by both
@@ -123,12 +124,13 @@ def main(argv):
               re.search(r'^NSWPE title The second page$', text, re.M), text[-400:])
 
         # NetSurf beside it: NetSurf.prg, a GEM client of the session (its window where it asks, 30,40), its
-        # page a path from the root
-        base0.ssh('cd /tmp; (NAPPGUI_TRACE=1 %s %s/page.html > /tmp/netsurf.out 2>&1) </dev/null >/dev/null 2>&1 &'
-                  % (NETSURF, WEB), timeout=30)
+        # page a path from the root (AXAPPS: the NetSurf.gbx built since the disk, base0.app_prg)
+        prg = base0.app_prg('NetSurf')
+        base0.ssh('cd /tmp; (AXTRACE=1 NAPPGUI_TRACE=1 %s %s/page.html > /tmp/netsurf.out 2>&1) </dev/null >/dev/null 2>&1 &'
+                  % (prg, WEB), timeout=30)
         out = running(r'NetSurf\.prg .*page\.html')
         ns = wait_for(r'^NETSURF: shown file://%s/page.html' % WEB, secs=60, log='/tmp/netsurf.out')
-        check("NetSurf: its page shown (NetSurf.prg, NAppGUI over the AES)",
+        check("NetSurf: its page shown (%s)" % prg,
               re.search(r'^NETSURF: shown file://%s/page.html' % WEB, ns, re.M), ns[-400:])
         time.sleep(6 * base0.SLOW)
         w, h, at = shot('side-by-side')

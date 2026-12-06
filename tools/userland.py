@@ -354,9 +354,10 @@ def add_gemx_nappgui(st):
         st.put_file(os.path.join(nappgui.OUT, 'lib', 'pimsync'), 'System/bin/pimsync', 'gemx-nappgui')
         names = None
     else:
-        names = nappgui.X6_APPS
+        names = [n for n in nappgui.X6_APPS if n in nappgui.APPS]
+    names = nappgui.APPS if names is None else names    # (the ones not yet on AESXCL: tools/axapps.py's the rest)
     apps = nappgui.apps(names)
-    bundles = None if names is None else {nappgui.NATURAL.get(n, n.capitalize()) + '.gbx' for n in names}
+    bundles = {nappgui.NATURAL.get(n, n.capitalize()) + '.gbx' for n in names}
     for root, dirs, files in os.walk(apps):
         rel = os.path.relpath(root, apps).replace(os.sep, '/')
         if bundles is not None and rel.split('/')[0] not in bundles:
