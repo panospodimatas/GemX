@@ -14,9 +14,11 @@
 #   clickw:X,Y, rclickw, downw, movew, upw (the pointer at the top window's work area's X,Y: the last
 #   "AESXCL: form ... work X,Y ..." line of a form still open); shot:/wshot: (a screenshot); close (the top
 #   window's closer, at its frame's top left); grow:DW,DH (its sizer, at the frame's bottom right, dragged);
-#   menu:N (the title, then the item, by AXTRACE's "menu item N ... at ..., title ... at ..." line);
+#   menu:N (the title, then the item, by AXTRACE's "menu item N ... at ..., title ... at ..." line; a submenu's,
+#   its ", via ... at ..." item rested on between);
 #   pick:N (the popup's item, once its "popup item N ... at" line comes); dlg:N (the alert's button with
-#   Windows's id N's word -- 1 OK, 2 Cancel, 6 Yes, 7 No -- by GEMTRACE=1's "AES: alert button" line);
+#   Windows's id N's word -- 1 OK, 2 Cancel, 6 Yes, 7 No -- by GEMTRACE=1's "AES: alert button" line; or, an
+#   "AESXCL: dialog" line first -- GemX's colour, font, file dialogs -- Return for 1 and 6, Escape for 2 and 7);
 #   file:NAME (after the next step opens the file selector: Escape, the name, Return).
 # Then every expected line must be in the program's output (a line itself, or ~TEXT: a line holding TEXT), none
 # of the absent ones, and the program must have ended ("GEM: ended").  Also: AESXCL's trace -- a form's line
@@ -151,9 +153,11 @@ def btn(m, down, button='left'):
 
 
 MENU = re.compile(r'^AESXCL: menu item (\d+) "(?:[^"\\]|\\.)*" at (-?\d+),(-?\d+) (\d+)x(\d+), '
-                  r'title "(?:[^"\\]|\\.)*" at (-?\d+),(-?\d+) (\d+)x(\d+)$', re.M)
+                  r'title "(?:[^"\\]|\\.)*" at (-?\d+),(-?\d+) (\d+)x(\d+)'
+                  r'(?:, via "(?:[^"\\]|\\.)*" at (-?\d+),(-?\d+) (\d+)x(\d+))?$', re.M)     # (via: a submenu's item)
 POPUP = r'^AESXCL: popup item %s "(?:[^"\\]|\\.)*" at (-?\d+),(-?\d+) (\d+)x(\d+)$'
 ALERT = r'^AES: alert button \d+ "%s" at (-?\d+),(-?\d+) (\d+)x(\d+)$'
+DIALOG = r'^AESXCL: dialog \S+ (\w+)$'      # GemX's colour, font, file dialogs: its AES's forms, not alerts
 DLG = {'1': 'OK', '2': 'Cancel', '6': 'Yes', '7': 'No'}       # Windows's button ids, as test.ps1's dlg:N
 
 
@@ -174,7 +178,9 @@ def arm(log, op, arg):
     step after (the one that opens the file selector)"""
     p = {'op': op, 'arg': arg, 'after': 0}
     if op != 'file':
-        p['seen'] = len(re.findall(pending_pattern(p), log_text(log), re.M | re.I))
+        text = log_text(log)
+        p['seen'] = len(re.findall(pending_pattern(p), text, re.M | re.I))
+        p['dialogs'] = len(re.findall(DIALOG, text, re.M))
     return p
 
 
@@ -194,9 +200,15 @@ def resolve(m, log, pending, secs):
             continue
         pat = pending_pattern(p)
         for _ in range(max(1, int(secs * 2))):
-            hits = re.findall(pat, log_text(log), re.M | re.I)
+            text = log_text(log)
+            hits = re.findall(pat, text, re.M | re.I)
             if len(hits) > p['seen']:
                 click_box(m, *(int(v) for v in hits[-1]))
+                pending.remove(p)
+                break
+            if p['op'] == 'dlg' and len(re.findall(DIALOG, text, re.M)) > p['dialogs']:
+                time.sleep(2 * base0.SLOW)                   # (the dialog up: its default button OK)
+                m.keys('ret' if p['arg'] in ('1', '6') else 'esc')
                 pending.remove(p)
                 break
             if secs:
@@ -218,9 +230,13 @@ def play(m, case, log, unknown):
             if not hits:
                 unknown.append(step + ' (no menu item line)')
                 continue
-            v = [int(x) for x in hits[-1][1:]]
+            v = [int(x) for x in hits[-1][1:9]]
             click_box(m, *v[4:8])                           # the title: its menu drops
             time.sleep(0.6)
+            if hits[-1][9]:                                 # a submenu's item: its item rested on, the submenu opens
+                via = [int(x) for x in hits[-1][9:13]]
+                m.pointer(via[0] + via[2] // 2, via[1] + via[3] // 2)
+                time.sleep(0.6)
             click_box(m, *v[0:4])                           # the item
         elif op == 'grow':
             t = top_form(log_text(log))
