@@ -5,7 +5,7 @@
  *
  * GEM-NT's theme engine, the same author's, made GemX's.  One file says
  * what every part of the screen the SYSTEM draws looks like -- GEM.PRG's
- * menu bar and window frames, the AES's objects and dialogs, NAPPAES.SLB's
+ * menu bar and window frames, the AES's objects and dialogs, AESXCL's
  * widgets, the Desktop's windows and dock -- and all of them read the
  * same file through this code, so they cannot disagree:
  *
@@ -103,7 +103,7 @@ enum theme_metric {
      * TOS 4 as TOS-X4 draws it, everything (tosbox.h; TOS4, D100).  1, FLTK's
      * gtk+ boxes, went with ClassicPlus (NetBSD edition) */
     TM_BOX_STYLE,
-    /* The sizes of NappAES's widgets, in pixels, 0 for a widget's own (the
+    /* The sizes of the AES's widgets, in pixels, 0 for a widget's own (the
      * ones a theme does not set): Classic takes Windows 2000's (ReactOS's,
      * doc/metrics-reactos.md) -- SLIDER_THUMB the knob's length across the
      * track, TAB_PAD_X a tab's text from its sides, ARROW_W a combo box's
@@ -221,7 +221,7 @@ void theme_chosen(char *theme, char *scheme, char *accent, size_t n);
 int theme_save_choice(const char *theme, const char *scheme, const char *accent);
 
 /*
- * D19, N8d: the text font of GTK's programs (NAppGUI's among them), chosen in the settings beside the
+ * D19, N8d: the text font of GTK's programs, chosen in the settings beside the
  * theme -- THEME.INF's `font = Noto Sans 11`, Pango's way of naming one; "" when none was chosen.  GTK follows it
  * on AP_THEME (gtk-font-name).  The AES's own text stays its system font in its cell (D53).
  */

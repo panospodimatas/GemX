@@ -1,5 +1,5 @@
 /* GemX -- AES.SLB's colour selector, ot_color_do (D93): one for every library -- CF-Lib's colour popup
- * (do_colorpop), NAppGUI's colour window (oscomwin_color) and any program.  Every colour the screen has: GEM's 16
+ * (do_colorpop), AESXCL's TColorDialog and any program.  Every colour the screen has: GEM's 16
  * pens (the VDI's others are the theme's, look.c), then -- for a colour, not a pen -- the 216 of the 6x6x6 cube and
  * a ramp of 18 greys, the caller's own colours in a row, and any colour by its red, green and blue (0-255); a
  * preview of the one chosen.  A swatch clicked is chosen (twice: taken); OK takes the fields' colour.  By form_do,

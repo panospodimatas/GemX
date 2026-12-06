@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.join(REPO, 'tools'))
 import base0  # noqa: E402
 import davsim  # noqa: E402
 import pim0  # noqa: E402
-import gemx, nappgui  # noqa: E402
+import gemx, pim  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'pim1')
 USER, PASSWORD = 'gemx', 'app-specific-2026'
@@ -62,9 +62,9 @@ def main(argv):
     if not os.path.exists(src):
         sys.exit('pim1: no %s (py -I tools\\mkdisk.py base0)' % src)
     os.makedirs(OUT, exist_ok=True)
-    nappgui.pim()
+    pim.lib()
     pimt = gemx.program([os.path.join(REPO, 'tests', 'pim', 'pimt.c')], os.path.join(OUT, 'pimt'),
-                        ['-L' + os.path.join(nappgui.OUT, 'lib'), '-lpim'], flags=['-I' + os.path.join(REPO, 'lib', 'pim')])
+                        ['-L' + pim.LIB, '-lpim'], flags=['-I' + os.path.join(REPO, 'lib', 'pim')])
     local = os.environ.get('PIM1_LOCAL')
     sim = davsim.Sim(USER, PASSWORD).start()
     sim.items[davsim.CAL]['team.ics'] = ics('team@davsim', 'Team meeting', '20261118T080000Z', '20261118T090000Z')
@@ -93,8 +93,8 @@ def main(argv):
         ok = pim0.put(open(pimt, 'rb').read(), 'pimt', '755')
         if local:
             base0.ssh('mkdir -p /tmp/lib', timeout=30)
-            ok = ok and pim0.put(open(os.path.join(nappgui.OUT, 'lib', 'libpim.so.0'), 'rb').read(), '/tmp/lib/libpim.so.0')
-            ok = ok and pim0.put(open(os.path.join(nappgui.OUT, 'lib', 'pimsync'), 'rb').read(), '/tmp/pimsync', '755')
+            ok = ok and pim0.put(open(os.path.join(pim.LIB, 'libpim.so.0'), 'rb').read(), '/tmp/lib/libpim.so.0')
+            ok = ok and pim0.put(open(os.path.join(pim.LIB, 'pimsync'), 'rb').read(), '/tmp/pimsync', '755')
             env += 'export LD_LIBRARY_PATH=/tmp/lib; '
             sync = '/tmp/pimsync'
         r, out = base0.ssh('%s%s account calendar 2>&1; ls -l /System/bin/pimsync' % (env, sync), timeout=30)

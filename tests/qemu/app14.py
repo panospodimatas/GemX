@@ -1,5 +1,5 @@
 # app14.py - gate app14 (X22): Notepad on AESXCL -- Scintilla in an AESXCL paint box (nap0's Notepad part, which
-# was NAppGUI's)
+# was the old toolkit's)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -86,7 +86,7 @@ def main(argv):
         m.pointer(x, y, click='left')
 
     def start(prg, log, args=''):
-        base0.ssh('cd /tmp; (AXTRACE=1 NAPPGUI_TRACE=1 GEMTRACE_MENU=1 %s /X %s%s > /tmp/%s 2>&1) </dev/null '
+        base0.ssh('cd /tmp; (AXTRACE=1 GEMTRACE_MENU=1 %s /X %s%s > /tmp/%s 2>&1) </dev/null '
                   '>/dev/null 2>&1 &' % (GEM, prg, args, log), timeout=30)
 
     def places(line):

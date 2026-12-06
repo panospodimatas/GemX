@@ -4,7 +4,7 @@
  * appinfo_gem: whether a program uses the AES, as its file says -- an ELF
  * whose DT_NEEDED names AES.SLB (the bare-metal edition's kernel told it, 241h); here
  * one that needs GEM's libaes, or a library that draws on GEM: libgem,
- * GTK's libgtk-3 (gdk/gemx), libnappgui (over GTK), libSDL3 (its gem
+ * GTK's libgtk-3 (gdk/gemx), libaesxcl (AES-X's components), libSDL3 (its gem
  * driver).  The Desktop and Install application ask it.
  *
  * C9b5d3: the application's note (.note.gemx.app, the bare-metal edition's
@@ -78,7 +78,7 @@ static inline int appinfo_gem(const char *prog)
             if (!tag)
                 break;
             if (tag == 1 && val < ss) {                             /* DT_NEEDED */
-                static const char *const gem_libs[] = { "libaes.so", "libgem.so", "libgtk-3.so", "libnappgui.so",
+                static const char *const gem_libs[] = { "libaes.so", "libgem.so", "libgtk-3.so", "libaesxcl.so",
                                                         "libSDL3.so" };     /* N8b */
                 const char *need = (const char *)str + val;
                 if (!strcasecmp(need, "aes.slb"))

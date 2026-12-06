@@ -126,7 +126,7 @@ def main(argv):
         # NetSurf beside it: NetSurf.prg, a GEM client of the session (its window where it asks, 30,40), its
         # page a path from the root (AXAPPS: the NetSurf.gbx built since the disk, base0.app_prg)
         prg = base0.app_prg('NetSurf')
-        base0.ssh('cd /tmp; (AXTRACE=1 NAPPGUI_TRACE=1 %s %s/page.html > /tmp/netsurf.out 2>&1) </dev/null >/dev/null 2>&1 &'
+        base0.ssh('cd /tmp; (AXTRACE=1 %s %s/page.html > /tmp/netsurf.out 2>&1) </dev/null >/dev/null 2>&1 &'
                   % (prg, WEB), timeout=30)
         out = running(r'NetSurf\.prg .*page\.html')
         ns = wait_for(r'^NETSURF: shown file://%s/page.html' % WEB, secs=60, log='/tmp/netsurf.out')

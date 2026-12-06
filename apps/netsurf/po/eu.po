@@ -1,5 +1,5 @@
 # res_netsurf, eu: its words from the free desktops' translators (# from:), the rest English
-# (tools/msgpo.py; msgid the NAppGUI key, the English its comment)
+# (tools/msgpo.py; msgid the program's key, the English its comment)
 # SPDX-License-Identifier: GPL-2.0-or-later
 msgid ""
 msgstr ""

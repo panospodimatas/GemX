@@ -19,7 +19,7 @@
  *
  * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), its words its pack in the bundle (lang/
  * strings.msg, the English, and lang/po/LL.po), in the person's language and again when it changes.  With AXTRACE
- * (or NAPPGUI_TRACE) in the environment (the gates') it says on its standard output what it did ("NOTES: ...").
+ * in the environment (the gates') it says on its standard output what it did ("NOTES: ...").
  */
 #include <aesxcl.h>
 #include <ctype.h>
@@ -669,7 +669,7 @@ int main(int argc, char **argv)
 {
     const char *home = getenv("HOME");
     char p[PATH_MAX];
-    app.trace = getenv("AXTRACE") != NULL || getenv("NAPPGUI_TRACE") != NULL;
+    app.trace = getenv("AXTRACE") != NULL;
     app.argc = argc;
     app.argv = argv;
     if (ax_init(argc, argv) != 0) {

@@ -174,7 +174,7 @@ static void name_of(int i)
 /* The bar's start (D83, D123).  The program's first title -- GEM's Desk -- becomes its name at the bar's left (the
  * Desktop's "Desk"), the titles after it moved to follow it; its box the program's own: GEM's has eight items --
  * About, a line, six places for the desk accessories -- of which the first two stay, the accessories then shown
- * after them; any other box is the program's own, shown as it is, the accessories after it (NAppGUI's: About, a
+ * after them; any other box is the program's own, shown as it is, the accessories after it (an application's: About, a
  * line, Quit) -- a line before them unless the box's last item is one.  Objects added after the program's, so
  * every number the program knows stays. */
 static void desk_menu(short first, short desk)

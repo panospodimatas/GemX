@@ -260,7 +260,7 @@ def add_gemx_gem(st):
     /System/GEM/libexec (X5)."""
     import gemx
     out = gemx.gem()
-    for n in ('libvdi', 'libaes', 'libgem', 'libnappaes'):
+    for n in ('libvdi', 'libaes', 'libgem'):
         st.put_file(os.path.join(out, n + '.so.0'), 'System/GEM/lib/%s.so.0' % n, 'gemx-gem')
     # the GEM libraries beyond gemlib, the bare-metal edition's (tools/gemlibs.py): CF-Lib, WinDom, FlyDials, BGI
     import gemlibs
@@ -341,33 +341,6 @@ def add_gemx_fonts(st):
             st.put_file(os.path.join(root, f), 'System/share/themes/%s/%s' % (rel, f), 'gemx-fonts')
 
 
-def add_gemx_nappgui(st):
-    """NAppGUI (tools/nappgui.py, X6): libnappgui.so.1, GEM's C toolkit, in /System/GEM/lib; its applications
-    (apps/: Notepad.gbx) among the system's, /System/GEM/Applications."""
-    import nappgui
-    if not os.path.exists(os.path.join(nappgui.OUT, 'lib', 'libnappgui.so.1')):
-        nappgui.lib()
-    st.put_file(os.path.join(nappgui.OUT, 'lib', 'libnappgui.so.1'), 'System/GEM/lib/libnappgui.so.1', 'gemx-nappgui')
-    take = phases()
-    if take is None or 'X11' in take:       # (X11's apps and libpim on X11's libraries; X6 alone: Notepad, NetSurf)
-        st.put_file(nappgui.pim(), 'System/GEM/lib/libpim.so.0', 'gemx-nappgui')     # (X11d: Calendar, Contacts)
-        st.put_file(os.path.join(nappgui.OUT, 'lib', 'pimsync'), 'System/bin/pimsync', 'gemx-nappgui')
-        names = None
-    else:
-        names = [n for n in nappgui.X6_APPS if n in nappgui.APPS]
-    names = nappgui.APPS if names is None else names    # (the ones not yet on AESXCL: tools/axapps.py's the rest)
-    if not names:                           # (all on AESXCL by now)
-        return
-    apps = nappgui.apps(names)
-    bundles = {nappgui.NATURAL.get(n, n.capitalize()) + '.gbx' for n in names}
-    for root, dirs, files in os.walk(apps):
-        rel = os.path.relpath(root, apps).replace(os.sep, '/')
-        if bundles is not None and rel.split('/')[0] not in bundles:
-            continue
-        for f in files:
-            st.put_file(os.path.join(root, f), 'System/GEM/Applications/%s/%s' % (rel, f), 'gemx-nappgui')
-
-
 # the system's applications whose program is a package's (X6): NAME.gbx in /System/GEM/Applications, NAME.prg a
 # link to the program, its NAME.inf and a TOS4 icon (recipes/PKG/icon.txt, the NetBSD edition's) -- kind = console: the
 # Desktop opens it in a Console window, which closes when it ends
@@ -411,8 +384,8 @@ def add_link_bundles(st):
 
 def add_gemx_netsurf(st):
     """NetSurf's engine (tools/netsurf.py, X6): libnetsurf.so.0 and libnsembed.so.0 in /System/lib, its resources
-    in /System/share/netsurf -- NetSurf.gbx is a NAppGUI application (apps/netsurf, gemx-nappgui) on it since
-    2026-11-17, in place of NetSurf's GTK 3 program; NAppGUI's web view loads it, NetsurfWPE shares the resources"""
+    in /System/share/netsurf -- NetSurf.gbx (apps/netsurf, an AESXCL application: gemx-aesxcl) shows its pages,
+    in place of NetSurf's GTK 3 program since 2026-11-17; NetsurfWPE shares the resources"""
     import netsurf
     out = netsurf.OUT
     if not os.path.exists(os.path.join(out, 'lib', 'libnsembed.so.0')):
@@ -458,6 +431,10 @@ def add_gemx_aesxcl(st):
     import axapps
     take = phases()
     names = None if take is None or 'X11' in take else [n for n in axapps.APPS if n in axapps.X6_APPS]
+    if names is None:                       # (X11's apps and libpim on X11's libraries; X6 alone: Notepad, NetSurf)
+        import pim
+        st.put_file(pim.lib(), 'System/GEM/lib/libpim.so.0', 'gemx-aesxcl')        # (X11d: Calendar, Contacts)
+        st.put_file(os.path.join(pim.LIB, 'pimsync'), 'System/bin/pimsync', 'gemx-aesxcl')
     if names == []:
         return
     out = axapps.apps(names)
@@ -597,8 +574,6 @@ def assemble(stage):
             add_gemx_fonts(st)
         elif name == 'gemx-gem':
             add_gemx_gem(st)
-        elif name == 'gemx-nappgui':
-            add_gemx_nappgui(st)
         elif name == 'gemx-netsurf':
             add_gemx_netsurf(st)
         elif name == 'gemx-wpe':

@@ -124,12 +124,12 @@ def main(argv):
             pim0.put(open(os.environ['APP5_PRG'], 'rb').read(), '/tmp/Calendar.prg', '755')
             cal = '/tmp/Calendar.prg'
         env = ''
-        if os.environ.get('APP5_LIB'):            # (a build of libnappgui.so.1 with it)
+        if os.environ.get('APP5_LIB'):            # (a build of libaesxcl.so.0 with it)
             base0.ssh('mkdir -p /tmp/lib', timeout=30)
-            pim0.put(open(os.environ['APP5_LIB'], 'rb').read(), '/tmp/lib/libnappgui.so.1', '755')
+            pim0.put(open(os.environ['APP5_LIB'], 'rb').read(), '/tmp/lib/libaesxcl.so.0', '755')
             env = 'LD_LIBRARY_PATH=/tmp/lib '
 
-        base0.ssh('cd /tmp; (%sAXTRACE=1 NAPPGUI_TRACE=1 %s /X %s +/tmp/cal.ics > /tmp/%s 2>&1) '
+        base0.ssh('cd /tmp; (%sAXTRACE=1 %s /X %s +/tmp/cal.ics > /tmp/%s 2>&1) '
                   '</dev/null >/dev/null 2>&1 &' % (env, GEM, cal, LOG), timeout=30)
         text = wait_log(r'^CALENDAR: imported', 90)
         rd = re.search(r'^CALENDAR: ready, zone (\S+), month (\d+)-(\d+)', text, re.M)

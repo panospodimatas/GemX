@@ -1,5 +1,5 @@
 # gem0m.py - gate gem0m (X6i): one look, one language (D19) -- theme, font and language changed once in
-# the settings; a GEM program, a NAppGUI program and Geany follow; one text stack (the NetBSD edition's N8d gate)
+# the settings; a GEM program, an AESXCL program and Geany follow; one text stack (the NetBSD edition's N8d gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -7,7 +7,7 @@
 #
 # A copy of the base0 disk boots with a display, QEMU's virtio keyboard, mouse and tablet; as the
 # first person over SSH, GEM.PRG /X starts the Desktop (GEM's), Notepad (AESXCL's since X22: base0.app_prg, with
-# AXAPPS the build since the disk) and Geany (GTK's), GTK_GEMX_MENU_TRACE, NAPPGUI_TRACE and AXTRACE set.
+# AXAPPS the build since the disk) and Geany (GTK's), GTK_GEMX_MENU_TRACE and AXTRACE set.
 #   - At the start: GEM.PRG's LANG the settings' (none written: INIT's); TOS4 with TOS-X4 (Geany's); Notepad's
 #     menu bar GEM's.
 #   - The settings, as the Desktop writes them (tests/gem/settheme.c, setlang.c): Platinum with the text
@@ -94,7 +94,7 @@ def main(argv):
         base0.ssh('rm -f ~/.config/gemx/THEME.INF ~/.config/gemx/LANG.INF; printf "One look, one language\\n" > '
                   '/tmp/gem0m.txt; printf "GemX\\n" > /tmp/np.txt', timeout=30)
         notepad = base0.app_prg('Notepad')  # (AXAPPS: Notepad on AESXCL, the build since the disk)
-        base0.ssh('cd /tmp; (GTK_GEMX_MENU_TRACE=1 NAPPGUI_TRACE=1 AXTRACE=1 %s /X %s +/T %s +/tmp/np.txt %s '
+        base0.ssh('cd /tmp; (GTK_GEMX_MENU_TRACE=1 AXTRACE=1 %s /X %s +/T %s +/tmp/np.txt %s '
                   '+/tmp/gem0m.txt > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, DESKTOP, notepad, GEANY, LOG),
                   timeout=30)
         log(r'^GTKGEM: theme TOS-X4$', 120)

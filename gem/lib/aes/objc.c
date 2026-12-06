@@ -548,7 +548,7 @@ static void thick_line(short x0, short y0, short x1, short y1, short pen)
 
 /* a check box (st 1 ticked -- TOS 4's X in GemX --, 2 mixed) or a radio disc (st on) at x, y, in the theme's way:
  * a flat theme's rounded box and disc in the accent, TOS4's box and disc (TOS-X4's, D100),
- * TOS 4's sunken box and disc.  NappAES's check boxes and radios are these (D93) */
+ * TOS 4's sunken box and disc.  AESXCL's check boxes and radios are these (D93) */
 static void mx_mark(short x, short y, int radio, int st, int enabled)
 {
     short d = MX_BOX;
@@ -662,7 +662,7 @@ void ot_objc_styled(short x, short y, short w, short h, unsigned type, unsigned 
 
 /* ---- a tab (ot_objc_styled's OT_G_TAB: WinDom's) in the theme -------------------------------------------------
  * A tab not chosen stands 3 pixels lower (under its page: higher); the chosen one is its whole height and reaches 2
- * pixels into its page, covering the page's edge so it opens into it.  TOS4's as TOS-X4 draws them (NappAES's
+ * pixels into its page, covering the page's edge so it opens into it.  TOS4's as TOS-X4 draws them (the toolkit's
  * too): framed in #101010, the chosen one the face, the others #9e9e9e, their text dark; a flat
  * theme's names on the paper, the chosen one underlined in the accent; else TOS's light and dark. */
 static void draw_tab(short x, short y, short w, short h, const char *s, unsigned state)
@@ -1142,7 +1142,7 @@ short aes_objc_draw(OBJECT *t, short start, short depth_arg, short cx, short cy,
         return 1;
     }
     vh = aes_screen_handle();
-    static int depth;                       /* a draw inside a USERDEF's (NappAES's, ot_objc_styled) */
+    static int depth;                       /* a draw inside a USERDEF's (a toolkit's, ot_objc_styled) */
     short outer[4] = { clip_x, clip_y, clip_w, clip_h };
     int nested = depth++ > 0;
     clip_x = cx, clip_y = cy, clip_w = cw, clip_h = ch;

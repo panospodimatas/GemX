@@ -86,8 +86,7 @@ pkg/pango https://cdn.netbsd.org/pub/pkgsrc/distfiles/pango-1.58.2.tar.xz sha512
 pkg/gtk3 https://cdn.netbsd.org/pub/pkgsrc/distfiles/gtk-3.24.52.tar.xz sha512:20c119cf1a8c390c9d572729f36215fe034731d9e741a0a30c96671f4606ef8b7cdbe5d5ebe986f6f6c9ac03b3ba5cddd8d63da0ebfc5341d179ec9dea5e82eb
 # X6: Geany 2.1, the first GTK application (gtk0); the NetBSD edition's pin
 pkg/geany https://cdn.netbsd.org/pub/pkgsrc/distfiles/geany-2.1.tar.bz2 sha512:778e6322e0f3a684c3345fe7558b637999d8903a568ed55fa24016443ace6c9d755a988fc19e8b26ad3e5df205c7a8bd3aa01b0b24036fac7cee867e8ba199e7
-# X6: NAppGUI 1.6.3 over GTK 3, Scintilla 5.6.7 and Lexilla 5.5.4 for Notepad; the NetBSD edition's pins
-pkg/nappgui https://github.com/frang75/nappgui_src/archive/refs/tags/v1.6.3.tar.gz sha512:930535f7299f35113f2ec8a23b9803654931c6350c6a4a30c10b2ec14f016afbe4cbdce3f5117b672e71871145abe9c81e04a7dc3a69f11793d1022467a7d795
+# X6: Scintilla 5.6.7 and Lexilla 5.5.4 for Notepad; the NetBSD edition's pins
 pkg/scintilla https://www.scintilla.org/scintilla567.tgz sha512:af678cdd94e246e55fbf8a6b92208741c0988e31c0988c4623131c2aed29e3d1589aabc48fa103dded8d302d06c036135a62cc654b5f2751c1f371cc6537482e
 pkg/lexilla https://www.scintilla.org/lexilla554.tgz sha512:5485b71c7c3b59600f5003749feffa92eeeeab6acf14f3de987a50730323ea5b925c768780fb8d8fd204b08c670d346a944295a19bde65c1a0ecda198bec4797
 # X6: Midnight Commander 4.8.33 on S-Lang 2.3.3 (xterm without a terminfo database) and libssh2 1.11.1 (its
@@ -95,7 +94,7 @@ pkg/lexilla https://www.scintilla.org/lexilla554.tgz sha512:5485b71c7c3b59600f50
 pkg/slang https://www.jedsoft.org/releases/slang/slang-2.3.3.tar.bz2 sha256:f9145054ae131973c61208ea82486d5dd10e3c5cdad23b7c4a0617743c8f5a18
 pkg/libssh2 https://www.libssh2.org/download/libssh2-1.11.1.tar.gz sha256:d9ec76cbe34db98eec3539fe2c899d26b0c837cb3eb466a56b0f109cabf658f7
 pkg/mc https://ftp.osuosl.org/pub/midnightcommander/mc-4.8.33.tar.xz sha256:cae149d42f844e5185d8c81d7db3913a8fa214c65f852200a9d896b468af164c
-# X6: NetSurf 3.11 (netsurf-all: its libraries, core and GTK front end; libnsembed for NAppGUI's web view); the NetBSD edition's pin
+# X6: NetSurf 3.11 (netsurf-all: its libraries, core and GTK front end; libnsembed for NetSurf.prg's page view); the NetBSD edition's pin
 pkg/netsurf https://download.netsurf-browser.org/netsurf/releases/source-full/netsurf-all-3.11.tar.gz sha512:f931687e08976ca336762587cc1ac75e45518be62b19d1d31aac3063b92b9666f8a022ff3a183e80c89404ba8ff33458b26521130e96943043085a42291ee283
 # X7: Mesa 26.2.5 (cports 8ffd6bc's version and sum): crocus (Intel Gen4-Gen8: the Mac mini's HD 5000) and
 # softpipe (the CPU: QEMU's gates), EGL, GLES 2/3, GBM; the gemx EGL platform (recipes/mesa)

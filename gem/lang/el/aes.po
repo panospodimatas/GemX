@@ -181,10 +181,6 @@ msgstr "Αρχείο"
 msgid "Exit"
 msgstr "Έξοδος"
 
-# a NAppGUI program's name menu (nappgui/src/osgui/gemx/osmenu.c)
-msgid "About this program…"
-msgstr ""
-
 # from: GTK 3
 msgid "Quit"
 msgstr "Έξοδος"

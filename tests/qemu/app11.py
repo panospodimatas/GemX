@@ -83,7 +83,7 @@ def main(argv):
             pim0.put(open(os.environ['APP11_PRG'], 'rb').read(), '/tmp/Movies.prg', '755')
             prg = '/tmp/Movies.prg'
         log = '/tmp/movies.out'
-        base0.ssh('cd /tmp; (AXTRACE=1 NAPPGUI_TRACE=1 GTK_GEMX_MENU_TRACE=1 %s /X %s +/tmp/film.mp4 > %s 2>&1) '
+        base0.ssh('cd /tmp; (AXTRACE=1 GTK_GEMX_MENU_TRACE=1 %s /X %s +/tmp/film.mp4 > %s 2>&1) '
                   '</dev/null >/dev/null 2>&1 &' % (GEM, prg, log), timeout=30)
         text = wait_log(log, r'^MOVIES: at 2 s', 90)
         op = re.search(r'^MOVIES: opened /tmp/film.mp4: 320x240, ([\d.]+) s, video (.+), audio (\S+)$', text, re.M)

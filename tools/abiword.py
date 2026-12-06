@@ -15,7 +15,7 @@ import glob, os, re, shutil, subprocess, sys, tarfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import hostw, nappgui, pkg  # noqa: E402
+import cc, hostw, pkg  # noqa: E402
 
 AM_COND = re.compile(r'(if|else|endif)\b\s*(!?)(\w*)')
 AM_ASSIGN = re.compile(r'([\w@.-]+)\s*(\+=|:=|=)\s*(.*)$')
@@ -109,11 +109,11 @@ def build_wv(src, obj, dest, env, runner):
     v = json.load(open(os.path.join(keep, 'build.json'), encoding='utf-8'))['.']
     fl = ['-I' + gen, '-I' + src, '-DHAVE_CONFIG_H', '-Wno-implicit-function-declaration', '-Wno-int-conversion',
           '-Wno-incompatible-pointer-types'] + pkgconfig(env, '--cflags', 'libgsf-1 libxml-2.0 glib-2.0')
-    objs = nappgui.compile_all([(os.path.join(src, f), fl) for f in v['libwv_la_SOURCES'] if f.endswith('.c')],
+    objs = cc.compile_all([(os.path.join(src, f), fl) for f in v['libwv_la_SOURCES'] if f.endswith('.c')],
                                os.path.join(obj, 'o'))
     so = 'libwv-1.2.so.4'                               # -version-info 4:5:0 -release 1.2
     out = os.path.join(obj, so)
-    nappgui.link(['-shared', '-Wl,-soname,' + so, '-o', out] + objs +
+    cc.link(['-shared', '-Wl,-soname,' + so, '-o', out] + objs +
                  pkgconfig(env, '--libs', 'libgsf-1 gobject-2.0 glib-2.0 libxml-2.0') + ['-lz', '-lm'], so)
     pkg.put(dest, 'usr/lib/' + so, open(out, 'rb').read())
     pkg.link(dest, 'usr/lib/libwv.so', so)
@@ -295,16 +295,16 @@ def build_abiword(src, obj, dest, env, runner):
             items.append((p, common + lib_fl))
         elif f.endswith('.c'):
             items.append((os.path.join(sgen, os.path.basename(f)), ['-I' + conf, '-w'] + lib_fl))
-    objs = nappgui.compile_all(items, os.path.join(obj, 'o'))
+    objs = cc.compile_all(items, os.path.join(obj, 'o'))
     libs = pkgconfig(env, '--libs', ABI_PKGS) + ['-lpng16', '-ljpeg', '-lz', '-lm']
     so = 'libabiword-%s.so' % ABI_SERIES               # -avoid-version
     rsp = os.path.join(obj, 'libabiword.rsp')          # (its objects: past Windows' 32 KB command line)
     open(rsp, 'w', encoding='utf-8').write('\n'.join('"%s"' % fw(o) for o in objs) + '\n')
-    nappgui.link(['-shared', '-Wl,-soname,' + so, '-Wl,--export-dynamic', '-o', os.path.join(obj, so), '@' + rsp] + libs, so)
-    main = nappgui.compile_all([(os.path.join(d, 'src', f) if not os.path.isabs(f) else f, common + lib_fl)
+    cc.link(['-shared', '-Wl,-soname,' + so, '-Wl,--export-dynamic', '-o', os.path.join(obj, so), '@' + rsp] + libs, so)
+    main = cc.compile_all([(os.path.join(d, 'src', f) if not os.path.isabs(f) else f, common + lib_fl)
                                 for f in am.words('abiword_SOURCES')], os.path.join(obj, 'main'))
     exe = os.path.join(obj, 'abiword')
-    nappgui.link(['-fPIE', '-pie', '-o', exe] + main + ['-L' + obj, '-labiword-' + ABI_SERIES] + libs, 'abiword')
+    cc.link(['-fPIE', '-pie', '-o', exe] + main + ['-L' + obj, '-labiword-' + ABI_SERIES] + libs, 'abiword')
     pkg.put(dest, 'usr/lib/' + so, open(os.path.join(obj, so), 'rb').read())
     pkg.put(dest, 'usr/bin/abiword', open(exe, 'rb').read())
     # its data

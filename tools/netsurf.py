@@ -4,10 +4,10 @@
 #
 #   py -I tools\netsurf.py
 #
-# NetSurf's libraries and its core as libnetsurf.so.0 -- what NetSurf.prg, NAppGUI's web view and NetsurfWPE's
+# NetSurf's libraries and its core as libnetsurf.so.0 -- what NetSurf.prg and NetsurfWPE's
 # GTK 3 front end share -- and libnsembed.so.0 (the bare-metal edition's embedding, recipes/netsurf/embed: NetSurf drawing on
-# a cairo context a host gives it): NetSurf.prg (apps/netsurf, the bare-metal edition's browser over NAppGUI on the AES) is
-# linked to it, NAppGUI's web view loads it.  NetSurf's own GTK 3 program, netsurf-gtk3, is no longer built
+# a cairo context a host gives it): NetSurf.prg (apps/netsurf, the bare-metal edition's browser, on AESXCL over the AES) is
+# linked to it.  NetSurf's own GTK 3 program, netsurf-gtk3, is no longer built
 # (2026-11-17: NetSurf.prg in its place); its front end's flags (flags, gtk) and its resources in
 # /System/share/netsurf -- the engine's Messages, CSS, certificates, and the GTK front end's files -- stay, for
 # the engine and for NetsurfWPE (tools/wpegem.py).  The generated sources by tools/nsgen.py (the bare-metal edition's Python
@@ -20,7 +20,7 @@ import glob, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import gemx, nappgui, nsgen, pkg  # noqa: E402
+import cc, gemx, nsgen, pkg  # noqa: E402
 
 OUT = os.path.join(gemx.OUT, 'netsurf')
 OBJ = os.path.join(gemx.OBJ, 'netsurf')
@@ -77,7 +77,7 @@ RESPATH = '/System/share/netsurf/'
 
 
 def gtk(what):
-    """GTK 3's flags (pkg-config): NetSurf's GTK front end's, NetsurfWPE's (NAppGUI no longer has GTK)"""
+    """GTK 3's flags (pkg-config): NetSurf's GTK front end's, NetsurfWPE's"""
     import subprocess
     env = pkg.tool_env()
     r = subprocess.run([env['PKG_CONFIG'], what, 'gtk+-3.0'], env=env, capture_output=True, text=True)
@@ -173,21 +173,21 @@ def build():
     items.append((os.path.join(OWN, 'nslog_filter.c'), base + ['-I' + OWN] + libinc))
     items += [(os.path.join(ns, *f.split('/')), nsfl) for f in NS_CORE]
     items.append((os.path.join(OWN, 'stbimage.c'), nsfl + ['-I' + os.path.join(pkg.unpack('sdl3'), 'src', 'video')]))
-    objs = nappgui.compile_all(items, os.path.join(OBJ, 'core'))
+    objs = cc.compile_all(items, os.path.join(OBJ, 'core'))
     ld = os.path.join(OUT, 'lib')
     os.makedirs(ld, exist_ok=True)
     rsp = os.path.join(OBJ, 'libnetsurf.rsp')     # (its objects: past Windows' 32 KB command line)
     open(rsp, 'w', encoding='utf-8').write('\n'.join('"%s"' % o.replace(os.sep, '/') for o in objs) + '\n')
-    nappgui.link(['-shared', '-Wl,-soname,libnetsurf.so.0', '-o', os.path.join(ld, 'libnetsurf.so.0'), '@' + rsp,
+    cc.link(['-shared', '-Wl,-soname,libnetsurf.so.0', '-o', os.path.join(ld, 'libnetsurf.so.0'), '@' + rsp,
                   '-lcurl', '-lssl', '-lcrypto', '-lexpat', '-lz', '-lm', '-pthread'], 'libnetsurf.so.0')
     shutil.copyfile(os.path.join(ld, 'libnetsurf.so.0'), os.path.join(ld, 'libnetsurf.so'))
 
-    # the embedding: NetSurf.prg linked to it, NAppGUI's web view loads it (dlopen)
+    # the embedding: NetSurf.prg linked to it
     emb = os.path.join(OWN, 'embed')
     efl = nsfl + ['-I' + emb, '-fvisibility=hidden'] + \
         [f for f in gemx.gem_flags() if 'cairo' in f or 'freetype2' in f or 'pixman' in f]
-    eobjs = nappgui.compile_all([(f, efl) for f in sorted(glob.glob(os.path.join(emb, '*.c')))], os.path.join(OBJ, 'embed'))
-    nappgui.link(['-shared', '-Wl,-soname,libnsembed.so.0', '-o', os.path.join(ld, 'libnsembed.so.0')] + eobjs +
+    eobjs = cc.compile_all([(f, efl) for f in sorted(glob.glob(os.path.join(emb, '*.c')))], os.path.join(OBJ, 'embed'))
+    cc.link(['-shared', '-Wl,-soname,libnsembed.so.0', '-o', os.path.join(ld, 'libnsembed.so.0')] + eobjs +
                  ['-L' + ld, '-lnetsurf', '-lcairo', '-lfreetype', '-lfontconfig', '-lm'], 'libnsembed.so.0')
     inc = os.path.join(OUT, 'include', 'netsurf')
     os.makedirs(inc, exist_ok=True)

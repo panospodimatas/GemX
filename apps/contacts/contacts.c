@@ -21,7 +21,7 @@
  *
  * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), its words its pack in the bundle (lang/
  * strings.msg, the English, and lang/po/LL.po), in the person's language and again when it changes.  With AXTRACE
- * (or NAPPGUI_TRACE) in the environment (the gates') it says on its standard output what it did ("CONTACTS: ...").
+ * in the environment (the gates') it says on its standard output what it did ("CONTACTS: ...").
  */
 #include <aesxcl.h>
 #include <limits.h>
@@ -602,7 +602,7 @@ static void make_form(void)
 
 int main(int argc, char **argv)
 {
-    app.trace = getenv("AXTRACE") != NULL || getenv("NAPPGUI_TRACE") != NULL;
+    app.trace = getenv("AXTRACE") != NULL;
     app.argc = argc;
     app.argv = argv;
     if (ax_init(argc, argv) != 0) {

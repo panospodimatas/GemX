@@ -58,7 +58,7 @@ void appearance(void)
                                              "purple", "slate" };
     const char *accent_words[10] = { _("Default"), _("Blue"), _("Teal"), _("Green"), _("Yellow"), _("Orange"),
                                      _("Red"), _("Pink"), _("Purple"), _("Slate") };
-    /* the text size of GTK's programs, NAppGUI's among them (D19, N8d): THEME.INF's font, Noto Sans at it */
+    /* the text size of GTK's programs (D19, N8d): THEME.INF's font, Noto Sans at it */
     static const char *const sizes[4] = { "9", "10", "11", "12" };
     char fnow[128];
     theme_chosen_font(fnow, sizeof(fnow));
@@ -255,7 +255,7 @@ static int NSCR_MODES;
 #define SCREEN_INF      pref_path("SCREEN.INF")
 #define WEB_INF         pref_path("WEB.INF")       /* N12b3 (D20): the web browser, openurl's */
 #define WEB_WPE         "/System/bin/netsurf-wpe"
-#define WEB_NS          "/Applications/NetSurf.gbx/NetSurf.prg"     /* (NAppGUI's, apps/netsurf) */
+#define WEB_NS          "/Applications/NetSurf.gbx/NetSurf.prg"     /* (AESXCL's, apps/netsurf) */
 
 /* The locales, as a phone lists them: each language with its region, in its own words -- the UTF-8 locale
  * (LANG, "el_GR.UTF-8"); C9b5c: the region's formats -- the date's and time's as the bare-metal edition's _IDT has them
@@ -1712,7 +1712,7 @@ void settings(void)
     st_bno = st_add(bg, G_BUTTON, OF_SELECTABLE | OF_RBUTTON | OF_TOUCHEXIT, bnow ? 0 : OS_SELECTED,
                     (OBSPEC){ .free_string = s_no }, 92, 2, 80, 22);
     /* N12b3 (D20): the web browser links open in -- NetsurfWPE (WPE WebKit) or NetSurf (its own engine), the ones
-     * installed; WEB.INF's, /System/GEM/libexec/openurl's (GTK's and NAppGUI's links go there) */
+     * installed; WEB.INF's, /System/GEM/libexec/openurl's (GTK's and the AESXCL programs' links go there) */
     static char s_web[96], s_wpe[] = "NetsurfWPE", s_ns[] = "NetSurf";
     int have[2] = { !access(WEB_WPE, X_OK), !access(WEB_NS, X_OK) };
     st_web[0] = st_web[1] = -1;

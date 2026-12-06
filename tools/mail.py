@@ -14,7 +14,7 @@ import os, re, shlex, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import nappgui, pkg  # noqa: E402
+import cc, pkg  # noqa: E402
 from abiword import Am, write_if_changed  # noqa: E402
 
 fw = lambda p: p.replace('\\', '/')
@@ -69,9 +69,9 @@ def build_etpan(src, obj, dest, env, runner):
     walk('src')
     for h, p in headers.items():
         write_if_changed(os.path.join(hdir, h), open(p, encoding='utf-8', errors='replace').read())
-    objs = nappgui.compile_all(items, os.path.join(obj, 'o'))
+    objs = cc.compile_all(items, os.path.join(obj, 'o'))
     out = os.path.join(obj, so)
-    nappgui.link(['-shared', '-Wl,-soname,' + so, '-Wl,--no-undefined', '-o', out] + objs +
+    cc.link(['-shared', '-Wl,-soname,' + so, '-Wl,--no-undefined', '-o', out] + objs +
                  ['-lssl', '-lcrypto', '-lz', '-lpthread'], 'libetpan')
     pkg.put(dest, 'usr/lib/' + so, open(out, 'rb').read())
     pkg.link(dest, 'usr/lib/libetpan.so', so)

@@ -75,7 +75,7 @@ def main(argv):
         return img
 
     def start(prg, log, args=''):
-        base0.ssh('cd /tmp; (AXTRACE=1 NAPPGUI_TRACE=1 GEMTRACE_MENU=1 %s /X %s%s > %s 2>&1) </dev/null >/dev/null 2>&1 &'
+        base0.ssh('cd /tmp; (AXTRACE=1 GEMTRACE_MENU=1 %s /X %s%s > %s 2>&1) </dev/null >/dev/null 2>&1 &'
                   % (GEM, prg, args, log), timeout=30)
 
     try:

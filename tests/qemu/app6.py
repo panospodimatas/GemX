@@ -114,10 +114,10 @@ def main(argv):
             prg = '/tmp/Contacts.prg'
         if os.environ.get('APP6_LIB'):
             base0.ssh('mkdir -p /tmp/lib', timeout=30)
-            pim0.put(open(os.environ['APP6_LIB'], 'rb').read(), '/tmp/lib/libnappgui.so.1', '755')
+            pim0.put(open(os.environ['APP6_LIB'], 'rb').read(), '/tmp/lib/libaesxcl.so.0', '755')
             env = 'LD_LIBRARY_PATH=/tmp/lib '
 
-        base0.ssh('cd /tmp; (%sAXTRACE=1 NAPPGUI_TRACE=1 %s /X %s +/tmp/cards.vcf > /tmp/%s 2>&1) '
+        base0.ssh('cd /tmp; (%sAXTRACE=1 %s /X %s +/tmp/cards.vcf > /tmp/%s 2>&1) '
                   '</dev/null >/dev/null 2>&1 &' % (env, GEM, prg, LOG), timeout=30)
         text = wait_log(r'^CONTACTS: imported', 90)
         check('Contacts ready; the .vcf named imported (3 cards)',

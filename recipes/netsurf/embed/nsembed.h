@@ -7,8 +7,8 @@
  * NETSURF.SLB is NetSurf's core with its libraries, libcurl (mbedTLS)
  * and the bare-metal edition's frontend (this folder): fetching, parsing, layout,
  * and drawing on a cairo context a host gives it.  A host is whatever
- * shows a page in a window -- NETSURF.PRG (apps/netsurf), NAppGUI's
- * web view (nappgui/src/osgui/gemx/osweb.c) -- and it is asked
+ * shows a page in a window -- NETSURF.PRG (apps/netsurf, its page view
+ * apps/netsurf/webview.c) -- and it is asked
  * through struct nsembed_host's calls: to redraw part of the page, to
  * learn its size (scroll bars), to scroll, and of its title, address,
  * status line and pointer.  The host gives back its window's events:

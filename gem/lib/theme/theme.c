@@ -5,7 +5,7 @@
  * GEM-NT's theme engine ("ArmedBee GemX GL", the same author's, MIT),
  * made GemX's: its files read by stdio and its folder by opendir, the
  * person's choice a key = value file in ~/.config/gemx (D58).  Compiled into
- * GEM.PRG, AES.SLB and NAPPAES.SLB, so that the menu bar, a dialog and a
+ * GEM.PRG, AES.SLB and AESXCL, so that the menu bar, a dialog and a
  * widget are coloured by the same parser reading the same file -- and
  * into a host tool, so that a gate expecting a colour asks this code
  * what it comes to instead of working it out a second time.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-msgpo.py - a NAppGUI program's words: its English .msg pack and one gettext
+msgpo.py - a GemX program's words: its English .msg pack and one gettext
 .po per language, the .po the source (D19, N8d: every translation a .po,
 once)
 
@@ -9,16 +9,16 @@ once)
 
 A program's res/res_NAME/strings.msg is its English, the default pack:
 "KEY  text" lines, /* comments */.  apps/NAME/po/LL.po holds a language:
-msgid the NAppGUI key (TXT_NOTEPAD), msgstr its translation, the English
+msgid the program's key (TXT_NOTEPAD), msgstr its translation, the English
 as the "#." comment translators' tools show (the bare-metal edition's msg2po.py's form).
 The key stays when the English is reworded; two equal English words that
 want different translations are two keys.  A .msg's \\n is a line's end.
 
 "packs" makes OUT/res_NAME for the build: RESDIR's files, and LL/strings.msg
 from each PODIR/LL.po, every key: its translation, or the English where
-the .po has none (what NAppGUI would take from the default pack; nrc
+the .po has none (what the program would take from the default pack; the build
 fails a language with a gap, WITH_WARNINGS).  The language folder is the language alone,
-"el": the program asks NAppGUI for LANG's language (el_GR.UTF-8: "el").
+"el": the program asks for LANG's language (el_GR.UTF-8: "el").
 "po" turns a pack someone wrote by hand (RESDIR/LL_cc/strings.msg) into
 its .po, once.
 
@@ -62,7 +62,7 @@ def quote(s):
 
 
 def po_text(base, tr, ll, domain):
-    lines = ['# %s, %s: its words (tools/msgpo.py; msgid the NAppGUI key, the English its comment)' % (domain, ll),
+    lines = ["# %s, %s: its words (tools/msgpo.py; msgid the program's key, the English its comment)" % (domain, ll),
              '# SPDX-License-Identifier: GPL-2.0-or-later',
              'msgid ""', 'msgstr ""', '"Content-Type: text/plain; charset=UTF-8\\n"', '"Language: %s\\n"' % ll, '']
     for key, english in base:
@@ -99,7 +99,7 @@ def packs(resdir, podir, out):
         os.makedirs(os.path.join(dst, ll))
         with open(os.path.join(dst, ll, 'strings.msg'), 'w', encoding='utf-8', newline='\n') as o:
             o.write('/* %s in %s: made by tools/msgpo.py from po/%s */\n\n' % (name, ll, f))
-            for key, english in base:      # (no translation: the English, as NAppGUI would take it; nrc fails a gap)
+            for key, english in base:      # (no translation: the English, as the program would take it)
                 o.write('%-24s %s\n' % (key, remsg(tr[key]) if tr.get(key) else english))
     return dst
 

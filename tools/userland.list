@@ -9,9 +9,9 @@
 #   gemx-tos      lib/tos: libtos, GEMDOS, the BIOS and the XBIOS in user space; cli: EmuCon (tools/gemx.py)
 #   gemx-fonts    fonts/: Noto Sans, Fira Code, GNU Unifont (OFL) in /System/Fonts; GEM's themes
 #   gemx-gem      gem/: GEM's libraries and its server, GEM.PRG (tools/gemx.py)
-#   gemx-nappgui  NAppGUI over the AES (tools/nappgui.py, gem/nappgui): libnappgui.so.1, the NAppGUI applications (apps/)
 #   gemx-tvision  Turbo Vision (tools/tvision.py, third_party/tvision): libtvision.so.0, tvdemo, tvedit, tvhello
-#   gemx-aesxcl   AESXCL (tools/aesxcl.py, X22): AES-X's components on the AES, libaesxcl.so.0
+#   gemx-aesxcl   AESXCL (tools/aesxcl.py, X22): AES-X's components on the AES, libaesxcl.so.0; GemX's own applications
+#                 on it (tools/axapps.py, apps/), libpim and pimsync (tools/pim.py)
 # Each phase adds its own below (nftables X8; libnl, wpa_supplicant X9).
 
 musl            /System/lib/libc.so /System/lib/ld-musl-ARCH.so.1
@@ -71,13 +71,12 @@ at-spi2-core
 pango
 gtk3            /System/lib/libgtk-3.so.0 /System/lib/libgdk-3.so.0 /System/share/glib-2.0/schemas/gschemas.compiled
 geany           geany /System/lib/libgeany.so.0
-gemx-nappgui    /System/GEM/lib/libnappgui.so.1 /System/GEM/Applications/Notepad.gbx/Notepad.prg /System/GEM/Applications/NetSurf.gbx/NetSurf.prg
 slang
 libssh2
 mc              mc
 gemx-netsurf    /System/lib/libnetsurf.so.0 /System/lib/libnsembed.so.0
 gemx-tvision    /System/lib/libtvision.so.0 tvdemo tvedit tvhello /System/share/tvision/demohelp.h32
-gemx-aesxcl     /System/GEM/lib/libaesxcl.so.0
+gemx-aesxcl     /System/GEM/lib/libaesxcl.so.0 /System/GEM/Applications/Notepad.gbx/Notepad.prg /System/GEM/Applications/NetSurf.gbx/NetSurf.prg
 
 # X7: the GPU
 mesa            /System/lib/libEGL.so.1 /System/lib/libGLESv2.so.2 /System/lib/libgbm.so.1 /System/lib/gbm/dri_gbm.so
@@ -151,4 +150,4 @@ mpv             /System/lib/libmpv.so.2
 sdl2-compat     /System/lib/libSDL2-2.0.so.0
 emutos          /System/share/hatari/tos.img
 hatari          hatari hmsa
-gemx-gem        /System/GEM/share/keymaps/DE.KBD /System/GEM/libexec/GEM.PRG /System/GEM/lib/libvdi.so.0 /System/GEM/lib/libaes.so.0 /System/GEM/lib/libgem.so.0 /System/GEM/lib/libnappaes.so.0 /System/GEM/lib/libcflib.so.0 /System/GEM/lib/libwindom.so.0 /System/GEM/lib/libflydial.so.0 /System/GEM/lib/libgraphics.so.0
+gemx-gem        /System/GEM/share/keymaps/DE.KBD /System/GEM/libexec/GEM.PRG /System/GEM/lib/libvdi.so.0 /System/GEM/lib/libaes.so.0 /System/GEM/lib/libgem.so.0 /System/GEM/lib/libcflib.so.0 /System/GEM/lib/libwindom.so.0 /System/GEM/lib/libflydial.so.0 /System/GEM/lib/libgraphics.so.0

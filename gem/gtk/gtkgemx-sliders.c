@@ -6,11 +6,11 @@
  * From the NetBSD edition (N7h).  A GEM window scrolls its work area with the sliders in
  * its frame: an arrow at each end and a knob in a track, at the right and
  * at the bottom.  A GTK window has scrollbars inside it, round each part
- * that scrolls.  As NAppGUI did in the bare-metal edition (D84), the part of a toplevel
+ * that scrolls.  As the bare-metal edition's toolkit did (D84), the part of a toplevel
  * that is clearly its main content gives its scrollbars to the frame:
  *
  *   - Which part: of what scrolls in the window -- a GtkScrolledWindow, or
- *     a widget with GtkScrollbars of its own (Scintilla's editor; NAppGUI's
+ *     a widget with GtkScrollbars of its own (Scintilla's editor; a toolkit's
  *     view, whose bars are its panel's), each of them counted shown or not,
  *     so that the frame has both sliders while the content fits -- and
  *     would be drawn (shown, not a notebook's hidden page), the largest,
@@ -128,7 +128,7 @@ walk (GtkWidget *w, gpointer data)
 
   if (GTK_IS_SCROLLBAR (w))
     {
-      /* a widget's own scrollbar, shown or not: a program hides one while its content fits (NAppGUI's view,
+      /* a widget's own scrollbar, shown or not: a program hides one while its content fits (a toolkit's view,
        * Notepad's editor), and the frame's two sliders are a GEM window's whatever the content (N8b) */
       GtkWidget *parent = gtk_widget_get_parent (w);
 

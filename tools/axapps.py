@@ -6,7 +6,7 @@ Each application is C on AESXCL's API (aesxcl.h, AES-X's components: tools/aesxc
 SDK's headers); its forms .xfm files beside its code where it has them.  Its bundle, /System/GEM/Applications/
 Name.gbx, holds Name.prg, Name.inf and its icon (tools/gemx.py system_bundle), its forms, and its words: lang/
 strings.msg (the English, apps/NAME/res/res_NAME/strings.msg) and lang/po/LL.po (apps/NAME/po), which AESXCL reads
-(ax_lang_load) -- the same packs the applications had under NAppGUI, so every translation stays.
+(ax_lang_load) -- the same packs the applications have always had, so every translation stays.
 
 SPDX-License-Identifier: GPL-2.0-or-later
 """
@@ -87,13 +87,12 @@ def build(name):
         inc += [f for f in fl if f.startswith('-I')]
         libs += [f for f in fl if f.startswith(('-L', '-l'))]
     if name in PIM_APPS:                    # (libpim, X11d; the accounts and the sync shared: apps/pimui)
-        import nappgui
-        if not os.path.exists(os.path.join(nappgui.OUT, 'lib', 'libpim.so.0')):
-            nappgui.pim()
+        import pim
+        pim.lib()
         ui = os.path.join(REPO, 'apps', 'pimui')
         srcs += [os.path.join(ui, 'pimui.c')]
         inc += ['-I' + os.path.join(REPO, 'lib', 'pim'), '-I' + ui]
-        libs += ['-L' + os.path.join(nappgui.OUT, 'lib'), '-lpim', '-pthread']
+        libs += ['-L' + pim.LIB, '-lpim', '-pthread']
     if name == 'netsurf':                   # (NetSurf's engine, libnsembed.so.0: tools/netsurf.py)
         import netsurf
         if not os.path.exists(os.path.join(netsurf.OUT, 'lib', 'libnsembed.so.0')):

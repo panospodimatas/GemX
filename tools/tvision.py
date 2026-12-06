@@ -18,7 +18,7 @@ import os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import gemx, nappgui  # noqa: E402
+import cc, gemx  # noqa: E402
 
 TV = os.path.join(REPO, 'third_party', 'tvision')
 OUT = os.path.join(gemx.OUT, 'tvision')
@@ -49,13 +49,13 @@ def lib():
     items = [(os.path.join(src, f), fl) for f in sorted(os.listdir(src)) if f.endswith('.cpp') and f != 'geninc.cpp']
     items += [(os.path.join(TV, 'source', 'platform', n + '.cpp'), fl) for n in PLATFORM]
     items.append((os.path.join(TV, 'gemx', 'gemx.cpp'), fl))
-    objs = nappgui.compile_all(items, os.path.join(OBJ, 'lib'))
+    objs = cc.compile_all(items, os.path.join(OBJ, 'lib'))
     ld = os.path.join(OUT, 'lib')
     os.makedirs(ld, exist_ok=True)
     so = os.path.join(ld, 'libtvision.so.0')
     rsp = os.path.join(OBJ, 'libtvision.rsp')     # (its objects: past Windows' 32 KB command line)
     open(rsp, 'w', encoding='utf-8').write('\n'.join('"%s"' % o.replace(os.sep, '/') for o in objs) + '\n')
-    nappgui.link(['-shared', '-Wl,-soname,libtvision.so.0', '-Wl,--no-undefined', '-o', so, '@' + rsp, '-lm'],
+    cc.link(['-shared', '-Wl,-soname,libtvision.so.0', '-Wl,--no-undefined', '-o', so, '@' + rsp, '-lm'],
                  'libtvision.so.0')
     shutil.copyfile(so, os.path.join(ld, 'libtvision.so'))
     inc = os.path.join(OUT, 'include')
@@ -76,10 +76,10 @@ def demos():
     for name, d in DEMOS.items():
         srcs = ([os.path.join(TV, d, f) for f in sorted(os.listdir(os.path.join(TV, d))) if f.endswith('.cpp')]
                 if d else [os.path.join(TV, 'hello.cpp')])
-        objs = nappgui.compile_all([(s, fl + (['-I' + os.path.join(TV, d)] if d else [])) for s in srcs],
+        objs = cc.compile_all([(s, fl + (['-I' + os.path.join(TV, d)] if d else [])) for s in srcs],
                                    os.path.join(OBJ, name))
         exe = os.path.join(bd, name)
-        nappgui.link(['-fPIE', '-pie', '-o', exe] + objs + ['-L' + os.path.join(OUT, 'lib'), '-ltvision', '-lm'], name)
+        cc.link(['-fPIE', '-pie', '-o', exe] + objs + ['-L' + os.path.join(OUT, 'lib'), '-ltvision', '-lm'], name)
         say('%s (%d bytes)' % (name, os.path.getsize(exe)))
     sh = os.path.join(OUT, 'share', 'tvision')
     os.makedirs(sh, exist_ok=True)

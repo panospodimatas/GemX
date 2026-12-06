@@ -80,7 +80,7 @@ def main(argv):
             time.sleep(0.3)
 
     def preview(arg, log):
-        base0.ssh('cd /tmp; (AXTRACE=1 NAPPGUI_TRACE=1 %s /X %s +%s > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, prg, arg, log),
+        base0.ssh('cd /tmp; (AXTRACE=1 %s /X %s +%s > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, prg, arg, log),
                   timeout=30)
         return wait_log(log, r'^PREVIEW: (opened|not opened)', 60)
 
@@ -142,7 +142,7 @@ def main(argv):
 
         # the Desktop: the bundles' types; a PDF double-clicked opens in Preview
         log = '/tmp/desk.out'
-        base0.ssh('cd /tmp; (NAPPGUI_TRACE=1 GEMTRACE=1 %s /X %s +/T > %s 2>&1) </dev/null >/dev/null 2>&1 &'
+        base0.ssh('cd /tmp; (AXTRACE=1 GEMTRACE=1 %s /X %s +/T > %s 2>&1) </dev/null >/dev/null 2>&1 &'
                   % (GEM, DESKTOP, log), timeout=30)
         text = wait_log(log, r'^DESKTOP: icon Applications at', 90)
         opens = dict(re.findall(r'^DESKTOP: bundle (\S+) opens (.+)$', text, re.M))

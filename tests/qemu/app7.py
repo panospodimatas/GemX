@@ -96,7 +96,7 @@ def main(argv):
             time.sleep(0.1)
 
     def start(prg, log, args=''):
-        base0.ssh('cd /tmp; (AXTRACE=1 NAPPGUI_TRACE=1 %s /X %s%s > /tmp/%s 2>&1) </dev/null >/dev/null 2>&1 &'
+        base0.ssh('cd /tmp; (AXTRACE=1 %s /X %s%s > /tmp/%s 2>&1) </dev/null >/dev/null 2>&1 &'
                   % (GEM, prg, args, log), timeout=30)
 
     try:

@@ -557,7 +557,7 @@ API void nsembed_draw(nsembed *ns, cairo_t *cr, int x0, int y0, int x1, int y1)
 
 	if (ns == NULL || ns->bw == NULL || cr == NULL)
 		return;
-	/* no more than the host's clip: a NAppGUI view draws only the part the window lost */
+	/* no more than the host's clip: a host's view draws only the part the window lost */
 	cairo_clip_extents(cr, &cx0, &cy0, &cx1, &cy1);
 	clip.x0 = max(clip.x0, (int)floor(cx0));
 	clip.y0 = max(clip.y0, (int)floor(cy0));

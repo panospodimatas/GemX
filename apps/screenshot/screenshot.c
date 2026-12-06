@@ -274,7 +274,7 @@ static void make_form(void)
 
 int main(int argc, char **argv)
 {
-    app.trace = getenv("AXTRACE") != NULL || getenv("NAPPGUI_TRACE") != NULL;
+    app.trace = getenv("AXTRACE") != NULL;
     for (int k = 1; k < argc; k++) {
         if (!strcmp(argv[k], "-now"))
             app.quiet = 1;

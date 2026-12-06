@@ -85,7 +85,7 @@ def main(argv):
             pim0.put(open(os.environ['APP12_PRG'], 'rb').read(), '/tmp/Music.prg', '755')
             prg = '/tmp/Music.prg'
         log = '/tmp/music.out'
-        base0.ssh('cd /tmp; (AXTRACE=1 NAPPGUI_TRACE=1 %s /X %s > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, prg, log),
+        base0.ssh('cd /tmp; (AXTRACE=1 %s /X %s > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, prg, log),
                   timeout=30)
         text = wait_log(log, r'^MUSIC: ready', 90)
         rows = re.findall(r'^MUSIC: song (\d+): (.*?) \| (.*?) \| (.*?) \| (\d+) \| ([\d.]+) s$', text, re.M)

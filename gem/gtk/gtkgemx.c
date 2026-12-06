@@ -16,7 +16,7 @@
  *
  * The language (D19, N8d): on AP_LANG libaes has set LANG; the C library's
  * locale follows (setlocale), and whoever asked is told --
- * gtk_gemx_language_connect, which NAppGUI's GTK backend finds by dlsym
+ * gtk_gemx_language_connect, which a toolkit over GTK finds by dlsym
  * and answers with gui_language: its menus and windows relabelled at once.
  * GTK's own words and a plain GTK program's are gettext's, read at its
  * start: they follow at the program's next start.
@@ -179,7 +179,7 @@ theme_changed (void)
     theme_idle = g_idle_add (theme_again, NULL);
 }
 
-/* the language (D19, N8d): who asked to be told, NAppGUI's backend */
+/* the language (D19, N8d): who asked to be told (a toolkit over GTK) */
 typedef void (*LangFunc) (const char *lang, void *data);
 static struct { LangFunc fn; void *data; } lang_told[8];
 static int lang_n;
@@ -206,7 +206,7 @@ lang_again (gpointer data)
 
   lang_idle = 0;
   setlocale (LC_ALL, "");
-  setlocale (LC_NUMERIC, numeric);      /* as the program had it: NAppGUI keeps "C", for printf's decimal point */
+  setlocale (LC_NUMERIC, numeric);      /* as the program had it ("C", for printf's decimal point) */
   g_free (numeric);
   if (g_getenv ("GTK_GEMX_MENU_TRACE"))
     {

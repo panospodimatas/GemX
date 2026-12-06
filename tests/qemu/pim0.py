@@ -23,7 +23,7 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, 'tools'))
 import base0  # noqa: E402
-import gemx, nappgui  # noqa: E402
+import gemx, pim  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'pim0')
 PW = None
@@ -181,9 +181,9 @@ def main(argv):
     ai = os.path.join(gemx.GEM, 'desktop', 'appinst')
     admintest = gemx.program([os.path.join(REPO, 'tests', 'gem', 'admintest.c'), os.path.join(ai, 'adminreq.c')],
                              os.path.join(OUT, 'admintest'), ['-ltos'], flags=gemx.gem_flags() + ['-I' + ai])
-    nappgui.pim()
+    pim.lib()
     pimt = gemx.program([os.path.join(REPO, 'tests', 'pim', 'pimt.c')], os.path.join(OUT, 'pimt'),
-                        ['-L' + os.path.join(nappgui.OUT, 'lib'), '-lpim'],
+                        ['-L' + pim.LIB, '-lpim'],
                         flags=['-I' + os.path.join(REPO, 'lib', 'pim')])
     disk = os.path.join(base0.OUT, 'run.img')
     shutil.copyfile(src, disk)

@@ -352,7 +352,7 @@ is_about (GtkWidget   *item,
 }
 
 /* the program's name: its application name, else its prgname with a capital ("geany": "Geany"), else --
- * GDK's "<unknown>" for a program that gave GTK no argv (NAppGUI's GtkApplication) -- its file's name, an
+ * GDK's "<unknown>" for a program that gave GTK no argv (a GtkApplication's) -- its file's name, an
  * extension off and an 8.3 file's capitals lowered ("NOTEPAD.PRG": "Notepad") */
 static const gchar *
 app_name (void)
@@ -1473,7 +1473,7 @@ adopt (GtkWidget *bar)
   gtk_widget_set_no_show_all (bar, TRUE);
   {
     /* the window gives the bar's height back (N8b): a program that sized its window to its content
-     * and its bar (NAppGUI) would otherwise keep the bar's room, empty, under its content */
+     * and its bar would otherwise keep the bar's room, empty, under its content */
     gint bh = gtk_widget_get_mapped (bar) ? gtk_widget_get_allocated_height (bar) : 0;
     gint w = 0, h = 0;
 

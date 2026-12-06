@@ -14,7 +14,7 @@
  * wind_calc turns them into the frame's and back.  A decorated window
  * shown the first time somewhere its frame would not fit the desktop is
  * centred on it, as SDL's GEM driver does, and one the program placed
- * (NAppGUI's window_origin) is moved in until it fits; the AES has the last word on
+ * (a program's own window origin) is moved in until it fits; the AES has the last word on
  * where a window goes (it keeps frames below the menu bar), so what it
  * made of a request is read back and told to GTK as a GDK_CONFIGURE, the
  * answer GTK waits for after each move or resize of a toplevel.

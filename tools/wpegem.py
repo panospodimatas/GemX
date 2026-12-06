@@ -16,7 +16,7 @@ import glob, os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import gemx, nappgui, netsurf, pkg, sysroot  # noqa: E402
+import cc, gemx, netsurf, pkg, sysroot  # noqa: E402
 
 OUT = os.path.join(gemx.OUT, 'wpe')
 OBJ = os.path.join(gemx.OBJ, 'wpe')
@@ -40,11 +40,11 @@ def module():
     gout = os.path.join(gemx.OUT, 'gem')
     fl = gemx.gem_flags() + wpe_flags() + netsurf.gtk('--cflags') + ['-std=gnu11', '-fPIC', '-fvisibility=hidden',
                                                                      '-DG_LOG_DOMAIN="WPEPlatformGemX"']
-    objs = nappgui.compile_all([(os.path.join(WPE, 'wpe-platform-gemx.c'), fl)], os.path.join(OBJ, 'module'))
+    objs = cc.compile_all([(os.path.join(WPE, 'wpe-platform-gemx.c'), fl)], os.path.join(OBJ, 'module'))
     mods = os.path.join(OUT, 'lib', 'wpe-platform-2.0', 'modules')
     os.makedirs(mods, exist_ok=True)
     so = os.path.join(mods, 'libwpe-platform-gemx.so')
-    nappgui.link(['-shared', '-Wl,-soname,libwpe-platform-gemx.so', '-o', so] + objs +
+    cc.link(['-shared', '-Wl,-soname,libwpe-platform-gemx.so', '-o', so] + objs +
                  ['-L' + gout, '-Wl,-rpath-link,' + gout, '-Wl,-rpath-link,' + os.path.join(gemx.OUT, 'tos'),
                   '-lWPEWebKit-2.0', '-lxkbcommon', '-lgio-2.0', '-lgobject-2.0', '-lglib-2.0', '-laes'],
                  'libwpe-platform-gemx.so')
@@ -59,9 +59,9 @@ def netsurf_wpe():
     base, libinc, nsfl, gfl = netsurf.flags(root, gen)
     own = os.path.join(REPO, 'recipes', 'netsurf', 'wpe')
     fl = gfl + ['-DNETSURF_WPE', '-I' + own, '-I' + WPE] + wpe_flags()
-    fe = nappgui.compile_all([(os.path.join(ns, 'frontends', 'gtk', f + '.c'), fl) for f in netsurf.NS_GTK],
+    fe = cc.compile_all([(os.path.join(ns, 'frontends', 'gtk', f + '.c'), fl) for f in netsurf.NS_GTK],
                              os.path.join(OBJ, 'gtk'))
-    mine = nappgui.compile_all([(f, fl) for f in sorted(glob.glob(os.path.join(own, '*.c')))] +
+    mine = cc.compile_all([(f, fl) for f in sorted(glob.glob(os.path.join(own, '*.c')))] +
                                [(os.path.join(WPE, 'wpe-display-gtk.c'), fl)], os.path.join(OBJ, 'nswpe'))
     # every engine call the front end makes must be NetsurfWPE's: one left to libnetsurf would get NetSurf's window
     nm = os.path.join(hostw_llvm(), 'llvm-nm.exe')
@@ -80,7 +80,7 @@ def netsurf_wpe():
     ld = os.path.join(netsurf.OUT, 'lib')
     exe = os.path.join(OUT, 'bin', 'netsurf-wpe')
     os.makedirs(os.path.dirname(exe), exist_ok=True)
-    nappgui.link(['-fPIE', '-pie', '-o', exe] + fe + mine + ['-Wl,--export-dynamic-symbol=' + p for p in NSWPE_EXPORTS] +
+    cc.link(['-fPIE', '-pie', '-o', exe] + fe + mine + ['-Wl,--export-dynamic-symbol=' + p for p in NSWPE_EXPORTS] +
                  ['-L' + ld, '-L' + gout, '-Wl,-rpath-link,' + gout, '-Wl,-rpath-link,' + os.path.join(gemx.OUT, 'tos'), '-lnetsurf', '-lWPEWebKit-2.0', '-lsoup-3.0'] +
                  netsurf.gtk('--libs') + ['-lm'], 'netsurf-wpe')
     dyn = subprocess.run([nm, '-D', '--defined-only', exe], capture_output=True, text=True).stdout

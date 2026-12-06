@@ -122,7 +122,7 @@ def main(argv):
                   '-t 12 -c:v mpeg4 -q:v 4 -c:a aac -b:a 96k -shortest film.mp4; ls -l film.mp4' % (ff, ff), 300)
     check(rc == 0 and 'film.mp4' in out, 'the film: 12 s of 1080p H.264 by the GPU, AAC at 440 Hz', out)
     log = '/tmp/movies.out'
-    ssh('cd /tmp; (NAPPGUI_TRACE=1 %s /tmp/film.mp4 > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (MOVIES, log), 30)
+    ssh('cd /tmp; (AXTRACE=1 %s /tmp/film.mp4 > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (MOVIES, log), 30)
     text = wait_log(log, r'^MOVIES: at 4 s', 40)
     play = ssh(PLAYING % MOVIES, 30)[1]
     shot = screenshot('desktop-movies.png')

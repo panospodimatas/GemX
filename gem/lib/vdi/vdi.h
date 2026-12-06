@@ -293,7 +293,7 @@ void v_form_adv(short handle);                          /* the page ends: the ne
 void v_clear_disp_list(short handle);                   /* the page's drawing forgotten */
 
 /* GemX's: the page's cairo context (cairo_t *) and the workstation's
- * resolution, for a toolkit drawing a page with cairo itself (NAppGUI's
+ * resolution, for a toolkit drawing a page with cairo itself (AESXCL's
  * print) -- NULL: not a printer's */
 void *v_page_cairo(short handle, short *dpi);
 

@@ -117,7 +117,7 @@ def main(argv):
     check(re.search(r'^glwin: EGL [\d.]+, .*HD Graphics 5000.*, window \d+', text, re.M),
           "glwin: a window surface on a GEM window on the Desktop (crocus)", text)
     time.sleep(2)
-    rc, out = ssh('rm -rf ~/Pictures; NAPPGUI_TRACE=1 /Applications/Screenshot.gbx/Screenshot.prg -now 2>&1; '
+    rc, out = ssh('rm -rf ~/Pictures; AXTRACE=1 /Applications/Screenshot.gbx/Screenshot.prg -now 2>&1; '
                   'ls ~/Pictures', 60)
     shot = re.search(r'(Screenshot .*\.png)', out)
     png = os.path.join(WORK, 'desktop-glwin.png')
