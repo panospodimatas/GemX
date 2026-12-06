@@ -7,7 +7,7 @@
 #
 # Not here: menus (hello.exe, a spike program, not one of the demos); popup-file-scrap (hello.exe, a spike program, not one of the demos); code-edit (n* steps: TCodeEdit's, A6g)
 
-COMMIT = '09681b83f00f9bf9897168fd07222fce6e7ef127'
+COMMIT = '39ad96a22fc513117fba7964826ae37102a32656'
 
 CASES = [{'absent': [],
   'arg': [],
