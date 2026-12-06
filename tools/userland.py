@@ -451,6 +451,20 @@ def add_gemx_aesxcl(st):
     if not os.path.exists(so):
         aesxcl.lib()
     st.put_file(so, 'System/GEM/lib/libaesxcl.so.0', 'gemx-aesxcl')
+    # GemX's own applications on it (tools/axapps.py, X22): Name.gbx among the system's, /System/GEM/Applications
+    import axapps
+    take = phases()
+    names = None if take is None or 'X11' in take else [n for n in axapps.APPS if n in axapps.X6_APPS]
+    if names == []:
+        return
+    out = axapps.apps(names)
+    bundles = None if names is None else {axapps.natural(n) + '.gbx' for n in names}
+    for root, dirs, files in os.walk(out):
+        rel = os.path.relpath(root, out).replace(os.sep, '/')
+        if rel == '.' or (bundles is not None and rel.split('/')[0] not in bundles):
+            continue
+        for f in files:
+            st.put_file(os.path.join(root, f), 'System/GEM/Applications/%s/%s' % (rel, f), 'gemx-aesxcl')
 
 
 def add_gemx_wpe(st):
