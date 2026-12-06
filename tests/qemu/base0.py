@@ -136,9 +136,10 @@ class Machine:
         time.sleep(0.2)
 
     def pointer(self, x, y, screen=(1024, 768), click=None):
-        """the tablet's pointer to the screen's (x, y); click: 'left' or 'right' pressed and let go there"""
-        self.qmp('input-send-event', events=[{'type': 'abs', 'data': {'axis': 'x', 'value': x * 32767 // (screen[0] - 1)}},
-                                             {'type': 'abs', 'data': {'axis': 'y', 'value': y * 32767 // (screen[1] - 1)}}])
+        """the tablet's pointer to the screen's (x, y); click: 'left' or 'right' pressed and let go there.  Rounded up:
+        GEM.PRG scales the tablet's value back down (mouse.c), so (x, y) itself, not a pixel short"""
+        self.qmp('input-send-event', events=[{'type': 'abs', 'data': {'axis': 'x', 'value': -(-x * 32767 // (screen[0] - 1))}},
+                                             {'type': 'abs', 'data': {'axis': 'y', 'value': -(-y * 32767 // (screen[1] - 1))}}])
         time.sleep(0.2)
         if click:
             for down in (True, False):
