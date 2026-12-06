@@ -1,4 +1,4 @@
-# app5.py - gate app5 (X11d2): Calendar, GemX's own (NAppGUI on libpim)
+# app5.py - gate app5 (X11d2; X22): Calendar, GemX's own (AESXCL on libpim)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -24,7 +24,6 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, 'tools'))
 import base0  # noqa: E402
-import nap0  # noqa: E402
 import pim0  # noqa: E402
 import davsim  # noqa: E402
 import gemx  # noqa: E402
@@ -44,6 +43,12 @@ def check(name, ok, detail=''):
     checks.append(ok)
     print('app5: %-96s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-700:]) if detail and not ok else ''))
     sys.stdout.flush()
+
+
+def bar_titles(text):
+    """the titles of the last menu bar an AESXCL program showed ("AESXCL: menu bar "Calendar" "File" ...")"""
+    bars = re.findall(r'^AESXCL: menu bar(.*)$', text, re.M)
+    return re.findall(r'"([^"]*)"', bars[-1]) if bars else []
 
 
 def wait_log(pattern, secs=60, since=0):
@@ -114,7 +119,7 @@ def main(argv):
         r, out = base0.ssh("printf 'cal-2026\n' | /System/bin/pimsync account calendar http://%s:%d gemx"
                            % (davsim.GUEST_HOST, sim.port), timeout=30)
         check('the calendar account set (pimsync), a CalDAV server on the host', r == 0 and 'as gemx' in out, out)
-        cal = CAL
+        cal = base0.app_prg('Calendar')            # (AXAPPS: a build since the disk)
         if os.environ.get('APP5_PRG'):            # (a build of Calendar.prg tried without a new disk)
             pim0.put(open(os.environ['APP5_PRG'], 'rb').read(), '/tmp/Calendar.prg', '755')
             cal = '/tmp/Calendar.prg'
@@ -124,7 +129,7 @@ def main(argv):
             pim0.put(open(os.environ['APP5_LIB'], 'rb').read(), '/tmp/lib/libnappgui.so.1', '755')
             env = 'LD_LIBRARY_PATH=/tmp/lib '
 
-        base0.ssh('cd /tmp; (%sNAPPGUI_TRACE=1 %s /X %s +/tmp/cal.ics > /tmp/%s 2>&1) '
+        base0.ssh('cd /tmp; (%sAXTRACE=1 NAPPGUI_TRACE=1 %s /X %s +/tmp/cal.ics > /tmp/%s 2>&1) '
                   '</dev/null >/dev/null 2>&1 &' % (env, GEM, cal, LOG), timeout=30)
         text = wait_log(r'^CALENDAR: imported', 90)
         rd = re.search(r'^CALENDAR: ready, zone (\S+), month (\d+)-(\d+)', text, re.M)
@@ -135,8 +140,8 @@ def main(argv):
         shot('calendar-imported')
         key('ret')                                  # (the message: OK)
         time.sleep(1)
-        text = wait_log(r'^NAPPGUI: menu bar .*"View"', 20)
-        titles = nap0.bar_titles(text)     # (NAppGUI over the AES: its bar's titles)
+        text = wait_log(r'^AESXCL: menu bar .*"View"', 20)
+        titles = bar_titles(text)          # (AESXCL's bar: its titles)
         check("its menus in GEM's bar under its name (%s)" % ', '.join(titles),
               titles[:1] == ['Calendar'] and all(t in titles for t in ('File', 'Edit', 'View')), text[-400:])
 

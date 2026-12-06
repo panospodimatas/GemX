@@ -1,4 +1,4 @@
-# app7.py - gate app7 (X11e): Reminders (libpim's to-dos) and Notes (Markdown in ~/Documents/Notes)
+# app7.py - gate app7 (X11e; X22): Reminders (libpim's to-dos) and Notes (Markdown in ~/Documents/Notes), on AESXCL
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -19,7 +19,6 @@ import os, re, shutil, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import base0  # noqa: E402
-import nap0  # noqa: E402
 import pim0  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app7')
@@ -44,6 +43,12 @@ def check(name, ok, detail=''):
     checks.append(ok)
     print('app7: %-96s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-700:]) if detail and not ok else ''))
     sys.stdout.flush()
+
+
+def bar_titles(text):
+    """the titles of the last menu bar an AESXCL program showed ("AESXCL: menu bar "Notes" "File" ...")"""
+    bars = re.findall(r'^AESXCL: menu bar(.*)$', text, re.M)
+    return re.findall(r'"([^"]*)"', bars[-1]) if bars else []
 
 
 def wait_log(log, pattern, secs=60, since=0):
@@ -91,7 +96,7 @@ def main(argv):
             time.sleep(0.1)
 
     def start(prg, log, args=''):
-        base0.ssh('cd /tmp; (NAPPGUI_TRACE=1 %s /X %s%s > /tmp/%s 2>&1) </dev/null >/dev/null 2>&1 &'
+        base0.ssh('cd /tmp; (AXTRACE=1 NAPPGUI_TRACE=1 %s /X %s%s > /tmp/%s 2>&1) </dev/null >/dev/null 2>&1 &'
                   % (GEM, prg, args, log), timeout=30)
 
     try:
@@ -102,6 +107,7 @@ def main(argv):
         check('/Applications/Reminders.gbx and Notes.gbx: their programs, .inf files and icons',
               r == 0 and all(w in out for w in ('Reminders.prg', 'name = Reminders', 'Reminders.ico', 'Notes.prg',
                                                  'name = Notes', 'Notes.ico')), out[-400:])
+        rem, notes = base0.app_prg('Reminders'), base0.app_prg('Notes')     # (AXAPPS: builds since the disk)
 
         # ---- Reminders ----
         base0.ssh('mkdir -p %s' % TODO_DIR, timeout=30)
@@ -111,11 +117,11 @@ def main(argv):
         pim0.put(vtodo('taxes@app7', 'File taxes', ['STATUS:COMPLETED', 'COMPLETED:20261001T090000Z']),
                  TODO_DIR + '/taxes@app7.ics', '600')
         log = 'reminders.out'
-        start('/Applications/Reminders.gbx/Reminders.prg', log)
-        wait_log(log, r'^NAPPGUI: menu bar .*"Edit"', 60)
+        start(rem, log)
+        wait_log(log, r'^AESXCL: menu bar .*"Edit"', 60)
         # (its "ready" may come just after the bar: under TCG emulating 32-bit ARM it did, X18)
         text = wait_log(log, r'^REMINDERS: ready, ', 30)
-        titles = nap0.bar_titles(text)     # (NAppGUI over the AES: its bar's titles)
+        titles = bar_titles(text)          # (AESXCL's bar: its titles)
         time.sleep(1)
         n = shot('reminders')
         check("Reminders: three read, the late one shown first; its menus under its name (%s; %d colours)"
@@ -144,7 +150,7 @@ def main(argv):
         n0 = len(text)
         key(('ctrl', 'd'))
         # the question's window up before Return (under TCG emulating 32-bit ARM it came after 1.5 s, X18)
-        wait_log(log, r'^NAPPGUI: window "Reminders" at ', 20, n0)
+        wait_log(log, r'^AESXCL: form AskForm "Reminders" at ', 20, n0)
         time.sleep(1)
         key('ret')
         text = wait_log(log, r'^REMINDERS: deleted', 20, n0)
@@ -163,7 +169,7 @@ def main(argv):
         pim0.put(('# Shopping' + LF + '- bread' + LF + '- olive oil' + LF).encode(), NOTE_DIR + '/Shopping.md')
         pim0.put(('Ideas for 2027' + LF + 'A garden in Kifisia.' + LF).encode(), '/tmp/ideas.txt')
         log = 'notes.out'
-        start('/Applications/Notes.gbx/Notes.prg', log, ' +/tmp/ideas.txt')
+        start(notes, log, ' +/tmp/ideas.txt')
         text = wait_log(log, r'^NOTES: showing "Ideas for 2027"$', 60)    # after its copy
         r, out = base0.ssh('ls %s' % NOTE_DIR, timeout=30)
         check('Notes: the .txt named copied in under its first line, shown',
@@ -193,7 +199,7 @@ def main(argv):
               re.search(r'^NOTES: search "bread": 1 shown$', text[n0:], re.M), text[-300:])
         n0 = len(text)
         key(('ctrl', 'd'))
-        wait_log(log, r'^NAPPGUI: window "Notes" at \S+ 350x', 20, n0)    # (the question's window, as above)
+        wait_log(log, r'^AESXCL: form AskForm "Notes" at ', 20, n0)    # (the question's form, as above)
         time.sleep(1)
         key('ret')
         text = wait_log(log, r'^NOTES: deleted', 20, n0)

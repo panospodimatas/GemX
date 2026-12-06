@@ -1,4 +1,4 @@
-# app6.py - gate app6 (X11d3): Contacts, GemX's own (NAppGUI on libpim)
+# app6.py - gate app6 (X11d3; X22): Contacts, GemX's own (AESXCL on libpim)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -20,7 +20,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import base0  # noqa: E402
-import nap0  # noqa: E402
 import pim0  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app6')
@@ -29,8 +28,8 @@ PRG = '/Applications/Contacts.gbx/Contacts.prg'
 DIR = '/home/gate/.local/share/gemx/pim/contacts'
 LOG = 'contacts.out'
 KEYS = {' ': 'spc', '@': ('shift', '2'), '.': 'dot', '-': 'minus'}
-# the Job title field in Contacts' window as GEM places it (1024x768; NAppGUI over the AES since 2026-11-17, its
-# fields NappAES's: 182 where GTK's were at 167)
+# the Job title field in Contacts' window: where AESXCL says it put it ("AESXCL: control ContactsForm.Title TEdit
+# ... at X,Y WxH", the screen's), else APP6_TITLE's place
 TITLE_AT = tuple(int(v) for v in os.environ.get('APP6_TITLE', '550,182').split(','))
 
 checks = []
@@ -41,6 +40,21 @@ def check(name, ok, detail=''):
     checks.append(ok)
     print('app6: %-96s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-700:]) if detail and not ok else ''))
     sys.stdout.flush()
+
+
+def bar_titles(text):
+    """the titles of the last menu bar an AESXCL program showed ("AESXCL: menu bar "Contacts" "File" ...")"""
+    bars = re.findall(r'^AESXCL: menu bar(.*)$', text, re.M)
+    return re.findall(r'"([^"]*)"', bars[-1]) if bars else []
+
+
+def control_at(text, name, default):
+    """the middle of a control AESXCL placed ("AESXCL: control Form.Name TEdit "..." at X,Y WxH"), the last one"""
+    at = re.findall(r'^AESXCL: control %s \S+ ".*" at (-?\d+),(-?\d+) (\d+)x(\d+)$' % re.escape(name), text, re.M)
+    if not at:
+        return default
+    x, y, w, h = (int(v) for v in at[-1])
+    return x + w // 2, y + h // 2
 
 
 def wait_log(pattern, secs=60, since=0):
@@ -94,7 +108,7 @@ def main(argv):
         check('/Applications/Contacts.gbx: Contacts.prg, its .inf and icon',
               r == 0 and 'Contacts.prg' in out and 'name = Contacts' in out and 'Contacts.ico' in out, out[-300:])
         pim0.put(pim0.VCF.encode('utf-8'), '/tmp/cards.vcf')
-        prg, env = PRG, ''
+        prg, env = base0.app_prg('Contacts'), ''  # (AXAPPS: a build since the disk)
         if os.environ.get('APP6_PRG'):            # (a build tried without a new disk)
             pim0.put(open(os.environ['APP6_PRG'], 'rb').read(), '/tmp/Contacts.prg', '755')
             prg = '/tmp/Contacts.prg'
@@ -103,7 +117,7 @@ def main(argv):
             pim0.put(open(os.environ['APP6_LIB'], 'rb').read(), '/tmp/lib/libnappgui.so.1', '755')
             env = 'LD_LIBRARY_PATH=/tmp/lib '
 
-        base0.ssh('cd /tmp; (%sNAPPGUI_TRACE=1 %s /X %s +/tmp/cards.vcf > /tmp/%s 2>&1) '
+        base0.ssh('cd /tmp; (%sAXTRACE=1 NAPPGUI_TRACE=1 %s /X %s +/tmp/cards.vcf > /tmp/%s 2>&1) '
                   '</dev/null >/dev/null 2>&1 &' % (env, GEM, prg, LOG), timeout=30)
         text = wait_log(r'^CONTACTS: imported', 90)
         check('Contacts ready; the .vcf named imported (3 cards)',
@@ -111,8 +125,8 @@ def main(argv):
               re.search(r'^CONTACTS: imported 3 from /tmp/cards.vcf$', text, re.M), text[-600:])
         time.sleep(2 * base0.SLOW)
         key('ret')                                  # (the message: OK)
-        text = wait_log(r'^NAPPGUI: menu bar .*"Edit"', 20)
-        titles = nap0.bar_titles(text)     # (NAppGUI over the AES: its bar's titles)
+        text = wait_log(r'^AESXCL: menu bar .*"Edit"', 20)
+        titles = bar_titles(text)          # (AESXCL's bar: its titles)
         check("its menus in GEM's bar under its name (%s)" % ', '.join(titles),
               titles[:1] == ['Contacts'] and all(t in titles for t in ('File', 'Edit')), text[-400:])
 
@@ -155,7 +169,7 @@ def main(argv):
         text = wait_log(r'^CONTACTS: showing Grace Hopper$', 20, n0)
         time.sleep(1 * base0.SLOW)
         shot('contacts-grace')
-        m.pointer(*TITLE_AT, click='left')
+        m.pointer(*control_at(text, 'ContactsForm.Title', TITLE_AT), click='left')
         time.sleep(0.5)
         key(('ctrl', 'a'))
         typed('Rear Admiral')

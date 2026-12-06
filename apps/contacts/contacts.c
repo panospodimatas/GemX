@@ -1,5 +1,6 @@
 /*
- * contacts.c - CONTACTS.PRG, GemX's address book (X11d3; D23): libpim's vCards in a NAppGUI window
+ * contacts.c - CONTACTS.PRG, GemX's address book (X11d3; D23; on AESXCL since X22): libpim's vCards in an AESXCL
+ * form
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -18,62 +19,57 @@
  *   File: New contact ^N, Import..., Export..., Sync now ^R, Account..., Quit ^Q
  *   Edit: Save ^S, Delete contact ^D, Find ^F
  *
- * Its words are NAppGUI's resources (res/res_contacts: English, the default, and el), in the person's language.
- * With NAPPGUI_TRACE in the environment (the gates') it says on its standard output what it did ("CONTACTS: ...").
+ * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), its words its pack in the bundle (lang/
+ * strings.msg, the English, and lang/po/LL.po), in the person's language and again when it changes.  With AXTRACE
+ * (or NAPPGUI_TRACE) in the environment (the gates') it says on its standard output what it did ("CONTACTS: ...").
  */
-#include <nappgui.h>
-#include <osapp/osmain.h>
-#include <ctype.h>
+#include <aesxcl.h>
+#include <limits.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
 #include <sys/stat.h>
+#include <unistd.h>
 #include "pim.h"
 #include "pimui.h"
-#include "res_pimui.h"
-#include "res_contacts.h"
 
-#define TAG0 1000
+#define TICK_MS 50
 #define SHOWN_MAX 4096
+#define NFIELDS 11
 
-typedef struct _app_t {
-    Window *window;
-    Menu *menu;
-    Edit *search;
-    ListBox *list;
-    Label *count;
-    Edit *given, *family, *org, *title, *email[2], *tel[2], *adr, *bday, *note;
+static struct {
+    AxControl *form, *search, *list, *count, *status, *timer;
+    AxControl *given, *family, *org, *title, *email[2], *tel[2], *adr, *bday, *note;
+    AxControl *labels[NFIELDS], *search_label, *b_new, *b_delete, *b_save, *b_revert;
+    AxControl *m_file, *m_new, *m_import, *m_export, *m_sync, *m_account, *m_quit, *m_edit, *m_save, *m_delete, *m_find;
     PimContacts people;
     size_t shown[SHOWN_MAX];            /* the list's rows: their contacts */
-    uint32_t nshown;
+    int nshown;
     char current[160];                  /* the UID shown in the form, "" none */
     PimUI *sync;                        /* the account and its sync (apps/pimui) */
     char sync_shown[300];
-    bool_t trace, args_due, list_due, fresh;    /* (fresh: a new card in the form, not saved: kept there) */
+    int trace, args_due, list_due, fresh;   /* (fresh: a new card in the form, not saved: kept there) */
+    int busy, in_tick, argc;
+    char **argv;
     time_t dir_mtime;
-    real64_t checked;
-    const char_t *lang_mark;
-} App;
+    double checked;
+} app;
 
-static void i_ui_language(void)
+/* the fields' labels' words, in the form's order (an empty one: the line above's second) */
+static const char *const field_words[NFIELDS] = { "TXT_GIVEN", "TXT_FAMILY", "TXT_ORG", "TXT_TITLE", "TXT_EMAIL", "",
+                                                  "TXT_PHONE", "", "TXT_ADDRESS", "TXT_BIRTHDAY", "TXT_NOTES" };
+
+static const char *T(const char *id)
 {
-    const char *l = getenv("LC_ALL");
-    char lang[8] = { 0 };
-    if (!l || !*l)
-        l = getenv("LANG");
-    for (int k = 0; l && l[k] && l[k] != '.' && l[k] != '@' && l[k] != '_' && k < 7; k++)
-        lang[k] = (char)tolower((unsigned char)l[k]);
-    if (!strcmp(lang, "c") || !strcmp(lang, "posix") || !strncmp(lang, "en", 2))
-        lang[0] = 0;
-    gui_language(lang);
+    return ax_tr(id);
 }
 
-static void i_trace(App *app, const char *fmt, ...)
+static void trace(const char *fmt, ...)
 {
     va_list ap;
-    if (!app->trace)
+    if (!app.trace)
         return;
     va_start(ap, fmt);
     printf("CONTACTS: ");
@@ -83,95 +79,57 @@ static void i_trace(App *app, const char *fmt, ...)
     va_end(ap);
 }
 
-static const char *i_home(void)
+static const char *home(void)
 {
     const char *h = getenv("HOME");
     return h && h[0] == '/' ? h : "/";
 }
 
+/* the bundle's word pack: lang beside the program */
+static void words(void)
+{
+    char exe[PATH_MAX], dir[PATH_MAX + 8];
+    ssize_t n = readlink("/proc/self/exe", exe, sizeof(exe) - 1);
+    if (n <= 0)
+        return;
+    exe[n] = 0;
+    char *sl = strrchr(exe, '/');
+    if (sl)
+        *sl = 0;
+    snprintf(dir, sizeof(dir), "%s/lang", exe);
+    ax_lang_load(dir);
+}
+
 /* ---- dialogs ------------------------------------------------------------------------------------------------- */
 
-static void i_OnButton(Window *window, Event *e)
+static int ask(const char *text, int n, const char *const *names)
 {
-    Button *b = event_sender(e, Button);
-    window_stop_modal(window, button_get_tag(b));
+    return pimui_ask(T("TXT_CONTACTS"), text, n, names);
 }
 
-static Button *i_first;
-
-static Layout *i_buttons(Window *window, int n, const char *const *names)
+static void message(const char *text)
 {
-    Layout *row = layout_create((uint32_t)n + 1, 1);
-    for (int i = 0; i < n; i++) {
-        Button *b = button_push();
-        button_text(b, names[i]);
-        button_tag(b, (uint32_t)(TAG0 + i));
-        button_OnClick(b, listener(window, i_OnButton, Window));
-        layout_button(row, b, (uint32_t)i + 1, 0);
-        layout_hmargin(row, (uint32_t)i, 8);
-        if (i == 0)
-            i_first = b;
-    }
-    layout_hexpand(row, 0);
-    return row;
-}
-
-static Label *i_label(const char *text)
-{
-    Label *l = label_create();
-    label_text(l, text);
-    return l;
-}
-
-static int i_ask(App *app, const char *text, int n, const char *const *names)
-{
-    Window *w = window_create(ekWINDOW_TITLE | ekWINDOW_ESC);
-    Panel *p = panel_create();
-    Layout *main = layout_create(1, 2);
-    Label *l = i_label(text);
-    V2Df o = window_get_origin(app->window);
-    S2Df ps = window_get_size(app->window);
-    uint32_t r;
-    label_multiline(l, TRUE);
-    layout_label(main, l, 0, 0);
-    layout_layout(main, i_buttons(w, n, names), 0, 1);
-    layout_vmargin(main, 0, 14);
-    layout_hsize(main, 0, 320);
-    layout_margin(main, 14);
-    panel_layout(p, main);
-    window_panel(w, p);
-    window_defbutton(w, i_first);
-    window_title(w, gui_text(TXT_CONTACTS));
-    window_origin(w, v2df(o.x + ps.width / 5, o.y + ps.height / 5));
-    r = window_modal(w, app->window);
-    window_hide(w);
-    window_destroy(&w);
-    return r >= TAG0 ? (int)(r - TAG0) : -1;
-}
-
-static void i_message(App *app, const char *text)
-{
-    const char *const ok[] = { TXT_OK };
-    i_ask(app, text, 1, ok);
+    const char *ok[] = { T("TXT_OK") };
+    ask(text, 1, ok);
 }
 
 /* ---- the people ---------------------------------------------------------------------------------------------- */
 
-static time_t i_dir_mtime(void)
+static time_t dir_mtime(void)
 {
     struct stat st;
     return stat(pim_dir(PIM_CONTACTS), &st) == 0 ? st.st_mtime : 0;
 }
 
-static PimContact *i_find(App *app, const char *uid)
+static PimContact *find(const char *uid)
 {
-    for (size_t k = 0; k < app->people.n; k++)
-        if (!strcmp(app->people.v[k].uid, uid))
-            return &app->people.v[k];
+    for (size_t k = 0; k < app.people.n; k++)
+        if (!strcmp(app.people.v[k].uid, uid))
+            return &app.people.v[k];
     return NULL;
 }
 
-static void i_name_of(const PimContact *c, char *out, size_t n)
+static void name_of(const PimContact *c, char *out, size_t n)
 {
     if (c->family[0] && c->given[0])
         snprintf(out, n, "%s, %s", c->family, c->given);
@@ -180,124 +138,125 @@ static void i_name_of(const PimContact *c, char *out, size_t n)
     else if (c->org[0])
         snprintf(out, n, "%s", c->org);
     else
-        snprintf(out, n, "%s", gui_text(TXT_NO_NAME));
+        snprintf(out, n, "%s", T("TXT_NO_NAME"));
 }
 
-static bool_t i_matches(const PimContact *c, const char *q)
+static int matches(const PimContact *c, const char *q)
 {
     if (!q[0])
-        return TRUE;
+        return 1;
     if (strcasestr(c->fn, q) || strcasestr(c->given, q) || strcasestr(c->family, q) || strcasestr(c->org, q))
-        return TRUE;
+        return 1;
     for (int k = 0; k < c->nemail; k++)
         if (strcasestr(c->email[k].value, q))
-            return TRUE;
+            return 1;
     for (int k = 0; k < c->ntel; k++)
         if (strstr(c->tel[k].value, q))
-            return TRUE;
-    return FALSE;
+            return 1;
+    return 0;
 }
 
-static void i_form(App *app, const PimContact *c)
+static void show(const PimContact *c)
 {
     static const PimContact none;
     if (!c)
         c = &none;
-    snprintf(app->current, sizeof(app->current), "%s", c->uid);
-    edit_text(app->given, c->given);
-    edit_text(app->family, c->family);
-    edit_text(app->org, c->org);
-    edit_text(app->title, c->title);
+    snprintf(app.current, sizeof(app.current), "%s", c->uid);
+    ax_set_text(app.given, c->given);
+    ax_set_text(app.family, c->family);
+    ax_set_text(app.org, c->org);
+    ax_set_text(app.title, c->title);
     for (int k = 0; k < 2; k++) {
-        edit_text(app->email[k], k < c->nemail ? c->email[k].value : "");
-        edit_text(app->tel[k], k < c->ntel ? c->tel[k].value : "");
+        ax_set_text(app.email[k], k < c->nemail ? c->email[k].value : "");
+        ax_set_text(app.tel[k], k < c->ntel ? c->tel[k].value : "");
     }
-    edit_text(app->adr, c->nadr ? c->adr[0].value : "");
-    edit_text(app->bday, c->bday);
-    edit_text(app->note, c->note ? c->note : "");
+    ax_set_text(app.adr, c->nadr ? c->adr[0].value : "");
+    ax_set_text(app.bday, c->bday);
+    ax_set_text(app.note, c->note ? c->note : "");
     if (c->uid[0])
-        i_trace(app, "showing %s", c->fn);
+        trace("showing %s", c->fn);
 }
 
 /* the list again (the search's), the one shown kept selected when it is still there */
-static void i_fill_list(App *app)
+static void fill_list(void)
 {
     char name[400], text[400];
-    const char *q = edit_get_text(app->search);
-    uint32_t sel = UINT32_MAX;
-    listbox_clear(app->list);
-    app->nshown = 0;
-    for (size_t k = 0; k < app->people.n && app->nshown < SHOWN_MAX; k++) {
-        const PimContact *c = &app->people.v[k];
-        if (!i_matches(c, q))
+    const char *q = ax_text(app.search);
+    int sel = -1;
+    ax_begin_update(app.form);
+    ax_items_clear(app.list);
+    app.nshown = 0;
+    for (size_t k = 0; k < app.people.n && app.nshown < SHOWN_MAX; k++) {
+        const PimContact *c = &app.people.v[k];
+        if (!matches(c, q))
             continue;
-        i_name_of(c, name, sizeof(name));
-        listbox_add_elem(app->list, name, NULL);
-        if (app->current[0] && !strcmp(c->uid, app->current))
-            sel = app->nshown;
-        app->shown[app->nshown++] = k;
+        name_of(c, name, sizeof(name));
+        ax_items_add(app.list, name);
+        if (app.current[0] && !strcmp(c->uid, app.current))
+            sel = app.nshown;
+        app.shown[app.nshown++] = k;
     }
-    snprintf(text, sizeof(text), gui_text(TXT_COUNT), (int)app->nshown);
-    if (app->sync && pimui_status(app->sync)[0])
-        snprintf(text + strlen(text), sizeof(text) - strlen(text), "\n%s", pimui_status(app->sync));
-    snprintf(app->sync_shown, sizeof(app->sync_shown), "%s", app->sync ? pimui_status(app->sync) : "");
-    label_text(app->count, text);
-    if (app->fresh)
-        return;                         /* (a new card being written: the form left as it is) */
-    if (sel == UINT32_MAX && app->nshown)
-        sel = 0;
-    if (sel != UINT32_MAX) {
-        listbox_select(app->list, sel, TRUE);
-        i_form(app, &app->people.v[app->shown[sel]]);
-    } else {
-        i_form(app, NULL);
+    snprintf(text, sizeof(text), T("TXT_COUNT"), app.nshown);
+    ax_set_caption(app.count, text);
+    snprintf(app.sync_shown, sizeof(app.sync_shown), "%s", app.sync ? pimui_status(app.sync) : "");
+    pimui_label_text(app.status, app.sync_shown);
+    if (!app.fresh) {                   /* (a new card being written: the form left as it is) */
+        if (sel < 0 && app.nshown)
+            sel = 0;
+        if (sel >= 0) {
+            ax_set_item_index(app.list, sel);
+            show(&app.people.v[app.shown[sel]]);
+        } else {
+            show(NULL);
+        }
     }
+    ax_end_update(app.form);
 }
 
-static void i_reload(App *app)
+static void reload(void)
 {
-    pim_contacts_free(&app->people);
-    pim_contacts_load(&app->people);
-    pim_contacts_sort(&app->people);
-    app->dir_mtime = i_dir_mtime();
-    i_fill_list(app);
+    pim_contacts_free(&app.people);
+    pim_contacts_load(&app.people);
+    pim_contacts_sort(&app.people);
+    app.dir_mtime = dir_mtime();
+    fill_list();
 }
 
-/* the form's fields into C: FALSE when the birthday is not a date */
-static bool_t i_from_form(App *app, PimContact *c)
+/* the form's fields into C: 0 when the birthday is not a date */
+static int from_form(PimContact *c)
 {
-    const char *b = edit_get_text(app->bday);
+    const char *b = ax_text(app.bday);
     int y, m, d;
     if (b[0] && !(sscanf(b, "%4d-%2d-%2d", &y, &m, &d) == 3 || sscanf(b, "--%2d-%2d", &m, &d) == 2)) {
-        i_message(app, gui_text(TXT_BAD_BIRTHDAY));
-        return FALSE;
+        message(T("TXT_BAD_BIRTHDAY"));
+        return 0;
     }
-    snprintf(c->given, sizeof(c->given), "%s", edit_get_text(app->given));
-    snprintf(c->family, sizeof(c->family), "%s", edit_get_text(app->family));
-    snprintf(c->org, sizeof(c->org), "%s", edit_get_text(app->org));
-    snprintf(c->title, sizeof(c->title), "%s", edit_get_text(app->title));
+    snprintf(c->given, sizeof(c->given), "%s", ax_text(app.given));
+    snprintf(c->family, sizeof(c->family), "%s", ax_text(app.family));
+    snprintf(c->org, sizeof(c->org), "%s", ax_text(app.org));
+    snprintf(c->title, sizeof(c->title), "%s", ax_text(app.title));
     c->fn[0] = 0;                       /* (made again from the names: libpim) */
-    snprintf(c->bday, sizeof(c->bday), "%s", b);
+    snprintf(c->bday, sizeof(c->bday), "%s", ax_text(app.bday));
     free(c->note);
-    c->note = edit_get_text(app->note)[0] ? strdup(edit_get_text(app->note)) : NULL;
+    c->note = ax_text(app.note)[0] ? strdup(ax_text(app.note)) : NULL;
     /* the first two addresses and numbers the form's, the others kept; empty ones taken out */
     for (int k = 0; k < 2; k++) {
-        if (k >= c->nemail && edit_get_text(app->email[k])[0]) {
+        if (k >= c->nemail && ax_text(app.email[k])[0]) {
             memset(&c->email[c->nemail], 0, sizeof(PimField));
             k = c->nemail++;
         }
         if (k < c->nemail)
-            snprintf(c->email[k].value, sizeof(c->email[k].value), "%s", edit_get_text(app->email[k]));
+            snprintf(c->email[k].value, sizeof(c->email[k].value), "%s", ax_text(app.email[k]));
     }
     for (int k = 0; k < 2; k++) {
-        if (k >= c->ntel && edit_get_text(app->tel[k])[0]) {
+        if (k >= c->ntel && ax_text(app.tel[k])[0]) {
             memset(&c->tel[c->ntel], 0, sizeof(PimField));
             if (c->ntel == 0)
                 snprintf(c->tel[0].type, sizeof(c->tel[0].type), "cell");
             k = c->ntel++;
         }
         if (k < c->ntel)
-            snprintf(c->tel[k].value, sizeof(c->tel[k].value), "%s", edit_get_text(app->tel[k]));
+            snprintf(c->tel[k].value, sizeof(c->tel[k].value), "%s", ax_text(app.tel[k]));
     }
     int n = 0;
     for (int k = 0; k < c->nemail; k++)
@@ -309,7 +268,7 @@ static bool_t i_from_form(App *app, PimContact *c)
         if (c->tel[k].value[0])
             c->tel[n++] = c->tel[k];
     c->ntel = n;
-    const char *a = edit_get_text(app->adr);
+    const char *a = ax_text(app.adr);
     if (a[0]) {
         if (!c->nadr) {
             memset(&c->adr[0], 0, sizeof(PimField));
@@ -320,347 +279,347 @@ static bool_t i_from_form(App *app, PimContact *c)
         memmove(&c->adr[0], &c->adr[1], (size_t)(c->nadr - 1) * sizeof(PimField));
         c->nadr--;
     }
-    return TRUE;
+    return 1;
 }
 
 /* ---- actions ------------------------------------------------------------------------------------------------- */
 
-static void i_save(App *app)
+static void save(void)
 {
-    PimContact *c = app->current[0] ? i_find(app, app->current) : NULL;
+    PimContact *c = app.current[0] ? find(app.current) : NULL;
     PimContact fresh;
     if (!c) {
         /* a new card: not while the form is empty (Ctrl+S with nothing typed makes no nameless card) */
-        Edit *const any[] = { app->given, app->family, app->org, app->title, app->email[0], app->email[1],
-                              app->tel[0], app->tel[1], app->adr, app->bday, app->note };
-        bool_t empty = TRUE;
+        AxControl *const any[] = { app.given, app.family, app.org, app.title, app.email[0], app.email[1],
+                                   app.tel[0], app.tel[1], app.adr, app.bday, app.note };
+        int empty = 1;
         for (size_t k = 0; k < sizeof(any) / sizeof(any[0]); k++)
-            if (edit_get_text(any[k])[0])
-                empty = FALSE;
+            if (ax_text(any[k])[0])
+                empty = 0;
         if (empty)
             return;
         memset(&fresh, 0, sizeof(fresh));
         c = &fresh;
     }
-    if (!i_from_form(app, c))
+    if (!from_form(c))
         return;
     if (pim_contact_save(c) != 0) {
-        i_message(app, gui_text(TXT_NOT_SAVED));
+        message(T("TXT_NOT_SAVED"));
         return;
     }
-    snprintf(app->current, sizeof(app->current), "%s", c->uid);
-    app->fresh = FALSE;
-    i_trace(app, "saved %s \"%s\"", c->uid, c->fn);
+    snprintf(app.current, sizeof(app.current), "%s", c->uid);
+    app.fresh = 0;
+    trace("saved %s \"%s\"", c->uid, c->fn);
     if (c == &fresh)
         pim_contact_clear(&fresh);
-    i_reload(app);
+    reload();
 }
 
-static void i_new(App *app)
+static void new_contact(void)
 {
-    app->current[0] = 0;
-    app->fresh = TRUE;
-    listbox_select(app->list, listbox_get_selected(app->list), FALSE);
-    i_form(app, NULL);
-    window_focus(app->window, guicontrol(app->given));
-    i_trace(app, "new contact");
+    app.current[0] = 0;
+    app.fresh = 1;
+    ax_set_item_index(app.list, -1);
+    show(NULL);
+    ax_set_focus(app.given);
+    trace("new contact");
 }
 
-static void i_delete(App *app)
+static void delete_contact(void)
 {
-    PimContact *c = app->current[0] ? i_find(app, app->current) : NULL;
-    const char *const yn[] = { TXT_DELETE, TXT_CANCEL };
+    PimContact *c = app.current[0] ? find(app.current) : NULL;
+    const char *yn[] = { T("TXT_DELETE"), T("TXT_CANCEL") };
     char q[400];
     if (!c)
         return;
-    snprintf(q, sizeof(q), gui_text(TXT_DELETE_ASK), c->fn);
-    if (i_ask(app, q, 2, yn) == 0 && pim_contact_delete(c->uid) == 0) {
-        i_trace(app, "deleted %s", c->uid);
-        app->current[0] = 0;
+    snprintf(q, sizeof(q), T("TXT_DELETE_ASK"), c->fn);
+    if (ask(q, 2, yn) == 0 && pim_contact_delete(c->uid) == 0) {
+        trace("deleted %s", c->uid);
+        app.current[0] = 0;
     }
-    i_reload(app);
+    reload();
 }
 
-static void i_import(App *app, const char *path)
+static void import(const char *path)
 {
     char text[600];
     int n = pim_vcf_import(path);
-    i_trace(app, "imported %d from %s", n, path);
-    i_reload(app);
+    trace("imported %d from %s", n, path);
+    reload();
     if (n < 0)
-        snprintf(text, sizeof(text), gui_text(TXT_NOT_READ), path);
+        snprintf(text, sizeof(text), T("TXT_NOT_READ"), path);
     else
-        snprintf(text, sizeof(text), gui_text(TXT_IMPORTED), n, path);
-    i_message(app, text);
+        snprintf(text, sizeof(text), T("TXT_IMPORTED"), n, path);
+    message(text);
 }
 
-static void i_mNew(App *app, Event *e) { unref(e); i_new(app); }
-static void i_mSave(App *app, Event *e) { unref(e); i_save(app); }
-static void i_mDelete(App *app, Event *e) { unref(e); i_delete(app); }
-static void i_mQuit(App *app, Event *e) { unref(e); unref(app); osapp_finish(); }
-static void i_mSync(App *app, Event *e) { unref(e); pimui_sync(app->sync, app->window); }
-static void i_mAccount(App *app, Event *e) { unref(e); pimui_account(app->sync, app->window); }
+static void on_new(AxControl *s, void *d) { new_contact(); }
+static void on_save(AxControl *s, void *d) { save(); }
+static void on_delete(AxControl *s, void *d) { delete_contact(); }
+static void on_quit(AxControl *s, void *d) { ax_close(app.form); }
+static void on_sync(AxControl *s, void *d) { pimui_sync(app.sync); }
+static void on_account(AxControl *s, void *d) { pimui_account(app.sync); }
+static void on_find(AxControl *s, void *d) { ax_set_focus(app.search); }
 
-static void i_mFind(App *app, Event *e)
+static void on_import(AxControl *s, void *d)
 {
-    unref(e);
-    window_focus(app->window, guicontrol(app->search));
+    AxControl *dl = ax_create(AX_OPENDIALOG, app.form, "ImportDialog");
+    char path[PATH_MAX];
+    ax_set_title(dl, T("TXT_IMPORT"));
+    ax_set_filter(dl, "*.vcf, *.vcard|*.vcf;*.vcard");
+    ax_set_initial_dir(dl, home());
+    ax_set_options(dl, AX_OFFILEMUSTEXIST);
+    app.busy++;
+    int ok = ax_execute(dl);
+    app.busy--;
+    snprintf(path, sizeof(path), "%s", ok ? ax_file_name(dl) : "");
+    ax_free(dl);
+    if (path[0])
+        import(path);
 }
 
-static void i_mImport(App *app, Event *e)
+static void on_export(AxControl *s, void *d)
 {
-    const char_t *types[] = { "vcf", "vcard" };
-    const char_t *path;
-    unref(e);
-    path = comwin_open_file(app->window, gui_text(TXT_IMPORT), types, 2, i_home(), NULL);
-    if (path)
-        i_import(app, path);
-}
-
-static void i_mExport(App *app, Event *e)
-{
-    const char_t *types[] = { "vcf" };
-    const char_t *path;
-    char text[600];
-    unref(e);
-    path = comwin_save_file(app->window, gui_text(TXT_EXPORT), types, 1, i_home(), "contacts.vcf");
-    if (!path)
+    AxControl *dl = ax_create(AX_SAVEDIALOG, app.form, "ExportDialog");
+    char path[PATH_MAX], text[PATH_MAX + 100];
+    ax_set_title(dl, T("TXT_EXPORT"));
+    ax_set_filter(dl, "*.vcf|*.vcf");
+    ax_set_initial_dir(dl, home());
+    ax_set_file_name(dl, "contacts.vcf");
+    ax_set_default_ext(dl, "vcf");
+    ax_set_options(dl, AX_OFOVERWRITEPROMPT);
+    app.busy++;
+    int ok = ax_execute(dl);
+    app.busy--;
+    snprintf(path, sizeof(path), "%s", ok ? ax_file_name(dl) : "");
+    ax_free(dl);
+    if (!path[0])
         return;
     int n = pim_vcf_export(path);
-    i_trace(app, "exported %d to %s", n, path);
+    trace("exported %d to %s", n, path);
     if (n < 0)
-        snprintf(text, sizeof(text), "%s", gui_text(TXT_NOT_SAVED));
+        snprintf(text, sizeof(text), "%s", T("TXT_NOT_SAVED"));
     else
-        snprintf(text, sizeof(text), gui_text(TXT_EXPORTED), n, path);
-    i_message(app, text);
+        snprintf(text, sizeof(text), T("TXT_EXPORTED"), n, path);
+    message(text);
 }
 
-static void i_OnSelect(App *app, Event *e)
+static void on_select(AxControl *s, void *d)
 {
-    uint32_t k = listbox_get_selected(app->list);
-    unref(e);
-    if (k < app->nshown) {
-        app->fresh = FALSE;
-        i_form(app, &app->people.v[app->shown[k]]);
+    int k = ax_item_index(app.list);
+    if (k >= 0 && k < app.nshown) {
+        app.fresh = 0;
+        show(&app.people.v[app.shown[k]]);
     }
 }
 
-static void i_OnSearch(App *app, Event *e)
+static void on_search(AxControl *s, void *d)
 {
-    unref(e);
-    app->list_due = TRUE;               /* (the list made again at the next round, not in the entry's event) */
+    app.list_due = 1;                   /* (the list made again at the next round, not in the field's event) */
 }
 
-static void i_OnRevert(App *app, Event *e)
+static void on_revert(AxControl *s, void *d)
 {
-    unref(e);
-    i_form(app, app->current[0] ? i_find(app, app->current) : NULL);
+    show(app.current[0] ? find(app.current) : NULL);
 }
 
-static void i_OnClose(App *app, Event *e)
+/* ---- the round ----------------------------------------------------------------------------------------------- */
+
+static void on_tick(AxControl *s, void *d)
 {
-    unref(app);
-    unref(e);
-    osapp_finish();
+    double now = pimui_now();
+    if (app.in_tick || app.busy || pimui_busy())
+        return;                         /* (a dialog is up: its work waits for it) */
+    app.in_tick = 1;
+    if (app.args_due) {                 /* the documents named: imported once the window runs (a modal message) */
+        app.args_due = 0;
+        for (int k = 1; k < app.argc; k++)
+            if (app.argv[k][0])
+                import(app.argv[k]);
+    }
+    if (app.list_due) {
+        app.list_due = 0;
+        app.current[0] = 0;
+        app.fresh = 0;                  /* (a search: the new card left unsaved) */
+        fill_list();
+        trace("search \"%s\": %u shown", ax_text(app.search), (unsigned)app.nshown);
+    }
+    if (pimui_update(app.sync, now))
+        reload();                       /* (a sync ended: the folder read again) */
+    else if (strcmp(pimui_status(app.sync), app.sync_shown) != 0)
+        fill_list();
+    if (now - app.checked > 2) {        /* the folder changed (a sync, another program): read again */
+        app.checked = now;
+        if (dir_mtime() != app.dir_mtime) {
+            trace("the contacts changed: read again");
+            reload();
+        }
+    }
+    app.in_tick = 0;
 }
 
-/* ---- the window ---------------------------------------------------------------------------------------------- */
+/* ---- the form ------------------------------------------------------------------------------------------------ */
 
-static MenuItem *i_item(Menu *menu, const char *text, Listener *l, vkey_t key, uint32_t mod)
+/* the words of everything made here, in the language now (again when it changes) */
+static void relabel(AxControl *s, void *d)
 {
-    MenuItem *it = menuitem_create();
-    menuitem_text(it, text);
-    menuitem_OnClick(it, l);
-    if (key != ekKEY_UNDEF)
-        menuitem_key(it, key, mod);
-    menu_add_item(menu, it);
-    return it;
+    ax_set_caption(app.form, T("TXT_CONTACTS"));
+    ax_set_caption(app.search_label, T("TXT_SEARCH"));
+    for (int k = 0; k < NFIELDS; k++)
+        if (field_words[k][0])
+            ax_set_caption(app.labels[k], T(field_words[k]));
+    ax_set_hint(app.adr, T("TXT_ADDRESS_HINT"));
+    ax_set_hint(app.bday, T("TXT_BIRTHDAY_HINT"));
+    ax_set_caption(app.b_new, T("TXT_NEW"));
+    ax_set_caption(app.b_delete, T("TXT_DELETE"));
+    ax_set_caption(app.b_save, T("TXT_SAVE"));
+    ax_set_caption(app.b_revert, T("TXT_REVERT"));
+    ax_set_caption(app.m_file, T("TXT_FILE"));
+    ax_set_caption(app.m_new, T("TXT_NEW_CONTACT"));
+    ax_set_caption(app.m_import, T("TXT_IMPORT_DOTS"));
+    ax_set_caption(app.m_export, T("TXT_EXPORT_DOTS"));
+    ax_set_caption(app.m_sync, T("TXT_PIM_SYNC_NOW"));
+    ax_set_caption(app.m_account, T("TXT_PIM_ACCOUNT_DOTS"));
+    ax_set_caption(app.m_quit, T("TXT_QUIT"));
+    ax_set_caption(app.m_edit, T("TXT_EDIT"));
+    ax_set_caption(app.m_save, T("TXT_SAVE"));
+    ax_set_caption(app.m_delete, T("TXT_DELETE_CONTACT"));
+    ax_set_caption(app.m_find, T("TXT_FIND"));
+    if (s)                              /* (a language changed: the list's words too) */
+        fill_list();
 }
 
-static void i_menu_title(Menu *bar, const char *text, Menu *sub)
+static AxControl *button(const char *name, int x, int y, AxNotifyEvent fn)
 {
-    MenuItem *it = menuitem_create();
-    menuitem_text(it, text);
-    menuitem_submenu(it, &sub);
-    menu_add_item(bar, it);
-}
-
-#define L(fn) listener(app, fn, App)
-#define CTRL ekMKEY_CONTROL
-
-static Menu *i_menubar(App *app)
-{
-    Menu *bar = menu_create(), *file = menu_create(), *edit = menu_create();
-    i_item(file, TXT_NEW_CONTACT, L(i_mNew), ekKEY_N, CTRL);
-    i_item(file, TXT_IMPORT_DOTS, L(i_mImport), ekKEY_UNDEF, 0);
-    i_item(file, TXT_EXPORT_DOTS, L(i_mExport), ekKEY_UNDEF, 0);
-    menu_add_item(file, menuitem_separator());
-    i_item(file, TXT_PIM_SYNC_NOW, L(i_mSync), ekKEY_R, CTRL);
-    i_item(file, TXT_PIM_ACCOUNT_DOTS, L(i_mAccount), ekKEY_UNDEF, 0);
-    menu_add_item(file, menuitem_separator());
-    i_item(file, TXT_QUIT, L(i_mQuit), ekKEY_Q, CTRL);
-    i_item(edit, TXT_SAVE, L(i_mSave), ekKEY_S, CTRL);
-    i_item(edit, TXT_DELETE_CONTACT, L(i_mDelete), ekKEY_D, CTRL);
-    i_item(edit, TXT_FIND, L(i_mFind), ekKEY_F, CTRL);
-    i_menu_title(bar, TXT_FILE, file);
-    i_menu_title(bar, TXT_EDIT, edit);
-    return bar;
-}
-
-static Button *i_push(const char *text, Listener *l)
-{
-    Button *b = button_push();
-    button_text(b, text);
-    button_OnClick(b, l);
+    AxControl *b = ax_create(AX_BUTTON, app.form, name);
+    ax_set_bounds(b, x, y, 90, 28);
+    ax_on_click(b, fn, NULL);
     return b;
 }
 
-static Edit *i_field(Layout *f, uint32_t row, const char *label, Edit *e)
+static AxControl *item(AxControl *menu, const char *name, const char *keys, AxNotifyEvent fn)
 {
-    layout_label(f, i_label(label), 0, row);
-    layout_edit(f, e, 1, row);
+    AxControl *it = ax_create(AX_MENUITEM, menu, name);
+    if (keys)
+        ax_set_short_cut(it, keys);
+    if (fn)
+        ax_on_click(it, fn, NULL);
+    return it;
+}
+
+static void separator(AxControl *menu, const char *name)
+{
+    ax_set_caption(ax_create(AX_MENUITEM, menu, name), "-");
+}
+
+/* the field K: its label and its edit (a memo when H is more than a line) */
+static AxControl *field(int k, const char *name, int y, int h)
+{
+    char lname[32];
+    snprintf(lname, sizeof(lname), "%sLabel", name);
+    AxControl *l = app.labels[k] = ax_create(AX_LABEL, app.form, lname);
+    AxControl *e = ax_create(h > 24 ? AX_MEMO : AX_EDIT, app.form, name);
+    ax_set_bounds(l, 244, y + 3, 110, 20);
+    ax_set_bounds(e, 360, y, 340, h);
+    ax_set_anchors(e, AX_AKLEFT | AX_AKTOP | AX_AKRIGHT);
+    if (h > 24)
+        ax_set_scroll_bars(e, AX_SSVERTICAL);
+    ax_set_focus_control(l, e);
     return e;
 }
 
-static App *i_create(void)
+static void make_form(void)
 {
-    App *app = heap_new0(App);
-    Panel *panel = panel_create();
-    Layout *main = layout_create(2, 1), *left = layout_create(1, 4), *srow = layout_create(2, 1),
-           *lbtn = layout_create(2, 1), *right = layout_create(1, 2), *f = layout_create(2, 11),
-           *rbtn = layout_create(3, 1);
-    gui_respack(res_contacts_respack);
-    i_ui_language();
-    app->trace = getenv("NAPPGUI_TRACE") != NULL;
-    app->sync = pimui_create(PIM_CONTACTS, app->trace, "CONTACTS");
+    AxControl *f = app.form = ax_create(AX_FORM, NULL, "ContactsForm");
+    ax_set_border_style(f, AX_BSSIZEABLE);
+    ax_set_client_size(f, 714, 508);
+    ax_set_left(f, 60);
+    ax_set_top(f, 50);
 
-    app->search = edit_create();
-    edit_OnFilter(app->search, L(i_OnSearch));      /* (each key: the list narrowed at the next round) */
-    layout_label(srow, i_label(TXT_SEARCH), 0, 0);
-    layout_edit(srow, app->search, 1, 0);
-    layout_hmargin(srow, 0, 6);
-    layout_hexpand(srow, 1);
-    app->list = listbox_create();
-    listbox_size(app->list, s2df(220, 380));
-    listbox_OnSelect(app->list, L(i_OnSelect));
-    app->count = label_create();
-    label_text(app->count, "");
-    layout_button(lbtn, i_push(TXT_NEW, L(i_mNew)), 0, 0);
-    layout_button(lbtn, i_push(TXT_DELETE, L(i_mDelete)), 1, 0);
-    layout_hmargin(lbtn, 0, 6);
-    layout_layout(left, srow, 0, 0);
-    layout_listbox(left, app->list, 0, 1);
-    layout_label(left, app->count, 0, 2);
-    layout_layout(left, lbtn, 0, 3);
-    layout_halign(left, 0, 2, ekJUSTIFY);
-    layout_halign(left, 0, 3, ekLEFT);
-    layout_vmargin(left, 0, 6);
-    layout_vmargin(left, 1, 4);
-    layout_vmargin(left, 2, 6);
-    layout_vexpand(left, 1);
+    app.search_label = ax_create(AX_LABEL, f, "SearchLabel");
+    ax_set_bounds(app.search_label, 10, 13, 60, 20);
+    app.search = ax_create(AX_EDIT, f, "Search");
+    ax_set_bounds(app.search, 76, 10, 154, 24);
+    ax_set_focus_control(app.search_label, app.search);
+    ax_on_change(app.search, on_search, NULL);  /* (each key: the list narrowed at the next round) */
+    app.list = ax_create(AX_LISTBOX, f, "People");
+    ax_set_bounds(app.list, 10, 40, 220, 380);
+    ax_set_anchors(app.list, AX_AKLEFT | AX_AKTOP | AX_AKBOTTOM);
+    ax_on_click(app.list, on_select, NULL);
+    app.count = ax_create(AX_LABEL, f, "Count");
+    ax_set_bounds(app.count, 10, 426, 220, 18);
+    ax_set_anchors(app.count, AX_AKLEFT | AX_AKBOTTOM);
+    app.status = ax_create(AX_LABEL, f, "SyncStatus");
+    ax_set_bounds(app.status, 10, 446, 220, 18);
+    ax_set_anchors(app.status, AX_AKLEFT | AX_AKBOTTOM);
+    ax_set_font(app.status, NULL, 8, -1);
+    app.b_new = button("New", 10, 470, on_new);
+    app.b_delete = button("Delete", 106, 470, on_delete);
+    ax_set_anchors(app.b_new, AX_AKLEFT | AX_AKBOTTOM);
+    ax_set_anchors(app.b_delete, AX_AKLEFT | AX_AKBOTTOM);
 
-    app->given = i_field(f, 0, TXT_GIVEN, edit_create());
-    app->family = i_field(f, 1, TXT_FAMILY, edit_create());
-    app->org = i_field(f, 2, TXT_ORG, edit_create());
-    app->title = i_field(f, 3, TXT_TITLE, edit_create());
-    app->email[0] = i_field(f, 4, TXT_EMAIL, edit_create());
-    app->email[1] = i_field(f, 5, "", edit_create());
-    app->tel[0] = i_field(f, 6, TXT_PHONE, edit_create());
-    app->tel[1] = i_field(f, 7, "", edit_create());
-    app->adr = i_field(f, 8, TXT_ADDRESS, edit_multiline());
-    app->bday = i_field(f, 9, TXT_BIRTHDAY, edit_create());
-    app->note = i_field(f, 10, TXT_NOTES, edit_multiline());
-    edit_tooltip(app->adr, TXT_ADDRESS_HINT);
-    edit_tooltip(app->bday, TXT_BIRTHDAY_HINT);
-    layout_hsize(f, 1, 340);
-    layout_vsize(f, 8, 84);
-    layout_vsize(f, 10, 70);
-    layout_valign(f, 0, 8, ekTOP);
-    layout_valign(f, 0, 10, ekTOP);
-    layout_hmargin(f, 0, 10);
-    for (uint32_t k = 0; k < 10; k++)
-        layout_vmargin(f, k, k == 3 || k == 5 || k == 7 ? 10 : 4);
-    layout_button(rbtn, i_push(TXT_SAVE, L(i_mSave)), 1, 0);
-    layout_button(rbtn, i_push(TXT_REVERT, L(i_OnRevert)), 2, 0);
-    layout_hmargin(rbtn, 1, 6);
-    layout_hexpand(rbtn, 0);
-    layout_layout(right, f, 0, 0);
-    layout_layout(right, rbtn, 0, 1);
-    layout_vmargin(right, 0, 12);
-    layout_valign(right, 0, 0, ekTOP);
-    layout_vexpand(right, 0);
+    app.given = field(0, "Given", 10, 24);
+    app.family = field(1, "Family", 38, 24);
+    app.org = field(2, "Company", 66, 24);
+    app.title = field(3, "Title", 94, 24);
+    app.email[0] = field(4, "Email1", 132, 24);
+    app.email[1] = field(5, "Email2", 160, 24);
+    app.tel[0] = field(6, "Phone1", 198, 24);
+    app.tel[1] = field(7, "Phone2", 226, 24);
+    app.adr = field(8, "Address", 264, 84);
+    app.bday = field(9, "Birthday", 356, 24);
+    app.note = field(10, "Notes", 388, 70);
+    app.b_save = button("Save", 514, 470, on_save);
+    app.b_revert = button("Revert", 610, 470, on_revert);
+    ax_set_anchors(app.b_save, AX_AKRIGHT | AX_AKBOTTOM);
+    ax_set_anchors(app.b_revert, AX_AKRIGHT | AX_AKBOTTOM);
 
-    layout_layout(main, left, 0, 0);
-    layout_layout(main, right, 1, 0);
-    layout_hmargin(main, 0, 14);
-    layout_valign(main, 1, 0, ekJUSTIFY);
-    layout_hexpand(main, 1);
-    layout_margin(main, 10);
-    panel_layout(panel, main);
+    AxControl *menu = ax_create(AX_MAINMENU, f, "MainMenu");
+    app.m_file = item(menu, "FileMenu", NULL, NULL);
+    app.m_new = item(app.m_file, "NewItem", "Ctrl+N", on_new);
+    app.m_import = item(app.m_file, "ImportItem", NULL, on_import);
+    app.m_export = item(app.m_file, "ExportItem", NULL, on_export);
+    separator(app.m_file, "Line1");
+    app.m_sync = item(app.m_file, "SyncItem", "Ctrl+R", on_sync);
+    app.m_account = item(app.m_file, "AccountItem", NULL, on_account);
+    separator(app.m_file, "Line2");
+    app.m_quit = item(app.m_file, "QuitItem", "Ctrl+Q", on_quit);
+    app.m_edit = item(menu, "EditMenu", NULL, NULL);
+    app.m_save = item(app.m_edit, "SaveItem", "Ctrl+S", on_save);
+    app.m_delete = item(app.m_edit, "DeleteItem", "Ctrl+D", on_delete);
+    app.m_find = item(app.m_edit, "FindItem", "Ctrl+F", on_find);
+    ax_set_menu(f, menu);
 
-    app->window = window_create(ekWINDOW_STDRES);
-    window_panel(app->window, panel);
-    window_title(app->window, gui_text(TXT_CONTACTS));
-    window_origin(app->window, v2df(60, 50));
-    window_OnClose(app->window, L(i_OnClose));
-    app->menu = i_menubar(app);
-    osapp_menubar(app->menu, app->window);
-    i_reload(app);
-    app->lang_mark = gui_text(TXT_CONTACTS);
-    window_show(app->window);
-    window_focus(app->window, guicontrol(app->list));
-    i_trace(app, "ready, %u contacts", (unsigned)app->people.n);
-    app->args_due = TRUE;
-    return app;
+    app.timer = ax_create(AX_TIMER, f, "Tick");
+    ax_set_interval(app.timer, TICK_MS);
+    ax_on_timer(app.timer, on_tick, NULL);
+    ax_set_enabled(app.timer, 1);
+
+    relabel(NULL, NULL);
+    ax_on_language_change(f, relabel, NULL);
+    ax_set_focus(app.list);
 }
 
-static void i_update(App *app, const real64_t prtime, const real64_t ctime)
+int main(int argc, char **argv)
 {
-    unref(prtime);
-    if (app->args_due) {                /* the documents named: imported once the window runs (a modal message) */
-        uint32_t argc = osapp_argc();
-        app->args_due = FALSE;
-        for (uint32_t k = 1; k < argc; k++) {
-            char arg[1024];
-            osapp_argv(k, arg, sizeof(arg));
-            if (arg[0])
-                i_import(app, arg);
-        }
+    app.trace = getenv("AXTRACE") != NULL || getenv("NAPPGUI_TRACE") != NULL;
+    app.argc = argc;
+    app.argv = argv;
+    if (ax_init(argc, argv) != 0) {
+        fprintf(stderr, "CONTACTS: no AES\n");
+        return 1;
     }
-    if (app->list_due) {
-        app->list_due = FALSE;
-        app->current[0] = 0;
-        app->fresh = FALSE;             /* (a search: the new card left unsaved) */
-        i_fill_list(app);
-        i_trace(app, "search \"%s\": %u shown", edit_get_text(app->search), (unsigned)app->nshown);
-    }
-    if (pimui_update(app->sync, app->window, ctime))
-        i_reload(app);                  /* (a sync ended: the folder read again) */
-    else if (strcmp(pimui_status(app->sync), app->sync_shown) != 0)
-        i_fill_list(app);
-    if (ctime - app->checked > 2) {     /* the folder changed (a sync, another program): read again */
-        app->checked = ctime;
-        if (i_dir_mtime() != app->dir_mtime) {
-            i_trace(app, "the contacts changed: read again");
-            i_reload(app);
-        }
-    }
-    if (gui_text(TXT_CONTACTS) != app->lang_mark) {
-        app->lang_mark = gui_text(TXT_CONTACTS);
-        window_title(app->window, gui_text(TXT_CONTACTS));
-        i_fill_list(app);
-    }
+    words();
+    app.sync = pimui_create(PIM_CONTACTS, app.trace, "CONTACTS");
+    make_form();
+    reload();
+    app.checked = pimui_now();
+    trace("ready, %u contacts", (unsigned)app.people.n);
+    app.args_due = 1;                   /* (the documents named: imported at the first round) */
+    ax_run();
+    trace("ended");
+    pimui_destroy(&app.sync);
+    pim_contacts_free(&app.people);
+    ax_done();
+    return 0;
 }
-
-static void i_destroy(App **app)
-{
-    App *a = *app;
-    i_trace(a, "ended");
-    pimui_destroy(&a->sync);
-    pim_contacts_free(&a->people);
-    menu_destroy(&a->menu);
-    window_destroy(&a->window);
-    heap_delete(app, App);
-}
-
-osmain_sync(0.05, i_create, i_destroy, i_update, "", App)

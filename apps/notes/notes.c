@@ -1,5 +1,6 @@
 /*
- * notes.c - NOTES.PRG, GemX's notes (X11e; D23): Markdown files in ~/Documents/Notes in a NAppGUI window
+ * notes.c - NOTES.PRG, GemX's notes (X11e; D23; on AESXCL since X22): Markdown files in ~/Documents/Notes in an
+ * AESXCL form
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -16,11 +17,11 @@
  *   File: New note ^N, Quit ^Q
  *   Edit: Save ^S, Find ^F, Delete note ^D
  *
- * Its words are NAppGUI's resources (res/res_notes: English, the default, and el), in the person's language.
- * With NAPPGUI_TRACE in the environment (the gates') it says on its standard output what it did ("NOTES: ...").
+ * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), its words its pack in the bundle (lang/
+ * strings.msg, the English, and lang/po/LL.po), in the person's language and again when it changes.  With AXTRACE
+ * (or NAPPGUI_TRACE) in the environment (the gates') it says on its standard output what it did ("NOTES: ...").
  */
-#include <nappgui.h>
-#include <osapp/osmain.h>
+#include <aesxcl.h>
 #include <ctype.h>
 #include <dirent.h>
 #include <errno.h>
@@ -34,9 +35,9 @@
 #include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
-#include "res_notes.h"
 
-#define TAG0 1000
+#define MR0 100                         /* a question's buttons' ModalResults */
+#define TICK_MS 50
 #define NOTES_MAX 4096
 #define IDLE 1.5                        /* seconds after the last change: saved */
 
@@ -46,43 +47,32 @@ typedef struct {
     time_t mtime;
 } Note;
 
-typedef struct _app_t {
-    Window *window;
-    Menu *menu;
-    Edit *search, *text;
-    ListBox *list;
-    Label *count;
+static struct {
+    AxControl *form, *search, *search_label, *text, *list, *count, *timer, *b_new, *b_delete;
+    AxControl *m_file, *m_new, *m_quit, *m_edit, *m_save, *m_find, *m_delete;
     Note *notes;
     size_t nnotes;
     size_t shown[NOTES_MAX];
-    uint32_t nshown;
+    int nshown;
     char dir[PATH_MAX];
     char current[256];                  /* the file in the editor, "" a new note */
     char *saved;                        /* its text as last read or saved */
     char last_seen[64];                 /* (a hash of the editor's text when last looked at) */
-    real64_t changed_at, checked;
-    bool_t trace, args_due, list_due, dirty;
+    double changed_at, checked;
+    int trace, args_due, list_due, dirty, busy, in_tick, argc;
+    char **argv;
     time_t dir_mtime;
-    const char_t *lang_mark;
-} App;
+} app;
 
-static void i_ui_language(void)
+static const char *T(const char *id)
 {
-    const char *l = getenv("LC_ALL");
-    char lang[8] = { 0 };
-    if (!l || !*l)
-        l = getenv("LANG");
-    for (int k = 0; l && l[k] && l[k] != '.' && l[k] != '@' && l[k] != '_' && k < 7; k++)
-        lang[k] = (char)tolower((unsigned char)l[k]);
-    if (!strcmp(lang, "c") || !strcmp(lang, "posix") || !strncmp(lang, "en", 2))
-        lang[0] = 0;
-    gui_language(lang);
+    return ax_tr(id);
 }
 
-static void i_trace(App *app, const char *fmt, ...)
+static void trace(const char *fmt, ...)
 {
     va_list ap;
-    if (!app->trace)
+    if (!app.trace)
         return;
     va_start(ap, fmt);
     printf("NOTES: ");
@@ -92,9 +82,31 @@ static void i_trace(App *app, const char *fmt, ...)
     va_end(ap);
 }
 
+static double now_s(void)
+{
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (double)ts.tv_sec + (double)ts.tv_nsec / 1e9;
+}
+
+/* the bundle's word pack: lang beside the program */
+static void words(void)
+{
+    char exe[PATH_MAX], dir[PATH_MAX + 8];
+    ssize_t n = readlink("/proc/self/exe", exe, sizeof(exe) - 1);
+    if (n <= 0)
+        return;
+    exe[n] = 0;
+    char *sl = strrchr(exe, '/');
+    if (sl)
+        *sl = 0;
+    snprintf(dir, sizeof(dir), "%s/lang", exe);
+    ax_lang_load(dir);
+}
+
 /* ---- files ---- */
 
-static char *i_read(const char *path)
+static char *read_file(const char *path)
 {
     FILE *f = fopen(path, "rbe");
     char *buf = NULL;
@@ -119,7 +131,7 @@ static char *i_read(const char *path)
     return buf;
 }
 
-static int i_write(const char *path, const char *text)
+static int write_file(const char *path, const char *text)
 {
     char tmp[PATH_MAX];
     size_t len = strlen(text), off = 0;
@@ -144,7 +156,7 @@ static int i_write(const char *path, const char *text)
 }
 
 /* S cut back to whole UTF-8 characters (a last one cut short taken off) */
-static void i_utf8_trim(char *s)
+static void utf8_trim(char *s)
 {
     size_t k = strlen(s), j = k;
     while (j && ((unsigned char)s[j - 1] & 0xC0) == 0x80)
@@ -158,7 +170,7 @@ static void i_utf8_trim(char *s)
 }
 
 /* TEXT's title: its first line with words, a heading's #s and spaces taken off */
-static void i_title_of(const char *text, char *out, size_t n)
+static void title_of(const char *text, char *out, size_t n)
 {
     const char *s = text;
     out[0] = 0;
@@ -173,7 +185,7 @@ static void i_title_of(const char *text, char *out, size_t n)
             m--;
         if (m) {
             snprintf(out, n, "%.*s", (int)(m < n - 1 ? m : n - 1), a);
-            i_utf8_trim(out);
+            utf8_trim(out);
             return;
         }
         if (!e)
@@ -182,13 +194,13 @@ static void i_title_of(const char *text, char *out, size_t n)
     }
 }
 
-static time_t i_dir_mtime(App *app)
+static time_t dir_mtime(void)
 {
     struct stat st;
-    return stat(app->dir, &st) == 0 ? st.st_mtime : 0;
+    return stat(app.dir, &st) == 0 ? st.st_mtime : 0;
 }
 
-static int i_cmp(const void *a, const void *b)
+static int cmp(const void *a, const void *b)
 {
     const Note *x = a, *y = b;
     if (x->mtime != y->mtime)
@@ -196,13 +208,13 @@ static int i_cmp(const void *a, const void *b)
     return strcasecmp(x->title, y->title);
 }
 
-static void i_scan(App *app)
+static void scan(void)
 {
-    DIR *d = opendir(app->dir);
+    DIR *d = opendir(app.dir);
     struct dirent *e;
-    free(app->notes);
-    app->notes = NULL;
-    app->nnotes = 0;
+    free(app.notes);
+    app.notes = NULL;
+    app.nnotes = 0;
     if (!d)
         return;
     size_t cap = 0;
@@ -212,32 +224,32 @@ static void i_scan(App *app)
         struct stat st;
         if (e->d_name[0] == '.' || l < 4 || (strcmp(e->d_name + l - 3, ".md") && strcmp(e->d_name + l - 4, ".txt")))
             continue;
-        snprintf(path, sizeof(path), "%s/%s", app->dir, e->d_name);
+        snprintf(path, sizeof(path), "%s/%s", app.dir, e->d_name);
         if (stat(path, &st) != 0 || !S_ISREG(st.st_mode))
             continue;
-        if (app->nnotes >= cap) {
-            Note *nv = realloc(app->notes, (cap = cap ? cap * 2 : 64) * sizeof(Note));
+        if (app.nnotes >= cap) {
+            Note *nv = realloc(app.notes, (cap = cap ? cap * 2 : 64) * sizeof(Note));
             if (!nv)
                 break;
-            app->notes = nv;
+            app.notes = nv;
         }
-        Note *n = &app->notes[app->nnotes++];
+        Note *n = &app.notes[app.nnotes++];
         snprintf(n->file, sizeof(n->file), "%s", e->d_name);
         n->mtime = st.st_mtime;
-        char *text = i_read(path);
-        i_title_of(text ? text : "", n->title, sizeof(n->title));
+        char *text = read_file(path);
+        title_of(text ? text : "", n->title, sizeof(n->title));
         if (!n->title[0])
             snprintf(n->title, sizeof(n->title), "%.*s", (int)(l - (e->d_name[l - 1] == 'd' ? 3 : 4)), e->d_name);
         free(text);
     }
     closedir(d);
-    qsort(app->notes, app->nnotes, sizeof(Note), i_cmp);
-    app->dir_mtime = i_dir_mtime(app);
+    qsort(app.notes, app.nnotes, sizeof(Note), cmp);
+    app.dir_mtime = dir_mtime();
 }
 
 /* a new note's file name from its title: letters (any script), digits, spaces, - and _ kept, " 2" ... added
  * while the name is taken */
-static void i_name_for(App *app, const char *title, char *out, size_t n)
+static void name_for(const char *title, char *out, size_t n)
 {
     char base[120];
     size_t k = 0;
@@ -246,16 +258,16 @@ static void i_name_for(App *app, const char *title, char *out, size_t n)
         base[k++] = (c >= 0x80 || isalnum(c) || c == ' ' || c == '-' || c == '_') ? (char)c : '-';
     }
     base[k] = 0;
-    i_utf8_trim(base);
+    utf8_trim(base);
     if (!base[0])
-        snprintf(base, sizeof(base), "%s", gui_text(TXT_UNTITLED));
+        snprintf(base, sizeof(base), "%s", T("TXT_UNTITLED"));
     for (int i = 1; i < 1000; i++) {
         char path[PATH_MAX];
         if (i == 1)
             snprintf(out, n, "%s.md", base);
         else
             snprintf(out, n, "%s %d.md", base, i);
-        snprintf(path, sizeof(path), "%s/%s", app->dir, out);
+        snprintf(path, sizeof(path), "%s/%s", app.dir, out);
         if (access(path, F_OK) != 0)
             return;
     }
@@ -263,7 +275,7 @@ static void i_name_for(App *app, const char *title, char *out, size_t n)
 
 /* ---- the editor ---- */
 
-static void i_hash(const char *text, char *out, size_t n)
+static void hash(const char *text, char *out, size_t n)
 {
     unsigned long long h = 1469598103934665603ULL;
     for (const char *s = text; *s; s++) {
@@ -274,434 +286,417 @@ static void i_hash(const char *text, char *out, size_t n)
 }
 
 /* the editor's text written, when it changed: 0, or -1 */
-static int i_flush(App *app)
+static int flush(void)
 {
-    const char *text = edit_get_text(app->text);
+    const char *text = ax_text(app.text);
     char path[PATH_MAX];
-    if (app->saved && !strcmp(app->saved, text))
+    if (app.saved && !strcmp(app.saved, text))
         return 0;
-    if (!app->current[0]) {
+    if (!app.current[0]) {
         char title[160];
         if (!text[0])
             return 0;                   /* (an empty new note is no note) */
-        i_title_of(text, title, sizeof(title));
-        i_name_for(app, title, app->current, sizeof(app->current));
+        title_of(text, title, sizeof(title));
+        name_for(title, app.current, sizeof(app.current));
     }
-    snprintf(path, sizeof(path), "%s/%s", app->dir, app->current);
-    if (i_write(path, text) != 0)
+    snprintf(path, sizeof(path), "%s/%s", app.dir, app.current);
+    if (write_file(path, text) != 0)
         return -1;
-    free(app->saved);
-    app->saved = strdup(text);
-    app->dirty = FALSE;
-    i_trace(app, "saved %s", app->current);
+    free(app.saved);
+    app.saved = strdup(text);
+    app.dirty = 0;
+    trace("saved %s", app.current);
     return 0;
 }
 
-static void i_show(App *app, const Note *n)
+static void show(const Note *n)
 {
     char path[PATH_MAX];
     char *text = NULL;
     if (n) {
-        snprintf(path, sizeof(path), "%s/%s", app->dir, n->file);
-        text = i_read(path);
+        snprintf(path, sizeof(path), "%s/%s", app.dir, n->file);
+        text = read_file(path);
     }
-    snprintf(app->current, sizeof(app->current), "%s", n ? n->file : "");
-    free(app->saved);
-    app->saved = strdup(text ? text : "");
-    edit_text(app->text, app->saved);
-    i_hash(app->saved, app->last_seen, sizeof(app->last_seen));
-    app->dirty = FALSE;
+    snprintf(app.current, sizeof(app.current), "%s", n ? n->file : "");
+    ax_set_text(app.text, text ? text : "");
+    free(app.saved);
+    app.saved = strdup(ax_text(app.text));      /* (as the memo has it: its lines' ends its own) */
+    hash(app.saved, app.last_seen, sizeof(app.last_seen));
+    app.dirty = 0;
     free(text);
     if (n)
-        i_trace(app, "showing \"%s\"", n->title);
+        trace("showing \"%s\"", n->title);
 }
 
-static bool_t i_matches(App *app, const Note *n, const char *q)
+static int matches(const Note *n, const char *q)
 {
     char path[PATH_MAX];
     if (!q[0] || strcasestr(n->title, q))
-        return TRUE;
-    snprintf(path, sizeof(path), "%s/%s", app->dir, n->file);
-    char *text = i_read(path);
-    bool_t r = text && strcasestr(text, q) != NULL;
+        return 1;
+    snprintf(path, sizeof(path), "%s/%s", app.dir, n->file);
+    char *text = read_file(path);
+    int r = text && strcasestr(text, q) != NULL;
     free(text);
     return r;
 }
 
-static void i_fill_list(App *app)
+static void fill_list(void)
 {
-    const char *q = edit_get_text(app->search);
+    const char *q = ax_text(app.search);
     char text[PATH_MAX + 64];
-    uint32_t sel = UINT32_MAX;
-    listbox_clear(app->list);
-    app->nshown = 0;
-    for (size_t k = 0; k < app->nnotes && app->nshown < NOTES_MAX; k++) {
-        if (!i_matches(app, &app->notes[k], q))
+    int sel = -1;
+    ax_begin_update(app.form);
+    ax_items_clear(app.list);
+    app.nshown = 0;
+    for (size_t k = 0; k < app.nnotes && app.nshown < NOTES_MAX; k++) {
+        if (!matches(&app.notes[k], q))
             continue;
-        listbox_add_elem(app->list, app->notes[k].title, NULL);
-        if (app->current[0] && !strcmp(app->notes[k].file, app->current))
-            sel = app->nshown;
-        app->shown[app->nshown++] = k;
+        ax_items_add(app.list, app.notes[k].title);
+        if (app.current[0] && !strcmp(app.notes[k].file, app.current))
+            sel = app.nshown;
+        app.shown[app.nshown++] = k;
     }
-    snprintf(text, sizeof(text), gui_text(TXT_COUNT), (int)app->nshown, app->dir);
-    label_text(app->count, text);
-    if (sel != UINT32_MAX)
-        listbox_select(app->list, sel, TRUE);
+    snprintf(text, sizeof(text), T("TXT_COUNT"), app.nshown, app.dir);
+    ax_set_caption(app.count, text);
+    if (sel >= 0)
+        ax_set_item_index(app.list, sel);
+    ax_end_update(app.form);
 }
 
-static void i_reload(App *app)
+static void reload(void)
 {
-    i_scan(app);
-    i_fill_list(app);
+    scan();
+    fill_list();
+}
+
+/* ---- a question ---- */
+
+static int ask(const char *text, int n, const char *const *names)
+{
+    AxControl *f = ax_create(AX_FORM, NULL, "AskForm"), *l;
+    int h, x = 344, r;
+    ax_set_border_style(f, AX_BSDIALOG);
+    ax_set_caption(f, T("TXT_NOTES"));
+    l = ax_create(AX_LABEL, f, "Text");
+    ax_set_word_wrap(l, 1);                 /* (first: AutoSize then keeps its width, its height its lines') */
+    ax_set_auto_size(l, 1);
+    ax_set_bounds(l, 14, 14, 330, 20);
+    ax_set_caption(l, text);
+    h = ax_height(l) < 20 ? 20 : ax_height(l);
+    int w[4];
+    if (n > 4)
+        n = 4;
+    x += 8;
+    for (int i = 0; i < n; i++) {           /* (their widths first: made left to right, the Tab's order) */
+        w[i] = ax_canvas_text_width(names[i]) + 28;
+        if (w[i] < 90)
+            w[i] = 90;
+        x -= w[i] + 8;
+    }
+    for (int i = 0; i < n; i++) {
+        char name[16];
+        snprintf(name, sizeof(name), "Button%d", i + 1);
+        AxControl *b = ax_create(AX_BUTTON, f, name);
+        ax_set_bounds(b, x, 14 + h + 16, w[i], 28);
+        ax_set_caption(b, names[i]);
+        ax_set_modal_result(b, MR0 + i);
+        if (i == 0)
+            ax_set_default(b, 1);
+        if (i == n - 1)
+            ax_set_cancel(b, 1);
+        x += w[i] + 8;
+    }
+    ax_set_client_size(f, 358, 14 + h + 16 + 28 + 14);
+    app.busy++;
+    r = ax_show_modal(f);
+    app.busy--;
+    ax_free(f);
+    return r >= MR0 && r < MR0 + n ? r - MR0 : -1;
 }
 
 /* ---- actions ---- */
 
-static void i_choose(App *app, uint32_t row)
+static void choose(int row)
 {
-    if (row >= app->nshown)
+    if (row < 0 || row >= app.nshown)
         return;
-    const Note *n = &app->notes[app->shown[row]];
-    if (!strcmp(n->file, app->current))
+    const Note *n = &app.notes[app.shown[row]];
+    if (!strcmp(n->file, app.current))
         return;
-    i_flush(app);
-    i_show(app, n);
+    flush();
+    show(n);
 }
 
-static void i_new(App *app)
+static void new_note(void)
 {
-    i_flush(app);
-    i_show(app, NULL);
-    listbox_select(app->list, listbox_get_selected(app->list), FALSE);
-    window_focus(app->window, guicontrol(app->text));
-    i_trace(app, "new note");
+    flush();
+    show(NULL);
+    ax_set_item_index(app.list, -1);
+    ax_set_focus(app.text);
+    trace("new note");
 }
 
-static void i_OnButton(Window *window, Event *e)
+static void delete_note(void)
 {
-    Button *b = event_sender(e, Button);
-    window_stop_modal(window, button_get_tag(b));
-}
-
-static int i_ask(App *app, const char *text, int n, const char *const *names)
-{
-    Window *w = window_create(ekWINDOW_TITLE | ekWINDOW_ESC);
-    Panel *p = panel_create();
-    Layout *main = layout_create(1, 2), *row = layout_create((uint32_t)n + 1, 1);
-    Label *l = label_create();
-    Button *first = NULL;
-    V2Df o = window_get_origin(app->window);
-    S2Df ps = window_get_size(app->window);
-    uint32_t r;
-    for (int i = 0; i < n; i++) {
-        Button *b = button_push();
-        button_text(b, names[i]);
-        button_tag(b, (uint32_t)(TAG0 + i));
-        button_OnClick(b, listener(w, i_OnButton, Window));
-        layout_button(row, b, (uint32_t)i + 1, 0);
-        layout_hmargin(row, (uint32_t)i, 8);
-        if (!first)
-            first = b;
+    const char *yn[] = { T("TXT_DELETE"), T("TXT_CANCEL") };
+    char q[400], title[160], path[PATH_MAX], *amp;
+    size_t k = 0;
+    if (!app.current[0])
+        return;
+    title_of(ax_text(app.text), title, sizeof(title));
+    snprintf(q, sizeof(q), T("TXT_DELETE_ASK"), title[0] ? title : app.current);
+    amp = malloc(2 * strlen(q) + 1);    /* (the label's text plain: an '&' an '&') */
+    if (!amp)
+        return;
+    for (const char *p = q; *p; p++) {
+        if (*p == '&')
+            amp[k++] = '&';
+        amp[k++] = *p;
     }
-    layout_hexpand(row, 0);
-    label_text(l, text);
-    label_multiline(l, TRUE);
-    layout_label(main, l, 0, 0);
-    layout_layout(main, row, 0, 1);
-    layout_vmargin(main, 0, 14);
-    layout_hsize(main, 0, 320);
-    layout_margin(main, 14);
-    panel_layout(p, main);
-    window_panel(w, p);
-    window_defbutton(w, first);
-    window_title(w, gui_text(TXT_NOTES));
-    window_origin(w, v2df(o.x + ps.width / 5, o.y + ps.height / 5));
-    r = window_modal(w, app->window);
-    window_hide(w);
-    window_destroy(&w);
-    return r >= TAG0 ? (int)(r - TAG0) : -1;
-}
-
-static void i_delete(App *app)
-{
-    const char *const yn[] = { TXT_DELETE, TXT_CANCEL };
-    char q[400], title[160], path[PATH_MAX];
-    if (!app->current[0])
+    amp[k] = 0;
+    int r = ask(amp, 2, yn);
+    free(amp);
+    if (r != 0)
         return;
-    i_title_of(edit_get_text(app->text), title, sizeof(title));
-    snprintf(q, sizeof(q), gui_text(TXT_DELETE_ASK), title[0] ? title : app->current);
-    if (i_ask(app, q, 2, yn) != 0)
-        return;
-    snprintf(path, sizeof(path), "%s/%s", app->dir, app->current);
+    snprintf(path, sizeof(path), "%s/%s", app.dir, app.current);
     if (unlink(path) == 0)
-        i_trace(app, "deleted %s", app->current);
-    app->current[0] = 0;
-    free(app->saved);
-    app->saved = NULL;
-    i_reload(app);
-    if (app->nshown) {
-        listbox_select(app->list, 0, TRUE);
-        i_show(app, &app->notes[app->shown[0]]);
+        trace("deleted %s", app.current);
+    app.current[0] = 0;
+    free(app.saved);
+    app.saved = NULL;
+    reload();
+    if (app.nshown) {
+        ax_set_item_index(app.list, 0);
+        show(&app.notes[app.shown[0]]);
     } else {
-        i_show(app, NULL);
+        show(NULL);
     }
 }
 
 /* a document named: copied into the folder (unless it is there), shown */
-static void i_open(App *app, const char *path)
+static void open_doc(const char *path)
 {
     const char *b = strrchr(path, '/');
-    char *text = i_read(path), name[256], title[160], dest[PATH_MAX];
+    char *text = read_file(path), name[256], title[160], dest[PATH_MAX];
     b = b ? b + 1 : path;
     if (!text)
         return;
-    i_flush(app);
-    size_t dl = strlen(app->dir);
-    if (!strncmp(path, app->dir, dl) && path[dl] == '/' && !strchr(path + dl + 1, '/')) {
+    flush();
+    size_t dl = strlen(app.dir);
+    if (!strncmp(path, app.dir, dl) && path[dl] == '/' && !strchr(path + dl + 1, '/')) {
         snprintf(name, sizeof(name), "%s", b);          /* (one of the folder's own) */
     } else {
-        i_title_of(text, title, sizeof(title));
-        i_name_for(app, title[0] ? title : b, name, sizeof(name));
-        snprintf(dest, sizeof(dest), "%s/%s", app->dir, name);
-        if (i_write(dest, text) == 0)
-            i_trace(app, "copied %s as %s", path, name);
+        title_of(text, title, sizeof(title));
+        name_for(title[0] ? title : b, name, sizeof(name));
+        snprintf(dest, sizeof(dest), "%s/%s", app.dir, name);
+        if (write_file(dest, text) == 0)
+            trace("copied %s as %s", path, name);
     }
     free(text);
-    i_reload(app);
-    for (uint32_t k = 0; k < app->nshown; k++)
-        if (!strcmp(app->notes[app->shown[k]].file, name)) {
-            listbox_select(app->list, k, TRUE);
-            i_show(app, &app->notes[app->shown[k]]);
+    reload();
+    for (int k = 0; k < app.nshown; k++)
+        if (!strcmp(app.notes[app.shown[k]].file, name)) {
+            ax_set_item_index(app.list, k);
+            show(&app.notes[app.shown[k]]);
         }
 }
 
-static void i_mNew(App *app, Event *e) { unref(e); i_new(app); }
-static void i_mDelete(App *app, Event *e) { unref(e); i_delete(app); }
+static void on_new(AxControl *s, void *d) { new_note(); }
+static void on_delete(AxControl *s, void *d) { delete_note(); }
+static void on_find(AxControl *s, void *d) { ax_set_focus(app.search); }
 
-static void i_mSave(App *app, Event *e)
+static void on_save(AxControl *s, void *d)
 {
-    unref(e);
-    if (i_flush(app) != 0)
-        i_ask(app, gui_text(TXT_NOT_SAVED), 1, (const char *const[]){ TXT_OK });
-    app->list_due = TRUE;
+    if (flush() != 0) {
+        const char *ok[] = { T("TXT_OK") };
+        ask(T("TXT_NOT_SAVED"), 1, ok);
+    }
+    app.list_due = 1;
 }
 
-static void i_mQuit(App *app, Event *e)
+static void on_quit(AxControl *s, void *d)
 {
-    unref(e);
-    i_flush(app);
-    osapp_finish();
+    flush();
+    ax_close(app.form);
 }
 
-static void i_mFind(App *app, Event *e)
+static void on_select(AxControl *s, void *d)
 {
-    unref(e);
-    window_focus(app->window, guicontrol(app->search));
+    choose(ax_item_index(app.list));
 }
 
-static void i_OnSelect(App *app, Event *e)
+static void on_search(AxControl *s, void *d)
 {
-    unref(e);
-    i_choose(app, listbox_get_selected(app->list));
+    app.list_due = 1;
 }
 
-static void i_OnSearch(App *app, Event *e)
+/* ---- the round ---- */
+
+static void on_tick(AxControl *s, void *d)
 {
-    unref(e);
-    app->list_due = TRUE;
+    char h[64];
+    double now = now_s();
+    if (app.in_tick || app.busy)
+        return;                         /* (a question is up: the work waits for it) */
+    app.in_tick = 1;
+    if (app.args_due) {
+        app.args_due = 0;
+        for (int k = 1; k < app.argc; k++)
+            if (app.argv[k][0])
+                open_doc(app.argv[k]);
+    }
+    /* the editor's text looked at: changed, saved once it rests */
+    hash(ax_text(app.text), h, sizeof(h));
+    if (strcmp(h, app.last_seen) != 0) {
+        snprintf(app.last_seen, sizeof(app.last_seen), "%s", h);
+        app.changed_at = now;
+        app.dirty = 1;
+    } else if (app.dirty && now - app.changed_at >= IDLE) {
+        flush();
+        app.dirty = 0;
+        scan();                         /* (its title, its place: the list made again) */
+        fill_list();
+    }
+    if (app.list_due) {
+        app.list_due = 0;
+        scan();
+        fill_list();
+        trace("search \"%s\": %u shown", ax_text(app.search), (unsigned)app.nshown);
+    }
+    if (now - app.checked > 2) {
+        app.checked = now;
+        if (dir_mtime() != app.dir_mtime && !app.dirty) {
+            trace("the notes changed: read again");
+            reload();
+        }
+    }
+    app.in_tick = 0;
 }
 
-static void i_OnClose(App *app, Event *e)
+/* ---- the form ---- */
+
+/* the words of everything made here, in the language now (again when it changes) */
+static void relabel(AxControl *s, void *d)
 {
-    unref(e);
-    i_flush(app);
-    osapp_finish();
+    ax_set_caption(app.form, T("TXT_NOTES"));
+    ax_set_caption(app.search_label, T("TXT_SEARCH"));
+    ax_set_caption(app.b_new, T("TXT_NEW"));
+    ax_set_caption(app.b_delete, T("TXT_DELETE"));
+    ax_set_caption(app.m_file, T("TXT_FILE"));
+    ax_set_caption(app.m_new, T("TXT_NEW_NOTE"));
+    ax_set_caption(app.m_quit, T("TXT_QUIT"));
+    ax_set_caption(app.m_edit, T("TXT_EDIT"));
+    ax_set_caption(app.m_save, T("TXT_SAVE"));
+    ax_set_caption(app.m_find, T("TXT_FIND"));
+    ax_set_caption(app.m_delete, T("TXT_DELETE_NOTE"));
+    if (s)                              /* (a language changed: the count's words too) */
+        fill_list();
 }
 
-/* ---- the window ---- */
-
-static MenuItem *i_item(Menu *menu, const char *text, Listener *l, vkey_t key, uint32_t mod)
+static AxControl *button(const char *name, int x, int y, AxNotifyEvent fn)
 {
-    MenuItem *it = menuitem_create();
-    menuitem_text(it, text);
-    menuitem_OnClick(it, l);
-    if (key != ekKEY_UNDEF)
-        menuitem_key(it, key, mod);
-    menu_add_item(menu, it);
-    return it;
-}
-
-static void i_menu_title(Menu *bar, const char *text, Menu *sub)
-{
-    MenuItem *it = menuitem_create();
-    menuitem_text(it, text);
-    menuitem_submenu(it, &sub);
-    menu_add_item(bar, it);
-}
-
-#define L(fn) listener(app, fn, App)
-#define CTRL ekMKEY_CONTROL
-
-static Menu *i_menubar(App *app)
-{
-    Menu *bar = menu_create(), *file = menu_create(), *edit = menu_create();
-    i_item(file, TXT_NEW_NOTE, L(i_mNew), ekKEY_N, CTRL);
-    menu_add_item(file, menuitem_separator());
-    i_item(file, TXT_QUIT, L(i_mQuit), ekKEY_Q, CTRL);
-    i_item(edit, TXT_SAVE, L(i_mSave), ekKEY_S, CTRL);
-    i_item(edit, TXT_FIND, L(i_mFind), ekKEY_F, CTRL);
-    i_item(edit, TXT_DELETE_NOTE, L(i_mDelete), ekKEY_D, CTRL);
-    i_menu_title(bar, TXT_FILE, file);
-    i_menu_title(bar, TXT_EDIT, edit);
-    return bar;
-}
-
-static Button *i_push(const char *text, Listener *l)
-{
-    Button *b = button_push();
-    button_text(b, text);
-    button_OnClick(b, l);
+    AxControl *b = ax_create(AX_BUTTON, app.form, name);
+    ax_set_bounds(b, x, y, 90, 28);
+    ax_set_anchors(b, AX_AKLEFT | AX_AKBOTTOM);
+    ax_on_click(b, fn, NULL);
     return b;
 }
 
-static App *i_create(void)
+static AxControl *item(AxControl *menu, const char *name, const char *keys, AxNotifyEvent fn)
 {
-    App *app = heap_new0(App);
-    Panel *panel = panel_create();
-    Layout *main = layout_create(2, 1), *left = layout_create(1, 4), *srow = layout_create(2, 1),
-           *lbtn = layout_create(2, 1);
-    Label *sl = label_create();
+    AxControl *it = ax_create(AX_MENUITEM, menu, name);
+    if (keys)
+        ax_set_short_cut(it, keys);
+    if (fn)
+        ax_on_click(it, fn, NULL);
+    return it;
+}
+
+static void make_form(void)
+{
+    AxControl *f = app.form = ax_create(AX_FORM, NULL, "NotesForm");
+    ax_set_border_style(f, AX_BSSIZEABLE);
+    ax_set_client_size(f, 694, 508);
+    ax_set_left(f, 70);
+    ax_set_top(f, 46);
+
+    app.search_label = ax_create(AX_LABEL, f, "SearchLabel");
+    ax_set_bounds(app.search_label, 10, 13, 60, 20);
+    app.search = ax_create(AX_EDIT, f, "Search");
+    ax_set_bounds(app.search, 76, 10, 154, 24);
+    ax_set_focus_control(app.search_label, app.search);
+    ax_on_change(app.search, on_search, NULL);
+    app.list = ax_create(AX_LISTBOX, f, "Notes");
+    ax_set_bounds(app.list, 10, 40, 220, 400);
+    ax_set_anchors(app.list, AX_AKLEFT | AX_AKTOP | AX_AKBOTTOM);
+    ax_on_click(app.list, on_select, NULL);
+    app.count = ax_create(AX_LABEL, f, "Count");
+    ax_set_bounds(app.count, 10, 446, 220, 18);
+    ax_set_anchors(app.count, AX_AKLEFT | AX_AKBOTTOM);
+    ax_set_font(app.count, NULL, 8, -1);
+    app.b_new = button("New", 10, 470, on_new);
+    app.b_delete = button("Delete", 106, 470, on_delete);
+
+    app.text = ax_create(AX_MEMO, f, "Text");
+    ax_set_bounds(app.text, 244, 10, 440, 488);
+    ax_set_anchors(app.text, AX_AKLEFT | AX_AKTOP | AX_AKRIGHT | AX_AKBOTTOM);
+    ax_set_scroll_bars(app.text, AX_SSVERTICAL);
+    ax_set_want_tabs(app.text, 0);
+    ax_set_font(app.text, "Fira Code", 0, -1);
+    ax_set_tab_order(app.text, -1);    /* (the first the focus visits: it has it as the form opens) */
+
+    AxControl *menu = ax_create(AX_MAINMENU, f, "MainMenu");
+    app.m_file = item(menu, "FileMenu", NULL, NULL);
+    app.m_new = item(app.m_file, "NewItem", "Ctrl+N", on_new);
+    ax_set_caption(ax_create(AX_MENUITEM, app.m_file, "Line1"), "-");
+    app.m_quit = item(app.m_file, "QuitItem", "Ctrl+Q", on_quit);
+    app.m_edit = item(menu, "EditMenu", NULL, NULL);
+    app.m_save = item(app.m_edit, "SaveItem", "Ctrl+S", on_save);
+    app.m_find = item(app.m_edit, "FindItem", "Ctrl+F", on_find);
+    app.m_delete = item(app.m_edit, "DeleteItem", "Ctrl+D", on_delete);
+    ax_set_menu(f, menu);
+
+    app.timer = ax_create(AX_TIMER, f, "Tick");
+    ax_set_interval(app.timer, TICK_MS);
+    ax_on_timer(app.timer, on_tick, NULL);
+    ax_set_enabled(app.timer, 1);
+
+    relabel(NULL, NULL);
+    ax_on_language_change(f, relabel, NULL);
+}
+
+int main(int argc, char **argv)
+{
     const char *home = getenv("HOME");
-    gui_respack(res_notes_respack);
-    i_ui_language();
-    app->trace = getenv("NAPPGUI_TRACE") != NULL;
-    snprintf(app->dir, sizeof(app->dir), "%s/Documents/Notes", home && home[0] == '/' ? home : "/tmp");
-    {
-        char p[PATH_MAX];
-        snprintf(p, sizeof(p), "%s/Documents", home && home[0] == '/' ? home : "/tmp");
-        mkdir(p, 0755);
-        mkdir(app->dir, 0755);
+    char p[PATH_MAX];
+    app.trace = getenv("AXTRACE") != NULL || getenv("NAPPGUI_TRACE") != NULL;
+    app.argc = argc;
+    app.argv = argv;
+    if (ax_init(argc, argv) != 0) {
+        fprintf(stderr, "NOTES: no AES\n");
+        return 1;
     }
-
-    app->search = edit_create();
-    edit_OnFilter(app->search, L(i_OnSearch));
-    label_text(sl, TXT_SEARCH);
-    layout_label(srow, sl, 0, 0);
-    layout_edit(srow, app->search, 1, 0);
-    layout_hmargin(srow, 0, 6);
-    layout_hexpand(srow, 1);
-    app->list = listbox_create();
-    listbox_size(app->list, s2df(220, 400));
-    listbox_OnSelect(app->list, L(i_OnSelect));
-    app->count = label_create();
-    label_text(app->count, "");
-    layout_button(lbtn, i_push(TXT_NEW, L(i_mNew)), 0, 0);
-    layout_button(lbtn, i_push(TXT_DELETE, L(i_mDelete)), 1, 0);
-    layout_hmargin(lbtn, 0, 6);
-    layout_layout(left, srow, 0, 0);
-    layout_listbox(left, app->list, 0, 1);
-    layout_label(left, app->count, 0, 2);
-    layout_layout(left, lbtn, 0, 3);
-    layout_halign(left, 0, 2, ekJUSTIFY);
-    layout_halign(left, 0, 3, ekLEFT);
-    layout_vmargin(left, 0, 6);
-    layout_vmargin(left, 1, 4);
-    layout_vmargin(left, 2, 6);
-    layout_vexpand(left, 1);
-
-    app->text = edit_multiline();
-    {
-        Font *f = font_create("Fira Code", font_regular_size(), 0);
-        edit_font(app->text, f);
-        font_destroy(&f);
-    }
-    layout_layout(main, left, 0, 0);
-    layout_edit(main, app->text, 1, 0);
-    layout_hsize(main, 1, 440);
-    layout_hmargin(main, 0, 12);
-    layout_valign(main, 1, 0, ekJUSTIFY);
-    layout_hexpand(main, 1);
-    layout_margin(main, 10);
-    panel_layout(panel, main);
-
-    app->window = window_create(ekWINDOW_STDRES);
-    window_panel(app->window, panel);
-    window_title(app->window, gui_text(TXT_NOTES));
-    window_origin(app->window, v2df(70, 46));
-    window_OnClose(app->window, L(i_OnClose));
-    app->menu = i_menubar(app);
-    osapp_menubar(app->menu, app->window);
-    i_reload(app);
-    if (app->nshown) {
-        listbox_select(app->list, 0, TRUE);
-        i_show(app, &app->notes[app->shown[0]]);
+    words();
+    snprintf(app.dir, sizeof(app.dir), "%s/Documents/Notes", home && home[0] == '/' ? home : "/tmp");
+    snprintf(p, sizeof(p), "%s/Documents", home && home[0] == '/' ? home : "/tmp");
+    mkdir(p, 0755);
+    mkdir(app.dir, 0755);
+    make_form();
+    reload();
+    if (app.nshown) {
+        ax_set_item_index(app.list, 0);
+        show(&app.notes[app.shown[0]]);
     } else {
-        i_show(app, NULL);
+        show(NULL);
     }
-    app->lang_mark = gui_text(TXT_NOTES);
-    window_show(app->window);
-    window_focus(app->window, guicontrol(app->text));
-    i_trace(app, "ready, %u notes in %s", (unsigned)app->nnotes, app->dir);
-    app->args_due = TRUE;
-    return app;
+    app.checked = now_s();
+    trace("ready, %u notes in %s", (unsigned)app.nnotes, app.dir);
+    app.args_due = 1;
+    ax_run();
+    flush();
+    trace("ended");
+    free(app.notes);
+    free(app.saved);
+    ax_done();
+    return 0;
 }
-
-static void i_update(App *app, const real64_t prtime, const real64_t ctime)
-{
-    char h[64];
-    unref(prtime);
-    if (app->args_due) {
-        uint32_t argc = osapp_argc();
-        app->args_due = FALSE;
-        for (uint32_t k = 1; k < argc; k++) {
-            char arg[PATH_MAX];
-            osapp_argv(k, arg, sizeof(arg));
-            if (arg[0])
-                i_open(app, arg);
-        }
-    }
-    /* the editor's text looked at: changed, saved once it rests */
-    i_hash(edit_get_text(app->text), h, sizeof(h));
-    if (strcmp(h, app->last_seen) != 0) {
-        snprintf(app->last_seen, sizeof(app->last_seen), "%s", h);
-        app->changed_at = ctime;
-        app->dirty = TRUE;
-    } else if (app->dirty && ctime - app->changed_at >= IDLE) {
-        i_flush(app);
-        app->dirty = FALSE;
-        i_scan(app);                    /* (its title, its place: the list made again) */
-        i_fill_list(app);
-    }
-    if (app->list_due) {
-        app->list_due = FALSE;
-        i_scan(app);
-        i_fill_list(app);
-        i_trace(app, "search \"%s\": %u shown", edit_get_text(app->search), (unsigned)app->nshown);
-    }
-    if (ctime - app->checked > 2) {
-        app->checked = ctime;
-        if (i_dir_mtime(app) != app->dir_mtime && !app->dirty) {
-            i_trace(app, "the notes changed: read again");
-            i_reload(app);
-        }
-    }
-    if (gui_text(TXT_NOTES) != app->lang_mark) {
-        app->lang_mark = gui_text(TXT_NOTES);
-        window_title(app->window, gui_text(TXT_NOTES));
-        i_fill_list(app);
-    }
-}
-
-static void i_destroy(App **app)
-{
-    App *a = *app;
-    i_flush(a);
-    i_trace(a, "ended");
-    free(a->notes);
-    free(a->saved);
-    menu_destroy(&a->menu);
-    window_destroy(&a->window);
-    heap_delete(app, App);
-}
-
-osmain_sync(0.05, i_create, i_destroy, i_update, "", App)

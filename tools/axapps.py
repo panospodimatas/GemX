@@ -22,7 +22,7 @@ import pkg  # noqa: E402
 
 OUT = os.path.join(gemx.OUT, 'axapps')
 OBJ = os.path.join(gemx.OBJ, 'axapps')
-APPS = ['screenshot', 'activity', 'archives', 'preview']                    # the ones on AESXCL so far (the rest still tools/nappgui.py's)
+APPS = ['screenshot', 'activity', 'archives', 'preview', 'calendar', 'contacts', 'reminders', 'notes']                    # the ones on AESXCL so far (the rest still tools/nappgui.py's)
 NATURAL = {'netsurf': 'NetSurf'}            # (a name's own capitals)
 TYPES = {'notepad': '*.txt,*.md,*.c,*.h,*.cc,*.cpp,*.py,*.sh,*.inf,*.ini,*.conf,*.log,*.json,*.xml,*.css,*.js',
          'calendar': '*.ics', 'contacts': '*.vcf,*.vcard', 'netsurf': '*.html,*.htm,*.xhtml',
@@ -118,12 +118,16 @@ def build(name):
             ['-L' + lib, '-Wl,-rpath-link,' + lib] + aesxcl.link_dirs() + libs +
             ['-laesxcl', '-laes', '-lvdi', '-ltos', '-lm'], 'linking ' + nat + '.prg')
     # its words: AESXCL's pack folder, lang/strings.msg and lang/po/LL.po
-    msg = os.path.join(d, 'res', 'res_' + name, 'strings.msg')
-    if os.path.exists(msg):
-        os.makedirs(os.path.join(b, 'lang', 'po'))
-        shutil.copyfile(msg, os.path.join(b, 'lang', 'strings.msg'))
-        for po in sorted(glob.glob(os.path.join(d, 'po', '*.po'))):
-            shutil.copyfile(po, os.path.join(b, 'lang', 'po', os.path.basename(po)))
+    def words(src, dst):
+        msg = os.path.join(src, 'res', 'res_' + os.path.basename(src), 'strings.msg')
+        if os.path.exists(msg):
+            os.makedirs(os.path.join(dst, 'po'))
+            shutil.copyfile(msg, os.path.join(dst, 'strings.msg'))
+            for po in sorted(glob.glob(os.path.join(src, 'po', '*.po'))):
+                shutil.copyfile(po, os.path.join(dst, 'po', os.path.basename(po)))
+    words(d, os.path.join(b, 'lang'))
+    if name in PIM_APPS:                    # (apps/pimui's own words: lang/pimui, which pimui.c reads)
+        words(os.path.join(REPO, 'apps', 'pimui'), os.path.join(b, 'lang', 'pimui'))
     for f in sorted(glob.glob(os.path.join(d, '*.xfm'))):   # its forms
         shutil.copyfile(f, os.path.join(b, os.path.basename(f)))
     if os.path.exists(os.path.join(d, 'icon.txt')):
