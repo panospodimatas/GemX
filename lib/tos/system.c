@@ -16,7 +16,19 @@
 
 const char *ot_version(void)
 {
-    return GEMX_VERSION;
+    static char v[32];
+    if (!v[0]) {
+        char line[32] = "";
+        FILE *f = fopen(GEMX_VERSION_FILE, "r");
+        if (f) {
+            if (!fgets(line, sizeof(line), f))
+                line[0] = 0;
+            fclose(f);
+        }
+        line[strcspn(line, "\r\n \t")] = 0;
+        snprintf(v, sizeof(v), "%s", line[0] ? line : GEMX_VERSION);
+    }
+    return v;
 }
 
 const char *ot_revision(void)

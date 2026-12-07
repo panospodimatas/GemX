@@ -88,7 +88,7 @@ drive, the only one, and an Atari program runs only from inside it:
 
 ```text
 $ ~/Documents/HELLO.TOS
-GEM68: /home/ann/Documents/HELLO.TOS: not on C: -- Atari programs run only from the Atari C: folder, /home/ann/Atari
+GEM68: /home/ann/Documents/HELLO.TOS: not on C: or A: -- Atari programs run only from the Atari C: folder, /home/ann/Atari, or from a disk image in A:; one on a stick is copied to C: first
 ```
 
 The exit code is 126; a program the Desktop started gets GEM's alert instead, since no terminal shows the line.

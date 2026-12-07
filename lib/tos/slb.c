@@ -11,7 +11,7 @@
  * be min_ver or more.  *fn, when asked for, is Slbexec: function n of the
  * library's slb_functions table, called with the arguments after nargs.
  * Returns the version (0 or more), or a negative GEMDOS error: EFILNF no
- * such library, ERANGE too old.
+ * such library, ERANGE_TOS too old.
  */
 #include <ctype.h>
 #include <dlfcn.h>

@@ -494,7 +494,7 @@ long gemsys_keyb_set(const char *n)
     for (unsigned i = 0; i < sizeof(k) / sizeof(k[0]); i++)
         if (!strcmp(k[i].name, n))
             return Ssystem(S_SETCOOKIE, 0x5F414B50L, k[i].code);   /* '_AKP': its low byte */
-    return -64;                                                     /* ERANGE */
+    return -64;                                                     /* ERANGE_TOS */
 }
 
 /* the chords and the halves: the server's keyboard's (N6c) */

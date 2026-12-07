@@ -434,7 +434,7 @@ MagiC's shared libraries are ELF shared libraries on GemX, opened with `dlopen` 
   `libmeta.so`);
 1. `libSTEM.so` by the loader's own search (`/System/lib`, `/System/GEM/lib`).
 
-The library may export `slb_version` (a `long`), which must be `min_ver` or more (else `ERANGE`, -64), and must
+The library may export `slb_version` (a `long`), which must be `min_ver` or more (else `ERANGE_TOS`, -64), and must
 export `slb_functions`, a table of functions that each take up to eight `long`s, with `slb_nfunctions`, their
 number. `Slbexec(sl, n, nargs, ...)` -- also the `fn` that `Slbopen` gives back -- calls function `n` of the table
 with the arguments after `nargs`, each passed as a `long`. The answer of `Slbopen` is the version, or `EFILNF`
@@ -473,7 +473,7 @@ long use_mylib(const char *folder)
     SLB_EXEC exec;
     long v = Slbopen("MYLIB.SLB", folder, 1, &lib, &exec);
     if (v < 0)
-        return v;                               /* EFILNF, or ERANGE: too old */
+        return v;                               /* EFILNF, or ERANGE_TOS: too old */
     long sum = exec(lib, 0, 2, 40L, 2L);        /* function 0, two arguments */
     printf("version %ld: 40 + 2 = %ld\n", v, sum);
     Slbclose(lib);
@@ -578,12 +578,12 @@ For threads, use POSIX threads (`<pthread.h>`): the header's `Pthread` call is n
 | -46 | `EDRIVE` | no such drive (anything but A:) |
 | -48 | `ENSAME` | a rename across volumes |
 | -49 | `ENMFIL` | no more files (`Fsnext`) |
-| -64 | `ERANGE` | a value out of range |
+| -64 | `ERANGE_TOS` | a value out of range (FreeMiNT's `EBADARG`) |
 | -66 | `EPLFMT` | not a program |
 | -67 | `EGSBF` | a block cannot grow |
 
 Other Linux errors come back as FreeMiNT's numbers (sockets from -300, for example). The Reference's *Errors,
 messages and cookies* has the whole table.
 
-`<gemerror.h>` defines its own `ERANGE`, which clashes with `<errno.h>`'s. In a file that needs both, include only
-one, or compare against the number.
+`<gemerror.h>` names -64 `ERANGE_TOS` (and `EBADARG`, FreeMiNT's name), not `ERANGE`: that one is always
+`<errno.h>`'s, C's, whichever header a file includes first.

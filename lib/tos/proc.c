@@ -299,7 +299,7 @@ long tos_procs(const long *a)
 	case 0x11c:			/* Pwait3(flag, rusage) */
 		return tos_pwaitpid(-1, (short)a[1], a[2]);
 	case 0x13a:			/* Pwaitpid(pid, flag, rusage) */
-		return tos_pwaitpid((short)a[1], (short)a[2], a[3]);
+		return tos_pwaitpid((int)a[1], (short)a[2], a[3]);	/* (pids whole: GEM68 sign-extends its words) */
 	case 0x10b:			/* Pgetpid */
 		return getpid();
 	case 0x10c:			/* Pgetppid */
@@ -307,7 +307,7 @@ long tos_procs(const long *a)
 	case 0x10d:			/* Pgetpgrp */
 		return getpgrp();
 	case 0x10e:			/* Psetpgrp(pid, grp) */
-		return setpgid((short)a[1], (short)a[2]) ? tos_err(errno) : (short)a[2];
+		return setpgid((int)a[1], (int)a[2]) ? tos_err(errno) : (int)a[2];
 	case 0x10f:			/* Pgetuid */
 		return getuid();
 	case 0x114:			/* Pgetgid */
@@ -321,7 +321,7 @@ long tos_procs(const long *a)
 
 		if (sig < 0)
 			return ERANGE_TOS;
-		return kill((short)a[1], sig) ? tos_err(errno) : 0;
+		return kill((int)a[1], sig) ? tos_err(errno) : 0;
 	}
 	case 0x151: {			/* Shutdown(mode): 0 halt, 1 and 2 restart, 3 power off (INIT's) */
 		short mode = (short)a[1];

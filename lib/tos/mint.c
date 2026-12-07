@@ -745,18 +745,18 @@ long tos_mint(const long *a)
 		return r == -1 && errno ? tos_err(errno) : -r;
 	case 0x127:			/* Prenice(pid, delta) */
 		errno = 0;
-		r = getpriority(PRIO_PROCESS, (id_t)(short)a[1]);
+		r = getpriority(PRIO_PROCESS, (id_t)(int)a[1]);
 		if (r == -1 && errno)
 			return tos_err(errno);
-		if (setpriority(PRIO_PROCESS, (id_t)(short)a[1], (int)(r + (short)a[2])))
+		if (setpriority(PRIO_PROCESS, (id_t)(int)a[1], (int)(r + (short)a[2])))
 			return tos_err(errno);
 		return -(r + (short)a[2]);
 	case 0x158:			/* Pgetpriority(which, who): nice + 20 */
 		errno = 0;
-		r = getpriority((int)(short)a[1], (id_t)(short)a[2]);
+		r = getpriority((int)(short)a[1], (id_t)(int)a[2]);
 		return r == -1 && errno ? tos_err(errno) : r + 20;
 	case 0x159:			/* Psetpriority(which, who, prio) */
-		return sys(setpriority((int)(short)a[1], (id_t)(short)a[2], (int)(short)a[3]));
+		return sys(setpriority((int)(short)a[1], (id_t)(int)a[2], (int)(short)a[3]));
 	case 0x113:			/* Pvfork: as Pfork (memory copied on write) */
 	case 0x11b:			/* Pfork */
 		return sys(fork());
@@ -818,12 +818,12 @@ long tos_mint(const long *a)
 		if (q < 0 || q > 11 || req[q] < 0)
 			return EINVFN;
 		errno = 0;
-		r = ptrace(req[q], (pid_t)(short)a[2], U(a[3]),
+		r = ptrace(req[q], (pid_t)a[2], U(a[3]),
 			   q == 7 || q == 9 || q == 11 ? U(tos_signal((int)a[4]) > 0 ? tos_signal((int)a[4]) : 0) : U(a[4]));
 		return r == -1 && errno ? tos_err(errno) : r;
 	}
 	case 0x141:			/* Mvalidate(pid, addr, n, flags): this process's own */
-		if ((short)a[1] != 0 && (short)a[1] != getpid())
+		if ((int)a[1] != 0 && (int)a[1] != getpid())
 			return EACCDN;
 		return maccess((unsigned long)a[2], (unsigned long)a[3], (a[4] & 2) != 0);
 	case 0x17d:			/* Maccess(addr, n, mode) */

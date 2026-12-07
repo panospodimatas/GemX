@@ -59,7 +59,10 @@
 
 /* our own inventions */
 
-#define ERANGE  -64L    /* range error                                  */
+/* -64, a value out of range: ERANGE_TOS (libtos's tos.h's name), FreeMiNT's EBADARG.
+ * Not ERANGE, which stays <errno.h>'s (C's 34) in a file that has both. */
+#define ERANGE_TOS (-64L) /* range error                                */
+#define EBADARG ERANGE_TOS
 #define EINTRN  -65L    /* internal error                               */
 #define EPLFMT  -66L    /* invalid program load format                  */
 #define EGSBF   -67L    /* setblock failure due to growth restrictions  */

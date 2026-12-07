@@ -44,7 +44,7 @@ they are GEMDOS-level.
 | -48 | `ENSAME` | not the same drive (rename) | Linux `EXDEV` |
 | -49 | `ENMFIL` | no more files | `Fsnext` at the end of a search |
 | -58 | `ELOCKED` | a record is locked | FreeMiNT's number (`Flock`) |
-| -64 | `ERANGE` | range error | `ERANGE_TOS` in `lib/tos/tos.h` (the name clashes with C's `ERANGE`) |
+| -64 | `ERANGE_TOS` | range error | FreeMiNT's `EBADARG`; not `ERANGE`, which is C's (`<errno.h>`) |
 | -65 | `EINTRN` | internal error | also: no answer from a system service |
 | -66 | `EPLFMT` | invalid program format | Linux `ENOEXEC` |
 | -67 | `EGSBF` | memory block cannot grow | `Mshrink`/`Setblock` |
@@ -321,7 +321,7 @@ codes; 64 and up are GemX's own, for layouts TOS has no number for.
 | 12 | `DK` | 27 | `HR` | | |
 | 13 | `SA` (Arabic) | | | | |
 
-An unknown layout name is refused with -64 (`ERANGE`).
+An unknown layout name is refused with -64 (`ERANGE_TOS`).
 
 ### Atari programs (GEM68)
 

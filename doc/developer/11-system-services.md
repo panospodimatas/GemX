@@ -319,12 +319,11 @@ int main(int argc, char **argv)
 }
 ```
 
-`pim.h` is in the source tree (`lib/pim/pim.h`); the Developer component does not install it in
-`/System/GEM/include` and gives no `libpim.so` link name. To build this on GemX, put a copy of `pim.h` beside
-your source and link with the library's file name:
+The Developer component installs `pim.h` in `/System/GEM/include` and the link name
+`/System/GEM/lib/libpim.so`, both on the compiler's default paths:
 
 ```sh
-cc -I. -o agenda agenda.c -l:libpim.so.0
+cc -o agenda agenda.c -lpim
 ./agenda add "Call the printer's shop"
 ./agenda
 ```

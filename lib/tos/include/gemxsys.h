@@ -13,11 +13,12 @@
 
 #include <stddef.h>
 
-#define GEMX_VERSION    "0.3"       /* GemX's: its phase (X3) */
+#define GEMX_VERSION    "0.3"       /* the version libtos was built as: ot_version's when SystemVersion is not there */
 #define GEMX_REVISION   "X3"
+#define GEMX_VERSION_FILE "/System/GEM/share/SystemVersion"  /* the installed system's (tools/mkdisk.py, update) */
 
-/* the version libtos was built as (GEMX_VERSION, GEMX_REVISION), as a bundle's NAME.INF's min_os is compared
- * with it, and revision.  (Not yet the installed system's, /System/GEM/share/SystemVersion: 2026-12-07.) */
+/* the installed system's version, GEMX_VERSION_FILE's first line ("0.8.0"), as a bundle's NAME.INF's min_os is
+ * compared with it -- GEMX_VERSION when the file is not there; and the revision libtos was built as */
 const char *ot_version(void);
 const char *ot_revision(void);
 
