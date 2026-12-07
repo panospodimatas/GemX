@@ -236,7 +236,9 @@ def run(gates, build_disks, lanes=1):
 # gates boot copies or snapshots, never the disk itself).  A gate with fixed host ports of its own runs alone.
 SHARED = ['base0', 'boot0', 'disk0', 'dev0', 'mac0-qemu-tty0', os.path.join('kernel', 'pc'), 'tests68k',
           os.path.join('gemx', 'gemtests')]
-ALONE = {'prt0'}                            # ippsim.py's printer on 8631, 8632, 9100, 9101, 15353
+ALONE = {'prt0',                            # ippsim.py's printer on 8631, 8632, 9100, 9101, 15353
+         'gem0d', 'app5'}                   # timed: a growbox's frames, keys' autorepeat (failed beside another gate,
+                                            # passed alone, 2026-12-07)
 
 
 # what a gate writes beside a disk as it runs -- its copy of the disk, the firmware's variables, the host keys it saw,

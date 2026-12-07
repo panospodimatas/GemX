@@ -324,7 +324,31 @@ def main(argv):
     steps = {'libtos': libtos, 'emucon': emucon, 'gem': gem, 'desktop': desktop, 'apps': apps}
     if not argv or argv[0] not in steps:
         die('usage: gemx.py ' + '|'.join(steps))
-    steps[argv[0]]()
+    # X23: two lanes' gates may each find a source newer than its object and build at once -- the objects
+    # are one folder's (OBJ), so one renamed a .o the other was linking (2026-12-07).  One build at a time:
+    # a lock held while it runs; the next then finds the objects new and only links.
+    os.makedirs(OBJ, exist_ok=True)
+    with open(os.path.join(OBJ, '.build-lock'), 'a+b') as lock:
+        hold(lock)
+        steps[argv[0]]()
+
+
+def hold(f):
+    """wait for f's one byte lock, Windows' or POSIX's"""
+    import time
+    try:
+        import msvcrt
+    except ImportError:
+        import fcntl
+        fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+        return
+    f.seek(0)
+    while True:
+        try:
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+            return
+        except OSError:
+            time.sleep(0.5)
 
 
 if __name__ == '__main__':
