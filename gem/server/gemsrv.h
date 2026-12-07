@@ -50,6 +50,7 @@ extern int gem_quit;                        /* shel_write(SHW_SHUTDOWN) asked (D
 extern int16_t gem_focus_was[];             /* each slot's: the focus before its appl_init (D123) */
 int menu_press(int16_t x, int16_t y);       /* a press: 1 the menu's */
 int menu_accel(int slot, int16_t key, int16_t ks);   /* a key that is an item's: it chosen, 1 (D130) */
+void menu_released(void);                   /* the buttons up: a choice made with a press told */
 int menu_escape(int16_t key);       /* Escape while a menu is down: it closed, 1 (the key no program's) */
 int menu_owner(void);                       /* the menu bar's owner, -1 none */
 int menu_raise(int p);                      /* p's bar shown (APC_TOP): 1, 0 none */

@@ -450,28 +450,14 @@ static void button(int16_t b)
     if (getenv("GEMTRACE_INPUT"))           /* each change of the buttons, where, and who has the mouse */
         printf("GEM: buttons %d (were %d) at %d %d, focus %d, mouse owner %d\n", b, was, gs->mx, gs->my, gs->focus,
                wind_mouse_owner()), fflush(stdout);
-    /* a press the menu or the screen manager took: its release theirs too, not a click for the program under it
-     * (Calamus waits for the button to go up: its menu's Quit came to it as a press on its desktop, 2026-12-07) */
-    static int16_t taken;
-    if (!(b & 1) && wind_release()) {
-        taken &= b;
+    if (!b && was)
+        menu_released();                        /* a menu's choice made with a press: told now, the button up */
+    if (!(b & 1) && wind_release())
         return;                                 /* a drag of the screen manager's ended */
-    }
-    if ((b & ~was) && wind_mouse_owner() < 0 && menu_press(gs->mx, gs->my)) {
-        taken |= (int16_t)(b & ~was);
+    if ((b & ~was) && wind_mouse_owner() < 0 && menu_press(gs->mx, gs->my))
         return;                                 /* a press on the menu bar or an open menu */
-    }
-    if ((b & ~was) && wind_press(gs->mx, gs->my)) {
-        taken |= (int16_t)(b & ~was);
+    if ((b & ~was) && wind_press(gs->mx, gs->my))
         return;                                 /* a press on a frame: the screen manager's */
-    }
-    int16_t up = (int16_t)(was & ~b);
-    if (up & taken) {                           /* (with another button's change: that one the program's still) */
-        int only = !(up & ~taken) && !(b & ~was);
-        taken &= (int16_t)~up;
-        if (only)
-            return;
-    }
     int mo = wind_mouse_owner();
     int i = mo >= 0 ? mo : gs->focus;
     static int desk_press = -1;                 /* a press on the desktop: its owner's until let go */

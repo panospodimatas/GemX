@@ -1683,13 +1683,39 @@ void menu_motion(int16_t x, int16_t y)
     }
 }
 
+/* A choice made with a press: its message held until the button is let go, as TOS's screen manager gave it -- the
+ * release the menu's, not a button change for the program that is told (Calamus waits for the button to go up after
+ * its menu's Quit: that release came to it as a press on its desktop, 2026-12-07) */
+static int16_t held_msg[8];
+static int held_to = -1;
+
+static void tell(int to, const int16_t m[8])
+{
+    if (gs->mbutton) {
+        memcpy(held_msg, m, sizeof(held_msg));
+        held_to = to;
+        return;
+    }
+    gem_message(to, m);
+}
+
+/* the buttons up: a choice held, told */
+void menu_released(void)
+{
+    if (held_to >= 0) {
+        int to = held_to;
+        held_to = -1;
+        gem_message(to, held_msg);
+    }
+}
+
 static void selected(short title, short box, short item)
 {
     if (desk_box >= 0 && box == desk_box && item >= nobj + X_ACC && item < nobj + X_END) {    /* an accessory's */
         int a = item - (nobj + X_ACC);
         if (accs[a].id >= 0) {
             int16_t m[8] = { AC_OPEN, 0, 0, accs[a].id, accs[a].id, 0, 0, 0 };
-            gem_message(accs[a].ap_id, m);
+            tell(accs[a].ap_id, m);
         }
         state_of(title, OS_SELECTED, 0);
         return;
@@ -1703,7 +1729,7 @@ static void selected(short title, short box, short item)
             in_tree = (short)(item - first);
         }
     int16_t m[8] = { MN_SELECTED, 0, 0, title, in_tree, 0, 0, box };
-    gem_message(owner, m);
+    tell(owner, m);
 }
 
 /* A key pressed: the item it is the key of, in the bar of slot's program, chosen (MN_SELECTED) -- 1, the key the menu's;
