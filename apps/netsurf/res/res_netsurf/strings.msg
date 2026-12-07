@@ -1,5 +1,5 @@
-/* NETSURF.PRG's words, English (the default pack); nrc makes them C.  Each other language is a .po,
- * po/LL.po (msgid the key below), made into its pack by the build (tools/msgpo.py, D19).  The ones
+/* NETSURF.PRG's words, English (the default pack).  Each other language is a .po,
+ * po/LL.po (msgid the key below); AESXCL reads both as they are (tools/axapps.py, D19).  The ones
  * with % are formats.  (The pages' and the engine's words are NetSurf's own Messages, /System/share/netsurf.) */
 
 TXT_NETSURF         NetSurf

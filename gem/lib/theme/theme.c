@@ -124,15 +124,13 @@ static void resolve(struct theme *t)
 }
 
 /* ------------------------------------------------------------------ */
-/* The defaults: FLATLAF LIGHT, the system's default theme, as
- * assets/themes/flatlaf-light.theme writes it out -- FormDev's FlatLaf
+/* The defaults of every key: FLATLAF LIGHT's values -- FormDev's FlatLaf
  * (Apache 2.0), its Light theme's colours as FlatLaf itself resolves them
  * (FlatLightLaf.properties through FlatLaf's colour functions): panels
  * #f2f2f2, components and menus #ffffff, borders #c2c2c2, the accent
  * #2675bf, buttons with a 6-pixel arc (a 3-pixel radius) and a default
- * button framed two pixels deep.  Adwaita (assets/themes/adwaita.theme)
- * and the look the system had before it had a theme
- * (assets/themes/classic.theme) are themes beside it. */
+ * button framed two pixels deep.  They are what a theme file leaves out;
+ * the theme used when nobody chose one is tos4 (theme_choose). */
 
 static void rgba(struct theme *t, int c, unsigned rgb, unsigned a)
 {

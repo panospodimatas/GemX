@@ -2,7 +2,8 @@ WinDom on GemX (C9b6c)
 ======================
 
 WinDom 2.0.1 (Dominique Béréziat, Arnaud Bercegeay, Olivier Opichal;
-LGPL: COPYRIGHT), built as WINDOM.SLB over GEMLIB.SLB.
+LGPL: COPYRIGHT), built as libwindom.so.0 over libgem, libaes and libvdi
+(tools/gemlibs.py; /System/GEM/lib, <windom.h>).
 
 Where it comes from: windom-2.0.1-1.zip (SourceForge), the bare-metal edition's pinned
 archive.  Kept: the sources src/files.mak's KERNEL lists, src's headers
@@ -14,9 +15,9 @@ The bare-metal edition's (its lib/windom, D86): gemxlib.h, forced into each file
 (stricmp, strnicmp); ldg.h, LDG's libraries answered "none" (WinDom's own
 loading of them is switched off).
 
-The bare-metal edition's patches (its tools/build.py windom()), applied once each by running
-that function over the unpacked archive; the ones guarded by __GEMX__
-are built in (-D__GEMX__, the patches under the system's name):
+The bare-metal edition's patches (its tools/build.py windom()), already applied to the
+sources here; the ones guarded by __GEMX__ are built in (tools/gemlibs.py
+builds with -D__GEMX__):
 
 - globals.h: the extended resource header guarded (gemlib has it);
 - vqt_xname.c: its static vqt_xname renamed beside <vdi.h>'s;
@@ -32,4 +33,4 @@ are built in (-D__GEMX__, the patches under the system's name):
   theme (ot_objc_styled).
 
 What the system gives it: Ssystem (its Getcookie asks it first, so Supexec,
-refused here, is never called), Keytbl (the kernel's).
+refused here, is never called), Keytbl (libtos's).

@@ -1,5 +1,5 @@
 /* GemX -- the Turbo C profile's header, included ahead of every source
- * by otcc -mcompat=turboc (C9b6e; the bare-metal edition's, its D30).
+ * by -include compat/turboc.h (tools/gemlibs.py; C9b6e, the bare-metal edition's, its D30).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * What Turbo C 2.01 gave a program before its first line: its keywords

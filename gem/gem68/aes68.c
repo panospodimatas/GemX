@@ -18,8 +18,7 @@
  *     PARMBLK's address on the stack, as TOS's AES calls it.
  * The VDI's memory forms of the program's are turned into native words for
  * the call and back; one the screen was copied into is kept natively, as
- * GEM86 keeps it.  Line-A is not here (its init answers with a block of
- * zeros; its drawing draws nothing).
+ * GEM86 keeps it.  Line-A is not here but in linea68.c.
  */
 #include <aes.h>
 #include <dirent.h>

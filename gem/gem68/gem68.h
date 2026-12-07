@@ -73,7 +73,8 @@ uint64_t g68_now_us(void);
 void g68_tick(void);                        /* the 200 Hz counter brought up to date */
 uint32_t g68_call(uint32_t addr, uint32_t arg);     /* a routine of the program's, now (a callback) */
 
-/* gem68.c (D130): the menu bar's first title for the program, "NAME.EXT (68K)" */
+/* gem68.c (D130): the menu bar's first title for the program, "NAME (68K)": its name in capitals, without
+ * its type (D135) */
 void gem68_menu_title(const char *prog);
 
 /* gemdos.c, bios.c: TRAP #1, #13, #14 -> D0 */

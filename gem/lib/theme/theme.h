@@ -19,12 +19,12 @@
  * THE CHOICE is GNOME's three: which theme, LIGHT OR DARK, and which
  * ACCENT colour, as keys --
  *
- *   theme  = flatlaf-light
+ *   theme  = platinum
  *   scheme = dark
  *   accent = teal
  *
- * A scheme is a theme of its own: flatlaf-light.theme says
- * `variant.dark = flatlaf-dark`.  The accent is one colour, and the
+ * A scheme is a theme of its own: a theme file names its dark twin as
+ * `variant.dark = NAME`.  The accent is one colour, and the
  * colours that FOLLOW it say so in the theme instead of naming a value:
  *
  *   color.selected  = accent
@@ -32,9 +32,9 @@
  *   color.dock-mark = alpha(accent, 0.5)
  *
  * The format is `key = value`, one per line, `#` comments.  EVERY KEY HAS
- * A DEFAULT, compiled in, and the defaults are FLATLAF LIGHT -- the
- * system's default look (D73) -- so a missing file, key or value falls
- * back to it.  Fonts are FAMILY, optional STYLE words, and POINTS at 96
+ * A DEFAULT, compiled in: FlatLaf Light's values, so a missing file,
+ * key or value falls back to them.  The theme used when nobody chose one
+ * is tos4 (gem/themes/tos4.theme; theme_choose).  Fonts are FAMILY, optional STYLE words, and POINTS at 96
  * dpi, looked up as the VDI looks up every face.  A legacy GEM program's
  * own colours are not the theme's business: what it gives the AES is
  * GEM's PAPER and INK, the selection and the buttons.
@@ -187,9 +187,8 @@ const struct theme *theme_reload(void);
  * directory, the person's choice file (or NULL for none), and a theme
  * name (or /path), scheme and accent, each NULL or "" for "what the
  * choice files say".  theme_get is theme_choose(THEME_DIR,
- * ~/.config/gemx/THEME.INF, %OT_THEME%, %OT_SCHEME%, %OT_ACCENT%, ...); the
- * gates' tools/themedump is the same call on the tree's assets/themes
- * with no person.  Returns the keys the theme file set, or -1 when it
+ * ~/.config/gemx/THEME.INF, %OT_THEME%, %OT_SCHEME%, %OT_ACCENT%, ...).
+ * Returns the keys the theme file set, or -1 when it
  * could not be opened (and *t is the defaults, with the accent still
  * applied).
  */

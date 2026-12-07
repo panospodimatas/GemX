@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #
-# nsgen.py - NetSurf's generated sources, for tools/libs.py (N8c)
+# nsgen.py - NetSurf's generated sources, for tools/netsurf.py (N8c)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -8,7 +8,7 @@
 # some of their sources at build time with Perl scripts, a C program and
 # gperf; GemX's build on Windows has none of them, so these are their
 # Python ports, each writing what the original writes.  NS is the
-# netsurf-all tree (tools/libs.py sets it to the unpacked archive's):
+# netsurf-all tree (tools/netsurf.py sets it to the unpacked archive's):
 #
 #   aliases(out)     libparserutils' src/charset/aliases.inc (build/make-aliases.pl)
 #   entities(out)    libhubbub's src/tokeniser/entities.inc (build/make-entities.pl)
@@ -28,7 +28,7 @@ import os
 import re
 import time
 
-NS = None                       # the netsurf-all tree: tools/libs.py's source_dir('netsurf')
+NS = None                       # the netsurf-all tree: set by tools/netsurf.py
 
 
 def _write(path, text):

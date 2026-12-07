@@ -11,7 +11,8 @@
 #   l light grey   d dark grey   r g b c y m  the light red, green, blue, cyan, yellow, magenta
 #   .  see-through
 #
-# Each is made a Windows .ICO, the Desktop's format (gem/desktop/icofile.h): one 32x32 image, 4 bits a pixel
+# Each is made a Windows .ICO, the Desktop's format (gem/desktop/icofile.h): a 32x32 image (and a 16x16 one
+# when a map NAME16.txt is beside it), 4 bits a pixel
 # with the sixteen pens as its palette and an AND mask for the see-through pixels.  SRC's maps (or the NAMEs
 # given) into OUT; tools\userland.py calls make() for the Desktop's TOS4 set and the bundles' icons.
 import os, struct, sys

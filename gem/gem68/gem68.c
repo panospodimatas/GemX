@@ -1,20 +1,20 @@
 /* GemX -- GEM68.PRG: an Atari ST program, run (G11, design.md D40, D77).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * GEM68 PROGRAM [ARGUMENTS] -- what EXEC starts in an Atari program's place
- * (a TOS executable, 601Ah, below C:\LEGACY\GEM68\, D40, D123; the bare-metal edition's
- * Pexec starts C:\SYSTEM\GEM68.PRG for one anywhere, C9c).  Only the
+ * GEM68 PROGRAM [ARGUMENTS] -- what the kernel starts in an Atari program's place
+ * (a TOS executable, 601Ah: INIT's binfmt_misc rule names /System/GEM/libexec/GEM68.PRG), the
+ * program inside C:, the person's ~/Atari, or on A:, /Media/A (gemdos.c).  Only the
  * processor is emulated (D77): Musashi's 68000 runs the program in an ST's
  * address space of this process's -- the vectors and TOS's system
- * variables at the bottom, the program and its memory from 10000h, a 4 MiB
- * ST's screen at its top, TOS's ROM header at E00000h, the hardware's page
+ * variables at the bottom, the program and its memory from 10000h, the
+ * screen's room at D60000h, TOS's ROM header at E00000h, the hardware's page
  * at FF8000h answering FFh -- and every call it makes is the system's:
  * TRAP #1 GEMDOS (gemdos.c), #13 BIOS and #14 XBIOS (bios.c), #2 the AES
  * and the VDI (aes68.c), taken by Musashi's trap callback before any
  * exception frame.  A program that hooks a trap's vector gets its own
  * handler; one that chains to the old vector reaches a stub of GEM68's
  * (ILLEGAL, answered by the illegal-instruction callback), as does every
- * other exception: Line-A's is Line-A (aes68.c), the rest end the program,
+ * other exception: Line-A's is Line-A (linea68.c), the rest end the program,
  * its bombs said on the console.  Text is the Atari's character set
  * (ATARICP's, ST by default) at the boundary.
  */
@@ -565,7 +565,7 @@ static void setup_os(void)
     wl(0, SSP_TOP);                         /* the reset vector's: the supervisor stack, the ROM */
     wl(4, ROM_BASE);
     ww(CALL_RETURN, 0x4AFC);
-    /* the OS header: TOS 2.06's version, the date, the run pointer */
+    /* the OS header: TOS 4.04's version, the date, the run pointer */
     uint32_t h = ROM_BASE;
     ww(h, 0x602E);                          /* BRA: os_entry */
     ww(h + 2, 0x0404);                      /* os_version: TOS 4.04, the Falcon's */

@@ -1,4 +1,4 @@
-# abiword.py - Pages: AbiWord 3.0.8 and wv 1.2.9 without configure (X11b2; the NetBSD edition's N17b2)
+# abiword.py - AbiWord 3.0.8 and wv 1.2.9 without configure (X11b2; the NetBSD edition's N17b2)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
