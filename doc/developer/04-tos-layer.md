@@ -156,7 +156,7 @@ The listing shows `Notes.txt` as it was created, though the pattern was `*.TXT`.
 | `Pexec(100, name, tail, env)` | starts it beside this one (FreeMiNT's): the answer is its process id |
 | `Pexec(200, name, tail, env)` | replaces this program (`execve`) |
 | `Pfork()`, `Pvfork()` | `fork`: 0 in the child, the child's id in the parent (both copy the memory on write) |
-| `Pwait()`, `Pwait3()`, `Pwaitpid(pid, flag, rusage)` | `waitpid`: the id in the upper 16 bits, the code in the lower |
+| `Pwait()`, `Pwait3()`, `Pwaitpid(pid, flag, rusage)` | `waitpid`: the id in the upper 16 bits, the code in the lower (INIT keeps every pid below 32768, so it fits) |
 | `Pkill(pid, sig)`, `Psignal`, `Psigaction` ... | signals, with FreeMiNT's (BSD's) numbers |
 | `Pterm(code)`, `Pterm0()` | `exit` |
 | `Shutdown(mode)` | asks INIT to power off (0, 3) or restart (1, 2); only root and admins may |
