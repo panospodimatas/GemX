@@ -512,6 +512,11 @@ def modules(machine):
     """MACHINE's modules built (make modules, incremental) and installed for the slot, before the
     image: the configuration's command line is the default one until build() sets the slot's.  With
     every driver on an architecture with PLATFORMS (arm64), every board's device tree too (D8)."""
+    if once_here():
+        src, obj, out, nm = once(machine, True)
+        if nm:
+            modules_install(src, obj, out)
+        return
     src, obj, out, nm = configure(machine, DEFAULT_CMDLINE)
     if not nm:
         return
@@ -528,9 +533,166 @@ def modules(machine):
     modules_install(src, obj, out)
 
 
+# X23: the PC's kernel built once.  A slot's kernel differs from the next only in its built-in command line
+# (its dm-verity table) and IPE's boot policy (its root hash); a new CONFIG_CMDLINE re-linked the whole
+# ThinLTO kernel, 17 to 95 minutes, seven times and more a regression.  Now the kernel is built with
+# placeholders of a fixed size for the two, and a slot's kernel is that build with its own text written over
+# them -- vmlinux's copies (setup.c's builtin_cmdline, IPE's boot_policy.c) and the EFI stub's (x86-stub.c's
+# parse_options, file.c's UTF-16 one) -- its bzImage made again from the patched vmlinux by Kbuild's own saved
+# commands (.cmd files: objcopy, gzip, mkpiggy, the stub's link, setup, a few seconds).  The kernel a slot
+# boots holds exactly its command line and its policy, as before; the checks are the same.  A build whose
+# inputs did not change is not run at all (make alone took 10 minutes to find nothing to do), and its banner
+# time stays the first build's (KBUILD_BUILD_TIMESTAMP: a new time re-linked everything too).
+CMDLINE_ROOM = 1536                         # the longest command line a slot may have (COMMAND_LINE_SIZE 2048)
+POLICY_ROOM = 2048                          # IPE's boot policy, padded with empty lines (the parser skips them)
+CMDLINE_MARK = 'gemx.cmdline-placeholder='
+POLICY_MARK = 'policy_name=gemx-policy-placeholder'
+# once()'s inputs are the fragments, the patched tree, the placeholders and the toolchain; a change here to how the
+# kernel is configured or built (configure, every_driver, objtool, make()'s arguments) counts up ONCE_RECIPE
+ONCE_RECIPE = 1
+# a kernel without a policy of its own (boot0, disk0): IPE allows everything, as with none
+OPEN_POLICY = 'policy_name=GemX-open policy_version=0.8.0\nDEFAULT action=ALLOW\n'
+
+
+def once_here():
+    """the kernel built once: the PC's (x86-64) only; the other architectures build each command line"""
+    return arch.ARCH == 'x86_64'
+
+
+def placeholder_cmdline():
+    return CMDLINE_MARK + 'Q' * (CMDLINE_ROOM - len(CMDLINE_MARK))
+
+
+def placeholder_policy():
+    p = POLICY_MARK + ' policy_version=0.0.0\nDEFAULT action=ALLOW\n'
+    return p + '\n' * (POLICY_ROOM - len(p))
+
+
+def once(machine, with_modules):
+    """MACHINE's kernel with the placeholders, built only when its inputs changed; returns configure()'s
+    (src, obj, out, number of modules)."""
+    import json
+    src = unpack()
+    obj = os.path.join(arch.OBJ, 'kernel', machine)
+    out = os.path.join(arch.OUT, 'kernel', machine)
+    if not os.path.isdir(obj):
+        case_sensitive(obj)
+    pol = os.path.join(obj, 'gemx-ipe.pol')     # beside the objects, named relatively (a D: would read as a rule)
+    ptext = placeholder_policy()
+    if not os.path.exists(pol) or open(pol, encoding='utf-8', newline='').read() != ptext:
+        open(pol, 'w', encoding='utf-8', newline='\n').write(ptext)     # its time is make's input: kept when the same
+    cmdline = placeholder_cmdline()
+    extra = ['CONFIG_IPE_BOOT_POLICY="gemx-ipe.pol"']
+    h = hashlib.sha256()
+    for f in fragments(machine, out, cmdline, extra):
+        h.update(open(f, 'rb').read())
+    h.update(repr((ONCE_RECIPE, os.path.basename(src), patch_hash(), ptext, hostw.LLVMW, hostw.CC, machine)).encode())
+    key = h.hexdigest()
+    image = os.path.join(obj, *arch.A['image'].split('/'))
+    stampf = os.path.join(obj, '.gemx-once')
+    try:
+        old = json.load(open(stampf))
+    except (OSError, ValueError):
+        old = {}
+    same = old.get('key') == key
+    if same and (old.get('modules') or not with_modules) and os.path.exists(image) and os.path.exists(os.path.join(obj, 'vmlinux')):
+        print('kernel: inputs as at %s: not built again' % old['time'])
+        os.makedirs(out, exist_ok=True)
+        shutil.copyfile(os.path.join(obj, '.config'), os.path.join(out, 'config'))
+        return src, obj, out, old['nm']
+    if os.path.exists(stampf):
+        os.remove(stampf)
+    ts = old['time'] if same else time.strftime('%a %b %d %H:%M:%S UTC %Y', time.gmtime())
+    os.environ['KBUILD_BUILD_TIMESTAMP'] = ts
+    try:
+        src, obj, out, nm = configure(machine, cmdline, extra)
+        objtool(src, obj)
+        targets = [arch.A['image_name'], 'vmlinux'] + (['modules'] if nm and with_modules else [])
+        start = time.time()
+        if make(src, ['-s', 'O=' + obj.replace('\\', '/'), '-j' + str(os.cpu_count() or 4)] + targets):
+            die('the build failed')
+        print('kernel: built once in %d s (the placeholders\' kernel%s)' % (time.time() - start, ', modules' if 'modules' in targets else ''))
+    finally:
+        del os.environ['KBUILD_BUILD_TIMESTAMP']
+    json.dump({'key': key, 'time': ts, 'modules': bool(with_modules or not nm), 'nm': nm}, open(stampf, 'w'))
+    return src, obj, out, nm
+
+
+def put(data, old, new, n, what):
+    """old's n places in data written over with new, NULs after it"""
+    if len(new) > len(old):
+        die('%s: %d bytes, room for %d' % (what, len(new), len(old)))
+    new = new + bytes(len(old) - len(new))
+    found = []
+    i = data.find(old)
+    while i >= 0:
+        found.append(i)
+        i = data.find(old, i + 1)
+    if len(found) != n:
+        die('%s: the placeholder %d times, %d wanted' % (what, len(found), n))
+    for i in found:
+        data[i:i + len(old)] = new
+
+
+def replay(work, target):
+    """target made again in work by the command Kbuild saved for it (its .cmd file)"""
+    d, f = os.path.split(target)
+    line = open(os.path.join(work, d, '.' + f + '.cmd'), encoding='utf-8').readline()
+    cmd = line.split(' := ', 1)[1].rstrip('\n').replace('$(pound)', '#').replace('$$', '$')
+    r = subprocess.run([os.path.join(hostw.BIN, 'busybox.exe'), 'sh', '-c', cmd], cwd=work, env=hostw.env())
+    if r.returncode:
+        die('%s: %s failed' % (work, target))
+
+
+def slot_image(obj, out, cmdline, policy):
+    """out\\bzImage: the kernel built once with cmdline and policy in place of the placeholders"""
+    if '\n' in cmdline or '\0' in cmdline:
+        die('a command line of one line')
+    work = os.path.join(out, 'image')
+    if os.path.isdir(work):
+        hostw.rmtree(work)
+    # (the EFI stub's lib.a is a thin archive: its objects beside it, by name)
+    for d in ('arch/x86/boot', 'include/generated', 'arch/x86/include/generated', 'drivers/firmware/efi/libstub'):
+        shutil.copytree(os.path.join(obj, *d.split('/')), os.path.join(work, *d.split('/')))
+    ph = placeholder_cmdline().encode()
+    pp = placeholder_policy().encode()
+    pol = policy.encode()
+    pol += b'\n' * (len(pp) - len(pol))         # newlines, not NULs: the policy's length may be a constant
+    data = bytearray(open(os.path.join(obj, 'vmlinux'), 'rb').read())
+    put(data, ph, cmdline.encode(), 1, 'vmlinux\'s command line')
+    put(data, pp, pol, 1, 'vmlinux\'s IPE policy')
+    open(os.path.join(work, 'vmlinux'), 'wb').write(data)
+    b = 'arch/x86/boot/'
+    for t in ('compressed/vmlinux.bin', 'compressed/vmlinux.bin.gz', 'compressed/piggy.S', 'compressed/piggy.o',
+              'compressed/vmlinux'):
+        replay(work, b + t)
+    stub = os.path.join(work, *(b + 'compressed/vmlinux').split('/'))
+    data = bytearray(open(stub, 'rb').read())
+    put(data, ph, cmdline.encode(), 1, 'the EFI stub\'s command line')
+    # file.c's UTF-16 copy (its initrd= loader): in the stub only where that code is linked -- not the PC's
+    # (file.o holds it, compressed/vmlinux and vmlinux do not: konce, 2026-12-07)
+    u16 = placeholder_cmdline().encode('utf-16-le')
+    if data.count(u16):
+        put(data, u16, cmdline.encode('utf-16-le'), 1, 'the EFI stub\'s UTF-16 command line')
+    open(stub, 'wb').write(data)
+    for t in ('vmlinux.bin', 'zoffset.h', 'header.o', 'setup.elf', 'setup.bin', 'bzImage'):
+        replay(work, b + t)
+    shutil.copyfile(os.path.join(work, *(b + 'bzImage').split('/')), os.path.join(out, 'bzImage'))
+    hostw.rmtree(work)
+
+
 def build(machine, cmdline, ipe_policy=None, with_modules=True):
     """bzImage (arm64: Image) with cmdline built in; ipe_policy: IPE's boot policy's text, built in too (X8d: a slot's);
     with_modules False: the image alone (a slot's own kernel; its modules are modules()' already)"""
+    if once_here():
+        start = time.time()
+        src, obj, out, nm = once(machine, with_modules)
+        slot_image(obj, out, cmdline, ipe_policy or OPEN_POLICY)
+        if nm and with_modules:
+            modules_install(src, obj, out)
+        print('kernel: built in %d s: %s (%d bytes)' % (time.time() - start, os.path.join(out, 'bzImage'),
+                                                      os.path.getsize(os.path.join(out, 'bzImage'))))
+        return
     extra = []
     if ipe_policy:
         pobj = os.path.join(arch.OBJ, 'kernel', machine)

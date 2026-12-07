@@ -20,7 +20,8 @@ PI_DTB = {'raspi1ap': 'bcm2835-rpi-a-plus.dtb', 'raspi2b': 'bcm2836-rpi-2-b.dtb'
 QEMU_DIR = r'C:\Program Files\qemu'
 QEMU = os.path.join(QEMU_DIR, 'qemu-system-%s.exe' % ARCH)
 LOCAL = os.path.join('D:\\claudelocal', 'gemx')
-LOCAL_OUT = os.path.join(LOCAL, 'out' if ARCH == 'x86_64' else 'out-' + ARCH)
+LANE = int(os.environ.get('GEMX_LANE') or 0) if ARCH == 'x86_64' else 0     # (X23: base0.py's lanes)
+LOCAL_OUT = os.path.join(LOCAL, ('out-lane%d' % LANE if LANE else 'out') if ARCH == 'x86_64' else 'out-' + ARCH)
 OUT = os.path.join(LOCAL_OUT, 'boot0')
 MACHINE = {'x86_64': 'pc', 'aarch64': 'arm64', 'arm': 'rpi'}[ARCH]
 IMAGE = {'x86_64': 'bzImage', 'aarch64': 'Image', 'arm': 'zImage'}[ARCH]

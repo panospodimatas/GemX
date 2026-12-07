@@ -10,6 +10,7 @@
 #   ... --run [--no-disks]                         build the disks they boot (tools\mkdisk.py; --no-disks: as they
 #                                                  are), then run the gates one after another; logs in
 #                                                  out\gates-STAMP, a line each, the failed ones' last lines
+#   ... --run --lanes 2                            two gates at a time (the second in out-lane1, its own ports)
 #
 # Each changed file is matched against AREAS, in order, by its path's start; the first match gives its gates.  A
 # file no area names gets the quick set and is listed, so the map can be extended.  Documentation alone needs no
@@ -158,16 +159,53 @@ def disks_for(gates):
     return [d for d in order if d in need]
 
 
-def run(gates, build_disks):
+# X23: a disk is built again only when its inputs changed.  The inputs are the repository as it stands -- HEAD's
+# tree, the changes not committed and the files not tracked -- which pins everything else (the packages, AES-X,
+# the kernel); a disk built from the same is the same.  Its key and its disk.img's time are kept beside it
+# (.gates-key); a disk built some other way since (mkdisk.py by hand) has another time and is built again.
+DISK_DIR = {'mac0 qemu tty0': 'mac0-qemu-tty0'}
+
+
+def inputs_key():
+    import hashlib
+    h = hashlib.sha256(git('rev-parse', 'HEAD^{tree}').encode())
+    h.update(subprocess.run(['git', '-C', REPO, 'diff', 'HEAD', '--binary'], capture_output=True, check=True).stdout)
+    for f in sorted(git('ls-files', '--others', '--exclude-standard').split()):
+        h.update(f.encode())
+        h.update(open(os.path.join(REPO, f), 'rb').read())
+    return h.hexdigest()
+
+
+def disk_stamp(d):
+    folder = os.path.join(OUT, DISK_DIR.get(d, d))
+    return os.path.join(folder, '.gates-key'), os.path.join(folder, 'disk.img')
+
+
+def disk_current(d, key):
+    stamp, img = disk_stamp(d)
+    try:
+        k, t = open(stamp).read().split()
+        return k == key and os.path.exists(img) and t == str(int(os.path.getmtime(img)))
+    except (OSError, ValueError):
+        return False
+
+
+def disk_built(d, key):
+    stamp, img = disk_stamp(d)
+    if os.path.exists(img):
+        open(stamp, 'w').write('%s %d\n' % (key, int(os.path.getmtime(img))))
+
+
+def run(gates, build_disks, lanes=1):
     stamp = datetime.datetime.now().strftime('%m%d-%H%M')
     logs = os.path.join(OUT, 'gates-' + stamp)
     os.makedirs(logs, exist_ok=True)
     py = [sys.executable, '-I']
 
-    def step(name, cmd):
+    def step(name, cmd, env=None):
         log = os.path.join(logs, name + '.log')
         with open(log, 'w', encoding='utf-8', errors='replace') as f:
-            rc = subprocess.run(cmd, cwd=REPO, stdout=f, stderr=subprocess.STDOUT).returncode
+            rc = subprocess.run(cmd, cwd=REPO, stdout=f, stderr=subprocess.STDOUT, env=env).returncode
         last = open(log, encoding='utf-8', errors='replace').read().strip().split('\n')[-1:]
         print('%-10s %s  %s' % (name, 'ok    ' if rc == 0 else 'FAILED', (last or [''])[0][:110]), flush=True)
         return rc
@@ -175,17 +213,85 @@ def run(gates, build_disks):
         if step('aesxcl', py + [os.path.join(HERE, 'aesxcl.py'), 'all']):
             sys.exit('gates: AESXCL did not build: ' + logs)
     if build_disks:
+        key = inputs_key()
         for d in disks_for(gates):
+            if disk_current(d, key):
+                print('%-10s as built from these inputs: not built again' % ('mkdisk-' + d.split()[0]), flush=True)
+                continue
             if step('mkdisk-' + d.replace(' ', '-'), py + [os.path.join(HERE, 'mkdisk.py')] + d.split()):
                 sys.exit('gates: the disk %s did not build: %s' % (d, logs))
-    failed = [g for g in gates if step(g, py + [os.path.join(REPO, 'tests', 'qemu', g + '.py')])]
+            disk_built(d, key)
+    if lanes > 1:
+        failed = run_lanes(gates, lanes, step, py)
+    else:
+        failed = [g for g in gates if step(g, py + [os.path.join(REPO, 'tests', 'qemu', g + '.py')])]
     print('gates: %d of %d passed%s; logs in %s' % (len(gates) - len(failed), len(gates),
                                                    (', failed: ' + ' '.join(failed)) if failed else '', logs))
     return 1 if failed else 0
 
 
+# X23: two gates at a time.  Lane 0 is out\ as ever; lane N works in out-laneN\ (base0.py's GEMX_LANE: its own
+# folders, its ports +100), the disks and what the gates read beside them hard-linked there from out\ (the
+# gates boot copies or snapshots, never the disk itself).  A gate with fixed host ports of its own runs alone.
+SHARED = ['base0', 'boot0', 'disk0', 'dev0', 'mac0-qemu-tty0', os.path.join('kernel', 'pc'), 'tests68k',
+          os.path.join('gemx', 'gemtests')]
+ALONE = {'prt0'}                            # ippsim.py's printer on 8631, 8632, 9100, 9101, 15353
+
+
+def link_lane(n):
+    """out-laneN: SHARED's files hard-linked from out (again where out's file is a new one)"""
+    dst_root = OUT + '-lane%d' % n
+    linked = 0
+    for top in SHARED:
+        src_top = os.path.join(OUT, top)
+        for root, dirs, files in os.walk(src_top):
+            d = os.path.join(dst_root, os.path.relpath(root, OUT))
+            os.makedirs(d, exist_ok=True)
+            for f in files:
+                a, b = os.path.join(root, f), os.path.join(d, f)
+                if os.path.exists(b):
+                    if os.path.samefile(a, b):
+                        continue
+                    os.remove(b)
+                os.link(a, b)
+                linked += 1
+    return linked
+
+
+def run_lanes(gates, lanes, step, py):
+    import threading
+    for n in range(1, lanes):
+        print('gates: out-lane%d: %d files linked' % (n, link_lane(n)), flush=True)
+    todo, failed, cond = list(gates), [], threading.Condition()
+    running = [None] * lanes
+
+    def lane(n):
+        env = dict(os.environ, GEMX_LANE=str(n))
+        while True:
+            with cond:
+                # in ALL's order; a gate of ALONE waits for the other lanes, and they for it
+                while todo and (any(r in ALONE for r in running) or
+                                (todo[0] in ALONE and any(r for i, r in enumerate(running) if i != n))):
+                    cond.wait()
+                if not todo:
+                    return
+                g = running[n] = todo.pop(0)
+            rc = step(g, py + [os.path.join(REPO, 'tests', 'qemu', g + '.py')], env)
+            with cond:
+                running[n] = None
+                if rc:
+                    failed.append(g)
+                cond.notify_all()
+    threads = [threading.Thread(target=lane, args=(n,)) for n in range(lanes)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    return [g for g in gates if g in failed]
+
+
 def main(argv):
-    since, push, full, go, disks, named = 'origin/main', False, False, False, True, []
+    since, push, full, go, disks, named, lanes = 'origin/main', False, False, False, True, [], 1
     it = iter(argv)
     for a in it:
         if a == '--since':
@@ -196,6 +302,8 @@ def main(argv):
             full = True
         elif a == '--run':
             go = True
+        elif a == '--lanes':
+            lanes = int(next(it, '0') or 0) or sys.exit('gates: --lanes N')
         elif a == '--no-disks':
             disks = False
         elif a in ALL:
@@ -218,7 +326,7 @@ def main(argv):
     if gates:
         print('disks: ' + ', '.join(disks_for(gates)))
     if go and gates:
-        return run(gates, disks)
+        return run(gates, disks, lanes)
     return 0
 
 

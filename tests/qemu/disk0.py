@@ -13,7 +13,8 @@ import os, re, shutil, subprocess, sys, time
 
 QEMU_DIR = r'C:\Program Files\qemu'
 QEMU = os.path.join(QEMU_DIR, 'qemu-system-x86_64.exe')
-OUT = os.path.join('D:\\claudelocal', 'gemx', 'out', 'disk0')
+LANE = int(os.environ.get('GEMX_LANE') or 0)          # (X23: base0.py's lanes)
+OUT = os.path.join('D:\\claudelocal', 'gemx', 'out-lane%d' % LANE if LANE else 'out', 'disk0')
 ROOT_NAMES = 'Applications Media System bin dev etc home proc run sys tmp usr var'
 
 checks = []
