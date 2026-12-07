@@ -10,7 +10,7 @@
 # The flags are every GemX program's (plan section 9, tools/pkg.py's environment), with
 # -Wall -Wextra -Werror.  libtos goes in /System/GEM/lib (D26), where musl's loader looks
 # (patches/musl/gemx-paths.patch); tools/userland.py puts it in the slot (gemx-tos).
-import os, shutil, subprocess, sys
+import contextlib, functools, hashlib, os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -26,18 +26,101 @@ def die(msg):
     sys.exit('gemx: ' + msg)
 
 
+# X23: two gates at a time (tools/gates.py --lanes 2) share OBJ and OUT.  libtos() and gem() began with an empty
+# folder each time, so one lane's build took away the objects, headers and libraries the other lane was compiling or
+# linking against (gem0a, tos0, tos1, upd0: 2026-12-07).  Now (1) a build is skipped when its inputs' contents are
+# those of the last one (the key in .inputs beside its output; a file only touched is no change), and (2) every build
+# step holds one lock, so a second waits for the first and then finds it done.  GEMX_REBUILD=1 builds all the same.
+_held, _lockf = 0, None
+
+
+@contextlib.contextmanager
+def locked():
+    """one gemx build at a time, across processes; again in the same process is no wait"""
+    global _held, _lockf
+    if not _held:
+        os.makedirs(OBJ, exist_ok=True)
+        _lockf = open(os.path.join(OBJ, '.build-lock'), 'a+b')
+        hold(_lockf)
+    _held += 1
+    try:
+        yield
+    finally:
+        _held -= 1
+        if not _held:
+            unhold(_lockf)
+            _lockf.close()
+            _lockf = None
+
+
+def one_at_a_time(fn):
+    @functools.wraps(fn)
+    def w(*a, **k):
+        with locked():
+            return fn(*a, **k)
+    return w
+
+
+def inputs_key(paths, extra=''):
+    """the contents of paths (files, or folders walked), the toolchain's flags and the sysroot's libraries"""
+    import sysroot
+    h = hashlib.sha256(extra.encode())
+    env = pkg.tool_env()
+    h.update(repr([env.get(k) for k in ('CC', 'CFLAGS', 'LDFLAGS')]).encode())
+    for d in (os.path.join(sysroot.SYSROOT, 'lib'), os.path.join(sysroot.SYSROOT, 'usr', 'lib')):
+        if os.path.isdir(d):
+            for e in sorted(os.scandir(d), key=lambda e: e.name):
+                if e.is_file():
+                    st = e.stat()
+                    h.update(('%s %d %d\n' % (e.name, st.st_size, st.st_mtime_ns)).encode())
+    for p in paths:
+        files = [p] if os.path.isfile(p) else sorted(
+            os.path.join(r, f) for r, ds, fs in os.walk(p) for f in fs if '__pycache__' not in r)
+        for f in files:
+            h.update(os.path.relpath(f, REPO).replace(os.sep, '/').encode() + b'\0')
+            with open(f, 'rb') as fh:
+                h.update(hashlib.sha256(fh.read()).digest())
+    return h.hexdigest()
+
+
+def up_to_date(out, key, what):
+    try:
+        with open(os.path.join(out, '.inputs')) as f:
+            same = f.read().strip() == key
+    except OSError:
+        return False
+    if same and not os.environ.get('GEMX_REBUILD'):
+        print('gemx: %s: its inputs as last built' % what)
+        return True
+    return False
+
+
+def built(out, key):
+    with open(os.path.join(out, '.inputs'), 'w') as f:
+        f.write(key + '\n')
+
+
 def cc(env, args, what):
     c = env['CC'].split()
     if subprocess.run([shutil.which(c[0], path=env['PATH'])] + c[1:] + args, env=env).returncode:
         die(what + ' failed')
 
 
+def libtos_key():
+    return inputs_key([os.path.join(REPO, 'lib', 'tos'), os.path.join(REPO, 'third_party', 'emutos-fonts'),
+                       os.path.join(REPO, 'third_party', 'hatari-dsp'), os.path.abspath(__file__)])
+
+
+@one_at_a_time
 def libtos():
     """libtos.so.0: GEMDOS, the BIOS and the XBIOS in user space (lib/tos, plan section 5)."""
     env = pkg.tool_env()
     src = os.path.join(REPO, 'lib', 'tos')
     obj = os.path.join(OBJ, 'tos')
     out = os.path.join(OUT, 'tos')
+    key = libtos_key()
+    if up_to_date(out, key, 'libtos'):
+        return out
     for d in (obj, out):
         if os.path.isdir(d):
             hostw.rmtree(d)
@@ -72,6 +155,7 @@ def libtos():
        ['-lm', '-o', dso],
        'linking libdsp56k.so.0')
     print('gemx: libdsp56k.so.0 (%d bytes)' % os.path.getsize(dso))
+    built(out, key)
     return out
 
 
@@ -80,6 +164,7 @@ ST_CFLAGS = ['-Wno-int-conversion', '-Wno-pointer-to-int-cast', '-Wno-int-to-poi
              '-Wno-incompatible-pointer-types']
 
 
+@one_at_a_time
 def program(srcs, exe, libs=(), st=0, flags=()):
     """A GemX program from C files, linked with libtos (the tests, the TOS programs); st: an
     ST-mode program, its note's flags (lib/st/stnote.S: 1 below 2 GB, 3 plain Malloc global too)."""
@@ -96,6 +181,7 @@ def program(srcs, exe, libs=(), st=0, flags=()):
     return exe
 
 
+@one_at_a_time
 def emucon():
     """EmuCon (cli/): OpenCon, EmuCON2's descendant, as a GemX program on libtos (X3)."""
     d = os.path.join(REPO, 'cli')
@@ -130,6 +216,7 @@ def gem_flags():
         ['-I' + os.path.join(inc, s) for s in ('cairo', 'freetype2', 'fribidi', 'pixman-1', 'libdrm')]
 
 
+@one_at_a_time
 def compile_all(env, srcs, obj, flags):
     os.makedirs(obj, exist_ok=True)
     objs = []
@@ -140,19 +227,25 @@ def compile_all(env, srcs, obj, flags):
     return objs
 
 
+@one_at_a_time
 def gem():
     """libvdi.so.0, libaes.so.0, libgem.so.0 (/System/GEM/lib) and GEM.PRG, the server
     (/System/GEM/libexec), into out/gemx/gem (tools/userland.py puts them in the slot)."""
     env = pkg.tool_env()
     out = os.path.join(OUT, 'gem')
     obj = os.path.join(OBJ, 'gem')
+    tos = os.path.join(OUT, 'tos')
+    if not os.path.exists(os.path.join(tos, 'libtos.so')):
+        libtos()
+    key = inputs_key([GEM, os.path.join(REPO, 'lib', 'tos', 'include'), os.path.join(REPO, 'lib', 'st'),
+                      os.path.join(REPO, 'third_party', 'musashi'), os.path.join(HERE, 'm68kmake.py'),
+                      os.path.join(tos, 'libtos.so')], libtos_key())
+    if up_to_date(out, key, 'gem') and os.path.exists(os.path.join(out, 'GEM.PRG')):
+        return out
     for d in (out, obj):
         if os.path.isdir(d):
             hostw.rmtree(d)
         os.makedirs(d)
-    tos = os.path.join(OUT, 'tos')
-    if not os.path.exists(os.path.join(tos, 'libtos.so')):
-        libtos()
     link = ['-L' + out, '-L' + tos]
 
     def shared(name, srcs, libs, flags):
@@ -218,6 +311,7 @@ def gem():
     # the login form (sessiond's, as _gem): LOGIN.PRG
     program([os.path.join(GEM, 'login', 'login.c')], os.path.join(out, 'LOGIN.PRG'),
             ['-L' + out, '-laes', '-lvdi', '-ltos'], flags=gem_flags())
+    built(out, key)
     return out
 
 
@@ -228,6 +322,7 @@ DESK_SRC = ['desktop/%s.c' % f for f in ('desktop', 'deskicon', 'deskinf', 'desk
     ['desktop/print/%s.c' % f for f in ('ipp', 'job', 'link', 'mdns', 'raster')]
 
 
+@one_at_a_time
 def desktop():
     """Desktop.gbx (/System/GEM/libexec: GEM's own, GEM.PRG starts it, nobody chooses it): Desktop.prg, its
     icons in RESOURCE/ICONS (TOS4's made from their text maps, tools/mkicons.py), its words in
@@ -301,6 +396,7 @@ def system_bundle(bundle, ident, name, icon_src, types=''):
     open(os.path.join(bundle, stem + '.inf'), 'w', encoding='utf-8', newline='\n').write('\n'.join(lines) + '\n')
 
 
+@one_at_a_time
 def apps():
     """the system's applications, /System/GEM/Applications (the lower half of /Applications): Console.gbx,
     the person's shell on a terminal (X5g; the NetBSD edition's N6g)"""
@@ -324,13 +420,7 @@ def main(argv):
     steps = {'libtos': libtos, 'emucon': emucon, 'gem': gem, 'desktop': desktop, 'apps': apps}
     if not argv or argv[0] not in steps:
         die('usage: gemx.py ' + '|'.join(steps))
-    # X23: two lanes' gates may each find a source newer than its object and build at once -- the objects
-    # are one folder's (OBJ), so one renamed a .o the other was linking (2026-12-07).  One build at a time:
-    # a lock held while it runs; the next then finds the objects new and only links.
-    os.makedirs(OBJ, exist_ok=True)
-    with open(os.path.join(OBJ, '.build-lock'), 'a+b') as lock:
-        hold(lock)
-        steps[argv[0]]()
+    steps[argv[0]]()                    # (each step holds the build lock, locked())
 
 
 def hold(f):
@@ -349,6 +439,17 @@ def hold(f):
             return
         except OSError:
             time.sleep(0.5)
+
+
+def unhold(f):
+    try:
+        import msvcrt
+    except ImportError:
+        import fcntl
+        fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+        return
+    f.seek(0)
+    msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
 
 
 if __name__ == '__main__':
