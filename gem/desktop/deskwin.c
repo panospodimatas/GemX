@@ -413,8 +413,9 @@ static int start_prog_in(const char *prog, const char *args0, const char *dir)
     static char line[2 * PBUF], tail[2 * PBUF + 4];
     int ok;
     line[0] = 0;
-    /* X15c (D32): an Atari program on a disk -- A:, a stick: /Media, where nothing is run -- given to GEM68 itself,
-     * its path GEM68's first argument (as binfmt_misc gives one from C:) */
+    /* X15c (D32): an Atari program on a disk under /Media, where nothing is run, given to GEM68 itself, its path
+     * GEM68's first argument (as binfmt_misc gives one from C:).  GEM68 runs one from A: (/Media/A); one on a stick
+     * it refuses with an alert that says to copy it to C: */
     const char *run = prog;
     if (atari_prog(prog) && !strncmp(prog, "/Media/", 7)) {
         static char q[PBUF + 4], a2[2 * PBUF];

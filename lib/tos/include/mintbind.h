@@ -22,8 +22,8 @@
 #define Pgetpid()               gemdos(0x10B, 0, 0, 0, 0)
 #define Pgetppid()              gemdos(0x10C, 0, 0, 0, 0)
 #define Pwait3(f, r)            gemdos(0x11C, (short)(f), (long *)(r), 0, 0)
-#define Pwaitpid(p, f, r)       gemdos(0x13A, (short)(p), (short)(f), (long *)(r), 0)
-#define Pkill(p, s)             gemdos(0x111, (short)(p), (short)(s), 0, 0)     /* M2: any, or a group */
+#define Pwaitpid(p, f, r)       gemdos(0x13A, (long)(p), (short)(f), (long *)(r), 0)       /* (a pid: long) */
+#define Pkill(p, s)             gemdos(0x111, (long)(p), (short)(s), 0, 0)      /* M2: any, or a group */
 #define Pfork()                 gemdos(0x11B, 0, 0, 0, 0)       /* M3: a copy-on-write child; 0 in it, its pid in the parent */
 #define Pvfork()                gemdos(0x113, 0, 0, 0, 0)       /* M3: the same fork here (a real MMU, copy-on-write) */
 
@@ -59,8 +59,8 @@ long Slbexec(SHARED_LIB sl, long fn, long nargs, ...);     /* nargs a long (va_s
  * layout in force at once) and _IDT -- any other EACCDN */
 #define Ssystem(m, a, b)        gemdos(0x154, (short)(m), (long)(a), (long)(b), 0)
 
-/* C9b5d: FreeMiNT's Shutdown: 0 halt, 1 warm and 2 cold restart (the Pi
- * started again), 3 power off (a halt on the Pi) */
+/* C9b5d: FreeMiNT's Shutdown: 0 halt, 1 warm and 2 cold restart (the
+ * computer started again), 3 power off; libtos asks INIT (proc.c) */
 #define SHUT_HALT       0
 #define SHUT_BOOT       1
 #define SHUT_COLD       2
@@ -140,7 +140,7 @@ long Slbexec(SHARED_LIB sl, long fn, long nargs, ...);     /* nargs a long (va_s
  * 95 bytes of a name and gives the 8.3 alias for a longer one, these give
  * it whole.  Dopendir's flag 0: each entry is its index (4 bytes), then
  * its name; flag 1: its 8.3 name alone.  Dreaddir: 0, ENMFIL (-49) after
- * the last, ERANGE (-64) if len is too small for it. */
+ * the last, ERANGE_TOS (-64) if len is too small for it. */
 typedef struct xattr
 {
     unsigned short  mode;
@@ -208,9 +208,9 @@ typedef struct xattr
 #define Prusage(r)              gemdos(0x11E, (long *)(r), 0, 0, 0)
 #define Psetlimit(i, v)         gemdos(0x11F, (short)(i), (long)(v), 0, 0)
 #define Pnice(d)                gemdos(0x10A, (short)(d), 0, 0, 0)
-#define Prenice(p, d)           gemdos(0x127, (short)(p), (short)(d), 0, 0)
-#define Pgetpriority(w, i)      gemdos(0x158, (short)(w), (short)(i), 0, 0)
-#define Psetpriority(w, i, p)   gemdos(0x159, (short)(w), (short)(i), (short)(p), 0)
+#define Prenice(p, d)           gemdos(0x127, (long)(p), (short)(d), 0, 0)
+#define Pgetpriority(w, i)      gemdos(0x158, (short)(w), (long)(i), 0, 0)
+#define Psetpriority(w, i, p)   gemdos(0x159, (short)(w), (long)(i), (short)(p), 0)
 #define Sysconf(n)              gemdos(0x122, (short)(n), 0, 0, 0)
 #define Psysctl(n, nl, o, ol, nw, nwl) gemdos7(0x15E, (const int *)(n), (unsigned)(nl), (void *)(o), \
                                                (unsigned long *)(ol), (const void *)(nw), (unsigned long)(nwl))
@@ -218,9 +218,9 @@ typedef struct xattr
 #define Tsettimeofday(t, z)     gemdos(0x156, (const void *)(t), (const void *)(z), 0, 0)
 #define Tadjtime(d, o)          gemdos(0x157, (const void *)(d), (void *)(o), 0, 0)
 #define Salert(m)               gemdos(0x13C, (const char *)(m), 0, 0, 0)
-#define Mvalidate(p, a, n, f)   gemdos(0x141, (short)(p), (const void *)(a), (unsigned long)(n), (long)(f))
+#define Mvalidate(p, a, n, f)   gemdos(0x141, (long)(p), (const void *)(a), (unsigned long)(n), (long)(f))
 /* M5: process tracing for a debugger (requests + struct ptrace_regs in <sys/ptrace.h>) */
-#define Ptrace(req, pid, addr, data) gemdos(0x140, (short)(req), (short)(pid), (void *)(addr), (long)(data))
+#define Ptrace(req, pid, addr, data) gemdos(0x140, (short)(req), (long)(pid), (void *)(addr), (long)(data))
 #define Maccess(a, n, m)        gemdos(0x17D, (const void *)(a), (unsigned long)(n), (short)(m), 0)
 #define Fpoll(f, n, t)          gemdos(0x15A, (void *)(f), (unsigned long)(n), (long)(t), 0)
 #define Fsync(f)                gemdos(0x103, (short)(f), 0, 0, 0)
@@ -336,7 +336,7 @@ struct ot_sigframe                                      /* (32-bit ARM, X18; the
 #define Psigaction(s, a, o)     gemdos(0x137, (short)(s), (const struct ot_sigaction *)(a), \
                                        (struct ot_sigaction *)(o), 0)
 #define Pgetpgrp()              gemdos(0x10D, 0, 0, 0, 0)
-#define Psetpgrp(p, g)          gemdos(0x10E, (short)(p), (short)(g), 0, 0)
+#define Psetpgrp(p, g)          gemdos(0x10E, (long)(p), (long)(g), 0, 0)
 #define Talarm(s)               gemdos(0x120, (long)(s), 0, 0, 0)
 #define Tmalarm(ms)             gemdos(0x13D, (long)(ms), 0, 0, 0)
 #define Tsetitimer(w, i, v, oi, ov) gemdos6(0x149, (short)(w), (long *)(i), (long *)(v), (long *)(oi), \

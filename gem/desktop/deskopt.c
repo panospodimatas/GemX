@@ -709,7 +709,8 @@ static void compress_items(void)
     refresh_all();
 }
 
-/* File > Shut down: every program ended by GEM.PRG, then the Pi restarted (MultiTOS's complete shutdown) */
+/* File > Shut down: every program ended by GEM.PRG, then the computer switched off (MultiTOS's complete shutdown;
+ * gem/server/gem.c: Shutdown(SHUT_POWER)) */
 /* N11c (D22): File > Log out -- every program ended, GEM.PRG too (shel_write's partial shutdown); sessiond shows
  * the login form again */
 static void log_out(void)
@@ -723,7 +724,7 @@ static void log_out(void)
 
 static void shut_down(void)
 {
-    if (form_alert(1, _("[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]")) != 2)
+    if (form_alert(1, _("[2][Shut down?|Every program is ended,|then the computer is|switched off.][Cancel|Shut down]")) != 2)
         return;
     printf("DESKTOP: shut down\n");
     fflush(stdout);

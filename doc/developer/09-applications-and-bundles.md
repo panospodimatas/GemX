@@ -265,8 +265,9 @@ What every sandboxed application may do, whatever its rights:
 - read and run `/System` and its own bundle;
 - read `/proc`, `/sys`, `/run`, `~/Fonts` (the person's fonts) and `~/.config/gemx` (their GEM settings: theme,
   language);
-- read and write its own data and cache, `~/.local/share/NAME` and `~/.cache/NAME` (made for it), `/tmp`,
-  `/run/gem` (GEM.PRG's socket), and the devices a GEM program uses (null, zero, random, the terminal, shared
+- read and write its own data and cache, `~/.local/share/NAME` and `~/.cache/NAME` (made for it), the clipboard
+  (GEM's scrap folder, `~/.local/share/gemx/clipboard`), `/tmp`, `/run/gem` (GEM.PRG's socket), and the devices
+  a GEM program uses (null, zero, random, the terminal, shared
   memory, the GPU's render nodes, sound).
 
 Nothing it can write can it run. The rights add to that:

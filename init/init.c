@@ -1710,6 +1710,9 @@ int main(int argc, char **argv)
 	/* 1. the kernel's file systems; the console's messages kept to errors */
 	kernel_fs();
 	write_file("/proc/sys/kernel/printk", "3");
+	/* every pid below 32768, as on a machine with 32 cores or fewer: an Atari program (GEM68) and FreeMiNT's
+	 * ABI (Pwaitpid's pid in 16 bits) keep a pid in a short; Linux raises the limit on a bigger machine */
+	write_file("/proc/sys/kernel/pid_max", "32768");
 	int logged = console_to_log(BOOTSCREEN);
 	say("start%s", logged ? " (its lines in the kernel's log while the boot screen shows)" : "");
 

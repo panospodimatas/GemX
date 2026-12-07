@@ -42,6 +42,8 @@
 #ifndef GEMX_THEME_H
 #define GEMX_THEME_H
 
+#include <stddef.h>
+
 #define THEME_DIR       "/System/GEM/share/themes"  /* the system's themes (plan, section 5) */
 #define THEME_DIR_ROM   "/System/GEM/share/themes"
 #define THEME_USER_FILE ".config/gemx/THEME.INF"   /* the person's choice (D58), in $HOME */

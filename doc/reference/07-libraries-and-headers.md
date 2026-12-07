@@ -99,7 +99,7 @@ Some of these are not linked: a program or library opens them when it needs them
 `Slbopen(name, path, ...)` (`lib/tos/slb.c`) maps MagiC's shared libraries onto `dlopen`: it tries
 `path/NAME` as given, then `path/libSTEM.so` with STEM the name's lower-case stem (`META.SLB` is `libmeta.so`),
 then the loader's own search. It returns a negative GEMDOS error when it fails: `EFILNF` (no such library) or
-`ERANGE` (too old).
+`ERANGE_TOS` (too old).
 
 ## GEM inside third-party libraries
 

@@ -92,7 +92,7 @@ void gemsys_set_own_path(const char *path);     /* (GEM68: the Atari program's, 
 /* C9b4: the keyboard's layout, two capitals ("US", "DE", "GR" ...,
  * the bare-metal edition's _AKP cookie's, as its keyb_LL.h files are named); "" when there
  * is none.  n: 9 bytes.  C9b5c: one put in force (Ssystem S_SETCOOKIE,
- * the keyboard half of _AKP): 0, or a negative GEMDOS error (ERANGE: no
+ * the keyboard half of _AKP): 0, or a negative GEMDOS error (ERANGE_TOS: no
  * such layout); the date and time format, _IDT's, likewise. */
 void gemsys_keyb_name(char *n);
 long gemsys_keyb_set(const char *n);

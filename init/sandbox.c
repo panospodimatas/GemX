@@ -10,7 +10,8 @@
  *   always         read and run /System (the system: its programs, libraries, settings, fonts) and the
  *                  bundle itself; read /proc, /sys and /run, ~/Fonts (the person's fonts), ~/.config/gemx (their GEM
  *                  settings: theme, language); read and write its own data, ~/.local/share/NAME and
- *                  ~/.cache/NAME (made here), /tmp, /run/gem (GEM.PRG's socket) and the devices a GEM
+ *                  ~/.cache/NAME (made here), the clipboard (GEM's scrap folder,
+ *                  ~/.local/share/gemx/clipboard: gem/server/shel.c), /tmp, /run/gem (GEM.PRG's socket) and the devices a GEM
  *                  program uses (null, zero, random, the terminal, shared memory, the GPU's render
  *                  nodes, sound); nothing it can write can it run
  *   files.user     the person's home folder, read and write
@@ -183,6 +184,11 @@ static void landlock(const char *bundle, const char *name, int rights)
 		mkdir(p, 0700);
 		allow(rs, p, FS_RW);
 	}
+	snprintf(p, sizeof(p), "%s/.local/share/gemx", home);
+	mkdir(p, 0700);
+	snprintf(p, sizeof(p), "%s/.local/share/gemx/clipboard", home);
+	mkdir(p, 0700);
+	allow(rs, p, FS_RW);			/* the clipboard: the scrap folder GEM.PRG gives (scrp_read), made here first */
 	if (rights & R_FILES_USER)
 		allow(rs, home, FS_RW);
 	if (rights & R_FILES_MEDIA)

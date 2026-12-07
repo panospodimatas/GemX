@@ -204,7 +204,7 @@ A program runs with its person's rights, and the folders say the rest:
 | `/Media/VOLUME` | yes, the person at the screen | `nosuid`, `nodev`, `noexec`: nothing there runs |
 | `/var` outside the home folders | no | root's and the servers' |
 
-A sandboxed application has less: its own data folders, `/tmp` and `/run/gem` always, the home folder only with
+A sandboxed application has less: its own data folders, the clipboard, `/tmp` and `/run/gem` always, the home folder only with
 the right `files.user`, `/Media` only with `files.media`, and the network only with `net.client` or
 `net.server`. Nothing it can write can it run. If your application can do without a right, do not ask for it;
 [Applications and bundles](#applications-and-bundles) shows how rights are declared.

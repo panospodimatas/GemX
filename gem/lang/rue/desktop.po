@@ -507,7 +507,7 @@ msgstr ""
 msgid "Show the files named (* and ? stand for any):"
 msgstr ""
 
-msgid "[2][Shut down?|Every program is ended,|then the Pi restarts.][Cancel|Shut down]"
+msgid "[2][Shut down?|Every program is ended,|then the computer is|switched off.][Cancel|Shut down]"
 msgstr ""
 
 msgid "[2][Copy %d item?][Cancel|Copy]"

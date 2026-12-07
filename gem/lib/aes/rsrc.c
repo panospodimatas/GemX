@@ -300,7 +300,8 @@ static int make(const uint8_t *f, size_t n)
 }
 
 /* path in the person's language first (G7c, D75): its folder's <LL>\ --
- * APP\EL\APP.RSC for LANG's el -- then path itself */
+ * APP\EL\APP.RSC for LANG's el, /APP/EL/APP.RSC for a Linux path -- then
+ * path itself */
 static FILE *open_lang(const char *path)
 {
     const char *v = getenv("LANGUAGE");
@@ -309,12 +310,14 @@ static FILE *open_lang(const char *path)
     if (!v || !*v)
         v = getenv("LANG");
     if (v && v[0] >= 'a' && v[0] <= 'z' && v[1] >= 'a' && v[1] <= 'z' && (!v[2] || v[2] == '_' || v[2] == '.')) {
-        const char *b = strrchr(path, '\\');
-        if (!b)
-            b = strchr(path, ':');
+        const char *b = NULL;               /* the folder's end: the last \, / or the drive's : */
+        for (const char *c = path; *c; c++)
+            if (*c == '\\' || *c == '/' || *c == ':')
+                b = c;
         size_t dl = b ? (size_t)(b - path + 1) : 0;
+        char sep = strchr(path, '/') && !strchr(path, '\\') ? '/' : '\\';   /* the path's own */
         char p[256];
-        snprintf(p, sizeof(p), "%.*s%c%c\\%s", (int)dl, path, v[0] - 32, v[1] - 32, path + dl);
+        snprintf(p, sizeof(p), "%.*s%c%c%c%s", (int)dl, path, v[0] - 32, v[1] - 32, sep, path + dl);
         FILE *fp = fopen(p, "rb");
         if (fp)
             return fp;

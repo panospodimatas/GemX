@@ -2,7 +2,8 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * C: is the person's folder ~/Atari (gemdos.c's gem68_drive: made with the account, made again if it is gone).  An
- * Atari program runs only from inside it: GEM68 refuses one elsewhere (gem68_refuse: a line on the standard error,
+ * Atari program runs only from inside it, or from a disk image in A: (D32): GEM68 refuses one elsewhere -- on a
+ * stick's /Media folder too (gem68_refuse: a line on the standard error,
  * and GEM's alert when no terminal shows it -- a program the Desktop started).  Once it runs, GEM68 is held by
  * Landlock (gem68_confine) to what an Atari's C: is: C:'s files, read, written and run; the system read and run
  * (its libraries, fonts, themes, settings); GEM's socket, shared memory and the devices a GEM program uses; the
@@ -118,11 +119,11 @@ int gem68_confine(const char *croot, const char *home)
 /* an Atari program outside C: -- said on the standard error; GEM's alert too when no terminal shows it */
 void gem68_refuse(const char *program, const char *croot)
 {
-    fprintf(stderr, "GEM68: %s: not on C: -- Atari programs run only from the Atari C: folder, %s\n", program,
-            croot[0] ? croot : "~/Atari");
+    fprintf(stderr, "GEM68: %s: not on C: or A: -- Atari programs run only from the Atari C: folder, %s, or from "
+            "a disk image in A:; one on a stick is copied to C: first\n", program, croot[0] ? croot : "~/Atari");
     if (isatty(2) || appl_init() < 0)
         return;
-    form_alert(1, "[3][This Atari program is not|on C:. Atari programs run|only from the Atari C:|"
-                  "folder, Home/Atari.][ OK ]");
+    form_alert(1, "[3][This Atari program is not on|C: or A:. Atari programs run|only from the Atari C: folder,|"
+                  "Home/Atari, or a disk in A:.|Copy it to C: to run it.][ OK ]");
     appl_exit();
 }

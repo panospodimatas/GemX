@@ -18,7 +18,7 @@
 #   /System/lib/clang/23   clang's own headers, compiler-rt's builtins and crtbegin/crtend
 #   /System/include        the SDK's headers: musl's, Linux's, libc++'s, every library's (exact names)
 #   /System/GEM/include    GEM's: the AES, the VDI, gemlib, libtos (osbind.h, mintbind.h ...)
-#   /System/GEM/lib        libaes.so, libvdi.so, libgem.so, libtos.so (the link names)
+#   /System/GEM/lib        libaes.so, libvdi.so, libgem.so, libtos.so, libpim.so ... (the link names)
 import os, shutil, subprocess, sys, tarfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -248,6 +248,9 @@ def add(stage, spec, gem_out):
     link('GEM/lib/libaesxcl.so', 'libaesxcl.so.0')
     for n in ('aesxcl-cc', 'aesxcl-c++'):
         copy(os.path.join(aesxcl.OUT, 'bin', n), 'bin/' + n, 0o755)
+    # libpim (tools/pim.py, X11d): <pim.h> and -lpim, the calendars', contacts' and reminders' library
+    copy(os.path.join(REPO, 'lib', 'pim', 'pim.h'), 'GEM/include/pim.h')
+    link('GEM/lib/libpim.so', 'libpim.so.0')
     # GNU make
     make = os.path.join(pkg.DEST, 'make', 'usr', 'bin', 'make')
     if not os.path.exists(make):
