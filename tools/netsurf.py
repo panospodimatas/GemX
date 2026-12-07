@@ -1,4 +1,4 @@
-# netsurf.py - NetSurf 3.11 for GemX (X6; the NetBSD edition's N8c, tools\libs.py's build_netsurf)
+# netsurf.py - NetSurf 3.11 for GemX (X6; the NetBSD edition's N8c, its tools\libs.py's build_netsurf)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #

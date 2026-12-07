@@ -5,7 +5,7 @@
  * Font 1, the system font, is GNU Unifont, monospaced (D97); vst_load_fonts
  * adds the TrueType fonts -- and GDOS's bitmap fonts, .FNT (G4g) -- in
  * ASSIGN.SYS's PATH while GEMVDI.PRG is resident (G4f), else in
- * /System/GEM/share/fonts -- every style of every TrueType and
+ * /System/Fonts -- every style of every TrueType and
  * OpenType file a font of its own: a collection's every face, a variable
  * font's every named instance (D99); ids from 2 in their files' names'
  * order, a bold file beside a regular one its bold.  FreeType reads them, cairo draws them, antialiased in

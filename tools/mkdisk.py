@@ -543,7 +543,7 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
 
 def main(argv):
     if not argv or argv[0] not in ('boot0', 'disk0', 'base0', 'dev0', 'mac0', 'update') or (argv[0] == 'update' and len(argv) < 2):
-        die('usage: mkdisk.py boot0|disk0|base0|dev0 [MACHINE] | mac0 [MACHINE [CONSOLE]] | update OUT.UPD [MACHINE]')
+        die('usage: mkdisk.py boot0|disk0|base0|dev0 [MACHINE] | mac0 [stick|qemu [CONSOLE]] | update OUT.UPD [MACHINE]')
     {'boot0': boot0, 'disk0': disk0, 'base0': base0, 'update': update,
      'dev0': lambda *a: base0(*a, name='dev0', developer=True),
      'mac0': mac0}[argv[0]](*argv[1:])

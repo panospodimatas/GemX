@@ -1,11 +1,11 @@
-/* GemX -- <graphics.h>: Turbo C's BGI, over GEM (BGI.SLB; C9b6e,
- * the bare-metal edition's D30 and G10).  Link with -lgraphics.
+/* GemX -- <graphics.h>: Turbo C's BGI, over GEM (libgraphics.so.0, tools/gemlibs.py;
+ * C9b6e, the bare-metal edition's D30 and G10).  Link with -lgraphics.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * initgraph opens a GEM window the picture is drawn in -- VGA's 640 by
  * 480 in sixteen colours, or what the screen has room for, getmaxx and
  * getmaxy saying which -- and the program's getch and kbhit take its keys.
- * The fonts are the system's: DEFAULT_FONT Terminus, 8 by 16, the stroked
+ * The fonts are the system's: DEFAULT_FONT GNU Unifont, 8 by 16, the stroked
  * ones Noto Sans; their .CHR files and the .BGI drivers are not needed.
  */
 #ifndef _GRAPHICS_H_GEMX

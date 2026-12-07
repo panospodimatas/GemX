@@ -1,6 +1,6 @@
 /* G10c's BGITEST.PRG (C9b6e): Turbo C's BGI over GEM, as a
- * Turbo C 2.01 program draws.  Built by otcc -mcompat=turboc -lgraphics;
- * tests/qemu/gem64.py runs it from the console and photographs it.
+ * Turbo C 2.01 program draws.  Built by the Turbo C profile with -lgraphics
+ * (tools/gemlibs.py demos); the gemlib0 gate runs it and photographs it.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Draws, in the window's coordinates: a red bar 20,20-119,69 in a yellow

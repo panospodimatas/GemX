@@ -2,7 +2,8 @@ CF-Lib on GemX (C9b6c)
 ======================
 
 CF-Lib, Christian Felsch's GEM library as FreeMiNT keeps it (LGPL-2.1:
-COPYING.LIB), built as CFLIB.SLB over GEMLIB.SLB.
+COPYING.LIB), built as libcflib.so.0 over libgem, libaes and libvdi
+(tools/gemlibs.py; /System/GEM/lib, <cflib.h>).
 
 Where it comes from: FreeMiNT's cflib, commit ce57817, the bare-metal edition's pinned
 archive (cflib-ce57817.zip).  Kept: the sources SRCFILES's COBJS lists,
@@ -12,15 +13,14 @@ and the demo (demo/: demo.c, pdlg.c, their headers, demo.rsc).
 The bare-metal edition's (its lib/cflib, D86): gemxlib.h, forced into each file:
 ltoa, ultoa, unx2dos and DTA, which MiNT's library's <support.h> gave.
 
-The bare-metal edition's patches (its tools/build.py cflib()), applied once each by running
-that function over the unpacked archive; the ones guarded by __GEMX__
-are built in (tools/build.py: -D__GEMX__, the patches under the system's
-name):
+The bare-metal edition's patches (its tools/build.py cflib()), already applied to the
+sources here; the ones guarded by __GEMX__ are built in (tools/gemlibs.py
+builds with -D__GEMX__):
 
 - cookie.c: a cookie's name as the number Getcookie takes;
 - ts2ol.c, ol2ts.c: two words as a long and back, the high word first;
 - fontsel.c: xFSL's register calls only on a 68000;
 - colorpop.c: do_colorpop is the AES's colour selector (ot_color_do).
 
-What the system gives it: Getcookie (libgemx, <mint/cookie.h>, on Ssystem),
-Keytbl (the kernel's, a KEYTAB in the program's memory), <portab.h>.
+What the system gives it: Getcookie (libtos, <mint/cookie.h>, on Ssystem),
+Keytbl (libtos's, a KEYTAB in the program's memory), <portab.h>.

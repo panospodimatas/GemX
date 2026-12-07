@@ -1,4 +1,4 @@
-/* GemX -- BGI.SLB: Turbo C's Borland Graphics Interface over GEM
+/* GemX -- libgraphics.so.0: Turbo C's Borland Graphics Interface over GEM
  * (C9b6e; the bare-metal edition's BGI, its D30 and G10, without its DOS).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -8,7 +8,7 @@
  * ellipses, flood fill, getimage and putimage's operations, the write
  * mode.  It is shown in a GEM window of its own (initgraph opens it), the
  * rows that changed copied to the
- * screen through VDI.SLB, the palette mapping indices to colours, at
+ * screen through libvdi, the palette mapping indices to colours, at
  * most fifty times a second and whenever the program waits (getch,
  * kbhit, delay).  Text is FreeType's, from the system's fonts:
  * DEFAULT_FONT GNU Unifont at 16 pixels (an 8 by 16 cell, GEM's font 1),

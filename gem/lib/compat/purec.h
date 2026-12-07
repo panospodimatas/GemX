@@ -1,5 +1,6 @@
 /* GemX -- the Pure C profile's header, included ahead of every source by
- * otcc -mcompat=purec (C9b6d; the bare-metal edition's, its D30).
+ * -include compat/purec.h, with -I/System/GEM/include/compat/purec (tools/gemlibs.py
+ * purec(); C9b6d, the bare-metal edition's, its D30).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * What Pure C gave an Atari program: __PUREC__ and __TOS__, cdecl and

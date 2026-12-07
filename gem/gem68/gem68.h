@@ -77,7 +77,8 @@ void g68_tick(void);                        /* the 200 Hz counter brought up to 
 uint32_t g68_call(uint32_t addr, uint32_t arg);     /* a routine of the program's, now (a callback) */
 void g68_keep_scratch(void);                        /* g68_call's routine's D1-D2/A0-A2 to the caller (a trap's) */
 
-/* gem68.c (D130): the menu bar's first title for the program, "NAME.EXT (68K)" */
+/* gem68.c (D130): the menu bar's first title for the program, "NAME (68K)": its name in capitals, without
+ * its type (D135) */
 void gem68_menu_title(const char *prog);
 
 /* gemdos.c, bios.c: TRAP #1, #13, #14 -> D0 */

@@ -1,0 +1,23 @@
+Musashi on GemX
+===============
+
+Musashi 4.10, Karl Stenerud's Motorola 680x0 emulator (MIT: readme.txt,
+"LICENSE AND COPYRIGHT"), with MAME's SoftFloat 2b for the FPU
+(softfloat/: John R. Hauser's SoftFloat, its own terms in
+softfloat/README.txt, "Legal Notice").  It is the processor of GEM68
+(gem/gem68), which runs an Atari program's 68000 code while every call the
+program makes goes to GemX's own TOS, AES and VDI.
+
+Where it comes from: the bare-metal edition's GEM68 (its C9c), brought into
+GemX with GEM68 in X12 (commit 128d81a).  No GemX changes are marked in
+these files.
+
+How it is built (tools/gemx.py gem, into GEM68.PRG): m68kcpu.c, softfloat.c,
+and the opcode handlers m68kops.c and m68kops.h, which tools/m68kmake.py
+(a Python port of Musashi's m68kmake.c) writes from m68k_in.c into the
+build's obj folder.  The options are given on the command line: the 68010,
+EC020, 020 and 030 on, the 040 and the PMMU off, a callback for TRAP and
+one for illegal instructions (M68K_TRAP_HAS_CALLBACK,
+M68K_ILLG_HAS_CALLBACK).
+
+Tested by the gem68 and atari0 gates.

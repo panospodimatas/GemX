@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-#   py -I tools\hostw.py [make|busybox|bison|winhost|wrap|perl|python3|libelf|openssl|mke2fs|gperf|all]
+#   py -I tools\hostw.py [make|busybox|winhost|wrap|perl|python3|pkgconfig|libelf|openssl|mke2fs|gperf|bison|all]
 #   py -I tools\hostw.py diff-e2fs      write patches\e2fsprogs-win\windows-host.patch
 #
 # Everything lands in D:\claudelocal\gemx\host\bin, which tools/kernel.py puts first on PATH:
@@ -421,6 +421,11 @@ def env():
 
 if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else 'all'
+    # make and busybox first: they make host\bin, and OpenSSL's and mke2fs's builds run them
+    if what in ('make', 'all'):
+        build_make()
+    if what in ('busybox', 'all'):
+        install_busybox()
     if what in ('winhost', 'all'):
         build_winhost()
     if what in ('wrap', 'all'):
@@ -439,10 +444,6 @@ if __name__ == '__main__':
         build_mke2fs()
     if what == 'diff-e2fs':
         diff_e2fs()
-    if what in ('make', 'all'):
-        build_make()
-    if what in ('busybox', 'all'):
-        install_busybox()
     if what in ('gperf', 'all'):
         build_gperf()
     if what in ('bison', 'all'):

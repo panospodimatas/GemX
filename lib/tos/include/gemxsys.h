@@ -16,7 +16,8 @@
 #define GEMX_VERSION    "0.3"       /* GemX's: its phase (X3) */
 #define GEMX_REVISION   "X3"
 
-/* the system's version ("0.6"), as a bundle's NAME.INF's min_os is compared with it, and revision */
+/* the version libtos was built as (GEMX_VERSION, GEMX_REVISION), as a bundle's NAME.INF's min_os is compared
+ * with it, and revision.  (Not yet the installed system's, /System/GEM/share/SystemVersion: 2026-12-07.) */
 const char *ot_version(void);
 const char *ot_revision(void);
 

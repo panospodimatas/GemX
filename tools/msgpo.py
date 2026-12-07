@@ -5,7 +5,10 @@ msgpo.py - a GemX program's words: its English .msg pack and one gettext
 once)
 
     py -I tools/msgpo.py po RESDIR LL OUT.po      a language's pack as a .po
-    py -I tools/msgpo.py packs RESDIR PODIR OUT   the packs nrc compiles
+    py -I tools/msgpo.py packs RESDIR PODIR OUT   the packs as NAppGUI's nrc took them
+
+(No build runs it since X22: AESXCL reads an application's strings.msg and po/LL.po as they
+are, tools/axapps.py.  "po" still turns a hand-written pack into its .po.)
 
 A program's res/res_NAME/strings.msg is its English, the default pack:
 "KEY  text" lines, /* comments */.  apps/NAME/po/LL.po holds a language:

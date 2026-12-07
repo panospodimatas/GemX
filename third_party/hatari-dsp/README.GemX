@@ -3,7 +3,7 @@ Hatari's DSP56001 core on GemX
 
 The Falcon030's DSP56001, emulated, for the XBIOS's Dsp_ calls (lib/tos/dsp.c):
 Hatari's core (src/falcon/dsp_core.c, dsp_cpu.c and their headers, from
-ARAnyM's; GPL-2.0-or-later, as each file says), from Hatari's repository,
+ARAnyM's; GPL-2.0-or-later, as each file says; COPYING is the GPL's text), from Hatari's repository,
 built as libdsp56k.so.0 (/System/GEM/lib), which libtos loads the first time a
 program asks for the DSP.
 

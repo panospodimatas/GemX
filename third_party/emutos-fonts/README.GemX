@@ -3,7 +3,7 @@ EmuTOS's ST system fonts on GemX
 
 The ST's three system fonts -- 6x6, 8x8 and 8x16, the Atari character set -- and
 their offset tables, from EmuTOS (Copyright (C) The EmuTOS development team;
-GPL-2.0-or-later, as each file says), by way of the bare-metal edition's bios/.  libtos builds
+GPL-2.0-or-later, as each file says; COPYING is the GPL's text), by way of the bare-metal edition's bios/.  libtos builds
 them for Line-A (lib/tos/linea.c, <linea.h>): Line-A's fonts (linea0's __fonts,
 Pure C's Fonts) and its text blitter.
 

@@ -2,7 +2,8 @@ FlyDials on GemX (C9b6d)
 ========================
 
 FlyDials, Julian F. Reschke's dialog library for GEM (1989-1997; MIT:
-LICENSE), built as FLYDIAL.SLB over AES.SLB and VDI.SLB: dialogs that fly,
+LICENSE), built as libflydial.so.0 over libaes and libvdi (tools/gemlibs.py;
+/System/GEM/lib): dialogs that fly,
 keyboard shortcuts, popups, list boxes, the alerts' images.  -lflydial,
 <flydial/flydial.h> and its other headers.
 
@@ -19,9 +20,9 @@ vqt_devinfo, and the 200 Hz count FlyDials read from TOS's low memory
 (__fd_hz200, the system's clock).  Its vst_arbpt and stricmp are the Pure
 C profile's since C9b6g (BIG2 needed them too).
 
-The bare-metal edition's patches (its tools/build.py flydials()), applied once each by running
-that function over the unpacked archive; the ones guarded by __GEMX__
-are built in (tools/build.py: -D__GEMX__):
+The bare-metal edition's patches (its tools/build.py flydials()), already applied to the
+sources here; the ones guarded by __GEMX__ are built in (tools/gemlibs.py
+builds with -D__GEMX__):
 
 - flydial.h: a struct named before it is declared; the AES 4 calls
   declared only where the AES lacks them (here: also not when
@@ -44,12 +45,12 @@ are built in (tools/build.py: -D__GEMX__):
   titled boxes, 3D frames, cycle buttons) drawn by the AES in the theme
   (ot_objc_styled), their behaviour FlyDials' still.
 
-Built with the SDK's Pure C profile (tools/build.py purec(): gnu89, Pure
+Built with the SDK's Pure C profile (tools/gemlibs.py purec(): gnu89, Pure
 C's <tos.h>, <ext.h>, <linea.h>, and <aes.h> and <vdi.h> with Pure C's int
 bindings, made by tools/gen-purec.py), as a programmer builds a Pure C
-source with sdk\otcc -mcompat=purec.
+source on GemX: -I/System/GEM/include/compat/purec -include compat/purec.h.
 
 test/: the bare-metal edition's two FlyDials programs (its tests/g10), Pure C programs built
-with otcc -mcompat=purec: FLYTEST.PRG (two alerts) and FLYSHOW.PRG (an
-alert and FlyDials' own dialog, from FLYTEST.RSC), for C:\TESTS\GEM;
-tests/qemu/gem64.py runs them.
+by the Pure C profile (tools/gemlibs.py demos): FLYTEST.PRG (two alerts) and FLYSHOW.PRG (an
+alert and FlyDials' own dialog, from FLYTEST.RSC); the gemlib0 gate
+(tests/qemu/gemlib0.py) runs them.

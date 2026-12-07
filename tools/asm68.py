@@ -2,7 +2,7 @@
 SPDX-License-Identifier: GPL-2.0-or-later
 
 Not a general assembler: G11's programs are written against this module's
-Program class (tests/g11/mkprogs.py), one method an instruction of the few
+Program class (tests/68k/mkprogs.py), one method an instruction of the few
 they use, labels resolved in a second pass, and the result a TOS executable
 (601Ah, its relocation table for every dc.l of a label and every
 move.l/pea of one's absolute address).  The Windows build has no 68000
