@@ -239,8 +239,15 @@ SHARED = ['base0', 'boot0', 'disk0', 'dev0', 'mac0-qemu-tty0', os.path.join('ker
 ALONE = {'prt0'}                            # ippsim.py's printer on 8631, 8632, 9100, 9101, 15353
 
 
+# what a gate writes beside a disk as it runs -- its copy of the disk, the firmware's variables, the host keys it saw,
+# its logs and screenshots: each lane its own, never linked (a link is the same file: hat0 and another gate wrote
+# one run.img, 2026-12-07)
+RUN_FILES = ('run*.img', '*.qcow2', '*.fd', 'known_hosts', '*.log', '*.ppm', '*.png', '*.json', '.gates-key')
+
+
 def link_lane(n):
-    """out-laneN: SHARED's files hard-linked from out (again where out's file is a new one)"""
+    """out-laneN: SHARED's files hard-linked from out (again where out's file is a new one), but a run's own"""
+    import fnmatch
     dst_root = OUT + '-lane%d' % n
     linked = 0
     for top in SHARED:
@@ -250,12 +257,17 @@ def link_lane(n):
             os.makedirs(d, exist_ok=True)
             for f in files:
                 a, b = os.path.join(root, f), os.path.join(d, f)
+                own = any(fnmatch.fnmatch(f, pat) for pat in RUN_FILES)
                 if os.path.exists(b):
-                    if os.path.samefile(a, b):
+                    if not os.path.samefile(a, b):
+                        if own:
+                            continue
+                    elif not own:
                         continue
-                    os.remove(b)
-                os.link(a, b)
-                linked += 1
+                    os.remove(b)                # (a run's file linked before: the lane's own from now)
+                if not own:
+                    os.link(a, b)
+                    linked += 1
     return linked
 
 
