@@ -107,6 +107,7 @@ AREAS = [
     ('tools/devkit.py', 'dev0'), ('tests/dev/', 'dev0'),
     # tools that touch no image
     ('tools/gates.py', ''), ('tools/hypcover.py', ''), ('tools/podonor.py', ''), ('tools/rename-gemx.py', ''),
+    ('tools/mkmanual.py', ''), ('tools/mkref.py', ''),
     ('tools/iso.py', ''),
     # the gates' own helpers
     ('tests/qemu/base0.py', ' '.join(QUICK)), ('tests/qemu/qmpdrive.py', 'gem0d ' + GUI), ('tests/qemu/davsim.py', 'pim1'),
