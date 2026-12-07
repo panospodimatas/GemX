@@ -1,0 +1,226 @@
+# gates.py - which x86 gates a change needs, and running them (X23: a small change tested in minutes, not days)
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+#   py -I tools\gates.py [--since REF]             the gates the change since REF needs (default origin/main;
+#                                                  the working tree's changes counted too), and the disks they boot
+#   py -I tools\gates.py --push [--since REF]      those and the quick set (QUICK): before a push
+#   py -I tools\gates.py --full                    every gate (ALL): before an ISO, and weekly
+#   py -I tools\gates.py GATE...                   just those
+#   ... --run [--no-disks]                         build the disks they boot (tools\mkdisk.py; --no-disks: as they
+#                                                  are), then run the gates one after another; logs in
+#                                                  out\gates-STAMP, a line each, the failed ones' last lines
+#
+# Each changed file is matched against AREAS, in order, by its path's start; the first match gives its gates.  A
+# file no area names gets the quick set and is listed, so the map can be extended.  Documentation alone needs no
+# gate.  A change to what every build shares (the C library, the toolchain's environment, the package pins) asks
+# for the full set.  The other architectures are built, not gated (x64 gates only, for now).
+import datetime, os, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+OUT = os.path.join('D:\\claudelocal', 'gemx', 'out')
+
+# every gate, in the full regression's order (the long-running ax0 last)
+ALL = ('prt0 desk0 gem68 gem0d gem0g gem0j gem0m gem0n app5 app6 app7 atari0 atari1 hat0 boot0 boot1 boot2 disk0 '
+       'base0 lib0 tos0 tos1 usr0 sec0 app0 app1 upd0 gem0a gem0b gem0c gem0e gem0f gem0h gem0i gem0k gem0l snd0 '
+       'gtk0 gemlib0 tvision0 gl0 vid0 net0 usb0 vnc0 dev0 web0 web1 web2 web3 web4 app2 app3 app4 pim0 pim1 app8 '
+       'app9 app10 app11 app12 app13 app14 drv0 objtool0 ax0').split()
+# before every push: the kernel and INIT up, the slots, GEM's windows, the Desktop, an update
+QUICK = 'boot0 disk0 base0 gem0d gem0f upd0'.split()
+# the disk each gate boots (tools\mkdisk.py's arguments); the rest boot base0's
+DISK = {'boot0': 'boot0', 'disk0': 'disk0', 'dev0': 'dev0', 'boot2': 'mac0 qemu tty0'}
+
+GUI = 'gem0d gem0f desk0'
+GTK = 'gem0i gem0j gem0k gem0l gtk0 app2 app3 app4'
+APPS = 'app5 app6 app7 app8 app9 app10 app11 app12 app13 app14'
+KERNEL = 'boot0 boot1 boot2 disk0 base0 upd0 sec0 drv0 objtool0 usb0 net0 snd0 gem0b gem0c'
+WEB = 'web0 web1 web2 web3 web4'
+FULL = '*'
+
+# (path start, gates): the first that matches wins, so the narrow ones come first
+AREAS = [
+    # documentation: no gate
+    ('doc/', ''), ('README.md', ''), ('gem/README.md', ''), ('cli/readme.txt', ''), ('.gitignore', ''),
+    ('tools/toshyp.csv', ''), ('.gitattributes', FULL),
+    # the other architectures: built, not gated
+    ('kernel/arch-aarch64.config', ''), ('kernel/arch-arm.config', ''), ('kernel/arm64.config', ''),
+    ('kernel/rpi.config', ''), ('patches/linux-arm/', ''), ('tools/rpivc04.py', ''), ('tests/mac/', ''),
+    # what every build shares
+    ('patches/musl', FULL), ('tools/sysroot.py', FULL), ('tools/pkg.py', FULL), ('tools/hostw.py', FULL),
+    ('tools/arch.py', FULL), ('tools/fetch.py', FULL), ('tools/pins.txt', FULL), ('tools/winhost/', FULL),
+    # the kernel, the boot and the disks
+    ('kernel/', KERNEL), ('patches/linux/', KERNEL), ('patches/kbuild-win/', KERNEL), ('tools/kernel.py', KERNEL),
+    ('tools/lp64.py', 'objtool0 boot0 base0'), ('tools/firmware.py', 'drv0 boot0 base0'),
+    ('boot/', 'boot0 boot1 boot2 disk0 upd0'), ('tools/efiboot.py', 'boot0 boot1 boot2 disk0 upd0'),
+    ('tools/bootimage.py', 'boot1 boot2'), ('init/bootscreen.c', 'boot1 boot2'),
+    ('tools/mkdisk.py', 'boot0 disk0 base0 upd0 dev0 boot2'), ('tools/verity.py', 'disk0 base0 upd0'),
+    ('tools/fat.py', 'boot0 disk0 base0 upd0'), ('tools/erofs.py', 'boot0 base0'), ('tools/ext4cat.py', 'disk0 base0'),
+    ('patches/e2fsprogs-win/', 'disk0 base0 upd0'), ('tools/mkupdate.py', 'upd0'), ('tools/p256.py', 'upd0 app0 app1'),
+    ('tools/rust.py', GTK),
+    ('tools/userland.py', 'base0 lib0 usr0 sec0 ' + GUI), ('tools/userland.list', 'base0 lib0 usr0 sec0'),
+    # INIT and its services
+    ('init/update.c', 'upd0 base0'), ('init/mediad.c', 'usb0 desk0'), ('init/account.c', 'usr0 base0'),
+    ('init/admind.c', 'usr0 base0'), ('init/sandbox.c', 'sec0 app0 app1'), ('init/sysseal', 'sec0 base0 upd0'),
+    ('init/sessiond.c', 'gem0f usr0 base0'), ('init/settings/', 'net0 gem0m gem0l desk0'),
+    ('init/', 'base0 usr0 sec0 upd0 usb0 net0 gem0f'),
+    # the TOS libraries and the Atari side
+    ('lib/tos/', 'tos0 tos1 lib0 snd0 gem0e gem68'), ('lib/st/', 'tos0 tos1 gem68'), ('lib/pim/', 'pim0 pim1 app5 app6 app7'),
+    ('gem/gem68/', 'gem68 atari0 atari1'), ('third_party/musashi/', 'gem68 atari0'), ('tools/asm68.py', 'gem68 atari0'),
+    ('tools/m68kmake.py', 'gem68 atari0'), ('third_party/emutos-fonts/', 'gem68 gem0d'),
+    ('gem/hatari/', 'hat0 atari1'), ('recipes/hatari/', 'hat0 atari1'), ('third_party/hatari-dsp/', 'hat0 atari1'),
+    ('tools/gen-purec.py', 'tos1'), ('cli/', 'gem0g tos0'),
+    # GEM: the server, the libraries, the Desktop and its parts
+    ('gem/server/', 'gem0a gem0b gem0c gem0d gem0n vnc0 ' + GUI), ('gem/kbd/', 'gem0n gem0c'),
+    ('tools/genkbd.py', 'gem0n gem0c'), ('tools/mkkbd.py', 'gem0n gem0c'),
+    ('gem/lib/', 'gem0d gem0e gemlib0 desk0 app1 ax0 ' + GUI), ('gem/acc/', 'gem0d desk0'),
+    ('gem/desktop/', 'desk0 gem0f app1 usb0 gem0m'), ('gem/icons/', 'desk0 gem0f'), ('tools/mkicons.py', 'desk0 gem0f'),
+    ('gem/themes/', 'gem0l gem0m desk0'), ('gem/login/', 'usr0 gem0f'), ('gem/openurl/', 'web1 app8'),
+    ('gem/lang/', 'gem0m desk0'), ('tools/msgfmt.py', 'gem0m desk0'), ('tools/mkmo.py', 'gem0m desk0'),
+    ('tools/msgpo.py', 'gem0m desk0'), ('tools/l10nfill.py', 'gem0m desk0'), ('recipes/l10n/', 'gem0m desk0'),
+    ('gem/console/', 'gem0g tvision0'), ('gem/sdl3/', 'gem0h hat0 atari1'),
+    ('gem/gdk/', GTK), ('gem/gtk/', GTK), ('gem/wpe/', WEB), ('fonts/', 'gem0d gem0m desk0 prt0'),
+    ('tools/gemx.py', 'gem0a gem0d gem0e tos0 ' + GUI), ('tools/mkgbx.py', 'app0 app1'), ('tools/gxrun.py', 'app0 app1 lib0'),
+    # the GEM libraries beyond gemlib, Turbo Vision
+    ('third_party/cflib/', 'gemlib0'), ('third_party/windom/', 'gemlib0'), ('third_party/flydials/', 'gemlib0'),
+    ('tools/gemlibs.py', 'gemlib0'), ('third_party/tvision/', 'tvision0'), ('tools/tvision.py', 'tvision0'),
+    # GemX's own applications, on AESXCL
+    ('apps/screenshot/', 'app9'), ('apps/activity/', 'app9'), ('apps/archives/', 'app10'), ('apps/preview/', 'app8'),
+    ('apps/movies/', 'app11'), ('apps/music/', 'app12'), ('apps/calendar/', 'app5'), ('apps/contacts/', 'app6'),
+    ('apps/reminders/', 'app7'), ('apps/notes/', 'app7'), ('apps/pimui/', 'app5 app6 app7 pim1'),
+    ('apps/netsurf/', 'app13 web1'), ('apps/notepad/', 'app14'), ('tools/axnotepad.py', 'app14'),
+    ('tools/aesxcl.py', 'ax0 gem0m ' + APPS), ('tools/axapps.py', APPS), ('tools/pim.py', 'pim0 pim1 app5 app6 app7'),
+    ('tools/cc.py', 'app3 app4 app13 tvision0 web0 pim0'),
+    # the ported programs and their libraries
+    ('recipes/abiword/', 'app3'), ('recipes/wv/', 'app3'), ('tools/abiword.py', 'app3'), ('recipes/gnumeric/', 'app2'),
+    ('recipes/claws/', 'app4'), ('recipes/libetpan/', 'app4'), ('tools/mail.py', 'app4'),
+    ('recipes/netsurf-wpe/', 'web1 web4'), ('recipes/netsurf/', 'app13 web1 web4'), ('tools/netsurf.py', 'app13 web1 web4'),
+    ('tools/nsgen.py', 'app13 web1'), ('recipes/wpe/', WEB), ('tools/wpegem.py', WEB), ('tools/wpepatch.py', WEB),
+    ('recipes/mesa/', 'gl0 vid0 gem0h web0'), ('recipes/alsa-lib/', 'snd0 app11 app12 atari1'),
+    ('recipes/openssh/', 'base0 sec0 usr0'), ('recipes/openssl/', 'base0 net0 app4 pim1 web0'),
+    ('recipes/dhcpcd/', 'net0'), ('recipes/mc/', 'gem0g'), ('recipes/bash/', 'base0 gem0g'),
+    ('recipes/ncurses/', 'gem0g tvision0'), ('recipes/readline/', 'base0 gem0g'), ('recipes/slang/', 'gem0g'),
+    ('recipes/', 'base0 lib0 ' + GTK),
+    ('tools/mesonw.py', GTK), ('tools/pkgconf.py', GTK), ('tools/intltool.py', GTK), ('tools/gresources.py', GTK),
+    ('tools/gschemas.py', GTK), ('tools/gvdb.py', GTK), ('tools/gioquery.py', GTK), ('tools/xgettext.py', 'gem0m'),
+    ('tools/devkit.py', 'dev0'), ('tests/dev/', 'dev0'),
+    # tools that touch no image
+    ('tools/gates.py', ''), ('tools/hypcover.py', ''), ('tools/podonor.py', ''), ('tools/rename-gemx.py', ''),
+    ('tools/iso.py', ''),
+    # the gates' own helpers
+    ('tests/qemu/base0.py', ' '.join(QUICK)), ('tests/qemu/qmpdrive.py', 'gem0d ' + GUI), ('tests/qemu/davsim.py', 'pim1'),
+    ('tests/qemu/ippsim.py', 'prt0'), ('tests/qemu/pwg.py', 'prt0'), ('tests/qemu/mailsim.py', 'app4'),
+    ('tests/qemu/ax0cases.py', 'ax0'), ('tests/qemu/atarihdd.py', 'atari1'), ('tests/qemu/atarirun.py', ''),
+    ('tests/qemu/g5-input.txt', 'gem0d'), ('tools/g5mkrsc.py', 'gem0d'),
+    ('tests/68k/', 'gem68'), ('tests/g5/', 'gem0d'), ('tests/gem/', 'gem0d'), ('tests/gtk/', 'gem0i'),
+    ('tests/lib/', 'lib0'), ('tests/pim/', 'pim0'), ('tests/tos/', 'tos0 tos1'), ('tests/web/', 'web0'),
+    ('tests/gpu/', 'gl0'), ('tests/boot/', 'boot0'),
+]
+
+
+def git(*args):
+    return subprocess.run(['git', '-C', REPO] + list(args), capture_output=True, text=True, check=True).stdout
+
+
+def changed(since):
+    """the files changed since SINCE, committed or not (renames: both names)"""
+    names = set(git('diff', '--name-only', since + '...HEAD').split())
+    names |= set(git('diff', '--name-only', 'HEAD').split())
+    names |= set(git('ls-files', '--others', '--exclude-standard').split())
+    return sorted(names)
+
+
+def gates_for(path):
+    """(gates, known): the gates PATH needs; known False when no area names it"""
+    gate = os.path.basename(path)[:-3] if path.startswith('tests/qemu/') and path.endswith('.py') else None
+    if gate in ALL:
+        return [gate], True
+    for start, gates in AREAS:
+        if path == start or path.startswith(start):
+            return (list(ALL) if gates == FULL else gates.split()), True
+    return list(QUICK), False
+
+
+def choose(files):
+    """the gates FILES need, in ALL's order, and the files no area names"""
+    want, unknown = set(), []
+    for f in files:
+        g, known = gates_for(f)
+        want |= set(g)
+        if not known:
+            unknown.append(f)
+    return [g for g in ALL if g in want], unknown
+
+
+def disks_for(gates):
+    order = ['base0', 'boot0', 'disk0', 'dev0', 'mac0 qemu tty0']
+    need = {DISK.get(g, 'base0') for g in gates if g != 'objtool0'} | ({'base0'} if 'objtool0' in gates else set())
+    return [d for d in order if d in need]
+
+
+def run(gates, build_disks):
+    stamp = datetime.datetime.now().strftime('%m%d-%H%M')
+    logs = os.path.join(OUT, 'gates-' + stamp)
+    os.makedirs(logs, exist_ok=True)
+    py = [sys.executable, '-I']
+
+    def step(name, cmd):
+        log = os.path.join(logs, name + '.log')
+        with open(log, 'w', encoding='utf-8', errors='replace') as f:
+            rc = subprocess.run(cmd, cwd=REPO, stdout=f, stderr=subprocess.STDOUT).returncode
+        last = open(log, encoding='utf-8', errors='replace').read().strip().split('\n')[-1:]
+        print('%-10s %s  %s' % (name, 'ok    ' if rc == 0 else 'FAILED', (last or [''])[0][:110]), flush=True)
+        return rc
+    if 'ax0' in gates or any(g in APPS.split() for g in gates):
+        if step('aesxcl', py + [os.path.join(HERE, 'aesxcl.py'), 'all']):
+            sys.exit('gates: AESXCL did not build: ' + logs)
+    if build_disks:
+        for d in disks_for(gates):
+            if step('mkdisk-' + d.replace(' ', '-'), py + [os.path.join(HERE, 'mkdisk.py')] + d.split()):
+                sys.exit('gates: the disk %s did not build: %s' % (d, logs))
+    failed = [g for g in gates if step(g, py + [os.path.join(REPO, 'tests', 'qemu', g + '.py')])]
+    print('gates: %d of %d passed%s; logs in %s' % (len(gates) - len(failed), len(gates),
+                                                   (', failed: ' + ' '.join(failed)) if failed else '', logs))
+    return 1 if failed else 0
+
+
+def main(argv):
+    since, push, full, go, disks, named = 'origin/main', False, False, False, True, []
+    it = iter(argv)
+    for a in it:
+        if a == '--since':
+            since = next(it, None) or sys.exit('gates: --since REF')
+        elif a == '--push':
+            push = True
+        elif a == '--full':
+            full = True
+        elif a == '--run':
+            go = True
+        elif a == '--no-disks':
+            disks = False
+        elif a in ALL:
+            named.append(a)
+        else:
+            sys.exit('gates: %s: not a gate or an option (see the head of tools\\gates.py)' % a)
+    if full:
+        gates, why = list(ALL), 'the full set'
+    elif named:
+        gates, why = [g for g in ALL if g in named], 'as named'
+    else:
+        files = changed(since)
+        gates, unknown = choose(files)
+        if push:
+            gates = [g for g in ALL if g in set(gates) | set(QUICK)]
+        why = '%d files changed since %s%s' % (len(files), since, ', and the quick set' if push else '')
+        for f in unknown:
+            print('gates: %s: no area names it (the quick set for it; extend AREAS)' % f)
+    print('gates (%s): %s' % (why, ' '.join(gates) or 'none'))
+    if gates:
+        print('disks: ' + ', '.join(disks_for(gates)))
+    if go and gates:
+        return run(gates, disks)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
