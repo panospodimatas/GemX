@@ -450,12 +450,28 @@ static void button(int16_t b)
     if (getenv("GEMTRACE_INPUT"))           /* each change of the buttons, where, and who has the mouse */
         printf("GEM: buttons %d (were %d) at %d %d, focus %d, mouse owner %d\n", b, was, gs->mx, gs->my, gs->focus,
                wind_mouse_owner()), fflush(stdout);
-    if (!(b & 1) && wind_release())
+    /* a press the menu or the screen manager took: its release theirs too, not a click for the program under it
+     * (Calamus waits for the button to go up: its menu's Quit came to it as a press on its desktop, 2026-12-07) */
+    static int16_t taken;
+    if (!(b & 1) && wind_release()) {
+        taken &= b;
         return;                                 /* a drag of the screen manager's ended */
-    if ((b & ~was) && wind_mouse_owner() < 0 && menu_press(gs->mx, gs->my))
+    }
+    if ((b & ~was) && wind_mouse_owner() < 0 && menu_press(gs->mx, gs->my)) {
+        taken |= (int16_t)(b & ~was);
         return;                                 /* a press on the menu bar or an open menu */
-    if ((b & ~was) && wind_press(gs->mx, gs->my))
+    }
+    if ((b & ~was) && wind_press(gs->mx, gs->my)) {
+        taken |= (int16_t)(b & ~was);
         return;                                 /* a press on a frame: the screen manager's */
+    }
+    int16_t up = (int16_t)(was & ~b);
+    if (up & taken) {                           /* (with another button's change: that one the program's still) */
+        int only = !(up & ~taken) && !(b & ~was);
+        taken &= (int16_t)~up;
+        if (only)
+            return;
+    }
     int mo = wind_mouse_owner();
     int i = mo >= 0 ? mo : gs->focus;
     static int desk_press = -1;                 /* a press on the desktop: its owner's until let go */
@@ -518,6 +534,40 @@ static void record(int16_t kind, long value)
     }
 }
 
+/* Ctrl+Alt+Esc: the program that holds the screen or the mouse -- else the one with the keys -- ended: asked
+ * (SIGTERM), then made to (SIGKILL) two seconds on if it still runs; its windows, locks and menu go with its
+ * connection (gone).  A program that hangs holding wind_update froze every program's drawing, and one that reads
+ * the ST's hardware itself (Pure C's debugger: its own menu bar, the mouse from the IKBD's vectors) had no way
+ * out: the system looked frozen (2026-12-07).  The Desktop and the desk accessories are never ended so */
+static long fq_pid;
+static struct timeval fq_at;
+
+static void force_quit(void)
+{
+    int i = wind_update_owner() > 0 ? wind_update_owner() : wind_mouse_owner() > 0 ? wind_mouse_owner() : gs->focus;
+    if (i <= 0 || i >= GEM_SLOTS || !registered[i] || gem_is_acc(i) || !strncmp(gs->slot[i].name, "DESKTOP", 7) ||
+        gs->slot[i].pid <= 0)
+        return;
+    printf("GEM: Ctrl+Alt+Esc: %.8s (slot %d, process %d) ended\n", gs->slot[i].name, i, (int)gs->slot[i].pid);
+    fflush(stdout);
+    fq_pid = gs->slot[i].pid;
+    gettimeofday(&fq_at, NULL);
+    kill((pid_t)fq_pid, SIGTERM);
+}
+
+static void force_quit_tick(void)
+{
+    if (!fq_pid)
+        return;
+    struct timeval now;
+    gettimeofday(&now, NULL);
+    if ((now.tv_sec - fq_at.tv_sec) * 1000000L + (now.tv_usec - fq_at.tv_usec) < 2000000L)
+        return;
+    if (kill((pid_t)fq_pid, 0) == 0)
+        kill((pid_t)fq_pid, SIGKILL);
+    fq_pid = 0;
+}
+
 static void take_input(void)
 {
     for (;;) {
@@ -548,6 +598,12 @@ static void take_input(void)
             record(3, (long)e.b << 16 | (uint16_t)e.a);
             int mo = wind_mouse_owner();
             int f = mo >= 0 ? mo : gs->focus;       /* BEG_MCTRL's holder takes the keys too, as MultiTOS's */
+            if (((e.a >> 8) & 0xFF) == 0x01 && (gs->kstate & 12) == 12) {
+                force_quit();                       /* Ctrl+Alt+Esc */
+                break;
+            }
+            if (e.a && menu_escape(e.a))
+                break;                              /* an open menu closed */
             if (alive(f) && e.a && menu_accel(f, e.a, e.b))
                 break;                              /* a menu item's key: chosen, MN_SELECTED sent (D130) */
             if (alive(f) && !e.a && !e.c && !gs->slot[f].pc_wanted)
@@ -864,6 +920,38 @@ static void stop_on(int sig)
  * windows and locks gone at once, its slot free */
 static void gone(int i)
 {
+    /* the cursor as it was before the program: its hides taken back (a program that hid it and then crashed, or
+     * was ended, left it hidden for everyone), its form the arrow again if it was the last to set one */
+    int cur = 0;
+    int32_t share = __atomic_exchange_n(&gs->slot[i].cur_hide, 0, __ATOMIC_ACQ_REL);
+    if (share > 0) {
+        if (__atomic_sub_fetch(&gs->cur_hide, share, __ATOMIC_ACQ_REL) < 0)
+            __atomic_store_n(&gs->cur_hide, 0, __ATOMIC_RELEASE);
+        cur = 1;
+    }
+    if (gs->form_owner == i) {
+        static const int16_t arrow[37] = {      /* vdiinput.c's arrow, the AES's ARROW: the mask white, the data black */
+            0, 1, 1, 0, 1,                      /* (aes.c's hot spot for ARROW: 0, 1) */
+            (int16_t)0xC000, (int16_t)0xE000, (int16_t)0xF000, (int16_t)0xF800, (int16_t)0xFC00, (int16_t)0xFE00,
+            (int16_t)0xFF00, (int16_t)0xFF80, (int16_t)0xFFC0, (int16_t)0xFFE0, (int16_t)0xFE00, (int16_t)0xEF00,
+            (int16_t)0xCF00, (int16_t)0x8780, 0x0780, 0x0380,
+            0x0000, 0x4000, 0x6000, 0x7000, 0x7800, 0x7C00, 0x7E00, 0x7F00,
+            0x7F80, 0x7C00, 0x6C00, 0x4600, 0x0600, 0x0300, 0x0300, 0x0000,
+        };
+        memcpy((void *)gs->cur_form, arrow, sizeof(arrow));
+        gs->form_owner = 0;
+        __atomic_add_fetch(&gs->form_seq, 1, __ATOMIC_ACQ_REL);
+        cur = 1;
+    }
+    if (cur) {
+        __atomic_add_fetch(&gs->cur_seq, 1, __ATOMIC_ACQ_REL);
+        cursor();
+    }
+    /* an Atari program ("NAME (68K)"), or any program ended without appl_exit: the whole screen drawn again, as
+     * TOS's desktop does when a program returns -- what it drew outside its windows (alerts, form_dial boxes, a
+     * file selector, a picture over the whole screen) gone with it */
+    size_t tl = strnlen(gs->slot[i].title, sizeof(gs->slot[i].title));
+    int again = registered[i] || (tl > 0 && gs->slot[i].title[tl - 1] == ')');
     if (registered[i]) {
         menu_gone(i);
         wind_gone(i);
@@ -879,6 +967,8 @@ static void gone(int i)
     conns[i] = -1;
     memset(&gs->slot[i], 0, sizeof(gs->slot[i]));
     __atomic_store_n(&gs->slot[i].state, GEM_FREE, __ATOMIC_RELEASE);
+    if (again)
+        wind_redraw_screen();
 }
 
 /* a new connection, given a free slot (none: closed) */
@@ -1434,6 +1524,7 @@ int main(int argc, char **argv)
         take_input();
         cursor();
         menu_keyb_tick();
+        force_quit_tick();
         for (int i = 1; i < GEM_SLOTS; i++) {
             if (__atomic_load_n(&gs->slot[i].state, __ATOMIC_ACQUIRE) == GEM_ASKED)
                 handle(i);

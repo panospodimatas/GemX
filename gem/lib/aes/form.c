@@ -447,10 +447,12 @@ short aes_form_alert(short defbut, const char *text)
      * another program's window) */
     wind_update(BEG_UPDATE);
     wind_update(BEG_MCTRL);
+    aes_alert_mouse(1);
     aes_form_dial(FMD_START, 0, 0, 0, 0, x, y, ww, hh);
     aes_objc_draw(t, ROOT, MAX_DEPTH, (short)(x - 3), (short)(y - 3), (short)(ww + 6), (short)(hh + 6));
     short r = (short)(aes_form_do(t, 0) & 0x7FFF);
     aes_form_dial(FMD_FINISH, 0, 0, 0, 0, x, y, ww, hh);
+    aes_alert_mouse(0);
     wind_update(END_MCTRL);
     wind_update(END_UPDATE);
     return r >= firstbut && r < firstbut + nb ? (short)(r - firstbut + 1) : 0;

@@ -1745,6 +1745,17 @@ int menu_accel(int slot, int16_t key, int16_t ks)
     return 0;
 }
 
+/* Escape while a menu is down: the menu up, nothing chosen.  An open menu holds the screen (wind_hold) -- every
+ * program's drawing waits for it -- and only a click closed it: a menu opened by a stray click looked like a frozen
+ * screen (2026-12-07) */
+int menu_escape(int16_t key)
+{
+    if (open_.title < 0 || ((key >> 8) & 0xFF) != 0x01)
+        return 0;
+    close_menu(0);
+    return 1;
+}
+
 /* the menu bar's owner, -1 none */
 int menu_owner(void)
 {

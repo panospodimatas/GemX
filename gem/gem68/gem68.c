@@ -28,6 +28,7 @@
 #include <strings.h>
 #include <sys/mman.h>
 #include <sys/time.h>
+#include <gemsys.h>
 #include "codepages.h"                  /* the bare-metal edition's code pages, as GemX carries them */
 #include "gem68.h"
 #include "m68k.h"
@@ -67,6 +68,15 @@ static int is_ram(uint32_t a)
     return a < RAMTOP && !(a >= IO_BASE && a < FASTRAM);
 }
 
+/* Hardware a Falcon030 has not: a bus error, as there -- how programs learn it is missing.  The SFP004's
+ * registers (FFFA40h-FFFA5Fh, the Mega ST's FPU card): a program that writes them and gets no bus error takes the
+ * card for there and waits on it for ever (Calamus 1.09N, its probe at start, 2026-12-07) */
+static int absent(unsigned int a)
+{
+    a &= 0xFFFFFFu;
+    return a >= 0xFFFA40u && a < 0xFFFA60u;
+}
+
 /* GEM68WATCH=ADDR (hex), a debugging aid: each read and write of the long there, its value and the PC, on stderr */
 static uint32_t watch_at = 1;               /* (1: not yet asked; 0: none) */
 
@@ -84,6 +94,8 @@ static void watched(const char *how, unsigned int a, int size, unsigned int v)
 unsigned int m68k_read_memory_8(unsigned int a)
 {
     unsigned int v = is_ram(a) ? G.mem[a] : 0xFF;
+    if (!is_ram(a) && absent(a))
+        m68k_pulse_bus_error();
     if (watch_at)
         watched("read", a, 1, v);
     return v;
@@ -92,6 +104,8 @@ unsigned int m68k_read_memory_8(unsigned int a)
 unsigned int m68k_read_memory_16(unsigned int a)
 {
     unsigned int v = is_ram(a) ? rw(a) : 0xFFFF;
+    if (!is_ram(a) && absent(a))
+        m68k_pulse_bus_error();
     if (watch_at)
         watched("read", a, 2, v);
     return v;
@@ -100,6 +114,8 @@ unsigned int m68k_read_memory_16(unsigned int a)
 unsigned int m68k_read_memory_32(unsigned int a)
 {
     unsigned int v = is_ram(a) ? rl(a) : 0xFFFFFFFFu;
+    if (!is_ram(a) && absent(a))
+        m68k_pulse_bus_error();
     if (watch_at)
         watched("read", a, 4, v);
     return v;
@@ -109,24 +125,36 @@ void m68k_write_memory_8(unsigned int a, unsigned int v)
 {
     if (watch_at)
         watched("write", a, 1, v);
+    if (!is_ram(a) && absent(a))
+        m68k_pulse_bus_error();
     if (is_ram(a))
         G.mem[a] = (uint8_t)v;
+    if (a - SCREEN < G.fb_bytes)
+        g68_screen_wrote(a - SCREEN, 1);
 }
 
 void m68k_write_memory_16(unsigned int a, unsigned int v)
 {
     if (watch_at)
         watched("write", a, 2, v);
+    if (!is_ram(a) && absent(a))
+        m68k_pulse_bus_error();
     if (is_ram(a))
         ww(a, (uint16_t)v);
+    if (a - SCREEN < G.fb_bytes)
+        g68_screen_wrote(a - SCREEN, 2);
 }
 
 void m68k_write_memory_32(unsigned int a, unsigned int v)
 {
     if (watch_at)
         watched("write", a, 4, v);
+    if (!is_ram(a) && absent(a))
+        m68k_pulse_bus_error();
     if (is_ram(a))
         wl(a, v);
+    if (a - SCREEN < G.fb_bytes)
+        g68_screen_wrote(a - SCREEN, 4);
 }
 
 unsigned int m68k_read_disassembler_8(unsigned int a) { return m68k_read_memory_8(a); }
@@ -197,6 +225,15 @@ int g68_shrink(uint32_t blk, uint32_t bytes)
 {
     bytes = (bytes + 15) & ~15u;
     if (blk == TPA_START || (ntpa && blk == tpa[ntpa - 1].bp)) {
+        /* the program's own TPA, nothing Malloc'd yet, its stack moved into what it keeps: the rest up to p_hitpa
+         * free, as TOS's Mshrink gives it -- the 64 KiB below SCREEN were kept for the first stack only.  HiSoft
+         * BASIC's programs keep all but 4 KiB and Malloc from those ("Out of memory in module MALLOC",
+         * 2026-12-07); a program still on its first stack keeps the guard */
+        if (blk == TPA_START && !ntpa && G.heap_end == SCREEN - 0x10000) {
+            uint32_t usp = m68k_get_reg(NULL, M68K_REG_USP);
+            if (usp > blk && usp <= blk + bytes)
+                G.heap_end = SCREEN;
+        }
         G.heap_next = blk + bytes < G.heap_end ? blk + bytes : G.heap_end;     /* (not past what is free) */
         return 0;
     }
@@ -311,6 +348,7 @@ static int trap_cb(int n)
     if (!ours(n))
         return 0;
     g68_tick();
+    g68_screen_flush();                     /* the screen's memory written before the call: shown (aes68.c) */
     answer_trap(n, m68k_get_reg(NULL, M68K_REG_A7));
     return 1;
 }
@@ -467,6 +505,9 @@ static int illegal_cb(int opcode)
     return 0;                               /* the program's ILLEGAL: its vector (ours: the bombs) */
 }
 
+static const m68k_register_t scratch_regs[5] = { M68K_REG_D1, M68K_REG_D2, M68K_REG_A0, M68K_REG_A1, M68K_REG_A2 };
+static uint32_t call_scratch[5];             /* the last call's, for g68_keep_scratch */
+
 /* a routine of the program's called now, from a native call (a USERDEF's
  * drawing): its registers kept, arg pushed, run until it returns */
 uint32_t g68_call(uint32_t addr, uint32_t arg)
@@ -490,9 +531,20 @@ uint32_t g68_call(uint32_t addr, uint32_t arg)
                                              * this loop gave up, and its times added up from test to test */
     }
     uint32_t d0 = m68k_get_reg(NULL, M68K_REG_D0);
+    for (int r = 0; r < 5; r++)
+        call_scratch[r] = m68k_get_reg(NULL, scratch_regs[r]);
     m68k_set_context(saved);
     calling = was_calling;
     return d0;
+}
+
+/* the routine's D1, D2, A0, A1, A2 into the caller's registers: a trap's (Supexec's) scratch registers come back as
+ * the routine left them on TOS -- HiSoft BASIC's TIMER Supexecs "move.l $4BA,d2" and reads D2 after the trap; with
+ * every register put back it read 0 for ever, its delays never ended (HANOIDEM, 2026-12-07) */
+void g68_keep_scratch(void)
+{
+    for (int r = 0; r < 5; r++)
+        m68k_set_reg(scratch_regs[r], call_scratch[r]);
 }
 
 /* Pexec 4 and 6 (go): a program Pexec 3 loaded, or a basepage Pexec 5 or 7 made and the parent filled (HiSoft
@@ -530,6 +582,7 @@ uint32_t g68_pexec_go(int mode, uint32_t bp)
     while (calling && !G.ended) {
         m68k_execute(20000);
         g68_tick();
+        g68_screen_tick();
         g68_signals();
     }
     int code = calling ? G.exit_code : 0;   /* (an RTS: 0) */
@@ -721,6 +774,15 @@ uint32_t g68_pexec_load(int mode, const char *path, uint32_t tail, uint32_t env)
     return bp;
 }
 
+/* The screen's planes as vq_extnd tells them: 1, the ST's high resolution, as Getrez (2), Line-A and the screen's
+ * memory tell it -- every program the same machine.  Not 4: a program sizing a screen buffer of its own from them
+ * out of a heap of a fixed size found 384 KiB at 1024x768 for the ST's 32000 bytes and did not start (CircuitMaker
+ * 2.01a, a 400000-byte heap, 2026-12-06); a list of such programs would miss every other one the user copies */
+static int screen_planes(void)
+{
+    return 1;
+}
+
 /* the program loaded at TPA_START + 256, its basepage before it -> 0, or an error to say */
 static const char *load(const char *path, const char *tail, int nargs, char **args)
 {
@@ -745,6 +807,7 @@ static const char *load(const char *path, const char *tail, int nargs, char **ar
     uint32_t prgflags = rd32(img + 22);
     G.prgflags = prgflags;
     G.fast_end = RAMTOP;
+    G.planes = screen_planes();
     if (28 + tlen + dlen > (uint32_t)size || TPA_START + 256 + tlen + dlen + blen > SCREEN - 0x10000) {
         free(img);
         return "too big";
@@ -842,6 +905,9 @@ int main(int argc, char **argv)
     G.start_us = g68_now_us();
     snprintf(G.prog, sizeof(G.prog), "%s", argv[1]);
     snprintf(G.dir, sizeof(G.dir), "%s", G.prog);
+    char *own = realpath(argv[1], NULL);    /* the AES's name the program's (appl_search, the dock), not GEM68's */
+    gemsys_set_own_path(own ? own : argv[1]);
+    free(own);
     char *b = strrchr(G.dir, '/') ? strrchr(G.dir, '/') : strrchr(G.dir, '\\');   /* (GemX: a Linux path) */
     if (b)
         *b = 0;
@@ -896,6 +962,7 @@ int main(int argc, char **argv)
         }
         m68k_execute(20000);
         g68_tick();
+        g68_screen_tick();
         g68_signals();                      /* the program's signal handlers (mint68.c) */
     }
     return G.exit_code & 0xFF;

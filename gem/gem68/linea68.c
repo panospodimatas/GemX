@@ -223,12 +223,22 @@ void linea(uint16_t op)
 		m68k_set_reg(M68K_REG_A0, LINEA_VARS);
 		m68k_set_reg(M68K_REG_A1, LINEA_VARS + 0x100);
 		m68k_set_reg(M68K_REG_A2, LINEA_VARS + 0x200);
+		/* the screen's memory (SCREEN): one plane, as the high resolution's, the display's size -- a program
+		 * drawing its windows into it by VWRAP (ALICE) is shown in them (aes68.c g68_screen_flush) */
+		int w = Vdiesc && Vdiesc->v_rez_hz > 0 ? Vdiesc->v_rez_hz : 640;
+		int h = Vdiesc && Vdiesc->v_rez_vt > 0 ? Vdiesc->v_rez_vt : 400;
+		uint32_t wrap = (uint32_t)(w + 15) / 16 * 2;
+		if (wrap * (uint32_t)h > ROM_BASE - SCREEN)
+			h = (int)((ROM_BASE - SCREEN) / wrap);
+		G.fb_wrap = wrap, G.fb_h = (uint32_t)h, G.fb_bytes = wrap * (uint32_t)h;
 		ww(V(VPLANES), 1);
-		ww(V(VWRAP), 80);
+		ww(V(VWRAP), (uint16_t)wrap);
 		ww(LINEA_VARS - 46, 16);	/* v_cel_ht: the text cell, 8 by 16 */
-		ww(LINEA_VARS - 44, 79);	/* v_cel_mx: 80 columns */
-		ww(LINEA_VARS - 42, 24);	/* v_cel_my: 25 rows */
-		ww(LINEA_VARS - 12, 640), ww(LINEA_VARS - 4, 400);	/* v_rez_hz, v_rez_vt */
+		ww(LINEA_VARS - 44, (uint16_t)(w / 8 - 1));	/* v_cel_mx, v_cel_my: the columns, rows */
+		ww(LINEA_VARS - 42, (uint16_t)(h / 16 - 1));
+		ww(LINEA_VARS - 40, (uint16_t)(wrap * 16));	/* v_cel_wr: a text line's bytes */
+		ww(LINEA_VARS - 12, (uint16_t)w), ww(LINEA_VARS - 4, (uint16_t)h);	/* v_rez_hz, v_rez_vt */
+		ww(LINEA_VARS - 2, (uint16_t)wrap);	/* bytes_lin */
 		wl(LINEA_VARS - 22, font68[2]);				/* the current font: 8x16 */
 		return;
 	}

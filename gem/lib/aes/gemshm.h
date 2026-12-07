@@ -58,6 +58,8 @@ struct gem_slot {
     uint32_t         ukeys[GEM_KEYS];       /* N7j: each key's character as Unicode, 0 none (D19) */
     uint32_t         khead, klen;
     uint32_t         ukey;                  /* N7j: the Unicode of the key evnt_multi/evnt_keybd gave last */
+    volatile int32_t cur_hide;              /* its share of gem_state's cur_hide, taken back when it ends: a program
+                                             * gone with the cursor hidden (M_OFF, then a crash) no longer hides it */
     int16_t          ukey_word;             /* N7j: that key's word, to know it again (objc_edit) */
     uint32_t         pckeys[GEM_KEYS];      /* X15: each key's PC key, its Linux keycode, the modifiers above (PCK_*) */
     uint32_t         pckey;                 /* X15: the PC key of the key evnt_multi/evnt_keybd gave last (ot_key_pc) */
@@ -85,6 +87,7 @@ struct gem_state {
     volatile uint32_t cur_seq, cur_done;    /* changes asked, changes made */
     volatile uint32_t form_seq;             /* cur_form changed */
     int16_t          cur_form[37];          /* vsc_form's 37 words */
+    volatile int16_t form_owner;            /* the slot that set cur_form; when it ends, the arrow again */
     /* the appearance theme GEM.PRG chose, for every program's AES (G6c,
      * D73): its file, "" the built-in defaults; its accent */
     char             theme[160];

@@ -365,6 +365,7 @@ static const uint16_t forms[8][2][16] = {
 static const short hot[8][2] = { { 0, 1 }, { 4, 8 }, { 8, 8 }, { 2, 1 }, { 8, 7 }, { 6, 6 }, { 8, 8 }, { 8, 8 } };
 
 static MFORM now_form, prev_form, saved_form;
+static int now_set;                         /* a form given: graf_mouse called once */
 
 static int screen_w = 640, screen_h = 480;
 
@@ -562,8 +563,39 @@ static short do_graf_mouse(short what, const MFORM *user)
     }
     prev_form = now_form;
     now_form = f;
+    now_set = 1;
     vsc_form(h, &f);
     return 1;
+}
+
+/* form_alert's mouse, as TOS's ct_mouse: the arrow while the alert is up,
+ * the program's own form back after (WORKS's busy bee over its "modified?");
+ * shown even if the program hid it -- its own hides undone for the alert,
+ * done again after (Publisher's M_OFF at its start: its "PUBLISH.WID not
+ * found" had no mouse to answer it with, 2026-12-07) */
+void aes_alert_mouse(int up)
+{
+    static MFORM keep, keep_prev;
+    static int had, hides;
+    short h = screen_handle();
+    if (up) {
+        had = now_set;
+        keep = now_form;
+        keep_prev = prev_form;
+        do_graf_mouse(0, NULL);
+        hides = 0;
+        if (gs && slot > 0 && slot < GEM_SLOTS)
+            for (int n = __atomic_load_n(&gs->slot[slot].cur_hide, __ATOMIC_ACQUIRE); n > 0 && hides < 64; n--)
+                v_show_c(h, 1), hides++;
+    } else {
+        if (had) {
+            now_form = keep;
+            prev_form = keep_prev;
+            vsc_form(h, &keep);
+        }
+        for (; hides > 0; hides--)
+            v_hide_c(h);
+    }
 }
 
 /* appl_getinfo's answers, by type: 1 and four words, or 0. */

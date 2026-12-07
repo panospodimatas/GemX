@@ -457,11 +457,16 @@ uint32_t xbios68(uint32_t sp)
         return ym68(sp);
     case 24: case 25: case 26: case 27: case 31: case 33: case 35:
         return 0;                           /* Bioskeys .. Kbrate: nothing attached */
-    case 34: {                              /* Kbdvbase: the keyboard's vectors, nobody's */
+    case 34: {                              /* Kbdvbase: the keyboard's vectors, an RTS each until the program sets
+                                             * one -- set once: a second Kbdvbase took back what the program set */
+        static int made;
         uint32_t v = OSAREA + 0xC0;
-        for (int i = 0; i < 9; i++)
-            wl(v + 4u * i, ROM_BASE + 0x50);
-        ww(ROM_BASE + 0x50, 0x4E75);        /* RTS */
+        if (!made) {
+            for (int i = 0; i < 9; i++)
+                wl(v + 4u * i, ROM_BASE + 0x50);
+            ww(ROM_BASE + 0x50, 0x4E75);    /* RTS */
+            made = 1;
+        }
         return v;
     }
     case 37:                                /* Vsync: a fiftieth of a second */
@@ -473,6 +478,7 @@ uint32_t xbios68(uint32_t sp)
         uint32_t sr = m68k_get_reg(NULL, M68K_REG_SR);
         m68k_set_reg(M68K_REG_SR, sr | 0x2000);
         uint32_t d0 = g68_call(f, 0);
+        g68_keep_scratch();                 /* its D1-D2/A0-A2 the caller's, as TOS leaves them */
         m68k_set_reg(M68K_REG_SR, sr);
         return d0;
     }

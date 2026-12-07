@@ -450,6 +450,27 @@ static void message(int to, int16_t type, int16_t h, struct wrect r)
     gem_message(to, m);
 }
 
+/* The strips of the desktop the one before kept out of its work area -- the
+ * Desktop's dock -- while another program has the desktop (WF_NEWDESK: an
+ * Atari program's own, Calamus's, 2026-12-07): still the one before's, to
+ * draw and to press, the new one's only the rest.  0 none, else how many */
+static int kept_strips(struct wrect v[4])
+{
+    if (desk_prev < 0 || desk_prev == desk_owner || !gem_alive(desk_prev))
+        return 0;
+    struct wrect k = desk_prev_area, d = deskall;
+    int n = 0;
+    if (k.y > d.y)
+        v[n++] = (struct wrect){ d.x, d.y, d.w, (int16_t)(k.y - d.y) };
+    if (k.y + k.h < d.y + d.h)
+        v[n++] = (struct wrect){ d.x, (int16_t)(k.y + k.h), d.w, (int16_t)(d.y + d.h - k.y - k.h) };
+    if (k.x > d.x)
+        v[n++] = (struct wrect){ d.x, k.y, (int16_t)(k.x - d.x), k.h };
+    if (k.x + k.w < d.x + d.w)
+        v[n++] = (struct wrect){ (int16_t)(k.x + k.w), k.y, (int16_t)(d.x + d.w - k.x - k.w), k.h };
+    return n;
+}
+
 /* the desktop's part of a: its ground filled, and its owner (WF_NEWDESK's)
  * asked to draw the rest -- its icons -- as for a window, the server not
  * able to draw a program's tree (G6b) */
@@ -464,8 +485,13 @@ static void desktop(struct wrect a)
     for (int k = 0; k < n; k++)
         fill(v[k], pen(TC_DESKTOP), pat ? FIS_PATTERN : FIS_SOLID, (short)pat);
     gem_cursor_on();
-    if (desk_owner >= 0 && gem_alive(desk_owner) && isect(a, deskall, &d))
+    struct wrect kv[4];
+    int kn = kept_strips(kv);
+    if (desk_owner >= 0 && gem_alive(desk_owner) && isect(a, kn ? desk_prev_area : deskall, &d))
         message(desk_owner, WM_REDRAW, 0, d);
+    for (int k = 0; k < kn; k++)            /* the dock: the Desktop's still */
+        if (isect(a, kv[k], &d))
+            message(desk_prev, WM_REDRAW, 0, d);
 }
 
 /* everything in a drawn again: the desktop, the frames, and each window's
@@ -715,6 +741,11 @@ int wind_desk_at(int16_t x, int16_t y)
 {
     if (desk_owner < 0 || !gem_alive(desk_owner) || !wf_in(deskall, x, y) || window_at(x, y))
         return -1;
+    struct wrect kv[4];
+    int kn = kept_strips(kv);
+    for (int k = 0; k < kn; k++)            /* the dock: the Desktop's still */
+        if (wf_in(kv[k], x, y))
+            return desk_prev;
     return desk_owner;
 }
 

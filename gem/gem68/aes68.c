@@ -23,12 +23,14 @@
  */
 #include <aes.h>
 #include <dirent.h>
+#include <gemsys.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <sys/stat.h>
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
+#include <time.h>
 #include <vdi.h>
 #include "gem68.h"
 #include "m68k.h"
@@ -57,6 +59,78 @@ void g68_child_windows(void)
         wind_delete(child_win[k]);
     }
     nchild_win = 0;
+}
+
+/* ---- the screen's memory: Physbase's SCREEN, one plane, the display's size (linea68.c's VWRAP) ----------------
+ * A program that draws its windows' insides itself, into the screen's memory -- ALICE's editor, inside the
+ * rectangles wind_get gives it, at Line-A's VWRAP bytes a line -- shown as TOS's high resolution shows it: what
+ * it wrote since the last look, copied to GEM's screen inside its own windows' visible rectangles (a bit 1
+ * black, 0 white), their tiles marked for the copier.  Before, those bytes went nowhere: ALICE's editor stayed
+ * the desktop's green (2026-12-07) */
+static short own_win[64];
+static int nown_win;
+static int fb_x0 = 0x7FFFFFFF, fb_x1 = -1, fb_y0 = 0x7FFFFFFF, fb_y1 = -1;     /* (x in bytes) */
+static uint64_t fb_last;
+
+void g68_screen_wrote(uint32_t off, int n)
+{
+    int y = (int)(off / G.fb_wrap), x = (int)(off % G.fb_wrap), x1 = x + n - 1;
+    if (x1 >= (int)G.fb_wrap)
+        x = 0, x1 = (int)G.fb_wrap - 1;     /* (a long across a line's end) */
+    if (y < fb_y0) fb_y0 = y;
+    if (y > fb_y1) fb_y1 = y;
+    if (x < fb_x0) fb_x0 = x;
+    if (x1 > fb_x1) fb_x1 = x1;
+}
+
+void g68_screen_flush(void)
+{
+    if (fb_y1 < 0)
+        return;
+    int x0 = fb_x0 * 8, x1 = fb_x1 * 8 + 7, y0 = fb_y0, y1 = fb_y1;
+    fb_x0 = fb_y0 = 0x7FFFFFFF, fb_x1 = fb_y1 = -1;
+    fb_last = g68_now_us();
+    void *fbp;
+    unsigned w, h, bits;
+    size_t pitch;
+    if (!nown_win || gemsys_screen(&fbp, &w, &h, &bits, &pitch) || (bits != 32 && bits != 16))
+        return;
+    struct gem_dirty *d = gemsys_dirty();
+    if (x1 >= (int)w) x1 = (int)w - 1;
+    if (y1 >= (int)h) y1 = (int)h - 1;
+    for (int k = 0; k < nown_win; k++) {                /* its windows' visible rectangles */
+        short rx, ry, rw, rh;
+        for (wind_get(own_win[k], WF_FIRSTXYWH, &rx, &ry, &rw, &rh); rw > 0 && rh > 0;
+             wind_get(own_win[k], WF_NEXTXYWH, &rx, &ry, &rw, &rh)) {
+            int ax = rx > x0 ? rx : x0, ay = ry > y0 ? ry : y0;
+            int bx = rx + rw - 1 < x1 ? rx + rw - 1 : x1, by = ry + rh - 1 < y1 ? ry + rh - 1 : y1;
+            if (ax < 0) ax = 0;
+            if (ay < 0) ay = 0;
+            if (ax > bx || ay > by)
+                continue;
+            for (int y = ay; y <= by; y++) {
+                const uint8_t *src = G.mem + SCREEN + (size_t)y * G.fb_wrap;
+                uint8_t *row = (uint8_t *)fbp + (size_t)y * pitch;
+                for (int x = ax; x <= bx; x++) {
+                    int on = src[x >> 3] >> (7 - (x & 7)) & 1;
+                    if (bits == 32)
+                        ((uint32_t *)row)[x] = on ? 0xFF000000u : 0xFFFFFFFFu;
+                    else
+                        ((uint16_t *)row)[x] = on ? 0x0000 : 0xFFFF;
+                }
+            }
+            for (int r = d ? ay / d->tile_h : 0; d && r <= by / d->tile_h && r < d->rows; r++)
+                for (int c = ax / d->tile_w; c <= bx / d->tile_w && c < d->cols; c++)
+                    __atomic_store_n(&d->tile[r * d->cols + c], 1, __ATOMIC_RELEASE);
+        }
+    }
+}
+
+/* the run loop's: written meanwhile, shown every 20 ms (a trap's call shows it at once, gem68.c) */
+void g68_screen_tick(void)
+{
+    if (fb_y1 >= 0 && g68_now_us() - fb_last >= 20000)
+        g68_screen_flush();
 }
 
 void g68_locks_retake(void)
@@ -914,6 +988,16 @@ void aes68(uint32_t pb)
     default:
         break;
     }
+    if (!done && ai68[0] && (op == 31 || op == 32 || op == 33 || op == 34 || op == 40 || op == 41 || op == 42 ||
+                             op == 43 || op == 44 || op == 45 || op == 46 || op == 47 || op == 55 || op == 56)) {
+        /* an object past the tree's end: TOS's AES reads (and writes) whatever is there; the native AES has only
+         * the shadow's objects, and CIRMAKER's menu_text loop (its USERLIBM not read) ran GEM68 off them */
+        struct shadow *t = shadow_of(A(ai68[0]));
+        if (t->o && (in[0] < 0 || in[0] >= t->n || (op == 40 && (in[1] < 0 || in[1] >= t->n)))) {
+            io[0] = 0;
+            done = 1;
+        }
+    }
     if (!done) {
         /* control[1], the intin words, the program's own: the AES tells some calls of another dialect by it --
          * appl_getinfo from GEM/3's xgrf_stepcalc (6), form_popup from xfrm_popup -- and a flat 16 made every Atari
@@ -933,6 +1017,18 @@ void aes68(uint32_t pb)
         static int aes4;
         if (op == 130 || (op == 121 && in[0] == 9))
             aes4 = 1;
+        /* the screen's lock let go while the program waits for an event, taken again when it comes: TOS had one
+         * program, and one that kept BEG_UPDATE while it waited (Publisher: wind_update(BEG_UPDATE) at its start, no
+         * END_UPDATE ever) stopped nobody; under GemX it stopped every other program's drawing -- the Desktop's dock
+         * below its desk too (2026-12-07).  A short poll (a timer under 20 ms) keeps it. */
+        int lent = 0;
+        if (locks_update > 0 && (op == 20 || op == 21 || op == 22 || op == 23 ||
+                                 (op == 24 && ((uint32_t)(uint16_t)in[0] | (uint32_t)(uint16_t)in[1] << 16) >= 20) ||
+                                 (op == 25 && (!(in[0] & MU_TIMER) ||
+                                               ((uint32_t)(uint16_t)in[14] | (uint32_t)(uint16_t)in[15] << 16) >= 20)))) {
+            for (; lent < locks_update; lent++)
+                wind_update(END_UPDATE);
+        }
         for (;;) {
             aes(&apb);
             int got = op == 23 || (op == 25 && (io[0] & MU_MESAG));
@@ -953,6 +1049,8 @@ void aes68(uint32_t pb)
             }
             break;
         }
+        for (; lent > 0; lent--)
+            wind_update(BEG_UPDATE);
         aes_out = ctl[2];
         atrace = atrace >= 3 ? atrace : 0;
         if (atrace && !(op == 25 && io[0] == MU_TIMER))
@@ -968,6 +1066,12 @@ void aes68(uint32_t pb)
             for (int k = 0; k < nchild_win; k++)
                 if (child_win[k] == in[0])
                     child_win[k--] = child_win[--nchild_win];
+        if (op == 100 && io[0] > 0 && nown_win < 64)
+            own_win[nown_win++] = io[0];
+        if (op == 103)
+            for (int k = 0; k < nown_win; k++)
+                if (own_win[k] == in[0])
+                    own_win[k--] = own_win[--nown_win];
         if (op == 107 && io[0] > 0) {       /* wind_update's locks, counted: a child's run lets them go (below) */
             switch (in[0] & 0xFF) {
             case END_UPDATE: locks_update -= locks_update > 0; break;
@@ -1290,6 +1394,47 @@ static void gdos_assign(void)
     }
 }
 
+/* The screen an Atari program may draw on: all of it but the dock (and whatever else the desk's work area leaves
+ * out at its sides) -- the program's clip, or none, cut to it.  An Atari program fills "its" screen with the clip off
+ * (Calamus's desktop, v_clrwk), and over the dock nothing drew it again (2026-12-07); any program, so the screen's
+ * workstations, not a list.  The clip asked for kept, the program's: given back cut each time */
+static struct { char scr, on; short r[4]; } ws68[64];
+
+static int scr_bounds(short b[4])
+{
+    static short keep[4];
+    static struct timespec at;
+    struct timespec now;
+    clock_gettime(CLOCK_MONOTONIC, &now);
+    if (!keep[2] || (now.tv_sec - at.tv_sec) * 1000 + (now.tv_nsec - at.tv_nsec) / 1000000 > 500) {
+        short x, y, w, h;
+        if (wind_get(0, WF_WORKXYWH, &x, &y, &w, &h) && w > 0 && h > 0) {
+            keep[0] = x, keep[1] = 0, keep[2] = (short)(x + w - 1), keep[3] = (short)(y + h - 1);
+            at = now;
+        }
+    }
+    memcpy(b, keep, sizeof(keep));
+    return keep[2] > 0;
+}
+
+/* the workstation's clip, cut to the bounds: on, always (an empty cut, a rectangle drawn nowhere) */
+static void clip_cut(short h)
+{
+    short b[4], r[4];
+    if (h <= 0 || h >= 64 || !ws68[h].scr || !scr_bounds(b))
+        return;
+    if (ws68[h].on) {
+        r[0] = ws68[h].r[0] > b[0] ? ws68[h].r[0] : b[0];
+        r[1] = ws68[h].r[1] > b[1] ? ws68[h].r[1] : b[1];
+        r[2] = ws68[h].r[2] < b[2] ? ws68[h].r[2] : b[2];
+        r[3] = ws68[h].r[3] < b[3] ? ws68[h].r[3] : b[3];
+        if (r[2] < r[0] || r[3] < r[1])
+            r[0] = r[1] = -2, r[2] = r[3] = -2;
+    } else
+        memcpy(r, b, sizeof(r));
+    vs_clip(h, 1, r);
+}
+
 void vdi68(uint32_t pb)
 {
     uint32_t a_c = rl(pb), a_in = rl(pb + 4), a_pt = rl(pb + 8), a_io = rl(pb + 12), a_po = rl(pb + 16);
@@ -1462,8 +1607,43 @@ void vdi68(uint32_t pb)
         ww(a_c + 12, 0), ww(a_c + 8, 1);
         return;
     }
+    if ((op == 129 || op == 3) && c[6] > 0 && c[6] < 64 && ws68[c[6]].scr) {
+        if (op == 129) {                    /* vs_clip: the program's kept, the cut one given */
+            ws68[c[6]].on = nin > 0 && in[0] && npt >= 2;
+            if (ws68[c[6]].on)
+                for (int k = 0; k < 4; k++)
+                    ws68[c[6]].r[k] = pt[k];
+            if (ws68[c[6]].on && ws68[c[6]].r[2] < ws68[c[6]].r[0]) {
+                short t = ws68[c[6]].r[0];
+                ws68[c[6]].r[0] = ws68[c[6]].r[2], ws68[c[6]].r[2] = t;
+            }
+            if (ws68[c[6]].on && ws68[c[6]].r[3] < ws68[c[6]].r[1]) {
+                short t = ws68[c[6]].r[1];
+                ws68[c[6]].r[1] = ws68[c[6]].r[3], ws68[c[6]].r[3] = t;
+            }
+        } else {                            /* v_clrwk: the bounds white, not the whole screen */
+            short b[4];
+            if (scr_bounds(b)) {
+                short h = c[6], at[5] = { 0 };
+                vqf_attributes(h, at);      /* interior, pen, style, mode, perimeter: the program's, given back */
+                vs_clip(h, 1, b);
+                vsf_interior(h, 1), vsf_color(h, 0), vswr_mode(h, 1);
+                vr_recfl(h, b);
+                vsf_interior(h, at[0]), vsf_color(h, at[1]), vsf_style(h, at[2]), vswr_mode(h, at[3]);
+            }
+        }
+        clip_cut(c[6]);
+        return;
+    }
     VDIPB vpb = { c, in, pt, io, po };
     vdi(&vpb);
+    if ((op == 100 && c[5] == 0) || (op == 1 && nin > 0 && in[0] >= 1 && in[0] <= 10)) {
+        if (c[6] > 0 && c[6] < 64) {        /* a screen workstation: drawn inside the bounds from the start */
+            ws68[c[6]].scr = 1, ws68[c[6]].on = 0;
+            clip_cut(c[6]);
+        }
+    } else if ((op == 101 || op == 2) && c[6] > 0 && c[6] < 64)
+        ws68[c[6]].scr = 0;
     for (int j = 0; j < 2; j++) {
         if (turned[j] && j == 1)
             words_out(turned[j], form_at[j], form_words[j]);
@@ -1586,7 +1766,7 @@ void vdi68(uint32_t pb)
     if ((op == 100 || (op == 1 && nin > 0 && in[0] >= 1 && in[0] <= 10)) && nio > 4 && a_io)
         ww(a_io + 2u * 3, 372), ww(a_io + 2u * 4, 372);
     if (op == 102 && in[0] == 1 && nio > 4 && a_io)
-        ww(a_io + 2u * 4, 4);
+        ww(a_io + 2u * 4, (uint16_t)(G.planes ? G.planes : 4));
 }
 
 /* ---- Line-A: linea68.c ------------------------------------------------------------------- */

@@ -87,6 +87,7 @@ void  gemsys_event_close(long h);
  * its basepage's images (the bare-metal edition read it after the environment, MS-DOS's
  * way); "" if it has none. */
 const char *gemsys_own_path(void);
+void gemsys_set_own_path(const char *path);     /* (GEM68: the Atari program's, before appl_init) */
 
 /* C9b4: the keyboard's layout, two capitals ("US", "DE", "GR" ...,
  * the bare-metal edition's _AKP cookie's, as its keyb_LL.h files are named); "" when there

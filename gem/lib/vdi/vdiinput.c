@@ -294,11 +294,13 @@ static int mouse_thread(void *arg)
  * mouse is the server's, and so is the one cursor -- vq_mouse reads where
  * it is, v_hide_c, v_show_c and vsc_form ask the server and wait for it. */
 static struct gem_state *gem;
+static int gem_slot = -1;                   /* this program's slot: its share of the hiding, its form (GEM.PRG takes
+                                             * them back when it ends) */
 
 /* the program's connection to GEM.PRG (gemsys.c), not in the server itself */
 static int under_gem(void)
 {
-    struct gem_state *g = gemsys_gem(NULL);
+    struct gem_state *g = gemsys_gem(&gem_slot);
     if (!g || memcmp(g->magic, GEM_MAGIC, sizeof(g->magic)) || g->size != sizeof(*g) ||
         g->server == (int32_t)getpid())
         return 0;
@@ -723,6 +725,7 @@ void vdi_input(struct ws *w, short op, short *c, short *in, short *pt, short *io
     case 111:                                       /* vsc_form(37 words) */
         if (gem) {
             memcpy(gem->cur_form, in, sizeof(gem->cur_form));
+            gem->form_owner = (int16_t)(gem_slot > 0 && gem_slot < GEM_SLOTS ? gem_slot : 0);
             __atomic_add_fetch(&gem->form_seq, 1, __ATOMIC_ACQ_REL);
             gem_cursor();
             break;
@@ -743,10 +746,18 @@ void vdi_input(struct ws *w, short op, short *c, short *in, short *pt, short *io
         break;
     case 122:                                       /* v_show_c(reset) */
         if (gem) {
-            if (!in[0])
+            volatile int32_t *own = gem_slot > 0 && gem_slot < GEM_SLOTS ? &gem->slot[gem_slot].cur_hide : NULL;
+            if (!in[0]) {
                 __atomic_store_n(&gem->cur_hide, 0, __ATOMIC_RELEASE);
-            else if (__atomic_sub_fetch(&gem->cur_hide, 1, __ATOMIC_ACQ_REL) < 0)
-                __atomic_store_n(&gem->cur_hide, 0, __ATOMIC_RELEASE);
+                if (own)
+                    __atomic_store_n(own, 0, __ATOMIC_RELEASE);
+            } else if (!own || __atomic_load_n(own, __ATOMIC_ACQUIRE) > 0) {
+                /* a show undoes this program's own hides, not another's */
+                if (own)
+                    __atomic_sub_fetch(own, 1, __ATOMIC_ACQ_REL);
+                if (__atomic_sub_fetch(&gem->cur_hide, 1, __ATOMIC_ACQ_REL) < 0)
+                    __atomic_store_n(&gem->cur_hide, 0, __ATOMIC_RELEASE);
+            }
             gem_cursor();
             break;
         }
@@ -761,6 +772,8 @@ void vdi_input(struct ws *w, short op, short *c, short *in, short *pt, short *io
         break;
     case 123:                                       /* v_hide_c */
         if (gem) {
+            if (gem_slot > 0 && gem_slot < GEM_SLOTS)
+                __atomic_add_fetch(&gem->slot[gem_slot].cur_hide, 1, __ATOMIC_ACQ_REL);
             __atomic_add_fetch(&gem->cur_hide, 1, __ATOMIC_ACQ_REL);
             gem_cursor();
             break;

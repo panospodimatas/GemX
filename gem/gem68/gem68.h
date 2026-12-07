@@ -48,6 +48,9 @@ struct g68 {
     int connected;                          /* the connection to GEM.PRG made (the first appl_init), kept to the end */
     uint32_t prgflags;                      /* the program's PRGFLAGS (bit 2: Malloc prefers Fast RAM) */
     uint32_t fast_end;                      /* Fast RAM's free room: FASTRAM up to here, Malloc's from the top down */
+    int planes;                             /* vq_extnd's planes: 4, or an ST program's 1 (gem68.c compat_planes) */
+    uint32_t fb_wrap, fb_h, fb_bytes;       /* the screen's memory at SCREEN: one plane, the display's size, as
+                                             * Line-A's $A000 says it (linea68.c); 0 before */
 };
 
 extern struct g68 G;
@@ -72,6 +75,7 @@ uint32_t g68_largest_mode(int mode);
 uint64_t g68_now_us(void);
 void g68_tick(void);                        /* the 200 Hz counter brought up to date */
 uint32_t g68_call(uint32_t addr, uint32_t arg);     /* a routine of the program's, now (a callback) */
+void g68_keep_scratch(void);                        /* g68_call's routine's D1-D2/A0-A2 to the caller (a trap's) */
 
 /* gem68.c (D130): the menu bar's first title for the program, "NAME.EXT (68K)" */
 void gem68_menu_title(const char *prog);
@@ -105,6 +109,9 @@ void con_child_end(void);                   /* a child's Console window let go (
 long g68_aes_key(int wait);                 /* a console key from the AES, no terminal (aes68.c) */
 void g68_locks_release(void);               /* the program's wind_update locks let go for a child's run ... */
 void g68_locks_retake(void);                /* ... and taken again (aes68.c) */
+void g68_screen_wrote(uint32_t off, int n);    /* the screen's memory written (gem68.c's writes) ... */
+void g68_screen_flush(void);                /* ... shown in the program's windows: at a trap, */
+void g68_screen_tick(void);                 /* and every 20 ms (aes68.c) */
 void g68_child_windows(void);               /* the windows a child left open, closed at its end (aes68.c) */                      /* who started it, read before Landlock (bios.c) */
 void con_out(const uint8_t *s, size_t n);   /* the console: VT52 as ANSI, the Atari's set as UTF-8 */
 int con_in(int wait);                       /* a key: TOS's long (scan code << 16 | ASCII), -1 none */

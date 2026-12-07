@@ -555,6 +555,17 @@ static uint32_t gemdos_do(uint32_t sp)
         return ans(r);
     case 0x3D:                              /* Fopen(name, mode) */
         name_of(rl(sp + 2), n1, sizeof(n1));
+        {                                   /* no name, or a folder's: not found, as TOS (Linux opens a folder --
+                                             * Calamus's Create Document read it, failed, and tried for ever) */
+            struct stat st;
+            if (!rb(rl(sp + 2)) || (stat(n1, &st) == 0 && S_ISDIR(st.st_mode)))
+                return (uint32_t)-33;
+        }
+        if ((rw(sp + 6) & 0xF) == 1) {      /* write only: TOS reads it as well (CIRMAKER's USERLIBM, opened so) */
+            int32_t h = Fopen(n1, (rw(sp + 6) & 0xF0) | 2);
+            if (h >= 0)
+                return (uint32_t)h;
+        }
         return ans(Fopen(n1, rw(sp + 6) & 0xFF));
     case 0x3E:                              /* Fclose(handle): the standard ones stay */
         if ((int16_t)rw(sp + 2) < 6)

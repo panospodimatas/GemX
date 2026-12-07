@@ -34,6 +34,7 @@ short aes_text_width(const char *s);        /* in the system font, Noto Sans 10p
 short aes_form_do(OBJECT *t, short start);
 short aes_form_dial(short flag, short lx, short ly, short lw, short lh, short x, short y, short w, short h);
 short aes_form_alert(short defbut, const char *text);
+void aes_alert_mouse(int up);               /* aes.c: the arrow over an alert, the form back after */
 short aes_form_error(short code);
 short aes_form_xerr(short code, const char *file);
 short aes_form_center(OBJECT *t, short *x, short *y, short *w, short *h);

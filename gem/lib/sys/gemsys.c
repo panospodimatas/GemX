@@ -458,11 +458,19 @@ void gemsys_event_close(long h)
 
 /* ---- the program ------------------------------------------------------------------ */
 
+static char own_path[1024];
+
+/* a program running another's: GEM68 the Atari program it runs (its name the AES's, appl_search's -- the dock's) */
+void gemsys_set_own_path(const char *p)
+{
+    snprintf(own_path, sizeof(own_path), "%s", p ? p : "");
+}
+
 const char *gemsys_own_path(void)
 {
-    static char path[1024];
+    char *path = own_path;
     if (!path[0]) {                     /* GemX: Linux's /proc/self/exe */
-        ssize_t n = readlink("/proc/self/exe", path, sizeof(path) - 1);
+        ssize_t n = readlink("/proc/self/exe", path, sizeof(own_path) - 1);
         path[n > 0 ? n : 0] = 0;
     }
     return path;
