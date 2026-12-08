@@ -10,7 +10,9 @@
  * aspect kept, nearest pixels, centred on black -- exactly as init/bootscreen.c does, so the picture stays
  * the same through the kernel's start (simpledrm keeps the firmware's framebuffer, fbcon's takeover is
  * deferred) until bootscreen draws it again.  Then it starts its kernel, named after itself, in its own
- * folder: A.EFI -> KERNELA.EFI, B.EFI -> KERNELB.EFI, any other name (the removable path) -> KERNEL.EFI.
+ * folder: A.EFI -> KERNELA.EFI, B.EFI -> KERNELB.EFI, any other name (the removable path) -> KERNEL.EFI --
+ * or, started from a CD (X24a: the ISO's El Torito image; a CD-ROM node in its volume's device path),
+ * KERNELCD.EFI when there is one: the live slot is read from the CD drive there, not by its partition's name.
  * If the picture cannot be read it starts the kernel all the same; if the kernel cannot, it returns the
  * error to the firmware, which goes on to its next entry (a trial's BootNext then falls back).
  *
@@ -525,6 +527,22 @@ static int kernel_path(const u8 *dp, char16 *out, int max)
 	return *k ? -1 : 0;
 }
 
+/* the volume on a CD (a media device path's CD-ROM node, El Torito's boot image), not a disk's partition */
+static int on_cd(handle_t device)
+{
+	u8 *dp = 0;
+
+	if (bs->handle_protocol(device, &DEVICE_PATH, (void **)&dp) || !dp)
+		return 0;
+	for (; !(dp[0] == 0x7f && dp[1] == 0xff); dp += dp[2] | dp[3] << 8) {
+		if ((dp[2] | dp[3] << 8) < 4)
+			return 0;
+		if (dp[0] == 4 && dp[1] == 2)
+			return 1;
+	}
+	return 0;
+}
+
 /* the device's path with the kernel's file node: the path LoadImage records for it */
 static void *file_device_path(handle_t device, const char16 *path)
 {
@@ -578,7 +596,19 @@ status_t efi_main(handle_t image, struct system_table *systab)
 		say(u"GemX: no kernel path\r\n");
 		return E_NOT_FOUND;
 	}
-	void *k = read_file(root, path, &size);
+	void *k = 0;
+	int n = 0;
+	while (path[n])
+		n++;
+	if (on_cd(li->device) && n >= 10 && same(path + n - 10, "KERNEL.EFI") && n + 2 < 256) {
+		path[n - 4] = 'C', path[n - 3] = 'D', path[n - 2] = '.', path[n - 1] = 'E';
+		path[n] = 'F', path[n + 1] = 'I', path[n + 2] = 0;	/* KERNEL.EFI -> KERNELCD.EFI */
+		k = read_file(root, path, &size);
+		if (!k)
+			path[n - 4] = '.', path[n - 3] = 'E', path[n - 2] = 'F', path[n - 1] = 'I', path[n] = 0;
+	}
+	if (!k)
+		k = read_file(root, path, &size);
 	root->close(root);
 	if (!k) {
 		say(u"GemX: the kernel is missing: ");

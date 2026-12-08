@@ -23,14 +23,14 @@ REPO = os.path.dirname(HERE)
 OUT = os.path.join('D:\\claudelocal', 'gemx', 'out')
 
 # every gate, in the full regression's order (the long-running ax0 last)
-ALL = ('prt0 desk0 gem68 gem0d gem0g gem0j gem0m gem0n app5 app6 app7 atari0 atari1 hat0 boot0 boot1 boot2 disk0 '
+ALL = ('prt0 desk0 gem68 gem0d gem0g gem0j gem0m gem0n app5 app6 app7 atari0 atari1 hat0 boot0 boot1 boot2 iso0 disk0 '
        'base0 lib0 tos0 tos1 usr0 sec0 app0 app1 upd0 gem0a gem0b gem0c gem0e gem0f gem0h gem0i gem0k gem0l snd0 '
        'gtk0 gemlib0 tvision0 gl0 vid0 net0 usb0 vnc0 dev0 web0 web1 web2 web3 web4 app2 app3 app4 pim0 pim1 app8 '
        'app9 app10 app11 app12 app13 app14 drv0 objtool0 ax0').split()
 # before every push: the kernel and INIT up, the slots, GEM's windows, the Desktop, an update
 QUICK = 'boot0 disk0 base0 gem0d gem0f upd0'.split()
-# the disk each gate boots (tools\mkdisk.py's arguments); the rest boot base0's
-DISK = {'boot0': 'boot0', 'disk0': 'disk0', 'dev0': 'dev0', 'boot2': 'mac0 qemu tty0'}
+# the disk each gate boots (tools\mkdisk.py's arguments; 'iso' tools\mkiso.py's ISO); the rest boot base0's
+DISK = {'boot0': 'boot0', 'disk0': 'disk0', 'dev0': 'dev0', 'boot2': 'mac0 qemu tty0', 'iso0': 'iso'}
 
 GUI = 'gem0d gem0f desk0'
 GTK = 'gem0i gem0j gem0k gem0l gtk0 app2 app3 app4'
@@ -53,10 +53,11 @@ AREAS = [
     # the kernel, the boot and the disks
     ('kernel/', KERNEL), ('patches/linux/', KERNEL), ('patches/kbuild-win/', KERNEL), ('tools/kernel.py', KERNEL),
     ('tools/lp64.py', 'objtool0 boot0 base0'), ('tools/firmware.py', 'drv0 boot0 base0'),
-    ('boot/', 'boot0 boot1 boot2 disk0 upd0'), ('tools/efiboot.py', 'boot0 boot1 boot2 disk0 upd0'),
+    ('boot/', 'boot0 boot1 boot2 iso0 disk0 upd0'), ('tools/efiboot.py', 'boot0 boot1 boot2 iso0 disk0 upd0'),
+    ('tools/mkiso.py', 'iso0'),
     ('tools/bootimage.py', 'boot1 boot2'), ('init/bootscreen.c', 'boot1 boot2'),
-    ('tools/mkdisk.py', 'boot0 disk0 base0 upd0 dev0 boot2'), ('tools/verity.py', 'disk0 base0 upd0'),
-    ('tools/fat.py', 'boot0 disk0 base0 upd0'), ('tools/erofs.py', 'boot0 base0'), ('tools/ext4cat.py', 'disk0 base0'),
+    ('tools/mkdisk.py', 'boot0 iso0 disk0 base0 upd0 dev0 boot2'), ('tools/verity.py', 'iso0 disk0 base0 upd0'),
+    ('tools/fat.py', 'boot0 iso0 disk0 base0 upd0'), ('tools/erofs.py', 'boot0 base0'), ('tools/ext4cat.py', 'disk0 base0'),
     ('patches/e2fsprogs-win/', 'disk0 base0 upd0'), ('tools/mkupdate.py', 'upd0'), ('tools/p256.py', 'upd0 app0 app1'),
     ('tools/rust.py', GTK),
     ('tools/userland.py', 'base0 lib0 usr0 sec0 ' + GUI), ('tools/userland.list', 'base0 lib0 usr0 sec0'),
@@ -155,7 +156,7 @@ def choose(files):
 
 
 def disks_for(gates):
-    order = ['base0', 'boot0', 'disk0', 'dev0', 'mac0 qemu tty0']
+    order = ['base0', 'boot0', 'disk0', 'dev0', 'mac0 qemu tty0', 'iso']
     need = {DISK.get(g, 'base0') for g in gates if g != 'objtool0'} | ({'base0'} if 'objtool0' in gates else set())
     return [d for d in order if d in need]
 
@@ -179,6 +180,10 @@ def inputs_key():
 
 def disk_stamp(d):
     folder = os.path.join(OUT, DISK_DIR.get(d, d))
+    if d == 'iso':                          # (X24a: out\iso\gemx-VERSION-x86_64.iso, mkdisk.py's SYSTEM_VERSION)
+        import re
+        v = re.search(r"^SYSTEM_VERSION = '([^']+)'", open(os.path.join(HERE, 'mkdisk.py')).read(), re.M).group(1)
+        return os.path.join(folder, '.gates-key'), os.path.join(folder, 'gemx-%s-x86_64.iso' % v)
     return os.path.join(folder, '.gates-key'), os.path.join(folder, 'disk.img')
 
 
@@ -219,7 +224,8 @@ def run(gates, build_disks, lanes=1):
             if disk_current(d, key):
                 print('%-10s as built from these inputs: not built again' % ('mkdisk-' + d.split()[0]), flush=True)
                 continue
-            if step('mkdisk-' + d.replace(' ', '-'), py + [os.path.join(HERE, 'mkdisk.py')] + d.split()):
+            tool = ['mkiso.py'] if d == 'iso' else ['mkdisk.py'] + d.split()
+            if step('mkdisk-' + d.replace(' ', '-'), py + [os.path.join(HERE, tool[0])] + tool[1:]):
                 sys.exit('gates: the disk %s did not build: %s' % (d, logs))
             disk_built(d, key)
     if lanes > 1:

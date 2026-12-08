@@ -431,16 +431,18 @@ def slot_image(machine, work, version, developer=False):
     return slot, v
 
 
-def slot_kernel(machine, v, k, out):
+def slot_kernel(machine, v, k, out, root=None):
     """Slot k's kernel (0 GemX-A, 1 GemX-B): the slot's verity table in its built-in command line
     (CMDLINE_OVERRIDE: the firmware's options are not read); copied to out.  panic=10: a slot that cannot
     start (its root unreadable, INIT gone) restarts the machine by itself, and the firmware -- BootNext
-    spent -- starts the other slot (X8c's trial)."""
+    spent -- starts the other slot (X8c's trial).  root: (dm-mod.create's value, what dm-mod.waitfor waits for,
+    the root device) for a slot elsewhere -- the ISO's live slot (tools/mkiso.py, X24a)."""
     import verity
     name = 'GemX-' + 'AB'[k]
-    cmdline = ('dm-mod.create="%s" dm-mod.waitfor=PARTLABEL=%s root=/dev/dm-0 rootfstype=ext4 ro rootwait panic=10 '
-               'console=%s %s init=/System/libexec/init' % (verity.table('gemx-' + 'ab'[k], 'PARTLABEL=' + name, v),
-                                                            name, console(machine), screen_options(machine)))
+    create, wait, dev = root or (verity.table('gemx-' + 'ab'[k], 'PARTLABEL=' + name, v), 'PARTLABEL=' + name,
+                                 '/dev/dm-0')
+    cmdline = ('dm-mod.create="%s" dm-mod.waitfor=%s root=%s rootfstype=ext4 ro rootwait panic=10 '
+               'console=%s %s init=/System/libexec/init' % (create, wait, dev, console(machine), screen_options(machine)))
     # IPE's boot policy (X8d): modules and the kernel's file reads (firmware) only from this slot's
     # dm-verity root hash -- so not from Data, /tmp or a stick; programs are not limited (installed
     # applications are on Data), their sandbox is Landlock's
