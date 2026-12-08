@@ -1819,6 +1819,14 @@ int menu_press(int16_t x, int16_t y)
         open_title(t);
         return 1;
     }
+    short on = title_at(x, y);
+    if (on >= 0) {                              /* a title: its menu, open -- as TOS's screen manager, never closed by */
+        if (on != open_.title) {                /* a press there: the menus drop as the pointer comes onto a title, so */
+            close_menu(0);                      /* a press that closed it undid what was just shown, and whether a */
+            open_title(on);                     /* click on the title left a menu open hung on which came first, the */
+        }                                       /* pointer's move or the press (ax0's LISTS after New, 2026-12-08) */
+        return 1;
+    }
     short title = open_.title;
     short i1 = item_at(1, x, y), i0 = item_at(0, x, y);
     short box = i1 >= 0 ? open_.box[1] : open_.box[0];
