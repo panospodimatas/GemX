@@ -159,6 +159,42 @@ POPUP = r'^AESXCL: popup item %s "(?:[^"\\]|\\.)*" at (-?\d+),(-?\d+) (\d+)x(\d+
 ALERT = r'^AES: alert button \d+ "%s" at (-?\d+),(-?\d+) (\d+)x(\d+)$'
 DIALOG = r'^AESXCL: dialog \S+ (\w+)$'      # GemX's colour, font, file dialogs: its AES's forms, not alerts
 DLG = {'1': 'OK', '2': 'Cancel', '6': 'Yes', '7': 'No'}       # Windows's button ids, as test.ps1's dlg:N
+BAR = re.compile(r'^AESXCL: menu bar "((?:[^"\\]|\\.)*)"((?: "(?:[^"\\]|\\.)*")*)$', re.M)
+TITLE = re.compile(r'^AESXCL: menu item \d+ "(?:[^"\\]|\\.)*" at -?\d+,-?\d+ \d+x\d+, '
+                   r'title "((?:[^"\\]|\\.)*)" at (-?\d+),-?\d+ (\d+)x\d+', re.M)
+
+
+def bar_order(text):
+    """GEM's bar (GemX's D83): the program's menu first -- its name, About, Quit; or the main menu's first item when
+    that is the program's own ("menu program own": a GEM resource's Desk, NetSurf's "NetSurf") -- then the main menu's
+    titles, each a menu of its own to the right of it (AESXCL's ax_menu.c: File not taken for the program's).
+    None: no main menu; else (ok, detail)"""
+    bars = BAR.findall(text)
+    if not bars:
+        return None
+    prog, rest = bars[-1]
+    mains = re.findall(r'"((?:[^"\\]|\\.)*)"', rest)
+    titles = {}
+    for name, x, w in TITLE.findall(text):
+        titles[name] = (int(x), int(w))
+    own = re.findall(r'^AESXCL: menu program own "((?:[^"\\]|\\.)*)"$', text, re.M)
+    if own:                                 # the main menu's first item the program's: a resource's Desk, NetSurf's
+        p = titles.get(own[-1])
+        mains = [n for n in mains if n != own[-1]]
+        if p is None:
+            return (not [n for n in mains if n in titles and titles[n][0] < 8],
+                    'the program\'s own %s (no items); titles %s' % (own[-1], titles))
+    else:
+        p = next((titles[n] for n in titles if n.lower() == prog.lower()), None)
+    if p is None:
+        return False, 'no item of the program\'s menu "%s" (titles %s)' % (prog, sorted(titles))
+    # (to its right, in order: the server renames the first title to the program's name and writes the titles'
+    # places back, not that title's width -- a GEM resource's "Desk" wider than "Rsc")
+    xs = [titles[n][0] for n in mains if n in titles]
+    wrong = [n for n in mains if n in titles and titles[n][0] <= p[0]] + (['order'] if xs != sorted(xs) else [])
+    seen = [n for n in mains if n in titles]
+    return (not wrong,          # (a title with no items has no line to place it: lang's View)
+            'program %s at %s; main %s, placed %s; titles %s' % (prog, p, mains, seen, titles))
 
 
 def click_box(m, x, y, w, h, button='left'):
@@ -438,6 +474,10 @@ def main(argv):
             text = run_case(m, case)
             if first is None and re.search(r'^AESXCL: control ', text, re.M):
                 first = text
+            order = bar_order(text)
+            if order is not None:
+                check("%s: the bar the program's menu first, then the main menu's (%s)" % (case['name'],
+                      ', '.join(re.findall(r'"((?:[^"\\]|\\.)*)"', BAR.findall(text)[-1][1]))), order[0], order[1])
         if first is not None:
             check("AESXCL's trace: a form's line, then its controls' lines (AXTRACE=1)",
                   FORM.search(first) and re.search(r'^AESXCL: control \S+\.\S+ T\w+ ', first, re.M), first[-500:])
