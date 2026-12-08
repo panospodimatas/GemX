@@ -65,7 +65,7 @@ AREAS = [
     ('init/update.c', 'upd0 base0'), ('init/mediad.c', 'usb0 desk0'), ('init/account.c', 'usr0 base0'),
     ('init/admind.c', 'usr0 base0'), ('init/sandbox.c', 'sec0 app0 app1'), ('init/sysseal', 'sec0 base0 upd0'),
     ('init/sessiond.c', 'gem0f usr0 base0'), ('init/settings/', 'net0 gem0m gem0l desk0'),
-    ('init/', 'base0 usr0 sec0 upd0 usb0 net0 gem0f'),
+    ('init/', 'base0 usr0 sec0 upd0 usb0 net0 gem0f iso0'),
     # the TOS libraries and the Atari side
     ('lib/tos/', 'tos0 tos1 lib0 snd0 gem0e gem68'), ('lib/st/', 'tos0 tos1 gem68'), ('lib/pim/', 'pim0 pim1 app5 app6 app7'),
     ('gem/gem68/', 'gem68 atari0 atari1'), ('third_party/musashi/', 'gem68 atari0'), ('tools/asm68.py', 'gem68 atari0'),

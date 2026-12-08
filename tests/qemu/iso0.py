@@ -1,4 +1,4 @@
-# iso0.py - gate iso0 (X24a): GemX's ISO starts as a CD and as a USB stick
+# iso0.py - gate iso0 (X24a, X24b): GemX's ISO starts as a CD and as a USB stick, the live system
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
@@ -10,11 +10,14 @@
 #   stick on a USB stick (xHCI, usb-storage) -- the firmware reads the GPT, starts the EFI partition's
 #         BOOTX64.EFI, gemxboot starts KERNEL.EFI: the slot by its partition, PARTLABEL=GemX-Live.
 # Each: the kernel's command line is the one for where it started, the root is ext4 on dm-verity read-only,
-# INIT is process 1 and takes its first steps.  (Data in memory, the live system, is X24b's.)
-import os, re, shutil, subprocess, sys, time
+# INIT is process 1; the live system (X24b): Data in memory, the live person made (an admin), INIT ready with
+# no step failed, SSH off, and sessiond starts GEM as the live person without the login form -- the screen
+# then in OUT\desktop-HOW.png.
+import json, os, re, shutil, socket, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), 'tools'))
+sys.path.insert(0, HERE)
 QEMU_DIR = r'C:\Program Files\qemu'
 QEMU = os.path.join(QEMU_DIR, 'qemu-system-x86_64.exe')
 LANE = int(os.environ.get('GEMX_LANE') or 0)          # (X23: base0.py's lanes)
@@ -29,8 +32,22 @@ def check(name, ok, detail=''):
     print('iso0: %-58s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-300:]) if detail else ''))
 
 
+def screendump(port, path):
+    """QMP's screendump to path (a PPM)"""
+    with socket.create_connection(('127.0.0.1', port), 10) as sk:
+        f = sk.makefile('rw', encoding='utf-8', newline='\n')
+        json.loads(f.readline())
+        for cmd, args in (('qmp_capabilities', {}), ('screendump', {'filename': path.replace(os.sep, '/')})):
+            f.write(json.dumps({'execute': cmd, 'arguments': args}) + '\n')
+            f.flush()
+            while 'return' not in (r := json.loads(f.readline())) and 'error' not in r:
+                pass
+            if 'error' in r:
+                raise RuntimeError('qmp %s: %s' % (cmd, r['error']))
+
+
 def boot(iso, how):
-    """the ISO started as how ('cd' or 'stick'): the serial console's text"""
+    """the ISO started as how ('cd' or 'stick'): the serial console's text; the screen in OUT\\desktop-HOW.png"""
     log = os.path.join(OUT, 'serial-%s.log' % how)
     vars_ = os.path.join(OUT, 'efivars-%s.fd' % how)
     shutil.copy(os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd'), vars_)
@@ -47,16 +64,29 @@ def boot(iso, how):
             '-drive', 'if=pflash,format=raw,file=%s' % f(vars_)] + media + [
             '-chardev', 'file,id=s0,path=%s' % f(log), '-serial', 'chardev:s0',
             '-display', 'none', '-vga', 'std', '-net', 'none', '-no-reboot']
+    with socket.socket() as s:
+        s.bind(('127.0.0.1', 0))
+        port = s.getsockname()[1]
+    args += ['-qmp', 'tcp:127.0.0.1:%d,server=on,wait=off' % port]
     p = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     text, t0 = '', time.time()
     try:
-        while time.time() - t0 < 240 and p.poll() is None:
+        while time.time() - t0 < 300 and p.poll() is None:
             time.sleep(2)
             if os.path.exists(log):
                 text = open(log, 'rb').read().decode('utf-8', 'replace').replace('\r', '')
-            if re.search(r'^GemX INIT: (ready|.*Data)', text, re.M):
-                time.sleep(3)
+            if re.search(r'^GemX SESSION: (GEM started|GEM for|.*no such person|.*does not start)', text, re.M) or \
+               re.search(r'^GemX INIT: ready.*\n(.*\n)*.*GEM off', text, re.M):
+                time.sleep(15)          # (the Desktop drawn)
                 break
+        if p.poll() is None:
+            import base0
+            ppm = os.path.join(OUT, 'desktop-%s.ppm' % how)
+            try:
+                screendump(port, ppm)
+                base0.png_from_ppm(ppm, os.path.join(OUT, 'desktop-%s.png' % how))
+            except (OSError, RuntimeError) as e:
+                print('iso0: %s: no screen (%s)' % (how, e))
     finally:
         if p.poll() is None:
             p.kill()
@@ -81,6 +111,15 @@ def main(argv):
         check('%s: INIT is process 1' % how, 'Run /System/libexec/init as init process' in text and
               re.search(r'^GemX INIT: ', text, re.M) is not None,
               '\n'.join(text.splitlines()[-8:]))
+        init = '\n'.join(l for l in text.splitlines() if l.startswith(('GemX INIT: ', 'GemX SESSION: ')))
+        check('%s: Data in memory (the live system)' % how, 'GemX INIT: Data: in memory (the live system)' in init, init)
+        check('%s: the live person, an admin' % how, 'GemX INIT: first person: live, an admin' in init, init)
+        check('%s: INIT ready, no step failed' % how, re.search(r'^GemX INIT: ready$', init, re.M) is not None and
+              'FAILED' not in init, init)
+        check('%s: SSH off, GEM by sessiond' % how, re.search(r'^GemX INIT: .*; SSH off; GEM by sessiond$', init, re.M)
+              is not None, init)
+        check('%s: GEM started as live, no login form' % how, 'GemX SESSION: GEM started as live' in init and
+              'the login form shown' not in init, init)
     n, bad = len(checks), checks.count(False)
     print('iso0: %d of %d checks passed' % (n - bad, n))
     sys.exit(1 if bad else 0)

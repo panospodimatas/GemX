@@ -17,7 +17,10 @@
  *   3. Data (the partition labelled GemX-Data): e2fsck -p, then /var; its folders; the two
  *      overlays, /Applications (/System/GEM/Applications + /var/Applications) and
  *      /System/Settings (the slot's defaults + /var/Settings); /home from /var/home; /tmp and
- *      /Media as case-folded tmpfs (D26, D27; what disk0init proved in X1)
+ *      /Media as case-folded tmpfs (D26, D27; what disk0init proved in X1).  The live system (X24b:
+ *      the ISO's slot, its dm-verity device gemx-live) without a GemX-Data: Data in memory, a
+ *      case-folded tmpfs on /var, and in it the live person, an admin with no password whose session
+ *      starts without the login form
  *   4. swap: the partition GemX-Swap through dm-crypt (AES-XTS, a random key made at each
  *      boot and never stored), a fresh swap header, swapon
  *   5. the machine's name and the network (network.inf, the Desktop's Settings): lo up; the modules
@@ -689,12 +692,57 @@ static void folder(const char *path, mode_t mode, uid_t uid)
 	}
 }
 
+/* the live system (X24b): started from the ISO's slot (tools/mkiso.py: its dm-verity device is gemx-live) */
+static int live(void)
+{
+	static int is = -1;
+	char cmd[4096];
+	FILE *f;
+
+	if (is < 0) {
+		is = 0;
+		if ((f = fopen("/proc/cmdline", "re"))) {
+			is = fgets(cmd, sizeof(cmd), f) && strstr(cmd, "gemx-live,") != NULL;
+			fclose(f);
+		}
+	}
+	return is;
+}
+
+static void data_folders(void);
+
+/* Data in memory: a case-folded tmpfs on /var, the live person to be made (first_person) and their session started
+ * at once (LOGIN.INF) -- nothing of it kept when the machine stops */
+static int data_in_memory(void)
+{
+	FILE *f;
+
+	if (!mounted("tmpfs", "/var", "tmpfs", MS_NOSUID | MS_NODEV, "mode=0755,size=50%,casefold") || fold_dir("/var")) {
+		step("Data: in memory", 0);
+		return 0;
+	}
+	data_folders();
+	if ((f = fopen(FIRST_PERSON, "w"))) {
+		fchmod(fileno(f), 0600);
+		fputs("; the live system: its person, an admin, no password\nname = live\nadmin = yes\n", f);
+		fclose(f);
+	}
+	if ((f = fopen("/var/db/gem/LOGIN.INF", "w"))) {
+		fputs("; the live system: the live person's session at the start, no login form\nautologin = live\n", f);
+		fclose(f);
+	}
+	say("Data: in memory (the live system)");
+	return 1;
+}
+
 static int data(void)
 {
 	char dev[64];
 	int r;
 
 	if (find_partition("GemX-Data", dev, sizeof(dev))) {
+		if (live())
+			return data_in_memory();
 		step("Data: no partition GemX-Data", 0);
 		return 0;
 	}
@@ -709,6 +757,13 @@ static int data(void)
 		problems++;
 		return 0;
 	}
+	data_folders();
+	say("Data: %s on /var", dev);
+	return 1;
+}
+
+static void data_folders(void)
+{
 	/* Data's folders (D26): what an older Data lacks is made, never removed */
 	static const struct { const char *path; mode_t mode; } dirs[] = {
 		{ "/var/home", 0755 }, { "/var/Applications", 0755 }, { "/var/Settings", 0755 },
@@ -720,8 +775,6 @@ static int data(void)
 	};
 	for (size_t i = 0; i < sizeof(dirs) / sizeof(dirs[0]); i++)
 		folder(dirs[i].path, dirs[i].mode, 0);
-	say("Data: %s on /var", dev);
-	return 1;
 }
 
 static void overlays(void)
