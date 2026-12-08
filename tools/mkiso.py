@@ -13,11 +13,18 @@
 #           \EFI\BOOT\BOOTX64.EFI, KERNEL.EFI (a stick: the slot by its partition, PARTLABEL=GemX-Live) and
 #           KERNELCD.EFI (a CD: the slot on /dev/sr0 at its place in the ISO, mapped by dm-linear) -- gemxboot
 #           starts the one for where it was started from;
+#         - INSTALL.IMG, the installed system's ESP (X24c: what the installer, init/sysinstall.c, writes into the
+#           disk's EFI partition whole): gemxboot as the fallback path's and as each slot's A.EFI and B.EFI, the
+#           slots' kernels KERNELA.EFI and KERNELB.EFI (each with its slot's dm-verity table: PARTLABEL=GemX-A,
+#           GemX-B), the boot picture -- as tools/mkdisk.py base0's ESP; a file of the ISO and the GPT's
+#           GemX-Install partition (Linux's type: the firmware starts nothing from it);
 #         - LIVE.IMG, the live slot (ext4 and its dm-verity hash tree, tools/mkdisk.py slot_image), is a file of
 #           the ISO and the GPT's GemX-Live partition (an installed GemX's slots are GemX-A and GemX-B: no clash);
+#           the installer copies it into both;
 #         - README.TXT.
 #
-#       Each file starts on a 1 MiB boundary (the partitions' alignment); the ESP at 1 MiB, the slot at 33 MiB.
+#       Each file starts on a 1 MiB boundary (the partitions' alignment); the ESP at 1 MiB, INSTALL.IMG at 33 MiB,
+#       the slot after it.
 #       ISO 9660 level 1 names, no Joliet or Rock Ridge (the files are for the firmware and the kernel).
 #   py -I tools\mkiso.py image ESP SLOT OUT
 #       the image alone from an ESP image and a slot (tools and tests).
@@ -34,10 +41,16 @@ BLOCK = 2048                                # the ISO's logical block
 SECTOR = 512                                # the GPT's
 ESP_MB = 31                                 # El Torito's sector count: 16 bits of 512-byte sectors (32 MB less one)
 ESP_AT = 1 * MB
-SLOT_AT = ESP_AT + 32 * MB
+INSTALL_AT = ESP_AT + 32 * MB
 ESP_TYPE = 'C12A7328-F81F-11D2-BA4B-00A0C93EC93B'
 LINUX_FS_TYPE = '0FC63DAF-8483-4772-8E79-3D69D8477DE4'
 LIVE = 'GemX-Live'
+INSTALL = 'GemX-Install'
+
+
+def slot_at(install=None):
+    """where LIVE.IMG starts: after INSTALL.IMG (whole MiB), or at INSTALL_AT with none"""
+    return INSTALL_AT + ((os.path.getsize(install) + MB - 1) // MB * MB if install else 0)
 
 
 def die(msg):
@@ -104,9 +117,11 @@ def gpt(f, total_sectors, parts):
     f.write(entries + header(total_sectors - 1, 1, total_sectors - 33))
 
 
-def image(esp, slot, out, version='live', readme=None):
-    """the hybrid image at out from the ESP's FAT image (ESP_MB at most) and the live slot"""
+def image(esp, slot, out, version='live', readme=None, install=None):
+    """the hybrid image at out from the ESP's FAT image (ESP_MB at most), the live slot and (X24c) the installed
+    system's ESP"""
     esp_size, slot_size = os.path.getsize(esp), os.path.getsize(slot)
+    SLOT_AT = slot_at(install)
     if esp_size > ESP_MB * MB:
         die('the ESP is %d bytes, more than %d MB' % (esp_size, ESP_MB))
     if slot_size >= 1 << 32:
@@ -116,16 +131,20 @@ def image(esp, slot, out, version='live', readme=None):
               'to a DVD, and start the computer from it (UEFI).\r\nhttps://github.com/panospodimatas/GemX\r\n' % version
               ).encode('ascii')
     # the blocks: 16 the PVD, 17 El Torito's boot record, 18 the terminator, 19 and 20 the path tables (L, M),
-    # 21 the root directory, 22 the boot catalog, 23 README.TXT; EFI.IMG at ESP_AT, LIVE.IMG at SLOT_AT
+    # 21 the root directory, 22 the boot catalog, 23 README.TXT; EFI.IMG at ESP_AT, INSTALL.IMG at INSTALL_AT,
+    # LIVE.IMG at SLOT_AT
     PVD, BOOT, TERM, LPATH, MPATH, ROOT, CAT, README = range(16, 24)
     esp_lba, slot_lba = ESP_AT // BLOCK, SLOT_AT // BLOCK
-    if (README + 1) * BLOCK > ESP_AT or ESP_AT + esp_size > SLOT_AT:
+    install_size = os.path.getsize(install) if install else 0
+    if (README + 1) * BLOCK > ESP_AT or ESP_AT + esp_size > INSTALL_AT or INSTALL_AT + install_size > SLOT_AT:
         die('the layout does not fit')
     end = SLOT_AT + slot_size
     end = (end + MB - 1) // MB * MB + MB         # whole MiB, and a MiB more for the backup GPT
     total_blocks = end // BLOCK
     files = [(b'BOOT.CAT;1', CAT, BLOCK), (b'EFI.IMG;1', esp_lba, esp_size), (b'LIVE.IMG;1', slot_lba, slot_size),
              (b'README.TXT;1', README, len(readme))]
+    if install:
+        files.append((b'INSTALL.IMG;1', INSTALL_AT // BLOCK, install_size))
     root = dir_record(b'\0', ROOT, BLOCK, 2, t) + dir_record(b'\1', ROOT, BLOCK, 2, t)
     for name, lba, size in sorted(files):
         root += dir_record(name, lba, size, 0, t)
@@ -155,23 +174,29 @@ def image(esp, slot, out, version='live', readme=None):
                           (CAT, cat), (README, readme)):
             f.seek(lba * BLOCK)
             f.write(data)
-        for at, src in ((ESP_AT, esp), (SLOT_AT, slot)):
+        for at, src in ((ESP_AT, esp), (INSTALL_AT, install), (SLOT_AT, slot)):
+            if not src:
+                continue
             f.seek(at)
             with open(src, 'rb') as s:
                 shutil.copyfileobj(s, f, MB)
-        gpt(f, end // SECTOR, [(ESP_TYPE, 'EFI', ESP_AT, esp_size), (LINUX_FS_TYPE, LIVE, SLOT_AT, slot_size)])
-    print('mkiso: %s: %d MB: EFI.IMG at %d MB (El Torito, EFI), LIVE.IMG at %d MB (%s)' % (
-        os.path.basename(out), end // MB, ESP_AT // MB, SLOT_AT // MB, LIVE))
+        gpt(f, end // SECTOR, [(ESP_TYPE, 'EFI', ESP_AT, esp_size)] +
+            ([(LINUX_FS_TYPE, INSTALL, INSTALL_AT, install_size)] if install else []) +
+            [(LINUX_FS_TYPE, LIVE, SLOT_AT, slot_size)])
+    print('mkiso: %s: %d MB: EFI.IMG at %d MB (El Torito, EFI), %sLIVE.IMG at %d MB (%s)' % (
+        os.path.basename(out), end // MB, ESP_AT // MB,
+        'INSTALL.IMG at %d MB (%s), ' % (INSTALL_AT // MB, INSTALL) if install else '', SLOT_AT // MB, LIVE))
     return out
 
 
-def live_kernels(machine, v, slot_size, work):
+def live_kernels(machine, v, slot_size, work, at=None):
     """the stick's kernel (the slot by its partition's name) and the CD's (dm-linear over /dev/sr0 at the slot's
-    place, dm-verity over that): (KERNEL.EFI, KERNELCD.EFI)"""
+    place, at, dm-verity over that): (KERNEL.EFI, KERNELCD.EFI)"""
+    at = slot_at() if at is None else at
     import mkdisk, verity
     stick = mkdisk.slot_kernel(machine, v, 0, os.path.join(work, 'KERNEL.EFI'),
                                root=(verity.table('gemx-live', 'PARTLABEL=' + LIVE, v), 'PARTLABEL=' + LIVE, '/dev/dm-0'))
-    linear = 'gemx-cd,,,ro,0 %d linear /dev/sr0 %d' % (slot_size // SECTOR, SLOT_AT // SECTOR)
+    linear = 'gemx-cd,,,ro,0 %d linear /dev/sr0 %d' % (slot_size // SECTOR, at // SECTOR)
     cd = mkdisk.slot_kernel(machine, v, 0, os.path.join(work, 'KERNELCD.EFI'),
                             root=(linear + ';' + verity.table('gemx-live', '/dev/dm-0', v), '/dev/sr0', '/dev/dm-1'))
     return stick, cd
@@ -187,13 +212,22 @@ def live(machine=arch.MACHINE):
         hostw.rmtree(work)
     os.makedirs(work)
     slot, v = mkdisk.slot_image(machine, work, mkdisk.SYSTEM_VERSION)
-    stick, cd = live_kernels(machine, v, os.path.getsize(slot), work)
-    files = {'EFI/BOOT/' + arch.A['efi_boot']: efiboot.build(), 'EFI/BOOT/KERNEL.EFI': stick,
+    # the installed system's ESP (X24c): base0's, each slot's kernel with its own verity table
+    gx = efiboot.build()
+    ka = mkdisk.slot_kernel(machine, v, 0, os.path.join(work, 'KERNELA.EFI'))
+    kb = mkdisk.slot_kernel(machine, v, 1, os.path.join(work, 'KERNELB.EFI'))
+    files = {'EFI/BOOT/' + arch.A['efi_boot']: gx, 'EFI/BOOT/KERNEL.EFI': ka, 'EFI/GEMX/A.EFI': gx,
+             'EFI/GEMX/B.EFI': gx, 'EFI/GEMX/KERNELA.EFI': ka, 'EFI/GEMX/KERNELB.EFI': kb,
+             'EFI/GEMX/BOOT.IMG': userland.boot_image()}
+    install = os.path.join(work, 'install.img')
+    fat.make(install, fat.size_mb(files), 'EFI', files)
+    stick, cd = live_kernels(machine, v, os.path.getsize(slot), work, slot_at(install))
+    files = {'EFI/BOOT/' + arch.A['efi_boot']: gx, 'EFI/BOOT/KERNEL.EFI': stick,
              'EFI/BOOT/KERNELCD.EFI': cd, 'EFI/GEMX/BOOT.IMG': userland.boot_image()}
     esp = os.path.join(work, 'esp.img')
     fat.make(esp, ESP_MB, 'GEMX', files)
     out = os.path.join(OUT, 'iso', 'gemx-%s-%s.iso' % (mkdisk.SYSTEM_VERSION, arch.ARCH))
-    return image(esp, slot, out, mkdisk.SYSTEM_VERSION)
+    return image(esp, slot, out, mkdisk.SYSTEM_VERSION, install=install)
 
 
 def main(argv):

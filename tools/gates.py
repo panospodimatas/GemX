@@ -26,11 +26,11 @@ OUT = os.path.join('D:\\claudelocal', 'gemx', 'out')
 ALL = ('prt0 desk0 gem68 gem0d gem0g gem0j gem0m gem0n app5 app6 app7 atari0 atari1 hat0 boot0 boot1 boot2 iso0 disk0 '
        'base0 lib0 tos0 tos1 usr0 sec0 app0 app1 upd0 gem0a gem0b gem0c gem0e gem0f gem0h gem0i gem0k gem0l snd0 '
        'gtk0 gemlib0 tvision0 gl0 vid0 net0 usb0 vnc0 dev0 web0 web1 web2 web3 web4 app2 app3 app4 pim0 pim1 app8 '
-       'app9 app10 app11 app12 app13 app14 drv0 objtool0 ax0').split()
+       'app9 app10 app11 app12 app13 app14 drv0 objtool0 inst0 ax0').split()
 # before every push: the kernel and INIT up, the slots, GEM's windows, the Desktop, an update
 QUICK = 'boot0 disk0 base0 gem0d gem0f upd0'.split()
 # the disk each gate boots (tools\mkdisk.py's arguments; 'iso' tools\mkiso.py's ISO); the rest boot base0's
-DISK = {'boot0': 'boot0', 'disk0': 'disk0', 'dev0': 'dev0', 'boot2': 'mac0 qemu tty0', 'iso0': 'iso'}
+DISK = {'boot0': 'boot0', 'disk0': 'disk0', 'dev0': 'dev0', 'boot2': 'mac0 qemu tty0', 'iso0': 'iso', 'inst0': 'iso'}
 
 GUI = 'gem0d gem0f desk0'
 GTK = 'gem0i gem0j gem0k gem0l gtk0 app2 app3 app4'
@@ -53,19 +53,19 @@ AREAS = [
     # the kernel, the boot and the disks
     ('kernel/', KERNEL), ('patches/linux/', KERNEL), ('patches/kbuild-win/', KERNEL), ('tools/kernel.py', KERNEL),
     ('tools/lp64.py', 'objtool0 boot0 base0'), ('tools/firmware.py', 'drv0 boot0 base0'),
-    ('boot/', 'boot0 boot1 boot2 iso0 disk0 upd0'), ('tools/efiboot.py', 'boot0 boot1 boot2 iso0 disk0 upd0'),
-    ('tools/mkiso.py', 'iso0'),
+    ('boot/', 'boot0 boot1 boot2 iso0 inst0 disk0 upd0'), ('tools/efiboot.py', 'boot0 boot1 boot2 iso0 inst0 disk0 upd0'),
+    ('tools/mkiso.py', 'iso0 inst0'),
     ('tools/bootimage.py', 'boot1 boot2'), ('init/bootscreen.c', 'boot1 boot2'),
-    ('tools/mkdisk.py', 'boot0 iso0 disk0 base0 upd0 dev0 boot2'), ('tools/verity.py', 'iso0 disk0 base0 upd0'),
-    ('tools/fat.py', 'boot0 iso0 disk0 base0 upd0'), ('tools/erofs.py', 'boot0 base0'), ('tools/ext4cat.py', 'disk0 base0'),
+    ('tools/mkdisk.py', 'boot0 iso0 inst0 disk0 base0 upd0 dev0 boot2'), ('tools/verity.py', 'iso0 inst0 disk0 base0 upd0'),
+    ('tools/fat.py', 'boot0 iso0 inst0 disk0 base0 upd0'), ('tools/erofs.py', 'boot0 base0'), ('tools/ext4cat.py', 'disk0 base0'),
     ('patches/e2fsprogs-win/', 'disk0 base0 upd0'), ('tools/mkupdate.py', 'upd0'), ('tools/p256.py', 'upd0 app0 app1'),
     ('tools/rust.py', GTK),
     ('tools/userland.py', 'base0 lib0 usr0 sec0 ' + GUI), ('tools/userland.list', 'base0 lib0 usr0 sec0'),
     # INIT and its services
-    ('init/update.c', 'upd0 base0'), ('init/mediad.c', 'usb0 desk0'), ('init/account.c', 'usr0 base0'),
-    ('init/admind.c', 'usr0 base0'), ('init/sandbox.c', 'sec0 app0 app1'), ('init/sysseal', 'sec0 base0 upd0'),
+    ('init/update.c', 'upd0 base0 inst0'), ('init/sysinstall.c', 'inst0'), ('init/mediad.c', 'usb0 desk0'), ('init/account.c', 'usr0 base0'),
+    ('init/admind.c', 'usr0 base0 inst0'), ('init/sandbox.c', 'sec0 app0 app1'), ('init/sysseal', 'sec0 base0 upd0'),
     ('init/sessiond.c', 'gem0f usr0 base0'), ('init/settings/', 'net0 gem0m gem0l desk0'),
-    ('init/', 'base0 usr0 sec0 upd0 usb0 net0 gem0f iso0'),
+    ('init/', 'base0 usr0 sec0 upd0 usb0 net0 gem0f iso0 inst0'),
     # the TOS libraries and the Atari side
     ('lib/tos/', 'tos0 tos1 lib0 snd0 gem0e gem68'), ('lib/st/', 'tos0 tos1 gem68'), ('lib/pim/', 'pim0 pim1 app5 app6 app7'),
     ('gem/gem68/', 'gem68 atari0 atari1'), ('third_party/musashi/', 'gem68 atari0'), ('tools/asm68.py', 'gem68 atari0'),
@@ -76,7 +76,7 @@ AREAS = [
     ('gem/server/', 'gem0a gem0b gem0c gem0d gem0n vnc0 ' + GUI), ('gem/kbd/', 'gem0n gem0c'),
     ('tools/genkbd.py', 'gem0n gem0c'), ('tools/mkkbd.py', 'gem0n gem0c'),
     ('gem/lib/', 'gem0d gem0e gemlib0 desk0 app1 ax0 ' + GUI), ('gem/acc/', 'gem0d desk0'),
-    ('gem/desktop/', 'desk0 gem0f app1 usb0 gem0m'), ('gem/icons/', 'desk0 gem0f'), ('tools/mkicons.py', 'desk0 gem0f'),
+    ('gem/desktop/', 'desk0 gem0f app1 usb0 gem0m iso0 inst0'), ('gem/icons/', 'desk0 gem0f'), ('tools/mkicons.py', 'desk0 gem0f'),
     ('gem/themes/', 'gem0l gem0m desk0'), ('gem/login/', 'usr0 gem0f'), ('gem/openurl/', 'web1 app8'),
     ('gem/lang/', 'gem0m desk0'), ('tools/msgfmt.py', 'gem0m desk0'), ('tools/mkmo.py', 'gem0m desk0'),
     ('tools/msgpo.py', 'gem0m desk0'), ('tools/l10nfill.py', 'gem0m desk0'), ('recipes/l10n/', 'gem0m desk0'),
@@ -90,8 +90,8 @@ AREAS = [
     ('apps/screenshot/', 'app9'), ('apps/activity/', 'app9'), ('apps/archives/', 'app10'), ('apps/preview/', 'app8'),
     ('apps/movies/', 'app11'), ('apps/music/', 'app12'), ('apps/calendar/', 'app5'), ('apps/contacts/', 'app6'),
     ('apps/reminders/', 'app7'), ('apps/notes/', 'app7'), ('apps/pimui/', 'app5 app6 app7 pim1'),
-    ('apps/netsurf/', 'app13 web1'), ('apps/notepad/', 'app14'), ('tools/axnotepad.py', 'app14'),
-    ('tools/aesxcl.py', 'ax0 gem0m ' + APPS), ('tools/axapps.py', APPS), ('tools/pim.py', 'pim0 pim1 app5 app6 app7'),
+    ('apps/netsurf/', 'app13 web1'), ('apps/notepad/', 'app14'), ('apps/install/', 'inst0 iso0'), ('tools/axnotepad.py', 'app14'),
+    ('tools/aesxcl.py', 'ax0 gem0m ' + APPS), ('tools/axapps.py', APPS + ' inst0'), ('tools/pim.py', 'pim0 pim1 app5 app6 app7'),
     ('tools/cc.py', 'app3 app4 app13 tvision0 web0 pim0'),
     # the ported programs and their libraries
     ('recipes/abiword/', 'app3'), ('recipes/wv/', 'app3'), ('tools/abiword.py', 'app3'), ('recipes/gnumeric/', 'app2'),

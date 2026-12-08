@@ -33,9 +33,14 @@
  *   UPDATE verify PATH    an update file checked
  *   UPDATE install PATH   an update file written into the other slot, tried at the next start; PATH (the rest
  *                         of the line) opened with the asker's rights, the updater reading it from its input
+ *   SYSTEM disks          the live system only (X24c): the disks GemX can go on (sysinstall disks: the medium is
+ *                         root's to read)
+ *   SYSTEM install DISK   the live system only (X24c): GemX put on DISK, erasing it (/System/libexec/sysinstall);
+ *                         the data the first person ("name = ...", "password = ...")
  *
  * The answer: "OK code" and the action's output, or "NO why".  The asker must be a person (uid
- * from 1000) or root (SO_PEERCRED); a wrong password is answered after a second.
+ * from 1000) or root (SO_PEERCRED); a wrong password is answered after a second.  On the live system (X24b:
+ * started from the ISO) its person, an admin with no password, asks as themselves with an empty one.
  */
 #define _GNU_SOURCE
 #include <crypt.h>
@@ -65,6 +70,7 @@
 #define ACCOUNT		"/System/libexec/account"
 #define PRINTD		"/System/GEM/libexec/PRINTD.PRG"
 #define UPDATE		"/System/libexec/update"
+#define SYSINSTALL	"/System/libexec/sysinstall"
 #define MAXDATA		(256 * 1024)
 
 /* the settings an admin may write, and where each lives */
@@ -147,6 +153,30 @@ static int admin_ok(const char *name, const char *pw)
 		return 0;
 	char *h = crypt(pw, hash);
 	return h && !strcmp(h, hash);
+}
+
+/* the live system (X24b): its person has no password ("*") -- an admin asking as themselves, with none */
+static int live_self(const char *name, const char *pw, uid_t asker)
+{
+	char cmd[4096];
+	int fd = open("/proc/cmdline", O_RDONLY | O_CLOEXEC);
+	ssize_t n = fd >= 0 ? read(fd, cmd, sizeof(cmd) - 1) : -1;
+	struct passwd *p = getpwnam(name);
+	struct group *g = getgrnam("wheel");
+	struct spwd *s = getspnam(name);
+	int member = 0;
+
+	if (fd >= 0)
+		close(fd);
+	if (n <= 0 || pw[0] || !p || !g || !s || !s->sp_pwdp || strcmp(s->sp_pwdp, "*") || p->pw_uid != asker ||
+	    asker < 1000)
+		return 0;
+	cmd[n] = 0;
+	if (!strstr(cmd, "gemx-live,"))
+		return 0;
+	for (char **m = g->gr_mem; m && *m; m++)
+		member |= !strcmp(*m, name);
+	return member || p->pw_gid == g->gr_gid;
 }
 
 /* in a child: become as (0: stay root) */
@@ -381,7 +411,7 @@ static void request(int c)
 		answer(c, "NO a request of admind's form\n");
 		return;
 	}
-	if (!strncmp(act, "WRITE ", 6) || !strncmp(act, "ACCOUNT ", 8)) {
+	if (!strncmp(act, "WRITE ", 6) || !strncmp(act, "ACCOUNT ", 8) || !strncmp(act, "SYSTEM install ", 15)) {
 		if (get_line(c, lenl, sizeof(lenl)) < 0 || strncmp(lenl, "LEN ", 4) ||
 		    (len = strtoul(lenl + 4, NULL, 10)) > MAXDATA) {
 			answer(c, "NO its data\n");
@@ -404,7 +434,7 @@ static void request(int c)
 		}
 		data[len] = 0;
 	}
-	if (!admin_ok(who + 6, pw)) {
+	if (!admin_ok(who + 6, pw) && !live_self(who + 6, pw, cr.uid)) {
 		explicit_bzero(pw, sizeof(pw));
 		sleep(1);
 		logit("uid %d: %s refused (%s)", (int)cr.uid, who + 6, act);
@@ -466,6 +496,14 @@ static void request(int c)
 	} else if (n == 3 && !strcmp(argv[0], "UPDATE") && !strcmp(argv[1], "verify")) {
 		char *a[] = { UPDATE, "verify", argv[2], NULL };
 		run_to(c, a, NULL, 0, cr.uid, NULL);	/* verify needs no root: as its asker */
+	} else if (n == 2 && !strcmp(argv[0], "SYSTEM") && !strcmp(argv[1], "disks")) {
+		char *a[] = { SYSINSTALL, "disks", NULL };
+		run_to(c, a, NULL, 0, 0, NULL);
+	} else if (n == 3 && !strcmp(argv[0], "SYSTEM") && !strcmp(argv[1], "install")) {
+		char *a[] = { SYSINSTALL, "install", argv[2], NULL };
+		run_to(c, a, data, len, 0, NULL);	/* (it refuses anywhere but the live system) */
+		if (data)
+			explicit_bzero(data, len);
 	} else if (n == 3 && !strcmp(argv[0], "PRINTER")) {
 		char *a[] = { PRINTD, "/ADD", argv[1], argv[2], NULL };
 		run_to(c, a, NULL, 0, 0, NULL);

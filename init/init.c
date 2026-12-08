@@ -1858,8 +1858,8 @@ int main(int argc, char **argv)
 	ctl = control_socket();
 	/* 9. a new system on trial (X8c): the updater confirms it -- at once with GEM off, else once GEM.PRG
 	 * takes connections -- or puts the old slot first again and restarts the machine; it also makes the
-	 * firmware's boot entries for the two slots */
-	if (access(UPDATE, X_OK) == 0)
+	 * firmware's boot entries for the two slots (none on the live system: no slots of its own) */
+	if (access(UPDATE, X_OK) == 0 && !live())
 		run(UPDATE, "boot", NULL);
 	if (boot_pid > 0 && !servers[2].on) {	/* GEM off: the console (the screen's, if it has one) back */
 		kill(boot_pid, SIGTERM);

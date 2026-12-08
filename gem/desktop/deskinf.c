@@ -21,6 +21,23 @@ char autorun[PBUF];                  /* #Z's program, "" none */
 char *inf_kept;                      /* the lines kept as read */
 static int inf_rev = 2;
 
+#define INSTALLER_BUNDLE "/Applications/Install.gbx"
+#define INSTALLER       INSTALLER_BUNDLE "/Install.prg"
+
+/* the live system: started from the ISO's slot (its dm-verity device gemx-live, tools/mkiso.py) */
+static int live_system(void)
+{
+    char cmd[4096];
+    int fd = open("/proc/cmdline", O_RDONLY | O_CLOEXEC);
+    ssize_t n = fd >= 0 ? read(fd, cmd, sizeof(cmd) - 1) : -1;
+    if (fd >= 0)
+        close(fd);
+    if (n <= 0)
+        return 0;
+    cmd[n] = 0;
+    return strstr(cmd, "gemx-live,") != NULL;
+}
+
 int is_desk_node(const struct anode *a)
 {
     return strchr("MTOXV", a->type) != NULL;
@@ -214,6 +231,15 @@ void inf_defaults(void)
         t->x = 0, t->y = 0x7F;                      /* the foot: put on the grid's last row */
         t->aicon = IG_TRASH;
         t->appl[0] = 0;                             /* no label of its own: "Trash" in the language of the day */
+    }
+    /* the live system (X24b, X24c: started from the ISO -- its person's Desktop is new at each start): the
+     * installer's icon under the drives, and the installer started with the Desktop */
+    if (live_system() && !access(INSTALLER, X_OK) && (t = node_new('V')) != NULL) {
+        t->x = 0, t->y = 1;
+        t->aicon = IG_APPL;
+        snprintf(t->appl, sizeof(t->appl), "%s", INSTALLER_BUNDLE);
+        snprintf(t->data, sizeof(t->data), "%s", _("Install GemX"));
+        snprintf(autorun, sizeof(autorun), "%s", INSTALLER);
     }
     /* NOTEPAD.PRG for text (the user's, 2026-10-22): its bundle's NAME.INF's types, as every bundle's
      * (bundle_types, C12) */

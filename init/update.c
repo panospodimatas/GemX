@@ -25,6 +25,9 @@
  *	                           connections -- or at once with GEM off -- or
  *	                           failed: the old slot first again, the machine
  *	                           restarted on it
+ *	  update entries DISK      the installer's (sysinstall, X24c): a disk just
+ *	                           installed given the two boot entries, GemX A
+ *	                           first in BootOrder
  *
  *	An update file, as tools/mkupdate.py writes it:
  *	  GemX update 1                 text lines, LF
@@ -187,6 +190,7 @@ struct part {
 
 static struct part esp, slot[2];
 static int running = -1;	/* 0 A, 1 B */
+static const char *only_disk;	/* entries DISK's: the partitions of that disk alone */
 
 static int read_text(const char *path, char *buf, size_t n)
 {
@@ -240,6 +244,8 @@ static int find_parts(void)
 				snprintf(p.disk, sizeof(p.disk), "%s", s ? s + 1 : real);
 			}
 		}
+		if (only_disk && strcmp(p.disk, only_disk))
+			continue;		/* (entries DISK: that disk's alone) */
 		if (!strcmp(name, "EFI"))
 			esp = p;
 		for (int k = 0; k < 2; k++)
@@ -251,6 +257,8 @@ static int find_parts(void)
 		say("the partitions EFI, GemX-A and GemX-B: not all found");
 		return -1;
 	}
+	if (only_disk)
+		return 0;		/* (a disk just installed: no slot of it running) */
 	if (read_text("/proc/cmdline", cmd, sizeof(cmd)) > 0)
 		running = strstr(cmd, "PARTLABEL=GemX-B") ? 1 : strstr(cmd, "PARTLABEL=GemX-A") ? 0 : -1;
 	if (running < 0) {
@@ -1125,6 +1133,21 @@ static int cmd_boot(void)
 	_exit(1);
 }
 
+/* entries DISK: the installer's (init/sysinstall.c, X24c) -- a disk just installed given its boot entries,
+ * GemX A first in BootOrder, so the firmware starts it next */
+static int cmd_entries(const char *disk)
+{
+	only_disk = disk;
+	if (find_parts() != 0)
+		return E_SLOT;
+	if (entries() != 0 || order_first(0) != 0) {
+		say("the boot entries could not be made");
+		return E_BOOT;
+	}
+	say("%s: GemX A first in the firmware's order", disk);
+	return E_OK;
+}
+
 int main(int argc, char **argv)
 {
 	setenv("PATH", "/System/bin", 1);
@@ -1143,6 +1166,8 @@ int main(int argc, char **argv)
 		return cmd_rollback();
 	if (argc == 2 && strcmp(argv[1], "boot") == 0)
 		return cmd_boot();
-	fprintf(stderr, "usage: update status | verify FILE | install FILE|- | rollback | boot\n");
+	if (argc == 3 && strcmp(argv[1], "entries") == 0)
+		return cmd_entries(argv[2]);
+	fprintf(stderr, "usage: update status | verify FILE | install FILE|- | rollback | boot | entries DISK\n");
 	return E_USAGE;
 }

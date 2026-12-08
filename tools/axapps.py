@@ -23,7 +23,7 @@ import pkg  # noqa: E402
 OUT = os.path.join(gemx.OUT, 'axapps')
 OBJ = os.path.join(gemx.OBJ, 'axapps')
 APPS = ['screenshot', 'activity', 'archives', 'preview', 'calendar', 'contacts', 'reminders', 'notes', 'netsurf',
-        'notepad', 'movies', 'music']      # apps/NAME -> Name.gbx/Name.prg
+        'notepad', 'movies', 'music', 'install']   # apps/NAME -> Name.gbx/Name.prg
 NATURAL = {'netsurf': 'NetSurf'}            # (a name's own capitals)
 TYPES = {'notepad': '*.txt,*.md,*.c,*.h,*.cc,*.cpp,*.py,*.sh,*.inf,*.ini,*.conf,*.log,*.json,*.xml,*.css,*.js',
          'calendar': '*.ics', 'contacts': '*.vcf,*.vcard', 'netsurf': '*.html,*.htm,*.xhtml',
@@ -93,6 +93,8 @@ def build(name):
         srcs += [os.path.join(ui, 'pimui.c')]
         inc += ['-I' + os.path.join(REPO, 'lib', 'pim'), '-I' + ui]
         libs += ['-L' + pim.LIB, '-lpim', '-pthread']
+    if name == 'install':                   # (admind's requests: the Desktop's adminreq.c, X24c)
+        srcs += [os.path.join(gemx.GEM, 'desktop', 'appinst', 'adminreq.c')]
     if name == 'netsurf':                   # (NetSurf's engine, libnsembed.so.0: tools/netsurf.py)
         import netsurf
         if not os.path.exists(os.path.join(netsurf.OUT, 'lib', 'libnsembed.so.0')):
