@@ -588,6 +588,8 @@ def assemble(stage):
             add_package(st, name)
     if any(n == 'gemx-init' for n, _ in names):
         add_gemx_init(st)                   # last: its settings replace the packages' files
+    import licenses, mkdisk                 # X24f: every part's terms, /System/share/licenses
+    print('userland: licenses: %d files' % licenses.stage(st, licenses.parts([n for n, _ in names]), mkdisk.SYSTEM_VERSION))
     add_link_bundles(st)
     # X6: every package's GSettings schemas compiled into one gschemas.compiled (tools/gschemas.py: GLib's
     # glib-compile-schemas, which a cross build doesn't run)

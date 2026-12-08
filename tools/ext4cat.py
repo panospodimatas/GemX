@@ -103,6 +103,8 @@ def replay():
     """jbd2's committed transactions (the journal's inode 8) into overlay, in order -- what a mount's replay does"""
     j = data(inode(8))
     js = j[:1024]
+    if len(js) < 12:
+        return 0                            # no journal (a slot made read-only)
     magic, btype = struct.unpack_from('>II', js, 0)
     if magic != 0xC03B3998 or btype not in (3, 4):
         return 0
@@ -148,7 +150,7 @@ def replay():
     return n
 
 
-print('ext4cat: %d journal transactions replayed' % replay())
+print('ext4cat: %d journal transactions replayed' % replay(), file=sys.stderr)     # stdout: the files alone
 for p in sys.argv[3:]:
     n = lookup(p)
     if not n:

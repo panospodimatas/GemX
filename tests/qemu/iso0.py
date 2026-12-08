@@ -13,9 +13,12 @@
 # INIT is process 1; the live system (X24b): Data in memory, the live person made (an admin), INIT ready with
 # no step failed, SSH off, and sessiond starts GEM as the live person without the login form -- the screen
 # then in OUT\desktop-HOW.png.
-import json, os, re, shutil, socket, subprocess, sys, time
+# First (X24f), read from the image: COPYING.TXT and LICENSES.TXT at the ISO's top, and in the live slot
+# /System/share/licenses/INDEX.TXT (the same) and the kernel's terms (tools/licenses.py).
+import json, os, re, shutil, socket, struct, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), 'tools'))
 sys.path.insert(0, HERE)
 QEMU_DIR = r'C:\Program Files\qemu'
@@ -44,6 +47,50 @@ def screendump(port, path):
                 pass
             if 'error' in r:
                 raise RuntimeError('qmp %s: %s' % (cmd, r['error']))
+
+
+def iso_root(iso):
+    """the ISO's top folder: {NAME: (block, size)} (ISO 9660's root directory, as tools/mkiso.py writes it)"""
+    with open(iso, 'rb') as f:
+        f.seek(16 * 2048)
+        pvd = f.read(2048)
+        lba, size = struct.unpack_from('<I', pvd, 156 + 2)[0], struct.unpack_from('<I', pvd, 156 + 10)[0]
+        f.seek(lba * 2048)
+        d = f.read(size)
+    out, at = {}, 0
+    while at < len(d) and d[at]:
+        n = d[at + 32]
+        name = d[at + 33:at + 33 + n].decode('ascii', 'replace').split(';')[0]
+        out[name] = struct.unpack_from('<I', d, at + 2)[0], struct.unpack_from('<I', d, at + 10)[0]
+        at += d[at]
+    return out
+
+
+def slot_file(iso, root, path):
+    """a file of the live slot (LIVE.IMG's ext4, tools/ext4cat.py), or ''"""
+    lba = root.get('LIVE.IMG', (0, 0))[0]
+    r = subprocess.run([sys.executable, '-I', os.path.join(REPO, 'tools', 'ext4cat.py'), iso, str(lba * 2048 >> 20), path],
+                       capture_output=True, text=True, encoding='utf-8', errors='replace')
+    out = r.stdout if r.returncode == 0 else ''
+    return out.split('\n', 1)[1] if out.startswith('==== ') and '\n' in out else ''       # past ext4cat's "==== PATH (N bytes)"
+
+
+def licences(iso):
+    """X24f: the terms on the ISO and in the slot"""
+    root = iso_root(iso)
+    with open(iso, 'rb') as f:
+        def text(name):
+            f.seek(root[name][0] * 2048)
+            return f.read(root[name][1]).decode('utf-8', 'replace') if name in root else ''
+        copying, index = text('COPYING.TXT'), text('LICENSES.TXT')
+    check('the ISO: COPYING.TXT (the GPL) and LICENSES.TXT at its top',
+          'GNU GENERAL PUBLIC LICENSE' in copying and re.search(r'^bash +GPL-3.0-or-later', index, re.M) is not None,
+          ' '.join(sorted(root)))
+    slot = slot_file(iso, root, 'System/share/licenses/INDEX.TXT')
+    kernel = slot_file(iso, root, 'System/share/licenses/linux/COPYING')
+    check('the slot: /System/share/licenses, INDEX.TXT as the ISO\'s, the kernel\'s terms',
+          slot.replace('\r\n', '\n') == index.replace('\r\n', '\n') and 'Linux-syscall-note' in kernel,
+          '%d and %d bytes' % (len(slot), len(kernel)))
 
 
 def boot(iso, how):
@@ -100,6 +147,7 @@ def main(argv):
     if not os.path.exists(iso):
         sys.exit('iso0: no %s (py -I tools\\mkiso.py)' % iso)
     os.makedirs(OUT, exist_ok=True)
+    licences(iso)
     for how, place, dm in (('cd', '/dev/sr0', 'dm-1'), ('stick', 'PARTLABEL=GemX-Live', 'dm-0')):
         text = boot(iso, how)
         cmd = re.search(r'Kernel command line: (.*)', text)
