@@ -207,6 +207,45 @@ def make(image, size_mb, label, files):
     return image
 
 
+def extent(image, path):
+    """(byte offset in image, size) of the file path (8.3 names, '/' between them) in a FAT16 image: its clusters
+    must follow one another, as make() writes them (X24e: the BIOS loader reads a kernel straight from the ESP)"""
+    with open(image, 'rb') as f:
+        bs = f.read(SECTOR)
+        sec, spc, reserved, nfats, nroot = struct.unpack_from('<HBHBH', bs, 11)
+        fat_secs = struct.unpack_from('<H', bs, 22)[0]
+        root_at = (reserved + nfats * fat_secs) * sec
+        data_at = root_at + nroot * 32
+        cluster = sec * spc
+        f.seek(reserved * sec)
+        fat = struct.unpack('<%dH' % (fat_secs * sec // 2), f.read(fat_secs * sec))
+        at, n = root_at, nroot * 32               # the root, then each folder on the way
+        parts = path.upper().split('/')
+        for i, part in enumerate(parts):
+            base, _, ext = part.partition('.')
+            want = base.ljust(8).encode('ascii') + ext.ljust(3).encode('ascii')
+            f.seek(at)
+            d = f.read(n)
+            c = None
+            for o in range(0, len(d), 32):
+                if d[o] == 0:
+                    break
+                if d[o:o + 11] == want and not d[o + 11] & 0x08:
+                    c, size = struct.unpack_from('<HI', d, o + 26)
+                    break
+            if not c:
+                sys.exit('fat: no %s in %s' % (path, image))
+            at, n = data_at + (c - 2) * cluster, cluster
+        k, chain = c, 1                           # contiguous: each cluster's next is the one after it
+        while fat[k] < 0xFFF8:
+            if fat[k] != k + 1:
+                sys.exit('fat: %s in %s is not contiguous' % (path, image))
+            k, chain = k + 1, chain + 1
+        if chain * cluster < size:
+            sys.exit('fat: %s in %s: its chain is short' % (path, image))
+        return data_at + (c - 2) * cluster, size
+
+
 if __name__ == '__main__':
     if len(sys.argv) < 5:
         sys.exit(__doc__ if False else 'usage: fat.py IMAGE SIZE_MB LABEL DEST=SOURCE...')

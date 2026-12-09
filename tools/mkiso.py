@@ -8,6 +8,10 @@
 #
 #         - the ISO's system area (its first 32 KiB, unused by ISO 9660) holds the protective MBR and the GPT
 #           (128 entries, 16 KiB); the backup GPT is in the image's last 33 sectors, inside the ISO's volume;
+#         - (X24e, PCs without UEFI) BIOSBOOT.BIN, GemX's BIOS loader (boot/gemxbios.S, tools/biosboot.py), is
+#           El Torito's x86 boot image (the catalog's default entry; EFI's is a section after it) and what the
+#           MBR's boot code (boot/biosmbr.S, its first 440 bytes) reads on a stick: it starts KERNELCD.EFI or
+#           KERNEL.EFI, read straight from EFI.IMG (their places in it: tools/fat.py's extent);
 #         - EFI.IMG, the ESP's FAT (31 MB: El Torito's sector count is 16 bits), is a file of the ISO, El Torito's
 #           EFI boot image (platform EFh, no emulation) and the GPT's EFI partition: gemxboot as
 #           \EFI\BOOT\BOOTX64.EFI, KERNEL.EFI (a stick: the slot by its partition, PARTLABEL=GemX-Live) and
@@ -89,9 +93,9 @@ def dir_record(name, extent, size, flags, t):
     return r.ljust(length, b'\0')
 
 
-def gpt(f, total_sectors, parts):
+def gpt(f, total_sectors, parts, boot_code=b''):
     """the protective MBR and the GPT in the system area, the backup at the end; parts: (type, name, byte offset,
-    byte size)"""
+    byte size); boot_code: the MBR's first 440 bytes (X24e: boot/biosmbr.S)"""
     n_entries, entry_size, first_usable = 128, 128, 34
     last_usable = total_sectors - 34
     entries = b''
@@ -112,6 +116,7 @@ def gpt(f, total_sectors, parts):
         return h.ljust(SECTOR, b'\0')
 
     mbr = bytearray(SECTOR)                         # the protective MBR (a hybrid MBR is not needed: UEFI reads GPT)
+    mbr[0:len(boot_code)] = boot_code               # (a BIOS runs it; its partition stays not active: UEFI's rule)
     mbr[446:462] = struct.pack('<BBBBBBBBII', 0, 0, 2, 0, 0xEE, 0xFF, 0xFF, 0xFF, 1, min(total_sectors - 1, 0xFFFFFFFF))
     mbr[510:512] = b'\x55\xaa'
     f.seek(0)
@@ -120,9 +125,10 @@ def gpt(f, total_sectors, parts):
     f.write(entries + header(total_sectors - 1, 1, total_sectors - 33))
 
 
-def image(esp, slot, out, version='live', readme=None, install=None, texts=()):
+def image(esp, slot, out, version='live', readme=None, install=None, texts=(), bios=None):
     """the hybrid image at out from the ESP's FAT image (ESP_MB at most), the live slot, (X24c) the installed
-    system's ESP and (X24f) texts, (NAME.TXT, bytes) at the ISO's top beside README.TXT"""
+    system's ESP and (X24f) texts, (NAME.TXT, bytes) at the ISO's top beside README.TXT; (X24e) bios: the BIOS
+    loader's kernels, {'cd': (byte offset in the ESP's image, size), 'disk': (...)}"""
     esp_size, slot_size = os.path.getsize(esp), os.path.getsize(slot)
     SLOT_AT = slot_at(install)
     if esp_size > ESP_MB * MB:
@@ -131,7 +137,7 @@ def image(esp, slot, out, version='live', readme=None, install=None, texts=()):
         die('the slot is 4 GB or more: one ISO 9660 extent holds less (a multi-extent file is not written)')
     t = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0, tzinfo=None)
     readme = (readme or 'GemX %s for x86-64 PCs and Intel Macs.\r\nWrite this image whole to a USB stick, or burn it '
-              'to a DVD, and start the computer from it (UEFI).\r\nGemX\'s own code is free software under the GNU GPL, '
+              'to a DVD, and start the computer from it (UEFI, or a PC\'s BIOS).\r\nGemX\'s own code is free software under the GNU GPL, '
               'version 2 or later (COPYING.TXT); every part of the system and its terms: LICENSES.TXT.  The source of '
               'every part is offered beside this image (gemx-%s-sources).\r\nhttps://github.com/panospodimatas/GemX\r\n'
               % (version, version)).encode('ascii')
@@ -140,6 +146,10 @@ def image(esp, slot, out, version='live', readme=None, install=None, texts=()):
     # INSTALL_AT, LIVE.IMG at SLOT_AT
     PVD, BOOT, TERM, LPATH, MPATH, ROOT, CAT, README = range(16, 24)
     placed, lba = [], README + 1
+    if bios:                                    # X24e: the BIOS loader, El Torito's x86 image and the MBR's
+        import biosboot
+        texts = [('BIOSBOOT.BIN', biosboot.loader(*((ESP_AT + bios[k][0], bios[k][1]) for k in ('cd', 'disk'))))] + \
+            list(texts)
     for name, data in texts:
         placed.append((name, lba, data))
         lba += (len(data) + BLOCK - 1) // BLOCK
@@ -170,12 +180,20 @@ def image(esp, slot, out, version='live', readme=None, install=None, texts=()):
     boot = (b'\x00CD001\x01' + b'EL TORITO SPECIFICATION'.ljust(32, b'\0') + bytes(32) +
             struct.pack('<I', CAT)).ljust(BLOCK, b'\0')
     term = b'\xffCD001\x01'.ljust(BLOCK, b'\0')
-    # the boot catalog: a validation entry for EFI (platform EFh), the default entry: no emulation, EFI.IMG
-    val = bytearray(struct.pack('<BBH24sHBB', 1, 0xEF, 0, b'GemX'.ljust(24, b'\0'), 0, 0x55, 0xAA))
-    val[28:30] = struct.pack('<H', (-sum(struct.unpack('<16H', bytes(val))) & 0xffff))
+    # the boot catalog: a validation entry for EFI (platform EFh), the default entry: no emulation, EFI.IMG --
+    # with the BIOS loader (X24e), as xorriso's: the validation entry and the default entry for x86 (platform 0,
+    # BIOSBOOT.BIN, its four 512-byte sectors), then a last section for EFI with EFI.IMG
     sectors = (esp_size + SECTOR - 1) // SECTOR
-    entry = struct.pack('<BBHBBHI', 0x88, 0, 0, 0, 0, min(sectors, 0xFFFF), esp_lba).ljust(32, b'\0')
-    cat = (bytes(val) + entry).ljust(BLOCK, b'\0')
+    efi = struct.pack('<BBHBBHI', 0x88, 0, 0, 0, 0, min(sectors, 0xFFFF), esp_lba).ljust(32, b'\0')
+    loader = [at for n, at, d in placed if n == 'BIOSBOOT.BIN']
+    val = bytearray(struct.pack('<BBH24sHBB', 1, 0 if loader else 0xEF, 0, b'GemX'.ljust(24, b'\0'), 0, 0x55, 0xAA))
+    val[28:30] = struct.pack('<H', (-sum(struct.unpack('<16H', bytes(val))) & 0xffff))
+    if loader:
+        x86 = struct.pack('<BBHBBHI', 0x88, 0, 0, 0, 0, 4, loader[0]).ljust(32, b'\0')
+        section = struct.pack('<BBH28s', 0x91, 0xEF, 1, b'UEFI'.ljust(28, b'\0'))
+        cat = (bytes(val) + x86 + section + efi).ljust(BLOCK, b'\0')
+    else:
+        cat = (bytes(val) + efi).ljust(BLOCK, b'\0')
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, 'wb') as f:
         f.truncate(end)
@@ -191,9 +209,10 @@ def image(esp, slot, out, version='live', readme=None, install=None, texts=()):
                 shutil.copyfileobj(s, f, MB)
         gpt(f, end // SECTOR, [(ESP_TYPE, 'EFI', ESP_AT, esp_size)] +
             ([(LINUX_FS_TYPE, INSTALL, INSTALL_AT, install_size)] if install else []) +
-            [(LINUX_FS_TYPE, LIVE, SLOT_AT, slot_size)])
-    print('mkiso: %s: %d MB: EFI.IMG at %d MB (El Torito, EFI), %sLIVE.IMG at %d MB (%s)' % (
-        os.path.basename(out), end // MB, ESP_AT // MB,
+            [(LINUX_FS_TYPE, LIVE, SLOT_AT, slot_size)],
+            boot_code=biosboot.mbr(loader[0] * (BLOCK // SECTOR)) if loader else b'')
+    print('mkiso: %s: %d MB: %sEFI.IMG at %d MB (El Torito, EFI), %sLIVE.IMG at %d MB (%s)' % (
+        os.path.basename(out), end // MB, 'BIOSBOOT.BIN (El Torito, BIOS; the MBR\'s), ' if loader else '', ESP_AT // MB,
         'INSTALL.IMG at %d MB (%s), ' % (INSTALL_AT // MB, INSTALL) if install else '', SLOT_AT // MB, LIVE))
     return out
 
@@ -243,7 +262,8 @@ def live(machine=arch.MACHINE, out=None, work=None):
     esp = os.path.join(work, 'esp.img')
     fat.make(esp, ESP_MB, 'GEMX', files)
     out = out or os.path.join(OUT, 'iso', 'gemx-%s-%s.iso' % (mkdisk.SYSTEM_VERSION, arch.ARCH))
-    return image(esp, slot, out, mkdisk.SYSTEM_VERSION, install=install, texts=texts())
+    bios = {'cd': fat.extent(esp, 'EFI/BOOT/KERNELCD.EFI'), 'disk': fat.extent(esp, 'EFI/BOOT/KERNEL.EFI')}
+    return image(esp, slot, out, mkdisk.SYSTEM_VERSION, install=install, texts=texts(), bios=bios)
 
 
 def main(argv):

@@ -23,14 +23,16 @@ REPO = os.path.dirname(HERE)
 OUT = os.path.join('D:\\claudelocal', 'gemx', 'out')
 
 # every gate, in the full regression's order (the long-running ax0 last)
-ALL = ('prt0 desk0 gem68 gem0d gem0g gem0j gem0m gem0n app5 app6 app7 atari0 atari1 hat0 boot0 boot1 boot2 iso0 disk0 '
+ALL = ('prt0 desk0 gem68 gem0d gem0g gem0j gem0m gem0n app5 app6 app7 atari0 atari1 hat0 boot0 boot1 boot2 iso0 bios0 disk0 '
        'base0 lib0 tos0 tos1 usr0 sec0 app0 app1 upd0 gem0a gem0b gem0c gem0e gem0f gem0h gem0i gem0k gem0l snd0 '
        'gtk0 gemlib0 tvision0 gl0 vid0 net0 usb0 vnc0 dev0 web0 web1 web2 web3 web4 app2 app3 app4 pim0 pim1 app8 '
        'app9 app10 app11 app12 app13 app14 drv0 objtool0 inst0 ax0').split()
 # before every push: the kernel and INIT up, the slots, GEM's windows, the Desktop, an update
 QUICK = 'boot0 disk0 base0 gem0d gem0f upd0'.split()
 # the disk each gate boots (tools\mkdisk.py's arguments; 'iso' tools\mkiso.py's ISO); the rest boot base0's
-DISK = {'boot0': 'boot0', 'disk0': 'disk0', 'dev0': 'dev0', 'boot2': 'mac0 qemu tty0', 'iso0': 'iso', 'inst0': 'iso'}
+DISK = {'boot0': 'boot0', 'disk0': 'disk0', 'dev0': 'dev0', 'boot2': 'mac0 qemu tty0', 'iso0': 'iso', 'bios0': 'iso', 'inst0': 'iso'}
+# a gate's script that another imports (bios0.py runs iso0.py's boots)
+USED_BY = {'iso0': ['bios0']}
 
 GUI = 'gem0d gem0f desk0'
 GTK = 'gem0i gem0j gem0k gem0l gtk0 app2 app3 app4'
@@ -53,11 +55,12 @@ AREAS = [
     # the kernel, the boot and the disks
     ('kernel/', KERNEL), ('patches/linux/', KERNEL), ('patches/kbuild-win/', KERNEL), ('tools/kernel.py', KERNEL),
     ('tools/lp64.py', 'objtool0 boot0 base0'), ('tools/firmware.py', 'drv0 boot0 base0'),
+    ('boot/biosmbr.S', 'bios0'), ('boot/gemxbios.S', 'bios0'), ('tools/biosboot.py', 'bios0 iso0'),
     ('boot/', 'boot0 boot1 boot2 iso0 inst0 disk0 upd0'), ('tools/efiboot.py', 'boot0 boot1 boot2 iso0 inst0 disk0 upd0'),
-    ('tools/mkiso.py', 'iso0 inst0'), ('tools/release.py', 'iso0'),
+    ('tools/mkiso.py', 'iso0 bios0 inst0'), ('tools/release.py', 'iso0'),
     ('tools/bootimage.py', 'boot1 boot2'), ('init/bootscreen.c', 'boot1 boot2'),
-    ('tools/mkdisk.py', 'boot0 iso0 inst0 disk0 base0 upd0 dev0 boot2'), ('tools/verity.py', 'iso0 inst0 disk0 base0 upd0'),
-    ('tools/fat.py', 'boot0 iso0 inst0 disk0 base0 upd0'), ('tools/erofs.py', 'boot0 base0'), ('tools/ext4cat.py', 'disk0 base0 iso0'),
+    ('tools/mkdisk.py', 'boot0 iso0 bios0 inst0 disk0 base0 upd0 dev0 boot2'), ('tools/verity.py', 'iso0 bios0 inst0 disk0 base0 upd0'),
+    ('tools/fat.py', 'boot0 iso0 bios0 inst0 disk0 base0 upd0'), ('tools/erofs.py', 'boot0 base0'), ('tools/ext4cat.py', 'disk0 base0 iso0'),
     ('patches/e2fsprogs-win/', 'disk0 base0 upd0'), ('tools/mkupdate.py', 'upd0'), ('tools/p256.py', 'upd0 app0 app1'),
     ('tools/rust.py', GTK),
     ('tools/userland.py', 'base0 lib0 usr0 sec0 ' + GUI), ('tools/licenses.py', 'base0 iso0'), ('tools/userland.list', 'base0 lib0 usr0 sec0'),
@@ -137,7 +140,7 @@ def gates_for(path):
     """(gates, known): the gates PATH needs; known False when no area names it"""
     gate = os.path.basename(path)[:-3] if path.startswith('tests/qemu/') and path.endswith('.py') else None
     if gate in ALL:
-        return [gate], True
+        return [gate] + USED_BY.get(gate, []), True
     for start, gates in AREAS:
         if path == start or path.startswith(start):
             return (list(ALL) if gates == FULL else gates.split()), True

@@ -28,11 +28,12 @@ GEMX_OUT = os.path.join('D:\\claudelocal', 'gemx', 'out')
 OUT = os.path.join('D:\\claudelocal', 'gemx', 'out-lane%d' % LANE if LANE else 'out', 'iso0')
 
 checks = []
+GATE = 'iso0'                                         # (bios0.py: 'bios0')
 
 
 def check(name, ok, detail=''):
     checks.append(ok)
-    print('iso0: %-58s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-300:]) if detail else ''))
+    print('%s: %-58s %s%s' % (GATE, name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-300:]) if detail else ''))
 
 
 def screendump(port, path):
@@ -93,22 +94,26 @@ def licences(iso):
           '%d and %d bytes' % (len(slot), len(kernel)))
 
 
-def boot(iso, how):
-    """the ISO started as how ('cd' or 'stick'): the serial console's text; the screen in OUT\\desktop-HOW.png"""
-    log = os.path.join(OUT, 'serial-%s.log' % how)
-    vars_ = os.path.join(OUT, 'efivars-%s.fd' % how)
-    shutil.copy(os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd'), vars_)
+def boot(iso, how, bios=False):
+    """the ISO started as how ('cd' or 'stick') by UEFI (OVMF) or (X24e) a BIOS (QEMU's SeaBIOS): the serial
+    console's text; the screen in OUT\\desktop-[bios-]HOW.png"""
+    name = ('bios-' if bios else '') + how
+    log = os.path.join(OUT, 'serial-%s.log' % name)
     if os.path.exists(log):
         os.remove(log)
     f = lambda p: p.replace(os.sep, '/')
+    firmware = []
+    if not bios:
+        vars_ = os.path.join(OUT, 'efivars-%s.fd' % how)
+        shutil.copy(os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd'), vars_)
+        firmware = ['-drive', 'if=pflash,format=raw,readonly=on,file=%s' %
+                    f(os.path.join(QEMU_DIR, 'share', 'edk2-x86_64-code.fd')), '-drive', 'if=pflash,format=raw,file=%s' % f(vars_)]
     media = (['-drive', 'file=%s,format=raw,if=none,id=cd,media=cdrom,readonly=on' % f(iso),
               '-device', 'ide-cd,drive=cd,bootindex=0'] if how == 'cd' else
              ['-device', 'qemu-xhci,id=xhci', '-drive', 'file=%s,format=raw,if=none,id=st,readonly=on' % f(iso),
               '-device', 'usb-storage,bus=xhci.0,drive=st,removable=on,bootindex=0'])
     args = [QEMU, '-name', 'gemx-iso0', '-M', 'q35', '-accel', 'whpx,kernel-irqchip=off', '-accel', 'tcg',
-            '-cpu', 'host', '-smp', '4', '-m', '2G',
-            '-drive', 'if=pflash,format=raw,readonly=on,file=%s' % f(os.path.join(QEMU_DIR, 'share', 'edk2-x86_64-code.fd')),
-            '-drive', 'if=pflash,format=raw,file=%s' % f(vars_)] + media + [
+            '-cpu', 'host', '-smp', '4', '-m', '2G'] + firmware + media + [
             '-chardev', 'file,id=s0,path=%s' % f(log), '-serial', 'chardev:s0',
             '-display', 'none', '-vga', 'std', '-net', 'none', '-no-reboot']
     with socket.socket() as s:
@@ -128,12 +133,12 @@ def boot(iso, how):
                 break
         if p.poll() is None:
             import base0
-            ppm = os.path.join(OUT, 'desktop-%s.ppm' % how)
+            ppm = os.path.join(OUT, 'desktop-%s.ppm' % name)
             try:
                 screendump(port, ppm)
-                base0.png_from_ppm(ppm, os.path.join(OUT, 'desktop-%s.png' % how))
+                base0.png_from_ppm(ppm, os.path.join(OUT, 'desktop-%s.png' % name))
             except (OSError, RuntimeError) as e:
-                print('iso0: %s: no screen (%s)' % (how, e))
+                print('iso0: %s: no screen (%s)' % (name, e))
     finally:
         if p.poll() is None:
             p.kill()
@@ -148,11 +153,24 @@ def main(argv):
         sys.exit('iso0: no %s (py -I tools\\mkiso.py)' % iso)
     os.makedirs(OUT, exist_ok=True)
     licences(iso)
+    live_boots(iso)
+    n, bad = len(checks), checks.count(False)
+    print('%s: %d of %d checks passed' % (GATE, n - bad, n))
+    sys.exit(1 if bad else 0)
+
+
+def live_boots(iso, bios=False):
+    """the ISO started as a CD and as a stick, by UEFI or (X24e, bios0) a BIOS: the live system's checks"""
+    loader = 'GemX\'s BIOS loader' if bios else 'gemxboot'
     for how, place, dm in (('cd', '/dev/sr0', 'dm-1'), ('stick', 'PARTLABEL=GemX-Live', 'dm-0')):
-        text = boot(iso, how)
+        text = boot(iso, how, bios)
         cmd = re.search(r'Kernel command line: (.*)', text)
         cmd = cmd.group(1) if cmd else ''
-        check('%s: gemxboot started the %s kernel' % (how, how), ('dm-mod.waitfor=%s ' % place) in cmd, cmd)
+        check('%s: %s started the %s kernel' % (how, loader, how), ('dm-mod.waitfor=%s ' % place) in cmd, cmd)
+        if bios:
+            check('%s: simpledrm on the VESA mode the loader chose' % how,
+                  re.search(r'Initialized simpledrm .* for simple-framebuffer', text) is not None,
+                  '\n'.join(l for l in text.splitlines() if 'drm' in l)[-300:])
         check('%s: root /dev/%s, ext4 on dm-verity, read-only' % (how, dm),
               ('root=/dev/%s ' % dm) in cmd and re.search(r'VFS: Mounted root \(ext4 filesystem\) readonly', text)
               is not None, '\n'.join(l for l in text.splitlines() if 'device-mapper' in l or 'VFS' in l))
@@ -168,9 +186,6 @@ def main(argv):
               is not None, init)
         check('%s: GEM started as live, no login form' % how, 'GemX SESSION: GEM started as live' in init and
               'the login form shown' not in init, init)
-    n, bad = len(checks), checks.count(False)
-    print('iso0: %d of %d checks passed' % (n - bad, n))
-    sys.exit(1 if bad else 0)
 
 
 if __name__ == '__main__':
