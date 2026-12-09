@@ -26,13 +26,14 @@ OUT = os.path.join('D:\\claudelocal', 'gemx', 'out')
 ALL = ('prt0 desk0 gem68 gem0d gem0g gem0j gem0m gem0n app5 app6 app7 atari0 atari1 hat0 boot0 boot1 boot2 iso0 bios0 disk0 '
        'base0 lib0 tos0 tos1 usr0 sec0 app0 app1 upd0 gem0a gem0b gem0c gem0e gem0f gem0h gem0i gem0k gem0l snd0 '
        'gtk0 gemlib0 tvision0 gl0 vid0 net0 usb0 vnc0 dev0 web0 web1 web2 web3 web4 app2 app3 app4 pim0 pim1 app8 '
-       'app9 app10 app11 app12 app13 app14 drv0 objtool0 inst0 ax0').split()
+       'app9 app10 app11 app12 app13 app14 drv0 objtool0 inst0 bios1 bios2 ax0').split()
 # before every push: the kernel and INIT up, the slots, GEM's windows, the Desktop, an update
 QUICK = 'boot0 disk0 base0 gem0d gem0f upd0'.split()
 # the disk each gate boots (tools\mkdisk.py's arguments; 'iso' tools\mkiso.py's ISO); the rest boot base0's
-DISK = {'boot0': 'boot0', 'disk0': 'disk0', 'dev0': 'dev0', 'boot2': 'mac0 qemu tty0', 'iso0': 'iso', 'bios0': 'iso', 'inst0': 'iso'}
-# a gate's script that another imports (bios0.py runs iso0.py's boots)
-USED_BY = {'iso0': ['bios0']}
+DISK = {'boot0': 'boot0', 'disk0': 'disk0', 'dev0': 'dev0', 'boot2': 'mac0 qemu tty0', 'iso0': 'iso', 'bios0': 'iso', 'inst0': 'iso', 'bios1': 'iso'}
+# a gate's script that another imports (X24e: bios0.py runs iso0.py's boots, bios1.py inst0.py's, bios2.py upd0.py's
+# on base0.py's machine)
+USED_BY = {'iso0': ['bios0'], 'inst0': ['bios1'], 'upd0': ['bios2'], 'base0': ['bios2']}
 
 GUI = 'gem0d gem0f desk0'
 GTK = 'gem0i gem0j gem0k gem0l gtk0 app2 app3 app4'
@@ -55,17 +56,18 @@ AREAS = [
     # the kernel, the boot and the disks
     ('kernel/', KERNEL), ('patches/linux/', KERNEL), ('patches/kbuild-win/', KERNEL), ('tools/kernel.py', KERNEL),
     ('tools/lp64.py', 'objtool0 boot0 base0'), ('tools/firmware.py', 'drv0 boot0 base0'),
-    ('boot/biosmbr.S', 'bios0'), ('boot/gemxbios.S', 'bios0'), ('tools/biosboot.py', 'bios0 iso0'),
+    ('boot/biosmbr.S', 'bios0 bios1 bios2'), ('boot/gemxbios.S', 'bios0 bios1 bios2'),
+    ('tools/biosboot.py', 'bios0 bios1 bios2 iso0 base0'),
     ('boot/', 'boot0 boot1 boot2 iso0 inst0 disk0 upd0'), ('tools/efiboot.py', 'boot0 boot1 boot2 iso0 inst0 disk0 upd0'),
-    ('tools/mkiso.py', 'iso0 bios0 inst0'), ('tools/release.py', 'iso0'),
+    ('tools/mkiso.py', 'iso0 bios0 inst0 bios1'), ('tools/release.py', 'iso0'),
     ('tools/bootimage.py', 'boot1 boot2'), ('init/bootscreen.c', 'boot1 boot2'),
-    ('tools/mkdisk.py', 'boot0 iso0 bios0 inst0 disk0 base0 upd0 dev0 boot2'), ('tools/verity.py', 'iso0 bios0 inst0 disk0 base0 upd0'),
+    ('tools/mkdisk.py', 'boot0 iso0 bios0 inst0 bios1 disk0 base0 upd0 bios2 dev0 boot2'), ('tools/verity.py', 'iso0 bios0 inst0 disk0 base0 upd0'),
     ('tools/fat.py', 'boot0 iso0 bios0 inst0 disk0 base0 upd0'), ('tools/erofs.py', 'boot0 base0'), ('tools/ext4cat.py', 'disk0 base0 iso0'),
     ('patches/e2fsprogs-win/', 'disk0 base0 upd0'), ('tools/mkupdate.py', 'upd0'), ('tools/p256.py', 'upd0 app0 app1'),
     ('tools/rust.py', GTK),
     ('tools/userland.py', 'base0 lib0 usr0 sec0 ' + GUI), ('tools/licenses.py', 'base0 iso0'), ('tools/userland.list', 'base0 lib0 usr0 sec0'),
     # INIT and its services
-    ('init/update.c', 'upd0 base0 inst0'), ('init/sysinstall.c', 'inst0'), ('init/mediad.c', 'usb0 desk0'), ('init/account.c', 'usr0 base0'),
+    ('init/update.c', 'upd0 base0 inst0 bios1 bios2'), ('init/sysinstall.c', 'inst0 bios1'), ('init/mediad.c', 'usb0 desk0'), ('init/account.c', 'usr0 base0'),
     ('init/admind.c', 'usr0 base0 inst0'), ('init/sandbox.c', 'sec0 app0 app1'), ('init/sysseal', 'sec0 base0 upd0'),
     ('init/sessiond.c', 'gem0f usr0 base0'), ('init/settings/', 'net0 gem0m gem0l desk0'),
     ('init/', 'base0 usr0 sec0 upd0 usb0 net0 gem0f iso0 inst0'),
@@ -93,7 +95,7 @@ AREAS = [
     ('apps/screenshot/', 'app9'), ('apps/activity/', 'app9'), ('apps/archives/', 'app10'), ('apps/preview/', 'app8'),
     ('apps/movies/', 'app11'), ('apps/music/', 'app12'), ('apps/calendar/', 'app5'), ('apps/contacts/', 'app6'),
     ('apps/reminders/', 'app7'), ('apps/notes/', 'app7'), ('apps/pimui/', 'app5 app6 app7 pim1'),
-    ('apps/netsurf/', 'app13 web1'), ('apps/notepad/', 'app14'), ('apps/install/', 'inst0 iso0'), ('tools/axnotepad.py', 'app14'),
+    ('apps/netsurf/', 'app13 web1'), ('apps/notepad/', 'app14'), ('apps/install/', 'inst0 iso0 bios1'), ('tools/axnotepad.py', 'app14'),
     ('tools/aesxcl.py', 'ax0 gem0m ' + APPS), ('tools/axapps.py', APPS + ' inst0'), ('tools/pim.py', 'pim0 pim1 app5 app6 app7'),
     ('tools/cc.py', 'app3 app4 app13 tvision0 web0 pim0'),
     # the ported programs and their libraries
@@ -248,6 +250,8 @@ SHARED = ['base0', 'boot0', 'disk0', 'dev0', 'mac0-qemu-tty0', os.path.join('ker
 ALONE = {'prt0',                            # ippsim.py's printer on 8631, 8632, 9100, 9101, 15353
          'gem0d', 'app5'}                   # timed: a growbox's frames, keys' autorepeat (failed beside another gate,
                                             # passed alone, 2026-12-07)
+APART = {'upd0', 'bios2'}                   # each builds the update file (mkdisk.update: the slot's programs into
+                                            # obj\gemx): one of them at a time, the other lane runs another gate
 
 
 # what a gate writes beside a disk as it runs -- its copy of the disk, the firmware's variables, the host keys it saw,
@@ -289,17 +293,28 @@ def run_lanes(gates, lanes, step, py):
     todo, failed, cond = list(gates), [], threading.Condition()
     running = [None] * lanes
 
+    def pick(n):
+        """the index in todo of the gate lane n may start now, or None"""
+        if any(r in ALONE for r in running):
+            return None
+        for i, g in enumerate(todo):
+            if g in ALONE:                  # it waits for the other lanes; nothing goes past it
+                return None if i or any(r for j, r in enumerate(running) if j != n) else i
+            if g in APART and any(r in APART for r in running):
+                continue
+            return i
+        return None
+
     def lane(n):
         env = dict(os.environ, GEMX_LANE=str(n))
         while True:
             with cond:
-                # in ALL's order; a gate of ALONE waits for the other lanes, and they for it
-                while todo and (any(r in ALONE for r in running) or
-                                (todo[0] in ALONE and any(r for i, r in enumerate(running) if i != n))):
+                # in ALL's order; a gate of ALONE waits for the other lanes, and they for it; two of APART never together
+                while todo and pick(n) is None:
                     cond.wait()
                 if not todo:
                     return
-                g = running[n] = todo.pop(0)
+                g = running[n] = todo.pop(pick(n))
             rc = step(g, py + [os.path.join(REPO, 'tests', 'qemu', g + '.py')], env)
             with cond:
                 running[n] = None

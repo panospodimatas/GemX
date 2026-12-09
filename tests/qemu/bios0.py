@@ -38,7 +38,7 @@ def image(iso):
             heads.append(f.read(1024))
     count, sector = struct.unpack_from('<H', mbr, 10)[0], struct.unpack_from('<Q', mbr, 16)[0]
     check('the MBR\'s boot code reads BIOSBOOT.BIN', mbr[2:8] == b'GXMBR1' and loader_lba and
-          sector == loader_lba * 4 and count == 4 and mbr[446 + 4] == 0xEE and mbr[510:] == b'\x55\xaa',
+          sector == loader_lba * 4 and count == 8 and mbr[446 + 4] == 0xEE and mbr[510:] == b'\x55\xaa',
           'sector %d, %d sectors; BIOSBOOT.BIN at block %d' % (sector, count, loader_lba))
     x86_lba = struct.unpack_from('<I', cat, 32 + 8)[0]
     efi_lba = struct.unpack_from('<I', cat, 96 + 8)[0]

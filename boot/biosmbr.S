@@ -22,7 +22,7 @@ _start:
 	.ascii	"GXMBR1"
 dap:					/* INT 13h AH=42h's disk address packet */
 	.byte	16, 0
-	.word	4			/* sectors: the loader's (tools/biosboot.py) */
+	.word	8			/* sectors: the loader's 4 KiB (tools/biosboot.py, init/update.c) */
 	.word	0x7c00, 0		/* to 0000:7C00 */
 	.quad	0			/* from this sector (tools/biosboot.py) */
 

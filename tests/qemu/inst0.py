@@ -28,11 +28,13 @@ DISK_BYTES = 16 * 1024 ** 3
 PERSON, PASSWORD = 'ann', 'inst0-Ann-7'     # (test values: this gate's disk only)
 
 checks = []
+GATE = 'inst0'              # (X24e, bios1.py: 'bios1', under SeaBIOS)
+BIOS = False
 
 
 def check(name, ok, detail=''):
     checks.append(ok)
-    print('inst0: %-58s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-400:]) if detail else ''))
+    print('%s: %-58s %s%s' % (GATE, name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-400:]) if detail else ''))
 
 
 def stick(path):
@@ -48,9 +50,9 @@ def stick(path):
 def qemu(media, log, vars_, port):
     f = lambda p: p.replace(os.sep, '/')
     return [iso0.QEMU, '-name', 'gemx-inst0', '-M', 'q35', '-accel', 'whpx,kernel-irqchip=off', '-accel', 'tcg',
-            '-cpu', 'host', '-smp', '4', '-m', '2G',
+            '-cpu', 'host', '-smp', '4', '-m', '2G'] + ([] if BIOS else [
             '-drive', 'if=pflash,format=raw,readonly=on,file=%s' % f(os.path.join(iso0.QEMU_DIR, 'share', 'edk2-x86_64-code.fd')),
-            '-drive', 'if=pflash,format=raw,file=%s' % f(vars_)] + media + [
+            '-drive', 'if=pflash,format=raw,file=%s' % f(vars_)]) + media + [
             '-chardev', 'file,id=s0,path=%s' % f(log), '-serial', 'chardev:s0',
             '-display', 'none', '-vga', 'std', '-net', 'none', '-no-reboot',
             '-qmp', 'tcp:127.0.0.1:%d,server=on,wait=off' % port]
@@ -118,6 +120,13 @@ def main(argv):
     check('install: the firmware\'s boot entries', 'GemX INSTALL: the firmware\'s boot entries made, GemX A first' in text,
           ins)
     check('install: done, the computer restarted', 'GemX INSTALL: done: GemX is on /dev/vda' in text and restarted, ins)
+    # X24e: GemX's BIOS code and its boot block on the disk too, whatever the machine (update entries)
+    with open(target, 'rb') as d:
+        mbr, block, loader = d.read(512), (d.seek(40 * 512), d.read(512))[1], (d.seek(48 * 512), d.read(64))[1]
+    check('install: GemX\'s BIOS code, the boot block (A first)',
+          mbr[2:8] == b'GXMBR1' and mbr[450] == 0xEE and loader[8:16] == b'GXBIOS1\0' and
+          loader[32:36] == b'\x28\0\0\0' and block[:9] == b'GEMXBOOT\x01' and block[9] == 0 and block[10] == 0xFF and
+          block[12:16] == b'\0\x08\0\0', '%r %r %r' % (mbr[:16], loader[:40], block[:16]))
 
     # 2. the installed GemX, the disk alone
     log = os.path.join(OUT, 'serial-installed.log')
@@ -138,7 +147,7 @@ def main(argv):
                 iso0.screendump(port, ppm)
                 base0.png_from_ppm(ppm, os.path.join(OUT, 'login.png'))
             except (OSError, RuntimeError) as e:
-                print('inst0: no screen (%s)' % e)
+                print('%s: no screen (%s)' % (GATE, e))
     finally:
         if p.poll() is None:
             p.kill()
@@ -162,7 +171,7 @@ def main(argv):
     check('installed: the login form (no autologin)', 'GemX SESSION: the login form shown' in init and
           'GEM started as' not in init, init)
     n, bad = len(checks), checks.count(False)
-    print('inst0: %d of %d checks passed' % (n - bad, n))
+    print('%s: %d of %d checks passed' % (GATE, n - bad, n))
     sys.exit(1 if bad else 0)
 
 

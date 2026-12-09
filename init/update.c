@@ -27,7 +27,8 @@
  *	                           restarted on it
  *	  update entries DISK      the installer's (sysinstall, X24c): a disk just
  *	                           installed given the two boot entries, GemX A
- *	                           first in BootOrder
+ *	                           first in BootOrder, and (X24e) GemX's BIOS
+ *	                           code and boot block, A first
  *
  *	An update file, as tools/mkupdate.py writes it:
  *	  GemX update 1                 text lines, LF
@@ -59,6 +60,9 @@
  *	program as EFI/BOOT/BOOTX64.EFI), and the boot program and the picture on
  *	the ESP are the confirmed system's (/System/share/boot).  The EFI
  *	partition is mounted at /run/esp only while it changes.
+ *	On a PC without UEFI (X24e) the boot entries are GemX's BIOS code and its
+ *	boot block on the disk instead (boot/biosmbr.S, boot/gemxbios.S): the
+ *	slot first and a slot once, kept by the same commands.
  *	A trial is kept in /var/db/update/state (Data): "trial = SLOT", "from =
  *	SLOT", "version = ..."; a slot whose trial failed is "failed = SLOT" until
  *	a new system is written into it.  What happens is said on the output and
@@ -498,13 +502,194 @@ static void entry_name(char *out, size_t n, uint16_t num)
 	snprintf(out, n, "Boot%04X", num);
 }
 
-/* Boot0A00 and Boot0B00 as they should be: made, or mended when the partition moved */
+/* ---- a PC without UEFI (X24e): GemX's BIOS code and its boot block on the disk ----
+ *
+ * A BIOS has no boot entries.  GemX's MBR code (boot/biosmbr.S, the protective MBR's first 440 bytes) starts the
+ * BIOS loader (boot/gemxbios.S, at sector BIOS_LOADER_LBA, between the GPT's entries and the EFI partition), which
+ * reads the boot block at sector BIOS_BLOCK_LBA: "GEMXBOOT", its version (1), the slot started first (BootOrder's),
+ * a slot started once (BootNext's: the loader takes it off the block before the kernel starts, so a trial that
+ * fails starts the first slot again) and the EFI partition's first sector; it starts EFI/GEMX/KERNELA.EFI or
+ * KERNELB.EFI, found in that FAT16 by name.  On a machine without /sys/firmware/efi the updater keeps the block
+ * as it keeps BootOrder and BootNext elsewhere; the code is the confirmed system's (/System/share/boot), as the
+ * boot program on the ESP is.  entries DISK (the installer) writes both on any machine, so an installed disk
+ * starts on either kind of PC; on UEFI the block's first slot is kept in step with BootOrder.
+ */
+#define BIOS_BLOCK_LBA	40
+#define BIOS_LOADER_LBA	48
+#define BIOS_LOADER_MAX	4096
+#define BIOS_MBR	"/System/share/boot/biosmbr.bin"
+#define BIOS_LOADER	"/System/share/boot/gemxbios.bin"
+#define NO_SLOT		0xff
+
+static int bios_machine(void)
+{
+	static int b = -1;
+
+	if (b < 0)
+		b = access("/sys/firmware/efi", F_OK) != 0;
+	return b;
+}
+
+static int disk_open(int flags)
+{
+	char dev[64];
+
+	snprintf(dev, sizeof(dev), "/dev/%s", esp.disk);
+	int fd = open(dev, flags | O_CLOEXEC);
+	if (fd < 0)
+		say("%s: %s", dev, strerror(errno));
+	return fd;
+}
+
+/* the block's slot first and slot once (NO_SLOT: none), the EFI partition's sector it names: -1 no block */
+static int block_read(int *first, int *next, uint32_t *esp_at)
+{
+	unsigned char b[512];
+	int fd = disk_open(O_RDONLY), ok;
+
+	if (fd < 0)
+		return -1;
+	ok = pread(fd, b, sizeof(b), BIOS_BLOCK_LBA * 512) == (ssize_t)sizeof(b) && !memcmp(b, "GEMXBOOT", 8) && b[8] == 1;
+	close(fd);
+	if (!ok)
+		return -1;
+	*first = b[9] <= 1 ? b[9] : 0;
+	*next = b[10] <= 1 ? b[10] : NO_SLOT;
+	*esp_at = get32(b + 12);
+	return 0;
+}
+
+static int block_write(int first, int next)
+{
+	unsigned char b[512], guid[16];
+	uint64_t at, size;
+	int fd, rc;
+
+	if (esp_entry(guid, &at, &size) != 0 || (fd = disk_open(O_RDWR)) < 0)
+		return -1;
+	memset(b, 0, sizeof(b));
+	memcpy(b, "GEMXBOOT", 8);
+	b[8] = 1;
+	b[9] = (unsigned char)first;
+	b[10] = (unsigned char)next;
+	put32(b + 12, (uint32_t)at);
+	rc = pwrite(fd, b, sizeof(b), BIOS_BLOCK_LBA * 512) == (ssize_t)sizeof(b) && fsync(fd) == 0 ? 0 : -1;
+	if (rc)
+		say("the boot block: %s", strerror(errno));
+	close(fd);
+	return rc;
+}
+
+/* GemX's BIOS code on the disk: the running system's, written when force or when it is not there */
+static int bios_code(int force)
+{
+	size_t mlen = 0, llen = 0;
+	unsigned char *m = seal_slurp(BIOS_MBR, 4096, &mlen), *l = seal_slurp(BIOS_LOADER, BIOS_LOADER_MAX, &llen);
+	unsigned char mbr[512], hdr[512], code[440], want[BIOS_LOADER_MAX], have[BIOS_LOADER_MAX], guid[16];
+	uint64_t at, size;
+	int fd = -1, rc = -1, bad = 0;
+
+	if (!m || !l || mlen > sizeof(code) || mlen < 24 || memcmp(m + 2, "GXMBR1", 6) || llen > BIOS_LOADER_MAX ||
+	    llen < 36 || memcmp(l + 8, "GXBIOS1", 8)) {
+		say("the BIOS code (%s, %s): not there, or not GemX's", BIOS_MBR, BIOS_LOADER);
+		goto out;
+	}
+	if (esp_entry(guid, &at, &size) != 0 || (fd = disk_open(O_RDWR)) < 0)
+		goto out;
+	/* a protective MBR; room after the GPT's entries and before the EFI partition */
+	if (pread(fd, mbr, 512, 0) != 512 || pread(fd, hdr, 512, 512) != 512 || mbr[450] != 0xEE ||
+	    get64(hdr + 72) + ((uint64_t)get32(hdr + 80) * get32(hdr + 84) + 511) / 512 > BIOS_BLOCK_LBA ||
+	    at < BIOS_LOADER_LBA + BIOS_LOADER_MAX / 512) {
+		say("/dev/%s: no room for the BIOS code before its EFI partition", esp.disk);
+		goto out;
+	}
+	if (pread(fd, have, sizeof(have), BIOS_LOADER_LBA * 512) != (ssize_t)sizeof(have))
+		goto out;
+	if (!force && !memcmp(mbr + 2, "GXMBR1", 6) && !memcmp(have + 8, "GXBIOS1", 8)) {
+		rc = 0;			/* there: the confirmed system's (an update replaces it once confirmed) */
+		goto out;
+	}
+	memset(want, 0, sizeof(want));
+	memcpy(want, l, llen);
+	memset(want + 16, 0, 16);	/* the table: no live system's kernels; the boot block's sector */
+	put32(want + 32, BIOS_BLOCK_LBA);
+	memset(code, 0, sizeof(code));
+	memcpy(code, m, mlen);
+	code[8] = 16;			/* the DAP: the loader's sectors from BIOS_LOADER_LBA to 0000:7C00 */
+	code[9] = 0;
+	put16(code + 10, BIOS_LOADER_MAX / 512);
+	put16(code + 12, 0x7c00);
+	put16(code + 14, 0);
+	put64(code + 16, BIOS_LOADER_LBA);
+	if (memcmp(mbr, code, sizeof(code))) {
+		memcpy(mbr, code, sizeof(code));	/* (the disk signature and the partition table kept) */
+		bad |= pwrite(fd, mbr, 512, 0) != 512;
+	}
+	if (memcmp(have, want, sizeof(want)))
+		bad |= pwrite(fd, want, sizeof(want), BIOS_LOADER_LBA * 512) != (ssize_t)sizeof(want);
+	rc = bad || fsync(fd) != 0 ? -1 : 0;
+	if (rc)
+		say("/dev/%s: the BIOS code: %s", esp.disk, strerror(errno));
+out:
+	if (fd >= 0)
+		close(fd);
+	free(m);
+	free(l);
+	return rc;
+}
+
+/* a BIOS's "boot entries": the code there, the block made, or mended when the EFI partition moved */
+static int bios_entries(void)
+{
+	int first, next;
+	uint32_t esp_at;
+	unsigned char guid[16];
+	uint64_t at, size;
+
+	if (bios_code(0) != 0 || esp_entry(guid, &at, &size) != 0)
+		return -1;
+	if (block_read(&first, &next, &esp_at) != 0) {
+		say("the boot block: made, %s first", SLOT_NAME[running > 0]);
+		return block_write(running > 0, NO_SLOT);
+	}
+	return esp_at == at ? 0 : block_write(first, next);
+}
+
+/* slot k started once, at the next start (BootNext) */
+static int next_once(int k)
+{
+	int first, next;
+	uint32_t esp_at;
+
+	if (bios_machine())
+		return block_read(&first, &next, &esp_at) != 0 ? -1 : block_write(first, k);
+	uint16_t n = SLOT_ENTRY[k];
+	return var_write("BootNext", &n, 2);
+}
+
+/* the slot started once at the next start: 0, 1, -1 none, 2 another of the firmware's entries */
+static int next_slot(void)
+{
+	int first, next;
+	uint32_t esp_at;
+	uint16_t n;
+
+	if (bios_machine())
+		return block_read(&first, &next, &esp_at) != 0 || next == NO_SLOT ? -1 : next;
+	if (var_read("BootNext", &n, 2) != 2)
+		return -1;
+	return n == SLOT_ENTRY[0] ? 0 : n == SLOT_ENTRY[1] ? 1 : 2;
+}
+
+/* Boot0A00 and Boot0B00 as they should be: made, or mended when the partition moved (a BIOS: its code and block) */
 static int entries(void)
 {
 	unsigned char guid[16], want[512], have[512];
 	uint64_t first, size;
 	char name[16];
 
+	if (bios_machine())
+		return bios_entries();
 	if (efivars() != 0 || esp_entry(guid, &first, &size) != 0)
 		return -1;
 	for (int k = 0; k < 2; k++) {
@@ -524,21 +709,33 @@ static int entries(void)
 static int order_first(int k)
 {
 	uint16_t order[128], out[130];
-	ssize_t n = var_read("BootOrder", order, sizeof(order));
 	size_t o = 0;
+	int first, next, rc;
+	uint32_t esp_at;
 
+	if (bios_machine())
+		return block_read(&first, &next, &esp_at) != 0 ? -1 : block_write(k, next);
+	ssize_t n = var_read("BootOrder", order, sizeof(order));
 	out[o++] = SLOT_ENTRY[k];
 	out[o++] = SLOT_ENTRY[!k];
 	for (ssize_t i = 0; i < n / 2; i++)
 		if (order[i] != SLOT_ENTRY[0] && order[i] != SLOT_ENTRY[1] && o < 130)
 			out[o++] = order[i];
-	return var_write("BootOrder", out, o * 2);
+	rc = var_write("BootOrder", out, o * 2);
+	if (rc == 0 && block_read(&first, &next, &esp_at) == 0 && first != k)
+		block_write(k, next);		/* (the disk's block too: it may go to a PC with a BIOS) */
+	return rc;
 }
 
 /* which slot BootOrder starts first: 0, 1, -1 neither before the firmware's own */
 static int order_slot(void)
 {
 	uint16_t order[128];
+	int first, next;
+	uint32_t esp_at;
+
+	if (bios_machine())
+		return block_read(&first, &next, &esp_at) != 0 ? -1 : first;
 	ssize_t n = var_read("BootOrder", order, sizeof(order));
 
 	for (ssize_t i = 0; i < n / 2; i++)
@@ -935,8 +1132,7 @@ static int cmd_install(const char *path)
 		return rc;
 	}
 	close(to);
-	uint16_t next = SLOT_ENTRY[other];
-	if (var_write("BootNext", &next, 2) != 0)
+	if (next_once(other) != 0)
 		return E_BOOT;
 	snprintf(st.trial, sizeof(st.trial), "%s", SLOT_NAME[other]);
 	snprintf(st.from, sizeof(st.from), "%s", SLOT_NAME[running]);
@@ -973,21 +1169,22 @@ static int cmd_rollback(void)
 static int cmd_status(void)
 {
 	char v[128];
-	uint16_t next;
 
 	if (find_parts() != 0)
 		return E_SLOT;
 	read_state();
-	efivars();
+	if (!bios_machine())
+		efivars();
 	int b = order_slot();
 	printf("running: %s (%s), GemX %s\n", SLOT_NAME[running], slot[running].dev, version(v, sizeof(v)));
 	printf("other: %s (%s), %llu MB%s\n", SLOT_NAME[!running], slot[!running].dev,
 	    (unsigned long long)(slot[!running].sectors >> 11),
 	    strcmp(st.failed, SLOT_NAME[!running]) == 0 ? ", its trial failed" : "");
 	printf("the firmware starts: %s\n", b < 0 ? "its own entries (no slot first)" : SLOT_NAME[b]);
-	if (var_read("BootNext", &next, 2) == 2)
-		printf("next start only: %s\n", next == SLOT_ENTRY[0] ? SLOT_NAME[0] : next == SLOT_ENTRY[1] ?
-		    SLOT_NAME[1] : "another entry");
+	int nx = next_slot();
+	if (nx >= 0)
+		printf("next start only: %s\n", nx < 2 ? SLOT_NAME[nx] : "another entry");
+	printf("boot: %s\n", bios_machine() ? "a BIOS, GemX's boot block" : "UEFI's boot entries");
 	if (st.trial[0])
 		printf("trial: %s, GemX %s, from %s\n", st.trial, st.version, st.from);
 	printf("developer setting (own keys): %s\n", seal_own_keys() ? "on" : "off");
@@ -1057,6 +1254,10 @@ static void fallback_kernel(void)
 	}
 	free(prog);
 	free(img);
+	int first, next;
+	uint32_t esp_at;
+	if ((bios_machine() || block_read(&first, &next, &esp_at) == 0) && bios_code(1) != 0)
+		say("the BIOS code not replaced");
 }
 
 static void confirm(void)
@@ -1143,6 +1344,12 @@ static int cmd_entries(const char *disk)
 	if (entries() != 0 || order_first(0) != 0) {
 		say("the boot entries could not be made");
 		return E_BOOT;
+	}
+	/* GemX's BIOS code and block on any machine (on a BIOS's, entries() began it): the disk starts on both */
+	if (bios_code(1) != 0 || block_write(0, NO_SLOT) != 0) {
+		if (bios_machine())
+			return E_BOOT;
+		say("%s: no BIOS code: it starts on PCs with UEFI only", disk);
 	}
 	say("%s: GemX A first in the firmware's order", disk);
 	return E_OK;

@@ -487,6 +487,11 @@ def add_gemx_init(st):
     if arch.A['efi_boot']:                  # (the ESP's boot program; the updater copies it from here; the
         import efiboot                      # 32-bit Pis start from their firmware, X18)
         st.put_file(efiboot.build(), 'System/share/boot/GEMXBOOT.EFI', 'gemx-init')
+    if arch.ARCH == 'x86_64':               # (X24e: GemX's BIOS code, which the updater writes on the disk)
+        import biosboot
+        mbr, loader = biosboot.build()
+        st.put_file(mbr, 'System/share/boot/biosmbr.bin', 'gemx-init')
+        st.put_file(loader, 'System/share/boot/gemxbios.bin', 'gemx-init')
     st.put_link('System/bin/poweroff', '../libexec/init', 'gemx-init')
     st.put_link('System/bin/reboot', '../libexec/init', 'gemx-init')
     # the machine's time zone (X11d0): /etc/localtime, a link to admind's TIMEZONE setting in Data; none: UTC

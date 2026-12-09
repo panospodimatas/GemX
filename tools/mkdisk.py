@@ -460,7 +460,7 @@ def slot_kernel(machine, v, k, out, root=None):
 def update(path, machine=arch.MACHINE):
     """X8c's update file at path: base0's slot as GemX UPDATE_VERSION, its two kernels, signed."""
     import mkupdate
-    work = os.path.join(OUT, 'disk', 'update')
+    work = os.path.join(os.path.dirname(os.path.abspath(path)), 'update-work')   # beside it: each lane its own
     if os.path.isdir(work):
         hostw.rmtree(work)
     os.makedirs(work)
@@ -539,6 +539,9 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
               [(ESP_TYPE, 'EFI', esp, esp_mb * MB), (LINUX_FS_TYPE, 'GemX-A', slot, part * MB),
                (LINUX_FS_TYPE, 'GemX-B', slot, part * MB), (SWAP_TYPE, 'GemX-Swap', swap, swap_mb * MB),
                (LINUX_FS_TYPE, 'GemX-Data', data, data_mb * MB)], total, mbr_fat=None if arch.A['efi_boot'] else 0)
+    if arch.ARCH == 'x86_64':               # X24e: a PC without UEFI starts it too (bios2: upd0 under SeaBIOS)
+        import biosboot
+        biosboot.disk(os.path.join(out, 'disk.img'))
     if not arch.A['efi_boot']:              # QEMU starts the kernel itself (no Pi firmware there): A's beside the disk
         shutil.copyfile(ka, os.path.join(out, 'KERNELA.IMG'))
 

@@ -51,12 +51,14 @@ PW = mkdisk.GATE_PASSWORD
 OLD, NEW = mkdisk.SYSTEM_VERSION, mkdisk.UPDATE_VERSION
 
 checks = []
+GATE = 'upd0'               # (X24e, bios2.py: 'bios2', under SeaBIOS)
+BIOS = False
 
 
 def check(name, ok, detail=''):
     ok = bool(ok)
     checks.append(ok)
-    print('upd0: %-100s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-600:]) if detail and not ok else ''))
+    print('%s: %-100s %s%s' % (GATE, name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-600:]) if detail and not ok else ''))
     sys.stdout.flush()
 
 
@@ -181,9 +183,10 @@ def main(argv):
         # ---- 1. slot A ----
         m, up = boot(disk, 1)
         check('1: INIT ready, SSH', up, m.text()[-300:])
-        check('1: slot A, GemX %s; the updater made the boot entries and put A first' % OLD,
+        check('1: slot A, GemX %s; the updater made the boot entries and put A first%s' % (OLD, ' (a BIOS: the boot block)' if BIOS else ''),
               said(m, r'^GemX UPDATE: running GemX-A, GemX %s$' % re.escape(OLD)) and
-              said(m, r'^GemX UPDATE: boot entry Boot0A00: GemX A') and said(m, r'^GemX UPDATE: boot entry Boot0B00'),
+              (said(m, r'^GemX UPDATE: the boot block: made, GemX-A first$') if BIOS else
+               said(m, r'^GemX UPDATE: boot entry Boot0A00: GemX A') and said(m, r'^GemX UPDATE: boot entry Boot0B00')),
               '\n'.join(re.findall(r'^GemX UPDATE: .*$', m.text(), re.M)))
         ok = put_file(admintest, 'admintest') and base0.ssh('chmod 755 ~/admintest')[0] == 0
         for name in small:
@@ -194,7 +197,8 @@ def main(argv):
               % (os.path.getsize(v2) >> 20), ok, out)
         code, out = admin('UPDATE status')
         check('1: update status: running GemX-A, the firmware starts GemX-A',
-              code == 0 and 'running: GemX-A' in out and 'the firmware starts: GemX-A' in out, out)
+              code == 0 and 'running: GemX-A' in out and 'the firmware starts: GemX-A' in out and
+              ('boot: a BIOS, GemX\'s boot block' if BIOS else 'boot: UEFI\'s boot entries') in out, out)
         for name, want, what in (('OTHER.UPD', 13, 'signed by a key that is not trusted'),
                                  ('SIGNED.UPD', 14, 'its signature does not match'),
                                  ('SAME.UPD', 19, 'is not newer than the running'),
@@ -277,9 +281,12 @@ def main(argv):
 
         # ---- 6. slot B on trial cannot start: its root unreadable, the kernel restarts the machine ----
         m = base0.Machine(disk, 46, mem=MEM)
-        tried = m.wait_for(r'Boot0B00 "GemX B"', 60)
+        # (OVMF names the entry it starts; GemX's BIOS loader writes to the screen only: there the panic itself
+        # says it -- slot A's root is whole and never panics -- and step 7 the updater's "B's trial failed")
+        tried = True if BIOS else m.wait_for(r'Boot0B00 "GemX B"', 60)
         panicked = m.wait_for(r'Kernel panic', 120)
-        check('6: the firmware started GemX-B (BootNext); its root unreadable (verity), the kernel panicked',
+        check('6: the firmware started GemX-B (%s); its root unreadable (verity), the kernel panicked'
+              % ('the boot block\'s slot once' if BIOS else 'BootNext'),
               tried and panicked and 'PARTLABEL=GemX-B' in m.text(), m.text()[-800:])
         check('6: the machine restarted by itself (panic=10; QEMU ended)', m.ended(60))
         m.kill()
@@ -300,10 +307,10 @@ def main(argv):
     finally:
         if m:
             m.kill()
-    print('upd0: %d of %d checks passed' % (sum(checks), len(checks)))
+    print('%s: %d of %d checks passed' % (GATE, sum(checks), len(checks)))
     if not all(checks):
         sys.exit(1)
-    print('upd0: PASSED')
+    print('%s: PASSED' % GATE)
 
 
 if __name__ == '__main__':
