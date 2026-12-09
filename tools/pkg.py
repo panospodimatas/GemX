@@ -351,6 +351,8 @@ RECIPES = {
     'dicts': {'style': 'custom', 'pin': ('libreoffice-26.8.3', 'dictionaries')},
     # X11d0: IANA's time zones, compiled, in /usr/share/zoneinfo (musl's /etc/localtime, libical's zones)
     'tzdata': {'style': 'custom', 'pin': ('tzdata', 'tzdata-')},
+    # System Info's names (2026-12-09): hwdata's PCI, USB and PnP tables in /usr/share/hwdata
+    'hwdata': {'style': 'custom'},
     # ---- X11b: goffice and Gnumeric (D23; the NetBSD edition's N17b1): GTK 3, no Python, Perl or databases ----
     'goffice': {'style': 'autoconf', 'configure': ['--disable-static', '--disable-introspection', '--with-gtk',
                                                   '--without-lasem', '--with-config-backend=keyfile',
@@ -778,7 +780,7 @@ def placebo_ff(src, env):
 
 
 def hwdata_pnp(src, env):
-    """libdisplay-info's PnP vendor table from hwdata's pnp.ids (a build input only: no hwdata on GemX), put beside
+    """libdisplay-info's PnP vendor table from hwdata's pnp.ids (a build input here; the hwdata recipe ships it too), put beside
     its meson.build in place of /usr/share/hwdata's"""
     shutil.copyfile(os.path.join(unpack('hwdata'), 'pnp.ids'), os.path.join(src, 'pnp.ids'))
     mb = os.path.join(src, 'meson.build')
@@ -1256,6 +1258,14 @@ def build_tzdata(src, obj, dest, env, runner):
     print('pkg: tzdata: %d files' % n)
 
 
+def build_hwdata(src, obj, dest, env, runner):
+    """hwdata's tables, as they are (GPL-2.0-or-later; pci.ids and usb.ids also BSD-3-Clause): pci.ids, usb.ids and
+    pnp.ids in /usr/share/hwdata -- System Info's names of PCI and USB devices and of displays' makers"""
+    for f in ('pci.ids', 'usb.ids', 'pnp.ids'):
+        put(dest, 'usr/share/hwdata/' + f, open(os.path.join(src, f), 'rb').read())
+    print('pkg: hwdata: pci.ids, usb.ids, pnp.ids')
+
+
 WPA_CONFIG = '''# GemX's wpa_supplicant (X9a): tools/pkg.py writes this as wpa_supplicant/.config
 CONFIG_DRIVER_NL80211=y
 CONFIG_LIBNL32=y
@@ -1313,7 +1323,7 @@ CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-cer
           'librsvg': build_rsvg, 'hunspell': build_hunspell, 'dicts': build_dicts,
           'wv': lambda *a: __import__('abiword').build_wv(*a),
           'abiword': lambda *a: __import__('abiword').build_abiword(*a),
-          'libetpan': lambda *a: __import__('mail').build_etpan(*a), 'tzdata': build_tzdata,
+          'libetpan': lambda *a: __import__('mail').build_etpan(*a), 'tzdata': build_tzdata, 'hwdata': build_hwdata,
           'libcap': build_libcap}
 
 

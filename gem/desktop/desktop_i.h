@@ -38,6 +38,7 @@
 #include "icons.h"
 #include "appinst/appinst.h"
 #include "print/print.h"        /* N9d: the printers, the queue */
+#include "sysinfo.h"             /* Desk > System Info */
 #include <fcntl.h>
 
 #define _(s)            gettext(s)          /* its words in the person's language (G7b, D75) */
@@ -192,7 +193,7 @@ struct desk_choice { char language[4], locale[16], keyboard[9], keyboards[80], a
  * on DESKTOP.INF (C9b5d2).  Blitter and Cache are not there, as the Desktop hides them without the hardware.  GEM.PRG puts the program's name at the bar's left (D123: "Desk") and the desk
  * accessories after Desk's items. */
 enum { M_ROOT, M_BAR, M_ACTIVE, T_DESK, T_FILE, T_VIEW, T_OPTIONS, M_SCREEN,
-       B_DESK, I_ABOUT, I_LINE,
+       B_DESK, I_ABOUT, I_SYSINFO, I_LINE,
        B_FILE, I_OPEN, I_SHOWC, I_HATARI, I_INFO, I_SEARCH, I_COMPRESS, I_LINE1, I_NEWF, I_CLOSE, I_CLOSEW, I_CYCLE, I_SELALL, I_MASK, I_LINE2,
        I_DELETE, I_LINE3, I_COMMANDS, I_LOGOUT, I_SHUTDOWN, I_LINE4, I_EMPTY,
        B_VIEW, I_VICONS, I_VTEXT, I_LINE5, I_BYNAME, I_BYTYPE, I_BYSIZE, I_BYDATE, I_NOSORT, I_LINE6, I_FIT,
@@ -378,6 +379,7 @@ void menu_words (void);
 void view_marks (void);
 void menu_make (void);
 void about (void);
+void system_info (void);
 struct fwin *top_fw (void);
 void open_console (void);
 int name_dialog (const char *title, const char *const *lines, int nlines, const char *label, char *buf, size_t n, int editable);

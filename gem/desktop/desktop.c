@@ -365,6 +365,7 @@ struct mitem_def { short id; const char *words, *key, *gate; unsigned char later
 
 static const struct mitem_def m_desk[] = {
     { I_ABOUT, N_("Desktop info\xE2\x80\xA6"), NULL, "about", 0 },
+    { I_SYSINFO, N_("System Info\xE2\x80\xA6"), NULL, "sysinfo", 0 },     /* the computer's hardware (the user's, 2026-12-09) */
     { I_LINE, NULL, NULL, NULL, 0 },
 };
 static const struct mitem_def m_file[] = {
@@ -580,6 +581,89 @@ void about(void)
         T->about_shown = 2;
     if (b != ok)
         show_file("/System/GEM/share/CREDITS.TXT", _("Credits"));
+}
+
+/* a value cut to w pixels of the system font, an ellipsis where it was cut (out: SI_VALUE + 4) */
+static void fit_text(char *out, size_t n, const char *s, short w)
+{
+    snprintf(out, n, "%s", s);
+    size_t l = strlen(out);
+    if (aes_text_width(out) <= w)
+        return;
+    while (l > 0) {
+        do
+            l--;
+        while (l > 0 && ((unsigned char)out[l] & 0xC0) == 0x80);
+        if (l + 4 > n)
+            continue;
+        memcpy(out + l, "\xE2\x80\xA6", 4);
+        if (aes_text_width(out) <= w)
+            return;
+    }
+}
+
+/* Desk > System Info (the user's, 2026-12-09): the computer as its hardware describes itself (sysinfo.c) -- what it
+ * is, a Mac by its own name and model identifier, its firmware, processor, memory, graphics, display, disks,
+ * network, sound, battery, the system; Details shows everything (each part in full, the PCI and USB devices) as the
+ * Desktop's Show shows a text */
+void system_info(void)
+{
+    static struct si_row rows[SI_ROWS];
+    static char labels[SI_ROWS][48], shown[SI_ROWS][SI_VALUE + 4], title[64];
+    int n = si_summary(rows, SI_ROWS);
+    short lw = 0, x, y, bw, bh;
+    for (int k = 0; k < n; k++) {
+        snprintf(labels[k], sizeof(labels[k]), "%s", _(rows[k].label));
+        if (aes_text_width(labels[k]) > lw)
+            lw = aes_text_width(labels[k]);
+    }
+    short w = 640;
+    if (w > sw - 32)
+        w = (short)(sw - 32);
+    short vx = (short)(16 + lw + 16), vw = (short)(w - vx - 16), rh = 20;
+    short h = (short)(44 + n * rh + 52);
+    snprintf(title, sizeof(title), "%s", _("System Info"));
+    ndlg = 0;
+    short root = dl_add(-1, G_BOX, 0, OS_OUTLINED, (OBSPEC){ .index = (1L << 16) | 0x1100 }, 0, 0, w, h);
+    dl_add(root, G_STRING, 0, 0, (OBSPEC){ .free_string = title }, 16, 12, (short)(w - 32), 18);
+    for (int k = 0; k < n; k++) {
+        short ry = (short)(40 + k * rh);
+        fit_text(shown[k], sizeof(shown[k]), rows[k].value, vw);
+        dl_add(root, G_STRING, 0, 0, (OBSPEC){ .free_string = labels[k] }, 16, ry, lw, 18);
+        dl_add(root, G_STRING, 0, 0, (OBSPEC){ .free_string = shown[k] }, vx, ry, vw, 18);
+    }
+    char *details = _("Details\xE2\x80\xA6");
+    short dw = (short)(aes_text_width(details) + 24 > 96 ? aes_text_width(details) + 24 : 96);
+    short more = dl_add(root, G_BUTTON, OF_SELECTABLE | OF_EXIT, 0, (OBSPEC){ .free_string = details },
+                        (short)(w - 108 - dw), (short)(h - 36), dw, 24);
+    short ok = dl_add(root, G_BUTTON, OF_SELECTABLE | OF_EXIT | OF_DEFAULT | OF_LASTOB, 0,
+                      (OBSPEC){ .free_string = _("OK") }, (short)(w - 100), (short)(h - 36), 84, 24);
+    form_center(dlg, &x, &y, &bw, &bh);
+    form_dial(FMD_START, 0, 0, 0, 0, x, y, bw, bh);
+    objc_draw(dlg, 0, 8, x, y, bw, bh);
+    for (int k = 0; k < n; k++)
+        printf("DESKTOP: sysinfo %s: %s\n", rows[k].label, rows[k].value);
+    printf("DESKTOP: sysinfo: %d lines, Details at %d,%d, OK at %d,%d\n", n,
+           x + dlg[more].ob_x + dlg[more].ob_width / 2, y + dlg[more].ob_y + 12,
+           x + dlg[ok].ob_x + dlg[ok].ob_width / 2, y + dlg[ok].ob_y + 12);
+    fflush(stdout);
+    short b = (short)(form_do(dlg, 0) & 0x7FFF);
+    form_dial(FMD_FINISH, 0, 0, 0, 0, x, y, bw, bh);
+    if (b != more)
+        return;
+    char path[] = "/tmp/sysinfo-XXXXXX";
+    int fd = mkstemp(path);
+    FILE *f = fd >= 0 ? fdopen(fd, "w") : NULL;
+    if (!f) {
+        if (fd >= 0)
+            close(fd);
+        form_alert(1, _("[1][The details could not be written.][ OK ]"));
+        return;
+    }
+    si_report(f);
+    fclose(f);
+    show_file(path, _("System Info"));
+    unlink(path);
 }
 
 struct fwin *top_fw(void)

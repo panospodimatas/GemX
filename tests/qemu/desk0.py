@@ -253,16 +253,16 @@ def main(argv):
 
         # ---- Desk: its line across the whole box (the Calculator's name widens it), and the About box ----
         at = len(text)
-        t, a = rect(text, 'desk'), rect(text, 'about')
+        t, a, si = rect(text, 'desk'), rect(text, 'about'), rect(text, 'sysinfo')
         m.pointer(*t)
         time.sleep(1.5 * base0.SLOW)
         grab('deskmenu')
         w, h, px = base0.ppm(os.path.join(OUT, 'deskmenu.ppm'))
         dark = lambda x, y: sum(px(x, y)) < 240
-        # the line: the item after About, its dots grey (a disabled item's), on the row of that item with the most
-        # (a: About's middle; an item 18 high)
+        # the line: the item after System Info, its dots grey (a disabled item's), on the row of that item with the most
+        # (si: System Info's middle; an item 18 high)
         grey = lambda x, y: sum(px(x, y)) < 600
-        mid = a[1] + 18
+        mid = si[1] + 18
         # the box's right edge: the first column right of About's middle dark from About's row to the next one's
         edge = next((x for x in range(a[0], min(w, 600)) if all(dark(x, y) for y in range(mid - 8, mid + 9))), 0)
         ly = max(range(mid - 6, mid + 6), key=lambda y: sum(1 for x in range(4, max(edge, 5)) if grey(x, y)))
@@ -280,6 +280,48 @@ def main(argv):
               ab and '; The GEM Desktop on the Linux kernel; ' in ab[-1] and 'BSD' not in ab[-1], text[at:][-300:])
         m.keys('ret')                           # OK, the box's default
         time.sleep(1 * base0.SLOW)
+
+        # ---- Desk > System Info (2026-12-09): the summary, then Details (the full report, Show's pages) ----
+        at = len(text)
+        m.pointer(*t)
+        time.sleep(1 * base0.SLOW)
+        m.pointer(t[0], si[1])
+        time.sleep(0.3)
+        click(*si)
+        text = wait_for(r'^DESKTOP: sysinfo: \d+ lines', 20, at)
+        time.sleep(0.5 * base0.SLOW)
+        grab('sysinfo')
+        rows = dict(re.findall(r'^DESKTOP: sysinfo ([A-Za-z]+): (.*)$', text[at:], re.M))
+        want = {'Computer': r'^QEMU Standard PC .*, virtual machine$', 'Processor': r': \d+ cores?',
+                'Memory': r'[GM]B usable', 'Graphics': r'.+',
+                'Storage': r'GB, virtual disk.*\(GemX\'s\)', 'Network': r'^Ethernet: Red Hat Virtio',
+                'System': r'^GemX \d+\.\d+\.\d+, slot A; Linux '}
+        bad = [k for k, v in want.items() if not re.search(v, rows.get(k, ''))]
+        check('Desk > System Info: %d lines, the computer, processor, memory, graphics, disk, network, system%s'
+              % (len(rows), (' -- not as wanted: ' + ', '.join(bad)) if bad else ''), rows and not bad,
+              '; '.join('%s: %s' % kv for kv in rows.items()))
+        d = re.search(r'^DESKTOP: sysinfo: \d+ lines, Details at (\d+),(\d+), OK at (\d+),(\d+)', text[at:], re.M)
+        if d:
+            at = len(text)
+            click(int(d.group(1)), int(d.group(2)))
+            text = wait_for(r'^DESKTOP: shown System Info, page 1 of \d+, Next at (\d+),(\d+), Close at (\d+),(\d+)', 20, at)
+            time.sleep(0.5 * base0.SLOW)
+            grab('sysinfo-details')
+            sh = re.search(r'^DESKTOP: shown System Info, page 1 of (\d+), Next at (\d+),(\d+), Close at (\d+),(\d+)',
+                           text[at:], re.M)
+            check('System Info > Details: the report shown, %s pages' % (sh.group(1) if sh else '?'), sh, text[at:][-300:])
+            if sh:
+                at = len(text)
+                click(int(sh.group(4)), int(sh.group(5)))
+                text = wait_for(r'^DESKTOP: shown System Info, closed', 15, at)
+            time.sleep(0.5 * base0.SLOW)
+        else:
+            check('System Info > Details: the report shown', False, text[at:][-300:])
+            m.keys('ret')
+        r, out = base0.ssh('sysinfo -s; sysinfo | grep -c "\\[1af4:"', timeout=60)
+        check('sysinfo -s: the same summary as text; the report names the virtio devices from pci.ids',
+              r == 0 and 'Computer: QEMU Standard PC' in out and re.search(r'^[1-9]\d*$', out.strip().splitlines()[-1] if out.strip() else ''),
+              out[-400:])
 
         # ---- File > Compress ----
         at = len(text)

@@ -317,7 +317,7 @@ def gem():
 
 # ---- the Desktop (X5f): the bare-metal edition's, the NetBSD edition's N6f, a bundle as in C12 ---------------------------------
 DESK_SRC = ['desktop/%s.c' % f for f in ('desktop', 'deskicon', 'deskinf', 'deskwin', 'deskfile', 'deskopt', 'deskscr',
-                                         'deskset', 'deskvol', 'deskadm')] + \
+                                         'deskset', 'deskvol', 'deskadm', 'sysinfo')] + \
     ['desktop/appinst/%s.c' % f for f in ('appinf', 'appcore', 'appsign', 'adminreq')] + \
     ['desktop/print/%s.c' % f for f in ('ipp', 'job', 'link', 'mdns', 'raster')]
 
@@ -345,6 +345,8 @@ def desktop():
     ad = os.path.join(d, 'appinst')
     program([os.path.join(ad, f + '.c') for f in ('appinst', 'appcore', 'appsign', 'appinf', 'adminreq')],
             os.path.join(out, 'appinst'), ['-L' + gout, '-ltos', '-lcrypto', '-lz'], flags=gem_flags() + ['-I' + ad])
+    # sysinfo: System Info as text, /System/bin/sysinfo -- the Desktop's code (Desk > System Info, 2026-12-09)
+    program([os.path.join(d, 'sysinfo.c')], os.path.join(out, 'sysinfo'), [], flags=['-DSYSINFO_MAIN', '-I' + d])
     # PRINTD.PRG (X9c): the print queue's server, /System/GEM/libexec -- the Desktop's printing code (the NetBSD edition's N9d)
     pd = os.path.join(d, 'print')
     program([os.path.join(pd, f + '.c') for f in ('printd', 'ipp', 'job', 'link', 'mdns', 'raster')],

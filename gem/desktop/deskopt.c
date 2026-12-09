@@ -781,6 +781,9 @@ static void menu_chosen(short title, short item)
     case I_ABOUT:
         about();
         break;
+    case I_SYSINFO:
+        system_info();
+        break;
     case I_OPEN:
     case I_SHOWC:                                   /* a bundle opened as a folder (C12) */
         for (int k = 0; k < nd; k++)

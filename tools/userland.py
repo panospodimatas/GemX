@@ -299,6 +299,7 @@ def add_gemx_gem(st):
     put_tree(os.path.join(desk, 'Desktop.gbx'), 'System/GEM/libexec/Desktop.gbx')
     put_tree(os.path.join(desk, 'locale'), 'System/share/locale')
     st.put_file(os.path.join(desk, 'appinst'), 'System/bin/appinst', 'gemx-gem')
+    st.put_file(os.path.join(desk, 'sysinfo'), 'System/bin/sysinfo', 'gemx-gem')     # (System Info as text)
     st.put_file(os.path.join(desk, 'PRINTD.PRG'), 'System/GEM/libexec/PRINTD.PRG', 'gemx-gem')
     apps = gemx.apps()
     for b in sorted(os.listdir(apps)):

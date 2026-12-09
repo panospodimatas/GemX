@@ -140,6 +140,7 @@ gumbo           /System/lib/libgumbo.so.4
 libetpan        /System/lib/libetpan.so.20
 claws           claws-mail /System/lib/claws-mail/plugins/litehtml_viewer.so
 tzdata          /System/share/zoneinfo/Europe/Athens /System/share/zoneinfo/zone.tab
+hwdata          /System/share/hwdata/pci.ids /System/share/hwdata/usb.ids /System/share/hwdata/pnp.ids
 libarchive      bsdtar /System/lib/libarchive.so.13
 libunibreak     /System/lib/libunibreak.so.6
 libass          /System/lib/libass.so.9
