@@ -30,7 +30,8 @@
  *
  * Its words are its pack in the bundle (lang/strings.msg, the English, and lang/po/LL.po), in the person's
  * language; chosen again in Settings (AP_LANG), the menus, the title, the tabs and the status line change at once
- * (AESXCL's OnLanguageChange).
+ * (AESXCL's OnLanguageChange).  The editor's colours are the AES's theme's (look: its windows' ink on their
+ * ground, a dark one's too), chosen again in Settings (AP_THEME) as the forms are drawn again in it.
  *
  * With AXTRACE in the environment (the gates', tests/qemu) it says on its standard output what it
  * opened and saved ("NOTEPAD: ...").
@@ -43,6 +44,7 @@
 #include <string.h>
 #include <strings.h>
 #include <unistd.h>
+#include "look.h"
 #include "otplat.h"
 #include "otlex.h"
 #include "charset.h"
@@ -84,6 +86,10 @@ static struct {
     unsigned shift;                     /* the last key's shift state (OnKeyDown's, for OnKeyPress) */
     char find[256], repl[256];
     int match_case, whole_word;
+    struct palette {                    /* the editor's colours (Scintilla's RGB), the theme's: i_palette */
+        int ground, ink, margin, margin_ink, caret_line, selection;
+        int comment, keyword, string, number, preproc, op, link, deleted, added;
+    } pal;
 } app;
 
 static const char *T(const char *id)
@@ -361,20 +367,85 @@ static void i_style(int style, int fore, int bold, int italic)
     SCI(SCI_STYLESETITALIC, style, italic);
 }
 
-/* the view's styles: the default (Fira Code, 10 points, black on white), the line numbers', the language's */
+static struct theme_rgba i_mix(struct theme_rgba a, struct theme_rgba b, int per_mille)
+{
+    struct theme_rgba c = a;
+    c.r = (unsigned char)((a.r * (1000 - per_mille) + b.r * per_mille + 500) / 1000);
+    c.g = (unsigned char)((a.g * (1000 - per_mille) + b.g * per_mille + 500) / 1000);
+    c.b = (unsigned char)((a.b * (1000 - per_mille) + b.b * per_mille + 500) / 1000);
+    return c;
+}
+
+static int i_lum(struct theme_rgba c)              /* its lightness, 0-255 (Rec. 709's weights) */
+{
+    return (2126 * c.r + 7152 * c.g + 722 * c.b) / 10000;
+}
+
+/* a moved toward b until its lightness is d from a's, but no further than most (per mille) of the way: a band on
+ * a ground, as plain on a light ground as on a dark one, and still a tint of b where b is as light as a */
+static struct theme_rgba i_toward(struct theme_rgba a, struct theme_rgba b, int d, int most)
+{
+    const int gap = abs(i_lum(a) - i_lum(b));
+    const int f = gap > d ? d * 1000 / gap : 1000;
+    return i_mix(a, b, f < most ? f : most);
+}
+
+static int i_rgb(struct theme_rgba c)
+{
+    return RGB(c.r, c.g, c.b);
+}
+
+/* the editor's colours, the AES's theme's (look): its windows' ground and ink; the line numbers a band of the
+ * ground toward the ink; the caret's line a faint band toward the accent (the ink's, where the accent is the
+ * ground's own), the selection a plainer one toward the theme's selection; the languages' colours a set for a
+ * light ground and one for a dark.  In the light themes (tos4, platinum) these are what Notepad always drew:
+ * black on white, the numbers #606060 on #E8E8E8, the selection #C0C0C0 */
+static void i_palette(struct palette *p)
+{
+    const struct theme *t = look();
+    const struct theme_rgba ground = t->color[TC_WINDOW], ink = t->color[TC_INK];
+    struct theme_rgba accent = t->color[TC_ACCENT];
+    const int dark = i_lum(ground) < 128;
+    if (abs(i_lum(accent) - i_lum(ground)) < 24)
+        accent = ink;
+    memset(p, 0, sizeof(*p));
+    p->ground = i_rgb(ground);
+    p->ink = i_rgb(ink);
+    p->margin = i_rgb(i_mix(ground, ink, dark ? 120 : 90));
+    p->margin_ink = i_rgb(i_mix(ground, ink, 625));
+    p->caret_line = i_rgb(i_toward(ground, accent, dark ? 18 : 11, dark ? 100 : 120));
+    p->selection = i_rgb(i_toward(ground, t->color[TC_SELECTION], dark ? 56 : 63, dark ? 450 : 1000));
+    p->op = i_rgb(i_mix(ink, ground, 250));
+    if (!dark) {
+        p->comment = RGB(0x00, 0x80, 0x00), p->keyword = RGB(0x00, 0x00, 0xC0), p->string = RGB(0xA0, 0x20, 0x00);
+        p->number = RGB(0x80, 0x00, 0x80), p->preproc = RGB(0x80, 0x60, 0x00), p->link = RGB(0x00, 0x60, 0xA0);
+        p->deleted = RGB(0xC0, 0x00, 0x00), p->added = RGB(0x00, 0x80, 0x00);
+    } else {                            /* lighter, softer: as readable on a dark ground */
+        p->comment = RGB(0x6A, 0x99, 0x55), p->keyword = RGB(0x56, 0x9C, 0xD6), p->string = RGB(0xCE, 0x91, 0x78);
+        p->number = RGB(0xC5, 0x86, 0xC0), p->preproc = RGB(0xD7, 0xBA, 0x7D), p->link = RGB(0x4F, 0xC1, 0xFF);
+        p->deleted = RGB(0xF4, 0x6C, 0x6C), p->added = RGB(0x89, 0xD1, 0x85);
+    }
+}
+
+/* the view's styles: the default (Fira Code, 10 points, the theme's ink on its ground), the line numbers', the
+ * caret's and the selection's, the language's (app.pal: i_palette) */
 static void i_language(const char *lang)
 {
-    const int comment = RGB(0x00, 0x80, 0x00), keyword = RGB(0x00, 0x00, 0xC0), string = RGB(0xA0, 0x20, 0x00);
-    const int number = RGB(0x80, 0x00, 0x80), preproc = RGB(0x80, 0x60, 0x00), op = RGB(0x40, 0x40, 0x40);
+    const struct palette *p = &app.pal;
+    const int comment = p->comment, keyword = p->keyword, string = p->string;
+    const int number = p->number, preproc = p->preproc, op = p->op;
     void *lexer = otlex_create(lang);
     SCI(SCI_SETILEXER, 0, lexer);
     SCI(SCI_STYLESETFONT, STYLE_DEFAULT, "Fira Code");
     SCI(SCI_STYLESETSIZE, STYLE_DEFAULT, 10);
-    SCI(SCI_STYLESETFORE, STYLE_DEFAULT, RGB(0, 0, 0));
-    SCI(SCI_STYLESETBACK, STYLE_DEFAULT, RGB(0xFF, 0xFF, 0xFF));
+    SCI(SCI_STYLESETFORE, STYLE_DEFAULT, p->ink);
+    SCI(SCI_STYLESETBACK, STYLE_DEFAULT, p->ground);
     SCI(SCI_STYLECLEARALL, 0, 0);
-    SCI(SCI_STYLESETFORE, STYLE_LINENUMBER, RGB(0x60, 0x60, 0x60));
-    SCI(SCI_STYLESETBACK, STYLE_LINENUMBER, RGB(0xE8, 0xE8, 0xE8));
+    SCI(SCI_STYLESETFORE, STYLE_LINENUMBER, p->margin_ink);
+    SCI(SCI_STYLESETBACK, STYLE_LINENUMBER, p->margin);
+    SCI(SCI_SETCARETFORE, p->ink, 0);
+    SCI(SCI_SETCARETLINEBACK, p->caret_line, 0);
+    SCI(SCI_SETELEMENTCOLOUR, SC_ELEMENT_SELECTION_BACK, p->selection | 0xFF000000u);
     if (!strcmp(lang, "cpp")) {
         SCI(SCI_SETKEYWORDS, 0, i_C_WORDS);
         i_style(SCE_C_COMMENT, comment, 0, 0);
@@ -391,17 +462,17 @@ static void i_language(const char *lang)
     } else if (!strcmp(lang, "markdown")) {
         for (int s = SCE_MARKDOWN_HEADER1; s <= SCE_MARKDOWN_HEADER6; s++)
             i_style(s, keyword, 1, 0);
-        i_style(SCE_MARKDOWN_STRONG1, RGB(0, 0, 0), 1, 0);
-        i_style(SCE_MARKDOWN_STRONG2, RGB(0, 0, 0), 1, 0);
-        i_style(SCE_MARKDOWN_EM1, RGB(0, 0, 0), 0, 1);
-        i_style(SCE_MARKDOWN_EM2, RGB(0, 0, 0), 0, 1);
+        i_style(SCE_MARKDOWN_STRONG1, p->ink, 1, 0);
+        i_style(SCE_MARKDOWN_STRONG2, p->ink, 1, 0);
+        i_style(SCE_MARKDOWN_EM1, p->ink, 0, 1);
+        i_style(SCE_MARKDOWN_EM2, p->ink, 0, 1);
         i_style(SCE_MARKDOWN_ULIST_ITEM, preproc, 1, 0);
         i_style(SCE_MARKDOWN_OLIST_ITEM, preproc, 1, 0);
         i_style(SCE_MARKDOWN_BLOCKQUOTE, comment, 0, 1);
         i_style(SCE_MARKDOWN_CODE, string, 0, 0);
         i_style(SCE_MARKDOWN_CODE2, string, 0, 0);
         i_style(SCE_MARKDOWN_CODEBK, string, 0, 0);
-        i_style(SCE_MARKDOWN_LINK, RGB(0x00, 0x60, 0xA0), 0, 0);
+        i_style(SCE_MARKDOWN_LINK, p->link, 0, 0);
         i_style(SCE_MARKDOWN_HRULE, op, 1, 0);
     } else if (!strcmp(lang, "python")) {
         SCI(SCI_SETKEYWORDS, 0, i_PY_WORDS);
@@ -455,8 +526,8 @@ static void i_language(const char *lang)
         i_style(SCE_DIFF_COMMAND, keyword, 1, 0);
         i_style(SCE_DIFF_HEADER, preproc, 1, 0);
         i_style(SCE_DIFF_POSITION, number, 0, 0);
-        i_style(SCE_DIFF_DELETED, RGB(0xC0, 0x00, 0x00), 0, 0);
-        i_style(SCE_DIFF_ADDED, RGB(0x00, 0x80, 0x00), 0, 0);
+        i_style(SCE_DIFF_DELETED, p->deleted, 0, 0);
+        i_style(SCE_DIFF_ADDED, p->added, 0, 0);
     } else if (!strcmp(lang, "as")) {
         i_style(SCE_ASM_COMMENT, comment, 0, 0);
         i_style(SCE_ASM_COMMENTBLOCK, comment, 0, 0);
@@ -1392,6 +1463,19 @@ static void i_OnCloseQuery(AxControl *sender, int *can_close, void *data)
     *can_close = i_quit_ok();
 }
 
+/* the editor about to be drawn: the theme chosen again (AP_THEME -- the AES has read it, AESXCL draws every form
+ * again), its colours the editor's before it is */
+static void i_OnPaint(void *data, SciView *sci)
+{
+    struct palette p;
+    i_palette(&p);
+    if (memcmp(&p, &app.pal, sizeof(p))) {
+        app.pal = p;
+        i_language(i_doc()->lang);
+        i_trace("theme %s", look()->name, 0);
+    }
+}
+
 static void i_OnTick(AxControl *sender, void *data)
 {
     (void)sender, (void)data;
@@ -1422,6 +1506,7 @@ static void i_make_form(void)
     ax_on_change(app.tabs, i_OnTab, NULL);
     app.sci = sciview_create(app.tabs, "Editor");
     sciview_OnNotify(app.sci, NULL, i_OnNotify);
+    sciview_OnPaint(app.sci, NULL, i_OnPaint);
 
     app.open_dlg = ax_create(AX_OPENDIALOG, f, "OpenDialog");
     ax_set_options(app.open_dlg, AX_OFPATHMUSTEXIST);
@@ -1446,6 +1531,7 @@ int main(int argc, char **argv)
     }
     i_words();
     app.lines = 1;
+    i_palette(&app.pal);
     i_make_form();
 
     /* Scintilla's first document is the first tab's, untitled, until the documents named take its place */
@@ -1468,7 +1554,6 @@ int main(int argc, char **argv)
     SCI(SCI_SETCODEPAGE, SC_CP_UTF8, 0);
     SCI(SCI_SETBUFFEREDDRAW, 0, 0);
     SCI(SCI_SETCARETLINEVISIBLE, 1, 0);
-    SCI(SCI_SETCARETLINEBACK, RGB(0xF4, 0xF4, 0xFF), 0);
     SCI(SCI_SETTABWIDTH, 4, 0);
     SCI(SCI_SETMARGINWIDTHN, 1, 0);
     SCI(SCI_SETMARGINLEFT, 0, 4);

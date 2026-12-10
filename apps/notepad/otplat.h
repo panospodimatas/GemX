@@ -25,6 +25,7 @@ extern "C" {
 
 typedef struct _sciview_t SciView;
 typedef void (*FPtr_scinotify)(void *data, SciView *sci, const SCNotification *scn);
+typedef void (*FPtr_scipaint)(void *data, SciView *sci);
 
 /* an editor in parent (a form, a panel, a tab control's pane): its paint box alClient, its scroll bars at the
  * right and the bottom, named name ("Editor"), name "VBar", name "HBar" */
@@ -41,6 +42,11 @@ intptr_t sciview_send(SciView *sci, unsigned int msg, uintptr_t wparam, intptr_t
 
 /* its notifications, func(data, sci, scn) */
 void sciview_OnNotify(SciView *sci, void *data, FPtr_scinotify func);
+
+/* func is called as the paint box is about to be drawn (the form drawn again: AESXCL does so for every form on
+ * AP_THEME, the theme chosen again), before Scintilla paints: what it changes there (the styles' colours) is in
+ * this picture */
+void sciview_OnPaint(SciView *sci, void *data, FPtr_scipaint func);
 
 /* the time passed: the caret's blink, the idle styling, what the program's messages changed drawn -- called often
  * (a TTimer's OnTimer) */

@@ -138,6 +138,8 @@ public:
 	AxControl *pb = nullptr, *vbar = nullptr, *hbar = nullptr;
 	void *notifyData = nullptr;
 	FPtr_scinotify notifyFunc = nullptr;
+	void *paintData = nullptr;
+	FPtr_scipaint paintFunc = nullptr;      // the program's, before each paint (sciview_OnPaint)
 	bool capture = false;
 	int busy = 0;                           // in Scintilla's own work: nothing drawn now
 	bool dueBars = false;                   // the scroll bars to be set (Flush)
@@ -281,6 +283,12 @@ public:
 		busy--;
 		InvalidateAll();
 	}
+	// the default style's ground, 0xAARRGGBB: where Scintilla has not painted yet
+	uint32_t Ground() const {
+		const ColourRGBA c = vs.styles[StyleDefault].back;
+		return 0xFF000000u | (static_cast<uint32_t>(c.GetRed()) << 16) |
+		       (static_cast<uint32_t>(c.GetGreen()) << 8) | c.GetBlue();
+	}
 	// Scintilla paints the part to be drawn again into its picture
 	void PaintBack() {
 		if (clientW <= 0 || clientH <= 0)
@@ -290,8 +298,9 @@ public:
 				cairo_surface_destroy(back);
 			back = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, clientW, clientH);
 			backW = clientW, backH = clientH;
+			const uint32_t g = Ground();
 			cairo_t *cr = cairo_create(back);
-			cairo_set_source_rgb(cr, 1, 1, 1);
+			cairo_set_source_rgb(cr, ((g >> 16) & 0xFF) / 255.0, ((g >> 8) & 0xFF) / 255.0, (g & 0xFF) / 255.0);
 			cairo_paint(cr);
 			cairo_destroy(cr);
 			InvalidateAll();
@@ -326,14 +335,17 @@ public:
 	// the paint box's OnPaint: the picture on its canvas
 	void PaintTo(uint32_t *px, int w, int h) {
 		if (!busy) {
+			if (paintFunc)
+				paintFunc(paintData, owner);
 			CheckSize();
 			PaintBack();
 		}
 		if (!px || w <= 0 || h <= 0)
 			return;
+		const uint32_t ground = Ground();
 		if (!back) {
 			for (size_t i = 0; i < static_cast<size_t>(w) * static_cast<size_t>(h); i++)
-				px[i] = 0xFFFFFFFFu;
+				px[i] = ground;
 			return;
 		}
 		const unsigned char *data = cairo_image_surface_get_data(back);
@@ -345,7 +357,7 @@ public:
 				std::memcpy(row, data + static_cast<size_t>(y) * static_cast<size_t>(stride),
 					    static_cast<size_t>(cw) * 4);
 			for (int x = y < ch ? cw : 0; x < w; x++)
-				row[x] = 0xFFFFFFFFu;
+				row[x] = ground;
 		}
 	}
 	// the scroll bars brought to what the editor says
@@ -597,6 +609,11 @@ intptr_t sciview_send(SciView *sci, unsigned int msg, uintptr_t wparam, intptr_t
 void sciview_OnNotify(SciView *sci, void *data, FPtr_scinotify func) {
 	sci->sci->notifyData = data;
 	sci->sci->notifyFunc = func;
+}
+
+void sciview_OnPaint(SciView *sci, void *data, FPtr_scipaint func) {
+	sci->sci->paintData = data;
+	sci->sci->paintFunc = func;
 }
 
 void sciview_tick(SciView *sci) {
