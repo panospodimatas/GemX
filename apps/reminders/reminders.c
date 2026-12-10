@@ -9,9 +9,9 @@
  * One window: on the left the reminders, each with its box (ticked: done), the ones to do first by when they are
  * due (late ones red, the ones done grey and shown only when asked for); on the right the one selected, its
  * title, its day and time (or the whole day), its priority, its notes, and Save.  The reminders are libpim's
- * (lib/pim: a VTODO each under ~/.local/share/gemx/pim/reminders, what the form does not show kept), synced with
- * a CalDAV server's calendar of to-dos (apps/pimui; the calendar's account when they have none of their own).  The
- * folder is read again when it changes (a sync, Calendar's import of an .ics with to-dos).
+ * (lib/pim: a VTODO each in ~/.local/share/gemx/pim/pim.db, what the form does not show kept), synced with a
+ * CalDAV server's calendar of to-dos (apps/pimui; the calendar's account when they have none of their own).  They
+ * are read again when pim.db changes (a sync, Calendar's import of an .ics with to-dos).
  *
  * The menus (GEM's bar, under the program's name):
  *   File: New reminder ^N, Sync now ^R, Account..., Quit ^Q
@@ -49,7 +49,7 @@ static struct {
     char sync_shown[300];
     int trace, list_due, fresh;         /* (fresh: a new one in the form, not saved yet: kept there) */
     int in_tick;
-    time_t dir_mtime;
+    long long version;              /* pim.db's when last read (pim_version): another's change seen */
     double checked;
 } app;
 
@@ -102,12 +102,6 @@ static void message(const char *text)
 }
 
 /* ---- the reminders ---- */
-
-static time_t dir_mtime(void)
-{
-    struct stat st;
-    return stat(pim_dir(PIM_REMINDERS), &st) == 0 ? st.st_mtime : 0;
-}
 
 static PimTodo *find(const char *uid)
 {
@@ -226,7 +220,7 @@ static void reload(void)
     pim_todos_free(&app.todos);
     pim_todos_load(&app.todos);
     pim_todos_sort(&app.todos);
-    app.dir_mtime = dir_mtime();
+    app.version = pim_version();
     fill_list();
 }
 
@@ -380,7 +374,7 @@ static void on_tick(AxControl *s, void *d)
         fill_list();
     if (now - app.checked > 2) {
         app.checked = now;
-        if (dir_mtime() != app.dir_mtime) {
+        if (pim_version() != app.version) {
             trace("the reminders changed: read again");
             reload();
         }

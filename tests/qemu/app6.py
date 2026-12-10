@@ -25,7 +25,7 @@ import pim0  # noqa: E402
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app6')
 GEM = '/System/GEM/libexec/GEM.PRG'
 PRG = '/Applications/Contacts.gbx/Contacts.prg'
-DIR = '/home/gate/.local/share/gemx/pim/contacts'
+KIND = 'contacts'                           # (X25a: the cards in pim.db, pim0.item and pim0.count)
 LOG = 'contacts.out'
 KEYS = {' ': 'spc', '@': ('shift', '2'), '.': 'dot', '-': 'minus'}
 # the Job title field in Contacts' window: where AESXCL says it put it ("AESXCL: control ContactsForm.Title TEdit
@@ -156,7 +156,7 @@ def main(argv):
         key(('ctrl', 's'))
         text = wait_log(r'^CONTACTS: saved \S+ "Linus Pauling"$', 20, n0)
         sv = re.search(r'^CONTACTS: saved (\S+) "Linus Pauling"$', text[n0:], re.M)
-        r, out = base0.ssh('cat %s/%s.vcf' % (DIR, sv.group(1)) if sv else 'false', timeout=30)
+        r, out = base0.ssh(pim0.item(KIND, '%s.vcf' % sv.group(1)) if sv else 'false', timeout=30)
         check('Ctrl+N, a name and an address typed, Ctrl+S: a vCard 4.0 saved',
               sv and 'VERSION:4.0' in out and 'FN:Linus Pauling' in out and 'N:Pauling;Linus;;;' in out and
               'EMAIL:linus@example.net' in out, text[-300:] + out[-400:])
@@ -175,7 +175,7 @@ def main(argv):
         typed('Rear Admiral')
         key(('ctrl', 's'))
         text = wait_log(r'^CONTACTS: saved \S+ "Grace Hopper"$', 20, n0)
-        r, out = base0.ssh('cat %s/4fbe8971-0bc3-424c-9c26-36c3e1eff6b1.vcf' % DIR, timeout=30)
+        r, out = base0.ssh(pim0.item(KIND, '4fbe8971-0bc3-424c-9c26-36c3e1eff6b1.vcf'), timeout=30)
         check('Grace Hopper found, her job title typed, Ctrl+S: saved, her PHOTO, X- line and full N kept',
               re.search(r'^CONTACTS: saved 4fbe8971-0bc3-424c-9c26-36c3e1eff6b1 "Grace Hopper"$', text[n0:], re.M) and
               'TITLE:Rear Admiral' in out and 'PHOTO:data:image/png' in out and 'X-GEMX-TEST:kept' in out and
@@ -192,7 +192,8 @@ def main(argv):
         time.sleep(1.5)
         key('ret')
         text = wait_log(r'^CONTACTS: deleted', 20, n0)
-        r, out = base0.ssh('ls %s | wc -l; grep -l Lovelace %s/*.vcf | wc -l' % (DIR, DIR), timeout=30)
+        r, out = base0.ssh('%s; sqlite3 %s "SELECT count(*) FROM item WHERE kind = \'contacts\' AND text LIKE \'%%Lovelace%%\'"'
+                           % (pim0.count(KIND), pim0.DB), timeout=30)
         check('Ctrl+D, Return: Ada deleted (three cards left)',
               re.search(r'^CONTACTS: deleted ', text[n0:], re.M) and re.findall(r'^\s*(\d+)\s*$', out, re.M) == ['3', '0'],
               text[-300:] + out)

@@ -1,11 +1,10 @@
-/* pim.c - libpim's folders, names and files; events through libical (X11d1)
+/* pim.c - libpim's names and files; events through libical (X11d1; X25a: the items in pim.db, store.c)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #define _GNU_SOURCE
 #include "pim.h"
 #include "pimint.h"
-#include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <libical/ical.h>
@@ -21,38 +20,11 @@
 
 /* ---- folders, names, files ---- */
 
-static int mkdirs(const char *path)
-{
-    char p[PATH_MAX];
-    snprintf(p, sizeof(p), "%s", path);
-    for (char *s = p + 1; *s; s++)
-        if (*s == '/') {
-            *s = 0;
-            if (mkdir(p, 0700) != 0 && errno != EEXIST)
-                return -1;
-            *s = '/';
-        }
-    return mkdir(p, 0700) == 0 || errno == EEXIST ? 0 : -1;
-}
-
 const char *pim_dir(const char *kind)
 {
-    static char dirs[4][PATH_MAX];
-    static int used;
-    const char *xdg = getenv("XDG_DATA_HOME"), *home = getenv("HOME");
-    char want[PATH_MAX];
-
-    if (xdg && xdg[0] == '/')
-        snprintf(want, sizeof(want), "%s/gemx/pim/%s", xdg, kind);
-    else
-        snprintf(want, sizeof(want), "%s/.local/share/gemx/pim/%s", home && home[0] == '/' ? home : "/tmp", kind);
-    for (int k = 0; k < used; k++)
-        if (!strcmp(dirs[k], want))
-            return dirs[k];
-    mkdirs(want);
-    int k = used < 4 ? used++ : 3;
-    snprintf(dirs[k], sizeof(dirs[k]), "%s", want);
-    return dirs[k];
+    static __thread char dir[PATH_MAX];
+    snprintf(dir, sizeof(dir), "%s/%s", pim_base(), kind);
+    return dir;
 }
 
 void pim_new_uid(char *buf, size_t n)
@@ -98,20 +70,6 @@ const char *pim_zone(void)
         }
     }
     return "UTC";
-}
-
-/* a UID as a file's name: letters, digits, . _ - @ kept, the rest _ */
-void pim_file_of(const char *kind, const char *uid, const char *ext, char *path, size_t n)
-{
-    char name[200];
-    size_t k = 0;
-    for (const char *s = uid; *s && k < sizeof(name) - 1; s++)
-        name[k++] = ((*s >= 'a' && *s <= 'z') || (*s >= 'A' && *s <= 'Z') || (*s >= '0' && *s <= '9') ||
-                     strchr("._-@", *s)) ? *s : '_';
-    name[k] = 0;
-    if (!k || name[0] == '.')
-        name[0] = '_';
-    snprintf(path, n, "%s/%s%s", pim_dir(kind), name, ext);
 }
 
 char *pim_read_file(const char *path, size_t *len)
@@ -168,37 +126,6 @@ int pim_write_file(const char *path, const char *data, size_t len)
         return -1;
     }
     return 0;
-}
-
-/* the files of KIND's folder ending in EXT, sorted: their paths (malloc'd, NULL-ended) */
-char **pim_files(const char *kind, const char *ext)
-{
-    const char *dir = pim_dir(kind);
-    DIR *d = opendir(dir);
-    char **v = NULL;
-    size_t n = 0, cap = 0, el = strlen(ext);
-    struct dirent *e;
-    if (!d)
-        return calloc(1, sizeof(char *));
-    while ((e = readdir(d))) {
-        size_t l = strlen(e->d_name);
-        if (e->d_name[0] == '.' || l <= el || strcmp(e->d_name + l - el, ext))
-            continue;
-        if (n + 2 > cap) {
-            char **nv = realloc(v, (cap = cap ? cap * 2 : 64) * sizeof(char *));
-            if (!nv)
-                break;
-            v = nv;
-        }
-        if (asprintf(&v[n], "%s/%s", dir, e->d_name) >= 0)
-            n++;
-    }
-    closedir(d);
-    if (!v)
-        return calloc(1, sizeof(char *));
-    v[n] = NULL;
-    qsort(v, n, sizeof(char *), (int (*)(const void *, const void *))strcmp_ptr);
-    return v;
 }
 
 int strcmp_ptr(const char **a, const char **b)
@@ -318,27 +245,27 @@ static int grow(void **v, size_t *cap, size_t n, size_t size)
     return 0;
 }
 
+static void event_row(const char *name, const char *text, size_t len, void *data)
+{
+    void **d = data;
+    PimEvents *list = d[0];
+    (void)name, (void)len;
+    icalcomponent *cal = icalparser_parse_string(text);
+    icalcomponent *ev = cal ? main_event(cal) : NULL;
+    if (!ev || grow((void **)&list->v, &list->cap, list->n, sizeof(PimEvent))) {
+        if (cal)
+            icalcomponent_free(cal);
+        return;
+    }
+    event_from(&list->v[list->n++], cal, ev);
+    (*(int *)d[1])++;
+}
+
 int pim_events_load(PimEvents *list)
 {
-    char **files = pim_files(PIM_CALENDAR, ".ics");
     int count = 0;
-    for (char **f = files; *f; f++) {
-        char *text = pim_read_file(*f, NULL);
-        if (!text)
-            continue;
-        icalcomponent *cal = icalparser_parse_string(text);
-        free(text);
-        icalcomponent *ev = cal ? main_event(cal) : NULL;
-        if (!ev || grow((void **)&list->v, &list->cap, list->n, sizeof(PimEvent))) {
-            if (cal)
-                icalcomponent_free(cal);
-            continue;
-        }
-        event_from(&list->v[list->n++], cal, ev);
-        count++;
-    }
-    pim_files_free(files);
-    return count;
+    void *d[2] = { list, &count };
+    return pim_items_each(PIM_CALENDAR, ".ics", event_row, d) < 0 ? -1 : count;
 }
 
 void pim_event_clear(PimEvent *e)
@@ -454,12 +381,12 @@ static icalcomponent *new_calendar(void)
 
 static int write_calendar(const char *kind, const char *uid, icalcomponent *cal)
 {
-    char path[PATH_MAX];
+    char name[220];
     char *text = icalcomponent_as_ical_string_r(cal);
     if (!text)
         return -1;
-    pim_file_of(kind, uid, ".ics", path, sizeof(path));
-    int r = pim_write_file(path, text, strlen(text));
+    pim_name_of(uid, ".ics", name, sizeof(name));
+    int r = pim_item_put(kind, name, text, strlen(text));
     free(text);
     return r;
 }
@@ -526,9 +453,9 @@ int pim_event_save(PimEvent *e)
 
 int pim_event_delete(const char *uid)
 {
-    char path[PATH_MAX];
-    pim_file_of(PIM_CALENDAR, uid, ".ics", path, sizeof(path));
-    return unlink(path) == 0 ? 0 : -1;
+    char name[220];
+    pim_name_of(uid, ".ics", name, sizeof(name));
+    return pim_item_delete(PIM_CALENDAR, name);
 }
 
 typedef struct {
@@ -611,6 +538,7 @@ int pim_ics_import(const char *path)
     free(text);
     if (!src)
         return -1;
+    int tx = pim_tx(1) == 0;                /* (the whole file one commit) */
     for (icalcomponent *ev = icalcomponent_get_first_component(src, ICAL_VEVENT_COMPONENT); ev;
          ev = icalcomponent_get_next_component(src, ICAL_VEVENT_COMPONENT)) {
         if (icalcomponent_get_first_property(ev, ICAL_RECURRENCEID_PROPERTY))
@@ -668,6 +596,8 @@ int pim_ics_import(const char *path)
         icalcomponent_free(cal);
     }
     icalcomponent_free(src);
+    if (tx)
+        pim_tx(0);
     return count;
 }
 

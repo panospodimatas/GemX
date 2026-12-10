@@ -76,37 +76,37 @@ static void todo_from(PimTodo *t, icalcomponent *cal, icalcomponent *td)
         t->priority = icalproperty_get_priority(p);
 }
 
+static void todo_row(const char *name, const char *text, size_t len, void *data)
+{
+    void **d = data;
+    PimTodos *list = d[0];
+    (void)name, (void)len;
+    icalcomponent *cal = icalparser_parse_string(text);
+    icalcomponent *td = cal ? main_todo(cal) : NULL;
+    if (!td) {
+        if (cal)
+            icalcomponent_free(cal);
+        return;
+    }
+    if (list->n >= list->cap) {
+        size_t nc = list->cap ? list->cap * 2 : 32;
+        PimTodo *nv = realloc(list->v, nc * sizeof(PimTodo));
+        if (!nv) {
+            icalcomponent_free(cal);
+            return;
+        }
+        list->v = nv;
+        list->cap = nc;
+    }
+    todo_from(&list->v[list->n++], cal, td);
+    (*(int *)d[1])++;
+}
+
 int pim_todos_load(PimTodos *list)
 {
-    char **files = pim_files(PIM_REMINDERS, ".ics");
     int count = 0;
-    for (char **f = files; *f; f++) {
-        char *text = pim_read_file(*f, NULL);
-        if (!text)
-            continue;
-        icalcomponent *cal = icalparser_parse_string(text);
-        free(text);
-        icalcomponent *td = cal ? main_todo(cal) : NULL;
-        if (!td) {
-            if (cal)
-                icalcomponent_free(cal);
-            continue;
-        }
-        if (list->n >= list->cap) {
-            size_t nc = list->cap ? list->cap * 2 : 32;
-            PimTodo *nv = realloc(list->v, nc * sizeof(PimTodo));
-            if (!nv) {
-                icalcomponent_free(cal);
-                break;
-            }
-            list->v = nv;
-            list->cap = nc;
-        }
-        todo_from(&list->v[list->n++], cal, td);
-        count++;
-    }
-    pim_files_free(files);
-    return count;
+    void *d[2] = { list, &count };
+    return pim_items_each(PIM_REMINDERS, ".ics", todo_row, d) < 0 ? -1 : count;
 }
 
 void pim_todo_clear(PimTodo *t)
@@ -172,7 +172,7 @@ int pim_todo_save(PimTodo *t)
     icalcomponent *cal = t->ical, *td;
     icaltimezone *utc = icaltimezone_get_utc_timezone();
     struct icaltimetype now = icaltime_current_time_with_zone(utc);
-    char path[PATH_MAX];
+    char name[220];
 
     if (!t->uid[0])
         pim_new_uid(t->uid, sizeof(t->uid));
@@ -238,15 +238,15 @@ int pim_todo_save(PimTodo *t)
     char *text = icalcomponent_as_ical_string_r(cal);
     if (!text)
         return -1;
-    pim_file_of(PIM_REMINDERS, t->uid, ".ics", path, sizeof(path));
-    int r = pim_write_file(path, text, strlen(text));
+    pim_name_of(t->uid, ".ics", name, sizeof(name));
+    int r = pim_item_put(PIM_REMINDERS, name, text, strlen(text));
     free(text);
     return r;
 }
 
 int pim_todo_delete(const char *uid)
 {
-    char path[PATH_MAX];
-    pim_file_of(PIM_REMINDERS, uid, ".ics", path, sizeof(path));
-    return unlink(path) == 0 ? 0 : -1;
+    char name[220];
+    pim_name_of(uid, ".ics", name, sizeof(name));
+    return pim_item_delete(PIM_REMINDERS, name);
 }

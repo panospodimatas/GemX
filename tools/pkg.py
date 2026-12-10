@@ -837,7 +837,8 @@ SQLITE_OPTS = ['-DSQLITE_ENABLE_COLUMN_METADATA', '-DSQLITE_ENABLE_DBSTAT_VTAB',
 
 
 def build_sqlite(src, obj, dest, env, runner):
-    """libsqlite3.so.0 from the amalgamation (sqlite3.c, its SHA3-256 the release log's), its header and .pc."""
+    """libsqlite3.so.0 from the amalgamation (sqlite3.c, its SHA3-256 the release log's), its header and .pc; the
+    sqlite3 shell (shell.c, on the library; X25a: libpim's pim.db looked into, the gates' too)."""
     cc = env['CC'].split()
     exe = shutil.which(cc[0], path=env['PATH'])
     so = os.path.join(obj, 'libsqlite3.so.0.8.6')
@@ -846,6 +847,10 @@ def build_sqlite(src, obj, dest, env, runner):
     put(dest, 'usr/lib/libsqlite3.so.0.8.6', open(so, 'rb').read())
     link(dest, 'usr/lib/libsqlite3.so.0', 'libsqlite3.so.0.8.6')
     link(dest, 'usr/lib/libsqlite3.so', 'libsqlite3.so.0.8.6')
+    shell = os.path.join(obj, 'sqlite3')
+    runner([exe] + cc[1:] + env['CFLAGS'].split() + ['-fPIE', '-pie', '-I' + src, os.path.join(src, 'shell.c'), '-o',
+           shell, '-L' + obj, '-l:libsqlite3.so.0.8.6', '-lm'] + env['LDFLAGS'].split(), obj)
+    put(dest, 'usr/bin/sqlite3', open(shell, 'rb').read())
     for h in ('sqlite3.h', 'sqlite3ext.h'):
         put(dest, 'usr/include/' + h, open(os.path.join(src, h), 'rb').read())
     put(dest, 'usr/lib/pkgconfig/sqlite3.pc', b'prefix=/usr\nlibdir=${prefix}/lib\nincludedir=${prefix}/include\n\n'

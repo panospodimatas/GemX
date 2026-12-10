@@ -15,7 +15,10 @@
 #     calendar exported and imported into another folder alike;
 #   - vCards: 2.1 (quoted-printable, Greek), 3.0 (folded lines, escaped commas, TYPE=WORK,VOICE, an address)
 #     and 4.0 (TYPE="work,voice", a PHOTO kept, a birthday without a year) read; a contact added; all exported
-#     as 4.0 and read back alike, the PHOTO line with them.
+#     as 4.0 and read back alike, the PHOTO line with them;
+#   - pim.db (X25a): WAL, a row an item, no folders made; a home with the folders of before (a file an item, a
+#     sync's .sync and .conflict) read in at the first start, the folders kept; another program's change seen
+#     (PRAGMA data_version); two imports at once into a new pim.db, every card in it.
 import os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,6 +30,29 @@ import gemx, pim  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'pim0')
 PW = None
+DB = '~/.local/share/gemx/pim/pim.db'      # (X25a: libpim's items, the sqlite3 shell's to look into)
+
+
+def item(kind, name, db=DB):
+    """the shell's command printing KIND's item NAME's text (NAME may hold $U, the shell's)"""
+    return 'sqlite3 %s "SELECT text FROM item WHERE kind = \'%s\' AND name = \'%s\'"' % (db, kind, name)
+
+
+def count(kind, db=DB):
+    return 'sqlite3 %s "SELECT count(*) FROM item WHERE kind = \'%s\'"' % (db, kind)
+
+
+OLD_EVENT = '\r\n'.join(['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GemX//libpim 1.0//EN', 'BEGIN:VEVENT',
+                         'UID:old-event@gemx', 'DTSTAMP:20261101T000000Z', 'DTSTART:20261125T090000Z',
+                         'DTEND:20261125T100000Z', 'SUMMARY:Old meeting', 'END:VEVENT', 'END:VCALENDAR', ''])
+OLD_TODO = '\r\n'.join(['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GemX//libpim 1.0//EN', 'BEGIN:VTODO',
+                        'UID:old-todo@gemx', 'DTSTAMP:20261101T000000Z', 'SUMMARY:Old task', 'STATUS:NEEDS-ACTION',
+                        'END:VTODO', 'END:VCALENDAR', ''])
+
+
+def card(uid, given, family, extra=''):
+    return '\r\n'.join(['BEGIN:VCARD', 'VERSION:4.0', 'UID:' + uid, 'FN:%s %s%s' % (given, family, extra),
+                        'N:%s;%s;;;' % (family, given), 'END:VCARD', ''])
 
 ICS = '''BEGIN:VCALENDAR
 VERSION:2.0
@@ -214,8 +240,8 @@ def main(argv):
 
         # ---- events ----
         put(ICS.encode(), '/tmp/cal.ics')
-        r, out = base0.ssh('~/pimt import-ics /tmp/cal.ics; ls ~/.local/share/gemx/pim/calendar | wc -l', timeout=60)
-        check('a .ics of five events imported, one file each', 'imported 5' in out and re.search(r'^\s*5\s*$', out, re.M), out)
+        r, out = base0.ssh('~/pimt import-ics /tmp/cal.ics; ' + count('calendar'), timeout=60)
+        check('a .ics of five events imported, a row each', 'imported 5' in out and re.search(r'^\s*5\s*$', out, re.M), out)
         r, out = base0.ssh('~/pimt events 2026-10-01 2026-12-01', timeout=60)
         got = lines(out)
         check("the occurrences in Athens' time: New York's meeting at 16:00, the weekly series at 18:00 across "
@@ -224,13 +250,13 @@ def main(argv):
         check("the two-day event on its second day too", lines(out) == ['2026-11-20 all-day Conference'], out)
 
         r, out = base0.ssh('U=$(~/pimt add-event Dentist "2026-11-19 10:30" "2026-11-19 11:15") && echo "uid $U" && '
-                           'grep -c "TZID=Europe/Athens" ~/.local/share/gemx/pim/calendar/$U.ics && '
+                           + item('calendar', '$U.ics') + ' | grep -c "TZID=Europe/Athens" && '
                            '~/pimt events 2026-11-19 2026-11-20', timeout=60)
         check("an event added in the person's zone (TZID Europe/Athens, its VTIMEZONE)",
               '2026-11-19 10:30-11:15 Dentist' in out and re.search(r'^uid [0-9a-f-]{36}$', out, re.M), out)
         r, out = base0.ssh('U=$(~/pimt uid Conference) && ~/pimt rename-event $U "Conference (Athens)" && '
-                           'grep -c "BEGIN:VALARM" ~/.local/share/gemx/pim/calendar/$U.ics && '
-                           'grep "^SEQUENCE" ~/.local/share/gemx/pim/calendar/$U.ics; ~/pimt events 2026-11-20 2026-11-21',
+                           + item('calendar', '$U.ics') + ' | grep -c "BEGIN:VALARM" && '
+                           + item('calendar', '$U.ics') + ' | grep "^SEQUENCE"; ~/pimt events 2026-11-20 2026-11-21',
                            timeout=60)
         check('an imported event renamed: its alarm kept, SEQUENCE 1',
               re.search(r'^1$', out, re.M) and 'SEQUENCE:1' in out and 'all-day Conference (Athens)' in out, out)
@@ -264,6 +290,49 @@ def main(argv):
               all(w in out for w in ('exported 4', 'v4 4', 'photo 1', 'x 1', 'imported 4')) and
               re.search(r'^long\s+0$', out, re.M) and
               re.search(r'^same$', out, re.M), out)
+
+        # ---- pim.db (X25a) ----
+        r, out = base0.ssh('sqlite3 %s "PRAGMA journal_mode; SELECT kind || \' \' || count(*) FROM item GROUP BY kind"; '
+                           'echo "mode $(stat -f %%Lp %s)"; echo "ls $(ls -A ~/.local/share/gemx/pim | tr "\\n" " ")"'
+                           % (DB, DB), timeout=30)
+        ls = (re.search(r'^ls (.*)$', out, re.M) or [None, ''])[1]
+        check('pim.db: WAL, a row an item (5 events, 4 contacts), 0600; no folders made beside it',
+              re.search(r'^wal$', out, re.M) and re.search(r'^calendar 5$', out, re.M) and
+              re.search(r'^contacts 4$', out, re.M) and re.search(r'^mode 600$', out, re.M) and
+              not re.search(r'\b(calendar|contacts|reminders)\b', ls), out)
+        old = '/tmp/old/gemx/pim'
+        ok = base0.ssh('mkdir -p %s/calendar %s/contacts %s/reminders' % (old, old, old))[0] == 0
+        sync = ('collection\thttps://dav.example/book/\n'
+                'https://dav.example/book/old.vcf\t"e1"\told-card@gemx.vcf\t0123456789abcdef\n')
+        for data, path in ((OLD_EVENT, 'calendar/old-event@gemx.ics'), (OLD_TODO, 'reminders/old-todo@gemx.ics'),
+                           (card('old-card@gemx', 'Old', 'Friend'), 'contacts/old-card@gemx.vcf'),
+                           (card('old-card@gemx', 'Old', 'Friend', ' (mine)'), 'contacts/old-card@gemx.vcf.conflict'),
+                           (sync, 'contacts/.sync')):
+            ok = put(data.encode(), '%s/%s' % (old, path), '600') and ok
+        r, out = base0.ssh('export XDG_DATA_HOME=/tmp/old; ~/pimt contacts; ~/pimt events 2026-11-25 2026-11-26; '
+                           '~/pimt todos; sqlite3 %s/pim.db "SELECT \'item \' || kind || \' \' || name FROM item; '
+                           'SELECT \'sync \' || kind || \' \' || collection FROM sync; '
+                           'SELECT \'entry \' || href || \' \' || etag || \' \' || name || \' \' || hash FROM sync_item"; '
+                           'echo "kept $(ls %s/contacts %s/calendar %s/reminders | grep -c @gemx)"' % (old, old, old, old),
+                           timeout=60)
+        check("a home of before: its files read into pim.db at the first start (a sync's conflict and state too, "
+              "the conflict not shown), the folders kept",
+              ok and re.search(r'^Old Friend\|Old\|Friend\|', out, re.M) and '(mine)' not in out.split('item ')[0] and
+              'Old meeting' in out and re.search(r'^\[ \] Old task\|', out, re.M) and
+              'item contacts old-card@gemx.vcf.conflict' in out and 'sync contacts https://dav.example/book/' in out and
+              'entry https://dav.example/book/old.vcf "e1" old-card@gemx.vcf 0123456789abcdef' in out and
+              re.search(r'^kept 4$', out, re.M), out)
+        r, out = base0.ssh('~/pimt watch 30 > /tmp/w.txt & sleep 2; ~/pimt add-contact Alan Turing alan@example.org '
+                           '"+44 20 0000 0000" > /dev/null; wait; cat /tmp/w.txt', timeout=60)
+        check("another program's change seen (pim_version, PRAGMA data_version): the contacts read again",
+              re.search(r'^version \d+$', out, re.M) and re.search(r'^changed: 5 contacts$', out, re.M), out)
+        ok = put(''.join(card('par-a-%d@gemx' % k, 'A%d' % k, 'Writer') for k in range(40)).encode(), '/tmp/a.vcf') and \
+            put(''.join(card('par-b-%d@gemx' % k, 'B%d' % k, 'Writer') for k in range(40)).encode(), '/tmp/b.vcf')
+        r, out = base0.ssh('export XDG_DATA_HOME=/tmp/par; ~/pimt import-vcf /tmp/a.vcf > /tmp/ia.txt 2>&1 & '
+                           '~/pimt import-vcf /tmp/b.vcf > /tmp/ib.txt 2>&1 & wait; cat /tmp/ia.txt /tmp/ib.txt; '
+                           'echo "cards $(~/pimt contacts | grep -c Writer)"', timeout=90)
+        check('two imports at once into a new pim.db (one waits for the other): every card in it',
+              ok and out.count('imported 40') == 2 and re.search(r'^cards 80$', out, re.M), out)
 
         # ---- back to UTC ----
         c4, o4 = admin('DELETE TIMEZONE')

@@ -16,6 +16,8 @@
  *   pimt todos                                 the reminders, sorted: "[ ] SUMMARY|DUE|PRIORITY" ("[x]" done)
  *   pimt add-todo SUMMARY [DUE [PRIORITY]]     DUE "YYYY-MM-DD" (all-day) or "YYYY-MM-DD HH:MM"; prints its UID
  *   pimt done-todo UID | undo-todo UID
+ *   pimt watch SECONDS                         X25a: pim.db's version kept, another program's change waited for:
+ *                                              "changed: N contacts" (then the contacts read again), or "unchanged"
  */
 #include "pim.h"
 #include <stdio.h>
@@ -193,9 +195,27 @@ int main(int argc, char **argv)
         if (pim_contact_save(&c) != 0)
             return 1;
         printf("%s\n", c.uid);
+    } else if (!strcmp(cmd, "watch") && argc == 3) {
+        long long v = pim_version();
+        int secs = atoi(argv[2]);
+        printf("version %lld\n", v);
+        fflush(stdout);
+        for (int k = 0; v >= 0 && k < secs * 10; k++) {
+            struct timespec ts = { 0, 100000000 };
+            nanosleep(&ts, NULL);
+            if (pim_version() != v) {
+                PimContacts list = { 0 };
+                int n = pim_contacts_load(&list);
+                pim_contacts_free(&list);
+                printf("changed: %d contacts\n", n);
+                return 0;
+            }
+        }
+        printf("unchanged\n");
+        return 1;
     } else {
         fprintf(stderr, "usage: pimt zone|import-ics|export-ics|events|add-event|rename-event|delete-event|uid|"
-                        "import-vcf|export-vcf|contacts|add-contact|todos|add-todo|done-todo|undo-todo ...\n");
+                        "import-vcf|export-vcf|contacts|add-contact|todos|add-todo|done-todo|undo-todo|watch ...\n");
         return 2;
     }
     return 0;

@@ -1,5 +1,6 @@
-"""pim.py - libpim.so.0 (lib/pim, X11d): Calendar's, Contacts' and Reminders' items as files, on libical; their
-CalDAV/CardDAV sync on libcurl and libxml2 (X11d4); its API alone exported (pim.h); pimsync beside it
+"""pim.py - libpim.so.0 (lib/pim, X11d): Calendar's, Contacts' and Reminders' items in pim.db (SQLite, X25a),
+on libical; their CalDAV/CardDAV sync on libcurl and libxml2 (X11d4); its API alone exported (pim.h); pimsync
+beside it
 
     py -I tools\\pim.py                     out\\gemx\\pim\\lib: libpim.so.0, libpim.so, pimsync
 
@@ -26,12 +27,12 @@ def build():
     d = os.path.join(REPO, 'lib', 'pim')
     fl = ['-I' + d, '-fvisibility=hidden', '-O2', '-Wall', '-Wextra', '-Wno-unused-parameter', '-Wno-format-truncation']
     fl += ['-I' + os.path.join(pkg.sysroot.SYSROOT, 'usr', 'include', 'libxml2')]
-    objs = cc.compile_all([(os.path.join(d, f), fl) for f in ('pim.c', 'vcard.c', 'todo.c', 'sync.c')],
+    objs = cc.compile_all([(os.path.join(d, f), fl) for f in ('pim.c', 'store.c', 'vcard.c', 'todo.c', 'sync.c')],
                           os.path.join(OBJ, 'lib'))
     os.makedirs(LIB, exist_ok=True)
     so = os.path.join(LIB, 'libpim.so.0')
     cc.link(['-shared', '-Wl,-soname,libpim.so.0', '-Wl,--no-undefined', '-o', so] + objs +
-            ['-lical', '-lcurl', '-lxml2'], 'libpim.so.0')
+            ['-lical', '-lcurl', '-lxml2', '-lsqlite3'], 'libpim.so.0')
     shutil.copyfile(so, os.path.join(LIB, 'libpim.so'))
     # pimsync (X11d4): the sync from the command line, /System/bin/pimsync
     tool = cc.compile_all([(os.path.join(d, 'pimsync.c'), ['-I' + d, '-O2', '-Wall'])], os.path.join(OBJ, 'pimsync'))

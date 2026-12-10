@@ -103,7 +103,7 @@ libxslt
 libtasn1
 libgpg-error
 libgcrypt
-sqlite          /System/lib/libsqlite3.so.0
+sqlite          /System/lib/libsqlite3.so.0 sqlite3
 libpsl
 glib-networking /System/lib/gio/modules/libgioopenssl.so
 libsoup         /System/lib/libsoup-3.0.so.0

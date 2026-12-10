@@ -2,13 +2,18 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * Plain files under the person's home, one an item, as CalDAV and CardDAV keep them (one resource an item):
- *   ~/.local/share/gemx/pim/calendar/UID.ics     a VCALENDAR with one VEVENT (and its VTIMEZONEs)
- *   ~/.local/share/gemx/pim/contacts/UID.vcf     one vCard (4.0 as libpim writes them)
- * ($XDG_DATA_HOME in place of ~/.local/share when it is set).  Events go through libical (RFC 5545): times in
+ * One SQLite file under the person's home (X25a, D50): ~/.local/share/gemx/pim/pim.db ($XDG_DATA_HOME in place
+ * of ~/.local/share when it is set), a row an item, each item's own text as CalDAV and CardDAV keep them (one
+ * resource an item):
+ *   calendar   UID.ics     a VCALENDAR with one VEVENT (and its VTIMEZONEs)
+ *   contacts   UID.vcf     one vCard (4.0 as libpim writes them)
+ *   reminders  UID.ics     a VCALENDAR with one VTODO
+ * Several programs use it at once (WAL); pim_version says when another has changed it.  Until X25a the items
+ * were files, one an item, in the folders calendar/, contacts/ and reminders/ beside it: the first start reads
+ * them in and leaves them, a backup.  Events go through libical (RFC 5545): times in
  * their zones (the system's, /System/share/zoneinfo; the file's own VTIMEZONEs first), all-day dates, RRULE
  * repetition; what libpim does not edit (alarms, attendees, EXDATE ...) is kept, an event saved again being
- * its file's component changed.  vCards (RFC 6350; 3.0 and 2.1 read too, quoted-printable included) are
+ * its item's component changed.  vCards (RFC 6350; 3.0 and 2.1 read too, quoted-printable included) are
  * libpim's own reader and writer: the fields below, every other line kept as it came.
  *
  * Times are time_t (UTC instants); an all-day event's start and end are the local midnights of its first day
@@ -24,13 +29,17 @@ extern "C" {
 #endif
 #pragma GCC visibility push(default)            /* (libpim is built -fvisibility=hidden: this is its API) */
 
-/* ---- folders, names ---- */
+/* ---- pim.db, names ---- */
 
 #define PIM_CALENDAR "calendar"
 #define PIM_CONTACTS "contacts"
 
-/* the folder of KIND (PIM_CALENDAR ...), made (0700) when missing; static storage */
+/* the folder KIND's items were files in before pim.db (X25a: read in at the first start, then left as they
+ * were, a backup; not made); static storage */
 const char *pim_dir(const char *kind);
+/* a number that changes when another program has changed pim.db (a sync, another app; PRAGMA data_version):
+ * kept by an app, its items read again when it differs; -1 when pim.db cannot be opened */
+long long pim_version(void);
 /* a new UID, a random UUID (RFC 4122 version 4) */
 void pim_new_uid(char *buf, size_t n);
 /* the machine's zone's name ("Europe/Athens"; "UTC" when none is set) */
@@ -60,7 +69,7 @@ typedef struct {
     time_t start, end;          /* this occurrence's */
 } PimOccurrence;
 
-/* every event of the calendar folder, appended to LIST: their number, or -1 */
+/* every event of the calendar, appended to LIST: their number, or -1 */
 int pim_events_load(PimEvents *list);
 void pim_events_free(PimEvents *list);
 /* a lone event's own (its description, its libical component) freed: an event saved outside a list */
@@ -156,9 +165,10 @@ int pim_vcf_export(const char *path);
  * An account a kind, ~/.config/gemx/pim/KIND.inf (0600, $XDG_CONFIG_HOME's when set): url, user, password --
  * the server's address (https://caldav.icloud.com, a .well-known one, a principal's or a collection's itself:
  * the calendar or address book found from it, RFC 6764 and the home sets) and an app-specific password.  A sync
- * is both ways, by the server's ETags and the files' contents (the folder's .sync file remembers both): what
+ * is both ways, by the server's ETags and the items' contents (pim.db's sync_item remembers both): what
  * changed on one side goes to the other, what was deleted on one is deleted on the other; changed on both, the
- * server's wins (the person's kept beside it as NAME.ics.conflict or NAME.vcf.conflict, counted as a conflict).
+ * server's wins (the person's kept beside it, an item NAME.ics.conflict or NAME.vcf.conflict that the apps do not
+ * show, counted as a conflict).
  * Writes are If-Match/If-None-Match: one refused (412, changed meanwhile) is taken up by the next sync. */
 
 typedef struct {
@@ -177,7 +187,7 @@ typedef struct {
 int pim_account_load(const char *kind, PimAccount *a);
 int pim_account_save(const char *kind, const PimAccount *a);
 int pim_account_delete(const char *kind);
-/* KIND's folder synced with its account's collection: 0, or -1 (R->error says why) */
+/* KIND's items synced with its account's collection: 0, or -1 (R->error says why) */
 int pim_sync(const char *kind, PimSyncResult *r);
 
 #pragma GCC visibility pop

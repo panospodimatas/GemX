@@ -9,10 +9,10 @@
  * event on it; the arrows move the selected day, Page Up and Page Down the month), and beside it the selected
  * day's events with New, Edit and Delete.  An event's dialog: its title, place, all-day or its times, its
  * repetition (none, daily, weekly, monthly, yearly, or the file's own rule kept), its notes.  The events are
- * libpim's (lib/pim: a file each under ~/.local/share/gemx/pim/calendar, the times in their zones, shown in
- * the machine's); .ics files named on the command line (the Desktop's documents) and File > Import are
- * imported, File > Export writes the whole calendar as one .ics.  The folder is read again when it changes
- * (a sync, another program).
+ * libpim's (lib/pim: a row each in ~/.local/share/gemx/pim/pim.db, the times in their zones, shown in the
+ * machine's); .ics files named on the command line (the Desktop's documents) and File > Import are imported,
+ * File > Export writes the whole calendar as one .ics.  The events are read again when pim.db changes (a sync,
+ * another program).
  *
  * The menus (GEM's bar, under the program's name):
  *   File: New event... ^N, Import..., Export..., Sync now ^R, Account..., Quit ^Q
@@ -69,7 +69,7 @@ static struct {
     int due;                            /* a dialog the grid asked for, opened at the next round (DUE_...) */
     int argc;
     char **argv;
-    time_t dir_mtime;
+    long long version;              /* pim.db's when last read (pim_version): another's change seen */
     double checked;
 } app;
 
@@ -228,12 +228,6 @@ static void hm(time_t t, char *out, size_t n)
 
 /* ---- the events ---------------------------------------------------------------------------------------------- */
 
-static time_t dir_mtime(void)
-{
-    struct stat st;
-    return stat(pim_dir(PIM_CALENDAR), &st) == 0 ? st.st_mtime : 0;
-}
-
 static void fill_day(void)
 {
     time_t d0 = midnight(app.sy, app.sm, app.sd), d1;
@@ -285,7 +279,7 @@ static void reload(void)
     pim_events_free(&app.events);
     pim_events_load(&app.events);
     app.nocc = pim_occurrences(&app.events, app.from, midnight(y, m, d), &app.occ);
-    app.dir_mtime = dir_mtime();
+    app.version = pim_version();
     snprintf(text, sizeof(text), T("TXT_MONTH_YEAR"), month_name(app.month), app.year);
     ax_set_caption(app.title, text);
     zone_line();
@@ -838,12 +832,12 @@ static void on_tick(AxControl *s, void *d)
                 import(app.argv[k]);
     }
     if (pimui_update(app.sync, now))
-        reload();                       /* (a sync ended: the folder read again) */
+        reload();                       /* (a sync ended: the items read again) */
     if (strcmp(pimui_status(app.sync), app.sync_shown) != 0)
         zone_line();
-    if (now - app.checked > 2) {        /* the folder changed (a sync, another program): read again */
+    if (now - app.checked > 2) {        /* pim.db changed (a sync, another program): read again */
         app.checked = now;
-        if (dir_mtime() != app.dir_mtime) {
+        if (pim_version() != app.version) {
             trace("the calendar changed: read again");
             reload();
         }

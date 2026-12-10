@@ -11,7 +11,7 @@
 #     the first sync gets both events and both cards;
 #   - an event and a card added here, a card deleted here: sent (If-None-Match *), deleted there (If-Match);
 #   - an event changed on the server, one deleted there: got, deleted here;
-#   - a card changed on both sides: the server's kept, the person's beside it (.conflict);
+#   - a card changed on both sides: the server's kept, the person's beside it (an item NAME.vcf.conflict in pim.db);
 #   - reminders (X11e) in the calendar's collection, the calendar's account theirs: the server's to-do got
 #     (the events passed over, as the calendar passes over the to-do); one added here and the server's
 #     done here: both sent, its alarm kept;
@@ -30,9 +30,12 @@ import gemx, pim  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'pim1')
 USER, PASSWORD = 'gemx', 'app-specific-2026'
-CAL_DIR = '/home/gate/.local/share/gemx/pim/calendar'
-CARD_DIR = '/home/gate/.local/share/gemx/pim/contacts'
-TODO_DIR = '/home/gate/.local/share/gemx/pim/reminders'
+DB = pim0.DB                                # (X25a: the items in pim.db; before it a folder a kind)
+
+
+def names(kind):
+    """the shell's command listing KIND's items' names"""
+    return 'sqlite3 %s "SELECT name FROM item WHERE kind = \'%s\' ORDER BY name"' % (DB, kind)
 CRLF = chr(13) + chr(10)
 
 
@@ -108,7 +111,7 @@ def main(argv):
         check('the accounts written (0600), the server named by its host alone',
               r == 0 and out.count('-rw------- ') == 2, out)
 
-        r, out = run('%s; ~/pimt events 2026-11-01 2026-12-01; ~/pimt contacts; ~/pimt todos; ls %s' % (sync, CAL_DIR))
+        r, out = run('%s; ~/pimt events 2026-11-01 2026-12-01; ~/pimt contacts; ~/pimt todos; %s' % (sync, names('calendar')))
         log = sim.text()
         check('the first sync: the collections found (.well-known, principal, home set), 2 events and 2 cards got',
               re.search(r'calendar: got 2, sent 0, deleted here 0, there 0, conflicts 0 \(http://\S+/dav/calendars/gemx/home/\)', out)
@@ -122,7 +125,8 @@ def main(argv):
 
         r, out = run('~/pimt add-event Lunch "2026-11-19 12:00" "2026-11-19 13:00" > /dev/null && '
                      '~/pimt add-contact Carol Cooper carol@example.org "+30 210 000 0000" > /dev/null && '
-                     'rm %s/bob@davsim.vcf && %s' % (CARD_DIR, sync))
+                     'sqlite3 %s "DELETE FROM item WHERE kind = \'contacts\' AND name = \'bob@davsim.vcf\'" && %s'
+                     % (DB, sync))
         cal_new = [n for n in sim.items[davsim.CAL] if n not in ('team.ics', 'holiday.ics', 'call.ics')]
         card_new = [n for n in sim.items[davsim.BOOK] if n != 'alice.vcf']
         check('an event and a card added here, a card deleted here: sent, deleted there',
@@ -141,21 +145,23 @@ def main(argv):
               and 'Holiday' not in out and 'Lunch' in out, out)
 
         sim.items[davsim.BOOK]['alice.vcf'] = vcf('alice@davsim', 'Alice', 'Archer', 'alice@example.org', 'from the server')
-        r, card = run('cat %s/alice@davsim.vcf' % CARD_DIR)
+        r, card = run(pim0.item('contacts', 'alice@davsim.vcf'))
         CR, LF = chr(13), chr(10)
         card = card.replace(CR, '').replace('END:VCARD', 'NOTE:from here' + LF + 'END:VCARD')
-        pim0.put(card.replace(LF, CR + LF).encode(), CARD_DIR + '/alice@davsim.vcf', '600')
-        r, out = run("%s contacts; ls %s; grep -c 'from here' %s/alice@davsim.vcf.conflict; "
-                     "grep -c 'from the server' %s/alice@davsim.vcf" % (sync, CARD_DIR, CARD_DIR, CARD_DIR))
+        pim0.put(card.replace(LF, CR + LF).encode(), '/tmp/alice.vcf', '600')
+        r, out = run("sqlite3 %s \"UPDATE item SET text = CAST(readfile('/tmp/alice.vcf') AS TEXT) WHERE kind = 'contacts' "
+                     "AND name = 'alice@davsim.vcf'\"; %s contacts; %s; %s | grep -c 'from here'; %s | grep -c 'from the server'"
+                     % (DB, sync, names('contacts'), pim0.item('contacts', 'alice@davsim.vcf.conflict'),
+                        pim0.item('contacts', 'alice@davsim.vcf')))
         check("a card changed on both sides: the server's kept, the person's beside it (.conflict)",
               'contacts: got 1, sent 0, deleted here 0, there 0, conflicts 1' in out and 'alice@davsim.vcf.conflict' in out
               and re.findall(r'^\s*(\d+)\s*$', out, re.M)[-2:] == ['1', '1'], out)
 
         r, out = run('U=$(~/pimt add-todo "Buy paint" "2026-11-21 10:00" 1) && ~/pimt done-todo call@davsim && '
-                     '%s reminders; ~/pimt todos; ls %s' % (sync, CAL_DIR))
+                     '%s reminders; ~/pimt todos; %s' % (sync, names('calendar')))
         new = [d for n, d in sim.items[davsim.CAL].items() if b'SUMMARY:Buy paint' in d]
         call = sim.items[davsim.CAL].get('call.ics', b'')
-        check('a reminder added here, the server\'s done here: both sent (its alarm kept), the calendar\'s folder without them',
+        check('a reminder added here, the server\'s done here: both sent (its alarm kept), the calendar without them',
               'reminders: got 0, sent 2, deleted here 0, there 0, conflicts 0' in out and len(new) == 1
               and b'BEGIN:VTODO' in new[0] and b'PRIORITY:1' in new[0] and b'STATUS:COMPLETED' in call
               and b'BEGIN:VALARM' in call and '[ ] Buy paint|2026-11-21 10:00|1' in out
@@ -171,8 +177,8 @@ def main(argv):
               'reminders: got 0, sent 0, deleted here 0, there 0, conflicts 0' in out and not writes,
               out + '\n' + '\n'.join(writes))
 
-        r, out = run("ls %s | wc -l; printf 'wrong\\n' | %s account calendar %s %s >/dev/null && %s calendar; echo rc=$?; "
-                     "ls %s | wc -l" % (CAL_DIR, sync, host, USER, sync, CAL_DIR))
+        r, out = run("%s; printf 'wrong\\n' | %s account calendar %s %s >/dev/null && %s calendar; echo rc=$?; "
+                     "%s" % (pim0.count('calendar'), sync, host, USER, sync, pim0.count('calendar')))
         counts = re.findall(r'^\s*(\d+)\s*$', out, re.M)
         check('a wrong password: refused (exit 1), nothing touched',
               'refused the name or password (401)' in out and 'rc=1' in out and len(counts) == 2 and counts[0] == counts[1],

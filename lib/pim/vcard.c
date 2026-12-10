@@ -528,7 +528,7 @@ char *pim_vcard_write(const PimContact *c)
     return out.s;
 }
 
-/* ---- the folder ---- */
+/* ---- the items (pim.db) ---- */
 
 void pim_contact_clear(PimContact *c)
 {
@@ -537,28 +537,26 @@ void pim_contact_clear(PimContact *c)
     c->note = c->extra = NULL;
 }
 
+static void contact_row(const char *name, const char *text, size_t len, void *data)
+{
+    void **d = data;
+    PimContacts *list = d[0];
+    size_t before = list->n;
+    (void)len;
+    pim_vcard_parse(text, list);
+    /* one card an item: a card with no UID takes the item's name */
+    for (size_t k = before; k < list->n; k++) {
+        if (!list->v[k].uid[0])
+            snprintf(list->v[k].uid, sizeof(list->v[k].uid), "%.*s", (int)(strlen(name) - 4), name);
+        (*(int *)d[1])++;
+    }
+}
+
 int pim_contacts_load(PimContacts *list)
 {
-    char **files = pim_files(PIM_CONTACTS, ".vcf");
     int count = 0;
-    for (char **f = files; *f; f++) {
-        char *text = pim_read_file(*f, NULL);
-        if (!text)
-            continue;
-        size_t before = list->n;
-        pim_vcard_parse(text, list);
-        free(text);
-        /* one card a file: a card with no UID takes the file's name */
-        for (size_t k = before; k < list->n; k++) {
-            if (!list->v[k].uid[0]) {
-                const char *b = strrchr(*f, '/');
-                snprintf(list->v[k].uid, sizeof(list->v[k].uid), "%.*s", (int)(strlen(b + 1) - 4), b + 1);
-            }
-            count++;
-        }
-    }
-    pim_files_free(files);
-    return count;
+    void *d[2] = { list, &count };
+    return pim_items_each(PIM_CONTACTS, ".vcf", contact_row, d) < 0 ? -1 : count;
 }
 
 void pim_contacts_free(PimContacts *list)
@@ -595,7 +593,7 @@ void pim_contacts_sort(PimContacts *list)
 
 int pim_contact_save(PimContact *c)
 {
-    char path[PATH_MAX];
+    char name[220];
     if (!c->uid[0])
         pim_new_uid(c->uid, sizeof(c->uid));
     if (!c->fn[0]) {
@@ -607,17 +605,17 @@ int pim_contact_save(PimContact *c)
     char *text = pim_vcard_write(c);
     if (!text)
         return -1;
-    pim_file_of(PIM_CONTACTS, c->uid, ".vcf", path, sizeof(path));
-    int r = pim_write_file(path, text, strlen(text));
+    pim_name_of(c->uid, ".vcf", name, sizeof(name));
+    int r = pim_item_put(PIM_CONTACTS, name, text, strlen(text));
     free(text);
     return r;
 }
 
 int pim_contact_delete(const char *uid)
 {
-    char path[PATH_MAX];
-    pim_file_of(PIM_CONTACTS, uid, ".vcf", path, sizeof(path));
-    return unlink(path) == 0 ? 0 : -1;
+    char name[220];
+    pim_name_of(uid, ".vcf", name, sizeof(name));
+    return pim_item_delete(PIM_CONTACTS, name);
 }
 
 int pim_vcf_import(const char *path)
@@ -629,9 +627,12 @@ int pim_vcf_import(const char *path)
         return -1;
     pim_vcard_parse(text, &list);
     free(text);
+    int tx = pim_tx(1) == 0;                /* (the whole file one commit) */
     for (size_t k = 0; k < list.n; k++)
         if (pim_contact_save(&list.v[k]) == 0)
             count++;
+    if (tx)
+        pim_tx(0);
     pim_contacts_free(&list);
     return count;
 }

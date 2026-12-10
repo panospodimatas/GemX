@@ -6,7 +6,8 @@
 #
 # A copy of the base0 disk boots with a display.  As the gate person, over SSH and at the keyboard:
 #   - /Applications/Reminders.gbx and Notes.gbx: their programs, .inf files and icons;
-#   - Reminders under GEM.PRG /X with three to-dos in its folder (one late, one done): the two to do listed, the
+#   - Reminders under GEM.PRG /X with three to-dos in the folder of before pim.db (one late, one done; read in at
+#     its first start, X25a): the two to do listed, the
 #     late one first (screenshot); Ctrl+N, a title typed, Ctrl+S: a VTODO saved; Ctrl+K: done (STATUS:COMPLETED),
 #     gone from the list, the late one shown; Ctrl+D, Return: that one deleted; Ctrl+Q;
 #   - Notes under GEM.PRG /X with a note in ~/Documents/Notes and a .txt named: the .txt copied in under its
@@ -23,6 +24,7 @@ import pim0  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app7')
 GEM = '/System/GEM/libexec/GEM.PRG'
+# the folder reminders were files in before pim.db (X25a): three put there, read in at Reminders' first start
 TODO_DIR = '/home/gate/.local/share/gemx/pim/reminders'
 NOTE_DIR = '/home/gate/Documents/Notes'
 KEYS = {' ': 'spc', '-': 'minus', '.': 'dot'}
@@ -124,7 +126,8 @@ def main(argv):
         titles = bar_titles(text)          # (AESXCL's bar: its titles)
         time.sleep(1)
         n = shot('reminders')
-        check("Reminders: three read, the late one shown first; its menus under its name (%s; %d colours)"
+        check("Reminders: three read (the folder of before read into pim.db), the late one shown first; its menus "
+              "under its name (%s; %d colours)"
               % (', '.join(titles), n),
               re.search(r'^REMINDERS: ready, 3 reminders$', text, re.M) and
               re.search(r'^REMINDERS: showing "Call the plumber"$', text, re.M) and titles[:1] == ['Reminders']
@@ -137,14 +140,14 @@ def main(argv):
         key(('ctrl', 's'))
         text = wait_log(log, r'^REMINDERS: saved \S+ "Water the plants"$', 20, n0)
         sv = re.search(r'^REMINDERS: saved (\S+) "Water the plants"$', text[n0:], re.M)
-        r, out = base0.ssh('cat %s/%s.ics' % (TODO_DIR, sv.group(1)) if sv else 'false', timeout=30)
+        r, out = base0.ssh(pim0.item('reminders', '%s.ics' % sv.group(1)) if sv else 'false', timeout=30)
         check('Ctrl+N, a title, Ctrl+S: a VTODO saved (to do)',
               sv and 'BEGIN:VTODO' in out and 'SUMMARY:Water the plants' in out and 'STATUS:NEEDS-ACTION' in out,
               text[-300:] + out[-300:])
         n0 = len(text)
         key(('ctrl', 'k'))
         text = wait_log(log, r'^REMINDERS: done ', 20, n0)
-        r, out = base0.ssh('cat %s/%s.ics' % (TODO_DIR, sv.group(1)) if sv else 'false', timeout=30)
+        r, out = base0.ssh(pim0.item('reminders', '%s.ics' % sv.group(1)) if sv else 'false', timeout=30)
         check('Ctrl+K: done (STATUS:COMPLETED, COMPLETED)', 'STATUS:COMPLETED' in out and 'COMPLETED:' in out,
               text[-300:] + out[-300:])
         n0 = len(text)
@@ -154,7 +157,7 @@ def main(argv):
         time.sleep(1)
         key('ret')
         text = wait_log(log, r'^REMINDERS: deleted', 20, n0)
-        r, out = base0.ssh('ls %s' % TODO_DIR, timeout=30)
+        r, out = base0.ssh('sqlite3 %s "SELECT name FROM item WHERE kind = \'reminders\'"' % pim0.DB, timeout=30)
         check('done, it leaves the list (the done ones hidden): the late one shown; Ctrl+D, Return: deleted',
               re.search(r'^REMINDERS: deleted late@app7$', text[n0:], re.M) and sorted(out.split()) ==
               sorted(['paint@app7.ics', 'taxes@app7.ics', '%s.ics' % (sv.group(1) if sv else '-')]), text[-300:] + out)

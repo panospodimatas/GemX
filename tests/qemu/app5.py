@@ -31,7 +31,7 @@ import gemx  # noqa: E402
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app5')
 GEM = '/System/GEM/libexec/GEM.PRG'
 CAL = '/Applications/Calendar.gbx/Calendar.prg'
-DIR = '/home/gate/.local/share/gemx/pim/calendar'
+KIND = 'calendar'                           # (X25a: the events in pim.db, pim0.item and pim0.count)
 LOG = 'calendar.out'
 KEYS = {' ': 'spc', '(': ('shift', '9'), ')': ('shift', '0'), '-': 'minus'}
 
@@ -151,7 +151,7 @@ def main(argv):
             n0 = len(text)
             key(('ctrl', 'r'))
             text = wait_log(r'^CALENDAR: synced', 60, n0)
-        r, out = base0.ssh('ls %s' % DIR, timeout=30)
+        r, out = base0.ssh('sqlite3 %s "SELECT name FROM item WHERE kind = \'calendar\'"' % pim0.DB, timeout=30)
         check("its sync at its start: the server's event got, the five imported sent",
               re.search(r'^CALENDAR: synced: got 1', text, re.M) and len(sim.items[davsim.CAL]) == 6
               and 'board@davsim.ics' in out, text[-500:] + out + ' '.join(sorted(sim.items[davsim.CAL])))
@@ -188,7 +188,7 @@ def main(argv):
         key('ret')
         text = wait_log(r'^CALENDAR: saved \S+ "Dentist"', 30, n0)
         sv = re.search(r'^CALENDAR: saved (\S+) "Dentist" 2026-11-19 09:00$', text[n0:], re.M)
-        r, out = base0.ssh('cat %s/%s.ics' % (DIR, sv.group(1)) if sv else 'false', timeout=30)
+        r, out = base0.ssh(pim0.item(KIND, '%s.ics' % sv.group(1)) if sv else 'false', timeout=30)
         check("the 19th: Ctrl+N, 'Dentist' typed, Return: saved at 09:00 in the person's zone",
               sv and 'SUMMARY:Dentist' in out and 'DTSTART;TZID=Europe/Athens:20261119T090000' in out,
               text[-400:] + out[-400:])
@@ -209,7 +209,7 @@ def main(argv):
         typed('Budget call (moved)')
         key('ret')
         text = wait_log(r'^CALENDAR: saved ny-meeting@example.com', 30, n0)
-        r, out = base0.ssh('cat %s/ny-meeting@example.com.ics' % DIR, timeout=30)
+        r, out = base0.ssh(pim0.item(KIND, 'ny-meeting@example.com.ics'), timeout=30)
         check("the 17th: Return, a new title, Return: saved in its file's own zone (Outlook's VTIMEZONE kept)",
               'SUMMARY:Budget call (moved)' in out and 'DTSTART;TZID=Eastern Standard Time:20261117T090000' in out
               and 'BEGIN:VTIMEZONE' in out and 'SEQUENCE:1' in out, text[-300:] + out[-600:])
@@ -222,8 +222,9 @@ def main(argv):
         time.sleep(1.5)
         key('ret')
         text = wait_log(r'^CALENDAR: deleted', 20, n0)
-        r, out = base0.ssh('ls %s | wc -l; grep -l Dentist %s/*.ics | wc -l' % (DIR, DIR), timeout=30)
-        check('the 19th: Delete, Return: the event deleted (six files left: five imported, one synced)',
+        r, out = base0.ssh('%s; sqlite3 %s "SELECT count(*) FROM item WHERE kind = \'calendar\' AND text LIKE \'%%Dentist%%\'"'
+                           % (pim0.count(KIND), pim0.DB), timeout=30)
+        check('the 19th: Delete, Return: the event deleted (six left: five imported, one synced)',
               re.search(r'^CALENDAR: deleted ' + re.escape(sv.group(1) if sv else '-'), text, re.M) and
               re.findall(r'^\s*(\d+)\s*$', out, re.M) == ['6', '0'], text[-300:] + out)
         n0 = len(text)

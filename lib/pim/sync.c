@@ -6,12 +6,15 @@
  *   - the collection found once (RFC 6764 and RFC 4791/6352): the account's address, or its host's
  *     /.well-known/caldav (carddav) when it names no path; PROPFIND for its resourcetype, the principal
  *     (current-user-principal) and the home set (calendar-home-set, addressbook-home-set); the home's members,
- *     the first calendar that holds events (an address book); remembered in the folder's .sync;
- *   - each sync: PROPFIND Depth 1 for the members' ETags; the .sync's lines (href, ETag, file, the file's FNV-1a
- *     hash when last in step) compared with them and with the files: GET, PUT (If-Match the ETag known, or
- *     If-None-Match * for a new one), DELETE (If-Match); ETags a PUT did not return read again at the end;
+ *     the first calendar that holds events (an address book); remembered in pim.db's sync (X25a; before it,
+ *     the folder's .sync file);
+ *   - each sync: PROPFIND Depth 1 for the members' ETags; pim.db's sync_item rows (href, ETag, the item's name,
+ *     its text's FNV-1a hash when last in step) compared with them and with the items: GET, PUT (If-Match the
+ *     ETag known, or If-None-Match * for a new one), DELETE (If-Match); ETags a PUT did not return read again
+ *     at the end;
  *   - redirects followed here, the password sent on only to the same host or over https; no more than five;
- *   - one sync at a time a folder (flock on .sync.lock).
+ *   - one sync of a kind at a time (flock on .sync-KIND.lock beside pim.db); no transaction held over the
+ *     network: each item its own commit, the state one at the end.
  */
 #define _GNU_SOURCE
 #include "pim.h"
@@ -21,6 +24,7 @@
 #include <fcntl.h>
 #include <libxml/parser.h>
 #include <libxml/tree.h>
+#include <sqlite3.h>
 #include <limits.h>
 #include <stdarg.h>
 #include <stdint.h>
@@ -529,12 +533,12 @@ done:
     return 0;
 }
 
-/* ---- the folder's state ---- */
+/* ---- the sync's state (pim.db's sync and sync_item, X25a; before them the folder's .sync file) ---- */
 
 typedef struct {
     char href[URL_MAX];
     char etag[256];
-    char file[200];                 /* the file's name in the folder */
+    char file[220];                 /* the item's name ("-": the other kind's, remembered not fetched) */
     uint64_t hash;                  /* its contents' when last in step */
     int seen;
 } Entry;
@@ -569,51 +573,70 @@ static Entry *add_entry(State *s)
     return &s->v[s->n++];
 }
 
-static void state_load(const char *dir, State *s)
+static void state_load(const char *kind, State *s)
 {
-    char path[PATH_MAX], line[2048];
-    FILE *f;
-    snprintf(path, sizeof(path), "%s/.sync", dir);
-    f = fopen(path, "re");
-    if (!f)
+    sqlite3 *db = pim_db();
+    sqlite3_stmt *st;
+    if (!db)
         return;
-    while (fgets(line, sizeof(line), f)) {
-        line[strcspn(line, "\r\n")] = 0;
-        if (!strncmp(line, "collection\t", 11)) {
-            snprintf(s->collection, sizeof(s->collection), "%s", line + 11);
-            continue;
-        }
-        char *f1 = strchr(line, '\t'), *f2 = f1 ? strchr(f1 + 1, '\t') : NULL, *f3 = f2 ? strchr(f2 + 1, '\t') : NULL;
-        if (!f3)
-            continue;
-        *f1 = *f2 = *f3 = 0;
+    if (sqlite3_prepare_v2(db, "SELECT collection FROM sync WHERE kind = ?", -1, &st, NULL) == SQLITE_OK) {
+        sqlite3_bind_text(st, 1, kind, -1, SQLITE_STATIC);
+        if (sqlite3_step(st) == SQLITE_ROW)
+            snprintf(s->collection, sizeof(s->collection), "%s", (const char *)sqlite3_column_text(st, 0));
+        sqlite3_finalize(st);
+    }
+    if (sqlite3_prepare_v2(db, "SELECT href, etag, name, hash FROM sync_item WHERE kind = ? ORDER BY rowid", -1, &st,
+                           NULL) != SQLITE_OK)
+        return;
+    sqlite3_bind_text(st, 1, kind, -1, SQLITE_STATIC);
+    while (sqlite3_step(st) == SQLITE_ROW) {
         Entry *e = add_entry(s);
         if (!e)
             break;
-        snprintf(e->href, sizeof(e->href), "%s", line);
-        snprintf(e->etag, sizeof(e->etag), "%s", f1 + 1);
-        snprintf(e->file, sizeof(e->file), "%s", f2 + 1);
-        e->hash = strtoull(f3 + 1, NULL, 16);
+        snprintf(e->href, sizeof(e->href), "%s", (const char *)sqlite3_column_text(st, 0));
+        snprintf(e->etag, sizeof(e->etag), "%s", (const char *)sqlite3_column_text(st, 1));
+        snprintf(e->file, sizeof(e->file), "%s", (const char *)sqlite3_column_text(st, 2));
+        e->hash = strtoull((const char *)sqlite3_column_text(st, 3), NULL, 16);
     }
-    fclose(f);
+    sqlite3_finalize(st);
 }
 
-static int state_save(const char *dir, const State *s)
+/* the whole state written again, one commit */
+static int state_save(const char *kind, const State *s)
 {
-    char path[PATH_MAX];
-    size_t cap = 256 + s->n * (URL_MAX + 512), n = 0;
-    char *text = malloc(cap);
-    if (!text)
+    sqlite3 *db = pim_db();
+    sqlite3_stmt *del = NULL, *ins = NULL, *coll = NULL;
+    int ok = db && pim_tx(1) == 0;
+    if (!ok)
         return -1;
-    n += (size_t)snprintf(text + n, cap - n, "collection\t%s\n", s->collection);
-    for (size_t k = 0; k < s->n; k++)
-        if (s->v[k].href[0])
-            n += (size_t)snprintf(text + n, cap - n, "%s\t%s\t%s\t%016llx\n", s->v[k].href, s->v[k].etag, s->v[k].file,
-                                  (unsigned long long)s->v[k].hash);
-    snprintf(path, sizeof(path), "%s/.sync", dir);
-    int r = pim_write_file(path, text, n);
-    free(text);
-    return r;
+    ok = sqlite3_prepare_v2(db, "DELETE FROM sync_item WHERE kind = ?", -1, &del, NULL) == SQLITE_OK &&
+         sqlite3_prepare_v2(db, "INSERT OR REPLACE INTO sync_item(kind, href, etag, name, hash) VALUES(?, ?, ?, ?, ?)",
+                            -1, &ins, NULL) == SQLITE_OK &&
+         sqlite3_prepare_v2(db, "INSERT OR REPLACE INTO sync(kind, collection) VALUES(?, ?)", -1, &coll, NULL) == SQLITE_OK;
+    if (ok) {
+        sqlite3_bind_text(del, 1, kind, -1, SQLITE_STATIC);
+        ok = sqlite3_step(del) == SQLITE_DONE;
+        sqlite3_bind_text(coll, 1, kind, -1, SQLITE_STATIC);
+        sqlite3_bind_text(coll, 2, s->collection, -1, SQLITE_STATIC);
+        ok = ok && sqlite3_step(coll) == SQLITE_DONE;
+    }
+    for (size_t k = 0; ok && k < s->n; k++) {
+        char hash[24];
+        if (!s->v[k].href[0])
+            continue;
+        snprintf(hash, sizeof(hash), "%016llx", (unsigned long long)s->v[k].hash);
+        sqlite3_bind_text(ins, 1, kind, -1, SQLITE_STATIC);
+        sqlite3_bind_text(ins, 2, s->v[k].href, -1, SQLITE_STATIC);
+        sqlite3_bind_text(ins, 3, s->v[k].etag, -1, SQLITE_STATIC);
+        sqlite3_bind_text(ins, 4, s->v[k].file, -1, SQLITE_STATIC);
+        sqlite3_bind_text(ins, 5, hash, -1, SQLITE_TRANSIENT);
+        ok = sqlite3_step(ins) == SQLITE_DONE;
+        sqlite3_reset(ins);
+    }
+    sqlite3_finalize(del);
+    sqlite3_finalize(ins);
+    sqlite3_finalize(coll);
+    return pim_tx(ok ? 0 : -1) == 0 && ok ? 0 : -1;
 }
 
 /* ---- items ---- */
@@ -639,24 +662,20 @@ static void uid_in(const char *text, char *out, size_t n)
     }
 }
 
-static char *read_in(const char *dir, const char *file, size_t *len)
+static char *read_in(const char *kind, const char *file, size_t *len)
 {
-    char path[PATH_MAX];
-    snprintf(path, sizeof(path), "%s/%s", dir, file);
-    return pim_read_file(path, len);
+    return pim_item_get(kind, file, len);
 }
 
-static int write_in(const char *dir, const char *file, const char *data, size_t len)
+static int write_in(const char *kind, const char *file, const char *data, size_t len)
 {
-    char path[PATH_MAX];
-    snprintf(path, sizeof(path), "%s/%s", dir, file);
-    return pim_write_file(path, data, len);
+    return pim_item_put(kind, file, data, len);
 }
 
-/* the file an item fetched goes to: its UID's name (the href's when it has none) */
+/* the item an item fetched goes to: its UID's name (the href's when it has none) */
 static void file_for(const char *kind, const char *text, const char *href, const char *ext, char *out, size_t n)
 {
-    char uid[200], path[PATH_MAX];
+    char uid[200];
     uid_in(text, uid, sizeof(uid));
     if (!uid[0]) {
         const char *b = strrchr(href, '/');
@@ -665,9 +684,7 @@ static void file_for(const char *kind, const char *text, const char *href, const
         if (dot)
             *dot = 0;
     }
-    pim_file_of(kind, uid, ext, path, sizeof(path));
-    const char *b = strrchr(path, '/');
-    snprintf(out, n, "%s", b ? b + 1 : path);
+    pim_name_of(uid, ext, out, n);
 }
 
 static void set_err(PimSyncResult *r, const char *fmt, ...)
@@ -692,7 +709,6 @@ int pim_sync(const char *kind, PimSyncResult *res)
     /* an item of this kind's: a calendar's item holds its component (the other kind's are passed over: a
      * collection of events and to-dos both is Calendar's and Reminders') */
     const char *want = !cal ? "BEGIN:VCARD" : todos ? "BEGIN:VTODO" : "BEGIN:VEVENT";
-    const char *dir = pim_dir(kind);
     char err[256] = "", lock[PATH_MAX];
     Resp r = { 0 };
     int fd, rc = -1;
@@ -702,7 +718,11 @@ int pim_sync(const char *kind, PimSyncResult *res)
         set_err(res, "no %s account", kind);
         return -1;
     }
-    snprintf(lock, sizeof(lock), "%s/.sync.lock", dir);
+    if (!pim_db()) {
+        set_err(res, "%s/pim.db cannot be opened", pim_base());
+        return -1;
+    }
+    snprintf(lock, sizeof(lock), "%s/.sync-%s.lock", pim_base(), kind);
     fd = open(lock, O_RDWR | O_CREAT | O_CLOEXEC, 0600);
     if (fd < 0 || flock(fd, LOCK_EX | LOCK_NB) != 0) {
         set_err(res, "another sync of %s is running", kind);
@@ -711,7 +731,7 @@ int pim_sync(const char *kind, PimSyncResult *res)
         return -1;
     }
     curl_global_init(CURL_GLOBAL_DEFAULT);
-    state_load(dir, &st);
+    state_load(kind, &st);
 
     /* the collection: found again when the account's address is not where it was found */
     if (!st.collection[0] || strncasecmp(st.collection, a.url, strlen(a.url)) != 0) {
@@ -766,7 +786,7 @@ int pim_sync(const char *kind, PimSyncResult *res)
                 if (http(&a, "GET", e->href, -1, NULL, NULL, NULL, 0, &r, err, sizeof(err)) == 0 && r.status == 200 &&
                     r.body && strstr(r.body, want)) {
                     file_for(kind, r.body, e->href, ext, e->file, sizeof(e->file));
-                    write_in(dir, e->file, r.body, r.n);
+                    write_in(kind, e->file, r.body, r.n);
                     e->hash = fnv(r.body, r.n);
                     res->got++;
                 }
@@ -775,7 +795,7 @@ int pim_sync(const char *kind, PimSyncResult *res)
             continue;
         }
         size_t llen = 0;
-        char *local = read_in(dir, e->file, &llen);
+        char *local = read_in(kind, e->file, &llen);
         int lchanged = local && fnv(local, llen) != e->hash;
         if (!rem) {                                     /* gone from the server */
             if (!local) {
@@ -790,9 +810,7 @@ int pim_sync(const char *kind, PimSyncResult *res)
                     set_err(res, "PUT %s: %ld %s", e->href, r.status, err);
                 }
             } else {
-                char path[PATH_MAX];
-                snprintf(path, sizeof(path), "%s/%s", dir, e->file);
-                if (unlink(path) == 0)
+                if (pim_item_delete(kind, e->file) == 0)
                     res->deleted_here++;
                 e->href[0] = 0;
             }
@@ -804,7 +822,7 @@ int pim_sync(const char *kind, PimSyncResult *res)
             if (rchanged) {                             /* (changed there meanwhile: the server's kept) */
                 if (http(&a, "GET", e->href, -1, NULL, NULL, NULL, 0, &r, err, sizeof(err)) == 0 && r.status == 200 &&
                     r.body) {
-                    write_in(dir, e->file, r.body, r.n);
+                    write_in(kind, e->file, r.body, r.n);
                     snprintf(e->etag, sizeof(e->etag), "%s", rem->etag);
                     e->hash = fnv(r.body, r.n);
                     res->got++;
@@ -822,11 +840,11 @@ int pim_sync(const char *kind, PimSyncResult *res)
             if (lchanged) {                             /* both: the server's wins, the person's kept beside it */
                 char c[260];
                 snprintf(c, sizeof(c), "%s.conflict", e->file);
-                write_in(dir, c, local, llen);
+                write_in(kind, c, local, llen);
                 res->conflicts++;
             }
             if (http(&a, "GET", e->href, -1, NULL, NULL, NULL, 0, &r, err, sizeof(err)) == 0 && r.status == 200 && r.body) {
-                write_in(dir, e->file, r.body, r.n);
+                write_in(kind, e->file, r.body, r.n);
                 snprintf(e->etag, sizeof(e->etag), "%s", r.etag[0] ? r.etag : rem->etag);
                 e->hash = fnv(r.body, r.n);
                 res->got++;
@@ -870,7 +888,7 @@ int pim_sync(const char *kind, PimSyncResult *res)
         }
         file_for(kind, r.body, remote.v[j].href, ext, file, sizeof(file));
         size_t llen = 0;
-        char *local = read_in(dir, file, &llen);
+        char *local = read_in(kind, file, &llen);
         int known = 0;
         for (size_t k = 0; k < st.n; k++)
             if (st.v[k].href[0] && !strcmp(st.v[k].file, file))
@@ -878,11 +896,11 @@ int pim_sync(const char *kind, PimSyncResult *res)
         if (local && !known && (llen != r.n || memcmp(local, r.body, r.n))) {
             char c[260];                                /* (a file of that UID made here too: kept beside) */
             snprintf(c, sizeof(c), "%s.conflict", file);
-            write_in(dir, c, local, llen);
+            write_in(kind, c, local, llen);
             res->conflicts++;
         }
         free(local);
-        write_in(dir, file, r.body, r.n);
+        write_in(kind, file, r.body, r.n);
         Entry *e = add_entry(&st);
         if (!e)
             break;
@@ -896,10 +914,9 @@ int pim_sync(const char *kind, PimSyncResult *res)
     free(rseen);
 
     /* new here */
-    char **files = pim_files(kind, ext);
+    char **files = pim_items(kind, ext);
     for (char **f = files; *f; f++) {
-        const char *b = strrchr(*f, '/');
-        b = b ? b + 1 : *f;
+        const char *b = *f;
         int known = 0;
         for (size_t k = 0; k < st.n; k++)
             if (st.v[k].href[0] && !strcmp(st.v[k].file, b))
@@ -907,7 +924,7 @@ int pim_sync(const char *kind, PimSyncResult *res)
         if (known)
             continue;
         size_t llen = 0;
-        char *local = pim_read_file(*f, &llen), href[URL_MAX];
+        char *local = pim_item_get(kind, b, &llen), href[URL_MAX];
         if (!local)
             continue;
         snprintf(href, sizeof(href), "%s%s", st.collection, b);
@@ -945,7 +962,7 @@ int pim_sync(const char *kind, PimSyncResult *res)
     }
     rc = res->error[0] ? -1 : 0;
 out:
-    state_save(dir, &st);
+    state_save(kind, &st);
     free(st.v);
     free(remote.v);
     free(r.body);

@@ -10,10 +10,10 @@
  * searched for narrows the list); on the right the one selected, its fields to change and Save (Revert puts
  * them back): first and last name, company, job title, two email addresses and two telephone numbers (the
  * card's others kept as they are), an address (a line each: street, city, region, postal code, country), a
- * birthday, notes.  The cards are libpim's (lib/pim: a vCard 4.0 each under ~/.local/share/gemx/pim/contacts,
- * what the form does not show kept); .vcf files named on the command line (the Desktop's documents) and
- * File > Import are imported (vCard 2.1, 3.0 and 4.0), File > Export writes everyone as one .vcf.  The folder is
- * read again when it changes (a sync, another program).
+ * birthday, notes.  The cards are libpim's (lib/pim: a vCard 4.0 each in ~/.local/share/gemx/pim/pim.db, what
+ * the form does not show kept); .vcf files named on the command line (the Desktop's documents) and File > Import
+ * are imported (vCard 2.1, 3.0 and 4.0), File > Export writes everyone as one .vcf.  The cards are read again when
+ * pim.db changes (a sync, another program).
  *
  * The menus (GEM's bar, under the program's name):
  *   File: New contact ^N, Import..., Export..., Sync now ^R, Account..., Quit ^Q
@@ -53,7 +53,7 @@ static struct {
     int trace, args_due, list_due, fresh;   /* (fresh: a new card in the form, not saved: kept there) */
     int busy, in_tick, argc;
     char **argv;
-    time_t dir_mtime;
+    long long version;              /* pim.db's when last read (pim_version): another's change seen */
     double checked;
 } app;
 
@@ -114,12 +114,6 @@ static void message(const char *text)
 }
 
 /* ---- the people ---------------------------------------------------------------------------------------------- */
-
-static time_t dir_mtime(void)
-{
-    struct stat st;
-    return stat(pim_dir(PIM_CONTACTS), &st) == 0 ? st.st_mtime : 0;
-}
 
 static PimContact *find(const char *uid)
 {
@@ -218,7 +212,7 @@ static void reload(void)
     pim_contacts_free(&app.people);
     pim_contacts_load(&app.people);
     pim_contacts_sort(&app.people);
-    app.dir_mtime = dir_mtime();
+    app.version = pim_version();
     fill_list();
 }
 
@@ -445,12 +439,12 @@ static void on_tick(AxControl *s, void *d)
         trace("search \"%s\": %u shown", ax_text(app.search), (unsigned)app.nshown);
     }
     if (pimui_update(app.sync, now))
-        reload();                       /* (a sync ended: the folder read again) */
+        reload();                       /* (a sync ended: the items read again) */
     else if (strcmp(pimui_status(app.sync), app.sync_shown) != 0)
         fill_list();
-    if (now - app.checked > 2) {        /* the folder changed (a sync, another program): read again */
+    if (now - app.checked > 2) {        /* pim.db changed (a sync, another program): read again */
         app.checked = now;
-        if (dir_mtime() != app.dir_mtime) {
+        if (pim_version() != app.version) {
             trace("the contacts changed: read again");
             reload();
         }
