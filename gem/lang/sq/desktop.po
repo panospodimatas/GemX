@@ -453,6 +453,9 @@ msgstr ""
 msgid "Search…"
 msgstr "Kërko…"
 
+msgid "Find everywhere…"
+msgstr ""
+
 msgid "New folder…"
 msgstr ""
 

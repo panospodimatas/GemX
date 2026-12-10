@@ -4,18 +4,20 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- *     REMINDERS
+ *     REMINDERS [--show UID]
  *
  * One window: on the left the reminders, each with its box (ticked: done), the ones to do first by when they are
  * due (late ones red, the ones done grey and shown only when asked for); on the right the one selected, its
  * title, its day and time (or the whole day), its priority, its notes, and Save.  The reminders are libpim's
  * (lib/pim: a VTODO each in ~/.local/share/gemx/pim/pim.db, what the form does not show kept), synced with a
  * CalDAV server's calendar of to-dos (apps/pimui; the calendar's account when they have none of their own).  They
- * are read again when pim.db changes (a sync, Calendar's import of an .ics with to-dos).
+ * are read again when pim.db changes (a sync, Calendar's import of an .ics with to-dos).  Edit > Find everywhere
+ * (X25b) is libpim's one search, pimui's window: a reminder chosen there is shown here (a done one with the done
+ * ones), anything else opened in its own program; --show UID (the others' and the Desktop's Find's way) shows it.
  *
  * The menus (GEM's bar, under the program's name):
  *   File: New reminder ^N, Sync now ^R, Account..., Quit ^Q
- *   Edit: Save ^S, Done / not done ^K, Delete reminder ^D
+ *   Edit: Save ^S, Done / not done ^K, Delete reminder ^D, Find everywhere... Shift+^F
  *
  * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), its words its pack in the bundle (lang/
  * strings.msg, the English, and lang/po/LL.po), in the person's language and again when it changes.  With AXTRACE
@@ -41,6 +43,8 @@ static struct {
     AxControl *title, *due, *due_date, *due_time, *priority, *note;
     AxControl *l_title, *l_due, *l_priority, *l_notes, *b_new, *b_delete, *b_save;
     AxControl *m_file, *m_new, *m_sync, *m_account, *m_quit, *m_edit, *m_save, *m_toggle, *m_delete;
+    AxControl *m_everywhere;
+    const char *show_due;               /* --show's UID: shown at the first round */
     PimTodos todos;
     size_t shown[SHOWN_MAX];            /* the list's rows: their reminders */
     int nshown;
@@ -356,6 +360,35 @@ static void on_show_done(AxControl *s, void *d)
     app.list_due = 1;
 }
 
+/* the reminder UID shown (a done one: the done ones shown too) */
+static void show_uid(const char *uid)
+{
+    PimTodo *t = find(uid);
+    if (!t) {
+        trace("no reminder %s", uid);
+        return;
+    }
+    if (t->done && !ax_checked(app.show_done))
+        ax_set_checked(app.show_done, 1);
+    app.list_due = 0;
+    app.fresh = 0;
+    snprintf(app.current, sizeof(app.current), "%s", uid);
+    fill_list();
+}
+
+/* Find everywhere: libpim's one search (pimui's window); a reminder here, the rest in their programs */
+static void on_everywhere(AxControl *s, void *d)
+{
+    static char q[256];
+    PimHit h;
+    if (!pimui_find(app.trace ? "REMINDERS" : NULL, q, sizeof(q), &h))
+        return;
+    if (!strcmp(h.kind, PIM_REMINDERS))
+        show_uid(h.uid);
+    else
+        pimui_open_hit(&h);
+}
+
 /* ---- the round ---- */
 
 static void on_tick(AxControl *s, void *d)
@@ -364,6 +397,10 @@ static void on_tick(AxControl *s, void *d)
     if (app.in_tick || pimui_busy())
         return;                         /* (a dialog is up: its work waits for it) */
     app.in_tick = 1;
+    if (app.show_due) {                 /* (--show: once the window runs) */
+        show_uid(app.show_due);
+        app.show_due = NULL;
+    }
     if (app.list_due) {
         app.list_due = 0;
         fill_list();
@@ -415,6 +452,7 @@ static void relabel(AxControl *s, void *d)
     ax_set_caption(app.m_save, T("TXT_SAVE"));
     ax_set_caption(app.m_toggle, T("TXT_TOGGLE_DONE"));
     ax_set_caption(app.m_delete, T("TXT_DELETE_REMINDER"));
+    ax_set_caption(app.m_everywhere, T("TXT_PIM_FIND_DOTS"));
     if (s)                              /* (a language changed: the list's words too) */
         fill_list();
 }
@@ -516,6 +554,7 @@ static void make_form(void)
     app.m_save = item(app.m_edit, "SaveItem", "Ctrl+S", on_save);
     app.m_toggle = item(app.m_edit, "ToggleItem", "Ctrl+K", on_toggle);
     app.m_delete = item(app.m_edit, "DeleteItem", "Ctrl+D", on_delete);
+    app.m_everywhere = item(app.m_edit, "EverywhereItem", "Ctrl+Shift+F", on_everywhere);
     ax_set_menu(f, menu);
 
     app.timer = ax_create(AX_TIMER, f, "Tick");
@@ -540,6 +579,7 @@ int main(int argc, char **argv)
     make_form();
     reload();
     app.checked = pimui_now();
+    app.show_due = pimui_show_arg(argc, argv);
     trace("ready, %u reminders", (unsigned)app.todos.n);
     ax_run();
     trace("ended");

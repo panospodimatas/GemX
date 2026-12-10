@@ -49,6 +49,18 @@ static const char *const i_words[][2] = {
     { "TXT_PIM_SYNCED", "Synced %s: %d got, %d sent" },
     { "TXT_PIM_SYNCED_CONFLICT", "Synced %s: %d got, %d sent, %d changed on both sides (yours kept as .conflict)" },
     { "TXT_PIM_NOT_SYNCED", "Not synced: %s" },
+    { "TXT_PIM_FIND_DOTS", "Find everywhere..." },
+    { "TXT_PIM_FIND_TITLE", "Find everywhere" },
+    { "TXT_PIM_FIND_LABEL", "Find:" },
+    { "TXT_PIM_FIND_HINT", "Contacts, events, reminders and notes: the start of each word is enough" },
+    { "TXT_PIM_FOUND", "%d found" },
+    { "TXT_PIM_OPEN", "Open" },
+    { "TXT_PIM_CLOSE", "Close" },
+    { "TXT_PIM_EVENT", "Event" },
+    { "TXT_PIM_CONTACT", "Contact" },
+    { "TXT_PIM_REMINDER", "Reminder" },
+    { "TXT_PIM_NOTE", "Note" },
+    { "TXT_PIM_NOT_STARTED", "%s could not be started." },
 };
 
 static int i_words_in, i_modals;
@@ -91,6 +103,11 @@ static void i_load_words(void)
     snprintf(dir, sizeof(dir), "%s/lang/pimui", exe);
     if (access(dir, F_OK) == 0)
         ax_lang_load(dir);
+}
+
+void pimui_words(void)
+{
+    i_load_words();
 }
 
 double pimui_now(void)
@@ -350,4 +367,217 @@ int pimui_update(PimUI *ui, double ctime)
         memset(&a, 0, sizeof(a));
     }
     return 0;
+}
+
+/* ---- one search over everything: the Find window (X25b) ---- */
+
+#define FIND_MAX 200
+
+short shel_write(short doex, short isgr, short iscr, const void *cmd, const char *tail);   /* (libaes's: <aes.h> kept apart) */
+
+static struct {
+    AxControl *form, *text, *list, *count;
+    PimHit *hits;
+    int n, due;
+    const char *tag;
+} fnd;
+
+static void f_trace(const char *fmt, ...)
+{
+    va_list ap;
+    if (!fnd.tag)
+        return;
+    va_start(ap, fmt);
+    printf("%s: ", fnd.tag);
+    vprintf(fmt, ap);
+    printf("\n");
+    fflush(stdout);
+    va_end(ap);
+}
+
+const char *pimui_kind_word(const char *kind)
+{
+    return T(!strcmp(kind, PIM_CALENDAR) ? "TXT_PIM_EVENT" : !strcmp(kind, PIM_CONTACTS) ? "TXT_PIM_CONTACT" :
+             !strcmp(kind, PIM_REMINDERS) ? "TXT_PIM_REMINDER" : "TXT_PIM_NOTE");
+}
+
+/* a hit as its row: "Event: Dentist - Room 4, 2026-11-19 10:30" */
+static void f_row(const PimHit *h, char *out, size_t n)
+{
+    char when[40] = "";
+    if (h->at) {
+        struct tm tm;
+        localtime_r(&h->at, &tm);
+        strftime(when, sizeof(when), h->allday ? "%Y-%m-%d" : "%Y-%m-%d %H:%M", &tm);
+    }
+    snprintf(out, n, "%s: %s%s%s%s%s", pimui_kind_word(h->kind), h->title[0] ? h->title : "...",
+             h->detail[0] || when[0] ? " - " : "", h->detail, h->detail[0] && when[0] ? ", " : "", when);
+}
+
+static void f_fill(void)
+{
+    char row[700], text[120];
+    const char *q = ax_text(fnd.text);
+    free(fnd.hits);
+    fnd.hits = NULL;
+    fnd.n = pim_search(q, FIND_MAX, &fnd.hits);
+    if (fnd.n < 0)
+        fnd.n = 0;
+    ax_begin_update(fnd.form);
+    ax_items_clear(fnd.list);
+    for (int k = 0; k < fnd.n; k++) {
+        f_row(&fnd.hits[k], row, sizeof(row));
+        ax_items_add(fnd.list, row);
+    }
+    if (fnd.n)
+        ax_set_item_index(fnd.list, 0);
+    text[0] = 0;
+    if (q[0])
+        snprintf(text, sizeof(text), T("TXT_PIM_FOUND"), fnd.n);
+    pimui_label_text(fnd.count, text);
+    ax_end_update(fnd.form);
+    f_trace("find \"%s\": %d found", q, fnd.n);
+    for (int k = 0; k < fnd.n && k < 20; k++)
+        f_trace("hit %d %s %s|%s|%s", k + 1, fnd.hits[k].kind, fnd.hits[k].title, fnd.hits[k].detail, fnd.hits[k].uid);
+}
+
+static void f_change(AxControl *s, void *d)
+{
+    fnd.due = 1;                            /* (searched at the next round, not in the field's event) */
+}
+
+static void f_tick(AxControl *s, void *d)
+{
+    if (fnd.due) {
+        fnd.due = 0;
+        f_fill();
+    }
+}
+
+static void f_choose(AxControl *s, void *d)
+{
+    if (ax_item_index(fnd.list) >= 0)
+        ax_set_modal_result(fnd.form, MR0);
+}
+
+/* Down and Up in the field: the hit chosen moves (the field keeps the focus) */
+static void f_key(AxControl *s, uint16_t *key, unsigned shift, void *d)
+{
+    int k = ax_item_index(fnd.list), scan = *key >> 8;
+    if ((scan == 0x50 || scan == 0x48) && fnd.n) {
+        k = scan == 0x50 ? (k + 1 < fnd.n ? k + 1 : k) : (k > 0 ? k - 1 : 0);
+        ax_set_item_index(fnd.list, k);
+        *key = 0;
+    }
+}
+
+int pimui_find(const char *tag, char *text, size_t n, PimHit *out)
+{
+    const char *names[] = { T("TXT_PIM_OPEN"), T("TXT_PIM_CLOSE") };
+    AxControl *f, *l, *timer;
+    int r, k;
+
+    i_load_words();
+    memset(&fnd, 0, sizeof(fnd));
+    fnd.tag = tag;
+    f = fnd.form = ax_create(AX_FORM, NULL, "FindForm");
+    ax_set_border_style(f, AX_BSDIALOG);
+    ax_set_caption(f, T("TXT_PIM_FIND_TITLE"));
+    l = ax_create(AX_LABEL, f, "FindLabel");
+    ax_set_bounds(l, 14, 17, 60, 20);
+    ax_set_caption(l, T("TXT_PIM_FIND_LABEL"));
+    fnd.text = ax_create(AX_EDIT, f, "FindText");
+    ax_set_bounds(fnd.text, 80, 14, 426, 24);
+    ax_set_focus_control(l, fnd.text);
+    ax_set_hint(fnd.text, T("TXT_PIM_FIND_HINT"));
+    ax_set_text(fnd.text, text);
+    ax_on_change(fnd.text, f_change, NULL);
+    ax_on_key_down(fnd.text, f_key, NULL);
+    fnd.list = ax_create(AX_LISTBOX, f, "Hits");
+    ax_set_bounds(fnd.list, 14, 46, 492, 260);
+    ax_on_dbl_click(fnd.list, f_choose, NULL);
+    fnd.count = ax_create(AX_LABEL, f, "FindCount");
+    ax_set_bounds(fnd.count, 14, 312, 300, 18);
+    i_buttons(f, 2, names, 506, 338);
+    ax_set_client_size(f, 520, 338 + 28 + 14);
+    timer = ax_create(AX_TIMER, f, "FindTick");
+    ax_set_interval(timer, 50);
+    ax_on_timer(timer, f_tick, NULL);
+    ax_set_enabled(timer, 1);
+    f_fill();
+    ax_set_focus(fnd.text);
+    f_trace("find window");
+    r = pimui_modal(f);
+    k = ax_item_index(fnd.list);
+    snprintf(text, n, "%s", ax_text(fnd.text));
+    r = r == MR0 && k >= 0 && k < fnd.n;
+    if (r && out)
+        *out = fnd.hits[k];
+    ax_free(f);
+    free(fnd.hits);
+    fnd.hits = NULL;
+    if (r)
+        f_trace("chosen %s %s", out ? out->kind : "", out ? out->uid : "");
+    else
+        f_trace("find closed");
+    fnd.tag = NULL;
+    return r;
+}
+
+/* the bundle of KIND's program: beside this program's own (a gate's copies in /tmp/axapps), else /Applications */
+static void f_program(const char *kind, char *out, size_t n)
+{
+    const char *name = !strcmp(kind, PIM_CALENDAR) ? "Calendar" : !strcmp(kind, PIM_CONTACTS) ? "Contacts" :
+                       !strcmp(kind, PIM_REMINDERS) ? "Reminders" : "Notes";
+    char exe[PATH_MAX];
+    ssize_t k = readlink("/proc/self/exe", exe, sizeof(exe) - 1);
+    if (k > 0) {
+        exe[k] = 0;
+        char *sl = strrchr(exe, '/');
+        if (sl) {
+            *sl = 0;                        /* (the bundle) */
+            if ((sl = strrchr(exe, '/'))) {
+                *sl = 0;                    /* (the folder of bundles) */
+                snprintf(out, n, "%s/%s.gbx/%s.prg", exe, name, name);
+                if (access(out, X_OK) == 0)
+                    return;
+            }
+        }
+    }
+    snprintf(out, n, "/Applications/%s.gbx/%s.prg", name, name);
+}
+
+int pimui_open_hit(const PimHit *h)
+{
+    char prog[PATH_MAX], line[400], tail[420];
+    size_t l;
+    f_program(h->kind, prog, sizeof(prog));
+    snprintf(line, sizeof(line), strchr(h->uid, ' ') ? " --show \"%s\"" : " --show %s", h->uid);  /* (a blank first, as the Desktop's) */
+    l = strlen(line);                       /* (an MS-DOS tail: its length first, CR; else MagiC's long one) */
+    if (l <= 124) {
+        tail[0] = (char)l;
+        memcpy(tail + 1, line, l);
+        tail[1 + l] = '\r';
+        tail[2 + l] = 0;
+    } else {
+        tail[0] = (char)0xFF;
+        snprintf(tail + 1, sizeof(tail) - 1, "%s", line);
+    }
+    if (!shel_write(1, 1, 1, prog, tail)) {
+        char msg[PATH_MAX + 100];
+        const char *ok[] = { T("TXT_PIM_OK") };
+        snprintf(msg, sizeof(msg), T("TXT_PIM_NOT_STARTED"), prog);
+        pimui_ask(T("TXT_PIM_FIND_TITLE"), msg, 1, ok);
+        return -1;
+    }
+    return 0;
+}
+
+/* "--show UID" among a program's arguments: the UID (the arguments' own), NULL none */
+const char *pimui_show_arg(int argc, char **argv)
+{
+    for (int k = 1; k + 1 < argc; k++)
+        if (!strcmp(argv[k], "--show"))
+            return argv[k + 1];
+    return NULL;
 }

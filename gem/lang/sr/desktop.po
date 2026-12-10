@@ -464,6 +464,9 @@ msgstr ""
 msgid "Search…"
 msgstr "Потражи…"
 
+msgid "Find everywhere…"
+msgstr ""
+
 msgid "New folder…"
 msgstr ""
 

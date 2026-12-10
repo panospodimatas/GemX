@@ -18,6 +18,7 @@
  *   pimt done-todo UID | undo-todo UID
  *   pimt watch SECONDS                         X25a: pim.db's version kept, another program's change waited for:
  *                                              "changed: N contacts" (then the contacts read again), or "unchanged"
+ *   pimt search TEXT                           X25b: the hits, the best first: "KIND|TITLE|DETAIL|UID", one a line
  */
 #include "pim.h"
 #include <stdio.h>
@@ -213,9 +214,17 @@ int main(int argc, char **argv)
         }
         printf("unchanged\n");
         return 1;
+    } else if (!strcmp(cmd, "search") && argc == 3) {
+        PimHit *hits;
+        int n = pim_search(argv[2], 50, &hits);
+        if (n < 0)
+            return 1;
+        for (int k = 0; k < n; k++)
+            printf("%s|%s|%s|%s\n", hits[k].kind, hits[k].title, hits[k].detail, hits[k].uid);
+        free(hits);
     } else {
         fprintf(stderr, "usage: pimt zone|import-ics|export-ics|events|add-event|rename-event|delete-event|uid|"
-                        "import-vcf|export-vcf|contacts|add-contact|todos|add-todo|done-todo|undo-todo|watch ...\n");
+                        "import-vcf|export-vcf|contacts|add-contact|todos|add-todo|done-todo|undo-todo|watch|search ...\n");
         return 2;
     }
     return 0;

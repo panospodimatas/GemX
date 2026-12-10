@@ -459,6 +459,9 @@ msgstr ""
 msgid "Search…"
 msgstr "Chwilio…"
 
+msgid "Find everywhere…"
+msgstr ""
+
 msgid "New folder…"
 msgstr ""
 

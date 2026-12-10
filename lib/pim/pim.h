@@ -160,6 +160,30 @@ int pim_vcf_import(const char *path);
 /* every contact in one .vcf: their number, or -1 */
 int pim_vcf_export(const char *path);
 
+/* ---- one search over everything (X25b) ----
+ *
+ * Every event, reminder and card, and Notes' Markdown files (~/Documents/Notes, the person's: indexed, not
+ * kept), in one full-text index in pim.db (FTS5): a word of the title, the place, the notes, a name, an address
+ * or a number.  Every word of the search must be there, the start of a word enough ("pap" finds "Papadopoulos");
+ * case and accents do not matter, Greek's included ("παπαδοπουλος" finds "Παπαδόπουλος"; a final ς is σ). */
+
+#define PIM_NOTES "notes"
+
+typedef struct {
+    char kind[16];              /* PIM_CALENDAR, PIM_REMINDERS, PIM_CONTACTS or PIM_NOTES */
+    char uid[160];              /* the item's UID; a note's file's name ("Shopping.md") */
+    char title[256];            /* an event's or reminder's title, a card's name, a note's file's (no .md) */
+    char detail[256];           /* an event's place; a card's organisation, e-mail or number; a note's first line */
+    time_t at;                  /* an event's start, a reminder's due time; 0 none */
+    int allday;                 /* AT a day (local midnight), not a time */
+} PimHit;
+
+/* the folder Notes keeps its files in: ~/Documents/Notes; static storage */
+const char *pim_notes_dir(void);
+/* what matches TEXT, the best first (a title's match before the rest's), at most MAX: their number (*OUT
+ * malloc'd, NULL when none), or -1; Notes' folder looked at first (a note changed since indexed again) */
+int pim_search(const char *text, int max, PimHit **out);
+
 /* ---- sync: CalDAV (RFC 4791) and CardDAV (RFC 6352) over libcurl (X11d4) ----
  *
  * An account a kind, ~/.config/gemx/pim/KIND.inf (0600, $XDG_CONFIG_HOME's when set): url, user, password --

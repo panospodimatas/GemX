@@ -81,3 +81,51 @@ msgstr ""
 #. Not synced: %s
 msgid "TXT_PIM_NOT_SYNCED"
 msgstr ""
+
+#. Find everywhere...
+msgid "TXT_PIM_FIND_DOTS"
+msgstr ""
+
+#. Find everywhere
+msgid "TXT_PIM_FIND_TITLE"
+msgstr ""
+
+#. Find:
+msgid "TXT_PIM_FIND_LABEL"
+msgstr ""
+
+#. Contacts, events, reminders and notes: the start of each word is enough
+msgid "TXT_PIM_FIND_HINT"
+msgstr ""
+
+#. %d found
+msgid "TXT_PIM_FOUND"
+msgstr ""
+
+#. Open
+msgid "TXT_PIM_OPEN"
+msgstr ""
+
+#. Close
+msgid "TXT_PIM_CLOSE"
+msgstr ""
+
+#. Event
+msgid "TXT_PIM_EVENT"
+msgstr ""
+
+#. Contact
+msgid "TXT_PIM_CONTACT"
+msgstr ""
+
+#. Reminder
+msgid "TXT_PIM_REMINDER"
+msgstr ""
+
+#. Note
+msgid "TXT_PIM_NOTE"
+msgstr ""
+
+#. %s could not be started.
+msgid "TXT_PIM_NOT_STARTED"
+msgstr ""

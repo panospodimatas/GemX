@@ -27,7 +27,7 @@ def build():
     d = os.path.join(REPO, 'lib', 'pim')
     fl = ['-I' + d, '-fvisibility=hidden', '-O2', '-Wall', '-Wextra', '-Wno-unused-parameter', '-Wno-format-truncation']
     fl += ['-I' + os.path.join(pkg.sysroot.SYSROOT, 'usr', 'include', 'libxml2')]
-    objs = cc.compile_all([(os.path.join(d, f), fl) for f in ('pim.c', 'store.c', 'vcard.c', 'todo.c', 'sync.c')],
+    objs = cc.compile_all([(os.path.join(d, f), fl) for f in ('pim.c', 'store.c', 'search.c', 'vcard.c', 'todo.c', 'sync.c')],
                           os.path.join(OBJ, 'lib'))
     os.makedirs(LIB, exist_ok=True)
     so = os.path.join(LIB, 'libpim.so.0')

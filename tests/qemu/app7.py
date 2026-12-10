@@ -13,7 +13,11 @@
 #   - Notes under GEM.PRG /X with a note in ~/Documents/Notes and a .txt named: the .txt copied in under its
 #     first line's name; Ctrl+N, two lines typed: saved by itself once the typing rests, named after its first
 #     line (screenshot); Ctrl+F, a word in the other note searched: it alone shown; Ctrl+D, Return: deleted;
-#     Ctrl+Q.
+#     Ctrl+Q;
+#   - Find everywhere (X25b): in Notes the search field's words and Return open pimui's Find window (a reminder
+#     done found, screenshot), Open starts Reminders with it shown (--show, the done ones shown with it); Find.gbx
+#     (the Desktop's File > Find everywhere) started with a word of a note: Open starts Notes with that note
+#     shown, Escape ends Find.
 # Screenshots in out\app7.
 import os, re, shutil, sys, time
 
@@ -110,6 +114,10 @@ def main(argv):
               r == 0 and all(w in out for w in ('Reminders.prg', 'name = Reminders', 'Reminders.ico', 'Notes.prg',
                                                  'name = Notes', 'Notes.ico')), out[-400:])
         rem, notes = base0.app_prg('Reminders'), base0.app_prg('Notes')     # (AXAPPS: builds since the disk)
+        find = base0.app_prg('Find')
+        r, out = base0.ssh('B=/Applications/Find.gbx; ls $B; cat $B/Find.inf; ls $B/RESOURCE $B/lang/pimui', timeout=30)
+        check('/Applications/Find.gbx (X25b): its program, .inf, icon and pimui\'s words',
+              r == 0 and all(w in out for w in ('Find.prg', 'name = Find', 'Find.ico', 'strings.msg')), out[-400:])
 
         # ---- Reminders ----
         base0.ssh('mkdir -p %s' % TODO_DIR, timeout=30)
@@ -209,11 +217,62 @@ def main(argv):
         r, out = base0.ssh('ls %s' % NOTE_DIR, timeout=30)
         check('Ctrl+D, Return: the note shown deleted',
               re.search(r'^NOTES: deleted ', text[n0:], re.M) and len(out.split(LF)) == 2, text[-300:] + out)
+        # ---- Find everywhere (X25b) ----
+        n0 = len(text)
+        key(('ctrl', 'f'))
+        key('end')
+        key('backspace', 6)
+        typed('taxes')
+        key('ret')
+        text = wait_log(log, r'^NOTES: hit 1 ', 20, n0)
+        time.sleep(1.5)
+        shot('find')
+        check("Notes: the search field's words, Return: Find everywhere (pimui's window), the reminder done found",
+              re.search(r'^NOTES: find window$', text[n0:], re.M) and
+              re.search(r'^NOTES: find "taxes": 1 found$', text[n0:], re.M) and
+              re.search(r'^NOTES: hit 1 reminders File taxes\|\|taxes@app7$', text[n0:], re.M), text[-500:])
+        n0 = len(text)
+        key('ret')
+        text = wait_log(log, r'^REMINDERS: showing "File taxes"$', 60, n0)
+        check('Open: Reminders started with it shown (--show; the done ones shown with it)',
+              re.search(r'^NOTES: chosen reminders taxes@app7$', text[n0:], re.M) and
+              re.search(r'^REMINDERS: ready, ', text[n0:], re.M) and
+              re.search(r'^REMINDERS: showing "File taxes"$', text[n0:], re.M), text[-500:])
+        n0 = len(text)
+        time.sleep(1)
+        key(('ctrl', 'q'))
+        text = wait_log(log, r'^REMINDERS: ended$', 30, n0)
+        time.sleep(1)
         n0 = len(text)
         key(('ctrl', 'q'))
         text = wait_log(log, r'^GEM: ended', 30, n0)
         check('Ctrl+Q: Notes ended', re.search(r'^NOTES: ended$', text, re.M) and re.search(r'^GEM: ended$', text, re.M),
               text[-300:])
+        # ---- the Desktop's Find (Find.gbx, X25b) ----
+        log = 'find.out'
+        start(find, log, ' +kifisia')
+        text = wait_log(log, r'^FIND: hit 1 ', 60)
+        check('Find.gbx with a word of a note: that note found',
+              re.search(r'^FIND: find "kifisia": 1 found$', text, re.M) and
+              re.search(r'^FIND: hit 1 notes Ideas for 2027\|A garden in Kifisia\.\|Ideas for 2027\.md$', text, re.M),
+              text[-500:])
+        n0 = len(text)
+        time.sleep(1)
+        key('ret')
+        text = wait_log(log, r'^NOTES: showing "Ideas for 2027"$', 60, n0)
+        after = text[n0:].split('NOTES: ready', 1)
+        check('Open: Notes started with that note shown (--show "Ideas for 2027.md", a name with blanks)',
+              re.search(r'^FIND: chosen notes Ideas for 2027\.md$', text[n0:], re.M) and len(after) == 2 and
+              re.search(r'^NOTES: showing "Ideas for 2027"$', after[1], re.M), text[-500:])
+        n0 = len(text)
+        time.sleep(1)
+        key(('ctrl', 'q'))
+        wait_log(log, r'^NOTES: ended$', 30, n0)
+        time.sleep(1)
+        key('esc')
+        text = wait_log(log, r'^GEM: ended', 30, n0)
+        check('Notes ended; Escape: Find ended', re.search(r'^FIND: find closed$', text[n0:], re.M) and
+              re.search(r'^FIND: ended$', text[n0:], re.M), text[-400:])
         base0.ssh('poweroff')
         m.ended(60)
     finally:

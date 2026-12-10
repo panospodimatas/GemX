@@ -18,7 +18,10 @@
 #     as 4.0 and read back alike, the PHOTO line with them;
 #   - pim.db (X25a): WAL, a row an item, no folders made; a home with the folders of before (a file an item, a
 #     sync's .sync and .conflict) read in at the first start, the folders kept; another program's change seen
-#     (PRAGMA data_version); two imports at once into a new pim.db, every card in it.
+#     (PRAGMA data_version); two imports at once into a new pim.db, every card in it;
+#   - the search (X25b): a word's start, any case, accents or none (Greek's too, a final s), every word wanted;
+#     a contact, a reminder and a note found together, a title's match first; a note changed or removed, an
+#     event deleted: out of it; a sync's conflict not in it; a version 1 pim.db indexed when opened.
 import os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -333,6 +336,60 @@ def main(argv):
                            'echo "cards $(~/pimt contacts | grep -c Writer)"', timeout=90)
         check('two imports at once into a new pim.db (one waits for the other): every card in it',
               ok and out.count('imported 40') == 2 and re.search(r'^cards 80$', out, re.M), out)
+
+        # ---- the search (X25b) ----
+        note = '# Engines\n\nAda Lovelace on the Analytical Engine: the first program.\n'
+        ok = base0.ssh('mkdir -p ~/Documents/Notes')[0] == 0 and \
+            put(note.encode(), 'Documents/Notes/Engines.md') and \
+            put(('#!/bin/sh\n'
+                 'echo "== a"; ~/pimt search "παπαδοπ"\n'
+                 'echo "== b"; ~/pimt search "ΠΑΠΑΔΌΠΟΥΛΟΣ γιωργος"\n'
+                 'echo "== c"; ~/pimt search "Γιώργος Παπαδόπουλος"\n').encode('utf-8'), '/tmp/greek.sh', '755')
+        r, out = base0.ssh('/tmp/greek.sh', timeout=60)
+        part = lambda s, k: s.split('== %s\n' % k)[1].split('\n==')[0] if '== %s\n' % k in s else ''
+        greek = 'contacts|Γιώργος Παπαδόπουλος|giorgos@example.gr|'
+        check('a Greek name found by its start, in capitals, with or without its accents (a final s a sigma)',
+              ok and all(part(out, k).startswith(greek) and len(lines(part(out, k))) == 1 for k in 'abc'), out)
+        r, out = base0.ssh('~/pimt add-todo "Call Ada Lovelace" > /dev/null && echo "== a" && ~/pimt search lovelace && '
+                           'echo "== b" && ~/pimt search "lond" && echo "== c" && ~/pimt search "ADA program" && '
+                           'echo "== d" && ~/pimt search "ada choir"; echo "== e"', timeout=60)
+        a = lines(part(out, 'a'))
+        ada = [l for l in a if l.startswith('contacts|')][:1]
+        check('a contact, a reminder and a note found together, the titles first; a word of an address; every word '
+              'wanted', sorted(l.split('|')[0] for l in a[:2]) == ['contacts', 'reminders'] and len(a) == 3 and
+              ada and ada[0].startswith('contacts|Ada Lovelace|Analytical Engines, Ltd.|') and
+              a[2] == 'notes|Engines|Ada Lovelace on the Analytical Engine: the first program.|Engines.md' and
+              lines(part(out, 'b')) == ada and
+              sorted(l.split('|')[0] for l in lines(part(out, 'c'))) == ['contacts', 'notes'] and
+              '== d\n== e' in out, out)
+        r, out = base0.ssh('U=$(~/pimt add-event "Zebra crossing" "2026-12-01 09:00" "2026-12-01 09:30") && '
+                           'echo "found $(~/pimt search zebra | grep -c "^calendar|Zebra crossing||$U$")" && '
+                           '~/pimt delete-event $U && echo "after $(~/pimt search zebra | wc -l)" && '
+                           'printf "# Engines\\n\\nNothing of hers.\\n" > ~/Documents/Notes/Engines.md && '
+                           'echo "changed $(~/pimt search lovelace | grep -c ^notes)" && '
+                           'echo "hers $(~/pimt search hers | grep -c "^notes|Engines|")" && '
+                           'rm ~/Documents/Notes/Engines.md && echo "gone $(~/pimt search hers | wc -l)"', timeout=60)
+        check('an event found, deleted: out of the search; a note changed, removed: the search in step',
+              all(re.search(p, out, re.M) for p in (r'^found 1$', r'^after\s+0$', r'^changed 0$', r'^hers 1$',
+                                                   r'^gone\s+0$')), out)
+        r, out = base0.ssh('export XDG_DATA_HOME=/tmp/old; echo "friend $(~/pimt search friend | wc -l)"; '
+                           'echo "mine $(~/pimt search mine | wc -l)"', timeout=30)
+        check("a sync's conflict (an item beside its own) not in the search",
+              re.search(r'^friend\s+1$', out, re.M) and re.search(r'^mine\s+0$', out, re.M), out)
+        v1 = '/tmp/v1/gemx/pim'
+        ok = put(card('v1-card@gemx', 'Vera', 'Oldversion').encode(), '/tmp/v1.vcf')
+        r, out = base0.ssh('mkdir -p %s && sqlite3 %s/pim.db "CREATE TABLE item(id INTEGER PRIMARY KEY, kind TEXT NOT NULL, '
+                           'name TEXT NOT NULL, text TEXT NOT NULL, changed INTEGER NOT NULL, UNIQUE(kind, name)); '
+                           'CREATE TABLE sync(kind TEXT PRIMARY KEY, collection TEXT NOT NULL); '
+                           'CREATE TABLE sync_item(kind TEXT NOT NULL, href TEXT NOT NULL, etag TEXT NOT NULL, '
+                           'name TEXT NOT NULL, hash TEXT NOT NULL, PRIMARY KEY(kind, href)); '
+                           'INSERT INTO item(kind, name, text, changed) VALUES(\'contacts\', \'v1-card@gemx.vcf\', '
+                           'CAST(readfile(\'/tmp/v1.vcf\') AS TEXT), 0); PRAGMA user_version = 1" && '
+                           'XDG_DATA_HOME=/tmp/v1 ~/pimt search oldvers; '
+                           'echo "version $(sqlite3 %s/pim.db "PRAGMA user_version")"' % (v1, v1, v1), timeout=60)
+        check('a version 1 pim.db (X25a) indexed when opened, version 2 after',
+              ok and re.search(r'^contacts\|Vera Oldversion\|\|v1-card@gemx$', out, re.M) and
+              re.search(r'^version 2$', out, re.M), out)
 
         # ---- back to UTC ----
         c4, o4 = admin('DELETE TIMEZONE')

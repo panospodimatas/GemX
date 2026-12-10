@@ -374,6 +374,8 @@ static const struct mitem_def m_file[] = {
     { I_HATARI, N_("Run in Hatari"), NULL, "hatari", 0 },         /* an Atari game's disk or program (X15c) */
     { I_INFO, N_("Info/Rename\xE2\x80\xA6"), "Alt+I", "info", 0 },
     { I_SEARCH, N_("Search\xE2\x80\xA6"), NULL, "search", 0 },
+    /* X25b: the contacts, events, reminders and notes (libpim's one search): Find.gbx, pimui's window */
+    { I_FINDALL, N_("Find everywhere\xE2\x80\xA6"), NULL, "findall", 0 },
     { I_COMPRESS, N_("Compress"), NULL, "compress", 0 },          /* the selected into a .zip beside them */
     { I_LINE1, NULL, NULL, NULL, 0 },
     { I_NEWF, N_("New folder\xE2\x80\xA6"), NULL, "newfolder", 0 },

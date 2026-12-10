@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- *     CALENDAR [file.ics ...]
+ *     CALENDAR [file.ics ...] [--show UID]
  *
  * One window: the month as a grid of six weeks, Monday first (a click selects a day, a double click makes an
  * event on it; the arrows move the selected day, Page Up and Page Down the month), and beside it the selected
@@ -12,11 +12,13 @@
  * libpim's (lib/pim: a row each in ~/.local/share/gemx/pim/pim.db, the times in their zones, shown in the
  * machine's); .ics files named on the command line (the Desktop's documents) and File > Import are imported,
  * File > Export writes the whole calendar as one .ics.  The events are read again when pim.db changes (a sync,
- * another program).
+ * another program).  Edit > Find everywhere (X25b) is libpim's one search, pimui's window: an event chosen there
+ * is shown here (its first day selected, it in the day's list), anything else opened in its own program;
+ * --show UID (the others' and the Desktop's Find's way) shows that event.
  *
  * The menus (GEM's bar, under the program's name):
  *   File: New event... ^N, Import..., Export..., Sync now ^R, Account..., Quit ^Q
- *   Edit: Edit event... ^E, Delete event
+ *   Edit: Edit event... ^E, Delete event, Find everywhere... Shift+^F
  *   View: Today ^T, Previous month, Next month
  *
  * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), the month drawn in a paint box; its words its
@@ -55,6 +57,8 @@ static struct {
     AxControl *b_prev, *b_next, *b_today, *b_new, *b_edit, *b_delete;
     AxControl *m_file, *m_new, *m_import, *m_export, *m_sync, *m_account, *m_quit;
     AxControl *m_edit, *m_edit_event, *m_delete_event, *m_view, *m_today, *m_prev, *m_next;
+    AxControl *m_everywhere;
+    const char *show_due;               /* --show's UID: shown at the first round */
     PimEvents events;
     PimOccurrence *occ;
     size_t nocc;
@@ -606,6 +610,41 @@ static void on_new(AxControl *s, void *d) { new_event(); }
 static void on_edit(AxControl *s, void *d) { edit_event(); }
 static void on_delete(AxControl *s, void *d) { delete_event(); }
 static void on_quit(AxControl *s, void *d) { ax_close(app.form); }
+
+/* the event UID shown: its (first) day selected, it chosen in the day's list */
+static void show_uid(const char *uid)
+{
+    const PimEvent *e = NULL;
+    int y, m, d;
+    for (size_t k = 0; k < app.events.n && !e; k++)
+        if (!strcmp(app.events.v[k].uid, uid))
+            e = &app.events.v[k];
+    if (!e) {
+        trace("no event %s", uid);
+        return;
+    }
+    date_of(e->start, &y, &m, &d);
+    select_day(y, m, d);
+    for (int k = 0; k < app.nday; k++)
+        if (!strcmp(app.occ[app.day_occ[k]].ev->uid, uid)) {
+            ax_set_item_index(app.list, k);
+            trace("showing \"%s\"", app.occ[app.day_occ[k]].ev->summary);
+            break;
+        }
+}
+
+/* Find everywhere: libpim's one search (pimui's window); an event here, the rest in their programs */
+static void on_everywhere(AxControl *s, void *d)
+{
+    static char q[256];
+    PimHit h;
+    if (!pimui_find(app.trace ? "CALENDAR" : NULL, q, sizeof(q), &h))
+        return;
+    if (!strcmp(h.kind, PIM_CALENDAR))
+        show_uid(h.uid);
+    else
+        pimui_open_hit(&h);
+}
 static void on_sync(AxControl *s, void *d) { pimui_sync(app.sync); }
 static void on_account(AxControl *s, void *d) { pimui_account(app.sync); }
 static void on_prev(AxControl *s, void *d) { show_month(app.year, app.month - 1); }
@@ -828,8 +867,13 @@ static void on_tick(AxControl *s, void *d)
         /* the .ics files named on the command line, imported once the window runs (their message a modal form) */
         app.args_due = 0;
         for (int k = 1; k < app.argc; k++)
-            if (app.argv[k][0])
+            if (!strcmp(app.argv[k], "--show"))
+                k++;                    /* (its UID: shown below) */
+            else if (app.argv[k][0])
                 import(app.argv[k]);
+        if (app.show_due)
+            show_uid(app.show_due);
+        app.show_due = NULL;
     }
     if (pimui_update(app.sync, now))
         reload();                       /* (a sync ended: the items read again) */
@@ -865,6 +909,7 @@ static void relabel(AxControl *s, void *d)
     ax_set_caption(app.m_edit, T("TXT_EDIT"));
     ax_set_caption(app.m_edit_event, T("TXT_EDIT_EVENT_DOTS"));
     ax_set_caption(app.m_delete_event, T("TXT_DELETE_EVENT"));
+    ax_set_caption(app.m_everywhere, T("TXT_PIM_FIND_DOTS"));
     ax_set_caption(app.m_view, T("TXT_VIEW"));
     ax_set_caption(app.m_today, T("TXT_TODAY"));
     ax_set_caption(app.m_prev, T("TXT_PREV_MONTH"));
@@ -960,6 +1005,7 @@ static void make_form(void)
     app.m_edit = item(menu, "EditMenu", NULL, NULL);
     app.m_edit_event = item(app.m_edit, "EditItem", "Ctrl+E", on_edit);
     app.m_delete_event = item(app.m_edit, "DeleteItem", NULL, on_delete);
+    app.m_everywhere = item(app.m_edit, "EverywhereItem", "Ctrl+Shift+F", on_everywhere);
     app.m_view = item(menu, "ViewMenu", NULL, NULL);
     app.m_today = item(app.m_view, "TodayItem", "Ctrl+T", on_today);
     app.m_prev = item(app.m_view, "PrevItem", NULL, on_prev);
@@ -1004,6 +1050,7 @@ int main(int argc, char **argv)
     app.checked = pimui_now();
     trace("ready, zone %s, month %04d-%02d, %u events", pim_zone(), app.year, app.month, (unsigned)app.events.n);
     app.args_due = 1;                   /* (the documents named: imported at the first round) */
+    app.show_due = pimui_show_arg(argc, argv);
     ax_run();
     trace("ended");
     pimui_destroy(&app.sync);

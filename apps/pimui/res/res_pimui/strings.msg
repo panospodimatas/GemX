@@ -19,3 +19,15 @@ TXT_PIM_SYNCING         Syncing...
 TXT_PIM_SYNCED          Synced %s: %d got, %d sent
 TXT_PIM_SYNCED_CONFLICT Synced %s: %d got, %d sent, %d changed on both sides (yours kept as .conflict)
 TXT_PIM_NOT_SYNCED      Not synced: %s
+TXT_PIM_FIND_DOTS       Find everywhere...
+TXT_PIM_FIND_TITLE      Find everywhere
+TXT_PIM_FIND_LABEL      Find:
+TXT_PIM_FIND_HINT       Contacts, events, reminders and notes: the start of each word is enough
+TXT_PIM_FOUND           %d found
+TXT_PIM_OPEN            Open
+TXT_PIM_CLOSE           Close
+TXT_PIM_EVENT           Event
+TXT_PIM_CONTACT         Contact
+TXT_PIM_REMINDER        Reminder
+TXT_PIM_NOTE            Note
+TXT_PIM_NOT_STARTED     %s could not be started.

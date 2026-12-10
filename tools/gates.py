@@ -95,7 +95,7 @@ AREAS = [
     # GemX's own applications, on AESXCL
     ('apps/screenshot/', 'app9'), ('apps/activity/', 'app9'), ('apps/archives/', 'app10'), ('apps/preview/', 'app8'),
     ('apps/movies/', 'app11'), ('apps/music/', 'app12'), ('apps/calendar/', 'app5'), ('apps/contacts/', 'app6'),
-    ('apps/reminders/', 'app7'), ('apps/notes/', 'app7'), ('apps/pimui/', 'app5 app6 app7 pim1'),
+    ('apps/reminders/', 'app7'), ('apps/notes/', 'app7'), ('apps/find/', 'app7'), ('apps/pimui/', 'app5 app6 app7 pim1'),
     ('apps/netsurf/', 'app13 web1'), ('apps/notepad/', 'app14'), ('apps/install/', 'inst0 iso0 bios1'), ('tools/axnotepad.py', 'app14'),
     ('tools/aesxcl.py', 'ax0 gem0m ' + APPS), ('tools/axapps.py', APPS + ' inst0'), ('tools/pim.py', 'pim0 pim1 app5 app6 app7'),
     ('tools/cc.py', 'app3 app4 app13 tvision0 web0 pim0'),

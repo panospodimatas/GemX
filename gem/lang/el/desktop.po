@@ -29,6 +29,10 @@ msgstr "Υπενθυμίσεις"
 msgid "Notes"
 msgstr "Σημειώσεις"
 
+# from: GemX
+msgid "Find"
+msgstr "Εύρεση"
+
 # from: GTK 3
 msgid "Preview"
 msgstr "Προεπισκόπηση"
@@ -495,6 +499,10 @@ msgstr ""
 # from: Gnumeric
 msgid "Search…"
 msgstr "­Αναζήτηση…"
+
+# from: GemX
+msgid "Find everywhere…"
+msgstr "Εύρεση παντού…"
 
 msgid "New folder…"
 msgstr ""

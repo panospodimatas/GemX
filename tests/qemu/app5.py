@@ -15,7 +15,8 @@
 #   - the 19th: Delete, Return: the event gone; Ctrl+Q ends it and GEM.PRG /X with it;
 #   - its sync (X11d4) with a CalDAV server on the host (tests/qemu/davsim.py, the account set by
 #     /System/bin/pimsync): at its start the server's event got and the five imported sent; Ctrl+R after
-#     the 19th's event was made sends it, after it was deleted deletes it there.
+#     the 19th's event was made sends it, after it was deleted deletes it there;
+#   - X25b: started again with --show and an event's UID (Find everywhere's way): its day selected, it shown.
 # Screenshots in out\app5.
 import os, re, shutil, sys, time
 
@@ -238,6 +239,18 @@ def main(argv):
         text = wait_log(r'^GEM: ended', 30, n0)
         check('Ctrl+Q: Calendar ended, GEM.PRG /X with it',
               re.search(r'^CALENDAR: ended$', text, re.M) and re.search(r'^GEM: ended$', text, re.M), text[-400:])
+
+        # ---- X25b: --show UID ----
+        base0.ssh('rm -f /tmp/%s; cd /tmp; (%sAXTRACE=1 %s /X %s +--show +conference@example.com > /tmp/%s 2>&1) '
+                  '</dev/null >/dev/null 2>&1 &' % (LOG, env, GEM, cal, LOG), timeout=30)
+        text = wait_log(r'^CALENDAR: showing "Conference"$', 60)
+        after = text.split('CALENDAR: ready', 1)
+        check('started with --show and an event\'s UID: its day (2026-11-20) selected, it shown',
+              len(after) == 2 and re.search(r'^CALENDAR: day 2026-11-20, ', after[1], re.M) and
+              re.search(r'^CALENDAR: showing "Conference"$', after[1], re.M), text[-400:])
+        n0 = len(text)
+        key(('ctrl', 'q'))
+        text = wait_log(r'^GEM: ended', 30, n0)
         base0.ssh('poweroff')
         m.ended(60)
     finally:

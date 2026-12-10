@@ -4,6 +4,7 @@
  */
 #ifndef GEMX_PIMINT_H
 #define GEMX_PIMINT_H
+#include "pim.h"
 #include <stddef.h>
 
 typedef struct sqlite3 sqlite3;
@@ -12,6 +13,11 @@ typedef struct sqlite3 sqlite3;
 char *pim_read_file(const char *path, size_t *len);
 int pim_write_file(const char *path, const char *data, size_t len);
 int strcmp_ptr(const char **a, const char **b);
+
+/* an item's text read as an event (its first VEVENT that overrides none) or a to-do: 0 (pim_event_clear,
+ * pim_todo_clear after), or -1 (E, T not set) */
+int pim_event_parse(const char *text, PimEvent *e);
+int pim_todo_parse(const char *text, PimTodo *t);
 
 /* ---- pim.db (store.c) ---- */
 
@@ -35,5 +41,14 @@ int pim_items_each(const char *kind, const char *ext,
 /* their names (malloc'd, NULL-ended; pim_files_free) */
 char **pim_items(const char *kind, const char *ext);
 void pim_files_free(char **v);
+
+/* ---- the search's index (search.c, X25b) ---- */
+
+/* KIND's item NAME (its TEXT) indexed again: 0, or -1; a sync's NAME.conflict not */
+int pim_index_item(const char *kind, const char *name, const char *text);
+/* its doc and index rows gone */
+void pim_unindex(const char *kind, const char *name);
+/* every item indexed (pim.db made version 2) */
+void pim_index_all(void);
 
 #endif

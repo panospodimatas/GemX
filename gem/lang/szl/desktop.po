@@ -441,6 +441,9 @@ msgstr ""
 msgid "Search…"
 msgstr "Szukej…"
 
+msgid "Find everywhere…"
+msgstr ""
+
 msgid "New folder…"
 msgstr ""
 

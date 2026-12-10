@@ -15,6 +15,9 @@
  * The first start of a person who had the folders (X11d to X24: calendar/, contacts/, reminders/, a file an
  * item, .sync each) reads them in, their sync state too; the folders stay as they were, a backup, until the
  * person removes them.  user_version 1.
+ *
+ * user_version 2 (X25b): doc and search, the search's (search.c); an item indexed as it is written, a version 1
+ * pim.db's every item indexed when this libpim first opens it.
  */
 #define _GNU_SOURCE
 #include "pim.h"
@@ -30,7 +33,7 @@
 #include <sys/stat.h>
 #include <time.h>
 
-#define SCHEMA_VERSION 1
+#define SCHEMA_VERSION 2
 
 /* each thread its own connection, closed when the thread ends: one connection's transactions are not a
  * thread's own (pimui syncs on a thread while the app saves on its main one); WAL keeps them apart */
@@ -218,7 +221,8 @@ sqlite3 *pim_db(void)
     /* made once, by the first program to get here (another waits on the lock, then finds it made) */
     if (exec("BEGIN IMMEDIATE") != 0)
         goto fail;
-    if (user_version() == 0) {
+    int was = user_version();
+    if (was == 0) {
         if (exec("CREATE TABLE IF NOT EXISTS item(id INTEGER PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL, "
                  "text TEXT NOT NULL, changed INTEGER NOT NULL, UNIQUE(kind, name));"
                  "CREATE TABLE IF NOT EXISTS sync(kind TEXT PRIMARY KEY, collection TEXT NOT NULL);"
@@ -230,7 +234,18 @@ sqlite3 *pim_db(void)
         import_folder(PIM_CALENDAR, ".ics");
         import_folder(PIM_CONTACTS, ".vcf");
         import_folder(PIM_REMINDERS, ".ics");
-        exec("PRAGMA user_version = 1");
+    }
+    if (was >= 0 && was < 2) {                /* (2, X25b: the search's index, every item in it) */
+        if (exec("CREATE TABLE IF NOT EXISTS doc(id INTEGER PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL, "
+                 "uid TEXT NOT NULL, title TEXT NOT NULL, detail TEXT NOT NULL, at INTEGER NOT NULL, "
+                 "allday INTEGER NOT NULL, stamp INTEGER NOT NULL, size INTEGER NOT NULL, UNIQUE(kind, name));"
+                 "CREATE VIRTUAL TABLE IF NOT EXISTS search USING fts5(title, body, content='', "
+                 "contentless_delete=1, tokenize='unicode61 remove_diacritics 2')") != 0) {
+            exec("ROLLBACK");
+            goto fail;
+        }
+        pim_index_all();
+        exec("PRAGMA user_version = 2");
     }
     if (user_version() != SCHEMA_VERSION) {
         fprintf(stderr, "libpim: %s: version %d, this libpim knows %d\n", db_path, user_version(), SCHEMA_VERSION);
@@ -306,10 +321,14 @@ int pim_item_put(const char *kind, const char *name, const char *text, size_t le
 {
     sqlite3_stmt *st;
     int r = -1;
-    if (!pim_db() || sqlite3_prepare_v2(db, "INSERT INTO item(kind, name, text, changed) VALUES(?, ?, ?, ?) "
-                                        "ON CONFLICT(kind, name) DO UPDATE SET text = excluded.text, "
-                                        "changed = excluded.changed", -1, &st, NULL) != SQLITE_OK)
+    if (!pim_db() || exec("SAVEPOINT put") != 0)
         return -1;
+    if (sqlite3_prepare_v2(db, "INSERT INTO item(kind, name, text, changed) VALUES(?, ?, ?, ?) "
+                           "ON CONFLICT(kind, name) DO UPDATE SET text = excluded.text, "
+                           "changed = excluded.changed", -1, &st, NULL) != SQLITE_OK) {
+        exec("ROLLBACK TO put; RELEASE put");
+        return -1;
+    }
     sqlite3_bind_text(st, 1, kind, -1, SQLITE_STATIC);
     sqlite3_bind_text(st, 2, name, -1, SQLITE_STATIC);
     sqlite3_bind_text(st, 3, text, (int)len, SQLITE_STATIC);
@@ -319,6 +338,12 @@ int pim_item_put(const char *kind, const char *name, const char *text, size_t le
     else
         fprintf(stderr, "libpim: %s %s: %s\n", kind, name, sqlite3_errmsg(db));
     sqlite3_finalize(st);
+    /* (the text NUL-ended for the parsers: TEXT may not be) */
+    char *s = r == 0 ? strndup(text, len) : NULL;
+    if (r == 0 && (!s || pim_index_item(kind, name, s) != 0))
+        fprintf(stderr, "libpim: %s %s: not indexed for the search\n", kind, name);
+    free(s);
+    exec(r == 0 ? "RELEASE put" : "ROLLBACK TO put; RELEASE put");
     return r;
 }
 
@@ -326,13 +351,20 @@ int pim_item_delete(const char *kind, const char *name)
 {
     sqlite3_stmt *st;
     int r = -1;
-    if (!pim_db() || sqlite3_prepare_v2(db, "DELETE FROM item WHERE kind = ? AND name = ?", -1, &st, NULL) != SQLITE_OK)
+    if (!pim_db() || exec("SAVEPOINT del") != 0)       /* (the item and its index rows together) */
         return -1;
+    if (sqlite3_prepare_v2(db, "DELETE FROM item WHERE kind = ? AND name = ?", -1, &st, NULL) != SQLITE_OK) {
+        exec("ROLLBACK TO del; RELEASE del");
+        return -1;
+    }
     sqlite3_bind_text(st, 1, kind, -1, SQLITE_STATIC);
     sqlite3_bind_text(st, 2, name, -1, SQLITE_STATIC);
     if (sqlite3_step(st) == SQLITE_DONE && sqlite3_changes(db) > 0)
         r = 0;
     sqlite3_finalize(st);
+    if (r == 0)
+        pim_unindex(kind, name);
+    exec("RELEASE del");
     return r;
 }
 

@@ -804,6 +804,9 @@ static void menu_chosen(short title, short item)
     case I_SEARCH:
         search_files();
         break;
+    case I_FINDALL:                                 /* X25b: Find.gbx, libpim's one search (apps/find) */
+        start_prog("/Applications/Find.gbx/Find.prg", "");
+        break;
     case I_COMPRESS:
         compress_items();
         break;

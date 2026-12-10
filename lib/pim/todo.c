@@ -76,29 +76,38 @@ static void todo_from(PimTodo *t, icalcomponent *cal, icalcomponent *td)
         t->priority = icalproperty_get_priority(p);
 }
 
-static void todo_row(const char *name, const char *text, size_t len, void *data)
+int pim_todo_parse(const char *text, PimTodo *t)
 {
-    void **d = data;
-    PimTodos *list = d[0];
-    (void)name, (void)len;
     icalcomponent *cal = icalparser_parse_string(text);
     icalcomponent *td = cal ? main_todo(cal) : NULL;
     if (!td) {
         if (cal)
             icalcomponent_free(cal);
-        return;
+        return -1;
     }
+    todo_from(t, cal, td);
+    return 0;
+}
+
+static void todo_row(const char *name, const char *text, size_t len, void *data)
+{
+    void **d = data;
+    PimTodos *list = d[0];
+    PimTodo t;
+    (void)name, (void)len;
+    if (pim_todo_parse(text, &t) != 0)
+        return;
     if (list->n >= list->cap) {
         size_t nc = list->cap ? list->cap * 2 : 32;
         PimTodo *nv = realloc(list->v, nc * sizeof(PimTodo));
         if (!nv) {
-            icalcomponent_free(cal);
+            pim_todo_clear(&t);
             return;
         }
         list->v = nv;
         list->cap = nc;
     }
-    todo_from(&list->v[list->n++], cal, td);
+    list->v[list->n++] = t;
     (*(int *)d[1])++;
 }
 

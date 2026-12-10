@@ -16,6 +16,7 @@
 #ifndef GEMX_PIMUI_H
 #define GEMX_PIMUI_H
 #include <aesxcl.h>
+#include "pim.h"
 
 typedef struct _pimui_t PimUI;
 
@@ -30,6 +31,8 @@ void pimui_sync(PimUI *ui);
 int pimui_update(PimUI *ui, double ctime);
 /* "Synced 12:30: 2 got, 1 sent", "Syncing...", "" with no account */
 const char *pimui_status(const PimUI *ui);
+/* pimui's words added to the program's (pimui_create does it; a program without a PimUI calls it) */
+void pimui_words(void);
 /* seconds, monotonic */
 double pimui_now(void);
 
@@ -44,5 +47,20 @@ int pimui_busy(void);
 void pimui_label_text(AxControl *label, const char *text);
 /* a word-wrapped label of WIDTH at X, Y in PARENT: its height */
 int pimui_text_label(AxControl *parent, const char *name, int x, int y, int width, const char *text);
+
+/* ---- Find everywhere (X25b): libpim's one search, the same window in each program and the Desktop's Find ----
+ *
+ * A modal form: a field (TEXT at the start, what it holds at the end) and the hits of every kind as it is typed
+ * (pim_search: contacts, events, reminders, Notes' notes), the best first, Down and Up choosing among them; Open
+ * (Return, a double click) or Close (Escape).  TAG: the program's trace prefix, its lines written ("find ...",
+ * "hit N KIND TITLE|DETAIL|UID", "chosen KIND UID"), NULL none.  1 and *OUT when a hit was chosen. */
+int pimui_find(const char *tag, char *text, size_t n, PimHit *out);
+/* a hit opened in its own program (Calendar, Contacts, Reminders, Notes), started with "--show UID" (shel_write;
+ * the bundle beside this program's, else /Applications's): 0, or -1 (said in a message) */
+int pimui_open_hit(const PimHit *h);
+/* "--show UID" among a program's arguments: the UID, NULL none */
+const char *pimui_show_arg(int argc, char **argv);
+/* "Event", "Contact", "Reminder", "Note" in the person's language */
+const char *pimui_kind_word(const char *kind);
 
 #endif

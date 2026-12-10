@@ -4,7 +4,7 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- *     NOTES [file.md ...]
+ *     NOTES [file.md ...] [--show NAME.md]
  *
  * One window: on the left a search field and the notes, the latest changed first, each by its first line (a
  * Markdown heading's # taken off); on the right the one selected, to write in (Fira Code).  What is written is
@@ -12,10 +12,13 @@
  * is a file NAME.md in ~/Documents/Notes, the person's like any document (the Desktop shows the folder); a new
  * one is named after its first line when it is first saved.  .md and .txt files named on the command line (the
  * Desktop's documents) are copied into the folder and shown.  The folder is read again when it changes.
+ * Edit > Find everywhere (X25b; Return in the search field, its words in it) is libpim's one search, pimui's
+ * window: a note chosen there is shown here, anything else opened in its own program; --show NAME.md (the others'
+ * and the Desktop's Find's way) shows that note.
  *
  * The menus (GEM's bar, under the program's name):
  *   File: New note ^N, Quit ^Q
- *   Edit: Save ^S, Find ^F, Delete note ^D
+ *   Edit: Save ^S, Find ^F, Find everywhere... Shift+^F, Delete note ^D
  *
  * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), its words its pack in the bundle (lang/
  * strings.msg, the English, and lang/po/LL.po), in the person's language and again when it changes.  With AXTRACE
@@ -35,6 +38,8 @@
 #include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
+#include "pim.h"
+#include "pimui.h"
 
 #define MR0 100                         /* a question's buttons' ModalResults */
 #define TICK_MS 50
@@ -49,7 +54,8 @@ typedef struct {
 
 static struct {
     AxControl *form, *search, *search_label, *text, *list, *count, *timer, *b_new, *b_delete;
-    AxControl *m_file, *m_new, *m_quit, *m_edit, *m_save, *m_find, *m_delete;
+    AxControl *m_file, *m_new, *m_quit, *m_edit, *m_save, *m_find, *m_delete, *m_everywhere;
+    const char *show_due;               /* --show's note: shown at the first round */
     Note *notes;
     size_t nnotes;
     size_t shown[NOTES_MAX];
@@ -505,6 +511,53 @@ static void on_new(AxControl *s, void *d) { new_note(); }
 static void on_delete(AxControl *s, void *d) { delete_note(); }
 static void on_find(AxControl *s, void *d) { ax_set_focus(app.search); }
 
+/* the note NAME (a file of the folder) shown, the search emptied so that it is in the list */
+static void show_note(const char *name)
+{
+    char path[PATH_MAX];
+    if (strchr(name, '/'))
+        return;
+    snprintf(path, sizeof(path), "%s/%s", app.dir, name);
+    if (access(path, R_OK) != 0) {
+        trace("no note %s", name);
+        return;
+    }
+    ax_set_text(app.search, "");
+    app.list_due = 0;
+    open_doc(path);
+}
+
+/* Find everywhere: libpim's one search (pimui's window); a note here, the rest in their programs */
+static void find_everywhere(const char *text)
+{
+    char q[256];
+    PimHit h;
+    int r;
+    flush();                            /* (the note being written as the search will see it) */
+    snprintf(q, sizeof(q), "%s", text);
+    app.busy++;
+    r = pimui_find(app.trace ? "NOTES" : NULL, q, sizeof(q), &h);
+    app.busy--;
+    if (!r)
+        return;
+    if (!strcmp(h.kind, PIM_NOTES))
+        show_note(h.uid);
+    else
+        pimui_open_hit(&h);
+}
+
+static void on_everywhere(AxControl *s, void *d) { find_everywhere(ax_text(app.search)); }
+
+/* Return in the search field: its words searched everywhere */
+static void on_search_key(AxControl *s, uint16_t *key, unsigned shift, void *d)
+{
+    if ((*key >> 8) == 0x1C || (*key >> 8) == 0x72) {
+        *key = 0;
+        app.list_due = 0;
+        find_everywhere(ax_text(app.search));
+    }
+}
+
 static void on_save(AxControl *s, void *d)
 {
     if (flush() != 0) {
@@ -542,8 +595,13 @@ static void on_tick(AxControl *s, void *d)
     if (app.args_due) {
         app.args_due = 0;
         for (int k = 1; k < app.argc; k++)
-            if (app.argv[k][0])
+            if (!strcmp(app.argv[k], "--show"))
+                k++;                    /* (its note: shown below) */
+            else if (app.argv[k][0])
                 open_doc(app.argv[k]);
+        if (app.show_due)
+            show_note(app.show_due);
+        app.show_due = NULL;
     }
     /* the editor's text looked at: changed, saved once it rests */
     hash(ax_text(app.text), h, sizeof(h));
@@ -588,6 +646,7 @@ static void relabel(AxControl *s, void *d)
     ax_set_caption(app.m_edit, T("TXT_EDIT"));
     ax_set_caption(app.m_save, T("TXT_SAVE"));
     ax_set_caption(app.m_find, T("TXT_FIND"));
+    ax_set_caption(app.m_everywhere, T("TXT_PIM_FIND_DOTS"));
     ax_set_caption(app.m_delete, T("TXT_DELETE_NOTE"));
     if (s)                              /* (a language changed: the count's words too) */
         fill_list();
@@ -626,6 +685,7 @@ static void make_form(void)
     ax_set_bounds(app.search, 76, 10, 154, 24);
     ax_set_focus_control(app.search_label, app.search);
     ax_on_change(app.search, on_search, NULL);
+    ax_on_key_down(app.search, on_search_key, NULL);
     app.list = ax_create(AX_LISTBOX, f, "Notes");
     ax_set_bounds(app.list, 10, 40, 220, 400);
     ax_set_anchors(app.list, AX_AKLEFT | AX_AKTOP | AX_AKBOTTOM);
@@ -653,6 +713,7 @@ static void make_form(void)
     app.m_edit = item(menu, "EditMenu", NULL, NULL);
     app.m_save = item(app.m_edit, "SaveItem", "Ctrl+S", on_save);
     app.m_find = item(app.m_edit, "FindItem", "Ctrl+F", on_find);
+    app.m_everywhere = item(app.m_edit, "EverywhereItem", "Ctrl+Shift+F", on_everywhere);
     app.m_delete = item(app.m_edit, "DeleteItem", "Ctrl+D", on_delete);
     ax_set_menu(f, menu);
 
@@ -677,6 +738,7 @@ int main(int argc, char **argv)
         return 1;
     }
     words();
+    pimui_words();                      /* (Find everywhere's: pimui's pack) */
     snprintf(app.dir, sizeof(app.dir), "%s/Documents/Notes", home && home[0] == '/' ? home : "/tmp");
     snprintf(p, sizeof(p), "%s/Documents", home && home[0] == '/' ? home : "/tmp");
     mkdir(p, 0755);
@@ -692,6 +754,7 @@ int main(int argc, char **argv)
     app.checked = now_s();
     trace("ready, %u notes in %s", (unsigned)app.nnotes, app.dir);
     app.args_due = 1;
+    app.show_due = pimui_show_arg(argc, argv);
     ax_run();
     flush();
     trace("ended");

@@ -13,7 +13,7 @@
 #   - the Desktop (GEM.PRG /X, GEMTRACE): each bundle with types said to open them (Preview's PDF, Calendar's
 #     .ics ...); a PDF in Home's window double-clicked: Preview opens it.
 # Screenshots in out\app8.
-import os, re, shutil, sys, time
+import glob, os, re, shutil, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -62,7 +62,12 @@ def main(argv):
     kh = os.path.join(base0.OUT, 'known_hosts')
     if os.path.exists(kh):
         os.remove(kh)
+    # (app5's, from whichever lane ran it: gates runs them side by side)
     png = os.path.join(os.path.dirname(base0.OUT), 'app5', 'calendar-month.png')
+    if not os.path.exists(png):
+        top = os.path.dirname(os.path.dirname(base0.OUT))
+        png = max(glob.glob(os.path.join(top, 'out*', 'app5', 'calendar-month.png')), key=os.path.getmtime,
+                  default=png)
     m = base0.Machine(disk, 119, gem=True)
 
     def shot(name):

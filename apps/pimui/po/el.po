@@ -82,3 +82,63 @@ msgstr ""
 #. Not synced: %s
 msgid "TXT_PIM_NOT_SYNCED"
 msgstr ""
+
+# from: GemX
+#. Find everywhere...
+msgid "TXT_PIM_FIND_DOTS"
+msgstr "Εύρεση παντού..."
+
+# from: GemX
+#. Find everywhere
+msgid "TXT_PIM_FIND_TITLE"
+msgstr "Εύρεση παντού"
+
+# from: GemX
+#. Find:
+msgid "TXT_PIM_FIND_LABEL"
+msgstr "Εύρεση:"
+
+# from: GemX
+#. Contacts, events, reminders and notes: the start of each word is enough
+msgid "TXT_PIM_FIND_HINT"
+msgstr "Επαφές, συμβάντα, υπενθυμίσεις και σημειώσεις: αρκεί η αρχή κάθε λέξης"
+
+# from: GemX
+#. %d found
+msgid "TXT_PIM_FOUND"
+msgstr "Βρέθηκαν: %d"
+
+# from: GemX
+#. Open
+msgid "TXT_PIM_OPEN"
+msgstr "Άνοιγμα"
+
+# from: GemX
+#. Close
+msgid "TXT_PIM_CLOSE"
+msgstr "Κλείσιμο"
+
+# from: GemX
+#. Event
+msgid "TXT_PIM_EVENT"
+msgstr "Συμβάν"
+
+# from: GemX
+#. Contact
+msgid "TXT_PIM_CONTACT"
+msgstr "Επαφή"
+
+# from: GemX
+#. Reminder
+msgid "TXT_PIM_REMINDER"
+msgstr "Υπενθύμιση"
+
+# from: GemX
+#. Note
+msgid "TXT_PIM_NOTE"
+msgstr "Σημείωση"
+
+# from: GemX
+#. %s could not be started.
+msgid "TXT_PIM_NOT_STARTED"
+msgstr "Δεν ήταν δυνατή η εκκίνηση του %s."

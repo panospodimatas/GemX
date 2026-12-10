@@ -22,8 +22,8 @@ import pkg  # noqa: E402
 
 OUT = os.path.join(gemx.OUT, 'axapps')
 OBJ = os.path.join(gemx.OBJ, 'axapps')
-APPS = ['screenshot', 'activity', 'archives', 'preview', 'calendar', 'contacts', 'reminders', 'notes', 'netsurf',
-        'notepad', 'movies', 'music', 'install']   # apps/NAME -> Name.gbx/Name.prg
+APPS = ['screenshot', 'activity', 'archives', 'preview', 'calendar', 'contacts', 'reminders', 'notes', 'find',
+        'netsurf', 'notepad', 'movies', 'music', 'install']   # apps/NAME -> Name.gbx/Name.prg
 NATURAL = {'netsurf': 'NetSurf'}            # (a name's own capitals)
 TYPES = {'notepad': '*.txt,*.md,*.c,*.h,*.cc,*.cpp,*.py,*.sh,*.inf,*.ini,*.conf,*.log,*.json,*.xml,*.css,*.js',
          'calendar': '*.ics', 'contacts': '*.vcf,*.vcard', 'netsurf': '*.html,*.htm,*.xhtml',
@@ -31,7 +31,7 @@ TYPES = {'notepad': '*.txt,*.md,*.c,*.h,*.cc,*.cpp,*.py,*.sh,*.inf,*.ini,*.conf,
          'movies': '*.mp4,*.m4v,*.mkv,*.webm,*.mov,*.avi,*.mpg,*.mpeg,*.ogv,*.ts',     # (sound: Music's)
          'music': '*.mp3,*.flac,*.ogg,*.oga,*.opus,*.m4a,*.aac,*.wav,*.wma,*.aiff,*.aif',
          'archives': '*.zip,*.tar,*.tgz,*.tbz2,*.txz,*.gz,*.bz2,*.xz,*.lzma,*.7z,*.rar,*.cpio,*.iso,*.cab,*.lha,*.lzh,*.ar,*.deb'}
-PIM_APPS = {'calendar', 'contacts', 'reminders'}
+PIM_APPS = {'calendar', 'contacts', 'reminders', 'notes', 'find'}   # (Notes and Find: libpim's search, X25b)
 X6_APPS = ['notepad', 'netsurf']            # (X6's; the rest X11's, on its libraries: GEMX_PHASES)
 LIBS = {'screenshot': ['-lcairo'],
         'archives': ['-larchive'],

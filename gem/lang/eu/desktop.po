@@ -460,6 +460,9 @@ msgstr ""
 msgid "Search…"
 msgstr "Bilatu…"
 
+msgid "Find everywhere…"
+msgstr ""
+
 msgid "New folder…"
 msgstr ""
 

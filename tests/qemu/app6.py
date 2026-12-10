@@ -12,7 +12,8 @@
 #   - Ctrl+N, a first and a last name and an address typed, Ctrl+S: a vCard 4.0 saved;
 #   - "hopper" searched: Grace Hopper shown; her job title clicked and typed, Ctrl+S: saved, her PHOTO, her
 #     X- line and her full N (middle names) kept;
-#   - Ctrl+D, Return: Ada deleted; Ctrl+Q ends it and GEM.PRG /X with it.
+#   - Ctrl+D, Return: Ada deleted; Ctrl+Q ends it and GEM.PRG /X with it;
+#   - X25b: started again with --show and a card's UID (Find everywhere's way): that card shown.
 # Screenshots in out\app6.
 import os, re, shutil, sys, time
 
@@ -203,6 +204,20 @@ def main(argv):
         text = wait_log(r'^GEM: ended', 30, n0)
         check('Ctrl+Q: Contacts ended, GEM.PRG /X with it',
               re.search(r'^CONTACTS: ended$', text, re.M) and re.search(r'^GEM: ended$', text, re.M), text[-400:])
+
+        # ---- X25b: --show UID ----
+        r, uid = base0.ssh('sqlite3 %s "SELECT uid FROM doc WHERE kind = \'contacts\' AND detail = \'giorgos@example.gr\'"'
+                           % pim0.DB, timeout=30)
+        base0.ssh('rm -f /tmp/%s; cd /tmp; (%sAXTRACE=1 %s /X %s +--show +%s > /tmp/%s 2>&1) '
+                  '</dev/null >/dev/null 2>&1 &' % (LOG, env, GEM, prg, uid.strip(), LOG), timeout=30)
+        text = wait_log(r'^CONTACTS: showing Γιώργος Παπαδόπουλος$', 60)     # (the cards' last: not the first shown)
+        after = text.split('CONTACTS: ready', 1)
+        check('started with --show and a card\'s UID (%s): that card shown' % uid.strip(),
+              r == 0 and uid.strip() and len(after) == 2 and
+              re.search(r'^CONTACTS: showing Γιώργος Παπαδόπουλος$', after[1], re.M), text[-400:])
+        n0 = len(text)
+        key(('ctrl', 'q'))
+        text = wait_log(r'^GEM: ended', 30, n0)
         base0.ssh('poweroff')
         m.ended(60)
     finally:

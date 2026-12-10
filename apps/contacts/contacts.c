@@ -4,7 +4,7 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- *     CONTACTS [file.vcf ...]
+ *     CONTACTS [file.vcf ...] [--show UID]
  *
  * One window: on the left a search field and the people, by family name (a name, a company or an address
  * searched for narrows the list); on the right the one selected, its fields to change and Save (Revert puts
@@ -13,11 +13,13 @@
  * birthday, notes.  The cards are libpim's (lib/pim: a vCard 4.0 each in ~/.local/share/gemx/pim/pim.db, what
  * the form does not show kept); .vcf files named on the command line (the Desktop's documents) and File > Import
  * are imported (vCard 2.1, 3.0 and 4.0), File > Export writes everyone as one .vcf.  The cards are read again when
- * pim.db changes (a sync, another program).
+ * pim.db changes (a sync, another program).  Edit > Find everywhere (X25b; Return in the search field, its words in
+ * it) is libpim's one search, pimui's window: a contact chosen there is shown here, anything else opened in its
+ * own program; --show UID (the others' and the Desktop's Find's way) shows that contact.
  *
  * The menus (GEM's bar, under the program's name):
  *   File: New contact ^N, Import..., Export..., Sync now ^R, Account..., Quit ^Q
- *   Edit: Save ^S, Delete contact ^D, Find ^F
+ *   Edit: Save ^S, Delete contact ^D, Find ^F, Find everywhere... Shift+^F
  *
  * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), its words its pack in the bundle (lang/
  * strings.msg, the English, and lang/po/LL.po), in the person's language and again when it changes.  With AXTRACE
@@ -44,6 +46,8 @@ static struct {
     AxControl *given, *family, *org, *title, *email[2], *tel[2], *adr, *bday, *note;
     AxControl *labels[NFIELDS], *search_label, *b_new, *b_delete, *b_save, *b_revert;
     AxControl *m_file, *m_new, *m_import, *m_export, *m_sync, *m_account, *m_quit, *m_edit, *m_save, *m_delete, *m_find;
+    AxControl *m_everywhere;
+    const char *show_due;               /* --show's UID: shown at the first round */
     PimContacts people;
     size_t shown[SHOWN_MAX];            /* the list's rows: their contacts */
     int nshown;
@@ -355,6 +359,46 @@ static void on_sync(AxControl *s, void *d) { pimui_sync(app.sync); }
 static void on_account(AxControl *s, void *d) { pimui_account(app.sync); }
 static void on_find(AxControl *s, void *d) { ax_set_focus(app.search); }
 
+/* the contact UID shown, the search emptied so that it is in the list */
+static void show_uid(const char *uid)
+{
+    if (!find(uid)) {
+        trace("no contact %s", uid);
+        return;
+    }
+    ax_set_text(app.search, "");
+    app.list_due = 0;
+    app.fresh = 0;
+    snprintf(app.current, sizeof(app.current), "%s", uid);
+    fill_list();
+}
+
+/* Find everywhere: libpim's one search (pimui's window); a contact here, the rest in their programs */
+static void find_everywhere(const char *text)
+{
+    char q[256];
+    PimHit h;
+    snprintf(q, sizeof(q), "%s", text);
+    if (!pimui_find(app.trace ? "CONTACTS" : NULL, q, sizeof(q), &h))
+        return;
+    if (!strcmp(h.kind, PIM_CONTACTS))
+        show_uid(h.uid);
+    else
+        pimui_open_hit(&h);
+}
+
+static void on_everywhere(AxControl *s, void *d) { find_everywhere(ax_text(app.search)); }
+
+/* Return in the search field: its words searched everywhere */
+static void on_search_key(AxControl *s, uint16_t *key, unsigned shift, void *d)
+{
+    if ((*key >> 8) == 0x1C || (*key >> 8) == 0x72) {
+        *key = 0;
+        app.list_due = 0;
+        find_everywhere(ax_text(app.search));
+    }
+}
+
 static void on_import(AxControl *s, void *d)
 {
     AxControl *dl = ax_create(AX_OPENDIALOG, app.form, "ImportDialog");
@@ -428,8 +472,13 @@ static void on_tick(AxControl *s, void *d)
     if (app.args_due) {                 /* the documents named: imported once the window runs (a modal message) */
         app.args_due = 0;
         for (int k = 1; k < app.argc; k++)
-            if (app.argv[k][0])
+            if (!strcmp(app.argv[k], "--show"))
+                k++;                    /* (its UID: shown below) */
+            else if (app.argv[k][0])
                 import(app.argv[k]);
+        if (app.show_due)
+            show_uid(app.show_due);
+        app.show_due = NULL;
     }
     if (app.list_due) {
         app.list_due = 0;
@@ -479,6 +528,7 @@ static void relabel(AxControl *s, void *d)
     ax_set_caption(app.m_save, T("TXT_SAVE"));
     ax_set_caption(app.m_delete, T("TXT_DELETE_CONTACT"));
     ax_set_caption(app.m_find, T("TXT_FIND"));
+    ax_set_caption(app.m_everywhere, T("TXT_PIM_FIND_DOTS"));
     if (s)                              /* (a language changed: the list's words too) */
         fill_list();
 }
@@ -536,6 +586,7 @@ static void make_form(void)
     ax_set_bounds(app.search, 76, 10, 154, 24);
     ax_set_focus_control(app.search_label, app.search);
     ax_on_change(app.search, on_search, NULL);  /* (each key: the list narrowed at the next round) */
+    ax_on_key_down(app.search, on_search_key, NULL);
     app.list = ax_create(AX_LISTBOX, f, "People");
     ax_set_bounds(app.list, 10, 40, 220, 380);
     ax_set_anchors(app.list, AX_AKLEFT | AX_AKTOP | AX_AKBOTTOM);
@@ -582,6 +633,7 @@ static void make_form(void)
     app.m_save = item(app.m_edit, "SaveItem", "Ctrl+S", on_save);
     app.m_delete = item(app.m_edit, "DeleteItem", "Ctrl+D", on_delete);
     app.m_find = item(app.m_edit, "FindItem", "Ctrl+F", on_find);
+    app.m_everywhere = item(app.m_edit, "EverywhereItem", "Ctrl+Shift+F", on_everywhere);
     ax_set_menu(f, menu);
 
     app.timer = ax_create(AX_TIMER, f, "Tick");
@@ -610,6 +662,7 @@ int main(int argc, char **argv)
     app.checked = pimui_now();
     trace("ready, %u contacts", (unsigned)app.people.n);
     app.args_due = 1;                   /* (the documents named: imported at the first round) */
+    app.show_due = pimui_show_arg(argc, argv);
     ax_run();
     trace("ended");
     pimui_destroy(&app.sync);

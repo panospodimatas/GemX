@@ -245,19 +245,32 @@ static int grow(void **v, size_t *cap, size_t n, size_t size)
     return 0;
 }
 
+int pim_event_parse(const char *text, PimEvent *e)
+{
+    icalcomponent *cal = icalparser_parse_string(text);
+    icalcomponent *ev = cal ? main_event(cal) : NULL;
+    if (!ev) {
+        if (cal)
+            icalcomponent_free(cal);
+        return -1;
+    }
+    event_from(e, cal, ev);
+    return 0;
+}
+
 static void event_row(const char *name, const char *text, size_t len, void *data)
 {
     void **d = data;
     PimEvents *list = d[0];
+    PimEvent e;
     (void)name, (void)len;
-    icalcomponent *cal = icalparser_parse_string(text);
-    icalcomponent *ev = cal ? main_event(cal) : NULL;
-    if (!ev || grow((void **)&list->v, &list->cap, list->n, sizeof(PimEvent))) {
-        if (cal)
-            icalcomponent_free(cal);
+    if (pim_event_parse(text, &e) != 0)
+        return;
+    if (grow((void **)&list->v, &list->cap, list->n, sizeof(PimEvent))) {
+        pim_event_clear(&e);
         return;
     }
-    event_from(&list->v[list->n++], cal, ev);
+    list->v[list->n++] = e;
     (*(int *)d[1])++;
 }
 
