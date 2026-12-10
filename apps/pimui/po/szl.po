@@ -161,3 +161,15 @@ msgstr ""
 #. Nothing linked yet: Link... finds what to link.
 msgid "TXT_PIM_NO_LINKS"
 msgstr ""
+
+#. Repaired
+msgid "TXT_PIM_REPAIR_TITLE"
+msgstr ""
+
+#. pim.db, where your contacts, events and reminders are kept, was damaged. It is kept aside as %s, and the backup of %s is in its place. A sync brings back what the server has.
+msgid "TXT_PIM_REPAIRED"
+msgstr ""
+
+#. pim.db, where your contacts, events and reminders are kept, was damaged. It is kept aside as %s; there was no backup, so a new one was made. A sync brings back what the server has.
+msgid "TXT_PIM_REPAIRED_NEW"
+msgstr ""

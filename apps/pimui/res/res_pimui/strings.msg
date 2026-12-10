@@ -39,3 +39,6 @@ TXT_PIM_LINK            Link
 TXT_PIM_LINK_TITLE      Link with
 TXT_PIM_UNLINK          Unlink
 TXT_PIM_NO_LINKS        Nothing linked yet: Link... finds what to link.
+TXT_PIM_REPAIR_TITLE    Repaired
+TXT_PIM_REPAIRED        pim.db, where your contacts, events and reminders are kept, was damaged. It is kept aside as %s, and the backup of %s is in its place. A sync brings back what the server has.
+TXT_PIM_REPAIRED_NEW    pim.db, where your contacts, events and reminders are kept, was damaged. It is kept aside as %s; there was no backup, so a new one was made. A sync brings back what the server has.

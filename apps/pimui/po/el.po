@@ -182,3 +182,18 @@ msgstr "Αποσύνδεση"
 #. Nothing linked yet: Link... finds what to link.
 msgid "TXT_PIM_NO_LINKS"
 msgstr "Τίποτα συνδεδεμένο ακόμη: η «Σύνδεση...» βρίσκει τι θα συνδεθεί."
+
+# from: GemX
+#. Repaired
+msgid "TXT_PIM_REPAIR_TITLE"
+msgstr "Επιδιόρθωση"
+
+# from: GemX
+#. pim.db, where your contacts, events and reminders are kept, was damaged. It is kept aside as %s, and the backup of %s is in its place. A sync brings back what the server has.
+msgid "TXT_PIM_REPAIRED"
+msgstr "Το pim.db, όπου φυλάσσονται οι επαφές, τα συμβάντα και οι υπενθυμίσεις σας, είχε βλάβη. Φυλάχτηκε στην άκρη ως %s και στη θέση του μπήκε το αντίγραφο ασφαλείας της %s. Ένας συγχρονισμός φέρνει πίσω ό,τι έχει ο διακομιστής."
+
+# from: GemX
+#. pim.db, where your contacts, events and reminders are kept, was damaged. It is kept aside as %s; there was no backup, so a new one was made. A sync brings back what the server has.
+msgid "TXT_PIM_REPAIRED_NEW"
+msgstr "Το pim.db, όπου φυλάσσονται οι επαφές, τα συμβάντα και οι υπενθυμίσεις σας, είχε βλάβη. Φυλάχτηκε στην άκρη ως %s· δεν υπήρχε αντίγραφο ασφαλείας, οπότε φτιάχτηκε νέο. Ένας συγχρονισμός φέρνει πίσω ό,τι έχει ο διακομιστής."

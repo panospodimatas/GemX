@@ -21,6 +21,7 @@
  *   pimt search TEXT                           X25b: the hits, the best first: "KIND|TITLE|DETAIL|UID", one a line
  *   pimt link|unlink KIND UID KIND2 UID2       X25c: two items linked, unlinked (1 when it cannot)
  *   pimt links KIND UID                        X25c: the items linked with it, "KIND|TITLE|DETAIL|UID"
+ *   pimt backup [force]                        X25d: pim.db's backup made ("made", "not due"; 1 when not made)
  */
 #include "pim.h"
 #include <stdio.h>
@@ -226,6 +227,10 @@ int main(int argc, char **argv)
         free(hits);
     } else if ((!strcmp(cmd, "link") || !strcmp(cmd, "unlink")) && argc == 6) {
         return (cmd[0] == 'l' ? pim_link : pim_unlink)(argv[2], argv[3], argv[4], argv[5]) == 0 ? 0 : 1;
+    } else if (!strcmp(cmd, "backup")) {
+        int r = pim_backup(argc > 2 && !strcmp(argv[2], "force"));
+        printf("%s\n", r == 0 ? "made" : r == 1 ? "not due" : "failed");
+        return r == 0 ? 0 : 1;
     } else if (!strcmp(cmd, "links") && argc == 4) {
         PimHit *hits;
         int n = pim_links(argv[2], argv[3], &hits);
@@ -236,7 +241,7 @@ int main(int argc, char **argv)
         free(hits);
     } else {
         fprintf(stderr, "usage: pimt zone|import-ics|export-ics|events|add-event|rename-event|delete-event|uid|"
-                        "import-vcf|export-vcf|contacts|add-contact|todos|add-todo|done-todo|undo-todo|watch|search|link|unlink|links ...\n");
+                        "import-vcf|export-vcf|contacts|add-contact|todos|add-todo|done-todo|undo-todo|watch|search|link|unlink|links|backup ...\n");
         return 2;
     }
     return 0;

@@ -69,6 +69,9 @@ static const char *const i_words[][2] = {
     { "TXT_PIM_LINK_TITLE", "Link with" },
     { "TXT_PIM_UNLINK", "Unlink" },
     { "TXT_PIM_NO_LINKS", "Nothing linked yet: Link... finds what to link." },
+    { "TXT_PIM_REPAIR_TITLE", "Repaired" },
+    { "TXT_PIM_REPAIRED", "pim.db, where your contacts, events and reminders are kept, was damaged. It is kept aside as %s, and the backup of %s is in its place. A sync brings back what the server has." },
+    { "TXT_PIM_REPAIRED_NEW", "pim.db, where your contacts, events and reminders are kept, was damaged. It is kept aside as %s; there was no backup, so a new one was made. A sync brings back what the server has." },
 };
 
 static int i_words_in, i_modals;
@@ -330,8 +333,29 @@ void pimui_sync(PimUI *ui)
     ui->last = -2;                      /* (pimui_update puts the round's time) */
 }
 
+/* pim.db found damaged by this program (X25d): told once, what was set aside and what is in its place */
+static void i_repaired(PimUI *ui)
+{
+    static int told;
+    const char *aside, *from;
+    char msg[PATH_MAX * 2 + 400], date[16] = "";
+    if (told || !pim_repaired(&aside, &from))
+        return;
+    told = 1;
+    i_load_words();
+    const char *ok[] = { T("TXT_PIM_OK") }, *b = strrchr(from, '/');     /* ("pim-2026-12-10.db": its date) */
+    if (b && sscanf(b, "/pim-%10[0-9-].db", date) != 1)
+        date[0] = 0;
+    b = strrchr(aside, '/');
+    snprintf(msg, sizeof(msg), T(from[0] ? "TXT_PIM_REPAIRED" : "TXT_PIM_REPAIRED_NEW"), b ? b + 1 : aside,
+             date[0] ? date : from);
+    i_trace(ui, "repaired: %s, %s", aside, from[0] ? from : "a new one");
+    pimui_ask(T("TXT_PIM_REPAIR_TITLE"), msg, 1, ok);
+}
+
 int pimui_update(PimUI *ui, double ctime)
 {
+    i_repaired(ui);
     if (ui->running) {
         if (!__atomic_load_n(&ui->done, __ATOMIC_ACQUIRE))
             return 0;

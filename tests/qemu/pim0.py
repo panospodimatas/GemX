@@ -24,6 +24,9 @@
 #     event deleted: out of it; a sync's conflict not in it; a version 1 pim.db indexed when opened.
 #   - the links (X25c): a contact with a reminder, a note and an event, each side seeing the other, one row however
 #     made, none with itself or with what is not there; unlinked; an event deleted, a note removed: their links gone.
+#   - the backup and the repair (X25d): a backup made at the first open, not again that day unless forced, whole
+#     (integrity_check), 0600, the newest seven kept; a pim.db damaged: set aside, the backup in its place, said on
+#     stderr, the next open quiet; damaged with no backup: set aside, a new one made.
 import os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -437,6 +440,51 @@ rows after
               re.search(r'^unlinked$', out, re.M) and re.search(r'^not twice$', out, re.M) and
               d == a[1:] and re.search(r'^gone$', out, re.M) and '== e\n== f\n== x' in out and
               re.search(r'^after 0$', out, re.M), out)
+
+        # ---- the backup and the repair (X25d) ----
+        ok = put(r"""export XDG_DATA_HOME=/tmp/rep; B=/tmp/rep/gemx/pim
+rm -rf /tmp/rep
+echo "today $(date +%F)"
+~/pimt add-todo "Before the backup" > /dev/null
+echo "auto $(ls $B/backup | grep -c '^pim-[0-9-]*\.db$')"
+~/pimt backup; echo "again $?"
+~/pimt backup force
+echo "check $(sqlite3 $B/backup/pim-*.db 'PRAGMA integrity_check; SELECT count(*) FROM item; PRAGMA user_version' | tr '\n' ' ')"
+echo "mode $(stat -f %Lp $B/backup/pim-*.db)"
+for d in 01 02 03 04 05 06 07 08; do cp $B/backup/pim-$(date +%F).db $B/backup/pim-2026-01-$d.db; done
+~/pimt backup force > /dev/null
+echo "kept $(ls $B/backup | tr '\n' ' ')"
+~/pimt add-todo "After the backup" > /dev/null
+sqlite3 $B/pim.db "PRAGMA wal_checkpoint(TRUNCATE)" > /dev/null; ls $B | grep -c wal | sed "s/^/wal /"
+printf 'This is not a database: its first hundred bytes written over, as a damage would.....................' 1<> $B/pim.db
+echo "== a"; ~/pimt todos 2> /tmp/rep.err; echo "== b"; cat /tmp/rep.err; echo "== x"
+echo "aside $(ls $B | grep -c '^pim\.db\.damaged-')"
+echo "== d"; ~/pimt todos 2>&1; echo "== x"
+rm -rf $B/backup
+sqlite3 $B/pim.db "PRAGMA wal_checkpoint(TRUNCATE)" > /dev/null; ls $B | grep -c wal | sed "s/^/wal /"
+printf 'Damaged again, and no backup this time...........................................................' 1<> $B/pim.db
+echo "== f"; ~/pimt todos 2>&1; echo "== x"
+echo "aside2 $(ls $B | grep -c '^pim\.db\.damaged-')"
+echo "backups $(ls $B/backup | wc -l)"
+""".encode(), '/tmp/backup.sh', '755')
+        r, out = base0.ssh('/tmp/backup.sh', timeout=60)
+        today = (re.search(r'^today (\S+)$', out, re.M) or [None, '?'])[1]
+        kept = (re.search(r'^kept (.*)$', out, re.M) or [None, ''])[1].split()
+        check('a backup at the first open, not due again that day, made when forced: whole, 0600, the newest seven kept',
+              ok and all(re.search(p, out, re.M) for p in (r'^auto 1$', r'^not due$', r'^again 1$', r'^made$',
+                                                           r'^check ok 1 3 $', r'^mode 600$')) and
+              kept == ['pim-2026-01-0%d.db' % d for d in range(3, 9)] + ['pim-%s.db' % today], out)
+        b = part(out, 'b')
+        check('pim.db damaged: set aside, the backup put in its place (what came after it gone), said; then quiet',
+              lines(part(out, 'a')) == ['[ ] Before the backup||0'] and
+              re.search(r'^libpim: /tmp/rep/gemx/pim/pim\.db was damaged: kept as /tmp/rep/gemx/pim/pim\.db\.damaged-'
+                        r'\d{8}-\d{6}; the backup /tmp/rep/gemx/pim/backup/pim-%s\.db put in its place$' % today,
+                        b, re.M) and
+              re.search(r'^aside 1$', out, re.M) and lines(part(out, 'd')) == ['[ ] Before the backup||0'], out)
+        check('damaged with no backup: set aside, a new pim.db made (and backed up)',
+              re.search(r'was damaged: kept as \S+; a new one made \(no backup\)$', part(out, 'f'), re.M) and
+              not re.search(r'^\[', part(out, 'f'), re.M) and re.search(r'^aside2 2$', out, re.M) and
+              re.search(r'^backups\s+1$', out, re.M), out)
 
         # ---- back to UTC ----
         c4, o4 = admin('DELETE TIMEZONE')

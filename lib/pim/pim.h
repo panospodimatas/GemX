@@ -40,6 +40,13 @@ const char *pim_dir(const char *kind);
 /* a number that changes when another program has changed pim.db (a sync, another app; PRAGMA data_version):
  * kept by an app, its items read again when it differs; -1 when pim.db cannot be opened */
 long long pim_version(void);
+/* a backup of pim.db (X25d): VACUUM INTO backup/pim-DATE.db beside it, the newest seven kept; made by itself once
+ * a day when a program first opens pim.db.  0 made, 1 not due (one made in the last day; FORCE: made anyway),
+ * -1 an error */
+int pim_backup(int force);
+/* 1 when this program found pim.db damaged and set it aside: *ASIDE its new name, *FROM the backup put in its
+ * place ("" none: a new pim.db) */
+int pim_repaired(const char **aside, const char **from);
 /* a new UID, a random UUID (RFC 4122 version 4) */
 void pim_new_uid(char *buf, size_t n);
 /* the machine's zone's name ("Europe/Athens"; "UTC" when none is set) */
