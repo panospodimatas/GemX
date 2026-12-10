@@ -425,12 +425,13 @@ static int load_module(const char *name, int depth);
  * the one a machine hangs in */
 static int modules_said;
 
-/* modules.dep: "name: dep1 dep2" (names without .ko, made by tools/kernel.py) */
-static void load_deps(const char *name, int depth)
+/* modules.dep: "name: dep1 dep2" (names without .ko, made by tools/kernel.py); -1 if one of them did not load */
+static int load_deps(const char *name, int depth)
 {
 	FILE *f = fopen(MODULES "/modules.dep", "re");
 	char line[1024];
 	size_t n = strlen(name);
+	int r = 0;
 
 	while (f && fgets(line, sizeof(line), f)) {
 		if (strncmp(line, name, n) || line[n] != ':')
@@ -442,12 +443,14 @@ static void load_deps(const char *name, int depth)
 			char dep[100];
 
 			snprintf(dep, sizeof(dep), "%s", t);
-			load_module(dep, depth + 1);
+			if (load_module(dep, depth + 1))
+				r = -1;
 		}
 		break;
 	}
 	if (f)
 		fclose(f);
+	return r;
 }
 
 /* the module's parameters from the kernel's command line (MODULE.PARAM=VALUE, as modprobe takes them;
@@ -519,9 +522,18 @@ static int load_module(const char *mod, int depth)
 
 	snprintf(name, sizeof(name), "%s", mod);
 	module_name(name);
-	if (depth > 8 || module_live(name) || in_list(failed, nfailed, name))
+	if (depth > 8 || module_live(name))
 		return 0;
-	load_deps(name, depth);
+	if (in_list(failed, nfailed, name))
+		return -1;
+	/* a dependency that did not load leaves the module's symbols unknown (finit_module: ENOENT): said, not
+	 * tried, not a failed step -- the dependency's own failure counted if it was one (edac_mce_amd finds no
+	 * device in a VM on an AMD CPU, amd64_edac needs it) */
+	if (load_deps(name, depth)) {
+		say("module %s: a module it needs did not load", name);
+		add_list(&failed, &nfailed, &capfailed, name);
+		return -1;
+	}
 	if (hda_controller(name))
 		hda_codecs(depth);
 	/* D8: the PC's modules are zstd-compressed (name.ko.zst), the kernel unpacks them */
