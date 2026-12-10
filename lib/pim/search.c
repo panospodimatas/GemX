@@ -168,19 +168,32 @@ void pim_unindex(const char *kind, const char *name)
     sqlite3 *db = pim_db();
     sqlite3_stmt *st;
     long long id = -1;
-    if (!db || sqlite3_prepare_v2(db, "DELETE FROM doc WHERE kind = ? AND name = ? RETURNING id", -1, &st, NULL) !=
-        SQLITE_OK)
+    char *uid = NULL;
+    if (!db || sqlite3_prepare_v2(db, "DELETE FROM doc WHERE kind = ? AND name = ? RETURNING id, uid", -1, &st,
+                                  NULL) != SQLITE_OK)
         return;
     sqlite3_bind_text(st, 1, kind, -1, SQLITE_STATIC);
     sqlite3_bind_text(st, 2, name, -1, SQLITE_STATIC);
-    if (sqlite3_step(st) == SQLITE_ROW)
+    if (sqlite3_step(st) == SQLITE_ROW) {
         id = sqlite3_column_int64(st, 0);
+        uid = strdup((const char *)sqlite3_column_text(st, 1));
+    }
     sqlite3_finalize(st);
     if (id >= 0 && sqlite3_prepare_v2(db, "DELETE FROM search WHERE rowid = ?", -1, &st, NULL) == SQLITE_OK) {
         sqlite3_bind_int64(st, 1, id);
         sqlite3_step(st);
         sqlite3_finalize(st);
     }
+    /* its links, unless another of its kind has its UID still */
+    if (uid && sqlite3_prepare_v2(db, "DELETE FROM link WHERE ((a_kind = ?1 AND a_uid = ?2) OR (b_kind = ?1 AND "
+                                  "b_uid = ?2)) AND NOT EXISTS (SELECT 1 FROM doc WHERE kind = ?1 AND uid = ?2)",
+                                  -1, &st, NULL) == SQLITE_OK) {
+        sqlite3_bind_text(st, 1, kind, -1, SQLITE_STATIC);
+        sqlite3_bind_text(st, 2, uid, -1, SQLITE_STATIC);
+        sqlite3_step(st);
+        sqlite3_finalize(st);
+    }
+    free(uid);
 }
 
 int pim_index_item(const char *kind, const char *name, const char *text)
@@ -445,6 +458,112 @@ int pim_search(const char *text, int max, PimHit **out)
         free(v);
         v = NULL;
     }
+    *out = v;
+    return n;
+}
+
+/* ---- the links (X25c) ---- */
+
+/* the pair in its order: the smaller (kind, then UID) first, so a link is one row however it was made */
+static int link_stmt(sqlite3 *db, const char *sql, const char *k1, const char *u1, const char *k2, const char *u2,
+                     sqlite3_stmt **st)
+{
+    int c = strcmp(k1, k2);
+    if (!c)
+        c = strcmp(u1, u2);
+    if (!c || sqlite3_prepare_v2(db, sql, -1, st, NULL) != SQLITE_OK)
+        return -1;                          /* (an item with itself: no link) */
+    sqlite3_bind_text(*st, 1, c < 0 ? k1 : k2, -1, SQLITE_STATIC);
+    sqlite3_bind_text(*st, 2, c < 0 ? u1 : u2, -1, SQLITE_STATIC);
+    sqlite3_bind_text(*st, 3, c < 0 ? k2 : k1, -1, SQLITE_STATIC);
+    sqlite3_bind_text(*st, 4, c < 0 ? u2 : u1, -1, SQLITE_STATIC);
+    return 0;
+}
+
+static int known(sqlite3 *db, const char *kind, const char *uid)
+{
+    sqlite3_stmt *st;
+    int r = 0;
+    if (sqlite3_prepare_v2(db, "SELECT 1 FROM doc WHERE kind = ? AND uid = ?", -1, &st, NULL) == SQLITE_OK) {
+        sqlite3_bind_text(st, 1, kind, -1, SQLITE_STATIC);
+        sqlite3_bind_text(st, 2, uid, -1, SQLITE_STATIC);
+        r = sqlite3_step(st) == SQLITE_ROW;
+        sqlite3_finalize(st);
+    }
+    return r;
+}
+
+int pim_link(const char *kind, const char *uid, const char *kind2, const char *uid2)
+{
+    sqlite3 *db = pim_db();
+    sqlite3_stmt *st;
+    int r;
+    if (!db)
+        return -1;
+    if (!strcmp(kind, PIM_NOTES) || !strcmp(kind2, PIM_NOTES))
+        notes_refresh();                    /* (a note just written: in doc before it is linked) */
+    if (!known(db, kind, uid) || !known(db, kind2, uid2) ||
+        link_stmt(db, "INSERT OR IGNORE INTO link(a_kind, a_uid, b_kind, b_uid, made) VALUES (?, ?, ?, ?, ?)",
+                  kind, uid, kind2, uid2, &st) != 0)
+        return -1;
+    sqlite3_bind_int64(st, 5, (sqlite3_int64)time(NULL));
+    r = sqlite3_step(st) == SQLITE_DONE ? 0 : -1;
+    sqlite3_finalize(st);
+    return r;
+}
+
+int pim_unlink(const char *kind, const char *uid, const char *kind2, const char *uid2)
+{
+    sqlite3 *db = pim_db();
+    sqlite3_stmt *st;
+    int r;
+    if (!db || link_stmt(db, "DELETE FROM link WHERE a_kind = ? AND a_uid = ? AND b_kind = ? AND b_uid = ?",
+                         kind, uid, kind2, uid2, &st) != 0)
+        return -1;
+    r = sqlite3_step(st) == SQLITE_DONE && sqlite3_changes(db) > 0 ? 0 : -1;
+    sqlite3_finalize(st);
+    return r;
+}
+
+int pim_links(const char *kind, const char *uid, PimHit **out)
+{
+    sqlite3 *db = pim_db();
+    sqlite3_stmt *st;
+    PimHit *v = NULL;
+    int n = 0, cap = 0;
+
+    *out = NULL;
+    if (!db)
+        return -1;
+    notes_refresh();                        /* (a note removed: its links gone) */
+    if (sqlite3_prepare_v2(db, "SELECT d.kind, d.uid, d.title, d.detail, d.at, d.allday FROM "
+                           "(SELECT b_kind AS k, b_uid AS u, made FROM link WHERE a_kind = ?1 AND a_uid = ?2 "
+                           "UNION ALL SELECT a_kind, a_uid, made FROM link WHERE b_kind = ?1 AND b_uid = ?2) l "
+                           "JOIN doc d ON d.kind = l.k AND d.uid = l.u GROUP BY d.kind, d.uid "
+                           "ORDER BY min(l.made), d.title", -1, &st, NULL) != SQLITE_OK)
+        return -1;
+    sqlite3_bind_text(st, 1, kind, -1, SQLITE_STATIC);
+    sqlite3_bind_text(st, 2, uid, -1, SQLITE_STATIC);
+    while (sqlite3_step(st) == SQLITE_ROW) {
+        if (n == cap) {
+            PimHit *w = realloc(v, (size_t)(cap = cap ? cap * 2 : 8) * sizeof(PimHit));
+            if (!w) {
+                free(v);
+                sqlite3_finalize(st);
+                return -1;
+            }
+            v = w;
+        }
+        PimHit *h = &v[n++];
+        memset(h, 0, sizeof(*h));
+        copy(h->kind, sizeof(h->kind), (const char *)sqlite3_column_text(st, 0));
+        copy(h->uid, sizeof(h->uid), (const char *)sqlite3_column_text(st, 1));
+        copy(h->title, sizeof(h->title), (const char *)sqlite3_column_text(st, 2));
+        copy(h->detail, sizeof(h->detail), (const char *)sqlite3_column_text(st, 3));
+        h->at = (time_t)sqlite3_column_int64(st, 4);
+        h->allday = sqlite3_column_int(st, 5);
+    }
+    sqlite3_finalize(st);
     *out = v;
     return n;
 }

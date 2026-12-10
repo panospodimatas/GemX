@@ -18,7 +18,7 @@
  *
  * The menus (GEM's bar, under the program's name):
  *   File: New event... ^N, Import..., Export..., Sync now ^R, Account..., Quit ^Q
- *   Edit: Edit event... ^E, Delete event, Find everywhere... Shift+^F
+ *   Edit: Edit event... ^E, Delete event, Find everywhere... Shift+^F, Links... ^L
  *   View: Today ^T, Previous month, Next month
  *
  * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), the month drawn in a paint box; its words its
@@ -57,7 +57,7 @@ static struct {
     AxControl *b_prev, *b_next, *b_today, *b_new, *b_edit, *b_delete;
     AxControl *m_file, *m_new, *m_import, *m_export, *m_sync, *m_account, *m_quit;
     AxControl *m_edit, *m_edit_event, *m_delete_event, *m_view, *m_today, *m_prev, *m_next;
-    AxControl *m_everywhere;
+    AxControl *m_everywhere, *m_links;
     const char *show_due;               /* --show's UID: shown at the first round */
     PimEvents events;
     PimOccurrence *occ;
@@ -645,6 +645,20 @@ static void on_everywhere(AxControl *s, void *d)
     else
         pimui_open_hit(&h);
 }
+
+/* Links (X25c): what the chosen event is linked with (pimui's window); one opened, here or in its program */
+static void on_links(AxControl *s, void *d)
+{
+    PimEvent *e = selected_event();
+    char uid[sizeof(e->uid)], summary[sizeof(e->summary)];
+    PimHit h;
+    if (!e)
+        return;
+    snprintf(uid, sizeof(uid), "%s", e->uid);     /* (the month read again under the window: E not kept) */
+    snprintf(summary, sizeof(summary), "%s", e->summary);
+    if (pimui_links(app.trace ? "CALENDAR" : NULL, PIM_CALENDAR, uid, summary, &h))
+        pimui_go(&h, PIM_CALENDAR, show_uid);
+}
 static void on_sync(AxControl *s, void *d) { pimui_sync(app.sync); }
 static void on_account(AxControl *s, void *d) { pimui_account(app.sync); }
 static void on_prev(AxControl *s, void *d) { show_month(app.year, app.month - 1); }
@@ -910,6 +924,7 @@ static void relabel(AxControl *s, void *d)
     ax_set_caption(app.m_edit_event, T("TXT_EDIT_EVENT_DOTS"));
     ax_set_caption(app.m_delete_event, T("TXT_DELETE_EVENT"));
     ax_set_caption(app.m_everywhere, T("TXT_PIM_FIND_DOTS"));
+    ax_set_caption(app.m_links, T("TXT_PIM_LINKS_DOTS"));
     ax_set_caption(app.m_view, T("TXT_VIEW"));
     ax_set_caption(app.m_today, T("TXT_TODAY"));
     ax_set_caption(app.m_prev, T("TXT_PREV_MONTH"));
@@ -1006,6 +1021,7 @@ static void make_form(void)
     app.m_edit_event = item(app.m_edit, "EditItem", "Ctrl+E", on_edit);
     app.m_delete_event = item(app.m_edit, "DeleteItem", NULL, on_delete);
     app.m_everywhere = item(app.m_edit, "EverywhereItem", "Ctrl+Shift+F", on_everywhere);
+    app.m_links = item(app.m_edit, "LinksItem", "Ctrl+L", on_links);
     app.m_view = item(menu, "ViewMenu", NULL, NULL);
     app.m_today = item(app.m_view, "TodayItem", "Ctrl+T", on_today);
     app.m_prev = item(app.m_view, "PrevItem", NULL, on_prev);

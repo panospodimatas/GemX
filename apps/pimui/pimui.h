@@ -58,6 +58,13 @@ int pimui_find(const char *tag, char *text, size_t n, PimHit *out);
 /* a hit opened in its own program (Calendar, Contacts, Reminders, Notes), started with "--show UID" (shel_write;
  * the bundle beside this program's, else /Applications's): 0, or -1 (said in a message) */
 int pimui_open_hit(const PimHit *h);
+/* the Links window (X25c) of KIND's UID (TITLE its name): the items linked with it (pim_links), Link... (Insert:
+ * the Find window, what is chosen linked), Unlink (Delete), Open (Return, a double click), Close (Escape).  TAG as
+ * pimui_find's ("links of KIND UID: N", "link N KIND TITLE|DETAIL|UID", "linked KIND UID", "unlinked KIND UID",
+ * "chosen KIND UID").  1 and *OUT when one was chosen to open. */
+int pimui_links(const char *tag, const char *kind, const char *uid, const char *title, PimHit *out);
+/* H shown: by SHOW(uid) when it is of KIND (the program's own), else opened in its own program */
+void pimui_go(const PimHit *h, const char *kind, void (*show)(const char *uid));
 /* "--show UID" among a program's arguments: the UID, NULL none */
 const char *pimui_show_arg(int argc, char **argv);
 /* "Event", "Contact", "Reminder", "Note" in the person's language */

@@ -184,6 +184,13 @@ const char *pim_notes_dir(void);
  * malloc'd, NULL when none), or -1; Notes' folder looked at first (a note changed since indexed again) */
 int pim_search(const char *text, int max, PimHit **out);
 
+/* the links (X25c): two items, or an item and a note (by its file's name), linked both ways; 0, -1 (one of them
+ * unknown, or the item itself).  pim_links: the items linked with KIND's UID, the oldest link first, as hits
+ * (free them); -1 an error.  An item's links go when it is deleted, a note's when its file is gone. */
+int pim_link(const char *kind, const char *uid, const char *kind2, const char *uid2);
+int pim_unlink(const char *kind, const char *uid, const char *kind2, const char *uid2);
+int pim_links(const char *kind, const char *uid, PimHit **out);
+
 /* ---- sync: CalDAV (RFC 4791) and CardDAV (RFC 6352) over libcurl (X11d4) ----
  *
  * An account a kind, ~/.config/gemx/pim/KIND.inf (0600, $XDG_CONFIG_HOME's when set): url, user, password --

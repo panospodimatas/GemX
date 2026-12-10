@@ -128,3 +128,35 @@ msgstr ""
 #. %s could not be started.
 msgid "TXT_PIM_NOT_STARTED"
 msgstr ""
+
+#. Links...
+msgid "TXT_PIM_LINKS_DOTS"
+msgstr ""
+
+#. Links
+msgid "TXT_PIM_LINKS_TITLE"
+msgstr ""
+
+#. Linked with %s:
+msgid "TXT_PIM_LINKS_OF"
+msgstr ""
+
+#. Link...
+msgid "TXT_PIM_LINK_DOTS"
+msgstr ""
+
+#. Link
+msgid "TXT_PIM_LINK"
+msgstr ""
+
+#. Link with
+msgid "TXT_PIM_LINK_TITLE"
+msgstr ""
+
+#. Unlink
+msgid "TXT_PIM_UNLINK"
+msgstr ""
+
+#. Nothing linked yet: Link... finds what to link.
+msgid "TXT_PIM_NO_LINKS"
+msgstr ""

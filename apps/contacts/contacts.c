@@ -19,7 +19,7 @@
  *
  * The menus (GEM's bar, under the program's name):
  *   File: New contact ^N, Import..., Export..., Sync now ^R, Account..., Quit ^Q
- *   Edit: Save ^S, Delete contact ^D, Find ^F, Find everywhere... Shift+^F
+ *   Edit: Save ^S, Delete contact ^D, Find ^F, Find everywhere... Shift+^F, Links... ^L
  *
  * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), its words its pack in the bundle (lang/
  * strings.msg, the English, and lang/po/LL.po), in the person's language and again when it changes.  With AXTRACE
@@ -46,7 +46,7 @@ static struct {
     AxControl *given, *family, *org, *title, *email[2], *tel[2], *adr, *bday, *note;
     AxControl *labels[NFIELDS], *search_label, *b_new, *b_delete, *b_save, *b_revert;
     AxControl *m_file, *m_new, *m_import, *m_export, *m_sync, *m_account, *m_quit, *m_edit, *m_save, *m_delete, *m_find;
-    AxControl *m_everywhere;
+    AxControl *m_everywhere, *m_links;
     const char *show_due;               /* --show's UID: shown at the first round */
     PimContacts people;
     size_t shown[SHOWN_MAX];            /* the list's rows: their contacts */
@@ -389,6 +389,20 @@ static void find_everywhere(const char *text)
 
 static void on_everywhere(AxControl *s, void *d) { find_everywhere(ax_text(app.search)); }
 
+/* Links (X25c): what this contact is linked with (pimui's window); one opened, here or in its program */
+static void on_links(AxControl *s, void *d)
+{
+    PimContact *c = app.current[0] ? find(app.current) : NULL;
+    char name[256], uid[sizeof(c->uid)];
+    PimHit h;
+    if (!c)
+        return;                         /* (a card not saved yet: nothing to link) */
+    name_of(c, name, sizeof(name));
+    snprintf(uid, sizeof(uid), "%s", c->uid);     /* (the cards read again under the window: C not kept) */
+    if (pimui_links(app.trace ? "CONTACTS" : NULL, PIM_CONTACTS, uid, name, &h))
+        pimui_go(&h, PIM_CONTACTS, show_uid);
+}
+
 /* Return in the search field: its words searched everywhere */
 static void on_search_key(AxControl *s, uint16_t *key, unsigned shift, void *d)
 {
@@ -529,6 +543,7 @@ static void relabel(AxControl *s, void *d)
     ax_set_caption(app.m_delete, T("TXT_DELETE_CONTACT"));
     ax_set_caption(app.m_find, T("TXT_FIND"));
     ax_set_caption(app.m_everywhere, T("TXT_PIM_FIND_DOTS"));
+    ax_set_caption(app.m_links, T("TXT_PIM_LINKS_DOTS"));
     if (s)                              /* (a language changed: the list's words too) */
         fill_list();
 }
@@ -634,6 +649,7 @@ static void make_form(void)
     app.m_delete = item(app.m_edit, "DeleteItem", "Ctrl+D", on_delete);
     app.m_find = item(app.m_edit, "FindItem", "Ctrl+F", on_find);
     app.m_everywhere = item(app.m_edit, "EverywhereItem", "Ctrl+Shift+F", on_everywhere);
+    app.m_links = item(app.m_edit, "LinksItem", "Ctrl+L", on_links);
     ax_set_menu(f, menu);
 
     app.timer = ax_create(AX_TIMER, f, "Tick");

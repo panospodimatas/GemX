@@ -61,6 +61,14 @@ static const char *const i_words[][2] = {
     { "TXT_PIM_REMINDER", "Reminder" },
     { "TXT_PIM_NOTE", "Note" },
     { "TXT_PIM_NOT_STARTED", "%s could not be started." },
+    { "TXT_PIM_LINKS_DOTS", "Links..." },
+    { "TXT_PIM_LINKS_TITLE", "Links" },
+    { "TXT_PIM_LINKS_OF", "Linked with %s:" },
+    { "TXT_PIM_LINK_DOTS", "Link..." },
+    { "TXT_PIM_LINK", "Link" },
+    { "TXT_PIM_LINK_TITLE", "Link with" },
+    { "TXT_PIM_UNLINK", "Unlink" },
+    { "TXT_PIM_NO_LINKS", "Nothing linked yet: Link... finds what to link." },
 };
 
 static int i_words_in, i_modals;
@@ -471,9 +479,10 @@ static void f_key(AxControl *s, uint16_t *key, unsigned shift, void *d)
     }
 }
 
-int pimui_find(const char *tag, char *text, size_t n, PimHit *out)
+/* the Find window; LINKING: to choose what to link (its title and first button say so) */
+static int find_modal(const char *tag, char *text, size_t n, PimHit *out, int linking)
 {
-    const char *names[] = { T("TXT_PIM_OPEN"), T("TXT_PIM_CLOSE") };
+    const char *names[] = { T(linking ? "TXT_PIM_LINK" : "TXT_PIM_OPEN"), T("TXT_PIM_CLOSE") };
     AxControl *f, *l, *timer;
     int r, k;
 
@@ -482,7 +491,7 @@ int pimui_find(const char *tag, char *text, size_t n, PimHit *out)
     fnd.tag = tag;
     f = fnd.form = ax_create(AX_FORM, NULL, "FindForm");
     ax_set_border_style(f, AX_BSDIALOG);
-    ax_set_caption(f, T("TXT_PIM_FIND_TITLE"));
+    ax_set_caption(f, T(linking ? "TXT_PIM_LINK_TITLE" : "TXT_PIM_FIND_TITLE"));
     l = ax_create(AX_LABEL, f, "FindLabel");
     ax_set_bounds(l, 14, 17, 60, 20);
     ax_set_caption(l, T("TXT_PIM_FIND_LABEL"));
@@ -522,6 +531,168 @@ int pimui_find(const char *tag, char *text, size_t n, PimHit *out)
         f_trace("find closed");
     fnd.tag = NULL;
     return r;
+}
+
+int pimui_find(const char *tag, char *text, size_t n, PimHit *out)
+{
+    return find_modal(tag, text, n, out, 0);
+}
+
+/* ---- the links: the Links window (X25c) ---- */
+
+static struct {
+    AxControl *form, *list, *none, *unlink;
+    PimHit *hits;
+    int n;
+    const char *tag, *kind, *uid;
+} lnk;
+
+static void l_trace(const char *fmt, ...)
+{
+    va_list ap;
+    if (!lnk.tag)
+        return;
+    va_start(ap, fmt);
+    printf("%s: ", lnk.tag);
+    vprintf(fmt, ap);
+    printf("\n");
+    fflush(stdout);
+    va_end(ap);
+}
+
+static void l_fill(int keep)
+{
+    char row[700];
+    free(lnk.hits);
+    lnk.hits = NULL;
+    lnk.n = pim_links(lnk.kind, lnk.uid, &lnk.hits);
+    if (lnk.n < 0)
+        lnk.n = 0;
+    ax_begin_update(lnk.form);
+    ax_items_clear(lnk.list);
+    for (int k = 0; k < lnk.n; k++) {
+        f_row(&lnk.hits[k], row, sizeof(row));
+        ax_items_add(lnk.list, row);
+    }
+    if (lnk.n)
+        ax_set_item_index(lnk.list, keep >= 0 && keep < lnk.n ? keep : keep >= lnk.n ? lnk.n - 1 : 0);
+    pimui_label_text(lnk.none, lnk.n ? "" : T("TXT_PIM_NO_LINKS"));
+    ax_set_enabled(lnk.unlink, lnk.n > 0);
+    ax_end_update(lnk.form);
+    l_trace("links of %s %s: %d", lnk.kind, lnk.uid, lnk.n);
+    for (int k = 0; k < lnk.n && k < 20; k++)
+        l_trace("link %d %s %s|%s|%s", k + 1, lnk.hits[k].kind, lnk.hits[k].title, lnk.hits[k].detail, lnk.hits[k].uid);
+}
+
+static void l_link(AxControl *s, void *d)
+{
+    char q[200] = "";
+    PimHit h;
+    if (!find_modal(lnk.tag, q, sizeof(q), &h, 1))
+        return;
+    if (pim_link(lnk.kind, lnk.uid, h.kind, h.uid) == 0)
+        l_trace("linked %s %s", h.kind, h.uid);
+    else
+        l_trace("not linked %s %s", h.kind, h.uid);     /* (the item itself) */
+    l_fill(lnk.n);                          /* (the new one chosen: the last) */
+    ax_set_focus(lnk.list);
+}
+
+static void l_unlink(AxControl *s, void *d)
+{
+    int k = ax_item_index(lnk.list);
+    if (k < 0 || k >= lnk.n)
+        return;
+    if (pim_unlink(lnk.kind, lnk.uid, lnk.hits[k].kind, lnk.hits[k].uid) == 0)
+        l_trace("unlinked %s %s", lnk.hits[k].kind, lnk.hits[k].uid);
+    l_fill(k);
+    ax_set_focus(lnk.list);
+}
+
+static void l_choose(AxControl *s, void *d)
+{
+    if (ax_item_index(lnk.list) >= 0)
+        ax_set_modal_result(lnk.form, MR0);
+}
+
+/* in the list: Insert links, Delete unlinks (the buttons' keys) */
+static void l_key(AxControl *s, uint16_t *key, unsigned shift, void *d)
+{
+    int scan = *key >> 8;
+    if (scan == 0x52) {
+        *key = 0;
+        l_link(s, d);
+    } else if (scan == 0x53) {
+        *key = 0;
+        l_unlink(s, d);
+    }
+}
+
+static AxControl *l_button(AxControl *f, const char *name, const char *text, int x, int y, AxNotifyEvent fn)
+{
+    AxControl *b = ax_create(AX_BUTTON, f, name);
+    int w = ax_canvas_text_width(text) + 28;
+    ax_set_bounds(b, x, y, w < 90 ? 90 : w, 28);
+    ax_set_caption(b, text);
+    ax_on_click(b, fn, NULL);
+    return b;
+}
+
+int pimui_links(const char *tag, const char *kind, const char *uid, const char *title, PimHit *out)
+{
+    const char *names[] = { T("TXT_PIM_OPEN"), T("TXT_PIM_CLOSE") };
+    char text[400];
+    AxControl *f, *l, *b;
+    int r, k;
+
+    i_load_words();
+    memset(&lnk, 0, sizeof(lnk));
+    lnk.tag = tag;
+    lnk.kind = kind;
+    lnk.uid = uid;
+    f = lnk.form = ax_create(AX_FORM, NULL, "LinksForm");
+    ax_set_border_style(f, AX_BSDIALOG);
+    ax_set_caption(f, T("TXT_PIM_LINKS_TITLE"));
+    l = ax_create(AX_LABEL, f, "LinksLabel");
+    ax_set_bounds(l, 14, 14, 492, 18);
+    snprintf(text, sizeof(text), T("TXT_PIM_LINKS_OF"), title && title[0] ? title : "...");
+    ax_set_caption(l, text);
+    lnk.list = ax_create(AX_LISTBOX, f, "Links");
+    ax_set_bounds(lnk.list, 14, 38, 492, 240);
+    ax_on_dbl_click(lnk.list, l_choose, NULL);
+    ax_on_key_down(lnk.list, l_key, NULL);
+    lnk.none = ax_create(AX_LABEL, f, "LinksNone");
+    ax_set_bounds(lnk.none, 14, 284, 492, 18);
+    b = l_button(f, "LinkButton", T("TXT_PIM_LINK_DOTS"), 14, 310, l_link);
+    lnk.unlink = l_button(f, "UnlinkButton", T("TXT_PIM_UNLINK"), 14 + ax_width(b) + 8, 310, l_unlink);
+    i_buttons(f, 2, names, 506, 310);
+    ax_set_client_size(f, 520, 310 + 28 + 14);
+    l_fill(0);
+    ax_set_focus(lnk.list);
+    l_trace("links window");
+    r = pimui_modal(f);
+    k = ax_item_index(lnk.list);
+    r = r == MR0 && k >= 0 && k < lnk.n;
+    if (r && out)
+        *out = lnk.hits[k];
+    ax_free(f);
+    free(lnk.hits);
+    lnk.hits = NULL;
+    if (r)
+        l_trace("chosen %s %s", out ? out->kind : "", out ? out->uid : "");
+    else
+        l_trace("links closed");
+    lnk.tag = NULL;
+    return r;
+}
+
+/* a hit: KIND's own shown by SHOW, another opened in its program */
+void pimui_go(const PimHit *h, const char *kind, void (*show)(const char *uid))
+{
+    if (!strcmp(h->kind, kind))
+        show(h->uid);
+    else
+        pimui_open_hit(h);
 }
 
 /* the bundle of KIND's program: beside this program's own (a gate's copies in /tmp/axapps), else /Applications */

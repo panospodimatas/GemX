@@ -18,7 +18,7 @@
  *
  * The menus (GEM's bar, under the program's name):
  *   File: New note ^N, Quit ^Q
- *   Edit: Save ^S, Find ^F, Find everywhere... Shift+^F, Delete note ^D
+ *   Edit: Save ^S, Find ^F, Find everywhere... Shift+^F, Links... ^L, Delete note ^D
  *
  * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), its words its pack in the bundle (lang/
  * strings.msg, the English, and lang/po/LL.po), in the person's language and again when it changes.  With AXTRACE
@@ -54,7 +54,7 @@ typedef struct {
 
 static struct {
     AxControl *form, *search, *search_label, *text, *list, *count, *timer, *b_new, *b_delete;
-    AxControl *m_file, *m_new, *m_quit, *m_edit, *m_save, *m_find, *m_delete, *m_everywhere;
+    AxControl *m_file, *m_new, *m_quit, *m_edit, *m_save, *m_find, *m_delete, *m_everywhere, *m_links;
     const char *show_due;               /* --show's note: shown at the first round */
     Note *notes;
     size_t nnotes;
@@ -548,6 +548,25 @@ static void find_everywhere(const char *text)
 
 static void on_everywhere(AxControl *s, void *d) { find_everywhere(ax_text(app.search)); }
 
+/* Links (X25c): what this note is linked with (pimui's window; a note by its file's name); one opened, here or
+ * in its program */
+static void on_links(AxControl *s, void *d)
+{
+    char name[256], title[256];
+    PimHit h;
+    int r;
+    flush();                            /* (a new note written first: then it has its name) */
+    if (!app.current[0])
+        return;
+    snprintf(name, sizeof(name), "%s", app.current);
+    snprintf(title, sizeof(title), "%.*s", (int)(strlen(name) > 3 ? strlen(name) - 3 : strlen(name)), name);
+    app.busy++;
+    r = pimui_links(app.trace ? "NOTES" : NULL, PIM_NOTES, name, title, &h);
+    app.busy--;
+    if (r)
+        pimui_go(&h, PIM_NOTES, show_note);
+}
+
 /* Return in the search field: its words searched everywhere */
 static void on_search_key(AxControl *s, uint16_t *key, unsigned shift, void *d)
 {
@@ -647,6 +666,7 @@ static void relabel(AxControl *s, void *d)
     ax_set_caption(app.m_save, T("TXT_SAVE"));
     ax_set_caption(app.m_find, T("TXT_FIND"));
     ax_set_caption(app.m_everywhere, T("TXT_PIM_FIND_DOTS"));
+    ax_set_caption(app.m_links, T("TXT_PIM_LINKS_DOTS"));
     ax_set_caption(app.m_delete, T("TXT_DELETE_NOTE"));
     if (s)                              /* (a language changed: the count's words too) */
         fill_list();
@@ -714,6 +734,7 @@ static void make_form(void)
     app.m_save = item(app.m_edit, "SaveItem", "Ctrl+S", on_save);
     app.m_find = item(app.m_edit, "FindItem", "Ctrl+F", on_find);
     app.m_everywhere = item(app.m_edit, "EverywhereItem", "Ctrl+Shift+F", on_everywhere);
+    app.m_links = item(app.m_edit, "LinksItem", "Ctrl+L", on_links);
     app.m_delete = item(app.m_edit, "DeleteItem", "Ctrl+D", on_delete);
     ax_set_menu(f, menu);
 

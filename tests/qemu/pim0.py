@@ -22,6 +22,8 @@
 #   - the search (X25b): a word's start, any case, accents or none (Greek's too, a final s), every word wanted;
 #     a contact, a reminder and a note found together, a title's match first; a note changed or removed, an
 #     event deleted: out of it; a sync's conflict not in it; a version 1 pim.db indexed when opened.
+#   - the links (X25c): a contact with a reminder, a note and an event, each side seeing the other, one row however
+#     made, none with itself or with what is not there; unlinked; an event deleted, a note removed: their links gone.
 import os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -387,9 +389,54 @@ def main(argv):
                            'CAST(readfile(\'/tmp/v1.vcf\') AS TEXT), 0); PRAGMA user_version = 1" && '
                            'XDG_DATA_HOME=/tmp/v1 ~/pimt search oldvers; '
                            'echo "version $(sqlite3 %s/pim.db "PRAGMA user_version")"' % (v1, v1, v1), timeout=60)
-        check('a version 1 pim.db (X25a) indexed when opened, version 2 after',
+        check('a version 1 pim.db (X25a) indexed when opened, version 3 after (X25c: the links)',
               ok and re.search(r'^contacts\|Vera Oldversion\|\|v1-card@gemx$', out, re.M) and
-              re.search(r'^version 2$', out, re.M), out)
+              re.search(r'^version 3$', out, re.M), out)
+
+        # ---- the links (X25c) ----
+        ok = put(r"""A=$(~/pimt search lovelace | grep "^contacts|Ada Lovelace|" | cut -d"|" -f4)
+T=$(~/pimt add-todo "Buy the Engine book")
+printf "# Garden\n\nRoses by the gate.\n" > ~/Documents/Notes/Garden.md
+E=$(~/pimt add-event "Picnic with Ada" "2026-12-05 12:00" "2026-12-05 14:00")
+rows() { echo "$1 $(sqlite3 ~/.local/share/gemx/pim/pim.db 'SELECT count(*) FROM link')"; }
+rows before
+~/pimt link contacts "$A" reminders "$T" && echo linked1
+~/pimt link notes Garden.md contacts "$A" && echo linked2
+~/pimt link calendar "$E" contacts "$A" && echo linked3
+~/pimt link reminders "$T" contacts "$A" && echo again
+~/pimt link contacts "$A" contacts "$A" || echo self
+~/pimt link contacts "$A" notes Nothing.md || echo unknown
+rows rows
+echo "== a"; ~/pimt links contacts "$A"
+echo "== b"; ~/pimt links reminders "$T"
+echo "== c"; ~/pimt links notes Garden.md
+echo "== x"
+~/pimt unlink contacts "$A" reminders "$T" && echo unlinked
+~/pimt unlink contacts "$A" reminders "$T" || echo "not twice"
+echo "== d"; ~/pimt links contacts "$A"
+echo "== x"
+~/pimt delete-event "$E" && rm ~/Documents/Notes/Garden.md && echo gone
+echo "== e"; ~/pimt links contacts "$A"
+echo "== f"; ~/pimt links reminders "$T"
+echo "== x"
+rows after
+""".encode(), '/tmp/links.sh', '755')
+        r, out = base0.ssh('/tmp/links.sh', timeout=60)
+        a, d = lines(part(out, 'a')), lines(part(out, 'd'))
+        check('links: a contact with a reminder, a note and an event, seen from each side, once however made; not '
+              'with itself or what is not there',
+              ok and all(re.search(r'^%s$' % w, out, re.M) for w in ('before 0', 'linked1', 'linked2', 'linked3',
+                                                                     'again', 'self', 'unknown', 'rows 3')) and
+              [l.rsplit('|', 1)[0] for l in a] == ['reminders|Buy the Engine book|',
+                                                   'notes|Garden|Roses by the gate.',
+                                                   'calendar|Picnic with Ada|'] and
+              lines(part(out, 'b'))[:1] == lines(part(out, 'c'))[:1] and
+              lines(part(out, 'b'))[0].startswith('contacts|Ada Lovelace|Analytical Engines, Ltd.|') and
+              len(lines(part(out, 'b'))) == 1 and len(lines(part(out, 'c'))) == 1, out)
+        check('a link unlinked; an event deleted and a note removed: their links gone',
+              re.search(r'^unlinked$', out, re.M) and re.search(r'^not twice$', out, re.M) and
+              d == a[1:] and re.search(r'^gone$', out, re.M) and '== e\n== f\n== x' in out and
+              re.search(r'^after 0$', out, re.M), out)
 
         # ---- back to UTC ----
         c4, o4 = admin('DELETE TIMEZONE')

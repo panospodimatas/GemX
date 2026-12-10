@@ -18,6 +18,9 @@
  *
  * user_version 2 (X25b): doc and search, the search's (search.c); an item indexed as it is written, a version 1
  * pim.db's every item indexed when this libpim first opens it.
+ *
+ * user_version 3 (X25c): link, two items (or notes) linked, by kind and UID, the pair in either order; an item's
+ * links gone with it (search.c).
  */
 #define _GNU_SOURCE
 #include "pim.h"
@@ -33,7 +36,7 @@
 #include <sys/stat.h>
 #include <time.h>
 
-#define SCHEMA_VERSION 2
+#define SCHEMA_VERSION 3
 
 /* each thread its own connection, closed when the thread ends: one connection's transactions are not a
  * thread's own (pimui syncs on a thread while the app saves on its main one); WAL keeps them apart */
@@ -246,6 +249,16 @@ sqlite3 *pim_db(void)
         }
         pim_index_all();
         exec("PRAGMA user_version = 2");
+    }
+    if (was >= 0 && was < 3) {                /* (3, X25c: the links) */
+        if (exec("CREATE TABLE IF NOT EXISTS link(a_kind TEXT NOT NULL, a_uid TEXT NOT NULL, b_kind TEXT NOT NULL, "
+                 "b_uid TEXT NOT NULL, made INTEGER NOT NULL, PRIMARY KEY(a_kind, a_uid, b_kind, b_uid)) WITHOUT ROWID;"
+                 "CREATE INDEX IF NOT EXISTS link_b ON link(b_kind, b_uid);"
+                 "CREATE INDEX IF NOT EXISTS doc_uid ON doc(kind, uid)") != 0) {
+            exec("ROLLBACK");
+            goto fail;
+        }
+        exec("PRAGMA user_version = 3");
     }
     if (user_version() != SCHEMA_VERSION) {
         fprintf(stderr, "libpim: %s: version %d, this libpim knows %d\n", db_path, user_version(), SCHEMA_VERSION);

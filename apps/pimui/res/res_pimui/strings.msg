@@ -31,3 +31,11 @@ TXT_PIM_CONTACT         Contact
 TXT_PIM_REMINDER        Reminder
 TXT_PIM_NOTE            Note
 TXT_PIM_NOT_STARTED     %s could not be started.
+TXT_PIM_LINKS_DOTS      Links...
+TXT_PIM_LINKS_TITLE     Links
+TXT_PIM_LINKS_OF        Linked with %s:
+TXT_PIM_LINK_DOTS       Link...
+TXT_PIM_LINK            Link
+TXT_PIM_LINK_TITLE      Link with
+TXT_PIM_UNLINK          Unlink
+TXT_PIM_NO_LINKS        Nothing linked yet: Link... finds what to link.

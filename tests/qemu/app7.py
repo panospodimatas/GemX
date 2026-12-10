@@ -18,6 +18,9 @@
 #     done found, screenshot), Open starts Reminders with it shown (--show, the done ones shown with it); Find.gbx
 #     (the Desktop's File > Find everywhere) started with a word of a note: Open starts Notes with that note
 #     shown, Escape ends Find.
+#   - the links (X25c): there, Ctrl+L, the note's Links window; Insert, Find to link, "taxes", Return: the reminder
+#     linked (screenshot, pim.db's link row); Return opens it in Reminders, whose Ctrl+L shows the same link from
+#     the other side; Delete unlinks it.
 # Screenshots in out\app7.
 import os, re, shutil, sys, time
 
@@ -264,8 +267,56 @@ def main(argv):
         check('Open: Notes started with that note shown (--show "Ideas for 2027.md", a name with blanks)',
               re.search(r'^FIND: chosen notes Ideas for 2027\.md$', text[n0:], re.M) and len(after) == 2 and
               re.search(r'^NOTES: showing "Ideas for 2027"$', after[1], re.M), text[-500:])
+        # ---- the links (X25c): the note linked with a reminder, the link opened ----
         n0 = len(text)
         time.sleep(1)
+        key(('ctrl', 'l'))
+        text = wait_log(log, r'^NOTES: links window$', 20, n0)
+        time.sleep(1)
+        key('insert')
+        text = wait_log(log, r'^NOTES: find window$', 20, n0)
+        time.sleep(1)
+        typed('taxes')
+        text = wait_log(log, r'^NOTES: hit 1 reminders File taxes', 20, n0)
+        time.sleep(1)
+        key('ret')
+        text = wait_log(log, r'^NOTES: link 1 ', 20, n0)
+        time.sleep(1.5)
+        shot('links')
+        r, out = base0.ssh('sqlite3 %s "SELECT a_kind, a_uid, b_kind, b_uid FROM link"' % pim0.DB, timeout=30)
+        check("Ctrl+L: the note's Links, none; Insert: Find (to link), \"taxes\", Return: the reminder linked",
+              re.search(r'^NOTES: links of notes Ideas for 2027\.md: 0$', text[n0:], re.M) and
+              re.search(r'^NOTES: linked reminders taxes@app7$', text[n0:], re.M) and
+              re.search(r'^NOTES: link 1 reminders File taxes\|\|taxes@app7$', text[n0:], re.M) and
+              out.strip() == 'notes|Ideas for 2027.md|reminders|taxes@app7', text[-600:] + out)
+        n0 = len(text)
+        key('ret')
+        text = wait_log(log, r'^REMINDERS: showing "File taxes"$', 60, n0)
+        check('Open (Return): the linked reminder shown in Reminders',
+              re.search(r'^NOTES: chosen reminders taxes@app7$', text[n0:], re.M) and
+              re.search(r'^REMINDERS: showing "File taxes"$', text[n0:], re.M), text[-500:])
+        n0 = len(text)
+        time.sleep(1)
+        key(('ctrl', 'l'))
+        text = wait_log(log, r'^REMINDERS: links window$', 20, n0)
+        time.sleep(1)
+        key('delete')
+        text = wait_log(log, r'^REMINDERS: links of reminders taxes@app7: 0$', 20, n0)
+        time.sleep(1)
+        key('esc')
+        text = wait_log(log, r'^REMINDERS: links closed$', 20, n0)
+        r, out = base0.ssh('sqlite3 %s "SELECT count(*) FROM link"' % pim0.DB, timeout=30)
+        check("Reminders' Ctrl+L: the same link from the other side; Delete: unlinked; Escape",
+              re.search(r'^REMINDERS: link 1 notes Ideas for 2027\|A garden in Kifisia\.\|Ideas for 2027\.md$',
+                        text[n0:], re.M) and
+              re.search(r'^REMINDERS: unlinked notes Ideas for 2027\.md$', text[n0:], re.M) and out.strip() == '0',
+              text[-600:] + out)
+        n0 = len(text)
+        time.sleep(1)
+        key(('ctrl', 'q'))
+        wait_log(log, r'^REMINDERS: ended$', 30, n0)
+        time.sleep(1)
+        n0 = len(text)
         key(('ctrl', 'q'))
         wait_log(log, r'^NOTES: ended$', 30, n0)
         time.sleep(1)
