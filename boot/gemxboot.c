@@ -16,6 +16,14 @@
  * If the picture cannot be read it starts the kernel all the same; if the kernel cannot, it returns the
  * error to the firmware, which goes on to its next entry (a trial's BootNext then falls back).
  *
+ * X24d: on a disk, GemX's boot block (sector 40, init/update.c's; the one GemX's BIOS loader reads, X24e) has the
+ * last word, for firmware that does not start GemX's boot entries -- a Mac's starts the disk's removable path, and
+ * neither BootOrder nor BootNext moves it.  A slot once in the block is started whatever this program's name, and
+ * taken off the block first (a trial that fails starts the first slot again); started through the removable path,
+ * the block's slot first.  Their kernels are EFI\GEMX\KERNELA.EFI and KERNELB.EFI; with no block, or one it cannot
+ * read, or a kernel not there, it starts the one named after itself as before.  The block is read through the
+ * disk's Block IO (the volume's device path up to its partition's node), at its byte 20480 whatever the sector size.
+ *
  * Freestanding: its own UEFI declarations (the specification's tables, only what is used) and its own
  * inflate (RFC 1950/1951), built by tools/efiboot.py with clang for x86_64/aarch64-unknown-windows and
  * lld's PE linker.
@@ -53,7 +61,8 @@ struct boot_services {
 	void *create_event, *set_timer, *wait_for_event, *signal_event, *close_event, *check_event;
 	void *install_protocol_interface, *reinstall_protocol_interface, *uninstall_protocol_interface;
 	status_t (EFIAPI *handle_protocol)(handle_t h, const guid_t *g, void **iface);
-	void *reserved, *register_protocol_notify, *locate_handle, *locate_device_path;
+	void *reserved, *register_protocol_notify, *locate_handle;
+	status_t (EFIAPI *locate_device_path)(const guid_t *g, u8 **path, handle_t *dev);
 	void *install_configuration_table;
 	status_t (EFIAPI *load_image)(u8 boot_policy, handle_t parent, void *path, void *src, uintn size, handle_t *img);
 	status_t (EFIAPI *start_image)(handle_t img, uintn *exit_size, char16 **exit_data);
@@ -122,10 +131,26 @@ struct gop {
 };
 #define BLT_BUFFER_TO_VIDEO	2
 
+struct block_media {
+	u32 media_id;
+	u8 removable, present, logical_partition, read_only, write_caching;
+	u32 block_size, io_align;
+	u64 last_block;
+};
+struct block_io {
+	u64 revision;
+	struct block_media *media;
+	void *reset;
+	status_t (EFIAPI *read_blocks)(struct block_io *self, u32 media_id, u64 lba, uintn size, void *buf);
+	status_t (EFIAPI *write_blocks)(struct block_io *self, u32 media_id, u64 lba, uintn size, void *buf);
+	status_t (EFIAPI *flush_blocks)(struct block_io *self);
+};
+
 static const guid_t LOADED_IMAGE = { 0x5b1b31a1, 0x9562, 0x11d2, { 0x8e, 0x3f, 0x00, 0xa0, 0xc9, 0x69, 0x72, 0x3b } };
 static const guid_t SIMPLE_FS = { 0x964e5b22, 0x6459, 0x11d2, { 0x8e, 0x39, 0x00, 0xa0, 0xc9, 0x69, 0x72, 0x3b } };
 static const guid_t DEVICE_PATH = { 0x09576e91, 0x6d3f, 0x11d2, { 0x8e, 0x39, 0x00, 0xa0, 0xc9, 0x69, 0x72, 0x3b } };
 static const guid_t GOP = { 0x9042a9de, 0x23dc, 0x4a38, { 0x96, 0xfb, 0x7a, 0xde, 0xd0, 0x80, 0x51, 0x6a } };
+static const guid_t BLOCK_IO = { 0x964e5b21, 0x6459, 0x11d2, { 0x8e, 0x39, 0x00, 0xa0, 0xc9, 0x69, 0x72, 0x3b } };
 /* GemX's own variables: GemXBoot-8a3c51e2-4d6b-4f0e-9b27-31c6e45a70d8 (init/bootscreen.c reads it) */
 static const guid_t GEMX_VARS = { 0x8a3c51e2, 0x4d6b, 0x4f0e, { 0x9b, 0x27, 0x31, 0xc6, 0xe4, 0x5a, 0x70, 0xd8 } };
 
@@ -575,6 +600,75 @@ static void *file_device_path(handle_t device, const char16 *path)
 	return out;
 }
 
+/* ---- the boot block (X24d) ---- */
+
+#define BLOCK_AT	(40 * 512)	/* its place on the disk, bytes (init/update.c's BIOS_BLOCK_LBA) */
+
+/* the disk the volume is a partition of: its device path up to the partition's node, that path's Block IO */
+static struct block_io *volume_disk(handle_t device)
+{
+	u8 *dp = 0, *p, *copy, *q;
+	handle_t h;
+	struct block_io *b = 0;
+
+	if (bs->handle_protocol(device, &DEVICE_PATH, (void **)&dp) || !dp)
+		return 0;
+	for (p = dp; !(p[0] == 0x7f && p[1] == 0xff) && p[0] != 4; p += p[2] | p[3] << 8)
+		if ((p[2] | p[3] << 8) < 4)
+			return 0;
+	if (p[0] != 4 || p[1] != 1)		/* a hard drive's partition */
+		return 0;
+	uintn len = (uintn)(p - dp);
+	if (!(copy = q = alloc(len + 4)))
+		return 0;
+	memcpy(copy, dp, len);
+	copy[len] = 0x7f, copy[len + 1] = 0xff, copy[len + 2] = 4, copy[len + 3] = 0;
+	if (bs->locate_device_path(&BLOCK_IO, &q, &h) || !(q[0] == 0x7f && q[1] == 0xff) ||
+	    bs->handle_protocol(h, &BLOCK_IO, (void **)&b) || !b || !b->media || b->media->logical_partition)
+		b = 0;
+	bs->free_pool(copy);
+	return b;
+}
+
+/* the slot the block says to start: its slot once, taken off it before (not started if that cannot be written:
+ * it would be tried again and again), else, through the removable path (fallback), its slot first; -1 none */
+static int block_slot(handle_t device, int fallback)
+{
+	struct block_io *b = volume_disk(device);
+	int slot = -1;
+
+	if (!b)
+		return -1;
+	u32 bsz = b->media->block_size, al = b->media->io_align > 1 ? b->media->io_align : 1;
+	if (bsz < 512 || bsz > 65536 || (bsz & (bsz - 1)))
+		return -1;
+	u64 lba = BLOCK_AT / bsz;
+	uintn at = BLOCK_AT % bsz;
+	u8 *raw = alloc(bsz + al), *buf;
+	if (!raw)
+		return -1;
+	buf = (u8 *)(((uintn)raw + al - 1) / al * al);
+	static const char magic[8] = { 'G', 'E', 'M', 'X', 'B', 'O', 'O', 'T' };
+	int ok = !b->read_blocks(b, b->media->media_id, lba, bsz, buf) && buf[at + 8] == 1;
+	for (int i = 0; ok && i < 8; i++)
+		ok = buf[at + i] == (u8)magic[i];
+	if (ok) {
+		u8 first = buf[at + 9], next = buf[at + 10];
+		if (next <= 1) {
+			buf[at + 10] = 0xff;
+			if (!b->write_blocks(b, b->media->media_id, lba, bsz, buf)) {
+				if (b->flush_blocks)
+					b->flush_blocks(b);
+				slot = next;
+			}
+		}
+		if (slot < 0 && fallback && first <= 1)
+			slot = first;
+	}
+	bs->free_pool(raw);
+	return slot;
+}
+
 status_t efi_main(handle_t image, struct system_table *systab)
 {
 	struct loaded_image *li;
@@ -597,10 +691,21 @@ status_t efi_main(handle_t image, struct system_table *systab)
 		return E_NOT_FOUND;
 	}
 	void *k = 0;
-	int n = 0;
+	int n = 0, cd = on_cd(li->device);
 	while (path[n])
 		n++;
-	if (on_cd(li->device) && n >= 10 && same(path + n - 10, "KERNEL.EFI") && n + 2 < 256) {
+	if (!cd) {				/* X24d: the disk's boot block */
+		int named = n >= 11 && (same(path + n - 11, "KERNELA.EFI") || same(path + n - 11, "KERNELB.EFI"));
+		int s = block_slot(li->device, !named);
+		if (s >= 0) {
+			char16 bp[] = u"\\EFI\\GEMX\\KERNELA.EFI";
+			bp[16] = (char16)('A' + s);
+			if ((k = read_file(root, bp, &size)))
+				for (n = 0; (path[n] = bp[n]); n++)
+					;
+		}
+	}
+	if (!k && cd && n >= 10 && same(path + n - 10, "KERNEL.EFI") && n + 2 < 256) {
 		path[n - 4] = 'C', path[n - 3] = 'D', path[n - 2] = '.', path[n - 1] = 'E';
 		path[n] = 'F', path[n + 1] = 'I', path[n + 2] = 0;	/* KERNEL.EFI -> KERNELCD.EFI */
 		k = read_file(root, path, &size);

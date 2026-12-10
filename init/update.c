@@ -62,7 +62,11 @@
  *	partition is mounted at /run/esp only while it changes.
  *	On a PC without UEFI (X24e) the boot entries are GemX's BIOS code and its
  *	boot block on the disk instead (boot/biosmbr.S, boot/gemxbios.S): the
- *	slot first and a slot once, kept by the same commands.
+ *	slot first and a slot once, kept by the same commands.  So on a Mac
+ *	(X24d): its firmware starts the disk's removable path whatever BootOrder
+ *	and BootNext say, and the boot program there reads the block.  A slot once
+ *	is put in the block on every machine (the boot program takes it off, and
+ *	this program at the start if the firmware's BootNext was used instead).
  *	A trial is kept in /var/db/update/state (Data): "trial = SLOT", "from =
  *	SLOT", "version = ..."; a slot whose trial failed is "failed = SLOT" until
  *	a new system is written into it.  What happens is said on the output and
@@ -530,6 +534,30 @@ static int bios_machine(void)
 	return b;
 }
 
+/* X24d: a Mac's firmware (DMI's maker Apple) starts the disk's removable path, BootOrder and BootNext unread */
+static int apple_firmware(void)
+{
+	static int a = -1;
+
+	if (a < 0) {
+		char v[64] = "";
+		FILE *f = fopen("/sys/class/dmi/id/sys_vendor", "r");
+		if (f) {
+			if (!fgets(v, sizeof(v), f))
+				v[0] = 0;
+			fclose(f);
+		}
+		a = !bios_machine() && strncmp(v, "Apple", 5) == 0;
+	}
+	return a;
+}
+
+/* the boot block is the firmware's order and its next start: a BIOS's, a Mac's */
+static int block_machine(void)
+{
+	return bios_machine() || apple_firmware();
+}
+
 static int disk_open(int flags)
 {
 	char dev[64];
@@ -661,10 +689,13 @@ static int next_once(int k)
 	int first, next;
 	uint32_t esp_at;
 
-	if (bios_machine())
+	if (block_machine())
 		return block_read(&first, &next, &esp_at) != 0 ? -1 : block_write(first, k);
 	uint16_t n = SLOT_ENTRY[k];
-	return var_write("BootNext", &n, 2);
+	int rc = var_write("BootNext", &n, 2);
+	if (rc == 0 && block_read(&first, &next, &esp_at) == 0 && next != k)
+		block_write(first, k);		/* (X24d: whatever the firmware starts, the boot program reads it) */
+	return rc;
 }
 
 /* the slot started once at the next start: 0, 1, -1 none, 2 another of the firmware's entries */
@@ -674,7 +705,7 @@ static int next_slot(void)
 	uint32_t esp_at;
 	uint16_t n;
 
-	if (bios_machine())
+	if (block_machine())
 		return block_read(&first, &next, &esp_at) != 0 || next == NO_SLOT ? -1 : next;
 	if (var_read("BootNext", &n, 2) != 2)
 		return -1;
@@ -688,7 +719,7 @@ static int entries(void)
 	uint64_t first, size;
 	char name[16];
 
-	if (bios_machine())
+	if (block_machine())
 		return bios_entries();
 	if (efivars() != 0 || esp_entry(guid, &first, &size) != 0)
 		return -1;
@@ -713,7 +744,7 @@ static int order_first(int k)
 	int first, next, rc;
 	uint32_t esp_at;
 
-	if (bios_machine())
+	if (block_machine())
 		return block_read(&first, &next, &esp_at) != 0 ? -1 : block_write(k, next);
 	ssize_t n = var_read("BootOrder", order, sizeof(order));
 	out[o++] = SLOT_ENTRY[k];
@@ -734,7 +765,7 @@ static int order_slot(void)
 	int first, next;
 	uint32_t esp_at;
 
-	if (bios_machine())
+	if (block_machine())
 		return block_read(&first, &next, &esp_at) != 0 ? -1 : first;
 	ssize_t n = var_read("BootOrder", order, sizeof(order));
 
@@ -1173,7 +1204,7 @@ static int cmd_status(void)
 	if (find_parts() != 0)
 		return E_SLOT;
 	read_state();
-	if (!bios_machine())
+	if (!block_machine())
 		efivars();
 	int b = order_slot();
 	printf("running: %s (%s), GemX %s\n", SLOT_NAME[running], slot[running].dev, version(v, sizeof(v)));
@@ -1184,7 +1215,8 @@ static int cmd_status(void)
 	int nx = next_slot();
 	if (nx >= 0)
 		printf("next start only: %s\n", nx < 2 ? SLOT_NAME[nx] : "another entry");
-	printf("boot: %s\n", bios_machine() ? "a BIOS, GemX's boot block" : "UEFI's boot entries");
+	printf("boot: %s\n", bios_machine() ? "a BIOS, GemX's boot block" :
+	    apple_firmware() ? "a Mac's firmware, GemX's boot block" : "UEFI's boot entries");
 	if (st.trial[0])
 		printf("trial: %s, GemX %s, from %s\n", st.trial, st.version, st.from);
 	printf("developer setting (own keys): %s\n", seal_own_keys() ? "on" : "off");
@@ -1220,6 +1252,7 @@ static int gem_up(void)
 #define FALLBACK_KERNEL	"EFI/BOOT/KERNEL.EFI"
 #define BOOT_PROGRAM	"/System/share/boot/GEMXBOOT.EFI"
 #define BOOT_IMAGE	"/System/share/boot/boot.img"
+#define MAC_ICON	"/System/share/boot/VolumeIcon.icns"	/* (X24d: GemX's icon in a Mac's boot picker) */
 
 /* ESP/rel made DATA, unless it is already */
 static int esp_same(const char *rel, const unsigned char *data, size_t len)
@@ -1241,6 +1274,8 @@ static void fallback_kernel(void)
 	size_t plen = 0, ilen = 0;
 	unsigned char *prog = seal_slurp(BOOT_PROGRAM, KERNEL_MAX, &plen);
 	unsigned char *img = seal_slurp(BOOT_IMAGE, KERNEL_MAX, &ilen);
+	size_t clen = 0;
+	unsigned char *icon = seal_slurp(MAC_ICON, KERNEL_MAX, &clen);
 
 	if (esp_mount(1) == 0) {
 		if (esp_copy(SLOT_KERNEL[running], FALLBACK_KERNEL) != 0)
@@ -1250,10 +1285,13 @@ static void fallback_kernel(void)
 			say("the boot program not replaced");
 		if (img && esp_same("EFI/GEMX/BOOT.IMG", img, ilen) != 0)
 			say("the boot screen's picture not replaced");
+		if (icon && esp_same(".VolumeIcon.icns", icon, clen) != 0)
+			say("the Mac's icon not replaced");
 		esp_mount(0);
 	}
 	free(prog);
 	free(img);
+	free(icon);
 	int first, next;
 	uint32_t esp_at;
 	if ((bios_machine() || block_read(&first, &next, &esp_at) == 0) && bios_code(1) != 0)
@@ -1296,6 +1334,10 @@ static int cmd_boot(void)
 		return E_SLOT;
 	if (entries() != 0)
 		say("the boot entries could not be made");
+	int bf, bn;
+	uint32_t be;
+	if (block_read(&bf, &bn, &be) == 0 && bn != NO_SLOT && block_write(bf, NO_SLOT) == 0)
+		say("the boot block's slot once taken off (the firmware's BootNext started this one)");
 	read_state();
 	if (!st.trial[0]) {
 		say("running %s, GemX %s", SLOT_NAME[running], version(v, sizeof(v)));
@@ -1347,7 +1389,7 @@ static int cmd_entries(const char *disk)
 	}
 	/* GemX's BIOS code and block on any machine (on a BIOS's, entries() began it): the disk starts on both */
 	if (bios_code(1) != 0 || block_write(0, NO_SLOT) != 0) {
-		if (bios_machine())
+		if (block_machine())
 			return E_BOOT;
 		say("%s: no BIOS code: it starts on PCs with UEFI only", disk);
 	}

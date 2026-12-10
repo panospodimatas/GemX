@@ -520,6 +520,9 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
                  'EFI/GEMX/A.EFI': gx, 'EFI/GEMX/B.EFI': gx,
                  'EFI/GEMX/KERNELA.EFI': ka, 'EFI/GEMX/KERNELB.EFI': kb,
                  'EFI/GEMX/BOOT.IMG': userland.boot_image()}
+        if arch.ARCH == 'x86_64':           # X24d: GemX's icon in a Mac's boot picker
+            import macicon
+            files['.VolumeIcon.icns'] = macicon.build(os.path.join(arch.OBJ, 'macicon', 'VolumeIcon.icns'))
         if name.startswith('mac0'):         # INIT's boot log from before the modules (init.c bootlog_early)
             flag = os.path.join(work, 'BOOTLOG')
             open(flag, 'w', newline='\n').write('; mac0: INIT\'s boot log from the start, EFI\\GEMX\\BOOTLOG.TXT\n')

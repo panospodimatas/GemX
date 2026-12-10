@@ -237,6 +237,14 @@ def texts():
             ('LICENSES.TXT', crlf(open(os.path.join(OUT, 'licenses', 'INDEX.TXT'), 'rb').read()))]
 
 
+def mac_icon():
+    """X24d: GemX's icon in a Mac's boot picker, .VolumeIcon.icns at an ESP's top (tools/macicon.py); none off x86"""
+    if arch.ARCH != 'x86_64':
+        return {}
+    import macicon
+    return {'.VolumeIcon.icns': macicon.build(os.path.join(arch.OBJ, 'macicon', 'VolumeIcon.icns'))}
+
+
 def live(machine=arch.MACHINE, out=None, work=None):
     """out\\iso\\gemx-VERSION-ARCH.iso (or out): base0's userland as the live slot, its kernels, gemxboot"""
     import efiboot, fat, mkdisk, userland
@@ -254,11 +262,14 @@ def live(machine=arch.MACHINE, out=None, work=None):
     files = {'EFI/BOOT/' + arch.A['efi_boot']: gx, 'EFI/BOOT/KERNEL.EFI': ka, 'EFI/GEMX/A.EFI': gx,
              'EFI/GEMX/B.EFI': gx, 'EFI/GEMX/KERNELA.EFI': ka, 'EFI/GEMX/KERNELB.EFI': kb,
              'EFI/GEMX/BOOT.IMG': userland.boot_image()}
+    mac = mac_icon()
+    files.update(mac)
     install = os.path.join(work, 'install.img')
     fat.make(install, fat.size_mb(files), 'EFI', files)
     stick, cd = live_kernels(machine, v, os.path.getsize(slot), work, slot_at(install))
     files = {'EFI/BOOT/' + arch.A['efi_boot']: gx, 'EFI/BOOT/KERNEL.EFI': stick,
              'EFI/BOOT/KERNELCD.EFI': cd, 'EFI/GEMX/BOOT.IMG': userland.boot_image()}
+    files.update(mac)
     esp = os.path.join(work, 'esp.img')
     fat.make(esp, ESP_MB, 'GEMX', files)
     out = out or os.path.join(OUT, 'iso', 'gemx-%s-%s.iso' % (mkdisk.SYSTEM_VERSION, arch.ARCH))

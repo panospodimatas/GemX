@@ -493,6 +493,9 @@ def add_gemx_init(st):
         mbr, loader = biosboot.build()
         st.put_file(mbr, 'System/share/boot/biosmbr.bin', 'gemx-init')
         st.put_file(loader, 'System/share/boot/gemxbios.bin', 'gemx-init')
+        import macicon                      # (X24d: the Mac's boot picker's icon, the updater keeps it on the ESP)
+        st.put_file(macicon.build(os.path.join(arch.OBJ, 'macicon', 'VolumeIcon.icns')),
+                    'System/share/boot/VolumeIcon.icns', 'gemx-init')
     st.put_link('System/bin/poweroff', '../libexec/init', 'gemx-init')
     st.put_link('System/bin/reboot', '../libexec/init', 'gemx-init')
     # the machine's time zone (X11d0): /etc/localtime, a link to admind's TIMEZONE setting in Data; none: UTC

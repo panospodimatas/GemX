@@ -26,14 +26,14 @@ OUT = os.path.join('D:\\claudelocal', 'gemx', 'out')
 ALL = ('prt0 desk0 gem68 gem0d gem0g gem0j gem0m gem0n app5 app6 app7 atari0 atari1 hat0 boot0 boot1 boot2 iso0 bios0 disk0 '
        'base0 lib0 tos0 tos1 usr0 sec0 app0 app1 upd0 gem0a gem0b gem0c gem0e gem0f gem0h gem0i gem0k gem0l snd0 '
        'gtk0 gemlib0 tvision0 gl0 vid0 net0 usb0 vnc0 dev0 web0 web1 web2 web3 web4 app2 app3 app4 pim0 pim1 app8 '
-       'app9 app10 app11 app12 app13 app14 drv0 objtool0 inst0 bios1 bios2 ax0').split()
+       'app9 app10 app11 app12 app13 app14 drv0 objtool0 inst0 bios1 bios2 mac1 ax0').split()
 # before every push: the kernel and INIT up, the slots, GEM's windows, the Desktop, an update
 QUICK = 'boot0 disk0 base0 gem0d gem0f upd0'.split()
 # the disk each gate boots (tools\mkdisk.py's arguments; 'iso' tools\mkiso.py's ISO); the rest boot base0's
 DISK = {'boot0': 'boot0', 'disk0': 'disk0', 'dev0': 'dev0', 'boot2': 'mac0 qemu tty0', 'iso0': 'iso', 'bios0': 'iso', 'inst0': 'iso', 'bios1': 'iso'}
 # a gate's script that another imports (X24e: bios0.py runs iso0.py's boots, bios1.py inst0.py's, bios2.py upd0.py's
 # on base0.py's machine)
-USED_BY = {'iso0': ['bios0'], 'inst0': ['bios1'], 'upd0': ['bios2'], 'base0': ['bios2']}
+USED_BY = {'iso0': ['bios0'], 'inst0': ['bios1'], 'upd0': ['bios2', 'mac1'], 'base0': ['bios2', 'mac1']}
 
 GUI = 'gem0d gem0f desk0'
 GTK = 'gem0i gem0j gem0k gem0l gtk0 app2 app3 app4'
@@ -57,17 +57,18 @@ AREAS = [
     ('kernel/', KERNEL), ('patches/linux/', KERNEL), ('patches/kbuild-win/', KERNEL), ('tools/kernel.py', KERNEL),
     ('tools/lp64.py', 'objtool0 boot0 base0'), ('tools/firmware.py', 'drv0 boot0 base0'),
     ('boot/biosmbr.S', 'bios0 bios1 bios2'), ('boot/gemxbios.S', 'bios0 bios1 bios2'),
-    ('tools/biosboot.py', 'bios0 bios1 bios2 iso0 base0'),
-    ('boot/', 'boot0 boot1 boot2 iso0 inst0 disk0 upd0'), ('tools/efiboot.py', 'boot0 boot1 boot2 iso0 inst0 disk0 upd0'),
+    ('tools/biosboot.py', 'bios0 bios1 bios2 iso0 base0'), ('tools/macicon.py', 'iso0 base0 mac1'),
+    ('boot/gemxboot.c', 'boot0 boot1 boot2 iso0 inst0 disk0 upd0 mac1'),
+    ('boot/', 'boot0 boot1 boot2 iso0 inst0 disk0 upd0'), ('tools/efiboot.py', 'boot0 boot1 boot2 iso0 inst0 disk0 upd0 mac1'),
     ('tools/mkiso.py', 'iso0 bios0 inst0 bios1'), ('tools/release.py', 'iso0'),
     ('tools/bootimage.py', 'boot1 boot2'), ('init/bootscreen.c', 'boot1 boot2'),
-    ('tools/mkdisk.py', 'boot0 iso0 bios0 inst0 bios1 disk0 base0 upd0 bios2 dev0 boot2'), ('tools/verity.py', 'iso0 bios0 inst0 disk0 base0 upd0'),
+    ('tools/mkdisk.py', 'boot0 iso0 bios0 inst0 bios1 disk0 base0 upd0 bios2 mac1 dev0 boot2'), ('tools/verity.py', 'iso0 bios0 inst0 disk0 base0 upd0'),
     ('tools/fat.py', 'boot0 iso0 bios0 inst0 disk0 base0 upd0'), ('tools/erofs.py', 'boot0 base0'), ('tools/ext4cat.py', 'disk0 base0 iso0'),
     ('patches/e2fsprogs-win/', 'disk0 base0 upd0'), ('tools/mkupdate.py', 'upd0'), ('tools/p256.py', 'upd0 app0 app1'),
     ('tools/rust.py', GTK),
     ('tools/userland.py', 'base0 lib0 usr0 sec0 ' + GUI), ('tools/licenses.py', 'base0 iso0'), ('tools/userland.list', 'base0 lib0 usr0 sec0'),
     # INIT and its services
-    ('init/update.c', 'upd0 base0 inst0 bios1 bios2'), ('init/sysinstall.c', 'inst0 bios1'), ('init/mediad.c', 'usb0 desk0'), ('init/account.c', 'usr0 base0'),
+    ('init/update.c', 'upd0 base0 inst0 bios1 bios2 mac1'), ('init/sysinstall.c', 'inst0 bios1'), ('init/mediad.c', 'usb0 desk0'), ('init/account.c', 'usr0 base0'),
     ('init/admind.c', 'usr0 base0 inst0'), ('init/sandbox.c', 'sec0 app0 app1'), ('init/sysseal', 'sec0 base0 upd0'),
     ('init/sessiond.c', 'gem0f usr0 base0'), ('init/settings/', 'net0 gem0m gem0l desk0'),
     ('init/', 'base0 usr0 sec0 upd0 usb0 net0 gem0f iso0 inst0'),
@@ -250,7 +251,7 @@ SHARED = ['base0', 'boot0', 'disk0', 'dev0', 'mac0-qemu-tty0', os.path.join('ker
 ALONE = {'prt0',                            # ippsim.py's printer on 8631, 8632, 9100, 9101, 15353
          'gem0d', 'app5'}                   # timed: a growbox's frames, keys' autorepeat (failed beside another gate,
                                             # passed alone, 2026-12-07)
-APART = {'upd0', 'bios2'}                   # each builds the update file (mkdisk.update: the slot's programs into
+APART = {'upd0', 'bios2', 'mac1'}           # each builds the update file (mkdisk.update: the slot's programs into
                                             # obj\gemx): one of them at a time, the other lane runs another gate
 
 

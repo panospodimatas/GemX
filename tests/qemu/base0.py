@@ -25,6 +25,7 @@ SLOW = 6 if ARCH != 'x86_64' else 4 if CPU else 1     # (TCG: the waits that muc
 # smallest machine GemX is meant for; its own folder and port, as GEMX_CPU's
 MEM = os.environ.get('GEMX_MEM') if ARCH == 'x86_64' and not CPU else None
 BIOS = False                # (X24e, bios2.py: QEMU's SeaBIOS, no OVMF -- the disk's own BIOS code starts it)
+SMBIOS = []                 # (X24d, mac1.py: what the machine says it is, -smbios: a Mac mini's)
 VARS = os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if ARCH == 'x86_64' else 'edk2-arm-vars.fd')  # (the firmware's variables, copied per run)
 # X23: GEMX_LANE=1 (x86_64): a gate run beside another (tools\gates.py --run --lanes 2) -- its own out-lane1 folder,
 # the disks hard-linked into it, and its own ports (+100)
@@ -86,7 +87,7 @@ class Machine:
             firmware = [] if BIOS else [
                 '-drive', 'if=pflash,format=raw,readonly=on,file=%s' % f(os.path.join(QEMU_DIR, 'share', 'edk2-%s-code.fd' % ARCH)),
                 '-drive', 'if=pflash,format=raw,file=%s' % f(os.path.join(OUT, 'efivars.fd'))]
-            args = [QEMU, '-name', 'gemx-base0'] + machine + ['-smp', '4', '-m', mem] + firmware + [
+            args = [QEMU, '-name', 'gemx-base0'] + machine + SMBIOS + ['-smp', '4', '-m', mem] + firmware + [
                 '-drive', 'file=%s,format=raw,if=virtio' % f(disk),
                 '-netdev', 'user,id=n0,hostfwd=tcp:127.0.0.1:%d-:22' % PORT + ''.join(',hostfwd=tcp:127.0.0.1:%d-:%d' % f for f in fwd), '-device', 'virtio-net-pci,netdev=n0',
                 '-device', 'virtio-rng-pci',

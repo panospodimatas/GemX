@@ -51,8 +51,9 @@ PW = mkdisk.GATE_PASSWORD
 OLD, NEW = mkdisk.SYSTEM_VERSION, mkdisk.UPDATE_VERSION
 
 checks = []
-GATE = 'upd0'               # (X24e, bios2.py: 'bios2', under SeaBIOS)
+GATE = 'upd0'               # (X24e, bios2.py: 'bios2', under SeaBIOS; X24d, mac1.py: 'mac1', a Mac's firmware)
 BIOS = False
+MAC = False                 # (the updater keeps the boot block, the firmware starts the removable path: gemxboot reads it)
 
 
 def check(name, ok, detail=''):
@@ -132,12 +133,17 @@ def admin(action, timeout=600):
     return code, out
 
 
+def stick():
+    """the stick with V2.UPD (the whole system with every driver and the firmware, X16: 1.2 GB packed) on xHCI: in
+    every start, step 6's too -- without the controller the disk takes its PCI slot, and OVMF's own entry for the
+    disk (all a Mac's firmware has to go by: mac1) names the slot, so OVMF would drop it and start its shell"""
+    return ['-device', 'qemu-xhci,id=xhci', '-drive', 'if=none,id=upd,format=raw,file=' + STICK,
+            '-device', 'usb-storage,drive=upd,bus=xhci.0,removable=on']
+
+
 def boot(disk, n, gem_display=True):
-    # the stick with V2.UPD (the whole system with every driver and the firmware, X16: 1.2 GB packed) on xHCI;
     # MEDIAD's mount waited for, the stick being there before INIT
-    m = base0.Machine(disk, 40 + n, vga='std' if gem_display else 'none', mem=MEM,
-                      extra=['-device', 'qemu-xhci,id=xhci', '-drive', 'if=none,id=upd,format=raw,file=' + STICK,
-                             '-device', 'usb-storage,drive=upd,bus=xhci.0,removable=on'])
+    m = base0.Machine(disk, 40 + n, vga='std' if gem_display else 'none', mem=MEM, extra=stick())
     up = m.wait_for(r'^GemX INIT: ready$', 180) and base0.ssh_ready()
     t = time.time() + 40
     while up and base0.ssh('test -f ' + UPD)[0] != 0 and time.time() < t:
@@ -183,9 +189,10 @@ def main(argv):
         # ---- 1. slot A ----
         m, up = boot(disk, 1)
         check('1: INIT ready, SSH', up, m.text()[-300:])
-        check('1: slot A, GemX %s; the updater made the boot entries and put A first%s' % (OLD, ' (a BIOS: the boot block)' if BIOS else ''),
+        check('1: slot A, GemX %s; the updater made the boot entries and put A first%s'
+              % (OLD, ' (a BIOS: the boot block)' if BIOS else ' (a Mac: the boot block)' if MAC else ''),
               said(m, r'^GemX UPDATE: running GemX-A, GemX %s$' % re.escape(OLD)) and
-              (said(m, r'^GemX UPDATE: the boot block: made, GemX-A first$') if BIOS else
+              (said(m, r'^GemX UPDATE: the boot block: made, GemX-A first$') if BIOS or MAC else
                said(m, r'^GemX UPDATE: boot entry Boot0A00: GemX A') and said(m, r'^GemX UPDATE: boot entry Boot0B00')),
               '\n'.join(re.findall(r'^GemX UPDATE: .*$', m.text(), re.M)))
         ok = put_file(admintest, 'admintest') and base0.ssh('chmod 755 ~/admintest')[0] == 0
@@ -198,7 +205,12 @@ def main(argv):
         code, out = admin('UPDATE status')
         check('1: update status: running GemX-A, the firmware starts GemX-A',
               code == 0 and 'running: GemX-A' in out and 'the firmware starts: GemX-A' in out and
-              ('boot: a BIOS, GemX\'s boot block' if BIOS else 'boot: UEFI\'s boot entries') in out, out)
+              ('boot: a BIOS, GemX\'s boot block' if BIOS else 'boot: a Mac\'s firmware, GemX\'s boot block' if MAC else
+               'boot: UEFI\'s boot entries') in out, out)
+        if MAC:
+            r, out = base0.ssh('sysinfo -s', timeout=30)
+            check('1: System Info: the Mac by its name, Mac mini (Late 2014), and its model identifier',
+                  r == 0 and 'Computer: Apple Mac mini (Late 2014)' in out and 'Model: Macmini7,1' in out, out)
         for name, want, what in (('OTHER.UPD', 13, 'signed by a key that is not trusted'),
                                  ('SIGNED.UPD', 14, 'its signature does not match'),
                                  ('SAME.UPD', 19, 'is not newer than the running'),
@@ -280,13 +292,13 @@ def main(argv):
               where > 0)
 
         # ---- 6. slot B on trial cannot start: its root unreadable, the kernel restarts the machine ----
-        m = base0.Machine(disk, 46, mem=MEM)
+        m = base0.Machine(disk, 46, mem=MEM, extra=stick())
         # (OVMF names the entry it starts; GemX's BIOS loader writes to the screen only: there the panic itself
         # says it -- slot A's root is whole and never panics -- and step 7 the updater's "B's trial failed")
-        tried = True if BIOS else m.wait_for(r'Boot0B00 "GemX B"', 60)
+        tried = True if BIOS or MAC else m.wait_for(r'Boot0B00 "GemX B"', 60)   # (a Mac: gemxboot by the block)
         panicked = m.wait_for(r'Kernel panic', 120)
         check('6: the firmware started GemX-B (%s); its root unreadable (verity), the kernel panicked'
-              % ('the boot block\'s slot once' if BIOS else 'BootNext'),
+              % ('the boot block\'s slot once' if BIOS or MAC else 'BootNext'),
               tried and panicked and 'PARTLABEL=GemX-B' in m.text(), m.text()[-800:])
         check('6: the machine restarted by itself (panic=10; QEMU ended)', m.ended(60))
         m.kill()
