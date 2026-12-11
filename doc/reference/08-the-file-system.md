@@ -114,10 +114,10 @@ Selected files in `/System/share`:
 
 | Folder | What it holds |
 |---|---|
-| `/System/GEM/Applications` | the system's application bundles (`NAME.gbx`): the lower half of `/Applications` |
+| `/System/GEM/Applications` | the system's application bundles (`NAME.axf`): the lower half of `/Applications` |
 | `/System/GEM/bin` | `EmuCon`, the TOS command line |
 | `/System/GEM/lib` | GEM's and TOS's libraries: `libtos.so.0`, `libaes.so.0`, `libvdi.so.0`, `libgem.so.0`, `libcflib.so.0`, `libwindom.so.0`, `libflydial.so.0`, `libgraphics.so.0`, `libdsp56k.so.0`, `libaesxcl.so.0`, `libpim.so.0`; the second folder the loader searches |
-| `/System/GEM/libexec` | GEM's programs that are not applications: `GEM.PRG`, `GEMVDI.PRG`, `LOGIN.PRG`, `GEM68.PRG`, `ATARIRUN.PRG`, `PRINTD.PRG`, `VNCSRV.PRG`, `openurl` and the Desktop's bundle `Desktop.gbx` |
+| `/System/GEM/libexec` | GEM's programs that are not applications: `GEM.PRG`, `GEMVDI.PRG`, `LOGIN.PRG`, `GEM68.PRG`, `ATARIRUN.PRG`, `PRINTD.PRG`, `VNCSRV.PRG`, `openurl` and the Desktop's bundle `Desktop.axf` |
 | `/System/GEM/include` | the GEM SDK's headers (Developer component) |
 | `/System/GEM/share/accessories` | the desk accessories GEM.PRG starts (`CALC.PRG`) |
 | `/System/GEM/share/keymaps` | the keyboard layouts, one `.KBD` file each (US is built in) |

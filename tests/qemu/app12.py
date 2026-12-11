@@ -6,7 +6,7 @@
 #
 # A copy of the base0 disk boots with a display and QEMU's HD Audio (its output a WAV file here).  As the gate
 # person, over SSH and at the keyboard:
-#   - /Applications/Music.gbx: its program, .inf (its types: mp3, flac, ogg ...) and icon;
+#   - /Applications/Music.axf: its program, .inf (its types: mp3, flac, ogg ...) and icon;
 #   - GemX's ffmpeg makes three songs in ~/Music, each LEN s (under TCG times base0.SLOW) of a tone, with tags:
 #     "Low" (440 Hz, FLAC) and "High" (880 Hz, Ogg Vorbis) on Ada's "Tones" (tracks 1 and 2), and "Middle"
 #     (660 Hz, AAC in .m4a) of Grace's, with no album (FFmpeg's own encoders: GemX's has no LAME);
@@ -24,7 +24,7 @@ from snd0 import goertzel, wav_samples  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app12')
 GEM = '/System/GEM/libexec/GEM.PRG'
-PRG = '/Applications/Music.gbx/Music.prg'
+PRG = '/Applications/Music.axf/Music.prg'
 LEN = 8 * base0.SLOW                    # each song's length: long enough for the keys (and SSH's polls) under TCG
 
 checks = []
@@ -66,8 +66,8 @@ def main(argv):
     try:
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
-        r, out = base0.ssh('B=/Applications/Music.gbx; ls $B $B/RESOURCE; grep ^types $B/Music.inf', timeout=30)
-        check('/Applications/Music.gbx: its program, .inf (mp3, flac, ogg ...) and icon',
+        r, out = base0.ssh('B=/Applications/Music.axf; ls $B $B/RESOURCE; grep ^types $B/Music.inf', timeout=30)
+        check('/Applications/Music.axf: its program, .inf (mp3, flac, ogg ...) and icon',
               r == 0 and 'Music.prg' in out and 'Music.ico' in out and '*.mp3,*.flac,*.ogg' in out, out)
         tone = ('ffmpeg -v error -f lavfi -i sine=frequency=%d:sample_rate=44100 -t ' + str(LEN) + ' %s -y %s')
         songs = [(440, '-c:a flac -metadata title=Low -metadata artist=Ada -metadata album=Tones -metadata track=1',

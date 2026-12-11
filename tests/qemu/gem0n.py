@@ -30,7 +30,7 @@ import base0, gem0a, gemx  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'gem0n')
 GEM = '/System/GEM/libexec/GEM.PRG'
-CONSOLE = '/Applications/Console.gbx/Console.prg'
+CONSOLE = '/Applications/Console.axf/Console.prg'
 GEANY = '/System/bin/geany'
 T = '~/gemt/'
 KILL_GEM = 'for p in /proc/[0-9]*; do case $(readlink $p/exe 2>/dev/null) in */GEM.PRG) kill ${p#/proc/};; esac; done'

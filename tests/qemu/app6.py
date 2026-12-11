@@ -5,7 +5,7 @@
 #   py -I tests\qemu\app6.py [DISK]
 #
 # A copy of the base0 disk boots with a display.  As the gate person, over SSH and at the keyboard and mouse:
-#   - /Applications/Contacts.gbx: Contacts.prg, its .inf and icon;
+#   - /Applications/Contacts.axf: Contacts.prg, its .inf and icon;
 #   - Contacts under GEM.PRG /X with a .vcf named (pim0's three cards: 2.1, 3.0, 4.0): imported (its message
 #     answered), its menus in GEM's bar under its name;
 #   - Ctrl+F, "love" typed: the list narrowed to Ada Lovelace, shown (screenshot);
@@ -25,7 +25,7 @@ import pim0  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app6')
 GEM = '/System/GEM/libexec/GEM.PRG'
-PRG = '/Applications/Contacts.gbx/Contacts.prg'
+PRG = '/Applications/Contacts.axf/Contacts.prg'
 KIND = 'contacts'                           # (X25a: the cards in pim.db, pim0.item and pim0.count)
 LOG = 'contacts.out'
 KEYS = {' ': 'spc', '@': ('shift', '2'), '.': 'dot', '-': 'minus'}
@@ -105,8 +105,8 @@ def main(argv):
     try:
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
-        r, out = base0.ssh('B=/Applications/Contacts.gbx; ls $B; cat $B/Contacts.inf; ls $B/RESOURCE', timeout=30)
-        check('/Applications/Contacts.gbx: Contacts.prg, its .inf and icon',
+        r, out = base0.ssh('B=/Applications/Contacts.axf; ls $B; cat $B/Contacts.inf; ls $B/RESOURCE', timeout=30)
+        check('/Applications/Contacts.axf: Contacts.prg, its .inf and icon',
               r == 0 and 'Contacts.prg' in out and 'name = Contacts' in out and 'Contacts.ico' in out, out[-300:])
         pim0.put(pim0.VCF.encode('utf-8'), '/tmp/cards.vcf')
         prg, env = base0.app_prg('Contacts'), ''  # (AXAPPS: a build since the disk)

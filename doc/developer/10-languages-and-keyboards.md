@@ -62,7 +62,7 @@ form, and register it there, as GemX's own applications do (`relabel` in `apps/s
 [Applications with AESXCL](#applications-with-aesxcl) describes these calls in full.
 
 GemX's build copies `apps/NAME/res/res_NAME/strings.msg` and `apps/NAME/po/*.po` into the bundle as
-`Name.gbx/lang/strings.msg` and `Name.gbx/lang/po/` (`tools/axapps.py`). No compiled catalogue is needed: AESXCL
+`Name.axf/lang/strings.msg` and `Name.axf/lang/po/` (`tools/axapps.py`). No compiled catalogue is needed: AESXCL
 reads the `.po` text itself.
 
 ```c example c10_axwords aesxcl aes vdi tos
@@ -75,7 +75,7 @@ reads the `.po` text itself.
 
 static AxControl *form, *label, *button;
 
-/* the bundle's word pack: lang/ beside the program (Hello.gbx/lang) */
+/* the bundle's word pack: lang/ beside the program (Hello.axf/lang) */
 static void words(void)
 {
     char exe[PATH_MAX], dir[PATH_MAX + 8];
@@ -149,9 +149,9 @@ On GemX, build it with the SDK's wrapper, which adds AESXCL's headers and librar
 its words into a bundle (bundles are [Applications and bundles](#applications-and-bundles)):
 
 ```sh
-aesxcl-cc -o Hello.gbx/Hello.prg hello.c
-mkdir -p Hello.gbx/lang/po
-cp strings.msg Hello.gbx/lang/ && cp de.po Hello.gbx/lang/po/
+aesxcl-cc -o Hello.axf/Hello.prg hello.c
+mkdir -p Hello.axf/lang/po
+cp strings.msg Hello.axf/lang/ && cp de.po Hello.axf/lang/po/
 ```
 
 ### Words with gettext
@@ -161,8 +161,8 @@ words are the English sentences themselves, wrapped in `_()`; each language is a
 the bundle's `LOCALE` folder:
 
 ```text
-Hello.gbx/LOCALE/de/LC_MESSAGES/hello.mo
-Hello.gbx/LOCALE/el/LC_MESSAGES/hello.mo
+Hello.axf/LOCALE/de/LC_MESSAGES/hello.mo
+Hello.axf/LOCALE/el/LC_MESSAGES/hello.mo
 ```
 
 The language folder is the language code alone ("el"), as GemX's own catalogues are made (`tools/gemx.py`). At
@@ -170,7 +170,7 @@ its start the program binds its domain to that folder, asks for UTF-8 whatever `
 domain its own -- the Desktop's three lines in `gem/desktop/desktop.c`:
 
 ```c
-bindtextdomain("desktop", "/System/GEM/libexec/Desktop.gbx/LOCALE");
+bindtextdomain("desktop", "/System/GEM/libexec/Desktop.axf/LOCALE");
 bind_textdomain_codeset("desktop", "UTF-8");
 textdomain("desktop");
 ```
@@ -184,7 +184,7 @@ Make the `.mo` files on the build host with `tools/mkmo.py`, GemX's small msgfmt
 not make the folder):
 
 ```sh
-py -I tools\mkmo.py po\de.po Hello.gbx\LOCALE\de\LC_MESSAGES\hello.mo
+py -I tools\mkmo.py po\de.po Hello.axf\LOCALE\de\LC_MESSAGES\hello.mo
 ```
 
 `tools/msgfmt.py` puts the same tool behind msgfmt's command line, for ported builds that call msgfmt. For a
@@ -206,7 +206,7 @@ port, the catalogues a package installs in `/System/share/locale` are kept only 
 static short vh, win;
 static char title[128];
 
-/* the domain "hello" in the bundle's LOCALE folder (Hello.gbx/LOCALE/LL/LC_MESSAGES/hello.mo) */
+/* the domain "hello" in the bundle's LOCALE folder (Hello.axf/LOCALE/LL/LC_MESSAGES/hello.mo) */
 static void bind_words(void)
 {
     char exe[PATH_MAX], dir[PATH_MAX + 8];
@@ -279,7 +279,7 @@ int main(void)
 }
 ```
 
-Build it on GemX with `cc -o Hello.gbx/Hello.prg hellotext.c -laes -lvdi -ltos`: the compiler's configuration
+Build it on GemX with `cc -o Hello.axf/Hello.prg hellotext.c -laes -lvdi -ltos`: the compiler's configuration
 already looks in `/System/GEM/include` and `/System/GEM/lib`.
 
 ## When the person changes the language

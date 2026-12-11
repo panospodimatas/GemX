@@ -28,7 +28,7 @@ import iso  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'usb0')
 GEM = '/System/GEM/libexec/GEM.PRG'
-DESKTOP = '/System/GEM/libexec/Desktop.gbx/Desktop.prg'
+DESKTOP = '/System/GEM/libexec/Desktop.axf/Desktop.prg'
 HELLO = b'hello from the stick\n'
 
 checks = []

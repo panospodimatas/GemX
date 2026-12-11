@@ -6,7 +6,7 @@
 #   py -I tests\qemu\gem0g.py [DISK]
 #
 # A copy of the base0 disk boots with a display, QEMU's virtio keyboard, mouse and tablet; as the
-# first person over SSH, under GEM.PRG /X, Console.prg /T (/Applications/Console.gbx) starts their
+# first person over SSH, under GEM.PRG /X, Console.prg /T (/Applications/Console.axf) starts their
 # shell, bash, as a login shell on a pseudo-terminal (openpty).  Typed over QMP:
 #   - a command, its output drawn in the window (echo hi$((6*7)): hi42);
 #   - the up arrow (ESC [ A): bash's history gives the command back;
@@ -28,8 +28,8 @@ import base0  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'gem0g')
 GEM = '/System/GEM/libexec/GEM.PRG'
-CONSOLE = '/Applications/Console.gbx/Console.prg'
-DESKTOP = '/System/GEM/libexec/Desktop.gbx/Desktop.prg'
+CONSOLE = '/Applications/Console.axf/Console.prg'
+DESKTOP = '/System/GEM/libexec/Desktop.axf/Desktop.prg'
 EMUCON = '/System/GEM/bin/EmuCon'
 BASH = '/System/bin/bash'
 # the person's processes whose program ends so: their pids (no ps on the disks: /proc)
@@ -185,7 +185,7 @@ def main(argv):
             after = re.split(r'^DESKTOP: window \d+ opened: /Applications.*$', text, flags=re.M)[-1]
             items = re.findall(r'^DESKTOP: window \d+ item (.+) at (\d+),(\d+)$', after, re.M)
             con = next(((int(x), int(y)) for n, x, y in items if re.match('console', n, re.I)), None)
-        check("the Desktop: Console.gbx in Applications' window, the Console on the dock",
+        check("the Desktop: Console.axf in Applications' window, the Console on the dock",
               con is not None and dock is not None and dock[0] > 0, text[-300:])
         closer = [None]
 
@@ -243,11 +243,11 @@ def main(argv):
         round_(4, 'window', con, 'closer')
         round_(5, 'dock', dock, 'closer')
 
-        # Midnight Commander from Applications ("Midnight Commander.gbx", kind = console): in a Console window,
+        # Midnight Commander from Applications ("Midnight Commander.axf", kind = console): in a Console window,
         # its two panels drawn (UTF-8's lines), xterm's mouse reporting on, a double click entering a folder,
         # F10 ending it and the window closing (the NetBSD edition's gem0g, X6)
-        mcx = next(((int(x), int(y)) for n, x, y in items if n == 'Midnight Commander.gbx'), None)
-        check("Applications: \"Midnight Commander.gbx\"", mcx, ', '.join(n for n, x, y in items))
+        mcx = next(((int(x), int(y)) for n, x, y in items if n == 'Midnight Commander.axf'), None)
+        check("Applications: \"Midnight Commander.axf\"", mcx, ', '.join(n for n, x, y in items))
 
         def mc_text():
             t = wait_for(desk, r'^CONSOLE: window at', secs=5)

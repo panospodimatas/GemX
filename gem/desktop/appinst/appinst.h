@@ -1,23 +1,23 @@
-/* GemX -- installing applications in /Applications: application bundles, NAME.gbx
+/* GemX -- installing applications in /Applications: application bundles, NAME.axf
  *
  * The interface, the bundles' recognition and NAME.INF's reader (appinf.c), shared by appinst (appinst.c)
  * and the Desktop.  Bundles came from the bare-metal edition (its C12); GemX's own since (the user, 2026-11-13: the type
- * .gbx, "GemX bundle", no packages, long names).
+ * .axf, the App (AES) eXecutable Folder -- .gbx before 2026-12-11 --, no packages, long names).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * An application is a bundle, a folder NAME.gbx (the type in any case: NAME.GBX too) holding NAME.PRG (or
+ * An application is a bundle, a folder NAME.axf (the type in any case: NAME.AXF too) holding NAME.PRG (or
  * .TOS, .TTP, .APP, .GTP, any case), NAME.INF (what it is: appinf.c), RESOURCE/, LOCALE/, LIBS/ and SIGN/
- * (its signature).  NAME may be long, in mixed case, with spaces: "My big application.gbx" holding
+ * (its signature).  NAME may be long, in mixed case, with spaces: "My big application.axf" holding
  * "My big application.prg".  What is installed is one of:
- *   - a bundle, a folder NAME.gbx holding NAME.PRG at its top;
- *   - a folder NAME holding NAME.PRG, or a program NAME.PRG on its own: each becomes the bundle NAME.gbx
- *     (unsigned); "My big program.prg" becomes "My big program.gbx/My big program.prg".
+ *   - a bundle, a folder NAME.axf holding NAME.PRG at its top;
+ *   - a folder NAME holding NAME.PRG, or a program NAME.PRG on its own: each becomes the bundle NAME.axf
+ *     (unsigned); "My big program.prg" becomes "My big program.axf/My big program.prg".
  * An archive (.zip, .tar.*) is unpacked first, as any archive is; there is no package type of its own.
- * Its signature is checked (SIGN/: tools/mkgbx.py says what is in it): one signed by a trusted key
+ * Its signature is checked (SIGN/: tools/mkaxf.py says what is in it): one signed by a trusted key
  * (/System/GEM/share/keys, the developer setting's own) is installed; an unsigned one, or one signed well by a
  * key not trusted, only when AI_UNSIGNED_OK says the user agreed; one whose files do not match its
- * signature never.  It is put together in /Applications/NAME.NEW.gbx, and only when that is whole and
- * checked does it take NAME.gbx's place, so a failed install leaves the old one.
+ * signature never.  It is put together in /Applications/NAME.NEW.axf, and only when that is whole and
+ * checked does it take NAME.axf's place, so a failed install leaves the old one.
  */
 #ifndef APPINST_H
 #define APPINST_H
@@ -26,11 +26,12 @@
 
 #define AI_APPS     "/Applications"              /* GemX (D26): the overlay's upper half, /var/Applications */
 #define AI_APPDATA  ".local/share"     /* in HOME; an application's own data, NAME in it */
-#define AI_TYPE     ".gbx"             /* a bundle's type, "GemX bundle" (any case when read) */
+#define AI_TYPE     ".axf"             /* a bundle's type, the App (AES) eXecutable Folder (any case
+                                          when read; .gbx, "GemX bundle", until 2026-12-11, D51) */
 
 enum ai_result {
     AI_OK = 0,          /* installed (or removed) */
-    AI_EXISTS,          /* /Applications/NAME.gbx is there, and replace was not asked: nothing done */
+    AI_EXISTS,          /* /Applications/NAME.axf is there, and replace was not asked: nothing done */
     AI_E_NOSRC,         /* the source is not there */
     AI_E_KIND,          /* neither a bundle, a folder nor a program */
     AI_E_SHAPE,         /* no NAME.PRG at its top */
@@ -50,14 +51,14 @@ enum ai_result {
 #define AI_REPLACE      1       /* an installed one replaced */
 #define AI_UNSIGNED_OK  2       /* the user agreed to an unsigned (or not trusted) one */
 
-/* What src would install as: the bundle's folder name, NAME.gbx (NAME.GBX for a name in capitals), into
+/* What src would install as: the bundle's folder name, NAME.axf (NAME.AXF for a name in capitals), into
  * name (n bytes); AI_OK or why not. */
 int ai_check(const char *src, char *name, size_t n);
 
-/* src installed as /Applications/NAME.gbx, as flags allow; the bundle's folder name into name. */
+/* src installed as /Applications/NAME.axf, as flags allow; the bundle's folder name into name. */
 int ai_install(const char *src, int flags, char *name, size_t n);
 
-/* /Applications/NAME.gbx (name with or without .gbx, any case) into the user's Trash (HOME's Trash
+/* /Applications/NAME.axf (name with or without .axf, any case) into the user's Trash (HOME's Trash
  * folder), as the Desktop's trash keeps things; with data, ~/.local/share/NAME after it, else that stays. */
 int ai_remove(const char *name, int data);
 
@@ -72,11 +73,11 @@ int ai_verify(const char *dir, char *why, size_t n);
 /* src's name ends with a program's type: .PRG, .TOS, .TTP, .APP or .GTP */
 int ai_is_program(const char *src);
 
-/* path is a bundle: a folder NAME.gbx (any case) holding NAME.PRG (or another program type, any case);
+/* path is a bundle: a folder NAME.axf (any case) holding NAME.PRG (or another program type, any case);
  * its program's path into prg (n bytes), if prg */
 int ai_is_bundle(const char *path, char *prg, size_t n);
 
-/* a bundle's NAME (its folder's name without .gbx; a path's last name) into stem */
+/* a bundle's NAME (its folder's name without .axf; a path's last name) into stem */
 void ai_bundle_stem(const char *bundle, char *stem, size_t n);
 
 /* English words for a result, for the console */
@@ -101,7 +102,7 @@ struct ai_inf {
 /* bundle's NAME.INF into inf, the name in language lang ("el"; NULL: name's own): 0, -1 when there is
  * none (inf has the bundle's NAME alone), else the number of the first line not understood */
 int ai_inf_read(const char *bundle, const char *lang, struct ai_inf *inf);
-/* the same for folder dir holding NAME.INF, NAME stem (a bundle being put together, NAME.NEW.gbx) */
+/* the same for folder dir holding NAME.INF, NAME stem (a bundle being put together, NAME.NEW.axf) */
 int ai_inf_load(const char *dir, const char *stem, const char *lang, struct ai_inf *inf);
 int ai_inf_parse(const char *text, size_t len, const char *lang, struct ai_inf *inf);
 

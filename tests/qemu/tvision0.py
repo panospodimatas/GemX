@@ -6,7 +6,7 @@
 #   py -I tests\qemu\tvision0.py [DISK]
 #
 # A copy of the base0 disk boots with a display, QEMU's virtio keyboard, mouse and tablet; as the first person
-# over SSH, under GEM.PRG /X, Console.prg /T (/Applications/Console.gbx) runs Turbo Vision's programs on its
+# over SSH, under GEM.PRG /X, Console.prg /T (/Applications/Console.axf) runs Turbo Vision's programs on its
 # pseudo-terminal (TERM=xterm; the Console says each row it draws, "CONSOLE: row N: ..."):
 #   - libtvision.so.0, tvdemo, tvedit, tvhello and tvdemo's help file installed;
 #   - tvdemo: its menu bar and its status line drawn (ANSI, GemX's platform layer); Alt+F (ESC f, the
@@ -25,7 +25,7 @@ import base0  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'tvision0')
 GEM = '/System/GEM/libexec/GEM.PRG'
-CONSOLE = '/Applications/Console.gbx/Console.prg'
+CONSOLE = '/Applications/Console.axf/Console.prg'
 KEYS = {' ': 'spc', '-': 'minus', '.': 'dot'}
 
 checks = []

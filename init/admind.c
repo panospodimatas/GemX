@@ -21,7 +21,7 @@
  *                         /var/db/gem/localtime made a link to /System/share/zoneinfo/NAME, which
  *                         /etc/localtime is; deleted, the machine's time is UTC)
  *   DELETE NAME           one of those removed
- *   INSTALL PATH [-y]     appinst's install into /Applications of what PATH is (a bundle NAME.gbx, a
+ *   INSTALL PATH [-y]     appinst's install into /Applications of what PATH is (a bundle NAME.axf, a
  *                         folder, a program): copied first by a child running as the asker, so that
  *                         root reads nothing the asker could not; -y: unsigned too.  PATH is the rest
  *                         of the line (a long name has spaces), -y its end

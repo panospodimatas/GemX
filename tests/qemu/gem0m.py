@@ -31,7 +31,7 @@ import base0, gem0a, gem0i, gemx  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'gem0m')
 GEM = '/System/GEM/libexec/GEM.PRG'
-DESKTOP = '/System/GEM/libexec/Desktop.gbx/Desktop.prg'
+DESKTOP = '/System/GEM/libexec/Desktop.axf/Desktop.prg'
 GEANY = '/System/bin/geany'
 T = '~/gemt/'
 LOG = '/tmp/gem0m.out'

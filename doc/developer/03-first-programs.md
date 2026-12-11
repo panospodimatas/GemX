@@ -291,7 +291,7 @@ The form wears the system's theme, follows the language the person chooses, and 
 |---|---|---|
 | TOS or POSIX console program | `./hello` | name it `.tos` or `.ttp`: it runs in a console window |
 | GEM or AESXCL program | `./hello.prg`, inside a session (the Console window) | double-click it: it runs under GEM |
-| An application bundle | -- | double-click `NAME.gbx`; install it into `/Applications` |
+| An application bundle | -- | double-click `NAME.axf`; install it into `/Applications` |
 
 Over SSH you are not inside a GEM session, so a GEM program finds no server unless one runs for you. The gates
 show how: on a test machine whose `/var/db/gem/GEM.OFF` file turns the login form off, the display belongs to the
@@ -302,7 +302,7 @@ first person, who starts `GEM.PRG` themselves and names the program to run:
 ```
 
 `/X` makes GEM.PRG end when the programs it started have ended. A program you want people to install goes into a
-bundle, `NAME.gbx`; [Applications and bundles](#applications-and-bundles) shows how.
+bundle, `NAME.axf`; [Applications and bundles](#applications-and-bundles) shows how.
 
 ## The hardening flags
 

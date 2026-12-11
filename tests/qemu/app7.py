@@ -5,7 +5,7 @@
 #   py -I tests\qemu\app7.py [DISK]
 #
 # A copy of the base0 disk boots with a display.  As the gate person, over SSH and at the keyboard:
-#   - /Applications/Reminders.gbx and Notes.gbx: their programs, .inf files and icons;
+#   - /Applications/Reminders.axf and Notes.axf: their programs, .inf files and icons;
 #   - Reminders under GEM.PRG /X with three to-dos in the folder of before pim.db (one late, one done; read in at
 #     its first start, X25a): the two to do listed, the
 #     late one first (screenshot); Ctrl+N, a title typed, Ctrl+S: a VTODO saved; Ctrl+K: done (STATUS:COMPLETED),
@@ -15,7 +15,7 @@
 #     line (screenshot); Ctrl+F, a word in the other note searched: it alone shown; Ctrl+D, Return: deleted;
 #     Ctrl+Q;
 #   - Find everywhere (X25b): in Notes the search field's words and Return open pimui's Find window (a reminder
-#     done found, screenshot), Open starts Reminders with it shown (--show, the done ones shown with it); Find.gbx
+#     done found, screenshot), Open starts Reminders with it shown (--show, the done ones shown with it); Find.axf
 #     (the Desktop's File > Find everywhere) started with a word of a note: Open starts Notes with that note
 #     shown, Escape ends Find.
 #   - the links (X25c): there, Ctrl+L, the note's Links window; Insert, Find to link, "taxes", Return: the reminder
@@ -111,15 +111,15 @@ def main(argv):
     try:
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
-        r, out = base0.ssh('for a in Reminders Notes; do B=/Applications/$a.gbx; ls $B; cat $B/$a.inf; ls $B/RESOURCE; done',
+        r, out = base0.ssh('for a in Reminders Notes; do B=/Applications/$a.axf; ls $B; cat $B/$a.inf; ls $B/RESOURCE; done',
                            timeout=30)
-        check('/Applications/Reminders.gbx and Notes.gbx: their programs, .inf files and icons',
+        check('/Applications/Reminders.axf and Notes.axf: their programs, .inf files and icons',
               r == 0 and all(w in out for w in ('Reminders.prg', 'name = Reminders', 'Reminders.ico', 'Notes.prg',
                                                  'name = Notes', 'Notes.ico')), out[-400:])
         rem, notes = base0.app_prg('Reminders'), base0.app_prg('Notes')     # (AXAPPS: builds since the disk)
         find = base0.app_prg('Find')
-        r, out = base0.ssh('B=/Applications/Find.gbx; ls $B; cat $B/Find.inf; ls $B/RESOURCE $B/lang/pimui', timeout=30)
-        check('/Applications/Find.gbx (X25b): its program, .inf, icon and pimui\'s words',
+        r, out = base0.ssh('B=/Applications/Find.axf; ls $B; cat $B/Find.inf; ls $B/RESOURCE $B/lang/pimui', timeout=30)
+        check('/Applications/Find.axf (X25b): its program, .inf, icon and pimui\'s words',
               r == 0 and all(w in out for w in ('Find.prg', 'name = Find', 'Find.ico', 'strings.msg')), out[-400:])
 
         # ---- Reminders ----
@@ -251,11 +251,11 @@ def main(argv):
         text = wait_log(log, r'^GEM: ended', 30, n0)
         check('Ctrl+Q: Notes ended', re.search(r'^NOTES: ended$', text, re.M) and re.search(r'^GEM: ended$', text, re.M),
               text[-300:])
-        # ---- the Desktop's Find (Find.gbx, X25b) ----
+        # ---- the Desktop's Find (Find.axf, X25b) ----
         log = 'find.out'
         start(find, log, ' +kifisia')
         text = wait_log(log, r'^FIND: hit 1 ', 60)
-        check('Find.gbx with a word of a note: that note found',
+        check('Find.axf with a word of a note: that note found',
               re.search(r'^FIND: find "kifisia": 1 found$', text, re.M) and
               re.search(r'^FIND: hit 1 notes Ideas for 2027\|A garden in Kifisia\.\|Ideas for 2027\.md$', text, re.M),
               text[-500:])

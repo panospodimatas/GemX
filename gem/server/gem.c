@@ -34,7 +34,7 @@
  * take a slot under (each program makes its own slot's event, which this
  * opens at its appl_init); starts the programs named, not waiting for
  * them -- each "+argument" after one on its command line -- or, when none
- * is named, the Desktop (/System/GEM/libexec/Desktop.gbx/DESKTOP.PRG,
+ * is named, the Desktop (/System/GEM/libexec/Desktop.axf/DESKTOP.PRG,
  * N6f); and answers
  * what the programs' AES.SLB asks.  With /X it ends when the programs it started have (the
  * gates'), failing if any of them did.  Only one runs: a second finds the
@@ -1153,8 +1153,8 @@ int gem_quit;                           /* shel_write(SHW_SHUTDOWN): 1 GEM ended
 /* The desk accessories (D123): every program in /System/GEM/share/accessories/, started with GEM, each a process of its own --
  * scheduled as every other, on any core -- whose name menu_register puts in every bar's first menu.  Not
  * GEM.PRG's children for /X's end: when the programs named have ended, the accessories are ended too.
- * C12: and every bundle of the system's, /Applications/NAME.gbx, whose NAME.INF says kind = accessory
- * (a calculator, Calculator.gbx): its NAME.PRG -- the names and their types in any case. */
+ * C12: and every bundle of the system's, /Applications/NAME.axf, whose NAME.INF says kind = accessory
+ * (a calculator, Calculator.axf): its NAME.PRG -- the names and their types in any case. */
 #define ACC_DIR     "/System/GEM/share/accessories"   /* the plan's section 5 */
 #define SYS_APPS    "/Applications"          /* the system's bundles */
 static long acc_pids[8];
@@ -1193,7 +1193,7 @@ static int find_ci(const char *dir, const char *stem, const char *ext, char *out
     return found ? 0 : -1;
 }
 
-/* C12: bundle (/Applications/NAME.gbx, NAME stem) is an accessory: its NAME.INF has "kind = accessory" */
+/* C12: bundle (/Applications/NAME.axf, NAME stem) is an accessory: its NAME.INF has "kind = accessory" */
 static int acc_bundle(const char *bundle, const char *stem)
 {
     char path[PATH_MAX], line[160];
@@ -1237,7 +1237,7 @@ static void acc_start(void)
         return;
     while ((e = readdir(d))) {
         size_t l = strlen(e->d_name);
-        if (l < 5 || strcasecmp(e->d_name + l - 4, ".gbx"))
+        if (l < 5 || strcasecmp(e->d_name + l - 4, ".axf"))
             continue;
         char bundle[PATH_MAX], stem[NAME_MAX + 1], path[PATH_MAX];
         snprintf(stem, sizeof(stem), "%.*s", (int)(l - 4), e->d_name);
@@ -1451,7 +1451,7 @@ int main(int argc, char **argv)
     if (!x || accs)                             /* the desk accessories (D123): /X's runs only asked, /ACC */
         acc_start();
     if (!named && !x) {                         /* the Desktop (G6b) */
-        static const char *const desks[] = { "/System/GEM/libexec/Desktop.gbx/Desktop.prg" };   /* N6f */
+        static const char *const desks[] = { "/System/GEM/libexec/Desktop.axf/Desktop.prg" };   /* N6f */
         for (size_t k = 0; k < sizeof(desks) / sizeof(desks[0]); k++)
             if (!access(desks[k], X_OK)) {
                 gem_start(desks[k], NULL);

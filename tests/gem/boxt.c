@@ -2,7 +2,7 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- *   boxt                 (as a bundle's program, NAME.gbx/NAME.PRG, started through /System/libexec/sandbox)
+ *   boxt                 (as a bundle's program, NAME.axf/NAME.PRG, started through /System/libexec/sandbox)
  *   boxt -pexec PROGRAM  start PROGRAM (a TOS path) with libtos's Pexec 0, as GEM.PRG starts a program
  *
  * One line a try, "BOXT: what: ok" or "BOXT: what: refused (errno)": the person's files read and written,

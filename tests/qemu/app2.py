@@ -5,7 +5,7 @@
 #   py -I tests\qemu\app2.py [DISK]
 #
 # A copy of the base0 disk boots with a display.  As the gate person, over SSH:
-#   - /Applications/Gnumeric.gbx: Gnumeric.prg a link to /System/bin/gnumeric, its .inf and icon;
+#   - /Applications/Gnumeric.axf: Gnumeric.prg a link to /System/bin/gnumeric, its .inf and icon;
 #   - ssconvert's exporters: Excel (xlsx), ODF (ods), PDF, CSV -- the plugins loaded;
 #   - a CSV with formulas (SUM, PMT of fn-financial, CONCATENATE of fn-string) made .xlsx, the .xlsx made .ods,
 #     the .ods made CSV again, recalculated: 2000, -536.82, GemX; the formulas themselves kept through xlsx and
@@ -78,9 +78,9 @@ def main(argv):
     try:
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
-        r, out = base0.ssh('B=/Applications/Gnumeric.gbx; ls -l $B/Gnumeric.prg; cat $B/Gnumeric.inf; ls $B/RESOURCE',
+        r, out = base0.ssh('B=/Applications/Gnumeric.axf; ls -l $B/Gnumeric.prg; cat $B/Gnumeric.inf; ls $B/RESOURCE',
                            timeout=30)
-        check('/Applications/Gnumeric.gbx: Gnumeric.prg, its .inf and icon',
+        check('/Applications/Gnumeric.axf: Gnumeric.prg, its .inf and icon',
               r == 0 and '-> /System/bin/gnumeric' in out and 'name = Gnumeric' in out and 'gnumeric.ico' in out, out[-300:])
 
         r, out = base0.ssh('ssconvert --list-exporters 2>&1', timeout=60)

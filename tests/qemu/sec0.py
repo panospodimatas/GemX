@@ -15,8 +15,8 @@
 #   - INIT's guards line: lockdown integrity, IPE's boot policy GemX enforcing (each slot's kernel has
 #     one: modules and firmware only from that slot's dm-verity root hash -- the modules INIT loaded
 #     came from there), Landlock's ABI, Yama's ptrace scope 1;
-#   - tests/gem/boxt.c as three bundles in the home folder: BOX.GBX (rights = none), NETBOX.GBX (rights =
-#     net.client, files.user), PLAIN.GBX (no rights line), each run through /System/libexec/sandbox:
+#   - tests/gem/boxt.c as three bundles in the home folder: BOX.AXF (rights = none), NETBOX.AXF (rights =
+#     net.client, files.user), PLAIN.AXF (no rights line), each run through /System/libexec/sandbox:
 #     BOX reads and writes only its own data and the system, runs nothing it wrote, connects nowhere,
 #     cannot ptrace or signal its starter (Seccomp 2, NoNewPrivs 1); NETBOX also reads and writes the
 #     home folder and connects to SSH; PLAIN is not limited (Seccomp 0);
@@ -136,13 +136,13 @@ def main(argv):
         data = open(boxt, 'rb').read()
         ok = put(b'not for boxes\n', '/home/gate/secret.txt', 0o600) and put(data, '/home/gate/boxt', 0o755)
         for name, rights in BOXES.items():
-            ok &= put(data, '/home/gate/%s.GBX/%s.PRG' % (name, name), 0o755)
+            ok &= put(data, '/home/gate/%s.AXF/%s.PRG' % (name, name), 0o755)
             ok &= put(('id = org.gemx.gate.%s\nname = %s\nversion = 1.0\nkind = console\n%s' %
-                       (name.lower(), name, rights)).encode(), '/home/gate/%s.GBX/%s.INF' % (name, name), 0o644)
-        check('boxt as BOX.GBX, NETBOX.GBX and PLAIN.GBX in the home folder', ok)
+                       (name.lower(), name, rights)).encode(), '/home/gate/%s.AXF/%s.INF' % (name, name), 0o644)
+        check('boxt as BOX.AXF, NETBOX.AXF and PLAIN.AXF in the home folder', ok)
         for name in BOXES:
             base0.ssh('rm -f ~/boxt-wrote.txt', timeout=20)
-            r, out = base0.ssh('/System/libexec/sandbox ~/%s.GBX/%s.PRG' % (name, name), timeout=60)
+            r, out = base0.ssh('/System/libexec/sandbox ~/%s.AXF/%s.PRG' % (name, name), timeout=60)
             got, st = tries(out)
             want = ALLOWED[name]
             wrong = ['%s %s' % (w, 'let' if got.get(w) else 'refused') for w in want if got.get(w) != want[w]]
@@ -152,7 +152,7 @@ def main(argv):
                 or 'not limited', sec),
                 not wrong and st.get('Seccomp') == sec and st.get('NoNewPrivs') == '1',
                 '; '.join(wrong) + ' | ' + out[-600:])
-        r, out = base0.ssh('~/boxt -pexec /home/gate/BOX.GBX/BOX.PRG', timeout=60)
+        r, out = base0.ssh('~/boxt -pexec /home/gate/BOX.AXF/BOX.PRG', timeout=60)
         got, st = tries(out)
         check("BOX started by libtos's Pexec (GEM.PRG's way): in its sandbox (Seccomp 2, ~/secret.txt refused)",
               st.get('Seccomp') == '2' and got.get('read ~/secret.txt') == 0 and got.get('write its own data') == 1,

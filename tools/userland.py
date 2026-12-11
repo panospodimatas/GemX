@@ -125,7 +125,7 @@ class Stage:
 
 
 def spec_path(p):
-    """a path in mke2fs's spec (patches/e2fsprogs-win): a space as fstab's \\040 ("Midnight Commander.gbx")"""
+    """a path in mke2fs's spec (patches/e2fsprogs-win): a space as fstab's \\040 ("Midnight Commander.axf")"""
     return p.replace(' ', '\\040')
 
 
@@ -296,7 +296,7 @@ def add_gemx_gem(st):
 
     # the Desktop (X5f): GEM's own bundle; libaes's words; the system's applications (/Applications' lower half)
     desk = gemx.desktop()
-    put_tree(os.path.join(desk, 'Desktop.gbx'), 'System/GEM/libexec/Desktop.gbx')
+    put_tree(os.path.join(desk, 'Desktop.axf'), 'System/GEM/libexec/Desktop.axf')
     put_tree(os.path.join(desk, 'locale'), 'System/share/locale')
     st.put_file(os.path.join(desk, 'appinst'), 'System/bin/appinst', 'gemx-gem')
     st.put_file(os.path.join(desk, 'sysinfo'), 'System/bin/sysinfo', 'gemx-gem')     # (System Info as text)
@@ -343,7 +343,7 @@ def add_gemx_fonts(st):
             st.put_file(os.path.join(root, f), 'System/share/themes/%s/%s' % (rel, f), 'gemx-fonts')
 
 
-# the system's applications whose program is a package's (X6): NAME.gbx in /System/GEM/Applications, NAME.prg a
+# the system's applications whose program is a package's (X6): NAME.axf in /System/GEM/Applications, NAME.prg a
 # link to the program, its NAME.inf and a TOS4 icon (recipes/PKG/icon.txt, the NetBSD edition's) -- kind = console: the
 # Desktop opens it in a Console window, which closes when it ends
 LINK_BUNDLES = [('Midnight Commander', 'System/bin/mc', 'org.midnight-commander.mc', 'mc', 'console',
@@ -371,7 +371,7 @@ def add_link_bundles(st):
         # (the program a file or a link: links are spec lines, not in the stage -- gnumeric is one, X11b)
         if not os.path.exists(os.path.join(st.root, *prog.split('/'))) and prog not in st.links:
             continue
-        b = 'System/GEM/Applications/%s.gbx/' % nat
+        b = 'System/GEM/Applications/%s.axf/' % nat
         st.put_link(b + nat + '.prg', '/' + prog, pkg)
         inf = os.path.join(arch.OBJ, 'bundles', nat + '.inf')
         os.makedirs(os.path.dirname(inf), exist_ok=True)
@@ -386,7 +386,7 @@ def add_link_bundles(st):
 
 def add_gemx_netsurf(st):
     """NetSurf's engine (tools/netsurf.py, X6): libnetsurf.so.0 and libnsembed.so.0 in /System/lib, its resources
-    in /System/share/netsurf -- NetSurf.gbx (apps/netsurf, an AESXCL application: gemx-aesxcl) shows its pages,
+    in /System/share/netsurf -- NetSurf.axf (apps/netsurf, an AESXCL application: gemx-aesxcl) shows its pages,
     in place of NetSurf's GTK 3 program since 2026-11-17; NetsurfWPE shares the resources"""
     import netsurf
     out = netsurf.OUT
@@ -434,7 +434,7 @@ def add_gemx_aesxcl(st):
     if not os.path.exists(code):
         aesxcl.code()
     st.put_file(code, 'System/GEM/lib/libaxcode.so.0', 'gemx-aesxcl')
-    # GemX's own applications on it (tools/axapps.py, X22): Name.gbx among the system's, /System/GEM/Applications
+    # GemX's own applications on it (tools/axapps.py, X22): Name.axf among the system's, /System/GEM/Applications
     import axapps
     take = phases()
     names = None if take is None or 'X11' in take else [n for n in axapps.APPS if n in axapps.X6_APPS]
@@ -445,10 +445,11 @@ def add_gemx_aesxcl(st):
     if names == []:
         return
     out = axapps.apps(names)
-    bundles = None if names is None else {axapps.natural(n) + '.gbx' for n in names}
+    # only the bundles named (axapps' OUT keeps what earlier builds left there: the .gbx ones before D51)
+    bundles = {axapps.natural(n) + '.axf' for n in (axapps.APPS if names is None else names)}
     for root, dirs, files in os.walk(out):
         rel = os.path.relpath(root, out).replace(os.sep, '/')
-        if rel == '.' or (bundles is not None and rel.split('/')[0] not in bundles):
+        if rel == '.' or rel.split('/')[0] not in bundles:
             continue
         for f in files:
             st.put_file(os.path.join(root, f), 'System/GEM/Applications/%s/%s' % (rel, f), 'gemx-aesxcl')
@@ -456,7 +457,7 @@ def add_gemx_aesxcl(st):
 
 def add_gemx_wpe(st):
     """WPE WebKit on GEM (tools/wpegem.py, X10d): the "gemx" WPEPlatform module in
-    /System/lib/wpe-platform-2.0/modules, NetsurfWPE in /System/bin (NetsurfWPE.gbx a link bundle)"""
+    /System/lib/wpe-platform-2.0/modules, NetsurfWPE in /System/bin (NetsurfWPE.axf a link bundle)"""
     import wpegem
     out = wpegem.OUT
     if not os.path.exists(os.path.join(out, 'bin', 'netsurf-wpe')):

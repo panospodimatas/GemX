@@ -35,8 +35,8 @@ OPTS = ['-i', KEY, '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/
         '-o', 'ConnectTimeout=10', '-o', 'LogLevel=ERROR']
 WEB = '/home/gate/web'
 MEDIA = '/home/gate/media'
-MOVIES = '/Applications/Movies.gbx/Movies.prg'
-SHOT = '/Applications/Screenshot.gbx/Screenshot.prg'
+MOVIES = '/Applications/Movies.axf/Movies.prg'
+SHOT = '/Applications/Screenshot.axf/Screenshot.prg'
 # a program of the session's, ended by its path (no pkill on the system; the shell's own line starts "sh")
 STOP = "for p in /proc/[0-9]*; do grep -qa '^%s' $p/cmdline 2>/dev/null && kill ${p#/proc/}; done; true"
 # the ALSA playback devices a program (by its path) holds open: "PCM CARD-ID pcmCxDyp" (dmix plays inside the

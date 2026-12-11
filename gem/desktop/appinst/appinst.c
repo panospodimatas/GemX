@@ -1,12 +1,12 @@
-/* GemX -- appinst: installs an application in /Applications, as a bundle NAME.gbx (first written for
+/* GemX -- appinst: installs an application in /Applications, as a bundle NAME.axf (first written for
  * the bare-metal edition as APPINST.PRG; the NetBSD edition's paths, N9b).  /bin/appinst, a command (D10: no extension).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- *   appinst [-y] [-q] SOURCE   SOURCE: a bundle NAME.gbx, a folder NAME holding NAME.PRG, or a
+ *   appinst [-y] [-q] SOURCE   SOURCE: a bundle NAME.axf, a folder NAME holding NAME.PRG, or a
  *                              program NAME.PRG (or a Linux program) (appinst.h); into
- *                              /Applications/NAME.gbx, its signature checked.  NAME may be long,
+ *                              /Applications/NAME.axf, its signature checked.  NAME may be long,
  *                              with spaces: "My big program.prg"
- *   appinst -r [-d] [-q] NAME  /Applications/NAME.gbx into the Trash (~/.local/share/Trash); -d its data,
+ *   appinst -r [-d] [-q] NAME  /Applications/NAME.axf into the Trash (~/.local/share/Trash); -d its data,
  *                              ~/.local/share/NAME, too (else they stay)
  *
  * On a terminal it asks before replacing an installed one, and before
@@ -35,9 +35,9 @@
 
 static void usage(void)
 {
-    puts("usage: appinst [-y] [-q] SOURCE     install a bundle NAME.gbx, a folder NAME holding\n"
-         "                                    NAME.PRG, or a program, as /Applications/NAME.gbx\n"
-         "       appinst -r [-d] [-q] NAME    move /Applications/NAME.gbx into the Trash (-d: and\n"
+    puts("usage: appinst [-y] [-q] SOURCE     install a bundle NAME.axf, a folder NAME holding\n"
+         "                                    NAME.PRG, or a program, as /Applications/NAME.axf\n"
+         "       appinst -r [-d] [-q] NAME    move /Applications/NAME.axf into the Trash (-d: and\n"
          "                                    ~/.local/share/NAME)\n"
          "       -A ADMIN                     not root: the admin whose password allows it (asked)");
 }

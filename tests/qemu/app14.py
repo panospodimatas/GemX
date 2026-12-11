@@ -133,7 +133,7 @@ def main(argv):
         m.pointer(40, 40)                   # the tablet's first event (Linux drops one equal to QEMU's 0, 0)
         notepad = base0.app_prg('Notepad')  # (AXAPPS: the build since the disk)
         r, out = base0.ssh('ls -l %s; ls %s/lang' % (notepad, os.path.dirname(notepad)), timeout=30)
-        check('Notepad.gbx: its program and its words (%s)' % notepad, r == 0 and 'strings.msg' in out, out[-300:])
+        check('Notepad.axf: its program and its words (%s)' % notepad, r == 0 and 'strings.msg' in out, out[-300:])
 
         # ---- a file named on its command line; the menus; keys, the text drawn, Ctrl+S, the mouse, Ctrl+Q ----
         base0.ssh('printf "GemX\\n" > /tmp/np.txt', timeout=30)

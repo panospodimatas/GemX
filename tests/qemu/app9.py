@@ -5,7 +5,7 @@
 #   py -I tests\qemu\app9.py [DISK]
 #
 # A copy of the base0 disk boots with a display.  As the gate person, over SSH and at the keyboard:
-#   - /Applications/Activity.gbx and Screenshot.gbx: their programs, .inf files and icons;
+#   - /Applications/Activity.axf and Screenshot.axf: their programs, .inf files and icons;
 #   - three processes of the person's in the background: a busy loop, a sleep, a sleep that ignores SIGTERM;
 #   - Activity under GEM.PRG /X: the busy loop the busiest (screenshot); Ctrl+F, "sleep": the two sleeps shown;
 #     Ctrl+D, Return (Quit) on the one that ignores it: still there; Ctrl+K, Return (Force quit): gone; Ctrl+D,
@@ -21,8 +21,8 @@ import base0  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app9')
 GEM = '/System/GEM/libexec/GEM.PRG'
-ACT = '/Applications/Activity.gbx/Activity.prg'
-SHOT = '/Applications/Screenshot.gbx/Screenshot.prg'
+ACT = '/Applications/Activity.axf/Activity.prg'
+SHOT = '/Applications/Screenshot.axf/Screenshot.prg'
 
 checks = []
 
@@ -106,9 +106,9 @@ def main(argv):
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
         act, shot_prg = base0.app_prg('Activity'), base0.app_prg('Screenshot')   # (AXAPPS: builds since the disk)
-        r, out = base0.ssh('for a in Activity Screenshot; do B=/Applications/$a.gbx; ls $B; cat $B/$a.inf; ls $B/RESOURCE; '
+        r, out = base0.ssh('for a in Activity Screenshot; do B=/Applications/$a.axf; ls $B; cat $B/$a.inf; ls $B/RESOURCE; '
                            'done', timeout=30)
-        check('/Applications/Activity.gbx and Screenshot.gbx: their programs, .inf files and icons',
+        check('/Applications/Activity.axf and Screenshot.axf: their programs, .inf files and icons',
               r == 0 and all(w in out for w in ('Activity.prg', 'name = Activity', 'Activity.ico', 'Screenshot.prg',
                                                  'name = Screenshot', 'Screenshot.ico')), out[-400:])
 

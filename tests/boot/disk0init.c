@@ -268,10 +268,10 @@ int main(void)
 	r = mount("overlay", "/Applications", "overlay", MS_NOSUID | MS_NODEV,
 		  "lowerdir=/System/GEM/Applications,upperdir=/var/Applications,workdir=/var/.overlay/Applications");
 	say("apps-overlay", "%s", r ? strerror(errno) : "ok");
-	say("apps-lower-seen", "%s", yes(access("/Applications/NOTEPAD.GBX/Notepad.prg", F_OK) == 0));
-	r = mkdir("/Applications/Paint.gbx", 0755);
-	say("apps-install", "%s", yes(r == 0 && access("/var/Applications/paint.GBX", F_OK) == 0 &&
-				       access("/applications/PAINT.gbx", F_OK) == 0));
+	say("apps-lower-seen", "%s", yes(access("/Applications/NOTEPAD.AXF/Notepad.prg", F_OK) == 0));
+	r = mkdir("/Applications/Paint.axf", 0755);
+	say("apps-install", "%s", yes(r == 0 && access("/var/Applications/paint.AXF", F_OK) == 0 &&
+				       access("/applications/PAINT.axf", F_OK) == 0));
 	r = mount("overlay", "/System/Settings", "overlay", MS_NOSUID | MS_NODEV | MS_NOEXEC,
 		  "lowerdir=/System/Settings,upperdir=/var/Settings,workdir=/var/.overlay/Settings");
 	say("settings-overlay", "%s", r ? strerror(errno) : "ok");

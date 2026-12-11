@@ -89,7 +89,7 @@ AREAS = [
     ('tools/msgpo.py', 'gem0m desk0'), ('tools/l10nfill.py', 'gem0m desk0'), ('recipes/l10n/', 'gem0m desk0'),
     ('gem/console/', 'gem0g tvision0'), ('gem/sdl3/', 'gem0h hat0 atari1'),
     ('gem/gdk/', GTK), ('gem/gtk/', GTK), ('gem/wpe/', WEB), ('fonts/', 'gem0d gem0m desk0 prt0'),
-    ('tools/gemx.py', 'gem0a gem0d gem0e tos0 ' + GUI), ('tools/mkgbx.py', 'app0 app1'), ('tools/gxrun.py', 'app0 app1 lib0'),
+    ('tools/gemx.py', 'gem0a gem0d gem0e tos0 ' + GUI), ('tools/mkaxf.py', 'app0 app1'), ('tools/gxrun.py', 'app0 app1 lib0'),
     # the GEM libraries beyond gemlib, Turbo Vision
     ('third_party/cflib/', 'gemlib0'), ('third_party/windom/', 'gemlib0'), ('third_party/flydials/', 'gemlib0'),
     ('tools/gemlibs.py', 'gemlib0'), ('third_party/tvision/', 'tvision0'), ('tools/tvision.py', 'tvision0'),

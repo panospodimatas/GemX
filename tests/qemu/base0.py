@@ -240,26 +240,26 @@ def ssh(cmd, user='gate', extra=(), timeout=60):
 
 
 def app_prg(name):
-    """an application's program: /Applications/NAME.gbx/NAME.prg, or -- with AXAPPS naming a folder of bundles built
+    """an application's program: /Applications/NAME.axf/NAME.prg, or -- with AXAPPS naming a folder of bundles built
     since the disk (tools/axapps.py's out\axapps) -- that bundle copied to /tmp/axapps first, so a gate tries a new
     build of it without a new disk (X22)"""
     d = os.environ.get('AXAPPS')
-    if not d or not os.path.isdir(os.path.join(d, name + '.gbx')):
-        return '/Applications/%s.gbx/%s.prg' % (name, name)
+    if not d or not os.path.isdir(os.path.join(d, name + '.axf')):
+        return '/Applications/%s.axf/%s.prg' % (name, name)
     import io, tarfile
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode='w') as t:
-        t.add(os.path.join(d, name + '.gbx'), arcname=name + '.gbx')
+        t.add(os.path.join(d, name + '.axf'), arcname=name + '.axf')
     args = [SSH, '-p', str(PORT), '-i', os.path.join(OUT, 'gate_key'), '-o', 'IdentitiesOnly=yes',
             '-o', 'UserKnownHostsFile=' + os.path.join(OUT, 'known_hosts').replace(os.sep, '/'),
             '-o', 'StrictHostKeyChecking=accept-new', '-o', 'BatchMode=yes', '-o', 'LogLevel=ERROR', 'gate@127.0.0.1',
-            'mkdir -p /tmp/axapps && rm -rf /tmp/axapps/%s.gbx && bsdtar xf - -C /tmp/axapps && chmod 755 /tmp/axapps/%s.gbx/%s.prg'
+            'mkdir -p /tmp/axapps && rm -rf /tmp/axapps/%s.axf && bsdtar xf - -C /tmp/axapps && chmod 755 /tmp/axapps/%s.axf/%s.prg'
             % (name, name, name)]
     r = subprocess.run(args, input=buf.getvalue(), capture_output=True)
     if r.returncode:
         print(r.stderr.decode(errors='replace')[-500:])
-        sys.exit('base0: %s.gbx not copied to /tmp/axapps' % name)
-    return '/tmp/axapps/%s.gbx/%s.prg' % (name, name)
+        sys.exit('base0: %s.axf not copied to /tmp/axapps' % name)
+    return '/tmp/axapps/%s.axf/%s.prg' % (name, name)
 
 
 def ssh_ready(secs=60):

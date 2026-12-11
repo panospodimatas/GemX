@@ -481,7 +481,7 @@ Open it beside this section.
 | `po/LL.po` | its words in each other language |
 
 `tools/axapps.py screenshot` compiles it with `-laesxcl -laes -lvdi -ltos` (and `-lcairo`, from that file's `LIBS`
-table) into `Screenshot.gbx/Screenshot.prg`, copies the words to the bundle's `lang/strings.msg` and `lang/po/`,
+table) into `Screenshot.axf/Screenshot.prg`, copies the words to the bundle's `lang/strings.msg` and `lang/po/`,
 and writes `Screenshot.inf` and the icon (`tools/gemx.py`'s `system_bundle`). The bundle goes to
 `/System/GEM/Applications`.
 
@@ -511,7 +511,7 @@ returns. A timer (`AX_TIMER`, every 50 ms, `ax_on_timer`) counts down; when it r
 picture, writes the PNG with Cairo, sets the status line and shows the form again. This is the pattern for any
 work that must wait without blocking the program.
 
-**Other programs.** Open in Preview starts `/Applications/Preview.gbx/Preview.prg` with the file as its argument
+**Other programs.** Open in Preview starts `/Applications/Preview.axf/Preview.prg` with the file as its argument
 (`posix_spawn`). An application finds another by its bundle's path in `/Applications`.
 
 **Tracing.** `trace()` prints `SCREENSHOT: ...` lines when `AXTRACE` is set: ready, taking, saved, shown, ended.
@@ -530,6 +530,6 @@ A new application of the system's own follows Screenshot's shape:
 1. Make `apps/NAME` with `NAME.c` (or several `.c` files), `icon.txt`, `res/res_NAME/strings.msg` and `po/`.
 2. Add `NAME` to `APPS` in `tools/axapps.py`; its extra libraries to `LIBS`; the documents it opens to `TYPES`
    (they become the `types` line of its `.inf`).
-3. Its bundle is named after it with a capital (`Name.gbx/Name.prg`); `NATURAL` gives a name of its own capitals.
+3. Its bundle is named after it with a capital (`Name.axf/Name.prg`); `NATURAL` gives a name of its own capitals.
 4. Add its program to the `gemx-aesxcl` line of `tools/userland.list` if the slot check should look for it.
 5. Give it trace lines, and a gate that reads them ([Testing and gates](#testing-and-gates)).

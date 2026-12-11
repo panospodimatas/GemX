@@ -193,7 +193,7 @@ static void run_script(const char *path, const char *shell)
 /* a script opened (double-clicked, File > Open): shown, edited in Notepad, run by its shell, or not */
 void script_open(const struct item *it)
 {
-    static const char notepad[] = "/Applications/Notepad.gbx/Notepad.prg";
+    static const char notepad[] = "/Applications/Notepad.axf/Notepad.prg";
     static char l1[PBUF], l2[160];
     int sh = !strcasecmp(ext_of(it->name), "SH");
     snprintf(l1, sizeof(l1), "%.60s", it->name);

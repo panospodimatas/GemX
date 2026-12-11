@@ -51,9 +51,9 @@ int ot_appname(char *buf, size_t n)
     const char *path = ot_progpath(), *s, *e;
     if (!path[0] || !n)
         return -1;
-    /* inside a bundle, .../NAME.gbx/... (any case): the bundle's NAME */
+    /* inside a bundle, .../NAME.axf/... (any case): the bundle's NAME */
     for (s = path; (e = strchr(s, '/')); s = e + 1)
-        if (e - s > 4 && !strncasecmp(e - 4, ".gbx", 4)) {
+        if (e - s > 4 && !strncasecmp(e - 4, ".axf", 4)) {
             snprintf(buf, n, "%.*s", (int)(e - 4 - s), s);
             return 0;
         }

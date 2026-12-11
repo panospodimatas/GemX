@@ -320,7 +320,7 @@ void aesx(AESPB *pb)
 	}
 	case 1030:			/* xshl_getshell(; shell) */
 		if (cfg_get("shell", ai[0], 128))
-			strcpy(ai[0], "/System/GEM/libexec/Desktop.gbx/Desktop.prg");
+			strcpy(ai[0], "/System/GEM/libexec/Desktop.axf/Desktop.prg");
 		io[0] = 1;
 		break;
 	case 1031:			/* xshl_setshell(; shell) */

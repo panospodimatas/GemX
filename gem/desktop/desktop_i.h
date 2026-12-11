@@ -57,7 +57,7 @@
 #define MAXDOCK         24                  /* the dock's icons at most; fewer if the screen is narrower */
 #define DOCK_ASSISTANT  1                   /* the dock's fixed ones: the Desktop (0), the Assistant (X21), */
 #define DOCK_CONSOLE    2                   /* the console; the kept applications after */
-#define ASSISTANT_PROG  "/Applications/Assistant.gbx/Assistant.prg"     /* Mentor's app, when there is one (X21) */
+#define ASSISTANT_PROG  "/Applications/Assistant.axf/Assistant.prg"     /* Mentor's app, when there is one (X21) */
 #define PBUF            (PATH_MAX + 16)     /* a path, GEMDOS's longest (C9b5a), and a little */
 #define WKIND           (NAME | CLOSER | FULLER | MOVER | INFO | SIZER | UPARROW | DNARROW | VSLIDE)
 
@@ -80,7 +80,7 @@ struct item {
     short img;                              /* its picture, an the Desktop icon number (inf_icon[]); -1 its kind's */
     unsigned long long size;                /* a file's bytes, its date: the text view's, the sort's (D128) */
     long long mtime;
-    unsigned char bundle;                   /* an application bundle, NAME.gbx (C12): one icon, its program's */
+    unsigned char bundle;                   /* an application bundle, NAME.axf (C12): one icon, its program's */
     short bimg;                             /* 1 + its NAME.INF's icon (bicon[]), 0 none */
     char label[64];                         /* its NAME.INF's name in the language of the day, "" its file's */
 };

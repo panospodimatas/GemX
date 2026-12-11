@@ -30,7 +30,7 @@ file. The tables give each name as `tools/userland.py` installs it.
 | `/System/GEM/libexec/GEM.PRG` | gemx-gem | `tools/gemx.py gem` (`gem/server/`) | the GEM server: the AES's server, the display, input |
 | `/System/GEM/libexec/GEMVDI.PRG` | gemx-gem | `tools/gemx.py gem` (`gem/server/gemvdi.c`) | the VDI's drivers from ASSIGN.SYS, then GEM.PRG |
 | `/System/GEM/libexec/LOGIN.PRG` | gemx-gem | `tools/gemx.py gem` (`gem/login/login.c`) | the login form |
-| `/System/GEM/libexec/Desktop.gbx/Desktop.prg` | gemx-gem | `tools/gemx.py desktop` (`gem/desktop/`) | the GEM Desktop |
+| `/System/GEM/libexec/Desktop.axf/Desktop.prg` | gemx-gem | `tools/gemx.py desktop` (`gem/desktop/`) | the GEM Desktop |
 | `/System/GEM/libexec/PRINTD.PRG` | gemx-gem | `tools/gemx.py desktop` (`gem/desktop/print/`) | the print queue's server |
 | `/System/GEM/libexec/VNCSRV.PRG` | gemx-gem | `tools/gemx.py gem` (`gem/server/vncsrv.c`) | GEM's screen over VNC, on the loopback |
 | `/System/GEM/libexec/GEM68.PRG` | gemx-gem | `tools/gemx.py gem` (`gem/gem68/`, `third_party/musashi`) | runs an Atari program in an emulated 68000 |
@@ -43,20 +43,20 @@ The system's applications are bundles in `/System/GEM/Applications`, the sealed 
 
 | Bundle | Program | Built by | What it is | Arguments |
 |---|---|---|---|---|
-| `Console.gbx` | `Console.prg` | `tools/gemx.py apps` (`gem/console/console.c`) | a terminal window running the person's shell | see [Console.prg](#console-prg) |
-| `Activity.gbx` | `Activity.prg` | `tools/axapps.py` (`apps/activity`) | the person's processes, what they take | none |
-| `Archives.gbx` | `Archives.prg` | `tools/axapps.py` (`apps/archives`) | archives expanded and made (libarchive) | files to open; `-z FILE ...` makes a zip of them |
-| `Calendar.gbx` | `Calendar.prg` | `tools/axapps.py` (`apps/calendar`) | the calendar (libpim) | `.ics` files to import |
-| `Contacts.gbx` | `Contacts.prg` | `tools/axapps.py` (`apps/contacts`) | the address book (libpim) | `.vcf` files to import |
-| `Movies.gbx` | `Movies.prg` | `tools/axapps.py` (`apps/movies`) | films and sound (libmpv) | a file to play |
-| `Music.gbx` | `Music.prg` | `tools/axapps.py` (`apps/music`) | the music player (libmpv) | a file to play |
-| `NetSurf.gbx` | `NetSurf.prg` | `tools/axapps.py` (`apps/netsurf`) | the web browser on NetSurf's engine | `[-v] [URL]`; `-v` logs its fetches on standard error |
-| `Notepad.gbx` | `Notepad.prg` | `tools/axapps.py` (`apps/notepad`) | the text editor (Scintilla) | files to open |
-| `Notes.gbx` | `Notes.prg` | `tools/axapps.py` (`apps/notes`) | Markdown notes in `~/Documents/Notes` | files to open |
-| `Preview.gbx` | `Preview.prg` | `tools/axapps.py` (`apps/preview`) | PDF documents and pictures | a file to open |
-| `Reminders.gbx` | `Reminders.prg` | `tools/axapps.py` (`apps/reminders`) | the to-do list (libpim) | none |
-| `Screenshot.gbx` | `Screenshot.prg` | `tools/axapps.py` (`apps/screenshot`) | the screen or its front window as a PNG | none: its window; `-now [-window] [-wait N]`: one taken at once (after N seconds), no window; `-window` the front window only |
-| `Midnight Commander.gbx`, `Gnumeric.gbx`, `Claws Mail.gbx`, `AbiWord.gbx`, `NetsurfWPE.gbx` | a link to `/System/bin/mc`, `gnumeric`, `claws-mail`, `abiword`, `netsurf-wpe` | `tools/userland.py` (`LINK_BUNDLES`) | ported programs given a bundle (NAME.inf and icon) | the program's own |
+| `Console.axf` | `Console.prg` | `tools/gemx.py apps` (`gem/console/console.c`) | a terminal window running the person's shell | see [Console.prg](#console-prg) |
+| `Activity.axf` | `Activity.prg` | `tools/axapps.py` (`apps/activity`) | the person's processes, what they take | none |
+| `Archives.axf` | `Archives.prg` | `tools/axapps.py` (`apps/archives`) | archives expanded and made (libarchive) | files to open; `-z FILE ...` makes a zip of them |
+| `Calendar.axf` | `Calendar.prg` | `tools/axapps.py` (`apps/calendar`) | the calendar (libpim) | `.ics` files to import |
+| `Contacts.axf` | `Contacts.prg` | `tools/axapps.py` (`apps/contacts`) | the address book (libpim) | `.vcf` files to import |
+| `Movies.axf` | `Movies.prg` | `tools/axapps.py` (`apps/movies`) | films and sound (libmpv) | a file to play |
+| `Music.axf` | `Music.prg` | `tools/axapps.py` (`apps/music`) | the music player (libmpv) | a file to play |
+| `NetSurf.axf` | `NetSurf.prg` | `tools/axapps.py` (`apps/netsurf`) | the web browser on NetSurf's engine | `[-v] [URL]`; `-v` logs its fetches on standard error |
+| `Notepad.axf` | `Notepad.prg` | `tools/axapps.py` (`apps/notepad`) | the text editor (Scintilla) | files to open |
+| `Notes.axf` | `Notes.prg` | `tools/axapps.py` (`apps/notes`) | Markdown notes in `~/Documents/Notes` | files to open |
+| `Preview.axf` | `Preview.prg` | `tools/axapps.py` (`apps/preview`) | PDF documents and pictures | a file to open |
+| `Reminders.axf` | `Reminders.prg` | `tools/axapps.py` (`apps/reminders`) | the to-do list (libpim) | none |
+| `Screenshot.axf` | `Screenshot.prg` | `tools/axapps.py` (`apps/screenshot`) | the screen or its front window as a PNG | none: its window; `-now [-window] [-wait N]`: one taken at once (after N seconds), no window; `-window` the front window only |
+| `Midnight Commander.axf`, `Gnumeric.axf`, `Claws Mail.axf`, `AbiWord.axf`, `NetsurfWPE.axf` | a link to `/System/bin/mc`, `gnumeric`, `claws-mail`, `abiword`, `netsurf-wpe` | `tools/userland.py` (`LINK_BUNDLES`) | ported programs given a bundle (NAME.inf and icon) | the program's own |
 
 Each AESXCL application prints what it did on standard output when `AXTRACE` is set (see the Reference,
 *Environment variables*).
@@ -229,12 +229,12 @@ privileges, then runs PROGRAM. Without Landlock in the kernel it refuses to run 
 ## appinst
 
 `/System/bin/appinst` (`gem/desktop/appinst/appinst.c`) installs an application into `/Applications` as
-`NAME.gbx`. Run by anyone but root it asks for an admin's password and passes the job to admind.
+`NAME.axf`. Run by anyone but root it asks for an admin's password and passes the job to admind.
 
 | Command | Effect |
 |---|---|
-| `appinst [-y] [-q] SOURCE` | install SOURCE: a bundle `NAME.gbx`, a folder holding `NAME.PRG`, or a program; its signature checked |
-| `appinst -r [-d] [-q] NAME` | `/Applications/NAME.gbx` moved to the Trash (`~/.local/share/Trash`); `-d` removes its data `~/.local/share/NAME` too |
+| `appinst [-y] [-q] SOURCE` | install SOURCE: a bundle `NAME.axf`, a folder holding `NAME.PRG`, or a program; its signature checked |
+| `appinst -r [-d] [-q] NAME` | `/Applications/NAME.axf` moved to the Trash (`~/.local/share/Trash`); `-d` removes its data `~/.local/share/NAME` too |
 | `-y` | yes to replacing an installed one and to an unsigned or untrusted one (without a terminal both are otherwise refused) |
 | `-q` | only the result's line |
 | `-A NAME` | the admin whose password is asked (else the person running it) |
@@ -314,7 +314,7 @@ shows the people (accounts from uid 1000) as buttons and a password field, and a
 
 ## The Desktop
 
-`/System/GEM/libexec/Desktop.gbx/Desktop.prg` (`gem/desktop/`). GEM.PRG starts it when it is given no program.
+`/System/GEM/libexec/Desktop.axf/Desktop.prg` (`gem/desktop/`). GEM.PRG starts it when it is given no program.
 
 | Option | Effect |
 |---|---|
@@ -323,7 +323,7 @@ shows the people (accounts from uid 1000) as buttons and a password field, and a
 
 ## Console.prg
 
-`/System/GEM/Applications/Console.gbx/Console.prg` (`gem/console/console.c`) runs a program on a pseudo-terminal
+`/System/GEM/Applications/Console.axf/Console.prg` (`gem/console/console.c`) runs a program on a pseudo-terminal
 in a GEM window: by default the person's shell (`SHELL`, else `/System/bin/bash`, as a login shell). It reads
 VT52 and the ANSI escapes, and passes xterm's mouse reports. Its File menu opens another window with the shell or
 with EmuCon.

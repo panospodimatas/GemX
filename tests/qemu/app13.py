@@ -5,14 +5,14 @@
 #   py -I tests\qemu\app13.py [DISK]
 #
 # A copy of the base0 disk boots with a display.  As the gate person, over SSH and at the keyboard, under GEM.PRG /X:
-#   - NetSurf (NetSurf.gbx: the browser on AESXCL, its page NetSurf's engine libnsembed in a paint box, webview.c)
+#   - NetSurf (NetSurf.axf: the browser on AESXCL, its page NetSurf's engine libnsembed in a paint box, webview.c)
 #     with a page that is a path from the root, as its file selector gives it: the page shown, its title read;
 #   - its form an AESXCL form, its menus in GEM's bar under its name (NetSurf, Navigate);
 #   - the page drawn: its magenta box and, under it, a JPEG (cairo's test picture);
 #   - the page's link (a green block) clicked: the second page shown (the mouse reaching the page);
 #   - Alt+Left (Navigate > Back): the first page again;
 #   - Ctrl+Q ends it.
-# With AXAPPS naming tools/axapps.py's out folder, the NetSurf.gbx built there (base0.app_prg).  Screenshots in out\app13.
+# With AXAPPS naming tools/axapps.py's out folder, the NetSurf.axf built there (base0.app_prg).  Screenshots in out\app13.
 import os, re, shutil, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))

@@ -4,7 +4,7 @@
  *
  *   /System/libexec/sandbox PROGRAM [ARG ...]
  *
- * PROGRAM is a bundle's program (NAME.gbx/NAME.PRG); its NAME.INF's "rights =" line (tools/mkgbx.py's
+ * PROGRAM is a bundle's program (NAME.axf/NAME.PRG); its NAME.INF's "rights =" line (tools/mkaxf.py's
  * inf(): a comma list, or "none") says what it may do beyond its own:
  *
  *   always         read and run /System (the system: its programs, libraries, settings, fonts) and the
@@ -86,7 +86,7 @@ static int rights_of(const char *prog, char *bundle, size_t bn, char *name, size
 	size_t l = strlen(real);
 	char *base = strrchr(real, '/');
 	base = base ? base + 1 : real;
-	if (l < 4 || strcasecmp(real + l - 4, ".gbx"))
+	if (l < 4 || strcasecmp(real + l - 4, ".axf"))
 		return -1;
 	snprintf(bundle, bn, "%s", real);
 	snprintf(name, nn, "%.*s", (int)(strlen(base) - 4), base);

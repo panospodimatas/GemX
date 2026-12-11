@@ -5,7 +5,7 @@
 #   py -I tests\qemu\app3.py [DISK]
 #
 # A copy of the base0 disk boots with a display.  As the gate person, over SSH:
-#   - /Applications/AbiWord.gbx: AbiWord.prg a link to /System/bin/abiword, its .inf and icon;
+#   - /Applications/AbiWord.axf: AbiWord.prg a link to /System/bin/abiword, its .inf and icon;
 #   - abiword --version: 3.0.8; its data (.ui files, the strings in GemX's languages, the templates);
 #   - conversions with no display (abiword --to): an HTML page with a heading, bold words and a table made .docx
 #     (the OpenXML plugin), the .docx made .odt (OpenDocument), the .odt made text again -- the words and the
@@ -81,8 +81,8 @@ def main(argv):
     try:
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
-        r, out = base0.ssh('B=/Applications/AbiWord.gbx; ls -l $B/AbiWord.prg; cat $B/AbiWord.inf; ls $B/RESOURCE', timeout=30)
-        check('/Applications/AbiWord.gbx: AbiWord.prg, its .inf and icon',
+        r, out = base0.ssh('B=/Applications/AbiWord.axf; ls -l $B/AbiWord.prg; cat $B/AbiWord.inf; ls $B/RESOURCE', timeout=30)
+        check('/Applications/AbiWord.axf: AbiWord.prg, its .inf and icon',
               r == 0 and '-> /System/bin/abiword' in out and 'name = AbiWord' in out and 'abiword.ico' in out, out[-300:])
 
         r, out = base0.ssh('abiword --version 2>&1; S=/System/share/abiword-3.0; set -- $S/ui/*.ui; echo ui $#; '

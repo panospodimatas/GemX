@@ -2,8 +2,8 @@
  * (appinst.h says what an application is).  First written for the bare-metal edition (its C12); the NetBSD edition's paths (N9b).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * A bundle is a folder NAME.gbx (the type in any case) holding NAME.PRG; NAME may be long, in mixed case,
- * with spaces ("My big application.gbx/My big application.prg"), short of NAME_MAX by ".NEW.gbx" (the
+ * A bundle is a folder NAME.axf (the type in any case) holding NAME.PRG; NAME may be long, in mixed case,
+ * with spaces ("My big application.axf/My big application.prg"), short of NAME_MAX by ".NEW.axf" (the
  * swap's).  There are no packages (the user, 2026-11-13: .OTZ dropped): an application arrives as a bundle,
  * a folder or a program -- from a stick, or unpacked from an ordinary archive.
  *
@@ -78,28 +78,28 @@ static void stem(char *name)
         *dot = 0;
 }
 
-/* name ends with .gbx (any case), and has more before it */
-static int gbx_name(const char *name)
+/* name ends with .axf (any case), and has more before it */
+static int axf_name(const char *name)
 {
     size_t l = strlen(name);
     return l > 4 && !strcasecmp(name + l - 4, AI_TYPE);
 }
 
-/* the bundle's folder name for NAME st into out: NAME.GBX for a name in capitals (an 8.3 one from TOS),
- * else NAME.gbx */
+/* the bundle's folder name for NAME st into out: NAME.AXF for a name in capitals (an 8.3 one from TOS),
+ * else NAME.axf */
 static void bundle_name(char *out, size_t n, const char *st)
 {
     int upper = 1;
     for (const char *c = st; *c; c++)
         if (*c >= 'a' && *c <= 'z')
             upper = 0;
-    snprintf(out, n, "%s%s", st, upper ? ".GBX" : AI_TYPE);
+    snprintf(out, n, "%s%s", st, upper ? ".AXF" : AI_TYPE);
 }
 
 void ai_bundle_stem(const char *bundle, char *stem, size_t n)
 {
     last_name(stem, n, bundle);
-    if (gbx_name(stem))
+    if (axf_name(stem))
         stem[strlen(stem) - 4] = 0;
 }
 
@@ -108,7 +108,7 @@ static int good_name(const char *name)
 {
     if (!name[0] || !strcmp(name, ".") || !strcmp(name, ".."))
         return 0;
-    if (strlen(name) > NAME_MAX - 8)                /* room for ".NEW.gbx" */
+    if (strlen(name) > NAME_MAX - 8)                /* room for ".NEW.axf" */
         return 0;
     for (const char *s = name; *s; s++)
         if (strchr("\\/:*?\"<>|", *s))
@@ -185,7 +185,7 @@ int ai_is_bundle(const char *path, char *prg, size_t n)
 {
     char nm[NAME_MAX + 1];
     last_name(nm, sizeof(nm), path);
-    if (!gbx_name(nm) || !is_dir(path))
+    if (!axf_name(nm) || !is_dir(path))
         return 0;
     nm[strlen(nm) - 4] = 0;
     return find_main(path, nm, prg, n);
@@ -283,14 +283,14 @@ const char *ai_detail(void)
     return detail;
 }
 
-/* what src would install as: its NAME (the bundle's, without .gbx) into stem; AI_OK or why not */
+/* what src would install as: its NAME (the bundle's, without .axf) into stem; AI_OK or why not */
 static int check_stem(const char *src, char *out, size_t n)
 {
     if (!exists(src))
         return AI_E_NOSRC;
     if (is_dir(src)) {
         stored_name(out, n, src);
-        if (gbx_name(out))
+        if (axf_name(out))
             out[strlen(out) - 4] = 0;
         if (!good_name(out))
             return AI_E_NAME;
@@ -345,7 +345,7 @@ static int check_bundle(const char *tmp, const char *st, int flags)
     return AI_OK;
 }
 
-/* /Applications holds NAME st's bundle (st.gbx, the name and its type in any case): its path into out */
+/* /Applications holds NAME st's bundle (st.axf, the name and its type in any case): its path into out */
 static int installed(const char *st, char *out, size_t n)
 {
     DIR *d = opendir(AI_APPS);
@@ -353,7 +353,7 @@ static int installed(const char *st, char *out, size_t n)
     size_t l = strlen(st);
     int found = 0;
     while (d && !found && (e = readdir(d)))
-        if (strlen(e->d_name) == l + 4 && !strncasecmp(e->d_name, st, l) && gbx_name(e->d_name)) {
+        if (strlen(e->d_name) == l + 4 && !strncasecmp(e->d_name, st, l) && axf_name(e->d_name)) {
             join(out, n, AI_APPS, e->d_name);
             found = is_dir(out);
         }
@@ -423,7 +423,7 @@ static int ai_install_do(const char *src, int flags, char *name, size_t n)
         return AI_E_WRITE;
     }
     if (there)
-        remove_tree(old);                           /* the old one gone; a failure here leaves NAME.OLD.gbx */
+        remove_tree(old);                           /* the old one gone; a failure here leaves NAME.OLD.axf */
     return AI_OK;
 }
 
@@ -462,7 +462,7 @@ static int ai_remove_do(const char *name, int data)
 {
     char st[NAME_MAX + 1], dest[PBUF];
     snprintf(st, sizeof(st), "%s", name);
-    if (gbx_name(st))
+    if (axf_name(st))
         st[strlen(st) - 4] = 0;
     if (!good_name(st))
         return AI_E_NAME;
@@ -508,8 +508,8 @@ const char *ai_text(int result)
     case AI_OK:         return "done";
     case AI_EXISTS:     return "it is installed already (-y replaces it)";
     case AI_E_NOSRC:    return "not found";
-    case AI_E_KIND:     return "not a bundle (.gbx), a folder or a program";
-    case AI_E_SHAPE:    return "no NAME.PRG at its top: an application is a bundle NAME.gbx holding NAME.PRG";
+    case AI_E_KIND:     return "not a bundle (.axf), a folder or a program";
+    case AI_E_SHAPE:    return "no NAME.PRG at its top: an application is a bundle NAME.axf holding NAME.PRG";
     case AI_E_NAME:     return "not a name an application can have";
     case AI_E_SAME:     return "that is the installed application itself";
     case AI_E_WRITE:    return "/Applications could not be written";

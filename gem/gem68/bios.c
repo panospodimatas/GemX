@@ -82,7 +82,7 @@ static const int vt_ansi[16] = { 7, 0, 1, 2, 4, 6, 3, 5, 7, 0, 1, 2, 4, 6, 3, 5 
  * It gets a Console window, as a .TOS does (CONSOLE.PRG /W, D116): a pseudo-terminal, its master the Console's
  * (/M), its slave the program's console from now on, raw, so its keys come as they are typed.  Its text had gone
  * to GEM.PRG's log before, the screen showing nothing (the user's, 2026-12-01). */
-#define CONSOLE_APP "/System/GEM/Applications/Console.gbx/Console.prg"
+#define CONSOLE_APP "/System/GEM/Applications/Console.axf/Console.prg"
 
 static int by_gem;                          /* GEM.PRG started it (not a shell, not a gate) */
 static char host_path[PATH_MAX];            /* the program's Linux path: the Console's "NAME (68K)" */

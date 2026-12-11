@@ -7,7 +7,7 @@
 # A copy of the base0 disk boots with a display.  Here a mail server (tests\qemu\mailsim.py: IMAP, SMTP and a web
 # server that only watches) at 10.0.2.2, its INBOX holding a plain message and an HTML one (bold words, a table,
 # an image on the watching web server).  As the gate person, over SSH:
-#   - /Applications/Claws Mail.gbx: Claws Mail.prg a link to /System/bin/claws-mail, its .inf and icon;
+#   - /Applications/Claws Mail.axf: Claws Mail.prg a link to /System/bin/claws-mail, its .inf and icon;
 #   - claws-mail --version: 4.3.1; the litehtml viewer plugin; GnuTLS's library;
 #   - an account written as the wizard would leave it (~/.claws-mail: accountrc, passwordstorerc, folderlist.xml),
 #     then the program under GEM.PRG /X: it logs in over IMAP and makes its folders there; INBOX clicked open
@@ -141,8 +141,8 @@ def main(argv):
     try:
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
-        r, out = base0.ssh('B="/Applications/Claws Mail.gbx"; ls -l "$B/Claws Mail.prg"; cat "$B/Claws Mail.inf"; ls "$B/RESOURCE"', timeout=30)
-        check('/Applications/Claws Mail.gbx: Claws Mail.prg, its .inf and icon',
+        r, out = base0.ssh('B="/Applications/Claws Mail.axf"; ls -l "$B/Claws Mail.prg"; cat "$B/Claws Mail.inf"; ls "$B/RESOURCE"', timeout=30)
+        check('/Applications/Claws Mail.axf: Claws Mail.prg, its .inf and icon',
               r == 0 and '-> /System/bin/claws-mail' in out and 'name = Claws Mail' in out and 'claws.ico' in out, out[-300:])
 
         r, out = base0.ssh('claws-mail --version 2>&1; ls /System/lib/claws-mail/plugins; ls /System/lib/libgnutls*',

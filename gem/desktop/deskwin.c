@@ -440,7 +440,7 @@ static int start_prog_in(const char *prog, const char *args0, const char *dir)
         shb = shb ? shb + 1 : sh;                                                  /* EmuCon, sh: shells (N6g) */
         int shell = !strcasecmp(base, "OPENCON.PRG") || !strcmp(base, "emucon") || !strcmp(base, "bash") ||
                     !strcmp(base, "sh") || (shb && *shb && !strcmp(base, shb)) || (csb && *csb && !strcasecmp(base, csb));
-        /* an application bundle whose NAME.INF says kind = console (Midnight Commander.gbx): its window closes
+        /* an application bundle whose NAME.INF says kind = console (Midnight Commander.axf): its window closes
          * when it ends, as any application's does */
         char bdir[PBUF], bprg[PBUF];
         snprintf(bdir, sizeof(bdir), "%s", prog);

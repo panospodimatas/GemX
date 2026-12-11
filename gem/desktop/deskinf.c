@@ -21,7 +21,7 @@ char autorun[PBUF];                  /* #Z's program, "" none */
 char *inf_kept;                      /* the lines kept as read */
 static int inf_rev = 2;
 
-#define INSTALLER_BUNDLE "/Applications/Install.gbx"
+#define INSTALLER_BUNDLE "/Applications/Install.axf"
 #define INSTALLER       INSTALLER_BUNDLE "/Install.prg"
 
 /* the live system: started from the ISO's slot (its dm-verity device gemx-live, tools/mkiso.py) */
@@ -359,7 +359,7 @@ short item_icon(const char *path, const char *name, int folder, int prog)
 
 void icons_load(const char *name)
 {
-    static const char *const at[] = { "/System/GEM/libexec/Desktop.gbx/RESOURCE/ICONS/" };   /* C12 */
+    static const char *const at[] = { "/System/GEM/libexec/Desktop.axf/RESOURCE/ICONS/" };   /* C12 */
     int got = 0;
     snprintf(icon_theme, sizeof(icon_theme), "%s", name);
     for (size_t d = 0; d < sizeof(at) / sizeof(at[0]) && !got; d++) {
@@ -422,7 +422,7 @@ const uint32_t *bee_px(void)
         return state > 0 ? px : NULL;
     snprintf(theme, sizeof(theme), "%s", icon_theme);
     state = ico_load(icon_path("BEE"), 32, px) == 0 ||
-            ico_load("/System/GEM/libexec/Desktop.gbx/RESOURCE/ICONS/TOS4/BEE.ICO", 32, px) == 0 ? 1 : -1;
+            ico_load("/System/GEM/libexec/Desktop.axf/RESOURCE/ICONS/TOS4/BEE.ICO", 32, px) == 0 ? 1 : -1;
     return state > 0 ? px : NULL;
 }
 
@@ -436,7 +436,7 @@ const uint32_t *spacebee_px(int size)
     int *state = size == 64 ? &state64 : &state32;
     uint32_t *px = size == 64 ? px64 : px32;
     if (!*state)
-        *state = ico_load("/System/GEM/libexec/Desktop.gbx/RESOURCE/SPACEBEE.ICO", size == 64 ? 64 : 32, px) == 0 ? 1 : -1;
+        *state = ico_load("/System/GEM/libexec/Desktop.axf/RESOURCE/SPACEBEE.ICO", size == 64 ? 64 : 32, px) == 0 ? 1 : -1;
     return *state > 0 ? px : NULL;
 }
 
@@ -451,11 +451,11 @@ const uint32_t *mentor_px(void)
         return state > 0 ? px : NULL;
     snprintf(theme, sizeof(theme), "%s", icon_theme);
     state = ico_load(icon_path("MENTOR"), 32, px) == 0 ||
-            ico_load("/System/GEM/libexec/Desktop.gbx/RESOURCE/ICONS/TOS4/MENTOR.ICO", 32, px) == 0 ? 1 : -1;
+            ico_load("/System/GEM/libexec/Desktop.axf/RESOURCE/ICONS/TOS4/MENTOR.ICO", 32, px) == 0 ? 1 : -1;
     return state > 0 ? px : NULL;
 }
 
-/* ---- application bundles, /Applications/NAME.gbx (C12) ------------------------------------------------ */
+/* ---- application bundles, /Applications/NAME.axf (C12) ------------------------------------------------ */
 
 /* a bundle's picture, its NAME.INF's icon (RESOURCE\ICON, the Desktop's .ICO), read once */
 #define BUNDLE_ICONS    32
@@ -510,7 +510,7 @@ void bundle_dress(struct item *it, const char *path)
     it->img = a && a->aicon >= 0 && a->aicon < NINF_ICONS ? a->aicon : -1;
 }
 
-/* a bundle's program, "/Applications/My big application.gbx/My big application.prg", for its item; 0 not one */
+/* a bundle's program, "/Applications/My big application.axf/My big application.prg", for its item; 0 not one */
 int bundle_prog(const struct item *it, char *prg, size_t n)
 {
     char b[PBUF];

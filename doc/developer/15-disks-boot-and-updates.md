@@ -242,7 +242,7 @@ signed. `signer` is the public key.
 | The system key | `D:\claudelocal\gemx\keys\system-gate.pem` on the build host, made at first use, never in the repository | signing updates (`tools/mkupdate.py`) |
 | Its public half | `/System/GEM/share/keys/GEMX.PEM` in every slot `mkdisk.py` makes | trusted by INIT and the updater |
 | A person's own keys | `/var/db/gem/keys/*.PEM`, trusted only when `/var/db/gem/DEVELOPER.INF` says `own_keys = yes` | a developer's own updates |
-| The bundle key | `D:\claudelocal\gemx\keys\gbx-gate.pem` | signing application bundles for the gates (`tools/mkgbx.py`) |
+| The bundle key | `D:\claudelocal\gemx\keys\axf-gate.pem` | signing application bundles for the gates (`tools/mkaxf.py`) |
 
 `init/sysseal.c` does the checking on the machine, on OpenSSL. The keys in the build host's `keys` folder are the
 gates' test keys. `tools/p256.py selftest` checks the build host's own P-256 code.

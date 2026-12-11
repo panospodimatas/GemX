@@ -35,7 +35,7 @@ From the bottom up:
 | musl | the C library, with fortify-headers; its loader is `/System/lib/ld-musl-x86_64.so.1` | `patches/musl/` | `/System/lib` |
 | The TOS layer | `libtos`: GEMDOS, BIOS, XBIOS and FreeMiNT's calls answered on Linux's calls | `lib/tos` | `/System/GEM/lib/libtos.so.0` |
 | GEM | `libvdi` (the VDI on cairo), `libaes` (the AES), `libgem` (gemlib's bindings) and `GEM.PRG`, the server | `gem/lib`, `gem/server` | `/System/GEM/lib`, `/System/GEM/libexec/GEM.PRG` |
-| The Desktop | the GEM Desktop, the dock and Settings | `gem/desktop` | `/System/GEM/libexec/Desktop.gbx` |
+| The Desktop | the GEM Desktop, the dock and Settings | `gem/desktop` | `/System/GEM/libexec/Desktop.axf` |
 | The applications | the system's own applications, written with AESXCL; the Console window | `apps/*`, `gem/console` | `/System/GEM/Applications`, seen in `/Applications` |
 | GEM68 | a 68030 with its FPU (Musashi) that runs Atari ST, TT and Falcon programs with GemX's GEMDOS, AES and VDI | `gem/gem68`, `third_party/musashi` | `/System/GEM/libexec/GEM68.PRG` |
 

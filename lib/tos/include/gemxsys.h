@@ -22,10 +22,10 @@
 const char *ot_version(void);
 const char *ot_revision(void);
 
-/* the running program's path, "/Applications/Notepad.gbx/Notepad.prg"; "" when not known */
+/* the running program's path, "/Applications/Notepad.axf/Notepad.prg"; "" when not known */
 const char *ot_progpath(void);
 
-/* the running program's NAME (its bundle's, NAME.gbx, else its file's without its type) into buf */
+/* the running program's NAME (its bundle's, NAME.axf, else its file's without its type) into buf */
 int ot_appname(char *buf, size_t n);
 
 /* its settings and data folder, ~/.local/share/NAME, into buf, made if missing: 0, -1 */

@@ -72,7 +72,7 @@ The repository holds sources only. Everything the build downloads, unpacks or pr
 | `gemx\obj` | object trees: `kernel\MACHINE`, `pkg\NAME`, `gemx`, `firmware`, `efiboot`, `llvm-host`, `llvm-gemx` ... | every build tool |
 | `gemx\out` | results: `kernel\MACHINE`, `pkg\NAME`, `root`, `gemx\...`, `disk\userland`, one folder per disk (`base0`, `dev0` ...), gate logs | every build tool and gate |
 | `gemx\tmp` | `TMPDIR` for the builds | `tools/pkg.py`, `tools/hostw.py` |
-| `gemx\keys` | the gates' signing keys (`system-gate.pem`, `gbx-gate.pem`), made at first use, never in the repository | `tools/mkupdate.py`, `tools/mkgbx.py` |
+| `gemx\keys` | the gates' signing keys (`system-gate.pem`, `axf-gate.pem`), made at first use, never in the repository | `tools/mkupdate.py`, `tools/mkaxf.py` |
 
 The x86-64 build uses `obj`, `out` and `tmp`. Another architecture uses `obj-ARCH`, `out-ARCH` and `tmp-ARCH` beside
 them, and `src\pkg-ARCH` for its package trees, so two architectures can be built side by side (see

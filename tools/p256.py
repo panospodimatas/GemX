@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """GemX -- ECDSA P-256 in Python: the bare-metal edition's (its tools/p256.py, for its
-release manifests), here for application bundles' signatures (tools/mkgbx.py,
+release manifests), here for application bundles' signatures (tools/mkaxf.py,
 C12) and C9g's updates.
 
 In place of the OpenSSL command line the WSL build used: `openssl dgst

@@ -6,7 +6,7 @@
 #   py -I tests\qemu\gem0f.py [DISK]
 #
 # A copy of the base0 disk boots with a display, QEMU's virtio keyboard, mouse and tablet.  First,
-# as the first person over SSH, GEM.PRG /X starts the Desktop (/System/GEM/libexec/Desktop.gbx/
+# as the first person over SSH, GEM.PRG /X starts the Desktop (/System/GEM/libexec/Desktop.axf/
 # Desktop.prg, its gates' /T):
 #   - TOS4, the theme; the icon theme's pictures all read; the dock's pictures each its own; the dock begins
 #     with the Desktop, the Assistant (Mentor's owl, X21) and the Console; a click on the Assistant says that
@@ -16,7 +16,7 @@
 #   - a double click on GemX opens a window of / -- D26's four root names alone; ^W closes it;
 #   - a double click on Home opens the person's folder (Documents, Downloads ...);
 #   - a double click on Applications: the Console listed, its own icon, not the Desktop (GEM's
-#     own, /System/GEM/libexec/Desktop.gbx).
+#     own, /System/GEM/libexec/Desktop.axf).
 # Then INIT is told "gem on" (an admin's: GEM.OFF away) and the machine started again: INIT starts
 # sessiond, which starts GEM.PRG as the gate person (LOGIN.INF's autologin), GEM the Desktop, its
 # output in /var/log/gem.log; Calc, the desk accessory GEM.PRG starts, runs and is not on the
@@ -31,7 +31,7 @@ import base0  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'gem0f')
 GEM = '/System/GEM/libexec/GEM.PRG'
-DESKTOP = '/System/GEM/libexec/Desktop.gbx/Desktop.prg'
+DESKTOP = '/System/GEM/libexec/Desktop.axf/Desktop.prg'
 # the session's programs: "USER PROGRAM" for each process whose program the person may read
 PROCS = ('for p in /proc/[0-9]*; do e=$(readlink $p/exe 2>/dev/null) && echo "$(stat -f %Su $p) $e"; done')
 

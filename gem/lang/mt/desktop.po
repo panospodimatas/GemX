@@ -761,7 +761,7 @@ msgstr ""
 msgid "[1][C:\\APPS\\%.30s|is installed.][ OK ]"
 msgstr ""
 
-msgid "[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
+msgid "[1][%.30s is no application:|that is a bundle NAME.axf|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"
 msgstr ""
 
 msgid "[2][%.30s is an application.|Install it in Applications,|or open it where it is?][Cancel|Open|Install]"

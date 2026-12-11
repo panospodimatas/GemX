@@ -76,7 +76,7 @@ libssh2
 mc              mc
 gemx-netsurf    /System/lib/libnetsurf.so.0 /System/lib/libnsembed.so.0
 gemx-tvision    /System/lib/libtvision.so.0 tvdemo tvedit tvhello /System/share/tvision/demohelp.h32
-gemx-aesxcl     /System/GEM/lib/libaesxcl.so.0 /System/GEM/lib/libaxcode.so.0 /System/GEM/Applications/Notepad.gbx/Notepad.prg /System/GEM/Applications/NetSurf.gbx/NetSurf.prg
+gemx-aesxcl     /System/GEM/lib/libaesxcl.so.0 /System/GEM/lib/libaxcode.so.0 /System/GEM/Applications/Notepad.axf/Notepad.prg /System/GEM/Applications/NetSurf.axf/NetSurf.prg
 
 # X7: the GPU
 mesa            /System/lib/libEGL.so.1 /System/lib/libGLESv2.so.2 /System/lib/libgbm.so.1 /System/lib/gbm/dri_gbm.so

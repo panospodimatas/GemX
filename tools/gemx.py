@@ -324,7 +324,7 @@ DESK_SRC = ['desktop/%s.c' % f for f in ('desktop', 'deskicon', 'deskinf', 'desk
 
 @one_at_a_time
 def desktop():
-    """Desktop.gbx (/System/GEM/libexec: GEM's own, GEM.PRG starts it, nobody chooses it): Desktop.prg, its
+    """Desktop.axf (/System/GEM/libexec: GEM's own, GEM.PRG starts it, nobody chooses it): Desktop.prg, its
     icons in RESOURCE/ICONS (TOS4's made from their text maps, tools/mkicons.py), its words in
     LOCALE/LL/LC_MESSAGES/desktop.mo; and libaes's words, aes.mo, for /System/share/locale."""
     import mkicons, mkmo
@@ -334,7 +334,7 @@ def desktop():
     out = os.path.join(OUT, 'desktop')
     if os.path.isdir(out):
         hostw.rmtree(out)
-    bundle = os.path.join(out, 'Desktop.gbx')
+    bundle = os.path.join(out, 'Desktop.axf')
     os.makedirs(bundle)
     d = os.path.join(GEM, 'desktop')
     program([os.path.join(GEM, *s.split('/')) for s in DESK_SRC], os.path.join(bundle, 'Desktop.prg'),
@@ -372,7 +372,7 @@ def desktop():
                 dd = os.path.join(top, ll, 'LC_MESSAGES')
                 os.makedirs(dd, exist_ok=True)
                 mkmo.write(mkmo.parse(po), os.path.join(dd, dom + '.mo'))
-    print('gemx: Desktop.gbx (Desktop.prg %d bytes; icons %s; %d languages)' %
+    print('gemx: Desktop.axf (Desktop.prg %d bytes; icons %s; %d languages)' %
           (os.path.getsize(os.path.join(bundle, 'Desktop.prg')), ', '.join(sorted(os.listdir(icons))), len(langs)))
     return out
 
@@ -388,7 +388,7 @@ def po_word(po, word):
 
 def system_bundle(bundle, ident, name, icon_src, types=''):
     """a system bundle's NAME.inf and its icon (RESOURCE/NAME.ico, from its text map, tools/mkicons.py): its
-    name in English and in each language whose desktop.po has it.  NAME.gbx holds NAME.prg and NAME.inf
+    name in English and in each language whose desktop.po has it.  NAME.axf holds NAME.prg and NAME.inf
     (natural names, the user's decision of 2026-11-13)"""
     import mkicons
     stem = os.path.basename(bundle)[:-4]
@@ -404,7 +404,7 @@ def system_bundle(bundle, ident, name, icon_src, types=''):
 
 @one_at_a_time
 def apps():
-    """the system's applications, /System/GEM/Applications (the lower half of /Applications): Console.gbx,
+    """the system's applications, /System/GEM/Applications (the lower half of /Applications): Console.axf,
     the person's shell on a terminal (X5g; the NetBSD edition's N6g)"""
     gout = os.path.join(OUT, 'gem')
     if not os.path.exists(os.path.join(gout, 'GEM.PRG')):
@@ -412,7 +412,7 @@ def apps():
     out = os.path.join(OUT, 'apps')
     if os.path.isdir(out):
         hostw.rmtree(out)
-    b = os.path.join(out, 'Console.gbx')
+    b = os.path.join(out, 'Console.axf')
     os.makedirs(b)
     program([os.path.join(GEM, 'console', 'console.c')], os.path.join(b, 'Console.prg'),
             ['-L' + gout, '-Wl,-rpath-link,' + gout, '-laes', '-lvdi', '-ltos'],

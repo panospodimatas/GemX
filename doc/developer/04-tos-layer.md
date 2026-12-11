@@ -500,8 +500,8 @@ programs recompiled for GemX; new code has the machine's own CPU.
 | Function | What it gives |
 |---|---|
 | `ot_version()`, `ot_revision()` | the system's version and revision strings |
-| `ot_progpath()` | the running program's path, `/Applications/Notepad.gbx/Notepad.prg` |
-| `ot_appname(buf, n)` | its name: the bundle's `NAME` inside `NAME.gbx`, else the file's name without its extension |
+| `ot_progpath()` | the running program's path, `/Applications/Notepad.axf/Notepad.prg` |
+| `ot_appname(buf, n)` | its name: the bundle's `NAME` inside `NAME.axf`, else the file's name without its extension |
 | `ot_appdata(buf, n)` | its data folder, `~/.local/share/NAME`, made if missing |
 | `ot_inf_parse(text, len, fn, ctx)` | the system's one reader of `.INF` files: sections, `key = value`, `#` and `;` comments |
 | `ot_inf_load(path, fn, ctx)` | the same for a file (up to 64 KB) |

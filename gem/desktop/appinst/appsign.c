@@ -2,7 +2,7 @@
  * progs/appinst/appsign.c (C12) on OpenSSL (D9: libcrypto in place of mbedTLS; N9b).
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * SIGN/ in a bundle, as tools/mkgbx.py makes it:
+ * SIGN/ in a bundle, as tools/mkaxf.py makes it:
  *   MANIFEST       one line a file of the bundle (all but SIGN/'s own), sorted:
  *                  its SHA-256 in hex, two spaces, its path ('/' between names), LF
  *   MANIFEST.SIG   ECDSA P-256 over MANIFEST (SHA-256), DER
@@ -82,7 +82,7 @@ static int parse_manifest(char *text, size_t len, struct check *c)
     while (s < end) {
         char *e = memchr(s, '\n', (size_t)(end - s));
         if (!e)
-            return -1;                              /* every line ends with LF, as mkgbx.py writes */
+            return -1;                              /* every line ends with LF, as mkaxf.py writes */
         *e = 0;
         if (e - s < 67 || s[64] != ' ' || s[65] != ' ')
             return -1;

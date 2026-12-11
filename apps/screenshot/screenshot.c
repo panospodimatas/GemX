@@ -39,7 +39,7 @@ short wind_get(short handle, short field, short *w1, short *w2, short *w3, short
 #define WF_CURRXYWH 5
 #define WF_TOP 10
 
-#define PREVIEW "/Applications/Preview.gbx/Preview.prg"
+#define PREVIEW "/Applications/Preview.axf/Preview.prg"
 #define SETTLE_MS 600                   /* for the screen to be drawn without Screenshot's window */
 #define TICK_MS 50
 

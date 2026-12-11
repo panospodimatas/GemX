@@ -4,7 +4,7 @@
  * This file is distributed under the GPL, version 2 or at your
  * option any later version.  See doc/license.txt for details.
  *
- * The bare-metal edition's (apps/netsurf), GemX's NetSurf since 2026-11-17: /Applications/NetSurf.gbx/NetSurf.prg,
+ * The bare-metal edition's (apps/netsurf), GemX's NetSurf since 2026-11-17: /Applications/NetSurf.axf/NetSurf.prg,
  * its engine libnsembed.so.0 (recipes/netsurf/embed), in place of NetSurf's GTK 3 front end; on AESXCL (AES-X's
  * components, aesxcl.h) since X22.  Its first page may be a path from the root
  * ("/home/name/page.html"), as its file selector's choice.

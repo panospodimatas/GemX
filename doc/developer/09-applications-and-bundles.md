@@ -11,9 +11,9 @@ unpacked before it is installed.
 
 ## The bundle
 
-A bundle is a folder named `NAME.gbx` (the type in any case: `NAME.GBX` too) that holds `NAME.prg`. `NAME` may be
-long, in mixed case and with spaces: `My big application.gbx/My big application.prg`. It may not contain
-`\ / : * ? " < > |`, and it must leave room in a file name for `.NEW.gbx`, which the installer uses while it works.
+A bundle is a folder named `NAME.axf` (the type in any case: `NAME.AXF` too) that holds `NAME.prg`. `NAME` may be
+long, in mixed case and with spaces: `My big application.axf/My big application.prg`. It may not contain
+`\ / : * ? " < > |`, and it must leave room in a file name for `.NEW.axf`, which the installer uses while it works.
 
 | In the bundle | What it is | Who reads it |
 |---|---|---|
@@ -30,8 +30,8 @@ Only `NAME.prg` is required. The volumes fold case, so `NAME.inf` and `NAME.INF`
 `LIBS/` to the library path; a program that keeps libraries there must find them itself.
 
 The system's own applications are bundles of this shape, built by `tools/axapps.py` (`apps/NAME` becomes
-`Name.gbx`) and `tools/gemx.py` (`Console.gbx`). The Desktop itself is a bundle in `/System/GEM/libexec`
-(`Desktop.gbx`), whose words are in its `LOCALE` folder as gettext catalogues.
+`Name.axf`) and `tools/gemx.py` (`Console.axf`). The Desktop itself is a bundle in `/System/GEM/libexec`
+(`Desktop.axf`), whose words are in its `LOCALE` folder as gettext catalogues.
 
 A program finds its own bundle through `/proc/self/exe`: the folder that holds the program is the bundle. Its
 writable data belongs in `~/.local/share/NAME`, its cache in `~/.cache/NAME`; the bundle itself is read-only once
@@ -55,12 +55,12 @@ int main(void)
     char *slash = strrchr(bundle, '/');
     if (!slash)
         return 1;
-    *slash = 0;                                 /* the bundle: /Applications/Hello.gbx */
+    *slash = 0;                                 /* the bundle: /Applications/Hello.axf */
     const char *name = strrchr(bundle, '/') ? strrchr(bundle, '/') + 1 : bundle;
     size_t len = strlen(name);
     const char *home = getenv("HOME");
     snprintf(data, sizeof(data), "%s/.local/share/%.*s", home ? home : "/tmp",
-             (int)(len > 4 ? len - 4 : len), name);    /* the name without .gbx */
+             (int)(len > 4 ? len - 4 : len), name);    /* the name without .axf */
     mkdir(data, 0700);
     printf("bundle %s\ndata   %s\n", bundle, data);
     return 0;
@@ -80,7 +80,7 @@ Every application is in `/Applications`. That folder is an overlay of two others
 
 `/Applications` is mounted `nosuid` and `nodev`. An installed application with the same name as a system one hides
 it. Programs name each other by their path in `/Applications`; Screenshot starts Preview as
-`/Applications/Preview.gbx/Preview.prg`.
+`/Applications/Preview.axf/Preview.prg`.
 
 ## NAME.inf
 
@@ -119,7 +119,7 @@ min_os = 0.11
 rights = net.client, files.user
 ```
 
-`tools/mkgbx.py` has a function `inf()` that writes this text (with CR LF line ends). The system's bundles get
+`tools/mkaxf.py` has a function `inf()` that writes this text (with CR LF line ends). The system's bundles get
 theirs from `tools/gemx.py`'s `system_bundle`, which writes `id`, `name`, a `name.LL` for every language whose
 `gem/lang/LL/desktop.po` translates the name, `icon`, `kind = gem` and `types`.
 
@@ -147,10 +147,10 @@ each a pen or `.` for see-through. The map is text, so a change to a picture sho
 named, or from every map in `SRC`. A map `NAME16.txt` beside `NAME.txt` adds a 16 by 16 image to the same file.
 
 ```sh
-py -I tools\mkicons.py icons Hello.gbx\RESOURCE hello
+py -I tools\mkicons.py icons Hello.axf\RESOURCE hello
 ```
 
-makes `Hello.gbx\RESOURCE\HELLO.ICO` from `icons\hello.txt`; `NAME.inf` then says `icon = HELLO.ICO`. Each of the
+makes `Hello.axf\RESOURCE\HELLO.ICO` from `icons\hello.txt`; `NAME.inf` then says `icon = HELLO.ICO`. Each of the
 system's applications keeps its map as `apps/NAME/icon.txt`, made into `RESOURCE/Name.ico` by `system_bundle`.
 
 ## Words and languages
@@ -189,7 +189,7 @@ file, and an Atari disk image, are handled by the Desktop itself.
 
 ## Signing
 
-A bundle is signed in `SIGN/`, made by `tools/mkgbx.py`:
+A bundle is signed in `SIGN/`, made by `tools/mkaxf.py`:
 
 | File | Content |
 |---|---|
@@ -200,18 +200,18 @@ A bundle is signed in `SIGN/`, made by `tools/mkgbx.py`:
 A bundle **matches** its signature when the signature is `MANIFEST`'s under `SIGNER.PEM`'s key, every file is in
 `MANIFEST` with its hash, and nothing listed is missing (names compared without case). It is **trusted** when
 `SIGNER.PEM`'s key is one of the `.PEM` files in `/System/GEM/share/keys` (the system's, on the sealed slot) or in
-`~/.config/gemx/keys` (the person's own). `gem/desktop/appinst/appsign.c` checks this on GemX; `tools/mkgbx.py`
+`~/.config/gemx/keys` (the person's own). `gem/desktop/appinst/appsign.c` checks this on GemX; `tools/mkaxf.py`
 does the same on the build host.
 
 ```sh
-py -I tools\mkgbx.py genkey mykey.pem                     the key; its public half in mykey.pub
-py -I tools\mkgbx.py sign Hello.gbx --key mykey.pem       SIGN\ written into the bundle
-py -I tools\mkgbx.py verify Hello.gbx --trust mykey.pub   trusted, untrusted, unsigned, or what does not match
-py -I tools\mkgbx.py pubkey mykey.pem                     the public half, as a PEM
+py -I tools\mkaxf.py genkey mykey.pem                     the key; its public half in mykey.pub
+py -I tools\mkaxf.py sign Hello.axf --key mykey.pem       SIGN\ written into the bundle
+py -I tools\mkaxf.py verify Hello.axf --trust mykey.pub   trusted, untrusted, unsigned, or what does not match
+py -I tools\mkaxf.py pubkey mykey.pem                     the public half, as a PEM
 ```
 
 Sign last: any change to a file after signing makes the bundle not match. Keep the private key out of every
-repository. Without `--key`, `mkgbx.py` signs with the gates' key (`D:\claudelocal\gemx\keys\gbx-gate.pem`), which
+repository. Without `--key`, `mkaxf.py` signs with the gates' key (`D:\claudelocal\gemx\keys\axf-gate.pem`), which
 only the gates' disks trust; never ship a bundle signed with it. A person who wants to trust your bundles puts your
 public key in their `~/.config/gemx/keys`.
 
@@ -221,17 +221,17 @@ public key in their `~/.config/gemx/keys`.
 same when something is dropped on the Applications window. Both use the same code (`appcore.c`). What can be
 installed:
 
-- a bundle, `NAME.gbx` holding `NAME.prg`;
-- a folder `NAME` holding `NAME.prg`, which becomes `NAME.gbx` (unsigned);
-- a program on its own, `NAME.prg` or a Linux program, which becomes `NAME.gbx/NAME.prg` (unsigned). The Desktop
+- a bundle, `NAME.axf` holding `NAME.prg`;
+- a folder `NAME` holding `NAME.prg`, which becomes `NAME.axf` (unsigned);
+- a program on its own, `NAME.prg` or a Linux program, which becomes `NAME.axf/NAME.prg` (unsigned). The Desktop
   asks first: a program goes in a folder of its own.
 
 ```sh
-appinst Hello.gbx                 install, asking before replacing, or before an unsigned or untrusted one
-appinst -y -q Hello.gbx           yes to both questions; only the result's line
-appinst -r Hello                  move /Applications/Hello.gbx into the Trash
+appinst Hello.axf                 install, asking before replacing, or before an unsigned or untrusted one
+appinst -y -q Hello.axf           yes to both questions; only the result's line
+appinst -r Hello                  move /Applications/Hello.axf into the Trash
 appinst -r -d Hello               ... and its data, ~/.local/share/Hello
-appinst -A admin Hello.gbx        not root: the admin whose password allows it
+appinst -A admin Hello.axf        not root: the admin whose password allows it
 ```
 
 What happens, in order:
@@ -240,8 +240,8 @@ What happens, in order:
    not trusted, is installed only if the person agrees (on a terminal `appinst` asks; `-y` agrees; without a
    terminal it is refused). One whose files do not match its signature is refused, always.
 2. `NAME.inf` is read: a bad line or kind, or a `min_os` newer than the system, refuses it.
-3. The bundle is put together in `/Applications/NAME.NEW.gbx`. Only when that is whole and checked does it take
-   the place of `NAME.gbx`, so a failed install leaves the old version as it was.
+3. The bundle is put together in `/Applications/NAME.NEW.axf`. Only when that is whole and checked does it take
+   the place of `NAME.axf`, so a failed install leaves the old version as it was.
 4. The program is made executable. The Desktop reads the document types again after an install it made itself,
    and at its next start after one `appinst` made.
 
@@ -297,7 +297,7 @@ keeps its scores in its own data folder needs `none`. The system's own applicati
 
 1. Build the program for GemX with the hardening flags ([First programs](#first-programs)); for AESXCL,
    `aesxcl-cc`.
-2. Make the bundle folder, `Name.gbx`, and put the program in it as `Name.prg`. Use the same `Name` in both.
+2. Make the bundle folder, `Name.axf`, and put the program in it as `Name.prg`. Use the same `Name` in both.
 3. Write `Name.inf`: `id`, `name` and its translations, `version`, `icon`, `types` if it opens documents, `kind`,
    `min_os`, and `rights`.
 4. Draw the icon as a 32 by 32 text map and make its `.ICO` in `RESOURCE/` with `tools/mkicons.py`.
@@ -307,7 +307,7 @@ keeps its scores in its own data folder needs `none`. The system's own applicati
    `~/.local/share/Name` and `~/.cache/Name` unless its rights allow more, and open the document named in
    `argv[1]`.
 7. Run it in the sandbox with the rights you chose, and check that it does all it should.
-8. Sign the bundle last, with your own key: `py -I tools\mkgbx.py sign Name.gbx --key yourkey.pem`. Check it with
+8. Sign the bundle last, with your own key: `py -I tools\mkaxf.py sign Name.axf --key yourkey.pem`. Check it with
    `verify`.
 9. Ship it as the folder, or in a `.zip` or `.tar` archive. Install it with `appinst` or by dropping it on the
    Applications window, and give people your public key to trust.

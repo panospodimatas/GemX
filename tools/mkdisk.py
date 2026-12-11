@@ -298,7 +298,7 @@ def disk0(machine=arch.MACHINE):
     inc = os.path.join(stage, 'System', 'include', 'linux')
     open(os.path.join(inc, 'xt_mark.h'), 'w', newline='\n').write('lower')
     open(os.path.join(inc, 'xt_MARK.h'), 'w', newline='\n').write('upper')
-    nb = os.path.join(stage, 'System', 'GEM', 'Applications', 'Notepad.gbx')
+    nb = os.path.join(stage, 'System', 'GEM', 'Applications', 'Notepad.axf')
     os.makedirs(nb)
     open(os.path.join(nb, 'Notepad.prg'), 'wb').close()
     specf = os.path.join(work, 'slot.spec')

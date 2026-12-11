@@ -1,26 +1,26 @@
-# app1.py - gate app1 (X8b): applications installed and run from the Desktop (the NetBSD edition's .gbx gate)
+# app1.py - gate app1 (X8b): applications installed and run from the Desktop (the NetBSD edition's .axf gate)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tests\qemu\app1.py [DISK]
 #
-# Long names ("My big application.gbx", "My big program.prg": mixed case, spaces), bundles .gbx, installed
+# Long names ("My big application.axf", "My big program.prg": mixed case, spaces), bundles .axf, installed
 # and run from the Desktop; the shell's side is app0's, whose bundles() makes the applications
-# (tests/gem/gbxhello.c's program: each run adds "GBXHELLO: running as PATH" to /tmp/gbxhello.log).  A copy
+# (tests/gem/axfhello.c's program: each run adds "AXFHELLO: running as PATH" to /tmp/axfhello.log).  A copy
 # of the base0 disk boots with a display, QEMU's virtio keyboard, mouse and tablet; as the gate person (an
 # admin), the gates' bundle key in ~/.config/gemx/keys:
-#   - HELLO.GBX, an old 8.3 bundle, installed beforehand with appinst; "My big application.gbx" and
+#   - HELLO.AXF, an old 8.3 bundle, installed beforehand with appinst; "My big application.axf" and
 #     "My big program.prg" in the person's home;
 #   - GEM.PRG /X the Desktop (/T, GEMTRACE: where items, alerts' buttons and the password's field are): Home's
 #     window lists both long names whole;
-#   - "My big application.gbx" double-clicked: an application not installed -- Cancel, Open or Install asked;
-#     Install, an admin's password typed: admind installs it, /Applications/My big application.gbx;
+#   - "My big application.axf" double-clicked: an application not installed -- Cancel, Open or Install asked;
+#     Install, an admin's password typed: admind installs it, /Applications/My big application.axf;
 #   - "My big program.prg" dragged onto Applications' icon: not signed, Install chosen: admind installs it as
-#     "My big program.gbx/My big program.prg";
+#     "My big program.axf/My big program.prg";
 #   - the Desktop started again, the dock keeping "My big application" (DESKTOP.INF's DOCK=): Applications'
 #     window shows the three bundles with their own names (NAME.INF's "My big application", the stem as it is
-#     "My big program", HELLO.GBX's "Hello") beside the system's, every bundle .gbx;
-#   - each run by a double click there, "My big application" again from the dock: /tmp/gbxhello.log has the
+#     "My big program", HELLO.AXF's "Hello") beside the system's, every bundle .axf;
+#   - each run by a double click there, "My big application" again from the dock: /tmp/axfhello.log has the
 #     two long paths and the 8.3 one.
 # Screenshots (Applications' window, each alert) are kept in out\app1.
 import os, re, shutil, sys, time
@@ -31,12 +31,12 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, 'tools'))
 import base0  # noqa: E402
 import gemx  # noqa: E402
-import mkgbx  # noqa: E402
+import mkaxf  # noqa: E402
 import app0  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app1')
 GEM = '/System/GEM/libexec/GEM.PRG'
-DESKTOP = '/System/GEM/libexec/Desktop.gbx/Desktop.prg'
+DESKTOP = '/System/GEM/libexec/Desktop.axf/Desktop.prg'
 PW = app0.PW
 BIG_APP, BIG_PRG = app0.BIG_APP, app0.BIG_PRG
 APPS = '/Applications'
@@ -59,7 +59,7 @@ def main(argv):
     if not os.path.exists(src):
         sys.exit('app1: no %s (py -I tools\\mkdisk.py base0)' % src)
     os.makedirs(OUT, exist_ok=True)
-    prog = gemx.program([os.path.join(REPO, 'tests', 'gem', 'gbxhello.c')], os.path.join(OUT, 'gbxhello'))
+    prog = gemx.program([os.path.join(REPO, 'tests', 'gem', 'axfhello.c')], os.path.join(OUT, 'axfhello'))
     app0.OUT = OUT
     apps = app0.bundles(prog)
     disk = os.path.join(base0.OUT, 'run.img')
@@ -150,7 +150,7 @@ def main(argv):
         return items, labels
 
     def runs():
-        return base0.ssh('cat /tmp/gbxhello.log 2>/dev/null', timeout=30)[1]
+        return base0.ssh('cat /tmp/axfhello.log 2>/dev/null', timeout=30)[1]
 
     def start_desktop(name):
         desk[0] = '/tmp/%s.out' % name
@@ -165,12 +165,12 @@ def main(argv):
     try:
         check('INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('SSH', base0.ssh_ready())
-        pub = open(os.path.splitext(mkgbx.gate_key())[0] + '.pub', 'rb').read()
+        pub = open(os.path.splitext(mkaxf.gate_key())[0] + '.pub', 'rb').read()
         ok = app0.put(pub, HOME + '/.config/gemx/keys/GATE.PEM') and \
-            app0.send({'HELLO.GBX': apps['HELLO.GBX']}, dest='/tmp/app') and \
-            app0.send({BIG_APP + '.gbx': apps[BIG_APP + '.gbx'], BIG_PRG + '.prg': apps[BIG_PRG + '.prg']}, dest=HOME)
-        code, out = app0.appinst('-q /tmp/app/HELLO.GBX')
-        check('HELLO.GBX (an 8.3 bundle) installed beforehand with appinst', ok and code == 0, out)
+            app0.send({'HELLO.AXF': apps['HELLO.AXF']}, dest='/tmp/app') and \
+            app0.send({BIG_APP + '.axf': apps[BIG_APP + '.axf'], BIG_PRG + '.prg': apps[BIG_PRG + '.prg']}, dest=HOME)
+        code, out = app0.appinst('-q /tmp/app/HELLO.AXF')
+        check('HELLO.AXF (an 8.3 bundle) installed beforehand with appinst', ok and code == 0, out)
 
         text, icons = start_desktop('desk1')
         check('the Desktop: Home and Applications on the desk', 'Home' in icons and 'Applications' in icons,
@@ -182,15 +182,15 @@ def main(argv):
         dclick(*icons['Home'])
         text = wait_for(r'^DESKTOP: window \d+ opened: %s' % HOME, secs=20)
         items, labels = window_items(text, HOME)
-        check('Home\'s window: "%s.gbx" (its label "%s") and "%s.prg", their long names whole'
+        check('Home\'s window: "%s.axf" (its label "%s") and "%s.prg", their long names whole'
               % (BIG_APP, BIG_APP, BIG_PRG),
-              BIG_APP + '.gbx' in items and BIG_PRG + '.prg' in items and labels.get(BIG_APP + '.gbx') == BIG_APP,
+              BIG_APP + '.axf' in items and BIG_PRG + '.prg' in items and labels.get(BIG_APP + '.axf') == BIG_APP,
               ', '.join(items) + ' | ' + repr(labels))
 
-        # "My big application.gbx" double-clicked: Cancel, Open or Install; Install, an admin's password
-        if BIG_APP + '.gbx' in items:
+        # "My big application.axf" double-clicked: Cancel, Open or Install; Install, an admin's password
+        if BIG_APP + '.axf' in items:
             at = len(text)
-            dclick(*items[BIG_APP + '.gbx'])
+            dclick(*items[BIG_APP + '.axf'])
             text = wait_for(r'^AES: alert button \d+ ', secs=20, after=at)
             names, b = alert(text, at, 'Install')
             check('a bundle not installed, double-clicked: Cancel, Open or Install asked (%s)' % ', '.join(names),
@@ -207,9 +207,9 @@ def main(argv):
                 text = wait_for(r'^DESKTOP: install .* by admind: ', secs=90, after=at)
             else:
                 m.keys('ret')                       # an alert not asked for: away
-            r, ls = base0.ssh("ls '%s/%s.gbx'" % (APPS, BIG_APP), timeout=30)
-            check("Install: admind installed it (the admin's password typed), %s/%s.gbx" % (APPS, BIG_APP),
-                  re.search(r'^DESKTOP: install .*%s by admind: 0 ' % re.escape(BIG_APP + '.gbx'), text[at:], re.M)
+            r, ls = base0.ssh("ls '%s/%s.axf'" % (APPS, BIG_APP), timeout=30)
+            check("Install: admind installed it (the admin's password typed), %s/%s.axf" % (APPS, BIG_APP),
+                  re.search(r'^DESKTOP: install .*%s by admind: 0 ' % re.escape(BIG_APP + '.axf'), text[at:], re.M)
                   is not None and '%s.prg' % BIG_APP in ls, text[at:] + ls)
             time.sleep(1)
             text = log_text()
@@ -236,12 +236,12 @@ def main(argv):
                                 count=2, after=at)
             elif names:
                 m.keys('ret')
-            r, ls = base0.ssh("ls '%s/%s.gbx'" % (APPS, BIG_PRG), timeout=30)
-            check('"%s.prg" dragged onto Applications: not signed, Install chosen, installed as "%s.gbx/%s.prg"'
+            r, ls = base0.ssh("ls '%s/%s.axf'" % (APPS, BIG_PRG), timeout=30)
+            check('"%s.prg" dragged onto Applications: not signed, Install chosen, installed as "%s.axf/%s.prg"'
                   % (BIG_PRG, BIG_PRG, BIG_PRG), b is not None and '%s.prg' % BIG_PRG in ls, text[at:] + ls)
 
         # the Desktop again, the dock keeping "My big application" (its .prg there now)
-        base0.ssh("mkdir -p ~/.config/gemx; printf 'DOCK=%s/%s.gbx/%s.prg\\r\\n' >> ~/.config/gemx/DESKTOP.INF"
+        base0.ssh("mkdir -p ~/.config/gemx; printf 'DOCK=%s/%s.axf/%s.prg\\r\\n' >> ~/.config/gemx/DESKTOP.INF"
                   % (APPS, BIG_APP, BIG_APP), timeout=30)
         for p in base0.ssh(PIDS % 'Desktop.prg', timeout=30)[1].split():
             base0.ssh('kill -TERM %s' % p, timeout=20)
@@ -265,15 +265,15 @@ def main(argv):
         time.sleep(2)
         text = log_text()
         items, labels = window_items(text, '/Applications')
-        want = {BIG_APP + '.gbx': BIG_APP, BIG_PRG + '.gbx': BIG_PRG, 'HELLO.GBX': 'Hello'}
-        check('Applications: "%s", "%s" and HELLO.GBX\'s "Hello", each with its own name' % (BIG_APP, BIG_PRG),
+        want = {BIG_APP + '.axf': BIG_APP, BIG_PRG + '.axf': BIG_PRG, 'HELLO.AXF': 'Hello'}
+        check('Applications: "%s", "%s" and HELLO.AXF\'s "Hello", each with its own name' % (BIG_APP, BIG_PRG),
               all(labels.get(k) == v for k, v in want.items()), repr(labels))
-        check('Applications: every bundle .gbx, the system\'s too (%s)' % ', '.join(sorted(labels)),
-              len(labels) >= 6 and all(n.lower().endswith('.gbx') for n in labels), repr(labels))
+        check('Applications: every bundle .axf, the system\'s too (%s)' % ', '.join(sorted(labels)),
+              len(labels) >= 6 and all(n.lower().endswith('.axf') for n in labels), repr(labels))
         shot('applications')
 
         # each run from Applications' window, then "My big application" from the dock
-        for name in (BIG_APP + '.gbx', BIG_PRG + '.gbx', 'HELLO.GBX'):
+        for name in (BIG_APP + '.axf', BIG_PRG + '.axf', 'HELLO.AXF'):
             if name in items:
                 at = len(log_text())
                 dclick(*items[name])
@@ -294,10 +294,10 @@ def main(argv):
             check('"%s" started from the dock' % BIG_APP, runs().count('%s.prg' % BIG_APP) > before,
                   runs() + log_text()[-500:])
         log = runs()
-        open(os.path.join(OUT, 'gbxhello.log'), 'w', encoding='utf-8').write(log)
-        for path in ('%s/%s.gbx/%s.prg' % (APPS, BIG_APP, BIG_APP), '%s/%s.gbx/%s.prg' % (APPS, BIG_PRG, BIG_PRG),
-                     '%s/HELLO.GBX/HELLO.PRG' % APPS):
-            check('run from the Desktop: %s' % path, 'GBXHELLO: running as %s' % path in log,
+        open(os.path.join(OUT, 'axfhello.log'), 'w', encoding='utf-8').write(log)
+        for path in ('%s/%s.axf/%s.prg' % (APPS, BIG_APP, BIG_APP), '%s/%s.axf/%s.prg' % (APPS, BIG_PRG, BIG_PRG),
+                     '%s/HELLO.AXF/HELLO.PRG' % APPS):
+            check('run from the Desktop: %s' % path, 'AXFHELLO: running as %s' % path in log,
                   log + '\n' + '\n'.join(re.findall(r'^DESKTOP: .* not started .*$', log_text(), re.M)))
         base0.ssh('poweroff')
         m.ended(60)

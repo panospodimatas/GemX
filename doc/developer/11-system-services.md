@@ -412,7 +412,7 @@ int open_link(const char *url)
 
 ## The console window
 
-`Console.gbx` (`gem/console/console.c`, CONSOLE.PRG) is the terminal of GEM: a program on a pseudo-terminal of
+`Console.axf` (`gem/console/console.c`, CONSOLE.PRG) is the terminal of GEM: a program on a pseudo-terminal of
 its own in a GEM window, drawn in Unifont's 8x16 cells. With no program named it runs the person's shell (`SHELL`,
 else bash) as a login shell, `TERM=xterm`, in `HOME`. It understands TOS's VT52 and the ANSI sequences an SSH
 terminal program writes, sends keys as xterm does (a character in UTF-8), reports the mouse to programs that ask

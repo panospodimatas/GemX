@@ -1,10 +1,10 @@
-"""axapps.py - GemX's own applications on AESXCL (X22, D49): apps/NAME as Name.gbx
+"""axapps.py - GemX's own applications on AESXCL (X22, D49): apps/NAME as Name.axf
 
     py -I tools\\axapps.py [NAME...]        the applications named, or all of them
 
 Each application is C on AESXCL's API (aesxcl.h, AES-X's components: tools/aesxcl.py builds libaesxcl.so.0 and the
 SDK's headers); its forms .xfm files beside its code where it has them.  Its bundle, /System/GEM/Applications/
-Name.gbx, holds Name.prg, Name.inf and its icon (tools/gemx.py system_bundle), its forms, and its words: lang/
+Name.axf, holds Name.prg, Name.inf and its icon (tools/gemx.py system_bundle), its forms, and its words: lang/
 strings.msg (the English, apps/NAME/res/res_NAME/strings.msg) and lang/po/LL.po (apps/NAME/po), which AESXCL reads
 (ax_lang_load) -- the same packs the applications have always had, so every translation stays.
 
@@ -23,7 +23,7 @@ import pkg  # noqa: E402
 OUT = os.path.join(gemx.OUT, 'axapps')
 OBJ = os.path.join(gemx.OBJ, 'axapps')
 APPS = ['screenshot', 'activity', 'archives', 'preview', 'calendar', 'contacts', 'reminders', 'notes', 'find',
-        'netsurf', 'notepad', 'movies', 'music', 'install']   # apps/NAME -> Name.gbx/Name.prg
+        'netsurf', 'notepad', 'movies', 'music', 'install']   # apps/NAME -> Name.axf/Name.prg
 NATURAL = {'netsurf': 'NetSurf'}            # (a name's own capitals)
 TYPES = {'notepad': '*.txt,*.md,*.c,*.h,*.cc,*.cpp,*.py,*.sh,*.inf,*.ini,*.conf,*.log,*.json,*.xml,*.css,*.js',
          'calendar': '*.ics', 'contacts': '*.vcf,*.vcard', 'netsurf': '*.html,*.htm,*.xhtml',
@@ -71,7 +71,7 @@ def pkg_config(*names):
 
 
 def build(name):
-    """apps/NAME as OUT/Name.gbx"""
+    """apps/NAME as OUT/Name.axf"""
     if name == 'notepad':                   # (C++ and Scintilla's sources: tools/axnotepad.py)
         import axnotepad
         return axnotepad.build()
@@ -113,7 +113,7 @@ def build(name):
         gemx.cc(env, fl + ['-c', s, '-o', o], '%s/%s' % (name, os.path.basename(s)))
         objs.append(o)
     nat = natural(name)
-    b = os.path.join(OUT, nat + '.gbx')
+    b = os.path.join(OUT, nat + '.axf')
     if os.path.isdir(b):
         hostw.rmtree(b)
     os.makedirs(b)

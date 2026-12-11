@@ -53,7 +53,7 @@ be lost.
 | `~/.config/hatari/hatari.cfg` | person | Hatari | Hatari |
 | `~/Atari/ASSIGN.SYS` | person | GEM68 | the person |
 | `~/.ssh/authorized_keys` | person | sshd | the account tool (`account key`) |
-| `NAME.gbx/NAME.INF` | bundle | appinst, the Desktop, GEM.PRG, the sandbox, libtos | the bundle's maker (`tools/mkgbx.py`) |
+| `NAME.axf/NAME.INF` | bundle | appinst, the Desktop, GEM.PRG, the sandbox, libtos | the bundle's maker (`tools/mkaxf.py`) |
 
 `/etc` is `/System/Settings`, an overlay: a file there comes from the slot until an admin's change puts a copy
 on Data (`/var/Settings`). Every file on the machine's side that a person may change is written through admind
@@ -401,8 +401,8 @@ default. The keys (`gem/lib/theme/theme.c`'s `color_names` and `metric_names`):
 
 ## Application bundles: NAME.INF
 
-Each bundle `NAME.gbx` holds `NAME.INF` (the file name's case does not matter). It has no sections.
-`tools/mkgbx.py` writes it.
+Each bundle `NAME.axf` holds `NAME.INF` (the file name's case does not matter). It has no sections.
+`tools/mkaxf.py` writes it.
 
 | Key | Values | Default | Read by | Meaning |
 |---|---|---|---|---|

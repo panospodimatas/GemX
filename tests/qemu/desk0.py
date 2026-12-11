@@ -35,7 +35,7 @@ import app0  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'desk0')
 GEM = '/System/GEM/libexec/GEM.PRG'
-DESKTOP = '/System/GEM/libexec/Desktop.gbx/Desktop.prg'
+DESKTOP = '/System/GEM/libexec/Desktop.axf/Desktop.prg'
 PW = app0.PW
 HOME = '/home/gate'
 DIR = HOME + '/Zip test'

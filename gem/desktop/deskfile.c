@@ -285,8 +285,8 @@ int installable(const struct item *it)
     return it->folder || ai_is_program(it->name);
 }
 
-/* path installed as /Applications/NAME.gbx, as appinst installs it (gem/desktop/appinst): asked first when it
- * is a program on its own, when NAME.gbx is there already, when it is not signed or signed by a key not
+/* path installed as /Applications/NAME.axf, as appinst installs it (gem/desktop/appinst): asked first when it
+ * is a program on its own, when NAME.axf is there already, when it is not signed or signed by a key not
  * trusted; refused when its files do not match its signature.  1 done, 0 not, -1 failed (said) */
 /* N11c (D22): /Applications root's -- installed by admind (appinst as root), asked of an admin; appinst's code */
 static int install_by_admin(const char *path, int yes)
@@ -372,7 +372,7 @@ int install_into_apps(const char *path, const char *shown)
     case AI_E_SAME:
         return 0;
     case AI_E_SHAPE:
-        snprintf(a, sizeof(a), _("[1][%.30s is no application:|that is a bundle NAME.gbx|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"), shown);
+        snprintf(a, sizeof(a), _("[1][%.30s is no application:|that is a bundle NAME.axf|holding NAME.PRG, a folder|holding it, or a program.][ OK ]"), shown);
         break;
     case AI_E_SIGN:
         snprintf(a, sizeof(a), _("[3][%.30s does not match|its signature: it was changed|after it was signed. It is|not installed.][ OK ]"), shown);

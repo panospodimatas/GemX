@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * C9b5a: what the bare-metal edition's DOS gave it, its way -- its folders C:\SYSTEM's
- * (C12: its bundle /System/GEM/libexec/Desktop.gbx, its icons in RESOURCE\ICONS, its
- * words in LOCALE; the console window's Console.gbx in /Applications), its test block the shared
+ * (C12: its bundle /System/GEM/libexec/Desktop.axf, its icons in RESOURCE\ICONS, its
+ * words in LOCALE; the console window's Console.axf in /Applications), its test block the shared
  * memory DESKTOP (gemsys.h), a program's kind read from its file (an ELF
  * that needs AES.SLB runs under GEM; the ST's, /Applications68K's, in the
  * console window), names and paths as long as GEMDOS's (NAME_MAX,
@@ -195,7 +195,7 @@ struct desk_run run[MAXDOCK];
 int nrun;
 int no_label = -1;                   /* the icon just clicked: no name over it until left */
 uint32_t terminal_px[32 * 32];       /* the console's, the theme's TERMINAL */
-char console_app[64];                /* Console.prg: /Applications/Console.gbx's (C12) */
+char console_app[64];                /* Console.prg: /Applications/Console.axf's (C12) */
 int ndock;
 GRECT panel;
 int hover = -1;
@@ -349,7 +349,7 @@ short kind_of(const char *name, int folder)
 /* ---- the icon theme ------------------------------------------------------------------ */
 
 /* a theme is a folder of .ICO files (icofile.h), named by what each is for (the Desktop's own
- * resources, C12: /System/GEM/libexec/Desktop.gbx/RESOURCE/ICONS/TANGO2/, Tango2's, the default; TANGO\, Tango's); one that is
+ * resources, C12: /System/GEM/libexec/Desktop.axf/RESOURCE/ICONS/TANGO2/, Tango2's, the default; TANGO\, Tango's); one that is
  * not there is drawn in GEM's one colour, from icons.h */
 const char *const icon_file[ICONS] = { "FLOPPY", "DISK", "RAM", "SYSTEM", "CARD", "FOLDER", "FILE",
                                                "PROGRAM", "TRASH", "TRASHFUL" };
@@ -374,7 +374,7 @@ static const struct mitem_def m_file[] = {
     { I_HATARI, N_("Run in Hatari"), NULL, "hatari", 0 },         /* an Atari game's disk or program (X15c) */
     { I_INFO, N_("Info/Rename\xE2\x80\xA6"), "Alt+I", "info", 0 },
     { I_SEARCH, N_("Search\xE2\x80\xA6"), NULL, "search", 0 },
-    /* X25b: the contacts, events, reminders and notes (libpim's one search): Find.gbx, pimui's window */
+    /* X25b: the contacts, events, reminders and notes (libpim's one search): Find.axf, pimui's window */
     { I_FINDALL, N_("Find everywhere\xE2\x80\xA6"), NULL, "findall", 0 },
     { I_COMPRESS, N_("Compress"), NULL, "compress", 0 },          /* the selected into a .zip beside them */
     { I_LINE1, NULL, NULL, NULL, 0 },
@@ -784,7 +784,7 @@ int main(int argc, char **argv)
         home[hl - 1] = 0;
 
     /* its words: its bundle's LOCALE/<language>/LC_MESSAGES/desktop.mo (G7b, C12; N8d: gem/lang's .po) */
-    bindtextdomain("desktop", "/System/GEM/libexec/Desktop.gbx/LOCALE");
+    bindtextdomain("desktop", "/System/GEM/libexec/Desktop.axf/LOCALE");
     bind_textdomain_codeset("desktop", "UTF-8");    /* UTF-8 always (D20): libintl would make it LC_CTYPE's, '?' */
     textdomain("desktop");
     choice_read();                                  /* C9b5c: the person's layout and formats, in force */
@@ -834,7 +834,7 @@ int main(int argc, char **argv)
         put_rect(&T->work, work);
     }
     icons_load(look()->icons[0] ? look()->icons : "TANGO2");     /* the theme's (D100) */
-    static const char *const consoles[] = { "/Applications/Console.gbx/Console.prg" };    /* C12 */
+    static const char *const consoles[] = { "/Applications/Console.axf/Console.prg" };    /* C12 */
     for (size_t k = 0; k < sizeof(consoles) / sizeof(consoles[0]) && !console_app[0]; k++)
         if (!access(consoles[k], X_OK))
             join(console_app, sizeof(console_app), consoles[k], "", "");

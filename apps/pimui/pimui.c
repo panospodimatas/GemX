@@ -733,13 +733,13 @@ static void f_program(const char *kind, char *out, size_t n)
             *sl = 0;                        /* (the bundle) */
             if ((sl = strrchr(exe, '/'))) {
                 *sl = 0;                    /* (the folder of bundles) */
-                snprintf(out, n, "%s/%s.gbx/%s.prg", exe, name, name);
+                snprintf(out, n, "%s/%s.axf/%s.prg", exe, name, name);
                 if (access(out, X_OK) == 0)
                     return;
             }
         }
     }
-    snprintf(out, n, "/Applications/%s.gbx/%s.prg", name, name);
+    snprintf(out, n, "/Applications/%s.axf/%s.prg", name, name);
 }
 
 int pimui_open_hit(const PimHit *h)

@@ -237,4 +237,4 @@ translation. The details are in [Languages and keyboards](#languages-and-keyboar
 
 A ported program keeps its own name: Gnumeric, AbiWord, Claws Mail, Midnight Commander. GemX's own applications
 are named for what they do: Notepad, Calendar, Contacts, Music, Preview. A bundle's name is the application's name,
-`Name.gbx`, and its program `Name.prg`.
+`Name.axf`, and its program `Name.prg`.

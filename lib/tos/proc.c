@@ -129,7 +129,7 @@ static int tos_cmdline(const uint8_t *cmd, struct tos_strs *argv)
 
 #define TOS_SANDBOX	"/System/libexec/sandbox"
 
-/* path is a bundle's program (NAME.gbx/...) and NAME.INF asks for rights */
+/* path is a bundle's program (NAME.axf/...) and NAME.INF asks for rights */
 static bool tos_sandboxed(const char *path)
 {
 	char dir[PATH_MAX], inf[PATH_MAX + 16], line[256];
@@ -143,7 +143,7 @@ static bool tos_sandboxed(const char *path)
 	size_t l = strlen(dir);
 	const char *base = strrchr(dir, '/');
 	base = base ? base + 1 : dir;
-	if (l < 4 || strcasecmp(dir + l - 4, ".gbx"))
+	if (l < 4 || strcasecmp(dir + l - 4, ".axf"))
 		return false;
 	snprintf(inf, sizeof(inf), "%s/%.*s.INF", dir, (int)(strlen(base) - 4), base);	/* folded: .inf too */
 	FILE *f = fopen(inf, "re");

@@ -5,7 +5,7 @@
 #   py -I tests\qemu\app10.py [DISK]
 #
 # A copy of the base0 disk boots with a display.  As the gate person, over SSH and at the keyboard:
-#   - /Applications/Archives.gbx: its program, .inf (its types: zip, tar.gz ...) and icon; bsdtar there;
+#   - /Applications/Archives.axf: its program, .inf (its types: zip, tar.gz ...) and icon; bsdtar there;
 #   - archives made here (bsdtar) and on the build machine (Python's tarfile and gzip): a .tar.gz whose one top
 #     folder's name is taken beside it, a .zip of two files, a .tar with "../evil.txt" and "/tmp/abs.txt" in it,
 #     a file compressed alone (notes.txt.gz);
@@ -22,7 +22,7 @@ import pim0  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app10')
 GEM = '/System/GEM/libexec/GEM.PRG'
-PRG = '/Applications/Archives.gbx/Archives.prg'
+PRG = '/Applications/Archives.axf/Archives.prg'
 HOME = '/home/gate'
 LF = chr(10)
 
@@ -74,9 +74,9 @@ def main(argv):
     try:
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
-        r, out = base0.ssh('B=/Applications/Archives.gbx; ls $B $B/RESOURCE; grep ^types $B/Archives.inf; bsdtar --version',
+        r, out = base0.ssh('B=/Applications/Archives.axf; ls $B $B/RESOURCE; grep ^types $B/Archives.inf; bsdtar --version',
                            timeout=30)
-        check('/Applications/Archives.gbx: its program, .inf (zip, tar.gz ...) and icon; bsdtar (libarchive 3.8.10)',
+        check('/Applications/Archives.axf: its program, .inf (zip, tar.gz ...) and icon; bsdtar (libarchive 3.8.10)',
               r == 0 and 'Archives.prg' in out and 'Archives.ico' in out and '*.zip,*.tar,*.tgz' in out
               and 'libarchive 3.8.10' in out, out)
 

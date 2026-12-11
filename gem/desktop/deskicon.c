@@ -246,7 +246,7 @@ void dock_defaults(void)
         }
     if (f)
         fclose(f);
-    static const char netsurf[] = "/Applications/NetSurf.gbx/NetSurf.prg";
+    static const char netsurf[] = "/Applications/NetSurf.axf/NetSurf.prg";
     if (!access(netsurf, F_OK))
         dock_keep(netsurf, 1);
     f = fopen(DESK_INF, "a");

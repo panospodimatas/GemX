@@ -19,7 +19,7 @@
 
 static const struct { const char *name, *path; } browsers[] = {
     { "netsurfwpe", "/System/bin/netsurf-wpe" },
-    { "netsurf", "/Applications/NetSurf.gbx/NetSurf.prg" },      /* (AESXCL's on the AES, apps/netsurf) */
+    { "netsurf", "/Applications/NetSurf.axf/NetSurf.prg" },      /* (AESXCL's on the AES, apps/netsurf) */
 };
 #define NB (int)(sizeof(browsers) / sizeof(browsers[0]))
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 """
-mkgbx.py - application bundles, NAME.gbx (the NetBSD edition's name for them, kept; first the bare-metal edition's, its C12), and their signatures:
+mkaxf.py - application bundles, NAME.axf (the NetBSD edition's name for them, kept; first the bare-metal edition's, its C12), and their signatures:
 GemX's installer's (X8b; the NetBSD edition's N9b, gem/desktop/appinst).  No packages (the user, 2026-11-13): a bundle travels as a
 folder, or in an ordinary archive.
 
-A bundle is a folder NAME.gbx (the type in any case) holding NAME.INF (what it is), NAME.PRG, RESOURCE/ (its
+A bundle is a folder NAME.axf (the type in any case) holding NAME.INF (what it is), NAME.PRG, RESOURCE/ (its
 own files), LOCALE/ (its translations), LIBS/ (its own libraries) and SIGN/, the signature over every other
-file.  NAME may be long, in mixed case, with spaces ("My big application.gbx/My big application.prg").
+file.  NAME may be long, in mixed case, with spaces ("My big application.axf/My big application.prg").
 
     SIGN/MANIFEST       one line a file, sorted: its SHA-256 in hex, two spaces, its path in the
                         bundle ('/' between names, UTF-8), LF -- as sha256sum writes them
@@ -17,12 +17,12 @@ file.  NAME may be long, in mixed case, with spaces ("My big application.gbx/My 
 appinst and the Desktop trust a bundle whose SIGNER.PEM is one of /System/GEM/share/keys/*.PEM or
 ~/.config/gemx/keys/*.PEM (the same key, compared as DER) and whose signature and files match.
 
-    py -I tools/mkgbx.py sign BUNDLE.gbx [--key KEY.pem]          SIGN/ written into the folder
-    py -I tools/mkgbx.py verify BUNDLE.gbx [--trust PUB.pem ...]
-    py -I tools/mkgbx.py genkey KEY.pem                           a new key; its public half KEY.pub
-    py -I tools/mkgbx.py pubkey KEY.pem                           the public half, as a PEM
+    py -I tools/mkaxf.py sign BUNDLE.axf [--key KEY.pem]          SIGN/ written into the folder
+    py -I tools/mkaxf.py verify BUNDLE.axf [--trust PUB.pem ...]
+    py -I tools/mkaxf.py genkey KEY.pem                           a new key; its public half KEY.pub
+    py -I tools/mkaxf.py pubkey KEY.pem                           the public half, as a PEM
 
---key is by default the gates' key, claudelocal\\gemx\\keys\\gbx-gate.pem, made at its first use and never
+--key is by default the gates' key, claudelocal\\gemx\\keys\\axf-gate.pem, made at its first use and never
 in the repository (as the gates' SSH key): only the gates' disks trust it (their user's ~/.config/gemx/keys).
 """
 import argparse
@@ -34,7 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import p256         # noqa: E402
 
-TEST_KEY = os.path.join('D:\\claudelocal', 'gemx', 'keys', 'gbx-gate.pem')
+TEST_KEY = os.path.join('D:\\claudelocal', 'gemx', 'keys', 'axf-gate.pem')
 SIGN_FILES = ('SIGN/MANIFEST', 'SIGN/MANIFEST.SIG', 'SIGN/SIGNER.PEM')
 
 
@@ -157,7 +157,7 @@ def load_key(path):
 
 
 def main():
-    ap = argparse.ArgumentParser(description='GemX application bundles, NAME.gbx')
+    ap = argparse.ArgumentParser(description='GemX application bundles, NAME.axf')
     sub = ap.add_subparsers(dest='cmd', required=True)
     s = sub.add_parser('sign')
     s.add_argument('bundle')
@@ -173,16 +173,16 @@ def main():
     if a.cmd == 'sign':
         files = sign(read_dir(a.bundle), load_key(a.key))
         write_dir({f: files[f] for f in SIGN_FILES}, a.bundle)
-        print('mkgbx: %s signed, %d files' % (a.bundle, len(signed_part(files))))
+        print('mkaxf: %s signed, %d files' % (a.bundle, len(signed_part(files))))
     elif a.cmd == 'verify':
         files = read_dir(a.source)
         trusted = [open(t).read() for t in a.trust]
         r = verify(files, trusted)
-        print('mkgbx: %s: %s' % (a.source, r))
+        print('mkaxf: %s: %s' % (a.source, r))
         return 0 if r in ('trusted', 'untrusted', 'unsigned') else 1
     elif a.cmd == 'genkey':
         if os.path.exists(a.key):
-            sys.exit('mkgbx: %s is there already' % a.key)
+            sys.exit('mkaxf: %s is there already' % a.key)
         pem = p256.generate_pem()
         with open(a.key, 'w', newline='\n') as f:
             f.write(pem)

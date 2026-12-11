@@ -16,7 +16,7 @@ A GemX system is made of these parts, each built by one tool:
 | libtos, EmuCon, GEM, the Desktop, the system's bundles | `tools/gemx.py` | `out\gemx\tos`, `out\gemx\emucon`, `out\gemx\gem`, `out\gemx\desktop`, `out\gemx\apps` |
 | CF-Lib, WinDom, FlyDials, BGI | `tools/gemlibs.py` | `out\gemx\gem` (beside libaes) |
 | AESXCL, the SDK's component library | `tools/aesxcl.py` | `out\gemx\aesxcl` |
-| GemX's own applications on AESXCL | `tools/axapps.py` | `out\gemx\axapps\Name.gbx` |
+| GemX's own applications on AESXCL | `tools/axapps.py` | `out\gemx\axapps\Name.axf` |
 | libpim and pimsync | `tools/pim.py` | `out\gemx\pim\lib` |
 | Turbo Vision | `tools/tvision.py` | `out\gemx\tvision` |
 | NetSurf's engine (`libnetsurf.so.0`, `libnsembed.so.0`) | `tools/netsurf.py` | `out\gemx\netsurf` |
@@ -277,14 +277,14 @@ py -I tools\wpegem.py
 | `gemx.py libtos` | `lib/tos`, `third_party/hatari-dsp`, `third_party/emutos-fonts` | `libtos.so.0`, the headers (`osbind.h` ...), `libdsp56k.so.0` |
 | `gemx.py emucon` | `cli/` | `EmuCon` |
 | `gemx.py gem` | `gem/` | `libvdi.so.0`, `libaes.so.0`, `libgem.so.0`, GEM.PRG, GEMVDI.PRG, LOGIN.PRG, VNCSRV.PRG, GEM68.PRG, ATARIRUN.PRG, `openurl`, CALC.PRG, `libmeta.so`, `ASSIGN.SYS` |
-| `gemx.py desktop` | `gem/desktop` | `Desktop.gbx`, `appinst`, PRINTD.PRG, the AES's `.mo` files |
-| `gemx.py apps` | `gem/console` | `Console.gbx` |
+| `gemx.py desktop` | `gem/desktop` | `Desktop.axf`, `appinst`, PRINTD.PRG, the AES's `.mo` files |
+| `gemx.py apps` | `gem/console` | `Console.axf` |
 | `gemlibs.py libs` | `third_party/cflib`, `third_party/windom`, `third_party/flydials`, `gem/lib/bgi` | `libcflib.so.0`, `libwindom.so.0`, `libflydial.so.0`, `libgraphics.so.0` and their headers |
 | `gemlibs.py demos` | the libraries' own demos | `out\gemx\gemtests`, for the gate gemlib0 |
 | `aesxcl.py lib` | AES-X's `aesxcl/` at a pinned commit | `libaesxcl.so.0` |
 | `aesxcl.py sdk` | the same | the SDK headers (`aesxcl.h`, `aesxcl.hpp`, `vcl.h`, `xfm.h` ...) and `aesxcl-cc`, `aesxcl-c++` |
 | `aesxcl.py demos` | AES-X's demos | FORM1.PRG ... CPPDEMO.PRG, for the gate ax0 |
-| `axapps.py` | `apps/NAME` | `Name.gbx` for each application |
+| `axapps.py` | `apps/NAME` | `Name.axf` for each application |
 | `pim.py` | `lib/pim` | `libpim.so.0`, `pimsync` |
 | `tvision.py` | `third_party/tvision` | `libtvision.so.0`, tvdemo, tvedit, tvhello |
 | `netsurf.py` | the NetSurf package and `recipes/netsurf` | `libnetsurf.so.0`, `libnsembed.so.0` |

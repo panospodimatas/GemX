@@ -28,12 +28,12 @@ that has the details.
 | bare-metal edition | GemX's predecessor that ran on the hardware without a kernel underneath. Source comments cite its steps (G5, C12) and its `design.md` decisions | source comments |
 | base0, dev0, mac0 ... | Names of gates and of the disks they boot. base0's disk is the plain system; dev0's adds the Developer component; mac0's is a USB stick for the Mac mini | `tools/mkdisk.py`; *Gates* |
 | basepage | TOS's block that describes a running program: its memory, parent, environment and command line. libtos's start code builds one for every TOS program (GemX's layout is 64-bit) | `lib/tos/include/basepage.h` |
-| bundle | An application as one folder `NAME.gbx`, holding `NAME.INF`, `NAME.PRG`, `RESOURCE/`, `LOCALE/`, `LIBS/` and `SIGN/` (the NetBSD edition's D24) | `tools/mkgbx.py`; *Configuration files* |
+| bundle | An application as one folder `NAME.axf`, holding `NAME.INF`, `NAME.PRG`, `RESOURCE/`, `LOCALE/`, `LIBS/` and `SIGN/` (the NetBSD edition's D24) | `tools/mkaxf.py`; *Configuration files* |
 | case folding | The kernel's case-insensitive, case-keeping names on ext4 and tmpfs, and on overlayfs over them. Every GemX volume folds, apart from the exact-name folders (D27) | *The file system* |
 | component | A part of the system that `tools/userland.list` names as one line and a GemX tool builds: `gemx-tos`, `gemx-gem`, `gemx-init`, `gemx-fonts`, `gemx-tvision`, `gemx-aesxcl` | `tools/userland.list` |
 | Console | GEM's terminal application, a bundle in `/System/GEM/Applications` | `gem/console/` |
 | Data | The writable partition `GemX-Data` (ext4 with case folding), mounted at `/var`. Homes, installed applications, an admin's settings, logs | *The file system* |
-| Desktop | GemX's GEM desktop: the bundle `/System/GEM/libexec/Desktop.gbx`, which GEM.PRG starts when it is given no other program to run | `gem/desktop/` |
+| Desktop | GemX's GEM desktop: the bundle `/System/GEM/libexec/Desktop.axf`, which GEM.PRG starts when it is given no other program to run | `gem/desktop/` |
 | Developer component | clang, lld, make and the SDK's headers on the machine itself. `tools/devkit.py` builds it; the dev0 disk carries it | `tools/devkit.py` |
 | devkit | Short for the Developer component and its builder, `tools/devkit.py` | `tools/devkit.py` |
 | dm-verity | The kernel's check of a read-only block device against a hash tree. Every slot is mounted through it; the root hash is in the slot's kernel command line | `tools/verity.py`; *The kernel* |
@@ -59,7 +59,7 @@ that has the details.
 | libtos | GEMDOS, BIOS, XBIOS and MiNT's calls as a user-space library on Linux's calls: `libtos.so.0` in `/System/GEM/lib` (D6) | `lib/tos/`; *Libraries and headers* |
 | listed userland | The rule that only the packages and files named in `tools/userland.list` reach a slot; `tools/userland.py check` enforces it (D10) | `tools/userland.py` |
 | mediad | The server that mounts removable volumes under `/Media` and floppy images at `/Media/A`. Its socket is `/run/mediad.sock` | `init/mediad.c` |
-| NAME.INF | A bundle's description: its name, document types, icons and its sandbox rights | `tools/mkgbx.py`; *Configuration files* |
+| NAME.INF | A bundle's description: its name, document types, icons and its sandbox rights | `tools/mkaxf.py`; *Configuration files* |
 | NetBSD edition | GemX's predecessor on the NetBSD kernel, frozen on 2026-11-14 and deleted on 2026-12-05. Many source comments cite its steps (N9b, N11) and decisions | `doc/plan.html` section 2 |
 | overlay | `/Applications` and `/System/Settings`: overlayfs mounts whose lower half is sealed in the slot and whose upper half is on Data | *The file system* |
 | person at the screen | The person logged in on the display, whose session GEM.PRG serves. The display's devices and `/run/gem` are theirs | `init/sessiond.c` |
@@ -148,7 +148,7 @@ lists them.
 | D20 | WPE WebKit and two browsers |
 | D22 | several people on one machine |
 | D23 | Rust's librsvg |
-| D24 | `.gbx` bundles |
+| D24 | `.axf` bundles |
 
 The NetBSD edition's D21 (its layout) and v3's D25 are replaced by D26; its D7 case folding inside the TOS layer
 is replaced by D27. Source comments also cite decision numbers above D49 (for example D50 and D73 in

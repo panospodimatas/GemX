@@ -1,6 +1,6 @@
-"""axnotepad.py - Notepad on AESXCL (X22): apps/notepad as Notepad.gbx, Scintilla and Lexilla beside it
+"""axnotepad.py - Notepad on AESXCL (X22): apps/notepad as Notepad.axf, Scintilla and Lexilla beside it
 
-    py -I tools\\axnotepad.py               Notepad.gbx in tools/axapps.py's OUT
+    py -I tools\\axnotepad.py               Notepad.axf in tools/axapps.py's OUT
 
 Notepad is C on AESXCL (notepad.c, charset.c, otclip.c) and C++: its Scintilla platform (ScintillaOT.cxx: the
 editor in an AESXCL paint box; PlatGemX.cxx: cairo, fontconfig) and its languages (otlex.cxx), with Scintilla
@@ -114,7 +114,7 @@ def link(env, args, what):
 
 
 def build():
-    """apps/notepad as axapps.OUT/Notepad.gbx"""
+    """apps/notepad as axapps.OUT/Notepad.axf"""
     axapps.sdk()
     env = pkg.tool_env()
     d = os.path.join(REPO, 'apps', NAME)
@@ -131,7 +131,7 @@ def build():
         objs.append(o)
     objs += objects(env, obj, env['CFLAGS'].split() + ['-fPIE'] + gemx.gem_flags() + inc)
     nat = axapps.natural(NAME)
-    b = os.path.join(axapps.OUT, nat + '.gbx')
+    b = os.path.join(axapps.OUT, nat + '.axf')
     if os.path.isdir(b):
         hostw.rmtree(b)
     os.makedirs(b)

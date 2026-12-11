@@ -6,7 +6,7 @@
 #
 # A copy of the base0 disk boots with a display and QEMU's HD Audio (its output a WAV file here).  As the gate
 # person, over SSH and at the keyboard:
-#   - /Applications/Movies.gbx: its program, .inf (its types: mp4, mkv, webm ...) and icon; libmpv there;
+#   - /Applications/Movies.axf: its program, .inf (its types: mp4, mkv, webm ...) and icon; libmpv there;
 #   - GemX's ffmpeg makes /tmp/film.mp4: 8 s (under TCG 8 s times base0.SLOW) of testsrc2 at 320x240 (MPEG-4 part 2) with a 440 Hz tone (AAC);
 #   - Movies under GEM.PRG /X with it: opened (its size, length and codecs), its frames drawn (screenshot:
 #     testsrc2's colours), its time passing; Space: paused, Space: playing again; Left: back to the start; it
@@ -23,7 +23,7 @@ from web3 import saturated  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app11')
 GEM = '/System/GEM/libexec/GEM.PRG'
-PRG = '/Applications/Movies.gbx/Movies.prg'
+PRG = '/Applications/Movies.axf/Movies.prg'
 # the film's length: 8 s; under TCG (base0.SLOW) longer, so that its end (keep-open: paused there) does not come
 # before the keys' checks (X22: 6 s was too short for them on a busy host -- the keys came after its end)
 LEN = 8 * base0.SLOW
@@ -67,9 +67,9 @@ def main(argv):
     try:
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
-        r, out = base0.ssh('B=/Applications/Movies.gbx; ls $B $B/RESOURCE; grep ^types $B/Movies.inf; ls /System/lib/libmpv*',
+        r, out = base0.ssh('B=/Applications/Movies.axf; ls $B $B/RESOURCE; grep ^types $B/Movies.inf; ls /System/lib/libmpv*',
                            timeout=30)
-        check('/Applications/Movies.gbx: its program, .inf (mp4, mkv, webm ...) and icon; libmpv',
+        check('/Applications/Movies.axf: its program, .inf (mp4, mkv, webm ...) and icon; libmpv',
               r == 0 and 'Movies.prg' in out and 'Movies.ico' in out and '*.mp4,*.m4v,*.mkv' in out and 'libmpv.so.2' in out,
               out)
         r, out = base0.ssh('ffmpeg -v error -f lavfi -i testsrc2=size=320x240:rate=25 -f lavfi '

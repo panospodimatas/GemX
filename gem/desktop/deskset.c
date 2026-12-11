@@ -193,7 +193,7 @@ static int lang_present(const char *ll)
     char p[64];
     if (!strcmp(ll, "en"))
         return 1;
-    snprintf(p, sizeof(p), "/System/GEM/libexec/Desktop.gbx/LOCALE/%s/LC_MESSAGES/desktop.mo", ll);  /* N8d */
+    snprintf(p, sizeof(p), "/System/GEM/libexec/Desktop.axf/LOCALE/%s/LC_MESSAGES/desktop.mo", ll);  /* N8d */
     return !access(p, F_OK);
 }
 
@@ -255,7 +255,7 @@ static int NSCR_MODES;
 #define SCREEN_INF      pref_path("SCREEN.INF")
 #define WEB_INF         pref_path("WEB.INF")       /* N12b3 (D20): the web browser, openurl's */
 #define WEB_WPE         "/System/bin/netsurf-wpe"
-#define WEB_NS          "/Applications/NetSurf.gbx/NetSurf.prg"     /* (AESXCL's, apps/netsurf) */
+#define WEB_NS          "/Applications/NetSurf.axf/NetSurf.prg"     /* (AESXCL's, apps/netsurf) */
 
 /* The locales, as a phone lists them: each language with its region, in its own words -- the UTF-8 locale
  * (LANG, "el_GR.UTF-8"); C9b5c: the region's formats -- the date's and time's as the bare-metal edition's _IDT has them

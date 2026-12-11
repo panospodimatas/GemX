@@ -53,7 +53,7 @@ GEM's parts are together in `/System/GEM`:
 | `/System/GEM/Applications` | the applications that come with the system: Console, Notepad, Preview, Calendar ... (the sealed half of `/Applications`) |
 | `/System/GEM/bin` | GEM's commands, such as `EmuCon` (on the shell's `PATH`) |
 | `/System/GEM/lib` | `libtos.so.0`, `libaes.so.0`, `libvdi.so.0`, `libgem.so.0`, `libaesxcl.so.0`, CF-Lib, WinDom, FlyDials, BGI, `libpim.so.0`, `libdsp56k.so.0` |
-| `/System/GEM/libexec` | `GEM.PRG` (the server), `Desktop.gbx`, `LOGIN.PRG`, `GEMVDI.PRG`, `GEM68.PRG`, `PRINTD.PRG`, `VNCSRV.PRG` |
+| `/System/GEM/libexec` | `GEM.PRG` (the server), `Desktop.axf`, `LOGIN.PRG`, `GEMVDI.PRG`, `GEM68.PRG`, `PRINTD.PRG`, `VNCSRV.PRG` |
 | `/System/GEM/include` | GEM's SDK headers (with the Developer component): `<aes.h>`, `<vdi.h>`, `<gem.h>`, `<osbind.h>`, `<mintbind.h>`, `<aesxcl/aesxcl.h>` ... |
 | `/System/GEM/share` | themes, keyboard layouts (`keymaps`), the VDI's `ASSIGN.SYS` and drivers (`vdi`), desk accessories (`accessories`), the keys the system trusts (`keys`) |
 

@@ -6,7 +6,7 @@
 #
 # A copy of the base0 disk boots with a display; the machine's zone set to Europe/Athens through admind.  As the
 # gate person, over SSH and at the keyboard:
-#   - /Applications/Calendar.gbx: Calendar.prg, its .inf and icon;
+#   - /Applications/Calendar.axf: Calendar.prg, its .inf and icon;
 #   - Calendar under GEM.PRG /X with a .ics named (as the Desktop hands it a document; pim0's five events):
 #     imported (its message answered), its menus in GEM's bar under its name; November 2026 shown (Page Up and
 #     Page Down from the month it opens on), the 17th selected: New York's meeting at 16:00 (screenshot);
@@ -31,7 +31,7 @@ import gemx  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app5')
 GEM = '/System/GEM/libexec/GEM.PRG'
-CAL = '/Applications/Calendar.gbx/Calendar.prg'
+CAL = '/Applications/Calendar.axf/Calendar.prg'
 KIND = 'calendar'                           # (X25a: the events in pim.db, pim0.item and pim0.count)
 LOG = 'calendar.out'
 KEYS = {' ': 'spc', '(': ('shift', '9'), ')': ('shift', '0'), '-': 'minus'}
@@ -110,8 +110,8 @@ def main(argv):
     try:
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         check('INIT ready, SSH', up)
-        r, out = base0.ssh('B=/Applications/Calendar.gbx; ls $B; cat $B/Calendar.inf; ls $B/RESOURCE', timeout=30)
-        check('/Applications/Calendar.gbx: Calendar.prg, its .inf and icon',
+        r, out = base0.ssh('B=/Applications/Calendar.axf; ls $B; cat $B/Calendar.inf; ls $B/RESOURCE', timeout=30)
+        check('/Applications/Calendar.axf: Calendar.prg, its .inf and icon',
               r == 0 and 'Calendar.prg' in out and 'name = Calendar' in out and 'Calendar.ico' in out, out[-300:])
         ok = pim0.put(open(admintest, 'rb').read(), 'admintest', '755')
         c, o = pim0.admin('WRITE TIMEZONE', 'Europe/Athens\n')
