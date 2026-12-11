@@ -251,6 +251,7 @@ extern int icon_ok[ICONS];
 extern char icon_theme[16];
 const char *icon_path (const char *file);
 const uint32_t *bee_px (void);
+const uint32_t *spacebee_px (int size);
 const uint32_t *mentor_px (void);
 void draw_image (const uint32_t *img, int w, int h, short x, short y);
 extern struct anode *nodes;

@@ -278,6 +278,7 @@ def main(argv):
         ab = re.findall(r'^DESKTOP: about: (.*)$', text[at:], re.M)
         check('Desk > Desktop info: the About box (%s)' % (ab[-1] if ab else '?'),
               ab and '; The GEM Desktop on the Linux kernel; ' in ab[-1] and 'BSD' not in ab[-1], text[at:][-300:])
+        check('the About box: the space bee, the mascot (2026-12-11)', ab and ab[-1].endswith('; the space bee'))
         m.keys('ret')                           # OK, the box's default
         time.sleep(1 * base0.SLOW)
 

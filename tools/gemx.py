@@ -353,6 +353,10 @@ def desktop():
             os.path.join(out, 'PRINTD.PRG'), ['-L' + gout, '-Wl,-rpath-link,' + gout, '-lvdi', '-ltos', '-lcairo', '-lssl',
                                               '-lcrypto', '-lz', '-lm'],
             flags=gem_flags() + ['-I' + pd, '-Wno-implicit-fallthrough', '-Wno-format-truncation'])
+    # GemX's mascot, the space bee of the boot screen (2026-12-11; AESBuilder's icon is the same): the dock's first
+    # picture, the About box's
+    import spacebee
+    spacebee.make(os.path.join(REPO, 'doc', 'images', 'gemx-boot.png'), os.path.join(bundle, 'RESOURCE', 'SPACEBEE.ICO'))
     icons =os.path.join(bundle, 'RESOURCE', 'ICONS')
     shutil.copytree(os.path.join(GEM, 'icons'), icons, ignore=shutil.ignore_patterns('src'))
     src = os.path.join(GEM, 'icons', 'TOS4', 'src')

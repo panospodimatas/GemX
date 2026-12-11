@@ -426,6 +426,20 @@ const uint32_t *bee_px(void)
     return state > 0 ? px : NULL;
 }
 
+/* GemX's mascot, the space bee of the boot screen (the user's 2026-12-11: the dock's first place, the About box):
+ * the Desktop bundle's RESOURCE/SPACEBEE.ICO (tools/spacebee.py, cut from doc/images/gemx-boot.png as AESBuilder's
+ * icon is), 32 or 64 pixels square, read once; NULL when it is not there (the busy bee, then) */
+const uint32_t *spacebee_px(int size)
+{
+    static uint32_t px32[32 * 32], px64[64 * 64];
+    static int state32, state64;                    /* 0 not read, 1 read, -1 none */
+    int *state = size == 64 ? &state64 : &state32;
+    uint32_t *px = size == 64 ? px64 : px32;
+    if (!*state)
+        *state = ico_load("/System/GEM/libexec/Desktop.gbx/RESOURCE/SPACEBEE.ICO", size == 64 ? 64 : 32, px) == 0 ? 1 : -1;
+    return *state > 0 ? px : NULL;
+}
+
 /* Mentor's owl (X21, 2026-12-02: Athena's bird, the Assistant's picture on the dock): the theme's MENTOR, else
  * TOS4's, as the bee; NULL when neither is there */
 const uint32_t *mentor_px(void)

@@ -106,6 +106,8 @@ def desktop_by_ssh(m):
     check('the dock: the Desktop, the Assistant, the Console first (%s)' % ', '.join(names[:4]),
           names[:3] == ['Desktop', 'Assistant', 'Console'])
     check("the Assistant's picture: Mentor's owl", pics and 'Assistant the owl' in pics[-1])
+    check("the Desktop's picture, the dock's first: the space bee (2026-12-11)",
+          pics and pics[-1].strip().startswith('Desktop the space bee'))
     if len(names) > 1 and names[1] == 'Assistant':
         m.pointer(int(slots[1].group(2)), int(docks[-1][0]))
         for down in (True, False):

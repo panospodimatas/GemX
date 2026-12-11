@@ -82,7 +82,7 @@ static void dock_entry(int k, const char *prog, int kept)
     dock[k].kept = kept;
 }
 
-/* the dock: the π (the Desktop), the Assistant, the console, the kept applications (~/.config/gemx/DESKTOP.INF's
+/* the dock: the space bee (the Desktop), the Assistant, the console, the kept applications (~/.config/gemx/DESKTOP.INF's
  * DOCK= lines, D59, D116), then the others running (dock_marks), as many as the screen holds */
 void dock_layout(void)
 {
@@ -90,7 +90,10 @@ void dock_layout(void)
     ndock = 0;
     snprintf(dock[ndock].name, sizeof(dock[ndock].name), "%s", _("Desktop"));
     dock[ndock].prog[0] = 0, dock[ndock].aes[0] = 0, dock[ndock].kept = 1;
-    const uint32_t *bee = bee_px();             /* the Desktop's: GemX's busy bee; the π drawn here the last resort */
+    /* the Desktop's: GemX's mascot, the space bee (2026-12-11); else the busy bee; the π drawn here the last resort */
+    const uint32_t *bee = spacebee_px(32);
+    if (!bee)
+        bee = bee_px();
     dock[ndock++].argb = bee ? bee : dock_pi;
     /* the Assistant, right after the Desktop (X21, the user's 2026-12-02): Mentor's owl; its app when there is
      * one, else a click says it is not here yet */
@@ -154,7 +157,8 @@ void dock_layout(void)
     printf("DESKTOP: the dock's pictures:");
     for (int k = 0; k < ndock; k++)
         printf("%s %s %s", k ? " |" : "", dock[k].name,
-               dock[k].argb == dock_pi ? "drawn" : dock[k].argb == bee_px() ? "the bee" :
+               dock[k].argb == dock_pi ? "drawn" : dock[k].argb == spacebee_px(32) ? "the space bee" :
+               dock[k].argb == bee_px() ? "the bee" :
                dock[k].argb == mentor_px() ? "the owl" :
                icon_ok[ICON_PROGRAM] && dock[k].argb == icon_px[ICON_PROGRAM] ?
                "program" : dock[k].argb == dock[k].px ? "its own" : "the theme's");

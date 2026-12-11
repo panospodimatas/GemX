@@ -540,13 +540,14 @@ void menu_make(void)
     }
 }
 
-/* Desk > About: GemX's busy bee (its mark, 2026-11-11; 64x64, each pixel doubled), the version (<gemxsys.h>'s,
+/* Desk > About: GemX's mascot, the space bee of the boot screen (2026-12-11, 64x64; else the busy bee, its mark of
+ * 2026-11-11, each pixel doubled), the version (<gemxsys.h>'s,
  * version.mk's), and the projects GemX is based on -- its CREDITS -- behind Credits */
 void about(void)
 {
     static char line1[64], line2[96], line3[96];
     static uint32_t big[64 * 64];
-    const uint32_t *bee = bee_px();
+    const uint32_t *mascot = spacebee_px(64), *bee = mascot ? NULL : bee_px();
     if (T)
         T->about_shown = 1;
     snprintf(line1, sizeof(line1), "GemX");
@@ -565,17 +566,18 @@ void about(void)
     form_center(dlg, &x, &y, &bw, &bh);
     form_dial(FMD_START, 0, 0, 0, 0, x, y, bw, bh);
     objc_draw(dlg, 0, 8, x, y, bw, bh);
-    if (bee) {
-        for (int j = 0; j < 64; j++)
-            for (int i = 0; i < 64; i++)
-                big[j * 64 + i] = bee[(j / 2) * 32 + i / 2];
+    if (mascot || bee) {
+        if (!mascot)
+            for (int j = 0; j < 64; j++)
+                for (int i = 0; i < 64; i++)
+                    big[j * 64 + i] = bee[(j / 2) * 32 + i / 2];
         wind_update(BEG_UPDATE);
         graf_mouse(M_OFF, NULL);
-        draw_image(big, 64, 64, (short)(dlg[0].ob_x + 18), (short)(dlg[0].ob_y + 20));
+        draw_image(mascot ? mascot : big, 64, 64, (short)(dlg[0].ob_x + 18), (short)(dlg[0].ob_y + 20));
         graf_mouse(M_ON, NULL);
         wind_update(END_UPDATE);
     }
-    printf("DESKTOP: about: %s; %s; %s\n", line2, line3, bee ? "the bee" : "no bee");
+    printf("DESKTOP: about: %s; %s; %s\n", line2, line3, mascot ? "the space bee" : bee ? "the bee" : "no bee");
     fflush(stdout);
     short b = (short)(form_do(dlg, 0) & 0x7FFF);
     form_dial(FMD_FINISH, 0, 0, 0, 0, x, y, bw, bh);

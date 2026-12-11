@@ -83,6 +83,7 @@ AREAS = [
     ('tools/genkbd.py', 'gem0n gem0c'), ('tools/mkkbd.py', 'gem0n gem0c'),
     ('gem/lib/', 'gem0d gem0e gemlib0 desk0 app1 ax0 ' + GUI), ('gem/acc/', 'gem0d desk0'),
     ('gem/desktop/', 'desk0 gem0f app1 usb0 gem0m iso0 inst0'), ('gem/icons/', 'desk0 gem0f'), ('tools/mkicons.py', 'desk0 gem0f'),
+    ('tools/spacebee.py', 'desk0 gem0f'), ('doc/images/gemx-boot.png', 'desk0 gem0f'),
     ('gem/themes/', 'gem0l gem0m desk0'), ('gem/login/', 'usr0 gem0f'), ('gem/openurl/', 'web1 app8'),
     ('gem/lang/', 'gem0m desk0'), ('tools/msgfmt.py', 'gem0m desk0'), ('tools/mkmo.py', 'gem0m desk0'),
     ('tools/msgpo.py', 'gem0m desk0'), ('tools/l10nfill.py', 'gem0m desk0'), ('recipes/l10n/', 'gem0m desk0'),
