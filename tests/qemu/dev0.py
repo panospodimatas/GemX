@@ -16,7 +16,12 @@
 #   - B10c: clang's back ends (every one: x86-64, AArch64, ARM, WebAssembly) and lld's linkers by their names (ld.lld,
 #     lld-link, wasm-ld); with the windows-x64 kit on the disk (tools\mkdisk.py with AESXCL_KITS), hello.c and
 #     winform.c (an AESXCL form) built for Windows x64 as AESBuilder's windows-x64.ini builds them, their PE read
-#     back, both brought here and run on this Windows host (winform.exe's form shown, its timer ending it).
+#     back, both brought here and run on this Windows host (winform.exe's form shown, its timer ending it);
+#   - B10e: the Unix kits (linux-x64, linux-arm32, freebsd-x64, netbsd-arm64: every system, every CPU family), each
+#     built with by its own GemX-edition NAME.ini read from the disk, as AESBuilder reads it: hello.c, hello.cc
+#     (C++, the system's own library) and winform.c (AESXCL, libaesxcl.so beside it), their ELF read back -- the
+#     machine, the system's loader, libaesxcl.so needed.  They are brought here (OUT\unix\NAME) for running in
+#     that system's VM; the gate itself runs none of them.
 import os, re, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -84,6 +89,58 @@ def windows():
           'Windows: both run here, on Windows (winform.exe\'s form shown, its timer ending it)', out.strip())
 
 
+# B10e: the kits checked, their ELF machine and loader (a FreeBSD's or NetBSD's program the system's own note)
+UNIX = {'linux-x64': ('X86-64', '/lib64/ld-linux-x86-64.so.2', 'GNU'),
+        'linux-arm32': ('ARM', '/lib/ld-linux-armhf.so.3', 'GNU'),
+        'freebsd-x64': ('X86-64', '/libexec/ld-elf.so.1', 'FreeBSD'),
+        'netbsd-arm64': ('AArch64', '/libexec/ld.elf_so', 'NetBSD')}
+TARGETS = '/System/share/aesxcl/targets'
+
+
+def ini_flags(name):
+    """NAME.ini's keys (GemX's edition, on the disk), ${here} ${sysroot} ${triple} put in as AESBuilder puts them"""
+    r, text = base0.ssh('cat %s/%s.ini' % (TARGETS, name), timeout=30)
+    v = {}
+    for l in text.splitlines():
+        if '=' in l and not l.lstrip().startswith(';'):
+            k, _, x = l.partition('=')
+            v[k.strip()] = x.strip()
+    here = '%s/%s' % (TARGETS, name)
+    for _ in range(3):
+        for k in v:
+            v[k] = v[k].replace('${here}', here).replace('${triple}', v.get('triple', '')).replace(
+                '${sysroot}', v.get('sysroot', ''))
+    return v
+
+
+def unix():
+    """B10e: the Unix kits from GemX: C, C++ and an AESXCL form for each, by its own .ini"""
+    for name, (machine, loader, os_) in UNIX.items():
+        if 'kit' not in base0.ssh('test -f %s/%s.ini && echo kit' % (TARGETS, name), timeout=30)[1]:
+            print('dev0: no %s kit on the disk (AESXCL_KITS): not built for it' % name)
+            continue
+        v = ini_flags(name)
+        g = lambda k: v.get(k, '')
+        c = '%s %s' % (g('cflags'), g('ldflags'))
+        cmd = ('cd ~/dev && mkdir -p {n} && {cc} {c} -O2 -o {n}/hello hello.c {libs} && '
+               '{cxx} {c} {cxxflags} -O2 -o {n}/hellopp hello.cc {libs} {cxxlibs} && '
+               '{cc} {c} {gc} -std=gnu11 -O2 -o {n}/winform winform.c {gl} {libs} && '
+               'for f in hello hellopp winform; do echo "== $f"; llvm-readelf -h -l -d -n {n}/$f; done'
+               ).format(n=name, cc=g('cc') or 'clang', cxx=g('cxx') or 'clang++', c=c, libs=g('libs'),
+                        cxxflags=g('cxxflags'), cxxlibs=g('cxxlibs'), gc=g('guicflags'), gl=g('guilibs'))
+        r, out = base0.ssh(cmd, timeout=600)
+        parts = dict(re.findall(r'== (\w+)\n(.*?)(?=\n== |\Z)', out, re.S))
+        ok = len(parts) == 3 and all(('Machine:' in p and machine in p.split('Machine:')[1].split('\n')[0])
+                                     and loader in p for p in parts.values())
+        ok = ok and 'libaesxcl.so' in parts.get('winform', '') and (os_ == 'GNU' or os_ in out)
+        check(ok, '%s: hello.c, hello.cc, winform.c (AESXCL) by its .ini; %s, %s' % (name, machine, loader),
+              out[-1500:])
+        d = os.path.join(OUT, 'unix', name)
+        shutil.rmtree(d, ignore_errors=True)
+        for f in ('hello', 'hellopp', 'winform'):
+            get('dev/%s/%s' % (name, f), os.path.join(d, f))
+
+
 def check(ok, what, detail=''):
     ok = bool(ok)
     res.append(ok)
@@ -140,6 +197,7 @@ def main(argv):
         base0.ssh('touch /tmp/gemhello.done', timeout=30)
         time.sleep(2)
         windows()
+        unix()
         base0.ssh('poweroff')
         m.ended(60)
     finally:
