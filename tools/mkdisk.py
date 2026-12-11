@@ -419,7 +419,7 @@ def slot_image(machine, work, version, developer=False):
     spec += st.spec
     if developer:
         import devkit, gemx
-        devkit.add(stage, spec, os.path.join(gemx.OUT, 'gem'))
+        exact += devkit.add(stage, spec, os.path.join(gemx.OUT, 'gem'))   # (B10c: the cross kits that want them)
     specf = os.path.join(work, 'slot.spec')
     open(specf, 'w', newline='\n').write('\n'.join(spec) + '\n')
     size_mb = (tree_size(stage) * 13 // 10 // MB + 16 + 7) // 8 * 8
