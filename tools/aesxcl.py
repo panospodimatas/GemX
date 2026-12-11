@@ -3,7 +3,7 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-#   py -I tools\aesxcl.py [lib|code|sdk|demos|all]
+#   py -I tools\aesxcl.py [lib|code|sdk|gx|demos|all]
 #   py -I tools\aesxcl.py aes          libaes.so.0 of this tree alone, beside the build (AESXCL_BUILD's check)
 #
 # AES-X (github.com/panospodimatas/AES-X, its aesxcl/) at the commit COMMIT pins, taken from a
@@ -70,20 +70,22 @@ def source():
         return os.path.join(tree, 'aesxcl')
     src = os.path.join(OBJ, 'src')
     stamp = os.path.join(src, '.commit')
-    if os.path.exists(stamp) and open(stamp).read().strip() == COMMIT:
+    parts = ['aesxcl', 'lang/src', 'gx']
+    want = ' '.join([COMMIT] + parts)       # (the commit and what was taken: a copy of aesxcl/ alone is taken again)
+    if os.path.exists(stamp) and open(stamp).read().strip() == want:
         return os.path.join(src, 'aesxcl')
     if os.path.isdir(src):
         hostw.rmtree(src)
     os.makedirs(src)
     tar = os.path.join(OBJ, 'aesxcl-src.tar')
-    r = subprocess.run(['git', '-C', AX_REPO, 'archive', '--format=tar', '-o', tar, COMMIT, 'aesxcl'],
+    r = subprocess.run(['git', '-C', AX_REPO, 'archive', '--format=tar', '-o', tar, COMMIT] + parts,
                        capture_output=True, text=True)
     if r.returncode:
         die('git archive %s of %s: %s (AESXCL_REPO: a clone of AES-X)' % (COMMIT, AX_REPO, r.stderr.strip()))
     with tarfile.open(tar) as t:
         t.extractall(src, filter='data')
     os.remove(tar)
-    open(stamp, 'w').write(COMMIT + '\n')
+    open(stamp, 'w').write(want + '\n')
     say('AES-X %s' % COMMIT[:12])
     return os.path.join(src, 'aesxcl')
 
@@ -269,6 +271,55 @@ def demos():
                                                              '-o', os.path.join(dd, 'CODE.PRG')], 'code')
 
 
+# (AES-X A11 G3) gxBasic's and gxPascal's run times and forms, static libraries a Basic or Pascal program for GemX links
+# with (AESBuilder's gemx-x64, B11): AES-X's lang/src and gx/ at the same commit, as its linux\cross.py makes them for
+# Linux and the BSDs
+GX_LIBS = (('gxrt', ['lang/src/gxrt']), ('nprt', ['lang/src/nprt']), ('bgi', ['lang/src/bgi']), ('gx', ['gx']),
+           ('gxbasic', ['gx/basic', 'lang/src/ncomp/ncdialog.c']), ('gxpgui', ['gx/pascal']))
+GX_HEADERS = (('gxrt', ['lang/src/gxrt/gxrt.h', 'lang/src/gxrt/gxrt.inl']), ('nprt', ['lang/src/nprt/nprt.h']),
+              ('osapp', ['gx/include/osapp/osmain.h']),
+              ('ncomp', ['aesxcl/ncomp/ncomp.h', 'aesxcl/ncomp/ncompc.h', 'gx/include/ncomp/ncomprt.h']),
+              ('', ['lang/src/bgi/graphics.h']))
+
+
+def gx():
+    """lib/libgxrt.a, libnprt.a, libbgi.a, libgx.a, libgxbasic.a, libgxpgui.a and their headers (include/gxrt, nprt,
+    osapp, ncomp, graphics.h): gxbasic's and gxpascal's C -- made on Windows with -T gemx-x64 -- compiled with them"""
+    env = pkg.tool_env()
+    ax = source()
+    top = os.path.dirname(ax)
+    # (-fPIC: in a PIE; -ffp-contract=off: no fused a*b+c, a real's result as on Windows and the other targets)
+    fl = env['CFLAGS'].split() + ['-fPIC', '-std=gnu11', '-fwrapv', '-ffp-contract=off', '-w'] + gemx.gem_flags() + \
+        ['-I' + os.path.join(top, 'lang', 'src'), '-I' + os.path.join(top, 'gx', 'include'), '-I' + ax,
+         '-I' + os.path.join(ax, 'form'), '-I' + os.path.join(ax, 'ncomp'), '-I' + os.path.join(ax, 'posix')]
+    ld = os.path.join(OUT, 'lib')
+    os.makedirs(ld, exist_ok=True)
+    for name, parts in GX_LIBS:
+        obj = os.path.join(OBJ, 'gx_' + name)
+        if os.path.isdir(obj):
+            hostw.rmtree(obj)
+        os.makedirs(obj)
+        srcs = []
+        for p in parts:
+            f = os.path.join(top, *p.split('/'))
+            srcs += [os.path.join(f, s) for s in sorted(os.listdir(f)) if s.endswith('.c')] if os.path.isdir(f) else [f]
+        objs = []
+        for s in srcs:
+            o = os.path.join(obj, os.path.relpath(s, top).replace(os.sep, '_')[:-2] + '.o')
+            gemx.cc(env, fl + ['-c', s, '-o', o], os.path.relpath(s, top))
+            objs.append(o)
+        a = os.path.join(ld, 'lib%s.a' % name)
+        if os.path.exists(a):
+            os.remove(a)
+        run(env, ['llvm-ar', 'rcs', a] + objs, 'lib%s.a' % name)
+    inc = os.path.join(OUT, 'include')
+    for sub, files in GX_HEADERS:
+        os.makedirs(os.path.join(inc, sub), exist_ok=True)
+        for f in files:
+            shutil.copyfile(os.path.join(top, *f.split('/')), os.path.join(inc, sub, os.path.basename(f)))
+    say("gx's libraries: %s" % ', '.join('lib%s.a' % n for n, _ in GX_LIBS))
+
+
 def main(argv):
     what = argv[0] if argv else 'all'
     if what == 'aes':
@@ -280,6 +331,8 @@ def main(argv):
         code()
     if what in ('sdk', 'all'):
         sdk()
+    if what in ('gx', 'all'):
+        gx()
     if what in ('demos', 'all'):
         demos()
 
