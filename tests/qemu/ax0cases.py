@@ -5,11 +5,33 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Not here: menus (hello.exe, a spike program, not one of the demos); popup-file-scrap (hello.exe, a spike program, not one of the demos); code-edit (n* steps: TCodeEdit's, A6g)
+# Not here: menus (hello.exe, a spike program, not one of the demos); popup-file-scrap (hello.exe, a spike program, not one of the demos)
+# code-edit: its n* steps (Scintilla's own window on Windows) as GemX's, where AESXCL draws TCodeEdit (AES-X's A7c):
+# nclickw as clickw, ntype as type, nkey:VK,KS,WORD as key:WORD,KS; its file t-code.c in ~/axdemos (ax0.py); its
+# ended line's 6 changes, not 2: ntype's characters come to Scintilla's window at once on Windows, one news for
+# them all, and here a key each, OnChange each (as the VCL's)
 
 COMMIT = '53f424b2820a765f9a6590834715854d04f220f2'
 
 CASES = [{'absent': [],
+  'arg': ['t-code.c'],
+  'exe': 'CODE.PRG',
+  'expect': ['loaded: 3 lines, language 1',
+             'enter: Code1',
+             'change: 3 lines',
+             'status: 1:12 modified',
+             'change: 4 lines',
+             'status: 2:1 modified',
+             'menu: Save',
+             'saved: t-code.c',
+             'find: 1 at 3:9',
+             'status: 4:1',
+             'menu: Exit',
+             'ended: 4 lines, 6 changes, modified 0, first line "int x;// hi"'],
+  'name': 'code-edit',
+  'script': 'wait:1200;clickw:200,8;wait:300;type:// hi;key:1C0D;wait:300;key:1F13,4;wait:400;key:3D00;wait:300;'
+            'key:2207,4;wait:300;wshot:t-code.png;key:1011,4'},
+ {'absent': [],
   'arg': [],
   'exe': 'FORM1.PRG',
   'expect': ['enter: Edit1',

@@ -3,21 +3,25 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-#   py -I tools\aesxcl.py [lib|sdk|demos|all]
+#   py -I tools\aesxcl.py [lib|code|sdk|demos|all]
 #   py -I tools\aesxcl.py aes          libaes.so.0 of this tree alone, beside the build (AESXCL_BUILD's check)
 #
 # AES-X (github.com/panospodimatas/AES-X, its aesxcl/) at the commit COMMIT pins, taken from a
 # clone of it (AESXCL_REPO, default ClaudeSpace\AES-X) by git archive, so the clone's state does not
 # matter; AESXCL_TREE instead builds a working folder as it is (AES-X's own work, unpinned).
-#   - libaesxcl.so.0: AESXCL's C (aesxcl/*.c, but the Windows files *_win.c; TCodeEdit's ax_code.c waits for
-#     Scintilla on GemX, A6g), its descriptors (ncomp/) and form files (form/), and its C++Builder layer
+#   - libaesxcl.so.0: AESXCL's C (aesxcl/*.c, but the Windows files *_win.c and TCodeEdit's), its descriptors
+#     (ncomp/) and form files (form/), and its C++Builder layer
 #     (cpp/*.cpp: libc++); GemX's side of it is ax_*_gemx.c (the scrap folder, FreeType's text) and AP_LANG,
 #     AP_THEME in its loop;
+#   - libaxcode.so.0 (AES-X's A7c): TCodeEdit, Scintilla drawn by AESXCL in the control -- ax_code.c,
+#     ax_code_ot.c and its C++ (ax_code_sci.cxx, ax_code_plat.cxx: cairo, fontconfig; ax_code_lex.cxx), with
+#     Scintilla 5.6.7's and Lexilla 5.5.4's sources as Notepad takes them (tools/axnotepad.py: GemX's packages);
+#     only a program with a TCodeEdit has it (axcode.h; aesxcl-cc's -laxcode as needed);
 #   - the SDK (/System/GEM/include/aesxcl, -laesxcl): aesxcl.h, aesxcl.hpp, aesxcl_comp.hpp, vcl.h, xfm.h,
-#     tchar.h (a C++Builder project's; axcode.h with TCodeEdit, A6g); bin/aesxcl-cc and aesxcl-c++, cc and c++
+#     tchar.h (a C++Builder project's), axcode.h (TCodeEdit); bin/aesxcl-cc and aesxcl-c++, cc and c++
 #     with them;
 #   - its demos (aesxcl/demo: FORM1.PRG, LISTS.PRG, LAYOUT.PRG ..., the C++Builder project demo/cpp as
-#     CPPDEMO.PRG) for the gate ax0, each run with AXTRACE=1: "AESXCL: form ...", "AESXCL: control ..." lines
+#     CPPDEMO.PRG; CODE.PRG, TCodeEdit's) for the gate ax0, each run with AXTRACE=1: "AESXCL: form ...", "AESXCL: control ..." lines
 #     (aesxcl/ax_trace.c, AES-X's doc/a7-plan.md).
 # The AES's additions AESXCL uses are in gem/lib/aes (the editor object's edit_x_* in aesx_edit.h, an object's
 # own font and colours in aes_obfont.h, children drawn within their parent): libaes.so.0 from tools/gemx.py gem.
@@ -38,8 +42,11 @@ OBJ = os.path.join(BUILD, 'obj') if BUILD else os.path.join(gemx.OBJ, 'aesxcl')
 GEM_OUT = os.path.join(gemx.OUT, 'gem')         # libaes, libvdi (tools/gemx.py gem)
 TOS_OUT = os.path.join(gemx.OUT, 'tos')
 OWN_GEM = os.path.join(OUT, 'gem')              # 'aes': this tree's libaes for a build apart
-SKIP = ('ax_code.c',)                           # TCodeEdit: Scintilla on GemX comes with A6g
-HEADERS = ('aesxcl.h', 'aesxcl.hpp', 'aesxcl_comp.hpp', 'vcl.h', 'form/xfm.h', 'posix/tchar.h')
+CODE = ('ax_code.c', 'ax_code_ot.c')            # TCodeEdit's C: libaxcode.so.0 (code())
+CODE_CXX = ('ax_code_sci.cxx', 'ax_code_plat.cxx', 'ax_code_lex.cxx')
+CODE_LEXERS = ('LexCPP', 'LexPascal', 'LexVB', 'LexNull')    # (ax_code_lex.cxx's: the languages ax_code.c colours)
+SKIP = CODE
+HEADERS = ('aesxcl.h', 'aesxcl.hpp', 'aesxcl_comp.hpp', 'vcl.h', 'form/xfm.h', 'posix/tchar.h', 'axcode.h')
 DEMOS = ('form1', 'lists', 'layout', 'views', 'tools', 'bars', 'dates', 'canvas', 'paint', 'fonts', 'rsc', 'desc',
          'lang')
 WARN = ['-Wall', '-Wno-unused-parameter', '-Wno-sign-compare', '-Wno-unused-function', '-Wno-missing-field-initializers',
@@ -155,6 +162,51 @@ def lib():
     return so
 
 
+def code():
+    """libaxcode.so.0 (TCodeEdit) and its link name: AES-X's files and Scintilla's and Lexilla's (as Notepad's,
+    their objects kept between builds: upstream's sources do not change)"""
+    import axnotepad
+    env = pkg.tool_env()
+    ax = source()
+    if not all(os.path.exists(os.path.join(ax, f)) for f in CODE + CODE_CXX):
+        die('no TCodeEdit for GemX in %s (AES-X before A7c)' % ax)
+    if not os.path.exists(os.path.join(OUT, 'lib', 'libaesxcl.so')):
+        lib()
+    obj = os.path.join(OBJ, 'code')
+    if os.path.isdir(obj):
+        hostw.rmtree(obj)
+    os.makedirs(obj)
+    sci, lex = axnotepad.sources()
+    inc = axnotepad.includes()
+    objs = []
+    for f in CODE:
+        o = os.path.join(obj, f[:-2] + '.o')
+        gemx.cc(env, env['CFLAGS'].split() + ['-fPIC'] + flags(ax) + inc + ['-c', os.path.join(ax, f), '-o', o],
+                'aesxcl/' + f)
+        objs.append(o)
+    fl = axnotepad._cxx_flags(env['CFLAGS'].split() + ['-fPIC'] + gemx.gem_flags()) + ['-I' + ax] + inc
+    own, said = axnotepad.compile_cxx(env, [(os.path.join(ax, f), fl + axnotepad.CXXWARN) for f in CODE_CXX], obj, False)
+    for w in said:
+        print(w)
+    upstream = [os.path.join(sci, 'src', f) for f in sorted(os.listdir(os.path.join(sci, 'src'))) if f.endswith('.cxx')]
+    upstream += [os.path.join(lex, 'lexlib', f) for f in sorted(os.listdir(os.path.join(lex, 'lexlib')))
+                 if f.endswith('.cxx')]
+    upstream += [os.path.join(lex, 'lexers', l + '.cxx') for l in CODE_LEXERS]
+    up, _ = axnotepad.compile_cxx(env, [(s, fl + ['-w']) for s in upstream], os.path.join(OBJ, 'code-scintilla'), True)
+    objs += own + up
+    ld = os.path.join(OUT, 'lib')
+    so = os.path.join(ld, 'libaxcode.so.0')
+    rsp = os.path.join(OBJ, 'libaxcode.rsp')
+    open(rsp, 'w', encoding='utf-8').write('\n'.join('"%s"' % o.replace(os.sep, '/') for o in objs) + '\n')
+    run(env, env['CXX'].split() + env['LDFLAGS'].split() + ['-shared', '-Wl,-soname,libaxcode.so.0', '-Wl,--no-undefined',
+                                                         '@' + rsp, '-L' + ld, '-Wl,-rpath-link,' + ld] +
+        link_dirs() + ['-laesxcl', '-laes', '-lvdi', '-ltos', '-lcairo', '-lfontconfig', '-lfreetype', '-lm', '-o', so],
+        'linking libaxcode.so.0')
+    shutil.copyfile(so, os.path.join(ld, 'libaxcode.so'))
+    say('libaxcode.so.0 (%d objects, %d bytes)' % (len(objs), os.path.getsize(so)))
+    return so
+
+
 def run(env, args, what):
     if subprocess.run([shutil.which(args[0], path=env['PATH'])] + args[1:], env=env).returncode:
         die(what + ' failed')
@@ -162,7 +214,7 @@ def run(env, args, what):
 
 CC_SH = '''#!/bin/sh
 # %s: %s with AESXCL (AES-X's components, the VCL's controls as AES objects; tools/aesxcl.py)
-exec %s %s-I/System/GEM/include/aesxcl "$@" -laesxcl -laes -lvdi -ltos
+exec %s %s-I/System/GEM/include/aesxcl "$@" -Wl,--as-needed -laxcode -Wl,--no-as-needed -laesxcl -laes -lvdi -ltos
 '''
 
 
@@ -210,6 +262,11 @@ def demos():
     for f in os.listdir(cpp):
         if f.endswith('.dfm'):
             shutil.copyfile(os.path.join(cpp, f), os.path.join(dd, f))
+    if os.path.exists(os.path.join(OUT, 'lib', 'libaxcode.so')):    # TCodeEdit's (code())
+        say('code')
+        gemx.cc(env, env['CFLAGS'].split() + ['-fPIE', '-pie'] + env['LDFLAGS'].split() + fl +
+                [os.path.join(ax, 'demo', 'code.c')] + links + ['-laxcode', '-laesxcl', '-laes', '-lvdi', '-ltos', '-lm',
+                                                             '-o', os.path.join(dd, 'CODE.PRG')], 'code')
 
 
 def main(argv):
@@ -219,6 +276,8 @@ def main(argv):
         return
     if what in ('lib', 'all'):
         lib()
+    if what in ('code', 'all'):
+        code()
     if what in ('sdk', 'all'):
         sdk()
     if what in ('demos', 'all'):

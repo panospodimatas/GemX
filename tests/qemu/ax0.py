@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 #   py -I tests\qemu\ax0.py [DISK] [-only NAME,...]
+#   AX0_LIBS=1: the build's own libaesxcl.so.0 and libaxcode.so.0 (tools/aesxcl.py's lib, its OUT: a build apart's,
+#   AESXCL_BUILD) in ~/axdemos/lib, the demos run with them (LD_LIBRARY_PATH) instead of the disk's
 #
 # A copy of the base0 disk (libaesxcl.so.0 in /System/GEM/lib: the gemx-aesxcl component) boots with a display.
 # AESXCL's demos (out\gemx\aesxcl\demos, tools/aesxcl.py demos), lang/ and Unit1.dfm beside them, and the GEM
@@ -38,6 +40,8 @@ OUT = os.path.join(os.path.dirname(base0.OUT), 'ax0')
 DEMOS = os.path.join(aesxcl.OUT, 'demos')
 GEM = '/System/GEM/libexec/GEM.PRG'
 T = '/home/gate/axdemos'
+LIBS = os.path.join(aesxcl.OUT, 'lib')
+CODE_C = b'int x;\nint main(void) { return x; }\n'     # (code-edit's file: test.ps1's t-code.c)
 
 checks = []
 
@@ -338,12 +342,16 @@ def play(m, case, log, unknown):
     unknown.extend('%s:%s (nothing to answer)' % (p['op'], p['arg']) for p in pending)
 
 
+def libs_env():
+    return 'LD_LIBRARY_PATH=%s/lib ' % T if os.environ.get('AX0_LIBS') else ''
+
+
 def run_case(m, case):
     name = case['name']
     log = '/tmp/ax0-%s.out' % name
     # (GEM.PRG /X takes a program's arguments as +ARG: gem/server/gem.c)
     args = ' '.join("'+%s'" % a.replace("'", "'\\''") for a in case['arg'])
-    env = 'AXTRACE=1' + (' GEMTRACE=1' if 'dlg:' in case['script'] else '')    # (the alert's buttons: dlg:N)
+    env = libs_env() + 'AXTRACE=1' + (' GEMTRACE=1' if 'dlg:' in case['script'] else '')    # (the alert's buttons: dlg:N)
     base0.ssh('rm -f %s; (cd %s && %s %s /X ./%s %s) </dev/null >%s 2>&1 &' % (log, T, env, GEM, case['exe'], args, log),
               timeout=30)
     if case['script']:
@@ -462,9 +470,16 @@ def main(argv):
             ok = pim0.put(cfdemo, '%s/rscnames/%s/names.rsc' % (T, fmt)) and ok
             ok = pim0.put(data, '%s/rscnames/%s/names.%s' % (T, fmt, fmt)) and ok
         ok = pim0.put(b'[ax0]\nfile=win.ini\n', '%s/win.ini' % T) and ok     # (dates-dialogs's file:win.ini)
-        check('the demos, lang/, Unit1.dfm, the resources, the names files and win.ini in ~/axdemos', ok)
+        ok = pim0.put(CODE_C, '%s/t-code.c' % T) and ok
+        if os.environ.get('AX0_LIBS'):
+            base0.ssh('mkdir -p %s/lib' % T, timeout=30)
+            for f in ('libaesxcl.so.0', 'libaxcode.so.0'):
+                if os.path.exists(os.path.join(LIBS, f)):
+                    ok = pim0.put(open(os.path.join(LIBS, f), 'rb').read(), '%s/lib/%s' % (T, f), '755') and ok
+        check('the demos, lang/, Unit1.dfm, the resources, the names files, win.ini and t-code.c in ~/axdemos%s' %
+              (', the build\'s libraries in ~/axdemos/lib' if os.environ.get('AX0_LIBS') else ''), ok)
         r, out = base0.ssh('cd %s && ld=$(ls /System/lib/ld-musl-*.so.1) && for p in *.PRG; do '
-                           'echo "$p $($ld --list ./$p 2>&1 | grep -c "not found")"; done' % T, timeout=60)
+                           'echo "$p $(%s$ld --list ./$p 2>&1 | grep -c "not found")"; done' % (T, libs_env()), timeout=60)
         check('every demo finds its libraries', r == 0 and not re.search(r' [1-9]', out), out)
 
         first = None
@@ -472,6 +487,10 @@ def main(argv):
             if only and case['name'] not in only:
                 continue
             text = run_case(m, case)
+            if case['name'] == 'code-edit':          # (test.ps1's code-saved: the file as TCodeEdit saved it)
+                r, out = base0.ssh('head -n 1 %s/t-code.c' % T, timeout=30)
+                check('code-saved: t-code.c saved by TCodeEdit, its first line "int x;// hi"',
+                      r == 0 and out.strip() == 'int x;// hi', out)
             if first is None and re.search(r'^AESXCL: control ', text, re.M):
                 first = text
             order = bar_order(text)
