@@ -12,6 +12,9 @@
 # them all, and here a key each, OnChange each (as the VCL's)
 # code-complete: no nclickw first (the editor has the focus, its caret at 1:1, End takes it to the line's end; a click
 # after code-edit's case lands lower down here)
+# bgi-window, bgi-close: GemX's own (AES-X A11 G5) -- the BGI's window (WINKEYS.PRG: lang/tests/bgiwin/winkeys.c,
+# tools/aesxcl.py demos), its form line AXTRACE's; two clicks, then a, Shift+B, F1, Ctrl+C, Alt+X, Left, Return,
+# Escape; then its close box ends it without its own end ("closed")
 # code-free: GemX's own (Windows's loop does not read the look's hot control): the editor under the mouse freed
 # (Edit > New editor), the look's hot control forgotten (AXTRACE's line), the mouse moved on over the new one
 # code-complete-mouse: GemX's own (on Windows the list is Scintilla's own window): a row picked by a click, another,
@@ -162,6 +165,12 @@ CASES = [{'absent': [],
              'ended: track 3, progress 25, updown 1, page 1, tab 2, left 220'],
   'name': 'bars-tabs',
   'script': 'wait:1200;clickw:370,56;key:4D00;clickw:250,135;wait:150;clickw:250,148;wait:150;clickw:200,141;key:4800;clickw:330,142;key:0F09,4;wait:300;shot:t-bars2.png;clickw:193,54;key:4D00;key:4D00;downw:161,200;wait:250;movew:191,200;wait:250;movew:221,200;wait:400;upw:221,200;wait:300;close'},
+ {'absent': [],
+  'arg': [],
+  'exe': 'BARS.PRG',
+  'expect': ['~AESXCL: pointer across', "~AESXCL: pointer the program's"],
+  'name': 'bars-pointer',
+  'script': 'wait:1200;movew:300,200;wait:300;movew:161,200;wait:400;shot:t-split.png;movew:300,200;wait:400;close'},
  {'absent': [],
   'arg': [],
   'exe': 'VIEWS.PRG',
@@ -425,4 +434,20 @@ CASES = [{'absent': [],
              'nested row: ok',
              'group: ok'],
   'name': 'layout',
-  'script': 'wait:1200;wshot:t-layout.png;close'}]
+  'script': 'wait:1200;wshot:t-layout.png;close'},
+ {'absent': [],
+  'arg': [],
+  'exe': 'WINKEYS.PRG',
+  'expect': ['graph: 640x480', 'drawn', '~AESXCL: form BGI "',
+             'mouse: press 100,100 buttons 1', 'mouse: release 100,100 buttons 0',
+             'mouse: press 400,300 buttons 2', 'mouse: release 400,300 buttons 0',
+             'key: 61', 'key: 42', 'key: 00 3B', 'key: 03', 'key: 00 2D', 'key: 00 4B', 'key: 0D', 'key: 1B', 'closed'],
+  'name': 'bgi-window',
+  'script': 'wait:1500;wshot:t-bgi.png;clickw:100,100;wait:300;rclickw:400,300;wait:300;key:1E61;key:3042,2;'
+            'key:3B00;key:2E03,4;key:2D00,8;key:4B00;key:1C0D;key:011B'},
+ {'absent': ['closed'],
+  'arg': [],
+  'exe': 'WINKEYS.PRG',
+  'expect': ['graph: 640x480', 'drawn'],
+  'name': 'bgi-close',
+  'script': 'wait:1500;close'}]

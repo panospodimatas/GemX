@@ -34,7 +34,7 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import gemx, hostw, pkg  # noqa: E402
 
-COMMIT = 'a9904bd436c839cb39bbcd2be5fe1a5abc9ec989'  # AES-X's commit (branch a3: A7c, A11, TCodeEdit's list and call tip)
+COMMIT = '215e5b7917d20358aff40119b333542477d78475'  # AES-X's commit (branch a3: A11 G5, TSplitter's pointer, dialogs without the menu bar)
 AX_REPO = os.environ.get('AESXCL_REPO', os.path.join(os.path.expanduser('~'), 'ClaudeSpace', 'AES-X'))
 BUILD = os.environ.get('AESXCL_BUILD')
 OUT = os.path.join(BUILD, 'out') if BUILD else os.path.join(gemx.OUT, 'aesxcl')
@@ -70,7 +70,7 @@ def source():
         return os.path.join(tree, 'aesxcl')
     src = os.path.join(OBJ, 'src')
     stamp = os.path.join(src, '.commit')
-    parts = ['aesxcl', 'lang/src', 'gx']
+    parts = ['aesxcl', 'lang/src', 'gx', 'lang/tests/bgiwin']
     want = ' '.join([COMMIT] + parts)       # (the commit and what was taken: a copy of aesxcl/ alone is taken again)
     if os.path.exists(stamp) and open(stamp).read().strip() == want:
         return os.path.join(src, 'aesxcl')
@@ -269,6 +269,16 @@ def demos():
         gemx.cc(env, env['CFLAGS'].split() + ['-fPIE', '-pie'] + env['LDFLAGS'].split() + fl +
                 [os.path.join(ax, 'demo', 'code.c')] + links + ['-laxcode', '-laesxcl', '-laes', '-lvdi', '-ltos', '-lm',
                                                              '-o', os.path.join(dd, 'CODE.PRG')], 'code')
+    # (AES-X A11 G5) WINKEYS.PRG: the BGI's window -- a C program with graphics.h and libbgi.a (gx()) -- played by ax0's
+    # case bgi-window
+    winkeys = os.path.join(os.path.dirname(ax), 'lang', 'tests', 'bgiwin', 'winkeys.c')
+    if os.path.exists(winkeys):
+        if not os.path.exists(os.path.join(OUT, 'lib', 'libbgi.a')):
+            gx()
+        say('winkeys')
+        gemx.cc(env, env['CFLAGS'].split() + ['-fPIE', '-pie'] + env['LDFLAGS'].split() + fl +
+                ['-I' + os.path.join(OUT, 'include'), winkeys] + links + ['-lbgi', '-laes', '-lvdi', '-ltos', '-lm',
+                                                                          '-o', os.path.join(dd, 'WINKEYS.PRG')], 'winkeys')
 
 
 # (AES-X A11 G3) gxBasic's and gxPascal's run times and forms, static libraries a Basic or Pascal program for GemX links
