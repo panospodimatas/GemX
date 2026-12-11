@@ -10,7 +10,7 @@
 #   gemx-fonts    fonts/: Noto Sans, Fira Code, GNU Unifont (OFL) in /System/Fonts; GEM's themes
 #   gemx-gem      gem/: GEM's libraries and its server, GEM.PRG (tools/gemx.py)
 #   gemx-tvision  Turbo Vision (tools/tvision.py, third_party/tvision): libtvision.so.0, tvdemo, tvedit, tvhello
-#   gemx-aesxcl   AESXCL (tools/aesxcl.py, X22): AES-X's components on the AES, libaesxcl.so.0; GemX's own applications
+#   gemx-aesxcl   AESXCL (tools/aesxcl.py, X22): AES-X's components on the AES, libaesxcl.so.0, libaxcode.so.0 (TCodeEdit); GemX's own applications
 #                 on it (tools/axapps.py, apps/), libpim and pimsync (tools/pim.py)
 # Each phase adds its own below (nftables X8; libnl, wpa_supplicant X9).
 
@@ -76,7 +76,7 @@ libssh2
 mc              mc
 gemx-netsurf    /System/lib/libnetsurf.so.0 /System/lib/libnsembed.so.0
 gemx-tvision    /System/lib/libtvision.so.0 tvdemo tvedit tvhello /System/share/tvision/demohelp.h32
-gemx-aesxcl     /System/GEM/lib/libaesxcl.so.0 /System/GEM/Applications/Notepad.gbx/Notepad.prg /System/GEM/Applications/NetSurf.gbx/NetSurf.prg
+gemx-aesxcl     /System/GEM/lib/libaesxcl.so.0 /System/GEM/lib/libaxcode.so.0 /System/GEM/Applications/Notepad.gbx/Notepad.prg /System/GEM/Applications/NetSurf.gbx/NetSurf.prg
 
 # X7: the GPU
 mesa            /System/lib/libEGL.so.1 /System/lib/libGLESv2.so.2 /System/lib/libgbm.so.1 /System/lib/gbm/dri_gbm.so

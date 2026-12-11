@@ -44,10 +44,10 @@ SPDX = {GEMX: 'GPL-2.0-or-later', 'llvm-runtime': 'Apache-2.0 WITH LLVM-exceptio
         'cflib': 'LGPL-2.1', 'windom': 'LGPL-2.0-or-later', 'flydials': 'MIT', 'tvision': 'MIT', 'musashi': 'MIT',
         'hatari-dsp': 'GPL-2.0-or-later', 'emutos-fonts': 'GPL-2.0-or-later', 'noto': 'OFL-1.1', 'fira': 'OFL-1.1',
         'unifont': 'OFL-1.1 OR GPL-2.0-or-later WITH Font-exception-2.0', 'liberation': 'OFL-1.1',
-        'liberation-narrow': 'GPL-2.0-only WITH Font-exception-2.0'}
+        'liberation-narrow': 'GPL-2.0-only WITH Font-exception-2.0', 'scintilla': 'HPND', 'lexilla': 'HPND'}
 # GemX's own packages of the list: the repository, and what they are built from besides
 OWN = {'gemx-tos': ['hatari-dsp', 'emutos-fonts', 'musashi'], 'gemx-init': [], 'gemx-gem': ['cflib', 'windom', 'flydials'],
-       'gemx-tvision': ['tvision'], 'gemx-aesxcl': [], 'gemx-wpe': [], 'gemx-netsurf': ['netsurf'],
+       'gemx-tvision': ['tvision'], 'gemx-aesxcl': ['scintilla', 'lexilla'], 'gemx-wpe': [], 'gemx-netsurf': ['netsurf'],
        'gemx-fonts': ['noto', 'fira', 'unifont', 'liberation', 'liberation-narrow']}
 # a part whose terms are already in the slot: where (INDEX.TXT points there)
 ELSEWHERE = {'dicts': '/System/share/hunspell/LICENSES (each dictionary\'s folder)',
@@ -208,9 +208,9 @@ def parts(names=None):
         for n in own:
             extra += [x for x in OWN[n] if x not in extra]
         for x in extra:
-            if x == 'netsurf':
-                top = pkg.unpack('netsurf')
-                out.append(Part(x, SPDX[x], licence_files(top), pin_files('pkg/netsurf')))
+            if x in ('netsurf', 'scintilla', 'lexilla'):      # (Scintilla, Lexilla: Notepad's and libaxcode's)
+                top = pkg.unpack(x)
+                out.append(Part(x, SPDX[x], licence_files(top), pin_files('pkg/' + x)))
                 continue
             top = os.path.join(REPO, 'third_party' if os.path.isdir(os.path.join(REPO, 'third_party', x)) else 'fonts', x)
             files = licence_files(top)

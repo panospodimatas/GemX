@@ -423,12 +423,17 @@ def add_gemx_tvision(st):
 
 def add_gemx_aesxcl(st):
     """AESXCL (tools/aesxcl.py, X22, D49): AES-X's components -- the VCL's controls as AES objects --
-    libaesxcl.so.0 in /System/GEM/lib, beside libaes; its headers and commands are the devkit's"""
+    libaesxcl.so.0 in /System/GEM/lib, beside libaes, and libaxcode.so.0 (TCodeEdit: Scintilla in the control); its
+    headers and commands are the devkit's"""
     import aesxcl
     so = os.path.join(aesxcl.OUT, 'lib', 'libaesxcl.so.0')
     if not os.path.exists(so):
         aesxcl.lib()
     st.put_file(so, 'System/GEM/lib/libaesxcl.so.0', 'gemx-aesxcl')
+    code = os.path.join(aesxcl.OUT, 'lib', 'libaxcode.so.0')     # (TCodeEdit, AES-X's A7c: only its programs load it)
+    if not os.path.exists(code):
+        aesxcl.code()
+    st.put_file(code, 'System/GEM/lib/libaxcode.so.0', 'gemx-aesxcl')
     # GemX's own applications on it (tools/axapps.py, X22): Name.gbx among the system's, /System/GEM/Applications
     import axapps
     take = phases()

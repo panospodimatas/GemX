@@ -39,7 +39,8 @@ for the toolchain itself.
 ## Building and running
 
 The recommended command is `aesxcl-cc`. It is a small shell script that runs `cc` with
-`-I/System/GEM/include/aesxcl` and links `-laesxcl -laes -lvdi -ltos` after your own arguments:
+`-I/System/GEM/include/aesxcl` and links `-laesxcl -laes -lvdi -ltos` after your own arguments (and `-laxcode`,
+TCodeEdit's library, when the program uses it):
 
 ```sh
 aesxcl-cc -o hello hello.c
@@ -152,9 +153,11 @@ Build it with `aesxcl-cc -o hello hello.c`. Some things to notice:
 | Not visible | `TIMER`, `MAINMENU`, `POPUPMENU`, `MENUITEM`, `IMAGELIST`, `ACTIONLIST`, `ACTION` | `TTimer`, `TMainMenu`, `TPopupMenu`, `TMenuItem`, `TImageList`, `TActionList`, `TAction` |
 | Dialogs | `OPENDIALOG`, `SAVEDIALOG`, `COLORDIALOG`, `FONTDIALOG`, `FINDDIALOG`, `REPLACEDIALOG` | `TOpenDialog` ... `TReplaceDialog` |
 
-`AX_CODEEDIT` (`TCodeEdit`, Scintilla) is in the header but is not built for GemX: `tools/aesxcl.py` leaves its
-source out until Scintilla comes to AESXCL on GemX (planned). Notepad, which needs an editor, puts Scintilla into a
-paint box itself (`apps/notepad/ScintillaOT.cxx`).
+`AX_CODEEDIT` (`TCodeEdit`) is a code editor: Scintilla, drawn by AESXCL in the control, with C, C++, Pascal and
+Basic colouring. It lives in a library of its own, `libaxcode.so.0` (in `/System/GEM/lib`, beside
+`libaesxcl.so.0`), so that only programs that use it load Scintilla. Its functions are in `<axcode.h>`; link
+`-laxcode` before `-laesxcl` (`aesxcl-cc` and `aesxcl-c++` already do, and the link only keeps it when the program
+uses it). Notepad, which came first, puts Scintilla into a paint box itself (`apps/notepad/ScintillaOT.cxx`).
 
 Components can also be made by their VCL class name, the way the language layers do:
 `ax_create_component("TRadioGroup", form, "Choice")`. This also makes the classes that are built from several

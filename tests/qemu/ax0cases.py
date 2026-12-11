@@ -11,7 +11,7 @@
 # ended line's 6 changes, not 2: ntype's characters come to Scintilla's window at once on Windows, one news for
 # them all, and here a key each, OnChange each (as the VCL's)
 
-COMMIT = '53f424b2820a765f9a6590834715854d04f220f2'
+COMMIT = '66d9e388767eb3b5c7faa02b68b6a8c04fdcec57'
 
 CASES = [{'absent': [],
   'arg': ['t-code.c'],
@@ -83,6 +83,12 @@ CASES = [{'absent': [],
              'ended: 10 items, memo 21 lines'],
   'name': 'lists-menus',
   'script': 'wait:1300;shot:t-lists.png;clickw:60,22;key:5000;key:5000;key:4F00;clickw:199,22;clickw:450,27;wait:400;key:5000;key:1C0D;wait:300;clickw:400,63;type:Fo;key:5000;clickw:530,100;wait:200;clickw:460,100;wait:200;clickw:100,200;key:4F00,4;type:!;key:1C0D;type:x;pick:0;rclickw:90,60;wait:600;menu:7;wait:200;menu:30;wait:200;key:310E,4;key:3B00;wait:200;key:1011,4'},
+ {'absent': ['combo2:'],
+  'arg': [],
+  'exe': 'LISTS.PRG',
+  'expect': ['combo1: 1 "Green"', 'combo1: 2 "Blue"', 'ended: 10 items, memo 20 lines'],
+  'name': 'combo-press',
+  'script': 'wait:1300;clickw:450,27;wait:300;key:011B;wait:300;key:3E00;wait:300;downw:530,70;wait:300;upw:530,70;wait:500;key:5000;key:1C0D;wait:300;key:1011,4'},
  {'absent': ['ok: click 2'],
   'arg': [],
   'exe': 'LISTS.PRG',

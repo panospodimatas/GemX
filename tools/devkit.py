@@ -239,13 +239,15 @@ def add(stage, spec, gem_out):
                 copy(os.path.join(root, f), rel)
     for n in ('aes', 'vdi', 'gem', 'tos') + gemlibs.LIBS:
         link('GEM/lib/lib%s.so' % n, 'lib%s.so.0' % n)
-    # AESXCL's SDK (tools/aesxcl.py, X22): <aesxcl.h> in /System/GEM/include/aesxcl, -laesxcl; aesxcl-cc and
+    # AESXCL's SDK (tools/aesxcl.py, X22): <aesxcl.h> in /System/GEM/include/aesxcl, -laesxcl (and <axcode.h>,
+    # -laxcode: TCodeEdit, A7c); aesxcl-cc and
     # aesxcl-c++, cc and c++ with them
     import aesxcl
     if not os.path.exists(os.path.join(aesxcl.OUT, 'include', 'aesxcl', 'aesxcl.h')):
         die('no AESXCL SDK (py -I tools\\aesxcl.py sdk)')
     tree(os.path.join(aesxcl.OUT, 'include', 'aesxcl'), 'GEM/include/aesxcl')
     link('GEM/lib/libaesxcl.so', 'libaesxcl.so.0')
+    link('GEM/lib/libaxcode.so', 'libaxcode.so.0')                   # (<axcode.h>, -laxcode: TCodeEdit)
     for n in ('aesxcl-cc', 'aesxcl-c++'):
         copy(os.path.join(aesxcl.OUT, 'bin', n), 'bin/' + n, 0o755)
     # libpim (tools/pim.py, X11d): <pim.h> and -lpim, the calendars', contacts' and reminders' library
