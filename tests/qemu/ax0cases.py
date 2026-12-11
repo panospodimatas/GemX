@@ -10,8 +10,14 @@
 # nclickw as clickw, ntype as type, nkey:VK,KS,WORD as key:WORD,KS; its file t-code.c in ~/axdemos (ax0.py); its
 # ended line's 6 changes, not 2: ntype's characters come to Scintilla's window at once on Windows, one news for
 # them all, and here a key each, OnChange each (as the VCL's)
+# code-complete: no nclickw first (the editor has the focus, its caret at 1:1, End takes it to the line's end; a click
+# after code-edit's case lands lower down here)
+# code-free: GemX's own (Windows's loop does not read the look's hot control): the editor under the mouse freed
+# (Edit > New editor), the look's hot control forgotten (AXTRACE's line), the mouse moved on over the new one
+# code-complete-mouse: GemX's own (on Windows the list is Scintilla's own window): a row picked by a click, another,
+# Return completes with it (a double click: GEM's, clicks 2 -- the injected presses come too far apart for one)
 
-COMMIT = '66d9e388767eb3b5c7faa02b68b6a8c04fdcec57'
+COMMIT = 'a9904bd436c839cb39bbcd2be5fe1a5abc9ec989'
 
 CASES = [{'absent': [],
   'arg': ['t-code.c'],
@@ -31,6 +37,36 @@ CASES = [{'absent': [],
   'name': 'code-edit',
   'script': 'wait:1200;clickw:200,8;wait:300;type:// hi;key:1C0D;wait:300;key:1F13,4;wait:400;key:3D00;wait:300;'
             'key:2207,4;wait:300;wshot:t-code.png;key:1011,4'},
+ {'absent': [],
+  'arg': [],
+  'exe': 'CODE.PRG',
+  'expect': ['autoc: shown 1',
+             'autoc: completed, line "/* a C sample */puts"',
+             'tip: shown 1',
+             'autoc: cancelled',
+             'menu: Exit',
+             'ended: 9 lines, 1 changes, modified 1, first line "/* a C sample */puts"'],
+  'name': 'code-complete',
+  'script': 'wait:1200;key:4F00;wait:200;key:240A,4;wait:400;wshot:t-complete.png;key:5000;key:5000;wait:200;'
+            'key:1C0D;wait:300;key:250B,4;wait:400;wshot:t-tip.png;key:011B;wait:300;key:240A,4;wait:300;key:011B;'
+            'wait:300;key:1011,4'},
+ {'absent': ['autoc: cancelled'],
+  'arg': [],
+  'exe': 'CODE.PRG',
+  'expect': ['autoc: shown 1',
+             'autoc: completed, line "/* a C sample */sizeof"',
+             'ended: 9 lines, 1 changes, modified 1, first line "/* a C sample */sizeof"'],
+  'name': 'code-complete-mouse',
+  'script': 'wait:1200;key:4F00;wait:200;key:240A,4;wait:400;clickw:300,105;wait:400;wshot:t-pick.png;'
+            'clickw:300,128;wait:400;key:1C0D;wait:400;wshot:t-picked.png;key:1011,4'},
+ {'absent': [],
+  'arg': [],
+  'exe': 'CODE.PRG',
+  'expect': ['AESXCL: hot Form1.Code1 forgotten (freed)', 'editor: new, 9 lines', 'status: 6:5', 'xoffset: 0',
+             'menu: Exit', '~ended: 9 lines'],
+  'name': 'code-free',
+  'script': 'wait:1200;movew:320,200;wait:500;movew:330,210;wait:500;key:310E,4;wait:600;movew:340,220;wait:500;'
+            'movew:350,230;wait:500;wshot:t-free.png;key:1011,4'},
  {'absent': [],
   'arg': [],
   'exe': 'FORM1.PRG',
