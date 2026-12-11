@@ -12,8 +12,12 @@
 #   - make: GNU make's rule builds it again ($(CC) is cc);
 #   - the tools: clang's version (ARCH-linux-musl, GemX's defaults), ld.lld, llvm-ar making an archive;
 #   - a GEM program: gemhello.c built with -lgem -laes -lvdi -ltos (GEM's SDK, /System/GEM/include and
-#     /System/GEM/lib) and run under GEM.PRG /X: its window on the screen (a screenshot kept).
-import os, re, shutil, sys, time
+#     /System/GEM/lib) and run under GEM.PRG /X: its window on the screen (a screenshot kept);
+#   - B10c: clang's back ends (every one: x86-64, AArch64, ARM, WebAssembly) and lld's linkers by their names (ld.lld,
+#     lld-link, wasm-ld); with the windows-x64 kit on the disk (tools\mkdisk.py with AESXCL_KITS), hello.c and
+#     winform.c (an AESXCL form) built for Windows x64 as AESBuilder's windows-x64.ini builds them, their PE read
+#     back, both brought here and run on this Windows host (winform.exe's form shown, its timer ending it).
+import os, re, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -28,6 +32,56 @@ LOADER = '/System/lib/ld-musl-%s.so.1' % {'arm': 'armhf'}.get(base0.ARCH, base0.
 TARGET = {'arm': 'armv6kz-unknown-linux-musleabihf'}.get(base0.ARCH, base0.ARCH + '-unknown-linux-musl')
 
 res = []
+WIN = '/System/share/aesxcl/targets/windows-x64'     # (B10c: AESBuilder's Windows kit, GemX's edition)
+WINFLAGS = '--target=x86_64-w64-mingw32 --sysroot=%s/sysroot -fuse-ld=lld -Qunused-arguments -static -O2' % WIN
+WINGUI = ('-mwindows -I{0}/include -L{0}/lib -laesxcl -llexilla -lscintilla -lc++ -limm32 -lole32 -loleaut32 -luuid '
+          '-lmsimg32 -lgdi32 -luser32 -lcomdlg32 -luxtheme -ldwmapi -lshell32 -lshlwapi -lcomctl32 -lwinmm -lpthread').format(WIN)
+
+
+def get(remote, local):
+    """a file of GemX's brought here (cat over SSH)"""
+    r = subprocess.run([base0.SSH, '-p', str(base0.PORT), '-i', os.path.join(base0.OUT, 'gate_key'),
+                        '-o', 'IdentitiesOnly=yes', '-o', 'UserKnownHostsFile=' + os.path.join(base0.OUT, 'known_hosts'),
+                        '-o', 'StrictHostKeyChecking=accept-new', '-o', 'BatchMode=yes', '-o', 'LogLevel=ERROR',
+                        'gate@127.0.0.1', 'cat ' + remote], capture_output=True)
+    if r.returncode or not r.stdout:
+        return False
+    os.makedirs(os.path.dirname(local), exist_ok=True)
+    open(local, 'wb').write(r.stdout)
+    return True
+
+
+def windows():
+    """B10c: the back ends, the linkers' names; Windows x64 from GemX with the kit"""
+    r, out = base0.ssh('clang -print-targets; ld.lld --version; lld-link --version; wasm-ld --version', timeout=60)
+    check(all(t in out for t in ('x86-64', 'aarch64', 'arm ', 'wasm32')) and out.count('LLD 23') >= 3,
+          "B10c: clang's back ends x86-64, aarch64, arm, wasm32; lld as ld.lld, lld-link, wasm-ld", out)
+    if 'kit' not in base0.ssh('test -d %s && echo kit' % WIN, timeout=30)[1]:
+        print('dev0: no windows-x64 kit on the disk (tools\\mkdisk.py dev0 with AESXCL_KITS): not built for Windows')
+        return
+    r, out = base0.ssh('cd ~/dev && cc %s -o hello.exe hello.c && llvm-objdump -f hello.exe' % WINFLAGS, timeout=120)
+    check('coff-x86-64' in out, 'Windows: hello.c built for Windows x64 (the windows-x64 kit, lld)', out)
+    r, out = base0.ssh('cd ~/dev && cc %s -std=gnu11 -o winform.exe winform.c %s && llvm-objdump -f winform.exe && '
+                       'llvm-readobj --coff-imports winform.exe | grep Name:' % (WINFLAGS, WINGUI), timeout=300)
+    dlls = sorted(set(re.findall(r'Name: (\S+)', out)))
+    check('coff-x86-64' in out and 'USER32.dll' in dlls and not any('c++' in d or 'pthread' in d for d in dlls),
+          "Windows: winform.c (AESXCL) built for Windows x64, static: Windows's own DLLs alone", ' '.join(dlls))
+    win = os.path.join(OUT, 'windows')
+    shutil.rmtree(win, ignore_errors=True)
+    got = get('dev/hello.exe', os.path.join(win, 'hello.exe')) and get('dev/winform.exe', os.path.join(win, 'winform.exe')) \
+        and get(WIN + '/fonts/UNIFONT.OTF', os.path.join(win, 'fonts', 'UNIFONT.OTF'))
+    out = ''
+    if got:
+        try:
+            out = subprocess.run([os.path.join(win, 'hello.exe'), 'windows'], capture_output=True, text=True,
+                                 timeout=30).stdout
+            out += subprocess.run([os.path.join(win, 'winform.exe')], cwd=win, capture_output=True, text=True,
+                                  timeout=60).stdout
+        except subprocess.TimeoutExpired as x:
+            out += ' (timed out: %s)' % x.cmd
+    check('HELLO: built on GemX, sum(100) = 5050, windows' in out and
+          'WINFORM: shown, form 320x160, button "Hello"' in out and 'WINFORM: ended' in out,
+          'Windows: both run here, on Windows (winform.exe\'s form shown, its timer ending it)', out.strip())
 
 
 def check(ok, what, detail=''):
@@ -52,7 +106,7 @@ def main(argv):
         up = m.wait_for(r'^GemX INIT: ready$', 120) and base0.ssh_ready()
         base0.ssh('mkdir -p ~/dev', timeout=30)
         ok = all(gem0a.put(os.path.join(REPO, 'tests', 'dev', f), 'dev/' + f)
-                 for f in ('hello.c', 'hello.cc', 'gemhello.c', 'Makefile'))
+                 for f in ('hello.c', 'hello.cc', 'gemhello.c', 'Makefile', 'winform.c'))
         check(up and ok, 'INIT ready, SSH; tests/dev in ~/dev')
         r, out = base0.ssh('cd ~/dev && cc -O2 -Wall -o hello hello.c && ./hello gate', timeout=120)
         check('HELLO: built on GemX, sum(100) = 5050, gate' in out, 'cc: hello.c compiled, linked and run', out)
@@ -85,6 +139,7 @@ def main(argv):
         check('GEMHELLO: shown' in text, 'it runs under GEM.PRG: its window on the screen (gemhello.png)', text)
         base0.ssh('touch /tmp/gemhello.done', timeout=30)
         time.sleep(2)
+        windows()
         base0.ssh('poweroff')
         m.ended(60)
     finally:

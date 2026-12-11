@@ -15,7 +15,13 @@
 #                          -ranlib, -readelf, -strip, -size, -strings, -addr2line, -symbolizer, make;
 #                          ARCH-unknown-linux-musl.cfg: GemX's loader, GEM's headers and libraries
 #   /System/lib            libLLVM, libclang-cpp; the crt files, musl's archives, every library's link name
-#   /System/lib/clang/23   clang's own headers, compiler-rt's builtins and crtbegin/crtend
+#   /System/lib/clang/23   clang's own headers, compiler-rt's builtins and crtbegin/crtend; Windows's builtins
+#                          (lib/windows: llvm-mingw's, the same LLVM)
+#   /System/share/aesxcl/targets   the cross kits (AESBuilder's, B10c/B10e): AESXCL_KITS's NAME.ini and NAME/
+#
+# Every back end (B10c): GemX's clang builds for GemX's other CPUs, Linux, the BSDs, Windows (lld-link, x86-64's
+# mingw-w64 in its kit) and the web (wasm-ld), whatever CPU it runs on.  GEMX_DEVKIT: the component's folder
+# (out[-ARCH]\devkit by default; its LLVM's objects beside it in obj[-ARCH]: one built apart from the one in use)
 #   /System/include        the SDK's headers: musl's, Linux's, libc++'s, every library's (exact names)
 #   /System/GEM/include    GEM's: the AES, the VDI, gemlib, libtos (osbind.h, mintbind.h ...)
 #   /System/GEM/lib        libaes.so, libvdi.so, libgem.so, libtos.so, libpim.so ... (the link names)
@@ -31,10 +37,11 @@ VER = sysroot.LLVM_VER
 MAJOR = VER.split('.')[0]
 TOP = os.path.join(GEMX, 'src', 'llvm-project-%s.src' % VER)
 HOST_OBJ = os.path.join(GEMX, 'obj', 'llvm-host')       # (the tablegen programs: Windows's, any target's)
-CROSS_OBJ = os.path.join(arch.OBJ, 'llvm-gemx')
-DEST = os.path.join(arch.OUT, 'devkit')
+DEST = os.environ.get('GEMX_DEVKIT') or os.path.join(arch.OUT, 'devkit')
+CROSS_OBJ = os.path.join(arch.OBJ, 'llvm-gemx' + ('-' + os.path.basename(DEST) if os.environ.get('GEMX_DEVKIT') else ''))
 LOADER = '/System/lib/' + arch.LOADER
-TARGET = {'x86_64': 'X86', 'aarch64': 'AArch64', 'arm': 'ARM'}[arch.ARCH]   # LLVM's back end for the machine (X13e; arm X18e)
+# LLVM's back ends: every one AESBuilder builds for (B10c; before, the machine's alone: X13e, arm X18e)
+TARGETS = 'X86;AArch64;ARM;WebAssembly'
 CFG = arch.TRIPLE_FULL + '.cfg'
 fw = lambda p: p.replace('\\', '/')
 
@@ -43,6 +50,7 @@ fw = lambda p: p.replace('\\', '/')
 TOOLS = ('clang', 'lld', 'llvm-ar', 'llvm-nm', 'llvm-objcopy', 'llvm-objdump', 'llvm-readobj', 'llvm-size',
          'llvm-strings', 'llvm-symbolizer', 'llvm-cxxfilt')
 LINKS = {'clang++': 'clang', 'clang-cpp': 'clang', 'ld.lld': 'lld', 'llvm-ranlib': 'llvm-ar',
+         'lld-link': 'lld', 'wasm-ld': 'lld',      # (B10c: lld's Windows and WebAssembly linkers, by their names)
          'llvm-strip': 'llvm-objcopy', 'llvm-readelf': 'llvm-readobj', 'llvm-addr2line': 'llvm-symbolizer',
          # the names programs and Makefiles call them by
          'cc': 'clang', 'c++': 'clang++', 'cpp': 'clang-cpp', 'ld': 'ld.lld', 'ar': 'llvm-ar', 'nm': 'llvm-nm',
@@ -130,7 +138,7 @@ def llvm():
         '-DCMAKE_EXE_LINKER_FLAGS=' + ld, '-DCMAKE_SHARED_LINKER_FLAGS=' + ld, '-DCMAKE_MODULE_LINKER_FLAGS=' + ld,
         # (sysroot.cmake_cross drives clang, not clang++: libc++ named at each C++ link's end)
         '-DCMAKE_CXX_STANDARD_LIBRARIES=-lc++',
-        '-DLLVM_ENABLE_PROJECTS=clang;lld', '-DLLVM_TARGETS_TO_BUILD=' + TARGET,
+        '-DLLVM_ENABLE_PROJECTS=clang;lld', '-DLLVM_TARGETS_TO_BUILD=' + TARGETS,
         '-DLLVM_HOST_TRIPLE=' + arch.TRIPLE, '-DLLVM_DEFAULT_TARGET_TRIPLE=' + arch.TRIPLE,
         '-DLLVM_TABLEGEN=' + fw(os.path.join(hb, 'llvm-tblgen.exe')),
         '-DLLVM_MIN_TABLEGEN=' + fw(os.path.join(hb, 'llvm-min-tblgen.exe')),
@@ -149,7 +157,8 @@ def llvm():
 
 
 def add(stage, spec, gem_out):
-    """the component into a slot being made (stage: its tree, spec: mke2fs's spec lines)."""
+    """the component into a slot being made (stage: its tree, spec: mke2fs's spec lines); the folders it wants with
+    exact names (D27: the cross kits whose names would fold together), for mke2fs's exact list."""
     import pkg
     S = sysroot.SYSROOT
     llvm_out = os.path.join(DEST, 'llvm', 'usr')
@@ -191,6 +200,16 @@ def add(stage, spec, gem_out):
         copy(os.path.join(llvm_out, 'lib', f), 'lib/' + f)
     tree(os.path.join(llvm_out, 'lib', 'clang', MAJOR, 'include'), 'lib/clang/%s/include' % MAJOR)
     tree(os.path.join(sysroot.RESOURCE, 'lib'), 'lib/clang/%s/lib' % MAJOR)
+    # Windows's compiler-rt builtins (B10c): llvm-mingw's (its clang the same LLVM, 23.1.4, as GemX's), where clang
+    # looks for a *-w64-mingw32 program's (lib/windows/libclang_rt.builtins-ARCH.a)
+    mw = os.path.dirname(hostw.LLVM_MINGW)
+    rtw = os.path.join(mw, 'lib', 'clang', MAJOR, 'lib', 'windows')
+    if not os.path.isdir(rtw):
+        die('no %s (llvm-mingw with clang %s)' % (rtw, MAJOR))
+    for a in ('x86_64', 'aarch64', 'i386', 'arm'):
+        f = 'libclang_rt.builtins-%s.a' % a
+        if os.path.exists(os.path.join(rtw, f)):
+            copy(os.path.join(rtw, f), 'lib/clang/%s/lib/windows/%s' % (MAJOR, f))
     # the SDK: every header, the crt files, musl's archives, every library's link name (to its .so.N)
     tree(os.path.join(S, 'usr', 'include'), 'include')
     lib = os.path.join(S, 'usr', 'lib')
@@ -258,6 +277,37 @@ def add(stage, spec, gem_out):
     if not os.path.exists(make):
         die('no make (py -I tools\\pkg.py make)')
     copy(make, 'bin/make', 0o755)
+    return kits(copy, tree)
+
+
+def kits(copy, tree):
+    """the cross kits (B10c): AESXCL_KITS's NAME.ini files and NAME/ folders into /System/share/aesxcl/targets,
+    as AESBuilder stages them (its GemX edition); a kit folder with names that fold together (a BSD's sysroot) kept
+    with exact names, the others folded (windows-x64: a Windows program's <Windows.h> is mingw-w64's windows.h).
+    No AESXCL_KITS: none."""
+    src = os.environ.get('AESXCL_KITS')
+    if not src:
+        return []
+    if not os.path.isdir(src):
+        die('no %s (AESXCL_KITS)' % src)
+    exact = []
+    for n in sorted(os.listdir(src)):
+        p = os.path.join(src, n)
+        rel = 'share/aesxcl/targets/' + n
+        if os.path.isdir(p):
+            seen, clash = set(), False
+            for root, dirs, files in os.walk(p):
+                for f in dirs + files:
+                    k = os.path.relpath(os.path.join(root, f), p).lower()
+                    clash = clash or k in seen
+                    seen.add(k)
+            tree(p, rel)
+            if clash:
+                exact.append('/System/' + rel)
+            print('devkit: kit %s (%s names)' % (n, 'exact' if clash else 'folded'))
+        elif n.endswith('.ini'):
+            copy(p, rel)
+    return exact
     print('devkit: the Developer component in the slot (clang %s, lld, make, the SDK)' % VER)
 
 
