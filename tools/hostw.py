@@ -22,6 +22,10 @@ BIN = os.path.join(HOST, 'bin')
 SRC = os.path.join(HOST, 'src')
 LLVM_MINGW = os.path.join('D:\\claudelocal', 'llvm-mingw', 'llvm-mingw-20261020-ucrt-x86_64', 'bin')
 CC = os.path.join(LLVM_MINGW, 'clang.exe')
+# D52 (X27g, X27h): RISC-V's code is GemX's own LLVM's (every back end; llvm-mingw has no RISC-V), the same 23.1.4;
+# programs for the Windows host stay llvm-mingw's (CC above, the kernel's HOSTCC)
+RISCV = os.environ.get('GEMX_ARCH', 'x86_64').startswith('riscv')
+LLVM_TARGET = os.path.join('D:\\claudelocal', 'llvm-all-win', 'bin') if RISCV else LLVM_MINGW
 
 
 def dl(name):
@@ -242,7 +246,7 @@ def build_libelf():
     print('hostw: libelf.a (%d objects)' % len(objs))
 
 
-LLVMW = os.path.join(HOST, 'llvmw')
+LLVMW = os.path.join(HOST, 'llvmw-all' if RISCV else 'llvmw')       # (RISC-V's wrappers start GemX's LLVM, D52)
 WRAPPED = ('clang', 'clang++', 'ld.lld', 'llvm-ar', 'llvm-nm', 'llvm-objcopy', 'llvm-objdump', 'llvm-readelf',
            'llvm-strip', 'llvm-ranlib')
 
@@ -251,7 +255,7 @@ def build_wrap():
     """gxwrap.exe as each LLVM tool in host\\llvmw: /dev/null arguments become NUL."""
     os.makedirs(LLVMW, exist_ok=True)
     exe = os.path.join(LLVMW, 'gxwrap.exe')
-    real = LLVM_MINGW.replace('\\', '\\\\')
+    real = LLVM_TARGET.replace('\\', '\\\\')
     run([CC, '-O2', '-Wall', '-municode', '-DREAL_DIR=L"%s"' % real,
          os.path.join(WINHOST, 'wrap', 'gxwrap.c'), '-o', exe])
     for t in WRAPPED:

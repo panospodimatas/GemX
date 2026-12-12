@@ -239,7 +239,7 @@ def texts():
 
 def mac_icon():
     """X24d: GemX's icon in a Mac's boot picker, .VolumeIcon.icns at an ESP's top (tools/macicon.py); none off x86"""
-    if arch.ARCH != 'x86_64':
+    if not arch.PC:
         return {}
     import macicon
     return {'.VolumeIcon.icns': macicon.build(os.path.join(arch.OBJ, 'macicon', 'VolumeIcon.icns'))}

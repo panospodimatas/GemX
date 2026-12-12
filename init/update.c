@@ -527,11 +527,15 @@ static void entry_name(char *out, size_t n, uint16_t num)
 
 static int bios_machine(void)
 {
+#if defined(__x86_64__) || defined(__i386__)
 	static int b = -1;
 
 	if (b < 0)
 		b = access("/sys/firmware/efi", F_OK) != 0;
 	return b;
+#else
+	return 0;	/* (an ARM machine without UEFI: a Raspberry Pi's firmware, pi_machine) */
+#endif
 }
 
 /* X24d: a Mac's firmware (DMI's maker Apple) starts the disk's removable path, BootOrder and BootNext unread */
@@ -550,6 +554,118 @@ static int apple_firmware(void)
 		a = !bios_machine() && strncmp(v, "Apple", 5) == 0;
 	}
 	return a;
+}
+
+/*
+ * X27: the Raspberry Pis (and any ARM machine without UEFI) -- their firmware starts what config.txt's kernel=
+ * line names, at the ESP's top (KERNELA.IMG or KERNELB.IMG: the slot first), and once, after a restart
+ * with "0 tryboot" (the kernel's gemx-rpi-tryboot.patch sets the firmware's flag), what tryboot.txt names
+ * (the slot once).  The flag is the firmware's and lasts one start: a trial that does not start comes back
+ * to config.txt's slot, as BootNext does.  INIT restarts with "0 tryboot" while TRYBOOT_FLAG is there
+ * (init.c), so a trial is tried at the next restart; a machine switched off first starts config.txt's.
+ */
+static const char *const PI_KERNEL[2] = { "KERNELA.IMG", "KERNELB.IMG" };
+#define PI_CONFIG	"config.txt"
+#define PI_TRYBOOT	"tryboot.txt"
+#define TRYBOOT_FLAG	"/run/tryboot"
+
+static int pi_machine(void)
+{
+#if defined(__arm__) || defined(__aarch64__)
+	static int p = -1;
+
+	if (p < 0)
+		p = access("/sys/firmware/efi", F_OK) != 0;
+	return p;
+#else
+	return 0;
+#endif
+}
+
+static int esp_mount(int on);
+static int esp_write(const char *rel, const void *data, size_t len);
+
+/* the slot ESP/name's kernel= line starts: 0, 1, -1 none (or no such file); the ESP mounted */
+static int pi_slot(const char *name)
+{
+	char path[300], line[256];
+	int k = -1;
+	FILE *f;
+
+	snprintf(path, sizeof(path), "%s/%s", ESP, name);
+	if (!(f = fopen(path, "r")))
+		return -1;
+	while (fgets(line, sizeof(line), f))
+		if (strncmp(line, "kernel=", 7) == 0)
+			k = strncmp(line + 7, PI_KERNEL[1], strlen(PI_KERNEL[1])) == 0 ? 1 :
+			    strncmp(line + 7, PI_KERNEL[0], strlen(PI_KERNEL[0])) == 0 ? 0 : -1;
+	fclose(f);
+	return k;
+}
+
+/* ESP/name made config.txt with its kernel= line slot k's (tryboot.txt: the whole of config.txt, as the
+ * firmware reads one or the other); the ESP mounted */
+static int pi_write(const char *name, int k)
+{
+	char path[300], line[256], out[16384];
+	size_t o = 0;
+	FILE *f;
+
+	snprintf(path, sizeof(path), "%s/%s", ESP, PI_CONFIG);
+	if (!(f = fopen(path, "r"))) {
+		say("%s: %s", PI_CONFIG, strerror(errno));
+		return -1;
+	}
+	while (fgets(line, sizeof(line), f)) {
+		int n = strncmp(line, "kernel=", 7) == 0 ?
+			snprintf(out + o, sizeof(out) - o, "kernel=%s\n", PI_KERNEL[k]) :
+			snprintf(out + o, sizeof(out) - o, "%s", line);
+		if (n < 0 || (size_t)n >= sizeof(out) - o) {
+			fclose(f);
+			say("%s: too long", PI_CONFIG);
+			return -1;
+		}
+		o += (size_t)n;
+	}
+	fclose(f);
+	return esp_write(name, out, o);
+}
+
+/* with the ESP mounted around it: 0 the order (config.txt) slot k's, 1 the slot once (tryboot.txt) k, 2 once off */
+static int pi_set(int what, int k)
+{
+	int rc;
+
+	if (esp_mount(1) != 0)
+		return -1;
+	if (what == 0)
+		rc = pi_slot(PI_CONFIG) == k ? 0 : pi_write(PI_CONFIG, k);
+	else if (what == 1)
+		rc = pi_write(PI_TRYBOOT, k);
+	else {
+		char path[300];
+		snprintf(path, sizeof(path), "%s/%s", ESP, PI_TRYBOOT);
+		rc = unlink(path) == 0 || errno == ENOENT ? 0 : -1;
+	}
+	if (esp_mount(0) != 0)
+		rc = -1;
+	if (what == 1 && rc == 0) {
+		int fd = open(TRYBOOT_FLAG, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
+		if (fd < 0 || close(fd) != 0)
+			rc = -1;
+	} else if (what == 2)
+		unlink(TRYBOOT_FLAG);
+	return rc;
+}
+
+/* config.txt's slot (once 0), or tryboot.txt's (once 1) */
+static int pi_get(int once)
+{
+	if (esp_mount(1) != 0)
+		return -1;
+	int k = pi_slot(once ? PI_TRYBOOT : PI_CONFIG);
+	esp_mount(0);
+	return k;
 }
 
 /* the boot block is the firmware's order and its next start: a BIOS's, a Mac's */
@@ -689,6 +805,8 @@ static int next_once(int k)
 	int first, next;
 	uint32_t esp_at;
 
+	if (pi_machine())
+		return pi_set(1, k);
 	if (block_machine())
 		return block_read(&first, &next, &esp_at) != 0 ? -1 : block_write(first, k);
 	uint16_t n = SLOT_ENTRY[k];
@@ -705,6 +823,8 @@ static int next_slot(void)
 	uint32_t esp_at;
 	uint16_t n;
 
+	if (pi_machine())
+		return access(TRYBOOT_FLAG, F_OK) == 0 ? pi_get(1) : -1;
 	if (block_machine())
 		return block_read(&first, &next, &esp_at) != 0 || next == NO_SLOT ? -1 : next;
 	if (var_read("BootNext", &n, 2) != 2)
@@ -719,6 +839,8 @@ static int entries(void)
 	uint64_t first, size;
 	char name[16];
 
+	if (pi_machine())
+		return 0;		/* (config.txt is the disk's from the start) */
 	if (block_machine())
 		return bios_entries();
 	if (efivars() != 0 || esp_entry(guid, &first, &size) != 0)
@@ -744,6 +866,8 @@ static int order_first(int k)
 	int first, next, rc;
 	uint32_t esp_at;
 
+	if (pi_machine())
+		return pi_set(0, k);
 	if (block_machine())
 		return block_read(&first, &next, &esp_at) != 0 ? -1 : block_write(k, next);
 	ssize_t n = var_read("BootOrder", order, sizeof(order));
@@ -765,6 +889,8 @@ static int order_slot(void)
 	int first, next;
 	uint32_t esp_at;
 
+	if (pi_machine())
+		return pi_get(0);
 	if (block_machine())
 		return block_read(&first, &next, &esp_at) != 0 ? -1 : first;
 	ssize_t n = var_read("BootOrder", order, sizeof(order));
@@ -1145,6 +1271,9 @@ static int cmd_install(const char *path)
 		else {
 			if (esp_write(SLOT_KERNEL[other], kernel, h.ksize[other]) != 0)
 				rc = E_BOOT;
+			/* (X27: a Pi's firmware starts the ESP's top's, KERNELA.IMG or KERNELB.IMG) */
+			if (rc == E_OK && pi_machine() && esp_write(PI_KERNEL[other], kernel, h.ksize[other]) != 0)
+				rc = E_BOOT;
 			if (esp_mount(0) != 0)
 				rc = E_BOOT;
 		}
@@ -1204,7 +1333,7 @@ static int cmd_status(void)
 	if (find_parts() != 0)
 		return E_SLOT;
 	read_state();
-	if (!block_machine())
+	if (!block_machine() && !pi_machine())
 		efivars();
 	int b = order_slot();
 	printf("running: %s (%s), GemX %s\n", SLOT_NAME[running], slot[running].dev, version(v, sizeof(v)));
@@ -1215,7 +1344,8 @@ static int cmd_status(void)
 	int nx = next_slot();
 	if (nx >= 0)
 		printf("next start only: %s\n", nx < 2 ? SLOT_NAME[nx] : "another entry");
-	printf("boot: %s\n", bios_machine() ? "a BIOS, GemX's boot block" :
+	printf("boot: %s\n", pi_machine() ? "a Raspberry Pi's firmware, config.txt and tryboot.txt" :
+	    bios_machine() ? "a BIOS, GemX's boot block" :
 	    apple_firmware() ? "a Mac's firmware, GemX's boot block" : "UEFI's boot entries");
 	if (st.trial[0])
 		printf("trial: %s, GemX %s, from %s\n", st.trial, st.version, st.from);
@@ -1244,6 +1374,12 @@ static int gem_up(void)
 #define FALLBACK_EFI	"EFI/BOOT/BOOTX64.EFI"
 #elif defined(__aarch64__)
 #define FALLBACK_EFI	"EFI/BOOT/BOOTAA64.EFI"
+#elif defined(__riscv) && __riscv_xlen == 64
+#define FALLBACK_EFI	"EFI/BOOT/BOOTRISCV64.EFI"	/* (QEMU's virt with edk2, X27h) */
+#elif defined(__riscv)
+#define FALLBACK_EFI	"EFI/BOOT/BOOTRISCV32.EFI"	/* (none starts it: QEMU starts rv32's kernel, X27g) */
+#elif defined(__i386__)
+#define FALLBACK_EFI	"EFI/BOOT/BOOTIA32.EFI"	/* (the 32-bit PCs' IA-32 UEFI, X27e) */
 #elif defined(__arm__)
 #define FALLBACK_EFI	"EFI/BOOT/BOOTARM.EFI"	/* (QEMU's virt with edk2; the Pi 1 to 3 start from config.txt, X18c) */
 #else
@@ -1336,7 +1472,10 @@ static int cmd_boot(void)
 		say("the boot entries could not be made");
 	int bf, bn;
 	uint32_t be;
-	if (block_read(&bf, &bn, &be) == 0 && bn != NO_SLOT && block_write(bf, NO_SLOT) == 0)
+	if (pi_machine()) {
+		if (pi_get(1) >= 0 && pi_set(2, 0) == 0)
+			say("tryboot.txt taken off (the firmware read it once, or the trial was not started)");
+	} else if (block_read(&bf, &bn, &be) == 0 && bn != NO_SLOT && block_write(bf, NO_SLOT) == 0)
 		say("the boot block's slot once taken off (the firmware's BootNext started this one)");
 	read_state();
 	if (!st.trial[0]) {

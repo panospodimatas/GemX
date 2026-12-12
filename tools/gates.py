@@ -15,12 +15,14 @@
 # Each changed file is matched against AREAS, in order, by its path's start; the first match gives its gates.  A
 # file no area names gets the quick set and is listed, so the map can be extended.  Documentation alone needs no
 # gate.  A change to what every build shares (the C library, the toolchain's environment, the package pins) asks
-# for the full set.  The other architectures are built, not gated (x64 gates only, for now).
+# for the full set.  X27: GEMX_ARCH=aarch64 or arm runs that architecture's gates (QEMU's virt under TCG) in
+# out-ARCH and out-ARCH-laneN; the gates an architecture has no machine for (NOT_ON) are left out of its sets.
 import datetime, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-OUT = os.path.join('D:\\claudelocal', 'gemx', 'out')
+ARCH = os.environ.get('GEMX_ARCH', 'x86_64')
+OUT = os.path.join('D:\\claudelocal', 'gemx', 'out' if ARCH == 'x86_64' else 'out-' + ARCH)
 
 # every gate, in the full regression's order (the long-running ax0 last)
 ALL = ('prt0 desk0 gem68 gem0d gem0g gem0j gem0m gem0n app5 app6 app7 atari0 atari1 hat0 boot0 boot1 boot2 iso0 bios0 disk0 '
@@ -29,6 +31,13 @@ ALL = ('prt0 desk0 gem68 gem0d gem0g gem0j gem0m gem0n app5 app6 app7 atari0 ata
        'app9 app10 app11 app12 app13 app14 drv0 objtool0 inst0 bios1 bios2 mac1 ax0').split()
 # before every push: the kernel and INIT up, the slots, GEM's windows, the Desktop, an update
 QUICK = 'boot0 disk0 base0 gem0d gem0f upd0'.split()
+# X27: what the other architectures have no machine for -- the PC's ISO, BIOS and Macs, objtool (x86's), the Mac's
+# screen console; on 32-bit ARM the update's trial too (QEMU starts the kernel itself: no Pi firmware, no
+# tryboot -- the boards', X18g)
+PC_ONLY = 'boot2 iso0 bios0 inst0 bios1 bios2 mac1 objtool0'.split()
+NOT_ON = {'aarch64': PC_ONLY, 'arm': PC_ONLY + ['upd0']}.get(ARCH, [])
+ALL = [g for g in ALL if g not in NOT_ON]
+QUICK = [g for g in QUICK if g not in NOT_ON]
 # the disk each gate boots (tools\mkdisk.py's arguments; 'iso' tools\mkiso.py's ISO); the rest boot base0's
 DISK = {'boot0': 'boot0', 'disk0': 'disk0', 'dev0': 'dev0', 'boot2': 'mac0 qemu tty0', 'iso0': 'iso', 'bios0': 'iso', 'inst0': 'iso', 'bios1': 'iso'}
 # a gate's script that another imports (X24e: bios0.py runs iso0.py's boots, bios1.py inst0.py's, bios2.py upd0.py's
@@ -49,7 +58,7 @@ AREAS = [
     ('tools/toshyp.csv', ''), ('.gitattributes', FULL),
     # the other architectures: built, not gated
     ('kernel/arch-aarch64.config', ''), ('kernel/arch-arm.config', ''), ('kernel/arm64.config', ''),
-    ('kernel/rpi.config', ''), ('patches/linux-arm/', ''), ('tools/rpivc04.py', ''), ('tests/mac/', ''),
+    ('kernel/rpi.config', ''), ('patches/linux-arm/', ''), ('patches/linux-aarch64/', ''), ('patches/linux-i386/', ''), ('kernel/pc32.config', ''), ('kernel/arch-i386.config', ''), ('tools/rpivc04.py', ''), ('tests/mac/', ''),
     # what every build shares
     ('patches/musl', FULL), ('tools/sysroot.py', FULL), ('tools/pkg.py', FULL), ('tools/hostw.py', FULL),
     ('tools/arch.py', FULL), ('tools/fetch.py', FULL), ('tools/pins.txt', FULL), ('tools/winhost/', FULL),
@@ -248,7 +257,8 @@ def run(gates, build_disks, lanes=1):
 # X23: two gates at a time.  Lane 0 is out\ as ever; lane N works in out-laneN\ (base0.py's GEMX_LANE: its own
 # folders, its ports +100), the disks and what the gates read beside them hard-linked there from out\ (the
 # gates boot copies or snapshots, never the disk itself).  A gate with fixed host ports of its own runs alone.
-SHARED = ['base0', 'boot0', 'disk0', 'dev0', 'mac0-qemu-tty0', os.path.join('kernel', 'pc'), 'tests68k',
+SHARED = ['base0', 'boot0', 'disk0', 'dev0', 'mac0-qemu-tty0',
+          os.path.join('kernel', {'x86_64': 'pc', 'aarch64': 'arm64', 'arm': 'rpi'}[ARCH]), 'tests68k',
           os.path.join('gemx', 'gemtests')]
 ALONE = {'prt0',                            # ippsim.py's printer on 8631, 8632, 9100, 9101, 15353
          'gem0d', 'app5'}                   # timed: a growbox's frames, keys' autorepeat (failed beside another gate,

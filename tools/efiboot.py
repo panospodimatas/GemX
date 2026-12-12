@@ -16,7 +16,17 @@ import arch, hostw  # noqa: E402
 
 SRC = os.path.join(REPO, 'boot', 'gemxboot.c')
 OUT = os.path.join(arch.OBJ, 'efiboot')
-TARGET = {'x86_64': 'x86_64-unknown-windows', 'aarch64': 'aarch64-unknown-windows'}[arch.ARCH]
+TARGET = {'x86_64': 'x86_64-unknown-windows', 'aarch64': 'aarch64-unknown-windows',
+          'i386': 'i686-w64-windows-gnu'}[arch.ARCH]      # (IA-32's UEFI: cdecl, PE32; X27e)
+
+
+def builtins():
+    """IA-32: compiler-rt's helpers for the 64-bit divisions (__udivdi3) -- llvm-mingw's own, for i386 Windows"""
+    if arch.ARCH != 'i386':
+        return []
+    import glob
+    return ['-safeseh:no'] + glob.glob(os.path.join(os.path.dirname(hostw.LLVM_MINGW), 'lib', 'clang', '*', 'lib', 'windows',
+                                  'libclang_rt.builtins-i386.a'))[:1]
 
 
 def build():
@@ -31,7 +41,7 @@ def build():
         cc.insert(3, '-mno-red-zone')
     subprocess.run(cc, check=True)
     subprocess.run([os.path.join(hostw.LLVM_MINGW, 'ld.lld.exe'), '-flavor', 'link', '-subsystem:efi_application',
-                    '-entry:efi_main', '-nodefaultlib', '-out:' + efi, obj], check=True)
+                    '-entry:efi_main', '-nodefaultlib', '-out:' + efi, obj] + builtins(), check=True)
     return efi
 
 

@@ -58,6 +58,7 @@
 #include <linux/fs.h>
 #include <linux/landlock.h>
 #include <linux/netlink.h>
+#include <linux/reboot.h>
 #include <arpa/inet.h>
 #include <net/if.h>
 #include <net/route.h>
@@ -1539,9 +1540,14 @@ static void stop_all(int sfd, int how)
 			close(ctl);
 		}
 	}
+	/* X27: the updater's trial on a Raspberry Pi (update.c's TRYBOOT_FLAG): the restart sets the firmware's
+	 * one-shot flag, so it starts tryboot.txt's slot once (the kernel's gemx-rpi-tryboot.patch) */
+	int tryboot = how == RB_AUTOBOOT && access("/run/tryboot", F_OK) == 0;
 	sync();
 	unmount_all();
 	sync();
+	if (tryboot)
+		syscall(SYS_reboot, LINUX_REBOOT_MAGIC1, LINUX_REBOOT_MAGIC2, LINUX_REBOOT_CMD_RESTART2, "0 tryboot");
 	reboot(how);
 	_exit(1);
 }

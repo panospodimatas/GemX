@@ -25,20 +25,20 @@
  * disk's Block IO (the volume's device path up to its partition's node), at its byte 20480 whatever the sector size.
  *
  * Freestanding: its own UEFI declarations (the specification's tables, only what is used) and its own
- * inflate (RFC 1950/1951), built by tools/efiboot.py with clang for x86_64/aarch64-unknown-windows and
- * lld's PE linker.
+ * inflate (RFC 1950/1951), built by tools/efiboot.py with clang for x86_64/aarch64/i686-unknown-windows and
+ * lld's PE linker (IA-32's UEFI too, X27e: UINTN and the status the size of a pointer).
  */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned long long u64;
-typedef u64 uintn;
-typedef u64 status_t;
+typedef __UINTPTR_TYPE__ uintn;
+typedef uintn status_t;
 typedef void *handle_t;
 typedef u16 char16;
 
 #define EFIAPI			/* (x86_64-unknown-windows: the Microsoft convention UEFI wants, by default) */
-#define ERR(n)			((1ULL << 63) | (n))
+#define ERR(n)			(((uintn)1 << (sizeof(uintn) * 8 - 1)) | (n))
 #define E_LOAD_ERROR		ERR(1)
 #define E_NOT_FOUND		ERR(14)
 #define E_OUT_OF_RESOURCES	ERR(9)

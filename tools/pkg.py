@@ -1534,7 +1534,7 @@ def build_openssl(src, obj, dest, env, runner):
            '--openssldir=/etc/ssl',
            '--libdir=lib', 'shared', 'no-tests', 'no-docs', 'no-zstd', 'no-brotli'] + (
            # (the NIST curves' 128-bit arithmetic: 64-bit machines only, X18)
-           [] if arch.ARCH == 'arm' else ['enable-ec_nistp_64_gcc_128']) + [
+           [] if not arch.WIDE else ['enable-ec_nistp_64_gcc_128']) + [
            'CC=' + env['CC'], 'AR=llvm-ar', 'RANLIB=llvm-ranlib', 'CFLAGS=' + env['CFLAGS'],
            'LDFLAGS=' + env['LDFLAGS']]
     runner(cfg, obj, e)
@@ -1550,7 +1550,8 @@ def tool_env():
     # -Qunused-arguments keeps the link-only flags quiet on compiles, else -Werror checks fail;
     # GemX's loader too (a link line without LDFLAGS got clang's /lib/ld-musl-x86_64.so.1: libxo's xo)
     base = ('--target=%s --sysroot=%s -resource-dir=%s --rtlib=compiler-rt --unwindlib=libunwind '
-            '-fuse-ld=lld -Qunused-arguments -Wl,--dynamic-linker=%s' % (TARGET, fw(S), fw(sysroot.RESOURCE), LOADER))
+            '-fuse-ld=lld -Qunused-arguments -Wl,--dynamic-linker=%s %s' % (TARGET, fw(S), fw(sysroot.RESOURCE), LOADER,
+                                                                         arch.CPU_FLAGS)).rstrip()
     fortify = os.path.join(S, 'usr', 'include', 'fortify')
     cflags = HARDEN + (' -isystem %s -D_FORTIFY_SOURCE=3' % fw(fortify) if os.path.isdir(fortify) else '')
     e.update({

@@ -1,0 +1,38 @@
+# gemx-st-mode-generic.patch - GemX's ST-mode kernel patch's mmap half for the machines on mm/mmap.c's generic
+# allocator (arm64; X27c): gemx-st-mode.patch's 2 GB window (GEMX_ST_MMAP to GEMX_ST_MMAP_END) for an ST-mode
+# process's mappings, as arch/x86/kernel/sys_x86_64.c's hunk gives it on the PC; a hint above it is ignored.
+# One architecture's patch (patches\linux-ARCH): the PC's kernel tree and its hash stay as they are.
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -700,7 +700,7 @@
+ 	if (flags & MAP_FIXED)
+ 		return addr;
+ 
+-	if (addr) {
++	if (addr && !(mm_flags_test(MMF_GEMX_ST, mm) && addr + len > GEMX_ST_MMAP_END)) {
+ 		addr = PAGE_ALIGN(addr);
+ 		vma = find_vma_prev(mm, addr, &prev);
+ 		if (mmap_end - len >= addr && addr >= mmap_min_addr &&
+@@ -712,6 +712,11 @@
+ 	info.length = len;
+ 	info.low_limit = mm->mmap_base;
+ 	info.high_limit = mmap_end;
++	/* GemX: an ST-mode process's mappings stay below its stack, below 2 GB */
++	if (mm_flags_test(MMF_GEMX_ST, mm)) {
++		info.low_limit = GEMX_ST_MMAP;
++		info.high_limit = GEMX_ST_MMAP_END;
++	}
+ 	info.start_gap = stack_guard_placement(vm_flags);
+ 	if (filp && is_file_hugepages(filp))
+ 		info.align_mask = huge_page_mask_align(filp);
+@@ -750,6 +755,10 @@
+ 	if (flags & MAP_FIXED)
+ 		return addr;
+ 
++	/* GemX: an ST-mode process's mappings bottom-up in its own window, below 2 GB */
++	if (mm_flags_test(MMF_GEMX_ST, mm))
++		return generic_get_unmapped_area(filp, addr, len, pgoff, flags, vm_flags);
++
+ 	/* requesting a specific address */
+ 	if (addr) {
+ 		addr = PAGE_ALIGN(addr);

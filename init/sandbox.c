@@ -233,6 +233,20 @@ static void landlock(const char *bundle, const char *name, int rights)
 /* musl names 32-bit ARM's old-time calls by their 32-bit time (its own use the 64-bit ones, denied below) */
 #define SYS_settimeofday	SYS_settimeofday_time32
 #define SYS_clock_settime	SYS_clock_settime32
+#elif defined(__riscv) && __riscv_xlen == 64
+#define SANDBOX_ARCH	AUDIT_ARCH_RISCV64
+#elif defined(__riscv) && __riscv_xlen == 32
+#define SANDBOX_ARCH	AUDIT_ARCH_RISCV32
+/* (RISC-V 32 has only the 64-bit time calls, X27g: those named for the old ones, listed twice) */
+#define SYS_settimeofday	SYS_clock_settime64
+#define SYS_clock_settime	SYS_clock_settime64
+#define SYS_adjtimex		SYS_clock_adjtime64
+#define SYS_clock_adjtime	SYS_clock_adjtime64
+#elif defined(__i386__)
+#define SANDBOX_ARCH	AUDIT_ARCH_I386
+/* (the 32-bit PCs, X27e: musl's names for the old-time calls as on 32-bit ARM) */
+#define SYS_settimeofday	SYS_settimeofday_time32
+#define SYS_clock_settime	SYS_clock_settime32
 #else
 #error "sandbox: the seccomp filter's architecture"
 #endif

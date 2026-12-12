@@ -1,0 +1,64 @@
+# gemx-rpi-tryboot.patch - the Raspberry Pis' A/B trial start (X27, X18c's owed tryboot): "reboot 0 tryboot" sets the
+# firmware's one-shot reboot flag (its property 0x00038064), so the next start reads tryboot.txt, not config.txt --
+# what the Raspberry Pi kernel's drivers/firmware/raspberrypi.c does and mainline does not.  init/update.c writes
+# tryboot.txt with the new slot's kernel; INIT restarts with "tryboot" when it asked for one.  Both ARM kernels
+# (patches\linux-arm and patches\linux-aarch64 hold the same file): the PC's tree stays as it is.
+--- a/drivers/firmware/raspberrypi.c
++++ b/drivers/firmware/raspberrypi.c
+@@ -14,6 +14,7 @@
+ #include <linux/of.h>
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
++#include <linux/reboot.h>
+ #include <linux/slab.h>
+ #include <soc/bcm2835/raspberrypi-firmware.h>
+ 
+@@ -32,6 +33,7 @@
+ 	u32 enabled;
+ 
+ 	struct kref consumers;
++	struct notifier_block reboot_nb;	/* GemX: "tryboot" */
+ };
+ 
+ static DEFINE_MUTEX(transaction_lock);
+@@ -273,6 +275,22 @@
+ 	rpi_firmware_put(fw);
+ }
+ 
++/*
++ * GemX (X27): a restart whose command holds "tryboot" ("reboot 0 tryboot") sets the firmware's one-shot
++ * flag, so its next start reads tryboot.txt instead of config.txt -- GemX's A/B trial start on the
++ * Raspberry Pis, as the Raspberry Pi kernel's rpi_firmware_notify_reboot does; any other restart clears it.
++ */
++#define GEMX_RPI_FIRMWARE_SET_REBOOT_FLAGS	0x00038064
++
++static int rpi_firmware_notify_reboot(struct notifier_block *nb, unsigned long action, void *data)
++{
++	struct rpi_firmware *fw = container_of(nb, struct rpi_firmware, reboot_nb);
++	u32 flags = (action == SYS_RESTART && data && strstr(data, "tryboot")) ? 1 : 0;
++
++	rpi_firmware_property(fw, GEMX_RPI_FIRMWARE_SET_REBOOT_FLAGS, &flags, sizeof(flags));
++	return NOTIFY_DONE;
++}
++
+ static int rpi_firmware_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+@@ -302,6 +320,9 @@
+ 
+ 	platform_set_drvdata(pdev, fw);
+ 
++	fw->reboot_nb.notifier_call = rpi_firmware_notify_reboot;
++	register_reboot_notifier(&fw->reboot_nb);
++
+ 	rpi_firmware_print_firmware_revision(fw);
+ 	rpi_register_hwmon_driver(dev, fw);
+ 	rpi_register_clk_driver(dev);
+@@ -323,6 +344,7 @@
+ {
+ 	struct rpi_firmware *fw = platform_get_drvdata(pdev);
+ 
++	unregister_reboot_notifier(&fw->reboot_nb);
+ 	platform_device_unregister(rpi_hwmon);
+ 	rpi_hwmon = NULL;
+ 	platform_device_unregister(rpi_clk);

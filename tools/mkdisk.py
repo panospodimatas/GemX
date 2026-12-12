@@ -196,6 +196,43 @@ def pi_boot(work, kimg, machine, kernels=None):
     return files
 
 
+# X27i, X27j: the Raspberry Pi 4 and 5 start the arm64 disk too -- their firmware (the Pi 4's start4.elf in the
+# boot partition, the Pi 5's in its EEPROM) reads the ESP through a hybrid MBR as the 32-bit Pis' does (D36), its
+# config.txt, the slot's kernel at the top, and the board's mainline device tree under the name the firmware looks
+# for; UEFI machines (virt, the gates) go on through EFI/BOOT/BOOTAA64.EFI as before.  The updater keeps
+# config.txt's kernel= line (the slot first) and tryboot.txt (the slot once, init/update.c's pi_machine).
+PI64_CONFIG = """# config.txt - GemX on the Raspberry Pi 4 and 5 (X27; D36): 64-bit, the boards' mainline device trees
+arm_64bit=1
+kernel=%s
+disable_splash=1
+enable_uart=1
+"""
+# (the firmware's name for each board's tree: mainline's file)
+PI64_DTBS = {'bcm2711-rpi-4-b.dtb': 'bcm2711-rpi-4-b.dtb', 'bcm2711-rpi-400.dtb': 'bcm2711-rpi-400.dtb',
+             'bcm2711-rpi-cm4.dtb': 'bcm2711-rpi-cm4-io.dtb', 'bcm2712-rpi-5-b.dtb': 'bcm2712-rpi-5-b.dtb',
+             'bcm2712d0-rpi-5-b.dtb': 'bcm2712-d-rpi-5-b.dtb'}
+
+
+def pi64_boot(work, machine, kernels):
+    """The Pi 4's and 5's files at the top of the arm64 ESP: config.txt, the slots' kernels (KERNELA.IMG,
+    KERNELB.IMG: arm64's Image, which the firmware starts as it is), the boards' trees, and the Pi 4's
+    firmware when tools/pins.txt has it (rpifw4: start4.elf, fixup4.dat)."""
+    files = {}
+    for folder, url, _a, _h in fetch.pins():
+        if folder == 'rpifw4':
+            files[url.rsplit('/', 1)[1]] = fetch.path_of(folder, url)
+    cfg = os.path.join(work, 'config.txt')
+    with open(cfg, 'w', newline='\n') as f:
+        f.write(PI64_CONFIG % next(iter(kernels)))
+    files['config.txt'] = cfg
+    files.update(kernels)
+    dtbs = os.path.join(OUT, 'kernel', machine, 'dtbs', 'broadcom')
+    for name, src in PI64_DTBS.items():
+        if os.path.exists(os.path.join(dtbs, src)):
+            files[name] = os.path.join(dtbs, src)
+    return files
+
+
 # ---- X1: ext4 slots with case folding under dm-verity, Data, the D26 tree -------------------------
 SWAP_TYPE = '0657FD6D-A4AB-43C4-84E5-0933C84B4F4F'
 EPOCH = 1763078400                  # file and file-system times on the disks (reproducible images)
@@ -520,9 +557,11 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
                  'EFI/GEMX/A.EFI': gx, 'EFI/GEMX/B.EFI': gx,
                  'EFI/GEMX/KERNELA.EFI': ka, 'EFI/GEMX/KERNELB.EFI': kb,
                  'EFI/GEMX/BOOT.IMG': userland.boot_image()}
-        if arch.ARCH == 'x86_64':           # X24d: GemX's icon in a Mac's boot picker
+        if arch.PC:                         # X24d: GemX's icon in a Mac's boot picker
             import macicon
             files['.VolumeIcon.icns'] = macicon.build(os.path.join(arch.OBJ, 'macicon', 'VolumeIcon.icns'))
+        if arch.ARCH == 'aarch64':          # X27: the Pi 4 and 5 start the same disk
+            files.update(pi64_boot(work, machine, {'KERNELA.IMG': ka, 'KERNELB.IMG': kb}))
         if name.startswith('mac0'):         # INIT's boot log from before the modules (init.c bootlog_early)
             flag = os.path.join(work, 'BOOTLOG')
             open(flag, 'w', newline='\n').write('; mac0: INIT\'s boot log from the start, EFI\\GEMX\\BOOTLOG.TXT\n')
@@ -541,8 +580,9 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
     write_gpt(os.path.join(out, 'disk.img'),
               [(ESP_TYPE, 'EFI', esp, esp_mb * MB), (LINUX_FS_TYPE, 'GemX-A', slot, part * MB),
                (LINUX_FS_TYPE, 'GemX-B', slot, part * MB), (SWAP_TYPE, 'GemX-Swap', swap, swap_mb * MB),
-               (LINUX_FS_TYPE, 'GemX-Data', data, data_mb * MB)], total, mbr_fat=None if arch.A['efi_boot'] else 0)
-    if arch.ARCH == 'x86_64':               # X24e: a PC without UEFI starts it too (bios2: upd0 under SeaBIOS)
+               (LINUX_FS_TYPE, 'GemX-Data', data, data_mb * MB)], total,
+              mbr_fat=None if arch.PC else 0)      # (X27: arm64's too, for the Pi 4 and 5)
+    if arch.PC:                             # X24e: a PC without UEFI starts it too (bios2: upd0 under SeaBIOS)
         import biosboot
         biosboot.disk(os.path.join(out, 'disk.img'))
     if not arch.A['efi_boot']:              # QEMU starts the kernel itself (no Pi firmware there): A's beside the disk

@@ -494,7 +494,7 @@ def add_gemx_init(st):
     if arch.A['efi_boot']:                  # (the ESP's boot program; the updater copies it from here; the
         import efiboot                      # 32-bit Pis start from their firmware, X18)
         st.put_file(efiboot.build(), 'System/share/boot/GEMXBOOT.EFI', 'gemx-init')
-    if arch.ARCH == 'x86_64':               # (X24e: GemX's BIOS code, which the updater writes on the disk)
+    if arch.PC:                             # (X24e: GemX's BIOS code, which the updater writes on the disk)
         import biosboot
         mbr, loader = biosboot.build()
         st.put_file(mbr, 'System/share/boot/biosmbr.bin', 'gemx-init')
@@ -520,7 +520,7 @@ def elf_info(path):
     {type, interp, needed, soname, rpath}."""
     with open(path, 'rb') as f:
         data = f.read()
-    wide = arch.ARCH != 'arm'
+    wide = arch.WIDE
     if data[:4] != b'\x7fELF' or data[4] != (2 if wide else 1):
         return None
     e_type = struct.unpack_from('<H', data, 16)[0]
