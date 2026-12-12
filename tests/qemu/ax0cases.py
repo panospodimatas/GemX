@@ -15,12 +15,14 @@
 # bgi-window, bgi-close: GemX's own (AES-X A11 G5) -- the BGI's window (WINKEYS.PRG: lang/tests/bgiwin/winkeys.c,
 # tools/aesxcl.py demos), its form line AXTRACE's; two clicks, then a, Shift+B, F1, Ctrl+C, Alt+X, Left, Return,
 # Escape; then its close box ends it without its own end ("closed")
+# lists-dialog: without its two "menu bar" lines (Windows's GetMenu, X11's own bar; GemX has one bar for the
+# whole screen, a dialog's window none): the dialog's client size and the end alone
 # code-free: GemX's own (Windows's loop does not read the look's hot control): the editor under the mouse freed
 # (Edit > New editor), the look's hot control forgotten (AXTRACE's line), the mouse moved on over the new one
 # code-complete-mouse: GemX's own (on Windows the list is Scintilla's own window): a row picked by a click, another,
 # Return completes with it (a double click: GEM's, clicks 2 -- the injected presses come too far apart for one)
 
-COMMIT = 'a9904bd436c839cb39bbcd2be5fe1a5abc9ec989'
+COMMIT = '215e5b7917d20358aff40119b333542477d78475'
 
 CASES = [{'absent': [],
   'arg': ['t-code.c'],
@@ -171,6 +173,12 @@ CASES = [{'absent': [],
   'expect': ['~AESXCL: pointer across', "~AESXCL: pointer the program's"],
   'name': 'bars-pointer',
   'script': 'wait:1200;movew:300,200;wait:300;movew:161,200;wait:400;shot:t-split.png;movew:300,200;wait:400;close'},
+ {'absent': [],
+  'arg': ['-dialog'],
+  'exe': 'LISTS.PRG',
+  'expect': ['dialog: 1, client 300x120', 'ended: 10 items, memo 20 lines'],
+  'name': 'lists-dialog',
+  'script': 'wait:2200;wshot:t-dialog-menu.png;key:1C0D;wait:400;key:1011,4'},
  {'absent': [],
   'arg': [],
   'exe': 'VIEWS.PRG',
