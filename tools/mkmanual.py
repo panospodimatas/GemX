@@ -1,12 +1,14 @@
-# mkmanual.py - GemX's books from their Markdown chapters: the Programmer's and Developer's Manual and the Reference
+# mkmanual.py - GemX's books from their Markdown chapters: the User's Manual, the Programmer's and Developer's Manual
+# and the Reference
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-#   py -I tools\mkmanual.py [developer|reference|all] [--artifact DIR]
-#       doc/developer/NN-*.md -> doc/developer.html, doc/reference/NN-*.md -> doc/reference.html (default: all);
+#   py -I tools\mkmanual.py [user|developer|reference|all] [--artifact DIR]
+#       doc/user/NN-*.md -> doc/user.html, doc/developer/NN-*.md -> doc/developer.html, doc/reference/NN-*.md ->
+#       doc/reference.html (default: all);
 #       --artifact DIR also writes each page into DIR, for publishing (the same page)
 #   py -I tools\mkmanual.py check [NAME...]
-#       compile every example of both books (or those NAMEs) for GemX with tools/pkg.py's compilers, against
+#       compile every example of the books (or those NAMEs) for GemX with tools/pkg.py's compilers, against
 #       the sysroot and the built headers in D:\claudelocal\gemx\out\gemx; objects in obj\manual
 #
 # A chapter is one Markdown file; its first line "# Title" is the chapter's title, numbered by the book.  The
@@ -25,6 +27,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 DOC = os.path.join(REPO, 'doc')
 BOOKS = {
+    'user': ('GemX User\'s Manual',
+             'Using GemX: installing it, the Desktop, the applications, settings, files and disks, Atari programs.'),
     'developer': ('GemX Programmer\'s and Developer\'s Manual',
                   'Writing programs for GemX, and working on GemX itself.'),
     'reference': ('GemX Reference',
