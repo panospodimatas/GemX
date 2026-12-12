@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AESBuilder: draw a form, write the handler, press Run</title>
+<meta name="description" content="AESBuilder: an IDE in the manner of C++Builder and Delphi for AES-X programs. Form designer, Object Inspector, code editor, build, run and debug, in C, C++, Pascal and Basic, for Windows, Linux, the BSDs, GemX and the web.">
+<meta property="og:title" content="AESBuilder: draw a form, write the handler, press Run">
+<meta property="og:description" content="The IDE of AES-X: forms, code, build, run and debug, for every system.">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../favicon.ico" alt=""><span>Gem<b>X</b></span></a>
+    <nav>
+      <a href="#design">Designer</a>
+      <a href="#code">Code</a>
+      <a href="#targets">Platforms</a>
+      <a href="../aesx/">AES-X</a>
+      <a href="../">GemX</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="wrap hero small">
+  <div class="kicker">The IDE of AES-X</div>
+  <div class="wordmark">AES<b>Builder</b></div>
+  <h1 style="margin-top:14px">Draw a form. Double-click a button. <br>Write the handler. <em>Press Run.</em></h1>
+  <p class="lead">An IDE in the manner of C++Builder and Delphi (and VB6 before them) for AES-X programs: a form designer, an Object Inspector, a code editor with code help, build, run and debug, in C, C++, Pascal or Basic.</p>
+  <ul class="chips">
+    <li>Form designer</li><li>Object Inspector</li><li>Code help</li><li>Debugger</li>
+    <li>C · C++ · Pascal · Basic</li><li>Cross-builds</li><li>Run over SSH</li>
+  </ul>
+  <div class="notice">🚧 AESBuilder is in development and not released yet.</div>
+  <div class="bigshot shot"><img src="images/designer.png" width="1216" height="779" alt="AESBuilder on Windows: the form designer with a form, the Structure view, the Object Inspector, the Projects pane and the Palette" loading="lazy"></div>
+</div>
+
+<section id="design">
+  <div class="wrap">
+    <p class="eyebrow">Designer</p>
+    <h2>Laid out the way C++Builder is.</h2>
+    <p class="sub">The Structure view, the Object Inspector, the Projects pane and the Tool Palette around the form, and the form itself on a grid you drop components on.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">🧩</div><h3>Forms as text</h3><p>Forms are <code>.xfm</code> files in Delphi's text form format, and Delphi's text <code>.dfm</code> files open too. Everything a form holds can be read, diffed and merged.</p></div>
+      <div class="card"><div class="ico">🔍</div><h3>The Object Inspector</h3><p>Properties and events of the selected component, fonts and colours included. Double-click an event and the handler is written for you, in the language of the project.</p></div>
+      <div class="card"><div class="ico">🔗</div><h3>Code kept in step</h3><p>A C++ form's <code>__published</code> section, a Pascal form's class and <code>uses</code>, a Basic form's Subs: the IDE keeps them in step with the form as you design it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="code">
+  <div class="wrap">
+    <p class="eyebrow">Code</p>
+    <h2>Four languages, each the way you remember it.</h2>
+    <div class="langs">
+      <div class="lang"><b>C</b><span>Forms made into C at each build; handlers' stubs in each form's unit.</span></div>
+      <div class="lang"><b>C++</b><span>C++Builder's model: <code>Unit1.cpp</code>, <code>Unit1.h</code>, <code>TForm1::Button1Click</code>.</span></div>
+      <div class="lang"><b>Pascal</b><span>Delphi's: <code>Project1.dpr</code>, <code>Unit1.pas</code>, <code>TForm1.Button1Click</code>, on gxPascal.</span></div>
+      <div class="lang"><b>Basic</b><span>VB6's: <code>Form1.frm</code> beside its form, <code>Button1_Click</code>, on gxBasic.</span></div>
+    </div>
+    <div class="split" style="margin-top:44px">
+      <div>
+        <h3>An editor that knows your code</h3>
+        <p>Errors as you type, completion, parameter hints and go to definition, from clangd for C and C++. <strong>Pascal and Basic are next.</strong></p>
+        <h3 style="margin-top:24px">A debugger in the IDE</h3>
+        <p>Breakpoints, stepping, local variables and the call stack through LLVM's debugger, on the lines of your own source, Pascal and Basic included.</p>
+        <h3 style="margin-top:24px">Everything in one folder</h3>
+        <p>AESBuilder, the SDK and the LLVM toolchain ship as one folder that runs unzipped on a PC with no compiler installed.</p>
+      </div>
+      <figure>
+        <div class="shot"><img src="images/debugger.png" width="1216" height="779" alt="AESBuilder paused at a breakpoint, its Debug pane showing the local variables" loading="lazy"></div>
+        <figcaption>Paused at a breakpoint: local variables, call stack, breakpoints.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="targets">
+  <div class="wrap split flip">
+    <div>
+      <p class="eyebrow">Platforms</p>
+      <h2>Build here, run there.</h2>
+      <p>Pick an operating system and a processor in the tool bar and press Build: LLVM cross-builds the program for it. Press Run and AESBuilder sends it over SSH to a machine of that kind and starts it there; a web build opens in the browser.</p>
+      <ul class="ticks">
+        <li><strong>Windows:</strong> x64, x86, Arm64</li>
+        <li><strong>Linux, FreeBSD, NetBSD:</strong> x64, x32, Arm64, Arm32</li>
+        <li><strong>GemX</strong> and <strong>the web</strong> (WebAssembly)</li>
+      </ul>
+      <p style="margin-top:18px">AESBuilder is an AES-X program itself, so it runs where its programs run: on Windows and on GemX.</p>
+    </div>
+    <figure>
+      <div class="shot"><img src="images/on-gemx.png" width="1280" height="800" alt="AESBuilder on GemX, its operating-system list open: GemX, FreeBSD, Linux, NetBSD" loading="lazy"></div>
+      <figcaption>AESBuilder on GemX, choosing the system to build for.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The family</p>
+    <h2>Three projects, one idea.</h2>
+    <div class="family">
+      <a href="../"><b>GemX</b><span>The operating system: TOS, MiNT and GEM on the Linux kernel.</span></a>
+      <a href="../aesx/"><b>AES-X</b><span>The SDK: the AES and VDI everywhere, AESXCL, four languages.</span></a>
+      <a class="here" href="./"><b>AESBuilder</b><span>The IDE: forms, code, build, run and debug, for every system.</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--text)">AESBuilder</strong>, the IDE of <a href="../aesx/">AES-X</a>. Part of <a href="../">GemX</a>. Licence: GPL-2.0-or-later.</p>
+    <p>C++Builder and Delphi are trademarks of Embarcadero Technologies, Inc., and VCL is the name of their component library; Visual Basic is a trademark of Microsoft Corporation. AESBuilder is not affiliated with or endorsed by either company. Their names are used here only to say what AESBuilder works like and what it is compatible with; it contains none of their code.</p>
+  </div>
+</footer>
+
+</body>
+</html>

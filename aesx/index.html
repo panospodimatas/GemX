@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AES-X: GEM's AES, extended, everywhere</title>
+<meta name="description" content="AES-X: one source program on Windows, Linux, the BSDs, GemX and the web, in each system's own look. The AES and VDI API, AESXCL's VCL-style components, and C, C++, gxPascal and gxBasic.">
+<meta property="og:title" content="AES-X: GEM's AES, extended, everywhere">
+<meta property="og:description" content="One source program, natively on Windows, Linux, FreeBSD, NetBSD, GemX and the web.">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../favicon.ico" alt=""><span>Gem<b>X</b></span></a>
+    <nav>
+      <a href="#idea">The idea</a>
+      <a href="#languages">Languages</a>
+      <a href="#targets">Systems</a>
+      <a href="../aesbuilder/">AESBuilder</a>
+      <a href="../">GemX</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="wrap hero small">
+  <div class="kicker">The SDK of GemX</div>
+  <div class="wordmark">AES-<b>X</b></div>
+  <h1 style="margin-top:14px">GEM's AES, extended, <em>everywhere</em>.</h1>
+  <p class="lead">Write a program once against the AES and the VDI, the API every Atari programmer knows, and run it natively on Windows, Linux, FreeBSD, NetBSD, GemX and in the browser. On each system it wears that system's own look.</p>
+  <ul class="chips">
+    <li>One source</li><li>Native windows</li><li>The system's own theme</li><li>VCL-style components</li>
+    <li>C &amp; C++</li><li>gxPascal</li><li>gxBasic</li><li>WebAssembly</li>
+  </ul>
+  <div class="notice">🚧 AES-X is in development and not released yet. It is the SDK that GemX's own applications are written with.</div>
+  <div class="bigshot gallery">
+    <figure><div class="shot"><img src="images/hello-windows.png" width="421" height="311" alt="The AES-X hello program on Windows 11, in a native window" loading="lazy"></div><figcaption>Windows: a native window and Windows' own controls.</figcaption></figure>
+    <figure><div class="shot"><img src="../images/aesx-gemx.png" width="1024" height="768" alt="The same hello program on the GemX Desktop" loading="lazy"></div><figcaption>GemX: the same source, on the real AES.</figcaption></figure>
+  </div>
+</div>
+
+<section id="idea">
+  <div class="wrap">
+    <p class="eyebrow">The idea</p>
+    <h2>One interface. Each system supplies its native equivalent underneath.</h2>
+    <p class="sub">The interface is the AES and the VDI. Underneath, windows, events, menus and dialogs come from the operating system, and drawing from the system's own graphics where that fits best: GDI on Windows, cairo elsewhere. On GemX the AES is the real one.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">🪟</div><h3>Native, not emulated</h3><p>A window is the system's own window, with its own frame, its own menus and its own file dialogs. Nothing draws a fake desktop inside a box.</p></div>
+      <div class="card"><div class="ico">🎨</div><h3>In each system's current look</h3><p>Windows' current controls on Windows; on Linux and the BSDs, Adwaita or Breeze, light or dark, with the desktop's accent colour and font size; GemX's themes on GemX.</p></div>
+      <div class="card"><div class="ico">🪶</div><h3>No toolkit underneath</h3><p>On Linux and the BSDs, AES-X needs no GTK and no Qt: only Xlib, cairo, FreeType, fontconfig and FriBidi. <strong>The desktop's own file chooser</strong> comes through its portal when there is one.</p></div>
+      <div class="card"><div class="ico">🕹️</div><h3>Atari programs, from their sources</h3><p>Programs written for GEM in Pure C build from their own sources and run as native programs, their resource files (<code>.RSC</code>) turned into AESXCL's forms and menus.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">AESXCL</p>
+      <h2>A full component library, built as AES objects.</h2>
+      <p>AESXCL, the AES eXtra Component Library, is a set of VCL-style components: labels, buttons, edits, memos, list and combo boxes, tree views, list views, grids, calendars, date and time pickers, tabs, tool bars, status bars, splitters, menus, a canvas, and a code editor with syntax colours and completion (<code>TCodeEdit</code>).</p>
+      <ul class="ticks">
+        <li><strong>Components by name:</strong> every class and property reachable by its name, the way a form designer needs it.</li>
+        <li><strong>Forms as text:</strong> <code>.xfm</code> files in Delphi's text form format; Delphi's text <code>.dfm</code> files open too.</li>
+        <li><strong>GEM resources:</strong> an Atari <code>.RSC</code> file becomes AESXCL's forms and menus, named by the resource editor's names file.</li>
+      </ul>
+    </div>
+    <figure>
+      <div class="shot"><img src="images/components.png" width="720" height="420" alt="AESXCL components on Windows: a tree view, a list view with check boxes, a grid and a status bar" loading="lazy"></div>
+      <figcaption>A tree view, a list view, a grid and a status bar, on Windows.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="languages">
+  <div class="wrap">
+    <p class="eyebrow">Languages</p>
+    <h2>The languages you know, and the dialects Atari programmers knew.</h2>
+    <p class="sub">The same forms and the same components from four languages. gxPascal and gxBasic compile to C, and LLVM does the rest, for every system.</p>
+    <div class="scroll-x">
+    <table class="targets">
+      <tr><th>Language</th><th>Its model</th><th>Atari dialects</th></tr>
+      <tr><td>C</td><td>Plain AES and VDI calls, or AESXCL's components</td><td>Pure C</td></tr>
+      <tr><td>C++</td><td>C++Builder's: <code>vcl.h</code>, a form's class with its <code>__published</code> part, forms read at run time</td><td>&mdash;</td></tr>
+      <tr><td>gxPascal</td><td>Delphi-style Object Pascal; Turbo Pascal and Free Pascal modes</td><td>Pure Pascal, ST Pascal Plus, Personal Pascal; GEM units and ObjectGEM</td></tr>
+      <tr><td>gxBasic</td><td>Visual Basic 6: forms, events, control arrays, and an importer for VB6 projects</td><td>HiSoft BASIC, GFA BASIC</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="targets">
+  <div class="wrap">
+    <p class="eyebrow">Systems</p>
+    <h2>Compile everywhere, run everywhere.</h2>
+    <p class="sub">An SDK first: headers, a library and a build command for the command line and any editor. Each system's kit is cross-built on one machine.</p>
+    <div class="scroll-x">
+    <table class="targets">
+      <tr><th>System</th><th>Processors</th><th>Look</th></tr>
+      <tr><td>Windows</td><td>x64, x86, Arm64</td><td>Windows' own controls, GDI</td></tr>
+      <tr><td>Linux</td><td>x64, x32, Arm64, Arm32</td><td>X11, Adwaita or Breeze, the desktop's portal</td></tr>
+      <tr><td>FreeBSD</td><td>x64, x32, Arm64, Arm32</td><td>X11, as on Linux</td></tr>
+      <tr><td>NetBSD</td><td>x64, x32, Arm64, Arm32</td><td>X11, as on Linux</td></tr>
+      <tr><td>GemX</td><td>x64</td><td>The real AES, GemX's themes</td></tr>
+      <tr><td>The web</td><td>WebAssembly</td><td>The AES drawn on a canvas, in any browser</td></tr>
+      <tr><td class="soon">RISC-V</td><td class="soon">RV64 and RV32, on Linux and the BSDs</td><td class="soon">Under way</td></tr>
+      <tr><td class="soon">macOS</td><td class="soon">&mdash;</td><td class="soon">Later</td></tr>
+    </table>
+    </div>
+    <div class="gallery">
+      <figure><div class="shot"><img src="../images/aesx-linux.png" width="1280" height="800" alt="The AES-X hello program on Debian Linux with Xfce" loading="lazy"></div><figcaption>Linux (Debian, Xfce).</figcaption></figure>
+      <figure><div class="shot"><img src="../images/aesx-freebsd.png" width="1280" height="800" alt="The AES-X hello program on FreeBSD with Xfce" loading="lazy"></div><figcaption>FreeBSD (Xfce).</figcaption></figure>
+      <figure><div class="shot"><img src="../images/aesx-netbsd.png" width="1024" height="768" alt="The AES-X hello program on NetBSD with ctwm" loading="lazy"></div><figcaption>NetBSD (ctwm).</figcaption></figure>
+      <figure><div class="shot"><img src="images/notepad-web.png" width="1000" height="676" alt="GemX's Notepad, built for WebAssembly, running in a browser" loading="lazy"></div><figcaption>The web: GemX's Notepad in a browser tab.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The family</p>
+    <h2>Three projects, one idea.</h2>
+    <div class="family">
+      <a href="../"><b>GemX</b><span>The operating system: TOS, MiNT and GEM on the Linux kernel.</span></a>
+      <a class="here" href="./"><b>AES-X</b><span>The SDK: the AES and VDI everywhere, AESXCL, four languages.</span></a>
+      <a href="../aesbuilder/"><b>AESBuilder</b><span>The IDE: forms, code, build, run and debug, for every system.</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--text)">AES-X</strong>: GEM's AES, extended, everywhere. Part of <a href="../">GemX</a>. Licence: GPL-2.0-or-later.</p>
+    <p>C++Builder and Delphi are trademarks of Embarcadero Technologies, Inc., and VCL is the name of their component library; Visual Basic is a trademark of Microsoft Corporation. AES-X is not affiliated with or endorsed by either company. Their names are used here only to say what AES-X is compatible with, and AES-X contains none of their code.</p>
+    <p>Atari, TOS and GEM-era names are trademarks of their respective owners; AES-X is not affiliated with or endorsed by them.</p>
+  </div>
+</footer>
+
+</body>
+</html>
