@@ -390,7 +390,7 @@ def add_gemx_netsurf(st):
     in place of NetSurf's GTK 3 program since 2026-11-17; NetsurfWPE shares the resources"""
     import netsurf
     out = netsurf.OUT
-    if not os.path.exists(os.path.join(out, 'lib', 'libnsembed.so.0')):
+    if netsurf.stale():                     # (missing, or older than recipes/netsurf's sources)
         netsurf.build()
     for f in ('libnetsurf.so.0', 'libnsembed.so.0'):
         st.put_file(os.path.join(out, 'lib', f), 'System/lib/' + f, 'gemx-netsurf')

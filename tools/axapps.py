@@ -97,7 +97,7 @@ def build(name):
         srcs += [os.path.join(gemx.GEM, 'desktop', 'appinst', 'adminreq.c')]
     if name == 'netsurf':                   # (NetSurf's engine, libnsembed.so.0: tools/netsurf.py)
         import netsurf
-        if not os.path.exists(os.path.join(netsurf.OUT, 'lib', 'libnsembed.so.0')):
+        if netsurf.stale():               # (missing, or older than recipes/netsurf's sources)
             netsurf.build()
         nl = os.path.join(netsurf.OUT, 'lib')
         inc += ['-I' + os.path.join(netsurf.OUT, 'include'), '-I' + os.path.join(REPO, 'recipes', 'netsurf', 'embed')]

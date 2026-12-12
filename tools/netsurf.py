@@ -131,6 +131,20 @@ def flags(root, gen):
     return base, libinc, nsfl, gfl
 
 
+def stale():
+    """libnsembed.so.0 missing, or older than GemX's own sources of it (recipes/netsurf: the embedding, its
+    patches and files; tools/netsurf.py, tools/nsgen.py): build() again (its objects each rebuilt only when older
+    than their source)"""
+    lib = os.path.join(OUT, 'lib', 'libnsembed.so.0')
+    if not os.path.exists(lib):
+        return True
+    t = os.path.getmtime(lib)
+    srcs = [os.path.join(HERE, 'netsurf.py'), os.path.join(HERE, 'nsgen.py')]
+    for root, dirs, files in os.walk(OWN):
+        srcs += [os.path.join(root, f) for f in files]
+    return any(os.path.getmtime(f) > t for f in srcs)
+
+
 def build():
     root = pkg.unpack('netsurf')
     nsgen.NS = root
