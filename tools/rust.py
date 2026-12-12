@@ -6,7 +6,8 @@
 #       Rust 1.96.1 from tools\pins.txt's components -- rustc, cargo and the host's std for x86_64-pc-windows-gnu
 #       (with rust-mingw, its linker for build scripts), and GemX's targets' std, x86_64- and
 #       aarch64-unknown-linux-musl (GEMX_ARCH's in use, X13e) and arm-unknown-linux-musleabihf (the Pis' ARMv6
-#       hard-float, X18) --
+#       hard-float, X18), i686-unknown-linux-musl and riscv64gc-unknown-linux-musl (X27's 32-bit PC and RISC-V 64;
+#       RISC-V 32 has no prebuilt std and carries no librsvg) --
 #       unpacked into D:\claudelocal\gemx\host\rust.  No rustup: each component is a pinned file, checked by its
 #       SHA-512 (the musl std's against static.rust-lang.org's published SHA-256 when it was pinned).
 #
@@ -23,7 +24,7 @@ import arch, fetch, hostw, pkg, sysroot  # noqa: E402
 
 VERSION = '1.96.1'
 HOST = 'x86_64-pc-windows-gnu'
-TARGET = arch.A['rust']                     # (x86_64- or aarch64-unknown-linux-musl, arm-unknown-linux-musleabihf)
+TARGET = arch.A['rust']                     # (x86_64-, aarch64-, i686-, riscv64gc-unknown-linux-musl, arm-...-musleabihf)
 PREFIX = os.path.join(hostw.HOST, 'rust')
 CARGO_HOME = os.path.join(hostw.HOST, 'cargo-home')
 CRATES = os.path.join(fetch.DL, 'crates')
