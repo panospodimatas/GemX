@@ -304,8 +304,9 @@ RECIPES = {
                           '-Dmesa-clc=auto'],                                         # (the Pi 4's V3D and VC4)
         'meson_arm': ['-Dgallium-drivers=vc4,softpipe', '-Dvulkan-drivers=', '-Dllvm=disabled',
                       '-Dmesa-clc=auto'],                                             # (the Pi 1 to 3's VC4, D37)
-        # (X27e: the 32-bit PC's Pentium M era -- i915 for the GMA 900/950, r300 for the Radeon 9500 to X1950)
-        'meson_i386': ['-Dgallium-drivers=i915,r300,softpipe', '-Dvulkan-drivers=', '-Dllvm=disabled',
+        # (X27e: the 32-bit PC's Pentium M era -- r300 for the Radeon 9500 to X1950, softpipe; no LLVM, so neither
+        # i915, which needs it, nor r300's fast vertex path on IGPs)
+        'meson_i386': ['-Dgallium-drivers=r300,softpipe', '-Dvulkan-drivers=', '-Dllvm=disabled',
                        '-Dmesa-clc=auto'],
         'mesa_tools_x86_64': True,
         'deps': ['libdrm'], 'deps_x86_64': ['llvm', 'vulkan-loader', 'libelf']},

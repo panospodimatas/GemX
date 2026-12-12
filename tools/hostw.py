@@ -258,6 +258,10 @@ def build_wrap():
     real = LLVM_TARGET.replace('\\', '\\\\')
     run([CC, '-O2', '-Wall', '-municode', '-DREAL_DIR=L"%s"' % real,
          os.path.join(WINHOST, 'wrap', 'gxwrap.c'), '-o', exe])
+    # (GemX's LLVM, D52, installs llvm-readobj alone: the same program is llvm-readelf by its name)
+    readelf = os.path.join(LLVM_TARGET, 'llvm-readelf.exe')
+    if not os.path.exists(readelf):
+        shutil.copyfile(os.path.join(LLVM_TARGET, 'llvm-readobj.exe'), readelf)
     for t in WRAPPED:
         dst = os.path.join(LLVMW, t + '.exe')
         if os.path.exists(dst):

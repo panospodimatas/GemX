@@ -211,8 +211,10 @@ def make(src, args, log=None):
     cflags, ldflags = hostw.kbuild_flags()
     cmd = ['make.exe', 'ARCH=' + arch.KARCH, 'LLVM=1', 'HOSTCFLAGS=' + cflags, 'HOSTLDFLAGS=' + ldflags] + args
     if hostw.RISCV:                         # (D52: the host's programs llvm-mingw's, the kernel GemX's LLVM's)
-        cmd[3:3] = ['HOSTCC=' + hostw.CC.replace('\\', '/'),
-                    'HOSTCXX=' + os.path.join(hostw.LLVM_MINGW, 'clang++.exe').replace('\\', '/')]
+        # (through host\llvmw's gxwrap, as the other architectures': it links each program's name beside its .exe)
+        host = os.path.join(hostw.HOST, 'llvmw')
+        cmd[3:3] = ['HOSTCC=' + os.path.join(host, 'clang.exe').replace('\\', '/'),
+                    'HOSTCXX=' + os.path.join(host, 'clang++.exe').replace('\\', '/')]
     env = hostw.env()
     # the banner: no Windows user or machine name, an English UTC time (busybox's date would
     # print Windows' localized time zone)
