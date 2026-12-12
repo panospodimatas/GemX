@@ -174,3 +174,5 @@ ul.ticks li strong { color: var(--text); }
 .demo b { display: block; padding: 14px 16px 4px; font-size: 18px; color: var(--green); }
 .demo b::after { content: " \2192"; }
 .demo span { display: block; padding: 0 16px 16px; color: var(--muted); font-size: 15px; }
+figure.wide { margin-top: 40px; }
+figure.wide .shot img { width: 100%; height: auto; }
