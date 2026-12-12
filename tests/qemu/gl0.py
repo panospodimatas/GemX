@@ -13,6 +13,7 @@
 #     drawn into a framebuffer object and read back;
 #   - vkcompute (the PC, X26a): Vulkan through the loader, lavapipe the device, a compute shader (vkcompute.comp,
 #     its SPIR-V by the build machine's glslangValidator) squaring a million values, read back and checked;
+#     NVK (X26b): the loader with NVK's ICD alone, the driver loaded and no NVIDIA device found (QEMU has none)
 #   - GEM.PRG /X glwin: Mesa's gemx platform (recipes/mesa) -- a window surface on a GEM window, a lit
 #     cube turning, eglSwapBuffers putting each frame on the window's visible rectangles (libaes's
 #     ot_egl_window_present): the window's work area on QEMU's screen holds the cube's blues and the
@@ -106,6 +107,14 @@ def main(argv):
             check('vkcompute: a compute shader squared 1048576 values, read back',
                   r == 0 and 'vkcompute: PASS' in out and '1048576 values, 0 wrong' in out, out[-400:])
             print('gl0:      %s' % next((l for l in out.split('\n') if ' wrong, ' in l), ''))
+            # NVK (X26b): QEMU has no NVIDIA GPU, so the loader with NVK's ICD alone -- the driver loads, finds no
+            # device and says so: no device, or -3 from the loader when no driver has one (an ICD that fails to load
+            # ends vkCreateInstance instead)
+            r, out = base0.ssh('cd /tmp; VK_DRIVER_FILES=/System/share/vulkan/icd.d/nouveau_icd.x86_64.json '
+                               'VK_LOADER_DEBUG=error ~/gpu/vkcompute', timeout=120 * base0.SLOW)
+            open(os.path.join(OUT, 'vkcompute-nvk.log'), 'w', encoding='utf-8').write(out)
+            check('vkcompute: NVK (NVIDIA) loaded by the loader, no NVIDIA device in QEMU',
+                  r == 1 and 'vkCreateInstance' not in out and re.search(r'^vkcompute: no device$|^vkcompute: vkEnumeratePhysicalDevices\(.*\): -3$', out, re.M), out[-400:])
 
         # GL in a GEM window
         log = '/tmp/glwin.out'

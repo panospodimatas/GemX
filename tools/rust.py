@@ -60,17 +60,17 @@ def install():
     print('rust: %s' % r.stdout.strip())
 
 
-def vendor(dest):
-    """every crate of CRATES unpacked in DEST as cargo's vendored sources: DEST/NAME-VERSION, its
-    .cargo-checksum.json naming the archive's SHA-256 (its files unlisted)"""
+def vendor(dest, more=()):
+    """every crate of CRATES (and of the folders MORE: X26b's crates-host) unpacked in DEST as cargo's vendored
+    sources: DEST/NAME-VERSION, its .cargo-checksum.json naming the archive's SHA-256 (its files unlisted)"""
     if os.path.isdir(dest):
         hostw.rmtree(dest)
     os.makedirs(dest)
     n = 0
-    for f in sorted(os.listdir(CRATES)):
-        if not f.endswith('.crate'):
+    for path in sorted(os.path.join(d, f) for d in (CRATES,) + tuple(more) for f in os.listdir(d)):
+        f = os.path.basename(path)
+        if not f.endswith('.crate') or os.path.isdir(os.path.join(dest, f[:-len('.crate')])):
             continue
-        path = os.path.join(CRATES, f)
         with tarfile.open(path) as tf:
             tf.extractall(dest, filter='data')
         stem = f[:-len('.crate')]

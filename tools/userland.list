@@ -83,7 +83,7 @@ gemx-aesxcl     /System/GEM/lib/libaesxcl.so.0 /System/GEM/lib/libaxcode.so.0 /S
 x86_64:llvm     /System/lib/libLLVM.so.23.1
 x86_64:vulkan-loader /System/lib/libvulkan.so.1
 x86_64:libelf   /System/lib/libelf.so.1
-mesa            /System/lib/libEGL.so.1 /System/lib/libGLESv2.so.2 /System/lib/libgbm.so.1 /System/lib/gbm/dri_gbm.so x86_64:/System/lib/libvulkan_lvp.so x86_64:/System/lib/libvulkan_intel.so x86_64:/System/lib/libvulkan_intel_hasvk.so x86_64:/System/lib/libvulkan_radeon.so x86_64:/System/share/vulkan/icd.d/lvp_icd.x86_64.json
+mesa            /System/lib/libEGL.so.1 /System/lib/libGLESv2.so.2 /System/lib/libgbm.so.1 /System/lib/gbm/dri_gbm.so x86_64:/System/lib/libvulkan_lvp.so x86_64:/System/lib/libvulkan_intel.so x86_64:/System/lib/libvulkan_intel_hasvk.so x86_64:/System/lib/libvulkan_radeon.so x86_64:/System/lib/libvulkan_nouveau.so x86_64:/System/share/vulkan/icd.d/lvp_icd.x86_64.json x86_64:/System/share/vulkan/icd.d/nouveau_icd.x86_64.json
 libva           /System/lib/libva.so.2
 ffmpeg          ffmpeg ffprobe /System/lib/libavcodec.so.62
 x86_64:intel-vaapi-driver /System/lib/dri/i965_drv_video.so

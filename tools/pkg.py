@@ -283,6 +283,9 @@ RECIPES = {
     # hasvk by the build machine's mesa_clc and vtn_bindgen2, the Vulkan drivers' GLSL by its glslangValidator
     # (tools/mesaclc.py).  No RTTI: GemX's LLVM is built without -- so llvmpipe on LLVM's MCJIT (its ORC JIT code wants
     # dynamic_cast).
+    # X26b: NVK too (Vulkan for NVIDIA from Turing, the GSP firmware's; its compiler NAK) -- partly Rust: GemX's Rust
+    # 1.96.1 (tools/rust.py) for the driver, the build machine's for its proc macros, bindgen for its bindings
+    # (tools/bindgen.py), the crates Mesa's wraps name from pkg/mesa-crates in its packagecache.
     'mesa': {'style': 'meson', 'meson': [
         '-Db_ndebug=true', '-Dplatforms=gemx',
         '-Degl-native-platform=gemx', '-Degl=enabled', '-Dgles1=disabled', '-Dgles2=enabled', '-Dopengl=true',
@@ -293,7 +296,7 @@ RECIPES = {
         '-Dzlib=disabled', '-Dspirv-tools=disabled', '-Dexecmem=false', '-Dselinux=false',
         '-Dvideo-codecs=', '-Dperfetto=false', '-Ddisplay-info=disabled'],
         'meson_x86_64': ['-Dgallium-drivers=iris,crocus,radeonsi,nouveau,zink,llvmpipe,softpipe',
-                         '-Dvulkan-drivers=intel,intel_hasvk,amd,swrast', '-Dintel-elk=true',
+                         '-Dvulkan-drivers=intel,intel_hasvk,amd,nouveau,swrast', '-Dintel-elk=true',
                          '-Dllvm=enabled', '-Dshared-llvm=enabled', '-Dllvm-orcjit=false', '-Damd-use-llvm=false',
                          '-Dcpp_rtti=false', '-Dmesa-clc=system', '-Dprecomp-compiler=system'],
         # (the NetBSD edition's way: no LLVM, so no mesa_clc -- crocus's OpenCL helper hand-written)
@@ -1452,10 +1455,14 @@ MESON = [os.path.join('D:\\claudelocal', 'tools-venv', 'mesa', 'Scripts', 'pytho
          os.path.join(HERE, 'mesonw.py')]
 
 
-def mesa_tools():
+def mesa_tools(src, env):
     """X26a: Mesa's extra programs -- the cross file's llvm-config (tools/llvmconfig.py for GemX's LLVM, the llvm
-    package's) and the build machine's mesa_clc, vtn_bindgen2 and glslangValidator (tools/mesaclc.py)"""
-    import mesaclc
+    package's) and the build machine's mesa_clc, vtn_bindgen2 and glslangValidator (tools/mesaclc.py).  X26b, NVK's
+    Rust: rustc for GemX (the cross file's: meson links with GemX's clang, the C compiler, as cargo_env's) and for
+    the build machine (its proc macros: llvm-mingw's clang links, tools/bindgen.py's way), bindgen with libclang's
+    folder, and Mesa's crate wraps' files in its packagecache.  Returns the cross lines, the native ones, the
+    environment's additions and the cross file's properties (bindgen's clang: GemX's target and sysroot)."""
+    import bindgen, glob, mesaclc, re, rust
     fw = lambda p: p.replace('\\', '/')
     for n in ('mesa_clc', 'vtn_bindgen2', 'glslangValidator'):
         if not os.path.exists(os.path.join(mesaclc.PREFIX, 'bin', n + '.exe')):
@@ -1465,7 +1472,35 @@ def mesa_tools():
         fw(sys.executable), fw(os.path.join(HERE, 'llvmconfig.py')), fw(S), fw(comps))
     native = ''.join("%s = '%s'\n" % (n, fw(os.path.join(mesaclc.PREFIX, 'bin', n + '.exe')))
                      for n in ('mesa_clc', 'vtn_bindgen2', 'glslangValidator'))
-    return cross, native
+    if not (os.path.exists(bindgen.EXE) and os.path.exists(bindgen.CBINDGEN)):
+        die('no bindgen.exe or cbindgen.exe (py -I tools\\bindgen.py)')
+    rust.install()
+    rust.cargo_env(os.path.join(hostw.HOST, 'cargo-vendor-none'))     # (its libgcc_s shim, rust-shim)
+    rustc = fw(os.path.join(rust.PREFIX, 'bin', 'rustc.exe'))
+    q = lambda words: '[' + ', '.join("'%s'" % w for w in words) + ']'
+    cross += 'rust = %s\n' % q([rustc, '--target', rust.TARGET, '-C', 'target-feature=-crt-static',
+                                '-C', 'link-self-contained=no', '-C', 'relocation-model=pic',
+                                '-C', 'link-arg=-L' + fw(os.path.join(hostw.HOST, 'rust-shim'))])
+    cross += "bindgen = '%s'\n" % fw(bindgen.EXE)        # (Mesa's find_program('bindgen'): the cross file's)
+    link = bindgen.windows_link()
+    native += 'c = %s\nrust = %s\nbindgen = \'%s\'\ncbindgen = \'%s\'\n' % (
+        q([fw(bindgen.LINKER)]), q([rustc] + link[2:]), fw(bindgen.EXE), fw(bindgen.CBINDGEN))
+    # Mesa's crate wraps' sources, as meson looks for them (subprojects/packagecache/SOURCE_FILENAME)
+    fetch.fetch('pkg/mesa-crates')
+    cache = os.path.join(src, 'subprojects', 'packagecache')
+    os.makedirs(cache, exist_ok=True)
+    for folder, url, a, h in fetch.pins():
+        if folder != 'pkg/mesa-crates':
+            continue
+        crate = fetch.path_of(folder, url)
+        for w in glob.glob(os.path.join(src, 'subprojects', '*.wrap')):
+            wrap = open(w, encoding='utf-8').read()
+            if h in wrap:
+                name = re.search(r'^source_filename\s*=\s*(\S+)', wrap, re.M).group(1)
+                shutil.copyfile(crate, os.path.join(cache, name))
+    target = [w for w in env['CC'].split() if w.startswith(('--target=', '--sysroot=', '-resource-dir='))]
+    props = {'bindgen_clang_arguments': q(target)}
+    return cross, native, {'LIBCLANG_PATH': os.path.dirname(bindgen.EXE)}, props
 
 
 def meson_cross(env, path, props=None, bins=''):
@@ -1766,8 +1801,9 @@ def build(name, done=None):
             env = dict(env)
             env['CFLAGS'] = ' '.join([env['CFLAGS']] + pre.get('cflags', []))
             env['LDFLAGS'] = ' '.join([env['LDFLAGS']] + pre.get('ldflags', []))
-        tools = mesa_tools() if r.get('mesa_tools_' + arch.ARCH) else ('', '')
-        cross = meson_cross(env, os.path.join(obj, 'cross.ini'), r.get('cross_props'), tools[0])
+        tools = mesa_tools(src, env) if r.get('mesa_tools_' + arch.ARCH) else ('', '', {}, {})
+        env = dict(env, **tools[2])
+        cross = meson_cross(env, os.path.join(obj, 'cross.ini'), dict(r.get('cross_props') or {}, **tools[3]), tools[0])
         native = os.path.join(obj, 'native.ini')    # the build machine's tools too (meson's i18n looks there)
         open(native, 'w', newline='\n').write('[binaries]\n' + glib_binaries() + tools[1])
         build_dir = os.path.join(obj, 'build')

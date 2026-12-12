@@ -168,11 +168,12 @@ def recipe_closure(names):
     return seen
 
 
-def crate_licences():
-    """librsvg's crates: each crate's licence files out of its .crate (a gzip tar), or its Cargo.toml's line"""
+def crate_licences(folder='crates'):
+    """librsvg's crates (NVK's: folder pkg/mesa-crates): each crate's licence files out of its .crate (a gzip tar),
+    or its Cargo.toml's line"""
     files, notes = [], []
     cache = os.path.join(arch.OUT, 'licenses', 'crates')
-    for crate in sorted(pin_files('crates')):
+    for crate in sorted(pin_files(folder)):
         base = os.path.basename(crate)[:-len('.crate')] if crate.endswith('.crate') else os.path.basename(crate)
         dest = os.path.join(cache, base)
         if not os.path.isdir(dest):
@@ -255,6 +256,17 @@ def parts(names=None):
             out.append(Part('librsvg-crates', SPDX['librsvg-crates'], cf, pin_files('crates'),
                             '%d crates inside librsvg-2.so.2%s' % (len(pin_files('crates')),
                                                                  ('; without a licence file: ' + '; '.join(notes)) if notes else '')))
+    if 'mesa' in names and arch.ARCH == 'x86_64':  # (X26b: NVK's Rust -- Rust's std and the crates Mesa builds in)
+        import rust
+        docs = os.path.join(rust.PREFIX, 'share', 'doc', 'rust')
+        files = [(os.path.join(docs, 'COPYRIGHT-library.html'), 'COPYRIGHT-library.html')]
+        files += [(p, 'licenses/' + os.path.basename(p)) for p in sorted(glob.glob(os.path.join(docs, 'licenses', '*')))]
+        out.append(Part('rust-std-nvk', SPDX['rust-std'], files, [],
+                        'Rust %s\'s library, inside libvulkan_nouveau.so (NVK)' % rust.VERSION))
+        cf, notes = crate_licences('pkg/mesa-crates')
+        out.append(Part('mesa-crates', SPDX['librsvg-crates'], cf, pin_files('pkg/mesa-crates'),
+                        'the crates NVK is built with (rustc-hash inside libvulkan_nouveau.so; the others its proc macros)')
+                   )
     import kernel
     top = kernel.srcdir()
     kf = [(os.path.join(top, 'COPYING'), 'COPYING')] + [
