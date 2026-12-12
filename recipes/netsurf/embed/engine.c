@@ -308,6 +308,19 @@ static struct gui_clipboard_table ot_clipboard_table = {
 
 /* ---- start and end ------------------------------------------------------------------------------- */
 
+/* the certificate authorities curl checks a site against: the system's bundle, GemX's
+ * (/etc/ssl/certs/ca-certificates.crt, /etc/ssl/cert.pem linked to it) before the NetBSD edition's (N8c) */
+static const char *system_ca_bundle(void)
+{
+	static const char *const paths[] = {
+		"/etc/ssl/certs/ca-certificates.crt", "/etc/ssl/cert.pem", "/etc/openssl/cert.pem",
+	};
+	for (size_t i = 0; i < sizeof(paths) / sizeof(paths[0]); i++)
+		if (access(paths[i], R_OK) == 0)
+			return paths[i];
+	return paths[0];
+}
+
 static nserror set_defaults(struct nsoption_s *defaults)
 {
 	char path[512];
@@ -316,7 +329,7 @@ static nserror set_defaults(struct nsoption_s *defaults)
 	snprintf(path, sizeof(path), "%sCookies", ot_home);
 	nsoption_setnull_charp(cookie_file, strdup(path));
 	nsoption_setnull_charp(cookie_jar, strdup(path));
-	nsoption_setnull_charp(ca_bundle, strdup("/etc/openssl/cert.pem"));	/* the NetBSD edition's (N8c) */
+	nsoption_setnull_charp(ca_bundle, strdup(system_ca_bundle()));
 	nsoption_set_charp(font_sans, strdup("Noto Sans"));
 	nsoption_set_charp(font_serif, strdup("Noto Sans"));
 	nsoption_set_charp(font_mono, strdup("Fira Code"));

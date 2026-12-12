@@ -12,6 +12,10 @@
 #   - the page's link (a green block) clicked: the second page shown (the mouse reaching the page);
 #   - Alt+Left (Navigate > Back): the first page again;
 #   - Ctrl+Q ends it.
+#   - an https: page (openssl s_server on localhost, its certificate its own): curl reads the system's certificate
+#     authorities (/etc/ssl/certs/ca-certificates.crt) and NetSurf asks about the certificate, its "Privacy error"
+#     page -- not "Error occurred fetching page", the CA bundle unread (NetBSD's /etc/openssl/cert.pem until
+#     2026-12-12).
 # With AXAPPS naming tools/axapps.py's out folder, the NetSurf.axf built there (base0.app_prg).  Screenshots in out\app13.
 import os, re, shutil, sys, time
 
@@ -141,6 +145,26 @@ def main(argv):
         text = wait_log(log, r'^GEM: ended', 30, n0)
         check('NetSurf: Ctrl+Q ends it', re.search(r'^NETSURF: ended$', text, re.M) and
               re.search(r'^GEM: ended', text, re.M), text[-300:])
+
+        # https: curl given the system's certificate authorities
+        r, out = base0.ssh('cd /tmp && openssl req -x509 -newkey rsa:2048 -nodes -keyout app13-key.pem -out app13-cert.pem'
+                           ' -days 2 -subj /CN=localhost > app13-req.log 2>&1 && ls -l /etc/ssl/certs/ca-certificates.crt'
+                           ' && (openssl s_server -accept 8443 -cert app13-cert.pem -key app13-key.pem -www -quiet'
+                           ' > app13-tls.log 2>&1 </dev/null &) && sleep 1 && echo started', timeout=90)
+        check('openssl: a certificate of its own, s_server on localhost:8443', r == 0 and 'started' in out, out[-300:])
+        log = '/tmp/netsurf-tls.out'
+        start(prg, log, ' +https://localhost:8443/')
+        text = wait_log(log, r'^NETSURF: shown ', 90)
+        time.sleep(2 * base0.SLOW)
+        shot('netsurf-https')
+        shown = re.findall(r'^NETSURF: shown (.*)$', text, re.M)
+        check('NetSurf: https: the system\'s certificate authorities read, its certificate questioned (%s)'
+              % (shown[-1] if shown else '-'),
+              shown and shown[-1].endswith('"Privacy error"'), text[-500:])
+        n0 = len(text)
+        m.keys('ctrl', 'q')
+        text = wait_log(log, r'^GEM: ended', 30, n0)
+        check('NetSurf: Ctrl+Q ends it again', re.search(r'^GEM: ended', text[n0:], re.M), text[-300:])
         base0.ssh('poweroff')
         m.ended(60)
     finally:
