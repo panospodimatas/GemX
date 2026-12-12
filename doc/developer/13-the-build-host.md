@@ -245,8 +245,9 @@ $env:GEMX_ARCH = 'aarch64'; py -I tools\sysroot.py all
 
 Any other value stops the tool with "GEMX_ARCH=VALUE: x86_64, aarch64 or arm".
 
-> For now x86-64 comes first: one x86-64 ISO is the next goal and the other architectures follow it (X24,
-> planned). When you change something shared, build and gate x86-64.
+> x86-64 comes first: it has the ISO and the installer (X24, [Disks, boot and updates](#disks-boot-and-updates)),
+> and the gates run on it alone. The other architectures are built but not gated. When you change something
+> shared, build and gate x86-64.
 
 ## Setting up a host from nothing
 

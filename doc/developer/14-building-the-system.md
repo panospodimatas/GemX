@@ -59,7 +59,7 @@ The second line shows only the first few names; pass every package the list name
   NetSurf's engine, Turbo Vision and the WPE module when their output is missing;
 - copies the modules and the firmware into the slot;
 - writes the ext4 slot image and its dm-verity hash tree;
-- links each slot's kernel with that slot's command line and IPE policy;
+- writes each slot's kernel: the kernel built once, with that slot's command line and IPE policy written over its placeholders;
 - builds the boot program and writes the ESP and the GPT disk.
 
 ### How long it takes
@@ -67,10 +67,14 @@ The second line shows only the first few names; pass every package the list name
 | Step | Time on the 4-core build host | Source |
 |---|---|---|
 | A kernel with every driver, from nothing | 4 to 7 hours; a change to one driver rebuilds only it | `doc/plan.html`, section 4 |
-| A disk (one slot's kernel relinked for its root hash and IPE policy) | 17 to 70 minutes | X23 |
-| All five gate disks | about 6 to 7 hours | X23 |
+| A slot's kernel, from the kernel built once | 15 to 36 seconds | X23 |
+| A full regression: the disks, then every gate in two lanes | 2 hours 24 minutes (the disks 46 minutes) | X23 |
+| The gates before a push | 20 to 40 minutes | X23 |
 
-Most of a disk's time goes into relinking the kernel for each slot. Making that faster is planned (X23).
+On the PC the kernel is built once (`tools/kernel.py`, X23). It holds placeholders of a fixed size for the
+built-in command line and IPE's boot policy; a slot's kernel is that build with its own dm-verity table and root
+hash written over them, and its bzImage made again with Kbuild's saved commands, in seconds. A kernel build whose
+inputs did not change is not run at all. The other architectures still link a kernel for each command line.
 
 ## The sysroot
 

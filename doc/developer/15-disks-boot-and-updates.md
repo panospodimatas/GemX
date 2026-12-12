@@ -1,9 +1,10 @@
 # Disks, boot and updates
 
-A GemX machine boots from a disk image that `tools/mkdisk.py` writes on the build host: a GPT disk with two sealed
-system slots, an ESP holding GemX's boot program and one kernel per slot, encrypted swap and a Data partition. This
-chapter explains how those disks are made, how the machine starts from one, and how a signed update replaces the
-system. The programmer's view of the same layout -- what is read-only, where to keep data -- is in
+A GemX machine boots from a GPT disk with two sealed system slots, an ESP holding GemX's boot program and one
+kernel per slot, encrypted swap and a Data partition. `tools/mkdisk.py` writes such disks on the build host for
+the gates; on a person's machine the installer on GemX's ISO writes the same layout. This chapter explains how
+those disks are made, how the machine starts from one, how a signed update replaces the system, and how the ISO
+is made. The programmer's view of the same layout -- what is read-only, where to keep data -- is in
 [Sealed slots and the Data partition](#sealed-slots-and-the-data-partition).
 
 ## The disks mkdisk.py writes
@@ -167,7 +168,24 @@ It is a freestanding UEFI program with its own inflate. `tools/efiboot.py` build
 py -I tools\efiboot.py
 ```
 
-prints the path of the result, `obj\efiboot\GEMXBOOT.EFI`. The 32-bit Raspberry Pis have no UEFI: their first
+prints the path of the result, `obj\efiboot\GEMXBOOT.EFI`.
+
+### Intel Macs and PCs without UEFI
+
+A Mac's firmware starts the removable path, `EFI/BOOT/BOOTX64.EFI`, whatever its boot entries say. So the boot
+program also reads GemX's *boot block*, at sector 40 of the disk (X24d): the slot to start first, and a slot to
+start once, which it takes off the block before starting it so that a failed trial falls back. The updater keeps
+the block where it would keep `BootOrder` and `BootNext` when the firmware is Apple's or there is no UEFI, and
+`update status` says which it uses. `tools/macicon.py` makes `.VolumeIcon.icns`, the bee the Mac's boot picker
+shows, at the top of the ESP.
+
+A PC without UEFI runs the protective MBR's boot code, `boot/biosmbr.S` (X24e). It reads GemX's BIOS loader,
+`boot/gemxbios.S`, which `tools/biosboot.py` builds with llvm-mingw's clang into a 4 KiB flat binary. The loader
+reads the same boot block, finds `EFI/GEMX/KERNELA.EFI` or `KERNELB.EFI` by name in the ESP, and starts it through
+Linux's 16-bit boot protocol: an EFI-stub kernel is a bzImage too, and its command line is built in. It picks the
+largest 32-bit VESA mode within the display's EDID size, which simpledrm then takes. The updater writes this code
+and the block on every installed disk, so a disk starts on either kind of PC. Under a BIOS the screen shows the
+BIOS's text until INIT's boot screen, and disks with 4096-byte sectors are not read. The 32-bit Raspberry Pis have no UEFI: their first
 partition holds the Pi firmware, `config.txt`, the device trees and the kernels `KERNELA.IMG` and `KERNELB.IMG`
 (`pi_boot()` in `tools/mkdisk.py`).
 
@@ -189,7 +207,7 @@ display from it; with GEM off, INIT ends it at "ready".
 
 ## How the machine starts
 
-1. The firmware starts `A.EFI` or `B.EFI` (or `BOOTX64.EFI` from a stick).
+1. The firmware starts `A.EFI` or `B.EFI` (or `BOOTX64.EFI` from a stick or on a Mac); under a BIOS, the MBR's code starts GemX's BIOS loader.
 1. The boot program shows the picture and starts `KERNELA.EFI` or `KERNELB.EFI`.
 1. The kernel reads only its built-in command line. `dm-mod.create` sets up `/dev/dm-0` over the slot's partition with the root hash; the kernel mounts it read-only as `/` and starts `/System/libexec/init`. There is no initramfs.
 1. INIT mounts the kernel's file systems, starts the boot screen, loads the modules every device asks for, mounts Data, starts encrypted swap, brings the network up, and starts sshd, sessiond, admind and mediad.
@@ -292,11 +310,75 @@ The gate upd0 tries the refusals and a full update with its trial; see [Testing 
 
 ## Installation media
 
-GemX has no installer or ISO image of its own yet. One hybrid x86-64 ISO that runs live and installs the system on
-PCs and Intel Macs is planned (X24). Today a machine gets GemX from a disk image written whole to its disk or a USB
-stick (`mkdisk.py mac0` for the Mac mini).
+GemX is installed from one hybrid ISO for x86-64 (X24). Written whole to a USB stick or burnt to a CD or DVD, it
+starts PCs with UEFI, PCs with only a BIOS, and Intel Macs, runs GemX live, and installs it.
 
-`tools/iso.py` is not that ISO: it writes a small ISO 9660 image (level 1, 8.3 names, no Joliet or Rock Ridge) that
+```sh
+py -I tools\mkiso.py [live [MACHINE]]
+```
+
+writes `out\iso\gemx-VERSION-x86_64.iso`. It is an ISO 9660 file system that is also a GPT disk, as xorriso's
+hybrid images are: the ISO's unused first 32 KiB hold the protective MBR and the GPT, and each large file of the
+ISO is also a partition.
+
+| File on the ISO | Partition | What it is |
+|---|---|---|
+| `EFI.IMG` | EFI | the ESP (31 MB, El Torito's limit), also El Torito's EFI boot image: gemxboot, `KERNEL.EFI` for a stick and `KERNELCD.EFI` for a CD |
+| `BIOSBOOT.BIN` | none | GemX's BIOS loader, El Torito's default x86 boot image |
+| `INSTALL.IMG` | GemX-Install | the installed system's ESP, as base0's: gemxboot and both slots' kernels |
+| `LIVE.IMG` | GemX-Live | the live slot: ext4 and its dm-verity hash tree |
+| `README.TXT`, `COPYING.TXT`, `LICENSES.TXT` | none | a note, the GPL's text, and every part of the system with its terms |
+
+gemxboot sees where it was started from and starts the kernel for it: on a CD the slot is mapped from `/dev/sr0`
+at its place in the ISO, on a stick it is the partition `GemX-Live`. An installed GemX's slots are `GemX-A` and
+`GemX-B`, so there is no clash.
+
+### The live system
+
+INIT knows the live slot by its device, `gemx-live`. With no `GemX-Data` partition it puts Data in memory (a
+case-folded tmpfs on `/var`, no swap), turns GEM on and logs in the person `live`, an admin without a password.
+Nothing of the gates is in the image: no gate key, no gate person, SSH off.
+
+### The installer
+
+`INSTALL.PRG` (`apps/install`, on AESXCL) is on the live Desktop as its Install icon. It lists the disks through
+admind (`SYSTEM disks`), and asks admind for `SYSTEM install DISK` with the first person's name and password. The
+live person asks with an empty password, which admind takes on the live system only. admind runs
+`/System/libexec/sysinstall` (`init/sysinstall.c`) as root, which:
+
+1. writes a new GPT: EFI, GemX-A, GemX-B, GemX-Swap and GemX-Data;
+1. writes `INSTALL.IMG` into the EFI partition whole;
+1. copies the live slot into GemX-A, reads GemX-A back into GemX-B, and compares the two SHA-256 sums;
+1. clears the start of GemX-Swap and makes Data, ext4 with case folding, holding the first person for INIT to turn into an account at the first start;
+1. makes the firmware's boot entries through the updater (`update entries DISK`).
+
+The disk the live system started from is never offered. An `INSTALL.INF` at the top of a stick (`disk`, its exact
+`size` in bytes, `name`, `password`, `restart`) installs without questions; both the disk's name and its size must
+match, so no other disk is erased.
+
+### A release
+
+`tools/release.py` makes `out\release` from a commit:
+
+| File | What it is |
+|---|---|
+| `gemx-VERSION-x86_64.iso` | the ISO, its slot trusting the release's system key, not the gates' |
+| `gemx-VERSION-sources\` | the source of every part of the system: each pinned file it is built from, GemX's repository at the release's commit, `SOURCES.TXT` with each file's SHA-256 and where it came from |
+| `SHA256SUMS`, `SHA256SUMS.sig`, `RELEASE.PEM` | the checksums, the release key's signature over them, and its public half |
+
+The release key is by default `D:\claudelocal\gemx\keys\system-release.pem`, made once with
+`py -I tools\mkupdate.py genkey PATH`. It is never in the repository, and without it no update can reach a
+released system, so keep a copy offline. `release.py` refuses a working tree with changes (`--dirty` makes a
+trial). `tools/licenses.py check` lists every part of the slot with its licence's files and fails on a part with
+none; the slot carries them in `/System/share/licenses`, with `INDEX.TXT`.
+
+The gates iso0 (the ISO as a CD and as a stick, to the live Desktop), inst0 (an install onto an empty disk, then
+that disk alone), and bios0 and bios1 (the same under SeaBIOS) test it. mac1 checks a Mac's start under QEMU with
+a Mac mini's firmware tables; the real Macs are still owed.
+
+### tools/iso.py
+
+`tools/iso.py` is not GemX's ISO: it writes a small ISO 9660 image (level 1, 8.3 names, no Joliet or Rock Ridge) that
 the usb0 gate uses as a test disc.
 
 ```python

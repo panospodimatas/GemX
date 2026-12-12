@@ -233,14 +233,27 @@ system into the other slot and starts it once on trial at the next start. What t
 ## The PIM library
 
 libpim (`lib/pim`, `/System/GEM/lib/libpim.so.0`) keeps the person's calendar, contacts and reminders, the data
-of Calendar, Contacts and Reminders. Each item is a plain file under `~/.local/share/gemx/pim`, one an item, as
-CalDAV and CardDAV keep them:
+of Calendar, Contacts and Reminders. They are in one SQLite file, `~/.local/share/gemx/pim/pim.db`, one row an
+item (D50, X25). Each row holds the item's own text as CalDAV and CardDAV keep it, under the name it has on a
+server:
 
-| Kind | Folder | Format |
+| Kind | Name | Text |
 |---|---|---|
-| events (`PIM_CALENDAR`) | `calendar/UID.ics` | a VCALENDAR with one VEVENT (RFC 5545, through libical) |
-| reminders (`PIM_REMINDERS`) | `reminders/UID.ics` | a VTODO |
-| contacts (`PIM_CONTACTS`) | `contacts/UID.vcf` | one vCard 4.0 (3.0 and 2.1 read too) |
+| events (`PIM_CALENDAR`) | `UID.ics` | a VCALENDAR with one VEVENT (RFC 5545, through libical) |
+| reminders (`PIM_REMINDERS`) | `UID.ics` | a VCALENDAR with one VTODO |
+| contacts (`PIM_CONTACTS`) | `UID.vcf` | one vCard 4.0 (3.0 and 2.1 read too) |
+
+pim.db is in WAL mode, so several programs read it while one writes: Calendar, Contacts, Reminders and `pimsync`
+at once. `pim_version()` returns a number that changes when another program has changed pim.db; keep it, and load
+the items again when it differs. Use libpim's calls, never SQLite directly: the file's tables are libpim's own.
+
+Before X25 each item was a file in `calendar/`, `contacts/` and `reminders/` beside pim.db. A person's first start
+with pim.db reads those folders in and leaves them as they were, as a backup (`pim_dir(kind)` names them).
+
+The first program to open pim.db checks it. A damaged pim.db is set aside as `pim.db.damaged-STAMP`, and the newest
+backup is put in its place, or a new pim.db is made when there is none; `pim_repaired(&aside, &from)` tells a
+program that this happened, so it can say so. Once a day the first program to open pim.db also writes a backup,
+`backup/pim-DATE.db` beside it, keeping the newest seven (`pim_backup(force)` makes one now).
 
 Times are `time_t`; an all-day event runs from the local midnight of its first day to the one after its last.
 The zone is the machine's (`pim_zone()`). What libpim does not edit -- alarms, attendees, other vCard lines -- is
@@ -255,11 +268,18 @@ kept when an item is saved again.
 | `pim_contacts_load`, `pim_contacts_sort`, `pim_contact_save`, `pim_contact_delete` | contacts |
 | `pim_vcard_parse`, `pim_vcard_write`, `pim_vcf_import`, `pim_vcf_export` | vCards |
 | `pim_account_load`, `pim_account_save`, `pim_account_delete`, `pim_sync` | CalDAV and CardDAV sync |
+| `pim_search(text, max, &hits)` | Find everywhere's search: every item and Notes' files, the best first |
+| `pim_link`, `pim_unlink`, `pim_links` | links between two items, or an item and a note, both ways |
 
-A sync goes both ways, by the server's ETags and the files' contents; when both sides changed an item, the
-server's wins and the person's is kept beside it as `NAME.ics.conflict` or `NAME.vcf.conflict`. Each kind has
-one account, `~/.config/gemx/pim/KIND.inf` (0600): the server's address, the user and an app-specific password.
-`pimsync` does the same from a shell: `pimsync` syncs all three kinds, `pimsync account KIND URL USER` sets an
+`pim_search` is the search behind the Desktop's Find everywhere: a full-text index in pim.db, kept as items are
+written, and Notes' files in `~/Documents/Notes` (`pim_notes_dir()`), looked at again when a search begins. Case
+and accents do not matter, Greek's included. Each hit (`PimHit`) has its kind (`PIM_NOTES` for a note), UID, a
+title, a detail line and a time. An item's links go when it is deleted, a note's when its file is gone.
+
+A sync goes both ways, by the server's ETags and the items' contents; when both sides changed an item, the
+server's wins and the person's is kept beside it in pim.db as `NAME.ics.conflict` or `NAME.vcf.conflict`, which
+the applications do not show. Each kind has one account, `~/.config/gemx/pim/KIND.inf` (0600): the server's
+address, the user and an app-specific password. `pimsync` does the same from a shell: `pimsync` syncs all three kinds, `pimsync account KIND URL USER` sets an
 account (the password on its input).
 
 ```c example c11_pim pim

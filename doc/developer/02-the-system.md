@@ -15,8 +15,8 @@ A GemX machine shows four names at the root of its file system:
 | `/home` | the people's home folders, `/home/NAME` | each person their own |
 | `/Media` | one folder for each removable volume (a USB stick, a card, a disc) | `mediad` mounts them; the person at the screen writes in them |
 
-The Desktop and the file selector show only these four, with a "Show system files" option. In a shell,
-`ls /` shows thirteen names, because the kernel's file systems and three compatibility links are there too:
+A Desktop window on the system's disk shows only these four (`gem/desktop/deskwin.c`); there is no option to
+show the rest. In a shell, `ls /` shows thirteen names, because the kernel's file systems and three compatibility links are there too:
 
 | Hidden name | What it is |
 |---|---|

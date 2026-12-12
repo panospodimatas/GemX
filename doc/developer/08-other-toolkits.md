@@ -182,10 +182,25 @@ WPE programs, like GTK ones, are built on the build host against the sysroot (`t
 
 ## OpenGL ES with Mesa
 
-Mesa provides EGL and OpenGL ES 2 and 3 (`libEGL.so.1`, `libGLESv2.so.2`). On x86-64 its drivers are crocus (Intel
-GPUs from the GMA X3000 to Haswell), nouveau (NVIDIA) and softpipe, which draws on the CPU where there is no
-supported GPU (`tools/pkg.py`'s `mesa` recipe). Its window system is GemX's own EGL platform, `gemx`
-(`recipes/mesa`), the only one built.
+Mesa provides EGL and OpenGL ES 2 and 3 (`libEGL.so.1`, `libGLESv2.so.2`), and on x86-64 Vulkan too (X26a). On
+x86-64 it is built on GemX's LLVM (`libLLVM.so.23.1`, in the base system) with these drivers (`tools/pkg.py`'s
+`mesa` recipe):
+
+| GPU | OpenGL ES | Vulkan |
+|---|---|---|
+| Intel, Broadwell and newer | iris | anv |
+| Intel, GMA X3000 to Haswell | crocus | hasvk (Ivy Bridge and Haswell) |
+| AMD, GCN and newer | radeonsi | radv |
+| NVIDIA | nouveau | none yet: NVK is planned (X26b) |
+| none, or not supported | llvmpipe (on the CPU) | lavapipe (on the CPU) |
+
+zink (OpenGL over Vulkan) and softpipe are built too. The AMD drivers compile shaders with ACO alone, because
+GemX's LLVM has no AMDGPU back end. The Raspberry Pis keep v3d and vc4 with softpipe, without LLVM or Vulkan.
+Mesa's window system is GemX's own EGL platform, `gemx` (`recipes/mesa`), the only one built.
+
+Vulkan goes through the loader, `libvulkan.so.1`; link with `-lvulkan`. Vulkan has no window system on GemX, so
+use it for compute or render off screen and show the result yourself. `tests/gpu/vkcompute.c`, a compute shader
+over a million values on lavapipe, is gl0's example.
 
 A program opens its own AES window and gives its handle to EGL as the native window:
 `eglCreateWindowSurface(dpy, conf, (EGLNativeWindowType)handle, NULL)`. Mesa renders each frame, and

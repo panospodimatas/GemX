@@ -129,10 +129,14 @@ Add `--run` to build the disks and run the gates:
 
 ```sh
 py -I tools\gates.py --push --run
+py -I tools\gates.py --full --run --lanes 2
 py -I tools\gates.py tos0 --run --no-disks
 ```
 
-`--no-disks` uses the disks as they are; use it only when you know the disk already holds your change.
+A disk is built again only when its inputs changed: the repository's tree at HEAD, the changes not committed and
+the files not tracked. Its key is kept beside it in `.gates-key`, with the disk's time, so a disk built by hand
+since is built again. `--no-disks` uses the disks as they are; use it only when you know the disk already holds
+your change.
 
 ### How the choice is made
 
@@ -157,15 +161,15 @@ AREAS)". When you add a new source folder or tool, add its line to `AREAS` in th
 |---|---|---|
 | affected | from `AREAS` | every commit |
 | quick (`QUICK`) | boot0, disk0, base0, gem0d, gem0f, upd0 | added before every push |
-| full (`ALL`) | every gate, ax0 last | before a release and weekly |
+| full (`ALL`) | every gate, ax0 last | before an ISO, a release, and weekly |
 
 ### Running
 
 With `--run`, `gates.py`:
 
 1. builds AESXCL first (`aesxcl.py all`) if ax0 or an application gate is among them;
-1. builds each disk the gates boot with `mkdisk.py` (most boot base0; boot0, disk0 and dev0 boot their own, boot2 boots `mac0 qemu tty0`);
-1. runs the gates one after another.
+1. builds each disk the gates boot whose inputs changed, with `mkdisk.py` (most boot base0; boot0, disk0 and dev0 boot their own, boot2 boots `mac0 qemu tty0`), or with `mkiso.py` for the ISO's gates (iso0, inst0, bios0, bios1);
+1. runs the gates one after another, or two at a time with `--lanes 2`.
 
 Each step's whole output goes to `D:\claudelocal\gemx\out\gates-MMDD-HHMM\NAME.log`; the screen gets one line per
 step with the log's last line:
@@ -182,7 +186,21 @@ The exit status is 1 if any gate failed.
 > Run one gate run at a time. Every gate on base0 boots `out\base0\run.img` with SSH at port 2231 and writes
 > `serialN.log` in the same folder, and `mkdisk.py` rewrites the disks the next gate boots. Two runs at once
 > corrupt each other's results. `GEMX_CPU` and `GEMX_MEM` runs have their own folders and ports and are the only
-> exception. Running two gates at a time, each with its own ports, is planned (X23).
+> exception.
+
+### Two lanes
+
+`--lanes 2` runs two gates at a time (X23). Lane 0 works in `out` as ever; lane 1 works in `out-lane1`, with
+`GEMX_LANE=1` set for its gates, so `base0.py` gives it its own folders and ports 100 above lane 0's (SSH at 2331).
+The disks and what the gates read beside them are hard-linked into `out-lane1` from `out`; what a gate writes as
+it runs -- its copy of the disk, the firmware's variables, logs, screenshots -- is each lane's own.
+
+Some gates do not share the machine:
+
+| Set in `tools/gates.py` | Gates | Why |
+|---|---|---|
+| `ALONE` | prt0, gem0d, app5 | prt0's printers use fixed host ports; gem0d and app5 are timed. They run with the other lane idle. |
+| `APART` | upd0, bios2, mac1 | each builds the update file in `obj\gemx`, so only one of them runs at a time |
 
 Gates are for x86-64. The other architectures are built but not gated for now.
 
