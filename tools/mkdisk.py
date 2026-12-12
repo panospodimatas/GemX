@@ -566,9 +566,11 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
             flag = os.path.join(work, 'BOOTLOG')
             open(flag, 'w', newline='\n').write('; mac0: INIT\'s boot log from the start, EFI\\GEMX\\BOOTLOG.TXT\n')
             files['EFI/GEMX/BOOTLOG'] = flag
-    else:                                  # the 32-bit Pis (D36): the firmware starts slot A's kernel
+    elif arch.ARCH == 'arm':               # the 32-bit Pis (D36): the firmware starts slot A's kernel
         files = pi_boot(work, ka, machine, {'KERNELA.IMG': ka, 'KERNELB.IMG': kb})
         files['BOOT.IMG'] = userland.boot_image()
+    else:                                  # (X27g, RISC-V 32: no UEFI -- QEMU starts the kernel beside the disk)
+        files = {'KERNELA.IMG': ka, 'KERNELB.IMG': kb, 'BOOT.IMG': userland.boot_image()}
     esp_mb = fat.size_mb(files)             # 64 MB; 128 for arm64's kernels with every driver built in (X16)
     fat.make(esp, esp_mb, 'EFI', files)
     os.makedirs(out, exist_ok=True)

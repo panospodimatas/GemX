@@ -58,7 +58,7 @@ AREAS = [
     ('tools/toshyp.csv', ''), ('.gitattributes', FULL),
     # the other architectures: built, not gated
     ('kernel/arch-aarch64.config', ''), ('kernel/arch-arm.config', ''), ('kernel/arm64.config', ''),
-    ('kernel/rpi.config', ''), ('patches/linux-arm/', ''), ('patches/linux-aarch64/', ''), ('patches/linux-i386/', ''), ('kernel/pc32.config', ''), ('kernel/arch-i386.config', ''), ('tools/rpivc04.py', ''), ('tests/mac/', ''),
+    ('kernel/rpi.config', ''), ('patches/linux-arm/', ''), ('patches/linux-aarch64/', ''), ('patches/linux-i386/', ''), ('patches/linux-riscv64/', ''), ('patches/linux-riscv32/', ''), ('kernel/arch-riscv64.config', ''), ('kernel/arch-riscv32.config', ''), ('kernel/rv64.config', ''), ('kernel/rv32.config', ''), ('kernel/pc32.config', ''), ('kernel/arch-i386.config', ''), ('tools/rpivc04.py', ''), ('tests/mac/', ''),
     # what every build shares
     ('patches/musl', FULL), ('tools/sysroot.py', FULL), ('tools/pkg.py', FULL), ('tools/hostw.py', FULL),
     ('tools/arch.py', FULL), ('tools/fetch.py', FULL), ('tools/pins.txt', FULL), ('tools/winhost/', FULL),

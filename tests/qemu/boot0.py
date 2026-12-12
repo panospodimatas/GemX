@@ -43,11 +43,11 @@ def main(argv):
     log = os.path.join(OUT, 'serial.log')
     vars_ = os.path.join(OUT, 'efivars.fd')
     if ARCH != 'arm':
-        shutil.copy(os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if ARCH == 'x86_64' else 'edk2-arm-vars.fd'), vars_)
+        shutil.copy(os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if ARCH in ('x86_64', 'i386') else 'edk2-arm-vars.fd'), vars_)
     if os.path.exists(log):
         os.remove(log)
     f = lambda p: p.replace(os.sep, '/')
-    if ARCH == 'x86_64':
+    if ARCH in ('x86_64', 'i386'):          # (X27e: the 32-bit PC, IA-32 OVMF)
         machine = ['-M', 'q35', '-accel', 'whpx,kernel-irqchip=off', '-accel', 'tcg', '-cpu', 'host']
     elif ARCH == 'aarch64':                 # (no WHPX for arm64: TCG, the CPU with every feature, its
         machine = ['-M', 'virt', '-accel', 'tcg,thread=multi', '-cpu', 'max,pauth-impdef=on']  # cheap PAC)
@@ -70,10 +70,10 @@ def main(argv):
                 '-drive', 'if=pflash,format=raw,file=%s' % f(vars_),
                 '-drive', 'file=%s,format=raw,if=virtio,snapshot=on' % f(disk),
                 '-chardev', 'file,id=s0,path=%s' % f(log), '-serial', 'chardev:s0',
-                '-display', 'none', '-net', 'none', '-no-reboot'] + (['-vga', 'std'] if ARCH == 'x86_64' else [])
+                '-display', 'none', '-net', 'none', '-no-reboot'] + (['-vga', 'std'] if ARCH in ('x86_64', 'i386') else [])
     t0 = time.time()
     try:
-        r = subprocess.run(args, capture_output=True, text=True, timeout=180 if ARCH == 'x86_64' else 600)
+        r = subprocess.run(args, capture_output=True, text=True, timeout=180 if ARCH in ('x86_64', 'i386') else 600)
         ended = True
     except subprocess.TimeoutExpired:
         ended = False

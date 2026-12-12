@@ -17,16 +17,17 @@ import json, os, re, shutil, socket, struct, subprocess, sys, time, zlib
 QEMU_DIR = r'C:\Program Files\qemu'
 ARCH = os.environ.get('GEMX_ARCH', 'x86_64')     # (X13b: aarch64 on QEMU's virt machine, under TCG)
 QEMU = os.path.join(QEMU_DIR, 'qemu-system-%s.exe' % ARCH)
+PC = ARCH in ('x86_64', 'i386')             # (X27e: the 32-bit PC as the PC -- q35, WHPX, OVMF's IA-32 build)
 # GEMX_CPU=Penryn (x86_64 only): QEMU's TCG emulating that CPU model instead of WHPX -- an instruction the model
 # lacks (SSE4.2, POPCNT, AVX ...) faults instead of running on the host's CPU; its own folder and port
 CPU = os.environ.get('GEMX_CPU') if ARCH == 'x86_64' else None
-SLOW = 6 if ARCH != 'x86_64' else 4 if CPU else 1     # (TCG: the waits that much longer)
+SLOW = 6 if not PC else 4 if CPU else 1     # (TCG: the waits that much longer)
 # GEMX_MEM=512M (x86_64 only): every machine of the gates with that much memory, whatever the gate asks for -- the
 # smallest machine GemX is meant for; its own folder and port, as GEMX_CPU's
 MEM = os.environ.get('GEMX_MEM') if ARCH == 'x86_64' and not CPU else None
 BIOS = False                # (X24e, bios2.py: QEMU's SeaBIOS, no OVMF -- the disk's own BIOS code starts it)
 SMBIOS = []                 # (X24d, mac1.py: what the machine says it is, -smbios: a Mac mini's)
-VARS = os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if ARCH == 'x86_64' else 'edk2-arm-vars.fd')  # (the firmware's variables, copied per run)
+VARS = os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if PC else 'edk2-arm-vars.fd')  # (the firmware's variables, copied per run)
 # X23: GEMX_LANE=1: a gate run beside another (tools\gates.py --run --lanes 2) -- its own out-lane1 folder (X27: any
 # architecture's, out-ARCH-lane1),
 # the disks hard-linked into it, and its own ports (+100)
@@ -64,7 +65,7 @@ class Machine:
         if os.path.exists(self.log):
             os.remove(self.log)
         f = lambda p: p.replace(os.sep, '/')
-        if ARCH == 'x86_64':
+        if PC:
             machine = (['-M', 'q35', '-accel', 'tcg,thread=multi', '-cpu', CPU] if CPU else
                        ['-M', 'q35', '-accel', 'whpx,kernel-irqchip=off', '-accel', 'tcg', '-cpu', 'host'])
         else:
@@ -103,11 +104,11 @@ class Machine:
                 args += ['-device', 'virtio-gpu-device,xres=1024,yres=768', '-device', 'virtio-keyboard-device',
                          '-device', 'virtio-mouse-device', '-device', 'virtio-tablet-device']
             else:
-                args += (['-vga', 'none'] if ARCH == 'x86_64' else []) + ['-device', gpu + ',xres=1024,yres=768', '-device', 'virtio-keyboard-pci',
+                args += (['-vga', 'none'] if PC else []) + ['-device', gpu + ',xres=1024,yres=768', '-device', 'virtio-keyboard-pci',
                          '-device', 'virtio-mouse-pci', '-device', 'virtio-tablet-pci']
             args += ['-qmp', 'tcp:127.0.0.1:%d,server=on,wait=off' % self.qmp_port]
         else:
-            args += ['-vga', vga] if ARCH == 'x86_64' else []     # upd0: 'none', a machine with no display (virt: none)
+            args += ['-vga', vga] if PC else []     # upd0: 'none', a machine with no display (virt: none)
         if wav:                                 # X5j: HD Audio, its output written to a WAV file
             args += ['-audiodev', 'wav,id=snd0,path=%s' % f(wav), '-device', 'intel-hda',
                      '-device', 'hda-output,audiodev=snd0']

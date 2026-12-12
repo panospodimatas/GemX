@@ -35,7 +35,7 @@ _A = {
     # the Atoms and VIA's C7; the kernel's ARCH=i386 on the PC's own x86 tree; IA-32 UEFI and the BIOS
     'i386': dict(karch='i386', ksrc='x86', image='arch/x86/boot/bzImage', image_name='bzImage',
                  efi_boot='BOOTIA32.EFI', console='ttyS0,115200', cmake='i686', meson='x86',
-                 rust='i686-unknown-linux-musl', qemu='qemu-system-x86_64', objtool=False,
+                 rust='i686-unknown-linux-musl', qemu='qemu-system-i386', objtool=False,
                  triple='i686-linux-musl', musl='i386', cpu_flags='-msse2 -mfpmath=sse'),
     # X27h, RISC-V 64 (RVA20's rv64gc): QEMU's virt with edk2's RISC-V UEFI; X27g, RISC-V 32 (rv32gc; the base system
     # and GEM, the user's): QEMU's virt starting the kernel itself (OpenSBI; no UEFI for rv32).  Both built by GemX's
