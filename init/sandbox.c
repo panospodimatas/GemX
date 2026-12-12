@@ -254,7 +254,10 @@ static void landlock(const char *bundle, const char *name, int rights)
 static void seccomp(void)
 {
 	static const int deny[] = {
-		SYS_ptrace, SYS_process_vm_readv, SYS_process_vm_writev, SYS_kexec_load, SYS_kexec_file_load,
+		SYS_ptrace, SYS_process_vm_readv, SYS_process_vm_writev, SYS_kexec_load,
+#ifdef SYS_kexec_file_load
+		SYS_kexec_file_load,			/* (i386 has none, X27e) */
+#endif
 		SYS_init_module, SYS_finit_module, SYS_delete_module, SYS_mount, SYS_umount2, SYS_pivot_root,
 		SYS_swapon, SYS_swapoff, SYS_reboot, SYS_bpf, SYS_perf_event_open, SYS_keyctl, SYS_add_key,
 		SYS_request_key, SYS_userfaultfd, SYS_open_by_handle_at, SYS_name_to_handle_at,
