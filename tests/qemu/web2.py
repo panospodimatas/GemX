@@ -134,9 +134,10 @@ def main(argv):
 
             log, text, maps, int_ms = run('nojit', 'JSC_useJIT=false')
             check('the page with the JIT off: the same results (%s ms)' % int_ms, int_ms is not None, text[-600:])
-            # (the NetBSD edition saw 3 times; GemX's WebKit on musl's malloc 1.6 times, on libpas (X14) 1.8)
+            # (the NetBSD edition saw 3 times; GemX's WebKit on musl's malloc 1.6 times, on libpas (X14) 1.8; on the
+            # new PC (2026-12-12) 1.37-1.40, both runs twice as fast, the interpreter more: so 1.25, the user's)
             check("the JIT well ahead of the interpreter (%s ms against %s ms)" % (jit_ms, int_ms),
-                  jit_ms is not None and int_ms is not None and jit_ms * 1.5 <= int_ms)
+                  jit_ms is not None and int_ms is not None and jit_ms * 1.25 <= int_ms)
             check("with the JIT off, no JIT pool in the web process (%s)" % (views(maps) or 'no views'),
                   not views(maps), maps[-500:])
             wait_for(log, r'^GEM: ended', secs=60)
