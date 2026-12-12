@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GemX: From MiNT and beyond!</title>
+<meta name="description" content="GemX: the Atari's TOS, MiNT and GEM on the Linux kernel. Secure by default, multiuser, SMP, GPU 3D and accelerated video, and native Atari ST programs.">
+<meta property="og:title" content="GemX: From MiNT and beyond!">
+<meta property="og:description" content="The Atari's TOS, MiNT and GEM on the Linux kernel.">
+<meta property="og:image" content="images/gemx-boot.jpg">
+<link rel="icon" href="favicon.ico">
+<style>
+:root {
+  --bg: #05060c;
+  --panel: #0d1020;
+  --panel-2: #121731;
+  --line: #222a4d;
+  --text: #e6e8f0;
+  --muted: #9aa1bd;
+  --green: #45e07a;
+  --green-dim: #2aa55a;
+  --blue: #5b7cff;
+  --gold: #f6c544;
+  --radius: 14px;
+  --mono: ui-monospace, "Cascadia Mono", "Fira Code", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 9%, #fff6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 33% 62%, #fff5 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 44%, #fff7 50%, transparent 51%),
+    radial-gradient(1px 1px at 52% 83%, #fff5 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 6% 91%, #fff4 50%, transparent 51%);
+  background-size: 640px 640px;
+  background-attachment: fixed;
+}
+a { color: var(--green); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* the bar */
+header.bar {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(5, 6, 12, .82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+header.bar .wrap { display: flex; align-items: center; gap: 24px; height: 58px; }
+.brand { font-weight: 800; font-size: 20px; letter-spacing: .5px; color: var(--text); display: flex; align-items: center; gap: 10px; }
+.brand img { width: 28px; height: 28px; image-rendering: pixelated; }
+.brand b { color: var(--green); }
+nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
+nav a { color: var(--muted); }
+nav a:hover { color: var(--text); text-decoration: none; }
+@media (max-width: 760px) { nav { display: none; } }
+
+/* the hero */
+.hero { padding: 48px 0 24px; text-align: center; }
+.hero .art {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 0 0 1px #000, 0 30px 80px -20px rgba(69, 224, 122, .25);
+}
+.hero h1 { font-size: clamp(30px, 4.6vw, 50px); line-height: 1.15; margin: 36px 0 12px; letter-spacing: -.5px; }
+.hero h1 em { font-style: normal; color: var(--green); }
+.hero p.lead { font-size: clamp(17px, 2vw, 21px); color: var(--muted); max-width: 760px; margin: 0 auto; }
+@media (max-width: 600px) { .hero h1 br { display: none; } }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 26px 0 8px; padding: 0; list-style: none; }
+.chips li {
+  font: 600 14px var(--mono);
+  padding: 6px 12px; border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--line); color: var(--text);
+}
+.notice {
+  display: inline-block; margin-top: 26px; padding: 12px 18px;
+  border: 1px dashed var(--gold); border-radius: 10px; color: var(--gold);
+  background: rgba(246, 197, 68, .06); font-weight: 600;
+}
+.cta { margin-top: 26px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 700;
+  background: var(--green); color: #04140a;
+}
+.btn:hover { text-decoration: none; background: #5cf08f; }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.btn.ghost:hover { border-color: var(--green); }
+
+/* sections */
+section { padding: 72px 0 24px; }
+.eyebrow { font: 700 13px var(--mono); letter-spacing: 2px; text-transform: uppercase; color: var(--green); margin: 0 0 8px; }
+h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.2; margin: 0 0 14px; letter-spacing: -.3px; }
+h3 { font-size: 21px; margin: 0 0 8px; }
+.sub { color: var(--muted); font-size: 19px; max-width: 780px; margin: 0 0 32px; }
+.quip { color: var(--muted); font-style: italic; }
+
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.card {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 18px;
+}
+.grid.sec { grid-template-columns: repeat(4, 1fr); }
+.grid.sec .card:first-child { grid-column: span 2; }
+.grid.sec .card:first-child p { font-size: 18px; }
+@media (max-width: 1000px) { .grid.sec { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .grid.sec { grid-template-columns: 1fr; } .grid.sec .card:first-child { grid-column: auto; } }
+.card .ico { font-size: 26px; line-height: 1; margin-bottom: 12px; }
+.card p { margin: 0; color: var(--muted); font-size: 16px; }
+.card p strong { color: var(--text); }
+
+.split { display: grid; gap: 40px; grid-template-columns: 1fr 1fr; align-items: center; }
+.split.flip > :first-child { order: 2; }
+@media (max-width: 860px) { .split, .split.flip { grid-template-columns: 1fr; } .split.flip > :first-child { order: 0; } }
+.shot {
+  border-radius: 10px; overflow: hidden; border: 1px solid var(--line);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .9);
+}
+figure { margin: 0; }
+figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align: center; }
+.split p { color: var(--muted); }
+.split p strong { color: var(--text); }
+
+.cpus { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; padding: 0; list-style: none; }
+.cpus li { font: 600 14px var(--mono); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); }
+.cpus li.now { border-color: var(--green-dim); color: var(--green); }
+.cpus li.last { border-color: var(--gold); color: var(--gold); }
+
+.gallery { display: grid; gap: 18px; grid-template-columns: repeat(2, 1fr); margin-top: 28px; }
+.gallery .shot { background: #000; }
+.gallery .shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
+@media (max-width: 760px) { .gallery { grid-template-columns: 1fr; } }
+
+.langs { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 26px 0 0; }
+.lang { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--panel); }
+.lang b { display: block; font-size: 18px; }
+.lang span { color: var(--muted); font-size: 15px; }
+
+pre.code {
+  background: #070912; border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px 18px; overflow-x: auto; font: 14px/1.55 var(--mono); color: #cfd6f6;
+}
+pre.code .k { color: var(--blue); }
+pre.code .s { color: var(--green); }
+pre.code .c { color: #6d7598; }
+
+footer { margin-top: 80px; border-top: 1px solid var(--line); padding: 34px 0 48px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: grid; gap: 14px; }
+footer p { margin: 0; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="favicon.ico" alt=""><span>Gem<b>X</b></span></a>
+    <nav>
+      <a href="#secure">Security</a>
+      <a href="#inside">Inside</a>
+      <a href="#aesx">AES-X</a>
+      <a href="#atari">Atari programs</a>
+      <a href="https://github.com/panospodimatas/GemX">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="wrap hero">
+  <div class="art"><img src="images/gemx-boot.jpg" width="1536" height="1024" alt="GemX's boot screen: the GemX space bee flying past the Earth, with the words From MiNT and beyond!"></div>
+  <h1>The Atari's TOS, MiNT and GEM<br>on the <em>Linux kernel</em>.</h1>
+  <p class="lead">A desktop you remember, on hardware you own today. GEM's windows and menus, the TOS calls and the MiNT spirit, running natively on a modern, hardened Linux.</p>
+  <ul class="chips">
+    <li>TOS layer</li><li>GEM</li><li>Desktop &amp; apps</li><li>Linux + musl + LLVM</li>
+    <li>Hardened by default</li><li>Multiuser</li><li>Pre-emptive SMP</li><li>GPU 3D &amp; video</li>
+  </ul>
+  <div class="notice">🚧 There is no releasable distro yet, but it is coming very soon. Stay tuned!</div>
+  <div class="cta">
+    <a class="btn" href="https://github.com/panospodimatas/GemX">Follow it on GitHub</a>
+    <a class="btn ghost" href="#secure">What's in it</a>
+  </div>
+</div>
+
+<section id="secure">
+  <div class="wrap">
+    <p class="eyebrow">Secure by default</p>
+    <h2>On the ST, trouble meant a row of little bombs on the screen.<br>GemX keeps the bombs out.</h2>
+    <p class="sub">Every layer is locked down before you log in for the first time.</p>
+    <div class="grid sec">
+      <div class="card"><div class="ico">🧱</div><h3>Apps live in a sandbox</h3><p>An installed app gets only the rights it asked for (your files, your media, the network), held there by Landlock and seccomp. A folder it can write to can never run code. <strong>Your calculator has no business reading your mail, and now it can't.</strong></p></div>
+      <div class="card"><div class="ico">🔒</div><h3>The system is sealed</h3><p>It lives on a read-only slot that dm-verity checks block by block. Change one byte and GemX simply refuses it. Malware can knock all it likes; nobody opens the door.</p></div>
+      <div class="card"><div class="ico">🔄</div><h3>Updates come signed, and in pairs</h3><p>Two system slots: an update goes into the spare one and gets a trial start. If it sulks, GemX rolls back to the one that worked. No more "do not turn off your computer" prayers.</p></div>
+      <div class="card"><div class="ico">🐧</div><h3>The kernel is in lockdown</h3><p>Only signed modules load, kCFI checks every indirect call, and memory is zeroed and shuffled the way the kernel's hardening folks recommend.</p></div>
+      <div class="card"><div class="ico">🧪</div><h3>Every program is built in armour</h3><p>PIE, stack protectors, stack-clash protection, full RELRO, FORTIFY and CFI, on by default. A buffer overflow finds a wall where it used to find a door.</p></div>
+      <div class="card"><div class="ico">🌐</div><h3>The web gets a box of its own</h3><p>Each web page runs in WebKit's own sandbox, and its JIT is never writable and executable at once.</p></div>
+      <div class="card"><div class="ico">🔥</div><h3>The firewall says no first</h3><p>Nothing comes in but replies, DHCP and ping. SSH and remote screens stay off until an admin says otherwise.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="wrap">
+    <p class="eyebrow">What's inside</p>
+    <h2>From a Linux-like, to the full Linux kernel.</h2>
+    <div class="split">
+      <div>
+        <p>MiNT spent the nineties bravely pretending to be Unix on a 68030. <strong>GemX ends this.</strong> Underneath is the real Linux kernel, so whatever Linux can do (SMP, USB, Wi-Fi, namespaces, the works), GemX can switch on.</p>
+        <p class="quip">Your Falcon would be proud. Or jealous. Probably jealous.</p>
+        <h3 style="margin-top:28px">AES, VDI and the Atari libraries at native speed</h3>
+        <p>No emulator in the middle, no counting cycles, no waiting for the blitter. The AES, the VDI, GEMDOS, CF-Lib, WinDom and friends are compiled for your CPU and run at whatever gigahertz you paid for.</p>
+        <p class="quip">Your dialog boxes will open before you have finished clicking!</p>
+      </div>
+      <figure>
+        <div class="shot"><img src="images/gemx-desktop.png" width="1024" height="768" alt="The GemX Desktop: a home folder, Preview showing a PDF, the dock" loading="lazy"></div>
+        <figcaption>The GemX Desktop: a home folder, Preview showing a PDF, the dock.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split flip">
+    <div>
+      <p class="eyebrow">3D graphics and video</p>
+      <h2>The ST's graphics card was a shifter and good intentions.</h2>
+      <p>GemX hands GEM windows to Mesa on real GPUs and lets the GPU decode your films through VA-API. <strong>1080p H.264 at full frame rate</strong> while the CPU sits back and sips coffee.</p>
+    </div>
+    <figure>
+      <div class="shot"><img src="images/gemx-gl.png" width="760" height="470" alt="GL in a GEM window: a spinning cube drawn by the GPU on a Mac mini" loading="lazy"></div>
+      <figcaption>GL in a GEM window: a spinning cube drawn by the GPU on a Mac mini.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Any processor</p>
+    <h2>No single processor. Any processor!</h2>
+    <ul class="cpus">
+      <li class="now">x86-64</li><li class="now">Arm64</li><li>i386</li><li>PowerPC</li><li>Arm32</li>
+      <li>RISC-V 32</li><li>RISC-V 64</li><li class="last">…and 68K at the end!</li>
+    </ul>
+    <p class="sub">GemX runs on x86-64 and Arm64 today; the rest are checking their watches. Full Raspberry Pi support is on the way, for all the models. <span class="quip">The 68000 was a lovely chip in 1985, and we still send it a card every year.</span></p>
+  </div>
+</section>
+
+<section id="aesx">
+  <div class="wrap">
+    <p class="eyebrow">AES-X, the new SDK</p>
+    <h2>Single source code. Compile everywhere, run everywhere.</h2>
+    <p class="sub">AES-X takes the AES and the VDI out of the Atari and puts them on every desk. Its AESXCL is a full set of VCL-style components (buttons, grids, tree views, calendars, menus, the lot) built as AES objects, and on each system they wear that system's own theme, so nobody at the party guesses they grew up on an Atari.</p>
+    <div class="langs">
+      <div class="lang"><b>C</b><span>Plain AES calls, or AESXCL's components.</span></div>
+      <div class="lang"><b>C++</b><span>The C++Builder way: forms, events, <code>__fastcall</code> handlers.</span></div>
+      <div class="lang"><b>gxPascal</b><span>Pascal the Delphi way, with Turbo, Pure and ST Pascal modes.</span></div>
+      <div class="lang"><b>gxBasic</b><span>Basic the VB6 way, with HiSoft and GFA BASIC modes.</span></div>
+    </div>
+    <p style="margin-top:28px;color:var(--muted)">On GemX every one of the system's own applications is written with it: Notepad, NetSurf, Preview, Movies, Music, Calendar, Contacts, Reminders, Notes, Archives, Activity and Screenshot. The same program builds for <strong style="color:var(--text)">Windows, Linux, FreeBSD, NetBSD and GemX</strong>, and for <strong style="color:var(--text)">WebAssembly</strong>, where the AES draws on a canvas and your dialog box opens on a phone that has never heard of an Atari. macOS is queuing politely behind.</p>
+    <p style="margin:26px 0 8px;color:var(--muted)">One source file, <code>hello.c</code>, on four systems:</p>
+    <pre class="code"><span class="c">/* a window, a menu and a dialog: plain AES calls */</span>
+<span class="k">short</span> h = wind_create(NAME | CLOSER | FULLER | MOVER | SIZER, dx, dy, dw, dh);
+wind_set_str(h, WF_NAME, <span class="s">"AESXCL: AES calls on a native window"</span>);
+wind_open(h, ox, oy, ow, oh);</pre>
+    <div class="gallery">
+      <figure><div class="shot"><img src="images/aesx-gemx.png" width="1024" height="768" alt="The AES-X hello program on the GemX Desktop" loading="lazy"></div><figcaption>GemX: the real AES.</figcaption></figure>
+      <figure><div class="shot"><img src="images/aesx-linux.png" width="1280" height="800" alt="The AES-X hello program on Debian Linux with Xfce" loading="lazy"></div><figcaption>Linux (Debian, Xfce).</figcaption></figure>
+      <figure><div class="shot"><img src="images/aesx-freebsd.png" width="1280" height="800" alt="The AES-X hello program on FreeBSD with Xfce" loading="lazy"></div><figcaption>FreeBSD (Xfce).</figcaption></figure>
+      <figure><div class="shot"><img src="images/aesx-netbsd.png" width="1024" height="768" alt="The AES-X hello program on NetBSD with ctwm" loading="lazy"></div><figcaption>NetBSD (ctwm).</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="grid">
+      <div class="card"><div class="ico">🛠️</div><h3>AESBuilder, the IDE</h3><p>A form designer and an Object Inspector, the way Delphi and C++Builder did it (and VB6 before them). Draw a form, double-click a button, write the handler in C++, Pascal or Basic, press Run. <strong>It is made with AES-X itself</strong>: it runs on Windows and on GemX, and LLVM builds for its own system and cross-builds for the others.</p></div>
+      <div class="card"><div class="ico">🤝</div><h3>GTK: friends are welcome</h3><p>GTK 3 draws straight into GEM windows through GemX's own GDK backend: its menus go into GEM's menu bar, it wears the twin of GEM's theme, and it shares one keyboard and one language with everyone else. Geany has already moved in. <strong>Bring your GTK apps:</strong> there is a chair for them, and it looks Atari.</p></div>
+      <div class="card"><div class="ico">🍓</div><h3>Atari ST or Amiga, with PiStorm</h3><p>PiStorm swaps your old machine's 68000 for a Raspberry Pi, with the case, the keyboard and the nostalgia kept. Supporting it is on the plan: GemX will run natively on the Pi's Arm and keep your Atari's chips alive for the strange game that only runs on real hardware. <strong>It is a blood oath; we wrote it down.</strong></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="atari">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">GEM68</p>
+      <h2>Native Atari ST programs too. Don't throw your software away.</h2>
+      <p>GEM68 is a Falcon030 inside GemX. Its <code>C:</code> drive is the folder <code>~/Atari</code>, on the Desktop as "Atari C:". Copy Atari programs there and run one from the Desktop or any shell: its windows sit among everyone else's.</p>
+      <p><strong>Only the CPU is emulated.</strong> The AES and VDI calls go straight to GemX's own, so legacy programs act as native GemX programs. Not bad!</p>
+      <p class="quip">That floppy you've carried across five house moves? Keep it. It finally has somewhere to live.</p>
+    </div>
+    <figure>
+      <div class="shot"><img src="images/gemx-papyrus.png" width="1024" height="768" alt="Papyrus, a 68K Atari program, in a GemX window with its File menu open" loading="lazy"></div>
+      <figcaption>Papyrus, a 68K Atari program, in a GemX window.</figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--text)">GemX</strong>, from MiNT and beyond. Source and progress on <a href="https://github.com/panospodimatas/GemX">GitHub</a>.</p>
+    <p>Licence: GPL-2.0-or-later for GemX's own code. The Linux kernel is GPL-2.0-only; musl is MIT; LLVM is Apache-2.0 with LLVM exceptions. Third-party parts keep their own licences.</p>
+    <p>Atari, TOS, ST and Falcon are trademarks of their respective owners. GemX is an independent project, not affiliated with or endorsed by Atari; the names are used only to say what GemX is compatible with.</p>
+  </div>
+</footer>
+
+</body>
+</html>
