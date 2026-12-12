@@ -13,6 +13,7 @@
 # (tools/mkdisk.py dev0):
 #   /System/bin            clang, clang++, clang-cpp, cc, c++, cpp, ld.lld, ld, llvm-ar, -nm, -objcopy, -objdump,
 #                          -ranlib, -readelf, -strip, -size, -strings, -addr2line, -symbolizer, make;
+#                          wasm-opt, wasm-emscripten-finalize (A12: binaryen's, the web kit's, libbinaryen.so);
 #                          ARCH-unknown-linux-musl.cfg: GemX's loader, GEM's headers and libraries
 #   /System/lib            libLLVM, libclang-cpp; the crt files, musl's archives, every library's link name
 #   /System/lib/clang/23   clang's own headers, compiler-rt's builtins and crtbegin/crtend; Windows's builtins
@@ -20,7 +21,7 @@
 #   /System/share/aesxcl/targets   the cross kits (AESBuilder's, B10c/B10e): AESXCL_KITS's NAME.ini and NAME/
 #
 # Every back end (B10c): GemX's clang builds for GemX's other CPUs, Linux, the BSDs, Windows (lld-link, x86-64's
-# mingw-w64 in its kit) and the web (wasm-ld), whatever CPU it runs on.  GEMX_DEVKIT: the component's folder
+# mingw-w64 in its kit), RISC-V's systems (A12: riscv64, riscv32) and the web (wasm-ld), whatever CPU it runs on.  GEMX_DEVKIT: the component's folder
 # (out[-ARCH]\devkit by default; its LLVM's objects beside it in obj[-ARCH]: one built apart from the one in use)
 #   /System/include        the SDK's headers: musl's, Linux's, libc++'s, every library's (exact names)
 #   /System/GEM/include    GEM's: the AES, the VDI, gemlib, libtos (osbind.h, mintbind.h ...)
@@ -41,7 +42,7 @@ DEST = os.environ.get('GEMX_DEVKIT') or os.path.join(arch.OUT, 'devkit')
 CROSS_OBJ = os.path.join(arch.OBJ, 'llvm-gemx' + ('-' + os.path.basename(DEST) if os.environ.get('GEMX_DEVKIT') else ''))
 LOADER = '/System/lib/' + arch.LOADER
 # LLVM's back ends: every one AESBuilder builds for (B10c; before, the machine's alone: X13e, arm X18e)
-TARGETS = 'X86;AArch64;ARM;WebAssembly'
+TARGETS = 'X86;AArch64;ARM;RISCV;WebAssembly'
 CFG = arch.TRIPLE_FULL + '.cfg'
 fw = lambda p: p.replace('\\', '/')
 
@@ -283,6 +284,13 @@ def add(stage, spec, gem_out):
     if not os.path.exists(make):
         die('no make (py -I tools\\pkg.py make)')
     copy(make, 'bin/make', 0o755)
+    # (A12) binaryen's steps of a web page's link (AES-X's web kit, its bin/aesxcl-web): after wasm-ld
+    byn = os.path.join(pkg.DEST, 'binaryen', 'usr')
+    if not os.path.exists(os.path.join(byn, 'lib', 'libbinaryen.so')):
+        die('no binaryen (py -I tools\\pkg.py binaryen)')
+    for n in ('wasm-opt', 'wasm-emscripten-finalize'):
+        copy(os.path.join(byn, 'bin', n), 'bin/' + n, 0o755)
+    copy(os.path.join(byn, 'lib', 'libbinaryen.so'), 'lib/libbinaryen.so', 0o755)
     return kits(copy, tree)
 
 

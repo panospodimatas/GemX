@@ -13,7 +13,7 @@
 #   - the tools: clang's version (ARCH-linux-musl, GemX's defaults), ld.lld, llvm-ar making an archive;
 #   - a GEM program: gemhello.c built with -lgem -laes -lvdi -ltos (GEM's SDK, /System/GEM/include and
 #     /System/GEM/lib) and run under GEM.PRG /X: its window on the screen (a screenshot kept);
-#   - B10c: clang's back ends (every one: x86-64, AArch64, ARM, WebAssembly) and lld's linkers by their names (ld.lld,
+#   - B10c: clang's back ends (every one: x86-64, AArch64, ARM, RISC-V (A12), WebAssembly) and lld's linkers by their names (ld.lld,
 #     lld-link, wasm-ld); with the windows-x64 kit on the disk (tools\mkdisk.py with AESXCL_KITS), hello.c and
 #     winform.c (an AESXCL form) built for Windows x64 as AESBuilder's windows-x64.ini builds them, their PE read
 #     back, both brought here and run on this Windows host (winform.exe's form shown, its timer ending it);
@@ -59,8 +59,8 @@ def get(remote, local):
 def windows():
     """B10c: the back ends, the linkers' names; Windows x64 from GemX with the kit"""
     r, out = base0.ssh('clang -print-targets; ld.lld --version; lld-link --version; wasm-ld --version', timeout=60)
-    check(all(t in out for t in ('x86-64', 'aarch64', 'arm ', 'wasm32')) and out.count('LLD 23') >= 3,
-          "B10c: clang's back ends x86-64, aarch64, arm, wasm32; lld as ld.lld, lld-link, wasm-ld", out)
+    check(all(t in out for t in ('x86-64', 'aarch64', 'arm ', 'riscv64', 'riscv32', 'wasm32')) and out.count('LLD 23') >= 3,
+          "B10c: clang's back ends x86-64, aarch64, arm, riscv64, riscv32, wasm32; lld as ld.lld, lld-link, wasm-ld", out)
     if 'kit' not in base0.ssh('test -d %s && echo kit' % WIN, timeout=30)[1]:
         print('dev0: no windows-x64 kit on the disk (tools\\mkdisk.py dev0 with AESXCL_KITS): not built for Windows')
         return

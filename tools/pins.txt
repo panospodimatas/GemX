@@ -89,6 +89,8 @@ pkg/geany https://cdn.netbsd.org/pub/pkgsrc/distfiles/geany-2.1.tar.bz2 sha512:7
 # X6: Scintilla 5.6.7 and Lexilla 5.5.4 for Notepad; the NetBSD edition's pins
 pkg/scintilla https://www.scintilla.org/scintilla567.tgz sha512:af678cdd94e246e55fbf8a6b92208741c0988e31c0988c4623131c2aed29e3d1589aabc48fa103dded8d302d06c036135a62cc654b5f2751c1f371cc6537482e
 pkg/lexilla https://www.scintilla.org/lexilla554.tgz sha512:5485b71c7c3b59600f5003749feffa92eeeeab6acf14f3de987a50730323ea5b925c768780fb8d8fd204b08c670d346a944295a19bde65c1a0ecda198bec4797
+# A12: binaryen (the web kit's wasm-opt, wasm-emscripten-finalize): emsdk 7.0.4's commit, GitHub's archive of it
+pkg/binaryen https://github.com/WebAssembly/binaryen/archive/f087ec2fe3a06257875c10aacdca9ee449d1d926.tar.gz sha512:58463b1b501139d2f53ee57593a348b4f26da4ee9d7d258d1e3d7f01deb61465cc7bf6ef97a07320ea04dbba52ce2b10f01b2ec2cef58758974e04d97690c182
 # X6: Midnight Commander 4.8.33 on S-Lang 2.3.3 (xterm without a terminfo database) and libssh2 1.11.1 (its
 # SFTP panel); versions and sums from cports 8ffd6bc
 pkg/slang https://www.jedsoft.org/releases/slang/slang-2.3.3.tar.bz2 sha256:f9145054ae131973c61208ea82486d5dd10e3c5cdad23b7c4a0617743c8f5a18

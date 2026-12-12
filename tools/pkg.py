@@ -315,6 +315,12 @@ RECIPES = {
     # X9e: the Developer component's make (tools/devkit.py): GNU make, the source the host's make is built from
     'make': {'style': 'autoconf', 'pin': ('host', 'make-4.4.1'), 'configure': [*NLS_ON, '--without-guile', ],
              'deps': ['fortify-headers']},
+    # A12: binaryen for the Developer component's web kit (tools/devkit.py): wasm-opt (Asyncify) and
+    # wasm-emscripten-finalize, the steps of an Emscripten link after wasm-ld; the commit AESBuilder's Emscripten
+    # (emsdk 7.0.4) has, its tools on libbinaryen.so, no tests
+    'binaryen': {'style': 'cmake', 'cmake': ['-DBUILD_TESTS=OFF', '-DENABLE_WERROR=OFF',
+                                             '-DBYN_ENABLE_ASSERTIONS=OFF',
+                                             '-DCMAKE_BUILD_TYPE=Release']},
     # ---- X10a: WPE WebKit's libraries (the NetBSD edition's N12b versions; cports' options) ----
     'libjpeg-turbo': {'style': 'cmake', 'cmake': ['-DENABLE_STATIC=OFF', '-DWITH_JAVA=OFF',
                                                   '-DWITH_SIMD=OFF']},     # (SIMD needs nasm)
