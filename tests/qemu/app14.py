@@ -15,6 +15,9 @@
 #   - its encodings (D33, as Notepad++): a file remembered as CP737 and one in ~/Atari in the Atari ST's set opened
 #     in them; Encoding > Convert to > UTF-8 and Ctrl+S (the file read back); Ctrl+Tab, Encoding > Show as > PC 437,
 #     remembered (GEM.PRG's GEMTRACE_MENU: the titles' and the rows' places).
+#   - the window's own sliders (AESXCL's ax_form_scrollbar, Scintilla's view on them; no TScrollBars of its own): a
+#     long file; the window's down arrow a line, its track a page, its slider dragged to the foot (the last lines),
+#     its right arrow across the long first line; the status bar at the work area's foot.
 # Screenshots in out\app14.
 import os, re, shutil, sys, time
 
@@ -50,6 +53,32 @@ def bar_titles(text):
     """the titles of the last menu bar AESXCL showed ("AESXCL: menu bar "Notepad" "File" ...")"""
     bars = re.findall(r'^AESXCL: menu bar (.*)$', text, re.M)
     return re.findall(r'"((?:[^"\\]|\\.)*)"', bars[-1]) if bars else []
+
+
+FORM = re.compile(r'^AESXCL: form NotepadForm ".*" at (-?\d+),(-?\d+) (\d+)x(\d+), work (-?\d+),(-?\d+) (\d+)x(\d+)$', re.M)
+STATUS = re.compile(r'^AESXCL: control NotepadForm\.StatusBar \S+ ".*" at (-?\d+),(-?\d+) (\d+)x(\d+)$', re.M)
+BOX, STEP = 19, 18                          # (gem/lib/aes/wframe.h's WF_BOX, WF_STEP)
+
+
+def frame(cur):
+    """a window's parts (wframe.h's wf_layout) for Notepad's kind -- its title, closer, fuller, sizer and both
+    sliders with their arrows: {'up', 'down', 'vtrack', 'left', 'right', 'htrack'} as (x, y, w, h)"""
+    x0, y0, w, h = cur
+    x1, y1 = x0 + w - 1, y0 + h - 1
+    vx, hy = x1 - STEP, y1 - STEP
+    t, bottom = y0 + STEP, hy
+    p = {'up': (vx, t, BOX, BOX), 'down': (vx, bottom - STEP, BOX, BOX)}
+    t, bottom = t + STEP, bottom - STEP
+    p['vtrack'] = (vx, t, BOX, bottom - t + 1)
+    l, right = x0, x1 - STEP
+    p['left'], p['right'] = (l, hy, BOX, BOX), (right - STEP, hy, BOX, BOX)
+    l, right = l + STEP, right - STEP
+    p['htrack'] = (l, hy, right - l + 1, BOX)
+    return p
+
+
+def mid(r):
+    return r[0] + r[2] // 2, r[1] + r[3] // 2
 
 
 EDITOR = re.compile(r'^AESXCL: control NotepadForm\.Editor \S+ ".*" at (-?\d+),(-?\d+) (\d+)x(\d+)$', re.M)
@@ -233,6 +262,90 @@ def main(argv):
         m.keys('ctrl', 'q')
         text = wait_log('notepad2.out', r'^GEM: ended', 30, n0)
         check('Ctrl+Q ends it again', re.search(r'^GEM: ended', text[n0:], re.M), text[-300:])
+
+        # ---- the window's own sliders: Scintilla's view on them (AESXCL's ax_form_scrollbar), none of its own; a
+        # long file (300 lines, the first 405 characters) scrolled by the window's arrows, track and slider ----
+        base0.ssh("{ printf 'long:'; i=0; while [ $i -lt 40 ]; do printf abcdefghij; i=$((i+1)); done; echo; "
+                  "i=2; while [ $i -le 300 ]; do echo \"line $i of the long file\"; i=$((i+1)); done; } > /tmp/np-long.txt",
+                  timeout=60)
+        start(notepad, 'notepad3.out', ' +/tmp/np-long.txt')
+        text = wait_log('notepad3.out', r'^NOTEPAD: ready', 90)
+        text = wait_log('notepad3.out', r'^AESXCL: control NotepadForm\.StatusBar ', 30)
+        time.sleep(2 * base0.SLOW)
+        text = wait_log('notepad3.out', r'^AESXCL: control NotepadForm\.StatusBar ', 5)
+        forms, bars = FORM.findall(text), STATUS.findall(text)
+        cur = [int(n) for n in forms[-1][:4]] if forms else None
+        work = [int(n) for n in forms[-1][4:]] if forms else None
+        own = re.findall(r'^AESXCL: control NotepadForm\.Editor[VH]Bar .*$', text, re.M)
+        check('the window has both sliders (form %s, work %s), the editor no scroll bars of its own (%d)'
+              % (cur, work, len(own)),
+              cur and not own and cur[0] + cur[2] - (work[0] + work[2]) >= STEP
+              and cur[1] + cur[3] - (work[1] + work[3]) >= STEP, text[-600:])
+        sb = [int(n) for n in bars[-1]] if bars else None
+        check('the status bar at the work area\'s foot (%s)' % sb,
+              sb and work and abs(sb[1] + sb[3] - (work[1] + work[3])) <= 1 and sb[2] >= work[2] - 2, text[-400:])
+        p = frame(cur) if cur else None
+        m.pointer(1000, 740)
+        time.sleep(0.5)
+        shot('notepad-sliders')
+
+        def tops(since):
+            t = wait_log('notepad3.out', r'^NOTEPAD: top line ', 10, since)
+            return t, [int(n) for n in re.findall(r'^NOTEPAD: top line (\d+)$', t[since:], re.M)]
+
+        n0 = len(text)
+        if p:
+            click(*mid(p['down']))
+        text, top = tops(n0)
+        check('the window\'s down arrow: a line (top line %s)' % top,
+              top and top[-1] == 1 and
+              re.search(r'^AESXCL: control NotepadForm\.VertScrollBar scrolled to 1$', text[n0:], re.M), text[-400:])
+        n0 = len(text)
+        if p:
+            vt = p['vtrack']
+            click(vt[0] + BOX // 2, vt[1] + vt[3] - 4)     # (the track's foot: below the slider, a page)
+        text, top = tops(n0)
+        check('the window\'s track: a page (top line %s)' % top, top and top[-1] > 10, text[-400:])
+        m.keys('ctrl', 'home')                      # (the keys: the slider back at the top)
+        time.sleep(1)
+        n0 = len(wait_log('notepad3.out', r'^NOTEPAD: top line 0$', 10, n0))
+        if p:
+            vt = p['vtrack']
+            x, y = vt[0] + BOX // 2, vt[1] + 6      # the slider, at the track's top
+            m.pointer(x, y)
+            time.sleep(0.3)
+            m.qmp('input-send-event', events=[{'type': 'btn', 'data': {'down': True, 'button': 'left'}}])
+            time.sleep(0.3)
+            for k in range(1, 9):
+                m.pointer(x, y + (vt[3] + 40) * k // 8)
+                time.sleep(0.15)
+            m.qmp('input-send-event', events=[{'type': 'btn', 'data': {'down': False, 'button': 'left'}}])
+        text, top = tops(n0)
+        check('the window\'s slider dragged to the foot: the last lines (top line %s)' % top,
+              top and top[-1] >= 250 and
+              re.search(r'^AESXCL: control NotepadForm\.VertScrollBar scrolled to \d+$', text[n0:], re.M), text[-400:])
+        n0 = len(text)
+        m.keys('ctrl', 'home')                      # the long first line in sight
+        time.sleep(1)
+        n0 = len(wait_log('notepad3.out', r'^NOTEPAD: top line 0$', 10, n0))
+        for _ in range(3):
+            if p:
+                click(*mid(p['right']))
+            time.sleep(0.3)
+        text = wait_log('notepad3.out', r'^NOTEPAD: x offset [1-9]', 10, n0)
+        xs = [int(n) for n in re.findall(r'^NOTEPAD: x offset (\d+)$', text[n0:], re.M)]
+        check('the window\'s right arrow: across the long line (x offset %s)' % xs,
+              xs and xs[-1] > 0 and
+              re.search(r'^AESXCL: control NotepadForm\.HorzScrollBar scrolled to [1-9]', text[n0:], re.M), text[-400:])
+        m.keys('ctrl', 'end')                       # the foot again, for the picture: its slider at the bottom
+        time.sleep(1)
+        m.pointer(1000, 740)
+        time.sleep(0.5)
+        shot('notepad-scrolled')
+        n0 = len(text)
+        m.keys('ctrl', 'q')
+        text = wait_log('notepad3.out', r'^GEM: ended', 30, n0)
+        check('Ctrl+Q ends it a third time', re.search(r'^GEM: ended', text[n0:], re.M), text[-300:])
         base0.ssh('poweroff')
         m.ended(60)
     finally:

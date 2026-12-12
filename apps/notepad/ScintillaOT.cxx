@@ -13,7 +13,9 @@
 // ax_mouse_clicks), the wheel (OnMouseWheel); the keys the program's
 // form gives it (its KeyPreview: sciview_key, a key of Scintilla's key map --
 // arrows, Home, Ctrl+arrows, Backspace ...; sciview_char, a character typed
-// as UTF-8); two TScrollBars beside it, Scintilla's top line and x offset;
+// as UTF-8); the window's own sliders (AESXCL's ax_form_scrollbar: the GEM
+// window's arrows and sliders; two TScrollBars beside it where the AES's
+// windows have none, X11's and the web's), Scintilla's top line and x offset;
 // the clipboard AESXCL's (otclip.c); the timers sciview_tick's, called by
 // the program's TTimer (which runs on while a button is held: the scroll
 // past an edge while selecting).  What Scintilla asks of the screen while
@@ -144,6 +146,7 @@ public:
 	int busy = 0;                           // in Scintilla's own work: nothing drawn now
 	bool dueBars = false;                   // the scroll bars to be set (Flush)
 	int barsMax = -1, barsPage = -1, barsWidth = -1;
+	bool ownBars = false;                   // TScrollBars of its own (the window has no sliders)
 	bool hShown = true;
 	int clientW = 0, clientH = 0;           // the paint box's size, as Scintilla was last told it
 	cairo_surface_t *back = nullptr;        // Scintilla's picture, the paint box's size
@@ -370,11 +373,16 @@ public:
 			ax_set_large_change(vbar, std::max(barsPage - 1, 1));
 		}
 		ax_set_position(vbar, top);
-		if (hShown == Wrapping()) {
+		if (ownBars && hShown == Wrapping()) {
 			hShown = !Wrapping();
 			ax_set_visible(hbar, hShown);
 		}
-		if (hShown) {
+		if (Wrapping()) {               // nothing across: the window's slider all of its track
+			ax_set_min(hbar, 0);
+			ax_set_max(hbar, 0);
+			ax_set_page_size(hbar, 1);
+			ax_set_position(hbar, 0);
+		} else {
 			const PRectangle rcText = GetTextRectangle();
 			const int page = std::max(static_cast<int>(rcText.Width()), 1);
 			const int charW = std::max(1, static_cast<int>(vs.styles[StyleDefault].aveCharWidth));
@@ -563,18 +571,26 @@ AxControl *i_named(AxKind kind, AxControl *parent, const char *name, const char 
 
 }
 
+// the editor's scroll bars the window's own sliders (the form's, before it is shown): one editor to a window.
+// Where the AES's windows have none, two TScrollBars beside it
 SciView *sciview_create(AxControl *parent, const char *name) {
 	SciView *s = new SciView;
 	ScintillaOT *sci = s->sci = new ScintillaOT(s);
-	sci->hbar = i_named(AX_SCROLLBAR, parent, name, "HBar");
-	ax_set_sb_kind(sci->hbar, AX_SBHORIZONTAL);
-	ax_set_align(sci->hbar, AX_ALBOTTOM);
-	ax_set_tab_stop(sci->hbar, 0);
+	AxControl *form = ax_form_of(parent);
+	sci->hbar = ax_form_scrollbar(form, AX_SBHORIZONTAL);
+	sci->vbar = ax_form_scrollbar(form, AX_SBVERTICAL);
+	if (!sci->hbar || !sci->vbar) {
+		sci->ownBars = true;
+		sci->hbar = i_named(AX_SCROLLBAR, parent, name, "HBar");
+		ax_set_sb_kind(sci->hbar, AX_SBHORIZONTAL);
+		ax_set_align(sci->hbar, AX_ALBOTTOM);
+		ax_set_tab_stop(sci->hbar, 0);
+		sci->vbar = i_named(AX_SCROLLBAR, parent, name, "VBar");
+		ax_set_sb_kind(sci->vbar, AX_SBVERTICAL);
+		ax_set_align(sci->vbar, AX_ALRIGHT);
+		ax_set_tab_stop(sci->vbar, 0);
+	}
 	ax_on_scroll(sci->hbar, i_OnHScroll, s);
-	sci->vbar = i_named(AX_SCROLLBAR, parent, name, "VBar");
-	ax_set_sb_kind(sci->vbar, AX_SBVERTICAL);
-	ax_set_align(sci->vbar, AX_ALRIGHT);
-	ax_set_tab_stop(sci->vbar, 0);
 	ax_on_scroll(sci->vbar, i_OnVScroll, s);
 	sci->pb = ax_create(AX_PAINTBOX, parent, name);
 	ax_set_align(sci->pb, AX_ALCLIENT);

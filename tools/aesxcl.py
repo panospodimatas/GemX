@@ -34,7 +34,7 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import gemx, hostw, pkg  # noqa: E402
 
-COMMIT = '215e5b7917d20358aff40119b333542477d78475'  # AES-X's commit (branch a3: A11 G5, TSplitter's pointer, dialogs without the menu bar)
+COMMIT = '9d0a1bdb7cb51c5b5050ec769bf6b0d014047d47'  # AES-X's commit (branch a3: the form's window's own sliders, ax_form_scrollbar)
 AX_REPO = os.environ.get('AESXCL_REPO', os.path.join(os.path.expanduser('~'), 'ClaudeSpace', 'AES-X'))
 BUILD = os.environ.get('AESXCL_BUILD')
 OUT = os.path.join(BUILD, 'out') if BUILD else os.path.join(gemx.OUT, 'aesxcl')

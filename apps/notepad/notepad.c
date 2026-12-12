@@ -1420,6 +1420,10 @@ static void i_OnNotify(void *data, SciView *sci, const SCNotification *scn)
         break;
     case SCN_UPDATEUI:
         app.status_due = 1;
+        if (scn->updated & SC_UPDATE_V_SCROLL)  /* (the gates': the window's slider moved it, or the keys) */
+            i_trace("top line %s%ld", "", (long)SCI(SCI_GETFIRSTVISIBLELINE, 0, 0));
+        if (scn->updated & SC_UPDATE_H_SCROLL)
+            i_trace("x offset %s%ld", "", (long)SCI(SCI_GETXOFFSET, 0, 0));
         break;
     case SCN_MODIFIED:
         if (app.lines && scn->linesAdded != 0)
