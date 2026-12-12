@@ -37,9 +37,9 @@ def build_etpan(src, obj, dest, env, runner):
     write_if_changed(os.path.join(gen, 'src', 'main', 'libetpan_version.h'),
                      re.sub(r'@(\w+)@', lambda m: ETPAN_API[m.group(1)], ver))
     # libetpan-config.h: cat libetpan-config.h.in | $(CPP) -I. - | sed '/^#/d;/^[ \t]*$/d;s/^@/#/'
-    cc = env['CC'].split()
-    exe = pkg.shutil.which(cc[0], path=env['PATH']) or cc[0]
-    r = subprocess.run([exe] + cc[1:] + ['-E', '-I' + gen, '-x', 'c', os.path.join(src, 'libetpan-config.h.in')],
+    ccl = env['CC'].split()
+    exe = pkg.shutil.which(ccl[0], path=env['PATH']) or ccl[0]
+    r = subprocess.run([exe] + ccl[1:] + ['-E', '-I' + gen, '-x', 'c', os.path.join(src, 'libetpan-config.h.in')],
                        env=env, capture_output=True, text=True)
     if r.returncode:
         sys.exit('mail: libetpan-config.h: %s' % r.stderr[-1500:])

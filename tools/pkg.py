@@ -1595,6 +1595,9 @@ def tool_env():
         'ac_cv_func_malloc_0_nonnull': 'yes', 'ac_cv_func_realloc_0_nonnull': 'yes',
     })
     os.makedirs(e['TMPDIR'], exist_ok=True)
+    # Windows' programs too (win_flex's ~flex_out_main_N files: two architectures' Mesa builds at once clashed in
+    # the user's %TEMP%, X27)
+    e['TEMP'] = e['TMP'] = e['TMPDIR'].replace('/', '\\')
     return e
 
 
