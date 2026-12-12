@@ -206,6 +206,10 @@ def builtins():
         f = '-march=armv6kz -mfpu=vfpv2 -mfloat-abi=hard'
         # (its new double-precision assembly needs ARMv6T2's movw: the C helpers instead; VFP does them anyway)
         extra = ['-DCMAKE_C_FLAGS=' + f, '-DCMAKE_ASM_FLAGS=' + f, '-DCOMPILER_RT_ARM_OPTIMIZED_FP=OFF']
+    if arch.ARCH == 'i386':
+        # (X27e) i386's uint64_t is 4-byte aligned in memory, so clang makes OpenSSL's __atomic_load(&u64) a call to
+        # the generic helper: compiler-rt's atomic.c in the builtins, lock-free for 8 bytes (CMPXCHG8B), not -latomic
+        extra = ['-DCOMPILER_RT_EXCLUDE_ATOMIC_BUILTIN=OFF']
     cmake_cross(os.path.join(top, 'compiler-rt', 'lib', 'builtins'), os.path.join(arch.OBJ, 'builtins'),
                 ['-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON', '-DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=ON',
                  '-DCMAKE_INSTALL_PREFIX=' + RESOURCE.replace('\\', '/')] + extra, target=target)
@@ -262,6 +266,8 @@ if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else 'all'
     if what == 'diff-musl':
         diff_musl()
+    if not os.path.exists(os.path.join(hostw.LLVMW, 'gxwrap.exe')):
+        hostw.build_wrap()          # (RISC-V's own wrappers, host\llvmw-all: clang on PATH is llvm-mingw's otherwise, D52)
     # the order matters: compiler-rt needs musl's headers, musl's libc.so needs compiler-rt
     if what in ('headers', 'all'):
         headers()

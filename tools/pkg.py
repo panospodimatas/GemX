@@ -304,6 +304,9 @@ RECIPES = {
                           '-Dmesa-clc=auto'],                                         # (the Pi 4's V3D and VC4)
         'meson_arm': ['-Dgallium-drivers=vc4,softpipe', '-Dvulkan-drivers=', '-Dllvm=disabled',
                       '-Dmesa-clc=auto'],                                             # (the Pi 1 to 3's VC4, D37)
+        # (X27e: the 32-bit PC's Pentium M era -- i915 for the GMA 900/950, r300 for the Radeon 9500 to X1950)
+        'meson_i386': ['-Dgallium-drivers=i915,r300,softpipe', '-Dvulkan-drivers=', '-Dllvm=disabled',
+                       '-Dmesa-clc=auto'],
         'mesa_tools_x86_64': True,
         'deps': ['libdrm'], 'deps_x86_64': ['llvm', 'vulkan-loader', 'libelf']},
     # X26a: GemX's LLVM for Mesa (llvmpipe, lavapipe): tools/devkit.py's libLLVM.so.23.1 in /System/lib, now the
@@ -924,6 +927,8 @@ def build_ffmpeg(src, obj, dest, env, runner):
             '--enable-shared', '--disable-static', '--disable-debug', '--disable-stripping', '--disable-doc',
             '--disable-x86asm', '--disable-autodetect', '--enable-vaapi', '--enable-libdrm', '--enable-zlib',
             '--enable-pthreads', '--disable-ffplay']
+    if arch.ARCH == 'i386':
+        args += ['--enable-pic', '--disable-asm']   # (its i386 inline assembly isn't PIC: text relocations, X27e)
     if arch.ARCH == 'arm':
         args.append('--enable-v4l2-m2m')    # (the Pis' VideoCore by bcm2835-codec: h264_v4l2m2m and the rest, X18d2)
     runner([os.path.join(hostw.BIN, 'busybox.exe'), 'sh', '-c', '%s/configure %s' % (rel, ' '.join(
