@@ -153,6 +153,8 @@ def llvm():
         '-DCLANG_DEFAULT_RTLIB=compiler-rt', '-DCLANG_DEFAULT_UNWINDLIB=libunwind',
         '-DCLANG_DEFAULT_CXX_STDLIB=libc++', '-DCLANG_DEFAULT_LINKER=lld', '-DCLANG_DEFAULT_PIE_ON_LINUX=ON',
         '-DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=OFF'], destdir=out, keep=True)
+    # the back ends it was built for, read by add(): an LLVM built before B10c (the machine's alone) in the folder
+    open(os.path.join(out, 'targets'), 'w', newline='\n').write(TARGETS + '\n')
     print('devkit: LLVM %s, clang and lld in %s' % (VER, out))
 
 
@@ -164,6 +166,10 @@ def add(stage, spec, gem_out):
     llvm_out = os.path.join(DEST, 'llvm', 'usr')
     if not os.path.isdir(llvm_out):
         die('no %s (py -I tools\\devkit.py)' % llvm_out)
+    stamp = os.path.join(DEST, 'llvm', 'targets')
+    built = open(stamp).read().strip() if os.path.exists(stamp) else 'the machine\'s alone (before B10c)'
+    if built != TARGETS:
+        die('%s is LLVM for %s, not %s: py -I tools\\devkit.py again' % (DEST, built, TARGETS))
     sb = os.path.join(stage, 'System')
 
     def copy(src, rel, mode=0o644):
