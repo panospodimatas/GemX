@@ -167,3 +167,10 @@ ul.ticks { list-style: none; padding: 0; margin: 14px 0 0; }
 ul.ticks li { padding-left: 26px; position: relative; margin: 6px 0; color: var(--muted); }
 ul.ticks li::before { content: "\25B8"; position: absolute; left: 4px; color: var(--green); }
 ul.ticks li strong { color: var(--text); }
+.demos { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin-top: 28px; }
+.demo { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); overflow: hidden; }
+.demo:hover { border-color: var(--green); text-decoration: none; }
+.demo img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #f3f3f3; border-bottom: 1px solid var(--line); }
+.demo b { display: block; padding: 14px 16px 4px; font-size: 18px; color: var(--green); }
+.demo b::after { content: " \2192"; }
+.demo span { display: block; padding: 0 16px 16px; color: var(--muted); font-size: 15px; }
