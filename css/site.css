@@ -46,8 +46,9 @@ header.bar .wrap { display: flex; align-items: center; gap: 24px; height: 58px; 
 .brand img { width: 28px; height: 28px; image-rendering: pixelated; }
 .brand b { color: var(--green); }
 nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
-nav a { color: var(--muted); }
+nav a { color: var(--muted); white-space: nowrap; }
 nav a:hover { color: var(--text); text-decoration: none; }
+@media (max-width: 960px) { nav { gap: 14px; font-size: 14px; } }
 @media (max-width: 760px) { nav { display: none; } }
 
 /* the hero */
