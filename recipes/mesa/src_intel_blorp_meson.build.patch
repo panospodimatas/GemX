@@ -1,6 +1,7 @@
 NetBSD edition (N12): Mesa without LLVM -- no mesa_clc, crocus's one OpenCL helper hand-written
 (src/intel/blorp/gemx, from the bare-metal edition); win_flex's Windows compatibility only for programs for
-Windows (the NetBSD edition's run on NetBSD).
+Windows (the NetBSD edition's run on NetBSD).  X26a: the PC's Mesa has LLVM and the build machine's mesa_clc
+(-Dmesa-clc=system), so Mesa's own blorp_shaders.cl there.
 
 --- a/src/intel/blorp/meson.build
 +++ b/src/intel/blorp/meson.build
@@ -8,7 +9,7 @@ Windows (the NetBSD edition's run on NetBSD).
  # Copyright © 2017 Intel Corporation
  # SPDX-License-Identifier: MIT
  
-+if not with_clc
++if not with_clc and get_option('mesa-clc') != 'system'
 +  # NetBSD edition: no mesa_clc -- blorp_shaders.cl's functions as NIR builder code (gemx/blorp_shaders.h says why)
 +  idep_blorp_shaders = declare_dependency(
 +    sources : files('gemx/blorp_shaders.c'),

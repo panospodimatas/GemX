@@ -1,0 +1,15 @@
+X26a: mesa_clc runs on the Windows build machine (tools/mesaclc.py): its SPIR-V written as binary, not text --
+Windows' text mode makes each 0x0a byte 0x0d 0x0a, and vtn_bindgen2 then reads a broken module.
+
+--- a/src/compiler/clc/mesa_clc.c
++++ b/src/compiler/clc/mesa_clc.c
+@@ -180,7 +180,8 @@
+       return 1;
+    }
+ 
+-   FILE *fp = fopen(outfile, "w");
++   /* GemX (X26a): binary, for mesa_clc built for Windows */
++   FILE *fp = fopen(outfile, "wb");
+    fwrite(final_spirv.data, final_spirv.size, 1, fp);
+    fclose(fp);
+ 

@@ -33,7 +33,7 @@ GEMX = 'gemx'
 CPORTS = {'openssl': 'openssl3', 'expat': 'libexpat', 'libffi': 'libffi8', 'gtk3': 'gtk+3', 'wpe': 'wpewebkit',
           'gumbo': 'gumbo-parser', 'claws': 'claws-mail'}
 # the parts cports has not (their sources' own words)
-SPDX = {GEMX: 'GPL-2.0-or-later', 'llvm-runtime': 'Apache-2.0 WITH LLVM-exception', 'musl': 'MIT',
+SPDX = {GEMX: 'GPL-2.0-or-later', 'llvm-runtime': 'Apache-2.0 WITH LLVM-exception', 'llvm': 'Apache-2.0 WITH LLVM-exception', 'musl': 'MIT',
         'goffice': 'GPL-2.0-only OR GPL-3.0-only', 'gnumeric': 'GPL-2.0-only OR GPL-3.0-only',
         'wv': 'GPL-2.0-or-later', 'abiword': 'GPL-2.0-or-later', 'libetpan': 'BSD-3-Clause',
         'tzdata': 'Apache-2.0', 'claws': 'GPL-3.0-or-later',
@@ -225,7 +225,11 @@ def parts(names=None):
         top = os.path.join(hostw.GEMX, 'src', 'llvm-project-%s.src' % sysroot.LLVM_VER)
         files = [(os.path.join(top, d, 'LICENSE.TXT'), d + '/LICENSE.TXT') for d in ('libcxx', 'libcxxabi', 'libunwind')]
         out.append(Part('llvm-runtime', SPDX['llvm-runtime'], files, pin_files('llvm')))
-    for n in recipe_closure([n for n in names if n not in OWN]):
+    if 'llvm' in names:                     # (X26a: libLLVM, the devkit's build of the pinned LLVM: no source of its own)
+        import sysroot
+        top = os.path.join(hostw.GEMX, 'src', 'llvm-project-%s.src' % sysroot.LLVM_VER)
+        out.append(Part('llvm', SPDX['llvm'], [(os.path.join(top, 'llvm', 'LICENSE.TXT'), 'LICENSE.TXT')], pin_files('llvm')))
+    for n in recipe_closure([n for n in names if n not in OWN and n != 'llvm']):
         if pkg.RECIPES[n]['style'] == 'cports-files':       # (files of cports' own tree: musl-bsd-headers)
             out.append(Part(n, cports_spdx(n), cports_files(n), pin_files('cports'), "from cports' tree"))
             continue

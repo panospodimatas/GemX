@@ -61,7 +61,7 @@ gemx-fonts      /System/Fonts/NOTOSANS.TTF /System/Fonts/UNIFONT.OTF /System/Fon
 
 # X5: GEM
 libpciaccess    /System/lib/libpciaccess.so.0
-libdrm          x86_64:/System/lib/libdrm_intel.so.1
+libdrm          x86_64:/System/lib/libdrm_intel.so.1 x86_64:/System/lib/libdrm_amdgpu.so.1 x86_64:/System/share/libdrm/amdgpu.ids
 alsa-lib        /System/lib/libasound.so.2 /System/share/alsa/alsa.conf /System/share/alsa/cards/HDA-Intel.conf
 
 # X6: GTK 3 on GEM
@@ -79,7 +79,11 @@ gemx-tvision    /System/lib/libtvision.so.0 tvdemo tvedit tvhello /System/share/
 gemx-aesxcl     /System/GEM/lib/libaesxcl.so.0 /System/GEM/lib/libaxcode.so.0 /System/GEM/Applications/Notepad.axf/Notepad.prg /System/GEM/Applications/NetSurf.axf/NetSurf.prg
 
 # X7: the GPU
-mesa            /System/lib/libEGL.so.1 /System/lib/libGLESv2.so.2 /System/lib/libgbm.so.1 /System/lib/gbm/dri_gbm.so
+# (X26a, the PC: GemX's LLVM -- the Developer component's clang links the same --, Vulkan's loader, libelf: AMD's)
+x86_64:llvm     /System/lib/libLLVM.so.23.1
+x86_64:vulkan-loader /System/lib/libvulkan.so.1
+x86_64:libelf   /System/lib/libelf.so.1
+mesa            /System/lib/libEGL.so.1 /System/lib/libGLESv2.so.2 /System/lib/libgbm.so.1 /System/lib/gbm/dri_gbm.so x86_64:/System/lib/libvulkan_lvp.so x86_64:/System/lib/libvulkan_intel.so x86_64:/System/lib/libvulkan_intel_hasvk.so x86_64:/System/lib/libvulkan_radeon.so x86_64:/System/share/vulkan/icd.d/lvp_icd.x86_64.json
 libva           /System/lib/libva.so.2
 ffmpeg          ffmpeg ffprobe /System/lib/libavcodec.so.62
 x86_64:intel-vaapi-driver /System/lib/dri/i965_drv_video.so

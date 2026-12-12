@@ -5,18 +5,21 @@
 #   py -I tests\qemu\gl0.py [DISK]
 #
 # A copy of the base0 disk boots under QEMU with its virtio GPU (KMS, no 3D: QEMU on Windows has no
-# virgl), so Mesa draws on softpipe, the CPU -- the same EGL and GL as the Mac mini's crocus, which
-# mac0 checks on the machine.  Over SSH, as the first person (tests/gpu, built here):
+# virgl), so Mesa draws on the CPU -- llvmpipe on the PC (X26a: LLVM's code for each shader), softpipe on the
+# Pis -- the same EGL and GL as the Mac mini's crocus, which mac0 checks on the machine.  Over SSH, as the first
+# person (tests/gpu, built here):
 #   - drminfo: the DRM device, virtio_gpu's;
-#   - egltri: GL ES without a window (EGL's surfaceless platform), softpipe its renderer, a triangle
+#   - egltri: GL ES without a window (EGL's surfaceless platform), llvmpipe (softpipe) its renderer, a triangle
 #     drawn into a framebuffer object and read back;
+#   - vkcompute (the PC, X26a): Vulkan through the loader, lavapipe the device, a compute shader (vkcompute.comp,
+#     its SPIR-V by the build machine's glslangValidator) squaring a million values, read back and checked;
 #   - GEM.PRG /X glwin: Mesa's gemx platform (recipes/mesa) -- a window surface on a GEM window, a lit
 #     cube turning, eglSwapBuffers putting each frame on the window's visible rectangles (libaes's
 #     ot_egl_window_present): the window's work area on QEMU's screen holds the cube's blues and the
 #     clear colour, the desktop around it untouched;
 #   - the window closed by its closer: glwin ends, GEM.PRG /X with it.
 # (The NetBSD edition's FFmpeg part comes with video, vid0.)  A screenshot of the window is kept in out\gl0.
-import os, re, shutil, sys, time
+import os, re, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -26,6 +29,8 @@ import base0, gem0a, gemx  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'gl0')
 GEM = '/System/GEM/libexec/GEM.PRG'
+PC = base0.ARCH == 'x86_64'
+CPU_GL = 'llvmpipe' if PC else 'softpipe'           # (X26a: Mesa with LLVM on the PC)
 
 checks = []
 
@@ -62,6 +67,13 @@ def main(argv):
                                     ['-lEGL', '-lGLESv2', '-lm']),
              'glwin': gemx.program([os.path.join(t, 'glwin.c')], os.path.join(OUT, 'glwin'),
                                    gem_libs + ['-lEGL', '-lGLESv2', '-lm'], flags=gemx.gem_flags())}
+    if PC:                                  # (X26a: the compute shader's SPIR-V by the build machine's glslang)
+        import mesaclc
+        hdr = os.path.join(OUT, 'vkcompute.h')
+        subprocess.run([os.path.join(mesaclc.PREFIX, 'bin', 'glslangValidator.exe'), '-V', '--quiet', '--vn',
+                        'vkcompute_spv', '-o', hdr, os.path.join(t, 'vkcompute.comp')], check=True)
+        progs['vkcompute'] = gemx.program([os.path.join(t, 'vkcompute.c')], os.path.join(OUT, 'vkcompute'),
+                                          ['-lvulkan'], flags=['-I' + OUT])
     disk = os.path.join(base0.OUT, 'run.img')
     shutil.copyfile(src, disk)
     shutil.copy(base0.VARS, os.path.join(base0.OUT, 'efivars.fd'))
@@ -81,17 +93,26 @@ def main(argv):
 
         r, out = base0.ssh('cd /tmp; ~/gpu/egltri 192 128', timeout=180 * base0.SLOW)
         open(os.path.join(OUT, 'egltri.log'), 'w', encoding='utf-8').write(out)
-        check('egltri: GL ES on softpipe, a triangle drawn into a framebuffer object and read back',
-              r == 0 and 'egltri: PASS' in out and re.search(r'GL_RENDERER softpipe', out), out[-400:])
+        check('egltri: GL ES on %s, a triangle drawn into a framebuffer object and read back' % CPU_GL,
+              r == 0 and 'egltri: PASS' in out and re.search(r'GL_RENDERER ' + CPU_GL, out), out[-400:])
         if r == 0:
             print('gl0:      %s' % next((l for l in out.split('\n') if 'frames in' in l), ''))
+
+        if PC:                              # Vulkan: the loader, lavapipe, a compute shader (X26a)
+            r, out = base0.ssh('cd /tmp; ~/gpu/vkcompute', timeout=180 * base0.SLOW)
+            open(os.path.join(OUT, 'vkcompute.log'), 'w', encoding='utf-8').write(out)
+            check('vkcompute: Vulkan through the loader, lavapipe its device',
+                  re.search(r'^vkcompute: device 0: llvmpipe', out, re.M), out[-400:])
+            check('vkcompute: a compute shader squared 1048576 values, read back',
+                  r == 0 and 'vkcompute: PASS' in out and '1048576 values, 0 wrong' in out, out[-400:])
+            print('gl0:      %s' % next((l for l in out.split('\n') if ' wrong, ' in l), ''))
 
         # GL in a GEM window
         log = '/tmp/glwin.out'
         base0.ssh('cd /tmp; (%s /X ~/gpu/glwin +0 > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, log), timeout=30)
         text = wait_for(log, r'^glwin: EGL', 120)
-        check("glwin: a window surface on a GEM window (Mesa's gemx platform, softpipe)",
-              re.search(r'^glwin: EGL 1\.5, softpipe, window \d+', text, re.M), text[-400:])
+        check("glwin: a window surface on a GEM window (Mesa's gemx platform, %s)" % CPU_GL,
+              re.search(r'^glwin: EGL 1\.5, ' + CPU_GL + r'\b.*, window \d+', text, re.M), text[-400:])
         time.sleep(4 * base0.SLOW)
         m.pointer(1000, 740)
         w, h, at = m.screendump(os.path.join(OUT, 'glwin.ppm'))
@@ -118,7 +139,7 @@ def main(argv):
         check('the closer clicked: glwin ended, GEM.PRG /X with it', frames and re.search(r'^GEM: ended', text, re.M),
               text[-400:])
         if frames:
-            print('gl0:      %s frames, %s ms a frame on softpipe' % (frames.group(1), frames.group(3)))
+            print('gl0:      %s frames, %s ms a frame on %s' % (frames.group(1), frames.group(3), CPU_GL))
         base0.ssh('poweroff')
         m.ended(60)
     finally:

@@ -221,8 +221,9 @@ RECIPES = {
     'libdrm': {'style': 'meson', 'meson': ['-Dudev=false', '-Dvalgrind=disabled', '-Dtests=false',
                                            '-Dradeon=disabled', '-Damdgpu=disabled', '-Dnouveau=disabled',
                                            '-Dvmwgfx=disabled', '-Dman-pages=disabled', '-Dcairo-tests=disabled'],
-               'meson_x86_64': ['-Dintel=enabled', '-Dnouveau=enabled'],  # (the Mac mini's Intel GPU; NVIDIA's: the
-                                                                          # MacBook Air 2010's GeForce 320M)
+               'meson_x86_64': ['-Dintel=enabled', '-Dnouveau=enabled',   # (the Mac mini's Intel GPU; NVIDIA's: the
+                                '-Damdgpu=enabled'],                      # MacBook Air 2010's GeForce 320M; AMD's
+                                                                          # radeonsi and radv, X26a)
                'meson_aarch64': ['-Dintel=disabled', '-Dvc4=enabled'],    # (the Pi 4's VideoCore)
                'meson_arm': ['-Dintel=disabled', '-Dvc4=enabled'],        # (the 32-bit Pis' VideoCore IV, X18)
                 'deps': ['libpciaccess']},
@@ -272,22 +273,50 @@ RECIPES = {
                                             '--disable-static'] + NLS_ON,       # (its translations, 2026-11-22)
            'deps': ['glib', 'slang', 'libssh2', 'e2fsprogs']},
     # ---- X7: the GPU ----
-    # Mesa without LLVM (the NetBSD edition's options, N12): crocus and softpipe, EGL with the gemx platform (GL in GEM
-    # windows: recipes/mesa, the NetBSD edition's patches -- crocus's OpenCL helper hand-written, no mesa_clc), GLES, GBM
+    # Mesa (the NetBSD edition's options, N12): EGL with the gemx platform (GL in GEM windows: recipes/mesa, the NetBSD
+    # edition's patches), GLES, GBM.  The Pis without LLVM: their own drivers and softpipe.
+    # X26a (G1), the PC: every PC GPU's driver -- GL iris (Intel Gen8 on), crocus (Gen4-Gen8: the Mac mini's HD 5000),
+    # radeonsi (AMD GCN on, its shaders by ACO: GemX's LLVM has no AMDGPU back end), nouveau (NV30 to Ampere, the
+    # MacBook Air's 320M an NV50), zink (GL on Vulkan), llvmpipe (the CPU, with LLVM: QEMU's GL), softpipe; Vulkan anv
+    # (Intel Gen9 on), hasvk (Gen7-Gen8: the Mac mini's Haswell), radv (AMD), lavapipe (the CPU).  LLVM is GemX's
+    # libLLVM.so.23.1 (the llvm package, tools/llvmconfig.py answering for it); the OpenCL C shaders of iris, anv and
+    # hasvk by the build machine's mesa_clc and vtn_bindgen2, the Vulkan drivers' GLSL by its glslangValidator
+    # (tools/mesaclc.py).  No RTTI: GemX's LLVM is built without -- so llvmpipe on LLVM's MCJIT (its ORC JIT code wants
+    # dynamic_cast).
     'mesa': {'style': 'meson', 'meson': [
-        '-Db_ndebug=true', '-Dvulkan-drivers=', '-Dplatforms=gemx',
+        '-Db_ndebug=true', '-Dplatforms=gemx',
         '-Degl-native-platform=gemx', '-Degl=enabled', '-Dgles1=disabled', '-Dgles2=enabled', '-Dopengl=true',
-        '-Dglx=disabled', '-Dgbm=enabled', '-Dglvnd=disabled', '-Dllvm=disabled', '-Dshader-cache=disabled',
+        '-Dglx=disabled', '-Dgbm=enabled', '-Dglvnd=disabled', '-Dshader-cache=disabled',
         '-Dzstd=disabled', '-Dxmlconfig=disabled', '-Dexpat=disabled', '-Dvalgrind=disabled',
         '-Dlibunwind=disabled', '-Dlmsensors=disabled', '-Dbuild-tests=false', '-Dtools=', '-Dgallium-va=disabled',
-        '-Dgallium-extra-hud=false', '-Dmicrosoft-clc=disabled', '-Dmesa-clc=auto', '-Dintel-rt=disabled',
+        '-Dgallium-extra-hud=false', '-Dmicrosoft-clc=disabled', '-Dintel-rt=disabled',
         '-Dzlib=disabled', '-Dspirv-tools=disabled', '-Dexecmem=false', '-Dselinux=false',
         '-Dvideo-codecs=', '-Dperfetto=false', '-Ddisplay-info=disabled'],
-        'meson_x86_64': ['-Dgallium-drivers=crocus,nouveau,softpipe', '-Dintel-elk=true'],   # (Haswell's crocus;
-                                                                     # nouveau: NV30 to Ampere, the MacBook Air's 320M an NV50)
-        'meson_aarch64': ['-Dgallium-drivers=v3d,vc4,softpipe'],                     # (the Pi 4's V3D and VC4)
-        'meson_arm': ['-Dgallium-drivers=vc4,softpipe'],                             # (the Pi 1 to 3's VC4, D37)
-        'deps': ['libdrm']},
+        'meson_x86_64': ['-Dgallium-drivers=iris,crocus,radeonsi,nouveau,zink,llvmpipe,softpipe',
+                         '-Dvulkan-drivers=intel,intel_hasvk,amd,swrast', '-Dintel-elk=true',
+                         '-Dllvm=enabled', '-Dshared-llvm=enabled', '-Dllvm-orcjit=false', '-Damd-use-llvm=false',
+                         '-Dcpp_rtti=false', '-Dmesa-clc=system', '-Dprecomp-compiler=system'],
+        # (the NetBSD edition's way: no LLVM, so no mesa_clc -- crocus's OpenCL helper hand-written)
+        'meson_aarch64': ['-Dgallium-drivers=v3d,vc4,softpipe', '-Dvulkan-drivers=', '-Dllvm=disabled',
+                          '-Dmesa-clc=auto'],                                         # (the Pi 4's V3D and VC4)
+        'meson_arm': ['-Dgallium-drivers=vc4,softpipe', '-Dvulkan-drivers=', '-Dllvm=disabled',
+                      '-Dmesa-clc=auto'],                                             # (the Pi 1 to 3's VC4, D37)
+        'mesa_tools_x86_64': True,
+        'deps': ['libdrm'], 'deps_x86_64': ['llvm', 'vulkan-loader', 'libelf']},
+    # X26a: GemX's LLVM for Mesa (llvmpipe, lavapipe): tools/devkit.py's libLLVM.so.23.1 in /System/lib, now the
+    # system's (the Developer component's clang links the same file), and its headers for the build
+    'llvm': {'style': 'custom', 'nosrc': True},
+    # X26a: libelf (elfutils' alone) for radeonsi and radv
+    'libelf': {'style': 'custom', 'pin': ('host', 'elfutils'), 'deps': ['zlib-ng']},
+    # X26a: Vulkan's loader, libvulkan.so.1: the drivers' lists in /usr/share/vulkan/icd.d (/System/share); no X11,
+    # Wayland or DirectFB surfaces (a GEM window's Vulkan comes later), its headers for the build alone
+    'vulkan-headers': {'style': 'cmake', 'cmake': ['-DVULKAN_HEADERS_ENABLE_MODULE=OFF',
+                                                   '-DVULKAN_HEADERS_ENABLE_TESTS=OFF'],
+                       'remove': ['usr/share/vulkan/registry']},
+    'vulkan-loader': {'style': 'cmake', 'cmake': [
+        '-DCMAKE_BUILD_TYPE=Release', '-DBUILD_TESTS=OFF', '-DBUILD_WSI_XCB_SUPPORT=OFF', '-DBUILD_WSI_XLIB_SUPPORT=OFF',
+        '-DBUILD_WSI_WAYLAND_SUPPORT=OFF', '-DBUILD_WSI_DIRECTFB_SUPPORT=OFF', '-DLOADER_CODEGEN=OFF'],
+        'deps': ['vulkan-headers']},
     # video (cports' options, no X11, GLX or Wayland): VA-API's library and FFmpeg on it (tools/pkg.py's build_ffmpeg)
     'libva': {'style': 'meson', 'meson': ['-Dwith_x11=no', '-Dwith_glx=no', '-Dwith_wayland=no', '-Denable_docs=false'],
               'ldflags': ['-Wl,--undefined-version'], 'deps': ['libdrm']},
@@ -805,6 +834,72 @@ def build_emutos(src, obj, dest, env, runner):
     put(dest, 'usr/share/hatari/tos.img', open(os.path.join(top, 'etos1024k.img'), 'rb').read())
     for f in ('doc/license.txt', 'doc/authors.txt', 'readme.txt'):
         put(dest, 'usr/share/hatari/emutos/' + os.path.basename(f), open(os.path.join(top, *f.split('/')), 'rb').read())
+
+
+def build_libelf(src, obj, dest, env, runner):
+    """X26a: elfutils 0.193's libelf alone (the host tools' pinned tarball), libelf.so.1 -- radeonsi and radv
+    read and write their shader binaries with it; its sources from libelf/Makefile.am, recipes/libelf/config.h
+    for musl, zlib for compressed sections (zstd's off)"""
+    import re
+    am = open(os.path.join(src, 'libelf', 'Makefile.am'), encoding='utf-8').read()
+    m = re.search(r'^libelf_a_SOURCES\s*=\s*((?:.*\\\n)*.*)', am, re.M)
+    sources = [os.path.join(src, 'libelf', s) for s in m.group(1).replace('\\\n', ' ').split()]
+    sources.append(os.path.join(src, 'lib', 'eu-search.c'))
+    fw = lambda p: p.replace('\\', '/')
+    so = os.path.join(obj, 'libelf.so.1')
+    cc = env['CC'].split()
+    cmd = (cc + env['CFLAGS'].split() + ['-std=gnu11', '-fPIC', '-shared', '-w', '-DHAVE_CONFIG_H', '-DPIC',
+                                          '-I' + fw(os.path.join(REPO, 'recipes', 'libelf')),
+                                          '-I' + fw(os.path.join(src, 'libelf')), '-I' + fw(os.path.join(src, 'lib'))]
+           + env['LDFLAGS'].split() + ['-Wl,-soname,libelf.so.1', '-Wl,--no-undefined']
+           + [fw(s) for s in sources] + ['-lz', '-o', fw(so)])
+    runner(cmd, obj)
+    put(dest, 'usr/lib/libelf.so.1', open(so, 'rb').read())
+    link(dest, 'usr/lib/libelf.so', 'libelf.so.1')
+    for h in ('libelf.h', 'gelf.h', 'nlist.h'):
+        put(dest, 'usr/include/' + h, open(os.path.join(src, 'libelf', h), 'rb').read())
+    put(dest, 'usr/lib/pkgconfig/libelf.pc', (
+        'prefix=/usr\nexec_prefix=${prefix}\nlibdir=${prefix}/lib\nincludedir=${prefix}/include\n\n'
+        'Name: libelf\nDescription: elfutils libelf library to read and write ELF files\nVersion: 0.193\n'
+        'Libs: -L${libdir} -lelf\nCflags: -I${includedir}\nRequires.private: zlib\n').encode())
+    print('pkg: libelf: libelf.so.1 (%d sources)' % len(sources))
+
+
+def build_llvm(src, obj, dest, env, runner):
+    """X26a: tools/devkit.py's libLLVM.so.23.1 as the system's (Mesa's llvmpipe and lavapipe link it), with the
+    headers a build against it needs -- the source's and those its cross build generated (llvm/Config ...), from a
+    build folder of the same back ends, the newest -- and LLVM's component table for tools/llvmconfig.py"""
+    import devkit, glob, re
+    so = os.path.join(devkit.DEST, 'llvm', 'usr', 'lib', devkit.LIBS[0])
+    if not os.path.exists(so):
+        die('no %s (py -I tools\\devkit.py llvm)' % so)
+    data = open(so, 'rb').read()
+
+    def targets(d):
+        c = os.path.join(d, 'CMakeCache.txt')
+        m = re.search(r'^LLVM_TARGETS_TO_BUILD:STRING=(.*)$', open(c).read(), re.M) if os.path.exists(c) else None
+        return m.group(1).strip() if m else None
+    built_in = sorted((d for d in glob.glob(os.path.join(arch.OBJ, 'llvm-gemx*'))
+                       if targets(d) == devkit.TARGETS and os.path.exists(os.path.join(d, 'lib', devkit.LIBS[0]))),
+                      key=lambda d: os.path.getmtime(os.path.join(d, 'lib', devkit.LIBS[0])))
+    if not built_in:
+        die('no build folder of LLVM for %s in %s (py -I tools\\devkit.py llvm)' % (devkit.TARGETS, arch.OBJ))
+    top = devkit.full_src()
+    put(dest, 'usr/lib/' + devkit.LIBS[0], data)
+    for n in ('libLLVM.so', 'libLLVM-%s.so' % devkit.MAJOR):
+        link(dest, 'usr/lib/' + n, devkit.LIBS[0])
+    for base, subs in ((os.path.join(top, 'llvm', 'include'), ('llvm', 'llvm-c')),
+                       (os.path.join(built_in[-1], 'include'), ('llvm',))):
+        for sub in subs:
+            for root, _, files in os.walk(os.path.join(base, sub)):
+                for f in files:
+                    if f.endswith(('.h', '.def', '.inc', '.modulemap')):
+                        p = os.path.join(root, f)
+                        put(dest, 'usr/include/' + os.path.relpath(p, base).replace('\\', '/'), open(p, 'rb').read())
+    table = open(os.path.join(built_in[-1], 'tools', 'llvm-config', 'LibraryDependencies.inc'), encoding='utf-8').read()
+    names = re.findall(r'^\{ "([a-z0-9-]+)"', table, re.M)
+    open(os.path.join(DEST, 'llvm.components'), 'w', newline='\n').write('\n'.join(names) + '\n')
+    print('pkg: llvm: %s (%s), %d components' % (devkit.LIBS[0], os.path.basename(built_in[-1]), len(names)))
 
 
 def build_ca(src, obj, dest, env, runner):
@@ -1335,7 +1430,7 @@ CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-cer
           'wv': lambda *a: __import__('abiword').build_wv(*a),
           'abiword': lambda *a: __import__('abiword').build_abiword(*a),
           'libetpan': lambda *a: __import__('mail').build_etpan(*a), 'tzdata': build_tzdata, 'hwdata': build_hwdata,
-          'libcap': build_libcap}
+          'libcap': build_libcap, 'llvm': build_llvm, 'libelf': build_libelf}
 
 
 def die(msg):
@@ -1357,17 +1452,33 @@ MESON = [os.path.join('D:\\claudelocal', 'tools-venv', 'mesa', 'Scripts', 'pytho
          os.path.join(HERE, 'mesonw.py')]
 
 
-def meson_cross(env, path, props=None):
+def mesa_tools():
+    """X26a: Mesa's extra programs -- the cross file's llvm-config (tools/llvmconfig.py for GemX's LLVM, the llvm
+    package's) and the build machine's mesa_clc, vtn_bindgen2 and glslangValidator (tools/mesaclc.py)"""
+    import mesaclc
+    fw = lambda p: p.replace('\\', '/')
+    for n in ('mesa_clc', 'vtn_bindgen2', 'glslangValidator'):
+        if not os.path.exists(os.path.join(mesaclc.PREFIX, 'bin', n + '.exe')):
+            die('no %s.exe (py -I tools\\mesaclc.py)' % n)
+    comps = os.path.join(DEST, 'llvm.components')
+    cross = "llvm-config = ['%s', '-I', '%s', '--sysroot=%s', '--components-file=%s']\n" % (
+        fw(sys.executable), fw(os.path.join(HERE, 'llvmconfig.py')), fw(S), fw(comps))
+    native = ''.join("%s = '%s'\n" % (n, fw(os.path.join(mesaclc.PREFIX, 'bin', n + '.exe')))
+                     for n in ('mesa_clc', 'vtn_bindgen2', 'glslangValidator'))
+    return cross, native
+
+
+def meson_cross(env, path, props=None, bins=''):
     """A meson cross file for GEMX_ARCH's linux-musl from the same compilers and flags; props: a recipe's
-    answers to run-time checks (GLib's), as [properties]."""
+    answers to run-time checks (GLib's), as [properties]; bins: more [binaries] lines (Mesa's llvm-config)."""
     q = lambda words: '[' + ', '.join("'%s'" % w for w in words) + ']'
     cc, cxx = env['CC'].split(), env['CXX'].split()
     text = ('[binaries]\nc = %s\ncpp = %s\nar = \'llvm-ar\'\nstrip = \'llvm-strip\'\nnm = \'llvm-nm\'\n'
-            'pkg-config = \'%s\'\n%s\n[properties]\nneeds_exe_wrapper = true\n'
+            'pkg-config = \'%s\'\n%s%s\n[properties]\nneeds_exe_wrapper = true\n'
             'pkg_config_libdir = %s\nsys_root = \'%s\'\n%s\n'
             '[built-in options]\nc_args = %s\ncpp_args = %s\nc_link_args = %s\ncpp_link_args = %s\n\n'
             '[host_machine]\nsystem = \'linux\'\ncpu_family = \'%s\'\ncpu = \'%s\'\nendian = \'little\'\n'
-            % (q(cc), q(cxx), env['PKG_CONFIG'], glib_binaries(), q(env['PKG_CONFIG_LIBDIR'].split(';')),
+            % (q(cc), q(cxx), env['PKG_CONFIG'], bins, glib_binaries(), q(env['PKG_CONFIG_LIBDIR'].split(';')),
                env['PKG_CONFIG_SYSROOT_DIR'], ''.join('%s = %s\n' % kv for kv in (props or {}).items()),
                q(env['CFLAGS'].split()), q(env['CXXFLAGS'].split()),
                q(env['LDFLAGS'].split()), q(env['LDFLAGS'].split()), arch.A['meson'], arch.A['meson']))
@@ -1576,10 +1687,10 @@ def build(name, done=None):
     if name in done:
         return
     r = RECIPES.get(name) or die('no recipe ' + name)
-    for d in r.get('deps', []):
+    for d in r.get('deps', []) + r.get('deps_' + arch.ARCH, []):     # (deps_ARCH: one arch's, X26a)
         if not built(d):
             build(d, done)
-    src = unpack(name) if r['style'] != 'cports-files' and name != 'ca-certificates' else None
+    src = unpack(name) if r['style'] != 'cports-files' and name != 'ca-certificates' and not r.get('nosrc') else None
     obj = os.path.join(OBJ, name)
     dest = os.path.join(DEST, name)
     for p in (obj, dest):
@@ -1655,9 +1766,10 @@ def build(name, done=None):
             env = dict(env)
             env['CFLAGS'] = ' '.join([env['CFLAGS']] + pre.get('cflags', []))
             env['LDFLAGS'] = ' '.join([env['LDFLAGS']] + pre.get('ldflags', []))
-        cross = meson_cross(env, os.path.join(obj, 'cross.ini'), r.get('cross_props'))
+        tools = mesa_tools() if r.get('mesa_tools_' + arch.ARCH) else ('', '')
+        cross = meson_cross(env, os.path.join(obj, 'cross.ini'), r.get('cross_props'), tools[0])
         native = os.path.join(obj, 'native.ini')    # the build machine's tools too (meson's i18n looks there)
-        open(native, 'w', newline='\n').write('[binaries]\n' + glib_binaries())
+        open(native, 'w', newline='\n').write('[binaries]\n' + glib_binaries() + tools[1])
         build_dir = os.path.join(obj, 'build')
         run(MESON + ['setup', fw(build_dir), fw(src), '--cross-file', fw(cross), '--native-file', fw(native),
                      '--prefix=/usr', '--libdir=lib',

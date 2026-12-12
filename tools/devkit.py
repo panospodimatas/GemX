@@ -204,6 +204,8 @@ def add(stage, spec, gem_out):
     open(cfg, 'w', newline='\n').write(CONFIG)
     copy(cfg, 'bin/' + CFG)
     for f in LIBS:
+        if os.path.exists(os.path.join(sb, 'lib', f)):
+            continue                                # (libLLVM: the system's already, Mesa's on the PC, X26a)
         copy(os.path.join(llvm_out, 'lib', f), 'lib/' + f)
     tree(os.path.join(llvm_out, 'lib', 'clang', MAJOR, 'include'), 'lib/clang/%s/include' % MAJOR)
     tree(os.path.join(sysroot.RESOURCE, 'lib'), 'lib/clang/%s/lib' % MAJOR)

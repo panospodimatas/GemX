@@ -1,0 +1,15 @@
+X26a: the AMD drivers without LLVM's AMDGPU back end -- radeonsi and radv with ACO alone (-Damd-use-llvm=false),
+GemX's LLVM built for X86, AArch64, ARM and WebAssembly (tools/devkit.py) -- so the AMDGPU component asked of
+LLVM only when they use it.  (After meson.build.patch.)
+
+--- a/meson.build
++++ b/meson.build
+@@ -1964,6 +1964,7 @@
+ llvm_modules = ['bitwriter', 'engine', 'mcdisassembler', 'core', 'executionengine', 'scalaropts', 'transformutils', 'instcombine']
+ llvm_optional_modules = ['coroutines']
+-if with_amd_vk or with_gallium_radeonsi
++# GemX (X26a): AMDGPU only for AMD drivers that use LLVM (ACO alone otherwise)
++if (with_amd_vk or with_gallium_radeonsi) and amd_with_llvm
+   llvm_modules += ['amdgpu', 'bitreader', 'ipo']
+ endif
+ if with_clc
