@@ -176,3 +176,17 @@ ul.ticks li strong { color: var(--text); }
 .demo span { display: block; padding: 0 16px 16px; color: var(--muted); font-size: 15px; }
 figure.wide { margin-top: 40px; }
 figure.wide .shot img { width: 100%; height: auto; }
+.books { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); align-items: start; }
+@media (max-width: 960px) { .books { grid-template-columns: 1fr; } }
+.book { border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 18px; background: var(--panel); }
+.book .ico { font-size: 28px; }
+.book h2 { font-size: 22px; margin: 8px 0 10px; }
+.book h2 a { color: var(--text); }
+.book p { color: var(--muted); }
+.book .btn { margin-top: 4px; }
+.book.soon { border-style: dashed; }
+.book .state { color: var(--gold); font-weight: 600; }
+.book ol.chapters { margin: 18px 0 0; padding-left: 26px; font-size: 15px; color: var(--muted); }
+.book ol.chapters li { margin: 3px 0; }
+.book ol.chapters a { color: var(--text); }
+.booknote { color: var(--muted); font-size: 15px; margin-top: 22px; }

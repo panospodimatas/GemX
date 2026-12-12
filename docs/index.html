@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GemX Documentation: User, Developer and Reference manuals</title>
+<meta name="description" content="GemX's manuals: the User manual, the Programmer's and Developer's Manual, and the Reference.">
+<meta property="og:title" content="GemX Documentation">
+<meta property="og:description" content="The User manual, the Programmer's and Developer's Manual, and the Reference.">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../favicon.ico" alt=""><span>Gem<b>X</b></span></a>
+    <nav>
+      <a href="#user">User</a>
+      <a href="#developer">Developer</a>
+      <a href="#reference">Reference</a>
+      <a href="../">GemX</a>
+      <a href="https://github.com/panospodimatas/GemX/tree/main/doc">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="wrap hero small">
+  <div class="kicker">Documentation</div>
+  <h1 style="margin-top:14px">Three books, <em>one system.</em></h1>
+  <p class="lead">How to use GemX, how to write programs for it and work on it, and every call, file and setting it has, in tables.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="books">
+      <div class="book soon" id="user">
+        <div class="ico">📘</div>
+        <h2>User manual</h2>
+        <p>For everyone who uses GemX: the first start, the Desktop and the dock, the system's own applications, Settings, files and disks, Atari programs, updates, and what to do when something goes wrong.</p>
+        <p class="state">In preparation.</p>
+      </div>
+      <div class="book" id="developer">
+        <div class="ico">🛠️</div>
+        <h2><a href="developer/">Programmer's and Developer's Manual</a></h2>
+        <p>Writing programs for GemX, and working on GemX itself: the TOS layer, the AES and the VDI, AESXCL, bundles, system services, building the system, the kernel and testing.</p>
+        <p><a class="btn" href="developer/">Read it</a></p>
+        <ol class="chapters">
+        <li><a href="developer/#introduction">Introduction</a></li>
+        <li><a href="developer/#the-system">The system</a></li>
+        <li><a href="developer/#first-programs">First programs</a></li>
+        <li><a href="developer/#the-tos-layer">The TOS layer</a></li>
+        <li><a href="developer/#the-aes-and-the-vdi">The AES and the VDI</a></li>
+        <li><a href="developer/#applications-with-aesxcl">Applications with AESXCL</a></li>
+        <li><a href="developer/#the-gem-libraries">The GEM libraries</a></li>
+        <li><a href="developer/#other-toolkits">Other toolkits</a></li>
+        <li><a href="developer/#applications-and-bundles">Applications and bundles</a></li>
+        <li><a href="developer/#languages-and-keyboards">Languages and keyboards</a></li>
+        <li><a href="developer/#system-services">System services</a></li>
+        <li><a href="developer/#atari-programs">Atari programs</a></li>
+        <li><a href="developer/#the-build-host">The build host</a></li>
+        <li><a href="developer/#building-the-system">Building the system</a></li>
+        <li><a href="developer/#disks-boot-and-updates">Disks, boot and updates</a></li>
+        <li><a href="developer/#the-kernel-and-drivers">The kernel and drivers</a></li>
+        <li><a href="developer/#testing-and-gates">Testing and gates</a></li>
+        <li><a href="developer/#porting-software">Porting software</a></li>
+        <li><a href="developer/#contributing">Contributing</a></li>
+        </ol>
+      </div>
+      <div class="book" id="reference">
+        <div class="ico">📚</div>
+        <h2><a href="reference/">Reference</a></h2>
+        <p>Every call, library, file, setting, tool and gate of GemX, in tables: GEMDOS and MiNT, the BIOS and XBIOS, the AES, the VDI, configuration files, commands and error codes.</p>
+        <p><a class="btn" href="reference/">Read it</a></p>
+        <ol class="chapters">
+        <li><a href="reference/#how-to-read-it">How to read it</a></li>
+        <li><a href="reference/#gemdos-and-mint">GEMDOS and MiNT</a></li>
+        <li><a href="reference/#bios-xbios-and-line-a">BIOS, XBIOS and Line-A</a></li>
+        <li><a href="reference/#the-aes">The AES</a></li>
+        <li><a href="reference/#the-vdi">The VDI</a></li>
+        <li><a href="reference/#gemx-s-own-calls">GemX's own calls</a></li>
+        <li><a href="reference/#libraries-and-headers">Libraries and headers</a></li>
+        <li><a href="reference/#the-file-system">The file system</a></li>
+        <li><a href="reference/#configuration-files">Configuration files</a></li>
+        <li><a href="reference/#environment-variables">Environment variables</a></li>
+        <li><a href="reference/#system-programs-and-commands">System programs and commands</a></li>
+        <li><a href="reference/#build-tools">Build tools</a></li>
+        <li><a href="reference/#gates">Gates</a></li>
+        <li><a href="reference/#the-kernel">The kernel</a></li>
+        <li><a href="reference/#errors-messages-and-cookies">Errors, messages and cookies</a></li>
+        <li><a href="reference/#glossary-and-decisions">Glossary and decisions</a></li>
+        </ol>
+      </div>
+    </div>
+    <p class="booknote">Each book is one page: search it with your browser's Find. Its sources are Markdown chapters in the repository's <a href="https://github.com/panospodimatas/GemX/tree/main/doc"><code>doc</code></a> folder, built by <code>tools/mkmanual.py</code>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--text)">GemX</strong>, from MiNT and beyond. Source and progress on <a href="https://github.com/panospodimatas/GemX">GitHub</a>. Its SDK: <a href="../aesx/">AES-X</a>; its IDE: <a href="../aesbuilder/">AESBuilder</a>.</p>
+    <p>Licence: GPL-2.0-or-later for GemX's own code and its documentation.</p>
+    <p>Atari, TOS, ST and Falcon are trademarks of their respective owners. GemX is an independent project, not affiliated with or endorsed by Atari; the names are used only to say what GemX is compatible with.</p>
+  </div>
+</footer>
+
+</body>
+</html>
