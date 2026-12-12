@@ -49,7 +49,7 @@ The AES, the VDI, GEMDOS, CF-Lib, WinDom and friends are compiled for your CPU a
 
 Your dialog boxes will open before you have finished clicking!
 
-<p align="center"><img src="doc/images/gemx-desktop.png" alt="The GemX Desktop: a home folder, Preview showing a PDF, the dock" width="90%"></p>
+<p align="center"><img src="doc/images/gemx-desktop.png" alt="The GemX Desktop with Applications, Calendar, Notepad and Activity open, and the dock" width="90%"></p>
 
 ### 🎮 3D graphics and video acceleration
 
