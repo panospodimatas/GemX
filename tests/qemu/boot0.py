@@ -18,7 +18,9 @@ BOARD = os.environ.get('BOOT0_BOARD', 'raspi2b') if ARCH == 'arm' else None
 PI_DTB = {'raspi1ap': 'bcm2835-rpi-a-plus.dtb', 'raspi2b': 'bcm2836-rpi-2-b.dtb'}
 
 QEMU_DIR = r'C:\Program Files\qemu'
-QEMU = os.path.join(QEMU_DIR, 'qemu-system-%s.exe' % ARCH)
+# (X27e: the 32-bit PC on QEMU's x86-64 build -- its i386 one has no WHPX and no -cpu host; IA-32 OVMF starts the
+# same either way)
+QEMU = os.path.join(QEMU_DIR, 'qemu-system-%s.exe' % ('x86_64' if ARCH == 'i386' else ARCH))
 LOCAL = os.path.join('D:\\claudelocal', 'gemx')
 LANE = int(os.environ.get('GEMX_LANE') or 0)     # (X23: base0.py's lanes; X27: every architecture's)
 LOCAL_OUT = os.path.join(LOCAL, ('out-lane%d' % LANE if LANE else 'out') if ARCH == 'x86_64' else

@@ -16,7 +16,9 @@ import json, os, re, shutil, socket, struct, subprocess, sys, time, zlib
 
 QEMU_DIR = r'C:\Program Files\qemu'
 ARCH = os.environ.get('GEMX_ARCH', 'x86_64')     # (X13b: aarch64 on QEMU's virt machine, under TCG)
-QEMU = os.path.join(QEMU_DIR, 'qemu-system-%s.exe' % ARCH)
+# (X27e: the 32-bit PC on QEMU's x86-64 build -- its i386 one has no WHPX and no -cpu host; IA-32 OVMF starts the
+# same either way)
+QEMU = os.path.join(QEMU_DIR, 'qemu-system-%s.exe' % ('x86_64' if ARCH == 'i386' else ARCH))
 PC = ARCH in ('x86_64', 'i386')             # (X27e: the 32-bit PC as the PC -- q35, WHPX, OVMF's IA-32 build)
 # GEMX_CPU=Penryn (x86_64 only): QEMU's TCG emulating that CPU model instead of WHPX -- an instruction the model
 # lacks (SSE4.2, POPCNT, AVX ...) faults instead of running on the host's CPU; its own folder and port
@@ -34,7 +36,8 @@ VARS = os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if PC else 'edk2-arm-
 LANE = int(os.environ.get('GEMX_LANE') or 0) if not CPU and not MEM else 0
 OUT = os.path.join('D:\\claudelocal', 'gemx', ('out-cpu' if CPU else 'out-mem' if MEM else 'out-lane%d' % LANE if LANE else 'out')
                    if ARCH == 'x86_64' else 'out-' + ARCH + ('-lane%d' % LANE if LANE else ''), 'base0')
-PORT = {'x86_64': 2239 if CPU else 2238 if MEM else 2231, 'aarch64': 2241}.get(ARCH, 2251) + 100 * LANE  # (beside an x86 gate: their own ports)
+PORT = {'x86_64': 2239 if CPU else 2238 if MEM else 2231, 'aarch64': 2241, 'i386': 2261, 'riscv64': 2271,
+        'riscv32': 2281}.get(ARCH, 2251) + 100 * LANE  # (beside an x86 gate: their own ports)
 # X18: 32-bit ARM on QEMU's virt (a Cortex-A7, virtio on MMIO) or a Pi (raspi2b: the SD card, USB's network);
 # QEMU runs no Pi firmware, so slot A's kernel (beside the disk) and the board's device tree are given to it
 BOARD = os.environ.get('BASE0_BOARD', 'virt') if ARCH == 'arm' else None
@@ -75,7 +78,9 @@ class Machine:
             kdir = os.path.dirname(os.path.abspath(disk))
             args = [QEMU, '-name', 'gemx-base0', '-kernel', f(kernel or os.path.join(kdir, 'KERNELA.IMG'))]
             if ARCH == 'riscv32':
+                # (virtio-gpu and virtio-input are virtio 1.0 devices: MMIO's transport modern, as 32-bit ARM's virt)
                 args += ['-M', 'virt', '-bios', 'default', '-accel', 'tcg,thread=multi', '-smp', '4', '-m', mem,
+                         '-global', 'virtio-mmio.force-legacy=false',
                          '-drive', 'file=%s,format=raw,if=none,id=d0' % f(disk), '-device', 'virtio-blk-device,drive=d0',
                          *net, '-device', 'virtio-net-device,netdev=n0', '-device', 'virtio-rng-device']
             elif BOARD == 'virt':

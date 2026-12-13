@@ -35,7 +35,10 @@ QUICK = 'boot0 disk0 base0 gem0d gem0f upd0'.split()
 # screen console; on 32-bit ARM the update's trial too (QEMU starts the kernel itself: no Pi firmware, no
 # tryboot -- the boards', X18g)
 PC_ONLY = 'boot2 iso0 bios0 inst0 bios1 bios2 mac1 objtool0 disk0'.split()
-NOT_ON = {'aarch64': PC_ONLY, 'arm': PC_ONLY + ['upd0']}.get(ARCH, [])
+# (X27e/g/h: the 32-bit PC without the ISO, BIOS and Mac gates for now; RISC-V 32 like 32-bit ARM, QEMU starting its
+# kernel; RISC-V 64 the kernel given too until its UEFI boot is built)
+NOT_ON = {'aarch64': PC_ONLY, 'arm': PC_ONLY + ['upd0'], 'i386': PC_ONLY, 'riscv64': PC_ONLY + ['upd0'],
+          'riscv32': PC_ONLY + ['upd0']}.get(ARCH, [])
 ALL = [g for g in ALL if g not in NOT_ON]
 QUICK = [g for g in QUICK if g not in NOT_ON]
 # the disk each gate boots (tools\mkdisk.py's arguments; 'iso' tools\mkiso.py's ISO); the rest boot base0's
@@ -258,7 +261,7 @@ def run(gates, build_disks, lanes=1):
 # folders, its ports +100), the disks and what the gates read beside them hard-linked there from out\ (the
 # gates boot copies or snapshots, never the disk itself).  A gate with fixed host ports of its own runs alone.
 SHARED = ['base0', 'boot0', 'disk0', 'dev0', 'mac0-qemu-tty0',
-          os.path.join('kernel', {'x86_64': 'pc', 'aarch64': 'arm64', 'arm': 'rpi'}[ARCH]), 'tests68k',
+          os.path.join('kernel', {'x86_64': 'pc', 'aarch64': 'arm64', 'arm': 'rpi', 'i386': 'pc32', 'riscv64': 'rv64', 'riscv32': 'rv32'}[ARCH]), 'tests68k',
           os.path.join('gemx', 'gemtests')]
 ALONE = {'prt0',                            # ippsim.py's printer on 8631, 8632, 9100, 9101, 15353
          'gem0d', 'app5'}                   # timed: a growbox's frames, keys' autorepeat (failed beside another gate,
