@@ -121,6 +121,11 @@ static void crash(int sig, siginfo_t *si, void *ctx)
     fprintf(stderr, "CALENDAR: signal %d at %p\n", sig, si->si_addr);
     where("faulted in", (uintptr_t)uc->uc_mcontext.arm_pc);
     where("called from", (uintptr_t)uc->uc_mcontext.arm_lr);
+#elif defined(__riscv)                  /* (X27h: musl's __gregs, the pc first, ra and sp after it) */
+    uintptr_t *sp = (uintptr_t *)uc->uc_mcontext.__gregs[2];
+    fprintf(stderr, "CALENDAR: signal %d at %p\n", sig, si->si_addr);
+    where("faulted in", (uintptr_t)uc->uc_mcontext.__gregs[0]);
+    where("called from", (uintptr_t)uc->uc_mcontext.__gregs[1]);
 #elif defined(__x86_64__)
     uintptr_t *sp = (uintptr_t *)uc->uc_mcontext.gregs[REG_RSP];
     fprintf(stderr, "CALENDAR: signal %d at %p\n", sig, si->si_addr);

@@ -493,8 +493,8 @@ def add_gemx_init(st):
     st.put_file(built['mediad'], 'System/libexec/mediad', 'gemx-init')
     st.put_file(built['bootscreen'], 'System/libexec/bootscreen', 'gemx-init')
     st.put_file(boot_image(), 'System/share/boot/boot.img', 'gemx-init')
-    if arch.A['efi_boot']:                  # (the ESP's boot program; the updater copies it from here; the
-        import efiboot                      # 32-bit Pis start from their firmware, X18)
+    if arch.A['efi_boot'] and arch.ARCH != 'riscv64':   # (the ESP's boot program; the updater copies it from
+        import efiboot                      # here; the 32-bit Pis start from their firmware, X18; RISC-V 64: mkdisk.py)
         st.put_file(efiboot.build(), 'System/share/boot/GEMXBOOT.EFI', 'gemx-init')
     if arch.PC:                             # (X24e: GemX's BIOS code, which the updater writes on the disk)
         import biosboot

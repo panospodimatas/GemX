@@ -28,7 +28,11 @@ LOCAL_OUT = os.path.join(LOCAL, ('out-lane%d' % LANE if LANE else 'out') if ARCH
 OUT = os.path.join(LOCAL_OUT, 'boot0')
 MACHINE = {'x86_64': 'pc', 'aarch64': 'arm64', 'arm': 'rpi', 'i386': 'pc32', 'riscv64': 'rv64', 'riscv32': 'rv32'}[ARCH]
 IMAGE = {'x86_64': 'bzImage', 'aarch64': 'Image', 'arm': 'zImage', 'i386': 'bzImage'}.get(ARCH, 'Image')
-RISCV = ARCH.startswith('riscv')          # (X27g/h: QEMU's virt, OpenSBI, the kernel given directly -- rv32 has no UEFI)
+# (X27g: QEMU's virt, OpenSBI, the kernel given directly -- rv32 has no UEFI.  X27h: RISC-V 64 the same for now;
+# GEMX_RV64_UEFI=1 starts it by QEMU's edk2-riscv instead, as arm64's -- its kernel stops at of_parse_and_init_cpus's
+# BUG_ON(!found_boot_cpu) there yet: the boot hart the EFI stub hands it isn't one of the tree's)
+RISCV = ARCH == 'riscv32' or (ARCH == 'riscv64' and not os.environ.get('GEMX_RV64_UEFI'))
+FW = {'riscv64': 'riscv'}.get(ARCH, ARCH)
 CPUS = 1 if BOARD == 'raspi1ap' else 4
 
 checks = []
@@ -46,7 +50,8 @@ def main(argv):
     log = os.path.join(OUT, 'serial.log')
     vars_ = os.path.join(OUT, 'efivars.fd')
     if ARCH != 'arm' and not RISCV:
-        shutil.copy(os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if ARCH in ('x86_64', 'i386') else 'edk2-arm-vars.fd'), vars_)
+        shutil.copy(os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if ARCH in ('x86_64', 'i386') else
+                                 'edk2-riscv-vars.fd' if ARCH == 'riscv64' else 'edk2-arm-vars.fd'), vars_)
     if os.path.exists(log):
         os.remove(log)
     f = lambda p: p.replace(os.sep, '/')
@@ -54,11 +59,15 @@ def main(argv):
         machine = ['-M', 'q35', '-accel', 'whpx,kernel-irqchip=off', '-accel', 'tcg', '-cpu', 'host']
     elif ARCH == 'aarch64':                 # (no WHPX for arm64: TCG, the CPU with every feature, its
         machine = ['-M', 'virt', '-accel', 'tcg,thread=multi', '-cpu', 'max,pauth-impdef=on']  # cheap PAC)
+    elif ARCH == 'riscv64':
+        machine = ['-M', 'virt', '-accel', 'tcg,thread=multi', '-bios', 'default']
     if RISCV:
         machine = ['-M', 'virt', '-accel', 'tcg,thread=multi', '-bios', 'default']
     if ARCH == 'arm' or RISCV:              # the kernel and the board's device tree straight from out-arm
         kdir = os.path.join(LOCAL_OUT, 'kernel', MACHINE)
-        boot = ['-kernel', f(os.path.join(kdir, IMAGE))]
+        # (X27: the disk's own kernel, mkdisk's copy beside it -- out\kernel's is the last disk's command line)
+        own = os.path.join(os.path.dirname(os.path.abspath(disk)), IMAGE)
+        boot = ['-kernel', f(own if os.path.exists(own) else os.path.join(kdir, IMAGE))]
         if RISCV:
             machine += ['-smp', str(CPUS), '-m', '1G']
             drive = ['-drive', 'file=%s,format=raw,if=none,id=d0,snapshot=on' % f(disk), '-device', 'virtio-blk-device,drive=d0']
@@ -74,7 +83,7 @@ def main(argv):
             '-display', 'none', '-no-reboot']
     else:
         args = [QEMU, '-name', 'gemx-boot0'] + machine + ['-smp', str(CPUS), '-m', '1G',
-                '-drive', 'if=pflash,format=raw,readonly=on,file=%s' % f(os.path.join(QEMU_DIR, 'share', 'edk2-%s-code.fd' % ARCH)),
+                '-drive', 'if=pflash,format=raw,readonly=on,file=%s' % f(os.path.join(QEMU_DIR, 'share', 'edk2-%s-code.fd' % FW)),
                 '-drive', 'if=pflash,format=raw,file=%s' % f(vars_),
                 '-drive', 'file=%s,format=raw,if=virtio,snapshot=on' % f(disk),
                 '-chardev', 'file,id=s0,path=%s' % f(log), '-serial', 'chardev:s0',

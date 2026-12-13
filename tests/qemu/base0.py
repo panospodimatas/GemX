@@ -29,7 +29,11 @@ SLOW = 6 if not PC else 4 if CPU else 1     # (TCG: the waits that much longer)
 MEM = os.environ.get('GEMX_MEM') if ARCH == 'x86_64' and not CPU else None
 BIOS = False                # (X24e, bios2.py: QEMU's SeaBIOS, no OVMF -- the disk's own BIOS code starts it)
 SMBIOS = []                 # (X24d, mac1.py: what the machine says it is, -smbios: a Mac mini's)
-VARS = os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if PC else 'edk2-arm-vars.fd')  # (the firmware's variables, copied per run)
+VARS = os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if PC else 'edk2-riscv-vars.fd' if ARCH == 'riscv64' else
+                    'edk2-arm-vars.fd')  # (the firmware's variables, copied per run)
+# the machines QEMU starts the kernel of itself, beside the disk (KERNELA.IMG): 32-bit ARM's, RISC-V's (X27g/h:
+# RISC-V 64 by edk2-riscv with GEMX_RV64_UEFI=1, boot0.py says why not yet)
+DIRECT = ARCH in ('arm', 'riscv32') or (ARCH == 'riscv64' and not os.environ.get('GEMX_RV64_UEFI'))
 # X23: GEMX_LANE=1: a gate run beside another (tools\gates.py --run --lanes 2) -- its own out-lane1 folder (X27: any
 # architecture's, out-ARCH-lane1),
 # the disks hard-linked into it, and its own ports (+100)
@@ -71,13 +75,15 @@ class Machine:
         if PC:
             machine = (['-M', 'q35', '-accel', 'tcg,thread=multi', '-cpu', CPU] if CPU else
                        ['-M', 'q35', '-accel', 'whpx,kernel-irqchip=off', '-accel', 'tcg', '-cpu', 'host'])
+        elif ARCH == 'riscv64':             # (X27h: QEMU's edk2-riscv on OpenSBI, as arm64's UEFI)
+            machine = ['-M', 'virt', '-accel', 'tcg,thread=multi', '-bios', 'default']
         else:
             machine = ['-M', 'virt', '-accel', 'tcg,thread=multi', '-cpu', 'max,pauth-impdef=on']
         net = '-netdev', 'user,id=n0,hostfwd=tcp:127.0.0.1:%d-:22' % PORT + ''.join(',hostfwd=tcp:127.0.0.1:%d-:%d' % f for f in fwd)
-        if ARCH in ('arm', 'riscv32'):     # (X27g: RISC-V 32's virt too -- OpenSBI, no UEFI, the kernel given)
+        if DIRECT:                          # (X27g: RISC-V's virt too -- OpenSBI, the kernel given)
             kdir = os.path.dirname(os.path.abspath(disk))
             args = [QEMU, '-name', 'gemx-base0', '-kernel', f(kernel or os.path.join(kdir, 'KERNELA.IMG'))]
-            if ARCH == 'riscv32':
+            if ARCH.startswith('riscv'):
                 # (virtio-gpu and virtio-input are virtio 1.0 devices: MMIO's transport modern, as 32-bit ARM's virt)
                 args += ['-M', 'virt', '-bios', 'default', '-accel', 'tcg,thread=multi', '-smp', '4', '-m', mem,
                          '-global', 'virtio-mmio.force-legacy=false',
@@ -96,7 +102,7 @@ class Machine:
             args += ['-chardev', 'file,id=s0,path=%s' % f(self.log), '-serial', 'chardev:s0', '-display', 'none', '-no-reboot']
         else:
             firmware = [] if BIOS else [
-                '-drive', 'if=pflash,format=raw,readonly=on,file=%s' % f(os.path.join(QEMU_DIR, 'share', 'edk2-%s-code.fd' % ARCH)),
+                '-drive', 'if=pflash,format=raw,readonly=on,file=%s' % f(os.path.join(QEMU_DIR, 'share', 'edk2-%s-code.fd' % {'riscv64': 'riscv'}.get(ARCH, ARCH))),
                 '-drive', 'if=pflash,format=raw,file=%s' % f(os.path.join(OUT, 'efivars.fd'))]
             args = [QEMU, '-name', 'gemx-base0'] + machine + SMBIOS + ['-smp', '4', '-m', mem] + firmware + [
                 '-drive', 'file=%s,format=raw,if=virtio' % f(disk),
@@ -109,7 +115,7 @@ class Machine:
             with socket.socket() as s:
                 s.bind(('127.0.0.1', 0))
                 self.qmp_port = s.getsockname()[1]
-            if ARCH in ('arm', 'riscv32'):
+            if DIRECT:
                 args += ['-device', 'virtio-gpu-device,xres=1024,yres=768', '-device', 'virtio-keyboard-device',
                          '-device', 'virtio-mouse-device', '-device', 'virtio-tablet-device']
             else:

@@ -153,6 +153,8 @@ def boot0(machine=arch.MACHINE):
     # of two)
     write_gpt(disk, [(ESP_TYPE, 'EFI', esp, 64 * MB), (LINUX_FS_TYPE, 'GemX-A', slot, 64 * MB)],
               (1 + 64 + 64 + 1) * MB if arch.A['efi_boot'] else 256 * MB, mbr_fat=None if arch.A['efi_boot'] else 0)
+    # its kernel beside it, as base0's (X27): the next disk's build replaces out\kernel's, and QEMU starts this one
+    shutil.copyfile(kimg, os.path.join(OUT, 'boot0', arch.A['image_name']))
 
 
 # the 32-bit Pis' config.txt (D36): the firmware starts the kernel in 32-bit mode with the board's mainline
@@ -552,7 +554,9 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
     # kernel and of the fallback path's, the picture beside them (init/update.c keeps them so)
     import userland
     esp = os.path.join(work, 'esp.img')
-    if arch.A['efi_boot']:
+    # (X27h: not RISC-V 64's yet -- LLVM makes no RISC-V PE for GEMXBOOT.EFI, and its UEFI start is boot0.py's open
+    # item: the slots' kernels as RISC-V 32's, slot A's the firmware's default boot program too)
+    if arch.A['efi_boot'] and arch.ARCH != 'riscv64':
         import efiboot
         gx = efiboot.build()
         files = {'EFI/BOOT/' + arch.A['efi_boot']: gx, 'EFI/BOOT/KERNEL.EFI': ka,
@@ -573,6 +577,8 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
         files['BOOT.IMG'] = userland.boot_image()
     else:                                  # (X27g, RISC-V 32: no UEFI -- QEMU starts the kernel beside the disk)
         files = {'KERNELA.IMG': ka, 'KERNELB.IMG': kb, 'BOOT.IMG': userland.boot_image()}
+        if arch.A['efi_boot']:
+            files['EFI/BOOT/' + arch.A['efi_boot']] = ka
     esp_mb = fat.size_mb(files)             # 64 MB; 128 for arm64's kernels with every driver built in (X16)
     fat.make(esp, esp_mb, 'EFI', files)
     os.makedirs(out, exist_ok=True)
@@ -589,7 +595,9 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
     if arch.PC:                             # X24e: a PC without UEFI starts it too (bios2: upd0 under SeaBIOS)
         import biosboot
         biosboot.disk(os.path.join(out, 'disk.img'))
-    if not arch.A['efi_boot']:              # QEMU starts the kernel itself (no Pi firmware there): A's beside the disk
+    # QEMU starts the kernel itself (no Pi firmware there; RISC-V 64's gates too, X27h -- tests\qemu\boot0.py): A's
+    # beside the disk
+    if not arch.A['efi_boot'] or arch.ARCH == 'riscv64':
         shutil.copyfile(ka, os.path.join(out, 'KERNELA.IMG'))
 
 
