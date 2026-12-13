@@ -34,7 +34,7 @@ QUICK = 'boot0 disk0 base0 gem0d gem0f upd0'.split()
 # X27: what the other architectures have no machine for -- the PC's ISO, BIOS and Macs, objtool (x86's), the Mac's
 # screen console; on 32-bit ARM the update's trial too (QEMU starts the kernel itself: no Pi firmware, no
 # tryboot -- the boards', X18g)
-PC_ONLY = 'boot2 iso0 bios0 inst0 bios1 bios2 mac1 objtool0'.split()
+PC_ONLY = 'boot2 iso0 bios0 inst0 bios1 bios2 mac1 objtool0 disk0'.split()
 NOT_ON = {'aarch64': PC_ONLY, 'arm': PC_ONLY + ['upd0']}.get(ARCH, [])
 ALL = [g for g in ALL if g not in NOT_ON]
 QUICK = [g for g in QUICK if g not in NOT_ON]

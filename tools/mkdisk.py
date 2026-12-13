@@ -143,8 +143,10 @@ def boot0(machine=arch.MACHINE):
     esp = os.path.join(work, 'esp.img')
     if arch.A['efi_boot']:
         fat.make(esp, 64, 'EFI', {'EFI/BOOT/' + arch.A['efi_boot']: kimg})
-    else:
+    elif arch.ARCH == 'arm':
         fat.make(esp, 64, 'EFI', pi_boot(work, kimg, machine))
+    else:                                   # (RISC-V 32, X27g: no UEFI -- QEMU starts the kernel, kept beside it)
+        fat.make(esp, 64, 'EFI', {'KERNELA.IMG': kimg})
     os.makedirs(os.path.join(OUT, 'boot0'), exist_ok=True)
     disk = os.path.join(OUT, 'boot0', 'disk.img')
     # the slot's partition is 64 MiB, room for X1's verity tree; 256 MiB in all (QEMU's SD cards are a power

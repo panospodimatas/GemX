@@ -24,8 +24,9 @@ LANE = int(os.environ.get('GEMX_LANE') or 0)     # (X23: base0.py's lanes; X27: 
 LOCAL_OUT = os.path.join(LOCAL, ('out-lane%d' % LANE if LANE else 'out') if ARCH == 'x86_64' else
                          'out-' + ARCH + ('-lane%d' % LANE if LANE else ''))
 OUT = os.path.join(LOCAL_OUT, 'boot0')
-MACHINE = {'x86_64': 'pc', 'aarch64': 'arm64', 'arm': 'rpi'}[ARCH]
-IMAGE = {'x86_64': 'bzImage', 'aarch64': 'Image', 'arm': 'zImage'}[ARCH]
+MACHINE = {'x86_64': 'pc', 'aarch64': 'arm64', 'arm': 'rpi', 'i386': 'pc32', 'riscv64': 'rv64', 'riscv32': 'rv32'}[ARCH]
+IMAGE = {'x86_64': 'bzImage', 'aarch64': 'Image', 'arm': 'zImage', 'i386': 'bzImage'}.get(ARCH, 'Image')
+RISCV = ARCH.startswith('riscv')          # (X27g/h: QEMU's virt, OpenSBI, the kernel given directly -- rv32 has no UEFI)
 CPUS = 1 if BOARD == 'raspi1ap' else 4
 
 checks = []
@@ -42,7 +43,7 @@ def main(argv):
         sys.exit('boot0: no %s (py -I tools\\mkdisk.py boot0)' % disk)
     log = os.path.join(OUT, 'serial.log')
     vars_ = os.path.join(OUT, 'efivars.fd')
-    if ARCH != 'arm':
+    if ARCH != 'arm' and not RISCV:
         shutil.copy(os.path.join(QEMU_DIR, 'share', 'edk2-i386-vars.fd' if ARCH in ('x86_64', 'i386') else 'edk2-arm-vars.fd'), vars_)
     if os.path.exists(log):
         os.remove(log)
@@ -51,10 +52,15 @@ def main(argv):
         machine = ['-M', 'q35', '-accel', 'whpx,kernel-irqchip=off', '-accel', 'tcg', '-cpu', 'host']
     elif ARCH == 'aarch64':                 # (no WHPX for arm64: TCG, the CPU with every feature, its
         machine = ['-M', 'virt', '-accel', 'tcg,thread=multi', '-cpu', 'max,pauth-impdef=on']  # cheap PAC)
-    if ARCH == 'arm':                       # the kernel and the board's device tree straight from out-arm
+    if RISCV:
+        machine = ['-M', 'virt', '-accel', 'tcg,thread=multi', '-bios', 'default']
+    if ARCH == 'arm' or RISCV:              # the kernel and the board's device tree straight from out-arm
         kdir = os.path.join(LOCAL_OUT, 'kernel', MACHINE)
         boot = ['-kernel', f(os.path.join(kdir, IMAGE))]
-        if BOARD == 'virt':
+        if RISCV:
+            machine += ['-smp', str(CPUS), '-m', '1G']
+            drive = ['-drive', 'file=%s,format=raw,if=none,id=d0,snapshot=on' % f(disk), '-device', 'virtio-blk-device,drive=d0']
+        elif BOARD == 'virt':
             machine = ['-M', 'virt', '-accel', 'tcg,thread=multi', '-cpu', 'cortex-a7', '-smp', str(CPUS), '-m', '1G']
             drive = ['-drive', 'file=%s,format=raw,if=none,id=d0,snapshot=on' % f(disk), '-device', 'virtio-blk-device,drive=d0']
         else:                               # (the board's own CPUs and memory)
@@ -95,8 +101,8 @@ def main(argv):
     check('preemptive SMP kernel', 'SMP' in v('version') and 'PREEMPT' in v('version'), v('version'))
     if ARCH == 'arm':                       # (uname's armv6l on the Pi 1, armv7l on the others)
         check('arm (%s)' % BOARD, v('machine') == ('armv6l' if BOARD == 'raspi1ap' else 'armv7l'), v('machine'))
-    else:
-        check(ARCH, v('machine') == ARCH, v('machine'))
+    else:                                   # (the 32-bit PC's uname: i686)
+        check(ARCH, v('machine') == {'i386': 'i686'}.get(ARCH, ARCH), v('machine'))
     check('root on GemX-A, EROFS, read-only', ' / ' in v('root') and 'erofs' in v('root') and ' ro' in v('root'), v('root'))
     check('root not writable', v('root read-only') == 'yes')
     check('tmpfs works', v('tmpfs') == 'ok')
@@ -108,7 +114,9 @@ def main(argv):
 
     cfg_path = os.path.join(LOCAL_OUT, 'kernel', MACHINE, 'config')
     cfg = open(cfg_path).read() if os.path.exists(cfg_path) else ''
-    for sym in (() if ARCH == 'arm' else ('CONFIG_LTO_CLANG_THIN=y',)) + ('CONFIG_CFI=y', 'CONFIG_PREEMPT=y', 'CONFIG_SMP=y',
+    # (kCFI: all but i386, which has none, RISC-V's is off, X27; ThinLTO all but 32-bit ARM and RISC-V 32)
+    for sym in (() if ARCH in ('arm', 'riscv32') else ('CONFIG_LTO_CLANG_THIN=y',)) + (
+                ('CONFIG_CFI=y',) if ARCH in ('x86_64', 'aarch64', 'arm') else ()) + ('CONFIG_PREEMPT=y', 'CONFIG_SMP=y',
                 'CONFIG_MODULE_SIG_FORCE=y', 'CONFIG_EFI_STUB=y', 'CONFIG_DM_VERITY=y', 'CONFIG_EROFS_FS=y'):
         check('config ' + sym, re.search('^%s$' % re.escape(sym), cfg, re.M) is not None)
     check('config: no initramfs', '# CONFIG_BLK_DEV_INITRD is not set' in cfg)
