@@ -1,0 +1,24 @@
+# riscv-clone-align.patch - musl 1.2.5's RISC-V __clone hands the new thread pthread_create's stack top as it is, aligned
+# to a word only (pthread_create.c: stack -= stack % sizeof(uintptr_t), less its start_args); the psABI wants 16, as
+# every other port's clone.s gives it (and x1,x1,#-16 ...).  A thread's 64-bit varargs were read a word off on RISC-V 32
+# (SDL's testthread: %llu then %s, a pointer of 0x1c; X27g).  Applied on RISC-V only (tools\sysroot.py).
+--- a/src/thread/riscv32/clone.s
++++ b/src/thread/riscv32/clone.s
+@@ -8,6 +8,7 @@
+ .type  __clone, %function
+ __clone:
+ 	# Save func and arg to stack
++	andi a1, a1, -16
+ 	addi a1, a1, -16
+ 	sw a0, 0(a1)
+ 	sw a3, 4(a1)
+--- a/src/thread/riscv64/clone.s
++++ b/src/thread/riscv64/clone.s
+@@ -8,6 +8,7 @@
+ .type  __clone, %function
+ __clone:
+ 	# Save func and arg to stack
++	andi a1, a1, -16
+ 	addi a1, a1, -16
+ 	sd a0, 0(a1)
+ 	sd a3, 8(a1)

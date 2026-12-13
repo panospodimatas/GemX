@@ -91,6 +91,10 @@ def musl(static_only=False):
     own = os.path.join(REPO, 'patches', 'musl')
     patches = ([MUSL_PATCH] if os.path.exists(MUSL_PATCH) else []) + sorted(
         os.path.join(own, p) for p in (os.listdir(own) if os.path.isdir(own) else []) if p.endswith('.patch'))
+    # (X27g: and on RISC-V patches/musl-riscv, its clone.s's stack alignment -- the other ports' musl as it was)
+    rv = os.path.join(REPO, 'patches', 'musl-riscv')
+    if arch.ARCH.startswith('riscv'):
+        patches += sorted(os.path.join(rv, p) for p in os.listdir(rv) if p.endswith('.patch'))
     h = hashlib.sha256(b''.join(open(p, 'rb').read() for p in patches)).hexdigest()[:16]
     stamp = os.path.join(src, '.gemx-' + h)
     if not os.path.exists(stamp):
