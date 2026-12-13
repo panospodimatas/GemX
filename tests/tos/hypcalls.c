@@ -109,7 +109,8 @@ int main(void)
 
 	/* memory */
 	void *m = (void *)Mmap(0, 65536, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-	check("Mmap", (long)m > 0, (long)m);
+	/* (a pointer, not an error code: RISC-V 32's 3 GB gives a native program addresses above 2 GB, X27g) */
+	check("Mmap", m && (unsigned long)m < (unsigned long)-4096, (long)m);
 	memset(m, 1, 65536);
 	check("Maccess: its own, writable", Maccess(m, 65536, 1) == 0, 0);
 	check("Munmap", Munmap(m, 65536) == 0, 0);
@@ -212,7 +213,7 @@ int main(void)
 	/* System V IPC */
 	long shm = Pshmget(IPC_PRIVATE, 4096, IPC_CREAT | 0600);
 	char *sp = (char *)Pshmat(shm, 0, 0);
-	check("Pshmget, Pshmat", shm >= 0 && (long)sp > 0, shm);
+	check("Pshmget, Pshmat", shm >= 0 && sp && (unsigned long)sp < (unsigned long)-4096, shm);	/* (as Mmap's) */
 	strcpy(sp, "shared");
 	check("Pshmdt, Pshmctl(IPC_RMID)", Pshmdt(sp) == 0 && Pshmctl(shm, IPC_RMID, NULL) == 0, 0);
 	long sem = Psemget(IPC_PRIVATE, 1, IPC_CREAT | 0600);

@@ -13,19 +13,20 @@
  		addr = PAGE_ALIGN(addr);
  		vma = find_vma_prev(mm, addr, &prev);
  		if (mmap_end - len >= addr && addr >= mmap_min_addr &&
-@@ -712,6 +712,11 @@
+@@ -712,6 +712,12 @@
  	info.length = len;
  	info.low_limit = mm->mmap_base;
  	info.high_limit = mmap_end;
-+	/* GemX: an ST-mode process's mappings stay below its stack, below 2 GB */
++	/* GemX: an ST-mode process's mappings stay below its stack, below 2 GB -- on a 32-bit kernel above
++	 * lib/tos's global region (TOS_GLOBAL, 128 MB at GEMX_ST_MMAP there) */
 +	if (mm_flags_test(MMF_GEMX_ST, mm)) {
-+		info.low_limit = GEMX_ST_MMAP;
++		info.low_limit = GEMX_ST_MMAP + 0x08000000UL;
 +		info.high_limit = GEMX_ST_MMAP_END;
 +	}
  	info.start_gap = stack_guard_placement(vm_flags);
  	if (filp && is_file_hugepages(filp))
  		info.align_mask = huge_page_mask_align(filp);
-@@ -750,6 +755,10 @@
+@@ -750,6 +756,10 @@
  	if (flags & MAP_FIXED)
  		return addr;
  
