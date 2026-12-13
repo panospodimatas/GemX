@@ -71,10 +71,14 @@ class Machine:
         else:
             machine = ['-M', 'virt', '-accel', 'tcg,thread=multi', '-cpu', 'max,pauth-impdef=on']
         net = '-netdev', 'user,id=n0,hostfwd=tcp:127.0.0.1:%d-:22' % PORT + ''.join(',hostfwd=tcp:127.0.0.1:%d-:%d' % f for f in fwd)
-        if ARCH == 'arm':
+        if ARCH in ('arm', 'riscv32'):     # (X27g: RISC-V 32's virt too -- OpenSBI, no UEFI, the kernel given)
             kdir = os.path.dirname(os.path.abspath(disk))
             args = [QEMU, '-name', 'gemx-base0', '-kernel', f(kernel or os.path.join(kdir, 'KERNELA.IMG'))]
-            if BOARD == 'virt':
+            if ARCH == 'riscv32':
+                args += ['-M', 'virt', '-bios', 'default', '-accel', 'tcg,thread=multi', '-smp', '4', '-m', mem,
+                         '-drive', 'file=%s,format=raw,if=none,id=d0' % f(disk), '-device', 'virtio-blk-device,drive=d0',
+                         *net, '-device', 'virtio-net-device,netdev=n0', '-device', 'virtio-rng-device']
+            elif BOARD == 'virt':
                 # (virtio-gpu and virtio-input are virtio 1.0 devices: QEMU's MMIO transport legacy by default;
                 # highmem off: PCI's configuration space below 4 GB, where a 32-bit kernel reaches it -- snd0's HD Audio)
                 args += ['-M', 'virt,highmem=off', '-accel', 'tcg,thread=multi', '-cpu', 'cortex-a7', '-smp', '4', '-m', mem,
@@ -100,7 +104,7 @@ class Machine:
             with socket.socket() as s:
                 s.bind(('127.0.0.1', 0))
                 self.qmp_port = s.getsockname()[1]
-            if ARCH == 'arm':
+            if ARCH in ('arm', 'riscv32'):
                 args += ['-device', 'virtio-gpu-device,xres=1024,yres=768', '-device', 'virtio-keyboard-device',
                          '-device', 'virtio-mouse-device', '-device', 'virtio-tablet-device']
             else:
