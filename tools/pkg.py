@@ -39,6 +39,9 @@ LOADER = '/System/lib/' + arch.LOADER
 
 # every GemX program (plan section 9); _FORTIFY_SOURCE through fortify-headers once installed
 HARDEN = ('-O2 -fstack-protector-strong %s -ftrivial-auto-var-init=zero -fPIC' % arch.STACK_CLASH)
+# the build machine's C compiler for the programs a build runs (RISC-V: clang on PATH is GemX's LLVM, D52 -- the
+# build machine's through host\llvmw, llvm-mingw's, X27g)
+BUILD_CC = os.path.join(hostw.HOST, 'llvmw', 'clang.exe').replace('\\', '/') if hostw.RISCV else 'clang'
 # arm64: atomics inline, not compiler-rt's helpers (libtool links C++ libraries with -nostdlib, so a
 # helper is left to the program, where it is hidden: Geany); the Pi 4's A72 has no LSE to choose anyway
 if arch.ARCH == 'aarch64':
@@ -60,7 +63,9 @@ RECIPES = {
     'fortify-headers': {'style': 'make', 'make': ['PREFIX=/usr'], 'install': ['install'], 'deps': []},
     # zlib with zlib-ng's speed; the zlib API (cports zlib-ng-compat)
     'zlib-ng': {'style': 'cmake', 'cmake': ['-DZLIB_COMPAT=ON', '-DZLIB_ENABLE_TESTS=OFF', '-DWITH_GTEST=OFF',
-                                            '-DBUILD_TESTING=OFF'], 'deps': ['fortify-headers']},
+                                            '-DBUILD_TESTING=OFF'], 'deps': ['fortify-headers'],
+                # (X27h: its Zbc CRC on without RVV leaves RISCV_FEATURES undefined -- functable.c's riscv member)
+                'cmake_riscv64': ['-DWITH_RISCV_ZBC=OFF']},
     # (cports removes the grep/diff/less wrappers: chimerautils has its own)
     'xz': {'style': 'autoconf', 'configure': [*NLS_ON, '--disable-doc', '--disable-static'],
            'deps': ['fortify-headers'],
@@ -77,7 +82,7 @@ RECIPES = {
         '--enable-fvisibility', '--enable-pc-files', '--enable-widec', '--without-debug', '--without-ada',
         '--with-shared', '--without-manpages', '--without-tests', '--without-progs', '--disable-db-install',
         '--with-pkg-config-libdir=/usr/lib/pkgconfig', '--without-cxx-binding', '--disable-stripping',
-        '--with-build-cc=clang', '--without-pkg-config'],      # it wants a /path; the libdir is given
+        '--with-build-cc=' + BUILD_CC, '--without-pkg-config'],      # it wants a /path; the libdir is given
         'hook': 'ncurses_post', 'deps': ['fortify-headers']},
     'libedit': {'style': 'make', 'make': ['PREFIX=/usr'], 'install': ['install'], 'hook': 'libedit_post',
                 # its readline stand-ins (a libreadline.so of INPUT(-ledit), readline.h, readline.pc) left out:
@@ -128,6 +133,7 @@ RECIPES = {
         # (32-bit ARM: musl 1.2.5's lseek64 is a macro, not a symbol -- configure's link test misses it and the
         # code falls back to a raw _llseek of the 1990s; off_t is 64-bit in musl anyway, X18)
         'configure_arm': ['ac_cv_func_lseek64=yes', 'CPPFLAGS=-D_LARGEFILE64_SOURCE'],
+        'configure_riscv32': ['ac_cv_func_lseek64=yes', 'CPPFLAGS=-D_LARGEFILE64_SOURCE'],   # (X27g: the same)
         'install': ['-j1', 'install-libs']},
     'dosfstools': {'style': 'autoconf', 'configure': ['--enable-compat-symlinks', '--without-udev',
                                                       '--sbindir=/usr/bin']},
@@ -1133,6 +1139,12 @@ def build_wpe(src, obj, dest, env, runner):
             '-DUNIFDEF_EXECUTABLE=' + fw(os.path.join(hostw.BIN, 'unifdef.exe')),
             # (pkg-config's glib_compile_resources is the sysroot's, a Linux program)
             '-DGLIB_COMPILE_RESOURCES_EXECUTABLE=' + fw(os.path.join(launchers, 'glib-compile-resources.exe'))] + WPE_OPTS
+    if arch.ARCH == 'i386':
+        # (X27e: libpas is 64-bit only, and JavaScriptCore has no 32-bit x86 JIT -- the system's malloc, the C
+        # interpreter (CLoop), no WebAssembly; the later -D wins)
+        args += '''-DUSE_SYSTEM_MALLOC=ON -DENABLE_JIT=OFF -DENABLE_FTL_JIT=OFF -DENABLE_DFG_JIT=OFF -DENABLE_C_LOOP=ON
+-DENABLE_WEBASSEMBLY=OFF -DENABLE_WEBASSEMBLY_BBQJIT=OFF -DENABLE_WEBASSEMBLY_OMGJIT=OFF
+-DENABLE_SAMPLING_PROFILER=OFF'''.split()
     runner(args, build, e)
     runner([sysroot.NINJA, '-C', fw(build), '-k', '0'], build, e)       # (every failure in one run)
     runner([sysroot.CMAKE, '--install', fw(build)], build, dict(e, DESTDIR=fw(dest)))
@@ -1576,7 +1588,8 @@ def tool_env():
         # forward slashes: shell scripts eat backslashes; each architecture's own (two sessions' builds at once)
         'TMPDIR': fw(os.path.join(GEMX, 'tmp' if arch.ARCH == 'x86_64' else 'tmp-' + arch.ARCH)),
         # programs some packages build to run during the build (ncurses' make_hash ...)
-        'BUILD_CC': 'clang', 'CC_FOR_BUILD': 'clang',
+        # (RISC-V: clang on PATH is GemX's LLVM, D52 -- the build machine's through host\llvmw, llvm-mingw's, X27g)
+        'BUILD_CC': BUILD_CC, 'CC_FOR_BUILD': BUILD_CC,
         # (NCURSES_STATIC: ncurses' headers would use DLL imports on Windows)
         'BUILD_CPPFLAGS': '-DNCURSES_STATIC -isystem ' + fw(hostw.HINC),
         # (bash's mkbuiltins calls mkdir with a mode: the compat header and library)
@@ -1776,6 +1789,11 @@ def build(name, done=None):
                 '--localstatedir=/var', '--libdir=/usr/lib'] + r.get('configure', []) + r.get('configure_' + arch.ARCH, [])   # (configure_ARCH: one arch's)
         if r.get('pre'):                        # configure's tools from the host (m4_build)
             args += PRE[r['pre']](src, env).get('configure', [])
+        if arch.ARCH.startswith('riscv'):       # (X27g: a config.sub older than RISC-V -- libxo's 2013 one -- ncurses' new)
+            fresh = os.path.join(unpack('ncurses'), 'config.sub')
+            for dp, _d, fs in os.walk(src):
+                if 'config.sub' in fs and b'riscv' not in open(os.path.join(dp, 'config.sub'), 'rb').read():
+                    shutil.copyfile(fresh, os.path.join(dp, 'config.sub'))
         if r.get('in_tree'):                    # configure writes into the source tree (dhcpcd)
             obj = src
         rel = os.path.relpath(src, obj).replace('\\', '/')
@@ -1797,7 +1815,7 @@ def build(name, done=None):
                      env['CXXFLAGS'], rt, fw(os.path.join(S, 'usr', 'include', 'c++', 'v1'))),
                  '-DCMAKE_CXX_STANDARD_LIBRARIES=-lc++',
                  '-DCMAKE_EXE_LINKER_FLAGS=' + env['LDFLAGS'], '-DCMAKE_SHARED_LINKER_FLAGS=' + lf,
-                 '-DCMAKE_INSTALL_LIBDIR=lib'] + r.get('cmake', []) + pre.get('cmake', [])
+                 '-DCMAKE_INSTALL_LIBDIR=lib'] + r.get('cmake', []) + r.get('cmake_' + arch.ARCH, []) + pre.get('cmake', [])
         sysroot.cmake_cross(src, obj, extra, destdir=dest,
                             env={k: env[k] for k in ('PKG_CONFIG', 'PKG_CONFIG_LIBDIR', 'PKG_CONFIG_SYSROOT_DIR')})
     elif style == 'cports-files':

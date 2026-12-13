@@ -48,6 +48,8 @@ def phases():
     """The list's phases a slot takes: GEMX_PHASES (X3,X8: the core before the first "# Xn:" header is X3),
     or all of them.  A new architecture (X13: arm64) grows phase by phase."""
     v = os.environ.get('GEMX_PHASES', '').replace(' ', '')
+    if not v and arch.ARCH == 'riscv32':
+        v = 'X3,X4,X5,X8'            # (X27g: RISC-V 32 the base system and GEM for now -- the user's limit)
     return set(v.upper().split(',')) if v else None
 
 
