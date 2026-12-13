@@ -314,6 +314,10 @@ RECIPES = {
         # i915, which needs it, nor r300's fast vertex path on IGPs)
         'meson_i386': ['-Dgallium-drivers=r300,softpipe', '-Dvulkan-drivers=', '-Dllvm=disabled',
                        '-Dmesa-clc=auto'],
+        # (X27h: RISC-V 64 -- virgl for QEMU's virtio-gpu, softpipe; no LLVM.  etnaviv, the boards' Vivante GPUs, wants
+        # Python's pycparser, not in the tools venv yet)
+        'meson_riscv64': ['-Dgallium-drivers=virgl,softpipe', '-Dvulkan-drivers=', '-Dllvm=disabled',
+                          '-Dmesa-clc=auto'],
         'mesa_tools_x86_64': True,
         'deps': ['libdrm'], 'deps_x86_64': ['llvm', 'vulkan-loader', 'libelf']},
     # X26a: GemX's LLVM for Mesa (llvmpipe, lavapipe): tools/devkit.py's libLLVM.so.23.1 in /System/lib, now the
@@ -930,7 +934,9 @@ def build_ffmpeg(src, obj, dest, env, runner):
     args = ['--prefix=/usr', '--enable-cross-compile', '--target-os=linux', '--arch=' + arch.ARCH,
             '--cc=%s' % env['CC'], '--cxx=%s' % env['CXX'], '--ar=llvm-ar', '--nm=llvm-nm', '--ranlib=llvm-ranlib',
             '--strip=llvm-strip', '--pkg-config=%s' % fw(env['PKG_CONFIG']),
-            '--host-cc=%s' % fw(hostw.CC), '--extra-cflags=%s' % env['CFLAGS'], '--extra-ldflags=%s' % env['LDFLAGS'],
+            '--host-cc=%s' % fw(hostw.CC), '--extra-cflags=%s' % (env['CFLAGS'] + (
+                ' -D__NR_riscv_hwprobe=258' if arch.ARCH.startswith('riscv') else '')),   # (musl 1.2.5 hasn't it, X27h)
+            '--extra-ldflags=%s' % env['LDFLAGS'],
             '--enable-shared', '--disable-static', '--disable-debug', '--disable-stripping', '--disable-doc',
             '--disable-x86asm', '--disable-autodetect', '--enable-vaapi', '--enable-libdrm', '--enable-zlib',
             '--enable-pthreads', '--disable-ffplay']
@@ -1108,6 +1114,15 @@ def build_wpe(src, obj, dest, env, runner):
     fw = lambda p: p.replace('\\', '/')
     w = lambda n: fw(os.path.join(hostw.LLVMW, n + '.exe'))
     host_unifdef()
+    if arch.ARCH == 'riscv64':
+        # (X27h: PlatformEnable.h turns WebAssembly's in-place interpreter on for RISC-V 64 whatever CMake says, and
+        # it wants the JIT's registers; without the JIT, CMake's choice -- this architecture's tree only, so the
+        # recipe's patches and the other trees stay as they are)
+        pe = os.path.join(src, 'Source', 'WTF', 'wtf', 'PlatformEnable.h')
+        t = open(pe, encoding='utf-8', newline='').read()
+        if '#if CPU(RISCV64)\n#undef ENABLE_WEBASSEMBLY\n' in t:
+            open(pe, 'w', encoding='utf-8', newline='').write(t.replace(
+                '#if CPU(RISCV64)\n#undef ENABLE_WEBASSEMBLY\n', '#if CPU(RISCV64) && ENABLE(JIT)\n#undef ENABLE_WEBASSEMBLY\n'))
     build = os.path.join(OBJ, 'wpe-build')
     os.makedirs(build, exist_ok=True)
     e = dict(env)
@@ -1139,10 +1154,11 @@ def build_wpe(src, obj, dest, env, runner):
             '-DUNIFDEF_EXECUTABLE=' + fw(os.path.join(hostw.BIN, 'unifdef.exe')),
             # (pkg-config's glib_compile_resources is the sysroot's, a Linux program)
             '-DGLIB_COMPILE_RESOURCES_EXECUTABLE=' + fw(os.path.join(launchers, 'glib-compile-resources.exe'))] + WPE_OPTS
-    if arch.ARCH == 'i386':
+    if arch.ARCH in ('i386', 'riscv64'):
         # (X27e: libpas is 64-bit only, and JavaScriptCore has no 32-bit x86 JIT -- the system's malloc, the C
-        # interpreter (CLoop), no WebAssembly; the later -D wins)
-        args += '''-DUSE_SYSTEM_MALLOC=ON -DENABLE_JIT=OFF -DENABLE_FTL_JIT=OFF -DENABLE_DFG_JIT=OFF -DENABLE_C_LOOP=ON
+        # interpreter (CLoop), no WebAssembly; the later -D wins.  X27h: RISC-V 64's JIT is half there in 2.50 --
+        # MacroAssemblerRISCV64 without add8, LOLJIT without the architecture -- so the same, but libpas, 64-bit)
+        args += ('-DUSE_SYSTEM_MALLOC=' + ('ON' if arch.ARCH == 'i386' else 'OFF')).split() + '''-DENABLE_JIT=OFF -DENABLE_FTL_JIT=OFF -DENABLE_DFG_JIT=OFF -DENABLE_C_LOOP=ON
 -DENABLE_WEBASSEMBLY=OFF -DENABLE_WEBASSEMBLY_BBQJIT=OFF -DENABLE_WEBASSEMBLY_OMGJIT=OFF
 -DENABLE_SAMPLING_PROFILER=OFF'''.split()
     runner(args, build, e)
