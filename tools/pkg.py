@@ -314,9 +314,9 @@ RECIPES = {
         # i915, which needs it, nor r300's fast vertex path on IGPs)
         'meson_i386': ['-Dgallium-drivers=r300,softpipe', '-Dvulkan-drivers=', '-Dllvm=disabled',
                        '-Dmesa-clc=auto'],
-        # (X27h: RISC-V 64 -- virgl for QEMU's virtio-gpu, softpipe; no LLVM.  etnaviv, the boards' Vivante GPUs, wants
-        # Python's pycparser, not in the tools venv yet)
-        'meson_riscv64': ['-Dgallium-drivers=virgl,softpipe', '-Dvulkan-drivers=', '-Dllvm=disabled',
+        # (X27h: RISC-V 64 -- virgl for QEMU's virtio-gpu, etnaviv for the boards' Vivante GPUs (its build wants
+        # Python's pycparser in the tools venv), softpipe; no LLVM)
+        'meson_riscv64': ['-Dgallium-drivers=virgl,etnaviv,softpipe', '-Dvulkan-drivers=', '-Dllvm=disabled',
                           '-Dmesa-clc=auto'],
         'mesa_tools_x86_64': True,
         'deps': ['libdrm'], 'deps_x86_64': ['llvm', 'vulkan-loader', 'libelf']},
@@ -1840,6 +1840,14 @@ def build(name, done=None):
     elif style == 'custom':
         CUSTOM[name](src, obj, dest, env, lambda cmd, cwd, e=env: run(cmd, cwd, e, log))
     elif style == 'meson':
+        hwdb = os.path.join(src, 'src', 'etnaviv', 'hwdb', 'hwdb.h.py')
+        if name == 'mesa' and os.path.exists(hwdb):
+            # (X27h: etnaviv's hwdb.h.py reads the Vivante headers by pycparser, whose preprocessor is a 'cpp' on PATH:
+            # Windows has none -- llvm-mingw's clang, the headers include nothing)
+            t = open(hwdb, encoding='utf-8', newline='').read()
+            if 'use_cpp=True, cpp_args' in t:
+                open(hwdb, 'w', encoding='utf-8', newline='').write(t.replace('use_cpp=True, cpp_args', 'use_cpp=True, '
+                    'cpp_path=%r, cpp_args' % fw(os.path.join(hostw.LLVM_MINGW, 'x86_64-w64-mingw32-clang.exe'))))
         if r.get('pre'):                        # sources put in, flags added (gtk3_gem)
             pre = PRE[r['pre']](src, env)
             env = dict(env)
