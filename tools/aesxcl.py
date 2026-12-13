@@ -90,6 +90,37 @@ def source():
     return os.path.join(src, 'aesxcl')
 
 
+def built_from():
+    """what OUT's files are to be built from: the pinned commit, or AESXCL_TREE's folder (unpinned: built once)"""
+    tree = os.environ.get('AESXCL_TREE')
+    return 'tree ' + os.path.abspath(tree) if tree else COMMIT
+
+
+def mark(part):
+    """OUT's part (lib, code, sdk) built from built_from(): OUT\\.built-PART"""
+    open(os.path.join(OUT, '.built-' + part), 'w').write(built_from() + '\n')
+
+
+def fresh(part, path):
+    """OUT's part there and built from built_from() (a part without its mark: built before the marks, again)"""
+    m = os.path.join(OUT, '.built-' + part)
+    return os.path.exists(path) and os.path.exists(m) and open(m).read().strip() == built_from()
+
+
+def current():
+    """libaesxcl.so.0, libaxcode.so.0 (linked to it) and the SDK as COMMIT's: each part built again when missing or
+    built from another commit (X27h: built only when missing, each architecture's out kept an older AES-X's -- RISC-V
+    64's had no ax_form_scrollbar for Preview)"""
+    built = False
+    if not fresh('lib', os.path.join(OUT, 'lib', 'libaesxcl.so.0')):
+        lib()
+        built = True
+    if built or not fresh('code', os.path.join(OUT, 'lib', 'libaxcode.so.0')):
+        code()
+    if not fresh('sdk', os.path.join(OUT, 'include', 'aesxcl', 'aesxcl.h')):
+        sdk()
+
+
 def gem_libs():
     """where libaes.so and libvdi.so are: this tree's own ('aes') first, then tools/gemx.py's"""
     for d in (OWN_GEM, GEM_OUT):
@@ -160,6 +191,7 @@ def lib():
     run(env, cxx + env['LDFLAGS'].split() + ['-shared', '-Wl,-soname,libaesxcl.so.0', '-Wl,--no-undefined', '@' + rsp] +
         link_dirs() + ['-laes', '-lvdi', '-ltos', '-lfreetype', '-lm', '-o', so], 'linking libaesxcl.so.0')
     shutil.copyfile(so, os.path.join(ld, 'libaesxcl.so'))
+    mark('lib')
     say('libaesxcl.so.0 (%d objects, %d bytes)' % (len(objs), os.path.getsize(so)))
     return so
 
@@ -205,6 +237,7 @@ def code():
         link_dirs() + ['-laesxcl', '-laes', '-lvdi', '-ltos', '-lcairo', '-lfontconfig', '-lfreetype', '-lm', '-o', so],
         'linking libaxcode.so.0')
     shutil.copyfile(so, os.path.join(ld, 'libaxcode.so'))
+    mark('code')
     say('libaxcode.so.0 (%d objects, %d bytes)' % (len(objs), os.path.getsize(so)))
     return so
 
@@ -233,6 +266,7 @@ def sdk():
     os.makedirs(bd, exist_ok=True)
     for name, cc, extra in (('aesxcl-cc', 'cc', ''), ('aesxcl-c++', 'c++', '-std=c++17 -fdeclspec ')):
         open(os.path.join(bd, name), 'w', encoding='utf-8', newline='\n').write(CC_SH % (name, cc, cc, extra))
+    mark('sdk')
     say('SDK: %d headers, aesxcl-cc, aesxcl-c++' % len(HEADERS))
 
 

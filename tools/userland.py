@@ -428,13 +428,10 @@ def add_gemx_aesxcl(st):
     libaesxcl.so.0 in /System/GEM/lib, beside libaes, and libaxcode.so.0 (TCodeEdit: Scintilla in the control); its
     headers and commands are the devkit's"""
     import aesxcl
+    aesxcl.current()                    # (X27h: built again when the pin moves, not only when missing)
     so = os.path.join(aesxcl.OUT, 'lib', 'libaesxcl.so.0')
-    if not os.path.exists(so):
-        aesxcl.lib()
     st.put_file(so, 'System/GEM/lib/libaesxcl.so.0', 'gemx-aesxcl')
     code = os.path.join(aesxcl.OUT, 'lib', 'libaxcode.so.0')     # (TCodeEdit, AES-X's A7c: only its programs load it)
-    if not os.path.exists(code):
-        aesxcl.code()
     st.put_file(code, 'System/GEM/lib/libaxcode.so.0', 'gemx-aesxcl')
     # GemX's own applications on it (tools/axapps.py, X22): Name.axf among the system's, /System/GEM/Applications
     import axapps

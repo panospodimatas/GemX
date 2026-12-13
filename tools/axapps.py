@@ -54,10 +54,7 @@ def natural(name):
 
 def sdk():
     """libaesxcl.so (its link name) and the SDK's headers, tools/aesxcl.py's"""
-    if not os.path.exists(os.path.join(aesxcl.OUT, 'lib', 'libaesxcl.so')):
-        aesxcl.lib()
-    if not os.path.exists(os.path.join(aesxcl.OUT, 'include', 'aesxcl', 'aesxcl.h')):
-        aesxcl.sdk()
+    aesxcl.current()                    # (X27h: the pinned commit's, built again when the pin moves)
     if not os.path.exists(os.path.join(gemx.OUT, 'gem', 'libaes.so')):
         gemx.gem()
 

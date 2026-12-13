@@ -271,8 +271,7 @@ def add(stage, spec, gem_out):
     # -laxcode: TCodeEdit, A7c); aesxcl-cc and
     # aesxcl-c++, cc and c++ with them
     import aesxcl
-    if not os.path.exists(os.path.join(aesxcl.OUT, 'include', 'aesxcl', 'aesxcl.h')):
-        die('no AESXCL SDK (py -I tools\\aesxcl.py sdk)')
+    aesxcl.current()                    # (X27h: the pinned commit's, built again when the pin moves)
     tree(os.path.join(aesxcl.OUT, 'include', 'aesxcl'), 'GEM/include/aesxcl')
     link('GEM/lib/libaesxcl.so', 'libaesxcl.so.0')
     link('GEM/lib/libaxcode.so', 'libaxcode.so.0')                   # (<axcode.h>, -laxcode: TCodeEdit)
