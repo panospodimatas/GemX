@@ -414,7 +414,7 @@ Each bundle `NAME.axf` holds `NAME.INF` (the file name's case does not matter). 
 | `types` | patterns, `*.TXT,*.MD` | none | the Desktop | the documents it opens |
 | `kind` | `gem`, `console`, `accessory` | `gem` | appinst, the Desktop, GEM.PRG | `console`: it runs in a Console window; `accessory`: GEM.PRG starts it as a desk accessory. Any other value refuses the install |
 | `min_os` | a GemX version | none | appinst | the install is refused on an older system |
-| `rights` | `none`, or a comma list of `files.user`, `files.media`, `net.client`, `net.server` | no line: no sandbox | libtos's Pexec, `/System/libexec/sandbox` | with the line, the program runs in the sandbox with these rights |
+| `rights` | `none`, or a comma list of `files.user`, `files.media`, `net.client`, `net.server`, `gpu` | no line: no sandbox | libtos's Pexec, `/System/libexec/sandbox` | with the line, the program runs in the sandbox with these rights |
 
 ```ini
 # My Editor, a GemX application bundle

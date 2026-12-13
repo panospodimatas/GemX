@@ -67,6 +67,7 @@ can always use its own data folder, the clipboard and the screen, but nothing el
 | `files.media` | sticks, cards and discs |
 | `net.client` | connecting to the network |
 | `net.server` | being connected to from the network |
+| `gpu` | the graphics card and the AI accelerator (NPU) for fast 3D, video and AI; without it, the application still draws, more slowly |
 
 A sandboxed application cannot change anything it could then run, cannot reach other programs, and cannot use
 the system's dangerous calls. The rights are in the application's own description (`NAME.inf` in its bundle),

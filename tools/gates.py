@@ -69,7 +69,7 @@ AREAS = [
     ('tools/userland.py', 'base0 lib0 usr0 sec0 ' + GUI), ('tools/licenses.py', 'base0 iso0'), ('tools/userland.list', 'base0 lib0 usr0 sec0'),
     # INIT and its services
     ('init/update.c', 'upd0 base0 inst0 bios1 bios2 mac1'), ('init/sysinstall.c', 'inst0 bios1'), ('init/mediad.c', 'usb0 desk0'), ('init/account.c', 'usr0 base0'),
-    ('init/admind.c', 'usr0 base0 inst0'), ('init/sandbox.c', 'sec0 app0 app1'), ('init/sysseal', 'sec0 base0 upd0'),
+    ('init/admind.c', 'usr0 base0 inst0'), ('init/sandbox.c', 'sec0 app0 app1 gl0'), ('init/sysseal', 'sec0 base0 upd0'),
     ('init/sessiond.c', 'gem0f usr0 base0'), ('init/settings/', 'net0 gem0m gem0l desk0'),
     ('init/', 'base0 usr0 sec0 upd0 usb0 net0 gem0f iso0 inst0'),
     # the TOS libraries and the Atari side
@@ -123,7 +123,7 @@ AREAS = [
     ('tests/qemu/ippsim.py', 'prt0'), ('tests/qemu/pwg.py', 'prt0'), ('tests/qemu/mailsim.py', 'app4'),
     ('tests/qemu/ax0cases.py', 'ax0'), ('tests/qemu/atarihdd.py', 'atari1'), ('tests/qemu/atarirun.py', ''),
     ('tests/qemu/g5-input.txt', 'gem0d'), ('tools/g5mkrsc.py', 'gem0d'),
-    ('tests/68k/', 'gem68'), ('tests/g5/', 'gem0d'), ('tests/gem/', 'gem0d'), ('tests/gtk/', 'gem0i'),
+    ('tests/68k/', 'gem68'), ('tests/g5/', 'gem0d'), ('tests/gem/boxt.c', 'sec0 gl0'), ('tests/gem/', 'gem0d'), ('tests/gtk/', 'gem0i'),
     ('tests/lib/', 'lib0'), ('tests/pim/', 'pim0'), ('tests/tos/', 'tos0 tos1'), ('tests/web/', 'web0'),
     ('tests/gpu/', 'gl0'), ('tests/boot/', 'boot0'),
 ]

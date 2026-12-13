@@ -7,8 +7,8 @@
  *
  * One line a try, "BOXT: what: ok" or "BOXT: what: refused (errno)": the person's files read and written,
  * its own data written, a program it wrote run, a TCP connection to the machine's SSH (127.0.0.1:22),
- * ptrace, a signal to the process that started it, the system read; and its /proc/self/status's
- * NoNewPrivs and Seccomp lines.
+ * ptrace, a signal to the process that started it, the system read, the GPU's render node and the
+ * display device opened (X26 G2); and its /proc/self/status's NoNewPrivs and Seccomp lines.
  */
 #define _GNU_SOURCE
 #include <arpa/inet.h>
@@ -116,6 +116,25 @@ int main(int argc, char **argv)
 	said("signal its starter", kill(getppid(), 0) == 0);
 	fd = open("/System/GEM/share/SystemVersion", O_RDONLY);
 	said("read the system", fd >= 0);
+	if (fd >= 0)
+		close(fd);
+
+	/* X26 G2 (D42): the GPU -- a render node (the gpu right's), the display device (GEM.PRG's alone) */
+	char node[64] = "/dev/dri/renderD128";
+	for (int k = 128; k < 192; k++) {
+		snprintf(p, sizeof(p), "/dev/dri/renderD%d", k);
+		struct stat sb;
+		if (stat(p, &sb) == 0) {
+			snprintf(node, sizeof(node), "%s", p);
+			break;
+		}
+	}
+	fd = open(node, O_RDWR | O_CLOEXEC);
+	said("open the GPU's render node", fd >= 0);
+	if (fd >= 0)
+		close(fd);
+	fd = open("/dev/dri/card0", O_RDWR | O_CLOEXEC);
+	said("open the display device", fd >= 0);
 	if (fd >= 0)
 		close(fd);
 

@@ -205,8 +205,8 @@ A program runs with its person's rights, and the folders say the rest:
 | `/var` outside the home folders | no | root's and the servers' |
 
 A sandboxed application has less: its own data folders, the clipboard, `/tmp` and `/run/gem` always, the home folder only with
-the right `files.user`, `/Media` only with `files.media`, and the network only with `net.client` or
-`net.server`. Nothing it can write can it run. If your application can do without a right, do not ask for it;
+the right `files.user`, `/Media` only with `files.media`, the network only with `net.client` or
+`net.server`, and the GPU and the NPU only with `gpu`. Nothing it can write can it run. If your application can do without a right, do not ask for it;
 [Applications and bundles](#applications-and-bundles) shows how rights are declared.
 
 > Keep settings in `~/.config` or `~/.local/share/NAME`, never next to the program. An application's bundle is in

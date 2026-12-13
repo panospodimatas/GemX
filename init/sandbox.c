@@ -12,12 +12,15 @@
  *                  settings: theme, language); read and write its own data, ~/.local/share/NAME and
  *                  ~/.cache/NAME (made here), the clipboard (GEM's scrap folder,
  *                  ~/.local/share/gemx/clipboard: gem/server/shel.c), /tmp, /run/gem (GEM.PRG's socket) and the devices a GEM
- *                  program uses (null, zero, random, the terminal, shared memory, the GPU's render
- *                  nodes, sound); nothing it can write can it run
+ *                  program uses (null, zero, random, the terminal, shared memory, sound); nothing it
+ *                  can write can it run
  *   files.user     the person's home folder, read and write
  *   files.media    /Media, read and write
  *   net.client     TCP connections out (else none; UDP is not Landlock's)
  *   net.server     TCP ports listened on (else none)
+ *   gpu            the GPUs' render nodes (/dev/dri/renderDN) and the NPUs (/dev/accel/accelN): GL, Vulkan, video
+ *                  decoding and AI on the GPU (X26 G2, D42); without it its GL is Mesa's CPU driver, and no
+ *                  bundle ever opens /dev/dri/card0, the display (GEM.PRG's)
  *
  * and, whatever its rights, it may not signal a process outside its sandbox, connect to an abstract
  * UNIX socket outside it, or make device files; seccomp refuses (EPERM) the calls no application
@@ -30,6 +33,7 @@
  * program -- so the Desktop, the dock and shel_write do; a bundle without one runs as before.
  */
 #define _GNU_SOURCE
+#include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/audit.h>
@@ -59,7 +63,7 @@
 #define FS_ALL	(FS_RW | LANDLOCK_ACCESS_FS_EXECUTE | LANDLOCK_ACCESS_FS_MAKE_CHAR | \
 		 LANDLOCK_ACCESS_FS_MAKE_BLOCK | LANDLOCK_ACCESS_FS_IOCTL_DEV)
 
-enum { R_FILES_USER = 1, R_FILES_MEDIA = 2, R_NET_CLIENT = 4, R_NET_SERVER = 8 };
+enum { R_FILES_USER = 1, R_FILES_MEDIA = 2, R_NET_CLIENT = 4, R_NET_SERVER = 8, R_GPU = 16 };
 
 static int abi;
 static uint64_t fs_mask = FS_ALL;
@@ -100,7 +104,8 @@ static int rights_of(const char *prog, char *bundle, size_t bn, char *name, size
 		r = 0;
 		for (char *t = strtok(v + 1, ", \t\r\n"); t; t = strtok(NULL, ", \t\r\n"))
 			r |= !strcasecmp(t, "files.user") ? R_FILES_USER : !strcasecmp(t, "files.media") ? R_FILES_MEDIA :
-			     !strcasecmp(t, "net.client") ? R_NET_CLIENT : !strcasecmp(t, "net.server") ? R_NET_SERVER : 0;
+			     !strcasecmp(t, "net.client") ? R_NET_CLIENT : !strcasecmp(t, "net.server") ? R_NET_SERVER :
+			     !strcasecmp(t, "gpu") ? R_GPU : 0;
 	}
 	if (f)
 		fclose(f);
@@ -122,6 +127,25 @@ static void allow(int rs, const char *path, uint64_t access)
 	if (syscall(SYS_landlock_add_rule, rs, LANDLOCK_RULE_PATH_BENEATH, &pb, 0) != 0)
 		die("a rule for %s refused", path);
 	close(pb.parent_fd);
+}
+
+/* the gpu right (X26 G2, D42): the GPUs' render nodes, each by name -- never /dev/dri itself, whose card0 sets
+ * the modes (GEM.PRG's alone) -- and the NPUs' /dev/accel; a GPU plugged in after the program started is not its */
+static void gpu_nodes(int rs)
+{
+	DIR *d = opendir("/dev/dri");
+	struct dirent *e;
+	char p[300];
+
+	while (d && (e = readdir(d))) {
+		if (strncmp(e->d_name, "renderD", 7))
+			continue;
+		snprintf(p, sizeof(p), "/dev/dri/%s", e->d_name);
+		allow(rs, p, FS_DEV);
+	}
+	if (d)
+		closedir(d);
+	allow(rs, "/dev/accel", FS_DEV);
 }
 
 static void landlock(const char *bundle, const char *name, int rights)
@@ -163,7 +187,6 @@ static void landlock(const char *bundle, const char *name, int rights)
 	allow(rs, "/tmp", FS_RW);
 	allow(rs, "/dev/shm", FS_RW);
 	allow(rs, "/dev/pts", FS_DEV);
-	allow(rs, "/dev/dri", FS_DEV);
 	allow(rs, "/dev/snd", FS_DEV);
 	static const char *const devs[] = { "/dev/null", "/dev/zero", "/dev/random", "/dev/urandom", "/dev/tty",
 					     "/dev/ptmx", "/dev/full" };
@@ -193,6 +216,8 @@ static void landlock(const char *bundle, const char *name, int rights)
 		allow(rs, home, FS_RW);
 	if (rights & R_FILES_MEDIA)
 		allow(rs, "/Media", FS_RW);
+	if (rights & R_GPU)
+		gpu_nodes(rs);
 	if (syscall(SYS_landlock_restrict_self, rs, 0) != 0)
 		die("%s: Landlock refused the sandbox", bundle);
 	close(rs);

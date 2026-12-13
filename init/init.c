@@ -618,7 +618,7 @@ static void device_follows_console(const char *devname)
 	struct stat st;
 	char path[300];
 
-	if (strncmp(devname, "dri/card", 8) && strncmp(devname, "dri/renderD", 11) &&
+	if (strncmp(devname, "dri/card", 8) && strncmp(devname, "dri/renderD", 11) && strncmp(devname, "accel/accel", 11) &&
 	    strncmp(devname, "input/event", 11) && strncmp(devname, "snd/", 4) && strncmp(devname, "usb/lp", 6))
 		return;
 	if (stat("/dev/dri/card0", &st) || st.st_uid == 0)
@@ -1392,12 +1392,12 @@ static void first_person(void)
 
 /* ---- the session's folder: GEM's socket (D16) -------------------------------------------------- */
 
-/* the display, the input, the sound and the USB printers' devices the person's (0600): GEM.PRG runs as them
+/* the display, the input, the sound, the USB printers' and the NPUs' (/dev/accel, X26 G2) devices the person's (0600): GEM.PRG runs as them
  * and opens the DRM device and evdev's devices itself (D16); PRINTD.PRG, started by the person's programs,
  * writes to usblp's /dev/usb/lpN */
 static void session_devices(uid_t uid, gid_t gid)
 {
-	static const char *const dirs[] = { "/dev/dri", "/dev/input", "/dev/snd", "/dev/usb" };
+	static const char *const dirs[] = { "/dev/dri", "/dev/input", "/dev/snd", "/dev/usb", "/dev/accel" };
 	int n = 0;
 
 	for (size_t i = 0; i < sizeof(dirs) / sizeof(dirs[0]); i++) {

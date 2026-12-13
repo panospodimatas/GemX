@@ -67,7 +67,7 @@ that has the details.
 | Print to PDF | GemX's own printer, always present and first in every list; the default printer (device 21) unless an admin names another (D47) | `gem/desktop/print/printd.c`; *Configuration files* |
 | recipe | `recipes/NAME/`: the flags and patches for one package, taken from Chimera's cports (or Alpine's aports) at a pinned commit | `recipes/`, `tools/pkg.py` |
 | regression | Every x86 gate run in a row, before a push or an ISO | `tools/gates.py` |
-| rights | What a sandboxed bundle may do beyond its own folders: `files.user`, `files.media`, `net.client`, `net.server`, or `none` | `init/sandbox.c` |
+| rights | What a sandboxed bundle may do beyond its own folders: `files.user`, `files.media`, `net.client`, `net.server`, `gpu`, or `none` | `init/sandbox.c` |
 | root hash | The top of a slot's dm-verity hash tree. It is built into that slot's kernel command line, so the signed kernel fixes what the slot may contain | `tools/verity.py`; *The kernel* |
 | sandbox | `/System/libexec/sandbox`: starts a bundle that names rights under Landlock and a seccomp deny list, with no new privileges | `init/sandbox.c` |
 | seal | The system's signatures: ECDSA P-256 over SHA-256. INIT and the updater trust the keys in `/System/GEM/share/keys` (and, with the developer setting, `/var/db/gem/keys`) | `init/sysseal.h` |

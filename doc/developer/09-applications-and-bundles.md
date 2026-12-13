@@ -268,7 +268,7 @@ What every sandboxed application may do, whatever its rights:
 - read and write its own data and cache, `~/.local/share/NAME` and `~/.cache/NAME` (made for it), the clipboard
   (GEM's scrap folder, `~/.local/share/gemx/clipboard`), `/tmp`, `/run/gem` (GEM.PRG's socket), and the devices
   a GEM program uses (null, zero, random, the terminal, shared
-  memory, the GPU's render nodes, sound).
+  memory, sound).
 
 Nothing it can write can it run. The rights add to that:
 
@@ -278,7 +278,11 @@ Nothing it can write can it run. The rights add to that:
 | `files.media` | `/Media` (sticks and discs), read and write |
 | `net.client` | TCP connections out |
 | `net.server` | listening on TCP ports |
+| `gpu` | the GPUs' render nodes (`/dev/dri/renderD128` and on) and the NPUs (`/dev/accel/accel0` and on): GL, Vulkan, video decoding and AI on the GPU |
 | `none` | nothing more: the line is there only to ask for the sandbox |
+
+Without `gpu` an application's GL and Vulkan still work, drawn by Mesa on the CPU (llvmpipe, lavapipe). No
+sandboxed application opens `/dev/dri/card0`, the display, whatever its rights: only GEM's server sets modes.
 
 Without `net.client` and `net.server` an application has no TCP at all. (UDP is not something Landlock controls.)
 Whatever its rights, a sandboxed application may not signal a process outside its sandbox, connect to an abstract

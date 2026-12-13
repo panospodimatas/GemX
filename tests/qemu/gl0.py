@@ -19,6 +19,14 @@
 #     ot_egl_window_present): the window's work area on QEMU's screen holds the cube's blues and the
 #     clear colour, the desktop around it untouched;
 #   - the window closed by its closer: glwin ends, GEM.PRG /X with it.
+# X26 G2 (D42), the GPU by right:
+#   - tests/gem/boxt.c as bundles through /System/libexec/sandbox: GPUBOX (rights = gpu) opens the GPU's render
+#     node, NOGPU (rights = none) does not, neither opens /dev/dri/card0 (the display: GEM.PRG's); PLAIN (no rights
+#     line, not boxed) opens both -- the devices are the person's;
+#   - egltri as a bundle without the gpu right still draws its triangle (Mesa's CPU driver, no device needed);
+#   - (the PC) the GPUs' and NPUs' drivers on the disk -- i915, xe, amdgpu, nouveau, Intel's NPU (intel_vpu) and
+#     AMD's (amdxdna) -- and every firmware file they name in /System/Drivers/Firmware, but those linux-firmware has
+#     not (FW_ABSENT).
 # (The NetBSD edition's FFmpeg part comes with video, vid0.)  A screenshot of the window is kept in out\gl0.
 import os, re, shutil, subprocess, sys, time
 
@@ -26,7 +34,26 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, 'tools'))
-import base0, gem0a, gemx  # noqa: E402
+import arch, base0, gem0a, gemx  # noqa: E402
+
+# X26 G2: firmware the drivers name that the pinned linux-firmware (20261019) does not have: amdgpu's optional
+# files (virtualization's caps, a discovery override, a ToC and a MES of chips that load others) and an AMD NPU
+# newer than it
+FW_ABSENT = {'amdgpu/aldebaran_cap.bin', 'amdgpu/cyan_skillfish_gpu_info.bin', 'amdgpu/gc_11_0_0_toc.bin',
+             'amdgpu/gc_11_0_3_mes.bin', 'amdgpu/ip_discovery.bin', 'amdgpu/navi12_cap.bin',
+             'amdgpu/sienna_cichlid_cap.bin', 'amdgpu/vega10_cap.bin', 'amdnpu/17f0_20/npu.sbin'}
+AI_DRIVERS = ('i915', 'xe', 'amdgpu', 'nouveau', 'intel_vpu', 'amdxdna')
+
+
+def firmware_names():
+    """every firmware file the GPU and NPU drivers name (their modules' .modinfo firmware= lines)"""
+    from compression import zstd
+    mods = os.path.join(os.path.dirname(base0.OUT), 'kernel', arch.MACHINE, 'modules')
+    names = set()
+    for mod in AI_DRIVERS:
+        data = zstd.decompress(open(os.path.join(mods, mod + '.ko.zst'), 'rb').read())
+        names |= {x.decode() for x in re.findall(rb'firmware=([^\x00]+)\x00', data)}
+    return sorted(names)
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'gl0')
 GEM = '/System/GEM/libexec/GEM.PRG'
@@ -68,6 +95,7 @@ def main(argv):
                                     ['-lEGL', '-lGLESv2', '-lm']),
              'glwin': gemx.program([os.path.join(t, 'glwin.c')], os.path.join(OUT, 'glwin'),
                                    gem_libs + ['-lEGL', '-lGLESv2', '-lm'], flags=gemx.gem_flags())}
+    progs['boxt'] = gemx.program([os.path.join(REPO, 'tests', 'gem', 'boxt.c')], os.path.join(OUT, 'boxt'), ['-ltos'])
     if PC:                                  # (X26a: the compute shader's SPIR-V by the build machine's glslang)
         import mesaclc
         hdr = os.path.join(OUT, 'vkcompute.h')
@@ -91,6 +119,43 @@ def main(argv):
 
         r, out = base0.ssh('~/gpu/drminfo', timeout=30)
         check("drminfo: the DRM device, virtio_gpu's", r == 0 and 'driver virtio_gpu' in out, out[-300:])
+
+        # X26 G2 (D42): the GPU by right
+        ok = True
+        for name, rights in (('GPUBOX', 'rights = gpu\n'), ('NOGPU', 'rights = none\n'), ('PLAIN', ''),
+                             ('EGLBOX', 'rights = none\n')):
+            inf = os.path.join(OUT, name + '.INF')
+            open(inf, 'w', newline='\n').write('id = org.gemx.gate.%s\nname = %s\nversion = 1.0\nkind = console\n%s' %
+                                               (name.lower(), name, rights))
+            base0.ssh('mkdir -p ~/%s.AXF' % name, timeout=20)
+            ok &= gem0a.put(progs['egltri' if name == 'EGLBOX' else 'boxt'], '%s.AXF/%s.PRG' % (name, name))
+            ok &= gem0a.put(inf, '%s.AXF/%s.INF' % (name, name))
+        check('boxt as GPUBOX.AXF (gpu), NOGPU.AXF (none) and PLAIN.AXF, egltri as EGLBOX.AXF (none)', ok)
+        want = {'GPUBOX': (1, 0), 'NOGPU': (0, 0), 'PLAIN': (1, 1)}
+        for name, (render, card) in want.items():
+            r, out = base0.ssh('cd /tmp; /System/libexec/sandbox ~/%s.AXF/%s.PRG' % (name, name), timeout=60)
+            got = {w: v == 'ok' for w, v in re.findall(r'^BOXT: (open the .+?): (ok|refused)', out, re.M)}
+            check('%s: the render node %s, the display device %s' % (
+                      name, 'opened' if render else 'refused', 'opened' if card else 'refused'),
+                  got.get("open the GPU's render node") == bool(render) and
+                  got.get('open the display device') == bool(card), out[-500:])
+        r, out = base0.ssh('cd /tmp; /System/libexec/sandbox ~/EGLBOX.AXF/EGLBOX.PRG 64 64', timeout=180 * base0.SLOW)
+        open(os.path.join(OUT, 'eglbox.log'), 'w', encoding='utf-8').write(out)
+        check('egltri boxed without the gpu right: GL ES still on %s' % CPU_GL,
+              r == 0 and 'egltri: PASS' in out and re.search(r'GL_RENDERER ' + CPU_GL, out), out[-400:])
+        if PC:
+            r, out = base0.ssh('ls /System/Modules', timeout=30)
+            have = [d for d in AI_DRIVERS if re.search(r'^%s\.ko' % d, out, re.M)]
+            check('the GPUs\' and NPUs\' drivers on the disk (%s)' % ', '.join(have), len(have) == len(AI_DRIVERS), out[-300:])
+            names = firmware_names()
+            fw = os.path.join(OUT, 'firmware.txt')
+            open(fw, 'w', newline='\n').write('\n'.join(names) + '\n')
+            gem0a.put(fw, 'gpu/firmware.txt')
+            r, out = base0.ssh('cd /System/Drivers/Firmware && while read f; do [ -e "$f" ] || [ -e "$f.zst" ] || '
+                               '[ -e "$f.xz" ] || echo "absent $f"; done < ~/gpu/firmware.txt; echo done', timeout=120)
+            absent = set(re.findall(r'^absent (\S+)$', out, re.M))
+            check('their firmware: %d files named, all there but %d linux-firmware has not' % (len(names), len(absent)),
+                  'done' in out and absent <= FW_ABSENT, ' '.join(sorted(absent - FW_ABSENT))[:500])
 
         r, out = base0.ssh('cd /tmp; ~/gpu/egltri 192 128', timeout=180 * base0.SLOW)
         open(os.path.join(OUT, 'egltri.log'), 'w', encoding='utf-8').write(out)

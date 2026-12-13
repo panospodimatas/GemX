@@ -223,7 +223,7 @@ the Programmer's and Developer's Manual explains slots and updates.
 
 `/System/libexec/sandbox PROGRAM [ARG ...]` (`init/sandbox.c`). libtos's `Pexec` runs every bundle whose NAME.inf
 has a `rights =` line through it, so the Desktop, the dock and `shel_write` do. It applies Landlock rules for the
-rights named (`none`, `files.user`, `files.media`, `net.client`, `net.server`), a seccomp deny list and no new
+rights named (`none`, `files.user`, `files.media`, `net.client`, `net.server`, `gpu`), a seccomp deny list and no new
 privileges, then runs PROGRAM. Without Landlock in the kernel it refuses to run the program.
 
 ## appinst

@@ -79,13 +79,13 @@ static void say(const char *fmt, ...)
 	}
 }
 
-/* the console's devices uid's (0600; root's: 0660): the display (DRM), the keyboards and mice (evdev),
+/* the console's devices uid's (0600; root's: 0660): the display (DRM), the NPUs (accel, X26 G2), the keyboards and mice (evdev),
  * the sound (ALSA), the USB printers (usblp, for PRINTD.PRG); /run/gem, GEM.PRG's socket's folder, the session's alone */
 static void spool_to(uid_t uid, gid_t gid);
 
 static void console_to(uid_t uid, gid_t gid)
 {
-	static const char *const dirs[] = { "/dev/dri", "/dev/input", "/dev/snd", "/dev/usb" };
+	static const char *const dirs[] = { "/dev/dri", "/dev/input", "/dev/snd", "/dev/usb", "/dev/accel" };
 
 	for (size_t i = 0; i < sizeof(dirs) / sizeof(dirs[0]); i++) {
 		DIR *d = opendir(dirs[i]);
