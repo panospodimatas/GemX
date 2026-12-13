@@ -10,6 +10,8 @@
 #   - Preview under GEM.PRG /X with a PDF of several pages (AbiWord's, made here): opened fitted to the window's
 #     width (screenshot), Page Down: page 2, Ctrl+0: 100%; a PNG: fitted into the window (screenshot); an SVG
 #     (librsvg's loader): opened; Ctrl+Q each time;
+#   - its view on the window's own sliders (AESXCL's ax_form_scrollbar; no TScrollBars of its own): the PDF at 100%,
+#     the window's down arrow a step, its track a page;
 #   - the Desktop (GEM.PRG /X, GEMTRACE): each bundle with types said to open them (Preview's PDF, Calendar's
 #     .ics ...); a PDF in Home's window double-clicked: Preview opens it.
 # Screenshots in out\app8.
@@ -19,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import base0  # noqa: E402
 import pim0  # noqa: E402
+from app14 import frame, mid, STEP  # noqa: E402  (a GEM window's parts: wframe.h's layout)
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app8')
 GEM = '/System/GEM/libexec/GEM.PRG'
@@ -30,6 +33,9 @@ SVG = ('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox
        '<rect width="300" height="200" fill="#dfe8f5"/><circle cx="150" cy="100" r="70" fill="#c03030"/>'
        '<text x="150" y="190" font-size="18" text-anchor="middle">GemX</text></svg>' + LF)
 
+FORM = re.compile(r'^AESXCL: form PreviewForm "[^"]*" at (-?\d+),(-?\d+) (\d+)x(\d+), work (-?\d+),(-?\d+) (\d+)x(\d+)$',
+                  re.M)
+SCROLLED = r'^AESXCL: control PreviewForm\.VertScrollBar scrolled to (\d+)$'
 checks = []
 
 
@@ -130,6 +136,36 @@ def main(argv):
         check('Page Down: page 2; Ctrl+0: actual size (100%)',
               re.search(r'^PREVIEW: page 2 of \d+$', text[n0:], re.M) and re.search(r'^PREVIEW: zoom 100%$', text[n0:], re.M),
               text[-400:])
+
+        # the view on the window's own sliders (AESXCL's ax_form_scrollbar), no scroll bars of its own
+        forms = FORM.findall(text)
+        cur = [int(n) for n in forms[-1][:4]] if forms else None
+        work = [int(n) for n in forms[-1][4:]] if forms else None
+        own = re.findall(r'^AESXCL: control PreviewForm\.[VH]Scroll .*$', text, re.M)
+        check('the window has both sliders (form %s, work %s), the view no scroll bars of its own (%d)'
+              % (cur, work, len(own)),
+              cur and not own and cur[0] + cur[2] - (work[0] + work[2]) >= STEP
+              and cur[1] + cur[3] - (work[1] + work[3]) >= STEP, text[-600:])
+        p = frame(cur) if cur else None
+        n0 = len(text)
+        if p:
+            m.pointer(*mid(p['down']))
+            time.sleep(0.2)
+            m.pointer(*mid(p['down']), click='left')
+        text = wait_log('/tmp/pv1.out', SCROLLED, 15, n0)
+        to = [int(n) for n in re.findall(SCROLLED, text[n0:], re.M)]
+        check("the window's down arrow: a step (scrolled to %s)" % to, to and to[-1] == 40, text[-400:])
+        n0 = len(text)
+        if p:
+            vt = p['vtrack']
+            m.pointer(vt[0] + vt[2] // 2, vt[1] + vt[3] - 4)
+            time.sleep(0.2)
+            m.pointer(vt[0] + vt[2] // 2, vt[1] + vt[3] - 4, click='left')     # (the track's foot: a page)
+        text = wait_log('/tmp/pv1.out', SCROLLED, 15, n0)
+        to = [int(n) for n in re.findall(SCROLLED, text[n0:], re.M)]
+        time.sleep(1)
+        shot('preview-sliders')
+        check("the window's track: a page (scrolled to %s)" % to, to and to[-1] > 200, text[-400:])
         text = quit_preview('/tmp/pv1.out')
         check('Ctrl+Q: Preview ended', re.search(r'^PREVIEW: ended$', text, re.M), text[-300:])
 

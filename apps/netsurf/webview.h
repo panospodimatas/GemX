@@ -5,7 +5,8 @@
  * option any later version.  See doc/license.txt for details.
  *
  * A web view on AESXCL's components: a TPaintBox the engine draws
- * in with cairo (over the paint's own pixels), a vertical and a horizontal TScrollBar beside it, the paint box's
+ * in with cairo (over the paint's own pixels), scrolled by its window's own sliders (two TScrollBars beside it
+ * where the AES's windows have none), the paint box's
  * mouse and keys given to the page, and the engine's news (its title, address, status line, fetching) given to
  * the program's calls.  The program's TTimer calls webview_tick often (every 20 ms): the engine's timers and
  * fetches run there and the page is drawn again when the engine asked.  The mouse moving over the page with no
@@ -29,7 +30,7 @@ struct webview_host {
     void (*busy)(void *data, int busy);
 };
 
-/* the page in parent at left, top, width x height (its scroll bars within), anchored on all four sides; its
+/* the page in parent at left, top, width x height (its scroll bars within, if it has its own; one page a window: the window's sliders are its), anchored on all four sides; its
  * engine started on it (nsembed_init done first; no engine: the box white, webview_ns NULL) */
 WebView *webview_create(AxControl *parent, int left, int top, int width, int height,
                         const struct webview_host *host);

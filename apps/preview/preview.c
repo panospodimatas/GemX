@@ -19,7 +19,9 @@
  * The arrow keys scroll the view, and so does the mouse's wheel (the horizontal one sideways).
  *
  * The view is an AESXCL paint box: the page (or the picture) drawn once at the zoom into a Cairo image, and that
- * put on the paint box's canvas by Cairo (an image surface over the canvas's pixels) where the scroll bars say.
+ * put on the paint box's canvas by Cairo (an image surface over the canvas's pixels) where the scroll bars say:
+ * the GEM window's own sliders (AESXCL's ax_form_scrollbar), two TScrollBars beside the view where the AES's
+ * windows have none (X11's, the web's).
  *
  * Its form and menus are AESXCL's (AES-X's components: aesxcl.h), its words its pack in the bundle (lang/
  * strings.msg, the English, and lang/po/LL.po), in the person's language and again when it changes.  With AXTRACE
@@ -56,6 +58,7 @@ static struct {
     int fit;                            /* the zoom follows the window's size */
     cairo_surface_t *shown;             /* the page or picture at the zoom, drawn (ARGB32) */
     int sx, sy;                         /* the view scrolled */
+    int own_bars;                       /* hbar and vbar TScrollBars of its own (the window has no sliders) */
     char path[1024];
     int argc;
     char **argv;
@@ -458,7 +461,7 @@ static void on_key(AxControl *s, uint16_t *key, unsigned shift, void *d)
 static void place(void)
 {
     int cw = ax_client_width(app.form), ch = ax_client_height(app.form);
-    int sb = ax_width(app.vbar);
+    int sb = app.own_bars ? ax_width(app.vbar) : 0;    /* (the window's own sliders: outside the work area) */
     int x = cw - GAP - 70;
     ax_set_bounds(app.prev, GAP, GAP, 28, ROW);
     ax_set_bounds(app.next, GAP + 32, GAP, 28, ROW);
@@ -476,8 +479,10 @@ static void place(void)
     if (vh < 40)
         vh = 40;
     ax_set_bounds(app.view, GAP, vy, vw, vh);
-    ax_set_bounds(app.vbar, GAP + vw, vy, sb, vh);
-    ax_set_bounds(app.hbar, GAP, vy + vh, vw, sb);
+    if (app.own_bars) {
+        ax_set_bounds(app.vbar, GAP + vw, vy, sb, vh);
+        ax_set_bounds(app.hbar, GAP, vy + vh, vw, sb);
+    }
 }
 
 static void on_resize(AxControl *s, void *d)
@@ -603,12 +608,19 @@ static void make_form(void)
     app.view = ax_create(AX_PAINTBOX, f, "View");
     ax_on_paint(app.view, on_paint, NULL);
     ax_on_mouse_wheel(app.view, on_wheel, NULL);
-    app.vbar = ax_create(AX_SCROLLBAR, f, "VScroll");
-    ax_set_sb_kind(app.vbar, AX_SBVERTICAL);
-    ax_set_tab_stop(app.vbar, 0);
+    app.vbar = ax_form_scrollbar(f, AX_SBVERTICAL);         /* the window's own sliders */
+    app.hbar = ax_form_scrollbar(f, AX_SBHORIZONTAL);
+    if (!app.vbar || !app.hbar) {                           /* none: two TScrollBars of its own */
+        app.own_bars = 1;
+        app.vbar = ax_create(AX_SCROLLBAR, f, "VScroll");
+        ax_set_sb_kind(app.vbar, AX_SBVERTICAL);
+        ax_set_tab_stop(app.vbar, 0);
+        app.hbar = ax_create(AX_SCROLLBAR, f, "HScroll");
+        ax_set_tab_stop(app.hbar, 0);
+        ax_set_anchors(app.vbar, AX_AKTOP | AX_AKRIGHT | AX_AKBOTTOM);
+        ax_set_anchors(app.hbar, AX_AKLEFT | AX_AKRIGHT | AX_AKBOTTOM);
+    }
     ax_on_change(app.vbar, on_scroll, NULL);
-    app.hbar = ax_create(AX_SCROLLBAR, f, "HScroll");
-    ax_set_tab_stop(app.hbar, 0);
     ax_on_change(app.hbar, on_scroll, NULL);
 
     AxControl *menu = ax_create(AX_MAINMENU, f, "MainMenu");
@@ -639,8 +651,6 @@ static void make_form(void)
     ax_set_anchors(app.in, AX_AKTOP | AX_AKRIGHT);
     ax_set_anchors(app.fit_button, AX_AKTOP | AX_AKRIGHT);
     ax_set_anchors(app.view, AX_AKLEFT | AX_AKTOP | AX_AKRIGHT | AX_AKBOTTOM);
-    ax_set_anchors(app.vbar, AX_AKTOP | AX_AKRIGHT | AX_AKBOTTOM);
-    ax_set_anchors(app.hbar, AX_AKLEFT | AX_AKRIGHT | AX_AKBOTTOM);
     place();
     relabel(NULL, NULL);
     title();

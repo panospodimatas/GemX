@@ -5,7 +5,8 @@
  * option any later version.  See doc/license.txt for details.
  *
  * A web view on AESXCL (webview.h says what it is).  The page's own coordinates are the view's plus its scroll,
- * which is the scroll bars' positions: (0, 0) the page's top left.  The engine asks for drawing (redraw: the
+ * which is the scroll bars' positions -- the GEM window's own sliders (AESXCL's ax_form_scrollbar), two
+ * TScrollBars beside the page where the AES's windows have none: (0, 0) the page's top left.  The engine asks for drawing (redraw: the
  * paint box painted again at the next tick, whole), for its size (the paint box's) and its scroll; it tells the
  * page's whole size (the scroll bars' range).  The paint box's OnPaint gives the engine a cairo context over the
  * paint's pixels (0xAARRGGBB, cairo's ARGB32), white under the page.  Its mouse (down, moved with the button
@@ -369,22 +370,30 @@ WebView *webview_create(AxControl *parent, int left, int top, int width, int hei
     if (host)
         wv->host = *host;
     wv->shown_shape = -1;
-    wv->hbar = ax_create(AX_SCROLLBAR, parent, "HScroll");
-    ax_set_sb_kind(wv->hbar, AX_SBHORIZONTAL);
-    int sb = ax_height(wv->hbar);                   /* (a scroll bar's breadth: the system's) */
-    if (sb <= 0 || sb > 40)
-        sb = 16;
-    wv->vbar = ax_create(AX_SCROLLBAR, parent, "VScroll");
-    ax_set_sb_kind(wv->vbar, AX_SBVERTICAL);
+    /* the window's own sliders (AESXCL's ax_form_scrollbar: the GEM window's arrows and sliders); two TScrollBars
+     * beside the page where the AES's windows have none (X11's, the web's) */
+    AxControl *form = ax_form_of(parent);
+    int sb = 0;
+    wv->hbar = ax_form_scrollbar(form, AX_SBHORIZONTAL);
+    wv->vbar = ax_form_scrollbar(form, AX_SBVERTICAL);
+    if (!wv->hbar || !wv->vbar) {
+        wv->hbar = ax_create(AX_SCROLLBAR, parent, "HScroll");
+        ax_set_sb_kind(wv->hbar, AX_SBHORIZONTAL);
+        sb = ax_height(wv->hbar);                   /* (a scroll bar's breadth: the system's) */
+        if (sb <= 0 || sb > 40)
+            sb = 16;
+        wv->vbar = ax_create(AX_SCROLLBAR, parent, "VScroll");
+        ax_set_sb_kind(wv->vbar, AX_SBVERTICAL);
+        ax_set_bounds(wv->vbar, left + width - sb, top, sb, height - sb);
+        ax_set_anchors(wv->vbar, AX_AKTOP | AX_AKRIGHT | AX_AKBOTTOM);
+        ax_set_bounds(wv->hbar, left, top + height - sb, width - sb, sb);
+        ax_set_anchors(wv->hbar, AX_AKLEFT | AX_AKRIGHT | AX_AKBOTTOM);
+        ax_set_tab_stop(wv->vbar, 0);
+        ax_set_tab_stop(wv->hbar, 0);
+    }
     wv->box = ax_create(AX_PAINTBOX, parent, "Page");
     ax_set_bounds(wv->box, left, top, width - sb, height - sb);
     ax_set_anchors(wv->box, AX_AKLEFT | AX_AKTOP | AX_AKRIGHT | AX_AKBOTTOM);
-    ax_set_bounds(wv->vbar, left + width - sb, top, sb, height - sb);
-    ax_set_anchors(wv->vbar, AX_AKTOP | AX_AKRIGHT | AX_AKBOTTOM);
-    ax_set_bounds(wv->hbar, left, top + height - sb, width - sb, sb);
-    ax_set_anchors(wv->hbar, AX_AKLEFT | AX_AKRIGHT | AX_AKBOTTOM);
-    ax_set_tab_stop(wv->vbar, 0);
-    ax_set_tab_stop(wv->hbar, 0);
     ax_set_small_change(wv->hbar, LINE);
     ax_set_small_change(wv->vbar, LINE);
     ax_set_tab_stop(wv->box, 1);

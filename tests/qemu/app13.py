@@ -16,6 +16,8 @@
 #     authorities (/etc/ssl/certs/ca-certificates.crt) and NetSurf asks about the certificate, its "Privacy error"
 #     page -- not "Error occurred fetching page", the CA bundle unread (NetBSD's /etc/openssl/cert.pem until
 #     2026-12-12).
+#   - the window's own sliders (AESXCL's ax_form_scrollbar; no TScrollBars of its own): a long page; the window's
+#     down arrow a line, its track a page (the page's magenta top gone from the window).
 # With AXAPPS naming tools/axapps.py's out folder, the NetSurf.axf built there (base0.app_prg).  Screenshots in out\app13.
 import os, re, shutil, sys, time
 
@@ -24,6 +26,7 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, 'tools'))
 import base0, gem0a, pkg  # noqa: E402
+from app14 import frame, mid, STEP  # noqa: E402  (a GEM window's parts: wframe.h's layout)
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'app13')
 GEM = '/System/GEM/libexec/GEM.PRG'
@@ -35,6 +38,10 @@ PAGE = ('<html><head><title>GemX app13</title></head><body style="margin:0">'
         'background:#00a000"></a>'
         '</body></html>')
 PAGE2 = '<html><head><title>The second page</title></head><body><p>Followed.</p></body></html>'
+PAGE3 = ('<html><head><title>A long page</title></head><body style="margin:0">'
+         '<div style="height:200px;background:#ff00ff"></div><div style="height:3000px;background:#e0e0e0"></div>'
+         '</body></html>')
+FORM = re.compile(r'^AESXCL: form NetSurf "[^"]*" at (-?\d+),(-?\d+) (\d+)x(\d+), work (-?\d+),(-?\d+) (\d+)x(\d+)$', re.M)
 
 checks = []
 
@@ -87,7 +94,8 @@ def main(argv):
         check('INIT ready, SSH', up)
         m.pointer(40, 40)                   # (the tablet's first event: Linux drops one equal to QEMU's 0, 0)
         prg = base0.app_prg('NetSurf')      # (AXAPPS: a build since the disk)
-        pages = [(os.path.join(OUT, 'app13.html'), PAGE), (os.path.join(OUT, 'app13b.html'), PAGE2)]
+        pages = [(os.path.join(OUT, 'app13.html'), PAGE), (os.path.join(OUT, 'app13b.html'), PAGE2),
+                 (os.path.join(OUT, 'app13c.html'), PAGE3)]
         for p, body in pages:
             open(p, 'w', encoding='utf-8').write(body)
         jpeg = os.path.join(pkg.SRC, 'cairo', 'test', 'jpeg.jpg')
@@ -145,6 +153,52 @@ def main(argv):
         text = wait_log(log, r'^GEM: ended', 30, n0)
         check('NetSurf: Ctrl+Q ends it', re.search(r'^NETSURF: ended$', text, re.M) and
               re.search(r'^GEM: ended', text, re.M), text[-300:])
+
+        # the window's own sliders (AESXCL's ax_form_scrollbar): a long page scrolled by them, no bars of its own
+        log = '/tmp/netsurf-long.out'
+        start(prg, log, ' +/tmp/app13c.html')
+        text = wait_log(log, r'^NETSURF: shown file:///tmp/app13c.html', 90)
+        time.sleep(3 * base0.SLOW)
+        text = wait_log(log, r'^AESXCL: form NetSurf ', 5)
+        forms = FORM.findall(text)
+        cur = [int(n) for n in forms[-1][:4]] if forms else None
+        work = [int(n) for n in forms[-1][4:]] if forms else None
+        own = re.findall(r'^AESXCL: control NetSurf\.[VH]Scroll .*$', text, re.M)
+        check('NetSurf: the window has both sliders (form %s, work %s), the page no scroll bars of its own (%d)'
+              % (cur, work, len(own)),
+              cur and not own and cur[0] + cur[2] - (work[0] + work[2]) >= STEP
+              and cur[1] + cur[3] - (work[1] + work[3]) >= STEP, text[-600:])
+
+        def magenta():
+            w, h, px = shot('netsurf-long')
+            return sum(1 for y in range(0, h, 2) for x in range(0, w, 2) if px(x, y) == (255, 0, 255))
+        top = magenta()
+        p = frame(cur) if cur else None
+        n0 = len(text)
+        if p:
+            m.pointer(*mid(p['down']))
+            time.sleep(0.2)
+            m.pointer(*mid(p['down']), click='left')
+        text = wait_log(log, r'^AESXCL: control NetSurf\.VertScrollBar scrolled to ', 15, n0)
+        check("NetSurf: the window's down arrow, a line",
+              re.search(r'^AESXCL: control NetSurf\.VertScrollBar scrolled to 40$', text[n0:], re.M), text[-400:])
+        n0 = len(text)
+        if p:
+            vt = p['vtrack']
+            m.pointer(vt[0] + vt[2] // 2, vt[1] + vt[3] - 4)
+            time.sleep(0.2)
+            m.pointer(vt[0] + vt[2] // 2, vt[1] + vt[3] - 4, click='left')     # (the track's foot: a page)
+        text = wait_log(log, r'^AESXCL: control NetSurf\.VertScrollBar scrolled to ', 15, n0)
+        to = [int(n) for n in re.findall(r'^AESXCL: control NetSurf\.VertScrollBar scrolled to (\d+)$', text[n0:], re.M)]
+        time.sleep(1.5)
+        left = magenta()
+        shot('netsurf-sliders')
+        check("NetSurf: the window's track, a page (scrolled to %s; the magenta top %d points, then %d)" % (to, top, left),
+              to and to[-1] > 200 and top > 5000 and left == 0, text[-400:])
+        n0 = len(text)
+        m.keys('ctrl', 'q')
+        text = wait_log(log, r'^GEM: ended', 30, n0)
+        check('NetSurf: Ctrl+Q ends the long page', re.search(r'^GEM: ended', text[n0:], re.M), text[-300:])
 
         # https: curl given the system's certificate authorities
         r, out = base0.ssh('cd /tmp && openssl req -x509 -newkey rsa:2048 -nodes -keyout app13-key.pem -out app13-cert.pem'
