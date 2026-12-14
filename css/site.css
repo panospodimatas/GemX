@@ -192,3 +192,6 @@ figure.wide .shot img { width: 100%; height: auto; }
 .book ol.chapters li { margin: 3px 0; }
 .book ol.chapters a { color: var(--text); }
 .booknote { color: var(--muted); font-size: 15px; margin-top: 22px; }
+.lead-left { color: var(--muted); max-width: 76ch; }
+.card h3 .tag { font: 600 12px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; vertical-align: 2px; margin-left: 4px; white-space: nowrap; }
+.notice a { color: inherit; text-decoration: underline; }

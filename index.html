@@ -20,6 +20,7 @@
       <a href="#secure">Security</a>
       <a href="#inside">Inside</a>
       <a href="#atari">Atari programs</a>
+      <a href="#roadmap">Roadmap</a>
       <a href="aesx/">AES-X</a>
       <a href="aesbuilder/">AESBuilder</a>
       <a href="docs/">Documentation</a>
@@ -38,7 +39,7 @@
     <li>TOS layer</li><li>GEM</li><li>Desktop &amp; apps</li><li>Linux + musl + LLVM</li>
     <li>Hardened by default</li><li>Multiuser</li><li>Pre-emptive SMP</li><li>GPU 3D &amp; video</li>
   </ul>
-  <div class="notice">🚧 There is no releasable distro yet, but it is coming very soon. Stay tuned!</div>
+  <div class="notice">🚧 There is no releasable distro yet, but it is coming very soon. Stay tuned! <a href="#roadmap">See what's coming.</a></div>
   <div class="cta">
     <a class="btn" href="https://github.com/panospodimatas/GemX">Follow it on GitHub</a>
     <a class="btn ghost" href="#secure">What's in it</a>
@@ -157,6 +158,24 @@ wind_open(h, ox, oy, ow, oh);</pre>
       <div class="shot"><img src="images/gemx-papyrus.png" width="1024" height="768" alt="Papyrus, a 68K Atari program, in a GemX window with its File menu open" loading="lazy"></div>
       <figcaption>Papyrus, a 68K Atari program, in a GemX window.</figcaption>
     </figure>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <p class="eyebrow">Roadmap</p>
+    <h2>Next stop: the first release.</h2>
+    <p class="lead-left">GemX runs, passes its tests and has its manuals. What it needs now is to become something you can download and install. That is the next step in the plan, X28, and this is what it brings.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">💿</div><h3>An image for PCs and Intel Macs <span class="tag">X28a</span></h3><p>One file for a USB stick or a DVD. It starts a live GemX on UEFI or BIOS, and its installer puts the full system on the internal disk, with the language and keyboard you chose.</p></div>
+      <div class="card"><div class="ico">🍓</div><h3>One image for the Raspberry Pi 1, 2 and 3 <span class="tag">X28b</span></h3><p>Written to an SD card with Raspberry Pi Imager, balenaEtcher or dd. It fits a 4 GB card, and the same image runs on all three boards.</p></div>
+      <div class="card"><div class="ico">👋</div><h3>A Welcome form <span class="tag">X28c</span></h3><p>The first start without an installer asks for the first person, the language, the keyboard and the time zone.</p></div>
+      <div class="card"><div class="ico">📏</div><h3>All of the card <span class="tag">X28d</span></h3><p>On a Pi, your files' partition grows to fill the whole card: offered at the first start, and in Settings later.</p></div>
+      <div class="card"><div class="ico">🧰</div><h3>The command-line tools you expect <span class="tag">X28g</span></h3><p><strong>Network time</strong>, so a Pi with no clock of its own does not wake up in 1970; <code>ps</code>, <code>top</code> and <code>free</code>; <code>tar</code>, <code>less</code>, <code>file</code> and <code>nano</code>; <code>ping</code>, <code>ip</code> and <code>traceroute</code>; <code>dmesg</code>, <code>lsblk</code>, <code>lspci</code> and <code>lsusb</code>; man pages and <code>bc</code>, all from Chimera Linux's recipes. Plus GemX's own <code>doas</code>, which asks for an admin's password the GemX way.</p></div>
+      <div class="card"><div class="ico">🧪</div><h3>Tested on real machines <span class="tag">X28e</span></h3><p>A Mac mini 2014, a generic PC or laptop, a MacBook Air 2010, a Pi 1 B+ and a Pi 3 B+: the live system, the install, an update with its trial start and rollback.</p></div>
+      <div class="card"><div class="ico">📦</div><h3>Released <span class="tag">X28f</span></h3><p>A GitHub release with the PC image, the Pi image, the sources and signed checksums, and a Download page right here.</p></div>
+    </div>
+    <p class="lead-left" style="margin-top:26px">After the first release, how applications and extra software get installed gets a fresh look. The plan in full is in the repository: <a href="https://github.com/panospodimatas/GemX/blob/main/doc/plan.html"><code>doc/plan.html</code></a>.</p>
   </div>
 </section>
 
