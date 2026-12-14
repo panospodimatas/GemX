@@ -111,6 +111,19 @@ That floppy you've carried across five house moves? Keep it. It finally has some
 
 <p align="center"><img src="doc/images/gemx-papyrus.png" alt="Papyrus, a 68K Atari program, in a GemX window with its File menu open" width="90%"></p>
 
+## 🗺️ Roadmap
+
+**Next stop: the first release (X28).**
+
+- 💿 An image for PCs and Intel Macs: a live system on a USB stick or DVD, with an installer.
+- 🍓 One image for the Raspberry Pi 1, 2 and 3, with a Welcome form and the whole card put to use.
+- 🧰 The command-line tools you expect: network time, `ps`, `top`, `tar`, `less`, `nano`, `ping`, `ip`, man pages and more, from Chimera Linux's recipes, plus GemX's own `doas`.
+- 🧪 Tested on real Macs, PCs and Pis, then released on GitHub with signed checksums.
+
+**After it: optional components.** Extras you add only if you want them, kept out of the base system. The first ones are `git`, Python, Perl, `lldb`, `strace`, `lsof`, `rsync`, `zip` and `unzip`, `zstd` and `tmux`, which Chimera Linux, too, keeps as add-ons. How components are delivered and installed gets decided once X28 is out.
+
+The roadmap is on the [website](https://panospodimatas.github.io/GemX/#roadmap); the plan in full is [doc/plan.html](doc/plan.html).
+
 ## 📜 Licence
 
 GPL-2.0-or-later for GemX's own code. The Linux kernel is GPL-2.0-only; musl is MIT; LLVM is Apache-2.0 with LLVM exceptions. In `third_party/`: Musashi and FlyDials are MIT; CF-Lib is LGPL-2.1; WinDom is LGPL. Each one keeps its own licence file and its README.GemX, which lists the patches to it.
