@@ -554,8 +554,8 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
     # kernel and of the fallback path's, the picture beside them (init/update.c keeps them so)
     import userland
     esp = os.path.join(work, 'esp.img')
-    # (X27h: not RISC-V 64's yet -- LLVM makes no RISC-V PE for GEMXBOOT.EFI, and its UEFI start is boot0.py's open
-    # item: the slots' kernels as RISC-V 32's, slot A's the firmware's default boot program too)
+    # (X27h: not RISC-V 64's yet -- LLVM makes no RISC-V PE for GEMXBOOT.EFI: the slots' kernels as RISC-V 32's, slot
+    # A's the firmware's default boot program too, which edk2 starts (boot0 with GEMX_RV64_UEFI=1: ACPI, X27h))
     if arch.A['efi_boot'] and arch.ARCH != 'riscv64':
         import efiboot
         gx = efiboot.build()

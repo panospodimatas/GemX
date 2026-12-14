@@ -29,8 +29,8 @@ OUT = os.path.join(LOCAL_OUT, 'boot0')
 MACHINE = {'x86_64': 'pc', 'aarch64': 'arm64', 'arm': 'rpi', 'i386': 'pc32', 'riscv64': 'rv64', 'riscv32': 'rv32'}[ARCH]
 IMAGE = {'x86_64': 'bzImage', 'aarch64': 'Image', 'arm': 'zImage', 'i386': 'bzImage'}.get(ARCH, 'Image')
 # (X27g: QEMU's virt, OpenSBI, the kernel given directly -- rv32 has no UEFI.  X27h: RISC-V 64 the same for now;
-# GEMX_RV64_UEFI=1 starts it by QEMU's edk2-riscv instead, as arm64's -- its kernel stops at of_parse_and_init_cpus's
-# BUG_ON(!found_boot_cpu) there yet: the boot hart the EFI stub hands it isn't one of the tree's)
+# GEMX_RV64_UEFI=1 starts it by QEMU's edk2-riscv instead, as arm64's: boot0 22/22 since the kernel has ACPI (edk2
+# hands the stub ACPI alone, no device tree -- without ACPI of_parse_and_init_cpus found no boot hart, X27h))
 RISCV = ARCH == 'riscv32' or (ARCH == 'riscv64' and not os.environ.get('GEMX_RV64_UEFI'))
 FW = {'riscv64': 'riscv'}.get(ARCH, ARCH)
 CPUS = 1 if BOARD == 'raspi1ap' else 4
