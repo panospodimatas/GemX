@@ -2,7 +2,7 @@
 
 # 🖥️ GemX
 
-🌐 **Website: [panospodimatas.github.io/GemX](https://panospodimatas.github.io/GemX/)**
+🌐 **Website: [panospodimatas.github.io/GemX](https://panospodimatas.github.io/GemX/)** · 🗺️ **[Roadmap](https://panospodimatas.github.io/GemX/#roadmap)**
 
 The Atari's TOS, MiNT and GEM on the Linux kernel:
 
@@ -15,7 +15,7 @@ The Atari's TOS, MiNT and GEM on the Linux kernel:
 - Pre-emptive SMP
 - GPU 3D and accelerated video
 
-> 🚧 **There is no releasable distro yet, but it is coming very soon! Stay tuned!**
+> 🚧 **There is no releasable distro yet, but it is coming very soon! Stay tuned!** [See what's coming.](https://panospodimatas.github.io/GemX/#roadmap)
 
 ## 🛡️ Secure by default!
 
