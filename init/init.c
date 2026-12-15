@@ -1364,11 +1364,46 @@ static void guards(void)
 		step("lockdown", 0);
 }
 
+/* (X28a) the first person's language and keyboard, the installer's (the live session's): their LANG.INF, as the
+ * Desktop's Settings write it -- ~/.config/gemx, theirs */
+static void first_lang(const char *name, const char *loc, const char *kbd, const char *kbds)
+{
+	struct passwd *p = getpwnam(name);
+	char path[512];
+	int ok = 0;
+
+	if (!p)
+		return;
+	uid_t uid = p->pw_uid;
+	gid_t gid = p->pw_gid;
+	snprintf(path, sizeof(path), "%s/.config", p->pw_dir);
+	if ((mkdir(path, 0755) == 0 || errno == EEXIST) && lchown(path, uid, gid) == 0) {
+		snprintf(path, sizeof(path), "%s/.config/gemx", p->pw_dir);
+		if ((mkdir(path, 0755) == 0 || errno == EEXIST) && lchown(path, uid, gid) == 0) {
+			snprintf(path, sizeof(path), "%s/.config/gemx/LANG.INF", p->pw_dir);
+			FILE *f = fopen(path, "wxe");
+			if (f) {
+				fprintf(f, "# the language and locale, keyboard, region and code pages chosen in the Desktop "
+					   "(D75, D103)\n");
+				if (loc[0])
+					fprintf(f, "language = %.*s\nlocale = %s\n", (int)strcspn(loc, "_"), loc, loc);
+				if (kbd[0])
+					fprintf(f, "keyboards = %s\nkeyboard = %s\n", kbds[0] ? kbds : kbd, kbd);
+				ok = fchown(fileno(f), uid, gid) == 0;
+				ok = fclose(f) == 0 && ok;
+			}
+		}
+	}
+	step("first person: their language and keyboard", ok);
+	say("first person: language %s, keyboard %s", loc[0] ? loc : "-", kbd[0] ? kbd : "-");
+}
+
 /* first-person: "name = ann", "admin = yes", "key = ssh-ed25519 AAAA...", "password = ..." (none: keys
- * only); the file is root's (0600) and gone once read */
+ * only), "locale = el_GR", "keyboard = GR", "keyboards = GR,US" (X28a, the installer's); the file is root's
+ * (0600) and gone once read */
 static void first_person(void)
 {
-	char name[64], admin[8], key[1024], pw[256];
+	char name[64], admin[8], key[1024], pw[256], loc[16], kbd[8], kbds[80];
 
 	if (access(FIRST_PERSON, R_OK))
 		return;
@@ -1376,14 +1411,20 @@ static void first_person(void)
 	setting(FIRST_PERSON, "admin", admin, sizeof(admin), "no");
 	setting(FIRST_PERSON, "key", key, sizeof(key), "");
 	setting(FIRST_PERSON, "password", pw, sizeof(pw), "");
+	setting(FIRST_PERSON, "locale", loc, sizeof(loc), "");
+	setting(FIRST_PERSON, "keyboard", kbd, sizeof(kbd), "");
+	setting(FIRST_PERSON, "keyboards", kbds, sizeof(kbds), "");
 	unlink(FIRST_PERSON);
 	if (!name[0]) {
 		step("first person: no name", 0);
 		return;
 	}
 	char *add[] = { ACCOUNT, "add", name, yes(admin) ? "-a" : NULL, NULL };
-	step("first person: account add", account_with(add, pw) == 0);	/* (an empty line: keys only) */
+	int made = account_with(add, pw) == 0;
+	step("first person: account add", made);	/* (an empty line: keys only) */
 	explicit_bzero(pw, sizeof(pw));
+	if (made && (loc[0] || kbd[0]))
+		first_lang(name, loc, kbd, kbds);
 	if (key[0]) {
 		char *argv[] = { ACCOUNT, "key", name, NULL };
 		step("first person: their key", account_with(argv, key) == 0);

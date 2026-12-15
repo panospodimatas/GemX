@@ -37,6 +37,9 @@
  *                         root's to read)
  *   SYSTEM install DISK   the live system only (X24c): GemX put on DISK, erasing it (/System/libexec/sysinstall);
  *                         the data the first person ("name = ...", "password = ...")
+ *   SYSTEM space          an installed system (X28d): how far GemX-Data can grow (sysinstall grow -n)
+ *   SYSTEM grow           an installed system (X28d): GemX-Data, the disk's last partition, grown to the disk's
+ *                         end, its ext4 on line (sysinstall grow: a Pi's card, a disk written from an image)
  *
  * The answer: "OK code" and the action's output, or "NO why".  The asker must be a person (uid
  * from 1000) or root (SO_PEERCRED); a wrong password is answered after a second.  On the live system (X24b:
@@ -498,6 +501,9 @@ static void request(int c)
 		run_to(c, a, NULL, 0, cr.uid, NULL);	/* verify needs no root: as its asker */
 	} else if (n == 2 && !strcmp(argv[0], "SYSTEM") && !strcmp(argv[1], "disks")) {
 		char *a[] = { SYSINSTALL, "disks", NULL };
+		run_to(c, a, NULL, 0, 0, NULL);
+	} else if (n == 2 && !strcmp(argv[0], "SYSTEM") && (!strcmp(argv[1], "space") || !strcmp(argv[1], "grow"))) {
+		char *a[] = { SYSINSTALL, "grow", argv[1][0] == 's' ? "-n" : NULL, NULL };
 		run_to(c, a, NULL, 0, 0, NULL);
 	} else if (n == 3 && !strcmp(argv[0], "SYSTEM") && !strcmp(argv[1], "install")) {
 		char *a[] = { SYSINSTALL, "install", argv[2], NULL };

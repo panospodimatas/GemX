@@ -6,13 +6,15 @@
 #
 # Under QEMU (q35, OVMF, one firmware variable store for both starts):
 #   install  the ISO (tools\mkiso.py) on a SATA CD drive, an empty 16 GiB disk (virtio, /dev/vda) and a USB stick
-#            whose INSTALL.INF names that disk, its size and the first person (ann, an admin, a test password) --
+#            whose INSTALL.INF names that disk, its size and the first person (ann, an admin, a test password), and
+#            (X28a) the installed system's language, keyboard and time zone (el_GR, GR, Europe/Athens) --
 #            the live system's Desktop starts INSTALL.PRG (apps/install), which finds the file on the stick (mediad
 #            mounts it), asks admind for SYSTEM install vda, and admind runs sysinstall (init/sysinstall.c): the
 #            GPT, the EFI partition, GemX-A from the CD and GemX-B from GemX-A read back, Data, the firmware's
 #            boot entries; INSTALL.PRG then restarts the computer (QEMU, -no-reboot, ends);
 #   started  the disk alone: the firmware's GemX A entry starts the slot's kernel (PARTLABEL=GemX-A), INIT mounts
-#            Data from the disk, swap, makes the first person, the updater finds its entries already made, and
+#            Data from the disk, swap, makes the first person (their LANG.INF the installer's choices), the updater
+#            finds its entries already made, and
 #            sessiond shows the login form (no autologin on an installed system) -- the screen in OUT\login.png.
 import os, re, shutil, socket, subprocess, sys, time
 
@@ -43,7 +45,8 @@ def stick(path):
     inf = os.path.join(OUT, 'INSTALL.INF')
     with open(inf, 'w', newline='\r\n') as f:
         f.write('; inst0: GemX installed unattended onto the empty disk\ndisk = vda\nsize = %d\nname = %s\n'
-                'password = %s\nrestart = yes\n' % (DISK_BYTES, PERSON, PASSWORD))
+                'password = %s\nrestart = yes\nlocale = el_GR\nkeyboard = GR\nzone = Europe/Athens\n'
+                % (DISK_BYTES, PERSON, PASSWORD))
     fat.make(path, 32, 'INSTALL', {'INSTALL.INF': inf})
 
 
@@ -117,6 +120,9 @@ def main(argv):
           'GemX INSTALL: GemX-A read back: the same as the medium\'s slot' in text, ins)
     check('install: Data with the first person', 'GemX INSTALL: Data made, the first person %s (an admin)' % PERSON in text,
           ins)
+    check('install: the language, keyboard and time zone (el_GR, GR, Europe/Athens) on Data (X28a)',
+          'GemX INSTALL: the live session\'s language el_GR, keyboard GR, for %s' % PERSON in text and
+          'GemX INSTALL: Data: the time zone Europe/Athens' in text, ins)
     check('install: the firmware\'s boot entries', 'GemX INSTALL: the firmware\'s boot entries made, GemX A first' in text,
           ins)
     check('install: done, the computer restarted', 'GemX INSTALL: done: GemX is on /dev/vda' in text and restarted, ins)
@@ -164,6 +170,8 @@ def main(argv):
     check('installed: swap on GemX-Swap', re.search(r'^GemX INIT: swap: .* through dm-crypt on (/dev/)?vda4', init, re.M) is not None,
           init)
     check('installed: the first person made, an admin', 'GemX INIT: first person: %s, an admin' % PERSON in init, init)
+    check('installed: the first person\'s language and keyboard (el_GR, GR)',
+          'GemX INIT: first person: language el_GR, keyboard GR' in init, init)
     check('installed: INIT ready, no step failed', re.search(r'^GemX INIT: ready$', init, re.M) is not None and
           'FAILED' not in init, init)
     check('installed: running GemX-A, its boot entries kept', 'GemX UPDATE: running GemX-A' in init and

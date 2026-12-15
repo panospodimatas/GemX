@@ -26,7 +26,7 @@ OUT = os.path.join('D:\\claudelocal', 'gemx', 'out' if ARCH == 'x86_64' else 'ou
 
 # every gate, in the full regression's order (the long-running ax0 last)
 ALL = ('prt0 desk0 gem68 gem0d gem0g gem0j gem0m gem0n app5 app6 app7 atari0 atari1 hat0 boot0 boot1 boot2 iso0 bios0 disk0 '
-       'base0 lib0 tos0 tos1 usr0 sec0 app0 app1 upd0 gem0a gem0b gem0c gem0e gem0f gem0h gem0i gem0k gem0l snd0 '
+       'base0 lib0 tos0 tos1 usr0 sec0 app0 app1 upd0 grow0 wel0 gem0a gem0b gem0c gem0e gem0f gem0h gem0i gem0k gem0l snd0 '
        'gtk0 gemlib0 tvision0 gl0 vid0 net0 usb0 vnc0 dev0 web0 web1 web2 web3 web4 app2 app3 app4 pim0 pim1 app8 '
        'app9 app10 app11 app12 app13 app14 drv0 objtool0 inst0 bios1 bios2 mac1 ax0').split()
 # before every push: the kernel and INIT up, the slots, GEM's windows, the Desktop, an update
@@ -82,9 +82,9 @@ AREAS = [
     ('tools/rust.py', GTK),
     ('tools/userland.py', 'base0 lib0 usr0 sec0 ' + GUI), ('tools/licenses.py', 'base0 iso0'), ('tools/userland.list', 'base0 lib0 usr0 sec0'),
     # INIT and its services
-    ('init/update.c', 'upd0 base0 inst0 bios1 bios2 mac1'), ('init/sysinstall.c', 'inst0 bios1'), ('init/mediad.c', 'usb0 desk0'), ('init/account.c', 'usr0 base0'),
-    ('init/admind.c', 'usr0 base0 inst0'), ('init/sandbox.c', 'sec0 app0 app1 gl0'), ('init/sysseal', 'sec0 base0 upd0'),
-    ('init/sessiond.c', 'gem0f usr0 base0'), ('init/settings/', 'net0 gem0m gem0l desk0'),
+    ('init/update.c', 'upd0 base0 inst0 bios1 bios2 mac1'), ('init/sysinstall.c', 'inst0 bios1 grow0 wel0'), ('init/mediad.c', 'usb0 desk0'), ('init/account.c', 'usr0 base0'),
+    ('init/admind.c', 'usr0 base0 inst0 grow0'), ('init/sandbox.c', 'sec0 app0 app1 gl0'), ('init/sysseal', 'sec0 base0 upd0'),
+    ('init/sessiond.c', 'gem0f usr0 base0 wel0'), ('init/settings/', 'net0 gem0m gem0l desk0'),
     ('init/', 'base0 usr0 sec0 upd0 usb0 net0 gem0f iso0 inst0'),
     # the TOS libraries and the Atari side
     ('lib/tos/', 'tos0 tos1 lib0 snd0 gem0e gem68'), ('lib/st/', 'tos0 tos1 gem68'), ('lib/pim/', 'pim0 pim1 app5 app6 app7'),
@@ -98,7 +98,7 @@ AREAS = [
     ('gem/lib/', 'gem0d gem0e gemlib0 desk0 app1 ax0 ' + GUI), ('gem/acc/', 'gem0d desk0'),
     ('gem/desktop/', 'desk0 gem0f app1 usb0 gem0m iso0 inst0'), ('gem/icons/', 'desk0 gem0f'), ('tools/mkicons.py', 'desk0 gem0f'),
     ('tools/spacebee.py', 'desk0 gem0f'), ('doc/images/gemx-boot.png', 'desk0 gem0f'),
-    ('gem/themes/', 'gem0l gem0m desk0'), ('gem/login/', 'usr0 gem0f'), ('gem/openurl/', 'web1 app8'),
+    ('gem/themes/', 'gem0l gem0m desk0'), ('gem/login/', 'usr0 gem0f wel0'), ('gem/openurl/', 'web1 app8'),
     ('gem/lang/', 'gem0m desk0'), ('tools/msgfmt.py', 'gem0m desk0'), ('tools/mkmo.py', 'gem0m desk0'),
     ('tools/msgpo.py', 'gem0m desk0'), ('tools/l10nfill.py', 'gem0m desk0'), ('recipes/l10n/', 'gem0m desk0'),
     ('gem/console/', 'gem0g tvision0'), ('gem/sdl3/', 'gem0h hat0 atari1'),

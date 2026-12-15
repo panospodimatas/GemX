@@ -19,7 +19,13 @@
  * shows again.
  *
  * /var/db/gem/LOGIN.INF, the machine's: "autologin = NAME" starts NAME's session without the form at
- * the machine's start (once: after a log out the form shows).  Three GEM.PRGs that end at once
+ * the machine's start (once: after a log out the form shows).
+ *
+ * X28c: with no one on the machine (a Pi's card, a disk written from GemX's image: no installer asked for the
+ * first person), LOGIN.PRG shows the Welcome form and asks "WELCOME name", the password, then "LOCALE KEYBOARD
+ * ZONE yes|no" -- answered only while there is no one: the person made an admin (the account tool), their
+ * ~/.config/gemx/LANG.INF, the machine's time zone (/var/db/gem/localtime), Data grown to the disk's end with yes
+ * (sysinstall grow), then their session; and "SPACE", how far Data can grow ("OK NOW THEN", sysinstall grow -n).  Three GEM.PRGs that end at once
  * (within ten seconds) end the server too: INIT says so (its restarts stop after five a minute).
  */
 #define _GNU_SOURCE
@@ -53,6 +59,10 @@
 #define LOGIN		"/System/GEM/libexec/LOGIN.PRG"
 #define RUNDIR		"/run/gem"
 #define LOGIN_USER	"_gem"
+#define ACCOUNT		"/System/libexec/account"
+#define SYSINSTALL	"/System/libexec/sysinstall"
+#define LOCALTIME	"/var/db/gem/localtime"
+#define ZONEINFO	"/System/share/zoneinfo/"
 #define GLOBAL_FD	9		/* the session's global memory in GEM.PRG and all it starts */
 #if UINTPTR_MAX > 0xffffffffu
 #define GLOBAL_SIZE	(256UL << 20)	/* lib/tos's TOS_GLOBAL_SIZE: the region, made sparse */
@@ -336,6 +346,182 @@ static void put(int c, const char *s)
 		;			/* the form went: nothing to tell */
 }
 
+/* ---- the Welcome form's requests (X28c) -------------------------------------------------------------- */
+
+/* the people (uid 1000 to 29999) on the machine */
+static int people(void)
+{
+	struct passwd *p;
+	int n = 0;
+
+	setpwent();
+	while ((p = getpwent()) != NULL)
+		if (p->pw_uid >= 1000 && p->pw_uid < 30000)
+			n++;
+	endpwent();
+	return n;
+}
+
+/* argv run as root, input on its input: its exit code, its output's start in out; -1 */
+static int run_io(char *const argv[], const char *input, char *out, size_t n)
+{
+	int in[2], o[2], st = 0;
+	size_t k = 0;
+
+	out[0] = 0;
+	if (pipe2(in, O_CLOEXEC))
+		return -1;
+	if (pipe2(o, O_CLOEXEC)) {
+		close(in[0]), close(in[1]);
+		return -1;
+	}
+	pid_t pid = fork();
+	if (pid == 0) {
+		dup2(in[0], 0);
+		dup2(o[1], 1);
+		dup2(o[1], 2);
+		execv(argv[0], argv);
+		_exit(127);
+	}
+	close(in[0]);
+	close(o[1]);
+	if (pid > 0 && input && write(in[1], input, strlen(input)) < 0)
+		;			/* (the program ended first: its code says) */
+	close(in[1]);
+	for (;;) {
+		char buf[256];
+		ssize_t r = read(o[0], buf, sizeof(buf));
+		if (r < 0 && errno == EINTR)
+			continue;
+		if (r <= 0)
+			break;
+		for (ssize_t j = 0; j < r && k + 1 < n; j++)
+			out[k++] = buf[j];
+	}
+	out[k] = 0;
+	close(o[0]);
+	while (pid > 0 && waitpid(pid, &st, 0) < 0 && errno == EINTR)
+		;
+	return pid > 0 && WIFEXITED(st) ? WEXITSTATUS(st) : -1;
+}
+
+/* letters, digits and the characters a zone's name has: Europe/Athens, America/Argentina/Buenos_Aires, Etc/GMT+2 */
+static int good_zone(const char *z)
+{
+	struct stat st;
+	char path[160];
+
+	if (!z[0] || z[0] == '/' || strstr(z, "..") || strlen(z) > 64)
+		return 0;
+	for (const char *c = z; *c; c++)
+		if (!((*c >= 'a' && *c <= 'z') || (*c >= 'A' && *c <= 'Z') || (*c >= '0' && *c <= '9') || strchr("/_+-", *c)))
+			return 0;
+	snprintf(path, sizeof(path), "%s%s", ZONEINFO, z);
+	return stat(path, &st) == 0 && S_ISREG(st.st_mode);
+}
+
+/* a locale's name (el_GR, csb_PL) or a keyboard's (GR) */
+static int good_word(const char *s, int locale)
+{
+	size_t n = strlen(s);
+
+	if (!locale)
+		return n == 2 && s[0] >= 'A' && s[0] <= 'Z' && s[1] >= 'A' && s[1] <= 'Z';
+	const char *u = strchr(s, '_');
+	if (!u || u - s < 2 || u - s > 3 || strlen(u) != 3)
+		return 0;
+	for (const char *c = s; c < u; c++)
+		if (*c < 'a' || *c > 'z')
+			return 0;
+	return u[1] >= 'A' && u[1] <= 'Z' && u[2] >= 'A' && u[2] <= 'Z';
+}
+
+/* a folder of the person's, theirs */
+static int their_folder(const char *path, const struct passwd *p)
+{
+	if (mkdir(path, 0755) != 0 && errno != EEXIST)
+		return -1;
+	return lchown(path, p->pw_uid, p->pw_gid);
+}
+
+/* WELCOME: the first person made (an admin), their language and keyboard (LANG.INF, the Desktop's), the machine's
+ * time zone, Data grown if asked; the name into who: their session starts */
+static void welcome(int c, const char *name, const char *pw, const char *opts, char *who, size_t n)
+{
+	char loc[16], kbd[8], zone[72], grow[8], out[1024], input[300], path[512];
+
+	if (people() > 0) {
+		put(c, "NO Someone has an account here already.\n");
+		return;
+	}
+	if (sscanf(opts, "%15s %7s %71s %7s", loc, kbd, zone, grow) != 4 || !good_word(loc, 1) || !good_word(kbd, 0)) {
+		put(c, "NO The form's request is not right.\n");
+		return;
+	}
+	if (!good_zone(zone)) {
+		put(c, "NO There is no such time zone.\n");
+		return;
+	}
+	if (!pw[0]) {
+		put(c, "NO A password, please.\n");
+		return;
+	}
+	char *add[] = { ACCOUNT, "add", (char *)name, "-a", NULL };
+	snprintf(input, sizeof(input), "%s\n", pw);
+	int r = run_io(add, input, out, sizeof(out));
+	explicit_bzero(input, sizeof(input));
+	struct passwd *p = r == 0 ? getpwnam(name) : NULL;
+	if (!p) {
+		say("welcome: %s not made (account %d: %s)", name, r, out);
+		put(c, r == 2 ? "NO That name cannot be used: a-z first, then a-z, 0-9, - and _.\n" :
+		    "NO The account could not be made.\n");
+		return;
+	}
+	/* their language and keyboard: ~/.config/gemx/LANG.INF, as the Desktop's Settings write it */
+	snprintf(path, sizeof(path), "%s/.config", p->pw_dir);
+	int ok = their_folder(path, p) == 0;
+	snprintf(path, sizeof(path), "%s/.config/gemx", p->pw_dir);
+	ok = ok && their_folder(path, p) == 0;
+	snprintf(path, sizeof(path), "%s/.config/gemx/LANG.INF", p->pw_dir);
+	FILE *f = ok ? fopen(path, "wxe") : NULL;
+	if (f) {
+		fprintf(f, "# the language and locale, keyboard, region and code pages chosen in the Desktop (D75, D103)\n");
+		fprintf(f, "language = %.*s\n", (int)strcspn(loc, "_"), loc);
+		fprintf(f, "locale = %s\n", loc);
+		fprintf(f, "keyboards = %s%s\n", kbd, strcmp(kbd, "US") ? ",US" : "");
+		fprintf(f, "keyboard = %s\n", kbd);
+		ok = fchown(fileno(f), p->pw_uid, p->pw_gid) == 0;
+		ok = (fclose(f) == 0) && ok;
+	} else
+		ok = 0;
+	/* the machine's time zone: admind's TIMEZONE */
+	unlink(LOCALTIME);
+	snprintf(path, sizeof(path), "%s%s", ZONEINFO, zone);
+	int tz = symlink(path, LOCALTIME) == 0;
+	say("welcome: %s made, an admin; %s, keyboard %s (LANG.INF %s), time zone %s (%s)", name, loc, kbd,
+	    ok ? "written" : "NOT written", zone, tz ? "set" : strerror(errno));
+	if (!strcmp(grow, "yes")) {
+		char *g[] = { SYSINSTALL, "grow", NULL };
+		r = run_io(g, NULL, out, sizeof(out));
+		say("welcome: Data grown: sysinstall grow %d", r);	/* (its own lines on the console) */
+	}
+	snprintf(who, n, "%s", name);
+	put(c, "OK\n");
+}
+
+/* SPACE: how far Data can grow (sysinstall grow -n): "OK NOW THEN" in bytes, or "NO" */
+static void space(int c)
+{
+	char *g[] = { SYSINSTALL, "grow", "-n", NULL }, out[256], ans[96];
+	unsigned long long now, then;
+
+	if (run_io(g, NULL, out, sizeof(out)) == 0 && sscanf(out, "data\t%llu\t%llu", &now, &then) == 2) {
+		snprintf(ans, sizeof(ans), "OK %llu %llu\n", now, then);
+		put(c, ans);
+	} else
+		put(c, "NO\n");
+}
+
 /* one request of the login form's; the name accepted into who */
 static void request(int c, uid_t login_uid, char *who, size_t n)
 {
@@ -359,6 +545,16 @@ static void request(int c, uid_t login_uid, char *who, size_t n)
 			put(c, "NO\n");
 		}
 		explicit_bzero(pw, sizeof(pw));
+	} else if (!strncmp(line, "WELCOME ", 8)) {
+		char opts[160];
+
+		if (get_line(c, pw, sizeof(pw)) >= 0 && get_line(c, opts, sizeof(opts)) >= 0)
+			welcome(c, line + 8, pw, opts, who, n);
+		else
+			put(c, "NO The form's request is not right.\n");
+		explicit_bzero(pw, sizeof(pw));
+	} else if (!strcmp(line, "SPACE")) {
+		space(c);
 	} else if (!strcmp(line, "SHUTDOWN") || !strcmp(line, "RESTART")) {
 		put(c, "OK\n");
 		say("%s from the login form", line);

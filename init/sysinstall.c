@@ -1,4 +1,5 @@
-/* sysinstall.c - GemX's installer, its root half (X24c): the live system put on a disk of the machine
+/* sysinstall.c - GemX's installer, its root half (X24c): the live system put on a disk of the machine; and
+ * GemX-Data grown to the disk's end (X28d)
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
@@ -11,6 +12,15 @@
  *                            device-mapper disks; WHAT IS ON IT the partitions' names, or "-"
  *   sysinstall install DISK  root's (admind's SYSTEM install, asked by INSTALL.PRG): DISK erased and GemX
  *                            put on it.  The input: the first person, "name = ann" and "password = ...".
+ *
+ * and on an installed system (X28d: a Pi's card, a disk written from an image smaller than it):
+ *   sysinstall grow -n       what grow would do, for anyone (the Welcome form, Settings > Disks):
+ *                              data<TAB>BYTES NOW<TAB>BYTES THEN   (THEN = NOW: nothing to grow)
+ *   sysinstall grow          root's (admind's SYSTEM grow): GemX-Data, the disk's last partition, to the disk's
+ *                            end -- the GPT's backup moved there and Data's entry widened (the backup first, then
+ *                            the primary; both read back), the kernel told (BLKPG), the mounted ext4 grown on
+ *                            line (EXT4_IOC_RESIZE_FS, as resize2fs does).  Data not the last partition: refused;
+ *                            Data already at the end: nothing done, 0.
  *
  * What install writes, as the gate disks have it (tools/mkdisk.py base0):
  *   - a new GPT: EFI (the ESP), GemX-A, GemX-B, GemX-Swap and GemX-Data, each on a 1 MiB boundary;
@@ -39,6 +49,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
+#include <linux/blkpg.h>
 #include <linux/fs.h>
 #include <stdarg.h>
 #include <stdint.h>
@@ -49,6 +60,7 @@
 #include <sys/mount.h>
 #include <sys/random.h>
 #include <sys/stat.h>
+#include <sys/statvfs.h>
 #include <sys/sysmacros.h>
 #include <sys/wait.h>
 #include <time.h>
@@ -77,7 +89,7 @@
 #define E_PERSON	3	/* the first person's name or password cannot be used */
 #define E_DISK		4	/* no such disk, the medium, in use, or too small */
 #define E_WRITE		5	/* a write, a read or a check failed: the disk is not usable as it is */
-#define E_DATA		6	/* Data could not be made */
+#define E_DATA		6	/* Data could not be made (grow: its ext4 not grown) */
 #define E_NOTLIVE	20	/* not the live system */
 
 static const char ESP_TYPE[] = "C12A7328-F81F-11D2-BA4B-00A0C93EC93B";
@@ -640,11 +652,29 @@ static int good_name(const char *s)
 	return strcmp(s, "root") && strcmp(s, "live");
 }
 
-static int read_person(char *name, size_t nn, char *pw, size_t pn)
+/* the installed system's language, keyboard and time zone (X28a: the live session's, INSTALL.PRG's) */
+struct choices {
+	char locale[16], keyboard[8], keyboards[80], zone[72];
+};
+
+/* letters, digits and _ , / + - alone (a locale, keyboards, a zone's name), no "..": else "" */
+static void clean(char *s)
+{
+	for (const char *c = s; *c; c++)
+		if (!(isalnum((unsigned char)*c) || strchr("_,/+-", *c))) {
+			s[0] = 0;
+			return;
+		}
+	if (strstr(s, "..") || s[0] == '/')
+		s[0] = 0;
+}
+
+static int read_person(char *name, size_t nn, char *pw, size_t pn, struct choices *ch)
 {
 	char line[512];
 
 	name[0] = pw[0] = 0;
+	memset(ch, 0, sizeof(*ch));
 	while (fgets(line, sizeof(line), stdin)) {
 		char *v = strchr(line, '=');
 		if (!v || line[0] == ';' || line[0] == '#')
@@ -658,14 +688,26 @@ static int read_person(char *name, size_t nn, char *pw, size_t pn)
 			snprintf(name, nn, "%s", v);
 		else if (!strcmp(line, "password"))
 			snprintf(pw, pn, "%s", v);
+		else if (!strcmp(line, "locale"))
+			snprintf(ch->locale, sizeof(ch->locale), "%s", v);
+		else if (!strcmp(line, "keyboard"))
+			snprintf(ch->keyboard, sizeof(ch->keyboard), "%s", v);
+		else if (!strcmp(line, "keyboards"))
+			snprintf(ch->keyboards, sizeof(ch->keyboards), "%s", v);
+		else if (!strcmp(line, "zone"))
+			snprintf(ch->zone, sizeof(ch->zone), "%s", v);
 	}
 	explicit_bzero(line, sizeof(line));
+	clean(ch->locale);
+	clean(ch->keyboard);
+	clean(ch->keyboards);
+	clean(ch->zone);
 	return good_name(name) && pw[0] && !strchr(pw, '\n') ? 0 : -1;
 }
 
 /* ---- Data ---------------------------------------------------------------------------------------------- */
 
-static int make_data(const char *part, const char *name, const char *pw)
+static int make_data(const char *part, const char *name, const char *pw, const struct choices *ch)
 {
 	char dev[80], mnt[] = WORK "/data", path[300];
 	int fd, flags = 0, rc = -1;
@@ -705,11 +747,27 @@ static int make_data(const char *part, const char *name, const char *pw)
 		fchmod(fileno(f), 0600);
 		fprintf(f, "; the installer's (X24c): the first person, made by INIT at the first start\n"
 			   "name = %s\nadmin = yes\npassword = %s\n", name, pw);
+		/* (X28a) the live session's language and keyboard: INIT writes them into the person's LANG.INF */
+		if (ch->locale[0])
+			fprintf(f, "locale = %s\n", ch->locale);
+		if (ch->keyboard[0])
+			fprintf(f, "keyboard = %s\nkeyboards = %s\n", ch->keyboard, ch->keyboards[0] ? ch->keyboards : ch->keyboard);
 		rc = fflush(f) == 0 && fsync(fileno(f)) == 0 ? 0 : -1;
 		rc |= fclose(f);
 	}
 	if (rc)
 		say("Data: the first person not written: %s", strerror(errno));
+	/* (X28a) the machine's time zone, as admind's TIMEZONE makes it: Data's db/gem/localtime */
+	if (ch->zone[0]) {
+		char target[160];
+		struct stat zs;
+		snprintf(target, sizeof(target), "/System/share/zoneinfo/%s", ch->zone);
+		snprintf(path, sizeof(path), "%s/db/gem/localtime", mnt);
+		if (stat(target, &zs) == 0 && S_ISREG(zs.st_mode) && symlink(target, path) == 0)
+			say("Data: the time zone %s", ch->zone);
+		else
+			say("Data: the time zone %s not set", ch->zone);
+	}
 	sync();
 	if (umount(mnt) != 0) {
 		say("Data: %s: %s", mnt, strerror(errno));
@@ -771,7 +829,8 @@ static int cmd_install(const char *disk)
 	int mfd = -1, fd = -1, rc = E_WRITE;
 
 	unlink(PROGRESS);
-	if (read_person(name, sizeof(name), pw, sizeof(pw)) != 0) {
+	struct choices ch;
+	if (read_person(name, sizeof(name), pw, sizeof(pw), &ch) != 0) {
 		say("the first person: a name (a small letter, then letters, digits, - and _; at most 16) and a password");
 		return E_PERSON;
 	}
@@ -882,11 +941,14 @@ static int cmd_install(const char *disk)
 		}
 		close(z);
 	}
-	if (make_data(part[4], name, pw) != 0) {
+	if (make_data(part[4], name, pw, &ch) != 0) {
 		rc = E_DATA;
 		goto out;
 	}
 	say("Data made, the first person %s (an admin) to be made at the first start", name);
+	if (ch.locale[0] || ch.keyboard[0])
+		say("the live session's language %s, keyboard %s, for %s", ch.locale[0] ? ch.locale : "-",
+		    ch.keyboard[0] ? ch.keyboard : "-", name);
 	/* 5. the firmware's boot entries: GemX A first */
 	progress(98, "the firmware's boot entries");
 	char *ent[] = { UPDATE, "entries", (char *)disk, NULL };
@@ -909,10 +971,247 @@ out:
 	return rc;
 }
 
+/* ---- grow: GemX-Data to the disk's end (X28d) --------------------------------------------------------- */
+
+/* GemX-Data's partition: its name (vda5), number (5) */
+static int data_part(char *part, size_t pn, int *num)
+{
+	DIR *d = opendir("/sys/class/block");
+	struct dirent *e;
+	char path[300], text[1024];
+
+	if (!d)
+		return -1;
+	while ((e = readdir(d)) != NULL) {
+		if (e->d_name[0] == '.')
+			continue;
+		snprintf(path, sizeof(path), "/sys/class/block/%s/uevent", e->d_name);
+		if (read_text(path, text, sizeof(text)) <= 0)
+			continue;
+		strcat(text, "\n");
+		if (!strstr(text, "PARTNAME=GemX-Data\n"))
+			continue;
+		snprintf(path, sizeof(path), "/sys/class/block/%s/partition", e->d_name);
+		char n[16];
+		if (read_text(path, n, sizeof(n)) <= 0)
+			continue;
+		snprintf(part, pn, "%s", e->d_name);
+		*num = atoi(n);
+		closedir(d);
+		return 0;
+	}
+	closedir(d);
+	return -1;
+}
+
+/* a GPT header at lba checked (its signature, size, CRC) and its entries read and checked: 0, or -1 */
+static int gpt_read(int fd, unsigned ss, uint64_t lba, unsigned char *hdr, unsigned char **ent, size_t *elen)
+{
+	*ent = NULL;
+	if (pread(fd, hdr, ss, (off_t)(lba * ss)) != (ssize_t)ss || memcmp(hdr, "EFI PART", 8))
+		return -1;
+	uint32_t hs = get32(hdr + 12), crc = get32(hdr + 16), count = get32(hdr + 80), esize = get32(hdr + 84);
+	if (hs < 92 || hs > ss || esize < 128 || esize % 8 || count == 0 || (uint64_t)count * esize > MB)
+		return -1;
+	put32(hdr + 16, 0);
+	uint32_t want = (uint32_t)crc32(0, hdr, hs);
+	put32(hdr + 16, crc);
+	if (want != crc)
+		return -1;
+	*elen = (size_t)count * esize;
+	if (!(*ent = malloc(*elen)) || pread(fd, *ent, *elen, (off_t)(get64(hdr + 72) * ss)) != (ssize_t)*elen ||
+	    (uint32_t)crc32(0, *ent, (uInt)*elen) != get32(hdr + 88)) {
+		free(*ent);
+		*ent = NULL;
+		return -1;
+	}
+	return 0;
+}
+
+static void gpt_seal(unsigned char *hdr, const unsigned char *ent, size_t elen)
+{
+	put32(hdr + 88, (uint32_t)crc32(0, ent, (uInt)elen));
+	put32(hdr + 16, 0);
+	put32(hdr + 16, (uint32_t)crc32(0, hdr, get32(hdr + 12)));
+}
+
+#ifndef EXT4_IOC_RESIZE_FS
+#define EXT4_IOC_RESIZE_FS	_IOW('f', 16, uint64_t)
+#endif
+
+/* sysinstall grow [-n]: GemX-Data, the disk's last partition, made to reach the disk's end (a card or a disk
+ * written from an image smaller than it, X28d) -- the GPT's backup moved to the disk's end, Data's entry widened
+ * (written once, read back), the kernel told (BLKPG), the mounted ext4 grown on line.  -n: what would be done,
+ * "data<TAB>BYTES NOW<TAB>BYTES THEN" */
+static int cmd_grow(int dry)
+{
+	char part[64], disk[64], dev[80];
+	int num = 0, fd = -1, rc = E_DISK;
+	unsigned char *hdr = NULL, *bhdr = NULL, *ent = NULL, *bent = NULL;
+	size_t elen = 0, belen = 0;
+
+	if (live()) {
+		fprintf(stderr, "sysinstall: the live system's Data is in memory: nothing to grow\n");
+		return E_DISK;
+	}
+	if (data_part(part, sizeof(part), &num) != 0 || num < 1) {
+		fprintf(stderr, "sysinstall: no partition GemX-Data\n");
+		return E_DISK;
+	}
+	disk_of(part, disk, sizeof(disk));
+	unsigned ss = (unsigned)sys_num("/sys/block/%s/queue/logical_block_size", disk);
+	uint64_t total = sys_num("/sys/block/%s/size", disk) * 512;
+	if (ss < 512 || ss > 4096 || total < 4 * MB) {
+		fprintf(stderr, "sysinstall: %s: its size is not known\n", disk);
+		return E_DISK;
+	}
+	/* Data must be mounted on /var: the file system grows on line */
+	struct stat vs, ds;
+	snprintf(dev, sizeof(dev), "/dev/%s", part);
+	if (stat("/var", &vs) != 0 || stat(dev, &ds) != 0 || vs.st_dev != ds.st_rdev) {
+		fprintf(stderr, "sysinstall: %s is not mounted on /var\n", dev);
+		return E_DISK;
+	}
+	snprintf(dev, sizeof(dev), "/dev/%s", disk);
+	if ((fd = open(dev, (dry ? O_RDONLY : O_RDWR) | O_CLOEXEC)) < 0) {
+		fprintf(stderr, "sysinstall: %s: %s\n", dev, strerror(errno));
+		return E_DISK;
+	}
+	hdr = calloc(1, ss);
+	bhdr = calloc(1, ss);
+	if (!hdr || !bhdr || gpt_read(fd, ss, 1, hdr, &ent, &elen) != 0) {
+		fprintf(stderr, "sysinstall: %s: no GPT, or a damaged one\n", dev);
+		goto out;
+	}
+	uint32_t count = get32(hdr + 80), esize = get32(hdr + 84);
+	if ((uint32_t)num > count) {
+		fprintf(stderr, "sysinstall: %s: partition %d is not in its GPT\n", dev, num);
+		goto out;
+	}
+	unsigned char *de = ent + (size_t)(num - 1) * esize;
+	uint64_t start = get64(de + 32), end = get64(de + 40);
+	if (start * ss != sys_num("/sys/class/block/%s/start", part) * 512) {
+		fprintf(stderr, "sysinstall: %s: the GPT's partition %d is not the kernel's %s\n", dev, num, part);
+		goto out;
+	}
+	for (uint32_t k = 0; k < count; k++) {
+		const unsigned char *e = ent + (size_t)k * esize;
+		static const unsigned char none[16];
+		if (k != (uint32_t)num - 1 && memcmp(e, none, 16) && get64(e + 40) > end) {
+			fprintf(stderr, "sysinstall: GemX-Data is not the disk's last partition: it cannot grow\n");
+			goto out;
+		}
+	}
+	uint64_t last = total / ss - 1, esec = (elen + ss - 1) / ss, align = MB / ss;
+	uint64_t usable = last - esec - 1, new_end = (usable + 1) / align * align - 1;
+	uint64_t now = (end - start + 1) * ss, then = new_end > end ? (new_end - start + 1) * ss : now;
+	if (dry) {
+		printf("data\t%llu\t%llu\n", (unsigned long long)now, (unsigned long long)(then - now >= MB ? then : now));
+		rc = E_OK;
+		goto out;
+	}
+	if (new_end <= end || then - now < MB) {
+		say("grow: GemX-Data (%s) already reaches the disk's end: %llu MB", part, (unsigned long long)(now / MB));
+		rc = E_OK;
+		goto out;
+	}
+	uint64_t old_backup = get64(hdr + 32);
+	say("grow: GemX-Data (%s) from %llu MB to %llu MB, the disk %s %llu MB", part, (unsigned long long)(now / MB),
+	    (unsigned long long)(then / MB), disk, (unsigned long long)(total / MB));
+	/* the table: Data's end, the last usable sector, the backup at the disk's end -- the backup written first
+	 * (beyond the old table's disk, nothing there), then the primary's entries and its header, one sector */
+	put64(de + 40, new_end);
+	put64(hdr + 32, last);
+	put64(hdr + 48, usable);
+	memcpy(bhdr, hdr, ss);
+	put64(bhdr + 24, last);
+	put64(bhdr + 32, 1);
+	put64(bhdr + 72, last - esec);
+	gpt_seal(hdr, ent, elen);
+	gpt_seal(bhdr, ent, elen);
+	rc = E_WRITE;
+	if (pwrite_all(fd, ent, elen, (last - esec) * ss) || pwrite_all(fd, bhdr, ss, last * ss) || fsync(fd) ||
+	    pwrite_all(fd, ent, elen, get64(hdr + 72) * ss) || pwrite_all(fd, hdr, ss, 1 * ss) || fsync(fd)) {
+		say("grow: writing the GPT: %s", strerror(errno));
+		goto out;
+	}
+	/* the old backup header, now inside Data, cleared; a protective MBR (one 0xEE entry) made to cover the disk
+	 * -- a hybrid one (the Pis': the boot partition, then 0xEE over the GPT's own sectors) stays */
+	if (old_backup < last && old_backup > 1)
+		zero(fd, old_backup * ss, ss);
+	unsigned char *mbr = calloc(1, ss);
+	if (mbr && pread(fd, mbr, ss, 0) == (ssize_t)ss && mbr[446 + 4] == 0xEE && !mbr[462 + 4] && !mbr[478 + 4] &&
+	    !mbr[494 + 4]) {
+		put32(mbr + 446 + 12, last > 0xFFFFFFFFu ? 0xFFFFFFFFu : (uint32_t)last);
+		pwrite_all(fd, mbr, ss, 0);
+	}
+	free(mbr);
+	fsync(fd);
+	/* read back: both headers and their entries, Data's new end in each */
+	free(ent);
+	ent = NULL;
+	if (ioctl(fd, BLKFLSBUF, 0) != 0 && errno != ENOTTY)
+		say("grow: flushing %s's cache: %s", dev, strerror(errno));
+	if (gpt_read(fd, ss, 1, hdr, &ent, &elen) != 0 || gpt_read(fd, ss, last, bhdr, &bent, &belen) != 0 ||
+	    get64(ent + (size_t)(num - 1) * esize + 40) != new_end || get64(bent + (size_t)(num - 1) * esize + 40) != new_end ||
+	    get64(hdr + 32) != last) {
+		say("grow: the GPT read back is not what was written");
+		goto out;
+	}
+	say("grow: the GPT written and read back: GemX-Data ends at sector %llu, the backup at %llu",
+	    (unsigned long long)new_end, (unsigned long long)last);
+	/* the kernel's partition, its table busy (Data mounted): resized alone */
+	struct blkpg_partition bp = { .start = (long long)(start * ss), .length = (long long)(then), .pno = num };
+	struct blkpg_ioctl_arg ba = { .op = BLKPG_RESIZE_PARTITION, .datalen = sizeof(bp), .data = &bp };
+	if (ioctl(fd, BLKPG, &ba) != 0) {
+		say("grow: BLKPG on %s: %s (the larger Data at the next start)", dev, strerror(errno));
+		goto out;
+	}
+	/* ext4, mounted, grown on line by the kernel (what resize2fs asks it) */
+	int vfd = open("/var", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+	struct statvfs before, after;
+	if (vfd < 0 || fstatvfs(vfd, &before) != 0 || before.f_frsize == 0) {
+		say("grow: /var: %s", strerror(errno));
+		if (vfd >= 0)
+			close(vfd);
+		goto out;
+	}
+	uint64_t blocks = then / before.f_frsize;
+	if (ioctl(vfd, EXT4_IOC_RESIZE_FS, &blocks) != 0) {
+		say("grow: ext4 on /var to %llu blocks: %s", (unsigned long long)blocks, strerror(errno));
+		close(vfd);
+		rc = E_DATA;
+		goto out;
+	}
+	fstatvfs(vfd, &after);
+	close(vfd);
+	say("grow: Data's ext4 from %llu MB to %llu MB", (unsigned long long)(before.f_blocks * before.f_frsize / MB),
+	    (unsigned long long)(after.f_blocks * after.f_frsize / MB));
+	rc = E_OK;
+out:
+	free(ent);
+	free(bent);
+	free(hdr);
+	free(bhdr);
+	if (fd >= 0)
+		close(fd);
+	return rc;
+}
+
 int main(int argc, char **argv)
 {
 	setenv("PATH", "/System/bin", 1);
 	umask(022);
+	if ((argc == 2 || argc == 3) && !strcmp(argv[1], "grow")) {
+		int dry = argc == 3 && !strcmp(argv[2], "-n");
+		if (argc == 3 && !dry)
+			goto usage;
+		if (!dry && geteuid() != 0) {
+			fprintf(stderr, "sysinstall: grow is root's\n");
+			return E_USAGE;
+		}
+		return cmd_grow(dry);
+	}
 	if (!live()) {
 		fprintf(stderr, "sysinstall: GemX is installed from the live system (the ISO) only\n");
 		return E_NOTLIVE;
@@ -926,6 +1225,7 @@ int main(int argc, char **argv)
 		}
 		return cmd_install(argv[2]);
 	}
-	fprintf(stderr, "usage: sysinstall disks | install DISK (the first person on the input)\n");
+usage:
+	fprintf(stderr, "usage: sysinstall disks | install DISK (the first person on the input) | grow [-n]\n");
 	return E_USAGE;
 }

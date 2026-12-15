@@ -23,6 +23,9 @@
  *     name = ann
  *     password = ...
  *     restart = yes              (the computer restarted once it is done)
+ *     locale = el_GR             (X28a: the installed system's language, keyboard and time zone; without them,
+ *     keyboard = GR               the live session's -- the live person's LANG.INF and the machine's zone)
+ *     zone = Europe/Athens
  * The window shows what it does as if it were typed.
  *
  * On an installed GemX it says so and installs nothing: GemX is installed from the live system.  With AXTRACE in
@@ -70,6 +73,7 @@ static struct {
     size_t alen;
     int ticks, auto_restart, unattended;
     int trace;
+    char inf_locale[16], inf_kbd[8], inf_zone[72];  /* INSTALL.INF's (X28a) */
 } app;
 
 static const char *T(const char *id)
@@ -206,6 +210,58 @@ static void update(AxControl *s, void *d)
                        (pw2[0] && strcmp(pw, pw2) ? T("TXT_PW_DIFFER") : "") : T("TXT_BAD_NAME"));
 }
 
+/* the live session's language and keyboard (the live person's LANG.INF, the Desktop's Settings) and the machine's
+ * time zone (/etc/localtime's link into /System/share/zoneinfo), for the installed system (X28a): "locale = ...",
+ * "keyboard = ...", "keyboards = ...", "zone = ..." lines, INSTALL.INF's first; "" when there are none */
+static int choices(char *out, size_t n)
+{
+    char path[PATH_MAX], line[256], loc[16] = "", kbd[8] = "", kbds[80] = "", zone[72] = "";
+    const char *home = getenv("HOME");
+    snprintf(path, sizeof(path), "%s/.config/gemx/LANG.INF", home && *home ? home : "/nonexistent");
+    FILE *f = fopen(path, "r");
+    while (f && fgets(line, sizeof(line), f)) {
+        char *v = strchr(line, '=');
+        if (!v || line[0] == ';' || line[0] == '#')
+            continue;
+        *v++ = 0;
+        while (*v == ' ')
+            v++;
+        v[strcspn(v, " \r\n")] = 0;
+        line[strcspn(line, " \t")] = 0;
+        if (!strcmp(line, "locale"))
+            snprintf(loc, sizeof(loc), "%s", v);
+        else if (!strcmp(line, "keyboard"))
+            snprintf(kbd, sizeof(kbd), "%s", v);
+        else if (!strcmp(line, "keyboards"))
+            snprintf(kbds, sizeof(kbds), "%s", v);
+    }
+    if (f)
+        fclose(f);
+    const char *zi = "/System/share/zoneinfo/";
+    if (realpath("/etc/localtime", path) && !strncmp(path, zi, strlen(zi)))
+        snprintf(zone, sizeof(zone), "%s", path + strlen(zi));
+    if (app.inf_locale[0])
+        snprintf(loc, sizeof(loc), "%s", app.inf_locale);
+    if (app.inf_kbd[0]) {
+        snprintf(kbd, sizeof(kbd), "%s", app.inf_kbd);
+        snprintf(kbds, sizeof(kbds), "%s%s", kbd, strcmp(kbd, "US") ? ",US" : "");
+    }
+    if (app.inf_zone[0])
+        snprintf(zone, sizeof(zone), "%s", app.inf_zone);
+    int k = 0;
+    out[0] = 0;
+    if (loc[0])
+        k += snprintf(out + k, n - (size_t)k, "locale = %s\n", loc);
+    if (kbd[0] && (size_t)k < n)
+        k += snprintf(out + k, n - (size_t)k, "keyboard = %s\n", kbd);
+    if (kbds[0] && (size_t)k < n)
+        k += snprintf(out + k, n - (size_t)k, "keyboards = %s\n", kbds);
+    if (zone[0] && (size_t)k < n)
+        k += snprintf(out + k, n - (size_t)k, "zone = %s\n", zone);
+    trace("the live session's choices: %s%s%s%s", loc[0] ? loc : "-", kbd[0] ? ", " : "", kbd, zone[0] ? ", " : "");
+    return k < (int)n ? k : (int)n - 1;
+}
+
 /* the request, in a child: admind's answer on the pipe ("CODE\n" and its output) */
 static void start(void)
 {
@@ -217,6 +273,8 @@ static void start(void)
         return;
     snprintf(action, sizeof(action), "SYSTEM install %s", dk->name);
     int len = snprintf(data, sizeof(data), "name = %s\npassword = %s\n", ax_text(app.name), ax_text(app.pw));
+    if (len > 0 && (size_t)len < sizeof(data))
+        len += choices(data + len, sizeof(data) - (size_t)len);
     unlink(PROGRESS);
     trace("installing on %s (%llu bytes) for %s", dk->name, dk->bytes, ax_text(app.name));
     app.child = fork();
@@ -358,6 +416,12 @@ static void look_for_inf(void)
                 snprintf(pw, sizeof(pw), "%s", v);
             else if (!strcmp(line, "restart"))
                 app.auto_restart = !strcmp(v, "yes");
+            else if (!strcmp(line, "locale"))
+                snprintf(app.inf_locale, sizeof(app.inf_locale), "%s", v);
+            else if (!strcmp(line, "keyboard"))
+                snprintf(app.inf_kbd, sizeof(app.inf_kbd), "%s", v);
+            else if (!strcmp(line, "zone"))
+                snprintf(app.inf_zone, sizeof(app.inf_zone), "%s", v);
         }
         fclose(f);
     }
