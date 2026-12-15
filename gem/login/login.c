@@ -445,6 +445,7 @@ static int welcome(short sw, short sh)
     wat("button start", W_START);
     wat("button shutdown", W_SHUT);
     fflush(stdout);
+    fsync(STDOUT_FILENO);       /* (the form's lines on the disk: a test reads them from Data with the machine stopped) */
     int done = 0;
     while (!done) {
         short msgb[8], mx, my, bt, ks, key, cl;
@@ -542,6 +543,7 @@ int main(void)
     at("button restart", o_restart);
     at("button shutdown", o_shut);
     fflush(stdout);
+    fsync(STDOUT_FILENO);       /* (as the Welcome form's: on the disk at once) */
     if (!npeople)
         say("No one has an account here.");
     int done = 0;

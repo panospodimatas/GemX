@@ -11,7 +11,13 @@
 # files go in uncompressed beside them: the firmware is closed but redistributable, under those terms.
 # The folder is made once in D:\claudelocal\gemx\obj\firmware\DATE (case-sensitive: some names differ
 # only in case, and /System/Drivers/Firmware keeps exact names) and copied into each slot.
-import os, posixpath, re, shutil, sys, tarfile
+#
+# X28b: the 32-bit Pis' release image (tools/mkdisk.py rpi) holds only what a Pi 1, 2 or 3 can load (pi_names):
+# they have no PCI, so their devices are the board's (Broadcom's and Cypress's Wi-Fi and Bluetooth) and what
+# is plugged into USB or SDIO -- the firmware the modules with such aliases name (modinfo's firmware= lines,
+# their wildcards), and the modules those depend on (a chip's module beside its USB one: rtw88, mt76); some 24 MB
+# of 850, so the image fits a 4 GB card.  The gates' disks keep all of it (drv0: e100 on QEMU's PCI).
+import fnmatch, os, posixpath, re, shutil, sys, tarfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -113,8 +119,57 @@ def build():
     return dest, out_links
 
 
-def stage(slot_stage, spec):
-    """Copy the folder into a slot's stage (System/Drivers/Firmware) and add the links to its spec."""
+# a Pi 1, 2 or 3's buses: USB and SDIO, and the board's own devices (their device trees' compatible strings)
+PI_BUSES = ('usb', 'sdio')
+PI_BOARD = ('brcm,bcm2', 'raspberrypi')
+PI_ALWAYS = ('brcm/', 'cypress/', 'regulatory.db')      # (the boards' Wi-Fi and Bluetooth; the radio rules)
+
+
+def pi_names(mods):
+    """The firmware a Pi 1, 2 or 3 can load, from the modules in mods (modules.dep, NAME.ko.zst): the names (as
+    in /System/Drivers/Firmware, without .zst) of the files and links to keep"""
+    from compression import zstd
+    src, links = build()
+    names = set()
+    for root, dirs, files in os.walk(src):
+        for n in files:
+            if n.endswith('.zst'):
+                names.add(os.path.relpath(os.path.join(root, n), src).replace(os.sep, '/')[:-4])
+    link_names = {n[:-4]: posixpath.normpath(posixpath.join(posixpath.dirname(n), t))[:-4]
+                  for n, t in links if n.endswith('.zst')}
+    base = lambda s: os.path.basename(s).split('.ko')[0]
+    dep = {}
+    for line in open(os.path.join(mods, 'modules.dep'), encoding='utf-8'):
+        a, _, b = line.partition(':')
+        dep[base(a)] = [base(x) for x in b.split()]
+    named, todo = {}, []
+    for f in os.listdir(mods):
+        if not f.endswith('.ko.zst'):
+            continue
+        info = re.findall(rb'(alias|firmware)=([^\x00]+)', zstd.decompress(open(os.path.join(mods, f), 'rb').read()))
+        aliases = [v.decode('latin-1') for k, v in info if k == b'alias']
+        named[base(f)] = [v.decode('latin-1') for k, v in info if k == b'firmware']
+        if any(a.split(':')[0] in PI_BUSES for a in aliases) or any(b in a for a in aliases for b in PI_BOARD):
+            todo.append(base(f))
+    seen = set()
+    while todo:                             # the Pi's modules and every module they depend on
+        m = todo.pop()
+        if m not in seen:
+            seen.add(m)
+            todo += dep.get(m, [])
+    pats = {p for m in seen for p in named.get(m, [])}
+    every = names | set(link_names)
+    keep = {n for n in every if n.startswith(PI_ALWAYS)}
+    for p in pats:
+        keep |= {n for n in every if n == p or fnmatch.fnmatchcase(n, p)} if any(c in p for c in '*?[') else \
+            ({p} & every)
+    keep |= {link_names[n] for n in keep if n in link_names}    # a link kept: its file too
+    return keep
+
+
+def stage(slot_stage, spec, only=None):
+    """Copy the folder into a slot's stage (System/Drivers/Firmware) and add the links to its spec; with only (a
+    set of pi_names' names) just those files and links, the terms (WHENCE, the licences) always."""
     src, links = build()
     dst = os.path.join(slot_stage, 'System', 'Drivers', 'Firmware')
     for root, dirs, files in os.walk(src):
@@ -125,8 +180,17 @@ def stage(slot_stage, spec):
         # gives as 0 -- every linked file became one inode in the slot (X16's drv0: all 4676 files
         # e100's first one, so e100 could not come up)
         for n in files:
-            if n != '.gemx-done':
-                shutil.copyfile(os.path.join(root, n), os.path.join(d, n))
+            if n == '.gemx-done':
+                continue
+            name = posixpath.join(rel.replace(os.sep, '/'), n) if rel != '.' else n
+            if only is not None and n.endswith('.zst') and name[:-4] not in only:
+                continue
+            shutil.copyfile(os.path.join(root, n), os.path.join(d, n))
+    if only is not None:                    # (the folders a Pi has nothing in)
+        for root, dirs, files in os.walk(dst, topdown=False):
+            if root != dst and not os.listdir(root):
+                os.rmdir(root)
+        links = [(n, t) for n, t in links if (n[:-4] if n.endswith('.zst') else n) in only]
     esc = lambda s: s.replace(' ', '\\040')
     for name, target in links:
         parent = os.path.join(dst, *posixpath.dirname(name).split('/')) if '/' in name else dst

@@ -26,7 +26,7 @@ OUT = os.path.join('D:\\claudelocal', 'gemx', 'out' if ARCH == 'x86_64' else 'ou
 
 # every gate, in the full regression's order (the long-running ax0 last)
 ALL = ('prt0 desk0 gem68 gem0d gem0g gem0j gem0m gem0n app5 app6 app7 atari0 atari1 hat0 boot0 boot1 boot2 iso0 bios0 disk0 '
-       'base0 lib0 tos0 tos1 usr0 sec0 app0 app1 upd0 grow0 wel0 gem0a gem0b gem0c gem0e gem0f gem0h gem0i gem0k gem0l snd0 '
+       'base0 lib0 tos0 tos1 usr0 sec0 app0 app1 upd0 grow0 wel0 rpi0 gem0a gem0b gem0c gem0e gem0f gem0h gem0i gem0k gem0l snd0 '
        'gtk0 gemlib0 tvision0 gl0 vid0 net0 usb0 vnc0 dev0 web0 web1 web2 web3 web4 app2 app3 app4 pim0 pim1 app8 '
        'app9 app10 app11 app12 app13 app14 drv0 objtool0 inst0 bios1 bios2 mac1 ax0').split()
 # before every push: the kernel and INIT up, the slots, GEM's windows, the Desktop, an update
@@ -39,15 +39,18 @@ PC_ONLY = 'boot2 iso0 bios0 inst0 bios1 bios2 mac1 objtool0 disk0'.split()
 # kernel; RISC-V 64 the kernel given too until its UEFI boot is built)
 # (32-bit ARM and RISC-V 32: boot1 too -- QEMU starts the kernel itself, no GEMXBOOT.EFI to draw the picture; the
 # Pis' firmware shows its own, tried on the boards)
+# (X28b: the 32-bit Pis' release image, 32-bit ARM's alone)
+ARM_ONLY = ['rpi0']
 NOT_ON = {'aarch64': PC_ONLY, 'arm': PC_ONLY + ['upd0', 'boot1'], 'i386': PC_ONLY, 'riscv64': PC_ONLY + ['upd0'],
-          'riscv32': PC_ONLY + ['upd0', 'boot1']}.get(ARCH, [])
+          'riscv32': PC_ONLY + ['upd0', 'boot1']}.get(ARCH, []) + ([] if ARCH == 'arm' else ARM_ONLY)
 ALL = [g for g in ALL if g not in NOT_ON]
 QUICK = [g for g in QUICK if g not in NOT_ON]
 # the disk each gate boots (tools\mkdisk.py's arguments; 'iso' tools\mkiso.py's ISO); the rest boot base0's
-DISK = {'boot0': 'boot0', 'disk0': 'disk0', 'dev0': 'dev0', 'boot2': 'mac0 qemu tty0', 'iso0': 'iso', 'bios0': 'iso', 'inst0': 'iso', 'bios1': 'iso'}
+DISK = {'boot0': 'boot0', 'disk0': 'disk0', 'dev0': 'dev0', 'boot2': 'mac0 qemu tty0', 'iso0': 'iso', 'bios0': 'iso', 'inst0': 'iso', 'bios1': 'iso',
+        'rpi0': 'rpi --trial'}
 # a gate's script that another imports (X24e: bios0.py runs iso0.py's boots, bios1.py inst0.py's, bios2.py upd0.py's
 # on base0.py's machine)
-USED_BY = {'iso0': ['bios0'], 'inst0': ['bios1'], 'upd0': ['bios2', 'mac1'], 'base0': ['bios2', 'mac1']}
+USED_BY = {'iso0': ['bios0'], 'inst0': ['bios1'], 'upd0': ['bios2', 'mac1'], 'base0': ['bios2', 'mac1'], 'wel0': ['rpi0']}
 
 GUI = 'gem0d gem0f desk0'
 GTK = 'gem0i gem0j gem0k gem0l gtk0 app2 app3 app4'
@@ -69,14 +72,14 @@ AREAS = [
     ('tools/arch.py', FULL), ('tools/fetch.py', FULL), ('tools/pins.txt', FULL), ('tools/winhost/', FULL),
     # the kernel, the boot and the disks
     ('kernel/', KERNEL), ('patches/linux/', KERNEL), ('patches/kbuild-win/', KERNEL), ('tools/kernel.py', KERNEL),
-    ('tools/lp64.py', 'objtool0 boot0 base0'), ('tools/firmware.py', 'drv0 boot0 base0'),
+    ('tools/lp64.py', 'objtool0 boot0 base0'), ('tools/firmware.py', 'drv0 boot0 base0 rpi0'),
     ('boot/biosmbr.S', 'bios0 bios1 bios2'), ('boot/gemxbios.S', 'bios0 bios1 bios2'),
     ('tools/biosboot.py', 'bios0 bios1 bios2 iso0 base0'), ('tools/macicon.py', 'iso0 base0 mac1'),
     ('boot/gemxboot.c', 'boot0 boot1 boot2 iso0 inst0 disk0 upd0 mac1'),
     ('boot/', 'boot0 boot1 boot2 iso0 inst0 disk0 upd0'), ('tools/efiboot.py', 'boot0 boot1 boot2 iso0 inst0 disk0 upd0 mac1'),
     ('tools/mkiso.py', 'iso0 bios0 inst0 bios1'), ('tools/release.py', 'iso0'),
     ('tools/bootimage.py', 'boot1 boot2'), ('init/bootscreen.c', 'boot1 boot2'),
-    ('tools/mkdisk.py', 'boot0 iso0 bios0 inst0 bios1 disk0 base0 upd0 bios2 mac1 dev0 boot2'), ('tools/verity.py', 'iso0 bios0 inst0 disk0 base0 upd0'),
+    ('tools/mkdisk.py', 'boot0 iso0 bios0 inst0 bios1 disk0 base0 upd0 bios2 mac1 dev0 boot2 rpi0'), ('tools/verity.py', 'iso0 bios0 inst0 disk0 base0 upd0'),
     ('tools/fat.py', 'boot0 iso0 bios0 inst0 disk0 base0 upd0'), ('tools/erofs.py', 'boot0 base0'), ('tools/ext4cat.py', 'disk0 base0 iso0'),
     ('patches/e2fsprogs-win/', 'disk0 base0 upd0'), ('tools/mkupdate.py', 'upd0'), ('tools/p256.py', 'upd0 app0 app1'),
     ('tools/rust.py', GTK),
@@ -135,7 +138,7 @@ AREAS = [
     # the gates' own helpers
     ('tests/qemu/base0.py', ' '.join(QUICK)), ('tests/qemu/qmpdrive.py', 'gem0d ' + GUI), ('tests/qemu/davsim.py', 'pim1'),
     ('tests/qemu/ippsim.py', 'prt0'), ('tests/qemu/pwg.py', 'prt0'), ('tests/qemu/mailsim.py', 'app4'),
-    ('tests/qemu/ax0cases.py', 'ax0'), ('tests/qemu/atarihdd.py', 'atari1'), ('tests/qemu/atarirun.py', ''),
+    ('tests/qemu/ax0cases.py', 'ax0'), ('tests/qemu/rpi0.py', 'rpi0'), ('tests/qemu/atarihdd.py', 'atari1'), ('tests/qemu/atarirun.py', ''),
     ('tests/qemu/g5-input.txt', 'gem0d'), ('tools/g5mkrsc.py', 'gem0d'),
     ('tests/68k/', 'gem68'), ('tests/g5/', 'gem0d'), ('tests/gem/boxt.c', 'sec0 gl0'), ('tests/gem/', 'gem0d'), ('tests/gtk/', 'gem0i'),
     ('tests/lib/', 'lib0'), ('tests/pim/', 'pim0'), ('tests/tos/', 'tos0 tos1'), ('tests/web/', 'web0'),
@@ -178,7 +181,7 @@ def choose(files):
 
 
 def disks_for(gates):
-    order = ['base0', 'boot0', 'disk0', 'dev0', 'mac0 qemu tty0', 'iso']
+    order = ['base0', 'boot0', 'disk0', 'dev0', 'mac0 qemu tty0', 'iso', 'rpi --trial']
     need = {DISK.get(g, 'base0') for g in gates if g != 'objtool0'} | ({'base0'} if 'objtool0' in gates else set())
     return [d for d in order if d in need]
 
@@ -187,7 +190,7 @@ def disks_for(gates):
 # tree, the changes not committed and the files not tracked -- which pins everything else (the packages, AES-X,
 # the kernel); a disk built from the same is the same.  Its key and its disk.img's time are kept beside it
 # (.gates-key); a disk built some other way since (mkdisk.py by hand) has another time and is built again.
-DISK_DIR = {'mac0 qemu tty0': 'mac0-qemu-tty0'}
+DISK_DIR = {'mac0 qemu tty0': 'mac0-qemu-tty0', 'rpi --trial': 'rpi'}
 
 
 def inputs_key():
@@ -206,6 +209,10 @@ def disk_stamp(d):
         import re
         v = re.search(r"^SYSTEM_VERSION = '([^']+)'", open(os.path.join(HERE, 'mkdisk.py')).read(), re.M).group(1)
         return os.path.join(folder, '.gates-key'), os.path.join(folder, 'gemx-%s-x86_64.iso' % v)
+    if d == 'rpi --trial':                  # (X28b: out-arm\rpi\gemx-VERSION-rpi-trial.img)
+        import re
+        v = re.search(r"^SYSTEM_VERSION = '([^']+)'", open(os.path.join(HERE, 'mkdisk.py')).read(), re.M).group(1)
+        return os.path.join(folder, '.gates-key'), os.path.join(folder, 'gemx-%s-rpi-trial.img' % v)
     return os.path.join(folder, '.gates-key'), os.path.join(folder, 'disk.img')
 
 

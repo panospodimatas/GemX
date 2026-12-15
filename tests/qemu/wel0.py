@@ -32,13 +32,14 @@ PW, PW_ANN = mkdisk.GATE_PASSWORD, 'ann-Secret-5'
 KEYS = {' ': 'spc', '-': 'minus', '.': 'dot', '/': 'slash', '_': None}
 SETTLE = 40                 # seconds for Data's writes to reach the disk before QEMU is stopped (writeback's 30)
 
+GATE = 'wel0'               # (rpi0 runs welcome() under its own name)
 checks = []
 
 
 def check(name, ok, detail=''):
     ok = bool(ok)
     checks.append(ok)
-    print('wel0: %-100s %s%s' % (name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-600:]) if detail and not ok else ''))
+    print('%s: %-100s %s%s' % (GATE, name, 'ok' if ok else 'FAILED', ('  (%s)' % detail[-600:]) if detail and not ok else ''))
     sys.stdout.flush()
 
 
@@ -78,39 +79,13 @@ def on_data(disk, path):
     return r.stdout.decode('utf-8', 'replace').replace('\r', '') if r.returncode == 0 else ''
 
 
-def main(argv):
-    src = argv[0] if argv else os.path.join(base0.OUT, 'disk.img')
-    if not os.path.exists(src):
-        sys.exit('wel0: no %s (py -I tools\\mkdisk.py base0)' % src)
-    os.makedirs(OUT, exist_ok=True)
-    ai = os.path.join(gemx.GEM, 'desktop', 'appinst')
-    admintest = gemx.program([os.path.join(REPO, 'tests', 'gem', 'admintest.c'), os.path.join(ai, 'adminreq.c')],
-                             os.path.join(OUT, 'admintest'), ['-ltos'], flags=gemx.gem_flags() + ['-I' + ai])
-    disk = os.path.join(base0.OUT, 'wel.img')
-    shutil.copyfile(src, disk)
-    with open(disk, 'r+b') as f:
-        f.truncate(os.path.getsize(src) + GROW)
-    kernel = os.path.join(base0.OUT, 'KERNELA.IMG') if base0.DIRECT else None
-    if not base0.DIRECT:
-        shutil.copy(base0.VARS, os.path.join(base0.OUT, 'efivars.fd'))
-    kh = os.path.join(base0.OUT, 'known_hosts')
-    if os.path.exists(kh):
-        os.remove(kh)
+def welcome(disk, kernel, n=72, out=OUT):
+    """steps 2 to 4 on disk, a machine with no one on it: the Welcome form found, filled and started (ann, Greek),
+    Data grown to the disk's end, then the login form (rpi0's too: the Pis' release image, X28b)"""
     m = None
     try:
-        # ---- 1. no one left ----
-        m = base0.Machine(disk, 71, gem=True, kernel=kernel)
-        check('1: GEM.OFF: INIT ready, SSH', m.wait_for(r'^GemX INIT: ready$', 180) and base0.ssh_ready(), m.text()[-300:])
-        ok = put_file(admintest, 'admintest') and base0.ssh('chmod 755 ~/admintest')[0] == 0
-        r1 = admin('DELETE GEM.OFF')
-        r2 = admin('ACCOUNT remove gate -k', '; sync; sleep 1; sync')
-        check('1: admind: GEM.OFF away, the gate person removed (the home kept)', ok and r1[0] == 0 and r2[0] == 0 and
-              'gate removed' in r2[1], r1[1][-200:] + ' | ' + r2[1][-200:])
-        time.sleep(3)
-        m.kill()
-
         # ---- 2. the Welcome form, where its parts are ----
-        m = base0.Machine(disk, 72, gem=True, kernel=kernel)
+        m = base0.Machine(disk, n, gem=True, kernel=kernel)
         shown = m.wait_for(r'^GemX SESSION: the login form shown$', 240)
         check('2: INIT\'s sessiond: LOGIN.PRG shown', shown, m.text()[-400:])
         m.pointer(40, 40)                   # (the tablet's first event: Linux drops one equal to QEMU's 0, 0)
@@ -126,10 +101,10 @@ def main(argv):
         check('2: the defaults: English (United States), US, America/New_York, grow on',
               re.search(r'^LOGIN: welcome language en_US, keyboard US, zone America/New_York, grow yes$', log, re.M))
         if not all(w in at for w in want):
-            sys.exit(1)
+            raise SystemExit(1)
 
         # ---- 3. filled, Start ----
-        m = base0.Machine(disk, 73, gem=True, kernel=kernel)
+        m = base0.Machine(disk, n + 1, gem=True, kernel=kernel)
 
         def type_text(text):
             for ch in text:
@@ -161,8 +136,8 @@ def main(argv):
         click('language+')
         click('language+')
         time.sleep(2)
-        m.screendump(os.path.join(OUT, 'welcome.ppm'))
-        base0.png_from_ppm(os.path.join(OUT, 'welcome.ppm'), os.path.join(OUT, 'welcome.png'))
+        m.screendump(os.path.join(out, 'welcome.ppm'))
+        base0.png_from_ppm(os.path.join(out, 'welcome.ppm'), os.path.join(out, 'welcome.png'))
         click('start')
         made = m.wait_for(r'^GemX SESSION: welcome: ann made', 120)
         t = m.text()
@@ -188,7 +163,7 @@ def main(argv):
               re.search(r'^wheel:[^:]*:\d+:(.*,)?ann(,|$)', group, re.M), passwd[-300:] + ' | ' + group[-300:])
 
         # ---- 4. the login form now ----
-        m = base0.Machine(disk, 74, gem=True, kernel=kernel)
+        m = base0.Machine(disk, n + 2, gem=True, kernel=kernel)
         shown = m.wait_for(r'^GemX SESSION: the login form shown$', 240)
         check('4: Data\'s e2fsck -p clean on the grown Data',
               re.search(r'^GemX INIT: Data: e2fsck -p /dev/%s5: 0$' % base0.DISK, m.text(), re.M),
@@ -199,6 +174,44 @@ def main(argv):
         log = on_data(disk, 'log/gem.log')
         check('4: the login form with ann, no Welcome form', shown and re.search(r'^LOGIN: 1 people$', log, re.M) and
               re.search(r'^LOGIN: person ann at', log, re.M) and not re.search(r'^LOGIN: welcome', log, re.M), log[-400:])
+    finally:
+        if m:
+            m.kill()
+
+
+def main(argv):
+    src = argv[0] if argv else os.path.join(base0.OUT, 'disk.img')
+    if not os.path.exists(src):
+        sys.exit('wel0: no %s (py -I tools\\mkdisk.py base0)' % src)
+    os.makedirs(OUT, exist_ok=True)
+    ai = os.path.join(gemx.GEM, 'desktop', 'appinst')
+    admintest = gemx.program([os.path.join(REPO, 'tests', 'gem', 'admintest.c'), os.path.join(ai, 'adminreq.c')],
+                             os.path.join(OUT, 'admintest'), ['-ltos'], flags=gemx.gem_flags() + ['-I' + ai])
+    disk = os.path.join(base0.OUT, 'wel.img')
+    shutil.copyfile(src, disk)
+    with open(disk, 'r+b') as f:
+        f.truncate(os.path.getsize(src) + GROW)
+    kernel = os.path.join(base0.OUT, 'KERNELA.IMG') if base0.DIRECT else None
+    if not base0.DIRECT:
+        shutil.copy(base0.VARS, os.path.join(base0.OUT, 'efivars.fd'))
+    kh = os.path.join(base0.OUT, 'known_hosts')
+    if os.path.exists(kh):
+        os.remove(kh)
+    m = None
+    try:
+        # ---- 1. no one left ----
+        m = base0.Machine(disk, 71, gem=True, kernel=kernel)
+        check('1: GEM.OFF: INIT ready, SSH', m.wait_for(r'^GemX INIT: ready$', 180) and base0.ssh_ready(), m.text()[-300:])
+        ok = put_file(admintest, 'admintest') and base0.ssh('chmod 755 ~/admintest')[0] == 0
+        r1 = admin('DELETE GEM.OFF')
+        r2 = admin('ACCOUNT remove gate -k', '; sync; sleep 1; sync')
+        check('1: admind: GEM.OFF away, the gate person removed (the home kept)', ok and r1[0] == 0 and r2[0] == 0 and
+              'gate removed' in r2[1], r1[1][-200:] + ' | ' + r2[1][-200:])
+        time.sleep(3)
+        m.kill()
+
+        m = None
+        welcome(disk, kernel)
     finally:
         if m:
             m.kill()

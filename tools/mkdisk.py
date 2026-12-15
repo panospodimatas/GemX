@@ -26,6 +26,15 @@
 #       gate person's session, the console on the screen, Data and swap sized for the stick -- out\mac0\disk.img.
 #       With qemu: the same disk with the serial console (or CONSOLE), out\mac0-qemu[-CONSOLE] (mac1's dry run,
 #       the user's QEMU image).  Every PC disk has the same kernel (D8: kernel\pc.config, every driver).
+#   py -I tools\mkdisk.py rpi [--key KEY.pem | --trial]     (GEMX_ARCH=arm)
+#       X28b: GemX for the Raspberry Pi 1, 2 and 3, a release image -- out-arm\rpi\gemx-VERSION-rpi.img and its
+#       .img.xz (Raspberry Pi Imager, balenaEtcher, dd): one image for the three (the firmware picks the board's
+#       kernel and device tree, config.txt; the ARMv6 userland runs on all), base0's slot in both slots but with
+#       only the firmware a Pi can load (tools/firmware.py pi_names) and trusting KEY (GEMX.PEM: by default the
+#       release's, D:\claudelocal\gemx\keys\system-release.pem, never the gates'), and a small Data with no one
+#       on it, SSH off, GEM on: the first start shows the Welcome form (X28c), which grows Data to the card's end
+#       (X28d).  --trial: a key of the gates' own for the release image's gate (rpi0), the file named
+#       gemx-VERSION-rpi-trial.img(.xz) -- never published.
 #   py -I tools\mkdisk.py update OUT.UPD [MACHINE]
 #       X8c's update file: the same slot as base0's, GemX UPDATE_VERSION, and a kernel for each
 #       slot, signed (tools\mkupdate.py, the gates' system key) -- upd0's.
@@ -420,10 +429,10 @@ def screen_options(machine):
 UPDATE_VERSION = '0.8.1'
 
 
-def slot_image(machine, work, version, developer=False):
+def slot_image(machine, work, version, developer=False, pi=False):
     """The listed userland as a slot (X2), INIT as process 1, the modules, the system's version and key
     (X8c), with developer the Developer component (X9e, tools/devkit.py): (the ext4 image with its hash
-    tree after it, the verity values)."""
+    tree after it, the verity values).  pi: only the firmware a Pi 1, 2 or 3 can load (X28b)."""
     import mkupdate, userland, verity
     # the kernel's modules: built (and signed) with any command line; each slot's own kernel is
     # relinked with its verity table (slot_kernel), the modules and their signing key stay the same
@@ -443,7 +452,9 @@ def slot_image(machine, work, version, developer=False):
     exact = ['/System/include']
     if kernel.every_driver_machine(machine):
         import firmware
-        print('mkdisk: firmware: %d links' % firmware.stage(stage, spec))
+        only = firmware.pi_names(mods) if pi else None
+        print('mkdisk: firmware: %d links%s' % (firmware.stage(stage, spec, only),
+                                                ', a Pi\'s: %d files and links' % len(only) if pi else ''))
         exact.append('/System/Drivers/Firmware')
         # arm64: every board's device tree, in its vendor's folder (kernel.device_trees)
         trees = os.path.join(OUT, 'kernel', machine, 'dtbs')
@@ -601,10 +612,106 @@ def base0(machine=arch.MACHINE, name='base0', developer=False, gem=False, data_m
         shutil.copyfile(ka, os.path.join(out, 'KERNELA.IMG'))
 
 
+# ---- X28b: the 32-bit Pis' release image --------------------------------------------------------------
+PI_SWAP_MB = 256                    # (the Pi 1's 512 MB of memory)
+PI_DATA_MB = 512                    # Data before the Welcome form grows it to the card's end
+PI_CARD = 3_800_000_000             # a 4 GB card's room, at the least (the makers' "4 GB" is 3.8 to 4.0 billion bytes)
+TRIAL_KEY = os.path.join(GEMX, 'keys', 'system-trial.pem')
+
+
+def pi_name(trial):
+    return 'gemx-%s-rpi%s.img' % (SYSTEM_VERSION, '-trial' if trial else '')
+
+
+def rpi(*argv):
+    """X28b: out-arm\\rpi\\gemx-VERSION-rpi[-trial].img and .img.xz (see the head of this file)"""
+    import mkupdate, release, userland
+    if arch.ARCH != 'arm':
+        die('rpi: the 32-bit Pis\' image is GEMX_ARCH=arm\'s')
+    argv, key, trial = list(argv), release.KEY, False
+    while argv:
+        a = argv.pop(0)
+        if a == '--key' and argv:
+            key = os.path.abspath(argv.pop(0))
+        elif a == '--trial':
+            key, trial = TRIAL_KEY, True
+        else:
+            die('usage: mkdisk.py rpi [--key KEY.pem | --trial]')
+    if trial and not os.path.exists(key):   # (the gates' own, made once: it opens only the trial images)
+        os.makedirs(os.path.dirname(key), exist_ok=True)
+        mkupdate.main(['genkey', key])
+    if not os.path.exists(key):
+        die('rpi: no release key %s: make it with  py -I tools\\mkupdate.py genkey %s  (and keep a copy offline)'
+            % (key, key))
+    if os.path.abspath(key) == os.path.abspath(mkupdate.SYSTEM_KEY):
+        die('rpi: the release key must not be the gates\' system key')
+    machine = arch.MACHINE
+    work = os.path.join(OUT, 'disk', 'rpi')
+    out = os.path.join(OUT, 'rpi')
+    for d in (work, out):
+        if os.path.isdir(d):
+            hostw.rmtree(d)
+        os.makedirs(d)
+    gate_pem = mkupdate.SYSTEM_KEY
+    mkupdate.SYSTEM_KEY = key               # the slot's GEMX.PEM: KEY's public half
+    try:
+        slot, v = slot_image(machine, work, SYSTEM_VERSION, pi=True)
+    finally:
+        mkupdate.SYSTEM_KEY = gate_pem
+    # Data: disk0's folders, network.inf (DHCP, SSH off), no one -- INIT's sessiond shows the Welcome form
+    dstage = os.path.join(work, 'data')
+    for d in ('home', 'Applications', 'Settings', '.overlay/Applications', '.overlay/Settings', 'db/gem', 'log',
+              'tmp', 'root'):
+        os.makedirs(os.path.join(dstage, *d.split('/')))
+    open(os.path.join(dstage, 'Settings', 'network.inf'), 'w', newline='\n').write(
+        '; GemX on a Raspberry Pi: the wired network by DHCP, SSH off (an admin turns it on in Settings)\n'
+        'name = gemx\naddress = dhcp\nssh = off\n')
+    dspec = os.path.join(work, 'data.spec')
+    open(dspec, 'w', newline='\n').write('m /tmp 1777 0 0\nm /root 0700 0 0\n')
+    data = mke2fs(os.path.join(work, 'data.ext4'), dstage, PI_DATA_MB, 'GemX-Data',
+                  str(uuid.uuid5(uuid.NAMESPACE_URL, 'gemx:rpi:data:' + SYSTEM_VERSION)), journal=True, spec=dspec)
+    swap = os.path.join(work, 'swap.img')
+    with open(swap, 'wb') as f:
+        f.truncate(PI_SWAP_MB * MB)
+    ka = slot_kernel(machine, v, 0, os.path.join(work, 'A.EFI'))
+    kb = slot_kernel(machine, v, 1, os.path.join(work, 'B.EFI'))
+    files = pi_boot(work, ka, machine, {'KERNELA.IMG': ka, 'KERNELB.IMG': kb})
+    files['BOOT.IMG'] = userland.boot_image()
+    esp_mb = fat.size_mb(files)
+    esp = fat.make(os.path.join(work, 'esp.img'), esp_mb, 'EFI', files)
+    part = os.path.getsize(slot) * 5 // 4 // MB + 8      # (an update may grow, as base0's)
+    total = (1 + esp_mb + 2 * part + PI_SWAP_MB + PI_DATA_MB + 1) * MB
+    if total > PI_CARD:
+        die('rpi: %d MB, more than a 4 GB card holds (%d MB)' % (total // MB, PI_CARD // MB))
+    img = os.path.join(out, pi_name(trial))
+    write_gpt(img, [(ESP_TYPE, 'EFI', esp, esp_mb * MB), (LINUX_FS_TYPE, 'GemX-A', slot, part * MB),
+                    (LINUX_FS_TYPE, 'GemX-B', slot, part * MB), (SWAP_TYPE, 'GemX-Swap', swap, PI_SWAP_MB * MB),
+                    (LINUX_FS_TYPE, 'GemX-Data', data, PI_DATA_MB * MB)], total, mbr_fat=0)
+    xz(img)
+    print('mkdisk: %s: %d MB (a 4 GB card: %d MB), its .xz %d MB; slot %d MB, Data %d MB, key %s' % (
+        os.path.basename(img), total // MB, PI_CARD // MB, os.path.getsize(img + '.xz') // MB,
+        os.path.getsize(slot) // MB, PI_DATA_MB, 'the trial\'s' if trial else os.path.basename(key)))
+
+
+def xz(path):
+    """path.xz beside path (kept): xz on the host's PATH (every core, one stream in blocks), else Python's lzma"""
+    exe = shutil.which('xz')
+    if exe:
+        with open(path + '.xz', 'wb') as f:
+            if subprocess.run([exe, '-T0', '-6', '-c', path], stdout=f).returncode:
+                die('xz %s failed' % path)
+        return
+    import lzma
+    with open(path, 'rb') as src, lzma.open(path + '.xz', 'wb', preset=6, check=lzma.CHECK_CRC64) as dst:
+        for b in iter(lambda: src.read(16 * MB), b''):
+            dst.write(b)
+
+
 def main(argv):
-    if not argv or argv[0] not in ('boot0', 'disk0', 'base0', 'dev0', 'mac0', 'update') or (argv[0] == 'update' and len(argv) < 2):
-        die('usage: mkdisk.py boot0|disk0|base0|dev0 [MACHINE] | mac0 [stick|qemu [CONSOLE]] | update OUT.UPD [MACHINE]')
-    {'boot0': boot0, 'disk0': disk0, 'base0': base0, 'update': update,
+    if not argv or argv[0] not in ('boot0', 'disk0', 'base0', 'dev0', 'mac0', 'update', 'rpi') or (argv[0] == 'update' and len(argv) < 2):
+        die('usage: mkdisk.py boot0|disk0|base0|dev0 [MACHINE] | mac0 [stick|qemu [CONSOLE]] | update OUT.UPD [MACHINE] | '
+            'rpi [--key KEY.pem | --trial]')
+    {'boot0': boot0, 'disk0': disk0, 'base0': base0, 'update': update, 'rpi': rpi,
      'dev0': lambda *a: base0(*a, name='dev0', developer=True),
      'mac0': mac0}[argv[0]](*argv[1:])
 
