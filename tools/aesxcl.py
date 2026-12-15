@@ -34,7 +34,7 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import gemx, hostw, pkg  # noqa: E402
 
-COMMIT = '04da7260cb8a201aee8dede8a325da337b2fc059'  # AES-X's commit (branch a3: B14a, TCodeEdit's fonts and colour schemes -- ax_colors.c's NAME.colors, ax_code_set_colors, ax_set_font honoured, AX_FDFIXEDPITCHONLY; TCodeEdit scrolled by the window's own slider when it fills the window's edge)
+COMMIT = '83fb74d6960b19575ab23df9fbea32c72ae9838d'  # AES-X's commit (branch a3: the AI view gives a TCodeEdit's text; B14a, TCodeEdit's fonts and colour schemes -- ax_colors.c's NAME.colors, ax_code_set_colors, ax_set_font honoured, AX_FDFIXEDPITCHONLY; TCodeEdit scrolled by the window's own slider when it fills the window's edge)
 AX_REPO = os.environ.get('AESXCL_REPO', os.path.join(os.path.expanduser('~'), 'ClaudeSpace', 'AES-X'))
 BUILD = os.environ.get('AESXCL_BUILD')
 OUT = os.path.join(BUILD, 'out') if BUILD else os.path.join(gemx.OUT, 'aesxcl')
