@@ -126,7 +126,7 @@ def main(argv):
               text[-400:])
         text = wait_log(log, r'^MUSIC: at 1 s', 30, len(text) - 1)
         n2 = len(text)
-        m.keys('ctrl', 'right')
+        m.keys('ctrl', 'right', hold=0.1 * base0.SLOW)     # (under TCG a short press can go unseen while it decodes)
         text = wait_log(log, r'^MUSIC: playing \S+middle\.m4a: Middle by Grace', 30, n2)
         check('Ctrl+Right: Middle by Grace (AAC), High not played to its end',
               re.search(r'^MUSIC: playing \S+middle\.m4a: Middle by Grace, [\d.]+ s, aac$', text[n2:], re.M) and

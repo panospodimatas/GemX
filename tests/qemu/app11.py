@@ -96,7 +96,10 @@ def main(argv):
         check('Movies: the film opened (320x240, %s s, %s and %s), its frames drawn (%s by 2 s; %d coloured pixels)'
               % (op.group(1) if op else '?', op.group(2) if op else '?', op.group(3) if op else '?',
                  frames[-1][1] if frames else '?', sat),
-              op and LEN - 0.5 <= float(op.group(1)) <= LEN + 0.5 and frames and int(frames[-1][1]) >= 10 and sat > 3000,
+              # (10 frames by 2 s on a PC; under TCG -- 32-bit ARM's virt -- the decoding is the emulation's speed, not
+              # a board's: frames drawn at all, the Pis' own rate tried on them, X28e)
+              op and LEN - 0.5 <= float(op.group(1)) <= LEN + 0.5 and frames and
+              int(frames[-1][1]) >= (10 if base0.SLOW == 1 else 1) and sat > 3000,
               text[-600:])
         hw = re.search(r'^MOVIES: decoding by (\S+)$', text, re.M)
         check("its decoder said: %s (QEMU's GPU has no VA-API: FFmpeg's own, \"no\")" % (hw.group(1) if hw else '?'),

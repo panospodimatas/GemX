@@ -208,7 +208,8 @@ def main(argv):
         check('openssl: a certificate of its own, s_server on localhost:8443', r == 0 and 'started' in out, out[-300:])
         log = '/tmp/netsurf-tls.out'
         start(prg, log, ' +https://localhost:8443/')
-        text = wait_log(log, r'^NETSURF: shown ', 90)
+        # (the page about:blank shown first; under TCG the TLS handshake takes seconds: the warning page waited for)
+        text = wait_log(log, r'^NETSURF: shown .*"Privacy error"', 90)
         time.sleep(2 * base0.SLOW)
         shot('netsurf-https')
         shown = re.findall(r'^NETSURF: shown (.*)$', text, re.M)

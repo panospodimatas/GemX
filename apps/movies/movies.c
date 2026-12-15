@@ -266,9 +266,15 @@ static void events(void)
             }
             break;
         }
-        case MPV_EVENT_PLAYBACK_RESTART:
+        case MPV_EVENT_PLAYBACK_RESTART: {
+            /* mpv's position now: its time-pos change can come after this event (a slow machine's seek) */
+            double at;
+            if (mpv_get_property(app.mpv, "time-pos", MPV_FORMAT_DOUBLE, &at) >= 0)
+                app.at = at;
             trace("playing from %.1f s", app.at);
+            time_line();
             break;
+        }
         default:
             break;
         }

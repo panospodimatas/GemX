@@ -36,7 +36,12 @@ WANTED_ARM64 = ['v3d', 'vc4', 'panfrost', 'panthor', 'lima', 'msm', 'rockchipdrm
                 'virtio_gpu', 'nouveau', 'amdgpu', 'genet', 'stmmac', 'dwmac_rk', 'fec', 'r8169', 'igb',
                 'mlx5_core', 'brcmfmac', 'ath11k_pci', 'mt7921e', 'iwlwifi', 'btusb', 'hci_uart',
                 'snd_usb_audio', 'snd_soc_simple_card', 'uvcvideo', 'bcm2835_unicam', 'e100', 'xhci_pci_renesas']
-WANTED = WANTED_ARM64 if arch.ARCH == 'aarch64' else WANTED_PC
+# 32-bit ARM's: the Pi 1 to 3's -- VideoCore's display and 3D, its sound, camera and codec, SPI; the Wi-Fi and
+# Bluetooth on the boards, USB's Wi-Fi sticks, cameras and sound; PCIe-less, so few cards (X27b)
+WANTED_ARM32 = ['vc4', 'v3d', 'virtio_gpu', 'snd_bcm2835', 'bcm2835_v4l2', 'bcm2835_codec', 'spi_bcm2835', 'brcmfmac',
+                'btusb', 'hci_uart', 'ath9k_htc', 'rt2800usb', 'mt7601u', 'rtl8xxxu', 'snd_usb_audio', 'uvcvideo',
+                'snd_soc_hdmi_codec']
+WANTED = WANTED_ARM64 if arch.ARCH == 'aarch64' else WANTED_ARM32 if arch.ARCH == 'arm' else WANTED_PC
 TREES = os.path.join(KOUT, 'dtbs')
 PI4 = 'broadcom/bcm2711-rpi-4-b.dtb'
 
@@ -133,6 +138,11 @@ def main(argv):
                 break
             time.sleep(2)
         f = re.search(r'^(\S+) 0x([0-9a-f]+)$', up, re.M)
+        if not (f and int(f.group(2), 16) & 1):     # (why not: the kernel's e100 lines, every interface)
+            r, why = base0.ssh('for n in /sys/class/net/*; do echo "$n $(cat $n/flags) $(cat $n/operstate)"; done; '
+                               'timeout 3 cat /dev/kmsg | grep -iE "e100|firmware|eth[0-9]" | tail -20')
+            up += '\n' + why + '\n' + '\n'.join(l for l in m.text().splitlines()
+                                                 if re.search(r'e100|FIRMWARE|eth[0-9]|network|dhcp|wired', l, re.I))
         check("e100's card up: its firmware loaded from the slot", f and int(f.group(2), 16) & 1, up)
         base0.ssh('/System/libexec/init poweroff', timeout=30)
         m.ended(60)

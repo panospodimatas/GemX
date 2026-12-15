@@ -293,9 +293,11 @@ def main(argv):
         time.sleep(0.5 * base0.SLOW)
         grab('sysinfo')
         rows = dict(re.findall(r'^DESKTOP: sysinfo ([A-Za-z]+): (.*)$', text[at:], re.M))
-        want = {'Computer': r'^QEMU Standard PC .*, virtual machine$', 'Processor': r': \d+ cores?',
+        # (QEMU's virt, 32-bit ARM's: the device tree's model, virtio on MMIO -- no PCI, no pci.ids names, X27)
+        pc = base0.PC
+        want = {'Computer': r'^QEMU Standard PC .*, virtual machine$' if pc else r'.+', 'Processor': r': \d+ cores?',
                 'Memory': r'[GM]B usable', 'Graphics': r'.+',
-                'Storage': r'GB, virtual disk.*\(GemX\'s\)', 'Network': r'^Ethernet: Red Hat Virtio',
+                'Storage': r'GB, virtual disk.*\(GemX\'s\)', 'Network': r'^Ethernet: Red Hat Virtio' if pc else r'^Ethernet: virtio',
                 'System': r'^GemX \d+\.\d+\.\d+, slot A; Linux '}
         bad = [k for k, v in want.items() if not re.search(v, rows.get(k, ''))]
         check('Desk > System Info: %d lines, the computer, processor, memory, graphics, disk, network, system%s'
@@ -319,9 +321,10 @@ def main(argv):
         else:
             check('System Info > Details: the report shown', False, text[at:][-300:])
             m.keys('ret')
-        r, out = base0.ssh('sysinfo -s; sysinfo | grep -c "\\[1af4:"', timeout=60)
+        r, out = base0.ssh('sysinfo -s; sysinfo | grep -c "\\[1af4:"; true', timeout=60)   # (virt: no PCI ids, grep's 1)
         check('sysinfo -s: the same summary as text; the report names the virtio devices from pci.ids',
-              r == 0 and 'Computer: QEMU Standard PC' in out and re.search(r'^[1-9]\d*$', out.strip().splitlines()[-1] if out.strip() else ''),
+              r == 0 and (('Computer: QEMU Standard PC' in out and re.search(r'^[1-9]\d*$', out.strip().splitlines()[-1] if out.strip() else ''))
+                          if pc else re.search(r'^Computer: ', out, re.M)),
               out[-400:])
 
         # ---- File > Compress ----

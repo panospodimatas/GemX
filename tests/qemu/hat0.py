@@ -27,7 +27,8 @@ import base0  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'hat0')
 GEM = '/System/GEM/libexec/GEM.PRG'
-VBLS = 1500                                 # 30 s of the ST's 50 Hz
+VBLS = 1500 * base0.SLOW                    # 30 s of the ST's 50 Hz (under TCG longer: the waits before the
+                                            # screenshots are SLOW times longer, and Hatari must outlast them)
 
 checks = []
 
