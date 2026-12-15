@@ -814,6 +814,8 @@ static void read_choice(const char *path, char *name, char *scheme, char *accent
             continue;
         } else if (strcmp(key, "desktop") == 0 || strcmp(key, "desktop-text") == 0)
             continue;                           /* the person's desktop colour: theme_chosen_desktop's */
+        else if (strcmp(key, "mono-font") == 0 || strcmp(key, "colors") == 0)
+            continue;                           /* B14b: the editor's and terminal's, theme_chosen_mono's */
         else
             fprintf(stderr, "theme: %s: \"%s\" is not a choice -- ignored\n", path, key);
         if (into && !*into)
@@ -904,12 +906,36 @@ int theme_choose(const char *dir, const char *user, const char *name_in,
     return rc;
 }
 
+/* B14b: a choice file's `mono-font =` and `colors =` ("" each when it has none) */
+static void choice_keys(const char *path, char *mono, size_t mn, char *colors, size_t cn)
+{
+    char line[256], *buf, *cur, *raw;
+    mono[0] = colors[0] = 0;
+    if (!path || !*path || !(buf = read_whole(path)))
+        return;
+    cur = buf;
+    while ((raw = next_line(&cur)) != NULL) {
+        char *s, *eq;
+        snprintf(line, sizeof(line), "%s", raw);
+        strip_comment(line);
+        s = trim(line);
+        if (!(eq = strchr(s, '=')))
+            continue;
+        *eq = 0;
+        if (strcmp(trim(s), "mono-font") == 0)
+            snprintf(mono, mn, "%s", trim(eq + 1));
+        else if (strcmp(trim(s), "colors") == 0)
+            snprintf(colors, cn, "%s", trim(eq + 1));
+    }
+    free(buf);
+}
+
 /* 2026-11-11: the person's desktop colour and its labels', over any theme's (Appearance's Desktop
  * colour; user their THEME.INF); none, the theme's own.  The screen behind the Desktop with it.  theme_choose's,
  * and every program's look (libaes look.c: the theme GEM.PRG names, then the person's colour) */
 void theme_person_desktop(struct theme *t, const char *user)
 {
-    char bg[32], fg[32];
+    char bg[32], fg[32], mono[128] = "", colors[sizeof(t->colors)] = "";
     theme_desktop_from(user, bg, fg, sizeof(bg));
     if (*bg && parse_paint(bg, &t->paint[TC_DESKTOP]) == 0)
         t->paint[TC_SCREEN] = t->paint[TC_DESKTOP];
@@ -917,6 +943,14 @@ void theme_person_desktop(struct theme *t, const char *user)
         parse_paint(fg, &t->paint[TC_DESKTOP_TEXT]);
     if (*bg || *fg)
         resolve(t);
+    /* B14b: the editor's and terminal's font over the theme's font.mono, and the colour scheme */
+    choice_keys(user, mono, sizeof(mono), colors, sizeof(colors));
+    struct theme_font_spec f;
+    if (*mono && parse_font(mono, &f) == 0)
+        t->font[TF_MONO] = f;
+    else if (*mono)
+        fprintf(stderr, "theme: %s: mono-font \"%s\" is not a font (FAMILY [STYLE] POINTS) -- ignored\n", user, mono);
+    snprintf(t->colors, sizeof(t->colors), "%s", strcasecmp(colors, "theme") ? colors : "");
 }
 
 /* the desktop colour a choice file names, `desktop = #rrggbb`, `desktop-text = #rrggbb`; "" none */
@@ -1034,13 +1068,17 @@ static void settings_dir(void)
 }
 
 static int write_choice(const char *theme, const char *scheme, const char *accent, const char *font,
-                        const char *dbg, const char *dfg)
+                        const char *dbg, const char *dfg, const char *mono, const char *colors)
 {
-    char bg[32] = "", fg[32] = "";
+    char bg[32] = "", fg[32] = "", mono_was[128] = "", colors_was[64] = "";
     if (!dbg) {                                 /* the desktop colour kept as it was */
         if (*theme_user_file())
             theme_desktop_from(theme_user_file(), bg, fg, sizeof(bg));
         dbg = bg, dfg = fg;
+    }
+    if (!mono) {                                /* B14b: the editor's font and colours kept as they were */
+        choice_keys(theme_user_file(), mono_was, sizeof(mono_was), colors_was, sizeof(colors_was));
+        mono = mono_was, colors = colors_was;
     }
     settings_dir();
     FILE *f = fopen(theme_user_file(), "w");
@@ -1061,6 +1099,11 @@ static int write_choice(const char *theme, const char *scheme, const char *accen
         fprintf(f, "desktop = %s\n", dbg);
     if (dfg && *dfg)
         fprintf(f, "desktop-text = %s\n", dfg);
+    /* B14b: the editor's and terminal's font and colour scheme */
+    if (mono && *mono)
+        fprintf(f, "mono-font = %s\n", mono);
+    if (colors && *colors && strcasecmp(colors, "theme"))
+        fprintf(f, "colors = %s\n", colors);
     return fclose(f) ? -1 : 0;
 }
 
@@ -1068,7 +1111,7 @@ int theme_save_choice(const char *theme, const char *scheme, const char *accent)
 {
     char font[128];
     theme_chosen_font(font, sizeof(font));      /* kept as it was */
-    return write_choice(theme, scheme, accent, font, NULL, NULL);
+    return write_choice(theme, scheme, accent, font, NULL, NULL, NULL, NULL);
 }
 
 /* 2026-11-11: the person's desktop colour and its labels' (#rrggbb each), "" both: the theme's own */
@@ -1078,7 +1121,7 @@ int theme_save_desktop(const char *bg, const char *fg)
     const char *user = theme_user_file();
     if (*user)
         read_choice(user, t, sc, a, sizeof(t), f, sizeof(f));
-    return write_choice(t, sc, a, f, bg ? bg : "", fg ? fg : "");
+    return write_choice(t, sc, a, f, bg ? bg : "", fg ? fg : "", NULL, NULL);
 }
 
 /* D19, N8d: the person's text font -- THEME.INF's `font = Noto Sans 11`, Pango's way of naming one --
@@ -1098,7 +1141,22 @@ int theme_save_font(const char *font)
     const char *user = theme_user_file();
     if (*user)
         read_choice(user, t, sc, a, sizeof(t), f, sizeof(f));
-    return write_choice(t, sc, a, font, NULL, NULL);
+    return write_choice(t, sc, a, font, NULL, NULL, NULL, NULL);
+}
+
+/* B14b: the editor's and terminal's font and colour scheme (THEME.INF's mono-font, colors) */
+void theme_chosen_mono(char *font, size_t n, char *colors, size_t cn)
+{
+    choice_keys(theme_user_file(), font, n, colors, cn);
+}
+
+int theme_save_mono(const char *font, const char *colors)
+{
+    char t[128] = "", sc[128] = "", a[128] = "", f[128] = "";
+    const char *user = theme_user_file();
+    if (*user)
+        read_choice(user, t, sc, a, sizeof(t), f, sizeof(f));
+    return write_choice(t, sc, a, f, NULL, NULL, font ? font : "", colors ? colors : "");
 }
 
 /* N7j, D19: the person's input settings, ~/.config/gemx/INPUT.INF -- `dclick = 0..4`
@@ -1248,6 +1306,191 @@ void theme_describe(const struct theme *t, char *out, int n)
              scheme_names[t->scheme], acc);
 }
 
+/* ------------------------------------------------------------------ */
+/* B14b: the colour schemes, NAME.colors (theme.h) */
+
+/* a scheme's file: a path as it is; a name the person's (~/.config/gemx/colors) else the system's; NULL "" or
+ * "theme", which is no file */
+static const char *colors_path(const char *scheme, char *path, size_t n)
+{
+    struct stat st;
+    const char *home = getenv("HOME");
+    if (!scheme || !*scheme || !strcasecmp(scheme, "theme"))
+        return NULL;
+    if (strchr(scheme, '/')) {
+        snprintf(path, n, "%s", scheme);
+        return path;
+    }
+    if (home && *home) {
+        snprintf(path, n, "%s/%s/%s.colors", home, THEME_COLORS_USER, scheme);
+        if (stat(path, &st) == 0)
+            return path;
+    }
+    snprintf(path, n, "%s/%s.colors", THEME_COLORS_DIR, scheme);
+    return path;
+}
+
+/* the value a scheme gives key, "" none (the files are small: read each time, a change seen at once) */
+static void colors_value(const char *scheme, const char *key, char *out, size_t n)
+{
+    char path[512], line[256], *buf, *cur, *raw;
+    out[0] = 0;
+    if (!colors_path(scheme, path, sizeof(path)) || !(buf = read_whole(path)))
+        return;
+    cur = buf;
+    while ((raw = next_line(&cur)) != NULL) {
+        char *s, *eq;
+        snprintf(line, sizeof(line), "%s", raw);
+        strip_comment(line);
+        s = trim(line);
+        if (!(eq = strchr(s, '=')))
+            continue;
+        *eq = 0;
+        if (strcasecmp(trim(s), key) == 0)
+            snprintf(out, n, "%s", trim(eq + 1));
+    }
+    free(buf);
+}
+
+int theme_colors_get(const char *scheme, const char *key, struct theme_rgba *out)
+{
+    char v[64];
+    colors_value(scheme, key, v, sizeof(v));
+    return *v && parse_color(v, out) == 0;
+}
+
+void theme_colors_label(const char *scheme, char *out, size_t n)
+{
+    colors_value(scheme, "label", out, n);
+    if (!*out) {
+        const char *b = scheme && *scheme ? base_of(scheme) : "theme";
+        snprintf(out, n, "%s", b);
+        char *dot = strrchr(out, '.');
+        if (dot && !strcmp(dot, ".colors"))
+            *dot = 0;
+        out[0] = (char)toupper((unsigned char)out[0]);
+    }
+}
+
+int theme_colors_dark(const char *scheme)
+{
+    char v[16];
+    colors_value(scheme, "dark", v, sizeof(v));
+    return !strcasecmp(v, "yes") || !strcmp(v, "1") || !strcasecmp(v, "true");
+}
+
+/* the editor's and terminal's colours (theme.h).  Out of a scheme, the editor's are what Notepad drew before B14b:
+ * the theme's window ground and ink, the line numbers a band of the ground toward the ink, the caret's line a faint
+ * band toward the accent (the ink's where the accent is the ground's own), the selection a plainer one toward the
+ * theme's selection, a light syntax set or a dark one */
+static struct theme_rgba mix_rgba(struct theme_rgba a, struct theme_rgba b, int per_mille)
+{
+    struct theme_rgba c = a;
+    c.r = (unsigned char)((a.r * (1000 - per_mille) + b.r * per_mille + 500) / 1000);
+    c.g = (unsigned char)((a.g * (1000 - per_mille) + b.g * per_mille + 500) / 1000);
+    c.b = (unsigned char)((a.b * (1000 - per_mille) + b.b * per_mille + 500) / 1000);
+    c.a = 255;
+    return c;
+}
+
+static int lum(struct theme_rgba c)                    /* its lightness, 0-255 (Rec. 709's weights) */
+{
+    return (2126 * c.r + 7152 * c.g + 722 * c.b) / 10000;
+}
+
+/* a moved toward b until its lightness is d from a's, but no further than most (per mille) of the way */
+static struct theme_rgba toward(struct theme_rgba a, struct theme_rgba b, int d, int most)
+{
+    const int gap = abs(lum(a) - lum(b));
+    const int f = gap > d ? d * 1000 / gap : 1000;
+    return mix_rgba(a, b, f < most ? f : most);
+}
+
+void theme_colors_resolve(const struct theme *t, const char *scheme, struct theme_colors *c)
+{
+    static const unsigned light[8] = { 0x008000, 0x0000c0, 0x0000c0, 0xa02000, 0x800080, 0x806000, 0, 0xc00000 };
+    static const unsigned dark[8] = { 0x6a9955, 0x569cd6, 0x569cd6, 0xce9178, 0xc586c0, 0xd7ba7d, 0, 0xf46c6c };
+    static const unsigned pc[16] = { 0x000000, 0xaa0000, 0x00aa00, 0xaa5500, 0x0000aa, 0xaa00aa, 0x00aaaa, 0xaaaaaa,
+                                     0x555555, 0xff5555, 0x55ff55, 0xffff55, 0x5555ff, 0xff55ff, 0x55ffff, 0xffffff };
+    static const char *const syntax[8] = { "syntax.comment", "syntax.keyword", "syntax.type", "syntax.string",
+                                           "syntax.number", "syntax.preprocessor", "syntax.operator", "syntax.error" };
+    struct theme_rgba *const syn[8] = { &c->comment, &c->keyword, &c->type, &c->string, &c->number,
+                                        &c->preprocessor, &c->operator_, &c->error };
+    char key[24];
+    memset(c, 0, sizeof(*c));
+    c->ground = t->color[TC_WINDOW], c->ink = t->color[TC_INK];
+    c->ground.a = c->ink.a = 255;
+    theme_colors_get(scheme, "editor.ground", &c->ground);
+    theme_colors_get(scheme, "editor.ink", &c->ink);
+    c->dark = lum(c->ground) < 128;
+    struct theme_rgba accent = t->color[TC_ACCENT];
+    if (abs(lum(accent) - lum(c->ground)) < 24)
+        accent = c->ink;
+    c->caret = c->ink;
+    c->margin = mix_rgba(c->ground, c->ink, c->dark ? 120 : 90);
+    c->margin_ink = mix_rgba(c->ground, c->ink, 625);
+    c->caretline = toward(c->ground, accent, c->dark ? 18 : 11, c->dark ? 100 : 120);
+    c->selection = toward(c->ground, t->color[TC_SELECTION], c->dark ? 56 : 63, c->dark ? 450 : 1000);
+    theme_colors_get(scheme, "editor.caret", &c->caret);
+    theme_colors_get(scheme, "editor.caretline", &c->caretline);
+    theme_colors_get(scheme, "editor.selection", &c->selection);
+    theme_colors_get(scheme, "editor.margin", &c->margin);
+    theme_colors_get(scheme, "editor.margin-ink", &c->margin_ink);
+    for (int k = 0; k < 8; k++) {
+        *syn[k] = k == 6 ? mix_rgba(c->ink, c->ground, 250) : rgb_of((c->dark ? dark : light)[k], 255);
+        theme_colors_get(scheme, syntax[k], syn[k]);
+    }
+    c->term_ground = rgb_of(0xffffff, 255), c->term_ink = rgb_of(0x000000, 255);
+    theme_colors_get(scheme, "term.ground", &c->term_ground);
+    theme_colors_get(scheme, "term.ink", &c->term_ink);
+    c->term_cursor = c->term_ink;
+    c->term_cursor_set = (unsigned char)theme_colors_get(scheme, "term.cursor", &c->term_cursor);
+    c->term_selection = toward(c->term_ground, c->term_ink, 63, 1000);
+    theme_colors_get(scheme, "term.selection", &c->term_selection);
+    for (int k = 0; k < 16; k++) {
+        c->term[k] = rgb_of(pc[k], 255);
+        snprintf(key, sizeof(key), "term.color%d", k);
+        theme_colors_get(scheme, key, &c->term[k]);
+    }
+}
+
+static int by_scheme(const void *a, const void *b)
+{
+    return strcmp((const char *)a, (const char *)b);
+}
+
+int theme_colors_list(char (*names)[32], int max)
+{
+    char dirs[2][512];
+    const char *home = getenv("HOME");
+    int n = 0;
+    if (max <= 0)
+        return 0;
+    snprintf(names[n++], 32, "theme");                  /* the theme's own look first */
+    snprintf(dirs[0], sizeof(dirs[0]), "%s/%s", home && *home ? home : "/nonexistent", THEME_COLORS_USER);
+    snprintf(dirs[1], sizeof(dirs[1]), "%s", THEME_COLORS_DIR);
+    for (int k = 0; k < 2; k++) {
+        DIR *d = opendir(dirs[k]);
+        struct dirent *e;
+        while (d && (e = readdir(d)) != NULL && n < max) {
+            size_t len = strlen(e->d_name);
+            char name[32];
+            int seen = 0;
+            if (len < 8 || len - 7 >= sizeof(name) || strcmp(e->d_name + len - 7, ".colors"))
+                continue;
+            snprintf(name, sizeof(name), "%.*s", (int)(len - 7), e->d_name);
+            for (int i = 0; i < n; i++)
+                seen |= !strcmp(names[i], name);        /* the person's of a name over the system's */
+            if (!seen)
+                snprintf(names[n++], 32, "%s", name);
+        }
+        if (d)
+            closedir(d);
+    }
+    qsort(names + 1, (size_t)(n - 1), sizeof(names[0]), by_scheme);
+    return n;
+}
+
 void theme_dump(const struct theme *t, void (*line)(const char *, void *), void *arg)
 {
     char buf[160];
@@ -1262,6 +1505,10 @@ void theme_dump(const struct theme *t, void (*line)(const char *, void *), void 
     line(buf, arg);
     snprintf(buf, sizeof(buf), "accent = #%02x%02x%02x", t->accent.r, t->accent.g, t->accent.b);
     line(buf, arg);
+    if (t->colors[0]) {                         /* B14b: the person's colour scheme */
+        snprintf(buf, sizeof(buf), "colors = %s", t->colors);
+        line(buf, arg);
+    }
     for (int s = 0; s < 2; s++)
         if (t->variant[s][0]) {
             snprintf(buf, sizeof(buf), "variant.%s = %s", scheme_names[s], t->variant[s]);

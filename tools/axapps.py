@@ -54,9 +54,9 @@ def natural(name):
 
 def sdk():
     """libaesxcl.so (its link name) and the SDK's headers, tools/aesxcl.py's"""
+    gemx.gem()                          # (B14b: this tree's libaes, built again when gem/ changes -- not only when
+                                        # missing: another tree's build left there lacks this one's functions)
     aesxcl.current()                    # (X27h: the pinned commit's, built again when the pin moves)
-    if not os.path.exists(os.path.join(gemx.OUT, 'gem', 'libaes.so')):
-        gemx.gem()
 
 
 def pkg_config(*names):

@@ -8,7 +8,7 @@
 #include <netinet/in.h>
 #include <arpa/inet.h>
 
-OBJECT dlg[48];
+OBJECT dlg[64];
 int ndlg;
 
 /* an object put in the dialog, the last of its parent's children */
@@ -41,6 +41,158 @@ static const struct { const char *name, *bg, *fg; } desk_cols[DESK_COLS] = {
     { N_("Classic ST green"), "#20a020", "#000000" },
 };
 
+/* B14b: the editor's and terminal's font and colour scheme in Appearance -- the schemes (theme_colors_list's, "theme"
+ * the theme's own look), the one shown in the preview, the font chosen (THEME.INF's mono-font) */
+#define COLORS_MAX      10
+static char scheme_names[COLORS_MAX][32], scheme_labels[COLORS_MAX][32], mono_label[80];
+static const char *preview_scheme = "";
+static USERBLK preview_ub;
+
+/* a font's VDI id by its family, its regular face's (0: none, the selector's first) */
+static long mono_id(FNT_DIALOG *fd, const char *family)
+{
+    long best = 0;
+    short n = (short)(1 + vst_load_fonts(vh, 0));
+    for (short k = 1; k <= n && *family; k++) {
+        char name[33] = "", full[80] = "", fam[80] = "", sty[80] = "";
+        short id = vqt_name(vh, k, name);
+        if (id <= 0 || !fnts_get_name(fd, id, full, fam, sty) || strcasecmp(fam, family))
+            continue;
+        if (!best || !strcasecmp(sty, "Regular"))
+            best = id;
+    }
+    return best;
+}
+
+/* the font selector, fixed-pitch fonts only (FNTS_MONO; AESXCL's TFontDialog with AX_FDFIXEDPITCHONLY, B14a's):
+ * font, "Fira Code 10" (parse_font's FAMILY [STYLE] POINTS), in and out; 1 when chosen */
+static int mono_dialog(char *font, size_t n)
+{
+    FNT_DIALOG *fd = fnts_create(vh, 0, FNTS_MONO, FNTS_3D, "0O 1lI {}[] -> != => fi", NULL);
+    if (!fd)
+        return 0;
+    char fam[64] = "";
+    const char *sp = strrchr(font, ' ');
+    int pts = sp ? atoi(sp + 1) : 10;
+    snprintf(fam, sizeof(fam), "%.*s", sp ? (int)(sp - font) : (int)strlen(font), font);
+    long id = mono_id(fd, fam), pt = (long)(pts > 0 ? pts : 10) << 16, ratio = 1L << 16, id2 = id, pt2 = pt, r2 = ratio;
+    short check = 0;
+    if (T)
+        T->fonts_shown++;
+    int ok = fnts_do(fd, FNTS_SNAME | FNTS_SSTYLE | FNTS_SSIZE, id, pt, ratio, &check, &id2, &pt2, &r2) == FNTS_OK;
+    if (ok) {
+        char full[80] = "", family[80] = "", style[80] = "";
+        ok = fnts_get_name(fd, id2, full, family, style) && family[0];
+        if (ok)
+            snprintf(font, n, "%s%s%s %d", family, *style && strcasecmp(style, "Regular") ? " " : "",
+                     strcasecmp(style, "Regular") ? style : "", (int)((pt2 + 0x8000) >> 16));
+    }
+    fnts_delete(fd, vh);
+    return ok;
+}
+
+/* the preview: a few lines of C on the scheme's editor colours, a prompt and the sixteen on its terminal's, in the
+ * font chosen -- on pens of the Desktop's own workstation (16-47), a truecolor screen's alone */
+static short draw_preview(PARMBLK *pb)
+{
+    struct theme_colors c;
+    short wo[57], d, clip[4] = { pb->pb_xc, pb->pb_yc, (short)(pb->pb_xc + pb->pb_wc - 1),
+                                 (short)(pb->pb_yc + pb->pb_hc - 1) };
+    vq_extnd(vh, 1, wo);
+    const int own = wo[4] > 8;
+    theme_colors_resolve(look(), preview_scheme, &c);
+    struct theme_rgba pens[13] = { c.ground, c.margin, c.margin_ink, c.caretline, c.ink, c.preprocessor, c.comment,
+                                   c.keyword, c.string, c.number, c.term_ground, c.term_ink, c.term_cursor };
+    for (int k = 0; own && k < 29; k++) {
+        struct theme_rgba v = k < 13 ? pens[k] : c.term[k - 13];
+        short rgb[3] = { (short)((v.r * 1000 + 127) / 255), (short)((v.g * 1000 + 127) / 255),
+                         (short)((v.b * 1000 + 127) / 255) };
+        vs_color(vh, (short)(16 + k), rgb);
+    }
+#define PEN(k) ((short)(own ? 16 + (k) : ((k) == 0 || (k) == 10 ? WHITE : BLACK)))
+    vs_clip(vh, 1, clip);
+    vswr_mode(vh, MD_REPLACE);
+    vsf_interior(vh, FIS_SOLID);
+    vsf_perimeter(vh, 0);
+    const short x = pb->pb_x, y = pb->pb_y, w = pb->pb_w, eh = (short)(pb->pb_h * 6 / 10);
+    short r[4] = { x, y, (short)(x + w - 1), (short)(y + eh - 1) };
+    vsf_color(vh, PEN(0));
+    vr_recfl(vh, r);
+    short m[4] = { x, y, (short)(x + 23), (short)(y + eh - 1) };
+    vsf_color(vh, PEN(1));
+    vr_recfl(vh, m);
+    short cl[4] = { (short)(x + 24), (short)(y + 4 + 16), (short)(x + w - 1), (short)(y + 4 + 32 - 1) };
+    vsf_color(vh, PEN(3));
+    vr_recfl(vh, cl);
+    /* the font chosen (at 10 points, the preview's lines), if the VDI has it; else the system font */
+    short f = 1, n = (short)(1 + vst_load_fonts(vh, 0));
+    char fam[64];
+    snprintf(fam, sizeof(fam), "%s", mono_label);
+    char *sp = strrchr(fam, ' ');
+    if (sp)
+        *sp = 0;
+    for (short k = 2; k <= n; k++) {
+        char name[33] = "";
+        short id = vqt_name(vh, k, name);
+        if (!strncasecmp(name, fam, strlen(fam)) && !strstr(name + strlen(fam), "Bold") &&
+            !strstr(name + strlen(fam), "Italic")) {
+            f = id;
+            break;
+        }
+    }
+    vst_font(vh, f);
+    vst_point(vh, 10, &d, &d, &d, &d);
+    vst_alignment(vh, 0, 5, &d, &d);
+    vswr_mode(vh, MD_TRANS);
+    /* the lines, token by token: each its pen */
+    static const struct { short line, pen; const char *s; } toks[] = {
+        { 0, 5, "#include <stdio.h>" }, { 1, 6, "/* colours */" }, { 2, 7, "int " }, { 2, 4, "main(void) {" },
+        { 3, 7, "  return " }, { 3, 8, "\"hi\"" }, { 3, 4, ", " }, { 3, 9, "42" }, { 3, 4, ";" }, { 4, 4, "}" },
+    };
+    short tx = 0, last = -1;
+    for (size_t k = 0; k < sizeof(toks) / sizeof(toks[0]); k++) {
+        if (toks[k].line != last) {
+            char num[4];
+            snprintf(num, sizeof(num), "%d", toks[k].line + 1);
+            vst_color(vh, PEN(2));
+            v_gtext(vh, (short)(x + 6), (short)(y + 4 + toks[k].line * 16), num);
+            tx = (short)(x + 30), last = toks[k].line;
+        }
+        short ext[8];
+        vst_color(vh, PEN(toks[k].pen));
+        v_gtext(vh, tx, (short)(y + 4 + toks[k].line * 16), toks[k].s);
+        vqt_extent(vh, toks[k].s, ext);
+        tx = (short)(tx + ext[2] - ext[0]);
+    }
+    /* the terminal: a prompt, the cursor, the sixteen */
+    vswr_mode(vh, MD_REPLACE);
+    short tr[4] = { x, (short)(y + eh), (short)(x + w - 1), (short)(y + pb->pb_h - 1) };
+    vsf_color(vh, PEN(10));
+    vr_recfl(vh, tr);
+    vswr_mode(vh, MD_TRANS);
+    vst_color(vh, PEN(11));
+    v_gtext(vh, (short)(x + 6), (short)(y + eh + 4), "$ ls");
+    short ext[8];
+    vqt_extent(vh, "$ ls ", ext);
+    short cu[4] = { (short)(x + 6 + ext[2] - ext[0]), (short)(y + eh + 4), (short)(x + 6 + ext[2] - ext[0] + 7),
+                    (short)(y + eh + 4 + 15) };
+    vswr_mode(vh, MD_REPLACE);
+    vsf_color(vh, PEN(12));
+    vr_recfl(vh, cu);
+    for (int k = 0; k < 16; k++) {
+        short sx = (short)(x + 6 + (k % 8) * 18), sy = (short)(y + eh + 24 + (k / 8) * 14);
+        short sq[4] = { sx, sy, (short)(sx + 15), (short)(sy + 11) };
+        vsf_color(vh, own ? (short)(29 + k) : (k & 1 ? BLACK : WHITE));
+        vr_recfl(vh, sq);
+    }
+#undef PEN
+    vst_font(vh, 1);                        /* as the Desktop's drawing expects them (desktop.c's labels) */
+    vst_alignment(vh, 0, 0, &d, &d);
+    vswr_mode(vh, MD_REPLACE);
+    vs_clip(vh, 0, clip);
+    return 0;
+}
+
 /* Options/Appearance: the themes (theme_list's, a variant chosen through
  * its theme), light or dark; OK saves the choice in ~/.config/gemx/THEME.INF and
  * asks GEM.PRG to read it again -- every program is told (AP_THEME) and
@@ -70,7 +222,28 @@ void appearance(void)
     for (int k = 1; k < DESK_COLS; k++)
         if (*dbg && !strcasecmp(dbg, desk_cols[k].bg))
             dnow = k;
-    short w = 340, h = (short)(150 + n * 26 + 22 + 3 * 26 + 8 + 52 + 22 + 4 * 26 + 6), x, y, bw, bh;
+    /* B14b: the editor's and terminal's font and colours, a column of their own on the right */
+    char mono[128], cnow[64];
+    theme_chosen_mono(mono, sizeof(mono), cnow, sizeof(cnow));
+    const char *mono_was = mono;
+    if (!*mono)                                     /* none chosen: the theme's font.mono */
+        snprintf(mono_label, sizeof(mono_label), "%s %d", look()->font[TF_MONO].family, look()->font[TF_MONO].points);
+    else
+        snprintf(mono_label, sizeof(mono_label), "%s", mono);
+    int ns = theme_colors_list(scheme_names, COLORS_MAX), snow = 0;
+    for (int k = 0; k < ns; k++) {
+        if (!strcmp(scheme_names[k], "theme"))
+            snprintf(scheme_labels[k], sizeof(scheme_labels[k]), "%s", _("Theme's own"));
+        else
+            theme_colors_label(scheme_names[k], scheme_labels[k], sizeof(scheme_labels[k]));
+        if (*cnow && !strcasecmp(cnow, scheme_names[k]))
+            snow = k;
+    }
+    preview_scheme = scheme_names[snow];
+    const short RX = 356, srows = (short)((ns + 1) / 2), py = (short)(114 + srows * 26 + 8), ph = 140;
+    short w = 680, h = (short)(150 + n * 26 + 22 + 3 * 26 + 8 + 52 + 22 + 4 * 26 + 6), x, y, bw, bh;
+    if (h < py + ph + 52)
+        h = (short)(py + ph + 52);
     ndlg = 0;
     short root = dl_add(-1, G_BOX, 0, OS_OUTLINED, (OBSPEC){ .index = (1L << 16) | 0x1100 }, 0, 0, w, h);
     dl_add(root, G_STRING, 0, 0, (OBSPEC){ .free_string = title }, 16, 10, 120, 18);
@@ -112,6 +285,18 @@ void appearance(void)
         db[k] = dl_add(dg, G_BUTTON, OF_SELECTABLE | OF_RBUTTON, k == dnow ? OS_SELECTED : 0,
                        (OBSPEC){ .free_string = _(desk_cols[k].name) }, (short)((k % 2) * 152), (short)((k / 2) * 26),
                        148, 22);
+    dl_add(root, G_STRING, 0, 0, (OBSPEC){ .free_string = _("Editor and terminal font") }, RX, 36, 300, 18);
+    short bf = dl_add(root, G_BUTTON, OF_SELECTABLE | OF_EXIT, 0, (OBSPEC){ .free_string = mono_label },
+                      (short)(RX + 8), 58, 300, 22);
+    dl_add(root, G_STRING, 0, 0, (OBSPEC){ .free_string = _("Colours") }, RX, 92, 160, 18);
+    short cg = dl_add(root, G_IBOX, 0, 0, (OBSPEC){ .index = 0 }, (short)(RX + 8), 114, 300, (short)(srows * 26));
+    short cb[COLORS_MAX];
+    for (int k = 0; k < ns; k++)                    /* (touch exit: the preview follows the one clicked) */
+        cb[k] = dl_add(cg, G_BUTTON, OF_SELECTABLE | OF_RBUTTON | OF_TOUCHEXIT, k == snow ? OS_SELECTED : 0,
+                       (OBSPEC){ .free_string = scheme_labels[k] }, (short)((k % 2) * 152), (short)((k / 2) * 26),
+                       148, 22);
+    preview_ub = (USERBLK){ draw_preview, 0 };
+    short pv = dl_add(root, G_USERDEF, 0, 0, (OBSPEC){ .userblk = &preview_ub }, (short)(RX + 8), py, 300, ph);
     short bc = dl_add(root, G_BUTTON, OF_SELECTABLE | OF_EXIT, 0, (OBSPEC){ .free_string = s_cancel },
                       (short)(w - 200), (short)(h - 38), 80, 24);
     short bo = dl_add(root, G_BUTTON, OF_SELECTABLE | OF_EXIT | OF_DEFAULT | OF_LASTOB, 0,
@@ -139,9 +324,35 @@ void appearance(void)
             T->accent_btn[k] = (struct desk_rect){ ox, oy, 72, 22 };
             snprintf(T->accent_name[k], sizeof(T->accent_name[k]), "%s", accents[k]);
         }
+        objc_offset(dlg, bf, &ox, &oy);            /* B14b's: the font's button, the schemes' */
+        T->appear_font = (struct desk_rect){ ox, oy, 300, 22 };
+        T->colors_n = ns;
+        for (int k = 0; k < ns; k++) {
+            objc_offset(dlg, cb[k], &ox, &oy);
+            T->colors_btn[k] = (struct desk_rect){ ox, oy, 148, 22 };
+            snprintf(T->colors_name[k], sizeof(T->colors_name[k]), "%s", scheme_names[k]);
+        }
         T->appearance++;
     }
-    short exit = (short)(form_do(dlg, 0) & 0x7FFF);
+    short exit;
+    int mono_new = 0;
+    for (;;) {
+        exit = (short)(form_do(dlg, 0) & 0x7FFF);
+        if (exit == bf) {                           /* the font selector, the dialog drawn again after it */
+            dlg[bf].ob_state &= (unsigned short)~OS_SELECTED;
+            if (mono_dialog(mono_label, sizeof(mono_label)))
+                mono_new = 1;
+            objc_draw(dlg, 0, 8, x, y, bw, bh);
+            continue;
+        }
+        int k = 0;
+        while (k < ns && exit != cb[k])
+            k++;
+        if (k == ns)
+            break;
+        preview_scheme = scheme_names[k];           /* a scheme clicked: the preview its */
+        objc_draw(dlg, pv, 0, x, y, bw, bh);
+    }
     form_dial(FMD_FINISH, 0, 0, 0, 0, x, y, bw, bh);
     if (exit != bo)
         return;
@@ -164,11 +375,17 @@ void appearance(void)
         dc++;
     if (dc == DESK_COLS)
         dc = dnow;
+    int si = 0;
+    while (si < ns && !(dlg[cb[si]].ob_state & OS_SELECTED))
+        si++;
+    const char *colors_new = si < ns ? scheme_names[si] : cnow;
     if (theme_save_choice(list[k].name, want_dark ? "dark" : "light", acc_new) == 0 && theme_save_font(font) == 0 &&
-        theme_save_desktop(desk_cols[dc].bg, desk_cols[dc].fg) == 0)
+        theme_save_desktop(desk_cols[dc].bg, desk_cols[dc].fg) == 0 &&
+        theme_save_mono(mono_new ? mono_label : mono_was, colors_new) == 0)
         ot_theme_changed();
-    printf("DESKTOP: appearance %s, %s%s%s, %s, desktop %s\n", list[k].name, want_dark ? "dark" : "light",
-           acc_new[0] ? ", " : "", acc_new, font, dc ? desk_cols[dc].bg : "the theme's");
+    printf("DESKTOP: appearance %s, %s%s%s, %s, desktop %s, mono %s, colors %s\n", list[k].name,
+           want_dark ? "dark" : "light", acc_new[0] ? ", " : "", acc_new, font, dc ? desk_cols[dc].bg : "the theme's",
+           mono_new ? mono_label : *mono_was ? mono_was : "the theme's", colors_new);
     fflush(stdout);
     if (T)
         T->appear_done++;

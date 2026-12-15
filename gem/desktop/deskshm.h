@@ -94,6 +94,10 @@ struct desk_shm {
     struct desk_rect queue_row0, queue_cancel;  /* its window's first row and Cancel job, on the screen */
     volatile int32_t queue_shown, queue_rows;   /* opened; the jobs shown */
     char queue_note[160];                   /* the line under them: the chosen job's error */
+    /* B14b: Appearance's editor and terminal font (its button; the selector shown) and colour schemes */
+    struct desk_rect appear_font, colors_btn[10];
+    char colors_name[10][32];
+    volatile int32_t colors_n, fonts_shown;
 };
 
 #endif

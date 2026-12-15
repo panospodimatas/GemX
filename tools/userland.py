@@ -433,6 +433,9 @@ def add_gemx_aesxcl(st):
     st.put_file(so, 'System/GEM/lib/libaesxcl.so.0', 'gemx-aesxcl')
     code = os.path.join(aesxcl.OUT, 'lib', 'libaxcode.so.0')     # (TCodeEdit, AES-X's A7c: only its programs load it)
     st.put_file(code, 'System/GEM/lib/libaxcode.so.0', 'gemx-aesxcl')
+    # B14b: AES-X's colour schemes, NAME.colors -- THEME.INF's `colors =`, TCodeEdit's, Notepad's, the console's
+    for f in aesxcl.colors():
+        st.put_file(f, 'System/GEM/share/colors/' + os.path.basename(f), 'gemx-aesxcl')
     # GemX's own applications on it (tools/axapps.py, X22): Name.axf among the system's, /System/GEM/Applications
     import axapps
     take = phases()

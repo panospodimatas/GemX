@@ -89,6 +89,9 @@ static struct {
     struct palette {                    /* the editor's colours (Scintilla's RGB), the theme's: i_palette */
         int ground, ink, margin, margin_ink, caret_line, selection;
         int comment, keyword, string, number, preproc, op, link, deleted, added;
+        int caret, type, error;
+        char font[64];                  /* B14b: the editor's font, the theme's font.mono (THEME.INF's mono-font) */
+        int points;
     } pal;
 } app;
 
@@ -367,68 +370,59 @@ static void i_style(int style, int fore, int bold, int italic)
     SCI(SCI_STYLESETITALIC, style, italic);
 }
 
-static struct theme_rgba i_mix(struct theme_rgba a, struct theme_rgba b, int per_mille)
-{
-    struct theme_rgba c = a;
-    c.r = (unsigned char)((a.r * (1000 - per_mille) + b.r * per_mille + 500) / 1000);
-    c.g = (unsigned char)((a.g * (1000 - per_mille) + b.g * per_mille + 500) / 1000);
-    c.b = (unsigned char)((a.b * (1000 - per_mille) + b.b * per_mille + 500) / 1000);
-    return c;
-}
-
-static int i_lum(struct theme_rgba c)              /* its lightness, 0-255 (Rec. 709's weights) */
-{
-    return (2126 * c.r + 7152 * c.g + 722 * c.b) / 10000;
-}
-
-/* a moved toward b until its lightness is d from a's, but no further than most (per mille) of the way: a band on
- * a ground, as plain on a light ground as on a dark one, and still a tint of b where b is as light as a */
-static struct theme_rgba i_toward(struct theme_rgba a, struct theme_rgba b, int d, int most)
-{
-    const int gap = abs(i_lum(a) - i_lum(b));
-    const int f = gap > d ? d * 1000 / gap : 1000;
-    return i_mix(a, b, f < most ? f : most);
-}
-
 static int i_rgb(struct theme_rgba c)
 {
     return RGB(c.r, c.g, c.b);
 }
 
-/* the editor's colours, the AES's theme's (look): its windows' ground and ink; the line numbers a band of the
- * ground toward the ink; the caret's line a faint band toward the accent (the ink's, where the accent is the
- * ground's own), the selection a plainer one toward the theme's selection; the languages' colours a set for a
- * light ground and one for a dark.  In the light themes (tos4, platinum) these are what Notepad always drew:
- * black on white, the numbers #606060 on #E8E8E8, the selection #C0C0C0 */
+static unsigned i_hex(int bgr)                      /* Scintilla's colour as #rrggbb's number */
+{
+    return (unsigned)((bgr & 0xFF) << 16 | (bgr & 0xFF00) | ((bgr >> 16) & 0xFF));
+}
+
+/* B14b: the gates' (AXTRACE) -- the font and the colours the editor is drawn with */
+static void i_look_trace(const struct palette *p)
+{
+    if (!app.trace)
+        return;
+    printf("NOTEPAD: look %s %d, colors %s, ground %06x ink %06x keyword %06x\n", p->font, p->points,
+           look()->colors[0] ? look()->colors : "(theme)", i_hex(p->ground), i_hex(p->ink), i_hex(p->keyword));
+    fflush(stdout);
+}
+
+/* the editor's colours and font: the person's colour scheme over the AES's theme (look; B14b, the theme library's
+ * theme_colors_resolve) -- a key the scheme leaves out the theme's: its windows' ground and ink, the line numbers a
+ * band of the ground toward the ink, the caret's line a faint band toward the accent, the selection a plainer one
+ * toward the theme's selection, the languages' colours a set for a light ground and one for a dark.  In the light
+ * themes (tos4, platinum) with no scheme these are what Notepad always drew: black on white, the numbers #606060 on
+ * #E8E8E8, the selection #C0C0C0.  The font: the theme's font.mono, the person's mono-font over it (Fira Code 10). */
 static void i_palette(struct palette *p)
 {
     const struct theme *t = look();
-    const struct theme_rgba ground = t->color[TC_WINDOW], ink = t->color[TC_INK];
-    struct theme_rgba accent = t->color[TC_ACCENT];
-    const int dark = i_lum(ground) < 128;
-    if (abs(i_lum(accent) - i_lum(ground)) < 24)
-        accent = ink;
+    struct theme_colors c;
+    theme_colors_resolve(t, t->colors, &c);
     memset(p, 0, sizeof(*p));
-    p->ground = i_rgb(ground);
-    p->ink = i_rgb(ink);
-    p->margin = i_rgb(i_mix(ground, ink, dark ? 120 : 90));
-    p->margin_ink = i_rgb(i_mix(ground, ink, 625));
-    p->caret_line = i_rgb(i_toward(ground, accent, dark ? 18 : 11, dark ? 100 : 120));
-    p->selection = i_rgb(i_toward(ground, t->color[TC_SELECTION], dark ? 56 : 63, dark ? 450 : 1000));
-    p->op = i_rgb(i_mix(ink, ground, 250));
-    if (!dark) {
-        p->comment = RGB(0x00, 0x80, 0x00), p->keyword = RGB(0x00, 0x00, 0xC0), p->string = RGB(0xA0, 0x20, 0x00);
-        p->number = RGB(0x80, 0x00, 0x80), p->preproc = RGB(0x80, 0x60, 0x00), p->link = RGB(0x00, 0x60, 0xA0);
-        p->deleted = RGB(0xC0, 0x00, 0x00), p->added = RGB(0x00, 0x80, 0x00);
-    } else {                            /* lighter, softer: as readable on a dark ground */
-        p->comment = RGB(0x6A, 0x99, 0x55), p->keyword = RGB(0x56, 0x9C, 0xD6), p->string = RGB(0xCE, 0x91, 0x78);
-        p->number = RGB(0xC5, 0x86, 0xC0), p->preproc = RGB(0xD7, 0xBA, 0x7D), p->link = RGB(0x4F, 0xC1, 0xFF);
-        p->deleted = RGB(0xF4, 0x6C, 0x6C), p->added = RGB(0x89, 0xD1, 0x85);
-    }
+    p->ground = i_rgb(c.ground);
+    p->ink = i_rgb(c.ink);
+    p->caret = i_rgb(c.caret);
+    p->margin = i_rgb(c.margin);
+    p->margin_ink = i_rgb(c.margin_ink);
+    p->caret_line = i_rgb(c.caretline);
+    p->selection = i_rgb(c.selection);
+    p->op = i_rgb(c.operator_);
+    p->comment = i_rgb(c.comment), p->keyword = i_rgb(c.keyword), p->type = i_rgb(c.type);
+    p->string = i_rgb(c.string), p->number = i_rgb(c.number), p->preproc = i_rgb(c.preprocessor);
+    p->error = i_rgb(c.error);
+    if (!c.dark)            /* (Markdown's links, a diff's lines: Notepad's own) */
+        p->link = RGB(0x00, 0x60, 0xA0), p->deleted = RGB(0xC0, 0x00, 0x00), p->added = RGB(0x00, 0x80, 0x00);
+    else
+        p->link = RGB(0x4F, 0xC1, 0xFF), p->deleted = RGB(0xF4, 0x6C, 0x6C), p->added = RGB(0x89, 0xD1, 0x85);
+    snprintf(p->font, sizeof(p->font), "%s", t->font[TF_MONO].family[0] ? t->font[TF_MONO].family : "Fira Code");
+    p->points = t->font[TF_MONO].points > 0 ? t->font[TF_MONO].points : 10;
 }
 
-/* the view's styles: the default (Fira Code, 10 points, the theme's ink on its ground), the line numbers', the
- * caret's and the selection's, the language's (app.pal: i_palette) */
+/* the view's styles: the default (the theme's mono font, Fira Code 10 unless the person chose another; the scheme's
+ * ink on its ground), the line numbers', the caret's and the selection's, the language's (app.pal: i_palette) */
 static void i_language(const char *lang)
 {
     const struct palette *p = &app.pal;
@@ -436,14 +430,14 @@ static void i_language(const char *lang)
     const int number = p->number, preproc = p->preproc, op = p->op;
     void *lexer = otlex_create(lang);
     SCI(SCI_SETILEXER, 0, lexer);
-    SCI(SCI_STYLESETFONT, STYLE_DEFAULT, "Fira Code");
-    SCI(SCI_STYLESETSIZE, STYLE_DEFAULT, 10);
+    SCI(SCI_STYLESETFONT, STYLE_DEFAULT, p->font);
+    SCI(SCI_STYLESETSIZE, STYLE_DEFAULT, p->points);
     SCI(SCI_STYLESETFORE, STYLE_DEFAULT, p->ink);
     SCI(SCI_STYLESETBACK, STYLE_DEFAULT, p->ground);
     SCI(SCI_STYLECLEARALL, 0, 0);
     SCI(SCI_STYLESETFORE, STYLE_LINENUMBER, p->margin_ink);
     SCI(SCI_STYLESETBACK, STYLE_LINENUMBER, p->margin);
-    SCI(SCI_SETCARETFORE, p->ink, 0);
+    SCI(SCI_SETCARETFORE, p->caret, 0);
     SCI(SCI_SETCARETLINEBACK, p->caret_line, 0);
     SCI(SCI_SETELEMENTCOLOUR, SC_ELEMENT_SELECTION_BACK, p->selection | 0xFF000000u);
     if (!strcmp(lang, "cpp")) {
@@ -1477,6 +1471,7 @@ static void i_OnPaint(void *data, SciView *sci)
         app.pal = p;
         i_language(i_doc()->lang);
         i_trace("theme %s", look()->name, 0);
+        i_look_trace(&p);
     }
 }
 
@@ -1536,6 +1531,7 @@ int main(int argc, char **argv)
     i_words();
     app.lines = 1;
     i_palette(&app.pal);
+    i_look_trace(&app.pal);
     i_make_form();
 
     /* Scintilla's first document is the first tab's, untitled, until the documents named take its place */

@@ -351,7 +351,7 @@ void desk_click (short int mx, short int my, short int clicks, short int ks);
 void win_click (struct fwin *w, short int mx, short int my, short int clicks, short int ks);
 int remove_shortcuts (void);
 int drag (struct fwin *w, short int mx, short int my, short int ks);
-extern OBJECT dlg[48];
+extern OBJECT dlg[64];
 extern int ndlg;
 short int dl_add (short int parent, short unsigned int type, short unsigned int flags, short unsigned int state, OBSPEC spec, short int x, short int y, short int w, short int h);
 void appearance (void);

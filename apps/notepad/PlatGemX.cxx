@@ -64,16 +64,20 @@ constexpr XYPOSITION maxCoordinate = 32000.0;
 // ---- the faces --------------------------------------------------------------------
 
 FT_Library ftLibrary = nullptr;
-cairo_font_face_t *faces[2][2];                 // [Noto Sans, Fira Code][regular, bold]
-const char *const faceNames[2] = {"Noto Sans", "Fira Code"};
+// a family's faces, [regular, bold], as they are first asked for (B14b: any family -- the theme's font.mono, the
+// person's mono-font; before it Noto Sans and Fira Code alone)
+struct FacePair {
+	cairo_font_face_t *face[2] = {nullptr, nullptr};
+};
+std::map<std::string, FacePair> faces;
 const cairo_user_data_key_t ftKey = {0};
 
 // a face's file, as fontconfig chooses it for the family and weight (D19); false if none
-bool FaceFile(int family, int bold, std::string &file, int &index) {
+bool FaceFile(const std::string &family, int bold, std::string &file, int &index) {
 	FcPattern *pat = FcPatternCreate();
 	if (!pat)
 		return false;
-	FcPatternAddString(pat, FC_FAMILY, reinterpret_cast<const FcChar8 *>(faceNames[family]));
+	FcPatternAddString(pat, FC_FAMILY, reinterpret_cast<const FcChar8 *>(family.c_str()));
 	FcPatternAddInteger(pat, FC_WEIGHT, bold ? FC_WEIGHT_BOLD : FC_WEIGHT_REGULAR);
 	FcConfigSubstitute(nullptr, pat, FcMatchPattern);
 	FcDefaultSubstitute(pat);
@@ -96,7 +100,7 @@ void FaceDone(void *face) noexcept {
 	FT_Done_Face(static_cast<FT_Face>(face));
 }
 
-cairo_font_face_t *LoadFace(int family, int bold, bool oblique) {
+cairo_font_face_t *LoadFace(const std::string &family, int bold, bool oblique) {
 	if (!ftLibrary && FT_Init_FreeType(&ftLibrary) != 0)
 		return nullptr;
 	FT_Face ft = nullptr;
@@ -128,16 +132,16 @@ public:
 	std::unordered_map<unsigned int, Glyph> glyphs;
 
 	explicit FontOT(const FontParameters &fp) {
-		const bool sans = fp.faceName && (std::strstr(fp.faceName, "Noto") || std::strstr(fp.faceName, "Sans"));
-		const int family = sans ? 0 : 1;
+		const std::string family = fp.faceName && *fp.faceName ? fp.faceName : "Fira Code";
 		const int bold = (static_cast<int>(fp.weight) >= static_cast<int>(FontWeight::SemiBold)) ? 1 : 0;
 		cairo_font_face_t *face = nullptr;
 		if (fp.italic) {
 			face = obliqueFace = LoadFace(family, bold, true);
 		} else {
-			if (!faces[family][bold])
-				faces[family][bold] = LoadFace(family, bold, false);
-			face = faces[family][bold];
+			FacePair &pair = faces[family];
+			if (!pair.face[bold])
+				pair.face[bold] = LoadFace(family, bold, false);
+			face = pair.face[bold];
 		}
 		if (!face)
 			return;

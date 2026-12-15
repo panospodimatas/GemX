@@ -69,14 +69,14 @@
 #include <libintl.h>
 #include <vdi.h>
 #include "conshm.h"
-#include "theme.h"         /* N7j: INPUT.INF's blink */
+#include "theme.h"         /* N7j: INPUT.INF's blink; B14b: the font and colour scheme */
+#include "look.h"          /* B14b: the theme in force, read again on AP_THEME */
 #include "../lib/sys/gemsys.h"
 #include "codepages.h"     /* the Atari character sets (the keys' characters) */
 
 #define _(s)        dgettext("aes", s)          /* the menu's words, in the language of the day */
 
-#define CW              8                   /* a cell, the system font's */
-#define CH              16
+static int CW = 8, CH = 16;                 /* a cell: the system font's, 8x16; B14b: the person's mono-font's own */
 #define MAXC            CON_COLS
 #define MAXR            CON_ROWS
 #define WKIND           (NAME | CLOSER | FULLER | MOVER | SIZER)
@@ -124,6 +124,23 @@ static const short pc_rgb[16][3] = {
 };
 static const short cube_level[6] = { 0, 373, 529, 686, 843, 1000 };
 static int pal_ready;
+/* B14b: the person's colour scheme (THEME.INF's colors, its term.* keys) over today's look: the ground and ink
+ * pens 0 and 1, the cursor's pen CURSOR_PEN, the PC's sixteen pens 16-31.  Only on a screen of more than 8 planes
+ * (truecolor: the pens are this program's own; an indexed screen's 0-15 are the system's palette). */
+#define CURSOR_PEN      15
+static struct theme_colors scheme;
+static int scheme_on, own_pens;
+
+static short level(unsigned char c)                 /* a byte as GEM's 0-1000 */
+{
+    return (short)((c * 1000 + 127) / 255);
+}
+
+static void pen_set(short pen, struct theme_rgba c)
+{
+    short rgb[3] = { level(c.r), level(c.g), level(c.b) };
+    vs_color(vh, pen, rgb);
+}
 
 static void ensure_pal(void)
 {
@@ -133,7 +150,10 @@ static void ensure_pal(void)
     short rgb[3];
     for (int i = 0; i < 16; i++) {
         rgb[0] = pc_rgb[i][0], rgb[1] = pc_rgb[i][1], rgb[2] = pc_rgb[i][2];
-        vs_color(vh, (short)(16 + i), rgb);
+        if (scheme_on)
+            pen_set((short)(16 + i), scheme.term[i]);
+        else
+            vs_color(vh, (short)(16 + i), rgb);
     }
     for (int i = 0; i < 216; i++) {
         rgb[0] = cube_level[i / 36], rgb[1] = cube_level[i / 6 % 6], rgb[2] = cube_level[i % 6];
@@ -282,14 +302,25 @@ static void draw_rows(int r0, int r1, GRECT c)
             c0 = c1;
         }
     }
-    /* the cursor: its cell inverted */
+    /* the cursor: its cell inverted -- B14b: a scheme's term.cursor, its cell in that colour, its character in the
+     * cell's ground */
     if (cursor_on && !blink_hidden && cy >= r0 && cy <= r1 && cx < cols) {
         short p[4] = { (short)(work.g_x + cx * CW), (short)(work.g_y + cy * CH), (short)(work.g_x + cx * CW + CW - 1),
                        (short)(work.g_y + cy * CH + CH - 1) };
-        vswr_mode(vh, MD_XOR);
-        vsf_color(vh, 1);
-        vr_recfl(vh, p);
-        vswr_mode(vh, MD_TRANS);
+        if (own_pens && scheme.term_cursor_set) {
+            char s[5];
+            uint32_t ch = grid[cy][cx].ch;
+            vsf_color(vh, CURSOR_PEN);
+            vr_recfl(vh, p);
+            s[utf8(ch >= 32 ? ch : ' ', s)] = 0;
+            vst_color(vh, grid[cy][cx].bg);
+            v_gtext(vh, p[0], p[1], s);
+        } else {
+            vswr_mode(vh, MD_XOR);
+            vsf_color(vh, 1);
+            vr_recfl(vh, p);
+            vswr_mode(vh, MD_TRANS);
+        }
     }
     vs_clip(vh, 0, clip);
 }
@@ -1127,6 +1158,102 @@ static void con_menu(const char *about)
 }
 
 /* File > New Window, New EmuCon Window: another console window, with the user's shell or with prog */
+/* ---- the look: the font and the colours (B14b) ------------------------------------------- */
+
+static short nfonts;                        /* the VDI's fonts, loaded once */
+static char look_font[64];                  /* the face the cells are drawn in, "" the system font */
+static int look_points;
+
+/* the font family's regular face, its VDI id, 0 none: its name the family, or the family and "Regular"; else the
+ * first of its faces that is not bold, italic or oblique */
+static short font_of(const char *family)
+{
+    size_t n = strlen(family);
+    short any = 0;
+    for (short k = 2; k <= nfonts && n; k++) {
+        char name[33] = "";
+        short f = vqt_name(vh, k, name);
+        if (strncasecmp(name, family, n) || (name[n] && name[n] != ' '))
+            continue;
+        if (!name[n] || !strcasecmp(name + n, " Regular"))
+            return f;
+        if (!any && !strcasestr(name + n, "Bold") && !strcasestr(name + n, "Italic") && !strcasestr(name + n, "Oblique"))
+            any = f;
+    }
+    return any;
+}
+
+/* the cells' font: the person's mono-font (THEME.INF, the theme's font.mono with it), its own cell; none chosen,
+ * Fira Code 10 in the system font's 8x16 cells (D96, D97), as always; neither there, the system font */
+static void con_font(void)
+{
+    char chosen[128], colors[64];
+    const struct theme *t = look();
+    short f = 0, dd, cw = 8, chh = 16;
+    theme_chosen_mono(chosen, sizeof(chosen), colors, sizeof(colors));
+    if (*chosen && (f = font_of(t->font[TF_MONO].family)) > 0) {
+        vst_font(vh, f);
+        vst_point(vh, (short)(t->font[TF_MONO].points > 0 ? t->font[TF_MONO].points : 10), &dd, &dd, &cw, &chh);
+        snprintf(look_font, sizeof(look_font), "%s", t->font[TF_MONO].family);
+        look_points = t->font[TF_MONO].points;
+    } else if ((f = font_of("Fira Code")) > 0) {
+        vst_font(vh, f);
+        vst_point(vh, 10, &dd, &dd, &dd, &dd);
+        snprintf(look_font, sizeof(look_font), "Fira Code");
+        look_points = 10;
+    } else {
+        vst_font(vh, 1);
+        look_font[0] = 0, look_points = 0;
+    }
+    CW = cw > 0 ? cw : 8, CH = chh > 0 ? chh : 16;
+    short d;
+    vst_alignment(vh, 0, 5, &d, &d);        /* the cell's top */
+}
+
+/* the colours: the person's scheme's term.* keys over today's (theme_colors_resolve), on pens of our own */
+static void con_colors(void)
+{
+    const struct theme *t = look();
+    short wo[57];
+    vq_extnd(vh, 1, wo);
+    own_pens = wo[4] > 8;
+    theme_colors_resolve(t, t->colors, &scheme);
+    scheme_on = t->colors[0] != 0;
+    if (!own_pens)
+        return;
+    pen_set(0, scheme.term_ground);
+    pen_set(1, scheme.term_ink);
+    pen_set(CURSOR_PEN, scheme.term_cursor);
+    if (pal_ready) {                        /* the sixteen again, if a program has named a colour */
+        pal_ready = 0;
+        ensure_pal();
+    }
+}
+
+/* the gates' (/T): the look the console is drawn in */
+static void look_say(void)
+{
+    if (!T)
+        return;
+    const struct theme *t = look();
+    struct theme_rgba g = scheme.term_ground, i = scheme.term_ink;
+    printf("CONSOLE: look %s %d, cells %dx%d, colors %s, ground %02x%02x%02x ink %02x%02x%02x%s\n",
+           look_font[0] ? look_font : "system", look_points, CW, CH, t->colors[0] ? t->colors : "(theme)",
+           g.r, g.g, g.b, i.r, i.g, i.b, own_pens ? "" : " (an indexed screen: not set)");
+    fflush(stdout);
+}
+
+/* AP_THEME: the font and the colours chosen again -- the cells sized again, the window's columns and rows from them,
+ * the program told (TIOCSWINSZ), everything drawn again */
+static void restyle(void)
+{
+    con_font();
+    con_colors();
+    layout();
+    redraw(0, rows - 1, work);
+    look_say();
+}
+
 static void another(const char *prog)
 {
     char tail[160];
@@ -1204,20 +1331,9 @@ int main(int argc, char **argv)
     short wi[11] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2 }, wo[57];
     v_opnvwk(wi, &vh, wo);
     vst_font(vh, 1);                        /* the system font at its own size: Unifont, 8x16 (D97) */
-    {                                       /* Fira Code 10pt in those cells, if it is there (D96) */
-        short nf = (short)(1 + vst_load_fonts(vh, 0)), dd;
-        for (short k = 2; k <= nf; k++) {
-            char name[33] = "";
-            short f = vqt_name(vh, k, name);
-            if (!strncmp(name, "Fira Code", 9) && !strstr(name, "Bold")) {
-                vst_font(vh, f);
-                vst_point(vh, 10, &dd, &dd, &dd, &dd);
-                break;
-            }
-        }
-    }
-    short d;
-    vst_alignment(vh, 0, 5, &d, &d);        /* the cell's top */
+    nfonts = (short)(1 + vst_load_fonts(vh, 0));
+    con_font();                             /* Fira Code 10pt in those cells (D96), or the person's mono-font (B14b) */
+    con_colors();
     vswr_mode(vh, MD_TRANS);
     vsf_interior(vh, FIS_SOLID);
     vsf_perimeter(vh, 0);
@@ -1249,6 +1365,7 @@ int main(int argc, char **argv)
         fflush(stdout);
     }
     layout();
+    look_say();
     if (given >= 0) {                       /* /M: the program's own terminal, the program our parent */
         maker = given;
         fcntl(maker, F_SETFL, fcntl(maker, F_GETFL) | O_NONBLOCK);
@@ -1337,6 +1454,8 @@ int main(int argc, char **argv)
                     redraw(0, rows - 1, work);
             }
         }
+        if ((ev & MU_MESAG) && m[0] == AP_THEME)       /* B14b: the font and the colours chosen again */
+            restyle();
         if ((ev & MU_MESAG) && m[0] == AP_INPUT) {     /* N7j: the blink chosen again */
             blink_on = theme_input_choice("blink", 1);
             printf("CONSOLE: cursor blink %s\n", blink_on ? "on" : "off");

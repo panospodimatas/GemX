@@ -169,7 +169,12 @@ struct theme {
     struct theme_rgba      accent;
     char                   accent_name[16];     /* "blue", or "#2190a4"    */
     char                   icons[16];   /* the Desktop's: GEM\ICONS\<icons>\, "TANGO2" (D100) */
+    /* B14b: the person's colour scheme for editors and terminals (THEME.INF's `colors = night`: a NAME.colors in
+     * ~/.config/gemx/colors or THEME_COLORS_DIR, or a path), "" none: the theme's own look.  Last, so a program
+     * built against the struct without it keeps every other member where it was. */
+    char                   colors[32];
 };
+#define THEME_HAS_COLORS 1          /* (AES-X's ax_colors_theme reads t->colors) */
 
 /* The theme in force, read once, on first use.  Never NULL, and the
  * same pointer for the life of the program, reloads included. */
@@ -236,7 +241,46 @@ int theme_save_font(const char *font);
  */
 void theme_desktop_from(const char *path, char *bg, char *fg, size_t n);
 int theme_save_desktop(const char *bg, const char *fg);
+/* the person's choices over the theme t (user their THEME.INF): the desktop colour, and B14b's editor and terminal
+ * font and colour scheme -- theme_choose's, and every program's look (libaes look.c) */
 void theme_person_desktop(struct theme *t, const char *user);
+
+/*
+ * B14b: the editor's and terminal's font and colour scheme, chosen in Appearance -- THEME.INF's
+ * `mono-font = Fira Code 10` (over the theme's font.mono: TCodeEdit's, Notepad's, the console's cells) and
+ * `colors = night` (t->colors).  "" each when none was chosen.  theme_save_mono writes them, the other keys kept.
+ */
+void theme_chosen_mono(char *font, size_t n, char *colors, size_t cn);
+int theme_save_mono(const char *font, const char *colors);
+
+/*
+ * B14b: the colour schemes, NAME.colors -- AES-X's format (its B14a), `key = value`, `#rrggbb` colours, `#`
+ * comments: label, dark = yes|no, editor.ground .ink .caret .caretline .selection .margin .margin-ink,
+ * syntax.comment .keyword .type .string .number .preprocessor .operator .error, term.ground .ink .cursor
+ * .selection .color0 ... .color15.  A key a scheme leaves out follows the theme.  The person's own in
+ * ~/.config/gemx/colors first, then the system's.  A scheme is a name or a path; "" or "theme" sets nothing.
+ */
+#define THEME_COLORS_DIR    "/System/GEM/share/colors"
+#define THEME_COLORS_USER   ".config/gemx/colors"          /* in $HOME */
+int theme_colors_list(char (*names)[32], int max);          /* their names, sorted, "theme" first */
+int theme_colors_get(const char *scheme, const char *key, struct theme_rgba *out);    /* 1 if it sets key */
+void theme_colors_label(const char *scheme, char *out, size_t n);   /* its label, else its name */
+int theme_colors_dark(const char *scheme);                  /* 1: dark = yes */
+
+/*
+ * B14b: a scheme's colours, every one, over the theme t's look -- what an editor (Notepad) and a terminal (the
+ * console) draw with.  A key the scheme leaves out follows the theme: the editor's ground and ink its windows', the
+ * margin and the caret's line bands of them, the syntax a light or a dark set as the ground is; the terminal's as it
+ * always was, black on white and the PC's sixteen.  (*_set: the scheme gave it.)
+ */
+struct theme_colors {
+    int dark;                                       /* the editor's ground is dark */
+    struct theme_rgba ground, ink, caret, caretline, selection, margin, margin_ink;
+    struct theme_rgba comment, keyword, type, string, number, preprocessor, operator_, error;
+    struct theme_rgba term_ground, term_ink, term_cursor, term_selection, term[16];
+    unsigned char term_cursor_set;                  /* else the cursor is its cell inverted */
+};
+void theme_colors_resolve(const struct theme *t, const char *scheme, struct theme_colors *c);
 
 /*
  * D19, N7j: the mouse's and keyboard's settings, ~/.config/gemx/INPUT.INF -- "dclick"

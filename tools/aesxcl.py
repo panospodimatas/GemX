@@ -27,7 +27,7 @@
 # own font and colours in aes_obfont.h, children drawn within their parent): libaes.so.0 from tools/gemx.py gem.
 # Everything goes to out\gemx\aesxcl (lib, include, bin, demos), or to AESXCL_BUILD's out and obj (a build apart:
 # AES-X's own, which writes nothing of GemX's; 'aes' there gives it this tree's libaes to link with).
-import os, shutil, subprocess, sys, tarfile
+import hashlib, os, shutil, subprocess, sys, tarfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -70,7 +70,7 @@ def source():
         return os.path.join(tree, 'aesxcl')
     src = os.path.join(OBJ, 'src')
     stamp = os.path.join(src, '.commit')
-    parts = ['aesxcl', 'lang/src', 'gx', 'lang/tests/bgiwin']
+    parts = ['aesxcl', 'lang/src', 'gx', 'lang/tests/bgiwin', 'sdk/share/colors']
     want = ' '.join([COMMIT] + parts)       # (the commit and what was taken: a copy of aesxcl/ alone is taken again)
     if os.path.exists(stamp) and open(stamp).read().strip() == want:
         return os.path.join(src, 'aesxcl')
@@ -90,10 +90,19 @@ def source():
     return os.path.join(src, 'aesxcl')
 
 
+def colors():
+    """B14b: the colour schemes AES-X ships (sdk/share/colors/NAME.colors, its B14a), the pinned commit's: their paths,
+    for /System/GEM/share/colors"""
+    d = os.path.join(os.path.dirname(source()), 'sdk', 'share', 'colors')
+    return [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith('.colors')]
+
+
 def built_from():
-    """what OUT's files are to be built from: the pinned commit, or AESXCL_TREE's folder (unpinned: built once)"""
+    """what OUT's files are to be built from: the pinned commit, or AESXCL_TREE's folder (unpinned: built once); and
+    GemX's theme.h, which AESXCL compiles against (B14b: its colors and THEME_HAS_COLORS, ax_colors_theme's)"""
     tree = os.environ.get('AESXCL_TREE')
-    return 'tree ' + os.path.abspath(tree) if tree else COMMIT
+    theme = open(os.path.join(gemx.GEM, 'lib', 'theme', 'theme.h'), 'rb').read().replace(b'\r\n', b'\n')
+    return ('tree ' + os.path.abspath(tree) if tree else COMMIT) + ' theme.h ' + hashlib.sha1(theme).hexdigest()[:12]
 
 
 def mark(part):
