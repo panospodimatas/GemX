@@ -55,6 +55,23 @@ CASES = [{'absent': [],
   'script': 'wait:1200;key:4F00;wait:200;key:240A,4;wait:400;wshot:t-complete.png;key:5000;key:5000;wait:200;'
             'key:1C0D;wait:300;key:250B,4;wait:400;wshot:t-tip.png;key:011B;wait:300;key:240A,4;wait:300;key:011B;'
             'wait:300;key:1011,4'},
+ {'absent': [],
+  'arg': [],
+  'exe': 'CODE.PRG',
+  'expect': ['~colors: paper ground ffffff keyword 1a3fd0',
+             '~colors: night ground 1b1d23 keyword 6aa5e0',
+             '~colors: atari ground ffffff keyword 000000',
+             '~colors: phosphor ground 050d06 keyword a8ffc4',
+             '~colors: amber ground 100a00 keyword ffe0a0',
+             '~colors: high-contrast ground 000000 keyword ffff00',
+             '~colors: (theme) ground',
+             'font: other',
+             'font: system',
+             'menu: Exit'],
+  'name': 'code-look',
+  'script': 'wait:1200;key:260C,4;wait:300;wshot:t-paper.png;key:260C,4;wait:300;wshot:t-night.png;key:260C,4;wait:300;'
+            'key:260C,4;wait:300;wshot:t-phosphor.png;key:260C,4;wait:300;key:260C,4;wait:300;key:260C,4;wait:300;'
+            'key:1414,4;wait:400;wshot:t-font.png;key:1414,4;wait:300;key:1011,4'},
  {'absent': ['autoc: cancelled'],
   'arg': [],
   'exe': 'CODE.PRG',
