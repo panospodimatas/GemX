@@ -813,6 +813,10 @@ static void desk_forward(void)
         wind_set(order[j], WF_TOP, 0, 0, 0, 0);
     settings_top();                                 /* Settings too, if it is open: over another program's */
     appl_control(ap, APC_TOP, NULL);                /* GEM.PRG: the bar and the keys the Desktop's */
+    if (T) {                                        /* (gem0o's: its bar back, then its menus clicked) */
+        printf("DESKTOP: forward\n");
+        fflush(stdout);
+    }
 }
 
 void desk_click(short mx, short my, short clicks, short ks)

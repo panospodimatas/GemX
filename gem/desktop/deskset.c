@@ -303,6 +303,10 @@ void appearance(void)
                       (OBSPEC){ .free_string = s_ok }, (short)(w - 104), (short)(h - 38), 88, 24);
     (void)bc;
     form_center(dlg, &x, &y, &bw, &bh);
+    /* the screen the dialog's until it ends, as dialog_do's (deskopt.c): between its form_do's too -- the font
+     * selector's window closed, the programs' windows under it are drawn again, and would be over the dialog
+     * (drawn on the screen, in no window).  The mouse not held: the selector's window has to have it. */
+    wind_update(BEG_UPDATE);
     form_dial(FMD_START, 0, 0, 0, 0, x, y, bw, bh);
     objc_draw(dlg, 0, 8, x, y, bw, bh);
     if (T) {                                        /* where they are, for its gate's viewer */
@@ -332,6 +336,18 @@ void appearance(void)
             T->colors_btn[k] = (struct desk_rect){ ox, oy, 148, 22 };
             snprintf(T->colors_name[k], sizeof(T->colors_name[k]), "%s", scheme_names[k]);
         }
+        /* and printed, as the other dialogs' places (deskopt.c's): where to click */
+        objc_offset(dlg, bf, &ox, &oy);
+        printf("DESKTOP: appearance: font \"%s\" at %d,%d\n", mono_label, ox + 150, oy + 11);
+        for (int k = 0; k < ns; k++) {
+            objc_offset(dlg, cb[k], &ox, &oy);
+            printf("DESKTOP: appearance: colors %s at %d,%d\n", scheme_names[k], ox + 12, oy + 11);
+        }
+        objc_offset(dlg, pv, &ox, &oy);
+        printf("DESKTOP: appearance: preview at %d,%d %dx%d\n", ox, oy, dlg[pv].ob_width, dlg[pv].ob_height);
+        objc_offset(dlg, bo, &ox, &oy);
+        printf("DESKTOP: appearance: OK at %d,%d\n", ox + 44, oy + 12);
+        fflush(stdout);
         T->appearance++;
     }
     short exit;
@@ -342,6 +358,10 @@ void appearance(void)
             dlg[bf].ob_state &= (unsigned short)~OS_SELECTED;
             if (mono_dialog(mono_label, sizeof(mono_label)))
                 mono_new = 1;
+            if (T) {
+                printf("DESKTOP: appearance: the font %s%s\n", mono_label, mono_new ? "" : " (as it was)");
+                fflush(stdout);
+            }
             objc_draw(dlg, 0, 8, x, y, bw, bh);
             continue;
         }
@@ -352,8 +372,13 @@ void appearance(void)
             break;
         preview_scheme = scheme_names[k];           /* a scheme clicked: the preview its */
         objc_draw(dlg, pv, 0, x, y, bw, bh);
+        if (T) {
+            printf("DESKTOP: appearance: preview %s\n", preview_scheme);
+            fflush(stdout);
+        }
     }
     form_dial(FMD_FINISH, 0, 0, 0, 0, x, y, bw, bh);
+    wind_update(END_UPDATE);
     if (exit != bo)
         return;
     int k = 0;

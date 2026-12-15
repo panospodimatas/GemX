@@ -235,6 +235,38 @@ static short set_size(LIST_BOX *b, OBJECT *t, LBOX_ITEM *it, short obj, void *ud
     return obj;
 }
 
+/* GEMTRACE (the gates'): where the lists' rows are and what they show, and where OK is -- the gates click them as
+ * the alerts' buttons (form.c) */
+static void trace_rows(OBJECT *t, short first, int lines, const char *what)
+{
+    for (int k = 0; k < lines; k++) {
+        const char *s = t[first + k].ob_spec.free_string;
+        while (*s == ' ')
+            s++;
+        if (!*s)
+            continue;
+        short x, y;
+        aes_objc_offset(t, (short)(first + k), &x, &y);
+        printf("AES: fonts %s row %d \"%s\" at %d,%d\n", what, k, s, x + 24, y + 8);
+    }
+}
+
+static void trace(FNT_DIALOG *fd, int all)
+{
+    if (!getenv("GEMTRACE") || !fd->d)
+        return;
+    if (all)
+        trace_rows(fd->t, N_F0, FLINES, "family");
+    trace_rows(fd->t, N_Y0, YLINES, "style");
+    if (all) {
+        trace_rows(fd->t, N_S0, SLINES, "size");
+        short x, y;
+        aes_objc_offset(fd->t, N_OK, &x, &y);
+        printf("AES: fonts OK at %d,%d\n", x + fd->t[N_OK].ob_width / 2, y + fd->t[N_OK].ob_height / 2);
+    }
+    fflush(stdout);
+}
+
 static void redraw_sample(FNT_DIALOG *fd)
 {
     if (fd->d)
@@ -251,6 +283,7 @@ static void slct_font(LIST_BOX *b, OBJECT *t, LBOX_ITEM *it, void *ud, short obj
         aes_lbox_set(1, fd->yl, 0, fd->yitems);
         aes_lbox_update(fd->yl, NULL);
     }
+    trace(fd, 0);                           /* (the styles' rows now the family's) */
     redraw_sample(fd);
 }
 
@@ -403,6 +436,8 @@ short aes_fnts_open(FNT_DIALOG *fd, short button_flags, short x, short y, long i
     fd->sl = aes_lbox_create(fd->t, slct_size, set_size, fd->sitems, SLINES, 0, sctrl, sobjs, LBOX_VERT | LBOX_SNGL, 0,
                              fd, fd->d, 0, 0, 0, 0);
     short h = aes_wdlg_open(fd->d, A_("Fonts"), NAME | MOVER | CLOSER, x, y, 0, NULL);
+    if (h > 0)
+        trace(fd, 1);
     return h;
 }
 
