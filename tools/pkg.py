@@ -121,6 +121,10 @@ RECIPES = {
         '--sbindir=/usr/bin', '--libexecdir=/usr/libexec', '--rundir=/run/dhcpcd', '--dbdir=/var/lib/dhcpcd',
         '--privsepuser=_dhcpcd', '--enable-privsep', '--without-libpcap'], 'in_tree': True,
         'deps': ['fortify-headers']},
+    # X28g: network time -- chrony, cports' version and its re-resolving patch; its configure is chrony's own, not
+    # autoconf's (build_chrony).  libcap's static library to drop root to _chrony; no NTS (GnuTLS), no seccomp filter
+    # (cports' service does not ask for one either), chronyc without line editing
+    'chrony': {'style': 'custom', 'deps': ['libcap', 'fortify-headers']},
     # cports' options, but e2fsprogs' own libuuid and libblkid (no util-linux in the base) and no
     # FUSE; the host tools pin the same source (mke2fs.exe).  Its own two asked for by name: on a rebuild configure
     # finds the first build's in the sysroot, takes them as the system's and leaves them out (and puts -LD:/... among
@@ -631,7 +635,8 @@ def build_libcap(src, obj, dest, env, runner):
     import re
     d = os.path.join(src, 'libcap')
     uapi = open(os.path.join(d, 'include', 'uapi', 'linux', 'capability.h'), encoding='utf-8').read()
-    caps = [(n.lower(), int(v)) for n, v in re.findall(r'^#define\s+CAP_(\S+)\s+([0-9]+)\s*$', uapi, re.M)]
+    # (the names whole, cap_sys_time, as the Makefile's sed keeps them -- without cap_ cap_from_text knew none, X28g)
+    caps = [(n.lower(), int(v)) for n, v in re.findall(r'^#define\s+(CAP_\S+)\s+([0-9]+)\s*$', uapi, re.M)]
     open(os.path.join(d, 'cap_names.list.h'), 'w', newline='\n').write(''.join('{"%s",%d},\n' % c for c in caps))
     bits = max(v for _, v in caps) + 1
     names = dict((v, n) for n, v in caps)
@@ -1460,6 +1465,24 @@ def build_wpa_supplicant(src, obj, dest, env, runner):
         put(dest, 'usr/bin/' + p, open(os.path.join(w, p), 'rb').read())
 
 
+def build_chrony(src, obj, dest, env, runner):
+    """chrony (X28g): its own configure, run in the source by busybox's sh (it compiles and links its tests, runs
+    none), with the compiler and flags from the environment; then make and its install."""
+    make = os.path.join(hostw.BIN, 'make.exe')
+    fw = lambda p: p.replace('\\', '/')
+    args = ['--prefix=/usr', '--sbindir=/usr/bin', '--sysconfdir=/etc', '--localstatedir=/var',
+            '--chronyrundir=/run/chrony', '--chronyvardir=/var/lib/chrony', '--with-user=_chrony',
+            '--host-system=Linux', '--host-release=6.18', '--host-machine=' + arch.ARCH,
+            '--disable-nts', '--disable-readline', '--without-nettle', '--without-nss', '--without-tomcrypt',
+            '--without-gnutls', '--without-seccomp', '--with-pidfile=/run/chrony/chronyd.pid']
+    runner([os.path.join(hostw.BIN, 'busybox.exe'), 'sh', '-c', './configure ' + ' '.join("'%s'" % a for a in args)], src)
+    # (its tests fail quietly: without libcap's there is no -u, and INIT's chronyd would end at every start)
+    if 'FEAT_PRIVDROP' not in open(os.path.join(src, 'config.h'), encoding='utf-8').read():
+        die('chrony: configure found no libcap (FEAT_PRIVDROP): see its config.log')
+    runner([make, '-j4', 'chronyd', 'chronyc'], src)
+    runner([make, 'install', 'DESTDIR=' + fw(dest)], src)
+
+
 CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-certificates': build_ca, 'emutos': build_emutos,
           'ffmpeg': build_ffmpeg, 'wpa_supplicant': build_wpa_supplicant, 'sqlite': build_sqlite,
           'icu': build_icu, 'wpe': build_wpe, 'shared-mime-info': build_mime,
@@ -1467,7 +1490,7 @@ CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-cer
           'wv': lambda *a: __import__('abiword').build_wv(*a),
           'abiword': lambda *a: __import__('abiword').build_abiword(*a),
           'libetpan': lambda *a: __import__('mail').build_etpan(*a), 'tzdata': build_tzdata, 'hwdata': build_hwdata,
-          'libcap': build_libcap, 'llvm': build_llvm, 'libelf': build_libelf}
+          'libcap': build_libcap, 'llvm': build_llvm, 'libelf': build_libelf, 'chrony': build_chrony}
 
 
 def die(msg):

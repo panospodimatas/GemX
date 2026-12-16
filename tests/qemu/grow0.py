@@ -115,6 +115,11 @@ def main(argv):
     shutil.copyfile(src, disk)
     small = os.path.getsize(disk)
     before = gpt(disk, 1)
+    # the room the disk already had after Data (base0's 32-bit ARM disk is 8 GB, its partitions end near 5.4 GB; on the
+    # PC none): Data grows by it and GROW together, less the backup table's 33 sectors
+    od = before and [x for x in before[1] if x[2] == 'GemX-Data']
+    spare = max(0, small - (od[0][1] + 1 + 33) * 512) if od else 0
+    grows = GROW + spare
     with open(disk, 'r+b') as f:                # (qemu-img resize's: the raw image longer, zeros at its end)
         f.truncate(small + GROW)
     if not base0.DIRECT:
@@ -130,8 +135,9 @@ def main(argv):
         ok = put_file(admintest, 'admintest') and base0.ssh('chmod 755 ~/admintest')[0] == 0
         check('1: admintest put on the machine', ok)
         s = space()
-        check('1: SYSTEM space: Data can grow by the disk\'s new room (%s)' % (s and '%d MB -> %d MB' % (s[0] // MB, s[1] // MB)),
-              s and GROW - 2 * MB <= s[1] - s[0] <= GROW, admin('SYSTEM space')[1])
+        check('1: SYSTEM space: Data can grow by the disk\'s new room (%s, %d MB of it before)' % (
+                  s and '%d MB -> %d MB' % (s[0] // MB, s[1] // MB), spare // MB),
+              s and grows - 2 * MB <= s[1] - s[0] <= grows, admin('SYSTEM space')[1])
         mb0 = var_mb()
         code, _ = base0.ssh('echo grow0 > ~/grow0.txt && sync')
         check('1: a file on Data (~/grow0.txt)', code == 0)
@@ -139,8 +145,8 @@ def main(argv):
         check('1: SYSTEM grow: the GPT written and read back, ext4 grown', code == 0 and
               re.search(r'the GPT written and read back', out1) and re.search(r"Data's ext4 from \d+ MB to \d+ MB", out1), out1)
         mb1 = var_mb()
-        check('1: /var %d MB -> %d MB (by about %d MB)' % (mb0, mb1, GROW // MB),
-              mb0 and GROW // MB * 9 // 10 <= mb1 - mb0 <= GROW // MB + 8, base0.ssh('df -k /var')[1])   # (ext4's own: inode tables)
+        check('1: /var %d MB -> %d MB (by about %d MB)' % (mb0, mb1, grows // MB),
+              mb0 and grows // MB * 9 // 10 <= mb1 - mb0 <= grows // MB + 8, base0.ssh('df -k /var')[1])   # (ext4's own: inode tables)
         code, out = base0.ssh('cat ~/grow0.txt')
         check('1: the file kept', code == 0 and out.strip() == 'grow0', out)
         code, out2 = admin('SYSTEM grow')

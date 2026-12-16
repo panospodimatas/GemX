@@ -26,7 +26,7 @@ OUT = os.path.join('D:\\claudelocal', 'gemx', 'out' if ARCH == 'x86_64' else 'ou
 
 # every gate, in the full regression's order (the long-running ax0 last)
 ALL = ('prt0 desk0 gem68 gem0d gem0g gem0j gem0m gem0n gem0o app5 app6 app7 atari0 atari1 hat0 boot0 boot1 boot2 iso0 bios0 disk0 '
-       'base0 lib0 tos0 tos1 usr0 sec0 app0 app1 upd0 grow0 wel0 rpi0 gem0a gem0b gem0c gem0e gem0f gem0h gem0i gem0k gem0l snd0 '
+       'base0 lib0 tos0 tos1 usr0 sec0 app0 app1 upd0 grow0 time0 wel0 rpi0 gem0a gem0b gem0c gem0e gem0f gem0h gem0i gem0k gem0l snd0 '
        'gtk0 gemlib0 tvision0 gl0 vid0 net0 usb0 vnc0 dev0 web0 web1 web2 web3 web4 app2 app3 app4 pim0 pim1 app8 '
        'app9 app10 app11 app12 app13 app14 drv0 objtool0 inst0 bios1 bios2 mac1 ax0').split()
 # before every push: the kernel and INIT up, the slots, GEM's windows, the Desktop, an update
@@ -83,12 +83,12 @@ AREAS = [
     ('tools/fat.py', 'boot0 iso0 bios0 inst0 disk0 base0 upd0'), ('tools/erofs.py', 'boot0 base0'), ('tools/ext4cat.py', 'disk0 base0 iso0'),
     ('patches/e2fsprogs-win/', 'disk0 base0 upd0'), ('tools/mkupdate.py', 'upd0'), ('tools/p256.py', 'upd0 app0 app1'),
     ('tools/rust.py', GTK),
-    ('tools/userland.py', 'base0 lib0 usr0 sec0 gem0o ' + GUI), ('tools/licenses.py', 'base0 iso0'), ('tools/userland.list', 'base0 lib0 usr0 sec0'),
+    ('tools/userland.py', 'base0 lib0 usr0 sec0 gem0o ' + GUI), ('tools/licenses.py', 'base0 iso0'), ('tools/userland.list', 'base0 lib0 usr0 sec0 time0'), ('tests/qemu/time0.py', 'time0'), ('recipes/chrony/', 'time0'),
     # INIT and its services
     ('init/update.c', 'upd0 base0 inst0 bios1 bios2 mac1'), ('init/sysinstall.c', 'inst0 bios1 grow0 wel0'), ('init/mediad.c', 'usb0 desk0'), ('init/account.c', 'usr0 base0'),
     ('init/admind.c', 'usr0 base0 inst0 grow0'), ('init/sandbox.c', 'sec0 app0 app1 gl0'), ('init/sysseal', 'sec0 base0 upd0'),
-    ('init/sessiond.c', 'gem0f usr0 base0 wel0'), ('init/settings/', 'net0 gem0m gem0l desk0'),
-    ('init/', 'base0 usr0 sec0 upd0 usb0 net0 gem0f iso0 inst0'),
+    ('init/sessiond.c', 'gem0f usr0 base0 wel0'), ('init/settings/', 'net0 gem0m gem0l desk0 time0'),
+    ('init/', 'base0 usr0 sec0 upd0 usb0 net0 gem0f iso0 inst0 time0'),
     # the TOS libraries and the Atari side
     ('lib/tos/', 'tos0 tos1 lib0 snd0 gem0e gem68'), ('lib/st/', 'tos0 tos1 gem68'), ('lib/pim/', 'pim0 pim1 app5 app6 app7'),
     ('gem/gem68/', 'gem68 atari0 atari1'), ('third_party/musashi/', 'gem68 atari0'), ('tools/asm68.py', 'gem68 atari0'),

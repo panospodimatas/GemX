@@ -20,12 +20,15 @@
  *      /Media as case-folded tmpfs (D26, D27; what disk0init proved in X1).  The live system (X24b:
  *      the ISO's slot, its dm-verity device gemx-live) without a GemX-Data: Data in memory, a
  *      case-folded tmpfs on /var, and in it the live person, an admin with no password whose session
- *      starts without the login form
+ *      starts without the login form.  The clock set from Data's saved time when it is behind it (X28g: a
+ *      Raspberry Pi has no clock of its own); the time saved again at the shutdown and every hour.  The slot's
+ *      system accounts (_dhcpcd, _gem, _chrony ...) added to Data's account files where they lack one
  *   4. swap: the partition GemX-Swap through dm-crypt (AES-XTS, a random key made at each
  *      boot and never stored), a fresh swap header, swapon
  *   5. the machine's name and the network (network.inf, the Desktop's Settings): lo up; the modules
  *      modules.inf names; address = dhcp: dhcpcd, or A.B.C.D/N: that address on the wired interface,
- *      router and dns; wifi and wifi_key: wpa_supplicant on each wireless interface (X9a)
+ *      router and dns; wifi and wifi_key: wpa_supplicant on each wireless interface (X9a); network time,
+ *      chronyd from time's servers (X28g: pool.ntp.org's pool unless network.inf names others; off: none)
  *   6. the first person, when Data holds /var/db/gem/first-person (a headless install: the
  *      gates, a server): the account made by /System/libexec/account, their SSH key added
  *      then the firewall (nftables): in, only replies, DHCP, ICMP and SSH when it is on; out, everything
@@ -100,6 +103,9 @@
 #define MODULES_INF	"/etc/modules.inf"
 #define WPA_CONF	"/run/wpa_supplicant.conf"
 #define WPA_DIR		"/run/wpa_supplicant"
+#define CHRONY_DIR	"/run/chrony"
+#define CHRONY_CONF	CHRONY_DIR "/chrony.conf"
+#define TIME_FILE	"/var/db/time"		/* X28g: the time kept on Data, seconds since 1970 */
 #define FIRST_PERSON	"/var/db/gem/first-person"
 #define GEM_OFF		"/var/db/gem/GEM.OFF"
 #define NFT		"/System/bin/nft"
@@ -790,8 +796,70 @@ static void data_folders(void)
 		folder(dirs[i].path, dirs[i].mode, 0);
 }
 
+/* X28g: the slot's system accounts in Data's account files too.  /etc is an overlay: once a person is added, Data's
+ * passwd, group and shadow hide the slot's, so an account a newer slot brings (_chrony) would never be seen.  Each
+ * line of the slot's whose name Data's file lacks is added to it, written whole beside it and renamed over it, before
+ * the overlay is mounted (account.c's way); a name Data has is left as Data has it */
+static void system_accounts(void)
+{
+	static const char *const files[] = { "passwd", "group", "shadow" };
+
+	for (size_t i = 0; i < sizeof(files) / sizeof(files[0]); i++) {
+		char slot[64], mine[64], tmp[72], line[512], *have;
+		struct stat st;
+		FILE *s, *f;
+		int added = 0;
+
+		snprintf(slot, sizeof(slot), "/System/Settings/%s", files[i]);
+		snprintf(mine, sizeof(mine), "/var/Settings/%s", files[i]);
+		snprintf(tmp, sizeof(tmp), "%s.new", mine);
+		if (stat(mine, &st) || st.st_size > (1 << 20) || !(have = calloc(1, (size_t)st.st_size + 2)))
+			continue;			/* none on Data: the slot's own is seen */
+		if (read_file(mine, have + 1, (size_t)st.st_size + 1) || !(s = fopen(slot, "re"))) {
+			free(have);
+			continue;
+		}
+		have[0] = '\n';			/* every name looked for as "\nNAME:" */
+		f = NULL;
+		while (fgets(line, sizeof(line), s)) {
+			char key[80], *colon = strchr(line, ':');
+
+			if (!colon || colon == line || colon - line > 64)
+				continue;
+			snprintf(key, sizeof(key), "\n%.*s:", (int)(colon - line), line);
+			if (strstr(have, key))
+				continue;
+			if (!f) {
+				int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC | O_NOFOLLOW, st.st_mode & 07777);
+
+				if (fd < 0 || !(f = fdopen(fd, "w"))) {
+					if (fd >= 0)
+						close(fd);
+					break;
+				}
+				fchown(fd, st.st_uid, st.st_gid);
+				fprintf(f, "%s\n", have + 1);
+			}
+			fputs(line, f);
+			if (!strchr(line, '\n'))
+				fputc('\n', f);
+			added++;
+		}
+		fclose(s);
+		free(have);
+		if (f && (fflush(f) || fsync(fileno(f)) || fclose(f) || rename(tmp, mine))) {
+			step(mine, 0);
+			unlink(tmp);
+		} else if (f) {
+			say("accounts: %d of the slot's added to Data's %s", added, files[i]);
+		}
+	}
+}
+
 static void overlays(void)
 {
+	system_accounts();
+
 	int ok = mounted("overlay", "/Applications", "overlay", MS_NOSUID | MS_NODEV,
 			 "lowerdir=/System/GEM/Applications,upperdir=/var/Applications,workdir=/var/.overlay/Applications");
 
@@ -1145,6 +1213,126 @@ static int wifi(char **argv)
 	return 1;
 }
 
+/* ---- the time (X28g) ------------------------------------------------------------------------------ */
+
+static int data_ok;			/* Data mounted from its partition: the time kept there */
+
+static const char *utc(time_t t)
+{
+	static char b[2][32];
+	static int k;
+	struct tm tm;
+
+	k ^= 1;
+	gmtime_r(&t, &tm);
+	strftime(b[k], sizeof(b[k]), "%Y-%m-%d %H:%M:%S UTC", &tm);
+	return b[k];
+}
+
+/* the clock set from Data's saved time when it is behind it -- a Raspberry Pi starts in 1970, a PC whose clock's
+ * battery is flat in 2000 or so: near the right time at once, before the network's (HTTPS checks certificates
+ * against it).  Never set back: a clock ahead of Data's is believed */
+static void time_restore(void)
+{
+	char buf[32], *end;
+	long long saved;
+	time_t now = time(NULL);
+
+	if (!data_ok || read_file(TIME_FILE, buf, sizeof(buf)))
+		return;
+	saved = strtoll(buf, &end, 10);
+	if (*end || saved < 315532800)
+		return;
+	if (saved > (long long)now) {
+		struct timespec ts = { (time_t)saved, 0 };
+
+		if (clock_settime(CLOCK_REALTIME, &ts) == 0)
+			say("time: %s from Data (the clock said %s)", utc((time_t)saved), utc(now));
+		else
+			step("time from Data", 0);
+	} else {
+		say("time: %s, the clock's (Data's %s)", utc(now), utc((time_t)saved));
+	}
+}
+
+/* the time on Data: at the shutdown and every hour (a Pi is often stopped by its plug) */
+static void time_save(void)
+{
+	char buf[32];
+	int fd;
+
+	if (!data_ok)
+		return;
+	snprintf(buf, sizeof(buf), "%lld\n", (long long)time(NULL));
+	if ((fd = open(TIME_FILE ".new", O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC | O_NOFOLLOW, 0644)) < 0)
+		return;
+	int ok = write(fd, buf, strlen(buf)) == (ssize_t)strlen(buf) && fsync(fd) == 0;
+	close(fd);
+	if (!ok || rename(TIME_FILE ".new", TIME_FILE))
+		unlink(TIME_FILE ".new");
+}
+
+static long long mono(void)
+{
+	struct timespec ts;
+
+	clock_gettime(CLOCK_MONOTONIC, &ts);
+	return ts.tv_sec;
+}
+
+/* network time: chronyd from network.inf's time -- servers, NAME or NAME:PORT, apart by spaces; off: none; none
+ * named: pool.ntp.org's pool -- its configuration made at each start.  A step allowed in its first three updates
+ * (the clock Data's saved time, or a flat battery's), the RTC kept by the kernel's 11-minute mode where there is one
+ * (rtcsync), no NTP served (port 0), chronyc on its socket alone (cmdport 0), _chrony's */
+static int chrony(void)
+{
+	char servers[256], said[256], *save = NULL;
+	struct passwd *pw = getpwnam("_chrony");
+	int fd;
+	FILE *f;
+
+	setting(NETWORK_INF, "time", servers, sizeof(servers), "");
+	if (!strcasecmp(servers, "off")) {
+		say("time: no network time (network.inf: time = off)");
+		return 0;
+	}
+	if (!pw) {
+		step("time: no account _chrony", 0);
+		return 0;
+	}
+	snprintf(said, sizeof(said), "%s", servers[0] ? servers : "pool.ntp.org");
+	folder(CHRONY_DIR, 0750, pw->pw_uid);
+	chown(CHRONY_DIR, pw->pw_uid, pw->pw_gid);
+	folder("/var/lib/chrony", 0755, pw->pw_uid);
+	chown("/var/lib/chrony", pw->pw_uid, pw->pw_gid);
+	unlink(CHRONY_CONF);
+	fd = open(CHRONY_CONF, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC | O_NOFOLLOW, 0644);
+	f = fd >= 0 ? fdopen(fd, "w") : NULL;
+	if (!f) {
+		step("chrony.conf", 0);
+		return 0;
+	}
+	fprintf(f, "# GemX INIT, from network.inf at each start (X28g)\n");
+	if (!servers[0])
+		fprintf(f, "pool pool.ntp.org iburst\n");
+	for (char *s = strtok_r(servers, " ,\t", &save); s; s = strtok_r(NULL, " ,\t", &save)) {
+		char *port = strrchr(s, ':');
+
+		if (strpbrk(s, "\"\\#"))
+			continue;
+		if (port && port == strchr(s, ':') && port[1] && strspn(port + 1, "0123456789") == strlen(port + 1)) {
+			*port++ = 0;
+			fprintf(f, "server %s iburst port %s\n", s, port);
+		} else {
+			fprintf(f, "server %s iburst\n", s);	/* a name, an IPv4 or IPv6 address */
+		}
+	}
+	fprintf(f, "makestep 1 3\ndriftfile /var/lib/chrony/drift\nrtcsync\nport 0\ncmdport 0\n");
+	fclose(f);
+	say("time: chronyd, from %s", said);
+	return 1;
+}
+
 /* ---- the servers: started, restarted when they end -------------------------------------------- */
 
 struct server {
@@ -1166,6 +1354,8 @@ static struct server servers[] = {
 	{ "wpa_supplicant", { "/System/bin/wpa_supplicant", NULL }, 0, 0, { 0 }, 0, 0 },
 	/* X9b: USB sticks, cards and discs in /Media */
 	{ "mediad", { "/System/libexec/mediad", NULL }, 0, 0, { 0 }, 0, 0 },
+	/* X28g: network time (chrony(): its configuration); -d in front, its lines in its log, as _chrony */
+	{ "chronyd", { "/System/bin/chronyd", "-d", "-u", "_chrony", "-f", CHRONY_CONF, NULL }, 0, 0, { 0 }, 0, 0 },
 };
 #define NSERVERS (int)(sizeof(servers) / sizeof(servers[0]))
 
@@ -1584,6 +1774,7 @@ static void stop_all(int sfd, int how)
 	/* X27: the updater's trial on a Raspberry Pi (update.c's TRYBOOT_FLAG): the restart sets the firmware's
 	 * one-shot flag, so it starts tryboot.txt's slot once (the kernel's gemx-rpi-tryboot.patch) */
 	int tryboot = how == RB_AUTOBOOT && access("/run/tryboot", F_OK) == 0;
+	time_save();
 	sync();
 	unmount_all();
 	sync();
@@ -1635,7 +1826,7 @@ static void serve_client(int fd, int sfd)
 		else if (clock_settime(CLOCK_REALTIME, &ts))
 			dprintf(fd, "failed: %s\n", strerror(errno));
 		else
-			dprintf(fd, "ok\n");
+			dprintf(fd, "ok\n"), time_save();
 	} else if (strcmp(cmd, "gem on") == 0 || strcmp(cmd, "gem off") == 0) {
 		/* GEM at the next start: sessiond's (GEM.OFF away) or none (GEM.OFF), for the admins */
 		int on = cmd[5] == 'n', f;
@@ -1848,8 +2039,11 @@ int main(int argc, char **argv)
 	modules();
 
 	/* 3. Data, the overlays */
-	if (data())
+	if (data()) {
+		data_ok = !live();
 		overlays();
+		time_restore();
+	}
 
 	/* 4. swap */
 	swap();
@@ -1899,6 +2093,7 @@ int main(int argc, char **argv)
 	/* admind: the admins' changes to what is root's (settings, installs, accounts) */
 	servers[3].on = access(servers[3].argv[0], X_OK) == 0;
 	servers[5].on = access(servers[5].argv[0], X_OK) == 0;
+	servers[6].on = access(servers[6].argv[0], X_OK) == 0 && chrony();
 
 	/* the firewall, before any server listens; the kernel's guards said */
 	firewall(yes(ssh));
@@ -1932,7 +2127,8 @@ int main(int argc, char **argv)
 	else
 		say("ready");
 
-	/* reap, restart, answer */
+	/* reap, restart, answer; the time saved on Data every hour (X28g) */
+	long long save_due = mono() + 3600;
 	for (;;) {
 		struct pollfd p[3] = { { sfd, POLLIN, 0 }, { ctl, POLLIN, 0 }, { uevents, POLLIN, 0 } };
 		struct signalfd_siginfo si;
@@ -1943,7 +2139,16 @@ int main(int argc, char **argv)
 		for (int i = 0; i < NSERVERS; i++)
 			if (servers[i].on && !servers[i].pid && servers[i].again && (!next || servers[i].again < next))
 				next = servers[i].again;
-		poll(p, 3, next ? (next > now ? (int)(next - now) * 1000 : 0) : -1);	/* (a -1 fd is skipped) */
+		int wait = next ? (next > now ? (int)(next - now) * 1000 : 0) : -1;
+		long long left = save_due - mono();
+
+		if (wait < 0 || left * 1000 < wait)
+			wait = left > 0 ? (int)left * 1000 : 0;
+		poll(p, 3, wait);					/* (a -1 fd is skipped) */
+		if (mono() >= save_due) {
+			time_save();
+			save_due = mono() + 3600;
+		}
 		if (p[2].revents & POLLIN)
 			uevents_read();
 		while (read(sfd, &si, sizeof(si)) == sizeof(si)) {

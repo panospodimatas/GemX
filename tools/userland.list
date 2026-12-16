@@ -38,6 +38,7 @@ chimerautils    sh ls cp mv rm mkdir cat sed awk grep find xargs sort head tail 
 bash            bash
 openssh         ssh ssh-keygen scp sftp sshd /System/libexec/sshd-session /System/libexec/sshd-auth /System/libexec/sftp-server
 dhcpcd          dhcpcd
+chrony          chronyd chronyc
 
 # X4: the libraries (and the certificates, the fonts)
 ca-certificates /System/Settings/ssl/certs/ca-certificates.crt /System/Settings/ssl/cert.pem
