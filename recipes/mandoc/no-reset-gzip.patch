@@ -1,0 +1,12 @@
+# GemX: cports' (main/mandoc at 8ffd6bc), its hunk given a third line of trailing context (busybox's patch
+# reads a hunk shorter after than before as one at the file's end)
+--- a/read.c
++++ b/read.c
+@@ -692,7 +692,6 @@ mparse_reset(struct mparse *curp)
+ 	roff_man_reset(curp->man);
+ 	free_buf_list(curp->secondary);
+ 	curp->secondary = NULL;
+-	curp->gzip = 0;
+ 	tag_alloc();
+ }
+ 

@@ -16,9 +16,12 @@
 #     applications; admind refuses bob's own password (not an admin);
 #   - the gate person logs out (shel_write's partial shutdown, the Desktop's Log out): their programs
 #     ended, the devices _gem's again, the login form again; bob logs in: his session, the devices his;
-#   - admind's account actions: the gate person (an admin) makes bob an admin, then not.
+#   - admind's account actions: the gate person (an admin) makes bob an admin, then not;
+#   - doas (X28g, admind's RUN), on a terminal (ssh -tt): the gate person's command as root, in their folder, its
+#     exit code theirs, Ctrl-C passed on, each logged by admind; a wrong password and bob's own refused, bob with
+#     the gate person's (-a gate) let through.
 # A screenshot of the login form is kept in out\usr0.
-import os, re, shutil, sys, time
+import os, re, shutil, subprocess, sys, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -50,6 +53,45 @@ def admin(action, data='', who='gate', pw=PW_GATE, prog=ADMIN):
     body = pw + '\n' + data
     return base0.ssh("printf '%%s' '%s' | %s %s %s" % (body.replace("'", "'\\''"), prog, who, action),
                      user=who, timeout=90)
+
+
+def doas(cmd, who='gate', pw=PW_GATE, then=None, timeout=60):
+    """CMD (a doas line) on a terminal of its own, over ssh -tt: the password typed when doas asks for it -- its echo
+    off with TCSAFLUSH, which drops what was typed before -- then THEN (seconds, bytes) if given: (exit code, output)"""
+    args = [base0.SSH, '-tt', '-p', str(base0.PORT), '-i', os.path.join(base0.OUT, 'gate_key'), '-o', 'IdentitiesOnly=yes',
+            '-o', 'UserKnownHostsFile=' + os.path.join(base0.OUT, 'known_hosts').replace(os.sep, '/'),
+            '-o', 'StrictHostKeyChecking=accept-new', '-o', 'BatchMode=yes', '-o', 'LogLevel=ERROR',
+            '%s@127.0.0.1' % who, cmd]
+    p = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    got = bytearray()
+
+    def reader():
+        while True:
+            b = p.stdout.read1(4096) if hasattr(p.stdout, 'read1') else p.stdout.read(1)
+            if not b:
+                return
+            got.extend(b)
+    th = threading.Thread(target=reader, daemon=True)
+    th.start()
+    end = time.time() + 30 * base0.SLOW
+    while b'password:' not in got and time.time() < end and p.poll() is None:
+        time.sleep(0.2)
+    try:
+        p.stdin.write(pw.encode() + b'\n')
+        p.stdin.flush()
+        if then:
+            time.sleep(then[0] * base0.SLOW)
+            p.stdin.write(then[1])
+            p.stdin.flush()
+    except OSError:
+        pass
+    try:
+        p.wait(timeout * base0.SLOW)
+    except subprocess.TimeoutExpired:
+        p.kill()
+        p.wait()
+    th.join(5)
+    return p.returncode, got.decode('utf-8', 'replace').replace('\r', '')
 
 
 def owners():
@@ -100,6 +142,25 @@ def main(argv):
               ' | '.join(s[1][-120:] for s in steps) + ' || ' + out[-200:] + ' || ' + homes)
         r, out = admin('ACCOUNT list', who='gate', pw='not-the-password')
         check("admind: a wrong password refused", r != 0 and 'not an admin' in out, out[-200:])
+        # ---- doas (X28g): admind's RUN on the asker's terminal ----
+        r, out = doas('cd /tmp && doas sh -c \'echo "uid=$(id -u) in=$PWD home=$HOME by=$DOAS_USER"\'')
+        check('doas: the gate person\'s command as root, in their folder (%s)' % out.strip().split('\n')[-1][:60],
+              r == 0 and 'uid=0 in=/tmp home=/var/root by=gate' in out, out[-300:])
+        r, out = doas("doas sh -c 'exit 7'")
+        check('doas: the command\'s exit code its own (7)', r == 7, '%d: %s' % (r, out[-200:]))
+        r, out = doas('doas id -u', pw='not-the-password')
+        check('doas: a wrong password refused', r == 1 and 'not an admin' in out and '\n0\n' not in out, out[-200:])
+        r, out = doas('doas id -u', who='bob', pw=PW_BOB)
+        check('doas: bob (not an admin), his own password refused', r == 1 and 'not an admin' in out, out[-200:])
+        r, out = doas('doas -a gate id -u', who='bob', pw=PW_GATE)
+        check('doas -a gate: bob with the gate person\'s password', r == 0 and re.search(r'^0$', out, re.M), out[-200:])
+        t0 = time.time()
+        r, out = doas('doas sleep 60', then=(3, b'\x03'), timeout=40)
+        check('doas: Ctrl-C passed on (sleep ended by SIGINT: 130, %.0f s)' % (time.time() - t0), r == 130,
+              '%d: %s' % (r, out[-200:]))
+        r, out = doas('doas grep -c ": RUN " /var/log/admind.log')
+        n = re.findall(r'^(\d+)$', out, re.M)
+        check('doas: admind logged each command (%s)' % (n[-1] if n else '?'), n and int(n[-1]) >= 4, out[-200:])
         base0.ssh('poweroff')
         m.ended(60)
     finally:

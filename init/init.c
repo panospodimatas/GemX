@@ -2016,6 +2016,8 @@ int main(int argc, char **argv)
 	/* every pid below 32768, as on a machine with 32 cores or fewer: an Atari program (GEM68) and FreeMiNT's
 	 * ABI (Pwaitpid's pid in 16 bits) keep a pid in a short; Linux raises the limit on a bigger machine */
 	write_file("/proc/sys/kernel/pid_max", "32768");
+	/* ping (iputils, X28g) by ICMP datagram sockets, for everyone: no setuid ping, no file capabilities (D22) */
+	write_file("/proc/sys/net/ipv4/ping_group_range", "0 2147483647");
 	int logged = console_to_log(BOOTSCREEN);
 	say("start%s", logged ? " (its lines in the kernel's log while the boot screen shows)" : "");
 

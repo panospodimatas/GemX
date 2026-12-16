@@ -346,6 +346,33 @@ def boot1(disk):
         lines = o.split('\n')
         bad = [w for i, w in enumerate(want) if i >= len(lines) or not re.search(w, lines[i])]
         check('the listed programs run', r == 0 and not bad, ('missing ' + ', '.join(bad)) if bad else '%d programs' % 13)
+        # X28g: the command-line tools of Chimera's full install, each once, as a person (ping without setuid: INIT's
+        # ping_group_range; their own processes alone: /proc's hidepid); a line each.  top on a terminal (script's)
+        # with TERM=xterm, GEM's console's: the terminfo database (ncurses')
+        tools = [('sleep 9 & ps -o comm= -p $!', r'^sleep$'), ('free | head -1', r'total'),
+                 ('sleep 9 & pgrep -u gate -x sleep | wc -l', r'^\s*[1-9]$'),
+                 ('uptime', r'load average'), ('watch -v', r'procps-ng 4\.0\.7'), ('top -b -n 1 | head -1', r'^top - '),
+                 ('TERM=xterm script -q /dev/null top -n 1 < /dev/null | grep -c "load average"', r'^1$'),
+                 ('ls /System/share/terminfo/l/linux /System/share/terminfo/x/xterm-256color | wc -l', r'^\s*2$'),
+                 ('pkill -0 -x nosuchprogram; echo pkill=$?', r'^pkill=1$'), ('tar --version', r'^bsdtar '),
+                 ('less --version | head -1', r'^less 710'), ('echo x | zless', r'^x$'),
+                 ('file -b /System/bin/ls 2>&1', r'^ELF '), ('nano --version | head -1', r'nano, version 9\.3'),
+                 ('ping -c 1 -W 5 127.0.0.1 | grep -c "1 received"', r'^1$'),
+                 ('ip -4 route | grep -c "^default via"', r'^1$'), ('ss -tln | grep -c ":22 "', r'^[1-9]'),
+                 ('tracepath -V', r'iputils'), ('traceroute --version', r'traceroute .*2\.1\.6'),
+                 ('iw --version', r'iw version 6\.17'), ('ethtool --version', r'ethtool version 7\.1'),
+                 ('dmesg --version', r'util-linux 2\.40\.4'), ('lsblk -dn -o NAME | grep -cx %s' % DISK.rstrip('p'), r'^1$'),
+                 ('lscpu | grep -c "^Architecture:"', r'^1$'), ('fdisk --version', r'util-linux 2\.40\.4'),
+                 ('fstrim --version', r'util-linux 2\.40\.4'), ('lspci -mm | wc -l', r'^\s*[1-9]'),
+                 ('lsusb -V', r'usbutils\) 019'),
+                 ('printf ".TH T 1\\n.SH NAME\\nhello\\n" | mandoc -Tascii | grep -c hello', r'^1$'),
+                 ('echo "6*7" | bc', r'^42$'), ('echo "6 7 * p" | dc', r'^42$'), ('command -v doas', r'^/System/bin/doas$')]
+        r, o = ssh('; '.join('(%s) 2>&1 | head -1' % c for c, _ in tools), timeout=90)
+        lines = o.split('\n')
+        bad = [c for i, (c, w) in enumerate(tools) if i >= len(lines) or not re.search(w, lines[i])]
+        check('X28g\'s tools run (%d)' % len(tools), not bad,
+              '; '.join('%s -> %s' % (c, lines[tools.index((c, w))] if tools.index((c, w)) < len(lines) else '')
+                        for c, w in tools if c in bad)[:600])
         r, o = ssh('stat -f "%Lp %Su" / /System /System/bin /System/bin/ls /System/Settings/passwd /System/Settings/shadow '
                    '/home /var /var/db | tr "\\n" ","')
         check('modes and owners (not Windows\' 0777)', o == '755 root,755 root,755 root,755 root,644 root,600 root,'

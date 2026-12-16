@@ -1,0 +1,12 @@
+# GemX: cports' (main/iproute2 at 8ffd6bc), unchanged
+--- a/Makefile
++++ b/Makefile
+@@ -56,7 +56,7 @@
+ #options for mpls
+ ADDLIB+=mpls_ntop.o mpls_pton.o
+ 
+-CC := gcc
++CC ?= gcc
+ HOSTCC ?= $(CC)
+ DEFINES += -D_GNU_SOURCE
+ # Turn on transparent support for LFS

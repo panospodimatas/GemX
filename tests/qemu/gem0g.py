@@ -11,6 +11,7 @@
 #   - a command, its output drawn in the window (echo hi$((6*7)): hi42);
 #   - the up arrow (ESC [ A): bash's history gives the command back;
 #   - the terminal's size and TERM as bash sees them;
+#   - xterm's character sets: ESC ( 0's line drawing, ESC ( B, SO and SI;
 # then File > New EmuCon Window from the Console's menu bar opens a second window with EmuCon,
 # whose prompt is drawn; `exit` in each ends its program and closes its window, the last one GEM.PRG
 # /X.  Then under the Desktop: the Console started from Applications' window and from the dock, five
@@ -35,7 +36,8 @@ BASH = '/System/bin/bash'
 # the person's processes whose program ends so: their pids (no ps on the disks: /proc)
 PIDS = 'for p in /proc/[0-9]*; do case $(readlink $p/exe 2>/dev/null) in *%s) echo ${p#/proc/};; esac; done'
 KEYS = {' ': 'spc', '\r': 'ret', '.': 'dot', ',': 'comma', '-': 'minus', '=': 'equal', '/': 'slash',
-        ';': 'semicolon', "'": 'apostrophe', '[': 'bracket_left', ']': 'bracket_right'}
+        ';': 'semicolon', "'": 'apostrophe', '[': 'bracket_left', ']': 'bracket_right',
+        '\\': 'backslash'}
 SHIFTED = {':': 'semicolon', '_': 'minus', '+': 'equal', '?': 'slash', '|': 'backslash', '"': 'apostrophe',
            '!': '1', '@': '2', '#': '3', '$': '4', '%': '5', '^': '6', '&': '7', '*': '8', '(': '9', ')': '0',
            '<': 'comma', '>': 'dot', '{': 'bracket_left', '}': 'bracket_right'}
@@ -139,6 +141,12 @@ def main(argv):
         text = wait_for(out, r'^CONSOLE: row \d+: xterm %s$' % size)
         check("TERM and the window's size as bash sees them (xterm %s)" % size,
               re.search(r'^CONSOLE: row \d+: xterm %s$' % size, text, re.M), text[-300:])
+        # xterm's character sets (X28g): ESC ( 0 DEC's line drawing, ESC ( B ASCII again (a terminfo's sgr0, S-Lang's
+        # on 32-bit ARM), SO/SI between G0 and G1 -- none of their letters drawn
+        type_text("printf '\\033(0lqk\\033(B\\033[m=\\033)0\\016x\\017x\\033(B\\n'\r")
+        text = wait_for(out, r'^CONSOLE: row \d+: \u250c\u2500\u2510=\u2502x$')
+        check("xterm's character sets: DEC's lines, ASCII again, SO and SI (\u250c\u2500\u2510=\u2502x)",
+              re.search(r'^CONSOLE: row \d+: \u250c\u2500\u2510=\u2502x$', text, re.M), text[-300:])
 
         # File > New EmuCon Window
         menu = dict((n, (int(x), int(y))) for n, x, y in re.findall(r'^CONSOLE: menu (\w+) at (\d+),(\d+)$', text, re.M))

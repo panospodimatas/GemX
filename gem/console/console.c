@@ -374,7 +374,16 @@ static void put_char(uint32_t ch)
     cx++;
 }
 
-static enum { ST_NORMAL, ST_ESC, ST_CSI, ST_VT52_Y1, ST_VT52_Y2, ST_VT52_FG, ST_VT52_BG, ST_STR, ST_STR_ESC } state;
+static enum { ST_NORMAL, ST_ESC, ST_CSI, ST_VT52_Y1, ST_VT52_Y2, ST_VT52_FG, ST_VT52_BG, ST_STR, ST_STR_ESC,
+              ST_DESIG } state;
+/* xterm's character sets (X28g): ESC ( c and ESC ) c name G0's and G1's, SO and SI choose between them; '0', DEC's
+ * line drawing, the one not ASCII here (a terminfo's sgr0, ESC ( B ESC [ m, S-Lang's on 32-bit ARM, and its smacs) */
+static int desig, shifted;
+static uint8_t graphics[2];
+static const uint16_t dec_graphics[32] = {     /* 0x5F-0x7E */
+    0x00A0, 0x25C6, 0x2592, 0x2409, 0x240C, 0x240D, 0x240A, 0x00B0, 0x00B1, 0x2424, 0x240B, 0x2518, 0x2510, 0x250C,
+    0x2514, 0x253C, 0x23BA, 0x23BB, 0x2500, 0x23BC, 0x23BD, 0x251C, 0x2524, 0x2534, 0x252C, 0x2502, 0x2264, 0x2265,
+    0x03C0, 0x2260, 0x00A3, 0x00B7 };
 static int par[16], npar, priv, other, y52;  /* other: ESC [ > ..., ESC [ = ... -- one not ours, skipped */
 static uint32_t u8;                         /* a UTF-8 character being read */
 static int u8left;
@@ -586,6 +595,10 @@ static void vt52(uint8_t c)
     case 'p': rev = 1; break;
     case 'q': rev = 0; break;
     case '[': state = ST_CSI, npar = 0, priv = 0, other = 0, memset(par, 0, sizeof(par)); break;
+    case '(': case ')': case '*': case '+': case '-': case '.': case '/':   /* a character set named: its letter next */
+    case '#': case '%': case ' ':           /* DEC's line sizes, ISO 2022's UTF-8, ANSI's conformance: skipped */
+        desig = c == '(' ? 0 : c == ')' ? 1 : -1, state = ST_DESIG;
+        break;
     case ']':                               /* ANSI's strings, OSC, DCS, APC, PM: skipped to BEL or ESC \ */
     case 'P':
     case '_':
@@ -630,6 +643,13 @@ static void feed(uint8_t c)
     case ST_STR_ESC:
         state = c == '\\' ? ST_NORMAL : ST_STR;
         return;
+    case ST_DESIG:
+        if (c >= 0x20 && c <= 0x2F)         /* more of its name (ESC ( % 5) */
+            return;
+        if (desig >= 0)
+            graphics[desig] = c == '0';
+        state = ST_NORMAL;
+        return;
     case ST_VT52_Y1:
         y52 = c - 32, state = ST_VT52_Y2;
         return;
@@ -673,12 +693,14 @@ static void feed(uint8_t c)
             put_char(' ');
         while (cx % 8 && cx < cols);
         break;
+    case 14: shifted = 1; break;            /* SO: G1 */
+    case 15: shifted = 0; break;            /* SI: G0 */
     case 7:
     case 0:
         break;
     default:
         if (c >= 32)
-            put_char(c >= 0x80 ? '?' : c);
+            put_char(c >= 0x80 ? '?' : graphics[shifted] && c >= 0x5F && c < 0x7F ? dec_graphics[c - 0x5F] : c);
     }
 }
 

@@ -40,6 +40,11 @@
  *   SYSTEM space          an installed system (X28d): how far GemX-Data can grow (sysinstall grow -n)
  *   SYSTEM grow           an installed system (X28d): GemX-Data, the disk's last partition, grown to the disk's
  *                         end, its ext4 on line (sysinstall grow: a Pi's card, a disk written from an image)
+ *   RUN                   doas's (X28g): a command run as root on the asker's terminal -- the data its folder,
+ *                         its TERM, then its arguments, each ending in a NUL; the asker's stdin, stdout and stderr
+ *                         sent after the data (SCM_RIGHTS, one byte).  It runs in a handler of its own, admind
+ *                         answering others meanwhile; the asker's "SIG n" lines (INT, QUIT, TERM, HUP, WINCH) are
+ *                         passed on to it, the asker gone is a HUP; its exit code the answer.  Each one logged
  *
  * The answer: "OK code" and the action's output, or "NO why".  The asker must be a person (uid
  * from 1000) or root (SO_PEERCRED); a wrong password is answered after a second.  On the live system (X24b:
@@ -59,6 +64,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/fsuid.h>
+#include <sys/ioctl.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/un.h>
@@ -241,6 +247,128 @@ static void run_to(int c, char *const argv[], const char *in, size_t inlen, uid_
 	run_fd(c, argv, in, inlen, -1, as, home);
 }
 
+/* RUN's three descriptors, sent after its data with one byte (SCM_RIGHTS): 0 when they came */
+static int get_fds(int c, int fds[3])
+{
+	char b;
+	struct iovec io = { &b, 1 };
+	union { struct cmsghdr h; char buf[CMSG_SPACE(3 * sizeof(int))]; } u;
+	struct msghdr m = { .msg_iov = &io, .msg_iovlen = 1, .msg_control = u.buf, .msg_controllen = sizeof(u.buf) };
+	struct pollfd p = { c, POLLIN, 0 };
+	struct cmsghdr *h;
+
+	if (poll(&p, 1, 30000) <= 0 || recvmsg(c, &m, MSG_CMSG_CLOEXEC) != 1)
+		return -1;
+	h = CMSG_FIRSTHDR(&m);
+	if (!h || h->cmsg_level != SOL_SOCKET || h->cmsg_type != SCM_RIGHTS || h->cmsg_len != CMSG_LEN(3 * sizeof(int))) {
+		if (h && h->cmsg_level == SOL_SOCKET && h->cmsg_type == SCM_RIGHTS && h->cmsg_len >= CMSG_LEN(0))
+			for (size_t k = 0; k < (h->cmsg_len - CMSG_LEN(0)) / sizeof(int) && k < 3; k++)
+				close(((int *)CMSG_DATA(h))[k]);   /* (the buffer holds three: no more came) */
+		return -1;
+	}
+	memcpy(fds, CMSG_DATA(h), 3 * sizeof(int));
+	return 0;
+}
+
+/* RUN (doas): the command as root on the asker's terminal, in a handler of its own (two forks: admind waits for the
+ * first, INIT takes the second), its process group sent the signals the asker passes on */
+static void run_command(int c, char *data, size_t len, const int fds[3], uid_t asker, const char *admin)
+{
+	char *f[72], line[64];
+	int n = 0;
+	size_t i = 0;
+
+	while (i < len && n < 71) {
+		f[n++] = data + i;
+		i += strlen(data + i) + 1;
+	}
+	f[n] = NULL;
+	if (n < 3 || !f[2][0]) {
+		answer(c, "NO no command\n");
+		return;
+	}
+	char what[512];
+	size_t wl = 0;
+	for (int k = 2; k < n && wl + 2 < sizeof(what); k++)
+		wl += (size_t)snprintf(what + wl, sizeof(what) - wl, "%s%s", k > 2 ? " " : "", f[k]);
+	logit("uid %d: %s: RUN %s (in %s)", (int)asker, admin, what, f[0]);
+	pid_t h = fork();
+	if (h < 0) {
+		answer(c, "NO fork\n");
+		return;
+	}
+	if (h > 0) {
+		while (waitpid(h, NULL, 0) < 0 && errno == EINTR)
+			;
+		return;
+	}
+	if (fork() != 0)
+		_exit(0);
+	pid_t pid = fork();
+	if (pid == 0) {
+		struct passwd *ap = getpwuid(asker);
+
+		setsid();
+		for (int k = 0; k < 3; k++)
+			if (dup2(fds[k], k) < 0)
+				_exit(126);
+		if (chdir(f[0]) != 0 && chdir("/") != 0)
+			_exit(126);
+		clearenv();
+		setenv("PATH", "/System/bin", 1);
+		setenv("HOME", "/var/root", 1);
+		setenv("USER", "root", 1);
+		setenv("LOGNAME", "root", 1);
+		setenv("SHELL", "/System/bin/sh", 1);
+		if (f[1][0])
+			setenv("TERM", f[1], 1);
+		if (ap)
+			setenv("DOAS_USER", ap->pw_name, 1);
+		umask(022);
+		signal(SIGPIPE, SIG_DFL);
+		execvp(f[2], f + 2);
+		dprintf(2, "doas: %s: %s\n", f[2], strerror(errno));
+		_exit(127);
+	}
+	for (int k = 0; k < 3; k++)
+		close(fds[k]);
+	if (pid < 0) {
+		answer(c, "NO fork\n");
+		_exit(0);
+	}
+	int st = 0, gone = 0;
+	size_t ll = 0;
+	for (;;) {
+		struct pollfd p = { c, POLLIN, 0 };
+		pid_t w = waitpid(pid, &st, WNOHANG);
+
+		if (w == pid)
+			break;
+		if (poll(&p, 1, 200) <= 0 || gone)
+			continue;
+		char b;
+		ssize_t r = read(c, &b, 1);
+		if (r <= 0) {			/* the asker went: as its terminal closing would */
+			kill(-pid, SIGHUP);
+			gone = 1;
+			continue;
+		}
+		if (b != '\n') {
+			if (ll + 1 < sizeof(line))
+				line[ll++] = b;
+			continue;
+		}
+		line[ll] = 0;
+		ll = 0;
+		int s = !strncmp(line, "SIG ", 4) ? atoi(line + 4) : 0;
+		if (s == SIGINT || s == SIGQUIT || s == SIGTERM || s == SIGHUP || s == SIGWINCH)
+			kill(-pid, s);
+	}
+	if (!gone)
+		answer(c, "OK %d\n", WIFEXITED(st) ? WEXITSTATUS(st) : 128 + (WIFSIGNALED(st) ? WTERMSIG(st) : 0));
+	_exit(0);
+}
+
 /* UPDATE install PATH: the file opened with the asker's rights (root reads nothing the asker could not), the
  * updater given it as its input */
 static void update_install(int c, const char *path, uid_t asker)
@@ -414,7 +542,9 @@ static void request(int c)
 		answer(c, "NO a request of admind's form\n");
 		return;
 	}
-	if (!strncmp(act, "WRITE ", 6) || !strncmp(act, "ACCOUNT ", 8) || !strncmp(act, "SYSTEM install ", 15)) {
+	int run = !strcmp(act, "RUN"), fds[3] = { -1, -1, -1 };
+
+	if (!strncmp(act, "WRITE ", 6) || !strncmp(act, "ACCOUNT ", 8) || !strncmp(act, "SYSTEM install ", 15) || run) {
 		if (get_line(c, lenl, sizeof(lenl)) < 0 || strncmp(lenl, "LEN ", 4) ||
 		    (len = strtoul(lenl + 4, NULL, 10)) > MAXDATA) {
 			answer(c, "NO its data\n");
@@ -437,11 +567,26 @@ static void request(int c)
 		}
 		data[len] = 0;
 	}
+	if (run && get_fds(c, fds) != 0) {
+		answer(c, "NO its terminal\n");
+		free(data);
+		return;
+	}
 	if (!admin_ok(who + 6, pw) && !live_self(who + 6, pw, cr.uid)) {
 		explicit_bzero(pw, sizeof(pw));
 		sleep(1);
 		logit("uid %d: %s refused (%s)", (int)cr.uid, who + 6, act);
 		answer(c, "NO not an admin's name and password\n");
+		for (int k = 0; k < 3; k++)
+			if (fds[k] >= 0)
+				close(fds[k]);
+		free(data);
+		return;
+	}
+	if (run) {
+		run_command(c, data, len, fds, cr.uid, who + 6);
+		for (int k = 0; k < 3; k++)
+			close(fds[k]);
 		free(data);
 		return;
 	}

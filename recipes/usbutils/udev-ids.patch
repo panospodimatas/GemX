@@ -1,0 +1,14 @@
+# GemX (X28g): no udev -- lsusb's names from hwdata's usb.ids through gemx-udev-ids.c (recipes/usbutils/, put in
+# the source by pkg.py's usbutils_udev), built into lsusb; no libudev looked for
+--- a/meson.build
++++ b/meson.build
+@@ -105,7 +105,8 @@
+   'ccan/list/list.h',
+ ]
+ 
+-libudev = dependency('libudev', version: '>= 196')
++libudev = declare_dependency(sources: files('gemx-udev-ids.c'),
++                             compile_args: ['-DUSB_IDS="/usr/share/hwdata/usb.ids"'])
+ libusb = dependency('libusb-1.0', version: '>= 1.0.22')
+ 
+ executable('lsusb', lsusb_sources, dependencies: [libusb, libudev], install: true)

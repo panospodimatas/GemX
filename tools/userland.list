@@ -17,7 +17,7 @@
 musl            /System/lib/libc.so /System/lib/ld-musl-ARCH.so.1
 llvm-runtime
 gemx-tos        /System/GEM/lib/libtos.so.0 /System/GEM/lib/libdsp56k.so.0 /System/GEM/bin/EmuCon
-gemx-init       /System/libexec/init /System/libexec/account poweroff reboot /System/Settings/passwd /System/share/ssh/sshd_config
+gemx-init       /System/libexec/init /System/libexec/account poweroff reboot doas /System/Settings/passwd /System/share/ssh/sshd_config
 
 # libraries
 zlib-ng
@@ -39,6 +39,22 @@ bash            bash
 openssh         ssh ssh-keygen scp sftp sshd /System/libexec/sshd-session /System/libexec/sshd-auth /System/libexec/sftp-server
 dhcpcd          dhcpcd
 chrony          chronyd chronyc
+# X28g: the command-line tools of Chimera's full install (cports 8ffd6bc's)
+procps          ps top free pgrep pkill uptime watch
+less            less more zless
+file            file /System/share/misc/magic.mgc
+nano            nano
+iputils         ping tracepath
+iproute2        ip ss
+traceroute      traceroute
+iw              iw
+ethtool         ethtool
+util-linux      dmesg lsblk lscpu fdisk fstrim
+pciutils        lspci /System/lib/libpci.so.3
+libusb          /System/lib/libusb-1.0.so.0
+usbutils        lsusb
+mandoc          man apropos mandoc
+bc              bc dc
 
 # X4: the libraries (and the certificates, the fonts)
 ca-certificates /System/Settings/ssl/certs/ca-certificates.crt /System/Settings/ssl/cert.pem
@@ -146,7 +162,7 @@ libetpan        /System/lib/libetpan.so.20
 claws           claws-mail /System/lib/claws-mail/plugins/litehtml_viewer.so
 tzdata          /System/share/zoneinfo/Europe/Athens /System/share/zoneinfo/zone.tab
 hwdata          /System/share/hwdata/pci.ids /System/share/hwdata/usb.ids /System/share/hwdata/pnp.ids
-libarchive      bsdtar /System/lib/libarchive.so.13
+libarchive      bsdtar tar /System/lib/libarchive.so.13
 libunibreak     /System/lib/libunibreak.so.6
 libass          /System/lib/libass.so.9
 libplacebo      /System/lib/libplacebo.so.360

@@ -76,7 +76,7 @@ RECIPES = {
     'musl-bsd-headers': {'style': 'cports-files', 'files': {
         'cdefs.h': 'usr/include/sys/cdefs.h', 'queue.h': 'usr/include/sys/queue.h',
         'tree.h': 'usr/include/sys/tree.h', 'error.h': 'usr/include/error.h'}, 'deps': []},
-    # no terminfo database yet (installing it runs tic, a host build: X4 with the terminals)
+    # its terminfo database: cports' ncurses-base terminals, compiled by Git for Windows' tic (ncurses_post, X28g)
     'ncurses': {'style': 'autoconf', 'configure': [
         '--disable-root-access', '--disable-setuid-environ', '--enable-big-core', '--enable-ext-colors',
         '--enable-fvisibility', '--enable-pc-files', '--enable-widec', '--without-debug', '--without-ada',
@@ -98,6 +98,7 @@ RECIPES = {
     'chimerautils': {'style': 'meson', 'meson': [
         '--libexecdir=/usr/libexec/chimerautils', '-Dchimera_realpath=enabled', '-Dtiny=enabled',
         '-Dzstd=disabled', '-Dpam=disabled', '-Dselinux=disabled'],
+        'remove': ['usr/bin/zless', 'usr/share/man/man1/zless.1'],     # (less's, X28g: cports' "# less")
         'deps': ['acl', 'libedit', 'libxo', 'openssl', 'zlib-ng', 'xz', 'bzip2', 'ncurses', 'musl-bsd-headers']},
     # bash needs GNU readline's own API (cports: libedit can't stand in for it here)
     'readline': {'style': 'autoconf', 'configure': [
@@ -125,6 +126,51 @@ RECIPES = {
     # autoconf's (build_chrony).  libcap's static library to drop root to _chrony; no NTS (GnuTLS), no seccomp filter
     # (cports' service does not ask for one either), chronyc without line editing
     'chrony': {'style': 'custom', 'deps': ['libcap', 'fortify-headers']},
+    # X28g: the command-line tools Chimera's full install has (cports 8ffd6bc's versions, options and musl patches).
+    # procps: ps, top, free, pgrep, pkill, uptime, watch (its kill left to chimerautils', as cports does)
+    'procps': {'style': 'autoconf', 'configure': [*NLS_ON, '--disable-static', '--disable-kill', '--enable-watch8bit',
+        '--disable-modern-top', '--without-systemd',
+        # (the sysroot's error.h -- Chimera's musl-compat, inline -- links in no test: told it is there, as bash's)
+        'ac_cv_func_error=yes', 'ac_cv_func_error_at_line=yes'],
+        # (its translated man pages are po4a's, not on the build machine: po-man and the test suite left out)
+        'make_args': ['SUBDIRS=local po'], 'deps': ['ncurses', 'fortify-headers']},
+    # less and more, zless (cports' scripts)
+    'less': {'style': 'autoconf', 'configure': ['--with-regex=posix'], 'hook': 'less_post',
+             'deps': ['ncurses', 'fortify-headers']},
+    # file and libmagic: its type database installed as text, not compiled -- compiling it needs a file of the same
+    # version on the build machine (cports' cross build), Windows has none; libmagic reads the text at each start
+    'file': {'style': 'autoconf', 'configure': ['--disable-static', '--disable-libseccomp', '--disable-bzlib',
+             '--disable-xzlib'], 'make_args': ['SUBDIRS=src'], 'hook': 'file_post', 'deps': ['zlib-ng', 'fortify-headers']},
+    # nano (its syntax files in /usr/share/nano; libmagic for a file's syntax)
+    'nano': {'style': 'autoconf', 'configure': [*NLS_ON, '--enable-utf8'], 'deps': ['ncurses', 'file', 'fortify-headers']},
+    'ethtool': {'style': 'autoconf', 'configure': ['--sbindir=/usr/bin'], 'deps': ['libmnl', 'fortify-headers']},
+    # the network's tools (for X28e on the real machines): iw, traceroute; iproute2's ip and ss; iputils' ping below
+    'iw': {'style': 'custom', 'deps': ['libnl', 'fortify-headers']},
+    'traceroute': {'style': 'custom', 'deps': ['fortify-headers']},
+    'iproute2': {'style': 'custom', 'deps': ['libmnl', 'libcap', 'fortify-headers']},
+    'bc': {'style': 'custom', 'deps': ['fortify-headers']},
+    # lspci (its IDs hwdata's); lsusb below
+    'pciutils': {'style': 'custom', 'deps': ['zlib-ng', 'hwdata', 'fortify-headers']},
+    # lsusb: libusb without udev (its hotplug by netlink), usbutils with gemx-udev-ids.c for its names (hwdata's)
+    'libusb': {'style': 'autoconf', 'configure': ['--disable-static', '--disable-udev'], 'deps': ['fortify-headers']},
+    'usbutils': {'style': 'meson', 'pre': 'usbutils_udev', 'remove': ['usr/bin/lsusb.py'],
+                 'deps': ['libusb', 'hwdata', 'fortify-headers']},
+    # ping and tracepath (iputils): no setuid and no file capabilities -- ping by ICMP datagram sockets, which INIT
+    # opens to everyone (net.ipv4.ping_group_range); no arping, clockdiff (raw sockets); its man pages are DocBook's
+    'iputils': {'style': 'meson', 'meson': ['-DNO_SETCAP_OR_SUID=true', '-DUSE_IDN=false', '-DUSE_CAP=true',
+        '-DBUILD_ARPING=false', '-DBUILD_CLOCKDIFF=false', '-DBUILD_MANS=false', '-DBUILD_HTML_MANS=false',
+        '-DUSE_GETTEXT=false', '-DSKIP_TESTS=true'], 'deps': ['libcap', 'fortify-headers']},
+    # util-linux's dmesg, lsblk, lscpu, fdisk, fstrim (the plan's): its libraries static and in those programs only --
+    # e2fsprogs' libblkid and libuuid stay the system's (the same names); the rest it always builds left out
+    'util-linux': {'style': 'meson', 'meson': ['--sbindir=bin', '-Dauto_features=disabled', '-Ddefault_library=static',
+                   '-Ddefault_both_libraries=static',     # (its programs on its own libblkid: the system's is e2fsprogs')
+        '-Dbuild-libblkid=enabled', '-Dbuild-libuuid=enabled', '-Dbuild-libmount=enabled',
+        '-Dbuild-libsmartcols=enabled', '-Dbuild-libfdisk=enabled', '-Dbuild-fdisks=enabled', '-Dbuild-lsblk=enabled',
+        '-Dbuild-dmesg=enabled', '-Dbuild-fstrim=enabled', '-Dwidechar=enabled', '-Dprogram-tests=false',
+        '-Dncursesw=enabled',           # (build-fdisks builds cfdisk too, curses or not: it links only with ncursesw)
+        '-Dbuild-python=disabled'], 'hook': 'util_linux_keep', 'deps': ['ncurses', 'fortify-headers']},
+    # man, apropos: mandoc (cports' patches; the pager less)
+    'mandoc': {'style': 'custom', 'deps': ['zlib-ng', 'less', 'fortify-headers']},
     # cports' options, but e2fsprogs' own libuuid and libblkid (no util-linux in the base) and no
     # FUSE; the host tools pin the same source (mke2fs.exe).  Its own two asked for by name: on a rebuild configure
     # finds the first build's in the sysroot, takes them as the system's and leaves them out (and puts -LD:/... among
@@ -466,7 +512,7 @@ RECIPES = {
         '--with-zlib', '--with-bz2lib', '--with-lzma', '--with-openssl', '--without-xml2', '--without-expat',
         '--without-lz4', '--without-zstd', '--without-lzo2', '--without-libb2', '--without-nettle',
         '--without-mbedtls', '--without-cng', '--enable-acl', '--enable-xattr'],
-        'deps': ['zlib-ng', 'bzip2', 'xz', 'openssl', 'acl', 'attr']},
+        'hook': 'libarchive_tar', 'deps': ['zlib-ng', 'bzip2', 'xz', 'openssl', 'acl', 'attr']},
     # ---- X11c: Claws Mail 4.3.1 on GnuTLS (nettle, GMP) and libetpan; the NetBSD edition's N17c ----
     # GMP's C alone (pkgsrc's generic MPN_PATH, as the NetBSD edition's); its table generators built for the host and run
     'gmp': {'style': 'autoconf', 'pre': 'm4', 'configure': ['--disable-static', '--disable-assembly', '--disable-cxx',
@@ -677,6 +723,34 @@ def ncurses_post(src, obj, dest, env):
     link(dest, 'usr/lib/libtinfo.so.6.6', 'libncursesw.so.6.6')
     link(dest, 'usr/lib/libtinfo.so.6', 'libtinfo.so.6.6')
     link(dest, 'usr/lib/pkgconfig/tinfo.pc', 'ncursesw.pc')
+    terminfo(src, obj, dest)
+
+
+def terminfo(src, obj, dest):
+    """X28g: the terminfo database of cports' ncurses-base (its _base_tinfos: linux, xterm and the like; GEM's console
+    is TERM=xterm) in /usr/share/terminfo, by letter (this ncurses' MIXEDCASE_FILENAMES) -- ncurses' terminfo.src
+    compiled with -x by Git for Windows' tic, the same ncurses (6.6): its database by hex folder (63 for c, a Windows
+    build's), the files the same.  Without it top, nano, less and man's pager stop at "terminals database is
+    inaccessible"."""
+    import re
+    host = shutil.which('tic', path=os.path.join(os.environ.get('ProgramFiles', r'C:\Program Files'), 'Git', 'usr', 'bin'))
+    got = subprocess.run([host, '-V'], capture_output=True, text=True).stdout.strip() if host else ''
+    if not got.startswith('ncurses 6.'):
+        die('ncurses: its terminfo database needs a tic of ncurses 6 (found: %s)' % (got or 'none'))
+    names = re.findall(r'"(\S/[^"]+)"', re.search(r'_base_tinfos = \[(.*?)\]', cports_file('main/ncurses/template.py')
+                                                   .decode(), re.S).group(1))
+    work = os.path.join(obj, 'terminfo')
+    shutil.rmtree(work, ignore_errors=True)
+    os.makedirs(work)
+    run([host, '-x', '-o', work, os.path.join(src, 'misc', 'terminfo.src')], obj, os.environ.copy(),
+        os.path.join(obj, 'terminfo.log'))
+    for n in sorted(names, key=lambda n: (n[0].isupper(), n)):  # (a/ before A/Apple_Terminal: the folder a, on NTFS and
+        letter, name = n.split('/', 1)                         # in the slot, case-folded, D27)
+        f = os.path.join(work, '%02x' % ord(letter), name)
+        if not os.path.isfile(f):
+            die('ncurses: tic made no %s' % n)
+        put(dest, 'usr/share/terminfo/%s/%s' % (letter, name), open(f, 'rb').read())
+    print('pkg: ncurses: terminfo, %d terminals (cports\' ncurses-base, %s)' % (len(names), got))
 
 
 def libedit_post(src, obj, dest, env):
@@ -726,7 +800,78 @@ def glib_binaries():
         pys + bison
 
 
-HOOKS = {'ncurses_post': ncurses_post, 'libedit_post': libedit_post, 'glib_tools': glib_tools}
+def less_post(src, obj, dest, env):
+    """X28g: cports' lesspipe.sh and zless, more as less, the other compressors' less as zless"""
+    put(dest, 'usr/bin/lesspipe.sh', cports_file('main/less/files/lesspipe.sh'))
+    put(dest, 'usr/bin/zless', cports_file('main/less/files/zless.sh'))
+    link(dest, 'usr/bin/more', 'less')
+    for n in ('bzless', 'xzless', 'lzless', 'zstdless'):
+        link(dest, 'usr/bin/' + n, 'zless')
+
+
+def file_post(src, obj, dest, env):
+    """X28g: file's type database compiled, /usr/share/misc/magic.mgc: its fragments (magic/Makefile.am's) compiled by
+    an installed file of the same version (file -C), as its own cross-compiling make does -- Git for Windows' file;
+    the text alone would have libmagic warn of its duplicate entries at each use"""
+    import re
+    am = open(os.path.join(src, 'magic', 'Makefile.am'), encoding='utf-8').read()
+    frags = re.search(r'^MAGIC_FRAGMENTS = \\\n(.*?)\n\n', am, re.M | re.S).group(1)
+    names = [f.replace('$(MAGIC_DIR)', 'magic').replace('$(MAGIC_FRAGMENT_DIR)', 'magic/Magdir').strip(' \\')
+             for f in frags.split('\n') if f.strip(' \\')]
+    version = re.search(r'AC_INIT\(\[file\],\[([0-9.]+)\]', open(os.path.join(src, 'configure.ac'), encoding='utf-8').read())
+    host = shutil.which('file', path=os.path.join(os.environ.get('ProgramFiles', r'C:\Program Files'), 'Git', 'usr', 'bin'))
+    got = subprocess.run([host, '--version'], capture_output=True, text=True).stdout.split('\n')[0] if host else ''
+    if not version or got != 'file-' + version.group(1):
+        die('file: its database needs an installed file %s to compile it (found: %s)' %
+            (version.group(1) if version else '?', got or 'none'))
+    work = os.path.join(obj, 'mgc')
+    shutil.rmtree(work, ignore_errors=True)
+    os.makedirs(os.path.join(work, 'magic'))
+    for n in names:
+        shutil.copyfile(os.path.join(src, *n.split('/')), os.path.join(work, 'magic', n.split('/')[-1]))
+    run([host, '-C', '-m', 'magic'], work, env, os.path.join(obj, 'mgc.log'))
+    data = open(os.path.join(work, 'magic.mgc'), 'rb').read()
+    if data[:8] != bytes.fromhex('1c041ef115000000'):           # (libmagic's MAGICNO, VERSIONNO 21: file.h)
+        die('file: magic.mgc is not version 21 (%s)' % data[:8].hex())
+    put(dest, 'usr/share/misc/magic.mgc', data)
+    print('pkg: file: its database compiled, %d fragments, %d KB' % (len(names), len(data) // 1024))
+
+
+UTIL_LINUX = ('dmesg', 'lsblk', 'lscpu', 'fdisk', 'fstrim')
+
+
+def util_linux_keep(src, obj, dest, env):
+    """X28g: of util-linux's install, the plan's five programs and their man pages; its static libraries, their
+    headers and pkg-config files, its other programs and their data left out"""
+    usr = os.path.join(dest, 'usr')
+    for d in ('include', 'lib', 'libexec', 'sbin', os.path.join('share', 'bash-completion'), os.path.join('share', 'doc'),
+              os.path.join('share', 'locale')):
+        if os.path.isdir(os.path.join(usr, d)):
+            hostw.rmtree(os.path.join(usr, d))
+    kept = []
+    for d in ('bin', os.path.join('share', 'man', 'man1'), os.path.join('share', 'man', 'man8')):
+        p = os.path.join(usr, d)
+        for f in os.listdir(p) if os.path.isdir(p) else []:
+            if f.split('.')[0] in UTIL_LINUX:
+                kept.append(f)
+            else:
+                os.remove(os.path.join(p, f))
+    missing = [n for n in UTIL_LINUX if n not in kept]
+    if missing:
+        die('util-linux: not built: ' + ' '.join(missing))
+    print('pkg: util-linux: kept ' + ' '.join(sorted(kept)))
+
+
+def libarchive_tar(src, obj, dest, env):
+    """X28g: tar as bsdtar, as Chimera's tar package has it"""
+    link(dest, 'usr/bin/tar', 'bsdtar')
+    link(dest, 'usr/share/man/man1/tar.1', 'bsdtar.1')
+
+
+HOOKS = {'ncurses_post': ncurses_post, 'libedit_post': libedit_post, 'glib_tools': glib_tools,
+         'libarchive_tar': libarchive_tar,
+         'util_linux_keep': util_linux_keep,
+         'less_post': less_post, 'file_post': file_post}
 
 
 def sdl3_gem(src, env):
@@ -848,8 +993,16 @@ def hwdata_pnp(src, env):
     return {}
 
 
+def usbutils_udev(src, env):
+    """X28g: lsusb's names without udev -- recipes/usbutils' gemx-udev-ids.c and its libudev.h into the source,
+    which its patched meson.build builds into lsusb"""
+    for f in ('gemx-udev-ids.c', 'libudev.h'):
+        shutil.copyfile(os.path.join(REPO, 'recipes', 'usbutils', f), os.path.join(src, f))
+    return {}
+
+
 PRE = {'sdl3_gem': sdl3_gem, 'gtk3_gem': gtk3_gem, 'poppler_mkenums': poppler_mkenums, 'm4': m4_build,
-       'placebo_ff': placebo_ff, 'hwdata_pnp': hwdata_pnp, 'hatari_cpu': hatari_cpu}
+       'placebo_ff': placebo_ff, 'hwdata_pnp': hwdata_pnp, 'hatari_cpu': hatari_cpu, 'usbutils_udev': usbutils_udev}
 def build_emutos(src, obj, dest, env, runner):
     """X15a: EmuTOS 1.4's release image (emutos-1024k) as Hatari's TOS; its source is pinned beside it (emutos-src)"""
     top = os.path.join(src, 'emutos-1024k-1.4') if os.path.isdir(os.path.join(src, 'emutos-1024k-1.4')) else src
@@ -1483,6 +1636,101 @@ def build_chrony(src, obj, dest, env, runner):
     runner([make, 'install', 'DESTDIR=' + fw(dest)], src)
 
 
+# ---- X28g: the command-line tools built by their own Makefiles or configure scripts (cports' options) ----
+def _make():
+    return os.path.join(hostw.BIN, 'make.exe')
+
+
+def build_iw(src, obj, dest, env, runner):
+    """iw: its Makefile, its command table written here -- the Makefile's GNU sed (\\L, cports' gsed) is not the build
+    machine's: nl80211.h's NL80211_CMD_ names, each as [NL80211_CMD_X] = "x", the reserved ones left out"""
+    import re
+    out = []
+    for line in open(os.path.join(src, 'nl80211.h'), encoding='utf-8').read().split('\n'):
+        if not line.startswith('\tNL80211_CMD_'):
+            continue
+        m = re.match(r'([^=]*),.*', line[len('\tNL80211_CMD_'):])
+        if m and 'reserved' not in m.group(1):
+            out.append('\t[NL80211_CMD_%s] = "%s",' % (m.group(1), m.group(1).lower()))
+    open(os.path.join(src, 'nl80211-commands.inc'), 'w', newline='\n').write('\n'.join(out) + '\n')
+    # (libnl named here: its Makefile asks pkg-config through make's $(shell ... && echo Y), which make on Windows
+    # does not answer -- libnl 3's flags and libraries as pkg-config gives them)
+    v = ['NO_PKG_CONFIG=1', 'EXTRA_CFLAGS=-DCONFIG_LIBNL30 -I%s/usr/include/libnl3' % S.replace('\\', '/'),
+         'LIBS=-lnl-genl-3 -lnl-3', 'PREFIX=/usr', 'SBINDIR=/usr/bin', 'V=1']
+    runner([_make(), '-j4'] + v, src)
+    runner([_make(), 'install', 'DESTDIR=' + dest.replace('\\', '/')] + v, src)
+
+
+def build_traceroute(src, obj, dest, env, runner):
+    """traceroute: its Makefile, cports' -D_GNU_SOURCE"""
+    # (LIBDEPS empty: its Makefile makes -lm a prerequisite, which make looks for in the build machine's /usr/lib)
+    v = ['prefix=/usr', 'CC=' + env['CC'], 'CFLAGS=%s -D_GNU_SOURCE' % env['CFLAGS'], 'LDFLAGS=' + env['LDFLAGS'],
+         'LIBDEPS=']
+    runner([_make()] + v, src)
+    runner([_make(), 'install', 'DESTDIR=' + dest.replace('\\', '/')] + v, src)
+
+
+def build_bc(src, obj, dest, env, runner):
+    """bc and dc (Chimera's bc-gh): its configure.sh with cports' options; its strings by gen/strgen.sh, not a program
+    built for the build machine (GEN_HOST=0)"""
+    # (PC_PATH given: its pkg-config question fails here and ends configure.sh, which runs under set -e)
+    # (and CC the compiler alone, its flags in CFLAGS and LDFLAGS: configure.sh runs "$CC" as one word)
+    cc = env['CC'].split(' ', 1)
+    e = dict(env, PREFIX='/usr', DESTDIR=dest.replace('\\', '/'), GEN_HOST='0', PC_PATH='/usr/lib/pkgconfig',
+             CC=cc[0], CFLAGS=cc[1] + ' ' + env['CFLAGS'], LDFLAGS=cc[1] + ' ' + env['LDFLAGS'])
+    gen = os.path.join(src, 'gen', 'strgen.sh')     # (its configure ends with make clean, which takes strgen.sh away
+    keep = open(gen, 'rb').read()                   # when it is the generator: put back)
+    run([os.path.join(hostw.BIN, 'busybox.exe'), 'sh', './configure.sh', '-GM', '-sbc.banner', '-sdc.tty_mode'], src, e,
+        os.path.join(OBJ, 'bc.log'))
+    open(gen, 'wb').write(keep)
+    run([_make(), '-j4', 'GEN_EMU=sh'], src, e, os.path.join(OBJ, 'bc.log'))   # (its strgen.sh by sh: no /bin/sh here)
+    run([_make(), 'install', 'GEN_EMU=sh'], src, e, os.path.join(OBJ, 'bc.log'))
+
+
+def build_pciutils(src, obj, dest, env, runner):
+    """lspci and setpci, libpci shared (cports' options); the ID list is hwdata's (/usr/share/hwdata), no kmod,
+    no udev's database, no DNS lookups"""
+    v = ['HOST=%s-linux' % arch.ARCH, 'ZLIB=yes', 'SHARED=yes', 'DNS=no', 'LIBKMOD=no', 'HWDB=no',
+         'SHAREDIR=/usr/share/hwdata', 'MANDIR=/usr/share/man', 'PREFIX=/usr', 'SBINDIR=/usr/bin',
+         'CC=' + env['CC'], 'OPT=' + env['CFLAGS'], 'LDFLAGS=' + env['LDFLAGS'], 'AR=llvm-ar', 'RANLIB=llvm-ranlib',
+         'STRIP=', 'PKG_CONFIG=' + env['PKG_CONFIG'].replace('\\', '/')]
+    runner([_make()] + v, src)
+    runner([_make(), 'install', 'install-lib', 'DESTDIR=' + dest.replace('\\', '/')] + v, src)
+    for rel in ('usr/bin/update-pciids', 'usr/share/man/man8/update-pciids.8'):   # (it fetches pci.ids into the
+        p = os.path.join(dest, *rel.split('/'))                                 # sealed slot: no)
+        if os.path.exists(p):
+            os.remove(p)
+    hw = os.path.join(dest, 'usr', 'share', 'hwdata')          # (hwdata's own, cports: "provided by hwdata-pci")
+    if os.path.isdir(hw):
+        hostw.rmtree(hw)
+
+
+def build_mandoc(src, obj, dest, env, runner):
+    """mandoc (man, apropos, mandoc): cports' configure.local; its configure compiles its tests, runs none (cports'
+    cross.patch)"""
+    open(os.path.join(src, 'configure.local'), 'w', newline='\n').write(
+        'PREFIX=/usr\nSBINDIR=/usr/bin\nMANDIR=/usr/share/man\nOSNAME="GemX"\n'
+        'CFLAGS="%s"\nLDFLAGS="%s"\nCC="%s"\nAR=llvm-ar\nLN="ln -sf"\nHAVE_REWB_BSD=0\nUTF8_LOCALE=C.UTF-8\n'
+        'BINM_PAGER=less\nMANPATH_DEFAULT="/usr/local/share/man:/usr/share/man"\nMANPATH_BASE="/usr/share/man"\n'
+        % (env['CFLAGS'], env['LDFLAGS'], env['CC']))
+    runner([os.path.join(hostw.BIN, 'busybox.exe'), 'sh', './configure'], src)
+    runner([_make(), '-j4'], src)
+    runner([_make(), 'install', 'DESTDIR=' + dest.replace('\\', '/')], src)
+
+
+def build_iproute2(src, obj, dest, env, runner):
+    """iproute2's ip and ss (lib, ip, misc): its own configure (no libbpf, its colours when the terminal has them)"""
+    runner([os.path.join(hostw.BIN, 'busybox.exe'), 'sh', './configure', '--color', 'auto', '--libbpf_force', 'off'],
+           src)
+    v = ['SUBDIRS=lib ip misc', 'HOSTCC=' + BUILD_CC, 'SBINDIR=/usr/bin', 'V=1']
+    runner([_make(), '-j4'] + v, src)
+    runner([_make(), 'install', 'DESTDIR=' + dest.replace('\\', '/')] + v, src)
+    for rel in ('usr/include', 'usr/share/man/man3'):         # (cports': nothing includes its one header)
+        p = os.path.join(dest, *rel.split('/'))
+        if os.path.isdir(p):
+            hostw.rmtree(p)
+
+
 CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-certificates': build_ca, 'emutos': build_emutos,
           'ffmpeg': build_ffmpeg, 'wpa_supplicant': build_wpa_supplicant, 'sqlite': build_sqlite,
           'icu': build_icu, 'wpe': build_wpe, 'shared-mime-info': build_mime,
@@ -1490,7 +1738,9 @@ CUSTOM = {'bzip2': build_bzip2, 'openssl': lambda *a: build_openssl(*a), 'ca-cer
           'wv': lambda *a: __import__('abiword').build_wv(*a),
           'abiword': lambda *a: __import__('abiword').build_abiword(*a),
           'libetpan': lambda *a: __import__('mail').build_etpan(*a), 'tzdata': build_tzdata, 'hwdata': build_hwdata,
-          'libcap': build_libcap, 'llvm': build_llvm, 'libelf': build_libelf, 'chrony': build_chrony}
+          'libcap': build_libcap, 'llvm': build_llvm, 'libelf': build_libelf, 'chrony': build_chrony,
+          'iw': build_iw, 'traceroute': build_traceroute, 'bc': build_bc, 'pciutils': build_pciutils,
+          'mandoc': build_mandoc, 'iproute2': build_iproute2}
 
 
 def die(msg):

@@ -55,6 +55,22 @@ pkg/openssh https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p2.
 pkg/dosfstools https://github.com/dosfstools/dosfstools/releases/download/v4.2/dosfstools-4.2.tar.gz sha256:64926eebf90092dca21b14259a5301b7b98e7b1943e8a201c7d726084809b527
 pkg/dhcpcd https://github.com/NetworkConfiguration/dhcpcd/releases/download/v10.5.2/dhcpcd-10.5.2.tar.xz sha256:3e476657fdb6eeb38b277da3a48d0ac0113ecce5858ebdcddff2b629faed52b4
 pkg/chrony https://chrony-project.org/releases/chrony-4.9.tar.gz sha256:4924c6f530105bcd5b9e9e33c48a2ae1bfd889222c8480bc41601110efc864d0
+# X28g: the command-line tools (cports 8ffd6bc's versions and sums)
+pkg/procps https://downloads.sourceforge.net/sourceforge/procps-ng/Production/procps-ng-4.0.7.tar.xz sha256:9d2021f47a4501c667862c9942a92d1953694b21d11bcd1702e83eb594e3d67d
+pkg/less https://www.greenwoodsoftware.com/less/less-710.tar.gz sha256:d1008fb78dcae1323ddab664bcb352a61f022b1b131bd8018548e021d975ec7a
+pkg/file https://astron.com/pub/file/file-5.48.tar.gz sha256:ed14656883b23a364b4057c05595d93252da9bc473d30106519519d0da141283
+pkg/nano https://www.nano-editor.org/dist/v9/nano-9.3.tar.xz sha256:a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d
+pkg/iputils https://github.com/iputils/iputils/archive/20250605.tar.gz sha256:19e680c9eef8c079da4da37040b5f5453763205b4edfb1e2c114de77908927e4
+pkg/iproute2 https://cdn.kernel.org/pub/linux/utils/net/iproute2/iproute2-7.1.0.tar.xz sha256:fd9fa1b95809417157ca83dd72957e3261bdbce896353cb936f80af0b33a4b5c
+pkg/traceroute https://downloads.sourceforge.net/sourceforge/traceroute/traceroute-2.1.6.tar.gz sha256:9ccef9cdb9d7a98ff7fbf93f79ebd0e48881664b525c4b232a0fcec7dcb9db5e
+pkg/iw https://www.kernel.org/pub/software/network/iw/iw-6.17.tar.xz sha256:7d182e498289ab39b257da6780d562e415377107f50358ee5b55b8cfe40b1e33
+pkg/ethtool https://www.kernel.org/pub/software/network/ethtool/ethtool-7.1.tar.xz sha256:4d78c26edc0255bc92f4b995b5fd66108d75ff966ed4694f6025a6d370bc2496
+pkg/util-linux https://cdn.kernel.org/pub/linux/utils/util-linux/v2.40/util-linux-2.40.4.tar.xz sha256:5c1daf733b04e9859afdc3bd87cc481180ee0f88b5c0946b16fdec931975fb79
+pkg/pciutils https://github.com/pciutils/pciutils/archive/v3.15.0.tar.gz sha256:06f467642057599acf396bc17340452fac3308f1e08be19e0c32587e42d7017b
+pkg/libusb https://github.com/libusb/libusb/releases/download/v1.0.30/libusb-1.0.30.tar.bz2 sha256:fea36f34f9156400209595e300840767ab1a385ede1dc7ee893015aea9c6dbaf
+pkg/usbutils https://cdn.kernel.org/pub/linux/utils/usb/usbutils/usbutils-019.tar.xz sha256:659f40c440e31ba865c52c818a33d3ba6a97349e3353f8b1985179cb2aa71ec5
+pkg/mandoc https://mandoc.bsd.lv/snapshots/mandoc-1.14.6.tar.gz sha256:8bf0d570f01e70a6e124884088870cbed7537f36328d512909eb10cd53179d9c
+pkg/bc https://github.com/gavinhoward/bc/releases/download/7.1.0/bc-7.1.0.tar.xz sha256:1f13663ba0f2435b684321714a4d0b9fff32bb951fc78dc7424cd69bba5c0d3a
 # X4: the libraries (cports 8ffd6bc's versions and sums)
 pkg/libpng https://downloads.sourceforge.net/libpng/libpng-1.6.59.tar.xz sha256:d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389
 pkg/expat https://github.com/libexpat/libexpat/releases/download/R_2_10_0/expat-2.10.0.tar.xz sha256:c624ba2998fc65df1163a49641ff3f9ab73138b11641d92c86bee0fb01b1bc7f
