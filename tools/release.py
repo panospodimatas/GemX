@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-#   py -I tools\release.py [--key KEY.pem] [--sources-only] [--dirty]
+#   py -I tools\release.py [--key KEY.pem] [--sources-only] [--dirty] [--known-holes]
 #       out\release\ (GEMX_ARCH's out folder):
 #         gemx-VERSION-x86_64.iso     tools/mkiso.py's ISO, its slot trusting the release's system key: GEMX.PEM in
 #                                     /System/GEM/share/keys is KEY's public half, not the gates' (tools/mkupdate.py's
@@ -21,6 +21,8 @@
 #   released system).  The release is of a commit: a working tree with changes is refused (--dirty: a trial).
 #   The build tools themselves (LLVM's compilers, the host's make, busybox-w32, Python) are not offered: the
 #   GPL's "major components" exception; LLVM's source is, for the runtimes in the slot.
+#   First tools/cvewatch.py looks the pins up (X28h): a release with a known hole a newer release fixes is refused
+#   (--known-holes: made anyway, the report kept as out\cvewatch.txt; --dirty trials skip the watch).
 import hashlib, os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -122,7 +124,7 @@ def sums(key):
 
 
 def main(argv):
-    key, iso, dirty = KEY, True, False
+    key, iso, dirty, holes = KEY, True, False, False
     while argv:
         a = argv.pop(0)
         if a == '--key' and argv:
@@ -131,8 +133,10 @@ def main(argv):
             iso = False
         elif a == '--dirty':
             dirty = True
+        elif a == '--known-holes':
+            holes = True
         else:
-            die('usage: release.py [--key KEY.pem] [--sources-only] [--dirty]')
+            die('usage: release.py [--key KEY.pem] [--sources-only] [--dirty] [--known-holes]')
     if not os.path.exists(key):
         die('no release key %s: make it with  py -I tools\\mkupdate.py genkey %s  (and keep a copy offline)' % (key, key))
     import mkupdate
@@ -140,6 +144,14 @@ def main(argv):
         die('the release key must not be the gates\' system key')
     if git('status', '--porcelain').strip() and not dirty:
         die('the working tree has changes: a release is of a commit (--dirty for a trial)')
+    if not dirty:
+        report = os.path.join(arch.OUT, 'cvewatch.txt')
+        with open(report, 'w', encoding='utf-8') as f:
+            r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'cvewatch.py'), '--open',
+                                '--json', os.path.join(arch.OUT, 'cvewatch.json')], stdout=f, stderr=subprocess.STDOUT)
+        if r.returncode and not holes:
+            die('tools/cvewatch.py: a pin has a hole a newer release fixes (or OSV.dev did not answer): see %s;'
+                ' --known-holes to release anyway' % report)
     import licenses, mkdisk, mkiso
     version = mkdisk.SYSTEM_VERSION
     if iso and os.path.isdir(OUT):
