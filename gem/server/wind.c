@@ -51,6 +51,7 @@
 #define WM_MOVED        28
 #define WM_UNTOPPED     30
 #define WM_ONTOP        31
+#define WM_WHEEL        345                 /* XaAES's: the mouse's wheel (wind_wheel) */
 
 #define WA_UPPAGE       0
 #define WA_DNPAGE       1
@@ -79,6 +80,10 @@
 #define WF_SCREEN       17
 #define WF_OWNER        20
 #define WF_BOTTOM       25
+#define WF_WHEEL        40                  /* XaAES's: on, and how the wheel comes */
+#define WHEEL_MESAG     0                   /* WM_WHEEL */
+#define WHEEL_ARROWED   1                   /* WM_ARROWED, a line at a time */
+#define WHEEL_SLIDER    2                   /* WM_VSLID, WM_HSLID: the slider moved */
 
 struct win {
     int16_t used, open, owner, kind;
@@ -87,6 +92,7 @@ struct win {
     uint64_t name_p, info_p;                /* the program's own pointers, for wind_get */
     int16_t hslide, vslide, hsize, vsize;
     int16_t hidden;                         /* appl_control's: taken off the screen, open to its owner */
+    int16_t wheel_set, wheel_mode;          /* WF_WHEEL said (its mode), else the window's kind chooses */
 };
 
 static short noclip[4];                     /* vs_clip off: its corners unread */
@@ -777,6 +783,37 @@ static void arrowed(int h, int16_t what)
     gem_message(win[h].owner, m);
 }
 
+/* The mouse's wheel turned, the mouse at x, y: to the window under it, on top or not (as XaAES's), lines down or right
+ * positive.  As its owner asked (WF_WHEEL): WM_WHEEL (handle, x, y, the shift keys -- 0x100 the horizontal wheel --,
+ * lines: AES-X's, AESXCL's), WM_ARROWED a line at a time, or its slider moved (WM_VSLID, WM_HSLID).  Not asked: a
+ * window with arrows or a slider that way, WM_ARROWED (every GEM program's, the Desktop's folders); without, WM_WHEEL
+ * (AESXCL's forms, GTK's, WebKit's, SDL's and the console's windows).  Its owner, -1 none (the desktop, the menu bar) */
+int wind_wheel(int16_t x, int16_t y, int lines, int across, int16_t kstate)
+{
+    int h = window_at(x, y);
+    if (!h || !lines || win[h].hidden || !gem_alive(win[h].owner))
+        return -1;
+    struct win *w = &win[h];
+    int bars = across ? (WK_LFARROW | WK_RTARROW | WK_HSLIDE) : (WK_UPARROW | WK_DNARROW | WK_VSLIDE);
+    int mode = w->wheel_set ? w->wheel_mode : (w->kind & bars) ? WHEEL_ARROWED : WHEEL_MESAG;
+    if (mode == WHEEL_ARROWED) {
+        int16_t what = across ? (lines < 0 ? WA_LFLINE : WA_RTLINE) : (lines < 0 ? WA_UPLINE : WA_DNLINE);
+        for (int n = lines < 0 ? -lines : lines; n > 0; n--)
+            if (gs->slot[w->owner].qlen < GEM_QUEUE / 2)    /* a wheel spun fast: its queue not filled by them */
+                arrowed(h, what);
+    } else if (mode == WHEEL_SLIDER) {
+        int v = (across ? w->hslide : w->vslide) + lines * 20;
+        int16_t m[8] = { across ? WM_HSLID : WM_VSLID, 0, 0, (int16_t)h, (int16_t)(v < 0 ? 0 : v > 1000 ? 1000 : v),
+                         0, 0, 0 };
+        gem_message(w->owner, m);
+    } else {
+        int16_t m[8] = { WM_WHEEL, 0, 0, (int16_t)h, x, y, (int16_t)((kstate & 0xFF) | (across ? 0x100 : 0)),
+                         (int16_t)lines };
+        gem_message(w->owner, m);
+    }
+    return w->owner;
+}
+
 int wind_press(int16_t x, int16_t y)
 {
     if (mctrl.owner >= 0)
@@ -1004,6 +1041,11 @@ static void get(int i, struct gem_slot *s)
     case WF_HSLIDE:
         s->intout[1] = w->hslide;
         break;
+    case WF_WHEEL:                              /* on (its own way asked), the mode */
+        s->intout[1] = w->wheel_set;
+        s->intout[2] = w->wheel_set ? w->wheel_mode : (w->kind & (WK_UPARROW | WK_DNARROW | WK_VSLIDE)) ? WHEEL_ARROWED
+                                                                                                     : WHEEL_MESAG;
+        break;
     case WF_VSLIDE:
         s->intout[1] = w->vslide;
         break;
@@ -1161,6 +1203,14 @@ static void set(int i, struct gem_slot *s)
         break;
     case WF_BOTTOM:
         to_bottom(h);
+        break;
+    case WF_WHEEL:                              /* XaAES's: on, its mode; off, the AES's own way again */
+        if (v[0] && (v[1] < WHEEL_MESAG || v[1] > WHEEL_SLIDER)) {
+            s->intout[0] = 0;
+            break;
+        }
+        w->wheel_set = (int16_t)(v[0] != 0);
+        w->wheel_mode = v[0] ? v[1] : 0;
         break;
     default:
         s->intout[0] = 0;

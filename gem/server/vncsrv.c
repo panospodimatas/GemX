@@ -103,6 +103,7 @@ struct view {
         unsigned bpp, big, rmax, gmax, bmax, rs, gs, bs;
     } pf;
     int desktop_size, ctrl, alt, shift;
+    unsigned wheel;                     /* RFB's wheel bits (3-6) as last sent */
 };
 
 static int sendall(int s, const void *b, size_t n)
@@ -497,6 +498,11 @@ static int viewer(void *arg)
                     break;
                 unsigned m = b[0], buttons = (m & 1) | (m & 4 ? 2 : 0) | (m & 2 ? 4 : 0);
                 remote(3, (short)(b[1] << 8 | b[2]), (short)(b[3] << 8 | b[4]), (short)(buttons & 3), 0);
+                /* the wheel: bits 3 and 4 up and down, 5 and 6 left and right, each notch a press -- three lines */
+                for (int k = 3; k <= 6; k++)
+                    if ((m >> k & 1) && !(v->wheel >> k & 1))
+                        remote(4, (short)(k == 3 || k == 5 ? -3 : 3), (short)(k >= 5), 0, 0);
+                v->wheel = m & 0x78;
             } else if (type == 6) {         /* ClientCutText: not taken */
                 if (recvall(v->s, b, 7))
                     break;

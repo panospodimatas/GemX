@@ -643,6 +643,7 @@ gdk_window_gemx_show (GdkWindow *window,
           g_warning ("GDK (gemx): no AES window left");
           return;
         }
+      wind_set (impl->handle, WF_WHEEL, 1, WHEEL_MESAG, 0, 0);   /* the wheel GTK's: its scroll events */
     }
   if (impl->kind)
     wind_set_str (impl->handle, WF_NAME, impl->title ? impl->title : g_get_prgname () ? g_get_prgname () : "");

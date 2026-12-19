@@ -12,6 +12,7 @@
 #   - the up arrow (ESC [ A): bash's history gives the command back;
 #   - the terminal's size and TERM as bash sees them;
 #   - xterm's character sets: ESC ( 0's line drawing, ESC ( B, SO and SI;
+#   - the mouse's wheel in less: the Down key three times a notch;
 # then File > New EmuCon Window from the Console's menu bar opens a second window with EmuCon,
 # whose prompt is drawn; `exit` in each ends its program and closes its window, the last one GEM.PRG
 # /X.  Then under the Desktop: the Console started from Applications' window and from the dock, five
@@ -119,7 +120,7 @@ def main(argv):
               host and host != 'localhost' and got == '<gate@%s:~$ >' % host, got)
 
         out = '/tmp/con.out'
-        start('%s /X %s +/T' % (GEM, CONSOLE), out)
+        start(('GEMTRACE_INPUT=1 ' if os.environ.get('GEM0G_TRACE') else '') + '%s /X %s +/T' % (GEM, CONSOLE), out)
         prompt = r'^CONSOLE: row \d+: gate@%s:\S*\$' % re.escape(host or 'gemx')
         text = wait_for(out, prompt)
         cells = re.search(r'^CONSOLE: cells at (\d+),(\d+), (\d+) by (\d+)', text, re.M)
@@ -147,6 +148,20 @@ def main(argv):
         text = wait_for(out, r'^CONSOLE: row \d+: \u250c\u2500\u2510=\u2502x$')
         check("xterm's character sets: DEC's lines, ASCII again, SO and SI (\u250c\u2500\u2510=\u2502x)",
               re.search(r'^CONSOLE: row \d+: \u250c\u2500\u2510=\u2502x$', text, re.M), text[-300:])
+
+        # the mouse's wheel (WM_WHEEL, the console's window has no sliders): less on the alternate screen (1049), a notch
+        # down -- three Down keys, xterm's alternateScroll -- its top line 1 then 4; q ends it
+        def wheel(button):
+            for down in (True, False):
+                m.qmp('input-send-event', events=[{'type': 'btn', 'data': {'button': button, 'down': down}}])
+                time.sleep(0.2)
+        type_text('seq 100 | less\r')
+        text = wait_for(out, r'^CONSOLE: row 0: 1$')
+        wheel('wheel-down')
+        text = wait_for(out, r'^CONSOLE: row 0: 4$')
+        check("the wheel in less (the alternate screen): a notch down, three lines (1 then 4 at the top)",
+              re.search(r'^CONSOLE: row 0: 4$', text, re.M), text[-300:])
+        type_text('q')
 
         # File > New EmuCon Window
         menu = dict((n, (int(x), int(y))) for n, x, y in re.findall(r'^CONSOLE: menu (\w+) at (\d+),(\d+)$', text, re.M))

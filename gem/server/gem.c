@@ -254,7 +254,8 @@ void gem_cursor_on(void)
 /* ---- the input: from VDI.SLB's thread and the keys' ------------------------------ */
 
 struct input {
-    int16_t kind, a, b, c;                  /* 1 buttons (a); 2 the mouse (a, b); 3 a key (a, kstate b) */
+    int16_t kind, a, b, c;                  /* 1 buttons (a); 2 the mouse (a, b); 3 a key (a, kstate b); 4 the wheel
+                                             * (lines a, down or right positive; b 1 the horizontal one) */
     uint32_t pc;                            /* X15: a key's PC key (ot_key_pc), 0 none */
 };
 
@@ -292,6 +293,12 @@ static void my_motv(short *x, short *y)
 {
     old_motv(x, y);
     post(2, *x, *y, 0);
+}
+
+/* the wheel (evdev's, mouse_read): after the moves before it, which the VDI has posted already */
+static void wheel_turned(int lines, int across)
+{
+    post(4, (int16_t)(lines < -999 ? -999 : lines > 999 ? 999 : lines), (int16_t)across, 0);
 }
 
 /* The US keyboard's ST scan codes, by character (HID.DRV's; G7 the
@@ -603,6 +610,15 @@ static void take_input(void)
             }
             break;
         }
+        case 4: {                                   /* the wheel: the window under the mouse (wind_wheel); none while
+                                                     * a menu is open or a program holds the mouse (BEG_MCTRL) */
+            int to = wind_mouse_owner() < 0 && wind_update_owner() != 0
+                     ? wind_wheel(gs->mx, gs->my, e.a, e.b, gs->kstate) : -1;
+            if (getenv("GEMTRACE_INPUT"))
+                printf("GEM: wheel %d%s at %d %d: slot %d\n", e.a, e.b ? " across" : "", gs->mx, gs->my, to),
+                    fflush(stdout);
+            break;
+        }
         }
         for (int i = 1; i < GEM_SLOTS; i++)
             try_event(i);
@@ -721,6 +737,9 @@ static int remote_input(int i, struct gem_slot *s)
     }
     case 3:
         vdi_mouse_remote(s->intin[1], s->intin[2], s->intin[3]);
+        return 1;
+    case 4:                                     /* the viewer's wheel: lines, across (where its pointer is) */
+        wheel_turned(s->intin[1], s->intin[2] != 0);
         return 1;
     }
     return 0;
@@ -1491,7 +1510,7 @@ int main(int argc, char **argv)
                 uint64_t cnt;
                 (void)read(post_fd, &cnt, sizeof(cnt));             /* taken below (take_input) */
             } else if (who == -2)
-                mouse_read(vdi_mouse_moved, vdi_mouse_buttons);     /* evdev's */
+                mouse_read(vdi_mouse_moved, vdi_mouse_buttons, wheel_turned);   /* evdev's */
             else if (who == -3)
                 keyb_read(key_typed);                               /* evdev's */
             else if (who == -4)

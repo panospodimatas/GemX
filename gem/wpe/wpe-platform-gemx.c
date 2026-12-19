@@ -504,6 +504,8 @@ static guint32 now_ms(void)
     return (guint32)(g_get_monotonic_time() / 1000);
 }
 
+static void scroll(WPEDisplayGemx *d, short mx, short my, short lines, short ks);
+
 static void message(WPEDisplayGemx *d, short *msg)
 {
     WPEToplevelGemx *t = toplevel_for(d, msg[3]);
@@ -539,6 +541,9 @@ static void message(WPEDisplayGemx *d, short *msg)
         t->full = FALSE;
         work_size(t);
         break;
+    case WM_WHEEL:
+        scroll(d, msg[4], msg[5], msg[7], msg[6]);
+        break;
     }
 }
 
@@ -552,6 +557,20 @@ static WPEView *view_at(WPEDisplayGemx *d, short mx, short my, double *x, double
     *x = mx - wx;
     *y = my - wy;
     return view_of(t);
+}
+
+/* WM_WHEEL: the view under the mouse scrolled, a step a notch (three lines), as Wayland's discrete axis gives
+ * WPE's (up and left positive) */
+static void scroll(WPEDisplayGemx *d, short mx, short my, short lines, short ks)
+{
+    double x = 0, y = 0, steps = -(double)lines / 3;
+    WPEView *v = view_at(d, mx, my, &x, &y);
+    if (!v || !lines)
+        return;
+    WPEEvent *e = wpe_event_scroll_new(v, WPE_INPUT_SOURCE_MOUSE, now_ms(), modifiers_of((short)(ks & 0xFF), d->mb),
+                                       (ks & 0x100) ? steps : 0, (ks & 0x100) ? 0 : steps, FALSE, FALSE, x, y);
+    wpe_view_event(v, e);
+    wpe_event_unref(e);
 }
 
 static void pointer(WPEDisplayGemx *d, short mx, short my, short mb, short ks, int clicks)

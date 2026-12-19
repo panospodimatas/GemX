@@ -11,7 +11,10 @@
  * window under, a closer, a fuller, an arrow, a track, a drag of the
  * title bar; wind_set's place and sliders; the desktop drawn again where
  * a window was; the keys the top window's owner's; objc_wdraw clipped by
- * a window above; wind_update's lock between two programs; wind_new.
+ * a window above; wind_update's lock between two programs; wind_new;
+ * the mouse's wheel (GemX): over a window with arrows WM_ARROWED, three
+ * lines a notch; asked for with WF_WHEEL, WM_WHEEL; off again, the AES's
+ * way back.
  * Each check prints "G5E ok: ..." or "G5E FAIL: ...".
  */
 #include "g5screen.h"     /* the screen, sleeping */
@@ -223,6 +226,29 @@ int main(void)
     wind_get(h1, WF_VSLIDE, &vs, &t2, &t3, &t4);
     wind_get(h1, WF_VSLSIZE, &vz, &t2, &t3, &t4);
     check(vs == 500 && vz == 300, "wind_set: the vertical slider's place and size");
+
+    /* the wheel (GemX), the mouse in h1's work area: the gate turns QEMU's wheel a notch when asked */
+    short mx_w = (short)(c1.g_x + 60), my_w = (short)(c1.g_y + 60), on, mode;
+    mouse_to(mx_w, my_w);
+    released();
+    printf("G5E: wheel down\n");
+    int lines = 0;
+    while (lines < 3 && wait_msg(WM_ARROWED, h1, m, 5000) && m[4] == WA_DNLINE)
+        lines++;
+    wind_get(h1, WF_WHEEL, &on, &mode, &t3, &t4);
+    check(lines == 3 && !on && mode == WHEEL_ARROWED,
+          "the wheel over a window with arrows: WM_ARROWED, three lines down a notch (WF_WHEEL: the AES's way)");
+    wind_set(h1, WF_WHEEL, 1, WHEEL_MESAG, 0, 0);
+    wind_get(h1, WF_WHEEL, &on, &mode, &t3, &t4);
+    printf("G5E: wheel up\n");
+    int wgot = wait_msg(WM_WHEEL, h1, m, 5000);
+    printf("G5E: WM_WHEEL %d: %d,%d keys %04x lines %d (the mouse at %d,%d)\n", wgot, m[4], m[5], (unsigned short)m[6],
+           m[7], mx_w, my_w);
+    check(on == 1 && mode == WHEEL_MESAG && wgot && m[7] == -3 && !(m[6] & 0x100) && m[4] == mx_w && m[5] == my_w,
+          "WF_WHEEL asked for: WM_WHEEL, the mouse where it is, three lines up a notch");
+    wind_set(h1, WF_WHEEL, 0, 0, 0, 0);
+    wind_get(h1, WF_WHEEL, &on, &mode, &t3, &t4);
+    check(!on && mode == WHEEL_ARROWED, "WF_WHEEL off: the AES's way again");
 
     short mx0 = (short)(c1.g_x + 150), my0 = (short)(c1.g_y + 9), mx1, my1, mb, ks;
     mouse_to(mx0, my0);

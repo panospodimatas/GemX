@@ -412,6 +412,16 @@ short form_xerr(long code, const char *file);
 #define WF_SCREEN       17
 #define WF_OWNER        20
 #define WF_BOTTOM       25
+/* GemX: the mouse's wheel, XaAES's names -- WF_WHEEL (on, mode): how a window is told of it; on, WHEEL_MESAG
+ * WM_WHEEL, WHEEL_ARROWED WM_ARROWED a line at a time, WHEEL_SLIDER its slider moved (WM_VSLID, WM_HSLID); off, or
+ * never said, the AES's way: WM_ARROWED for a window with arrows or a slider that way, WM_WHEEL for one without.
+ * WM_WHEEL: msg[3] the window, msg[4], msg[5] the mouse, msg[6] the shift keys (0x100 the horizontal wheel), msg[7]
+ * the lines, down or right positive (three a notch) */
+#define WF_WHEEL        40
+#define WHEEL_MESAG     0
+#define WHEEL_ARROWED   1
+#define WHEEL_SLIDER    2
+#define WM_WHEEL        345
 
 #define WA_UPPAGE       0
 #define WA_DNPAGE       1
@@ -834,7 +844,7 @@ short ot_screen_own(short on);  /* GemX: the screen the program's own (full scre
 void ot_key_set(const uint16_t *high);
 /* GemX (N9e): a VNC viewer's input, given to GEM.PRG -- VNCSRV.PRG's alone (/System/GEM/libexec): kind 1 a key
  * (a the key word, b the shift keys, uc its character's Unicode), kind 3 the pointer (a, b where, c the
- * buttons); 1 taken, 0 refused */
+ * buttons), kind 4 the wheel (a lines, down or right positive; b 1 the horizontal one); 1 taken, 0 refused */
 short ot_remote(short kind, short a, short b, short c, long uc);
 
 /* ---- the AES's other dialects (aesx.c, tos.hyp coverage) ----------------------------------------------- */

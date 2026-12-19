@@ -36,6 +36,7 @@ int wind_desk_owner(void);                  /* WF_NEWDESK's program, -1 none */
 int wind_work_owner(int16_t x, int16_t y);  /* a press there in the top window's work: its owner, else -1 */
 void gem_screen_hold(int on);               /* X11e: a program holds the screen: the copier waits */
 int wind_mouse_owner(void);
+int wind_wheel(int16_t x, int16_t y, int lines, int across, int16_t kstate);   /* the wheel: its window's owner, -1 none */
 int wind_update_owner(void);                /* BEG_UPDATE's holder, -1 none (0 the server) */                 /* BEG_MCTRL's holder, -1 none */
 int wind_hold(int on);                      /* the screen the server's (a menu open): 1 had */
 int wind_app(int who, int16_t what, int16_t *out);  /* appl_control's: 1 done */

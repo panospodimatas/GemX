@@ -41,6 +41,12 @@ wait ^G5E: click down arrow$
 click left
 wait ^G5E: click track$
 click left
+wait ^G5E: wheel down$
+button wheel-down down
+button wheel-down up
+wait ^G5E: wheel up$
+button wheel-up down
+button wheel-up up
 wait ^G5E: drag$
 button left down
 move 0 0

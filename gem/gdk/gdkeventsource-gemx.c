@@ -41,8 +41,10 @@
  *     back then).
  * While a grab lasts the pointer's events go to the grab's window,
  * relative to it, wherever the mouse is (to the window under it, if the
- * grab passes the program's own events on).  GEM has no mouse wheel yet,
- * so there are no scroll events.
+ * grab passes the program's own events on).  The wheel: GEM's WM_WHEEL
+ * (the windows ask for it, WF_WHEEL), a GDK_SCROLL a notch -- up, down,
+ * left or right -- to the window under the mouse (or the grab's), which
+ * GDK gives to the child window there.
  */
 #include "config.h"
 
@@ -309,6 +311,39 @@ button (GdkDisplay   *display,
   _gdk_gemx_display_queue_event (display, event);
 }
 
+/* the wheel turned at (x, y): lines (three a notch) down or right positive, as WM_WHEEL says them */
+static void
+scroll (GdkDisplay *display,
+        gint        x,
+        gint        y,
+        gint        lines,
+        gint        kstate)
+{
+  GdkGemxDisplay *gd = GDK_GEMX_DISPLAY (display);
+  GdkWindow *window = pointer_target (display, window_at (display, x, y));
+  gboolean across = (kstate & 0x100) != 0;
+  gint notches = MAX (1, ABS (lines) / 3);
+
+  if (!window || !lines)
+    return;
+  while (notches--)
+    {
+      GdkEvent *event = gdk_event_new (GDK_SCROLL);
+
+      event->scroll.window = g_object_ref (window);
+      event->scroll.time = _gdk_gemx_time ();
+      event->scroll.x = x - window->x;
+      event->scroll.y = y - window->y;
+      event->scroll.x_root = x;
+      event->scroll.y_root = y;
+      event->scroll.state = _gdk_gemx_state (gd->mb, (gint) (kstate & 0xFF));
+      event->scroll.direction = across ? (lines < 0 ? GDK_SCROLL_LEFT : GDK_SCROLL_RIGHT)
+                                       : (lines < 0 ? GDK_SCROLL_UP : GDK_SCROLL_DOWN);
+      put_device (event, _gdk_gemx_core_pointer (display));
+      _gdk_gemx_display_queue_event (display, event);
+    }
+}
+
 /* the mouse at (x, y) with these buttons: crossings, motion, presses */
 static void
 pointer (GdkDisplay *display,
@@ -510,6 +545,9 @@ message (GdkDisplay  *display,
       break;
     case WM_FULLED:
       _gdk_gemx_window_fulled (window);
+      break;
+    case WM_WHEEL:
+      scroll (display, m[4], m[5], m[7], m[6]);
       break;
     case WM_ARROWED:
     case WM_HSLID:

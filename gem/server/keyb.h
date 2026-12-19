@@ -20,9 +20,9 @@ uint32_t keyb_pc(void);
 int64_t keyb_repeat(int64_t now, keyb_fn key);
 
 /* the mice: their fds into out (max), how many; their events read: moved by dx, dy (screen's axes), the buttons now (bit 0
- * left, bit 1 right) */
+ * left, bit 1 right), the wheel turned (lines, down or right positive; across: the horizontal one) */
 int     mouse_open(int *out, int max);
-void    mouse_read(void (*moved)(int dx, int dy), void (*buttons)(int b));
+void    mouse_read(void (*moved)(int dx, int dy), void (*buttons)(int b), void (*wheel)(int lines, int across));
 /* the screen's size, for absolute pointers (tablets) */
 void    mouse_screen(unsigned w, unsigned h);
 

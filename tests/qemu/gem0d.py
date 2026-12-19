@@ -15,7 +15,9 @@
 # objects and resources, d forms and alerts, e windows and the screen manager (WINDOWS and WINB),
 # f menus and graf_* with the Calculator (/ACC), s shel_write and CH_EXIT, w window dialogs and
 # list boxes, x the editor object, g the scrap, the file selector and the shell's calls, y
-# MagiC's file selector and the font selector.
+# MagiC's file selector and the font selector, p a touchpad (a uinput one, PADHELP's, made as root by
+# doas before GEM.PRG starts; the program's "G5P: do ..." lines written to it): the pointer, two-finger
+# scrolling, a two-finger click.
 import os, re, shutil, subprocess, sys, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -29,15 +31,18 @@ T = '/home/gate/g5'
 PARTS = {   # name: (GEM.PRG's arguments, the checks' prefix, how many, the script's prefix)
     'c': ('%s/objects' % T, 'G5C', 18, None),
     'd': ('%s/forms' % T, 'G5D', 10, 'G5D'),
-    'e': ('%s/windows %s/winb' % (T, T), 'G5E', 23, 'G5E'),
+    'e': ('%s/windows %s/winb' % (T, T), 'G5E', 26, 'G5E'),
     'f': ('/ACC %s/menus' % T, 'G5F', 21, 'G5F'),
     's': ('%s/spawn' % T, 'G5S', 4, None),
     'w': ('%s/wdlg' % T, 'G5W', 13, 'G5W'),
     'x': ('%s/edit' % T, 'G5E4', 7, 'G5E4'),
     'g': ('%s/shell' % T, 'G5G', 15, 'G5G'),
     'y': ('%s/fslx' % T, 'G5X', 10, 'G5X'),
+    'p': ('%s/touchpad' % T, 'G5P', 6, None),
 }
-PROGS = ['objects', 'forms', 'windows', 'winb', 'menus', 'spawn', 'wdlg', 'edit', 'shell', 'fslx', 'child']
+PROGS = ['objects', 'forms', 'windows', 'winb', 'menus', 'spawn', 'wdlg', 'edit', 'shell', 'fslx', 'child', 'touchpad',
+         'padhelp']
+PAD_FIFO = '/run/gemx-touchpad'
 
 checks = []
 
@@ -84,6 +89,18 @@ def run_part(m, name):
 
     t = threading.Thread(target=pump, daemon=True)
     t.start()
+    if name == 'p':                         # the touchpad's gestures, as the program asks for them
+        def pad():
+            done = 0
+            while p.poll() is None:
+                text = open(log, encoding='utf-8', errors='replace').read().replace('\r', '')
+                asks = re.findall(r'^G5P: do (.+)$', text, re.M)
+                for a in asks[done:]:
+                    r, o = base0.ssh('echo "%s" > %s' % (a, PAD_FIFO), timeout=30)
+                    print('  touchpad: %s (%d%s)' % (a, r, ': ' + o if o else ''))
+                done = len(asks)
+                time.sleep(0.3)
+        threading.Thread(target=pad, daemon=True).start()
     drive = None
     script = script_for(sprefix, name) if sprefix else None
     if script:
@@ -137,6 +154,13 @@ def main(argv):
         r, o = base0.ssh('echo "$PATH"; ls -l /System/GEM/bin/emucon')
         print('  a session: ' + ' | '.join(o.splitlines()))
         for name in names:
+            if name == 'p':                     # the touchpad made, root's (doas), before GEM.PRG starts
+                import usr0
+                r, o = usr0.doas('doas %s/padhelp' % T)
+                time.sleep(2)                   # (INIT gives its device to the console's owner)
+                r2, o2 = base0.ssh('ls -l /dev/input; grep -l "GemX gate touchpad" /sys/class/input/event*/device/name')
+                check('a touchpad made (uinput, doas)', r == 0 and 'padhelp: ready' in o and r2 == 0,
+                      (o + ' | ' + o2).strip()[-300:])
             oks, count, fails, ended, text = run_part(m, name)
             for l in fails:
                 print('  ' + l)

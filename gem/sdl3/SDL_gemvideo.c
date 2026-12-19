@@ -550,6 +550,13 @@ static void GEM_PumpEvents(SDL_VideoDevice *_this)
                 case WM_CLOSED:
                     SDL_SendWindowEvent(w, SDL_EVENT_WINDOW_CLOSE_REQUESTED, 0, 0);
                     break;
+                case WM_WHEEL:                  /* the wheel: SDL's, a notch three lines, up and right positive */
+                    if (m[7]) {
+                        mouse(_this);           /* the mouse where it is first */
+                        SDL_SendMouseWheel(0, w, SDL_DEFAULT_MOUSE_ID, (m[6] & 0x100) ? m[7] / 3.0f : 0,
+                                           (m[6] & 0x100) ? 0 : -m[7] / 3.0f, SDL_MOUSEWHEEL_NORMAL);
+                    }
+                    break;
                 case WM_MOVED:
                     wind_set(d->handle, WF_CURRXYWH, m[4], m[5], m[6], m[7]);
                     wind_get(d->handle, WF_WORKXYWH, &d->work.g_x, &d->work.g_y, &d->work.g_w, &d->work.g_h);

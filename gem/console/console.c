@@ -98,6 +98,10 @@ static int blink_on = 1, blink_hidden;     /* N7j: the cursor blinks (INPUT.INF'
 static long long blink_at;
 static int mouse_on;                        /* the program asked for the mouse's reports (xterm 1000, 1002, 1003) */
 static int mouse_btn, mouse_drag, mouse_any, mouse_sgr; /* 1000, 1002, 1003 and 1006 asked for */
+static int alt_screen;                      /* xterm's alternate screen asked for (47, 1047, 1049): a whole-screen
+                                             * program's -- less, man, nano -- the wheel its arrow keys */
+static int app_cursor;                      /* DECCKM (1): the arrows, Home and End ESC O x, as terminfo's xterm says
+                                             * them (less, vim), not ESC [ x */
 static int fed_x = -1, fed_y = -1, fed_b;   /* the cell and the buttons last reported */
 static short last_mb;                       /* the buttons as evnt_multi last said */
 static int maker = -1;                     /* the pseudo-terminal's master */
@@ -557,6 +561,10 @@ static void csi(uint8_t f)
                 mouse_any = on;
             else if (par[k] == 1006)
                 mouse_sgr = on;
+            else if (par[k] == 47 || par[k] == 1047 || par[k] == 1049)
+                alt_screen = on;
+            else if (par[k] == 1)
+                app_cursor = on;
         }
         mouse_on = mouse_btn || mouse_drag || mouse_any;
         if (!mouse_on)
@@ -971,6 +979,29 @@ static void mouse_report(int code, int col, int row, int release)
         T->mouse_feeds++;
 }
 
+/* The wheel (WM_WHEEL: lines, three a notch, down or right positive), as xterm gives it: to a program that asked for
+ * the mouse, its buttons 64 and 65 (66 and 67 the horizontal wheel's) a notch, at the cell under the pointer; to a
+ * whole-screen one (the alternate screen) the arrow keys, a line each (xterm's alternateScroll); else nothing -- the
+ * window keeps no lines that went by */
+static void mouse_wheel(short mx, short my, int lines, int kstate)
+{
+    int across = (kstate & 0x100) != 0, n = lines < 0 ? -lines : lines;
+    if (!lines || maker < 0)
+        return;
+    if (mouse_on) {
+        int col = (mx - work.g_x) / CW, row = (my - work.g_y) / CH;
+        col = col < 0 ? 0 : col >= cols ? cols - 1 : col;
+        row = row < 0 ? 0 : row >= rows ? rows - 1 : row;
+        int mods = (kstate & 3 ? 4 : 0) | (kstate & 8 ? 8 : 0) | (kstate & 4 ? 16 : 0);
+        for (int k = (n + 2) / 3; k > 0; k--)
+            mouse_report(64 + (across ? 2 : 0) + (lines > 0) + mods, col, row, 0);
+    } else if (alt_screen) {
+        char key[3] = { '\033', app_cursor ? 'O' : '[', across ? (lines < 0 ? 'D' : 'C') : (lines < 0 ? 'A' : 'B') };
+        for (int k = n; k > 0; k--)
+            con_send(key, 3);
+    }
+}
+
 /* The pointer over the window's cells, to the program as a terminal's mouse while it asks for it (xterm's 1000:
  * a button pressed and let go; 1002: moved while one is held; 1003: moved at all; 1006 the SGR form): GEM's left
  * button xterm's 0, its right xterm's 2; Shift 4, Alternate 8, Control 16 added.  A press counts inside the window's
@@ -1086,7 +1117,13 @@ static void key(short k, short ks)
     }
     for (size_t i = 0; i < sizeof(seqs) / sizeof(seqs[0]); i++)
         if (seqs[i].scan == scan) {
-            con_send(seqs[i].seq, (long)strlen(seqs[i].seq));
+            const char *q = seqs[i].seq;
+            if (app_cursor && q[1] == '[' && strchr("ABCDHF", q[2]) && !q[3]) {
+                char o[3] = { '\033', 'O', q[2] };        /* DECCKM's */
+                con_send(o, 3);
+            } else {
+                con_send(q, (long)strlen(q));
+            }
             return;
         }
 }
@@ -1461,6 +1498,8 @@ int main(int argc, char **argv)
                 wind_set(win, WF_TOP, 0, 0, 0, 0);
             else if (m[0] == WM_CLOSED)
                 done = 1;
+            else if (m[0] == WM_WHEEL)
+                mouse_wheel(m[4], m[5], m[7], m[6]);
             else if (m[0] == WM_MOVED || m[0] == WM_SIZED || m[0] == WM_FULLED) {
                 if (m[0] == WM_FULLED) {
                     static int full_now;
