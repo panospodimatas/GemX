@@ -15,6 +15,8 @@
 # bgi-window, bgi-close: GemX's own (AES-X A11 G5) -- the BGI's window (WINKEYS.PRG: lang/tests/bgiwin/winkeys.c,
 # tools/aesxcl.py demos), its form line AXTRACE's; two clicks, then a, Shift+B, F1, Ctrl+C, Alt+X, Left, Return,
 # Escape; then its close box ends it without its own end ("closed")
+# (its waits short: WINKEYS gives up after 1000 x 20 ms, and the gates' waits are SLOW times longer on TCG -- six
+# on 32-bit ARM, where the old 1.5 s and 300 ms took its 20 s before Ctrl+C came, 2026-12-21)
 # lists-dialog: without its two "menu bar" lines (Windows's GetMenu, X11's own bar; GemX has one bar for the
 # whole screen, a dialog's window none): the dialog's client size and the end alone
 # code-free: GemX's own (Windows's loop does not read the look's hot control): the editor under the mouse freed
@@ -478,7 +480,7 @@ CASES = [{'absent': [],
              'mouse: press 400,300 buttons 2', 'mouse: release 400,300 buttons 0',
              'key: 61', 'key: 42', 'key: 00 3B', 'key: 03', 'key: 00 2D', 'key: 00 4B', 'key: 0D', 'key: 1B', 'closed'],
   'name': 'bgi-window',
-  'script': 'wait:1500;wshot:t-bgi.png;clickw:100,100;wait:300;rclickw:400,300;wait:300;key:1E61;key:3042,2;'
+  'script': 'wait:500;wshot:t-bgi.png;clickw:100,100;wait:150;rclickw:400,300;wait:150;key:1E61;key:3042,2;'
             'key:3B00;key:2E03,4;key:2D00,8;key:4B00;key:1C0D;key:011B'},
  {'absent': ['closed'],
   'arg': [],

@@ -1146,7 +1146,8 @@ static void kb_chords(void)
 static OBJECT tip[1 + TIP_MAX];
 static char tip_rows[TIP_MAX][128];
 static int tip_n, tip_open, tip_done;       /* tip_done: shown, not again until the mouse leaves the icon */
-static long hover_at = -1, tip_at;
+static int64_t hover_at = -1, tip_at;    /* gem_now()'s: ms since 1970, past a 32-bit long (the Pi's,
+                                            * whose (long) went negative and never rested, 2026-12-21) */
 
 static int on_net(int16_t x, int16_t y)
 {
@@ -1166,10 +1167,19 @@ static void tip_close(void)
     }
 }
 
-static void tip_show(long now)
+static void tip_show(int64_t now)
 {
-    if (tip_open || open_.title >= 0 || kb_open || snd_open || !wind_hold(1))
-        return;                                 /* a menu open, or a program holds the screen: not now */
+    if (tip_open || open_.title >= 0 || kb_open || snd_open || !wind_hold(1)) {
+        static int64_t said = -1;                  /* not now: a menu open, or a program holds the screen */
+        if (getenv("GEMTRACE") && said != hover_at) {   /* (the gates': why, once a rest) */
+            said = hover_at;
+            printf("GEM: the network's details not now:%s%s%s%s%s\n", tip_open ? " open" : "",
+                   open_.title >= 0 ? " a menu" : "", kb_open ? " the keyboards'" : "", snd_open ? " the sound's" : "",
+                   !tip_open && open_.title < 0 && !kb_open && !snd_open ? " the screen held" : "");
+            fflush(stdout);
+        }
+        return;
+    }
     words_now();
     int kind = net_probe();
     if (kind != net_kind) {
@@ -1228,8 +1238,13 @@ static void tip_show(long now)
 static void tip_motion(int16_t x, int16_t y)
 {
     if (on_net(x, y)) {
-        if (hover_at < 0 && !tip_done)
-            hover_at = (long)gem_now();
+        if (hover_at < 0 && !tip_done) {
+            hover_at = gem_now();
+            if (getenv("GEMTRACE")) {           /* (the gates') */
+                printf("GEM: the network's icon: the mouse on it\n");
+                fflush(stdout);
+            }
+        }
         return;
     }
     hover_at = -1;
@@ -1371,9 +1386,9 @@ static int snd_press(int16_t x, int16_t y)
 
 /* the bar's right looked at again (menu_keyb_tick): the time each second, the network every two; the details shown
  * once the mouse has rested, closed after a while */
-static void status_tick(long t)
+static void status_tick(int64_t t)
 {
-    static long clock_when = -100000, net_when = -100000;
+    static int64_t clock_when = -100000, net_when = -100000;
     if (t - clock_when >= 1000 || t < clock_when) {
         clock_when = t;
         char c[32];
@@ -1391,8 +1406,9 @@ static void status_tick(long t)
         }
     }
     if (hover_at >= 0 && !tip_open && t - hover_at >= TIP_WAIT && on_net(gs->mx, gs->my)) {
-        hover_at = -1;
         tip_show(t);
+        if (tip_open)                           /* not shown (a program held the screen, a menu open): again at the */
+            hover_at = -1;                      /* next tick, the mouse still resting there (a slow machine's redraw) */
     }
     if (tip_open && t - tip_at >= TIP_LAST)
         tip_close();
@@ -1402,8 +1418,8 @@ static void status_tick(long t)
 void menu_keyb_tick(void)
 {
     static char last[9];
-    static long when;
-    long t = (long)gem_now();                   /* C9b5c: clock() is a process's CPU time, which the bare-metal edition keeps none of */
+    static int64_t when;
+    int64_t t = gem_now();                   /* C9b5c: clock() is a process's CPU time, which the bare-metal edition keeps none of */
     status_tick(t);
     if (t - when < 100 && t >= when)
         return;
@@ -1805,7 +1821,7 @@ int menu_press(int16_t x, int16_t y)
         if (kb_text[0] && x < net_x - STATUS_GAP / 2)
             kb_show();                          /* the indicator: the person's layouts (as Windows') */
         else if (on_net(x, y) && !had_tip)
-            tip_show((long)gem_now());          /* the network's details at once */
+            tip_show(gem_now());          /* the network's details at once */
         else if (on_snd(x, y))
             snd_show();                         /* the sound's control */
         return 1;
