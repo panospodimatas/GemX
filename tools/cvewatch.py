@@ -61,8 +61,12 @@ SKIP = {'firmware': 'firmware', 'rpifw': 'firmware', 'rpifw4': 'firmware', 'cpor
         'msys2': 'build host\'s m4', 'llvm': 'LLVM, the compilers (no distribution\'s package to compare)',
         'host/busybox': 'busybox-w32, the build host\'s shell (its own FRP releases)'}
 # the version where the file's name does not say it plainly
-VERSIONS = {'sqlite-autoconf-3500400': '3.50.4', 'scintilla567': '5.6.7', 'lexilla554': '5.5.4',
+VERSIONS = {'sqlite-autoconf-3550000': '3.55.0', 'scintilla567': '5.6.7', 'lexilla554': '5.5.4',
             'icu4c-78.3-sources': '78.3', 'boost_1_92_0': '1.92.0'}
+# holes that do not reach GemX's build of a part: (GemX's name, CVE) -> why
+NOT_AFFECTED = {
+    ('mpv', 'CVE-2026-123095'): 'in mpv\'s ytdl_hook Lua script: GemX builds mpv with -Dlua=disabled',
+}
 HOST = ('host', 'host/', 'llvm', 'crates-host', 'msys2', 'rust-')   # only the Windows build host runs these
 
 
@@ -214,6 +218,8 @@ def check_pkg(name, version, alpine):
                 open_[cve(rec)] = urgency(rec, deb) or 'not yet assigned'
     for c in found:
         open_.pop(c, None)
+    for c in [c for c in list(found) + list(open_) if (name, c) in NOT_AFFECTED]:
+        found.pop(c, None), open_.pop(c, None)
     return found, open_
 
 

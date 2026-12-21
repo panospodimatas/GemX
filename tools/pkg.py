@@ -575,7 +575,7 @@ RECIPES = {
     'libxkbcommon': {'style': 'meson', 'meson': ['-Denable-x11=false', '-Denable-wayland=false', '-Denable-docs=false',
                                                  '-Denable-tools=false', '-Denable-xkbregistry=false',
                                                  '-Denable-bash-completion=false']},
-    'wpe': {'style': 'custom', 'pin': ('wpe', 'wpewebkit-2.54.2'),
+    'wpe': {'style': 'custom', 'pin': ('wpe', 'wpewebkit-2.54.5'),
             'deps': ['icu', 'harfbuzz', 'libsoup', 'libxml2', 'libxslt', 'sqlite', 'libjpeg-turbo', 'libwebp', 'lcms2',
                      'woff2', 'libgcrypt', 'libtasn1', 'gstreamer', 'gst-plugins-base', 'gst-plugins-good',
                      'gst-plugins-bad', 'gst-libav', 'libepoxy', 'mesa', 'libxkbcommon', 'libseccomp', 'bubblewrap']},
@@ -598,7 +598,7 @@ RECIPES = {
                                             '-Dgssapi=disabled', '-Dntlm=disabled', '-Dbrotli=enabled',
                                             '-Dpkcs11_tests=disabled', '-Dtls_check=false'],
                 'deps': ['glib', 'glib-networking', 'libpsl', 'nghttp2', 'sqlite', 'brotli']},
-    # ---- X10b: GStreamer 1.28.6 (the NetBSD edition's N12b5 choices; ALSA in place of OSS, VA-API's decoders, gst-libav's
+    # ---- X10b: GStreamer 1.28.10 (the NetBSD edition's N12b5 choices; ALSA in place of OSS, VA-API's decoders, gst-libav's
     #      FFmpeg for the rest) ----
     'gstreamer': {'style': 'meson', 'meson': [
         '-Dtests=disabled', '-Dexamples=disabled', '-Dbenchmarks=disabled', '-Dintrospection=disabled',
@@ -1134,7 +1134,7 @@ def build_sqlite(src, obj, dest, env, runner):
     for h in ('sqlite3.h', 'sqlite3ext.h'):
         put(dest, 'usr/include/' + h, open(os.path.join(src, h), 'rb').read())
     put(dest, 'usr/lib/pkgconfig/sqlite3.pc', b'prefix=/usr\nlibdir=${prefix}/lib\nincludedir=${prefix}/include\n\n'
-        b'Name: SQLite\nDescription: SQL database engine\nVersion: 3.50.4\nLibs: -L${libdir} -lsqlite3\n'
+        b'Name: SQLite\nDescription: SQL database engine\nVersion: 3.55.0\nLibs: -L${libdir} -lsqlite3\n'
         b'Libs.private: -lm\nCflags: -I${includedir}\n')
 
 
@@ -1183,7 +1183,7 @@ def build_icu(src, obj, dest, env, runner):
     runner([make, 'install', 'DESTDIR=' + fw(dest)], obj, env)
 
 
-# ---- X10c: WPE WebKit 2.54.2 (the NetBSD edition's N12b options; recipes/wpe: its patches kept for the Windows host,
+# ---- X10c: WPE WebKit 2.54.5 (the NetBSD edition's N12b options; recipes/wpe: its patches kept for the Windows host,
 #      the JIT build's includes, Skia's sources, printing) ----
 WPE_OPTS = '''-DPORT=WPE -DENABLE_WPE_PLATFORM=ON -DENABLE_WPE_PLATFORM_DRM=OFF -DENABLE_WPE_PLATFORM_HEADLESS=ON
 -DENABLE_WPE_PLATFORM_WAYLAND=OFF -DENABLE_WPE_LEGACY_API=OFF -DENABLE_WPE_QT_API=OFF -DUSE_ATK=OFF -DUSE_FLITE=OFF
@@ -1395,7 +1395,7 @@ SVG_LOADER = '''"%s/loaders/libpixbufloader_svg.so"
 
 
 def build_rsvg(src, obj, dest, env, runner):
-    """librsvg 2.62.3: Rust 1.96.1 on the build host only (tools/rust.py), the 352 pinned crates vendored, cargo
+    """librsvg 2.62.4: Rust 1.96.1 on the build host only (tools/rust.py), the 357 pinned crates vendored, cargo
     --offline --frozen; librsvg-c as a static library linked by our clang into librsvg-2.so.2 (Rust's std inside,
     upstream's export lists, full RELRO), its headers and .pc; and gdk-pixbuf's SVG loader (a cdylib on it, in
     loaders.cache) -- GTK's icons and every GdkPixbuf program read SVG through it.  A loader has no base file:
@@ -1406,8 +1406,11 @@ def build_rsvg(src, obj, dest, env, runner):
     work = os.path.join(OBJ, 'rsvg-build')            # kept: cargo's target folder goes on where it stopped
     os.makedirs(work, exist_ok=True)
     vend = os.path.join(work, 'vendor')
-    if not os.path.isdir(vend):
+    have = os.path.join(vend, '.gemx-crates')       # the crates vendored: again when the pins change (X28h)
+    want = '\n'.join(sorted(f for f in os.listdir(rust.CRATES) if f.endswith('.crate')))
+    if not os.path.isdir(vend) or not os.path.exists(have) or open(have, encoding='utf-8').read() != want:
         rust.vendor(vend)
+        open(have, 'w', encoding='utf-8').write(want)
     e = rust.cargo_env(vend)
     target = os.path.join(work, 'target')
 
@@ -1458,7 +1461,7 @@ def build_rsvg(src, obj, dest, env, runner):
     for h in ('rsvg.h', 'rsvg-cairo.h', 'rsvg-pixbuf.h'):
         put(dest, 'usr/include/librsvg-2.0/librsvg/' + h, open(os.path.join(inc, h), 'rb').read())
     vals = {'LIBRSVG_HAVE_PIXBUF': '1', 'LIBRSVG_MAJOR_VERSION': '2', 'LIBRSVG_MINOR_VERSION': '62',
-            'LIBRSVG_MICRO_VERSION': '3', 'PACKAGE_VERSION': '2.62.3'}
+            'LIBRSVG_MICRO_VERSION': '4', 'PACKAGE_VERSION': '2.62.4'}
     for h in ('rsvg-features.h', 'rsvg-version.h'):
         t = open(os.path.join(inc, h + '.in'), encoding='utf-8').read()
         for k, v in vals.items():
@@ -1466,7 +1469,7 @@ def build_rsvg(src, obj, dest, env, runner):
         put(dest, 'usr/include/librsvg-2.0/librsvg/' + h, t.encode())
     put(dest, 'usr/lib/pkgconfig/librsvg-2.0.pc', (
         'prefix=/usr\nlibdir=${prefix}/lib\nincludedir=${prefix}/include\n\nName: librsvg\n'
-        'Description: library that renders svg files\nVersion: 2.62.3\n'
+        'Description: library that renders svg files\nVersion: 2.62.4\n'
         'Requires: glib-2.0 gio-2.0 gdk-pixbuf-2.0 cairo\nLibs: -L${libdir} -lrsvg-2\n'
         'Cflags: -I${includedir}/librsvg-2.0\n').encode())
     merge('librsvg')                                  # (the loader's -sys crate finds librsvg-2.0 through pkg-config)

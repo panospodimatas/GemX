@@ -1,0 +1,12 @@
+GemX (X28h): meson on the Windows host calls /usr not absolute (no drive letter); GemX's prefix is /usr.
+
+--- a/meson.build
++++ b/meson.build
+@@ -21,6 +21,6 @@
+ 
+ prefixdir = get_option('prefix')
+-if not fs.is_absolute(prefixdir)
++if not prefixdir.startswith('/') and not fs.is_absolute(prefixdir)
+         error('Prefix is not absolute: "@0@"'.format(prefixdir))
+ endif
+ bindir = prefixdir / get_option('bindir')

@@ -62,7 +62,7 @@ def sysroot_dir():
 
 
 def headers():
-    """The kernel's user headers (6.18.63): Kbuild's headers target, copied by us (headers_install
+    """The kernel's user headers (6.18.69): Kbuild's headers target, copied by us (headers_install
     copies with rsync)."""
     src = kernel.unpack()
     obj = os.path.join(arch.OBJ, 'kernel', 'headers')

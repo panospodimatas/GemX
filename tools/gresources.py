@@ -115,7 +115,7 @@ def main(argv):
             src = a
         i += 1
     if 'version' in flags:
-        print('2.90.1')                            # GemX's GLib (X4)
+        print('2.90.3')                            # GemX's GLib (X4)
         return
     files = parse(src, opts['sourcedir'])
     if 'generate-dependencies' in flags:

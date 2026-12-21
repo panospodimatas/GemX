@@ -2,10 +2,11 @@ GemX (X10c): std::vector named without <vector>: libc++ brings it in through non
 
 --- a/Source/WebKit/WPEPlatform/wpe/WPESettings.cpp
 +++ b/Source/WebKit/WPEPlatform/wpe/WPESettings.cpp
-@@ -29,5 +29,6 @@
+@@ -29,6 +29,7 @@
  #include <glib.h>
  #include <wpe/WPEDisplay.h>
 +#include <vector>
  #include <wtf/HashMap.h>
+ #include <wtf/NeverDestroyed.h>
  #include <wtf/glib/GRefPtr.h>
  #include <wtf/glib/GUniquePtr.h>

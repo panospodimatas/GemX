@@ -272,7 +272,7 @@ static void curl(int net)
 	v = curl_version_info(CURLVERSION_NOW);
 	snprintf(what, sizeof what, "libcurl %s, %s, zlib %s", v->version, v->ssl_version ? v->ssl_version : "no TLS",
 	    v->libz_version ? v->libz_version : "none");
-	check(strcmp(v->version, "8.23.0") == 0 && v->ssl_version && strncmp(v->ssl_version, "OpenSSL/3", 9) == 0 &&
+	check(strcmp(v->version, "8.24.0") == 0 && v->ssl_version && strncmp(v->ssl_version, "OpenSSL/3", 9) == 0 &&
 	    v->libz_version, what);
 	check((v->features & (CURL_VERSION_SSL | CURL_VERSION_LIBZ | CURL_VERSION_IPV6 | CURL_VERSION_ASYNCHDNS |
 	    CURL_VERSION_UNIX_SOCKETS | CURL_VERSION_THREADSAFE)) == (CURL_VERSION_SSL | CURL_VERSION_LIBZ |

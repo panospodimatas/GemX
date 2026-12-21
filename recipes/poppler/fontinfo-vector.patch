@@ -1,0 +1,12 @@
+GemX (X28h): std::vector named without <vector>: libc++ brings it in through none of the other headers.
+
+--- a/poppler/FontInfo.h
++++ b/poppler/FontInfo.h
+@@ -33,6 +33,7 @@
+ #include <optional>
+ #include <string>
+ #include <unordered_set>
++#include <vector>
+ 
+ class Dict;
+ class GfxFont;

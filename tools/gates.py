@@ -77,7 +77,7 @@ AREAS = [
     ('tools/biosboot.py', 'bios0 bios1 bios2 iso0 base0'), ('tools/macicon.py', 'iso0 base0 mac1'),
     ('boot/gemxboot.c', 'boot0 boot1 boot2 iso0 inst0 disk0 upd0 mac1'),
     ('boot/', 'boot0 boot1 boot2 iso0 inst0 disk0 upd0'), ('tools/efiboot.py', 'boot0 boot1 boot2 iso0 inst0 disk0 upd0 mac1'),
-    ('tools/mkiso.py', 'iso0 bios0 inst0 bios1'), ('tools/release.py', 'iso0'),
+    ('tools/mkiso.py', 'iso0 bios0 inst0 bios1'), ('tools/release.py', 'iso0'), ('tools/cvewatch.py', ''),
     ('tools/bootimage.py', 'boot1 boot2'), ('init/bootscreen.c', 'boot1 boot2'),
     ('tools/mkdisk.py', 'boot0 iso0 bios0 inst0 bios1 disk0 base0 upd0 bios2 mac1 dev0 boot2 rpi0'), ('tools/verity.py', 'iso0 bios0 inst0 disk0 base0 upd0'),
     ('tools/fat.py', 'boot0 iso0 bios0 inst0 disk0 base0 upd0'), ('tools/erofs.py', 'boot0 base0'), ('tools/ext4cat.py', 'disk0 base0 iso0'),

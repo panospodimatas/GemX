@@ -361,9 +361,9 @@ def boot1(disk):
                  ('ip -4 route | grep -c "^default via"', r'^1$'), ('ss -tln | grep -c ":22 "', r'^[1-9]'),
                  ('tracepath -V', r'iputils'), ('traceroute --version', r'traceroute .*2\.1\.6'),
                  ('iw --version', r'iw version 6\.17'), ('ethtool --version', r'ethtool version 7\.1'),
-                 ('dmesg --version', r'util-linux 2\.40\.4'), ('lsblk -dn -o NAME | grep -cx %s' % DISK.rstrip('p'), r'^1$'),
-                 ('lscpu | grep -c "^Architecture:"', r'^1$'), ('fdisk --version', r'util-linux 2\.40\.4'),
-                 ('fstrim --version', r'util-linux 2\.40\.4'), ('lspci -mm | wc -l', r'^\s*[1-9]'),
+                 ('dmesg --version', r'util-linux 2\.42\.4'), ('lsblk -dn -o NAME | grep -cx %s' % DISK.rstrip('p'), r'^1$'),
+                 ('lscpu | grep -c "^Architecture:"', r'^1$'), ('fdisk --version', r'util-linux 2\.42\.4'),
+                 ('fstrim --version', r'util-linux 2\.42\.4'), ('lspci -mm | wc -l', r'^\s*[1-9]'),
                  ('lsusb -V', r'usbutils\) 019'),
                  ('printf ".TH T 1\\n.SH NAME\\nhello\\n" | mandoc -Tascii | grep -c hello', r'^1$'),
                  ('echo "6*7" | bc', r'^42$'), ('echo "6 7 * p" | dc', r'^42$'), ('command -v doas', r'^/System/bin/doas$')]

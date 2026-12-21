@@ -178,7 +178,7 @@ def main(argv):
     i = 0
     while i < len(argv):
         if argv[i] == '--version':                  # (GemX: meson's checks) the GLib it stands for
-            print('2.90.1')
+            print('2.90.3')
             return
         if argv[i] in ('--strict', '--dry-run'):    # (X11b: GLib's gsettings.m4 checks each schema: compiled, not
             dry |= argv[i] == '--dry-run'           # written)
