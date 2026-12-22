@@ -2002,10 +2002,15 @@ def drop_runpath(path):
 def merge(name):
     """out\\pkg\\NAME into the sysroot (files) and out\\root (files + spec lines for links)."""
     dest = os.path.join(DEST, name)
-    links = []
-    for root, dirs, files in os.walk(dest):
+    rec = os.path.join(DEST, name + '.json')
+    try:
+        before = json.load(open(rec, encoding='utf-8'))
+    except (OSError, ValueError):
+        before = {}
+    links, files = [], []
+    for root, dirs, names in os.walk(dest):
         rel = os.path.relpath(root, dest)
-        for n in dirs + files:
+        for n in dirs + names:
             p = os.path.join(root, n)
             r = os.path.normpath(os.path.join(rel, n))
             if os.path.islink(p):
@@ -2015,16 +2020,28 @@ def merge(name):
                 if os.path.isfile(real):
                     os.makedirs(os.path.dirname(os.path.join(S, r)), exist_ok=True)
                     shutil.copyfile(real, os.path.join(S, r))
+                    files.append(r.replace(os.sep, '/'))
             elif os.path.isfile(p):
                 for top in (S, ROOT):
                     d = os.path.join(top, r)
                     os.makedirs(os.path.dirname(d), exist_ok=True)
                     shutil.copyfile(p, d)
+                files.append(r.replace(os.sep, '/'))
+    # the last build's files this one has not (a new version's: FFmpeg 8's libraries beside 9's, X28h) and its links
+    gone = set(before.get('files', [])) - set(files)
+    for r in sorted(gone):
+        for top in (S, ROOT):
+            d = os.path.join(top, *r.split('/'))
+            if os.path.isfile(d) or os.path.islink(d):
+                os.remove(d)
+    stale = set(before.get('links', [])) - set(links)
     old = open(SPEC, encoding='utf-8').read().splitlines() if os.path.exists(SPEC) else []
-    keep = [l for l in old if not l.startswith('# ' + name + ' ') and l not in links]
+    keep = [l for l in old if not l.startswith('# ' + name + ' ') and l not in links and l not in stale]
     with open(SPEC, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(keep + links) + ('\n' if keep or links else ''))
-    json.dump({'links': links}, open(os.path.join(DEST, name + '.json'), 'w'))
+    json.dump({'links': links, 'files': files}, open(rec, 'w'))
+    if gone or stale:
+        print('pkg: %s: %d files and %d links of its last build removed' % (name, len(gone), len(stale)))
 
 
 def built(name):
