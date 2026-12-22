@@ -23,6 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 ARCH = os.environ.get('GEMX_ARCH', 'x86_64')
 OUT = os.path.join('D:\\claudelocal', 'gemx', 'out' if ARCH == 'x86_64' else 'out-' + ARCH)
+GEMX_SYSROOT = os.path.join('D:\\claudelocal', 'gemx', 'sysroot')   # (arch.py's SYSROOT, ARCH's folder in it)
 
 # every gate, in the full regression's order (the long-running ax0 last)
 ALL = ('prt0 desk0 gem68 gem0d gem0g gem0j gem0m gem0n gem0o app5 app6 app7 atari0 atari1 hat0 boot0 boot1 boot2 iso0 bios0 disk0 '
@@ -201,6 +202,14 @@ def inputs_key():
     for f in sorted(git('ls-files', '--others', '--exclude-standard').split()):
         h.update(f.encode())
         h.update(open(os.path.join(REPO, f), 'rb').read())
+    # the packages built since (pkg.py writes out\pkg\NAME.json at each merge) and the sysroot's libc (musl): a disk
+    # made before is made again, the sources the same -- X28h's pins, built for 32-bit ARM after its disks were
+    # made, were not on them (2026-12-21)
+    pkg = os.path.join(OUT, 'pkg')
+    names = sorted(n for n in os.listdir(pkg) if n.endswith('.json')) if os.path.isdir(pkg) else []
+    for p in [os.path.join(pkg, n) for n in names] + [os.path.join(GEMX_SYSROOT, ARCH, 'usr', 'lib', 'libc.so')]:
+        if os.path.exists(p):
+            h.update(('%s %d\n' % (os.path.basename(p), os.stat(p).st_mtime_ns)).encode())
     return h.hexdigest()
 
 

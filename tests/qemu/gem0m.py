@@ -110,6 +110,7 @@ def main(argv):
         r, out = base0.ssh('%ssettheme platinum "Noto Sans 12"' % T, timeout=30)
         check('settheme platinum, Noto Sans 12: written, GEM.PRG told', 'SETTHEME: platinum' in out, out)
         log(r'^GTKGEM: font Noto Sans 12$', 40)
+        log(r'^GTKGEM: theme Mac-OS-9$', 20)    # (Geany: the font's line first, its theme's after it)
         text = log(r'^AESXCL: theme ', 20)
         check('GEM: Platinum', found(r'^GEM: theme platinum', text), text[-600:])
         check("Notepad: drawn again in Platinum at once (the AES's look, AP_THEME)",
