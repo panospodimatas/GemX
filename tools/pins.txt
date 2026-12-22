@@ -130,9 +130,9 @@ host/glslang https://github.com/KhronosGroup/glslang/archive/16.6.0.tar.gz sha25
 # X26a: the Vulkan loader 1.4.365 and its headers (cports 8ffd6bc's versions and sums)
 pkg/vulkan-headers https://github.com/KhronosGroup/Vulkan-Headers/archive/v1.4.365.tar.gz sha256:ed832b3292cce324ebba6522fd2d3004bf1b797fa49bfbcad0b302ff23d56abc
 pkg/vulkan-loader https://github.com/KhronosGroup/Vulkan-Loader/archive/v1.4.365.tar.gz sha256:df0358f57c1936e4abd262a7327ba1f80ffb424dbbdcbcb01bb9288511f31eef
-# X7: video -- libva 2.24.1 (cports 8ffd6bc's version and sum) and FFmpeg 8.1.4 (X28h, sum recorded by us)
+# X7: video -- libva 2.24.1 (cports 8ffd6bc's version and sum) and FFmpeg 9.1 (X28h; the sha512 Alpine 3.25's aports records)
 pkg/libva https://github.com/intel/libva/archive/2.24.1.tar.gz sha256:0b4a3649ee8d683b9cce2ef094df4fb039d276c0cef7e49337c43d3b297b9f42
-pkg/ffmpeg https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz sha512:d022bc5c703219fa686f9b9a1cba8679dedf4a17fb6cbe585405a036375531fbf98b94ed6695c7876979b06c4f50c86ac45e5df98eadc6d2d4303483e3c1f3bb
+pkg/ffmpeg https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz sha512:9f1578270ebe924fad8309d254b6adbef9a710d0d5a8a78628b94ef01ae0f8ce9286a780901d9aa37f663d26c685acffaa8f4c2d6ffce956a06b6a0928d2cf96
 # mac0: VA-API on the HD 5000 -- libpciaccess 0.19 (libdrm_intel needs it) and Intel's i965 driver 2.4.1
 pkg/libpciaccess https://www.x.org/releases/individual/lib/libpciaccess-0.19.tar.xz sha256:3c55aa86c82e54a4e3109786f0463530d53b36b6d1cfd14616454f985dd2aa43
 pkg/intel-vaapi-driver https://github.com/intel/intel-vaapi-driver/releases/download/2.4.1/intel-vaapi-driver-2.4.1.tar.bz2 sha256:0081fce08eb3a83f7d99c3b853c8fdfa0af437b8f5b0fb7c66faeb83bcbe0c19
@@ -671,12 +671,12 @@ msys2 https://repo.msys2.org/msys/x86_64/m4-1.4.21-1-x86_64.pkg.tar.zst sha512:f
 tzdata https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl sha512:dbfc966389185dd9341f7ddabe7d8b95e7a593357997060b1091419e7d95a02e926ffaec3906b909ea01a4ac0dd7d7e60091066a741eed792f97150e24cbb901
 # X11f4: libarchive 3.8.10 (BSD-2-Clause), the archives the Desktop opens (Archives) and bsdtar
 pkg/libarchive https://www.libarchive.org/downloads/libarchive-3.8.10.tar.xz sha512:ebf22fbfbf8d99a1cc06dd8dd29a76e2a0f7f6217b369aa1279be2a2e049ca240a0f62f59845f4e7caced54ddc289c105b3fc19755db85d339be5367317ccd75
-# X11g: Movies -- mpv 0.41.0 (libmpv) on libplacebo 7.360.1 (fast_float 8.0.2), libass 0.17.5 and libunibreak 6.1; cports' sums
+# X11g: Movies -- mpv 0.42.0 (libmpv) on libplacebo 7.387.0 (fast_float 8.0.2), libass 0.17.5 and libunibreak 6.1; cports' sums (mpv 0.42.0, libplacebo 7.387.0: Alpine 3.25's, X28h)
 pkg/libunibreak https://github.com/adah1972/libunibreak/releases/download/libunibreak_6_1/libunibreak-6.1.tar.gz sha256:cc4de0099cf7ff05005ceabff4afed4c582a736abc38033e70fdac86335ce93f
 pkg/libass https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.gz sha256:caab4b993dd7be6187c55623b789ed75dddefea6e65938af134637c732fe094a
-pkg/libplacebo https://code.videolan.org/videolan/libplacebo/-/archive/v7.360.1/libplacebo-v7.360.1.tar.gz sha256:14c0a99f4b01557ec9826ce6b1d52f6de21be274ba03fd5aab7307f18766dc39
+pkg/libplacebo https://code.videolan.org/videolan/libplacebo/-/archive/v7.387.0/libplacebo-v7.387.0.tar.gz sha256:3bf5d72786682c194387c33d563872f6bfe202a9816f9dde6535a31a9b2e0d74
 pkg/fast_float https://github.com/fastfloat/fast_float/archive/v8.0.2.tar.gz sha256:e14a33089712b681d74d94e2a11362643bd7d769ae8f7e7caefe955f57f7eacd
-pkg/mpv https://github.com/mpv-player/mpv/archive/v0.41.0.tar.gz sha256:ee21092a5ee427353392360929dc64645c54479aefdb5babc5cfbb5fad626209
+pkg/mpv https://github.com/mpv-player/mpv/archive/v0.42.0.tar.gz sha256:bcfebbfa2b65a6d88dc97ea18117831072373e38b5785a2afb874ed4df5070dd
 # Movies' VA-API (mpv's drm feature): libdisplay-info 0.3.0 (MIT) and hwdata 0.408 (GPL-2.0-or-later; its pnp.ids
 # for libdisplay-info's build); cports' sums
 pkg/libdisplay-info https://gitlab.freedesktop.org/emersion/libdisplay-info/-/archive/0.3.0/libdisplay-info-0.3.0.tar.gz sha256:2b467e3336aec63819d6aca28d7310d3dc7415b2b3a3c3a5aec9d3727053c078
