@@ -23,7 +23,7 @@ import os, shutil, subprocess, sys, tarfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import fetch, hostw, mesaclc, rust  # noqa: E402
+import fetch, hostw, mesaclc, pkg, rust  # noqa: E402
 
 VERSION = '0.73.2'
 TOOLS = {'bindgen': ('bindgen-cli', VERSION, 'bindgen'), 'cbindgen': ('cbindgen', '0.29.4', 'cbindgen')}
@@ -60,6 +60,11 @@ def build(tool='bindgen'):
     with tarfile.open(crate) as tf:
         tf.extractall(obj, filter='data')
     src = os.path.join(obj, '%s-%s' % (crate_name, version))
+    recipe = os.path.join(os.path.dirname(HERE), 'recipes', crate_name)     # (cbindgen's Cargo.lock: X28h)
+    for p in sorted(os.listdir(recipe)) if os.path.isdir(recipe) else []:
+        if p.endswith('.patch'):
+            pkg.run([os.path.join(hostw.BIN, 'busybox.exe'), 'patch', '-p1', '-i', os.path.join(recipe, p)], src,
+                    pkg.tool_env(), os.path.join(obj, 'patch.log'))
     for f in ('rust-toolchain.toml', 'rust-toolchain'):  # (cbindgen's names a toolchain rustup would fetch)
         if os.path.exists(os.path.join(src, f)):
             os.remove(os.path.join(src, f))

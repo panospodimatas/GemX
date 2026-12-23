@@ -66,6 +66,7 @@ VERSIONS = {'sqlite-autoconf-3550000': '3.55.0', 'scintilla567': '5.6.7', 'lexil
 # holes that do not reach GemX's build of a part: (GemX's name, CVE) -> why
 NOT_AFFECTED = {
     ('mpv', 'CVE-2026-123095'): 'in mpv\'s ytdl_hook Lua script: GemX builds mpv with -Dlua=disabled',
+    ('librsvg', 'CVE-2026-96889'): 'fixed in 2.62.4 (its bug #1241, RUSTSEC-2026-0305); Debian went on to 2.63.2',
 }
 HOST = ('host', 'host/', 'llvm', 'crates-host', 'msys2', 'rust-')   # only the Windows build host runs these
 
