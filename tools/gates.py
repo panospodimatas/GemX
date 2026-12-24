@@ -86,7 +86,7 @@ AREAS = [
     ('tools/rust.py', GTK),
     ('tools/userland.py', 'base0 lib0 usr0 sec0 gem0o ' + GUI), ('tools/licenses.py', 'base0 iso0'), ('tools/userland.list', 'base0 lib0 usr0 sec0 time0'), ('tests/qemu/time0.py', 'time0'), ('recipes/chrony/', 'time0'),
     # INIT and its services
-    ('init/update.c', 'upd0 base0 inst0 bios1 bios2 mac1'), ('init/sysinstall.c', 'inst0 bios1 grow0 wel0'), ('init/mediad.c', 'usb0 desk0'), ('init/account.c', 'usr0 base0'),
+    ('init/update.c', 'upd0 base0 inst0 bios1 bios2 mac1'), ('init/sysinstall.c', 'inst0 bios1 grow0 wel0'), ('init/mediad.c', 'usb0 usr0 desk0 atari0'), ('init/account.c', 'usr0 base0'),
     ('init/admind.c', 'usr0 base0 inst0 grow0'), ('init/doas.c', 'usr0 base0'), ('init/sandbox.c', 'sec0 app0 app1 gl0'), ('init/sysseal', 'sec0 base0 upd0'),
     ('init/sessiond.c', 'gem0f usr0 base0 wel0'), ('init/settings/', 'net0 gem0m gem0l desk0 time0'),
     ('init/', 'base0 usr0 sec0 upd0 usb0 net0 gem0f iso0 inst0 time0'),

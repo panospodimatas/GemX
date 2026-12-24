@@ -12,7 +12,7 @@
  * /run/session.sock (root's, _gem's group's to connect to: the peer's uid checked, SO_PEERCRED) --
  * "LOGIN name", then the password, a line each, answered "OK" or "NO" (a wrong one after a second's
  * wait); "SHUTDOWN" and "RESTART" end the machine (INIT's control socket).  When LOGIN.PRG ends with
- * a person accepted, the person's session starts: the devices and /run/gem theirs, a new global
+ * a person accepted, the person's session starts: the devices, /run/gem and what is in /Media theirs, a new global
  * memory (a memfd, GEMX_GLOBAL_FD: libtos maps it in every process of the session), GEM.PRG as them
  * in their home, its output in /var/log/gem.log.  When their GEM.PRG ends (the Desktop's Log out,
  * or Shut down), every process of theirs is ended, the devices go back to root, and the login form
@@ -54,6 +54,7 @@
 
 #define SOCK		"/run/session.sock"
 #define INIT_CTL	"/run/init.ctl"
+#define MEDIAD		"/run/mediad.sock"
 #define LOGIN_INF	"/var/db/gem/LOGIN.INF"
 #define GEM		"/System/GEM/libexec/GEM.PRG"
 #define LOGIN		"/System/GEM/libexec/LOGIN.PRG"
@@ -336,6 +337,24 @@ static void init_says(const char *cmd)
 	if (s >= 0 && connect(s, (struct sockaddr *)&sa, sizeof(sa)) == 0 && dprintf(s, "%s\n", cmd) > 0 &&
 	    read(s, r, sizeof(r)) >= 0)
 		;
+	if (s >= 0)
+		close(s);
+}
+
+/* the person's session about to start: the sticks and discs in /Media made theirs (mediad's "session"), before their
+ * Desktop looks; with no mediad yet, it mounts them as theirs when it comes */
+static void media_to_person(void)
+{
+	struct sockaddr_un sa = { .sun_family = AF_UNIX };
+	struct timeval tv = { .tv_sec = 15 };	/* (a slow stick's last writes) */
+	int s = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
+	char r[64];
+
+	snprintf(sa.sun_path, sizeof(sa.sun_path), "%s", MEDIAD);
+	if (s >= 0 && setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv)) == 0 &&
+	    connect(s, (struct sockaddr *)&sa, sizeof(sa)) == 0 &&
+	    (dprintf(s, "session\n") < 0 || read(s, r, sizeof(r)) <= 0))
+		say("%s: no answer", MEDIAD);
 	if (s >= 0)
 		close(s);
 }
@@ -642,6 +661,7 @@ int main(void)
 		me.pw_dir = strdup(pw->pw_dir);
 		me.pw_shell = strdup(pw->pw_shell);
 		console_to(me.pw_uid, me.pw_gid);
+		media_to_person();
 		int global = global_memory();
 		if (global < 0)
 			say("no global memory for %s: %s", who, strerror(errno));

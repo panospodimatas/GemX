@@ -16,6 +16,9 @@
 #     applications; admind refuses bob's own password (not an admin);
 #   - the gate person logs out (shel_write's partial shutdown, the Desktop's Log out): their programs
 #     ended, the devices _gem's again, the login form again; bob logs in: his session, the devices his;
+#   - a USB stick in place since the machine's start, mounted before anyone logged in (X28e): the person's who logs
+#     in, to write on -- the gate person's, then bob's (and no more the gate person's); the gate person's floppy image
+#     in drive A: taken out before bob's session;
 #   - admind's account actions: the gate person (an admin) makes bob an admin, then not;
 #   - doas (X28g, admind's RUN), on a terminal (ssh -tt): the gate person's command as root, in their folder, its
 #     exit code theirs, Ctrl-C passed on, each logged by admind; a wrong password and bob's own refused, bob with
@@ -27,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, 'tools'))
-import base0, gem0a, gemx, mkdisk  # noqa: E402
+import atari0, base0, fat, gem0a, gemx, mkdisk  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'usr0')
 PW_GATE, PW_BOB = mkdisk.GATE_PASSWORD, 'bob-Secret-3'
@@ -37,6 +40,8 @@ ADMIN = '~/gemt/admintest'
 DEVICES = 'stat -f %u /dev/dri/card0 /dev/input/event*'
 # the person's GEM programs still running (none after a log out)
 GEMPROCS = 'for p in /proc/[0-9]*; do [ "$(stat -f %%Su $p 2>/dev/null)" = %s ] && readlink $p/exe; done | grep -ci "\\.prg$"'
+
+STICK = '/Media/USRSTICK'
 
 checks = []
 
@@ -99,6 +104,13 @@ def owners():
     return set(o.split()) if r == 0 else {'?'}
 
 
+def stick_owner():
+    """the uid the stick's mounted as (/proc/mounts), '' when it is not mounted"""
+    r, o = base0.ssh('grep " %s " /proc/mounts' % STICK, user='bob', timeout=30)
+    u = re.search(r'[ ,]uid=(\d+)', o)
+    return u.group(1) if u else '0' if o.strip() else ''
+
+
 def build():
     gout = os.path.join(gemx.OUT, 'gem')
     gemx.gem()
@@ -117,6 +129,12 @@ def main(argv):
         sys.exit('usr0: no %s (py -I tools\\mkdisk.py base0)' % src)
     os.makedirs(OUT, exist_ok=True)
     progs = build()
+    os.makedirs(atari0.OUT, exist_ok=True)
+    mat, progs['floppyt'] = atari0.build()
+    progs['FILES.ST'] = os.path.join(mat, 'FILES.ST')
+    hello, stick = os.path.join(OUT, 'HELLO.TXT'), os.path.join(OUT, 'stick.img')
+    open(hello, 'wb').write(b'hello from the stick\n')
+    fat.make(stick, 32, 'USRSTICK', {'HELLO.TXT': hello})
     disk = os.path.join(base0.OUT, 'run.img')
     shutil.copyfile(src, disk)
     shutil.copy(base0.VARS, os.path.join(base0.OUT, 'efivars.fd'))
@@ -130,7 +148,7 @@ def main(argv):
         check('GEM.OFF: INIT ready', m.wait_for(r'^GemX INIT: ready$', 120), '%.1f s' % (time.time() - m.t0))
         check('GEM.OFF: SSH', base0.ssh_ready())
         base0.ssh('mkdir -p ~/gemt')
-        check('admintest and logout copied to ~/gemt', all(gem0a.put(p, 'gemt/' + n) for n, p in progs.items()))
+        check('%s copied to ~/gemt' % ', '.join(progs), all(gem0a.put(p, 'gemt/' + n) for n, p in progs.items()))
         r, key = base0.ssh('cat ~/.ssh/authorized_keys')
         steps = [admin('ACCOUNT add bob -r Bob', PW_BOB + '\n'), admin('ACCOUNT key bob', key.strip() + '\n'),
                  admin('WRITE LOGIN.INF', '; usr0: the login form, no autologin\n'), admin('DELETE GEM.OFF')]
@@ -167,7 +185,9 @@ def main(argv):
         m.kill()
 
     # ---- GEM on: the login form ----
-    m = base0.Machine(disk, 16, gem=True)
+    m = base0.Machine(disk, 16, gem=True, extra=[
+        '-device', 'qemu-xhci,id=xhci', '-drive', 'file=%s,format=raw,if=none,id=stick' % stick.replace(os.sep, '/'),
+        '-device', 'usb-storage,bus=xhci.0,drive=stick,removable=on'])
 
     def type_text(text):
         for ch in text:
@@ -223,6 +243,8 @@ def main(argv):
         base0.png_from_ppm(os.path.join(OUT, 'login.ppm'), os.path.join(OUT, 'login.png'))
         o = owners()
         check("the console's devices _gem's while the form shows (%s)" % ', '.join(sorted(o)), o == {'92'})
+        u = stick_owner()
+        check('a stick in since the start: mounted while the form shows, not _gem\'s (uid %s)' % u, u not in ('', '92'))
         people, refused = log_in('gate', PW_GATE, wrong='wrong-one')
         check('the login form lists gate and bob (%s)' % ', '.join(people), 'gate' in people and 'bob' in people)
         check('a wrong password refused', refused)
@@ -231,6 +253,12 @@ def main(argv):
         check("the gate person's Desktop started", 'DESKTOP: icon' in text, text[-300:])
         o = owners()
         check("the console's devices the gate person's (%s)" % ', '.join(sorted(o)), o == {'1000'})
+
+        r, out = base0.ssh('cat %s/HELLO.TXT; echo one > %s/gate.txt && echo written' % (STICK, STICK))
+        u = stick_owner()
+        check('the stick the gate person\'s (uid %s), written on' % u, u == '1000' and 'hello' in out and 'written' in out, out)
+        r, out = base0.ssh('~/gemt/floppyt ~/gemt/FILES.ST; ls -A /Media/A | wc -l')
+        check('the gate person\'s floppy image in drive A:', 'FLOPPYT: ok' in out and out.split()[-1] != '0', out)
 
         # bob, over SSH (the gate's key, admind put it there)
         r, out = base0.ssh('id -un; (ls /home/gate) 2>&1; (echo x > /etc/network.inf) 2>&1; '
@@ -255,6 +283,15 @@ def main(argv):
         time.sleep(2)
         o = owners()
         check("the devices bob's (%s)" % ', '.join(sorted(o)), o == {'1001'})
+
+        r, out = base0.ssh('cat %s/gate.txt; echo two > %s/bob.txt && echo written; ls -A /Media/A | wc -l; '
+                           'printf "session\\n" | nc -U -N /run/mediad.sock' % (STICK, STICK), user='bob')
+        r, out2 = base0.ssh('(echo x > %s/gate2.txt) 2>&1' % STICK)
+        u = stick_owner()
+        check('the stick bob\'s (uid %s): what was on it, his file; the gate person writes there no more' % u,
+              u == '1001' and out.startswith('one\nwritten\n') and 'Permission denied' in out2, out + ' | ' + out2)
+        check('drive A: empty, the gate person\'s image out of it', re.search(r'^\s*0$', out, re.M), out)
+        check('mediad: "session" is root\'s alone', 'not yours' in out, out)
 
         # admind's account actions, asked by the gate person (an admin)
         r, out = admin('ACCOUNT admin bob yes')

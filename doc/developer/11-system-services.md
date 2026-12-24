@@ -130,6 +130,10 @@ mediad (`init/mediad.c`) mounts every file system of a removable disk -- a USB s
 -- under `/Media`, named by its label (else the device's name), for the person at the screen. Everything there is
 mounted `nosuid,nodev,noexec`: nothing on a stick runs. A disc is read-only. A disk that goes is unmounted.
 
+When someone logs in, what is in `/Media` already becomes theirs: sessiond sends mediad `session` (root's alone)
+before it starts their GEM, and mediad mounts each volume again as theirs. One that is still in use stays as it is.
+The last person's floppy image is taken out of drive A:.
+
 **How a program uses it.** A volume is a folder: list `/Media`, or read the mount table and keep the entries
 under `/Media/`, as the Desktop does (`gem/desktop/deskvol.c`). A bundle that runs in the sandbox needs the right
 `files.media` to see it ([Applications and bundles](#applications-and-bundles)). To eject one, send

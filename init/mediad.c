@@ -12,6 +12,11 @@
  * out) and unmounts a file system whose disk went.  A disk with a file system mounted already (the
  * machine's own) is left alone.
  *
+ * A session started, sessiond says so ("session" on the socket, root's alone) and waits for the answer: what was
+ * mounted before -- a stick in place since the machine's start, or since the last person's session -- becomes the
+ * new person's, mounted again as theirs; one in use stays as it is.  The last person's floppy image is not theirs:
+ * it is taken out of drive A:.
+ *
  * A disk's file systems: its partitions (GPT's, an MBR's), else the whole disk (a stick formatted with no
  * partition table).  Each one's kind is read from its first sectors.
  *
@@ -61,6 +66,7 @@ static struct mounted {
 	char path[160];			/* /Media/NAME */
 	char kind[12];
 	uid_t owner;
+	unsigned long flags;		/* the mount's */
 } mt[MAXM];
 static int nmt;
 static char left[MAXM][32];		/* a device ejected, or whose mount failed: alone until its disk goes */
@@ -225,13 +231,14 @@ static int probe(const char *dev, char *kind, size_t klen, char *label, size_t l
 	return 1;
 }
 
-/* the person at the screen: /run/gem's owner (sessiond gives it at log in); else uid 1000's */
+/* the person at the screen: /run/gem's owner (sessiond gives it at log in); else -- no one there, or the login
+ * form, which is _gem's, the system's own -- uid 1000's */
 static void person(uid_t *uid, gid_t *gid)
 {
 	struct stat st;
 	struct passwd *pw;
 
-	if (stat("/run/gem", &st) == 0 && st.st_uid != 0) {
+	if (stat("/run/gem", &st) == 0 && st.st_uid >= 1000) {
 		*uid = st.st_uid, *gid = st.st_gid;
 		return;
 	}
@@ -261,6 +268,18 @@ static int mounted_at(const char *dev)
 	return -1;
 }
 
+/* the options that make a volume of kind uid's ("": a file system with owners of its own, ext4) */
+static void owner_opts(const char *kind, uid_t uid, gid_t gid, char *opts, size_t len)
+{
+	opts[0] = 0;
+	if (!strcmp(kind, "vfat"))
+		snprintf(opts, len, "uid=%u,gid=%u,fmask=0133,dmask=0022,shortname=mixed,utf8=1", uid, gid);
+	else if (!strcmp(kind, "exfat") || !strcmp(kind, "ntfs3"))
+		snprintf(opts, len, "uid=%u,gid=%u,fmask=0133,dmask=0022,iocharset=utf8", uid, gid);
+	else if (!strcmp(kind, "iso9660"))
+		snprintf(opts, len, "uid=%u,gid=%u", uid, gid);
+}
+
 static void mount_one(const char *disk, const char *dev)
 {
 	char kind[12], label[40], name[48], path[160], opts[128];
@@ -278,14 +297,8 @@ static void mount_one(const char *disk, const char *dev)
 	snprintf(path, sizeof(path), MEDIA "/%s", name);
 	for (int k = 2; stat(path, &st) == 0 && k < 10; k++)	/* two sticks named alike */
 		snprintf(path, sizeof(path), MEDIA "/%s %d", name, k);
-	opts[0] = 0;
-	if (!strcmp(kind, "vfat"))
-		snprintf(opts, sizeof(opts), "uid=%u,gid=%u,fmask=0133,dmask=0022,shortname=mixed,utf8=1", uid, gid);
-	else if (!strcmp(kind, "exfat") || !strcmp(kind, "ntfs3"))
-		snprintf(opts, sizeof(opts), "uid=%u,gid=%u,fmask=0133,dmask=0022,iocharset=utf8", uid, gid);
-	else if (!strcmp(kind, "iso9660"))
-		snprintf(opts, sizeof(opts), "uid=%u,gid=%u", uid, gid), flags |= MS_RDONLY;
-	if (!strncmp(dev, "sr", 2))
+	owner_opts(kind, uid, gid, opts, sizeof(opts));
+	if (!strcmp(kind, "iso9660") || !strncmp(dev, "sr", 2))
 		flags |= MS_RDONLY;
 	char devpath[48];
 	snprintf(devpath, sizeof(devpath), "/dev/%s", dev);
@@ -306,6 +319,7 @@ static void mount_one(const char *disk, const char *dev)
 	snprintf(m->path, sizeof(m->path), "%s", path);
 	snprintf(m->kind, sizeof(m->kind), "%s", kind);
 	m->owner = uid;
+	m->flags = flags;
 	say("%s (%s) on %s, uid %u's%s", dev, kind, path, uid, flags & MS_RDONLY ? ", read-only" : "");
 }
 
@@ -349,6 +363,45 @@ static int unmount(int k, int flags)
 	say("%s off %s", mt[k].dev, mt[k].path);
 	mt[k] = mt[--nmt];
 	return 0;
+}
+
+/* a session started: what is mounted already, the person's (the head of this file).  The kernel has no other way
+ * to change FAT's owner than to mount it again. */
+static void session(void)
+{
+	uid_t uid;
+	gid_t gid;
+
+	person(&uid, &gid);
+	for (int k = nmt - 1; k >= 0; k--) {
+		struct mounted *m = &mt[k];
+		char opts[128], devpath[48];
+
+		if (m->owner == uid)
+			continue;
+		if (!strcmp(m->path, FLOPPY)) {
+			if (unmount(k, 0) != 0)
+				say("%s: still uid %u's: %s", FLOPPY, m->owner, strerror(errno));
+			continue;
+		}
+		owner_opts(m->kind, uid, gid, opts, sizeof(opts));
+		if (opts[0]) {
+			snprintf(devpath, sizeof(devpath), "/dev/%s", m->dev);
+			if (umount2(m->path, 0) != 0) {
+				say("%s: still uid %u's: %s", m->path, m->owner, strerror(errno));
+				continue;
+			}
+			if (mount(devpath, m->path, m->kind, m->flags, opts) != 0) {
+				say("%s: not mounted again: %s", m->path, strerror(errno));
+				rmdir(m->path);
+				leave(m->dev);
+				mt[k] = mt[--nmt];
+				continue;
+			}
+		}
+		m->owner = uid;
+		say("%s now uid %u's", m->path, uid);
+	}
 }
 
 /* a disk gone, or its disc taken out: its file systems unmounted (lazily: nothing left to write to) */
@@ -560,7 +613,7 @@ static void floppy(int fd, long off, uid_t who, char *ans, size_t alen)
 	snprintf(ans, alen, "ok");
 }
 
-/* "eject /Media/NAME" from its owner, an admin or root; "floppy OFFSET" with an image (D32) */
+/* "eject /Media/NAME" from its owner, an admin or root; "floppy OFFSET" with an image (D32); "session", sessiond's */
 static void request(int c)
 {
 	char buf[256], ans[128] = "not a request";
@@ -580,6 +633,10 @@ static void request(int c)
 	if (fd >= 0 && !strncmp(buf, "floppy ", 7) &&
 	    getsockopt(c, SOL_SOCKET, SO_PEERCRED, &cr, &cl) == 0) {
 		floppy(fd, atol(buf + 7), cr.uid, ans, sizeof(ans));
+	} else if (!strcmp(buf, "session") && getsockopt(c, SOL_SOCKET, SO_PEERCRED, &cr, &cl) == 0) {
+		if (cr.uid == 0)
+			session();
+		snprintf(ans, sizeof(ans), cr.uid == 0 ? "ok" : "not yours");
 	} else if (getsockopt(c, SOL_SOCKET, SO_PEERCRED, &cr, &cl) == 0 && !strncmp(buf, "eject ", 6)) {
 		int k = -1;
 
