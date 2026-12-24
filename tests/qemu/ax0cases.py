@@ -24,7 +24,7 @@
 # code-complete-mouse: GemX's own (on Windows the list is Scintilla's own window): a row picked by a click, another,
 # Return completes with it (a double click: GEM's, clicks 2 -- the injected presses come too far apart for one)
 
-COMMIT = '83fb74d6960b19575ab23df9fbea32c72ae9838d'
+COMMIT = '018ef7500f03e74d4740825476534429e6ff7320'
 
 CASES = [{'absent': [],
   'arg': ['t-code.c'],

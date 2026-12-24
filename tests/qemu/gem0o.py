@@ -65,6 +65,13 @@ def log(pattern, secs=60, count=1, after=0):
     return text
 
 
+def looks(console, after):
+    """the log once both consoles have the look console and Notepad has said its own: each program restyles itself
+    when it is told, in no order (on TCG Notepad's line came after both consoles', 2026-12-23)"""
+    log(console, 40, count=2, after=after)
+    return log(r'NOTEPAD: look .*\n', 40, after=after)
+
+
 def near(got, want, by=2):
     """rrggbb against rrggbb, each channel within by: the VDI's colours are permille (vs_color), 0x0a through 39
     comes back 0x09"""
@@ -232,7 +239,7 @@ def main(argv):
               near(got[0], AMBER['ground']) and near(got[1], AMBER['term']) and near(got[2], AMBER['term']), str(got))
         at = len(text)
         click(int(ok.group(1)), int(ok.group(2)))
-        text = log(r'CONSOLE: look %s' % FONT2, 40, count=2, after=at)
+        text = looks(r'CONSOLE: look %s' % FONT2, at)
         check('OK: the Desktop saved them (mono %s, colors %s)' % (FONT2, SCHEME2),
               re.search(r'DESKTOP: appearance .*, mono %s, colors %s$' % (re.escape(FONT2), SCHEME2), text[at:], re.M),
               text[at:][-400:])
@@ -266,7 +273,7 @@ def main(argv):
         click(*schemes['theme'])
         text = log(r'DESKTOP: appearance: preview theme', 20, after=at)
         click(int(ok.group(1)), int(ok.group(2)))
-        text = log(r'CONSOLE: look %s, cells \d+x\d+, colors \(theme\)' % FONT2, 40, count=2, after=at)
+        text = looks(r'CONSOLE: look %s, cells \d+x\d+, colors \(theme\)' % FONT2, at)
         r, inf = base0.ssh('cat ~/.config/gemx/THEME.INF', timeout=30)
         check('THEME.INF: no colors line (the theme\'s own), mono-font kept',
               not re.search(r'^colors\b', inf, re.M) and 'mono-font = %s' % FONT2 in inf, inf)
@@ -280,7 +287,7 @@ def main(argv):
         # all as nothing chosen: settheme --mono "" "" (the font's way back)
         at = len(text)
         base0.ssh('%ssettheme --mono "" ""' % T, timeout=30)
-        text = log(r'CONSOLE: look Fira Code 10, cells 8x16', 40, count=2, after=at)
+        text = looks(r'CONSOLE: look Fira Code 10, cells 8x16', at)
         time.sleep(3)
 
         # the font and the scheme, once
@@ -291,7 +298,7 @@ def main(argv):
         r, inf = base0.ssh('cat ~/.config/gemx/THEME.INF', timeout=30)
         check("THEME.INF: mono-font and colors (Appearance's keys)",
               'mono-font = %s' % FONT in inf and 'colors = %s' % SCHEME in inf, inf)
-        text = log(r'CONSOLE: look Liberation Mono 12', 40, count=2, after=at)
+        text = looks(r'CONSOLE: look Liberation Mono 12', at)
         np = re.escape('NOTEPAD: look Liberation Mono 12, colors night, ground %(ground)s ink %(ink)s keyword %(keyword)s'
                        % NIGHT)
         check("Notepad: restyled at once -- Liberation Mono 12, Night's ground, ink and keywords",
@@ -315,7 +322,7 @@ def main(argv):
         # back to the theme's own
         at = len(text)
         r, out = base0.ssh('%ssettheme --mono "" ""' % T, timeout=30)
-        text = log(r'CONSOLE: look Fira Code 10, cells 8x16', 40, count=2, after=at)
+        text = looks(r'CONSOLE: look Fira Code 10, cells 8x16', at)
         back = re.findall(r'CONSOLE: look (.*)$', text[at:], re.M)
         check("the theme's own again: both consoles Fira Code 10 in 8x16 cells, black on white",
               len(back) >= 2 and all(s.startswith('Fira Code 10, cells 8x16, colors (theme), ground ffffff ink 000000')
