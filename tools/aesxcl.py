@@ -27,6 +27,7 @@
 # own font and colours in aes_obfont.h, children drawn within their parent): libaes.so.0 from tools/gemx.py gem.
 # Everything goes to out\gemx\aesxcl (lib, include, bin, demos), or to AESXCL_BUILD's out and obj (a build apart:
 # AES-X's own, which writes nothing of GemX's; 'aes' there gives it this tree's libaes to link with).
+import importlib.util
 import hashlib, os, shutil, subprocess, sys, tarfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -34,7 +35,8 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import gemx, hostw, pkg  # noqa: E402
 
-COMMIT = '018ef7500f03e74d4740825476534429e6ff7320'  # AES-X's commit (branch a3: gxPascal's SysUtils, Classes and Generics.Collections filled up, Contnrs; the AI view gives a TCodeEdit's text; B14a, TCodeEdit's fonts and colour schemes -- ax_colors.c's NAME.colors, ax_code_set_colors, ax_set_font honoured, AX_FDFIXEDPITCHONLY; TCodeEdit scrolled by the window's own slider when it fills the window's edge)
+COMMIT = 'a0f7a5931141ee51fc1adae6b7cd78e90333246f'  # AES-X's commit (branch a3: gxBasic's VB6 events and AESXCL's
+# for them, gxPascal's groups 3-4, zlib-ng and SQLite in libnprt.a, the indexed members set by name)
 AX_REPO = os.environ.get('AESXCL_REPO', os.path.join(os.path.expanduser('~'), 'ClaudeSpace', 'AES-X'))
 BUILD = os.environ.get('AESXCL_BUILD')
 OUT = os.path.join(BUILD, 'out') if BUILD else os.path.join(gemx.OUT, 'aesxcl')
@@ -335,6 +337,14 @@ GX_HEADERS = (('gxrt', ['lang/src/gxrt/gxrt.h', 'lang/src/gxrt/gxrt.inl']), ('np
               ('', ['lang/src/bgi/graphics.h']))
 
 
+def third(top):
+    """the C libraries libnprt.a carries, AES-X's own list of them (lang/src/third/third.py): [(name, sources, flags)]"""
+    spec = importlib.util.spec_from_file_location('third', os.path.join(top, 'lang', 'src', 'third', 'third.py'))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.groups('linux')                # (GemX's kit too)
+
+
 def gx():
     """lib/libgxrt.a, libnprt.a, libbgi.a, libgx.a, libgxbasic.a, libgxpgui.a and their headers (include/gxrt, nprt,
     osapp, ncomp, graphics.h): gxbasic's and gxpascal's C -- made on Windows with -T gemx-x64 -- compiled with them"""
@@ -356,10 +366,14 @@ def gx():
         for p in parts:
             f = os.path.join(top, *p.split('/'))
             srcs += [os.path.join(f, s) for s in sorted(os.listdir(f)) if s.endswith('.c')] if os.path.isdir(f) else [f]
+        todo = [(s, []) for s in srcs]
+        if name == 'nprt':                  # (gxPascal's group 4: zlib-ng and SQLite, linked when used)
+            for _, tsrcs, tflags in third(top):
+                todo += [(s, tflags) for s in tsrcs]
         objs = []
-        for s in srcs:
+        for s, own in todo:
             o = os.path.join(obj, os.path.relpath(s, top).replace(os.sep, '_')[:-2] + '.o')
-            gemx.cc(env, fl + ['-c', s, '-o', o], os.path.relpath(s, top))
+            gemx.cc(env, fl + own + ['-c', s, '-o', o], os.path.relpath(s, top))
             objs.append(o)
         a = os.path.join(ld, 'lib%s.a' % name)
         if os.path.exists(a):

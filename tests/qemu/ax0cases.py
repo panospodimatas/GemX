@@ -24,7 +24,7 @@
 # code-complete-mouse: GemX's own (on Windows the list is Scintilla's own window): a row picked by a click, another,
 # Return completes with it (a double click: GEM's, clicks 2 -- the injected presses come too far apart for one)
 
-COMMIT = '018ef7500f03e74d4740825476534429e6ff7320'
+COMMIT = 'a0f7a5931141ee51fc1adae6b7cd78e90333246f'
 
 CASES = [{'absent': [],
   'arg': ['t-code.c'],
@@ -360,7 +360,8 @@ CASES = [{'absent': [],
   'expect': ['~total: 62 components (0 not made), 675 members:',
              '~missing 0, bad 0, readonly 0, differs 0',
              '~TRadioGroup            TRadioGroup    11 members: ok 11',
-             '~TSelectDirectoryDialog TSelectDirectoryDialog  5 members: ok 4'],
+             '~TSelectDirectoryDialog TSelectDirectoryDialog  5 members: ok 4',
+             'indexed: set ok, bad index ok'],
   'name': 'descriptors',
   'script': 'wait:2500;wshot:t-desc.png;close'},
  {'absent': [],
@@ -453,6 +454,7 @@ CASES = [{'absent': [],
              'language changed: de',
              'word: TXT_NO_SUCH_WORD',
              'created: 28 components, list 4, combo "Hello", memo "Greetings appear here."',
+             'indexed: Cells "x" ItemText "new" Keys "First" Values "Grace"',
              'greeted: Hello, World! x1 (from Button1)',
              'upper case: 1',
              'greeted: HELLO, WORLD! x1 (from Button1)',

@@ -42,6 +42,7 @@ OUT = os.path.join('D:\\claudelocal', 'gemx', ('out-cpu' if CPU else 'out-mem' i
                    if ARCH == 'x86_64' else 'out-' + ARCH + ('-lane%d' % LANE if LANE else ''), 'base0')
 PORT = {'x86_64': 2239 if CPU else 2238 if MEM else 2231, 'aarch64': 2241, 'i386': 2261, 'riscv64': 2271,
         'riscv32': 2281}.get(ARCH, 2251) + 100 * LANE  # (beside an x86 gate: their own ports)
+PORT += int(os.environ.get('GEMX_PORTS') or 0)  # (GEMX_PORTS=1000: other ports, when another program has these)
 # X18: 32-bit ARM on QEMU's virt (a Cortex-A7, virtio on MMIO) or a Pi (raspi2b: the SD card, USB's network);
 # QEMU runs no Pi firmware, so slot A's kernel (beside the disk) and the board's device tree are given to it
 BOARD = os.environ.get('BASE0_BOARD', 'virt') if ARCH == 'arm' else None
