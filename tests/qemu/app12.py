@@ -124,7 +124,10 @@ def main(argv):
         check('at its end, High follows by itself', re.search(r'^MUSIC: ended 0$', text[n1:], re.M) and
               re.search(r'^MUSIC: playing \S+02 high\.ogg: High by Ada, [\d.]+ s, vorbis$', text[n1:], re.M),
               text[-400:])
-        text = wait_log(log, r'^MUSIC: at 1 s', 30, len(text) - 1)
+        # (from High's own line: its "at 1 s" can be in what was read already -- looked for after that, it was the next
+        # song's, and the key came a song late)
+        high = re.search(r'^MUSIC: playing \S+02 high\.ogg', text, re.M)
+        text = wait_log(log, r'^MUSIC: at 1 s', 30, high.start() if high else len(text))
         n2 = len(text)
         m.keys('ctrl', 'right', hold=0.1 * base0.SLOW)     # (under TCG a short press can go unseen while it decodes)
         text = wait_log(log, r'^MUSIC: playing \S+middle\.m4a: Middle by Grace', 30, n2)
