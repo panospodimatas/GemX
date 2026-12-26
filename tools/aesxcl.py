@@ -35,8 +35,9 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import gemx, hostw, pkg  # noqa: E402
 
-COMMIT = '376fe905e436c28e35b89e2915fab4731233c947'  # AES-X's commit (branch a3: gxBasic's VB6 events and AESXCL's
-# for them, gxPascal's groups 3-4 and Sockets, zlib-ng and SQLite in libnprt.a, the indexed members set by name)
+COMMIT = 'ed59b966f7ab6b8ad14e1a2e69ac82d5d215bd1e'  # AES-X's commit (branch a3: gxBasic's VB6 events and AESXCL's
+# for them, gxPascal's groups 3-4, Sockets and HTTP client, zlib-ng and SQLite in libnprt.a, the indexed members set
+# by name)
 AX_REPO = os.environ.get('AESXCL_REPO', os.path.join(os.path.expanduser('~'), 'ClaudeSpace', 'AES-X'))
 BUILD = os.environ.get('AESXCL_BUILD')
 OUT = os.path.join(BUILD, 'out') if BUILD else os.path.join(gemx.OUT, 'aesxcl')
