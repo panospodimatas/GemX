@@ -580,20 +580,23 @@ static void words_now(void)
 }
 
 /* the time now where the machine is: /etc/localtime, admind's link to a zone, may change while GEM runs, and musl keeps
- * the zone it read by its name -- so for this moment TZ names the zone's file itself */
+ * the zone it read by its name -- so when the link goes to another file, TZ names that file for a moment and the
+ * zone is read anew.  Only then: a changing environment is no thread's to read (a crash, 2026-12-26) */
 static void local_now(struct tm *tm)
 {
+    static char last[PATH_MAX];             /* the zone's file, as musl has it */
     time_t t = time(NULL);
     char zone[PATH_MAX];
-    if (getenv("TZ") || !realpath("/etc/localtime", zone)) {
-        localtime_r(&t, tm);
-        return;
+    if (!realpath("/etc/localtime", zone))
+        strcpy(zone, "UTC0");               /* no link: the machine has no zone */
+    if (!getenv("TZ") && strcmp(zone, last)) {
+        snprintf(last, sizeof(last), "%s", zone);
+        setenv("TZ", zone, 1);
+        tzset();
+        unsetenv("TZ");                     /* (the programs GEM starts: the machine's zone, as before) */
+        tzset();
     }
-    setenv("TZ", zone, 1);
-    tzset();
     localtime_r(&t, tm);
-    unsetenv("TZ");                         /* (the programs GEM starts: the machine's zone, as before) */
-    tzset();
 }
 
 /* the time as the person writes it: _IDT's bit 12 24 hours (none set: 24), else 12 with am and pm */

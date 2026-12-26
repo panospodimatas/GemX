@@ -12,10 +12,13 @@
  *	check on standard output; it ends with 42 when every check passed, else 1.
  */
 #include <sys/stat.h>
+#include <sys/wait.h>
 #include <fcntl.h>
+#include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <unistd.h>
 
 #include <basepage.h>
@@ -391,6 +394,44 @@ sys_calls(void)
 	(void)x;
 }
 
+/* a thread's calls while the program changes its environment, as the VDI's pointer thread in GEM.PRG: a call that is
+ * not the clock's reads nothing there (each was given the local time first, TZ read: a rare crash, 2026-12-26) */
+static void *
+caller(void *stop)
+{
+	while (!__atomic_load_n((int *)stop, __ATOMIC_RELAXED))
+		(void)Sremote(4, 0, 0, 0);
+	return NULL;
+}
+
+static void
+threads(void)
+{
+	int st = -1;
+	pid_t pid;
+
+	fflush(stdout);
+	if ((pid = fork()) == 0) {			/* its own process: a crash is its answer */
+		static int stop;
+		pthread_t t;
+		time_t end = time(NULL) + 5;
+
+		if (pthread_create(&t, NULL, caller, &stop))
+			_exit(1);
+		while (time(NULL) < end)
+			for (int k = 0; k < 1000; k++) {
+				setenv("TZ", "/System/share/zoneinfo/Europe/Athens", 1);
+				unsetenv("TZ");
+			}
+		__atomic_store_n(&stop, 1, __ATOMIC_RELAXED);
+		pthread_join(t, NULL);
+		_exit(0);
+	}
+	if (pid > 0)
+		waitpid(pid, &st, 0);
+	check("a thread's calls while the environment changes", st, 0);
+}
+
 static void
 devices(void)
 {
@@ -416,7 +457,7 @@ main(int argc, char **argv)
 			{ "basepage", basepage }, { "files", files }, { "cases", cases },
 			{ "folders", folders }, { "memory", memory }, { "children", children },
 			{ "console", console }, { "devices", devices }, { "shutdown", power_off },
-			{ "system", sys_calls },
+			{ "system", sys_calls }, { "threads", threads },
 		};
 		for (int i = 2; i < argc; i++)
 			for (size_t k = 0; k < sizeof(parts) / sizeof(parts[0]); k++)
@@ -434,6 +475,7 @@ main(int argc, char **argv)
 	console();
 	devices();
 	sys_calls();
+	threads();
 
 	/* Setexc and Supexec, a program's own since the GEM libraries (534f17f): the vectors are kept by
 	 * libtos, Supexec's routine is called as the user's */

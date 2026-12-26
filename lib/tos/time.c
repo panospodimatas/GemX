@@ -64,6 +64,11 @@ long tos_clock(const long *a)
 {
 	uint16_t tm16, date;
 
+	/* every GEMDOS number not another part's comes here: the time worked out for the clock's own alone.  It
+	 * reads TZ in the environment, which no other call may do behind the program's back (a call on a thread,
+	 * the VDI's pointer's, met GEM.PRG's setenv and ended it, 2026-12-26) */
+	if (a[0] < 0x2a || a[0] > 0x2d)
+		return EINVFN;
 	tos_dostime(time(NULL), &tm16, &date);
 	switch (a[0]) {
 	case 0x2a:			/* Tgetdate */
