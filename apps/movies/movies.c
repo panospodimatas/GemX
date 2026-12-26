@@ -30,9 +30,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <unistd.h>
 
 #define TICK_MS 20
+#define EVENTS_MS 40                        /* (mpv's events: the longest at a time) */
 #define POS_MAX 1000                        /* the position bar's steps */
 
 static struct {
@@ -171,6 +173,13 @@ static void hms(double s, char *out, size_t n)
         snprintf(out, n, "%d:%02d", t / 60, t % 60);
 }
 
+static long long mono_ms(void)
+{
+    struct timespec t;
+    clock_gettime(CLOCK_MONOTONIC, &t);
+    return (long long)t.tv_sec * 1000 + t.tv_nsec / 1000000;
+}
+
 static void time_line(void)
 {
     char a[16], b[16], t[48];
@@ -197,9 +206,18 @@ static void title(void)
     }
 }
 
+/* mpv's events: the time line drawn once, after them, and EVENTS_MS at the most.  Drawn for each, a slow machine had
+ * the next position there before the line was drawn: the loop never ended while a file played, the window's keys and
+ * clicks waiting for its end. */
 static void events(void)
 {
+    int line = 0, n = 0;
+    long long from = mono_ms();
     for (;;) {
+        if (n++ && mono_ms() - from >= EVENTS_MS) {   /* the rest at the next tick, the window's own events first */
+            __atomic_store_n(&app.events_due, 1, __ATOMIC_RELEASE);
+            break;
+        }
         mpv_event *ev = mpv_wait_event(app.mpv, 0);
         if (ev->event_id == MPV_EVENT_NONE)
             break;
@@ -251,10 +269,10 @@ static void events(void)
                 app.at = *(double *)p->data;
                 if ((int)was != (int)app.at)
                     trace("at %d s, %d frames", (int)app.at, app.frames);
-                time_line();
+                line = 1;
             } else if (!strcmp(p->name, "duration")) {
                 app.duration = *(double *)p->data;
-                time_line();
+                line = 1;
             } else if (!strcmp(p->name, "pause")) {
                 app.paused = *(int *)p->data;
                 ax_set_caption(app.play, T(app.paused ? "TXT_PLAY" : "TXT_PAUSE"));
@@ -272,13 +290,15 @@ static void events(void)
             if (mpv_get_property(app.mpv, "time-pos", MPV_FORMAT_DOUBLE, &at) >= 0)
                 app.at = at;
             trace("playing from %.1f s", app.at);
-            time_line();
+            line = 1;
             break;
         }
         default:
             break;
         }
     }
+    if (line)
+        time_line();
 }
 
 /* mpv's frame drawn at the picture's size: 0xAARRGGBB (bgr0's in memory), its alpha made opaque */
