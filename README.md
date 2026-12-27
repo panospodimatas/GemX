@@ -2,7 +2,7 @@
 
 # 🖥️ GemX
 
-🌐 **Website: [panospodimatas.github.io/GemX](https://panospodimatas.github.io/GemX/)** · 🗺️ **[Roadmap](https://panospodimatas.github.io/GemX/#roadmap)**
+🌐 **Website: [gemxos.eu](https://gemxos.eu/)** · 🗺️ **[Roadmap](https://gemxos.eu/#roadmap)**
 
 The Atari's TOS, MiNT and GEM on the Linux kernel:
 
@@ -15,7 +15,7 @@ The Atari's TOS, MiNT and GEM on the Linux kernel:
 - Pre-emptive SMP
 - GPU 3D and accelerated video
 
-> 🚧 **There is no releasable distro yet, but it is coming very soon! Stay tuned!** [See what's coming.](https://panospodimatas.github.io/GemX/#roadmap)
+> 🚧 **There is no releasable distro yet, but it is coming very soon! Stay tuned!** [See what's coming.](https://gemxos.eu/#roadmap)
 
 ## 🛡️ Secure by default!
 
@@ -122,7 +122,7 @@ That floppy you've carried across five house moves? Keep it. It finally has some
 
 **After it: optional components.** Extras you add only if you want them, kept out of the base system. The first ones are `git`, Python, Perl, `lldb`, `strace`, `lsof`, `rsync`, `zip` and `unzip`, `zstd` and `tmux`, which Chimera Linux, too, keeps as add-ons. How components are delivered and installed gets decided once X28 is out.
 
-The roadmap is on the [website](https://panospodimatas.github.io/GemX/#roadmap); the plan in full is [doc/plan.html](doc/plan.html).
+The roadmap is on the [website](https://gemxos.eu/#roadmap); the plan in full is [doc/plan.html](doc/plan.html).
 
 ## 📜 Licence
 
