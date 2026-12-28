@@ -243,13 +243,18 @@ def png_from_ppm(src, dst):
     return dst
 
 
-def ssh(cmd, user='gate', extra=(), timeout=60):
-    """(exit code, output) of CMD run over SSH with the gate's key; the host key checked against
+def ssh_args(cmd, user='gate', extra=()):
+    """the command line that runs CMD over SSH with the gate's key; the host key checked against
     out\\base0\\known_hosts (made at the first connection)."""
-    args = [SSH, '-p', str(PORT), '-i', os.path.join(OUT, 'gate_key'), '-o', 'IdentitiesOnly=yes',
+    return [SSH, '-p', str(PORT), '-i', os.path.join(OUT, 'gate_key'), '-o', 'IdentitiesOnly=yes',
             '-o', 'UserKnownHostsFile=' + os.path.join(OUT, 'known_hosts').replace(os.sep, '/'),
             '-o', 'StrictHostKeyChecking=accept-new', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=%d' % (10 * SLOW),
             '-o', 'LogLevel=ERROR'] + list(extra) + ['%s@127.0.0.1' % user, cmd]
+
+
+def ssh(cmd, user='gate', extra=(), timeout=60):
+    """(exit code, output) of CMD run over SSH (ssh_args)."""
+    args = ssh_args(cmd, user, extra)
     try:
         r = subprocess.run(args, capture_output=True, text=True, timeout=timeout * SLOW)
     except subprocess.TimeoutExpired:

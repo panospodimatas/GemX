@@ -12,10 +12,10 @@
 #     (660 Hz, AAC in .m4a) of Grace's, with no album (FFmpeg's own encoders: GemX's has no LAME);
 #   - Music under GEM.PRG /X: the three listed by artist, album, track -- Low, High, Middle -- with their lengths,
 #     the first chosen; Return: Low plays; Space: paused, Space: resumed; at its end High follows by itself;
-#     Ctrl+Right: Middle; its end: the list's end; Ctrl+Q;
+#     Ctrl+Right: Middle; it plays to its end, the list's end; Ctrl+Q;
 #   - QEMU's WAV: 440 Hz and 880 Hz there, each well above its neighbours.
 # A screenshot in out\app12.
-import os, re, shutil, sys, time
+import os, re, shutil, subprocess, sys, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -37,15 +37,42 @@ def check(name, ok, detail=''):
     sys.stdout.flush()
 
 
-def wait_log(log, pattern, secs=60, since=0):
-    text = ''
-    for _ in range(secs * base0.SLOW):
-        r, text = base0.ssh('cat %s' % log, timeout=30)
-        if re.search(pattern, text[since:], re.M):
-            break
-        time.sleep(1)
-    open(os.path.join(OUT, os.path.basename(log) + '.log'), 'w', encoding='utf-8').write(text)
-    return text
+class Follow:
+    """a guest's log as it is written, over one SSH connection kept open (tail -f): on a loaded PC a new connection
+    can take longer than a song, and what was read then was a song old"""
+
+    def __init__(self, log):
+        self.log = log
+        self.start()
+
+    def start(self):
+        self.data = b''
+        self.p = subprocess.Popen(base0.ssh_args('tail -n +1 -f %s' % self.log), stdin=subprocess.DEVNULL,
+                                  stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        threading.Thread(target=self.read, args=(self.p,), daemon=True).start()
+
+    def read(self, p):
+        while True:
+            got = p.stdout.read1(65536)
+            if not got:
+                break
+            self.data += got
+
+    def text(self):
+        """its whole lines"""
+        return self.data[:self.data.rfind(b'\n') + 1].decode('utf-8', 'replace').replace('\r', '')
+
+    def wait(self, pattern, secs=60, since=0):
+        """its text once PATTERN is there after SINCE, or after SECS (times base0.SLOW)"""
+        end = time.time() + secs * base0.SLOW
+        while not re.search(pattern, self.text()[since:], re.M) and time.time() < end:
+            time.sleep(0.1)
+            if self.p.poll() is not None:           # (the connection lost: another, the log from its start)
+                time.sleep(1)
+                self.start()
+        text = self.text()
+        open(os.path.join(OUT, os.path.basename(self.log) + '.log'), 'w', encoding='utf-8').write(text)
+        return text
 
 
 def main(argv):
@@ -85,9 +112,10 @@ def main(argv):
             pim0.put(open(os.environ['APP12_PRG'], 'rb').read(), '/tmp/Music.prg', '755')
             prg = '/tmp/Music.prg'
         log = '/tmp/music.out'
-        base0.ssh('cd /tmp; (AXTRACE=1 %s /X %s > %s 2>&1) </dev/null >/dev/null 2>&1 &' % (GEM, prg, log),
-                  timeout=30)
-        text = wait_log(log, r'^MUSIC: ready', 90)
+        base0.ssh('cd /tmp; : > %s; (AXTRACE=1 %s /X %s >> %s 2>&1) </dev/null >/dev/null 2>&1 &'
+                  % (log, GEM, prg, log), timeout=30)
+        follow = Follow(log)
+        text = follow.wait(r'^MUSIC: ready', 90)
         rows = re.findall(r'^MUSIC: song (\d+): (.*?) \| (.*?) \| (.*?) \| (\d+) \| ([\d.]+) s$', text, re.M)
         order = [t for _, t, _, _, _, _ in rows]
         lens = [float(x[5]) for x in rows]
@@ -103,42 +131,43 @@ def main(argv):
         base0.png_from_ppm(p, os.path.join(OUT, 'list.png'))
         n0 = len(text)
         m.keys('ret')                               # the first row, chosen when the list was read
-        text = wait_log(log, r'^MUSIC: playing \S+01 low\.flac: Low by Ada', 30, n0)
+        text = follow.wait(r'^MUSIC: playing \S+01 low\.flac: Low by Ada', 30, n0)
         op = re.search(r'^MUSIC: playing (\S+.*?): (.*?) by (.*?), ([\d.]+) s, (\S+)$', text[n0:], re.M)
         check('Return: Low by Ada plays (%s, %s s)' % (op.group(5) if op else '?', op.group(4) if op else '?'),
               op and op.group(2) == 'Low' and op.group(5) == 'flac', text[-500:])
-        text = wait_log(log, r'^MUSIC: at 1 s', 30, n0)
+        text = follow.wait(r'^MUSIC: at 1 s', 30, n0)
         n1 = len(text)
         m.keys('spc')
-        text = wait_log(log, r'^MUSIC: paused$', 15, n1)
+        text = follow.wait(r'^MUSIC: paused$', 15, n1)
         time.sleep(1 * base0.SLOW)
         m.keys('spc')
-        text = wait_log(log, r'^MUSIC: resumed$', 15, n1)
+        text = follow.wait(r'^MUSIC: resumed$', 15, n1)
         check('Space: paused; Space again: resumed', re.search(r'^MUSIC: paused$', text[n1:], re.M) and
               re.search(r'^MUSIC: resumed$', text[n1:], re.M), text[-400:])
         p = os.path.join(OUT, 'music.ppm')
         m.pointer(1000, 740)
         m.screendump(p)
         base0.png_from_ppm(p, os.path.join(OUT, 'music.png'))
-        text = wait_log(log, r'^MUSIC: playing \S+02 high\.ogg: High by Ada', LEN + 30, n1)
+        text = follow.wait(r'^MUSIC: playing \S+02 high\.ogg: High by Ada', LEN + 30, n1)
         check('at its end, High follows by itself', re.search(r'^MUSIC: ended 0$', text[n1:], re.M) and
               re.search(r'^MUSIC: playing \S+02 high\.ogg: High by Ada, [\d.]+ s, vorbis$', text[n1:], re.M),
               text[-400:])
         # (from High's own line: its "at 1 s" can be in what was read already -- looked for after that, it was the next
         # song's, and the key came a song late)
         high = re.search(r'^MUSIC: playing \S+02 high\.ogg', text, re.M)
-        text = wait_log(log, r'^MUSIC: at 1 s', 30, high.start() if high else len(text))
+        text = follow.wait(r'^MUSIC: at 1 s', 30, high.start() if high else len(text))
         n2 = len(text)
-        m.keys('ctrl', 'right', hold=0.1 * base0.SLOW)     # (under TCG a short press can go unseen while it decodes)
-        text = wait_log(log, r'^MUSIC: playing \S+middle\.m4a: Middle by Grace', 30, n2)
+        m.keys('ctrl', 'right')             # (not held: GEM repeats a key after 400 ms, Middle was skipped too)
+        text = follow.wait(r'^MUSIC: playing \S+middle\.m4a: Middle by Grace', 30, n2)
         check('Ctrl+Right: Middle by Grace (AAC), High not played to its end',
               re.search(r'^MUSIC: playing \S+middle\.m4a: Middle by Grace, [\d.]+ s, aac$', text[n2:], re.M) and
               not re.search(r'^MUSIC: ended 1$', text[n2:], re.M), text[-400:])
-        text = wait_log(log, r"^MUSIC: the list's end$", LEN + 30, n2)
-        check("its end: the list's end", re.search(r"^MUSIC: the list's end$", text[n2:], re.M), text[-300:])
+        text = follow.wait(r"^MUSIC: the list's end$", LEN + 30, n2)
+        check("Middle plays to its end: the list's end",
+              re.search(r"^MUSIC: ended 2$(?s:.*)^MUSIC: the list's end$", text[n2:], re.M), text[-300:])
         n3 = len(text)
         m.keys('ctrl', 'q')
-        text = wait_log(log, r'^GEM: ended', 30, n3)
+        text = follow.wait(r'^GEM: ended', 30, n3)
         check('Ctrl+Q: Music ended', re.search(r'^MUSIC: ended$', text, re.M), text[-300:])
         base0.ssh('poweroff')
         m.ended(60)
