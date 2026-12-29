@@ -19,12 +19,14 @@
 # on 32-bit ARM, where the old 1.5 s and 300 ms took its 20 s before Ctrl+C came, 2026-12-21)
 # lists-dialog: without its two "menu bar" lines (Windows's GetMenu, X11's own bar; GemX has one bar for the
 # whole screen, a dialog's window none): the dialog's client size and the end alone
+# print-gemx: GemX's own (test.ps1 has no printer): PRINT.PRG with a printer's name, a page across, two copies, by the
+# VDI (v_opnprn) -- Office, which ax0.py puts into PRINTERS.INF, its queue held; ax0.py then reads the job
 # code-free: GemX's own (Windows's loop does not read the look's hot control): the editor under the mouse freed
 # (Edit > New editor), the look's hot control forgotten (AXTRACE's line), the mouse moved on over the new one
 # code-complete-mouse: GemX's own (on Windows the list is Scintilla's own window): a row picked by a click, another,
 # Return completes with it (a double click: GEM's, clicks 2 -- the injected presses come too far apart for one)
 
-COMMIT = '44dc05561ea0a218c228ec19eaa1c4d44e7260e0'
+COMMIT = 'c765dc53054345c44c159927e1ed4c8d406a7f2f'
 
 CASES = [{'absent': [],
   'arg': ['t-code.c'],
@@ -341,6 +343,28 @@ CASES = [{'absent': [],
              'ended'],
   'name': 'lang',
   'script': 'wait:400;wshot:t-lang-el.png;wait:700;wshot:t-lang-de.png;wait:2400'},
+ {'absent': ['FAIL'],
+  'arg': [],
+  'exe': 'PRINT.PRG',
+  'expect': ['printers: ok',
+             'setup: ok',
+             'job: ok',
+             'page 1: ok',
+             'page 2: ok',
+             "form's image: ok",
+             "job's end: ok",
+             'file: ok',
+             'thrown away: ok',
+             'dialog: 1 PDF file, pages 2 2-5, copies 3, orientation 2, paper 9, 2970x2100',
+             'ended'],
+  'name': 'print',
+  'script': 'wait:3000;wshot:t-print.png;key:1C0D;wait:600'},
+ {'absent': ['FAIL'],
+  'arg': ['Office'],
+  'exe': 'PRINT.PRG',
+  'expect': ['printer: Office, the default', 'printer: PDF file', 'setup: 1, 2970x2100', 'printed: 1', 'ended'],
+  'name': 'print-gemx',
+  'script': 'wait:3000'},
  {'absent': [],
   'arg': [],
   'exe': 'TOOLS.PRG',

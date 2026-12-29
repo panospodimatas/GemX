@@ -24,7 +24,8 @@
 #   file:NAME (after the next step opens the file selector: Escape, the name, Return).
 # Then every expected line must be in the program's output (a line itself, or ~TEXT: a line holding TEXT), none
 # of the absent ones, and the program must have ended ("GEM: ended").  Also: AESXCL's trace -- a form's line
-# and its controls' lines, a menu bar's -- and a screenshot of each case in out\ax0.
+# and its controls' lines, a menu bar's -- and a screenshot of each case in out\ax0; and print-gemx's page as the VDI
+# queued it for a printer (out\ax0\print-gemx-page.png).
 import io, os, re, shutil, subprocess, sys, tarfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -34,6 +35,7 @@ sys.path.insert(0, os.path.join(REPO, 'tools'))
 import base0  # noqa: E402
 import pim0  # noqa: E402
 import aesxcl  # noqa: E402
+import pwg  # noqa: E402
 from ax0cases import CASES, COMMIT  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(base0.OUT), 'ax0')
@@ -41,6 +43,17 @@ DEMOS = os.path.join(aesxcl.OUT, 'demos')
 GEM = '/System/GEM/libexec/GEM.PRG'
 T = '/home/gate/axdemos'
 LIBS = os.path.join(aesxcl.OUT, 'lib')
+PRINTERS = b'''default = Office
+
+[Office]
+uri = ipp://10.0.2.2:9/ipp/print
+pdl = pwg
+dpi = 300
+color = 1
+duplex = 1
+media = iso_a4_210x297mm
+media_default = iso_a4_210x297mm
+'''
 CODE_C = b'int x;\nint main(void) { return x; }\n'     # (code-edit's file: test.ps1's t-code.c)
 
 checks = []
@@ -426,6 +439,44 @@ def names_files():
     return out
 
 
+def printer(m):
+    """print-gemx's printer, Office (PWG raster), the machine's default; the queue's FIFO held open, as a running PRINTD
+    has it: the VDI starts none, the job stays"""
+    ok = pim0.put(PRINTERS, '/var/db/gem/printers/PRINTERS.INF')
+    r, out = base0.ssh('cd /var/spool/gem && rm -f J*; [ -p PRINTD.FIFO ] || mkfifo -m 600 PRINTD.FIFO; '
+                       '(exec 3<>PRINTD.FIFO; echo $$ >/tmp/ax0-fifo; exec sleep 600) </dev/null >/dev/null 2>&1 & sleep 1; '
+                       'ls -l /var/spool/gem', timeout=30)
+    check("print-gemx: a printer, Office, set and its queue held", ok and r == 0 and 'PRINTD.FIFO' in out, out)
+
+
+def printed(m):
+    """print-gemx's job as the VDI queued it: Office's, across, two copies, both sides; its page A4 at 300 dpi, "Office"
+    at its top left -- on the raster, a quarter turned to the left, at the bottom left -- and nothing else"""
+    r, job = base0.ssh('cat /var/spool/gem/J*.JOB', timeout=30)
+    want = ('printer = Office', 'title = A job', 'format = pwg', 'pages = 1', 'copies = 2', 'sides = two-sided-long-edge',
+            'color = 1', 'media = iso_a4_210x297mm', 'dpi = 300', 'orientation = landscape')
+    lines = job.replace('\r', '').split('\n')
+    check("print-gemx: the job in the VDI's queue: Office, A4 across, two copies, both sides",
+          not [w for w in want if w not in lines], 'missing %s; %s' % ([w for w in want if w not in lines], job))
+    r, b64 = base0.ssh('base64 /var/spool/gem/J*.PWG', timeout=60)
+    detail = ''
+    try:
+        import base64
+        ps = pwg.pages(base64.b64decode(b64))
+        hd, w, h, bpp, rows = ps[0]
+        pwg.png(os.path.join(OUT, 'print-gemx-page.png'), w, h, bpp, rows)
+        ink = [(x, y) for y, row in enumerate(rows) if row.count(255) != len(row)
+               for x in range(w) if sum(row[x * bpp:x * bpp + bpp]) < 128 * bpp]
+        box = (min(x for x, _ in ink), min(y for _, y in ink), max(x for x, _ in ink), max(y for _, y in ink))
+        detail = '%d pages, %dx%d, ink %s, %d pixels' % (len(ps), w, h, box, len(ink))
+        ok = len(ps) == 1 and (w, h, hd['hdpi']) == (2480, 3508, 300) and 70 <= box[0] < box[2] < 180 and \
+            3150 < box[1] < box[3] <= 3440 and len(ink) > 300
+    except Exception as e:                          # noqa: BLE001
+        ok, detail = False, repr(e) + ' ' + detail + ' ' + b64[:200]
+    check('print-gemx: its page, A4 at 300 dpi, "Office" at its top left and nothing else', ok, detail)
+    base0.ssh('kill $(cat /tmp/ax0-fifo); rm -f /var/spool/gem/J* /var/db/gem/printers/PRINTERS.INF', timeout=30)
+
+
 def main(argv):
     only = None
     if '-only' in argv:
@@ -486,7 +537,11 @@ def main(argv):
         for case in CASES:
             if only and case['name'] not in only:
                 continue
+            if case['name'] == 'print-gemx':
+                printer(m)
             text = run_case(m, case)
+            if case['name'] == 'print-gemx':
+                printed(m)
             if case['name'] == 'code-edit':          # (test.ps1's code-saved: the file as TCodeEdit saved it)
                 r, out = base0.ssh('head -n 1 %s/t-code.c' % T, timeout=30)
                 check('code-saved: t-code.c saved by TCodeEdit, its first line "int x;// hi"',
