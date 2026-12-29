@@ -208,6 +208,47 @@ static int buttons_wanted(const int16_t *intin, int16_t b);
 #ifndef WM_REDRAW
 #define WM_REDRAW       20
 #endif
+#ifndef MN_SELECTED
+#define MN_SELECTED     10
+#endif
+#ifndef WM_CLOSED
+#define WM_CLOSED       22
+#endif
+
+/* What the user chose with a menu (its key or the mouse) or a window's closer, and the keys typed before and after it, go
+ * to the program in the order they came.  Messages and keys wait in rings of their own and evnt_multi gives the oldest of
+ * each, so in a busy program Ctrl+S was there before the letters typed ahead of it: Notepad saved a file without them
+ * (gate app14).  For each such message waiting: its place in the bytes ever queued, and the keys ever queued before it.
+ * (Here, not in struct gem_slot: the programs' AES knows that one's layout.) */
+#define MARKS           32
+static struct {
+    uint32_t taken, keys;                   /* the messages' bytes and the keys the program has had */
+    struct { uint32_t at, keys; } m[MARKS];
+    int n;
+} order[GEM_SLOTS];
+
+/* n bytes of the messages gone to the program: the marks of those forgotten */
+static void order_taken(int i, uint32_t n)
+{
+    order[i].taken += n;
+    int gone = 0;
+    while (gone < order[i].n && (int32_t)(order[i].m[gone].at - order[i].taken) < 0)
+        gone++;
+    order[i].n -= gone;
+    memmove(order[i].m, order[i].m + gone, (size_t)order[i].n * sizeof(order[i].m[0]));
+}
+
+/* the next message a choice made after keys that still wait: those first */
+static int order_key_first(int i)
+{
+    return order[i].n && order[i].m[0].at == order[i].taken && (int32_t)(order[i].m[0].keys - order[i].keys) > 0;
+}
+
+/* a choice made before the next key still waits: that first */
+static int order_message_first(int i)
+{
+    return order[i].n && (int32_t)(order[i].m[0].keys - order[i].keys) <= 0;
+}
 
 void gem_message(int to, const int16_t m[8])
 {
@@ -236,6 +277,10 @@ void gem_message(int to, const int16_t m[8])
     const uint8_t *b = (const uint8_t *)m;
     for (uint32_t k = 0; k < 16; k++)
         d->queue[(d->qhead + d->qlen + k) % GEM_QUEUE] = b[k];
+    if ((m[0] == MN_SELECTED || m[0] == WM_CLOSED) && order[to].n < MARKS) {
+        order[to].m[order[to].n].at = order[to].taken + d->qlen;
+        order[to].m[order[to].n++].keys = order[to].keys + d->klen;
+    }
     d->qlen += 16;
     try_read(to);
     try_event(to);
@@ -362,6 +407,7 @@ static void try_read(int i)
         s->data[k] = s->queue[(s->qhead + k) % GEM_QUEUE];
     s->qhead = (s->qhead + n) % GEM_QUEUE;
     s->qlen -= n;
+    order_taken(i, n);
     s->intout[0] = 1;
     answer(i);
 }
@@ -383,14 +429,15 @@ static void try_event(int i)
         return;
     int16_t f = s->intin[0], which = 0, key = 0, kstate = gs->kstate;
     int64_t t = now_ms();
-    if ((f & MU_MESAG) && s->qlen >= 16) {
+    if ((f & MU_MESAG) && s->qlen >= 16 && !((f & MU_KEYBD) && s->klen && order_key_first(i))) {
         for (int k = 0; k < 16; k++)
             s->data[k] = s->queue[(s->qhead + (uint32_t)k) % GEM_QUEUE];
         s->qhead = (s->qhead + 16) % GEM_QUEUE;
         s->qlen -= 16;
+        order_taken(i, 16);
         which |= MU_MESAG;
     }
-    if ((f & MU_KEYBD) && s->klen) {
+    if ((f & MU_KEYBD) && s->klen && !((f & MU_MESAG) && order_message_first(i))) {
         key = (int16_t)s->keys[s->khead];
         kstate = (int16_t)(s->keys[s->khead] >> 16);  /* the shift keys at its press, not now */
         s->ukey = s->ukeys[s->khead];                   /* N7j: its character, Unicode (ot_key_unicode) */
@@ -398,6 +445,7 @@ static void try_event(int i)
         s->pckey = s->pckeys[s->khead];                 /* X15: its PC key (ot_key_pc) */
         s->khead = (s->khead + 1) % GEM_KEYS;
         s->klen--;
+        order[i].keys++;
         which |= MU_KEYBD;
     }
     if ((f & MU_M1) && inside(gs->mx, gs->my, s->intin + 5) != (s->intin[4] != 0))
@@ -971,6 +1019,7 @@ static void gone(int i)
     close(conns[i]);
     conns[i] = -1;
     memset(&gs->slot[i], 0, sizeof(gs->slot[i]));
+    memset(&order[i], 0, sizeof(order[i]));
     __atomic_store_n(&gs->slot[i].state, GEM_FREE, __ATOMIC_RELEASE);
     if (again)
         wind_redraw_screen();
@@ -984,6 +1033,7 @@ static void connected(void)
         i++;
     if (i < GEM_SLOTS) {                        /* ready before the hello: its first call may follow at once */
         memset(&gs->slot[i], 0, sizeof(gs->slot[i]));
+        memset(&order[i], 0, sizeof(order[i]));
         gs->slot[i].deadline = -1;
         gs->slot[i].first_click = -1;
         __atomic_store_n(&gs->slot[i].state, GEM_IDLE, __ATOMIC_RELEASE);

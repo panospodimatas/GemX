@@ -11,6 +11,8 @@
 #   - Ctrl+End and words typed: the text drawn in its paint box (the screenshot's dark pixels there); Ctrl+S saved
 #     them (read over SSH);
 #   - the mouse: a click at the end of the first line, words typed, Ctrl+S: they are there;
+#   - the keys in their order when it is busy (stopped, SIGSTOP, while they come): letters, Ctrl+S, a letter more; letters
+#     and File > Save by the mouse; letters and the window's closer (it asks: the letters are changes);
 #   - Ctrl+Q ends it;
 #   - its encodings (D33, as Notepad++): a file remembered as CP737 and one in ~/Atari in the Atari ST's set opened
 #     in them; Encoding > Convert to > UTF-8 and Ctrl+S (the file read back); Ctrl+Tab, Encoding > Show as > PC 437,
@@ -119,8 +121,9 @@ def main(argv):
                   '>/dev/null 2>&1 &' % (GEM, prg, args, log), timeout=30)
 
     def places(line):
-        """a GEMTRACE_MENU line's words and places: {"File": (x, y), ...} (AESXCL's rows end with a space)"""
-        return {w.strip(): (int(x), int(y)) for w, x, y in re.findall(r'"([^"]*)" (\d+),(\d+);', line)}
+        """a GEMTRACE_MENU line's words and places: {"File": (x, y), ...} (AESXCL's rows end with a space;
+        a row's key, after a tab, is left out)"""
+        return {w.split('\t')[0].strip(): (int(x), int(y)) for w, x, y in re.findall(r'"([^"]*)" (\d+),(\d+);', line)}
 
     def menu_path(log, title, *rows):
         """GEM's menu: onto the title, down to each row (a submenu's opened from its item: across, then down),
@@ -216,6 +219,76 @@ def main(argv):
         shot('notepad-clicked')
         check('the mouse: a click at the first line\'s end, words typed there, saved (%r)' % saved[:60],
               saved == 'GemX ok\ntyped on GEM', text[-300:])
+
+        # ---- the keys' order in a busy program: what is chosen (a menu's key, a menu's item by the mouse, the closer)
+        # comes after the letters typed before it and before those after it (gem.c's order[]) ----
+        r, pid = base0.ssh('pgrep -f "^%s"' % notepad, timeout=30)
+        pid = ' '.join(pid.split())
+        bar = places(re.findall(r'^GEM: the bar\'s titles:.*$', wait_log('notepad.out', r'^GEM: the bar\'s titles:', 5),
+                                re.M)[-1])
+
+        def busy(does, log_wants):
+            """Notepad stopped, does(), Notepad let go on; the log from there.  Stopped as it draws it holds the screen
+            and GEM opens no menu, by design: File's opened first, to see that it does not (else on, and again)"""
+            for _ in range(5):
+                time.sleep(1 * base0.SLOW)
+                n = len(wait_log('notepad.out', r'^NOTEPAD: ready', 5))
+                base0.ssh('kill -STOP ' + pid, timeout=30)
+                m.pointer(*bar['File'])
+                opened = re.search(r'^GEM: drop-down 0 at ', wait_log('notepad.out', r'^GEM: drop-down 0 at ', 3, n)[n:],
+                                   re.M)
+                m.pointer(1000, 740)
+                if opened:
+                    m.keys('esc')           # the menu closed
+                    break
+                base0.ssh('kill -CONT ' + pid, timeout=30)
+                m.keys('esc')
+            try:
+                does()
+                time.sleep(0.5)
+            finally:
+                base0.ssh('kill -CONT ' + pid, timeout=30)
+            return wait_log('notepad.out', log_wants, 20, n)[n:]
+
+        def letters_ctrl_s():
+            type_text('xyz')
+            m.keys('ctrl', 's')
+            type_text('a')
+
+        text = busy(letters_ctrl_s, r'^NOTEPAD: saved in ')
+        r, saved = base0.ssh('cat /tmp/np.txt', timeout=30)
+        check('busy: letters, Ctrl+S, a letter: saved with those before it alone (%r)' % saved[:60],
+              pid and saved == 'GemX okxyz\ntyped on GEM', text[-300:])
+        there = []
+
+        def letters_menu():
+            type_text('bcd')
+            there.append(menu_path('notepad.out', 'File', 'Save'))
+
+        text = busy(letters_menu, r'^NOTEPAD: saved in ')
+        r, saved = base0.ssh('cat /tmp/np.txt', timeout=30)
+        check('busy: letters, File > Save by the mouse: saved with them (%r)' % saved[:60],
+              there == [True] and saved == 'GemX okxyzabcd\ntyped on GEM', text[-300:])
+        forms = FORM.findall(wait_log('notepad.out', r'^AESXCL: form NotepadForm ', 5))
+        closer = (int(forms[-1][0]) + BOX // 2, int(forms[-1][1]) + BOX // 2) if forms else (0, 0)
+
+        def letters_closer():
+            type_text('efg')
+            click(*closer)
+
+        text = busy(letters_closer, r'^AESXCL: control AskForm\.Button3 |^NOTEPAD: ended')
+        cancel = re.search(r'^AESXCL: control AskForm\.Button3 \S+ "Cancel" at (\d+),(\d+) (\d+)x(\d+)', text, re.M)
+        check('busy: letters, the closer: it asks whether to save them', cancel, text[-300:])
+        if cancel:
+            time.sleep(1 * base0.SLOW)
+            click(*mid([int(n) for n in cancel.groups()]))
+            time.sleep(1 * base0.SLOW)
+        n0 = len(wait_log('notepad.out', r'^NOTEPAD: ready', 5))
+        m.keys('ctrl', 's')
+        text = wait_log('notepad.out', r'^NOTEPAD: saved in ', 20, n0)
+        r, saved = base0.ssh('cat /tmp/np.txt', timeout=30)
+        check('Cancel, Ctrl+S: every letter saved (%r)' % saved[:60],
+              saved == 'GemX okxyzabcdefg\ntyped on GEM', text[-300:])
         n0 = len(text)
         m.keys('ctrl', 'q')
         text = wait_log('notepad.out', r'^GEM: ended', 30, n0)
