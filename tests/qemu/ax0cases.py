@@ -21,12 +21,14 @@
 # whole screen, a dialog's window none): the dialog's client size and the end alone
 # print-gemx: GemX's own (test.ps1 has no printer): PRINT.PRG with a printer's name, a page across, two copies, by the
 # VDI (v_opnprn) -- Office, which ax0.py puts into PRINTERS.INF, its queue held; ax0.py then reads the job
+# order-redraw: GemX's own: letters typed after a menu's item, a redraw waiting before it (the window just grown), are
+# not there when the item runs
 # code-free: GemX's own (Windows's loop does not read the look's hot control): the editor under the mouse freed
 # (Edit > New editor), the look's hot control forgotten (AXTRACE's line), the mouse moved on over the new one
 # code-complete-mouse: GemX's own (on Windows the list is Scintilla's own window): a row picked by a click, another,
 # Return completes with it (a double click: GEM's, clicks 2 -- the injected presses come too far apart for one)
 
-COMMIT = 'c765dc53054345c44c159927e1ed4c8d406a7f2f'
+COMMIT = 'ab45871fdc2e25487fc17210170bc07ff65b6c7d'
 
 CASES = [{'absent': [],
   'arg': ['t-code.c'],
@@ -343,6 +345,18 @@ CASES = [{'absent': [],
              'ended'],
   'name': 'lang',
   'script': 'wait:400;wshot:t-lang-el.png;wait:700;wshot:t-lang-de.png;wait:2400'},
+ {'absent': ['save: "ab"'],
+  'arg': [],
+  'exe': 'ORDER.PRG',
+  'expect': ['save: ""', 'save: "abc"', 'save: "abcd"', 'close: "abcdef"', 'ended'],
+  'name': 'order',
+  'script': 'wait:900;menu:6;&type:ab;wait:300;type:c;&menu:6;wait:300;type:d;&key:1F13,4;wait:300;type:ef;&close'},
+ {'absent': [],
+  'arg': [],
+  'exe': 'ORDER.PRG',
+  'expect': ['save: "x"', 'close: "xab"', 'ended'],
+  'name': 'order-redraw',
+  'script': 'wait:900;type:x;wait:300;grow:20,20;&menu:6;&type:ab;wait:900;close'},
  {'absent': ['FAIL'],
   'arg': [],
   'exe': 'PRINT.PRG',
@@ -362,7 +376,7 @@ CASES = [{'absent': [],
  {'absent': ['FAIL'],
   'arg': ['Office'],
   'exe': 'PRINT.PRG',
-  'expect': ['printer: Office, the default', 'printer: PDF file', 'setup: 1, 2970x2100', 'printed: 1', 'ended'],
+  'expect': ['printer: Office, the default', 'printer: PDF file', 'setup: 1, 2970x2100', 'cancelled: 1', 'printed: 1', 'ended'],
   'name': 'print-gemx',
   'script': 'wait:3000'},
  {'absent': [],
@@ -381,7 +395,7 @@ CASES = [{'absent': [],
  {'absent': [],
   'arg': [],
   'exe': 'DESC.PRG',
-  'expect': ['~total: 62 components (0 not made), 675 members:',
+  'expect': ['~total: 66 components (0 not made), 716 members:',
              '~missing 0, bad 0, readonly 0, differs 0',
              '~TRadioGroup            TRadioGroup    11 members: ok 11',
              '~TSelectDirectoryDialog TSelectDirectoryDialog  5 members: ok 4',

@@ -21,7 +21,8 @@
 #   pick:N (the popup's item, once its "popup item N ... at" line comes); dlg:N (the alert's button with
 #   Windows's id N's word -- 1 OK, 2 Cancel, 6 Yes, 7 No -- by GEMTRACE=1's "AES: alert button" line; or, an
 #   "AESXCL: dialog" line first -- GemX's colour, font, file dialogs -- Return for 1 and 6, Escape for 2 and 7);
-#   file:NAME (after the next step opens the file selector: Escape, the name, Return).
+#   file:NAME (after the next step opens the file selector: Escape, the name, Return);
+#   &STEP (at the same moment as the step before it: the program stopped, SIGSTOP, while both are played).
 # Then every expected line must be in the program's output (a line itself, or ~TEXT: a line holding TEXT), none
 # of the absent ones, and the program must have ended ("GEM: ended").  Also: AESXCL's trace -- a form's line
 # and its controls' lines, a menu bar's -- and a screenshot of each case in out\ax0; and print-gemx's page as the VDI
@@ -272,7 +273,22 @@ def play(m, case, log, unknown):
     """the case's script, step by step, as AESW_INJECT plays it on Windows"""
     n = 0
     pending = []
-    for step in [s for s in case['script'].split(';') if s]:
+    steps = [s for s in case['script'].split(';') if s]
+    pid = ''
+    for i, step in enumerate(steps):
+        together = i + 1 < len(steps) and steps[i + 1].startswith('&')
+        if together and not pid:
+            time.sleep(1 * base0.SLOW)                      # (its drawing done: stopped in it, it holds the screen)
+            pid = ' '.join(base0.ssh("pgrep -f '^\\./%s'" % case['exe'], timeout=30)[1].split())
+            if not pid:
+                unknown.append(step + ' (no process to stop)')
+            else:
+                base0.ssh('kill -STOP ' + pid, timeout=30)
+        elif pid and not step.startswith('&'):
+            base0.ssh('kill -CONT ' + pid, timeout=30)
+            pid = ''
+            time.sleep(1 * base0.SLOW)
+        step = step.lstrip('&')
         op, _, arg = step.partition(':')
         if op in ('pick', 'dlg', 'file'):
             pending.append(arm(log, op, arg))
@@ -350,6 +366,8 @@ def play(m, case, log, unknown):
             p['after'] += 1
         if pending:
             resolve(m, log, pending, 3)
+    if pid:
+        base0.ssh('kill -CONT ' + pid, timeout=30)
     if pending:
         resolve(m, log, pending, 10)
     unknown.extend('%s:%s (nothing to answer)' % (p['op'], p['arg']) for p in pending)

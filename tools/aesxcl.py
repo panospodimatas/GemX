@@ -35,12 +35,12 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import gemx, hostw, pkg  # noqa: E402
 
-COMMIT = 'c765dc53054345c44c159927e1ed4c8d406a7f2f'  # AES-X's commit (branch a3: gxBasic's VB6 events, the
+COMMIT = 'ab45871fdc2e25487fc17210170bc07ff65b6c7d'  # AES-X's commit (branch a3: gxBasic's VB6 events, the
 # members every control has and each one's own, controls made while the program runs, the rest of VB6's language,
-# its Dictionary, FileSystemObject, RegExp, JSON, XML, HTTP, Winsock, Database over SQLite and Printer, AESXCL's for
-# them (printing: ax_print.c, ax_print_gemx.c by the VDI), every control's OnResize, gxPascal's groups 3-4, Sockets,
-# HTTP client, Windows, Messages, XML, SQLDB, FPCUnit, fpimage and fppdf units, zlib-ng in libnprt.a, SQLite in
-# libgxrt.a, the indexed members set by name)
+# its Dictionary, FileSystemObject, RegExp, JSON, XML, HTTP, Winsock, Database over SQLite and Printer, its Data
+# control, bound controls, MDI and user controls, AESXCL's for them (printing: ax_print.c, ax_print_gemx.c by the
+# VDI; MDI: ax_mdi.c), every control's OnResize, gxPascal's groups 3-4, Sockets, HTTP client, Windows, Messages, XML,
+# SQLDB, FPCUnit, fpimage and fppdf units, zlib-ng in libnprt.a, SQLite in libgxrt.a, the indexed members set by name)
 AX_REPO = os.environ.get('AESXCL_REPO', os.path.join(os.path.expanduser('~'), 'ClaudeSpace', 'AES-X'))
 BUILD = os.environ.get('AESXCL_BUILD')
 OUT = os.path.join(BUILD, 'out') if BUILD else os.path.join(gemx.OUT, 'aesxcl')
@@ -54,7 +54,7 @@ CODE_LEXERS = ('LexCPP', 'LexPascal', 'LexVB', 'LexNull')    # (ax_code_lex.cxx'
 SKIP = CODE
 HEADERS = ('aesxcl.h', 'aesxcl.hpp', 'aesxcl_comp.hpp', 'vcl.h', 'form/xfm.h', 'posix/tchar.h', 'axcode.h')
 DEMOS = ('form1', 'lists', 'layout', 'views', 'tools', 'bars', 'dates', 'canvas', 'paint', 'fonts', 'rsc', 'desc',
-         'lang', 'print')
+         'lang', 'print', 'order')
 WARN = ['-Wall', '-Wno-unused-parameter', '-Wno-sign-compare', '-Wno-unused-function', '-Wno-missing-field-initializers',
         '-Wno-unused-variable', '-Wno-unused-but-set-variable', '-Wno-format-truncation']
 
@@ -112,7 +112,7 @@ def built_from():
 
 
 def mark(part):
-    """OUT's part (lib, code, sdk) built from built_from(): OUT\\.built-PART"""
+    """OUT's part (lib, code, sdk, gx) built from built_from(): OUT\\.built-PART"""
     open(os.path.join(OUT, '.built-' + part), 'w').write(built_from() + '\n')
 
 
@@ -388,6 +388,7 @@ def gx():
         os.makedirs(os.path.join(inc, sub), exist_ok=True)
         for f in files:
             shutil.copyfile(os.path.join(top, *f.split('/')), os.path.join(inc, sub, os.path.basename(f)))
+    mark('gx')                              # (devvm.py builds them again only when they are another commit's)
     say("gx's libraries: %s" % ', '.join('lib%s.a' % n for n, _ in GX_LIBS))
 
 
