@@ -35,12 +35,12 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import gemx, hostw, pkg  # noqa: E402
 
-COMMIT = 'ab45871fdc2e25487fc17210170bc07ff65b6c7d'  # AES-X's commit (branch a3: gxBasic's VB6 events, the
+COMMIT = '0738e4d2207ff984b7144e4602cf59cd14b1c2e4'  # AES-X's commit (branch a3: gxBasic's VB6 events, the
 # members every control has and each one's own, controls made while the program runs, the rest of VB6's language,
 # its Dictionary, FileSystemObject, RegExp, JSON, XML, HTTP, Winsock, Database over SQLite and Printer, its Data
 # control, bound controls, MDI and user controls, AESXCL's for them (printing: ax_print.c, ax_print_gemx.c by the
 # VDI; MDI: ax_mdi.c), every control's OnResize, gxPascal's groups 3-4, Sockets, HTTP client, Windows, Messages, XML,
-# SQLDB, FPCUnit, fpimage and fppdf units, zlib-ng in libnprt.a, SQLite in libgxrt.a, the indexed members set by name)
+# SQLDB, FPCUnit, fpimage, fppdf and Printers units, zlib-ng in libnprt.a, SQLite in libgxrt.a, the indexed members set by name)
 AX_REPO = os.environ.get('AESXCL_REPO', os.path.join(os.path.expanduser('~'), 'ClaudeSpace', 'AES-X'))
 BUILD = os.environ.get('AESXCL_BUILD')
 OUT = os.path.join(BUILD, 'out') if BUILD else os.path.join(gemx.OUT, 'aesxcl')
