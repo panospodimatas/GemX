@@ -13,6 +13,7 @@
 #   - the mouse: a click at the end of the first line, words typed, Ctrl+S: they are there;
 #   - the keys in their order when it is busy (stopped, SIGSTOP, while they come): letters, Ctrl+S, a letter more; letters
 #     and File > Save by the mouse; letters and the window's closer (it asks: the letters are changes);
+#   - the caret where it was after that question's Cancel, and after Ctrl+Tab with one document;
 #   - Ctrl+Q ends it;
 #   - its encodings (D33, as Notepad++): a file remembered as CP737 and one in ~/Atari in the Atari ST's set opened
 #     in them; Encoding > Convert to > UTF-8 and Ctrl+S (the file read back); Ctrl+Tab, Encoding > Show as > PC 437,
@@ -289,6 +290,20 @@ def main(argv):
         r, saved = base0.ssh('cat /tmp/np.txt', timeout=30)
         check('Cancel, Ctrl+S: every letter saved (%r)' % saved[:60],
               saved == 'GemX okxyzabcdefg\ntyped on GEM', text[-300:])
+        # the caret where it was: after Cancel, and after Next Document with one document alone
+        for what, keys, letter, want in (('Cancel', None, 'h', 'GemX okxyzabcdefgh\ntyped on GEM'),
+                                         ('Ctrl+Tab, one document', ('ctrl', 'tab'), 'i',
+                                          'GemX okxyzabcdefghi\ntyped on GEM')):
+            if keys:
+                m.keys(*keys)
+                time.sleep(1 * base0.SLOW)
+            type_text(letter)
+            n0 = len(wait_log('notepad.out', r'^NOTEPAD: ready', 5))
+            m.keys('ctrl', 's')
+            text = wait_log('notepad.out', r'^NOTEPAD: saved in ', 20, n0)
+            r, saved = base0.ssh('cat /tmp/np.txt', timeout=30)
+            check('%s: the caret stays, a letter typed goes there (%r)' % (what, saved[:60]), saved == want,
+                  text[-300:])
         n0 = len(text)
         m.keys('ctrl', 'q')
         text = wait_log('notepad.out', r'^GEM: ended', 30, n0)

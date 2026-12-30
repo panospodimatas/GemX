@@ -615,13 +615,14 @@ static void i_status(void)
 
 static void i_enc_marks(void);
 
-/* the editor shows document k */
+/* the editor shows document k; the one it shows already stays as it is, its caret, selection and scrolling with it
+ * (d->pos, anchor and top are from when it was last left) */
 static void i_show(int k)
 {
     Doc *d;
-    if (k < 0 || k >= app.ndocs)
+    if (k < 0 || k >= app.ndocs || k == app.cur)
         return;
-    if (k != app.cur && app.cur < app.ndocs) {
+    if (app.cur < app.ndocs) {
         Doc *o = i_doc();
         o->pos = SCI(SCI_GETCURRENTPOS, 0, 0);
         o->anchor = SCI(SCI_GETANCHOR, 0, 0);
