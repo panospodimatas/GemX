@@ -28,7 +28,7 @@
 # code-complete-mouse: GemX's own (on Windows the list is Scintilla's own window): a row picked by a click, another,
 # Return completes with it (a double click: GEM's, clicks 2 -- the injected presses come too far apart for one)
 
-COMMIT = '2bde5810c656cebfce62c8ecfecd35152255a3fb'
+COMMIT = 'b7013fa721061816c6aa8021f7c8a12c7355a61d'
 
 CASES = [{'absent': [],
   'arg': ['t-code.c'],
@@ -112,9 +112,9 @@ CASES = [{'absent': [],
              'change: Edit1 "World"',
              'change: Edit2 3 characters',
              'click: RadioButton3 checked 1',
-             'click: CheckBox1 state 1',
              'click: CheckBox1 state 2',
-             'click: ButtonHello -> "Hello, World (large, maybe bold)"',
+             'click: CheckBox1 state 1',
+             'click: ButtonHello -> "Hello, World (large, bold)"',
              'click: CheckBox2 -> GroupBox1 enabled 0',
              'modal: 1 "Modal"',
              'change: Edit1 "Modal"',

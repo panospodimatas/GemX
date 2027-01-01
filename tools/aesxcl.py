@@ -35,15 +35,15 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import gemx, hostw, pkg  # noqa: E402
 
-COMMIT = '2bde5810c656cebfce62c8ecfecd35152255a3fb'  # AES-X's commit (branch a3: gxBasic's VB6 events, the
+COMMIT = 'b7013fa721061816c6aa8021f7c8a12c7355a61d'  # AES-X's commit (branch a3: gxBasic's VB6 events, the
 # members every control has and each one's own, controls made while the program runs, the rest of VB6's language,
 # its Dictionary, FileSystemObject, RegExp, JSON, XML, HTTP, Winsock, Database over SQLite and Printer, its Data
 # control, bound controls, MDI and user controls, AESXCL's for them (printing: ax_print.c, ax_print_gemx.c by the
 # VDI; MDI: ax_mdi.c), every control's OnResize, gxPascal's groups 3-4, Sockets, HTTP client, Windows, Messages, XML,
 # SQLDB, FPCUnit, fpimage, fppdf and Printers units, Delphi's tree and list items, data controls, frames, data modules,
-# actions, small controls, everyday properties and inherited forms (ax_more.c, ax_scroll.c, ax_link.c, undo: ax_undo.c;
-# ax_tray.c: no icon on GemX, its calls answer 0), a form's status bar in the window's frame (GEM.PRG's WF_STATUSBAR),
-# zlib-ng in libnprt.a, SQLite in libgxrt.a, the indexed members set by name)
+# actions, small controls, everyday properties, inherited forms, TCodeEdit, panels, resources and Registry (ax_more.c,
+# ax_scroll.c, ax_link.c, undo: ax_undo.c; ax_tray.c: no icon on GemX, its calls answer 0), a form's status bar in the
+# window's frame (GEM.PRG's WF_STATUSBAR), zlib-ng in libnprt.a, SQLite in libgxrt.a, the indexed members set by name)
 AX_REPO = os.environ.get('AESXCL_REPO', os.path.join(os.path.expanduser('~'), 'ClaudeSpace', 'AES-X'))
 BUILD = os.environ.get('AESXCL_BUILD')
 OUT = os.path.join(BUILD, 'out') if BUILD else os.path.join(gemx.OUT, 'aesxcl')
