@@ -47,6 +47,20 @@ button wheel-down up
 wait ^G5E: wheel up$
 button wheel-up down
 button wheel-up up
+wait ^G5E: click status$
+click left
+wait ^G5E: click status down$
+click left
+wait ^G5E: click status right$
+click left
+wait ^G5E: size status$
+button left down
+move 0 0
+move 0 0
+move 30 20
+move 0 0
+move 0 0
+button left up
 wait ^G5E: drag$
 button left down
 move 0 0

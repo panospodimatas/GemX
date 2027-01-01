@@ -422,6 +422,11 @@ short form_xerr(long code, const char *file);
 #define WHEEL_ARROWED   1
 #define WHEEL_SLIDER    2
 #define WM_WHEEL        345
+/* GemX: WF_STATUSBAR (height, grip): the window's last height rows are the program's status bar, 0 none.  The window's
+ * own sliders lie over it, the bottom one across the whole window, and the sizer at its right end.  The work area is
+ * then all of the window's inside, the sliders and the sizer in it: the rectangle list leaves them out, so a program
+ * that draws by it needs no more.  wind_get gives both back; of window 0, 1: this AES has it */
+#define WF_STATUSBAR    0x4758
 
 #define WA_UPPAGE       0
 #define WA_DNPAGE       1

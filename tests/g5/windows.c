@@ -14,7 +14,8 @@
  * a window above; wind_update's lock between two programs; wind_new;
  * the mouse's wheel (GemX): over a window with arrows WM_ARROWED, three
  * lines a notch; asked for with WF_WHEEL, WM_WHEEL; off again, the AES's
- * way back.
+ * way back; a status bar in the frame (WF_STATUSBAR): the sliders over it,
+ * the sizer in it, its rows the program's.
  * Each check prints "G5E ok: ..." or "G5E FAIL: ...".
  */
 #include "g5screen.h"     /* the screen, sleeping */
@@ -115,6 +116,37 @@ static GRECT rect(short h, short field)
 static long area(GRECT r)
 {
     return r.g_w > 0 && r.g_h > 0 ? (long)r.g_w * r.g_h : 0;
+}
+
+static GRECT isect(GRECT a, GRECT b);
+
+/* the window's rectangle list: its pixels, 0 if one meets one of the n in no[] */
+static long listed(short h, const GRECT *no, int n)
+{
+    GRECT r;
+    long sum = 0;
+    int bad = 0;
+    for (wind_get_grect(h, WF_FIRSTXYWH, &r); r.g_w && r.g_h; wind_get_grect(h, WF_NEXTXYWH, &r)) {
+        sum += area(r);
+        for (int k = 0; k < n; k++)
+            bad |= area(isect(r, no[k])) != 0;
+    }
+    return bad ? 0 : sum;
+}
+
+/* a press in the window's status bar, which the gate gives when asked: the program's own, 1 if it came */
+static int press_here(void)
+{
+    short m[8], mx, my, mb, ks, key, clicks;
+    for (int k = 0; k < 50; k++) {
+        short which = evnt_multi(MU_MESAG | MU_BUTTON | MU_TIMER, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, m, 100, &mx, &my,
+                                 &mb, &ks, &key, &clicks);
+        if ((which & MU_MESAG) && m[0] == WM_REDRAW)
+            redraw(m);
+        if (which & MU_BUTTON)
+            return 1;
+    }
+    return 0;
 }
 
 static GRECT isect(GRECT a, GRECT b)
@@ -249,6 +281,56 @@ int main(void)
     wind_set(h1, WF_WHEEL, 0, 0, 0, 0);
     wind_get(h1, WF_WHEEL, &on, &mode, &t3, &t4);
     check(!on && mode == WHEEL_ARROWED, "WF_WHEEL off: the AES's way again");
+
+    /* the status bar in the frame (GemX): 22 rows of h1's, its sliders over them, its sizer in them */
+    short has, foot, grip, b22 = 22;
+    int x1 = c1.g_x + c1.g_w - 1, y1 = c1.g_y + c1.g_h - 1, sy = y1 - b22;      /* the frame's right and last; the line */
+    wind_get(0, WF_STATUSBAR, &has, &t2, &t3, &t4);
+    wind_get(h1, WF_STATUSBAR, &foot, &grip, &t3, &t4);
+    check(has == 1 && !foot && !grip, "WF_STATUSBAR: this AES has it; a window has none unasked");
+    wait_msg(-1, -1, m, 300);
+    wind_set(h1, WF_STATUSBAR, b22, 1, 0, 0);
+    int told = wait_msg(WM_REDRAW, h1, m, 2000);
+    GRECT sw1 = rect(h1, WF_WORKXYWH), sm = { m[4], m[5], m[6], m[7] };
+    wind_get(h1, WF_STATUSBAR, &foot, &grip, &t3, &t4);
+    check(told && !memcmp(&sm, &sw1, sizeof(sm)) && foot == b22 && grip == 1 && sw1.g_x == c1.g_x + 1 &&
+              sw1.g_y == c1.g_y + 37 && sw1.g_w == c1.g_w - 2 && sw1.g_h == c1.g_h - 38,
+          "WF_STATUSBAR 22: the work area all of the window's inside, WM_REDRAW for it");
+    GRECT mine[4] = { { c1.g_x, (short)(sy - 18), c1.g_w, 19 }, { (short)(x1 - 18), c1.g_y, 19, c1.g_h },
+                      { c1.g_x, (short)sy, c1.g_w, 1 }, { (short)(x1 - 18), (short)sy, 19, 23 } };
+    long left = listed(h1, mine, 4), want = (long)(c1.g_w - 20) * (sw1.g_h - 19);
+    printf("G5E = the status bar's window: %ld pixels to draw, %ld expected\n", left, want);
+    check(left == want, "its rectangle list: neither slider, nor the line, nor the sizer in it");
+    evnt_timer(200);
+    int cx = c1.g_x + 100;
+    check(px(cx, sy) == 0 && px(cx, sy - 18) == 0 && px(x1 - 18, sy + 10) == 0 && px(x1 - 18, sy - 40) == 0 &&
+              px(cx, sy + 10) == 0xFFFFFF && px(cx, y1) == 0,
+          "on the screen: the bottom slider over the bar, the sizer at its right end, the bar the program's");
+    mouse_to(cx, sy + 10);
+    released();
+    printf("G5E: click status\n");
+    check(press_here(), "a press on the bar: the program's");
+    mouse_to(x1 - 9, sy - 18 - 9);
+    released();
+    printf("G5E: click status down\n");
+    int sdown = wait_msg(WM_ARROWED, h1, m, 5000) && m[4] == WA_DNLINE;
+    mouse_to(x1 - 9, sy - 9);
+    released();
+    printf("G5E: click status right\n");
+    int sright = wait_msg(WM_ARROWED, h1, m, 5000) && m[4] == WA_RTLINE;
+    check(sdown && sright, "the sliders' arrows over the bar: down, and right at the window's edge");
+    mouse_to(x1 - 9, sy + 11);
+    released();
+    printf("G5E: size status\n");
+    int ssized = wait_msg(WM_SIZED, h1, m, 8000);
+    printf("G5E = sized to %d %d %d %d\n", m[4], m[5], m[6], m[7]);
+    check(ssized && m[4] == c1.g_x && m[5] == c1.g_y && m[6] == c1.g_w + 30 && m[7] == c1.g_h + 20,
+          "the sizer in the bar dragged: WM_SIZED");
+    wind_set(h1, WF_STATUSBAR, 0, 0, 0, 0);
+    told = wait_msg(WM_REDRAW, h1, m, 2000);
+    GRECT nw1 = rect(h1, WF_WORKXYWH);
+    check(told && !memcmp(&nw1, &w1, sizeof(w1)) && listed(h1, NULL, 0) == area(w1),
+          "WF_STATUSBAR 0: the window as it was");
 
     short mx0 = (short)(c1.g_x + 150), my0 = (short)(c1.g_y + 9), mx1, my1, mb, ks;
     mouse_to(mx0, my0);

@@ -21,7 +21,8 @@
 #     remembered (GEM.PRG's GEMTRACE_MENU: the titles' and the rows' places).
 #   - the window's own sliders (AESXCL's ax_form_scrollbar, Scintilla's view on them; no TScrollBars of its own): a
 #     long file; the window's down arrow a line, its track a page, its slider dragged to the foot (the last lines),
-#     its right arrow across the long first line; the status bar at the work area's foot.
+#     its right arrow across the long first line; the status bar the window's last rows, under its sliders, the sizer
+#     at its end (WF_STATUSBAR).
 # Screenshots in out\app14.
 import os, re, shutil, sys, time
 
@@ -64,17 +65,18 @@ STATUS = re.compile(r'^AESXCL: control NotepadForm\.StatusBar \S+ ".*" at (-?\d+
 BOX, STEP = 19, 18                          # (gem/lib/aes/wframe.h's WF_BOX, WF_STEP)
 
 
-def frame(cur):
-    """a window's parts (wframe.h's wf_layout) for Notepad's kind -- its title, closer, fuller, sizer and both
-    sliders with their arrows: {'up', 'down', 'vtrack', 'left', 'right', 'htrack'} as (x, y, w, h)"""
+def frame(cur, foot=0):
+    """a window's parts (wframe.h's wf_layout; with a status bar FOOT rows high under the sliders wf_layout_status) for
+    Notepad's kind -- its title, closer, fuller, sizer and both sliders with their arrows: {'up', 'down', 'vtrack',
+    'left', 'right', 'htrack'} as (x, y, w, h)"""
     x0, y0, w, h = cur
     x1, y1 = x0 + w - 1, y0 + h - 1
-    vx, hy = x1 - STEP, y1 - STEP
+    vx, hy = x1 - STEP, y1 - foot - STEP
     t, bottom = y0 + STEP, hy
     p = {'up': (vx, t, BOX, BOX), 'down': (vx, bottom - STEP, BOX, BOX)}
     t, bottom = t + STEP, bottom - STEP
     p['vtrack'] = (vx, t, BOX, bottom - t + 1)
-    l, right = x0, x1 - STEP
+    l, right = x0, x1 if foot else x1 - STEP  # (the sizer beside the bar, or beside the slider)
     p['left'], p['right'] = (l, hy, BOX, BOX), (right - STEP, hy, BOX, BOX)
     l, right = l + STEP, right - STEP
     p['htrack'] = (l, hy, right - l + 1, BOX)
@@ -407,15 +409,18 @@ def main(argv):
         forms, bars = FORM.findall(text), STATUS.findall(text)
         cur = [int(n) for n in forms[-1][:4]] if forms else None
         work = [int(n) for n in forms[-1][4:]] if forms else None
+        edit = re.findall(r'^AESXCL: control NotepadForm\.Editor \S+ "" at (-?\d+),(-?\d+) (\d+)x(\d+)$', text, re.M)
+        edit = [int(n) for n in edit[-1]] if edit else None
         own = re.findall(r'^AESXCL: control NotepadForm\.Editor[VH]Bar .*$', text, re.M)
         check('the window has both sliders (form %s, work %s), the editor no scroll bars of its own (%d)'
               % (cur, work, len(own)),
-              cur and not own and cur[0] + cur[2] - (work[0] + work[2]) >= STEP
-              and cur[1] + cur[3] - (work[1] + work[3]) >= STEP, text[-600:])
+              cur and edit and not own and edit[0] + edit[2] <= cur[0] + cur[2] - 1 - STEP, text[-600:])
         sb = [int(n) for n in bars[-1]] if bars else None
-        check('the status bar at the work area\'s foot (%s)' % sb,
-              sb and work and abs(sb[1] + sb[3] - (work[1] + work[3])) <= 1 and sb[2] >= work[2] - 2, text[-400:])
-        p = frame(cur) if cur else None
+        check('the status bar the window\'s last rows, up to the sizer (%s), the editor above the slider over it (%s)'
+              % (sb, edit),
+              sb and work and edit and sb[1] + sb[3] == work[1] + work[3] and sb[0] == work[0]
+              and sb[2] == work[2] - STEP and edit[1] + edit[3] <= sb[1] - STEP, text[-400:])
+        p = frame(cur, sb[3]) if cur and sb else None
         m.pointer(1000, 740)
         time.sleep(0.5)
         shot('notepad-sliders')

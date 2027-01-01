@@ -81,6 +81,7 @@
 #define WF_OWNER        20
 #define WF_BOTTOM       25
 #define WF_WHEEL        40                  /* XaAES's: on, and how the wheel comes */
+#define WF_STATUSBAR    0x4758              /* GemX's: the program's status bar, its height (wframe.h) */
 #define WHEEL_MESAG     0                   /* WM_WHEEL */
 #define WHEEL_ARROWED   1                   /* WM_ARROWED, a line at a time */
 #define WHEEL_SLIDER    2                   /* WM_VSLID, WM_HSLID: the slider moved */
@@ -93,6 +94,7 @@ struct win {
     int16_t hslide, vslide, hsize, vsize;
     int16_t hidden;                         /* appl_control's: taken off the screen, open to its owner */
     int16_t wheel_set, wheel_mode;          /* WF_WHEEL said (its mode), else the window's kind chooses */
+    int16_t status, grip;                   /* WF_STATUSBAR's: the bar's height, 0 none; as said, for wind_get */
 };
 
 static short noclip[4];                     /* vs_clip off: its corners unread */
@@ -170,6 +172,12 @@ static int place(int h)                     /* its place in the order, -1 closed
     return -1;
 }
 
+/* its frame's parts */
+static struct wf_parts layout(const struct win *w)
+{
+    return w->status > 0 ? wf_layout_status(w->kind, w->cur, w->status) : wf_layout(w->kind, w->cur);
+}
+
 /* The parts of r no window above h covers (h 0: the desktop, under all),
  * on the screen and below the menu bar; a window's in the work area too. */
 static int vis(int h, struct wrect r, struct wrect *out, int max)
@@ -192,6 +200,27 @@ static int vis(int h, struct wrect r, struct wrect *out, int max)
             int p = rsub(out[j], win[order[k]].cur, piece);
             for (int q = 0; q < p && m < RLMAX; q++)
                 next[m++] = piece[q];
+        }
+        n = m < max ? m : max;
+        memcpy(out, next, (size_t)n * sizeof(struct wrect));
+    }
+    return n;
+}
+
+/* The parts of a, in h's work area, that its program draws: none of its frame's own there (WF_STATUSBAR's bars) */
+static int vis_work(int h, struct wrect a, struct wrect *out, int max)
+{
+    struct wf_parts p = layout(&win[h]);
+    struct wrect hole[8];
+    int n = vis(h, a, out, max), holes = wf_holes(&p, hole);
+    for (int k = 0; k < holes && n; k++) {
+        struct wrect next[RLMAX];
+        int m = 0;
+        for (int j = 0; j < n; j++) {
+            struct wrect piece[4];
+            int q = rsub(out[j], hole[k], piece);
+            for (int i = 0; i < q && m < RLMAX; i++)
+                next[m++] = piece[i];
         }
         n = m < max ? m : max;
         memcpy(out, next, (size_t)n * sizeof(struct wrect));
@@ -378,7 +407,7 @@ static void trough(struct wrect t)
 static void frame_parts(int h)
 {
     struct win *w = &win[h];
-    struct wf_parts p = wf_layout(w->kind, w->cur);
+    struct wf_parts p = layout(w);
     int title = h == top() ? TC_TITLE_ACTIVE : TC_TITLE_INACTIVE;
     outline_in(w->cur, pen(TC_WINDOW_FRAME));
     if (p.name.w) {
@@ -423,12 +452,17 @@ static void frame_parts(int h)
         if (w->kind & WK_HSLIDE)
             part(wf_slider(p.htrack, 0, w->hslide, w->hsize), TC_SCROLL_THUMB);
     }
+    if (p.line.w)
+        fill(p.line, pen(TC_WINDOW_FRAME), FIS_SOLID, 0);
     if (p.sizer.w) {
         part(p.sizer, TC_SCROLL_BUTTON);
-        glyph((struct wrect){ (int16_t)(p.sizer.x + 6), (int16_t)(p.sizer.y + 6), 9, 9 }, 0, TC_SCROLL_BUTTON,
-              TC_SCROLL_LINE);
-        glyph((struct wrect){ (int16_t)(p.sizer.x + 3), (int16_t)(p.sizer.y + 3), 7, 7 }, 0, TC_SCROLL_BUTTON,
-              TC_SCROLL_LINE);
+        int y = p.sizer.y + (p.sizer.h - WF_BOX) / 2;           /* (a status bar's: as high as the bar) */
+        if (p.sizer.h >= WF_BOX - 2) {
+            glyph((struct wrect){ (int16_t)(p.sizer.x + 6), (int16_t)(y + 6), 9, 9 }, 0, TC_SCROLL_BUTTON,
+                  TC_SCROLL_LINE);
+            glyph((struct wrect){ (int16_t)(p.sizer.x + 3), (int16_t)(y + 3), 7, 7 }, 0, TC_SCROLL_BUTTON,
+                  TC_SCROLL_LINE);
+        }
     }
 }
 
@@ -509,8 +543,8 @@ static void redraw(struct wrect a)
         int h = order[k];
         draw_frame(h, a);
         struct wrect wa, v[RLMAX];
-        struct wrect work = wf_calc(1, win[h].kind, win[h].cur);
-        if (isect(a, work, &wa) && vis(h, wa, v, RLMAX))
+        struct wrect work = layout(&win[h]).work;
+        if (isect(a, work, &wa) && vis_work(h, wa, v, RLMAX))
             message(win[h].owner, WM_REDRAW, (int16_t)h, wa);
     }
 }
@@ -763,8 +797,8 @@ int wind_work_owner(int16_t x, int16_t y)
 
     if (!h || h != top() || !gem_alive(win[h].owner))
         return -1;
-    struct wf_parts p = wf_layout(win[h].kind, win[h].cur);
-    return wf_in(p.work, x, y) ? win[h].owner : -1;
+    struct wf_parts p = layout(&win[h]);
+    return wf_in_work(&p, x, y) ? win[h].owner : -1;
 }
 
 int wind_desk_owner(void)
@@ -822,8 +856,8 @@ int wind_press(int16_t x, int16_t y)
     if (!h)
         return 0;                               /* the desktop: the focus's */
     struct win *w = &win[h];
-    struct wf_parts p = wf_layout(w->kind, w->cur);
-    if (wf_in(p.work, x, y) && h == top())
+    struct wf_parts p = layout(w);
+    if (wf_in_work(&p, x, y) && h == top())
         return 0;                               /* the top window's work area: its owner's */
     if (upd.owner >= 0) {                       /* a program holds the screen: after it */
         deferred.on = 1, deferred.x = x, deferred.y = y;
@@ -1006,6 +1040,9 @@ static void get(int i, struct gem_slot *s)
         case WF_NEWDESK:
             s->intout[1] = (int16_t)desk_owner;     /* (TOS's tree: the server has none) */
             return;
+        case WF_STATUSBAR:                          /* there is one: in GEM's frame (1) */
+            s->intout[1] = 1;
+            return;
         default:
             s->intout[0] = f == WF_SCREEN;
             return;
@@ -1027,7 +1064,7 @@ static void get(int i, struct gem_slot *s)
         break;
     }
     case WF_WORKXYWH:
-        out_rect(s, wf_calc(1, w->kind, w->cur));
+        out_rect(s, layout(w).work);
         break;
     case WF_CURRXYWH:
         out_rect(s, w->cur);
@@ -1045,6 +1082,10 @@ static void get(int i, struct gem_slot *s)
         s->intout[1] = w->wheel_set;
         s->intout[2] = w->wheel_set ? w->wheel_mode : (w->kind & (WK_UPARROW | WK_DNARROW | WK_VSLIDE)) ? WHEEL_ARROWED
                                                                                                      : WHEEL_MESAG;
+        break;
+    case WF_STATUSBAR:
+        s->intout[1] = w->status;
+        s->intout[2] = w->grip;
         break;
     case WF_VSLIDE:
         s->intout[1] = w->vslide;
@@ -1072,7 +1113,7 @@ static void get(int i, struct gem_slot *s)
         s->intout[1] = norder ? order[norder - 1] : 0;
         break;
     case WF_FIRSTXYWH:
-        rl[i].n = w->open ? vis(h, wf_calc(1, w->kind, w->cur), rl[i].r, RLMAX) : 0;
+        rl[i].n = w->open ? vis_work(h, layout(w).work, rl[i].r, RLMAX) : 0;
         rl[i].at = 0;
         /* fall through */
     case WF_NEXTXYWH:
@@ -1212,6 +1253,13 @@ static void set(int i, struct gem_slot *s)
         w->wheel_set = (int16_t)(v[0] != 0);
         w->wheel_mode = v[0] ? v[1] : 0;
         break;
+    case WF_STATUSBAR: {                        /* its height, 0 none; the sizer in it (the window's kind says) */
+        int16_t bar = (int16_t)(v[0] < 0 ? 0 : v[0]), was = w->status;
+        w->status = bar, w->grip = (int16_t)(v[1] != 0);
+        if (w->open && bar != was)
+            redraw(w->cur);
+        break;
+    }
     default:
         s->intout[0] = 0;
         break;

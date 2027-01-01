@@ -39,6 +39,16 @@ import aesxcl  # noqa: E402
 import pwg  # noqa: E402
 from ax0cases import CASES, COMMIT  # noqa: E402
 
+# where GemX's window differs from the other systems' (AES-X's Linux, web and Atari tests run ax0cases.py too): a form's
+# status bar is in the window's frame, under its sliders (WF_STATUSBAR), so the code editor above it has both, and its
+# vertical one is 18 pixels further right
+for _c in CASES:
+    if _c['name'] == 'code-wbar':
+        assert 'clickw:648,300' in _c['script']
+        _c['script'] = _c['script'].replace('clickw:648,300', 'clickw:667,300')
+        _c['absent'] = [a for a in _c['absent'] if a != "takes the window's horizontal slider"]
+        _c['expect'] = ["~takes the window's horizontal slider"] + _c['expect']
+
 OUT = os.path.join(os.path.dirname(base0.OUT), 'ax0')
 DEMOS = os.path.join(aesxcl.OUT, 'demos')
 GEM = '/System/GEM/libexec/GEM.PRG'

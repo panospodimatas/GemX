@@ -317,6 +317,7 @@ __BEGIN_DECLS
 #define WF_CALCF2U                    44
 #define WF_CALCU2F                    45
 #define WF_MAXWORKXYWH                46
+#define WF_STATUSBAR                  0x4758    /* GemX's: <aes.h> */
 #define WF_M_BACKDROP                 100
 #define WF_M_OWNER                    101
 #define WF_M_WINDLIST                 102

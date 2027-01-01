@@ -77,6 +77,7 @@ enum wf_part {
 /* each part's box, from the frame b; w==0 where the kind has none */
 struct wf_parts {
     struct wrect closer, name, fuller, info, up, vtrack, down, left, htrack, right, sizer, work;
+    struct wrect line;                      /* the line over a status bar (WF_STATUSBAR), in the work area */
 };
 
 static inline struct wf_parts wf_layout(int kind, struct wrect b)
@@ -145,6 +146,78 @@ static inline struct wf_parts wf_layout(int kind, struct wrect b)
 static inline int wf_in(struct wrect r, int x, int y)
 {
     return r.w > 0 && r.h > 0 && x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h;
+}
+
+/* WF_STATUSBAR: a window whose last bar rows are the program's status bar.  Its work area is all of the frame below
+ * the title and the info line, the bars lie in it: the bottom bar across the window, over the status bar and sharing
+ * its first row (p.line, the frame's); the right bar from the title to the bottom bar, or to that row; the sizer at
+ * the status bar's right end, as high as it is.  What has no room is left out: the right bar, then the bottom one */
+static inline struct wf_parts wf_layout_status(int kind, struct wrect b, int bar)
+{
+    const int title = WK_NAME | WK_CLOSER | WK_FULLER | WK_MOVER | WK_INFO;
+    struct wf_parts p = wf_layout(kind & title, b);
+    int x0 = b.x, x1 = b.x + b.w - 1, y1 = b.y + b.h - 1, y = p.work.y - 1;    /* the frame's lines; the title's last */
+    if (p.work.w <= 0 || p.work.h <= 0)
+        return p;
+    if (bar > p.work.h)
+        bar = p.work.h;
+    int foot = y1 - bar, vx = x1 - WF_STEP, wide = b.w > 2 * WF_BOX;
+    p.line = (struct wrect){ p.work.x, (int16_t)foot, p.work.w, 1 };
+    if ((kind & WK_SIZER) && wide)
+        p.sizer = (struct wrect){ (int16_t)vx, (int16_t)foot, WF_BOX, (int16_t)(bar + 1) };
+    int across = ((kind & WK_LFARROW) != 0) + ((kind & WK_RTARROW) != 0) + 1;
+    int hb = wf_hbar(kind) && foot - WF_STEP >= y && x1 - x0 >= across * WF_STEP;
+    int end = hb ? foot - WF_STEP : foot;                      /* the right bar's last line */
+    int down = ((kind & WK_UPARROW) != 0) + ((kind & WK_DNARROW) != 0) + 1;
+    if ((kind & (WK_UPARROW | WK_DNARROW | WK_VSLIDE)) && wide && end - y >= down * WF_STEP) {
+        int t = y, bottom = end;
+        if (kind & WK_UPARROW) {
+            p.up = (struct wrect){ (int16_t)vx, (int16_t)t, WF_BOX, WF_BOX };
+            t += WF_STEP;
+        }
+        if (kind & WK_DNARROW) {
+            p.down = (struct wrect){ (int16_t)vx, (int16_t)(bottom - WF_STEP), WF_BOX, WF_BOX };
+            bottom -= WF_STEP;
+        }
+        p.vtrack = (struct wrect){ (int16_t)vx, (int16_t)t, WF_BOX, (int16_t)(bottom - t + 1) };
+    }
+    if (hb) {
+        int l = x0, right = x1;
+        if (kind & WK_LFARROW) {
+            p.left = (struct wrect){ (int16_t)l, (int16_t)end, WF_BOX, WF_BOX };
+            l += WF_STEP;
+        }
+        if (kind & WK_RTARROW) {
+            p.right = (struct wrect){ (int16_t)(right - WF_STEP), (int16_t)end, WF_BOX, WF_BOX };
+            right -= WF_STEP;
+        }
+        p.htrack = (struct wrect){ (int16_t)l, (int16_t)end, (int16_t)(right - l + 1), WF_BOX };
+    }
+    return p;
+}
+
+/* The frame's parts that lie in the work area (a status bar's window), out: how many */
+static inline int wf_holes(const struct wf_parts *p, struct wrect out[8])
+{
+    if (p->line.w <= 0)
+        return 0;
+    const struct wrect r[8] = { p->line, p->sizer, p->up, p->vtrack, p->down, p->left, p->htrack, p->right };
+    int n = 0;
+    for (int k = 0; k < 8; k++)
+        if (r[k].w > 0 && r[k].h > 0)
+            out[n++] = r[k];
+    return n;
+}
+
+/* x, y in the work area, on none of the frame's parts: the program's */
+static inline int wf_in_work(const struct wf_parts *p, int x, int y)
+{
+    struct wrect r[8];
+    int n = wf_holes(p, r);
+    for (int k = 0; k < n; k++)
+        if (wf_in(r[k], x, y))
+            return 0;
+    return wf_in(p->work, x, y);
 }
 
 /* A slider in a track: its place (0-1000) and size (1-1000, -1 a box's)

@@ -31,7 +31,7 @@ T = '/home/gate/g5'
 PARTS = {   # name: (GEM.PRG's arguments, the checks' prefix, how many, the script's prefix)
     'c': ('%s/objects' % T, 'G5C', 18, None),
     'd': ('%s/forms' % T, 'G5D', 10, 'G5D'),
-    'e': ('%s/windows %s/winb' % (T, T), 'G5E', 26, 'G5E'),
+    'e': ('%s/windows %s/winb' % (T, T), 'G5E', 34, 'G5E'),
     'f': ('/ACC %s/menus' % T, 'G5F', 21, 'G5F'),
     's': ('%s/spawn' % T, 'G5S', 4, None),
     'w': ('%s/wdlg' % T, 'G5W', 13, 'G5W'),
