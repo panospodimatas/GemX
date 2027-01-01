@@ -58,10 +58,11 @@ static int dark(int x0, int y0, int x1, int y1)  /* pixels darker than a mid gre
  * moves its drop-down as far; menu_bar puts both in the program's tree, so objc_offset finds them */
 static int file_x = 100;
 
+/* the screen under the menu bar: the bar's clock may say another minute by the second look */
 static uint64_t screen(void)
 {
     uint64_t s = 0;
-    for (int y = 0; y < sh; y++)
+    for (int y = 19; y < sh; y++)
         for (int x = 0; x < sw; x++)
             s = s * 31 + px(x, y);
     return s;
