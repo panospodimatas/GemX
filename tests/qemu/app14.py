@@ -12,7 +12,8 @@
 #     them (read over SSH);
 #   - the mouse: a click at the end of the first line, words typed, Ctrl+S: they are there;
 #   - the keys in their order when it is busy (stopped, SIGSTOP, while they come): letters, Ctrl+S, a letter more; letters
-#     and File > Save by the mouse; letters and the window's closer (it asks: the letters are changes);
+#     and File > Save by the mouse; letters and the window's closer (it asks: the letters are changes); letters, a click
+#     elsewhere, a letter; and not busy, a letter, then Ctrl+S, right after a click (within the double click's time);
 #   - the caret where it was after that question's Cancel, and after Ctrl+Tab with one document;
 #   - Ctrl+Q ends it;
 #   - its encodings (D33, as Notepad++): a file remembered as CP737 and one in ~/Atari in the Atari ST's set opened
@@ -304,6 +305,48 @@ def main(argv):
             r, saved = base0.ssh('cat /tmp/np.txt', timeout=30)
             check('%s: the caret stays, a letter typed goes there (%r)' % (what, saved[:60]), saved == want,
                   text[-300:])
+        # a click and the keys in their order (gem.c's click_order[]): busy, letters, a click, a letter; and at once
+        # after a click, within the 230 ms in which GEM waits for a second one: a letter, a menu's key
+        def quick_click(x, y):
+            m.pointer(x, y)
+            time.sleep(0.5 * base0.SLOW)
+            for down in (True, False):
+                m.qmp('input-send-event', events=[{'type': 'btn', 'data': {'down': down, 'button': 'left'}}])
+                time.sleep(0.02)
+
+        line = [ed[1] + 8, ed[1] + ed[3] // 2] if ed else [0, 0]    # the first; below the last: its end
+        right = ed[0] + ed[2] - 60 if ed else 0
+
+        def letters_click_letter():
+            type_text('jk')
+            quick_click(right, line[1])
+            type_text('l')
+
+        busy(letters_click_letter, r'^NOTEPAD: ready')
+        time.sleep(1 * base0.SLOW)
+        for what, does, want in (
+                ('busy: letters, a click on the last line, a letter', None, 'GemX okxyzabcdefghijk\ntyped on GEMl'),
+                ('a letter right after a click', lambda: (quick_click(right, line[0]), m.keys('m')),
+                 'GemX okxyzabcdefghijkm\ntyped on GEMl')):
+            if does:
+                does()
+                time.sleep(1 * base0.SLOW)
+            n0 = len(wait_log('notepad.out', r'^NOTEPAD: ready', 5))
+            m.keys('ctrl', 's')
+            text = wait_log('notepad.out', r'^NOTEPAD: saved in ', 20, n0)
+            r, saved = base0.ssh('cat /tmp/np.txt', timeout=30)
+            check('%s: each where the caret was then (%r)' % (what, saved[:60]), saved == want, text[-300:])
+        # Ctrl+A after a click, then a letter: all of it replaced only when the click came first
+        quick_click(right, line[1])
+        m.keys('ctrl', 'a')
+        time.sleep(1 * base0.SLOW)
+        type_text('n')
+        n0 = len(wait_log('notepad.out', r'^NOTEPAD: ready', 5))
+        m.keys('ctrl', 's')
+        text = wait_log('notepad.out', r'^NOTEPAD: saved in ', 20, n0)
+        r, saved = base0.ssh('cat /tmp/np.txt', timeout=30)
+        check('a menu\'s key right after a click: Ctrl+A, a letter: all of it replaced (%r)' % saved[:60], saved == 'n',
+              text[-300:])
         n0 = len(text)
         m.keys('ctrl', 'q')
         text = wait_log('notepad.out', r'^GEM: ended', 30, n0)

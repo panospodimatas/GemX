@@ -132,6 +132,7 @@ static struct {
     int16_t clicks, buttons;                /* how many; the buttons pressed (or as asked) */
     int16_t pressed;                        /* the buttons that made the first */
     int64_t first;                          /* the first's time */
+    uint32_t keys;                          /* the keys ever queued before it (click_order's) */
 } pend[GEM_SLOTS];
 
 /* The buttons that made a held MU_BUTTON's first click -- what an
@@ -141,6 +142,16 @@ static struct {
  * when the left button reads down). Asked GEM's way, the buttons are as
  * they are when it answers -- down still meaning a drag (the Desktop's) */
 static int16_t click_buttons[GEM_SLOTS];
+
+/* A held MU_BUTTON's click and the keys go to the program in the order they came: a key typed after it ends the wait
+ * for a double click (the click is told at once, the key next), one typed before it goes first.  The click waited its
+ * 230 ms and a key within them was told before it: Down just after a click in a list moved the tree that had the keys
+ * (gates ax0, app14).  A menu's key, its item and the closer (order[]'s) wait for a click before them too.  Only a
+ * press or a release that came, not buttons that are already as asked (on 0) */
+static struct {
+    int on;
+    uint32_t keys;                          /* the keys ever queued before it */
+} click_order[GEM_SLOTS];
 short vh;                                   /* its own workstation: the cursor's, the frames' */
 
 /* X11e: the kernel's dirty page beside a shadowed screen (include/ot/shadow.h's struct ot_dirty, the
@@ -223,7 +234,7 @@ static int buttons_wanted(const int16_t *intin, int16_t b);
 #define MARKS           32
 static struct {
     uint32_t taken, keys;                   /* the messages' bytes and the keys the program has had */
-    struct { uint32_t at, keys; } m[MARKS];
+    struct { uint32_t at, keys; int click; } m[MARKS];  /* click: one came before it and waits still */
     int n;
 } order[GEM_SLOTS];
 
@@ -236,6 +247,19 @@ static void order_taken(int i, uint32_t n)
         gone++;
     order[i].n -= gone;
     memmove(order[i].m, order[i].m + gone, (size_t)order[i].n * sizeof(order[i].m[0]));
+}
+
+/* the click before them is told, or lost to a later one */
+static void order_clicked(int i)
+{
+    for (int k = 0; k < order[i].n; k++)
+        order[i].m[k].click = 0;
+}
+
+/* the next message a choice made after a click that still waits: that first */
+static int order_click_first(int i)
+{
+    return order[i].n && order[i].m[0].at == order[i].taken && order[i].m[0].click;
 }
 
 /* the next message a choice made after keys that still wait: those first */
@@ -279,6 +303,7 @@ void gem_message(int to, const int16_t m[8])
         d->queue[(d->qhead + d->qlen + k) % GEM_QUEUE] = b[k];
     if ((m[0] == MN_SELECTED || m[0] == WM_CLOSED) && order[to].n < MARKS) {
         order[to].m[order[to].n].at = order[to].taken + d->qlen;
+        order[to].m[order[to].n].click = (d->clicks > 0 && click_order[to].on) || pend[to].clicks > 0;
         order[to].m[order[to].n++].keys = order[to].keys + d->klen;
     }
     d->qlen += 16;
@@ -429,7 +454,11 @@ static void try_event(int i)
         return;
     int16_t f = s->intin[0], which = 0, key = 0, kstate = gs->kstate;
     int64_t t = now_ms();
-    if ((f & MU_MESAG) && s->qlen >= 16 && !((f & MU_KEYBD) && s->klen && order_key_first(i))) {
+    int click = (f & MU_BUTTON) && s->clicks > 0 && click_order[i].on, click_key = click && (f & MU_KEYBD) && s->klen;
+    int key_first = click_key && (int32_t)(click_order[i].keys - order[i].keys) > 0;
+    int click_message = click && (f & MU_MESAG) && s->qlen >= 16 && order_click_first(i);
+    int click_first = !key_first && (click_key || click_message);
+    if ((f & MU_MESAG) && s->qlen >= 16 && !click_message && !((f & MU_KEYBD) && s->klen && order_key_first(i))) {
         for (int k = 0; k < 16; k++)
             s->data[k] = s->queue[(s->qhead + (uint32_t)k) % GEM_QUEUE];
         s->qhead = (s->qhead + 16) % GEM_QUEUE;
@@ -437,7 +466,7 @@ static void try_event(int i)
         order_taken(i, 16);
         which |= MU_MESAG;
     }
-    if ((f & MU_KEYBD) && s->klen && !((f & MU_MESAG) && order_message_first(i))) {
+    if ((f & MU_KEYBD) && s->klen && !click_first && !((f & MU_MESAG) && order_message_first(i))) {
         key = (int16_t)s->keys[s->khead];
         kstate = (int16_t)(s->keys[s->khead] >> 16);  /* the shift keys at its press, not now */
         s->ukey = s->ukeys[s->khead];                   /* N7j: its character, Unicode (ot_key_unicode) */
@@ -452,10 +481,10 @@ static void try_event(int i)
         which |= MU_M1;
     if ((f & MU_M2) && inside(gs->mx, gs->my, s->intin + 10) != (s->intin[9] != 0))
         which |= MU_M2;
-    if ((f & MU_BUTTON) && s->clicks > 0) {
+    if ((f & MU_BUTTON) && s->clicks > 0 && !key_first) {
         int wanted = (s->intin[1] & 0xFF) < 1 ? 1 : (s->intin[1] & 0xFF);
         int ms = 150 + (4 - gs->dclick) * 80;   /* the double click's time, by evnt_dclick's speed */
-        if (s->clicks >= wanted || t - s->first_click >= ms)
+        if (s->clicks >= wanted || click_first || t - s->first_click >= ms)
             which |= MU_BUTTON;
         if ((which & MU_BUTTON) && getenv("GEMTRACE_INPUT"))
             printf("GEM: slot %d: %d clicks (%d wanted) after %lld ms of %d\n", i, s->clicks, wanted,
@@ -465,6 +494,8 @@ static void try_event(int i)
         which |= MU_TIMER;
     if (!which)
         return;
+    if (which & MU_BUTTON)
+        order_clicked(i);
     s->intout[0] = which;
     s->intout[1] = gs->mx;
     s->intout[2] = gs->my;
@@ -482,6 +513,7 @@ static void try_event(int i)
                                                    next press counted with it (any button asked for: not the mask) */
         pend[i].pressed = click_buttons[i];
         pend[i].first = s->first_click;
+        pend[i].keys = click_order[i].keys;
     }
     answer(i);
 }
@@ -536,7 +568,8 @@ static void button(int16_t b)
                 t - pend[i].first < 150 + (4 - gs->dclick) * 80)
                 pend[i].clicks++;
             else
-                pend[i].clicks = 1, pend[i].buttons = pressed, pend[i].first = t, pend[i].pressed = pressed;
+                order_clicked(i), pend[i].clicks = 1, pend[i].buttons = pressed, pend[i].first = t,
+                    pend[i].pressed = pressed, pend[i].keys = order[i].keys + s->klen;
         }
         if (getenv("GEMTRACE_INPUT"))
             printf("GEM: slot %d not in evnt_multi (state %d, op %d): %d clicks kept\n", i, s->state, s->op,
@@ -545,7 +578,8 @@ static void button(int16_t b)
     }
     if (buttons_wanted(s->intin, b) && !buttons_wanted(s->intin, was)) {
         if (!s->clicks)
-            s->first_click = now_ms(), click_buttons[i] = b;
+            s->first_click = now_ms(), click_buttons[i] = b, click_order[i].on = 1,
+                click_order[i].keys = order[i].keys + s->klen;
         s->clicks++;
     }
     if (getenv("GEMTRACE_INPUT"))
@@ -889,11 +923,14 @@ static void handle(int i)
         s->deadline = (s->intin[0] & MU_TIMER) ? now_ms() + ms : -1;
         s->clicks = 0;
         s->first_click = -1;
+        click_order[i].on = 0;
         if ((s->intin[0] & MU_BUTTON) && pend[i].clicks && (s->intin[3] || (s->intin[1] & 0x100)) &&
             buttons_wanted(s->intin, pend[i].buttons)) {
             s->clicks = pend[i].clicks;         /* clicked before it asked */
             s->first_click = pend[i].first;
             click_buttons[i] = pend[i].pressed;
+            click_order[i].on = 1;
+            click_order[i].keys = pend[i].keys;
         } else if ((s->intin[0] & MU_BUTTON) && (s->intin[1] & 0xFF) <= 1 &&
             buttons_wanted(s->intin, gs->mbutton)) {
             s->clicks = 1;                      /* as it wants them already */
@@ -902,6 +939,8 @@ static void handle(int i)
         }
         if (s->intin[0] & MU_BUTTON)
             pend[i].clicks = 0;
+        if ((s->intin[0] & MU_BUTTON) && !click_order[i].on)
+            order_clicked(i);                   /* (one it does not ask for: gone) */
         s->state = GEM_HELD;
         try_event(i);
         return;
